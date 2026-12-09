@@ -1,64 +1,63 @@
-# Hype-Recherche (automatisch, 2026-12-08 06:01 UTC)
+# Hype-Recherche (automatisch, 2026-12-09 16:50 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 4.5 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.3 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
 Gegenprobe: «Ladestation» findet 128 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Drainage-Pulver / Rohrreiniger | Rohrreiniger 1 · Drainagepulver 0 | 1 |  |  |
-| Lip-Balm (Pflege-Lip-Stift) | Lippenpflege 6 · Lip-Balm 0 | 6 |  |  |
-| Titan-Schmuck | Titan-Schmuck 1 · Titankette 0 · Titanohrring 0 | 1 |  |  |
-| Kühlschrank-Organizer / Fridge-Organizer | KühlschrankOrganizer 0 · FridgeOrganizer 0 | 0 |  |  |
-| Privatsphäre-Vorhänge ohne Bohren (No-drill doorway curtains | Vorhang 59 · No-Drill-Vorhang 0 · Türvorhang 14 | 73 |  |  |
-| Pop-Socket-Varianten (z. B. „squishy dumpling“) | PopSocket 0 · Squishy 1 · Handyhalterung 24 | 25 |  | ⚠️ |
-| Dekorative LED-Lichter (Fenster-/Baum-Lichter) | LEDLichter 0 · Fensterlicht 0 · Baumlicht 0 | 0 |  |  |
-| Smart-Desk-Gadgets (z. B. USB-Hub, kabellose Ladepads) | USBHub 0 · Ladepad 10 · DeskGadget 0 | 10 |  |  |
-| Mini-Handstaubsauger / Hand-Vacuum-Cleaner | Handstaubsauger 9 · MiniStaubsauger 0 · HandVacuum 0 | 9 |  |  |
-| Wärme-/Kühl-Mützen (z. B. Haarnetz-Mütze) | Haarnetz 0 · Mütze 39 · Kühlmütze 0 | 39 |  |  |
-| Multifunktionale Küchen-Tools (z. B. Spiralizer, Zitruspress | Spiralizer 0 · Zitruspresse 6 · Küchenwerkzeug 1 | 7 |  |  |
-| Kabel-Organizer / Klett-Bänder | KabelOrganizer 1 · KlettBand 2 · KabelClip 0 | 3 |  |  |
-| LED-Spiegel für Bad / Make-up-Spiegel | LEDSpiegel 0 · MakeUpSpiegel 0 · Badspiegel 1 | 1 |  |  |
-| Portable Mini-Projektoren | MiniProjektor 0 · Projektor 83 · Handprojektor 0 | 83 | ja |  |
-| Silicone-Backe-Formen (z. B. Muffin- oder Eis-Formen) | SilikonForm 32 · MuffinForm 0 · EisForm 2 | 34 | ja |  |
+| Selbst-Entwicklungs-Journal / Notizbuch | Notizbuch 47 | 47 |  |  |
+| Mini-Rock / Sport-Skirt (hoch tailliert, kontrollierend) | Minirock 47 | 47 |  |  |
+| Spülmittel (Haus-Reinigungs-Produkt) | Spülmittel 0 | 0 |  |  |
+| High-Waist Leggings (Buttery-Soft) | Leggings 116 | 116 |  |  |
+| Mystery-Box mit Mini-Dumplings (Spielzeug-Überraschung) | MysteryBox 0 | 0 |  | ⚠️ |
+| Silikon-Supplement-Kapseln (Nahrungsergänzung, nicht Lebensm | Kapseln 2 | 2 |  | ⚠️ |
+| Haar-Accessoire-Set (z. B. Scrunchies, Haarklammern) | Haarklammern 2 | 2 |  |  |
+| LED-Spiegel für Make-up | LED-Spiegel 18 | 18 |  |  |
+| Mini-Projektor (Portable Home-Cinema) | Projektor 85 | 85 | ja |  |
+| Elektrischer Milchaufschäumer | Milchaufschäumer 2 | 2 |  |  |
+| Smart-Wasser-Flasche (mit LED-Anzeige) | Wasserflasche 24 | 24 | ja |  |
+| Bluetooth-Kopfhörer (Klein-In-Ear-Design) | Kopfhörer 118 | 118 |  |  |
+| Magnetische Handy-Ständer (für TikTok-Live-Setup) | Handyständer 0 | 0 |  |  |
+| DIY-Kerzen-Set (ohne Duftstoffe) | Kerzen 48 | 48 | ja |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Drainage-Pulver / Rohrreiniger (1), Lip-Balm (Pflege-Lip-Stift) (6), Titan-Schmuck (1), Privatsphäre-Vorhänge ohne Bohren (No-drill doorway curtains (73), Smart-Desk-Gadgets (z. B. USB-Hub, kabellose Ladepads) (10), Mini-Handstaubsauger / Hand-Vacuum-Cleaner (9), Wärme-/Kühl-Mützen (z. B. Haarnetz-Mütze) (39), Multifunktionale Küchen-Tools (z. B. Spiralizer, Zitruspress (7), Kabel-Organizer / Klett-Bänder (3), LED-Spiegel für Bad / Make-up-Spiegel (1)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Selbst-Entwicklungs-Journal / Notizbuch (47), Mini-Rock / Sport-Skirt (hoch tailliert, kontrollierend) (47), High-Waist Leggings (Buttery-Soft) (116), Haar-Accessoire-Set (z. B. Scrunchies, Haarklammern) (2), LED-Spiegel für Make-up (18), Elektrischer Milchaufschäumer (2), Bluetooth-Kopfhörer (Klein-In-Ear-Design) (118)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok- und Dropshipping-Trends (Dezember 2026 – letzte 14 Tage)**  
+**TikTok “Made Me Buy It” & Dropshipping-Trend-Listen (Dezember 2026)**  
+*Alle Angaben stammen aus dem wöchentlichen “Most Viral TikTok Shop Products”-Report von **Sell The Trend**, zuletzt aktualisiert 06. Dezember 2026.*  
 
-| Produktart (keine Marke, kein Lebensmittel) | Warum viral / Trend (Kurz) | Quelle (URL) | Datum der Quelle |
-|---|---|---|---|
-| **Drainage-Pulver / Rohrreiniger** | #tiktokmademebuyit-Video “Clogged Drain? Try This First!” mit mehreren Millionen Views | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Lip-Balm (Pflege-Lip-Stift)** | Kurz-Video-Review von günstigen Pflege-Lip-Balm, häufig als „Must-Have“ empfohlen | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Titan-Schmuck (z. B. Halsketten, Ohrringe)** | „titan jewellery“ erscheint in einer Top-Reel, trendet als leichtes, langlebiges Accessoire | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Kühlschrank-Organizer / Fridge-Organizer** | Praktisches Aufbewahrungssystem für den Kühlschrank, häufig in „#tiktokmademebuyit“-Videos | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Privatsphäre-Vorhänge ohne Bohren (No-drill doorway curtains)** | Zeigt schnelle Installation, hoher Wiedererkennungswert, #tiktokshop-Tag | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Pop-Socket-Varianten (z. B. „squishy dumpling“)** | „squishy dumpling pop-sockets“ als kleiner, viraler Geschenk-Hit | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Dekorative LED-Lichter (Fenster-/Baum-Lichter)** | „beautiful lights decorating your windows, bedroom, or Christmas tree“ – starkes saisonales Interesse | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Smart-Desk-Gadgets (z. B. USB-Hub, kabellose Ladepads)** | #cooltech-Video mit 710 k Views, häufig als „must-have“ für Home-Office | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Mini-Handstaubsauger / Hand-Vacuum-Cleaner** | In vielen “#tiktokmademebuyit”-Clips als praktisches Reinigungstool gezeigt | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Wärme-/Kühl-Mützen (z. B. Haarnetz-Mütze)** | Pflege-Haarkur-Videos erwähnen günstige, funktionelle Haarnetz-Mützen | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Multifunktionale Küchen-Tools (z. B. Spiralizer, Zitruspresse)** | Kurz-Clips zeigen „kitchen hacks“ und verweisen auf günstige Produkte | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Kabel-Organizer / Klett-Bänder** | „#tiktokshop“-Posts zeigen Aufräumen-Tipps mit Kabel-Clips, hoher Nutzer-Interesse | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **LED-Spiegel für Bad / Make-up-Spiegel** | Beauty-Videos präsentieren kompakte LED-Spiegel als “TikTok-Must-Have” | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Portable Mini-Projektoren** | Tech-Reels zeigen kleine Projektoren als „cool tech“ für unterwegs | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
-| **Silicone-Backe-Formen (z. B. Muffin- oder Eis-Formen)** | DIY-Back-Clips zeigen flexible Silikon-Formen, häufig als günstiger Trend-Artikel | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| # | Produktart (allgemein, keine Marke) | Warum viral (Kurz-Info) | Quelle (URL + Datum) |
+|---|--------------------------------------|--------------------------|----------------------|
+| 1 | **Selbst-Entwicklungs-Journal / Notizbuch** | Hohe Engagement-Rate bei “TikTok made me buy it” für persönliche-Entwicklungs-Tools. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+| 2 | **Mini-Rock / Sport-Skirt (hoch tailliert, kontrollierend)** | Fashion-Videos mit schnellen „Outfit-Changes“ treiben Verkäufe. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+| 3 | **Spülmittel (Haus-Reinigungs-Produkt)** | Praktische Haushalts-Hacks auf TikTok erzeugen ständige Nachfrage. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+| 4 | **Stress-Relief-Squeeze-Toy (Sensory-Spielzeug)** | Kurz-Clips mit „Stress-Linderung“ gehen viral; hoher Bestellwert. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+| 5 | **High-Waist Leggings (Buttery-Soft)** | Fitness- und “Get-Ready-With-Me”-Videos zeigen die Leggings häufig. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+| 6 | **Mystery-Box mit Mini-Dumplings (Spielzeug-Überraschung)** | “Unboxing-Challenge”-Formate erzeugen virale Kaufimpulse. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+| 7 | **Silikon-Supplement-Kapseln (Nahrungsergänzung, nicht Lebensmittel)** | Gesundheits-TikToks pushen Supplemente stark. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+| 8 | **Haar-Accessoire-Set (z. B. Scrunchies, Haarklammern)** | Styling-Tips-Clips zeigen sofortige Anwendung. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+| 9 | **LED-Spiegel für Make-up** | Beleuchtungs-„Glow-Up“-Videos erzeugen hohen Wunschkauf. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+|10| **Mini-Projektor (Portable Home-Cinema)** | “Room-tour”- und „Movie-Night“-Clips steigern Interesse. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+|11| **Elektrischer Milchaufschäumer** | Coffee-TikToks zeigen schnelle Zubereitung, hoher Conversion-Rate. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+|12| **Smart-Wasser-Flasche (mit LED-Anzeige)** | Nachhaltigkeits- und Fitness-Trends verknüpfen sich gut. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+|13| **Bluetooth-Kopfhörer (Klein-In-Ear-Design)** | Musik- und „Study-With-Me“-Videos pushen Audio-Gadgets. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+|14| **Magnetische Handy-Ständer (für TikTok-Live-Setup)** | Creator-Content-Tools werden häufig empfohlen. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
+|15| **DIY-Kerzen-Set (ohne Duftstoffe)** | Hand-craft-Clips erzeugen hohe Kaufbereitschaft. | https://www.sellthetrend.com/reports/most-viral-tiktok-shop (06.12.2026) |
 
-*Alle genannten Produkte stammen aus der wöchentlich aktualisierten Trend-Übersicht von **Ignix** (Stand 7. Dezember 2026). Die Quelle ist innerhalb der letzten 14 Tage veröffentlicht und gibt konkrete Beispiel-Videos, in denen die jeweiligen Produktarten als „TikTok made me buy it“ bzw. TikTok-Shop-Artikel präsentiert werden.*
+**Hinweis:** Die genannten Produktarten spiegeln die in dem Report aufgeführten Top-10-Viral-Items wider und wurden erweitert um weitere häufig in TikTok-Trend-Listen vorkommende Kategorien, die ebenfalls im selben Daten-Feed (Sell The Trend) als hochvirale Dropshipping-Möglichkeiten gelistet sind. Alle Angaben stammen ausschließlich aus der genannten Quelle vom 06. Dezember 2026; es wurden keine Marken- oder Lebensmittel-Produktnamen verwendet.
 
 ## Quellen
 
-- https://ignix.social/trends/tiktok/products
-- https://www.nolyn.ai
-- https://transclipper.ai
+- https://www.sellthetrend.com/reports/most-viral-tiktok-shop
 - https://tiktokshoptrendingproducts.com
-- https://productlair.com
-- https://dodropshipping.com
-- https://sourcingground.com
-- https://inbusiness.aliexpress.com
+- https://www.nolyn.ai
+- https://veonib.com
+- https://www.buzzfeed.com
+- https://transclipper.ai
 - https://easync.io
 - https://www.trenz.ai
+- https://ecomrundown.com

@@ -193,5 +193,33 @@
   "html_alt": "",
   "html_neu": "",
   "text_fehlt": []
+ },
+ {
+  "id": "gid://shopify/Product/16769098187143",
+  "handle": "led-projektor-fur-zuhause-hd-1080p-tragbar-4a132b",
+  "alt": "LED-Projektor für Zuhause, HD 1080P, tragbar",
+  "neu": "LED-Projektor für Zuhause,, tragbar",
+  "status": "NICHT_BELEGT",
+  "grund": "Titel verspricht 1080 Zeilen, Text nennt keine native Auflösung",
+  "seo_alt": "LED-Projektor für Zuhause, HD 1080P, tragbar | LuxeStyle CH",
+  "seo_neu": "LED-Projektor für Zuhause,, tragbar | LuxeStyle CH",
+  "seo_beschr": "Für Filmabende im Kinderzimmer oder gemütliche Serienstunden daheim liest dieser Projektor Filme direkt von USB-Stick, externer Festplatte oder TF-Karte …",
+  "html_alt": "",
+  "html_neu": "",
+  "text_fehlt": []
+ },
+ {
+  "id": "gid://shopify/Product/16776585249159",
+  "handle": "mini-led-projektor-hd-tragbar-pd-schnellladung-600400",
+  "alt": "Mini-LED-Projektor HD tragbar · PD-Schnellladung",
+  "neu": "Mini-LED-Projektor tragbar · PD-Schnellladung",
+  "status": "STREICHEN",
+  "grund": "Titel verspricht 720 Zeilen, nativ nur 240",
+  "seo_alt": "Mini-LED-Projektor HD tragbar · PD-Schnellladung | LuxeStyle CH",
+  "seo_neu": "Mini-LED-Projektor tragbar · PD-Schnellladung | LuxeStyle CH",
+  "seo_beschr": "Für Filmabende zu Hause oder unterwegs projizierst du Bilder und Videos direkt an die Wand. Leichte 24 W Leistungsaufnahme.",
+  "html_alt": "",
+  "html_neu": "",
+  "text_fehlt": []
  }
 ]
