@@ -2274,3 +2274,8 @@ gid://shopify/Product/15503281881473	ok	Tragbares Radio für Netz- und Batterieb
 gid://shopify/Product/15447563174273	nicht-versendbar	Multi-Ladegerät für Milwaukee M18 Li-ion Akkus
 gid://shopify/Product/15447569596801	nicht-versendbar	9V Alkaline Batterien, 12er-Pack
 gid://shopify/Product/15484629254529	nicht-versendbar	I5PRO Drohne mit HD-Kamera und Fernsteuerung
+gid://shopify/Product/15495088013697	ok	LF606 Faltbare 4K-Drohne für Luftaufnahmen
+gid://shopify/Product/15496431567233	nicht-versendbar	Mini-Koffer-Drohne mit Fernbedienung
+gid://shopify/Product/15498667917697	ok	Faltbarer Quadrocopter
+gid://shopify/Product/16766003478919	nicht-versendbar	Ladegerät-Set für 4- bzw. 8-Lithiumbatterien
+gid://shopify/Product/15460660380033	ok	Mini Quadcopter mit Dual-Kamera
