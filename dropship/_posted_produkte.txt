@@ -875,3 +875,6 @@ slug:fusswarmer-schnell-bequem
 name:einwegohrsteckerschussgerät
 pid:16770786296199
 slug:einweg-ohrstecker-schussgerat
+name:eieröffnerausedelstahlmiteiertrenner
+pid:16771707666823
+slug:eieroffner-aus-edelstahl-mit-eiertrenner
