@@ -34,3 +34,5 @@ Der Gratisversand-Tarif (ab CHF 50) rechnet **nach** dem Rabatt. Bei Mindestwert
 ## Messen / Nachfassen
 - 09.12.2026 09:07 UTC: Code-Einlösungen, Seitenaufrufe, Leck-Regel (taucht FREUND5 auf Gutscheinportalen auf? → Limit senken oder Code abschalten).
 - 02.01.2027: Bilanz nach 30 Tagen (Einlösungen, Kosten CHF 5 × n, Käufe der Werbenden), Entscheid weiter/aus.
+
+- **Nachmessung 09.12.2026 09:20 UTC:** FREUND5 ACTIVE, **0/30 Einlösungen**; beide Seiten veröffentlicht, Fusszeile mit Trustpilot- und Freunde-Link ✓ (`freunde_trustpilot_0312.py pruefen`). Leck-Suche «FREUND5 Gutschein luxestyle» (Firecrawl, Web): 0 Treffer → kein Leck. ShopifyQL `FROM sessions … landing_page_path IN (/pages/freunde-einladen, /pages/freundin-willkommen)` seit 02.12.: 0 Zeilen (keine Landungen; ein Dataset `page_views` gibt es nicht, Fusszeilen-Klicks sind nicht messbar). Befund: Aktion ruht, nichts geändert. Offen aus der Erinnerung: Trustpilot-Profil-Land (Vereinigte Staaten → Schweiz), Betreiber-Klick.
