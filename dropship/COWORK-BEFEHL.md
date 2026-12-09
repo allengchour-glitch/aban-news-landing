@@ -75,7 +75,7 @@ Probelauf ohne Änderung: `… | DRY=1 bash` · Das Skript ist geprüft (`bash -
 ## 🆕 20.10. 16:00 UTC — Fortura-Storno #1027 + «Sichtbarkeit auf Maximum»: was nur DU kannst (5 Klicks, alle klein)
 1. **Mail an Fortura senden (Entwurf liegt in Gmail, Antwort an Frau Gertsch, Betreff «Re: Bestellung LX1027»).** Die Frage: aus welchem Bestand werden Bestellungen über Kundennr. 544341 beliefert —
    nur «Lagerbestand Fortura» oder auch Bazar? Bis zur Antwort rechnet der Shop NUR mit «Lagerbestand Fortura» (minus 1 Puffer). **Wichtig:** Die Lagerstand-Hygiene draftet Fortura-Produkte bei Bestand 0 NICHT,
-   solange `dropship/_fortura_hygiene_pause.txt` «BIS: 2026-10-27» trägt (683 Produkte, 11 Tage vor Halloween). Antwortet Fortura «Bazar wird nicht geliefert» → Datei löschen (die Hygiene darf dann draften);
+   solange `dropship/_fortura_hygiene_pause.txt` «BIS: 2026-10-27» trägt (683 Produkte, 11 Tage vor Halloween). Antwortet Fortura «Bazar wird nicht geliefert» → Datei löschen (die Hygiene darf dann draften) — ✅ ERLEDIGT 09.12.2026: Papini antwortete am 07.12. «ausschliesslich aus dem Bestand Fortura», Datei gelöscht;
    «Bazar wird geliefert» → in `fortura_bestand_sync.mjs` die Spalte auf Total zurückstellen (Rückfrage an mich genügt). **Der Entwurf sagt «Kundin erstattet» — die Erstattung (CHF 46.90, Mastercard) steht in Shopify noch auf «pending».**
 2. **Social-Vorlauf endet So 25.10. 21:00 UTC** (`automation/data/vorlauf_regeln.json`, dein Auftrag «bis Sonntag 22:00»). Container-Ausfälle (15.–18.10.: 88 h ohne einen Post) schützt nur der Metricool-Vorlauf. **Entscheid:** rollierend weiterlaufen
    lassen (7 Tage voraus, gleiche Kadenz, ~520 von 700 Metricool-Einträgen/Monat)? Ja = ich stelle `fenster_ende_utc` auf «rollierend» um.

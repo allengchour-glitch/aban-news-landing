@@ -26,3 +26,6 @@
 - Header-Absender ist nur `info@luxestyle.ch`, ohne Anzeigenamen (in Zoho ist als Name «alleng chour» hinterlegt; die Gmail-Antworten vom 30.10. liefen als «LuxeStyle»). Herr Papini sieht also nur die Adresse.
 - Offen aus dem Oktober, nicht Teil dieser Mail: DPD-Nummer zu LX1031 nie gemeldet; Rechnung 1051158 (CHF 24.30) Zahlstand offen (Betreiber-Anleitung).
 - Auf eine Antwort von Fortura wird nicht automatisch gewartet; sie landet im Zoho-Posteingang (Mail-Check zuerst Zoho).
+
+## Antwort (Nachtrag 09.12.2026)
+- Papini antwortete am 07.12. 08:16 UTC (Zoho 1796631385625014000) und 09:02 UTC (1796634135819004200). **Frage 2 (Bazar): «Sie erhalten Artikel ausschliesslich aus dem Bestand Fortura»** → Bazar wird NICHT geliefert; `dropship/_fortura_hygiene_pause.txt` am 09.12. gelöscht (war seit 27.10. abgelaufen). Frage 1 (Server): Gerät nach Angriff ersetzt, neue Zugangsdaten per Mail (nicht ins Repo); https läuft wieder (09.12. HTTP 200). Bestellschluss: bis 23.12. 12:00 verpackt am selben Tag, Empfehlung 22.12. bestellt = 24.12. geliefert.
