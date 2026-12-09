@@ -698,3 +698,4 @@
 2026-12-09T04:21:01.657Z	luxe-epic-trailer.wav	31.05	mode	cjreel-2409210845491622100	stimme:nein	fehler
 2026-12-09T04:53:47.395Z	luxe-epic-tech.wav	7.86	gadget	cjreel-1394830874448629760	stimme:nein	fehler
 2026-12-09T06:38:45.317Z	luxe-orchestra.wav	21.88	beauty	cjreel-1521769396186918912	stimme:nein	anteil
+2026-12-09T06:57:26.922Z	luxe-epic-hybrid.wav	22.62	gadget	cjreel-8A5D4158-43C8-4AEA-A845-2513FCB93FE8	stimme:nein	fehler
