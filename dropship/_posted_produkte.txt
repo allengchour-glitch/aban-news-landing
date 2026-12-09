@@ -878,3 +878,6 @@ slug:einweg-ohrstecker-schussgerat
 name:eieröffnerausedelstahlmiteiertrenner
 pid:16771707666823
 slug:eieroffner-aus-edelstahl-mit-eiertrenner
+pid:1625684088470384640
+pid:16770145681799
+slug:sprachgesteuertes-usb-nachtlicht-mit-dimmfunkt
