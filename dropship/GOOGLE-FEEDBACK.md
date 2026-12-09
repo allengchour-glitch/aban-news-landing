@@ -1,25 +1,25 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-08T09:59Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-09T08:27Z
 
-Gescannt: 59413 aktive Produkte in 238 Seiten (vollständig), 574 s. Meldungen nur für Shopping Ads (ignoriert): 5141.
+Gescannt: 59729 aktive Produkte in 239 Seiten (vollständig), 2048 s. Meldungen nur für Shopping Ads (ignoriert): 5164.
 
-Rückmeldungs-Abdeckung (21.10.2026): 53487 von 59413 aktiven Produkten (90.0 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 432 / 815, jüngste Rückmeldung 2026-12-08T09:59:19Z.
+Rückmeldungs-Abdeckung (21.10.2026): 53794 von 59729 aktiven Produkten (90.1 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 346 / 812, jüngste Rückmeldung 2026-12-09T07:44:18Z.
 
-## Free-Listings-Blocker: 30
+## Free-Listings-Blocker: 35
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
 | Image processing or experiencing delays | 23 | 0 | – |
-| Image not processed | 3 | 0 | – |
+| Image not processed | 7 | 0 | – |
 | Promotional overlay on image | 2 | 0 | – |
+| Image too small | 2 | 0 | – |
 | Item pending processing | 1 | 0 | – |
-| Image too small | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 31
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 46
 
-- Image under review: 28
-- Title under review: 3
+- Image under review: 30
+- Title under review: 16
 
-Verweildauer (dropship/_google_pruefung_seit.json): 3 länger als 14 Tage, ältestes seit 2026-11-23.
+Verweildauer (dropship/_google_pruefung_seit.json): 4 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
 
 Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in [Free_listings,Shopping_ads]»). Seit 14.10.: bei «Inappropriate image» vermutlich der Meldekontext Demand-Gen-Werbung (eigener Topf unten); für andere Klassen weiter UNBELEGT — Wahrheit = Status je Ziel im Merchant Center.
@@ -28,22 +28,27 @@ Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in
 
 Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
-- Missing shipping info in some countries [LI]: 719
+- Missing shipping info in some countries [LI]: 700
 - Alcoholic beverages [LI]: 4
 
 «Missing shipping info … [LI]»: In Shopify gibt es den Tarif (General profile, Zone «Liechtenstein» CHF 14.90, seit 09.10.), Google hat ihn nicht übernommen — und übernimmt ihn von selbst NIE: QUELLE Shopify Help (help.shopify.com/en/manual/online-sales-channels/google/requirements) «You can import rates to ship your products only to the target country in your Google & YouTube channel» — die automatische Versandübernahme gilt nur für das EINE Zielland (CH). «Versand neu importieren» hilft deshalb nicht (GEMESSEN: 9 Tage seit der Freigabe ohne Wirkung). Optionen (Betreiber): (a) nichts tun — die Schweiz ist nicht betroffen, LI ist ein sehr kleiner Markt; (b) im Merchant Center unter «Versand und Rückgaben» einen Service «Liechtenstein, CHF 14.90» von Hand anlegen — QUELLE Google (support.google.com/merchants/answer/14232591): der Shopify-Sync «may overwrite manual updates from Merchant Center», ob der LI-Service überlebt, ist UNBELEGT. NICHT das Land aus dem Shopify-Markt entfernen — LI ist Lieferland. Wirkung = diese Zahl beim nächsten Scan.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 292
+- Inappropriate image: 290
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 75
-- Personalized advertising: legal restrictions: 17
+- Personalized advertising: personal hardships: 76
+- Personalized advertising: legal restrictions: 11
 - Personalized advertising: Identity and belief: 3
+
+## Meldungen anderer Kanal-Apps (kein Google-Blocker)
+
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 2
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 1
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
@@ -82,17 +87,22 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 
 - ultraschall-beauty-instrument-silberweiss-pink-d7abfd
 
-### Image not processed (3)
+### Image not processed (7)
 
+- kuchenarmatur-schwarz-matt-aufputz-195648
+- dekokissen-mit-schleife-30-x-45-cm-oder-45-x-4-592512
 - quarzuhr-mit-zeigern-unisex-538240
+- canvas-reisetasche-mit-tragegriff-657024
+- schultertasche-mit-retro-look-d9a8df
 - shopper-mit-print-und-reissverschlussfach-609500
-- strandkleid-mit-taillenzug-one-size-724864
+- automatikuhr-mit-skelett-zifferblatt-fur-herre-684224
 
-### Image too small (1)
+### Image too small (2)
 
-- langes-schwarzes-freizeitkleid-f08b63
+- quarzuhr-mit-wechselarmband-fd4a72
+- led-heckscheiben-ambientebeleuchtung-429184
 
-### wartet: Image under review (28) — die ältesten zuerst
+### wartet: Image under review (30) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
@@ -121,11 +131,26 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - 7er-set-kompressions-reisetaschen-616400 (seit 2026-12-05)
 - armbanduhr-480bb6 (seit 2026-12-06)
 - bluetooth-wireless-game-controller-823936 (seit 2026-12-07)
-- atmungsaktives-gestreiftes-kurzarm-poloshirt-628600 (seit 2026-12-08)
+- messengerbag-im-ethno-stil-canvas-f384ef (seit 2026-12-09)
+- quarzuhr-mit-edelstahlband-und-datumsanzeige-210496 (seit 2026-12-09)
+- schwarze-sandalen-mit-schnurung-und-11-5-cm-ab-73153d (seit 2026-12-09)
 
-### wartet: Title under review (3) — die ältesten zuerst
+### wartet: Title under review (16) — die ältesten zuerst
 
 - sketch-marker-set-mit-80-farben-feine-pinselsp-109568 (seit 2026-12-05)
 - ultraschall-beauty-instrument-silberweiss-pink-d7abfd (seit 2026-12-06)
-- winterwarme-pullover-fur-hund-katze-552000 (seit 2026-12-08)
+- canvas-reisetasche-mit-tragegriff-56-cm-873088 (seit 2026-12-09)
+- damen-sweatshirt-fur-hundebesitzerinnen-643648 (seit 2026-12-09)
+- hundehalsband-mit-airtag-schutzhulle-609300 (seit 2026-12-09)
+- hundeheizjacke-mit-usb-anschluss-polyester-608200 (seit 2026-12-09)
+- hundepullover-mit-tiger-muster-529600 (seit 2026-12-09)
+- kinder-smartwatch-mit-gps-ortung-und-kamera-70c9f0 (seit 2026-12-09)
+- led-gesichtsmasken-set-mit-farblicht-278656 (seit 2026-12-09)
+- mechanische-gaming-tastatur-aus-abs-784896 (seit 2026-12-09)
+- reisetasche-aus-oxford-gewebe-mit-schultergurt-2e9997 (seit 2026-12-09)
+- retro-klappziffern-tischuhr-21-cm-410432 (seit 2026-12-09)
+- sofabezug-geometrisch-chenille-180-130-cm-604400 (seit 2026-12-09)
+- stehkragen-halbreissverschluss-fleece-blazer-656700 (seit 2026-12-09)
+- taktisches-hundegeschirr-mit-molle-system-vers-531328 (seit 2026-12-09)
+- teddy-weihnachts-pullover-fur-hund-katze-schne-590592 (seit 2026-12-09)
 

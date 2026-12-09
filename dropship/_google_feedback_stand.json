@@ -1,18 +1,18 @@
 {
- "stand": "2026-12-08T09:59Z",
- "gescannt": 59413,
- "seiten": 238,
+ "stand": "2026-12-09T08:27Z",
+ "gescannt": 59729,
+ "seiten": 239,
  "vollstaendig": true,
- "blocker": 30,
+ "blocker": 35,
  "klassen": {
   "Image processing or experiencing delays": 23,
-  "Image not processed": 3,
+  "Image not processed": 7,
   "Promotional overlay on image": 2,
-  "Item pending processing": 1,
-  "Image too small": 1
+  "Image too small": 2,
+  "Item pending processing": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 5141,
+ "anzeigen_meldungen": 5164,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
@@ -47,22 +47,30 @@
    "ultraschall-beauty-instrument-silberweiss-pink-d7abfd"
   ],
   "Image not processed": [
+   "kuchenarmatur-schwarz-matt-aufputz-195648",
+   "dekokissen-mit-schleife-30-x-45-cm-oder-45-x-4-592512",
    "quarzuhr-mit-zeigern-unisex-538240",
+   "canvas-reisetasche-mit-tragegriff-657024",
+   "schultertasche-mit-retro-look-d9a8df",
    "shopper-mit-print-und-reissverschlussfach-609500",
-   "strandkleid-mit-taillenzug-one-size-724864"
+   "automatikuhr-mit-skelett-zifferblatt-fur-herre-684224"
   ],
   "Image too small": [
-   "langes-schwarzes-freizeitkleid-f08b63"
+   "quarzuhr-mit-wechselarmband-fd4a72",
+   "led-heckscheiben-ambientebeleuchtung-429184"
   ]
  },
- "andere_apps": {},
+ "andere_apps": {
+  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 2,
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 1
+ },
  "nur_ausland": {
-  "Missing shipping info in some countries [LI]": 719,
+  "Missing shipping info in some countries [LI]": 700,
   "Alcoholic beverages [LI]": 4
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 75,
-  "Personalized advertising: legal restrictions": 17,
+  "Personalized advertising: personal hardships": 76,
+  "Personalized advertising: legal restrictions": 11,
   "Personalized advertising: Identity and belief": 3
  },
  "ziel_leer": {},
@@ -101,7 +109,6 @@
    "umstands-maxikleid-mit-schnurung-perlen-619400",
    "multifunktionales-c-formiges-schwangerschaftsk-846400",
    "multifunktionales-kissen-fur-schwangerschaft-u-315072",
-   "elektrisches-nagelfraser-set-628000",
    "portabler-luftreifenpumpe-064960",
    "warmebehandlung-fur-arme-und-ellenbogen-607500",
    "umstands-strickkleid-mit-halbem-rollkragen-611700",
@@ -146,7 +153,9 @@
    "schwangerschaftskissen-in-schmetterlingsform-b89a59",
    "u-formiges-schwangerschaftskissen-taillenstutz-204416",
    "elektrisches-microneedling-gerat-fur-die-hautp-649536",
-   "seitliches-schwangerschaftskissen-mit-blattmus-135232"
+   "seitliches-schwangerschaftskissen-mit-blattmus-135232",
+   "stillkissen-in-u-form-205120",
+   "seitenschlaferkissen-mit-baumwollfullung-30x57-656000"
   ],
   "Personalized advertising: legal restrictions": [
    "thermohose-mit-knieschutz-618600",
@@ -159,13 +168,7 @@
    "edelstahl-ruhrspaten-fur-maische-und-wurze-168000",
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
    "elastisches-seidenhemd-fur-herren-langarmlig-619500",
-   "lassige-shirtjacke-mit-blau-weissem-karomuster-607300",
-   "kosmetiktasche-mit-verstellbaren-fachern-744512",
-   "handkurbel-kaffeemuhle-fur-zuhause-672700",
-   "wabi-sabi-style-carbonisierte-distressed-fruch-609700",
-   "spitzenkleid-mit-blumenmuster-e4dbb8",
-   "herbstliches-hemdblusenkleid-mit-reverskragen-623800",
-   "damenkleid-fur-ramadan-und-festliche-anlasse-979520"
+   "lassige-shirtjacke-mit-blau-weissem-karomuster-607300"
   ],
   "Personalized advertising: Identity and belief": [
    "sakyamuni-buddha-statue-dekoration-b981c3",
@@ -174,8 +177,8 @@
   ]
  },
  "wartet": {
-  "Image under review": 28,
-  "Title under review": 3
+  "Image under review": 30,
+  "Title under review": 16
  },
  "handles_wartet": {
   "Image under review": [
@@ -206,16 +209,31 @@
    "induktionsnachtlicht-led-plexiglas-druckknopf-edbd08",
    "retro-led-lampe-mit-usb-ladefunktion-004416",
    "armbanduhr-480bb6",
-   "atmungsaktives-gestreiftes-kurzarm-poloshirt-628600"
+   "messengerbag-im-ethno-stil-canvas-f384ef",
+   "schwarze-sandalen-mit-schnurung-und-11-5-cm-ab-73153d",
+   "quarzuhr-mit-edelstahlband-und-datumsanzeige-210496"
   ],
   "Title under review": [
+   "mechanische-gaming-tastatur-aus-abs-784896",
    "sketch-marker-set-mit-80-farben-feine-pinselsp-109568",
    "ultraschall-beauty-instrument-silberweiss-pink-d7abfd",
-   "winterwarme-pullover-fur-hund-katze-552000"
+   "led-gesichtsmasken-set-mit-farblicht-278656",
+   "taktisches-hundegeschirr-mit-molle-system-vers-531328",
+   "hundehalsband-mit-airtag-schutzhulle-609300",
+   "hundeheizjacke-mit-usb-anschluss-polyester-608200",
+   "hundepullover-mit-tiger-muster-529600",
+   "damen-sweatshirt-fur-hundebesitzerinnen-643648",
+   "canvas-reisetasche-mit-tragegriff-56-cm-873088",
+   "teddy-weihnachts-pullover-fur-hund-katze-schne-590592",
+   "stehkragen-halbreissverschluss-fleece-blazer-656700",
+   "reisetasche-aus-oxford-gewebe-mit-schultergurt-2e9997",
+   "sofabezug-geometrisch-chenille-180-130-cm-604400",
+   "kinder-smartwatch-mit-gps-ortung-und-kamera-70c9f0",
+   "retro-klappziffern-tischuhr-21-cm-410432"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 292
+  "Inappropriate image": 290
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -339,6 +357,7 @@
    "stilvolle-frauen-tasche-248512",
    "aromatherapie-box-e59a5e",
    "kabelloses-vertikal-ladegerat-fur-smartphones-412288",
+   "retro-design-kissen-240320",
    "aroma-diffuser-mit-flammen-simulation-611000",
    "4d-netz-badewannenkissen-mit-7-saugnapfen-804352",
    "leichtes-jagd-stuhl-630400",
@@ -408,6 +427,7 @@
    "katzenminze-spielzeug-mit-saugnapf-238784",
    "yoga-fitnessband-mit-fusspedal-364288",
    "keramik-tiki-tasse-fur-cocktails-088704",
+   "kuhlendes-memory-schaum-kissen-604500",
    "duschvorhang-mit-totenkopfmuster-638144",
    "hautanhangsel-entferner-089664",
    "titanstahlring-mit-roboter-alien-design-633100",
@@ -420,7 +440,6 @@
    "auto-motor-start-und-innenreinigungspistole-635200",
    "ghost-magic-book-nachtlicht-623900",
    "jack-o-lantern-licht-mit-projektion-609700",
-   "nordische-minimallampen-design-fur-innen-und-a-636800",
    "glitzer-mesh-kleid-mit-grosser-schleife-629100",
    "holzstruktur-luftbefeuchter-300-ml-271cba",
    "pvc-hundeskelett-modell-639400",
@@ -462,7 +481,6 @@
    "rucksack-mit-lowen-gesicht-804480",
    "outdoor-reiserucksack-50-l-5fea39",
    "taktischer-rucksack-45-l-oxford-schwarz-4e004c",
-   "taktischer-outdoor-rucksack-tarnmuster-20-35-l-ed63f3",
    "outdoor-rucksack-36-55-l-camouflage-b5c2d3",
    "camouflage-multifunktions-rucksack-aus-wasserd-7fd64b",
    "trocken-nass-trennrucksack-fur-outdoor-trainin-617200",
@@ -489,14 +507,12 @@
    "g45-schlusselanhanger-1-4-massstab-634100",
    "keramische-butterlampe-rot-633300",
    "auto-luftpumpe-mit-stromversorgung-605600",
-   "wasserdichte-gartenpfeilerlampe-fur-wege-und-t-619900",
    "pvc-neon-led-board-fur-kaffee-werbung-610600",
    "glas-nachtlicht-mit-led-sternlicht-617400",
    "verstellbare-nachttischlampe-aus-bambus-und-ho-607200",
    "aroma-diffusor-fur-zuhause-0c5516",
    "avocado-mini-spruhbefeuchter-mit-nachtlicht-391296",
    "led-rotlicht-gesichtsmasken-gerat-fur-zu-hause-601600",
-   "ems-gesichtsslimming-und-v-line-formgerat-616300",
    "mikrostrom-gesichtspflegegerat-278016",
    "3d-druck-nachtlicht-drache-7ad865",
    "nordische-tischlampe-mit-dimmfunktion-und-blue-657216",
@@ -506,24 +522,24 @@
    "solarlicht-sensorleuchte-fur-aussenbereich-503872",
    "rotierendes-wasserwellen-projektionsnachtlicht-413440",
    "vertikale-pen-maus-4-tasten-1600-dpi-2-4-ghz-36b3fc",
+   "wassergetriebene-rotationsreinigungsburste-3c3f9f",
    "aufladbarer-vibrierender-gesichts-massage-boar-1a5b4e",
    "faltbarer-camping-holzofen-aus-edelstahl-27840b",
-   "weihnachtselfen-kleid-fur-damen-629300",
-   "bodycon-partykleid-mit-ruckenteil-spaghettitra-186240",
-   "licht-und-bluetooth-speaker-weihnachtsbaum-gla-610700"
+   "schlossoffnungswerkzeug-mit-feder-be1dc1",
+   "weihnachtselfen-kleid-fur-damen-629300"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 59413,
-  "leer": 53487,
-  "leer_prozent": 90.0,
-  "frisch_24h": 432,
-  "frisch_72h": 815,
-  "juengste": "2026-12-08T09:59:19Z"
+  "gescannt": 59729,
+  "leer": 53794,
+  "leer_prozent": 90.1,
+  "frisch_24h": 346,
+  "frisch_72h": 812,
+  "juengste": "2026-12-09T07:44:18Z"
  },
- "dauer_s": 574,
- "wartet_summe": 31,
+ "dauer_s": 2048,
+ "wartet_summe": 46,
  "wartet_ueber_tage": 14,
- "wartet_ueber": 3,
+ "wartet_ueber": 4,
  "wartet_aeltestes": "2026-11-23"
 }
