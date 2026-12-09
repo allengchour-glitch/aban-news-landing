@@ -164,13 +164,16 @@ still_gestorben() {
 # Container-Neustart (Log VOR dem Container-Start beschrieben, nach der letzten START-Marke weder FERTIG noch PAUSE), darf JEDER Neustart
 # fortsetzen — bis 12×/Tag statt der 3× von still_gestorben (4 Starts am 01.12. ohne Fortschritt, dann waren die Versuche verbraucht, der
 # Stempel stand seit 23.11.). Ohne Zwischenstand tut die Funktion nichts: das Tor bleibt für alle anderen Fälle wie es war.
+# 09.12.2026: «Lauf beendet» heisst NUR die Schlusszeile «FERTIG waffen-guard <modus>» des Aufruf-Blocks. Der Wächter druckt vorab selbst
+# «FERTIG: n aus dem Google-Kanal …» (Zubehör-Teil); das Muster (FERTIG|PAUSE) hielt damit jeden im Neustart gestorbenen Voll-Lauf für beendet
+# (08.12. 21:10 UTC, Stempel stand seit 01.12.). Gegenprobe: automation/uw_fortsetzen_test.sh (Fall A).
 uw_fortsetzen() {
   local log="$1" ck="${UW_CKPT:-/tmp/waffen_voll_ckpt.json}" boot z n
   { [ -f "$log" ] && [ -s "$ck" ]; } || return 1
   [ -n "$(find "$ck" -mmin -2880 2>/dev/null)" ] || return 1
   boot=$(( $(date +%s) - $(cut -d. -f1 /proc/uptime) ))
   [ "$(stat -c %Y "$log")" -lt "$boot" ] || return 1
-  letzter_lauf "$log" | grep -qE "^([0-9:]{8} |[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]{8,12}Z )?(FERTIG|PAUSE)" && return 1
+  letzter_lauf "$log" | grep -qE "^([0-9:]{8} |[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]{8,12}Z )?(FERTIG waffen-guard|PAUSE)" && return 1
   z="/tmp/_fortgesetzt_$(basename "$log" .log)_$(date -u +%Y%m%d)"
   n=$(cat "$z" 2>/dev/null); case "$n" in (''|*[!0-9]*) n=0 ;; esac
   [ "$n" -lt 12 ] || return 1

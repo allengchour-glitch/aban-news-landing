@@ -62,6 +62,13 @@
 
 
 
+## 🔫 Waffen-Volllauf blieb nach dem Neustart liegen: eine «FERTIG:»-Zeile mitten im Lauf ist keine Schlusszeile (09.12.2026 ~04:30 UTC, Keepalive-Zeile «WAFFEN-VOLLLAUF überfällig: letzter Lauf 01.12.»)
+
+- **Befund (GEMESSEN):** Der Voll-Lauf vom 08.12. 21:10 UTC starb im Container-Neustart bei Seite 50 von rund 574 (Zwischenstand `/tmp/waffen_voll_ckpt.json` war da). `uw_fortsetzen` und `still_gestorben` hielten ihn für beendet, weil der Wächter vorab selbst «FERTIG: 0 aus dem Google-Kanal …» druckt (Zubehör-Teil) und das Tor jede Zeile mit `^FERTIG` als Schluss las. Der Stempel `dropship/_waffen_voll_stand.txt` stand seit 01.12. (Waffengesetz-Wächter 8 Tage ohne Volllauf).
+- **Getan:** `uw_fortsetzen` (in `automation/fixer_keepalive.sh`) zählt nur noch die Schlusszeile «FERTIG waffen-guard …» des Aufruf-Blocks oder PAUSE als Ende (Datei per Atomtausch ersetzt; wirkt ab dem nächsten Aufseher-Start). Gegenprobe `automation/uw_fortsetzen_test.sh`: alte Fassung Fall A rot, neue 4/4 grün. Die eine maskierende Zeile im Live-Log in «Zwischenstand:» umbenannt (Datei-Alter erhalten), damit auch der LAUFENDE Aufseher fortsetzt (mit Kopie gegen alte und neue Funktion: rc 0).
+- **Lehre:** Ein Ende-Test auf `^FERTIG` taugt nur, wenn der Wächter selbst nie «FERTIG» druckt. Schlusszeilen brauchen einen Marker, den nur der Aufruf-Block schreibt (bei Exit 0). Offen: die übrigen Tageswächter mit `still_gestorben` auf Vorab-«FERTIG» im eigenen Output prüfen.
+- **Offen:** nach dem nächsten Aufseher-Zyklus prüfen, dass `START … voll` neu im Log steht und der Lauf mit «FERTIG waffen-guard voll» endet (Stempel dann heute); sonst bleibt die Keepalive-Zeile «WAFFEN-VOLLLAUF» stehen.
+
 ## 🛩️ #1060 GT3MINI-Drohne: bei CJ keine Versandlinie in die Schweiz — Produkt raus, Ersatz je Bestellung (Betreiber 08.12.2026 ~21:00 UTC: «1060», dann «bitte drohne für kunde»)
 
 - **Befund (GEMESSEN):** Bestellung #1060 (CHF 53.71, bezahlt 20:38 UTC, Erstbestellung, CH) = Akku-Drohne `CJ-2611040949101629800`. `freightCalculate` CN→CH UND CN→DE: **0 Optionen für alle drei Varianten** (Kontrolle: eine Uhr gleichzeitig 7 Optionen), `stock/queryByVid`: nur China-Lager (Fabrikbestand, kein CJ-Lager). Der Automat meldete zuerst «3 CJ-Varianten, Shop ohne Variante» (Bildvergleich uneinig, Gemini 402) — der eigentliche Grund war die fehlende Linie. Das Produkt stand ACTIVE, weil die Risikoklasse-0-Prüfung (`cj_risiko_klasse`, Guard `KLASSE_MAX`) es noch nicht erreicht hatte: 205 aktive Drohnen-Produkte, nur 24 mit «ok» im Prüfbuch, 30 schon «nicht-versendbar». Der Aufseher-Lauf (`/tmp/cj_versand_ch_guard.py`) arbeitet die Klasse 0 vor Klasse 1/2 ab.
