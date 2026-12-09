@@ -1,4 +1,4 @@
-# Klassen-Kontrolle (VOLLSCAN, 59425 aktive Produkte)
+# Klassen-Kontrolle (VOLLSCAN, 60119 aktive Produkte)
 
 > Gemessen AM OBJEKT mit tag-toleranten Mustern, nicht ueber die Shopify-Suche.
 > Eine Klassenzahl gilt nur fuer die Form, mit der man gesucht hat — deshalb dieser Lauf.
@@ -29,7 +29,7 @@ Vollstaendige Liste: `dropship/_klassen/mess-versprechen-an-wearables.txt`
 
 - `15479417766273` KT80 Smartwatch mit HD-Display & Bluetooth-Anrufen
 
-## Auswahl-Versprechen bei EINER Variante — 196
+## Auswahl-Versprechen bei EINER Variante — 192
 
 Der Text beschreibt das CJ-Listing, nicht was wir verkaufen (Lehre 27.08.).
 
@@ -48,7 +48,6 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 - `15448801509761` Matter Lipliner
 - `15448837030273` Pizza- und Teigrädchen aus Kunststoff
 - `15448890245505` Digitaler Kalenderwecker mit Medikamenten-Erinnerung
-- `15448912363905` Aromatherapie-Uhrenarmband aus Metall
 - `15448948375937` Weihnachts-Plüschtier mit Sound für Hunde & Katzen
 - `15448960139649` Ausziehbares Staufach für Mittelkonsole
 - `15449057165697` Lockeres Sport-Top für Damen
@@ -62,5 +61,6 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 - `15450258145665` Handgenähtes Lenkradbezug Modifiziert
 - `15450831585665` Perlen Armreif vergoldet, Vintage-Stil
 - `15451640398209` Dynamische Reflexion Keramik-Kaffeetasse
-- … und 171 weitere
+- `15453623910785` Eleganter Valentinstag-Ring im Quadrat-Design
+- … und 167 weitere
 
