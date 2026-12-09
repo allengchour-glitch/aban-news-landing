@@ -406,3 +406,6 @@
 2026-12-08	gid://shopify/Product/16769400471943	natel	Handheld-Stabilisator für Smartphones
 2026-12-08	gid://shopify/Product/16769657635207	natel	Fahrrad-Lenkertasche mit Handyfach · 6,2″
 2026-12-08	gid://shopify/Product/16769536622983	finken	Baumwoll-Hausschuhe mit Hasenohren
+2026-12-09	gid://shopify/Product/16775528186247	natel	Schraubendreher-Set für Brillen & Handy
+2026-12-09	gid://shopify/Product/16775636812167	natel	Handy-Reparaturset · 38-in-1 Schraubendreher
+2026-12-09	gid://shopify/Product/16775790952839	trottinett	Lenkergriffe für E-Scooter mit Blinklichtern
