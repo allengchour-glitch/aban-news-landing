@@ -25286,3 +25286,6 @@ gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/6011
 gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/60118753116551	Set2	Set 2	2026-12-09T09:37Z
 gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/60118753149319	Set3	Set 3	2026-12-09T09:37Z
 gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/60118753182087	Set4	Set 4	2026-12-09T09:37Z
+gid://shopify/Product/16740779295111	Menge	gid://shopify/ProductOptionValue/60118766551431	1PCS	1 Stück	2026-12-09T09:42Z
+gid://shopify/Product/16740779295111	Menge	gid://shopify/ProductOptionValue/60118766584199	4PCS	4 Stück	2026-12-09T09:42Z
+gid://shopify/Product/16740779295111	Menge	gid://shopify/ProductOptionValue/60118766616967	8PCS	8 Stück	2026-12-09T09:42Z

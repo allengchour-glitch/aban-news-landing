@@ -6,13 +6,13 @@
 
 ## Zahlen
 
-- Produkte gesehen: **54'617**
-- Optionen mit englischen Werten (Kandidaten): 1'507
+- Produkte gesehen: **55'214**
+- Optionen mit englischen Werten (Kandidaten): 1'531
 - Optionen übersetzt: **3** · Werte übersetzt: **6**
-- Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'343
+- Optionen nur codebereinigt: 1
+- Werte mit unbekanntem Wort (unverändert): 4'516
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 36
+- übersprungen «kleidungsstueck-im-wert»: 37
 - übersprungen «kollision-nach-uebersetzung»: 30
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -95,5 +95,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 155, `powder` 106, `french` 84, `core` 79, `elegant` 74, `size` 70, `high` 66, `one` 61, `cherry` 57, `shell` 50, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 44, `chain` 40, `lotus` 39, `inner` 38, `(insole` 36, `color` 34, `avocado` 34, `×` 33, `basic` 33, `space` 33, `carbon` 32, `tc` 31, `li` 31, `of` 30, `end` 30, `blossom` 29, `star` 28, `opp` 28, `intergold` 28, `plush` 27, `tea` 26, `weiß` 26, `gel` 26, `stickers` 26, `to` 25, `happy` 25, `gun` 24, `two` 24, `you` 24, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `⟨satzbau:menge-vor-nomen⟩` 22, `crown` 22, `love` 21, `inside` 21, `light` 20, `2er` 20, `three` 20, `no` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `rabbit` 20, `cool` 19
+`⟨satzbau:adjektiv-vor-nomen⟩` 164, `powder` 111, `inner` 92, `french` 84, `core` 79, `elegant` 74, `size` 70, `high` 67, `one` 61, `cherry` 57, `diamond` 51, `shell` 50, `four` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 40, `lotus` 39, `(insole` 36, `color` 34, `avocado` 34, `carbon` 34, `basic` 34, `×` 33, `space` 33, `tc` 31, `li` 31, `of` 30, `end` 30, `blossom` 29, `star` 28, `opp` 28, `intergold` 28, `weiß` 27, `plush` 27, `tea` 26, `gel` 26, `stickers` 26, `two` 25, `to` 25, `happy` 25, `gun` 24, `you` 24, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `light` 22, `⟨satzbau:menge-vor-nomen⟩` 22, `crown` 22, `three` 21, `love` 21, `inside` 21, `2er` 20, `milk` 20, `no` 20, `deer` 20, `titanium` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20
 

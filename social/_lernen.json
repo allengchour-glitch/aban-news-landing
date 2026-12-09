@@ -1,22 +1,22 @@
 {
-  "stand": "2026-12-08T20:13:21.741Z",
+  "stand": "2026-12-09T04:14:53.235Z",
   "methode": "Score je Post am Median seines Kanals+Formats (±21 Tage) gemessen, rel = (Score+5)/(Median+5), ln(rel) gekappt bei ×8; Gewicht = exp(Σ ln(rel) / (n + 3)) — Bayes-Glättung Richtung Durchschnitt (1.0). n = Inhalte (ein Reel auf IG und TikTok zählt einmal). belastbar ab n ≥ 3. «hooks» (liest der Reel-Motor) enthält NUR belastbare Hooks, Wert = vorsprung auf ln-Skala (0 = Durchschnitt, <0 schwächer); nicht gelistete Hooks zählen dort 0 = neutral. Posts unter 24 h zählen nicht. 08.12.2026: TikTok-ln(rel) aus der mittleren Sehdauer (Metricool averageTimeWatched; Aufrufe sind dort flach) statt aus den Aufrufen, wo sie vorliegt (≥ 100 Aufrufe), Verhältnis zum Median der TikTok-Posts gleicher Art (Video/Foto, ±21 Tage); Kanäle aus «lernbasis.signal_kanaele» mit Median-Score < 20 (Pinterest) zählen in keinem Gewicht und sind nie belastbar. «score», «formate» und «quelle_je_kanal» bleiben Aufrufe-Scores.",
   "fenster_tage": 90,
   "k_glaettung": 3,
   "min_n": 3,
   "beobachtungen": {
-    "instagram": 283,
-    "tiktok": 173,
+    "instagram": 285,
+    "tiktok": 174,
     "pinterest": 472,
-    "facebook": 107,
+    "facebook": 108,
     "youtube": 100,
-    "zu_jung": 5
+    "zu_jung": 7
   },
-  "inhalte": 573,
-  "posts": 1135,
+  "inhalte": 576,
+  "posts": 1139,
   "musik_verlauf": {
-    "zeilen": 693,
-    "verknuepfte_inhalte": 114
+    "zeilen": 697,
+    "verknuepfte_inhalte": 115
   },
   "quellen_fehler": [],
   "hooks": {
@@ -24,7 +24,7 @@
     "Für die Katze, die alles darf": 0.406,
     "Kennst du das schon?": 0.278,
     "Neu bei LuxeStyle": 0.257,
-    "Wusstest du das schon?": 0.228,
+    "Wusstest du das schon?": 0.227,
     "Licht an, Stimmung an": 0.165,
     "Warum hat das niemand früher gebaut?": 0.158,
     "Dein Zuhause, gemütlicher": 0.14,
@@ -54,9 +54,9 @@
     },
     "Dreifach-Ladegerät": {
       "n": 1,
-      "gewicht": 1.57,
-      "vorsprung": 0.452,
-      "median_rel": 6.1,
+      "gewicht": 1.59,
+      "vorsprung": 0.464,
+      "median_rel": 6.41,
       "belastbar": false
     },
     "Für die Katze, die alles darf": {
@@ -68,16 +68,16 @@
     },
     "Dumpling-Maschine": {
       "n": 1,
-      "gewicht": 1.44,
-      "vorsprung": 0.362,
-      "median_rel": 4.25,
+      "gewicht": 1.45,
+      "vorsprung": 0.372,
+      "median_rel": 4.43,
       "belastbar": false
     },
     "Lenkrad-Tisch": {
       "n": 1,
-      "gewicht": 1.38,
-      "vorsprung": 0.325,
-      "median_rel": 3.67,
+      "gewicht": 1.41,
+      "vorsprung": 0.344,
+      "median_rel": 3.96,
       "belastbar": false
     },
     "Echt getragen, nicht im Studio fotografiert.": {
@@ -96,9 +96,9 @@
     },
     "Gemüsebrett mit Sieb": {
       "n": 1,
-      "gewicht": 1.33,
-      "vorsprung": 0.284,
-      "median_rel": 3.11,
+      "gewicht": 1.34,
+      "vorsprung": 0.29,
+      "median_rel": 3.19,
       "belastbar": false
     },
     "Kennst du das schon?": {
@@ -111,8 +111,8 @@
     "Metall-Holzplatten-Griff": {
       "n": 1,
       "gewicht": 1.31,
-      "vorsprung": 0.274,
-      "median_rel": 2.99,
+      "vorsprung": 0.273,
+      "median_rel": 2.98,
       "belastbar": false
     },
     "Waben Katzenstreu-Matte": {
@@ -139,16 +139,23 @@
     "Dumpling-Former": {
       "n": 1,
       "gewicht": 1.27,
-      "vorsprung": 0.241,
-      "median_rel": 2.62,
+      "vorsprung": 0.239,
+      "median_rel": 2.6,
       "belastbar": false
     },
     "Wusstest du das schon?": {
-      "n": 25,
+      "n": 26,
       "gewicht": 1.26,
-      "vorsprung": 0.228,
-      "median_rel": 1.2,
+      "vorsprung": 0.227,
+      "median_rel": 1.21,
       "belastbar": true
+    },
+    "Wassersäulen, die leuchten. Der LED-Wasser-Speaker lässt far": {
+      "n": 1,
+      "gewicht": 1.25,
+      "vorsprung": 0.221,
+      "median_rel": 2.43,
+      "belastbar": false
     },
     "Salon-Feeling zuhause": {
       "n": 1,
@@ -157,18 +164,18 @@
       "median_rel": 2.3,
       "belastbar": false
     },
-    "Wassersäulen, die leuchten. Der LED-Wasser-Speaker lässt far": {
-      "n": 1,
-      "gewicht": 1.22,
-      "vorsprung": 0.203,
-      "median_rel": 2.25,
-      "belastbar": false
-    },
     "Entferner für Rasenmäher": {
       "n": 1,
       "gewicht": 1.22,
-      "vorsprung": 0.2,
-      "median_rel": 2.22,
+      "vorsprung": 0.198,
+      "median_rel": 2.21,
+      "belastbar": false
+    },
+    "Wasser, das zu schweben scheint. Beim Anti-Gravitations-Duft": {
+      "n": 1,
+      "gewicht": 1.22,
+      "vorsprung": 0.198,
+      "median_rel": 2.21,
       "belastbar": false
     },
     "Mandoline": {
@@ -178,18 +185,11 @@
       "median_rel": 2.08,
       "belastbar": false
     },
-    "Wasser, das zu schweben scheint. Beim Anti-Gravitations-Duft": {
-      "n": 1,
-      "gewicht": 1.2,
-      "vorsprung": 0.179,
-      "median_rel": 2.05,
-      "belastbar": false
-    },
     "Kleiner Cartoon-Dampfer": {
       "n": 1,
-      "gewicht": 1.19,
-      "vorsprung": 0.175,
-      "median_rel": 2.01,
+      "gewicht": 1.18,
+      "vorsprung": 0.169,
+      "median_rel": 1.96,
       "belastbar": false
     },
     "Licht an, Stimmung an": {
@@ -202,8 +202,8 @@
     "Verstellbarer Messbecher": {
       "n": 1,
       "gewicht": 1.17,
-      "vorsprung": 0.16,
-      "median_rel": 1.9,
+      "vorsprung": 0.158,
+      "median_rel": 1.88,
       "belastbar": false
     },
     "Warum hat das niemand früher gebaut?": {
@@ -217,7 +217,21 @@
       "n": 1,
       "gewicht": 1.17,
       "vorsprung": 0.156,
-      "median_rel": 1.87,
+      "median_rel": 1.86,
+      "belastbar": false
+    },
+    "Zucchini wird zu Spiralen. Der 3-in-1 Gemüsehobel hobelt, sc": {
+      "n": 1,
+      "gewicht": 1.17,
+      "vorsprung": 0.154,
+      "median_rel": 1.85,
+      "belastbar": false
+    },
+    "Knoblauch und Zwiebeln per Druck hacken: der Knoblauch- und": {
+      "n": 1,
+      "gewicht": 1.16,
+      "vorsprung": 0.151,
+      "median_rel": 1.83,
       "belastbar": false
     },
     "Multifunktional": {
@@ -262,25 +276,11 @@
       "median_rel": 1.6,
       "belastbar": false
     },
-    "Zucchini wird zu Spiralen. Der 3-in-1 Gemüsehobel hobelt, sc": {
-      "n": 1,
-      "gewicht": 1.12,
-      "vorsprung": 0.116,
-      "median_rel": 1.59,
-      "belastbar": false
-    },
     "Eleganter Damenmantel mit Fellkragen": {
       "n": 1,
       "gewicht": 1.12,
       "vorsprung": 0.115,
       "median_rel": 1.59,
-      "belastbar": false
-    },
-    "Knoblauch und Zwiebeln per Druck hacken: der Knoblauch- und": {
-      "n": 1,
-      "gewicht": 1.12,
-      "vorsprung": 0.113,
-      "median_rel": 1.57,
       "belastbar": false
     },
     "Gemuese-Scheibe": {
@@ -294,14 +294,14 @@
       "n": 1,
       "gewicht": 1.11,
       "vorsprung": 0.104,
-      "median_rel": 1.52,
+      "median_rel": 1.51,
       "belastbar": false
     },
     "Exquisite Herren Quarzuhr": {
       "n": 1,
       "gewicht": 1.11,
-      "vorsprung": 0.103,
-      "median_rel": 1.51,
+      "vorsprung": 0.101,
+      "median_rel": 1.5,
       "belastbar": false
     },
     "Futterflasche": {
@@ -339,11 +339,18 @@
       "median_rel": 1.41,
       "belastbar": false
     },
+    "Nahtloser Bodysuit": {
+      "n": 1,
+      "gewicht": 1.09,
+      "vorsprung": 0.082,
+      "median_rel": 1.39,
+      "belastbar": false
+    },
     "Wireless Ladestation": {
       "n": 1,
       "gewicht": 1.08,
-      "vorsprung": 0.077,
-      "median_rel": 1.36,
+      "vorsprung": 0.078,
+      "median_rel": 1.37,
       "belastbar": false
     },
     "LED-Fahrradtasche": {
@@ -374,6 +381,20 @@
       "median_rel": 1.34,
       "belastbar": false
     },
+    "Brieftasche mit Schloss": {
+      "n": 1,
+      "gewicht": 1.07,
+      "vorsprung": 0.065,
+      "median_rel": 1.3,
+      "belastbar": false
+    },
+    "Augenmaske Teufel": {
+      "n": 1,
+      "gewicht": 1.07,
+      "vorsprung": 0.063,
+      "median_rel": 1.29,
+      "belastbar": false
+    },
     "Haltungs-Korrektor": {
       "n": 1,
       "gewicht": 1.06,
@@ -384,15 +405,15 @@
     "Dein Raum. Neues Licht.": {
       "n": 1,
       "gewicht": 1.06,
-      "vorsprung": 0.056,
-      "median_rel": 1.25,
+      "vorsprung": 0.057,
+      "median_rel": 1.26,
       "belastbar": false
     },
     "Rock mit Pailletten rosa": {
       "n": 1,
       "gewicht": 1.05,
       "vorsprung": 0.047,
-      "median_rel": 1.21,
+      "median_rel": 1.2,
       "belastbar": false
     },
     "Training ohne Studio": {
@@ -409,46 +430,25 @@
       "median_rel": 1.2,
       "belastbar": false
     },
-    "Augenmaske Teufel": {
-      "n": 1,
-      "gewicht": 1.05,
-      "vorsprung": 0.045,
-      "median_rel": 1.2,
-      "belastbar": false
-    },
     "Handyhalterung": {
       "n": 1,
       "gewicht": 1.04,
-      "vorsprung": 0.042,
+      "vorsprung": 0.041,
       "median_rel": 1.18,
-      "belastbar": false
-    },
-    "Brieftasche mit Schloss": {
-      "n": 1,
-      "gewicht": 1.04,
-      "vorsprung": 0.04,
-      "median_rel": 1.17,
-      "belastbar": false
-    },
-    "Nahtloser Bodysuit": {
-      "n": 1,
-      "gewicht": 1.04,
-      "vorsprung": 0.038,
-      "median_rel": 1.16,
       "belastbar": false
     },
     "Herren Sneaker mit 8 cm Plateausohle": {
       "n": 1,
       "gewicht": 1.03,
-      "vorsprung": 0.032,
-      "median_rel": 1.13,
+      "vorsprung": 0.029,
+      "median_rel": 1.12,
       "belastbar": false
     },
     "Ein Wecker. Ein Lichtblick.": {
       "n": 1,
       "gewicht": 1.03,
-      "vorsprung": 0.031,
-      "median_rel": 1.13,
+      "vorsprung": 0.029,
+      "median_rel": 1.12,
       "belastbar": false
     },
     "Sportlicher Herren Hoodie mit Taschen": {
@@ -461,50 +461,43 @@
     "Roter Weihnachtsstrumpf": {
       "n": 1,
       "gewicht": 1.02,
-      "vorsprung": 0.017,
+      "vorsprung": 0.016,
       "median_rel": 1.07,
       "belastbar": false
     },
     "Schamanen Maske mit Hörner": {
       "n": 1,
       "gewicht": 1.01,
-      "vorsprung": 0.009,
-      "median_rel": 1.04,
-      "belastbar": false
-    },
-    "Bauklötze": {
-      "n": 1,
-      "gewicht": 1.01,
-      "vorsprung": 0.009,
+      "vorsprung": 0.008,
       "median_rel": 1.03,
       "belastbar": false
     },
     "Perücke Valentina neon orange": {
       "n": 1,
       "gewicht": 1.01,
-      "vorsprung": 0.008,
+      "vorsprung": 0.007,
       "median_rel": 1.03,
       "belastbar": false
     },
-    "Fressnapf aus Keramik für Haustiere": {
+    "Bauklötze": {
       "n": 1,
       "gewicht": 1.01,
-      "vorsprung": 0.006,
+      "vorsprung": 0.007,
       "median_rel": 1.03,
       "belastbar": false
     },
     "Fächer für Rave wild XL 64 cm": {
       "n": 1,
-      "gewicht": 1.01,
+      "gewicht": 1,
       "vorsprung": 0.005,
       "median_rel": 1.02,
       "belastbar": false
     },
-    "Brustgeschirr mit Leine für Katzen und kleine Hunde": {
+    "Fressnapf aus Keramik für Haustiere": {
       "n": 1,
       "gewicht": 1,
-      "vorsprung": 0.002,
-      "median_rel": 1.01,
+      "vorsprung": 0.005,
+      "median_rel": 1.02,
       "belastbar": false
     },
     "Aroma Diffusor": {
@@ -512,6 +505,13 @@
       "gewicht": 1,
       "vorsprung": 0.002,
       "median_rel": 1.01,
+      "belastbar": false
+    },
+    "Brustgeschirr mit Leine für Katzen und kleine Hunde": {
+      "n": 1,
+      "gewicht": 1,
+      "vorsprung": 0,
+      "median_rel": 1,
       "belastbar": false
     },
     "Kühlmatte für Hunde": {
@@ -535,19 +535,19 @@
       "median_rel": 0.99,
       "belastbar": false
     },
-    "Gesichtsmassagegerät": {
-      "n": 1,
-      "gewicht": 1,
-      "vorsprung": -0.004,
-      "median_rel": 0.99,
-      "belastbar": false
-    },
     "Das eine Teil fürs Wohnzimmer": {
       "n": 3,
       "gewicht": 0.99,
       "vorsprung": -0.005,
       "median_rel": 0.66,
       "belastbar": true
+    },
+    "Gesichtsmassagegerät": {
+      "n": 1,
+      "gewicht": 0.99,
+      "vorsprung": -0.006,
+      "median_rel": 0.98,
+      "belastbar": false
     },
     "Nahtloser Body": {
       "n": 1,
@@ -594,8 +594,8 @@
     "Badezimmer-Teppich": {
       "n": 1,
       "gewicht": 0.98,
-      "vorsprung": -0.024,
-      "median_rel": 0.91,
+      "vorsprung": -0.025,
+      "median_rel": 0.9,
       "belastbar": false
     },
     "Futterspender": {
@@ -607,8 +607,8 @@
     },
     "Tastatur-Maus-Set, USB, kabelgebunden, Rosa": {
       "n": 1,
-      "gewicht": 0.97,
-      "vorsprung": -0.034,
+      "gewicht": 0.96,
+      "vorsprung": -0.036,
       "median_rel": 0.87,
       "belastbar": false
     },
@@ -619,13 +619,6 @@
       "median_rel": 0.87,
       "belastbar": false
     },
-    "Gepolsterter Baby-Overall mit Kapuze": {
-      "n": 1,
-      "gewicht": 0.96,
-      "vorsprung": -0.045,
-      "median_rel": 0.84,
-      "belastbar": false
-    },
     "Kleines Teil, grosse Wirkung": {
       "n": 1,
       "gewicht": 0.96,
@@ -633,10 +626,17 @@
       "median_rel": 0.84,
       "belastbar": false
     },
+    "Gepolsterter Baby-Overall mit Kapuze": {
+      "n": 1,
+      "gewicht": 0.95,
+      "vorsprung": -0.046,
+      "median_rel": 0.83,
+      "belastbar": false
+    },
     "Multifunktionaler Vertikal-Spiralschneider": {
       "n": 1,
       "gewicht": 0.95,
-      "vorsprung": -0.047,
+      "vorsprung": -0.048,
       "median_rel": 0.83,
       "belastbar": false
     },
@@ -657,21 +657,21 @@
     "Kreative Nachrichtentafel": {
       "n": 1,
       "gewicht": 0.94,
-      "vorsprung": -0.059,
-      "median_rel": 0.79,
+      "vorsprung": -0.061,
+      "median_rel": 0.78,
       "belastbar": false
     },
     "Bondi Blue Katzenpullover für Katzen": {
       "n": 1,
-      "gewicht": 0.94,
-      "vorsprung": -0.067,
+      "gewicht": 0.93,
+      "vorsprung": -0.068,
       "median_rel": 0.76,
       "belastbar": false
     },
     "Flanell-Bodysuit mit Kapuze für Babys": {
       "n": 1,
       "gewicht": 0.93,
-      "vorsprung": -0.068,
+      "vorsprung": -0.07,
       "median_rel": 0.76,
       "belastbar": false
     },
@@ -692,8 +692,15 @@
     "Kinder Erdbeer-Halbschuhe": {
       "n": 1,
       "gewicht": 0.92,
-      "vorsprung": -0.083,
+      "vorsprung": -0.084,
       "median_rel": 0.72,
+      "belastbar": false
+    },
+    "Schulterstützkissen": {
+      "n": 1,
+      "gewicht": 0.91,
+      "vorsprung": -0.09,
+      "median_rel": 0.7,
       "belastbar": false
     },
     "Das fehlt in jeder Küche": {
@@ -702,6 +709,13 @@
       "vorsprung": -0.09,
       "median_rel": 0.89,
       "belastbar": true
+    },
+    "Leopard Jumpsuit": {
+      "n": 1,
+      "gewicht": 0.91,
+      "vorsprung": -0.097,
+      "median_rel": 0.68,
+      "belastbar": false
     },
     "Damen Strickpullover mit Herzmuster-Reissverschluss": {
       "n": 1,
@@ -731,6 +745,13 @@
       "median_rel": 0.64,
       "belastbar": false
     },
+    "Funkelnd, leicht und zeitlos.": {
+      "n": 1,
+      "gewicht": 0.89,
+      "vorsprung": -0.112,
+      "median_rel": 0.64,
+      "belastbar": false
+    },
     "Alltag, aber glänzender": {
       "n": 1,
       "gewicht": 0.89,
@@ -745,21 +766,7 @@
       "median_rel": 0.62,
       "belastbar": false
     },
-    "Leopard Jumpsuit": {
-      "n": 1,
-      "gewicht": 0.88,
-      "vorsprung": -0.122,
-      "median_rel": 0.61,
-      "belastbar": false
-    },
     "Bausteine für Kinder": {
-      "n": 1,
-      "gewicht": 0.88,
-      "vorsprung": -0.124,
-      "median_rel": 0.61,
-      "belastbar": false
-    },
-    "Dreifach LED-Makeup-Spiegel mit USB-Ladefunktion": {
       "n": 1,
       "gewicht": 0.88,
       "vorsprung": -0.125,
@@ -780,10 +787,10 @@
       "median_rel": 0.6,
       "belastbar": false
     },
-    "Funkelnd, leicht und zeitlos.": {
+    "Dreifach LED-Makeup-Spiegel mit USB-Ladefunktion": {
       "n": 1,
       "gewicht": 0.88,
-      "vorsprung": -0.13,
+      "vorsprung": -0.131,
       "median_rel": 0.59,
       "belastbar": false
     },
@@ -808,18 +815,11 @@
       "median_rel": 0.54,
       "belastbar": false
     },
-    "Schulterstützkissen": {
-      "n": 1,
-      "gewicht": 0.85,
-      "vorsprung": -0.167,
-      "median_rel": 0.51,
-      "belastbar": false
-    },
     "Tierhülle mit Knopf": {
       "n": 1,
       "gewicht": 0.84,
-      "vorsprung": -0.177,
-      "median_rel": 0.49,
+      "vorsprung": -0.169,
+      "median_rel": 0.51,
       "belastbar": false
     },
     "Küche, aber einfacher": {
@@ -834,6 +834,13 @@
       "gewicht": 0.82,
       "vorsprung": -0.201,
       "median_rel": 0.45,
+      "belastbar": false
+    },
+    "3-Teilig": {
+      "n": 1,
+      "gewicht": 0.81,
+      "vorsprung": -0.207,
+      "median_rel": 0.44,
       "belastbar": false
     },
     "Eine Rose im Glascover mit warmem LED-Licht. In sechs Farben": {
@@ -892,6 +899,13 @@
       "median_rel": 0.24,
       "belastbar": false
     },
+    "Eine Rose, die leuchtet.": {
+      "n": 1,
+      "gewicht": 0.7,
+      "vorsprung": -0.355,
+      "median_rel": 0.24,
+      "belastbar": false
+    },
     "Fitness Leggings": {
       "n": 1,
       "gewicht": 0.7,
@@ -899,18 +913,11 @@
       "median_rel": 0.24,
       "belastbar": false
     },
-    "Eine Rose, die leuchtet.": {
-      "n": 1,
-      "gewicht": 0.68,
-      "vorsprung": -0.393,
-      "median_rel": 0.21,
-      "belastbar": false
-    },
     "Verstellbares Armband": {
       "n": 1,
-      "gewicht": 0.68,
-      "vorsprung": -0.393,
-      "median_rel": 0.21,
+      "gewicht": 0.69,
+      "vorsprung": -0.367,
+      "median_rel": 0.23,
       "belastbar": false
     },
     "Licht im Detail. Entdecke den Sternenlicht-Projektor und prü": {
@@ -922,9 +929,9 @@
     },
     "Krone Seekönigin": {
       "n": 1,
-      "gewicht": 0.65,
-      "vorsprung": -0.433,
-      "median_rel": 0.18,
+      "gewicht": 0.64,
+      "vorsprung": -0.439,
+      "median_rel": 0.17,
       "belastbar": false
     },
     "Hülle mit Ständer": {
@@ -960,56 +967,56 @@
     "gadget": {
       "n": 39,
       "gewicht": 1.25,
-      "vorsprung": 0.222,
+      "vorsprung": 0.225,
       "median_rel": 1.14,
       "belastbar": true
     },
     "beauty": {
       "n": 22,
       "gewicht": 1.2,
-      "vorsprung": 0.186,
+      "vorsprung": 0.185,
       "median_rel": 1.06,
       "belastbar": true
     },
     "haustier": {
-      "n": 54,
-      "gewicht": 1.19,
-      "vorsprung": 0.172,
+      "n": 55,
+      "gewicht": 1.18,
+      "vorsprung": 0.165,
       "median_rel": 1.02,
       "belastbar": true
     },
     "allgemein": {
-      "n": 159,
+      "n": 161,
       "gewicht": 1.11,
-      "vorsprung": 0.104,
+      "vorsprung": 0.102,
       "median_rel": 1.07,
       "belastbar": true
     },
     "kinder": {
       "n": 24,
       "gewicht": 0.99,
-      "vorsprung": -0.008,
+      "vorsprung": -0.009,
       "median_rel": 0.92,
       "belastbar": true
     },
     "kueche": {
       "n": 39,
       "gewicht": 0.94,
-      "vorsprung": -0.063,
+      "vorsprung": -0.062,
       "median_rel": 0.89,
       "belastbar": true
     },
     "home": {
       "n": 120,
-      "gewicht": 0.92,
-      "vorsprung": -0.08,
+      "gewicht": 0.93,
+      "vorsprung": -0.077,
       "median_rel": 0.95,
       "belastbar": true
     },
     "schmuck": {
       "n": 26,
       "gewicht": 0.9,
-      "vorsprung": -0.107,
+      "vorsprung": -0.103,
       "median_rel": 0.95,
       "belastbar": true
     },
@@ -1022,20 +1029,13 @@
     },
     "fitness": {
       "n": 15,
-      "gewicht": 0.82,
-      "vorsprung": -0.202,
+      "gewicht": 0.83,
+      "vorsprung": -0.191,
       "median_rel": 0.95,
       "belastbar": true
     }
   },
   "zeitfenster": {
-    "facebook 21–24": {
-      "n": 10,
-      "gewicht": 1.79,
-      "vorsprung": 0.583,
-      "median_rel": 1.71,
-      "belastbar": true
-    },
     "pinterest 21–24": {
       "n": 39,
       "gewicht": 1.78,
@@ -1044,26 +1044,33 @@
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 2 < 20"
     },
-    "facebook 09–12": {
-      "n": 27,
-      "gewicht": 1.47,
-      "vorsprung": 0.388,
-      "median_rel": 1.21,
+    "facebook 21–24": {
+      "n": 11,
+      "gewicht": 1.76,
+      "vorsprung": 0.565,
+      "median_rel": 1.53,
       "belastbar": true
     },
     "pinterest 03–06": {
       "n": 131,
-      "gewicht": 1.47,
-      "vorsprung": 0.386,
-      "median_rel": 1.2,
+      "gewicht": 1.48,
+      "vorsprung": 0.395,
+      "median_rel": 1.22,
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 2 < 20"
     },
+    "facebook 09–12": {
+      "n": 27,
+      "gewicht": 1.45,
+      "vorsprung": 0.375,
+      "median_rel": 1.16,
+      "belastbar": true
+    },
     "facebook 18–21": {
       "n": 36,
-      "gewicht": 1.35,
-      "vorsprung": 0.302,
-      "median_rel": 1.19,
+      "gewicht": 1.34,
+      "vorsprung": 0.292,
+      "median_rel": 1.18,
       "belastbar": true
     },
     "instagram 12–15": {
@@ -1090,8 +1097,8 @@
     },
     "pinterest 18–21": {
       "n": 54,
-      "gewicht": 1.24,
-      "vorsprung": 0.215,
+      "gewicht": 1.23,
+      "vorsprung": 0.207,
       "median_rel": 1,
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 2 < 20"
@@ -1121,7 +1128,7 @@
     "tiktok 06–09": {
       "n": 26,
       "gewicht": 1.13,
-      "vorsprung": 0.119,
+      "vorsprung": 0.118,
       "median_rel": 0.98,
       "belastbar": true
     },
@@ -1139,33 +1146,47 @@
       "median_rel": 1.27,
       "belastbar": true
     },
-    "instagram 00–03": {
-      "n": 18,
-      "gewicht": 1.05,
-      "vorsprung": 0.049,
-      "median_rel": 1.15,
-      "belastbar": true
-    },
     "pinterest 06–09": {
       "n": 193,
       "gewicht": 1.04,
-      "vorsprung": 0.036,
+      "vorsprung": 0.039,
       "median_rel": 1,
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 2 < 20"
     },
+    "instagram 00–03": {
+      "n": 19,
+      "gewicht": 1.03,
+      "vorsprung": 0.034,
+      "median_rel": 1.09,
+      "belastbar": true
+    },
+    "instagram 18–21": {
+      "n": 56,
+      "gewicht": 1.03,
+      "vorsprung": 0.03,
+      "median_rel": 1.06,
+      "belastbar": true
+    },
     "tiktok 18–21": {
       "n": 64,
       "gewicht": 1.03,
-      "vorsprung": 0.027,
+      "vorsprung": 0.025,
       "median_rel": 1,
       "belastbar": true
     },
     "instagram 15–18": {
       "n": 44,
       "gewicht": 1.01,
-      "vorsprung": 0.009,
-      "median_rel": 0.96,
+      "vorsprung": 0.011,
+      "median_rel": 0.98,
+      "belastbar": true
+    },
+    "instagram 09–12": {
+      "n": 45,
+      "gewicht": 1.01,
+      "vorsprung": 0.01,
+      "median_rel": 0.97,
       "belastbar": true
     },
     "tiktok 15–18": {
@@ -1173,20 +1194,6 @@
       "gewicht": 1.01,
       "vorsprung": 0.006,
       "median_rel": 1.06,
-      "belastbar": true
-    },
-    "instagram 18–21": {
-      "n": 56,
-      "gewicht": 1.01,
-      "vorsprung": 0.005,
-      "median_rel": 1.06,
-      "belastbar": true
-    },
-    "instagram 09–12": {
-      "n": 45,
-      "gewicht": 0.99,
-      "vorsprung": -0.01,
-      "median_rel": 0.97,
       "belastbar": true
     },
     "facebook 12–15": {
@@ -1213,8 +1220,8 @@
     },
     "instagram 06–09": {
       "n": 30,
-      "gewicht": 0.97,
-      "vorsprung": -0.035,
+      "gewicht": 0.98,
+      "vorsprung": -0.023,
       "median_rel": 0.9,
       "belastbar": true
     },
@@ -1225,11 +1232,11 @@
       "median_rel": 0.94,
       "belastbar": true
     },
-    "instagram 21–24": {
-      "n": 38,
-      "gewicht": 0.95,
-      "vorsprung": -0.056,
-      "median_rel": 0.94,
+    "tiktok 21–24": {
+      "n": 21,
+      "gewicht": 0.92,
+      "vorsprung": -0.081,
+      "median_rel": 1,
       "belastbar": true
     },
     "pinterest 00–03": {
@@ -1240,11 +1247,11 @@
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 2 < 20"
     },
-    "tiktok 21–24": {
-      "n": 20,
-      "gewicht": 0.91,
-      "vorsprung": -0.091,
-      "median_rel": 0.99,
+    "instagram 21–24": {
+      "n": 39,
+      "gewicht": 0.9,
+      "vorsprung": -0.1,
+      "median_rel": 0.92,
       "belastbar": true
     },
     "youtube 21–24": {
@@ -1261,6 +1268,13 @@
       "median_rel": 0.87,
       "belastbar": true
     },
+    "facebook 06–09": {
+      "n": 9,
+      "gewicht": 0.8,
+      "vorsprung": -0.218,
+      "median_rel": 0.78,
+      "belastbar": true
+    },
     "facebook 15–18": {
       "n": 9,
       "gewicht": 0.8,
@@ -1274,13 +1288,6 @@
       "vorsprung": -0.264,
       "median_rel": 0.52,
       "belastbar": false
-    },
-    "facebook 06–09": {
-      "n": 9,
-      "gewicht": 0.77,
-      "vorsprung": -0.265,
-      "median_rel": 0.78,
-      "belastbar": true
     },
     "youtube 06–09": {
       "n": 13,
@@ -1312,25 +1319,25 @@
     }
   },
   "formate": {
-    "instagram reel": {
-      "n": 102,
-      "median_score": 38.9
-    },
     "instagram karussell": {
-      "n": 63,
-      "median_score": 12
+      "n": 64,
+      "median_score": 11.5
+    },
+    "instagram reel": {
+      "n": 103,
+      "median_score": 38.2
     },
     "instagram bild": {
       "n": 118,
       "median_score": 15
     },
     "tiktok reel": {
-      "n": 173,
-      "median_score": 266
+      "n": 174,
+      "median_score": 267
     },
     "facebook reel": {
-      "n": 107,
-      "median_score": 11
+      "n": 108,
+      "median_score": 12
     },
     "youtube reel": {
       "n": 100,
@@ -1349,22 +1356,22 @@
     "luxe-epic-sport.wav": {
       "n": 2,
       "gewicht": 1.18,
-      "vorsprung": 0.166,
+      "vorsprung": 0.164,
       "median_rel": 1.51,
       "belastbar": false
     },
     "luxe-epic-elegant.wav": {
       "n": 10,
       "gewicht": 1.18,
-      "vorsprung": 0.163,
-      "median_rel": 1.31,
+      "vorsprung": 0.162,
+      "median_rel": 1.3,
       "belastbar": true
     },
     "luxe-epic-winter.wav": {
       "n": 5,
       "gewicht": 1.1,
-      "vorsprung": 0.093,
-      "median_rel": 1.01,
+      "vorsprung": 0.092,
+      "median_rel": 1,
       "belastbar": true
     },
     "luxe-orchestra.wav": {
@@ -1384,56 +1391,56 @@
     "luxe-epic-herbst.wav": {
       "n": 3,
       "gewicht": 1.08,
-      "vorsprung": 0.074,
+      "vorsprung": 0.073,
       "median_rel": 0.95,
       "belastbar": true
     },
     "luxe-epic-spielerisch.wav": {
       "n": 2,
       "gewicht": 1.02,
-      "vorsprung": 0.017,
+      "vorsprung": 0.016,
       "median_rel": 1.04,
       "belastbar": false
     },
     "luxe-epic-tech.wav": {
       "n": 3,
-      "gewicht": 0.99,
-      "vorsprung": -0.013,
-      "median_rel": 1.02,
-      "belastbar": true
-    },
-    "luxe-epic-hybrid.wav": {
-      "n": 3,
       "gewicht": 0.98,
-      "vorsprung": -0.024,
-      "median_rel": 0.79,
+      "vorsprung": -0.016,
+      "median_rel": 1.02,
       "belastbar": true
     },
     "luxe-epic-fantasy.wav": {
       "n": 11,
       "gewicht": 0.98,
-      "vorsprung": -0.024,
-      "median_rel": 1.04,
+      "vorsprung": -0.025,
+      "median_rel": 1.03,
+      "belastbar": true
+    },
+    "luxe-epic-hybrid.wav": {
+      "n": 3,
+      "gewicht": 0.97,
+      "vorsprung": -0.025,
+      "median_rel": 0.78,
       "belastbar": true
     },
     "luxe-epic-trailer.wav": {
       "n": 5,
       "gewicht": 0.94,
       "vorsprung": -0.059,
-      "median_rel": 1.21,
+      "median_rel": 1.2,
       "belastbar": true
     },
     "luxe-epic-anime.wav": {
       "n": 18,
       "gewicht": 0.92,
-      "vorsprung": -0.081,
+      "vorsprung": -0.082,
       "median_rel": 0.96,
       "belastbar": true
     },
     "luxe-adventure-uplift.wav": {
       "n": 18,
       "gewicht": 0.92,
-      "vorsprung": -0.082,
+      "vorsprung": -0.083,
       "median_rel": 1.02,
       "belastbar": true
     },
@@ -1447,37 +1454,37 @@
     "luxe-epic-glamour.wav": {
       "n": 2,
       "gewicht": 0.89,
-      "vorsprung": -0.114,
+      "vorsprung": -0.115,
       "median_rel": 0.75,
       "belastbar": false
     },
     "luxe-epic-hero.wav": {
-      "n": 11,
-      "gewicht": 0.85,
-      "vorsprung": -0.163,
+      "n": 12,
+      "gewicht": 0.87,
+      "vorsprung": -0.14,
       "median_rel": 0.99,
       "belastbar": true
     },
     "luxe-epic-warm.wav": {
       "n": 2,
       "gewicht": 0.8,
-      "vorsprung": -0.223,
+      "vorsprung": -0.225,
       "median_rel": 0.57,
       "belastbar": false
     }
   },
   "stimme": {
     "ohne Stimme": {
-      "n": 76,
+      "n": 77,
       "gewicht": 1.03,
-      "vorsprung": 0.027,
+      "vorsprung": 0.028,
       "median_rel": 1,
       "belastbar": true
     },
     "mit Stimme": {
       "n": 38,
       "gewicht": 0.89,
-      "vorsprung": -0.116,
+      "vorsprung": -0.117,
       "median_rel": 1,
       "belastbar": true
     }
@@ -1486,36 +1493,29 @@
     "#techschweiz": {
       "n": 26,
       "gewicht": 1.78,
-      "vorsprung": 0.574,
+      "vorsprung": 0.578,
       "median_rel": 1.46,
       "belastbar": true
     },
     "#technik": {
       "n": 26,
       "gewicht": 1.65,
-      "vorsprung": 0.498,
+      "vorsprung": 0.502,
       "median_rel": 1.38,
       "belastbar": true
     },
     "#gadgets": {
       "n": 30,
-      "gewicht": 1.62,
-      "vorsprung": 0.48,
+      "gewicht": 1.63,
+      "vorsprung": 0.486,
       "median_rel": 1.39,
       "belastbar": true
     },
     "#hundeliebe": {
-      "n": 12,
-      "gewicht": 1.54,
-      "vorsprung": 0.432,
-      "median_rel": 1.21,
-      "belastbar": true
-    },
-    "#tierliebe": {
-      "n": 29,
-      "gewicht": 1.42,
-      "vorsprung": 0.352,
-      "median_rel": 1.04,
+      "n": 13,
+      "gewicht": 1.47,
+      "vorsprung": 0.387,
+      "median_rel": 1.01,
       "belastbar": true
     },
     "#haustiere": {
@@ -1527,23 +1527,30 @@
     },
     "#küchengadget": {
       "n": 4,
-      "gewicht": 1.39,
-      "vorsprung": 0.327,
-      "median_rel": 1.62,
+      "gewicht": 1.41,
+      "vorsprung": 0.341,
+      "median_rel": 1.74,
       "belastbar": true
     },
     "#knoblauch": {
       "n": 4,
+      "gewicht": 1.41,
+      "vorsprung": 0.341,
+      "median_rel": 1.74,
+      "belastbar": true
+    },
+    "#tierliebe": {
+      "n": 30,
       "gewicht": 1.39,
-      "vorsprung": 0.327,
-      "median_rel": 1.62,
+      "vorsprung": 0.333,
+      "median_rel": 1.03,
       "belastbar": true
     },
     "#pflege": {
       "n": 15,
-      "gewicht": 1.36,
-      "vorsprung": 0.306,
-      "median_rel": 1.21,
+      "gewicht": 1.35,
+      "vorsprung": 0.304,
+      "median_rel": 1.15,
       "belastbar": true
     },
     "#damenuhr": {
@@ -1560,25 +1567,25 @@
       "median_rel": 1.06,
       "belastbar": true
     },
-    "#selfcare": {
-      "n": 18,
-      "gewicht": 1.3,
-      "vorsprung": 0.266,
-      "median_rel": 1.17,
+    "#luftbefeuchter": {
+      "n": 6,
+      "gewicht": 1.31,
+      "vorsprung": 0.274,
+      "median_rel": 1.75,
       "belastbar": true
     },
     "#fundstück": {
       "n": 95,
-      "gewicht": 1.3,
-      "vorsprung": 0.264,
-      "median_rel": 1.04,
+      "gewicht": 1.31,
+      "vorsprung": 0.27,
+      "median_rel": 1.03,
       "belastbar": true
     },
-    "#luftbefeuchter": {
-      "n": 6,
+    "#selfcare": {
+      "n": 18,
       "gewicht": 1.3,
-      "vorsprung": 0.262,
-      "median_rel": 1.63,
+      "vorsprung": 0.264,
+      "median_rel": 1.14,
       "belastbar": true
     },
     "#hundezubehör": {
@@ -1591,7 +1598,7 @@
     "#onlineshopping": {
       "n": 94,
       "gewicht": 1.29,
-      "vorsprung": 0.251,
+      "vorsprung": 0.257,
       "median_rel": 1.07,
       "belastbar": true
     },
@@ -1605,15 +1612,8 @@
     "#kochenmitliebe": {
       "n": 7,
       "gewicht": 1.27,
-      "vorsprung": 0.238,
+      "vorsprung": 0.242,
       "median_rel": 1.25,
-      "belastbar": true
-    },
-    "#shoppingschweiz": {
-      "n": 79,
-      "gewicht": 1.26,
-      "vorsprung": 0.235,
-      "median_rel": 1,
       "belastbar": true
     },
     "#christbaumschmuck": {
@@ -1625,9 +1625,23 @@
     },
     "#küchenhelfer": {
       "n": 15,
-      "gewicht": 1.24,
-      "vorsprung": 0.218,
+      "gewicht": 1.25,
+      "vorsprung": 0.22,
       "median_rel": 1.25,
+      "belastbar": true
+    },
+    "#homedecor": {
+      "n": 38,
+      "gewicht": 1.24,
+      "vorsprung": 0.216,
+      "median_rel": 1.03,
+      "belastbar": true
+    },
+    "#shoppingschweiz": {
+      "n": 82,
+      "gewicht": 1.23,
+      "vorsprung": 0.209,
+      "median_rel": 1,
       "belastbar": true
     },
     "#kleiderliebe": {
@@ -1636,13 +1650,6 @@
       "vorsprung": 0.208,
       "median_rel": 1.68,
       "belastbar": false
-    },
-    "#homedecor": {
-      "n": 38,
-      "gewicht": 1.22,
-      "vorsprung": 0.201,
-      "median_rel": 1.03,
-      "belastbar": true
     },
     "#petsoftiktok": {
       "n": 1,
@@ -1665,6 +1672,13 @@
       "median_rel": 1.62,
       "belastbar": false
     },
+    "#alltag": {
+      "n": 94,
+      "gewicht": 1.2,
+      "vorsprung": 0.185,
+      "median_rel": 1.03,
+      "belastbar": true
+    },
     "#gruselig": {
       "n": 6,
       "gewicht": 1.2,
@@ -1679,11 +1693,11 @@
       "median_rel": 1.14,
       "belastbar": true
     },
-    "#alltag": {
-      "n": 94,
+    "#swissstyle": {
+      "n": 136,
       "gewicht": 1.2,
-      "vorsprung": 0.183,
-      "median_rel": 1.03,
+      "vorsprung": 0.182,
+      "median_rel": 1.01,
       "belastbar": true
     },
     "#christbaumdecke": {
@@ -1692,6 +1706,20 @@
       "vorsprung": 0.178,
       "median_rel": 1.56,
       "belastbar": false
+    },
+    "#gemuesehobel": {
+      "n": 4,
+      "gewicht": 1.2,
+      "vorsprung": 0.178,
+      "median_rel": 1.62,
+      "belastbar": true
+    },
+    "#kuechenhelfer": {
+      "n": 4,
+      "gewicht": 1.2,
+      "vorsprung": 0.178,
+      "median_rel": 1.62,
+      "belastbar": true
     },
     "#wasserwellenlampe": {
       "n": 3,
@@ -1707,11 +1735,18 @@
       "median_rel": 2,
       "belastbar": false
     },
-    "#swissstyle": {
-      "n": 135,
-      "gewicht": 1.19,
-      "vorsprung": 0.172,
-      "median_rel": 1.02,
+    "#lautsprecher": {
+      "n": 8,
+      "gewicht": 1.18,
+      "vorsprung": 0.167,
+      "median_rel": 1.45,
+      "belastbar": true
+    },
+    "#ledlicht": {
+      "n": 8,
+      "gewicht": 1.18,
+      "vorsprung": 0.167,
+      "median_rel": 1.45,
       "belastbar": true
     },
     "#fashion": {
@@ -1719,20 +1754,6 @@
       "gewicht": 1.18,
       "vorsprung": 0.163,
       "median_rel": 1.45,
-      "belastbar": true
-    },
-    "#lautsprecher": {
-      "n": 8,
-      "gewicht": 1.17,
-      "vorsprung": 0.158,
-      "median_rel": 1.41,
-      "belastbar": true
-    },
-    "#ledlicht": {
-      "n": 8,
-      "gewicht": 1.17,
-      "vorsprung": 0.158,
-      "median_rel": 1.41,
       "belastbar": true
     },
     "#outfit": {
@@ -1756,20 +1777,6 @@
       "median_rel": 1,
       "belastbar": true
     },
-    "#gemuesehobel": {
-      "n": 4,
-      "gewicht": 1.16,
-      "vorsprung": 0.153,
-      "median_rel": 1.5,
-      "belastbar": true
-    },
-    "#kuechenhelfer": {
-      "n": 4,
-      "gewicht": 1.16,
-      "vorsprung": 0.153,
-      "median_rel": 1.5,
-      "belastbar": true
-    },
     "#beauty": {
       "n": 7,
       "gewicht": 1.16,
@@ -1784,11 +1791,11 @@
       "median_rel": 1.14,
       "belastbar": true
     },
-    "#haustier": {
-      "n": 42,
-      "gewicht": 1.14,
-      "vorsprung": 0.135,
-      "median_rel": 1.02,
+    "#zuhause": {
+      "n": 44,
+      "gewicht": 1.15,
+      "vorsprung": 0.142,
+      "median_rel": 1,
       "belastbar": true
     },
     "#wohndeko": {
@@ -1805,19 +1812,19 @@
       "median_rel": 1.69,
       "belastbar": false
     },
-    "#zuhause": {
-      "n": 44,
-      "gewicht": 1.14,
-      "vorsprung": 0.129,
-      "median_rel": 1,
-      "belastbar": true
-    },
     "#guasha": {
       "n": 2,
       "gewicht": 1.14,
       "vorsprung": 0.128,
       "median_rel": 1.38,
       "belastbar": false
+    },
+    "#haustier": {
+      "n": 43,
+      "gewicht": 1.13,
+      "vorsprung": 0.126,
+      "median_rel": 1.01,
+      "belastbar": true
     },
     "#halloweenkostüm": {
       "n": 6,
@@ -1863,15 +1870,15 @@
     },
     "#skincare": {
       "n": 19,
-      "gewicht": 1.13,
-      "vorsprung": 0.12,
+      "gewicht": 1.12,
+      "vorsprung": 0.118,
       "median_rel": 1.13,
       "belastbar": true
     },
     "#zürich": {
       "n": 129,
       "gewicht": 1.12,
-      "vorsprung": 0.116,
+      "vorsprung": 0.117,
       "median_rel": 1.03,
       "belastbar": true
     },
@@ -1889,10 +1896,17 @@
       "median_rel": 1.54,
       "belastbar": false
     },
+    "#wohnideen": {
+      "n": 22,
+      "gewicht": 1.11,
+      "vorsprung": 0.105,
+      "median_rel": 1.19,
+      "belastbar": true
+    },
     "#sneaker": {
       "n": 3,
       "gewicht": 1.11,
-      "vorsprung": 0.105,
+      "vorsprung": 0.102,
       "median_rel": 1.46,
       "belastbar": true
     },
@@ -1902,13 +1916,6 @@
       "vorsprung": 0.101,
       "median_rel": 1.5,
       "belastbar": false
-    },
-    "#wohnideen": {
-      "n": 22,
-      "gewicht": 1.11,
-      "vorsprung": 0.101,
-      "median_rel": 1.19,
-      "belastbar": true
     },
     "#pandahandyhalter": {
       "n": 1,
@@ -1941,7 +1948,7 @@
     "#sternenprojektor": {
       "n": 3,
       "gewicht": 1.1,
-      "vorsprung": 0.097,
+      "vorsprung": 0.099,
       "median_rel": 1.16,
       "belastbar": true
     },
@@ -2043,13 +2050,6 @@
       "median_rel": 1.06,
       "belastbar": true
     },
-    "#weihnachtsdeko": {
-      "n": 18,
-      "gewicht": 1.07,
-      "vorsprung": 0.072,
-      "median_rel": 1,
-      "belastbar": true
-    },
     "#bambus": {
       "n": 2,
       "gewicht": 1.07,
@@ -2071,6 +2071,13 @@
       "median_rel": 1.31,
       "belastbar": false
     },
+    "#wohnen": {
+      "n": 43,
+      "gewicht": 1.07,
+      "vorsprung": 0.068,
+      "median_rel": 1,
+      "belastbar": true
+    },
     "#silberschmuck": {
       "n": 1,
       "gewicht": 1.06,
@@ -2084,13 +2091,6 @@
       "vorsprung": 0.063,
       "median_rel": 1.29,
       "belastbar": false
-    },
-    "#wohnaccessoires": {
-      "n": 3,
-      "gewicht": 1.06,
-      "vorsprung": 0.061,
-      "median_rel": 1.04,
-      "belastbar": true
     },
     "#weihnachtskugeln": {
       "n": 2,
@@ -2120,6 +2120,13 @@
       "median_rel": 1.27,
       "belastbar": false
     },
+    "#wohnaccessoires": {
+      "n": 3,
+      "gewicht": 1.06,
+      "vorsprung": 0.058,
+      "median_rel": 1.04,
+      "belastbar": true
+    },
     "#lichterkette": {
       "n": 1,
       "gewicht": 1.06,
@@ -2141,6 +2148,13 @@
       "median_rel": 1.25,
       "belastbar": false
     },
+    "#geschenkidee": {
+      "n": 91,
+      "gewicht": 1.06,
+      "vorsprung": 0.055,
+      "median_rel": 1,
+      "belastbar": true
+    },
     "#lichtideen": {
       "n": 2,
       "gewicht": 1.06,
@@ -2148,11 +2162,11 @@
       "median_rel": 1.15,
       "belastbar": false
     },
-    "#wohnen": {
-      "n": 43,
-      "gewicht": 1.06,
-      "vorsprung": 0.054,
-      "median_rel": 1,
+    "#duftbefeuchter": {
+      "n": 8,
+      "gewicht": 1.05,
+      "vorsprung": 0.053,
+      "median_rel": 1.55,
       "belastbar": true
     },
     "#minibluetoothspeaker": {
@@ -2184,9 +2198,9 @@
       "belastbar": false
     },
     "#luxestyle": {
-      "n": 575,
+      "n": 579,
       "gewicht": 1.05,
-      "vorsprung": 0.051,
+      "vorsprung": 0.052,
       "median_rel": 1,
       "belastbar": true
     },
@@ -2239,13 +2253,6 @@
       "median_rel": 1.22,
       "belastbar": false
     },
-    "#geschenkidee": {
-      "n": 91,
-      "gewicht": 1.05,
-      "vorsprung": 0.048,
-      "median_rel": 1,
-      "belastbar": true
-    },
     "#musikbox": {
       "n": 1,
       "gewicht": 1.05,
@@ -2263,7 +2270,7 @@
     "#modeschweiz": {
       "n": 11,
       "gewicht": 1.05,
-      "vorsprung": 0.045,
+      "vorsprung": 0.044,
       "median_rel": 1.09,
       "belastbar": true
     },
@@ -2272,13 +2279,6 @@
       "gewicht": 1.05,
       "vorsprung": 0.044,
       "median_rel": 1.17,
-      "belastbar": true
-    },
-    "#duftbefeuchter": {
-      "n": 8,
-      "gewicht": 1.05,
-      "vorsprung": 0.044,
-      "median_rel": 1.44,
       "belastbar": true
     },
     "#vampir": {
@@ -2456,27 +2456,6 @@
       "median_rel": 0.98,
       "belastbar": true
     },
-    "#kartenetui": {
-      "n": 2,
-      "gewicht": 1.02,
-      "vorsprung": 0.018,
-      "median_rel": 1.05,
-      "belastbar": false
-    },
-    "#kartenhalter": {
-      "n": 2,
-      "gewicht": 1.02,
-      "vorsprung": 0.018,
-      "median_rel": 1.05,
-      "belastbar": false
-    },
-    "#minimalismus": {
-      "n": 2,
-      "gewicht": 1.02,
-      "vorsprung": 0.018,
-      "median_rel": 1.05,
-      "belastbar": false
-    },
     "#dracula": {
       "n": 2,
       "gewicht": 1.02,
@@ -2512,20 +2491,6 @@
       "median_rel": 0.97,
       "belastbar": true
     },
-    "#dekoideen": {
-      "n": 1,
-      "gewicht": 1.02,
-      "vorsprung": 0.017,
-      "median_rel": 1.07,
-      "belastbar": false
-    },
-    "#weihnachten": {
-      "n": 7,
-      "gewicht": 1.02,
-      "vorsprung": 0.016,
-      "median_rel": 0.95,
-      "belastbar": true
-    },
     "#ootd": {
       "n": 15,
       "gewicht": 1.02,
@@ -2533,11 +2498,18 @@
       "median_rel": 0.9,
       "belastbar": true
     },
+    "#weihnachtsgeschenk": {
+      "n": 18,
+      "gewicht": 1.01,
+      "vorsprung": 0.013,
+      "median_rel": 1.01,
+      "belastbar": true
+    },
     "#projektionsleuchte": {
       "n": 1,
       "gewicht": 1.01,
-      "vorsprung": 0.014,
-      "median_rel": 1.06,
+      "vorsprung": 0.013,
+      "median_rel": 1.05,
       "belastbar": false
     },
     "#halskette": {
@@ -2596,13 +2568,6 @@
       "median_rel": 1.02,
       "belastbar": false
     },
-    "#weihnachtsgeschenk": {
-      "n": 18,
-      "gewicht": 1,
-      "vorsprung": 0.005,
-      "median_rel": 1.02,
-      "belastbar": true
-    },
     "#krallenschleifer": {
       "n": 1,
       "gewicht": 1,
@@ -2615,6 +2580,34 @@
       "gewicht": 1,
       "vorsprung": 0.005,
       "median_rel": 1.02,
+      "belastbar": false
+    },
+    "#weihnachtsdeko": {
+      "n": 21,
+      "gewicht": 1,
+      "vorsprung": 0.003,
+      "median_rel": 1,
+      "belastbar": true
+    },
+    "#kartenetui": {
+      "n": 2,
+      "gewicht": 1,
+      "vorsprung": 0.003,
+      "median_rel": 1.01,
+      "belastbar": false
+    },
+    "#kartenhalter": {
+      "n": 2,
+      "gewicht": 1,
+      "vorsprung": 0.003,
+      "median_rel": 1.01,
+      "belastbar": false
+    },
+    "#minimalismus": {
+      "n": 2,
+      "gewicht": 1,
+      "vorsprung": 0.003,
+      "median_rel": 1.01,
       "belastbar": false
     },
     "#jaderoller": {
@@ -2745,8 +2738,8 @@
     },
     "#herrenschuhe": {
       "n": 5,
-      "gewicht": 1,
-      "vorsprung": -0.003,
+      "gewicht": 0.99,
+      "vorsprung": -0.005,
       "median_rel": 0.94,
       "belastbar": true
     },
@@ -2834,11 +2827,11 @@
       "median_rel": 0.95,
       "belastbar": false
     },
-    "#nachtlicht": {
-      "n": 7,
+    "#adventsdeko": {
+      "n": 3,
       "gewicht": 0.99,
-      "vorsprung": -0.014,
-      "median_rel": 0.96,
+      "vorsprung": -0.013,
+      "median_rel": 0.86,
       "belastbar": true
     },
     "#lederslipper": {
@@ -2860,6 +2853,13 @@
       "gewicht": 0.98,
       "vorsprung": -0.015,
       "median_rel": 0.93,
+      "belastbar": true
+    },
+    "#nachtlicht": {
+      "n": 7,
+      "gewicht": 0.98,
+      "vorsprung": -0.016,
+      "median_rel": 0.96,
       "belastbar": true
     },
     "#outdoor": {
@@ -2988,13 +2988,6 @@
       "median_rel": 0.93,
       "belastbar": false
     },
-    "#adventsdeko": {
-      "n": 3,
-      "gewicht": 0.98,
-      "vorsprung": -0.019,
-      "median_rel": 0.83,
-      "belastbar": true
-    },
     "#swissmade": {
       "n": 1,
       "gewicht": 0.98,
@@ -3075,7 +3068,7 @@
     "#schweiz": {
       "n": 283,
       "gewicht": 0.96,
-      "vorsprung": -0.044,
+      "vorsprung": -0.043,
       "median_rel": 0.96,
       "belastbar": true
     },
@@ -3219,6 +3212,27 @@
       "median_rel": 0.84,
       "belastbar": false
     },
+    "#girlande": {
+      "n": 2,
+      "gewicht": 0.93,
+      "vorsprung": -0.07,
+      "median_rel": 0.84,
+      "belastbar": false
+    },
+    "#kamindeko": {
+      "n": 2,
+      "gewicht": 0.93,
+      "vorsprung": -0.07,
+      "median_rel": 0.84,
+      "belastbar": false
+    },
+    "#homeworkout": {
+      "n": 5,
+      "gewicht": 0.93,
+      "vorsprung": -0.072,
+      "median_rel": 0.93,
+      "belastbar": true
+    },
     "#fashionschweiz": {
       "n": 36,
       "gewicht": 0.93,
@@ -3247,20 +3261,6 @@
       "median_rel": 0.74,
       "belastbar": false
     },
-    "#girlande": {
-      "n": 2,
-      "gewicht": 0.93,
-      "vorsprung": -0.077,
-      "median_rel": 0.83,
-      "belastbar": false
-    },
-    "#kamindeko": {
-      "n": 2,
-      "gewicht": 0.93,
-      "vorsprung": -0.077,
-      "median_rel": 0.83,
-      "belastbar": false
-    },
     "#weihnachtsschmuck": {
       "n": 1,
       "gewicht": 0.93,
@@ -3268,10 +3268,17 @@
       "median_rel": 0.73,
       "belastbar": false
     },
+    "#kochen": {
+      "n": 39,
+      "gewicht": 0.92,
+      "vorsprung": -0.079,
+      "median_rel": 0.89,
+      "belastbar": true
+    },
     "#küche": {
       "n": 33,
       "gewicht": 0.92,
-      "vorsprung": -0.081,
+      "vorsprung": -0.08,
       "median_rel": 0.89,
       "belastbar": true
     },
@@ -3281,13 +3288,6 @@
       "vorsprung": -0.084,
       "median_rel": 0.71,
       "belastbar": false
-    },
-    "#kochen": {
-      "n": 39,
-      "gewicht": 0.92,
-      "vorsprung": -0.085,
-      "median_rel": 0.89,
-      "belastbar": true
     },
     "#kissenbezug": {
       "n": 1,
@@ -3317,11 +3317,11 @@
       "median_rel": 0.89,
       "belastbar": true
     },
-    "#homeworkout": {
-      "n": 5,
+    "#weihnachten": {
+      "n": 10,
       "gewicht": 0.91,
-      "vorsprung": -0.097,
-      "median_rel": 0.93,
+      "vorsprung": -0.098,
+      "median_rel": 0.96,
       "belastbar": true
     },
     "#armband": {
@@ -3330,6 +3330,13 @@
       "vorsprung": -0.098,
       "median_rel": 0.78,
       "belastbar": false
+    },
+    "#bag": {
+      "n": 12,
+      "gewicht": 0.91,
+      "vorsprung": -0.099,
+      "median_rel": 1,
+      "belastbar": true
     },
     "#rennrad": {
       "n": 3,
@@ -3352,18 +3359,18 @@
       "median_rel": 0.89,
       "belastbar": true
     },
-    "#hochzeitsdeko": {
-      "n": 4,
-      "gewicht": 0.9,
-      "vorsprung": -0.106,
-      "median_rel": 0.86,
-      "belastbar": true
-    },
     "#menstyle": {
       "n": 12,
       "gewicht": 0.9,
-      "vorsprung": -0.108,
+      "vorsprung": -0.107,
       "median_rel": 0.82,
+      "belastbar": true
+    },
+    "#hochzeitsdeko": {
+      "n": 4,
+      "gewicht": 0.9,
+      "vorsprung": -0.107,
+      "median_rel": 0.86,
       "belastbar": true
     },
     "#foryou": {
@@ -3387,18 +3394,11 @@
       "median_rel": 0.8,
       "belastbar": true
     },
-    "#bag": {
-      "n": 12,
-      "gewicht": 0.89,
-      "vorsprung": -0.113,
-      "median_rel": 1,
-      "belastbar": true
-    },
     "#damenmode": {
       "n": 3,
       "gewicht": 0.89,
       "vorsprung": -0.115,
-      "median_rel": 1.21,
+      "median_rel": 1.2,
       "belastbar": true
     },
     "#laptoprucksack": {
@@ -3411,7 +3411,7 @@
     "#herrenmode": {
       "n": 16,
       "gewicht": 0.88,
-      "vorsprung": -0.123,
+      "vorsprung": -0.124,
       "median_rel": 0.81,
       "belastbar": true
     },
@@ -3481,7 +3481,7 @@
     "#herbstmode": {
       "n": 32,
       "gewicht": 0.86,
-      "vorsprung": -0.153,
+      "vorsprung": -0.152,
       "median_rel": 0.81,
       "belastbar": true
     },
@@ -3527,13 +3527,6 @@
       "median_rel": 0.52,
       "belastbar": false
     },
-    "#familie": {
-      "n": 12,
-      "gewicht": 0.84,
-      "vorsprung": -0.173,
-      "median_rel": 0.75,
-      "belastbar": true
-    },
     "#spielzeug": {
       "n": 7,
       "gewicht": 0.84,
@@ -3541,10 +3534,17 @@
       "median_rel": 0.88,
       "belastbar": true
     },
+    "#familie": {
+      "n": 12,
+      "gewicht": 0.84,
+      "vorsprung": -0.174,
+      "median_rel": 0.75,
+      "belastbar": true
+    },
     "#mamaleben": {
       "n": 10,
       "gewicht": 0.83,
-      "vorsprung": -0.183,
+      "vorsprung": -0.184,
       "median_rel": 0.77,
       "belastbar": true
     },
@@ -3560,6 +3560,13 @@
       "gewicht": 0.83,
       "vorsprung": -0.188,
       "median_rel": 0.79,
+      "belastbar": true
+    },
+    "#dekoideen": {
+      "n": 4,
+      "gewicht": 0.82,
+      "vorsprung": -0.2,
+      "median_rel": 1.14,
       "belastbar": true
     },
     "#lederarmband": {
@@ -3593,14 +3600,14 @@
     "#kinder": {
       "n": 14,
       "gewicht": 0.81,
-      "vorsprung": -0.214,
+      "vorsprung": -0.215,
       "median_rel": 0.75,
       "belastbar": true
     },
     "#handtasche": {
       "n": 13,
-      "gewicht": 0.79,
-      "vorsprung": -0.231,
+      "gewicht": 0.8,
+      "vorsprung": -0.219,
       "median_rel": 0.99,
       "belastbar": true
     },
@@ -3613,9 +3620,16 @@
     },
     "#wichteln": {
       "n": 17,
-      "gewicht": 0.78,
+      "gewicht": 0.77,
       "vorsprung": -0.255,
       "median_rel": 0.9,
+      "belastbar": true
+    },
+    "#tasche": {
+      "n": 10,
+      "gewicht": 0.77,
+      "vorsprung": -0.258,
+      "median_rel": 0.83,
       "belastbar": true
     },
     "#jewelry": {
@@ -3630,13 +3644,6 @@
       "gewicht": 0.76,
       "vorsprung": -0.273,
       "median_rel": 0.57,
-      "belastbar": true
-    },
-    "#tasche": {
-      "n": 10,
-      "gewicht": 0.76,
-      "vorsprung": -0.274,
-      "median_rel": 0.83,
       "belastbar": true
     },
     "#lifestyle": {
@@ -3655,65 +3662,65 @@
     },
     "#schmuckliebe": {
       "n": 7,
-      "gewicht": 0.73,
-      "vorsprung": -0.315,
+      "gewicht": 0.74,
+      "vorsprung": -0.295,
       "median_rel": 0.93,
       "belastbar": true
     },
     "#deko": {
       "n": 9,
       "gewicht": 0.69,
-      "vorsprung": -0.374,
+      "vorsprung": -0.366,
       "median_rel": 0.77,
       "belastbar": true
     },
     "#schmuck": {
       "n": 22,
       "gewicht": 0.65,
-      "vorsprung": -0.436,
+      "vorsprung": -0.424,
       "median_rel": 0.86,
+      "belastbar": true
+    },
+    "#fitness": {
+      "n": 10,
+      "gewicht": 0.63,
+      "vorsprung": -0.461,
+      "median_rel": 0.74,
+      "belastbar": true
+    },
+    "#rosenimglas": {
+      "n": 8,
+      "gewicht": 0.63,
+      "vorsprung": -0.463,
+      "median_rel": 0.58,
       "belastbar": true
     },
     "#geschenkideen": {
       "n": 6,
       "gewicht": 0.63,
-      "vorsprung": -0.468,
+      "vorsprung": -0.469,
       "median_rel": 0.58,
-      "belastbar": true
-    },
-    "#rosenimglas": {
-      "n": 8,
-      "gewicht": 0.62,
-      "vorsprung": -0.471,
-      "median_rel": 0.58,
-      "belastbar": true
-    },
-    "#fitness": {
-      "n": 10,
-      "gewicht": 0.62,
-      "vorsprung": -0.477,
-      "median_rel": 0.77,
       "belastbar": true
     },
     "#geschenkebis30": {
       "n": 4,
       "gewicht": 0.55,
-      "vorsprung": -0.6,
+      "vorsprung": -0.601,
       "median_rel": 0.44,
       "belastbar": true
     },
     "#tennisarmband": {
       "n": 7,
       "gewicht": 0.53,
-      "vorsprung": -0.642,
-      "median_rel": 0.25,
+      "vorsprung": -0.632,
+      "median_rel": 0.24,
       "belastbar": true
     },
     "#training": {
       "n": 7,
-      "gewicht": 0.47,
-      "vorsprung": -0.754,
-      "median_rel": 0.41,
+      "gewicht": 0.48,
+      "vorsprung": -0.734,
+      "median_rel": 0.45,
       "belastbar": true
     },
     "#fitnessschweiz": {
@@ -3726,16 +3733,16 @@
   },
   "quelle": {
     "video": {
-      "n": 256,
+      "n": 258,
       "gewicht": 1.13,
-      "vorsprung": 0.119,
+      "vorsprung": 0.12,
       "median_rel": 1.02,
       "belastbar": true
     },
     "bild": {
       "n": 47,
       "gewicht": 0.83,
-      "vorsprung": -0.19,
+      "vorsprung": -0.191,
       "median_rel": 0.85,
       "belastbar": true
     }
@@ -3759,7 +3766,7 @@
     "tiktok bild": {
       "n": 23,
       "median_score": 237,
-      "median_views": 227
+      "median_views": 228
     },
     "facebook video": {
       "n": 76,
@@ -3787,21 +3794,21 @@
     "lernwert": "TikTok: Sehdauer (Sekunden mit Dezimalen) im Verhältnis zum Median der TikTok-Posts gleicher Art; Instagram/Facebook/YouTube: Score wie bisher, Sehdauer nur hier ausgewiesen",
     "je_kanal": {
       "tiktok": {
-        "n_mit_sehdauer": 173,
-        "n_genug_aufrufe": 168,
+        "n_mit_sehdauer": 174,
+        "n_genug_aufrufe": 169,
         "min_aufrufe": 100,
         "median_sek": 1.87,
         "p10_sek": 1.23,
-        "p90_sek": 3.7,
-        "vk_sek": 0.71,
-        "spanne_sek": 1.319,
+        "p90_sek": 3.69,
+        "vk_sek": 0.708,
+        "spanne_sek": 1.318,
         "median_aufrufe": 265,
-        "vk_aufrufe": 5.14,
-        "spanne_aufrufe": 0.255,
-        "rho_sek_aufrufe": 0.264,
-        "median_anteil": 0.204,
+        "vk_aufrufe": 5.144,
+        "spanne_aufrufe": 0.256,
+        "rho_sek_aufrufe": 0.26,
+        "median_anteil": 0.208,
         "median_komplett_roh": 0.024,
-        "rho_sek_komplett": 0.718
+        "rho_sek_komplett": 0.719
       },
       "instagram": {
         "n_mit_sehdauer": 54,
@@ -3821,18 +3828,18 @@
         "rho_skip_aufrufe": -0.6
       },
       "facebook": {
-        "n_mit_sehdauer": 97,
+        "n_mit_sehdauer": 98,
         "n_genug_aufrufe": 43,
         "min_aufrufe": 30,
         "median_sek": 2.28,
-        "p10_sek": 1.54,
+        "p10_sek": 1.59,
         "p90_sek": 3.5,
-        "vk_sek": 0.336,
-        "spanne_sek": 0.858,
+        "vk_sek": 0.335,
+        "spanne_sek": 0.836,
         "median_aufrufe": 144,
         "vk_aufrufe": 0.469,
         "spanne_aufrufe": 1.118,
-        "rho_sek_aufrufe": -0.051,
+        "rho_sek_aufrufe": -0.05,
         "median_anteil": 0.219
       },
       "youtube": {
@@ -3854,10 +3861,10 @@
   },
   "laenge": {
     "9–10 s": {
-      "n": 23,
-      "gewicht": 1.11,
-      "vorsprung": 0.107,
-      "median_rel": 1.07,
+      "n": 24,
+      "gewicht": 1.12,
+      "vorsprung": 0.109,
+      "median_rel": 1.11,
       "belastbar": true
     },
     "11 s": {
@@ -3877,17 +3884,17 @@
     "≤ 8 s": {
       "n": 36,
       "gewicht": 0.94,
-      "vorsprung": -0.058,
+      "vorsprung": -0.06,
       "median_rel": 0.87,
       "belastbar": true
     }
   },
   "hook_typ": {
     "frage": {
-      "n": 46,
-      "gewicht": 1.44,
-      "vorsprung": 0.362,
-      "median_rel": 1.25,
+      "n": 47,
+      "gewicht": 1.43,
+      "vorsprung": 0.358,
+      "median_rel": 1.21,
       "belastbar": true
     },
     "du-ansprache": {
@@ -3899,16 +3906,16 @@
     },
     "aussage": {
       "n": 142,
-      "gewicht": 1,
-      "vorsprung": -0.003,
-      "median_rel": 0.99,
+      "gewicht": 1.01,
+      "vorsprung": 0.007,
+      "median_rel": 0.98,
       "belastbar": true
     },
     "zahl": {
-      "n": 9,
-      "gewicht": 0.82,
-      "vorsprung": -0.194,
-      "median_rel": 1,
+      "n": 10,
+      "gewicht": 0.79,
+      "vorsprung": -0.232,
+      "median_rel": 0.86,
       "belastbar": true
     }
   },
@@ -3925,22 +3932,22 @@
     },
     "nur_hinweis_unter_grenze": {
       "instagram karussell": {
-        "n": 63,
-        "median_score": 12
+        "n": 64,
+        "median_score": 11.5
       },
       "instagram bild": {
         "n": 118,
         "median_score": 15
       },
       "facebook reel": {
-        "n": 107,
-        "median_score": 11
+        "n": 108,
+        "median_score": 12
       }
     },
-    "beobachtungen_gezaehlt": 663,
+    "beobachtungen_gezaehlt": 667,
     "beobachtungen_nicht_gezaehlt": 472,
     "tiktok_lernwert": {
-      "halt": 168,
+      "halt": 169,
       "aufrufe": 5
     }
   }
