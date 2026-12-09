@@ -178832,3 +178832,6 @@ gid://shopify/Product/15523222094209	46d3fb32fe55	2026-12-09	sauber
 gid://shopify/Product/15523222454657	ceba4384f80c	2026-12-09	sauber
 gid://shopify/Product/15523222651265	7912eb875039	2026-12-09	sauber
 gid://shopify/Product/15523222782337	fe4cc6d87009	2026-12-09	sauber
+gid://shopify/Product/16766344757639	a579a796a743	2026-12-09	sauber+offen
+gid://shopify/Product/16766767137159	6b901c4f30cc	2026-12-09	sauber+offen
+gid://shopify/Product/16766846927239	f984373e1730	2026-12-09	sauber+offen
