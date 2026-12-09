@@ -684,6 +684,30 @@
     "btc": 47403.43359375,
     "eth": 1442.10009765625
    }
+  },
+  {
+   "stand": "2026-12-08",
+   "zeit": "2026-12-09T18:02:28+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 734,
+   "kosten_usd": 0.021372,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Kapitulationsartiger Absturz: −20,7 % in 7 Tagen, 30 % unter dem 50-Tage-Schnitt, MVRV 0,92 und Angst&Gier 7. Seit dem Tief bei 43'018 hat sich der Kurs über drei Tage bei 46–47k stabilisiert. Funding ist praktisch null, Longs zahlen also kaum. Der übergeordnete Trend bleibt klar abwärts, die Schwankung liegt bei 80 %. Deshalb nur eine kleine Long-Wette auf eine Gegenbewegung. Die Position bleibt unverändert, so fallen keine Gebühren an.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.05,
+    "begruendung": "Ähnliches Bild wie bei BTC: MVRV 0,76 ist extrem tief, und der Kurs stabilisiert sich seit dem Tief bei 1'328 im Bereich 1'430–1'440. Funding von 0,0022 % je 8 h ist leicht positiv, also höhere Long-Kosten als bei BTC. ETH ist zudem im Jahresvergleich schwächer als BTC. Deshalb eine kleinere Position, unverändert gehalten.",
+    "sicherheit": 0.25
+   },
+   "kommentar": "Extremer Abverkauf mit Bewertung unter Realized Value spricht für eine mögliche Erholung, der Abwärtstrend über alle Zeiträume dagegen. Ich halte kleine Longs ohne Umschichtung. Bricht BTC unter 43k oder ETH unter 1'330, gehe ich flach.",
+   "kurse": {
+    "btc": 47297.51953125,
+    "eth": 1428.8314208984375
+   }
   }
  ]
 }
