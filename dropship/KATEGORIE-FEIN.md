@@ -1,15 +1,15 @@
-# Feinkategorie (automatisch, 2026-12-09 04:14 UTC)
+# Feinkategorie (automatisch, 2026-12-09 06:36 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 38421 |
-| shopify-feiner | 17183 |
-| anderer-zweig | 1454 |
-| rueckfall-grob | 1299 |
+| gleich | 38447 |
+| shopify-feiner | 17186 |
+| anderer-zweig | 1457 |
+| rueckfall-grob | 1295 |
 | kein-google | 1052 |
-| ohne-kategorie | 67 |
+| ohne-kategorie | 134 |
 | titelprobe-nein | 14 |
 | kreuz | 13 |
 | schon-im-ledger | 13 |
