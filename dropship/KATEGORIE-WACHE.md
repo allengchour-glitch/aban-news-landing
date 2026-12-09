@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-09T18:49Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-09T19:47Z
 
-Aktive gescannt: 72 · ohne Kategorie: 72 · heute gesetzt: 39 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 54 · ohne Kategorie: 54 · heute gesetzt: 21 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- manner-rucksack-aus-vollschale-kuhleder-mit-kr-613500 · Taschen → Luggage & Bags
-- wabi-sabi-keramik-obstschale-30x30-cm-601500 · Küche & Bar → Home & Garden > Kitchen & Dining
-- rosa-gold-brosche-mit-schmetterlings-und-drach-068928 · Schmuck → Apparel & Accessories > Jewelry
-- led-fahrradlicht-mit-herz-design-4b8da0 · Spass-Elektronik → Home & Garden > Lighting
-- wasserdichter-nylon-rucksack-mit-roll-top-20-3-610000 · Taschen → Luggage & Bags
+- weibliches-lederportemonnaie-mit-munzfach-ffb2b3 · Taschen → Luggage & Bags
+- leichte-sandalen-mit-schnurung-casual-668992 · Damenschuhe → Apparel & Accessories > Shoes
+- wasserfestes-baumwoll-changepad-fur-windeln-629000 · Wohnen & Deko → Home & Garden > Decor
+- handtaschen-portemonnaie-aus-kuhleder-833728 · Taschen → Luggage & Bags
+- dicke-schnallen-high-heel-sandalen-916992 · Damenschuhe → Apparel & Accessories > Shoes
 
