@@ -25289,3 +25289,11 @@ gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/6011
 gid://shopify/Product/16740779295111	Menge	gid://shopify/ProductOptionValue/60118766551431	1PCS	1 Stück	2026-12-09T09:42Z
 gid://shopify/Product/16740779295111	Menge	gid://shopify/ProductOptionValue/60118766584199	4PCS	4 Stück	2026-12-09T09:42Z
 gid://shopify/Product/16740779295111	Menge	gid://shopify/ProductOptionValue/60118766616967	8PCS	8 Stück	2026-12-09T09:42Z
+gid://shopify/Product/16741010506119	Farbe	gid://shopify/ProductOptionValue/60118763504007	Set1	Set 1	2026-12-09T09:42Z
+gid://shopify/Product/16741010506119	Farbe	gid://shopify/ProductOptionValue/60118763536775	Set2	Set 2	2026-12-09T09:42Z
+gid://shopify/Product/16741010506119	Farbe	gid://shopify/ProductOptionValue/60118763569543	Set3	Set 3	2026-12-09T09:42Z
+gid://shopify/Product/16741010506119	Farbe	gid://shopify/ProductOptionValue/60118763602311	Set4	Set 4	2026-12-09T09:42Z
+gid://shopify/Product/16741010506119	Farbe	gid://shopify/ProductOptionValue/60118763766151	Champagner / gold	Champagner / Gold	2026-12-09T09:42Z
+gid://shopify/Product/16742092013959	Farbe	gid://shopify/ProductOptionValue/60118754984327	Set1	Set 1	2026-12-09T09:42Z
+gid://shopify/Product/16742092013959	Farbe	gid://shopify/ProductOptionValue/60118755017095	Set2	Set 2	2026-12-09T09:42Z
+gid://shopify/Product/16742092013959	Farbe	gid://shopify/ProductOptionValue/60118755049863	Set3	Set 3	2026-12-09T09:42Z

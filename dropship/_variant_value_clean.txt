@@ -4772,3 +4772,5 @@ gid://shopify/Product/15500717064577	Grösse	1
 gid://shopify/Product/15523990864257	Farbe	4
 gid://shopify/Product/16736677593479	Farbe	5
 gid://shopify/Product/16740779295111	Menge	3
+gid://shopify/Product/16741010506119	Farbe	5
+gid://shopify/Product/16742092013959	Farbe	3
