@@ -25297,3 +25297,97 @@ gid://shopify/Product/16741010506119	Farbe	gid://shopify/ProductOptionValue/6011
 gid://shopify/Product/16742092013959	Farbe	gid://shopify/ProductOptionValue/60118754984327	Set1	Set 1	2026-12-09T09:42Z
 gid://shopify/Product/16742092013959	Farbe	gid://shopify/ProductOptionValue/60118755017095	Set2	Set 2	2026-12-09T09:42Z
 gid://shopify/Product/16742092013959	Farbe	gid://shopify/ProductOptionValue/60118755049863	Set3	Set 3	2026-12-09T09:42Z
+gid://shopify/Product/16748071780743	Ausführung	gid://shopify/ProductOptionValue/60118735847815	Silber / Schwarz · 8 inches	Silber / Schwarz · 8 Zoll	2026-12-09T09:42Z
+gid://shopify/Product/16748071780743	Ausführung	gid://shopify/ProductOptionValue/60118735913351	Silber / Blau · 6 inches	Silber / Blau · 6 Zoll	2026-12-09T09:42Z
+gid://shopify/Product/16748071780743	Ausführung	gid://shopify/ProductOptionValue/60118735978887	Blau · 8 inches	Blau · 8 Zoll	2026-12-09T09:42Z
+gid://shopify/Product/16748071780743	Ausführung	gid://shopify/ProductOptionValue/60118736109959	Blau 2 · 6 inches	Blau 2 · 6 Zoll	2026-12-09T09:42Z
+gid://shopify/Product/16748071780743	Ausführung	gid://shopify/ProductOptionValue/60118736175495	Weiss · 8 inches	Weiss · 8 Zoll	2026-12-09T09:42Z
+gid://shopify/Product/16748979093895	Menge	gid://shopify/ProductOptionValue/60118749118855	1PC	1 Stück	2026-12-09T09:42Z
+gid://shopify/Product/16748979093895	Menge	gid://shopify/ProductOptionValue/60118749151623	2PCS	2 Stück	2026-12-09T09:42Z
+gid://shopify/Product/16752079438215	Modell	gid://shopify/ProductOptionValue/60118723002759	Set1	Set 1	2026-12-09T09:42Z
+gid://shopify/Product/16761712509319	Modell	gid://shopify/ProductOptionValue/60118707634567	Set1	Set 1	2026-12-09T09:43Z
+gid://shopify/Product/16766350819719	Grösse	gid://shopify/ProductOptionValue/60118672015751	Type A	Typ A	2026-12-09T09:43Z
+gid://shopify/Product/16766350819719	Grösse	gid://shopify/ProductOptionValue/60118672048519	Type B	Typ B	2026-12-09T09:43Z
+gid://shopify/Product/16766350819719	Grösse	gid://shopify/ProductOptionValue/60118672081287	Type C	USB-C	2026-12-09T09:43Z
+gid://shopify/Product/16766354719111	Grösse	gid://shopify/ProductOptionValue/60118677684615	6 inch	6 Zoll	2026-12-09T09:43Z
+gid://shopify/Product/16766354719111	Grösse	gid://shopify/ProductOptionValue/60118677717383	6 inch red black	6 Zoll Rot-Schwarz	2026-12-09T09:43Z
+gid://shopify/Product/16766354719111	Grösse	gid://shopify/ProductOptionValue/60118677750151	8 inch	8 Zoll	2026-12-09T09:43Z
+gid://shopify/Product/16766359404935	Ausführung	gid://shopify/ProductOptionValue/60118659367303	8 inches · Günstig	8 Zoll · Günstig	2026-12-09T09:43Z
+gid://shopify/Product/16766359404935	Ausführung	gid://shopify/ProductOptionValue/60118659400071	6 inches · Silber	6 Zoll · Silber	2026-12-09T09:43Z
+gid://shopify/Product/16766359404935	Ausführung	gid://shopify/ProductOptionValue/60118659432839	6 inches · Günstig	6 Zoll · Günstig	2026-12-09T09:43Z
+gid://shopify/Product/16766359404935	Ausführung	gid://shopify/ProductOptionValue/60118659465607	8 inches · Silber	8 Zoll · Silber	2026-12-09T09:43Z
+gid://shopify/Product/16766895653255	Menge	gid://shopify/ProductOptionValue/60118668706183	1PC	1 Stück	2026-12-09T09:43Z
+gid://shopify/Product/16766895653255	Menge	gid://shopify/ProductOptionValue/60118668738951	2PCS	2 Stück	2026-12-09T09:43Z
+gid://shopify/Product/16767245353351	Farbe	gid://shopify/ProductOptionValue/60118609953159	05 Dark Brown	05 Dunkelbraun	2026-12-09T09:43Z
+gid://shopify/Product/16767289852295	Grösse	gid://shopify/ProductOptionValue/60118610379143	XL and L	XL und L	2026-12-09T09:43Z
+gid://shopify/Product/16767344771463	Grösse	gid://shopify/ProductOptionValue/60118656254343	48x48cm pillowcase	48x48 cm Kissenbezug	2026-12-09T09:43Z
+gid://shopify/Product/16767370887559	Grösse	gid://shopify/ProductOptionValue/60118672212359	White	Weiss	2026-12-09T09:43Z
+gid://shopify/Product/16767370887559	Grösse	gid://shopify/ProductOptionValue/60118672245127	Black Frame	Schwarz Rahmen	2026-12-09T09:43Z
+gid://shopify/Product/16767374557575	Grösse	gid://shopify/ProductOptionValue/60118671131015	30x60cm with picture frame	30x60 cm mit wie abgebildet Rahmen	2026-12-09T09:43Z
+gid://shopify/Product/16767389794695	Farbe	gid://shopify/ProductOptionValue/60118676308359	Set1	Set 1	2026-12-09T09:43Z
+gid://shopify/Product/16767389794695	Farbe	gid://shopify/ProductOptionValue/60118676341127	Set2	Set 2	2026-12-09T09:43Z
+gid://shopify/Product/16767389794695	Farbe	gid://shopify/ProductOptionValue/60118676373895	Set3	Set 3	2026-12-09T09:43Z
+gid://shopify/Product/16767501762951	Farbe	gid://shopify/ProductOptionValue/60118678405511	Olive	Oliv	2026-12-09T09:44Z
+gid://shopify/Product/16767652069767	Farbe	gid://shopify/ProductOptionValue/60118554280327	Goldbraun Ziegelrot	Goldbraun-Ziegelrot	2026-12-09T09:44Z
+gid://shopify/Product/16767652069767	Farbe	gid://shopify/ProductOptionValue/60118554313095	Rauchblau Goldbraun	Rauchblau-Goldbraun	2026-12-09T09:44Z
+gid://shopify/Product/16767652069767	Farbe	gid://shopify/ProductOptionValue/60118554411399	Elefantengrau Hellgelb	Elefantengrau-Hellgelb	2026-12-09T09:44Z
+gid://shopify/Product/16767652069767	Farbe	gid://shopify/ProductOptionValue/60118554476935	Gelb / Apricot	Gelb / Aprikose	2026-12-09T09:44Z
+gid://shopify/Product/16768091849095	Farbe	gid://shopify/ProductOptionValue/60118658679175	4 and 1 Puder	4 und 1 Puder	2026-12-09T09:44Z
+gid://shopify/Product/16768258900359	Farbe	gid://shopify/ProductOptionValue/60118606348679	Schwarz 32PCS	Schwarz · 32 Stück	2026-12-09T09:44Z
+gid://shopify/Product/16769114407303	Grösse	gid://shopify/ProductOptionValue/60118616834439	Square 4inch	Eckig 4 Zoll	2026-12-09T09:44Z
+gid://shopify/Product/16769114407303	Grösse	gid://shopify/ProductOptionValue/60118616867207	Square 5inch	Eckig 5 Zoll	2026-12-09T09:44Z
+gid://shopify/Product/16769114407303	Grösse	gid://shopify/ProductOptionValue/60118616899975	Square 6inch	Eckig 6 Zoll	2026-12-09T09:44Z
+gid://shopify/Product/16769114407303	Grösse	gid://shopify/ProductOptionValue/60118616932743	Square 7inch	Eckig 7 Zoll	2026-12-09T09:44Z
+gid://shopify/Product/16769114407303	Grösse	gid://shopify/ProductOptionValue/60118616965511	Square 8inch	Eckig 8 Zoll	2026-12-09T09:44Z
+gid://shopify/Product/16769114407303	Grösse	gid://shopify/ProductOptionValue/60118616998279	Square 9inch	Eckig 9 Zoll	2026-12-09T09:44Z
+gid://shopify/Product/16769114407303	Grösse	gid://shopify/ProductOptionValue/60118617031047	Square 10inch	Eckig 10 Zoll	2026-12-09T09:44Z
+gid://shopify/Product/16769290633607	Grösse	gid://shopify/ProductOptionValue/60118651470215	Large 157x126cm 6002	Gross 157x126 cm 6002	2026-12-09T09:44Z
+gid://shopify/Product/16769308721543	Grösse	gid://shopify/ProductOptionValue/60118635577735	Cream Color	Creme	2026-12-09T09:44Z
+gid://shopify/Product/16769403978119	Farbe	gid://shopify/ProductOptionValue/60118649733511	Set1	Set 1	2026-12-09T09:44Z
+gid://shopify/Product/16769403978119	Farbe	gid://shopify/ProductOptionValue/60118649766279	Set2	Set 2	2026-12-09T09:44Z
+gid://shopify/Product/16769403978119	Farbe	gid://shopify/ProductOptionValue/60118649799047	Set3	Set 3	2026-12-09T09:44Z
+gid://shopify/Product/16769403978119	Farbe	gid://shopify/ProductOptionValue/60118649831815	Set4	Set 4	2026-12-09T09:44Z
+gid://shopify/Product/16769403978119	Farbe	gid://shopify/ProductOptionValue/60118649864583	Set5	Set 5	2026-12-09T09:44Z
+gid://shopify/Product/16769403978119	Farbe	gid://shopify/ProductOptionValue/60118649897351	Set6	Set 6	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089270663	Grey 3PCS-36 to 37	Grau · 3 Stück-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089303431	Black 2PCS-38 to 39	Schwarz · 2 Stück-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089336199	Grey 3PCS-38 to 39	Grau · 3 Stück-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089368967	Black 3PCS-40 to 41	Schwarz · 3 Stück-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089401735	Black 2PCS-40 to 41	Schwarz · 2 Stück-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089434503	Pink 2PCS-40 to 41	Pink · 2 Stück-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089500039	Purplish red-38 to 39	Purpurrot-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089532807	Purplish red-40 to 41	Purpurrot-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089565575	Purplish red-42 to 43	Purpurrot-42/43	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089598343	Purplish red-44 to 45	Purpurrot-44/45	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089631111	Black 3PCS-36 to 37	Schwarz · 3 Stück-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089696647	Watermelon red-40 to 41	Wassermelonenrot-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089762183	Grey 3PCS-40 to 41	Grau · 3 Stück-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089794951	Grey 2PCS-36 to 37	Grau · 2 Stück-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089827719	Pink 2PCS-38 to 39	Pink · 2 Stück-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089860487	Grey 2PCS-38 to 39	Grau · 2 Stück-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089893255	Light brown-36 to 37	Hellbraun-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089926023	Grey-38 to 39	Grau-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089958791	Red 3PCS-38 to 39	Rot · 3 Stück-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092089991559	Red 2PCS-40 to 41	Rot · 2 Stück-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090024327	Black 3PCS-38 to 39	Schwarz · 3 Stück-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090057095	Grey 2PCS-40 to 41	Grau · 2 Stück-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090089863	Pink 3PCS-40 to 41	Pink · 3 Stück-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090122631	Pink 3PCS-38 to 39	Pink · 3 Stück-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090155399	Red 3PCS-36 to 37	Rot · 3 Stück-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090188167	Red 3PCS-40 to 41	Rot · 3 Stück-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090220935	Black-36 to 37	Schwarz-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090253703	Red 2PCS-38 to 39	Rot · 2 Stück-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090286471	Pink 3PCS-36 to 37	Pink · 3 Stück-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090319239	Grey-40 to 41	Grau-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090352007	Light brown-40 to 41	Hellbraun-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090384775	Red 2PCS-36 to 37	Rot · 2 Stück-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090417543	Black-38 to 39	Schwarz-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090450311	Black-40 to 41	Schwarz-40/41	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090483079	Pink 2PCS-36 to 37	Pink · 2 Stück-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090515847	Light brown-38 to 39	Hellbraun-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090548615	Watermelon red-36 to 37	Wassermelonenrot-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090581383	Watermelon red-38 to 39	Wassermelonenrot-38/39	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090614151	Black 2PCS-36 to 37	Schwarz · 2 Stück-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769536622983	Farbe	gid://shopify/ProductOptionValue/60092090646919	Grey-36 to 37	Grau-36/37	2026-12-09T09:44Z
+gid://shopify/Product/16769550975367	Farbe	gid://shopify/ProductOptionValue/60092141732231	Grey-Plus fleece	Grau-Gefüttert	2026-12-09T09:44Z
+gid://shopify/Product/16769573421447	Farbe	gid://shopify/ProductOptionValue/60092175024519	Kaffeebraun-Braun	Kaffeebraun	2026-12-09T09:44Z
