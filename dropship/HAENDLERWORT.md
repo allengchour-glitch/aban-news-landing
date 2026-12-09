@@ -1,4 +1,4 @@
-# Händlerwörter + Uhren-Modellnamen — Stand 2026-12-08 01:25 UTC
+# Händlerwörter + Uhren-Modellnamen — Stand 2026-12-09 09:46 UTC
 
 Werkzeug `automation/haendlerwort.py`, Regel `automation/data/haendlerwort_regel.json` (Importer: `haendlerwort.mjs` in `fallenSicher`). Geändert: {'dublette-titel-bleibt': 1}
 

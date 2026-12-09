@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-08T20:16Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-09T09:46Z
 
-Aktive gescannt: 46 · ohne Kategorie: 46 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 32 · Fehler: 0
+Aktive gescannt: 181 · ohne Kategorie: 181 · heute gesetzt: 148 (SCHARF, CAP 3000) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -10,12 +10,13 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 - Trend-Produkt: 19
 - Büro & Home Office: 9
 - Baby & Kinder: 4
+- Outdoor-Messer: 1
 
 ## Beispiele (heute gesetzt)
 
-- bbq-stempel-fur-hot-stamping-4f66ad · Küche & Bar → Home & Garden > Kitchen & Dining
-- makeup-set-aufbewahrungstasche-mit-12-pinsel-685504 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- reise-schmuckschatulle-mit-3-schichten-design-43edb1 · Haushalt & Wohnen → Apparel & Accessories > Jewelry
-- thermostatischer-milchmixer-in-glas-225216 · Haushalt & Wohnen → Home & Garden > Kitchen & Dining
-- geschirrablage-fur-geschirrspuler-240-140-120-645120 · Haushalt & Wohnen → Home & Garden > Household Supplies > Storage & Organization
+- umhangetasche-aus-rindsleder-22-x-6-x-25-cm-537600 · Taschen → Luggage & Bags
+- elektrische-mini-luftpumpe-fur-reifen-12-v-983232 · Werkzeug & Heimwerken → Hardware > Tools
+- 3d-holzpuzzle-zum-selberbauen-feb073 · Spielzeug & Spiele → Toys & Games > Toys
+- ratschen-schraubendreher-set-24-in-1-mit-griff-e39dfb · Werkzeug & Heimwerken → Hardware > Tools
+- musik-spieluhr-weihnachtsbaum-aus-bausteinen-4-734464 · Spielzeug & Spiele → Toys & Games > Toys
 
