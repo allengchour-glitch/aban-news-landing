@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 21:10 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-09 18:22 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 189 · **125 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 100, teilweise: 23, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 63 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 185 · **120 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 94, teilweise: 24, keine: 2; Preisspanne > 2×: 15) · 1 CJ-Variante: 64 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -42,25 +42,17 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Lustiges Hunde-Kopfkissen (`lustiges-hunde-kopfkissen-074432`) | 41 | 41 | 2.61–3.54 | 21.90 | A-33X38CM, A-Hand in pillow, B-33X38CM, B-38X48CM |
 | Leder-Leinen- und Halsband-Set für Hunde (`leder-leinen-und-halsband-set-fur-hunde-168064`) | 39 | 39 | 3.21–16.2 | 22.90 | Green-Set A, Green-Set B, Green-Set C, Green-Collar S |
 | Atmungsaktiver Keramik-Blumentopf aus Lila Ton (`atmungsaktiver-keramik-blumentopf-aus-lila-ton-607900`) | 38 | 19 | 3.09–7.99 | 32.90 | Yellow Oversized-Medium Purple Sand, Gao Lan Medium-Medium Purple Sand, Gao Lan Large-Medium Purple Sand, Galant Large-Medium Purple Sand |
-| Hunde-Regenmantel mit 4 Beinen (`hunde-regenmantel-mit-4-beinen-638700`) | 36 | 36 | 5.33–13.02 | 25.90 | Silver Gray-3XL, Silver Gray-4XL, Silver Gray-5XL, Silver Gray-6XL |
 | Rundes Rattan-Hängesesselkissen (`rundes-rattan-hangesesselkissen-606800`) | 32 | 32 | 8.09–11.41 | 39.90 | Dark Brown Round Pad-120cm, Dark Brown Round Pad-105cm, Rainbow Purple Round Pad-120cm, Rainbow Purple Round Pad-105cm |
 | Pure Color UV Gel-Nagelsticker (`pure-color-uv-gel-nagelsticker-333824`) | 23 | 19 | 2.69–2.69 | 15.90 | BSS0195-Paper Box Packaging, BSS0196-Paper Box Packaging, BSS0197-Paper Box Packaging, BSS0198-Paper Box Packaging |
-| Mückenschutz-Vorhangstoff, mehrfarbig, 90x200/100x200 cm (`muckenschutz-vorhangstoff-mehrfarbig-90x200-10-624100`) | 22 | 22 | 2.19–2.19 | 15.90 | R'deer Purple-90×200cm, R'deer Purple-100×200cm, R'deer Yellow-90×200cm, R'deer Yellow-100×200cm |
 | Kabelloser Mini Food Processor (`kabelloser-mini-food-processor-a67010`) | 22 | 18 | 3.36–12.0 | 22.90 | White 250ml, 3Colors, 3White, 2White1Green |
 | Transparente Bauklötze für Kinder (`transparente-bauklotze-fur-kinder-489856`) | 22 | 19 | 11.58–47.2 | 31.90 | Rounded corners 15pcs, Square corner 25pcs, Round and square 25pcs, Rounded corner light 25pcs |
+| LED-Hundehalsband · leuchtend (`led-hundehalsband-leuchtend-604000`) | 21 | 21 | 2.67–2.67 | 16.90 | White-L, White-M, White-S, Red-L |
 | Augenbrauen- & Wimpernstempel für natürlichen Look (`augenbrauen-wimpernstempel-fur-naturlichen-loo-639300`) | 20 | 20 | 7.69–7.69 | 15.90 | Eyebrow-Color Ink Classic Black-Standard eyebrow, Eyebrow-Color Ink Classic Black-Natural eyebrows, Eyebrow-Color Ink Classic Black-Shooting Star Eyebrows, Eyebrow-Color Ink Classic Black-Xiao Omei |
 | Haarkurllinie (`haarkurllinie-612300`) | 20 | 20 | 8.13–8.13 | 27.90 | Pink 20mm-US, Pink 22mm-US, Pink 25mm-US, Pink 28mm-US |
 | Mehrfarbiger Falttürvorhang (`mehrfarbiger-faltturvorhang-619600`) | 19 | 16 | 2.94–13.27 | 47.90 | White-180x180cm, White-180x200cm, Pink-180x180cm, Pink-180x200cm |
 | Armband Drache Pi Xiu Leopard-Muster (`armband-drache-pi-xiu-leopard-muster-615200`) | 18 | 18 | 2.07–2.6 | 14.90 | M937 Gold-19cm, M937 Gold-21cm, M937 Gold-23cm, M937 Steel Color-19cm |
-| Leichte Plateau-Sneaker, atmungsaktiv (`leichte-plateau-sneaker-atmungsaktiv-333888`) | 18 | 18 | 10.38–10.38 | 31.90 | Moonlight-39, Moonlight-40, Moonlight-41, Moonlight-42 |
-| Strick-Cardigan mit gerader High-Waist-Hose (`strick-cardigan-mit-gerader-high-waist-hose-648500`) | 18 | 18 | 12.5–12.5 | 31.90 | Gray-S, Gray-M, Gray-L, Gray-XL |
 | Kinder-Buchweizenkissen aus Baumwolle (`kinder-buchweizenkissen-aus-baumwolle-605000`) | 16 | 12 | 2.09–2.82 | 21.90 | Red Squinting Bear-Pillowcase, Red Squinting Bear-Pillowcase Buckwheat Hull, Green Squinting Bear-Pillowcase, Green Squinting Bear-Pillowcase Buckwheat Hull |
 | Handgemachtes Press-on Nägel Set (`handgemachtes-press-on-nagel-set-610100`) | 16 | 16 | 2.57–2.57 | 16.90 | Short Square-XS, Short Square-S, Short Square-M, Short Square-L |
-| Faltbares Anti-Mückennetz für Babys & Kleinkinder (`faltbares-anti-muckennetz-fur-babys-kleinkinde-616200`) | 14 | 14 | 5.27–6.08 | 35.90 | Pink Space Rabbit-98x55x60cm, Pink Space Rabbit-120X60x65cm, Pink Space Rabbit-128x65x70cm, Gray Space Rabbit Purple-98x55x60cm |
-| Hundeheizjacke mit USB-Anschluss · Polyester (`hundeheizjacke-mit-usb-anschluss-polyester-608200`) | 14 | 14 | 28.65–28.65 | 47.90 | Azure-S, Azure-M, Azure-L, Azure-XL |
-| Kapuzenpullover für Hunde · XS–FB (`kapuzenpullover-fur-hunde-xs-fb-1e4984`) | 14 | 14 | 4.79–4.94 | 16.90 | Black-FB, Black-XXL, White-XL, White-L |
-| Nordisches Kissenbezug-Set mit geometrischem Muster (`nordisches-kissenbezug-set-mit-geometrischem-m-522944`) | 13 | 13 | 5.62–5.62 | 16.90 | Q4668-45x45cm, Q4669-45x45cm, Q4670-45x45cm, Q4671-45x45cm |
-| Aromatherapie-Uhrenarmband aus Metall (`aromatherapie-uhrenarmband-aus-metall-608200`) | 12 | 6 | 4.19–4.19 | 23.90 | Star Gold Luminous Green-42/44/45/46/49MM, Starlight Gold Transparent-42/44/45/46/49MM, Starlight Gold Black-42/44/45/46/49MM, Starlight Gold Midnight Blue-42/44/45/46/49MM |
 | Dynamische Reflexion Keramik-Kaffeetasse (`dynamische-reflexion-keramik-kaffeetasse-621700`) | 12 | 12 | 6.47–6.47 | 24.90 | Upgraded Majin-240ml, Upgraded Version Of Ma Yin-240ml, Upgraded Butterfly Gold-240ml, Upgraded Butterfly Silver-240ml |
 | Neigbare Baby-Schlafunterlage mit Tiermotiven (`neigbare-baby-schlafunterlage-mit-tiermotiven-615100`) | 12 | 12 | 16.75–25.26 | 72.90 | 1 Style-100x56cm, 2 Style-100x56cm, 3 Style-100x56cm, 4 Style-100x56cm |
 | French Manicure zum Aufkleben · Press-on-Nägel (`french-manicure-zum-aufkleben-174400`) | 12 | 12 | 2.5–2.5 | 15.90 | Prolate Ellipse-XS, Prolate Ellipse-S, Prolate Ellipse-M, Medium Ellipse-XS |
@@ -70,10 +62,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Portabler HD-Heimprojektor (`portabler-hd-heimprojektor-203584`) | 12 | 12 | 61.99–102.31 | 153.90 | Basic Edition-US, Basic Edition-EU, Basic Edition-UK, Basic Edition-AU |
 | Mini Powerbank mit LED-Taschenlampe (`mini-powerbank-mit-led-taschenlampe-204f73`) | 12 | 4 | 2.99–3.83 | 22.90 | Black-3600mA, Blue-2400mA, Black-4500mA, Red-6000mA |
 | Alice Wonderland aufklebbare Nägel (`alice-wonderland-aufklebbare-nagel-669824`) | 12 | 12 | 2.41–2.41 | 21.90 | Short Ladder-Extra Small XS, Short Ladder-Small Size S, Short Ladder-Medium M, Short Ladder-Large L |
-| Pet Sweater mit Retro-Pleats in Kontrastfarben (`pet-sweater-mit-retro-pleats-in-kontrastfarben-726336`) | 12 | 12 | 3.16–4.21 | 16.90 | Color Contrast Check-S, Color Contrast Check-M, Color Contrast Check-L, Color Contrast Check-XL |
-| Hundepullover, zweibeinig, Baumwolle (`hundepullover-zweibeinig-baumwolle-533120`) | 12 | 12 | 2.83–2.83 | 16.90 | Lotus color-S, Lotus color-M, Lotus color-L, Lotus color-XL |
-| Teddy Weihnachts-Pullover für Hund & Katze – Schneeflocke (`teddy-weihnachts-pullover-fur-hund-katze-schne-590592`) | 12 | 12 | 5.6–9.03 | 22.90 | Snow Brown-XXS, Snow Brown-XS, Snow Brown-S, Snow Brown-M |
-| Wandspiegel für Bad, 6 oder 8 Zoll, Metallrahmen (`wandspiegel-fur-bad-6-oder-8-zoll-metallrahmen-615900`) | 12 | 12 | 8.68–11.81 | 38.90 | 221style-8 Inches 3x Zoom, 221style-6 Inches 3x Zoom, 221style-8 Inches 5x, 221style-8 Inches 7x |
+| Haustiergeschirr aus Veloursleder · Grösse S–XL (`haustiergeschirr-aus-veloursleder-grosse-s-xl-246848`) | 12 | 12 | 3.42–3.42 | 16.90 | Pink-S, Pink-M, Pink-L, Pink-XL |
 | Sturmfeuerzeug mit Power-Display und Puncher (`sturmfeuerzeug-mit-power-display-und-puncher-605700`) | 10 | 10 | 6.38–6.38 | 19.90 | HB198 Blue, HB198 Black Brushed, HB198 Flame Red, HB198 Orange |
 | Floral Lederkartenbeutel (`floral-lederkartenbeutel-616000`) | 10 | 10 | 2.99–2.99 | 16.90 | 1 Light Pink, 2 Rose Red, 3 Deep Pink, 4 Yellow |
 | Windspiel Kolibri für Garten & Balkon (`windspiel-kolibri-fur-garten-balkon-630300`) | 9 | 9 | 3.46–3.46 | 15.90 | Hummingbird Style A-17x30cm, Hummingbird Style B-17x30cm, Gold Wing Finch-17x30cm, Robin-17x30cm |
@@ -91,16 +80,12 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Fiona Fang: Selbstklebende Nagel-Patches · Press-on-Nägel (`fiona-fang-selbstklebende-nagel-patches-475072`) | 8 | 8 | 6.32–6.32 | 25.90 | Ultra short square circle-XS, Ultra short square circle-S, Ultra short square circle-M, Ultra short square circle-L |
 | Halteseil für Haustiere (`halteseil-fur-haustiere-607300`) | 8 | 8 | 2.9–2.9 | 22.90 | Mint Green, Grape Purple, Minute Maid, Sea Salt Blue |
 | Nagelclipper für Senioren – 5,7 cm & 8 cm (`nagelclipper-fur-senioren-5-7-cm-8-cm-138112`) | 8 | 8 | 2.18–5.51 | 19.90 | 3028is 5.7cm long, 3029is 5.7cm long, 30018is 8cm long, 30019is 8cm long |
-| Schlafbrille im Geschenkset · 1 Set (`schlafbrille-im-geschenkset-1-set-612500`) | 8 | 8 | 32.64–32.64 | 43.90 | Black-3 Piece set, Wine Red-3 Piece set, Flesh Colored-3 Piece set, Dark Green-3 Piece set |
 | Dimension PD225W Fast Charge Power Bank (`dimension-pd225w-fast-charge-power-bank-629900`) | 7 | 7 | 8.62–14.26 | 18.90 | P168K Black 10000-10000mah, P168K White 10000-10000mah, P169K Black 20000-10000mah, P169K White 20000-10000mah |
 | Trendige Velo-Schultertasche für Sport & Freizeit (`trendige-velo-schultertasche-fur-sport-freizei-959488`) | 7 | 7 | 5.51–5.51 | 18.90 | Green, Blue, Rose pink, Light Grey |
 | Glänzender matter Lidschatten-Stick (`glanzender-matter-lidschatten-stick-997696`) | 7 | 7 | 2.5–2.5 | 21.90 | Champagne purple sparkle, Diamond rose gold, Streamer bronze, Can Ruo Galaxy |
-| Hundepullover mit Tiger-Muster (`hundepullover-mit-tiger-muster-529600`) | 7 | 7 | 5.82–10.39 | 22.90 | Fruit green-Pet XS, Fruit green-Pet S, Fruit green-Pet M, Fruit green-Pet L |
 | Handgemachte, abnehmbare Kunstnägel (Kurz) (`handgemachte-abnehmbare-kunstnagel-kurz-981056`) | 6 | 6 | 5.02–5.02 | 15.90 | Jasmine flower-M New Short Square, Jasmine flower-S New Short Square, Jasmine flower-XS New Short Square, Jasmine flower-XS Short Ladder |
 | Rollender Messerschärfer mit Diamantbeschichtung (`rollender-messerscharfer-mit-diamantbeschichtu-627600`) | 6 | 6 | 9.95–11.5 | 28.90 | Wood Black Leather, Wood Color Graywall, Black, Set1 |
-| Intelligenter Quadcopter mit drei Kameras (`intelligenter-quadcopter-mit-drei-kameras-620700`) | 6 | 6 | 24.05–30.02 | 41.90 | Gray-Single Battery Version, Gray-Dual Battery Version, Gray-Three Battery Versions, Carbon Fiber-Single Battery Version |
 | Bucheriti Cat's Eye Press-on Nägel (`bucheriti-cat-s-eye-press-on-nagel-867712`) | 6 | 6 | 4.87–4.87 | 17.90 | XS Short Square, S Short Square, M Short Square, XS Short Ladder |
-| Faltbare Reisetasche · 56 × 33 × 32 cm (`faltbare-reisetasche-56-33-32-cm-577856`) | 6 | 5 | 12.94–25.88 | 83.90 | Black-56cm×33cm×32cm, Brown-56cm×33cm×32cm, Dark Brown-56cm×33cm×32cm, Gray-56cm×33cm×32cm |
 | Retro-Minimalistische Herrenuhr mit grossem Zifferblatt (`retro-minimalistische-herrenuhr-mit-gro-em-zif-616300`) | 5 | 5 | 8.96–8.96 | 16.90 | White X White X G, G X G X G, Gold X Gold X Green, Gold X Gold X White |
 | 4L Trinkbrunnen für Haustiere (`4l-trinkbrunnen-fur-haustiere-634800`) | 5 | 4 | 15.38–18.92 | 38.90 | Water Droplet Shaped Window-US, Water Droplet Shaped Window-EU, Water Droplet Shaped Window-AU, Water Droplet Shaped Window-UK |
 | Carryan Herren-Quarzuhr mit Stahlarmband (`carryan-herren-quarzuhr-mit-stahlarmband-626200`) | 5 | 5 | 5.8–5.8 | 18.90 | White × White × White, White × White × Black, White × White × Green, White × White × Blue |
@@ -110,6 +95,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Hoch elastisches Gummiband (`hoch-elastisches-gummiband-628100`) | 5 | 5 | 7.46–7.46 | 27.90 | 1745 Plain, 1745 Red, 1745 Green, 1745 Black |
 | Multifunktionale Wangenauflage-Tasche (`multifunktionale-wangenauflage-tasche-766016`) | 5 | 5 | 3.28–3.28 | 22.90 | Black, Wolf brown, Army Green, Desert digital |
 | Neun Farben Augen-Malpalette mit Glitzer (`neun-farben-augen-malpalette-mit-glitzer-731328`) | 5 | 5 | 2.46–2.46 | 16.90 | P102 Toffee, P103 Chocolate, P107 Peach Disk, P108 Purple Taro New Color |
+| Elektrowerkzeug-Set mit Zange (`elektrowerkzeug-set-mit-zange-ab0b9a`) | 5 | 1 | 1.49–1.83 | 16.90 | Diagonal pliers-6, Needle nose pliers-6, Needle nose pliers-8, Vise-6 |
+| Wasserfester Rucksack 20–35 l für Reisen und Uni (`wasserfester-rucksack-20-35-l-fur-reisen-und-u-638200`) | 5 | 5 | 4.74–4.74 | 22.90 | Blue, Orange, Black, Khaki |
+| Brosche Blütenform mit Zirkonia (`brosche-blutenform-mit-zirkonia-926656`) | 5 | 5 | 4.2–5.97 | 16.90 | White gold, Golden, Silver, Golden white |
 | Digitaler Kalenderwecker mit Medikamenten-Erinnerung (`digitaler-kalenderwecker-mit-medikamenten-erin-609900`) | 4 | 4 | 15.28–15.28 | 26.90 | US-White, EU-White, JP-White, AU-White |
 | Baby-Kopfkissen mit Hirsekissen (`baby-kopfkissen-mit-hirsekissen-635000`) | 4 | 4 | 4.9–4.9 | 44.90 | Whale Fall In The Starry Sea-41X29cm, Mushroom Kingdom-41X29cm, Green Bamboo Panda-41X29cm, Little Prince-41X29cm |
 | Panda Tee-Set Geschenkbox (`panda-tee-set-geschenkbox-619300`) | 4 | 4 | 7.96–7.96 | 24.90 | Panda Teacup Sandalwood, Panda Tea Cup Agarwood, Panda Teacup Laoshan, Panda Teacup Water Sink |
@@ -122,12 +110,19 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Miniatur Diamant-Partikel Häuschen Puzzle (`miniatur-diamant-partikel-hauschen-puzzle-616256`) | 4 | 4 | 4.36–4.36 | 23.90 | Sweetheart handmade, Afternoon time, Annies studio, Sunshine flower house |
 | Smartwatch mit HD-Display & Gesundheitsmonitoring (`smartwatch-mit-hd-display-gesundheitsmonitorin-622100`) | 4 | 4 | 15.71–16.48 | 36.90 | F59plus Vinyl, F59plus Ryuguang Silver Glue, F59plus Rose Gold, F59plus Black Leather |
 | Keramik-Vorratsdose für Gewürze (`keramik-vorratsdose-fur-gewurze-736000`) | 4 | 4 | 4.01–5.8 | 23.90 | Chiba 670ml, Chiba 1200ml, Little Yellow Flower 670ml, Little Yellow Flower 1200ml |
+| Tastatur-Maus-Set kabellos · 2,4 GHz (`tastatur-maus-set-kabellos-2-4-ghz-af2499`) | 4 | 1 | 7.17–7.17 | 22.90 | Tyrant Gold, Silver, Black, Rose gold |
 | Ausziehbares Staufach für Mittelkonsole (`ausziehbares-staufach-fur-mittelkonsole-634700`) | 3 | 3 | 5.47–5.47 | 14.90 | Old Style, New And Refreshed Model, ModelY YL |
 | Super-schnelle Mini Power Bank (`super-schnelle-mini-power-bank-639200`) | 3 | 3 | 5.8–8.29 | 14.90 | 5000mA, 10000mA, 10000mAU pgraded version |
 | Kamera Bausteine mit Ewiger Blume Deko (`kamera-bausteine-mit-ewiger-blume-deko-614700`) | 3 | 3 | 10.93–17.64 | 44.90 | Huayu Polaroid, Huayu Instant Camera Gift Box, Huayu Polaroid Greeting Card |
+| Fingerabdruck-Schloss für Taschen · USB (`fingerabdruck-schloss-fur-taschen-usb-989120`) | 3 | 3 | 10.61–21.22 | 31.90 | Red-Fingerprint Padlock, Black-Fingerprint Padlock, Black Red-Fingerprint Padlock |
+| Bluetooth-Smartwatch mit Herzfrequenz & Schrittzähler (`bluetooth-smartwatch-mit-herzfrequenz-schrittz-018880`) | 3 | 3 | 15.11–15.11 | 24.90 | Black, Blue, Pink |
 | Haarpflege-Spray (`haarpflege-spray-607400`) | 2 | 2 | 2.53–2.53 | 15.90 | 50ML-Untitled, 50ML-Original standard |
 | 3A Common Style Add Resin Jelly Glue Wear Armor · Press-on-Nägel (`3a-common-style-add-resin-jelly-glue-wear-armo-627800`) | 2 | 2 | 2.11–2.46 | 14.90 | 4 piece set, 5 piece set |
 | Eau de Parfum «Rosenduft» (`the-odour-of-roses-eau-de-parfum-630848`) | 2 | 2 | 2.1–2.1 | 14.90 | 100ml-7306a Royal Crown, 100ml-7306b Dark Rose |
 | Kissenbezug Samtoptik – Hase & Avocado (`kissenbezug-samtoptik-hase-avocado-220928`) | 2 | 2 | 2.24–2.6 | 15.90 | Rabbit fur big green love-45x45cm, Teddy Avocado-45x45cm |
-| Folierwerkzeug-Set für Auto-Wrapping, 21-teilig (`folierwerkzeug-set-fur-auto-wrapping-21-teilig-256128`) | 2 | 2 | 3.01–3.01 | 16.90 | Blue, Red |
-| Tastatur- und Maus-Set N518, kabelgebunden (`tastatur-und-maus-set-n518-kabelgebunden-44874b`) | 2 | 2 | 7.54–7.54 | 30.90 | New league N518 Set Pink, New alliance N518 Suit Black |
+| USB-Gesichtsdampfer mit 30-ml-Tank (`usb-gesichtsdampfer-mit-30-ml-tank-b93fe8`) | 2 | 2 | 3.72–3.72 | 16.90 | Pink-USB, White-USB |
+| Schutzabdeckung für Reiskocher 6/8 Quart (`schutzabdeckung-fur-reiskocher-6-8-quart-2b681e`) | 2 | 1 | 3.17–3.17 | 16.90 | Red, Black |
+| Silikon-Spielspielzeugkugel für Hund & Katze (`silikon-spielspielzeugkugel-fur-hund-katze-630100`) | 2 | 2 | 2.76–2.76 | 16.90 | Wheat Color, Green |
+| Weihnachtliche Fuchssocken aus Stoff (`weihnachtliche-fuchssocken-aus-stoff-695744`) | 2 | 2 | 2.61–2.98 | 16.90 | Golden Fox Christmas Stockings, Pink Deer Christmas Socks |
+| Herren-Aktentasche aus Leder, 17 Zoll (`herren-aktentasche-aus-leder-17-zoll-308608`) | 2 | 2 | 54.35–54.35 | 96.90 | 9227 Black, 9227 Brown |
+| Brosche mit Zirkon-Glas, blau/pink (`brosche-mit-zirkon-glas-blau-pink-629888`) | 2 | 2 | 2.72–2.72 | 16.90 | Blue, Pink |
