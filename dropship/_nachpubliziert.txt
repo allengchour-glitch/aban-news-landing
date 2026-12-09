@@ -518,3 +518,10 @@ gid://shopify/Product/16775601750407	baby-fitnessgestell-aus-holz-5700a0	Baby-Fi
 gid://shopify/Product/16775601783175	herren-umhangetasche-nylon-18-30-10-cm-683968	Herren-Umhängetasche Nylon · 18 × 30 × 10 cm
 gid://shopify/Product/16775601881479	centella-asiatica-hautpflege-set-100-ml-606900	Centella Asiatica Hautpflege-Set · 100 ml
 gid://shopify/Product/16775656735111	vertikale-funkmaus-mit-2-4-ghz-bluetooth-3f9a54	Vertikale Funkmaus mit 2,4 GHz & Bluetooth
+gid://shopify/Product/16775752024455	dosenregal-2-stockig-28-18-14-cm-43285e	Dosenregal 2-stöckig 28 × 18 × 14 cm
+gid://shopify/Product/16775752089991	led-signalweste-mit-fernbedienung-606400	LED-Signalweste mit Fernbedienung
+gid://shopify/Product/16775811498375	poloshirt-mit-reissverschluss-3d-druck-606000	Poloshirt mit Reissverschluss · 3D-Druck
+gid://shopify/Product/16775894040967	weihnachtsgnom-aus-polyester-und-stoff-839680	Weihnachtsgnom aus Polyester und Stoff
+gid://shopify/Product/16776101200263	weihnachtsbaumdecke-120-cm-weinrot-086e90	Weihnachtsbaumdecke · 120 cm · weinrot
+gid://shopify/Product/16776544452999	weihnachtsstrumpf-mit-hundepfote-20-46-cm-b0eab7	Weihnachtsstrumpf mit Hundepfote – 20 × 46 cm
+gid://shopify/Product/16776591114631	doppelreihige-perlen-fusskette-602700	Doppelreihige Perlen-Fusskette
