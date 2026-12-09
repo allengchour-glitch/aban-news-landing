@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T15:27:27Z",
+ "stand": "2026-12-09T17:52:58Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,84 +18,84 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
-   "u": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
+   "t": "As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger",
+   "u": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
    "q": "TechCrunch AI",
-   "d": "2026-12-08T15:01:22Z",
-   "s": "The New York Times has already filed similar lawsuits against OpenAI, Microsoft, and Perplexity.",
+   "d": "2026-12-09T17:50:19Z",
+   "s": "Meta's Muse is now available in Messenger's app and in Messenger on Facebook.",
    "sprache": "en"
   },
   {
-   "t": "Alexa für Shopping ausprobiert: Wie gut ist Amazons neuer KI-Einkaufsberater?",
-   "u": "https://t3n.de/news/alexa-fuer-shopping-ausprobiert-wie-gut-ist-amazons-neuer-ki-einkaufsberater-1777356/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-08T14:00:27Z",
-   "s": "Amazon kennt die Einkaufsgewohnheiten seiner Kund:innen wie kaum ein anderes Unternehmen. Mit Alexa für Shopping will der Onlinehändler dieses Wissen jetzt für weiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
-   "t": "Grubhub co-founder’s AI-native food ordering startup Bites raises $6 million",
-   "u": "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
+   "t": "ChatGPT is once again Apple’s most downloaded free iPhone app in the US",
+   "u": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/",
    "q": "TechCrunch AI",
-   "d": "2026-12-08T14:00:00Z",
-   "s": "Bites is focused on disrupting the online food ordering and delivery market by connecting consumers directly with restaurants through its app and AI assistants like ChatGPT, rather than relying on thi…",
+   "d": "2026-12-09T17:47:47Z",
+   "s": "ChatGPT was followed by Google Gemini, TikTok, WhatsApp, Google, Threads, YouTube, Instagram, Gmail, and CapCut.",
    "sprache": "en"
   },
   {
-   "t": "Angriff auf Nestlé: Zwei Erpresserbanden reklamieren Datenklau",
-   "u": "https://www.heise.de/news/Angriff-auf-Nestle-Zwei-Erpresserbanden-reklamieren-Datenklau-11553317.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-08T13:49:00Z",
-   "s": "Die relativ neuen Gruppen Emperador und Cabal haben offenbar Zugangsdaten und weitere Informationen abgezogen; womöglich mit KI-Hilfe.",
-   "sprache": "de"
-  },
-  {
-   "t": "WhatsApp soll Betrugsversuche per KI direkt auf dem Smartphone erkennen",
-   "u": "https://www.heise.de/news/WhatsApp-soll-Betrugsversuche-per-KI-direkt-auf-dem-Smartphone-erkennen-11553353.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-08T13:48:00Z",
-   "s": "WhatsApp soll Betrugsversuche mithilfe eines KI-Modells erkennen. Die Nachrichtenanalyse erfolgt laut dem Unternehmen ausschließlich auf dem Smartphone.",
-   "sprache": "de"
-  },
-  {
-   "t": "Ubisoft: Rayman-Entwickler verstecken Protest gegen KI im Spiel",
-   "u": "https://www.golem.de/news/ubisoft-rayman-entwickler-verstecken-protest-gegen-ki-im-spiel-2612-216135.html",
+   "t": "Astronomie: Claude sucht Planet Neun und findet einen Zwergplaneten",
+   "u": "https://www.golem.de/news/astronomie-claude-sucht-planet-neun-und-findet-einen-zwergplaneten-2612-216195.html",
    "q": "Golem",
-   "d": "2026-12-08T13:35:02Z",
-   "s": "Mit einem Cheatcode lässt sich in Rayman Legends Retold eine ungewöhnliche Sprachnachricht freischalten. (Rayman, KI)",
+   "d": "2026-12-09T17:14:02Z",
+   "s": "Ein Doktorand ließ Claude nach Planet Neun suchen. Die KI fand stattdessen einen unbekannten Zwergplaneten-Kandidaten. (Astronomie, KI)",
    "sprache": "de"
   },
   {
-   "t": "The Download: The retro tech revival and AI’s communication problem",
-   "u": "https://www.technologyreview.com/2026/12/08/1151583/the-download-the-download-retro-tech-ai-cryptography-communication/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-08T13:10:00Z",
-   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Why nostalgia and retro tech went mainstream this year Engagin…",
+   "t": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
+   "u": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+   "q": "Hugging Face",
+   "d": "2026-12-09T17:04:49Z",
+   "s": "",
    "sprache": "en"
   },
   {
-   "t": "Sans AI: Diese Schriftart sollen KI-Tools nicht lesen können – das steckt dahinter",
-   "u": "https://t3n.de/news/sans-ai-schriftart-ki-tools-1777461/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "(g+) Wirtschaft: Europa wird zur Drehscheibe für chinesischen KI-Chip-Schmuggel",
+   "u": "https://www.golem.de/news/wirtschaft-europa-wird-zur-drehscheibe-fuer-chinesischen-ki-chip-schmuggel-2612-216194.html",
+   "q": "Golem",
+   "d": "2026-12-09T17:00:02Z",
+   "s": "Die Financial Times hat mit Insidern des Chip-Schwarzmarkts gesprochen und zeigt auch, welche Rolle Deutschland hier spielt. Unsere Leseempfehlung. Von Eleanor Olcott, Cheng Leng und Zijing Wu (Nvidia…",
+   "sprache": "de"
+  },
+  {
+   "t": "We’re co-designing an AI research assistant for policymakers.",
+   "u": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+   "q": "Google AI",
+   "d": "2026-12-09T17:00:00Z",
+   "s": "Google is co-designing Policy Compass, an AI assistant to help policymakers test draft policies in South Africa. Get the details.",
+   "sprache": "en"
+  },
+  {
+   "t": "EPI tritt Fido Alliance bei und will agentisches Zahlen mitgestalten",
+   "u": "https://www.heise.de/news/EPI-tritt-Fido-Alliance-bei-und-will-agentisches-Zahlen-mitgestalten-11554996.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-09T16:19:00Z",
+   "s": "Die European Payments Initiative (EPI) tritt der Fido Alliance bei, um Spezifikationen für Zahlungen durch KI-Agenten mitzugestalten – auch für Wero.",
+   "sprache": "de"
+  },
+  {
+   "t": "3D-Karten von Fabriken und Navigation für Roboter: Firma hinter Pokémon Go stellt KI-Modell vor",
+   "u": "https://t3n.de/news/3d-karten-von-fabriken-und-navigation-fuer-roboter-firma-hinter-pokemon-go-stellt-ki-modell-vor-1777781/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-08T13:00:01Z",
-   "s": "Australische Forscher:innen und Marketing-Profis haben gemeinsam mit zwei finnischen Designern eine Schriftart entwickelt, die KI-Tools vom Auslesen von Texten abhalten soll. Sans AI wirkt aber nicht …",
+   "d": "2026-12-09T16:00:29Z",
+   "s": "Für ein präzises Abbild der realen Welt war bisher langwierige Datenerfassung notwendig. Niantic Spatial verspricht dies nun über ein KI-Modell, das Fotos und Sensordaten verarbeitet, schneller zu erm…",
    "sprache": "de"
   },
   {
-   "t": "(g+) KI in der IT-Ausbildung: Wie Ausbilder KI nutzen, ohne das Lernen zu verlernen",
-   "u": "https://www.golem.de/news/ki-in-der-it-ausbildung-wie-ausbilder-ki-nutzen-ohne-das-lernen-zu-verlernen-2612-216129.html",
-   "q": "Golem",
-   "d": "2026-12-08T12:30:02Z",
-   "s": "Wie lässt sich KI als Lernhilfe nutzen, ohne Wissenslücken zu fördern? Ein IT-Trainer gibt Ausbildern und Lehrkräften Empfehlungen aus der Praxis. Ein Ratgebertext von Frank Hofmann (Ausbildung, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "Millennium expands access to OpenAI models and expertise",
-   "u": "https://openai.com/index/millennium-expands-openai-access",
+   "t": "How Mazda and OpenAI are rethinking automotive design with Astra",
+   "u": "https://openai.com/index/mazda-openai-automotive-design-astra",
    "q": "OpenAI",
-   "d": "2026-12-08T05:00:00Z",
-   "s": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+   "d": "2026-12-09T16:00:00Z",
+   "s": "Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.",
    "sprache": "en"
+  },
+  {
+   "t": "Openrouter: KI-Plattform verzeichnet enormen Token-Anstieg in diesem Jahr – woran das liegt",
+   "u": "https://t3n.de/news/openrouter-ki-plattform-token-anstieg-1777796/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-09T15:30:44Z",
+   "s": "Wie hat sich die KI-Nutzung im Laufe des Jahres bei den meisten User:innen verändert? Das soll jetzt eine Statistik der Plattform Openrouter zeigen. Was die Daten über die Gewohnheiten im Umgang mit K…",
+   "sprache": "de"
   }
  ]
 }
