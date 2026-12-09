@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-08 16:59 UTC
+# Google behalten — Stand 2026-12-09 16:42 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**201 Produkte sollen das Tag tragen** (Google-Besuch 201, Anlass 0) · neu 4 · weg 4 · nicht getaggt wegen Hausregel/Status 33 · Rückkehr offen (nicht auf Google, im Manifest): 7 · geschrieben
+**205 Produkte sollen das Tag tragen** (Google-Besuch 205, Anlass 0) · neu 5 · weg 1 · nicht getaggt wegen Hausregel/Status 33 · Rückkehr offen (nicht auf Google, im Manifest): 10 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -50,7 +50,10 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `einfache-rechteckige-armbanduhr-fur-herren-6ccbde`
 - `elastischer-sitzkissenbezug-fur-stuhle-und-sof-603500`
 - `elektrischer-make-up-pinselreiniger-550912`
+- `gamepad-halter-617700`
 - `kabelloser-mini-entsafter-fur-fruchte-gemuse-545600`
 - `led-wasserwellen-projektionsleuchte-677504`
+- `pullover-sweater-im-color-block-design-634200`
 - `unifarbener-hoodie-mit-doppelter-kapuze-636000`
+- `xxl-hoodie-decke-mit-taschen-fur-sie-ihn-059264`
 

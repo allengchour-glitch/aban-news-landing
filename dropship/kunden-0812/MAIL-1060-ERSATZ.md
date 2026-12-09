@@ -1,6 +1,6 @@
 # Mail #1060 — Ersatz für die GT3MINI-Drohne (Entwurf, 08.12.2026)
 
-Der Gmail-Entwurf `r-3246252710607490862` wurde am 09.12.2026 ~09:00 UTC auf Wort des Betreibers («entwurf löschen an kunde») GELÖSCHT — NICHT senden. Der Text unten bleibt nur als Vorlage; ob und wie der Besteller informiert wird (Ersatz oder Erstattung), entscheidet der Betreiber.
+Der erste Gmail-Entwurf `r-3246252710607490862` wurde am 09.12.2026 ~09:00 UTC auf Wort des Betreibers («entwurf löschen an kunde») gelöscht. **Stand 09.12. 16:45 UTC:** der CJ-Auftrag ist inzwischen BEZAHLT (UNSHIPPED); auf die Frage des Betreibers «wird er den ersatz merken wen nicht entwurf löschen» (Antwort: ja, er merkt es — anderes Modell, VR-Brille im Paket, Versandmail nennt die GT3MINI) liegt der Text unten wieder als Gmail-Entwurf `r2308587479400224093` bereit (An: der Besteller, Vorname eingesetzt). Gesendet wird NUR auf sein «senden»; löscht er ihn, bleibt der Besteller ohne Vorwarnung.
 Vor dem Senden den frischen Zustand lesen: Bestellung noch unerstattet, CJ-Auftrag LX1060 (Ersatz-SKU) angelegt (`dropship/_cj_orders_done.txt`), der Besteller hat nicht schon geschrieben.
 
 **Betreff:** Deine Bestellung #1060 — Ersatz für deine Drohne
