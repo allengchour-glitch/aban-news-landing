@@ -438,3 +438,13 @@
 | bluetooth | Bluetooth | [Smartwatch Männer Herzfrequenz Schlaf Tracker](https://luxestyle.ch/products/smartwatch-manner-herzfrequenz-schlaf-tracker-426368) |
 | unklar |  | [Kinder-Smartwatch mit Telefonfunktion, 1,3 Zoll](https://luxestyle.ch/products/kinder-smartwatch-mit-telefonfunktion-1-3-zoll-f77bd5) |
 | unklar |  | [Smartwatch für Kinder mit Ortungsfunktion](https://luxestyle.ch/products/smartwatch-fur-kinder-mit-ortungsfunktion-930624) |
+
+## Lauf 2026-12-09 16:22 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| bluetooth | Anti-Lost | [Kinder-Smartwatch mit GPS-Ortung und Kamera](https://luxestyle.ch/products/kinder-smartwatch-mit-gps-ortung-und-kamera-70c9f0) |
+| bluetooth | Find My | [LED-Fahrrad-Rücklicht mit Ortungsfunktion](https://luxestyle.ch/products/led-fahrrad-rucklicht-mit-ortungsfunktion-603700) |
+| unklar |  | [Kinder-Smartwatch mit Kamera und Touchscreen](https://luxestyle.ch/products/kinder-smartwatch-mit-kamera-und-touchscreen-5947e1) |
+| unklar |  | [Kinder-Smartwatch mit Telefon, Kamera & Ortung](https://luxestyle.ch/products/kinder-smartwatch-mit-telefon-kamera-ortung-5df28d) |
+| unklar |  | [Kinder-Smartwatch mit Touchscreen, 1,44 Zoll](https://luxestyle.ch/products/kinder-smartwatch-mit-touchscreen-1-44-zoll-37c89a) |

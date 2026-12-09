@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-08 03:11 UTC
+# Füllmenge fehlt — Stand 2026-12-09 16:20 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 145 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 150 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -151,3 +151,8 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Ultraschall-Gesichtsreiniger mit negativem Ionen-Effekt](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-negativem-ion-1dad91) | — | nichts lesbar |  |
 | [Augenbrauencreme · 6 Farbtöne](https://luxestyle.ch/products/augenbrauencreme-6-farbtone-200384) | — | nichts lesbar |  |
 | [Wärmende Massagecreme für Gesicht und Körper](https://luxestyle.ch/products/warmende-massagecreme-fur-gesicht-und-korper-9d0f19) | — | nichts lesbar |  |
+| [Elektrischer Make-up-Pinselreiniger mit Trocknung](https://luxestyle.ch/products/elektrischer-make-up-pinselreiniger-mit-trockn-207936) | — | nichts lesbar |  |
+| [Feuchtigkeitsspendende Lotion – 2-teiliger Set](https://luxestyle.ch/products/feuchtigkeitsspendende-lotion-2-teiliger-set-478976) | — | nichts lesbar |  |
+| [Elektrischer Pickel-Saugreiniger](https://luxestyle.ch/products/elektrischer-pickel-saugreiniger-728000) | — | nichts lesbar |  |
+| [Gesichtsenthaarungscreme für Männer](https://luxestyle.ch/products/gesichtsenthaarungscreme-fur-manner-699584) | — | nichts lesbar |  |
+| [Ultraschall-Gesichtsreiniger mit Ionenfunktion](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-ionenfunktion-8216d6) | — | nichts lesbar |  |

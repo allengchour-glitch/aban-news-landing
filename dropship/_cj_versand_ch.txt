@@ -2311,3 +2311,35 @@ gid://shopify/Product/15481713262977	nicht-versendbar	Solar Powerbank 20000mAh m
 gid://shopify/Product/15493498896769	ok	Automatisches 12V/24V LCD Batterieladegerät
 gid://shopify/Product/15495215022465	nicht-versendbar	Transparente kabellose Powerbank, magnetisch
 gid://shopify/Product/15500347081089	ok	Mini Drohne mit HD-Kamera
+gid://shopify/Product/16775653425543	nicht-versendbar	Bürstenloser Akku-Bohrhammer mit Lithium-Akku
+gid://shopify/Product/16775647494535	ok	Wechselrichter-Kit 1200 W mit Batterieanschluss
+gid://shopify/Product/15504425288065	nicht-versendbar	Magnetische 10000mAh Powerbank für iPhone
+gid://shopify/Product/16604911862151	nicht-versendbar	Solar Powerbank
+gid://shopify/Product/16609740390791	ok	Akku-Schraubenzieher-Set
+gid://shopify/Product/16653940097415	nicht-versendbar	S138 Drohne mit 360° Hinderniserkennung, Dualkamera
+gid://shopify/Product/15447870308737	nicht-versendbar	Magnetische Powerbank Weiss
+gid://shopify/Product/15455428968833	ok	Handstaubsauger mit Akku · kabellos, mit Blasfunktion
+gid://shopify/Product/15479417536897	ok	Batterieladegerät für Auto und Motorrad
+gid://shopify/Product/15480562745729	nicht-versendbar	20’000mAh Solar Powerbank mit Wireless Charging
+gid://shopify/Product/15480564875649	nicht-versendbar	Solar- und Kurbel-Powerbank, 20'000 mAh
+gid://shopify/Product/15481712476545	nicht-versendbar	Powerbank 20000 mAh mit Kabel, 22.5W Fast Charge
+gid://shopify/Product/15495091945857	ok	Jinxingda Mini Stunt-Drohne
+gid://shopify/Product/15496359281025	ok	RC Mini-Drohne mit 4K Dual-Kamera
+gid://shopify/Product/15496389689729	ok	V8 Mini RC Drohne mit HD-Kamera
+gid://shopify/Product/15496433435009	ok	Graffiti Quadcopter mit Fernsteuerung
+gid://shopify/Product/15496702525825	nicht-versendbar	Powerbank 20000mAh
+gid://shopify/Product/15499786682753	nicht-versendbar	Grosses iPhone-Batterie-Set
+gid://shopify/Product/15502529429889	nicht-versendbar	Batterie-Aufbewahrungsbox
+gid://shopify/Product/15502532739457	nicht-versendbar	Magnetische kabellose Powerbank mit Rückclip
+gid://shopify/Product/15518808867201	nicht-versendbar	Smart Power Bank Headset mit Multimedia Display
+gid://shopify/Product/16655506407815	ok	Drohne mit HD-Kamera und Bildschirmsteuerung
+gid://shopify/Product/15447565861249	nicht-versendbar	Faltbarer HD-Quadrocopter für Luftaufnahmen
+gid://shopify/Product/15481839387009	nicht-versendbar	Solar Powerbank Outdoor
+gid://shopify/Product/15493927534977	ok	Mini-Drohne mit HD-Kamera, faltbar
+gid://shopify/Product/15495191724417	ok	Wasserdichter Drohnen-Rucksack
+gid://shopify/Product/15495725449601	nicht-versendbar	V17 RC-Kampfjet Drohne aus Schaumstoff
+gid://shopify/Product/15497433416065	nicht-versendbar	Kabellose Powerbank mit hoher Kapazität
+gid://shopify/Product/16613785305479	ok	Haarschneider 5W mit Akku
+gid://shopify/Product/15448873730433	ok	Mini-Halter-Ventilator mit langer Akkulaufzeit
+gid://shopify/Product/15449430589825	nicht-versendbar	30000 mAh Powerbank mit LCD-Display
+gid://shopify/Product/15480563597697	nicht-versendbar	Ultradünne Powerbank mit Farbdisplay & magnetischem Laden
