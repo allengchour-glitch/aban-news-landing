@@ -75,3 +75,4 @@
 2026-12-04T16:11:02.237Z	freizeitshirt-mit-patchwork-streifen-kurzarmli-629600	Herrenmode Schweiz	metricool:454360058	streetwear-grafik	bild=2:3
 2026-12-05T14:52:46.042Z	freizeit-oberteil-mit-print-606400	Herrenmode Schweiz	metricool:455462408	streetwear-grafik	bild=2:3
 2026-12-07T14:53:31.684Z	cardigan-mit-leopardenmuster-604200	Sommerkleider & Damenmode 2026	metricool:457874762	streetwear-grafik	bild=2:3
+2026-12-09T15:33:22.467Z	hemd-mit-blumenmuster-und-revers-611200	Herrenmode Schweiz	metricool:461034163	streetwear-grafik	bild=2:3

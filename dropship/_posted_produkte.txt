@@ -881,3 +881,8 @@ slug:eieroffner-aus-edelstahl-mit-eiertrenner
 pid:1625684088470384640
 pid:16770145681799
 slug:sprachgesteuertes-usb-nachtlicht-mit-dimmfunkt
+pid:1394830874448629760
+pid:16775393051015
+slug:tragbarer-usb-ladeventilator-faltbar-mini
+pid:16615658062215
+slug:hemd-mit-blumenmuster-und-revers
