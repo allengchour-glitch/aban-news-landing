@@ -701,3 +701,4 @@
 2026-12-09T06:57:26.922Z	luxe-epic-hybrid.wav	22.62	gadget	cjreel-8A5D4158-43C8-4AEA-A845-2513FCB93FE8	stimme:nein	fehler
 2026-12-09T07:28:20.213Z	luxe-epic-sport.wav	6.5	gadget	cjreel-39C03F03-C579-44E9-9AC1-6EB7303FF786	stimme:nein	fehler
 2026-12-09T09:44:28.530Z	luxe-adventure-uplift.wav	34.53	allgemein	cjreel-1399905853955510272	stimme:nein	fehler
+2026-12-09T10:05:35.663Z	luxe-epic-spielerisch.wav	31.66	allgemein	cjreel-AA2A63F0-DCD6-43E7-A48B-7FDA7C371A83	stimme:nein	anteil
