@@ -872,3 +872,6 @@ pid:1793557152875950080
 pid:16769683947911
 slug:mini-getrankekuhler-tassenwarmer-400-ml
 slug:fusswarmer-schnell-bequem
+name:einwegohrsteckerschussgerät
+pid:16770786296199
+slug:einweg-ohrstecker-schussgerat
