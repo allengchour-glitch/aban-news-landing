@@ -72,3 +72,4 @@ trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung:
 # Nachtrag 09.12.2026 09:17 UTC: neue Einmal-Erinnerung trig_01TGXnXADibWneag82Xd9UKB (10.12. 07:30 UTC, Fortura-Antwort prüfen, sonst Nachfass-Entwurf für den Betreiber; nie selbst senden). Der Prompt steht vollständig im Auslöser selbst (get_trigger).
 # 09.12. 09:45 UTC: trig_019x8cgjv8NJMVTdLksCnQ1r (Gratis-Plan) abgearbeitet — Messung im Journal 09.12. (🎁); R5-KERN bewusst nicht gebaut.
 # 09.12. 10:05 UTC: trig_01T3gViB4xYe8UL1szseCBjg (Fortura Server/Bazar) abgearbeitet — Bazar-Antwort lag seit 07.12. vor (nur Bestand Fortura), Pausendatei gelöscht, Journal 09.12. 📦.
+# 09.12. 15:45 UTC: trig_01TGXnXADibWneag82Xd9UKB (Fortura, 10.12. 07:30 UTC) Prompt umgestellt: Antwort von info@/kmeier@fortura.ch statt rpapini@; Entwurf r-1745453735737963080 liegt in Gmail; Regel «nur info@fortura.ch, nie Chef» (Betreiber 09.12.).

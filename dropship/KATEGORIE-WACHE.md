@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-09T12:11Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-09T15:41Z
 
-Aktive gescannt: 107 · ohne Kategorie: 107 · heute gesetzt: 74 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 123 · ohne Kategorie: 123 · heute gesetzt: 90 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- dunne-kapuzenjacke-mit-uv-schutz-outdoor-624200 · Herrenmode → Apparel & Accessories > Clothing
-- mehrzweck-schneidbrett-set-9-in-1-371a83 · Küche & Bar → Home & Garden > Kitchen & Dining
-- keramikbecher-mit-holzdeckel-11-oz-51eb91 · Küche & Bar → Home & Garden > Kitchen & Dining
-- plateausandalen-in-schwarz-654784 · Damenschuhe → Apparel & Accessories > Shoes
-- rollkragenpullover-ohne-armel-aus-chenille-610200 · Herrenmode → Apparel & Accessories > Clothing
+- arbeitsschutz-stahlkappenschuhe-fur-herren-dur-7a033f · Herrenschuhe → Apparel & Accessories > Shoes
+- interaktives-projektionsspielzeug-fur-hund-und-625300 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- handgemachte-leinenschuhe-mit-gummisohle-d8d577 · Herrenschuhe → Apparel & Accessories > Shoes
+- leichte-schnurschuhe-atmungsaktiv-44ddaf · Herrenschuhe → Apparel & Accessories > Shoes
+- futter-puzzle-schussel-fur-katzen-449728 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
 

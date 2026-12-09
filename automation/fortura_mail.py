@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """fortura_mail.py — Fortura-Bestellungen per Mail: Auftrag bauen, prüfen, quittieren (08.12.2026, Teil A1 der Mail-Automatik).
 
+⚠️ EMPFÄNGER-REGEL 09.12.2026 (Betreiber «fortuna mail an mitarbeiter, nicht an chef»): nur info@fortura.ch, KEIN Cc an Papini/Unger — CC_PAPINI/ALLOWLIST unten sind überholt und müssen vor einem Wiedereinschalten (samt test_fortura_mail.py) geändert werden.
+
 ⏸ RUHT seit 08.12.2026 ~15:00 UTC (Betreiber: «fortuna push nur, sonst drosseln mit allem»): ungeprüft (die Prüfer-Runde wurde abgebrochen) und von NICHTS aufgerufen — weder Engine noch
 Aufseher noch Tagesregister. Fortura = nur Handy-Push der Engine (meldungen_pruefen); die Sitzung sendet keine Fortura-Mails von sich aus. Nicht einhängen, keine Aufträge anlegen, keine Mails
 daraus senden, bevor der Betreiber es ausdrücklich will; dann zuerst unabhängige Prüfung (Journal 08.12. 🪙, Aufgabe «Fortura-Mail-Automatik»).
