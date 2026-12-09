@@ -163,3 +163,5 @@ gid://shopify/Product/16732156232071	bereinigt
 gid://shopify/Product/16732209840519	bereinigt
 gid://shopify/Product/16732210037127	bereinigt
 gid://shopify/Product/16732211675527	bereinigt
+gid://shopify/Product/16776572666247	bereinigt
+gid://shopify/Product/16776581775751	bereinigt
