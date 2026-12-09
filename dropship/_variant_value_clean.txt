@@ -4768,3 +4768,4 @@ gid://shopify/Product/16769309933959	Farbe	1
 gid://shopify/Product/16769373012359	Farbe	1
 gid://shopify/Product/16769397784967	Farbe	10
 gid://shopify/Product/15495136838017	Grösse	1
+gid://shopify/Product/15500717064577	Grösse	1
