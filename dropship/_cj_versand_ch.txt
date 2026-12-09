@@ -2279,3 +2279,4 @@ gid://shopify/Product/15496431567233	nicht-versendbar	Mini-Koffer-Drohne mit Fer
 gid://shopify/Product/15498667917697	ok	Faltbarer Quadrocopter
 gid://shopify/Product/16766003478919	nicht-versendbar	Ladegerät-Set für 4- bzw. 8-Lithiumbatterien
 gid://shopify/Product/15460660380033	ok	Mini Quadcopter mit Dual-Kamera
+gid://shopify/Product/15480565825921	nicht-versendbar	Outdoor Powerbank mit Solar- und Handkurbel-Ladegerät
