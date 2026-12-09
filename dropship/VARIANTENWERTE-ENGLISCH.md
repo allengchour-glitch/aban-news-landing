@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-09 00:16 UTC, Stand 2026-12-09 07:30 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-09 00:16 UTC, Stand 2026-12-09 07:44 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **21'046**
-- Optionen mit englischen Werten (Kandidaten): 857
+- Produkte gesehen: **21'639**
+- Optionen mit englischen Werten (Kandidaten): 871
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'683
+- Werte mit unbekanntem Wort (unverändert): 2'707
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 25
-- übersprungen «kleidungsstueck-im-wert»: 17
+- übersprungen «kollision-nach-uebersetzung»: 26
+- übersprungen «kleidungsstueck-im-wert»: 18
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -25,6 +25,7 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
+- `15489629618561` [Ausführung] **Herren Kapuzen-Mantel, dick wattiert** — weste: Conventional | Hooded | Vest
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -55,6 +56,7 @@
 - `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
 - `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
 - `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
+- `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -82,5 +84,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 114, `powder` 88, `french` 84, `high` 48, `shell` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 41, `diamond` 40, `chain` 39, `cherry` 37, `elegant` 35, `space` 33, `tc` 31, `intergold` 28, `opp` 26, `end` 26, `plush` 26, `gel` 26, `stickers` 26, `four` 25, `happy` 25, `you` 24, `tea` 23, `eyelashes` 23, `of` 21, `carbon` 21, `blossom` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `line` 19, `lamp` 19, `holder` 19, `basic` 19, `full` 18, `lotus` 18, `to` 18, `titanium` 18, `two` 17, `degrees` 17, `no` 17, `⟨satzbau:praeposition⟩` 17, `rabbit` 17, `light` 16, `color` 16, `waist` 16, `love` 16, `the` 16, `rain` 16, `pin` 15, `strawberry` 15, `speed` 15, `hard` 15, `disk` 15, `milk` 13, `bag` 13, `starlight` 13
+`⟨satzbau:adjektiv-vor-nomen⟩` 115, `powder` 89, `french` 84, `high` 48, `shell` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 41, `diamond` 40, `chain` 39, `cherry` 37, `elegant` 35, `space` 33, `tc` 31, `intergold` 28, `opp` 26, `end` 26, `plush` 26, `gel` 26, `stickers` 26, `four` 25, `happy` 25, `you` 24, `tea` 23, `eyelashes` 23, `of` 21, `carbon` 21, `blossom` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `line` 19, `lamp` 19, `holder` 19, `basic` 19, `full` 18, `lotus` 18, `to` 18, `titanium` 18, `two` 17, `degrees` 17, `no` 17, `⟨satzbau:praeposition⟩` 17, `rabbit` 17, `light` 16, `color` 16, `waist` 16, `love` 16, `the` 16, `rain` 16, `pin` 15, `strawberry` 15, `speed` 15, `hard` 15, `disk` 15, `milk` 13, `bag` 13, `starlight` 13
 
