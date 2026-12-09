@@ -2280,3 +2280,27 @@ gid://shopify/Product/15498667917697	ok	Faltbarer Quadrocopter
 gid://shopify/Product/16766003478919	nicht-versendbar	Ladegerät-Set für 4- bzw. 8-Lithiumbatterien
 gid://shopify/Product/15460660380033	ok	Mini Quadcopter mit Dual-Kamera
 gid://shopify/Product/15480565825921	nicht-versendbar	Outdoor Powerbank mit Solar- und Handkurbel-Ladegerät
+gid://shopify/Product/15496382218625	nicht-versendbar	Magnetische kabellose 15W Power Bank 10000mAh
+gid://shopify/Product/15452691071361	nicht-versendbar	Winter Heizweste mit Batterie für Herren
+gid://shopify/Product/15495733477761	ok	Mini-Drohne mit 4K Kamera und langer Flugzeit
+gid://shopify/Product/15496392016257	ok	KY606D Faltbarer Quadcopter mit Kamera
+gid://shopify/Product/15500698780033	nicht-versendbar	Drohne mit Optischer Fluss-Technologie
+gid://shopify/Product/16655152972167	ok	Schwarze Tischlampe mit Akku
+gid://shopify/Product/16766353703303	ok	Elektrische Silikon-Flaschenbürste mit Akku
+gid://shopify/Product/15481840730497	nicht-versendbar	Solar Powerbank mit Kurbel
+gid://shopify/Product/15493191008641	nicht-versendbar	Solar Outdoor Radio mit Powerbank & Licht
+gid://shopify/Product/15496528855425	nicht-versendbar	Faltbare Mini-Drohne mit Gestensteuerung
+gid://shopify/Product/15496529281409	ok	Mini Drohne mit Musterrotation & Headless Modus
+gid://shopify/Product/15497435808129	nicht-versendbar	UAV-Drohne mit Hindernisvermeidung & HD-Kamera
+gid://shopify/Product/15497566650753	nicht-versendbar	Faltbare Mini-Drohne mit 4K HD-Kamera
+gid://shopify/Product/15498673127809	ok	S26 Mini-Drohne mit HD-Kamera
+gid://shopify/Product/15499305681281	nicht-versendbar	Power Bank mit Diamant-Anzeige
+gid://shopify/Product/16741018698119	nicht-versendbar	Kehr- und Wischroboter mit Akku
+gid://shopify/Product/16766925242759	ok	LED-Weihnachtsstern zum Aufhängen · batteriebetrieben
+gid://shopify/Product/15493830771073	ok	Lithium-Akku-Ladegerät mit LCD-Anzeige
+gid://shopify/Product/15495191462273	ok	LS-MIN Falt-Mini-Drohne
+gid://shopify/Product/15495721877889	nicht-versendbar	E99pro Mini-Drohne mit 4K Dual-Kamera
+gid://shopify/Product/16603444806023	ok	Kopflicht mit langer Batterielebensdauer
+gid://shopify/Product/16638859051399	ok	Akkuschrauber Set 19-Teilig
+gid://shopify/Product/16743629160839	ok	Akku-Tischlampe mit Kristallglas
+gid://shopify/Product/16775383417223	ok	Akkuschrauber Mini-Set mit Lithium-Batterie

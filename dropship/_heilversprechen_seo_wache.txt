@@ -52,3 +52,5 @@
 2026-12-03	gid://shopify/Product/16608456114567	title+description	gedachtnisschaum-nackenstutzkissen-60-35-13-cm-619300
 2026-12-03	gid://shopify/Product/16638898897287	title+description	atmungsaktives-nackenstutzkissen-fur-sommer-613700
 2026-12-04	gid://shopify/Product/16760876663175	title+description	beauty-instrument-zur-akne-marken-reparatur-563136
+2026-12-09	gid://shopify/Product/16769550975367	title+description	sportliche-herren-casual-schuhe-653440
+2026-12-09	gid://shopify/Product/16775535886727	title+description	plasma-gesichtsreinigungsgerat-pink-675136

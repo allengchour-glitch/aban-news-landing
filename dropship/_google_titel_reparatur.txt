@@ -464,3 +464,19 @@
 2026-11-24T18:01:32Z	NACHMESSUNG	gid://shopify/Product/15502587789697	binokulares-infrarot-nachtsichtgerat-mit-foto-623600	-	google		keine Google-Meldung	ok
 2026-11-24T18:01:33Z	NACHMESSUNG	gid://shopify/Product/15504227402113	bluetooth-pedometer-uhr-a6a3f1	-	google		keine Google-Meldung	ok
 2026-11-24T18:01:33Z	NACHMESSUNG	gid://shopify/Product/15508406731137	akazien-pfeffer-und-salzmuhle-2er-set-mit-stan-570048	-	google		keine Google-Meldung	ok
+2026-12-09T08:33:14Z	SCHREIB	gid://shopify/Product/16770791342471	tiger-aschenbecher-e2d400	RAUCH	typ	Werkzeug & Heimwerken	Raucherzubehör	ok
+2026-12-09T08:33:14Z	SCHREIB	gid://shopify/Product/16770791342471	tiger-aschenbecher-e2d400	RAUCH	kategorie	gid://shopify/TaxonomyCategory/ha-15	gid://shopify/TaxonomyCategory/hg-19-1	ok
+2026-12-09T08:33:14Z	SCHREIB	gid://shopify/Product/16770791342471	tiger-aschenbecher-e2d400	RAUCH	tags_dazu		raucher,smoke-zubehoer	ok
+2026-12-09T08:33:14Z	SCHREIB	gid://shopify/Product/16770791342471	tiger-aschenbecher-e2d400	RAUCH	tags_weg	heimwerken,werkzeug		ok
+2026-12-09T08:33:16Z	SCHREIB	gid://shopify/Product/16774413910407	tabakpfeife-mit-windschutzfunktion-013568	RAUCH	typ	Werkzeug & Heimwerken	Raucherzubehör	ok
+2026-12-09T08:33:16Z	SCHREIB	gid://shopify/Product/16774413910407	tabakpfeife-mit-windschutzfunktion-013568	RAUCH	kategorie		gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-09T08:33:16Z	SCHREIB	gid://shopify/Product/16774413910407	tabakpfeife-mit-windschutzfunktion-013568	RAUCH	tags_dazu		raucher,smoke-zubehoer	ok
+2026-12-09T08:33:16Z	SCHREIB	gid://shopify/Product/16774413910407	tabakpfeife-mit-windschutzfunktion-013568	RAUCH	tags_weg	heimwerken,werkzeug		ok
+2026-12-09T08:33:18Z	SCHREIB	gid://shopify/Product/16775429423495	kleiner-glas-hookah-mit-metallfilter-125568	RAUCH	typ	Werkzeug & Heimwerken	Raucherzubehör	ok
+2026-12-09T08:33:18Z	SCHREIB	gid://shopify/Product/16775429423495	kleiner-glas-hookah-mit-metallfilter-125568	RAUCH	kategorie	gid://shopify/TaxonomyCategory/ha-15	gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-09T08:33:18Z	SCHREIB	gid://shopify/Product/16775429423495	kleiner-glas-hookah-mit-metallfilter-125568	RAUCH	tags_dazu		raucher,smoke-zubehoer	ok
+2026-12-09T08:33:18Z	SCHREIB	gid://shopify/Product/16775429423495	kleiner-glas-hookah-mit-metallfilter-125568	RAUCH	tags_weg	heimwerken,werkzeug		ok
+2026-12-09T08:33:21Z	SCHREIB	gid://shopify/Product/16775537557895	elektrisches-shisha-kohlegestell-555456	RAUCH	typ	Werkzeug & Heimwerken	Raucherzubehör	ok
+2026-12-09T08:33:21Z	SCHREIB	gid://shopify/Product/16775537557895	elektrisches-shisha-kohlegestell-555456	RAUCH	kategorie		gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-09T08:33:21Z	SCHREIB	gid://shopify/Product/16775537557895	elektrisches-shisha-kohlegestell-555456	RAUCH	tags_dazu		raucher,smoke-zubehoer	ok
+2026-12-09T08:33:21Z	SCHREIB	gid://shopify/Product/16775537557895	elektrisches-shisha-kohlegestell-555456	RAUCH	tags_weg	heimwerken,werkzeug		ok

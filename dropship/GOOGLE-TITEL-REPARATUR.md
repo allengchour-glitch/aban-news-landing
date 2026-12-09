@@ -16,16 +16,20 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-08T09:49:19Z — SCHARF
+## Letzter Lauf 2026-12-09T08:33:21Z — SCHARF
 
-Gescannt 59413 aktive von 59413 (EXACT); Wächter-Stand 20 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 0x gewartet, 0 s gesamt.
+Gescannt 59737 aktive von 59722 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 0x gewartet, 0 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
+| tiger-aschenbecher-e2d400 | RAUCH | Typ Werkzeug & Heimwerken → Raucherzubehör; Kategorie → hg-19-1; +raucher,smoke-zubehoer; −heimwerken,werkzeug | ok |
+| tabakpfeife-mit-windschutzfunktion-013568 | RAUCH | Typ Werkzeug & Heimwerken → Raucherzubehör; Kategorie → hg-19; +raucher,smoke-zubehoer; −heimwerken,werkzeug | ok |
+| kleiner-glas-hookah-mit-metallfilter-125568 | RAUCH | Typ Werkzeug & Heimwerken → Raucherzubehör; Kategorie → hg-19; +raucher,smoke-zubehoer; −heimwerken,werkzeug | ok |
+| elektrisches-shisha-kohlegestell-555456 | RAUCH | Typ Werkzeug & Heimwerken → Raucherzubehör; Kategorie → hg-19; +raucher,smoke-zubehoer; −heimwerken,werkzeug | ok |
 
 ## Ledger gesamt
 
-57 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
+61 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
 
 Geschriebene Titel (rückgelesen):
 
@@ -71,6 +75,7 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - biden-herren-quarzuhr-hohl-leger-052544: typ Uhren; tags_dazu uhren
 - binokulares-infrarot-nachtsichtgerat-mit-foto-623600: tags_dazu google-policy-flag,google-policy-waffen
 - bluetooth-pedometer-uhr-a6a3f1: tags_dazu google-policy-flag,google-policy-waffen
+- elektrisches-shisha-kohlegestell-555456: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - elektronischer-auto-aschenbecher-mit-ladefunkt-629500: typ Raucherzubehör; tags_dazu smoke-zubehoer
 - elektronisches-zigarren-hygrometer-619800: typ Raucherzubehör; tags_dazu smoke-zubehoer
 - game-gunstock-fur-nintendo-switch-300672: tags_dazu google-policy-flag,google-policy-waffen
@@ -78,6 +83,7 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - intelligenter-intimreiniger-fur-die-frau-723136: typ Wellness & Gesundheit; tags_dazu google-policy-flag,google-policy-titel,intimpflege
 - k68-signal-detektor-46ae1c: tags_dazu google-policy-flag,google-policy-hacking
 - keramik-aschenbecher-mit-spiral-muster-629100: typ Raucherzubehör; tags_dazu smoke-zubehoer
+- kleiner-glas-hookah-mit-metallfilter-125568: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - kompakter-zigarrenkasten-627900: typ Raucherzubehör; tags_dazu smoke-zubehoer
 - manuelle-zigarettenherstellung-mit-shredder-023488: typ Raucherzubehör; tags_dazu smoke-zubehoer
 - menstruationscup-fur-frauen-625600: typ Wellness & Gesundheit; tags_dazu google-policy-flag,google-policy-titel,intimpflege
@@ -90,7 +96,9 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - smarter-aschenbecher-mit-luftreiniger-fur-auto-042304: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - spiral-pipe-atomizer-fur-trockene-krauter-467392: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - strandtuch-kleid-new-style-f6bb03: typ Pool & Strand
+- tabakpfeife-mit-windschutzfunktion-013568: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - taktisches-outdoor-stativ-faltbar-ausziehbar-519234: tags_dazu google-policy-flag,google-policy-waffen
+- tiger-aschenbecher-e2d400: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zigarrenschneider-011392: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zigarrenschneider-gezackt-und-doppelklingig-769728: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zisha-keramik-gongfu-teetasse-tenmoku-glasur-638100: typ Küche & Bar

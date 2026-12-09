@@ -198,3 +198,4 @@
 2026-12-07T05:10Z	gid://shopify/Product/15448705958273	+	ig-seit-2026-12-06	gestreifter-retro-pullover-mit-rundhals-629700
 2026-12-07T05:11Z	gid://shopify/Product/15448109220225	-	ig-gepostet,ig-seit-2026-11-25	nahtloser-body-shaper-mit-rundhals-und-bauchko-341953
 2026-12-08T01:19Z	gid://shopify/Product/15525498814849	+	ig-seit-2026-12-08	luvo-schleckmatte-fur-hunde-94ebc1
+2026-12-09T08:30Z	gid://shopify/Product/15480831050113	+	ig-seit-2026-12-09	fusswarmer-schnell-bequem-153984
