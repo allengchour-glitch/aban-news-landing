@@ -886,3 +886,6 @@ pid:16775393051015
 slug:tragbarer-usb-ladeventilator-faltbar-mini
 pid:16615658062215
 slug:hemd-mit-blumenmuster-und-revers
+name:usbgesichtsbürstemitsilikonborsten
+pid:16775557906823
+slug:usb-gesichtsburste-mit-silikonborsten-3ff786

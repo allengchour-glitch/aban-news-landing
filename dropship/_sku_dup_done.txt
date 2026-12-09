@@ -729,3 +729,9 @@ gid://shopify/Product/16741862244743	CJJJJFZT00705-BEIGE-WATER DROP	Akupunkturma
 gid://shopify/Product/16764877209991	CJJJJFZT00709-PINK	Handgefertigter Kissenbezug aus weicher Chenille
 gid://shopify/Product/16767240601991	CJCZ122869401AZ	Flüssige Foundation · mattierend · 5,1 g
 gid://shopify/Product/16769358266759	CJMJ190914102BY	Elektrischer Kosmetikpinsel-Reiniger, USB-C
+gid://shopify/Product/16767384125831	CJJT206436301AZ	Massagekissen für Nacken und Kopf
+gid://shopify/Product/16769581318535	CJJJJFZT00706-ROYAL BLUE	Samt-Kugelkissen 30 x 30 cm
+gid://shopify/Product/16769366032775	CJZJ102182001AZ	Nagellack Cat-Eye-Effekt Milchtee 10 ml
+gid://shopify/Product/16774187811207	CJCZ125212801AZ	Leichter Poren-Versteck-Primer 32 ml
+gid://shopify/Product/16773008294279	CJCZ124340901AZ	Makeup-Set Aufbewahrungstasche mit 12 Pinsel
+gid://shopify/Product/16772982571399	CJCZ123050001AZ	Makeup Set mit Concealer, Lippenstift und mehr
