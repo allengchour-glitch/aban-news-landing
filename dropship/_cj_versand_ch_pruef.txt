@@ -19300,3 +19300,7 @@ ugreen-usb-bluetooth-5-0-transmitter-936832	1621050450336296960	16	5.12	ok	lande
 nagel-set-schlangenkopf-design-200000	1794285518398697472	0	-	KEINE CH-Option → DRAFT	landeseite
 xgl-drache-dinosaurier-spielzeug-375872	1699663073319067648	16	8.78	ok	landeseite
 usb-stick-flaschenoffner-aus-metall-534784	1619951526523449344	16	4.92	ok	landeseite
+portabler-mini-messer-scharfer-fur-outdoor-cdf5eb	3C7F6B0D-5439-4E92-9270-EAEC3F979105	1	5.33	ok	klinge
+4-in-1-messerscharfer-mit-3-stufen-4c918f	1623B414-0042-4D93-9C02-E09C18573FF5	16	10.27	ok	klinge
+elektrischer-messerscharfer-mit-3-stufen-291648	1364748695458942976	7	11.73	ok	klinge
+elektrischer-messerscharfer-fur-haushalt-578dd3	B22AD610-F956-4934-BEF8-1C85015D7415	7	15.64	ok	klinge
