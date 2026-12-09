@@ -62,6 +62,11 @@
 
 
 
+## 🎯 Nachmessung Shop-Autopilot + Rizinus-Titel (09.12.2026 09:15 UTC, Erinnerungen trig_01Y7my…)
+
+- **Autopilot:** Kanal «Shop» seit 02.12.: 1 Bestellung / CHF 73.80 (= #1058), Online Store 7 / CHF 273.01 — Shop-Kanal wie die Vorlage (~1 je Woche); aktive Rabatt-Knoten 58, seit 02.12. neu nur FREUND5 (unser); Ausgaben/ROAS nur per Betreiber-Screenshot (Shop-App → Growth → Autopilot) — Regel: ohne Zahlen «weiter beobachten». Doku `dropship/SHOP-APP-KAMPAGNE-2611.md` (Abschnitt 09.12.).
+- **Rizinus-Titel:** GSC 28 T (09.11.–06.12.) 47 Klicks / 906 Impressionen / Pos. 8.3 gegen Basis 39 / 700 / 8.3 → behalten, nicht erneut ändern (Rücknahme-Schwelle ≤ 27 Klicks nicht erreicht).
+
 ## 🔫 Waffen-Volllauf blieb nach dem Neustart liegen: eine «FERTIG:»-Zeile mitten im Lauf ist keine Schlusszeile (09.12.2026 ~04:30 UTC, Keepalive-Zeile «WAFFEN-VOLLLAUF überfällig: letzter Lauf 01.12.»)
 
 - **Befund (GEMESSEN):** Der Voll-Lauf vom 08.12. 21:10 UTC starb im Container-Neustart bei Seite 50 von rund 574 (Zwischenstand `/tmp/waffen_voll_ckpt.json` war da). `uw_fortsetzen` und `still_gestorben` hielten ihn für beendet, weil der Wächter vorab selbst «FERTIG: 0 aus dem Google-Kanal …» druckt (Zubehör-Teil) und das Tor jede Zeile mit `^FERTIG` als Schluss las. Der Stempel `dropship/_waffen_voll_stand.txt` stand seit 01.12. (Waffengesetz-Wächter 8 Tage ohne Volllauf).

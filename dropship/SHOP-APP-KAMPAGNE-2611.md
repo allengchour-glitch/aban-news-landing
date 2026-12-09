@@ -47,3 +47,10 @@ LuxeStyle `luxestyle.ch` und CHF im verbundenen Shopify-Konto bestätigt. Der Br
 - **Ausstehende Aktion «Produkt-SEO verbessern»:** SEO-Taktiken ändern Seitentitel/Produktbeschreibungen und brauchen immer eine Freigabe (Sidekick). **Nicht blind genehmigen** — unsere Titel-Wahrheit, Faktenblöcke, FR-Übersetzungen und Google-Merchant-Daten hängen an diesen Texten; erst Vorschlag ansehen (Screenshot an die Sitzung), sonst verwerfen (verhindert künftige Vorschläge nicht).
 - **Notbremse:** Growth → Autopilot → Kanäle → «Shop Campaigns» → «Pause activities».
 - **Regel:** Nach 09.12. messen (`sales_channel='Shop'`, Rabatt-Codes); Budget anheben nur, wenn ROAS ≥ 3.5 und ≥ 50 % des Budgets verbraucht; zurück auf 4× bei ROAS < 2.6 nach ≥ CHF 60 Ausgaben.
+
+
+## Nachmessung 09.12.2026 09:15 UTC (Erinnerung trig_01Y7my…, Drosselmodus)
+- **Kanal «Shop»** (ShopifyQL `sales_channel`, seit 02.12.): 1 Bestellung / CHF 73.80 (= #1058); Online Store 7 / CHF 273.01. Vorlage 35 T: Shop 6 / CHF 183.50, Online Store 15 / CHF 596.95. Shop-Kanal ≈ 1 je Woche wie bisher → kein Hinweis auf zusätzliche Wirkung des Autopiloten.
+- **Rabatt-Codes:** 58 aktive Rabatt-Knoten (Codes + Automatik; die frühere Zählung «30 Alt-Codes» zählte nur Codes). Seit 02.12. NEU: nur `FREUND5` (22:41 UTC, unser, Freunde-Aktion). Der Autopilot hat NICHTS angelegt.
+- **Ausgaben/ROAS des Autopiloten:** unbekannt (nur in der Shop-App sichtbar). Entscheidungsregel: ohne Zahlen «weiter beobachten». **Bitte an den Betreiber (einmalig): Screenshot Shop-App → Growth → Autopilot (Ausgaben, ROAS, ausstehende Aktionen).**
+- **Rizinus-SEO-Titel** (live 02.12. 20:19 UTC): GSC 09.11.–06.12. (28 T): **47 Klicks / 906 Impressionen / Position 8.3** (Basis 02.–29.11.: 39 / 700 / 8.3) → deutlich über der Rücknahme-Schwelle (≤ 27 Klicks): Titel BEHALTEN, nicht erneut ändern.
