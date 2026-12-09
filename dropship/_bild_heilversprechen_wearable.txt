@@ -964,3 +964,17 @@ kinder-smartwatch-mit-telefonfunktion-1-3-zoll-f77bd5	sauber	2026-12-08T06:17Z
 smartwatch-dk10-mit-bluetooth-musik-herzfreque-812864	sauber	2026-12-08T06:17Z
 smartwatch-mit-schrittzahler-und-bluetooth-140032	sauber	2026-12-08T06:17Z
 kinder-smartwatch-mit-gps-ortung-und-kamera-70c9f0	sauber	2026-12-08T06:17Z
+smartwatch-mit-touch-anzeige-und-silikonarmban-868032	sauber	2026-12-09T17:59Z
+smartwatch-36-mm-6-mm-zeiger-anzeige-quarz-706880	sauber	2026-12-09T17:59Z
+smartwatch-fur-outdoor-sport-1-3-display-0415c6	sauber	2026-12-09T17:59Z
+smartwatch-mit-musikspeicher-bluetooth-anruf-536256	sauber	2026-12-09T17:59Z
+robuste-smartwatch-1-69-zoll-mit-20-sportmodi-756608	sauber	2026-12-09T17:59Z
+smartwatch-outdoor-wasserdicht-schrittzahler-46de97	sauber	2026-12-09T17:59Z
+smartwatch-mit-bluetooth-anruf-und-1-3-zoll-di-d35719	sauber	2026-12-09T17:59Z
+smartwatch-p22-mit-herzfrequenz-spo2-757376	sauber	2026-12-09T17:59Z
+smartwatch-mit-1-91-display-und-bluetooth-anru-850048	sauber	2026-12-09T17:59Z
+kinder-smartwatch-mit-kamera-und-touchscreen-5947e1	sauber	2026-12-09T17:59Z
+kinder-smartwatch-mit-telefon-kamera-ortung-5df28d	sauber	2026-12-09T17:59Z
+kinder-smartwatch-mit-touchscreen-1-44-zoll-37c89a	sauber	2026-12-09T17:59Z
+smartwatch-mt68-wasserdicht-herzfrequenz-schri-566272	sauber	2026-12-09T17:59Z
+smartwatch-mit-rundem-display-36-mm-609800	sauber	2026-12-09T17:59Z

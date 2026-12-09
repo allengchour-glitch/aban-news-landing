@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-08T09:19Z",
- "scharf": false,
+ "stand": "2026-12-09T18:01Z",
+ "scharf": true,
  "hinweise": [
   {
    "tag": "weihnachten",
@@ -9,8 +9,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager",
    "link_text": "Spielzeug ab Schweizer Lager",
    "mit_datum": false
@@ -22,8 +22,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/blitzversand-highlights",
    "link_text": "Taschen & Halsketten ab Schweizer Lager",
    "mit_datum": false
@@ -35,8 +35,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "",
    "link_text": "",
    "mit_datum": false
@@ -48,8 +48,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager",
    "link_text": "Spielzeug ab Schweizer Lager",
    "mit_datum": false
@@ -61,8 +61,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/blitzversand-highlights",
    "link_text": "Taschen & Halsketten ab Schweizer Lager",
    "mit_datum": false
@@ -74,8 +74,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/blitzversand-highlights",
    "link_text": "Taschen & Halsketten ab Schweizer Lager",
    "mit_datum": false
@@ -87,8 +87,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/blitzversand-highlights",
    "link_text": "Taschen & Halsketten ab Schweizer Lager",
    "mit_datum": false
@@ -100,8 +100,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/blitzversand-highlights",
    "link_text": "Taschen & Halsketten ab Schweizer Lager",
    "mit_datum": false
@@ -113,8 +113,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/blitzversand-highlights",
    "link_text": "Taschen & Halsketten ab Schweizer Lager",
    "mit_datum": false
@@ -126,8 +126,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/blitzversand-highlights",
    "link_text": "Taschen & Halsketten ab Schweizer Lager",
    "mit_datum": false
@@ -139,8 +139,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "",
    "link_text": "",
    "mit_datum": false
@@ -152,19 +152,25 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261222",
-   "schnell_bis_text": "Di, 22. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "",
    "link_text": "",
    "mit_datum": false
   }
  ],
- "metafeld_aktuell": false,
+ "metafeld_aktuell": true,
  "metafeld_updated": "2026-12-05T16:15:45Z",
  "block_im_theme": true,
- "befunde": [
-  "Metafeld luxe.anlass_hinweis nicht aktuell — SCHARF=1 schreibt es"
- ],
- "zubehoer": null,
- "fanartikel_front": null
+ "befunde": [],
+ "zubehoer": {
+  "gesetzt": 0,
+  "entfernt": 0,
+  "soll": 352,
+  "ist_vorher": 352
+ },
+ "fanartikel_front": {
+  "gefunden": 0,
+  "entfernt": 0
+ }
 }
