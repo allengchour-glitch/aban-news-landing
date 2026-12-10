@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 389,
-  "updatedAt": "2026-12-04T07:17:05Z",
+  "revision": 390,
+  "updatedAt": "2026-12-10T13:05:37Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -16,20 +16,20 @@
     "checkLogBeforeReading": true,
     "metricsFlowAndBroadSalesMaxPerDay": 1,
     "exception": "new_concrete_finding_with_recorded_reason",
-    "currentDayEvidenceDate": "2026-12-04",
-    "currentDayEvidenceKind": "R389_MORGENLAUF",
-    "currentDayEvidence": "27.11.–03.12. je Kanal mit Tageslücken ausgewertet. Klaviyo meldet UNAUTHORIZED. Tagesprüfungen nur bei neuem konkretem Anlass wiederholen.",
+    "currentDayEvidenceDate": "2026-12-10",
+    "currentDayEvidenceKind": "R390_NACHMITTAG",
+    "currentDayEvidence": "03.–09.12.2026 kanalbezogen mit Datenlücken geprüft. Klaviyo meldete bei der Placed-Order-Metriksuche UNAUTHORIZED. Heute nur bei konkretem neuem Befund wiederholen.",
     "completedReports": {
       "metricool": {
-        "localDate": "2026-12-04",
-        "range": "2026-11-27/2026-12-03",
+        "localDate": "2026-12-10",
+        "range": "2026-12-03/2026-12-09",
         "missingIsUnknown": true,
-        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md"
+        "proof": "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
       },
       "klaviyo": {
-        "localDate": "2026-12-04",
+        "localDate": "2026-12-10",
         "status": "AUTH_BLOCKED",
-        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md"
+        "proof": "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
       },
       "purchaseWatchEnded": true
     }
@@ -39517,6 +39517,11 @@
         "date": "2026-12-04",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md",
         "details": "addendum389.buyPath"
+      },
+      "run390": {
+        "date": "2026-12-10",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/4fc224588ec244b1242207a572efb15078471a6f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md",
+        "details": "addendum390.buyPath"
       }
     },
     {
@@ -51816,6 +51821,17 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md"
       ]
+    },
+    {
+      "revision": 390,
+      "at": "2026-12-10T13:05:37Z",
+      "summary": "Französische Variantenwahl am Hand-Massagegerät für Weiss und Rosa öffentlich bestätigt. Sechs heutige Auslieferungen aus bestehenden Abläufen beobachtet. Der YouTube-Termin um 16.05 Uhr Zürich ist noch offen. Bis 17.12. fehlen ab morgen alle sechs Kanäle.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/4fc224588ec244b1242207a572efb15078471a6f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/MASTER-CASCADE-R390.md",
+        "https://github.com/allengchour-glitch/aban-news-landing/commit/3477553f89982e0d8456de5ecc2e021d3fcac59f",
+        "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
+      ]
     }
   ],
   "salesGoal": {
@@ -54005,6 +54021,33 @@
             "localDate": "2026-12-02",
             "status": "AUTH_BLOCKED",
             "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
+          },
+          "purchaseWatchEnded": true
+        }
+      }
+    },
+    {
+      "dateZurich": "2026-12-04",
+      "archivedByRun": "R390",
+      "record": {
+        "timezone": "Europe/Zurich",
+        "checkLogBeforeReading": true,
+        "metricsFlowAndBroadSalesMaxPerDay": 1,
+        "exception": "new_concrete_finding_with_recorded_reason",
+        "currentDayEvidenceDate": "2026-12-04",
+        "currentDayEvidenceKind": "R389_MORGENLAUF",
+        "currentDayEvidence": "27.11.–03.12. je Kanal mit Tageslücken ausgewertet. Klaviyo meldet UNAUTHORIZED. Tagesprüfungen nur bei neuem konkretem Anlass wiederholen.",
+        "completedReports": {
+          "metricool": {
+            "localDate": "2026-12-04",
+            "range": "2026-11-27/2026-12-03",
+            "missingIsUnknown": true,
+            "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md"
+          },
+          "klaviyo": {
+            "localDate": "2026-12-04",
+            "status": "AUTH_BLOCKED",
+            "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md"
           },
           "purchaseWatchEnded": true
         }
@@ -87694,5 +87737,183 @@
       "purchaseWatchQueries": 0
     },
     "next": "Im nächsten regulären Lauf die vier bestehenden Termine je UUID und Kanal zurücklesen. Bei neuem Material Cascade nach §12 weiterbearbeiten. Für die zwei privaten matten Postergrössen steht die öffentliche Übernahme zur Freigabe. Bei unverändertem Material den französischen Kaufweg des zweiten Kinderhelms prüfen. Die Tageswerte und den Klaviyo-Zugriffsstatus aus dem Morgenlauf verwenden."
+  },
+  "addendum390": {
+    "date": "2026-12-10",
+    "scope": "Regulärer Nachmittagslauf, Europe/Zurich",
+    "marker": "[LUXESTYLE_R390_20261210_NACHMITTAG]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/4fc224588ec244b1242207a572efb15078471a6f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/MASTER-CASCADE-R390.md",
+      "https://github.com/allengchour-glitch/aban-news-landing/commit/3477553f89982e0d8456de5ecc2e021d3fcac59f"
+    ],
+    "buyPath": {
+      "handMassageFR": {
+        "fields": [
+          "Couleur",
+          "Blanc",
+          "Rose"
+        ],
+        "variants": [
+          "68480294125959",
+          "68480294158727"
+        ],
+        "priceCHF": "30.90",
+        "publicHttpStatus": 200,
+        "cartButton": true,
+        "nextClaimCheck": "Magnetfeld-Impulstherapie im deutschen Shoptext fachlich prüfen."
+      },
+      "jacketFR": {
+        "robots": "noindex, follow",
+        "controlFR": "Rizinuswickel gesperrt",
+        "indexNowSent": false,
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/4fc224588ec244b1242207a572efb15078471a6f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md"
+      }
+    },
+    "social": {
+      "publishedByExistingPlans": {
+        "instagram": 2,
+        "facebook": 1,
+        "tiktok": 2,
+        "youtube": 1
+      },
+      "gapsToday": [
+        "threads",
+        "pinterest"
+      ],
+      "allSixWithoutSlots": "2026-12-11/2026-12-17",
+      "daysRead": 8,
+      "duplicateInObservedChannelSlots": false,
+      "newSocialWrites": 0,
+      "youtube": {
+        "metricoolId": "462089628",
+        "uuid": "2036676452274228991",
+        "scheduled": "2026-12-10T16:05:00+01:00",
+        "state": "PENDING",
+        "madeForKids": false,
+        "mediaSha256": "ac3bcb1f0de58590d8ac043c6dab0ba31c972a44252313ac702beb4d815437a2",
+        "seconds": 10.92,
+        "width": 1080,
+        "height": 1920,
+        "fps": 25,
+        "audioCodec": "AAC",
+        "observed": "Handhabung, Overlay «Massagegerät mit Wärme», CHF 30.90, Abschluss «Link in Bio · luxestyle.ch».",
+        "musicRights": "unbekannt"
+      },
+      "pinterestOrganizer": {
+        "metricoolId": "423622854",
+        "uuid": "6213007717183669914",
+        "platformId": "1111333645585814317",
+        "state": "PUBLISHED",
+        "ledger": "https://github.com/allengchour-glitch/aban-news-landing/commit/3477553f89982e0d8456de5ecc2e021d3fcac59f"
+      },
+      "proposal": {
+        "title": "Weihnachtslichterkette mit roten Blüten",
+        "board": "Wohnen & Deko",
+        "boardId": "1111333714239114033",
+        "productUrl": "https://luxestyle.ch/products/weihnachtslichterkette-mit-roten-blumen-und-fr-664064?variant=68465308664199&utm_source=pinterest&utm_medium=organic_social&utm_campaign=weihnachtsdeko_ch&utm_content=bluetenlichterkette_foto",
+        "imageSha256": "475e3a50be757eff37098cbad041d6b6c14fdded589859f0a43ebdafe2dd9111",
+        "state": "Entwurf: schriftliche Nutzungsbestätigung für eigenständigen Pinterest-Pin und Freigabe offen",
+        "terms": "https://cjdropshipping.com/user-agreement"
+      },
+      "archiveCrystalClipLocal": "nicht auffindbar"
+    },
+    "master": {
+      "id": "luxe_cascade_creolen_20261122",
+      "privateInboxFileCount": 0,
+      "shopMedia": "Vier Bilder und ein Video mit identischen Versionen",
+      "missing": [
+        "Aufnahme A",
+        "Aufnahme B",
+        "Aufnahme C",
+        "Filmrechte"
+      ],
+      "briefing": "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/MASTER-CASCADE-R390.md"
+    },
+    "metrics": {
+      "period": "2026-12-03/2026-12-09",
+      "metricIds": {
+        "instagram": [
+          "IGEV05",
+          "IGEV38"
+        ],
+        "facebook": [
+          "FBEV49",
+          "FBEV34"
+        ],
+        "tiktok": [
+          "TKEV02",
+          "TKEV06"
+        ],
+        "pinterest": [
+          "PIEV01",
+          "PIEV04",
+          "PIEV06"
+        ],
+        "youtube": [
+          "YTEV02",
+          "YTEV14",
+          "YTEV16",
+          "YTEV18"
+        ],
+        "threads": [
+          "THEV06",
+          "THEV05"
+        ]
+      },
+      "instagram": {
+        "views": 1964,
+        "daysForViews": 7,
+        "interactions": 2,
+        "daysForInteractions": 2
+      },
+      "facebook": {
+        "views": 772,
+        "daysForViews": 7,
+        "interactions": 3,
+        "daysForInteractions": 3
+      },
+      "tiktok": {
+        "views": 5799,
+        "interactions": 29,
+        "days": 7
+      },
+      "pinterest": {
+        "period": "2026-12-03/2026-12-07",
+        "impressions": 3455,
+        "interactions": 67,
+        "outboundClicks": 4,
+        "missingDates": [
+          "2026-12-08",
+          "2026-12-09"
+        ]
+      },
+      "youtube": {
+        "period": "2026-12-03/2026-12-07",
+        "views": 2638,
+        "likes": 12,
+        "comments": 0,
+        "shares": 0,
+        "missingDates": [
+          "2026-12-08",
+          "2026-12-09"
+        ]
+      },
+      "threads": {
+        "period": "2026-12-09",
+        "views": 0,
+        "interactions": 0,
+        "unknownDays": 6
+      }
+    },
+    "followups": {
+      "klaviyo": "UNAUTHORIZED bei Placed-Order-Suche; Flows unbekannt",
+      "dns": "Vier Werte bei beiden Resolveren bestätigt",
+      "bfsNewUid": false,
+      "cjNewPhotoReply": false,
+      "ads": "Status und Kosten unbekannt: Windsor Free Quota, HYPD ohne Kontowahl",
+      "purchaseWatchQueries": 0
+    },
+    "next": "Um 16.05 Uhr fälligen bestehenden YouTube-Eintrag kanalbezogen über die UUID zurücklesen. Falls neue Cascade-Quellen vorliegen, Aufnahmen und Rechte einzeln abgleichen. Vor einer einzelnen Pinterest-Ausspielung der Lichterkette das Nutzungsrecht für dieses Foto nachweisen und die Historie prüfen."
   }
 }
