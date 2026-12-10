@@ -24,11 +24,9 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Open-Ear Kopfhörer: Die bessere Wahl für Sport, Velo & Büro?](/blogs/ratgeber/open-ear-kopfhoerer-sport-velo-ratgeber) | 0 |
 | [Gaming-Zubehör 2026: Maus, Headset & Tastatur richtig auswäh](/blogs/ratgeber/gaming-zubehoer-2026-maus-headset-tastatur) | 0 |
 | [Markenprodukte günstig kaufen 2026: So erkennst du echte Qua](/blogs/ratgeber/markenprodukte-guenstig-kaufen-2026) | 0 |
-| [Wasserfester Schmuck 2026: Duschen, Schwimmen & Sport ohne A](/blogs/ratgeber/wasserfester-schmuck-2026-ratgeber) | 0 |
 | [Personalisierte Geschenke 2026: Mit Namen, Foto & eigenem De](/blogs/ratgeber/personalisierte-geschenke-2026-selbst-gestalten) | 0 |
 | [Magnetische Wimpern & Cluster-Lashes auftragen: Schritt für ](/blogs/ratgeber/magnetische-wimpern-cluster-lashes-auftragen-schritt-fur-schritt) | 0 |
 | [3D-Drucker kaufen: der grosse Einsteiger-Ratgeber 2026](/blogs/ratgeber/3d-drucker-kaufen-der-grosse-einsteiger-ratgeber-2026) | 0 |
-| [PLA, PETG oder Resin? Das richtige Filament finden](/blogs/ratgeber/pla-petg-oder-resin-das-richtige-filament-finden) | 0 |
 | [3D-Stifte für Kinder & Kreative: worauf achten?](/blogs/ratgeber/3d-stifte-fur-kinder-kreative-worauf-achten) | 0 |
 | [Action-Cam & Kamera-Drohne für Einsteiger](/blogs/ratgeber/action-cam-kamera-drohne-fur-einsteiger) | 0 |
 | [Küchenhelfer, die jeder braucht: die smarte Grundausstattung](/blogs/ratgeber/kuchenhelfer-die-jeder-braucht-die-smarte-grundausstattung) | 0 |
@@ -54,7 +52,6 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [LED- & Stimmungslicht: das richtige Licht für dein Zuhause](/blogs/ratgeber/led-stimmungslicht-das-richtige-licht-fur-dein-zuhause) | 0 |
 | [Trinkflaschen & Thermobecher: nachhaltig & praktisch](/blogs/ratgeber/trinkflaschen-thermobecher-nachhaltig-praktisch) | 0 |
 | [Staubsauger-Roboter & Akku-Sauger: welches Modell passt zu d](/blogs/ratgeber/staubsauger-roboter-akku-sauger-welches-modell-passt-zu-dir) | 0 |
-| [Luftbefeuchter-Ratgeber: gesunde Raumluft für Winter & Büro](/blogs/ratgeber/luftbefeuchter-ratgeber-gesunde-raumluft-fur-winter-buro) | 0 |
 | [Bartpflege & Rasur: alles für den perfekten Bart](/blogs/ratgeber/bartpflege-rasur-alles-fur-den-perfekten-bart) | 0 |
 | [Wander- & Trekkingrucksack: der richtige Begleiter für die B](/blogs/ratgeber/wander-trekkingrucksack-der-richtige-begleiter-fur-die-berge) | 0 |
 | [Küchenmaschine & Standmixer: welches Küchengerät brauchst du](/blogs/ratgeber/kuchenmaschine-standmixer-welches-kuchengerat-brauchst-du-wirklich) | 0 |
@@ -173,4 +170,5 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Sonnenbrillen-Trends 2026: Der Schweizer Sommer-Guide für de](/blogs/ratgeber/sonnenbrillen-trends-2026-der-schweizer-sommer-guide-fur-den-perfekten-look) | 0 |
 | [Edelstahl-Schmuck für Herren 2026: Der Guide für hypoallerge](/blogs/ratgeber/edelstahl-schmuck-fur-herren-2026-der-guide-fur-hypoallergene-ketten-armbander) | 0 |
 | [Beauty-Routine 2026: Die 5 Essentials für strahlende Haut](/blogs/ratgeber/beauty-routine-2026-die-5-essentials-fur-strahlende-haut) | 0 |
+| [Powerbank kaufen 2026: So erkennst du den mAh-Schwindel](/blogs/ratgeber/powerbank-kaufen-mah-schwindel-2026) | 2 |
 
