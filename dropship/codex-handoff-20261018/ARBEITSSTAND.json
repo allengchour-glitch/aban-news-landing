@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 392,
-  "updatedAt": "2026-12-10T14:05:41Z",
+  "revision": 393,
+  "updatedAt": "2026-12-10T14:12:39Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51864,6 +51864,22 @@
         "https://luxestyle.ch/sitemap.xml",
         "https://luxestyle.ch/fr/sitemap_pages_1.xml?from=697899417985&to=767570706823"
       ]
+    },
+    {
+      "revision": 393,
+      "at": "2026-12-10T14:12:39Z",
+      "summary": "Den defekten ChatGPT-Einstieg zur Initialen-Halskette mit einer permanenten Weiterleitung auf die passende Kollektion verbunden. Deutsch und Französisch führen zu je 14 sichtbaren Produktzielen. Zwei mobile Wickel-Kaufwege bis zur leeren Kasse bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/5553e3eba9d99e717742941c7d03822add549d43/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#organische-kundengewinnung",
+        "https://luxestyle.ch/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
+        "https://luxestyle.ch/fr/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
+        "https://luxestyle.ch/collections/personalisierte-ketten",
+        "https://luxestyle.ch/fr/collections/personalisierte-ketten",
+        "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961347975",
+        "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+        "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+        "https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung"
+      ]
     }
   ],
   "salesGoal": {
@@ -88167,5 +88183,111 @@
       "open": "Einzelne Absätze von Editor und Produkt erscheinen auf Deutsch.",
       "writes": 0
     }
+  },
+  "addendum393": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R393_20261210_KUNDENGEWINNUNG]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/5553e3eba9d99e717742941c7d03822add549d43/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#organische-kundengewinnung",
+      "https://luxestyle.ch/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
+      "https://luxestyle.ch/fr/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
+      "https://luxestyle.ch/collections/personalisierte-ketten",
+      "https://luxestyle.ch/fr/collections/personalisierte-ketten",
+      "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961347975",
+      "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+      "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+      "https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung"
+    ],
+    "redirect": {
+      "id": "2164165673351",
+      "originalPath": "/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
+      "originalProductStatus": "DRAFT",
+      "beforePublicStatus": 404,
+      "target": "/collections/personalisierte-ketten",
+      "adminReadback": true,
+      "publicReads": [
+        {
+          "locale": "de",
+          "redirectHttp": 301,
+          "finalUrl": "https://luxestyle.ch/collections/personalisierte-ketten",
+          "finalStatus": 200,
+          "distinctProductTargets": 14
+        },
+        {
+          "locale": "fr",
+          "redirectHttp": 301,
+          "finalUrl": "https://luxestyle.ch/fr/collections/personalisierte-ketten",
+          "finalStatus": 200,
+          "distinctProductTargets": 14
+        }
+      ],
+      "sampleVariant": {
+        "id": "67801257607559",
+        "productStatus": "ACTIVE",
+        "priceCHF": "18.90"
+      },
+      "priorChatGPTLandingSnapshot": {
+        "asOf": "2026-12-09T16:48Z",
+        "days": 30,
+        "sessionsAtExactPath": 1
+      }
+    },
+    "mobileCheckout": {
+      "de": {
+        "variantId": "66048961347975",
+        "productCHF": "17.90",
+        "displayedShippingCHF": "7.00",
+        "estimatedTotalCHF": "24.90",
+        "locale": "de-CH"
+      },
+      "fr": {
+        "variantId": "66048961446279",
+        "productCHF": "22.90",
+        "displayedShippingCHF": "7.00",
+        "estimatedTotalCHF": "29.90",
+        "locale": "fr-CH",
+        "measurementTimeoutResolvedByIndependentRead": true
+      },
+      "bothVariantAndCartMatch": true,
+      "emptyEmailInput": true,
+      "addressEntered": false,
+      "paymentMade": false
+    },
+    "pendingArticle": {
+      "id": "1002487841153",
+      "deAndFrProposed": true,
+      "approved": false,
+      "liveWrite": false,
+      "existingGenericDefaultVariant": "66048961347975",
+      "proposedTopLinkVariant": "66048961446279",
+      "proposedBottomVariantIds": [
+        "66048961347975",
+        "66048961544583",
+        "66048961446279"
+      ]
+    },
+    "sourceAttribution": {
+      "period": "2026-11-10/2026-12-09",
+      "billingMarkets": [
+        "CH",
+        "LI"
+      ],
+      "organicOrdersBySource": {
+        "ChatGPT": 6,
+        "Google": 5
+      },
+      "basis": "Bestehende Shopify-Auswertung, keine neue Abfrage.",
+      "ordersCausedByThisChange": "unbekannt"
+    },
+    "localEvidenceSha256": {
+      "chatgpt-landeseiten.json": "f5544eeb34259d1b264db4c444791b846547021171916e6b87e41d3bf9686454",
+      "redirect-diff.json": "19e5f732d5ed52cb613fc863ecc0714dcdfcff6aef9989693d980135361e49a8",
+      "redirect-hop.json": "f8b84fffadc4329f958f4ea22d58be882e30b5a89d61e39c73163ab31a741612",
+      "redirect-public.json": "1300d964edaa76924cbd692af909704e89845eaa6b710b717e850723aa2901ae",
+      "mobil-kaufweg.json": "9608d87a2627373be9126699e9ea81db3171f58286428aa33fe5303c4c2d299e",
+      "mobil-fr-cart-check.json": "effd43d2f2bd5c90c02bcfd17980884dd62c1d0c23431ea5a5e73691638d06b0"
+    },
+    "next": "Nach konkreter Zustimmung den vorbereiteten Ratgeber-Diff gegen die dann gültigen DE-/FR-Quellen abgleichen. Im nächsten vorgesehenen Messfenster die Wirkung des wiederhergestellten Einstiegs prüfen."
   }
 }
