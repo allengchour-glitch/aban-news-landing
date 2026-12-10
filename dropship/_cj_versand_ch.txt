@@ -2347,3 +2347,13 @@ gid://shopify/Product/15447566549377	nicht-versendbar	Faltbare Drohne mit Hinder
 gid://shopify/Product/15495134708097	nicht-versendbar	Mini-Drohne: Ferngesteuerter Quadcopter
 gid://shopify/Product/15495718896001	nicht-versendbar	Leuchtende UFO-Drohne für Kinder
 gid://shopify/Product/16775641727367	nicht-versendbar	Drohne mit Dual-Kameras und 3 Akkus
+gid://shopify/Product/15452682944897	ok	M22 Drohne mit 6K-Kamera, bürstenlosem Motor und Fernbedienung mit 4.5-Zoll-Bildschirm
+gid://shopify/Product/15506272944513	ok	E99Pro2 Falt-Drohne mit 4K Dual-Kamera
+gid://shopify/Product/15493971804545	ok	Faltbare 4K Dual-Kamera Drohne E58 PRO
+gid://shopify/Product/15495191298433	ok	Mini-Drohne mit HD-Kamera
+gid://shopify/Product/15495611056513	ok	Fliegende Vogel-Drohne
+gid://shopify/Product/15460659921281	ok	Drohne mit GPS & Follow-Me-Funktion
+gid://shopify/Product/15495591428481	ok	Schaumstoff Drohne mit LED und Fernsteuerung
+gid://shopify/Product/15498672505217	ok	Mini Drohne mit Fernsteuerung
+gid://shopify/Product/16778211262855	ok	Amphibien-RC-Drohne und Rennauto 2-in-1
+gid://shopify/Product/15460659233153	ok	Mini-Drohne
