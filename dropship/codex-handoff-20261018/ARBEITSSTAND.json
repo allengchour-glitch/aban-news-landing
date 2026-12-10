@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 390,
-  "updatedAt": "2026-12-10T13:05:37Z",
+  "revision": 391,
+  "updatedAt": "2026-12-10T13:29:26Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51832,6 +51832,22 @@
         "https://github.com/allengchour-glitch/aban-news-landing/commit/3477553f89982e0d8456de5ecc2e021d3fcac59f",
         "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
       ]
+    },
+    {
+      "revision": 391,
+      "at": "2026-12-10T13:29:26Z",
+      "summary": "Drei französische Geschenkratgeber mit zwölf zuvor fehlenden Übersetzungen ergänzt und die Kaufwege für CHF 25, 50 und 100 öffentlich bestätigt. IndexNow hat alle drei Seiten am 10.12. um 14.28.39 Uhr Zürich entgegengenommen. Suchindex-Aufnahme und Verkaufswirkung bleiben offen.",
+      "sources": [
+        "https://luxestyle.ch/fr/pages/geschenkkarte-schweiz",
+        "https://luxestyle.ch/fr/pages/last-minute-geschenkideen-2026",
+        "https://luxestyle.ch/fr/pages/weihnachtsgeschenke-last-minute",
+        "https://luxestyle.ch/fr/products/luxestyle-gutschein?variant=68338120491399",
+        "https://luxestyle.ch/fr/products/luxestyle-gutschein?variant=68338120524167",
+        "https://luxestyle.ch/fr/products/luxestyle-gutschein?variant=68338120556935",
+        "https://luxestyle.ch/products/pod-sticker-text-hoi?variant=55792133964161",
+        "https://github.com/allengchour-glitch/aban-news-landing/commit/2f5a3c521090bca55ee79e646baaf96651c5302c",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/3dda5f39e15429b96fd4f8318a9b7ee3757878be/automation/lib/kanal_sperren.mjs"
+      ]
     }
   ],
   "salesGoal": {
@@ -87915,5 +87931,105 @@
       "purchaseWatchQueries": 0
     },
     "next": "Um 16.05 Uhr fälligen bestehenden YouTube-Eintrag kanalbezogen über die UUID zurücklesen. Falls neue Cascade-Quellen vorliegen, Aufnahmen und Rechte einzeln abgleichen. Vor einer einzelnen Pinterest-Ausspielung der Lichterkette das Nutzungsrecht für dieses Foto nachweisen und die Historie prüfen."
+  },
+  "addendum391": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R391_20261210_FORTSETZUNG]",
+    "proofs": [
+      "https://luxestyle.ch/fr/pages/geschenkkarte-schweiz",
+      "https://luxestyle.ch/fr/pages/last-minute-geschenkideen-2026",
+      "https://luxestyle.ch/fr/pages/weihnachtsgeschenke-last-minute",
+      "https://luxestyle.ch/fr/products/luxestyle-gutschein?variant=68338120491399",
+      "https://luxestyle.ch/fr/products/luxestyle-gutschein?variant=68338120524167",
+      "https://luxestyle.ch/fr/products/luxestyle-gutschein?variant=68338120556935",
+      "https://luxestyle.ch/products/pod-sticker-text-hoi?variant=55792133964161",
+      "https://github.com/allengchour-glitch/aban-news-landing/commit/2f5a3c521090bca55ee79e646baaf96651c5302c",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/3dda5f39e15429b96fd4f8318a9b7ee3757878be/automation/lib/kanal_sperren.mjs"
+    ],
+    "giftCardPages": {
+      "pages": {
+        "767570477447": "https://luxestyle.ch/fr/pages/geschenkkarte-schweiz",
+        "697998901633": "https://luxestyle.ch/fr/pages/last-minute-geschenkideen-2026",
+        "698005782913": "https://luxestyle.ch/fr/pages/weihnachtsgeschenke-last-minute"
+      },
+      "fieldsPerPage": [
+        "title",
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "addedTranslations": 12,
+      "sourceLanguage": "de",
+      "handlesPreserved": true,
+      "publicFrenchReadback": {
+        "httpStatus": 200,
+        "htmlLang": "fr",
+        "centralGiftProductButtons": 2,
+        "additionalFrenchLinkOccurrences": 15
+      },
+      "variants": [
+        {
+          "variantId": "68338120491399",
+          "priceCHF": "25.00",
+          "publicSelectedFormIdMatches": true,
+          "ogPriceMatches": true
+        },
+        {
+          "variantId": "68338120524167",
+          "priceCHF": "50.00",
+          "publicSelectedFormIdMatches": true,
+          "ogPriceMatches": true
+        },
+        {
+          "variantId": "68338120556935",
+          "priceCHF": "100.00",
+          "publicSelectedFormIdMatches": true,
+          "ogPriceMatches": true
+        }
+      ],
+      "option": {
+        "de": "Betrag",
+        "fr": "Montant",
+        "alreadyCorrect": true
+      },
+      "indexNow": {
+        "at": "2026-12-10T14:28:39+01:00",
+        "urls": [
+          "https://luxestyle.ch/fr/pages/geschenkkarte-schweiz",
+          "https://luxestyle.ch/fr/pages/last-minute-geschenkideen-2026",
+          "https://luxestyle.ch/fr/pages/weihnachtsgeschenke-last-minute"
+        ],
+        "httpStatus": 200,
+        "indexing": "unknown"
+      },
+      "salesEffect": "unknown"
+    },
+    "pinterest": {
+      "writes": 0,
+      "giftCard": {
+        "productId": "16742376538503",
+        "mediaId": "78230489727367",
+        "sha256": "22bbc635b4754a042ecdd9268d059b224704e33b875c21231c2003b3aca40dd3",
+        "blockedByLibraryTag": "nicht-google-bewerben"
+      },
+      "stickerHoi": {
+        "productId": "15427244327297",
+        "variantId": "55792133964161",
+        "mediaId": "69731337634177",
+        "publicStorePriceCHF": "4.90",
+        "storeImageSha256": "a9d0983e598fb45d5248bd20147779a0b726d02e10f48d9b786ebaa09d71c183",
+        "sourcePngSha256": "b365bcb3582a911d1529432a4a0f462dd4ac677f331b8b84baaa213cb3262386",
+        "boundedRepoPinLogRows": 78,
+        "publicationHistory": "incomplete",
+        "state": "Freigabeentwurf"
+      }
+    },
+    "otherChecks": {
+      "bfsUid": "Im geprüften Verlauf nur die Ausgangsnachricht.",
+      "handMassageDE": "Medizinische Aussage nur als Änderungsvorschlag bis zum Einzelentscheid.",
+      "youtube": "Vorhandener Termin für 16.05 Uhr Zürich aus R390, Auslieferung im Nachtrag offen."
+    },
+    "next": "Am bestehenden YouTube-Eintrag um 16.05 Uhr die kanalbezogene Auslieferung prüfen. Vor einem neuen Hoi-Pin Historie und Publikationsbeleg zum konkreten Bild klären."
   }
 }
