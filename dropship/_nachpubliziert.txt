@@ -525,3 +525,13 @@ gid://shopify/Product/16775894040967	weihnachtsgnom-aus-polyester-und-stoff-8396
 gid://shopify/Product/16776101200263	weihnachtsbaumdecke-120-cm-weinrot-086e90	Weihnachtsbaumdecke · 120 cm · weinrot
 gid://shopify/Product/16776544452999	weihnachtsstrumpf-mit-hundepfote-20-46-cm-b0eab7	Weihnachtsstrumpf mit Hundepfote – 20 × 46 cm
 gid://shopify/Product/16776591114631	doppelreihige-perlen-fusskette-602700	Doppelreihige Perlen-Fusskette
+gid://shopify/Product/16777675604359	liegestutz-brett-mit-widerstandsbandern-aaae26	Liegestütz-Brett mit Widerstandsbändern
+gid://shopify/Product/16778180919687	latzschuhe-mit-schnurung-herren-820032	Latzschuhe mit Schnürung – Herren
+gid://shopify/Product/16778184950151	smart-armband-mit-bluetooth-kopfhorern-991744	Smart-Armband mit Bluetooth-Kopfhörern
+gid://shopify/Product/16778215227783	keramik-vase-mit-unregelmassiger-oberflache-726336	Keramik-Vase mit unregelmässiger Oberfläche
+gid://shopify/Product/16778219487623	herren-casual-slipper-mikrofaser-gummisohle-518720	Herren-Casual-Slipper · Mikrofaser · Gummisohle
+gid://shopify/Product/16778314318215	mini-beamer-b10mini-h723-170-ansi-lumen-631200	Mini-Beamer B10Mini H723 · 170 ANSI Lumen
+gid://shopify/Product/16778314350983	sneaker-aus-leder-mit-gummisohle-545652	Sneaker aus Leder mit Gummisohle
+gid://shopify/Product/16778333782407	usb-mini-kuhlschrank-fur-getranke-kosmetik-f1d118	USB-Mini-Kühlschrank für Getränke & Kosmetik
+gid://shopify/Product/16778333979015	automatikuhr-fur-herren-zweifarbig-weissgold-752832	Automatikuhr für Herren, zweifarbig Weissgold
+gid://shopify/Product/16778347938183	herren-freizeitschuhe-in-schwarz-oder-grau-613100	Herren-Freizeitschuhe in Schwarz oder Grau
