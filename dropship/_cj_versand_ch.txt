@@ -2393,3 +2393,8 @@ gid://shopify/Product/15524898636161	ok	GPS-Chip für Drohnen
 gid://shopify/Product/16603469054343	ok	Rundes Nachtlicht mit Akku und warmem Licht
 gid://shopify/Product/15478612263297	nicht-versendbar	Dimmbare USB Tischleuchte, Akkubetrieben
 gid://shopify/Product/16779133550983	ok	Smartwatch 4G mit Videoanruf und 720-mAh-Akku
+gid://shopify/Product/15481711985025	nicht-versendbar	Magnetische Wireless Power Bank 10000mAh
+gid://shopify/Product/15481776046465	nicht-versendbar	45W Power Bank mit Kabel, 20000 mAh
+gid://shopify/Product/15481799606657	nicht-versendbar	Mini Kapsel Powerbank
+gid://shopify/Product/15481839255937	nicht-versendbar	Tragbarer Clip-Ventilator mit Akku
+gid://shopify/Product/15493009244545	ok	Batterie-Aufbewahrungsbox aus Kunststoff
