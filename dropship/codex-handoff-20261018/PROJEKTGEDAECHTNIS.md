@@ -1,3 +1,9 @@
+# R410 · Französischsprachige Kaufwege für die Holo-Hüfttasche und drei Wickel · 10.12.2026
+
+Die silberne Holo-Hüfttasche hat jetzt eine vollständige französische Produktbeschreibung und französische Suchmetadaten. Bei drei Wickelvarianten beschreiben französische Alternativtexte jetzt das jeweils ausgewählte Originalbild. Die Kaufwege wurden auf Deutsch und Französisch geprüft. Der mobile Ratgeberlink führt weiterhin zum richtigen Set. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/6d02f0ee9079deb73655891a9687a6e72fab0744/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#französische-kaufwege-für-hüfttasche-und-wickel) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R410_20261210_FR_HOLO_WICKEL]
+
 # R409 · Gaming-Maus und Thermo-Strumpfhose auf Französisch · 10.12.2026
 
 Für die Gaming-Maus und die Thermo-Strumpfhose sind zehn bisher fehlende französische Felder live. Kunden können die Gaming- und die Makroversion unterscheiden und bei der Strumpfhose zwischen 80 g ohne sowie 220 g oder 300 g mit Fleecefutter wählen. Alle zehn geprüften Variantenlinks in Deutsch und Französisch zeigten das passende Produktbild, den Preis und einen aktiven Kaufknopf. Für die deutsche Futtertabelle liegt ein separater Entwurf vor. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/6d340063fc3c647b0cae8647e0eef26f56df63ca/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klarere-produktwahl-auf-französisch) · [Tagesprotokoll](TAGESPROTOKOLL.md)

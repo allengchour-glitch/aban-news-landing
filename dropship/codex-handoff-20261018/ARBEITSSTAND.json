@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 409,
-  "updatedAt": "2026-12-10T19:15:53Z",
+  "revision": 410,
+  "updatedAt": "2026-12-10T20:14:35Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -52063,6 +52063,18 @@
         "https://luxestyle.ch/fr/products/thermo-strumpfhose-mit-fleece-futter-065536?variant=55889679384961",
         "https://luxestyle.ch/fr/products/thermo-strumpfhose-mit-fleece-futter-065536?variant=55889679450497"
       ]
+    },
+    {
+      "revision": 410,
+      "at": "2026-12-10T20:14:35Z",
+      "summary": "Die silberne Holo-Hüfttasche hat jetzt eine vollständige französische Produktbeschreibung und französische Suchmetadaten. Bei drei Wickelvarianten beschreiben französische Alternativtexte jetzt das jeweils ausgewählte Originalbild. Die Kaufwege wurden auf Deutsch und Französisch geprüft.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/6d02f0ee9079deb73655891a9687a6e72fab0744/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#französische-kaufwege-für-hüfttasche-und-wickel",
+        "https://luxestyle.ch/fr/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+        "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961347975",
+        "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+        "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961544583"
+      ]
     }
   ],
   "salesGoal": {
@@ -89842,6 +89854,158 @@
     "evidenceSha256": {
       "public-after.json": "d7aea0d874a2a97566b9a2b87c2f83003990c05a501326ef351a994d87474b11",
       "public-thermo-after.json": "4d9e520be16e0918c3ca29993dc1c1ac85bf82d3452acf19241a350626e905d7"
+    }
+  },
+  "addendum410": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Abendlaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R410_20261210_FR_HOLO_WICKEL]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/6d02f0ee9079deb73655891a9687a6e72fab0744/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#französische-kaufwege-für-hüfttasche-und-wickel",
+      "https://luxestyle.ch/fr/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+      "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961347975",
+      "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+      "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961544583"
+    ],
+    "operatorCommit": "6d02f0ee9079deb73655891a9687a6e72fab0744",
+    "reportBlob": "0e4e09d8e0ef5e6a88dba41092b5637006bbcff7",
+    "bag": {
+      "product": "15470012760449",
+      "variant": "55970877178241",
+      "priceCHF": "24.90",
+      "addedFrenchFields": [
+        "title",
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "confirmedPreviously": {
+        "warehouseTag": "ch-lager",
+        "inventoryTracked": true,
+        "inventoryPolicy": "DENY"
+      },
+      "sourceDEPreserved": true,
+      "frenchRobots": "noindex, follow",
+      "publicProductAndCollectionChecks": [
+        {
+          "url": "https://luxestyle.ch/fr/collections/blitzversand-highlights",
+          "language": "fr",
+          "http": 200,
+          "robot": "noindex, follow",
+          "title": "Depuis le stock suisse | LuxeStyle",
+          "description": "Découvrez les articles du stock suisse de LuxeStyle. Consultez la fiche du produit et le récapitulatif de commande pour le délai estimé.",
+          "sampleLinked": true
+        },
+        {
+          "url": "https://luxestyle.ch/fr/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+          "language": "fr",
+          "http": 200,
+          "priceCHF": "24.90",
+          "photo": true,
+          "cart": true,
+          "title": "Sac banane Holo argenté | LuxeStyle",
+          "robots": "noindex, follow"
+        },
+        {
+          "url": "https://luxestyle.ch/collections/blitzversand-highlights",
+          "language": "de",
+          "http": 200,
+          "robot": null,
+          "title": "Ab Schweizer Lager | LuxeStyle Schweiz",
+          "description": "Artikel aus unserem Schweizer Lager – das genaue Lieferdatum steht auf jeder Produktseite. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe.",
+          "sampleLinked": true
+        },
+        {
+          "url": "https://luxestyle.ch/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+          "language": "de",
+          "http": 200,
+          "priceCHF": "24.90",
+          "photo": true,
+          "cart": true,
+          "title": "Hüfttasche Holo silber | LuxeStyle CH",
+          "robots": null
+        }
+      ]
+    },
+    "wraps": {
+      "originalImageIdsByVariant": {
+        "66048961347975": "77349345952135",
+        "66048961446279": "77349345722759",
+        "66048961544583": "77349345689991"
+      },
+      "onlyMissingFrenchAltsAdded": 3,
+      "verifiedFrenchAlts": {
+        "66048961347975": "Bande abdominale kaki portée à la taille",
+        "66048961446279": "Ensemble de bandes kaki pour le ventre et le cou, présenté à plat",
+        "66048961544583": "Bande kaki pour le cou, présentée à plat"
+      },
+      "publicDEFRReadbacks": [
+        {
+          "url": "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961347975",
+          "lang": "fr",
+          "http": 200,
+          "variant": "66048961347975",
+          "priceCHF": "17.90",
+          "purchaseButton": true,
+          "verifiedAlt": "Bande abdominale kaki portée à la taille"
+        },
+        {
+          "url": "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+          "lang": "fr",
+          "http": 200,
+          "variant": "66048961446279",
+          "priceCHF": "22.90",
+          "purchaseButton": true,
+          "verifiedAlt": "Ensemble de bandes kaki pour le ventre et le cou, présenté à plat"
+        },
+        {
+          "url": "https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961544583",
+          "lang": "fr",
+          "http": 200,
+          "variant": "66048961544583",
+          "priceCHF": "16.90",
+          "purchaseButton": true,
+          "verifiedAlt": "Bande kaki pour le cou, présentée à plat"
+        },
+        {
+          "url": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961347975",
+          "lang": "de",
+          "http": 200,
+          "variant": "66048961347975",
+          "priceCHF": "17.90",
+          "purchaseButton": true,
+          "verifiedAlt": "Rizinusöl-Wickel wiederverwendbar"
+        },
+        {
+          "url": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+          "lang": "de",
+          "http": 200,
+          "variant": "66048961446279",
+          "priceCHF": "22.90",
+          "purchaseButton": true,
+          "verifiedAlt": "Rizinusöl-Wickel wiederverwendbar"
+        },
+        {
+          "url": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961544583",
+          "lang": "de",
+          "http": 200,
+          "variant": "66048961544583",
+          "priceCHF": "16.90",
+          "purchaseButton": true,
+          "verifiedAlt": "Rizinusöl-Wickel wiederverwendbar"
+        }
+      ],
+      "adminReadback": true,
+      "germanAltTextPreserved": true,
+      "mobileFrenchArticleLinkToSetConfirmed": true,
+      "setVariant": "66048961446279",
+      "articleLinksChanged": false
+    },
+    "paidChanges": false,
+    "measuredSaleEffect": null,
+    "evidenceSha256": {
+      "holo-public-after.json": "dd41be5d3b98c7c188d3ea65508b2d4f97617458d72ae6ebea7fd4f1e364088a",
+      "wickel-alt-public.json": "b16bc0ce495b25f5f2cf28a89b2d9fb9b607377aacf0343042092b4f1bd1a2e6"
     }
   }
 }
