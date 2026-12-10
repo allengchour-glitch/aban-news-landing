@@ -2,14 +2,14 @@
 
 Geschrieben von `automation/marke_als_ware.py` (Aufseher täglich). Jede Zeile = aktives Produkt mit Markenname als Ware, ohne Kompatibilitätsangabe und ohne Lizenz-Lieferant. Automatisch: Tag `marken-pruefen` (raus aus Google). **Nach Bildprüfung urteilen:** Fälschung → `--draften ID GRUND=marke-faelschung`; echte/erlaubte Ware → Tag `marke-ok`; Fehltitel → Titel ohne Marke umschreiben (+ 301).
 
-Stand 2026-12-09 16:41 UTC · 14 offen
+Stand 2026-12-10 13:06 UTC · 14 offen
 
 | Produkt | Marke | Titel |
 |---|---|---|
+| 15454332780929 | PS4 | PS4-Fernbedienung mit Bluetooth 3.0 |
 | 15519838110081 | Xiaomi | Xiaomi Mi Band 2 Smartwatch mit Pulsmesser |
 | 15519838142849 | Xiaomi | Xiaomi Mi Band 1S Smart-Armband mit Herzfrequenz |
 | 15523952132481 | Audi | Bausteinmodell Audi RS7 |
-| 15454332780929 | PS4 | PS4-Fernbedienung mit Bluetooth 3.0 |
 | 15472218145153 | Apple | Tracker-Halsband für Katzen · Apple / Android (ohne GPS) |
 | 15479338271105 | PS4 | Drahtloser PS4-Controller |
 | 15495401931137 | PS4 | PS4 Bluetooth Controller |
