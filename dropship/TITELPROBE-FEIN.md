@@ -1,4 +1,4 @@
-# Titelprobe-Fein — Stand 2026-12-09 15:44 UTC
+# Titelprobe-Fein — Stand 2026-12-10 16:28 UTC
 
 Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
 
