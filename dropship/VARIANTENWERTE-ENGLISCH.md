@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-10 07:33 UTC, Stand 2026-12-10 08:17 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-10 07:33 UTC, Stand 2026-12-10 08:19 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **6'634**
-- Optionen mit englischen Werten (Kandidaten): 247
+- Produkte gesehen: **7'225**
+- Optionen mit englischen Werten (Kandidaten): 297
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 561
+- Werte mit unbekanntem Wort (unverändert): 741
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 12
 - übersprungen «kleidungsstueck-im-wert»: 10
@@ -70,5 +70,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 37, `powder` 26, `opp` 20, `deer` 19, `degrees` 17, `chain` 16, `tea` 13, `one` 13, `⟨satzbau:praeposition⟩` 12, `hat` 10, `to` 10, `insert` 9, `cherry` 8, `blossom` 8, `waist` 8, `rope` 8, `hot` 7, `machine` 7, `glittering` 7, `soft` 7, `washed` 7, `modelle` 6, `size` 6, `snake` 6, `milk` 6, `handle` 6, `gun` 6, `elegant` 6, `cocoa` 6, `stone` 6, `bright` 5, `papa` 5, `mama` 5, `hunde` 5, `halstuch` 5, `meter` 5, `sunflower` 5, `light` 4, `gallium` 4, `nitride` 4, `4x` 4, `⟨satzbau:material-vor-farbe⟩` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `ski` 4, `gloves` 4, `skin` 4, `charming` 4, `crotch` 4, `ice` 4, `otg` 4, `for` 4, `housing` 4, `galvanisierung` 4, `drei` 3
+`⟨satzbau:adjektiv-vor-nomen⟩` 49, `powder` 29, `opp` 21, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `deer` 19, `chain` 17, `degrees` 17, `tea` 13, `one` 13, `⟨satzbau:praeposition⟩` 12, `shell` 11, `cherry` 10, `hat` 10, `to` 10, `blossom` 9, `insert` 9, `glittering` 8, `waist` 8, `elegant` 8, `rope` 8, `soft` 8, `cocoa` 8, `milk` 7, `hot` 7, `machine` 7, `washed` 7, `stone` 7, `filter` 7, `modelle` 6, `size` 6, `snake` 6, `handle` 6, `gun` 6, `drei` 5, `four` 5, `bright` 5, `1er` 5, `fog` 5, `fruit` 5, `papa` 5, `mama` 5, `hunde` 5, `halstuch` 5, `meter` 5, `sunflower` 5, `3english` 5, `3chinese` 5, `4chinese` 5, `4english` 5, `cn` 5, `light` 4, `2er` 4, `bag` 4, `leaves` 4, `gallium` 4, `nitride` 4, `4x` 4
 
