@@ -72,11 +72,23 @@ def main():
         vs = p["variants"]["nodes"]
         pid = next((pid_von(v["sku"], cache) for v in vs if pid_von(v["sku"], cache)), None)
         eintrag = {"handle": p["handle"], "stati": "", "aend": []}
-        if not pid:
-            eintrag["stati"] = "keine-pid"
-            plan[p["id"]] = eintrag
-            continue
-        c, d, m = g.cj("/product/query", params={"pid": pid})
+        if pid:
+            c, d, m = g.cj("/product/query", params={"pid": pid})
+        else:
+            # Varianten-SKU ohne pid im Cache (neuere Formen wie CJWJWJ…/CJXFXJ…): direkt über die Varianten-SKU fragen
+            c, d, m = 0, None, "keine Varianten-SKU"
+            for v in vs:
+                sk = re.sub(r"^CJ-", "", v["sku"] or "", flags=re.I)
+                if not sk:
+                    continue
+                c, d, m = g.cj("/product/query", params={"variantSku": sk})
+                if c == 200 and isinstance(d, dict) and d.get("variants"):
+                    break
+                time.sleep(1.2)
+            if not (c == 200 and isinstance(d, dict)):
+                eintrag["stati"] = "keine-pid"
+                plan[p["id"]] = eintrag
+                continue
         if c != 200 or not isinstance(d, dict):
             eintrag["stati"] = f"cj-fehler {c} {str(m)[:30]}"
             if c in (1600200, 1600201):
