@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 405,
-  "updatedAt": "2026-12-10T18:45:14Z",
+  "revision": 406,
+  "updatedAt": "2026-12-10T18:49:43Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -52015,6 +52015,15 @@
         "https://luxestyle.ch/products/herren-quarz-armbanduhr-quadratisch-996672?variant=67814756319623",
         "https://luxestyle.ch/products/edle-quarzuhr-aus-edelstahl-eca88d?variant=67801818595719"
       ]
+    },
+    {
+      "revision": 406,
+      "at": "2026-12-10T18:49:43Z",
+      "summary": "Die Repo-Klickliste enthält zwei korrigierte Anleitungen. Die Kaufmessung wird mit dem bestehenden Shopify-Pixel geprüft. Bei Microsoft steht zuerst der Kontovergleich an. Die aktuelle HTML-Fassung wurde bei 390 × 844 Pixeln im Browser geprüft.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/betreiber-seite/items.json",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-zu-kaufmessung-und-microsoft"
+      ]
     }
   ],
   "salesGoal": {
@@ -89514,5 +89523,50 @@
     },
     "approval": "Konkrete gebündelte Entscheidung ausstehend",
     "liveWrites": false
+  },
+  "addendum406": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Abendlaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R406_20261210_KLICKLISTE_KAUFMESSUNG]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/betreiber-seite/items.json",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-zu-kaufmessung-und-microsoft"
+    ],
+    "operatorCommit": "548c111b02b715dd6d3074ed638221b3406726d7",
+    "itemsBlob": "40e0508cf0846f2c1a2f4d571b8f5d7ef75f3763",
+    "reportBlob": "9e74ce3723691eccdad5dc968188a129b4a02c0f",
+    "cardsChanged": [
+      "kaufmessung",
+      "microsoft_begruendung"
+    ],
+    "cardCount": 13,
+    "stableIdsAndOrder": true,
+    "stableGroups": true,
+    "browserBuild": {
+      "verified": true,
+      "widthPx": 390,
+      "heightPx": 844,
+      "htmlSha256": "8adccc10073f834783648e47d7a79a63732ab86572907adb5114a8d4f9137219"
+    },
+    "purchaseMeasurement": {
+      "googleAdsPurchaseGoal": "ENABLED",
+      "receivedTransactionValueConfigured": true,
+      "storefrontTagDiffersFromPurchaseGoalTag": true,
+      "checkoutRouteEvidence": null,
+      "newPixelInstructionsRemoved": true,
+      "livePixelOrGoalChanged": false
+    },
+    "microsoft": {
+      "documentedAccountMismatch": true,
+      "currentlySelectedAccount": false,
+      "accountSwitched": false,
+      "formSubmitted": false
+    },
+    "privateArtifact": {
+      "republished": false,
+      "liveChecksAccessible": false,
+      "dailyIndexRecordChanged": false
+    },
+    "watchProposals": "Separater Freigabevorgang aus R405 offen."
   }
 }

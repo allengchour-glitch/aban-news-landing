@@ -1,3 +1,9 @@
+# R406 · Kaufmessung und Microsoft-Kontovergleich in der Klickliste · 10.12.2026
+
+Die Repo-Klickliste enthält zwei korrigierte Anleitungen. Die Kaufmessung wird mit dem bestehenden Shopify-Pixel geprüft. Bei Microsoft steht zuerst der Kontovergleich an. Die aktuelle HTML-Fassung wurde bei 390 × 844 Pixeln im Browser geprüft. Öffentlich dokumentiert sind nur der Kennungsunterschied und der offene Checkout-Nachweis. Der Kontovergleich bei Microsoft sowie die Veröffentlichung der privaten Claude-Seite bleiben offen. [Klickliste](https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/betreiber-seite/items.json) · [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-zu-kaufmessung-und-microsoft)
+
+[LUXESTYLE_R406_20261210_KLICKLISTE_KAUFMESSUNG]
+
 # R405 · Zwei Uhren-Kaufwege und fünf Suchanfragen geprüft · 10.12.2026
 
 Die Shopping-Anzeige im Uhren-Test ist zugelassen. Die beiden meistgeklickten Varianten waren mit korrekter Vorauswahl kaufbar. Zwei eng begrenzte Korrekturen wurden zur Freigabe vorbereitet. Vorgesehen sind ein präziser Materialtitel für die goldblaue Uhr und fünf exakt passende Ausschlüsse im bestehenden Uhrentest. Die fünf Suchanfragen kosteten zusammen CHF 2.26 bei fünf Klicks. Die Validierung der vorbereiteten Ads-Änderung meldete INVALID_ARGUMENT. Die beiden Änderungen warten auf die konkrete Freigabe. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/8ee0882db730b59d88b5b60bca9ee882f09a9e2a/dropship/codex-social/antwort/UHREN-WERBEPRUEFUNG-20261210.md) · [Tagesprotokoll](TAGESPROTOKOLL.md)
