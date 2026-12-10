@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-10T04:23Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-10T09:44Z
 
-Aktive gescannt: 138 · ohne Kategorie: 138 · heute gesetzt: 105 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 383 · ohne Kategorie: 383 · heute gesetzt: 350 (SCHARF, CAP 3000) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- manuelle-klingenfeile-4-stufen-scharfer-804eae · Küche & Bar → Home & Garden > Kitchen & Dining
-- knoblauchpresse-aus-zinklegierung-ba2bf8 · Küche & Bar → Home & Garden > Kitchen & Dining
-- rotwein-glas-13-5-cm-9-5-cm-durchmesser-6c1242 · Küche & Bar → Home & Garden > Kitchen & Dining
-- stahlroller-pizzaschneider-8b1892 · Küche & Bar → Home & Garden > Kitchen & Dining
-- tee-set-mit-becher-untertasse-und-loffel-371584 · Küche & Bar → Home & Garden > Kitchen & Dining
+- acryl-handtasche-mit-kettengriff-42c16e · Taschen → Luggage & Bags
+- keilsandalette-mit-plateau-und-fischmaul-310912 · Damenschuhe → Apparel & Accessories > Shoes
+- smartwatch-mit-bluetooth-anruf-musiksteuerung-026112 · Uhren → Apparel & Accessories > Jewelry > Watches
+- sofabezug-aus-chenille-fischgratmuster-601400 · Wohnen & Deko → Home & Garden > Decor
+- verstellbare-kurzhanteln-1-2-kg-1-paar-828224 · Sport & Outdoor → Sporting Goods
 

@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-10 07:33 UTC, Stand 2026-12-10 09:40 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-10 07:33 UTC, Stand 2026-12-10 09:43 UTC — **vollständig**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **56'407**
-- Optionen mit englischen Werten (Kandidaten): 1'619
-- Optionen übersetzt: **0** · Werte übersetzt: **0**
+- Produkte gesehen: **60'645**
+- Optionen mit englischen Werten (Kandidaten): 1'913
+- Optionen übersetzt: **34** · Werte übersetzt: **310**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'939
+- Werte mit unbekanntem Wort (unverändert): 6'148
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 41
-- übersprungen «kollision-nach-uebersetzung»: 30
+- übersprungen «kleidungsstueck-im-wert»: 65
+- übersprungen «kollision-nach-uebersetzung»: 31
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -36,6 +36,18 @@
 - `16745284796807` [Farbe] **Sommer-Set für Jungen: T-Shirt und Shorts aus Baumwolle** — hose, oberteil · Titel nennt Set: Green shirt | Green stars | Yellow pants | Blue crocodile | Grey pants | Blue shirt | Red crocodile | Blue stars
 - `16745754001799` [Farbe] **Baumwoll-Set mit T-Shirt und Hose** — hose, overall · Titel nennt Set: Beige Romper | Dark pink romper | White short sleeve | Pink short sleeve | White shorts | Pink shorts
 - `16750273069447` [Farbe] **Kinderpullover mit Blumenmuster** — weste: Beige Vest | Blue Denim | 038 Blue | 3913 Beige Suit
+- `16751065334151` [Farbe] **Kinderpullover Langarm, einfarbig, koreanisch** — hose, jacke: Apricot-Pants | Apricot-Jacket
+- `16751872967047` [Farbe] **Einarmiges Strickkleid mit langen Ärmeln** — rock: Aprikose | Weiss | Schwarz | Blau | Rot | Skirt white | Grün
+- `16752304456071` [Farbe] **Baby-Pyjama aus 95 % Baumwolle für Herbst & Winter** — hose, kleid: Long sleeve-80 86 | Long sleeve-68 74 | Dress-140 146 | Fart clothes-92 98 | Leggings-68 74 | Leggings-128 134 | Long sleeve-128 134 | Dress-116 122
+- `16755229000071` [Farbe] **Bestickter Baby-Overall für Herbst und Winter** — jacke, overall: Romper | Coat | Rompers and coats
+- `16755839172999` [Farbe] **Baby-Strickpullover mit Rundhalsausschnitt** — hose, oberteil: Braun | Cremeweiss | Blau | Off white shirt | Pink shirt | White leggings | Blue leggings | Pink leggings
+- `16759006396807` [Farbe] **Baumwoll-Overall für Jungen – kurz, dünn** — oberteil, overall: Suit Romper Bib | Suit Striped Romper Overalls | Suit Striped Shirt Overalls
+- `16763103150471` [Farbe] **Baby-Strampler mit Wickelknopf** — hose, pullover: Light Beige Sweater | Light Beige Pants | Gray Sweater | Gray Trousers | Khaki Hoodie | Khaki Pants
+- `16763403993479` [Farbe] **Babykleid mit grosser Schleife aus Baumwolle** — kleid, overall: Big Bowknot Dress | Big Bowknot Romper
+- `16765106160007` [Farbe] **Kleid und Anzug in blau-weissem Karomuster für Babys** — rock · Titel nennt Set: Baby Girl Skirt | Noble suit
+- `16765781279111` [Farbe] **Baumwoll-Gazekleid für Neugeborene** — overall: Gauze Bear Beige Free Hat | Gauze Bear White Free Hat | Pink Gauze Bear Hat | Cherry Jumpsuit With Hat | Love Gauze Sling One Piece Hat | Green Flower Gauze Hat
+- `16765841473927` [Farbe] **Babykleidungs-Set aus Wollmischung, 2 Stück** — hose, jacke · Titel nennt Set: Purple set | Purple pants | Grey coat | Purple coat | Grey set | Grey trousers
+- `16775782564231` [Farbe] **Baby-Set: Blumenstrickjacke & Shorts** — jacke, overall · Titel nennt Set: Romper Iron Yellow | Coat Iron Yellow
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -71,6 +83,7 @@
 - `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Black Color → Schwarz
 - `15509446885761` [Grösse] magic-academy-freizeit-rucksack-2c9b67: 16 inches → 16 Zoll; 16inches → 16 Zoll
 - `15517782933889` [Farbe] a-linien-kleid-mit-spitze-und-ruschen-616000: Emerald Green → Smaragdgrün
+- `16778001973639` [Farbe] stiefelette-aus-kunstleder-mit-reissverschluss-782464: Dark coffee → Dunkelbraun
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -100,5 +113,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 166, `powder` 114, `inner` 92, `french` 84, `core` 82, `elegant` 74, `opp` 72, `size` 70, `high` 67, `one` 65, `cherry` 57, `diamond` 52, `shell` 50, `of` 50, `to` 48, `four` 46, `code` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 41, `chain` 40, `basic` 38, `weiß` 37, `(insole` 36, `star` 35, `×` 35, `avocado` 35, `carbon` 34, `color` 33, `space` 33, `light` 32, `tc` 31, `li` 31, `end` 30, `blossom` 29, `rabbit` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `little` 28, `intergold` 28, `plush` 27, `tea` 26, `two` 26, `gel` 26, `stickers` 26, `deer` 25, `old` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `gun` 24, `⟨satzbau:menge-vor-nomen⟩` 24, `bear` 24, `you` 24, `full` 23, `eyelashes` 23, `crown` 22, `love` 21, `inside` 21, `2er` 20, `milk` 20, `three` 20, `no` 20
+`⟨satzbau:adjektiv-vor-nomen⟩` 182, `powder` 126, `inner` 93, `high` 91, `core` 90, `french` 84, `elegant` 78, `size` 74, `opp` 72, `one` 66, `bear` 66, `of` 61, `cherry` 60, `×` 56, `to` 53, `diamond` 53, `four` 51, `shell` 50, `color` 50, `code` 47, `yards` 46, `lotus` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `star` 42, `rabbit` 42, `chain` 41, `little` 41, `avocado` 39, `weiß` 38, `basic` 38, `light` 36, `(insole` 36, `full` 35, `old` 35, `⟨satzbau:material-vor-farbe⟩` 34, `carbon` 34, `plush` 33, `space` 33, `li` 33, `unlocked` 33, `locked` 33, `two` 31, `tc` 31, `three` 30, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `blossom` 29, `deer` 29, `rice` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `dinosaur` 28, `intergold` 28, `about` 28, `tea` 26, `gel` 26, `stickers` 26, `gun` 25, `the` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24
 
