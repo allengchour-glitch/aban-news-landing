@@ -1047,3 +1047,16 @@ smartwatch-1-69-full-hd-touchscreen-305344	sauber	2026-12-10T20:50Z
 smartwatch-mit-atemtraining-sportmodus-musikst-919488	sauber	2026-12-10T20:50Z
 silikon-smartwatch-x1-0-96-bildschirm-389120	sauber	2026-12-10T20:50Z
 mt28-smartwatch-herzfrequenz-spo2-056448	sauber	2026-12-10T20:50Z
+smartwatch-three-in-one-sportarmband-619200	sauber	2026-12-10T20:50Z
+smartwatch-mit-touchscreen-778176	sauber	2026-12-10T20:50Z
+smartwatch-mit-anruf-und-musikfunktion-594560	sauber	2026-12-10T20:50Z
+smartwatch-mit-hd-touch-203648	sauber	2026-12-10T20:50Z
+smartwatch-mit-stahlarmband-368832	sauber	2026-12-10T20:50Z
+smartwatch-mit-kabellosem-laden-und-volltastdi-384960	sauber	2026-12-10T20:50Z
+smartwatch-h9-mit-bluetooth-anruf-und-herzfreq-603400	sauber	2026-12-10T20:50Z
+smartwatch-mit-bluetooth-anruf-herzfrequenz-sc-162176	sauber	2026-12-10T20:50Z
+smartwatch-mit-herzfrequenz-spo2-ip68-691136	sauber	2026-12-10T20:50Z
+smartwatch-mit-bluetooth-anruf-rotationsfunkti-579008	sauber	2026-12-10T20:50Z
+smartwatch-mit-sportmodus-und-touchscreen-231040	sauber	2026-12-10T20:51Z
+smartwatch-dz09-1-56-zoll-lcd-8a3be7	sauber	2026-12-10T20:51Z
+smartwatch-mit-1-3-zoll-touch-550400	sauber	2026-12-10T20:51Z

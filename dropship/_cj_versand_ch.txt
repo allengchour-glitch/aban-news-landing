@@ -2404,3 +2404,15 @@ gid://shopify/Product/15495108919681	nicht-versendbar	Transparente magnetische P
 gid://shopify/Product/15495231832449	ok	Mini Quadrocopter mit vier Achsen
 gid://shopify/Product/15496264581505	ok	Auto- und Motorrad-Batterieladegerät 12V
 gid://shopify/Product/15497457566081	ok	RC Quadcopter Drohne für Luft, Land und Wasser
+gid://shopify/Product/15506287493505	ok	Lithium-Batterieladegerät
+gid://shopify/Product/15518559207809	ok	Nagel-Trockner mit Display und Powerbank
+gid://shopify/Product/16610124202375	ok	Handbohrmaschine mit Akku
+gid://shopify/Product/16740937531783	ok	Tischlampe mit warmem Licht und 2000 mAh Akku
+gid://shopify/Product/15481799377281	nicht-versendbar	Magnetische kabellose Powerbank
+gid://shopify/Product/15490726560129	nicht-versendbar	Powerbank mit Spiegel und LED-Anzeige
+gid://shopify/Product/15490912125313	ok	Faltbarer Quadrocopter mit Synchronarm
+gid://shopify/Product/15495143162241	nicht-versendbar	Powerbank mit externem Akku für Samsung Note20
+gid://shopify/Product/15495730758017	ok	Propellerschutzring-Set für DJI FPV
+gid://shopify/Product/15496704065921	nicht-versendbar	USB Handwärmer & Powerbank
+gid://shopify/Product/15496704196993	nicht-versendbar	Elektrischer Handwärmer & Powerbank
+gid://shopify/Product/15496704328065	nicht-versendbar	Kabelloser Powerbank Handyhalter

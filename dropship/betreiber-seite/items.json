@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026 ~21:00 UTC",
+ "stand": "10.12.2026 ~21:50 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -102,29 +102,6 @@
       }
      ],
      "danach": "Ich sehe die Bestellung beim nächsten Lauf, prüfe die Datei bei Fortura, den Lieferschein und die Zustellung und melde das Ergebnis in einer Zeile. Die Bestellung zählt nicht als Kundin."
-    },
-    {
-     "id": "trustpilot_adresse",
-     "titel": "Trustpilot-Einladungsadresse absichern",
-     "warum": "Die frühere Einladung per BCC war öffentlich einsehbar. Trustpilot dokumentiert den Zugriff auf die Adresse im Konto. Ob die Adresse selbständig erneuert werden kann, ist offen.",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "schritte": [
-      "In Trustpilot Business den automatischen Feedback-Dienst öffnen und die verfügbaren Einstellungen für Absender und Einladungsadresse prüfen.",
-      "Falls das Konto keine Option zum Erneuern anzeigt, den Trustpilot-Support im angemeldeten Konto um eine neue Einladungsadresse und die Sperrung der alten bitten.",
-      "Die Adresse im verbundenen System hinterlegen lassen. Nur mitteilen, ob sie erneuert wurde. Die Adresse selbst gehört ausschliesslich in die vorgesehenen Kontoeinstellungen."
-     ],
-     "danach": "Den vorgesehenen BCC-Wechsel für den Klaviyo-Flow als Entwurf prüfen. Die Freigabe erfolgt vor der Übernahme.",
-     "links": [
-      {
-       "label": "Einladungsadresse in Trustpilot Business verwalten",
-       "url": "https://businessapp.b2b.trustpilot.com/invitations/eti-settings/setup"
-      },
-      {
-       "label": "Trustpilot-Hilfe zum automatischen Feedback-Dienst",
-       "url": "https://help.trustpilot.com/s/article/Automatic-Feedback-Service-FAQ?language=en_US"
-      }
-     ]
     },
     {
      "id": "kaufmessung",
