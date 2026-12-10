@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-10T00:26Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-10T04:23Z
 
-Aktive gescannt: 66 · ohne Kategorie: 66 · heute gesetzt: 33 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 138 · ohne Kategorie: 138 · heute gesetzt: 105 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- flexibles-silikon-warmepad-260-w-614800 · Küche & Bar → Home & Garden > Kitchen & Dining
-- raketendunstofen-vertikal-holzbrennend-1020-44-601000 · Küche & Bar → Home & Garden > Kitchen & Dining
-- handtasche-retro-blumen-tote-284032 · Taschen → Luggage & Bags
-- weiss-aprikotige-franzosische-retro-pointe-san-460160 · Damenschuhe → Apparel & Accessories > Shoes
-- kissenbezug-70x70-cm-aus-crystal-velvet-609100 · Wohnen & Deko → Home & Garden > Decor
+- manuelle-klingenfeile-4-stufen-scharfer-804eae · Küche & Bar → Home & Garden > Kitchen & Dining
+- knoblauchpresse-aus-zinklegierung-ba2bf8 · Küche & Bar → Home & Garden > Kitchen & Dining
+- rotwein-glas-13-5-cm-9-5-cm-durchmesser-6c1242 · Küche & Bar → Home & Garden > Kitchen & Dining
+- stahlroller-pizzaschneider-8b1892 · Küche & Bar → Home & Garden > Kitchen & Dining
+- tee-set-mit-becher-untertasse-und-loffel-371584 · Küche & Bar → Home & Garden > Kitchen & Dining
 
