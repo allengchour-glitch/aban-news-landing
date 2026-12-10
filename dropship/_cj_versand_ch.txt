@@ -2398,3 +2398,9 @@ gid://shopify/Product/15481776046465	nicht-versendbar	45W Power Bank mit Kabel, 
 gid://shopify/Product/15481799606657	nicht-versendbar	Mini Kapsel Powerbank
 gid://shopify/Product/15481839255937	nicht-versendbar	Tragbarer Clip-Ventilator mit Akku
 gid://shopify/Product/15493009244545	ok	Batterie-Aufbewahrungsbox aus Kunststoff
+gid://shopify/Product/15493577081217	nicht-versendbar	Kompakte 10000mAh Powerbank
+gid://shopify/Product/15493971444097	ok	4K Drohne mit Fernsteuerung
+gid://shopify/Product/15495108919681	nicht-versendbar	Transparente magnetische Powerbank
+gid://shopify/Product/15495231832449	ok	Mini Quadrocopter mit vier Achsen
+gid://shopify/Product/15496264581505	ok	Auto- und Motorrad-Batterieladegerät 12V
+gid://shopify/Product/15497457566081	ok	RC Quadcopter Drohne für Luft, Land und Wasser
