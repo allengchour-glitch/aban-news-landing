@@ -1,0 +1,12 @@
+--- a/layout/theme.liquid
++++ b/layout/theme.liquid
+@@ -340,6 +340,9 @@
+       {%- if request.locale.iso_code == 'fr' and template.name == 'product' and product.id == 15521256604033 -%}
+         {%- assign lx_nonprimary_indexable = true -%}
+       {%- endif -%}
++      {%- if request.locale.iso_code == 'fr' and template.name == 'product' and product.id == 16652069667207 -%}
++        {%- assign lx_nonprimary_indexable = true -%}
++      {%- endif -%}
+       {%- unless lx_nonprimary_indexable -%}
+         <meta name="robots" content="noindex, follow">
+       {%- endunless -%}
