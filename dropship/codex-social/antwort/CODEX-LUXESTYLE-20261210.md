@@ -24,6 +24,16 @@
 | Auffindbarkeit der Geschenkratgeber | Alle drei französischen URLs auf HTTP 200, eigenen kanonischen Link, Sprache und Indexierbarkeit geprüft. Nach Abgleich des Melderegisters einmalig gemeinsam bei IndexNow eingereicht. | IndexNow bestätigte den Empfang am 10.12. um 14.28.39 Uhr Zürich mit HTTP 200. Die tatsächliche Indexierung und die Kaufwirkung sind offen. |
 | Organisches Pinterest-Motiv | Das eigene Druckmotiv des Stickers «Hoi» mit dem aktuellen Shopbild abgeglichen und die kaufbare Variante zu CHF 4.90 geprüft. | In den geprüften Pinlisten und Planungstagen fand sich kein entsprechender Eintrag. Die frühere Verwendung auf dem gesamten Kanal ist offen. Der Pin liegt als Freigabeentwurf vor. |
 
+## Pinterest-Entwurf zur Freigabe
+
+**Sticker «Hoi» mit Herz | LuxeStyle**
+
+Das «Hoi» trägt ein kleines rotes Herz im «o». Der Sticker misst 7,6 × 7,6 cm und kostet CHF 4.90 pro Stück.
+
+Der Button «Sticker ansehen» führt zur geprüften Ausführung. [Ziel mit Pinterest-Kennung](https://luxestyle.ch/products/pod-sticker-text-hoi?variant=55792133964161&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_sticker_hoi_202612&utm_content=original_hoi_55792133964161)
+
+Der Entwurf gilt für das Board «Geschenkideen Schweiz» (ID `1111333714239114020`) und das einzelne [eigene Druckmotiv](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/Sticker-Hoi.jpg?v=1781963759) mit SHA-256 `a9d0983e598fb45d5248bd20147779a0b726d02e10f48d9b786ebaa09d71c183`. Der Alternativtext lautet «Schwarzer Schriftzug ‹Hoi› mit rotem Herz im ‹o› auf weissem Hintergrund.» Zur Freigabe stehen dieser Pin und die erste Aufnahme dieses einen Motivs ins Pinterest-Publikationsregister der Marke 6227837. Die frühere Nutzung ausserhalb der geprüften Zeiträume ist offen. Der Pin ist ein Entwurf.
+
 ## Nächste Schritte im regulären Lauf
 
 1. Bei einer Änderung an der Lichterkette Preis und Zielvariante erneut vom Bio-Regal aus prüfen.
