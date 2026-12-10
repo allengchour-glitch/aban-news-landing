@@ -2343,3 +2343,7 @@ gid://shopify/Product/16613785305479	ok	Haarschneider 5W mit Akku
 gid://shopify/Product/15448873730433	ok	Mini-Halter-Ventilator mit langer Akkulaufzeit
 gid://shopify/Product/15449430589825	nicht-versendbar	30000 mAh Powerbank mit LCD-Display
 gid://shopify/Product/15480563597697	nicht-versendbar	Ultradünne Powerbank mit Farbdisplay & magnetischem Laden
+gid://shopify/Product/15447566549377	nicht-versendbar	Faltbare Drohne mit Hindernisvermeidung
+gid://shopify/Product/15495134708097	nicht-versendbar	Mini-Drohne: Ferngesteuerter Quadcopter
+gid://shopify/Product/15495718896001	nicht-versendbar	Leuchtende UFO-Drohne für Kinder
+gid://shopify/Product/16775641727367	nicht-versendbar	Drohne mit Dual-Kameras und 3 Akkus
