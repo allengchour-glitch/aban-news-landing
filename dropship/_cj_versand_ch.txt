@@ -2392,3 +2392,4 @@ gid://shopify/Product/15502533984641	nicht-versendbar	Smarter Outdoor-Lautsprech
 gid://shopify/Product/15524898636161	ok	GPS-Chip für Drohnen
 gid://shopify/Product/16603469054343	ok	Rundes Nachtlicht mit Akku und warmem Licht
 gid://shopify/Product/15478612263297	nicht-versendbar	Dimmbare USB Tischleuchte, Akkubetrieben
+gid://shopify/Product/16779133550983	ok	Smartwatch 4G mit Videoanruf und 720-mAh-Akku
