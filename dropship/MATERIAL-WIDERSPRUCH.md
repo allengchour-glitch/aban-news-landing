@@ -1,10 +1,10 @@
-# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-09 09:44 UTC
+# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-10 09:32 UTC
 
 Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Geändert: 1 · Fehler: 0 · nur gemeldet: 1
 
 ## Änderungen
 
-- `herren-schnurschuh-aus-rindsleder-203c15` (leder, Material «pu-leder»): «Herren-Schnürschuh aus Rindsleder» → «Herren-Schnürschuh aus Kunstleder» · Text angepasst
+- `umhangetasche-mit-leder-pragung-32-13-27-cm-627200` (leder, Material «pu-leder»): «Umhängetasche mit Leder-Prägung · 32 × 13 × 27 cm» → «Umhängetasche mit Kunstleder-Prägung · 32 × 13 × 27 cm»
 
 ## Nur gemeldet (Sichtprüfung)
 
