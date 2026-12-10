@@ -317,6 +317,23 @@ def build_command(ctx: typer.Context, ziel: Target = Target.alle) -> None:
     publish(ctx, build_feeds(snapshot(ctx), ziel))
 
 
+def feed_input(
+    snap: Snapshot, target: str, directory: Path, *, stored_only: bool = False
+) -> tuple[str, dict[str, str]]:
+    """Gleiche Prüfquelle für CLI und Wochenbericht, auch bei unvollständiger Ablage."""
+    if not stored_only and not (directory / "feeds").exists():
+        return "aktueller Feedplan im Speicher", build_feeds(snap, target).files
+    files: dict[str, str] = {}
+    for platform in _targets(target):
+        for path in [f"feeds/{platform}/import.json", *(_path(platform, m) for m in MARKETS)]:
+            try:
+                files[path] = (directory / path).read_text(encoding="utf-8")
+            except (OSError, UnicodeError):
+                # Der Validator meldet fehlende oder unlesbare Dateien je Plattform und Markt.
+                continue
+    return "gespeicherte Feeddateien", files
+
+
 @app.command("validieren")
 def validate_command(
     ctx: typer.Context,
@@ -326,18 +343,8 @@ def validate_command(
     """Gespeicherte Feeds prüfen. Ohne vorhandene Dateien den aktuellen Plan prüfen."""
     snap = snapshot(ctx)
     directory = ordner or options(ctx).root
-    files: dict[str, str] = {}
-    if ordner is not None or (directory / "feeds").exists():
-        typer.echo("Prüfquelle · gespeicherte Feeddateien")
-        for platform in _targets(ziel):
-            for path in [f"feeds/{platform}/import.json", *(_path(platform, m) for m in MARKETS)]:
-                try:
-                    files[path] = (directory / path).read_text(encoding="utf-8")
-                except (OSError, UnicodeError):
-                    pass
-    else:
-        typer.echo("Prüfquelle · aktueller Feedplan im Speicher")
-        files = build_feeds(snap, ziel).files
+    source, files = feed_input(snap, ziel, directory, stored_only=ordner is not None)
+    typer.echo(f"Prüfquelle · {source}")
     report = validate_feeds(snap, ziel, files)
     publish(ctx, report)
     entries = list(csv.reader(io.StringIO(next(iter(report.files.values())))))

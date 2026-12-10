@@ -1,8 +1,8 @@
 """Vergleich belegter Messwerte mit den vom Betreiber gesetzten Planungszielen."""
 
 from dataclasses import dataclass
-from datetime import date
-from decimal import Decimal
+from datetime import date, timedelta
+from decimal import ROUND_HALF_UP, Decimal
 from itertools import pairwise
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -12,7 +12,14 @@ from ..daten import Snapshot
 from .angebot import analyse_angebot
 
 ZURICH = ZoneInfo("Europe/Zurich")
-STAGES = ("visitors", "optins", "carts", "purchases", "repeat")
+STAGE_LABELS = {
+    "visitors": "Besucher",
+    "optins": "Opt-in",
+    "carts": "Warenkorb",
+    "purchases": "Kauf",
+    "repeat": "Wiederkauf",
+}
+STAGES = tuple(STAGE_LABELS)
 Status = Literal["grün", "gelb", "rot", "unbekannt"]
 Unit = Literal["CHF", "%"]
 
@@ -132,3 +139,60 @@ def kpi_summary(data: Snapshot, settings: Settings, start: date | None = None) -
             history_note,
         ),
     ]
+
+
+@dataclass(frozen=True)
+class FunnelStage:
+    key: str
+    label: str
+    count: int | None
+    visitor_rate: Decimal | None
+    step_rate: Decimal | None
+
+
+@dataclass(frozen=True)
+class FunnelSummary:
+    stages: tuple[FunnelStage, ...]
+    basis: str
+    reliable: bool
+
+
+def funnel_summary(data: Snapshot, start: date | None = None) -> FunnelSummary:
+    """Die Quote zur Vorstufe setzt einen belegten sequenziellen Trichter voraus."""
+    first = start if start is not None else data.as_of - timedelta(days=6)
+    issue = measurement_issue(data, first)
+    proof = data.funnel_basis
+    if issue is not None or proof is None:
+        missing = tuple(FunnelStage(k, STAGE_LABELS[k], None, None, None) for k in STAGES)
+        return FunnelSummary(missing, issue or "Messbeleg fehlt.", False)
+    rows: list[FunnelStage] = []
+    previous: int | None = None
+    for key, label in STAGE_LABELS.items():
+        count = data.funnel.get(key)
+        step_rate = (
+            Decimal(count) / previous
+            if proof.sequential and previous and count is not None
+            else None
+        )
+        rows.append(FunnelStage(key, label, count, _visitor_rate(data, key, None), step_rate))
+        previous = count
+    description = (
+        f"{proof.start} bis {proof.end}, Europe/Zurich. Quelle {proof.source}. "
+        "Eindeutige Besucher mit Tracking-Einwilligung, gemeinsame Kohorte."
+    )
+    if proof.sequential:
+        description += (
+            " Jede Stufe zählt Personen, die auch die vorigen Schritte durchlaufen haben."
+        )
+    else:
+        description += " Die Schritte werden unabhängig innerhalb der Besucherkohorte gezählt."
+    return FunnelSummary(tuple(rows), description, True)
+
+
+def kpi_score(kpis: list[Kpi]) -> tuple[int | None, int]:
+    """Mittlere Zielerreichung in Prozent und Anzahl der tatsächlich messbaren Ziele."""
+    ratios = [min(Decimal(1), item.value / item.target) for item in kpis if item.value is not None]
+    if not ratios:
+        return None, 0
+    percentage = sum(ratios, Decimal(0)) * 100 / len(ratios)
+    return int(percentage.quantize(Decimal(1), rounding=ROUND_HALF_UP)), len(ratios)

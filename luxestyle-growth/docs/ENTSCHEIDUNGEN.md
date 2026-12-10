@@ -47,3 +47,7 @@ Kampagnen werden ausschliesslich als lokale Textdateien vorbereiteter Anzeigen a
 ## M12
 
 Kanalumsatz basiert auf bezahlten Nettowarenwerten und freigegebenen Einstiegsdaten. Ohne Tracking-Einwilligung trägt der Umsatz zur nicht zugeordneten Summe bei. Ein bekannter Nullbetrag bei den Kosten und eine fehlende Kostenangabe haben unterschiedliche Bedeutungen. Experimentvarianten werden vor der Auswertung mit Hypothese, binärer Zielgrösse, Enddatum und Mindeststichprobe festgelegt. Die Berechnung nutzt anonyme Summen.
+
+## M13
+
+Der Wochenbericht verwendet sieben Kalendertage bis zum Datenstand in Europe/Zurich. Besucheranteile setzen eine belegte gemeinsame Kohorte mit Einwilligung voraus. Die historische Wiederkäuferquote ist als solche bezeichnet. Bereits gespeicherte Feeddateien werden bevorzugt geprüft. Social und E-Mail zeigen den Umfang der lokalen Entwürfe.

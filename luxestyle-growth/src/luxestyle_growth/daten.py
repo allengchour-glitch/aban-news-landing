@@ -231,6 +231,7 @@ class Snapshot(Record):
     funnel_basis: FunnelBasis | None = None
     funnel: dict[Key, Count | None] = Field(default_factory=dict)
     costs: dict[Key, Money | None] = Field(default_factory=dict)
+    content_consent_only: StrictBool = False
     content_views: dict[str, Count] = Field(default_factory=dict)
 
     @model_validator(mode="after")

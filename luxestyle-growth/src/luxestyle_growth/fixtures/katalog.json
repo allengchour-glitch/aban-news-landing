@@ -695,7 +695,8 @@
         "double_opt_in": true,
         "confirmed_at": "2026-08-01T14:25:00Z",
         "source": "footer"
-      }
+      },
+      "tracking_consent": true
     },
     {
       "id": "muster-09",
@@ -840,5 +841,6 @@
     "unique_visitors": true,
     "same_cohort": true,
     "sequential": true
-  }
+  },
+  "content_consent_only": true
 }
