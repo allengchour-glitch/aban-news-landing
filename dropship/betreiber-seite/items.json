@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026 09:30 UTC",
+ "stand": "10.12.2026 ~10:30 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -25,23 +25,23 @@
    "hinweis": "Einer nach dem anderen.",
    "items": [
     {
-     "id": "meta_identitaet",
-     "titel": "Meta: dich selbst verifizieren (Frist Mi 09.12.)",
-     "dauer": "10 Min.",
+     "id": "meta_seite",
+     "titel": "Meta: Facebook-Seite «LuxeStyle» freigeben",
+     "dauer": "1 Min.",
      "art": "klick",
-     "warum": "**Geprüft 08.12. 01:05 UTC: noch nicht durch.** Meta meldet «Identitätsprüfung ausstehend» und lässt keine Anzeige anlegen (ein Versuch, kein zweiter). Entweder prüft Meta noch (das kann dauern) oder die Einreichung kam nicht an: schick bitte einen Screenshot vom Status. Ohne diese Bestätigung läuft keine Meta-Anzeige (Test mit CHF 100). Frist: **Mi 09.12.** **Nicht «Organisation» wählen:** die verlangt Firmenpapiere (Handelsregister, Geschäftskonto), die es bei dir nicht gibt. «Dich selbst» braucht nur dein Ausweisfoto; danach kann dein Name als Werbetreibender in der Anzeigeninfo stehen.",
+     "warum": "Die Uhren-Anzeige (Test CHF 100, Kampagne und Gruppe stehen) lässt sich erst anlegen, wenn Meta die Seite freigibt. Gemessen 10.12.: keine Seite ausgewählt. Die frühere Identitätsprüfung ist damit erst danach wieder ein Thema; kommt sie erneut, melde ich es.",
      "schritte": [
-      "Brave öffnen. Die Adresse unten mit «Kopieren» holen und **selbst in die Adresszeile einfügen** (nicht antippen, sonst springt die Meta-App auf). Brave-Menü ⋮ → «Desktop-Website».",
-      "Steht schon das Fenster «Lade Dokumente hoch …» offen: **«Zurück»**. Dann **«Dich selbst verifizieren»** wählen (nicht «Organisation») → Land Schweiz → Ausweisart → Foto (scharf, ganz im Bild, kein Screenshot) → «Senden».",
-      "Screenshot vom Status an die Sitzung schicken."
+      "Den Link unten öffnen (er rotiert, nur dieser gilt).",
+      "Auf Facebook «Zugriff bearbeiten» wählen, die Seite «LuxeStyle» anhaken, bestätigen.",
+      "«Seite angehakt» in den Chat schreiben."
      ],
      "einfuege": [
       {
-       "label": "Adresse für die Adresszeile",
-       "text": "https://business.facebook.com/latest/settings/authorizations_verifications?verification_type=GENERIC_UNIVERSAL_REGULATORY&verification_tab=business_portfolio"
+       "label": "Link (Facebook-Freigabe)",
+       "text": "https://googleads.opus-growth.com/c/jdLf6wBcoL"
       }
      ],
-     "danach": "Die Sitzung macht genau einen Anzeigen-Versuch, liest ihn zurück und schaltet ihn ein. Ohne Freischaltung beende ich den Test am Fr 11.12."
+     "danach": "Ich lese die Seiten zurück, lege die Anzeige pausiert an, lese sie zurück und schalte sie ein."
     },
     {
      "id": "printful_1033",
