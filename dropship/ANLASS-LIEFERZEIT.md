@@ -1,4 +1,4 @@
-# Anlass-Kollektionen: rechtzeitige Ware oben — Stand 2026-12-09T18:01Z
+# Anlass-Kollektionen: rechtzeitige Ware oben — Stand 2026-12-10T20:53Z
 
 Regel: `automation/anlass_lieferzeit_wache.py`, Tabelle `data/anlass_kollektionen.json` (Schweizer Lager 7 WT, Direktversand 12 WT kalibriert, Kassen-Zusage bis 21 WT). Schnell = Profil «CH-Lager». Geändert wird nur die Reihenfolge, dazu das Metafeld für den Hinweis.
 
@@ -8,7 +8,7 @@ Regel: `automation/anlass_lieferzeit_wache.py`, Tabelle `data/anlass_kollektione
 | spielzeug-ch-lager | 2026-12-24 | Satz: Satz steht | — |
 | weihnachten-2026 | 2026-12-24 | Satz: Satz steht | — |
 | weihnachten-2026 | 2026-12-24 | Zusage bis 2026-12-22 wartet auf Freigabe (frei: false) · Kasse trägt höchstens bis 2026-12-21 12 Uhr | — |
-| weihnachten-2026 | 2026-12-24 | Kasse zeigt Direktversand bis 2027-01-07 → Lager-Ware (Profil «CH-Lager») nach oben (3 von 333 aktiven; vorher oben 12: 8 langsam) · zurückgelesen: oben 12 = 3 Lager-Artikel im Profil | MANUAL → MANUAL |
+| weihnachten-2026 | 2026-12-24 | Kasse zeigt Direktversand bis 2027-01-08 → Lager-Ware (Profil «CH-Lager») nach oben (3 von 333 aktiven; vorher oben 12: 9 langsam) · zurückgelesen: oben 12 = 3 Lager-Artikel im Profil | MANUAL → MANUAL |
 | weihnachten-2026 | 2026-12-24 | ausverkauft unter den obersten 24: 0 (kaufbar insgesamt 330) | — |
 | weihnachten-2026 | 2026-12-24 | Hinweis auf Tag «weihnachten» (ohne profil-ch-lager): «kommt erst nach» (Kipptag 2026-12-09, schnell bis 2026-12-15) · Link /collections/spielzeug-ch-lager | — |
 | weihnachtspyjama-familie | 2026-12-24 | schon richtig (0 Lager-Artikel im Profil «CH-Lager» oben) | MANUAL |

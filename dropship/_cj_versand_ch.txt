@@ -2429,3 +2429,33 @@ gid://shopify/Product/15495067009409	ok	Batterieladegerät und Reparaturgerät f
 gid://shopify/Product/15495126155649	ok	12V/6A Smart Batterieladegerät
 gid://shopify/Product/15496389951873	ok	Mini Quadrocopter mit Schutzring
 gid://shopify/Product/15499155997057	ok	Ladegerät für 72V20AH E-Fahrzeug Batterien
+gid://shopify/Product/15499445567873	nicht-versendbar	Power-Plus-Batterie
+gid://shopify/Product/15500261491073	ok	Batterie-Adapter
+gid://shopify/Product/15501900611969	nicht-versendbar	Powerbank mit Rückenclip für Huawei P30/P30 Pro
+gid://shopify/Product/16617704882567	ok	Tischlampe mit Akku für Restaurant und Bar
+gid://shopify/Product/15412677607809	ok	Elektrischer Krallenschleifer für Hund & Katze – leise, USB-Akku, mit LED
+gid://shopify/Product/15480564613505	nicht-versendbar	Ultra-dünne 10000 mAh Powerbank mit Digitalanzeige
+gid://shopify/Product/15480566251905	nicht-versendbar	Mini Powerbank 20000 mAh, 120W Super Fast Charging
+gid://shopify/Product/15480826036609	ok	Meta Quest 3 Kopfband mit 5000mAh Akku
+gid://shopify/Product/15481255985537	nicht-versendbar	Magnetische Wireless Powerbank mit Digitalanzeige
+gid://shopify/Product/15481713066369	nicht-versendbar	3-in-1 Powerbank mit AC-Stecker, 10'000 mAh
+gid://shopify/Product/15493847875969	nicht-versendbar	Powerbank mit LCD-Anzeige, 10'000 mAh
+gid://shopify/Product/15495110132097	nicht-versendbar	Solar Powerbank mit Digitalanzeige
+gid://shopify/Product/15495116030337	ok	Wasserdichte Velo-Lichter mit Powerbank
+gid://shopify/Product/15496359543169	ok	UAV LED-Warnleuchten für DJI Drohnen
+gid://shopify/Product/15496383725953	nicht-versendbar	Kompakte Powerbank mit Digitalanzeige
+gid://shopify/Product/15496426094977	ok	Xbox Controller Dual-Ladestation mit Akkus
+gid://shopify/Product/15497566552449	ok	Universal Drohnen-Landeplatz
+gid://shopify/Product/15499079647617	nicht-versendbar	Doppelscheinwerfer Solar Powerbank
+gid://shopify/Product/15503287189889	ok	2S Drone Blue Schulter-Messenger Bag
+gid://shopify/Product/16741617271175	ok	LED Tablet Leselicht mit Akku
+gid://shopify/Product/16741845074311	ok	Kabelloses Glättebürsten-Set mit 4500 mAh Akku
+gid://shopify/Product/15476164592001	ok	Akku-Adapter für Dyson Staubsauger
+gid://shopify/Product/15480564351361	nicht-versendbar	Kabellose Powerbank mit Kabel und Magnet
+gid://shopify/Product/15481775620481	nicht-versendbar	Magnetische kabellose Powerbank mit Halterung
+gid://shopify/Product/15491402301825	ok	Ersatz-Bodenabdeckung für DJI Mini 3
+gid://shopify/Product/15493442699649	nicht-versendbar	Mini Powerbank 10000mAh
+gid://shopify/Product/15493778342273	ok	3-in-1 Faltbare Mückenklatsche mit Lithium-Akku
+gid://shopify/Product/15497445147009	ok	Drohnen-Rotorblätter für F11S RC
+gid://shopify/Product/15499785339265	nicht-versendbar	Lithium-Akkumulator für Quadrocopter
+gid://shopify/Product/16606217175431	ok	Elektrischer Wimpernkrümmer mit wiederaufladbarem Akku
