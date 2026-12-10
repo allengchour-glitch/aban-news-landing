@@ -1,3 +1,9 @@
+# R399 · GitHub-Klickliste für die Hetzner-Prüfung · 10.12.2026
+
+Die bestehende Hetzner-Karte der Betreiber-Klickliste wurde auf GitHub aktualisiert. Sie zeigt den offenen mobilen Prüfauftrag, den letzten Puls und die zehn älteren Pinterest-Aufträge. Ihre zwei Konsolenbefehle lesen den Zustand des Timers und Dienstes. Die Veröffentlichung der privaten Claude-Seite ist noch offen. Der vorhandene Generator erzeugte die HTML-Datei. Bei 390 Pixeln Breite wurde die Ansicht geprüft. Der GitHub-Stand und der Statusbericht wurden nach dem Push zurückgelesen. [Karte auf GitHub](https://github.com/allengchour-glitch/aban-news-landing/blob/3f9057314162e3ec53333c1cb54be64f9ec83c0c/dropship/betreiber-seite/items.json) · [Tagesstatus](https://github.com/allengchour-glitch/aban-news-landing/blob/3f9057314162e3ec53333c1cb54be64f9ec83c0c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-für-hetzner) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R399_20261210_KLICKLISTE]
+
 # R398 · Gezielter Hetzner-Auftrag für den Herzarmband-Link · 10.12.2026
 
 Der einmalige mobile Hetzner-Leseauftrag für den reparierten Herzarmband-Link liegt auf dem Betreiberbranch im Ordner offen. Eine Ausführungsquittung fehlt. Die bereits vorhandene tägliche Prüfung betrifft drei andere Seiten. Erwartet wird nach der Weiterleitung die Kollektion für personalisierte Armbänder. Der nächste Beleg ist die Quittung zur bestehenden ID. [Auftragsdatei](https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json) · [Lebenszeichen](https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/_puls.json) · [Tagesprotokoll](TAGESPROTOKOLL.md)

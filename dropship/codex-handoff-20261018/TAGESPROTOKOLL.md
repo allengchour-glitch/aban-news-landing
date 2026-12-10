@@ -4598,6 +4598,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Gezielter Hetzner-Auftrag | Den bestehenden Tagesauftrag geprüft. Er liest Startseite, Neu eingetroffen und FAQ. Für den reparierten Herzarmband-Link genau einen eigenen Auftrag vom Typ seite_text mit mobiler Breite von 390 Pixeln in den bestehenden Auftragskasten gepusht. | Auftrags-ID herzarmband-weiterleitung-2026-12-10, Commit 3d9baf71. Die Datei lag beim Rücklesen unter offen. Für diesen Auftrag lag keine Quittung vor. [Auftragsdatei](https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json) |
 | Erwartetes Ziel und Serverzustand | Das erwartete Ziel, den letzten dokumentierten Puls, die letzte erfolgreiche Storefront-Prüfung und den verfügbaren Serverzugang geprüft. | Ziel /collections/personalisierte-armbaender öffentlich HTTP 200. Der letzte gespeicherte Puls stammt vom 03.11. um 00.11 UTC, die letzte erfolgreiche Storefront-Prüfung vom 22.10. SSH-Verbindung an Port 22 abgewiesen, keine konfigurierte SSH-Identität im Lauf. Ausführung auf Hetzner offen. |
 | Bestehende Warteschlange | Vor dem Push 15 offene Dateien geprüft, darunter zehn alte Pinterest-Schreibaufträge. | Der enge Auftrag enthält ausschliesslich die öffentliche Textabfrage. Die Dienste wurden nicht pauschal gestartet. Der bereits eingereihte tägliche Storefront-Auftrag lag weiter unter offen. |
+| Betreiber-Klickliste | In der bestehenden Karte bot_still unter «Ruhen» den offenen Prüfauftrag, das Lebenszeichen vom 03.11. und die zehn älteren Pinterest-Aufträge dokumentiert. Die bisherige Wiederanlauf-Anleitung durch zwei lesende systemctl-show-Abfragen ersetzt. | Die Liste umfasst 13 Karten. Reihenfolge, Gruppen und Karten-IDs wurden überprüft. Alle weiteren Karten behielten ihren Inhalt. [Repo-Klickliste](https://github.com/allengchour-glitch/aban-news-landing/blob/3f9057314162e3ec53333c1cb54be64f9ec83c0c/dropship/betreiber-seite/items.json) |
+| Mobiler Build und GitHub-Push | Die HTML-Datei mit dem vorhandenen Klicklisten-Generator gebaut, im Browser bei 390 Pixeln Breite geprüft und die zwei gepushten Dateien zurückgelesen. | Commit 3f905731 enthält die Kartendaten und den Tagesstatus mit dem offenen Schritt «Klickliste neu veröffentlichen». [Statusbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/3f9057314162e3ec53333c1cb54be64f9ec83c0c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-für-hetzner) |
+| Private Claude-Seite | Den dokumentierten Veröffentlichungsweg und die verfügbaren Werkzeuge geprüft. | Das erneute Veröffentlichen der privaten Seite erfordert Claudes Artifact-Werkzeug. Die live gespeicherten Haken erfordern ArtifactData. Beides war in diesem Lauf nicht zugänglich. Die Veröffentlichung bleibt offen. |
 
 [LUXESTYLE_R390_20261210_NACHMITTAG]
 
@@ -4616,3 +4619,5 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [LUXESTYLE_R397_20261210_HERZARMBAND]
 
 [LUXESTYLE_R398_20261210_HETZNER_KAUFWEG]
+
+[LUXESTYLE_R399_20261210_KLICKLISTE]
