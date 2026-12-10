@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 401,
-  "updatedAt": "2026-12-10T17:49:09Z",
+  "revision": 402,
+  "updatedAt": "2026-12-10T18:08:36Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51975,6 +51975,17 @@
         "https://luxestyle.ch/collections/yoga-pilates-zubehoer",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/e73b14a7f463750269a26b070c8be9c9e669d814/dropship/codex-social/antwort/HETZNER-PINTEREST-SPERRE-20261210.patch"
       ]
+    },
+    {
+      "revision": 402,
+      "at": "2026-12-10T18:08:36Z",
+      "summary": "Die beiden fehlenden französischen Suchfelder der Postauto-Horn-Tasse sind live. Beide Varianten waren öffentlich mit passendem Bild für CHF 16.90 und CHF 19.90 kaufbar. Metricool bestätigte für den 10.12. acht bestehende Auslieferungen. Nach der Abendprüfung bleiben alle sechs Kanäle bis einschliesslich 17.12. ohne weiteren aktiven Termin.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/commit/2f00cd1cd52d898abf1698388dad9040183523cd",
+        "https://luxestyle.ch/fr/products/tasse-postauto-horn?variant=55792258482561",
+        "https://luxestyle.ch/fr/products/tasse-postauto-horn?variant=55792258515329",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/b14506496ce6c48a294fbd34b38cf3aba13c8d99/dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
+      ]
     }
   ],
   "salesGoal": {
@@ -89137,6 +89148,113 @@
     "evidenceSha256": {
       "quittung-armband-weiche.json": "daa666aa77ca9376ddf09526728cd04e96d6b3ec32042dc5eab68c0dcbafab25",
       "POSTAUTO-SEO.diff": "2d5f5f822d56e3440a386a5de6e686b42b51646a2aeba7e815b2229a10c0fa8d"
+    }
+  },
+  "addendum402": {
+    "date": "2026-12-10",
+    "scope": "Regulärer Abendlauf, Europe/Zurich",
+    "marker": "[LUXESTYLE_R402_20261210_ABEND]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/commit/2f00cd1cd52d898abf1698388dad9040183523cd",
+      "https://luxestyle.ch/fr/products/tasse-postauto-horn?variant=55792258482561",
+      "https://luxestyle.ch/fr/products/tasse-postauto-horn?variant=55792258515329",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/b14506496ce6c48a294fbd34b38cf3aba13c8d99/dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
+    ],
+    "shopIdentity": {
+      "brand": "LuxeStyle",
+      "domain": "luxestyle.ch",
+      "currency": "CHF",
+      "timezone": "Europe/Zurich"
+    },
+    "postautoSeo": {
+      "product": "15427281158529",
+      "addedFrenchFields": {
+        "meta_title": "Mug en céramique « Postauto Horn »",
+        "meta_description": "Mug en céramique brillante avec le motif « Postauto Horn », en deux tailles. Livraison en Suisse et au Liechtenstein."
+      },
+      "atZurich": "2026-12-10T19:06:40+01:00",
+      "frenchVariantReadbacks": [
+        {
+          "variant": "55792258482561",
+          "priceCHF": "16.90",
+          "image": "https://luxestyle.ch/cdn/shop/files/mug-ch-postauto-horn.png?v=1781214020",
+          "cart": true,
+          "robots": "noindex, follow"
+        },
+        {
+          "variant": "55792258515329",
+          "priceCHF": "19.90",
+          "image": "https://luxestyle.ch/cdn/shop/files/mug-ch-postauto-horn.png?v=1781214020",
+          "cart": true,
+          "robots": "noindex, follow"
+        }
+      ],
+      "openGraphReadback": true,
+      "germanSeoChanged": false
+    },
+    "social": {
+      "dayReads": 8,
+      "fromZurich": "2026-12-10T19:04:00+01:00",
+      "toZurich": "2026-12-10T19:05:37+01:00",
+      "horizonEndZurich": "2026-12-17T23:59:59+01:00",
+      "existingPublishedOnDec10": {
+        "instagram": 2,
+        "facebook": 1,
+        "tiktok": 3,
+        "youtube": 2
+      },
+      "uncoveredChannels": [
+        "instagram",
+        "facebook",
+        "tiktok",
+        "pinterest",
+        "threads",
+        "youtube"
+      ],
+      "futureActiveSlots": 0,
+      "todaySimpleSameChannelDuplicates": 0,
+      "olderHashHistoryRechecked": false
+    },
+    "analytics": {
+      "sourceRevision": 390,
+      "range": [
+        "2026-12-03",
+        "2026-12-09"
+      ],
+      "newFullReport": false,
+      "placedOrderMetric": "UNAUTHORIZED im früheren Lauf R390",
+      "newKlaviyoReport": false,
+      "publicFrenchEmailField": {
+        "label": "Adresse e-mail",
+        "submitted": false,
+        "flowAndSyncUnknown": true
+      }
+    },
+    "bfs": {
+      "timeZurich": "19:04",
+      "onlyOutboundThreadMessage": true,
+      "newUidResponse": false
+    },
+    "cascade": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "variant": "67870931517831",
+      "driveFiles": 0,
+      "storyboardSeconds": 18,
+      "status": "Gezielte Reflexionskontrolle für das Storyboard vorbereitet",
+      "masterMp4": false,
+      "shopifyStatus": "ACTIVE",
+      "priceCHF": "26.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "socialTagsPass": true,
+      "adminImages": 4,
+      "knownAdminVideos": 1,
+      "imageReview": "Kamera- und Personenreflexe im aktuellen Variantenfoto erkennbar."
+    },
+    "yogaRedirect": "Individuelle Freigabe ausstehend",
+    "localEvidenceSha256": {
+      "tasse-public-before.json": "35da9423348f793caa51b7fa641f790f87215a3eba39e4074b037fca6c494515",
+      "tasse-public-after.json": "b96bd61db5a60444fa52ba638fa92e888b52cef6247adb4d96edfde8a1f92e3d"
     }
   }
 }

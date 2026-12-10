@@ -1,3 +1,9 @@
+# R402 · Abendlauf und französische Metadaten der Postauto-Horn-Tasse · 10.12.2026
+
+Die beiden fehlenden französischen Suchfelder der Postauto-Horn-Tasse sind live. Beide Varianten waren öffentlich mit passendem Bild für CHF 16.90 und CHF 19.90 kaufbar. Metricool bestätigte für den 10.12. acht bestehende Auslieferungen. Nach der Abendprüfung bleiben alle sechs Kanäle bis einschliesslich 17.12. ohne weiteren aktiven Termin. Die historischen Tageskennzahlen und ihre Datenlücken stehen im heutigen Protokoll. Für den Yoga-Redirect bleibt die Einzelfreigabe offen. [Tasse auf Französisch](https://luxestyle.ch/fr/products/tasse-postauto-horn?variant=55792258482561) · [Tagesprotokoll](TAGESPROTOKOLL.md) · [Abendbericht](https://github.com/allengchour-glitch/aban-news-landing/commit/2f00cd1cd52d898abf1698388dad9040183523cd)
+
+[LUXESTYLE_R402_20261210_ABEND]
+
 # R401 · Änderung am alten Herzarmband-Link gemeldet · 10.12.2026
 
 IndexNow hat die Änderung am alten deutschen Herzarmband-Link am 10.12. um 18.46.10 Uhr Zürich angenommen. Die Weiterleitung führt direkt auf die kanonische, indexierbare Kollektion für personalisierte Armbänder. Eine neue Google-Messung und eine Kaufwirkung sind offen. Für die blaue Variante zu CHF 98.90 bleibt die Verwendung von Galeriebild 9 nach Herkunft und Rechten zu prüfen. Die Suchtexte der Postauto-Horn-Tasse liegen als Entwurf vor. [Alter Herzarmband-Link](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [Zielkollektion](https://luxestyle.ch/collections/personalisierte-armbaender) · [Tagesprotokoll](TAGESPROTOKOLL.md) · [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/commit/418485fb4c0c2146a569f1fef1622251257c0cc7)
