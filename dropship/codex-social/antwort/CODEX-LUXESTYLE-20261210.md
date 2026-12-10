@@ -76,6 +76,12 @@
 | Weiterleitung des Herzarmbands | Nach Bestätigung des Inhabers das Ziel der vorhandenen Shopify-Weiterleitung von allgemeiner Damenmode auf «Personalisierte Armbänder» geändert. | Beide alten Links führten um 16.13 Uhr Zürich per HTTP 301 zur passenden Sprache. Beide Kollektionen zeigten 14 Produkte. Das geprüfte Buchstaben-Armband öffnete die richtige Variante zu CHF 24.90 mit aktivem Kaufknopf. Der ursprüngliche Artikel ist ein Shop-Entwurf. [Alter Link Deutsch](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [Alter Link Französisch](https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000) |
 | Bestehende Social-Termine | Den fälligen YouTube-Termin und den vorhandenen TikTok-Termin gezielt in Metricool gelesen. | YouTube meldete den Termin um 16.05 Uhr als veröffentlicht, mit eigener Video-ID. Beim TikTok-Termin um 18.05 Uhr war die Auslieferung um 16.12 Uhr noch offen. [Veröffentlichter YouTube-Short](https://www.youtube.com/shorts/va9UIWx3-tE) |
 
+## Klickliste für Hetzner
+
+Die Karte «Hetzner-Agent in der Konsole prüfen» führt unter «Ruhen» zwei lesende Statusabfragen auf. Die Ergebnisse zeigen den Timerzustand und den letzten Dienstlauf. Auf GitHub wartet der mobile Shop-Prüfauftrag. Zehn alte Pinterest-Aufträge sind vor einer Wiederaufnahme zu prüfen. [Klickliste im Repo](../../betreiber-seite/items.json) · [Mobiler Prüfauftrag](https://github.com/allengchour-glitch/aban-news-landing/commit/3d9baf71dc1e847ade06bc26996315fad4270f3d)
+
+**Klickliste neu veröffentlichen.** Die gebaute Fassung ist zur Veröffentlichung auf der bestehenden privaten Claude-Seite vorbereitet. Dort bleibt die vorhandene Haken-Datenbank massgebend.
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**

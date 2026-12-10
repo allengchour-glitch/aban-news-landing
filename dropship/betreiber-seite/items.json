@@ -232,22 +232,28 @@
     },
     {
      "id": "bot_still",
-     "titel": "Hetzner-Agent «BOT STILL»: zwei Zeilen auf dem Server",
-     "warum": "**Geprüft 08.12. 01:05 UTC: noch kein Lebenszeichen.** Der letzte «Bot-Puls» des Servers ist vom 03.11. Stand am Ende der Console «✅ Timer des Agenten läuft»? Wenn nicht: die letzten 10 Zeilen in den Chat (keine Token). Der Klon des Agenten fehlte seit 03.11.; das Skript legt ihn jetzt selbst an und lässt den Wächter aus (Agent ja, Wächter nein).",
-     "dauer": "5 Min.",
+     "titel": "Hetzner-Agent in der Konsole prüfen",
+     "warum": "**Geprüft am 10.12. um 17.23 Uhr Zürich.** Der mobile Shop-Prüfauftrag wartet auf GitHub. Der letzte bestätigte Agentenlauf ist vom 3. November. Zehn Pinterest-Aufträge vom 6. Dezember sind noch offen und müssen vor einer Wiederaufnahme geprüft werden.",
+     "dauer": "2 Min.",
      "art": "klick",
      "schritte": [
-      "Server-Console (root) öffnen, die zwei Zeilen unten eingeben (Zeile 1 holt das Skript, Zeile 2 startet es).",
-      "Bis zu 5 Minuten warten. Am Ende muss «✅ Timer des Agenten läuft» stehen.",
-      "Meldet der Bericht «could not read Username» oder «Push-Probe fehlgeschlagen»: STOPP, die letzten 10 Zeilen in den Chat (keine Token). Dann liefert die Sitzung die Token-Schritte (server/token-setzen.sh)."
+      "Die Konsole des Hetzner-Servers öffnen.",
+      "Die zwei Zeilen unten einfügen. Sie zeigen den Status und starten keinen Dienst.",
+      "Die ausgegebenen Statuszeilen in den Chat kopieren."
      ],
      "einfuege": [
       {
-       "label": "Zum Einfügen",
-       "text": "curl -fsSL -o /dev/shm/wb.sh \"raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1/server/server-wiederbeleben.sh?z=2\"\nbash /dev/shm/wb.sh"
+       "label": "Status abfragen",
+       "text": "systemctl show luxe-agent.timer -p ActiveState -p UnitFileState -p LastTriggerUSec --no-pager\nsystemctl show luxe-agent.service -p Result -p ExecMainStatus -p ExecMainExitTimestamp --no-pager"
       }
      ],
-     "danach": "In etwa 10 Minuten erscheint ein Commit «Bot-Puls» von luxe-agent (git log --author=luxe-agent), auftraege/_puls.json letzter_lauf jünger als 2 h, erste Quittungen in auftraege/erledigt; die Aufseher-Zeile «BOT STILL» verschwindet von selbst."
+     "danach": "Die Statusdaten zeigen, wann der Agent zuletzt gelaufen ist. Nach einer Wiederaufnahme gilt die GitHub-Quittung für den konkreten Shop-Prüfauftrag als Ausführungsbeleg.",
+     "links": [
+      {
+       "label": "Offener Shop-Prüfauftrag auf GitHub",
+       "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json"
+      }
+     ]
     }
    ]
   },
