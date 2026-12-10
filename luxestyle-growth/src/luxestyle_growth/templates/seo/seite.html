@@ -1,0 +1,26 @@
+<article lang="de-CH" data-status="entwurf" data-meta-title="{{ meta_title }}" data-meta-description="{{ description }}">
+  <h1>{{ title }}</h1>
+  <p>{{ intro }}</p>
+{% if kind == "vergleich" %}
+  <table><thead><tr><th>Ausführung</th><th>Preis</th><th>Lieferung</th></tr></thead><tbody>
+{% for item in items %}
+    <tr><td><a href="{{ item.url }}">{{ item.name }}</a></td><td>CHF {{ item.price }}</td><td>{{ item.shipping }}</td></tr>
+{% endfor %}
+  </tbody></table>
+{% else %}
+{% for item in items %}
+  <h2><a href="{{ item.url }}">{{ item.name }}</a></h2>
+  {% if item.detail and kind in ("kollektion", "kaufberater") %}
+<p>{{ item.detail }}</p>
+{% endif %}
+<p>Diese Ausführung kostet CHF {{ item.price }}. Lieferung gemäss Shopangabe: {{ item.shipping }}.</p>
+{% if kind != "faq" %}
+  <p>{{ item.returns }}</p>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% for question, answer in faqs %}
+  <h3>{{ question }}</h3><p>{{ answer }}</p>
+{% endfor %}
+  <script type="application/ld+json">{{ schema|tojson }}</script>
+</article>

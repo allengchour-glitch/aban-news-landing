@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "const": "https://schema.org"
+    },
+    "@graph": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/product"
+          },
+          {
+            "$ref": "#/$defs/faq"
+          },
+          {
+            "$ref": "#/$defs/breadcrumb"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "@context",
+    "@graph"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "offer": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "Offer"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "priceCurrency": {
+          "const": "CHF"
+        },
+        "price": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2}$"
+        }
+      },
+      "required": [
+        "@type",
+        "url",
+        "priceCurrency",
+        "price"
+      ],
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "Product"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "offers": {
+          "$ref": "#/$defs/offer"
+        }
+      },
+      "required": [
+        "@type",
+        "name",
+        "url",
+        "image",
+        "offers"
+      ],
+      "additionalProperties": false
+    },
+    "faq": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "FAQPage"
+        },
+        "mainEntity": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "@type": {
+                "const": "Question"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "acceptedAnswer": {
+                "type": "object",
+                "properties": {
+                  "@type": {
+                    "const": "Answer"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "@type",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "@type",
+              "name",
+              "acceptedAnswer"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "@type",
+        "mainEntity"
+      ],
+      "additionalProperties": false
+    },
+    "breadcrumb": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "BreadcrumbList"
+        },
+        "itemListElement": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "@type": {
+                "const": "ListItem"
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "item": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "@type",
+              "position",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "@type",
+        "itemListElement"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

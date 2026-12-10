@@ -11,3 +11,7 @@ Die lokale Datenbank und das Archiv liegen im gewählten Arbeitsordner unter `.l
 ## M3
 
 Die Angebotsanalyse liefert eine gemeinsame, deterministische Fokusauswahl. Der Bericht ist ein einzelnes Schreibziel. Das Lesen vieler Eingabedatensätze verbraucht das Schreiblimit nicht. Folgekanäle zählen erzeugte Inhalte oder exportierte Produkte.
+
+## M4
+
+Redaktionelle Vorlagen liegen im Python-Paket, damit installierte Wheels sie auch ausserhalb eines Git-Checkouts finden. Der Verweis `templates/` im Projekt führt zur selben Quelle. Fehlende Pflichtvariablen brechen das Rendering ab. HTML-Inhalte werden vor der Ausgabe maskiert.
