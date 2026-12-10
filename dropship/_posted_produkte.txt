@@ -902,3 +902,6 @@ pid:1577887693944664064
 pid:16776541176199
 slug:weihnachtslichterkette-mit-roten-blumen-und-fr
 slug:led-lichtband-rgb-30-stuck-m-15w-12v
+slug:bildreel-karo-tote-alltag-schultertasche-herren
+pid:15518473388417
+slug:karo-tote-alltag-schultertasche-herren
