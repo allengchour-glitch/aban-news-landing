@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 400,
-  "updatedAt": "2026-12-10T17:17:26Z",
+  "revision": 401,
+  "updatedAt": "2026-12-10T17:49:09Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51963,6 +51963,18 @@
         "https://luxestyle.ch/collections/smartwatches-wearables",
         "https://luxestyle.ch/collections/yoga-pilates-zubehoer"
       ]
+    },
+    {
+      "revision": 401,
+      "at": "2026-12-10T17:49:09Z",
+      "summary": "IndexNow hat die Änderung am alten deutschen Herzarmband-Link am 10.12. um 18.46.10 Uhr Zürich angenommen. Die Weiterleitung führt direkt auf die kanonische, indexierbare Kollektion für personalisierte Armbänder. Eine neue Google-Messung und eine Kaufwirkung sind offen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/commit/418485fb4c0c2146a569f1fef1622251257c0cc7",
+        "https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000",
+        "https://luxestyle.ch/collections/personalisierte-armbaender",
+        "https://luxestyle.ch/collections/yoga-pilates-zubehoer",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e73b14a7f463750269a26b070c8be9c9e669d814/dropship/codex-social/antwort/HETZNER-PINTEREST-SPERRE-20261210.patch"
+      ]
     }
   ],
   "salesGoal": {
@@ -89045,5 +89057,86 @@
       "status": "Einzelfreigabe ausstehend"
     },
     "claudeArtifact": "Live-Veröffentlichung offen"
+  },
+  "addendum401": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R401_20261210_SUCHE_KAUFWEGE]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/commit/418485fb4c0c2146a569f1fef1622251257c0cc7",
+      "https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000",
+      "https://luxestyle.ch/collections/personalisierte-armbaender",
+      "https://luxestyle.ch/collections/yoga-pilates-zubehoer",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/e73b14a7f463750269a26b070c8be9c9e669d814/dropship/codex-social/antwort/HETZNER-PINTEREST-SPERRE-20261210.patch"
+    ],
+    "indexNow": {
+      "submitted": "https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000",
+      "status": 200,
+      "state": "accepted",
+      "utc": "2026-12-10T17:46:10+00:00",
+      "redirectStatus": 301,
+      "publicTarget": {
+        "status": 200,
+        "final": "https://luxestyle.ch/collections/personalisierte-armbaender",
+        "canonical": "https://luxestyle.ch/collections/personalisierte-armbaender",
+        "lang": "de",
+        "indexable": true,
+        "exact": true
+      },
+      "indexation": null,
+      "newSales": null
+    },
+    "gscReadback": {
+      "hypd": "keine aktive Property",
+      "windsorFree": {
+        "connectedAccounts": 9,
+        "limit": 1
+      },
+      "currentMetrics": null,
+      "historicalComparison": {
+        "start": "2026-11-08",
+        "end": "2026-12-05",
+        "subject": "Rizinuswickel",
+        "clicks": 47,
+        "impressions": 878
+      }
+    },
+    "postautoSeo": {
+      "de": "Bisheriger Meta-Text nennt die Versandgrenze ohne Präzisierung nach Rabatt.",
+      "fr": "SEO-Übersetzungen fehlen",
+      "welcome10": "aktiv laut Shopify",
+      "status": "Entwurf"
+    },
+    "yogaRedirect": {
+      "status": "konkrete Einzelbestätigung ausstehend",
+      "target": "https://luxestyle.ch/collections/yoga-pilates-zubehoer",
+      "written": false
+    },
+    "merchant": {
+      "shopifyProduct": "15493858328961",
+      "variant": "67870894981511",
+      "color": "Blau",
+      "currency": "CHF",
+      "amount": "98.90",
+      "countries": [
+        "CH",
+        "LI"
+      ],
+      "destination": "FREE_LISTINGS",
+      "status": "DISAPPROVED",
+      "issue": "image_unwanted_overlays",
+      "visuallyMatchingGalleryCandidate": 9,
+      "next": "Herkunft und Nutzungsrechte des konkreten Fotos vor einem Bildwechsel bestätigen.",
+      "imageChanged": false
+    },
+    "priorR400PatchEvidence": {
+      "documentationOnly": true,
+      "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/e73b14a7f463750269a26b070c8be9c9e669d814/dropship/codex-social/antwort/HETZNER-PINTEREST-SPERRE-20261210.patch",
+      "blob": "bad89fd5608f9e071b1aa4b258da70b86de9d25f"
+    },
+    "evidenceSha256": {
+      "quittung-armband-weiche.json": "daa666aa77ca9376ddf09526728cd04e96d6b3ec32042dc5eab68c0dcbafab25",
+      "POSTAUTO-SEO.diff": "2d5f5f822d56e3440a386a5de6e686b42b51646a2aeba7e815b2229a10c0fa8d"
+    }
   }
 }

@@ -1,3 +1,9 @@
+# R401 · Änderung am alten Herzarmband-Link gemeldet · 10.12.2026
+
+IndexNow hat die Änderung am alten deutschen Herzarmband-Link am 10.12. um 18.46.10 Uhr Zürich angenommen. Die Weiterleitung führt direkt auf die kanonische, indexierbare Kollektion für personalisierte Armbänder. Eine neue Google-Messung und eine Kaufwirkung sind offen. Für die blaue Variante zu CHF 98.90 bleibt die Verwendung von Galeriebild 9 nach Herkunft und Rechten zu prüfen. Die Suchtexte der Postauto-Horn-Tasse liegen als Entwurf vor. [Alter Herzarmband-Link](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [Zielkollektion](https://luxestyle.ch/collections/personalisierte-armbaender) · [Tagesprotokoll](TAGESPROTOKOLL.md) · [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/commit/418485fb4c0c2146a569f1fef1622251257c0cc7)
+
+[LUXESTYLE_R401_20261210_SUCHE_KAUFWEGE]
+
 # R400 · TikTok-Weinglashalter veröffentlicht · 10.12.2026
 
 TikTok hat den bestehenden Weinglashalter-Beitrag von 18.05 Uhr veröffentlicht. Der Provider bestätigte um 18.14.16 Uhr Zürich die endgültige Plattform-ID. Ein lokal geprüfter Hetzner-Entwurf hält die zehn Pinterest-Schreibaufträge zurück und lässt die sechs Leseaufträge in der Auswahl. Der Patch ist ein Entwurf. Der Server hat den offenen Herzarmband-Auftrag noch nicht quittiert. Die Elektronik-Filtersortierung, der Yoga-Redirect und die Veröffentlichung der privaten Claude-Klickliste bleiben offen. [TikTok-Video](https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375) · [Tagesprotokoll](TAGESPROTOKOLL.md)
