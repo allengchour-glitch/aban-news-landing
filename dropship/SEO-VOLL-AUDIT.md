@@ -1,6 +1,6 @@
-# SEO-Voll-Audit · 08.12.2026 21:08 UTC
+# SEO-Voll-Audit · 10.12.2026 04:29 UTC
 
-Aktive Produkte im Onlineshop: **59496** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
+Aktive Produkte im Onlineshop: **60353** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
 
 | Klasse | Produkte | Beispiele |
 |---|---:|---|
@@ -10,7 +10,7 @@ Aktive Produkte im Onlineshop: **59496** · Prüfungen wie Semrush Site Audit, l
 | meta_leer | 0 |  |
 | titel_lang | 0 |  |
 | meta_lang | 0 |  |
-| text_duenn | 44 | manueller-eisraspler-fur-zuhause-621600, stilvoller-tragbarer-zigarrenaschenbecher-au-618100, retro-zigarettenetui-metall-kartenhalter-616900, shisha-kopf-zubehor-612000 |
+| text_duenn | 47 | manueller-eisraspler-fur-zuhause-621600, stilvoller-tragbarer-zigarrenaschenbecher-au-618100, retro-zigarettenetui-metall-kartenhalter-616900, shisha-kopf-zubehor-612000 |
 | alt_leer | 0 |  |
 
 ## Grösste Titel-Gruppen
