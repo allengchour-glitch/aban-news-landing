@@ -14,3 +14,7 @@ Die Lieferdauer für LI ist in Kalendertagen angegeben. Ein Import erfolgt pro L
 ## Empfehlungsprogramm
 
 `MIN_MARGE` ist der geforderte Anteil am Nettoerlös nach Vorteil und belegten Kosten. Ohne Konfigurationswert gilt die reine Kostendeckung als Mindestgrenze. Für die Vorstellung beim Betreiber werden beide Vorteile belastet. Ein positives Ergebnis ist nur innerhalb der ausgewiesenen Artikel- und Kostenannahmen gültig. Gleiche oder ungeklärte Kontaktangaben führen zur manuellen Prüfung. Die Adressnormalisierung deckt gebräuchliche CH-Schreibweisen ab. Die Identität prüft der Betreiber separat.
+
+## Einladungen zu Bewertungen
+
+Der Plan benötigt eine bestätigte Zustellung. Für gemischte Bestellungen gilt das längere Lieferfenster. Für CH werden Werktage als Montag bis Freitag gezählt. Regionale Feiertage sind im Datenstand nicht enthalten. Die zusätzliche Wartezeit beträgt sieben Kalendertage. Einladungen werden unabhängig vom erwarteten Urteil geplant.

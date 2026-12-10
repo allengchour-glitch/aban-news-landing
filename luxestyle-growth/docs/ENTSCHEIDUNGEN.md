@@ -31,3 +31,7 @@ Social-Entwürfe bleiben bis zur manuellen Prüfung von Bild, Film und Rechten a
 ## M8
 
 Die Berechnung erstellt eine lokale Rabattcode-Spezifikation. Das Konzept beschränkt die Einlösung auf das kalkulierte Sortiment, den ersten bezahlten Kauf und belegte, unterschiedliche Haushalte. Der Betreiber gibt die tatsächlichen Einmalkennungen frei. Rohwerte für den Adressabgleich sind ausschliesslich für den lokalen Vergleich vorgesehen.
+
+## M9
+
+Der private Bearbeitungsstand einer Einladung liegt in der lokalen SQLite. Ausserhalb der Datenbank erscheinen lediglich zusammengefasste Angaben und die Anleitung zum manuellen BCC-Versand. Ein erneuter Lauf darf einen offenen Vorgang weder duplizieren noch als versandt werten.
