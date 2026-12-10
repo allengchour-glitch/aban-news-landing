@@ -2358,3 +2358,10 @@ gid://shopify/Product/15498672505217	ok	Mini Drohne mit Fernsteuerung
 gid://shopify/Product/16778211262855	ok	Amphibien-RC-Drohne und Rennauto 2-in-1
 gid://shopify/Product/15460659233153	ok	Mini-Drohne
 gid://shopify/Product/15466887020929	ok	Faltbare Quadcopter Drohne mit 4K Kamera
+gid://shopify/Product/15480565137793	nicht-versendbar	Ultradünnes magnetisches 15W Powerbank-Ladegerät
+gid://shopify/Product/15481775980929	nicht-versendbar	Solar Outdoor Powerbank mit Handkurbel
+gid://shopify/Product/15481799901569	nicht-versendbar	PSE Power Bank Fast Charge 32000mAh
+gid://shopify/Product/15495067599233	nicht-versendbar	Powerbank-Schlüsselanhänger mit Ortungsfunktion
+gid://shopify/Product/15498670473601	ok	X13 Quadcopter Fernbedienungs-Helikopter
+gid://shopify/Product/15500968427905	ok	Ventilator mit Farblicht, Akku
+gid://shopify/Product/16775379550599	ok	Kabelloser Akku-Schraubenzieher 3,6 V
