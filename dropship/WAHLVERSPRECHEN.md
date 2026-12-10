@@ -195,5 +195,3 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Farben: Schwarz, Kaffee, Marineblau, Grün, Weinrot, Karomuster, Grau, …»
 - `16766343676295` · Gesichtspflege-Set mit Vitamin C · 5-teilig
   - «…Grössen: 100 ml, 100 ml, 30 ml, 50 ml und …»
-- `16770792685959` · Multifunktionale Winkelschere aus Stahl
-  - «…Farben: silber und …»
