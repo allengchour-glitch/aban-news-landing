@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 404,
-  "updatedAt": "2026-12-10T18:39:22Z",
+  "revision": 405,
+  "updatedAt": "2026-12-10T18:45:14Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -52005,6 +52005,16 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/133e1f89e6a31417de5471c1d029e448995d6ced/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/15d86bdb3de950dbbe096c2f313cdd0a5b7e402a/campaigns/entwurf-google-wickel-20261210.json"
       ]
+    },
+    {
+      "revision": 405,
+      "at": "2026-12-10T18:45:14Z",
+      "summary": "Die Shopping-Anzeige im Uhren-Test ist zugelassen. Die beiden meistgeklickten Varianten waren mit korrekter Vorauswahl kaufbar. Zwei eng begrenzte Korrekturen wurden zur Freigabe vorbereitet. Vorgesehen sind ein präziser Materialtitel für die goldblaue Uhr und fünf exakt passende Ausschlüsse im bestehenden Uhrentest.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/8ee0882db730b59d88b5b60bca9ee882f09a9e2a/dropship/codex-social/antwort/UHREN-WERBEPRUEFUNG-20261210.md",
+        "https://luxestyle.ch/products/herren-quarz-armbanduhr-quadratisch-996672?variant=67814756319623",
+        "https://luxestyle.ch/products/edle-quarzuhr-aus-edelstahl-eca88d?variant=67801818595719"
+      ]
     }
   ],
   "salesGoal": {
@@ -89429,5 +89439,80 @@
       "file": "https://github.com/allengchour-glitch/aban-news-landing/blob/15d86bdb3de950dbbe096c2f313cdd0a5b7e402a/campaigns/entwurf-google-wickel-20261210.json",
       "adsObjectCreated": false
     }
+  },
+  "addendum405": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Abendlaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R405_20261210_UHREN_WERBEPRUEFUNG]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/8ee0882db730b59d88b5b60bca9ee882f09a9e2a/dropship/codex-social/antwort/UHREN-WERBEPRUEFUNG-20261210.md",
+      "https://luxestyle.ch/products/herren-quarz-armbanduhr-quadratisch-996672?variant=67814756319623",
+      "https://luxestyle.ch/products/edle-quarzuhr-aus-edelstahl-eca88d?variant=67801818595719"
+    ],
+    "operatorReport": {
+      "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/8ee0882db730b59d88b5b60bca9ee882f09a9e2a/dropship/codex-social/antwort/UHREN-WERBEPRUEFUNG-20261210.md",
+      "contentSha256": "bd94bc25445854382f3984b3626ac417a99ec09670e456a9be4d1b1ebe121b59"
+    },
+    "watchCampaign": {
+      "name": "Uhren-Test 1205",
+      "adApproval": "APPROVED",
+      "review": "REVIEWED",
+      "country": "CH",
+      "locationOption": "PRESENCE",
+      "bidding": "MANUAL_CPC",
+      "adGroupCpcCHF": "0.55",
+      "rootType": "SUBDIVISION",
+      "includedProductUnits": 35,
+      "perUnitCpcCHF": "0.55",
+      "otherProductsExcluded": true,
+      "purchaseGoalBiddable": true
+    },
+    "landingPages": [
+      {
+        "url": "https://luxestyle.ch/products/herren-quarz-armbanduhr-quadratisch-996672?variant=67814756319623",
+        "variant": "67814756319623",
+        "color": "Blau",
+        "priceCHF": "33.90",
+        "buyButton": true
+      },
+      {
+        "url": "https://luxestyle.ch/products/edle-quarzuhr-aus-edelstahl-eca88d?variant=67801818595719",
+        "variant": "67801818595719",
+        "color": "Goldblau",
+        "priceCHF": "34.90",
+        "buyButton": true
+      }
+    ],
+    "goldBlueShopDraft": {
+      "materialEvidence": {
+        "case": "Metalllegierung",
+        "strap": "Edelstahl"
+      },
+      "proposedDEProductTitle": "Quarzuhr mit Edelstahlarmband",
+      "proposedDESeoTitle": "Quarzuhr mit Edelstahlarmband | LuxeStyle CH",
+      "applied": false
+    },
+    "negativeKeywordDraft": {
+      "matchType": "EXACT",
+      "campaignOnly": "Uhren-Test 1205",
+      "queries": [
+        "ferrari uhr für kinder",
+        "interdiscount uhren herren",
+        "lotus orologi",
+        "montre kelton",
+        "orologio bulova uomo prezzo"
+      ],
+      "observedClicks": 5,
+      "observedCostCHF": "2.26",
+      "existingExclusionsObserved": {
+        "campaign": 0,
+        "adGroup": 0,
+        "linkedLists": 0
+      },
+      "validation": "INVALID_ARGUMENT",
+      "applied": false
+    },
+    "approval": "Konkrete gebündelte Entscheidung ausstehend",
+    "liveWrites": false
   }
 }

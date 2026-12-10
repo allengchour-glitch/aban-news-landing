@@ -1,3 +1,9 @@
+# R405 · Zwei Uhren-Kaufwege und fünf Suchanfragen geprüft · 10.12.2026
+
+Die Shopping-Anzeige im Uhren-Test ist zugelassen. Die beiden meistgeklickten Varianten waren mit korrekter Vorauswahl kaufbar. Zwei eng begrenzte Korrekturen wurden zur Freigabe vorbereitet. Vorgesehen sind ein präziser Materialtitel für die goldblaue Uhr und fünf exakt passende Ausschlüsse im bestehenden Uhrentest. Die fünf Suchanfragen kosteten zusammen CHF 2.26 bei fünf Klicks. Die Validierung der vorbereiteten Ads-Änderung meldete INVALID_ARGUMENT. Die beiden Änderungen warten auf die konkrete Freigabe. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/8ee0882db730b59d88b5b60bca9ee882f09a9e2a/dropship/codex-social/antwort/UHREN-WERBEPRUEFUNG-20261210.md) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R405_20261210_UHREN_WERBEPRUEFUNG]
+
 # R404 · Google-Uhrentest und Warenkörbe aus seinem Kampagnenlink · 10.12.2026
 
 Nach der Kontoauswahl war der bestehende Google-Uhrentest lesbar. Vom 05.–10.12. meldete Google Ads 3’614 Impressionen, 26 Klicks, CHF 11.70 Ausgaben und 0 erfasste Conversions. Shopify zählte für denselben Zeitraum 20 menschliche Sitzungen mit der exakten Kampagnenkennung, 0 Sitzungen mit Warenkorb und 0 abgeschlossene Checkouts. Der 10.12. ist ein Teiltag. Der bestehende Uhrentest war aktiviert. Die manuellen Stopplimiten und der Pausetermin am 19.12. gelten weiterhin. [Tagesprotokoll](TAGESPROTOKOLL.md) · [Google-Ads- und Shopify-Bericht](https://github.com/allengchour-glitch/aban-news-landing/blob/133e1f89e6a31417de5471c1d029e448995d6ced/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md)
