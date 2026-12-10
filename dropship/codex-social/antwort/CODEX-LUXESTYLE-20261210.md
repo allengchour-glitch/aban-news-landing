@@ -69,6 +69,13 @@
 | Organische Auffindbarkeit | Die neu sortierte deutsche Weihnachtsseite nach öffentlicher Prüfung bei IndexNow gemeldet. | IndexNow bestätigte den Empfang um 15.51.44 Uhr Zürich mit HTTP 200. Die französische Sammlung trägt `noindex, follow`. Der vorhandene 30-Tage-Bericht vom 09.12. erfasst für das Weihnachtsregal acht ChatGPT-Sitzungen, davon eine mit Warenkorb. Die Verkaufswirkung der heutigen Platzierung ist offen. |
 | Organischer Einstieg für ein Herzarmband | Eine bestehende Weiterleitung von einem nicht kaufbaren Herzarmband auf die allgemeine Damenmode geprüft. Die engere Zielgruppe «Personalisierte Armbänder» enthält tatsächlich 14 Angebote. | Der Wechsel der bestehenden Weiterleitung ist vorbereitet und wartet auf die Bestätigung. Beim geprüften Beispielartikel öffnet sich die richtige Ausführung zu CHF 24.90 mit aktivem Kaufknopf. [Personalisierte Armbänder](https://luxestyle.ch/collections/personalisierte-armbaender) |
 
+## Reparierter Einstieg für personalisierte Armbänder
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Weiterleitung des Herzarmbands | Nach Bestätigung des Inhabers das Ziel der vorhandenen Shopify-Weiterleitung von allgemeiner Damenmode auf «Personalisierte Armbänder» geändert. | Beide alten Links führten um 16.13 Uhr Zürich per HTTP 301 zur passenden Sprache. Beide Kollektionen zeigten 14 Produkte. Das geprüfte Buchstaben-Armband öffnete die richtige Variante zu CHF 24.90 mit aktivem Kaufknopf. Der ursprüngliche Artikel ist ein Shop-Entwurf. [Alter Link Deutsch](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [Alter Link Französisch](https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000) |
+| Bestehende Social-Termine | Den fälligen YouTube-Termin und den vorhandenen TikTok-Termin gezielt in Metricool gelesen. | YouTube meldete den Termin um 16.05 Uhr als veröffentlicht, mit eigener Video-ID. Beim TikTok-Termin um 18.05 Uhr war die Auslieferung um 16.12 Uhr noch offen. [Veröffentlichter YouTube-Short](https://www.youtube.com/shorts/va9UIWx3-tE) |
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
