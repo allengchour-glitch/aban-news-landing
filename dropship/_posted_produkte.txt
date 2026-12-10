@@ -895,3 +895,6 @@ slug:wc-burste-mit-halterung-stehend-oder-wandhange-f5364b
 name:eieraufbewahrungsboxmitschublade
 pid:16775749927303
 slug:eier-aufbewahrungsbox-mit-schublade
+name:mehrzweckschneidbrettset9in1
+pid:16775803961735
+slug:mehrzweck-schneidbrett-set-9-in-1-371a83

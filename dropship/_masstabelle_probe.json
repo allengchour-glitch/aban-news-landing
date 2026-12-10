@@ -1,9 +1,51 @@
 [
  {
-  "handle": "statement-ring-zirkonia-kristall",
-  "titel": "Statement-Ring Zirkonia · Grosser Kristall",
+  "handle": "sommerliche-herrenschuhe-aus-mikrofaser-leder-854144",
+  "titel": "Sommerliche Herrenschuhe aus Mikrofaser-Leder",
+  "desc_bilder": 8,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "herren-casual-button-short-sleeve-shirt-623100",
+  "titel": "Herren-Casual-Button-Short-Sleeve Shirt",
+  "desc_bilder": 18,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "latz-mit-ruschen-und-kordelprint-722176",
+  "titel": "Latz mit Rüschen und Kordelprint",
   "desc_bilder": 5,
   "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "herren-winterstiefelette-mit-schnurung-und-rei-637504",
+  "titel": "Herren-Winterstiefelette mit Schnürung und Reissverschluss",
+  "desc_bilder": 6,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "lassige-leinenschuhe-fur-herren-slip-on-espadr-869824",
+  "titel": "Lässige Leinenschuhe für Herren – Slip-On Espadrilles",
+  "desc_bilder": 7,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "sandalen-mit-elastischem-riemen-und-plateau-039680",
+  "titel": "Sandalen mit elastischem Riemen und Plateau",
+  "desc_bilder": 5,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "damen-mantel-mit-fellkragen-langarm-600400",
+  "titel": "Damen-Mantel mit Fellkragen, Langarm",
+  "desc_bilder": 7,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2026/12/01/08/6e10d072-afda-4290-9100-b8dd14b5f3d5_trans.jpeg",
   "in_produktbildern": false
  },
  {
@@ -14,156 +56,37 @@
   "in_produktbildern": false
  },
  {
-  "handle": "herren-leder-slipper-elegant-zum-reinschlupfen-business-freizeit",
-  "titel": "Herren Leder-Slipper · elegant, zum Reinschlüpfen (Business & Freizeit)",
-  "desc_bilder": 7,
+  "handle": "herren-sneaker-mit-nieten-808960",
+  "titel": "Herren-Sneaker mit Nieten",
+  "desc_bilder": 6,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "tunika-mini-kleid-riva-v-ausschnitt-strand-stil-damen",
-  "titel": "Tunika-Mini-Kleid «Riva» · V-Ausschnitt, Strand-Stil (Damen)",
-  "desc_bilder": 10,
-  "tabelle": "https://oss-cf.cjdropshipping.com/product/2026/06/03/06/b450ba49-d7ca-48a6-a34d-c62f4dc57196_trans.jpeg",
-  "in_produktbildern": false
- },
- {
-  "handle": "bikini-set-damen-einteilig-schmeichelhaft-s-3xl-mehrere-farben",
-  "titel": "Bikini-Set Damen – einteilig, schmeichelhaft (S–3XL, mehrere Farben)",
+  "handle": "strickkleid-mit-knopfleiste-und-taillenband-607700",
+  "titel": "Strickkleid mit Knopfleiste und Taillenband",
   "desc_bilder": 8,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "polo-shirt-herren-sommer-kurzarm-623300",
-  "titel": "Polo-Shirt Herren Sommer Kurzarm",
-  "desc_bilder": 16,
+  "handle": "herren-freizeitanzug-zweiteilig-langarm-608200",
+  "titel": "Herren-Freizeitanzug, zweiteilig, Langarm",
+  "desc_bilder": 28,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2025/07/09/01/abe4bb80-2a4e-494b-95d2-34995fff68b0_trans.jpeg",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "unzerstorbare-schlagfeste-sicherheitsschuhe-08e576",
+  "titel": "Unzerstörbare schlagfeste Arbeitsschuhe",
+  "desc_bilder": 27,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "high-top-sneaker-herren-weiss-613760",
-  "titel": "High-Top Sneaker Herren Weiss",
-  "desc_bilder": 7,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "sommercouple-schuhe-weiss-496960",
-  "titel": "Sommercouple Schuhe – Weiss",
-  "desc_bilder": 11,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "weisses-mini-kleid-mit-schwarzem-halter-a-lini-616600",
-  "titel": "Weisses Mini-Kleid mit schwarzem Halter, A-Linien, hoher Taill",
-  "desc_bilder": 15,
-  "tabelle": "https://oss-cf.cjdropshipping.com/product/2024/12/23/07/b0cd2187-d333-4084-8b0f-7f6cf6532f2c.jpg",
-  "in_produktbildern": false
- },
- {
-  "handle": "sommerkleid-aus-baumwoll-leinen-mix-knielang-497408",
-  "titel": "Sommerkleid aus Baumwoll-Leinen-Mix, knielang",
-  "desc_bilder": 6,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "sandale-mit-riemchen-rindsleder-368768",
-  "titel": "Sandale mit Riemchen, Rindsleder",
-  "desc_bilder": 6,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "reise-tasche-wasserdicht-xl",
-  "titel": "Reise-Tasche Wasserdicht XL – mit Schultergurt & Schuhfach",
+  "handle": "schutzschuhe-ez-bulletproof-schwarze-rote-vari-250f60",
+  "titel": "Schutzschuhe EZ BulletProof – schwarze & rote Variante",
   "desc_bilder": 14,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "freizeit-set-gestreiftes-kurzarmhemd-hose-603600",
-  "titel": "Freizeit-Set: Gestreiftes Kurzarmhemd & Hose",
-  "desc_bilder": 18,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "sandalen-mit-flachem-absatz-flache-zehen-versc-9acee3",
-  "titel": "Sandalen mit flachem Absatz, flache Zehen, verschiedene Farben",
-  "desc_bilder": 7,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "leichte-plattform-cross-sandale-pu-423872",
-  "titel": "Leichte Plattform-Cross-Sandale PU",
-  "desc_bilder": 8,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "hemd-mit-blumenmuster-und-kubakrage-624200",
-  "titel": "Hemd mit Blumenmuster und Kubakrage",
-  "desc_bilder": 16,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "lassiges-kurzarm-hemd-in-unifarbe-622500",
-  "titel": "Lässiges Kurzarm-Hemd in Unifarbe",
-  "desc_bilder": 9,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "herren-strickshirt-riviera-cord-kurzarm",
-  "titel": "Herren-Strickshirt «Riviera» – Cord-Kurzarm",
-  "desc_bilder": 9,
-  "tabelle": "https://cf.cjdropshipping.com/quick/product/40c45f1c-a71e-480d-afc8-14b17140ced0.jpg",
-  "in_produktbildern": false
- },
- {
-  "handle": "herren-slides-porto-cross-strap-wildleder-optik",
-  "titel": "Herren-Slides «Porto» · Cross-Strap, Wildleder-Optik",
-  "desc_bilder": 7,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "plateau-pumps-wild-leoparden-print-knochelriemen",
-  "titel": "Plateau-Pumps «Wild» · Leoparden-Print, Knöchelriemen",
-  "desc_bilder": 6,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "abendkleid-mit-pailletten-und-meerjungfrauen-s-018880",
-  "titel": "Abendkleid mit Pailletten und Meerjungfrauen-Schnitt",
-  "desc_bilder": 12,
-  "tabelle": "https://cf.cjdropshipping.com/eee62fa2-aade-4ff2-8576-f0fc0b8b4f10.png",
-  "in_produktbildern": false
- },
- {
-  "handle": "strand-rock-a-linie-mit-ruschen-doppellagig-fliessend-damen-4-farben",
-  "titel": "Strand-Rock A-Linie mit Rüschen – doppellagig, fliessend (Damen, 4 Farben)",
-  "desc_bilder": 10,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "herren-set-costa-kapuzen-shirt-jogger",
-  "titel": "Herren-Set «Costa» · Kapuzen-Shirt + Jogger",
-  "desc_bilder": 31,
-  "tabelle": "https://oss-cf.cjdropshipping.com/product/2026/06/08/00/f18c3ee3-3da4-4a03-a9ff-91f9874ff712.jpeg?x-oss-process=image/quality,q_100",
-  "in_produktbildern": false
- },
- {
-  "handle": "keilsandalen-mit-offener-spitze-e040a5",
-  "titel": "Keilsandalen mit offener Spitze",
-  "desc_bilder": 0,
   "tabelle": null,
   "in_produktbildern": false
  },
@@ -175,106 +98,183 @@
   "in_produktbildern": false
  },
  {
-  "handle": "sportliche-sneaker-in-camouflage-optik-001472",
-  "titel": "Sportliche Sneaker in Camouflage-Optik",
+  "handle": "floral-sommerkleid-capucine-puffarmel-leicht-luftig-damen",
+  "titel": "Floral-Sommerkleid «Capucine» · Puffärmel, leicht & luftig (Damen)",
+  "desc_bilder": 21,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2026/06/03/07/acf7bdb2-ff3c-41f4-a49f-24b4f84d9d16_trans.jpeg",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "t-shirt-kleid-casa-locker-mit-print",
+  "titel": "T-Shirt-Kleid «Casa» – locker mit Print",
+  "desc_bilder": 19,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "high-waist-hose-lina-wide-leg-fliessend-damen-s-2xl",
+  "titel": "High-Waist-Hose «Lina» · Wide-Leg & fliessend (Damen, S–2XL)",
+  "desc_bilder": 6,
+  "tabelle": "https://cf.cjdropshipping.com/quick/product/01862165-1e97-48cf-95bc-b18b5f783110.jpg",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "kurzarm-hemd-lassige-passform-619500",
+  "titel": "Kurzarm-Hemd, lässige Passform",
+  "desc_bilder": 6,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2025/03/14/06/2bd674e4-2d78-4fc5-b8b7-6e3a2f81b454.jpg",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "boho-kleid-ibiza-baumwoll-leinen-locker",
+  "titel": "Boho-Kleid «Ibiza» – Baumwoll-Leinen, locker",
   "desc_bilder": 6,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "2-teiliges-sommer-set-zip-top-ruschen-shorts-damen",
-  "titel": "2-teiliges Sommer-Set – Zip-Top & Rüschen-Shorts (Damen)",
-  "desc_bilder": 5,
+  "handle": "herren-leinenhose-lino-locker-atmungsaktiv",
+  "titel": "Herren-Leinenhose «Lino» – locker & atmungsaktiv",
+  "desc_bilder": 23,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "sommerkleid-mit-kurzarmel-knopf-loch-ruschenkr-889600",
-  "titel": "Sommerkleid mit Kurzärmel, Knopf-Loch, Rüschenkragen",
-  "desc_bilder": 10,
-  "tabelle": "https://cf.cjdropshipping.com/17101152/2403110740180321800.jpg",
+  "handle": "kurzarm-button-hemd-mit-tasche-und-kurze-hose-614300",
+  "titel": "Kurzarm-Button-Hemd mit Tasche und kurze Hose – 2-Teilig",
+  "desc_bilder": 7,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2025/02/27/11/d80751ab-73c4-400d-aeaa-caf623b68de4.jpg",
   "in_produktbildern": false
  },
  {
-  "handle": "sommerkleid-mit-neckholder-und-kreuzschnurung-138048",
-  "titel": "Sommerkleid mit Neckholder und Kreuzschnürung",
-  "desc_bilder": 6,
-  "tabelle": "https://cf.cjdropshipping.com/1615690332995.png",
-  "in_produktbildern": false
- },
- {
-  "handle": "outdoor-mesh-sneaker-fur-junge-erwachsene-286016",
-  "titel": "Outdoor Mesh Sneaker für junge Erwachsene",
-  "desc_bilder": 5,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "langarmhemd-aus-baumwolle-603700",
-  "titel": "Langarmhemd aus Baumwolle",
-  "desc_bilder": 14,
-  "tabelle": "https://oss-cf.cjdropshipping.com/product/2025/07/28/12/6178de6c-65ad-406a-bc07-c05e0e46f70b.jpg",
-  "in_produktbildern": false
- },
- {
-  "handle": "long-weste-resort-armellos-color-block-mit-schleife",
-  "titel": "Long-Weste «Resort» · ärmellos, Colorblock mit Schleife",
+  "handle": "slipper-aus-wildlederoptik-herren-178432",
+  "titel": "Slipper aus Wildlederoptik · Herren",
   "desc_bilder": 6,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "militarstiefel-mit-tarnmuster-rutschfest-234048",
-  "titel": "Militärstiefel mit Tarnmuster, rutschfest",
+  "handle": "sommer-top-sole-v-neck-mit-knopfleiste",
+  "titel": "Sommer-Top «Sole» – V-Neck mit Knopfleiste",
+  "desc_bilder": 21,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2026/05/30/09/a334751a-4a32-4a26-b3f2-d48f8ab82045.jpg",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "mesh-sneaker-fur-herren-39-46-472384",
+  "titel": "Mesh-Sneaker für Herren · 39–46",
   "desc_bilder": 6,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "casual-sports-schuhe-herren-82efd7",
-  "titel": "Casual Sports Schuhe Herren",
-  "desc_bilder": 8,
+  "handle": "romersandale-mit-zehensteg-flach-4e6cc7",
+  "titel": "Römersandale mit Zehensteg, flach",
+  "desc_bilder": 7,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "mary-jane-ballerina-dolce-lack-mit-riemchen",
-  "titel": "Mary-Jane-Ballerina «Dolce» · Lack, mit Riemchen",
-  "desc_bilder": 10,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "hip-hop-stil-schmuckarmband-fur-manner-4c4c9c",
-  "titel": "Hip-Hop-Stil Schmuckarmband für Männer",
-  "desc_bilder": 6,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "tennis-kleid-match-plissee-integrierte-shorts",
-  "titel": "Tennis-Kleid «Match» · Plissee, integrierte Shorts",
-  "desc_bilder": 37,
-  "tabelle": null,
-  "in_produktbildern": false
- },
- {
-  "handle": "relaxed-fit-hoodie-cosy-mit-fell-panel-kordelzug",
-  "titel": "Relaxed-Fit Hoodie «Cosy» – mit Fell-Panel & Kordelzug",
+  "handle": "pullover-mit-revers-aus-wollgarn-626100",
+  "titel": "Pullover mit Revers aus Wollgarn",
   "desc_bilder": 11,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2025/10/06/06/8da672d0-7e93-4f61-b7c1-98bcf00cd4b8.jpg",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "freizeit-kordshirt-mit-knopfleiste-langarmlig-609700",
+  "titel": "Freizeit-Kordshirt mit Knopfleiste, langärmlig",
+  "desc_bilder": 10,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2024/12/12/05/1e126527-9090-4763-a8e8-9b9ea81e61cf.jpg?x-oss-process=image/quality,q_100",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "rollkragenpullover-ohne-armel-aus-chenille-610200",
+  "titel": "Rollkragenpullover ohne Ärmel aus Chenille",
+  "desc_bilder": 6,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "weihnachtselfen-kleid-fur-damen-629300",
-  "titel": "Weihnachtselfen-Kleid für Damen",
+  "handle": "geschlossene-lederschuhe-aus-polyurethan-601600",
+  "titel": "Geschlossene Lederschuhe aus Polyurethan",
+  "desc_bilder": 9,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "langarmshirt-mit-print-658800",
+  "titel": "Langarmshirt mit Print",
+  "desc_bilder": 4,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "high-top-sneaker-mit-vulkanisierter-sohle-3fe66d",
+  "titel": "High-Top Sneaker mit vulkanisierter Sohle",
+  "desc_bilder": 13,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "herren-strickshirt-riviera-cord-kurzarm",
+  "titel": "Herren-Strickshirt «Riviera» – Cord-Kurzarm",
+  "desc_bilder": 9,
+  "tabelle": "https://cf.cjdropshipping.com/quick/product/40c45f1c-a71e-480d-afc8-14b17140ced0.jpg",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "strick-cardigan-boheme-pointelle-leicht-offen",
+  "titel": "Strick-Cardigan «Bohème» · Pointelle, Leicht & Offen",
+  "desc_bilder": 13,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "rosenblumen-mesh-transparenthemd-mit-knopfen-624700",
+  "titel": "Rosenblumen-Mesh-Transparenthemd mit Knöpfen",
+  "desc_bilder": 6,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "keilsandale-mit-schnalle-3-5-cm-absatz-b60d72",
+  "titel": "Keilsandale mit Schnalle · 3–5 cm Absatz",
+  "desc_bilder": 14,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "schlank-geschnittenes-v-neck-baselayer-shirt-f-618500",
+  "titel": "Schlank geschnittenes V-Neck Baselayer-Shirt für Herren",
+  "desc_bilder": 10,
+  "tabelle": "https://oss-cf.cjdropshipping.com/product/2026/02/07/03/394f9c8e-725b-4ae4-8608-eb098ef31d06_trans.jpeg",
+  "in_produktbildern": false
+ },
+ {
+  "handle": "midikleid-bluette-fake-2-teiler-mit-v-ausschnitt",
+  "titel": "Midikleid «Bluette» – Fake-2-Teiler mit V-Ausschnitt",
+  "desc_bilder": 6,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "stiletto-sandalette-gala-violett-knochelriemen",
+  "titel": "Stiletto-Sandalette «Gala» · Violett, Knöchelriemen",
+  "desc_bilder": 2,
+  "tabelle": null,
+  "in_produktbildern": false
+ },
+ {
+  "handle": "weisse-sneaker-mit-farbakzent-568320",
+  "titel": "Weisse Sneaker mit Farbakzent",
   "desc_bilder": 5,
   "tabelle": null,
   "in_produktbildern": false
  },
  {
-  "handle": "spitzen-bluse-mit-schleife-damen-patchwork-design-sommer-2026",
-  "titel": "Spitzen-Bluse mit Schleife · Damen, Patchwork-Design",
+  "handle": "sommer-abendkleid-armellos-mit-stickerei-254912",
+  "titel": "Sommer-Abendkleid ärmellos mit Stickerei",
   "desc_bilder": 9,
   "tabelle": null,
   "in_produktbildern": false

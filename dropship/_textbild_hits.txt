@@ -20166,3 +20166,20 @@ gid://shopify/Product/16775748747655	77->0	Baby-Geschenkset mit Stickerei · 100
 gid://shopify/Product/16775748878727	61->0	Trinkflasche Tritan 520 ml mit Teesieb
 gid://shopify/Product/16775749108103	27->0	Gemüseschneider mit Handkurbel und Aufsätzen
 gid://shopify/Product/16775749337479	31->0	Küchenwasserhahn mit tropischer Kaltlampe
+gid://shopify/Product/16748071780743	57->0	Magnetische Globusdekoration 8 Zoll
+gid://shopify/Product/16775745012103	14->1	Quallen-Nachtlicht mit USB & Sprachsteuerung
+gid://shopify/Product/16775749730695	138->3	Totenkopf-Tasse doppelwandig · 400 ml
+gid://shopify/Product/16775749927303	57->0	Eier-Aufbewahrungsbox mit Schublade
+gid://shopify/Product/16775750713735	20->0	Dreiteiliges Baby-Set mit Kopftuch
+gid://shopify/Product/16775752024455	49->0	Dosenregal 2-stöckig 28 × 18 × 14 cm
+gid://shopify/Product/16775783154055	13->2	Fahrrad-Rücklicht mit Bremserkennung
+gid://shopify/Product/16775784235399	14->0	Baby-Overall mit Zweifarbigem Streifenmuster
+gid://shopify/Product/16775789969799	10->1	Langarm-Set mit Buchstaben-Druck, 2-teilig
+gid://shopify/Product/16775790952839	50->0	Lenkergriffe für E-Scooter mit Blinklichtern
+gid://shopify/Product/16775791214983	13->0	Baby-Set mit Kleid und Jacke
+gid://shopify/Product/16775791968647	13->0	Fahrrad-Rücklicht mit Blinker, Bremse & Alarm
+gid://shopify/Product/16775792066951	17->0	Elektrischer Multifunktions-Stabmixer
+gid://shopify/Product/16775795310983	39->0	Magnetisches Küchenregal für Kühlschrank
+gid://shopify/Product/16775796752775	21->0	Orange Squeezer Peeler – 2 Stück für 2000E Serie
+gid://shopify/Product/16775799898503	8->1	Langarm-Radtrikot für Herren
+gid://shopify/Product/16775801799047	9->0	Römersandale mit Zehensteg, flach
