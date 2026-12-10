@@ -91,6 +91,27 @@ Die Karte «Hetzner-Agent in der Konsole prüfen» führt unter «Ruhen» zwei l
 | Hetzner-Warteschlange | Die 16 offenen Dateien geprüft und den bestehenden Stauhelfer mit einem festen Snapshot im Trockenlauf getestet. Eine Sperre für den alten Pinterest-Browser-Publisher als Patch vorbereitet und mit denselben 16 Dateien geprüft. | Der Stauhelfer würde elf Dateien verwerfen, darunter eine Storefront-Prüfung. Der Patch hält alle zehn Pinterest-Dateien vor dem Claim an und lässt die sechs Leseaufträge zur bestehenden Prüfung durch. Das Ergebnis beruht auf einer isolierten Prüfung. Der Patch ist zur Übernahme vorbereitet. Für den Herzarmband-Test liegt weiterhin keine Hetzner-Quittung vor. [Geprüfter Patch](./HETZNER-PINTEREST-SPERRE-20261210.patch) |
 
 
+## Mehr Suchbesucher und kürzere Kaufwege
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Personalisierte Armbänder | Die korrigierte deutsche Altadresse geprüft und einmalig an IndexNow gemeldet. Der Altpfad führt per HTTP 301 zur kanonischen deutschen Kollektion, die HTTP 200 liefert und indexierbar ist. | Empfang am 10.12. um 18.46.10 Uhr Zürich mit HTTP 200 bestätigt. Ob Suchmaschinen die neue Weiterleitung bereits verarbeitet haben, ist offen. [Alter Link](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [Kollektion](https://luxestyle.ch/collections/personalisierte-armbaender) |
+| Google-Suche | Den Search-Console-Zugang geprüft und den vorhandenen Seitenreport gemäss seinem Messzeitraum eingeordnet. | Bei HYPD muss eine verbundene Website ausgewählt werden. Windsor verweigert die Abfrage bei neun verbundenen Konten und einem Free-Limit von eins. Der vorhandene Report vom 08.12. erfasst 47 Klicks und 878 Einblendungen auf der deutschen Rizinuswickel-Seite vom 08.11.–05.12. Daraus lässt sich die Wirkung der heutigen Korrekturen noch nicht messen. [Property auswählen](https://app.hypd.ai/sources?select=search-console&utm_source=mcp&utm_content=none_selected) |
+| Kostenlose Google-Produkteinträge | Den blauen Reise-Rucksack gezielt in Merchant, Shopify und der öffentlichen Produktgalerie verglichen. | Das deutsche Angebot `CHF_99383214465` für Variante `67870894981511` ist für `FREE_LISTINGS` in CH und LI wegen `image_unwanted_overlays` abgelehnt. Das aktuelle Bild enthält Werbetext und einen roten Massbalken. Der Rucksack ist öffentlich zu CHF 98.90 kaufbar. Galerieposition 9 zeigt denselben blauen Rucksack ohne diese Overlays und misst 336 × 356 Pixel. [Variante](https://luxestyle.ch/products/grosser-multifunktionaler-reise-rucksack-608500?variant=67870894981511) · [Bildkandidat](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e61c0c98-a410-433f-952d-960b7913ce76.jpg?v=1786424119) |
+| Suchtext der Postauto-Tasse | Die beiden aktiven Tassenvarianten zu CHF 16.90 und CHF 19.90 sowie Produktfoto, Metadaten und die Shopify-Einstellung von WELCOME10 abgeglichen. | Der deutsche Suchtext lässt «nach Rabatt» in der Versandangabe weg. Die französische Seite zeigt deutsche Metadaten. WELCOME10 ist als 10-Prozent-Code aktiv. Suchtextkorrektur vorbereitet. [Tasse Deutsch](https://luxestyle.ch/products/tasse-postauto-horn) · [Tasse Französisch](https://luxestyle.ch/fr/products/tasse-postauto-horn) |
+| Yoga-Rückenstab | Die vorhandene Shop-Weiterleitung und die beiden Sprachpfade erneut geprüft. | DE und FR leiten weiterhin auf «Reise & Outdoor». Die passende Yoga-Kollektion ist in beiden Sprachen erreichbar. Das geprüfte Produkt «Yoga-Pilz» ist zu CHF 48.90 kaufbar. Die Einzelfreigabe für das bestehende Weiterleitungsziel steht aus. [Zielkollektion](https://luxestyle.ch/collections/yoga-pilates-zubehoer) |
+
+### Einzelauftrag für Merchant
+
+1. Für Produkt `15493858328961`, Variante `67870894981511`, SKU `CJYD215788804DW`, prüfen, ob Galerieposition 9 genau dem Lieferantenoriginal entspricht und für die kostenlose Produktanzeige verwendet werden darf.
+2. Nach positivem Abgleich die Bildquelle für genau dieses Angebot korrigieren. Die vorhandene deutsche Datenquelle im LuxeStyle-Merchant-Konto verwenden.
+3. Das synchronisierte Hauptbild und anschliessend `FREE_LISTINGS` in CH und LI erneut prüfen. Erst die Freigabe je Land gilt als behobener Merchant-Fehler.
+
+### Suchtext zur Freigabe
+
+- **Deutsch:** «Glänzende Keramiktasse mit ‹Postauto Horn›-Motiv in zwei Grössen. Gratisversand in der Schweiz ab CHF 50 nach Rabatt. Auch nach Liechtenstein.»
+- **Französisch:** *Mug en céramique « Postauto Horn »*. Beschreibung *Mug en céramique brillante avec le motif « Postauto Horn », en deux tailles. Livraison en Suisse et au Liechtenstein.*
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
