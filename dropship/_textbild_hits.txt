@@ -20435,3 +20435,15 @@ gid://shopify/Product/16779015356807	34->0	Smartwatch mit Herzfrequenz, und Saue
 gid://shopify/Product/16779018535303	49->0	Futternapf mit grosser Saugnapf, Silikon, anti-Erstick-Desig
 gid://shopify/Product/16779018568071	13->0	Atmungsaktive Herrenschuhe für Trail & Lauf
 gid://shopify/Product/16779020894599	41->2	Edelstahl Uhrenarmband
+gid://shopify/Product/16779128635783	48->1	Smartwatch Watch3 mit Bluetooth-Anruf
+gid://shopify/Product/16779133452679	9->1	Leichte rutschfeste Arbeitsschuhe Herren
+gid://shopify/Product/16779133485447	14->3	Herrenarmbanduhr mit Lederband und Datumsanzeige
+gid://shopify/Product/16779134009735	69->1	Herren-Schlupfschuhe aus Leder
+gid://shopify/Product/16779134370183	12->0	Kinder-Smartwatch mit 1,44-Zoll-IPS-Bildschirm
+gid://shopify/Product/16779135222151	44->2	Smartwatch mit 1,65 Zoll Bildschirm und 18 Sportmodi
+gid://shopify/Product/16779201511815	64->0	Schwarze Armbanduhr mit Quartz-Mechanik
+gid://shopify/Product/16779206230407	19->0	Edelstahl-Futternapf mit erhöhtem Ständer
+gid://shopify/Product/16779470111111	20->0	Living Passion Low-Top Sneaker mit Luftkissen
+gid://shopify/Product/16779492196743	10->0	Bluetooth Smartwatch mit Schlaf- und Schrittzähler
+gid://shopify/Product/16779495571847	16->2	Leichter Herren Sneaker
+gid://shopify/Product/16779495932295	131->0	Quartz-Uhr mit Lederarmband und Kalender
