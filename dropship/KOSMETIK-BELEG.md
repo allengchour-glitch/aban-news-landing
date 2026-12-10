@@ -1,4 +1,4 @@
-# Kosmetik: Inhaltsstoff-Beleg — Stand 2026-12-10 10:38 UTC
+# Kosmetik: Inhaltsstoff-Beleg — Stand 2026-12-10 12:00 UTC
 
 GEPRÜFT-OHNE-INCI: 2049 von 2054 Kosmetik ohne Inhaltsstoff-Liste · sichtbar 0 (Theme-Bedingung aktiv) · Reinstoff-Titel mit Mischung 0 · ohne Liste 3 · EDITOR-RÜCKGABE: 0 von 17 Editor-Produkten ohne Ausschluss-Satz · Theme ok (Klassen 5/7/16)
 
