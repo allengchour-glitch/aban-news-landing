@@ -592,3 +592,4 @@ gid://shopify/Product/16778183115143	Schwarz
 gid://shopify/Product/16778335682951	Rosa
 gid://shopify/Product/16778599530887	Schwarz
 gid://shopify/Product/16779016405383	Blau
+gid://shopify/Product/16779201511815	Schwarz
