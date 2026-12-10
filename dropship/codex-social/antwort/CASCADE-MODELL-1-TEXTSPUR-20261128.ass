@@ -22,7 +22,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.20,0:00:02.80,Feld,,0,0,0,,{\an7\pos(116,471)\p1}m 0 0 l 748 0 748 91 0 91
 Dialogue: 1,0:00:00.20,0:00:02.80,Text,,0,0,0,,{\an7\pos(139,481)\fs54}Was hält den Tropfen?
 Dialogue: 0,0:00:04.60,0:00:07.40,Feld,,0,0,0,,{\an7\pos(116,471)\p1}m 0 0 l 748 0 748 85 0 85
-Dialogue: 1,0:00:04.60,0:00:07.40,Text,,0,0,0,,{\an7\pos(139,481)\fs48}Kugel, Ring und Tropfen.
+Dialogue: 1,0:00:04.60,0:00:07.40,Text,,0,0,0,,{\an7\pos(139,481)\fs44}Vom Ring zum ganzen Paar
 Dialogue: 0,0:00:15.20,0:00:18.00,Feld,,0,0,0,,{\an7\pos(116,1256)\p1}m 0 0 l 717 0 717 167 0 167
-Dialogue: 1,0:00:15.20,0:00:18.00,Text,,0,0,0,,{\an7\pos(139,1265)\fs62}Creolen Cascade
-Dialogue: 1,0:00:15.20,0:00:18.00,Text,,0,0,0,,{\an7\pos(139,1350)\fs48}Auf luxestyle.ch suchen
+Dialogue: 1,0:00:15.20,0:00:18.00,Text,,0,0,0,,{\an7\pos(139,1265)\fs48}Creolen Cascade suchen
+Dialogue: 1,0:00:15.20,0:00:18.00,Text,,0,0,0,,{\an7\pos(139,1350)\fs48}Modell 1 wählen
