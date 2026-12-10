@@ -1,0 +1,58 @@
+{
+  "hinweis": "NICHT GESTARTET – Freigabe durch Betreiber nötig",
+  "status": "PAUSIERT / nicht gestartet",
+  "inGoogleAdsAngelegt": false,
+  "kampagne": "LuxeStyle | Wickelset | CH",
+  "typ": "Google-Suchkampagne",
+  "netzwerk": "Google-Suche",
+  "laender": [
+    "CH"
+  ],
+  "standortoption": "Präsenz",
+  "sprache": "Deutsch (Schweiz)",
+  "anzeigengruppe": "Wickelset mit Knöpfen",
+  "produktId": "gid://shopify/Product/16592643817863",
+  "varianteId": "gid://shopify/ProductVariant/66048961446279",
+  "ausfuehrung": "Khaki / Set Bauch + Nacken · Knöpfe",
+  "preisCHF": "22.90",
+  "ziel": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279&utm_source=google&utm_medium=cpc&utm_campaign=wickel_set_ch_draft&utm_content=khaki_knoepfe_66048961446279",
+  "titel": [
+    "Rizinusöl-Wickel als Set",
+    "Für Bauch und Nacken",
+    "CHF 22.90 · ohne Öl",
+    "Ausführung mit Knöpfen"
+  ],
+  "beschreibungen": [
+    "Khaki-Set mit Bauch- und Nackenwickel, mit Knöpfen. Rizinusöl ist nicht enthalten.",
+    "CHF 22.90. Versand Schweiz CHF 7, gratis ab CHF 50 nach Rabatt. Ausführung ansehen."
+  ],
+  "suchbegriffe": [
+    {
+      "text": "rizinusöl wickel set",
+      "matchType": "EXACT"
+    },
+    {
+      "text": "rizinusöl wickel kaufen",
+      "matchType": "EXACT"
+    },
+    {
+      "text": "rizinusöl wickel schweiz",
+      "matchType": "EXACT"
+    }
+  ],
+  "referenzfoto": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a83a61c4-9ccf-4671-9ea0-5cc6eb7bc693.jpg?v=1790550857",
+  "tagesbudgetCHF": null,
+  "gesamtlimitCHF": null,
+  "nachfrage": {
+    "zeitraum": "90 Tage, Reportstand 10.12.2026 09.18 UTC",
+    "produktsitzungen": 78,
+    "warenkorbsitzungen": 8,
+    "kassensitzungen": 5
+  },
+  "startpruefung": [
+    "Google-Ads-Konto und vorhandene Kampagnen lesen",
+    "Kaufziel und CHF-Conversion-Wert prüfen",
+    "Deckungsbeitrag und ausdrücklich genehmigtes Ausgabenlimit klären",
+    "Textanzeigenfreigabe nach tatsächlicher Prüfung durch Google zurücklesen"
+  ]
+}

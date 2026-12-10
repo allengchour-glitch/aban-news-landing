@@ -1,0 +1,16 @@
+diff --git a/server/luxe_auftrag_runner.mjs b/server/luxe_auftrag_runner.mjs
+--- a/server/luxe_auftrag_runner.mjs
++++ b/server/luxe_auftrag_runner.mjs
+@@ -703,6 +703,12 @@
+   }
+   auftrag.id = sicherer_name(auftrag.id) ? auftrag.id : path.basename(datei, '.json');
+ 
++  // Der Browser-Publisher bleibt gesperrt. LuxeStyle publiziert Pins über Metricool.
++  if (auftrag.typ === 'skript' && auftrag.skript === 'pinterest_pin_erstellen.mjs') {
++    console.log(`· ${auftrag.id} wartet auf Prüfung in Metricool`);
++    continue;
++  }
++
+   // Nur lesende Arten duerfen gefahrlos wiederholt werden. Alles, was klicken oder
+   // absenden kann, wird vorher gesichert.
+   try { pruefe(auftrag); }

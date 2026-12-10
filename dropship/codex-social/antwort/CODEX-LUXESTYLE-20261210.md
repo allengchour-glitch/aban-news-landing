@@ -82,6 +82,48 @@ Die Karte «Hetzner-Agent in der Konsole prüfen» führt unter «Ruhen» zwei l
 
 **Klickliste neu veröffentlichen.** Die gebaute Fassung ist zur Veröffentlichung auf der bestehenden privaten Claude-Seite vorbereitet. Dort bleibt die vorhandene Haken-Datenbank massgebend.
 
+## TikTok-Auslieferung und Hetzner-Prüfung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| TikTok Weinglashalter | Den bestehenden Termin um 18.05 Uhr über die stabile Metricool-UUID `3595653066223471449` bis zur Auslieferung verfolgt. | Um 18.14 Uhr Zürich meldete TikTok `PUBLISHED` mit Video-ID `7717724573214510375`. Die öffentliche TikTok-Seite bestätigte HTTP 200, Status 0 und die passende Caption. Der Kaufweg über die Bio war bereits eingerichtet. [Öffentlicher Beitrag](https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375) · [Bio-Regal](https://luxestyle.ch/tt) |
+| Elektronik-Filter | Die Shop-Filter auf Elektronik und Smartwatches geprüft. | Beide Seiten beginnen mit «Verfügbarkeit». «Kategorie» steht zuletzt. Die Änderung der Sortierung liegt in Shopify «Search & Discovery». Der Preisfilter zeigt auf Desktop und Mobil korrekt «Preis». [Elektronik](https://luxestyle.ch/collections/elektronik-technik) |
+| Hetzner-Warteschlange | Die 16 offenen Dateien geprüft und den bestehenden Stauhelfer mit einem festen Snapshot im Trockenlauf getestet. Eine Sperre für den alten Pinterest-Browser-Publisher als Patch vorbereitet und mit denselben 16 Dateien geprüft. | Der Stauhelfer würde elf Dateien verwerfen, darunter eine Storefront-Prüfung. Der Patch hält alle zehn Pinterest-Dateien vor dem Claim an und lässt die sechs Leseaufträge zur bestehenden Prüfung durch. Das Ergebnis beruht auf einer isolierten Prüfung. Der Patch ist zur Übernahme vorbereitet. Für den Herzarmband-Test liegt weiterhin keine Hetzner-Quittung vor. [Geprüfter Patch](./HETZNER-PINTEREST-SPERRE-20261210.patch) |
+
+
+## Mehr Suchbesucher und kürzere Kaufwege
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Personalisierte Armbänder | Die korrigierte deutsche Altadresse geprüft und einmalig an IndexNow gemeldet. Der Altpfad führt per HTTP 301 zur kanonischen deutschen Kollektion, die HTTP 200 liefert und indexierbar ist. | Empfang am 10.12. um 18.46.10 Uhr Zürich mit HTTP 200 bestätigt. Ob Suchmaschinen die neue Weiterleitung bereits verarbeitet haben, ist offen. [Alter Link](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [Kollektion](https://luxestyle.ch/collections/personalisierte-armbaender) |
+| Google-Suche | Den Search-Console-Zugang geprüft und den vorhandenen Seitenreport gemäss seinem Messzeitraum eingeordnet. | Bei HYPD muss eine verbundene Website ausgewählt werden. Windsor verweigert die Abfrage bei neun verbundenen Konten und einem Free-Limit von eins. Der vorhandene Report vom 08.12. erfasst 47 Klicks und 878 Einblendungen auf der deutschen Rizinuswickel-Seite vom 08.11.–05.12. Daraus lässt sich die Wirkung der heutigen Korrekturen noch nicht messen. [Property auswählen](https://app.hypd.ai/sources?select=search-console&utm_source=mcp&utm_content=none_selected) |
+| Kostenlose Google-Produkteinträge | Den blauen Reise-Rucksack gezielt in Merchant, Shopify und der öffentlichen Produktgalerie verglichen. | Das deutsche Angebot `CHF_99383214465` für Variante `67870894981511` ist für `FREE_LISTINGS` in CH und LI wegen `image_unwanted_overlays` abgelehnt. Das aktuelle Bild enthält Werbetext und einen roten Massbalken. Der Rucksack ist öffentlich zu CHF 98.90 kaufbar. Galerieposition 9 zeigt denselben blauen Rucksack ohne diese Overlays und misst 336 × 356 Pixel. [Variante](https://luxestyle.ch/products/grosser-multifunktionaler-reise-rucksack-608500?variant=67870894981511) · [Bildkandidat](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e61c0c98-a410-433f-952d-960b7913ce76.jpg?v=1786424119) |
+| Suchtext der Postauto-Tasse | Die beiden aktiven Tassenvarianten zu CHF 16.90 und CHF 19.90 sowie Produktfoto, Metadaten und die Shopify-Einstellung von WELCOME10 abgeglichen. | Der deutsche Suchtext lässt «nach Rabatt» in der Versandangabe weg. Die französische Seite zeigt deutsche Metadaten. WELCOME10 ist als 10-Prozent-Code aktiv. Suchtextkorrektur vorbereitet. [Tasse Deutsch](https://luxestyle.ch/products/tasse-postauto-horn) · [Tasse Französisch](https://luxestyle.ch/fr/products/tasse-postauto-horn) |
+| Yoga-Rückenstab | Die vorhandene Shop-Weiterleitung und die beiden Sprachpfade erneut geprüft. | DE und FR leiten weiterhin auf «Reise & Outdoor». Die passende Yoga-Kollektion ist in beiden Sprachen erreichbar. Das geprüfte Produkt «Yoga-Pilz» ist zu CHF 48.90 kaufbar. Die Einzelfreigabe für das bestehende Weiterleitungsziel steht aus. [Zielkollektion](https://luxestyle.ch/collections/yoga-pilates-zubehoer) |
+
+### Einzelauftrag für Merchant
+
+1. Für Produkt `15493858328961`, Variante `67870894981511`, SKU `CJYD215788804DW`, prüfen, ob Galerieposition 9 genau dem Lieferantenoriginal entspricht und für die kostenlose Produktanzeige verwendet werden darf.
+2. Nach positivem Abgleich die Bildquelle für genau dieses Angebot korrigieren. Die vorhandene deutsche Datenquelle im LuxeStyle-Merchant-Konto verwenden.
+3. Das synchronisierte Hauptbild und anschliessend `FREE_LISTINGS` in CH und LI erneut prüfen. Erst die Freigabe je Land gilt als behobener Merchant-Fehler.
+
+### Suchtext zur Freigabe
+
+- **Deutsch:** «Glänzende Keramiktasse mit ‹Postauto Horn›-Motiv in zwei Grössen. Gratisversand in der Schweiz ab CHF 50 nach Rabatt. Auch nach Liechtenstein.»
+- **Französisch:** *Mug en céramique « Postauto Horn »*. Beschreibung *Mug en céramique brillante avec le motif « Postauto Horn », en deux tailles. Livraison en Suisse et au Liechtenstein.*
+
+## Abendlauf um 19 Uhr
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Postauto-Horn-Tasse | Die zwei fehlenden französischen Felder für Such- und Linkvorschau im bestätigten LuxeStyle-Shop ergänzt. | Shopify und frische öffentliche Aufrufe bestätigen den französischen Titel und die Beschreibung. Beide Varianten sind zu CHF 16.90 bzw. CHF 19.90 mit Foto und aktivem Kaufknopf sichtbar. Die französische Seite trägt weiterhin `noindex, follow`. [Produktseite](https://luxestyle.ch/fr/products/tasse-postauto-horn) |
+| Metricool | Die Marke mit sechs Kanälen und acht lokale Tagesfenster bis Ende 17.12. geprüft. | Heute aus bestehenden Terminen veröffentlicht: Instagram 2, Facebook 1, TikTok 3, YouTube 2. Für Threads und Pinterest gab es heute keinen Eintrag. Ab 19.04 Uhr heute bis und mit 17.12. fehlen weitere Termine auf allen sechs Kanälen. Im gelesenen Fenster gab es keine Kanal-Doppelung. [YouTube](https://www.youtube.com/shorts/va9UIWx3-tE) · [TikTok](https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375) |
+| Tageszahlen und Klaviyo | Die vorhandene Tagesmessung für 03.–09.12. berücksichtigt. | TikTok 5’799 Views und 29 Interaktionen, Instagram 1’964 Views, Facebook 772 Views. Für Pinterest, YouTube, Threads und die Interaktionen auf Instagram und Facebook ist das Fenster nur teilweise belegt. Klaviyo blockierte die Placed-Order-Metriksuche im früheren Lauf mit `UNAUTHORIZED`. Ein aktueller Flow-Report fehlt. Das sichtbare E-Mail-Feld der französischen Startseite heisst «Adresse e-mail». Der Formularversand und die Zuordnung zu Klaviyo wurden nicht geprüft. |
+| Cascade Modell 1 | Den privaten Drive-Eingang, den unveränderten Medienbestand und das heutige Variantenfoto geprüft. Die Aufnahmeprüfung um Reflexionen von Kamera und Personen ergänzt. | Der Eingang war leer. Die Variante ist für CHF 26.90 kaufbar. Im Foto sind Reflexionen zu sehen. Für den professionellen Master fehlen die drei Originalaufnahmen sowie die Schnitt- und Werberechte. [Referenzfoto](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331) |
+| BFS-UID | Den bezeichneten Gmail-Verlauf geprüft. | Der Verlauf enthält die Ausgangsnachricht. Eine BFS-Antwort zur UID lag um 19.04 Uhr Zürich nicht darin vor. |
+
+Zur Verkaufsfreigabe steht eine bestehende Weiterleitung an. Der alte Yoga-Rückenstab-Link soll auf Deutsch und Französisch die Yoga- und Pilates-Kollektion öffnen. Beide Sprachfassungen der Kollektion waren erreichbar. [Zielkollektion](https://luxestyle.ch/collections/yoga-pilates-zubehoer)
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
