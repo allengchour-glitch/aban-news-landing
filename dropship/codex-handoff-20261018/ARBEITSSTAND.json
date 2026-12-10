@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 393,
-  "updatedAt": "2026-12-10T14:12:39Z",
+  "revision": 394,
+  "updatedAt": "2026-12-10T14:24:30Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51880,6 +51880,20 @@
         "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
         "https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung"
       ]
+    },
+    {
+      "revision": 394,
+      "at": "2026-12-10T14:24:30Z",
+      "summary": "Die vier Variantenlinks des Rizinusöl-Ratgebers sind auf Deutsch und Französisch live. IndexNow nahm die deutsche Ratgeberseite an. Für Nachtlicht und Sportuhr wurden 21 fehlende französische Felder in Shopify ergänzt. Google Merchant zeigte bei der Gegenprüfung noch deutsche Angaben.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/37b0cfe92bbd5262276d728ff3e61c3dde9aae17/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#seo-und-kostenlose-google-produkteintr%C3%A4ge",
+        "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+        "https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+        "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676035416455",
+        "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279439751",
+        "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279472519",
+        "https://luxestyle.ch/fr/products/multifunktionale-sport-armbanduhr-mit-doppeldi-072384?variant=67790129758599"
+      ]
     }
   ],
   "salesGoal": {
@@ -88289,5 +88303,126 @@
       "mobil-fr-cart-check.json": "effd43d2f2bd5c90c02bcfd17980884dd62c1d0c23431ea5a5e73691638d06b0"
     },
     "next": "Nach konkreter Zustimmung den vorbereiteten Ratgeber-Diff gegen die dann gültigen DE-/FR-Quellen abgleichen. Im nächsten vorgesehenen Messfenster die Wirkung des wiederhergestellten Einstiegs prüfen."
+  },
+  "addendum394": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R394_20261210_SEO_MERCHANT]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/37b0cfe92bbd5262276d728ff3e61c3dde9aae17/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#seo-und-kostenlose-google-produkteintr%C3%A4ge",
+      "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+      "https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+      "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676035416455",
+      "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279439751",
+      "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279472519",
+      "https://luxestyle.ch/fr/products/multifunktionale-sport-armbanduhr-mit-doppeldi-072384?variant=67790129758599"
+    ],
+    "article": {
+      "id": "1002487841153",
+      "linksPerLanguage": 4,
+      "order": [
+        "Set",
+        "Bauch",
+        "Nacken",
+        "Set"
+      ],
+      "variants": {
+        "Set": {
+          "id": "66048961446279",
+          "priceCHF": "22.90"
+        },
+        "Bauch": {
+          "id": "66048961347975",
+          "priceCHF": "17.90"
+        },
+        "Nacken": {
+          "id": "66048961544583",
+          "priceCHF": "16.90"
+        }
+      },
+      "publicVariantTargets": 6,
+      "activeBuyControls": true,
+      "indexNow": {
+        "urls": [
+          "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung"
+        ],
+        "httpStatus": 200,
+        "at": "2026-12-10T15:20:43+01:00"
+      },
+      "frRobots": "noindex, follow",
+      "googleIndexingAfterChange": "unknown"
+    },
+    "shopifyFrenchSource": {
+      "nightLight": {
+        "productId": "16617705865607",
+        "newFields": 8,
+        "label": "Couleur",
+        "variantNames": [
+          "Rose",
+          "Violet",
+          "Blanc"
+        ],
+        "priceCHF": "35.90",
+        "ids": [
+          "67676035416455",
+          "67676279439751",
+          "67676279472519"
+        ]
+      },
+      "watch": {
+        "productId": "15453997465985",
+        "newFields": 13,
+        "checkedVariantId": "67790129758599",
+        "publicName": "Blanc / Or rose",
+        "priceCHF": "18.90",
+        "excludedUnverifiedClaims": [
+          "50 m",
+          "widersprüchliche Masse"
+        ]
+      },
+      "readBack": "exact",
+      "frenchProductsRobots": "noindex, follow",
+      "publicBuyControls": true
+    },
+    "merchantCenter": {
+      "atLocalTime": "15.22 Europe/Zurich",
+      "checkedDestination": "FREE_LISTINGS",
+      "country": "CH",
+      "currency": "CHF",
+      "dataSource": "accounts/5797470070/dataSources/10762220830",
+      "nightLight": {
+        "status": "approved",
+        "sourceLastUpdate": "2026-12-09",
+        "observedLanguage": "de"
+      },
+      "watch": {
+        "status": "approved",
+        "sourceLastUpdate": "2026-12-02",
+        "observedLanguage": "de"
+      },
+      "newShopifyTranslationsInFeed": "unbestätigt",
+      "windsorSourceCheck": "Tarifgrenze 9/1",
+      "legacyOffers": {
+        "checked": 3,
+        "idPrefix": "de~CHF_99383214465",
+        "http": 404,
+        "positiveControlSameSource": true,
+        "shopifyState": "DRAFT mit rueckhol"
+      },
+      "accountOrFeedWrites": 0
+    },
+    "frenchJacket": {
+      "currentMainMd5MatchesKnown": true,
+      "mainWriteStatus": "durch Connector gesperrt",
+      "patchStatus": "vorbereitet"
+    },
+    "localEvidenceSha256": {
+      "public-readback.json": "b53bd579146f5346e5e7ac02964b307719bc5be35d9205ed40789d1727604095",
+      "merchant-shop-public.json": "8bcd24d425feac484d51abb7fcbfd3f90dec4d9f6b52f45d9759c1313368a8f6",
+      "quittung-ratgeber-de.json": "5e3f7ae267943ed2f76357cf16538258f532d0aa5d795c33b1c30468661a4023",
+      "de.after.html": "1354e547de98217f5ae1c102e29090ee8be360640e58f8fcd4c7a87b5873bf6c",
+      "fr.after.html": "5491799f540dba08f745b9ecf7b0933ab6283dc4f1d052befae86a8fb891426b"
+    },
+    "next": "Bei der nächsten vorgesehenen Merchant-Gegenprobe die zwei Schweizer Angebote mit den französischen Shopify-Quellen vergleichen. Den Jacken-Patch nur über einen zulässigen Theme-Zugriff weiterführen."
   }
 }
