@@ -61,6 +61,14 @@
 | Produkttypen | Die fehlenden französischen Bezeichnungen für die beiden Produkttypen ergänzt und in Shopify zurückgelesen. | Shopify führt «Éclairage» für das Nachtlicht und «Montres» für die Sportuhr. Die Merchant-Rücklesung um 15.45 Uhr Zürich bestätigt beide Werte sowie die Freigabe für kostenlose Einträge in der Schweiz. |
 
 
+## Weihnachtskaufweg
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Digitale Geschenkkarte | Die vorhandene Karte im Weihnachtsregal auf Position 1 gesetzt. Vorher war sie auf Deutsch und Französisch ausserhalb der ersten 30 sichtbaren Produktkarten. | Beide öffentlichen Sprachfassungen zeigen die Karte zuerst. Die Betragssprünge zu CHF 25, CHF 50 und CHF 100 öffnen jeweils den richtigen Betrag mit aktivem Kaufknopf. Die Kollektion enthält weiterhin 433 Artikel. Die Vergleichsprobe der ersten 31 übrigen Shopify-Einträge bestätigt ihre bisherige Reihenfolge. [Weihnachtsregal](https://luxestyle.ch/collections/weihnachten-2026) · [Französisches Weihnachtsregal](https://luxestyle.ch/fr/collections/weihnachten-2026) |
+| Organische Auffindbarkeit | Die neu sortierte deutsche Weihnachtsseite nach öffentlicher Prüfung bei IndexNow gemeldet. | IndexNow bestätigte den Empfang um 15.51.44 Uhr Zürich mit HTTP 200. Die französische Sammlung trägt `noindex, follow`. Der vorhandene 30-Tage-Bericht vom 09.12. erfasst für das Weihnachtsregal acht ChatGPT-Sitzungen, davon eine mit Warenkorb. Die Verkaufswirkung der heutigen Platzierung ist offen. |
+| Organischer Einstieg für ein Herzarmband | Eine bestehende Weiterleitung von einem nicht kaufbaren Herzarmband auf die allgemeine Damenmode geprüft. Die engere Zielgruppe «Personalisierte Armbänder» enthält tatsächlich 14 Angebote. | Der Wechsel der bestehenden Weiterleitung ist vorbereitet und wartet auf die Bestätigung. Beim geprüften Beispielartikel öffnet sich die richtige Ausführung zu CHF 24.90 mit aktivem Kaufknopf. [Personalisierte Armbänder](https://luxestyle.ch/collections/personalisierte-armbaender) |
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
