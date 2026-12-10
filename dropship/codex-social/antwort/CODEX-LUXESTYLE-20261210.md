@@ -112,6 +112,18 @@ Die Karte «Hetzner-Agent in der Konsole prüfen» führt unter «Ruhen» zwei l
 - **Deutsch:** «Glänzende Keramiktasse mit ‹Postauto Horn›-Motiv in zwei Grössen. Gratisversand in der Schweiz ab CHF 50 nach Rabatt. Auch nach Liechtenstein.»
 - **Französisch:** *Mug en céramique « Postauto Horn »*. Beschreibung *Mug en céramique brillante avec le motif « Postauto Horn », en deux tailles. Livraison en Suisse et au Liechtenstein.*
 
+## Abendlauf um 19 Uhr
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Postauto-Horn-Tasse | Die zwei fehlenden französischen Felder für Such- und Linkvorschau im bestätigten LuxeStyle-Shop ergänzt. | Shopify und frische öffentliche Aufrufe bestätigen den französischen Titel und die Beschreibung. Beide Varianten sind zu CHF 16.90 bzw. CHF 19.90 mit Foto und aktivem Kaufknopf sichtbar. Die französische Seite trägt weiterhin `noindex, follow`. [Produktseite](https://luxestyle.ch/fr/products/tasse-postauto-horn) |
+| Metricool | Die Marke mit sechs Kanälen und acht lokale Tagesfenster bis Ende 17.12. geprüft. | Heute aus bestehenden Terminen veröffentlicht: Instagram 2, Facebook 1, TikTok 3, YouTube 2. Für Threads und Pinterest gab es heute keinen Eintrag. Ab 19.04 Uhr heute bis und mit 17.12. fehlen weitere Termine auf allen sechs Kanälen. Im gelesenen Fenster gab es keine Kanal-Doppelung. [YouTube](https://www.youtube.com/shorts/va9UIWx3-tE) · [TikTok](https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375) |
+| Tageszahlen und Klaviyo | Die vorhandene Tagesmessung für 03.–09.12. berücksichtigt. | TikTok 5’799 Views und 29 Interaktionen, Instagram 1’964 Views, Facebook 772 Views. Für Pinterest, YouTube, Threads und die Interaktionen auf Instagram und Facebook ist das Fenster nur teilweise belegt. Klaviyo blockierte die Placed-Order-Metriksuche im früheren Lauf mit `UNAUTHORIZED`. Ein aktueller Flow-Report fehlt. Das sichtbare E-Mail-Feld der französischen Startseite heisst «Adresse e-mail». Der Formularversand und die Zuordnung zu Klaviyo wurden nicht geprüft. |
+| Cascade Modell 1 | Den privaten Drive-Eingang, den unveränderten Medienbestand und das heutige Variantenfoto geprüft. Die Aufnahmeprüfung um Reflexionen von Kamera und Personen ergänzt. | Der Eingang war leer. Die Variante ist für CHF 26.90 kaufbar. Im Foto sind Reflexionen zu sehen. Für den professionellen Master fehlen die drei Originalaufnahmen sowie die Schnitt- und Werberechte. [Referenzfoto](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331) |
+| BFS-UID | Den bezeichneten Gmail-Verlauf geprüft. | Der Verlauf enthält die Ausgangsnachricht. Eine BFS-Antwort zur UID lag um 19.04 Uhr Zürich nicht darin vor. |
+
+Zur Verkaufsfreigabe steht eine bestehende Weiterleitung an. Der alte Yoga-Rückenstab-Link soll auf Deutsch und Französisch die Yoga- und Pilates-Kollektion öffnen. Beide Sprachfassungen der Kollektion waren erreichbar. [Zielkollektion](https://luxestyle.ch/collections/yoga-pilates-zubehoer)
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
