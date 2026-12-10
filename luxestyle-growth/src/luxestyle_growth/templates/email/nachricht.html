@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ text.subject_a }}</title>
+  <style>
+    body { margin:0; background:#faf8f3; color:#272321; font:16px/1.55 Arial,sans-serif; }
+    main { max-width:560px; margin:24px auto; padding:28px; background:#fff; }
+    h1 { font-size:26px; line-height:1.2; }
+    a { color:#423829; }
+    .aktion { display:inline-block; color:#fff; background:#453c32; padding:10px 16px; }
+    footer { margin-top:32px; border-top:1px solid #ddd3c7; font-size:14px; }
+    @media (max-width:520px) { main { margin:0; padding:20px; } h1 { font-size:23px; } }
+  </style>
+</head>
+<body>
+  <div style="display:none;max-height:0;overflow:hidden">{{ text.preheader }}</div>
+  <main>
+    <p>LuxeStyle CH</p>
+    <h1>{{ text.heading }}</h1>
+    {% for paragraph in text.paragraphs -%}
+    <p>{{ paragraph }}</p>
+    {% endfor -%}
+    <p><a class="aktion" href="{{ target }}">{{ text.cta }}</a></p>
+    {% if voucher -%}
+    <p>Geschenkidee für Weihnachten, Muttertag oder Valentinstag:
+    <a href="{{ voucher.url }}">{{ voucher.title }}</a>.</p>
+    {% endif -%}
+    <footer>
+      <p>Du erhältst diese Nachricht aufgrund deiner bestätigten Anmeldung bei LuxeStyle.
+      <a href="{% raw %}{% unsubscribe_link %}{% endraw %}">Abmelden</a></p>
+      <p><strong>Impressum</strong><br>LuxeStyle CH · {{ owner }}<br>
+      <a href="mailto:{{ contact }}">{{ contact }}</a></p>
+    </footer>
+  </main>
+</body>
+</html>

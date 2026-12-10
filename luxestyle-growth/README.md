@@ -22,3 +22,5 @@ Der Standard ist das aktuelle Verzeichnis. Mit `--arbeitsordner PFAD` lässt sic
 `seo keywords` gruppiert Produkte nach Suchabsicht. `seo inhalte --anzahl 10` zeigt zehn Entwürfe. `seo sitemap-check` prüft den lokalen Sitemap-Datenstand. `--apply` materialisiert die geprüften Entwurfsdateien im Arbeitsordner.
 
 `feeds bauen --ziel alle` zeigt die getrennten Feed-Dateien für Schweiz und Liechtenstein. `feeds validieren --help` erklärt die Prüfung eines bestehenden Exports. Preise sind in CHF. Die Ausgabe umfasst die Zuordnung zum Zielland und die Versand-/Rückgabeangaben für die manuelle Einrichtung.
+
+`email plan` zeigt die lokalen Mail-, Segment- und Formularentwürfe samt Voraussetzungen. `email plan --apply` speichert sie im Arbeitsordner.

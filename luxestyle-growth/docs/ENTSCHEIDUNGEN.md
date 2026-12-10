@@ -19,3 +19,7 @@ Redaktionelle Vorlagen liegen im Python-Paket, damit installierte Wheels sie auc
 ## M5
 
 Jede Quelldatei ist genau einem Markt und einem Ziel zugeordnet. Nur freigegebene Varianten für diesen Markt kommen hinein. Eine fehlende GTIN wird mit belegter Marke und Hersteller-MPN überbrückt. Eine eigene SKU ist keine Hersteller-MPN. Nur die bestätigte Nichtvergabe erlaubt `identifier_exists=false` beziehungsweise die vom Ziel verlangte Darstellung. Ungeklärte Fälle stehen in der Fehlerliste.
+
+## M6
+
+Die Willkommens-, Abbruch- und Rückgewinnungsserien werden lokal als Spezifikation und responsives HTML erzeugt. Der Betreiber kann die Entwürfe in Klaviyo prüfen. Einwilligung und Kaufstatus sind vor jedem einzelnen manuellen Einsatz erneut zu prüfen. Anlassdaten sind freiwillig. Rabattversprechen benötigen eine separat belegte Kalkulation.

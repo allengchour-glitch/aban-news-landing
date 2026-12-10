@@ -10,6 +10,7 @@ from rich.console import Console
 
 from .analyse.cli import app as analyse_app
 from .config import Settings
+from .kanaele.email_flows import app as email_app
 from .kanaele.feeds import app as feeds_app
 from .kanaele.seo_inhalte import app as seo_app
 from .runtime import Options
@@ -23,6 +24,7 @@ app.add_typer(undo_app, name="undo")
 app.add_typer(analyse_app, name="analyse")
 app.add_typer(seo_app, name="seo")
 app.add_typer(feeds_app, name="feeds")
+app.add_typer(email_app, name="email")
 
 @app.callback()
 def configure(
