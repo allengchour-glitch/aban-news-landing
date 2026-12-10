@@ -2459,3 +2459,52 @@ gid://shopify/Product/15493778342273	ok	3-in-1 Faltbare Mückenklatsche mit Lith
 gid://shopify/Product/15497445147009	ok	Drohnen-Rotorblätter für F11S RC
 gid://shopify/Product/15499785339265	nicht-versendbar	Lithium-Akkumulator für Quadrocopter
 gid://shopify/Product/16606217175431	ok	Elektrischer Wimpernkrümmer mit wiederaufladbarem Akku
+gid://shopify/Product/16769389953415	ok	USB-Handwärmer mit Akku und Temperaturstufen
+gid://shopify/Product/15447872831873	nicht-versendbar	10er-Pack LR1130 AG10 Alkaline Knopfzellen
+gid://shopify/Product/15447873028481	nicht-versendbar	CR2032 Lithium Knopfzelle 3V
+gid://shopify/Product/15460701929857	ok	Dayi Lithium-Batterie Dieselpumpe
+gid://shopify/Product/15480285725057	ok	Power Bank mit Schnellladung & integriertem Kabel
+gid://shopify/Product/15481712869761	nicht-versendbar	Kompakte Powerbank mit integriertem Kabel
+gid://shopify/Product/15481840271745	nicht-versendbar	Magnetische Powerbank mit grossem Akku
+gid://shopify/Product/15483936375169	ok	Wasserdichte Outdoor-Solarlampe · Solar oder Batterie
+gid://shopify/Product/15493830476161	nicht-versendbar	Roma 10000 mAh Powerbank
+gid://shopify/Product/15493854757249	nicht-versendbar	Outdoor Solar Powerbank mit Kompass & LED
+gid://shopify/Product/15500439159169	nicht-versendbar	Carbon-Batterien für Spielzeug · 60 Stück
+gid://shopify/Product/15500954829185	nicht-versendbar	Solar Powerbank 20000 mAh mit Schnellladefunktion
+gid://shopify/Product/15501900185985	nicht-versendbar	Powerbank mit 4 USB-Ausgängen, 20000 mAh
+gid://shopify/Product/15509382463873	nicht-versendbar	Mini Powerbank mit LED-Taschenlampe
+gid://shopify/Product/15509400912257	nicht-versendbar	Solar Powerbank mit zwei USB-Anschlüssen
+gid://shopify/Product/16655152120199	ok	Nachtlicht für Schlafzimmer mit eingebaute Batterie
+gid://shopify/Product/16775732691335	ok	Kreatives Bergnachtlicht mit Akku
+gid://shopify/Product/15447566320001	nicht-versendbar	USB Li-ion Ladegerät für 3.7V Akkus
+gid://shopify/Product/15447866900865	ok	Drohnen-Akku-Ladegerät mit USB-Adapter
+gid://shopify/Product/15448957649281	ok	Velo-Frontlicht mit Hupe, 6 Modi, Akku
+gid://shopify/Product/15453743120769	ok	Drohnen-Display-Ständer
+gid://shopify/Product/15481260704129	nicht-versendbar	Powerbank 20000mAh, ultraschlank, Fast Charge
+gid://shopify/Product/15481775391105	nicht-versendbar	Ultradünne Powerbank 20000 mAh
+gid://shopify/Product/15481776308609	nicht-versendbar	Powerbank 20000 mAh mit/ohne Kabel
+gid://shopify/Product/15481839550849	nicht-versendbar	Ultradünne Magnet-Powerbank aus Aluminium
+gid://shopify/Product/15481840664961	nicht-versendbar	Magsafe Power Bank 15W, ultraschlank
+gid://shopify/Product/15491398107521	ok	Bluetooth Over-Ear Kopfhörer mit langer Akkulaufzeit
+gid://shopify/Product/15493319786881	nicht-versendbar	DIY Powerbank Kit für 16x 18650 Akkus
+gid://shopify/Product/15493443453313	ok	Faltbarer Handyhalter mit Powerbank-Gehäuse
+gid://shopify/Product/15493830836609	nicht-versendbar	Powerbank 20000 mAh mit LED-Taschenlampe
+gid://shopify/Product/15493847843201	ok	Kabellose Powerbank für Apple Watch
+gid://shopify/Product/15493854364033	nicht-versendbar	Powerbank für Apple Watch
+gid://shopify/Product/15495066648961	nicht-versendbar	Mini Powerbank mit Digitalanzeige
+gid://shopify/Product/15497567043969	ok	Drohnenpropeller
+gid://shopify/Product/15499156685185	nicht-versendbar	Powerbank 20000 mAh mit LCD-Anzeige
+gid://shopify/Product/15499444322689	nicht-versendbar	Mini LCD Powerbank 10 000 mAh mit Display
+gid://shopify/Product/15500346622337	ok	Weisser Quadrocopter
+gid://shopify/Product/15501899989377	nicht-versendbar	Kabellose Powerbank ohne Clip
+gid://shopify/Product/15502591525249	nicht-versendbar	Mini-Handwärmer & Powerbank
+gid://shopify/Product/15502661190017	nicht-versendbar	Mini-Powerbank für Apple Watch
+gid://shopify/Product/16608566739335	ok	Stromadapter 18 V für Lithiumbatterien
+gid://shopify/Product/16617701081479	ok	Tischlampe mit Akku und Nachtlicht
+gid://shopify/Product/16732012806535	nicht-versendbar	Batterie-Set 20 Stück 1,5 V (alkalisch)
+gid://shopify/Product/16734411915655	ok	Lanternenfigur Fisch – Handlampe mit Batterie
+gid://shopify/Product/16767170118023	ok	LED-Tannenzweig-Arrangement · mit Batteriebox
+gid://shopify/Product/15447564222849	nicht-versendbar	USB-Ladegerät für 18650 Li-ion Akkus
+gid://shopify/Product/15447564714369	nicht-versendbar	E88-E99 Ersatzakku 3er-Set
+gid://shopify/Product/15448930255233	ok	Kabelloser Anionen-Glättkamm mit Akku
+gid://shopify/Product/15452683010433	ok	Mini-Drone mit Gestensensorik
