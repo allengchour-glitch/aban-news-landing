@@ -1,3 +1,9 @@
+# R396 · Gutschein in der Weihnachtskollektion zuerst sichtbar · 10.12.2026
+
+Der bereits enthaltene digitale LuxeStyle-Gutschein steht jetzt auf Deutsch und Französisch an erster Stelle der Weihnachtskollektion. Alle sechs Kaufwege für CHF 25, 50 und 100 waren öffentlich erreichbar und kaufbar. Der bestehende ChatGPT-Bericht vom 09.12. ordnete dieser Kollektion über 30 Tage acht Sitzungen zu, davon eine mit Warenkorb. Für die heutige Änderung liegt kein Verkaufsnachweis vor. Der deutsche Link wurde von IndexNow angenommen. Offen sind die fehlgeleiteten Herzarmband- und Adventskalender-Einstiege. [Tagesprotokoll](TAGESPROTOKOLL.md) · [Weihnachtskollektion DE](https://luxestyle.ch/collections/weihnachten-2026) · [Weihnachtskollektion FR](https://luxestyle.ch/fr/collections/weihnachten-2026) · [Beleg zum Weihnachtskaufweg](https://github.com/allengchour-glitch/aban-news-landing/blob/af259770db71c95ced17b3550844817f38de49ed/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#weihnachtskaufweg)
+
+[LUXESTYLE_R396_20261210_WEIHNACHTSKOLLEKTION]
+
 # R395 · Französische Felder bei zwei Schweizer Merchant-Angeboten bestätigt · 10.12.2026
 
 Drei fehlende französische Quellwerte in Shopify ergänzt. Google Merchant zeigte am 10.12. um 15.45.23 Uhr Zürich die korrigierte Nachtlichtfarbe «Blanc» und die Produkttypen «Éclairage» und «Montres». Beide konkreten Angebote waren für kostenlose Schweizer Produkteinträge freigegeben. Das weisse Nachtlicht kostet CHF 35.90, die weiss-roségoldene Sportuhr CHF 18.90. Google meldete bei diesen beiden Angeboten keine Artikelprobleme. Der Einzelabgleich ist abgeschlossen. [Tagesprotokoll](TAGESPROTOKOLL.md) · [Nachtlicht](https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279472519) · [Sportuhr](https://luxestyle.ch/fr/products/multifunktionale-sport-armbanduhr-mit-doppeldi-072384?variant=67790129758599)

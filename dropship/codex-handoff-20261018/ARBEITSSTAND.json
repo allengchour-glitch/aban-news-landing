@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 395,
-  "updatedAt": "2026-12-10T14:47:00Z",
+  "revision": 396,
+  "updatedAt": "2026-12-10T14:53:08Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51904,6 +51904,17 @@
         "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279472519",
         "https://luxestyle.ch/fr/products/multifunktionale-sport-armbanduhr-mit-doppeldi-072384?variant=67790129758599"
       ]
+    },
+    {
+      "revision": 396,
+      "at": "2026-12-10T14:53:08Z",
+      "summary": "Der bereits enthaltene digitale LuxeStyle-Gutschein steht jetzt auf Deutsch und Französisch an erster Stelle der Weihnachtskollektion. Alle sechs Kaufwege für CHF 25, 50 und 100 waren öffentlich erreichbar und kaufbar.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/af259770db71c95ced17b3550844817f38de49ed/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#weihnachtskaufweg",
+        "https://luxestyle.ch/collections/weihnachten-2026",
+        "https://luxestyle.ch/fr/collections/weihnachten-2026",
+        "https://luxestyle.ch/products/luxestyle-gutschein"
+      ]
     }
   ],
   "salesGoal": {
@@ -88607,5 +88618,114 @@
     },
     "openScope": "Die Stichprobe umfasst nur diese beiden Varianten für kostenlose Produkteinträge in der Schweiz. Eine Auslieferung oder ein Kauf ist damit nicht nachgewiesen.",
     "next": "Den Einzelabgleich für diese beiden Angebote abschliessen. Weitere Produkte erst bei einem eigenen aktuellen Befund prüfen."
+  },
+  "addendum396": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R396_20261210_WEIHNACHTSKOLLEKTION]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/af259770db71c95ced17b3550844817f38de49ed/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#weihnachtskaufweg",
+      "https://luxestyle.ch/collections/weihnachten-2026",
+      "https://luxestyle.ch/fr/collections/weihnachten-2026",
+      "https://luxestyle.ch/products/luxestyle-gutschein"
+    ],
+    "collection": "gid://shopify/Collection/687523266945",
+    "movedProduct": "gid://shopify/Product/16742376538503",
+    "change": "Ein bestehendes Produkt auf Position 1 verschoben.",
+    "countBeforeAndAfter": 433,
+    "relativePreviousFirst31Verified": true,
+    "publicVariantChecks": [
+      {
+        "collection": "https://luxestyle.ch/collections/weihnachten-2026",
+        "lang": "de",
+        "target": "https://luxestyle.ch/collections/weihnachten-2026/products/luxestyle-gutschein",
+        "variants": [
+          {
+            "price": "25.00",
+            "variant": "68338120491399",
+            "button": true,
+            "url": "https://luxestyle.ch/collections/weihnachten-2026/products/luxestyle-gutschein?variant=68338120491399"
+          },
+          {
+            "price": "50.00",
+            "variant": "68338120524167",
+            "button": true,
+            "url": "https://luxestyle.ch/collections/weihnachten-2026/products/luxestyle-gutschein?variant=68338120524167"
+          },
+          {
+            "price": "100.00",
+            "variant": "68338120556935",
+            "button": true,
+            "url": "https://luxestyle.ch/collections/weihnachten-2026/products/luxestyle-gutschein?variant=68338120556935"
+          }
+        ]
+      },
+      {
+        "collection": "https://luxestyle.ch/fr/collections/weihnachten-2026",
+        "lang": "fr",
+        "target": "https://luxestyle.ch/fr/collections/weihnachten-2026/products/luxestyle-gutschein",
+        "variants": [
+          {
+            "price": "25.00",
+            "variant": "68338120491399",
+            "button": true,
+            "url": "https://luxestyle.ch/fr/collections/weihnachten-2026/products/luxestyle-gutschein?variant=68338120491399"
+          },
+          {
+            "price": "50.00",
+            "variant": "68338120524167",
+            "button": true,
+            "url": "https://luxestyle.ch/fr/collections/weihnachten-2026/products/luxestyle-gutschein?variant=68338120524167"
+          },
+          {
+            "price": "100.00",
+            "variant": "68338120556935",
+            "button": true,
+            "url": "https://luxestyle.ch/fr/collections/weihnachten-2026/products/luxestyle-gutschein?variant=68338120556935"
+          }
+        ]
+      }
+    ],
+    "trafficExistingSnapshot": {
+      "at": "2026-12-09T16:48Z",
+      "days": 30,
+      "page": "/collections/weihnachten-2026",
+      "sessions": 8,
+      "sessionsWithCart": 1,
+      "todaysEffect": null
+    },
+    "indexnow": {
+      "url": "https://luxestyle.ch/collections/weihnachten-2026",
+      "at": "2026-12-10T14:51:44+00:00",
+      "http": 200,
+      "fr": "noindex, nicht gemeldet",
+      "indexed": null
+    },
+    "redirectFindings": [
+      {
+        "from": "/products/personalisiertes-herz-armband-fur-damen-604000",
+        "target": "/collections/damen-mode",
+        "state": "engeres Ziel personalisierte Armbänder wartet auf Einzelbestätigung"
+      },
+      {
+        "from": "/collections/adventskalender",
+        "target": "/collections/bestseller",
+        "locales": [
+          "de",
+          "fr"
+        ],
+        "state": "geprüft und offen"
+      }
+    ],
+    "socialExistingPostsAt1548Zurich": {
+      "youtube1605": "PENDING",
+      "tiktok1805": "PENDING",
+      "newBioGap": false
+    },
+    "localEvidenceSha256": {
+      "geschenk-public.json": "87bd785c2836e8a329e4cd67491853c6fab3c6446869cb0768c2a8394082a30e",
+      "geschenkkarte-vor-sortierung.json": "6045beeed873df704fee1dab103d53f9b45e37fab034db31e191f455980592c5",
+      "quittung-weihnachten-de.json": "625ccfb7c72b8d177184bb10aabc6a2f0005d16b784180d2ac504b59e3ba3d96"
+    }
   }
 }
