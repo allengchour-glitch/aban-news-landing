@@ -1,8 +1,16 @@
 {
- "stand": "2026-12-09T04:14Z",
+ "stand": "2026-12-10T00:19Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
+  [
+   "#1054",
+   3
+  ],
+  [
+   "#1053",
+   3
+  ],
   [
    "#1052",
    5
@@ -42,18 +50,10 @@
   [
    "#1041",
    3
-  ],
-  [
-   "#1040",
-   2
-  ],
-  [
-   "#1039",
-   9
   ]
  ],
- "median": 3.5,
- "p80": 5.0,
+ "median": 3.0,
+ "p80": 4.800000000000001,
  "empfohlen": 5,
  "zu_frueh": false,
  "ch_lager_profil": {
@@ -67,7 +67,7 @@
    "profile": [
     "General profile"
    ],
-   "anzahl": 57422
+   "anzahl": 58075
   }
  },
  "ch_lager_im_asien_profil": false,

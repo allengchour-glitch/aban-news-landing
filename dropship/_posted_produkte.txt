@@ -892,3 +892,6 @@ slug:usb-gesichtsburste-mit-silikonborsten-3ff786
 slug:cjreel-2862ee0b-25a9-4863-8e1f-e29af8f5364b
 pid:16775793181063
 slug:wc-burste-mit-halterung-stehend-oder-wandhange-f5364b
+name:eieraufbewahrungsboxmitschublade
+pid:16775749927303
+slug:eier-aufbewahrungsbox-mit-schublade
