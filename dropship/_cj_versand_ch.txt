@@ -2365,3 +2365,30 @@ gid://shopify/Product/15495067599233	nicht-versendbar	Powerbank-Schlüsselanhän
 gid://shopify/Product/15498670473601	ok	X13 Quadcopter Fernbedienungs-Helikopter
 gid://shopify/Product/15500968427905	ok	Ventilator mit Farblicht, Akku
 gid://shopify/Product/16775379550599	ok	Kabelloser Akku-Schraubenzieher 3,6 V
+gid://shopify/Product/15480432394625	ok	Schaumstoff-Drohne mit Schwerkraft-Illusion
+gid://shopify/Product/15481799344513	nicht-versendbar	20000 mAh Powerbank mit Digitalanzeige
+gid://shopify/Product/15493319360897	nicht-versendbar	Solar Powerbank Tasche für Outdoor Handy-Ladung
+gid://shopify/Product/15495396589953	nicht-versendbar	20000mAh Powerbank mit 22.5W Super Rapid Charging
+gid://shopify/Product/15500955386241	nicht-versendbar	Powerbank für iPhone – Cartoon Design
+gid://shopify/Product/16652949815687	ok	60W Lithium-Batterie-Ladestation mit 6A Ausgang
+gid://shopify/Product/16732275507591	ok	Nachttisch-Lampe mit Stoffschirm und Akku
+gid://shopify/Product/15493318803841	nicht-versendbar	ZMI Purple Rice 10000 mAh Powerbank
+gid://shopify/Product/15496264745345	ok	Lithium-Ionen Akku-Ladegerät 14.4V/18V
+gid://shopify/Product/15496428552577	ok	RC Mini-Drohne Stunt Quadcopter
+gid://shopify/Product/15497378201985	ok	Akku-Ladegerät für Ni-Cd/Ni-MH Zellen 7.2-18V
+gid://shopify/Product/15497447473537	ok	2-in-1 Akku Glätt- und Lockenbürste
+gid://shopify/Product/15497472377217	ok	Slim Powerbank 10000 mAh
+gid://shopify/Product/15498668409217	ok	L101 UFO Mini-Drohne mit Infrarot-Sensor
+gid://shopify/Product/15500904759681	ok	DIY Qi Wireless Powerbank Kit
+gid://shopify/Product/16617702687111	ok	Akkuschrauber-Set mit Mikro-USB-Ladefunktion
+gid://shopify/Product/16732275868039	ok	LED Tischlampe mit wiederaufladbarer Batterie
+gid://shopify/Product/15449425117569	ok	Elektrischer Wasserdispenser mit USB-Akku
+gid://shopify/Product/15481394135425	nicht-versendbar	Powerbank mit 10'000 mAh und Schnellladefunktion
+gid://shopify/Product/15481776210305	nicht-versendbar	Fashion Ultra-thin Mini Powerbank 10000 mAh
+gid://shopify/Product/15481839157633	nicht-versendbar	Power Bank PD20W Dual Port, 10000 mAh
+gid://shopify/Product/15493830410625	nicht-versendbar	Pinsheng Digital Power Bank mit Dual USB
+gid://shopify/Product/15500904464769	nicht-versendbar	Grosse Powerbank mit Spiegelglas
+gid://shopify/Product/15502533984641	nicht-versendbar	Smarter Outdoor-Lautsprecher mit Powerbank
+gid://shopify/Product/15524898636161	ok	GPS-Chip für Drohnen
+gid://shopify/Product/16603469054343	ok	Rundes Nachtlicht mit Akku und warmem Licht
+gid://shopify/Product/15478612263297	nicht-versendbar	Dimmbare USB Tischleuchte, Akkubetrieben
