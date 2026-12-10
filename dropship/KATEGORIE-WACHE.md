@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-10T11:02Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-10T13:09Z
 
-Aktive gescannt: 93 · ohne Kategorie: 93 · heute gesetzt: 60 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 55 · ohne Kategorie: 55 · heute gesetzt: 22 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- schwarze-herrenarmbanduhr-mit-3d-dragon-engrav-4933d4 · Uhren → Apparel & Accessories > Jewelry > Watches
-- leichte-herren-casual-sneaker-aus-mikrofaser-013568 · Herrenschuhe → Apparel & Accessories > Shoes
-- quarzuhr-mit-edelstahlarmband-45-mm-cdf9e5 · Uhren → Apparel & Accessories > Jewelry > Watches
-- herren-sneaker-mit-stahlkappe-schnurfrei-753408 · Herrenschuhe → Apparel & Accessories > Shoes
-- leuchtende-wasserdichte-quarzuhr-mit-metallban-606700 · Uhren → Apparel & Accessories > Jewelry > Watches
+- silikon-armbanduhren-mit-farbwechsel-12-mm-034944 · Uhren → Apparel & Accessories > Jewelry > Watches
+- atmungsaktive-herren-casual-schuhe-905408 · Herrenschuhe → Apparel & Accessories > Shoes
+- armbanduhr-32-mm-edelstahl-50-m-wasserdicht-102528 · Uhren → Apparel & Accessories > Jewelry > Watches
+- smartwatch-mit-herzfrequenz-und-sauerstoffmess-970880 · Uhren → Apparel & Accessories > Jewelry > Watches
+- business-quarz-uhr-mit-blauem-stahlarmband-766464 · Uhren → Apparel & Accessories > Jewelry > Watches
 
