@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-09T09:39Z",
+ "zeit": "2026-12-10T09:41Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -84,13 +84,13 @@
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 462,
+   "produkte": 465,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
    "handle": "sub-aroma-diffuser",
    "woerter": 52,
-   "produkte": 305,
+   "produkte": 310,
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
   },
   {
@@ -108,7 +108,7 @@
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 173,
+   "produkte": 174,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
