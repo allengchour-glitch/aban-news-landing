@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 406,
-  "updatedAt": "2026-12-10T18:49:43Z",
+  "revision": 407,
+  "updatedAt": "2026-12-10T19:03:35Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -52024,6 +52024,18 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/betreiber-seite/items.json",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-zu-kaufmessung-und-microsoft"
       ]
+    },
+    {
+      "revision": 407,
+      "at": "2026-12-10T19:03:35Z",
+      "summary": "Die Repo-Klickliste verhindert jetzt einen irrtümlichen Erledigt-Haken bei einer leeren Index-Runde. Die Trustpilot-Karte verweist auf den offiziellen Verwaltungsweg. Die Veröffentlichung der neuen Fassung im privaten Claude-Artefakt bleibt offen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/ae3dba224a0c2d4d8d3aa93cc08437e01f2eca0e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-zur-index-runde-und-zu-trustpilot",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/ae3dba224a0c2d4d8d3aa93cc08437e01f2eca0e/automation/betreiber_seite/klickliste_bauen.py",
+        "https://help.trustpilot.com/s/article/Automatic-Feedback-Service-FAQ?language=en_US",
+        "https://github.com/allengchour-glitch/aban-news-landing/commit/eae5df794982715f6a1bfda0ecd916bd9ffba6bd",
+        "https://luxestyle.ch/products/thermo-strumpfhose-mit-fleece-futter-065536"
+      ]
     }
   ],
   "salesGoal": {
@@ -89568,5 +89580,71 @@
       "dailyIndexRecordChanged": false
     },
     "watchProposals": "Separater Freigabevorgang aus R405 offen."
+  },
+  "addendum407": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Abendlaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R407_20261210_INDEX_TRUSTPILOT]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/ae3dba224a0c2d4d8d3aa93cc08437e01f2eca0e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-zur-index-runde-und-zu-trustpilot",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/ae3dba224a0c2d4d8d3aa93cc08437e01f2eca0e/automation/betreiber_seite/klickliste_bauen.py",
+      "https://help.trustpilot.com/s/article/Automatic-Feedback-Service-FAQ?language=en_US",
+      "https://github.com/allengchour-glitch/aban-news-landing/commit/eae5df794982715f6a1bfda0ecd916bd9ffba6bd",
+      "https://luxestyle.ch/products/thermo-strumpfhose-mit-fleece-futter-065536"
+    ],
+    "operatorCommit": "ae3dba224a0c2d4d8d3aa93cc08437e01f2eca0e",
+    "verifiedOperatorBlobs": {
+      "automation/betreiber_seite/klickliste_bauen.py": "967641416e88ec8eca78ba3c261ecbc67c21a3af",
+      "dropship/betreiber-seite/items.json": "c7066fa618a0ea2dee4dd4c28a283ef9aeb2741d",
+      "dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md": "31acee423c949b92700ced8d0ea9df22f359db16"
+    },
+    "indexCard": {
+      "reproducedPriorBug": "Erledigt-Haken bei null geladenen Links möglich",
+      "requiresValidDateAndLinks": true,
+      "withoutRoundCheckbox": false,
+      "withoutRoundAddsToTotal": false,
+      "showsRoundDate": true,
+      "datedIdsCompatible": true,
+      "mobileBrowserStatesTested": 7,
+      "browser": "Chromium",
+      "testBackend": "Nachgebildete Datenbank",
+      "cardCount": 13,
+      "stableIdsAndOrder": true,
+      "privateArtifactRepublished": false,
+      "testScriptSha256": "7eb750b056cdb0c98651420b7d634d437857713b8d3efc139ebbb6e0be2df900",
+      "generatedHtmlSha256": "d7c88933d970b1e4d153b4ba099b76e5aaed45349818d586228958de792c169d"
+    },
+    "trustpilot": {
+      "officialAfsHelp": "https://help.trustpilot.com/s/article/Automatic-Feedback-Service-FAQ?language=en_US",
+      "sharingUniqueAddressInChatRequested": false,
+      "rotationVerified": false,
+      "sent": false
+    },
+    "priorPrintfulCard": {
+      "sourceCommit": "eae5df794982715f6a1bfda0ecd916bd9ffba6bd",
+      "contacted": false,
+      "currentCarrierStatus": "unbekannt"
+    },
+    "leggings": {
+      "product": "15450828898689",
+      "status": "ACTIVE",
+      "url": "https://luxestyle.ch/products/thermo-strumpfhose-mit-fleece-futter-065536",
+      "observedGenericTable": "Futter Fleece",
+      "evidenceByGrams": {
+        "80": {
+          "fleece": false,
+          "priceCHF": "14.90"
+        },
+        "220": {
+          "fleece": true
+        },
+        "300": {
+          "fleece": true
+        }
+      },
+      "shopCorrection": "Entwurf",
+      "applied": false,
+      "proposedSingleCell": "80 g ohne Fleece. 220 g und 300 g mit Fleece."
+    }
   }
 }

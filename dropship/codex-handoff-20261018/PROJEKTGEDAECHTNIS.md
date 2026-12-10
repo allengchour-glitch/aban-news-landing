@@ -1,3 +1,9 @@
+# R407 · Index-Karte und Trustpilot-Anleitung · 10.12.2026
+
+Die Repo-Klickliste verhindert jetzt einen irrtümlichen Erledigt-Haken bei einer leeren Index-Runde. Die Trustpilot-Karte verweist auf den offiziellen Verwaltungsweg. Die Veröffentlichung der neuen Fassung im privaten Claude-Artefakt bleibt offen. Bei der Thermo-Strumpfhose bleibt die Korrektur der pauschalen Futterangabe offen. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/ae3dba224a0c2d4d8d3aa93cc08437e01f2eca0e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-zur-index-runde-und-zu-trustpilot) · [Thermo-Strumpfhose](https://luxestyle.ch/products/thermo-strumpfhose-mit-fleece-futter-065536) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R407_20261210_INDEX_TRUSTPILOT]
+
 # R406 · Kaufmessung und Microsoft-Kontovergleich in der Klickliste · 10.12.2026
 
 Die Repo-Klickliste enthält zwei korrigierte Anleitungen. Die Kaufmessung wird mit dem bestehenden Shopify-Pixel geprüft. Bei Microsoft steht zuerst der Kontovergleich an. Die aktuelle HTML-Fassung wurde bei 390 × 844 Pixeln im Browser geprüft. Öffentlich dokumentiert sind nur der Kennungsunterschied und der offene Checkout-Nachweis. Der Kontovergleich bei Microsoft sowie die Veröffentlichung der privaten Claude-Seite bleiben offen. [Klickliste](https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/betreiber-seite/items.json) · [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/548c111b02b715dd6d3074ed638221b3406726d7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-zu-kaufmessung-und-microsoft)
