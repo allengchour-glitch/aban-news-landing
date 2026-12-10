@@ -10,6 +10,7 @@ from rich.console import Console
 
 from .analyse.cli import app as analyse_app
 from .config import Settings
+from .kanaele.anzeigen_entwuerfe import app as anzeigen_app
 from .kanaele.bewertungen import app as bewertungen_app
 from .kanaele.email_flows import app as email_app
 from .kanaele.empfehlung import app as empfehlung_app
@@ -35,6 +36,7 @@ app.add_typer(empfehlung_app, name="empfehlung")
 app.add_typer(bewertungen_app, name="bewertungen")
 app.add_typer(outreach_app, name="outreach")
 app.add_typer(lokal_app, name="lokal")
+app.add_typer(anzeigen_app, name="anzeigen")
 
 @app.callback()
 def configure(

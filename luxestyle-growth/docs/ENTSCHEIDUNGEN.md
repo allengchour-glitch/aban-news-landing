@@ -39,3 +39,7 @@ Der private Bearbeitungsstand einer Einladung liegt in der lokalen SQLite. Ausse
 ## M10
 
 Öffentliche Organisationsseiten und die Eignung für eine Zusammenarbeit werden manuell geprüft. Recherchevorlagen enthalten keine gesammelten persönlichen Adressen. Der Betreiber entscheidet für jeden Entwurf und jede Plattform einzeln. Der Standort Belp belegt die Unternehmensadresse. Eine Berechtigung für ein Google-Unternehmensprofil erfordert einen zusätzlichen Beleg für persönlichen Kundenkontakt.
+
+## M11
+
+Kampagnen werden ausschliesslich als lokale Textdateien vorbereiteter Anzeigen ausgegeben. Jeder Entwurf enthält den pausierten Status und den Freigabehinweis. Der Break-even-ROAS ergibt sich aus nachvollziehbarem Nettoumsatz und Deckungsbeitrag vor Werbung. Ein unvollständiger Kostennachweis lässt den konkreten Budgetvorschlag offen.

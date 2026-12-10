@@ -32,3 +32,5 @@ Der Standard ist das aktuelle Verzeichnis. Mit `--arbeitsordner PFAD` lässt sic
 `bewertungen planen` prüft auf dem lokalen Datenstand Zustellung, Einwilligung, Wartezeit und den bisherigen Einladungsstatus. Der Entwurf enthält die manuelle BCC-Anweisung. Die privaten Bestellbezüge verbleiben im lokalen Journal.
 
 `outreach liste` erzeugt Recherchevorlagen für die Schweiz mit Entwurfstexten zur manuellen Freigabe. `lokal` zeigt das Presseprofil aus Belp und die Voraussetzungen für lokale Einträge.
+
+`anzeigen entwurf --kanal google` zeigt eine pausierte Kampagnenskizze. Weitere Ziele sind microsoft, meta und tiktok. Mit `--apply` entsteht eine Datei unter `campaigns/`. Die Kosteneingaben für einen bezifferten Vorschlag stehen in der Befehlshilfe.
