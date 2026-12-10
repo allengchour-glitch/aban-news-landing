@@ -13,6 +13,12 @@ Auswertung vom 10. Dezember 2026 für die 30 abgeschlossenen Tage vom 10. Novemb
 
 Für den Wickel gab es vor den Änderungen Bestellungen mit organischer Zuordnung über Google und ChatGPT. Der bestehende Ratgeber führte in beiden Sprachen auf eine kaufbare Ausführung. Ob die neuen Variantenlinks zusätzliche Käufe bringen, lässt sich erst mit einem späteren Vergleich untersuchen.
 
+## Ergänzung vom Mittag
+
+Beim Baggerlader JCB 4CX (CHF 48.90) nennt der deutsche Suchtext jetzt Frontschaufel, Fahrersitz und Heckbagger. Bei der Weihnachtslichterkette (CHF 16.90) ist die falsche Farbtemperatur von 0,2 K entfernt. IndexNow nahm beide deutschen Adressen um 12.06 Uhr mit HTTP 200 an. Die Indexierung ist offen.
+
+Die gefütterte Jacke hat auf Französisch neu einen Produkttitel, eine Beschreibung und beide Suchfelder. Dunkelkhaki ist über die Variantenlinks in S für CHF 39.90 und M für CHF 41.90 bestellbar. Die französische Seite weist Suchmaschinen per `noindex` an, sie aus dem Index zu lassen. [Grösse S](https://luxestyle.ch/fr/products/gefutterte-jacke-mit-farbblocken-639300?variant=67737638044039) · [Grösse M](https://luxestyle.ch/fr/products/gefutterte-jacke-mit-farbblocken-639300?variant=67737638076807)
+
 ## Was die 30-Tage-Recherche ergibt
 
 Der kostenlose Lauf des offiziellen last30days-Skills, Version 4.10.0, untersuchte Reddit und Hacker News. Von drei Rohfunden erfüllte keiner die Relevanzkriterien. Die Stichprobe liefert keinen Beleg für ein aktuell besonders gefragtes Dropshipping-Produkt in CH oder LI. Für die Produktauswahl gab deshalb die tatsächliche Bestellzuordnung im Shop den Ausschlag. Schweizer Suchanfragen und Impressionen aus der Search Console waren in diesem Lauf nicht verfügbar. [Skill und geprüfter Stand](https://github.com/mvanhorn/last30days-skill/tree/25debda4f47f1ed9b5e8d65858a7fe7322492413/skills/last30days)
