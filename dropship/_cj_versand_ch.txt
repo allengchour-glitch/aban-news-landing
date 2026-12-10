@@ -2357,3 +2357,4 @@ gid://shopify/Product/15495591428481	ok	Schaumstoff Drohne mit LED und Fernsteue
 gid://shopify/Product/15498672505217	ok	Mini Drohne mit Fernsteuerung
 gid://shopify/Product/16778211262855	ok	Amphibien-RC-Drohne und Rennauto 2-in-1
 gid://shopify/Product/15460659233153	ok	Mini-Drohne
+gid://shopify/Product/15466887020929	ok	Faltbare Quadcopter Drohne mit 4K Kamera
