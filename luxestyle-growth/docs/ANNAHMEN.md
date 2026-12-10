@@ -10,3 +10,7 @@ Ein geschütztes Tag schliesst das ganze Produkt aus der redaktionellen Fokuslis
 ## Kostenlose Produktfeeds
 
 Die Lieferdauer für LI ist in Kalendertagen angegeben. Ein Import erfolgt pro Land und benötigt die passenden Konto-Versandregeln. Unbekannte Versandpreise lassen sich erst anhand der hinterlegten Regeln bestätigen. Die Beispielkataloge werden im Manifest als synthetisch gekennzeichnet. Beim Bauen zählt jede geprüfte Variante einmal zur Laufgrenze, unabhängig von der Zahl der Zieldateien.
+
+## Empfehlungsprogramm
+
+`MIN_MARGE` ist der geforderte Anteil am Nettoerlös nach Vorteil und belegten Kosten. Ohne Konfigurationswert gilt die reine Kostendeckung als Mindestgrenze. Für die Vorstellung beim Betreiber werden beide Vorteile belastet. Ein positives Ergebnis ist nur innerhalb der ausgewiesenen Artikel- und Kostenannahmen gültig. Gleiche oder ungeklärte Kontaktangaben führen zur manuellen Prüfung. Die Adressnormalisierung deckt gebräuchliche CH-Schreibweisen ab. Die Identität prüft der Betreiber separat.

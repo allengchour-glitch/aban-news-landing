@@ -27,3 +27,7 @@ Die Willkommens-, Abbruch- und Rückgewinnungsserien werden lokal als Spezifikat
 ## M7
 
 Social-Entwürfe bleiben bis zur manuellen Prüfung von Bild, Film und Rechten als Draft markiert. Instagram und TikTok erhalten eigene UTM-Parameter. In Captions führt der Aufruf über das bestätigte Bio-Ziel. Eine Lücke wird im Kalender ausgewiesen, falls eine Wiederholung im Sperrzeitraum oder ein unbelegter Beitrag nötig wäre.
+
+## M8
+
+Die Berechnung erstellt eine lokale Rabattcode-Spezifikation. Das Konzept beschränkt die Einlösung auf das kalkulierte Sortiment, den ersten bezahlten Kauf und belegte, unterschiedliche Haushalte. Der Betreiber gibt die tatsächlichen Einmalkennungen frei. Rohwerte für den Adressabgleich sind ausschliesslich für den lokalen Vergleich vorgesehen.
