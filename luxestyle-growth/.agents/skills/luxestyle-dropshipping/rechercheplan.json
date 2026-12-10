@@ -1,0 +1,14 @@
+{
+  "intent": "how_to",
+  "freshness_mode": "evergreen_ok",
+  "cluster_mode": "workflow",
+  "subqueries": [
+    {
+      "label": "primary",
+      "search_query": "Swiss online shopping",
+      "ranking_query": "organic dropshipping purchases Switzerland Liechtenstein ecommerce free listings high purchase intent",
+      "sources": ["reddit", "hackernews"],
+      "weight": 1.0
+    }
+  ]
+}
