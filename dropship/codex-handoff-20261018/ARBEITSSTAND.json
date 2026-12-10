@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 391,
-  "updatedAt": "2026-12-10T13:29:26Z",
+  "revision": 392,
+  "updatedAt": "2026-12-10T14:05:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51848,6 +51848,22 @@
         "https://github.com/allengchour-glitch/aban-news-landing/commit/2f5a3c521090bca55ee79e646baaf96651c5302c",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/3dda5f39e15429b96fd4f8318a9b7ee3757878be/automation/lib/kanal_sperren.mjs"
       ]
+    },
+    {
+      "revision": 392,
+      "at": "2026-12-10T14:05:41Z",
+      "summary": "Acht fehlende französische Felder für zwei Plüschtiere ab Schweizer Lager ergänzt. Den im TikTok-Termin beworbenen Weinglashalter im Bio-Regal an erster Stelle verlinkt. Alle vier öffentlichen Bio-Zugänge führten zur kaufbaren Variante zu CHF 36.90.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e04025061dd070e6d7a9f7d7e9246895da5b9974/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#fortsetzung-um-15-uhr",
+        "https://luxestyle.ch/fr/products/plusch-alligator-fga88595?variant=55971000287617",
+        "https://luxestyle.ch/fr/products/liegender-pluschwolf-fga87797?variant=55971000091009",
+        "https://luxestyle.ch/tt",
+        "https://luxestyle.ch/fr/tt",
+        "https://luxestyle.ch/ig",
+        "https://luxestyle.ch/fr/ig",
+        "https://luxestyle.ch/sitemap.xml",
+        "https://luxestyle.ch/fr/sitemap_pages_1.xml?from=697899417985&to=767570706823"
+      ]
     }
   ],
   "salesGoal": {
@@ -88031,5 +88047,125 @@
       "youtube": "Vorhandener Termin für 16.05 Uhr Zürich aus R390, Auslieferung im Nachtrag offen."
     },
     "next": "Am bestehenden YouTube-Eintrag um 16.05 Uhr die kanalbezogene Auslieferung prüfen. Vor einem neuen Hoi-Pin Historie und Publikationsbeleg zum konkreten Bild klären."
+  },
+  "addendum392": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R392_20261210_NACHTRAG]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/e04025061dd070e6d7a9f7d7e9246895da5b9974/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#fortsetzung-um-15-uhr",
+      "https://luxestyle.ch/fr/products/plusch-alligator-fga88595?variant=55971000287617",
+      "https://luxestyle.ch/fr/products/liegender-pluschwolf-fga87797?variant=55971000091009",
+      "https://luxestyle.ch/tt",
+      "https://luxestyle.ch/fr/tt",
+      "https://luxestyle.ch/ig",
+      "https://luxestyle.ch/fr/ig",
+      "https://luxestyle.ch/sitemap.xml",
+      "https://luxestyle.ch/fr/sitemap_pages_1.xml?from=697899417985&to=767570706823"
+    ],
+    "giftGuideIndex": {
+      "pageHandles": [
+        "geschenkkarte-schweiz",
+        "last-minute-geschenkideen-2026",
+        "weihnachtsgeschenke-last-minute"
+      ],
+      "deAndFrSitemapEntries": 6,
+      "bothLocalesHttp200": true,
+      "bidirectionalHreflang": true,
+      "selfCanonicals": true,
+      "indexStatus": "unknown",
+      "reason": "Für Google Search Console ist keine Property ausgewählt."
+    },
+    "plushProducts": {
+      "addedFieldsPerProduct": [
+        "title",
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "addedTranslations": 8,
+      "fullAgeWarningsReadBack": true,
+      "deAndFrProductVariantFormsAndPricesVerified": true,
+      "products": [
+        {
+          "id": "15470078394753",
+          "variantId": "55971000287617",
+          "priceCHF": "28.90",
+          "fr": "https://luxestyle.ch/fr/products/plusch-alligator-fga88595?variant=55971000287617"
+        },
+        {
+          "id": "15470078198145",
+          "variantId": "55971000091009",
+          "priceCHF": "30.90",
+          "fr": "https://luxestyle.ch/fr/products/liegender-pluschwolf-fga87797?variant=55971000091009"
+        }
+      ],
+      "frRobots": "noindex, follow",
+      "indexNowSent": false
+    },
+    "bioShelf": {
+      "collectionId": "756379189639",
+      "productId": "16778347610503",
+      "variantId": "68479879905671",
+      "priceCHF": "36.90",
+      "previousSize": 46,
+      "newSize": 47,
+      "productPosition": 1,
+      "previousOrderPreserved": true,
+      "publicLinkReadbacks": [
+        "https://luxestyle.ch/tt",
+        "https://luxestyle.ch/fr/tt",
+        "https://luxestyle.ch/ig",
+        "https://luxestyle.ch/fr/ig"
+      ],
+      "utmAndActiveBuyButton": true
+    },
+    "social": {
+      "observedAt": "2026-12-10T14:58:00+01:00",
+      "existingYoutube": {
+        "uuid": "2036676452274228991",
+        "localSlot": "16.05",
+        "state": "PENDING"
+      },
+      "existingTikTok": {
+        "uuid": "3595653066223471449",
+        "localSlot": "18.05",
+        "state": "PENDING",
+        "shownPriceCHF": "36.90",
+        "cta": "Link in Bio"
+      },
+      "allSixChannelsWithoutActiveSlots": "2026-12-11/2026-12-17",
+      "newPostsByThisRun": 0,
+      "hoi": "Einzelfreigabe und Registerprüfung offen."
+    },
+    "cascade": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "incomingDriveFiles": 0,
+      "shopifyImages": 4,
+      "shopifyVideos": 1,
+      "mediaVersionsChanged": false
+    },
+    "metricsAndFlows": "Für den Nachtrag keine neue Abfrage. Tagesstand aus R390.",
+    "shopEvidence": {
+      "peluches-public.json": "8b9ad7d922bb399ab7cb9970b5429e49b7415aae8bd93a6792fc5600b32c56cb",
+      "bio-public.json": "af3916df281897eed1401c8d0a640ea072e761ef0e4d2643c3f6e903688a104c"
+    },
+    "next": "Die bestehenden YouTube- und TikTok-UUIDs nach ihren jeweiligen Terminen kanalbezogen zurücklesen. Die beiden französischen Produktseiten vor einer späteren Indexmeldung auf ihre Robots-Angabe prüfen.",
+    "mobileFrenchGiftPath": {
+      "item": "Tasse",
+      "variants": [
+        {
+          "label": "325 ml",
+          "priceCHF": "22.90"
+        },
+        {
+          "label": "444 ml",
+          "priceCHF": "25.90"
+        }
+      ],
+      "variantFormAndUrlMatched": true,
+      "open": "Einzelne Absätze von Editor und Produkt erscheinen auf Deutsch.",
+      "writes": 0
+    }
   }
 }
