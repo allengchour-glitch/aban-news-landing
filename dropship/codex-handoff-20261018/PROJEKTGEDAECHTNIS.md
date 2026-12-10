@@ -1,3 +1,9 @@
+# R398 · Gezielter Hetzner-Auftrag für den Herzarmband-Link · 10.12.2026
+
+Der einmalige mobile Hetzner-Leseauftrag für den reparierten Herzarmband-Link liegt auf dem Betreiberbranch im Ordner offen. Eine Ausführungsquittung fehlt. Die bereits vorhandene tägliche Prüfung betrifft drei andere Seiten. Erwartet wird nach der Weiterleitung die Kollektion für personalisierte Armbänder. Der nächste Beleg ist die Quittung zur bestehenden ID. [Auftragsdatei](https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json) · [Lebenszeichen](https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/_puls.json) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R398_20261210_HETZNER_KAUFWEG]
+
 # R397 · Herzarmband-Link führt zur Armbandkollektion · 10.12.2026
 
 Nach der Einzelfreigabe führt der bisherige Herzarmband-Link auf Deutsch und Französisch direkt zur Kollektion für personalisierte Armbänder. Das bestehende YouTube-Short von 16.05 Uhr ist als veröffentlicht bestätigt. Die beiden Zielkollektionen zeigten je 14 unterschiedliche Produktziele. Die geprüfte Armbandvariante war für CHF 24.90 kaufbar. Der TikTok-Termin 18.05 Uhr war weiterhin vorgemerkt. Verkaufswirkung offen. [Tagesprotokoll](TAGESPROTOKOLL.md) · [DE-Kaufweg](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [FR-Kaufweg](https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000) · [YouTube-Short](https://www.youtube.com/shorts/va9UIWx3-tE) · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/d1f0ed46d92d1263de7708070c3ab526a087e84c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#reparierter-einstieg-für-personalisierte-armbänder)

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 397,
-  "updatedAt": "2026-12-10T15:14:44Z",
+  "revision": 398,
+  "updatedAt": "2026-12-10T15:25:21Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51926,6 +51926,18 @@
         "https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000",
         "https://www.youtube.com/shorts/va9UIWx3-tE"
       ]
+    },
+    {
+      "revision": 398,
+      "at": "2026-12-10T15:25:21Z",
+      "summary": "Der einmalige mobile Hetzner-Leseauftrag für den reparierten Herzarmband-Link liegt auf dem Betreiberbranch im Ordner offen. Eine Ausführungsquittung fehlt. Die bereits vorhandene tägliche Prüfung betrifft drei andere Seiten.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/_puls.json",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/erledigt/storefront-2026-10-22.json",
+        "https://github.com/allengchour-glitch/aban-news-landing/commit/469e0f5a55896fc280fa8e9e6deabc7f05f13e8c",
+        "https://luxestyle.ch/collections/personalisierte-armbaender"
+      ]
     }
   ],
   "salesGoal": {
@@ -88836,5 +88848,50 @@
       "redirect-diff.json": "0bb9f18a7e7de4734822f44e0fc4597f2daa757131757043f89ce21321fdc16d",
       "redirect-public-readback.json": "af14bea5c9a2761dfa1c8c15c1617266af29411b120cc038cfec8a105c3bd357"
     }
+  },
+  "addendum398": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R398_20261210_HETZNER_KAUFWEG]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/_puls.json",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/erledigt/storefront-2026-10-22.json",
+      "https://github.com/allengchour-glitch/aban-news-landing/commit/469e0f5a55896fc280fa8e9e6deabc7f05f13e8c",
+      "https://luxestyle.ch/collections/personalisierte-armbaender"
+    ],
+    "queued": {
+      "commit": "3d9baf71dc1e847ade06bc26996315fad4270f3d",
+      "file": "auftraege/offen/herzarmband-weiterleitung-2026-12-10.json",
+      "blob": "e437f41b33256b30f87ebe93f66dff7b4e945a17",
+      "payload": {
+        "id": "herzarmband-weiterleitung-2026-12-10",
+        "typ": "seite_text",
+        "url": "https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000",
+        "mobil": true
+      },
+      "widthPx": 390,
+      "expectedDestination": "https://luxestyle.ch/collections/personalisierte-armbaender"
+    },
+    "runnerReceiptPath": "auftraege/erledigt/herzarmband-weiterleitung-2026-12-10.json",
+    "receiptAtReadback": null,
+    "queueStatus": "offen",
+    "directPublicTargetStatus": 200,
+    "genericJob": {
+      "commit": "469e0f5a55896fc280fa8e9e6deabc7f05f13e8c",
+      "id": "storefront-2026-12-10",
+      "status": "offen",
+      "scope": [
+        "Startseite",
+        "Neu eingetroffen",
+        "FAQ"
+      ]
+    },
+    "lastRecordedHeartbeat": "2026-11-03T00:11:04.570Z",
+    "lastSuccessfulStorefrontReceipt": "2026-10-22",
+    "openBeforePush": 15,
+    "pinterestWritesAlreadyInQueue": 10,
+    "serverAccess": "Port 22 hat den Verbindungsversuch abgewiesen. Für den Server war auf dieser Maschine keine SSH-Identität konfiguriert.",
+    "next": "Nur die bestehende Auftrags-ID und das tatsächliche Ziel in der Quittung gegenprüfen."
   }
 }

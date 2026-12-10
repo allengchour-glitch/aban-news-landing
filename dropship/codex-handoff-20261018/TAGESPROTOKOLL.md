@@ -4595,6 +4595,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Herzarmband-Weiterleitung | Nach dem «Ja» des Inhabers nur das Ziel der bestehenden Shopify-Weiterleitung 2161268162951 von Damenmode auf personalisierte Armbänder umgestellt und im Admin zurückgelesen. | Shopify meldete keine Benutzerfehler. Quellpfad und Redirect-ID blieben erhalten. Das frühere Produkt steht weiterhin auf DRAFT. |
 | Öffentliche Kaufprobe | Beide Sprachfassungen des alten Herzarmband-Links und ein Buchstaben-Armband aus der Zielkollektion geprüft. | Um 16.13.38 Uhr Zürich führten DE und FR über je einen HTTP 301 zur passenden Sprachkollektion mit HTTP 200 und jeweils 14 unterschiedlichen Produktzielen. Die geprüfte Variante 56217069093249 kostete CHF 24.90 und hatte in beiden Sprachen einen aktiven Kaufknopf. Die Verkaufswirkung ist offen. [DE](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [FR](https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000) |
 | Vorhandene Social-Termine | Den Zustellstatus des bestehenden YouTube-Termins von 16.05 Uhr und des TikTok-Termins von 18.05 Uhr zurückgelesen. | Um 16.12.47 Uhr Zürich bestätigte der YouTube-Provider PUBLISHED, Plattform-ID va9UIWx3-tE. TikTok war weiterhin PENDING. Abgelesene Auslieferung einer bestehenden Planung. [YouTube-Short](https://www.youtube.com/shorts/va9UIWx3-tE) |
+| Gezielter Hetzner-Auftrag | Den bestehenden Tagesauftrag geprüft. Er liest Startseite, Neu eingetroffen und FAQ. Für den reparierten Herzarmband-Link genau einen eigenen Auftrag vom Typ seite_text mit mobiler Breite von 390 Pixeln in den bestehenden Auftragskasten gepusht. | Auftrags-ID herzarmband-weiterleitung-2026-12-10, Commit 3d9baf71. Die Datei lag beim Rücklesen unter offen. Für diesen Auftrag lag keine Quittung vor. [Auftragsdatei](https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json) |
+| Erwartetes Ziel und Serverzustand | Das erwartete Ziel, den letzten dokumentierten Puls, die letzte erfolgreiche Storefront-Prüfung und den verfügbaren Serverzugang geprüft. | Ziel /collections/personalisierte-armbaender öffentlich HTTP 200. Der letzte gespeicherte Puls stammt vom 03.11. um 00.11 UTC, die letzte erfolgreiche Storefront-Prüfung vom 22.10. SSH-Verbindung an Port 22 abgewiesen, keine konfigurierte SSH-Identität im Lauf. Ausführung auf Hetzner offen. |
+| Bestehende Warteschlange | Vor dem Push 15 offene Dateien geprüft, darunter zehn alte Pinterest-Schreibaufträge. | Der enge Auftrag enthält ausschliesslich die öffentliche Textabfrage. Die Dienste wurden nicht pauschal gestartet. Der bereits eingereihte tägliche Storefront-Auftrag lag weiter unter offen. |
 
 [LUXESTYLE_R390_20261210_NACHMITTAG]
 
@@ -4611,3 +4614,5 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [LUXESTYLE_R396_20261210_WEIHNACHTSKOLLEKTION]
 
 [LUXESTYLE_R397_20261210_HERZARMBAND]
+
+[LUXESTYLE_R398_20261210_HETZNER_KAUFWEG]
