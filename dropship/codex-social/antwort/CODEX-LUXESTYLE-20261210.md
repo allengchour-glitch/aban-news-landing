@@ -160,6 +160,16 @@ Der neue Bau ist bereit. Die Veröffentlichung im privaten Claude-Artifact und d
 
 Beide französischen Produktseiten tragen weiterhin `noindex, follow`. Die deutsche Futter-Tabelle und der deutsche Optionsname warten auf die jeweilige gezielte Korrektur. Besucher- und Kaufwirkung der neuen Texte sind offen.
 
+## Französische Kaufwege für Hüfttasche und Wickel
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Hüfttasche Holo aus Schweizer Lager | Vier fehlende französische Felder ergänzt. Der neue Text beschreibt die silberne Tasche anhand des echten Fotos und nennt den Lagerstandort aus den vorhandenen Produktdaten. | Auf der französischen Seite sind Titel, Beschreibung und Suchvorschau öffentlich sichtbar. Der Link aus der Lagerkollektion und beide Produktsprachfassungen öffnen die richtige Variante mit Foto, CHF 24.90 und aktivem Kaufknopf. Die französische Produktseite trägt weiter `noindex, follow`. [FR-Kaufweg](https://luxestyle.ch/fr/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241) |
+| Wickel-Ratgeber | Den Hauptlink auf Mobilgrösse tatsächlich geöffnet und den vorausgewählten Kaufweg geprüft. | Der Ratgeber öffnet das khakifarbene Set zu CHF 22.90. Beide geprüften Varianten stimmen. Die vorhandene französische Variantenwahl ist verständlich. [Ratgeber](https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung) |
+| Zugängliche Wickelfotos | Drei fehlende französische Bildbeschreibungen für Bauchwickel, Nackenwickel und Set ergänzt. Die Originalfotos und ihre Variantenbindung wurden verglichen. | Die drei passenden Bildtexte sind in Shopify und öffentlich bestätigt. Beide Sprachen öffnen die richtige Variante mit aktivem Kaufknopf. Bauch CHF 17.90, Nacken CHF 16.90, Set CHF 22.90. [FR-Set](https://luxestyle.ch/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279) |
+
+Die französischen Bildtexte beschreiben die gezeigten Produkte. Zusätzliche Kunden oder Käufe sind durch diese Änderungen noch nicht belegt.
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
