@@ -10769,3 +10769,26 @@ gid://shopify/Product/15504098591105	zugeordnet	98	Elegantes Spitzen-Abendkleid 
 gid://shopify/Product/15504098754945	zugeordnet	24	Bestickter Spitzen-Cardigan mit V-Ausschnitt
 gid://shopify/Product/15492030202241	zugeordnet	18	Bequeme Canvas Mary Jane Flats
 gid://shopify/Product/15492030267777	zugeordnet	27	Warme Baumwoll-Hausschuhe für Damen
+gid://shopify/Product/15492035346817	zugeordnet	40	Off-Shoulder Polka-Dot Maxikleid
+gid://shopify/Product/15492035543425	zugeordnet	8	Halterneck Minikleid aus Chiffon
+gid://shopify/Product/15492035576193	zugeordnet	8	Pailletten-Minikleid mit Neckholder
+gid://shopify/Product/15492035608961	zugeordnet	8	Neckholder-Kleid mit Spitze
+gid://shopify/Product/15492035707265	zugeordnet	8	Gestricktes Patchwork-Kleid mit Spitze
+gid://shopify/Product/15492035772801	zugeordnet	16	Asymmetrisches Bodycon-Kleid mit Schlitz
+gid://shopify/Product/15492035805569	zugeordnet	8	Pailletten Neckholder Maxikleid
+gid://shopify/Product/15492035838337	zugeordnet	12	Elegantes Asymmetrisches Wave-Hemd Kleid
+gid://shopify/Product/15492036166017	zugeordnet	12	Herren Relaxed-Fit Bootcut Hose mit geradem Bein
+gid://shopify/Product/15492068934017	zugeordnet	63	Lockerer Hoodie für Herren
+gid://shopify/Product/15492069228929	zugeordnet	18	Herren-Hoodie mit Totenkopf-Print
+gid://shopify/Product/15492069458305	zugeordnet	18	Fleece-Ausgestattetes Sweatshirt
+gid://shopify/Product/15492069982593	zugeordnet	96	Gaming Hoodie im europäischen Stil
+gid://shopify/Product/15492070277505	zugeordnet	12	Herren-Cropped-Hosen
+gid://shopify/Product/15492070539649	zugeordnet	18	Weite Freizeithose für Herren
+gid://shopify/Product/15492070801793	zugeordnet	12	Herren Straight-Slit Denim Jeans
+gid://shopify/Product/15492127850881	zugeordnet	64	Flache Schuhe mit Schleife
+gid://shopify/Product/15492127883649	zugeordnet	18	Retro Plateau-Sandalen für Damen
+gid://shopify/Product/15492127916417	zugeordnet	24	High-Top Stoffschuhe mit Blumenmuster
+gid://shopify/Product/15492127949185	zugeordnet	10	Geflochtene Plateau-Sandalen im Römer-Stil
+gid://shopify/Product/15492127981953	zugeordnet	20	Französische Flats mit Nieten
+gid://shopify/Product/15492128014721	zugeordnet	16	Leoparden-Print Slingback Flats mit Schnalle
+gid://shopify/Product/15492128047489	zugeordnet	24	Sheepskin French Bow Gentle Ballet Flats

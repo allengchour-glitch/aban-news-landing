@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-10 07:33 UTC, Stand 2026-12-10 08:24 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-10 07:33 UTC, Stand 2026-12-10 08:27 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **9'013**
-- Optionen mit englischen Werten (Kandidaten): 370
+- Produkte gesehen: **10'823**
+- Optionen mit englischen Werten (Kandidaten): 495
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 905
+- Werte mit unbekanntem Wort (unverändert): 1'309
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 14
-- übersprungen «kleidungsstueck-im-wert»: 11
+- übersprungen «kollision-nach-uebersetzung»: 19
+- übersprungen «kleidungsstueck-im-wert»: 12
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -43,6 +43,11 @@
 - `15448539922817` [Farbe] eleganter-casual-jumpsuit-mit-weitem-bein-613100: Lemon Green → Zitronengrün
 - `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Yellow 3pcs → Gelb · 3 Stück
 - `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
+- `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
+- `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
+- `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -72,5 +77,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 59, `powder` 33, `opp` 21, `chain` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `deer` 19, `size` 17, `degrees` 17, `tea` 15, `one` 13, `carbon` 13, `⟨satzbau:praeposition⟩` 12, `cherry` 12, `blossom` 11, `shell` 11, `titanium` 11, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `elegant` 10, `to` 10, `ding` 10, `insert` 9, `milk` 8, `glittering` 8, `waist` 8, `rope` 8, `soft` 8, `cocoa` 8, `stone` 8, `sport` 8, `button` 8, `hot` 7, `machine` 7, `washed` 7, `filter` 7, `kopfband` 7, `modelle` 6, `snake` 6, `handle` 6, `gun` 6, `mocha` 6, `rice` 6, `drei` 5, `four` 5, `bright` 5, `1er` 5, `smoke` 5, `fog` 5, `fruit` 5, `skin` 5, `papa` 5, `mama` 5, `hunde` 5, `halstuch` 5, `ice` 5, `color` 5, `moonlight` 5
+`⟨satzbau:adjektiv-vor-nomen⟩` 74, `powder` 39, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `plush` 22, `chain` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `line` 18, `size` 17, `⟨satzbau:praeposition⟩` 17, `cherry` 17, `one` 17, `degrees` 17, `tea` 16, `tc` 15, `blossom` 14, `to` 14, `carbon` 13, `ball` 11, `shell` 11, `elegant` 11, `titanium` 11, `sunflower` 11, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `fiber` 10, `ding` 10, `insert` 9, `cocoa` 9, `promax` 9, `data` 9, `milk` 8, `full` 8, `gun` 8, `glittering` 8, `waist` 8, `rope` 8, `soft` 8, `stone` 8, `sport` 8, `button` 8, `hot` 7, `machine` 7, `washed` 7, `back` 7, `filter` 7, `suit` 7, `kopfband` 7, `universal` 7, `basic` 7, `xr` 7, `modelle` 6
 
