@@ -24,6 +24,15 @@
 | Auffindbarkeit der Geschenkratgeber | Alle drei französischen URLs auf HTTP 200, eigenen kanonischen Link, Sprache und Indexierbarkeit geprüft. Nach Abgleich des Melderegisters einmalig gemeinsam bei IndexNow eingereicht. | IndexNow bestätigte den Empfang am 10.12. um 14.28.39 Uhr Zürich mit HTTP 200. Die tatsächliche Indexierung und die Kaufwirkung sind offen. |
 | Organisches Pinterest-Motiv | Das eigene Druckmotiv des Stickers «Hoi» mit dem aktuellen Shopbild abgeglichen und die kaufbare Variante zu CHF 4.90 geprüft. | In den geprüften Pinlisten und Planungstagen fand sich kein entsprechender Eintrag. Die frühere Verwendung auf dem gesamten Kanal ist offen. Der Pin liegt als Freigabeentwurf vor. |
 
+## Fortsetzung um 15 Uhr
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Bio-Regal zum TikTok-Termin um 18.05 Uhr | «Link in Bio» im Video mit dem Profilziel abgeglichen. Den dort fehlenden Weinglashalter ergänzt und oben platziert. Drei Standbilder gegen das aktuelle Produktfoto geprüft. | Alle vier DE-/FR-Kurzlinks zeigen den Weinglashalter zuerst. Auf der Zielseite stimmen CHF 36.90, Ausführung und Kaufknopf. Die bisherige Reihenfolge der 46 anderen Artikel ist bestätigt. [TikTok-Bio](https://luxestyle.ch/tt) · [Französische Bio](https://luxestyle.ch/fr/tt) · [Weinglashalter](https://luxestyle.ch/products/wein-glashalter-zum-aufhangen-holz-151808?variant=68479879905671) |
+| Französische Spielzeugseiten | Fehlenden französischen Titel, Beschreibung und beide Suchfelder auf zwei aktiven Produktseiten aus dem Weihnachtskaufweg ergänzt. Die Alterswarnung zu Kleinteilen und Erstickungsgefahr auf Französisch geprüft. | Beim Alligator stimmen die vorgewählte Ausführung und CHF 28.90, beim Wolf die Ausführung und CHF 30.90. Beide Kaufbuttons aktiv. Die französischen Produktseiten weisen Suchmaschinen per `noindex, follow` an, sie aus dem Index zu lassen. [Alligator](https://luxestyle.ch/fr/products/plusch-alligator-fga88595?variant=55971000287617) · [Wolf](https://luxestyle.ch/fr/products/liegender-pluschwolf-fga87797?variant=55971000091009) |
+| Suchzugang zu den Geschenkratgebern | Sitemap und gegenseitige Sprachlinks an den drei überarbeiteten Seitenpaaren geprüft. | Französisch und Deutsch sind in der Shopify-Sitemap enthalten. Der Google-Indexstatus bleibt offen, solange in der verbundenen Search Console keine Website ausgewählt ist. [Sitemap](https://luxestyle.ch/sitemap.xml) |
+| Metricool | Den Kalender am 10.12. und die sieben folgenden Kalendertage gelesen. | Um 14.58 Uhr Zürich waren sechs Einträge veröffentlicht, YouTube um 16.05 Uhr und TikTok um 18.05 Uhr terminiert. Vom 11. bis 17.12. waren alle sechs Kanäle ohne aktive Termine. [Kalender](https://app.metricool.com/planning/calendar?blogId=6227837) |
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
