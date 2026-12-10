@@ -2416,3 +2416,16 @@ gid://shopify/Product/15495730758017	ok	Propellerschutzring-Set für DJI FPV
 gid://shopify/Product/15496704065921	nicht-versendbar	USB Handwärmer & Powerbank
 gid://shopify/Product/15496704196993	nicht-versendbar	Elektrischer Handwärmer & Powerbank
 gid://shopify/Product/15496704328065	nicht-versendbar	Kabelloser Powerbank Handyhalter
+gid://shopify/Product/15498669949313	ok	3-in-1 RC Drohne, Landfahrzeug & Boot
+gid://shopify/Product/16740777722247	ok	30W LED-Taschenlampe mit Zoom und Powerbank
+gid://shopify/Product/15454270095745	ok	Batterietester mit Lagerbox & Kapazitätsprüfer
+gid://shopify/Product/15479402529153	ok	Kabellose Bluetooth-Kopfhörer mit Akkuanzeige
+gid://shopify/Product/15479467377025	ok	X8X9X10 Smartwatch mit Powerbank & Headset
+gid://shopify/Product/15480433246593	ok	Ladestation für Xbox Controller-Akkus
+gid://shopify/Product/15481712542081	nicht-versendbar	Magnetische Powerbank mit hoher Kapazität
+gid://shopify/Product/15481799442817	nicht-versendbar	Dimension PD225W Fast Charge Power Bank
+gid://shopify/Product/15481839616385	nicht-versendbar	Solar Powerbank 10000mAh mit LED-Licht
+gid://shopify/Product/15495067009409	ok	Batterieladegerät und Reparaturgerät fürs Auto
+gid://shopify/Product/15495126155649	ok	12V/6A Smart Batterieladegerät
+gid://shopify/Product/15496389951873	ok	Mini Quadrocopter mit Schutzring
+gid://shopify/Product/15499155997057	ok	Ladegerät für 72V20AH E-Fahrzeug Batterien
