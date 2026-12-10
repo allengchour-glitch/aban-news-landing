@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026 09:00 UTC",
+ "stand": "10.12.2026 09:30 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -24,18 +24,6 @@
    "titel": "Danach (zusammen etwa 13 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
-    {
-     "id": "fortura_xml_senden",
-     "titel": "Fortura: Entwurf senden (Frage zur XML-Frist)",
-     "dauer": "1 Min.",
-     "art": "klick",
-     "warum": "Der Entwurf an info@fortura.ch liegt fertig in Gmail. Er fragt, ob für XML-Bestellungen dieselbe Frist gilt wie für Mails (Eingang bis 12 Uhr) und wie oft Fortura den Ordner liest. Davon hängt das Datum für Weihnachtsbestellungen ab. Ich sende keine Fortura-Mails selbst.",
-     "schritte": [
-      "Gmail öffnen → Entwürfe → den Entwurf an info@fortura.ch (Betreff «Bestellung LX1059») öffnen.",
-      "Senden antippen. Mehr ist nicht zu tun."
-     ],
-     "danach": "Ich lese die Antwort in Gmail und Zoho und trage das Datum ein, sobald sie da ist."
-    },
     {
      "id": "meta_identitaet",
      "titel": "Meta: dich selbst verifizieren (Frist Mi 09.12.)",
