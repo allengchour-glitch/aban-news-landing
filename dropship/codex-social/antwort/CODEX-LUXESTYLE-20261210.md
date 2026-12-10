@@ -136,6 +136,14 @@ Die beiden Karten behalten ihre IDs und Positionen. Die Fassung mit 13 Punkten w
 
 Die Karte zu Bestellung #1033 prüft vor einer Verlustmeldung die aktuelle Sendung, neuere Kundenantworten und eine allfällige bestehende Meldung. Der vorbereitete Meldetext bleibt in der Karte. Aktueller Status und Zugang zu Printful waren in diesem Lauf nicht bestätigt. Es wurde keine Meldung abgesendet. Die drei überarbeiteten Karten und ihre 13 Punkte wurden mobil geprüft. [Klickliste im Repo](../../betreiber-seite/items.json)
 
+## Klickliste zur Index-Runde und zu Trustpilot
+
+Ohne geladene Links liess sich die Index-Karte im Browser als erledigt markieren. Die Vorlage zeigt in diesem Fall jetzt einen Hinweis ohne Haken. Eine geladene Runde zeigt das Datum der Linkliste und verwendet weiterhin ihre datierte Karten-ID. Der mobile Test prüfte fehlende Links, fehlerhafte Eingaben, einen alten Haken, die neue Runde und einen unterbrochenen Abruf mit einer nachgebildeten Datenbank.
+
+Die Trustpilot-Karte verweist auf die offizielle Seite des automatischen Feedback-Dienstes. Trustpilot beschreibt dort das Kopieren der Adresse. Eine Erneuerung im konkreten Konto ist offen. Die überarbeitete Karte hält die Adresse aus Chat und Repository heraus. [Offizielle Trustpilot-Hilfe](https://help.trustpilot.com/s/article/Automatic-Feedback-Service-FAQ?language=en_US)
+
+Der neue Bau ist bereit. Die Veröffentlichung im privaten Claude-Artifact und der Zustand seiner Haken bleiben offen.
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**

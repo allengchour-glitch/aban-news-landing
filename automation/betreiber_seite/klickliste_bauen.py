@@ -7,7 +7,7 @@ ITEM = {id, titel, warum, dauer, art: "klick"|"entscheid"|"info" (info = nur les
 Inline-Auszeichnung in Texten: **fett**, `code`, [Text](https://link)
 DYNAMISCHE KARTE: ein ITEM mit "dynamisch": "index" bekommt Titel, Text und Links aus dem db-Dokument index/heute
 ({datum, runde, titel, warum, links:[{label,url}]}); die Haken-ID wird «index_<datum>», jeder Tag beginnt also ungehakt. Die Sitzung schreibt
-das Dokument täglich mit ArtifactData (Sammlung «index», doc_id «heute») — die Seite muss dafür NICHT neu veröffentlicht werden.
+das Dokument bei einer neuen Runde mit ArtifactData (Sammlung «index», doc_id «heute») — die Seite muss dafür NICHT neu veröffentlicht werden.
 """
 import json
 import sys
@@ -135,17 +135,33 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
   function hinweis(t){ var h = document.getElementById('dbhinweis'); h.textContent = t; h.hidden = !t; }
 
   // ---- Zeichnen ----
-  // Dynamische Karte («index»): Inhalt aus dem db-Dokument index/heute; ohne Dokument gilt der feste Text aus den Daten
+  // Die Index-Runde erscheint als Klickfolge, sobald Datum und Links verfügbar sind.
   function wirksam(it){
-    if(it.dynamisch === 'index' && indexDoc && indexDoc.links && indexDoc.links.length){
-      var c = {}; for(var k in it) c[k] = it[k];
-      c.id = 'index_' + String(indexDoc.datum || 'heute').replace(/[^0-9A-Za-z_-]/g, '');
-      if(indexDoc.titel) c.titel = indexDoc.titel;
-      if(indexDoc.warum) c.warum = indexDoc.warum;
-      c.links = indexDoc.links.filter(function(l){ return l && typeof l.url === 'string' && /^https:\/\//.test(l.url); });
-      return c;
+    if(it.dynamisch !== 'index') return it;
+    var datum = indexDoc && indexDoc.datum;
+    var links = indexDoc && Array.isArray(indexDoc.links) ? indexDoc.links.filter(function(l){
+      return l && typeof l.label === 'string' && l.label.trim() &&
+        typeof l.url === 'string' && /^https:\/\/[^)\s]+$/.test(l.url);
+    }) : [];
+    if(typeof datum !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(datum) || !links.length){
+      return {
+        id: it.id,
+        art: 'info',
+        titel: 'Google-Index: Linkliste fehlt',
+        warum: 'Sobald die nächste Index-Runde bereitsteht, erscheinen hier die Links für diese Runde.'
+      };
     }
-    return it;
+    var c = {}; for(var k in it) c[k] = it[k];
+    c.id = 'index_' + datum;
+    c.titel = indexDoc.titel || 'Google-Index: Seiten beantragen';
+    c.warum = 'Linkliste vom ' + datum.split('-').reverse().join('.') + '. ' + (indexDoc.warum || '');
+    c.links = links;
+    c.schritte = [
+      'Jeden aufgeführten Link öffnen, «Indexierung beantragen» antippen und den Test abwarten.',
+      'Bei «Kontingent überschritten» aufhören. Die restlichen Seiten bleiben offen.'
+    ];
+    c.danach = 'Ich prüfe den Google-Status der verlinkten Seiten.';
+    return c;
   }
   function alleItems(){ var l = []; D.gruppen.forEach(function(g){ g.items.forEach(function(i){ l.push(i); }); }); return l; }
   function zeichnen(){
@@ -161,7 +177,7 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
         var it = wirksam(it0);
         var info = it.art === 'info';
         if(!info) gesamt++;
-        var z = zustand[it.id] || {};
+        var z = info ? {} : (zustand[it.id] || {});
         if(z.done && !info) fertig++;
         var istErste = !ersteOffen && !info && !z.done;
         if(istErste) ersteOffen = it.id;
@@ -239,7 +255,7 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
       db.collection('index').onSnapshot(function(snap){
         var neu = null; snap.docs.forEach(function(dd){ if(dd.id === 'heute') neu = dd.data(); });
         indexDoc = neu; zeichnen();
-      }, function(){ /* ohne Index-Dokument gilt der feste Text */ });
+      }, function(){ indexDoc = null; zeichnen(); });
       db.collection('klick').onSnapshot(function(snap){
         dbEin = true; clearTimeout(timer); hinweis('');
         var neu = {};

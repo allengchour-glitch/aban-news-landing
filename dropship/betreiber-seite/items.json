@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026 19.49 Uhr Zürich",
+ "stand": "10.12.2026 20.01 Uhr Zürich",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -110,22 +110,26 @@
     },
     {
      "id": "trustpilot_adresse",
-     "titel": "Trustpilot: Einladungs-Adresse erneuern",
-     "warum": "Die Adresse, über die Trustpilot Bewertungseinladungen verschickt, stand 11 Tage in einer öffentlichen Datei. Sie ist dort jetzt entfernt, aber in der Git-Geschichte lesbar. Wer sie kennt, könnte Einladungen in deinem Namen auslösen und dein Monatskontingent (50) verbrauchen.",
+     "titel": "Trustpilot-Einladungsadresse absichern",
+     "warum": "Die frühere Einladung per BCC war öffentlich einsehbar. Trustpilot dokumentiert den Zugriff auf die Adresse im Konto. Ob die Adresse selbständig erneuert werden kann, ist offen.",
      "dauer": "5 Min.",
      "art": "klick",
      "schritte": [
-      "Trustpilot Business öffnen → Einladungen → «Automatischer Feedback-Dienst» (Einladung per BCC) und dort eine **neue** Adresse erzeugen, falls die Seite das anbietet.",
-      "Die neue Adresse **nicht** ins Repo oder in eine Datei schreiben, nur der Sitzung im Chat geben. Gibt es keinen Knopf zum Erneuern: der Sitzung «Trustpilot Adresse» schreiben, dann suchen wir den Weg (z. B. Trustpilot-Support).",
-      "Die Sitzung trägt sie im Klaviyo-Flow «Review Request T+28d» ein und liest sie zurück."
+      "In Trustpilot Business den automatischen Feedback-Dienst öffnen und die verfügbaren Einstellungen für Absender und Einladungsadresse prüfen.",
+      "Falls das Konto keine Option zum Erneuern anzeigt, den Trustpilot-Support im angemeldeten Konto um eine neue Einladungsadresse und die Sperrung der alten bitten.",
+      "Die Adresse im verbundenen System hinterlegen lassen. Nur mitteilen, ob sie erneuert wurde. Die Adresse selbst gehört ausschliesslich in die vorgesehenen Kontoeinstellungen."
      ],
-     "einfuege": [
+     "danach": "Den vorgesehenen BCC-Wechsel für den Klaviyo-Flow als Entwurf prüfen. Die Freigabe erfolgt vor der Übernahme.",
+     "links": [
       {
-       "label": "Zum Einfügen",
-       "text": "Trustpilot neue Adresse: <Adresse>"
+       "label": "Einladungsadresse in Trustpilot Business verwalten",
+       "url": "https://businessapp.b2b.trustpilot.com/invitations/eti-settings/setup"
+      },
+      {
+       "label": "Trustpilot-Hilfe zum automatischen Feedback-Dienst",
+       "url": "https://help.trustpilot.com/s/article/Automatic-Feedback-Service-FAQ?language=en_US"
       }
-     ],
-     "danach": "Klaviyo: get_flow_action der Mail-Aktion zeigt die neue BCC-Adresse; die alte steht nirgends mehr im Repo (git grep)."
+     ]
     },
     {
      "id": "kaufmessung",
