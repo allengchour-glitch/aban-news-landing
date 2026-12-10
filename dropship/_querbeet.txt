@@ -292,3 +292,11 @@ gid://shopify/Product/15496862957953	2026-12-09	Gaming
 gid://shopify/Product/16767474631047	2026-12-09	Kinder & Baby
 gid://shopify/Product/16775634256263	2026-12-09	Spielzeug & Plüsch
 gid://shopify/Product/15505118364033	2026-12-09	Handy-Zubehör
+gid://shopify/Product/16777998664071	2026-12-10	Damen-Mode
+gid://shopify/Product/16775870579079	2026-12-10	Herren-Mode
+gid://shopify/Product/16778345873799	2026-12-10	Schuhe
+gid://shopify/Product/16779200954759	2026-12-10	Uhren
+gid://shopify/Product/16778293346695	2026-12-10	Küche & Kochen
+gid://shopify/Product/16778300064135	2026-12-10	Elektronik & Technik
+gid://shopify/Product/16776766914951	2026-12-10	Spielzeug & Plüsch
+gid://shopify/Product/16778008199559	2026-12-10	Sport, Fitness & Outdoor

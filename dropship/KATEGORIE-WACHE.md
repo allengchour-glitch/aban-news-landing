@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-10T14:29Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-10T16:21Z
 
-Aktive gescannt: 64 · ohne Kategorie: 64 · heute gesetzt: 31 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 55 · ohne Kategorie: 55 · heute gesetzt: 22 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- high-top-sneaker-mit-mesh-obermaterial-967104 · Herrenschuhe → Apparel & Accessories > Shoes
-- keramik-schussel-mit-bambusstander-623300 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- smart-bluetooth-sportuhr-kompatibel-mit-apple-7b7b6f · Uhren → Apparel & Accessories > Jewelry > Watches
-- smartwatch-watch3-mit-bluetooth-anruf-141248 · Uhren → Apparel & Accessories > Jewelry > Watches
-- analog-quarz-uhr-mit-edelstahlarmband-40-mm-zi-031808 · Uhren → Apparel & Accessories > Jewelry > Watches
+- mannliche-edelstahl-uhr-42-mm-a1967b · Uhren → Apparel & Accessories > Jewelry > Watches
+- living-passion-low-top-sneaker-mit-luftkissen-875825 · Herrenschuhe → Apparel & Accessories > Shoes
+- wasserdichte-multifunktions-quarz-uhr-fur-herr-602200 · Uhren → Apparel & Accessories > Jewelry > Watches
+- bluetooth-smartwatch-mit-schlaf-und-schrittzah-766016 · Uhren → Apparel & Accessories > Jewelry > Watches
+- leichter-herren-sneaker-714688 · Herrenschuhe → Apparel & Accessories > Shoes
 

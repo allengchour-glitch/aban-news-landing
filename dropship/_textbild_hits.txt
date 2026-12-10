@@ -20280,3 +20280,5 @@ gid://shopify/Product/16777622815111	99->0	Multifunktionaler Gemüseschneider mi
 gid://shopify/Product/16777623568775	46->0	Elektrischer 2-in-1 Knoblauch- und Gemüsezerkleinerer
 gid://shopify/Product/16777623896455	65->0	Durchsichtiges Acryl-Schneidebrett – 45 × 35 cm
 gid://shopify/Product/16777626714503	11->1	Kompakter Gemüsehacker 200 ml, grau
+gid://shopify/Product/16752464298375	73->0	Hundekühlweste für Sommer
+gid://shopify/Product/16759014916487	75->0	Weihnachtskostüm-Set aus goldenem Samt, langärmlig
