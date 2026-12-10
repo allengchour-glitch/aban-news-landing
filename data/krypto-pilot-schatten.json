@@ -1097,6 +1097,25 @@
     "BTC": 5e-06,
     "ETH": 6.7e-05
    }
+  },
+  {
+   "stand": "2026-12-09",
+   "kapital": 10456.99,
+   "rendite": 0.0,
+   "maerkte": {
+    "BTC": {
+     "kurs": 50420.13,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1509.61,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": -3.7e-05,
+    "ETH": 2.8e-05
+   }
   }
  ],
  "start": "2026-10-11",
@@ -2199,6 +2218,25 @@
    "funding": {
     "BTC": 5e-06,
     "ETH": 6.7e-05
+   }
+  },
+  {
+   "stand": "2026-12-09",
+   "kapital": 10483.73,
+   "rendite": -3e-06,
+   "maerkte": {
+    "BTC": {
+     "kurs": 50420.13,
+     "hebel": 0.0
+    },
+    "ETH": {
+     "kurs": 1509.61,
+     "hebel": 0.0
+    }
+   },
+   "funding": {
+    "BTC": -3.7e-05,
+    "ETH": 2.8e-05
    }
   }
  ]
