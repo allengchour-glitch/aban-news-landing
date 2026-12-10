@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T17:52:58Z",
+ "stand": "2026-12-10T19:33:38Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,83 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger",
-   "u": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-09T17:50:19Z",
-   "s": "Meta's Muse is now available in Messenger's app and in Messenger on Facebook.",
-   "sprache": "en"
-  },
-  {
-   "t": "ChatGPT is once again Apple’s most downloaded free iPhone app in the US",
-   "u": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-09T17:47:47Z",
-   "s": "ChatGPT was followed by Google Gemini, TikTok, WhatsApp, Google, Threads, YouTube, Instagram, Gmail, and CapCut.",
-   "sprache": "en"
-  },
-  {
-   "t": "Astronomie: Claude sucht Planet Neun und findet einen Zwergplaneten",
-   "u": "https://www.golem.de/news/astronomie-claude-sucht-planet-neun-und-findet-einen-zwergplaneten-2612-216195.html",
-   "q": "Golem",
-   "d": "2026-12-09T17:14:02Z",
-   "s": "Ein Doktorand ließ Claude nach Planet Neun suchen. Die KI fand stattdessen einen unbekannten Zwergplaneten-Kandidaten. (Astronomie, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
-   "u": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+   "t": "The Open Data Behind Nemotron Models",
+   "u": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
    "q": "Hugging Face",
-   "d": "2026-12-09T17:04:49Z",
+   "d": "2026-12-10T19:15:09Z",
    "s": "",
    "sprache": "en"
   },
   {
-   "t": "(g+) Wirtschaft: Europa wird zur Drehscheibe für chinesischen KI-Chip-Schmuggel",
-   "u": "https://www.golem.de/news/wirtschaft-europa-wird-zur-drehscheibe-fuer-chinesischen-ki-chip-schmuggel-2612-216194.html",
+   "t": "Gemini in Chrome can now automatically apply saved AI skills",
+   "u": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-10T18:49:39Z",
+   "s": "You can now have Chrome automatically apply skills, chat with Gemini to create a skill, and add reference files alongside your instructions.",
+   "sprache": "en"
+  },
+  {
+   "t": "Edits Plus: Meta startet Bezahlabo für seine Videobearbeitungs-App",
+   "u": "https://t3n.de/news/edits-plus-meta-bezahlabo-1778135/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-10T18:29:15Z",
+   "s": "Meta hat den Start des im September 2026 angekündigten Bezahlabos für seine Videobearbeitungs-App Edits bekannt gegeben. Edits Plus soll 4,99 US-Dollar kosten und Nutzer:innen mehr Speicher sowie höhe…",
+   "sprache": "de"
+  },
+  {
+   "t": "Black Forest Labs kauft das Züricher Robotik-Start-up Mimic für dreistelligen Millionenbetrag",
+   "u": "https://t3n.de/news/black-forest-labs-zuericher-robotik-start-up-mimic-millionenbetrag-1778102/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-10T18:01:57Z",
+   "s": "Das für Bild-KI bekannt gewordene Unternehmen Black Forest Labs expandiert in die Robotik. Laut Medienberichten kaufen die Schwarzwälder das Züricher Start-up Mimic Robotics. Es soll sich um die bishe…",
+   "sprache": "de"
+  },
+  {
+   "t": "Anzeige: Mit KI bestehende Software ohne Programmierung nachbauen",
+   "u": "https://www.golem.de/news/anzeige-mit-ki-bestehende-software-ohne-programmierung-nachbauen-2612-216253.html",
    "q": "Golem",
-   "d": "2026-12-09T17:00:02Z",
-   "s": "Die Financial Times hat mit Insidern des Chip-Schwarzmarkts gesprochen und zeigt auch, welche Rolle Deutschland hier spielt. Unsere Leseempfehlung. Von Eleanor Olcott, Cheng Leng und Zijing Wu (Nvidia…",
+   "d": "2026-12-10T17:50:04Z",
+   "s": "Reverse Engineering mit KI ermöglicht den Nachbau von Software ohne Programmierkenntnisse. Ein Online-Workshop vermittelt die Methode anhand praktischer Übungen. (Golem Karrierewelt, Programmiersprach…",
    "sprache": "de"
   },
   {
-   "t": "We’re co-designing an AI research assistant for policymakers.",
-   "u": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+   "t": "25 Milliarden Euro: Deutsche Firma plant 1-Gigawatt-KI-Fabrik in Bulgarien",
+   "u": "https://www.golem.de/news/ki-infrastruktur-deutsche-firma-plant-1-gigawatt-ki-fabrik-in-bulgarien-2612-216251.html",
+   "q": "Golem",
+   "d": "2026-12-10T17:25:02Z",
+   "s": "Ein Münchner Unternehmen treibt ein KI-Megaprojekt auf dem Balkan voran. Hinter dem 25-Milliarden-Euro-Vorhaben steht der Neuling Brinell Compute. (Rechenzentrum, Telekommunikation)",
+   "sprache": "de"
+  },
+  {
+   "t": "New updates to SynthID Detector",
+   "u": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
    "q": "Google AI",
-   "d": "2026-12-09T17:00:00Z",
-   "s": "Google is co-designing Policy Compass, an AI assistant to help policymakers test draft policies in South Africa. Get the details.",
+   "d": "2026-12-10T17:00:00Z",
+   "s": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.",
    "sprache": "en"
   },
   {
-   "t": "EPI tritt Fido Alliance bei und will agentisches Zahlen mitgestalten",
-   "u": "https://www.heise.de/news/EPI-tritt-Fido-Alliance-bei-und-will-agentisches-Zahlen-mitgestalten-11554996.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "Playground is expanding to more countries and languages around the world.",
+   "u": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+   "q": "Google AI",
+   "d": "2026-12-10T17:00:00Z",
+   "s": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.",
+   "sprache": "en"
+  },
+  {
+   "t": "Instinct brings its AI agent to Google Messages with RCS support",
+   "u": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-10T16:39:55Z",
+   "s": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download.",
+   "sprache": "en"
+  },
+  {
+   "t": "heise+ | Hackbacks, KI-Analysen & Co.: Wie BND und Verfassungsschutz aufgerüstet werden",
+   "u": "https://www.heise.de/hintergrund/Hackbacks-KI-Analysen-Co-Wie-BND-und-Verfassungsschutz-aufgeruestet-werden-11545979.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
    "q": "heise",
-   "d": "2026-12-09T16:19:00Z",
-   "s": "Die European Payments Initiative (EPI) tritt der Fido Alliance bei, um Spezifikationen für Zahlungen durch KI-Agenten mitzugestalten – auch für Wero.",
-   "sprache": "de"
-  },
-  {
-   "t": "3D-Karten von Fabriken und Navigation für Roboter: Firma hinter Pokémon Go stellt KI-Modell vor",
-   "u": "https://t3n.de/news/3d-karten-von-fabriken-und-navigation-fuer-roboter-firma-hinter-pokemon-go-stellt-ki-modell-vor-1777781/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-09T16:00:29Z",
-   "s": "Für ein präzises Abbild der realen Welt war bisher langwierige Datenerfassung notwendig. Niantic Spatial verspricht dies nun über ein KI-Modell, das Fotos und Sensordaten verarbeitet, schneller zu erm…",
-   "sprache": "de"
-  },
-  {
-   "t": "How Mazda and OpenAI are rethinking automotive design with Astra",
-   "u": "https://openai.com/index/mazda-openai-automotive-design-astra",
-   "q": "OpenAI",
-   "d": "2026-12-09T16:00:00Z",
-   "s": "Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.",
-   "sprache": "en"
-  },
-  {
-   "t": "Openrouter: KI-Plattform verzeichnet enormen Token-Anstieg in diesem Jahr – woran das liegt",
-   "u": "https://t3n.de/news/openrouter-ki-plattform-token-anstieg-1777796/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-09T15:30:44Z",
-   "s": "Wie hat sich die KI-Nutzung im Laufe des Jahres bei den meisten User:innen verändert? Das soll jetzt eine Statistik der Plattform Openrouter zeigen. Was die Daten über die Gewohnheiten im Umgang mit K…",
+   "d": "2026-12-10T16:30:00Z",
+   "s": "Ab 2027 sollen BND und Verfassungsschutz nicht nur beobachten, sondern auch eingreifen und hacken dürfen. Kritiker halten die Reform für verfassungswidrig.",
    "sprache": "de"
   }
  ]
