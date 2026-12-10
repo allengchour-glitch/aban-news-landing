@@ -30,3 +30,5 @@ Der Standard ist das aktuelle Verzeichnis. Mit `--arbeitsordner PFAD` lässt sic
 `empfehlung entwurf` erzeugt das Konzept für zwei Einmalcodes. Vollständige Kostenobergrenzen lassen sich beispielsweise mit `--fixkosten 2.00 --kostenquote 0.04` modellieren. Diese Zahlen sind ein Rechenbeispiel. Vor einer Freigabe benötigt der Betreiber die tatsächlichen Kosten für das jeweilige Lieferland und die zugelassenen Varianten.
 
 `bewertungen planen` prüft auf dem lokalen Datenstand Zustellung, Einwilligung, Wartezeit und den bisherigen Einladungsstatus. Der Entwurf enthält die manuelle BCC-Anweisung. Die privaten Bestellbezüge verbleiben im lokalen Journal.
+
+`outreach liste` erzeugt Recherchevorlagen für die Schweiz mit Entwurfstexten zur manuellen Freigabe. `lokal` zeigt das Presseprofil aus Belp und die Voraussetzungen für lokale Einträge.

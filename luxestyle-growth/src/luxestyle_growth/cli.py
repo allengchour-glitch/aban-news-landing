@@ -14,6 +14,8 @@ from .kanaele.bewertungen import app as bewertungen_app
 from .kanaele.email_flows import app as email_app
 from .kanaele.empfehlung import app as empfehlung_app
 from .kanaele.feeds import app as feeds_app
+from .kanaele.lokal import app as lokal_app
+from .kanaele.outreach import app as outreach_app
 from .kanaele.seo_inhalte import app as seo_app
 from .kanaele.social import app as social_app
 from .runtime import Options
@@ -31,6 +33,8 @@ app.add_typer(email_app, name="email")
 app.add_typer(social_app, name="social")
 app.add_typer(empfehlung_app, name="empfehlung")
 app.add_typer(bewertungen_app, name="bewertungen")
+app.add_typer(outreach_app, name="outreach")
+app.add_typer(lokal_app, name="lokal")
 
 @app.callback()
 def configure(

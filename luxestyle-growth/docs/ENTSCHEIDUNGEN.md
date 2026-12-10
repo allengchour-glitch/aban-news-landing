@@ -35,3 +35,7 @@ Die Berechnung erstellt eine lokale Rabattcode-Spezifikation. Das Konzept beschr
 ## M9
 
 Der private Bearbeitungsstand einer Einladung liegt in der lokalen SQLite. Ausserhalb der Datenbank erscheinen lediglich zusammengefasste Angaben und die Anleitung zum manuellen BCC-Versand. Ein erneuter Lauf darf einen offenen Vorgang weder duplizieren noch als versandt werten.
+
+## M10
+
+Öffentliche Organisationsseiten und die Eignung für eine Zusammenarbeit werden manuell geprüft. Recherchevorlagen enthalten keine gesammelten persönlichen Adressen. Der Betreiber entscheidet für jeden Entwurf und jede Plattform einzeln. Der Standort Belp belegt die Unternehmensadresse. Eine Berechtigung für ein Google-Unternehmensprofil erfordert einen zusätzlichen Beleg für persönlichen Kundenkontakt.
