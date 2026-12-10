@@ -905,3 +905,6 @@ slug:led-lichtband-rgb-30-stuck-m-15w-12v
 slug:bildreel-karo-tote-alltag-schultertasche-herren
 pid:15518473388417
 slug:karo-tote-alltag-schultertasche-herren
+name:elektrischeshandmassagegerätmitwärme
+pid:16778290659719
+slug:elektrisches-hand-massagegerat-mit-warme
