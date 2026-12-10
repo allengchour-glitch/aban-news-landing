@@ -707,3 +707,4 @@
 2026-12-09T16:42:36.786Z	luxe-epic-anime.wav	4.86	gadget	cjreel-1716634127551696896	stimme:nein	fehler
 2026-12-09T17:53:43.540Z	luxe-epic-trailer.wav	7.82	gadget	cjreel-1745351118126850048	stimme:nein	anteil
 2026-12-09T19:11:55.226Z	luxe-epic-herbst.wav	11.36	home	cjreel-1373160099908030464	stimme:nein	anteil
+2026-12-10T04:28:03.669Z	luxe-epic-hero.wav	42.64	allgemein	cjreel-1737373388722679808	stimme:nein	anteil
