@@ -20274,3 +20274,9 @@ gid://shopify/Product/16777583722887	11->0	Alkalischer Wasser-Generator 420 ml
 gid://shopify/Product/16777588048263	74->1	Tragbare Sportwasserflasche 700 ml
 gid://shopify/Product/16777609675143	45->0	Taktisches Patch-Display-Board, faltbar, schwarz
 gid://shopify/Product/16777611739527	51->0	Mehrstöckiger Pflanzenständer von Boden bis Decke
+gid://shopify/Product/16777614164359	13->0	Stein-Aufbewahrungsschale – Nordischer Stil
+gid://shopify/Product/16777618489735	59->1	Outdoor tragbare Steak-Auftau- und Aufbewahrungstasche
+gid://shopify/Product/16777622815111	99->0	Multifunktionaler Gemüseschneider mit 4 Klingen
+gid://shopify/Product/16777623568775	46->0	Elektrischer 2-in-1 Knoblauch- und Gemüsezerkleinerer
+gid://shopify/Product/16777623896455	65->0	Durchsichtiges Acryl-Schneidebrett – 45 × 35 cm
+gid://shopify/Product/16777626714503	11->1	Kompakter Gemüsehacker 200 ml, grau
