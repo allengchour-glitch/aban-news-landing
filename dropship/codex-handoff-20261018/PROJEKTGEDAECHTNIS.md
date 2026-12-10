@@ -1,3 +1,9 @@
+# R409 · Gaming-Maus und Thermo-Strumpfhose auf Französisch · 10.12.2026
+
+Für die Gaming-Maus und die Thermo-Strumpfhose sind zehn bisher fehlende französische Felder live. Kunden können die Gaming- und die Makroversion unterscheiden und bei der Strumpfhose zwischen 80 g ohne sowie 220 g oder 300 g mit Fleecefutter wählen. Alle zehn geprüften Variantenlinks in Deutsch und Französisch zeigten das passende Produktbild, den Preis und einen aktiven Kaufknopf. Für die deutsche Futtertabelle liegt ein separater Entwurf vor. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/6d340063fc3c647b0cae8647e0eef26f56df63ca/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klarere-produktwahl-auf-französisch) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R409_20261210_FR_VARIANTEN]
+
 # R408 · Französischer Kaufweg ab Schweizer Lager und Initialenketten · 10.12.2026
 
 Die Kollektion mit Artikeln ab Schweizer Lager hat jetzt einen französischen Beschreibungstext, einen französischen SEO-Titel und eine französische Meta-Beschreibung. Der Produktlink zur silbernen Holo-Hüfttasche war für CHF 24.90 in beiden Sprachen kaufbar. IndexNow nahm ausserdem die Änderung am alten Link zur Initialenkette an. Für die gemeldete Weiterleitung sind Suchindexierung und Kundenzuwachs noch offen. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/629a82f043532e74155188efec6796dd9376a80d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#kunden-aus-der-suche-und-der-romandie) · [Tagesprotokoll](TAGESPROTOKOLL.md)

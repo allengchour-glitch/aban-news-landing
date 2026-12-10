@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 408,
-  "updatedAt": "2026-12-10T19:08:02Z",
+  "revision": 409,
+  "updatedAt": "2026-12-10T19:15:53Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -52050,6 +52050,19 @@
         "https://luxestyle.ch/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
         "https://luxestyle.ch/collections/personalisierte-ketten"
       ]
+    },
+    {
+      "revision": 409,
+      "at": "2026-12-10T19:15:53Z",
+      "summary": "Für die Gaming-Maus und die Thermo-Strumpfhose sind zehn bisher fehlende französische Felder live. Kunden können die Gaming- und die Makroversion unterscheiden und bei der Strumpfhose zwischen 80 g ohne sowie 220 g oder 300 g mit Fleecefutter wählen. Alle zehn geprüften Variantenlinks in Deutsch und Französisch zeigten das passende Produktbild, den Preis und einen aktiven Kaufknopf.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/6d340063fc3c647b0cae8647e0eef26f56df63ca/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klarere-produktwahl-auf-französisch",
+        "https://luxestyle.ch/fr/products/glowing-gaming-maus-933376?variant=55889750360449",
+        "https://luxestyle.ch/fr/products/glowing-gaming-maus-933376?variant=55889750393217",
+        "https://luxestyle.ch/fr/products/thermo-strumpfhose-mit-fleece-futter-065536?variant=55889679319425",
+        "https://luxestyle.ch/fr/products/thermo-strumpfhose-mit-fleece-futter-065536?variant=55889679384961",
+        "https://luxestyle.ch/fr/products/thermo-strumpfhose-mit-fleece-futter-065536?variant=55889679450497"
+      ]
     }
   ],
   "salesGoal": {
@@ -89756,6 +89769,79 @@
     "localEvidenceSha256": {
       "lager-public-after.json": "16aee300381fe3de1af9850b5ca253773d138bf52f89f4f10cc9377ea691e102",
       "quittung-initialenkette.json": "9f3cfe0916f175773a3fe12fe3c0bda7e8d652d5d2ca26394bbaae78d72abee6"
+    }
+  },
+  "addendum409": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Abendlaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R409_20261210_FR_VARIANTEN]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/6d340063fc3c647b0cae8647e0eef26f56df63ca/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klarere-produktwahl-auf-französisch",
+      "https://luxestyle.ch/fr/products/glowing-gaming-maus-933376?variant=55889750360449",
+      "https://luxestyle.ch/fr/products/glowing-gaming-maus-933376?variant=55889750393217",
+      "https://luxestyle.ch/fr/products/thermo-strumpfhose-mit-fleece-futter-065536?variant=55889679319425",
+      "https://luxestyle.ch/fr/products/thermo-strumpfhose-mit-fleece-futter-065536?variant=55889679384961",
+      "https://luxestyle.ch/fr/products/thermo-strumpfhose-mit-fleece-futter-065536?variant=55889679450497"
+    ],
+    "operatorCommit": "6d340063fc3c647b0cae8647e0eef26f56df63ca",
+    "operatorReportBlob": "3ab8fd342e6c410e6bb3386205db170d50817915",
+    "gamingMouse": {
+      "product": "15450834370945",
+      "addedFrenchFields": [
+        "option_name",
+        "option_value_gaming",
+        "option_value_macro",
+        "title",
+        "meta_title",
+        "meta_description"
+      ],
+      "publicVariants": {
+        "55889750360449": "18.90",
+        "55889750393217": "19.90"
+      },
+      "frTitle": "Souris gaming A867RGB",
+      "frOptionLabels": [
+        "Version",
+        "A867RGB – version gaming",
+        "A867RGB – programmation de macros"
+      ],
+      "germanOptionAndTitleChanged": false,
+      "frNoindex": true
+    },
+    "thermoLeggings": {
+      "product": "15450828898689",
+      "addedFrenchFields": [
+        "title",
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "publicVariants": {
+        "55889679319425": "14.90",
+        "55889679384961": "17.90",
+        "55889679450497": "19.90"
+      },
+      "weightsAndLining": {
+        "80g": "sans doublure polaire",
+        "220g": "avec doublure polaire",
+        "300g": "avec doublure polaire épaisse"
+      },
+      "deTableSingleCellCorrection": "Entwurf aus R407 bleibt offen",
+      "frNoindex": true
+    },
+    "publicReadbacks": {
+      "deFrMouse": 4,
+      "deFrLeggings": 6,
+      "variantPricePhotoBuyButtonMatch": true,
+      "sharedOriginalPhotoWithinEachProduct": true
+    },
+    "nativeFrenchReadback": true,
+    "paidChanges": false,
+    "marketingBlocksChanged": false,
+    "saleEffect": null,
+    "evidenceSha256": {
+      "public-after.json": "d7aea0d874a2a97566b9a2b87c2f83003990c05a501326ef351a994d87474b11",
+      "public-thermo-after.json": "4d9e520be16e0918c3ca29993dc1c1ac85bf82d3452acf19241a350626e905d7"
     }
   }
 }
