@@ -41294,3 +41294,5 @@ gid://shopify/Product/15430238634369	keine-cj-referenz
 gid://shopify/Product/15450836631937	keine-cj-referenz
 gid://shopify/Product/15430238634369	keine-cj-referenz
 gid://shopify/Product/15450836631937	keine-cj-referenz
+gid://shopify/Product/15430238634369	keine-cj-referenz
+gid://shopify/Product/15450836631937	keine-cj-referenz
