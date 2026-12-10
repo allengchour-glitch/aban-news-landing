@@ -11,8 +11,9 @@ from xml.etree import ElementTree as ET
 
 import typer
 
-from ..analyse.angebot import marketing_blocked
+from ..analyse.angebot import marketing_blocked, social_blocked
 from ..ausgabe import Plan, publish
+from ..belege import UNBELEGTE_AUSSAGE
 from ..config import delivery_window
 from ..daten import Product, Snapshot
 from ..eingang import snapshot
@@ -78,8 +79,6 @@ def _stock_confirmed(p: Product) -> bool:
 
 
 def _reason(p: Product, target: str) -> str | None:
-    if p.is_gift_card or marketing_blocked(p):
-        return "Produkttyp oder Werbesperre"
     if target not in p.feed_targets:
         return "Freigabe für dieses Feedziel fehlt"
     if not p.deliverable or not p.image_checked:
@@ -90,6 +89,8 @@ def _reason(p: Product, target: str) -> str | None:
         return "Lagerverfügbarkeit für Feed nicht bestätigt"
     if target == "tiktok" and not (p.brand and p.condition):
         return "TikTok benötigt belegte Marke und Artikelzustand"
+    if UNBELEGTE_AUSSAGE.search(p.description):
+        return "Unbelegtes Werbe-, Bestands- oder Lieferversprechen"
     if p.gtin and not _valid_gtin(p.gtin):
         return "GTIN ungültig"
     if p.identifiers_unassigned and (p.gtin or p.mpn):
@@ -196,8 +197,12 @@ def _report(snap: Snapshot, issues: list[Issue]) -> str:
 def _items(snap: Snapshot, target: str) -> tuple[dict[str, list[Row]], list[Issue]]:
     markets: dict[str, list[Row]] = {country: [] for country in MARKETS}
     issues = []
+    blocked_products = {
+        p.id for p in snap.products
+        if p.is_gift_card or marketing_blocked(p) or (target == "tiktok" and social_blocked(p))
+    }
     for p in sorted(snap.products, key=lambda v: (not v.is_ch_stock, v.variant_id)):
-        reason = _reason(p, target)
+        reason = "Produkttyp oder Werbesperre" if p.id in blocked_products else _reason(p, target)
         if reason:
             issues.append((target, "", p.variant_id, reason))
             continue

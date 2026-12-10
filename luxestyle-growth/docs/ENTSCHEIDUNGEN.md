@@ -51,3 +51,7 @@ Kanalumsatz basiert auf bezahlten Nettowarenwerten und freigegebenen Einstiegsda
 ## M13
 
 Der Wochenbericht verwendet sieben Kalendertage bis zum Datenstand in Europe/Zurich. Besucheranteile setzen eine belegte gemeinsame Kohorte mit Einwilligung voraus. Die historische Wiederkäuferquote ist als solche bezeichnet. Bereits gespeicherte Feeddateien werden bevorzugt geprüft. Social und E-Mail zeigen den Umfang der lokalen Entwürfe.
+
+## M14
+
+GitHub Actions erhält Leserechte für den Code. Ein Kalenderlauf erzeugt einen Bericht aus den synthetischen Daten, der manuelle Beispiellauf erfordert eine exakte Bestätigung. Private Daten werden lokal ausgewertet. Ein Widerruf durch eine Person gilt für alle ihre offenen Einladungen. Für eine spätere Freigabe braucht es einen neuen, belegten Double-Opt-in. Unbekannte frühere Dateiinhalte erscheinen im Diff maskiert. Die Rückstellung verwendet den exakten Vorzustand aus SQLite.

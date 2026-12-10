@@ -139,3 +139,17 @@ def test_dropship_zero_accepts_orders_but_does_not_claim_stock():
     assert "Lagerverfügbarkeit für Feed nicht bestätigt" in files["feeds/pruefung/auswahl-alle.csv"]
     snap.products = [p.model_copy(update={"supplier_in_stock": True})]
     assert "99001" in build_feeds(snap, "google").files["feeds/google/CH.xml"]
+
+
+def test_feed_respects_marketing_exclusion_across_variants_but_retains_ordinary_stock_tags():
+    snap = sample()
+    first = snap.products[0]
+    for tag in ("nicht-bewerben", "   "):
+        blocked_sibling = first.model_copy(update={"variant_id": "zweite", "tags": [tag]})
+        snap.products = [first, blocked_sibling]
+        result = build_feeds(snap, "alle").files
+        for target, suffix in SUFFIXES.items():
+            assert first.variant_id not in result[f"feeds/{target}/CH.{suffix}"]
+            assert f"{target},,{first.variant_id},Produkttyp oder Werbesperre" in result["feeds/pruefung/auswahl-alle.csv"]
+    snap.products = [first.model_copy(update={"tags": ["fortura", "bild-ok"]})]
+    assert first.variant_id in build_feeds(snap, "google").files["feeds/google/CH.xml"]

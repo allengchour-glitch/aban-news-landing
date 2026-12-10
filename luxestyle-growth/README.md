@@ -38,3 +38,13 @@ Der Standard ist das aktuelle Verzeichnis. Mit `--arbeitsordner PFAD` lässt sic
 `analyse attribution --kosten google=12.50` zeigt die Wirkung der eingegebenen CHF-Kosten auf CAC und ROAS im Datenfenster. `experiment neu --help` und `experiment auswerten --help` führen durch Vorabregistrierung und Auswertung zweier zufällig zugewiesener Gruppen.
 
 `bericht woechentlich --vorschau html` gibt ein eigenständiges Dashboard auf der Konsole aus. `bericht woechentlich --apply` speichert Dashboard und Kurzbericht in `reports/`. Der angezeigte Zeitraum richtet sich nach dem Stichtag der Eingabedaten.
+
+## Betrieb und Abnahme
+
+Die [Betriebsanleitung](RUNBOOK.md) beschreibt Datenquellen, Berechtigungen, Undo und Zeitpläne. Der [30-Tage-Plan](docs/ERSTE-30-TAGE.md) ordnet die Kanalentwürfe nach Priorität. Die [Übergabe](docs/ABSCHLUSS.md) verzeichnet die 14 Meilensteine und die ersten drei Befehle.
+
+```sh
+ruff check .
+mypy --strict src
+pytest -q --cov=luxestyle_growth --cov-fail-under=85
+```

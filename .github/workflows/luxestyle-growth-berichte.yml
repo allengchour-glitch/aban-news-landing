@@ -1,0 +1,64 @@
+name: LuxeStyle Growth Beispielbericht
+'on':
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      bestaetigung:
+        description: 'Leer für Vorschau. Für einen lokalen Beispiellauf BEISPIELBERICHT SPEICHERN eingeben.'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+concurrency:
+  group: growth-beispielbericht-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  berichten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Laufmodus feststellen
+        id: modus
+        env:
+          ANLASS: ${{ github.event_name }}
+          BESTAETIGUNG: ${{ inputs.bestaetigung }}
+        run: |
+          if [[ "$ANLASS" == schedule || -z "$BESTAETIGUNG" ]]; then
+            echo "modus=vorschau" >> "$GITHUB_OUTPUT"
+          elif [[ "$ANLASS" == workflow_dispatch && "$BESTAETIGUNG" == 'BEISPIELBERICHT SPEICHERN' ]]; then
+            echo "modus=beispiel" >> "$GITHUB_OUTPUT"
+          else
+            echo 'Die Bestätigung für den lokalen Beispiellauf stimmt nicht.' >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/luxestyle-growth/'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Paket installieren
+        run: python -m pip install ./luxestyle-growth
+      - name: Wöchentliche Vorschau aus synthetischen Daten
+        if: steps.modus.outputs.modus == 'vorschau'
+        run: |
+          mkdir -p "$RUNNER_TEMP/luxe-beispiel/reports"
+          luxestyle-growth --arbeitsordner "$RUNNER_TEMP/luxe-beispiel" bericht woechentlich --vorschau html > "$RUNNER_TEMP/luxe-beispiel/reports/index.html"
+          luxestyle-growth --arbeitsordner "$RUNNER_TEMP/luxe-beispiel" bericht woechentlich --vorschau kurz > "$RUNNER_TEMP/luxe-beispiel/reports/kurz.md"
+      - name: Bestätigten Beispielbericht im Runner speichern
+        if: github.event_name == 'workflow_dispatch' && steps.modus.outputs.modus == 'beispiel'
+        run: luxestyle-growth --arbeitsordner "$RUNNER_TEMP/luxe-beispiel" --apply bericht woechentlich
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LuxeStyle-Beispielbericht-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/luxe-beispiel/reports/index.html
+            ${{ runner.temp }}/luxe-beispiel/reports/kurz.md
+          retention-days: 7
+          if-no-files-found: error

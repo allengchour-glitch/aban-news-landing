@@ -18,7 +18,7 @@ class Plan:
 def publish(ctx: typer.Context, plan: Plan) -> None:
     opts = options(ctx)
     journal = Journal(opts.root)
-    count = max(plan.count, len(plan.files), len(plan.state))
+    count = max(plan.count, len(plan.files) + len(plan.state))
     if opts.gate.apply:
         opts.gate.authorize(count)
         run_id = journal.apply(plan.files, state=plan.state, expected_state=plan.expected_state,

@@ -162,3 +162,16 @@ def test_revert_of_a_revert_keeps_original_revertible(tmp_path: Path) -> None:
     assert "gespeichert" in journal.show(original)[0]
     journal.revert(original, apply=True)
     assert not (tmp_path / "a.md").exists()
+
+
+def test_smaller_logical_count_cannot_bypass_actual_write_limit(tmp_path: Path) -> None:
+    j = Journal(tmp_path)
+    for files, state in [
+        ({f"f-{i}.txt": "datei" for i in range(251)}, {}),
+        ({"bericht.md": "text"}, {str(i): "privat" for i in range(250)}),
+    ]:
+        with pytest.raises(JournalError, match="Laufumfang"):
+            j.apply(files, state=state, count=1)
+    assert not j.private.exists()
+    with pytest.raises(JournalError):
+        j.apply({"a.md": "x"}, count=-1)

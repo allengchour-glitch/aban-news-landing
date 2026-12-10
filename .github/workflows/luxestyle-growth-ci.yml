@@ -1,0 +1,62 @@
+name: LuxeStyle Growth CI
+'on':
+  push:
+    paths:
+      - 'luxestyle-growth/**'
+      - '.github/workflows/luxestyle-growth-*.yml'
+  pull_request:
+    paths:
+      - 'luxestyle-growth/**'
+      - '.github/workflows/luxestyle-growth-*.yml'
+
+permissions:
+  contents: read
+concurrency:
+  group: growth-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: luxestyle-growth
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /luxestyle-growth/
+            /.github/workflows/luxestyle-growth-*.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Paket samt Prüfwerkzeugen installieren
+        run: python -m pip install '.[dev]'
+      - name: Geheimnismuster in versionierten Projektdateien prüfen
+        working-directory: .
+        run: |
+          pattern='(shp(at|ca|pa|ss)_[[:alnum:]]{20,}|gh[pousr]_[[:alnum:]]{30,}|github_pat_[[:alnum:]_]{40,}|sk[-_]live[-_][[:alnum:]]{16,}|AIza[[:alnum:]_-]{32,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY-----)'
+          if git grep -I -l -E -e "$pattern" -- luxestyle-growth '.github/workflows/luxestyle-growth-*.yml'; then
+            echo 'Tokenmuster gefunden. Nur Dateinamen werden angezeigt.' >&2
+            exit 1
+          else
+            result=$?
+            test "$result" -eq 1 || exit "$result"
+          fi
+      - name: Ruff und strikte Typprüfung
+        run: |
+          ruff check .
+          mypy --strict src
+      - name: Fixture-Tests und Abdeckung
+        run: pytest -q --cov=luxestyle_growth --cov-report=term-missing --cov-fail-under=85
+      - name: Installiertes Paket in leerem Arbeitsordner ausführen
+        run: |
+          mkdir "$RUNNER_TEMP/growth-test"
+          cd "$RUNNER_TEMP/growth-test"
+          luxestyle-growth ping
+          luxestyle-growth seo inhalte --anzahl 1 >/dev/null
+          luxestyle-growth bericht woechentlich --vorschau html >/dev/null
+          test -z "$(ls -A)"

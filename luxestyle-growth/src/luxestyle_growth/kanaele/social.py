@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 import typer
 from pydantic import TypeAdapter
 
-from ..analyse.angebot import focus, marketing_blocked
+from ..analyse.angebot import focus, social_blocked
 from ..analyse.utm import campaign_url
 from ..ausgabe import Plan, publish
 from ..belege import UNBELEGTE_AUSSAGE
@@ -143,12 +143,11 @@ def _eligible(data: Snapshot) -> tuple[list[Product], Product | None]:
     blocked = {
         p.id
         for p in data.products
-        if marketing_blocked(p)
+        if social_blocked(p)
         or protected_tags(p.tags)
         or UNBELEGTE_AUSSAGE.search(p.title)
         or any(c in p.title for c in "<>\n\r#")
         or not any(tag.strip() for tag in p.tags)
-        or any("rueckhol" in tag.casefold() for tag in p.tags)
     }
     products = [p for p in focus(data) if p.id not in blocked]
     gift = next(

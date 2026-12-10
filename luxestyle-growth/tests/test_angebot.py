@@ -139,3 +139,9 @@ def test_marketing_exclusions_apply_to_every_variant_of_the_article(tag: str) ->
         ],
     )
     assert [p.variant_id for p in focus(snapshot)] == ["v3"]
+
+
+def test_whitespace_only_tags_block_product_family() -> None:
+    blank = Product.model_validate(product("a", id="gleich").model_dump() | {"tags": ["   "]})
+    snapshot = Snapshot(as_of=date(2026, 4, 1), products=[blank, product("b", id="gleich")])
+    assert focus(snapshot) == []

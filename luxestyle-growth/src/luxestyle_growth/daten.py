@@ -8,9 +8,10 @@ from contextlib import closing
 from datetime import date
 from decimal import Decimal
 from importlib.resources import files
+from ipaddress import ip_address
 from pathlib import Path
 from typing import Annotated, Literal, Self
-from urllib.parse import parse_qsl, urlencode, urlsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
 
 from pydantic import (
     AwareDatetime,
@@ -76,6 +77,28 @@ class Product(Record):
         parts = urlsplit(value)
         if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
             raise ValueError("Ein Produktbild benötigt eine öffentliche HTTPS-Adresse.")
+        host = parts.hostname.rstrip(".").lower()
+        if "." not in host or host.endswith((".localhost", ".local", ".internal")):
+            raise ValueError("Das Produktbild benötigt einen öffentlichen Domainnamen.")
+        try:
+            address = ip_address(host)
+        except ValueError:
+            address = None
+        if address is not None and not address.is_global:
+            raise ValueError("Private Netzadressen sind keine öffentlichen Bildquellen.")
+        if parts.fragment or parts.port not in (None, 443) or "@" in unquote(parts.path):
+            raise ValueError("Ungeeignete öffentliche Bildadresse.")
+        # Signierte, verfolgte und personenbezogene URLs gehören nie in einen Export.
+        # Öffentliche Shopify-CDN-Varianten dürfen nur dokumentierte Transformwerte tragen.
+        image_parameters = {
+            "v": r"[0-9]{1,20}", "width": r"[1-9][0-9]{0,3}",
+            "height": r"[1-9][0-9]{0,3}", "scale": r"[1-3]",
+            "crop": r"top|center|bottom|left|right", "format": r"jpg|jpeg|png|webp|avif|pjpg",
+        }
+        for key, parameter in parse_qsl(parts.query, strict_parsing=True, keep_blank_values=True):
+            pattern = image_parameters.get(key)
+            if pattern is None or not re.fullmatch(pattern, parameter):
+                raise ValueError("Private oder unbekannte Parameter in der Bildadresse.")
         return value
 
     @property

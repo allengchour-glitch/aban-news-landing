@@ -20,6 +20,7 @@ from tenacity import (
     wait_exponential,
 )
 
+from ..logging_setup import private_transport
 from ..safety import require_operation
 from .queries import API_VERSION, BULK_ID, allowed_operation
 
@@ -116,11 +117,12 @@ class ShopifyClient:
 
     async def _once(self, document: str, variables: dict[str, str]) -> dict[str, object]:
         try:
-            response = await self._http.post(
-                self._url,
-                headers={"X-Shopify-Access-Token": self._token},
-                json={"query": document, "variables": variables},
-            )
+            with private_transport():
+                response = await self._http.post(
+                    self._url,
+                    headers={"X-Shopify-Access-Token": self._token},
+                    json={"query": document, "variables": variables},
+                )
         except httpx.TransportError:
             raise _Retryable("Shopify-Verbindung unterbrochen.") from None
         if response.status_code == 429:
@@ -201,11 +203,22 @@ class ShopifyClient:
         if not _download_url(url):
             raise ShopifyError("Download-Adresse nicht zugelassen.")
         try:
-            async with self._http.stream("GET", url) as response:
+            with private_transport():
+                request = self._http.build_request("GET", url)
+                response = await self._http.send(request, stream=True)
+            try:
                 if response.status_code != 200:
                     raise ShopifyError(f"Bulk-Download lieferte HTTP {response.status_code}.")
-                async for line in response.aiter_lines():
+                lines = response.aiter_lines()
+                while True:
+                    with private_transport():
+                        line = await anext(lines, None)
+                    if line is None:
+                        break
                     if line.strip():
                         yield as_object(json.loads(line))
+            finally:
+                with private_transport():
+                    await response.aclose()
         except (ValueError, UnicodeError, httpx.TransportError):
             raise ShopifyError("Bulk-Datei unvollständig oder ungültig.") from None

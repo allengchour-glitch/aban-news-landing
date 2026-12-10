@@ -162,10 +162,12 @@ def email_plan(data: Snapshot) -> Plan:
         keep_trailing_newline=True,
     )
     template = env.get_template("nachricht.html")
-    products = focus(data)
-    first = products[0] if products else None
+    # Ein gemeinsamer Mailentwurf geht an beide Märkte. Ein nur in einem Land kaufbarer
+    # Artikel kann diesen gemeinsamen CTA nicht belegen.
+    first = next((p for p in focus(data) if set(p.ships_to) == {"CH", "LI"}), None)
     voucher = next(
-        (p for p in data.products if p.is_gift_card and p.deliverable and not marketing_blocked(p)),
+        (p for p in data.products if p.is_gift_card and p.handle == "luxestyle-gutschein"
+         and p.deliverable and set(p.ships_to) == {"CH", "LI"} and not marketing_blocked(p)),
         None,
     )
     files = {"email/formulare.md": FORMULARE, "email/segmente.md": SEGMENTE}

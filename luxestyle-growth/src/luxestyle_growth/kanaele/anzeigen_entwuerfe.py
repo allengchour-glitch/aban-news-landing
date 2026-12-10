@@ -7,7 +7,7 @@ from typing import Annotated
 import typer
 from pydantic import Field
 
-from ..analyse.angebot import analyse_angebot, focus
+from ..analyse.angebot import analyse_angebot, focus, social_blocked
 from ..analyse.utm import campaign_url
 from ..ausgabe import Plan, publish
 from ..belege import UNBELEGTE_AUSSAGE
@@ -52,7 +52,7 @@ def _candidates(data: Snapshot, channel: Channel) -> list[Product]:
         and not UNBELEGTE_AUSSAGE.search(p.title)
         and not (
             channel in (Channel.meta, Channel.tiktok)
-            and any("rueckhol" in t.casefold() for t in p.tags)
+            and social_blocked(p)
         )
     ]
 

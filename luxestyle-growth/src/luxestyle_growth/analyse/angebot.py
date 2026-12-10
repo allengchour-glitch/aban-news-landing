@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 
+from ..belege import UNBELEGTE_AUSSAGE
 from ..daten import Order, Product, Snapshot
 from ..safety import protected_tags
 
@@ -20,7 +21,18 @@ _MARKETING_BLOCK = re.compile(
 
 
 def marketing_blocked(product: Product) -> bool:
-    return not product.tags or any(_MARKETING_BLOCK.search(tag) for tag in product.tags)
+    return (
+        not any(tag.strip() for tag in product.tags)
+        or any(_MARKETING_BLOCK.search(tag) for tag in product.tags)
+        or bool(UNBELEGTE_AUSSAGE.search(f"{product.title} {product.category}"))
+    )
+
+
+def social_blocked(product: Product) -> bool:
+    """Jede Rückholmarkierung sperrt Social-Ausspielungen inklusive TikTok-Katalog."""
+    return marketing_blocked(product) or any(
+        "rueckhol" in tag.casefold().replace("ü", "ue") for tag in product.tags
+    )
 
 
 @dataclass(frozen=True)

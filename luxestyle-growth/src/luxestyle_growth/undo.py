@@ -1,6 +1,8 @@
 """Wiederaufnehmbares Journal für Entwurfsdateien und privaten SQLite-Zustand."""
 
+import hashlib
 import os
+import re
 import sqlite3
 from collections.abc import Iterator, Mapping, Sequence
 from contextlib import closing, contextmanager
@@ -21,9 +23,36 @@ class _Change(BaseModel):
     name: str
     before: str | None
     after: str | None
+    # Historische Datensätze ohne Herkunftsnachweis bleiben in der Anzeige privat.
+    before_public: bool = False
+    after_public: bool = False
 
     def reverse(self) -> "_Change":
-        return self.model_copy(update={"before": self.after, "after": self.before})
+        return self.model_copy(update={"before": self.after, "after": self.before,
+                                       "before_public": self.after_public,
+                                       "after_public": self.before_public})
+
+
+def _digest(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+_EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}")
+_CREDENTIAL = re.compile(
+    r'(?i)(?:[?&](?:[^= &]+[-_])?(?:signature|credential|token|secret|key)=[^&#\s"<>]+'
+    r'|\b(?:bearer\s+|(?:password|passwort|token|secret|api[_-]key)\s*[:=]\s*)[^\s<>"&]+'
+    r"|\b(?:shp(?:at|ss|ca)_|gh[pousr]_|github_pat_)[a-zA-Z0-9_-]{8,})"
+)
+
+
+def _preview(text: str | None, public: bool) -> str:
+    if text is None:
+        return ""
+    if not public:
+        return f"[Privater Dateistand · {_digest(text)[:12]}]\n"
+    masked = _EMAIL.sub(lambda m: m[0] if m[0].casefold() == "info@luxestyle.ch"
+                        else "[E-Mail maskiert]", text)
+    return _CREDENTIAL.sub("[Zugang maskiert]", masked)
 
 
 def _describe(changes: Sequence[_Change]) -> list[str]:
@@ -33,8 +62,8 @@ def _describe(changes: Sequence[_Change]) -> list[str]:
         if change.kind == "state":
             private += 1
             continue
-        old = change.before or ""
-        new = change.after or ""
+        old = _preview(change.before, change.before_public)
+        new = _preview(change.after, change.after_public)
         lines.append(change.name)
         lines.extend(
             line.rstrip("\n")
@@ -113,6 +142,7 @@ class Journal:
                     PRIMARY KEY (run, ordinal)
                 );
                 CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT);
+                CREATE TABLE IF NOT EXISTS public_files (name TEXT PRIMARY KEY, digest TEXT);
             """)
         except BaseException:
             conn.close()
@@ -159,10 +189,18 @@ class Journal:
         state: Mapping[str, str],
     ) -> list[_Change]:
         result = []
+        has_public_files = conn is not None and conn.execute(
+            "SELECT 1 FROM sqlite_schema WHERE type='table' AND name='public_files'"
+        ).fetchone() is not None
         for name, after in sorted(files.items()):
             before = self._file(name)
             if before != after:
-                result.append(_Change(kind="file", name=name, before=before, after=after))
+                recorded = (conn.execute("SELECT digest FROM public_files WHERE name=?", (name,)).fetchone()
+                            if has_public_files and conn is not None and before is not None else None)
+                result.append(_Change(kind="file", name=name, before=before, after=after,
+                                      before_public=bool(before is not None and recorded
+                                                         and _digest(before) == recorded[0]),
+                                      after_public=True))
         for key, after in sorted(state.items()):
             before = self._state(conn, key)
             if before != after:
@@ -257,6 +295,10 @@ class Journal:
             for ordinal, change in enumerate(changes):
                 if change.kind == "file":
                     self._publish(change, run_id, ordinal)
+                    digest = (_digest(change.after)
+                              if change.after is not None and change.after_public else None)
+                    conn.execute("INSERT INTO public_files VALUES (?,?) ON CONFLICT(name) "
+                                 "DO UPDATE SET digest=excluded.digest", (change.name, digest))
                 else:
                     conn.execute(
                         "INSERT INTO state VALUES (?,?) ON CONFLICT(key) DO UPDATE "
@@ -302,8 +344,9 @@ class Journal:
         maximum: int = 250,
     ) -> str | None:
         state = state or {}
-        affected = len(files) + len(state) if count is None else count
-        if maximum < 1 or affected < 0 or affected > maximum:
+        written = len(files) + len(state)
+        affected = written if count is None else max(written, count)
+        if maximum < 1 or (count is not None and count < 0) or affected > maximum:
             raise JournalError("Die Anzahl Elemente überschreitet den erlaubten Laufumfang.")
         conn = self._open(True)
         assert conn is not None

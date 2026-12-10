@@ -25,12 +25,14 @@ BCC_PATH = "bewertungen/bcc-anleitung.md"
 class Einladung(BaseModel):
     referenz: str
     faellig_ab: date
-    status: Literal["offen", "prüfen", "erledigt"] = "offen"
+    person: str | None = None
+    status: Literal["offen", "prüfen", "widerrufen", "erledigt"] = "offen"
 
 
 class Register(BaseModel):
     stichtag: date | None = None
     einladungen: dict[str, Einladung] = Field(default_factory=dict)
+    widerrufe: dict[str, date] = Field(default_factory=dict)
 
 
 def _lesen(journal: Journal) -> tuple[str | None, Register]:
@@ -92,6 +94,10 @@ ORDER BY faellig_ab, referenz;
 ```
 
 Die Liste bleibt privat. Jede Referenz gehört zu einer Bestellung.
+Ein bekannter Widerruf sperrt die offenen Einladungen derselben Person. Eine erneute
+Freigabe benötigt einen jüngeren belegten Double-Opt-in und einen aktuellen Datenstand
+ohne widersprechenden Widerruf. Bei Gastbestellungen ohne Kundenkennung gilt die
+Prüfung je Bestellbezug.
 Vor dem Einzelversand den Bestellbezug, die aktuell gültige Einwilligung, eine mögliche
 Abmeldung sowie den bisherigen Versand in Trustpilot und im eigenen Postausgang prüfen.
 Auch mit dem Nachkauf-Entwurf aus dem E-Mail-Plan und dem zuständigen Team abgleichen.
@@ -171,29 +177,52 @@ def bewertungsplan(data: Snapshot, journal: Journal) -> Plan:
         raise ValueError("Der Datenstand liegt vor dem letzten Einladungsplan.")
     register.stichtag = data.as_of
     produkte = {p.variant_id: p for p in data.products}
-    offen: set[str] = set()
+    personen = {
+        order.id: _referenz(
+            f"kunde/{order.customer_key}" if order.customer_key else f"gast/{order.id}"
+        )
+        for order in data.orders
+    }
+    aktuelle_widerrufe = {personen[o.id] for o in data.orders if o.marketing_consent.opted_out}
     changed = 0
+    for person in sorted(aktuelle_widerrufe):
+        if register.widerrufe.get(person) != data.as_of:
+            register.widerrufe[person] = data.as_of
+            changed += 1
+
+    offen: set[str] = set()
+    gesperrt: set[str] = set()
     for order in sorted(data.orders, key=lambda o: o.id):
         due = faellig_ab(order, produkte)
         consent = order.marketing_consent
-        if (
-            due is None
-            or due > data.as_of
-            or not consent.valid
-            or consent.confirmed_at is None
-            or consent.confirmed_at.astimezone(ZURICH).date() > data.as_of
+        person = personen[order.id]
+        doi = consent.confirmed_at.astimezone(ZURICH).date() if consent.confirmed_at else None
+        sperrtag = register.widerrufe.get(person)
+        if sperrtag is not None and (
+            doi is None or doi <= sperrtag or person in aktuelle_widerrufe
         ):
+            gesperrt.add(order.id)
+            continue
+        if due is None or due > data.as_of or not consent.valid or doi is None or doi > data.as_of:
             continue
         existing = register.einladungen.get(order.id)
         if existing is not None and existing.status == "erledigt":
             continue
         offen.add(order.id)
-        proposed = Einladung(referenz=_referenz(order.id), faellig_ab=due)
+        proposed = Einladung(referenz=_referenz(order.id), faellig_ab=due, person=person)
         if existing != proposed:
             register.einladungen[order.id] = proposed
             changed += 1
     for order_id, invitation in register.einladungen.items():
-        if invitation.status == "offen" and order_id not in offen:
+        if order_id in offen or invitation.status == "erledigt":
+            continue
+        zuordnung = personen.get(order_id, invitation.person)
+        if order_id in gesperrt or zuordnung in aktuelle_widerrufe:
+            if invitation.status != "widerrufen":
+                invitation.status = "widerrufen"
+                invitation.person = zuordnung
+                changed += 1
+        elif invitation.status == "offen":
             invitation.status = "prüfen"
             changed += 1
     files = vertrauen(data)

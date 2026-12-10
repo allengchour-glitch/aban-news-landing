@@ -1,5 +1,5 @@
 import sqlite3
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 import pytest
 
@@ -84,7 +84,7 @@ def test_auswahl_und_private_bcc_abfrage(tmp_path) -> None:
             )
         },
     }.items():
-        excluded.append(ref.model_copy(update={"id": name, **updates}))
+        excluded.append(ref.model_copy(update={"id": name, "customer_key": name, **updates}))
     subset = data.model_copy(update={"orders": [valid, *excluded]})
     plan = bewertungsplan(subset, journal)
     assert not journal.private.exists()
@@ -121,14 +121,28 @@ def test_planung_widerruf_vermerk_konkurrenz_und_wiederholung(tmp_path) -> None:
         }
     )
     assert _save(journal, bewertungsplan(subset.model_copy(update={"orders": [withdraw]}), journal))
-    assert _register(journal).einladungen[record.id].status == "prüfen"
+    assert _register(journal).einladungen[record.id].status == "widerrufen"
     with pytest.raises(ValueError, match="erneute Prüfung"):
         vermerk(journal, entry.referenz)
     with pytest.raises(ValueError, match="Unbekannte"):
         vermerk(journal, "unbekannt")
     with pytest.raises(ValueError, match="vor dem letzten"):
         bewertungsplan(subset.model_copy(update={"as_of": date(2026, 9, 25)}), journal)
-    _save(journal, bewertungsplan(subset, journal))
+    assert _save(journal, bewertungsplan(subset, journal)) is None
+    assert _register(journal).einladungen[record.id].status == "widerrufen"
+    morgen = data.as_of + timedelta(days=1)
+    new_consent = record.marketing_consent.model_copy(
+        update={"confirmed_at": datetime.fromisoformat(f"{morgen}T09:00:00+01:00")}
+    )
+    subset = data.model_copy(
+        update={
+            "as_of": morgen,
+            "orders": [
+                record.model_copy(update={"marketing_consent": new_consent}),
+            ],
+        }
+    )
+    assert _save(journal, bewertungsplan(subset, journal))
     assert _save(journal, vermerk(journal, entry.referenz))
     assert _save(journal, vermerk(journal, entry.referenz)) is None
     assert _save(journal, bewertungsplan(subset, journal)) is None
@@ -186,3 +200,51 @@ def test_cli_dry_run_und_bestaetigung_privater_referenz(tmp_path, monkeypatch) -
     assert marked.exit_code == 0, marked.exception
     assert _register(Journal(tmp_path)).einladungen[key].status == "erledigt"
     assert key not in marked.output and invite.referenz not in marked.output
+
+
+@pytest.mark.parametrize("reverse", (True, False))
+def test_optout_eines_kunden_sperrt_alle_seine_offenen_referenzen(tmp_path, reverse) -> None:
+    data = load_snapshot()
+    first = data.orders[0]
+    twice = first.model_copy(update={"id": "zweite"})
+    done = first.model_copy(update={"id": "bereits-quittiert"})
+    guest = first.model_copy(update={"id": "unabhaengig", "customer_key": None})
+    withdrawn = first.model_copy(
+        update={
+            "id": "optout",
+            "paid": False,
+            "marketing_consent": first.marketing_consent.model_copy(update={"opted_out": True}),
+        }
+    )
+    separate_guest = withdrawn.model_copy(update={"id": "anderer-gast", "customer_key": None})
+    journal = Journal(tmp_path)
+    planned = data.model_copy(update={"orders": [first, twice, done, guest]})
+    first_run = _save(journal, bewertungsplan(planned, journal))
+    assert first_run
+    settled = _register(journal).einladungen[done.id]
+    _save(journal, vermerk(journal, settled.referenz))
+    # Zweite Bestellung fehlt im Folgesnapshot, kann aber aus dem Register zugeordnet werden.
+    orders = [withdrawn, first, guest, separate_guest]
+    if reverse:
+        orders.reverse()
+    update = planned.model_copy(update={"orders": orders})
+    revised = bewertungsplan(update, journal)
+    assert _save(journal, revised)
+    reg = _register(journal)
+    assert reg.einladungen[first.id].status == "widerrufen"
+    assert reg.einladungen[twice.id].status == "widerrufen"
+    assert reg.einladungen[done.id].status == "erledigt"
+    assert reg.einladungen[guest.id].status == "offen"
+    assert len(reg.widerrufe) == 2
+    assert first_run in journal.runs()
+    with pytest.raises(ValueError, match="erneute Prüfung"):
+        vermerk(journal, reg.einladungen[first.id].referenz)
+    sql = revised.files[BCC_PATH].split("```sql\n")[1].split("```")[0]
+    with sqlite3.connect(journal.db.as_uri() + "?mode=ro", uri=True) as db:
+        assert [row[1] for row in db.execute(sql)] == [guest.id]
+    assert _save(journal, bewertungsplan(update, journal)) is None
+    # Auch ein späterer unvollständiger Datenstand ohne Widerrufszeile bleibt gesperrt.
+    short = data.model_copy(update={"as_of": data.as_of + timedelta(days=4), "orders": [twice]})
+    _save(journal, bewertungsplan(short, journal))
+    assert _register(journal).einladungen[twice.id].status == "widerrufen"
+    assert "Offene Einladungen: 0" in (tmp_path / BCC_PATH).read_text()
