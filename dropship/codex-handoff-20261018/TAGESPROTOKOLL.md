@@ -4592,6 +4592,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Sechs öffentliche Variantenwege | Von der ersten Karte auf Deutsch und Französisch die Auswahl für CHF 25, 50 und 100 bis zum Kaufknopf geprüft. | Alle sechs Ziele HTTP 200, passender Preis, richtige Formularvariante und aktiver Kaufknopf. [Weihnachtskollektion DE](https://luxestyle.ch/collections/weihnachten-2026) · [Weihnachtskollektion FR](https://luxestyle.ch/fr/collections/weihnachten-2026) |
 | Organischer Einstieg und IndexNow | Im bestehenden ChatGPT-Landeseitenbericht den Einstieg abgeglichen und die indexierbare deutsche Kollektion bei IndexNow eingereicht. | Berichtsstand 09.12., Zeitraum 30 Tage, 8 Sitzungen und 1 mit Warenkorb. Am 10.12. um 15.51.44 Uhr Zürich nahm IndexNow genau den deutschen Link an, HTTP 200. Die französische Kollektion lieferte noindex. Indexierung und heutige Kaufwirkung sind offen. |
 | Zwei weitere Kaufwege und Social-Termine | Weiterleitungen für das personalisierte Herzarmband und die Adventskalender-Kategorie geprüft. Vorhandene Social-Termine abgelesen. | Herzarmband führte zu Damenmode, der gezieltere Verweis zu personalisierten Armbändern wartet auf Einzelbestätigung. Adventskalender führte DE und FR zu allgemeinen Bestsellern. Beide Befunde sind offen. YouTube 16.05 Uhr und TikTok 18.05 Uhr waren um 15.48 Uhr PENDING. Die Prüfung ergab keine neue Bio-Lücke. |
+| Herzarmband-Weiterleitung | Nach dem «Ja» des Inhabers nur das Ziel der bestehenden Shopify-Weiterleitung 2161268162951 von Damenmode auf personalisierte Armbänder umgestellt und im Admin zurückgelesen. | Shopify meldete keine Benutzerfehler. Quellpfad und Redirect-ID blieben erhalten. Das frühere Produkt steht weiterhin auf DRAFT. |
+| Öffentliche Kaufprobe | Beide Sprachfassungen des alten Herzarmband-Links und ein Buchstaben-Armband aus der Zielkollektion geprüft. | Um 16.13.38 Uhr Zürich führten DE und FR über je einen HTTP 301 zur passenden Sprachkollektion mit HTTP 200 und jeweils 14 unterschiedlichen Produktzielen. Die geprüfte Variante 56217069093249 kostete CHF 24.90 und hatte in beiden Sprachen einen aktiven Kaufknopf. Die Verkaufswirkung ist offen. [DE](https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000) · [FR](https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000) |
+| Vorhandene Social-Termine | Den Zustellstatus des bestehenden YouTube-Termins von 16.05 Uhr und des TikTok-Termins von 18.05 Uhr zurückgelesen. | Um 16.12.47 Uhr Zürich bestätigte der YouTube-Provider PUBLISHED, Plattform-ID va9UIWx3-tE. TikTok war weiterhin PENDING. Abgelesene Auslieferung einer bestehenden Planung. [YouTube-Short](https://www.youtube.com/shorts/va9UIWx3-tE) |
 
 [LUXESTYLE_R390_20261210_NACHMITTAG]
 
@@ -4606,3 +4609,5 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [LUXESTYLE_R395_20261210_MERCHANT_FR]
 
 [LUXESTYLE_R396_20261210_WEIHNACHTSKOLLEKTION]
+
+[LUXESTYLE_R397_20261210_HERZARMBAND]

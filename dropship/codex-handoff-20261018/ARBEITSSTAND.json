@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 396,
-  "updatedAt": "2026-12-10T14:53:08Z",
+  "revision": 397,
+  "updatedAt": "2026-12-10T15:14:44Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51915,6 +51915,17 @@
         "https://luxestyle.ch/fr/collections/weihnachten-2026",
         "https://luxestyle.ch/products/luxestyle-gutschein"
       ]
+    },
+    {
+      "revision": 397,
+      "at": "2026-12-10T15:14:44Z",
+      "summary": "Nach der Einzelfreigabe führt der bisherige Herzarmband-Link auf Deutsch und Französisch direkt zur Kollektion für personalisierte Armbänder. Das bestehende YouTube-Short von 16.05 Uhr ist als veröffentlicht bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/d1f0ed46d92d1263de7708070c3ab526a087e84c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#reparierter-einstieg-für-personalisierte-armbänder",
+        "https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000",
+        "https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000",
+        "https://www.youtube.com/shorts/va9UIWx3-tE"
+      ]
     }
   ],
   "salesGoal": {
@@ -88726,6 +88737,104 @@
       "geschenk-public.json": "87bd785c2836e8a329e4cd67491853c6fab3c6446869cb0768c2a8394082a30e",
       "geschenkkarte-vor-sortierung.json": "6045beeed873df704fee1dab103d53f9b45e37fab034db31e191f455980592c5",
       "quittung-weihnachten-de.json": "625ccfb7c72b8d177184bb10aabc6a2f0005d16b784180d2ac504b59e3ba3d96"
+    }
+  },
+  "addendum397": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R397_20261210_HERZARMBAND]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/d1f0ed46d92d1263de7708070c3ab526a087e84c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#reparierter-einstieg-für-personalisierte-armbänder",
+      "https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000",
+      "https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000",
+      "https://www.youtube.com/shorts/va9UIWx3-tE"
+    ],
+    "ownerApproval": "Ja zur konkreten Herzarmband-Weiterleitung",
+    "redirectChange": {
+      "before": {
+        "id": "gid://shopify/UrlRedirect/2161268162951",
+        "path": "/products/personalisiertes-herz-armband-fur-damen-604000",
+        "target": "/collections/damen-mode"
+      },
+      "after": {
+        "id": "gid://shopify/UrlRedirect/2161268162951",
+        "path": "/products/personalisiertes-herz-armband-fur-damen-604000",
+        "target": "/collections/personalisierte-armbaender"
+      },
+      "undo": {
+        "id": "gid://shopify/UrlRedirect/2161268162951",
+        "urlRedirect": {
+          "target": "/collections/damen-mode"
+        }
+      },
+      "destination": {
+        "id": "gid://shopify/Collection/755667960199",
+        "title": "Personalisierte Armbänder",
+        "handle": "personalisierte-armbaender",
+        "hasProduct": true
+      },
+      "example": {
+        "id": "gid://shopify/Product/15523906814337",
+        "variant": "gid://shopify/ProductVariant/56217069093249",
+        "price": "24.90",
+        "photo": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/37f1595d-6355-40bb-8f7b-00714df8804c.jpg?v=1788401785"
+      }
+    },
+    "adminReadback": {
+      "matches": true,
+      "userErrors": [],
+      "previousProductStatus": "DRAFT"
+    },
+    "publicReadback": {
+      "verifiedAt": "2026-12-10T15:13:38+00:00",
+      "proofs": [
+        {
+          "lang": "de",
+          "old": "https://luxestyle.ch/products/personalisiertes-herz-armband-fur-damen-604000",
+          "redirect": 301,
+          "target": "https://luxestyle.ch/collections/personalisierte-armbaender",
+          "target_http": 200,
+          "products": 14,
+          "sample": "https://luxestyle.ch/products/buchstaben-armband-aus-edelstahl-604700?variant=56217069093249",
+          "price": "24.90",
+          "variant": "56217069093249",
+          "buy_button": true
+        },
+        {
+          "lang": "fr",
+          "old": "https://luxestyle.ch/fr/products/personalisiertes-herz-armband-fur-damen-604000",
+          "redirect": 301,
+          "target": "https://luxestyle.ch/fr/collections/personalisierte-armbaender",
+          "target_http": 200,
+          "products": 14,
+          "sample": "https://luxestyle.ch/fr/products/buchstaben-armband-aus-edelstahl-604700?variant=56217069093249",
+          "price": "24.90",
+          "variant": "56217069093249",
+          "buy_button": true
+        }
+      ]
+    },
+    "salesEffect": null,
+    "socialAt161247Zurich": {
+      "youtube": {
+        "scheduled": "2026-12-10T16:05:00+01:00",
+        "uuid": "2036676452274228991",
+        "metricoolId": "462089628",
+        "providerStatus": "PUBLISHED",
+        "platformId": "va9UIWx3-tE",
+        "url": "https://www.youtube.com/shorts/va9UIWx3-tE"
+      },
+      "tiktok": {
+        "scheduled": "2026-12-10T18:05:00+01:00",
+        "uuid": "3595653066223471449",
+        "status": "PENDING"
+      },
+      "ownPostWrites": false,
+      "newKpiRead": false
+    },
+    "localEvidenceSha256": {
+      "redirect-diff.json": "0bb9f18a7e7de4734822f44e0fc4597f2daa757131757043f89ce21321fdc16d",
+      "redirect-public-readback.json": "af14bea5c9a2761dfa1c8c15c1617266af29411b120cc038cfec8a105c3bd357"
     }
   }
 }
