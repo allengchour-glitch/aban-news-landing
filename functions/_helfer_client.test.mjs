@@ -772,5 +772,39 @@ await testcase('Überarbeiteter Verlauf: Öffnen während Hauptlauf erhält den 
   check('Auch die bewusste Wiederöffnung bleibt ohne automatischen Modellaufruf', modelPosts(h).length === count && h.pending.length === 0);
 });
 
+for (const plan of ['starter', 'pro']) {
+  for (const task of tasks) await testcase('Vorhandenes Aufgabenmenü öffnet das Werkzeug ' + plan + '/' + task, async () => {
+    const h = await loaded(profile, [], { plan }); h.nav('profil'); h.nav(task);
+    check(plan + '/' + task + ': genau der Werkzeugbereich ist sichtbar', onlyToolVisible(h));
+    check(plan + '/' + task + ': Menü wählt den vorhandenen Reiter', equal(selectedToolTabs(h), [task]));
+    check(plan + '/' + task + ': bestehende Paketberechtigung bleibt erhalten', h.run.disabled === (plan === 'starter' && ['einwand', 'bewertung', 'social'].includes(task)));
+    check(plan + '/' + task + ': Navigation erhält Firmenwissen und erzeugt keinen Entwurf', equal(h.values(), profile) && modelPosts(h).length === 0 && h.pending.length === 0);
+  });
+
+  await testcase('Zahlungserinnerung aus gespeichertem Verlauf öffnen ' + plan, async () => {
+    const entry = { t: 1760000000020, a: 'zahlung', i: 'Erfundene offene Rechnung ohne neue Gebühren', o: 'Erfundene höfliche Zahlungserinnerung zur manuellen Prüfung' };
+    const h = await loaded(profile, [entry], { plan }), stored = h.local.get('ki-helfer-verlauf');
+    h.nav('verlauf'); h.openHistory(0);
+    check(plan + ': gespeicherte Zahlungserinnerung öffnet den sichtbaren Werkzeugbereich', onlyToolVisible(h));
+    check(plan + ': gespeicherte Aufgabe und Starter-/Pro-Bedienung sind korrekt', equal(selectedToolTabs(h), ['zahlung']) && !h.run.disabled);
+    check(plan + ': Eingabe, Antwort und Quellenbezeichnung der Erinnerung bleiben erhalten', h.input.value === entry.i && h.output.textContent === entry.o && captionIs(h, 'Zahlungserinnerung'));
+    check(plan + ': Abruf verändert weder gespeicherten Verlauf noch Kontingent', h.local.get('ki-helfer-verlauf') === stored && h.get('#genutzt').textContent === '0 von ' + (plan === 'pro' ? '600' : '100') && modelPosts(h).length === 0);
+    if (onlyToolVisible(h)) { h.clickCopy(); await tick(); }
+    check(plan + ': fertige Erinnerung ist im sichtbaren Werkzeug kopierbar', onlyToolVisible(h) && h.clipboard.at(-1) === entry.o);
+  });
+
+  await testcase('Tatsächlich erzeugte Zahlungserinnerung wieder öffnen ' + plan, async () => {
+    const h = await loaded(profile, [], { plan }); h.nav('mail'); h.clickTab('zahlung');
+    const input = 'Erfundene Rechnung 42 ist seit zehn Tagen offen, Betrag CHF 50', output = 'Erfundene Zahlungserinnerung für die bewusst gewählte Rechnung';
+    h.input.value = input; h.clickRun();
+    check(plan + ': vorhandener Reiter sendet genau eine Zahlungserinnerung', modelPosts(h).length === 1 && equal(modelPosts(h)[0].body, { aufgabe: 'zahlung', text: input }));
+    h.reply({ ok: true, text: output, genutzt: 1 }); await tick();
+    const stored = h.local.get('ki-helfer-verlauf'); h.nav('verlauf'); h.openHistory(0);
+    check(plan + ': erzeugte Erinnerung bleibt nach Verlaufsabruf sichtbar', onlyToolVisible(h));
+    check(plan + ': tatsächliche Aufgabe, Eingabe und Ausgabe bleiben richtig zugeordnet', equal(selectedToolTabs(h), ['zahlung']) && h.input.value === input && h.output.textContent === output && captionIs(h, 'Zahlungserinnerung'));
+    check(plan + ': Wiederöffnen löst weder neue Generierung noch weitere Nutzung aus', modelPosts(h).length === 1 && h.pending.length === 0 && h.local.get('ki-helfer-verlauf') === stored && h.get('#genutzt').textContent === '1 von ' + (plan === 'pro' ? '600' : '100'));
+  });
+}
+
 console.log(`${passed} ok, ${failed} Fehler, ${runtimeErrors} Laufzeitfehler, ${cases} Fälle, ${skipped} Folgeprüfungen übersprungen`);
 process.exitCode = failed || runtimeErrors ? 1 : 0;
