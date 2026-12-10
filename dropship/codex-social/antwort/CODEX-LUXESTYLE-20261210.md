@@ -52,6 +52,15 @@
 | Historische Merchant-Angebote | Die drei im November dokumentierten Altangebote unter den vollständigen Ressourcen einzeln geprüft. Eine aktuelle Zeile aus derselben Quelle erfolgreich als Gegenkontrolle gelesen. | Die drei Altressourcen liefern heute HTTP 404. Die Shopify-Produkte sind weiterhin Entwürfe. Zeitpunkt und Ursache des Verschwindens bleiben offen. |
 | Französische Indexfreigabe | Die FR-Jacke und zwei FR-Plüschseiten öffentlich geprüft. Den engen Patch für die Jacke mit dem aktuellen Haupttheme verglichen. | Die drei Produktseiten tragen weiterhin `noindex, follow`. Der Shopify-Connector sperrt Änderungen an Dateien des Hauptthemes. Der Einzelpatch für die Jacke liegt für den Shopify-Codeeditor bereit. [Patch](./JACKE-FR-INDEX-20261210.patch) |
 
+## Rücklesung der französischen Merchant-Angebote
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Google Merchant Center | Beide Schweizer Angebote nach der Shopify-Synchronisierung erneut direkt gelesen. | Die französischen Titel und Beschreibungen sind für Nachtlicht und Sportuhr übernommen. Beide bleiben für kostenlose Produkteinträge in CH zugelassen. Die Uhr führt «Blanc / Or rose» bei CHF 18.90. Beim Nachtlicht zu CHF 35.90 stand im separaten Farbfeld zunächst weiter «Weiss». [Merchant Center](https://merchants.google.com/mc/products?accountId=5797470070) |
+| Farbfeld des Nachtlichts | Das Shopify-Variantenfeld `mm-google-shopping.color` als Quelle des deutschen Werts identifiziert. Ausschliesslich den fehlenden französischen Feldwert «Blanc» ergänzt. | Shopify zeigt für Französisch «Blanc» und im deutschen Quellfeld «Weiss». Ausführung, CHF 35.90 und aktiver Kaufknopf sind öffentlich bestätigt. Google zeigt um 15.45 Uhr Zürich für das französische Angebot «Blanc». [Variante](https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279472519) |
+| Produkttypen | Die fehlenden französischen Bezeichnungen für die beiden Produkttypen ergänzt und in Shopify zurückgelesen. | Shopify führt «Éclairage» für das Nachtlicht und «Montres» für die Sportuhr. Die Merchant-Rücklesung um 15.45 Uhr Zürich bestätigt beide Werte sowie die Freigabe für kostenlose Einträge in der Schweiz. |
+
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
