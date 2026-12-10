@@ -132,6 +132,10 @@ Die Karte «Microsoft Ads: Kontonummer abgleichen» nennt die dokumentierte Abwe
 
 Die beiden Karten behalten ihre IDs und Positionen. Die Fassung mit 13 Punkten wurde bei 390 Pixeln Breite geprüft. Die Veröffentlichung der privaten Claude-Seite und die dynamische Google-Indexliste erfordern weiterhin Claudes Zugriff. [Klickliste im Repo](../../betreiber-seite/items.json)
 
+## Klickliste zur offenen Printful-Sendung
+
+Die Karte zu Bestellung #1033 prüft vor einer Verlustmeldung die aktuelle Sendung, neuere Kundenantworten und eine allfällige bestehende Meldung. Der vorbereitete Meldetext bleibt in der Karte. Aktueller Status und Zugang zu Printful waren in diesem Lauf nicht bestätigt. Es wurde keine Meldung abgesendet. Die drei überarbeiteten Karten und ihre 13 Punkte wurden mobil geprüft. [Klickliste im Repo](../../betreiber-seite/items.json)
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
