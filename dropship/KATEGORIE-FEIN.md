@@ -1,24 +1,54 @@
-# Feinkategorie (automatisch, 2026-12-10 13:06 UTC)
+# Feinkategorie (automatisch, 2026-12-10 14:05 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 38956 |
-| shopify-feiner | 17365 |
-| anderer-zweig | 1519 |
-| rueckfall-grob | 1323 |
-| kein-google | 1064 |
-| ohne-kategorie | 127 |
-| kreuz | 15 |
-| schon-im-ledger | 15 |
+| gleich | 39173 |
+| shopify-feiner | 17341 |
+| anderer-zweig | 1578 |
+| rueckfall-grob | 1290 |
+| kein-google | 1065 |
+| verfeinern | 220 |
+| ohne-kategorie | 61 |
+| kreuz | 28 |
 | titelprobe-nein | 14 |
+| schon-im-ledger | 13 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 220 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 14 → Exercise & Fitness
+- 13 → Pet Supplies > Pet Bowls, Feeders & Waterers
+- 12 → Jewelry > Brooches & Lapel Pins
+- 12 → Pet Supplies > Cat Supplies
+- 11 → Kitchen & Dining > Kitchen Appliances
+- 10 → Kitchen & Dining > Tableware > Drinkware > Mugs
+- 10 → Video > Projectors
+- 10 → Jewelry > Charms & Pendants
+- 10 → Handbags, Wallets & Cases > Handbags
+- 9 → Pet Supplies > Dog Supplies
+- 9 → Kitchen & Dining > Kitchen Tools & Utensils
+- 9 → Decor > Throw Pillows
+- 8 → Kitchen & Dining > Tableware > Dinnerware > Bowls
+- 8 → Kitchen & Dining > Food & Beverage Carriers > Water Bottles
+- 6 → Kitchen & Dining > Kitchen Tools & Utensils > Cutting Boards
+- 5 → Pet Supplies > Pet Leashes
+- 5 → Toys > Building Toys
+- 5 → Jewelry > Bracelets
+- 4 → Kitchen & Dining > Tableware > Dinnerware > Plates
+- 4 → Kitchen & Dining > Cookware & Bakeware > Cookware > Skillets & Frying Pans
+- 4 → Exercise & Fitness > Exercise Bands
+- 4 → Decor > Slipcovers
+- 4 → Lighting
+- 3 → Clothing > Shirts & Tops
+- 2 → Kitchen & Dining > Kitchen Appliances > Juicers
+- 2 → Electronics Accessories > Power > Power Adapters & Chargers
+- 2 → Pet Supplies > Pet Collars & Harnesses
+- 2 → Kitchen & Dining > Kitchen Tools & Utensils > Kitchen Organizers > Knife Blocks & Holders
+- 2 → Exercise & Fitness > Yoga & Pilates
+- 2 → Electronics Accessories > Computer Components > Input Devices > Keyboards
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
