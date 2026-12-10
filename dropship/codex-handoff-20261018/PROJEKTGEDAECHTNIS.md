@@ -1,3 +1,9 @@
+# R400 · TikTok-Weinglashalter veröffentlicht · 10.12.2026
+
+TikTok hat den bestehenden Weinglashalter-Beitrag von 18.05 Uhr veröffentlicht. Der Provider bestätigte um 18.14.16 Uhr Zürich die endgültige Plattform-ID. Ein lokal geprüfter Hetzner-Entwurf hält die zehn Pinterest-Schreibaufträge zurück und lässt die sechs Leseaufträge in der Auswahl. Der Patch ist ein Entwurf. Der Server hat den offenen Herzarmband-Auftrag noch nicht quittiert. Die Elektronik-Filtersortierung, der Yoga-Redirect und die Veröffentlichung der privaten Claude-Klickliste bleiben offen. [TikTok-Video](https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R400_20261210_TIKTOK_HETZNER]
+
 # R399 · GitHub-Klickliste für die Hetzner-Prüfung · 10.12.2026
 
 Die bestehende Hetzner-Karte der Betreiber-Klickliste wurde auf GitHub aktualisiert. Sie zeigt den offenen mobilen Prüfauftrag, den letzten Puls und die zehn älteren Pinterest-Aufträge. Ihre zwei Konsolenbefehle lesen den Zustand des Timers und Dienstes. Die Veröffentlichung der privaten Claude-Seite ist noch offen. Der vorhandene Generator erzeugte die HTML-Datei. Bei 390 Pixeln Breite wurde die Ansicht geprüft. Der GitHub-Stand und der Statusbericht wurden nach dem Push zurückgelesen. [Karte auf GitHub](https://github.com/allengchour-glitch/aban-news-landing/blob/3f9057314162e3ec53333c1cb54be64f9ec83c0c/dropship/betreiber-seite/items.json) · [Tagesstatus](https://github.com/allengchour-glitch/aban-news-landing/blob/3f9057314162e3ec53333c1cb54be64f9ec83c0c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#klickliste-für-hetzner) · [Tagesprotokoll](TAGESPROTOKOLL.md)

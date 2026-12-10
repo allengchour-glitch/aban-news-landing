@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 399,
-  "updatedAt": "2026-12-10T16:25:47Z",
+  "revision": 400,
+  "updatedAt": "2026-12-10T17:17:26Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51949,6 +51949,20 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/3f9057314162e3ec53333c1cb54be64f9ec83c0c/dropship/betreiber-seite/LIESMICH.md",
         "https://claude.ai/artifact/CuYactH1zoWnBhLJeajYYe"
       ]
+    },
+    {
+      "revision": 400,
+      "at": "2026-12-10T17:17:26Z",
+      "summary": "TikTok hat den bestehenden Weinglashalter-Beitrag von 18.05 Uhr veröffentlicht. Der Provider bestätigte um 18.14.16 Uhr Zürich die endgültige Plattform-ID. Ein lokal geprüfter Hetzner-Entwurf hält die zehn Pinterest-Schreibaufträge zurück und lässt die sechs Leseaufträge in der Auswahl.",
+      "sources": [
+        "https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/7911c20fba5eac80008c68430d4c8deede709f26/automation/auftraege_stau_entschaerfen.py",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/7911c20fba5eac80008c68430d4c8deede709f26/server/luxe_auftrag_runner.mjs",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/7911c20fba5eac80008c68430d4c8deede709f26/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json",
+        "https://luxestyle.ch/collections/elektronik-technik",
+        "https://luxestyle.ch/collections/smartwatches-wearables",
+        "https://luxestyle.ch/collections/yoga-pilates-zubehoer"
+      ]
     }
   ],
   "salesGoal": {
@@ -88956,5 +88970,80 @@
     "serviceStarted": false,
     "accountPushSent": false,
     "shopChanges": false
+  },
+  "addendum400": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R400_20261210_TIKTOK_HETZNER]",
+    "proofs": [
+      "https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/7911c20fba5eac80008c68430d4c8deede709f26/automation/auftraege_stau_entschaerfen.py",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/7911c20fba5eac80008c68430d4c8deede709f26/server/luxe_auftrag_runner.mjs",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/7911c20fba5eac80008c68430d4c8deede709f26/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json",
+      "https://luxestyle.ch/collections/elektronik-technik",
+      "https://luxestyle.ch/collections/smartwatches-wearables",
+      "https://luxestyle.ch/collections/yoga-pilates-zubehoer"
+    ],
+    "tiktok": {
+      "uuid": "3595653066223471449",
+      "metricoolId": "462452659",
+      "scheduled": "2026-12-10T18:05:00+01:00",
+      "providerReadbacksZurich": [
+        {
+          "at": "18:10",
+          "status": "PUBLISHING"
+        },
+        {
+          "at": "18:13",
+          "status": "AWAITING_CONFIRMATION"
+        },
+        {
+          "at": "18:14:16",
+          "status": "PUBLISHED"
+        }
+      ],
+      "platformId": "7717724573214510375",
+      "url": "https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375",
+      "publicHttp": 200,
+      "publicItemStatusCode": 0,
+      "captionChecked": "Weinglashalter",
+      "ownSocialWrite": false
+    },
+    "filterChecks": {
+      "pages": [
+        "https://luxestyle.ch/collections/elektronik-technik",
+        "https://luxestyle.ch/collections/smartwatches-wearables"
+      ],
+      "first": "Verfügbarkeit",
+      "last": "Kategorie",
+      "mobileAndDesktopPriceLabel": "Preis",
+      "change": "offen"
+    },
+    "hetzner": {
+      "open": 16,
+      "stalePublisherJobs": 10,
+      "readJobs": 6,
+      "oldGuardDryRunWouldDiscard": 11,
+      "includedReadToDiscard": "storefront-2026-12-06",
+      "mutantsDetected": 12,
+      "mutantsTotal": 12,
+      "isolatedPatchState": "Entwurf, im Produktivbetrieb nicht wirksam",
+      "isolatedPatchHoldsPublishers": 10,
+      "isolatedPatchKeepsReads": 6,
+      "receiptForBracelet": null,
+      "localSha256": {
+        "HETZNER-PINTEREST-SPERRE-20261210.patch": "8a376f98a47232443e829385a2388fd7f1df9ee5da6cfa5f44cd748634924090",
+        "trockenlauf.txt": "57982d7507065bfaa78a4775e8db32f5d00126b9032022acc1961b3a92466c46",
+        "pruefe-runner-guard.mjs": "cb697c9968afb61691de3450dccac650cce9f10769ff40b5b596427fa12ed1d4"
+      }
+    },
+    "yoga": {
+      "redirectId": "2160360096135",
+      "currentDestinations": "Reise (DE und FR)",
+      "candidate": "https://luxestyle.ch/collections/yoga-pilates-zubehoer",
+      "written": false,
+      "status": "Einzelfreigabe ausstehend"
+    },
+    "claudeArtifact": "Live-Veröffentlichung offen"
   }
 }
