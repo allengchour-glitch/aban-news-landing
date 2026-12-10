@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-10 07:33 UTC, Stand 2026-12-10 09:38 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-10 07:33 UTC, Stand 2026-12-10 09:40 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **54'615**
-- Optionen mit englischen Werten (Kandidaten): 1'513
+- Produkte gesehen: **56'407**
+- Optionen mit englischen Werten (Kandidaten): 1'619
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'478
+- Werte mit unbekanntem Wort (unverändert): 4'939
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 37
+- übersprungen «kleidungsstueck-im-wert»: 41
 - übersprungen «kollision-nach-uebersetzung»: 30
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -33,6 +33,9 @@
 - `16603765899655` [Farbe] **Baby Strick-Set mit Hose und Haarband · 3 Stück** — hose, pullover · Titel nennt Set: Cardigan Sweater | Knitted Pants | Haarband | Three Piece Set
 - `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
 - `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
+- `16745284796807` [Farbe] **Sommer-Set für Jungen: T-Shirt und Shorts aus Baumwolle** — hose, oberteil · Titel nennt Set: Green shirt | Green stars | Yellow pants | Blue crocodile | Grey pants | Blue shirt | Red crocodile | Blue stars
+- `16745754001799` [Farbe] **Baumwoll-Set mit T-Shirt und Hose** — hose, overall · Titel nennt Set: Beige Romper | Dark pink romper | White short sleeve | Pink short sleeve | White shorts | Pink shorts
+- `16750273069447` [Farbe] **Kinderpullover mit Blumenmuster** — weste: Beige Vest | Blue Denim | 038 Blue | 3913 Beige Suit
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -97,5 +100,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 164, `powder` 111, `inner` 92, `french` 84, `core` 79, `elegant` 74, `size` 70, `high` 66, `one` 61, `cherry` 57, `shell` 50, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 44, `chain` 40, `lotus` 39, `(insole` 36, `×` 35, `avocado` 34, `basic` 33, `space` 33, `carbon` 32, `tc` 31, `li` 31, `of` 30, `end` 30, `blossom` 29, `color` 29, `star` 28, `opp` 28, `intergold` 28, `plush` 27, `tea` 26, `weiß` 26, `gel` 26, `stickers` 26, `to` 25, `happy` 25, `gun` 24, `two` 24, `you` 24, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `⟨satzbau:menge-vor-nomen⟩` 22, `crown` 22, `love` 21, `inside` 21, `light` 20, `2er` 20, `no` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `rabbit` 20, `milk` 19, `cool` 19
+`⟨satzbau:adjektiv-vor-nomen⟩` 166, `powder` 114, `inner` 92, `french` 84, `core` 82, `elegant` 74, `opp` 72, `size` 70, `high` 67, `one` 65, `cherry` 57, `diamond` 52, `shell` 50, `of` 50, `to` 48, `four` 46, `code` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 41, `chain` 40, `basic` 38, `weiß` 37, `(insole` 36, `star` 35, `×` 35, `avocado` 35, `carbon` 34, `color` 33, `space` 33, `light` 32, `tc` 31, `li` 31, `end` 30, `blossom` 29, `rabbit` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `little` 28, `intergold` 28, `plush` 27, `tea` 26, `two` 26, `gel` 26, `stickers` 26, `deer` 25, `old` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `gun` 24, `⟨satzbau:menge-vor-nomen⟩` 24, `bear` 24, `you` 24, `full` 23, `eyelashes` 23, `crown` 22, `love` 21, `inside` 21, `2er` 20, `milk` 20, `three` 20, `no` 20
 
