@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-09T19:47Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-10T00:26Z
 
-Aktive gescannt: 54 · ohne Kategorie: 54 · heute gesetzt: 21 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 66 · ohne Kategorie: 66 · heute gesetzt: 33 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- weibliches-lederportemonnaie-mit-munzfach-ffb2b3 · Taschen → Luggage & Bags
-- leichte-sandalen-mit-schnurung-casual-668992 · Damenschuhe → Apparel & Accessories > Shoes
-- wasserfestes-baumwoll-changepad-fur-windeln-629000 · Wohnen & Deko → Home & Garden > Decor
-- handtaschen-portemonnaie-aus-kuhleder-833728 · Taschen → Luggage & Bags
-- dicke-schnallen-high-heel-sandalen-916992 · Damenschuhe → Apparel & Accessories > Shoes
+- flexibles-silikon-warmepad-260-w-614800 · Küche & Bar → Home & Garden > Kitchen & Dining
+- raketendunstofen-vertikal-holzbrennend-1020-44-601000 · Küche & Bar → Home & Garden > Kitchen & Dining
+- handtasche-retro-blumen-tote-284032 · Taschen → Luggage & Bags
+- weiss-aprikotige-franzosische-retro-pointe-san-460160 · Damenschuhe → Apparel & Accessories > Shoes
+- kissenbezug-70x70-cm-aus-crystal-velvet-609100 · Wohnen & Deko → Home & Garden > Decor
 
