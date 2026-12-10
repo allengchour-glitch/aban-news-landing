@@ -278,3 +278,4 @@ gid://shopify/Product/16762719469959	split-leder-langportemonnaie-fur-frauen-403
 gid://shopify/Product/16767521948039	slim-leder-geldborse-mit-airtag-fach-und-rfid-157056	slim-kunstleder-geldborse-mit-airtag-fach-und-rfid-schutz-157056	301
 gid://shopify/Product/16767792578951	weibliches-lederportemonnaie-lang-und-einfach-723456	weibliches-kunstlederportemonnaie-lang-und-einfach-723456	301
 gid://shopify/Product/16769099432327	punktige-nieten-lederarmbander-fur-paare-600700	punktige-nieten-kunstlederarmbander-fur-paare-600700	301
+gid://shopify/Product/16778008068487	umhangetasche-mit-leder-pragung-32-13-27-cm-627200	umhangetasche-mit-kunstleder-pragung-32-13-27-cm-627200	301
