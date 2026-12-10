@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>LuxeStyle CH</title>
+    <link>https://luxestyle.ch</link>
+    <description>Produktkatalog für CH</description>
+    <item>
+      <g:id>99001</g:id>
+      <g:item_group_id>90001</g:item_group_id>
+      <g:title>Velotasche</g:title>
+      <g:description>Velotasche aus der Beispielkollektion Technik.</g:description>
+      <g:link>https://luxestyle.ch/products/velotasche?variant=99001</g:link>
+      <g:image_link>https://bilder.example.invalid/velotasche.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>34.00 CHF</g:price>
+      <g:product_type>Technik</g:product_type>
+      <g:brand>Musterwerk</g:brand>
+      <g:gtin>7612345678900</g:gtin>
+      <g:identifier_exists>true</g:identifier_exists>
+      <g:custom_label_0>ch-lager</g:custom_label_0>
+      <g:custom_label_1>1–2 Werktage</g:custom_label_1>
+      <g:custom_label_2>rueckgabe-30-tage</g:custom_label_2>
+      <g:custom_label_3>CH</g:custom_label_3>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>99002</g:id>
+      <g:item_group_id>90002</g:item_group_id>
+      <g:title>Notizbuch</g:title>
+      <g:description>Notizbuch aus der Beispielkollektion Wohnen.</g:description>
+      <g:link>https://luxestyle.ch/products/notizbuch?variant=99002</g:link>
+      <g:image_link>https://bilder.example.invalid/notizbuch.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>18.00 CHF</g:price>
+      <g:product_type>Wohnen</g:product_type>
+      <g:brand>Musterwerk</g:brand>
+      <g:mpn>MW-002</g:mpn>
+      <g:identifier_exists>true</g:identifier_exists>
+      <g:custom_label_0>ch-lager</g:custom_label_0>
+      <g:custom_label_1>1–2 Werktage</g:custom_label_1>
+      <g:custom_label_2>rueckgabe-30-tage</g:custom_label_2>
+      <g:custom_label_3>CH</g:custom_label_3>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>99003</g:id>
+      <g:item_group_id>90003</g:item_group_id>
+      <g:title>Taschenspiegel</g:title>
+      <g:description>Taschenspiegel aus der Beispielkollektion Beauty.</g:description>
+      <g:link>https://luxestyle.ch/products/taschenspiegel?variant=99003</g:link>
+      <g:image_link>https://bilder.example.invalid/taschenspiegel.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>16.50 CHF</g:price>
+      <g:product_type>Beauty</g:product_type>
+      <g:identifier_exists>false</g:identifier_exists>
+      <g:custom_label_0>ch-lager</g:custom_label_0>
+      <g:custom_label_1>1–2 Werktage</g:custom_label_1>
+      <g:custom_label_2>rueckgabe-30-tage</g:custom_label_2>
+      <g:custom_label_3>CH</g:custom_label_3>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+    </item>
+    <item>
+      <g:id>99013</g:id>
+      <g:item_group_id>90013</g:item_group_id>
+      <g:title>Etui mit Schutz-Tag</g:title>
+      <g:description>Etui mit Schutz-Tag aus der Beispielkollektion Mode.</g:description>
+      <g:link>https://luxestyle.ch/products/etui-geschuetzt?variant=99013</g:link>
+      <g:image_link>https://bilder.example.invalid/etui-geschuetzt.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>27.90 CHF</g:price>
+      <g:product_type>Mode</g:product_type>
+      <g:identifier_exists>false</g:identifier_exists>
+      <g:custom_label_0>ch-lager</g:custom_label_0>
+      <g:custom_label_1>1–2 Werktage</g:custom_label_1>
+      <g:custom_label_2>rueckgabe-30-tage</g:custom_label_2>
+      <g:custom_label_3>CH</g:custom_label_3>
+      <g:excluded_destination>Shopping_ads</g:excluded_destination>
+    </item>
+  </channel>
+</rss>

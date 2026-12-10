@@ -8,6 +8,7 @@
       "handle": "velotasche",
       "title": "Velotasche",
       "category": "Technik",
+      "condition": "new",
       "sku": "fortura-001",
       "tags": [
         "muster"
@@ -40,6 +41,7 @@
       "handle": "notizbuch",
       "title": "Notizbuch",
       "category": "Wohnen",
+      "condition": "new",
       "sku": "fortura-002",
       "tags": [
         "muster"
@@ -72,6 +74,7 @@
       "handle": "taschenspiegel",
       "title": "Taschenspiegel",
       "category": "Beauty",
+      "condition": "new",
       "sku": "fortura-003",
       "tags": [
         "muster"
@@ -103,6 +106,7 @@
       "handle": "schal",
       "title": "Schal",
       "category": "Mode",
+      "condition": "new",
       "sku": "fortura-004",
       "tags": [
         "muster"
@@ -135,6 +139,7 @@
       "handle": "leseleuchte",
       "title": "Leseleuchte",
       "category": "Wohnen",
+      "condition": "new",
       "sku": "fortura-005",
       "tags": [
         "muster"
@@ -166,6 +171,7 @@
       "handle": "kartenetui",
       "title": "Kartenetui",
       "category": "Mode",
+      "condition": "new",
       "sku": "fortura-006",
       "tags": [
         "muster"
@@ -195,6 +201,7 @@
       "handle": "kosmetiktasche",
       "title": "Kosmetiktasche",
       "category": "Beauty",
+      "condition": "new",
       "sku": "muster-007",
       "tags": [
         "muster"
@@ -219,7 +226,8 @@
         "google",
         "microsoft",
         "tiktok"
-      ]
+      ],
+      "supplier_in_stock": true
     },
     {
       "id": "90008",
@@ -227,6 +235,7 @@
       "handle": "kabelhalter",
       "title": "Kabelhalter",
       "category": "Technik",
+      "condition": "new",
       "sku": "muster-008",
       "tags": [
         "muster"
@@ -259,6 +268,7 @@
       "handle": "schreibtischablage",
       "title": "Schreibtischablage",
       "category": "Wohnen",
+      "condition": "new",
       "sku": "muster-009",
       "tags": [
         "muster"
@@ -290,6 +300,7 @@
       "handle": "haarklammer",
       "title": "Haarklammer",
       "category": "Beauty",
+      "condition": "new",
       "sku": "muster-010",
       "tags": [
         "muster"
@@ -314,7 +325,8 @@
         "google",
         "microsoft",
         "tiktok"
-      ]
+      ],
+      "supplier_in_stock": true
     },
     {
       "id": "90011",
@@ -322,6 +334,7 @@
       "handle": "muetze",
       "title": "Mütze",
       "category": "Mode",
+      "condition": "new",
       "sku": "muster-011",
       "tags": [
         "muster"
@@ -353,6 +366,7 @@
       "handle": "tablethalter",
       "title": "Tablethalter",
       "category": "Technik",
+      "condition": "new",
       "sku": "muster-012",
       "tags": [
         "muster"
@@ -383,6 +397,7 @@
       "handle": "etui-geschuetzt",
       "title": "Etui mit Schutz-Tag",
       "category": "Mode",
+      "condition": "new",
       "sku": "muster-013",
       "tags": [
         "bild-ok",
@@ -407,7 +422,8 @@
         "google",
         "microsoft",
         "tiktok"
-      ]
+      ],
+      "supplier_in_stock": true
     },
     {
       "id": "90014",
@@ -415,6 +431,7 @@
       "handle": "lampe-nicht-lieferbar",
       "title": "Lampe ohne Liefernachweis",
       "category": "Wohnen",
+      "condition": "new",
       "sku": "muster-014",
       "tags": [
         "muster"
@@ -446,6 +463,7 @@
       "handle": "testartikel-gesperrt",
       "title": "Kanalgesperrter Musterartikel",
       "category": "Technik",
+      "condition": "new",
       "sku": "muster-015",
       "tags": [
         "nicht-bewerben"
@@ -477,6 +495,7 @@
       "handle": "luxestyle-gutschein",
       "title": "LuxeStyle-Gutschein",
       "category": "Gutschein",
+      "condition": "new",
       "sku": "muster-016",
       "tags": [
         "muster"

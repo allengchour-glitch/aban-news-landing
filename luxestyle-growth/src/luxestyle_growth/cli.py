@@ -10,6 +10,7 @@ from rich.console import Console
 
 from .analyse.cli import app as analyse_app
 from .config import Settings
+from .kanaele.feeds import app as feeds_app
 from .kanaele.seo_inhalte import app as seo_app
 from .runtime import Options
 from .safety import ApplyGate
@@ -21,6 +22,7 @@ app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_
 app.add_typer(undo_app, name="undo")
 app.add_typer(analyse_app, name="analyse")
 app.add_typer(seo_app, name="seo")
+app.add_typer(feeds_app, name="feeds")
 
 @app.callback()
 def configure(

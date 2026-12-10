@@ -59,6 +59,8 @@ class Product(Record):
     feed_targets: list[Literal["google", "microsoft", "tiktok"]] = Field(default_factory=list)
     price: Money
     cost: Money | None = None
+    condition: Literal["new", "refurbished", "used"] | None = None
+    supplier_in_stock: StrictBool | None = None
     gtin: str | None = None
     brand: str | None = None
     mpn: str | None = None

@@ -15,3 +15,7 @@ Die Angebotsanalyse liefert eine gemeinsame, deterministische Fokusauswahl. Der 
 ## M4
 
 Redaktionelle Vorlagen liegen im Python-Paket, damit installierte Wheels sie auch ausserhalb eines Git-Checkouts finden. Der Verweis `templates/` im Projekt führt zur selben Quelle. Fehlende Pflichtvariablen brechen das Rendering ab. HTML-Inhalte werden vor der Ausgabe maskiert.
+
+## M5
+
+Jede Quelldatei ist genau einem Markt und einem Ziel zugeordnet. Nur freigegebene Varianten für diesen Markt kommen hinein. Eine fehlende GTIN wird mit belegter Marke und Hersteller-MPN überbrückt. Eine eigene SKU ist keine Hersteller-MPN. Nur die bestätigte Nichtvergabe erlaubt `identifier_exists=false` beziehungsweise die vom Ziel verlangte Darstellung. Ungeklärte Fälle stehen in der Fehlerliste.

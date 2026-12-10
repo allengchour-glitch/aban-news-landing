@@ -1,0 +1,3 @@
+sku_id,item_group_id,title,description,link,image_link,availability,condition,price,product_type,brand,gtin,mpn,custom_label_0,custom_label_1,custom_label_2,custom_label_3
+99001,90001,Velotasche,Velotasche aus der Beispielkollektion Technik.,https://luxestyle.ch/products/velotasche?variant=99001,https://bilder.example.invalid/velotasche.jpg,in stock,new,34.00 CHF,Technik,Musterwerk,7612345678900,,ch-lager,1–2 Werktage,rueckgabe-30-tage,CH
+99002,90002,Notizbuch,Notizbuch aus der Beispielkollektion Wohnen.,https://luxestyle.ch/products/notizbuch?variant=99002,https://bilder.example.invalid/notizbuch.jpg,in stock,new,18.00 CHF,Wohnen,Musterwerk,,MW-002,ch-lager,1–2 Werktage,rueckgabe-30-tage,CH
