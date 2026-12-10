@@ -20197,3 +20197,36 @@ gid://shopify/Product/16776099234183	11->0	Handgemachtes Duftkerzen-Set
 gid://shopify/Product/16776100577671	30->0	High-Top Sneaker mit vulkanisierter Sohle
 gid://shopify/Product/16776101200263	33->0	Weihnachtsbaumdecke · 120 cm · weinrot
 gid://shopify/Product/16776228077959	59->1	Schutzschuhe EZ BulletProof – schwarze & rote Variante
+gid://shopify/Product/16776228864391	14->0	Hundekörbchen aus Holz mit erhöhtem Rand
+gid://shopify/Product/16776230076807	31->0	Sportschuhe für Outdoor und Hallensport · Mesh · Gummisohle
+gid://shopify/Product/16776230863239	38->0	Beheizter Futternapf · 3 l · 25 cm
+gid://shopify/Product/16776231616903	102->0	Slipper aus Wildlederoptik · Herren
+gid://shopify/Product/16776232993159	78->0	Dekoratives Wandornament – Minimalistisches Design
+gid://shopify/Product/16776233419143	87->0	Herrenschuhe
+gid://shopify/Product/16776234697095	46->0	Weinflaschen-Ständer für Kühlschrank · stapelbar
+gid://shopify/Product/16776239219079	49->0	Automatischer Futterautomat mit Timer, 5,5 l
+gid://shopify/Product/16776240038279	67->0	Mädchensandale mit Keilabsatz und Flügel-Design
+gid://shopify/Product/16776240267655	15->0	Elektrische Katze aus Plüsch mit Laut- und Bewegungsfunktion
+gid://shopify/Product/16776240726407	27->0	Robuste Smartwatch 1,69 Zoll mit 20 Sportmodi
+gid://shopify/Product/16776241119623	34->1	Smartwatch Outdoor, wasserdicht, Schrittzähler
+gid://shopify/Product/16776538325383	110->0	Doppelte Kunststoff-Lunchbox
+gid://shopify/Product/16776542290311	11->0	Prinzessin-Schuhe mit Strass-Schleife für Kinder
+gid://shopify/Product/16776550908295	29->2	Huang Caishan Tee-Porzellan – r, schlicht
+gid://shopify/Product/16776553529735	111->0	LED-Partymaske mit Bluetooth-Steuerung
+gid://shopify/Product/16776557068679	91->0	Weihnachtsdeko Heissluftballon für Decke 40×90 cm
+gid://shopify/Product/16776563163527	31->0	LED-Weihnachtsmütze mit 7 Farbwechseln
+gid://shopify/Product/16776569160071	8->0	Wandregal aus Holz 38 × 38 × 8 cm
+gid://shopify/Product/16776570896775	39->0	Anti-rutsch Baby-Lauflernschuhe mit Mesh-Oberteil
+gid://shopify/Product/16776571879815	12->0	Abstrakte Figuren-Skulptur für Tischdeko
+gid://shopify/Product/16776572993927	35->0	High-Top-Freizeitschuhe für Kinder
+gid://shopify/Product/16776573059463	27->0	Keramikvase · 8 × 8 × 22,7 cm
+gid://shopify/Product/16776574665095	16->3	Kinder-Smartwatch mit Kamera und Touchscreen
+gid://shopify/Product/16776575713671	19->0	Messerblock aus Edelstahl
+gid://shopify/Product/16776576172423	69->3	Bluetooth-Smartwatch mit Herzfrequenz & Schrittzähler
+gid://shopify/Product/16776577941895	16->1	Kinder-Smartwatch mit Telefon, Kamera & Ortung
+gid://shopify/Product/16776580333959	25->1	Haustiergeschirr aus Veloursleder · Grösse S–XL
+gid://shopify/Product/16776582070663	58->0	Hundegeschirr mit Leine · Oxford · Brustgurt
+gid://shopify/Product/16776582791559	10->2	Smartwatch mit rundem Display · 36 mm
+gid://shopify/Product/16776582988167	37->3	Hundegeschirr mit Leine · Westenform
+gid://shopify/Product/16776584167815	12->0	Schlüsselanhänger Herz aus Naturstein
+gid://shopify/Product/16776587805063	25->0	Gemüsehobel mit 5 Schneideinsätzen
