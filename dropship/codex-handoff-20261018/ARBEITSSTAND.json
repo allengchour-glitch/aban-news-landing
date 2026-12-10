@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 402,
-  "updatedAt": "2026-12-10T18:08:36Z",
+  "revision": 403,
+  "updatedAt": "2026-12-10T18:24:35Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51986,6 +51986,16 @@
         "https://luxestyle.ch/fr/products/tasse-postauto-horn?variant=55792258515329",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/b14506496ce6c48a294fbd34b38cf3aba13c8d99/dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
       ]
+    },
+    {
+      "revision": 403,
+      "at": "2026-12-10T18:24:35Z",
+      "summary": "Shopify ordnete «Autopilot (Shopify Managed)» vom 1. bis 9. Dezember einen Kauf und einen Kunden zu. Der Bericht nennt gerundet CHF 12.00 Ausgaben, CHF 73.80 Umsatz, ROAS 6.15 und CHF 12.00 Kosten je zugeordnetem Kunden.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/65ccca2e95bc9a1118beb057ca52d0f9d469de17/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md",
+        "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+        "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e61c0c98-a410-433f-952d-960b7913ce76.jpg?v=1786424119"
+      ]
     }
   ],
   "salesGoal": {
@@ -89255,6 +89265,90 @@
     "localEvidenceSha256": {
       "tasse-public-before.json": "35da9423348f793caa51b7fa641f790f87215a3eba39e4074b037fca6c494515",
       "tasse-public-after.json": "b96bd61db5a60444fa52ba638fa92e888b52cef6247adb4d96edfde8a1f92e3d"
+    }
+  },
+  "addendum403": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Abendlaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R403_20261210_SHOP_CAMPAIGNS]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/65ccca2e95bc9a1118beb057ca52d0f9d469de17/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md",
+      "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+      "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e61c0c98-a410-433f-952d-960b7913ce76.jpg?v=1786424119"
+    ],
+    "shopCampaigns": {
+      "shop": "luxestyle.ch",
+      "tz": "Europe/Zurich",
+      "currency": "CHF",
+      "dataSource": "shop_campaign_insights",
+      "groupedBy": "shop_campaign_name",
+      "from": "2026-12-01",
+      "through": "2026-12-09",
+      "campaign": "Autopilot (Shopify Managed)",
+      "reportedSpend": "11.999",
+      "reportedSales": "73.799",
+      "orders": 1,
+      "customers": 1,
+      "roas": "6.15",
+      "cac": "11.999",
+      "historicallyRecordedMonthlyBudget": "162",
+      "spendAsPercentOfHistoricalMonthlyBudget": "7.4",
+      "thresholdForScalePercent": 50,
+      "thresholdEvidenced": false,
+      "currentSettingsReadback": "marketingActivities lieferte keine zuordenbaren aktuellen Einstellungen",
+      "thresholdForScaleRoas": "3.5"
+    },
+    "googleAds": {
+      "hypd": "Kontoauswahl fehlt",
+      "windsorFree": {
+        "connectedAccounts": 9,
+        "planLimit": 1
+      },
+      "verifiedCurrentCost": null,
+      "verifiedCurrentAccountHealth": null,
+      "existingTestChanged": false,
+      "paidWrite": false,
+      "existingTest": "Uhren-Test 1205",
+      "documentedReviewDate": "2026-12-12"
+    },
+    "rucksack": {
+      "product": "15493858328961",
+      "variant": "67870894981511",
+      "verifiedRightsForReplacement": false,
+      "authenticatedCjSourceReadAvailable": false
+    },
+    "wickel": {
+      "variant": "66048961446279",
+      "productStatus": "ACTIVE",
+      "priceCHF": "22.90",
+      "productUrl": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
+      "merchantApprovals": {
+        "de": {
+          "CH": [
+            "FREE_LISTINGS",
+            "SHOPPING_ADS"
+          ],
+          "LI": [
+            "FREE_LISTINGS",
+            "SHOPPING_ADS"
+          ]
+        },
+        "fr": {
+          "CH": [
+            "FREE_LISTINGS",
+            "SHOPPING_ADS"
+          ],
+          "LI": null
+        }
+      },
+      "existingFunnel90Days": {
+        "shopVisits": 78,
+        "cartSessions": 8,
+        "checkoutSessions": 5,
+        "purchaseInference": null
+      },
+      "campaignText": "Lokaler Entwurf",
+      "published": false
     }
   }
 }

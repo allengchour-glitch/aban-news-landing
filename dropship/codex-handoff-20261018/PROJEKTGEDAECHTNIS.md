@@ -1,3 +1,9 @@
+# R403 · Shop-Campaigns-Bericht und Google-Prüfung · 10.12.2026
+
+Shopify ordnete «Autopilot (Shopify Managed)» vom 1. bis 9. Dezember einen Kauf und einen Kunden zu. Der Bericht nennt gerundet CHF 12.00 Ausgaben, CHF 73.80 Umsatz, ROAS 6.15 und CHF 12.00 Kosten je zugeordnetem Kunden. [Tagesprotokoll](TAGESPROTOKOLL.md) Die DE-Fassung des khakifarbenen Wickelsets ist in CH und LI für kostenlose Einträge und Shopping-Anzeigen zugelassen, die FR-Fassung für CH. Für diese Variante liegt ein Google-Textentwurf vor. [Bericht](https://github.com/allengchour-glitch/aban-news-landing/blob/65ccca2e95bc9a1118beb057ca52d0f9d469de17/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md)
+
+[LUXESTYLE_R403_20261210_SHOP_CAMPAIGNS]
+
 # R402 · Abendlauf und französische Metadaten der Postauto-Horn-Tasse · 10.12.2026
 
 Die beiden fehlenden französischen Suchfelder der Postauto-Horn-Tasse sind live. Beide Varianten waren öffentlich mit passendem Bild für CHF 16.90 und CHF 19.90 kaufbar. Metricool bestätigte für den 10.12. acht bestehende Auslieferungen. Nach der Abendprüfung bleiben alle sechs Kanäle bis einschliesslich 17.12. ohne weiteren aktiven Termin. Die historischen Tageskennzahlen und ihre Datenlücken stehen im heutigen Protokoll. Für den Yoga-Redirect bleibt die Einzelfreigabe offen. [Tasse auf Französisch](https://luxestyle.ch/fr/products/tasse-postauto-horn?variant=55792258482561) · [Tagesprotokoll](TAGESPROTOKOLL.md) · [Abendbericht](https://github.com/allengchour-glitch/aban-news-landing/commit/2f00cd1cd52d898abf1698388dad9040183523cd)
