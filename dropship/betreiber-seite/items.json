@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026 19.46 Uhr Zürich",
+ "stand": "10.12.2026 19.49 Uhr Zürich",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -45,14 +45,13 @@
     },
     {
      "id": "printful_1033",
-     "titel": "Printful: Paket #1033 melden (Text fertig)",
+     "titel": "Printful #1033: Zustellung prüfen, bei Bedarf melden",
      "dauer": "3 Min.",
      "art": "klick",
-     "warum": "**Die Frist ist heute abgelaufen.** Der Kunde hat auf meine Nachfrage vom 01.12. nicht geantwortet (Gmail und Zoho geprüft, 08.12. 08:40 UTC), und die Sendung (Lettische Post, versandt 03.11.) zeigt seit über fünf Wochen keine einzige Meldung. Du hattest entschieden: melden nur, wenn sich der Kunde nicht meldet. Dem Kunden sage ich nichts zu, bis Printful geantwortet hat.",
+     "warum": "Am 08.12. war keine Kundenantwort belegt. Der aktuelle Sendungsstatus und eine allfällige Printful-Meldung sind offen.",
      "schritte": [
-      "Printful-App öffnen → Orders → die Bestellung **PF183834327** (31. Oktober 2026, $19.71) antippen. (Am Computer: Dashboard → Orders → dieselbe Bestellung.)",
-      "In der Bestellung **«Report a problem»** antippen (Dashboard: Schaltfläche «Report problem»), den Grund «Paket nicht angekommen» bzw. den ähnlichsten wählen und den Text unten einfügen. Geht das nicht: in der App Profil-Symbol → «Chat support» und den Text dort einfügen.",
-      "Absenden. Mehr ist nicht zu tun."
+      "In Printful die Bestellung PF183834327 öffnen. Den Sendungsverlauf, neue Kundenantworten und schon geöffnete Meldungen prüfen.",
+      "Falls das Paket weiterhin fehlt, keine Kundenantwort vorliegt und noch keine Meldung besteht, «Report a problem» öffnen und «Paket nicht angekommen» wählen. Dafür liegt der Meldetext unten bereit."
      ],
      "einfuege": [
       {
@@ -60,7 +59,7 @@
        "text": "Subject: Package not delivered — Shopify order #1033 / tracking LY076164335LV\n\nHello Printful support,\n\norder #1033 (tracking LY076164335LV, carrier Latvian Postal Services) was placed on 2026-10-31 and shipped on 2026-11-03. The tracking shows no tracking events available. The customer was promised delivery within the shipping time of the selected rate.\n\nPlease (1) check the status with the carrier and send us the inquiry reference, and (2) if the package cannot be located, reship it or refund the order.\n\nThank you."
       }
      ],
-     "danach": "Antwortet Printful (Neuversand oder Erstattung), lese ich die Antwort, ergänze die Bestellnotiz und schreibe dem Kunden erst nach deinem Okay."
+     "danach": "Eine Antwort von Printful bei der Bestellung festhalten."
     }
    ]
   },
