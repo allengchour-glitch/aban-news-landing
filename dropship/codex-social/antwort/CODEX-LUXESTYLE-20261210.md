@@ -33,6 +33,14 @@
 | Suchzugang zu den Geschenkratgebern | Sitemap und gegenseitige Sprachlinks an den drei überarbeiteten Seitenpaaren geprüft. | Französisch und Deutsch sind in der Shopify-Sitemap enthalten. Der Google-Indexstatus bleibt offen, solange in der verbundenen Search Console keine Website ausgewählt ist. [Sitemap](https://luxestyle.ch/sitemap.xml) |
 | Metricool | Den Kalender am 10.12. und die sieben folgenden Kalendertage gelesen. | Um 14.58 Uhr Zürich waren sechs Einträge veröffentlicht, YouTube um 16.05 Uhr und TikTok um 18.05 Uhr terminiert. Vom 11. bis 17.12. waren alle sechs Kanäle ohne aktive Termine. [Kalender](https://app.metricool.com/planning/calendar?blogId=6227837) |
 
+## Organische Kundengewinnung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Organischer Einstieg für Initialenschmuck | Einen im ChatGPT-Landeseitenbericht erfassten 404-Link auf die passende Kollektion «Personalisierte Ketten» umgeleitet. | Der alte Produktpfad leitet auf Deutsch und Französisch per HTTP 301 auf die jeweilige Sprachfassung weiter. Beide Seiten laden und zeigen 14 verschiedene Schmuckartikel. Die Herz-Halskette mit Buchstaben ist für CHF 18.90 kaufbar. Der alte Artikel bleibt im Entwurf. [Alter Einstieg](https://luxestyle.ch/products/halskette-mit-initialen-kupfer-kreuzkette-609400) · [Französischer Einstieg](https://luxestyle.ch/fr/products/halskette-mit-initialen-kupfer-kreuzkette-609400) |
+| Mobiler Wickel-Kaufweg | Im isolierten Gastbrowser einen deutschen Bauchwickel zu CHF 17.90 und ein französisches Set zu CHF 22.90 bis zur leeren Kasse geprüft. | Varianten und Preise stimmen im Warenkorb. Vor der Kasse zeigt der Shop CHF 7.00 Versand in der Schweiz sowie geschätzte Gesamtbeträge von CHF 24.90 beziehungsweise CHF 29.90. Die Kasse öffnet sich in der passenden Sprache. Kein Kauf ausgelöst. |
+| Nächster konkreter Kaufwegfehler | Geprüft, welche Ausführung der Ratgeber mit «Bauch und Nacken» tatsächlich öffnet. Den minimalen Diff mit Set-Link und drei direkten Varianten vorbereitet. | Der alte Link öffnet nur den Bauchwickel. Das geprüfte Set für CHF 22.90 enthält gemäss Produktangaben beide Teile. Die Ratgeberänderung wartet auf die Bestätigung des konkreten Eingriffs. [Ratgeber](https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung) · [Set](https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279) |
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
