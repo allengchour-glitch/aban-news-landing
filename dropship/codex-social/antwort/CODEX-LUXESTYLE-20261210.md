@@ -20,6 +20,19 @@
 | Metricool | Die Auslieferung am 10.12. und die Planung bis einschliesslich 17.12. für alle sechs Kanäle geprüft. | Am 10.12. meldete Metricool sechs bestehende Veröffentlichungen, davon zwei auf Instagram, eine auf Facebook, zwei auf TikTok und eine auf YouTube. Für Pinterest und Threads fehlte ein aktiver Termin. Vom 11. bis 17.12. fehlten aktive Termine auf allen sechs Kanälen. |
 | YouTube um 16.05 Uhr Zürich | Beim bestehenden Termin vom 10.12. (UUID `2036676452274228991`) Video und deutsche Zielseite geprüft. Das Video dauert 10.92 Sekunden bei 25 Bildern pro Sekunde und zeigt CHF 30.90. | Zum Prüfzeitpunkt terminiert. Für die Angabe «Magnetfeld-Impulstherapie» auf der Zielseite liegt im Lauf kein Nachweis vor. Redaktionelle Prüfung vor Auslieferung offen. Die Planung stammt aus einem früheren Lauf. [Deutsche Zielseite](https://luxestyle.ch/products/elektrisches-hand-massagegerat-mit-warme-834816?variant=68480294125959) |
 | Cascade Modell 1 | Drei Zeilen der bestehenden Textspur an den 18-Sekunden-Schnittplan angepasst. Fünf Textvarianten mit libass auf ihre Bildgrenzen geprüft. | Alle sechs Produktlinks öffneten Modell 1 zu CHF 26.90. Für die Montage fehlen die drei Originalaufnahmen und der zugehörige Rechtenachweis. [Schnittplan und Kanalentwürfe](./MASTER-CASCADE-R390.md) |
+| Geschenkberatung auf Französisch | Auf drei bestehenden Seiten je vier fehlende französische Felder ergänzt. Titel, Seiteninhalt, Suchmaschinentitel und Beschreibung im Admin und öffentlich zurückgelesen. | Der [Gutscheinratgeber](https://luxestyle.ch/fr/pages/geschenkkarte-schweiz) führt mit zwei französischen Kaufbuttons zur Karte. Die Varianten zu CHF 25, 50 und 100 öffneten jeweils den passenden Betrag im französischen Kaufformular. Auf den beiden Weihnachtsratgebern führten alle 15 geprüften Links in den französischen Shop. [Geschenkideen](https://luxestyle.ch/fr/pages/last-minute-geschenkideen-2026) · [Weihnachtsratgeber](https://luxestyle.ch/fr/pages/weihnachtsgeschenke-last-minute) |
+| Auffindbarkeit der Geschenkratgeber | Alle drei französischen URLs auf HTTP 200, eigenen kanonischen Link, Sprache und Indexierbarkeit geprüft. Nach Abgleich des Melderegisters einmalig gemeinsam bei IndexNow eingereicht. | IndexNow bestätigte den Empfang am 10.12. um 14.28.39 Uhr Zürich mit HTTP 200. Die tatsächliche Indexierung und die Kaufwirkung sind offen. |
+| Organisches Pinterest-Motiv | Das eigene Druckmotiv des Stickers «Hoi» mit dem aktuellen Shopbild abgeglichen und die kaufbare Variante zu CHF 4.90 geprüft. | In den geprüften Pinlisten und Planungstagen fand sich kein entsprechender Eintrag. Die frühere Verwendung auf dem gesamten Kanal ist offen. Der Pin liegt als Freigabeentwurf vor. |
+
+## Pinterest-Entwurf zur Freigabe
+
+**Sticker «Hoi» mit Herz | LuxeStyle**
+
+Das «Hoi» trägt ein kleines rotes Herz im «o». Der Sticker misst 7,6 × 7,6 cm und kostet CHF 4.90 pro Stück.
+
+Der Button «Sticker ansehen» führt zur geprüften Ausführung. [Ziel mit Pinterest-Kennung](https://luxestyle.ch/products/pod-sticker-text-hoi?variant=55792133964161&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_sticker_hoi_202612&utm_content=original_hoi_55792133964161)
+
+Der Entwurf gilt für das Board «Geschenkideen Schweiz» (ID `1111333714239114020`) und das einzelne [eigene Druckmotiv](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/Sticker-Hoi.jpg?v=1781963759) mit SHA-256 `a9d0983e598fb45d5248bd20147779a0b726d02e10f48d9b786ebaa09d71c183`. Der Alternativtext lautet «Schwarzer Schriftzug ‹Hoi› mit rotem Herz im ‹o› auf weissem Hintergrund.» Zur Freigabe stehen dieser Pin und die erste Aufnahme dieses einen Motivs ins Pinterest-Publikationsregister der Marke 6227837. Die frühere Nutzung ausserhalb der geprüften Zeiträume ist offen. Der Pin ist ein Entwurf.
 
 ## Nächste Schritte im regulären Lauf
 
