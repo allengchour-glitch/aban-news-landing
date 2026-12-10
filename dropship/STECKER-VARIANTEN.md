@@ -1,9 +1,9 @@
-# Netzstecker je Variante — Stand 2026-12-08
+# Netzstecker je Variante — Stand 2026-12-10
 
 Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). Klasse: aktive Produkte mit ≥ 2 Varianten, von denen mindestens eine einen fremden Stecker (US/UK/AU/CN/JP …) traegt.
 
-- Produkte in der Klasse: **80** · Urteile: {'ok-gesperrt': 79, 'reiseadapter-ausgenommen': 1}
-- in diesem Lauf gesperrt: **0** Varianten · gedraftet: **0** · Fehler: 0
+- Produkte in der Klasse: **88** · Urteile: {'ok-gesperrt': 79, 'sperren': 7, 'sperren-ohne-eu': 1, 'reiseadapter-ausgenommen': 1}
+- in diesem Lauf gesperrt: **32** Varianten · gedraftet: **0** · Fehler: 0
 - Varianten OHNE Steckerkennung werden nie angefasst (welche Version CJ schickt, ist nicht belegt).
 - Rueckweg je Produkt: `python3 automation/cj_stecker_pruefen.py --rueckweg <pid>` (Ledger `dropship/_cj_stecker_varianten.tsv`).
 
@@ -11,7 +11,6 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 |---|---|---|---|---|
 | `15447865491841` Xingrui Digital-Schnellladegerät Schwarz | ok-gesperrt | 1 | KR:1 | 0 |
 | `15447878762881` Babyphone mit HD-Kamera und App-Zugriff | ok-gesperrt | 1 | AU:1 | 0 |
-| `15496359838081` Olayks Mini-Bratpfanne für Zuhause | ok-gesperrt | 1 | CN:1 | 0 |
 | `15496405451137` Automatischer Lockenstab mit Keramik-Rollaufsatz | ok-gesperrt | 9 | UK:4,US:9 | 0 |
 | `15496530723201` TYME 3-in-1 Spray-Glätteisen & Lockenstab | ok-gesperrt | 1 | US:1 | 1 |
 | `15496614379905` Dual-Ladestation für PS5 Wireless Gamepads | ok-gesperrt | 0 | US:1 | 1 |
@@ -88,4 +87,13 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `15495190348161` Elektrischer Glättbürste mit LED-Display | ok-gesperrt | 1 | AU:1,US:1 | 1 |
 | `15495214072193` Dual-Port USB-C Schnellladeadapter 20W | ok-gesperrt | 1 | AU:1,UK:1,US:1 | 0 |
 | `15495319388545` Haar-Volumen-Heizclip | ok-gesperrt | 2 | CN:2 | 0 |
+| `15496359838081` Olayks Mini-Bratpfanne für Zuhause | ok-gesperrt | 1 | CN:1 | 0 |
 | `15495321584001` Smart Travel Charger mit Schnellladefunktion | reiseadapter-ausgenommen | 2 | AU:2,UK:2,US:2 | 2 |
+| `16610051686791` Elektrische Lunchbox mit Edelstahl-Liner | sperren | 8 | CN:8,UK:4,US:4 | 0 |
+| `16766350164359` Lockenstab mit Glättfunktion · 35 W | sperren | 2 | AU:2 | 0 |
+| `16766350590343` Haarstyler zum Glätten & Locken, 25 W | sperren | 1 | CN:1 | 0 |
+| `16767317770631` Elektrische Nähmaschine für den Tisch · 12 Stichar | sperren | 1 | AU:1,US:1 | 3 |
+| `16767413944711` Katzen-Trinkbrunnen mit Umwälzung | sperren | 3 | KR:3 | 2 |
+| `16769227522439` Elektrischer Eierkocher mit Abschaltautomatik | sperren | 1 | CN:1 | 0 |
+| `15495087817089` Automatischer Haarstyler mit Keramik-Heizelement | sperren | 2 | AU:1,UK:1,US:1 | 0 |
+| `16775735607687` Aromadiffuser mit Bergmotiv | sperren-ohne-eu | 0 | AU:2,US:2 | 4 |

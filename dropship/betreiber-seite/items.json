@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026 20.01 Uhr Zürich",
+ "stand": "10.12.2026 ~21:00 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -25,23 +25,18 @@
    "hinweis": "Einer nach dem anderen.",
    "items": [
     {
-     "id": "meta_seite",
-     "titel": "Meta: Facebook-Seite «LuxeStyle» freigeben",
-     "dauer": "1 Min.",
+     "id": "meta_identitaet",
+     "titel": "Meta: Identität bestätigen (blockiert die Anzeige)",
+     "dauer": "10 Min.",
      "art": "klick",
-     "warum": "Die Uhren-Anzeige (Test CHF 100, Kampagne und Gruppe stehen) lässt sich erst anlegen, wenn Meta die Seite freigibt. Gemessen 10.12.: keine Seite ausgewählt. Die frühere Identitätsprüfung ist damit erst danach wieder ein Thema; kommt sie erneut, melde ich es.",
+     "warum": "Die Facebook-Seite ist freigegeben (10.12.). Meta blockiert das Anlegen der Anzeige aber noch wegen «Identitätsprüfung ausstehend». Ein Versuch gemacht, nicht wiederholt. Entweder prüft Meta noch, oder die Einreichung kam nicht an: bitte den Status ansehen und mir einen Screenshot schicken. **Nicht «Organisation» wählen** (verlangt Firmenpapiere), sondern «Dich selbst verifizieren» mit Ausweisfoto.",
      "schritte": [
-      "Den Link unten öffnen (er rotiert, nur dieser gilt).",
-      "Auf Facebook «Zugriff bearbeiten» wählen, die Seite «LuxeStyle» anhaken, bestätigen.",
-      "«Seite angehakt» in den Chat schreiben."
+      "Meta Business Suite oder Ads Manager öffnen (am Computer, Brave: Desktop-Website). Banner «Identität bestätigen» oder Einstellungen > Sicherheit.",
+      "Status ansehen. Steht «in Prüfung»: nur Screenshot schicken. Steht «Aktion nötig»: «Dich selbst verifizieren» > Schweiz > Ausweis > scharfes Foto > Senden.",
+      "Screenshot vom Status in den Chat schicken."
      ],
-     "einfuege": [
-      {
-       "label": "Link (Facebook-Freigabe)",
-       "text": "https://googleads.opus-growth.com/c/jdLf6wBcoL"
-      }
-     ],
-     "danach": "Ich lese die Seiten zurück, lege die Anzeige pausiert an, lese sie zurück und schalte sie ein."
+     "einfuege": [],
+     "danach": "Sobald Meta «verifiziert» zeigt, lege ich die Uhren-Anzeige pausiert an (Nutzlast fertig), lese sie zurück und schalte sie ein."
     },
     {
      "id": "printful_1033",
