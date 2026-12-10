@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 403,
-  "updatedAt": "2026-12-10T18:24:35Z",
+  "revision": 404,
+  "updatedAt": "2026-12-10T18:39:22Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51996,6 +51996,15 @@
         "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279",
         "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e61c0c98-a410-433f-952d-960b7913ce76.jpg?v=1786424119"
       ]
+    },
+    {
+      "revision": 404,
+      "at": "2026-12-10T18:39:22Z",
+      "summary": "Nach der Kontoauswahl war der bestehende Google-Uhrentest lesbar. Vom 05.–10.12. meldete Google Ads 3’614 Impressionen, 26 Klicks, CHF 11.70 Ausgaben und 0 erfasste Conversions. Shopify zählte für denselben Zeitraum 20 menschliche Sitzungen mit der exakten Kampagnenkennung, 0 Sitzungen mit Warenkorb und 0 abgeschlossene Checkouts. Der 10.12. ist ein Teiltag.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/133e1f89e6a31417de5471c1d029e448995d6ced/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/15d86bdb3de950dbbe096c2f313cdd0a5b7e402a/campaigns/entwurf-google-wickel-20261210.json"
+      ]
     }
   ],
   "salesGoal": {
@@ -89349,6 +89358,76 @@
       },
       "campaignText": "Lokaler Entwurf",
       "published": false
+    }
+  },
+  "addendum404": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Abendlaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R404_20261210_GOOGLE_UHRENTEST]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/133e1f89e6a31417de5471c1d029e448995d6ced/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/15d86bdb3de950dbbe096c2f313cdd0a5b7e402a/campaigns/entwurf-google-wickel-20261210.json"
+    ],
+    "verifiedContext": {
+      "source": "Google Ads, vom Betreiber ausgewählter HYPD-Zugang",
+      "currency": "CHF",
+      "timezone": "Europe/Zurich"
+    },
+    "existingWatchTest": {
+      "name": "Uhren-Test 1205",
+      "status": "ENABLED",
+      "delivery": "ELIGIBLE",
+      "dailyBudgetCHF": "5.00",
+      "bidding": "manueller CPC",
+      "configuredEndDate": null,
+      "adReportFullRange": {
+        "start": "2026-12-05",
+        "end": "2026-12-10",
+        "endIsPartial": true,
+        "impressions": 3614,
+        "clicks": 26,
+        "costCHF": "11.70",
+        "reportedConversions": 0
+      },
+      "evaluationRange": {
+        "start": "2026-12-07",
+        "end": "2026-12-10",
+        "endIsPartial": true,
+        "impressions": 3589,
+        "clicks": 26,
+        "costCHF": "11.70",
+        "thresholdImpressions": 100,
+        "thresholdClicks": 3,
+        "reached": true
+      },
+      "existingStopRules": {
+        "spendWithoutCartCHF": "30.00",
+        "maximumTotalSpendCHF": "70.00",
+        "manualPauseDate": "2026-12-19"
+      }
+    },
+    "shopifyqlUtm": {
+      "start": "2026-12-05",
+      "end": "2026-12-10",
+      "endIsPartial": true,
+      "source": "google",
+      "medium": "cpc",
+      "exactUtmCampaign": "uhren-test",
+      "humanSessions": 20,
+      "sessionsWithCart": 0,
+      "completedCheckouts": 0
+    },
+    "settingsReadOnly": {
+      "autoTagging": true,
+      "purchaseGoalEnabled": true,
+      "youtubeSubscriptionsPrimary": true,
+      "recentActionRowsObserved": false,
+      "pyjamaCampaignStatus": "PAUSED",
+      "anyNewWrite": false
+    },
+    "wickelOfflineDraft": {
+      "file": "https://github.com/allengchour-glitch/aban-news-landing/blob/15d86bdb3de950dbbe096c2f313cdd0a5b7e402a/campaigns/entwurf-google-wickel-20261210.json",
+      "adsObjectCreated": false
     }
   }
 }

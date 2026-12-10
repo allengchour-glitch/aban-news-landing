@@ -1,3 +1,9 @@
+# R404 · Google-Uhrentest und Warenkörbe aus seinem Kampagnenlink · 10.12.2026
+
+Nach der Kontoauswahl war der bestehende Google-Uhrentest lesbar. Vom 05.–10.12. meldete Google Ads 3’614 Impressionen, 26 Klicks, CHF 11.70 Ausgaben und 0 erfasste Conversions. Shopify zählte für denselben Zeitraum 20 menschliche Sitzungen mit der exakten Kampagnenkennung, 0 Sitzungen mit Warenkorb und 0 abgeschlossene Checkouts. Der 10.12. ist ein Teiltag. Der bestehende Uhrentest war aktiviert. Die manuellen Stopplimiten und der Pausetermin am 19.12. gelten weiterhin. [Tagesprotokoll](TAGESPROTOKOLL.md) · [Google-Ads- und Shopify-Bericht](https://github.com/allengchour-glitch/aban-news-landing/blob/133e1f89e6a31417de5471c1d029e448995d6ced/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md)
+
+[LUXESTYLE_R404_20261210_GOOGLE_UHRENTEST]
+
 # R403 · Shop-Campaigns-Bericht und Google-Prüfung · 10.12.2026
 
 Shopify ordnete «Autopilot (Shopify Managed)» vom 1. bis 9. Dezember einen Kauf und einen Kunden zu. Der Bericht nennt gerundet CHF 12.00 Ausgaben, CHF 73.80 Umsatz, ROAS 6.15 und CHF 12.00 Kosten je zugeordnetem Kunden. [Tagesprotokoll](TAGESPROTOKOLL.md) Die DE-Fassung des khakifarbenen Wickelsets ist in CH und LI für kostenlose Einträge und Shopping-Anzeigen zugelassen, die FR-Fassung für CH. Für diese Variante liegt ein Google-Textentwurf vor. [Bericht](https://github.com/allengchour-glitch/aban-news-landing/blob/65ccca2e95bc9a1118beb057ca52d0f9d469de17/dropship/codex-social/antwort/SHOP-GOOGLE-20261210.md)
