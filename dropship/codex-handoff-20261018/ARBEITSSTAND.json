@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 394,
-  "updatedAt": "2026-12-10T14:24:30Z",
+  "revision": 395,
+  "updatedAt": "2026-12-10T14:47:00Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51894,6 +51894,16 @@
         "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279472519",
         "https://luxestyle.ch/fr/products/multifunktionale-sport-armbanduhr-mit-doppeldi-072384?variant=67790129758599"
       ]
+    },
+    {
+      "revision": 395,
+      "at": "2026-12-10T14:47:00Z",
+      "summary": "Drei fehlende französische Quellwerte in Shopify ergänzt. Google Merchant zeigte am 10.12. um 15.45.23 Uhr Zürich die korrigierte Nachtlichtfarbe «Blanc» und die Produkttypen «Éclairage» und «Montres». Beide konkreten Angebote waren für kostenlose Schweizer Produkteinträge freigegeben.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/c2a82acb6a93fe7a581c84c3227d2beaf7df4b1e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#rücklesung-der-französischen-merchant-angebote",
+        "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279472519",
+        "https://luxestyle.ch/fr/products/multifunktionale-sport-armbanduhr-mit-doppeldi-072384?variant=67790129758599"
+      ]
     }
   ],
   "salesGoal": {
@@ -88424,5 +88434,178 @@
       "fr.after.html": "5491799f540dba08f745b9ecf7b0933ab6283dc4f1d052befae86a8fb891426b"
     },
     "next": "Bei der nächsten vorgesehenen Merchant-Gegenprobe die zwei Schweizer Angebote mit den französischen Shopify-Quellen vergleichen. Den Jacken-Patch nur über einen zulässigen Theme-Zugriff weiterführen."
+  },
+  "addendum395": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Nachmittagslaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R395_20261210_MERCHANT_FR]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/c2a82acb6a93fe7a581c84c3227d2beaf7df4b1e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#rücklesung-der-französischen-merchant-angebote",
+      "https://luxestyle.ch/fr/products/sternen-nachtlicht-mit-vase-und-schleierkraut-638900?variant=67676279472519",
+      "https://luxestyle.ch/fr/products/multifunktionale-sport-armbanduhr-mit-doppeldi-072384?variant=67790129758599"
+    ],
+    "source": "accounts/5797470070/dataSources/10762220830",
+    "initialMerchantRead": {
+      "at": "2026-12-10T15:38:00+01:00",
+      "destination": "FREE_LISTINGS",
+      "market": "CH",
+      "currency": "CHF",
+      "products": [
+        {
+          "id": "accounts/5797470070/products/fr~CHF_99383214465~shopify_ZZ_15453997465985_67790129758599",
+          "variantId": "67790129758599",
+          "title": "Montre de sport à double affichage | LuxeStyle Blanc / Or rose",
+          "description": "Montre de sport à aiguilles et affichage numérique, avec bracelet réglable à boucle. Choisis le coloris sur la fiche LuxeStyle.",
+          "color": "Blanc / Or rose",
+          "price": {
+            "amountMicros": "18900000",
+            "currencyCode": "CHF"
+          }
+        },
+        {
+          "id": "accounts/5797470070/products/fr~CHF_99383214465~shopify_ZZ_16617705865607_67676279472519",
+          "variantId": "67676279472519",
+          "title": "Veilleuse avec vase et gypsophile | LuxeStyle Blanc",
+          "description": "Veilleuse décorative en verre avec vase et gypsophile. Lumière réglable et commande tactile. Recharge par USB.",
+          "color": "Weiss",
+          "price": {
+            "amountMicros": "35900000",
+            "currencyCode": "CHF"
+          }
+        }
+      ],
+      "bothApproved": true,
+      "nightLightLastUpdate": "2026-12-10T14:26:00Z",
+      "watchLastUpdate": "2026-12-10T14:22:35Z"
+    },
+    "shopifyCorrection": {
+      "productId": "16617705865607",
+      "variantId": "67676279472519",
+      "metafieldId": "209773273121159",
+      "namespace": "mm-google-shopping",
+      "key": "color",
+      "deBase": "Weiss",
+      "frBefore": null,
+      "frAfter": "Blanc",
+      "frOutdated": false,
+      "publicHttp": 200,
+      "buyable": true,
+      "priceCHF": "35.90"
+    },
+    "localEvidenceSha256": {
+      "source-and-initial-merchant-read.json": "ec2e3f390864de788ffe3623aad44896aee819a0754a1d76eb03ceac48577489",
+      "nightlight-color-diff.json": "82a0042d6ad071cc1d0454249eab703a6c37b0c34459fdab361f6d8178e1b1af",
+      "merchant-followup.json": "93ee4e9e8c72aab4f7f66d7f3d761cc84b599681bc619f6ebf60004fc628fb22",
+      "source-after.json": "41b0e0bafc5627551bea5698e42a33226e47efff04afc696a66e97112aa20aa1"
+    },
+    "intermediateMerchantRead": {
+      "at": "2026-12-10T15:42:03+01:00",
+      "nightLightColor": "Weiss",
+      "nightLightLastUpdate": "2026-12-10T15:26:00+01:00",
+      "nightLightProductType": "Beleuchtung",
+      "watchProductType": "Uhren"
+    },
+    "productTypeSourceTranslations": {
+      "field": "product_type",
+      "beforeFR": [
+        null,
+        null
+      ],
+      "nightLight": "Éclairage",
+      "watch": "Montres"
+    },
+    "finalReadAt": "2026-12-10T15:45:23+01:00",
+    "finalTwoOffers": [
+      {
+        "ok": true,
+        "id": "accounts/5797470070/products/fr~CHF_99383214465~shopify_ZZ_15453997465985_67790129758599",
+        "source": "accounts/5797470070/dataSources/10762220830",
+        "title": "Montre de sport à double affichage | LuxeStyle Blanc / Or rose",
+        "description": "Montre de sport à aiguilles et affichage numérique, avec bracelet réglable à boucle. Choisis le coloris sur la fiche LuxeStyle.",
+        "color": "Blanc / Or rose",
+        "types": [
+          "Montres"
+        ],
+        "price": {
+          "amountMicros": "18900000",
+          "currencyCode": "CHF"
+        },
+        "lang": "fr",
+        "free": {
+          "reportingContext": "FREE_LISTINGS",
+          "approvedCountries": [
+            "CH"
+          ],
+          "pendingCountries": [],
+          "disapprovedCountries": []
+        },
+        "lastUpdate": "2026-12-10T14:43:07.953141Z",
+        "issues": []
+      },
+      {
+        "ok": true,
+        "id": "accounts/5797470070/products/fr~CHF_99383214465~shopify_ZZ_16617705865607_67676279472519",
+        "source": "accounts/5797470070/dataSources/10762220830",
+        "title": "Veilleuse avec vase et gypsophile | LuxeStyle Blanc",
+        "description": "Veilleuse décorative en verre avec vase et gypsophile. Lumière réglable et commande tactile. Recharge par USB.",
+        "color": "Blanc",
+        "types": [
+          "Éclairage"
+        ],
+        "price": {
+          "amountMicros": "35900000",
+          "currencyCode": "CHF"
+        },
+        "lang": "fr",
+        "free": {
+          "reportingContext": "FREE_LISTINGS",
+          "approvedCountries": [
+            "CH"
+          ],
+          "pendingCountries": [],
+          "disapprovedCountries": []
+        },
+        "lastUpdate": "2026-12-10T14:43:03.963945Z",
+        "issues": []
+      }
+    ],
+    "shopifySourceReadbacks": {
+      "sourceColor": {
+        "sourceDE": "Weiss",
+        "fr": {
+          "key": "value",
+          "value": "Blanc",
+          "outdated": false
+        },
+        "option": {
+          "key": "name",
+          "value": "Blanc",
+          "outdated": false
+        },
+        "shop": "luxestyle.ch"
+      },
+      "types": [
+        {
+          "id": "gid://shopify/Product/16617705865607",
+          "DE": "Beleuchtung",
+          "FR": {
+            "key": "product_type",
+            "value": "Éclairage",
+            "outdated": false
+          }
+        },
+        {
+          "id": "gid://shopify/Product/15453997465985",
+          "DE": "Uhren",
+          "FR": {
+            "key": "product_type",
+            "value": "Montres",
+            "outdated": false
+          }
+        }
+      ]
+    },
+    "openScope": "Die Stichprobe umfasst nur diese beiden Varianten für kostenlose Produkteinträge in der Schweiz. Eine Auslieferung oder ein Kauf ist damit nicht nachgewiesen.",
+    "next": "Den Einzelabgleich für diese beiden Angebote abschliessen. Weitere Produkte erst bei einem eigenen aktuellen Befund prüfen."
   }
 }
