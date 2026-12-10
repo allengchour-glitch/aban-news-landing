@@ -20372,3 +20372,4 @@ gid://shopify/Product/16778313957767	74->0	Herren-Loafer aus Canvas mit Gummisoh
 gid://shopify/Product/16778314121607	9->1	Einteilige Freizeit-Bekleidung für Haustiere
 gid://shopify/Product/16778314187143	130->3	Herren-Winterboots aus Spaltleder mit Fellkragen
 gid://shopify/Product/16778328768903	24->0	Elektrischer Zerkleinerer 2 L
+gid://shopify/Product/16778341548423	136->0	Herrenarmbanduhr, mechanisch, wasserdicht 30 m
