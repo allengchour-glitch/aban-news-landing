@@ -82,6 +82,15 @@ Die Karte «Hetzner-Agent in der Konsole prüfen» führt unter «Ruhen» zwei l
 
 **Klickliste neu veröffentlichen.** Die gebaute Fassung ist zur Veröffentlichung auf der bestehenden privaten Claude-Seite vorbereitet. Dort bleibt die vorhandene Haken-Datenbank massgebend.
 
+## TikTok-Auslieferung und Hetzner-Prüfung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| TikTok Weinglashalter | Den bestehenden Termin um 18.05 Uhr über die stabile Metricool-UUID `3595653066223471449` bis zur Auslieferung verfolgt. | Um 18.14 Uhr Zürich meldete TikTok `PUBLISHED` mit Video-ID `7717724573214510375`. Die öffentliche TikTok-Seite bestätigte HTTP 200, Status 0 und die passende Caption. Der Kaufweg über die Bio war bereits eingerichtet. [Öffentlicher Beitrag](https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375) · [Bio-Regal](https://luxestyle.ch/tt) |
+| Elektronik-Filter | Die Shop-Filter auf Elektronik und Smartwatches geprüft. | Beide Seiten beginnen mit «Verfügbarkeit». «Kategorie» steht zuletzt. Die Änderung der Sortierung liegt in Shopify «Search & Discovery». Der Preisfilter zeigt auf Desktop und Mobil korrekt «Preis». [Elektronik](https://luxestyle.ch/collections/elektronik-technik) |
+| Hetzner-Warteschlange | Die 16 offenen Dateien geprüft und den bestehenden Stauhelfer mit einem festen Snapshot im Trockenlauf getestet. Eine Sperre für den alten Pinterest-Browser-Publisher als Patch vorbereitet und mit denselben 16 Dateien geprüft. | Der Stauhelfer würde elf Dateien verwerfen, darunter eine Storefront-Prüfung. Der Patch hält alle zehn Pinterest-Dateien vor dem Claim an und lässt die sechs Leseaufträge zur bestehenden Prüfung durch. Das Ergebnis beruht auf einer isolierten Prüfung. Der Patch ist zur Übernahme vorbereitet. Für den Herzarmband-Test liegt weiterhin keine Hetzner-Quittung vor. [Geprüfter Patch](./HETZNER-PINTEREST-SPERRE-20261210.patch) |
+
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
