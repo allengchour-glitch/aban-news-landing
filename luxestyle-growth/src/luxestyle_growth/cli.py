@@ -1,0 +1,81 @@
+"""Einstieg für die lokale Planung und alle Kanalbefehle."""
+import asyncio
+import sys
+from pathlib import Path
+from typing import Annotated
+
+import httpx
+import typer
+from rich.console import Console
+
+from .config import Settings
+from .runtime import Options
+from .safety import ApplyGate
+from .shopify.client import ShopifyClient
+
+app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_enable=False)
+
+
+@app.callback()
+def configure(
+    ctx: typer.Context,
+    apply: Annotated[bool, typer.Option("--apply", help="Plan lokal ausführen.")] = False,
+    maximum: Annotated[int, typer.Option("--max", min=1)] = 250,
+    root: Annotated[Path, typer.Option("--arbeitsordner")] = Path("."),
+    data: Annotated[Path | None, typer.Option("--daten", help="Lokale Datenquelle.")] = None,
+) -> None:
+    ctx.obj = Options(root, data, ApplyGate(apply, maximum), Settings.from_env())
+
+
+@app.command()
+def ping() -> None:
+    """Shopidentität und Clientvertrag offline prüfen."""
+    def fixture(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={
+            "data": {"shop": {"primaryDomain": {"host": "luxestyle.ch"}, "currencyCode": "CHF"}}
+        })
+
+    async def check() -> str:
+        async with ShopifyClient("luxestyle-ch.myshopify.com", "fixture",
+                                 transport=httpx.MockTransport(fixture)) as client:
+            identity = await client.ping()
+            return f"Fixture · {identity.domain} · {identity.currency}"
+
+    Console(highlight=False).print(asyncio.run(check()))
+
+
+def global_options(args: list[str]) -> list[str]:
+    """Globale Optionen auch hinter Unterbefehlen akzeptieren."""
+    leading: list[str] = []
+    remaining: list[str] = []
+    iterator = iter(args)
+    for argument in iterator:
+        if argument == "--":
+            remaining.extend([argument, *iterator])
+            break
+        name = argument.split("=", 1)[0]
+        if name in {"--max", "--arbeitsordner", "--daten"}:
+            leading.append(argument)
+            if "=" not in argument:
+                value = next(iterator, None)
+                if value is not None:
+                    leading.append(value)
+        elif argument == "--apply":
+            leading.append(argument)
+        else:
+            remaining.append(argument)
+    return leading + remaining
+
+
+def main() -> None:
+    try:
+        app(args=global_options(sys.argv[1:]))
+    except (ValueError, OSError) as exc:
+        # Fehler von Fremdbibliotheken können private Eingaben oder Pfade enthalten.
+        typer.echo(f"Vorgang abgebrochen ({type(exc).__name__}). Eingaben und Zustand prüfen.",
+                   err=True)
+        raise SystemExit(1) from None
+
+
+if __name__ == "__main__":
+    main()

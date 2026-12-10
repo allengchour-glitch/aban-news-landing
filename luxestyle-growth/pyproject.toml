@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "luxestyle-growth"
+version = "0.1.0"
+description = "Lokale Entwürfe und Kundengewinnungsberichte für LuxeStyle CH"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28,<0.30", "pydantic>=2.10,<3", "typer>=0.20,<1", "rich>=13,<16",
+    "jinja2>=3.1,<4", "tenacity>=9,<10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10", "pytest-cov>=6,<8", "pytest-asyncio>=1,<2", "respx>=0.22,<0.24",
+    "ruff>=0.12,<1", "mypy>=1.17,<3", "jsonschema>=4,<5",
+]
+
+[project.scripts]
+luxestyle-growth = "luxestyle_growth.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/luxestyle_growth"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
