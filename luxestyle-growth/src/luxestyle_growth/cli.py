@@ -12,9 +12,11 @@ from .config import Settings
 from .runtime import Options
 from .safety import ApplyGate
 from .shopify.client import ShopifyClient
+from .undo_cli import app as undo_app
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_enable=False)
 
+app.add_typer(undo_app, name="undo")
 
 @app.callback()
 def configure(
