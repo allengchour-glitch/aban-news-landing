@@ -24,3 +24,5 @@ Der Standard ist das aktuelle Verzeichnis. Mit `--arbeitsordner PFAD` lässt sic
 `feeds bauen --ziel alle` zeigt die getrennten Feed-Dateien für Schweiz und Liechtenstein. `feeds validieren --help` erklärt die Prüfung eines bestehenden Exports. Preise sind in CHF. Die Ausgabe umfasst die Zuordnung zum Zielland und die Versand-/Rückgabeangaben für die manuelle Einrichtung.
 
 `email plan` zeigt die lokalen Mail-, Segment- und Formularentwürfe samt Voraussetzungen. `email plan --apply` speichert sie im Arbeitsordner.
+
+`social planen --tage 30` plant Instagram und TikTok aus dem lokalen Produktbestand. Nach `--apply` stehen Kalender und Drehbücher im Arbeitsordner. Vor dem manuellen Import in Metricool sind Produktmedien, Rechte, Bio-Ziel und CSV-Datumsformat zu prüfen.

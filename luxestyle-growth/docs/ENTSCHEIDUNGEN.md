@@ -23,3 +23,7 @@ Jede Quelldatei ist genau einem Markt und einem Ziel zugeordnet. Nur freigegeben
 ## M6
 
 Die Willkommens-, Abbruch- und Rückgewinnungsserien werden lokal als Spezifikation und responsives HTML erzeugt. Der Betreiber kann die Entwürfe in Klaviyo prüfen. Einwilligung und Kaufstatus sind vor jedem einzelnen manuellen Einsatz erneut zu prüfen. Anlassdaten sind freiwillig. Rabattversprechen benötigen eine separat belegte Kalkulation.
+
+## M7
+
+Social-Entwürfe bleiben bis zur manuellen Prüfung von Bild, Film und Rechten als Draft markiert. Instagram und TikTok erhalten eigene UTM-Parameter. In Captions führt der Aufruf über das bestätigte Bio-Ziel. Eine Lücke wird im Kalender ausgewiesen, falls eine Wiederholung im Sperrzeitraum oder ein unbelegter Beitrag nötig wäre.

@@ -12,6 +12,7 @@ import typer
 
 from ..analyse.angebot import focus
 from ..ausgabe import Plan, publish
+from ..belege import UNBELEGTE_AUSSAGE
 from ..config import delivery_window
 from ..daten import Product, Snapshot
 from ..eingang import snapshot
@@ -20,12 +21,6 @@ from ..vorlagen import environment
 app = typer.Typer(no_args_is_help=True)
 _ENV = environment().overlay()
 _ENV.filters = _ENV.filters.copy()
-_FORBIDDEN = re.compile(
-    r"Swiss[ -]?made|hergestellt in der Schweiz|heilt|Heilversprechen|klinisch bewiesen|"
-    r"nur noch \d+|garantierter Erfolg|garantiert wirksam|fünf Sterne|"
-    r"\b5[ -]Sterne\b|Fake-Countdown|Nr\.\s*1\b",
-    re.IGNORECASE,
-)
 _COUNTRIES = {"CH": "Schweiz", "LI": "Liechtenstein"}
 
 
@@ -33,7 +28,7 @@ def _safe_products(data: Snapshot) -> list[Product]:
     return [
         p
         for p in focus(data)
-        if not _FORBIDDEN.search(p.title + " " + p.category)
+        if not UNBELEGTE_AUSSAGE.search(p.title + " " + p.category)
         and not any(c in p.title + p.category for c in "<>\n\r")
     ]
 
@@ -116,7 +111,7 @@ def _pages(products: list[Product]) -> Iterator[Page]:
 
 def _detail(p: Product) -> str:
     value = p.description or ""
-    if _FORBIDDEN.search(value) or any(token in value for token in ("<", ">", "://", "\n")):
+    if UNBELEGTE_AUSSAGE.search(value) or any(token in value for token in ("<", ">", "://", "\n")):
         return ""
     return _text(value) if len(value) <= 300 else ""
 
