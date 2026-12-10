@@ -18,3 +18,7 @@ Die Lieferdauer für LI ist in Kalendertagen angegeben. Ein Import erfolgt pro L
 ## Einladungen zu Bewertungen
 
 Der Plan benötigt eine bestätigte Zustellung. Für gemischte Bestellungen gilt das längere Lieferfenster. Für CH werden Werktage als Montag bis Freitag gezählt. Regionale Feiertage sind im Datenstand nicht enthalten. Die zusätzliche Wartezeit beträgt sieben Kalendertage. Einladungen werden unabhängig vom erwarteten Urteil geplant.
+
+## Messgrössen
+
+Die Ampelziele sind betriebliche Vorgaben und keine gemessenen Shopwerte. Die Standardziele betragen 2 % Konversion, CHF 50 Warenkorbwert, 5 % Opt-in und 20 % Wiederkauf. Ab 80 % des jeweiligen Ziels beginnt Gelb. Eine fehlende oder unpassende Grundgesamtheit ergibt «unbekannt».

@@ -10,6 +10,7 @@ import typer
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
 from ..analyse.angebot import focus, marketing_blocked
+from ..analyse.utm import campaign_url
 from ..ausgabe import Plan, publish
 from ..config import Settings
 from ..daten import Consent, Product, Snapshot
@@ -172,12 +173,17 @@ def email_plan(data: Snapshot) -> Plan:
     for key, rule in RULES.items():
         text = MAILS[key]
         target = _target(key, first)
+        if target.startswith("https://luxestyle.ch"):
+            target = campaign_url(target, source="klaviyo", medium="email", campaign=rule.event, content=key)
         page = template.render(
             text=text,
             target=target,
             owner=Settings.owner,
             contact=Settings.contact,
-            voucher=voucher if key == "anlass" else None,
+            voucher={
+                "title": voucher.title, "url": campaign_url(voucher.url, source="klaviyo", medium="email",
+                    campaign=rule.event, content="anlass-gutschein")
+            } if voucher and key == "anlass" else None,
         )
         spam_check(f"{text.subject_a} {text.subject_b} {page}")
         path = f"email/vorlagen/{key}.html"

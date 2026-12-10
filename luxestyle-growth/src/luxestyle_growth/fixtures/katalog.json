@@ -819,8 +819,8 @@
     "visitors": 190,
     "optins": 29,
     "carts": 17,
-    "purchases": 8,
-    "repeat": 2
+    "purchases": 1,
+    "repeat": 0
   },
   "costs": {
     "instagram": "0.00",
@@ -830,5 +830,15 @@
   "content_views": {
     "/products/velotasche": 42,
     "/collections/wohnen": 24
+  },
+  "metrics_start": "2026-12-04",
+  "funnel_basis": {
+    "start": "2026-12-04",
+    "end": "2026-12-10",
+    "source": "synthetische-messung",
+    "consent_only": true,
+    "unique_visitors": true,
+    "same_cohort": true,
+    "sequential": true
   }
 }

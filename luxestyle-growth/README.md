@@ -34,3 +34,5 @@ Der Standard ist das aktuelle Verzeichnis. Mit `--arbeitsordner PFAD` lässt sic
 `outreach liste` erzeugt Recherchevorlagen für die Schweiz mit Entwurfstexten zur manuellen Freigabe. `lokal` zeigt das Presseprofil aus Belp und die Voraussetzungen für lokale Einträge.
 
 `anzeigen entwurf --kanal google` zeigt eine pausierte Kampagnenskizze. Weitere Ziele sind microsoft, meta und tiktok. Mit `--apply` entsteht eine Datei unter `campaigns/`. Die Kosteneingaben für einen bezifferten Vorschlag stehen in der Befehlshilfe.
+
+`analyse attribution --kosten google=12.50` zeigt die Wirkung der eingegebenen CHF-Kosten auf CAC und ROAS im Datenfenster. `experiment neu --help` und `experiment auswerten --help` führen durch Vorabregistrierung und Auswertung zweier zufällig zugewiesener Gruppen.

@@ -17,4 +17,4 @@ def campaign_url(url: str, *, source: str, medium: str, campaign: str, content: 
         raise ValueError("UTM-Werte müssen anonyme Kleinbuchstaben-Kennungen sein.")
     query = [(k, v) for k, v in parse_qsl(parts.query) if k not in FIELDS]
     query.extend(zip(FIELDS, values, strict=True))
-    return urlunsplit(parts._replace(query=urlencode(query)))
+    return urlunsplit(parts._replace(path=parts.path or "/", query=urlencode(query)))

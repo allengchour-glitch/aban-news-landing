@@ -201,19 +201,44 @@ class Order(Record):
         )
 
 
+class FunnelBasis(Record):
+    """Messbeleg für aggregierte Trichterdaten in der Zeitzone Europe/Zurich."""
+
+    start: date
+    end: date
+    source: Key
+    consent_only: StrictBool
+    unique_visitors: StrictBool
+    same_cohort: StrictBool
+    sequential: StrictBool = False
+
+    @model_validator(mode="after")
+    def ordered_period(self) -> Self:
+        if self.start > self.end:
+            raise ValueError("Start der Trichtermessung liegt nach ihrem Ende.")
+        return self
+
+
 class Snapshot(Record):
+    history_complete: StrictBool = False
     as_of: date
     is_fixture: StrictBool = False
     products: list[Product] = Field(default_factory=list)
     orders: list[Order] = Field(default_factory=list)
     collections: dict[Slug, list[Slug]] = Field(default_factory=dict)
     sitemap: list[str] = Field(default_factory=list)
+    metrics_start: date | None = None
+    funnel_basis: FunnelBasis | None = None
     funnel: dict[Key, Count | None] = Field(default_factory=dict)
     costs: dict[Key, Money | None] = Field(default_factory=dict)
     content_views: dict[str, Count] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def unique_records(self) -> Self:
+        if self.metrics_start is not None and self.metrics_start > self.as_of:
+            raise ValueError("Start der Kennzahlen liegt nach dem Stichtag.")
+        if self.funnel_basis is not None and self.funnel_basis.end > self.as_of:
+            raise ValueError("Trichterzeitraum liegt nach dem Stichtag.")
         if len({p.variant_id for p in self.products}) != len(self.products):
             raise ValueError("Varianten-ID ist im Datenstand doppelt.")
         if len({o.id for o in self.orders}) != len(self.orders):

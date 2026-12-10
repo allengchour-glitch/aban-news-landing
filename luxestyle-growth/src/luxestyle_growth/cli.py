@@ -9,6 +9,7 @@ import typer
 from rich.console import Console
 
 from .analyse.cli import app as analyse_app
+from .analyse.experimente import app as experiment_app
 from .config import Settings
 from .kanaele.anzeigen_entwuerfe import app as anzeigen_app
 from .kanaele.bewertungen import app as bewertungen_app
@@ -37,6 +38,7 @@ app.add_typer(bewertungen_app, name="bewertungen")
 app.add_typer(outreach_app, name="outreach")
 app.add_typer(lokal_app, name="lokal")
 app.add_typer(anzeigen_app, name="anzeigen")
+app.add_typer(experiment_app, name="experiment")
 
 @app.callback()
 def configure(

@@ -43,3 +43,7 @@ Der private Bearbeitungsstand einer Einladung liegt in der lokalen SQLite. Ausse
 ## M11
 
 Kampagnen werden ausschliesslich als lokale Textdateien vorbereiteter Anzeigen ausgegeben. Jeder Entwurf enthält den pausierten Status und den Freigabehinweis. Der Break-even-ROAS ergibt sich aus nachvollziehbarem Nettoumsatz und Deckungsbeitrag vor Werbung. Ein unvollständiger Kostennachweis lässt den konkreten Budgetvorschlag offen.
+
+## M12
+
+Kanalumsatz basiert auf bezahlten Nettowarenwerten und freigegebenen Einstiegsdaten. Ohne Tracking-Einwilligung trägt der Umsatz zur nicht zugeordneten Summe bei. Ein bekannter Nullbetrag bei den Kosten und eine fehlende Kostenangabe haben unterschiedliche Bedeutungen. Experimentvarianten werden vor der Auswertung mit Hypothese, binärer Zielgrösse, Enddatum und Mindeststichprobe festgelegt. Die Berechnung nutzt anonyme Summen.

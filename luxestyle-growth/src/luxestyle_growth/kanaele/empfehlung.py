@@ -10,6 +10,7 @@ import typer
 from pydantic import Field
 
 from ..analyse.angebot import focus
+from ..analyse.utm import campaign_url
 from ..ausgabe import Plan, publish
 from ..config import Settings
 from ..daten import Money, Order, Product, Record, Snapshot
@@ -199,7 +200,8 @@ def referral_plan(data: Snapshot, settings: Settings, terms: Terms) -> Plan:
     html = render(
         "email/nachricht.html",
         text=mail,
-        target="https://luxestyle.ch/",
+        target=campaign_url("https://luxestyle.ch/", source="klaviyo", medium="email",
+                            campaign="freunde-einladen", content="empfehlung"),
         owner=settings.owner,
         contact=settings.contact,
         voucher=None,
