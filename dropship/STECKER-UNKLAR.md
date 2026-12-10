@@ -1,3 +1,12 @@
+# Netzstecker unklar — Stand 2026-12-10
+
+CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
+
+- `16775770538375` Elektrischer Mixer, Entsafter & Grinder — CJ EU/UK · unsere SKU `CJ-2510021038021603500` · EU-SKU `CJYD254788901AZ`
+- `16776567292295` LED-Teelichter Set mit Ladestation — CJ AU/EU/UK/US · unsere SKU `CJ-1604682458425995264` · EU-SKU `CJZS164230203CX`
+- `16778493231495` GaN Schnellladegerät Universal-Adapter Multi-Port USB — CJ EU/UK/US · unsere SKU `CJ-2612080915151626000` · EU-SKU `CJSJ379818906FU`
+
+---
 # Netzstecker unklar — Stand 2026-12-08
 
 CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
@@ -70,6 +79,7 @@ Ledger `dropship/_cj_stecker_eu_varianten.txt`):
 Preise: heutiger Preis für alle Varianten bis 15 % über der günstigsten EU-Variante, teurere proportional
 (auf .90), nie darunter. Lager wie zuvor (CJ-Ware, keine Bestandsführung). Bilder je Farbe kommen nach dem
 Grow-Plan (~21.10., Dateispeicher). Jede Variante wurde nach dem Schreiben am Objekt zurückgelesen.
+
 
 
 

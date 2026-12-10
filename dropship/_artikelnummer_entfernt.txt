@@ -33,3 +33,7 @@ gid://shopify/Product/16769353908615	Reisetasche aus Rindsleder · 20–35 l
 gid://shopify/Product/16769402634631	Multifunktionales Gesichtspflegegerät
 gid://shopify/Product/16770791014791	Silikonform für Seife
 gid://shopify/Product/16771708551559	Donut-Maker mit 1200 W
+gid://shopify/Product/16777663807879	Rücklicht mit Bewegungs- und Positionserkennung
+gid://shopify/Product/16778379166087	Futterautomat mit Zeitschaltuhr
+gid://shopify/Product/16778395943303	Anti-Schling-Napf mit Wabenmuster
+gid://shopify/Product/16782634680711	Silikon-Uhrenarmband

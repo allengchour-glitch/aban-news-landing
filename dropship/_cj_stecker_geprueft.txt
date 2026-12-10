@@ -1243,3 +1243,29 @@
 16769489994119	unklar-eu-vorhanden:EU/UK/US	2026-12-08	Heissluftfritteuse mit Touchscreen · 4,5 l
 16769528201607	eu-variante-belegt	2026-12-08	Mini-Haarglättbürste mit Keramikheizplatte
 16769626177927	unklar-eu-vorhanden:EU/UK/US	2026-12-08	Mini-Waffeleisen für Bubble Waffles
+16772059267463	kein-stecker-merkmal	2026-12-10	Küchenhaarschneider aus Edelstahl
+16775376732551	mehrere-varianten	2026-12-10	Elektrischer Lötkolben mit Thermostat
+16775427260807	mehrere-varianten	2026-12-10	Gesichtsmassagegerät mit IPL & EMS
+16775427654023	mehrere-varianten	2026-12-10	Elektrischer Haarschneider – kompakt
+16775624163719	mehrere-varianten	2026-12-10	Holz-Küchenspielzeug Kaffeemaschine Mixer
+16775625343367	mehrere-varianten	2026-12-10	IPL-Haarentfernungsgerät für Zuhause
+16775650705799	mehrere-varianten	2026-12-10	IPL-Gerät für Gesicht und Hals
+16775655162247	mehrere-varianten	2026-12-10	Staubsaugerroboter mit App-Steuerung · 35 cm
+16775770538375	unklar-eu-vorhanden:EU/UK	2026-12-10	Elektrischer Mixer, Entsafter & Grinder
+16775782269319	mehrere-varianten	2026-12-10	Heissluftfritteuse 8 L mit Sichtfenster
+16775793410439	mehrere-varianten	2026-12-10	Deckenleuchte Schlafzimmer 50 cm schwarz/gold
+16775794196871	mehrere-varianten	2026-12-10	Schutzabdeckung für Reiskocher 6/8 Quart
+16775800357255	mehrere-varianten	2026-12-10	Tragbarer Mini-Entsafter mit USB-Ladung, 500 ml
+16776093663623	kein-stecker-merkmal	2026-12-10	Eisenstahl-Reiskocher-Innenbehälter 1,6 l
+16776233779591	nur-eu-version	2026-12-10	Mini-Fritteuse 3 l · 2000 W
+16776391819655	eu-variante-belegt	2026-12-10	Entsafter mit grossem Durchmesser Low Speed
+16776555889031	kein-stecker-merkmal	2026-12-10	USB 3.1 Mehrfachanschluss Adapter
+16776557068679	kein-stecker-merkmal	2026-12-10	Weihnachtsdeko Heissluftballon für Decke 40×90 cm
+16776567292295	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-10	LED-Teelichter Set mit Ladestation
+16776635646343	mehrere-varianten	2026-12-10	Nageltrockner mit Staubsauger für Gelnägel
+16778289414535	mehrere-varianten	2026-12-10	Kabelloser Wasserdichter Entsafter, 500 ml
+16778314219911	mehrere-varianten	2026-12-10	Kaffeemaschine für 2 Tassen · 500 W
+16778335846791	kein-stecker-merkmal	2026-12-10	Kabelloses Ladegerät aus Bambusholz
+16778340139399	mehrere-varianten	2026-12-10	LED-Deckenleuchte r, schwarz-gold
+16778354819463	kein-stecker-merkmal	2026-12-10	Blumenstickfuss für Nähmaschine · 70 mm
+16778493231495	unklar-eu-vorhanden:EU/UK/US	2026-12-10	GaN Schnellladegerät Universal-Adapter Multi-Port USB
