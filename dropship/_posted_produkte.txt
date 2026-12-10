@@ -911,3 +911,6 @@ slug:elektrisches-hand-massagegerat-mit-warme
 name:weinglashalterzumaufhängenholz
 pid:16778347610503
 slug:wein-glashalter-zum-aufhangen-holz
+slug:bildreel-u-formiges-schwangerschaftskissen
+pid:15504286548353
+slug:u-formiges-schwangerschaftskissen
