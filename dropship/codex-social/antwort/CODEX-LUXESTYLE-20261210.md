@@ -144,6 +144,13 @@ Die Trustpilot-Karte verweist auf die offizielle Seite des automatischen Feedbac
 
 Der neue Bau ist bereit. Die Veröffentlichung im privaten Claude-Artifact und der Zustand seiner Haken bleiben offen.
 
+## Kunden aus der Suche und der Romandie
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Schweizer Lager auf Französisch | Drei fehlende französische Texte ergänzt. Die Einleitung sowie Such- und Linkvorschau fielen zuvor auf Deutsch zurück. | Der französische Text ist in Shopify und im öffentlichen Shop bestätigt. Die vorhandene französische Überschrift bleibt sichtbar. Beide Sprachen verlinken dieselbe kaufbare Hüfttasche zu CHF 24.90. Auswahl, Foto und aktiver Kaufknopf stimmen. Die FR-Kollektion trägt weiterhin `noindex, follow`. [Schweizer Lager FR](https://luxestyle.ch/fr/collections/blitzversand-highlights) · [Hüfttasche FR](https://luxestyle.ch/fr/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241) |
+| Alter Link zur Initialen-Halskette | Den bereits korrigierten deutschen Altpfad und die indexierbare Zielkollektion erneut geprüft. Die geänderte Adresse einmal an IndexNow gemeldet. | Altpfad HTTP 301, Ziel HTTP 200 mit eigenem Canonical. IndexNow nahm die Meldung am 10.12. um 20.04.40 Uhr Zürich mit HTTP 200 an. Die Verarbeitung durch Suchmaschinen und die Kaufwirkung sind offen. [Altadresse](https://luxestyle.ch/products/halskette-mit-initialen-kupfer-kreuzkette-609400) · [Personalisierte Ketten](https://luxestyle.ch/collections/personalisierte-ketten) |
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
