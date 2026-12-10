@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 407,
-  "updatedAt": "2026-12-10T19:03:35Z",
+  "revision": 408,
+  "updatedAt": "2026-12-10T19:08:02Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -52036,6 +52036,20 @@
         "https://github.com/allengchour-glitch/aban-news-landing/commit/eae5df794982715f6a1bfda0ecd916bd9ffba6bd",
         "https://luxestyle.ch/products/thermo-strumpfhose-mit-fleece-futter-065536"
       ]
+    },
+    {
+      "revision": 408,
+      "at": "2026-12-10T19:08:02Z",
+      "summary": "Die Kollektion mit Artikeln ab Schweizer Lager hat jetzt einen französischen Beschreibungstext, einen französischen SEO-Titel und eine französische Meta-Beschreibung. Der Produktlink zur silbernen Holo-Hüfttasche war für CHF 24.90 in beiden Sprachen kaufbar. IndexNow nahm ausserdem die Änderung am alten Link zur Initialenkette an.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/629a82f043532e74155188efec6796dd9376a80d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#kunden-aus-der-suche-und-der-romandie",
+        "https://luxestyle.ch/fr/collections/blitzversand-highlights",
+        "https://luxestyle.ch/fr/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+        "https://luxestyle.ch/collections/blitzversand-highlights",
+        "https://luxestyle.ch/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+        "https://luxestyle.ch/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
+        "https://luxestyle.ch/collections/personalisierte-ketten"
+      ]
     }
   ],
   "salesGoal": {
@@ -89645,6 +89659,103 @@
       "shopCorrection": "Entwurf",
       "applied": false,
       "proposedSingleCell": "80 g ohne Fleece. 220 g und 300 g mit Fleece."
+    }
+  },
+  "addendum408": {
+    "date": "2026-12-10",
+    "scope": "Fortsetzung des Abendlaufs, Europe/Zurich",
+    "marker": "[LUXESTYLE_R408_20261210_ROMANDIE_INDEXNOW]",
+    "proofs": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/629a82f043532e74155188efec6796dd9376a80d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#kunden-aus-der-suche-und-der-romandie",
+      "https://luxestyle.ch/fr/collections/blitzversand-highlights",
+      "https://luxestyle.ch/fr/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+      "https://luxestyle.ch/collections/blitzversand-highlights",
+      "https://luxestyle.ch/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+      "https://luxestyle.ch/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
+      "https://luxestyle.ch/collections/personalisierte-ketten"
+    ],
+    "operatorCommit": "629a82f043532e74155188efec6796dd9376a80d",
+    "reportBlob": "1808719a380d5ab863c13bfe5223aa92623e6691",
+    "shopifyFrenchCollection": {
+      "id": "691351716225",
+      "added": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "existingFrenchTitlePreserved": true,
+      "germanSourcePreserved": true,
+      "adminReadback": true,
+      "frBodyMetaOgReadback": true,
+      "frenchIndexability": "noindex, follow",
+      "publicChecks": [
+        {
+          "url": "https://luxestyle.ch/fr/collections/blitzversand-highlights",
+          "language": "fr",
+          "http": 200,
+          "robot": "noindex, follow",
+          "title": "Depuis le stock suisse | LuxeStyle",
+          "description": "Découvrez les articles du stock suisse de LuxeStyle. Consultez la fiche du produit et le récapitulatif de commande pour le délai estimé.",
+          "sampleLinked": true
+        },
+        {
+          "url": "https://luxestyle.ch/fr/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+          "language": "fr",
+          "http": 200,
+          "priceCHF": "24.90",
+          "photo": true,
+          "cart": true
+        },
+        {
+          "url": "https://luxestyle.ch/collections/blitzversand-highlights",
+          "language": "de",
+          "http": 200,
+          "robot": null,
+          "title": "Ab Schweizer Lager | LuxeStyle Schweiz",
+          "description": "Artikel aus unserem Schweizer Lager – das genaue Lieferdatum steht auf jeder Produktseite. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe.",
+          "sampleLinked": true
+        },
+        {
+          "url": "https://luxestyle.ch/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+          "language": "de",
+          "http": 200,
+          "priceCHF": "24.90",
+          "photo": true,
+          "cart": true
+        }
+      ]
+    },
+    "sampleVariant": {
+      "id": "55970877178241",
+      "name": "Hüfttasche Holo silber",
+      "priceCHF": "24.90",
+      "tracked": true,
+      "inventoryPolicy": "DENY",
+      "checkoutOrPurchaseInitiated": false
+    },
+    "indexNow": {
+      "submittedOldUrl": "https://luxestyle.ch/products/halskette-mit-initialen-kupfer-kreuzkette-609400",
+      "existingRedirectHttp": 301,
+      "target": {
+        "status": 200,
+        "final": "https://luxestyle.ch/collections/personalisierte-ketten",
+        "canonical": "https://luxestyle.ch/collections/personalisierte-ketten",
+        "lang": "de",
+        "indexable": true,
+        "exact": true
+      },
+      "lastPreviousSubmission": "2026-12-08",
+      "atUtc": "2026-12-10T19:04:40+00:00",
+      "state": "accepted",
+      "http": 200,
+      "actualGoogleIndexation": null,
+      "measuredCustomerGain": null
+    },
+    "kpiRepeat": false,
+    "newPaidOrCustomerAction": false,
+    "localEvidenceSha256": {
+      "lager-public-after.json": "16aee300381fe3de1af9850b5ca253773d138bf52f89f4f10cc9377ea691e102",
+      "quittung-initialenkette.json": "9f3cfe0916f175773a3fe12fe3c0bda7e8d652d5d2ca26394bbaae78d72abee6"
     }
   }
 }
