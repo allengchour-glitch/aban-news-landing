@@ -589,3 +589,6 @@ gid://shopify/Product/16770828009863	Silber
 gid://shopify/Product/16775804584327	Schwarz
 gid://shopify/Product/16776901624199	Transparent
 gid://shopify/Product/16778183115143	Schwarz
+gid://shopify/Product/16778335682951	Rosa
+gid://shopify/Product/16778599530887	Schwarz
+gid://shopify/Product/16779016405383	Blau

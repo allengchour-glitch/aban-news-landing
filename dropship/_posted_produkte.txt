@@ -908,3 +908,6 @@ slug:karo-tote-alltag-schultertasche-herren
 name:elektrischeshandmassagegerätmitwärme
 pid:16778290659719
 slug:elektrisches-hand-massagegerat-mit-warme
+name:weinglashalterzumaufhängenholz
+pid:16778347610503
+slug:wein-glashalter-zum-aufhangen-holz
