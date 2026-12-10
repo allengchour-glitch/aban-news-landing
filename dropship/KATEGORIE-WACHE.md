@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-10T09:44Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-10T09:55Z
 
-Aktive gescannt: 383 · ohne Kategorie: 383 · heute gesetzt: 350 (SCHARF, CAP 3000) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 53 · ohne Kategorie: 53 · heute gesetzt: 20 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- acryl-handtasche-mit-kettengriff-42c16e · Taschen → Luggage & Bags
-- keilsandalette-mit-plateau-und-fischmaul-310912 · Damenschuhe → Apparel & Accessories > Shoes
-- smartwatch-mit-bluetooth-anruf-musiksteuerung-026112 · Uhren → Apparel & Accessories > Jewelry > Watches
-- sofabezug-aus-chenille-fischgratmuster-601400 · Wohnen & Deko → Home & Garden > Decor
-- verstellbare-kurzhanteln-1-2-kg-1-paar-828224 · Sport & Outdoor → Sporting Goods
+- quarzuhr-mit-leuchtzeigern-und-edelstahlarmban-099712 · Uhren → Apparel & Accessories > Jewelry > Watches
+- herren-sneaker-aus-leder-mittlere-sohle-284224 · Herrenschuhe → Apparel & Accessories > Shoes
+- herren-quarzuhr-48-mm-mit-kalender-660480 · Uhren → Apparel & Accessories > Jewelry > Watches
+- keramik-schale-fur-katzen-617500 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- herren-sneaker-mit-schnurung-39-46-328768 · Herrenschuhe → Apparel & Accessories > Shoes
 
