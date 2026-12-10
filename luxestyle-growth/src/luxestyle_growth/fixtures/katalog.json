@@ -1,0 +1,815 @@
+{
+  "as_of": "2026-12-10",
+  "is_fixture": true,
+  "products": [
+    {
+      "id": "90001",
+      "variant_id": "99001",
+      "handle": "velotasche",
+      "title": "Velotasche",
+      "category": "Technik",
+      "sku": "fortura-001",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 14,
+      "inventory_policy": "deny",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/velotasche.jpg",
+      "image_evidence": "musterfoto-01",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "34.00",
+      "cost": "18.00",
+      "description": "Velotasche aus der Beispielkollektion Technik.",
+      "gtin": "7612345678900",
+      "brand": "Musterwerk",
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90002",
+      "variant_id": "99002",
+      "handle": "notizbuch",
+      "title": "Notizbuch",
+      "category": "Wohnen",
+      "sku": "fortura-002",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 14,
+      "inventory_policy": "deny",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/notizbuch.jpg",
+      "image_evidence": "musterfoto-02",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "18.00",
+      "cost": "7.00",
+      "description": "Notizbuch aus der Beispielkollektion Wohnen.",
+      "brand": "Musterwerk",
+      "mpn": "MW-002",
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90003",
+      "variant_id": "99003",
+      "handle": "taschenspiegel",
+      "title": "Taschenspiegel",
+      "category": "Beauty",
+      "sku": "fortura-003",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 14,
+      "inventory_policy": "deny",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/taschenspiegel.jpg",
+      "image_evidence": "musterfoto-03",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "16.50",
+      "cost": "6.30",
+      "description": "Taschenspiegel aus der Beispielkollektion Beauty.",
+      "identifiers_unassigned": true,
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90004",
+      "variant_id": "99004",
+      "handle": "schal",
+      "title": "Schal",
+      "category": "Mode",
+      "sku": "fortura-004",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 14,
+      "inventory_policy": "deny",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/schal.jpg",
+      "image_evidence": "musterfoto-04",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "39.00",
+      "cost": "15.00",
+      "description": "Schal aus der Beispielkollektion Mode.",
+      "brand": "Musterwerk",
+      "mpn": "MW-004",
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90005",
+      "variant_id": "99005",
+      "handle": "leseleuchte",
+      "title": "Leseleuchte",
+      "category": "Wohnen",
+      "sku": "fortura-005",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 14,
+      "inventory_policy": "deny",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/leseleuchte.jpg",
+      "image_evidence": "musterfoto-05",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "46.00",
+      "cost": "25.00",
+      "description": "Leseleuchte aus der Beispielkollektion Wohnen.",
+      "identifiers_unassigned": true,
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90006",
+      "variant_id": "99006",
+      "handle": "kartenetui",
+      "title": "Kartenetui",
+      "category": "Mode",
+      "sku": "fortura-006",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 14,
+      "inventory_policy": "deny",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/kartenetui.jpg",
+      "image_evidence": "musterfoto-06",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "29.00",
+      "cost": "12.00",
+      "description": "Kartenetui aus der Beispielkollektion Mode.",
+      "identifiers_unassigned": true,
+      "feed_targets": [
+        "microsoft"
+      ]
+    },
+    {
+      "id": "90007",
+      "variant_id": "99007",
+      "handle": "kosmetiktasche",
+      "title": "Kosmetiktasche",
+      "category": "Beauty",
+      "sku": "muster-007",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 0,
+      "inventory_policy": "continue",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/kosmetiktasche.jpg",
+      "image_evidence": "musterfoto-07",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "24.90",
+      "cost": "11.00",
+      "description": "Kosmetiktasche aus der Beispielkollektion Beauty.",
+      "brand": "Musterwerk",
+      "mpn": "MW-007",
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90008",
+      "variant_id": "99008",
+      "handle": "kabelhalter",
+      "title": "Kabelhalter",
+      "category": "Technik",
+      "sku": "muster-008",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 10,
+      "inventory_policy": "deny",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/kabelhalter.jpg",
+      "image_evidence": "musterfoto-08",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "14.00",
+      "cost": "6.00",
+      "description": "Kabelhalter aus der Beispielkollektion Technik.",
+      "identifiers_unassigned": true,
+      "warehouse_evidence": "inventur-muster-08",
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90009",
+      "variant_id": "99009",
+      "handle": "schreibtischablage",
+      "title": "Schreibtischablage",
+      "category": "Wohnen",
+      "sku": "muster-009",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 0,
+      "inventory_policy": "continue",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/schreibtischablage.jpg",
+      "image_evidence": "musterfoto-09",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "38.00",
+      "cost": "21.00",
+      "description": "Schreibtischablage aus der Beispielkollektion Wohnen.",
+      "identifiers_unassigned": true,
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90010",
+      "variant_id": "99010",
+      "handle": "haarklammer",
+      "title": "Haarklammer",
+      "category": "Beauty",
+      "sku": "muster-010",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 0,
+      "inventory_policy": "continue",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/haarklammer.jpg",
+      "image_evidence": "musterfoto-10",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "12.00",
+      "cost": "4.00",
+      "description": "Haarklammer aus der Beispielkollektion Beauty.",
+      "brand": "Musterwerk",
+      "mpn": "MW-010",
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90011",
+      "variant_id": "99011",
+      "handle": "muetze",
+      "title": "Mütze",
+      "category": "Mode",
+      "sku": "muster-011",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 0,
+      "inventory_policy": "continue",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/muetze.jpg",
+      "image_evidence": "musterfoto-11",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "27.00",
+      "cost": "11.00",
+      "description": "Mütze aus der Beispielkollektion Mode.",
+      "identifiers_unassigned": true,
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90012",
+      "variant_id": "99012",
+      "handle": "tablethalter",
+      "title": "Tablethalter",
+      "category": "Technik",
+      "sku": "muster-012",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 0,
+      "inventory_policy": "continue",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/tablethalter.jpg",
+      "image_evidence": "musterfoto-12",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "43.00",
+      "cost": null,
+      "description": "Tablethalter aus der Beispielkollektion Technik.",
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90013",
+      "variant_id": "99013",
+      "handle": "etui-geschuetzt",
+      "title": "Etui mit Schutz-Tag",
+      "category": "Mode",
+      "sku": "muster-013",
+      "tags": [
+        "bild-ok",
+        "ch-lager"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 0,
+      "inventory_policy": "continue",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/etui-geschuetzt.jpg",
+      "image_evidence": "musterfoto-13",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "27.90",
+      "cost": "14.90",
+      "description": "Etui mit Schutz-Tag aus der Beispielkollektion Mode.",
+      "identifiers_unassigned": true,
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90014",
+      "variant_id": "99014",
+      "handle": "lampe-nicht-lieferbar",
+      "title": "Lampe ohne Liefernachweis",
+      "category": "Wohnen",
+      "sku": "muster-014",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": false,
+      "stock": 0,
+      "inventory_policy": "deny",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/lampe-nicht-lieferbar.jpg",
+      "image_evidence": "musterfoto-14",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "54.00",
+      "cost": "27.00",
+      "description": "Lampe ohne Liefernachweis aus der Beispielkollektion Wohnen.",
+      "identifiers_unassigned": true,
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90015",
+      "variant_id": "99015",
+      "handle": "testartikel-gesperrt",
+      "title": "Kanalgesperrter Musterartikel",
+      "category": "Technik",
+      "sku": "muster-015",
+      "tags": [
+        "nicht-bewerben"
+      ],
+      "active": true,
+      "available": true,
+      "stock": 0,
+      "inventory_policy": "continue",
+      "tracked": true,
+      "image_url": "https://bilder.example.invalid/testartikel-gesperrt.jpg",
+      "image_evidence": "musterfoto-15",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "23.00",
+      "cost": "11.00",
+      "description": "Kanalgesperrter Musterartikel aus der Beispielkollektion Technik.",
+      "identifiers_unassigned": true,
+      "feed_targets": [
+        "google",
+        "microsoft",
+        "tiktok"
+      ]
+    },
+    {
+      "id": "90016",
+      "variant_id": "99016",
+      "handle": "luxestyle-gutschein",
+      "title": "LuxeStyle-Gutschein",
+      "category": "Gutschein",
+      "sku": "muster-016",
+      "tags": [
+        "muster"
+      ],
+      "active": true,
+      "available": true,
+      "stock": null,
+      "inventory_policy": null,
+      "tracked": false,
+      "image_url": "https://bilder.example.invalid/luxestyle-gutschein.jpg",
+      "image_evidence": "musterfoto-16",
+      "ships_to": [
+        "CH",
+        "LI"
+      ],
+      "price": "25.00",
+      "cost": null,
+      "description": "LuxeStyle-Gutschein aus der Beispielkollektion Gutschein.",
+      "identifiers_unassigned": true,
+      "is_gift_card": true,
+      "feed_targets": [
+        "microsoft"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "muster-01",
+      "customer_key": "muster-a",
+      "created_at": "2026-09-20T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99001",
+          "quantity": 2,
+          "unit_price": "34.00",
+          "unit_cost": "18.00"
+        }
+      ],
+      "delivered_at": "2026-09-24",
+      "marketing_consent": {
+        "double_opt_in": true,
+        "confirmed_at": "2026-08-01T14:25:00Z",
+        "source": "footer"
+      },
+      "tracking_consent": true,
+      "landing_path": "/products/velotasche?utm_source=instagram&utm_medium=social&utm_campaign=velotaschen&utm_content=reel"
+    },
+    {
+      "id": "muster-02",
+      "customer_key": "muster-b",
+      "created_at": "2026-10-13T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99002",
+          "quantity": 1,
+          "unit_price": "18.00",
+          "unit_cost": "7.00"
+        }
+      ],
+      "delivered_at": "2026-10-15",
+      "marketing_consent": {
+        "double_opt_in": true,
+        "confirmed_at": "2026-08-01T14:25:00Z",
+        "source": "footer"
+      },
+      "tracking_consent": true,
+      "referrer": "www.google.ch"
+    },
+    {
+      "id": "muster-03",
+      "customer_key": "muster-c",
+      "created_at": "2026-10-19T09:00:00Z",
+      "country": "LI",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99003",
+          "quantity": 1,
+          "unit_price": "16.50",
+          "unit_cost": "6.30"
+        }
+      ],
+      "delivered_at": "2026-11-06",
+      "tracking_consent": false
+    },
+    {
+      "id": "muster-04",
+      "customer_key": "muster-a",
+      "created_at": "2026-11-03T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99004",
+          "quantity": 1,
+          "unit_price": "39.00",
+          "unit_cost": "15.00"
+        }
+      ],
+      "delivered_at": "2026-11-05",
+      "marketing_consent": {
+        "double_opt_in": true,
+        "confirmed_at": "2026-08-01T14:25:00Z",
+        "source": "footer"
+      }
+    },
+    {
+      "id": "muster-05",
+      "customer_key": "muster-d",
+      "created_at": "2026-11-14T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99005",
+          "quantity": 1,
+          "unit_price": "46.00",
+          "unit_cost": "25.00"
+        }
+      ],
+      "delivered_at": "2026-11-18",
+      "discount": "5.00",
+      "refund": "3.00",
+      "marketing_consent": {
+        "double_opt_in": true,
+        "confirmed_at": "2026-08-01T14:25:00Z",
+        "source": "footer",
+        "opted_out": true
+      }
+    },
+    {
+      "id": "muster-06",
+      "customer_key": "muster-e",
+      "created_at": "2026-11-20T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99008",
+          "quantity": 3,
+          "unit_price": "14.00",
+          "unit_cost": "6.00"
+        }
+      ],
+      "delivered_at": "2026-11-24",
+      "tracking_consent": true,
+      "landing_path": "/products/kabelhalter?utm_source=pinterest&utm_medium=social&utm_campaign=technik&utm_content=ablage"
+    },
+    {
+      "id": "muster-07",
+      "customer_key": "muster-b",
+      "created_at": "2026-11-22T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99001",
+          "quantity": 1,
+          "unit_price": "34.00",
+          "unit_cost": "18.00"
+        }
+      ],
+      "delivered_at": "2026-11-26",
+      "marketing_consent": {
+        "double_opt_in": true,
+        "confirmed_at": "2026-08-01T14:25:00Z",
+        "source": "footer"
+      }
+    },
+    {
+      "id": "muster-08",
+      "customer_key": null,
+      "created_at": "2026-12-06T09:00:00Z",
+      "country": "LI",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99012",
+          "quantity": 1,
+          "unit_price": "43.00",
+          "unit_cost": null
+        }
+      ],
+      "marketing_consent": {
+        "double_opt_in": true,
+        "confirmed_at": "2026-08-01T14:25:00Z",
+        "source": "footer"
+      }
+    },
+    {
+      "id": "muster-09",
+      "customer_key": "muster-x",
+      "created_at": "2026-12-06T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99014",
+          "quantity": 1,
+          "unit_price": "54.00",
+          "unit_cost": "27.00"
+        }
+      ],
+      "cancelled": true
+    },
+    {
+      "id": "muster-10",
+      "customer_key": "muster-y",
+      "created_at": "2026-12-07T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99001",
+          "quantity": 1,
+          "unit_price": "34.00",
+          "unit_cost": "18.00"
+        }
+      ],
+      "test": true
+    },
+    {
+      "id": "muster-11",
+      "customer_key": "muster-z",
+      "created_at": "2026-12-08T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": false,
+      "lines": [
+        {
+          "variant_id": "99004",
+          "quantity": 1,
+          "unit_price": "39.00",
+          "unit_cost": "15.00"
+        }
+      ]
+    },
+    {
+      "id": "muster-12",
+      "customer_key": "muster-w",
+      "created_at": "2026-12-08T09:00:00Z",
+      "country": "CH",
+      "currency": "CHF",
+      "paid": true,
+      "lines": [
+        {
+          "variant_id": "99001",
+          "quantity": 1,
+          "unit_price": "34.00",
+          "unit_cost": "18.00"
+        }
+      ],
+      "refund": "34.00"
+    }
+  ],
+  "collections": {
+    "mode": [
+      "schal",
+      "kartenetui",
+      "muetze",
+      "etui-geschuetzt"
+    ],
+    "beauty": [
+      "taschenspiegel",
+      "kosmetiktasche",
+      "haarklammer"
+    ],
+    "technik": [
+      "velotasche",
+      "kabelhalter",
+      "tablethalter",
+      "testartikel-gesperrt"
+    ],
+    "wohnen": [
+      "notizbuch",
+      "leseleuchte",
+      "schreibtischablage",
+      "lampe-nicht-lieferbar"
+    ],
+    "neue-auswahl": []
+  },
+  "sitemap": [
+    "/",
+    "/collections/mode",
+    "/collections/beauty",
+    "/collections/technik",
+    "/collections/wohnen",
+    "/collections/neue-auswahl",
+    "/products/velotasche",
+    "/products/notizbuch",
+    "/products/taschenspiegel",
+    "/products/schal",
+    "/products/leseleuchte",
+    "/products/kartenetui",
+    "/products/kosmetiktasche",
+    "/products/kabelhalter",
+    "/products/schreibtischablage",
+    "/products/haarklammer",
+    "/products/muetze",
+    "/products/tablethalter",
+    "/products/etui-geschuetzt",
+    "/products/lampe-nicht-lieferbar",
+    "/products/testartikel-gesperrt",
+    "/products/luxestyle-gutschein"
+  ],
+  "funnel": {
+    "visitors": 190,
+    "optins": 29,
+    "carts": 17,
+    "purchases": 8,
+    "repeat": 2
+  },
+  "costs": {
+    "instagram": "0.00",
+    "pinterest": "0.00",
+    "google": null
+  },
+  "content_views": {
+    "/products/velotasche": 42,
+    "/collections/wohnen": 24
+  }
+}

@@ -14,3 +14,7 @@ Ohne `--apply` erscheint der Plan auf der Konsole. Die Entwicklung und die autom
 ## Lokale Arbeitsordner
 
 Der Standard ist das aktuelle Verzeichnis. Mit `--arbeitsordner PFAD` lässt sich die Ausgabe in einem privaten Arbeitsordner bündeln. `undo list` zeigt Lauf-IDs. `undo show ID` zeigt den gespeicherten Diff. `undo revert ID` zeigt den Rückweg, `undo revert ID --apply` führt ihn aus.
+
+## Daten für die Analyse
+
+`luxestyle-growth analyse angebot` zeigt den Bericht für den mitgelieferten Modellkatalog. Die Produktlinks in diesem Beispiel sind synthetisch. `--daten /privat/daten.sqlite3` liest einen vorhandenen lokalen Datenstand. Die Tabelle `growth_snapshot` enthält genau eine Zeile in der Textspalte `payload`. Die mitgelieferte JSON-Fixture zeigt das Format mit Varianten, Kosten, Bestellpositionen und Einwilligungsbelegen. Eine eigene JSON-Datei ist ausschliesslich für anonymisierte Testdaten vorgesehen. In einer produktiven SQLite sind Kundenschlüssel lokal erzeugte Pseudonyme. Katalogexporte kommen über den Bulk-Leseadapter. Die Komponenten und der CLI-Einstieg sind im Paket `luxestyle_growth` verfügbar.

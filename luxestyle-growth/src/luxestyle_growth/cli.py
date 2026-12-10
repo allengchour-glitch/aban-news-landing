@@ -8,6 +8,7 @@ import httpx
 import typer
 from rich.console import Console
 
+from .analyse.cli import app as analyse_app
 from .config import Settings
 from .runtime import Options
 from .safety import ApplyGate
@@ -17,6 +18,7 @@ from .undo_cli import app as undo_app
 app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_enable=False)
 
 app.add_typer(undo_app, name="undo")
+app.add_typer(analyse_app, name="analyse")
 
 @app.callback()
 def configure(
