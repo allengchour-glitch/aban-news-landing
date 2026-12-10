@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026 ~10:30 UTC",
+ "stand": "10.12.2026 19.46 Uhr Zürich",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -130,37 +130,31 @@
     },
     {
      "id": "kaufmessung",
-     "titel": "Kaufmessung einbauen (eigenes Pixel)",
-     "warum": "Google Ads und GA4 sehen heute keinen einzigen Kauf (0 in 28 Tagen). Ein eingefügtes Pixel behebt beides, ist mit einem Klick («Trennen») rückgängig und ändert weder Theme noch Google-Konten.",
-     "dauer": "10 Min.",
+     "titel": "Google-Kaufmessung prüfen",
+     "warum": "Das Google-Ads-Kaufziel ist aktiv. Im Code der Produktseite steht eine andere Google-Ads-Kennung als beim Kaufziel des Werbekontos. Welche Kennung bei einer Bestellung ausgelöst wird, ist noch offen. Ein zusätzliches Pixel wird erst nach dieser Prüfung beurteilt.",
+     "dauer": "3 Min.",
      "art": "klick",
      "schritte": [
-      "Entscheid (Standard: JA zu Weg B, dem eigenen Pixel). Gründe: ein Einfügen, mit einem Klick («Trennen») rückgängig, ändert weder Theme noch Google-Konten und behebt GA4 UND «Kauf» zugleich; bei 3 Käufen pro 7 Tage zählt jede Bestellung. Weg A (Verkaufskanäle > Google & YouTube mit dem Ads-Konto 719-826-3241 neu verbinden) ist Shopifys eigener Weg, setzt aber voraus, dass das Google-Konto der App Administrator von 719-826-3241 ist (nicht gemessen), stellt die App von AW-18174567886 um (Folgen für die Merchant-Center-/Feed-Verknüpfung nicht gemessen) und sendet GA4 nichts, solange GA4 nicht zusätzlich in der App verbunden wird. Weg A nur nehmen, wenn Weg B im Echtkauf scheitert.",
-      "Vorher prüfen (1 Minute, schützt vor Doppelzählung): Shopify-Admin > Verkaufskanäle > Google & YouTube > Einstellungen, Abschnitt zu Google Analytics. Ist dort eine Property verbunden, melde es mir und ändere nichts. Ist nichts verbunden (so gemessen), verbinde GA4 dort NICHT: Klick 1 der Anleitung vom 05.12. entfällt wegen dieses Pixels.",
-      "Öffne https://admin.shopify.com/store/au3j0y-hq/settings/customer_events (Menü: Einstellungen > Kundenereignisse), am besten am PC. Sichtbar: die Reiter «Partner-Pixel» und «Eigene Pixel». Im Reiter «Eigene Pixel» nachsehen: Gibt es dort schon ein Pixel mit Google-, GA4- oder gtag-Code (per API nicht lesbar, nicht gemessen)? Dann KEIN zweites anlegen, sondern es mir melden.",
-      "Auf «Eigenes Pixel hinzufügen» tippen, als Namen LuxeStyle Kaufmessung eintragen, «Pixel hinzufügen» bestätigen.",
-      "Im Code-Feld alles Vorhandene löschen und den Einfüge-Text dieser Karte vollständig einfügen (alles markieren, kopieren, kein Zeichen ändern). Den Bereich «Kundendatenschutz» NICHT ändern (Standard bleibt).",
-      "Oben rechts «Speichern», danach «Verbinden». Sichtbar danach: beim Pixel LuxeStyle Kaufmessung der Status «Verbunden».",
-      "Test ohne Bestellung: auf Handy oder PC https://luxestyle.ch/?lxtest=1 öffnen und 10 Sekunden warten. Dann in Google Analytics (Property luxestyle) Berichte > Echtzeit öffnen (https://analytics.google.com/analytics/web/#/p561291627/realtime/overview), Karte «Ereignisanzahl nach Ereignisname»: lx_pixel_test muss mit 1 erscheinen (bis 1 Minute Verzögerung; alternativ Verwalten > DebugView). Erscheint nichts: Status «Verbunden» prüfen, Werbeblocker ausschalten, dann mir melden.",
-      "Mir «Kaufmessung verbunden» schreiben. Mehr musst du nicht tun: Ich prüfe lesend, sobald die nächste echte Bestellung eintrifft, und melde, ob sie in GA4 und im Ads-Konto angekommen ist (Rückweg jederzeit: Pixel > «Trennen»)."
+      "In Shopify «Google & YouTube» öffnen. In den Einstellungen prüfen, welches Google-Ads-Konto verbunden ist.",
+      "Unter «Kundenereignisse» die vorhandenen Partner-Pixel und eigenen Pixel ansehen. Namen und Verbindungsstatus für die Prüfung notieren."
      ],
-     "einfuege": [
+     "danach": "Die vorhandenen Pixel und das Kaufziel abgleichen. Bei einer tatsächlichen Bestellung prüfen, ob genau ein Kauf mit korrektem CHF-Betrag gemeldet wird.",
+     "links": [
       {
-       "label": "Zum Einfügen",
-       "text": "/* LuxeStyle Kaufmessung v1 (Stand 06.12.2026)\n   Wo: Shopify-Admin > Einstellungen > Kundenereignisse > Eigene Pixel > Pixel hinzufuegen\n   Was: sendet NUR den abgeschlossenen Kauf (checkout_completed) an\n        1) Google Analytics 4: Ereignis \"purchase\" an G-YJXJVC5KRX (Datenstrom luxestyle.ch)\n        2) Google Ads: Conversion \"Kauf\" an AW-18193126949/FqGnCJOgvJodEKWslOND (Konto 719-826-3241)\n   Bewusst NICHT enthalten: page_view, view_item, add_to_cart, begin_checkout. Die Google-App liefert die\n   Seitenaufrufe schon; die Pixel-Sandbox hat keine Cookies, jede dort gesendete Seite waere in GA4 eine neue Sitzung.\n   Doppelzaehlschutz: transaction_id = Shopify-Bestell-ID (GA4 und Google Ads erkennen denselben Kauf wieder).\n   Aus-Schalter: Kundenereignisse > dieses Pixel > \"Trennen\". Der Code bleibt gespeichert. */\n\nconst GA4_ID = 'G-YJXJVC5KRX';\nconst ADS_ID = 'AW-18193126949';\nconst ADS_LABEL = 'FqGnCJOgvJodEKWslOND';\nconst GA4_SENDEN = true;   // false = GA4 aus\nconst ADS_SENDEN = true;   // false = Google Ads aus (z. B. wenn der Kauf spaeter aus GA4 in Google Ads importiert wird)\nconst LOG = false;         // true = jede gesendete Nutzlast in die Browser-Konsole schreiben (nur zum Testen)\nconst SITE = 'https://luxestyle.ch';\n\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag() { window.dataLayer.push(arguments); }\n\n// gtag.js laden (Shopify-Umschreibung von <script src=...>, siehe Hilfe \"Creating custom pixel code\")\nconst skript = document.createElement('script');\nskript.async = true;\nskript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;\ndocument.head.appendChild(skript);\n\ngtag('js', new Date());\n// Shopify startet dieses Pixel nur, wo die Einstellung \"Kundendatenschutz\" es erlaubt (CH: ohne Einwilligung; LI/EWR: erst nach Zustimmung).\ngtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });\n\nfunction zahl(m) {\n  const v = (m !== null && typeof m === 'object') ? m.amount : m;\n  const n = Number(v);\n  return isFinite(n) ? n : 0;\n}\nfunction rund(n) { return Math.round(n * 100) / 100; }\nfunction ziffern(id) { return String(id === undefined || id === null ? '' : id).replace(/^gid:\\/\\/shopify\\/[A-Za-z]+\\//, ''); }\nasync function cookie(name) {\n  try { const v = await browser.cookie.get(name); return v ? String(v) : ''; } catch (e) { return ''; }\n}\n// _ga = \"GA1.1.<zahl>.<zahl>\"  ->  client_id \"<zahl>.<zahl>\" (so bleibt der Kauf beim bekannten GA4-Nutzer)\nfunction gaKlient(c) { const t = String(c || '').split('.'); return t.length >= 4 ? t[2] + '.' + t[3] : ''; }\n// _gcl_aw = \"GCL.<sekunden>.<gclid>\"; nur Klicks der letzten 30 Tage (= Rueckschaufenster der Aktion \"Kauf\")\nfunction gclidAusCookie(c) {\n  const t = String(c || '').split('.');\n  if (t.length < 3 || t[0] !== 'GCL') return '';\n  const alterSek = Date.now() / 1000 - Number(t[1]);\n  return (alterSek >= 0 && alterSek <= 30 * 86400) ? t.slice(2).join('.') : '';\n}\nfunction melde(was, nutzlast) { if (LOG) console.log('LX Kaufmessung', was, JSON.stringify(nutzlast)); }\n\nanalytics.subscribe('checkout_completed', async (event) => {\n  try {\n    const co = event && event.data && event.data.checkout;\n    if (!co) return;\n    const bestellId = ziffern((co.order && co.order.id) || co.token || event.id);\n    const waehrung = co.currencyCode || (co.totalPrice && co.totalPrice.currencyCode) || 'CHF';\n    const versand = zahl(co.shippingLine && co.shippingLine.price);\n    const steuer = zahl(co.totalTax);\n    const gesamt = zahl(co.totalPrice);\n    const wert = rund(co.subtotalPrice ? zahl(co.subtotalPrice) : Math.max(0, gesamt - versand - steuer)); // ohne Versand, ohne Steuer\n    if (!bestellId || !(wert > 0)) { melde('uebersprungen', { bestellId: bestellId, wert: wert }); return; }\n\n    const marke = 'lx_kauf_' + bestellId;\n    let schon = false;\n    try { schon = !!(await browser.localStorage.getItem(marke)); } catch (e) {}\n    if (schon) return;\n\n    const positionen = (co.lineItems || []).map((li, i) => {\n      const v = (li && li.variant) || {};\n      const p = v.product || {};\n      const menge = Math.max(1, Number(li && li.quantity) || 1);\n      const zeile = zahl(li && li.finalLinePrice);   // nach Rabatt, ganze Zeile\n      const o = {\n        item_id: 'shopify_ZZ_' + ziffern(p.id) + '_' + ziffern(v.id),   // gleiche Kennung wie im Google-Merchant-Feed\n        item_name: p.title || (li && li.title) || '',\n        price: zeile > 0 ? rund(zeile / menge) : rund(zahl(v.price)),\n        quantity: menge,\n        index: i\n      };\n      if (v.title && v.title !== 'Default Title') o.item_variant = v.title;\n      if (p.type) o.item_category = p.type;\n      return o;\n    });\n    const kupon = (co.discountApplications || []).map((d) => d && d.title).filter(Boolean).join(',').slice(0, 100);\n    const neu = co.order && co.order.customer ? co.order.customer.isFirstOrder : null;\n\n    const klient = gaKlient(await cookie('_ga'));\n    const gclid = gclidAusCookie(await cookie('_gcl_aw'));\n\n    if (GA4_SENDEN) {\n      const konfig = {\n        send_page_view: false,\n        page_title: 'Bestellung abgeschlossen',\n        page_location: SITE + '/bestellung-abgeschlossen' + (gclid ? '?gclid=' + encodeURIComponent(gclid) : '')\n      };\n      if (klient) konfig.client_id = klient;\n      const kauf = { send_to: GA4_ID, transaction_id: bestellId, value: wert, currency: waehrung, tax: rund(steuer), shipping: rund(versand), items: positionen };\n      if (kupon) kauf.coupon = kupon;\n      if (neu === true || neu === false) kauf.customer_type = neu ? 'new' : 'returning';\n      gtag('config', GA4_ID, konfig);\n      gtag('event', 'purchase', kauf);\n      melde('GA4 purchase', kauf);\n    }\n    if (ADS_SENDEN) {\n      const conv = { send_to: ADS_ID + '/' + ADS_LABEL, value: wert, currency: waehrung, transaction_id: bestellId };\n      if (neu === true || neu === false) conv.new_customer = neu;\n      gtag('config', ADS_ID, { send_page_view: false });\n      gtag('event', 'conversion', conv);\n      melde('Ads conversion', conv);\n    }\n    try { await browser.localStorage.setItem(marke, String(Date.now())); } catch (e) {}\n  } catch (fehler) {\n    console.error('LX Kaufmessung: Fehler', fehler);\n  }\n});\n\n// Selbsttest ohne Bestellung: nur Aufrufe mit ?lxtest=1 in der Adresse senden ein GA4-Testereignis (Admin > DebugView).\nanalytics.subscribe('page_viewed', (event) => {\n  try {\n    const q = (event && event.context && event.context.document && event.context.document.location && event.context.document.location.search) || '';\n    if (!/[?&]lxtest=1(&|$)/.test(q)) return;\n    gtag('config', GA4_ID, { send_page_view: false, debug_mode: true, page_location: SITE + '/lxtest', page_title: 'LX Pixel-Test' });\n    gtag('event', 'lx_pixel_test', { send_to: GA4_ID, debug_mode: true, pixel_version: 'kaufmessung-v1' });\n    melde('Testereignis lx_pixel_test', {});\n  } catch (fehler) {\n    console.error('LX Kaufmessung (Test): Fehler', fehler);\n  }\n});"
+       "label": "Kundenereignisse im Shopify-Admin",
+       "url": "https://admin.shopify.com/store/au3j0y-hq/settings/customer_events"
       }
-     ],
-     "danach": "(a) Test: Du siehst lx_pixel_test sofort in der GA4-Echtzeit; ich bestätige am Folgetag mit Opus ga4_report (dimension event, days 2): lx_pixel_test >= 1 (Standardberichte hinken bis zu 24 h nach; ga4_realtime liefert heute nur aktive Nutzer nach Land, keine …"
+     ]
     },
     {
      "id": "microsoft_begruendung",
-     "titel": "Microsoft: Begründungstext (nur falls das Formular danach fragt)",
-     "warum": "Microsoft zeigt ein rotes Banner und das Formular «Überprüfung der Finanzdienstleistungen im Vereinigten Königreich» (UK FCA). Das gilt für Werber mit Finanzprodukten, nicht für einen Schweizer Onlineshop; unsere Anzeigen laufen in der Schweiz (gemessen 07.12.). Verlangt Microsoft trotzdem eine Begründung, ist dieser Text wahr und reicht.",
+     "titel": "Microsoft Ads: Kontonummer abgleichen",
+     "warum": "Der dokumentierte Microsoft-Guthabenbeleg und das damals geprüfte Werbekonto gehören zu unterschiedlichen Konten. In HYPD ist aktuell Google Ads ausgewählt. Der aktuelle Microsoft-Kontostatus ist offen.",
      "dauer": "2 Min.",
      "art": "klick",
      "schritte": [
-      "Nur wenn Microsoft ein Textfeld für die Begründung oder Unternehmensbeschreibung zeigt: den Text unten einfügen und absenden.",
-      "Verlangt das Formular eine FCA-Nummer oder Dokumente: aufhören und im Chat «FCA-Nummer verlangt» schreiben. Nichts erfinden."
+      "In Microsoft Advertising die Kontonummer oben mit der Nummer auf dem Guthabenbeleg vergleichen.",
+      "Das vorhandene Begründungsfeld erst im passenden Konto öffnen. Den Text unten verwenden, falls das Formular ausdrücklich danach fragt."
      ],
      "einfuege": [
       {
@@ -168,7 +162,13 @@
        "text": "LuxeStyle CH (luxestyle.ch) is a Swiss online shop selling consumer goods (e.g. watches, fashion accessories, home and lifestyle products) to customers in Switzerland. We do not offer, promote or arrange any financial services or financial products (no loans, credit, investments, insurance, crypto or payment services), and we are not regulated by the FCA. Our Microsoft Advertising campaigns target Switzerland only and promote only products sold in our own shop. We therefore believe the UK financial services verification does not apply to this account. If you still need a document or detail from us, please tell us which one."
       }
      ],
-     "danach": "Sitzung: misst am Sa 12.12. und Sa 19.12. die Microsoft-Kampagne (Einblendungen, Klicks, Warenkörbe) und liest den Kontostatus auf neue Meldungen."
+     "danach": "Im richtigen Konto Guthaben, Kampagnenstatus und allfällige Verifizierung prüfen.",
+     "links": [
+      {
+       "label": "Microsoft Advertising öffnen",
+       "url": "https://ads.microsoft.com/"
+      }
+     ]
     },
     {
      "id": "filter_reihenfolge",

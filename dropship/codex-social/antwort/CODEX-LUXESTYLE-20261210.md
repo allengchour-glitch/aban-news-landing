@@ -124,6 +124,14 @@ Die Karte «Hetzner-Agent in der Konsole prüfen» führt unter «Ruhen» zwei l
 
 Zur Verkaufsfreigabe steht eine bestehende Weiterleitung an. Der alte Yoga-Rückenstab-Link soll auf Deutsch und Französisch die Yoga- und Pilates-Kollektion öffnen. Beide Sprachfassungen der Kollektion waren erreichbar. [Zielkollektion](https://luxestyle.ch/collections/yoga-pilates-zubehoer)
 
+## Klickliste zu Kaufmessung und Microsoft
+
+Die Karte «Google-Kaufmessung prüfen» führt zuerst zum Abgleich der vorhandenen Shopify-Pixel und des Kaufziels. Die Google-Ads-Kaufaktion ist aktiv und verwendet den übermittelten Wert. Im öffentlichen Code einer der Uhren-Produktseiten steht eine andere Ads-Kennung als in der Google-Ads-Kaufaktion. Welches Ziel bei einem echten Checkout angesprochen wird, ist noch offen. Die alte Einfüge-Anleitung ist aus dieser Karte entfernt.
+
+Die Karte «Microsoft Ads: Kontonummer abgleichen» nennt die dokumentierte Abweichung zwischen Guthaben- und Werbekonto. HYPD liefert aktuell kein ausgewähltes Microsoft-Konto. Der Begründungstext bleibt für ein ausdrücklich angezeigtes Formular verfügbar.
+
+Die beiden Karten behalten ihre IDs und Positionen. Die Fassung mit 13 Punkten wurde bei 390 Pixeln Breite geprüft. Die Veröffentlichung der privaten Claude-Seite und die dynamische Google-Indexliste erfordern weiterhin Claudes Zugriff. [Klickliste im Repo](../../betreiber-seite/items.json)
+
 ## Pinterest-Entwurf zur Freigabe
 
 **Sticker «Hoi» mit Herz | LuxeStyle**
