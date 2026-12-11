@@ -131157,3 +131157,5 @@ gid://shopify/Product/15495137001857	1796962908	ok	deny:	zurueck:
 gid://shopify/Product/15495137591681	1796962908	ok	deny:	zurueck:
 gid://shopify/Product/15495137919361	1796962908	ok	deny:	zurueck:
 gid://shopify/Product/15495138312577	1796962908	ok	deny:	zurueck:
+gid://shopify/Product/15495138443649	1796962908	geplant	deny:gid://shopify/ProductVariant/56086935961985,gid://shopify/ProductVariant/56086935994753,gid://shopify/ProductVariant/56086936027521,gid://shopify/ProductVariant/56086936060289,gid://shopify/ProductVariant/56086936093057
+gid://shopify/Product/15495138443649	1796962908	ok	deny:gid://shopify/ProductVariant/56086935961985,gid://shopify/ProductVariant/56086935994753,gid://shopify/ProductVariant/56086936027521,gid://shopify/ProductVariant/56086936060289,gid://shopify/ProductVariant/56086936093057	zurueck:	cj-entfernt
