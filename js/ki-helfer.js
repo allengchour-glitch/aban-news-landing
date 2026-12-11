@@ -174,13 +174,46 @@
       }
       waehle(br);
     }
-    fetch("/data/ki-helfer-stripe.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (s) {
-      $$("[data-plan]").forEach(function (a) {
-        var p = s && s[a.dataset.plan];
-        if (p && typeof p.link === "string" && p.link.indexOf("https://buy.stripe.com/") === 0) { a.href = p.link; a.removeAttribute("aria-disabled"); a.classList.remove("sek"); a.textContent = a.dataset.text || "14 Tage gratis testen"; }
-        else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.classList.add("sek"); a.textContent = "Bald verfügbar"; }
-      });
-    });
+    var kaufKnoepfe = $$("[data-plan]"), preisfeld = $("#preise .kh-preise"), kaufLaeuft = false;
+    var kaufMeld = document.createElement("p"), kaufText = document.createElement("span"), kaufRetry = document.createElement("button");
+    kaufMeld.id = "kauf-meld"; kaufMeld.className = "kh-hinweis"; kaufMeld.hidden = true; kaufMeld.setAttribute("role", "status");
+    kaufText.id = "kauf-status"; kaufRetry.id = "kauf-retry"; kaufRetry.type = "button"; kaufRetry.className = "kh-btn sek"; kaufRetry.textContent = "Kaufoptionen erneut laden";
+    kaufMeld.appendChild(kaufText); kaufMeld.appendChild(document.createElement("br")); kaufMeld.appendChild(kaufRetry);
+    if (preisfeld) preisfeld.insertAdjacentElement("beforebegin", kaufMeld);
+    function kaufSperren(text) {
+      kaufKnoepfe.forEach(function (a) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.classList.add("sek"); a.textContent = text; });
+    }
+    function kaufLaden() {
+      if (kaufLaeuft) return;
+      var retryFokus = document.activeElement === kaufRetry;
+      kaufLaeuft = true; kaufRetry.disabled = true; kaufText.textContent = "Kaufoptionen werden geladen …"; kaufSperren("Lädt …");
+      var beendet = false, controller = typeof AbortController === "function" ? new AbortController() : null;
+      var timer = setTimeout(function () { fertig(null); }, 15000);
+      function fertig(s) {
+        if (beendet) return;
+        beendet = true; clearTimeout(timer); kaufLaeuft = false; kaufRetry.disabled = false;
+        var fokusZurueck = retryFokus && (document.activeElement === document.body || document.activeElement === kaufRetry);
+        if (!s) {
+          if (controller) controller.abort();
+          kaufSperren("Nicht geladen"); kaufText.textContent = "Kaufoptionen konnten nicht geladen werden. Bitte erneut versuchen."; kaufMeld.hidden = false;
+          if (fokusZurueck) kaufRetry.focus({ preventScroll: true }); return;
+        }
+        var erster = null;
+        kaufKnoepfe.forEach(function (a) {
+          var p = s[a.dataset.plan];
+          if (p && typeof p.link === "string" && p.link.indexOf("https://buy.stripe.com/") === 0) { a.href = p.link; a.removeAttribute("aria-disabled"); a.classList.remove("sek"); a.textContent = a.dataset.text || "14 Tage gratis testen"; if (!erster) erster = a; }
+          else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.classList.add("sek"); a.textContent = "Bald verfügbar"; }
+        });
+        kaufMeld.hidden = !!erster;
+        if (erster && fokusZurueck) erster.focus({ preventScroll: true });
+        if (!erster) { kaufText.textContent = "Zurzeit sind keine Kaufoptionen verfügbar."; if (fokusZurueck) kaufRetry.focus({ preventScroll: true }); }
+      }
+      fetch("/data/ki-helfer-stripe.json", { cache: "no-store", signal: controller ? controller.signal : undefined })
+        .then(function (r) { if (beendet) return null; if (!r.ok) throw new Error("Kaufoptionen nicht geladen"); return r.json(); })
+        .then(function (s) { if (beendet) return; if (!s || typeof s !== "object" || Array.isArray(s)) throw new Error("Ungültige Kaufoptionen"); fertig(s); })
+        .catch(function () { fertig(null); });
+    }
+    kaufRetry.addEventListener("click", kaufLaden); kaufLaden();
   }
 
   // Seite: Start nach der Zahlung
