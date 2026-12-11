@@ -19452,3 +19452,4 @@ diamond-usb-stick-kreatives-metall-design-633600	2606150120241634200	16	4.92	ok	
 kamellien-nageldesign-mit-farbverlauf-473728	1791375765993435136	0	-	KEINE CH-Option → DRAFT	landeseite
 virtuelle-tastatur-fur-mikrocomputer-209536	1590957418501124096	16	4.57	ok	landeseite
 ferngesteuerter-roboter-mit-sound-licht-199872	1633755463810560000	7	12.76	ok	landeseite
+usb-c-dual-flash-laufwerk-fur-smartphone-compu-604000	2604200857041604600	16	5.12	ok	landeseite
