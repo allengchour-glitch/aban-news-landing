@@ -20565,3 +20565,13 @@ gid://shopify/Product/16788900610439	41->0	Messerblock mit Desinfektionsfunktion
 gid://shopify/Product/16788907360647	16->0	Kinderschmink-Set in Box mit Tasche
 gid://shopify/Product/16788942651783	8->0	Elektrischer Zerkleinerer 2 l, 250 W
 gid://shopify/Product/16788942913927	55->1	Metallarmband mit Strassbesatz für Apple Watch
+gid://shopify/Product/16788947763591	99->0	Trinkflasche 1,7 l für Sport und Outdoor
+gid://shopify/Product/16788958413191	28->0	Erweiterbarer Reiserucksack 17″, 36–55 l
+gid://shopify/Product/16789038662023	27->1	Multifunktionale Trocken-Nass-Trennung Reisetasche
+gid://shopify/Product/16789059273095	10->2	Langarmhemd mit Stehkragen, einfarbig
+gid://shopify/Product/16789059404167	26->0	Kuchenform-Set mit Muffinförmchen und Ausstechern
+gid://shopify/Product/16789059862919	25->0	Haushalts-Isolier-Abdeckhaube 32x24 cm
+gid://shopify/Product/16789060026759	17->3	Herren-Kulturtasche aus PU · wasserdicht
+gid://shopify/Product/16789060747655	14->1	Taktische Westen-Tasche mit verstellbaren Trägern
+gid://shopify/Product/16789060780423	61->0	Küchenschere aus Edelstahl
+gid://shopify/Product/16789061239175	109->0	Weizenstroh Schneidebrett
