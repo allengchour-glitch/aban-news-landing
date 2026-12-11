@@ -732,6 +732,30 @@
     "btc": 50420.12890625,
     "eth": 1509.607177734375
    }
+  },
+  {
+   "stand": "2026-12-10",
+   "zeit": "2026-12-11T20:58:27+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 828,
+   "kosten_usd": 0.023252,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Der Trend ist klar abwärts: −36 % in 30 Tagen und rund 29 % unter dem 50-Tage-Schnitt. Der Erholungsversuch auf 50'420 ist heute mit −7 % gescheitert. Dagegen stehen Kapitulationssignale: Angst&Gier bei 5, MVRV 0,92 unter 1 und leicht negatives Funding, also kaum gehebelte Longs. Das Chance-Risiko spricht für einen kleinen antizyklischen Long, aber nicht für einen Ausbau. Ich reduziere leicht von 0,15 auf 0,10, weil das Tief bei 43'018 noch nicht bestätigt ist und die Schwankung bei 87 %/Jahr liegt.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.05,
+    "begruendung": "ETH ist mit MVRV 0,77 noch stärker unterbewertet als BTC und hat heute mit −4,1 % weniger verloren. Das Funding ist negativ, die Stimmung extrem schlecht. Der Abwärtstrend ist aber intakt: 24 % unter dem 50-Tage-Schnitt, −42 % in 90 Tagen. Ich halte die kleine Position von 0,05. Keine Änderung spart die Gebühr.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Extreme Angst und MVRV unter 1 sprechen für eine Bodenbildung, der Trend und der heutige Rücksetzer dagegen. Die Positionen bleiben klein: BTC sinkt auf 0,10, ETH bleibt bei 0,05. Fällt BTC klar unter 43'000, gehe ich auf flach. Hält das Tief und zieht der Kurs über 50'500, baue ich den Long schrittweise aus.",
+   "kurse": {
+    "btc": 46876.62890625,
+    "eth": 1448.0616455078125
+   }
   }
  ]
 }
