@@ -2532,3 +2532,5 @@ gid://shopify/Product/15481799213441	nicht-versendbar	Kompaktes Powerbank
 gid://shopify/Product/15491398238593	nicht-versendbar	Powerbank mit Schminkspiegel und integriertem Kabel
 gid://shopify/Product/15493498700161	nicht-versendbar	Kompaktes Wireless Powerbank
 gid://shopify/Product/15493500109185	nicht-versendbar	Mini Powerbank mit hoher Kapazität
+gid://shopify/Product/15495086932353	ok	Handlicher Mini-Ventilator mit Akku
+gid://shopify/Product/15495214170497	nicht-versendbar	Kompakte 5000 mAh Powerbank mit integriertem Kabel
