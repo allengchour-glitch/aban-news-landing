@@ -4715,3 +4715,4 @@
 16775536050567	Farbe:2:2	2026-12-09	usb-gesichtsdampfer-mit-30-ml-tank-b93fe8
 16781717832071	Farbe:3:3	2026-12-11	smartwatch-mit-sportmodus-und-touchscreen-231040
 16780392300935	Farbe:3:3	2026-12-11	smartwatch-three-in-one-sportarmband-619200
+16777612886407	Modell:16+Grösse:3:48	2026-12-11	gestepptes-waschekorb-mit-griff-digitaldruck-612500
