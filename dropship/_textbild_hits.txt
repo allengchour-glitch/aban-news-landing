@@ -20538,3 +20538,18 @@ gid://shopify/Product/16788133314951	22->0	Business-Computer-Rucksack, grosse Ka
 gid://shopify/Product/16788133380487	46->0	Air Cushion BB Cream – Flüssige Foundation
 gid://shopify/Product/16788133478791	51->0	Tragbarer Bowling-Rucksack für Sport
 gid://shopify/Product/16788169195911	52->0	Wasserfester Sportrucksack 36–55 L
+gid://shopify/Product/16788280541575	23->1	Multifunktionaler Heissluftfritteuse Grosses Fassungsvermöge
+gid://shopify/Product/16788312752519	135->0	Langarmshirt mit Kokosnuss-Print
+gid://shopify/Product/16788313014663	18->0	Messer-Schärfer mit Edelstahl und Kor
+gid://shopify/Product/16788313932167	119->0	Herren-Jacke aus Velourslederimitat
+gid://shopify/Product/16788314587527	112->0	Wasserfester Taktik-Rucksack bis 20 L
+gid://shopify/Product/16788337328519	8->0	Reiserucksack mit Streifenmuster · 56–75 l
+gid://shopify/Product/16788349419911	25->0	Smartwatch mit Herzfrequenz, 1,32″ Display, schwarz
+gid://shopify/Product/16788349518215	32->0	Wasserfester Eyeliner-Stift, 1 g
+gid://shopify/Product/16788349780359	34->2	Harz-Metall-Armband für Apple Watch · 38/40 mm
+gid://shopify/Product/16788350108039	33->2	Lidschatten-Palette mit 72 Farben
+gid://shopify/Product/16788350239111	11->0	Sport-Trinkflasche 2,2 L PETG
+gid://shopify/Product/16788377338247	74->0	Mini-Beamer mit HD-Unterstützung, 20–80 Zoll
+gid://shopify/Product/16788380254599	35->3	Umhängetasche aus Rindsleder · Retro
+gid://shopify/Product/16788387725703	88->1	Leinenhemd mit Stehkragen, langarm, leger
+gid://shopify/Product/16788387758471	13->0	Waxed Canvas Crossbody Bag mit Leder-Satchel

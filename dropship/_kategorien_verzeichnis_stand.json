@@ -1,11 +1,16 @@
 {
- "stand": "2026-12-10T09:37Z",
- "links_alt": 1536,
- "links_neu": 1535,
- "rueckgang": 1,
+ "stand": "2026-12-11T17:58Z",
+ "links_alt": 1535,
+ "links_neu": 1529,
+ "rueckgang": 6,
  "neu": [],
  "weg": [
-  "pfannen-woks-woks"
+  "akkus-18650-lithium",
+  "powerbanks-gross",
+  "powerbanks-magnetisch",
+  "powerbanks-mini",
+  "powerbanks-mit-kabel",
+  "powerbanks-solar"
  ],
- "geschrieben": true
+ "geschrieben": false
 }
