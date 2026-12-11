@@ -3678,3 +3678,6 @@ gid://shopify/Product/15448703271297	kein-video-beim-lieferanten
 gid://shopify/Product/15448703467905	kein-video-beim-lieferanten
 gid://shopify/Product/15448703500673	kein-video-beim-lieferanten
 gid://shopify/Product/15448703566209	kein-video-beim-lieferanten
+gid://shopify/Product/15448703664513	kein-video-beim-lieferanten
+gid://shopify/Product/15448703730049	kein-video-beim-lieferanten
+gid://shopify/Product/15448703795585	ok	Strick-Cardigan mit Reverskragen
