@@ -19472,3 +19472,4 @@ mobile-ssd-fur-direkte-smartphone-verbindung-602100	2504010302341602300	7	6.19	o
 sicherheits-hammer-ladegerat-mit-usb-092032	1395310984591183872	16	5.39	ok	landeseite
 nagel-set-thigh-coarse-hair-bow-258880	1783023196539727872	0	-	KEINE CH-Option → DRAFT	landeseite
 usb-stick-im-schoggi-design-603072	1394488998524751872	16	5.02	ok	landeseite
+kondensator-mikrofon-616200	2410300238341616400	7	16.57	ok	landeseite
