@@ -20470,3 +20470,4 @@ gid://shopify/Product/16782932607367	16->2	Tierhalsband mit floralem Muster
 gid://shopify/Product/16782933819783	55->0	Pumps für Mädchen mit Pailletten und Schnalle
 gid://shopify/Product/16782955118983	8->0	Halsband mit Weissdornblüten-Muster
 gid://shopify/Product/16774242828679	66->0	Mini-Chopper elektrisch – Kunststoff, modern
+gid://shopify/Product/16775535919495	8->0	Grosses Seidenschal für Herbst und Winter
