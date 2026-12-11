@@ -1,48 +1,48 @@
 {
- "datum": "2026-12-10",
- "runde": "Index-Runde 11",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 11)",
+ "datum": "2026-12-11",
+ "runde": "Index-Runde 12",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 12)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. LuxeStyle Gutschein",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=xTG0JWuvlJ--OWC3zKGZgQ&utm_medium=link&utm_source=api"
+   "label": "1. Beleuchtung Weihnachten",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=47NIJjRx1j-_rAm6z4LiQQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Kuscheldecken Winter",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=RPOyqc4KxdrWV3OQxTMqMw&utm_medium=link&utm_source=api"
+   "label": "2. Powerbank kaufen 2026",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=wdohgB5gFNTdNgG8zBuMHg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Kopfhörer-Kaufberatung 2026",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=eX-XBqv2GIDeFyHLk2Fhwg&utm_medium=link&utm_source=api"
+   "label": "3. Powerbank-Guide Kapazität",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=WpU2sHx50QHIrfRC3ZZVVQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Luftbefeuchter Raumgrösse",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=NCSimPGAEAb12VsPOf92Cw&utm_medium=link&utm_source=api"
+   "label": "4. Basteln & DIY",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=pEhvax-x7ucHA7iXrlUC5g&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Geschenke für Kaffeeliebhaber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=a8qCdUizeuzC6jmJ--4J4w&utm_medium=link&utm_source=api"
+   "label": "5. Beauty-Tools",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=F1rzXMpUYZmA1xJ_JsdBmA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Smartwatches & Wearables",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=y6y98vMCf20gzmnf8xqxbw&utm_medium=link&utm_source=api"
+   "label": "6. Magnetische Wimpern",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=7DR_T_RrPjs-DuROMk5YwA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "7. Handy laden",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=5R15M-o8AGKc8nPOOYdJUw&utm_medium=link&utm_source=api"
+   "label": "7. Nageldesign zuhause",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=AvnRCBsMOq_YapdGwKkrYw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "8. Hautpflege-Tools",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=3A8uzAMMSjfnVRlcKwQpcQ&utm_medium=link&utm_source=api"
+   "label": "8. Make-up-Basics",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=0EobHOxSwxw6851YFk40UA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "9. Lampen & Leuchten",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=THfgR-3bVXd5syyFpy1-5w&utm_medium=link&utm_source=api"
+   "label": "9. Küchenhelfer",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=eAwfxs8iVhr2VggY35oLhQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "10. Streaming & HDMI-Adapter",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=s0XQ4OT2IXIE6Mi6wMbp4w&utm_medium=link&utm_source=api"
+   "label": "10. PLA, PETG oder Resin",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=LTga6J2YJMDCkQScNlJoZQ&utm_medium=link&utm_source=api"
   }
  ]
 }
