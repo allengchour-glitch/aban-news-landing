@@ -76,3 +76,4 @@
 2026-12-05T14:52:46.042Z	freizeit-oberteil-mit-print-606400	Herrenmode Schweiz	metricool:455462408	streetwear-grafik	bild=2:3
 2026-12-07T14:53:31.684Z	cardigan-mit-leopardenmuster-604200	Sommerkleider & Damenmode 2026	metricool:457874762	streetwear-grafik	bild=2:3
 2026-12-09T15:33:22.467Z	hemd-mit-blumenmuster-und-revers-611200	Herrenmode Schweiz	metricool:461034163	streetwear-grafik	bild=2:3
+2026-12-11T16:13:25.435Z	graffiti-print-t-shirt-fur-manner-loose-style-625700	Herrenmode Schweiz	metricool:464147873	streetwear-grafik	bild=2:3
