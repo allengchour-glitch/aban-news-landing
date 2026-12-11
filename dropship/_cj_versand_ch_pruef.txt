@@ -19446,3 +19446,4 @@ metall-u-disk-im-werkzeug-design-156096	1606586254597042176	16	5.32	ok	landeseit
 elektrisches-frosch-beissspielzeug-149312	1665967024675229696	16	12.80	ok	landeseite
 ddr4-ram-speicher-4gb-8gb-16gb-32gb-053440	1421717144525213696	16	4.92	ok	landeseite
 handgemachte-nagel-pure-love-285376	1793093468860977152	16	4.71	ok	landeseite
+pinguin-usb-stick-3-0-867840	1595299743658422272	16	5.47	ok	landeseite
