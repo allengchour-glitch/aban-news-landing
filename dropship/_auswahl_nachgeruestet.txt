@@ -4735,3 +4735,5 @@
 16780375261575	Farbe:3:3	2026-12-11	smartwatch-1-69-full-hd-touchscreen-305344
 16779510579591	Farbe:2:2	2026-12-11	multifunktionale-quarz-armbanduhr-613700
 16779492196743	Farbe:5:5	2026-12-11	bluetooth-smartwatch-mit-schlaf-und-schrittzah-766016
+16779213701511	Ausführung:5:5	2026-12-11	quartz-herresuhr-mit-lederarmband-465284
+16779206558087	Farbe:5:5	2026-12-11	smart-armband-mit-bluetooth-anruf-sport-762752
