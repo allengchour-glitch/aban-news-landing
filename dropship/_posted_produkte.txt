@@ -921,3 +921,6 @@ slug:cjreel-073de01d-992c-47e2-99d5-a9b9687234c5
 pid:16781666124167
 slug:armbanduhr-mit-edelstahlarmband-und-mineralgla-7234c5
 slug:cashmere-beanie-fur-manner-und-frauen
+name:strickcardiganmitreverskragen
+pid:15448703795585
+slug:strick-cardigan-mit-reverskragen
