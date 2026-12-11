@@ -19433,3 +19433,5 @@ lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been r
 handbemalte-nagel-im-blumen-design-633984	1794278272306520064	0	-	KEINE CH-Option → DRAFT	landeseite
 elefantli-musik-licht-spielauto-608000	1698667532107911168	7	15.68	ok	landeseite
 kk2-flight-controller-usb-programmer-110464	1612991680607694848	7	5.92	ok	landeseite
+wasserdichter-usb-stick-mit-schlussel-design-322880	1428639524799516672	16	4.71	ok	landeseite
+semi-cured-uv-nagelfolien-257408	1793573603145949184	16	4.86	ok	landeseite
