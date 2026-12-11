@@ -4718,3 +4718,4 @@
 16777612886407	Modell:16+Grösse:3:48	2026-12-11	gestepptes-waschekorb-mit-griff-digitaldruck-612500
 16776992981383	Modell:37:37	2026-12-11	kissenbezug-marokkanischer-stil-schwarz-weiss-616800
 16776902869383	Farbe:6:6	2026-12-11	portemonnaie-in-kontrastfarbe-306944
+16776900673927	Farbe:3+Grösse:15:45	2026-12-11	chenille-sofadecke-mit-blumenmuster-639800
