@@ -64767,3 +64767,5 @@ gid://shopify/Product/16786597249415	schon-sauber	0
 gid://shopify/Product/16786597052807	schon-sauber	1
 gid://shopify/Product/16786596954503	schon-sauber	0
 gid://shopify/Product/16786596790663	schon-sauber	0
+gid://shopify/Product/16786596757895	schon-sauber	0
+gid://shopify/Product/16786596725127	schon-sauber	3
