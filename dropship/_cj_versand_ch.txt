@@ -2536,3 +2536,4 @@ gid://shopify/Product/15495086932353	ok	Handlicher Mini-Ventilator mit Akku
 gid://shopify/Product/15495214170497	nicht-versendbar	Kompakte 5000 mAh Powerbank mit integriertem Kabel
 gid://shopify/Product/15499217011073	ok	Lithium-Akku-Ladegerät mit USB-Ausgang
 gid://shopify/Product/15500069831041	nicht-versendbar	Kabellose Powerbank für Smartwatches
+gid://shopify/Product/15501900972417	nicht-versendbar	Solar Powerbank 20000 mAh
