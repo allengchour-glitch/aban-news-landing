@@ -4776,3 +4776,5 @@
 16793691521415	Farbe:2:2	2026-12-11	silber-glasbaum-armband-mit-kristallen-4d3aaf
 16793415713159	Modell:2:2	2026-12-11	flussig-concealer-611500
 16793415352711	Modell:4:4	2026-12-11	naturlicher-nude-make-up-3-d-gesichts-repair-r-616400
+16793415319943	Farbe:4:4	2026-12-11	smart-armband-mit-herzfrequenz-und-spo2-messun-369408
+16793415057799	Typ:6:6	2026-12-11	augenbrauenstift-wasser-und-schweissfest-langa-495168
