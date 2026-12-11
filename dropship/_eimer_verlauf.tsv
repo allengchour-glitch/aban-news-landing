@@ -240,3 +240,4 @@
 2026-12-11T18:00:07Z	up11min	NEUSTART-STOSS	min31	med35	max227	von2000	TIEF	11Skripte	auswahl_nachruesten,ch_lager_profil,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_video_reel_engine,kassen_sentinel,kategorien_verzeichnis,such_boost,textbild_fix,tierschutz_guard,website_hygiene_runner	aufseher
 2026-12-11T18:19:10Z	up3min	NEUSTART-STOSS	min683	med756	max807	von2000	Etikette arbeitet (Boden)	5Skripte	cj_ausgelistet_sichtbar,cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
 2026-12-11T18:40:36Z	up8min	NEUSTART-STOSS	min1237	med1446	max1668	von2000	frei	5Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_verfuegbarkeit,cj_video_reel_engine,website_hygiene_runner	aufseher
+2026-12-11T19:01:37Z	up3min	NEUSTART-STOSS	min1799	med1997	max1998	von2000	frei	5Skripte	auswahl_nachruesten,cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher

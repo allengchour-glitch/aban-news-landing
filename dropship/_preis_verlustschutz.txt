@@ -430303,3 +430303,5 @@
 68439477453191	heben	17.90	18.90	14.26	2026-12-10	grosses-diagonal-wallet-fur-damen-061120
 68439477584263	heben	17.90	18.90	14.26	2026-12-10	grosses-diagonal-wallet-fur-damen-061120
 68439477682567	heben	17.90	18.90	14.26	2026-12-10	grosses-diagonal-wallet-fur-damen-061120
+68480610664839	heben	60.90	62.90	50.51	2026-12-11	herren-armbanduhr-mit-edelstahlband-43-mm-612200
+68504447779207	heben	60.90	62.90	50.67	2026-12-11	herren-armbanduhr-mit-edelstahlband-43-mm-612200
