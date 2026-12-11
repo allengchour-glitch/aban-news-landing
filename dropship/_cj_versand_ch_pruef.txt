@@ -19478,3 +19478,9 @@ lenkradbezug-aus-jacquard-stoff-604900	2604220727581605500	16	11.96	ok	landeseit
 kabelloses-bluetooth-mikrofon-mit-halleffekt-703168	1775768859081977856	7	7.36	ok	landeseite
 lenkradbezug-aus-lammfell-604100	2604220721421604700	16	7.80	ok	landeseite
 usb-c-lavaliermikrofon-mit-tpc-chip-267712	1774685508661153792	7	5.55	ok	landeseite
+kabelloses-moving-coil-mikrofon-set-933760	1766663310914625536	7	16.25	ok	landeseite
+sportlicher-lenkradbezug-aus-karbonfaser-621600	2604220711431622200	16	13.03	ok	landeseite
+magnetische-wireless-power-bank-fur-smartwatch-636100	2601230723481636500	0	-	KEINE CH-Option → DRAFT	landeseite
+supernieren-richtmikrofon-798656	1750115235056324608	7	21.36	ok	landeseite
+multifunktionales-mikrofon-mit-rauschunterdruc-882944	1749339383842484224	7	20.89	ok	landeseite
+bluetooth-speaker-mit-dual-mikrofon-336384	1738921890875445248	7	33.67	ok	landeseite
