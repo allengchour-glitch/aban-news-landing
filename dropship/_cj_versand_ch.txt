@@ -2521,3 +2521,4 @@ gid://shopify/Product/15504119628161	ok	Dreieckige Velotasche für E-Bike Akku
 gid://shopify/Product/16603302625671	nicht-versendbar	Kompakte Powerbank 10 000 mAh mit Dual-Display
 gid://shopify/Product/16740883464583	ok	Panda-Nachtlicht mit Akku
 gid://shopify/Product/16745066692999	ok	Klappbare LED-Tischlampe mit Akku
+gid://shopify/Product/15447871422849	nicht-versendbar	Kleine Powerbank mit Schnellladefunktion
