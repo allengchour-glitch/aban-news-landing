@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-10 20:25 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-10 21:23 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 171 · **106 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 21, keine: 2; Preisspanne > 2×: 15) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 174 · **108 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 85, teilweise: 21, keine: 2; Preisspanne > 2×: 15) · 1 CJ-Variante: 65 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -42,6 +42,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Lustiges Hunde-Kopfkissen (`lustiges-hunde-kopfkissen-074432`) | 41 | 41 | 2.61–3.54 | 21.90 | A-33X38CM, A-Hand in pillow, B-33X38CM, B-38X48CM |
 | Leder-Leinen- und Halsband-Set für Hunde (`leder-leinen-und-halsband-set-fur-hunde-168064`) | 39 | 39 | 3.21–16.2 | 22.90 | Green-Set A, Green-Set B, Green-Set C, Green-Collar S |
 | Atmungsaktiver Keramik-Blumentopf aus Lila Ton (`atmungsaktiver-keramik-blumentopf-aus-lila-ton-607900`) | 38 | 19 | 3.09–7.99 | 32.90 | Yellow Oversized-Medium Purple Sand, Gao Lan Medium-Medium Purple Sand, Gao Lan Large-Medium Purple Sand, Galant Large-Medium Purple Sand |
+| Kissenbezug marokkanischer Stil, schwarz-weiss, 45 × 45 cm (`kissenbezug-marokkanischer-stil-schwarz-weiss-616800`) | 37 | 20 | 3.16–3.16 | 16.90 | 45x45cm-01 Style, 45x45cm-02 Style, 45x45cm-03 Style, 45x45cm-04 Style |
 | Rundes Rattan-Hängesesselkissen (`rundes-rattan-hangesesselkissen-606800`) | 32 | 32 | 8.09–11.41 | 39.90 | Dark Brown Round Pad-120cm, Dark Brown Round Pad-105cm, Rainbow Purple Round Pad-120cm, Rainbow Purple Round Pad-105cm |
 | Pure Color UV Gel-Nagelsticker (`pure-color-uv-gel-nagelsticker-333824`) | 23 | 19 | 2.69–2.69 | 15.90 | BSS0195-Paper Box Packaging, BSS0196-Paper Box Packaging, BSS0197-Paper Box Packaging, BSS0198-Paper Box Packaging |
 | Kabelloser Mini Food Processor (`kabelloser-mini-food-processor-a67010`) | 22 | 18 | 3.36–12.0 | 22.90 | White 250ml, 3Colors, 3White, 2White1Green |
@@ -59,7 +60,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Keramik-Futternapf für Haustiere (`keramik-futternapf-fur-haustiere-602200`) | 12 | 12 | 4.39–4.39 | 27.90 | A Pink, A Beige, A Sky Blue, B Pink |
 | Herbst/Winter Press-on Nägel (`herbst-winter-press-on-nagel-859520`) | 12 | 12 | 2.55–2.55 | 15.90 | XS-Long Ladder Ruby, XS-Short Ladder Ruby, XS-Super Short Ladder Ruby, S-Long Ladder Ruby |
 | Portabler HD-Heimprojektor (`portabler-hd-heimprojektor-203584`) | 12 | 12 | 61.99–102.31 | 153.90 | Basic Edition-US, Basic Edition-EU, Basic Edition-UK, Basic Edition-AU |
-| Mini Powerbank mit LED-Taschenlampe (`mini-powerbank-mit-led-taschenlampe-204f73`) | 12 | 4 | 2.99–3.83 | 22.90 | Black-3600mA, Blue-2400mA, Black-4500mA, Red-6000mA |
 | Alice Wonderland aufklebbare Nägel (`alice-wonderland-aufklebbare-nagel-669824`) | 12 | 12 | 2.41–2.41 | 21.90 | Short Ladder-Extra Small XS, Short Ladder-Small Size S, Short Ladder-Medium M, Short Ladder-Large L |
 | Sturmfeuerzeug mit Power-Display und Puncher (`sturmfeuerzeug-mit-power-display-und-puncher-605700`) | 10 | 10 | 6.38–6.38 | 19.90 | HB198 Blue, HB198 Black Brushed, HB198 Flame Red, HB198 Orange |
 | Floral Lederkartenbeutel (`floral-lederkartenbeutel-616000`) | 10 | 10 | 2.99–2.99 | 16.90 | 1 Light Pink, 2 Rose Red, 3 Deep Pink, 4 Yellow |
@@ -69,7 +69,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Verstellbares Katzenhalsband mit Halstuch (`verstellbares-katzenhalsband-mit-halstuch-616800`) | 9 | 6 | 6.86–7.63 | 29.90 | Wine Red-S Size Scarf 29 To37cm, Wine Red-M Size Scarf 36 To42cm, Wine Red-L Size Scarf 42 To52cm, Barbie Pink-S Size Scarf 29 To37cm |
 | Gestreifter Natursteinring für Damen (`gestreifter-natursteinring-fur-damen-604801`) | 9 | 6 | 2.93–2.93 | 22.90 | Lapis Lazuli-6, Lapis Lazuli-7, Lapis Lazuli-8, Pearl-6 |
 | Handgenähtes Lenkradbezug Modifiziert (`handgenahtes-lenkradbezug-modifiziert-620500`) | 8 | 8 | 4.19–4.19 | 19.90 | Black Coffee-38cm, Black Orange-38cm, Black-38cm, Beige-38cm |
-| DIY Powerbank Kit für 16x 18650 Akkus (`diy-powerbank-kit-fur-16x-18650-akkus-685824`) | 8 | 8 | 2.78–6.59 | 15.90 | White-A, White-B, White-C, White-D |
 | Traditioneller unbeschichteter Eisenwok (`traditioneller-unbeschichteter-eisenwok-611900`) | 8 | 8 | 8.29–11.11 | 71.90 | 30cm Vertical Cover Style, 30cm Wok With Lid Spatula, 30cm Transparent, 30cm Transparent Set |
 | Filterset für DJI Mavic (`dji-mavic-filterset-54f2b9`) | 8 | 0 | 2.7–5.17 | 15.90 | Slim ND4, Slim CPL, Slim ND2, Slim STAR6 |
 | Handgemachte Meerjungfrauen-Nagelpatches · Press-on-Nägel (`handgemachte-meerjungfrauen-nagelpatches-607100`) | 8 | 8 | 2.37–2.37 | 15.90 | 972 Short Ladder-Extra Small XS, 972 Short Ladder-Small Size S, 972 Short Ladder-Medium M, 972 Short Ladder-Large L |
@@ -78,12 +77,13 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Fiona Fang: Selbstklebende Nagel-Patches · Press-on-Nägel (`fiona-fang-selbstklebende-nagel-patches-475072`) | 8 | 8 | 6.32–6.32 | 25.90 | Ultra short square circle-XS, Ultra short square circle-S, Ultra short square circle-M, Ultra short square circle-L |
 | Halteseil für Haustiere (`halteseil-fur-haustiere-607300`) | 8 | 8 | 2.9–2.9 | 22.90 | Mint Green, Grape Purple, Minute Maid, Sea Salt Blue |
 | Nagelclipper für Senioren – 5,7 cm & 8 cm (`nagelclipper-fur-senioren-5-7-cm-8-cm-138112`) | 8 | 8 | 2.18–5.51 | 19.90 | 3028is 5.7cm long, 3029is 5.7cm long, 30018is 8cm long, 30019is 8cm long |
-| Dimension PD225W Fast Charge Power Bank (`dimension-pd225w-fast-charge-power-bank-629900`) | 7 | 7 | 8.62–14.26 | 18.90 | P168K Black 10000-10000mah, P168K White 10000-10000mah, P169K Black 20000-10000mah, P169K White 20000-10000mah |
+| Schwarze Sportuhr für Herren, 10 mm (`schwarze-sportuhr-fur-herren-10-mm-633000`) | 8 | 8 | 4.86–5.14 | 17.90 | Belt Rose Gold Black, Belt Black Shell Black, Belt Silver Case Black, Belt Silver Case Blue Surface |
 | Trendige Velo-Schultertasche für Sport & Freizeit (`trendige-velo-schultertasche-fur-sport-freizei-959488`) | 7 | 7 | 5.51–5.51 | 18.90 | Green, Blue, Rose pink, Light Grey |
 | Glänzender matter Lidschatten-Stick (`glanzender-matter-lidschatten-stick-997696`) | 7 | 7 | 2.5–2.5 | 21.90 | Champagne purple sparkle, Diamond rose gold, Streamer bronze, Can Ruo Galaxy |
 | Handgemachte, abnehmbare Kunstnägel (Kurz) (`handgemachte-abnehmbare-kunstnagel-kurz-981056`) | 6 | 6 | 5.02–5.02 | 15.90 | Jasmine flower-M New Short Square, Jasmine flower-S New Short Square, Jasmine flower-XS New Short Square, Jasmine flower-XS Short Ladder |
 | Rollender Messerschärfer mit Diamantbeschichtung (`rollender-messerscharfer-mit-diamantbeschichtu-627600`) | 6 | 6 | 9.95–11.5 | 28.90 | Wood Black Leather, Wood Color Graywall, Black, Set1 |
 | Bucheriti Cat's Eye Press-on Nägel (`bucheriti-cat-s-eye-press-on-nagel-867712`) | 6 | 6 | 4.87–4.87 | 17.90 | XS Short Square, S Short Square, M Short Square, XS Short Ladder |
+| Kissenhülle aus Baumwoll-Canvas (`kissenhulle-aus-baumwoll-canvas-398b01`) | 6 | 6 | 6.0–23.99 | 69.90 | A Set, B Set, CR05 45x45, CR04 30X50 |
 | Retro-Minimalistische Herrenuhr mit grossem Zifferblatt (`retro-minimalistische-herrenuhr-mit-gro-em-zif-616300`) | 5 | 5 | 8.96–8.96 | 16.90 | White X White X G, G X G X G, Gold X Gold X Green, Gold X Gold X White |
 | 4L Trinkbrunnen für Haustiere (`4l-trinkbrunnen-fur-haustiere-634800`) | 5 | 4 | 15.38–18.92 | 38.90 | Water Droplet Shaped Window-US, Water Droplet Shaped Window-EU, Water Droplet Shaped Window-AU, Water Droplet Shaped Window-UK |
 | Carryan Herren-Quarzuhr mit Stahlarmband (`carryan-herren-quarzuhr-mit-stahlarmband-626200`) | 5 | 5 | 5.8–5.8 | 18.90 | White × White × White, White × White × Black, White × White × Green, White × White × Blue |
@@ -108,6 +108,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Ausziehbares Staufach für Mittelkonsole (`ausziehbares-staufach-fur-mittelkonsole-634700`) | 3 | 3 | 5.47–5.47 | 14.90 | Old Style, New And Refreshed Model, ModelY YL |
 | Super-schnelle Mini Power Bank (`super-schnelle-mini-power-bank-639200`) | 3 | 3 | 5.8–8.29 | 14.90 | 5000mA, 10000mA, 10000mAU pgraded version |
 | Kamera Bausteine mit Ewiger Blume Deko (`kamera-bausteine-mit-ewiger-blume-deko-614700`) | 3 | 3 | 10.93–17.64 | 44.90 | Huayu Polaroid, Huayu Instant Camera Gift Box, Huayu Polaroid Greeting Card |
+| Smartwatch Three-in-One Sportarmband (`smartwatch-three-in-one-sportarmband-619200`) | 3 | 3 | 33.56–33.56 | 45.90 | Black, Silver, White |
+| Smartwatch mit Sportmodus und Touchscreen (`smartwatch-mit-sportmodus-und-touchscreen-231040`) | 3 | 3 | 12.94–12.94 | 21.90 | Black, Gold, Silver |
 | Haarpflege-Spray (`haarpflege-spray-607400`) | 2 | 2 | 2.53–2.53 | 15.90 | 50ML-Untitled, 50ML-Original standard |
 | 3A Common Style Add Resin Jelly Glue Wear Armor · Press-on-Nägel (`3a-common-style-add-resin-jelly-glue-wear-armo-627800`) | 2 | 2 | 2.11–2.46 | 14.90 | 4 piece set, 5 piece set |
 | Eau de Parfum «Rosenduft» (`the-odour-of-roses-eau-de-parfum-630848`) | 2 | 2 | 2.1–2.1 | 14.90 | 100ml-7306a Royal Crown, 100ml-7306b Dark Rose |
