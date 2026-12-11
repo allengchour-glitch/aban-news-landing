@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 410,
-  "updatedAt": "2026-12-10T20:14:35Z",
+  "revision": 411,
+  "updatedAt": "2026-12-11T07:13:14Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -16,20 +16,21 @@
     "checkLogBeforeReading": true,
     "metricsFlowAndBroadSalesMaxPerDay": 1,
     "exception": "new_concrete_finding_with_recorded_reason",
-    "currentDayEvidenceDate": "2026-12-10",
-    "currentDayEvidenceKind": "R390_NACHMITTAG",
-    "currentDayEvidence": "03.–09.12.2026 kanalbezogen mit Datenlücken geprüft. Klaviyo meldete bei der Placed-Order-Metriksuche UNAUTHORIZED. Heute nur bei konkretem neuem Befund wiederholen.",
+    "currentDayEvidenceDate": "2026-12-11",
+    "currentDayEvidenceKind": "R411_MORGENLAUF",
+    "currentDayEvidence": "Kanalwerte 04.–10.12. erhoben. Fehlende Tagesdaten bleiben unbekannt. Klaviyo blockierte die heute versuchte Placed-Order-Entdeckung mit UNAUTHORIZED.",
     "completedReports": {
       "metricool": {
-        "localDate": "2026-12-10",
-        "range": "2026-12-03/2026-12-09",
+        "localDate": "2026-12-11",
+        "range": "2026-12-04/2026-12-10",
         "missingIsUnknown": true,
-        "proof": "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
+        "proof": "dropship/codex-handoff-20261018/R411-MORGEN-20261211.md"
       },
       "klaviyo": {
-        "localDate": "2026-12-10",
+        "localDate": "2026-12-11",
         "status": "AUTH_BLOCKED",
-        "proof": "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
+        "flowReportExecuted": false,
+        "proof": "dropship/codex-handoff-20261018/R411-MORGEN-20261211.md"
       },
       "purchaseWatchEnded": true
     }
@@ -54295,6 +54296,33 @@
           "purchaseWatchEnded": true
         }
       }
+    },
+    {
+      "dateZurich": "2026-12-10",
+      "archivedByRun": "R411",
+      "record": {
+        "timezone": "Europe/Zurich",
+        "checkLogBeforeReading": true,
+        "metricsFlowAndBroadSalesMaxPerDay": 1,
+        "exception": "new_concrete_finding_with_recorded_reason",
+        "currentDayEvidenceDate": "2026-12-10",
+        "currentDayEvidenceKind": "R390_NACHMITTAG",
+        "currentDayEvidence": "03.–09.12.2026 kanalbezogen mit Datenlücken geprüft. Klaviyo meldete bei der Placed-Order-Metriksuche UNAUTHORIZED. Heute nur bei konkretem neuem Befund wiederholen.",
+        "completedReports": {
+          "metricool": {
+            "localDate": "2026-12-10",
+            "range": "2026-12-03/2026-12-09",
+            "missingIsUnknown": true,
+            "proof": "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
+          },
+          "klaviyo": {
+            "localDate": "2026-12-10",
+            "status": "AUTH_BLOCKED",
+            "proof": "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md"
+          },
+          "purchaseWatchEnded": true
+        }
+      }
     }
   ],
   "reviewPacketHistory": [
@@ -90007,5 +90035,57 @@
       "holo-public-after.json": "dd41be5d3b98c7c188d3ea65508b2d4f97617458d72ae6ebea7fd4f1e364088a",
       "wickel-alt-public.json": "b16bc0ce495b25f5f2cf28a89b2d9fb9b607377aacf0343042092b4f1bd1a2e6"
     }
+  },
+  "addendum411": {
+    "at": "2026-12-11T07:13:14Z",
+    "dateZurich": "2026-12-11",
+    "proof": "dropship/codex-handoff-20261018/R411-MORGEN-20261211.md",
+    "shop": {
+      "changedObject": "15450828898689",
+      "changedField": "descriptionHtml",
+      "scope": "one_lining_table_cell",
+      "adminPublicReadback": true,
+      "checkedVariants": [
+        "55889679319425",
+        "55889679384961",
+        "55889679450497"
+      ],
+      "currency": "CHF"
+    },
+    "metricool": {
+      "readThrough": "2026-12-18T23:59:59+01:00",
+      "publishedObservedChannelCount": 4,
+      "pendingObservedChannelCount": 1,
+      "noAppointmentsFrom": "2026-12-12",
+      "sameChannelDuplicatesObserved": false,
+      "historicalMediaHashesChecked": false,
+      "ownWrites": 0
+    },
+    "cascade": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "variantId": "67870931517831",
+      "rateFps": 30,
+      "seconds": 18,
+      "renderedMaster": false,
+      "newMediaInNamedIntake": false,
+      "verifiedNewRights": false,
+      "singleLineTypographyDraft": "Vom Ring zum Paar",
+      "syntheticMobileGlyphHeightPx320": [
+        11,
+        13
+      ],
+      "sixProductTargetsVerified": true
+    },
+    "dns": {
+      "approvedRecordsObserved": 4,
+      "resolvers": [
+        "Google",
+        "Cloudflare"
+      ],
+      "ownWrites": 0
+    },
+    "nextAllowedStep": "Originale A/B/C und Rechte belegen. Nach frischer Klaviyo-Anmeldung aktuelle Metrik entdecken und den nächsten zulässigen Bericht ausführen.",
+    "paidChanges": false,
+    "measuredSaleEffect": null
   }
 }

@@ -1,3 +1,9 @@
+# R411 · Futtervarianten, Sieben-Tage-Plan und Cascade · 11.12.2026
+
+Die deutsche Futtertabelle der Thermo-Strumpfhose ist live präzisiert und auf drei deutschen Variantenpfaden zurückgelesen. Der Planer zeigte am 11.12. vier bereits erfolgte Veröffentlichungen und einen YouTube-Termin, danach sieben Tage ohne Termine auf allen sechs Kanälen. Die einmaligen Kennzahlen 04.–10.12. und der Klaviyo-Anmeldefehler sind dokumentiert. Cascade hat eine lesbarere getestete Texteinblendung, die Originale A/B/C und Rechte fehlen. Ein französischer Popup-Text liegt zur Freigabe vor. [Prüfbericht](R411-MORGEN-20261211.md) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R411_20261211_MORGEN]
+
 # R410 · Französischsprachige Kaufwege für die Holo-Hüfttasche und drei Wickel · 10.12.2026
 
 Die silberne Holo-Hüfttasche hat jetzt eine vollständige französische Produktbeschreibung und französische Suchmetadaten. Bei drei Wickelvarianten beschreiben französische Alternativtexte jetzt das jeweils ausgewählte Originalbild. Die Kaufwege wurden auf Deutsch und Französisch geprüft. Der mobile Ratgeberlink führt weiterhin zum richtigen Set. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/6d02f0ee9079deb73655891a9687a6e72fab0744/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261210.md#französische-kaufwege-für-hüfttasche-und-wickel) · [Tagesprotokoll](TAGESPROTOKOLL.md)

@@ -4684,3 +4684,21 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [LUXESTYLE_R409_20261210_FR_VARIANTEN]
 
 [LUXESTYLE_R410_20261210_FR_HOLO_WICKEL]
+
+## 11.12.2026
+
+### Morgenlauf um 08.00 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| DE-Kaufweg · Thermo-Strumpfhose | Die widersprüchliche Futterangabe in genau einer Tabellenzelle korrigiert. Admin, Foto und sechs öffentliche Variantenpfade geprüft. | Live. 80 g ohne Fleece, 220 g mit Fleece, 300 g mit dickem Fleece. Preise der geprüften Varianten CHF 14.90, CHF 17.90 und CHF 19.90. |
+| Metricool | Marke, sechs Kanäle und das Fenster vom 11. bis Ende 18.12. geprüft. Fälligen TikTok-Beitrag zurückgelesen. | Vier vorhandene Veröffentlichungszustände und ein YouTube-Termin am 11.12. bestätigt. Threads und Pinterest heute ohne Eintrag. Vom 12.–18.12. sechs Kanäle ohne Termine. Kein eigener Planer-Write. |
+| Kennzahlen | Einmalige kanalbezogene Tagesabfragen für 04.–10.12. nach frischer Kennzahl-ID-Suche ausgewertet. | Fehlende Tage als unbekannt erfasst. Details im Prüfbericht. |
+| Cascade Modell 1 | Materialeingang, Shopify-Medien und Preis geprüft. Brückentext in einem begrenzten Entwurf lesbarer gemacht und als Einzelbild mit libass geprüft. | CHF 26.90 kaufbar. Sechs UTM-Ziele stimmen. Originale A/B/C und Schnitt-/Werberechte fehlen. Kein neuer Film und keine Freigabe. |
+| Klaviyo und Verkauf | Konto und Placed Order geprüft. Eine französische Textfassung für das bestehende Popup vorbereitet. | Beide Klaviyo-Leseversuche verlangen neue Anmeldung. Flow-Report unbekannt. FR-Popup als Entwurf, kein Theme- oder Flow-Write. |
+| BFS und CJ | Benannte Gmail-Verläufe und engeren BFS-Suchbereich gelesen. | BFS-Antwort vom 30.11. in separatem Verlauf gefunden. Keine UID vergeben und keine spätere Antwort im geprüften Bereich. CJ ohne neue Fotos oder Rechte. |
+| Klaviyo-DNS | Die vier genehmigten Sollwerte bei zwei öffentlichen Resolvern abgeglichen. | Alle vier vorhanden. Keine DNS-Änderung. |
+
+[Prüfbericht mit Kanalwerten, Schnitt und Freigabeentwurf](R411-MORGEN-20261211.md)
+
+[LUXESTYLE_R411_20261211_MORGEN]
