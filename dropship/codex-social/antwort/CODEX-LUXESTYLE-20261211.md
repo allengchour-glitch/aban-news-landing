@@ -57,3 +57,11 @@ Die Kollektion steht ausserhalb der 80 behandelten und 86 Kontrollkollektionen. 
 | --- | --- | --- |
 | Google-Suche | Die bestehende CH/de-Nachfrage ausgewertet und eine Kampagne mit zwei responsiven Suchanzeigen vorbereitet. Sechs Exact-Keywords, zwei Zusatzlinks, eine Varianten-Zielseite mit Editor-Sprung und getrennte UTM-Kennzeichnung ausgearbeitet. | **Dateientwurf, nicht gestartet.** 17 Titel und acht Beschreibungen innerhalb der Anzeigenlimits geprüft. Fokus «Foto oder Text» und «persönliches Geschenk». Beide Varianten waren kaufbar und führten mobil in den richtigen Editor. [Anzeigenentwurf](ADS-ENTWURF-FOTOTASSE-20261211.md) |
 | Kosten und Messung | Das Google-Konto gezielt auf vorhandene Kampagnen, dieselbe exakte Anzeigen-URL und primäre Website-Kaufaktionen gelesen. Die Shopify-Stückkosten für beide Tassen geprüft. | «Kauf» ist aktiv konfiguriert. Ein echter Kauf-Event, belegte Stückkosten und separates Testbudget fehlen als Startnachweise. CHF 21 ist ein Gesamtbudgetvorschlag für einen eigenständigen Test. |
+
+## Startprüfung nach Freigabe · Fototassen
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| CHF-Testbudget | Die Betreiberfreigabe für höchstens CHF 21 aufgenommen. Google-Dokumentation, Anlagemöglichkeiten und vorhandene Kampagnenbudgets im verbundenen CHF-Konto geprüft. | **Kein Start.** Google unterstützt Gesamtbudgets für neue Suchkampagnen, die verfügbaren Anlagetools unterstützen hier nur Tagesbudget. Die freigegebene Gesamtsumme wurde nicht ausgebucht oder aktiviert. |
+| Kaufmessung | Auto-Tagging, Google-Ads-Kaufziel und das im Shop ausgelieferte Kaufpixel abgeglichen. | Das Custom-Pixel-Ziel passt zur primären Ads-Aktion. Im gezielten Abfragefenster der letzten 30 abgeschlossenen Tage keine Google-Ads-Kaufzeile. Empfang eines echten Kaufs mit dynamischem CHF-Wert offen. |
+| Lieferkosten | Beide Shopify-SKUs mit den Printful-Variantenbelegen abgeglichen und den öffentlichen Printful-Preis für die Schweiz gelesen. | 325 ml öffentlich CHF 6.65 inkl. MWST, Versand ab CHF 10.09. Kontospezifischer Endpreis und 444-ml-Preis offen. [Aktualisierte Startprüfung](ADS-ENTWURF-FOTOTASSE-20261211.md#freigabe-und-startprüfung--11122026) |

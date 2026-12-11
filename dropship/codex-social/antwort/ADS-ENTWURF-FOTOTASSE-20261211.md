@@ -1,4 +1,4 @@
-# NICHT GESTARTET – Freigabe durch Betreiber nötig
+# NICHT GESTARTET – CHF 21 freigegeben, Startprüfung offen
 
 **Google-Suche · LuxeStyle Fototassen CH · Entwurf vom 11.12.2026**
 
@@ -14,7 +14,7 @@ Eine Kampagne mit einer Anzeigengruppe und zwei responsiven Suchanzeigen. Die er
 | Auslieferung | Google-Suche. Suchnetzwerk-Partner und Displaynetzwerk aus. |
 | Ziel | Kauf. Nur das relevante Website-Kaufziel für diese Kampagne auswählen. |
 | Gebot | Manueller CPC mit errechneter Obergrenze, abhängig vom Deckungsbeitrag. |
-| Budgetvorschlag | Separater 7-Tage-Test mit höchstens CHF 21 Gesamtausgaben. Der Vorschlag entspricht CHF 3 pro Tag im Mittel. Erst nach bestandener Startprüfung und ausdrücklicher Freigabe. |
+| Testbudget | Freigegebenes separates Gesamtbudget CHF 21 für sieben Tage, vorbehaltlich der Startprüfung unten. |
 | Ziel-URL für beide Anzeigen | `https://luxestyle.ch/products/tasse-zum-selbstgestalten?variant=55792263233921#lspod-start` |
 | Angezeigter Pfad | `fototasse` / `gestalten` |
 | Final-URL-Suffix | `utm_source=google&utm_medium=cpc&utm_campaign=fototasse_ch&utm_content={creative}&utm_term={keyword}` |
@@ -98,3 +98,21 @@ Die Schweiz ist die ausgewählte Testregion, weil dafür Suchdaten vorliegen. Pr
 - Im geprüften Google-Konto existiert die aktiv konfigurierte primäre Website-Aktion «Kauf». Für die vorgesehene Zielseite fand der begrenzte Abgleich keine vorhandene aktive oder pausierte Anzeige mit derselben exakten URL. Die Konfiguration allein belegt noch keinen ausgelösten Kauf mit korrektem CHF-Wert. Vor dem Start den echten Kauf-Event, die Kaufzuordnung in Shopify und die kampagnenspezifische Optimierung prüfen.
 - Der Shopify-Einstand ist bei beiden Varianten leer. Vor Freigabe den Printful-Preis mit dem tatsächlichen Versand in die Schweiz und den Gebühren abgleichen. Der **Deckungsbeitrag vor Werbung** entspricht dem Nettoerlös abzüglich Produktion, Versandanteil, Zahlungsgebühren und übrigen variablen Kosten. **Break-even-ROAS** = Nettoerlös / Deckungsbeitrag. **CPC-Obergrenze** = zulässige Akquisitionskosten je Kauf × belegte Kaufquote je Anzeigenklick. Ohne diese Werte bleibt der Gebotsbetrag offen.
 - Erst starten, wenn das Budget als verbindlicher Gesamtdeckel umgesetzt werden kann. Ein durchschnittliches Tagesbudget allein deckelt einen siebentägigen Test nicht. Suchbegriffe bei kleinem Volumen früh prüfen. Bei erreichtem Gesamtdeckel pausieren und Käufe, Kosten pro Kauf sowie Netto-Deckungsbeitrag auswerten. Bei wenigen Klicks bleibt die Aussagekraft begrenzt. [Google Ads und Ausgabenlimits](https://support.google.com/google-ads/answer/10486637?hl=de)
+
+## Freigabe und Startprüfung · 11.12.2026
+
+Der Betreiber hat den separaten Test mit maximal **CHF 21 Gesamtausgaben** freigegeben. Der Kampagnenentwurf bleibt bereit. Im Google-Ads-Konto wurde keine Fototassen-Kampagne angelegt oder aktiviert.
+
+| Punkt | Geprüfter Stand |
+| --- | --- |
+| Verbindlicher Deckel | Google unterstützt ein Gesamtbudget bei neuen Suchkampagnen mit 3–90 Tagen Laufzeit. Das Konto enthält bereits eine ältere Suchkampagne mit einem eigenen CHF-Gesamtbudget. HYPD und der Windsor-Anlagebefehl bieten für neue Suchkampagnen nur Tagesbudget. Für diesen Test ist ein Anlageweg erforderlich, der CHF 21 als Gesamtbudget im Konto zurückliest. |
+| Kaufmessung | Automatische Tag-Kennzeichnung ist aktiv. Der öffentlich ausgelieferte Shopify-Kaufpixel ist auf dasselbe Ziel und Label wie die aktive primäre Google-Ads-Aktion «Kauf» eingestellt. Google Ads lieferte für die Kaufkategorie keine Zeile im gezielten Abruf der letzten 30 abgeschlossenen Tage. Ein tatsächlich empfangener Kauf mit dynamischem CHF-Wert ist offen. Die Kaufaktion hat einen USD-Ersatzwert, dessen erzwungene Verwendung ausgeschaltet ist. |
+| Lieferkosten und Marge | Aktuelle Shopify-SKUs und frühere authentifizierte Printful-Variantenbelege ordnen 325 ml dem Printful-Artikel 1320 und 444 ml dem Artikel 4830 zu. Der öffentliche Schweizer Printful-Aufruf zeigte für 325 ml CHF 6.65 inklusive anwendbarer Umsatzsteuer und Versand ab CHF 10.09. Das ist ein Richtwert, keine Abrechnung des Händlerkontos. Der aktuelle CHF-Preis für 444 ml konnte nicht verifiziert werden. Shopify enthält bei beiden Varianten keinen Einstand. |
+
+### Bereit für den nächsten Startversuch
+
+1. Für beide Varianten den tatsächlichen Printful-Preis inklusive Versand an eine Schweizer Adresse aus dem Händlerkonto übernehmen. Den Deckungsbeitrag pro Variante vor Werbung berechnen.
+2. Im Google-Kaufziel einen echten, korrekt zugeordneten Kauf mit dynamischem Betrag in CHF prüfen.
+3. Die neue Suchkampagne mit separatem Gesamtbudget CHF 21 und sieben Tagen Laufzeit anlegen. In der Google-Ads-Oberfläche bei der Anlage «Gesamtbudget der Kampagne» wählen. Vor Aktivierung Gesamtbudget, beide Daten in Europe/Zurich, Schweiz/Präsenz, Deutsch, Kaufziel und Anzeigenstatus gegenlesen.
+
+[Google Ads · Kampagnen-Gesamtbudget](https://support.google.com/google-ads/answer/10486938?hl=de) · [Printful · CHF-Produktpreis](https://www.printful.com/de/individualisierte/tassen/alle/weisse-glaenzende-tasse) · [Printful · Versand nach Kategorie](https://www.printful.com/shipping#mugs) · [Printful · Schweizer Mehrwertsteuer](https://help.printful.com/hc/en-us/articles/50264524940433-Why-am-I-charged-VAT-for-orders-shipped-to-Switzerland-and-Liechtenstein)
