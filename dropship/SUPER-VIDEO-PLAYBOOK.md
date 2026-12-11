@@ -1,72 +1,69 @@
-# 🎬 Super-Video-Playbook — LuxeStyle (für den autonomen Video-Bot)
+# Video-Playbook — Aufnahmequalität und Musik, Stand 11.12.2026
 
-> Praxis-Tipps, WIE man Mode/Dropship-Kurzvideos baut, die wirklich ziehen. Gilt zusätzlich zu
-> `dropship/VIDEO-PRAEFERENZEN.md` (kein Voiceover, on-screen Text, Musik `automation/music/luxe-premium.wav`)
-> und `docs/WERBEVIDEO-REGIE-PSYCHOLOGIE.md`. **Erst Daten** aus `automation/SECOND-BRAIN.md` (Thema `adcraft`)
-> heranziehen, dann nach diesen Regeln bauen. **Posten macht NUR die Video-Session, nie der Generator.**
+Der Besitzer möchte alle zukünftigen Videos moderner und präzisiert:
+**«ich meine so aufnahme mässig, kein 60 fps und auflösung und musik»**.
+Der Auftrag betrifft Aufnahmequalität, Schärfe/Auflösung, flüssige Bewegung und Musik.
+Die erste Auslegung von Codex als Pflicht für neue Schrift, Balkengestaltung und Schnittdauer
+war nicht gemeint. Daraus keine neue Gestaltungsfreigabe ableiten.
 
-## 1. Die 3-Sekunden-Regel (wichtigster Hebel)
-- **Sekunde 0–3 entscheidet alles** (Scroll-Stopp). Start MIT Bewegung/Produkt, kein Logo, kein Intro.
-- **Pattern-Interrupt:** etwas Unerwartetes/Konkretes zuerst. Beispiele (on-screen Text):
-  - „CHF 34.90 statt Designer-Preis 👀"
-  - „Dieses Kleid ist 3× ausverkauft."
-  - „POV: dein Sommer-Outfit 2026"
-  - Frage-Hook: „Welcher Look ist deiner?" (Open Loop → erst CTA schließt ihn)
-- Erste Sekunde = das **schönste/auffälligste** Produktbild oder die stärkste Bewegung.
+Vor jedem neuen Bau [VIDEO-PRAEFERENZEN.md](VIDEO-PRAEFERENZEN.md) und
+[REEL-REGELN.md](REEL-REGELN.md) lesen. Ihre aktuellen Vorgaben gelten auch für alte Renderer
+und externe Videowerkzeuge. Ein gespeichertes Playbook ist kein ausgeführter Videobau.
 
-## 2. Aufbau (Hook → Show → CTA)
-- **0–3s Hook** · **3–18s Produkte zeigen** (3–6 Clips) · **letzte 3s klarer CTA**.
-- **1 Gedanke pro Schnitt.** Nie zwei Aussagen gleichzeitig.
-- **Open Loop:** Spannung/ Frage am Anfang, Auflösung (CTA) am Ende.
+## Originalaufnahme auswählen
 
-## 3. Länge & Tempo (pro Plattform)
-| Plattform | Länge | Format |
-|---|---|---|
-| TikTok | **9–21 s** (kurz gewinnt) | 1080×1920 |
-| Instagram Reels | 7–15 s | 1080×1920 |
-| Facebook | 10–20 s | 1080×1920 / 1:1 ok |
-- **Schnitt alle 2–4 s** (lieber öfter). Bei Musik: **auf den Beat schneiden** (luxe-premium hat klare Akzente).
-- Kein Leerlauf — jede Sekunde zeigt Produkt oder Nutzen.
+- Das beste vorhandene rechtlich nutzbare Original verwenden. Produkt und Ausführung frisch
+  zuordnen; ein Shopbild allein beweist keine fremden Videorechte.
+- Schärfe, Licht, verwackelte Bilder, Bewegung und Kompressionsartefakte ansehen. Wenn möglich
+  eine Originaldatei statt mehrfach neu komprimierter Plattformkopien verwenden.
+- Bei eigenen neuen Aufnahmen auf saubere Optik, ruhige Kameraführung, gutes Licht und
+  erkennbare Produktdetails achten. Ohne Aufnahmegerät oder besseres Original keine neue
+  hochwertige reale Aufnahme versprechen.
+- Echte Produktform, Farbe und Funktion erhalten. Keine fehlende reale Vorführung durch
+  erfundene Produktbewegungen oder Funktionen ersetzen. Eine Foto-Stilprobe als solche benennen.
 
-## 4. On-screen Text (weil KEIN Voiceover)
-- **Groß, fett, mittig/oben**, hoher Kontrast, kurze Zeilen (max ~5 Wörter).
-- Pro Clip 1 Text: **Produktname** + **Preis** + ggf. **„−10 PROZENT Code WELCOME10"**.
-- ⚠️ In ffmpeg-`drawtext`: **„PROZENT" schreiben statt `%`** (sonst unsichtbar) und **keine Emoji** (DejaVu → leere Kästchen; Emoji nur in der Caption).
-- **Safe-Zone TikTok/IG:** untere ~15 % + rechte ~10 % frei lassen (UI/Buttons überdecken Text).
+## Auflösung und Bildrate
 
-## 5. Musik & Ton
-- Default **`automation/music/luxe-premium.wav`** (elegant). Für „krasse"/Schmuck-Clips `luxe-hype-pro.mp3`.
-- **Leise/still starten** fällt im Feed auf; Musik leicht ducken, falls Sprache (gibt's hier nicht → kein Problem).
-- Für TikTok zusätzlich eine **`-clean.mp4`-Variante** (tonarm) → User kann dort einen Trend-Sound drüberlegen.
+- Auflösung und Bildrate der Quelle und des Exports getrennt etwa mit FFprobe erfassen.
+  Die Werte beschreiben die codierte Datei; sie beweisen weder Aufnahmeherkunft noch Schärfe.
+- Vorhandenes vertikales Exportformat: 1080×1920. Eine Datei mit diesen Abmessungen kann aus
+  einer kleineren Aufnahme stammen. Höher aufgelöstes Original nutzen, falls tatsächlich vorhanden
+  und für den Zuschnitt sinnvoll. Hochskalierung allein erzeugt keine Originaldetails.
+- **60-fps-Präferenz noch offen:** Es wurde gefragt, ob echte 60 fps gewünscht sind oder
+  bewusst keine 60 fps. Bis zur Antwort kein Pflichtformat oder Verbot eintragen und keine
+  darauf beruhende technische Umstellung vornehmen.
+- Die echte Quellbewegung erhalten. Eine 25-/30-fps-Quelle nicht bloß durch Bildwiederholung
+  oder Interpolation als echte 60-fps-Aufnahme ausgeben. Exportbildrate und Aufnahmebildrate
+  klar unterscheiden. Interpolation nicht ungefragt als Lösung einsetzen.
+- Wiedergabe auf sichtbare Ruckler, ausgelassene oder unnötig wiederholte Bilder prüfen.
+  Nach Zuschnitt, Größenänderung oder Kompression die tatsächlichen Produktdetails erneut ansehen.
 
-## 6. CTA & Caption (pro Kanal unterschiedlich!)
-- **Im Video (letzte 3s):** „luxestyle.ch" + „−10 PROZENT WELCOME10". Ein klares Ziel.
-- **Caption:**
-  - **Instagram:** keine klickbaren Links → **„Link in Bio"**. 3–5 gezielte Hashtags.
-  - **Facebook:** Link ok → `luxestyle.ch/products/<handle>`.
-  - **TikTok:** „Link in Bio" + 3–5 Hashtags; Hook-Satz wiederholen.
-- Hashtags aus dem **gelernten Konsens-Pool** (`automation/brain_pools.sh` / SECOND-BRAIN) nehmen, nicht raten.
+## Musik und Ton
 
-## 7. KI-Clips richtig prompten (Kling / Luma / Veo)
-Ziel: **Produkt bleibt exakt, nur sanfte, glaubwürdige Bewegung** (kein Morphing, keine verzerrten Hände/Gesichter).
-- **Gute Prompts:** „slow gentle dolly-in on the product, subtle parallax, soft natural light, fabric moves slightly in a light breeze, photoreal, fixed product shape, no distortion".
-- **Vermeiden:** schnelle Kamerafahrten, Gesichts-Close-ups (KI verzerrt Gesichter/Hände), Text-im-Bild durch die KI (kommt fehlerhaft → Text per ffmpeg drüber).
-- **Dauer je Clip 3–5 s**, dann im Schnitt aneinanderreihen. Mehrere kurze > ein langer.
-- **Mode-spezifisch:** Stoff-Bewegung, Schmuck-Glanz/Funkeln, Lifestyle-Setting wirken; statische Freisteller animieren = langweilig → lieber echte Model-/Lifestyle-Shots (Regel 1).
+- Bei einer neuen Auswahl einen moderneren passenden Titel am tatsächlichen Clip beurteilen.
+  Titel, Veröffentlichungsjahr oder ein Pegelverlauf allein belegen keine Klangpassung.
+- Nach der bisherigen Entscheidung vom 10./16.11. bleibt Musik bis zur konkreten Stückfreigabe
+  ausgesetzt; TikTok-`autoAddMusic` bleibt aus. Stumme Videos können im bestehenden Ablauf laufen.
+  Die neue Qualitätsrichtung gibt noch kein bestimmtes neues Musikstück frei.
+- Keine selbst synthetisierten `luxe-*`-Stücke und keine blinde alte Rotation. Die ausdrücklich
+  abgelehnten Mixkit-Stücke `new-york-427` und `violin-uplift-675` nicht wiederverwenden.
+- Kommerzielle Nutzungsrechte und gegebenenfalls Quellenangabe des konkreten Stücks prüfen.
+  Aus dem Qualitätswunsch keine neuen Käufe, Abos oder kostenpflichtigen Generierungen ableiten.
+- Ton messen und, soweit eine Tonquelle und Hörmöglichkeit vorliegen, tatsächlich abhören.
+  Ein Screenshot enthält keinen Ton und keine prüfbare Videobildrate.
+- Wenn Stimme eingesetzt wird: bestehende Vorgaben für Hochdeutsch und freigegebene Stimmen
+  erhalten; keine Schweizer Stimme oder Mundart.
 
-## 8. Conversion-Booster (Mode/Dropship)
-- **Preis-Anker** schlägt generisch: „CHF 34.90 — gleicher Look, fairer Preis" (real verifiziert, 20:1 in eurer TikTok-Analyse).
-- Trust dezent: „Schweizer Shop · Gratis-Versand ab CHF 65 · 30 Tage Rückgabe" (ehrlich, kein „Swiss made").
-- **Nur gut bewertete / echte Lifestyle-Produkte** zeigen (good_products.csv), keine Weiss-Freisteller.
+## Vor Übergabe prüfen
 
-## 9. Was den Bot „lernen" lässt (Daten → besser)
-- `SECOND-BRAIN.md` Thema `adcraft` = welche Hook-/Format-Muster Views ziehen → **die Top-Hooks als Vorlage** nehmen.
-- Nach dem Posten: `reel-analytics.mjs` → welche Reels liefen → mehr davon (Format/Hook wiederholen).
-
-## 10. Verboten (zerstört Marke/Reichweite)
-- ❌ Fake-Dringlichkeit („nur heute"), erfundene Zahlen, Angstmache.
-- ❌ Marken-Logos/Promi (IP), uncanny KI-Gesichter, % im drawtext, Emoji im drawtext.
-- ❌ Doppelposts: Generator schreibt nur `status=ready`; **EIN Poster (Video-Session) postet** jede Zeile genau einmal.
-
----
-**Kurzformel:** Hook in 3s · 2–4s-Schnitte · großer Text (kein VO) · Preis-Anker · luxe-premium-Musik · klarer CTA · echte Produkte · KI nur für sanfte Bewegung · 1 Poster, kein Doppelpost.
+- Anfang, Mitte und Ende des Originals und Ergebnisses ansehen; Schärfe, Produkt-/Variantentreue,
+  Zuschnitt, tatsächliche Bewegung und vorhandenen Ton prüfen. Grenzen der Quelle benennen.
+- Vorhandene Marken-, Text-, Rechte- und Freigaberegeln gelten weiter. Die neue Aufnahmevorgabe
+  schreibt nicht zusätzlich bestimmte Fonts, Textbalken oder feste Schnittdauern vor.
+- Den konkreten verwendeten Renderer anhand seiner Quellen prüfen und passend einstellen.
+  Ein alter erfolgreicher Test beweist keine neue Aufnahme- oder Tonqualität.
+- Die zuständige Video-Sitzung übernimmt den bestehenden Veröffentlichungsablauf. Codex schreibt
+  nicht im Metricool-Planer. Keine neue Automation, Frequenz-, Konto- oder Budgetänderung.
+- Passenden bestehenden Shop-/Produktlink prüfen. Keine erfundenen Bewertungen, Nachfrage,
+  Liefer- oder Wirkungszusagen. Bildqualität und Verkaufswirkung getrennt beurteilen;
+  eine gemessene Umsatz- oder Gewinnwirkung ist durch diese Vorgabe nicht belegt.

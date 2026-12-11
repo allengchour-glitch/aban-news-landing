@@ -1,5 +1,46 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Zukünftige Videos: Aufnahmequalität, Auflösung und Musik ·11.12.2026
+
+Besitzer «alle zukünftige videos moderner machen», anschließend präzisiert:
+**«ich meine so aufnahme mässig, kein 60 fps und auflösung und musik»**.
+Gemeint sind die Aufnahme selbst, Schärfe/Auflösung, flüssige Bewegung und Musik.
+Die erste Auslegung von Codex als Pflicht zu neuer Schrift, weniger Balken und festen
+Schnittdauern war nicht der gemeinte Auftrag. Diese Auslegung ist aus denselben sechs
+Regel-/Anleitungsdateien des noch offenen PR3378 entfernt. Kein neuer paralleler PR.
+
+Die korrekte dauerhafte Vorgabe steht vorn in `dropship/VIDEO-PRAEFERENZEN.md`, gleichlautend
+in `dropship/REEL-REGELN.md`, im Video-Playbook und in beiden historischen Vorlagenanleitungen.
+Gutes rechtlich nutzbares Original, Schärfe, Licht, stabile Aufnahme, echte Quellauflösung und
+flüssige Bewegung prüfen. Quelle und Export getrennt messen; höhere Exportpixel oder
+wiederholte/interpolierte Bilder nicht als höhere echte Aufnahmequalität ausgeben.
+FFprobe misst codierte Eigenschaften, nicht Aufnahmeherkunft oder Bildqualität.
+
+**60-fps-Präferenz noch offen:** Der Besitzer wurde gefragt, ob er echte 60 fps wünscht oder
+bewusst keine 60 fps meint. Bis zur Antwort kein Pflichtformat oder Verbot eintragen und
+keine entsprechende technische Umstellung vornehmen. Das vorhandene vertikale Exportformat
+1080×1920 ist keine neue Aufnahmezusage. Auch aus dem Screenshot lassen sich echte Videobildrate
+und Ton nicht prüfen. Die einzelne Foto-Stilprobe ist keine Formatabnahme.
+
+Musik soll bei einer neuen Auswahl moderner und passend zum Clip sein. Kein bestimmtes
+neues Stück ist freigegeben; bestehende Musikpause, `autoAddMusic` aus und konkrete Rechte-/
+Stückfreigaben bleiben erhalten. Keine fremde Musik oder höherwertige Aufnahme versprechen,
+die nicht tatsächlich vorliegt. Produkt-, Varianten- und Markenidentität erhalten.
+
+QUELLE: Main997b74bbf erneut frisch gelesen; PR3378 war vor dieser Korrektur noch ungemergt
+und ist für die Überarbeitung wieder Entwurf. Die laufende Metricool-Freigabe rendert keine
+Videos; ein heutiger automatischer LuxeStyle-Renderer ist nicht nachgewiesen. Deshalb keine
+beliebigen alten Render-Workflows oder Publisher umgebaut. Keine neue Videodatei,
+Veröffentlichung, Nachricht, Planer-, Shop-, Konto-, Budget-, Secret- oder Frequenzänderung.
+
+Nächster Schritt: FPS-Aussage klären. Beim nächsten echten Videobau Quelldatei, Quell-/
+Exportwerte und tatsächliche Wiedergabe prüfen, dann den konkret verwendeten Renderer
+passend einstellen. Kein gespeicherter Auftrag als ausgeführter Bau oder Verbesserung
+bereits veröffentlichter Videos zählen. Finanzielle Wirkung nicht gemessen.
+Eigener isolierter Branch `codex/video-stil-1112`; aktuelle CI/Übernahme am neuen PR-Head prüfen.
+`CLAUDE.md` und `SHARED-MEMORY.md` wegen paralleler Memory-Arbeit nicht geändert;
+ihr bestehender Verweis auf diese kanonische Übergabe bleibt nutzbar.
+
 ## KI-Helfer-Wächter: vorhandenen Antwortguard auf aktuellem Main fertigführen ·11.12.2026
 
 Besitzer «ok weiter» bezieht sich auf den nach PR3377 genannten offenen Wächterentwurf3376. Eigener isolierter Branch codex/waechter-1112 vom frisch gelesenen Mainfc05b78a187493171ad9c7780604c9764ed49844. AGENTS, CLAUDE und Arbeitsteilung gegenüber dem bereits gelesenen Stand bytegleich; aktuelle Übergaben, alte Nachweise und tatsächliche offene Arbeiten geprüft. PR3375 und3377 sind übernommen. Hauptseitenlauf48780705995/job149968052969 hat den Kaufclient am11.12.12:19:45UTC tatsächlich bereitgestellt; öffentlich gelesene Angebots-/Appseiten und drei Assets bestätigen Version98dcb7b12ebf. Kein erneuter Kauf-/Navigationsfix.

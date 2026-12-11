@@ -4,7 +4,15 @@
 > damit derselbe Fehler **nie zweimal** passiert. Diese Datei ist die Wahrheit für alle Reels.
 > Workflow: User sagt „Verbesserung: X" → ich trage X hier als Regel ein → ich wende es ab sofort immer an.
 
-## Feste Regeln (Stand 2026-06-03)
+## Feste Regeln (aktuelle Ergänzung 11.12.2026)
+
+**Für jeden neuen Videobau zuerst die Aufnahmequalitäts- und Musikvorgabe in
+[VIDEO-PRAEFERENZEN.md](VIDEO-PRAEFERENZEN.md) lesen.** Sie gilt auch bei Wiederverwendung
+älterer Vorlagen: gutes Original, klare Details, passende echte Auflösung und flüssige Bewegung
+prüfen; Musik anhand des tatsächlichen Clips beurteilen. Die konkrete 60-fps-Präferenz ist noch
+offen. Die erste Auslegung von Codex als Pflicht zur Umgestaltung von Schrift, Balken und
+Schnittdauer ist zurückgenommen. Einzelne Foto-Stilproben sind keine Formatabnahme.
+
 1. **Nur echte, authentisch fotografierte Model-/Lifestyle-Shots.** KEINE weissen Katalog-Freisteller,
    KEINE Varianten-/Farb-Grids, KEINE Spiegel-Selfies mit Handy vorm Gesicht, KEINE KI-gerenderten/„stock"-Bilder.
 2. **Nur echte, im Shop gelistete Kleider/Produkte.** Im Zweifel Produkt vorher verifizieren.
@@ -13,7 +21,9 @@
    Beauty, Wellness usw. Immer sauber/edel präsentiert (keine Billig-Stock-Optik). *(Update 03.06.: User
    „mach nicht nur Mode für Frauen, mach alles Mögliche" — hebt die frühere „keine Gadgets"-Regel auf.)*
 4. **Preisfrei im Reel** — kein Preis einblenden (Preis erst im Shop). Outro darf „-10% WELCOME10 · luxestyle.ch".
-5. **Musik:** elegant.wav (ruhig/edel). Marken-Intro + -Outro.
+5. **Musik:** bis zur konkreten Stückfreigabe ausgesetzt; `autoAddMusic` bleibt aus
+   ([VIDEO-PRAEFERENZEN.md](VIDEO-PRAEFERENZEN.md), Regel 2). Für einen neuen Vorschlag gilt
+   seit 11.12. die moderne Musikrichtung dort. Kein festes altes Standardstück, keine Eigenproduktion.
 6. **Format:** 9:16 vertikal, 1080×1920.
 7. **Kuratieren statt ersetzen:** Wenn der User einzelne Bilder streicht („letztes Bild raus"), Reel neu rendern;
    Bilder NICHT ungefragt durch andere ersetzen. Nur auf Wunsch mehr/andere Shots.
@@ -21,11 +31,13 @@
    (a) eine gute Judge.me-Bewertung haben (Richtwert **≥ 4,3★**, idealerweise viele Reviews) UND
    (b) ein authentisches, hochwertiges Model-/Lifestyle-Bild (Regel 1). Schlecht bewertete ausschliessen
    (z.B. „Sommerkleid ärmellos" 3,3★ NICHT verwenden). Im Zweifel Rating im Shop/Judge.me prüfen.
-8. **Hook in den ersten 1–2 Sek** (grosser Text) — entscheidet ~80% der Reichweite (GRATIS-WACHSTUM §A).
-   Preisfrei, kurz, gern eine Frage („Welches Kleid ist dein Favorit?").
+8. **Hook in den ersten 1–2 Sek:** Produkt oder reale Vorführung direkt zeigen, dazu einen
+   kurzen preisfreien Text, gern eine passende Frage („Welcher Look passt zu dir?").
+   Kein langes Markenintro; daraus keine feste Reichweiten- oder Verkaufswirkung ableiten.
 9. **Freigabe-Workflow:** Reel EINZELN per Telegram zur Freigabe (ja/nein/Kommentar), erst nach „ja" posten.
 
 ## Verbesserungs-Log (chronologisch — neue Punkte kommen oben dazu)
+- 2026-12-11: Besitzer «alle zukünftige videos moderner machen», präzisiert mit «ich meine so aufnahme mässig, kein 60 fps und auflösung und musik». Dauerhafte Richtung: bessere Aufnahmequalität, Schärfe/Auflösung, flüssige Bewegung und modernere passende Musik. Die Auslegung von Codex als Schrift-/Balken-/Schnittpflicht war nicht der gemeinte Auftrag und ist zurückgenommen. 60-fps-Präferenz bis zur Antwort offen; keine bloß hochgerechneten Pixel oder wiederholten Frames als echte bessere Aufnahme ausgeben. Vollständige Vorgabe in `VIDEO-PRAEFERENZEN.md`; konkrete Musik-, Rechte- und Veröffentlichungsfreigaben bleiben erhalten.
 - 2026-11-16: **Besitzer auf gezielte Fragen (Analyse `dropship/social-analyse-1611/README.md`):** (1) Die Musikregel vom 10.11. gilt auch für den TikTok-Bibliotheks-Sound: `autoAddMusic` bleibt aus (an acht Fotobeiträgen 16.–23.11. abgeschaltet). (2) **Nur noch Videos:** keine neuen Fotos, Karussells, Threads- oder TikTok-Fotobeiträge; Eingeplantes läuft aus. (3) Ein Beitrag, den jemand auf Entwurf zurückstellt, gehört auch auf die Halteliste `METRICOOL-HALTEN.txt`, sonst plant ihn die tägliche Freigabe wieder ein. (4) Videos mit Ton vor dem Einplanen messen (volumedetect, silencedetect): durchgehender Ton ohne Pausen heisst Musik und braucht das Ja des Besitzers.
 - 2026-11-10: **«musik ist scheisse»** (Besitzer, wörtlich, nach den Reels Knoblauch- und Zwiebelhacker mit Mixkit «new-york-427» und Winter Warme Haussocken mit Mixkit «violin-uplift-675»).
   **Regel bis zur Klärung:** kein neues Reel mit Hintergrundmusik, die beiden Stücke nie wiederverwenden, vor dem nächsten Reel den Besitzer fragen (ganz ohne Musik, anderes Stück, oder seine Wahl).
