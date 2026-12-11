@@ -10853,3 +10853,6 @@ gid://shopify/Product/15492132635009	zugeordnet	8	Elegantes Neckholder-Kleid mit
 gid://shopify/Product/15492132733313	zugeordnet	16	Pailletten-Minikleid mit One-Shoulder-Träger
 gid://shopify/Product/15492132831617	zugeordnet	8	Chiffonbluse mit Schleife und Puffärmeln
 gid://shopify/Product/15492132929921	zugeordnet	6	Romantisches Spitzen-Top mit V-Ausschnitt und Rüschen
+gid://shopify/Product/16778442244487	zugeordnet	40	Herren Worker-Boots aus Leder
+gid://shopify/Product/16778619814279	zugeordnet	28	Sneaker aus Canvas mit Schnürung
+gid://shopify/Product/16787187597703	zugeordnet	98	Langarmhemd für Business und Freizeit

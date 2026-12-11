@@ -596,3 +596,7 @@ gid://shopify/Product/16779201511815	Schwarz
 gid://shopify/Product/16782124188039	Gold
 gid://shopify/Product/16782590280071	Schwarz
 gid://shopify/Product/16784569631111	Gold
+gid://shopify/Product/16786768691591	Schwarz
+gid://shopify/Product/16788349419911	Schwarz
+gid://shopify/Product/16788388086151	Schwarz
+gid://shopify/Product/16789713256839	Schwarz
