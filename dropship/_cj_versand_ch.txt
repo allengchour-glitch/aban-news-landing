@@ -2531,3 +2531,4 @@ gid://shopify/Product/15481712968065	nicht-versendbar	Powerbank für Heizwesten 
 gid://shopify/Product/15481799213441	nicht-versendbar	Kompaktes Powerbank
 gid://shopify/Product/15491398238593	nicht-versendbar	Powerbank mit Schminkspiegel und integriertem Kabel
 gid://shopify/Product/15493498700161	nicht-versendbar	Kompaktes Wireless Powerbank
+gid://shopify/Product/15493500109185	nicht-versendbar	Mini Powerbank mit hoher Kapazität
