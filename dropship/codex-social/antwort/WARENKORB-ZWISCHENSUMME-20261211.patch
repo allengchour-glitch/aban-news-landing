@@ -1,0 +1,22 @@
+--- a/locales/de.json
++++ b/locales/de.json
+@@ -178,7 +178,7 @@
+     "product_information": "Produktinformationen",
+     "quantity": "Anzahl",
+     "product_total": "Produkt insgesamt",
+-    "cart_estimated_total": "Geschätzter Gesamtbetrag",
++    "cart_estimated_total": "Zwischensumme (ohne Versand)",
+     "seller_note": "Besondere Anweisungen",
+     "cart_subtotal": "Zwischensumme",
+     "discounts": "Rabatte",
+--- a/locales/fr.json
++++ b/locales/fr.json
+@@ -148,7 +148,7 @@
+     "product_information": "Informations sur le produit",
+     "quantity": "Quantité",
+     "product_total": "Nombre total de produits",
+-    "cart_estimated_total": "Total estimé",
++    "cart_estimated_total": "Sous-total hors livraison",
+     "seller_note": "Instructions spéciales",
+     "cart_subtotal": "Sous-total",
+     "discounts": "Réductions",
