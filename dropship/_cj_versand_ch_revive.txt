@@ -1169,3 +1169,6 @@
 15480272912769	keine-linie	mini-magnetic-wireless-power-bank-5000mah-600300
 15480284971393	keine-linie	magnetische-kabellose-powerbank-20w-620300
 15480285135233	keine-linie	mini-power-bank-20000-mah-633700
+15480285200769	keine-linie	ultradunne-magnetische-wireless-power-bank-609200
+15480285364609	keine-linie	powerbank-20000-mah-120w-4-anschlusse-639700
+15480285462913	keine-linie	mini-powerbank-mit-digitalanzeige-20000-mah-639700
