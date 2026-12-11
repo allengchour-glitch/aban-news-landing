@@ -1,3 +1,9 @@
+# R412 · Organische Einstiege und Kaufwege · 11.12.2026
+
+Ein alter Yoga-Link führt in beiden Sprachen zur passenden Kollektion. Beim Damen-Zweiteiler «Provence» wurde ein falscher Ratgeberlink entfernt und das französische Linkziel korrigiert. Die Holzuhr zeigt den korrekten Gratisversand-Hinweis in den Suchmetadaten. IndexNow nahm die beiden aktualisierten deutschen Produktseiten an. [Prüfbericht](R412-KAUFWEGE-20261211.md) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R412_20261211_KAUFWEGE]
+
 # R411 · Futtervarianten, Sieben-Tage-Plan und Cascade · 11.12.2026
 
 Die deutsche Futtertabelle der Thermo-Strumpfhose ist live präzisiert und auf drei deutschen Variantenpfaden zurückgelesen. Der Planer zeigte am 11.12. vier bereits erfolgte Veröffentlichungen und einen YouTube-Termin, danach sieben Tage ohne Termine auf allen sechs Kanälen. Die einmaligen Kennzahlen 04.–10.12. und der Klaviyo-Anmeldefehler sind dokumentiert. Cascade hat eine lesbarere getestete Texteinblendung, die Originale A/B/C und Rechte fehlen. Ein französischer Popup-Text liegt zur Freigabe vor. [Prüfbericht](R411-MORGEN-20261211.md) · [Tagesprotokoll](TAGESPROTOKOLL.md)

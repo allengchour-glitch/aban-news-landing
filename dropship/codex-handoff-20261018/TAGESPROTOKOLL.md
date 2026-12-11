@@ -4702,3 +4702,16 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Prüfbericht mit Kanalwerten, Schnitt und Freigabeentwurf](R411-MORGEN-20261211.md)
 
 [LUXESTYLE_R411_20261211_MORGEN]
+
+### Fortsetzung · organische Kaufwege
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Yoga und Pilates | Das Ziel einer bestehenden falschen Weiterleitung korrigiert. | Der alte DE-/FR-Pfad führt per HTTP 301 zur entsprechenden Yoga-Kollektion, danach HTTP 200. |
+| Damen-Zweiteiler «Provence» | Den deutschen Herrenmode-Verweis entfernt und den französischen Damenmode-Link lokalisiert. | Beide Sprachpfade mit Weiss/S, Bild, Kaufknopf und CHF 39.90 bestätigt. |
+| Holzuhr | Die Gratisversandbedingung in der Suchbeschreibung präzisiert. | Öffentlich in Such- und Linkvorschau-Metadaten zurückgelesen. |
+| Organische Meldung | Beide geänderten, kanonischen deutschen Produktseiten nach Besitzprüfung bei IndexNow gemeldet. | HTTP 200 um 08.42.56 Uhr Zürich. Suchindex und Wirkung bleiben offen. HYPD hat keine Search-Console-Property ausgewählt. |
+
+[Prüfbericht](R412-KAUFWEGE-20261211.md)
+
+[LUXESTYLE_R412_20261211_KAUFWEGE]

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 411,
-  "updatedAt": "2026-12-11T07:13:14Z",
+  "revision": 412,
+  "updatedAt": "2026-12-11T07:45:37Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90086,6 +90086,29 @@
     },
     "nextAllowedStep": "Originale A/B/C und Rechte belegen. Nach frischer Klaviyo-Anmeldung aktuelle Metrik entdecken und den nächsten zulässigen Bericht ausführen.",
     "paidChanges": false,
+    "measuredSaleEffect": null
+  },
+  "addendum412": {
+    "at": "2026-12-11T07:45:37Z",
+    "dateZurich": "2026-12-11",
+    "proof": "dropship/codex-handoff-20261018/R412-KAUFWEGE-20261211.md",
+    "affected": {
+      "yogaRedirect": "2160360096135",
+      "provenceProduct": "15412911964545",
+      "watchProduct": "15454068244865"
+    },
+    "shopifyWrites": 4,
+    "adminAndPublicReadback": true,
+    "indexnow": {
+      "urls": [
+        "https://luxestyle.ch/products/holz-armbanduhr-fur-herren-602900",
+        "https://luxestyle.ch/products/2-teiliges-leinen-set-provence-hemd-wide-leg-hose"
+      ],
+      "utc": "2026-12-11T07:42:56+00:00",
+      "http": 200
+    },
+    "searchConsole": "CONNECTED_NO_SELECTED_PROPERTY",
+    "fullAnalyticsRepeated": false,
     "measuredSaleEffect": null
   }
 }
