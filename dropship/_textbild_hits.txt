@@ -20510,3 +20510,8 @@ gid://shopify/Product/16786685428103	40->0	Entfernbare Fake-Nägel – Kurzquadr
 gid://shopify/Product/16786715378055	133->1	Trägerkleid mit V-Ausschnitt, lang
 gid://shopify/Product/16786715574663	17->0	Yogamatten-Rucksack mit mehreren Taschen
 gid://shopify/Product/16786719834503	106->0	Langarm-Maxikleid mit Rückenausschnitt
+gid://shopify/Product/16786748539271	126->0	Langarm-Kleid mit Kragen und Gürtel
+gid://shopify/Product/16786748572039	17->0	Wanderrucksack 60 l mit atmungsaktivem Tragesystem
+gid://shopify/Product/16786748703111	13->0	Blusenkleid mit Reverskragen und Volants
+gid://shopify/Product/16786765513095	14->0	Hyaluronsäure-Gesichtsserum · 15 ml
+gid://shopify/Product/16786768691591	33->0	Leichter Nylon-Rucksack, 20–35 l, schwarz
