@@ -4748,3 +4748,5 @@
 16779018535303	Farbe:3:3	2026-12-11	futternapf-mit-grosser-saugnapf-silikon-anti-e-627400
 16779018011015	Farbe:3:3	2026-12-11	wasserdichte-armbanduhr-mit-mondphase-und-6-ze-607200
 16779017093511	Farbe:5:5	2026-12-11	zwei-farben-silikon-futterschussel-fur-katze-607700
+16779006738823	Farbe:5:5	2026-12-11	silikon-armbanduhren-mit-farbwechsel-12-mm-034944
+16778633478535	Typ:3+Farbe:3:7	2026-12-11	quarzuhr-mit-mineralglas-und-edelstahlschliess-74744f
