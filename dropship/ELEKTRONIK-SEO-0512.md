@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-10T09:41Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-11T12:29Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -80,8 +80,8 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 465 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
 | 310 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
+| 178 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
 | 175 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
-| 174 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
 | 149 | 10 | `aktentaschen-messenger` | Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags |
 | 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |
 | 109 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |

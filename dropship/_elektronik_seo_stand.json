@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-10T09:41Z",
+ "zeit": "2026-12-11T12:29Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -100,16 +100,16 @@
    "pfad": "Elektronik > Gaming & VR > Gamepads & Controller"
   },
   {
+   "handle": "ersatzteile-zubehoer",
+   "woerter": 23,
+   "produkte": 178,
+   "pfad": "Elektronik > Ersatzteile & Zubehör"
+  },
+  {
    "handle": "pc-homeoffice",
    "woerter": 25,
    "produkte": 175,
    "pfad": "Elektronik > PC & Computer"
-  },
-  {
-   "handle": "ersatzteile-zubehoer",
-   "woerter": 23,
-   "produkte": 174,
-   "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
    "handle": "aktentaschen-messenger",
