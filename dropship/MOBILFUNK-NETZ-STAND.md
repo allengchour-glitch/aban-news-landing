@@ -448,3 +448,9 @@
 | unklar |  | [Kinder-Smartwatch mit Kamera und Touchscreen](https://luxestyle.ch/products/kinder-smartwatch-mit-kamera-und-touchscreen-5947e1) |
 | unklar |  | [Kinder-Smartwatch mit Telefon, Kamera & Ortung](https://luxestyle.ch/products/kinder-smartwatch-mit-telefon-kamera-ortung-5df28d) |
 | unklar |  | [Kinder-Smartwatch mit Touchscreen, 1,44 Zoll](https://luxestyle.ch/products/kinder-smartwatch-mit-touchscreen-1-44-zoll-37c89a) |
+
+## Lauf 2026-12-11 00:53 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| unklar | CJ nicht erreicht | [LEMFO Y99 Kinder Smartwatch mit 4G & GPS](https://luxestyle.ch/products/lemfo-y99-kinder-smartwatch-mit-4g-gps-323584) |
