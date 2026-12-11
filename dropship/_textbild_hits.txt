@@ -20506,3 +20506,4 @@ gid://shopify/Product/16786659770759	58->0	Kleid mit Schleife und Trägern
 gid://shopify/Product/16786666160519	123->0	Press-on-Nägel trapezförmig lang matt
 gid://shopify/Product/16786666488199	21->0	Fischförmige Keramiknapf für Katzenfutter
 gid://shopify/Product/16786668257671	59->1	Hundegeschirr mit Leine, rot
+gid://shopify/Product/16786685428103	40->0	Entfernbare Fake-Nägel – Kurzquadratische Sets
