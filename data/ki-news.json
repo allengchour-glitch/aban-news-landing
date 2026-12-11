@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T19:33:38Z",
+ "stand": "2026-12-11T20:47:14Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,84 +18,84 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "The Open Data Behind Nemotron Models",
-   "u": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
-   "q": "Hugging Face",
-   "d": "2026-12-10T19:15:09Z",
-   "s": "",
+   "t": "Introducing GPT‑6.3 Astra",
+   "u": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "q": "OpenAI",
+   "d": "2026-12-11T19:00:00Z",
+   "s": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
    "sprache": "en"
   },
   {
-   "t": "Gemini in Chrome can now automatically apply saved AI skills",
-   "u": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-10T18:49:39Z",
-   "s": "You can now have Chrome automatically apply skills, chat with Gemini to create a skill, and add reference files alongside your instructions.",
-   "sprache": "en"
-  },
-  {
-   "t": "Edits Plus: Meta startet Bezahlabo für seine Videobearbeitungs-App",
-   "u": "https://t3n.de/news/edits-plus-meta-bezahlabo-1778135/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Googles KI-Detektor SynthID: Update lässt KI-Inhalte noch zuverlässiger erkennen",
+   "u": "https://t3n.de/news/google-ki-detektor-synthid-update-1778369/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-10T18:29:15Z",
-   "s": "Meta hat den Start des im September 2026 angekündigten Bezahlabos für seine Videobearbeitungs-App Edits bekannt gegeben. Edits Plus soll 4,99 US-Dollar kosten und Nutzer:innen mehr Speicher sowie höhe…",
+   "d": "2026-12-11T18:00:56Z",
+   "s": "Ist das echt oder KI? Googles KI-Detektor kann euch bei der Beantwortung dieser Frage in Bezug auf Bilder, Videos und Audioinhalte helfen. Ein neues Update soll SynthID noch zuverlässiger machen. weit…",
    "sprache": "de"
   },
   {
-   "t": "Black Forest Labs kauft das Züricher Robotik-Start-up Mimic für dreistelligen Millionenbetrag",
-   "u": "https://t3n.de/news/black-forest-labs-zuericher-robotik-start-up-mimic-millionenbetrag-1778102/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-10T18:01:57Z",
-   "s": "Das für Bild-KI bekannt gewordene Unternehmen Black Forest Labs expandiert in die Robotik. Laut Medienberichten kaufen die Schwarzwälder das Züricher Start-up Mimic Robotics. Es soll sich um die bishe…",
-   "sprache": "de"
-  },
-  {
-   "t": "Anzeige: Mit KI bestehende Software ohne Programmierung nachbauen",
-   "u": "https://www.golem.de/news/anzeige-mit-ki-bestehende-software-ohne-programmierung-nachbauen-2612-216253.html",
+   "t": "Trace Act: US-Abgeordnete wollen Meldepflicht für KI-Modelle aus China",
+   "u": "https://www.golem.de/news/trace-act-us-abgeordnete-wollen-meldepflicht-fuer-ki-modelle-aus-china-2612-216306.html",
    "q": "Golem",
-   "d": "2026-12-10T17:50:04Z",
-   "s": "Reverse Engineering mit KI ermöglicht den Nachbau von Software ohne Programmierkenntnisse. Ein Online-Workshop vermittelt die Methode anhand praktischer Übungen. (Golem Karrierewelt, Programmiersprach…",
+   "d": "2026-12-11T17:00:01Z",
+   "s": "Zwei US-Abgeordnete wollen offene KI-Modelle aus China nur noch gegen Registrierung freigeben. Das träfe etwa Qwen von Alibaba. (KI, Datenschutz)",
    "sprache": "de"
   },
   {
-   "t": "25 Milliarden Euro: Deutsche Firma plant 1-Gigawatt-KI-Fabrik in Bulgarien",
-   "u": "https://www.golem.de/news/ki-infrastruktur-deutsche-firma-plant-1-gigawatt-ki-fabrik-in-bulgarien-2612-216251.html",
-   "q": "Golem",
-   "d": "2026-12-10T17:25:02Z",
-   "s": "Ein Münchner Unternehmen treibt ein KI-Megaprojekt auf dem Balkan voran. Hinter dem 25-Milliarden-Euro-Vorhaben steht der Neuling Brinell Compute. (Rechenzentrum, Telekommunikation)",
-   "sprache": "de"
-  },
-  {
-   "t": "New updates to SynthID Detector",
-   "u": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-   "q": "Google AI",
-   "d": "2026-12-10T17:00:00Z",
-   "s": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.",
-   "sprache": "en"
-  },
-  {
-   "t": "Playground is expanding to more countries and languages around the world.",
-   "u": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
-   "q": "Google AI",
-   "d": "2026-12-10T17:00:00Z",
-   "s": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.",
-   "sprache": "en"
-  },
-  {
-   "t": "Instinct brings its AI agent to Google Messages with RCS support",
-   "u": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+   "t": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+   "u": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
    "q": "TechCrunch AI",
-   "d": "2026-12-10T16:39:55Z",
-   "s": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download.",
+   "d": "2026-12-11T16:10:27Z",
+   "s": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.",
    "sprache": "en"
   },
   {
-   "t": "heise+ | Hackbacks, KI-Analysen & Co.: Wie BND und Verfassungsschutz aufgerüstet werden",
-   "u": "https://www.heise.de/hintergrund/Hackbacks-KI-Analysen-Co-Wie-BND-und-Verfassungsschutz-aufgeruestet-werden-11545979.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
+   "t": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+   "u": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-11T16:05:06Z",
+   "s": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sough…",
+   "sprache": "en"
+  },
+  {
+   "t": "OpenAI gründet erste Tochterfirma in Festlandchina",
+   "u": "https://www.heise.de/news/OpenAI-gruendet-erste-Tochterfirma-in-Festlandchina-11558118.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-10T16:30:00Z",
-   "s": "Ab 2027 sollen BND und Verfassungsschutz nicht nur beobachten, sondern auch eingreifen und hacken dürfen. Kritiker halten die Reform für verfassungswidrig.",
+   "d": "2026-12-11T15:08:00Z",
+   "s": "Eine kleine Handelsfirma in Shanghai soll OpenAIs Lieferkette stützen. Das erste eigene KI-Gerät kommt frühestens Ende Februar 2027.",
    "sprache": "de"
+  },
+  {
+   "t": "Öffentliche Verwaltung: Bund weicht rechtliche Hürden für KI-Einsatz auf",
+   "u": "https://netzpolitik.org/2026/oeffentliche-verwaltung-bund-weicht-rechtliche-huerden-fuer-ki-einsatz-auf/",
+   "q": "netzpolitik.org",
+   "d": "2026-12-11T14:11:47Z",
+   "s": "Die Arbeitslast in der Verwaltung ist hoch. (Symbolbild) – CC-BY 4.0: Better Images of AI / Fanny MaurelUm den Einsatz von KI in der öffentlichen Verwaltung zu erleichtern, will die Bundesregierung da…",
+   "sprache": "de"
+  },
+  {
+   "t": "Lokale KI macht Tippen überflüssig | c't 3003",
+   "u": "https://www.heise.de/news/Lokale-KI-macht-Tippen-ueberfluessig-c-t-3003-11555992.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-11T14:00:00Z",
+   "s": "Zwei- bis dreimal schneller als Tippen: c't 3003 hat ausprobiert, welche KI-Diktier-Apps ohne Cloud und Abo wirklich etwas taugen.",
+   "sprache": "de"
+  },
+  {
+   "t": "Neue Transkriptionsmodelle von Google: Was bieten Gemini Transcribe Live 1 und Gemini Transcribe 1?",
+   "u": "https://t3n.de/news/neue-transkriptionsmodelle-von-google-was-bieten-gemini-transcribe-live-1-und-gemini-transcribe-1-1778253/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-11T13:40:42Z",
+   "s": "Google hat mit Gemini Transcribe Live 1 und Gemini Transcribe 1 zwei neue Modelle zur Spracherkennung veröffentlicht. Sie sollen noch präziser arbeiten als ihre Vorgänger – und dabei weniger kosten. w…",
+   "sprache": "de"
+  },
+  {
+   "t": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
+   "u": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-11T13:10:00Z",
+   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI is infiltrating IVF. We don’t know if it’s actually helping…",
+   "sprache": "en"
   }
  ]
 }
