@@ -34,3 +34,5 @@ Dieses Repo enthält mehrere Projekte. Das aktive Arbeitsgebiet ist der Shopify-
 - Neue Branches von `origin/main`, nie direkt nach `main`. Pull-Requests als Entwurf; gemergt wird, wenn die echten Prüfungen grün sind (`tests`, `check`, `Brand-Voice check on changed .md files`, `Deploy to Cloudflare Pages`). Die drei «Workers Builds»-Prüfungen sind immer rot und kein Fehler.
 - Texte, Kommentare und Meldungen deutsch und kurz.
 - Messen statt raten: Messgerät in beide Richtungen prüfen, nach dem Schreiben frisch lesen, den Grund eines Laufendes nennen. Details: `.claude/skills/shop-messen-nicht-raten/SKILL.md`.
+
+- Zusammenarbeit Claude ↔ Codex (Stand 11.12.2026): `docs/CODEX-CLAUDE-ABSPRACHE-1112.md` (wer macht was, Briefkasten, offene Verbesserungen); SEO-Aufgaben `docs/CODEX-SEO-AUFTRAG-1112.md`.

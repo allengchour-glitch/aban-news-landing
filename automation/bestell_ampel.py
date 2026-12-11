@@ -238,7 +238,26 @@ def braucht_auffrischung(watch, alter_s, grenze_s=600):
     return bool(offen and alter_s is not None and alter_s > grenze_s)
 
 
-def _watch_lesen():
+def fehlt_lx(nodes, watch, jetzt=None, min_alter_s=900):
+    """11.12.2026 (#1062): Der Automat legte LX1062 um 10:54 UTC an, die Watch-Datei kannte ihn aber erst Stunden später — die Ampel zeigte
+    «KEIN CJ-Auftrag ⚠️», obwohl der Auftrag bezahlt war (Fehlalarm; das Auffrischen lief nur bei UNBEZAHLT-Einträgen). True, wenn eine offene,
+    nicht reine Fortura-Bestellung älter als min_alter_s noch keinen LX-/#-Eintrag in der Watch-Datei hat: dann wird sie einmal frisch gelesen."""
+    now = jetzt or dt.datetime.now(dt.timezone.utc)
+    for o in nodes or []:
+        try:
+            nr = o["name"].lstrip("#")
+            skus = [(li.get("sku") or "") for li in o["lineItems"]["nodes"]]
+            if not skus or all(x.startswith("fortura-") for x in skus) or o.get("refunds"):
+                continue
+            alter = (now - dt.datetime.fromisoformat(o["createdAt"].replace("Z", "+00:00"))).total_seconds()
+            if alter > min_alter_s and not any(k.startswith((f"LX{nr}", f"#{nr}")) for k in (watch or {})):
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def _watch_lesen(erzwingen=False):
     """Watch-Datei lesen; steht ein Auftrag noch auf UNBEZAHLT und ist die Datei älter als 10 Minuten, den Watcher kurz laufen lassen
     (1 CJ-Listenabruf, 0 Punkte; höchstens alle 10 Minuten, Merker /tmp/bestell_ampel_watch.stamp). Fehler ändern nichts: es bleibt der alte Stand."""
     pfad = os.path.join(REPO, "dropship/_cj_order_watch_state.json")
@@ -250,7 +269,7 @@ def _watch_lesen():
         alter = time.time() - os.path.getmtime(pfad)
     except OSError:
         alter = None
-    if braucht_auffrischung(watch, alter):
+    if erzwingen or braucht_auffrischung(watch, alter):
         stamp = "/tmp/bestell_ampel_watch.stamp"
         try:
             stamp_alter = time.time() - os.path.getmtime(stamp)
@@ -274,6 +293,20 @@ def selbsttest():
     import tempfile
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt") as f:
         f.write("#1023\t(bereits-bei-cj)\tLX1023\n#1025\tSD2610121602510642100\tLX1025\t$73.29\n")
+    _j = dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.timezone.utc)
+    def _n(nr, min_alt, sku="CJ-X", refunds=None):
+        return {"name": "#" + str(nr), "createdAt": (_j - dt.timedelta(minutes=min_alt)).isoformat(), "lineItems": {"nodes": [{"sku": sku}]}, "refunds": refunds or []}
+    lx_faelle = [
+        (fehlt_lx([_n(1062, 60)], {}, jetzt=_j), True),                                   # CJ-Ware, 1 h alt, nicht im Watch -> auffrischen
+        (fehlt_lx([_n(1062, 60)], {"LX1062": {"status": "UNSHIPPED"}}, jetzt=_j), False),  # bekannt
+        (fehlt_lx([_n(1062, 5)], {}, jetzt=_j), False),                                    # zu jung, der Automat braucht ~15 min
+        (fehlt_lx([_n(1059, 90, "fortura-1")], {}, jetzt=_j), False),                      # reine Fortura: nie ein CJ-Auftrag
+        (fehlt_lx([_n(1058, 90, refunds=[{"x": 1}])], {}, jetzt=_j), False),               # erstattet/teilerstattet: eigener Pfad
+        (fehlt_lx([_n(1020, 90)], {"#1020": {"status": "MANUELL"}}, jetzt=_j), False),     # von Hand eingetragen
+    ]
+    for i, (ist, soll) in enumerate(lx_faelle):
+        if ist != soll:
+            print(f"SELBSTTEST fehlt_lx Fall {i}: {ist} statt {soll}"); return 1
     faelle = [(ledger_eintrag("1025", f.name), {"sd": "SD2610121602510642100", "lx": "LX1025", "betrag": "$73.29"}),
               (ledger_eintrag("1023", f.name), None),      # schon bei CJ, kein frischer Auftrag
               (ledger_eintrag("1026", f.name), None),      # nicht im Ledger
@@ -515,7 +548,10 @@ def _bestellungen(holen=None, watch=None, jetzt=None):
     nodes, grund = (holen or _orders_holen)()
     if nodes is None:
         print(f"BESTELLUNGEN: unklar ({grund})"); return
+    eingespeist = watch is not None
     watch = _watch_lesen() if watch is None else watch
+    if not eingespeist and fehlt_lx(nodes, watch):
+        watch = _watch_lesen(erzwingen=True)   # 11.12.: Auftrag existiert bei CJ, die Watch-Datei hinkt hinterher
     if not nodes:
         print("BESTELLUNGEN: 0 offen"); return
     now = jetzt or dt.datetime.now(dt.timezone.utc)
