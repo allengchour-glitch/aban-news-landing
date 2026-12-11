@@ -4739,3 +4739,5 @@
 16779206558087	Farbe:5:5	2026-12-11	smart-armband-mit-bluetooth-anruf-sport-762752
 16779205378439	Farbe:5:5	2026-12-11	ultra-dunne-herren-quartz-uhr-wasserdicht-leuc-615600
 16779135385991	Farbe:3:3	2026-12-11	sportliche-smartwatch-mit-herzfrequenz-783744
+16779135222151	Farbe:3:3	2026-12-11	smartwatch-mit-1-65-zoll-bildschirm-und-18-spo-718976
+16779133845895	Farbe:2:2	2026-12-11	smartwatch-mit-kopfhorern-und-anruffunktion-198784
