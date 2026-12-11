@@ -20480,3 +20480,5 @@ gid://shopify/Product/16784751460743	34->0	Gaming-Maus mit 7 Tasten und einstell
 gid://shopify/Product/16784895082887	47->2	Samt Kissenbezug mit Rüschen
 gid://shopify/Product/16784900424071	9->0	Sofaüberzug aus Chenille, 70 × 70 cm
 gid://shopify/Product/16784900555143	67->0	Kissenhülle Baumwolle-Leinen bestickt 30 × 50 cm
+gid://shopify/Product/16784933683591	13->1	Lendenkissen mit Streifen · 60 x 35 x 12 cm
+gid://shopify/Product/16784933945735	38->1	Kissenbezug mit Blumen, 30 × 50 cm
