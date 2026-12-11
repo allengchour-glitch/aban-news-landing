@@ -3791,3 +3791,5 @@ gid://shopify/Product/15448716509569	kein-video-beim-lieferanten
 gid://shopify/Product/15448716673409	kein-video-beim-lieferanten
 gid://shopify/Product/15448716771713	kein-video-beim-lieferanten
 gid://shopify/Product/15448716902785	kein-video-beim-lieferanten
+gid://shopify/Product/15448716935553	kein-video-beim-lieferanten
+gid://shopify/Product/15448717033857	kein-video-beim-lieferanten
