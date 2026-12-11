@@ -4730,3 +4730,5 @@
 16775620559239	Modell:19:19	2026-12-11	damen-winter-schal-aus-kaschmir-mischung-608800
 16775618986375	Volumen:2:2	2026-12-11	gesichtsenthaarungscreme-fur-manner-699584
 16775392133511	Farbe:8+Grösse:6:48	2026-12-11	taillenformer-fur-damen-reduzierender-shaper-358080
+16780383584647	Farbe:5:5	2026-12-11	wasserdichte-quarz-uhr-30-m-54-mm-metallgehaus-578112
+16780379095431	Farbe:4:4	2026-12-11	silikon-smartwatch-x1-0-96-bildschirm-389120
