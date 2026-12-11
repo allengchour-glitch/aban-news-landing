@@ -454,3 +454,18 @@
 | Urteil | Beleg | Produkt |
 |---|---|---|
 | unklar | CJ nicht erreicht | [LEMFO Y99 Kinder Smartwatch mit 4G & GPS](https://luxestyle.ch/products/lemfo-y99-kinder-smartwatch-mit-4g-gps-323584) |
+
+## Lauf 2026-12-11 04:28 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| 4g | 4G | [4G-Smartwatch für Kinder · 1,4″ Display](https://luxestyle.ch/products/4g-smartwatch-fur-kinder-1-4-display-a9ccc1) |
+| 4g | 4G | [Kinder-Smartwatch mit GPS und 4G](https://luxestyle.ch/products/kinder-smartwatch-mit-gps-und-4g-472704) |
+| 4g | 4G | [Smartwatch 4G mit Videoanruf und 720-mAh-Akku](https://luxestyle.ch/products/smartwatch-4g-mit-videoanruf-und-720-mah-akku-512000) |
+| bluetooth | Bluetooth | [Smartwatch GPS Fitness für Android Frauen](https://luxestyle.ch/products/smartwatch-gps-fitness-fur-android-frauen-055360) |
+| bluetooth | Bluetooth | [Smartwatch mit AMOLED-Display & GPS](https://luxestyle.ch/products/smartwatch-mit-amoled-display-gps-975040) |
+| unklar |  | [Kinder-Smartwatch mit 1,44-Zoll-IPS-Bildschirm](https://luxestyle.ch/products/kinder-smartwatch-mit-1-44-zoll-ips-bildschirm-531cff) |
+| unklar |  | [Kinder-Smartwatch mit Touchscreen, wasserdicht](https://luxestyle.ch/products/kinder-smartwatch-mit-touchscreen-wasserdicht-488384) |
+| unklar |  | [Kinder-Telefonuhr mit Touchscreen](https://luxestyle.ch/products/kinder-telefonuhr-mit-touchscreen-03bdbf) |
+| unklar-sim | Anruf/Video ohne Netzangabe | [Smartwatch mit Bluetooth-Anruf, Herzfrequenz & GPS](https://luxestyle.ch/products/smartwatch-mit-bluetooth-anruf-herzfrequenz-gp-760320) |
+| unklar-sim | SIM ohne Netz | [Smartwatch mit Kamera, GPS und SIM-Kartenslot](https://luxestyle.ch/products/smartwatch-mit-kamera-gps-und-sim-kartenslot-766656) |
