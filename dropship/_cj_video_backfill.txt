@@ -3818,3 +3818,4 @@ gid://shopify/Product/15448718967169	kein-video-beim-lieferanten
 gid://shopify/Product/15448719032705	kein-video-beim-lieferanten
 gid://shopify/Product/15448719098241	kein-video-beim-lieferanten
 gid://shopify/Product/15448719163777	kein-video-beim-lieferanten
+gid://shopify/Product/15448719196545	kein-video-beim-lieferanten
