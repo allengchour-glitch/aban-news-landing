@@ -64,3 +64,18 @@
 2026-12-05	boys-sommer-short-mit-kapuze-in-tarnmuster-176320	Baby & Kinder	Boys Sommer Short mit Kapuze in Tarnmuster	openai/gpt-oss-20b:aa-1-25-5	groq:openai/gpt-oss-120b:aa-1-25-5	GESETZT
 2026-12-05	punk-grafik-tee-aus-baumwolle-621800	Trend-Produkt	Punk-Grafik-Tee aus Baumwolle	openai/gpt-oss-20b:aa-1	groq:openai/gpt-oss-120b:aa-1	GESETZT
 2026-12-05	manner-fleece-halbbereiz-strick-mit-rollkragen-636300	Trend-Produkt	Männer-Fleece-Halbbereiz-Strick mit Rollkragen	openai/gpt-oss-20b:aa-8	groq:openai/gpt-oss-120b:aa-1	UNEINIG
+2026-12-11	einteiler-aus-100-baumwolle-551872	Baby & Kinder	Einteiler aus 100 % Baumwolle	gemini-2.5-flash:aa-1-25-10	groq:openai/gpt-oss-120b:aa-1-25-10	GESETZT
+2026-12-11	kinder-sling-jumper-mit-elch-motiv-d9f948	Baby & Kinder	Kinder-Sling-Jumper mit Elch-Motiv	gemini-2.5-flash:aa-1-25-5	groq:openai/gpt-oss-120b:aa-1-25-10	UNEINIG
+2026-12-11	manner-fleece-halbbereiz-strick-mit-rollkragen-636300	Trend-Produkt	Männer-Fleece-Halbbereiz-Strick mit Rollkragen	gemini-2.5-flash:aa-1	groq:openai/gpt-oss-120b:aa-1	GESETZT
+2026-12-11	winterneues-fleece-fur-jungen-und-madchen-455424	Baby & Kinder	Winterneues Fleece für Jungen und Mädchen	gemini-2.5-flash:aa-1	groq:openai/gpt-oss-120b:aa-1	GESETZT
+2026-12-11	computerradiator-bracket-aus-aluminium-366784	Büro & Home Office	Computerradiator-Bracket aus Aluminium	gemini-2.5-flash:el-7-8-3	groq:openai/gpt-oss-120b:el-7-8-3	GESETZT
+2026-12-11	aluminium-business-card-holder-mini-suitcase-a54563	Büro & Home Office	Aluminium-Business-Card-Holder Mini-Suitcase	gemini-2.5-flash:0	groq:openai/gpt-oss-120b:os	UNEINIG
+2026-12-11	doppelwandige-edelstahl-schussel-11-20-cm-673800	Trend-Produkt	Doppelwandige Edelstahl-Schüssel 11-20 cm	gemini-2.5-flash:hg-11	groq:openai/gpt-oss-120b:hg-11-8	GESETZT
+2026-12-11	kingston-a2000-nvme-ssd-500-gb-b6cccc	Büro & Home Office	Kingston A2000 NVMe SSD 500 GB	gemini-2.5-flash:el	groq:openai/gpt-oss-120b:el	GESETZT
+2026-12-11	turmatte-mit-geometrischem-muster-227264	Büro & Home Office	Türmatte mit geometrischem Muster	gemini-2.5-flash:hg-3-26	groq:openai/gpt-oss-120b:hg-3-26	GESETZT
+2026-12-11	tischset-mit-integriertem-15-w-ladepad-818-x-3-976256	Büro & Home Office	Tischset mit integriertem 15-W-Ladepad · 818 x 388 mm	gemini-2.5-flash:el-7-8-8	groq:openai/gpt-oss-120b:os-3-10	UNEINIG
+2026-12-11	hakelset-fur-fantasy-zwerg-figuren-645800	Trend-Produkt	Häkelset für Fantasy-Zwerg-Figuren	gemini-2.5-flash:ae-2-1	groq:openai/gpt-oss-120b:ae-2-1	GESETZT
+2026-12-11	herbstliche-lilien-aus-seide-tischdeko-625500	Trend-Produkt	Herbstliche Lilien aus Seide · Tischdeko	gemini-2.5-flash:hg-3	groq:openai/gpt-oss-120b:hg-3	GESETZT
+2026-12-11	kunstliche-kranzdeko-60-cm-durchmesser-629300	Trend-Produkt	Künstliche Kranzdeko, 60 cm Durchmesser	gemini-2.5-flash:hg-3	groq:openai/gpt-oss-120b:hg-3	GESETZT
+2026-12-11	happy-birthday-acrylkuchen-topper-616300	Trend-Produkt	Happy Birthday Acrylkuchen-Topper	gemini-2.5-flash:ae-3-2	groq:openai/gpt-oss-120b:ae-3-2	GESETZT
+2026-12-11	holzoptik-rahmen-hd-fotoalbum-10-zoll-603500	Trend-Produkt	Holzoptik-Rahmen-HD-Fotoalbum 10-Zoll	gemini-2.5-flash:hg-9	groq:openai/gpt-oss-120b:el	UNEINIG
