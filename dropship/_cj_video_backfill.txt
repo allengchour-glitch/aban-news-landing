@@ -3715,3 +3715,4 @@ gid://shopify/Product/15448707727745	kein-video-beim-lieferanten
 gid://shopify/Product/15448707760513	kein-video-beim-lieferanten
 gid://shopify/Product/15448707858817	kein-video-beim-lieferanten
 gid://shopify/Product/15448709923201	kein-video-beim-lieferanten
+gid://shopify/Product/15448710087041	kein-video-beim-lieferanten
