@@ -2573,3 +2573,35 @@ gid://shopify/Product/15500929073537	ok	Nickel-Batterie zu Kabelausgang Adapter
 gid://shopify/Product/15500929368449	nicht-versendbar	Powerbank 10000 mAh oder 6000 mAh
 gid://shopify/Product/15503258812801	nicht-versendbar	Mini Handwärmer Powerbank 2-in-1
 gid://shopify/Product/15446272803201	ok	Velo-Rücklicht mit langer Akkulaufzeit
+gid://shopify/Product/15481776472449	nicht-versendbar	Mirror Mini Power Bank 10000 mAh
+gid://shopify/Product/15495109280129	ok	Mini-Ladegerät für Sony NP-BX1 Akkus
+gid://shopify/Product/15495214858625	ok	USB-Ladegerät für Digitalkamera-Akkus
+gid://shopify/Product/15497443705217	nicht-versendbar	Mini Powerbank Schlüsselanhänger 1200 mAh
+gid://shopify/Product/15500929171841	nicht-versendbar	Leichte Power Bank mit 10000 mAh
+gid://shopify/Product/15504114614657	nicht-versendbar	Powerbank mit Kabel – leicht & schnell
+gid://shopify/Product/16732102394247	ok	USB-Ladegerät für AA/AAA-Batterien, 4 Slots
+gid://shopify/Product/16737989919111	ok	Portable 2xAA Batteriebetriebene Powerbank für Outdoor
+gid://shopify/Product/16788169916807	ok	Elektrische Mehrzweckschere · batteriebetrieben
+gid://shopify/Product/15460660543873	ok	Yagi Antenne für DJI Yu
+gid://shopify/Product/15481255592321	ok	Walkie-Talkie Batteriebox
+gid://shopify/Product/15481256706433	nicht-versendbar	PSP2000/3000 Akku-Schlankheitsmaschine
+gid://shopify/Product/15493933138305	ok	Mehrzweck-Lithiumfett Weiss
+gid://shopify/Product/15496391917953	ok	Gimbal-Schutzabdeckung für DJI Mavic
+gid://shopify/Product/15496410333569	ok	Intelligentes 4-Schacht-Ladegerät für AAA/AA-Akkus
+gid://shopify/Product/15499304468865	ok	Lithium-Ionen-Ladegerät mit vier Schächten
+gid://shopify/Product/15492144005505	ok	Reine Kupfer-Krokodilklemmen für Autobatterien
+gid://shopify/Product/15495590773121	ok	FPV Racing Flower Flying Paddle Blade
+gid://shopify/Product/16769699709319	nicht-versendbar	Gas-Heizstrahler mit Grillfunktion
+gid://shopify/Product/15495132840321	ok	Antihaft-Hotpot mit Trennwand für Gas- und Induktion
+gid://shopify/Product/16740814029191	ok	Magnetische Levitation Sternenhimmel-Lampe 14 cm
+gid://shopify/Product/16767468896647	ok	Ledertasche mit Magnetverschluss · 20–35 L
+gid://shopify/Product/15493705695617	ok	Magnetisches Make-up Pinselset Echthaar
+gid://shopify/Product/15448827134337	ok	Natürliches Agarwood-Ätherisches Öl
+gid://shopify/Product/16740785881479	nicht-versendbar	Magnetische Levitation Mondtischlampe
+gid://shopify/Product/16748071780743	nicht-versendbar	Magnetische Globusdekoration 8 Zoll
+gid://shopify/Product/16733178593671	ok	Magnetisches Mondlicht-Orb Nachtlicht
+gid://shopify/Product/15448847909249	nicht-versendbar	Magnetisches 15W Wireless Ladegerät für Smartphones
+gid://shopify/Product/15448873009537	nicht-versendbar	Magnetischer Digitaler Diktierer mit AI-Rauschunterdrückung
+gid://shopify/Product/15510957326721	ok	Magnetische Herrenuhr mit Levitation
+gid://shopify/Product/15450840203649	ok	Schwebender Bonsai-Topf mit Magnet-Levitation
+gid://shopify/Product/16741399265671	ok	Magnetische USB-Nachtlichtlampe für Schlafzimmer

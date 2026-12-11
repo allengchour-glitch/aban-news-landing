@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-11 07:41 UTC, Stand 2026-12-11 08:15 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-11 07:41 UTC, Stand 2026-12-11 08:19 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **7'816**
-- Optionen mit englischen Werten (Kandidaten): 319
+- Produkte gesehen: **13'838**
+- Optionen mit englischen Werten (Kandidaten): 597
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 779
+- Werte mit unbekanntem Wort (unverändert): 1'611
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 13
-- übersprungen «kleidungsstueck-im-wert»: 12
+- übersprungen «kollision-nach-uebersetzung»: 21
+- übersprungen «kleidungsstueck-im-wert»: 15
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -43,6 +43,14 @@
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: White Color → Weiss
 - `15448539922817` [Farbe] eleganter-casual-jumpsuit-mit-weitem-bein-613100: Lemon Green → Zitronengrün
 - `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Yellow 3pcs → Gelb · 3 Stück
+- `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
+- `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
+- `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
+- `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
+- `15454132371841` [Farbe] mid-rise-flared-jeans-629100: Medium Blue → Mittelblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -72,5 +80,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 49, `powder` 29, `opp` 21, `chain` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `deer` 19, `degrees` 17, `tea` 13, `one` 13, `⟨satzbau:praeposition⟩` 12, `cherry` 11, `shell` 11, `hat` 10, `to` 10, `blossom` 9, `insert` 9, `elegant` 9, `glittering` 8, `waist` 8, `rope` 8, `soft` 8, `cocoa` 8, `milk` 7, `hot` 7, `machine` 7, `washed` 7, `stone` 7, `carbon` 7, `filter` 7, `modelle` 6, `size` 6, `snake` 6, `handle` 6, `gun` 6, `drei` 5, `four` 5, `bright` 5, `fog` 5, `fruit` 5, `skin` 5, `papa` 5, `mama` 5, `hunde` 5, `halstuch` 5, `ice` 5, `rice` 5, `meter` 5, `sunflower` 5, `3english` 5, `3chinese` 5, `4chinese` 5, `4english` 5, `cn` 5, `11pro` 5, `light` 4, `bag` 4, `leaves` 4
+`⟨satzbau:adjektiv-vor-nomen⟩` 79, `powder` 56, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `plush` 22, `cherry` 21, `chain` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `line` 18, `of` 18, `size` 17, `⟨satzbau:praeposition⟩` 17, `one` 17, `degrees` 17, `carbon` 17, `four` 16, `tea` 16, `pin` 15, `elegant` 15, `tc` 15, `strawberry` 15, `blossom` 14, `shell` 14, `lotus` 14, `to` 14, `the` 14, `rain` 14, `cup` 13, `titanium` 12, `sunflower` 12, `ball` 11, `hat` 10, `waist` 10, `⟨satzbau:adjektivfolge⟩` 10, `deep` 10, `fiber` 10, `ding` 10, `milk` 9, `hot` 9, `insert` 9, `root` 9, `cocoa` 9, `promax` 9, `data` 9, `full` 8, `gun` 8, `glittering` 8, `rope` 8, `night` 8, `soft` 8, `stone` 8, `sport` 8
 
