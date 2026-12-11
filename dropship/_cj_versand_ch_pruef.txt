@@ -19485,3 +19485,13 @@ supernieren-richtmikrofon-798656	1750115235056324608	7	21.36	ok	landeseite
 multifunktionales-mikrofon-mit-rauschunterdruc-882944	1749339383842484224	7	20.89	ok	landeseite
 bluetooth-speaker-mit-dual-mikrofon-336384	1738921890875445248	7	33.67	ok	landeseite
 mini-lavalier-mikrofon-fur-mobilgerate-dslr-013376	1736700157284065280	16	4.92	ok	landeseite
+mikrofon-konverter-fur-kabellose-ubertragung-518464	1732304337575096320	7	10.27	ok	landeseite
+kabelloses-karaoke-mikrofon-fur-zuhause-405568	1727149316344651776	7	12.74	ok	landeseite
+outdoor-solar-powerbank-10000mah-mit-led-kompass-602800	2601060825111603000	0	-	KEINE CH-Option → DRAFT	landeseite
+k38-karaoke-mikrofon-set-996608	1727147315036688384	7	12.89	ok	landeseite
+bluetooth-speaker-mit-ktv-mikrofon-450944	1726872167545057280	7	13.37	ok	landeseite
+kabelloser-bluetooth-lautsprecher-mit-mikrofon-352320	1718916440222347264	7	18.17	ok	landeseite
+speicherkarte-fur-handy-uberwachung-502336	1603588402782416896	16	4.63	ok	landeseite
+konferenzmikrofon-mit-dsp-rauschunterdruckung-371840	1699966126916120576	16	8.35	ok	landeseite
+powerbank-mit-integriertem-kabel-10-000-mah-634900	2512160253291635100	0	-	KEINE CH-Option → DRAFT	landeseite
+nm-speicherkarte-128-gb-fur-huawei-smartphones-027712	1422000499481251840	16	4.92	ok	landeseite

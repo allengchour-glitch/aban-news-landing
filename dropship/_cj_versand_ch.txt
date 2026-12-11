@@ -2555,3 +2555,14 @@ gid://shopify/Product/15496289485185	ok	Mavic Pro Fernbedienung Handy-/Tablet-Ha
 gid://shopify/Product/15500953878913	nicht-versendbar	Mini Powerbank
 gid://shopify/Product/15500955255169	nicht-versendbar	Solar Powerbank 8000mAh mit Dual-Ladegerät
 gid://shopify/Product/16613788483975	ok	Akku-Schutzplatine für Makita 18V
+gid://shopify/Product/16613799330183	ok	USB-Kühlventilator mit Akku und Ladefunktion
+gid://shopify/Product/16745333490055	ok	Geometrisches Nachtlicht mit Akku
+gid://shopify/Product/15447865098625	ok	Lithium-Akku-Ladegerät
+gid://shopify/Product/15450252771713	ok	Batterie-Schalter
+gid://shopify/Product/15450839646593	ok	Multifunktions Bluetooth Headset mit Powerbank
+gid://shopify/Product/15460584751489	ok	Powerbank mit Kabel
+gid://shopify/Product/15481713230209	nicht-versendbar	Mini Capsule Power Bank 5000 mAh
+gid://shopify/Product/15481840042369	nicht-versendbar	Kompakte Powerbank mit Schnellladekabel
+gid://shopify/Product/15481840796033	nicht-versendbar	Mini Powerbank mit 4 Ladekabeln
+gid://shopify/Product/15493848334721	ok	V10 Universal-Ladegerät für Akkus
+gid://shopify/Product/15495192183169	ok	Filterset für DJI Mavic
