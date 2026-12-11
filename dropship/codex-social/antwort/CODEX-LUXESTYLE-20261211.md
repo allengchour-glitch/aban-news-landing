@@ -1,0 +1,59 @@
+# LuxeStyle · SEO-Tagesprotokoll · 11.12.2026
+
+Auftrag und Prioritäten sind in [CODEX-SEO-AUFTRAG-1112.md](../../../docs/CODEX-SEO-AUFTRAG-1112.md) festgehalten. Die Zuteilung vom 07.12. wurde vor dem Eingriff geprüft. Keine der 80 behandelten oder 86 Kontrollkollektionen erhielt einen neuen Link, Text oder Indexierungsstatus. [Versuchszuteilung](../../kollektionstexte-1207/zuteilung.json)
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Startseite und Fusszeile | Dem Menü `footer` zwei interne Verweise ergänzt. Die 15 früheren Menüobjekte wurden mit unveränderten IDs, Zielen und relativer Reihenfolge zurückgelesen. Die zwei neuen französischen Titel wurden separat geschrieben und geprüft. | **Live.** Auf der DE-Startseite ging die Zahl der Fusszeilenlinks von 38 auf 40. «Selbst gestalten» und «Ratgeber» je 0 → 1. Auf der FR-Startseite sind beide französischen Titel mit /fr/-Ziel bestätigt. [DE](https://luxestyle.ch/) · [FR](https://luxestyle.ch/fr) |
+| Kaufweg Keramik-Tasse | Vorher-/Nachher-Diff am veröffentlichten Gestaltungsratgeber `698444710273`. Im vorhandenen Keramik-Tassen-Abschnitt zwei Sprunglinks zur Druckvorschau ergänzt. Varianten im Admin und auf den Zielseiten gegengeprüft. | **Live.** Redaktionelle Links 13 → 15. Jede Druckvorschau 0 → 1. Geprüfte Varianten: 325 ml, CHF 22.90 (`55777979629953`), und 444 ml, CHF 25.90 (`55777979662721`). Beide HTTP 200, ACTIVE, vorausgewählt und kaufbar. [Geänderter Ratgeber](https://luxestyle.ch/pages/selbst-gestalten) |
+| Ratgeber | Zwei Texte mit Schweizer Suchabsicht und echten Variantenlinks erstellt. Fotogeschenke verlinkt drei Produkte und eine Kollektion. Modellwahl verlinkt vier Produkte und eine Kollektion. | **Entwürfe.** [Fotogeschenke](SEO-FOTOGESCHENKE-20261211.md) · [Sternenhimmel-Projektor](SEO-STERNENHIMMEL-20261211.md) |
+| Position 41–100 | Datenzugang für die Schweizer Top-30 geprüft. HYPD zeigte keine ausgewählte Search-Console-Property. Die Windsor-Domain-Property ist verbunden, aber der konkrete Datenabruf wird durch das Kontolimit des Free-Tarifs blockiert. | Positionen und aktuelle Testliste unbekannt. Keine Produktänderung auf Basis alter Berichte oder Markt-Schätzwerte. |
+| Strukturierte Daten | Drei öffentlich gerenderte JSON-LD-Blöcke des eigenständigen Produkts `tasse-zum-selbstgestalten` und den sichtbaren Judge.me-Zustand geprüft. | Keine öffentlich sichtbare Bewertung. Beide Angebote ohne eigene Rückgaberegel und Versanddetails. Die sichtbare Rückgabeseite schliesst selbst gestaltete Artikel vom freiwilligen 30-Tage-Rückgaberecht aus. Für die beiden Angebote liegt unten ein enger Korrekturvorschlag. [Tasse](https://luxestyle.ch/products/tasse-zum-selbstgestalten) · [Rückgabe](https://luxestyle.ch/policies/refund-policy#selbst-gestaltete-artikel) |
+| Indexierung | Geänderten Gestaltungsratgeber öffentlich mit eigener Canonical-URL, ohne Noindex im primären Head und in der XML-Seiten-Sitemap geprüft. Die erneute IndexNow-Meldung auf genau diese Seite beschränkt. | IndexNow HTTP 200 um 16:42:26 Schweizer Zeit, im Register bestätigt. Google-Indexierung der Änderung bleibt unbekannt. `smartwatches-anruf` steht in der Sitemap, wurde in diesem Lauf nicht erneut gemeldet. [Sitemap](https://luxestyle.ch/sitemap.xml) · [IndexNow-Register](../../_indexnow_gemeldet.tsv) |
+| Kataloghygiene | Drei klar identifizierte Kollektionen begrenzt geprüft. Sichtbare Artikel und native Mitglieder gezählt, redaktionelle Beschreibung und Canonical abgeglichen. | Drei HTTP-200-Ziele mit eigener Canonical-URL. Schweizer Lager hat 13 sichtbare Artikel, 25 Mitglieder und 178 Zeichen. Personalisierte Armbänder haben 14 / 66 / 2’385. Schmuck-Sets haben 35 / 36 / 1’616. Schweizer Lager hat eine eigenständige Suchabsicht, die beiden anderen liegen über 400 Zeichen. Keine belastbare Grundlage für Noindex oder Zusammenlegung. [Schweizer Lager](https://luxestyle.ch/collections/blitzversand-highlights) · [Armbänder](https://luxestyle.ch/collections/personalisierte-armbaender) · [Schmuck-Sets](https://luxestyle.ch/collections/schmuck-sets) |
+
+## Messung und Versuch
+
+Die Linkzahlen gelten für die geprüften Quellabschnitte. Der Selbsttest prüfte die Erkennung eines Varianten-Sprunglinks, die Ablehnung eines identischen Pfads auf fremdem Host sowie die Trennung von Hauptinhalt und Fusszeile. Beide neuen Fusszeilenlinks sind zusätzlich im öffentlichen Ratgeber-Blog bestätigt. Die HTML-Links belegen weder eine Rankingänderung noch Käufe.
+
+Die öffentliche französische Fassung des Gestaltungsratgebers liefert weiter HTTP 200 mit 14 redaktionellen Links. Die zwei neuen redaktionellen Links gehören zum Auftragsmarkt CH/de. Shopify markiert die bisherige französische Body-Übersetzung seit dem DE-Eingriff intern als veraltet und zeigt weiterhin den bisherigen französischen Inhalt. Die zwei neuen französischen Fusszeilenübersetzungen meldet Shopify als aktuell.
+
+Für den Produktversuch ist das Messfenster 11.11.–08.12.2026 für Schweizer Websuche vorgesehen. Nach einem erfolgreichen Property-Abruf sind nur verifizierte kanonische Produkt-URLs nach Impressionen im Positionsband 41–100 zu sortieren. Bei den ersten 30 Seiten die Suchanfragen mit der tatsächlichen Ausführung abgleichen. Fünf vergleichbare Paare aus Kategorie, Ausgangsimpressionen und Position bilden, die Varianten einer Paarung getrennt zuweisen und vorher die Zuteilung und Basisdaten festhalten. Je Testseite sind erst danach Titel, Meta-Beschreibung und ein belegter Textblock von mindestens 150 Wörtern vorzubereiten. Primäre Messgrösse sind organische Klicks pro Seite, Impressionen und CTR zeigen die Entwicklung ergänzend. Ein späterer Vergleich braucht gleich lange Messfenster und genügend Beobachtungen.
+
+## Quellen für die Entwürfe
+
+Die CH/de-Werte der vorhandenen HYPD-Recherche lauten 1’300 für «Tasse bedrucken», 320 für «Fototasse» und 260 für «Stofftasche bedrucken». Die gezielte HYPD-Recherche lieferte für «Sternenhimmel Projektor» 720 und für «Sternenprojektor» 210. Dies sind geschätzte monatliche Markt-Suchzahlen. Verwandte Begriffe können sich überschneiden. Bei der Modellwahl bleiben zwei Widersprüche im Shop offen benannt. Die USB-Auswahl des Kinderzimmer-Projektors widerspricht der allgemeinen Akku-Angabe. Die Auswahl «1 Bild» belegt die höhere Musterzahl des Bluetooth-Produkts nicht. Preise und Varianten vor einer Veröffentlichung erneut prüfen.
+
+## Enger Vorschlag für die Rückgabedaten
+
+Für `/products/tasse-zum-selbstgestalten`, Angebote `55792263233921` und `55792263266689`, die vorhandene `Offer` je um diese produktbezogene Ausnahme ergänzen:
+
+```json
+{
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": ["CH", "LI"],
+    "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+  }
+}
+```
+
+Der Vorschlag betrifft die freiwillige Rückgabe nach der publizierten Richtlinie. Ansprüche bei Mängeln richten sich weiter nach dem sichtbaren Rückgabetext. Vor einem Theme-Eingriff den Shop- und Merchant-Stand vergleichen. Nach einem späteren Diff beide Angebote und ein Standardprodukt öffentlich im Rich Results Test gegenprüfen. `aggregateRating`, `review` und lieferbezogene Werte bleiben an echte Nachweise gebunden. [Google Merchant Listings](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing#merchant-return-policy-properties)
+
+## Kaufwege aus Schweizer Lager
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Schweizer Lager | Auf der Kollektion «Ab Schweizer Lager» die Aussage «das genaue Lieferdatum» durch Richtwerte mit Verweis auf die Versandseite ersetzt. Deutsch und Französisch erklären jetzt den kostenlosen Schweizer Versand ab CHF 50 nach Rabatt. Im Einleitungstext je zwei direkte, lokalisierte Variantenlinks ergänzt. | **Live DE/FR.** Beide Fassungen HTTP 200 mit der eigenen Canonical-URL und je einem redaktionellen Link pro Artikel. Beide Artikel waren mit dem korrekten Produktbild, Originalvariante und aktivem Kaufknopf kaufbar. Die französische Kollektion trägt weiter `noindex, follow`. [DE](https://luxestyle.ch/collections/blitzversand-highlights) · [FR](https://luxestyle.ch/fr/collections/blitzversand-highlights) |
+| Suche und Linkvorschau | Bei beiden Taschen den Codehinweis aus der deutschen Suchbeschreibung entfernt und Schweizer Lager sowie die Versandbedingung präzisiert. | **Live.** Jeweils in `description` und `og:description` öffentlich zurückgelesen. CHF 25.90 für die Umhängetasche, CHF 24.90 für die Holo-Hüfttasche. Shop-Preise und Rabatt-Einstellungen wurden dabei nicht bearbeitet. [Umhängetasche](https://luxestyle.ch/products/umhangetasche-17-5x5x34-cm-fgack14511?variant=55970880094593) · [Holo-Hüfttasche](https://luxestyle.ch/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241) |
+| Französische Umhängetasche | Nach dem Handybefund mit deutschem Produkttext nur die vier fehlenden französischen Textfelder ergänzt. Die Holo-Hüfttasche war im echten französischen Kaufweg bereits übersetzt. | **Live.** Shopify bestätigte alle vier FR-Felder. Die öffentliche Mobilprüfung bestätigte FR-Titel, Text, Metadaten, Originalbild, Variante und CHF 25.90 am aktiven Kaufknopf. Die automatisch erzeugte Detailtabelle nennt weiterhin 34 cm als Einzelmass. Titel und Text zeigen die vollständigen drei Masse. [FR-Umhängetasche](https://luxestyle.ch/fr/products/umhangetasche-17-5x5x34-cm-fgack14511?variant=55970880094593) |
+| Organische Auffindbarkeit | Nach Canonical-, Robots- und Besitzprüfung die drei geänderten deutschen URLs gemeinsam bei IndexNow gemeldet. | HTTP 200 um 16:54:30 Schweizer Zeit. Alle drei Zeilen wurden im Register frisch zurückgelesen. Die Aufnahme in einen Suchindex und die Verkaufswirkung bleiben offen. [IndexNow-Register](../../_indexnow_gemeldet.tsv) |
+
+Die Kollektion steht ausserhalb der 80 behandelten und 86 Kontrollkollektionen. Für beide Taschen waren der aktive Artikel, der passende Variantenpreis in CHF, ein eigenes Produktfoto, aktives Tracking mit `DENY` sowie positiver Bestand an einer aktiven Shopify-Location in der Schweiz bestätigt. Die Verkaufslinks nutzen die geprüfte Variante ohne interne UTM-Parameter. Im leeren Warenkorb führt der gerenderte Link «Weiter einkaufen» zur lokalisierten Katalogseite. Das leere Attribut im Roh-HTML sitzt beim initialen Aufruf in einem inerten Template. Der Übergang nach Entfernen des letzten Artikels wurde hier nicht getestet. [Versuchszuteilung](../../kollektionstexte-1207/zuteilung.json)
+
+## Anzeigenalternative · Fototassen
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Google-Suche | Die bestehende CH/de-Nachfrage ausgewertet und eine Kampagne mit zwei responsiven Suchanzeigen vorbereitet. Sechs Exact-Keywords, zwei Zusatzlinks, eine Varianten-Zielseite mit Editor-Sprung und getrennte UTM-Kennzeichnung ausgearbeitet. | **Dateientwurf, nicht gestartet.** 17 Titel und acht Beschreibungen innerhalb der Anzeigenlimits geprüft. Fokus «Foto oder Text» und «persönliches Geschenk». Beide Varianten waren kaufbar und führten mobil in den richtigen Editor. [Anzeigenentwurf](ADS-ENTWURF-FOTOTASSE-20261211.md) |
+| Kosten und Messung | Das Google-Konto gezielt auf vorhandene Kampagnen, dieselbe exakte Anzeigen-URL und primäre Website-Kaufaktionen gelesen. Die Shopify-Stückkosten für beide Tassen geprüft. | «Kauf» ist aktiv konfiguriert. Ein echter Kauf-Event, belegte Stückkosten und separates Testbudget fehlen als Startnachweise. CHF 21 ist ein Gesamtbudgetvorschlag für einen eigenständigen Test. |
