@@ -19439,3 +19439,4 @@ rc-schlange-spielzeug-934016	1698261159977160704	7	7.19	ok	landeseite
 motorrad-usb-stick-im-cartoon-design-638976	1427893087245570048	16	4.81	ok	landeseite
 nagelspray-pistole-mit-strass-kugel-319616	1793211290782011392	16	4.71	ok	landeseite
 usb-stick-schultasche-geschenk-fur-studierende-678336	1610482568477028352	16	4.81	ok	landeseite
+rc-spruh-tierli-spinne-biene-oder-oktopus-889984	1690297622684250112	7	26.90	ok	landeseite
