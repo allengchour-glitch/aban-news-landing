@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-11T04:22Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-11T12:21Z
 
-Aktive gescannt: 26 · ohne Kategorie: 26 · heute gesetzt: 15 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 249 · ohne Kategorie: 249 · heute gesetzt: 238 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- hundegeschirr-grosse-m-l-191552 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- hundehalsband-mit-rosengold-bugel-chinesisches-620200 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- roter-blumenprint-hundegeschirr-leine-set-613200 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- faux-nylon-weihnachtsmutze-hundehalsband-leine-600900 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- katzenhalsband-mit-schnelltrocknungs-leine-632400 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- hundebrustgeschirr-mit-1-5-m-leine-648512 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- crossbody-bag-aus-polyester-619800 · Taschen → Luggage & Bags
+- gemuse-schneidegerat-mit-sieb-edelstahl-693440 · Aufbewahrung & Organizer → Home & Garden > Kitchen & Dining
+- nagel-aufbaukleber-mit-gel-textur-15-ml-860864 · Nageldesign → Health & Beauty > Personal Care > Cosmetics > Nail Care
+- tragerkleid-mit-v-ausschnitt-und-taillenband-791808 · Damenmode → Apparel & Accessories > Clothing
 

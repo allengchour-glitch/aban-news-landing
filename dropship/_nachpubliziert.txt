@@ -546,3 +546,12 @@ gid://shopify/Product/16779216257415	quartz-uhr-mit-datumsanzeige-45-mm-b748c5	Q
 gid://shopify/Product/16782171505031	holz-strassenwalze-bausatz-6be35a	Holz Strassenwalze Bausatz
 gid://shopify/Product/16782737703303	automatisches-fressnapf-system-fur-hunde-und-k-b9d47e	Automatisches Fressnapf-System für Hunde und Katzen
 gid://shopify/Product/16787187597703	langarmhemd-fur-business-und-freizeit-604900	Langarmhemd für Business und Freizeit
+gid://shopify/Product/16787205095815	augenbrauenfarbeset-3-farben-451712	Augenbrauenfärbeset · 3 Farben
+gid://shopify/Product/16787207553415	smartwatch-mit-kamera-schrittzahler-usb-3-0-182336	Smartwatch mit Kamera, Schrittzähler & USB 3.0
+gid://shopify/Product/16788170047879	smartwatch-mit-grossem-display-bluetooth-wasse-798464	Smartwatch mit grossem Display, Bluetooth, wasserdicht
+gid://shopify/Product/16788389429639	strickshirt-mit-stehkragen-zweifarbig-605700	Strickshirt mit Stehkragen, zweifarbig
+gid://shopify/Product/16788389560711	bauchtasche-herren-aus-oxfordstoff-745216	Bauchtasche Herren aus Oxfordstoff
+gid://shopify/Product/16788958413191	erweiterbarer-reiserucksack-17-36-55-l-628100	Erweiterbarer Reiserucksack 17″, 36–55 l
+gid://shopify/Product/16788967784839	funffarb-concealer-palette-4-3-g-585024	Fünffarb-Concealer-Palette · 4,3 g
+gid://shopify/Product/16789069300103	infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad	Infrarot-Wasserhahn-Adapter mit USB-Ladung
+gid://shopify/Product/16789768077703	retro-umhangetasche-aus-leder-51-cm-209664	Retro-Umhängetasche aus Leder, 51 cm
