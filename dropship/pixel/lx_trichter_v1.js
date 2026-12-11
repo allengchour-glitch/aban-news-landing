@@ -1,3 +1,4 @@
+/* ⚠️ NICHT VERWENDEN (11.12.2026, nach Prüfung durch Codex): v1 setzt Analytics- UND Werbe-Einwilligung fest auf «granted», liest Cookies ohne Shopify-Freigabe und sendet volle URLs. Ersatz: lx_trichter_v2.js (Codex, einwilligungsgesteuert, 8 Tests). v1 bleibt nur als Verlauf. */
 /* LuxeStyle Trichter v1 (Stand 11.12.2026)
    Wo: Shopify-Admin > Einstellungen > Kundenereignisse > Eigene Pixel > Pixel hinzufuegen > Name «LuxeStyle Trichter»
    Was: sendet drei Ereignisse an Google Analytics 4 (G-YJXJVC5KRX), damit der Weg zum Kauf sichtbar wird:
