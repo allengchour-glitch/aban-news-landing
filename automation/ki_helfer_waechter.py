@@ -4,6 +4,7 @@
 Prüfungen: Angebotsseite (200, Bezahlknöpfe), CSS/JS-Version im HTML = ausgelieferte Datei,
 Bezahllinks (stripe.json, buy.stripe.com antwortet), Demo-Funktion (ungültige Anfrage = 400),
 Profil ohne Schlüssel = 401. Mit ECHT=1 zusätzlich eine echte Demo-Anfrage (kostet einen KI-Aufruf).
+Bestätigung nur mit HTTP200, ok=true und nichtleerem Antworttext; 429 bleibt unbestätigt.
 Zustand (Fehlerzähler) in ZUSTAND (Datei); gemeldet wird beim 1. Fehler, dann alle 8 Läufe, und bei Erholung.
 Env: BASIS (Vorgabe https://abannews.com), TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, TROCKEN=1, ZUSTAND.
 """
@@ -63,11 +64,15 @@ def pruefen(holen=holen, echt=False):
     if echt:
         s, b = holen(f"{BASIS}/api/helfer-demo", "POST", json.dumps({"aufgabe": "mail", "text": "Haben Sie am Samstag offen?", "branche": "maler"}).encode(), timeout=40)
         try:
-            ok = s == 200 and json.loads(b).get("ok") is True
+            antwort = json.loads(b) if s == 200 else None
+            text = antwort.get("text") if isinstance(antwort, dict) else None
+            ok = isinstance(antwort, dict) and antwort.get("ok") is True and isinstance(text, str) and bool(text.strip())
         except ValueError:
             ok = False
-        if not ok and s != 429:
-            fehler.append(f"Echte Demo-Anfrage scheitert (HTTP {s})")
+        if s == 429:
+            fehler.append("Echte Demo-Anfrage gedrosselt (HTTP 429); Antworttext nicht geprüft")
+        elif not ok:
+            fehler.append(f"Echte Demo-Anfrage ohne bestätigten Antworttext (HTTP {s})")
     return fehler
 
 
