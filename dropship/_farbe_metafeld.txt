@@ -600,3 +600,9 @@ gid://shopify/Product/16786768691591	Schwarz
 gid://shopify/Product/16788349419911	Schwarz
 gid://shopify/Product/16788388086151	Schwarz
 gid://shopify/Product/16789713256839	Schwarz
+gid://shopify/Product/16791343530375	Gold
+gid://shopify/Product/16791365550471	Blau
+gid://shopify/Product/16791915921799	Mehrfarbig
+gid://shopify/Product/16791916708231	Silber
+gid://shopify/Product/16791924179335	Grün
+gid://shopify/Product/16792333746567	Schwarz

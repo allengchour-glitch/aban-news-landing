@@ -749,3 +749,5 @@ gid://shopify/Product/16788899856775	CJJJCFCF01710-8 INCHES	Runde Keramikplatte 
 gid://shopify/Product/16787205095815	CJCZ125665501AZ	Augenbrauenfärbeset · 3 Farben
 gid://shopify/Product/16788132692359	CJCZ125409801AZ	Luftkissen-Foundation 15 ml
 gid://shopify/Product/16789061403015	CJCZ124966701AZ	Schmuckkästchen mit Schminkspiegel, 2 kg
+gid://shopify/Product/16788315210119	CJCZ123266801AZ	Lidschatten-Palette mit 12 Make-up-Pinseln
+gid://shopify/Product/16784574939527	CJZN136489201AZ	Outdoor Sports Smartwatch mit Dreipositionierung
