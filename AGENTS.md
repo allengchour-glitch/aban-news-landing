@@ -36,3 +36,4 @@ Dieses Repo enthält mehrere Projekte. Das aktive Arbeitsgebiet ist der Shopify-
 - Messen statt raten: Messgerät in beide Richtungen prüfen, nach dem Schreiben frisch lesen, den Grund eines Laufendes nennen. Details: `.claude/skills/shop-messen-nicht-raten/SKILL.md`.
 
 - Zusammenarbeit Claude ↔ Codex (Stand 11.12.2026): `docs/CODEX-CLAUDE-ABSPRACHE-1112.md` (wer macht was, Briefkasten, offene Verbesserungen); SEO-Aufgaben `docs/CODEX-SEO-AUFTRAG-1112.md`.
+- Optische Webseiten-Kritik (nur ansehen, nichts ändern): `docs/CODEX-WEBSEITE-KRITIK-AUFTRAG-1112.md`.
