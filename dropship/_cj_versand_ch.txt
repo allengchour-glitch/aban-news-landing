@@ -2534,3 +2534,4 @@ gid://shopify/Product/15493498700161	nicht-versendbar	Kompaktes Wireless Powerba
 gid://shopify/Product/15493500109185	nicht-versendbar	Mini Powerbank mit hoher Kapazität
 gid://shopify/Product/15495086932353	ok	Handlicher Mini-Ventilator mit Akku
 gid://shopify/Product/15495214170497	nicht-versendbar	Kompakte 5000 mAh Powerbank mit integriertem Kabel
+gid://shopify/Product/15499217011073	ok	Lithium-Akku-Ladegerät mit USB-Ausgang
