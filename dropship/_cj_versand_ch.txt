@@ -2567,3 +2567,4 @@ gid://shopify/Product/15481840796033	nicht-versendbar	Mini Powerbank mit 4 Ladek
 gid://shopify/Product/15493848334721	ok	V10 Universal-Ladegerät für Akkus
 gid://shopify/Product/15495192183169	ok	Filterset für DJI Mavic
 gid://shopify/Product/15495239336321	ok	Mini Akku-Haarglätter
+gid://shopify/Product/15497452650881	nicht-versendbar	Kompakte Powerbank mit Dual-USB-Ausgang
