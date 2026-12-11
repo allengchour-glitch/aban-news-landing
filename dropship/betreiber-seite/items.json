@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026 ~22:15 UTC",
+ "stand": "11.12.2026 ~21:00 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -17,6 +17,20 @@
       "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
      ],
      "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+    },
+    {
+     "id": "pixel_diagnose_trennen",
+     "titel": "Shopify: Pixel «Diagnose» trennen",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "warum": "Der Test-Pixel «Diagnose» hat seinen Zweck erfüllt. Er läuft sonst für alle Besucher weiter und sendet Testereignisse an Google Analytics. Der Pixel «LuxeStyle Trichter» bleibt verbunden.",
+     "schritte": [
+      "Shopify-App > Einstellungen > Kundenereignisse.",
+      "Beim Pixel «Diagnose» auf «Aktionen» tippen > «Trennen».",
+      "Prüfen, dass der Statuspunkt grau wird und «LuxeStyle Trichter» grün bleibt."
+     ],
+     "einfuege": [],
+     "danach": "Morgen 11:30 UTC lese ich in GA4 aus den Besuchen echter Kunden, ob add_to_cart und begin_checkout ankommen (view_item kam an)."
     }
    ]
   },
@@ -37,24 +51,6 @@
      ],
      "einfuege": [],
      "danach": "Sobald Meta «verifiziert» zeigt, lege ich die Uhren-Anzeige pausiert an (Nutzlast fertig), lese sie zurück und schalte sie ein."
-    },
-    {
-     "id": "printful_1033",
-     "titel": "Printful #1033: Zustellung prüfen, bei Bedarf melden",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "Am 08.12. war keine Kundenantwort belegt. Der aktuelle Sendungsstatus und eine allfällige Printful-Meldung sind offen.",
-     "schritte": [
-      "In Printful die Bestellung PF183834327 öffnen. Den Sendungsverlauf, neue Kundenantworten und schon geöffnete Meldungen prüfen.",
-      "Falls das Paket weiterhin fehlt, keine Kundenantwort vorliegt und noch keine Meldung besteht, «Report a problem» öffnen und «Paket nicht angekommen» wählen. Dafür liegt der Meldetext unten bereit."
-     ],
-     "einfuege": [
-      {
-       "label": "Text für Printful (Betreff + Nachricht)",
-       "text": "Subject: Package not delivered — Shopify order #1033 / tracking LY076164335LV\n\nHello Printful support,\n\norder #1033 (tracking LY076164335LV, carrier Latvian Postal Services) was placed on 2026-10-31 and shipped on 2026-11-03. The tracking shows no tracking events available. The customer was promised delivery within the shipping time of the selected rate.\n\nPlease (1) check the status with the carrier and send us the inquiry reference, and (2) if the package cannot be located, reship it or refund the order.\n\nThank you."
-      }
-     ],
-     "danach": "Eine Antwort von Printful bei der Bestellung festhalten."
     }
    ]
   },
@@ -62,24 +58,6 @@
    "titel": "Später: Klicks, wenn du Zeit hast",
    "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
    "items": [
-    {
-     "id": "cj_ticket_m22",
-     "titel": "CJ-Ticket: technische Daten zum M22 (nur falls Lukas sie will)",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "CJ nennt weder Höchstgeschwindigkeit, Flugzeit, Reichweite noch GPS-Angaben und verweist auf ein Ticket. Das geht nur mit deinem CJ-Login. Der Text unten ist fertig.",
-     "schritte": [
-      "cjdropshipping.com/mine/ticket öffnen, anmelden, neues Ticket anlegen.",
-      "Den Text unten einfügen und absenden."
-     ],
-     "einfuege": [
-      {
-       "label": "Text für das CJ-Ticket (englisch)",
-       "text": "Subject: Technical data request: M22 drone with 4.5 inch screen remote (PID 2506130550011608100)\n\nHello CJ team,\n\nproduct: https://cjdropshipping.com/product/-p-2506130550011608100.html\nvariants: 6K with screen remote control, SKUs CJYD240105404DW / CJYD240105405EV / CJYD240105406FU (our order LX1061, SD2612091920100643700, variant CJYD240105406FU).\n\nOur end customer in Switzerland needs verified data from the manufacturer. Please send us, from the current datasheet:\n1. Maximum speed (km/h)\n2. Flight time per battery (minutes)\n3. Maximum control distance with the screen remote (meters)\n4. Does the drone have GPS, or only optical flow positioning? Which directions does the obstacle avoidance cover?\n5. Battery capacity (mAh) and charging time\n\nThank you very much.\nLuxeStyle CH"
-      }
-     ],
-     "danach": "Ich lese die Antwort im Zoho-Posteingang und ergänze den Produkttext."
-    },
     {
      "id": "fortura_probe",
      "titel": "Fortura: eine Probebestellung (Mo 14. bis Mi 16.12.)",
@@ -195,7 +173,8 @@
       "**Bitte nie** die Sitzung «Luxestyle status» archivieren oder löschen: an ihr hängen 38 Erinnerungen und Routinen.",
       "**Buchhaltung läuft von selbst:** Am 4. jedes Monats (erster Lauf 04.01.2027) erstellt die Sitzung die Aufstellung Einnahmen/Ausgaben und legt sie in Google Drive «LuxeStyle Buchhaltung» ab. Du musst nur einmal im Monat Kreditkarten-/Bankauszug und PDF-Rechnungen in den Drive-Ordner «Eingang» legen (5 Minuten, Handy genügt). Fristen (Ausgleichskasse Fr 29.01.2027, Steuererklärung selbständig 15.05.2027, Brief im Januar/Februar) meldet die Sitzung rechtzeitig; eingereicht wird nur von dir.",
       "**UID und Pinterest-Werbung:** Pinterest verlangt von Schweizer Firmen eine UID (ohne sie kein Anzeigenkonto). Die UID kommt gratis per Brief vom Bundesamt für Statistik, sobald die Ausgleichskasse dich gemeldet hat (Karte «Ausgleichskasse Bern»). Bis dahin das Pinterest-Formular offen lassen; die Pins laufen weiter. Dann im Formular `CHE` und neun Ziffern ohne Punkte, Striche und «MWST» eintragen.",
-      "**Sparmodus seit 08.12.:** Ich arbeite mit wenig Aufwand (keine grossen Prüfläufe, Kontrollen seltener). Aufheben: schreib «Drossel aus»."
+      "**Sparmodus seit 08.12.:** Ich arbeite mit wenig Aufwand (keine grossen Prüfläufe, Kontrollen seltener). Aufheben: schreib «Drossel aus».",
+      "**HYPD (Starter-Abo) ist verbunden:** Ich kann Google Ads, Merchant Center, Meta, Microsoft Ads und Analytics lesen; Änderungen nur als Entwurf, den du freigibst. Abo-Kosten in den HYPD-Kontoeinstellungen prüfen; ich erinnere dich bei Bedarf am 11.01."
      ]
     }
    ]
