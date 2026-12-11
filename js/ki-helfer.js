@@ -219,7 +219,7 @@
     var h = location.hash.match(/k=([A-Za-z0-9_-]+)/); if (h) { speicher(KEY, decodeURIComponent(h[1])); history.replaceState(null, "", location.pathname); }
     var key = function () { return speicher(KEY) || ""; }, stand = null, wz;
     var bereiche = $$("[data-bereich]"), knoepfe = $$(".kh-menue button[data-ziel]");
-    function zeige(b) { bereiche.forEach(function (x) { x.hidden = x.dataset.bereich !== b; }); knoepfe.forEach(function (k) { k.setAttribute("aria-current", String(k.dataset.ziel === b)); }); if (["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"].indexOf(b) >= 0) { zeige("werkzeug"); wz.setze(b); knoepfe.forEach(function (k) { k.setAttribute("aria-current", String(k.dataset.ziel === b)); }); } }
+    function zeige(b) { bereiche.forEach(function (x) { x.hidden = x.dataset.bereich !== b; }); knoepfe.forEach(function (k) { k.setAttribute("aria-current", String(k.dataset.ziel === b)); }); if (["offerte", "mail", "nachfassen", "zahlung", "einwand", "bewertung", "social"].indexOf(b) >= 0) { zeige("werkzeug"); wz.setze(b); knoepfe.forEach(function (k) { k.setAttribute("aria-current", String(k.dataset.ziel === b)); }); } }
     knoepfe.forEach(function (k) { k.addEventListener("click", function () { zeige(k.dataset.ziel); }); });
     function anmelden(text) { $("#anmelden").hidden = false; $("#arbeitsplatz").hidden = true; if (text) meld($("#anm-meld"), text, "fehler"); }
     $("#anm-form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#anm-key").value.trim(); if (!/^kh_[A-Za-z0-9_-]{20,80}$/.test(v)) { meld($("#anm-meld"), "Das sieht nicht wie ein Zugangsschlüssel aus (beginnt mit kh_).", "fehler"); return; } speicher(KEY, v); laden(); });
