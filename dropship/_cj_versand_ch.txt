@@ -2518,3 +2518,4 @@ gid://shopify/Product/15495081066881	nicht-versendbar	Dünnes Magnetisches Power
 gid://shopify/Product/15496539636097	ok	LED Teelichter Flackernd (Batteriebetrieben)
 gid://shopify/Product/15500955550081	nicht-versendbar	Essager Small Jane Power Bank 10000mAh
 gid://shopify/Product/15504119628161	ok	Dreieckige Velotasche für E-Bike Akku
+gid://shopify/Product/16603302625671	nicht-versendbar	Kompakte Powerbank 10 000 mAh mit Dual-Display
