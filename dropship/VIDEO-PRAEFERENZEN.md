@@ -1,7 +1,44 @@
-# 🎬 Video-Präferenzen — LuxeStyle (FEST, vom User 2026-06-12)
+# 🎬 Video-Präferenzen — LuxeStyle (Inhabervorgaben, zuletzt 11.12.2026)
 
 > Diese Regeln gelten für ALLE Marken-/Marketing-Videos (Reels, TikTok, FB/IG). Bei jeder neuen
 > Session ZUERST lesen und befolgen. Geändert nur auf ausdrücklichen User-Wunsch.
+
+## Alle zukünftigen Videos moderner gestalten · 11.12.2026
+
+Besitzer zum gezeigten Produkt-Reel: «das siet aus wie ein 1990 video und musik auch, sonst gut 😅😂».
+Danach ausdrücklich: **«ich meine alle zukünftige videos moderner machen»**.
+Das ist die dauerhafte Gestaltungsrichtung für alle künftig neu gebauten Marken-,
+Produkt- und Marketingvideos in diesem Ablauf, einschließlich Reels, TikToks und Shorts.
+Die zuerst gelieferte einzelne Foto-Stilprobe ist keine Abnahme eines bestimmten Formats.
+
+Bei jedem neuen Bau, auch mit einem älteren Skript oder einem externen Videowerkzeug:
+
+- **Produkt sofort zeigen:** echte Vorführung oder passendes eigenes Material ab dem ersten Bild;
+  kein mehrsekündiges reines Logo- oder Titelintro. Produktform, Farbe und belegte Funktion erhalten.
+- **Klare Schrift und kurze Texte:** serifenlose Schrift, etwa Inter, Open Sans oder DejaVu Sans;
+  ein Gedanke je Einblendung, möglichst drei bis sechs Wörter und höchstens zwei Zeilen.
+  Kleine Markenkennung; bestehende Markenfarben und Logo passend weiterverwenden.
+- **Mehr Platz fürs Produkt:** keine breiten grauen oder schwarzen Vollbreitenbalken,
+  keine plakatartige Serifenschrift und keine überladene Preis-/Texttafel.
+  Lesbarkeit durch Position, Kontrast und einen dezenten lokalen Texthintergrund sichern.
+  Bei 1080×1920 wichtige Texte ungefähr in x=90–930, y=250–1500 halten und am Handy prüfen.
+- **Zügiger, verständlicher Schnitt:** meist nach zwei bis drei Sekunden eine sinnvolle neue
+  Einstellung; kurze Übergänge, ruhige Kamerabewegung, keine langen Blenden oder Effektfolgen.
+  Das tatsächliche Produkt muss erkennbar bleiben. Quellbildrate und flüssige Bewegung prüfen.
+- **Musikrichtung modern und passend:** bei einer neuen Musikauswahl einen dezenten aktuellen
+  Beat statt Retro-, Fahrstuhl- oder selbst synthetisierter Musik vorschlagen. Die konkrete Datei
+  auf Klangpassung und kommerzielle Nutzungsrechte prüfen; ein alter Dateiname oder vorhandener
+  Track beweist beides nicht. Die konkrete Stückfreigabe nach Regel 2 bleibt erforderlich.
+- **Abschluss mit einem klaren nächsten Schritt:** Produkt ansehen beziehungsweise vorhandenen
+  Shop öffnen. Nur belegte Angaben verwenden; keine erfundene Knappheit, Bewertungen oder Wirkung.
+
+Vor der Übergabe Anfang, Mitte und Ende ansehen, Text in der mobilen Vorschau prüfen und
+vorhandenen Ton tatsächlich abhören, soweit eine Tonquelle und Hörmöglichkeit vorliegen.
+Ein Screenshot enthält keinen Ton. Aus «modern» folgt keine gemessene Verkaufssteigerung.
+
+Diese Vorgabe ändert weder die bestehenden Veröffentlichungsfreigaben noch Planer, Frequenzen,
+Budgets oder Konten. Die nächste zuständige Video-Sitzung wendet sie vor dem Rendern an.
+Ein gespeicherter Stilwunsch beweist keinen bereits ausgeführten neuen Videobau.
 
 ## Standing Rules
 1. **Stimme: seit 2.11.2026 erlaubt und erwünscht (Besitzer: «mit Hochdeutsch … gesprochene Stimme»), vorher galt «KEIN Voiceover» (12.6.2026).**
@@ -21,10 +58,10 @@
 3. **Text statt `%`** in ffmpeg-`drawtext` → „PROZENT" schreiben (sonst unsichtbar). Keine Emoji in `drawtext`
    (fehlen in DejaVu → leere Kästchen); Emoji nur in Captions.
 4. **Render-Outputs IMMER nach `reels/` kopieren**, bevor man sie sendet/postet (sonst hängt der Download).
-5. **Captions:** IG = „Link in Bio" (keine klickbaren Links); FB = Link ok. Ehrliche Claims (weltweiter
-   Versand 8–14 Tage, kein „Swiss made").
+5. **Captions:** IG = „Link in Bio" (keine klickbaren Links); FB = Link ok. Lieferzeit, Versand und
+   Zahlungsangaben vor Verwendung am jeweiligen Angebot frisch belegen; kein unbelegtes „Swiss made".
 
-## Aktiver Stand (2026-06-12)
+## Historischer Stand (2026-06-12; keine Vorlage für neue Videos)
 - Marken-Video: `reels/luxestyle-brand-{60s,30s}-text.mp4` (kein VO, Premium-Musik) = bevorzugt.
   Die `-mann.mp4`/`*.mp4`-Stimmen-Varianten existieren noch, werden aber NICHT mehr für neue Posts genutzt.
 - Schmuck-TikTok: `reels/luxestyle-schmuck-tiktok.mp4` (Text + Hype-Beat) → 13.06. auf IG+FB eingeplant.

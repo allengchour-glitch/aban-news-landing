@@ -2,6 +2,12 @@
 
 Diese Skripte haben die Bilder und Reels der Charge vom 03.11. gebaut. Sie lagen nur in `/tmp` und wären mit der Sitzung verloren gegangen.
 
+**Aktuelle Inhabervorgabe vom 11.12.: alle zukünftigen Videos moderner gestalten.** Vor einer
+Wiederverwendung [VIDEO-PRAEFERENZEN.md](../../VIDEO-PRAEFERENZEN.md) und
+[REEL-REGELN.md](../../REEL-REGELN.md) lesen. Diese historischen Skripte setzen die moderne
+Gestaltung und die Musikpause nicht automatisch um. Genau den verwendeten Renderer zuerst
+anpassen und lokal prüfen; ein alter Test oder eine alte Freigabe gilt nicht als neue Stilabnahme.
+
 - **Pfade sind fest verdrahtet** (`/tmp/sm-stories`, `/tmp/sm-geschenke`, `/tmp/sm-lieferung`, `/tmp/sm-v2`, `/tmp/cm/tts`, Musik unter `automation/music`): vor der Benutzung anpassen. Ein unabhängiger Prüfer hat das bei `karussell-geschenke` und `reel-v2` ausdrücklich bemängelt.
 - **Endung `.py.txt`:** Die Python-Hilfen tragen `.txt`, damit sie keine Python-Prüfung der CI auslösen. Zum Benutzen die Endung `.txt` entfernen und mit `/usr/bin/python3` starten (das `python3` im PATH hatte ein defektes Pillow).
 - **Prüfstand:** Stories und Karussells wurden von zwei unabhängigen Prüfern gesehen und gemessen (Stories nach zwei Runden «ok», Karussells «mit Änderungen», ohne Blocker; offene kleine Punkte stehen in `EINGEPLANT-0311.md`). Das Reel `reel-v2` ist technisch geprüft, die drei Test-Reels sind aber **nicht freigabefähig** (siehe dort). `spec_nachtlicht.env` wurde bewusst nicht übernommen: Die Zielseite hat 18 unsaubere Varianten.

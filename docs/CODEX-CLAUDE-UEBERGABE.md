@@ -1,5 +1,39 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Alle zukünftigen Marketingvideos moderner gestalten ·11.12.2026
+
+Neuer ausdrücklicher Besitzerwunsch nach der Kritik an Bildstil und Musik eines LuxeStyle-Reels:
+**«ich meine alle zukünftige videos moderner machen»**. Die zuvor gelieferte einzelne stumme
+Foto-Stilprobe war nicht der gewünschte Auftragsumfang und ist keine Abnahme eines neuen Formats.
+
+Die dauerhafte Gestaltungsrichtung steht jetzt vorn in `dropship/VIDEO-PRAEFERENZEN.md`,
+gleichlautend in `dropship/REEL-REGELN.md` und im erneuerten `dropship/SUPER-VIDEO-PLAYBOOK.md`:
+Produkt ab dem ersten Bild, kurze serifenlose Einblendungen, kleine Markenkennung, keine breiten
+grauen/schwarzen Balken, zügiger verständlicher Schnitt und moderne passende Musikrichtung.
+Bestehende Produkt-/Variantentreue, Markenidentität, Rechte und Freigaben erhalten. Kein neuer
+konkreter Musiktitel freigegeben; die bisherige Musikpause und `autoAddMusic` aus gelten weiter.
+Vorhandene Texte mit festen Eigenmusik-, Preis-/Rabatt- oder «kein Voiceover»-Standards im alten
+Playbook sind durch aktuelle Vorgaben ersetzt. Beide historischen Vorlagenanleitungen kennzeichnen
+ausdrücklich, dass ihre Skripte den neuen Stil und die Musikpause nicht automatisch umsetzen.
+
+QUELLE: aktueller Main997b74bbf und gesonderter Vergleich mit dem offenen Claude-Arbeitsstand
+PR1608/e41a0bf31; keine konkurrierende ungemergte Modernisierung der betroffenen Regeldateien.
+Die tatsächlich ausgeführte Metricool-Freigabe rendert keine Videos. Ein heutiger automatischer
+LuxeStyle-Renderer ist nicht nachgewiesen; die alten Render-Workflows sind kein solcher Beleg.
+Deshalb keine Juni-Publisher, Zeitpläne oder beliebigen Altgeneratoren für diesen Wunsch umgebaut.
+
+**Nächster Bau durch die zuständige Video-Sitzung:** die aktuellen Stilregeln zuerst lesen,
+genau den verwendeten Renderer beziehungsweise das Projekt anpassen und einen lokalen Entwurf
+mit Anfang/Mitte/Ende, mobiler Lesbarkeit, Bildrate und vorhandenem Ton prüfen. Keine alte
+Serifen-/Balkenvorlage oder Musikrotation unverändert als neue Standardfassung weiterverwenden.
+
+Nur Regel- und Anleitungsdateien geändert; keine neue Videodatei, Veröffentlichung, Nachricht,
+Planer-, Shop-, Konto-, Budget-, Secret- oder Frequenzänderung. Neue Renderausführung und
+Übernahme durch Claude sind nicht bestätigt. Finanzielle Wirkung nicht gemessen.
+Eigener isolierter Branch `codex/video-stil-1112`; echte CI und Übernahmestand im zugehörigen PR.
+`CLAUDE.md` und `SHARED-MEMORY.md` wegen dortiger paralleler Memory-Arbeit nicht geändert;
+ihr bestehender Verweis auf diese kanonische Übergabe bleibt nutzbar.
+
 ## KI-Helfer-Wächter: vorhandenen Antwortguard auf aktuellem Main fertigführen ·11.12.2026
 
 Besitzer «ok weiter» bezieht sich auf den nach PR3377 genannten offenen Wächterentwurf3376. Eigener isolierter Branch codex/waechter-1112 vom frisch gelesenen Mainfc05b78a187493171ad9c7780604c9764ed49844. AGENTS, CLAUDE und Arbeitsteilung gegenüber dem bereits gelesenen Stand bytegleich; aktuelle Übergaben, alte Nachweise und tatsächliche offene Arbeiten geprüft. PR3375 und3377 sind übernommen. Hauptseitenlauf48780705995/job149968052969 hat den Kaufclient am11.12.12:19:45UTC tatsächlich bereitgestellt; öffentlich gelesene Angebots-/Appseiten und drei Assets bestätigen Version98dcb7b12ebf. Kein erneuter Kauf-/Navigationsfix.
