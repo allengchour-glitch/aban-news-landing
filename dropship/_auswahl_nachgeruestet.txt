@@ -4767,3 +4767,6 @@
 16778009870727	Typ:2:2	2026-12-11	grosser-tragbarer-grill-fur-draussen-620700
 16778008592775	stecker-eu	2026-12-11	mini-beamer-mit-elektronischer-fokussierung-22-619700
 16778008166791	stecker-eu	2026-12-11	mini-beamer-mit-kabelgebundenem-bildschirmteil-608600
+16777999450503	Farbe:9+Grösse:10:90	2026-12-11	sofabezug-aus-chenille-fischgratmuster-601400
+16777998565767	Modell:33+Menge:2:66	2026-12-11	outdoor-sofa-kissenbezug-609500
+16777997713799	Modell:19+Grösse:5:95	2026-12-11	klappsofa-schutzhulle-aus-polyester-608500
