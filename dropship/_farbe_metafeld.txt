@@ -606,3 +606,10 @@ gid://shopify/Product/16791915921799	Mehrfarbig
 gid://shopify/Product/16791916708231	Silber
 gid://shopify/Product/16791924179335	Grün
 gid://shopify/Product/16792333746567	Schwarz
+gid://shopify/Product/16792335909255	Silber
+gid://shopify/Product/16792761008519	Silber
+gid://shopify/Product/16793378357639	Weiss
+gid://shopify/Product/16793384321415	Rot
+gid://shopify/Product/16793713475975	Grün
+gid://shopify/Product/16793713803655	Silber
+gid://shopify/Product/16794017923463	Blau
