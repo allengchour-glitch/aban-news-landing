@@ -19474,3 +19474,4 @@ nagel-set-thigh-coarse-hair-bow-258880	1783023196539727872	0	-	KEINE CH-Option â
 usb-stick-im-schoggi-design-603072	1394488998524751872	16	5.02	ok	landeseite
 kondensator-mikrofon-616200	2410300238341616400	7	16.57	ok	landeseite
 lenkradhulle-aus-kunstleder-613800	2604230359481614300	16	14.90	ok	landeseite
+lenkradbezug-aus-jacquard-stoff-604900	2604220727581605500	16	11.96	ok	landeseite
