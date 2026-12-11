@@ -4726,3 +4726,4 @@
 16776396800391	stecker-eu	2026-12-11	stahlmehlmaschine-fur-fleisch-und-wurst-612800
 16775869923719	stecker-eu	2026-12-11	vulkanstein-heizgerat-618600
 16775792066951	stecker-eu	2026-12-11	elektrischer-multifunktions-stabmixer-e5dcac
+16775714406791	stecker-eu	2026-12-11	aromatherapie-wachs-lampe-fat-2-led-nachtlicht-832768

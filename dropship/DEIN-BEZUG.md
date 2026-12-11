@@ -1,4 +1,4 @@
-# «dein» am Satzanfang — Stand 2026-12-09 09:46 UTC
+# «dein» am Satzanfang — Stand 2026-12-11 00:57 UTC
 
 Werkzeug `automation/dein_bezug.py`, Regel `automation/data/dein_bezug_regel.json`, Quelle repariert in `kollektionstexte_du_form.um()` (`ihr_satzanfang`). Geändert: {}
 
