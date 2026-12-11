@@ -32,3 +32,10 @@ Die Exporte enthalten zusammen 42’083 unterschiedliche Fehlerkontexte. Davon b
 - **Grünes Hundegeschirr mit Leine.** Die aktuell gebundene Variantenaufnahme liefert HTTP 200, und die ursprüngliche grüne Variante war zu CHF 21.90 kaufbar. Der historische CSV-Fehler «Bild kann nicht angezeigt werden» ist damit im aktuellen Shop nicht reproduziert. Google-Verarbeitung bleibt offen.
 - **Fototasse.** Shop-Preis, Verfügbarkeit, Währung, Varianten-URL und strukturierte Angebote passen für CHF 22.90 und CHF 25.90. Zwei aktive Shop-Produkte verwenden in diesen Grössen dieselben Printful-Modelle. Vor einem Eingriff sind die tatsächlichen Merchant-Ressourcen und das Bestehen beider Einträge zu bestätigen.
 - **Produktseitenfehler.** Die Live-Stichprobe mit zwölf abgelehnten Angeboten enthielt acht Bildüberlagerungen und vier Seitenfehler. Ein DRAFT- oder absichtlich ausgeschlossener Artikel bleibt in der jeweiligen Quelle geschützt. Es folgt keine Katalogquote aus dieser Stichprobe.
+
+## Neues CSS-Anzeigenkontingent · 11. Dezember 2026
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| CSS-Produktkontingent | Das Konto LuxeStyle CH 5797470070 verifiziert und den aktuellen Screenshot mit einer gezielten Live-Stichprobe von zehn Angeboten abgeglichen. | Die Oberfläche meldet 27’286 betroffene Produkte (15,3 %). Bei einem Angebot bestätigt Google in CH `item_limit_reached_ads_css` für Shopping und weitere Anzeigenziele bei gleichzeitig freigegebenen kostenlosen Einträgen. Die Stichprobe belegt keine Katalogquote. [Google-Hilfe](https://support.google.com/merchants/answer/12658070?hl=de) |
+| Kontingentanfrage | Den Text für ein Gesuch zur Erhöhung des Anzeigenkontingents in CSS-Ländern vorbereitet. Der Text bittet Google auch um das tatsächlich wirksame Limit der Schweizer Anzeigen. | **Vorbereitet.** Das Google-Formular verlangt Anmeldung. Die verfügbare Merchant-Verbindung liefert Diagnosedaten ohne Formularzugriff. [Google-Formular](https://support.google.com/merchants/contact/additional_items?hl=de) |
