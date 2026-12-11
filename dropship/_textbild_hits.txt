@@ -20499,3 +20499,4 @@ gid://shopify/Product/16786598068615	13->2	Wasserdichter Sportrucksack aus Polye
 gid://shopify/Product/16786598166919	57->3	Faltbare Reisetasche 56-75 l, wasserfest, Canvas
 gid://shopify/Product/16786600460679	86->0	Zweischichtiges Küchen-Organizer-Regal, weiss
 gid://shopify/Product/16786634506631	32->0	Trägerkleid mit V-Ausschnitt und Taillenband
+gid://shopify/Product/16786635096455	46->0	Schulterfreies Minikleid mit Schnürung
