@@ -52,7 +52,9 @@ jobs:
       # darum bei JEDEM Lauf, der Job endete als «cancelled», und die danach liegenden, blockierenden Schritte (JSON-LD, launch.html) liefen nie.
       # Jetzt: nur die geänderten HTML-Dateien, in einem einzigen Aufruf.
       - name: KI-Helfer-Workflows prüfen (ein Cron, Aufrufe, Sparse-Liste)
-        run: python3 automation/ki_helfer_workflows_test.py
+        run: |
+          python3 automation/ki_helfer_waechter_test.py
+          python3 automation/ki_helfer_workflows_test.py
 
       - name: Push-Wiederholung der Workflows prüfen
         run: python3 automation/git_push_retry_test.py
