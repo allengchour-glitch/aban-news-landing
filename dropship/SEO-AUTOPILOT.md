@@ -1,6 +1,6 @@
 # SEO-Autopilot — Wirkung
 
-Stand 2026-12-11 10:50 UTC · Quelle ShopifyQL (human, 90 T)
+Stand 2026-12-11 14:39 UTC · Quelle ShopifyQL (human, 90 T)
 
 | Datum | Artikel | Phrase | Sitzungen | Warenkörbe | Urteil |
 |---|---|---|---|---|---|
@@ -24,10 +24,10 @@ Stand 2026-12-11 10:50 UTC · Quelle ShopifyQL (human, 90 T)
 | 2026-10-22 | [haarstyling-geraete-test-ratgeber](https://luxestyle.ch/blogs/ratgeber/haarstyling-geraete-test-ratgeber) | haarstyling geräte test | 0 | 0 | überarbeiten |
 | 2026-10-23 | [fotos-fuer-homepage-kaufen-ratgeber](https://luxestyle.ch/blogs/ratgeber/fotos-fuer-homepage-kaufen-ratgeber) | foto kaufen für homepage | 0 | 0 | überarbeiten |
 | 2026-10-24 | [tastaturen-test-fuer-deine-beduerfnisse](https://luxestyle.ch/blogs/ratgeber/tastaturen-test-fuer-deine-beduerfnisse) | tastaturen test | 0 | 0 | überarbeiten |
-| 2026-11-23 | [ventilatoren-test-die-besten-modelle-fuer-2026-im-ueberblick](https://luxestyle.ch/blogs/ratgeber/ventilatoren-test-die-besten-modelle-fuer-2026-im-ueberblick) | ventilatoren test | 0 | 0 | zu jung (18 T) |
-| 2026-11-24 | [luftreiniger-test-worauf-du-beim-kauf-achten-solltest](https://luxestyle.ch/blogs/ratgeber/luftreiniger-test-worauf-du-beim-kauf-achten-solltest) | luftreiniger test | 0 | 0 | zu jung (17 T) |
-| 2026-11-25 | [jumpsuits-fuer-hochzeitsgaeste-elegante-auswahl-tipps](https://luxestyle.ch/blogs/ratgeber/jumpsuits-fuer-hochzeitsgaeste-elegante-auswahl-tipps) | jumpsuits für hochzeitsgäste | 0 | 0 | zu jung (16 T) |
-| 2026-11-26 | [weihnachtsmann-bart-kaufen-ratgeber](https://luxestyle.ch/blogs/ratgeber/weihnachtsmann-bart-kaufen-ratgeber) | weihnachtsmann bart kaufen | 0 | 0 | zu jung (15 T) |
-| 2026-11-30 | [klemmbausteine-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/klemmbausteine-weihnachten-ratgeber) | klemmbausteine weihnachten | 0 | 0 | zu jung (11 T) |
-| 2026-12-01 | [hoodies-kaufen-herren-ratgeber](https://luxestyle.ch/blogs/ratgeber/hoodies-kaufen-herren-ratgeber) | hoodies kaufen herren | 0 | 0 | zu jung (10 T) |
-| 2026-12-08 | [beleuchtung-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/beleuchtung-weihnachten-ratgeber) | beleuchtung weihnachten | 0 | 0 | zu jung (3 T) |
+| 2026-11-23 | [ventilatoren-test-die-besten-modelle-fuer-2026-im-ueberblick](https://luxestyle.ch/blogs/ratgeber/ventilatoren-test-die-besten-modelle-fuer-2026-im-ueberblick) | ventilatoren test | 0 | 0 | zu jung (19 T) |
+| 2026-11-24 | [luftreiniger-test-worauf-du-beim-kauf-achten-solltest](https://luxestyle.ch/blogs/ratgeber/luftreiniger-test-worauf-du-beim-kauf-achten-solltest) | luftreiniger test | 0 | 0 | zu jung (18 T) |
+| 2026-11-25 | [jumpsuits-fuer-hochzeitsgaeste-elegante-auswahl-tipps](https://luxestyle.ch/blogs/ratgeber/jumpsuits-fuer-hochzeitsgaeste-elegante-auswahl-tipps) | jumpsuits für hochzeitsgäste | 0 | 0 | zu jung (17 T) |
+| 2026-11-26 | [weihnachtsmann-bart-kaufen-ratgeber](https://luxestyle.ch/blogs/ratgeber/weihnachtsmann-bart-kaufen-ratgeber) | weihnachtsmann bart kaufen | 0 | 0 | zu jung (16 T) |
+| 2026-11-30 | [klemmbausteine-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/klemmbausteine-weihnachten-ratgeber) | klemmbausteine weihnachten | 0 | 0 | zu jung (12 T) |
+| 2026-12-01 | [hoodies-kaufen-herren-ratgeber](https://luxestyle.ch/blogs/ratgeber/hoodies-kaufen-herren-ratgeber) | hoodies kaufen herren | 0 | 0 | zu jung (11 T) |
+| 2026-12-08 | [beleuchtung-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/beleuchtung-weihnachten-ratgeber) | beleuchtung weihnachten | 0 | 0 | zu jung (4 T) |

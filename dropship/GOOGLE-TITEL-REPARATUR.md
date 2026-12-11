@@ -16,16 +16,13 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-10T09:14:11Z — SCHARF
+## Letzter Lauf 2026-12-11T14:40:38Z — SCHARF
 
-Gescannt 60540 aktive von 60518 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 2x gewartet, 8 s gesamt.
+Gescannt 61303 aktive von 61288 (EXACT); Wächter-Stand 5 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 5x gewartet, 26 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
-| manner-massageol-fur-den-intimbereich-903616 | POLICY | +google-policy-flag,google-policy-titel | ok |
-| shisha-aus-aluminiumlegierung-mit-kupfernen-de-629700 | RAUCH | Typ Küche & Bar → Raucherzubehör; Kategorie → hg-19; +raucher,smoke-zubehoer; −kochen,kueche | ok |
-| aschenbecher-mit-seelowen-design-d8aedf | RAUCH | Typ Küche & Bar → Raucherzubehör; Kategorie → hg-19-1; +raucher,smoke-zubehoer; −kochen,kueche | ok |
-| lion-lighter-mit-aufblasbarem-aschenbecher-7d9b69 | RAUCH | Typ Küche & Bar → Raucherzubehör; Kategorie → hg-19-1; +raucher,smoke-zubehoer; −kochen,kueche | ok |
+| resin-figur-trump-635584 | — | ⚠️ PERSON: Name steht nicht vor einem Wort — von Hand prüfen | nur Notiz |
 
 ## Ledger gesamt
 
@@ -109,7 +106,7 @@ Typ-/Tag-Korrekturen (rückgelesen):
 
 ## Nachmessung (≥ 20 h nach dem Schreiben, Google live)
 
-- tiger-aschenbecher-e2d400: keine Google-Meldung
-- tabakpfeife-mit-windschutzfunktion-013568: keine Google-Meldung
-- kleiner-glas-hookah-mit-metallfilter-125568: keine Google-Meldung
-- elektrisches-shisha-kohlegestell-555456: keine Google-Meldung
+- manner-massageol-fur-den-intimbereich-903616: keine Google-Meldung
+- shisha-aus-aluminiumlegierung-mit-kupfernen-de-629700: keine Google-Meldung
+- aschenbecher-mit-seelowen-design-d8aedf: keine Google-Meldung
+- lion-lighter-mit-aufblasbarem-aschenbecher-7d9b69: keine Google-Meldung

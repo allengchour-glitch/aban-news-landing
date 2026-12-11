@@ -497,3 +497,7 @@
 2026-12-10T09:14:10Z	NACHMESSUNG	gid://shopify/Product/16774413910407	tabakpfeife-mit-windschutzfunktion-013568	-	google		keine Google-Meldung	ok
 2026-12-10T09:14:10Z	NACHMESSUNG	gid://shopify/Product/16775429423495	kleiner-glas-hookah-mit-metallfilter-125568	-	google		keine Google-Meldung	ok
 2026-12-10T09:14:11Z	NACHMESSUNG	gid://shopify/Product/16775537557895	elektrisches-shisha-kohlegestell-555456	-	google		keine Google-Meldung	ok
+2026-12-11T14:40:36Z	NACHMESSUNG	gid://shopify/Product/16774535872903	manner-massageol-fur-den-intimbereich-903616	-	google		keine Google-Meldung	ok
+2026-12-11T14:40:37Z	NACHMESSUNG	gid://shopify/Product/16776625160583	shisha-aus-aluminiumlegierung-mit-kupfernen-de-629700	-	google		keine Google-Meldung	ok
+2026-12-11T14:40:38Z	NACHMESSUNG	gid://shopify/Product/16776832156039	aschenbecher-mit-seelowen-design-d8aedf	-	google		keine Google-Meldung	ok
+2026-12-11T14:40:38Z	NACHMESSUNG	gid://shopify/Product/16778180559239	lion-lighter-mit-aufblasbarem-aschenbecher-7d9b69	-	google		keine Google-Meldung	ok

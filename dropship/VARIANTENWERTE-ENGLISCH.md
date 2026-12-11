@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-11 07:41 UTC, Stand 2026-12-11 14:37 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-11 07:41 UTC, Stand 2026-12-11 14:39 UTC — **vollständig**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **60'000**
-- Optionen mit englischen Werten (Kandidaten): 1'884
-- Optionen übersetzt: **10** · Werte übersetzt: **28**
-- Optionen nur codebereinigt: 2
-- Werte mit unbekanntem Wort (unverändert): 6'114
+- Produkte gesehen: **61'319**
+- Optionen mit englischen Werten (Kandidaten): 1'973
+- Optionen übersetzt: **55** · Werte übersetzt: **319**
+- Optionen nur codebereinigt: 8
+- Werte mit unbekanntem Wort (unverändert): 6'249
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 65
-- übersprungen «kollision-nach-uebersetzung»: 30
+- übersprungen «kollision-nach-uebersetzung»: 31
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -83,6 +83,7 @@
 - `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Black Color → Schwarz
 - `15509446885761` [Grösse] magic-academy-freizeit-rucksack-2c9b67: 16 inches → 16 Zoll; 16inches → 16 Zoll
 - `15517782933889` [Farbe] a-linien-kleid-mit-spitze-und-ruschen-616000: Emerald Green → Smaragdgrün
+- `16778001973639` [Farbe] stiefelette-aus-kunstleder-mit-reissverschluss-782464: Dark coffee → Dunkelbraun
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -112,5 +113,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 181, `powder` 126, `inner` 93, `high` 91, `core` 90, `french` 84, `elegant` 78, `size` 74, `opp` 72, `one` 66, `bear` 66, `cherry` 59, `×` 56, `of` 56, `to` 53, `diamond` 53, `four` 51, `shell` 50, `color` 49, `code` 47, `yards` 46, `lotus` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `star` 42, `rabbit` 42, `chain` 41, `little` 41, `weiß` 41, `avocado` 39, `basic` 38, `light` 36, `(insole` 36, `full` 35, `carbon` 35, `old` 35, `⟨satzbau:material-vor-farbe⟩` 34, `plush` 33, `space` 33, `unlocked` 33, `locked` 33, `li` 32, `two` 31, `tc` 31, `three` 30, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `deer` 29, `rice` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `blossom` 28, `dinosaur` 28, `intergold` 28, `about` 28, `tea` 26, `gel` 26, `stickers` 26, `gun` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `the` 24
+`⟨satzbau:adjektiv-vor-nomen⟩` 184, `powder` 127, `inner` 93, `high` 91, `core` 90, `french` 84, `size` 78, `elegant` 78, `opp` 72, `one` 68, `bear` 66, `of` 61, `cherry` 59, `×` 56, `color` 54, `diamond` 54, `to` 53, `four` 51, `shell` 50, `code` 47, `lotus` 46, `yards` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `star` 42, `rabbit` 42, `chain` 41, `little` 41, `weiß` 41, `avocado` 40, `basic` 38, `light` 36, `(insole` 36, `full` 35, `carbon` 35, `old` 35, `⟨satzbau:material-vor-farbe⟩` 34, `plush` 33, `space` 33, `li` 33, `unlocked` 33, `locked` 33, `two` 31, `tc` 31, `gun` 30, `three` 30, `rice` 30, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `deer` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `blossom` 28, `dinosaur` 28, `intergold` 28, `about` 28, `tea` 26, `the` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24
 
