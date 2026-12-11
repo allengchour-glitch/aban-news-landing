@@ -40,6 +40,16 @@ an schreibgeschütztem HOME bei `mktemp`, keine grüne Gesamtsimulation. Echte G
 ein grüner PR-Deploy-Skip beweisen keine Bereitstellung. Nach Übernahme beide öffentlich
 ausgelieferten Inlineclients gegen genau die geprüfte Fassung abgleichen.
 
+Erster echter Hype-Pushlauf48845803065 am Headbe1857bc scheiterte im bestehenden
+Webhooktest, während der PR-Lauf desselben Heads grün war. Ursache reproduziert: Die
+Zukunftssignatur wird mit301 Sekunden Abstand erzeugt; während der asynchronen HMAC-Bildung
+kann ein Sekundenwechsel sie in die korrekt erlaubten300 Sekunden bringen. Nur die Testuhr
+der Ablehnungsmatrix ist jetzt über try/finally festgehalten; vier zusätzliche explizite
+Grenzfälle erhalten beide300-Sekundengrenzen und weisen301 Sekunden ab. Normal sowie mit
+gezielt eingefügtem Sekundentick30 Webhookprüfungen grün; Originaltest unter demselben Tick
+reproduzierbar rot. Produktiver Webhook und seine Sicherheitsgrenze bytegleich. Kein blindes
+Neustarten und keine Ausnahme für diesen echten roten Lauf; CI am korrigierten Head prüfen.
+
 Wirtschaftlicher Bezug: Ein bereits bestätigter bezahlter Zugang wird durch eine ältere
 Prüfung nicht wieder verworfen; mögliche vermiedene Sperren und Supportnacharbeit.
 Finanzielle Wirkung nicht gemessen, tatsächliche Kundenbetroffenheit unbekannt. Keine echten
