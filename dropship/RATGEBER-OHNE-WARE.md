@@ -127,7 +127,6 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Smartwatch richtig nutzen: Funktionen, Tipps & Alltag optima](/blogs/ratgeber/smartwatch-richtig-nutzen-funktionen-tipps-alltag-optimal-ausschopfen) | 0 |
 | [ANC-Kopfhörer-Guide: Noise Cancelling verstehen & richtig wä](/blogs/ratgeber/anc-kopfhorer-guide-noise-cancelling-verstehen-richtig-wahlen) | 0 |
 | [Nachhaltig leben: einfache Tipps für weniger Verbrauch im Al](/blogs/ratgeber/nachhaltig-leben-einfache-tipps-fur-weniger-verbrauch-im-alltag) | 0 |
-| [SSD, USB-Stick oder externe Festplatte? Der grosse Speicher-](/blogs/ratgeber/ssd-usb-stick-oder-externe-festplatte-der-grosse-speicher-guide) | 0 |
 | [Küchenwaage & Mess-Zubehör: präzise wiegen beim Kochen & Bac](/blogs/ratgeber/kuchenwaage-mess-zubehor-prazise-wiegen-beim-kochen-backen) | 0 |
 | [Heizdecke sicher nutzen: warme & sorgenfreie Anwendung im Al](/blogs/ratgeber/heizdecke-sicher-nutzen-warme-sorgenfreie-anwendung-im-alltag) | 0 |
 | [Gaming-Setup Basics: die Grundausstattung für deinen Spielpl](/blogs/ratgeber/gaming-setup-basics-die-grundausstattung-fur-deinen-spielplatz) | 0 |
@@ -171,4 +170,5 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Edelstahl-Schmuck für Herren 2026: Der Guide für hypoallerge](/blogs/ratgeber/edelstahl-schmuck-fur-herren-2026-der-guide-fur-hypoallergene-ketten-armbander) | 0 |
 | [Beauty-Routine 2026: Die 5 Essentials für strahlende Haut](/blogs/ratgeber/beauty-routine-2026-die-5-essentials-fur-strahlende-haut) | 0 |
 | [Powerbank kaufen 2026: So erkennst du den mAh-Schwindel](/blogs/ratgeber/powerbank-kaufen-mah-schwindel-2026) | 2 |
+| [Powerbank im Handgepäck: Regeln für Flüge ab der Schweiz](/blogs/ratgeber/powerbank-handgepaeck-regeln-flug) | 4 |
 
