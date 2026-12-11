@@ -20476,3 +20476,5 @@ gid://shopify/Product/16784665018759	126->2	Bluetooth-Lautsprecher mit Mikrofon 
 gid://shopify/Product/16784666296711	61->0	Bluetooth-Lautsprecher mit Ladebasis und Luftbefeuchter
 gid://shopify/Product/16784707355015	37->1	Multifunktionales kabelloses Lade-Mauspad mit Handyhalter
 gid://shopify/Product/16784708370823	25->1	Mauspad mit Handgelenkstütze und Cartoon-Muster
+gid://shopify/Product/16784751460743	34->0	Gaming-Maus mit 7 Tasten und einstellbarem DPI
+gid://shopify/Product/16784895082887	47->2	Samt Kissenbezug mit Rüschen
