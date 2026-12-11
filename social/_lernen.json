@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-11T10:39:36.111Z",
+  "stand": "2026-12-11T16:43:00.590Z",
   "methode": "Score je Post am Median seines Kanals+Formats (±21 Tage) gemessen, rel = (Score+5)/(Median+5), ln(rel) gekappt bei ×8; Gewicht = exp(Σ ln(rel) / (n + 3)) — Bayes-Glättung Richtung Durchschnitt (1.0). n = Inhalte (ein Reel auf IG und TikTok zählt einmal). belastbar ab n ≥ 3. «hooks» (liest der Reel-Motor) enthält NUR belastbare Hooks, Wert = vorsprung auf ln-Skala (0 = Durchschnitt, <0 schwächer); nicht gelistete Hooks zählen dort 0 = neutral. Posts unter 24 h zählen nicht. 08.12.2026: TikTok-ln(rel) aus der mittleren Sehdauer (Metricool averageTimeWatched; Aufrufe sind dort flach) statt aus den Aufrufen, wo sie vorliegt (≥ 100 Aufrufe), Verhältnis zum Median der TikTok-Posts gleicher Art (Video/Foto, ±21 Tage); Kanäle aus «lernbasis.signal_kanaele» mit Median-Score < 20 (Pinterest) zählen in keinem Gewicht und sind nie belastbar. «score», «formate» und «quelle_je_kanal» bleiben Aufrufe-Scores.",
   "fenster_tage": 90,
   "k_glaettung": 3,
@@ -10,12 +10,12 @@
     "pinterest": 480,
     "facebook": 110,
     "youtube": 106,
-    "zu_jung": 4
+    "zu_jung": 5
   },
   "inhalte": 594,
   "posts": 1169,
   "musik_verlauf": {
-    "zeilen": 716,
+    "zeilen": 717,
     "verknuepfte_inhalte": 123
   },
   "quellen_fehler": [],
@@ -1051,8 +1051,8 @@
     "gadget": {
       "n": 42,
       "gewicht": 1.32,
-      "vorsprung": 0.276,
-      "median_rel": 1.17,
+      "vorsprung": 0.28,
+      "median_rel": 1.2,
       "belastbar": true
     },
     "beauty": {
@@ -1086,14 +1086,14 @@
     "kueche": {
       "n": 40,
       "gewicht": 0.94,
-      "vorsprung": -0.066,
+      "vorsprung": -0.067,
       "median_rel": 0.9,
       "belastbar": true
     },
     "schmuck": {
       "n": 26,
       "gewicht": 0.93,
-      "vorsprung": -0.075,
+      "vorsprung": -0.073,
       "median_rel": 0.94,
       "belastbar": true
     },
@@ -1255,7 +1255,7 @@
     "instagram 18–21": {
       "n": 57,
       "gewicht": 1.03,
-      "vorsprung": 0.031,
+      "vorsprung": 0.032,
       "median_rel": 1.07,
       "belastbar": true
     },
@@ -1269,7 +1269,7 @@
     "instagram 15–18": {
       "n": 44,
       "gewicht": 1.02,
-      "vorsprung": 0.017,
+      "vorsprung": 0.018,
       "median_rel": 0.98,
       "belastbar": true
     },
@@ -1347,8 +1347,8 @@
     },
     "instagram 21–24": {
       "n": 39,
-      "gewicht": 0.9,
-      "vorsprung": -0.103,
+      "gewicht": 0.91,
+      "vorsprung": -0.098,
       "median_rel": 0.95,
       "belastbar": true
     },
@@ -1632,8 +1632,8 @@
     },
     "#pflege": {
       "n": 15,
-      "gewicht": 1.35,
-      "vorsprung": 0.302,
+      "gewicht": 1.36,
+      "vorsprung": 0.305,
       "median_rel": 1.13,
       "belastbar": true
     },
@@ -1681,8 +1681,8 @@
     },
     "#selfcare": {
       "n": 18,
-      "gewicht": 1.28,
-      "vorsprung": 0.248,
+      "gewicht": 1.29,
+      "vorsprung": 0.251,
       "median_rel": 1.1,
       "belastbar": true
     },
@@ -1723,8 +1723,8 @@
     },
     "#shoppingschweiz": {
       "n": 95,
-      "gewicht": 1.22,
-      "vorsprung": 0.202,
+      "gewicht": 1.23,
+      "vorsprung": 0.205,
       "median_rel": 1,
       "belastbar": true
     },
@@ -1973,18 +1973,18 @@
       "median_rel": 1.3,
       "belastbar": false
     },
+    "#skincare": {
+      "n": 19,
+      "gewicht": 1.11,
+      "vorsprung": 0.105,
+      "median_rel": 1.07,
+      "belastbar": true
+    },
     "#sternenprojektor": {
       "n": 3,
       "gewicht": 1.11,
       "vorsprung": 0.103,
       "median_rel": 1.16,
-      "belastbar": true
-    },
-    "#skincare": {
-      "n": 19,
-      "gewicht": 1.11,
-      "vorsprung": 0.102,
-      "median_rel": 1.07,
       "belastbar": true
     },
     "#sneaker": {
@@ -2172,7 +2172,7 @@
     "#luxestyle": {
       "n": 603,
       "gewicht": 1.06,
-      "vorsprung": 0.061,
+      "vorsprung": 0.062,
       "median_rel": 1,
       "belastbar": true
     },
@@ -2337,13 +2337,6 @@
       "median_rel": 1.11,
       "belastbar": false
     },
-    "#geschenkidee": {
-      "n": 93,
-      "gewicht": 1.04,
-      "vorsprung": 0.041,
-      "median_rel": 1,
-      "belastbar": true
-    },
     "#lichterkette": {
       "n": 1,
       "gewicht": 1.04,
@@ -2364,6 +2357,13 @@
       "vorsprung": 0.041,
       "median_rel": 1.18,
       "belastbar": false
+    },
+    "#geschenkidee": {
+      "n": 93,
+      "gewicht": 1.04,
+      "vorsprung": 0.041,
+      "median_rel": 1,
+      "belastbar": true
     },
     "#weihnachtsgeschenk": {
       "n": 19,
@@ -2440,6 +2440,27 @@
       "gewicht": 1.03,
       "vorsprung": 0.034,
       "median_rel": 1.15,
+      "belastbar": false
+    },
+    "#statementohrringe": {
+      "n": 1,
+      "gewicht": 1.03,
+      "vorsprung": 0.033,
+      "median_rel": 1.14,
+      "belastbar": false
+    },
+    "#retroohrringe": {
+      "n": 1,
+      "gewicht": 1.03,
+      "vorsprung": 0.033,
+      "median_rel": 1.14,
+      "belastbar": false
+    },
+    "#geometrisch": {
+      "n": 1,
+      "gewicht": 1.03,
+      "vorsprung": 0.033,
+      "median_rel": 1.14,
       "belastbar": false
     },
     "#kinderspielzeug": {
@@ -2554,27 +2575,6 @@
       "median_rel": 1.04,
       "belastbar": false
     },
-    "#statementohrringe": {
-      "n": 1,
-      "gewicht": 1.02,
-      "vorsprung": 0.017,
-      "median_rel": 1.07,
-      "belastbar": false
-    },
-    "#retroohrringe": {
-      "n": 1,
-      "gewicht": 1.02,
-      "vorsprung": 0.017,
-      "median_rel": 1.07,
-      "belastbar": false
-    },
-    "#geometrisch": {
-      "n": 1,
-      "gewicht": 1.02,
-      "vorsprung": 0.017,
-      "median_rel": 1.07,
-      "belastbar": false
-    },
     "#lichtideen": {
       "n": 2,
       "gewicht": 1.02,
@@ -2659,10 +2659,10 @@
       "median_rel": 1.04,
       "belastbar": false
     },
-    "#weihnachtsdeko": {
-      "n": 21,
-      "gewicht": 1,
-      "vorsprung": 0.005,
+    "#modeschweiz": {
+      "n": 12,
+      "gewicht": 1.01,
+      "vorsprung": 0.006,
       "median_rel": 1,
       "belastbar": true
     },
@@ -2686,6 +2686,13 @@
       "vorsprung": 0.004,
       "median_rel": 1.01,
       "belastbar": false
+    },
+    "#weihnachtsdeko": {
+      "n": 21,
+      "gewicht": 1,
+      "vorsprung": 0.003,
+      "median_rel": 1,
+      "belastbar": true
     },
     "#adventsdeko": {
       "n": 3,
@@ -2804,13 +2811,6 @@
       "gewicht": 0.99,
       "vorsprung": -0.006,
       "median_rel": 1,
-      "belastbar": true
-    },
-    "#modeschweiz": {
-      "n": 12,
-      "gewicht": 0.99,
-      "vorsprung": -0.008,
-      "median_rel": 0.96,
       "belastbar": true
     },
     "#mondsteinring": {
@@ -3144,8 +3144,8 @@
     },
     "#kerzenhalter": {
       "n": 3,
-      "gewicht": 0.96,
-      "vorsprung": -0.042,
+      "gewicht": 0.95,
+      "vorsprung": -0.046,
       "median_rel": 0.74,
       "belastbar": true
     },
@@ -3317,6 +3317,13 @@
       "median_rel": 0.73,
       "belastbar": false
     },
+    "#fashionschweiz": {
+      "n": 37,
+      "gewicht": 0.92,
+      "vorsprung": -0.082,
+      "median_rel": 0.83,
+      "belastbar": true
+    },
     "#homeworkout": {
       "n": 5,
       "gewicht": 0.92,
@@ -3344,13 +3351,6 @@
       "vorsprung": -0.087,
       "median_rel": 0.71,
       "belastbar": false
-    },
-    "#fashionschweiz": {
-      "n": 37,
-      "gewicht": 0.92,
-      "vorsprung": -0.087,
-      "median_rel": 0.83,
-      "belastbar": true
     },
     "#trending": {
       "n": 18,
@@ -3550,8 +3550,8 @@
     },
     "#herbstmode": {
       "n": 32,
-      "gewicht": 0.86,
-      "vorsprung": -0.145,
+      "gewicht": 0.87,
+      "vorsprung": -0.139,
       "median_rel": 0.81,
       "belastbar": true
     },
@@ -3691,7 +3691,7 @@
     "#wichteln": {
       "n": 17,
       "gewicht": 0.77,
-      "vorsprung": -0.261,
+      "vorsprung": -0.262,
       "median_rel": 0.9,
       "belastbar": true
     },
