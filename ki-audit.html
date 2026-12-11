@@ -225,6 +225,7 @@
   try{ key=localStorage.getItem(KEY)||''; }catch(e){}
   function $(id){ return document.getElementById(id); }
   var statusEl=$('proStatus'), input=$('proKey'), runBtn=$('auditRun'), lockedNote=$('lockedNote');
+  var validationAttempt=0;
 
   function setUnlocked(on){
     if(statusEl){ statusEl.hidden=false; statusEl.textContent=on?'✓ Aktiv':'Gesperrt'; statusEl.className='ustate '+(on?'on':'off'); }
@@ -233,13 +234,15 @@
   }
   function validate(k, quiet){
     k=(k||'').trim(); if(!k) return;
+    var attempt=++validationAttempt;
     var btn=$('proUnlock'); if(btn&&!quiet){ btn.disabled=true; btn.textContent='Prüfe …'; }
     fetch('/api/pro-validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({license_key:k})})
       .then(function(r){return r.json();}).then(function(d){
+        if(attempt!==validationAttempt) return;
         if(d&&d.valid){ key=k; try{localStorage.setItem(KEY,k);}catch(e){} setUnlocked(true); }
         else{ setUnlocked(false); if(!quiet) $('unlockSub').textContent='Schlüssel ungültig oder abgelaufen.'; }
-      }).catch(function(){ if(!quiet) $('unlockSub').textContent='Etwas ist schiefgelaufen. Bitte nochmal.'; })
-      .finally(function(){ if(btn){ btn.disabled=false; btn.textContent='Freischalten'; } });
+      }).catch(function(){ if(attempt!==validationAttempt) return; if(!quiet) $('unlockSub').textContent='Etwas ist schiefgelaufen. Bitte nochmal.'; })
+      .finally(function(){ if(attempt!==validationAttempt) return; if(btn){ btn.disabled=false; btn.textContent='Freischalten'; } });
   }
   var unlockBtn=$('proUnlock');
   if(unlockBtn) unlockBtn.addEventListener('click', function(){ validate(input&&input.value, false); });
