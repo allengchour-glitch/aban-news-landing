@@ -1,4 +1,4 @@
-# Kollektionen: Versprechen ohne Beleg — Stand 2026-12-10 09:32 UTC
+# Kollektionen: Versprechen ohne Beleg — Stand 2026-12-11 00:54 UTC
 
 ⚠️ KOLL-VERSPRECHEN: 0 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 0/1 · R5 0/0 · R6 0/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 11/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok
 
@@ -11,49 +11,49 @@ R1 «✔ Geprüfte …» · R3 «Geprüft…» · R4 Tempo/Werktage ohne belegte
 
 ## Nicht im Onlineshop veröffentlicht (43)
 
-- `adidas` — R9 «Entdecke hier deine neuen Adidas-Lieblinge» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `beauty-marken` — R9 «Premium-Beauty: Chanel, Clinique, Artdeco, Revlon, La Roche-» · Kanäle: Headless, Inbox, Luxe Style Headless
-- `calvin-klein` — R9 «Entdecke bei LuxeStyle die exklusive Calvin Klein Kollektion» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `casio` — R9 «Entdecke bei LuxeStyle die vielfältige Casio Kollektion, die» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `citizen` — R9 «Entdecke bei LuxeStyle die exklusive Citizen Kollektion, die» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `elektriker-werkzeug` — R9 «Von leistungsstarken Dewalt Bohrern und Schraubendrehern übe» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `eu-lager-schnell` — R6 «Lieferzeit auf jeder Produktseite, Gratis-Versand ab CHF 50 » · Kanäle: Headless, Luxe Style Headless, Point of Sale
-- `express-lieferung` · CH-Lager 0 aktive — R4 «Entdecke unsere exklusive "⚡ Express-Lieferung EU" Kollektio» · Kanäle: Headless, Luxe Style Headless
-- `festina` — R9 «Festina bei LuxeStyle» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `fila` — R9 «Fila bei LuxeStyle» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `herren-duefte` — R9 «Herren-Düfte bei LuxeStyle: Original Marken-Parfums (Dior, H» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `hugo-boss` — R9 «Entdecke bei LuxeStyle die exklusive Hugo Boss Kollektion, d» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `kaffee-maschinen` — R9 «Melitta» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `kinderspielzeug` — R9 «Ob du ein Puppenhaus von Playmobil oder Barbie suchst, ein S» · Kanäle: keine
-- `lancome` — R9 «Entdecke bei LuxeStyle die exquisite Welt von Lancôme, wo ze» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `loreal` — R9 «L'Oréal bei LuxeStyle» · Kanäle: keine
-- `marke-adidas` — R9 «Entdecke hier deine neuen Adidas-Lieblinge» · Kanäle: Headless, Luxe Style Headless
-- `marke-chanel` — R9 «Entdecke bei uns die Welt von Chanel» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `marke-clinique` — R9 «Entdecke hier die Welt von Clinique» · Kanäle: Headless, Inbox, Luxe Style Headless
-- `marke-jack-jones` — R9 «Entdecke bei uns die vielfältige Welt von Jack & Jones» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `marke-logitech` — R9 «Entdecke hier die Welt von Logitech» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `marke-new-era` — R9 «Entdecke deine neue Lieblings-Cap von New Era» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `marke-nike` — R9 «Entdecke hier deine neuen Nike Sportschuhe und Sneaker» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `marke-reebok` — R9 «Entdecke hier deine neuen Reebok Essentials» · Kanäle: Headless, Luxe Style Headless
-- `marke-under-armour` — R9 «Entdecke hier deine neuen Under Armour Turnschuhe für Fitnes» · Kanäle: Headless, Luxe Style Headless
-- `marken-sport` — R9 «Hier findest du eine vielseitige Auswahl an bequemen und sty» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `michael-kors` — R9 «Entdecke bei LuxeStyle die exklusive Michael Kors Kollektion» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `mode-marken` — R9 «Fashion der Top-Marken: Jack & Jones, Columbia, Burton, The » · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `morellato` — R9 «Entdecke bei LuxeStyle die exquisite Morellato Kollektion, d» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `pierre-cardin` — R9 «Entdecke die vielfältige Welt von Pierre Cardin bei uns» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `pool-schwimmen` — R9 «Hier findest du alles für dein perfektes Badeerlebnis: Von r» · Kanäle: keine
-- `reebok` — R9 «Entdecke hier deine neuen Reebok Essentials» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `spielzeug-puppen` — R9 «ch unsere bezaubernde Kollektion "Puppen & Puppenhaus", die » · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `superdry` — R9 «Superdry bei LuxeStyle» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `swatch` — R9 «Entdecke hier die bunte Vielfalt der Swatch Uhren» · Kanäle: Headless, Luxe Style Headless
-- `tauchen-schnorcheln` — R9 «Entdecke bequeme Neoprenanzüge für optimalen Schutz und Komf» · Kanäle: Headless, Luxe Style Headless
-- `tech-marken` — R9 «Technik-Top-Marken: JBL, Sony, Logitech, Trust, Nacon, Start» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `tommy-hilfiger` — R9 «Entdecke hier die vielfältige Welt von Tommy Hilfiger» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `trainingsanzuege-sets` — R9 «Ob farbenfrohe Modelle von Adidas, Puma oder Champion für Da» · Kanäle: keine
-- `under-armour` — R9 «Entdecke bei LuxeStyle die innovative Under Armour Kollektio» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `vereins-fanartikel` — R9 «Hier findest du eine tolle Auswahl an Fanartikeln, von Fussb» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `weleda` — R9 «Weleda bei LuxeStyle» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
-- `wm-fussball-2026` — R9 «Ob Adidas Argentinien 24 blau oder Jamaica 2024 Pre Match gr» · Kanäle: Headless, Inbox, Luxe Style Headless, Point of Sale
+- `adidas` — R9 «Entdecke hier deine neuen Adidas-Lieblinge»
+- `beauty-marken` — R9 «Premium-Beauty: Chanel, Clinique, Artdeco, Revlon, La Roche-»
+- `calvin-klein` — R9 «Entdecke bei LuxeStyle die exklusive Calvin Klein Kollektion»
+- `casio` — R9 «Entdecke bei LuxeStyle die vielfältige Casio Kollektion, die»
+- `citizen` — R9 «Entdecke bei LuxeStyle die exklusive Citizen Kollektion, die»
+- `elektriker-werkzeug` — R9 «Von leistungsstarken Dewalt Bohrern und Schraubendrehern übe»
+- `eu-lager-schnell` — R6 «Lieferzeit auf jeder Produktseite, Gratis-Versand ab CHF 50 »
+- `express-lieferung` · CH-Lager 0 aktive — R4 «Entdecke unsere exklusive "⚡ Express-Lieferung EU" Kollektio»
+- `festina` — R9 «Festina bei LuxeStyle»
+- `fila` — R9 «Fila bei LuxeStyle»
+- `herren-duefte` — R9 «Herren-Düfte bei LuxeStyle: Original Marken-Parfums (Dior, H»
+- `hugo-boss` — R9 «Entdecke bei LuxeStyle die exklusive Hugo Boss Kollektion, d»
+- `kaffee-maschinen` — R9 «Melitta»
+- `kinderspielzeug` — R9 «Ob du ein Puppenhaus von Playmobil oder Barbie suchst, ein S»
+- `lancome` — R9 «Entdecke bei LuxeStyle die exquisite Welt von Lancôme, wo ze»
+- `loreal` — R9 «L'Oréal bei LuxeStyle»
+- `marke-adidas` — R9 «Entdecke hier deine neuen Adidas-Lieblinge»
+- `marke-chanel` — R9 «Entdecke bei uns die Welt von Chanel»
+- `marke-clinique` — R9 «Entdecke hier die Welt von Clinique»
+- `marke-jack-jones` — R9 «Entdecke bei uns die vielfältige Welt von Jack & Jones»
+- `marke-logitech` — R9 «Entdecke hier die Welt von Logitech»
+- `marke-new-era` — R9 «Entdecke deine neue Lieblings-Cap von New Era»
+- `marke-nike` — R9 «Entdecke hier deine neuen Nike Sportschuhe und Sneaker»
+- `marke-reebok` — R9 «Entdecke hier deine neuen Reebok Essentials»
+- `marke-under-armour` — R9 «Entdecke hier deine neuen Under Armour Turnschuhe für Fitnes»
+- `marken-sport` — R9 «Hier findest du eine vielseitige Auswahl an bequemen und sty»
+- `michael-kors` — R9 «Entdecke bei LuxeStyle die exklusive Michael Kors Kollektion»
+- `mode-marken` — R9 «Fashion der Top-Marken: Jack & Jones, Columbia, Burton, The »
+- `morellato` — R9 «Entdecke bei LuxeStyle die exquisite Morellato Kollektion, d»
+- `pierre-cardin` — R9 «Entdecke die vielfältige Welt von Pierre Cardin bei uns»
+- `pool-schwimmen` — R9 «Hier findest du alles für dein perfektes Badeerlebnis: Von r»
+- `reebok` — R9 «Entdecke hier deine neuen Reebok Essentials»
+- `spielzeug-puppen` — R9 «ch unsere bezaubernde Kollektion "Puppen & Puppenhaus", die »
+- `superdry` — R9 «Superdry bei LuxeStyle»
+- `swatch` — R9 «Entdecke hier die bunte Vielfalt der Swatch Uhren»
+- `tauchen-schnorcheln` — R9 «Entdecke bequeme Neoprenanzüge für optimalen Schutz und Komf»
+- `tech-marken` — R9 «Technik-Top-Marken: JBL, Sony, Logitech, Trust, Nacon, Start»
+- `tommy-hilfiger` — R9 «Entdecke hier die vielfältige Welt von Tommy Hilfiger»
+- `trainingsanzuege-sets` — R9 «Ob farbenfrohe Modelle von Adidas, Puma oder Champion für Da»
+- `under-armour` — R9 «Entdecke bei LuxeStyle die innovative Under Armour Kollektio»
+- `vereins-fanartikel` — R9 «Hier findest du eine tolle Auswahl an Fanartikeln, von Fussb»
+- `weleda` — R9 «Weleda bei LuxeStyle»
+- `wm-fussball-2026` — R9 «Ob Adidas Argentinien 24 blau oder Jamaica 2024 Pre Match gr»
 
 ## Manuell (Titel / SEO-Titel) (28)
 
@@ -97,7 +97,7 @@ R1 «✔ Geprüfte …» · R3 «Geprüft…» · R4 Tempo/Werktage ohne belegte
 - `premium-bundles` (unveröffentlicht) — R1 descriptionHtml: «✔ Geprüfte Qualität» · R3 descriptionHtml: «✔ Geprüfte Qualität» · R4 descriptionHtml: «🚚 Schnelle Lieferung» · R6 descriptionHtml: «Gratis-Versand ab CHF 50» · R6 seo.description: «Gratis-Versand ab CHF 50, –10% mit Code WELCOME10»
 - `premium-marken-lager` (unveröffentlicht) — R6 descriptionHtml: «🚚 Gratis-Versand ab CHF 50» · R6 seo.description: «Gratis-Versand ab CHF 50, 30 Tage Rückgabe, −10% mit Code WELCOME10»
 
-## Nicht im Onlineshop, aber in anderen Kanälen veröffentlicht (0) — Betreiber-Entscheid
+## Nicht im Onlineshop, aber in anderen Kanälen veröffentlicht (?) — Betreiber-Entscheid
 
 Roter Fund in einer Kollektion, die im Onlineshop unveröffentlicht ist, aber in anderen Verkaufskanälen steht (ohne Headless, Inbox, Luxe Style Headless, Online Store, Point of Sale). Ob diese Kanäle den Kollektionstext anzeigen, ist nicht geprüft; die Ampel zählt nur den Onlineshop.
 
