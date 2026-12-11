@@ -20478,3 +20478,5 @@ gid://shopify/Product/16784707355015	37->1	Multifunktionales kabelloses Lade-Mau
 gid://shopify/Product/16784708370823	25->1	Mauspad mit Handgelenkstütze und Cartoon-Muster
 gid://shopify/Product/16784751460743	34->0	Gaming-Maus mit 7 Tasten und einstellbarem DPI
 gid://shopify/Product/16784895082887	47->2	Samt Kissenbezug mit Rüschen
+gid://shopify/Product/16784900424071	9->0	Sofaüberzug aus Chenille, 70 × 70 cm
+gid://shopify/Product/16784900555143	67->0	Kissenhülle Baumwolle-Leinen bestickt 30 × 50 cm
