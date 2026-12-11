@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 412,
-  "updatedAt": "2026-12-11T07:45:37Z",
+  "revision": 413,
+  "updatedAt": "2026-12-11T13:07:51Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90109,6 +90109,51 @@
     },
     "searchConsole": "CONNECTED_NO_SELECTED_PROPERTY",
     "fullAnalyticsRepeated": false,
+    "measuredSaleEffect": null
+  },
+  "addendum413": {
+    "at": "2026-12-11T13:07:51Z",
+    "dateZurich": "2026-12-11",
+    "proof": "dropship/codex-handoff-20261018/R413-MITTAG-20261211.md",
+    "shopify": {
+      "writes": 1,
+      "productId": "15450834370945",
+      "optionId": "17882835419521",
+      "before": "Farbe",
+      "after": "Ausführung",
+      "variantIds": [
+        "55889750360449",
+        "55889750393217"
+      ],
+      "nativePublicReadback": true,
+      "frPublicLabel": "Version",
+      "frTranslationMetadata": "UPSTREAM_ERROR"
+    },
+    "metricool": {
+      "readThrough": "2026-12-18T23:59:59+01:00",
+      "ownWrites": 0,
+      "knownTodayPublished": 5,
+      "remainingSlots": 0,
+      "youtube": {
+        "metricoolId": "463409842",
+        "uuid": "-3241299529254941219",
+        "status": "PUBLISHED",
+        "platformId": "7lj6J3Vp0zQ"
+      }
+    },
+    "cascade": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "variantId": "67870931517831",
+      "searchCTAConfirmed": true,
+      "productInBioCollection": false,
+      "appropriatePinterestBoard": "1111333714239531707",
+      "intakeHasNewFiles": false,
+      "verifiedNewRights": false,
+      "masterMp4Available": false
+    },
+    "metricReportsRepeated": false,
+    "klaviyoRequeried": false,
+    "merchant": "NO_SELECTED_PROPERTY",
     "measuredSaleEffect": null
   }
 }

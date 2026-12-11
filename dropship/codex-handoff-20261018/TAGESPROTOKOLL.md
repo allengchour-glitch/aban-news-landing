@@ -4715,3 +4715,17 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Prüfbericht](R412-KAUFWEGE-20261211.md)
 
 [LUXESTYLE_R412_20261211_KAUFWEGE]
+
+### Mittagslauf um 14.00 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| A867RGB-Maus | Nur den deutschen Optionsnamen von «Farbe» auf «Ausführung» geändert. Variante, Preis, Originalbild und Kaufknopf geprüft. | Live. Gaming CHF 18.90 und Makro CHF 19.90. Beide FR-Pfade zeigen weiterhin «Version». Der interne Übersetzungsstatus konnte nicht erneut gelesen werden. |
+| Metricool | Marke, sechs Kanäle und Kalender bis Ende 18.12. geprüft. Den bestehenden fälligen YouTube-Short gezielt zurückgelesen. | YouTube jetzt veröffentlicht. Fünf bestehende Veröffentlichungen heute. Threads/Pinterest heute ohne Beitrag; 12.–18.12. keine Termine auf allen sechs Kanälen. Kein Planer-Write. |
+| Cascade Modell 1 | Privaten Eingang und Medien verglichen. Shopsuche, Social-Regal und passendes Pinterest-Board frisch geprüft. | Modell 1 CHF 26.90. Der CTA über die Shopsuche funktioniert. Cascade fehlt im Regal. Die Originale A/B/C und Nutzungsrechte fehlen. Ein bedingter Regal-Entwurf liegt vor. |
+| Tageszahlen und Klaviyo | Den Morgenbeleg geprüft und die Tagesgrenze berücksichtigt. | Kennzahlen mit Lücken im Morgenbericht. Flow-Report nach dem dortigen Anmeldefehler weiterhin offen. |
+| Merchant Center und Post | HYPD-Shopauswahl und die bezeichneten BFS-/CJ-Verläufe geprüft. | Kein ausgewählter Merchant-Shop, heutige Altangebotsstatus unbekannt. Seit dem Morgen keine neue UID-Antwort und keine neuen CJ-Dateien oder Rechtebelege. |
+
+[Prüfbericht und Cascade-Schnittentwurf](R413-MITTAG-20261211.md)
+
+[LUXESTYLE_R413_20261211_MITTAG]

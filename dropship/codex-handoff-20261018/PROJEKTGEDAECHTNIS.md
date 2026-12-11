@@ -1,3 +1,9 @@
+# R413 · Variantenwahl, YouTube-Auslieferung und Cascade-Kaufweg · 11.12.2026
+
+Die deutsche A867RGB-Auswahl heisst live «Ausführung». Gaming und Makro sowie beide französischen Ziele wurden öffentlich geprüft. Der Cardigan-Short ist veröffentlicht. Im Sieben-Tage-Plan fehlen weitere belegte Termine. Für Cascade sind die Shopsuche und das Schmuckboard bestätigt. Die bedingte Regalaufnahme bleibt ein Entwurf, Originale und Filmrechte fehlen. [Prüfbericht](R413-MITTAG-20261211.md) · [Tagesprotokoll](TAGESPROTOKOLL.md)
+
+[LUXESTYLE_R413_20261211_MITTAG]
+
 # R412 · Organische Einstiege und Kaufwege · 11.12.2026
 
 Ein alter Yoga-Link führt in beiden Sprachen zur passenden Kollektion. Beim Damen-Zweiteiler «Provence» wurde ein falscher Ratgeberlink entfernt und das französische Linkziel korrigiert. Die Holzuhr zeigt den korrekten Gratisversand-Hinweis in den Suchmetadaten. IndexNow nahm die beiden aktualisierten deutschen Produktseiten an. [Prüfbericht](R412-KAUFWEGE-20261211.md) · [Tagesprotokoll](TAGESPROTOKOLL.md)
