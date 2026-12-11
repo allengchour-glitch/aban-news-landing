@@ -262,10 +262,17 @@
    "S2": 9942.92,
    "BTC150": 9198.48,
    "BTC": 6501.6
+  },
+  {
+   "tag": "2026-12-10",
+   "S1": 9942.92,
+   "S2": 9942.92,
+   "BTC150": 9198.48,
+   "BTC": 6048.75
   }
  ],
  "preise": {
-  "BTCUSDT": 50433.05,
+  "BTCUSDT": 46920.25,
   "PEPEUSDT": 4.52e-06
  },
  "reihen": {
@@ -274,7 +281,7 @@
    "bar": 9942.922921145833,
    "menge": {},
    "ziele": {},
-   "entschieden": "2026-12-03",
+   "entschieden": "2026-12-10",
    "handel": 2
   },
   "S2": {
@@ -282,7 +289,7 @@
    "bar": 9942.922921145833,
    "menge": {},
    "ziele": {},
-   "entschieden": "2026-12-03",
+   "entschieden": "2026-12-10",
    "handel": 2
   },
   "BTC150": {
@@ -290,7 +297,7 @@
    "bar": 9198.480332032515,
    "menge": {},
    "ziele": {},
-   "entschieden": "2026-12-03",
+   "entschieden": "2026-12-10",
    "handel": 2
   },
   "BTC": {
@@ -302,10 +309,12 @@
    "ziele": {
     "BTCUSDT": 1.0
    },
-   "entschieden": "2026-12-03",
+   "entschieden": "2026-12-10",
    "handel": 1
   }
  },
- "letzter_stand": "2026-12-09",
- "fehlende_coins": []
+ "letzter_stand": "2026-12-10",
+ "fehlende_coins": [
+  "PREDICTUSDT"
+ ]
 }
