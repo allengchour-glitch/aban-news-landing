@@ -19460,3 +19460,4 @@ tanzender-roboter-mit-licht-und-musik-133504	1625704944743493632	7	19.56	ok	land
 usb-3-0-stick-drehbar-aus-metall-765632	1435846038467514368	16	5.02	ok	landeseite
 handgemachte-ice-transparent-nagel-273152	1785925871816159232	16	4.71	ok	landeseite
 eva-tamagotchi-verschiedene-ausfuhrungen-754368	1615591284582920192	7	7.55	ok	landeseite
+creative-touch-mini-usb-stick-mit-stylus-545024	1425652773898293248	16	4.96	ok	landeseite

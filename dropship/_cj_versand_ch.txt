@@ -2524,3 +2524,4 @@ gid://shopify/Product/16745066692999	ok	Klappbare LED-Tischlampe mit Akku
 gid://shopify/Product/15447871422849	nicht-versendbar	Kleine Powerbank mit Schnellladefunktion
 gid://shopify/Product/15452682092929	ok	Mini LED-Fotolicht mit Lithium-Akku
 gid://shopify/Product/15479531471233	ok	Bluetooth Ear-Hook Kopfhörer mit langer Akkulaufzeit
+gid://shopify/Product/15481258049921	nicht-versendbar	Powerbank für PS5-Controller
