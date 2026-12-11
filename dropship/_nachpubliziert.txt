@@ -545,3 +545,4 @@ gid://shopify/Product/16779021320583	mechanische-herrenuhr-mit-lederarmband-7427
 gid://shopify/Product/16779216257415	quartz-uhr-mit-datumsanzeige-45-mm-b748c5	Quartz-Uhr mit Datumsanzeige · 45 mm
 gid://shopify/Product/16782171505031	holz-strassenwalze-bausatz-6be35a	Holz Strassenwalze Bausatz
 gid://shopify/Product/16782737703303	automatisches-fressnapf-system-fur-hunde-und-k-b9d47e	Automatisches Fressnapf-System für Hunde und Katzen
+gid://shopify/Product/16787187597703	langarmhemd-fur-business-und-freizeit-604900	Langarmhemd für Business und Freizeit
