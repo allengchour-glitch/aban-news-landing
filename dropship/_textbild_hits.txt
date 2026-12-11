@@ -20492,3 +20492,6 @@ gid://shopify/Product/16786562843015	9->0	Hundelange Leine 3 m in Orange
 gid://shopify/Product/16786596757895	24->0	Dog Collar Set 3 Stück – Graffiti & Weihnachtsmütze
 gid://shopify/Product/16786596954503	149->2	Nagelclipper-Set in Rot und Grau
 gid://shopify/Product/16786597052807	68->0	Hundeleine mit zwei Befestigungen
+gid://shopify/Product/16786597609863	26->0	Faltbare Aufbewahrungsbox für Bürobedarf
+gid://shopify/Product/16786597740935	9->0	LED Maniküre-Lichtgerät 120 W
+gid://shopify/Product/16786597937543	65->3	Hundegeschirr mit Leine – Aero
