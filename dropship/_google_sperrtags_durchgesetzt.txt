@@ -1067,3 +1067,4 @@
 2026-12-10T14:59:19Z	gid://shopify/Product/15448757338497	google-gesperrt-adult	Google & YouTube	nachthemd-602300
 2026-12-10T14:59:21Z	gid://shopify/Product/15448811438465	google-gesperrt-adult	Google & YouTube	pu-haube-fur-den-ganzen-kopf-637900
 2026-12-10T14:59:22Z	gid://shopify/Product/16775390953863	google-gesperrt-adult	Google & YouTube	herzformige-brustkette-10-cm-kette-gold-silber-4c8fb7
+2026-12-11T16:46:51Z	gid://shopify/Product/16782695072135	google-gesperrt-adult	Google & YouTube	katzen-pinwheel-spielzeug-mit-saugball-625216

@@ -555,3 +555,7 @@ gid://shopify/Product/16788958413191	erweiterbarer-reiserucksack-17-36-55-l-6281
 gid://shopify/Product/16788967784839	funffarb-concealer-palette-4-3-g-585024	Fünffarb-Concealer-Palette · 4,3 g
 gid://shopify/Product/16789069300103	infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad	Infrarot-Wasserhahn-Adapter mit USB-Ladung
 gid://shopify/Product/16789768077703	retro-umhangetasche-aus-leder-51-cm-209664	Retro-Umhängetasche aus Leder, 51 cm
+gid://shopify/Product/16790735552903	led-armbanduhr-mit-lcd-display-839104	LED-Armbanduhr mit LCD-Display
+gid://shopify/Product/16791411392903	herrenring-aus-wolframstahl-goldfarben-341ab6	Herrenring aus Wolframstahl, goldfarben
+gid://shopify/Product/16791411687815	trinkbecher-mit-strohhalm-und-henkel-268352	Trinkbecher mit Strohhalm und Henkel
+gid://shopify/Product/16791412113799	smartwatch-mit-kamera-sim-und-tf-karten-slot-492352	Smartwatch mit Kamera, SIM- und TF-Karten-Slot
