@@ -19451,3 +19451,4 @@ rc-sensor-schlange-mit-hinderniserkennung-489728	1638513377095987200	7	7.01	ok	l
 diamond-usb-stick-kreatives-metall-design-633600	2606150120241634200	16	4.92	ok	landeseite
 kamellien-nageldesign-mit-farbverlauf-473728	1791375765993435136	0	-	KEINE CH-Option → DRAFT	landeseite
 virtuelle-tastatur-fur-mikrocomputer-209536	1590957418501124096	16	4.57	ok	landeseite
+ferngesteuerter-roboter-mit-sound-licht-199872	1633755463810560000	7	12.76	ok	landeseite
