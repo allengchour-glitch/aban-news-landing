@@ -2568,3 +2568,8 @@ gid://shopify/Product/15493848334721	ok	V10 Universal-Ladegerät für Akkus
 gid://shopify/Product/15495192183169	ok	Filterset für DJI Mavic
 gid://shopify/Product/15495239336321	ok	Mini Akku-Haarglätter
 gid://shopify/Product/15497452650881	nicht-versendbar	Kompakte Powerbank mit Dual-USB-Ausgang
+gid://shopify/Product/15500927271297	nicht-versendbar	Mini Powerbank für Smartphones (USB-C)
+gid://shopify/Product/15500929073537	ok	Nickel-Batterie zu Kabelausgang Adapter
+gid://shopify/Product/15500929368449	nicht-versendbar	Powerbank 10000 mAh oder 6000 mAh
+gid://shopify/Product/15503258812801	nicht-versendbar	Mini Handwärmer Powerbank 2-in-1
+gid://shopify/Product/15446272803201	ok	Velo-Rücklicht mit langer Akkulaufzeit
