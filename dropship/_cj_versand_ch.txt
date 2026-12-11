@@ -2516,3 +2516,4 @@ gid://shopify/Product/15493500207489	nicht-versendbar	Powerbank mit Digitalanzei
 gid://shopify/Product/15493807571329	ok	WII Vierfach-Ladestation mit Akkus
 gid://shopify/Product/15495081066881	nicht-versendbar	Dünnes Magnetisches Powerbank
 gid://shopify/Product/15496539636097	ok	LED Teelichter Flackernd (Batteriebetrieben)
+gid://shopify/Product/15500955550081	nicht-versendbar	Essager Small Jane Power Bank 10000mAh
