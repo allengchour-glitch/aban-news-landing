@@ -19511,3 +19511,13 @@ messer-scharfer-aus-edelstahl-und-kunststoff-4306e4	1467325114851921920	16	9.38	
 doppelseitiger-schleifstein-mit-zubehor-f85cf5	8B846BF8-8D64-42F5-AC32-F4824CC5D420	16	18.96	ok	klinge
 messer-scharfer-mit-edelstahl-und-kor-310720	1367346268996767744	16	11.60	ok	klinge
 elektrischer-messerscharfer-und-bohrerscharfer-be635b	-	-	-	unklar sku 0 	klinge
+elektrischer-messerscharfer-und-bohrerscharfer-be635b	5EE0A874-C00D-42FD-B677-352972FE1676	16	25.12	ok	klinge
+vierseitiger-diamant-scharfer-4cf781	1B3746CA-5383-4BAA-9DEE-C21419F908B2	16	12.36	ok	klinge
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+streifen-bluse-marbella-color-block-kurzarm	-	-	-	unklar keine CJ-SKU	landeseite
+spitzen-bluse-dentelle-v-ausschnitt-loose-fit	-	-	-	unklar keine CJ-SKU	landeseite
+strick-bluse-maglia-hollow-out-loose-langarm	-	-	-	unklar keine CJ-SKU	landeseite
+chiffon-set-solare-bluse-weite-hose	-	-	-	unklar keine CJ-SKU	landeseite
+baseball-cap-classic-rot-baumwolle	-	-	-	unklar keine CJ-SKU	landeseite
+edelstahl-armreif-couleur-verstellbar-gold	-	-	-	unklar keine CJ-SKU	landeseite
+titan-edelstahl-armband-noeud-knoten-anlauffrei-silber	-	-	-	unklar keine CJ-SKU	landeseite
