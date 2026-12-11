@@ -2553,3 +2553,4 @@ gid://shopify/Product/15495026475393	ok	Schutzhülle für Anker 165W Powerbank
 gid://shopify/Product/15495111934337	ok	DOBE Xbox One Dual-Akku-Ladestation
 gid://shopify/Product/15496289485185	ok	Mavic Pro Fernbedienung Handy-/Tablet-Halterung
 gid://shopify/Product/15500953878913	nicht-versendbar	Mini Powerbank
+gid://shopify/Product/15500955255169	nicht-versendbar	Solar Powerbank 8000mAh mit Dual-Ladegerät
