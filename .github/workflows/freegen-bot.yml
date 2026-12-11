@@ -22,8 +22,8 @@ jobs:
       # Optional: gesetzt -> KI schreibt die Texte (gratis). Ohne Key sauberer Fallback.
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: ffmpeg installieren
@@ -39,7 +39,7 @@ jobs:
           if [ "${{ inputs.voiceover }}" != "true" ]; then ARGS="$ARGS --no-voiceover"; fi
           python automation/freegen_bot.py $ARGS
       - name: Reels + Bilder als Artefakt hochladen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: freegen-output
           path: |

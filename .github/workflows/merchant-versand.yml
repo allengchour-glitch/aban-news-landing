@@ -32,13 +32,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             automation/merchant_versand.py
             automation/merchant_versand_test.py
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Offline-Test (gefälschte Merchant API und Telegram, kein Netz)
@@ -58,14 +58,14 @@ jobs:
     outputs:
       skript: ${{ steps.lauf.outputs.gelaufen }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             automation/merchant_versand.py
             dropship/merchant-versand-1111/MODUS
             dropship/merchant-versand-1111/WAECHTER
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install --quiet google-auth requests
@@ -94,7 +94,7 @@ jobs:
         run: |
           echo "gelaufen=1" >> "$GITHUB_OUTPUT"
           python3 automation/merchant_versand.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: versand-vorher

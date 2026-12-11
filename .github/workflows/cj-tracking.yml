@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           filter: blob:none
@@ -59,7 +59,7 @@ jobs:
             automation/lib/printful_tracking.mjs
             automation/lib/shopify_secret.mjs
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
       - name: Tests (kein Netz, gefälschtes Shopify, CJ und Telegram)
@@ -75,7 +75,7 @@ jobs:
     timeout-minutes: 12
     steps:
       # Nur die Laufzeitdateien und die Freigabedatei holen (liegt sie nicht, ist das in Ordnung: dann Trockenlauf)
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           filter: blob:none
@@ -89,7 +89,7 @@ jobs:
             automation/lib/shopify_secret.mjs
             dropship/CJ-TRACKING-FREI.txt
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
       - name: Freigabe prüfen (ohne Datei Trockenlauf)

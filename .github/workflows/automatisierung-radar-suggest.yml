@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Vorschläge erzeugen
@@ -28,7 +28,7 @@ jobs:
           cd automatisierung-radar
           python suggest_tools.py
       - name: Vorschläge als Artefakt hochladen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: automatisierung-radar-vorschlaege
           path: automatisierung-radar/data/_vorschlaege.json

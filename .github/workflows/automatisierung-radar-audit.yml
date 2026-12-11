@@ -21,8 +21,8 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Hinweis, wenn kein API-Key gesetzt ist
@@ -38,7 +38,7 @@ jobs:
           python ai/ki_helfer.py audit
       - name: Prüf-Checkliste als Artefakt hochladen
         if: ${{ env.ANTHROPIC_API_KEY != '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: automatisierung-radar-audit
           path: automatisierung-radar/data/_audit.json

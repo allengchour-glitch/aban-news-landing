@@ -57,12 +57,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             tools/buero
             tools/entwicklerbuero
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python3 -B -m unittest discover -s tools/buero -p 'test_*.py'
@@ -72,7 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -82,10 +82,10 @@ jobs:
             /robots.txt
             /tools/buero/
             /.github/workflows/
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/indexnow-state.json
           key: buero-indexnow-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -111,7 +111,7 @@ jobs:
           python3 -B tools/buero/tagespflege.py "${args[@]}"
           # Öffentliche Artefakte enthalten keine Bestell-, Konto- oder privaten Sitzungsdaten.
           python3 -I tools/buero/make_buero.py "$RUNNER_TEMP/buero-pflege/github-buero.json" --pflege-status "$RUNNER_TEMP/buero-pflege/pflege.json" --nur-github
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: buero-tagespflege
           path: ${{ runner.temp }}/buero-pflege/
