@@ -2537,3 +2537,4 @@ gid://shopify/Product/15495214170497	nicht-versendbar	Kompakte 5000 mAh Powerban
 gid://shopify/Product/15499217011073	ok	Lithium-Akku-Ladegerät mit USB-Ausgang
 gid://shopify/Product/15500069831041	nicht-versendbar	Kabellose Powerbank für Smartwatches
 gid://shopify/Product/15501900972417	nicht-versendbar	Solar Powerbank 20000 mAh
+gid://shopify/Product/16617703408007	ok	Batteriekabel-Anschluss mit Kupferöse
