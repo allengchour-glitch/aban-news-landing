@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-11 07:41 UTC, Stand 2026-12-11 13:37 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-11 07:41 UTC, Stand 2026-12-11 14:37 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **59'400**
-- Optionen mit englischen Werten (Kandidaten): 1'854
-- Optionen übersetzt: **3** · Werte übersetzt: **11**
-- Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 6'045
+- Produkte gesehen: **60'000**
+- Optionen mit englischen Werten (Kandidaten): 1'884
+- Optionen übersetzt: **10** · Werte übersetzt: **28**
+- Optionen nur codebereinigt: 2
+- Werte mit unbekanntem Wort (unverändert): 6'114
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 64
+- übersprungen «kleidungsstueck-im-wert»: 65
 - übersprungen «kollision-nach-uebersetzung»: 30
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -47,6 +47,7 @@
 - `16765106160007` [Farbe] **Kleid und Anzug in blau-weissem Karomuster für Babys** — rock · Titel nennt Set: Baby Girl Skirt | Noble suit
 - `16765781279111` [Farbe] **Baumwoll-Gazekleid für Neugeborene** — overall: Gauze Bear Beige Free Hat | Gauze Bear White Free Hat | Pink Gauze Bear Hat | Cherry Jumpsuit With Hat | Love Gauze Sling One Piece Hat | Green Flower Gauze Hat
 - `16765841473927` [Farbe] **Babykleidungs-Set aus Wollmischung, 2 Stück** — hose, jacke · Titel nennt Set: Purple set | Purple pants | Grey coat | Purple coat | Grey set | Grey trousers
+- `16775782564231` [Farbe] **Baby-Set: Blumenstrickjacke & Shorts** — jacke, overall · Titel nennt Set: Romper Iron Yellow | Coat Iron Yellow
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -111,5 +112,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 181, `powder` 126, `inner` 93, `high` 91, `core` 90, `french` 84, `elegant` 77, `size` 74, `opp` 72, `one` 66, `bear` 66, `cherry` 57, `×` 56, `of` 56, `to` 53, `diamond` 53, `four` 51, `shell` 50, `color` 48, `code` 47, `yards` 46, `lotus` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `star` 42, `rabbit` 42, `chain` 41, `avocado` 39, `basic` 38, `weiß` 37, `(insole` 36, `light` 35, `full` 35, `carbon` 35, `old` 35, `⟨satzbau:material-vor-farbe⟩` 34, `little` 34, `plush` 33, `space` 33, `unlocked` 33, `locked` 33, `li` 32, `two` 31, `tc` 31, `three` 30, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `deer` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `blossom` 28, `dinosaur` 28, `intergold` 28, `about` 28, `tea` 26, `gel` 26, `stickers` 26, `gun` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `high5cm` 24
+`⟨satzbau:adjektiv-vor-nomen⟩` 181, `powder` 126, `inner` 93, `high` 91, `core` 90, `french` 84, `elegant` 78, `size` 74, `opp` 72, `one` 66, `bear` 66, `cherry` 59, `×` 56, `of` 56, `to` 53, `diamond` 53, `four` 51, `shell` 50, `color` 49, `code` 47, `yards` 46, `lotus` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `star` 42, `rabbit` 42, `chain` 41, `little` 41, `weiß` 41, `avocado` 39, `basic` 38, `light` 36, `(insole` 36, `full` 35, `carbon` 35, `old` 35, `⟨satzbau:material-vor-farbe⟩` 34, `plush` 33, `space` 33, `unlocked` 33, `locked` 33, `li` 32, `two` 31, `tc` 31, `three` 30, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `deer` 29, `rice` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `blossom` 28, `dinosaur` 28, `intergold` 28, `about` 28, `tea` 26, `gel` 26, `stickers` 26, `gun` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `the` 24
 
