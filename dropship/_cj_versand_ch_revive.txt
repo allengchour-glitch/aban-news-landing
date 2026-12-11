@@ -1166,3 +1166,6 @@
 15480269603201	keine-linie	powerbank-mit-schminkspiegel-616400
 15480271143297	keine-linie	extra-grosse-power-bank-mit-10000mah-634400
 15480272060801	keine-linie	powerbank-mit-integrierten-ladekabeln-608800
+15480272912769	keine-linie	mini-magnetic-wireless-power-bank-5000mah-600300
+15480284971393	keine-linie	magnetische-kabellose-powerbank-20w-620300
+15480285135233	keine-linie	mini-power-bank-20000-mah-633700
