@@ -4719,3 +4719,4 @@
 16776992981383	Modell:37:37	2026-12-11	kissenbezug-marokkanischer-stil-schwarz-weiss-616800
 16776902869383	Farbe:6:6	2026-12-11	portemonnaie-in-kontrastfarbe-306944
 16776900673927	Farbe:3+Grösse:15:45	2026-12-11	chenille-sofadecke-mit-blumenmuster-639800
+16776634433927	Farbe:8:8	2026-12-11	selbstverteidigungs-set-mit-schlusselanhanger-271680
