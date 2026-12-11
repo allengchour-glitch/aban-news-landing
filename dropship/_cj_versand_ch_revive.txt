@@ -1172,3 +1172,6 @@
 15480285200769	keine-linie	ultradunne-magnetische-wireless-power-bank-609200
 15480285364609	keine-linie	powerbank-20000-mah-120w-4-anschlusse-639700
 15480285462913	keine-linie	mini-powerbank-mit-digitalanzeige-20000-mah-639700
+15480286019969	keine-linie	wasserdichte-solar-powerbank-mit-wireless-char-623500
+15480286151041	keine-linie	solar-powerbank-20-000-mah-626300
+15480286282113	keine-linie	faltbare-solar-powerbank-mit-wireless-charging-602900
