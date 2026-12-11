@@ -2539,3 +2539,4 @@ gid://shopify/Product/15500069831041	nicht-versendbar	Kabellose Powerbank für S
 gid://shopify/Product/15501900972417	nicht-versendbar	Solar Powerbank 20000 mAh
 gid://shopify/Product/16617703408007	ok	Batteriekabel-Anschluss mit Kupferöse
 gid://shopify/Product/16744503804295	ok	Silikon-Nachtlampe mit wiederaufladbarem Akku
+gid://shopify/Product/15455373361537	ok	Mini-Lautsprecher für Drohnen
