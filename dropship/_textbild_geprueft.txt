@@ -73958,3 +73958,4 @@ gid://shopify/Product/16775535919495	gid://shopify/MediaImage/78428194570631
 gid://shopify/Product/16775617511815	gid://shopify/MediaImage/78495302156679
 gid://shopify/Product/16776227389831	gid://shopify/MediaImage/78495308022151
 gid://shopify/Product/16776584987015	gid://shopify/MediaImage/78433665483143
+gid://shopify/Product/16776628076935	gid://shopify/MediaImage/78434016133511
