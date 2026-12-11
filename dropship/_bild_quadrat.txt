@@ -372,3 +372,5 @@
 16767253152135	743x311 -> 743x743	3D-Aufkleber für Heckscheibe · Horror-Perspektive
 16770791342471	640x480 -> 640x640	Tiger-Aschenbecher
 16774195937671	413x593 -> 593x593	Elektrischer Weinflaschenöffner JW
+16775378272647	737x430 -> 737x737	Portabler Mini-Messer-Schärfer für Outdoor
+16775535919495	tag-veraltet 607x600	Grosses Seidenschal für Herbst und Winter
