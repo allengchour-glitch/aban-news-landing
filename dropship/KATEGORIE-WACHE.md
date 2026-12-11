@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-10T21:19Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-11T00:23Z
 
-Aktive gescannt: 111 · ohne Kategorie: 111 · heute gesetzt: 78 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 46 · ohne Kategorie: 46 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- smartwatch-three-in-one-sportarmband-619200 · Uhren → Apparel & Accessories > Jewelry > Watches
-- herrenuhr-edelstahl-doppelkalender-30-m-549248 · Uhren → Apparel & Accessories > Jewelry > Watches
-- beach-schuhe-mit-elastischem-obermaterial-639a71 · Herrenschuhe → Apparel & Accessories > Shoes
-- automatischer-haustiernapf-612900 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- smartwatch-mit-touchscreen-778176 · Uhren → Apparel & Accessories > Jewelry > Watches
+- uhr-mit-wasserkalender-rose-gold-lederarmband-658496 · Uhren → Apparel & Accessories > Jewelry > Watches
+- sport-smartwatch-mit-bluetooth-anruf-wasserdic-428800 · Uhren → Apparel & Accessories > Jewelry > Watches
+- silikon-armband-fur-apple-watch-einfarbig-935744 · Uhren → Apparel & Accessories > Jewelry > Watches
+- smart-armband-uhr-mit-bluetooth-und-herzfreque-691008 · Uhren → Apparel & Accessories > Jewelry > Watches
+- sportuhr-mit-herzfrequenz-sauerstoff-878784 · Uhren → Apparel & Accessories > Jewelry > Watches
 
