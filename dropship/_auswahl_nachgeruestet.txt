@@ -4746,3 +4746,5 @@
 16779128603015	Farbe:2:2	2026-12-11	smart-bluetooth-sportuhr-kompatibel-mit-apple-7b7b6f
 16779018699143	Farbe:2:2	2026-12-11	wasserdichtes-smart-armband-mit-herz-343232
 16779018535303	Farbe:3:3	2026-12-11	futternapf-mit-grosser-saugnapf-silikon-anti-e-627400
+16779018011015	Farbe:3:3	2026-12-11	wasserdichte-armbanduhr-mit-mondphase-und-6-ze-607200
+16779017093511	Farbe:5:5	2026-12-11	zwei-farben-silikon-futterschussel-fur-katze-607700
