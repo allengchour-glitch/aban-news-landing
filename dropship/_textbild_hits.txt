@@ -20474,3 +20474,5 @@ gid://shopify/Product/16775535919495	8->0	Grosses Seidenschal für Herbst und Wi
 gid://shopify/Product/16784613245319	95->0	Projektionslampe mit Sternenhimmel und Bluetooth
 gid://shopify/Product/16784665018759	126->2	Bluetooth-Lautsprecher mit Mikrofon – 20 W, 3,7 V
 gid://shopify/Product/16784666296711	61->0	Bluetooth-Lautsprecher mit Ladebasis und Luftbefeuchter
+gid://shopify/Product/16784707355015	37->1	Multifunktionales kabelloses Lade-Mauspad mit Handyhalter
+gid://shopify/Product/16784708370823	25->1	Mauspad mit Handgelenkstütze und Cartoon-Muster
