@@ -1268,3 +1268,7 @@ gid://shopify/Product/15455657951617	draft-ausverkauft	Metal Letter Weste
 gid://shopify/Product/15524000989569	draft-ausverkauft	Freizeit-Lederschuhe für Herren
 gid://shopify/Product/16604952166791	draft-ausverkauft	Satin-Sandalen mit offener Spitze und hohem Absatz
 gid://shopify/Product/16607167742343	draft-ausverkauft	Low-Top-Laufschuhe für kalte Tage
+gid://shopify/Product/15476177404289	draft-ausverkauft	Wendejacke für Herren im Baseball-Stil
+gid://shopify/Product/15476177535361	draft-ausverkauft	Baseballjacke mit Tiger-Stickerei
+gid://shopify/Product/15476177830273	draft-ausverkauft	Baseballjacke mit Drachen-Stickerei
+gid://shopify/Product/15483793506689	draft-ausverkauft	Heizer & Luftbefeuchter
