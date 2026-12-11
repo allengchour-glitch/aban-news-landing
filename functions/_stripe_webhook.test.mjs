@@ -40,12 +40,24 @@ const reset = () => { stripeCalls = []; telegramCalls = []; stripeAntwort = [200
 { reset(); const env = await mk({ STRIPE_WEBHOOK_SECRET: '' }); const b = ereignis(); const r = await post(env, b, await sign(b));
   ok(r.status === 503 && stripeCalls.length === 0 && (await H.kontoLesen(env, 'cus_1')).status === 'active', 'ohne Secret 503'); }
 // Signatur: fehlt, falsch, fremdes Secret, verändert, zu alt, zu neu, kaputtes t
+// HMAC-Erzeugung ist asynchron. Ein Sekundenwechsel darf aus +301 nicht
+// zwischen Erzeugen und Prüfen die erlaubten +300 Sekunden machen.
+const echteZeit = Date.now, pruefzeit = echteZeit();
+try {
+Date.now = () => pruefzeit;
 for (const [name, mach] of [
   ['fehlt', async () => undefined], ['Müll', async () => 'abc'], ['fremdes Secret', async (b) => sign(b, undefined, 'whsec_anders')],
   ['veraltet', async (b) => sign(b, Math.floor(Date.now() / 1000) - 301)], ['aus der Zukunft', async (b) => sign(b, Math.floor(Date.now() / 1000) + 301)],
   ['ohne v1', async () => 't=' + Math.floor(Date.now() / 1000)], ['v1 leer', async () => 't=' + Math.floor(Date.now() / 1000) + ',v1='],
 ]) { reset(); const env = await mk(); const b = ereignis(); const r = await post(env, b, await mach(b));
   ok(r.status === 400 && stripeCalls.length === 0 && (await H.kontoLesen(env, 'cus_1')).status === 'active', 'Signatur ' + name + ' -> 400, nichts geändert'); }
+} finally { Date.now = echteZeit; }
+// Beide Grenzen mit expliziter Prüfzeit, unabhängig von der laufenden Uhr.
+for (const [abstand, erwartet] of [[-301, false], [-300, true], [300, true], [301, false]]) {
+  const jetztS = Math.floor(pruefzeit / 1000), b = ereignis();
+  ok(await W.signaturPruefen(SECRET, await sign(b, jetztS + abstand), b, jetztS) === erwartet,
+    'Signaturabstand ' + abstand + ' Sekunden: ' + (erwartet ? 'innerhalb' : 'ausserhalb') + ' der Toleranz');
+}
 { reset(); const env = await mk(); const b = ereignis(); const k = await sign(b); const r = await post(env, b.replace('past_due', 'canceled'), k);
   ok(r.status === 400 && stripeCalls.length === 0, 'verändertes Ereignis -> 400'); }
 // Ein Anfang der richtigen Signatur genügt nicht (Längenprüfung)

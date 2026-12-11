@@ -1,5 +1,63 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Audit-Zugang: neuere Lizenzprüfung vor alten Antworten erhalten ·11.12.2026
+
+Neuer Ertragslauf auf eigenem isoliertem `codex/ertrag-1112-nachmittag` vom frisch
+abgeglichenen Main997b74bbf. PR3375/3377 und3376 sind erledigt; nicht erneut implementieren.
+Der offene Video-Entwurf3378 mit ungeklärter FPS-Präferenz bleibt getrennt. Keine Adsaktion
+aus diesem Entwicklungsauftrag.
+
+Neuer Fehler in den eigenen Inlineclients von `ki-audit.html` und `en/ki-audit.html`:
+Während die stille Prüfung eines gespeicherten alten Schlüssels wartet, bestätigt der Benutzer
+einen neuen Schlüssel. Eine danach eintreffende alte Ablehnung sperrt den Zugang wieder;
+eine alte gültige Antwort überschreibt den neuen Schlüssel im Speicher und bei der späteren
+Reportanfrage. Auch alte Fehler-/Finally-Callbacks können den neueren Prüfzustand verändern.
+Dies ist die Audit-App, nicht das separate Workbook und nicht der bereits korrigierte Studio-
+oder Cockpitclient. Öffentlich am11.12.18:09UTC beide Appseiten HTTP200 gelesen; ihre
+gesamten Inlineclients sind bytegleich mit den reproduzierten Main-Originalen.
+
+Jeder nichtleere Prüfversuch erhält nun eine Nummer. Nur der jüngste Versuch darf Zustand,
+Speicher, Fehlermeldung und Prüfknopf ändern; ältere then/catch/finally-Ergebnisse bleiben
+ohne Wirkung. Leere Eingaben verwerfen eine laufende echte Prüfung nicht. Preise, Leistungen,
+Schlüsselname, Speicherschema, Report-/Formularcode und übriges HTML bleiben bytegleich.
+Keine neue Berechtigung, kein Ersatzschlüssel und keine Änderung an der serverseitigen
+Lizenz-/Reportprüfung. Der bestehende HTTP-/valid-Antwortvertrag wurde nicht erweitert.
+
+GEMESSEN146 neue Clientbedingungen in32 Fällen grün,0 Assertion-/Laufzeitfehler. Identische
+Suite am Original:106 grün,40 echte Assertionfehler,0 Laufzeitfehler. Drei gezielte Mutanten
+ohne then-, catch- beziehungsweise finally-Guard werden erkannt. Unabhängiger nativer
+Offline-Chromiumlauf: DE/EN ×390/1440 ×vier Szenarien,16 Kontexte je Fassung; Korrektur160
+Bedingungen grün, Original28 Assertionfehler, beide0 JavaScriptfehler. Alle Browseranfragen
+lokal abgefangen, keine tatsächlichen Lizenz-, Report-, Modell-, Checkout- oder Kaufaufrufe.
+Bestehende Hype-Prüfschritte einschließlich91 Kit-,181 API- und523 Workbookbedingungen
+ebenfalls lokal grün. Enger unabhängiger Review ohne Blocker.
+
+Die neue Suite ist im vorhandenen Hype-Testworkflow eingetragen; beide Audit-Appseiten lösen
+diesen bestehenden Workflow nun ebenfalls aus. Kein neuer Workflow, Zeitplan oder Retry.
+Lokale Gesamt-CI am committeten Stand versucht: `ci_simulation.sh` scheitert vor Teststart
+an schreibgeschütztem HOME bei `mktemp`, keine grüne Gesamtsimulation. Echte GitHub-Prüfungen,
+Übernahme und tatsächlichen Direct Upload im zugehörigen PR frisch lesen. Lokale Tests und
+ein grüner PR-Deploy-Skip beweisen keine Bereitstellung. Nach Übernahme beide öffentlich
+ausgelieferten Inlineclients gegen genau die geprüfte Fassung abgleichen.
+
+Erster echter Hype-Pushlauf48845803065 am Headbe1857bc scheiterte im bestehenden
+Webhooktest, während der PR-Lauf desselben Heads grün war. Ursache reproduziert: Die
+Zukunftssignatur wird mit301 Sekunden Abstand erzeugt; während der asynchronen HMAC-Bildung
+kann ein Sekundenwechsel sie in die korrekt erlaubten300 Sekunden bringen. Nur die Testuhr
+der Ablehnungsmatrix ist jetzt über try/finally festgehalten; vier zusätzliche explizite
+Grenzfälle erhalten beide300-Sekundengrenzen und weisen301 Sekunden ab. Normal sowie mit
+gezielt eingefügtem Sekundentick30 Webhookprüfungen grün; Originaltest unter demselben Tick
+reproduzierbar rot. Produktiver Webhook und seine Sicherheitsgrenze bytegleich. Kein blindes
+Neustarten und keine Ausnahme für diesen echten roten Lauf; CI am korrigierten Head prüfen.
+
+Wirtschaftlicher Bezug: Ein bereits bestätigter bezahlter Zugang wird durch eine ältere
+Prüfung nicht wieder verworfen; mögliche vermiedene Sperren und Supportnacharbeit.
+Finanzielle Wirkung nicht gemessen, tatsächliche Kundenbetroffenheit unbekannt. Keine echten
+Zahlungen, Kundennachrichten, Social-Veröffentlichungen oder Preis-/Budget-/Konto-/Secretänderung.
+Private Belege liegen außerhalb Git. `CLAUDE.md` und `SHARED-MEMORY.md` wegen ihrer parallelen
+Memory-Arbeit nicht geändert; ihr bestehender Verweis auf diese kanonische Übergabe gilt weiter.
+Claude-Kenntnisnahme unbekannt.
+
 ## KI-Helfer-Wächter: vorhandenen Antwortguard auf aktuellem Main fertigführen ·11.12.2026
 
 Besitzer «ok weiter» bezieht sich auf den nach PR3377 genannten offenen Wächterentwurf3376. Eigener isolierter Branch codex/waechter-1112 vom frisch gelesenen Mainfc05b78a187493171ad9c7780604c9764ed49844. AGENTS, CLAUDE und Arbeitsteilung gegenüber dem bereits gelesenen Stand bytegleich; aktuelle Übergaben, alte Nachweise und tatsächliche offene Arbeiten geprüft. PR3375 und3377 sind übernommen. Hauptseitenlauf48780705995/job149968052969 hat den Kaufclient am11.12.12:19:45UTC tatsächlich bereitgestellt; öffentlich gelesene Angebots-/Appseiten und drei Assets bestätigen Version98dcb7b12ebf. Kein erneuter Kauf-/Navigationsfix.
