@@ -89,3 +89,12 @@ Das digitale Gutscheinprodukt war vor dem Eingriff und im mobilen Rücklesetest 
 | Suche | Die kanonische deutsche Thermo-Seite mit korrigierter Beschreibung nach Robots- und Besitzabgleich einmal bei IndexNow gemeldet. | HTTP 200 um 18.02.38 Uhr Zürich. Registereintrag frisch bestätigt. Indexaufnahme und Wirkung offen. [Register](../../_indexnow_gemeldet.tsv) |
 
 Die Bezeichnung des Warenkorbbetrags ist eine beobachtete Unklarheit. Die Probe belegt keinen Ausfall eines Zahlungsanbieters und keine Ursache für Kaufabbrüche.
+
+## Google Merchant Center und CSV-Abgleich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Fünf Produktprobleme-Exporte | Alle Originaldateien positionsgebunden gelesen, überlappende Export-Kontexte dedupliziert und die Ziele getrennt geprüft. | 89 Kontexte für kostenlose Einträge betrafen 49 Artikel-IDs im Export vom 10.12. CSS-Kontingent und personalisierte Anzeigen separat erfasst. [Auswertung](MERCHANT-CSV-PRUEFUNG-20261211.md) |
+| Schneidebrett | Deutsche Inhalte im französischen Shop-Ziel und im konkreten Merchant-Angebot festgestellt. Französische Texte und drei Formate aus den Shopify-Quellen ergänzt. | **Live in Shopify und Google bestätigt.** «Planche à découper en bois, double face», CHF 103.90, korrektes Bild und Kaufknopf. In der Schweiz als kostenloser Eintrag freigegeben. [Kaufweg](https://luxestyle.ch/fr/products/kochbrett-aus-massivholz-doppelseitig-629600?variant=67948186075527) |
+| Futterspender | Französischen Kaufweg für die beiden aktuellen Varianten lokalisiert und die falschen Alternativtexte an zwei Originalbildern korrigiert. Den alten Variantenlink mit der neuen weissen Auswahl abgeglichen. | **Shop live.** «Blanc» korrekt und kaufbar für CHF 80.90. Der alte Link fällt auf Schwarz zurück. Aktueller Merchant-Zustand dieser alten und neuen Ressource bleibt unbestätigt. [Weisse Variante](https://luxestyle.ch/fr/products/automatischer-haustierfa-tterer-mit-doppelscha-635700?variant=68513500823943) |
+| Weiter offene Bildfälle | Teetasse, Heizhandschuhe und das erreichbare Originalbild des grünen Hundegeschirrs gezielt gegengeprüft. | Bei den kostenlosen Einträgen bleibt für beanstandete Teetassen- und Handschuhvarianten die Beschaffung eines passenden sauberen Originals offen. Ein erreichbares Geschirrfoto im Shop belegt keine erfolgte Neuberechnung in Google. |
