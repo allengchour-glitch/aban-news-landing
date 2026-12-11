@@ -2508,3 +2508,4 @@ gid://shopify/Product/15447564222849	nicht-versendbar	USB-Ladegerät für 18650 
 gid://shopify/Product/15447564714369	nicht-versendbar	E88-E99 Ersatzakku 3er-Set
 gid://shopify/Product/15448930255233	ok	Kabelloser Anionen-Glättkamm mit Akku
 gid://shopify/Product/15452683010433	ok	Mini-Drone mit Gestensensorik
+gid://shopify/Product/15480566579585	nicht-versendbar	Powerbank mit integriertem Kabel, 10'000 mAh
