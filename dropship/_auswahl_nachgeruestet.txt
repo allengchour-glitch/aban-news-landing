@@ -4716,3 +4716,4 @@
 16781717832071	Farbe:3:3	2026-12-11	smartwatch-mit-sportmodus-und-touchscreen-231040
 16780392300935	Farbe:3:3	2026-12-11	smartwatch-three-in-one-sportarmband-619200
 16777612886407	Modell:16+Grösse:3:48	2026-12-11	gestepptes-waschekorb-mit-griff-digitaldruck-612500
+16776992981383	Modell:37:37	2026-12-11	kissenbezug-marokkanischer-stil-schwarz-weiss-616800
