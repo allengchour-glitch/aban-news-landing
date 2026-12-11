@@ -1,6 +1,6 @@
-# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-08T01:27:09Z
+# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-11T01:00:05Z
 
-Aktiv gemessen: **58892** · Treffer nach Regel: **34** (davon neu in 24 h: 3, Tag auswahl-offen: 0).
+Aktiv gemessen: **60832** · Treffer nach Regel: **41** (davon neu in 24 h: 3, Tag auswahl-offen: 1).
 
 Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 30 Produkten); ohne Median ab CHF 250. Ursache und Herleitung im Kopf von `automation/preis_ausreisser_wache.py`. **Messwerte, kein Urteil** — echt teure Nischenware steht hier mit.
 
@@ -12,13 +12,20 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 919.90 | 920–926 | 667.59 | 30.8 | Sport & Outdoor | nein | [Verstellbare Hantel mit Metallgewichten](https://luxestyle.ch/products/verstellbare-hantel-mit-metallgewichten-323328) |
 | 689.90 | 690–1320 | 499.8 | 23.1 | Sport & Outdoor | nein | [Verstellbare Zement-Hantel mit Gummibeschichtung](https://luxestyle.ch/products/verstellbare-zement-hantel-mit-gummibeschichtu-285440) |
 | 724.90 | 725–725 | 588.6 | 22.7 | Spielzeug & Spiele | nein | [Kinder Elektro Feuerwehrauto](https://luxestyle.ch/products/kinder-elektro-feuerwehrauto-fga41607) |
-| 530.90 | 531–531 | 430.78 | 20.5 | Haushalt & Wohnen | nein | [Lostrommel/Plexiglas](https://luxestyle.ch/products/lostrommel-plexiglas-fga60552) |
+| 530.90 | 531–531 | 430.78 | 21.3 | Haushalt & Wohnen | nein | [Lostrommel/Plexiglas](https://luxestyle.ch/products/lostrommel-plexiglas-fga60552) |
+| 585.90 | 586–593 | 429.83 | 19.6 | Sport & Outdoor | ja | [Gewichtssack für Krafttraining · 10 kg](https://luxestyle.ch/products/gewichtssack-fur-krafttraining-10-kg-841344) |
+| 519.90 | 520–520 | 377.9 | 17.4 | Küche & Bar | nein | [Grosser tragbarer Grill für draussen](https://luxestyle.ch/products/grosser-tragbarer-grill-fur-draussen-620700) |
 | 491.90 | 492–521 | 358.08 | 16.5 | Sport & Outdoor | nein | [Gusseiserne Kettlebell 4-24 kg](https://luxestyle.ch/products/gusseiserne-kettlebell-4-24-kg-866816) |
+| 401.90 | 402–402 | 294.03 | 15.5 | Aufbewahrung & Organizer | nein | [Bücherregal aus Schmiedeeisen – Standregal](https://luxestyle.ch/products/bucherregal-aus-schmiedeeisen-standregal-624000) |
+| 460.90 | 461–461 | 335.93 | 15.4 | Küche & Bar | nein | [Holzkohle-Grill für draussen](https://luxestyle.ch/products/holzkohle-grill-fur-draussen-611100) |
+| 433.90 | 434–434 | 316.22 | 14.5 | Sport & Outdoor | nein | [Regenfestes Campingzelt, automatisch aufstellbar](https://luxestyle.ch/products/regenfestes-campingzelt-automatisch-aufstellba-331904) |
 | 332.90 | 333–347 | 245.38 | 13.9 | Haustierbedarf | nein | [Katzenhaus mit integrierter Katzentoilette](https://luxestyle.ch/products/katzenhaus-mit-integrierter-katzentoilette-601200) |
 | 334.90 | 335–335 | 271.17 | 12.4 | Elektronik | nein | [Seagate Exos Enterprise Helium Festplatte 10 TB](https://luxestyle.ch/products/seagate-exos-enterprise-helium-festplatte-10-t-890240) |
 | 363.90 | 364–503 | 267.5 | 12.2 | Sport & Outdoor | nein | [Gummierte Kurzhantel mit Stange](https://luxestyle.ch/products/gummierte-kurzhantel-mit-stange-978112) |
 | 285.90 | 286–300 | 231.59 | 12.0 | Haustierbedarf | nein | [Hundesofa Queen Bed für Mensch und Tier](https://luxestyle.ch/products/hundesofa-queen-bed-fur-mensch-und-tier-602900) |
+| 262.90 | 263–392 | 289.27 | 11.5 | Basteln & DIY | nein | [Dekoratives Wandornament – Minimalistisches Design](https://luxestyle.ch/products/dekoratives-wandornament-minimalistisches-desi-605400) |
 | 341.90 | 342–342 | 251.58 | 11.4 | Küche & Bar | nein | [Couchtisch im nordischen Stil](https://luxestyle.ch/products/couchtisch-im-nordischen-stil-624900) |
+| 332.90 | 333–333 | 244.48 | 11.1 | Küche & Bar | nein | [Raketendunstofen – vertikal, holzbrennend, 1020×440×180 mm](https://luxestyle.ch/products/raketendunstofen-vertikal-holzbrennend-1020-44-601000) |
 | 251.90 | 252–252 | 187.44 | 11.0 | Werkzeug & Heimwerken | nein | [Schweiss- und Schneidwerkzeug-Set für 100 mm](https://luxestyle.ch/products/schweiss-und-schneidwerkzeug-set-fur-100-mm-607800) |
 | 249.90 | 250–250 | 202.34 | 10.9 | Werkzeug & Heimwerken | nein | [Elektrische Oberfräse mit Fasen- und Trimmfunktion](https://luxestyle.ch/products/elektrische-oberfrase-mit-fasen-und-trimmfunkt-604700) |
 | 248.90 | 249–249 | 201.89 | 10.9 | Werkzeug & Heimwerken | nein | [Stativ-Querstange für Kamera & Handy](https://luxestyle.ch/products/stativ-querstange-fur-kamera-handy-087616) |
@@ -27,7 +34,6 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 231.90 | 232–232 | 172.59 | 10.1 | Werkzeug & Heimwerken | nein | [Vollautomatische elektrische Bindemaschine](https://luxestyle.ch/products/vollautomatische-elektrische-bindemaschine-600400) |
 | 268.90 | 269–400 | 198.37 | 10.0 | Elektronik | nein | [Wandkalender mit WiFi-Digitaluhr](https://luxestyle.ch/products/wandkalender-mit-wifi-digitaluhr-623800) |
 | 229.90 | 230–251 | 203.26 | 10.0 | Werkzeug & Heimwerken | nein | [Industrieller Abseil- und Rettungsschutz](https://luxestyle.ch/products/industrieller-abseil-und-rettungsschutz-945664) |
-| 177.90 | 178–178 | 131.57 | 9.9 | Schmuck | nein | [Lotus-Armband aus Sterlingsilber](https://luxestyle.ch/products/lotus-armband-aus-sterlingsilber-637600) |
 | 220.90 | 221–246 | 116.03 | 9.6 | Basteln & DIY | nein | [Cremeweisse Pfingstrosen-Blumen Ölgemälde](https://luxestyle.ch/products/cremeweisse-pfingstrosen-blumen-olgemalde-610600) |
 | 221.90 | 222–230 | 171.01 | 9.3 | Auto-Zubehör | nein | [2 kW Standheizung für Auto, LKW und Wohnmobil](https://luxestyle.ch/products/2-kw-standheizung-fur-auto-lkw-und-wohnmobil-606600) |
 | 238.90 | 239–257 | 193.99 | 9.2 | Aufbewahrung & Organizer | nein | [Rechteckige Tontopf](https://luxestyle.ch/products/rechteckige-tontopf-629000) |
@@ -36,14 +42,15 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 240.90 | 241–241 | 195.1 | 9.0 | Elektronik | nein | [Smart Projector](https://luxestyle.ch/products/ultra-hd-smart-projector-615600) |
 | 265.90 | 266–285 | 197.71 | 8.9 | Sport & Outdoor | nein | [Edelstahl-Hantel mit Beschichtung](https://luxestyle.ch/products/edelstahl-hantel-mit-beschichtung-399040) |
 | 200.90 | 201–201 | 162.52 | 8.8 | Werkzeug & Heimwerken | nein | [Spezialwerkzeug-Set für Motor-Timing (22-teilig)](https://luxestyle.ch/products/spezialwerkzeug-set-fur-motor-timing-22-teilig-621800) |
+| 259.90 | 260–296 | 218.5 | 8.7 | Beleuchtung | nein | [Kinderzimmer Deckenleuchte mit LED-Rücklicht](https://luxestyle.ch/products/kinderzimmer-deckenleuchte-mit-led-rucklicht-619776) |
 | 233.90 | 234–234 | 189.0 | 8.7 | Elektronik | nein | [EV Ladebox mit Fahrzeug- und Haushaltsanschluss](https://luxestyle.ch/products/ev-ladebox-mit-fahrzeug-und-haushaltsanschluss-616700) |
 | 218.90 | 219–219 | 163.97 | 8.5 | Aufbewahrung & Organizer | nein | [Heissluftfritteuse mit zwei Sichtfenster-Fächern](https://luxestyle.ch/products/heissluftfritteuse-mit-zwei-sichtfenster-fache-613400) |
-| 259.90 | 260–296 | 218.5 | 8.4 | Beleuchtung | nein | [Kinderzimmer Deckenleuchte mit LED-Rücklicht](https://luxestyle.ch/products/kinderzimmer-deckenleuchte-mit-led-rucklicht-619776) |
 | 217.90 | 218–218 | 115.22 | 8.1 | Elektronik | nein | [Kabelloses Omnidirektionales Konferenzmikrofon](https://luxestyle.ch/products/kabelloses-omnidirektionales-konferenzmikrofon-622500) |
+| 209.90 | 210–210 | 156.78 | 8.1 | Aufbewahrung & Organizer | nein | [Holz-Spielzeugregal mit mehreren Ebenen](https://luxestyle.ch/products/holz-spielzeugregal-mit-mehreren-ebenen-633200) |
 
 ## Varianten über 3× Einkaufspreis
 
-**1512** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt (zusammen 7471 Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: `SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten nimmt das Heilwerkzeug bewusst aus.
+**1513** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt (zusammen 7479 Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: `SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten nimmt das Heilwerkzeug bewusst aus.
 
 | höchstes Verhältnis | Varianten über 3× / alle | Preis | EK | Titel |
 |---|---|---|---|---|
