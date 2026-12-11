@@ -20487,3 +20487,5 @@ gid://shopify/Product/16784970613127	55->3	Kuschelkissen mit integrierter Decke
 gid://shopify/Product/16785004102023	33->0	Taktisches Hundehalsband – gross
 gid://shopify/Product/16785008460167	23->0	Hundehalsband mit Leine, Papageien-Motiv, blau
 gid://shopify/Product/16785028546951	41->0	Weicher Halskragen für Katzen, verstellbar
+gid://shopify/Product/16785075470727	9->1	Hundehalsband mit Leine aus Samt
+gid://shopify/Product/16786562843015	9->0	Hundelange Leine 3 m in Orange
