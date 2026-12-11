@@ -26012,3 +26012,13 @@ gid://shopify/Product/16778373661063	Farbe	gid://shopify/ProductOptionValue/6013
 gid://shopify/Product/16778373661063	Farbe	gid://shopify/ProductOptionValue/60131804021127	8911 M White 8cm	8911 M Weiss 8 cm	2026-12-10T09:43Z
 gid://shopify/Product/16778373661063	Farbe	gid://shopify/ProductOptionValue/60131804053895	Khaki 6cm	Khaki 6 cm	2026-12-10T09:43Z
 gid://shopify/Product/16778373661063	Farbe	gid://shopify/ProductOptionValue/60131804086663	Khaki 8cm	Khaki 8 cm	2026-12-10T09:43Z
+gid://shopify/Product/15523211018625	Farbe	gid://shopify/ProductOptionValue/60158379753863	Set2	Set 2	2026-12-11T12:24Z
+gid://shopify/Product/15523211018625	Farbe	gid://shopify/ProductOptionValue/60158379786631	Set4	Set 4	2026-12-11T12:24Z
+gid://shopify/Product/15523211018625	Farbe	gid://shopify/ProductOptionValue/60158379819399	Set5	Set 5	2026-12-11T12:24Z
+gid://shopify/Product/15523211018625	Farbe	gid://shopify/ProductOptionValue/60158379852167	Set6	Set 6	2026-12-11T12:24Z
+gid://shopify/Product/15523211018625	Farbe	gid://shopify/ProductOptionValue/60158379884935	Set7	Set 7	2026-12-11T12:24Z
+gid://shopify/Product/15523211018625	Farbe	gid://shopify/ProductOptionValue/60158379917703	Set11	Set 11	2026-12-11T12:24Z
+gid://shopify/Product/15523211018625	Farbe	gid://shopify/ProductOptionValue/60158379950471	Set13	Set 13	2026-12-11T12:24Z
+gid://shopify/Product/16604933718407	Grösse	gid://shopify/ProductOptionValue/60132096409991	5 Inch Mini Black	5 Zoll Mini Schwarz	2026-12-11T12:26Z
+gid://shopify/Product/16604933718407	Grösse	gid://shopify/ProductOptionValue/60132096442759	5 Inch Upgrade Beige	5 Zoll Upgrade Beige	2026-12-11T12:26Z
+gid://shopify/Product/16604933718407	Grösse	gid://shopify/ProductOptionValue/60132096475527	5 Inch Upgraded Black	5 Zoll Upgrade Schwarz	2026-12-11T12:26Z

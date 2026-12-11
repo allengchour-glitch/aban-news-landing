@@ -4878,3 +4878,5 @@ gid://shopify/Product/16778345873799	Farbe	5
 gid://shopify/Product/16778346791303	Farbe	1
 gid://shopify/Product/16778372481415	Farbe	9
 gid://shopify/Product/16778373661063	Farbe	6
+gid://shopify/Product/15523211018625	Farbe	7
+gid://shopify/Product/16604933718407	Grösse	3

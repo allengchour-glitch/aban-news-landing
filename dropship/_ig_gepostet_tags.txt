@@ -200,3 +200,4 @@
 2026-12-08T01:19Z	gid://shopify/Product/15525498814849	+	ig-seit-2026-12-08	luvo-schleckmatte-fur-hunde-94ebc1
 2026-12-09T08:30Z	gid://shopify/Product/15480831050113	+	ig-seit-2026-12-09	fusswarmer-schnell-bequem-153984
 2026-12-10T09:11Z	gid://shopify/Product/16742282428807	+	ig-seit-2026-12-10	led-lichtband-rgb-30-stuck-m-15w-12v-808576
+2026-12-11T12:25Z	gid://shopify/Product/16603299185031	+	ig-seit-2026-12-11	cashmere-beanie-fur-manner-und-frauen-638000
