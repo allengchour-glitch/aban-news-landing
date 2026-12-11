@@ -109,3 +109,12 @@ Die Bezeichnung des Warenkorbbetrags ist eine beobachtete Unklarheit. Die Probe 
 | Weitere Gratisquellen | Bestehenden Search-Console-Zugang und Voraussetzungen für zusätzliche Portale gelesen. | HYPD hat weiterhin keine ausgewählte Search-Console-Property. Für ein Google-Unternehmensprofil fehlt der Beleg eines besuchbaren Standorts oder persönlicher Dienstleistungen beim Kunden. Toppreise verlangt Händlernachweise. Ein unverbindliches Formular belegt keine Gratislistung. [Search-Console-Auswahl](https://app.hypd.ai/sources?select=search-console) · [Google-Eignung](https://support.google.com/business/answer/3038177?hl=de) · [Toppreise-Anmeldung](https://www.toppreise.ch/haendleranmeldung) |
 
 Die bestehende Kopfzeile verlinkt die digitale Geschenkkarte bereits auf Deutsch und Französisch. Die Prüfung löste keine Kosten, Kampagnen, Registrierungen oder Kundenansprache aus.
+
+## Shopsuche und französische Fototasse
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Fototasse in der Shopsuche | Erste mobile Ergebnisse für «Fototasse», «Tasse bedrucken», «Tasse mit Foto», «tasse photo» und «mug personnalisé» geprüft. | Die personalisierbare [Fototasse](https://luxestyle.ch/products/tasse-zum-selbstgestalten) stand für alle fünf Begriffe auf Rang 1. |
+| Französische Fototasse | Die fehlende französische Produktbeschreibung ergänzt. Original-Editor, Varianten, Bilder und Preise geprüft. | **Live und mobil bestätigt.** Die Variante mit 444 ml zeigt CHF 25.90, die französische Beschreibung und den bestehenden Editor. [FR-Fototasse](https://luxestyle.ch/fr/products/tasse-zum-selbstgestalten?variant=55792263266689#lspod-start) |
+| Suchboost «Stofftasche bedrucken» | Für den personalisierbaren Bio-Baumwollbeutel genau diesen Begriff in Shopify Search & Discovery hinterlegt und in Shopify zurückgelesen. | **Gespeichert.** Bei der mobilen Gegenprobe um 18:42 Uhr lag der Beutel weiterhin auf Rang 2 hinter einer fertig bedruckten Tasche. [Shop-Suche](https://luxestyle.ch/search?q=Stofftasche%20bedrucken&options%5Bprefix%5D=last) |
+| Name und SEO der Stofftasche | Den Shopify-Titel und die deutschen SEO-Felder mit der Produktbeschreibung abgeglichen und eine Korrektur für den Bio-Baumwollbeutel vorbereitet. | **Entwurf.** Der aktuelle Titel verwendet noch «Jutebeutel». Die Beschreibung nennt Bio-Baumwolle. [Produkt](https://luxestyle.ch/products/bio-jutebeutel-selbst-gestalten?variant=55777965539713) |
