@@ -19436,3 +19436,4 @@ kk2-flight-controller-usb-programmer-110464	1612991680607694848	7	5.92	ok	landes
 wasserdichter-usb-stick-mit-schlussel-design-322880	1428639524799516672	16	4.71	ok	landeseite
 semi-cured-uv-nagelfolien-257408	1793573603145949184	16	4.86	ok	landeseite
 rc-schlange-spielzeug-934016	1698261159977160704	7	7.19	ok	landeseite
+motorrad-usb-stick-im-cartoon-design-638976	1427893087245570048	16	4.81	ok	landeseite

@@ -1,6 +1,6 @@
-# Heilversprechen in Produkttexten — Stand 2026-12-10T04:29:06Z
+# Heilversprechen in Produkttexten — Stand 2026-12-11T01:06:22Z
 
-Geprüft: 3777 (Filter: `status:active updated_at:>2026-12-09T04:26:34Z`) · entschärft: 2 · offen: 15 · Schreibfehler: 0
+Geprüft: 7089 (Filter: `status:active updated_at:>2026-12-10T04:29:06Z`) · entschärft: 0 · offen: 16 · Schreibfehler: 0
 
 Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz in `ERSATZ` eintragen, nächster Lauf schreibt.
 
@@ -24,6 +24,8 @@ Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz 
   - …TITEL: Akne-Reinigungsgerät Ultraschall…
 - **Akne-Lichttherapiegerät kabellos mit Ladestation** (`akne-lichttherapiegerat-kabellos-mit-ladestati-f9752b`)
   - …TITEL: Akne-Lichttherapiegerät kabellos mit Ladestation…
+- **Kettenarmband aus Edelstahl, 3 mm, 58,6 g** (`kettenarmband-aus-edelstahl-3-mm-58-6-g-25f1c2`)
+  - …t liegt bei 58,6 g. Die Oberfläche ist hochglanzpoliert. Im Armband sind Magnete, Germanium, Infrarot-Elemente und negative Ionen eingearbeitet. Die Lieferung erfolgt in einem OPP-Beutel mi…
 - **Sportliche Herren-Casual-Schuhe** (`sportliche-herren-casual-schuhe-653440`)
   - …Für den Alltag und leichte Wanderungen. Rundrücken, niedriger Absatz (1–3 cm), Gummisohle, Frontbinden, flache…
   - …acher Absatz, Innenmaterial: Leder. Das zeichnet es aus Rundrücken Frontbinden Gummisohle Produktdetails Gewi…
