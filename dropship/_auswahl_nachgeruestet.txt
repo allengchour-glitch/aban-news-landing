@@ -4750,3 +4750,5 @@
 16779017093511	Farbe:5:5	2026-12-11	zwei-farben-silikon-futterschussel-fur-katze-607700
 16779006738823	Farbe:5:5	2026-12-11	silikon-armbanduhren-mit-farbwechsel-12-mm-034944
 16778633478535	Typ:3+Farbe:3:7	2026-12-11	quarzuhr-mit-mineralglas-und-edelstahlschliess-74744f
+16778632135047	Farbe:4:4	2026-12-11	quarzuhr-fur-herren-wasserdicht-53-mm-558528
+16778629382535	Modell:4:4	2026-12-11	wasserdichte-silikon-quarz-uhr-mit-edelstahl-s-ec219f
