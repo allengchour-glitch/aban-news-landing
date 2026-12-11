@@ -20489,3 +20489,5 @@ gid://shopify/Product/16785008460167	23->0	Hundehalsband mit Leine, Papageien-Mo
 gid://shopify/Product/16785028546951	41->0	Weicher Halskragen für Katzen, verstellbar
 gid://shopify/Product/16785075470727	9->1	Hundehalsband mit Leine aus Samt
 gid://shopify/Product/16786562843015	9->0	Hundelange Leine 3 m in Orange
+gid://shopify/Product/16786596757895	24->0	Dog Collar Set 3 Stück – Graffiti & Weihnachtsmütze
+gid://shopify/Product/16786596954503	149->2	Nagelclipper-Set in Rot und Grau
