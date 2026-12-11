@@ -2522,3 +2522,4 @@ gid://shopify/Product/16603302625671	nicht-versendbar	Kompakte Powerbank 10 000 
 gid://shopify/Product/16740883464583	ok	Panda-Nachtlicht mit Akku
 gid://shopify/Product/16745066692999	ok	Klappbare LED-Tischlampe mit Akku
 gid://shopify/Product/15447871422849	nicht-versendbar	Kleine Powerbank mit Schnellladefunktion
+gid://shopify/Product/15452682092929	ok	Mini LED-Fotolicht mit Lithium-Akku
