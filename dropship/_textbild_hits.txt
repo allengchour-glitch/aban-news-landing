@@ -20575,3 +20575,6 @@ gid://shopify/Product/16789060026759	17->3	Herren-Kulturtasche aus PU · wasserd
 gid://shopify/Product/16789060747655	14->1	Taktische Westen-Tasche mit verstellbaren Trägern
 gid://shopify/Product/16789060780423	61->0	Küchenschere aus Edelstahl
 gid://shopify/Product/16789061239175	109->0	Weizenstroh Schneidebrett
+gid://shopify/Product/16789658567047	18->0	Outdoor-Sportrucksack – 15 L, Polyester
+gid://shopify/Product/16789661188487	13->0	Grosses Business-Rucksack mit erweiterbarem Volumen
+gid://shopify/Product/16789661745543	50->1	Schwarz-Weisse reflektierende Crossbody-Umhängetasche
