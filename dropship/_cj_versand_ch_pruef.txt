@@ -19507,3 +19507,7 @@ schmetterling-ohrhanger-papillon-kristall-grun	-	-	-	unklar keine CJ-SKU	landese
 ohrhanger-fleur-herz-mit-trockenblumen-gold	-	-	-	unklar keine CJ-SKU	landeseite
 statement-ohrstecker-etincelle-blute-kristall	-	-	-	unklar keine CJ-SKU	landeseite
 ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
+messer-scharfer-aus-edelstahl-und-kunststoff-4306e4	1467325114851921920	16	9.38	ok	klinge
+doppelseitiger-schleifstein-mit-zubehor-f85cf5	8B846BF8-8D64-42F5-AC32-F4824CC5D420	16	18.96	ok	klinge
+messer-scharfer-mit-edelstahl-und-kor-310720	1367346268996767744	16	11.60	ok	klinge
+elektrischer-messerscharfer-und-bohrerscharfer-be635b	-	-	-	unklar sku 0 	klinge
