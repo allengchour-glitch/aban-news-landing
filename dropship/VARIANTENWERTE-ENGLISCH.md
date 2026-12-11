@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **22'844**
-- Optionen mit englischen Werten (Kandidaten): 892
+- Produkte gesehen: **23'435**
+- Optionen mit englischen Werten (Kandidaten): 909
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'744
+- Werte mit unbekanntem Wort (unverändert): 2'776
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 26
 - übersprungen «kleidungsstueck-im-wert»: 19
@@ -86,5 +86,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 117, `powder` 88, `french` 84, `high` 48, `shell` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 41, `diamond` 40, `chain` 39, `elegant` 37, `cherry` 36, `space` 33, `tc` 31, `intergold` 28, `four` 26, `opp` 26, `end` 26, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `you` 24, `tea` 23, `carbon` 23, `eyelashes` 23, `basic` 22, `of` 21, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `blossom` 19, `lamp` 19, `holder` 19, `light` 18, `full` 18, `line` 18, `lotus` 18, `to` 18, `titanium` 18, `size` 17, `rabbit` 17, `⟨satzbau:praeposition⟩` 17, `two` 17, `degrees` 17, `no` 17, `waist` 16, `love` 16, `the` 16, `rain` 16, `pin` 15, `sunflower` 15, `strawberry` 15, `speed` 15, `hard` 15, `disk` 15, `ink` 14, `milk` 13
+`⟨satzbau:adjektiv-vor-nomen⟩` 118, `powder` 88, `french` 84, `high` 48, `shell` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 41, `diamond` 40, `chain` 39, `elegant` 38, `cherry` 36, `space` 33, `tc` 31, `four` 29, `intergold` 28, `opp` 26, `end` 26, `plush` 26, `gel` 26, `stickers` 26, `of` 25, `happy` 25, `basic` 24, `you` 24, `tea` 23, `carbon` 23, `eyelashes` 23, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `blossom` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `light` 18, `full` 18, `two` 18, `line` 18, `lotus` 18, `to` 18, `titanium` 18, `size` 17, `rabbit` 17, `⟨satzbau:praeposition⟩` 17, `degrees` 17, `no` 17, `waist` 16, `love` 16, `the` 16, `rain` 16, `pin` 15, `sunflower` 15, `strawberry` 15, `speed` 15, `hard` 15, `disk` 15, `ink` 14
 
