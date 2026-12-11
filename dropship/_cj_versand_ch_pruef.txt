@@ -19420,3 +19420,5 @@ betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	la
 universal-hundebett-628900	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 winter-weste-fur-hunde-und-katzen-d31d68	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+kapuzenkleid-mit-langen-armeln-613500	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+vintage-baseballjacke-im-china-stil-600000	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
