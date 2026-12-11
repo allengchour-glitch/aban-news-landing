@@ -1,73 +1,69 @@
-# Video-Playbook — LuxeStyle, Stand 11.12.2026
+# Video-Playbook — Aufnahmequalität und Musik, Stand 11.12.2026
 
-Dieses Arbeitsblatt setzt den dauerhaften Besitzerwunsch **«alle zukünftige videos
-moderner machen»** um. Vor jedem neuen Bau zuerst [VIDEO-PRAEFERENZEN.md](VIDEO-PRAEFERENZEN.md)
-und [REEL-REGELN.md](REEL-REGELN.md) lesen. Ihre aktuellen Inhabervorgaben gelten auch für
-ältere Renderer, wiederverwendete Projekte und externe Videowerkzeuge.
+Der Besitzer möchte alle zukünftigen Videos moderner und präzisiert:
+**«ich meine so aufnahme mässig, kein 60 fps und auflösung und musik»**.
+Der Auftrag betrifft Aufnahmequalität, Schärfe/Auflösung, flüssige Bewegung und Musik.
+Die erste Auslegung von Codex als Pflicht für neue Schrift, Balkengestaltung und Schnittdauer
+war nicht gemeint. Daraus keine neue Gestaltungsfreigabe ableiten.
 
-Die Gestaltung wird bei künftig neu gebauten Marken-, Produkt- und Marketingvideos
-angewendet. Ein gespeichertes Playbook ist kein ausgeführter Videobau und kein laufender
-autonomer Videodienst. Die zuständige Video-Sitzung prüft und veröffentlicht im bestehenden
-Ablauf. Dieser Stilwunsch erteilt keine neue Veröffentlichungs-, Konto- oder Budgetfreigabe.
+Vor jedem neuen Bau [VIDEO-PRAEFERENZEN.md](VIDEO-PRAEFERENZEN.md) und
+[REEL-REGELN.md](REEL-REGELN.md) lesen. Ihre aktuellen Vorgaben gelten auch für alte Renderer
+und externe Videowerkzeuge. Ein gespeichertes Playbook ist kein ausgeführter Videobau.
 
-## Einstieg und Material
+## Originalaufnahme auswählen
 
-- Ab dem ersten Bild das echte Produkt oder seine reale Vorführung zeigen. Die kleine
-  Markenkennung kann darüberliegen; kein mehrsekündiges reines Logo- oder Titelintro.
-- Eine konkrete, belegbare Eigenschaft als Einstieg wählen: etwa «Karten. Münzen. Griffbereit.»,
-  wenn genau das gezeigte Produkt entsprechende Fächer hat. Keine erfundene Knappheit,
-  Bewertungen, Nachfrage oder Erfolgsgeschichte.
-- Produkt, Ausführung und Zielseite frisch zuordnen. Vorhandene Rechte und Quellen prüfen.
-  Ein Shopbild allein ist kein Nachweis für fremde Videorechte.
-- Originale Produktbewegung erhalten. Fehlende Vorführungen nicht durch erfundene Funktionen,
-  veränderte Farben oder KI-Produktbewegungen ersetzen. Eine Foto-Stilprobe als solche benennen.
+- Das beste vorhandene rechtlich nutzbare Original verwenden. Produkt und Ausführung frisch
+  zuordnen; ein Shopbild allein beweist keine fremden Videorechte.
+- Schärfe, Licht, verwackelte Bilder, Bewegung und Kompressionsartefakte ansehen. Wenn möglich
+  eine Originaldatei statt mehrfach neu komprimierter Plattformkopien verwenden.
+- Bei eigenen neuen Aufnahmen auf saubere Optik, ruhige Kameraführung, gutes Licht und
+  erkennbare Produktdetails achten. Ohne Aufnahmegerät oder besseres Original keine neue
+  hochwertige reale Aufnahme versprechen.
+- Echte Produktform, Farbe und Funktion erhalten. Keine fehlende reale Vorführung durch
+  erfundene Produktbewegungen oder Funktionen ersetzen. Eine Foto-Stilprobe als solche benennen.
 
-## Schrift und Bild
+## Auflösung und Bildrate
 
-- Serifenlose Schrift, zum Beispiel Inter, Open Sans oder DejaVu Sans. Kleine Markenkennung
-  und passende bestehende Markenfarben; keine Umgestaltung anderer Marken aus diesem Auftrag.
-- Je Einstellung ein Gedanke, möglichst drei bis sechs Wörter und höchstens zwei Zeilen.
-  Produkt oder Nutzen benennen; kein Preis, Rabatt oder Lieferungsversprechen als Standardtext.
-- Keine breiten grauen/schwarzen Vollbreitenbalken oder überladenen Texttafeln. Bei Bedarf
-  einen dezenten lokalen Hintergrund oder Schatten für die kurze Beschriftung einsetzen.
-- Für vertikale Videos 1080×1920 verwenden. Wichtige Texte ungefähr in x=90–930, y=250–1500
-  halten, Bedienflächen der Zielplattform berücksichtigen und die mobile Vorschau ansehen.
-- Bei FFmpeg-Texten keine Emoji; Prozentzeichen nach der bestehenden Vorlage behandeln.
-  Schrift auf abgeschnittene Zeilen, fehlende Zeichen und ausreichenden Kontrast prüfen.
-
-## Schnitt und Stimme
-
-- Zügig und verständlich schneiden, meist alle zwei bis drei Sekunden zu einer sinnvollen
-  neuen Einstellung wechseln. Kurze Übergänge, ruhige Bewegung und klare Produktdetails.
-- Kein Leerlauf und keine langen Blenden, hektischen Effektfolgen oder beliebigen Zooms.
-  Die notwendige Zeit für eine echte Anwendung erhalten. Quellbildrate und flüssige Bewegung prüfen.
-- Wenn Stimme eingesetzt wird: kurze natürliche Sätze auf Hochdeutsch; keine Schweizer
-  Stimme oder Mundart. Die bisherigen Vorgaben für freigegebene Stimmen gelten weiter.
+- Auflösung und Bildrate der Quelle und des Exports getrennt etwa mit FFprobe erfassen.
+  Die Werte beschreiben die codierte Datei; sie beweisen weder Aufnahmeherkunft noch Schärfe.
+- Vorhandenes vertikales Exportformat: 1080×1920. Eine Datei mit diesen Abmessungen kann aus
+  einer kleineren Aufnahme stammen. Höher aufgelöstes Original nutzen, falls tatsächlich vorhanden
+  und für den Zuschnitt sinnvoll. Hochskalierung allein erzeugt keine Originaldetails.
+- **60-fps-Präferenz noch offen:** Es wurde gefragt, ob echte 60 fps gewünscht sind oder
+  bewusst keine 60 fps. Bis zur Antwort kein Pflichtformat oder Verbot eintragen und keine
+  darauf beruhende technische Umstellung vornehmen.
+- Die echte Quellbewegung erhalten. Eine 25-/30-fps-Quelle nicht bloß durch Bildwiederholung
+  oder Interpolation als echte 60-fps-Aufnahme ausgeben. Exportbildrate und Aufnahmebildrate
+  klar unterscheiden. Interpolation nicht ungefragt als Lösung einsetzen.
+- Wiedergabe auf sichtbare Ruckler, ausgelassene oder unnötig wiederholte Bilder prüfen.
+  Nach Zuschnitt, Größenänderung oder Kompression die tatsächlichen Produktdetails erneut ansehen.
 
 ## Musik und Ton
 
-- Musik bleibt nach der Entscheidung vom 10./16.11. ausgesetzt, bis der Besitzer ein bestimmtes
-  Stück freigibt. TikTok-`autoAddMusic` bleibt aus. Stumme Videos dürfen im bestehenden Ablauf laufen.
-- Für eine neue Auswahl gilt die moderne Musikrichtung vom 11.12.: dezenter passender Beat,
-  keine Retro- oder Fahrstuhlmusik. Einen konkreten hörbaren Vorschlag anhand des Clips beurteilen.
-  Ein Titel, Veröffentlichungsjahr oder Pegelverlauf beweist keine Klangpassung.
-- Keine selbst synthetisierten `luxe-*`-Stücke. Die bereits abgelehnten Mixkit-Stücke
-  `new-york-427` und `violin-uplift-675` nicht wiederverwenden; keine blinde alte Rotation.
+- Bei einer neuen Auswahl einen moderneren passenden Titel am tatsächlichen Clip beurteilen.
+  Titel, Veröffentlichungsjahr oder ein Pegelverlauf allein belegen keine Klangpassung.
+- Nach der bisherigen Entscheidung vom 10./16.11. bleibt Musik bis zur konkreten Stückfreigabe
+  ausgesetzt; TikTok-`autoAddMusic` bleibt aus. Stumme Videos können im bestehenden Ablauf laufen.
+  Die neue Qualitätsrichtung gibt noch kein bestimmtes neues Musikstück frei.
+- Keine selbst synthetisierten `luxe-*`-Stücke und keine blinde alte Rotation. Die ausdrücklich
+  abgelehnten Mixkit-Stücke `new-york-427` und `violin-uplift-675` nicht wiederverwenden.
 - Kommerzielle Nutzungsrechte und gegebenenfalls Quellenangabe des konkreten Stücks prüfen.
-  Keine neuen Käufe, Abos oder kostenpflichtigen Generierungen aus dem Stilwunsch ableiten.
-- Vor Einplanung Ton messen und, soweit möglich, tatsächlich abhören. Ein Screenshot
-  enthält keinen Ton; keine Hörabnahme ohne gehörte Tonquelle behaupten.
+  Aus dem Qualitätswunsch keine neuen Käufe, Abos oder kostenpflichtigen Generierungen ableiten.
+- Ton messen und, soweit eine Tonquelle und Hörmöglichkeit vorliegen, tatsächlich abhören.
+  Ein Screenshot enthält keinen Ton und keine prüfbare Videobildrate.
+- Wenn Stimme eingesetzt wird: bestehende Vorgaben für Hochdeutsch und freigegebene Stimmen
+  erhalten; keine Schweizer Stimme oder Mundart.
 
-## Abschluss und Prüfung
+## Vor Übergabe prüfen
 
-- Ein klarer nächster Schritt: gezeigtes Produkt im vorhandenen Shop ansehen.
-  Instagram und TikTok: «Link in Bio»; Facebook: passender direkter Produktlink möglich.
-  Einen vorhandenen Link zuerst frisch gegenprüfen.
-- Anfang, Mitte und Ende ansehen; Produkt-/Variantentreue, mobile Lesbarkeit, Bildrate,
-  Zuschnitt und vorhandenen Ton prüfen. Keine alten Versand-, Rabatt- oder Bewertungswerte übernehmen.
-- Eine alte Vorlage oder ein alter erfolgreicher Test beweist keine moderne neue Fassung.
-  Vor Wiederverwendung genau den verwendeten Renderer anpassen und einen lokalen Entwurf prüfen.
-- Bestehende Marken-, Rechte-, Qualitäts- und Veröffentlichungsregeln erhalten. Codex schreibt
-  nicht im Metricool-Planer. Keine zusätzliche Automation, Frequenzänderung oder paralleler Publisher.
-- Gestaltungserfolg und Verkaufswirkung trennen: Aufrufe sind keine Käufe oder Gewinne.
-  Wirkung erst mit passenden aktuellen Belegen als gemessen bezeichnen.
+- Anfang, Mitte und Ende des Originals und Ergebnisses ansehen; Schärfe, Produkt-/Variantentreue,
+  Zuschnitt, tatsächliche Bewegung und vorhandenen Ton prüfen. Grenzen der Quelle benennen.
+- Vorhandene Marken-, Text-, Rechte- und Freigaberegeln gelten weiter. Die neue Aufnahmevorgabe
+  schreibt nicht zusätzlich bestimmte Fonts, Textbalken oder feste Schnittdauern vor.
+- Den konkreten verwendeten Renderer anhand seiner Quellen prüfen und passend einstellen.
+  Ein alter erfolgreicher Test beweist keine neue Aufnahme- oder Tonqualität.
+- Die zuständige Video-Sitzung übernimmt den bestehenden Veröffentlichungsablauf. Codex schreibt
+  nicht im Metricool-Planer. Keine neue Automation, Frequenz-, Konto- oder Budgetänderung.
+- Passenden bestehenden Shop-/Produktlink prüfen. Keine erfundenen Bewertungen, Nachfrage,
+  Liefer- oder Wirkungszusagen. Bildqualität und Verkaufswirkung getrennt beurteilen;
+  eine gemessene Umsatz- oder Gewinnwirkung ist durch diese Vorgabe nicht belegt.

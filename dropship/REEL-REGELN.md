@@ -6,11 +6,12 @@
 
 ## Feste Regeln (aktuelle Ergänzung 11.12.2026)
 
-**Für jeden neuen Videobau zuerst die aktuelle Gestaltungsrichtung in
-[VIDEO-PRAEFERENZEN.md](VIDEO-PRAEFERENZEN.md)
-lesen.** Sie gilt auch bei Wiederverwendung älterer Vorlagen. Produkt sofort zeigen,
-serifenlose kurze Texte, kleine Markenkennung, keine breiten Vollbreitenbalken und
-zügige verständliche Schnitte. Einzelne ältere Beispielvideos sind keine aktuelle Stilfreigabe.
+**Für jeden neuen Videobau zuerst die Aufnahmequalitäts- und Musikvorgabe in
+[VIDEO-PRAEFERENZEN.md](VIDEO-PRAEFERENZEN.md) lesen.** Sie gilt auch bei Wiederverwendung
+älterer Vorlagen: gutes Original, klare Details, passende echte Auflösung und flüssige Bewegung
+prüfen; Musik anhand des tatsächlichen Clips beurteilen. Die konkrete 60-fps-Präferenz ist noch
+offen. Die erste Auslegung von Codex als Pflicht zur Umgestaltung von Schrift, Balken und
+Schnittdauer ist zurückgenommen. Einzelne Foto-Stilproben sind keine Formatabnahme.
 
 1. **Nur echte, authentisch fotografierte Model-/Lifestyle-Shots.** KEINE weissen Katalog-Freisteller,
    KEINE Varianten-/Farb-Grids, KEINE Spiegel-Selfies mit Handy vorm Gesicht, KEINE KI-gerenderten/„stock"-Bilder.
@@ -36,7 +37,7 @@ zügige verständliche Schnitte. Einzelne ältere Beispielvideos sind keine aktu
 9. **Freigabe-Workflow:** Reel EINZELN per Telegram zur Freigabe (ja/nein/Kommentar), erst nach „ja" posten.
 
 ## Verbesserungs-Log (chronologisch — neue Punkte kommen oben dazu)
-- 2026-12-11: Besitzer «das siet aus wie ein 1990 video und musik auch, sonst gut 😅😂», danach «ich meine alle zukünftige videos moderner machen». Dauerhafte Vorgabe für alle künftig neu gebauten Videos: Produkt im ersten Bild, klare serifenlose Schrift, kurze Einblendungen, kleine Markenkennung, keine breiten grauen/schwarzen Balken, zügiger Schnitt und moderne passende Musikrichtung. Vollständige Anwendung und Grenzen in `VIDEO-PRAEFERENZEN.md`. Die einzelne Foto-Stilprobe ist kein freigegebener neuer Standardclip. Konkrete Musik-, Rechte-, Marken- und Veröffentlichungsfreigaben bleiben erhalten; keine Planeränderung aus diesem Wunsch.
+- 2026-12-11: Besitzer «alle zukünftige videos moderner machen», präzisiert mit «ich meine so aufnahme mässig, kein 60 fps und auflösung und musik». Dauerhafte Richtung: bessere Aufnahmequalität, Schärfe/Auflösung, flüssige Bewegung und modernere passende Musik. Die Auslegung von Codex als Schrift-/Balken-/Schnittpflicht war nicht der gemeinte Auftrag und ist zurückgenommen. 60-fps-Präferenz bis zur Antwort offen; keine bloß hochgerechneten Pixel oder wiederholten Frames als echte bessere Aufnahme ausgeben. Vollständige Vorgabe in `VIDEO-PRAEFERENZEN.md`; konkrete Musik-, Rechte- und Veröffentlichungsfreigaben bleiben erhalten.
 - 2026-11-16: **Besitzer auf gezielte Fragen (Analyse `dropship/social-analyse-1611/README.md`):** (1) Die Musikregel vom 10.11. gilt auch für den TikTok-Bibliotheks-Sound: `autoAddMusic` bleibt aus (an acht Fotobeiträgen 16.–23.11. abgeschaltet). (2) **Nur noch Videos:** keine neuen Fotos, Karussells, Threads- oder TikTok-Fotobeiträge; Eingeplantes läuft aus. (3) Ein Beitrag, den jemand auf Entwurf zurückstellt, gehört auch auf die Halteliste `METRICOOL-HALTEN.txt`, sonst plant ihn die tägliche Freigabe wieder ein. (4) Videos mit Ton vor dem Einplanen messen (volumedetect, silencedetect): durchgehender Ton ohne Pausen heisst Musik und braucht das Ja des Besitzers.
 - 2026-11-10: **«musik ist scheisse»** (Besitzer, wörtlich, nach den Reels Knoblauch- und Zwiebelhacker mit Mixkit «new-york-427» und Winter Warme Haussocken mit Mixkit «violin-uplift-675»).
   **Regel bis zur Klärung:** kein neues Reel mit Hintergrundmusik, die beiden Stücke nie wiederverwenden, vor dem nächsten Reel den Besitzer fragen (ganz ohne Musik, anderes Stück, oder seine Wahl).

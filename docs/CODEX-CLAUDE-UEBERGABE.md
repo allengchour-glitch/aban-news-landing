@@ -1,37 +1,44 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
-## Alle zukünftigen Marketingvideos moderner gestalten ·11.12.2026
+## Zukünftige Videos: Aufnahmequalität, Auflösung und Musik ·11.12.2026
 
-Neuer ausdrücklicher Besitzerwunsch nach der Kritik an Bildstil und Musik eines LuxeStyle-Reels:
-**«ich meine alle zukünftige videos moderner machen»**. Die zuvor gelieferte einzelne stumme
-Foto-Stilprobe war nicht der gewünschte Auftragsumfang und ist keine Abnahme eines neuen Formats.
+Besitzer «alle zukünftige videos moderner machen», anschließend präzisiert:
+**«ich meine so aufnahme mässig, kein 60 fps und auflösung und musik»**.
+Gemeint sind die Aufnahme selbst, Schärfe/Auflösung, flüssige Bewegung und Musik.
+Die erste Auslegung von Codex als Pflicht zu neuer Schrift, weniger Balken und festen
+Schnittdauern war nicht der gemeinte Auftrag. Diese Auslegung ist aus denselben sechs
+Regel-/Anleitungsdateien des noch offenen PR3378 entfernt. Kein neuer paralleler PR.
 
-Die dauerhafte Gestaltungsrichtung steht jetzt vorn in `dropship/VIDEO-PRAEFERENZEN.md`,
-gleichlautend in `dropship/REEL-REGELN.md` und im erneuerten `dropship/SUPER-VIDEO-PLAYBOOK.md`:
-Produkt ab dem ersten Bild, kurze serifenlose Einblendungen, kleine Markenkennung, keine breiten
-grauen/schwarzen Balken, zügiger verständlicher Schnitt und moderne passende Musikrichtung.
-Bestehende Produkt-/Variantentreue, Markenidentität, Rechte und Freigaben erhalten. Kein neuer
-konkreter Musiktitel freigegeben; die bisherige Musikpause und `autoAddMusic` aus gelten weiter.
-Vorhandene Texte mit festen Eigenmusik-, Preis-/Rabatt- oder «kein Voiceover»-Standards im alten
-Playbook sind durch aktuelle Vorgaben ersetzt. Beide historischen Vorlagenanleitungen kennzeichnen
-ausdrücklich, dass ihre Skripte den neuen Stil und die Musikpause nicht automatisch umsetzen.
+Die korrekte dauerhafte Vorgabe steht vorn in `dropship/VIDEO-PRAEFERENZEN.md`, gleichlautend
+in `dropship/REEL-REGELN.md`, im Video-Playbook und in beiden historischen Vorlagenanleitungen.
+Gutes rechtlich nutzbares Original, Schärfe, Licht, stabile Aufnahme, echte Quellauflösung und
+flüssige Bewegung prüfen. Quelle und Export getrennt messen; höhere Exportpixel oder
+wiederholte/interpolierte Bilder nicht als höhere echte Aufnahmequalität ausgeben.
+FFprobe misst codierte Eigenschaften, nicht Aufnahmeherkunft oder Bildqualität.
 
-QUELLE: aktueller Main997b74bbf und gesonderter Vergleich mit dem offenen Claude-Arbeitsstand
-PR1608/e41a0bf31; keine konkurrierende ungemergte Modernisierung der betroffenen Regeldateien.
-Die tatsächlich ausgeführte Metricool-Freigabe rendert keine Videos. Ein heutiger automatischer
-LuxeStyle-Renderer ist nicht nachgewiesen; die alten Render-Workflows sind kein solcher Beleg.
-Deshalb keine Juni-Publisher, Zeitpläne oder beliebigen Altgeneratoren für diesen Wunsch umgebaut.
+**60-fps-Präferenz noch offen:** Der Besitzer wurde gefragt, ob er echte 60 fps wünscht oder
+bewusst keine 60 fps meint. Bis zur Antwort kein Pflichtformat oder Verbot eintragen und
+keine entsprechende technische Umstellung vornehmen. Das vorhandene vertikale Exportformat
+1080×1920 ist keine neue Aufnahmezusage. Auch aus dem Screenshot lassen sich echte Videobildrate
+und Ton nicht prüfen. Die einzelne Foto-Stilprobe ist keine Formatabnahme.
 
-**Nächster Bau durch die zuständige Video-Sitzung:** die aktuellen Stilregeln zuerst lesen,
-genau den verwendeten Renderer beziehungsweise das Projekt anpassen und einen lokalen Entwurf
-mit Anfang/Mitte/Ende, mobiler Lesbarkeit, Bildrate und vorhandenem Ton prüfen. Keine alte
-Serifen-/Balkenvorlage oder Musikrotation unverändert als neue Standardfassung weiterverwenden.
+Musik soll bei einer neuen Auswahl moderner und passend zum Clip sein. Kein bestimmtes
+neues Stück ist freigegeben; bestehende Musikpause, `autoAddMusic` aus und konkrete Rechte-/
+Stückfreigaben bleiben erhalten. Keine fremde Musik oder höherwertige Aufnahme versprechen,
+die nicht tatsächlich vorliegt. Produkt-, Varianten- und Markenidentität erhalten.
 
-Nur Regel- und Anleitungsdateien geändert; keine neue Videodatei, Veröffentlichung, Nachricht,
-Planer-, Shop-, Konto-, Budget-, Secret- oder Frequenzänderung. Neue Renderausführung und
-Übernahme durch Claude sind nicht bestätigt. Finanzielle Wirkung nicht gemessen.
-Eigener isolierter Branch `codex/video-stil-1112`; echte CI und Übernahmestand im zugehörigen PR.
-`CLAUDE.md` und `SHARED-MEMORY.md` wegen dortiger paralleler Memory-Arbeit nicht geändert;
+QUELLE: Main997b74bbf erneut frisch gelesen; PR3378 war vor dieser Korrektur noch ungemergt
+und ist für die Überarbeitung wieder Entwurf. Die laufende Metricool-Freigabe rendert keine
+Videos; ein heutiger automatischer LuxeStyle-Renderer ist nicht nachgewiesen. Deshalb keine
+beliebigen alten Render-Workflows oder Publisher umgebaut. Keine neue Videodatei,
+Veröffentlichung, Nachricht, Planer-, Shop-, Konto-, Budget-, Secret- oder Frequenzänderung.
+
+Nächster Schritt: FPS-Aussage klären. Beim nächsten echten Videobau Quelldatei, Quell-/
+Exportwerte und tatsächliche Wiedergabe prüfen, dann den konkret verwendeten Renderer
+passend einstellen. Kein gespeicherter Auftrag als ausgeführter Bau oder Verbesserung
+bereits veröffentlichter Videos zählen. Finanzielle Wirkung nicht gemessen.
+Eigener isolierter Branch `codex/video-stil-1112`; aktuelle CI/Übernahme am neuen PR-Head prüfen.
+`CLAUDE.md` und `SHARED-MEMORY.md` wegen paralleler Memory-Arbeit nicht geändert;
 ihr bestehender Verweis auf diese kanonische Übergabe bleibt nutzbar.
 
 ## KI-Helfer-Wächter: vorhandenen Antwortguard auf aktuellem Main fertigführen ·11.12.2026

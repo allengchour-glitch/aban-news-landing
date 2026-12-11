@@ -2,16 +2,18 @@
 
 ## Vorrang für neue Videos seit 11.12.2026
 
-Der Besitzer verlangt **alle zukünftigen Videos moderner**. Vor einem neuen Bau
-[VIDEO-PRAEFERENZEN.md](../VIDEO-PRAEFERENZEN.md) und [REEL-REGELN.md](../REEL-REGELN.md)
-lesen: Produkt sofort zeigen, serifenlose kurze Texte, kleine Markenkennung, keine breiten
-Textbalken, zügiger Schnitt und moderne Musikrichtung bei konkret freigegebenem Stück.
+Der Besitzer meint mit **alle zukünftigen Videos moderner** die Aufnahmequalität, Auflösung,
+flüssige Bewegung und Musik. Zuerst [VIDEO-PRAEFERENZEN.md](../VIDEO-PRAEFERENZEN.md) und
+[REEL-REGELN.md](../REEL-REGELN.md) lesen. Die konkrete 60-fps-Präferenz bleibt bis zur
+Antwort offen; Schriftart, Balken und Schnittdauer wurden dadurch nicht neu vorgeschrieben.
 
-**Das folgende Skript und seine Beispiele sind ein historischer Vorlagenstand.** Es verwendet
-noch Serifenschrift und wählt standardmäßig alte Musik. Es setzt die neue Gestaltung und die
-Musikpause nicht selbst durch. Vor Wiederverwendung genau den verwendeten Renderer anpassen,
-zuerst lokal prüfen und Anfang, Mitte, Ende sowie Ton abnehmen. Ein Trockenlauf ist keine
-Stil- oder Musikfreigabe. Das Skript ist kein nachgewiesener laufender automatischer Videobau.
+**Das folgende Skript und seine Beispiele sind ein historischer Vorlagenstand.** Es baut
+Foto-Reels und kann eine echte gefilmte Produktvorführung nicht ersetzen. Seine Exportpixel
+und Exportbildrate beweisen keine entsprechende Aufnahmequalität. Es wählt außerdem
+standardmäßig alte Musik und setzt die Musikpause nicht selbst durch. Vor Wiederverwendung
+Quellen und genau den verwendeten Renderer prüfen und gegebenenfalls anpassen. Eine höhere
+Zahl im Export ist kein Ersatz für bessere Aufnahmequalität. Ein Trockenlauf ist keine
+Bild- oder Musikabnahme und das Skript kein nachgewiesener laufender automatischer Videobau.
 
 ## Historische Bedienung
 
