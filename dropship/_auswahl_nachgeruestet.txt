@@ -4744,3 +4744,5 @@
 16779133387143	Grösse:2+Farbe:4:8	2026-12-11	doppeltes-futternapf-set-aus-edelstahl-mit-rut-605400
 16779128668551	Farbe:5:5	2026-12-11	analog-quarz-uhr-mit-edelstahlarmband-40-mm-zi-031808
 16779128603015	Farbe:2:2	2026-12-11	smart-bluetooth-sportuhr-kompatibel-mit-apple-7b7b6f
+16779018699143	Farbe:2:2	2026-12-11	wasserdichtes-smart-armband-mit-herz-343232
+16779018535303	Farbe:3:3	2026-12-11	futternapf-mit-grosser-saugnapf-silikon-anti-e-627400
