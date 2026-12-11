@@ -4741,3 +4741,6 @@
 16779135385991	Farbe:3:3	2026-12-11	sportliche-smartwatch-mit-herzfrequenz-783744
 16779135222151	Farbe:3:3	2026-12-11	smartwatch-mit-1-65-zoll-bildschirm-und-18-spo-718976
 16779133845895	Farbe:2:2	2026-12-11	smartwatch-mit-kopfhorern-und-anruffunktion-198784
+16779133387143	Grösse:2+Farbe:4:8	2026-12-11	doppeltes-futternapf-set-aus-edelstahl-mit-rut-605400
+16779128668551	Farbe:5:5	2026-12-11	analog-quarz-uhr-mit-edelstahlarmband-40-mm-zi-031808
+16779128603015	Farbe:2:2	2026-12-11	smart-bluetooth-sportuhr-kompatibel-mit-apple-7b7b6f
