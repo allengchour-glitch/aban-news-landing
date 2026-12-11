@@ -2542,3 +2542,4 @@ gid://shopify/Product/16744503804295	ok	Silikon-Nachtlampe mit wiederaufladbarem
 gid://shopify/Product/15455373361537	ok	Mini-Lautsprecher für Drohnen
 gid://shopify/Product/15479398629761	ok	Ladeadapter für Inst360 X4
 gid://shopify/Product/15480563073409	nicht-versendbar	Magnetische Wireless Power Bank für Smartwatches
+gid://shopify/Product/15480565301633	nicht-versendbar	Outdoor Solar Powerbank 10000mAh mit LED & Kompass
