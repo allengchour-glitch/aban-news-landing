@@ -20529,3 +20529,12 @@ gid://shopify/Product/16786840224135	44->0	Kurzarm-Karohemd für Herren
 gid://shopify/Product/16786855723399	74->0	Cordjacke mit Reverskragen · Herren
 gid://shopify/Product/16786880790919	21->2	Aktentasche aus Kunstleder · 39 × 28 cm
 gid://shopify/Product/16787176358279	74->0	Aquatischer Werkzeugsatz aus Edelstahl
+gid://shopify/Product/16787176817031	8->1	Make-up-Set mit Kosmetiktasche
+gid://shopify/Product/16788099760519	11->0	Männer-Reiserucksack Grosses Fassungsvermögen
+gid://shopify/Product/16788111884679	59->1	Grosser Alltagsrucksack mit Vintage-Lock
+gid://shopify/Product/16788127121799	18->0	Ärmelloses Leinenhemd mit Kapuze
+gid://shopify/Product/16788132856199	9->0	Sommer-Lapel T-Shirt aus mercerisierter Baumwolle
+gid://shopify/Product/16788133314951	22->0	Business-Computer-Rucksack, grosse Kapazität
+gid://shopify/Product/16788133380487	46->0	Air Cushion BB Cream – Flüssige Foundation
+gid://shopify/Product/16788133478791	51->0	Tragbarer Bowling-Rucksack für Sport
+gid://shopify/Product/16788169195911	52->0	Wasserfester Sportrucksack 36–55 L
