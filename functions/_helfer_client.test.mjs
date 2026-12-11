@@ -806,5 +806,150 @@ for (const plan of ['starter', 'pro']) {
   });
 }
 
+// Kaufoptionen auf der Angebotsseite: echte Preisanker, kontrollierter Transport und Testuhr.
+function kaufHarness(options = {}) {
+  const html = readFileSync(new URL('../ki-helfer.html', import.meta.url), 'utf8');
+  const anchors = [...html.matchAll(/<a\b([^>]*data-plan="[^"]+"[^>]*)>([^<]*)<\/a>/g)];
+  const created = [], requests = [], timers = new Map(), focus = [];
+  let now = 0, nextTimer = 0;
+  const wrap = new Node(), grid = new Node(); wrap.appendChild(grid);
+  let document;
+  const decorate = node => {
+    let disabled = node.disabled;
+    Object.defineProperty(node, 'disabled', { get: () => disabled, set: value => {
+      disabled = value; if (value && document.activeElement === node) document.activeElement = document.body;
+    } });
+    node.focus = opts => { document.activeElement = node; focus.push({ node, opts }); };
+    Object.defineProperty(node, 'href', { get: () => node.getAttribute('href') || '', set: v => node.setAttribute('href', v) });
+    return node;
+  };
+  const plans = anchors.map(([, attrs, text]) => {
+    const n = decorate(new Node());
+    n.dataset.plan = attrs.match(/data-plan="([^"]+)"/)[1];
+    n.dataset.text = attrs.match(/data-text="([^"]+)"/)[1];
+    n.textContent = text; n.setAttribute('aria-disabled', 'true'); n.className = 'kh-btn sek';
+    return n;
+  });
+  if (plans.length !== 2) throw Error('Die zwei echten Preisanker fehlen im Kauf-Harness');
+  document = { body: Object.assign(new Node(), { dataset: { seite: 'angebot' } }), activeElement: null,
+    querySelector: s => s === '#preise .kh-preise' ? grid : null,
+    querySelectorAll: s => s === '[data-plan]' ? plans : [],
+    createElement: tag => { const n = decorate(new Node()); n.tagName = tag.toUpperCase(); created.push(n); return n; } };
+  const context = { document, window: { matchMedia: () => ({ matches: true }) }, matchMedia: () => ({ matches: true }), location: { search: '' },
+    URLSearchParams, Promise, JSON, String, Object, Array, Date, Math,
+    setTimeout: (fn, ms) => { const id = ++nextTimer; timers.set(id, { fn, at: now + ms }); return id; },
+    clearTimeout: id => timers.delete(id),
+    fetch: (url, opts) => {
+      if (url !== '/data/ki-helfer-stripe.json') throw Error('Unerlaubter Kauf-Harness-Aufruf: ' + url);
+      const r = { url, opts, jsonCalls: 0 }; requests.push(r);
+      return new Promise((resolve, reject) => { r.resolve = resolve; r.reject = reject; });
+    } };
+  if (!options.withoutAbort) context.AbortController = AbortController;
+  vm.createContext(context); vm.runInContext(source, context);
+  const retry = () => created.find(n => n.id === 'kauf-retry');
+  function clickRetry(direct = false) {
+    const button = retry(); if (!button || (!direct && (button.disabled || button.parent?.hidden))) return false;
+    document.activeElement = button;
+    for (const fn of button.listeners.get('click') || []) fn.call(button, { preventDefault() {} });
+    return true;
+  }
+  function reply(index, data, status = 200) {
+    const r = requests[index]; if (!r) return false;
+    r.resolve({ status, ok: status >= 200 && status < 300, json: () => { r.jsonCalls++; return Promise.resolve(data); } }); return true;
+  }
+  return { plans, requests, timers, focus, retry, clickRetry,
+    active: () => document.activeElement,
+    body: document.body,
+    focusOther: () => { const field = new Node(); document.activeElement = field; return field; },
+    notice: () => created.find(n => n.id === 'kauf-meld'),
+    message: () => created.find(n => n.id === 'kauf-status')?.textContent || '',
+    advance: ms => { now += ms; for (const [id, t] of [...timers]) if (t.at <= now) { timers.delete(id); t.fn(); } },
+    reply, fail: index => requests[index]?.reject(new Error('Erfundene Netzstörung')),
+    headers: (index, json) => { const r = requests[index]; if (!r) return false; r.resolve({ status: 200, ok: true, json: () => { r.jsonCalls++; return json(); } }); return true; },
+  };
+}
+const kaufLinks = { starter: { link: 'https://buy.stripe.com/nur_erfundener_starter' }, pro: { link: 'https://buy.stripe.com/nur_erfundener_pro' } };
+const kaufGesperrt = h => h.plans.every(a => !a.href && a.getAttribute('aria-disabled') === 'true');
+const kaufFertig = h => h.plans.every(a => a.href === kaufLinks[a.dataset.plan].link && a.getAttribute('aria-disabled') === null);
+const kaufFehler = h => !!h.notice() && !h.notice().hidden && /nicht geladen/i.test(h.message()) && !!h.retry() && !h.retry().disabled;
+
+await testcase('Kaufoptionen: unveränderte Links bei Erfolg', async () => {
+  const h = kaufHarness(); h.reply(0, kaufLinks); await tick();
+  check('Kaufanker übernehmen beide konfigurierten Links exakt', kaufFertig(h));
+  check('Normaler Erfolg bereinigt Frist und zeigt keine Fehlermeldung', h.timers.size === 0 && (!h.notice() || h.notice().hidden));
+  h.advance(60000); await tick();
+  check('Alte Frist verändert erfolgreiche Kaufziele nicht', kaufFertig(h) && h.requests.length === 1);
+  check('Kaufprüfung bleibt ohne Anmeldung, Modell oder Checkoutabruf', h.requests.every(r => r.url === '/data/ki-helfer-stripe.json' && r.opts.cache === 'no-store') && h.focus.length === 0);
+});
+
+for (const phase of ['fetch', 'json']) await testcase('Kaufoptionen: Frist einschließlich ' + phase, async () => {
+  const h = kaufHarness(); let body;
+  if (phase === 'json') { h.headers(0, () => new Promise(resolve => { body = resolve; })); await tick(); }
+  h.advance(14999); await tick();
+  check(phase + ': vor Frist weiterhin genau ein wartender Kaufabruf', kaufGesperrt(h) && h.requests.length === 1 && h.plans.every(a => a.textContent === 'Lädt …'));
+  h.advance(1); await tick();
+  check(phase + ': Frist endet mit bedienbarer Wiederaufnahme', kaufFehler(h) && kaufGesperrt(h) && h.plans.every(a => a.textContent === 'Nicht geladen'));
+  check(phase + ': Frist bereinigt und nur der bestehende Transport abgebrochen', h.timers.size === 0 && h.requests[0].opts.signal?.aborted === true && h.requests.length === 1);
+  const before = h.message();
+  if (phase === 'json') body(kaufLinks); else h.reply(0, kaufLinks);
+  await tick();
+  check(phase + ': verspäteter Erfolg bleibt ohne Kaufziel und Statusänderung', kaufGesperrt(h) && h.message() === before && h.requests.length === 1);
+});
+
+for (const failure of ['http500', 'http429', 'netz', 'json', 'null', 'liste']) await testcase('Kaufoptionen: ' + failure + ' mit manueller Erholung', async () => {
+  const h = kaufHarness();
+  if (failure === 'netz') h.fail(0);
+  else if (failure === 'json') h.headers(0, () => Promise.reject(new SyntaxError('Erfundene JSON-Störung')));
+  else h.reply(0, failure === 'null' ? null : failure === 'liste' ? [] : kaufLinks, failure === 'http500' ? 500 : failure === 'http429' ? 429 : 200);
+  await tick();
+  check(failure + ': Abruffehler bleibt getrennt von Produktverfügbarkeit', kaufFehler(h) && kaufGesperrt(h) && h.plans.every(a => a.textContent === 'Nicht geladen'));
+  check(failure + ': kein automatischer Retry oder Resttimer', h.requests.length === 1 && h.timers.size === 0);
+  h.clickRetry(); h.clickRetry(true); await tick();
+  check(failure + ': bewusste Wiederaufnahme lädt genau einmal und sperrt Parallelklick', h.requests.length === 2 && h.retry()?.disabled === true && kaufGesperrt(h));
+  h.reply(1, kaufLinks); await tick();
+  check(failure + ': erneuter Erfolg aktiviert die richtigen Kaufanker', kaufFertig(h) && h.notice()?.hidden === true && h.timers.size === 0);
+  check(failure + ': Retryfokus bleibt nach Erfolg auf einem sichtbaren Kaufziel', h.focus.length === 1 && h.focus[0].node === h.plans[0] && h.focus[0].opts.preventScroll === true);
+});
+
+for (const oldPhase of ['fetch', 'json-erfolg', 'json-fehler']) await testcase('Kaufoptionen: alte Antwort nach manuellem Neustart ' + oldPhase, async () => {
+  const h = kaufHarness(); let resolveOld, rejectOld;
+  if (oldPhase !== 'fetch') { h.headers(0, () => new Promise((resolve, reject) => { resolveOld = resolve; rejectOld = reject; })); await tick(); }
+  h.advance(15000); await tick(); h.clickRetry(); await tick();
+  const current = h.message();
+  if (oldPhase === 'fetch') h.reply(0, kaufLinks); else if (oldPhase === 'json-erfolg') resolveOld(kaufLinks); else rejectOld(new Error('Alte JSON-Störung'));
+  await tick();
+  check(oldPhase + ': alte Antwort entsperrt den neuen Lauf nicht', h.requests.length === 2 && kaufGesperrt(h) && h.retry()?.disabled === true && h.message() === current && h.timers.size === 1);
+  h.reply(1, kaufLinks); await tick(); h.advance(60000); await tick();
+  check(oldPhase + ': nur neue Antwort bestimmt Kaufziele und bereinigt Timer', kaufFertig(h) && h.timers.size === 0 && h.requests.length === 2);
+});
+
+await testcase('Kaufoptionen: leere und teilweise Zuordnung bleibt gesperrt', async () => {
+  const h = kaufHarness(); h.reply(0, {}); await tick();
+  check('Bestätigte leere Zuordnung bleibt Bald verfügbar statt Abruffehler', kaufGesperrt(h) && h.plans.every(a => a.textContent === 'Bald verfügbar') && !/nicht geladen/i.test(h.message()));
+  const p = kaufHarness(); p.reply(0, { starter: kaufLinks.starter, pro: { link: 'https://example.invalid/kein_eigener_checkout' } }); await tick();
+  check('Gültiger Plan behält eigenen Link, fremder Plan bleibt gesperrt', p.plans[0].href === kaufLinks.starter.link && !p.plans[1].href && p.plans[1].getAttribute('aria-disabled') === 'true');
+  check('Fehlende Zuordnung führt weder zu Ersatzcheckout noch weiteren Aufrufen', h.requests.length === 1 && p.requests.length === 1 && h.timers.size === 0 && p.timers.size === 0);
+});
+
+await testcase('Kaufoptionen: Frist und Wiederaufnahme ohne AbortController', async () => {
+  const h = kaufHarness({ withoutAbort: true }); h.advance(15000); await tick();
+  check('Fehlender AbortController verhindert sichtbares Fristende nicht', kaufFehler(h) && kaufGesperrt(h) && h.requests.length === 1);
+  h.clickRetry(); h.reply(1, kaufLinks); await tick();
+  const done = h.message(); h.fail(0); await tick();
+  check('Später alter Fehler verändert manuell wiederhergestellte Links nicht', kaufFertig(h) && h.notice()?.hidden === true && h.message() === done && h.requests.length === 2 && h.timers.size === 0);
+});
+
+for (const outcome of ['erfolg', 'fehler', 'leer']) await testcase('Kaufoptionen: nativer Retryfokus bei ' + outcome, async () => {
+  const complete = h => { if (outcome === 'fehler') h.fail(1); else h.reply(1, outcome === 'leer' ? {} : kaufLinks); };
+  const h = kaufHarness(); h.fail(0); await tick(); h.clickRetry(); await tick();
+  check(outcome + ': Deaktivierung verliert wie im Browser den Retryfokus', h.active() === h.body && h.retry()?.disabled === true && h.requests.length === 2);
+  complete(h); await tick();
+  const target = outcome === 'erfolg' ? h.plans[0] : h.retry();
+  check(outcome + ': Abschluss erhält Tastaturweg ohne Scrollsprung', h.active() === target && h.focus.length === 1 && h.focus[0].opts.preventScroll === true && h.timers.size === 0);
+  const other = kaufHarness(); other.fail(0); await tick(); other.clickRetry(); await tick(); const field = other.focusOther();
+  complete(other); await tick();
+  check(outcome + ': bewusst anderes Feld behält Fokus ohne weiteren Abruf', other.active() === field && other.focus.length === 0 && other.requests.length === 2 && other.timers.size === 0);
+});
+
 console.log(`${passed} ok, ${failed} Fehler, ${runtimeErrors} Laufzeitfehler, ${cases} Fälle, ${skipped} Folgeprüfungen übersprungen`);
 process.exitCode = failed || runtimeErrors ? 1 : 0;
