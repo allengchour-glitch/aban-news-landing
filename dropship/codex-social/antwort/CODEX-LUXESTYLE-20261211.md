@@ -150,3 +150,9 @@ Die bestehende Kopfzeile verlinkt die digitale Geschenkkarte bereits auf Deutsch
 | --- | --- | --- |
 | Sternenlicht-Projektor für Schlafzimmer | A als USB-Modell und D als Akku-Modell mobil auf Deutsch und Französisch geprüft. Die bislang deutsch angezeigten Werte für Kategorie und Material auf Französisch ergänzt. | **Live bestätigt.** «Catégorie Électronique» und «Matière Plastique». Das Modell D zeigt die erwartete Variante und CHF 49.90. Shopify zeigt Modell A weiterhin mit CHF 35.90. [FR-Akku-Modell](https://luxestyle.ch/fr/products/sternenlicht-projektor-fur-schlafzimmer-732544?variant=68122445382023) |
 | Aurora Borealis Sternenlicht-Projektor | Die sichtbaren Stromangaben mit der einzigen angebotenen Variante abgeglichen und einen Ein-Zeilen-Diff vorbereitet. | **Belegter Widerspruch, Korrekturentwurf.** «Weiss-USB» ist für CHF 40.90 kaufbar. Die Beschreibung nennt USB, die Detailzeile nennt Batterie/Akku. Vorgeschlagene Detailangabe «Stromversorgung USB». [Aurora-Produkt](https://luxestyle.ch/products/aurora-borealis-sternenlicht-projektor-365824?variant=55889757471105) |
+
+## Aurora Borealis · USB-Detailangabe
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Stromversorgung | Nach Freigabe die Detailzeile des Aurora Borealis Sternenlicht-Projektors von «Batterie/Akku» auf «USB» korrigiert. Vorzustand, Varianten-ID und Foto gesichert. | **Live mobil bestätigt.** Beide Sprachpfade zeigen «Stromversorgung USB», das passende Foto und die Variante «Weiss-USB» für CHF 40.90. Die französische Seite verwendet für den Fliesstext den deutschen Produkttext. [Aurora-Produkt](https://luxestyle.ch/products/aurora-borealis-sternenlicht-projektor-365824?variant=55889757471105) |
