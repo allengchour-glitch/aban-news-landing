@@ -2,7 +2,7 @@
 
 Geschrieben von `automation/marke_als_ware.py` (Aufseher täglich). Jede Zeile = aktives Produkt mit Markenname als Ware, ohne Kompatibilitätsangabe und ohne Lizenz-Lieferant. Automatisch: Tag `marken-pruefen` (raus aus Google). **Nach Bildprüfung urteilen:** Fälschung → `--draften ID GRUND=marke-faelschung`; echte/erlaubte Ware → Tag `marke-ok`; Fehltitel → Titel ohne Marke umschreiben (+ 301).
 
-Stand 2026-12-10 13:06 UTC · 14 offen
+Stand 2026-12-11 09:13 UTC · 14 offen
 
 | Produkt | Marke | Titel |
 |---|---|---|
