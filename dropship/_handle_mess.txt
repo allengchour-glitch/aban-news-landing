@@ -279,3 +279,4 @@ gid://shopify/Product/16767521948039	slim-leder-geldborse-mit-airtag-fach-und-rf
 gid://shopify/Product/16767792578951	weibliches-lederportemonnaie-lang-und-einfach-723456	weibliches-kunstlederportemonnaie-lang-und-einfach-723456	301
 gid://shopify/Product/16769099432327	punktige-nieten-lederarmbander-fur-paare-600700	punktige-nieten-kunstlederarmbander-fur-paare-600700	301
 gid://shopify/Product/16778008068487	umhangetasche-mit-leder-pragung-32-13-27-cm-627200	umhangetasche-mit-kunstleder-pragung-32-13-27-cm-627200	301
+gid://shopify/Product/16781662028167	smart-bracelet-mit-herzfrequenz-blutdruck-und-436480	smart-bracelet-mit-herzfrequenz-und-spo2-436480	301
