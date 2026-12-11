@@ -19476,3 +19476,4 @@ kondensator-mikrofon-616200	2410300238341616400	7	16.57	ok	landeseite
 lenkradhulle-aus-kunstleder-613800	2604230359481614300	16	14.90	ok	landeseite
 lenkradbezug-aus-jacquard-stoff-604900	2604220727581605500	16	11.96	ok	landeseite
 kabelloses-bluetooth-mikrofon-mit-halleffekt-703168	1775768859081977856	7	7.36	ok	landeseite
+lenkradbezug-aus-lammfell-604100	2604220721421604700	16	7.80	ok	landeseite
