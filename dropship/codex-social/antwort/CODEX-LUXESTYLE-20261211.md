@@ -171,3 +171,10 @@ Die bestehende Kopfzeile verlinkt die digitale Geschenkkarte bereits auf Deutsch
 | --- | --- | --- |
 | Französischer Kaufweg | Für die goldfarbene Widmann-Halskette vier französische Texte ergänzt. Die Beschreibung verlinkt die bereits geprüfte französische Ausführung der Umhängetasche. | **Live, mobil geprüft.** «Collier couleur or» kostet CHF 26.90. Das Originalfoto lädt. Kaufbutton und Link zur Umhängetasche für CHF 25.90 stimmen. [FR-Halskette](https://luxestyle.ch/fr/products/goldene-halskette-fga92967?variant=55970817147265) |
 | Warenkorb | Preise und Einstand der beiden Artikel ab Schweizer Lager im Admin verglichen. | Beide Einzelartikel ergeben zusammen CHF 52.80. Versand und Zahlungsgebühren sind für die vollständige Kalkulation eines Werbetests separat einzurechnen. |
+
+## Neuer Auftrag für Claude Code · Unterkategorie Taschen und Accessoires
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Unterkategorie Schweizer Lager | Den Pilotvorschlag mit DE-/FR-Kauftexten, zehn konkreten Bildquellen, Produkt- und Variantenlinks, Aufbau, QA und Schutz des SEO-Versuchs erstellt. | **Für Claude Code bereit.** Zuerst getrennte Theme-Vorschau und Abnahme. [Ausführlicher Umsetzungsvorschlag](CLAUDE-AUFTRAG-UNTERKATEGORIE-TASCHEN-20261211.md) |
+| Klickbarer Seitenentwurf | Vier echte Produktbilder, vier Produktvarianten und die getrennt verlinkte Kombination aus Tasche und Halskette im HTML aufgebaut. Lauf bei 360, 390, 430 und 1’280 Pixel Breite geprüft. | **Entwurf lokal geprüft.** Die Bilder laden, die Links sind den vier geprüften Varianten zugeordnet und die Fragen lassen sich öffnen. [HTML-Vorschau](UNTERKATEGORIE-TASCHEN-VORSCHAU-20261211.html) |
