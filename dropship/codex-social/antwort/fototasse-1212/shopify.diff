@@ -1,0 +1,10 @@
+--- de-vorher
++++ de-nachher
+@@ -4 +4 @@
+-<script src="https://abannews.com/pod/v6/lspod-designer-v6-6.4.0.js?v=e7e30bc231e6817f" integrity="sha256-5+MLwjHmgX9w4svYCJ9XyCrV6nwoVYVwkiN5jBatuTA=" crossorigin="anonymous" defer></script>
++<script src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/lspod-designer-v6-6.4.0-tasse1-8f061ce4cfe119ca.js?v=1797106175" integrity="sha256-I/5LEoauNcbK+fkAhZz6bg0ze0je3IGK6/WxvCJmgPc=" crossorigin="anonymous" defer></script>
+--- fr-vorher
++++ fr-nachher
+@@ -4 +4 @@
+-<script src="https://abannews.com/pod/v6/lspod-designer-v6-6.4.0.js?v=e7e30bc231e6817f" integrity="sha256-5+MLwjHmgX9w4svYCJ9XyCrV6nwoVYVwkiN5jBatuTA=" crossorigin="anonymous" defer></script>
++<script src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/lspod-designer-v6-6.4.0-tasse1-8f061ce4cfe119ca.js?v=1797106175" integrity="sha256-I/5LEoauNcbK+fkAhZz6bg0ze0je3IGK6/WxvCJmgPc=" crossorigin="anonymous" defer></script>
