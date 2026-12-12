@@ -625,3 +625,9 @@ gid://shopify/Product/16797801644423	Silber
 gid://shopify/Product/16797803381127	Schwarz
 gid://shopify/Product/16797808099719	Weiss
 gid://shopify/Product/16797818061191	Silber
+gid://shopify/Product/16798007984519	Weiss
+gid://shopify/Product/16798126309767	Silber
+gid://shopify/Product/16798250107271	Silber
+gid://shopify/Product/16798250664327	Silber
+gid://shopify/Product/16798251155847	Rot
+gid://shopify/Product/16798273012103	Silber
