@@ -1,0 +1,16 @@
+--- a/sections/lx-collection-welten.liquid
++++ b/sections/lx-collection-welten.liquid
+@@ -217,8 +217,12 @@
+ 
+   assign lx_gallery_count = 0
+   assign lx_gallery_seen = '|'
++  # Sticker & Aufkleber zeigt diese Motive bereits in der ersten Produktreihe.
++  if collection.id == 688489726337
++    assign lx_hero_image = nil
++  endif
+   capture lx_gallery
+-    unless lx_is_compact
++    unless lx_is_compact or collection.id == 688489726337
+       for lx_product in collection.products limit: 12
+         if lx_product.available and lx_product.featured_image != blank
+           assign lx_photo = lx_product.featured_image

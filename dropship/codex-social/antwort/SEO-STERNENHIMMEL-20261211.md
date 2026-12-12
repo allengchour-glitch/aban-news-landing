@@ -70,7 +70,7 @@ Preisstand: 11. Dezember 2026. Massgeblich ist der Preis der gewählten Ausführ
 
 Der Schlafzimmer-Projektor eignet sich als Einstieg in den direkten Vergleich der Modelle A bis G. Die Aurora-Seite beschreibt eine Nordlicht-Lichtwirkung. Beim Bluetooth-Angebot solltest du die genaue Variantenbezeichnung lesen: Die ausgewählte Version heisst «Bluetooth MusicModel 1 Bild». Die allgemeine Produktbeschreibung ist kein Beleg dafür, dass jede dort genannte Musterzahl zu dieser Version gehört.
 
-Beim Kinderzimmer-Angebot tragen die Ausführungen USB-Bezeichnungen, während die allgemeine Detailtabelle Batterie/Akku nennt. Daraus lässt sich für diese Auswahl keine zuverlässige Zusage zum kabellosen Betrieb ableiten. Nutze den Link zum Abgleich des konkreten Modells und kläre eine für dich notwendige Akkufunktion vor dem Bestellen. Ein Produktname fürs Kinderzimmer ist zudem keine Zusage für eine Schlafwirkung oder eine bestimmte Alterseignung.
+Der Sternenprojektor fürs Kinderzimmer wird über USB mit Strom versorgt. Die Auswahl unterscheidet «Weiss-USB», «Weiss1-USB» und «Schwarz-USB». Prüfe beim Bestellen die genaue Bezeichnung. Ein kabelloser Betrieb ist für diese Auswahl nicht bestätigt.
 
 ## Was solltest du direkt vor dem Bestellen prüfen?
 

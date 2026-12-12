@@ -1,0 +1,92 @@
+--- a/snippets/lx-zahlungsarten.liquid
++++ b/snippets/lx-zahlungsarten.liquid
+@@ -11,11 +11,18 @@
+   assign lx_pay_aktiv = shop.enabled_payment_types
+   assign lx_pay_kennung = kennung | default: 'lx'
+   assign lx_pay_ersatz = '"' | append: lx_pay_kennung | append: '-pi-'
++  assign lx_korb_twint = false
++  if lx_pay_kennung == 'korb' and lx_pay_aktiv contains 'twint' and cart.currency.iso_code == 'CHF' and localization.country.iso_code == 'CH'
++    assign lx_korb_twint = true
++  endif
+   if request.locale.iso_code == 'fr'
++    assign lx_twint_text = 'Choisir TWINT à la caisse'
+     assign lx_pay_label = 'Payer avec'
+   elsif request.locale.iso_code == 'en'
++    assign lx_twint_text = 'Select TWINT at checkout'
+     assign lx_pay_label = 'Pay with'
+   else
++    assign lx_twint_text = 'TWINT an der Kasse auswählen'
+     assign lx_pay_label = 'Bezahlen mit'
+   endif
+ -%}
+@@ -23,13 +30,20 @@
+   {%- for lx_pay_typ in lx_pay_reihe -%}
+     {%- if lx_pay_aktiv contains lx_pay_typ -%}
+       {%- capture lx_pay_svg -%}{{ lx_pay_typ | payment_type_svg_tag: class: 'lx-pay__icon' }}{%- endcapture -%}
+-      <li class="lx-pay__item">{{ lx_pay_svg | replace: '"pi-', lx_pay_ersatz }}</li>
++      {%- if lx_korb_twint and lx_pay_typ == 'twint' -%}
++        <li class="lx-pay__item lx-pay__twint">
++          <span aria-hidden="true">{{ lx_pay_svg | replace: '"pi-', lx_pay_ersatz }}</span>
++          <span>{{ lx_twint_text }}</span>
++        </li>
++      {%- else -%}
++        <li class="lx-pay__item">{{ lx_pay_svg | replace: '"pi-', lx_pay_ersatz }}</li>
++      {%- endif -%}
+     {%- endif -%}
+   {%- endfor -%}
+ {%- endcapture -%}
+ {%- if lx_pay_liste != blank -%}
+ <div class="lx-pay{% if ausrichtung == 'start' %} lx-pay--start{% endif %}">
+-  <span class="lx-pay__label">{{ lx_pay_label }}</span>
++  {%- unless lx_korb_twint -%}<span class="lx-pay__label">{{ lx_pay_label }}</span>{%- endunless -%}
+   <ul class="lx-pay__list" role="list">{{ lx_pay_liste }}</ul>
+ </div>
+ {%- endif -%}
+@@ -43,6 +57,45 @@
+   .lx-pay__icon { display: block; width: 38px; height: 24px; }
+   .lx-pay-cart { margin-top: 12px; }
+   .cart-drawer__dialog .lx-pay__label { display: none; }
+-  /* Niedrige Fenster (Laptop, Handy mit Browserleisten): in der Schublade fehlt der Platz, die Reihe wäre angeschnitten. Kasse und Express-Zahlung bleiben dort zu 100 % sichtbar. */
+-  @media (max-height: 759px) { .cart-drawer__dialog .lx-pay-cart { display: none; } }
++  .lx-pay-cart .lx-pay__twint {
++    flex: 0 0 100%;
++    align-items: center;
++    justify-content: center;
++    gap: 8px;
++    font-size: 13px;
++    font-weight: 500;
++    color: var(--color-foreground, #302c28);
++  }
++  .lx-pay-cart .lx-pay__twint .lx-pay__icon { width: 44px; height: auto; }
++  /* Bei CH-Lagerware bleibt der serverseitige Versandhinweis bei der Summe erhalten. */
++  :is(.cart-drawer__dialog, main .shopify-section):has(.lux-gratisversand[data-lux-alle-chlager="1"]) .luxe-ship-bar:not(:has(.track)) {
++    display: none;
++  }
++  .cart-drawer__summary:has(.lx-pay__twint) { gap: 10px; }
++  .cart-drawer__summary:has(.lx-pay__twint) > .cart__ctas { order: 1; }
++  .cart-drawer__summary .lx-pay-cart:has(.lx-pay__twint) { margin-top: 0; }
++  @media (max-height: 620px) {
++    .cart-drawer__summary:has(.lx-pay__twint) { gap: 6px; }
++    .cart-drawer__summary:has(.lx-pay__twint) .cart-totals { gap: 6px; }
++    .cart-drawer__summary:has(.lx-pay__twint) .cart-totals__original-container:empty { display: none; }
++  }
++  .cart-drawer__dialog .lx-pay-cart { display: block; }
++  @media (max-width: 360px) {
++    .lx-pay-cart .lx-pay__list { gap: 4px; }
++    .lx-pay-cart .lx-pay__item:not(.lx-pay__twint) .lx-pay__icon { width: 34px; height: auto; }
++  }
++  @media (max-height: 620px) {
++    .cart-drawer__summary .lx-pay-cart .lx-pay__list { gap: 4px; }
++    .cart-drawer__summary .lx-pay-cart .lx-pay__twint { flex: 0 0 auto; }
++    .cart-drawer__summary .lx-pay-cart .lx-pay__item .lx-pay__icon { width: min(9.5vw, 36px); height: auto; }
++    .cart-drawer__summary .lx-pay-cart .lx-pay__twint .lx-pay__icon { width: min(12vw, 42px); }
++    .cart-drawer__summary .lx-pay__twint > span:last-child {
++      position: absolute;
++      width: 1px;
++      height: 1px;
++      overflow: hidden;
++      clip-path: inset(50%);
++      white-space: nowrap;
++    }
++  }
+ {% endstylesheet %}

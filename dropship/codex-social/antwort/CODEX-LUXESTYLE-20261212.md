@@ -4,3 +4,37 @@
 | --- | --- | --- |
 | Unterkategorie Taschen und Accessoires | Den freigegebenen Vorschlag in eine eigene Liquid-Section und ein alternatives Kollektionstemplate überführt. Aktuelles Shopify-Grid, Filter, Pagination und Bewertungsassets im Template unverändert übernommen. | **Im Claude-Arbeitszweig gespeichert und zurückgelesen.** Sieben lokale Tests sind grün. [Theme-Paket](../../unterkategorie-taschen-pilot-20261212/README.md) |
 | Shopify-Vorschau | Shop, Haupttheme und freie Theme-Plätze aktuell geprüft. Die näherliegenden Entwürfe auf gemeinsame Abhängigkeiten gegengeprüft. | **Shopify-Abnahme offen.** 20 von 20 Theme-Plätzen belegt. Der nächste Schritt ist eine eigene Vorschaukopie oder ein autorisiertes Entwicklungstheme. [Vorschauablauf](../../unterkategorie-taschen-pilot-20261212/README.md#das-set-up-vor-der-shopify-vorschau) |
+
+## Nachmittag · 12.12.2026 · R416
+
+### Öffentlich überprüft
+
+- Der [Warenkorb](https://luxestyle.ch/cart) und die Schublade zeigen auch auf kurzen Bildschirmen die acht von Shopify gemeldeten Zahlungslogos. Bei CH und CHF steht TWINT vorn. Die Kasse bestimmt die tatsächliche Verfügbarkeit. Ein zweiter Versandbalken bei reiner Schweizer Lagerware entfällt, der serverseitige Hinweis bei der Summe bleibt. Versandregeln und Zahlungsanbieter blieben unverändert.
+- [Diff der Zahlungsanzeige](WARENKORB-ZAHLUNG-20261212.patch) im Theme 214565814663 nach Zustimmung veröffentlicht. Shopify-Version `8de87a04ef5a29d5dbf37cf570600a08f5534885`. Ältere Vorlagen gesichert, Konflikt mit 22 Dateien durch Übernahme der aktuellen Shop-Inhalte aufgelöst. Vorher und nachher 31 Dateien verglichen. Nur `snippets/lx-zahlungsarten.liquid` weicht vom Ausgangsstand ab. 16 öffentliche Sichtprüfungen DE/FR bei 320 bis 1280 Pixel Breite mit Variante 55970876227969 erfolgreich. Eigener Testkorb wieder leer. Keine Testzahlung und keine Ableitung verpasster Bestellungen.
+- [Handtasche FR](https://luxestyle.ch/fr/products/samt-handtasche-schwarz-fgack14062?variant=55970876227969) CHF 38.90 und [Kinderzimmer-Projektor FR](https://luxestyle.ch/fr/products/sternenprojektor-fur-kinderzimmer-054208?variant=55881805201793) CHF 35.90. Insgesamt 16 fehlende Übersetzungen einschliesslich Metadaten, Bildtexten und Projektor-Auswahl ergänzt und zurückgelesen. Der [Ratgeberentwurf](SEO-STERNENHIMMEL-20261211.md) berücksichtigt jetzt die belegte USB-Angabe.
+- [Sticker und Aufkleber](https://luxestyle.ch/collections/sticker-aufkleber) enthält dieselben Motive Virgo, Taurus und Scorpio in Vorschau und Raster. [Gezielte Korrektur](STICKER-20261212.patch) für Kollektion 688489726337 ohne Eingriff in Produktdaten. In der lokalen DE-/FR-Prüfung blieben je 24 Produktkarten in gleicher Reihenfolge sowie «Alle Produkte» und der Lagerfilter erhalten. In Shopify als Version `2e837850c17469880a39e5dcc0ac308604c65169` gespeichert. Separate Veröffentlichung offen.
+
+### Für Claude Code
+
+- Die schwarze Projektorvariante 55881805234561 zeigt dasselbe weisse Hauptfoto wie beide weissen Modelle. Medien-ID 69872113123713 ist ein Kandidat. Vor Zuordnung die genaue Lieferantenvariante CJ-CJTY169099802BY belegen. Der vorhandene Eintrag in `dropship/_cj_variantenbild.txt` überspringt das Produkt 15449432621441. Verlauf bewahren. Der neue Test `python3 automation/variantenbild_kaufweg.py --selbsttest` arbeitet offline. Nur `--oeffentlich` liest gezielt die vier Seiten.
+- [Kaufmessung v2](../../pixel/lx_kaufmessung_v2.js) liegt mit zehn Tests als Entwurf bereit. Die bestehende Messung wurde nicht umgestellt. Vor einem Austausch im Shopify Pixel Helper Ablehnung, reine Analyse, Marketing und Widerruf einzeln prüfen. Nie beide Kaufpixel parallel verbinden.
+- Der CJ-Start meldet den Zustand vor der Vorbereitung und trennt die Schlussmeldung. Drei isolierte Starttests bestanden. Kein Motor gestartet. [Bestellabgleich](CJ-ABGLEICH-20261212.patch) nur als Prüfdiff. Acht neue Tests, 87 weitere Offline-Prüfungen und Parallelprobe mit 24 Testeinträgen. Keine echten Bestellungen ausgelöst. Das im Leitfaden erwähnte `automation/ci_simulation.sh` fehlt auf diesem Zweig.
+- Search Console bestätigt die Property https://luxestyle.ch/ und die indexierte Taschenkollektion. Stichprobe WEB Schweiz 12.11.–09.12. mit 18 Klicks bei 657 Impressionen für den Rizinusöl-Wickel. Keine Verkaufszuordnung. Klaviyo verweigerte den API-Zugriff. Keine Flow-Änderung.
+- Nächster Schritt für den [Taschen-Pilot](../../unterkategorie-taschen-pilot-20261212/README.md) sind eine klare Auswahl «Ab Schweizer Lager» und mobile Bildschalter mit mindestens 44 × 44 Pixeln. Laufende Kategorietests erhalten. Keine Freischaltung über diese Notiz.
+
+
+## Metricool und Printful am 12.12.2026
+
+### Erledigt
+
+- Der bestehende Codex-Lauf für LuxeStyle enthält seit 15.21 Uhr Zürich die zusätzliche Vorgabe LUXE_AUTONOM_1212. Nach dem Speichern wurden Text, Kennung, aktiver Status und unveränderte Zeiten 08, 14 und 19 Uhr geprüft. Pro Versuch wird eine Änderung mit vergleichbaren Kanalwerten nach frühestens 72 Stunden überprüft. Noch kein Lauf mit gemessenem Ergebnis.
+- Für 13. bis einschliesslich 19.12. bestätigten drei kürzere Metricool-Abfragen die Lücke aller sechs Kanäle. Die drei Einträge vom 12.12. waren bereits veröffentlicht. Keine eigene Ausspielung. Das lokale Regelende vom 25.10. um 21 Uhr UTC begrenzt den alten Vorlauf. Tagesposter arbeiten separat. Welche Fassung in der Cloud läuft, ist offen.
+- Die rein lesende Planerwache zeigt unbelegte Tage und den frühesten Termin pro Prüfung. Getestet mit zwölf Fällen, den beiden bisherigen Selbsttests und den reduzierten Daten der drei vorhandenen Publikationen. Keine Freischaltung des alten Publishers, kein Deployment. Der nächste Lauf muss die Termine erneut lesen.
+- [Selbst gestalten](https://luxestyle.ch/pages/selbst-gestalten) und [FR](https://luxestyle.ch/fr/pages/selbst-gestalten) zeigen vier Printful-Druckbeispiele mit Variantenlinks. Alle sechs Ansichten bei 360, 390 und 1440 px bestanden. Die vorherigen Texte bleiben erhalten. 14 zusätzliche Galerieeinträge an sieben Produkten im Admin und auf 14 öffentlichen DE/FR-Seiten bestätigt. Titelbilder unverändert. Die zusätzlichen Ansichten zeigen die Grundprodukte vor dem Druck.
+- Bei beiden personalisierbaren Tassen wurde der Wechsel von 325 auf 444 ml bis zur lokalen Druckvorschau geprüft. Elf Offline-Tests des Editors bestanden. Kein Hochladen, kein Kauf. Der französische Editor zeigt teilweise deutsche Schaltflächen.
+
+### Offen und nächste Schritte
+
+1. Vor einer Veröffentlichung Originale, Freigaben und eindeutiges Publikationsregister prüfen. Der bestätigte Drive-Ordner für Cascade war leer. In Shopify ist nur ein neunsekündiges Video vorhanden. Der bestehende Wochenentwurf ist keine Terminbestätigung.
+2. Printful-Varianten 14943 und 9513 verwenden beim Mauspad und Kissen andere Einheiten beziehungsweise Abmessungen als der Shop. Variante 4533 hat einen Polyesterbeutel und Baumwollhenkel. Die konkreten Produktkorrekturen sind separat zur Bestätigung vorgelegt. Im Entwurf für die Woche nur die korrigierten Masse nutzen.
+3. Die Katalogvorschau 32a0cda7f202ed22703f5f117183e5766c12ef75 zeigt drei Printful-Beispiele. Zusammen mit der Sticker-Korrektur weiterhin auf ausdrückliche Theme-Freigabe warten. Vor Veröffentlichung alle Dateien erneut abgleichen.
