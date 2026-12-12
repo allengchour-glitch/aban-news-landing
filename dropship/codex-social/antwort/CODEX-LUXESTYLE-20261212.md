@@ -21,3 +21,20 @@
 - Der CJ-Start meldet den Zustand vor der Vorbereitung und trennt die Schlussmeldung. Drei isolierte Starttests bestanden. Kein Motor gestartet. [Bestellabgleich](CJ-ABGLEICH-20261212.patch) nur als Prüfdiff. Acht neue Tests, 87 weitere Offline-Prüfungen und Parallelprobe mit 24 Testeinträgen. Keine echten Bestellungen ausgelöst. Das im Leitfaden erwähnte `automation/ci_simulation.sh` fehlt auf diesem Zweig.
 - Search Console bestätigt die Property https://luxestyle.ch/ und die indexierte Taschenkollektion. Stichprobe WEB Schweiz 12.11.–09.12. mit 18 Klicks bei 657 Impressionen für den Rizinusöl-Wickel. Keine Verkaufszuordnung. Klaviyo verweigerte den API-Zugriff. Keine Flow-Änderung.
 - Nächster Schritt für den [Taschen-Pilot](../../unterkategorie-taschen-pilot-20261212/README.md) sind eine klare Auswahl «Ab Schweizer Lager» und mobile Bildschalter mit mindestens 44 × 44 Pixeln. Laufende Kategorietests erhalten. Keine Freischaltung über diese Notiz.
+
+
+## Metricool und Printful am 12.12.2026
+
+### Erledigt
+
+- Der bestehende Codex-Lauf für LuxeStyle enthält seit 15.21 Uhr Zürich die zusätzliche Vorgabe LUXE_AUTONOM_1212. Nach dem Speichern wurden Text, Kennung, aktiver Status und unveränderte Zeiten 08, 14 und 19 Uhr geprüft. Pro Versuch wird eine Änderung mit vergleichbaren Kanalwerten nach frühestens 72 Stunden überprüft. Noch kein Lauf mit gemessenem Ergebnis.
+- Für 13. bis einschliesslich 19.12. bestätigten drei kürzere Metricool-Abfragen die Lücke aller sechs Kanäle. Die drei Einträge vom 12.12. waren bereits veröffentlicht. Keine eigene Ausspielung. Das lokale Regelende vom 25.10. um 21 Uhr UTC begrenzt den alten Vorlauf. Tagesposter arbeiten separat. Welche Fassung in der Cloud läuft, ist offen.
+- Die rein lesende Planerwache zeigt unbelegte Tage und den frühesten Termin pro Prüfung. Getestet mit zwölf Fällen, den beiden bisherigen Selbsttests und den reduzierten Daten der drei vorhandenen Publikationen. Keine Freischaltung des alten Publishers, kein Deployment. Der nächste Lauf muss die Termine erneut lesen.
+- [Selbst gestalten](https://luxestyle.ch/pages/selbst-gestalten) und [FR](https://luxestyle.ch/fr/pages/selbst-gestalten) zeigen vier Printful-Druckbeispiele mit Variantenlinks. Alle sechs Ansichten bei 360, 390 und 1440 px bestanden. Die vorherigen Texte bleiben erhalten. 14 zusätzliche Galerieeinträge an sieben Produkten im Admin und auf 14 öffentlichen DE/FR-Seiten bestätigt. Titelbilder unverändert. Die zusätzlichen Ansichten zeigen die Grundprodukte vor dem Druck.
+- Bei beiden personalisierbaren Tassen wurde der Wechsel von 325 auf 444 ml bis zur lokalen Druckvorschau geprüft. Elf Offline-Tests des Editors bestanden. Kein Hochladen, kein Kauf. Der französische Editor zeigt teilweise deutsche Schaltflächen.
+
+### Offen und nächste Schritte
+
+1. Vor einer Veröffentlichung Originale, Freigaben und eindeutiges Publikationsregister prüfen. Der bestätigte Drive-Ordner für Cascade war leer. In Shopify ist nur ein neunsekündiges Video vorhanden. Der bestehende Wochenentwurf ist keine Terminbestätigung.
+2. Printful-Varianten 14943 und 9513 verwenden beim Mauspad und Kissen andere Einheiten beziehungsweise Abmessungen als der Shop. Variante 4533 hat einen Polyesterbeutel und Baumwollhenkel. Die konkreten Produktkorrekturen sind separat zur Bestätigung vorgelegt. Im Entwurf für die Woche nur die korrigierten Masse nutzen.
+3. Die Katalogvorschau 32a0cda7f202ed22703f5f117183e5766c12ef75 zeigt drei Printful-Beispiele. Zusammen mit der Sticker-Korrektur weiterhin auf ausdrückliche Theme-Freigabe warten. Vor Veröffentlichung alle Dateien erneut abgleichen.

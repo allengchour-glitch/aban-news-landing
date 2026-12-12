@@ -17,6 +17,7 @@ Was gemeldet wird (Fenster: 3 Tage zurück, 14 Tage voraus; Termine sind Zürche
   ERSETZT       Entwurf, dessen Produkt schon als echter Post im Fenster liegt (Zweitfassung) — nur Info, kein Alarm,
                 zählt weder als überfällig noch als «Entwurf bald»; so nörgelt die Wache nicht ewig über Altentwürfe
   INAKTIV       (nur mit --shop) Produkt im Link ist nicht ACTIVE oder fehlt → Poster-Regel «Produkt vorher ACTIVE»
+  OHNE_BELEG    Zürcher Folgetage 1–7 ohne bestätigten automatischen Termin pro Netz. Keine Aussage über Auslieferung.
 
 Modi:  (ohne)      eine Zeile «METRICOOL-PLANER: …» (Ampel in der Keepalive-Meldung), Exit 0 immer
        --liste     alle Befunde mit Id, Termin, Netzwerk, Textanfang
@@ -80,6 +81,68 @@ def handle(p):
     return m.group(1).lower() if m else ""
 
 
+KANAELE = ("instagram", "facebook", "tiktok", "pinterest", "youtube", "threads")
+
+
+def prueftermin(p):
+    """Nur für die Diagnose. Der Publisher verwendet weiterhin termin()."""
+    try:
+        d = p["publicationDate"]
+        if "T" not in d["dateTime"]:
+            return None
+        t = datetime.fromisoformat(d["dateTime"].replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=ZoneInfo(d["timezone"]))
+            # Ohne Offset sind die doppelte Herbststunde und die Frühlingslücke unklar.
+            if t.utcoffset() != t.replace(fold=1).utcoffset():
+                return None
+        return t.astimezone(TZ)
+    except (KeyError, ValueError, TypeError, AttributeError, OverflowError):
+        return None
+
+
+def belegte_termine(posts, jetzt):
+    """Ein Post darf je nach Anbieter nur einen Teil seiner Netze belegen."""
+    bisher = {}
+    for p in posts:
+        if not (p.get("id") or p.get("uuid")):
+            continue
+        if p.get("draft") is not False or p.get("autoPublish") is not True:
+            continue
+        t = prueftermin(p)
+        if t is None or t.astimezone(timezone.utc) <= jetzt.astimezone(timezone.utc):
+            continue
+        aktiv = set()
+        for provider in p.get("providers") or ():
+            n = (provider.get("network") or "").lower()
+            if n not in KANAELE or (provider.get("status") or "").upper() not in ("PENDING", "SCHEDULED"):
+                continue
+            if provider.get("autoPublish", True) is not True:
+                continue
+            # IG und TikTok haben ein eigenes Pflichtflag. Andere Netze können
+            # es auslassen, ein explizites Nein zählt auf jedem Netz.
+            daten = p.get(n + "Data", {})
+            if isinstance(daten, dict) and daten.get("autoPublish", n not in ("instagram", "tiktok")) is True:
+                aktiv.add(n)
+        if aktiv:
+            # Eine geänderte numerische ID bei gleicher UUID ist kein neuer Beitrag.
+            ident = ("uuid", str(p["uuid"])) if p.get("uuid") else ("id", str(p["id"]))
+            termin_utc = t.astimezone(timezone.utc)
+            if ident in bisher:
+                zeit, netze = bisher[ident]
+                if zeit != termin_utc or netze != aktiv:
+                    raise ValueError("Widersprüchlicher Termin oder Kanalstatus")
+                continue
+            bisher[ident] = (termin_utc, aktiv)
+            yield t.date(), aktiv
+
+
+def folgetage(heute):
+    """Sieben vollständige lokale Tage bis exklusiv 00.00 Uhr des achten Tages."""
+    morgen = heute.astimezone(TZ).date() + timedelta(days=1)
+    return {morgen + timedelta(days=i) for i in range(7)}
+
+
 def bewerten(posts, jetzt):
     """Reine Funktion: Planer-Einträge → Befunde je Klasse. `jetzt` aware datetime."""
     b = {k: [] for k in ("UEBERFAELLIG", "ENTWURF_BALD", "FEHLER", "HAENGT", "DOPPELT", "ERSETZT", "NACHGEHOLT")}
@@ -135,6 +198,12 @@ def bewerten(posts, jetzt):
                 e.pop("_t", None); e.pop("_k", None)
     if _mw:
         b.update(_mw.musik_befunde(posts, termin, _mw.bekannte_ids() or None))
+    fehlen = {netz: folgetage(jetzt) for netz in KANAELE}
+    for tag, aktiv in belegte_termine(posts, jetzt):
+        for netz in aktiv:
+            fehlen[netz].discard(tag)
+    b["OHNE_BELEG"] = [{"netz": n, "tage": ", ".join(map(str, sorted(tage))), "anzahl": len(tage)}
+                       for n, tage in fehlen.items() if tage]
     return b
 
 
@@ -196,6 +265,12 @@ def zeile(b, geplant, inaktiv=()):
         teile.append(f"{musik} TikTok-Musik auffällig")
     if inaktiv:
         teile.append(f"{len(inaktiv)} Produkt nicht aktiv")
+    if b.get("OHNE_BELEG"):
+        luecken = ", ".join(f"{e['netz']} {e['anzahl']}/7" for e in b["OHNE_BELEG"])
+        zuerst = min(e["tage"].split(", ")[0] for e in b["OHNE_BELEG"])
+        teile.append(f"Folgetage ohne Planbeleg ({luecken}), zuerst {zuerst}")
+    elif not geplant or "OHNE_BELEG" not in b:
+        teile.append("Vorlauf unbestätigt")
     if teile:
         return f"⚠️ METRICOOL-PLANER: {' · '.join(teile)} · {geplant} geplant — `python3 automation/metricool_planer_wache.py --liste`"
     info = f", {len(b['ERSETZT'])} Altentwurf ersetzt" if b["ERSETZT"] else ""
@@ -323,11 +398,13 @@ def main():
     jetzt = datetime.now(TZ)
     try:
         posts = holen(jetzt)
+        if not isinstance(posts, list):
+            raise ValueError("Antwort ohne Beitragsliste")
+        b = bewerten(posts, jetzt)
+        geplant = sum(1 for _ in belegte_termine(posts, jetzt))
     except Exception as e:
         print(f"METRICOOL-PLANER: unklar (Planer nicht lesbar: {type(e).__name__})")
         return
-    b = bewerten(posts, jetzt)
-    geplant = sum(1 for p in posts if (t := termin(p)) and t > jetzt and not p.get("draft"))
     inaktiv = []
     if "--shop" in sys.argv:
         hs = {handle(p) for p in posts if handle(p) and not p.get("draft") and (termin(p) or jetzt) > jetzt - timedelta(hours=1)}

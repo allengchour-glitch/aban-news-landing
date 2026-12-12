@@ -6,6 +6,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## Metricool prüft fehlende Folgetage (2026-12-12)
+
+Ein leerer Wochenplan kann neben erfolgreichen Tagesposts bestehen. Bei fehlenden Einträgen das tatsächliche Enddatum in `automation/data/vorlauf_regeln.json` prüfen. Das beobachtete Ende lag im Oktober. Die Wache betrachtet jetzt je Kanal sieben vollständige Zürcher Folgetage und verlangt gültige automatische Termine. Das Schliessen von Lücken braucht stets eine separate Medien-, Rechte- und Verlaufsprüfung. [Beleg](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md#metricool-und-printful-am-12122026).
+
+
 
 
 
