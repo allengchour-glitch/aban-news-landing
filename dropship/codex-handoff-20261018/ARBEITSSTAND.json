@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 415,
-  "updatedAt": "2026-12-12T07:36:01Z",
+  "revision": 416,
+  "updatedAt": "2026-12-12T13:36:26Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90315,6 +90315,46 @@
         "cartEnabled": true
       },
       "nextAllowedStep": "Stromversorgungszeile abgeschlossen."
+    }
+  },
+  "addendum416": {
+    "id": "LUXESTYLE_R416_20261212_WARENKORB",
+    "date": "2026-12-12",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/63dff7f68b916c9b61b28cd8c4a3e96726a6ef5b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md",
+    "proof": "TAGESPROTOKOLL.md#nachtrag-um-1436-uhr-zürich",
+    "shopify": {
+      "taskId": "product-attribute-completeness",
+      "shop": "94368563585",
+      "theme": "214565814663",
+      "cartVersion": "8de87a04ef5a29d5dbf37cf570600a08f5534885",
+      "cartPublished": true,
+      "cartMd5": "bca49645ef4c61f479bc248ea2ace620",
+      "publicChecks": 16,
+      "FR": {
+        "15470011842945": 6,
+        "15449432621441": 10
+      },
+      "next": "Schwarze Variante 55881805234561 mit CJ-CJTY169099802BY abgleichen. Keine Änderung allein aufgrund der Farbe.",
+      "sticker": {
+        "version": "2e837850c17469880a39e5dcc0ac308604c65169",
+        "collection": "688489726337",
+        "status": "saved_awaiting_separate_publication_approval"
+      }
+    },
+    "KAUFZIEL_20261212": {
+      "taskId": "KAUFZIEL_20261212",
+      "status": "ACTIVE",
+      "createdAfter": "2026-12-12T12:59:23Z",
+      "checkedThrough": "2026-12-12T13:35:33Z",
+      "windowComplete": true,
+      "qualifiedOrder": null,
+      "automation": "6ad336cc3a388191bc05642ef858af99",
+      "scheduleUnchanged": true
+    },
+    "code": {
+      "ref": "63dff7f68b916c9b61b28cd8c4a3e96726a6ef5b",
+      "deployed": false,
+      "klaviyo": "UNAUTHORIZED"
     }
   }
 }

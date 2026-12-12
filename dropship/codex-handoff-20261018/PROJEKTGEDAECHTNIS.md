@@ -1,3 +1,11 @@
+# R416 · Zahlungslogos und Kaufweg · 12.12.2026
+
+Im Warenkorb ist TWINT mit sieben weiteren Logos öffentlich sichtbar. Das Theme 214565814663 wurde nach Übernahme aller abweichenden Shop-Dateien ohne erzwungenes Überschreiben veröffentlicht. Beide Sprachfassungen der Tasche und des Projektors sind geprüft. Die Korrektur der Sticker-Bildleiste ist separat gespeichert. Den schwarzen Projektor erst nach Bildbeleg für CJ-CJTY169099802BY neu zuordnen. [Arbeitsstand für Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/63dff7f68b916c9b61b28cd8c4a3e96726a6ef5b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md)
+
+KAUFZIEL_20261212 ist aktiv. Start 2026-12-12T12:59:23Z, bis 13:35:33Z vollständig ohne Treffer. Nur im bestehenden Rhythmus prüfen. Die älteren Kaufwachen bleiben beendet. [Tagesprotokoll](TAGESPROTOKOLL.md#nachtrag-um-1436-uhr-zürich)
+
+[LUXESTYLE_R416_20261212_WARENKORB]
+
 # R415 · USB-Stromversorgung beim Kinderzimmer-Sternenprojektor · 12.12.2026
 
 Die in R414 belegte Stromversorgungszeile ist korrigiert. Für Produkt 15449432621441 und Variante 55881805201793 zeigen DE und FR öffentlich «USB». CHF 35.90, Bild und Kaufknopf wurden gegengeprüft. Der Inhaber bestätigte, dass solche eindeutig belegten Angaben im Rahmen seiner bestehenden Freigabe direkt korrigiert werden sollen. [Tagesprotokoll](TAGESPROTOKOLL.md#nachtrag-um-0836-uhr-zürich)

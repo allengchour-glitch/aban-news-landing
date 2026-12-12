@@ -4804,3 +4804,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 [DE-Produktseite](https://luxestyle.ch/products/sternenprojektor-fur-kinderzimmer-054208?variant=55881805201793) · [FR-Produktseite](https://luxestyle.ch/fr/products/sternenprojektor-fur-kinderzimmer-054208?variant=55881805201793)
 
 [LUXESTYLE_R415_20261212_USB]
+
+### Nachtrag um 14.36 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Warenkorb | Nach ausdrücklicher Zustimmung im Haupttheme 214565814663 die acht aktiven Zahlungslogos auch auf kurzen Bildschirmen sichtbar gemacht. TWINT steht bei CH und CHF vorn. Einen doppelten Versandhinweis für Schweizer Lagerware entfernt. | Live. 31 Dateien abgeglichen, nur das Zahlungssnippet geändert. 16 Sichtprüfungen DE/FR mit Artikel erfolgreich. Testkorb geleert. Keine Zahlung ausgelöst. |
+| DE und FR | 16 fehlende französische Übersetzungen bei Handtasche 15470011842945 und Projektor 15449432621441 ergänzt. Bild, Variante, Preis und öffentliche Kaufknöpfe geprüft. | Live CHF 38.90 und CHF 35.90. Für die schwarze Variante 55881805234561 vor Bildwechsel SKU gegen CJ bestätigen. |
+| Sticker | Doppelte Bildleiste mit Virgo, Taurus und Scorpio gezielt in der Vorschau entfernt. In der Stichprobe pro Sprache blieben dieselben 24 Karten sichtbar. | Shopify-Version 2e837850c17469880a39e5dcc0ac308604c65169 gespeichert. Publikation separat angefragt. |
+| Claude Code | Prüfungen zu CJ-Start, Variantenbildern und Kaufpixel ergänzt. Bestellabgleich als Patch hinterlegt. Den Ratgeberentwurf an den USB-Beleg angepasst. | [Arbeitszweig mit Tests und Belegen](https://github.com/allengchour-glitch/aban-news-landing/blob/63dff7f68b916c9b61b28cd8c4a3e96726a6ef5b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md) zurückgelesen. Kein Deployment und keine Pixel-Aktivierung. |
+| Suche und Kaufweg | Search Console für luxestyle.ch und indexierte Taschenkollektion geprüft. Eine lokale Taschenvorschau mit acht echten Bildern in DE und FR getestet. Drei Leuchtenfotos in Shopify mit der VIP-Aufnahme verglichen. | In der Stichprobe kein identisches Lampenfoto. Keine Bestellung bei CJ. Klaviyo-Zugriff weiterhin abgewiesen. |
+| KAUFZIEL_20261212 | Die neue Kaufprüfung in den bestehenden Auftrag aufgenommen und nur das neue Zeitfenster in Shopify geprüft. | 13.59.23 bis 14.35.33 Uhr Zürich vollständig gelesen. Kein qualifizierter neuer Kauf in diesem Zeitraum. Die drei bestehenden Laufzeiten sind unverändert. |
+
+[LUXESTYLE_R416_20261212_WARENKORB]
