@@ -15,7 +15,8 @@ Schlüssel: dropship/_indexnow_key.txt (öffentlich per Protokoll, kein Geheimni
   kunden-liebling/nachfrage-liebling/hype-jetzt vor dem Rest), dann ältestes Ledger-Datum. Vorher `sorted((prio, url))` = Alphabet:
   ab 02.11., wenn ~50'000 Adressen wieder fällig werden, hätte MAX Neuware «z…» abgeschnitten.
   Wiederholfrist: Kollektionen/Artikel/Seiten WIEDER_TAGE (30), Produkte WIEDER_TAGE_PRODUKT (90) — IndexNow will nur Neues/Geändertes.
-  Entfernte Adressen (nicht mehr öffentlich) werden einmal gemeldet (Ledger «entfernt-JJJJ-MM-TT»).
+  Nur Pfade aus der automatischen Katalogabfrage für die Entfernt-Meldung berücksichtigen.
+  Manuelle Sprachpfade wie /fr/products/… fehlen in dieser Abfrage und bleiben im Register erhalten.
   Ledger dropship/_indexnow_gemeldet.tsv (url, datum) · Protokoll dropship/_indexnow_laeufe.tsv (zeit, n, http) ·
   Stand dropship/_indexnow_stand.json (Ampel «INDEXNOW»). Takt 6 h im Aufseher (fixer_keepalive.sh).
   HTTP 200/202 = angenommen (202 = Schlüssel wird noch geprüft); 403 = Schlüssel ungültig → Abbruch, laut.
@@ -26,7 +27,7 @@ Schlüssel: dropship/_indexnow_key.txt (öffentlich per Protokoll, kein Geheimni
       der Preislauf und der Bestandsabgleich täglich zehntausende Produkte anfassen. Pfade («/products/x», «products/x», «/collections/y»)
       werden zu https://luxestyle.ch/… ergänzt; Ledger-Eintrag wie im Normallauf (der nächste Lauf wiederholt sie nicht).
 """
-import datetime as dt, json, os, sys, time, urllib.error, urllib.request
+import datetime as dt, json, os, re, sys, time, urllib.error, urllib.request
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
@@ -35,7 +36,8 @@ from seo_autopilot import gql
 from indexnow_netz import auswahl, entfernte, stand_schreiben, ENTFERNT, WIEDER_SEITE, WIEDER_PRODUKT
 
 HOST = "luxestyle.ch"
-SCHLUESSEL = open(os.path.join(REPO, "dropship", "_indexnow_key.txt")).read().strip()
+with open(os.path.join(REPO, "dropship", "_indexnow_key.txt"), encoding="utf-8") as _key_file:
+    SCHLUESSEL = _key_file.read().strip()
 LEDGER = os.path.join(REPO, "dropship", "_indexnow_gemeldet.tsv")
 LAEUFE = os.path.join(REPO, "dropship", "_indexnow_laeufe.tsv")
 MAX = int(os.environ.get("MAX", "10000"))
@@ -49,10 +51,11 @@ ONLINESHOP = "gid://shopify/Publication/301970915713"
 def ledger():
     d = {}
     if os.path.exists(LEDGER):
-        for z in open(LEDGER, encoding="utf-8"):
-            f = z.rstrip("\n").split("\t")
-            if len(f) == 2:
-                d[f[0]] = f[1]
+        with open(LEDGER, encoding="utf-8") as datei:
+            for z in datei:
+                f = z.rstrip("\n").split("\t")
+                if len(f) == 2:
+                    d[f[0]] = f[1]
     return d
 
 
@@ -90,6 +93,13 @@ def kandidaten():
     return k
 
 
+def katalog_ledger(led):
+    """Nur die Pfade, deren Fehlen mit kandidaten() überhaupt feststellbar ist."""
+    basis = re.escape(f"https://{HOST}/")
+    pfad = re.compile(basis + r"(?:(?:products|pages|collections)/[^/?#]+|blogs/[^/?#]+/[^/?#]+)")
+    return {u: datum for u, datum in led.items() if pfad.fullmatch(u)}
+
+
 def melden(urls):
     body = {"host": HOST, "key": SCHLUESSEL, "keyLocation": f"https://{HOST}/{SCHLUESSEL}.txt", "urlList": urls}
     letzter = ""
@@ -113,7 +123,8 @@ def melden(urls):
 def chatgpt_vorrang():
     """25.11.2026: lebende ChatGPT-Landeseiten (dropship/_chatgpt_landeseiten.json, Zustand ok) als volle URLs. Fehlt der Stand: leer."""
     try:
-        s = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dropship", "_chatgpt_landeseiten.json"), encoding="utf-8"))
+        with open(os.path.join(REPO, "dropship", "_chatgpt_landeseiten.json"), encoding="utf-8") as datei:
+            s = json.load(datei)
         return {f"https://{HOST}{e['pfad']}" for e in s.get("liste", []) if e.get("zustand") == "ok"}
     except Exception:
         return set()
@@ -124,15 +135,18 @@ def protokoll(n, status, text):
     with open(LAEUFE, "a", encoding="utf-8") as f:
         if neu:
             f.write("zeit\tanzahl\thttp\tantwort\n")
-        f.write(f"{dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}\t{n}\t{status}\t{text.strip()[:80]}\n")
+        f.write(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}\t{n}\t{status}\t{text.strip()[:80]}\n")
 
 
 def main():
     if "--help" in sys.argv or "-h" in sys.argv:         # 08.12.2026: vorher startete `--help` einen ECHTEN Lauf (alle 61'403 Seiten gelesen, 502 an Bing gemeldet)
         print(__doc__)
         sys.exit(0)
-    print(f"START {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}", flush=True)
+    print(f"START {dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}", flush=True)
     if "--probe" in sys.argv:
+        if "--trocken" in sys.argv:
+            print(f"FERTIG: Probe trocken — https://{HOST}/")
+            return
         s, t = melden([f"https://{HOST}/"])
         protokoll(1, s, t)
         print(f"FERTIG: Probe HTTP {s} {t[:80]}")
@@ -167,7 +181,7 @@ def main():
     heute = dt.date.today()
     kand = kandidaten()
     urls, n_faellig, n_nie = auswahl(kand, led, heute, MAX, WIEDER_TAGE, WIEDER_TAGE_PRODUKT, vorrang=chatgpt_vorrang())
-    tot = entfernte([u for _, u, _, _ in kand], led) if "--ohne-entfernt" not in sys.argv else []
+    tot = entfernte([u for _, u, _, _ in kand], katalog_ledger(led)) if "--ohne-entfernt" not in sys.argv else []
     print(f"  {len(kand)} öffentliche Seiten, {n_faellig} fällig (davon {n_nie} nie gemeldet), melde {len(urls)} · "
           f"{len(tot)} entfernte Adressen", flush=True)
     if "--trocken" in sys.argv:
@@ -181,7 +195,7 @@ def main():
         protokoll(len(teil), s, t)
         if s not in (200, 202):
             print(f"FEHLER: IndexNow HTTP {s} {t[:150]}", file=sys.stderr)
-            stand_schreiben(http=s, fehler=f"{dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}")
+            stand_schreiben(http=s, fehler=f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}")
             raise SystemExit(f"Error: IndexNow abgebrochen bei HTTP {s} nach {gemeldet} gemeldeten Adressen")
         with open(LEDGER, "a", encoding="utf-8") as f:
             for u in teil:
@@ -199,9 +213,11 @@ def main():
             abgemeldet = len(tot)
             s = s2
         else:
-            print(f"  Hinweis: Entfernt-Meldung HTTP {s2} {t2[:100]} — beim nächsten Lauf erneut", flush=True)
+            stand_schreiben(http=s2, fehler=f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}",
+                            gemeldet=gemeldet, entfernt=0)
+            raise SystemExit(f"IndexNow hat die Entfernt-Meldung abgelehnt (HTTP {s2}).")
     rest = n_faellig - gemeldet
-    stand_schreiben(fertig=f"{dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}", http=s if s is not None else 200, gemeldet=gemeldet,
+    stand_schreiben(fertig=f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}", http=s if s is not None else 200, gemeldet=gemeldet,
                     entfernt=abgemeldet, nie_rest=max(0, n_nie - gemeldet), rueckstand=rest, seiten=len(kand))
     print(f"FERTIG: {gemeldet} Adressen an IndexNow gemeldet, {abgemeldet} entfernte (HTTP {s if s is not None else '-'}) · Rückstand {rest}")
 

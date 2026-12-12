@@ -50,3 +50,18 @@ Die Freigaben für die R418-/R419-Änderungen und die drei französischen Suchse
 - Fortura #1059 ist bereits erfasst. Bei offenem Versand keinen zweiten Einkauf auslösen. Nur im bestehenden Lauf abgleichen. Keine Kundendaten ins Repo übernehmen.
 
 Nächste Schritte sind Versandbeleg für LX1059 abgleichen, Suchstatus der drei FR-Seiten später prüfen und beim nächsten geeigneten CJ-Produkt Bild und Variante abgleichen. Keine Änderung an Anzeigen, Preisen, Rabatten oder Laufzeiten.
+
+## Kostenlose Einträge und Kaufweg am 12.12.2026
+
+**Erledigt**
+
+- Im Merchant Center hatten die Varianten 68462115127687 (Campingschrank in Armeegrün) und 67870894981511 (Reiserucksack in Blau) den Fehler `image_unwanted_overlays`. Die Shopify-Originale 70471095255425 und 70478961410433 sind jetzt jeweils der passenden Variante zugeordnet. Das Massbild bleibt in der Galerie. DE und FR im Shop geprüft. Gratis-Einträge Schweiz und Shopping-Anzeigen bei beiden Varianten in beiden Sprachen als zugelassen zurückgelesen. Das ist keine Ausspielungsbestätigung.
+- Der Suchtitel des [Wickels](https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken) unterscheidet Einzelstück und Set. Kein Gutschein in der [Rucksack-Suchbeschreibung](https://luxestyle.ch/products/grosser-multifunktionaler-reise-rucksack-608500). Nur diese zwei SEO-Felder haben neue Werte. Shopify leerte beim ersten Schreiben jeweils das ausgelassene Gegenfeld. Beide Paare aus der Sicherung vervollständigt und öffentlich nachgelesen. Preis, Varianten, Galerien und Rabattregeln unverändert.
+- IndexNow nahm die drei geänderten deutschen Adressen um 17.07 Uhr Zürich mit HTTP 200 an. Nur diese Quittungen ergänzt. Die Protokollierung der drei früher gemeldeten französischen Taschen bleibt separat im Projektgedächtnis. Kein Google-Indexnachweis.
+- `/fr/pages/weihnachtsgeschenke-last-minute` und `/fr/pages/last-minute-geschenkideen-2026` standen am 11.12. im Register auf entfernt. Beide waren am 12.12. öffentlich HTTP 200, selbstkanonisch und indexierbar. Im Arbeitszweig bewertet die Entfernt-Prüfung nur die katalogisierten Pfadmuster. Die Probe mit `--trocken` sendet nichts. Ein HTTP-Fehler beim Melden entfernter Seiten bleibt sichtbar. In der isolierten Gegenprobe fielen zuvor 6 von 10 Prüfungen durch, mit der Änderung bestanden alle 10 sowie der bestehende Selbsttest. Das Sammelskript `automation/ci_simulation.sh` fehlt in diesem Stand. Keine produktive Ausführung ausgelöst.
+
+**Offen und nächste drei Schritte**
+
+1. Für die blaue Variante das grössere Original derselben Ausführung vom Lieferanten beschaffen. Das aktuelle Bild misst 336 × 356. Google meldet für Shopping- und Videoanzeigen eine Empfehlung ohne aktuelle Sperre. [Ab 31.01.2027 gilt das Mindestmass 500 × 500](https://support.google.com/merchants/answer/6324350?hl=de). Grau zeigt weiter Schwarz, bis zum eindeutigen Fotobeleg nicht bewerben.
+2. Den auf Französisch fehlenden Ölhinweis beim Kaufknopf im bestehenden Theme nach ausdrücklicher Freigabe prüfen und veröffentlichen. Nur die vorgemerkte Datei `blocks/buy-buttons.liquid`. [Der französische Editor-Patch](pod-v640-fr/fr-642-konsolidiert.patch) ist lokal gegen die geprüfte 6.4.2-Basis getestet. Im Shop auf der geprüften Shirtseite ist 6.4.0 eingebunden. Vor einer Umstellung Version, Integrität, Bestellwerte und Druckvorschau separat prüfen. Keine Auslieferung des Patches.
+3. Am nächsten vollständigen Prüfzeitpunkt Impressionen und Klicks für 13.–19.12. mit 06.–12.12. je Quelle und URL vergleichen. Für den Wickel den nicht sperrenden Hinweis zum Grundpreis mit realem Lieferumfang überprüfen. Keine Einheiten aus dem Titel ableiten. Kein Budget, keine Kundenkontakte, keine Kaufzuordnung.
