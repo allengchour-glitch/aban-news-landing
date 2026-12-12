@@ -1,0 +1,334 @@
+{%- liquid
+  assign pilot_handle = 'taschen-accessoires-schweizer-lager'
+  assign pilot_visible = false
+  if collection.handle == pilot_handle or request.design_mode
+    assign pilot_visible = true
+  endif
+
+  assign bag = section.settings.bag_product
+  assign necklace = section.settings.necklace_product
+  assign bag_variant_id = section.settings.bag_variant_id | plus: 0
+  assign necklace_variant_id = section.settings.necklace_variant_id | plus: 0
+  assign bag_variant = bag.variants | where: 'id', bag_variant_id | first
+  assign necklace_variant = necklace.variants | where: 'id', necklace_variant_id | first
+  assign bag_image = bag_variant.featured_image | default: bag.featured_image
+  assign necklace_image = necklace_variant.featured_image | default: necklace.featured_image
+
+  assign bag_ready = false
+  assign necklace_ready = false
+  if bag_variant.available and bag_variant.inventory_management != blank and bag_variant.inventory_policy == 'deny' and bag_variant.inventory_quantity > 0 and bag_image != blank
+    if bag.tags contains 'ch-lager' and bag.tags contains 'fortura'
+      assign bag_ready = true
+    endif
+  endif
+  if necklace_variant.available and necklace_variant.inventory_management != blank and necklace_variant.inventory_policy == 'deny' and necklace_variant.inventory_quantity > 0 and necklace_image != blank
+    if necklace.tags contains 'ch-lager' and necklace.tags contains 'fortura'
+      assign necklace_ready = true
+    endif
+  endif
+
+  assign show_pair = false
+  if bag_ready and necklace_ready and cart.currency.iso_code == 'CHF'
+    assign show_pair = true
+    assign pair_price = bag_variant.price | plus: necklace_variant.price
+  endif
+
+  assign locale = request.locale.iso_code | downcase | split: '-' | first
+  assign locale_root = routes.root_url | default: '/' | append: '/' | replace: '//', '/'
+  assign locale_root_length = locale_root | size
+  assign parent_url = locale_root | append: 'collections/blitzversand-highlights'
+  assign bag_url = bag_variant.url
+  assign necklace_url = necklace_variant.url
+  assign bag_url_prefix = bag_url | slice: 0, locale_root_length
+  assign necklace_url_prefix = necklace_url | slice: 0, locale_root_length
+  if bag_url_prefix != locale_root
+    assign bag_url = locale_root | append: bag_url | replace: '//', '/'
+  endif
+  if necklace_url_prefix != locale_root
+    assign necklace_url = locale_root | append: necklace_url | replace: '//', '/'
+  endif
+
+  if locale == 'fr'
+    assign collection_heading = 'Sacs et accessoires depuis le stock suisse'
+    assign collection_intro = 'Découvrez des sacs à bandoulière, des sacs banane et des accessoires pour le quotidien. Consultez la couleur, les dimensions et le prix sur chaque fiche produit.'
+    assign parent_text = 'Depuis le stock suisse'
+    assign breadcrumb_text = 'Fil d’Ariane'
+    assign go_to_grid = 'Voir les sacs'
+    assign go_to_pair = 'Voir l’association'
+    assign bag_alt = 'Sac à bandoulière irisé porté sur le buste'
+    assign necklace_alt = 'Collier couleur or à maillons'
+    assign pair_heading = 'Associer un sac et un accessoire'
+    assign pair_intro = 'Le sac à bandoulière irisé et le collier couleur or sont proposés à l’unité.'
+    assign pair_total_label = 'Total des deux articles'
+    assign open_bag = 'Voir le sac à bandoulière'
+    assign open_necklace = 'Voir le collier'
+    assign guide_heading = 'Quel sac choisir pour le quotidien ?'
+    assign guide_shape = 'Comparez la façon de porter le sac. Le sac à bandoulière irisé mesure 17,5 × 5 × 34 cm. Les photos montrent la forme, la couleur et la sangle.'
+    assign guide_variant = 'Consultez la fiche de la version choisie pour vérifier les dimensions, la photo et la disponibilité.'
+    assign faq_heading = 'Avant de commander'
+    assign question_size = 'Où trouver les dimensions ?'
+    assign answer_size = 'Les dimensions figurent sur chaque fiche produit.'
+    assign question_delivery = 'Où est indiqué le délai de livraison ?'
+    assign answer_delivery = 'Le délai indicatif figure sur la fiche produit et à la caisse.'
+    assign question_pair = 'Puis-je commander les articles séparément ?'
+    assign answer_pair = 'Oui. Le sac et le collier ont chacun leur fiche et leur prix.'
+    assign shipping_details = 'Conditions de livraison'
+  else
+    assign collection_heading = 'Taschen & Accessoires ab Schweizer Lager'
+    assign collection_intro = 'Finde Umhängetaschen, Hüfttaschen und passende Accessoires für den Alltag. Vergleiche Farbe, Format und Preis direkt beim Artikel.'
+    assign parent_text = 'Ab Schweizer Lager'
+    assign breadcrumb_text = 'Brotkrumennavigation'
+    assign go_to_grid = 'Taschen ansehen'
+    assign go_to_pair = 'Kombination ansehen'
+    assign bag_alt = 'Schillernde Umhängetasche am Oberkörper'
+    assign necklace_alt = 'Goldfarbene Halskette mit Gliedern'
+    assign pair_heading = 'Eine Tasche, ein passendes Accessoire'
+    assign pair_intro = 'Wähle die schillernde Umhängetasche und die goldfarbene Halskette einzeln.'
+    assign pair_total_label = 'Beide Artikel zusammen'
+    assign open_bag = 'Umhängetasche ansehen'
+    assign open_necklace = 'Halskette ansehen'
+    assign guide_heading = 'Welche Tasche passt zu deinem Alltag?'
+    assign guide_shape = 'Vergleiche zuerst die Trageform. Die schillernde Umhängetasche misst 17,5 × 5 × 34 cm. Die Fotos zeigen Form, Farbe und Gurt.'
+    assign guide_variant = 'Prüfe vor dem Kauf die Masse, das Foto und die Verfügbarkeit der ausgewählten Variante.'
+    assign faq_heading = 'Vor dem Kauf'
+    assign question_size = 'Wo finde ich das genaue Format?'
+    assign answer_size = 'Die Masse stehen auf der jeweiligen Produktseite.'
+    assign question_delivery = 'Wo sehe ich den voraussichtlichen Lieferzeitraum?'
+    assign answer_delivery = 'Der voraussichtliche Lieferzeitraum steht beim Artikel und in der Kasse.'
+    assign question_pair = 'Kann ich die Artikel einzeln bestellen?'
+    assign answer_pair = 'Ja. Tasche und Halskette haben je eine eigene Produktseite und einen eigenen Preis.'
+    assign shipping_details = 'Versandbedingungen'
+  endif
+-%}
+
+{%- if section.settings.mode == 'intro' -%}
+  {%- if pilot_visible -%}
+    <div class="lx-taschen-ch page-width">
+      <nav class="lx-taschen-ch__crumb" aria-label="{{ breadcrumb_text | escape }}">
+        <a href="{{ parent_url | escape }}">{{ parent_text | escape }}</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{{ collection_heading | escape }}</span>
+      </nav>
+      <section class="lx-taschen-ch__hero{% if bag_ready %} lx-taschen-ch__hero--image{% endif %}" aria-labelledby="lx-taschen-ch-title-{{ section.id }}">
+        <div class="lx-taschen-ch__copy">
+          <h1 id="lx-taschen-ch-title-{{ section.id }}">{{ collection_heading | escape }}</h1>
+          <p>{{ collection_intro | escape }}</p>
+          <div class="lx-taschen-ch__actions">
+            <a class="lx-taschen-ch__button" href="#lx-taschen-ch-products">{{ go_to_grid | escape }}</a>
+            {%- if show_pair -%}
+              <a class="lx-taschen-ch__button lx-taschen-ch__button--secondary" href="#lx-taschen-ch-pair">{{ go_to_pair | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+        {%- if bag_ready -%}
+          <figure class="lx-taschen-ch__hero-image">
+            {{ bag_image | image_url: width: 960 | image_tag: widths: '360, 540, 720, 960', sizes: '(max-width: 749px) 100vw, 50vw', loading: 'eager', fetchpriority: 'high', alt: bag_alt }}
+          </figure>
+        {%- endif -%}
+      </section>
+      <div id="lx-taschen-ch-products" tabindex="-1"></div>
+    </div>
+  {%- else -%}
+    <div class="page-width"><h1>{{ collection.title | escape }}</h1></div>
+  {%- endif -%}
+{%- elsif pilot_visible -%}
+  <div class="lx-taschen-ch page-width">
+    {%- if show_pair -%}
+      <section id="lx-taschen-ch-pair" class="lx-taschen-ch__pair" aria-labelledby="lx-taschen-ch-pair-title-{{ section.id }}">
+        <div class="lx-taschen-ch__copy">
+          <h2 id="lx-taschen-ch-pair-title-{{ section.id }}">{{ pair_heading | escape }}</h2>
+          <p>{{ pair_intro | escape }}</p>
+          <p>{{ pair_total_label | escape }} <strong>{{ pair_price | money_with_currency }}</strong></p>
+          <div class="lx-taschen-ch__actions">
+            <a class="lx-taschen-ch__button" href="{{ bag_url | escape }}">{{ open_bag | escape }}</a>
+            <a class="lx-taschen-ch__button lx-taschen-ch__button--secondary" href="{{ necklace_url | escape }}">{{ open_necklace | escape }}</a>
+          </div>
+        </div>
+        <div class="lx-taschen-ch__photos">
+          <figure>
+            {{ bag_image | image_url: width: 540 | image_tag: widths: '240, 360, 540', sizes: '(max-width: 749px) 44vw, 24vw', loading: 'lazy', alt: bag_alt }}
+            <figcaption>{{ bag_variant.price | money_with_currency }}</figcaption>
+          </figure>
+          <figure>
+            {{ necklace_image | image_url: width: 540 | image_tag: widths: '240, 360, 540', sizes: '(max-width: 749px) 44vw, 24vw', loading: 'lazy', alt: necklace_alt }}
+            <figcaption>{{ necklace_variant.price | money_with_currency }}</figcaption>
+          </figure>
+        </div>
+      </section>
+    {%- endif -%}
+    <section class="lx-taschen-ch__guide" aria-labelledby="lx-taschen-ch-guide-title-{{ section.id }}">
+      <h2 id="lx-taschen-ch-guide-title-{{ section.id }}">{{ guide_heading | escape }}</h2>
+      {%- if bag_ready -%}
+        <p>{{ guide_shape | escape }}</p>
+      {%- endif -%}
+      <p>{{ guide_variant | escape }}</p>
+      <h2>{{ faq_heading | escape }}</h2>
+      <details>
+        <summary>{{ question_size | escape }}</summary>
+        <p>{{ answer_size | escape }}</p>
+      </details>
+      <details>
+        <summary>{{ question_delivery | escape }}</summary>
+        <p>{{ answer_delivery | escape }}</p>
+      </details>
+      {%- if show_pair -%}
+        <details>
+          <summary>{{ question_pair | escape }}</summary>
+          <p>{{ answer_pair | escape }}</p>
+        </details>
+      {%- endif -%}
+      {%- if shop.shipping_policy.url != blank -%}
+        {%- liquid
+          assign shipping_url = shop.shipping_policy.url
+          assign shipping_url_prefix = shipping_url | slice: 0, locale_root_length
+          if shipping_url_prefix != locale_root
+            assign shipping_url = locale_root | append: shipping_url | replace: '//', '/'
+          endif
+        -%}
+        <p><a href="{{ shipping_url | escape }}">{{ shipping_details | escape }}</a></p>
+      {%- endif -%}
+    </section>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .lx-taschen-ch {
+    --lx-ink: #241e1a;
+    --lx-muted: #5b5048;
+    --lx-paper: #f6f1eb;
+    --lx-button: #45332c;
+    --lx-line: #ded3ca;
+    width: min(100%, 78rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    color: var(--lx-ink);
+  }
+  .lx-taschen-ch__crumb,
+  .lx-taschen-ch__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+  }
+  .lx-taschen-ch__crumb {
+    padding-block: .9rem;
+    font-size: .9rem;
+    color: var(--lx-muted);
+  }
+  .lx-taschen-ch__hero,
+  .lx-taschen-ch__pair {
+    display: grid;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    background: var(--lx-paper);
+  }
+  .lx-taschen-ch__hero--image,
+  .lx-taschen-ch__pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lx-taschen-ch__copy {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+    padding: clamp(1.25rem, 4vw, 3.25rem);
+  }
+  .lx-taschen-ch :is(h1, h2, p, figure) { margin: 0; }
+  .lx-taschen-ch h1 {
+    max-width: 16ch;
+    font-size: clamp(2.35rem, 5vw, 4.9rem);
+    line-height: 1.08;
+    color: var(--lx-ink);
+  }
+  .lx-taschen-ch h2 {
+    font-size: clamp(1.6rem, 3vw, 2.55rem);
+    line-height: 1.2;
+    color: var(--lx-ink);
+  }
+  .lx-taschen-ch p { color: var(--lx-muted); }
+  .lx-taschen-ch__button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--lx-button);
+    padding: .55rem .85rem;
+    background: var(--lx-button);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 650;
+  }
+  .lx-taschen-ch__button--secondary {
+    background: transparent;
+    color: var(--lx-button);
+  }
+  .lx-taschen-ch :is(a, summary):focus-visible {
+    outline: 3px solid #9a4e29;
+    outline-offset: 4px;
+  }
+  .lx-taschen-ch__hero-image { min-width: 0; }
+  .lx-taschen-ch__hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 4.2;
+    object-fit: cover;
+    object-position: center;
+  }
+  .lx-taschen-ch__pair { margin-block: 2.25rem; }
+  .lx-taschen-ch__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+    padding: clamp(.7rem, 2.5vw, 1.6rem);
+  }
+  .lx-taschen-ch__photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+    background: #fff;
+    object-fit: contain;
+  }
+  .lx-taschen-ch__photos figcaption { margin-top: .4rem; }
+  .lx-taschen-ch__guide {
+    display: grid;
+    gap: .75rem;
+    max-width: 46rem;
+    margin-block: 2.5rem;
+  }
+  .lx-taschen-ch__guide details { border-bottom: 1px solid var(--lx-line); padding: .55rem 0; }
+  .lx-taschen-ch__guide summary { cursor: pointer; font-weight: 650; }
+  .lx-taschen-ch__guide details p { margin-top: .55rem; }
+  #lx-taschen-ch-products, #lx-taschen-ch-pair { scroll-margin-top: 1rem; }
+
+  @media (max-width: 749px) {
+    .lx-taschen-ch__hero--image, .lx-taschen-ch__pair { grid-template-columns: 1fr; }
+    .lx-taschen-ch__hero-image img { aspect-ratio: 4 / 3.6; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LX Taschen CH",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Abschnitt",
+      "default": "intro",
+      "options": [
+        { "value": "intro", "label": "Einstieg" },
+        { "value": "guide", "label": "Kombination und Auswahlhilfe" }
+      ]
+    },
+    { "type": "product", "id": "bag_product", "label": "Umhängetasche" },
+    { "type": "text", "id": "bag_variant_id", "label": "Shopify-Varianten-ID der Tasche" },
+    { "type": "product", "id": "necklace_product", "label": "Halskette" },
+    { "type": "text", "id": "necklace_variant_id", "label": "Shopify-Varianten-ID der Halskette" }
+  ]
+}
+{% endschema %}
