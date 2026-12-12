@@ -14,12 +14,31 @@ function warten() { let resolve, reject; const promise = new Promise((a, b) => {
 const lizenzAntwort = (body, status = 200) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 const antwort = (valid, status = 200) => lizenzAntwort({ valid }, status);
 
+function testUhr() {
+  let jetzt = 0, nr = 0;
+  const timer = new Map();
+  return {
+    setTimeout(fn, ms) { const id = ++nr; timer.set(id, { fn, zeit: jetzt + ms }); return id; },
+    clearTimeout(id) { timer.delete(id); },
+    offen: () => timer.size,
+    async weiter(ms) {
+      const ziel = jetzt + ms;
+      for (;;) {
+        const next = [...timer].sort((a, b) => a[1].zeit - b[1].zeit).find(([, t]) => t.zeit <= ziel);
+        if (!next) break;
+        jetzt = next[1].zeit; timer.delete(next[0]); next[1].fn(); await flush();
+      }
+      jetzt = ziel; await flush();
+    },
+  };
+}
+
 function harness(lang, responder, gespeichert = 'demo-alter-schluessel') {
   const html = fs.readFileSync(path.join(root, lang === 'de' ? 'ki-audit.html' : 'en/ki-audit.html'), 'utf8');
   const source = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .find(m => m[1].includes("var KEY='aban_pro_key'") && m[1].includes('auditForm'))?.[1];
   if (!source) throw new Error('Audit-Inlineclient fehlt: ' + lang);
-  const nodes = new Map(), storage = new Map(gespeichert ? [['aban_pro_key', gespeichert]] : []), writes = [], calls = [];
+  const nodes = new Map(), storage = new Map(gespeichert ? [['aban_pro_key', gespeichert]] : []), writes = [], calls = [], uhr = testUhr();
   function element(id = '') {
     const el = { id, value: 'Demo-Eingabe ' + id, hidden: false, disabled: false, className: '', style: {}, children: [], events: {},
       addEventListener(name, fn) { this.events[name] = fn; },
@@ -36,6 +55,7 @@ function harness(lang, responder, gespeichert = 'demo-alter-schluessel') {
   get('reportCard').hidden = true;
   get('proKey').value = '';
   vm.runInNewContext(source, {
+    AbortController, setTimeout: uhr.setTimeout, clearTimeout: uhr.clearTimeout,
     document: { getElementById: get, createElement: () => element() },
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => { storage.set(key, value); writes.push([key, value]); } },
     fetch: (url, options) => {
@@ -53,7 +73,7 @@ function harness(lang, responder, gespeichert = 'demo-alter-schluessel') {
   const snapshot = () => JSON.stringify({ status: get('proStatus').textContent, hidden: get('proStatus').hidden,
     locked: get('auditRun').disabled, note: get('lockedNote').style.display, hint: get('unlockSub').textContent,
     button: get('proUnlock').textContent, disabled: get('proUnlock').disabled, writes, stored: storage.get('aban_pro_key') });
-  return { get, storage, writes, calls, unlock, snapshot,
+  return { get, storage, writes, calls, unlock, snapshot, uhr,
     licenseCalls: () => calls.filter(c => c.url === '/api/pro-validate'),
     reports: () => calls.filter(c => c.url === '/api/audit-report'),
     submit: () => get('auditForm').events.submit({ preventDefault() {} }) };
@@ -239,6 +259,82 @@ for (const lang of ['de', 'en']) {
       pruefe(!h.get('auditRun').disabled && h.storage.get('aban_pro_key') === 'demo-manuell-nach-start' && !stoerung(h), lang + '/' + name + ': manuelle Wiederaufnahme nach Startstörung erfolgreich');
     });
   }
+
+  for (const phase of ['transport', 'inhalt']) {
+    for (const modus of ['manuell', 'still', 'bestaetigt']) {
+      for (const spaetGueltig of [true, false]) {
+        await fall(lang + '/frist-' + phase + '-' + modus + '-' + spaetGueltig, async () => {
+          const alt = warten(), hangNr = modus === 'bestaetigt' ? 2 : 1;
+          const h = harness(lang, n => n === hangNr
+            ? phase === 'transport' ? alt.promise : { ok: true, status: 200, json: () => alt.promise }
+            : antwort(true), modus === 'manuell' ? '' : 'demo-alter-schluessel');
+          await flush();
+          if (modus !== 'still') { h.unlock('demo-haengende-pruefung'); await flush(); }
+          const speicherVorher = h.storage.get('aban_pro_key'), writesVorher = h.writes.length;
+          await h.uhr.weiter(14999);
+          pruefe(!stoerung(h) && h.get('proUnlock').disabled === (modus !== 'still'), lang + '/' + phase + '/' + modus + ': Prüfung bleibt vor Frist regulär offen');
+          pruefe(h.uhr.offen() === 1, lang + '/' + phase + '/' + modus + ': genau eine Frist für den laufenden Versuch');
+          const signal = h.licenseCalls()[hangNr - 1]?.options.signal;
+          await h.uhr.weiter(1);
+          pruefe(stoerung(h) && !ablehnung(h) && !h.get('proUnlock').disabled, lang + '/' + phase + '/' + modus + ': nach 15 Sekunden verständlich wieder bedienbar');
+          pruefe(signal?.aborted === true && h.uhr.offen() === 0, lang + '/' + phase + '/' + modus + ': Anfrage abgebrochen und Frist entfernt');
+          pruefe(h.storage.get('aban_pro_key') === speicherVorher && h.writes.length === writesVorher, lang + '/' + phase + '/' + modus + ': gespeicherter Schlüssel unverändert');
+          pruefe(h.get('auditRun').disabled === (modus !== 'bestaetigt'), lang + '/' + phase + '/' + modus + ': bisherige Freigabe unverändert, keine neue aus Timeout');
+          pruefe(h.get('proKey').value === (modus === 'still' ? '' : 'demo-haengende-pruefung') && h.get('aBrand').value === 'Demo-Eingabe aBrand', lang + '/' + phase + '/' + modus + ': Schlüssel- und Formulareingaben erhalten');
+          const abgelaufen = h.snapshot();
+          await h.uhr.weiter(105000);
+          pruefe(h.snapshot() === abgelaufen && h.licenseCalls().length === hangNr && h.reports().length === 0, lang + '/' + phase + '/' + modus + ': auch nach 120 Sekunden keine automatische Wiederholung oder Reportanfrage');
+          h.unlock('demo-bewusster-neustart'); await flush();
+          pruefe(h.licenseCalls().length === hangNr + 1 && !h.get('auditRun').disabled && h.storage.get('aban_pro_key') === 'demo-bewusster-neustart', lang + '/' + phase + '/' + modus + ': bewusste Wiederprüfung bestätigt neuen Schlüssel');
+          pruefe(!stoerung(h) && h.uhr.offen() === 0, lang + '/' + phase + '/' + modus + ': Erfolgshinweis und Timer nach Wiederaufnahme korrekt');
+          const neu = h.snapshot();
+          alt.resolve(phase === 'transport' ? antwort(spaetGueltig) : { valid: spaetGueltig }); await flush();
+          pruefe(h.snapshot() === neu, lang + '/' + phase + '/' + modus + ': verspätete Antwort eines nicht reagierenden Adapters bleibt wirkungslos');
+          h.submit(); await flush();
+          pruefe(h.reports()[0]?.options.headers['X-Pro-Key'] === 'demo-bewusster-neustart' && h.licenseCalls().length === hangNr + 1, lang + '/' + phase + '/' + modus + ': Report nutzt nur bewusste neue Bestätigung');
+        });
+      }
+    }
+
+    for (const valid of [true, false]) {
+      await fall(lang + '/langsame-kontrolle-' + phase + '-' + valid, async () => {
+        const spaet = warten(), h = harness(lang, () => phase === 'transport' ? spaet.promise : { ok: true, status: 200, json: () => spaet.promise }, '');
+        h.unlock('demo-langsam-bestaetigt'); await flush();
+        await h.uhr.weiter(14999);
+        spaet.resolve(phase === 'transport' ? antwort(valid) : { valid }); await flush();
+        pruefe(h.get('auditRun').disabled === !valid && !stoerung(h), lang + '/' + phase + ': gültige oder ungültige Antwort kurz vor Frist normal verarbeitet');
+        pruefe(h.uhr.offen() === 0 && h.licenseCalls()[0]?.options.signal?.aborted !== true, lang + '/' + phase + ': normale Antwort räumt Timer ohne Abbruch auf');
+        const fertig = h.snapshot(); await h.uhr.weiter(120000);
+        pruefe(h.snapshot() === fertig && h.licenseCalls().length === 1, lang + '/' + phase + ': nach Erfolg kein später Timeout und kein Retry');
+        pruefe(h.licenseCalls()[0]?.options.signal?.aborted !== true, lang + '/' + phase + ': abgeschlossene Anfrage später nicht abgebrochen');
+      });
+    }
+
+    await fall(lang + '/alter-timer-' + phase, async () => {
+      const alt = warten(), neu = warten();
+      const h = harness(lang, n => n === 1 ? phase === 'transport' ? alt.promise : { ok: true, status: 200, json: () => alt.promise } : neu.promise);
+      await flush(); h.unlock('demo-neu-noch-offen'); await flush();
+      alt.resolve(phase === 'transport' ? antwort(true) : { valid: true }); await flush();
+      pruefe(h.uhr.offen() === 1 && h.get('proUnlock').disabled, lang + '/' + phase + ': alter Versuch räumt eigenen Timer auch nach Generationwechsel auf');
+      await h.uhr.weiter(14999); neu.resolve(antwort(true)); await flush();
+      pruefe(h.uhr.offen() === 0 && h.storage.get('aban_pro_key') === 'demo-neu-noch-offen', lang + '/' + phase + ': aktuelle Prüfung beendet nur ihren eigenen Timer');
+      const fertig = h.snapshot(); await h.uhr.weiter(120000);
+      pruefe(h.snapshot() === fertig && h.licenseCalls().every(c => c.options.signal?.aborted !== true), lang + '/' + phase + ': abgeschlossene alte und neue Versuche werden später nicht abgebrochen');
+    });
+  }
+
+  await fall(lang + '/gemeinsame-transport-inhalt-frist', async () => {
+    const transport = warten(), inhalt = warten(), h = harness(lang, () => transport.promise, '');
+    h.unlock('demo-teilweise-langsam'); await flush();
+    await h.uhr.weiter(10000);
+    transport.resolve({ ok: true, status: 200, json: () => inhalt.promise }); await flush();
+    await h.uhr.weiter(4999);
+    pruefe(h.get('proUnlock').disabled && !stoerung(h), lang + ': zehn Sekunden Transport plus knapp fünf Sekunden Inhalt noch regulär');
+    await h.uhr.weiter(1);
+    pruefe(!h.get('proUnlock').disabled && stoerung(h) && h.get('auditRun').disabled, lang + ': Inhalt erhält keine zweite vollständige Frist');
+    const fertig = h.snapshot(); inhalt.resolve({ valid: true }); await flush();
+    pruefe(h.snapshot() === fertig && h.writes.length === 0 && h.licenseCalls().length === 1, lang + ': später Inhalt nach gemeinsamer Frist ohne Wirkung oder Retry');
+  });
 }
 
 console.log(`${ok} Audit-Clientbedingungen grün, ${fehler} Fehler, ${laufzeitfehler} Laufzeitfehler in ${faelle} Fällen.`);

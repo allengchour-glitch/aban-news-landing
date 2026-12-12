@@ -230,14 +230,19 @@
     k=(k||'').trim(); if(!k) return;
     var attempt=++validationAttempt;
     var btn=$('proUnlock'); if(btn&&!quiet){ btn.disabled=true; btn.textContent='Checking …'; }
-    fetch('/api/pro-validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({license_key:k})})
-      .then(function(r){ if(!r.ok) throw new Error('License check failed'); return r.json(); }).then(function(d){
+    var controller=new AbortController(), timer;
+    // Eine Frist umfasst Abruf und Antwortinhalt; keine automatische Wiederholung.
+    var deadline=new Promise(function(_, reject){
+      timer=setTimeout(function(){ controller.abort(); reject(new Error('License check timed out')); },15000);
+    });
+    Promise.race([fetch('/api/pro-validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({license_key:k}),signal:controller.signal})
+      .then(function(r){ if(!r.ok) throw new Error('License check failed'); return r.json(); }),deadline]).then(function(d){
         if(attempt!==validationAttempt) return;
         if(!d || typeof d!=='object' || Array.isArray(d) || typeof d.valid!=='boolean' || d.error || d.status==='error') throw new Error('License response not confirmed');
         if(d.valid===true){ key=k; try{localStorage.setItem(KEY,k);}catch(e){} setUnlocked(true); if(!quiet) $('unlockSub').textContent='Key confirmed. You can now create a report.'; }
         else{ setUnlocked(false); if(!quiet) $('unlockSub').textContent='Key invalid or expired.'; }
       }).catch(function(){ if(attempt!==validationAttempt) return; $('unlockSub').textContent='Key could not be checked. Please try again.'; })
-      .finally(function(){ if(attempt!==validationAttempt) return; if(btn){ btn.disabled=false; btn.textContent='Unlock'; } });
+      .finally(function(){ clearTimeout(timer); if(attempt!==validationAttempt) return; if(btn){ btn.disabled=false; btn.textContent='Unlock'; } });
   }
   var unlockBtn=$('proUnlock');
   if(unlockBtn) unlockBtn.addEventListener('click', function(){ validate(input&&input.value, false); });

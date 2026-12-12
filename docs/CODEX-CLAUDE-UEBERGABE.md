@@ -1,5 +1,48 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Audit-Lizenzprüfung nach hängender Anfrage wieder aufnehmen ·12.12.2026 morgens
+
+Neuer Ertragslauf auf isoliertem `codex/ertrag-1212-audit-frist` vom frisch gelesenen
+Main 8849e8127. Regeln, Übergaben und offene Arbeiten abgeglichen. PR3379 und PR3380
+sind übernommen und öffentlich bestätigt; ihre Race- und Antwortschutzregeln bleiben
+erhalten. Keine weitere Video-, Ads-, Shop- oder Kontoaktion aus diesem Auftrag.
+
+Neuer Originalbefund: Browsertransport oder JSON-Inhalt der Audit-Lizenzprüfung können
+ohne eigene Clientfrist hängen. Nach 120 Sekunden virtueller Browserzeit bleibt die
+manuelle Prüftaste deaktiviert; auch die stille Startprüfung endet nicht mit einem
+Störungshinweis. Die vorhandene achtsekündige Serverfrist schützt diesen Browserpfad
+nicht. Öffentliche DE/EN-Inlineclients am 12.12. um 06:02 UTC HTTP200 und bytegleich zum
+reproduzierten Original gelesen. Keine reale Anbieterstörung oder Kundenbetroffenheit
+daraus abgeleitet.
+
+Eine gemeinsame 15-Sekunden-Frist umfasst jetzt Abruf und Antwortinhalt, entsprechend
+dem vorhandenen Studio-Muster. Je Versuch eigener Controller und Timer; Promise.race
+beendet die Wartephase auch bei ignoriertem Abort. Timer werden vor dem Generation-Guard
+bereinigt, damit auch alte Versuche ihre eigene Frist entfernen. Knopf und Störungshinweis
+erlauben eine bewusste Wiederprüfung; keine automatische Wiederholung. Eingaben,
+gespeicherte Schlüssel und frühere bestätigte Freigaben bleiben bei Timeout erhalten.
+Verspätete Antworten verändern den neueren Zustand nicht. Backend, Reportcode, Preise,
+Checkout, Speicherschema und übriges HTML unverändert.
+
+GEMESSEN 824 Clientbedingungen in 118 Fällen grün, bisherige 486 Bedingungen erhalten.
+Identische Suite am Original: 696 grün, 128 Assertionfehler, 0 Laufzeitfehler. Kontrollen
+mit Antwort kurz vor Frist, gemeinsamer Transport-/Inhaltsfrist, Timerbereinigung,
+manueller Wiederaufnahme und späten gültigen/ungültigen Antworten enthalten. Bestehende
+Hype-Node-Schritte einschließlich 181 API-, 91 Liefer-, 523 Workbook- und 30 Webhookprüfungen
+lokal grün. Unabhängige Browser-, Review- und echte CI-Belege im zugehörigen PR frisch
+lesen. Kein echter Lizenz-, Modell-, Report-, Checkout- oder Kaufaufruf durch die Tests.
+
+Vorhandene Testsuite und Pfadfilter weitergenutzt; kein neuer Workflow oder Zeitplan.
+Regulären Merge, tatsächlichen Hauptseiten-Direct-Upload und öffentlichen DE/EN-Abgleich
+im zugehörigen PR prüfen; lokale Tests und ein grüner PR-Deploy-Skip sind kein Deployment.
+Private Rohbelege außerhalb Git. Bestehende CLAUDE-/Shared-Memory-Verweise erhalten,
+parallele Memory-Arbeit nicht überschrieben; Claude-Kenntnisnahme unbekannt.
+
+Wirtschaftlicher Bezug: ein hängender Lizenzabruf blockiert die manuelle Freischaltung
+nicht dauerhaft; mögliche vermiedene Zugangsstörungen und Supportnacharbeit.
+Finanzielle Wirkung nicht gemessen. Nächste getrennte Gegenprobe: hängende
+Report-Erstellung und bewusste Wiederaufnahme.
+
 ## Audit-Lizenzantwort: Störung von bestätigter Entscheidung unterscheiden ·12.12.2026
 
 Neuer Ertragslauf auf isoliertem `codex/ertrag-1212-audit` vom frisch gelesenen
