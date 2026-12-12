@@ -237,11 +237,12 @@
     var attempt=++validationAttempt;
     var btn=$('proUnlock'); if(btn&&!quiet){ btn.disabled=true; btn.textContent='Prüfe …'; }
     fetch('/api/pro-validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({license_key:k})})
-      .then(function(r){return r.json();}).then(function(d){
+      .then(function(r){ if(!r.ok) throw new Error('Lizenzprüfung fehlgeschlagen'); return r.json(); }).then(function(d){
         if(attempt!==validationAttempt) return;
-        if(d&&d.valid){ key=k; try{localStorage.setItem(KEY,k);}catch(e){} setUnlocked(true); }
+        if(!d || typeof d!=='object' || Array.isArray(d) || typeof d.valid!=='boolean' || d.error || d.status==='error') throw new Error('Lizenzantwort nicht bestätigt');
+        if(d.valid===true){ key=k; try{localStorage.setItem(KEY,k);}catch(e){} setUnlocked(true); if(!quiet) $('unlockSub').textContent='Schlüssel bestätigt. Du kannst jetzt einen Report erstellen.'; }
         else{ setUnlocked(false); if(!quiet) $('unlockSub').textContent='Schlüssel ungültig oder abgelaufen.'; }
-      }).catch(function(){ if(attempt!==validationAttempt) return; if(!quiet) $('unlockSub').textContent='Etwas ist schiefgelaufen. Bitte nochmal.'; })
+      }).catch(function(){ if(attempt!==validationAttempt) return; $('unlockSub').textContent='Schlüssel konnte nicht geprüft werden. Bitte erneut versuchen.'; })
       .finally(function(){ if(attempt!==validationAttempt) return; if(btn){ btn.disabled=false; btn.textContent='Freischalten'; } });
   }
   var unlockBtn=$('proUnlock');
