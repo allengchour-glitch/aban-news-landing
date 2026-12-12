@@ -39,9 +39,9 @@
  *  10. Ausgabe: Titel und Shopify-Fehlertexte sind Fremdtext und kommen als EINE Zeile heraus (`einzeilig`) — sonst erzeugte ein Titel «x\n::error …» eine Zeile, die GitHub Actions als
  *      Workflow-Befehl liest. Ein harter Schnitt in Titel/Beschreibung lässt kein halbes Emoji (einzelnes Surrogat) stehen.
  *   Text: Bindestriche im Wort bleiben («Press-on», «T-Shirt»); Gedankenstrich nur bei « - », «·», «–», «—»; Titel ≤ 60 Zeichen: « | LuxeStyle CH», sonst « | LuxeStyle»,
- *   sonst der ganze Titel allein, sonst am Wortende ohne hängendes Bindewort gekürzt («… Stiefeletten mit» → «… Stiefeletten»); Beschreibung ≤ 155 Zeichen mit der
- *   Vorlage von früher, wenn sie passt — sonst fällt zuerst der Rabattsatz weg, dann der Lieferhinweis.
- *   WELCOME10 GEMESSEN 19.10. aktiv (DiscountCodeBasic, bis 31.12.2027) → der Satz steht; läuft der Code aus, PROMO unten leeren.
+ *   sonst der ganze Titel allein, sonst am Wortende ohne hängendes Bindewort gekürzt («… Stiefeletten mit» → «… Stiefeletten»).
+ *   Beschreibung ≤ 155 Zeichen. Bei Platzmangel entfällt der Lieferhinweis. Die Vorlage ergänzt keinen Rabattcode.
+ *   Bestehende Beschreibungen und Rabattregeln bleiben unverändert.
  *
  * NACH DER PRÜFUNG (19.10., zwei unabhängige Prüfer, 9 Befunde): 12 absichtliche Sabotagen überlebten die ersten 41 Tests (Rücklesen des seo.title, Rücklese-ID, Form und ID der Gegenprobe,
  *   Sperr-Prüfer, Typ von hasNextPage, LIMIT mit Ablehnungen, Serien-Zähler, Netz-Retry, Eimer-Wartezeit, redirect:'error', «Unerwarteter Fehler» → Exit 1) — jede hat jetzt einen Test. Der
@@ -84,7 +84,6 @@ export const LIMIT_STANDARD = 120;
 const SEITE = 100, SEITE_ZEILE = 250;   // Produkte je Lese-Seite (Kosten gemessen 19.10.: 56 Punkte bei 100 mit media(first:3), 24 bei 250 ohne Medien; Eimer 2000, Nachlauf 100/s)
 export const RETRY_MAX = 4;       // 2 s, 4 s, 8 s, 16 s bei THROTTLED / HTTP 429 / 5xx — nur beim LESEN
 const ABLEHNUNG_SERIE_MAX = 5;    // so viele userErrors in Folge, dann stoppt die Schleife
-const PROMO = ' Jetzt –10% mit Code WELCOME10.';   // GEMESSEN 19.10.: Code ACTIVE bis 31.12.2027. Läuft er aus: leeren.
 
 // ── Text ───────────────────────────────────────────────────────────────────────────────────────────────
 const SUFFIX = ' | LuxeStyle CH', SUFFIX_KURZ = ' | LuxeStyle', TITEL_MAX = 60, BESCHR_MAX = 155;
@@ -111,7 +110,7 @@ export function mkSeo(title) {
   if (t.length > TITEL_MAX) t = base + SUFFIX_KURZ;
   if (t.length > TITEL_MAX) t = base.length <= TITEL_MAX ? base : zuWortende(base, TITEL_MAX - SUFFIX_KURZ.length) + SUFFIX_KURZ;   // ganzer Titel ohne Marke schlägt abgeschnittener Titel mit Marke
   const kopf = `${base} bei LuxeStyle – Schweizer Online-Shop`;
-  const stufen = [`${kopf}, Lieferung in die ganze Schweiz.${PROMO}`, `${kopf}, Lieferung in die ganze Schweiz.`, `${kopf}.`];
+  const stufen = [`${kopf}, Lieferung in die ganze Schweiz.`, `${kopf}.`];
   const d = stufen.find(s => s.length <= BESCHR_MAX) ?? zuWortende(`${base} bei LuxeStyle Schweiz`, BESCHR_MAX - 1) + '.';
   return { title: t, description: d };
 }
@@ -362,7 +361,7 @@ export async function selbsttest() {
   // Text-Kanarien
   const s1 = mkSeo('Relaxed-Fit Hoodie «Cosy» · Fell-Panel'), s2 = mkSeo('Ein sehr langes Produkt mit vielen weiteren Wörtern im Titel, damit alles gekürzt werden muss '.repeat(2));
   ok('Text: Bindestrich im Wort bleibt, « · » wird « – »', s1.title.startsWith('Relaxed-Fit Hoodie «Cosy» – Fell-Panel'), s1.title);
-  ok('Text: kurzer Titel behält « | LuxeStyle CH» und die Vorlage', s1.title.endsWith(SUFFIX) && s1.description.includes('Jetzt –10% mit Code WELCOME10.'));
+  ok('Kurzer Titel behält die Marke, die Beschreibung erhält keinen Rabattcode', s1.title.endsWith(SUFFIX) && s1.description.endsWith('Lieferung in die ganze Schweiz.') && !/WELCOME10|mit Code|Rabatt|Gutschein|\d\s*%/i.test(s1.description));
   ok('Text: langer Titel ≤ 60 mit Markenanhang, Beschreibung ≤ 155', s2.title.length <= 60 && /\| LuxeStyle( CH)?$/.test(s2.title) && s2.description.length <= 155, `${s2.title.length}/${s2.description.length}`);
   const halb = x => /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(x);
   const s3 = mkSeo('x'.repeat(48) + '😀' + 'y'.repeat(30)), s4 = mkSeo('x'.repeat(153) + '😀' + 'y'.repeat(30));
