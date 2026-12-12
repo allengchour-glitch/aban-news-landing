@@ -25,7 +25,6 @@ ENV: FIX=0|1 (Standard 1) · VOLL=1 (alles statt seit letztem Lauf) · CAP=Seite
 """
 import hashlib, json, os, re, subprocess, sys, time, datetime
 
-TOK = open('/tmp/cj_shop_token.txt').read().strip()
 URL = 'https://au3j0y-hq.myshopify.com/admin/api/2026-01/graphql.json'
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BERICHT = os.path.join(REPO, 'dropship/HEILVERSPRECHEN.md')
@@ -452,7 +451,12 @@ except Exception:  # pragma: no cover
 
 
 def gql(q, v=None):
-    a = ["curl", "-s", "--max-time", "90", "-X", "POST", URL, "-H", "X-Shopify-Access-Token: " + TOK,
+    # Die Textprüfung wird auch offline importiert. Erst eine echte Anfrage benötigt den Zugang.
+    with open('/tmp/cj_shop_token.txt') as quelle:
+        token = quelle.read().strip()
+    if not token:
+        raise RuntimeError("Shopify-Zugang fehlt")
+    a = ["curl", "-s", "--max-time", "90", "-X", "POST", URL, "-H", "X-Shopify-Access-Token: " + token,
          "-H", "Content-Type: application/json", "-d", json.dumps({"query": q, "variables": v or {}})]
     grund = "unbekannt"   # 22.09.: der Grund gehoert in die Fehlermeldung (Lehre 17.09., Regel «grund-verschluckt»)
     for versuch in range(5):
