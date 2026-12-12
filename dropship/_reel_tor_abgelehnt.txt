@@ -152,3 +152,4 @@ E04CACDA-54F3-4D0F-AF50-87E1F4E6159F	2026-12-10	schnitt 4: PRUEFUNG: Loop-Naht 3
 CJMY292989501AZ	2026-12-11	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 2411120121201627500	2026-12-11	schnitt 4: PRUEFUNG: Loop-Naht 12.36 > 1,3 x Referenz 9.45
 1402182360941858816	2026-12-11	schnitt 4: PRUEFUNG: Loop-Naht 8.11 > 1,3 x Referenz 4.11
+1787379486363758592	2026-12-12	schnitt 3: UNGEEIGNET: nur 4.8 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
