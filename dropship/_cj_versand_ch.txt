@@ -2633,3 +2633,12 @@ gid://shopify/Product/15499303944577	nicht-versendbar	Mildes Haarentfernungsspra
 gid://shopify/Product/15449426362753	ok	3-in-1 Magnethalterung für iPhone, Apple Watch & AirPods
 gid://shopify/Product/15493751243137	ok	UV-16PLUSpro Outdoor Funkgerät 10W
 gid://shopify/Product/16745061056903	ok	Magnetisches Konstruktions-Set 50-100 Teile
+gid://shopify/Product/15454104551809	ok	Mountainbike-Helm mit Magnet-Scheibe
+gid://shopify/Product/16603387953543	ok	Mini-Elektro-Luftpumpe mit Magnetlicht
+gid://shopify/Product/15480338776449	ok	Magnetische Handyhalterung mit Stativ
+gid://shopify/Product/15491888021889	ok	Magnetische Schwebe-Zahnbürste mit Nachtlicht
+gid://shopify/Product/16603352695175	ok	Magnetische Wandlampe mit kabellosem Aufladen
+gid://shopify/Product/16612711301511	ok	Magnetisches Bauchband
+gid://shopify/Product/15448843846017	nicht-versendbar	Magnetischer Messerhalter
+gid://shopify/Product/15510925967745	nicht-versendbar	Magnetische Bausteine Dinosaurier-Welt
+gid://shopify/Product/16752514531719	ok	Magnetisches Kühlschrankregal mit Stufen
