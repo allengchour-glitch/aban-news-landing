@@ -756,6 +756,34 @@
     "btc": 46876.62890625,
     "eth": 1448.0616455078125
    }
+  },
+  {
+   "stand": "2026-12-11",
+   "zeit": "2026-12-12T19:41:49+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 678,
+   "kosten_usd": 0.020722,
+   "stufe": "opus",
+   "eskaliert": {
+    "von": "claude-haiku-5-5",
+    "grund": "Haiku nur 0.50 sicher bei Bitcoin"
+   },
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Starker Abwärtstrend: −28,5 % unter dem 50-Tage-Schnitt, −36,6 % in 30 Tagen. Dagegen stehen Kapitulationssignale: Angst&Gier bei 5, MVRV 0,92 unter 1, Funding fast null, also keine überhebelten Longs. Nach dem Tief bei 43'018 hat sich der Kurs bei 46–50k stabilisiert. Die Schwankung von 87 % pro Jahr spricht gegen eine grössere Position. Ich halte das kleine Long unverändert und spare damit die Gebühr.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.05,
+    "begruendung": "Gleiches Bild wie bei BTC: tiefer Trendbruch, MVRV 0,77 klar unterbewertet, Bodenbildung bei 1'330–1'510. Das Funding ist leicht positiv, kostet aber kaum etwas. ETH ist relativ schwächer als BTC, deshalb bleibt die Position kleiner. Keine Änderung, damit keine Gebühr anfällt.",
+    "sicherheit": 0.25
+   },
+   "kommentar": "Extreme Angst und MVRV unter 1 sprechen für eine mögliche Bodenbildung. Der Trend zeigt aber klar nach unten und die Volatilität ist sehr hoch. Ich bleibe deshalb mit minimalen Longs dabei und erhöhe erst, wenn der Kurs nachhaltig über 50k (BTC) bzw. 1'510 (ETH) schliesst.",
+   "kurse": {
+    "btc": 46930.4453125,
+    "eth": 1448.6273193359375
+   }
   }
  ]
 }
