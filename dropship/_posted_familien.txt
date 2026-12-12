@@ -29,3 +29,4 @@
 2026-12-01T10:12:45.068Z	futter-haustier	bild
 2026-12-04T21:44:51.125Z	futter-haustier	karussell
 2026-12-08T00:19:21.190Z	futter-haustier	karussell
+2026-12-12T07:39:00.113Z	futter-haustier	karussell

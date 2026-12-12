@@ -1,12 +1,13 @@
 {
  "host": "vm",
- "stunde": "2026-12-12T04:00Z",
- "stand": "2026-12-12T04:21:22Z",
+ "stunde": "2026-12-12T07:00Z",
+ "stand": "2026-12-12T07:38:48Z",
  "fenster_min": 60,
- "summe": 75,
+ "summe": 93,
  "skripte": {
-  "cj_category_fill.mjs": 73,
-  "cj_video_reel_engine.mjs": 1,
-  "cj_varianten_wache.py": 1
+  "cj_category_fill.mjs": 88,
+  "cj_zahlung_offen.py": 2,
+  "cj_video_reel_engine.mjs": 2,
+  "cj_order_engine.py": 1
  }
 }
