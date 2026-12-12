@@ -195,3 +195,9 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Farben: Schwarz, Kaffee, Marineblau, Grün, Weinrot, Karomuster, Grau, …»
 - `16766343676295` · Gesichtspflege-Set mit Vitamin C · 5-teilig
   - «…Grössen: 100 ml, 100 ml, 30 ml, 50 ml und …»
+- `16778008396167` · Kleine Umhängetasche mit Metallschloss · 19 cm
+  - «…Farben: Schwarz oder …»
+- `16778008691079` · Kissenhülle aus Baumwoll-Canvas
+  - «…Grössen: 45 × 45 cm und 30 × 50 cm Modernes,…»
+- `16778599530887` · Schwarze Sportuhr für Herren, 10 mm
+  - «…Farben: Schwarz, Blau, Roségold Gehäuse‑Farben: Schwarz, Silber,…»
