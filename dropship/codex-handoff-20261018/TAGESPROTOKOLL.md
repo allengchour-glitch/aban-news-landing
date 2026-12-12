@@ -4862,3 +4862,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Fortura | #1059 in Shopify und zugehörige Mails geprüft. Lesenden Abgleich im bestehenden Lauf ergänzt und zurückgelesen. | Erfassung bestätigt, Versand offen. Keine Nachbestellung oder Mail. Zeiten 08/14/19 Uhr Zürich unverändert. |
 
 [LUXESTYLE_R420_20261212_SHOPIFY]
+
+### Nachtrag um 16.32 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| CJ-EU | Zwei Shopify-Kollektionen, Tags, vier DE-/FR-Weiterleitungen und Bestellcode geprüft. | Keine aktiven Treffer. Bestellroute ab CN. Aktueller EU-Bestand ohne CJ-Token unbekannt. |
+| Automation | [Einzelprüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/2638203118dc0b30cce3f7f90fd8b9c5f5b0aa2e/dropship/eu-lager-3011/EU-PROBE-1212.md) mit elf Offline-Tests gesichert. [CJ-EU] im bestehenden Auftrag ergänzt und zurückgelesen. | Laufzeiten unverändert. CJ-Liveprüfung offen. Kein EU-Lagerzeichen, keine Bestellung. |
+| Kaufweg | Am [6-in-1-Set](https://luxestyle.ch/fr/products/6-in-1-reinigungsset-fur-bluetooth-headsets-632832) vier fehlende FR-Felder ergänzt. Originalbilder, Preis, Variante und Kaufbutton geprüft. | DE/FR mobil HTTP 200, CHF 16.90, Variante 67737684214151. Keine Versandzusage. |
+
+[LUXESTYLE_R421_20261212_CJ_EU]

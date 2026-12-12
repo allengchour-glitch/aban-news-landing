@@ -1,3 +1,7 @@
+# R421 · CJ-Lager in der EU · 12.12.2026
+
+[Prüfhelfer und Einsatzgrenzen](https://github.com/allengchour-glitch/aban-news-landing/blob/2638203118dc0b30cce3f7f90fd8b9c5f5b0aa2e/dropship/eu-lager-3011/EU-PROBE-1212.md). Im Shop keine aktiven Artikel mit den geprüften EU-Tags. Beide alten EU-Links führen in DE und FR zur CH-Auswahl. Fracht und Auftrag im geprüften Bestellcode ab CN. Keine EU-Ausspielung. CJ-Laufzeitzugang hier nicht verfügbar. Fehlende Bestände nicht als null auslegen. [CJ-EU] im bestehenden Lauf gespeichert, keine Frequenzänderung. Als Erstes die Canvas-Variante 56156939714945 mit frischem Kurs und CJ-Zugang prüfen. Erst bei echtem Lager, belegter Versandroute und positiver Nettomarge weitergehen.
+
 # R420 · Shopify und Lieferabgleich · 12.12.2026
 
 Die Freigaben für die R418-/R419-Änderungen und die drei französischen Suchseiten sind umgesetzt. Frühere Entwürfe nicht erneut einspielen.

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 420,
-  "updatedAt": "2026-12-12T15:20:41Z",
+  "revision": 421,
+  "updatedAt": "2026-12-12T15:32:32Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90622,5 +90622,17 @@
     "wishlist": "DE und FR mobil 0 → 1 → 0, Rückweg in derselben Sprache",
     "shippingCheck": "LX1059 durch Fortura erfasst, Versand noch nicht belegt. Kein erneuter Einkauf. [LX1059] aktiv nachgelesen, Zeitplan unverändert.",
     "nextStep": "Versand bei Shopify und Fortura getrennt prüfen. Google-Suchstatus der drei FR-Seiten bei der nächsten passenden Prüfung abgleichen."
+  },
+  "addendum421": {
+    "id": "LUXESTYLE_R421_20261212_CJ_EU",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/2638203118dc0b30cce3f7f90fd8b9c5f5b0aa2e/dropship/eu-lager-3011/EU-PROBE-1212.md",
+    "date": "2026-12-12",
+    "testedOffline": 11,
+    "liveInventory": "unbekannt",
+    "engineOrigin": "CN",
+    "euLabelApproved": false,
+    "shopifyFr": "67737684214151",
+    "automation": "[CJ-EU] im bestehenden Auftrag aktiv und zurückgelesen, Ausführung offen",
+    "nextStep": "Bei verfügbarem CJ-Zugang zuerst 56156939714945 DE nach CH lesen. Vor einer Bewerbung Gebühren, reale Route und Lieferzeit prüfen. Keine Bestellung."
   }
 }
