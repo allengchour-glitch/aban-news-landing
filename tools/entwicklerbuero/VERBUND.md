@@ -8,7 +8,7 @@ Der geplante Büro-Lauf löst bereits eine neue Seitenveröffentlichung aus. Der
 
 ## Verkaufswege gegenprüfen
 
-Der Seitenbau prüft die HTML-Dateien im Ausgabeordner. Die Zentrale prüft die entsprechenden Quellen im Repository. Beide nutzen `verbund.pruefen`. Die Prüfung liest Seitenmerkmale, Konfigurationswerte und den öffentlichen Shop-Katalog. Sie ruft keine Anbieter auf und führt kein JavaScript aus. Der Befund „Einstieg im Quelltext gefunden“ belegt weder die Erreichbarkeit noch den Vertrag beim Zahlungsanbieter. Eine geänderte Struktur kann eine erneute Prüfung erfordern.
+Der Seitenbau prüft die HTML-Dateien im Ausgabeordner. Die Zentrale prüft die entsprechenden Quellen im Repository. Beide nutzen `verbund.pruefen`. Die Prüfung liest Seitenmerkmale, Konfigurationswerte und den öffentlichen Shop-Katalog, ohne Anbieter aufzurufen oder JavaScript auszuführen. Der Befund „Einstieg im Quelltext gefunden“ belegt weder die Erreichbarkeit noch den Vertrag beim Zahlungsanbieter. Eine geänderte Struktur kann eine erneute Prüfung erfordern.
 
 Abweichende und unlesbare Quellen erscheinen unter „Prüfen“ und erhalten in der Planung Vorrang vor den regulären Projektaufgaben. Nach der Korrektur bewertet der nächste reguläre Bau die Quellen erneut. Vorlagen ohne Befunde zeigen nur das Register. Das Projektbüro bleibt auch dann zuständig, wenn eine Fachrolle aus einem anderen Büro unterstützt.
 
