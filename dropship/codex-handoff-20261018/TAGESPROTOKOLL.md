@@ -4894,3 +4894,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Automatisierung | [SEO-Vorlage und Textkürzung](https://github.com/allengchour-glitch/aban-news-landing/commit/ca3f295dd59c3b4288cd9ca119d817b8b87b5f8a) im Arbeitszweig angepasst und nach dem Push erneut getestet. | 59 und 10 Tests sowie die Selbstprüfungen bestanden. Kein produktiver Lauf, keine Rabatt- oder Budgetänderung. |
 
 [LUXESTYLE_R423_20261212_MERCHANT_LIVE]
+
+### Nachtrag um 17.54 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shopify | 30 fehlende FR-Texte, Suchfelder und Auswahlwerte eingetragen und im Admin nachgelesen. Fünf Produktseiten öffentlich und mobil geprüft. | Live. Alle fünf weiterhin noindex. |
+| Ratgeber | Linkziele, Preise und die zwei Titelbilder geprüft. [DE- und FR-Entwürfe](https://github.com/allengchour-glitch/aban-news-landing/tree/d5eb84e9b1405a6ccc03922c0b2559a6f5385e21/dropship/codex-social/antwort/ratgeber-1212) mit je drei passenden Produkten vorbereitet. | Bestätigung offen. Keine Artikel geändert. Der Tassenlink führt in beiden Sprachen zum Editor, der teilweise deutsch bleibt. |
+| Suche | Drei gezielte URL-Prüfungen über Search Console. | Smartwatches mit Anruf Google unbekannt. Zwei FR-Geschenkseiten entdeckt und nicht indexiert. |
+| Automatisierung | [§29](https://github.com/allengchour-glitch/aban-news-landing/commit/ac7d224ed69758d9ccfa2bdbaa25d552a11bff9e) im bestehenden Auftrag ergänzt und zurückgelesen. [Preis- und Auswahlprüfungen](https://github.com/allengchour-glitch/aban-news-landing/commit/d5eb84e9b1405a6ccc03922c0b2559a6f5385e21) nach GitHub-Upload erneut getestet. | Auftrag aktiv um 08, 14 und 19 Uhr Zürich. 44 Tests bestanden. Code im Arbeitszweig, produktive Ausführung offen. Nächster unabhängiger Schritt ist SEO-JEANS. |
+
+[LUXESTYLE_R424_20261212_SEO_KAUFWEG]

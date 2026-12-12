@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 423,
-  "updatedAt": "2026-12-12T16:26:24Z",
+  "revision": 424,
+  "updatedAt": "2026-12-12T16:54:30Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90788,5 +90788,129 @@
       "cabinetDE": "Faltbarer Campingschrank mit Tischplatte und zwei Ablagefächern. Er misst 40 × 40 × 58 cm und ist in Schwarz, Armeegrün und Beige erhältlich."
     },
     "nextStep": "Blau höher aufgelöst und Grau farbtreu belegen. Bestätigungen zum Wickel und zum Suchtext 15493190222209 prüfen. Vergleichsfenster wie R422. Keine erneute IndexNow-Meldung für dieselben Änderungen."
+  },
+  "addendum424": {
+    "id": "LUXESTYLE_R424_20261212_SEO_KAUFWEG",
+    "date": "2026-12-12",
+    "shop": "luxestyle.ch",
+    "task": "SEO-KAUFWEG",
+    "products": [
+      {
+        "product": "16615376978311",
+        "variant": "67666288312711",
+        "chf": "24.90",
+        "url": "https://luxestyle.ch/products/damen-overall-mit-pailletten-und-gurtel-608900?variant=67666288312711",
+        "tracked": false,
+        "policy": "CONTINUE",
+        "publicFR": "https://luxestyle.ch/fr/products/damen-overall-mit-pailletten-und-gurtel-608900",
+        "robots": "noindex, follow"
+      },
+      {
+        "product": "15510311272833",
+        "variant": "56159354487169",
+        "chf": "29.90",
+        "url": "https://luxestyle.ch/products/armelloser-halterneck-jumpsuit-fur-damen-620400?variant=56159354487169",
+        "tracked": false,
+        "policy": "CONTINUE",
+        "publicFR": "https://luxestyle.ch/fr/products/armelloser-halterneck-jumpsuit-fur-damen-620400",
+        "robots": "noindex, follow"
+      },
+      {
+        "product": "16778001187207",
+        "variant": "68480140771719",
+        "chf": "16.90",
+        "url": "https://luxestyle.ch/products/kartenetui-aus-echtem-leder-621900?variant=68480140771719",
+        "tracked": false,
+        "policy": "CONTINUE",
+        "publicFR": "https://luxestyle.ch/fr/products/kartenetui-aus-echtem-leder-621900",
+        "robots": "noindex, follow"
+      },
+      {
+        "product": "15422823465345",
+        "variant": "55777979629953",
+        "chf": "22.90",
+        "url": "https://luxestyle.ch/products/keramik-tasse-selbst-gestalten?variant=55777979629953#lspod-start",
+        "tracked": true,
+        "policy": "CONTINUE"
+      },
+      {
+        "product": "15499490951553",
+        "variant": "56104938733953",
+        "chf": "18.90",
+        "url": "https://luxestyle.ch/products/mobil-portable-ladestation-639900?variant=56104938733953",
+        "tracked": false,
+        "policy": "CONTINUE",
+        "publicFR": "https://luxestyle.ch/fr/products/mobil-portable-ladestation-639900",
+        "robots": "noindex, follow"
+      },
+      {
+        "product": "15506447434113",
+        "variant": "56141432881537",
+        "chf": "23.90",
+        "url": "https://luxestyle.ch/products/jumpsuit-mit-bindedetail-636500?variant=56141432881537",
+        "tracked": false,
+        "policy": "CONTINUE",
+        "publicFR": "https://luxestyle.ch/fr/products/jumpsuit-mit-bindedetail-636500",
+        "robots": "noindex, follow"
+      }
+    ],
+    "translationFR": {
+      "additive": 30,
+      "adminVerified": 30,
+      "publicVerified": 5,
+      "search": "noindex unverändert"
+    },
+    "draftOnly": {
+      "url": "https://github.com/allengchour-glitch/aban-news-landing/tree/d5eb84e9b1405a6ccc03922c0b2559a6f5385e21/dropship/codex-social/antwort/ratgeber-1212",
+      "approval": "Artikelbestätigung offen. Titelbilder nur bei entsprechendem Umfang ersetzen.",
+      "articles": [
+        {
+          "task": "SEO-JUMP",
+          "id": "gid://shopify/Article/1015841194375",
+          "slug": "jumpsuits-damen-kaufen-guide",
+          "issue": "Fünf falsche Ziele, Baby-Titelbild und gekappte Suchbeschreibung.",
+          "draftDistinctTargets": 3
+        },
+        {
+          "task": "SEO-30",
+          "id": "gid://shopify/Article/1002368401793",
+          "slug": "geschenke-unter-30-franken-2026",
+          "issue": "Rouge CHF 38.90, Wallet verweist auf Kategorie, Titelbild bisheriges Modell.",
+          "draftDistinctTargets": 3
+        }
+      ]
+    },
+    "inspection": {
+      "/collections/smartwatches-anruf": "Google unbekannt",
+      "/fr/pages/weihnachtsgeschenke-last-minute": "Entdeckt, nicht indexiert",
+      "/fr/pages/last-minute-geschenkideen-2026": "Entdeckt, nicht indexiert"
+    },
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "readback": "active",
+      "hoursZurich": [
+        8,
+        14,
+        19
+      ],
+      "section": 29,
+      "plan": "https://github.com/allengchour-glitch/aban-news-landing/commit/ac7d224ed69758d9ccfa2bdbaa25d552a11bff9e"
+    },
+    "branchOnly": {
+      "commit": "https://github.com/allengchour-glitch/aban-news-landing/commit/d5eb84e9b1405a6ccc03922c0b2559a6f5385e21",
+      "seoTests": 32,
+      "priceTests": 12,
+      "titleCases": 28,
+      "selfTests": 8,
+      "production": "unbestätigt"
+    },
+    "pending": [
+      "SEO-30",
+      "SEO-JUMP",
+      "SEO-JEANS",
+      "SEO-HOODIE",
+      "SEO-SHIRT"
+    ],
+    "nextStep": "Vorliegende Freigaben prüfen. Bei offenem Ratgeberentscheid SEO-JEANS zuerst. R422 und R423 erhalten. Tagesabruf und Kontrollgruppe erhalten. Nur für belegte Änderungen vom 12.12. CH-Fenster 05.–11.12. mit 13.–19.12. bei vollständigen Daten vergleichen. Keine Änderung am noindex."
   }
 }
