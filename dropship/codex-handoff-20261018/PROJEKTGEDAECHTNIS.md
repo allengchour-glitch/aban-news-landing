@@ -1,3 +1,9 @@
+# R427 · Kaufweg und Kaufwache am 12.12.2026
+
+- **KAUFZIEL_20261212** · ACTIVE. Lückenlos von nach 12.59.23 UTC bis 20.35.53 UTC keine Bestellung. Nächster regulärer Lauf 13.12. um 08.00 Uhr Zürich. Zeitplan unverändert.
+- **SEO-HOODIE, SEO-SHIRT** · [R427](https://github.com/allengchour-glitch/aban-news-landing/blob/ceb94cec66b17a29a656b5966e72eef192fa1bfe/dropship/codex-social/antwort/kaufweg-1212-r427/README.md) enthält die fünf geprüften Entwürfe samt Varianten, 15 Setpreisfällen und separatem Vorschlag für falsche Vorschaubilder. Für die konkrete Liste steht die Antwort zur Bestätigung durch Shopify aus. Bei einer Antwort im Chat gegenprüfen. Keine Wiederholung der Frage, keine Theme-Freigabe. Der vorgeschlagene FR-Text am Kaufknopf aus R423 gehört nicht dazu.
+- Keine Änderung in Shopify, Metricool oder Ads. Nächster Schritt bei fehlender Bestätigung gemäss [SEO-KAUFWEG](SEO-KAUFWEG.md) eine neue belegte Hürde aus dem Tagesabruf auswählen. Vorhandene Entscheidungen und übrige Aufgaben aus R426 bleiben bestehen.
+
 # R426 · Fototasse und bestehende Automation, 12.12.2026
 
 - **FOTOTASSE-CH** · [DE und FR](https://github.com/allengchour-glitch/aban-news-landing/blob/46d10c81ffdcc44386d4fe4cd78dadb278aedcbe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md) bei 15427282633089 auf 6.4.0-tasse.1 mit Schutz gegen falsche Grössen umgestellt. Nur je eine Skriptzeile. Gegenprobe von vier Seiten und Wiederherstellung nach simuliertem Ladefehler bestanden. Das andere Produkt aus R425 und sein Henkelhinweis sind davon unabhängig.

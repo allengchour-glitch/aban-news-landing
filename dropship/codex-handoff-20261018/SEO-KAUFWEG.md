@@ -24,3 +24,11 @@ Diese Liste ergänzt den bestehenden Auftrag. Alle Eigentümergrenzen, Tageslimi
 | SEO-SHIRT | [Damen-T-Shirts](https://luxestyle.ch/blogs/ratgeber/t-shirts-kaufen-damen-ratgeber) | Zwei Links führen zu ausdrücklich als Herren-Langarmshirts bezeichneten Produkten. Vor einer Korrektur passende Damen-T-Shirts prüfen. |
 
 Bei den fünf Prüfungen jeweils vom neuesten Beleg ausgehen. Der frühere Parfumverdacht beruhte nur auf einer älteren Erzeugungsliste und ist durch die aktuellen Linknamen nicht bestätigt. Nach belegter Erledigung keine Wiederholung ohne neuen Befund.
+
+## R427 · Gemischte Angebote mit Einzelteilen und Sets
+
+Bei einer Preisangabe für ein Set muss eine kaufbare Auswahl mit genau diesem Lieferumfang den Preis belegen. Prüfe auch die Varianten, wenn nur «ab» vor dem Betrag steht. Vergleiche Beschriftung, Variantenfoto, gewählte Grösse, CHF-Preis und Formular-ID. Bei gleichem Preis können zwei verschiedene Artikel zur Wahl stehen. Die Meta-Angabe og:image separat vom ersten Bild der Produktgalerie prüfen. Unklare Zuordnung bleibt offen. Nie den Preis eines anderen Artikels einsetzen.
+
+Für **SEO-HOODIE** beim nächsten fälligen Nachtest von 15493919900033 den [lokalen Test](https://github.com/allengchour-glitch/aban-news-landing/blob/ceb94cec66b17a29a656b5966e72eef192fa1bfe/dropship/codex-social/antwort/kaufweg-1212-r427/setpreis.py) und [Bildbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ceb94cec66b17a29a656b5966e72eef192fa1bfe/dropship/codex-social/antwort/kaufweg-1212-r427/bildbeleg.json) nach [Anleitung](https://github.com/allengchour-glitch/aban-news-landing/blob/ceb94cec66b17a29a656b5966e72eef192fa1bfe/dropship/codex-social/antwort/kaufweg-1212-r427/README.md) mit den ohnehin gelesenen aktuellen Daten nutzen. Der Test ist auf dieses Modell beschränkt. Geänderte Bilder vor einer neuen Zuordnung ansehen. Keine Änderung der Abruffrequenz. Die neue Prüfung läuft im bestehenden Arbeitsschritt, kein separater Dienst.
+
+**SEO-SHIRT** hat zwei belegte Ersatzziele. Für beide Ratgeber und die drei Produkte die fünf Vorschläge aus R427 bei vorliegender Entscheidung erneut mit den aktuellen Daten abgleichen. Den separaten Theme-Vorschlag zur Linkvorschau nicht mit den fünf Inhaltskorrekturen veröffentlichen.

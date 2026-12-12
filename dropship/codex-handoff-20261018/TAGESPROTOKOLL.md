@@ -4929,3 +4929,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Google Ads | Ziel 7840141331, automatische Kennzeichnung, Kaufpixel und Nachweise für Schweizer Stückkosten geprüft. | Ziel aktiv, Pixel v1. Dynamischer CHF-Kauf und Kontokosten beider Tassen unbelegt. Nur Tagesbudgets bei Neuanlagen über Hypd und Windsor. Keine Werbeänderung. |
 
 [LUXESTYLE_R426_FOTOTASSE_20261212]
+
+### Nachtrag R427 · Kaufweg am Abend
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261212 | Im verifizierten Shop 94368563585 das vollständige Fenster nach 13.59.23 Uhr bis 21.35.53 Uhr Zürich geprüft. Bestehenden Auftrag zurückgelesen. | Keine neue Bestellung im Fenster. Kaufwache aktiv. Nächster bestehender Termin am 13.12. um 08.00 Uhr Zürich. |
+| SEO-HOODIE, SEO-SHIRT | 90 Preppy-Varianten, 15 Variantenfotos, zwei Damen-Shirts und die öffentlichen DE-/FR-Seiten geprüft. [Fünf Vorschläge](https://github.com/allengchour-glitch/aban-news-landing/blob/ceb94cec66b17a29a656b5966e72eef192fa1bfe/dropship/codex-social/antwort/kaufweg-1212-r427/README.md) mit Wickel und Campingschrank gesichert. | CHF 27.90 gilt nur für Einzelteile in XS. Zwei irreführende Setpreise. Im T-Shirt-Entwurf 2 von 2 passende Ziele, bisher 0 von 5 bestätigt. 18 mobile Ansichten lokal geprüft. Einzelbestätigung zur Liste ausstehend, keine Shopify-Änderung. |
+| Automatisierung | [Prüfung der Setpreise](SEO-KAUFWEG.md) in der bestehenden Arbeitsliste ergänzt. Variantenfoto für Linkvorschauen lokal korrigiert und getestet. | 15 Fälle zur Preisprüfung und 16 zum Bild bestanden. Die Hose zeigt beim Teilen einen Hoodie. Theme unverändert. Keine Kampagne, Kosten, Kundenkontakte oder Bestellungen ausgelöst. |
+
+[LUXESTYLE_R427_KAUFWEG_20261212]

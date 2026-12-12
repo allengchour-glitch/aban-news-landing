@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 426,
-  "updatedAt": "2026-12-12T20:20:14Z",
+  "revision": 427,
+  "updatedAt": "2026-12-12T20:35:53Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91119,5 +91119,103 @@
       ]
     },
     "nextStep": "Einmal täglich FOTOTASSE.md anwenden. Bei Änderung Befund melden. Kein automatischer Start. Sonstige Aufgaben wie R425."
+  },
+  "addendum427": {
+    "date": "2026-12-12",
+    "updatedAt": "2026-12-12T20:35:53Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/ceb94cec66b17a29a656b5966e72eef192fa1bfe/dropship/codex-social/antwort/kaufweg-1212-r427/README.md",
+    "KAUFZIEL_20261212": {
+      "taskId": "KAUFZIEL_20261212",
+      "status": "ACTIVE",
+      "createdAfter": "2026-12-12T12:59:23Z",
+      "checkedThrough": "2026-12-12T20:35:53Z",
+      "windowComplete": true,
+      "qualifiedOrder": null,
+      "automation": "6ad336cc3a388191bc05642ef858af99",
+      "scheduleUnchanged": true,
+      "ordersInWindow": 0
+    },
+    "shop": "luxestyle.ch",
+    "brandId": "6227837",
+    "scope": "Chat, keine zusätzliche Automation",
+    "approval": "Konkrete Liste angefragt, offen",
+    "shopifyWrites": 0,
+    "articleChecks": {
+      "SEO-HOODIE": {
+        "id": "1015890444679",
+        "previousUniqueProductTargets": 4,
+        "previousMisleadingSetPrices": 2,
+        "verifiedSetPriceLinksBefore": 0,
+        "proposedUniqueProducts": 1,
+        "proposedDirectVariants": 3,
+        "proposedSetLinks": 1
+      },
+      "SEO-SHIRT": {
+        "id": "1015785816455",
+        "previousUniqueProductTargets": 5,
+        "confirmedBefore": 0,
+        "proposedConfirmed": 2
+      }
+    },
+    "targets": [
+      {
+        "product": "15493919900033",
+        "id": "56080812999041",
+        "price": "28.90",
+        "href": "/products/hoodie-set-mit-geradem-bein-im-preppy-stil-609200?variant=56080812999041"
+      },
+      {
+        "product": "15493919900033",
+        "id": "56080811032961",
+        "price": "39.90",
+        "href": "/products/hoodie-set-mit-geradem-bein-im-preppy-stil-609200?variant=56080811032961"
+      },
+      {
+        "product": "15493919900033",
+        "id": "56080813785473",
+        "price": "28.90",
+        "href": "/products/hoodie-set-mit-geradem-bein-im-preppy-stil-609200?variant=56080813785473"
+      },
+      {
+        "product": "15503164506497",
+        "id": "56123446165889",
+        "price": "20.90",
+        "href": "/products/locker-sitzendes-ramie-t-shirt-mit-fledermausa-624300?variant=56123446165889"
+      },
+      {
+        "product": "15500261785985",
+        "id": "56107210211713",
+        "price": "25.90",
+        "href": "/products/schwarzes-vintage-puffarmel-t-shirt-607900?variant=56107210211713"
+      },
+      {
+        "product": "16592643817863",
+        "id": "66048961905031",
+        "price": "16.90",
+        "href": "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961905031"
+      },
+      {
+        "product": "16592643817863",
+        "id": "66048961970567",
+        "price": "22.90",
+        "href": "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961970567"
+      },
+      {
+        "product": "15493190222209",
+        "id": "68462115127687",
+        "price": "79.90",
+        "href": "/products/faltbarer-outdoor-campingschrank-mit-tisch-602400?variant=68462115127687"
+      }
+    ],
+    "evidence": {
+      "variants": 90,
+      "photos": 15,
+      "localMobileViews": 18,
+      "priceTests": 15,
+      "liquidTests": 16,
+      "themePublished": false,
+      "themeBase": "4059cb2855cb4d2cb167371ba604803e"
+    },
+    "nextStep": "13.12. 08.00 Zürich. Kaufwache und SEO-KAUFWEG.md im bestehenden Lauf. Bei Zustimmung frische Einzelprüfung und Diff. Kein Theme- oder Ads-Start."
   }
 }
