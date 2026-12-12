@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-12 12:10 UTC, Stand 2026-12-12 16:20 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-12 12:10 UTC, Stand 2026-12-12 16:52 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **12'648**
-- Optionen mit englischen Werten (Kandidaten): 544
+- Produkte gesehen: **15'023**
+- Optionen mit englischen Werten (Kandidaten): 650
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'432
+- Werte mit unbekanntem Wort (unverändert): 1'852
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 20
-- übersprungen «kleidungsstueck-im-wert»: 14
+- übersprungen «kollision-nach-uebersetzung»: 23
+- übersprungen «kleidungsstueck-im-wert»: 15
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -50,6 +50,9 @@
 - `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
 - `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
 - `15454132371841` [Farbe] mid-rise-flared-jeans-629100: Medium Blue → Mittelblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
+- `15455729582465` [Farbe] sonnenschutzpullover-mit-kragen-und-kurzarmel-629700: Mustard Yellow → Senfgelb
+- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -80,5 +83,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 75, `powder` 38, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `plush` 22, `chain` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `line` 18, `size` 17, `⟨satzbau:praeposition⟩` 17, `one` 17, `degrees` 17, `carbon` 17, `tea` 16, `four` 16, `cherry` 16, `pin` 15, `tc` 15, `to` 14, `rain` 14, `blossom` 13, `shell` 13, `elegant` 13, `cup` 13, `titanium` 12, `sunflower` 12, `ball` 11, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `of` 10, `the` 10, `fiber` 10, `ding` 10, `milk` 9, `hot` 9, `insert` 9, `deep` 9, `cocoa` 9, `promax` 9, `data` 9, `full` 8, `gun` 8, `glittering` 8, `waist` 8, `rope` 8, `soft` 8, `stone` 8, `sport` 8, `button` 8, `basic` 8, `⟨satzbau:nomen-nomen⟩` 7, `fog` 7
+`⟨satzbau:adjektiv-vor-nomen⟩` 98, `powder` 66, `chain` 38, `tc` 31, `cherry` 26, `high` 24, `plush` 24, `end` 23, `eyelashes` 23, `opp` 22, `deer` 20, `of` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `four` 18, `blossom` 18, `line` 18, `size` 17, `⟨satzbau:praeposition⟩` 17, `one` 17, `degrees` 17, `carbon` 17, `tea` 16, `elegant` 16, `lotus` 16, `pin` 15, `strawberry` 15, `rabbit` 14, `shell` 14, `to` 14, `the` 14, `rain` 14, `cup` 13, `ball` 12, `snake` 12, `dragon` 12, `waist` 12, `titanium` 12, `sunflower` 12, `elastic` 12, `mouth` 12, `⟨satzbau:adjektivfolge⟩` 11, `deep` 11, `avocado` 11, `festive` 11, `color` 10, `hat` 10, `fiber` 10, `ding` 10, `basic` 10, `milk` 9, `hot` 9, `zircon` 9, `insert` 9, `root` 9
 
