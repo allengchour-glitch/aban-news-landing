@@ -2605,3 +2605,13 @@ gid://shopify/Product/15448873009537	nicht-versendbar	Magnetischer Digitaler Dik
 gid://shopify/Product/15510957326721	ok	Magnetische Herrenuhr mit Levitation
 gid://shopify/Product/15450840203649	ok	Schwebender Bonsai-Topf mit Magnet-Levitation
 gid://shopify/Product/16741399265671	ok	Magnetische USB-Nachtlichtlampe für Schlafzimmer
+gid://shopify/Product/16794601750919	nicht-versendbar	Faltbare HD-Luftbild-Drohne
+gid://shopify/Product/16789767258503	ok	Outdoor-Lautsprecher mit Powerbank & Taschenlampe
+gid://shopify/Product/16798260658567	ok	Adapter für Akku-Werkzeuge
+gid://shopify/Product/16744852619655	ok	Magnetisches Aufhängungs-Nachtlicht aus Holz
+gid://shopify/Product/15493809668481	nicht-versendbar	Magnetischer Messerhalter aus Bambus und Acryl
+gid://shopify/Product/16743125352839	ok	Magnetische Levitation-Glühbirne
+gid://shopify/Product/15493851054465	ok	Tattoo Model Sauerstoff-Injektions-Spray
+gid://shopify/Product/16778294624647	ok	Messerhalter mit Magnet aus Edelstahl
+gid://shopify/Product/15449120670081	nicht-versendbar	Magnetischer Thermovorhang für Türen
+gid://shopify/Product/15524926325121	nicht-versendbar	Magnetischer Messerhalter aus Holz
