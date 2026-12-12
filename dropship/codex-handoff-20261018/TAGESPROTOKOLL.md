@@ -4817,3 +4817,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | KAUFZIEL_20261212 | Die neue Kaufprüfung in den bestehenden Auftrag aufgenommen und nur das neue Zeitfenster in Shopify geprüft. | 13.59.23 bis 14.35.33 Uhr Zürich vollständig gelesen. Kein qualifizierter neuer Kauf in diesem Zeitraum. Die drei bestehenden Laufzeiten sind unverändert. |
 
 [LUXESTYLE_R416_20261212_WARENKORB]
+
+### Nachtrag um 14.57 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Social | Alle sechs Identitäten, die bisherigen drei Publikationen, das Zeitfenster bis Ende 19.12. und die bevorzugten Stunden von vier Kanälen geprüft. | Zwei Instagram-Beiträge und ein Facebook-Reel von heute bestätigt. TikTok, YouTube, Threads und Pinterest heute offen. 13.–19.12. alle sechs Kanäle offen. Keine eigenen Posts. |
+| Bio-Regal | Die fehlende Nachtlampe und den Futternapf in der manuellen Kollektion 756379189639 ergänzt. Job und alle vier öffentlichen Profilwege bis zum Kaufknopf kontrolliert. | Live. 49 Produkte, ursprüngliche 47 in gleicher Reihenfolge. Bei Dualband fehlt noch der gesicherte Bildabgleich. |
+| Wochenentwurf | Sieben Produktziele, Motive und Preise öffentlich geprüft. 34 frühere Pinterest-Bilder abgeglichen. Sechs Pins, ein Karussell und das Cascade-Drehbuch als Vorschau ausgearbeitet. | [Wochenplan](METRICOOL-WOCHE-20261213-R417.md). Erstaufnahme und Bildrechte offen. Keine Master-MP4. |
+| Reichweite | Die bestehende Automation um organische Follower, Speicherungen und geteilte Inhalte ergänzt und zurückgelesen. | Aktiv, gleiche Laufzeiten. Keine neuen Ausführungen oder Nachrichten ausgelöst. |
+| CJ | Faltbare Reisetaschen, Rührbecher und Drucker anhand zweier Abbildungen mit Shopmotiven verglichen. | Kein eindeutiger Bild- und SKU-Treffer. Einige Kandidaten mit rueckhol. Keine Käufe und keine Aufladung. |
+
+[LUXESTYLE_R417_20261212_METRICOOL]

@@ -1,3 +1,7 @@
+# R417 · Bio-Regal und Social · 12.12.2026
+
+[Wochenplan und Belege](METRICOOL-WOCHE-20261213-R417.md). Live stehen 16797819765127 und 16612740989319 im Bio-Regal vorn. Vier öffentliche Sprach- und Kanalzugänge geprüft. Alte 47 in gleicher Reihenfolge. Keine neue Publikation. Follower-Auswertung in den bestehenden Tagesabruf aufgenommen. Nächster Schritt ist die getrennte Prüfung der Motivrechte und des Ersteintrags für die Pins. Bei Cascade fehlen die drei Originale. Erst vor einem Write erneut Zeitplan, frühere Verwendung, Shop und Kanäle abgleichen. Bei der Futterstation Variantenfoto der beiden Dualband-SKUs prüfen.
+
 # R416 · Zahlungslogos und Kaufweg · 12.12.2026
 
 Im Warenkorb ist TWINT mit sieben weiteren Logos öffentlich sichtbar. Das Theme 214565814663 wurde nach Übernahme aller abweichenden Shop-Dateien ohne erzwungenes Überschreiben veröffentlicht. Beide Sprachfassungen der Tasche und des Projektors sind geprüft. Die Korrektur der Sticker-Bildleiste ist separat gespeichert. Den schwarzen Projektor erst nach Bildbeleg für CJ-CJTY169099802BY neu zuordnen. [Arbeitsstand für Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/63dff7f68b916c9b61b28cd8c4a3e96726a6ef5b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md)

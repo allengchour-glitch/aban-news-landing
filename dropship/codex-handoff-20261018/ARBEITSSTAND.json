@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 416,
-  "updatedAt": "2026-12-12T13:36:26Z",
+  "revision": 417,
+  "updatedAt": "2026-12-12T13:58:25Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90356,5 +90356,107 @@
       "deployed": false,
       "klaviyo": "UNAUTHORIZED"
     }
+  },
+  "addendum417": {
+    "id": "LUXESTYLE_R417_20261212_METRICOOL",
+    "date": "2026-12-12",
+    "source": "dropship/codex-handoff-20261018/METRICOOL-WOCHE-20261213-R417.md",
+    "proof": {
+      "observedAt": "2026-12-12T14:56:51+01:00",
+      "brandId": 6227837,
+      "zone": "Europe/Zurich",
+      "dates": [
+        "2026-12-12",
+        "2026-12-19"
+      ],
+      "scheduled": [],
+      "published": [
+        {
+          "id": 464929437,
+          "uuid": "-2478071874586722296",
+          "publication": "2026-12-12T08:42:00",
+          "network": "instagram",
+          "status": "PUBLISHED",
+          "url": "https://www.instagram.com/p/Dg1y3ssEeth/",
+          "autoPublish": true,
+          "draft": false
+        },
+        {
+          "id": 464987014,
+          "uuid": "4516552671470831953",
+          "publication": "2026-12-12T10:18:00",
+          "network": "instagram",
+          "status": "PUBLISHED",
+          "url": "https://www.instagram.com/reel/Dg19vwhzElZ/",
+          "autoPublish": true,
+          "draft": false
+        },
+        {
+          "id": 464987016,
+          "uuid": "-5591207454618793421",
+          "publication": "2026-12-12T10:18:00",
+          "network": "facebook",
+          "status": "PUBLISHED",
+          "url": "https://facebook.com/reel/1946600169839446",
+          "autoPublish": true,
+          "draft": false
+        }
+      ],
+      "topHours": {
+        "instagram": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "facebook": [
+          10,
+          10,
+          10,
+          12,
+          10,
+          10,
+          10
+        ],
+        "tiktok": [
+          10,
+          18,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "youtube": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    "shop": {
+      "collectionId": "756379189639",
+      "orderPreserved": 47,
+      "count": 49,
+      "addedAtFront": [
+        "16797819765127",
+        "16612740989319"
+      ],
+      "job": {
+        "id": "gid://shopify/Job/46c45363-364f-408f-8383-cb5dd4d59c60",
+        "done": true
+      },
+      "storefront": "4/4 DE/FR IG/TT"
+    },
+    "automation": "SOCIAL_WACHSTUM_1212, 08/14/19 Europe/Zurich unverändert",
+    "drafts": "6 Pins, Vergleichskarussell, 1 Cascade-Storyboard. Rechte und Register offen. Keine Veröffentlichung.",
+    "nextStep": "Rechte und Erstaufnahme abgleichen, Cascade-Originale prüfen und CJ-Bildzuordnung für Dualband belegen."
   }
 }
