@@ -1,6 +1,6 @@
-# Heilversprechen in Produkttexten — Stand 2026-12-11T21:41:34Z
+# Heilversprechen in Produkttexten — Stand 2026-12-12T19:08:31Z
 
-Geprüft: 3034 (Filter: `status:active updated_at:>2026-12-11T01:06:22Z`) · entschärft: 0 · offen: 7 · Schreibfehler: 0
+Geprüft: 3543 (Filter: `status:active updated_at:>2026-12-11T21:41:34Z`) · entschärft: 0 · offen: 7 · Schreibfehler: 0
 
 Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz in `ERSATZ` eintragen, nächster Lauf schreibt.
 
