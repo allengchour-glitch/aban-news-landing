@@ -103,3 +103,7 @@ Auftrag des Inhabers im Chat nach dem Vorschlag, die Korrektur zu veröffentlich
 [Belege und fünf konkrete Entwürfe](kaufweg-1212-r427/README.md). Keine Shopify-Änderung. Bei Preppy für CHF 27.90 nur Einzelteile in XS. Auf der öffentlichen Artikelseite steht der Preis zweimal für ein Set. In den neuen Beispielen öffnet sich jeweils Grösse M. Zwei geprüfte Damen-Shirts ersetzen im Entwurf die fünf unpassenden Empfehlungen. Suchtexte zum Wickel und Campingschrank sind vorbereitet.
 
 Der neue Setpreis-Test hat die bisherigen Fehler und die korrigierten Vorschläge unterschieden. Separater lokaler Theme-Vorschlag für das falsche Vorschaubild der blauen Hose. Keine Theme-Freigabe, keine Anzeige, keine erneute Anfrage für bereits geprüfte Entscheidungen.
+
+## R428 · 12.12.2026 · Vorauswahl und Variantenfotos
+
+[Die neue Fassung](kaufweg-1212-r428/README.md) ergänzt die fünf Entwürfe aus R427 mit anklickbaren Variantenfotos und den genauen Namen im Menü. Die beiden Artikel sind auf DE und FR lokal gegen die Shop-Styles geprüft. 50 Bildlinks in 20 Ansichten und die 16 öffentlichen Produktziele geprüft. Ein neuer lokaler Abgleich erkennt Abweichungen bei der Auswahl. Keine automatische Veröffentlichung, keine Änderung an Shopify, Preisen, Anzeigen oder Theme.

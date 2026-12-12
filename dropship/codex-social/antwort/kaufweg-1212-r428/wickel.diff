@@ -1,0 +1,42 @@
+--- wickel/shop
++++ wickel/entwurf
+@@ -1,11 +1,10 @@
+-[fr.title] Enveloppement d'huile de ricin réutilisable · Ventre & Cou
+-[fr.body_html] <p>L'enveloppement d'huile de ricin réutilisable simplifie l'application classique : imbiber l'insert en tissu d'huile de ricin, l'appliquer autour du ventre ou du cou et le fixer avec des boutons, des velcros ou un élastique. Ainsi, le tissu reste bien en place et vous n'avez pas besoin de film étirable ou de serviettes pour l'envelopper.</p>
+-[fr.body_html] <p>Les enveloppements abdominaux mesurent 24 × 48 cm. L'enveloppement pour le cou épouse la forme du cou. Les sets contiennent les deux ensemble : l'enveloppement abdominal et l'enveloppement pour le cou.</p>
+-[fr.body_html] <h3>Caractéristiques principales</h3><ul>
+-[fr.body_html] <li>Réutilisable au lieu de lingettes jetables</li>
+-[fr.body_html] <li>Trois types de fermeture au choix : boutons, velcros ou élastique</li>
+-[fr.body_html] <li>Enveloppement abdominal 24 × 48 cm, avec enveloppement pour le cou ou en set</li>
+-[fr.body_html] <li>Quatre couleurs : kaki, blanc, rose, noir (noir uniquement avec velcro, en set ou en enveloppement pour le cou)</li>
++[fr.title] Enveloppement pour huile de ricin, à l’unité ou en set
++[fr.body_html] <p><strong>Huile de ricin non incluse.</strong> Choisissez la couleur, puis la version. Vous pouvez commander un enveloppement pour le ventre, un pour le cou ou un set qui comprend les deux.</p>
++[fr.body_html] <h3>Comment choisir la version ?</h3>
++[fr.body_html] <ul>
++[fr.body_html] <li>« Enveloppement abdominal » correspond au modèle pour le ventre, de 24 × 48 cm.</li>
++[fr.body_html] <li>« Enveloppement pour le cou » correspond au modèle pour le cou seul.</li>
++[fr.body_html] <li>« Set ventre + cou » comprend les deux pièces.</li>
+ [fr.body_html] </ul>
+-[fr.body_html] <p><strong>L'huile de ricin n'est pas comprise.</strong> L'enveloppement nécessite de l'huile de ricin pure et pressée à froid.</p>
++[fr.body_html] <p>Pour le modèle noir à fermeture autoagrippante, choisissez « Enveloppement abdominal · Velcros » pour le ventre seul ou « Set ventre + cou · Velcros » pour les deux pièces.</p>
+ [fr.body_html] <div class="ls-produktdetails">
+@@ -13,10 +12,5 @@
+ [fr.body_html] <ul>
+-[fr.body_html] <li>
+-[fr.body_html] <strong>Matière:</strong> Tissu</li>
+-[fr.body_html] <li>
+-[fr.body_html] <strong>Taille de l'enveloppement abdominal :</strong> 24 × 48 cm</li>
+-[fr.body_html] <li>
+-[fr.body_html] <strong>Contenu de la livraison :</strong> 1 enveloppement (set : enveloppement abdominal et pour le cou), sans huile</li>
+-[fr.body_html] <li>
+-[fr.body_html] <strong>Poids :</strong> env. 95–170 g (selon le modèle)</li>
++[fr.body_html] <li>Fermeture abdominale selon le modèle et la couleur&nbsp;: boutons, bande autoagrippante ou élastique.</li>
++[fr.body_html] <li>Matière&nbsp;: tissu.</li>
++[fr.body_html] <li>Poids selon le modèle&nbsp;: environ 95 à 170 g.</li>
+ [fr.body_html] </ul>
+@@ -43,3 +37,3 @@
+ [fr.body_html] </div>
+-[fr.meta_title] Enveloppement d'huile de ricin Suisse : Ventre & Cou | LuxeStyle
+-[fr.meta_description] Enveloppe d'huile de ricin réutilisable pour le ventre et le cou – avec boutons, velcro ou bande élastique. 4 couleurs, expédition en Suisse.
++[fr.meta_title] Enveloppement pour huile de ricin, ventre ou cou | LuxeStyle
++[fr.meta_description] Choisissez un enveloppement réutilisable pour le ventre ou le cou, ou un set comprenant les deux. Huile de ricin non incluse.
