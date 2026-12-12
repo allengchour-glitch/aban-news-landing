@@ -1,0 +1,303 @@
+diff --git a/automation/cj_order_engine.py b/automation/cj_order_engine.py
+--- a/automation/cj_order_engine.py
++++ b/automation/cj_order_engine.py
+@@ -620,7 +620,7 @@
+         return re.sub(r"-\d+$", "", c) if c else "orderId " + str(o.get("orderId") or id(o))
+ 
+ 
+-def staemme_nach_anlage(nr, cjid, lesen=None):
++def staemme_nach_anlage(nr, cjid, lesen=None, merken=None):
+     """13.10.2026: CJ-Liste NACH createOrderV2 streng neu lesen → Menge der Auftrags-Staemme fuer LX<nr>, None = unlesbar.
+     Der eben angelegte Auftrag zaehlt immer mit (die Liste kann ihm hinterherhinken); er wird ueber cjOrderId/orderId
+     wiedererkannt, damit er nicht doppelt zaehlt. ≥ 2 Staemme = echtes Doppel → kein Zahl-Push."""
+@@ -634,6 +634,12 @@
+     c = str(cjid or "").strip().upper()
+     if c and c not in ids:
+         staemme.add(re.sub(r"-\d+$", "", c))
++    if merken and c and c in ids and len(eigene) == 1:
++        # Die schon geholte Liste belegt LX, CJ-ID und Status. Die Ampel kann sofort mitlesen.
++        try:
++            merken(eigene[0])
++        except Exception as exc:
++            print(f"    CJ-Watch nicht aktualisiert ({type(exc).__name__}), Ledger bleibt massgebend", flush=True)
+     return staemme
+ 
+ 
+@@ -675,7 +681,13 @@
+     return True
+ 
+ 
+-def main(host=None):
++def watch_anlage(auftrag):
++    # Der Automat muss auch laufen, wenn der Watch-Helfer noch nicht installiert ist.
++    from cj_order_stand import merke_anlage
++    merke_anlage(auftrag)
++
++
++def main(host=None, merken=watch_anlage):
+     if not token_pruefen():
+         return
+     server = ist_server(host)      # 13.10.2026: Server legt sofort an, Cloud erst nach CLOUD_WARTE_MIN
+@@ -848,7 +860,7 @@
+         print(f"    ✅ angelegt LX{nr} ({cjid}) — liegt im CJ-Warenkorb, zu zahlen ${gesamt:.2f}", flush=True)
+         # 13.10.2026 (Pruefer-Befund): vor dem Zahl-Push die CJ-Liste streng neu lesen. Zwei verschiedene Auftraege
+         # (Staemme) fuer LX<nr> = Doppel (beide Rechner gleichzeitig) → ⛔-Warnung OHNE Zahllink statt «bezahlen».
+-        staemme = staemme_nach_anlage(nr, cjid)
++        staemme = staemme_nach_anlage(nr, cjid, merken=merken)
+         if staemme is not None and len(staemme) >= 2:
+             print(f"    ⛔ DOPPELT bei CJ: LX{nr} hat {len(staemme)} Aufträge ({', '.join(sorted(staemme))}) — kein Zahl-Push", flush=True)
+             melde(f"LX{nr}-doppelt-angelegt", f"⛔ DOPPELT bei CJ: LX{nr} — NICHTS bezahlen",
+@@ -1166,6 +1178,7 @@
+             fall_server_lebt = fall[17] if len(fall) > 17 else True           # 08.12.2026: Vorgabe «Server lebt» → die Cloud wartet wie in allen älteren Fällen
+             fall_skus = list(fall_sku) if isinstance(fall_sku, (list, tuple)) else [fall_sku]   # … und Körbe mit mehreren Positionen
+             vorrang_aufrufe = []
++            watch_auftraege = []
+             lesungen, angelegt, pushes = [liste1, liste2, liste3], [], []
+ 
+             def fake_cj(path, body=None, einmal=False):
+@@ -1205,7 +1218,7 @@
+                 os.environ["CJ_VORRANG_WIEDERHOLT"] = "1"
+             try:
+                 with contextlib.redirect_stdout(log):
+-                    main(host=host)
++                    main(host=host, merken=watch_auftraege.append)
+             except Exception as ex:          # z. B. CJ-Liste öfter gelesen als erwartet → Fall gilt als FEHL
+                 log.write(f"\nAUSNAHME {type(ex).__name__}: {ex}")
+                 angelegt.append("AUSNAHME")
+@@ -1218,7 +1231,8 @@
+             else:
+                 push_ok = (len(pushes) == 1 and soll_push[0] in pushes[0][0] and bool(pushes[0][2]) == soll_push[1]
+                            and (soll_push[1] or "nicht" in pushes[0][1].lower() or "nichts" in pushes[0][0].lower()))
+-            ok = ((bool(angelegt) == soll_an) and len(angelegt) <= 1 and len(zeilen) <= 1
++            watch_soll = [EIGEN] if liste3 in (["LX1000", EIGEN], [EIGEN, VERW]) else []
++            ok = (watch_auftraege == watch_soll and (bool(angelegt) == soll_an) and len(angelegt) <= 1 and len(zeilen) <= 1
+                   and (ist_ledger is None if soll_ledger is None else (ist_ledger or "").startswith(soll_ledger))
+                   and soll_text in log.getvalue() and push_ok and len(vorrang_aufrufe) == (1 if fall_vorrang else 0))
+             fehler += not ok
+diff --git a/automation/cj_order_watch.py b/automation/cj_order_watch.py
+--- a/automation/cj_order_watch.py
++++ b/automation/cj_order_watch.py
+@@ -8,7 +8,7 @@
+ _sys_takt.path.insert(0, _os_takt.path.join(_os_takt.environ.get('REPO', '/home/user/aban-news-landing'), 'automation'))
+ from cj_takt import takt  # 21.09.: reservierte Startzeiten gegen CJs 1/s-Drossel
+ 
+-STATE = "dropship/_cj_order_watch_state.json"
++from cj_order_stand import lesen, speichere_abgleich
+ FERTIG = {"DELIVERED", "CLOSED", "CANCELLED"}
+ 
+ 
+@@ -32,13 +32,16 @@
+           "· CJ-Stand gewinnt:", n["LX1"]["status"], "· verschwundene CJ-Aufträge bleiben weg:", "LX9" not in n)
+     raise SystemExit(0 if ok and gegen else 1)
+ 
++alt = lesen()  # Als Vergleichsstand vor dem Netzabruf festhalten.
+ tok = json.load(open("/tmp/cj_token.json"))["accessToken"]
+ req = urllib.request.Request(
+     "https://developers.cjdropshipping.com/api2.0/v1/shopping/order/list?pageNum=1&pageSize=50",
+     headers={"CJ-Access-Token": tok})
+ takt()
+ d = json.loads(urllib.request.urlopen(req, timeout=45).read())
+-alt = json.load(open(STATE)) if os.path.exists(STATE) else {}
++liste = (d.get("data") or {}).get("list")
++if str(d.get("code")) != "200" or not isinstance(liste, list) or not liste:
++    raise SystemExit("CJ-Liste unklar, Watch-Stand bleibt erhalten")
+ neu, aenderungen = {}, []
+ # 30.09.2026 (#1020): Von Hand in der CJ-Konsole angelegte Auftraege tragen die Shopify-Nummer «#1020» statt «LX1020».
+ # Steht diese «#»-Nummer im Bestell-Ledger (Spalte 3), ist sie der ECHTE Auftrag, kein Schatten → mitverfolgen.
+@@ -47,7 +50,7 @@
+                if len(l.split("\t")) > 2 and l.split("\t")[2].strip().startswith("#")}
+ except OSError:
+     KONSOLE = set()
+-for o in d.get("data", {}).get("list", []):
++for o in liste:
+     n = (o.get("orderNum") or "").upper()
+     if not n.startswith("LX") and n not in KONSOLE:
+         continue  # Schatten-Einträge (#-Form) nie anfassen/melden — ausser von Hand angelegte (Ledger)
+@@ -58,11 +61,14 @@
+         n = f"{n}#{jetzt['tracking'][-4:]}"
+     neu[n] = jetzt
+     vorher = alt.get(n)
++    if vorher and vorher.get("aus_anlage"):
++        # Den ersten regulären Hinweis auch nach der Sofortübernahme genau einmal drucken.
++        vorher = None
+     if vorher and vorher != jetzt:
+         aenderungen.append(f"ÄNDERUNG {n}: {vorher['status']} → {jetzt['status']}"
+                            + (f" · Tracking {vorher['tracking'] or '–'} → {jetzt['tracking']}"
+                               if vorher["tracking"] != jetzt["tracking"] else ""))
+     elif not vorher and jetzt["status"] not in FERTIG:
+         aenderungen.append(f"NEU {n}: {jetzt['status']} · Tracking {jetzt['tracking'] or '–'}")
+-json.dump(behalte_manuell(alt, neu), open(STATE, "w"), indent=1)
++speichere_abgleich(alt, behalte_manuell(alt, neu))
+ print("\n".join(aenderungen) if aenderungen else "KEINE ÄNDERUNG")
+diff --git a/automation/cj_order_stand.py b/automation/cj_order_stand.py
+new file mode 100644
+--- /dev/null
++++ b/automation/cj_order_stand.py
+@@ -0,0 +1,67 @@
++"""Gemeinsamer lokaler Stand für Bestellautomat, Watcher und Bestell-Ampel."""
++import fcntl
++import json
++import os
++from contextlib import contextmanager
++from pathlib import Path
++from tempfile import NamedTemporaryFile
++
++STATE = Path("dropship/_cj_order_watch_state.json")
++
++
++def lesen(pfad=STATE):
++    try:
++        stand = json.loads(pfad.read_text(encoding="utf-8"))
++    except FileNotFoundError:
++        return {}
++    if not isinstance(stand, dict):
++        raise ValueError("CJ-Watch enthält kein Objekt")
++    return stand
++
++
++@contextmanager
++def gesperrt(pfad):
++    """Das Verzeichnis bleibt beim atomaren Ersetzen der Datei stabil."""
++    ordner = os.open(pfad.parent, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        fcntl.flock(ordner, fcntl.LOCK_EX)
++        yield
++    finally:
++        os.close(ordner)
++
++
++def _ersetzen(pfad, neu, einzelauftrag=False):
++    vorher = pfad.stat() if pfad.exists() else None
++    tmp = NamedTemporaryFile("w", encoding="utf-8", dir=pfad.parent, delete=False)
++    try:
++        with tmp:
++            json.dump(neu, tmp, indent=1)
++        if vorher:
++            os.chmod(tmp.name, vorher.st_mode & 0o777)
++            # Die Ampel misst am Änderungsdatum die Frische des vollständigen Abgleichs.
++            if einzelauftrag:
++                os.utime(tmp.name, ns=(vorher.st_atime_ns, vorher.st_mtime_ns))
++        os.replace(tmp.name, pfad)
++    finally:
++        Path(tmp.name).unlink(missing_ok=True)
++
++
++def speichere_abgleich(alt, neu, pfad=STATE):
++    with gesperrt(pfad):
++        if lesen(pfad) != alt:
++            raise RuntimeError("CJ-Watch wurde während des Abgleichs aktualisiert")
++        _ersetzen(pfad, neu)
++
++
++def merke_anlage(auftrag, pfad=STATE):
++    """Ein bestätigter neuer LX-Auftrag. Bestehende Einträge gehören dem Watcher."""
++    nummer = str(auftrag.get("orderNum") or "").strip().upper()
++    status = auftrag.get("orderStatus")
++    if not nummer.startswith("LX") or not nummer[2:].isdigit() or not isinstance(status, str) or not status.strip():
++        return
++    with gesperrt(pfad):
++        alt = lesen(pfad)
++        if any(k == nummer or k.startswith(nummer + "#") for k in alt):
++            return
++        zeile = {"status": status, "tracking": auftrag.get("trackNumber") or "", "aus_anlage": True}
++        _ersetzen(pfad, {**alt, nummer: zeile}, einzelauftrag=True)
+diff --git a/automation/test_cj_order_stand.py b/automation/test_cj_order_stand.py
+new file mode 100644
+--- /dev/null
++++ b/automation/test_cj_order_stand.py
+@@ -0,0 +1,95 @@
++"""Offline-Gegenproben für den CJ-Abgleich. Alle Testdateien liegen in einem Wegwerfverzeichnis."""
++import contextlib
++import io
++import json
++import os
++from pathlib import Path
++import runpy
++from tempfile import TemporaryDirectory
++import unittest
++from unittest.mock import patch
++
++from cj_order_stand import STATE, lesen, merke_anlage, speichere_abgleich
++
++WATCHER = Path(__file__).resolve().with_name("cj_order_watch.py")
++AUFTRAG = {"orderNum": "LX9001", "orderStatus": "UNPAID", "orderId": "SDTEST9001"}
++
++
++class WatchTest(unittest.TestCase):
++    def setUp(self):
++        temp = TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.addCleanup(os.chdir, os.getcwd())
++        os.chdir(temp.name)
++        STATE.parent.mkdir()
++        self.alt = {"#8001": {"status": "MANUELL_BESTELLT", "tracking": ""},
++                    "LX8002": {"status": "SHIPPED", "tracking": "test"}}
++        STATE.write_text(json.dumps(self.alt))
++
++    def test_ergaenzen(self):
++        vor = STATE.stat().st_mtime_ns
++        merke_anlage(AUFTRAG)
++        self.assertEqual(lesen(), {**self.alt, "LX9001": {"status": "UNPAID", "tracking": "", "aus_anlage": True}})
++        self.assertEqual(STATE.stat().st_mtime_ns, vor)
++
++    def test_keine_rueckstufung(self):
++        merke_anlage(dict(AUFTRAG, orderStatus="SHIPPED", trackNumber="neu"))
++        merke_anlage(AUFTRAG)
++        self.assertEqual(lesen()["LX9001"]["tracking"], "neu")
++
++    def test_kein_status_geraten(self):
++        for unklar in ({"orderNum": "#9001"}, {"orderStatus": None}, {"orderStatus": ""}):
++            merke_anlage(dict(AUFTRAG, **unklar))
++        self.assertEqual(lesen(), self.alt)
++
++    def test_konkurrierender_abgleich(self):
++        merke_anlage(AUFTRAG)
++        with self.assertRaises(RuntimeError):
++            speichere_abgleich(self.alt, {})
++        self.assertIn("LX9001", lesen())
++
++    def test_datei_kaputt(self):
++        STATE.write_text("{")
++        with self.assertRaises(ValueError):
++            merke_anlage(AUFTRAG)
++        self.assertEqual(STATE.read_text(), "{")
++
++    def test_schreibabbruch(self):
++        with patch("cj_order_stand.os.replace", side_effect=OSError("Abbruch")):
++            with self.assertRaises(OSError):
++                merke_anlage(AUFTRAG)
++        self.assertEqual(lesen(), self.alt)
++        self.assertEqual(list(STATE.parent.iterdir()), [STATE])
++
++    def watcher(self, antwort):
++        def oeffnen(pfad, *args, **kwargs):
++            if pfad == "/tmp/cj_token.json":
++                return io.StringIO('{"accessToken":"test"}')
++            raise FileNotFoundError(pfad)
++
++        log = io.StringIO()
++        with patch("builtins.open", oeffnen), patch("cj_takt.takt"), \
++                patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(antwort).encode())), \
++                contextlib.redirect_stdout(log):
++            runpy.run_path(str(WATCHER), run_name="__main__")
++        return log.getvalue()
++
++    def test_meldung_und_aenderung(self):
++        merke_anlage(AUFTRAG)
++        antwort = {"code": 200, "data": {"list": [AUFTRAG]}}
++        self.assertIn("NEU LX9001", self.watcher(antwort))
++        self.assertIn("KEINE ÄNDERUNG", self.watcher(antwort))
++        antwort["data"]["list"] = [dict(AUFTRAG, orderStatus="SHIPPED", trackNumber="XYZ")]
++        self.assertIn("ÄNDERUNG LX9001", self.watcher(antwort))
++        self.assertEqual(lesen()["LX9001"], {"status": "SHIPPED", "tracking": "XYZ"})
++        self.assertEqual(lesen()["#8001"], self.alt["#8001"])
++
++    def test_liste_unklar(self):
++        for antwort in ({"code": 429}, {"code": 200, "data": {"list": []}}):
++            with self.assertRaises(SystemExit):
++                self.watcher(antwort)
++            self.assertEqual(lesen(), self.alt)
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -17,6 +17,47 @@
 #
 # Nutzung: bash automation/engine_keepalive.sh   (idempotent, startet nur was fehlt)
 
+# zaehle <muster> — argv-basiert. Die eigene bash -c-Hülle hat argv1="-c" und matcht nie.
+zaehle() { ps -eo args --no-headers | awk -v s="$1" '$1=="bash" && index($0,s)' | wc -l; }
+
+# ⚠️ ZAEHLER UND TOETER MUESSEN DASSELBE MUSTER BENUTZEN (27.08.2026).
+# `zaehle` ist absichtlich lose (`index($0,s)`), weil der CJ-Wrapper seinen Namen per `exec`
+# verliert und nur noch als argv2 auftaucht. Fuer den Aufseher wurde damit GEZAEHLT, aber mit
+# einem strengen Muster (`$4 ~ /fixer_keepalive\.sh$/`) GETOETET — zwei Fragen, zwei Antworten.
+# Am 27.08. meldete der Zaehler «13 Instanzen → 12 beendet», waehrend nur EINE echte lief:
+# der lose Zaehler trifft jeden Prozess, in dessen Kommandozeile der Name irgendwo vorkommt.
+# Das ist die `pgrep -f`-Falle von Lehre 1 in neuer Verkleidung — diesmal nicht im eigenen
+# Aufruf, sondern in fremden Kindprozessen. Der Aufseher wird deshalb ueberall mit DEM
+# Muster gezaehlt, mit dem er auch beendet wird.
+# ⚠️ KORREKTUR ZUR ANNAHME VON HEUTE FRUEH: Nicht das lose Muster war schuld an
+# «13 Instanzen». Die Treffer sind ECHT — es sind aber keine zweiten Aufseher, sondern
+# FORKS DES EINEN. Bash forkt fuer jedes `( … & )` und jedes `$(…)` einen Subshell, und
+# ein Subshell BEHAELT die Kommandozeile des Elternprozesses. Belegt am 27.08.:
+#   PID 7846 SID 7846  ← der echte Aufseher
+#   PID 8033 SID 7846, PID 8246 SID 7846, … (13 weitere, alle SID 7846)
+# Alle haben PPID 1 (der Aufseher laeuft per setsid), sehen also aus wie eigenstaendige
+# Prozesse. Das alte Abraeumen hat damit die ARBEITENDEN Subshells des laufenden Aufsehers
+# erschlagen. Unterschieden wird jetzt an der SITZUNG: der per setsid gestartete Aufseher
+# ist Sitzungsfuehrer (pid == sid), seine Forks sind es nie.
+aufseher_pids() {
+  ps -eo pid,sid,etimes,args --no-headers \
+    | awk '$1==$2 && $4=="bash" && $5 ~ /fixer_keepalive\.sh$/ {print $3, $1}' | sort -n
+}
+zaehle_aufseher() { aufseher_pids | wc -l; }
+
+# Die Routine kann schon während der Vorbereitung auslaufen. Den Startzustand
+# sofort melden, das Ergebnis der Neustarts später getrennt ausgeben.
+stand_zeile() (
+  set -o pipefail
+  local runner aufseher
+  if runner=$(zaehle cj_runner) && aufseher=$(zaehle_aufseher); then
+    printf '%s: %s CJ-Runner, Aufseher=%s\n' "$1" "$runner" "$aufseher"
+  else
+    printf '%s: unklar (Prozessliste nicht lesbar)\n' "$1"
+  fi
+)
+stand_zeile STAND
+
 cd /home/user/aban-news-landing || exit 1
 REPO_AUTO=/home/user/aban-news-landing/automation
 REPO=$(dirname "$REPO_AUTO")   # 23.09.: Zeile 454 nutzte $REPO, ohne dass es je gesetzt war (cd "" = No-op, lief nur zufaellig im Repo)
@@ -225,34 +266,6 @@ fi
 if [ ! -s /tmp/_cjtok ] && [ -s /tmp/cj_token.json ]; then
   ( umask 077; python3 -c "import json;print(json.load(open('/tmp/cj_token.json'))['accessToken'],end='')" > /tmp/_cjtok 2>/dev/null ) || rm -f /tmp/_cjtok
 fi
-
-# zaehle <muster> — argv-basiert. Die eigene bash -c-Hülle hat argv1="-c" und matcht nie.
-zaehle() { ps -eo args --no-headers | awk -v s="$1" '$1=="bash" && index($0,s)' | wc -l; }
-
-# ⚠️ ZAEHLER UND TOETER MUESSEN DASSELBE MUSTER BENUTZEN (27.08.2026).
-# `zaehle` ist absichtlich lose (`index($0,s)`), weil der CJ-Wrapper seinen Namen per `exec`
-# verliert und nur noch als argv2 auftaucht. Fuer den Aufseher wurde damit GEZAEHLT, aber mit
-# einem strengen Muster (`$4 ~ /fixer_keepalive\.sh$/`) GETOETET — zwei Fragen, zwei Antworten.
-# Am 27.08. meldete der Zaehler «13 Instanzen → 12 beendet», waehrend nur EINE echte lief:
-# der lose Zaehler trifft jeden Prozess, in dessen Kommandozeile der Name irgendwo vorkommt.
-# Das ist die `pgrep -f`-Falle von Lehre 1 in neuer Verkleidung — diesmal nicht im eigenen
-# Aufruf, sondern in fremden Kindprozessen. Der Aufseher wird deshalb ueberall mit DEM
-# Muster gezaehlt, mit dem er auch beendet wird.
-# ⚠️ KORREKTUR ZUR ANNAHME VON HEUTE FRUEH: Nicht das lose Muster war schuld an
-# «13 Instanzen». Die Treffer sind ECHT — es sind aber keine zweiten Aufseher, sondern
-# FORKS DES EINEN. Bash forkt fuer jedes `( … & )` und jedes `$(…)` einen Subshell, und
-# ein Subshell BEHAELT die Kommandozeile des Elternprozesses. Belegt am 27.08.:
-#   PID 7846 SID 7846  ← der echte Aufseher
-#   PID 8033 SID 7846, PID 8246 SID 7846, … (13 weitere, alle SID 7846)
-# Alle haben PPID 1 (der Aufseher laeuft per setsid), sehen also aus wie eigenstaendige
-# Prozesse. Das alte Abraeumen hat damit die ARBEITENDEN Subshells des laufenden Aufsehers
-# erschlagen. Unterschieden wird jetzt an der SITZUNG: der per setsid gestartete Aufseher
-# ist Sitzungsfuehrer (pid == sid), seine Forks sind es nie.
-aufseher_pids() {
-  ps -eo pid,sid,etimes,args --no-headers \
-    | awk '$1==$2 && $4=="bash" && $5 ~ /fixer_keepalive\.sh$/ {print $3, $1}' | sort -n
-}
-zaehle_aufseher() { aufseher_pids | grep -c . ; }
 
 # ⚠️ EINE Routine fuer den Ersatz, von BEIDEN Zweigen benutzt (28.08.2026). Die sorgfaeltige
 # Fassung (warten bis der Alte wirklich weg ist, danach Gegenprobe und Nachfassen) stand nur
@@ -879,7 +892,7 @@ timeout 240 python3 "$REPO_AUTO/schaufenster_ampel.py" 2>/dev/null || echo "SCHA
 # 04.12.2026 (Betreiber «viel besser machen alles»): ChatGPT ist die GRÖSSTE Quelle echter Besucher (653 von 1'307 Sitzungen/30 T) — Trichter und die Lücke Kasse→Kauf
 # (mobil 18 % gegen 50 % der übrigen), höchstens alle 6 h neu gemessen (3 ShopifyQL-Abfragen), ⚠️ nur wenn der Verkehr einbricht. Bericht dropship/CHATGPT-KANAL.md.
 [ -f "$REPO_AUTO/chatgpt_kanal_messen.py" ] && { env -u SHOPIFY_CLIENT_ID -u SHOPIFY_CLIENT_SECRET SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null | tr -d '\n')" timeout 150 python3 "$REPO_AUTO/chatgpt_kanal_messen.py" 2>/dev/null || echo "CHATGPT: unklar (Messung abgebrochen)"; }
-echo "STAND: $(zaehle cj_runner) CJ-Runner, Aufseher=$(zaehle_aufseher)"
+stand_zeile STAND-NACHHER
 
 # 💾 Snapshot-Rewind-Erkennung (25.08.2026, 4× an einem Morgen): Der Container stellt beim
 # Restart einen ALTEN Disk-Snapshot her — der Baum faellt hinter origin zurueck, die
