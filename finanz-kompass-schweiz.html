@@ -108,7 +108,7 @@ footer a{color:var(--muted)}
       <div class="teil"><b>Bonus: Hochzeits-Budget-Plan</b><p class="note">Kosten pro Gast, Zahlungsplan, Excel. Einzeln CHF 12.</p></div>
     </div>
     <p class="note">Alles läuft offline in jedem Browser, auch auf dem Handy. Kein Konto, deine Zahlen bleiben auf deinem Gerät. Planungshilfe, keine Finanz- oder Rechtsberatung.</p>
-    <a class="btn" id="kompass-kauf" href="/shop.html#kit-finanz-kompass">Finanz-Kompass kaufen — CHF 24</a>
+    <a class="btn" id="kompass-kauf" href="/shop.html#kit-finanz-kompass" data-rechner-kauf="Finanz-Kompass">Finanz-Kompass im Shop ansehen</a>
     <p class="note">Sofort-Download nach der Zahlung. <a href="/agb.html">AGB &amp; Widerruf</a></p>
   </section>
 
@@ -491,11 +491,8 @@ footer a{color:var(--muted)}
   }
   ["lohn","fix","sparen","schuld","zins","rate"].forEach(function(id){$(id).addEventListener("input",render)});
   render();
-  fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){
-    var p=(l||[]).filter(function(x){return x.slug==='finanz-kompass'})[0],a=$("kompass-kauf");
-    if(p&&p.buy&&a){a.href=p.buy;a.rel='noopener';a.textContent='Finanz-Kompass kaufen — '+p.price;}
-  }).catch(function(){});
 })();
 </script>
+<script defer src="/js/kit-preis.js"></script>
 </body>
 </html>

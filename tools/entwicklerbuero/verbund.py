@@ -138,13 +138,19 @@ def einstieg(root, p):
     if ident in ('kits', 'finanzen'):
         liste = produkte(root)
         links = {k['slug']: k['buy'] for k in liste}
-        if len(links) != len(liste) or len(set(links.values())) != len(liste) or '/data/shop-products.json' not in s.code:
+        if len(links) != len(liste) or len(set(links.values())) != len(liste):
             return False
         if ident == 'finanzen':
-            return (s.ziel('kompass-kauf') in ('/shop.html#kit-finanz-kompass', '/shop#kit-finanz-kompass')
-                    and "'finanz-kompass'" in s.code and 'a.href=p.buy' in s.code and stripe(links.get('finanz-kompass', '')))
+            if not (s.ziel('kompass-kauf') == '/shop.html#kit-finanz-kompass'
+                    and s.hat('a', id='kompass-kauf', **{'data-rechner-kauf': 'Finanz-Kompass'})
+                    and s.hat('script', src='/js/kit-preis.js') and stripe(links.get('finanz-kompass', ''))):
+                return False
+            client = ohne_kommentare((root / 'js/kit-preis.js').read_text(encoding='utf-8'))
+            return ('/data/shop-products.json' in client and 'a[data-rechner-kauf]' in client
+                    and 'rechnerKauf(kasten, kurzname, liste)' in client and 'a.href = p.buy' in client)
         quelle = (root / 'js/shop-config.js').read_text(encoding='utf-8')
-        return (s.hat('div', id='shop') and s.hat('script', src='/js/shop-config.js') and 'p.buy?' in s.code
+        return ('/data/shop-products.json' in s.code and s.hat('div', id='shop')
+                and s.hat('script', src='/js/shop-config.js') and 'p.buy?' in s.code
                 and stripe(links.get('alle-kits', '')) and all(map(stripe, links.values()))
                 and quelle.count('window.ABAN_SHOP = ') == 1
                 and json.loads(quelle.split('window.ABAN_SHOP = ', 1)[-1].strip().removesuffix(';')) == liste)

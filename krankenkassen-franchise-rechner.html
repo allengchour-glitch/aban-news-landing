@@ -113,7 +113,7 @@ footer a{color:var(--muted)}
 <section id="krankenkasse-wechsel" aria-label="Krankenkassen-Wechsel-Paket" style="max-width:760px;margin:26px auto 4px;border:1px solid #ece3d4;border-left:4px solid #b45309;border-radius:14px;padding:18px 20px">
   <p style="margin:0 0 8px"><b>Wechseln oder Franchise ändern? Frist: Ankunft bis 30. November.</b></p>
   <p style="margin:0 0 12px;font-size:.93rem">Das Krankenkassen-Wechsel-Paket vergleicht alle Franchisen für jede Person im Haushalt mit deinen Prämien, zeigt dein Datum und schreibt die Kündigung fertig. <a href="/krankenkasse-wechseln-schweiz.html">Frist gratis prüfen</a> · <a href="/krankenkassen-vergleich-2027.html">Alle Kassen 2027 vergleichen</a></p>
-  <a id="kk-kauf" href="/krankenkasse-wechseln-schweiz.html" style="display:inline-block;background:#b45309;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px">Krankenkassen-Wechsel-Paket — CHF 12</a>
+  <a id="kk-kauf" href="/shop.html#kit-krankenkasse-wechsel" data-rechner-kauf="Krankenkassen-Wechsel-Paket" style="display:inline-block;background:#b45309;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px">Krankenkassen-Wechsel-Paket im Shop ansehen</a>
 </section>
 <aside data-aban-news-cta data-cta-kontext="krankenkassen-franchise-rechner" aria-label="Newsletter-Hinweis" style="max-width:760px;margin:26px auto 4px;background:#fef3c7;border:1px solid #fde9c8;border-radius:14px;padding:20px;text-align:center">
   <strong style="font-size:1.08rem;color:#1f2937">Franchise geklärt. Welche Abos zahlst du sonst noch zu viel?</strong>
@@ -167,11 +167,6 @@ footer a{color:var(--muted)}
   calc();
 })();
 </script>
-<script>
-fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){
-  var p=(l||[]).filter(function(x){return x.slug==='krankenkasse-wechsel'})[0],a=document.getElementById("kk-kauf");
-  if(p&&p.buy&&a){a.href=p.buy;a.rel='noopener';a.textContent='Krankenkassen-Wechsel-Paket kaufen — '+p.price;}
-}).catch(function(){});
-</script>
+<script defer src="/js/kit-preis.js"></script>
 </body>
 </html>
