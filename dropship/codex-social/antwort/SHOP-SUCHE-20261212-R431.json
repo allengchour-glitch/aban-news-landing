@@ -1,0 +1,516 @@
+{
+  "revision": 431,
+  "checkedAt": "2026-12-12T22:12:50Z",
+  "shop": "luxestyle.ch",
+  "publication": "301971014017",
+  "task": "SHOP-APP",
+  "frenchAltTextsAdded": 57,
+  "verifiedAtShop": 42,
+  "verifiedAtWeb": 32,
+  "verifiedAtEither": 57,
+  "unchanged": [
+    "DE",
+    "product prices",
+    "sales channels",
+    "Shop navigation",
+    "theme",
+    "ads"
+  ],
+  "publicChecks": [
+    {
+      "media": "77506719154567",
+      "product": "16617685418375",
+      "fr": "Mug rétro brun à motif d’hirondelles, avec une grande anse irrégulière à droite",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77506719285639",
+      "product": "16617685418375",
+      "fr": "Mug rétro blanc moucheté de brun, avec des motifs foncés et une grande anse claire",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "70733173424513",
+      "product": "15521256604033",
+      "fr": "Projecteur blanc sur son support, dôme étoilé découvert et cache posé à côté",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "70733173719425",
+      "product": "15521256604033",
+      "fr": "Projecteur éclairé en bleu, avec un aperçu de la projection et de la boîte",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "70733173686657",
+      "product": "15521256604033",
+      "fr": "Projecteur allumé, avec six exemples de motifs lumineux sur la droite",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "70733173457281",
+      "product": "15521256604033",
+      "fr": "Projecteur éclairé en bleu, avec les motifs et la vue de la galaxie à droite",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "70733173588353",
+      "product": "15521256604033",
+      "fr": "Projecteur sur son support blanc, avec six aperçus des motifs en bas de l’image",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "70733173490049",
+      "product": "15521256604033",
+      "fr": "Projecteur avec quatre aperçus de projections, dont la galaxie en bas à droite",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77666567750023",
+      "product": "16638319788423",
+      "fr": "Veilleuse allumée avec trois tulipes jaunes et un globe lumineux près de deux livres",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77666567717255",
+      "product": "16638319788423",
+      "fr": "Veilleuse à trois tulipes roses sur un globe rose et un socle doré",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77666567979399",
+      "product": "16638319788423",
+      "fr": "Veilleuse à trois tulipes bleu clair sur un globe bleu et un socle doré",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77666567946631",
+      "product": "16638319788423",
+      "fr": "Veilleuse à trois tulipes blanches sur un globe bleu et un socle doré",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77666567782791",
+      "product": "16638319788423",
+      "fr": "Veilleuse à trois tulipes orange sur un globe beige et un socle doré",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77986895462791",
+      "product": "16700386607495",
+      "fr": "Housse bleu gris pour ordinateur, avec rabat et fermoir doré au centre",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77468684386695",
+      "product": "16610153759111",
+      "fr": "Hamac crème pour chat avec ventouses et deux pattes décoratives suspendues",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77468684616071",
+      "product": "16610153759111",
+      "fr": "Hamac bleu clair pour chat, modèle simple avec ventouses aux extrémités",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77468684419463",
+      "product": "16610153759111",
+      "fr": "Hamac bleu clair pour chat avec deux pattes décoratives suspendues",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77468684714375",
+      "product": "16610153759111",
+      "fr": "Hamac bleu clair pour chat avec deux pompons suspendus sous la couchette",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77468684517767",
+      "product": "16610153759111",
+      "fr": "Hamac crème pour chat, modèle simple avec ventouses aux extrémités",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77468684648839",
+      "product": "16610153759111",
+      "fr": "Hamac crème pour chat, version avec deux pattes décoratives sous la couchette",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77468684452231",
+      "product": "16610153759111",
+      "fr": "Hamac crème pour chat avec deux pompons suspendus sous la couchette",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "78014776476039",
+      "product": "16706218951047",
+      "fr": "Tunnel en feutre bleu et jaune, avec des ouvertures rondes sur les côtés",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "78014776312199",
+      "product": "16706218951047",
+      "fr": "Tunnel pour chat, panneau gris foncé au-dessus du panneau orange perforé",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "78014776344967",
+      "product": "16706218951047",
+      "fr": "Tunnel pour chat en feutre brun et vert avec ouvertures rondes",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "78014776377735",
+      "product": "16706218951047",
+      "fr": "Tunnel pour chat avec panneau bleu foncé au-dessus du panneau beige",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "78014776410503",
+      "product": "16706218951047",
+      "fr": "Tunnel pour chat en feutre jaune et brun, vu de biais",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "78014776443271",
+      "product": "16706218951047",
+      "fr": "Tunnel pour chat, panneau orange au-dessus du panneau gris perforé",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77800893710727",
+      "product": "16656645489031",
+      "fr": "Pot de rangement Père Noël avec barbe blanche en relief et ouverture rouge",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77944605540743",
+      "product": "16690165186951",
+      "fr": "Sacoche grise pour ordinateur vue de face, de dos, ouverte et sur une valise",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77944605704583",
+      "product": "16690165186951",
+      "fr": "Sacoche rose pour ordinateur, vue de face avec deux poignées et une bandoulière",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77944605737351",
+      "product": "16690165186951",
+      "fr": "Sacoche noire pour ordinateur, vue de face avec deux poignées et une bandoulière",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77944605770119",
+      "product": "16690165186951",
+      "fr": "Sacoche bleu marine pour ordinateur, vue de face avec deux poignées et une bandoulière",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77944605802887",
+      "product": "16690165186951",
+      "fr": "Sacoche gris foncé pour ordinateur, vue de face avec deux poignées et une bandoulière",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77944605835655",
+      "product": "16690165186951",
+      "fr": "Sacoche gris clair pour ordinateur, vue de face avec deux poignées et une bandoulière",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77787518632327",
+      "product": "16654366409095",
+      "fr": "Blouse rouge satinée portée avec un jean, drapé à l’encolure et manches longues",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77787519811975",
+      "product": "16654366409095",
+      "fr": "Blouse satinée blanche à manches longues, avec un large drapé à l’encolure",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77787519844743",
+      "product": "16654366409095",
+      "fr": "Blouse satinée noire à manches longues, avec un large drapé à l’encolure",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77787519877511",
+      "product": "16654366409095",
+      "fr": "Blouse satinée grise à manches longues, avec un large drapé à l’encolure",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77787519910279",
+      "product": "16654366409095",
+      "fr": "Blouse satinée bleue à manches longues, avec un large drapé à l’encolure",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77787519943047",
+      "product": "16654366409095",
+      "fr": "Blouse satinée rouge à manches longues, avec un large drapé à l’encolure",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77787519975815",
+      "product": "16654366409095",
+      "fr": "Blouse satinée rose à manches longues, avec un large drapé à l’encolure",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77787679228295",
+      "product": "16654377714055",
+      "fr": "Dos de la blouse bordeaux à manches longues et à l’aspect velours",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77787679326599",
+      "product": "16654377714055",
+      "fr": "Blouse verte effet velours, décolleté en V et plis sur le côté",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317097863",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou porté, formé de plusieurs rangées de strass aux reflets multicolores",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317425543",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou en strass multicolores, version de 16 mm de largeur",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317556615",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou en strass blancs, version de 10 mm de largeur",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317589383",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou en strass blancs, version de 16 mm de largeur",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317654919",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou en strass blancs, version de 38 mm de largeur",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317491079",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou en strass multicolores, version de 10 mm de largeur",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317523847",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou en strass multicolores, version de 25 mm de largeur",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317622151",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou en strass blancs, version de 25 mm de largeur",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77945317458311",
+      "product": "16690384765319",
+      "fr": "Ras-du-cou en strass multicolores, version de 38 mm de largeur",
+      "matchedInShopSample": false,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77986896576903",
+      "product": "16700386640263",
+      "fr": "Trois pendentifs en forme de croix de clous, en doré, argenté et noir",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77986896675207",
+      "product": "16700386640263",
+      "fr": "Collier argenté avec pendentif en forme de croix de clous",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": true
+    },
+    {
+      "media": "77986896740743",
+      "product": "16700386640263",
+      "fr": "Collier noir avec pendentif en forme de croix de clous",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77986896642439",
+      "product": "16700386640263",
+      "fr": "Collier doré avec pendentif en forme de croix de clous",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    },
+    {
+      "media": "77986896806279",
+      "product": "16700386640263",
+      "fr": "Trois vues du collier à pendentif en croix, en argenté, noir et doré",
+      "matchedInShopSample": true,
+      "matchedInStoreSample": false
+    }
+  ],
+  "selection": {
+    "offline": true,
+    "embedded": false,
+    "sha256": "4ae1bf0d6f11b97db985ec4c7dce5b77d9ebcd26c87f79d304dab1eb35b92cbf",
+    "checkedVariants": 125,
+    "tests": 25,
+    "budget20": 9,
+    "budget30": 12,
+    "targets": [
+      {
+        "shopUrl": "https://shop.com/products/16617685418375/retro-vogelbecher-mit-markantem-griff?variantId=67675894710663",
+        "priceCHF": "22.90",
+        "photo": "cefcf398-a91c-41b6-b163-d295a57f6710.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/15497451929985/keramikbecher-happy-birthday-rabbit?variantId=56099918184833",
+        "priceCHF": "22.90",
+        "photo": "e46fad2d-bcf6-49c9-bf43-0fa72d8d987a.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/15521256604033/sternenlicht-projektor-fuer-schlafzimmer?variantId=68122445283719",
+        "priceCHF": "35.90",
+        "photo": "752b9e0c-e2c0-40d0-a56a-1ae8aa4c2a15.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16655083274631/grosses-vertikales-kosmetik-organizer-mit-tragegriff?variantId=67843408363911",
+        "priceCHF": "18.90",
+        "photo": "0b632a81-9a3f-4208-ad75-cbf4c09c2b54.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16638319788423/led-tulpen-planet-nachtlicht-fuer-tisch?variantId=67679682953607",
+        "priceCHF": "30.90",
+        "photo": "77707dd2-8db2-4271-97b6-71769d51ed4e.png"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16615385727367/kosmetik-organizer-fuer-bad-und-schminktisch?variantId=67948099305863",
+        "priceCHF": "48.90",
+        "photo": "1a465daa-d835-489e-8b2c-a55b86dedba8.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16700386607495/laptop-huelle-fuer-12-bis-14-zoll?variantId=68151217357191",
+        "priceCHF": "15.90",
+        "photo": "705905417093.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16610153759111/faltbare-katzenhaengematte-mit-saugnaepfen?variantId=67948229788039",
+        "priceCHF": "34.90",
+        "photo": "f3dd673a-7d0e-4c64-8630-4a5d0cfa7c99_trans.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16706216132999/weihnachts-fensteraufkleber?variantId=68190285889927",
+        "priceCHF": "14.90",
+        "photo": "9fb17e85-06f8-41c2-8f1d-93604daeec18.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16706218951047/katzentunnel-aus-filz-verformbar-und-zusammenrollbar?variantId=68190293459335",
+        "priceCHF": "19.90",
+        "photo": "5782a4c4-a219-4ecb-8ce6-21d5c444df97.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16656645489031/weihnachtsaufbewahrungstasse-mit-santa-claus-motiv?variantId=67760400368007",
+        "priceCHF": "18.90",
+        "photo": "68e96e1d-e90d-45cf-8ea6-bae6f24025a6.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16690165186951/laptop-tasche-schultertasche?variantId=67885548667271",
+        "priceCHF": "24.90",
+        "photo": "795093533484.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16654366409095/satin-bluse-mit-langen-aermeln?variantId=67748026745223",
+        "priceCHF": "17.90",
+        "photo": "665b5b0c-dad0-49f4-8458-c25180daf9fc_591131ae-9ade-40d5-b368-e2030d2d721a.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16690384765319/choker-halskette-damen-voll-kristall-strass-schmuck-fuer-hochzeit?variantId=67886036484487",
+        "priceCHF": "14.90",
+        "photo": "1154826990722.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16654377714055/samtige-v-neck-bluse-mit-langen-aermeln?variantId=67748071801223",
+        "priceCHF": "18.90",
+        "photo": "bc0a4973-130d-4be9-a1da-20bdab5ab9b1_3a134281-582a-47d4-92d4-c2b2058e820f.jpg"
+      },
+      {
+        "shopUrl": "https://shop.com/products/16700386640263/herren-halskette-mit-eisen-nagelkreuz-anhaenger-aus-edelstahl-gold-schwarz?variantId=68151217455495",
+        "priceCHF": "14.90",
+        "photo": "1618484890823.jpg"
+      }
+    ]
+  },
+  "waitingForApproval": [
+    "16617685418375",
+    "16700386640263"
+  ],
+  "sleeve": "16700386607495 DE/FR 80 g und 100 g. Drei Shopify-Versandgewichte je 100 g. Nettogewicht unbekannt."
+}
