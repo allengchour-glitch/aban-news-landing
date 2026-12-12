@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T20:47:14Z",
+ "stand": "2026-12-12T19:32:21Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,6 +18,70 @@
  "fenster_h": 72,
  "items": [
   {
+   "t": "Neues KI-Modell von Deepmind: Wie Googles Alphafold die Kommunikation in unseren Zellen kartiert",
+   "u": "https://t3n.de/news/alphafold-kinome-google-deepmind-zellsignale-1778414/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-12T19:07:55Z",
+   "s": "Die räumliche Form von Millionen Proteinen ist in wissenschaftlichen Datenbanken heute bereits erfasst. Welches Molekül diese Bausteine im Gewebe gezielt aktiviert oder bremst, ist an fast allen bekan…",
+   "sprache": "de"
+  },
+  {
+   "t": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+   "u": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-12T18:00:00Z",
+   "s": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure A…",
+   "sprache": "en"
+  },
+  {
+   "t": "OpenAI reportedly sees major revenue slowdown",
+   "u": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-12T17:27:55Z",
+   "s": "OpenAI reportedly missed most of its revenue targets in November.",
+   "sprache": "en"
+  },
+  {
+   "t": "ChatGPT bleibt in China gesperrt – OpenAI gründet dort trotzdem eine Firma",
+   "u": "https://t3n.de/news/openai-china-tochter-shanghai-hardware-1778404/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-12T15:28:02Z",
+   "s": "OpenAI hält seine KI-Dienste seit Jahren von einem der größten Märkte der Welt fern und wirbt in Washington für noch mehr Abstand. Ein Eintrag in einem Firmenregister zeigt jetzt, dass diese Linie an …",
+   "sprache": "de"
+  },
+  {
+   "t": "GPT-6.3 Astra: Astra hört zu und denkt länger nach",
+   "u": "https://www.golem.de/news/gpt-6-3-astra-astra-hoert-zu-und-denkt-laenger-nach-2612-216310.html",
+   "q": "Golem",
+   "d": "2026-12-12T10:29:02Z",
+   "s": "OpenAIs neues Modell GPT-6.3 Astra soll Audio und Video besser verstehen und technische Arbeiten erleichtern. (OpenAI, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "GPT-6.3 Astra: OpenAI wirbt vor allem mit niedrigeren Kosten pro Aufgabe",
+   "u": "https://www.heise.de/news/GPT-6-3-Astra-OpenAI-wirbt-vor-allem-mit-niedrigeren-Kosten-pro-Aufgabe-11558434.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-12T09:42:00Z",
+   "s": "OpenAIs neues Spitzenmodell soll bei Terminal-Bench vorn liegen und pro Aufgabe deutlich weniger kosten. Externe Zahlen relativieren den Kostenvorteil.",
+   "sprache": "de"
+  },
+  {
+   "t": "(g+) Agentic Coding: Erst Rausch, dann Rechnung",
+   "u": "https://www.golem.de/news/agentic-coding-erst-rausch-dann-rechnung-2612-216289.html",
+   "q": "Golem",
+   "d": "2026-12-12T09:00:01Z",
+   "s": "20 Kundenprojekte, Agenten in jeder Pipeline: Die Zeit, die beim Schreiben von Code frei wird, taucht beim Prüfen wieder auf. Was von Agentic Coding übrig bleibt, wenn der Lärm aus den Timelines versc…",
+   "sprache": "de"
+  },
+  {
+   "t": "Getty verliert, Banana schichtet, Roman staunt – Fotonews der Woche 50/26",
+   "u": "https://www.heise.de/news/Getty-verliert-Banana-schichtet-Roman-staunt-Fotonews-der-Woche-50-26-11557935.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-12T09:00:00Z",
+   "s": "Getty scheitert in London erneut an Stability AI, Nano Banana 3 lernt Ebenen, Canon wehrt KI-Vorwürfe ab – und NASAs Roman liefert erste Gigapixel.",
+   "sprache": "de"
+  },
+  {
    "t": "Introducing GPT‑6.3 Astra",
    "u": "https://openai.com/index/introducing-gpt-6-3-astra",
    "q": "OpenAI",
@@ -26,76 +90,12 @@
    "sprache": "en"
   },
   {
-   "t": "Googles KI-Detektor SynthID: Update lässt KI-Inhalte noch zuverlässiger erkennen",
-   "u": "https://t3n.de/news/google-ki-detektor-synthid-update-1778369/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-11T18:00:56Z",
-   "s": "Ist das echt oder KI? Googles KI-Detektor kann euch bei der Beantwortung dieser Frage in Bezug auf Bilder, Videos und Audioinhalte helfen. Ein neues Update soll SynthID noch zuverlässiger machen. weit…",
-   "sprache": "de"
-  },
-  {
-   "t": "Trace Act: US-Abgeordnete wollen Meldepflicht für KI-Modelle aus China",
-   "u": "https://www.golem.de/news/trace-act-us-abgeordnete-wollen-meldepflicht-fuer-ki-modelle-aus-china-2612-216306.html",
-   "q": "Golem",
-   "d": "2026-12-11T17:00:01Z",
-   "s": "Zwei US-Abgeordnete wollen offene KI-Modelle aus China nur noch gegen Registrierung freigeben. Das träfe etwa Qwen von Alibaba. (KI, Datenschutz)",
-   "sprache": "de"
-  },
-  {
-   "t": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
-   "u": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-11T16:10:27Z",
-   "s": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.",
-   "sprache": "en"
-  },
-  {
-   "t": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
-   "u": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-11T16:05:06Z",
-   "s": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sough…",
-   "sprache": "en"
-  },
-  {
-   "t": "OpenAI gründet erste Tochterfirma in Festlandchina",
-   "u": "https://www.heise.de/news/OpenAI-gruendet-erste-Tochterfirma-in-Festlandchina-11558118.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-11T15:08:00Z",
-   "s": "Eine kleine Handelsfirma in Shanghai soll OpenAIs Lieferkette stützen. Das erste eigene KI-Gerät kommt frühestens Ende Februar 2027.",
-   "sprache": "de"
-  },
-  {
    "t": "Öffentliche Verwaltung: Bund weicht rechtliche Hürden für KI-Einsatz auf",
    "u": "https://netzpolitik.org/2026/oeffentliche-verwaltung-bund-weicht-rechtliche-huerden-fuer-ki-einsatz-auf/",
    "q": "netzpolitik.org",
    "d": "2026-12-11T14:11:47Z",
    "s": "Die Arbeitslast in der Verwaltung ist hoch. (Symbolbild) – CC-BY 4.0: Better Images of AI / Fanny MaurelUm den Einsatz von KI in der öffentlichen Verwaltung zu erleichtern, will die Bundesregierung da…",
    "sprache": "de"
-  },
-  {
-   "t": "Lokale KI macht Tippen überflüssig | c't 3003",
-   "u": "https://www.heise.de/news/Lokale-KI-macht-Tippen-ueberfluessig-c-t-3003-11555992.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-11T14:00:00Z",
-   "s": "Zwei- bis dreimal schneller als Tippen: c't 3003 hat ausprobiert, welche KI-Diktier-Apps ohne Cloud und Abo wirklich etwas taugen.",
-   "sprache": "de"
-  },
-  {
-   "t": "Neue Transkriptionsmodelle von Google: Was bieten Gemini Transcribe Live 1 und Gemini Transcribe 1?",
-   "u": "https://t3n.de/news/neue-transkriptionsmodelle-von-google-was-bieten-gemini-transcribe-live-1-und-gemini-transcribe-1-1778253/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-11T13:40:42Z",
-   "s": "Google hat mit Gemini Transcribe Live 1 und Gemini Transcribe 1 zwei neue Modelle zur Spracherkennung veröffentlicht. Sie sollen noch präziser arbeiten als ihre Vorgänger – und dabei weniger kosten. w…",
-   "sprache": "de"
-  },
-  {
-   "t": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
-   "u": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-11T13:10:00Z",
-   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI is infiltrating IVF. We don’t know if it’s actually helping…",
-   "sprache": "en"
   }
  ]
 }
