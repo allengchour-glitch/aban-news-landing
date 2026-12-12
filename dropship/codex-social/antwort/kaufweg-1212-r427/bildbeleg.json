@@ -1,0 +1,118 @@
+{
+  "product": "gid://shopify/Product/15493919900033",
+  "stand": "2026-12-12",
+  "photos": {
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a5eb391d-da78-46e5-a560-118fd097af7f.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Grau weite Hose"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7c7b53d2-c280-42ce-a0b1-600b954875f3.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Grau K02 Hose"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/003d356e-c313-4e4f-942c-aa897f966691.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Grau / Schwarz Sweatpants"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/70285705-b1fe-4431-8758-1f6d1dd4c557.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Grau Schlaghose"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6341f411-d342-40dc-a606-980b6d0341a7.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Grau Blumenhose",
+        "Grau / Blumen Hose"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/672ded7e-7f58-491b-a9ef-d05bb74a88c5.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Weiss K02 Hose"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2588cf47-2f5e-41c5-8efb-2db94bdf7430_1a2cbfda-febe-46f5-aa38-3e75d710c2e7.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Weiss / Schwarz Sweatpants"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/329046b1-42e1-41f5-ad46-05e0ea693903_219f59c9-20ee-4168-89af-c4c85f8bde6d.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Weiss weite Hose"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e49258b2-be4c-458b-b333-291548bc125e_5543507a-f905-4848-86d1-aa5e5acf3ace.jpg?v=1792550321": {
+      "contents": "Set",
+      "options": [
+        "Weiss Schlaghose"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/33d986bc-f7f2-4f9d-ac3e-ce8f42b3b0f7.jpg?v=1792550322": {
+      "contents": "Set",
+      "options": [
+        "Weiss / Blumen Hose",
+        "Weiss Blumenhose"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/625396ec-406c-4fe6-bce0-0c0b3f9a37a7_21674d9a-2fde-4286-891e-54f184fe570c.jpg?v=1792550321": {
+      "contents": "Oberteil",
+      "options": [
+        "Weiss"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34dd7bbd-ea7a-4620-b93c-34ea6619bded_88b40509-45dc-485f-838e-317359fea451.jpg?v=1792550322": {
+      "contents": "Oberteil",
+      "options": [
+        "Grau"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e384842d-b195-484b-9f43-628494c2755d.jpg?v=1792550321": {
+      "contents": "Hose",
+      "options": [
+        "pants"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/588baf31-346d-403c-b669-e75f6258237e.jpg?v=1792550322": {
+      "contents": "Hose",
+      "options": [
+        "Schwarz Sweatpants"
+      ]
+    },
+    "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a3224477-8945-425c-9c1d-b8247ff1c044_d2746aad-6136-49b4-bd7f-d58e3fe65832.jpg?v=1792550321": {
+      "contents": "Hose",
+      "options": [
+        "wide leg pants"
+      ]
+    }
+  },
+  "examples": {
+    "56080812999041": {
+      "title": "Weiss / M",
+      "photo": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/625396ec-406c-4fe6-bce0-0c0b3f9a37a7_21674d9a-2fde-4286-891e-54f184fe570c.jpg?v=1792550321",
+      "de": "weisser hoodie einzeln, m",
+      "fr": "sweat blanc seul, m"
+    },
+    "56080811032961": {
+      "title": "Grau weite Hose / M",
+      "photo": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a5eb391d-da78-46e5-a560-118fd097af7f.jpg?v=1792550321",
+      "de": "grauer hoodie mit weiter blauer hose, m",
+      "fr": "sweat gris et pantalon bleu large, m"
+    },
+    "56080813785473": {
+      "title": "wide leg pants / M",
+      "photo": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a3224477-8945-425c-9c1d-b8247ff1c044_d2746aad-6136-49b4-bd7f-d58e3fe65832.jpg?v=1792550321",
+      "de": "weite blaue hose einzeln, m",
+      "fr": "pantalon bleu large seul, m"
+    }
+  }
+}
