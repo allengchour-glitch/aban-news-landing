@@ -430305,3 +430305,6 @@
 68439477682567	heben	17.90	18.90	14.26	2026-12-10	grosses-diagonal-wallet-fur-damen-061120
 68480610664839	heben	60.90	62.90	50.51	2026-12-11	herren-armbanduhr-mit-edelstahlband-43-mm-612200
 68504447779207	heben	60.90	62.90	50.67	2026-12-11	herren-armbanduhr-mit-edelstahlband-43-mm-612200
+68498796806535	heben	118.90	128.90	103.96	2026-12-12	chenille-sofadecke-mit-blumenmuster-639800
+68498797298055	heben	118.90	128.90	103.96	2026-12-12	chenille-sofadecke-mit-blumenmuster-639800
+68498797789575	heben	118.90	128.90	103.96	2026-12-12	chenille-sofadecke-mit-blumenmuster-639800
