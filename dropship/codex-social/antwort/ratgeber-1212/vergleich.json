@@ -1,0 +1,34 @@
+[
+  {
+    "draft": "jumpsuits",
+    "article": "gid://shopify/Article/1015841194375",
+    "handle": "jumpsuits-damen-kaufen-guide",
+    "updatedAt": "2026-12-02T06:36:01Z",
+    "bodySha256": "35032cc372783cb5a0dfd0717d1a77bec54c5f33d79e2ecf06f51a4dbd1d708e",
+    "previousImage": "https://cdn.shopify.com/s/files/1/0943/6856/3585/articles/90a4c859-320e-482f-9682-e2e7602027e1.jpg?v=1791982211",
+    "suggestion": {
+      "product": "gid://shopify/Product/15510311272833",
+      "variant": "gid://shopify/ProductVariant/56159354487169",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34c7f83c-70a1-4489-aec9-62ecb20b4f10_3155bcdc-9f95-4253-802b-a5c0ca94850a.jpg?v=1787447062",
+      "fileSha256": "a3c5c905ed4b3db065133c0b080dfd3a86a6f74b39510cfdccce4308611fb803",
+      "alt_de": "Ärmelloser Jumpsuit mit Neckholder und weitem Bein",
+      "alt_fr": "Combinaison sans manches à col licou et jambes amples"
+    }
+  },
+  {
+    "draft": "geschenke",
+    "article": "gid://shopify/Article/1002368401793",
+    "handle": "geschenke-unter-30-franken-2026",
+    "updatedAt": "2026-10-19T21:42:51Z",
+    "bodySha256": "12e5372e17cd11047df0ec9cb232bc2c50a18c75c5e640dedf262dfdeecb25e5",
+    "previousImage": "https://cdn.shopify.com/s/files/1/0943/6856/3585/articles/3c9b1ac9-cc60-4dcb-b3ab-7761b5d856d7.jpg?v=1786873380",
+    "suggestion": {
+      "product": "gid://shopify/Product/16778001187207",
+      "variant": "gid://shopify/ProductVariant/68480140771719",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c7d52ffb-1819-46ff-9125-b37495ea2d6e.jpg?v=1796876726",
+      "fileSha256": "b7fb7adbed26e95855eff1cccc57a6d15a1712fdc478e404c934674ade0de675",
+      "alt_de": "Schwarzes Kartenetui mit brauner Lasche",
+      "alt_fr": "Porte-cartes noir avec patte brune"
+    }
+  }
+]

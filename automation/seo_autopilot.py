@@ -131,22 +131,50 @@ def menue_kollektionen():
     return uniq
 
 
-def ware(handle):
+CHF_BETRAG = re.compile(
+    r"\bCHF\s*(\d+(?:[.,]\d{1,2})?)(?!\d)"
+    r"(?:\s*(?:[–—-]|bis|à)\s*(?:CHF\s*)?(\d+(?:[.,]\d{1,2})?)(?!\d))?", re.I)
+
+
+def hoechster_betrag(match):
+    return max(Decimal(n.replace(",", ".")) for n in match.groups() if n is not None)
+
+
+def unter_chf(titel, handle=""):
+    """Bei einer ausdrücklich genannten Preisgrenze zählt der kleinere Wert aus Titel und Pfad."""
+    suchtext = H.unescape(titel or "") + " " + handle.replace("-", " ")
+    werte = re.findall(r'\b(?:unter|moins de)\s+(?:CHF\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(?:CHF|Franken|francs))\b',
+                       suchtext, re.I)
+    return min((Decimal((x or y).replace(",", ".")) for x, y in werte), default=None)
+
+
+def preis_passt(grenze, band):
+    """Unbestimmte Links auf Produkte mit teureren Ausführungen nicht für Budgettipps verwenden."""
+    if grenze is None:
+        return True
+    return (bool(chf_preisspanne(band)) and 0 < Decimal(band["minVariantPrice"]["amount"])
+            and Decimal(band["maxVariantPrice"]["amount"]) < grenze)
+
+
+def ware(handle, thema=""):
+    grenze = unter_chf(thema)
     d = gql('query($h:String!){collectionByHandle(handle:$h){id title products(first:40,sortKey:BEST_SELLING){nodes{'
             'handle title status totalInventory tracksInventory featuredMedia{preview{image{url}}} '
-            'priceRangeV2{minVariantPrice{amount}} description(truncateAt:400) productType '
+            'priceRangeV2{minVariantPrice{amount currencyCode} maxVariantPrice{amount currencyCode}} description(truncateAt:400) productType '
             'variants(first:1){nodes{availableForSale}}}}}}', {"h": handle})["collectionByHandle"]
     if not d:
         return None, []
     gut = []
     for p in d["products"]["nodes"]:
-        if p["status"] != "ACTIVE" or not (p.get("featuredMedia") or {}).get("preview"):
+        if p["status"] != "ACTIVE" or not ((p.get("featuredMedia") or {}).get("preview") or {}).get("image"):
+            continue
+        if not zielgruppe_passt(thema, p["title"], p["handle"]) or not preis_passt(grenze, p.get("priceRangeV2")):
             continue
         if not any(v["availableForSale"] for v in p["variants"]["nodes"]):
             continue
         gut.append({"handle": p["handle"], "titel": p["title"],
                     "preis": f"{float(p['priceRangeV2']['minVariantPrice']['amount']):.2f}",
-                    "bild": p["featuredMedia"]["preview"]["image"]["url"],
+                    "bild": p["featuredMedia"]["preview"]["image"]["url"], "preisband": p["priceRangeV2"],
                     "info": re.sub(r"\s+", " ", p.get("description") or "")[:300]})
         if len(gut) >= 8:
             break
@@ -266,6 +294,10 @@ def regeln(art, produkte):
     """Harte Prüfungen ohne KI → Liste der Verstösse."""
     from heilversprechen_wache import MUSTER, FEHLALARM
     v = []
+    for feld, maximum in (("seo_titel", 60), ("seo_text", 155)):
+        if feld in art and (not isinstance(art[feld], str) or not art[feld].strip()
+                            or len(art[feld].strip()) > maximum or art[feld].strip().endswith(("…", "..."))):
+            v.append(f"{feld} vollständig und mit höchstens {maximum} Zeichen schreiben")
     alles = art.get("html", "") + " " + " ".join(f"{f.get('frage','')} {f.get('antwort','')}" for f in art.get("faq", []))
     t = text_aus(alles)
     if "ß" in alles:
@@ -285,15 +317,36 @@ def regeln(art, produkte):
     if k:
         v.append(f"Konkurrenzname: «{k.group(0)}»")
     erlaubt = {p["handle"] for p in produkte}
+    grenze = unter_chf(art.get("titel"), art.get("handle") or "")
     for h in re.findall(r'href="/products/([^"?#]+)', alles):
         if h not in erlaubt:
             v.append(f"Produktlink nicht in den Fakten: {h}")
+        elif grenze is not None or art.get("titel"):
+            ziel = next(p for p in produkte if p["handle"] == h)
+            if not zielgruppe_passt(art.get("titel"), ziel["titel"], h):
+                v.append(f"Zielgruppe passt nicht zum Artikel: {h}")
+            if not preis_passt(grenze, ziel.get("preisband")):
+                v.append(f"Preisgrenze nicht belegt: {h}")
     preise = {p["preis"] for p in produkte}
-    for pr in re.findall(r"CHF\s?(\d+(?:[.,]\d{2})?)", t):
-        pr = pr.replace(",", ".")
-        if "." not in pr:
-            pr += ".00"
-        if pr not in preise and float(pr) not in (45.0, 60.0):   # Gratisversand-/Einfuhrschwelle sind Shop-Fakten
+    # Das vorgeschriebene Format der generierten Einzelpreise mit genau seinem Link vergleichen.
+    fakten = {p["handle"]: p["preis"] for p in produkte}
+    for link in re.finditer(r'<a\b[^>]*\shref="/products/([^"?#]+)"[^>]*>.*?</a>\s*\(\s*', alles, re.I | re.S):
+        preis = CHF_BETRAG.match(alles, link.end())
+        h = link[1]
+        if preis and h in fakten and (preis[2] is not None or hoechster_betrag(preis) != Decimal(fakten[h])):
+            v.append(f"Preis passt nicht zum Produktlink: {h}")
+    for match in CHF_BETRAG.finditer(t):
+        pr = format(hoechster_betrag(match), ".2f")
+        davor = t[max(0, match.start() - 65):match.start()]
+        if re.search(r"(?:gratis[\s-]*versand|kostenloser?\s+versand|versandkostenfrei|versand\s+gratis)\s+ab\s*$", davor, re.I):
+            if pr != "50.00":
+                v.append("Versandgrenze im öffentlichen Text muss CHF 50 sein")
+            continue
+        if grenze is not None and Decimal(pr) >= grenze:
+            if not match[2] and Decimal(pr) == grenze and re.search(r"\b(?:unter|moins de)\s*$", davor, re.I):
+                continue
+            v.append(f"Preis muss unter CHF {grenze} liegen: CHF {pr}")
+        elif pr not in preise:
             v.append(f"Preis nicht in den Fakten: CHF {pr}")
     links = len(set(re.findall(r'href="/products/([^"?#]+)', art.get("html", ""))))
     if links < 3:
@@ -334,15 +387,28 @@ def body_bauen(art):
     return block_ersetzen(art["html"].strip(), MARKE_F, faq_html(art.get("faq") or []))
 
 
+def titelbild(art, produkte):
+    """Nur für neue Artikel mit Linkformat aus PROMPT. Keine Vermutung bei Variantenwahl."""
+    thema = art.get("titel") or ""
+    grenze = unter_chf(thema, art.get("handle") or "")
+    kandidaten = {p["handle"]: p for p in produkte}
+    for h in re.findall(r'<a\b[^>]*\shref="/products/([^"?#]+)"', art.get("html", ""), re.I):
+        p = kandidaten.get(h)
+        if (p and p.get("bild") and p.get("titel") and zielgruppe_passt(thema, p["titel"], h)
+                and preis_passt(grenze, p.get("preisband"))):
+            return {"url": p["bild"], "altText": p["titel"][:120]}
+    raise RuntimeError("Kein passendes Titelbild aus den verlinkten Produkten")
+
+
 def veroeffentlichen(art, produkte):
     handle = art["handle"][:80]
     d = gql('mutation($a:ArticleCreateInput!){articleCreate(article:$a){article{id handle} userErrors{field message}}}', {"a": {
         "blogId": BLOG, "title": art["titel"][:120], "handle": handle, "body": body_bauen(art),
         "summary": f"<p>{H.escape(art.get('zusammenfassung', ''))}</p>", "author": {"name": "LuxeStyle Redaktion"},
         "tags": list(dict.fromkeys(["ratgeber", "seo-autopilot"] + [t.lower() for t in art.get("tags", [])][:5])),
-        "isPublished": True, "image": {"url": produkte[0]["bild"], "altText": art["titel"][:120]},
-        "metafields": [{"namespace": "global", "key": "title_tag", "type": "single_line_text_field", "value": art["seo_titel"][:70]},
-                       {"namespace": "global", "key": "description_tag", "type": "single_line_text_field", "value": art["seo_text"][:160]}]}})
+        "isPublished": True, "image": titelbild(art, produkte),
+        "metafields": [{"namespace": "global", "key": "title_tag", "type": "single_line_text_field", "value": art["seo_titel"].strip()},
+                       {"namespace": "global", "key": "description_tag", "type": "single_line_text_field", "value": art["seo_text"].strip()}]}}, versuche=1)
     r = d["articleCreate"]
     if r["userErrors"] or not r["article"]:
         raise RuntimeError(f"articleCreate: {r['userErrors']}")
@@ -449,6 +515,31 @@ ERWACHSENE = re.compile(r"\b(manner|maenner|mann|herren|frauen|frau|damen|sie|ih
 KIND = re.compile(r"\b(kind|kinder|baby|babys|kleinkind|madchen|maedchen|jungen|junge)\b")
 
 
+def zielgruppe_passt(thema, titel, handle):
+    """Eindeutige Widersprüche aus Titel und Produktpfad aussortieren. Neutrale Namen bleiben prüfbar."""
+    frage = norm(thema)
+    produkt = norm(f"{titel} {handle}")
+    damen = bool(re.search(r"\b(?:damen\w*|frauen|frau|mama|muttertag)\b", frage))
+    herren = bool(re.search(r"\b(?:herren\w*|manner|maenner|mann|papa|vatertag)\b", frage))
+    # Bei der Suche nach Jeans als Hose reichen Material- oder Outfit-Bezüge nicht.
+    if re.search(r"\b(?:damen|herren)?jeans(?:hose[n]?)?\b", frage) and (damen or herren):
+        if (not re.search(r"\b\w*jeans(?:hose[n]?)?\b", norm(titel))
+                or re.search(r"\b\w*(?:hemd|jacke|kleid|rock|bluse|weste|hemdbluse)(?:n|er)?\b", norm(titel))):
+            return False
+    erwachsen = damen or herren or ERWACHSENE.search(frage)
+    if not erwachsen:
+        return True
+    if KIND.search(produkt) or re.search(r"\b(?:baby|kleinkind|kinder|maedchen|madchen)\w*\b", produkt):
+        return False
+    if re.search(r"\b(?:hund|hunde(?!rt)\w*|katze|katzen\w*|haustier\w*)\b", produkt):
+        return False
+    if damen == herren or re.search(r"\bunisex\b", produkt):
+        return True
+    fuer_sie = bool(re.search(r"\b(?:damen\w*|frauen|frau)\b", produkt))
+    fuer_ihn = bool(re.search(r"\b(?:herren\w*|manner|maenner|mann)\b", produkt))
+    return fuer_sie == fuer_ihn or damen == fuer_sie
+
+
 def ware_zum_thema(titel, handle):
     """Kaufbare Produkte zum Artikelthema, deren TITEL das Suchwort trägt — sonst [] (lieber kein Block als ein falscher).
     02.10.: erst «erste Kollektion» (Salzlampe → Quarzuhr), dann «längstes Titelwort» (Silk-Pillowcase → «Baumwolle»,
@@ -459,6 +550,8 @@ def ware_zum_thema(titel, handle):
     if not isinstance(woerter, list) or not any(isinstance(w, str) and w.strip() for w in woerter):
         raise RuntimeError("keine auswertbaren Suchwörter")
     kandidaten = [w for w in woerter if isinstance(w, str) and w.strip()]
+    unpassend = False
+    grenze = unter_chf(titel, handle)
     for w in kandidaten[:3]:
         n = norm(w).replace(" ", "")
         if len(n) < 4 or n in ALLGEMEIN or KONKURRENZ.search(w):
@@ -472,7 +565,8 @@ def ware_zum_thema(titel, handle):
         for p in d:
             if not titel_traegt(w, p["title"]) or not (p.get("featuredMedia") or {}).get("preview"):
                 continue
-            if ERWACHSENE.search(norm(titel)) and KIND.search(norm(p["title"])):   # «Winter-Geschenkset für Kinder» im Männer-Ratgeber
+            if not zielgruppe_passt(titel, p["title"], p["handle"]) or not preis_passt(grenze, p.get("priceRangeV2")):
+                unpassend = True
                 continue
             if not any(v["availableForSale"] for v in p["variants"]["nodes"]):
                 continue
@@ -480,6 +574,9 @@ def ware_zum_thema(titel, handle):
                         "preistext": chf_preisspanne(p.get("priceRangeV2"))})
         if len(gut) >= 3:
             return w, gut[:4]
+    if unpassend:
+        # Ein leeres Ergebnis würde vorhandene Karten aus dem Artikel entfernen.
+        raise RuntimeError("zu wenig passende Produkte nach Zielgruppen- und Preisprüfung")
     return None, []
 
 def chf_preisspanne(spannweite):
@@ -592,10 +689,11 @@ def faq_erzeugen(titel, text):
 def auffrisch_ledger():
     d = {}
     if os.path.exists(AUFFRISCH_LEDGER):
-        for l in open(AUFFRISCH_LEDGER, encoding="utf-8"):
-            z = l.rstrip("\n").split("\t")
-            if len(z) >= 3:
-                d[z[0]] = z   # letzter Eintrag gewinnt
+        with open(AUFFRISCH_LEDGER, encoding="utf-8") as quelle:
+            for zeile in quelle:
+                z = zeile.rstrip("\n").split("\t")
+                if len(z) >= 3:
+                    d[z[0]] = z   # letzter Eintrag gewinnt
     return d
 
 
@@ -825,7 +923,7 @@ def kanarienvogel():
     lang = " ".join(["Ein waschbares Hundebett ist praktisch für dich und deinen Hund."] * 80)
     gut = {"handle": "hundebett-waschbar", "faq": [{"frage": "a", "antwort": "b"}] * 4,
            "html": f'<p>{lang}</p><p><a href="/products/hundebett-a">A</a> (CHF 49.90) <a href="/products/hundebett-b">B</a> '
-                   f'(CHF 59.90) <a href="/products/hundebett-c">C</a> (CHF 39.90). Gratis Versand ab CHF 45.</p>'}
+                   f'(CHF 59.90) <a href="/products/hundebett-c">C</a> (CHF 39.90). Gratis Versand ab CHF 50.</p>'}
     faelle = [("sauber", gut, 0),
               ("ß", {**gut, "html": gut["html"] + "<p>Grösse und Maß</p>"}, 1),
               ("Heilversprechen", {**gut, "html": gut["html"] + "<p>Das Kissen lindert Rückenschmerzen sofort.</p>"}, 1),
@@ -861,7 +959,7 @@ def main():
     print(f"{len(bestehend)} bestehende Artikel", flush=True)
     fertig = 0
     for khandle, ktitel, phrasen in themen(bestehend):
-        koll, produkte = ware(khandle)
+        koll, produkte = ware(khandle, phrasen[0])
         if len(produkte) < MIN_WARE:
             print(f"  · {ktitel}: nur {len(produkte)} kaufbare Produkte — übersprungen", flush=True)
             continue
@@ -871,6 +969,8 @@ def main():
         for runde in range(2):
             art = schreiben(haupt, phrasen, koll, khandle, produkte, rueck)
             v = regeln(art, produkte)
+            if not art.get("seo_titel") or not art.get("seo_text"):
+                v.append("Suchtext oder Suchtitel fehlt")
             probleme, modell = ([], "") if v else faktenpruefung(art, produkte)
             protokoll.append(f"Runde {runde + 1}: Regeln {v or 'ok'} · Faktenprüfung ({modell}) {probleme or 'ok'}")
             print("  " + protokoll[-1], flush=True)

@@ -1,0 +1,47 @@
+{
+  "article": "gid://shopify/Article/1015794991495",
+  "updatedAt": "2026-12-03T06:41:35Z",
+  "previousSha256": "9aab7e3c089f6fa56c1f374f84d1408b92e5e152f18e4227ef595aab9aa87408",
+  "previousDE": {
+    "title": "Jeans kaufen Damen: Dein ultimativer Guide für den perfekten Denim-Look",
+    "meta_title": "Jeans kaufen Damen: Finde deine perfekte Denim bei LuxeStyle",
+    "meta_description": "Entdecke bei LuxeStyle, worauf du beim Jeans-Kauf für Damen achten solltest. Finde die ideale Passform, das richtige Material und Styling-Tipps für deinen Look.",
+    "summary_html": "<p>Finde die perfekte Jeans, die nicht nur gut aussieht, sondern sich auch fantastisch anfühlt. Dieser Ratgeber hilft dir, die ideale Damenjeans für jeden Anlass und jeden Stil zu entdecken.</p>"
+  },
+  "previousFR": [],
+  "previousImage": {
+    "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/articles/e11a276f-091f-4f53-bf82-0a883c3b576c_water.jpg?v=1791357203",
+    "altText": "Jeans kaufen Damen: Dein ultimativer Guide für den perfekten Denim-Look"
+  },
+  "suggestedImage": {
+    "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6d73c4bb-3a5a-4bac-b0b4-5729aa3e4e98_e8b3908e-3631-43d0-b0c1-8ab2d73dba87.jpg?v=1787441361",
+    "sha256": "0c226cf0eeb34941ec0a90d7ead3bd8a0a7297dc19dbb647fed87de77fa9e93a",
+    "altDE": "Hellblaue, ausgestellte Damenjeans mit weissen Sneakers",
+    "altFR": "Jean évasé bleu clair avec des baskets blanches"
+  },
+  "product": "gid://shopify/Product/15510297936257",
+  "variantsChecked": {
+    "56159226364289": {
+      "priceCHF": "31.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6d73c4bb-3a5a-4bac-b0b4-5729aa3e4e98_e8b3908e-3631-43d0-b0c1-8ab2d73dba87.jpg?v=1787441361",
+      "tracking": false,
+      "inventoryPolicy": "CONTINUE",
+      "size": "M",
+      "available": true
+    },
+    "56159226200449": {
+      "priceCHF": "31.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/97e54291-3a16-4e5a-9b1b-5546352df7fa_1cf7c315-3133-4541-b96b-75beb2c70cf2.jpg?v=1787441361",
+      "tracking": false,
+      "inventoryPolicy": "CONTINUE",
+      "size": "M",
+      "available": true
+    }
+  },
+  "articleProductMatches": {
+    "before": 0,
+    "live": 0,
+    "draft": 1
+  },
+  "draftOnly": true
+}

@@ -25,6 +25,112 @@ assert m.ERWACHSENE.search(m.norm('Männer-Geschenke unter 50 CHF')) and m.KIND.
 
 
 
+class RatgeberAuswahlTest(unittest.TestCase):
+    def test_preisgrenzen_fuer_neue_produktkarten(self):
+        grenze = m.unter_chf("Geschenke unter CHF 30")
+        self.assertEqual(grenze, m.unter_chf("Cadeaux à moins de 30 francs"))
+        self.assertEqual(grenze, m.unter_chf("Kleine Ideen", "geschenke-unter-30-franken-2026"))
+        for bis, waehrung, ok in [("29.99","CHF",True),("30","CHF",False),("38.90","CHF",False),
+                                  ("24","USD",False),("NaN","CHF",False)]:
+            band={"minVariantPrice":{"amount":"16.90","currencyCode":waehrung},
+                  "maxVariantPrice":{"amount":bis,"currencyCode":waehrung}}
+            self.assertEqual(m.preis_passt(grenze,band),ok)
+        self.assertFalse(m.preis_passt(grenze,None))
+
+    def test_kein_abgeschnittener_suchtext(self):
+        for text, ok in [("Tipp für jeden An…",False), ("A"*160,False), ("Ein kompletter Satz.",True)]:
+            befunde=m.regeln(dict(html="",handle="test",seo_text=text),[])
+            self.assertEqual(any("seo_text" in x for x in befunde),not ok)
+
+    def test_keine_fremden_zielgruppen_im_damenratgeber(self):
+        for slug in ('baby-waffel-overall-aus-baumwolle-617400', 'baby-jumpsuit-mit-leopardenmuster-610500',
+                     'hunde-jumpsuit-atmungsaktiv-633000', 'baby-overall-mit-blumenmuster-608900',
+                     'baby-einteiler-mit-barenmotiv-zweiteilig-624300', 'herren-jeanshemd', 'kinder-corduroy-set'):
+            self.assertFalse(m.zielgruppe_passt('Jumpsuits Damen kaufen', 'Jumpsuit', slug), slug)
+        for title in ('Damenparfum', 'Parfum für Damen', 'Jungen-Hose'):
+            self.assertFalse(m.zielgruppe_passt('Parfum kaufen Herren', title, 'neutral'), title)
+
+    def test_passende_und_neutrale_produkttitel(self):
+        for thema, produkt in [('Jumpsuits Damen', 'Jumpsuit mit Bindedetail'), ('Damen', 'Hose für Damen'),
+                                ('Hundebett kaufen', 'Hundebett XXL'), ('Für Damen', 'Hundert Stück'),
+                                ('Jeans für Damen', 'Unisex Jeans für Herren und Damen'),
+                                ('Für Damen und Herren', 'Herrenuhr'), ('Winterkleidung für Kleinkinder', 'Kinderjacke'),
+                                ('Parfum für Männer', 'Unisex-Parfum')]:
+            self.assertTrue(m.zielgruppe_passt(thema, produkt, 'artikel'), (thema, produkt))
+
+    def test_auswahl_vor_acht_treffern(self):
+        def prod(slug):
+            return dict(status='ACTIVE', handle=slug, title='Jumpsuit', featuredMedia={'preview':{'image':{'url':'https://example.org/bild'}}},
+                        variants={'nodes':[{'availableForSale':True}]},
+                        priceRangeV2={'minVariantPrice':{'amount':'20.00','currencyCode':'CHF'},'maxVariantPrice':{'amount':'25.00','currencyCode':'CHF'}})
+        nodes=[prod('baby-overall-'+str(i)) for i in range(8)] + [prod('damen-overall-'+str(i)) for i in range(6)]
+        with patch.object(m,'gql',return_value={'collectionByHandle':{'title':'Jumpsuits','products':{'nodes':nodes}}}):
+            _,auswahl=m.ware('jumpsuits-overalls','Jumpsuits für Damen')
+        self.assertEqual([p['handle'] for p in auswahl], [n['handle'] for n in nodes[8:]])
+
+    def test_aktualisierung_haelt_falsche_produkte_zurueck(self):
+        from types import SimpleNamespace
+        def prod(slug):
+            return dict(status='ACTIVE', handle=slug, title='Jumpsuit', featuredMedia={'preview':{'image':{'url':'bild'}}},
+                        variants={'nodes':[{'availableForSale':True}]},
+                        priceRangeV2={'minVariantPrice':{'amount':'20.00','currencyCode':'CHF'},'maxVariantPrice':{'amount':'25.00','currencyCode':'CHF'}})
+        nodes=[prod(s) for s in ('baby-overall', 'hunde-jumpsuit', 'herren-overall', 'overall-rot', 'damen-overall', 'jumpsuit-weiss')]
+        with patch.dict(sys.modules, titel_kauderwelsch_wache=SimpleNamespace(gemini=lambda _: {'woerter':['Jumpsuit']})), \
+             patch.object(m,'gql',return_value={'products':{'nodes':nodes}}):
+            _,items=m.ware_zum_thema('Jumpsuits für Damen','ratgeber')
+            self.assertEqual([p['handle'] for p in items],[n['handle'] for n in nodes[3:]])
+            with self.assertRaises(RuntimeError):
+                del nodes[-1]
+                m.ware_zum_thema('Jumpsuits für Damen','ratgeber')
+
+    def test_versandschwelle_ist_oeffentlich_50(self):
+        produkte=[dict(handle='tasche',preis='45.00',titel='Tasche')]
+        for zusatz,ok in [('Gratis Versand ab CHF 45.',False), ('Gratisversand ab CHF 45.00',False),
+                           ('Kostenloser Versand ab CHF 45',False),('Versandkostenfrei ab CHF 50.',True),
+                           ('Gratis Versand ab CHF 50.',True),('Die Tasche für CHF 45.00',True)]:
+            artikel=dict(html='<p>Du suchst eine Tasche. '+zusatz+'</p>',handle='taschen',faq=[])
+            befunde=m.regeln(artikel,produkte)
+            self.assertEqual(any('Versandgrenze' in b or 'Preis nicht in' in b for b in befunde),not ok,zusatz)
+
+    def test_preise_nicht_zwischen_produkten_tauschen(self):
+        produkte = [dict(handle='p'+str(i), titel='Etui', preis=preis,
+                    preisband={k:dict(currencyCode='CHF',amount=preis) for k in ('minVariantPrice','maxVariantPrice')})
+                    for i, preis in enumerate(['19.90', '24.90', '38.90'])]
+        for preis, ok in [('19.90',True),('24.90',False),('38.90',False),('60.00',False),('30.00',False),('19.90–38.90',False)]:
+            art = dict(titel='Geschenke unter CHF 30',handle='ideen',
+                       html=f'<p>Ideen unter CHF 30. <a href="/products/p0">A</a> (CHF {preis})</p>')
+            fehler = [s for s in m.regeln(art, produkte) if 'Preis' in s]
+            self.assertEqual(not fehler, ok, (preis, fehler))
+
+    def test_kein_unbelegter_sechziger(self):
+        self.assertTrue(any('Preis nicht in' in s for s in m.regeln(dict(html='Nur CHF 60.00',handle='ideen'), [])))
+
+    def test_jeans_und_keine_jeanskleider(self):
+        for name, passt in [('Jeanskleid',False), ('Damen-Jeanshemd',False),
+                             ('Jeans-Jacke',False), ('Damenjeans mit weitem Bein',True),
+                             ('Skinny-Jeans',True), ('Jeanshose mit hohem Bund',True),
+                             ('Rock aus Jeansstoff',False), ('Damenkleid',False)]:
+            self.assertEqual(m.zielgruppe_passt('Jeans kaufen Damen', name, 'stil'), passt, name)
+        self.assertTrue(m.zielgruppe_passt('Jeansjacken für Damen', 'Jeansjacke', 'jacke'))
+        self.assertTrue(m.zielgruppe_passt('Geschenke für Damen', 'Jeanskleid', 'jeanskleid'))
+
+    def test_titelbild_nur_aus_passenden_verlinkten_produkten(self):
+        produkte = [{"handle":h,"bild":"bild-"+h,"titel":name} for h,name in
+                    [("fehlt","Overall"), ("baby","Baby-Overall"), ("modell","Jumpsuit für Damen")]]
+        art = dict(titel="Jumpsuits Damen", html='<a href="/products/baby">A</a><a href="/products/modell">B</a>')
+        self.assertEqual(m.titelbild(art, produkte), {"url":"bild-modell","altText":"Jumpsuit für Damen"})
+
+    def test_keine_beliebige_abbildung_bei_unbelegter_variante(self):
+        art = dict(titel="Mode", html='<a href="/products/x?variant=1234">A</a>')
+        with patch.object(m, "gql") as aufruf, self.assertRaises(RuntimeError):
+            m.titelbild(art, [{"handle":"x","bild":"bild-x","titel":"Beispiel"}])
+        aufruf.assert_not_called()
+
+    def test_regelpreis_bleibt_begrenzt(self):
+        artikel=dict(html='<p>Du findest hier eine Tasche für CHF 50.</p>',handle='taschen',faq=[])
+        self.assertTrue(any('Preis nicht in' in x for x in m.regeln(artikel,[])))
+
+
 class AuffrischungTest(unittest.TestCase):
     variante = '<a href="/products/vintage?variant=55751175569793">Set mit Ring</a>'
     artikeltext = '<a href="/collections/geschenke">Geschenke</a>'
