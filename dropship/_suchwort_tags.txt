@@ -18279,3 +18279,14 @@ gid://shopify/Product/16796966027655	armband	Zwei-Ton-Goldarmband
 gid://shopify/Product/16796966519175	armband	Goldfarbenes 18K Goldplattiertes Edelstahl-Blumenarmband
 gid://shopify/Product/16796967043463	armband	Schmetterlingsarmband aus Edelstahl
 gid://shopify/Product/16796967141767	armband	Diamantstruktur Herren-Titaniumarmband
+gid://shopify/Product/16796988735879	armband	Moissaniten- und Diamantarmband – 50 Punkte, 6 kt
+gid://shopify/Product/16797000499591	armband	Magnetarmband aus Titanstahl
+gid://shopify/Product/16797013737863	armband	Zirkon-Glanzarmband mit Platin-Inlay
+gid://shopify/Product/16797040083335	armband	Tigeraugen-Perlenarmband aus natürlichem Kristall
+gid://shopify/Product/16797643145607	armband	Sterling Silber Perlenarmband mit Blumenmuster
+gid://shopify/Product/16797643211143	armband	Tourmalin-Lilienarmband mit Rundkugeln
+gid://shopify/Product/16797643342215	armband	Vintage geflochtenes Keelarmband für Herren
+gid://shopify/Product/16797643374983	armband	Cubanarmband 19 cm aus S925-Silber
+gid://shopify/Product/16797643473287	armband	Handgemachtes Netzarmband in Silber
+gid://shopify/Product/16797643800967	armband	Magnetarmband für Gesundheit
+gid://shopify/Product/16797644030343	armband	Naturturquoise-Verflechtungsarmband
