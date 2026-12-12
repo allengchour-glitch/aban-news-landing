@@ -4832,3 +4832,9 @@ gid://shopify/Product/16778314252679	brillen	Runde Sonnenbrille mit Rahmen, UV40
 gid://shopify/Product/16778354688391	taschen	Isolierte Alu-Folie-Thermotasche 55 cm
 gid://shopify/Product/16778601365895	brillen	Herren-Armbanduhr mit Sonnenbrille und Armband im Geschenkset
 gid://shopify/Product/16781668647303	brillen	Armbanduhren-Set mit Stift, Sonnenbrille, Schlüsselanhänger
+gid://shopify/Product/15422819991937	taschen	Stofftasche bedrucken · Bio-Baumwollbeutel selbst gestalten
+gid://shopify/Product/16786597249415	kleider	Off-Shoulder Wickelkleid mit Schlitz, einfarbig
+gid://shopify/Product/16786597347719	taschen	Handtasche Kurztrip – 20–35 L, wasserfest, ultraleicht
+gid://shopify/Product/16786597642631	kleider	Elegantes Wickelkleid mit Halterneck, ärmellos
+gid://shopify/Product/16786598003079	kleider	Wollkleid mit quadratischem Kragen
+gid://shopify/Product/16786598166919	taschen	Faltbare Reisetasche 56-75 l, wasserfest, Canvas
