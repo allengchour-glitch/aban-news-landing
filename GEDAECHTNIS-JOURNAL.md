@@ -2,6 +2,7 @@
 
 > Ausgelagert aus `CLAUDE.md` am 14.09.2026, weil die Datei 970 KB gross war («prompt zu lang»).
 > **Neue Lehren kommen HIERHER** (oben anfügen, Abschnitt `## <Emoji> Titel (JJJJ-MM-TT)`), und
+- 2026-12-12 · 📬 **Google Merchant-Support (Ticket 8-1489000042896): Kontingent-Erhöhung auf 180'000 Shopping-Anzeigen CH ABGELEHNT (zu wenig Klicks/Kampagnen-Traffic); bleibt 150'000 (Ads) / 350'000 kostenlose Einträge (genutzt ~165'500). Neuer Antrag erst nach beständigem Shopping-Traffic (Formular support.google.com/merchants/contact/additional_items). Schaufenster-Budget 78'000 liegt im Limit — nichts zu tun.**
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
