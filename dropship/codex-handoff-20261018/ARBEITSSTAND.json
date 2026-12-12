@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 431,
-  "updatedAt": "2026-12-12T22:13:19Z",
+  "revision": 432,
+  "updatedAt": "2026-12-12T22:52:10Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91313,5 +91313,28 @@
     "offlineGuidePublished": false,
     "profileEditorWrite": false,
     "nextStep": "Separate Antworten zu Produkttexten und R430 beachten. Hülle nur anhand verlässlicher Produktdaten korrigieren."
+  },
+  "addendum432": {
+    "date": "2026-12-12",
+    "updatedAt": "2026-12-12T22:52:10Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/f5286331e068ab61b0050b2ae199bfefe5ff9aa4/dropship/codex-social/antwort/WARENKORB-20261212-R432.json",
+    "taskId": "SEO-KAUFWEG",
+    "shopId": "94368563585",
+    "products": [
+      "15449407521153",
+      "15450851836289",
+      "15450852163969",
+      "15525488427393"
+    ],
+    "frProductFieldsAdded": 19,
+    "frOptionFieldsAdded": 51,
+    "frAltTextsAdded": 55,
+    "publicMatchesCart": 4,
+    "publicMatchesSearch": 4,
+    "variantPricesChecked": 66,
+    "selectedVariantProbesPerLanguage": 11,
+    "themeVersion": "3012415237d6ae54747bae35e8a058da6f9ef2fb",
+    "themePublished": false,
+    "nextStep": "Antwort zur Veröffentlichung des Adapterhinweises beachten. Eigenes Foto für den EU-Adapter nur nach zweifelsfreier Zuordnung verwenden."
   }
 }

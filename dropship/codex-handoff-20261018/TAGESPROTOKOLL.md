@@ -4975,3 +4975,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Suchseite | 125 Varianten der 16 Produkte geprüft. Preisfilter, Sortierung und Tippfehlersuche lokal umgesetzt. | 16 geprüfte Direktlinks mit passendem Bild und Einstiegspreis. 25 Suchtests bestanden. Die native Shop-Navigation blieb unverändert. |
 
 [LUXESTYLE_R431_SHOP_20261212]
+
+### Nachtrag R432 · Empfehlungen im leeren Warenkorb und in der Suche
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| FR-Kaufweg | [Vier Produkte](https://github.com/allengchour-glitch/aban-news-landing/blob/f5286331e068ab61b0050b2ae199bfefe5ff9aa4/dropship/codex-social/antwort/WARENKORB-20261212-R432.json) mit 19 fehlenden Produktfeldern, 51 Auswahlfeldern und 55 Bildbeschreibungen auf Französisch ergänzt. | Im leeren FR-Warenkorb und unter den ersten vier Empfehlungen der FR-Suche öffentlich bestätigt. Alle 66 Varianten mit identischen Preisen in DE und FR. 11 Direktlinks je Sprache auf Foto, Preis und Kaufformular geprüft. |
+| LED-Lampe | Nur beim einzelnen Netzstecker auf Deutsch und Französisch einen Kaufhinweis in der Theme-Vorschau geprüft. | CHF 14.90 für den Stecker und CHF 37.90 für die schwarze USB-Lampe. Die Version ist gespeichert. Freigabe angefragt und öffentlich noch ohne Zusatz. Das Bild der EU-Ausführung bleibt offen. |
+
+[LUXESTYLE_R432_KAUFWEG_20261212]

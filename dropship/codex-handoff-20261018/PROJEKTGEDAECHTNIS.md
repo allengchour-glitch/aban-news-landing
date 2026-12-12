@@ -1,3 +1,8 @@
+# R432 · Produkte im französischen Warenkorb, 12.12.2026
+
+- **SEO-KAUFWEG** · [Abgleich](https://github.com/allengchour-glitch/aban-news-landing/blob/f5286331e068ab61b0050b2ae199bfefe5ff9aa4/dropship/codex-social/antwort/WARENKORB-20261212-R432.json). LED-Lampe, Press Lock, Paarfigur und Kinderschuhe auf /fr/cart und /fr/search in Französisch. 125 fehlende Texte ergänzt. Bei Gelb zeigen die Schuhe Ananas. Alle 55 Bildbeschreibungen über Haupt- und Variantenseiten bestätigt. Preis und Indexierung unverändert.
+- Theme «LuxeStyle – Startseite 21.11.2026», Version 3012415237d6ae54747bae35e8a058da6f9ef2fb. Für Adapter 55881569206657 ohne Lampe ist der Zusatz bei der Kaufmenge in DE/FR auf Desktop und Mobilgerät im Entwurf sichtbar. Freigabe angefragt. Vor Veröffentlichung unveränderten Umfang und Datei-Hash laut Beleg prüfen. In der Galerie fehlt eine eindeutige Zuordnung zum EU-Stecker. Keine Bildzuordnung raten.
+
 # R431 · Varianten und Bildbeschreibungen in Shop, 12.12.2026
 
 - **SHOP-APP** · [Prüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/48cfcd858c11c900da8122b6b6a494946c74c0b5/dropship/codex-social/antwort/SHOP-SUCHE-20261212-R431.json). 57 FR-Bildbeschreibungen gespeichert und öffentlich bestätigt. Die aktualisierte Suchdatei nutzt bei allen 16 Angeboten die günstigste Variante. Die kleine Kosmetiktasche öffnet mit CHF 18.90. Keine Einbettung in die App.
