@@ -2647,3 +2647,28 @@ gid://shopify/Product/16775741112711	ok	Magnetisches Kühlschrankregal mit Küch
 gid://shopify/Product/16782590280071	ok	Magnetische schwarze Metallschmuckuhr
 gid://shopify/Product/15450828964225	ok	Schwebende LED-Weltkarte mit Magnetlevitation
 gid://shopify/Product/15473085415809	nicht-versendbar	Magnetisches Fliegengitter für Fenster
+gid://shopify/Product/15498950181249	ok	Coole magnetische Herrenuhr
+gid://shopify/Product/15503237579137	ok	Luftbefeuchter mit Holzmaserung für ätherische Öle
+gid://shopify/Product/15510922822017	ok	Ergonomisches Nackenstützkissen mit Magnetfaser
+gid://shopify/Product/15510956900737	ok	25W All-in-One Faltbares Magnetisches Ladegerät
+gid://shopify/Product/15517322051969	ok	Walkie-Talkie für zuverlässige Kommunikation
+gid://shopify/Product/16732282683783	ok	Magnetisches Baustein-Set für Kinder
+gid://shopify/Product/16741615862151	ok	Magnetische LED Tischlampe 360° Rotation
+gid://shopify/Product/16775150666119	ok	170-Stück Schraubendreher-Set mit Magnet
+gid://shopify/Product/16775795310983	ok	Magnetisches Küchenregal für Kühlschrank
+gid://shopify/Product/15474480447873	nicht-versendbar	Gas Wok Kocher aus Gusseisen mit Ständer
+gid://shopify/Product/15479484645761	nicht-versendbar	Acrylpulver & Flüssigkeit für French Nails
+gid://shopify/Product/16612322673031	ok	USB-Elektro-Schraubenzieher mit Magnetbox
+gid://shopify/Product/15448826184065	nicht-versendbar	Water of Freedom Eau de Parfum (30ml)
+gid://shopify/Product/15448826216833	nicht-versendbar	TRUE ME Eau de Parfum, Jasmin & Rose, 30ml
+gid://shopify/Product/15448845812097	nicht-versendbar	Magnetischer Messerhalter aus Massivholz
+gid://shopify/Product/15449174442369	nicht-versendbar	Magnetischer Fliegenvorhang, 2 Stk.
+gid://shopify/Product/15495214498177	ok	3-in-1 Magnetisches Wireless Ladegerät mit LED
+gid://shopify/Product/15497424372097	ok	Outdoor Gas-Kocher im Kälbchen-Design
+gid://shopify/Product/15506447270273	ok	Feuchtigkeitsspendender Nano-Sprayer
+gid://shopify/Product/16656665641351	ok	Magnetische Levitation Sci-Fi Studentenuhr
+gid://shopify/Product/16743139443079	ok	Magnetisch schwebende Fussballlampe
+gid://shopify/Product/15524780048769	ok	Duschvorhang mit Magnetverschluss
+gid://shopify/Product/15524872618369	ok	Rindsleder-Messenger-Tasche mit Magnetverschluss
+gid://shopify/Product/15446267920769	nicht-versendbar	F1 Spray Racing-Auto mit Gestensteuerung
+gid://shopify/Product/15448825561473	nicht-versendbar	Blumig-orientalisches Parfum Spray

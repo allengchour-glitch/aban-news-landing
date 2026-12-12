@@ -16,9 +16,9 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-11T14:40:38Z — SCHARF
+## Letzter Lauf 2026-12-12T12:51:17Z — SCHARF
 
-Gescannt 61303 aktive von 61288 (EXACT); Wächter-Stand 5 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 5x gewartet, 26 s gesamt.
+Gescannt 61759 aktive von 61748 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 0x gewartet, 0 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
@@ -103,10 +103,3 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - zigarrenschneider-011392: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zigarrenschneider-gezackt-und-doppelklingig-769728: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zisha-keramik-gongfu-teetasse-tenmoku-glasur-638100: typ Küche & Bar
-
-## Nachmessung (≥ 20 h nach dem Schreiben, Google live)
-
-- manner-massageol-fur-den-intimbereich-903616: keine Google-Meldung
-- shisha-aus-aluminiumlegierung-mit-kupfernen-de-629700: keine Google-Meldung
-- aschenbecher-mit-seelowen-design-d8aedf: keine Google-Meldung
-- lion-lighter-mit-aufblasbarem-aschenbecher-7d9b69: keine Google-Meldung
