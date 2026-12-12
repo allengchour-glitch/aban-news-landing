@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 422,
-  "updatedAt": "2026-12-12T15:52:15Z",
+  "revision": 423,
+  "updatedAt": "2026-12-12T16:26:24Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90729,5 +90729,64 @@
     },
     "automation": "[MERCHANT-CH] im bestehenden Lauf gespeichert und geprüft, Zeitplan unverändert. Ausführung offen.",
     "nextStep": "Bildfreigaben und Grössen prüfen. Keine erneute IndexNow-Meldung derselben Änderungen. Wirkung in separaten abgeschlossenen Zeiträumen bewerten. Keine Kaufzuordnung."
+  },
+  "addendum423": {
+    "id": "LUXESTYLE_R423_20261212_MERCHANT_LIVE",
+    "date": "2026-12-12",
+    "shop": "luxestyle.ch",
+    "merchant": "5797470070",
+    "correctedMedia": {
+      "68462115127687": [
+        "70471095222657",
+        "70471095255425"
+      ],
+      "67870894981511": [
+        "70478961377665",
+        "70478961410433"
+      ]
+    },
+    "approvedFreeCH_FR": [
+      "68462115094919",
+      "68462115127687",
+      "68462115160455",
+      "67870894883207",
+      "67870894915975",
+      "67870894948743",
+      "67870894981511"
+    ],
+    "approvedRecheckedCH_DE": [
+      "68462115127687",
+      "67870894981511"
+    ],
+    "shopifySeoDE": {
+      "16592643817863": "title",
+      "15493858328961": "description"
+    },
+    "publicChecksDEFR": 6,
+    "indexNow": {
+      "utc": "2026-12-12T16:07:04+00:00",
+      "http": 200,
+      "urls": [
+        "https://luxestyle.ch/products/faltbarer-outdoor-campingschrank-mit-tisch-602400",
+        "https://luxestyle.ch/products/grosser-multifunktionaler-reise-rucksack-608500",
+        "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken"
+      ],
+      "deLedger": "https://github.com/allengchour-glitch/aban-news-landing/commit/f645eeb5f07577f8b5ab1f8fa7f9ac737caae069"
+    },
+    "branchOnly": {
+      "indexNow": "https://github.com/allengchour-glitch/aban-news-landing/commit/f645eeb5f07577f8b5ab1f8fa7f9ac737caae069",
+      "seo": "https://github.com/allengchour-glitch/aban-news-landing/commit/ca3f295dd59c3b4288cd9ca119d817b8b87b5f8a",
+      "seoTests": [
+        59,
+        10
+      ],
+      "indexTests": 10,
+      "editorFR": "Patch gegen 6.4.2, öffentlich 6.4.0. Keine produktive Ausführung bestätigt."
+    },
+    "pending": {
+      "huileFR": "Shopify-Theme 214565814663, blocks/buy-buttons.liquid, b9ca9657a62bf103c1b155eeca1c57347e241d19, Bestätigung offen.",
+      "cabinetDE": "Faltbarer Campingschrank mit Tischplatte und zwei Ablagefächern. Er misst 40 × 40 × 58 cm und ist in Schwarz, Armeegrün und Beige erhältlich."
+    },
+    "nextStep": "Blau höher aufgelöst und Grau farbtreu belegen. Bestätigungen zum Wickel und zum Suchtext 15493190222209 prüfen. Vergleichsfenster wie R422. Keine erneute IndexNow-Meldung für dieselben Änderungen."
   }
 }

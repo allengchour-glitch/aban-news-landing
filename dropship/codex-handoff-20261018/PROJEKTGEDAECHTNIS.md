@@ -1,3 +1,13 @@
+# R423 · Google-Freigaben und Suchtexte · 12.12.2026
+
+Die zwei Bildablehnungen aus R422 sind behoben. Bei den sieben geprüften Varianten der zwei Produkte sind die kostenlosen Schweizer Einträge auf Französisch von fünf auf sieben zugelassen gestiegen. Die beiden Korrekturen sind auch auf Deutsch zugelassen. Die Sperre für die französische Websuche dieser Produktseiten blieb bestehen. Keine Ausspielung oder Käufe daraus ableiten.
+
+- Shopify live. Campingschrank Armeegrün 68462115127687 und Reiserucksack Blau 67870894981511 zeigen passende Originalbilder ohne Schrift. Blau hat nur 336 × 356 Pixel, die Empfehlung für Shopping- und Videoanzeigen sperrt derzeit nicht. Bis 31.01.2027 grösseres Original beschaffen. Grau 67870894915975 zeigt weiterhin Schwarz. Die Kampagnen bleiben unverändert.
+- Wickel 16592643817863 mit deutschem Suchtitel für Einzelstück und Set. Rucksack 15493858328961 mit deutscher Suchbeschreibung ohne Gutscheinhinweis. Bei beiden das von Shopify geleerte zweite SEO-Feld wiederhergestellt und nachgelesen. Vor künftigen Änderungen immer beide aktuellen SEO-Felder zusammen sichern, schreiben und prüfen.
+- [IndexNow und Gestaltung](https://github.com/allengchour-glitch/aban-news-landing/commit/f645eeb5f07577f8b5ab1f8fa7f9ac737caae069) sowie [SEO-Werkzeuge](https://github.com/allengchour-glitch/aban-news-landing/commit/ca3f295dd59c3b4288cd9ca119d817b8b87b5f8a) im Arbeitszweig zurückgelesen und lokal getestet. Keine produktive Ausführung bestätigt. Keine erneute Meldung der drei DE-Seiten. Beim Editor ist der Versionsabgleich 6.4.0 gegen 6.4.2 offen.
+- Beim Wickel nur den französischen Hinweis am Kaufknopf vorgemerkt. Vor Veröffentlichung auf die Bestätigung für genau diese Änderung achten. Für Campingschrank 15493190222209 ist der deutsche Text mit «Jetzt –10% mit Code…» noch live. Separater Vorschlag zur Bestätigung «Faltbarer Campingschrank mit Tischplatte und zwei Ablagefächern. Er misst 40 × 40 × 58 cm und ist in Schwarz, Armeegrün und Beige erhältlich.»
+- Google-Support vom 12.12. meldete unverändert 150’000 für Shopping-Anzeigen und rund 165’500 von 350’000 bei kostenlosen Einträgen. Kennzahlenfenster wie R422. Kein neuer Bestell- oder Massenabruf.
+
 # R422 · Kostenlose Einträge und Suchklicks · 12.12.2026
 
 19 fehlende FR-Felder in Shopify ergänzt und sieben französische Titel in Merchant 5797470070 nachgelesen. Websuche für diese zwei FR-Seiten weiterhin noindex. Keine Änderung am Feed oder Budget. CH kostenlos bei fünf der sieben Varianten zugelassen, keine Neuzulassung behaupten. Den grauen Rucksack 67870894915975 mit schwarzem Foto nicht empfehlen. Zwei Bildablehnungen bleiben offen.

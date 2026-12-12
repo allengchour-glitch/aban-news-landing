@@ -4883,3 +4883,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Automatisierung | [MERCHANT-CH] für die getrennte Nachmessung im bestehenden Auftrag ergänzt und zurückgelesen. | Aktiv, 08/14/19 Uhr Zürich erhalten. Keine Anzeigen- oder Budgetänderung. |
 
 [LUXESTYLE_R422_20261212_MERCHANT]
+
+### Nachtrag um 17.26 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Google und Shopify | Zwei Varianten auf passende Originalfotos umgestellt und die betroffenen Sprachfassungen nachgelesen. | Beide Ablehnungen aufgehoben. CH kostenlos auf FR jetzt 7 von 7 in der Stichprobe. Blau benötigt ein grösseres Original, Grau ein passendes. |
+| Kaufweg | Deutschen Wickeltitel und Rucksack-Suchtext korrigiert. Die geleerten Gegenfelder wiederhergestellt. Sechs mobile Direktlinks in DE und FR sowie die Wickelauswahl geprüft. | Bilder, Preise, Varianten und Warenkorbknöpfe geprüft. Kein Testkauf. FR-Ölhinweis nur Vorschau. Deutscher Suchtext für den Schrank zur Bestätigung vorbereitet. |
+| Suche | Drei geänderte deutsche Adressen an IndexNow gemeldet. [Schutz für manuelle Sprachpfade und FR-Editor-Entwurf](https://github.com/allengchour-glitch/aban-news-landing/commit/f645eeb5f07577f8b5ab1f8fa7f9ac737caae069) gesichert. | HTTP 200, Indexierung offen. Zehn IndexNow-Tests bestanden. Editor nicht ausgerollt. |
+| Automatisierung | [SEO-Vorlage und Textkürzung](https://github.com/allengchour-glitch/aban-news-landing/commit/ca3f295dd59c3b4288cd9ca119d817b8b87b5f8a) im Arbeitszweig angepasst und nach dem Push erneut getestet. | 59 und 10 Tests sowie die Selbstprüfungen bestanden. Kein produktiver Lauf, keine Rabatt- oder Budgetänderung. |
+
+[LUXESTYLE_R423_20261212_MERCHANT_LIVE]
