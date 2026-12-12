@@ -566,7 +566,7 @@ test('Text: Bindestrich im Wort bleibt, Trennzeichen werden « – », Marke ble
   assert.equal(seoBasis('Relaxed-Fit Hoodie «Cosy» - mit Fell-Panel · 100 Stück'), 'Relaxed-Fit Hoodie «Cosy» – mit Fell-Panel – 100 Stück');
   assert.equal(seoBasis('T-Shirt—Set'), 'T-Shirt – Set');
   assert.equal(mkSeo('Press-on-Nägel').title, 'Press-on-Nägel | LuxeStyle CH');
-  assert.equal(mkSeo('Press-on-Nägel').description, 'Press-on-Nägel bei LuxeStyle – Schweizer Online-Shop, Lieferung in die ganze Schweiz. Jetzt –10% mit Code WELCOME10.');
+  assert.equal(mkSeo('Press-on-Nägel').description, 'Press-on-Nägel bei LuxeStyle – Schweizer Online-Shop, Lieferung in die ganze Schweiz.');
   for (let n = 1; n <= 260; n += 3) {
     const t = Array.from({ length: Math.ceil(n / 6) }, (_, i) => ['Hoodie', 'mit', 'Fell-Panel', 'für', 'Damen', 'und'][i % 6]).join(' ').slice(0, n), s = mkSeo(t);
     assert.ok(s.title.length <= 60 && s.title.length > 0, `Titel ${n}: ${s.title.length}`); assert.ok(s.description.length <= 155 && s.description.length > 0, `Beschreibung ${n}: ${s.description.length}`);
@@ -576,8 +576,28 @@ test('Text: Bindestrich im Wort bleibt, Trennzeichen werden « – », Marke ble
   assert.equal(lang.title, 'Schwarze Stiefeletten | LuxeStyle'); assert.ok(!lang.title.includes('…'));
   assert.equal(mkSeo('Low-Top Herren Sneaker aus synthetischem Kunstleder').title, 'Low-Top Herren Sneaker aus synthetischem Kunstleder');   // 51 Zeichen: ganzer Titel statt abgeschnitten
   const mittel = mkSeo('Mechanische Skelett-Herrenuhr mit Silikonband und Leuchtzeigern für Männer im Retro-Stil');
-  assert.ok(mittel.description.endsWith('Lieferung in die ganze Schweiz.') || mittel.description.endsWith('Online-Shop.'), mittel.description);   // Rabattsatz fällt zuerst weg
+  assert.ok(mittel.description.endsWith('Lieferung in die ganze Schweiz.') || mittel.description.endsWith('Online-Shop.'), mittel.description);
   assert.equal(mkSeo('').title.length > 0, true);
+});
+
+test('Neue Suchbeschreibungen erhalten keinen automatischen Rabatt oder Gutscheincode', () => {
+  for (const title of ['Faltbarer Outdoor Campingschrank mit Tisch', 'Reiserucksack', 'Rizinusöl-Wickel', 'Lange Bezeichnung '.repeat(12)]) {
+    for (const leerwert of [null, '', '  ']) {
+      const vorhanden = '  Geprüfter Titel | LuxeStyle  ';
+      const seo = ergaenze({ title, seo: { title: vorhanden, description: leerwert } });
+      assert.equal(seo.title, vorhanden);
+      assert.doesNotMatch(seo.description, /WELCOME10|mit Code|Rabatt|Gutschein|\d\s*%/i);
+      assert.ok(seo.description.endsWith('.') && seo.description.length <= 155);
+    }
+  }
+});
+
+test('Ein leerer Titel berechtigt nicht zum Ändern eines vorhandenen Suchtexts', () => {
+  const description = '  Frühere Beschreibung mit Code WELCOME10.  ';
+  const title = 'Reiserucksack';
+  const seo = ergaenze({ title, seo: { title: null, description } });
+  assert.deepEqual(seo, { title: 'Reiserucksack | LuxeStyle CH', description });
+  assert.equal(ergaenze({ title, seo }), null);
 });
 const halbesZeichen = s => /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(s);
 test('mkSeo: ein harter Schnitt halbiert nie ein Emoji (kein einzelnes Surrogat in Titel oder Beschreibung); Grenzen 60/155 gelten auch dann', () => {
