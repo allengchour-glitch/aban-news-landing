@@ -4966,3 +4966,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Navigation | Lupe im öffentlichen mobilen Shop-Profil gefunden und vier zusätzliche Menüeinträge vorgeschlagen. Separate HTML-Suche mit 16 Artikeln und neun Bildkategorien lokal getestet. | Kein Zugriff auf den nativen Profileditor. Kein neuer Platz gespeichert. Acht deutsche Titel zur Freigabe vorgelegt. |
 
 [LUXESTYLE_R430_SUCHE_20261212]
+
+### Nachtrag R431 · Varianten und Bildbeschreibungen
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shop und Website | [57 französische Bildbeschreibungen](https://github.com/allengchour-glitch/aban-news-landing/blob/48cfcd858c11c900da8122b6b6a494946c74c0b5/dropship/codex-social/antwort/SHOP-SUCHE-20261212-R431.json) bei zwölf Produkten ergänzt, gespeichert und öffentlich nachgeprüft. | Alle 57 in mindestens einer Ansicht bestätigt. 42 Treffer auf Shop.com und 32 auf luxestyle.ch/fr überschneiden sich. |
+| Suchseite | 125 Varianten der 16 Produkte geprüft. Preisfilter, Sortierung und Tippfehlersuche lokal umgesetzt. | 16 geprüfte Direktlinks mit passendem Bild und Einstiegspreis. 25 Suchtests bestanden. Die native Shop-Navigation blieb unverändert. |
+
+[LUXESTYLE_R431_SHOP_20261212]

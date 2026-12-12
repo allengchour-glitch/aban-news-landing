@@ -1,3 +1,8 @@
+# R431 · Varianten und Bildbeschreibungen in Shop, 12.12.2026
+
+- **SHOP-APP** · [Prüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/48cfcd858c11c900da8122b6b6a494946c74c0b5/dropship/codex-social/antwort/SHOP-SUCHE-20261212-R431.json). 57 FR-Bildbeschreibungen gespeichert und öffentlich bestätigt. Die aktualisierte Suchdatei nutzt bei allen 16 Angeboten die günstigste Variante. Die kleine Kosmetiktasche öffnet mit CHF 18.90. Keine Einbettung in die App.
+- Vor Überschreiben der bestehenden Texte zu Becher 16617685418375 und Kette 16700386640263 auf die ausstehende Bestätigung achten. Hülle 16700386607495 in DE/FR mit 80 g und 100 g. Nettogewicht nicht aus Shopify-Versandgewicht ableiten. R430 zur Navigation separat offen.
+
 # R430 · Shop-Suche und Unterkategorien, 12.12.2026
 
 - **SHOP-APP** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/72b673faab35f344f76c9bde19123fbb7a9033b3/dropship/codex-social/antwort/SHOP-SUCHE-20261212-R430.json). Die mobile Webansicht hat oben links vom Shop-Schriftzug eine Lupe. Fünf weitere Kollektionen und sechs Produkte auf Französisch ergänzt. 71 neue Felder bestätigt. Karten und Navigation bei späterer Prüfung separat zurücklesen, identische Felder nicht nochmals senden.

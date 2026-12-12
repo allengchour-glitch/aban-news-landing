@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 430,
-  "updatedAt": "2026-12-12T22:04:20Z",
+  "revision": 431,
+  "updatedAt": "2026-12-12T22:13:19Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91295,5 +91295,23 @@
     "profileEditorWrite": false,
     "offlineGuidePublished": false,
     "nextStep": "Native Navigation prüfen, sobald der Shop-Editor erreichbar ist. Acht DE-Titel nur nach Bestätigung ändern."
+  },
+  "addendum431": {
+    "date": "2026-12-12",
+    "updatedAt": "2026-12-12T22:13:19Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/48cfcd858c11c900da8122b6b6a494946c74c0b5/dropship/codex-social/antwort/SHOP-SUCHE-20261212-R431.json",
+    "taskId": "SHOP-APP",
+    "shopId": "94368563585",
+    "publicationId": "301971014017",
+    "newFrenchAltTexts": 57,
+    "verifiedAdmin": true,
+    "publicMatchesDistinct": 57,
+    "shopSample": 42,
+    "storefrontSample": 32,
+    "variantPricesChecked": 125,
+    "linksTested": 16,
+    "offlineGuidePublished": false,
+    "profileEditorWrite": false,
+    "nextStep": "Separate Antworten zu Produkttexten und R430 beachten. Hülle nur anhand verlässlicher Produktdaten korrigieren."
   }
 }
