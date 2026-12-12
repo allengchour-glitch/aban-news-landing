@@ -4872,3 +4872,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg | Am [6-in-1-Set](https://luxestyle.ch/fr/products/6-in-1-reinigungsset-fur-bluetooth-headsets-632832) vier fehlende FR-Felder ergänzt. Originalbilder, Preis, Variante und Kaufbutton geprüft. | DE/FR mobil HTTP 200, CHF 16.90, Variante 67737684214151. Keine Versandzusage. |
 
 [LUXESTYLE_R421_20261212_CJ_EU]
+
+### Nachtrag um 16.52 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shopify | Beim Reise-Rucksack und Campingschrank 19 fehlende FR-Felder ergänzt. Masse des Schranks auf drei Variantenbildern nachgelesen. 14 mobile DE-/FR-Prüfungen. | Sieben Varianten mit aktiven Warenkorbknöpfen und passenden CHF-Preisen. Grau zeigt beim Rucksack das schwarze Foto. Kein Testkauf. |
+| Merchant | Acht abgelehnte Angebote gezielt geprüft. Die sieben aktualisierten FR-Titel aus Shopify bei Google nachgelesen. | Fünf der sieben FR-Varianten für CH kostenlos zugelassen. Blau beim Rucksack und Armeegrün beim Schrank wegen Bildtext abgelehnt. Kein Bildwechsel. |
+| Suche | Sitemap, drei Search-Console-Befunde und zehn geänderte URLs geprüft. [IndexNow](https://github.com/allengchour-glitch/aban-news-landing/commit/b123abf09c4edc406c26ab5f1cafaf0d45c3f202) nach Dubletten- und Eigentumsprüfung benachrichtigt. | HTTP 200 für sieben DE- und drei FR-Adressen. Keine Google-Indexierung daraus ableiten. |
+| Automatisierung | [MERCHANT-CH] für die getrennte Nachmessung im bestehenden Auftrag ergänzt und zurückgelesen. | Aktiv, 08/14/19 Uhr Zürich erhalten. Keine Anzeigen- oder Budgetänderung. |
+
+[LUXESTYLE_R422_20261212_MERCHANT]

@@ -1,3 +1,14 @@
+# R422 · Kostenlose Einträge und Suchklicks · 12.12.2026
+
+19 fehlende FR-Felder in Shopify ergänzt und sieben französische Titel in Merchant 5797470070 nachgelesen. Websuche für diese zwei FR-Seiten weiterhin noindex. Keine Änderung am Feed oder Budget. CH kostenlos bei fünf der sieben Varianten zugelassen, keine Neuzulassung behaupten. Den grauen Rucksack 67870894915975 mit schwarzem Foto nicht empfehlen. Zwei Bildablehnungen bleiben offen.
+
+- Campingschrank 68462115127687 in Armeegrün. Nach Freigabe und Gegenprobe wäre MediaImage 70471095255425 (800 × 800) statt 70471095222657 passend. Die Massgrafik behalten.
+- Blauer Rucksack 67870894981511. Bild 70478961410433 hat nur 336 × 356 Pixel. Für das [Google-Minimum ab 31.01.2027](https://support.google.com/merchants/answer/6324350?hl=de) grösseres unverändertes Original beschaffen. Bild und deutsche Suchtexte nicht geändert.
+- 26.11.–09.12. erhielt der schwarze Klett-Bauchwickel 66048961905031 über zwei Titelzeilen 26 von 57 kostenlosen Merchant-Klicks aller Märkte. Einzelstück und Set klar trennen, Titeländerung noch offen. Kein Kaufnachweis.
+- IndexNow am 12.12. um 16.45 Uhr Zürich HTTP 200. [Sieben DE-Ziele](https://github.com/allengchour-glitch/aban-news-landing/commit/b123abf09c4edc406c26ab5f1cafaf0d45c3f202). Die drei bereits für die Indexierung freigegebenen FR-Taschen sind separat in ARBEITSSTAND.json unter addendum422.indexNow.frReceipt dokumentiert. Der Regellauf berücksichtigt nur DE-Produktpfade und könnte FR als entfernt markieren. Nicht erneut melden. Google kannte zwei FR-Ziele noch nicht und zeigte für die Hüfttasche den Stand vom 29.11. Die Annahme bei IndexNow belegt keine Google-Aufnahme.
+
+[MERCHANT-CH] im bestehenden Auftrag bei unveränderten Zeiten hinterlegt. Kennzahlen heute abgerufen. Nächster Vergleich mit 13.–19.12. gegen 06.–12.12., erst wenn vollständig. Impressionen, Klicks und Klickrate je URL und Kanal trennen. Alte Ads-Notizen in §18 gekürzt, Grenzen unverändert.
+
 # R421 · CJ-Lager in der EU · 12.12.2026
 
 [Prüfhelfer und Einsatzgrenzen](https://github.com/allengchour-glitch/aban-news-landing/blob/2638203118dc0b30cce3f7f90fd8b9c5f5b0aa2e/dropship/eu-lager-3011/EU-PROBE-1212.md). Im Shop keine aktiven Artikel mit den geprüften EU-Tags. Beide alten EU-Links führen in DE und FR zur CH-Auswahl. Fracht und Auftrag im geprüften Bestellcode ab CN. Keine EU-Ausspielung. CJ-Laufzeitzugang hier nicht verfügbar. Fehlende Bestände nicht als null auslegen. [CJ-EU] im bestehenden Lauf gespeichert, keine Frequenzänderung. Als Erstes die Canvas-Variante 56156939714945 mit frischem Kurs und CJ-Zugang prüfen. Erst bei echtem Lager, belegter Versandroute und positiver Nettomarge weitergehen.

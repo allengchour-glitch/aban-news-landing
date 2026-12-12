@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 421,
-  "updatedAt": "2026-12-12T15:32:32Z",
+  "revision": 422,
+  "updatedAt": "2026-12-12T15:52:15Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90634,5 +90634,100 @@
     "shopifyFr": "67737684214151",
     "automation": "[CJ-EU] im bestehenden Auftrag aktiv und zurückgelesen, Ausführung offen",
     "nextStep": "Bei verfügbarem CJ-Zugang zuerst 56156939714945 DE nach CH lesen. Vor einer Bewerbung Gebühren, reale Route und Lieferzeit prüfen. Keine Bestellung."
+  },
+  "addendum422": {
+    "id": "LUXESTYLE_R422_20261212_MERCHANT",
+    "date": "2026-12-12",
+    "shop": "luxestyle.ch",
+    "merchant": "5797470070",
+    "shopifyAdditionsFR": {
+      "15493858328961": 10,
+      "15493190222209": 9
+    },
+    "mobileChecks": 14,
+    "merchantFr_CH": [
+      {
+        "id": "67870894883207",
+        "fr": "Grand sac à dos de voyage extensible | LuxeStyle Suisse Noir",
+        "ch": "Zugelassen",
+        "issue": []
+      },
+      {
+        "id": "67870894915975",
+        "fr": "Grand sac à dos de voyage extensible | LuxeStyle Suisse Gris",
+        "ch": "Zugelassen",
+        "issue": []
+      },
+      {
+        "id": "67870894948743",
+        "fr": "Grand sac à dos de voyage extensible | LuxeStyle Suisse Vert armée",
+        "ch": "Zugelassen",
+        "issue": []
+      },
+      {
+        "id": "67870894981511",
+        "fr": "Grand sac à dos de voyage extensible | LuxeStyle Suisse Bleu",
+        "ch": "Abgelehnt",
+        "issue": [
+          "image_unwanted_overlays"
+        ]
+      },
+      {
+        "id": "68462115094919",
+        "fr": "Armoire de camping pliante 40 × 40 × 58 cm | LuxeStyle Noir",
+        "ch": "Zugelassen",
+        "issue": []
+      },
+      {
+        "id": "68462115127687",
+        "fr": "Armoire de camping pliante 40 × 40 × 58 cm | LuxeStyle Vert armée",
+        "ch": "Abgelehnt",
+        "issue": [
+          "image_unwanted_overlays"
+        ]
+      },
+      {
+        "id": "68462115160455",
+        "fr": "Armoire de camping pliante 40 × 40 × 58 cm | LuxeStyle Beige",
+        "ch": "Zugelassen",
+        "issue": []
+      }
+    ],
+    "indexNow": {
+      "utc": "2026-12-12T15:45:01+00:00",
+      "http": 200,
+      "urls": [
+        "https://luxestyle.ch/fr/products/hufttasche-holo-gold-fgabo36014",
+        "https://luxestyle.ch/fr/products/rucksack-clarity-transparent-fgabo36032",
+        "https://luxestyle.ch/fr/products/crossbody-tasche-holo-pink-fgabo36038",
+        "https://luxestyle.ch/products/mousepad-baehnli",
+        "https://luxestyle.ch/products/kissen-alpaufzug",
+        "https://luxestyle.ch/products/tote-matterhorn-sun",
+        "https://luxestyle.ch/products/shirt-merci-vilmal",
+        "https://luxestyle.ch/products/tasse-murmeli",
+        "https://luxestyle.ch/products/keramik-tasse-selbst-gestalten",
+        "https://luxestyle.ch/products/tasse-zum-selbstgestalten"
+      ],
+      "deLedger": "https://github.com/allengchour-glitch/aban-news-landing/commit/b123abf09c4edc406c26ab5f1cafaf0d45c3f202",
+      "frReceipt": [
+        "https://luxestyle.ch/fr/products/hufttasche-holo-gold-fgabo36014",
+        "https://luxestyle.ch/fr/products/rucksack-clarity-transparent-fgabo36032",
+        "https://luxestyle.ch/fr/products/crossbody-tasche-holo-pink-fgabo36038"
+      ]
+    },
+    "window": [
+      "2026-11-26",
+      "2026-12-09"
+    ],
+    "organicMerchantAllMarkets": {
+      "clicks": 57,
+      "impressions": 2544
+    },
+    "gscCHWebWickel": {
+      "clicks": 12,
+      "impressions": 403
+    },
+    "automation": "[MERCHANT-CH] im bestehenden Lauf gespeichert und geprüft, Zeitplan unverändert. Ausführung offen.",
+    "nextStep": "Bildfreigaben und Grössen prüfen. Keine erneute IndexNow-Meldung derselben Änderungen. Wirkung in separaten abgeschlossenen Zeiträumen bewerten. Keine Kaufzuordnung."
   }
 }
