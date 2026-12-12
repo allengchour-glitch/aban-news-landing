@@ -4794,3 +4794,13 @@ Am Variantenfoto modelliert nimmt das Paar x346–734/y625–1185 ein. Zwischen 
 Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten bestehenden Abbruchmail `VfffLv` seit dem Filterwechsel am 04.12. nachholen. Der aktuelle Kontostand und der Flow-Report konnten heute nicht gelesen werden. [Datierter Filterbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/theme-reibung-0312/klaviyo-e1/nachher.json)
 
 [LUXESTYLE_R414_20261212_MORGEN]
+
+### Nachtrag um 08.36 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kinderzimmer-Sternenprojektor | Nach Bestätigung durch den Inhaber genau die belegte Stromversorgungszeile von «Batterie/Akku» auf «USB» geändert. Shopify und beide öffentlichen Sprachpfade zurückgelesen. | Live in DE und FR. Beide zeigen USB, Variante 55881805201793, CHF 35.90, das bisherige Bild und einen aktiven Kaufknopf. |
+
+[DE-Produktseite](https://luxestyle.ch/products/sternenprojektor-fur-kinderzimmer-054208?variant=55881805201793) · [FR-Produktseite](https://luxestyle.ch/fr/products/sternenprojektor-fur-kinderzimmer-054208?variant=55881805201793)
+
+[LUXESTYLE_R415_20261212_USB]

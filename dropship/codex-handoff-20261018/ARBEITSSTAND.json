@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 414,
-  "updatedAt": "2026-12-12T07:10:47Z",
+  "revision": 415,
+  "updatedAt": "2026-12-12T07:36:01Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90291,5 +90291,30 @@
       "newSupplierReplyFound": false
     },
     "measuredSaleEffect": null
+  },
+  "addendum415": {
+    "at": "2026-12-12T07:36:01Z",
+    "dateZurich": "2026-12-12",
+    "proof": "TAGESPROTOKOLL.md#nachtrag-um-0836-uhr-zürich",
+    "shopify": {
+      "taskId": "product-attribute-completeness",
+      "productId": "15449432621441",
+      "variantId": "55881805201793",
+      "oldSupply": "Batterie/Akku",
+      "newSupply": "USB",
+      "supplierProductId": "1628625788713054208",
+      "ownerConfirmed": true,
+      "confirmedWriteAt": "2026-12-12T07:35:53Z",
+      "adminReadback": true,
+      "publicReadback": {
+        "de": 200,
+        "fr": 200,
+        "visibleSupply": "USB",
+        "priceCHF": "35.90",
+        "imageId": "69872112992641",
+        "cartEnabled": true
+      },
+      "nextAllowedStep": "Stromversorgungszeile abgeschlossen."
+    }
   }
 }

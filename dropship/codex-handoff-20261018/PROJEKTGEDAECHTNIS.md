@@ -1,3 +1,9 @@
+# R415 · USB-Stromversorgung beim Kinderzimmer-Sternenprojektor · 12.12.2026
+
+Die in R414 belegte Stromversorgungszeile ist korrigiert. Für Produkt 15449432621441 und Variante 55881805201793 zeigen DE und FR öffentlich «USB». CHF 35.90, Bild und Kaufknopf wurden gegengeprüft. Der Inhaber bestätigte, dass solche eindeutig belegten Angaben im Rahmen seiner bestehenden Freigabe direkt korrigiert werden sollen. [Tagesprotokoll](TAGESPROTOKOLL.md#nachtrag-um-0836-uhr-zürich)
+
+[LUXESTYLE_R415_20261212_USB]
+
 # R414 · USB-Kaufweg, Kanallücken und Cascade-Bildanschluss · 12.12.2026
 
 Auf dem öffentlichen DE-/FR-Kaufweg des Kinderzimmer-Sternenprojektors steht «Batterie/Akku». Für das zugeordnete CJ-Modell ist USB belegt. Der geprüfte Ein-Zeilen-Diff liegt zur produktspezifischen Freigabe vor. Metricool hat auf allen sechs Kanälen vom 12.–19.12. keine Termine. Cascade hat einen am Variantenfoto vermessenen Bildanschluss und sechs Kanalentwürfe. Originale A/B/C und Filmrechte bleiben offen. Der Klaviyo-Zugang verlangt eine erneute Anmeldung. Die vier genehmigten DNS-Ziele sind weiterhin öffentlich bestätigt. [Tagesbeleg und Entwürfe](TAGESPROTOKOLL.md#12122026)
