@@ -4838,3 +4838,26 @@ gid://shopify/Product/16786597347719	taschen	Handtasche Kurztrip – 20–35 L, 
 gid://shopify/Product/16786597642631	kleider	Elegantes Wickelkleid mit Halterneck, ärmellos
 gid://shopify/Product/16786598003079	kleider	Wollkleid mit quadratischem Kragen
 gid://shopify/Product/16786598166919	taschen	Faltbare Reisetasche 56-75 l, wasserfest, Canvas
+gid://shopify/Product/16786634506631	kleider	Trägerkleid mit V-Ausschnitt und Taillenband
+gid://shopify/Product/16786634703239	taschen	Sporttasche mit Nassfach · 52 cm
+gid://shopify/Product/16786634932615	taschen	Umhängetasche aus Rindsleder mit USB-Anschluss
+gid://shopify/Product/16786635096455	kleider	Schulterfreies Minikleid mit Schnürung
+gid://shopify/Product/16786646499719	taschen	Nylon-Umhängetasche mit Querformat
+gid://shopify/Product/16786668749191	taschen	Leder Aktentasche
+gid://shopify/Product/16786669502855	taschen	Herren-Umhängetasche aus Rindsleder · 18 cm
+gid://shopify/Product/16786679071111	taschen	Canvas-Umhängetasche für Laptop · 38 cm
+gid://shopify/Product/16786702238087	taschen	Outdoor-Flaschentasche mit Magnetverschluss
+gid://shopify/Product/16786715378055	kleider	Trägerkleid mit V-Ausschnitt, lang
+gid://shopify/Product/16786719834503	kleider	Langarm-Maxikleid mit Rückenausschnitt
+gid://shopify/Product/16786748703111	kleider	Blusenkleid mit Reverskragen und Volants
+gid://shopify/Product/16786785075591	taschen	Sporttasche mit Nass-Trocken-Trennung, 20-35 l
+gid://shopify/Product/16786785960327	kleider	Neckholder-Rückenfreies Sommerkleid mit Print
+gid://shopify/Product/16786789892487	kleider	Chiffonkleid mit Blumenprint, Puffärmeln und Schlitz
+gid://shopify/Product/16786802442631	kleider	Trägerkleid mit Bindegürtel
+gid://shopify/Product/16786814468487	taschen	Reisetasche Canvas 52 cm · Handgepäck
+gid://shopify/Product/16786815353223	kleider	Sommerkleid mit V-Ausschnitt und Streifen
+gid://shopify/Product/16786824462727	taschen	Reise- und Sporttasche aus Kunstleder
+gid://shopify/Product/16786826822023	kleider	Sommerkleid mit Blumenprint und kurzen Ärmeln
+gid://shopify/Product/16786827411847	taschen	Angler-Bauchtasche mit Tragegurt · 35 × 30,5 × 10,5 cm
+gid://shopify/Product/16786828624263	kleider	Blumen-Spitzenkleid mit Schnürung, lang
+gid://shopify/Product/16786830688647	taschen	Handtasche aus Rindsleder mit Schulterriemen
