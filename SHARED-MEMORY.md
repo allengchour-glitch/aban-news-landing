@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Büroprojekte und Lieferpakete · 12.12.2026
+
+Aktuelle Übergabe in [Büroprojekte und Lieferpakete prüfen](docs/CODEX-CLAUDE-UEBERGABE.md).
+Die Prüfung der 14 Verkaufswege läuft im bestehenden Seitenbau und in der Zentrale.
+Sie vergleicht Quellmerkmale. Die vier Prototypen erhalten den Paketmeilenstein
+erst nach Abgleich beider ZIP-Inhalte. Kundensystem, Pilotabnahme und Lieferung
+bleiben offen. Keine Änderung an Anzeigen, Videos oder privatem Dashboard.
+
 ## Codex: bestehenden Wächterentwurf auf aktuellem Main fertigführen ·11.12.2026
 
 Aktueller Fortsetzungsstand: PR3375 und3377 sind übernommen; Kaufwiederaufnahme98dcb7b12ebf öffentlich bestätigt, tatsächlicher Hauptseitenbau48780705995 am11.12.12:19:45UTC abgeschlossen. Diese Funktionen nicht erneut bauen. Auf Besitzer «ok weiter» den vorhandenen PR3376 auf eigenem isoliertem Branch codex/waechter-1112 vom Mainfc05b78a187493171ad9c7780604c9764ed49844 fortgeführt. Wächtercode, Testzusatz und vorhandene Testverdrahtung bytegleich zum zuvor geprüften14f3e6113c919c4a720c846760da6bb4a2de20cd; nur aktuelle Übergaben zusammengeführt.

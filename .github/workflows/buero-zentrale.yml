@@ -33,6 +33,11 @@ jobs:
             /**/*.html
             /sitemap.xml
             /robots.txt
+            /data/shop-products.json
+            /js/checkout-config.js
+            /js/pay-config.js
+            /js/ki-studio.js
+            /js/shop-config.js
             /tools/buero/
             /tools/entwicklerbuero/
             /.github/workflows/

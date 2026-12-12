@@ -34,16 +34,12 @@ def bericht_lesen(pfad):
     if sta['bauen'] == 'bestanden':
         if sta['pruefen'] != 'bestanden':
             raise ValueError('Bau ohne bestandene Prüfung ist nicht belegt.')
-        for name in ('automationen.zip', 'anfragen-assistent.zip'):
-            with zipfile.ZipFile(p.parent / name) as z:
-                if not z.namelist() or z.testzip() is not None:
-                    raise ValueError('Lieferpaket ist nicht bestätigt.')
         spec = importlib.util.spec_from_file_location('oeffentliche_projekte', DEV / 'projekte.py')
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         # Fortschritt aus tatsächlichen Lieferpaketen und festen Projektdaten neu ableiten.
         # Beliebige Projekttexte, Links und weitere Berichtsfelder nie übernehmen.
-        for item in mod.bericht(p.parent, True):
+        for item in mod.bericht(p.parent, True, bau_bestaetigen=True):
             projekte.append({k: item[k] for k in ('id', 'name', 'buero', 'prozent', 'schritte', 'naechstes')})
     return {'version': 1, 'projekt': 'anfragen-assistent', 'dauerlauf': False,
             'gemessen': gem.isoformat(), 'stationen': dict(sta), 'projekte': projekte}

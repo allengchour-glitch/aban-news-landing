@@ -160,7 +160,7 @@ async function bild(p, datei) {
 }
 
 const ZIEL = harness();
-const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
 async function oeffne(breite, hoehe, hash) {
   const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, reducedMotion: 'reduce' });
@@ -168,7 +168,17 @@ async function oeffne(breite, hoehe, hash) {
   const meldungen = [];
   p.on('pageerror', (e) => meldungen.push('pageerror: ' + String(e.message).slice(0, 200)));
   p.on('console', (m) => { if (m.type() === 'error') meldungen.push('console: ' + m.text().slice(0, 200)); });
-  await p.goto('file://' + ZIEL + (hash ? '#' + hash : ''));
+  // Nur den lokalen Bau ausliefern. Auch bei gesperrten file:-URLs kein externer Abruf.
+  const origin = 'https://dashboard-test.invalid';
+  await ctx.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === '/') return route.fulfill({ path: ZIEL });
+    if (/^\/(?:kb-stil|lx-offen|lx-suche)\.css$|^\/kb(?:-geldmanager|3d-code|3d-pack-[123])\.js$/.test(url.pathname))
+      return route.fulfill({ path: path.join(BAU, url.pathname.slice(1)) });
+    return route.abort();
+  });
+  await p.goto(origin + '/' + (hash ? '#' + hash : ''));
   await p.waitForTimeout(400);
   return { p, ctx, meldungen };
 }
@@ -214,6 +224,29 @@ for (const [name, breite, hoehe] of [['desktop', 1280, 900], ['handy', 390, 844]
   await p.evaluate(() => window.__alleZeichnen());
   const liste = await p.evaluate(() => document.querySelectorAll('#kb-pane-liste .kb-row').length);
   pruefe(liste === BUERO_ZEILEN && liste > 0, T('Büro, Ansicht «Liste»: so viele Zeilen wie die Daten haben'), [liste, BUERO_ZEILEN]);
+
+  // Filtern und Nachladen dürfen keinen unsichtbaren Auftrag zum Kopieren stehen lassen.
+  const register = p.locator('#kb-pane-liste .kb-projektverbund');
+  await register.locator('summary').click();
+  const projektSuche = register.locator('input[type=search]');
+  const treffer = () => register.locator('[data-projekt]:visible').evaluateAll((karten) => karten.map((k) => k.dataset.projekt));
+  await projektSuche.fill('stripe');
+  await p.evaluate(() => window.__alleZeichnen());
+  pruefe((await treffer()).join() === 'kits,finanzen,monitor', T('Verkaufsweg und Öffnung bleiben beim Nachladen erhalten'));
+  pruefe(await projektSuche.evaluate((el) => document.activeElement === el), T('Fokus bleibt im Suchfeld'));
+  await register.locator('select').selectOption('Anfrage');
+  pruefe((await treffer()).length === 0, T('Verkaufsweg und Suchwort gelten zusammen'));
+  await register.locator('[data-projekt-reset]').click();
+  pruefe((await treffer()).length === 14, T('Zurücksetzen zeigt wieder alle Projekte'));
+  await register.locator('[data-auftrag="projekt_kits"]').click();
+  const filter = p.locator('[data-auftrags-buero]');
+  await filter.selectOption('Social Media');
+  pruefe(await p.locator('[data-auftrag-auswahl]').isHidden(), T('Ausgefilterter Auftrag verschwindet'));
+  await register.locator('[data-auftrag="projekt_monitor"]').click();
+  pruefe(await filter.inputValue() === 'Entwicklerbüro' && await p.locator('[data-auftrags-grid] [data-auftrag="projekt_monitor"]').isVisible(),
+    T('Auswahl über die Projektkarte zeigt den passenden Auftrag im richtigen Büro'));
+  await p.locator('[data-close-orders]').click();
+  await register.locator('summary').click();
 
   // Büro: Tabelle «Kanäle laut Metricool» (Kurzbericht Version 2, steht in der Ansicht «Liste» und im 2D-Büro).
   // Ohne Bericht bleibt sie leer und unsichtbar; mit Bericht trägt sie eine Zeile je Kanal, und die Social-Zeilen nennen ihn.

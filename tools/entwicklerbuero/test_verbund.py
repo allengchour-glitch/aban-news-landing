@@ -30,3 +30,118 @@ class VerbundTest(unittest.TestCase):
         self.assertTrue(all(re.fullmatch(r'/(?:[a-z0-9/-]*)',p['pfad']) for p in data))
         self.assertTrue(all('nicht' in p['messung'] for p in data))
         self.assertTrue(all('prozent' not in p and 'umsatz' not in p for p in data))
+
+    def test_projektbuero_bleibt_unabhaengig_vom_fachteam(self):
+        r = zentrale.planen({}, {}, datetime.now(timezone.utc))
+        jobs = {j['id']: j for j in r['hirn_planung']['aufgaben']}
+        for p in verbund.katalog():
+            job = jobs['verbund_' + p['id']]
+            self.assertEqual(job['buero'], p['buero'])
+            self.assertEqual(job['rolle'], p['rolle'])
+        self.assertEqual(jobs['verbund_notfall']['experte'], 'Checkout-Experte')
+        self.assertEqual(jobs['verbund_notfall']['buero'], 'Shop')
+
+    def test_beide_vorlagen_haben_dasselbe_register_ohne_pruefbehauptung(self):
+        root = Path(__file__).resolve().parents[2]
+        for name in ('ki-buero.html', 'tools/buero/seite.html'):
+            html = (root / name).read_text()
+            self.assertEqual(json.loads(re.search(r'id="kb-projektverbund">(.*?)</script>', html)[1]), verbund.katalog())
+            self.assertIn('id="kb-wegpruefung">{}</script>', html)
+        anfragen = {p['id'] for p in verbund.katalog() if p['gruppe'] == 'Anfrage'}
+        self.assertEqual(anfragen, {'audit', 'sichtbarkeit', 'notfall', 'automation', 'services'})
+
+
+class EinstiegeTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root/'data').mkdir()
+        (self.root/'js').mkdir()
+        self.shop = [{'slug':'alle-kits', 'buy':'https://buy.stripe.com/Bundle'},
+                     {'slug':'finanz-kompass', 'buy':'https://buy.stripe.com/Kompass'}]
+        self.schreiben('data/shop-products.json', json.dumps(self.shop))
+        self.schreiben('js/shop-config.js', 'window.ABAN_SHOP = ' + json.dumps(self.shop) + ';')
+        self.schreiben('js/checkout-config.js', '''window.ABAN_CHECKOUT = {
+  MONITOR_ABO_URL: "https://buy.stripe.com/Abo",
+  AUDIT_BUY_URL: "",
+  PAKET_BUY_URL: "",
+  NOTFALL_BUY_URL: ""
+};''')
+        self.lemon = 'https://abannews.lemonsqueezy.com/checkout/buy/abcde123-abcd-1234-1234-12345678901'
+        keys = ('PRO_MONTHLY_URL', 'PRO_YEARLY_URL', 'PREMIUM_MONTHLY_URL', 'PREMIUM_YEARLY_URL')
+        self.schreiben('js/pay-config.js', 'window.ABAN_PAY = {\n' + ',\n'.join(
+            f'{k}: "{self.lemon}{i}"' for i,k in enumerate(keys)) + '\n};')
+        self.schreiben('js/ki-studio.js', """var pay = window.ABAN_PAY, m = pay.PRO_MONTHLY_URL, y = pay.PRO_YEARLY_URL;
+[['proBuyMonthly2', m], ['proBuyYearly', y]].forEach(function(p){var el=document.getElementById(p[0]);el.href = p[1]});""")
+
+    def schreiben(self, name, text):
+        (self.root / name).write_text(text, encoding='utf-8')
+
+    def stand(self):
+        return {p['id']:p['pruefung'] for p in verbund.pruefen(self.root)}
+
+    def test_jeder_einstieg_mit_und_ohne_erwartetes_element(self):
+        seiten = {
+            'kits': '<div id="shop"></div><script src="/js/shop-config.js"></script><script>fetch("/data/shop-products.json");a.href=p.buy?p.buy:null</script>',
+            'finanzen': """<a id="kompass-kauf" href="/shop#kit-finanz-kompass"></a><script>fetch('/data/shop-products.json');if(x.slug==='finanz-kompass')a.href=p.buy</script>""",
+            'cockpit': f'<a id="buy" href="{self.lemon}9">Pro</a>',
+            'studio': '<a id="proBuyMonthly2"></a><a id="proBuyYearly"></a><script src="/js/pay-config.js"></script><script src="/js/ki-studio.js"></script>',
+            'monitor': '<a id="buybtn" href="#"></a><script src="/js/checkout-config.js"></script><script>var MONITOR_ABO_URL=ABAN_CHECKOUT.MONITOR_ABO_URL;b.href=MONITOR_ABO_URL</script>',
+            'automation': """<form id="f"><button type="submit" id="send"></button></form><script>f.addEventListener("submit",function(){var url="mailto:hallo@abannews.com?subject=Anfrage";window.location.href=url;})</script>""",
+            'services': '<a href="mailto:hallo@abannews.com?subject=Anfrage%20Leistungen"></a>',
+            'buecher': '<a href="/downloads/anti-hype-ebook.pdf"></a><a href="/downloads/anti-hype-ebook.epub"></a>',
+            'newsletter': '<form id="signup" action="https://abannews.beehiiv.com/subscribe"><input type="email" name="email"><button type="submit"></button></form>',
+            'luxestyle': '<a href="https://luxestyle.ch"></a>',
+            'marktplatz': '<input type="search" id="q"><button id="go"></button><a href="/angebote-suche.html"></a>',
+        }
+        for ident, key, subject in [('audit','AUDIT','KI-Sichtbarkeits-Audit'),
+                                    ('notfall','NOTFALL','Der%20Notfall-Ordner'),
+                                    ('sichtbarkeit','PAKET','KI-Sichtbarkeit%20Komplett-Paket')]:
+            seiten[ident] = (f'<a id="buybtn" href="mailto:hallo@abannews.com?subject={subject}&amp;body=Anfrage"></a>'
+                             f'<script src="/js/checkout-config.js"></script><script>ABAN_CHECKOUT.{key}_BUY_URL</script>')
+        for p in verbund.katalog():
+            datei = (p['pfad'][1:] or 'index') + '.html'
+            with self.subTest(projekt=p['id']):
+                self.schreiben(datei, seiten[p['id']])
+                self.assertEqual(self.stand()[p['id']], 'gefunden')
+                self.schreiben(datei, '<a href>Unvollständig</a><!--' + seiten[p['id']] + '-->')
+                self.assertEqual(self.stand()[p['id']], 'abweichung')
+                self.schreiben(datei, seiten[p['id']])
+        self.assertEqual(list(self.stand().values()), ['gefunden'] * 14)
+        self.schreiben('data/shop-products.json', json.dumps(self.shop + self.shop))
+        self.assertEqual(self.stand()['kits'], 'abweichung')
+        self.schreiben('data/shop-products.json', json.dumps(self.shop + [{'slug':'ki-sichtbarkeit-audit','buy':'https://buy.stripe.com/Audit'}]))
+        self.assertEqual(self.stand()['audit'], 'abweichung')
+        self.schreiben('data/shop-products.json', '{')
+        self.assertEqual(self.stand()['finanzen'], 'unbekannt')
+        self.assertEqual(self.stand()['newsletter'], 'gefunden')
+
+    def test_kommentar_und_metadaten_sind_keine_buttonzuweisung(self):
+        name = 'ki-sichtbarkeit-monitor.html'
+        anker = '<a id="buybtn" href="#"></a><script src="/js/checkout-config.js"></script>'
+        code = 'var MONITOR_ABO_URL=ABAN_CHECKOUT.MONITOR_ABO_URL;b.href=MONITOR_ABO_URL'
+        for inaktiv in ('<script>/*' + code + '*/</script>', '<script>//' + code + '</script>',
+                        '<script type="application/ld+json">' + code + '</script>'):
+            self.schreiben(name, anker + inaktiv)
+            self.assertEqual(self.stand()['monitor'], 'abweichung')
+
+    def test_fremde_kaeufe_und_fehlende_quellen_nie_bestaetigen(self):
+        self.schreiben('business-cockpit.html', f'<a id="buy" href="{self.lemon}0?media=0"></a>')
+        self.schreiben('ki-studio.html', '<a id="proBuyMonthly2"></a><a id="proBuyYearly"></a><script src="/js/pay-config.js"></script><script src="/js/ki-studio.js"></script>')
+        self.schreiben('ki-sichtbarkeit-monitor.html', '<a id="buybtn" href="#"></a><script src="/js/checkout-config.js"></script><script>ABAN_CHECKOUT.MONITOR_ABO_URL;b.href=MONITOR_ABO_URL</script>')
+        self.schreiben('data/shop-products.json', json.dumps([{'slug':'einmalig', 'buy':'https://buy.stripe.com/Abo'}]))
+        stand = self.stand()
+        for k in ('cockpit', 'studio', 'monitor'):
+            self.assertEqual(stand[k], 'abweichung')
+        self.schreiben('business-cockpit.html', '<a id="buy" href></a>')
+        self.assertEqual(self.stand()['cockpit'], 'abweichung')
+        self.schreiben('leistungen.html', '<a href>NICHT-EXPORTIEREN</a>')
+        r = zentrale.planen({}, {}, datetime.now(timezone.utc), self.root)
+        jobs = {j['id']:j for j in r['hirn_planung']['aufgaben']}
+        self.assertLess(jobs['verbund_services']['prioritaet'], jobs['verbund_studio']['prioritaet'])
+        self.assertNotIn('NICHT-EXPORTIEREN', json.dumps(r))
+        zentrale.exportieren(r, self.root/'export')
+        text = (self.root/'export/Obsidian-Buero/Projekte.md').read_text()
+        for hinweis in verbund.BEFUNDE.values():
+            self.assertIn(hinweis, text)

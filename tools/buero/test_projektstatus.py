@@ -1,4 +1,5 @@
 from datetime import datetime, timezone, timedelta
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -10,6 +11,10 @@ import zipfile
 import projektstatus
 import webseite
 
+spec = importlib.util.spec_from_file_location('werkstatt_projekte', projektstatus.DEV / 'projekte.py')
+projekte = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(projekte)
+
 
 class ProjektstatusTest(unittest.TestCase):
     def quelle(self, root, bauen='bestanden', pruefen='bestanden', angebot='entwurf'):
@@ -18,9 +23,7 @@ class ProjektstatusTest(unittest.TestCase):
             'gemessen': datetime.now(timezone.utc).isoformat(),
             'stationen': {'bauen': bauen, 'pruefen': pruefen, 'angebot': angebot},
             'geheim': 'PRIVATER-INHALT', 'projekte': [{'name': 'PRIVATER-INHALT'}]}))
-        for name in ('automationen.zip', 'anfragen-assistent.zip'):
-            with zipfile.ZipFile(root / name, 'w') as z:
-                z.writestr('demo.txt', 'Erfundenes Beispiel')
+        projekte.pakete_bauen(root)
         return p
 
     def modellbau(self, cmd, **kwargs):
@@ -97,6 +100,35 @@ if(!r.gleich||!Number.isFinite(r.jetzt)||r.jetzt<r.vorher||r.jetzt>r.nachher)pro
             p = self.quelle(root, pruefen='fehlgeschlagen')
             with self.assertRaises(ValueError):
                 projektstatus.bericht_lesen(p)
+
+    def test_bau_mit_abweichendem_zip_bleibt_unbestaetigt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for paket in ('automationen.zip', 'anfragen-assistent.zip'):
+                p = self.quelle(root)
+                with zipfile.ZipFile(root / paket) as z:
+                    dateien = [(name, z.read(name)) for name in z.namelist()]
+                name, inhalt = dateien[0]
+                varianten = {
+                    'attrappe': [('demo.txt', b'Beispiel')],
+                    'fehlt': dateien[1:],
+                    'zusatz': dateien + [('fremd.txt', b'Gegenprobe')],
+                    'doppelt': dateien + [dateien[0]],
+                    'umbenannt': [('anders.py', inhalt)] + dateien[1:],
+                    'inhalt': [(name, inhalt[::-1])] + dateien[1:],
+                }
+                for fall, eintraege in varianten.items():
+                    with self.subTest(paket=paket, fall=fall):
+                        with zipfile.ZipFile(root / paket, 'w') as z:
+                            for n, daten in eintraege:
+                                if n in z.namelist():
+                                    with self.assertWarns(UserWarning):
+                                        z.writestr(n, daten)
+                                else:
+                                    z.writestr(n, daten)
+                        with self.assertRaises(ValueError):
+                            projektstatus.bericht_lesen(p)
+                        self.assertEqual([r['prozent'] for r in projekte.bericht(root, True)], [43] * 4)
 
     def test_falsche_zeit_und_zustaende_werden_abgelehnt(self):
         with tempfile.TemporaryDirectory() as tmp:

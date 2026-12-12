@@ -59,7 +59,8 @@ def bauen(ziel, design_paket=None, werkstatt_status=None, ablauf_status=None):
                 'dev_bauen': 'Projektfortschritt ansehen und die noch offene Kundenanbindung vorbereiten.',
                 'dev_pruefen': 'Letzte Prüfergebnisse und offene Pilotfragen ansehen.',
                 'dev_angebot': 'Leistungsumfang, Preis und eigenen Produkt-Checkout festlegen.'}[row['id']]
-            row['befund'] = row['befund'].replace('Lokaler Prototyp;', 'Geprüfter Prototyp;').replace('Kein Dauerlauf.', 'Automatischer Prüflauf geplant alle sechs Stunden; kein ständig aktiver Agent.')
+            if report['stationen']['pruefen'] == 'bestanden':
+                row['befund'] = row['befund'].replace('Lokaler Prototyp;', 'Geprüfter Prototyp;')
     tree=ast.parse((ROOT/'pruefung/harness.py').read_text())
     template=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='KOPF' for t in n.targets))
     # Die feste Testuhr gehört nur in den Nachbau, nie auf die öffentliche Seite.
@@ -69,6 +70,14 @@ def bauen(ziel, design_paket=None, werkstatt_status=None, ablauf_status=None):
         raise ValueError("Die Testuhr lässt sich nicht sicher aus der Webvorlage entfernen.")
     template=template.replace('<html lang="de"><head>','<html lang="de"><head><title>KI-Büro – Webansicht</title><meta name="robots" content="noindex,nofollow">')
     body=(ROOT/'seite.html').read_text()
+    # Nur feste Befunde aus dem Seitenbau einbetten. Keine URLs oder fremden Quelltexte.
+    spec = importlib.util.spec_from_file_location('verbund', ROOT.parent / 'entwicklerbuero/verbund.py')
+    verbund = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verbund)
+    projekte = verbund.pruefen(Path(ziel).parent)
+    befunde = {p['id']: p['pruefung'] for p in projekte}
+    body = body.replace('id="kb-wegpruefung">{}</script>',
+                        'id="kb-wegpruefung">' + json.dumps(befunde) + '</script>')
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['node',str(ROOT/'3d/bauen.mjs'),tmp],check=True,capture_output=True)
         def inline(match):

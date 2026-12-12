@@ -27,6 +27,10 @@ class FortschrittTest(unittest.TestCase):
             self.assertEqual(projekte.bericht(tmp, True)[0]['prozent'], 43)
             for name in ('automationen.zip', 'anfragen-assistent.zip'):
                 (Path(tmp) / name).write_bytes(b'demo')
+            self.assertEqual([p['prozent'] for p in projekte.bericht(tmp, True)], [43] * 4)
+            projekte.pakete_bauen(tmp)
+            self.assertEqual([p['prozent'] for p in projekte.bericht(tmp, False)], [29] * 4)
             result = projekte.bericht(tmp, True)
+            self.assertEqual(len(result), 4)
             self.assertTrue(all(p['prozent'] == 57 for p in result))
             self.assertTrue(all(not step['fertig'] for p in result for step in p['schritte'][4:]))

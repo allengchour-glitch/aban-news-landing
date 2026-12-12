@@ -6,8 +6,16 @@ Die öffentliche Webseite lädt zusätzlich `buero-ablaufstatus.json`. Der Seite
 
 Der geplante Büro-Lauf löst bereits eine neue Seitenveröffentlichung aus. Der Deployment-Token erhält dafür nur zusätzlich `actions: read`, keine Schreibrechte für Shop, Social Media oder Zahlungen. Der Direktlink zu einem Angebot richtet keinen Checkout, Reportversand oder Kontozugang ein. Die tatsächlichen Lücken bleiben im Projektregister sichtbar.
 
+## Verkaufswege gegenprüfen
+
+Der Seitenbau prüft die HTML-Dateien im Ausgabeordner. Die Zentrale prüft die entsprechenden Quellen im Repository. Beide nutzen `verbund.pruefen`. Die Prüfung liest Seitenmerkmale, Konfigurationswerte und den öffentlichen Shop-Katalog. Sie ruft keine Anbieter auf und führt kein JavaScript aus. Der Befund „Einstieg im Quelltext gefunden“ belegt weder die Erreichbarkeit noch den Vertrag beim Zahlungsanbieter. Eine geänderte Struktur kann eine erneute Prüfung erfordern.
+
+Abweichende und unlesbare Quellen erscheinen unter „Prüfen“ und erhalten in der Planung Vorrang vor den regulären Projektaufgaben. Nach der Korrektur bewertet der nächste reguläre Bau die Quellen erneut. Vorlagen ohne Befunde zeigen nur das Register. Das Projektbüro bleibt auch dann zuständig, wenn eine Fachrolle aus einem anderen Büro unterstützt.
+
+Die Werkstatt vergleicht beide ZIP-Dateien mit der vorgesehenen Dateiliste und den aktuellen Quelldateien. Beim Einlesen für die Webansicht wird der Vergleich wiederholt. Ein bestätigtes Paket ist ein lokaler Bauschritt. Kundenzugang, Abnahme und Auslieferung bleiben getrennt.
+
 ## Fertige Aufträge
 
-`auftraege.py` enthält zwölf konkrete Büroaufträge und je einen Prüfauftrag für die 14 Angebotsbereiche. Der Button Fertige Aufträge öffnet die nach Büro filterbare Auswahl. Projektkarten und Arbeitsplatzdetails wählen den passenden Auftrag direkt aus. Der Text ist vollständig vorbereitet; ein Eingabefeld muss nicht ausgefüllt werden.
+`auftraege.py` enthält 14 allgemeine Büroaufträge und je einen Prüfauftrag für die 14 Angebotsbereiche. Der Button Fertige Aufträge öffnet die nach Büro filterbare Auswahl. Projektkarten und Arbeitsplatzdetails wählen den passenden Auftrag direkt aus. Der Text ist vollständig vorbereitet; ein Eingabefeld muss nicht ausgefüllt werden.
 
 Die Auswahl führt keine Aufgabe aus. Du öffnest den fertigen Text über einen ChatGPT-Link in einem neuen Tab oder kopierst ihn für den bereits verbundenen Chat. Private Messwerte, Kontodaten und dieser Gesprächsverlauf werden dabei nicht übertragen. Der neue Chat muss seinen verfügbaren Zugriff selbst prüfen. Bei gesperrter Zwischenablage wird der Text zur manuellen Kopie ausgewählt. Aufträge erlauben keine Kundennachrichten, Veröffentlichungen oder Zahlungs-, Preis- und Budgetänderungen. Fehlende Voraussetzungen bleiben ausdrücklich offen.
