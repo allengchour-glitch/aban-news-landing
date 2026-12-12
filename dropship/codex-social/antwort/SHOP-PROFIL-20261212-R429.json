@@ -1,0 +1,486 @@
+{
+  "revision": 429,
+  "date": "2026-12-12",
+  "locale": "fr-CH",
+  "shop": "94368563585",
+  "publication": "301971014017",
+  "merchant": "https://shop.com/m/58drqct2j3",
+  "adminReadBack": [
+    {
+      "id": "gid://shopify/Product/16706216132999",
+      "fr": {
+        "title": "Stickers de Noël pour fenêtres",
+        "product_type": "Décoration d’intérieur",
+        "meta_title": "Stickers de Noël pour fenêtres, deux motifs | LuxeStyle",
+        "meta_description": "Choisissez le décor blanc 813 ou le décor multicolore 803 pour vos fenêtres. Un rouleau de deux feuilles en PVC. Format déplié de 50 × 35,3 cm.",
+        "body_html": "<p>Choisissez le motif qui habillera votre fenêtre. Chaque rouleau contient deux feuilles de stickers en PVC.</p>\n<h3>Quel décor choisir ?</h3>\n<ul>\n<li><strong>813 Blanc</strong> – Des boules suspendues, des flocons et des sapins entourent des cerfs et un bonhomme de neige. Une petite pancarte porte l’inscription « Merry Christmas ».</li>\n<li><strong>803 Multicolore</strong> – Des boules rouges, bleues et jaunes, une canne en sucre et un sapin accompagnent le traîneau du Père Noël.</li>\n</ul>\n<h3>Dimensions</h3>\n<p>Le format déplié indiqué par le fournisseur est de 50 × 35,3 cm. Les photos de mise en scène montrent de grandes baies vitrées. Mesurez votre vitre avant de choisir l’emplacement.</p>\n<p>Le rouleau emballé mesure 35,5 cm de long et 4 cm d’épaisseur. Il pèse 120 g. Les dimensions et les couleurs peuvent varier légèrement.</p>"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOption/19667420086663",
+      "fr": {
+        "name": "Couleur"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/59024584999303",
+      "fr": {
+        "name": "813 Blanc"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/59024585032071",
+      "fr": {
+        "name": "803 Multicolore"
+      }
+    },
+    {
+      "id": "gid://shopify/Collection/757753840007",
+      "fr": {
+        "title": "Nos découvertes",
+        "body_html": "<p>Des trouvailles pour la maison et les déplacements, sélectionnées par LuxeStyle.</p>"
+      }
+    },
+    {
+      "id": "gid://shopify/Collection/757437432199",
+      "fr": {
+        "title": "Tasses à offrir",
+        "body_html": "<p>Des tasses aux motifs originaux pour un anniversaire ou une petite attention.</p>"
+      }
+    },
+    {
+      "id": "gid://shopify/Collection/757437530503",
+      "fr": {
+        "title": "Éclairage et déco",
+        "body_html": "<p>Des veilleuses décoratives et des projecteurs pour éclairer votre intérieur.</p>"
+      }
+    },
+    {
+      "id": "gid://shopify/Collection/757437563271",
+      "fr": {
+        "title": "Rangement beauté",
+        "body_html": "<p>Des rangements pour garder votre maquillage à portée de main dans la salle de bains ou sur la coiffeuse.</p>"
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15497451929985",
+      "fr": {
+        "title": "Mug en céramique « Happy Birthday Rabbit »",
+        "product_type": "Cuisine et bar",
+        "meta_title": "Mug anniversaire en céramique, motif lapin | LuxeStyle",
+        "meta_description": "Un mug en céramique de 300 ml orné d’un lapin et d’un gâteau. Le message « Happy birthday to you » se découvre sur le bord intérieur.",
+        "body_html": "<p>Un lapin, un gâteau d’anniversaire et un petit message à découvrir au fil des gorgées. L’inscription « Happy birthday to you » se trouve sur le bord intérieur du mug.</p>\n<p>Ce mug couleur crème a une anse arrondie et une contenance de 300 ml.</p>\n<ul><li>Matière : céramique</li><li>Hauteur : 10 cm</li><li>Diamètre : 7 cm</li></ul>"
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16615385727367",
+      "fr": {
+        "title": "Organisateur de maquillage à trois tiroirs",
+        "product_type": "Rangement et organisation",
+        "meta_title": "Organisateur de maquillage à trois tiroirs | LuxeStyle",
+        "meta_description": "Trois tiroirs et deux niveaux ouverts pour le maquillage et les soins. Environ 27,5 cm de large, 17,5 cm de profondeur et 39,6 cm de haut.",
+        "body_html": "<p>Les trois tiroirs accueillent les petits accessoires. Les deux niveaux ouverts permettent de garder les flacons et les soins à portée de main sur la coiffeuse ou dans la salle de bains.</p>\n<h3>Quelle place prévoir ?</h3>\n<p>D’après le schéma du produit, l’organisateur mesure environ 27,5 cm de large, 17,5 cm de profondeur et 39,6 cm de haut. L’espace entre les deux plateaux est d’environ 17,8 cm.</p>\n<p>Le coloris se choisit dans le menu « Couleur ». Le poids indiqué est d’environ 1,6 kg.</p>"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOption/19563404394887",
+      "fr": {
+        "name": "Couleur"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/58799742255495",
+      "fr": {
+        "name": "Transparent / Blanc"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/58799742288263",
+      "fr": {
+        "name": "Gris fumé"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/58799742321031",
+      "fr": {
+        "name": "Blanc laiteux"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/58799742353799",
+      "fr": {
+        "name": "Vert foncé"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/58799742386567",
+      "fr": {
+        "name": "Ambre"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/58799742419335",
+      "fr": {
+        "name": "Noir"
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16655083274631",
+      "fr": {
+        "title": "Trousse de maquillage verticale avec fenêtre transparente",
+        "product_type": "Rangement et organisation",
+        "meta_title": "Trousse de maquillage verticale en deux tailles | LuxeStyle",
+        "meta_description": "Choisissez entre la grande trousse avec poignée et la petite avec bandoulière. La fenêtre transparente permet de repérer le contenu.",
+        "body_html": "<p>La fenêtre transparente permet de repérer vos produits de maquillage avant d’ouvrir la trousse. Les deux modèles sont noirs et munis de fermetures éclair.</p>\n<h3>Quel modèle choisir ?</h3>\n<ul><li><strong>Grand modèle</strong> – L’anse sur le dessus permet de porter la trousse à la main. La face avant comprend une poche en filet.</li>\n<li><strong>Petit modèle</strong> – La photo montre la trousse avec sa bandoulière et une poche sur le devant.</li></ul>\n<p>Matières indiquées : similicuir en polyuréthane et PVC transparent.</p>"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOption/19609650102663",
+      "fr": {
+        "name": "Modèle"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/58678414573959",
+      "fr": {
+        "name": "Grand modèle"
+      }
+    },
+    {
+      "id": "gid://shopify/ProductOptionValue/58678414606727",
+      "fr": {
+        "name": "Petit modèle"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/78014761763207",
+      "fr": {
+        "alt": "Décor blanc 813 avec guirlandes, cerfs, sapins et bonhomme de neige sur une vitre"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/78014761730439",
+      "fr": {
+        "alt": "Décor multicolore 803 avec boules de Noël, traîneau et sapin sur une baie vitrée"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/70523395178881",
+      "fr": {
+        "alt": "Mug crème à anse arrondie, lapin et gâteau sur la face avant, inscription à l’intérieur"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77495098376583",
+      "fr": {
+        "alt": "Organisateur blanc et transparent à trois tiroirs, environ 27,5 cm de large, 17,5 cm de profondeur et 39,6 cm de haut"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77495098114439",
+      "fr": {
+        "alt": "Organisateur gris fumé à trois tiroirs, environ 27,5 cm de large, 17,5 cm de profondeur et 39,6 cm de haut"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77495098147207",
+      "fr": {
+        "alt": "Organisateur blanc laiteux à trois tiroirs, environ 27,5 cm de large, 17,5 cm de profondeur et 39,6 cm de haut"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77495098311047",
+      "fr": {
+        "alt": "Organisateur vert foncé à trois tiroirs, environ 27,5 cm de large, 17,5 cm de profondeur et 39,6 cm de haut"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77949757096327",
+      "fr": {
+        "alt": "Organisateur ambré à trois tiroirs de 27,5 × 17,5 × 39,6 cm, avec environ 17,8 cm entre les plateaux"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77495098343815",
+      "fr": {
+        "alt": "Organisateur noir à trois tiroirs, environ 27,5 cm de large, 17,5 cm de profondeur et 39,6 cm de haut"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77790757519751",
+      "fr": {
+        "alt": "Grande trousse noire à poignée, avec fenêtre transparente et poche en filet"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77790757552519",
+      "fr": {
+        "alt": "Petite trousse noire avec bandoulière et poche à l’avant"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/78014761697671",
+      "fr": {
+        "alt": "Stickers blancs de Noël sur une fenêtre, avec flocons et pancarte « Merry Christmas »"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77495098081671",
+      "fr": {
+        "alt": "Organisateur ambré à trois tiroirs de 27,5 × 17,5 × 39,6 cm, avec environ 17,8 cm entre les plateaux"
+      }
+    },
+    {
+      "id": "gid://shopify/MediaImage/77790757454215",
+      "fr": {
+        "alt": "Trousse de maquillage noire ouverte, rabat transparent et compartiments intérieurs"
+      }
+    }
+  ],
+  "publicShop": [
+    {
+      "id": "16706216132999",
+      "source": "https://shop.com/products/16706216132999/weihnachts-fensteraufkleber",
+      "app": "https://shop.com/products/16706216132999/weihnachts-fensteraufkleber",
+      "lang": "fr-CH",
+      "appName": "Stickers de Noël pour fenêtres",
+      "nameOK": true,
+      "metadata": "LuxeStyle Weihnachts-Fensteraufkleber - Shop",
+      "basePrice": "14.90",
+      "priceOK": true,
+      "buttonOK": true,
+      "bodyFR": true,
+      "mainWebTitleFR": true,
+      "shopAlts": [
+        [
+          "78014761763207",
+          true
+        ],
+        [
+          "78014761730439",
+          true
+        ],
+        [
+          "78014761697671",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "15497451929985",
+      "source": "https://shop.com/products/15497451929985/keramikbecher-happy-birthday-rabbit",
+      "app": "https://shop.com/products/15497451929985/keramikbecher-happy-birthday-rabbit",
+      "lang": "fr-CH",
+      "appName": "Mug en céramique « Happy Birthday Rabbit »",
+      "nameOK": true,
+      "metadata": "LuxeStyle Keramikbecher \"Happy Birthday Rabbit\" - Shop",
+      "basePrice": "22.90",
+      "priceOK": true,
+      "buttonOK": true,
+      "bodyFR": true,
+      "mainWebTitleFR": true,
+      "shopAlts": [
+        [
+          "70523395178881",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "16615385727367",
+      "source": "https://shop.com/products/16615385727367/kosmetik-organizer-fur-bad-und-schminktisch",
+      "app": "https://shop.com/products/16615385727367/kosmetik-organizer-fur-bad-und-schminktisch",
+      "lang": "fr-CH",
+      "appName": "Organisateur de maquillage à trois tiroirs",
+      "nameOK": true,
+      "metadata": "LuxeStyle Kosmetik-Organizer für Bad und Schminktisch - Shop",
+      "basePrice": "48.90",
+      "priceOK": true,
+      "buttonOK": true,
+      "bodyFR": true,
+      "mainWebTitleFR": true,
+      "shopAlts": [
+        [
+          "77495098376583",
+          true
+        ],
+        [
+          "77495098114439",
+          true
+        ],
+        [
+          "77495098147207",
+          true
+        ],
+        [
+          "77495098311047",
+          true
+        ],
+        [
+          "77495098343815",
+          true
+        ],
+        [
+          "77495098081671",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "16655083274631",
+      "source": "https://shop.com/products/16655083274631/grosses-vertikales-kosmetik-organizer-mit-tragegriff",
+      "app": "https://shop.com/products/16655083274631/grosses-vertikales-kosmetik-organizer-mit-tragegriff",
+      "lang": "fr-CH",
+      "appName": "Trousse de maquillage verticale avec fenêtre transparente",
+      "nameOK": true,
+      "metadata": "LuxeStyle Grosses vertikales Kosmetik-Organizer mit Tragegriff - Shop",
+      "basePrice": "20.90",
+      "priceOK": true,
+      "buttonOK": true,
+      "bodyFR": true,
+      "mainWebTitleFR": true,
+      "shopAlts": [
+        [
+          "77790757519751",
+          true
+        ],
+        [
+          "77790757552519",
+          true
+        ],
+        [
+          "77790757454215",
+          true
+        ]
+      ]
+    }
+  ],
+  "publicStorefront": [
+    {
+      "id": "68190285889927",
+      "price": "14.90",
+      "name": "9fb17e85-06f8-41c2-8f1d-93604daeec18.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/weihnachts-fensteraufkleber-531584?variant=68190285889927"
+    },
+    {
+      "id": "68190285922695",
+      "price": "14.90",
+      "name": "00a1f7fb-b0dc-41fe-b58a-265bbbb2cfa2.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/weihnachts-fensteraufkleber-531584?variant=68190285922695"
+    },
+    {
+      "id": "56099918184833",
+      "price": "22.90",
+      "name": "e46fad2d-bcf6-49c9-bf43-0fa72d8d987a.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/keramikbecher-happy-birthday-rabbit-371840?variant=56099918184833"
+    },
+    {
+      "id": "67948099305863",
+      "price": "48.90",
+      "name": "1a465daa-d835-489e-8b2c-a55b86dedba8.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/kosmetik-organizer-fur-bad-und-schminktisch-614500?variant=67948099305863"
+    },
+    {
+      "id": "67948099338631",
+      "price": "48.90",
+      "name": "1d0d1911-8054-4078-8ed3-4fa00b0e628b.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/kosmetik-organizer-fur-bad-und-schminktisch-614500?variant=67948099338631"
+    },
+    {
+      "id": "67948099371399",
+      "price": "48.90",
+      "name": "b257aceb-eee8-4ef1-9c45-ae10b7cbc662.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/kosmetik-organizer-fur-bad-und-schminktisch-614500?variant=67948099371399"
+    },
+    {
+      "id": "67948099404167",
+      "price": "48.90",
+      "name": "427a37bb-7ce2-4796-85e4-06d14198ef28.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/kosmetik-organizer-fur-bad-und-schminktisch-614500?variant=67948099404167"
+    },
+    {
+      "id": "67948099436935",
+      "price": "48.90",
+      "name": "8ee30188-c042-484f-ac4b-5d029e09cbcc_af739f5e-e165-40df-b090-609f78fdbfe1.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/kosmetik-organizer-fur-bad-und-schminktisch-614500?variant=67948099436935"
+    },
+    {
+      "id": "67948099469703",
+      "price": "48.90",
+      "name": "56527fa3-df50-421e-9277-cf13bcae2168.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/kosmetik-organizer-fur-bad-und-schminktisch-614500?variant=67948099469703"
+    },
+    {
+      "id": "67843408331143",
+      "price": "20.90",
+      "name": "0a29f6cd-5e90-4773-be94-2f366d024a4d.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/grosses-vertikales-kosmetik-organizer-mit-trag-630600?variant=67843408331143"
+    },
+    {
+      "id": "67843408363911",
+      "price": "18.90",
+      "name": "0b632a81-9a3f-4208-ad75-cbf4c09c2b54.jpg",
+      "alt": true,
+      "fr": "https://luxestyle.ch/fr/products/grosses-vertikales-kosmetik-organizer-mit-trag-630600?variant=67843408363911"
+    }
+  ],
+  "publicCollections": [
+    {
+      "id": "757753840007",
+      "url": "https://shop.com/m/58drqct2j3/collections/757753840007/neue-entdeckungen",
+      "profileLabelFR": "Neue Entdeckungen",
+      "headingFR": "Nos découvertes",
+      "cards": [
+        "Housse pour ordinateur portable de 12 à 14 pouces15.90 CHF",
+        "Weihnachts-Fensteraufkleber14.90 CHF"
+      ]
+    },
+    {
+      "id": "757437432199",
+      "url": "https://shop.com/m/58drqct2j3/collections/757437432199/geschenkideen",
+      "profileLabelFR": "Geschenkideen",
+      "headingFR": "Tasses à offrir",
+      "cards": [
+        "Keramikbecher \"Happy Birthday Rabbit\"22.90 CHF",
+        "Mug en céramique rétro motif oiseau avec anse boule22.90 CHF"
+      ]
+    },
+    {
+      "id": "757437530503",
+      "url": "https://shop.com/m/58drqct2j3/collections/757437530503/licht-wohnen",
+      "profileLabelFR": "Licht & Wohnen",
+      "headingFR": "Éclairage et déco",
+      "cards": [
+        "Projecteur de ciel étoilé pour chambre35.90 CHF",
+        "Veilleuse LED planète tulipe pour table30.90 CHF"
+      ]
+    },
+    {
+      "id": "757437563271",
+      "url": "https://shop.com/m/58drqct2j3/collections/757437563271/beauty-ordnung",
+      "profileLabelFR": "Beauty & Ordnung",
+      "headingFR": "Rangement beauté",
+      "cards": [
+        "Kosmetik-Organizer für Bad und Schminktisch48.90 CHF",
+        "Grosses vertikales Kosmetik-Organizer mit Tragegriff20.90 CHF"
+      ]
+    }
+  ],
+  "excluded": [
+    "native App-Ansicht nicht geprüft",
+    "kein Kauf",
+    "keine Menüs bearbeitet",
+    "keine DE-Korrektur",
+    "R428 separat offen"
+  ]
+}
