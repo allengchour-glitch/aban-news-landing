@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 413,
-  "updatedAt": "2026-12-11T13:07:51Z",
+  "revision": 414,
+  "updatedAt": "2026-12-12T07:10:47Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90154,6 +90154,142 @@
     "metricReportsRepeated": false,
     "klaviyoRequeried": false,
     "merchant": "NO_SELECTED_PROPERTY",
+    "measuredSaleEffect": null
+  },
+  "addendum414": {
+    "at": "2026-12-12T07:10:47Z",
+    "dateZurich": "2026-12-12",
+    "proof": "TAGESPROTOKOLL.md#12122026",
+    "shopify": {
+      "shopId": "94368563585",
+      "primaryDomain": "luxestyle.ch",
+      "currency": "CHF",
+      "taskId": "product-attribute-completeness",
+      "productId": "15449432621441",
+      "variantId": "55881805201793",
+      "priceCHF": "35.90",
+      "imageId": "69872112992641",
+      "supplierProductId": "1628625788713054208",
+      "issue": "Öffentlich DE und FR «Batterie/Akku», Stromversorgungsart USB im zugeordneten CJ-Angebot.",
+      "nextAllowedStep": "Genau eine Zeile nach produktspezifischer Bestätigung ändern und beide öffentlichen Pfade zurücklesen.",
+      "socialBlockedBy": "rueckhol-0907",
+      "write": false
+    },
+    "metricool": {
+      "brandId": "6227837",
+      "timezone": "Europe/Zurich",
+      "allSixIdentitiesMatched": true,
+      "checkedCalendar": [
+        "2026-12-12",
+        "2026-12-19"
+      ],
+      "activePlansOnEachChannel": 0,
+      "previousDayPublished": {
+        "instagram": 3,
+        "facebook": 2,
+        "tiktok": 1,
+        "pinterest": 1,
+        "threads": 0,
+        "youtube": 1
+      },
+      "dailyMetrics": {
+        "localDates": [
+          "2026-12-05",
+          "2026-12-11"
+        ],
+        "reportsDone": true,
+        "metrics": {
+          "IGEV05": [
+            2157,
+            7
+          ],
+          "IGEV38": [
+            7,
+            3
+          ],
+          "FBEV49": [
+            997,
+            7
+          ],
+          "FBEV34": [
+            3,
+            3
+          ],
+          "TKEV12": [
+            5220,
+            6
+          ],
+          "TKEV06": [
+            26,
+            7
+          ],
+          "PIEV01": [
+            3548,
+            5
+          ],
+          "PIEV04": [
+            69,
+            5
+          ],
+          "THEV06": [
+            0,
+            1
+          ],
+          "THEV05": [
+            0,
+            1
+          ],
+          "YTEV02": [
+            5059,
+            5
+          ],
+          "YTEV14": [
+            10,
+            4
+          ]
+        },
+        "format": [
+          "sumAcrossReturnedDays",
+          "returnedDays"
+        ]
+      },
+      "writes": 0
+    },
+    "cascade": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "shopifyProductId": "15431606829441",
+      "variantId": "67870931517831",
+      "priceCHF": "26.90",
+      "referenceImageId": "77410490384775",
+      "newOriginalsVisible": false,
+      "rightsVerified": false,
+      "masterMp4Available": false,
+      "newCutEvidence": "Position des unteren linken Rings über Filmbilder 119 und 120 am Variantenfoto geplant; Paarrahmen und Abstände für mittigen 4:5- und 1:1-Ausschnitt vermessen.",
+      "nextAllowedStep": "Originalaufnahmen A/B/C und belegte Schnitt- und Werberechte bei neuem Materialstand prüfen."
+    },
+    "klaviyo": {
+      "attempted": true,
+      "status": "UNAUTHORIZED",
+      "flowReportDate": null,
+      "placedOrderMetricId": null,
+      "dnsTaskId": "dns-four-approved-20261018",
+      "exactDnsValuesConfirmed": 4,
+      "dnsResolvers": [
+        "Google Public DNS",
+        "Cloudflare"
+      ],
+      "dnsWrites": 0,
+      "domainActivatedInKlaviyo": null
+    },
+    "bfs": {
+      "threadId": "1a223f0a80181312",
+      "newUidReplyFound": false
+    },
+    "cj": {
+      "threadId": "1a2221c15e739b08",
+      "skuPrefix": "CJYD1999610",
+      "newSupplierReplyFound": false
+    },
     "measuredSaleEffect": null
   }
 }

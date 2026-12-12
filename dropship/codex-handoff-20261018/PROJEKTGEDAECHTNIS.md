@@ -1,3 +1,9 @@
+# R414 · USB-Kaufweg, Kanallücken und Cascade-Bildanschluss · 12.12.2026
+
+Auf dem öffentlichen DE-/FR-Kaufweg des Kinderzimmer-Sternenprojektors steht «Batterie/Akku». Für das zugeordnete CJ-Modell ist USB belegt. Der geprüfte Ein-Zeilen-Diff liegt zur produktspezifischen Freigabe vor. Metricool hat auf allen sechs Kanälen vom 12.–19.12. keine Termine. Cascade hat einen am Variantenfoto vermessenen Bildanschluss und sechs Kanalentwürfe. Originale A/B/C und Filmrechte bleiben offen. Der Klaviyo-Zugang verlangt eine erneute Anmeldung. Die vier genehmigten DNS-Ziele sind weiterhin öffentlich bestätigt. [Tagesbeleg und Entwürfe](TAGESPROTOKOLL.md#12122026)
+
+[LUXESTYLE_R414_20261212_MORGEN]
+
 # R413 · Variantenwahl, YouTube-Auslieferung und Cascade-Kaufweg · 11.12.2026
 
 Die deutsche A867RGB-Auswahl heisst live «Ausführung». Gaming und Makro sowie beide französischen Ziele wurden öffentlich geprüft. Der Cardigan-Short ist veröffentlicht. Im Sieben-Tage-Plan fehlen weitere belegte Termine. Für Cascade sind die Shopsuche und das Schmuckboard bestätigt. Die bedingte Regalaufnahme bleibt ein Entwurf, Originale und Filmrechte fehlen. [Prüfbericht](R413-MITTAG-20261211.md) · [Tagesprotokoll](TAGESPROTOKOLL.md)

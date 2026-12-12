@@ -4729,3 +4729,68 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Prüfbericht und Cascade-Schnittentwurf](R413-MITTAG-20261211.md)
 
 [LUXESTYLE_R413_20261211_MITTAG]
+
+## 12.12.2026
+
+### Morgenlauf um 08.00 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Metricool | Marke 6227837, Europe/Zurich und die sechs verbundenen Kanäle mit der Übergabe abgeglichen. Den Planer in zwei Fenstern und die Auslieferung vom 11.12. gelesen. | Für den 12.–19.12. inklusive Endtag keine Termine und keine Planungskollisionen. Am Vortag bestätigte der Planer acht bestehende Veröffentlichungen mit Plattform-Link. Keine neuen Posts angelegt. |
+| Kennzahlen | Die gültigen Kennzahl-IDs ermittelt und den Zeitraum 05.–11.12. einmal in sechs kanalspezifischen Abfragen gelesen. | Abdeckung je Kennzahl unten. |
+| Shop | LuxeStyle CH mit CHF und den öffentlichen Kaufweg des Kinderzimmer-Sternenprojektors mit der CJ-Quelle abgeglichen. Einen einzigen HTML-Austausch geprüft. | Die drei angebotenen Varianten sind als USB bezeichnet. Die sichtbare Tabelle nennt in DE und FR «Batterie/Akku». Korrektur auf «USB» vorbereitet. Das Shopify-Schreibwerkzeug verlangt die Freigabe für dieses einzelne Produkt. |
+| Cascade Modell 1 | Die bestellbare Variante, ihr Originalbild, Tags, Shopsuche, privaten Eingang und die Tondatei geprüft. Den Übergang vom Makro zur Paaransicht am Variantenbild vermessen. | CHF 26.90. Schnitt- und Kanalentwürfe unten. Drei echte Einstellungen und deren Schnitt- und Werberechte fehlen. Kein Film gerendert. |
+| Klaviyo | Einen aktuellen Kontozugriff versucht und die vier bereits genehmigten DNS-Werte über Google und Cloudflare zurückgelesen. | Klaviyo meldet `UNAUTHORIZED`. Placed-Order-ID, aktueller Flow-Report und Domain-Aktivierung bleiben unbekannt. Alle vier DNS-Werte sind öffentlich vorhanden. |
+| BFS und CJ | Die bezeichneten Mailverläufe und eine enge BFS-Suche gelesen. | Keine neue UID-Antwort gefunden. Die bereits dokumentierte BFS-Antwort vom 30.11. enthält keine UID. Im bezeichneten CJ-Verlauf zur SKU `CJYD1999610` liegt keine neue Antwort mit Fotos oder Rechten vor. |
+
+**Kennzahlen vom 05.–11.12.**
+
+| Kanal | Aufrufe oder Impressionen | Interaktionen |
+|---|---:|---:|
+| Instagram | 2’157 Aufrufe, 7/7 Tage | 7 Feed-/Reel-Interaktionen, 3/7 Tage |
+| Facebook | 997 Content-Aufrufe, 7/7 Tage | 3 Feed-/Reel-Interaktionen, 3/7 Tage |
+| TikTok | 5’220 Konto-Videoaufrufe, 6/7 Tage | 26 Video-Interaktionen, 7/7 Tage |
+| Pinterest | 3’548 Impressionen, 5/7 Tage | 69 Interaktionen, 5/7 Tage |
+| Threads | 0 am 11.12., 1/7 Tage | 0 am 11.12., 1/7 Tage |
+| YouTube | 5’059 Aufrufe, 5/7 Tage | 10 Likes, 4/7 Tage |
+
+Fehlende Tage sind unbekannt. TikTok liefert die Aufrufe auf Kontoebene und die Interaktionen auf Videoebene. Am 11.12. waren Instagram 3, Facebook 2, TikTok 1, Pinterest 1 und YouTube 1 als veröffentlicht bestätigt. [YouTube-Beleg](https://www.youtube.com/shorts/7lj6J3Vp0zQ) · [Pinterest-Beleg](https://www.pinterest.es/pin/1111333645587856648)
+
+**Kaufweg zur Freigabe**
+
+Sternenprojektor für Kinderzimmer, Produkt `15449432621441`. In DE und in der FR-Fallback-Ansicht ist für `55881805201793` die Stromversorgungszeile bei CHF 35.90, passendem Bild und aktivem Kaufknopf sichtbar. Die CJ-Quelle zur SKU `CJTY169099801AZ` nennt USB. Die vorbereitete Änderung betrifft eine einzelne Stelle im deutschen Beschreibungstext. Der Tag `rueckhol-0907` sperrt neue Social-Beiträge für das Produkt. [DE](https://luxestyle.ch/products/sternenprojektor-fur-kinderzimmer-054208?variant=55881805201793) · [FR](https://luxestyle.ch/fr/products/sternenprojektor-fur-kinderzimmer-054208?variant=55881805201793) · [Produktbild](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/08883d35-e666-442c-a29a-96140cf091c3.jpg?v=1783291196) · [CJ-Quelle](https://cjdropshipping.com/product/night-light-galaxy-projector-starry-sky-projector-360-rotate-planetarium-lamp-for-kids-bedroom-valentines-day-gift-wedding-deco-p-1628625788713054208.html)
+
+```diff
+- <strong>Stromversorgung:</strong> Batterie/Akku</li>
++ <strong>Stromversorgung:</strong> USB</li>
+```
+
+**Cascade Modell 1 · Schnittentwurf**
+
+Master `luxe_cascade_creolen_20261122`, Produkt `15431606829441`, Variante `67870931517831`, SKU `CJLX293479401AZ`. Die Variante ist öffentlich für CHF 26.90 bestellbar. Tracking aus, `CONTINUE`, 16 Tags ohne Treffer in der Sperrprüfung. Das goldfarbene Paar auf dem 750 × 750 grossen Bild ist in der öffentlichen Produkt-JSON genau dieser Variante zugeordnet. Das Foto dient als Referenz. [Produkt](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831) · [Referenzbild](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg?v=1790745331)
+
+18 Sekunden, 1080 × 1920, 30 fps, Taupe/Creme, kein Voiceover. Seitliches weiches Licht und dieselbe Farbkorrektur in den drei Einstellungen. Die kanonische Musikdatei stimmt bytegleich mit dem dokumentierten SHA-256 überein. Musik- und Filmrechte sowie der fertige Mix bleiben vor Ausspielung abzugleichen.
+
+| Zeit | Schnitt und Einblendung |
+|---|---|
+| 0–4 s | B, Quellzeit 3–7 s. Makro des echten unteren Verbindungsrings. Ab 0,2 bis 2,8 s entweder «Was hält den Tropfen?» oder «Folge dem Glanz.» Die zweite Variante setzt einen sichtbaren Lichtreflex in Bewegung voraus. |
+| 4–10 s | A, Quellzeit 1–7 s. Auf das ganze Paar schneiden, denselben linken unteren Ring auf Bild 119 und 120 ungefähr bei x420/y970 halten. Ab 4,6 bis 7,4 s «Vom Ring zum Paar». |
+| 10–15 s | C, Quellzeit 1–6 s. Ruhige seitliche Kamerafahrt am Paar. |
+| 15–18 s | A, Quellzeit 7–10 s. Paaransicht halten. Ab 15,2 s «Creolen Cascade suchen» und «Modell 1 wählen». |
+
+Am Variantenfoto modelliert nimmt das Paar x346–734/y625–1185 ein. Zwischen Motiv und den bestehenden oberen und unteren Textfeldern bleiben rund 69 beziehungsweise 71 Pixel. Das Paar passt in den mittigen 4:5- und 1:1-Ausschnitt. Beim Export sind der Bildanschluss, die Lesbarkeit und die Plattform-Ausschnitte am bewegten Material zu prüfen. Der private Eingang zeigt keine Dateien. Benötigt werden A ≥11 s, B ≥8 s und C ≥7 s mit belegten Schnitt- und Werberechten. Das alte Shopify-Video `69697518698881` bleibt Arbeitsreferenz. [Bestätigte Shopsuche](https://luxestyle.ch/search?q=Creolen%20Cascade&type=product)
+
+| Kanal | Textentwurf | Ziel |
+|---|---|---|
+| Instagram | Die goldfarbenen Cascade-Creolen im Seitenlicht. Suche auf luxestyle.ch nach «Creolen Cascade» und wähle Modell 1. | [Produkt-UTM für das Bio-Ziel nach Prüfung](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=instagram&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=instagram_cascade_modell1) |
+| TikTok | Erkennst du den kleinen Ring am ganzen Paar wieder? Such nach «Creolen Cascade» auf luxestyle.ch. | [Produkt-UTM für das Bio-Ziel nach Prüfung](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=tiktok&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=tiktok_cascade_modell1) |
+| YouTube Shorts | Titel «Cascade Modell 1 – der kleine Ring im Detail». Beschreibung «Vom Verbindungsring zum Paar. Suche auf luxestyle.ch nach Creolen Cascade.» Die Zielgruppe dieses Beitrags ist vor Publikation zu bestätigen. | [Produkt-UTM](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=youtube&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=youtube_cascade_modell1) |
+| Facebook | Creole, Kugel und Tropfen im Detail. Entdecke Cascade in Modell 1. | [Produkt-UTM](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=facebook&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=facebook_cascade_modell1) |
+| Threads | Welches Detail fällt dir zuerst auf, die Kugel oder der Tropfen? Modell 1 ansehen. | [Produkt-UTM](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=threads&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=threads_cascade_modell1) |
+| Pinterest | Titel «Goldfarbene Cascade-Creolen mit Tropfen». Beschreibung «Modell 1 vom Verbindungsring bis zum ganzen Paar im Seitenlicht.» Kontobeleg vom 11.12. für «Schmuck & Accessoires» `1111333714239531707`. | [Produkt-UTM](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=pinterest&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=pinterest_cascade_modell1) |
+
+**Klaviyo**
+
+Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten bestehenden Abbruchmail `VfffLv` seit dem Filterwechsel am 04.12. nachholen. Der aktuelle Kontostand und der Flow-Report konnten heute nicht gelesen werden. [Datierter Filterbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/theme-reibung-0312/klaviyo-e1/nachher.json)
+
+[LUXESTYLE_R414_20261212_MORGEN]
