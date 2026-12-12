@@ -155,3 +155,5 @@ Konto `2753403131698821` (Luxestyle.ch, CHF, aktiv) und Pixel `1676528663551701`
 - **Lehre:** Der Haken des Betreibers (07.12. 22:30 UTC) beweist nur das Anklicken. Entweder prüft Meta noch, oder die Einreichung kam nicht an; der Status steht in der Business Suite unter «Autorisierungen und Verifizierungen» (§10e). Nach Meldung «verifiziert» genügt EIN Aufruf mit derselben Nutzlast (Vorschau → confirm → zurücklesen → `update_meta_ad` ACTIVE). Ohne Freigabe endet der Test am Fr 11.12. (Karte `meta_identitaet`).
 
 - 12.12. 09:30 UTC Nachmessung (30 T): menschliche Sitzungen 1414 (05.12.: 1328); google/cpc 82 Sitzungen, 3 Körbe, 0 Käufe (vorher 32/2/0); google/product_sync 46/3/2; bing/cpc 6/0/0; chatgpt.com 652/42/6; facebook/paid keine. UTM: google/cpc gewinnt (Kampagnen-UTM kommt an). Stopp-Regeln nicht ausgelöst (Details: besucher-nachher-1212.json).
+
+- §13 Tor 12.12. 09:45 UTC: Google Uhren-Test seit 07.12.: 6039 Impressionen, 60 Klicks, CHF 28.14 (Deckel 70); Tor (≥100 Impr. und ≥3 Klicks) erfüllt, läuft weiter. Shopify google/cpc: 3 Körbe, 0 Käufe (Stopp CHF 30 ohne Warenkorb nicht ausgelöst).
