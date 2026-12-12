@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 424,
-  "updatedAt": "2026-12-12T16:54:30Z",
+  "revision": 425,
+  "updatedAt": "2026-12-12T18:19:31Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90912,5 +90912,174 @@
       "SEO-SHIRT"
     ],
     "nextStep": "Vorliegende Freigaben prüfen. Bei offenem Ratgeberentscheid SEO-JEANS zuerst. R422 und R423 erhalten. Tagesabruf und Kontrollgruppe erhalten. Nur für belegte Änderungen vom 12.12. CH-Fenster 05.–11.12. mit 13.–19.12. bei vollständigen Daten vergleichen. Keine Änderung am noindex."
+  },
+  "addendum425": {
+    "id": "LUXESTYLE_R425_20261212_ABEND",
+    "date": "2026-12-12",
+    "completedAt": "2026-12-12T18:19:31Z",
+    "shop": "luxestyle.ch",
+    "currency": "CHF",
+    "tz": "Europe/Zurich",
+    "KAUFZIEL_20261212": {
+      "taskId": "KAUFZIEL_20261212",
+      "status": "ACTIVE",
+      "createdAfter": "2026-12-12T12:59:23Z",
+      "checkedThrough": "2026-12-12T18:03:34Z",
+      "windowComplete": true,
+      "qualifiedOrder": null,
+      "automation": "6ad336cc3a388191bc05642ef858af99",
+      "scheduleUnchanged": true
+    },
+    "LX1059": {
+      "status": "UNFULFILLED",
+      "sku": "fortura-59774",
+      "quantity": "1 Packung à 10",
+      "fulfillments": 0,
+      "mail": "Erfassung 09.12., Technikmeldung 10.12. Kein neuer Versandbeleg. Nur lesend bei Fortura und Shopify weiterprüfen. Nie an CJ."
+    },
+    "metricool": {
+      "brand": 6227837,
+      "identities": "6/6 geprüft",
+      "proof": "METRICOOL-ABEND-20261212-R425.md",
+      "checkedAt": "2026-12-12T19:03:00+01:00",
+      "publishedExisting": [
+        {
+          "id": 464929437,
+          "uuid": "-2478071874586722296",
+          "network": "instagram",
+          "timeZurich": "08:42"
+        },
+        {
+          "id": 464987014,
+          "uuid": "4516552671470831953",
+          "network": "instagram",
+          "timeZurich": "10:18"
+        },
+        {
+          "id": 464987016,
+          "uuid": "-5591207454618793421",
+          "network": "facebook",
+          "timeZurich": "10:18"
+        }
+      ],
+      "open12": [
+        "tiktok",
+        "pinterest",
+        "threads",
+        "youtube"
+      ],
+      "allSixOpen": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19"
+      ],
+      "futureActiveInPlanThrough19": 0,
+      "checkedAlso": "20.–26.12. kein Termin in der Antwort",
+      "sampleUUIDs": 71,
+      "duplicateCheck": "Kein gleiches Medium oder gleicher Text pro Kanal in der Stichprobe 05.–12.12.",
+      "legacy": "Plan und Regeln enden am 25.10. Keine Änderung.",
+      "writes": 0,
+      "ledger": "unknown",
+      "learning": {
+        "channel": "instagram",
+        "format": "carousel",
+        "referenceId": "464929437",
+        "candidate": "Bestehender Entwurf zu drei Geschenkideen unter CHF 20 nach überprüften Preisen und Massen",
+        "oneChange": "Erste Karte nennt den konkreten Preisrahmen. Alle anderen Gestaltungsmerkmale soweit möglich beibehalten.",
+        "metric": "Speicherungen je 1000 Impressionen",
+        "baseline": null,
+        "state": "Vorschlag. Nur bei vergleichbarem Zeitraum und belastbaren Daten bewerten. Andere Produktgruppen sind ein Störfaktor.",
+        "after": "Ab 72 h nach bestätigter Veröffentlichung im Tagesabruf, bis dahin keine Erfolgswertung.",
+        "date": "2026-12-12",
+        "referenceSubject": "Automatischer Futternapf",
+        "nextCheck": "Erster Tagesabruf ab 72 h nach bestätigter Veröffentlichung des Entwurfs. Zeitpunkt unbekannt, da kein Termin.",
+        "data": "Kein motivgleicher Kennzahlenvergleich verfügbar. Nicht als Gewinner bewertet."
+      }
+    },
+    "chAlternative": {
+      "id": "15470012760449",
+      "variant": "55970877178241",
+      "url": "https://luxestyle.ch/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241",
+      "chf": "24.90",
+      "sku": "fortura-BO36015",
+      "guard": "ACTIVE, 14 Tags, ch-lager, CH-Lager, positiver verfolgter CH-Bestand, DENY, DE/FR Foto und Kaufknopf geprüft",
+      "pin": "Entwurf. Board, Bildrechte, inhaltliche Freigabe und vollständiger Publikationsbeleg offen."
+    },
+    "cascade": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "priceCHF": "26.90",
+      "proof": "CASCADE-ABEND-20261212-R425.md",
+      "production": "Musikfenster 10–28 Sekunden vermessen. Originale A/B/C und Rechte fehlen. Kein Export. Kein bestätigter Bio-Eintrag."
+    },
+    "seo": {
+      "task": "SEO-JEANS",
+      "atZurich": "2026-12-12T19:11:45+01:00",
+      "source": "https://luxestyle.ch/blogs/ratgeber/jeans-kaufen-damen-guide",
+      "article": "1015794991495",
+      "articleMatchCount": {
+        "before": 0,
+        "live": 0,
+        "draft": 1
+      },
+      "articleState": "Nur DE-/FR-Entwurf einschliesslich Titelbild. Bestätigung offen.",
+      "nextDraft": "https://github.com/allengchour-glitch/aban-news-landing/blob/de25e88b7880bd54d7ce6497919ee17f8deb7418/dropship/codex-social/antwort/jeans-1212/README.md",
+      "product": "15510297936257",
+      "target": "https://luxestyle.ch/fr/products/damen-washed-slim-flared-jeans-613600",
+      "checkedVariants": {
+        "56159226364289": {
+          "priceCHF": "31.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6d73c4bb-3a5a-4bac-b0b4-5729aa3e4e98_e8b3908e-3631-43d0-b0c1-8ab2d73dba87.jpg?v=1787441361",
+          "tracking": false,
+          "inventoryPolicy": "CONTINUE",
+          "size": "M",
+          "available": true
+        },
+        "56159226200449": {
+          "priceCHF": "31.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/97e54291-3a16-4e5a-9b1b-5546352df7fa_1cf7c315-3133-4541-b96b-75beb2c70cf2.jpg?v=1787441361",
+          "tracking": false,
+          "inventoryPolicy": "CONTINUE",
+          "size": "M",
+          "available": true
+        }
+      },
+      "live": "8 bisher fehlende FR-Felder ergänzt, Admin und mobil 390 px bestätigt, keine DE-Änderung. Keine Aussage zur Beinlänge.",
+      "index": "FR noindex belassen, keine IndexNow-Meldung. Google-Status dieser URL unbekannt.",
+      "comparison": "FR-Produkt, CH pro Quelle 05.–11. gegen 13.–19.12., frühestens im regulären Tagesabruf ab 20.12. bei vollständigen Daten, sonst offen."
+    },
+    "printful": {
+      "proof": "PRINTFUL-ABEND-20261212-R425.md",
+      "variant": "55777979629953",
+      "chf": "22.90",
+      "sku": "9365183_1320",
+      "size": "11 oz / 325 ml",
+      "editor": "6.4.0 öffentlich teilweise deutsch",
+      "branch": "de25e88b7880bd54d7ce6497919ee17f8deb7418",
+      "offline": "Fünf Browserfälle und Rücknahme auch nach Push bestätigt, kein Deployment."
+    },
+    "klaviyo": {
+      "fromDate": "2026-12-05",
+      "through": "2026-12-11",
+      "currency": "USD",
+      "metric": "W7XTVD",
+      "delivered": {
+        "VbLQj6": 2,
+        "T9aiM7": 1,
+        "XEGbTB": 1
+      },
+      "uniqueClicksReported": 0,
+      "attributedConversions": 0,
+      "other": "Vse76a Entwurf, RnTvsY live ohne Berichtzeile. Leere Formularliste, Shopify-E-Mail-Feld vorhanden, Übergabe nicht getestet.",
+      "proposal": "Einmalig im Entwurf der Warenkorberinnerung den Rückweg zum gespeicherten Warenkorb auf DE und FR testen. Keine Nachricht senden.",
+      "writes": 0
+    },
+    "daily": "Tageswerte von Metricool, Merchant und GSC nicht doppelt gelesen. CJ-EU ohne Laufzeitzugang unbekannt. Keine neue BFS-UID oder CJ-Fotofreigabe. DNS-Werte morgens öffentlich belegt, kein Schreibzugang nachgewiesen.",
+    "nextStep": "Bei offener Bestätigung SEO-HOODIE, danach SEO-SHIRT. LX1059 und Kaufziel aktiv. Kein weiterer Report am 12.12."
   }
 }

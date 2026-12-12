@@ -4905,3 +4905,17 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Automatisierung | [§29](https://github.com/allengchour-glitch/aban-news-landing/commit/ac7d224ed69758d9ccfa2bdbaa25d552a11bff9e) im bestehenden Auftrag ergänzt und zurückgelesen. [Preis- und Auswahlprüfungen](https://github.com/allengchour-glitch/aban-news-landing/commit/d5eb84e9b1405a6ccc03922c0b2559a6f5385e21) nach GitHub-Upload erneut getestet. | Auftrag aktiv um 08, 14 und 19 Uhr Zürich. 44 Tests bestanden. Code im Arbeitszweig, produktive Ausführung offen. Nächster unabhängiger Schritt ist SEO-JEANS. |
 
 [LUXESTYLE_R424_20261212_SEO_KAUFWEG]
+
+### Abendlauf um 19.00 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shopify und Fortura | KAUFZIEL_20261212 seit 13:59:23 Uhr bis 19:03:34 Uhr Zürich vollständig abgeglichen. #1059 in Shopify und den zugehörigen Mails geprüft. | Kein neuer Kauf im Fenster. #1059 erfasst, Versand unbelegt. Beide Prüfungen bleiben aktiv. |
+| SEO-JEANS | Auf [FR](https://luxestyle.ch/fr/products/damen-washed-slim-flared-jeans-613600) acht fehlende Angaben ergänzt und im Admin sowie mobil kontrolliert. [Ratgeber](https://luxestyle.ch/blogs/ratgeber/jeans-kaufen-damen-guide) und Bild geprüft. | Beide M-Ausführungen für CHF 31.90 kaufbar. FR weiter noindex. Artikel vor und nach Prüfung ohne Jeansziel. [DE-/FR-Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/de25e88b7880bd54d7ce6497919ee17f8deb7418/dropship/codex-social/antwort/jeans-1212/README.md) mit einem Ziel und passendem Bild offen. |
+| Metricool | [IDs, UUIDs und Teilfenster](METRICOOL-ABEND-20261212-R425.md) kontrolliert. Alternative Holo am Schweizer Lager und mobil auf DE/FR geprüft. | Zwei Instagram-Posts und ein Facebook-Reel aus bestehenden Abläufen bestätigt. Heute vier weitere Kanäle offen. 13.–19.12. alle 42 Kanaltage offen. Keine neuen Termine. Rechte, Board und Historie ungeklärt. |
+| Cascade | [Tonfenster und Schnitte](CASCADE-ABEND-20261212-R425.md) für Modell 1 vermessen. Sechs Texte und Messlinks ausgearbeitet. | 18 Sekunden geplant. Originale A/B/C und Rechte fehlen. Kein Film gerendert. |
+| Printful | [Tassen-Editor](PRINTFUL-ABEND-20261212-R425.md) auf DE und FR geprüft. Korrektur für den französischen Henkelhinweis im Arbeitszweig gesichert und erneut geprüft. | Fünf lokale Browserfälle und Rücknahme bestanden. Editor öffentlich unverändert. |
+| Klaviyo | Nach wiederhergestelltem Zugriff Placed Order W7XTVD und den Bericht vom 05.–11.12. gelesen. | Welcome 2, Warenkorb 1, Checkout 1 zugestellt. Keine erfassten Klicks oder zugeordneten Käufe. Keine Aussage zu Shopkäufen. Shopify-Formular sichtbar, Übergabe offen. |
+| Zugänge | UID- und CJ-Verläufe sowie CJ-Zugang abgeglichen. Vorhandene Tagesdaten genutzt. | Keine neue UID oder Bildfreigabe. EU-Lager unbekannt. Keine erneuten Kennzahlenabrufe bei Metricool oder Google. Als Nächstes SEO-HOODIE. |
+
+[LUXESTYLE_R425_20261212_ABEND]
