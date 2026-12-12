@@ -716,3 +716,4 @@
 2026-12-11T04:22:44.777Z	luxe-epic-anime.wav	18.73	mode	cjreel-CJMY293018401AZ	stimme:nein	anteil
 2026-12-11T12:28:49.053Z	luxe-epic-tech.wav	42.7	gadget	cjreel-42597F24-5420-41C8-A53A-56A15CC03DAD	stimme:nein	fehler
 2026-12-11T17:54:04.364Z	luxe-epic-hybrid.wav	32	allgemein	cjreel-1562065404334452736	stimme:nein	anteil
+2026-12-12T08:17:35.795Z	luxe-adventure-uplift.wav	45.12	kinder	cjreel-1512084357622804480	stimme:nein	anteil
