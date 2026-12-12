@@ -37,6 +37,7 @@ jobs:
             /js/checkout-config.js
             /js/pay-config.js
             /js/ki-studio.js
+            /js/kit-preis.js
             /js/shop-config.js
             /tools/buero/
             /tools/entwicklerbuero/

@@ -205,7 +205,7 @@ footer a{color:var(--muted)}
       <li>Bericht mit Anleitung zu den sieben häufigsten Backtest-Fallen</li>
     </ul>
     <p class="hint">Python-Kit zum Herunterladen, Windows, Mac und Linux, Python 3.9+. Keine Anlageberatung, kein Signaldienst.</p>
-    <a class="btn" id="pruefstand-kauf" href="/shop.html" style="margin-top:8px">Strategie-Prüfstand — CHF 19</a>
+    <a class="btn" id="pruefstand-kauf" href="/shop.html#kit-strategie-pruefstand" data-rechner-kauf="Strategie-Prüfstand" style="margin-top:8px">Strategie-Prüfstand im Shop ansehen</a>
     <p class="hint">Sofort-Download nach der Zahlung (Karte, über Stripe). <a href="/agb.html">AGB &amp; Widerruf</a> · <a href="/trading-lernen.html#pruefstand">Mehr zum Prüfstand</a></p>
   </div>
 
@@ -457,8 +457,8 @@ if(typeof module!=='undefined')module.exports=BT;
       zeigen(name,label,pos,D,r,cut,kosten,info);signale(sig);$('ergebnis').scrollIntoView({behavior:'smooth',block:'start'});
     }catch(e){$('err').textContent=e.message;}btn.disabled=false;},20);}
   $('go').addEventListener('click',function(){laufen(false);});$('zukunft').addEventListener('change',function(){$('go').textContent=this.checked?'Mit Video-Fehler testen':'Ehrlich testen';});$('opt').addEventListener('click',function(){laufen(true);});
-  var a=$('pruefstand-kauf');fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[];}).then(function(l){var p=(l||[]).filter(function(x){return x.slug==='strategie-pruefstand';})[0];if(p&&p.buy){a.href=p.buy;a.rel='noopener';a.textContent='Strategie-Prüfstand kaufen — '+p.price;}}).catch(function(){});
 })();
 </script>
+<script defer src="/js/kit-preis.js"></script>
 </body>
 </html>

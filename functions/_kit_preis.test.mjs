@@ -198,5 +198,95 @@ pruefe(rueckzug.knopf.getAttribute('href') === '/shop.html#kit-rueckzug', 'Gemis
 pruefe(!('target' in rueckzug.knopf) && !('rel' in rueckzug.knopf), 'Gemischte Kästen: Rückzug entfernt Checkoutattribute');
 pruefe(rueckzug.knopf.textContent === 'Aktuelles Kit im Shop ansehen' && rueckzug.attrs['aria-label'] === 'Aktuelles Kit im Shop ansehen', 'Gemischte Kästen: Rückzug entfernt Kaufzusage');
 
+// Dieselben Karten müssen auch bei einer ausgefallenen oder widersprüchlichen
+// Katalogantwort erreichbar bleiben. Nur die lokalen Skripte ausführen.
+const seiten = {
+  'budget-rechner-schweiz': 'budget-plan',
+  'finanz-kompass-schweiz': 'finanz-kompass',
+  'mietzins-senkung-rechner': 'mietzins-paket',
+  'schulden-oder-investieren': 'schulden-plan',
+  'hochzeit-budget-rechner': 'hochzeits-budget',
+  'wohnung-kuendigen-schweiz': 'umzugs-paket',
+  'rentenluecke-rechner': 'pensions-check',
+  'krankenkasse-wechseln-schweiz': 'krankenkasse-wechsel',
+  'krankenkassen-vergleich-2027': 'krankenkasse-wechsel',
+  'krankenkassen-franchise-rechner': 'krankenkasse-wechsel',
+  'forex-lernen': 'strategie-pruefstand',
+  'backtest-labor': 'strategie-pruefstand',
+  'trading-lernen': 'strategie-pruefstand',
+  'ki-trading-bot': 'strategie-pruefstand',
+};
+function seite(name) {
+  return fs.readFileSync(new URL('../' + name + '.html', import.meta.url), 'utf8');
+}
+function rechnerLink(slug, titel) {
+  return {
+    href: '/shop.html#kit-' + slug, textContent: titel + ' im Shop ansehen',
+    getAttribute(key) { return key === 'data-rechner-kauf' ? titel : this[key] ?? null; },
+  };
+}
+const beispiel = { slug: 'demo', title: 'Demo', desc: 'Text', buy: 'https://buy.stripe.com/Demo12', price: 'CHF 12' };
+for (const [name, slug] of Object.entries(seiten)) {
+  const html = seite(name);
+  const knoepfe = html.match(/<a [^>]*data-rechner-kauf="[^"]+"[^>]*>/g) || [];
+  const knopf = knoepfe[0] || '';
+  const titel = knopf.match(/data-rechner-kauf="([^"]+)"/)?.[1];
+  pruefe(knoepfe.length === 1 && knopf.includes('href="/shop.html#kit-' + slug + '"'), name + ': richtige Ersatzkarte');
+  pruefe((html.match(/src="\/js\/kit-preis\.js"/g) || []).length === 1 && !html.includes('/data/shop-products.json'),
+    name + ': ein gemeinsamer Abruf, kein konkurrierender Inline-Kaufweg');
+  const a = rechnerLink(slug, titel);
+  const { aufrufe } = await lauf([null, { ...beispiel, slug }], { kaesten: [a] });
+  pruefe(aufrufe.length === 1 && a.href === beispiel.buy && a.rel === 'noopener' && !a.target &&
+    a.textContent === titel + ' kaufen — CHF 12', name + ': direkter Checkout mit passendem Kurztext');
+}
+
+const shopQuelle = [...seite('shop').matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .find(m => m[1].includes('/data/shop-products.json'))[1];
+async function karten(liste, ok) {
+  const grid = { contains: () => false };
+  vm.runInNewContext(shopQuelle, {
+    window: { ABAN_SHOP: [beispiel] }, location: { hash: '' },
+    document: { getElementById: id => id === 'shop' ? grid : null },
+    fetch: async () => ({ ok, json: async () => liste }),
+  });
+  await weiter();
+  return grid.innerHTML;
+}
+const einzeln = aenderung => [{ ...beispiel, ...aenderung }];
+for (const [fall, liste] of [
+  ['Rückzug', einzeln({ buy: '' })],
+  ['Fremddomain', einzeln({ buy: 'https://example.invalid/fremd' })],
+  ['Relativer Pfad', einzeln({ buy: '/anderes-produkt' })],
+  ['Falscher Linktyp', einzeln({ buy: [beispiel.buy] })],
+  ['Preis fehlt', einzeln({ price: null })],
+  ['Preis ohne Währung', einzeln({ price: '12' })],
+  ['Kennung doppelt', [{ ...beispiel, buy: 'https://buy.stripe.com/Falsch' }, beispiel]],
+  ['Kennung zurückgezogen und aktiv', [beispiel, { ...beispiel, buy: '' }]],
+  ['Checkout doppelt', [beispiel, { ...beispiel, slug: 'fremd' }]],
+]) {
+  const a = rechnerLink('demo', 'Beispiel');
+  await lauf(liste, { kaesten: [a] });
+  pruefe(a.href === '/shop.html#kit-demo' && a.textContent === 'Beispiel im Shop ansehen', fall + ': Karte beibehalten');
+  const html = await karten(liste, true);
+  pruefe((html.match(/id="kit-demo"/g) || []).length === 1 && !html.includes('<a ') &&
+    html.includes('Derzeit kein Kauf möglich'), fall + ': genau ein Anker ohne unbestätigten Checkout');
+}
+for (const price of ['CHF 14.95', '€29', '$15', 'GBP 19']) {
+  const a = rechnerLink('demo', 'Beispiel');
+  const neu = einzeln({ price, buy: 'https://buy.stripe.com/Neu' });
+  await lauf(neu, { kaesten: [a] });
+  const html = await karten(neu, true);
+  pruefe(a.href === neu[0].buy && a.textContent.endsWith(price) && html.includes('href="' + a.href + '"') &&
+    html.includes('Kaufen — ' + price), 'Frische Zuordnung mit unveränderter Währung ' + price);
+}
+for (const optionen of [{ ok: false }, { netzfehler: true }, { jsonfehler: true }]) {
+  const a = rechnerLink('demo', 'Beispiel');
+  await lauf([beispiel], { ...optionen, kaesten: [a] });
+  pruefe(a.href === '/shop.html#kit-demo', 'Bei Abruffehler bleibt der Produktanker');
+}
+pruefe((await karten(einzeln({ buy: '' }), false)).includes('href="' + beispiel.buy + '"'), 'HTTP-Fehler erhält bereits geladene Ersatzkarte');
+const gemischt = await karten([beispiel, { ...beispiel, slug: 'x', buy: '', desc: '<a href="/falsch">Falsch</a>' }], true);
+pruefe(gemischt.includes('href="' + beispiel.buy + '"') && !gemischt.includes('<a href="/falsch"'), 'Intakte Karten bleiben nutzbar, Beschreibungen sind Text');
+
 console.log(`${anzahl - fehler} ok, ${fehler} Fehler`);
 process.exitCode = fehler ? 1 : 0;

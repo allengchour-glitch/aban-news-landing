@@ -16,13 +16,30 @@
       return ziel.protocol === 'https:' && !ziel.username && !ziel.password ? ziel.href : '';
     } catch (e) { return ''; }
   }
-  var kaesten = document.querySelectorAll('[data-aban-kit][data-kit-slug]');
+  // Bei Rechnern ist der feste Kartenlink auch die Produktkennung. Ist der
+  // Katalog unklar, bleibt der Weg zur passenden Karte im selben Tab erhalten.
+  function rechnerKauf(a, titel, liste) {
+    var karte = /^\/shop\.html#kit-([a-z0-9-]+)$/.exec(a.getAttribute('href'));
+    if (!karte) return;
+    var treffer = liste.filter(function (x) { return x && x.slug === karte[1]; });
+    if (treffer.length !== 1) return;
+    var p = treffer[0];
+    if (typeof p.buy !== 'string' || !/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(p.buy)
+        || typeof p.price !== 'string' || !/^(?:[A-Z]{3} |€|\$)\d+(?:\.\d{2})?$/.test(p.price)
+        || liste.some(function (x) { return x && x !== p && x.buy === p.buy; })) return;
+    a.href = p.buy;
+    a.rel = 'noopener';
+    a.textContent = titel + ' kaufen — ' + p.price;
+  }
+  var kaesten = document.querySelectorAll('[data-aban-kit][data-kit-slug], a[data-rechner-kauf]');
   if (!kaesten.length) return;
   fetch('/data/shop-products.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (liste) {
       if (!Array.isArray(liste)) return;
       Array.prototype.forEach.call(kaesten, function (kasten) {
+        var kurzname = kasten.getAttribute('data-rechner-kauf');
+        if (kurzname) return rechnerKauf(kasten, kurzname, liste);
         var slug = kasten.getAttribute('data-kit-slug');
         var treffer = liste.filter(function (x) { return x && x.slug === slug; });
         if (treffer.length !== 1) return;

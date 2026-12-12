@@ -105,7 +105,7 @@ footer a{color:var(--muted)}
     </ul>
     <div class="preis"><span class="neu">CHF 14</span><span class="note">einmalig, kein Abo</span></div>
     <p class="note">Eine HTML-Datei, läuft offline in jedem Browser, auch auf dem Handy. Deine Zahlen bleiben auf deinem Gerät. Planungshilfe, keine Finanzberatung.</p>
-    <a class="btn" id="pension-kauf" href="/shop.html">Pensions-Check Schweiz — CHF 14</a>
+    <a class="btn" id="pension-kauf" href="/shop.html#kit-pensions-check" data-rechner-kauf="Pensions-Check Schweiz">Pensions-Check Schweiz im Shop ansehen</a>
     <p class="note">Sofort-Download nach der Zahlung. <a href="/agb.html">AGB &amp; Widerruf</a></p>
   </section>
 
@@ -247,11 +247,8 @@ footer a{color:var(--muted)}
   }
   ["einkommen","jahre","pk","satz","ziel"].forEach(function(id){$(id).addEventListener("input",render)});
   render();
-  fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){
-    var p=(l||[]).filter(function(x){return x.slug==='pensions-check'})[0],a=$("pension-kauf");
-    if(p&&p.buy&&a){a.href=p.buy;a.rel='noopener';a.textContent='Pensions-Check Schweiz kaufen — '+p.price;}
-  }).catch(function(){});
 })();
 </script>
+<script defer src="/js/kit-preis.js"></script>
 </body>
 </html>

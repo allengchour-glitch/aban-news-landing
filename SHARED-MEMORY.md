@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Kaufwege aus Rechnern und Ratgebern · 12.12.2026 abends
+
+[Übergabe zu den Kaufkarten](docs/CODEX-CLAUDE-UEBERGABE.md). Die 14 deutschen
+Einstiege für neun Produkte nutzen die jeweilige Shopkarte, falls der direkte
+Kauflink fehlt oder widersprüchlich ist. Die Shopkarte sperrt uneindeutige
+Ziele. Keine Änderung der Preise oder der Auslieferung. Die E-Mail-Anfragen
+für Workbook, Komplettpaket und Notfall-Ordner bleiben getrennt.
+
 ## Codex · Büroprojekte und Lieferpakete · 12.12.2026
 
 Aktuelle Übergabe in [Büroprojekte und Lieferpakete prüfen](docs/CODEX-CLAUDE-UEBERGABE.md).

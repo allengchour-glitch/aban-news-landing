@@ -164,7 +164,7 @@ footer a{color:var(--muted)}
 
   <div class="kasten" id="pruefstand">
     <p><b>Deine eigene Forex-Regel testen?</b> Im <a href="/backtest-labor.html">Backtest-Labor</a> lädst du die Tageskurse eines Paars als CSV (z. B. von Yahoo Finance, Symbol <code>EURUSD=X</code>) und testest RSI, MACD, Bollinger, Stochastik, EMA und Fibonacci, gratis im Browser. Für eigene Regeln in Python, ganze Testreihen über viele Paare und Stundenkerzen gibt es den Strategie-Prüfstand.</p>
-    <a class="btn" id="pruefstand-kauf" href="/shop.html" style="margin-top:8px">Strategie-Prüfstand — CHF 19</a>
+    <a class="btn" id="pruefstand-kauf" href="/shop.html#kit-strategie-pruefstand" data-rechner-kauf="Strategie-Prüfstand" style="margin-top:8px">Strategie-Prüfstand im Shop ansehen</a>
     <p class="hint">Sofort-Download nach der Zahlung (Karte, über Stripe). Keine Anlageberatung, kein Signaldienst. <a href="/agb.html">AGB &amp; Widerruf</a></p>
   </div>
   <p>Dir wurde ein Forex-Roboter oder Signaldienst angeboten? Erst prüfen: <a href="/ki-trading-bot.html">KI-Trading-Bots ehrlich geprüft</a>.</p>
@@ -238,8 +238,8 @@ if(typeof module!=='undefined')module.exports=FX;
   $('kurs').addEventListener('input',function(){if(base()===$('kw').value)q2kFeld(true);});
   ['konto','risiko','stop','kurs','q2k','hebel'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
   q2kFeld(true);calc();
-  var a=$('pruefstand-kauf');fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[];}).then(function(l){var p=(l||[]).filter(function(x){return x.slug==='strategie-pruefstand';})[0];if(p&&p.buy){a.href=p.buy;a.rel='noopener';a.textContent='Strategie-Prüfstand kaufen — '+p.price;}}).catch(function(){});
 })();
 </script>
+<script defer src="/js/kit-preis.js"></script>
 </body>
 </html>

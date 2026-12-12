@@ -124,7 +124,7 @@ tr.jetzt td{background:var(--cream)}
       <li><b>Zusatzversicherung:</b> Warnung und Brief, damit du nicht ohne Deckung dastehst</li>
     </ul>
     <p class="note">Läuft offline in jedem Browser, auch auf dem Handy. Deine Angaben bleiben auf deinem Gerät. Planungshilfe, keine Rechtsberatung.</p>
-    <a class="btn" id="paket-kauf" href="/shop.html">Krankenkassen-Wechsel-Paket — CHF 12</a>
+    <a class="btn" id="paket-kauf" href="/shop.html#kit-krankenkasse-wechsel" data-rechner-kauf="Krankenkassen-Wechsel-Paket">Krankenkassen-Wechsel-Paket im Shop ansehen</a>
     <p class="note">Sofort-Download nach der Zahlung. <a href="/agb.html">AGB &amp; Widerruf</a></p>
   </section>
 
@@ -345,11 +345,8 @@ tr.jetzt td{background:var(--cream)}
   $("jk").addEventListener("change",function(){$("jt").value="";render()});
   $("ko").addEventListener("input",render);
   $("typen").addEventListener("change",render);
-  fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){
-    var p=(l||[]).filter(function(x){return x.slug==='krankenkasse-wechsel'})[0],a=$("paket-kauf");
-    if(p&&p.buy&&a){a.href=p.buy;a.rel='noopener';a.textContent='Krankenkassen-Wechsel-Paket kaufen — '+p.price;}
-  }).catch(function(){});
 })();
 </script>
+<script defer src="/js/kit-preis.js"></script>
 </body>
 </html>

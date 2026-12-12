@@ -1,5 +1,29 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kaufkarten aus Rechnern und Ratgebern · 12.12.2026 abends
+
+Main 7aaa1f3a6, Tagesprotokoll R425 und offene Arbeiten abgeglichen. Der
+vorige Anker-Fix war auf vier Rechner begrenzt. Beim simulierten Ausfall
+des Produktkatalogs verloren neun weitere Seiten das Sprungziel und der
+Franchise-Rechner führte zu einem Ratgeber. Bei doppelter Kennung übernahmen
+alle 14 Seiten den ersten Treffer. Knöpfe und Abrufcode auf den 14 öffentlichen
+Seiten vor der Änderung mit dem Ausgangsstand abgeglichen.
+
+Jetzt ist die Shopkarte der feste Einstieg. Der bestehende Client kit-preis.js
+liest die Produktkennung aus dem Anker. Er übernimmt einen direkten Stripe-Link
+mit Preis nur bei eindeutiger Zuordnung im Katalog. Der Shop sperrt widersprüchliche
+Karten und hält das sichtbare Ziel beim Nachladen im Blick. Die Büro-Zentrale liest
+dafür das gemeinsame Skript mit. Auslöser, Rechte und Takt bleiben gleich.
+
+GEMESSEN in Offline-Chromium bei 390 und 1440 Pixeln mit sechs Katalogvarianten
+vorher 44 von 168 Fällen bestanden, jetzt 168 von 168. Alle 140 Ersatzkarten sichtbar.
+Weitere 54 Fälle mit verzögerter Antwort und Tastaturnavigation bestanden.
+363 Prüfungen am Kaufskript, 91 Lieferprüfungen und 33 Entwicklerbürotests grün.
+Keine echten Käufe oder Kundennachrichten. Zugang, Zahlung und Auslieferung bei
+Stripe sind damit nicht belegt. Finanzielle Wirkung nicht gemessen. Im veröffentlichten
+Katalog fehlen weiterhin eigene Kaufziele für Workbook, Komplettpaket und Notfall-Ordner.
+Prüfläufe und tatsächliche Bereitstellung im zugehörigen PR nachlesen.
+
 ## Büroprojekte und Lieferpakete prüfen · 12.12.2026 nachmittags
 
 Auf Main 6ccf72cc0 nach PR3382, Übergabe R415 und offene Arbeiten abgeglichen.

@@ -62,6 +62,8 @@ class EinstiegeTest(unittest.TestCase):
                      {'slug':'finanz-kompass', 'buy':'https://buy.stripe.com/Kompass'}]
         self.schreiben('data/shop-products.json', json.dumps(self.shop))
         self.schreiben('js/shop-config.js', 'window.ABAN_SHOP = ' + json.dumps(self.shop) + ';')
+        self.schreiben('js/kit-preis.js', """document.querySelectorAll('a[data-rechner-kauf]');
+fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href = p.buy;""")
         self.schreiben('js/checkout-config.js', '''window.ABAN_CHECKOUT = {
   MONITOR_ABO_URL: "https://buy.stripe.com/Abo",
   AUDIT_BUY_URL: "",
@@ -84,7 +86,7 @@ class EinstiegeTest(unittest.TestCase):
     def test_jeder_einstieg_mit_und_ohne_erwartetes_element(self):
         seiten = {
             'kits': '<div id="shop"></div><script src="/js/shop-config.js"></script><script>fetch("/data/shop-products.json");a.href=p.buy?p.buy:null</script>',
-            'finanzen': """<a id="kompass-kauf" href="/shop#kit-finanz-kompass"></a><script>fetch('/data/shop-products.json');if(x.slug==='finanz-kompass')a.href=p.buy</script>""",
+            'finanzen': """<a id="kompass-kauf" href="/shop.html#kit-finanz-kompass" data-rechner-kauf="Finanz-Kompass"></a><script defer src="/js/kit-preis.js"></script>""",
             'cockpit': f'<a id="buy" href="{self.lemon}9">Pro</a>',
             'studio': '<a id="proBuyMonthly2"></a><a id="proBuyYearly"></a><script src="/js/pay-config.js"></script><script src="/js/ki-studio.js"></script>',
             'monitor': '<a id="buybtn" href="#"></a><script src="/js/checkout-config.js"></script><script>var MONITOR_ABO_URL=ABAN_CHECKOUT.MONITOR_ABO_URL;b.href=MONITOR_ABO_URL</script>',
@@ -116,6 +118,20 @@ class EinstiegeTest(unittest.TestCase):
         self.schreiben('data/shop-products.json', '{')
         self.assertEqual(self.stand()['finanzen'], 'unbekannt')
         self.assertEqual(self.stand()['newsletter'], 'gefunden')
+
+    def test_kompass_braucht_karte_und_gemeinsamen_kaufweg(self):
+        name = 'finanz-kompass-schweiz.html'
+        seite = ('<a id="kompass-kauf" href="/shop.html#kit-finanz-kompass" data-rechner-kauf="Finanz-Kompass"></a>'
+                 '<script defer src="/js/kit-preis.js"></script>')
+        for alt in ('#kit-finanz-kompass', 'data-rechner-kauf', '/js/kit-preis.js'):
+            self.schreiben(name, seite.replace(alt, ''))
+            self.assertEqual(self.stand()['finanzen'], 'abweichung')
+        self.schreiben(name, seite)
+        client = self.root / 'js/kit-preis.js'
+        self.schreiben('js/kit-preis.js', '/*' + client.read_text() + '*/')
+        self.assertEqual(self.stand()['finanzen'], 'abweichung')
+        client.unlink()
+        self.assertEqual(self.stand()['finanzen'], 'unbekannt')
 
     def test_kommentar_und_metadaten_sind_keine_buttonzuweisung(self):
         name = 'ki-sichtbarkeit-monitor.html'
