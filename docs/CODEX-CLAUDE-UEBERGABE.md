@@ -1,5 +1,53 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Audit-Report nach Hänger bewusst fortsetzen und Parallelstarts verhindern ·12.12.2026 mittags
+
+Neuer Ertragslauf auf isoliertem `codex/ertrag-1212-audit-report` vom frischen Main
+db59cfbf2. Seit dem letzten Fix kam nur das Auswahl-Ledger hinzu; Regeln, Übergaben,
+Auditquellen und offene Arbeiten abgeglichen. PR3379/3380/3381 sind übernommen und
+öffentlich bestätigt. Ihre Lizenzprüfung bleibt bytegleich. Keine Video-, Ads-,
+Shop-, Konto- oder neue Projektarbeit aus diesem Auftrag.
+
+Originalbefund: Reporttransport oder JSON-Inhalt können die Erstellen-Taste nach
+120 Sekunden virtueller Zeit weiter blockieren. Wiederholte Formularabgaben erzeugen
+parallele Reportanfragen; eine neue Lizenzbestätigung hebt die laufende Reportsperre
+auf, und der alte Reportabschluss kann eine zwischenzeitliche Lizenzablehnung wieder
+entsperren. Öffentliche DE/EN-Inlineclients am 12.12. um 12:04 UTC HTTP200 und bytegleich
+zum reproduzierten Original gelesen. Keine reale Kundenbetroffenheit daraus behauptet.
+
+Jetzt gemeinsame 60-Sekunden-Browserfrist über Abruf und JSON, eigener Controller/Timer
+und Promise.race auch bei ignoriertem Abort. Nur eine Reportanfrage je laufendem Ablauf,
+keine automatische Wiederholung. Eingaben und vorhandener Report bleiben erhalten;
+späte Antworten verändern neuere Ergebnisse nicht. Ein bewusster neuer Versuch ist nach
+Abschluss möglich. Bestätigte Freigabe und laufender Report werden getrennt gehalten:
+Lizenzbestätigung hebt Busy nicht auf, Finally respektiert eine aktuelle Ablehnung.
+Unbestätigte gespeicherte Schlüssel starten noch keinen Report. Backend, Ratequoten,
+Preise, Checkout und Modellparameter unverändert. Browser-Abort beweist keinen
+serverseitigen Kostenstopp und keine Rückerstattung verbrauchter Quoten.
+
+GEMESSEN 1094 Bedingungen in 168 Fällen grün, bisherige 824 erhalten. Identische Suite
+am Original: 1006 grün, 88 Assertionfehler, 0 Laufzeitfehler. Unabhängige Gegenprobe:
+96 Bedingungen in 24 Fällen grün, Original 38 Assertionfehler. Zehn gezielte Mutanten
+in beiden Suiten erkannt. Nativer Offline-Chromiumlauf DE/EN bei 390/1440: 444 Bedingungen
+in 28 Kontexten grün; Original 60 Assertionfehler in 20 Zielkontexten, acht schnelle und
+59-Sekunden-Kontrollen grün. Beide 0 JavaScriptfehler und 0 übersprungene Folgeaktionen.
+Mehrfachabgaben über die native requestSubmit-API geprüft, keine pauschale Behauptung
+über physisches Doppel-Enter. Keine echten Lizenz-, Modell-, Report- oder Kaufaufrufe.
+Bestehende Hype-Schritte einschließlich API181, Lieferung91, Workbook523 und Webhook30
+lokal grün; unabhängiger enger Review ohne Blocker.
+
+Vorhandene Testsuite und Pfadfilter genutzt; kein neuer Workflow oder Zeitplan. Echte CI,
+regulären Merge, tatsächlichen Hauptseiten-Direct-Upload und öffentliche DE/EN-Quellen
+im zugehörigen PR frisch prüfen. Lokale Tests und PR-Deploy-Skip sind kein Deployment.
+Private Belege außerhalb Git; bestehende CLAUDE-/Shared-Memory-Verweise erhalten,
+parallele Memory-Arbeit nicht überschrieben; Claude-Kenntnisnahme unbekannt.
+
+Wirtschaftlicher Bezug: bedienbare Wiederaufnahme und weniger vermeidbare parallele
+Modellanfragen sowie Supportnacharbeit. Finanzielle Wirkung nicht gemessen.
+Nächste getrennte Gegenprobe: Website-Text-Kennzeichnung bei grounded:false; dazu liegt
+ein unveränderter Browser-Nebenbefund vor. Auch 402/reason:error bleibt eine separate
+Antwortvertragsfrage und ist nicht als behoben auszugeben.
+
 ## Audit-Lizenzprüfung nach hängender Anfrage wieder aufnehmen ·12.12.2026 morgens
 
 Neuer Ertragslauf auf isoliertem `codex/ertrag-1212-audit-frist` vom frisch gelesenen

@@ -225,11 +225,12 @@
   try{ key=localStorage.getItem(KEY)||''; }catch(e){}
   function $(id){ return document.getElementById(id); }
   var statusEl=$('proStatus'), input=$('proKey'), runBtn=$('auditRun'), lockedNote=$('lockedNote');
-  var validationAttempt=0;
+  var validationAttempt=0, proUnlocked=false, reportBusy=false;
 
   function setUnlocked(on){
+    proUnlocked=on;
     if(statusEl){ statusEl.hidden=false; statusEl.textContent=on?'✓ Aktiv':'Gesperrt'; statusEl.className='ustate '+(on?'on':'off'); }
-    if(runBtn) runBtn.disabled=!on;
+    if(runBtn) runBtn.disabled=!on||reportBusy;
     if(lockedNote) lockedNote.style.display=on?'none':'block';
   }
   function validate(k, quiet){
@@ -273,14 +274,20 @@
   var form=$('auditForm');
   if(form) form.addEventListener('submit', function(e){
     e.preventDefault();
-    if(!key){ $('auditMsg').textContent='Erst Pro freischalten.'; return; }
+    if(reportBusy) return;
+    if(!key||!proUnlocked){ $('auditMsg').textContent='Erst Pro freischalten.'; return; }
     var payload={
       brand: $('aBrand').value, website: $('aWebsite').value, branche: $('aBranche').value,
       beschreibung: $('aBeschreibung').value, ziel: $('aZiel').value
     };
-    runBtn.disabled=true; var old=runBtn.textContent; runBtn.textContent='Erstelle Report …'; $('auditMsg').textContent='Das dauert ~20–40 Sek.';
-    fetch('/api/audit-report',{method:'POST',headers:{'Content-Type':'application/json','X-Pro-Key':key},body:JSON.stringify(payload)})
-      .then(function(r){ return r.json().then(function(d){ return {s:r.status,d:d}; }); })
+    reportBusy=true; runBtn.disabled=true; var old=runBtn.textContent; runBtn.textContent='Erstelle Report …'; $('auditMsg').textContent='Das dauert ~20–40 Sek.';
+    var reportController=new AbortController(), reportTimer, reportTimedOut=false;
+    // Gemeinsame Browserfrist für Abruf und Inhalt, keine automatische Wiederholung.
+    var reportDeadline=new Promise(function(_, reject){
+      reportTimer=setTimeout(function(){ reportTimedOut=true; reportController.abort(); reject(new Error('Reportfrist abgelaufen')); },60000);
+    });
+    Promise.race([fetch('/api/audit-report',{method:'POST',headers:{'Content-Type':'application/json','X-Pro-Key':key},body:JSON.stringify(payload),signal:reportController.signal})
+      .then(function(r){ return r.json().then(function(d){ return {s:r.status,d:d}; }); }),reportDeadline])
       .then(function(o){
         if(o.s===200 && o.d && o.d.report){
           renderReport(o.d.report);
@@ -291,8 +298,8 @@
         else if(o.s===429){ $('auditMsg').textContent='Zu viele Audits — kurz warten.'; }
         else if(o.s===503){ $('auditMsg').textContent='KI ist gerade nicht aktiv. Bitte später erneut.'; }
         else { $('auditMsg').textContent='Hat nicht geklappt. Bitte nochmal.'; }
-      }).catch(function(){ $('auditMsg').textContent='Netzwerkfehler. Bitte nochmal.'; })
-      .finally(function(){ runBtn.disabled=false; runBtn.textContent=old; });
+      }).catch(function(){ $('auditMsg').textContent=reportTimedOut?'Die Antwort dauert zu lange. Bitte kurz warten und bei Bedarf erneut starten. Deine Eingaben bleiben erhalten.':'Netzwerkfehler. Bitte nochmal.'; })
+      .finally(function(){ clearTimeout(reportTimer); reportBusy=false; runBtn.disabled=!proUnlocked; runBtn.textContent=old; });
   });
 
   if(key) validate(key, true);

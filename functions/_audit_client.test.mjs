@@ -33,7 +33,7 @@ function testUhr() {
   };
 }
 
-function harness(lang, responder, gespeichert = 'demo-alter-schluessel') {
+function harness(lang, responder, gespeichert = 'demo-alter-schluessel', reportResponder = null) {
   const html = fs.readFileSync(path.join(root, lang === 'de' ? 'ki-audit.html' : 'en/ki-audit.html'), 'utf8');
   const source = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .find(m => m[1].includes("var KEY='aban_pro_key'") && m[1].includes('auditForm'))?.[1];
@@ -53,6 +53,7 @@ function harness(lang, responder, gespeichert = 'demo-alter-schluessel') {
   get('proStatus').hidden = true;
   get('unlockSub').textContent = 'Bestehender Hinweis';
   get('reportCard').hidden = true;
+  get('groundBadge').hidden = true;
   get('proKey').value = '';
   vm.runInNewContext(source, {
     AbortController, setTimeout: uhr.setTimeout, clearTimeout: uhr.clearTimeout,
@@ -61,7 +62,7 @@ function harness(lang, responder, gespeichert = 'demo-alter-schluessel') {
     fetch: (url, options) => {
       const call = { url, options }; calls.push(call);
       if (url === '/api/pro-validate') return Promise.resolve(responder(calls.filter(c => c.url === url).length, call));
-      if (url === '/api/audit-report') return Promise.resolve({ status: 200, json: async () => ({ report: '# Synthetischer Testbericht\nNur lokale Testdaten.', grounded: false }) });
+      if (url === '/api/audit-report') return Promise.resolve(reportResponder ? reportResponder(calls.filter(c => c.url === url).length, call) : { status: 200, json: async () => ({ report: '# Synthetischer Testbericht\nNur lokale Testdaten.', grounded: false }) });
       throw new Error('Unerwarteter API-Aufruf: ' + url);
     },
   });
@@ -335,6 +336,118 @@ for (const lang of ['de', 'en']) {
     const fertig = h.snapshot(); inhalt.resolve({ valid: true }); await flush();
     pruefe(h.snapshot() === fertig && h.writes.length === 0 && h.licenseCalls().length === 1, lang + ': später Inhalt nach gemeinsamer Frist ohne Wirkung oder Retry');
   });
+
+  const reportAntwort = (report = '# Neuer synthetischer Report\nNur Testdaten.', status = 200) => ({ status, json: async () => status === 200 ? { report, grounded: true } : { error: 'synthetisch' } });
+  const reportTexte = h => h.get('reportOut').children.map(x => x.textContent);
+  const reportZustand = h => JSON.stringify({ lizenz: h.snapshot(), knopf: h.get('auditRun').textContent,
+    meldung: h.get('auditMsg').textContent, hidden: h.get('reportCard').hidden, grounded: h.get('groundBadge').hidden,
+    texte: reportTexte(h), eingaben: ['aBrand', 'aWebsite', 'aBranche', 'aBeschreibung', 'aZiel'].map(id => h.get(id).value) });
+  const reportTimeout = h => /dauert zu lange|taking too long/i.test(h.get('auditMsg').textContent);
+
+  for (const phase of ['transport', 'inhalt']) {
+    for (const vorhanden of [false, true]) {
+      for (const spaet of ['erfolg', 'fehler']) {
+        await fall(lang + '/reportfrist-' + phase + '-' + vorhanden + '-' + spaet, async () => {
+          const alt = warten(), hangNr = vorhanden ? 2 : 1;
+          const h = harness(lang, () => antwort(true), 'demo-report-lizenz', n => n === hangNr
+            ? phase === 'transport' ? alt.promise : { status: 200, json: () => alt.promise }
+            : reportAntwort());
+          await flush();
+          if (vorhanden) { h.submit(); await flush(); }
+          const vorher = reportTexte(h), label = h.get('auditRun').textContent;
+          h.get('aBrand').value = 'Synthetischer Betrieb vor Hänger'; h.submit(); await flush();
+          await h.uhr.weiter(59999);
+          pruefe(h.get('auditRun').disabled && !reportTimeout(h), lang + '/' + phase + ': Report vor Gesamtfrist regulär offen');
+          pruefe(h.uhr.offen() === 1, lang + '/' + phase + ': genau ein Reporttimer');
+          const signal = h.reports()[hangNr - 1]?.options.signal;
+          await h.uhr.weiter(1);
+          pruefe(!h.get('auditRun').disabled && h.get('auditRun').textContent === label && reportTimeout(h), lang + '/' + phase + ': nach 60 Sekunden wieder bewusst bedienbar');
+          pruefe(signal?.aborted === true && h.uhr.offen() === 0, lang + '/' + phase + ': Signal abgebrochen und Timer entfernt');
+          pruefe(h.storage.get('aban_pro_key') === 'demo-report-lizenz' && h.writes.length === 1, lang + '/' + phase + ': bestätigter Schlüssel unverändert');
+          pruefe(h.get('aBrand').value === 'Synthetischer Betrieb vor Hänger' && JSON.stringify(reportTexte(h)) === JSON.stringify(vorher) && h.get('reportCard').hidden === !vorhanden, lang + '/' + phase + ': Eingaben und vorhandener Report bleiben erhalten');
+          const abgelaufen = reportZustand(h); await h.uhr.weiter(60000);
+          pruefe(reportZustand(h) === abgelaufen && h.reports().length === hangNr, lang + '/' + phase + ': nach 120 Sekunden keine automatische neue Modellanfrage');
+          h.get('aBrand').value = 'Bewusster neuer Versuch'; h.submit(); await flush();
+          pruefe(h.reports().length === hangNr + 1 && !h.get('auditRun').disabled && !h.get('reportCard').hidden && !reportTimeout(h), lang + '/' + phase + ': bewusster Wiederanlauf liefert neuen Report');
+          pruefe(h.reports()[hangNr]?.options.headers['X-Pro-Key'] === 'demo-report-lizenz' && JSON.parse(h.reports()[hangNr].options.body).brand === 'Bewusster neuer Versuch', lang + '/' + phase + ': Wiederanlauf nutzt aktuellen Inhalt und bestätigten Schlüssel');
+          const neu = reportZustand(h);
+          alt.resolve(phase === 'transport' ? reportAntwort('# Verspäteter alter Report', spaet === 'erfolg' ? 200 : 500) : spaet === 'erfolg' ? { report: '# Verspäteter alter Report', grounded: false } : { error: 'alt' });
+          await flush();
+          pruefe(reportZustand(h) === neu, lang + '/' + phase + ': späte alte Antwort überschreibt weder neuen Report noch Meldung');
+          pruefe(h.uhr.offen() === 0 && h.licenseCalls().length === 1, lang + '/' + phase + ': kein Resttimer und keine automatische Lizenzwiederholung');
+        });
+      }
+    }
+
+    for (const status of [200, 402, 429, 503, 500]) {
+      await fall(lang + '/report-kontrolle-' + phase + '-' + status, async () => {
+        const spaet = warten(), h = harness(lang, () => antwort(true), 'demo-report-lizenz', () => phase === 'transport' ? spaet.promise : { status, json: () => spaet.promise });
+        await flush(); h.submit(); await flush(); await h.uhr.weiter(59999);
+        spaet.resolve(phase === 'transport' ? reportAntwort(undefined, status) : status === 200 ? { report: '# Kontrollreport', grounded: true } : { error: 'synthetisch' }); await flush();
+        pruefe(!h.get('auditRun').disabled && !reportTimeout(h) && h.uhr.offen() === 0, lang + '/' + status + ': langsame Antwort vor Frist normal beendet');
+        const msg = h.get('auditMsg').textContent;
+        pruefe(status === 200 ? !h.get('reportCard').hidden && !h.get('groundBadge').hidden : status === 402 ? /Pro|expired/.test(msg) : status === 429 ? /viele|many/i.test(msg) : status === 503 ? /aktiv|active/i.test(msg) : /geklappt|work/i.test(msg), lang + '/' + status + ': vorhandene Erfolg-/Fehlerbehandlung erhalten');
+        const fertig = reportZustand(h); await h.uhr.weiter(120000);
+        pruefe(reportZustand(h) === fertig && h.reports().length === 1 && h.reports()[0]?.options.signal?.aborted !== true, lang + '/' + status + ': später kein Timeout, Abbruch oder Retry');
+      });
+    }
+  }
+
+  await fall(lang + '/report-doppelte-formularabgabe', async () => {
+    const offen = warten(), h = harness(lang, () => antwort(true), 'demo-report-lizenz', () => offen.promise);
+    await flush(); const label = h.get('auditRun').textContent;
+    h.submit(); h.submit(); h.submit(); await flush();
+    pruefe(h.reports().length === 1 && h.uhr.offen() === 1 && h.get('auditRun').disabled, lang + ': wiederholte Formularabgabe startet nur einen Report');
+    offen.resolve(reportAntwort()); await flush();
+    pruefe(!h.get('auditRun').disabled && h.get('auditRun').textContent === label && h.uhr.offen() === 0, lang + ': Knopf nach Mehrfachabgabe korrekt zurückgesetzt');
+  });
+
+  await fall(lang + '/report-waehrend-neuer-lizenzbestaetigung', async () => {
+    const offen = warten(), h = harness(lang, () => antwort(true), 'demo-report-lizenz', n => n === 1 ? offen.promise : reportAntwort());
+    await flush(); h.submit(); await flush(); h.unlock('demo-andere-bestaetigte-lizenz'); await flush();
+    pruefe(h.get('auditRun').disabled && h.storage.get('aban_pro_key') === 'demo-andere-bestaetigte-lizenz', lang + ': Lizenzbestätigung hebt laufende Reportsperre nicht auf');
+    h.submit(); await flush(); pruefe(h.reports().length === 1, lang + ': erneute Freigabe erzeugt keinen parallelen Report');
+    offen.resolve(reportAntwort()); await flush(); h.submit(); await flush();
+    pruefe(h.reports().length === 2 && h.reports()[1]?.options.headers['X-Pro-Key'] === 'demo-andere-bestaetigte-lizenz', lang + ': nächster bewusster Report nutzt aktuellen Schlüssel');
+  });
+
+  await fall(lang + '/report-waehrend-lizenzablehnung', async () => {
+    const offen = warten(), h = harness(lang, n => antwort(n !== 2), 'demo-report-lizenz', n => n === 1 ? offen.promise : reportAntwort());
+    await flush(); h.submit(); await flush(); h.unlock('demo-abgelehnte-lizenz'); await flush();
+    offen.resolve(reportAntwort()); await flush();
+    pruefe(h.get('auditRun').disabled, lang + ': Reportabschluss hebt zwischenzeitliche Lizenzablehnung nicht auf');
+    h.submit(); await flush(); pruefe(h.reports().length === 1, lang + ': ohne bestätigte Freigabe keine weitere Reportanfrage');
+    h.unlock('demo-wieder-bestaetigt'); await flush(); h.submit(); await flush();
+    pruefe(h.reports().length === 2 && !h.get('auditRun').disabled, lang + ': neue bestätigte Lizenz erlaubt bewusstes Fortsetzen');
+  });
+
+  await fall(lang + '/report-vor-erster-lizenzbestaetigung', async () => {
+    const lizenz = warten(), h = harness(lang, () => lizenz.promise);
+    h.submit(); await flush(); pruefe(h.reports().length === 0, lang + ': gespeicherter ungeprüfter Schlüssel startet noch keinen Report');
+    lizenz.resolve(antwort(true)); await flush(); h.submit(); await flush();
+    pruefe(h.reports().length === 1 && !h.get('reportCard').hidden, lang + ': nach ausdrücklicher Bestätigung normaler Report möglich');
+  });
+
+  await fall(lang + '/report-gemeinsame-transport-inhalt-frist', async () => {
+    const transport = warten(), inhalt = warten(), h = harness(lang, () => antwort(true), 'demo-report-lizenz', () => transport.promise);
+    await flush(); h.submit(); await flush(); await h.uhr.weiter(40000);
+    transport.resolve({ status: 200, json: () => inhalt.promise }); await flush(); await h.uhr.weiter(19999);
+    pruefe(h.get('auditRun').disabled && !reportTimeout(h), lang + ': Transport und Inhalt dürfen gemeinsam knapp 60 Sekunden brauchen');
+    await h.uhr.weiter(1);
+    pruefe(!h.get('auditRun').disabled && reportTimeout(h), lang + ': Inhalt erhält keine zweite volle Reportfrist');
+    const fertig = reportZustand(h); inhalt.resolve({ report: '# Zu spät' }); await flush();
+    pruefe(reportZustand(h) === fertig && h.get('reportCard').hidden && h.reports().length === 1, lang + ': zu später Reportinhalt wird nicht mehr angezeigt');
+  });
+
+  for (const phase of ['transport', 'inhalt']) {
+    await fall(lang + '/report-abgelehnte-promise-' + phase, async () => {
+      const h = harness(lang, () => antwort(true), 'demo-report-lizenz', () => phase === 'transport' ? Promise.reject(new Error('Demo-Netzfehler')) : { status: 200, json: async () => { throw new Error('Demo-JSONfehler'); } });
+      await flush(); h.submit(); await flush();
+      pruefe(!h.get('auditRun').disabled && h.uhr.offen() === 0 && /Netzwerk|Network/i.test(h.get('auditMsg').textContent), lang + '/' + phase + ': bestehender Netzwerk-/JSONfehler beendet Anfrage');
+      const fertig = reportZustand(h); await h.uhr.weiter(120000);
+      pruefe(reportZustand(h) === fertig && h.reports().length === 1 && h.reports()[0]?.options.signal?.aborted !== true, lang + '/' + phase + ': nach Fehler keine verspätete Timeoutmeldung oder Wiederholung');
+    });
+  }
 }
 
 console.log(`${ok} Audit-Clientbedingungen grün, ${fehler} Fehler, ${laufzeitfehler} Laufzeitfehler in ${faelle} Fällen.`);
