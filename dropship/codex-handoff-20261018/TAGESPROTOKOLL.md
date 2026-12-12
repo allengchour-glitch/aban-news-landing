@@ -4841,3 +4841,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Metricool | Sieben Folgetage und drei Teilfenster geprüft. Ordner für Cascade und Shopify-Video geprüft. | 13.–19.12. ohne aktive Termine. Keine eigene Publikation. Kein neuer Rechtebeleg, keine bestätigte Masterdatei und kein bestätigtes Register. |
 
 [LUXESTYLE_R418_20261212_AUTONOM]
+
+### Nachtrag um 15.47 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Schweizer Lager | Sieben Varianten mit Schweizer Standort, Bestand, Tracking und Versandprofil geprüft. Die aktive Automation priorisiert geeignete CH-Produkte. | Vorgehen und unveränderte Zeiten nachgelesen. Keine Kampagne oder Lieferfrist geändert. |
+| Startseite | [Direkteinstieg](SCHWEIZER-LAGER-20261212-R419.md) mit aktiver Verfügbarkeit und übersetztem Lagerhinweis vorbereitet. Beide Ziele öffentlich getestet. | Vorschau gespeichert. DE/FR-Kollektion hat widersprüchliche Lieferangaben. Bestätigungen für Textänderung und Theme offen. |
+
+[LUXESTYLE_R419_20261212_CH_LAGER]

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 418,
-  "updatedAt": "2026-12-12T14:35:45Z",
+  "revision": 419,
+  "updatedAt": "2026-12-12T14:47:56Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90559,5 +90559,23 @@
     "galleryChecks": "14/14 DE/FR öffentlich. Beide personalisierbaren Tassen 325 zu 444 ml bis Druckvorschau geprüft. FR-Schaltflächen teilweise DE.",
     "pendingTheme": "32a0cda7f202ed22703f5f117183e5766c12ef75",
     "nextStep": "Vor Veröffentlichungen Rechte, Register, Medien und Kalender prüfen. Die konkrete Bestätigung der drei Produktkorrekturen sowie des Theme-Publish ist offen. Keine Änderungen an Preisen, Druck, Budget oder Intervallen."
+  },
+  "addendum419": {
+    "id": "LUXESTYLE_R419_20261212_CH_LAGER",
+    "source": "dropship/codex-handoff-20261018/SCHWEIZER-LAGER-20261212-R419.md",
+    "date": "2026-12-12",
+    "automation": "[CH-LAGER] aktiv bestätigt. Zeiten unverändert.",
+    "checkedVariants": [
+      "55970810495361",
+      "55970810626433",
+      "55970810757505",
+      "55970880094593",
+      "55970877178241",
+      "55970876227969",
+      "55970819801473"
+    ],
+    "themePreview": "ddf33cddc9e2e2c4f7aab0d92d9e13771e70a4ba",
+    "published": false,
+    "nextStep": "Bestätigung für Veröffentlichung und Kollektion 690573050241 prüfen. Keine Frist versprechen. Vor Ausspielung Variantendaten und Freigaben aktualisieren."
   }
 }

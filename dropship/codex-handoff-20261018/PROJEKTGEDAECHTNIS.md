@@ -1,3 +1,7 @@
+# R419 · [Schweizer Lager](SCHWEIZER-LAGER-20261212-R419.md) · 12.12.2026
+
+[CH-LAGER] im bestehenden Lauf aktiv. Sieben Varianten geprüft. Direktlink und lokalisierte Lagerhinweise im Theme als Vorschau gespeichert. Freigabe für Theme und DE/FR-Kollektion steht aus. Das FR-Versprechen von 1–2 Tagen vor jedem Einsatz gegenprüfen. Frühere Kauf- und Veröffentlichungsvorgaben bleiben bestehen.
+
 # R418 · Printful und Wochenplanung · 12.12.2026
 
 [Selbst gestalten](https://luxestyle.ch/pages/selbst-gestalten) und [FR](https://luxestyle.ch/fr/pages/selbst-gestalten) mit vier Druckbeispielen und 14 Galerieergänzungen an sieben Produkten öffentlich geprüft. Katalog und Sticker im Theme weiterhin Vorschau. Vor Produkttextkorrekturen Freigabestand zu Mauspad, Kissen und Tasche prüfen. [Korrigierter Wochenentwurf](METRICOOL-WOCHE-20261213-R417.md) bleibt ungesendet.
