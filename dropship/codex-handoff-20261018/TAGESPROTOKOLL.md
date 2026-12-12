@@ -4919,3 +4919,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Zugänge | UID- und CJ-Verläufe sowie CJ-Zugang abgeglichen. Vorhandene Tagesdaten genutzt. | Keine neue UID oder Bildfreigabe. EU-Lager unbekannt. Keine erneuten Kennzahlenabrufe bei Metricool oder Google. Als Nächstes SEO-HOODIE. |
 
 [LUXESTYLE_R425_20261212_ABEND]
+
+### Nachtrag R426 · Inhaberauftrag im Chat am Abend
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| FOTOTASSE-CH | [Grössenprüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/46d10c81ffdcc44386d4fe4cd78dadb278aedcbe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md) auf der einzigen Fototasse 15427282633089 in DE und FR veröffentlicht. Skript, Preis, Variante und Druckformat auf allen vier Seiten zurückgelesen. | Bei einem simulierten Ladefehler wurde die falsche Übergabe gestoppt. Nach der Neuauswahl blieben Foto und Text erhalten. Kein echter Upload eines Kundenbilds, Warenkorb oder Kauf. |
+| Automatisierung | [Prüfauftrag](FOTOTASSE.md) und zwei Prüfdateien in den bestehenden Ablauf aufgenommen. Einstellung und unveränderten Zeitplan zurückgelesen. | 4 Seiten und 8 simulierte Formularfälle bestanden. Automatik aktiv, nächster geplanter Lauf 13.12. um 08.00 Uhr Zürich. Ausführung durch den Zeitplan noch offen. |
+| Google Ads | Ziel 7840141331, automatische Kennzeichnung, Kaufpixel und Nachweise für Schweizer Stückkosten geprüft. | Ziel aktiv, Pixel v1. Dynamischer CHF-Kauf und Kontokosten beider Tassen unbelegt. Nur Tagesbudgets bei Neuanlagen über Hypd und Windsor. Keine Werbeänderung. |
+
+[LUXESTYLE_R426_FOTOTASSE_20261212]

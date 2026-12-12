@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 425,
-  "updatedAt": "2026-12-12T18:19:31Z",
+  "revision": 426,
+  "updatedAt": "2026-12-12T20:20:14Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91081,5 +91081,43 @@
     },
     "daily": "Tageswerte von Metricool, Merchant und GSC nicht doppelt gelesen. CJ-EU ohne Laufzeitzugang unbekannt. Keine neue BFS-UID oder CJ-Fotofreigabe. DNS-Werte morgens öffentlich belegt, kein Schreibzugang nachgewiesen.",
     "nextStep": "Bei offener Bestätigung SEO-HOODIE, danach SEO-SHIRT. LX1059 und Kaufziel aktiv. Kein weiterer Report am 12.12."
+  },
+  "addendum426": {
+    "id": "FOTOTASSE-CH",
+    "date": "2026-12-12",
+    "updatedAt": "2026-12-12T20:20:14Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/46d10c81ffdcc44386d4fe4cd78dadb278aedcbe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md",
+    "product": "15427282633089",
+    "variants": {
+      "55792263233921": 1320,
+      "55792263266689": 4830
+    },
+    "shop": "luxestyle.ch",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "version": "6.4.0-tasse.1",
+    "deliveredSha256": "23fe4b1286ae35c6caf9f900859cfa6e0d337b48dedc818aebf5b1bc226680f7",
+    "status": "Öffentlich bestätigt, vier Seiten, acht simulierte Formularfälle. Kein echter Kauf.",
+    "existingAutomation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "promptReadBack": true,
+      "scheduleUnchanged": true,
+      "guide": "FOTOTASSE.md",
+      "commit": "906cc7c80603bb711bc0254cea43400887a783f2",
+      "nextPlanned": "2026-12-13T08:00:00+01:00",
+      "firstScheduledCheck": "unknown"
+    },
+    "ads": {
+      "writes": 0,
+      "blockedBy": [
+        "Printful-Kontokosten CH",
+        "Messung mit CHF-Wert",
+        "Gesamtbudget statt Tagesbudget",
+        "tragfähiges Klickgebot"
+      ]
+    },
+    "nextStep": "Einmal täglich FOTOTASSE.md anwenden. Bei Änderung Befund melden. Kein automatischer Start. Sonstige Aufgaben wie R425."
   }
 }

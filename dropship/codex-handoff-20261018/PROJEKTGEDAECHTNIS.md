@@ -1,3 +1,9 @@
+# R426 · Fototasse und bestehende Automation, 12.12.2026
+
+- **FOTOTASSE-CH** · [DE und FR](https://github.com/allengchour-glitch/aban-news-landing/blob/46d10c81ffdcc44386d4fe4cd78dadb278aedcbe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md) bei 15427282633089 auf 6.4.0-tasse.1 mit Schutz gegen falsche Grössen umgestellt. Nur je eine Skriptzeile. Gegenprobe von vier Seiten und Wiederherstellung nach simuliertem Ladefehler bestanden. Das andere Produkt aus R425 und sein Henkelhinweis sind davon unabhängig.
+- [Tägliche Prüfung](FOTOTASSE.md) im ersten bestehenden Lauf. Konfiguration zurückgelesen, nächste Gelegenheit 13.12. um 08.00 Uhr Zürich. Die acht simulierten Fälle liefen in diesem Chat. Kein neuer Zeitplan. Anzeigen bleiben offen bis tatsächliche Printful-Kosten, dynamische CHF-Kaufmessung und ein verbindliches Gesamtbudget geprüft sind. Die Routine darf keine Anzeigen starten.
+- Übrige Tagesstände und Aufgaben aus R425 unverändert. Kein zusätzlicher Kaufwachen-, Social-, Merchant- oder Klaviyo-Abruf.
+
 # R425 · Abendlauf vom 12.12.2026
 
 - **KAUFZIEL_20261212** bleibt ACTIVE. Das vollständige Zeitfenster nach 12:59:23 UTC bis 18:03:34 UTC enthält keine neue Bestellung. Im nächsten Lauf ab derselben Baseline prüfen. **LX1059** in Shopify weiter UNFULFILLED, von Fortura kein neuer Versandbeleg. Weder Bestellung, Nachricht noch Statusänderung ausgelöst.
