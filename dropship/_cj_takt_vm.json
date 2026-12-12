@@ -1,15 +1,11 @@
 {
  "host": "vm",
- "stunde": "2026-12-11T21:00Z",
- "stand": "2026-12-11T21:41:52Z",
+ "stunde": "2026-12-12T00:00Z",
+ "stand": "2026-12-12T00:20:37Z",
  "fenster_min": 60,
- "summe": 165,
+ "summe": 18,
  "skripte": {
-  "cj_lager_abgleich.py": 107,
-  "cj_category_fill.mjs": 49,
-  "cj_order_engine.py": 4,
-  "cj_video_reel_engine.mjs": 3,
-  "cj_fulfill_engine.py": 1,
-  "cj_dispute_wache.py": 1
+  "cj_category_fill.mjs": 17,
+  "cj_video_reel_engine.mjs": 1
  }
 }
