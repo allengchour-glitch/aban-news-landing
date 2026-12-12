@@ -4880,3 +4880,18 @@ gid://shopify/Product/16789063532935	taschen	Canvas Reisetasche, 20–35 l, Retr
 gid://shopify/Product/16789661745543	taschen	Schwarz-Weisse reflektierende Crossbody-Umhängetasche
 gid://shopify/Product/16789669806471	taschen	Wasserdichte Hüfttasche mit Klappe
 gid://shopify/Product/16789768077703	taschen	Retro-Umhängetasche aus Leder, 51 cm
+gid://shopify/Product/16790615622023	taschen	Wasserdichte Schultertasche mit Mehrfachfach
+gid://shopify/Product/16790646718855	taschen	Herren Schulter-Umhängetasche mit Hartschale
+gid://shopify/Product/16790650618247	taschen	Echtes Leder Crossbody-Umhängetasche für Herren
+gid://shopify/Product/16790652158343	taschen	Reisetasche mit Schultergurt
+gid://shopify/Product/16790663528839	taschen	Reisetasche aus Rindsleder · 36–55 l
+gid://shopify/Product/16790679880071	taschen	Trolley-Reisetasche · 52 cm · Leder
+gid://shopify/Product/16790688956807	taschen	Faltbare Reisetasche 28″ mit Zahlenschloss
+gid://shopify/Product/16790690529671	taschen	Faltbare Reisetasche Nylon 44 × 26 × 18 cm
+gid://shopify/Product/16790690955655	taschen	Reisetasche aus Leder, 22 Zoll, 36–55 l
+gid://shopify/Product/16790696165767	taschen	Reisetasche, Grösse L oder S
+gid://shopify/Product/16790705766791	taschen	Leder-Handgepäcktasche · 41 x 19,5 x 24 cm
+gid://shopify/Product/16790730899847	taschen	Vintage Reisetasche aus Crazy-Horse-Leder · 20–35 l
+gid://shopify/Product/16790731555207	taschen	Reisetasche mit Reissverschluss, wasserdicht
+gid://shopify/Product/16791918510471	ketten	Panzerkette aus Titanstahl, 18–22 cm
+gid://shopify/Product/16793715409287	ketten	Goldfarbene Hüftkette · Kunststoff · 91 cm
