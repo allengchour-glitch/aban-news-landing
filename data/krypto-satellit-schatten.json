@@ -269,10 +269,17 @@
    "S2": 9942.92,
    "BTC150": 9198.48,
    "BTC": 6048.75
+  },
+  {
+   "tag": "2026-12-11",
+   "S1": 9942.92,
+   "S2": 9942.92,
+   "BTC150": 9198.48,
+   "BTC": 6054.24
   }
  ],
  "preise": {
-  "BTCUSDT": 46920.25,
+  "BTCUSDT": 46962.88,
   "PEPEUSDT": 4.52e-06
  },
  "reihen": {
@@ -313,8 +320,6 @@
    "handel": 1
   }
  },
- "letzter_stand": "2026-12-10",
- "fehlende_coins": [
-  "PREDICTUSDT"
- ]
+ "letzter_stand": "2026-12-11",
+ "fehlende_coins": []
 }
