@@ -930,3 +930,6 @@ slug:infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad
 pid:16613732286855
 slug:graffiti-print-t-shirt-fur-manner-loose-style
 slug:automatischer-futternapf-fur-hund-und-katze
+pid:1512084357622804480
+pid:16797819765127
+slug:projektor-nachtlampe-fur-kinderzimmer-usb-aufl
