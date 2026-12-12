@@ -1,0 +1,188 @@
+{
+ "stand": "2026-12-12T09:30Z",
+ "tage": 30,
+ "human_30d": 1414,
+ "human_davor": 1076,
+ "kanaele": {
+  "jetzt": {
+   "direct": {
+    "sessions": 970,
+    "carts": 57,
+    "kauf": 10
+   },
+   "search": {
+    "sessions": 398,
+    "carts": 14,
+    "kauf": 4
+   },
+   "unknown": {
+    "sessions": 25,
+    "carts": 2,
+    "kauf": 0
+   },
+   "social": {
+    "sessions": 20,
+    "carts": 0,
+    "kauf": 0
+   },
+   "(leer)": {
+    "sessions": 1,
+    "carts": 1,
+    "kauf": 0
+   }
+  },
+  "davor": {
+   "direct": {
+    "sessions": 844,
+    "carts": 42,
+    "kauf": 10
+   },
+   "search": {
+    "sessions": 169,
+    "carts": 9,
+    "kauf": 3
+   },
+   "social": {
+    "sessions": 48,
+    "carts": 1,
+    "kauf": 0
+   },
+   "unknown": {
+    "sessions": 7,
+    "carts": 0,
+    "kauf": 0
+   },
+   "email": {
+    "sessions": 5,
+    "carts": 0,
+    "kauf": 0
+   },
+   "(leer)": {
+    "sessions": 3,
+    "carts": 1,
+    "kauf": 0
+   }
+  }
+ },
+ "quellen": {
+  "jetzt": {
+   "chatgpt.com / -": {
+    "sessions": 652,
+    "carts": 42,
+    "kauf": 6
+   },
+   "(ohne utm) / -": {
+    "sessions": 600,
+    "carts": 26,
+    "kauf": 6
+   },
+   "google / cpc": {
+    "sessions": 82,
+    "carts": 3,
+    "kauf": 0
+   },
+   "google / product_sync": {
+    "sessions": 46,
+    "carts": 3,
+    "kauf": 2
+   },
+   "tiktok / video_ad": {
+    "sessions": 9,
+    "carts": 0,
+    "kauf": 0
+   },
+   "Pinterest / organic": {
+    "sessions": 6,
+    "carts": 0,
+    "kauf": 0
+   },
+   "bing / cpc": {
+    "sessions": 6,
+    "carts": 0,
+    "kauf": 0
+   },
+   "shop_campaigns / paid": {
+    "sessions": 3,
+    "carts": 0,
+    "kauf": 0
+   },
+   "shop_app / referral": {
+    "sessions": 2,
+    "carts": 0,
+    "kauf": 0
+   },
+   "shop_app / -": {
+    "sessions": 2,
+    "carts": 0,
+    "kauf": 0
+   },
+   "instagram / bio": {
+    "sessions": 2,
+    "carts": 0,
+    "kauf": 0
+   },
+   "judgeme / referral": {
+    "sessions": 1,
+    "carts": 0,
+    "kauf": 0
+   },
+   "shopify_email / email": {
+    "sessions": 1,
+    "carts": 0,
+    "kauf": 0
+   },
+   "shop-website / referral": {
+    "sessions": 1,
+    "carts": 0,
+    "kauf": 0
+   },
+   "facebook / organic_social": {
+    "sessions": 1,
+    "carts": 0,
+    "kauf": 0
+   }
+  },
+  "davor": {
+   "(ohne utm) / -": {
+    "sessions": 582,
+    "carts": 20,
+    "kauf": 9
+   },
+   "chatgpt.com / -": {
+    "sessions": 460,
+    "carts": 32,
+    "kauf": 4
+   },
+   "Pinterest / organic": {
+    "sessions": 24,
+    "carts": 0,
+    "kauf": 0
+   },
+   "google / product_sync": {
+    "sessions": 4,
+    "carts": 0,
+    "kauf": 0
+   },
+   "KANAL / social": {
+    "sessions": 3,
+    "carts": 0,
+    "kauf": 0
+   },
+   "app_share / social": {
+    "sessions": 1,
+    "carts": 0,
+    "kauf": 0
+   },
+   "tiktok / video_ad": {
+    "sessions": 1,
+    "carts": 0,
+    "kauf": 0
+   },
+   "shop_campaigns / paid": {
+    "sessions": 1,
+    "carts": 1,
+    "kauf": 0
+   }
+  }
+ }
+}
