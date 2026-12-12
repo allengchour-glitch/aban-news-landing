@@ -1,0 +1,212 @@
+{
+  "revision": 430,
+  "shop": "luxestyle.ch",
+  "shopId": "94368563585",
+  "profile": "https://shop.com/m/58drqct2j3",
+  "channel": "301971014017",
+  "verifiedAt": "2026-12-12T22:03:24Z",
+  "docs": [
+    "https://help.shop.app/de/shop/shopping/discover",
+    "https://help.shopify.com/de/manual/online-sales-channels/shop/manage-shop-store/customize/shop-store#navigation",
+    "https://admin.shopify.com/apps/shop-72"
+  ],
+  "search": {
+    "mobileWeb": "Lupe in der Kopfzeile links vom Shop-Schriftzug, Diesen Shop durchsuchen",
+    "desktopWeb": "Eingabefeld ab 976 CSS-Pixeln",
+    "source": "Öffentliches HTML und responsives Stylesheet",
+    "native": "unknown"
+  },
+  "collections": [
+    {
+      "id": "757756854663",
+      "shop": "https://shop.com/m/58drqct2j3/collections/757756854663/fuer-katzen",
+      "manual": true,
+      "frBefore": "Für Katzen",
+      "frNow": "Tunnels et hamacs pour chats",
+      "products": [
+        "16610153759111",
+        "16706218951047"
+      ]
+    },
+    {
+      "id": "757756887431",
+      "shop": "https://shop.com/m/58drqct2j3/collections/757756887431/weihnachten-zuhause",
+      "manual": true,
+      "frBefore": "Weihnachten Zuhause",
+      "frNow": "Décorations de Noël",
+      "products": [
+        "16656645489031",
+        "16706216132999"
+      ]
+    },
+    {
+      "id": "757756920199",
+      "shop": "https://shop.com/m/58drqct2j3/collections/757756920199/unterwegs-alltag",
+      "manual": true,
+      "frBefore": "Unterwegs & Alltag",
+      "frNow": "Sacoches et housses pour ordinateur",
+      "products": [
+        "16690165186951",
+        "16700386607495"
+      ]
+    },
+    {
+      "id": "757757542791",
+      "shop": "https://shop.com/m/58drqct2j3/collections/757757542791/mode-stil",
+      "manual": true,
+      "frBefore": "Mode & Stil",
+      "frNow": "Blouses à manches longues",
+      "products": [
+        "16654366409095",
+        "16654377714055"
+      ]
+    },
+    {
+      "id": "757757575559",
+      "shop": "https://shop.com/m/58drqct2j3/collections/757757575559/schmuck-accessoires",
+      "manual": true,
+      "frBefore": "Schmuck & Accessoires",
+      "frNow": "Ras-du-cou et colliers",
+      "products": [
+        "16690384765319",
+        "16700386640263"
+      ]
+    }
+  ],
+  "productChecks": [
+    {
+      "id": "16706218951047",
+      "vid": "68190293459335",
+      "url": "https://shop.com/products/16706218951047/katzentunnel-aus-filz-verformbar-und-zusammenrollbar",
+      "shopTitle": true,
+      "shopBuy": true,
+      "shopCHF": true,
+      "webTitle": true,
+      "web": {
+        "vid": true,
+        "price": true,
+        "buy": true,
+        "picture": true
+      },
+      "webDesc": true,
+      "selected": [
+        "Gris foncé / orange"
+      ]
+    },
+    {
+      "id": "16656645489031",
+      "vid": "67760400368007",
+      "url": "https://shop.com/products/16656645489031/weihnachtsaufbewahrungstasse-mit-santa-claus-motiv",
+      "shopTitle": true,
+      "shopBuy": true,
+      "shopCHF": true,
+      "webTitle": true,
+      "web": {
+        "vid": true,
+        "price": true,
+        "buy": true,
+        "picture": true
+      },
+      "webDesc": true,
+      "selected": []
+    },
+    {
+      "id": "16690165186951",
+      "vid": "67885548667271",
+      "url": "https://shop.com/products/16690165186951/laptop-tasche-schultertasche",
+      "shopTitle": true,
+      "shopBuy": true,
+      "shopCHF": true,
+      "webTitle": true,
+      "web": {
+        "vid": true,
+        "price": true,
+        "buy": true,
+        "picture": true
+      },
+      "webDesc": true,
+      "selected": [
+        "Rose",
+        "15,4 pouces"
+      ]
+    },
+    {
+      "id": "16654366409095",
+      "vid": "67748026745223",
+      "url": "https://shop.com/products/16654366409095/satin-bluse-mit-langen-aermeln",
+      "shopTitle": true,
+      "shopBuy": true,
+      "shopCHF": true,
+      "webTitle": true,
+      "web": {
+        "vid": true,
+        "price": true,
+        "buy": true,
+        "picture": true
+      },
+      "webDesc": true,
+      "selected": [
+        "Blanc",
+        "S"
+      ]
+    },
+    {
+      "id": "16654377714055",
+      "vid": "67748071801223",
+      "url": "https://shop.com/products/16654377714055/samtige-v-neck-bluse-mit-langen-aermeln",
+      "shopTitle": true,
+      "shopBuy": true,
+      "shopCHF": true,
+      "webTitle": true,
+      "web": {
+        "vid": true,
+        "price": true,
+        "buy": true,
+        "picture": true
+      },
+      "webDesc": true,
+      "selected": [
+        "S"
+      ]
+    },
+    {
+      "id": "16690384765319",
+      "vid": "67886036484487",
+      "url": "https://shop.com/products/16690384765319/choker-halskette-damen-voll-kristall-strass-schmuck-fuer-hochzeit",
+      "shopTitle": true,
+      "shopBuy": true,
+      "shopCHF": true,
+      "webTitle": true,
+      "web": {
+        "vid": true,
+        "price": true,
+        "buy": true,
+        "picture": true
+      },
+      "webDesc": true,
+      "selected": [
+        "Multicolore",
+        "16 mm"
+      ]
+    }
+  ],
+  "frNewFields": {
+    "collections": 10,
+    "products": 30,
+    "options": 8,
+    "values": 23
+  },
+  "shopCards": "Deutsche Titel trotz übersetzter Detailseiten",
+  "shopMenuEdited": false,
+  "productChannelChanges": 0,
+  "priceChanges": 0,
+  "requestedDE": "Acht präzisere Titel vorgeschlagen. Freigabe noch offen.",
+  "offline": {
+    "sections": 4,
+    "imageFilters": 9,
+    "products": 16,
+    "tests": 19,
+    "sha256": "dbe2e1e82b1a83d64911ef865ca8e2e1c0afada5e0eb67052a7a06662eb449ce",
+    "published": false
+  }
+}
