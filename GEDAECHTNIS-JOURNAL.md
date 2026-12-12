@@ -6,6 +6,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## Beide SEO-Felder gemeinsam erhalten (2026-12-12)
+
+Bei den Produkt-IDs 16592643817863 und 15493858328961 gab `productUpdate` bei einem einseitigen SEO-Update für das jeweils andere Feld ausdrücklich null zurück. Den Ausgangswert wiederhergestellt und beide Felder im Admin und öffentlich geprüft. Künftig den vollständigen aktuellen SEO-Block lesen, nur das freigegebene Feld ändern und das vollständige Wertepaar zurückgeben. Vorher auf zwischenzeitliche Änderungen prüfen und danach beide Inhalte sowie Übersetzungen kontrollieren. Ein HTTP-Erfolg allein belegt den Erhalt der übrigen Felder nicht.
+
 ## Metricool prüft fehlende Folgetage (2026-12-12)
 
 Ein leerer Wochenplan kann neben erfolgreichen Tagesposts bestehen. Bei fehlenden Einträgen das tatsächliche Enddatum in `automation/data/vorlauf_regeln.json` prüfen. Das beobachtete Ende lag im Oktober. Die Wache betrachtet jetzt je Kanal sieben vollständige Zürcher Folgetage und verlangt gültige automatische Termine. Das Schliessen von Lücken braucht stets eine separate Medien-, Rechte- und Verlaufsprüfung. [Beleg](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md#metricool-und-printful-am-12122026).

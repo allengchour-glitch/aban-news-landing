@@ -464,6 +464,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 12.12.2026 · Codex ab 16.58 Uhr. Beide SEO-Felder gemeinsam schreiben, zwei Merchant-Bilder korrigiert. [Protokoll](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md#kostenlose-einträge-und-kaufweg-am-12122026)
 - 12.12.2026 · Codex prüfte 15.11–15.34 Uhr den Vorlauf und ergänzte Printful-Beispiele. [Beleg](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md#metricool-und-printful-am-12122026)
 
 - 2026-12-09 · 📣 **google ads pimp (Kipptag): Pyjama-Kampagne 24403263741 PAUSIERT (7 T: 35 Klicks, CHF 17.37, 0 Käufe); Uhren-Test 1205 läuft (CHF 5.66, Deckel 70, Pause von Hand 19.12.). Daten `dropship/google-ads-0512/`, Tore `dropship/tore/google-ads-besucher-0512.md`.** `GEDAECHTNIS-JOURNAL.md` 09.12. 📣
