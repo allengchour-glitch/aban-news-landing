@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-import zipfile
 import projekte
 import automationen
 import experten
@@ -15,7 +14,6 @@ from datetime import date
 
 ROOT = Path(__file__).resolve().parent
 PRODUKT = ROOT / "anfragen_assistent"
-DATEIEN = ["assistent.py", "test_assistent.py", "demo.csv", "README.md", "email_antworter.py", "gmail_import.py", "test_gmail_import.py", "pruefseite.py", "test_email_antworter.py", "demo-email.eml", "kommentar_antworter.py", "wissenspflege.py", "test_wissenspflege.py", "test_kommentar_antworter.py", "demo-kommentare.csv", "demo-faq.json"]
 
 
 def lauf(out):
@@ -60,18 +58,11 @@ def lauf(out):
     if kommentar_demo.returncode:
         speichern()
         raise ValueError("Kommentar-Demo konnte nicht gebaut werden; kein Lieferpaket freigegeben.")
-    with zipfile.ZipFile(out / "anfragen-assistent.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for name in DATEIEN:
-            z.write(PRODUKT / name, arcname="anfragen-assistent/" + name)
     (out / "angebote-demo.json").write_text(json.dumps(automationen.nachfassen([
         {"id": "DEMO-1", "datum": "2026-11-01", "status": "offen"}], date(2026, 11, 8)), ensure_ascii=False), encoding="utf-8")
     (out / "webseiten-demo.json").write_text(json.dumps(automationen.seite_pruefen('<title>Demobetrieb</title>'), ensure_ascii=False), encoding="utf-8")
-    with zipfile.ZipFile(out / "automationen.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for name in ("automationen.py", "test_automationen.py", "projekte.py", "PROJEKTE.md"):
-            z.write(ROOT / name, arcname=name)
-        for name in DATEIEN:
-            z.write(PRODUKT / name, arcname="anfragen_assistent/" + name)
-    status["projekte"] = projekte.bericht(out, True)
+    projekte.pakete_bauen(out)
+    status["projekte"] = projekte.bericht(out, True, bau_bestaetigen=True)
     status["stationen"]["bauen"] = "bestanden"
     (out / "angebotsentwurf.txt").write_text((ROOT / "PROJEKT.md").read_text(encoding="utf-8"), encoding="utf-8")
     status["stationen"]["angebot"] = "entwurf"

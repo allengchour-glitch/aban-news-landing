@@ -4,10 +4,45 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 import werkstatt
 
 
 class WerkstattTest(unittest.TestCase):
+    def test_beide_pakete_enthalten_die_bisherigen_programme(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'bau'
+            self.assertEqual(werkstatt.lauf(out), 0)
+            status = json.loads((out / 'status.json').read_text())
+            self.assertEqual(status['stationen']['bauen'], 'bestanden')
+            self.assertEqual([p['prozent'] for p in status['projekte']], [57] * 4)
+            with zipfile.ZipFile(out / 'anfragen-assistent.zip') as einzeln, \
+                    zipfile.ZipFile(out / 'automationen.zip') as gesamt:
+                self.assertEqual(len(einzeln.namelist()), 16)
+                self.assertEqual(len(gesamt.namelist()), 20)
+                for name in ('email_antworter.py', 'kommentar_antworter.py', 'demo-email.eml', 'demo-faq.json'):
+                    soll = (werkstatt.PRODUKT / name).read_bytes()
+                    self.assertEqual(einzeln.read('anfragen-assistent/' + name), soll)
+                    self.assertEqual(gesamt.read('anfragen_assistent/' + name), soll)
+                self.assertEqual(gesamt.read('automationen.py'), (werkstatt.ROOT / 'automationen.py').read_bytes())
+
+    def test_abweichendes_paket_bestaetigt_keinen_bau(self):
+        bauen = werkstatt.projekte.pakete_bauen
+
+        def fehlerhafter_bau(out):
+            bauen(out)
+            with zipfile.ZipFile(out / 'automationen.zip', 'a') as z:
+                z.writestr('fremd.txt', 'Gegenprobe')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'bau'
+            with patch.object(werkstatt.projekte, 'pakete_bauen', fehlerhafter_bau):
+                with self.assertRaises(ValueError):
+                    werkstatt.lauf(out)
+            status = json.loads((out / 'status.json').read_text())
+            self.assertEqual(status['stationen']['bauen'], 'offen')
+            self.assertNotIn('projekte', status)
+
     def test_fehlerhafte_pruefung_gibt_kein_paket_frei(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

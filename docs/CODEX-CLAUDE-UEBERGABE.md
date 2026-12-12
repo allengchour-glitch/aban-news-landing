@@ -1,5 +1,30 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Büroprojekte und Lieferpakete prüfen · 12.12.2026 nachmittags
+
+Auf Main 6ccf72cc0 nach PR3382, Übergabe R415 und offene Arbeiten abgeglichen.
+Im Web-Büro fand die Suche trotz sichtbarer Hinweise weder Stripe noch Abo.
+Nach dem Neuzeichnen waren Filter und Fokus weg. Der Kopierbereich konnte einen
+ausgefilterten Auftrag behalten. Fünf Angebote wechselten in der Planung das Büro.
+Workbook, Komplettpaket und Notfall-Ordner öffnen jeweils eine E-Mail-Anfrage.
+
+Jetzt dieselben 14 Projekte in Planung, Obsidian und Webansicht. Die Zentrale
+und der öffentliche Seitenbau prüfen die jeweiligen Seitenquellen, Konfigurationen
+und Katalogziele. Unlesbare Quellen und Abweichungen kommen unter „Prüfen“.
+Beim Aktualisieren der Betriebsdaten bleibt die Auswahl im offenen Büro erhalten.
+Projektfilter und Auftragsauswahl stimmen überein. Keine neue Automation.
+Die Vorlage des privaten Dashboards enthält keinen vorgetäuschten Prüflauf.
+
+Bei den vier Prototypen genügten bisher zwei ZIP-Dateien mit beliebigem Text.
+Werkstatt und öffentlicher Import prüfen Dateiliste und Inhalt beider Pakete.
+GEMESSEN 16 fehlerhafte Varianten abgewiesen, echte Pakete unverändert bei
+vier von sieben Meilensteinen. 32 Entwickler-, 80 Büro- und 74 Assistententests,
+44 Bauprüfungen und 31 erkannte Baumutationen. Lokal 98 Dashboardprüfungen
+sowie 342 Browserbedingungen bei 390 und 1440 Pixeln plus 12 Gegenproben grün.
+Ausführung und Veröffentlichung im PR nachlesen. Kein Upload ins private Dashboard.
+Keine echten Käufe, Kundennachrichten oder Kontoänderungen. Die statische Prüfung
+belegt keine Zahlungen, geschützte Auslieferung oder finanzielle Wirkung.
+
 ## Audit-Report nach Hänger bewusst fortsetzen und Parallelstarts verhindern ·12.12.2026 mittags
 
 Neuer Ertragslauf auf isoliertem `codex/ertrag-1212-audit-report` vom frischen Main
