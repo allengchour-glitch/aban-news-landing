@@ -1,3 +1,15 @@
+# R420 · Shopify und Lieferabgleich · 12.12.2026
+
+Die Freigaben für die R418-/R419-Änderungen und die drei französischen Suchseiten sind umgesetzt. Frühere Entwürfe nicht erneut einspielen.
+
+- MAIN 214565814663. Shopify bestätigte ddf33cddc9e2e2c4f7aab0d92d9e13771e70a4ba, 8a8af265d43cddeb5d71812b1e7e27bb24ec238a und 09f2449851c1d41864e3a37df767e217a168b769. Dateien im Admin und Wirkung öffentlich nachgelesen. [Ab Schweizer Lager](https://luxestyle.ch/collections/blitzversand-schweiz?filter.v.availability=1#ResultsList) unter der Suche. DE und FR bei 360 und 390 px mit je 24 unterschiedlichen Karten überprüft, Sprungziel hält beide Herzen frei. Kollektion 690573050241 mit geschätzter Lieferzeit, keine 1–2-Tage-Zusage. Keine Änderung am Versand.
+- 18 fehlende FR-Titel ergänzt und öffentlich mit CHF-Preisen abgeglichen. Nur die drei geprüften französischen Taschen 15469992706433, 15469992837505, 15469992935809 zusätzlich zur Indexierung zugelassen, an lokalisierte Namen, Beschreibung und Suchtexte gebunden. Normale URLs HTTP 200, selbstkanonisch, ohne noindex. FR-Kontrollprodukt und FR-Kollektion weiterhin gesperrt. Tatsächliche Aufnahme bei Google offen. Merkliste DE/FR mobil von 0 auf 1 und zurück auf 0 mit Foto, Preis und Rückweg in derselben Sprache geprüft.
+- Printful 15427283091841, 15427282731393, 15427284992385 korrigiert. Mauspad ca. 46 × 41 cm, rechteckiges Kissen 50 × 30 cm, Tasche 15″ × 15″ aus Polyester mit Baumwollhenkeln. Druckdateien, Varianten-IDs und Preise erhalten. Drei Bildlinks in der Gestaltungskollektion, keine doppelte Sticker-Einleitung. Erste Seite mit 24 unterschiedlichen Stickern.
+- CJ 15509431058817 französische Beschreibung, Suchtexte und Farben ergänzt. Sechs DE-/FR-Variantenlinks auf Foto, Formular-ID, Kaufbutton und CHF 51.90 geprüft. Kein Auftrag, kein Social-Post. Keine Lieferzeit von CJ bestätigt.
+- Fortura #1059 ist bereits erfasst. Bei offenem Versand keinen zweiten Einkauf auslösen. Nur im bestehenden Lauf abgleichen. Keine Kundendaten ins Repo übernehmen.
+
+Nächste Schritte sind Versandbeleg für LX1059 abgleichen, Suchstatus der drei FR-Seiten später prüfen und beim nächsten geeigneten CJ-Produkt Bild und Variante abgleichen. Keine Änderung an Anzeigen, Preisen, Rabatten oder Laufzeiten.
+
 # R419 · [Schweizer Lager](SCHWEIZER-LAGER-20261212-R419.md) · 12.12.2026
 
 [CH-LAGER] im bestehenden Lauf aktiv. Sieben Varianten geprüft. Direktlink und lokalisierte Lagerhinweise im Theme als Vorschau gespeichert. Freigabe für Theme und DE/FR-Kollektion steht aus. Das FR-Versprechen von 1–2 Tagen vor jedem Einsatz gegenprüfen. Frühere Kauf- und Veröffentlichungsvorgaben bleiben bestehen.

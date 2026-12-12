@@ -4850,3 +4850,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Startseite | [Direkteinstieg](SCHWEIZER-LAGER-20261212-R419.md) mit aktiver Verfügbarkeit und übersetztem Lagerhinweis vorbereitet. Beide Ziele öffentlich getestet. | Vorschau gespeichert. DE/FR-Kollektion hat widersprüchliche Lieferangaben. Bestätigungen für Textänderung und Theme offen. |
 
 [LUXESTYLE_R419_20261212_CH_LAGER]
+
+### Nachtrag um 16.20 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shop | Nach Freigabe [Schweizer Lager](https://luxestyle.ch/collections/blitzversand-schweiz?filter.v.availability=1#ResultsList), lokalisierte Lagerhinweise, Gestaltungsgalerie und Sticker-Korrektur im Live-Theme veröffentlicht. Lieferhinweise der Kollektion angepasst. | DE/FR je 24 verschiedene Karten auf der ersten Lagerseite. Auf 360 und 390 px bis zur kaufbaren Variante getestet. |
+| Produktdaten | Printful-Masse und Material für drei Produkte korrigiert, 18 fehlende FR-Titel und Details für drei Taschen ergänzt. | Admin und öffentliche Seiten geprüft. Varianten-IDs, Preise und Druckdateien unverändert. |
+| Suche und Favoriten | Drei übersetzte französische Taschenseiten gezielt für die Suche zugelassen. Französische Merkliste und Rückweg korrigiert. | Acht URL-Prüfungen und zwei mobile Merklisten-Tests bestanden. Tatsächliche Google-Aufnahme offen. |
+| CJ | Drei Farben der Canvas-Tasche mit Fotos verglichen. Neun fehlende FR-Felder ergänzt. | Sechs Seiten mit richtigen Varianten, Bildern, aktiven Kaufbuttons und CHF 51.90 bestätigt. Kein CJ-Einkauf. |
+| Fortura | #1059 in Shopify und zugehörige Mails geprüft. Lesenden Abgleich im bestehenden Lauf ergänzt und zurückgelesen. | Erfassung bestätigt, Versand offen. Keine Nachbestellung oder Mail. Zeiten 08/14/19 Uhr Zürich unverändert. |
+
+[LUXESTYLE_R420_20261212_SHOPIFY]

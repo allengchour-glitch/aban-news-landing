@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 419,
-  "updatedAt": "2026-12-12T14:47:56Z",
+  "revision": 420,
+  "updatedAt": "2026-12-12T15:20:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90577,5 +90577,50 @@
     "themePreview": "ddf33cddc9e2e2c4f7aab0d92d9e13771e70a4ba",
     "published": false,
     "nextStep": "Bestätigung für Veröffentlichung und Kollektion 690573050241 prüfen. Keine Frist versprechen. Vor Ausspielung Variantendaten und Freigaben aktualisieren."
+  },
+  "addendum420": {
+    "id": "LUXESTYLE_R420_20261212_SHOPIFY",
+    "source": "dropship/codex-handoff-20261018/TAGESPROTOKOLL.md",
+    "date": "2026-12-12",
+    "supersedes": "R418/R419 Freigabestatus für Printful, Kollektion und Theme",
+    "theme": "214565814663",
+    "published": true,
+    "latestThemeCommit": "09f2449851c1d41864e3a37df767e217a168b769",
+    "collection": "690573050241",
+    "frTitlesAdded": [
+      "15469992706433",
+      "15469992837505",
+      "15469992935809",
+      "15469994803585",
+      "15469996736897",
+      "15469996802433",
+      "15470000734593",
+      "15470000898433",
+      "15470001127809",
+      "15470078656897",
+      "15470078624129",
+      "15470078493057",
+      "15470078427521",
+      "15470078296449",
+      "15470078230913",
+      "15470078132609",
+      "15470078034305",
+      "15470077968769"
+    ],
+    "frSearchEligible": [
+      "15469992706433",
+      "15469992837505",
+      "15469992935809"
+    ],
+    "googleIndexStatus": "unbekannt",
+    "printfulChecked": [
+      "15427283091841",
+      "15427282731393",
+      "15427284992385"
+    ],
+    "cjProduct": "15509431058817",
+    "wishlist": "DE und FR mobil 0 → 1 → 0, Rückweg in derselben Sprache",
+    "shippingCheck": "LX1059 durch Fortura erfasst, Versand noch nicht belegt. Kein erneuter Einkauf. [LX1059] aktiv nachgelesen, Zeitplan unverändert.",
+    "nextStep": "Versand bei Shopify und Fortura getrennt prüfen. Google-Suchstatus der drei FR-Seiten bei der nächsten passenden Prüfung abgleichen."
   }
 }
