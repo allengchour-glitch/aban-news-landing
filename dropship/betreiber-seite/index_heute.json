@@ -1,48 +1,44 @@
 {
- "datum": "2026-12-11",
- "runde": "Index-Runde 12",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 12)",
+ "datum": "2026-12-12",
+ "runde": "Index-Runde 13",
+ "titel": "Google-Index: 9 Seiten beantragen (Index-Runde 13)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Beleuchtung Weihnachten",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=47NIJjRx1j-_rAm6z4LiQQ&utm_medium=link&utm_source=api"
+   "label": "1. Wellness Geschenke & Self-Care",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=TBveyaBUiEURN5HI4usYLQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Powerbank kaufen 2026",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=wdohgB5gFNTdNgG8zBuMHg&utm_medium=link&utm_source=api"
+   "label": "2. Bettwäsche-Ratgeber",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=_mJCErJlBT4t25rxYYvHPA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Powerbank-Guide Kapazität",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=WpU2sHx50QHIrfRC3ZZVVQ&utm_medium=link&utm_source=api"
+   "label": "3. Küchenhelfer & Vorrat",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=y78jcsyT2CSYmdnIOhLiAQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Basteln & DIY",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=pEhvax-x7ucHA7iXrlUC5g&utm_medium=link&utm_source=api"
+   "label": "4. Gua Sha richtig anwenden",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=M6scy1ylZZaWGmmsepVliA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Beauty-Tools",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=F1rzXMpUYZmA1xJ_JsdBmA&utm_medium=link&utm_source=api"
+   "label": "5. Hyaluron Vitamin C Serum",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=r4_NGBqdzjPmiOhh016zBQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Magnetische Wimpern",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=7DR_T_RrPjs-DuROMk5YwA&utm_medium=link&utm_source=api"
+   "label": "6. Wasserfester Schmuck 2026",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=xyVoMajBXxMJ1PnnyA9fJw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "7. Nageldesign zuhause",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=AvnRCBsMOq_YapdGwKkrYw&utm_medium=link&utm_source=api"
+   "label": "7. Fussballtrikots WM 2026",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=k8NdJA32KWAVClYWi518UQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "8. Make-up-Basics",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=0EobHOxSwxw6851YFk40UA&utm_medium=link&utm_source=api"
+   "label": "8. Massage",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=qihEQW5TUAitNjynkIUtDA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "9. Küchenhelfer",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=eAwfxs8iVhr2VggY35oLhQ&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "10. PLA, PETG oder Resin",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=LTga6J2YJMDCkQScNlJoZQ&utm_medium=link&utm_source=api"
+   "label": "9. Hightech-Gadgets",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=clmO5hyCvugSU040DWW0PA&utm_medium=link&utm_source=api"
   }
  ]
 }
