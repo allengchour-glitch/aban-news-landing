@@ -4948,3 +4948,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg | Interaktive Vorschau mit acht Auswahlen und einen lokalen [Abgleich](https://github.com/allengchour-glitch/aban-news-landing/blob/2404a00d76fd155a7bfc3957be97cb1742a24ada/dropship/codex-social/antwort/kaufweg-1212-r428/abgleich.py) erstellt. | 64 Auswahltests und 8 Gegenproben bestanden. Keine Shopify- oder Werbeänderung. Keine neue Automation. |
 
 [LUXESTYLE_R428_20261212]
+
+### Nachtrag R429 · Shop von Shopify
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shop-Angebote | [55 fehlende französische Felder](https://github.com/allengchour-glitch/aban-news-landing/blob/be8d4da352aa8ac402d599747fe2a646b336833a/dropship/codex-social/antwort/SHOP-PROFIL-20261212-R429.json) bei vier Produkten, Optionen, Varianten, Bildern und vier Kollektionen ergänzt und zurückgelesen. | Alle vier Produkttitel und Kollektionsüberschriften auf Shop.com mit fr-CH sichtbar. Elf Varianten auf luxestyle.ch/fr geprüft. Preise und Kanäle unverändert. |
+| Shop-Profil | Menü, Kollektionskarten und Detailseiten getrennt kontrolliert. Profilvorschlag mit vier Bildern und DE/FR-Text vorbereitet. | Menü und einzelne Karten noch deutsch. Kein Zugriff auf den nativen Profileditor. Deutscher Taschenvorschlag offen. |
+
+[LUXESTYLE_R429_SHOP_20261212]

@@ -1,3 +1,8 @@
+# R429 · Shop von Shopify, 12.12.2026
+
+- **SHOP-APP** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/be8d4da352aa8ac402d599747fe2a646b336833a/dropship/codex-social/antwort/SHOP-PROFIL-20261212-R429.json). Das [Shop-Profil](https://shop.com/m/58drqct2j3) enthielt alle vier nur dort publizierten Kollektionen einschliesslich «Neue Entdeckungen» aus R197. 55 neue FR-Felder gespeichert. Produkt- und Kollektionsseiten in fr-CH bestätigt. Die Navigation und einzelne Karten blieben deutsch. Später gezielt vergleichen. Keine identischen Übersetzungen erneut schreiben. Native App und personalisierte Anzeige unbekannt.
+- 16655083274631 ist auf Französisch korrigiert. Für den deutschen Titel, Text und Suchtext zur Kosmetiktasche mit zwei Grössen Antwort zur angefragten Änderung prüfen. Die fünf Vorschläge aus R428 und die Kaufwache sind davon unabhängig. Keine Änderungen an Zeitplan, Preisen, Shop-Kanalzuordnung oder Werbung.
+
 # R428 · Variantenfotos und Produktauswahl am 12.12.2026
 
 - **SEO-HOODIE, SEO-SHIRT** · Für die fünf Einträge ab jetzt die [Entwürfe aus R428](https://github.com/allengchour-glitch/aban-news-landing/blob/2404a00d76fd155a7bfc3957be97cb1742a24ada/dropship/codex-social/antwort/kaufweg-1212-r428/README.md) verwenden. Der FR-Wickel nennt den tatsächlichen Menütext für Bauch und Set. Die Preppy-Hilfe ordnet die deutschen Felder zu. Campingschrank wie R427. Prüfung mit 16 Produktseiten bestanden. Die lokale HTML-Vorschau dient ausschliesslich dem Inhaber.

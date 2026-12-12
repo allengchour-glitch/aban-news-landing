@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 428,
-  "updatedAt": "2026-12-12T20:47:18Z",
+  "revision": 429,
+  "updatedAt": "2026-12-12T21:00:16Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91244,5 +91244,38 @@
     "checker": "https://github.com/allengchour-glitch/aban-news-landing/blob/2404a00d76fd155a7bfc3957be97cb1742a24ada/dropship/codex-social/antwort/kaufweg-1212-r428/abgleich.py",
     "scheduleUnchanged": true,
     "nextStep": "Bestehenden Nachtest gemäss SEO-KAUFWEG.md durchführen. Bei Zustimmung mit den aktuellen Daten vergleichen, Änderungen in Shopify öffentlich nachprüfen. Kaufwache siehe R427."
+  },
+  "addendum429": {
+    "date": "2026-12-12",
+    "updatedAt": "2026-12-12T21:00:16Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/be8d4da352aa8ac402d599747fe2a646b336833a/dropship/codex-social/antwort/SHOP-PROFIL-20261212-R429.json",
+    "taskId": "SHOP-APP",
+    "shopId": "94368563585",
+    "publicationId": "301971014017",
+    "profile": "https://shop.com/m/58drqct2j3",
+    "locale": "fr-CH",
+    "products": [
+      "16706216132999",
+      "15497451929985",
+      "16615385727367",
+      "16655083274631"
+    ],
+    "collections": [
+      "757753840007",
+      "757437432199",
+      "757437530503",
+      "757437563271"
+    ],
+    "newFrenchFields": 55,
+    "verifiedAdmin": true,
+    "publicShopProductHeadings": 4,
+    "publicShopCollectionHeadings": 4,
+    "selectedVariantsWeb": 11,
+    "profileLabels": "Deutsch",
+    "nativeApp": "unknown",
+    "profileEditorWrite": false,
+    "adsWrites": 0,
+    "productChannelChanges": 0,
+    "nextStep": "Bei neuer Prüfung Liste und Produktseiten getrennt mit fr-CH vergleichen. Zustimmung zu DE-Tasche aus dem Chat prüfen. R428 bleibt separat offen."
   }
 }
