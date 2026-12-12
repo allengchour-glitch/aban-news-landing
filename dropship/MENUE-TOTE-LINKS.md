@@ -675,3 +675,5 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/party-deko-ch` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/hochzeitsgeschenke` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/retro-vintage` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/pages/selbst-gestalten` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/blogs/ratgeber` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
