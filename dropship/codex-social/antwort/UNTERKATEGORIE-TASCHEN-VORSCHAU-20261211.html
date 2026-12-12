@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Taschen &amp; Accessoires ab Schweizer Lager · Entwurf</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #211d1a;
+      --muted: #5c5048;
+      --cream: #f6f1eb;
+      --paper: #fcfaf7;
+      --border: #e1d8ce;
+      --brand: #45332c;
+      --container: 76rem;
+      --space: clamp(1rem, 3vw, 2.75rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.55 system-ui, sans-serif;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-underline-offset: .18em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #9d552f; outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+    h1 { font-size: clamp(2.45rem, 5.1vw, 5.15rem); max-width: 16ch; }
+    h2 { font-size: clamp(2rem, 3.65vw, 3.4rem); }
+    h3 { font-size: 1rem; line-height: 1.35; }
+    p { color: var(--muted); }
+    .wrap { width: min(var(--container), calc(100% - 2 * var(--space))); margin-inline: auto; }
+    .top { border-bottom: 1px solid var(--border); }
+    .top .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 4rem; gap: 1rem;
+    }
+    .wordmark { font-family: Georgia, serif; font-size: 1.68rem; text-decoration: none; }
+    .status { color: var(--muted); font-size: .81rem; }
+    .crumbs {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+      padding-block: 1.1rem; color: var(--muted); font-size: .9rem;
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.08fr .92fr;
+      align-items: stretch; background: var(--cream);
+    }
+    .hero-copy {
+      display: grid; align-content: center; gap: 1.32rem;
+      padding: clamp(1.35rem, 5.5vw, 5.5rem);
+    }
+    .hero-copy p { font-size: clamp(1rem, 1.35vw, 1.25rem); max-width: 34ch; }
+    .hero-image { min-width: 0; margin: 0; background: #e7e1db; }
+    .hero-image img {
+      width: 100%; height: 100%; aspect-ratio: 4 / 4.45; object-fit: cover; object-position: center 50%;
+    }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+      padding: .6rem .95rem; border: 1px solid var(--brand); text-decoration: none;
+      font-weight: 650; font-size: .91rem; text-align: center;
+    }
+    .primary { color: #fff; background: var(--brand); }
+    .secondary { color: var(--brand); background: transparent; }
+    section { scroll-margin-top: 1rem; }
+    .section { padding-block: clamp(2.2rem, 6vw, 5.3rem); }
+    .section + .section { border-top: 1px solid var(--border); }
+    .heading { display: flex; flex-wrap: wrap; gap: .8rem 2rem; align-items: baseline; justify-content: space-between; margin-bottom: 1.35rem; }
+    .jump { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.35rem); }
+    .card { min-width: 0; }
+    .card > a {
+      display: grid; grid-template-rows: auto auto auto; gap: .55rem;
+      text-decoration: none; height: 100%;
+    }
+    .card a:hover h3 { text-decoration: underline; }
+    .tile {
+      display: grid; place-items: center; overflow: hidden; background: var(--cream); aspect-ratio: 1 / 1.1;
+    }
+    .tile img { width: 100%; height: 100%; padding: .35rem; object-fit: contain; }
+    .price { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .combination { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1rem, 4vw, 4rem); align-items: center; background: var(--cream); padding: clamp(1.12rem, 3.5vw, 3.2rem); }
+    .combo-copy { display: grid; gap: 1rem; }
+    .combo-photo { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 0; }
+    .combo-item { min-width: 0; }
+    .combo-item .tile { background: #fff; aspect-ratio: 1 / 1.21; }
+    .combo-item figcaption { padding-top: .5rem; font-size: .88rem; }
+    .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1rem, 5.5vw, 4rem); align-items: start; }
+    .copy { display: grid; gap: .85rem; }
+    .faq { margin-top: 1.25rem; border-top: 1px solid var(--border); }
+    details { border-bottom: 1px solid var(--border); }
+    summary { cursor: pointer; padding: .85rem 0; font-weight: 650; }
+    details p { margin: 0 0 .9rem 1rem; }
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 0; font-size: .9rem; }
+    @media (max-width: 48rem) {
+      .hero, .combination, .split { grid-template-columns: 1fr; }
+      .hero-image img { aspect-ratio: 4 / 3.55; object-position: center 52%; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.55rem; }
+      .section { padding-block: 2.3rem; }
+    }
+    @media (max-width: 23rem) {
+      .hero-copy { padding: 1rem; }
+      .button { padding-inline: .62rem; }
+      .combo-photo { gap: .45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="wordmark" href="https://luxestyle.ch/">LuxeStyle</a>
+    <span class="status">Layoutentwurf · 11.12.2026</span>
+  </div></header>
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Brotkrumennavigation">
+      <a href="https://luxestyle.ch/collections/blitzversand-highlights">Ab Schweizer Lager</a>
+      <span aria-hidden="true">›</span><span aria-current="page">Taschen &amp; Accessoires</span>
+    </nav>
+    <section class="hero" aria-labelledby="seitentitel">
+      <div class="hero-copy">
+        <h1 id="seitentitel">Taschen &amp; Accessoires ab Schweizer Lager</h1>
+        <p>Finde Umhängetaschen, Hüfttaschen und passende Accessoires für den Alltag. Vergleiche Farbe, Format und Preis direkt beim Artikel.</p>
+        <div class="actions">
+          <a class="button primary" href="#produkte">Taschen ansehen</a>
+          <a class="button secondary" href="#kombination">Kombination ansehen</a>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/CK14511_1.jpg?v=1784843470&amp;width=800"
+          srcset="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/CK14511_1.jpg?v=1784843470&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0943/6856/3585/files/CK14511_1.jpg?v=1784843470&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0943/6856/3585/files/CK14511_1.jpg?v=1784843470&amp;width=800 800w"
+          sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="800" height="837" fetchpriority="high"
+          alt="Schillernde Umhängetasche am Oberkörper">
+      </figure>
+    </section>
+    <section class="section" id="produkte" aria-labelledby="produkttitel">
+      <div class="heading">
+        <h2 id="produkttitel">Taschen vergleichen</h2>
+        <nav class="jump" aria-label="Auswahl">
+          <a href="#umhaengetasche">Umhängetasche</a>
+          <a href="#huefttasche">Hüfttasche</a>
+          <a href="#accessoires">Accessoires</a>
+        </nav>
+      </div>
+      <div class="grid">
+        <article class="card" id="umhaengetasche">
+          <a href="https://luxestyle.ch/products/umhangetasche-17-5x5x34-cm-fgack14511?variant=55970880094593">
+            <figure class="tile"><img src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/CK14511_1.jpg?v=1784843470&amp;width=480" alt="Schillernde Umhängetasche am Oberkörper" width="800" height="837" loading="lazy"></figure>
+            <h3>Schillernde Umhängetasche</h3><span class="price">CHF 25.90</span>
+          </a>
+        </article>
+        <article class="card" id="huefttasche">
+          <a href="https://luxestyle.ch/products/hufttasche-holo-silber-fgabo36015?variant=55970877178241">
+            <figure class="tile"><img src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/BO36015_1_fb0bd7d2-f90d-4ffc-b5b0-0789b0aa8ed8.jpg?v=1784843406&amp;width=480" alt="Silberfarbene Holo-Hüfttasche mit schwarzem Gurt" width="997" height="796" loading="lazy"></figure>
+            <h3>Silberfarbene Holo-Hüfttasche</h3><span class="price">CHF 24.90</span>
+          </a>
+        </article>
+        <article class="card">
+          <a href="https://luxestyle.ch/products/samt-handtasche-schwarz-fgack14062?variant=55970876227969">
+            <figure class="tile"><img src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/CK14062_1_5fbee327-494e-4100-99f7-88f183f12e1c.jpg?v=1784843385&amp;width=480" alt="Schwarze Handtasche in der Hand mit vergrössertem Stoffdetail" width="800" height="837" loading="lazy"></figure>
+            <h3>Schwarze Samt-Handtasche</h3><span class="price">CHF 38.90</span>
+          </a>
+        </article>
+        <article class="card" id="accessoires">
+          <a href="https://luxestyle.ch/products/goldene-halskette-fga92967?variant=55970817147265">
+            <figure class="tile"><img src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/92967_3.jpg?v=1784964619&amp;width=480" alt="Goldfarbene Halskette mit Gliedern" width="1441" height="1575" loading="lazy"></figure>
+            <h3>Goldfarbene Halskette</h3><span class="price">CHF 26.90</span>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="kombination" aria-labelledby="kombititel">
+      <div class="combination">
+        <div class="combo-copy">
+          <h2 id="kombititel">Tasche und Halskette</h2>
+          <p>Wähle die schillernde Umhängetasche und die goldfarbene Halskette einzeln. Beide Artikel ergeben im Entwurf zusammen <strong class="price">CHF 52.80</strong>.</p>
+          <div class="actions">
+            <a class="button primary" href="https://luxestyle.ch/products/umhangetasche-17-5x5x34-cm-fgack14511?variant=55970880094593">Umhängetasche ansehen</a>
+            <a class="button secondary" href="https://luxestyle.ch/products/goldene-halskette-fga92967?variant=55970817147265">Halskette ansehen</a>
+          </div>
+        </div>
+        <div class="combo-photo">
+          <figure class="combo-item">
+            <div class="tile"><img src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/CK14511_1.jpg?v=1784843470&amp;width=480" alt="Umhängetasche getragen" width="800" height="837" loading="lazy"></div>
+            <figcaption>Tasche · CHF 25.90</figcaption>
+          </figure>
+          <figure class="combo-item">
+            <div class="tile"><img src="https://cdn.shopify.com/s/files/1/0943/6856/3585/files/92967_3.jpg?v=1784964619&amp;width=480" alt="Goldfarbene Halskette mit Gliedern" width="1441" height="1575" loading="lazy"></div>
+            <figcaption>Halskette · CHF 26.90</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="section split" aria-labelledby="auswahltitel">
+      <h2 id="auswahltitel">Welche Tasche passt zu dir?</h2>
+      <div class="copy">
+        <p>Vergleiche zuerst die Trageform. Die schillernde Umhängetasche hat ein Format von 17,5 × 5 × 34 cm. Die Holo-Hüfttasche bietet eine andere Trageform, die sich direkt auf dem Foto vergleichen lässt.</p>
+        <p>Beim schwarzen Modell zeigt das Produktfoto die Tasche in der Hand und daneben ein vergrössertes Stoffdetail. Öffne die gewünschte Variante, um Masse, Lagersituation und aktuellen Preis zu sehen.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="fragentitel">
+      <h2 id="fragentitel">Vor dem Kauf</h2>
+      <div class="faq">
+        <details><summary>Wo finde ich das genaue Format?</summary><p>Die Masse stehen auf der jeweiligen Produktseite. Prüfe sie anhand der Gegenstände, die du einpacken möchtest.</p></details>
+        <details><summary>Kann ich Tasche und Halskette einzeln kaufen?</summary><p>Ja. Beide Artikel haben eine eigene Produktseite und einen eigenen Preis.</p></details>
+        <details><summary>Wann sehe ich den voraussichtlichen Lieferzeitraum?</summary><p>Der voraussichtliche Lieferzeitraum steht beim Artikel und in der Kasse.</p></details>
+        <details><summary>Ab wann ist der Versand in der Schweiz kostenlos?</summary><p>Gemäss der geprüften Shop-Regel ab CHF 50 nach Rabatt.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="https://luxestyle.ch/collections/blitzversand-highlights">Weitere Artikel ab Schweizer Lager</a></div></footer>
+</body>
+</html>
