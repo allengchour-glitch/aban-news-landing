@@ -4939,3 +4939,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Automatisierung | [Prüfung der Setpreise](SEO-KAUFWEG.md) in der bestehenden Arbeitsliste ergänzt. Variantenfoto für Linkvorschauen lokal korrigiert und getestet. | 15 Fälle zur Preisprüfung und 16 zum Bild bestanden. Die Hose zeigt beim Teilen einen Hoodie. Theme unverändert. Keine Kampagne, Kosten, Kundenkontakte oder Bestellungen ausgelöst. |
 
 [LUXESTYLE_R427_KAUFWEG_20261212]
+
+### Nachtrag R428 · Produktauswahl am Abend
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-HOODIE, SEO-SHIRT | [R427 weiterbearbeitet](https://github.com/allengchour-glitch/aban-news-landing/blob/2404a00d76fd155a7bfc3957be97cb1742a24ada/dropship/codex-social/antwort/kaufweg-1212-r428/README.md). Variantenfotos verlinkt, die Namen der aktiven Auswahl übernommen und Texte in DE/FR verbessert. | 16 öffentliche Produktziele frisch geprüft. In 20 lokalen Ansichten 50 Bildlinks kontrolliert. Entwürfe für dieselben fünf Einträge. Ausdrückliches Ja zur Liste offen. |
+| Kaufweg | Interaktive Vorschau mit acht Auswahlen und einen lokalen [Abgleich](https://github.com/allengchour-glitch/aban-news-landing/blob/2404a00d76fd155a7bfc3957be97cb1742a24ada/dropship/codex-social/antwort/kaufweg-1212-r428/abgleich.py) erstellt. | 64 Auswahltests und 8 Gegenproben bestanden. Keine Shopify- oder Werbeänderung. Keine neue Automation. |
+
+[LUXESTYLE_R428_20261212]

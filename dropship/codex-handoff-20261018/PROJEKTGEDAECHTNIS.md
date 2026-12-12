@@ -1,3 +1,8 @@
+# R428 · Variantenfotos und Produktauswahl am 12.12.2026
+
+- **SEO-HOODIE, SEO-SHIRT** · Für die fünf Einträge ab jetzt die [Entwürfe aus R428](https://github.com/allengchour-glitch/aban-news-landing/blob/2404a00d76fd155a7bfc3957be97cb1742a24ada/dropship/codex-social/antwort/kaufweg-1212-r428/README.md) verwenden. Der FR-Wickel nennt den tatsächlichen Menütext für Bauch und Set. Die Preppy-Hilfe ordnet die deutschen Felder zu. Campingschrank wie R427. Prüfung mit 16 Produktseiten bestanden. Die lokale HTML-Vorschau dient ausschliesslich dem Inhaber.
+- Beim nächsten fälligen Nachtest den Abgleich mit bereits gelesenen Dateien verwenden. Offen bleibt die Bestätigung zur konkreten Liste. Vor jeder Umsetzung den Chat und die aktuellen Daten prüfen. Keine Wiederholungsfrage bei bereits vorliegender Entscheidung. Der separate Theme-Vorschlag, Kaufwache und andere Aufgaben bleiben wie R427.
+
 # R427 · Kaufweg und Kaufwache am 12.12.2026
 
 - **KAUFZIEL_20261212** · ACTIVE. Lückenlos von nach 12.59.23 UTC bis 20.35.53 UTC keine Bestellung. Nächster regulärer Lauf 13.12. um 08.00 Uhr Zürich. Zeitplan unverändert.

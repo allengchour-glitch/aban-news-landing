@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 427,
-  "updatedAt": "2026-12-12T20:35:53Z",
+  "revision": 428,
+  "updatedAt": "2026-12-12T20:47:18Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91217,5 +91217,32 @@
       "themeBase": "4059cb2855cb4d2cb167371ba604803e"
     },
     "nextStep": "13.12. 08.00 Zürich. Kaufwache und SEO-KAUFWEG.md im bestehenden Lauf. Bei Zustimmung frische Einzelprüfung und Diff. Kein Theme- oder Ads-Start."
+  },
+  "addendum428": {
+    "date": "2026-12-12",
+    "updatedAt": "2026-12-12T20:47:18Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/2404a00d76fd155a7bfc3957be97cb1742a24ada/dropship/codex-social/antwort/kaufweg-1212-r428/README.md",
+    "tasks": [
+      "SEO-HOODIE",
+      "SEO-SHIRT"
+    ],
+    "prior": 427,
+    "status": "Fünf überarbeitete Entwürfe, Bestätigung zur Liste offen. Kein Shopify-Schreibvorgang.",
+    "shopifyWrites": 0,
+    "staticProductUrls": 16,
+    "localArticleWidths": [
+      320,
+      375,
+      390,
+      768,
+      1440
+    ],
+    "localArticleViews": 20,
+    "localImageLinkChecks": 50,
+    "previewSelectionCases": 64,
+    "localNegativeCases": 8,
+    "checker": "https://github.com/allengchour-glitch/aban-news-landing/blob/2404a00d76fd155a7bfc3957be97cb1742a24ada/dropship/codex-social/antwort/kaufweg-1212-r428/abgleich.py",
+    "scheduleUnchanged": true,
+    "nextStep": "Bestehenden Nachtest gemäss SEO-KAUFWEG.md durchführen. Bei Zustimmung mit den aktuellen Daten vergleichen, Änderungen in Shopify öffentlich nachprüfen. Kaufwache siehe R427."
   }
 }
