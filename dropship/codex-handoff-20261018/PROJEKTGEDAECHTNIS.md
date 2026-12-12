@@ -1,3 +1,8 @@
+# R430 · Shop-Suche und Unterkategorien, 12.12.2026
+
+- **SHOP-APP** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/72b673faab35f344f76c9bde19123fbb7a9033b3/dropship/codex-social/antwort/SHOP-SUCHE-20261212-R430.json). Die mobile Webansicht hat oben links vom Shop-Schriftzug eine Lupe. Fünf weitere Kollektionen und sechs Produkte auf Französisch ergänzt. 71 neue Felder bestätigt. Karten und Navigation bei späterer Prüfung separat zurücklesen, identische Felder nicht nochmals senden.
+- Im [Shop-Kanal](https://admin.shopify.com/apps/shop-72) bei vorhandenem Zugang aktuelle Navigation prüfen. Zusätzlich «Unterwegs & Alltag», «Für Katzen», «Mode & Stil» und «Schmuck & Accessoires» erwägen. Native App unbekannt. Keine neuen Menüeinträge gespeichert. Acht präzisere DE-Titel sind angefragt. Mobile HTML-Auswahl lokal, keine Einbettung. Preise, Produktfreigaben und Anzeigen unverändert.
+
 # R429 · Shop von Shopify, 12.12.2026
 
 - **SHOP-APP** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/be8d4da352aa8ac402d599747fe2a646b336833a/dropship/codex-social/antwort/SHOP-PROFIL-20261212-R429.json). Das [Shop-Profil](https://shop.com/m/58drqct2j3) enthielt alle vier nur dort publizierten Kollektionen einschliesslich «Neue Entdeckungen» aus R197. 55 neue FR-Felder gespeichert. Produkt- und Kollektionsseiten in fr-CH bestätigt. Die Navigation und einzelne Karten blieben deutsch. Später gezielt vergleichen. Keine identischen Übersetzungen erneut schreiben. Native App und personalisierte Anzeige unbekannt.

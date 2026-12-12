@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 429,
-  "updatedAt": "2026-12-12T21:00:16Z",
+  "revision": 430,
+  "updatedAt": "2026-12-12T22:04:20Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91277,5 +91277,23 @@
     "adsWrites": 0,
     "productChannelChanges": 0,
     "nextStep": "Bei neuer Prüfung Liste und Produktseiten getrennt mit fr-CH vergleichen. Zustimmung zu DE-Tasche aus dem Chat prüfen. R428 bleibt separat offen."
+  },
+  "addendum430": {
+    "date": "2026-12-12",
+    "updatedAt": "2026-12-12T22:04:20Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/72b673faab35f344f76c9bde19123fbb7a9033b3/dropship/codex-social/antwort/SHOP-SUCHE-20261212-R430.json",
+    "taskId": "SHOP-APP",
+    "shopId": "94368563585",
+    "publicationId": "301971014017",
+    "newFrenchFields": 71,
+    "verifiedAdmin": true,
+    "publicShopProductHeadings": 6,
+    "publicShopCollectionHeadings": 5,
+    "optionsOnStorefront": 31,
+    "shopCards": "teilweise deutsch",
+    "nativeApp": "unknown",
+    "profileEditorWrite": false,
+    "offlineGuidePublished": false,
+    "nextStep": "Native Navigation prüfen, sobald der Shop-Editor erreichbar ist. Acht DE-Titel nur nach Bestätigung ändern."
   }
 }

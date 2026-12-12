@@ -4957,3 +4957,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Shop-Profil | Menü, Kollektionskarten und Detailseiten getrennt kontrolliert. Profilvorschlag mit vier Bildern und DE/FR-Text vorbereitet. | Menü und einzelne Karten noch deutsch. Kein Zugriff auf den nativen Profileditor. Deutscher Taschenvorschlag offen. |
 
 [LUXESTYLE_R429_SHOP_20261212]
+
+### Nachtrag R430 · Suche und Unterkategorien in Shop
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shop-Kanal | [71 fehlende FR-Felder](https://github.com/allengchour-glitch/aban-news-landing/blob/72b673faab35f344f76c9bde19123fbb7a9033b3/dropship/codex-social/antwort/SHOP-SUCHE-20261212-R430.json) für fünf weitere manuelle Kollektionen, sechs Produkte und deren Optionen ergänzt und kontrolliert. | Fünf FR-Kollektionsüberschriften und sechs Produkttitel öffentlich bestätigt. Auf luxestyle.ch/fr je eine Variante und alle 31 ergänzten Optionsfelder geprüft. Profil und Karten zum Teil deutsch. |
+| Navigation | Lupe im öffentlichen mobilen Shop-Profil gefunden und vier zusätzliche Menüeinträge vorgeschlagen. Separate HTML-Suche mit 16 Artikeln und neun Bildkategorien lokal getestet. | Kein Zugriff auf den nativen Profileditor. Kein neuer Platz gespeichert. Acht deutsche Titel zur Freigabe vorgelegt. |
+
+[LUXESTYLE_R430_SUCHE_20261212]
