@@ -4829,3 +4829,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | CJ | Faltbare Reisetaschen, Rührbecher und Drucker anhand zweier Abbildungen mit Shopmotiven verglichen. | Kein eindeutiger Bild- und SKU-Treffer. Einige Kandidaten mit rueckhol. Keine Käufe und keine Aufladung. |
 
 [LUXESTYLE_R417_20261212_METRICOOL]
+
+### Nachtrag um 15.35 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Selbst gestalten | Vier Printful-Beispiele auf der Seite in DE und FR ergänzt und auf 360, 390 und 1440 px geprüft. | Sechs Ansichten und je vier Variantenlinks bestätigt. Drei weitere Beispiele für die Katalogübersicht samt Stickerkorrektur im Theme noch in Vorschau. |
+| Galerien | 14 Printful-Ansichten an sieben Produkten ergänzt. Beide personalisierbaren Tassen bis zur lokalen Druckvorschau geprüft. | 14 öffentliche DE/FR-Seiten bestätigt. Titelbilder unverändert. Französische Editor-Schaltflächen teils auf Deutsch. |
+| Produktdaten | Printful 14943, 9513 und 4533 verglichen. Wochenentwurf korrigiert. | Freigabe für drei bestehende Produkttexte offen. |
+| Automation | Vorgehen bei Lücken, Fehlern und Vergleich nach 72 Stunden ergänzt. Aktiven Status und unveränderte Zeiten 08/14/19 Uhr zurückgelesen. | [Prüfung im Arbeitszweig](https://github.com/allengchour-glitch/aban-news-landing/commit/954d4b65a5fa1107d6ce730a6c7362a957e9d322) mit zwölf Tests und zwei bestehenden Selbsttests bestätigt. Produktive Ausführung offen. |
+| Metricool | Sieben Folgetage und drei Teilfenster geprüft. Ordner für Cascade und Shopify-Video geprüft. | 13.–19.12. ohne aktive Termine. Keine eigene Publikation. Kein neuer Rechtebeleg, keine bestätigte Masterdatei und kein bestätigtes Register. |
+
+[LUXESTYLE_R418_20261212_AUTONOM]

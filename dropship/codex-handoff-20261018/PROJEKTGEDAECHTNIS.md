@@ -1,3 +1,9 @@
+# R418 · Printful und Wochenplanung · 12.12.2026
+
+[Selbst gestalten](https://luxestyle.ch/pages/selbst-gestalten) und [FR](https://luxestyle.ch/fr/pages/selbst-gestalten) mit vier Druckbeispielen und 14 Galerieergänzungen an sieben Produkten öffentlich geprüft. Katalog und Sticker im Theme weiterhin Vorschau. Vor Produkttextkorrekturen Freigabestand zu Mauspad, Kissen und Tasche prüfen. [Korrigierter Wochenentwurf](METRICOOL-WOCHE-20261213-R417.md) bleibt ungesendet.
+
+LUXE_AUTONOM_1212 ist im bestehenden aktiven Lauf bestätigt. [Lesende Planerwache](https://github.com/allengchour-glitch/aban-news-landing/commit/954d4b65a5fa1107d6ce730a6c7362a957e9d322) auf dem Arbeitszweig getestet. Der bisherige Vorlauf ist im geprüften Code auf Oktober begrenzt. Keine Produktionsausführung belegt. Am 12.12. waren alle sechs Kanäle für 13.–19.12. ohne Termin. In addendum418 ist ein einzelner Versuch zum Preiseinstieg vorgemerkt. Vor jeder Ausspielung Rechte, Quellen, Register, Produkt und direkte Kanaldaten prüfen. Alle bisherigen Grenzen und die Dezember-Kaufwache bleiben bestehen.
+
 # R417 · Bio-Regal und Social · 12.12.2026
 
 [Wochenplan und Belege](METRICOOL-WOCHE-20261213-R417.md). Live stehen 16797819765127 und 16612740989319 im Bio-Regal vorn. Vier öffentliche Sprach- und Kanalzugänge geprüft. Alte 47 in gleicher Reihenfolge. Keine neue Publikation. Follower-Auswertung in den bestehenden Tagesabruf aufgenommen. Nächster Schritt ist die getrennte Prüfung der Motivrechte und des Ersteintrags für die Pins. Bei Cascade fehlen die drei Originale. Erst vor einem Write erneut Zeitplan, frühere Verwendung, Shop und Kanäle abgleichen. Bei der Futterstation Variantenfoto der beiden Dualband-SKUs prüfen.

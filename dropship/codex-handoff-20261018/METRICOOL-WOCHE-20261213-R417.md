@@ -21,6 +21,8 @@ In der manuellen Kollektion 756379189639 fehlten genau die beiden beworbenen Art
 
 ## Entwurf für die Woche
 
+Nachtrag R418 vom 12.12. nach dem Abgleich mit Printful. Bei [14943](https://api.printful.com/products/variant/14943) steht die Grösse in Zoll. Bei [4533](https://api.printful.com/products/variant/4533) gilt die nominelle Angabe in Zoll. Die Angaben unten sind korrigiert. Vor jeder Veröffentlichung auch die entsprechende Korrektur im Shop prüfen.
+
 Alle sieben Varianten sind aktiv, mit aktuellen Tags ohne Sperrtreffer einschliesslich rueckhol, CONTINUE und Tracking aus. Verfügbarkeit, Bild, CHF-Preis, ausgewählte ID und aktivierter Kaufknopf sind geprüft. Keine Liefer- oder Lagerzusage. Die Vorschaubilder sind interne Layouts. Das Video ist ein Schnittplan. Keine Freigabe oder Registerinitialisierung aus diesem Dokument ableiten.
 
 | Datum | Instagram | Facebook | TikTok | YouTube | Redaktioneller Vorschlag |
@@ -45,9 +47,9 @@ Alternativtext «Schwarzes «Hoi» mit einem roten Herz im kleinen «o» auf wei
 
 ### Mo 14.12. · Die rote Gondel fürs Pult · Mauspad «Baehnli»
 
-Die rote Gondel hängt direkt vor den Gipfeln. Das Motiv gehört zum Mauspad «Baehnli». Miss kurz den freien Platz neben deiner Tastatur und vergleiche ihn mit 18 × 16 cm.
+Die rote Gondel hängt direkt vor den Gipfeln. Das Motiv gehört zum Mauspad «Baehnli». Miss kurz den freien Platz neben deiner Tastatur und vergleiche ihn mit 18 × 16 Zoll (ca. 46 × 41 cm).
 
-[Produkt](https://luxestyle.ch/products/mousepad-baehnli?variant=55792263856513&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_kleine_gesten_202612&utm_content=baehnli_pinterest) · [Shopreferenz](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/Mauspad-Baehnli.jpg?v=1781963882) · 18 × 16 cm · CHF 17.90. Produkt 15427283091841, Variante 55792263856513, Media 69731343237505. SHA-256 der Referenz `41b6775c40d36508f57da97e3e4aa927b1cf6f6a0e49e7cf24653c6cecec7f89`.
+[Produkt](https://luxestyle.ch/products/mousepad-baehnli?variant=55792263856513&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_kleine_gesten_202612&utm_content=baehnli_pinterest) · [Shopreferenz](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/Mauspad-Baehnli.jpg?v=1781963882) · 18 × 16 Zoll (ca. 46 × 41 cm) · CHF 17.90. Produkt 15427283091841, Variante 55792263856513, Media 69731343237505. SHA-256 der Referenz `41b6775c40d36508f57da97e3e4aa927b1cf6f6a0e49e7cf24653c6cecec7f89`.
 
 Alternativtext «Druckmotiv mit roter Gondel, schwarzen Berglinien und roter Sonne.» Nur das Druckmotiv ist sichtbar. Eine Aufnahme des vollständigen Mauspads mit Rand und Form fehlt.
 
@@ -85,9 +87,9 @@ Alternativtext «Weisses T-Shirt mit dem schwarzen Schriftzug «Merci vilmal» u
 
 ### Sa 19.12. · Matterhorn-Motiv für unterwegs · Stofftasche
 
-Die Sonne steht hinter dem Berg, ein roter Bogen darunter. Das Matterhorn-Motiv gehört zur Stofftasche in 38 × 38 cm. Folge LuxeStyle für weitere Geschenkideen mit Schweizer Motiven und den Massen dazu.
+Die Sonne steht hinter dem Berg, ein roter Bogen darunter. Das Matterhorn-Motiv gehört zur Stofftasche in 15 × 15 Zoll. Folge LuxeStyle für weitere Geschenkideen mit Schweizer Motiven und den Massen dazu.
 
-[Produkt](https://luxestyle.ch/products/tote-matterhorn-sun?variant=55792266510721&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_kleine_gesten_202612&utm_content=matterhorn_pinterest) · [Shopreferenz](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/Tasche-Matterhorn.jpg?v=1781964007) · 38 × 38 cm · CHF 21.90. Produkt 15427284992385, Variante 55792266510721, Media 69731350348161. SHA-256 der Referenz `7518002dbd500bc7197c3fccdeafc554d675387ef2833ab8fdf2238b69557c7f`.
+[Produkt](https://luxestyle.ch/products/tote-matterhorn-sun?variant=55792266510721&utm_source=pinterest&utm_medium=organic_social&utm_campaign=luxe_kleine_gesten_202612&utm_content=matterhorn_pinterest) · [Shopreferenz](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/Tasche-Matterhorn.jpg?v=1781964007) · 15 × 15 Zoll · CHF 21.90. Produkt 15427284992385, Variante 55792266510721, Media 69731350348161. SHA-256 der Referenz `7518002dbd500bc7197c3fccdeafc554d675387ef2833ab8fdf2238b69557c7f`.
 
 Alternativtext «Druckmotiv mit stilisiertem Berg, Sonnenstrahlen und rotem Bogen.» Nur das Druckmotiv ist sichtbar. Für einen Produktvergleich fehlen Gesamtansicht und Henkel.
 

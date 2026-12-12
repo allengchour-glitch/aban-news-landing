@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 417,
-  "updatedAt": "2026-12-12T13:58:25Z",
+  "revision": 418,
+  "updatedAt": "2026-12-12T14:35:45Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -90458,5 +90458,106 @@
     "automation": "SOCIAL_WACHSTUM_1212, 08/14/19 Europe/Zurich unverändert",
     "drafts": "6 Pins, Vergleichskarussell, 1 Cascade-Storyboard. Rechte und Register offen. Keine Veröffentlichung.",
     "nextStep": "Rechte und Erstaufnahme abgleichen, Cascade-Originale prüfen und CJ-Bildzuordnung für Dualband belegen."
+  },
+  "addendum418": {
+    "id": "LUXESTYLE_R418_20261212_AUTONOM",
+    "date": "2026-12-12",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/commit/954d4b65a5fa1107d6ce730a6c7362a957e9d322",
+    "checked": "2026-12-12T14:35:45Z",
+    "metricool": {
+      "brandId": 6227837,
+      "zone": "Europe/Zurich",
+      "window": [
+        "2026-12-13",
+        "2026-12-19"
+      ],
+      "publishedTodayVerified": [
+        464929437,
+        464987014,
+        464987016
+      ],
+      "coveredUpcoming": [],
+      "shortWindows": [
+        "13–14",
+        "15–17",
+        "18–19"
+      ],
+      "writes": false,
+      "missing": "A–C, Bearbeitungs- und Werberechte, Master-Freigabe, dauerhaftes Register nicht belegt. Shopify-Video 69697518698881 ist 9 s lang."
+    },
+    "automation": {
+      "marker": "LUXE_AUTONOM_1212",
+      "activeReadback": true,
+      "localHours": [
+        8,
+        14,
+        19
+      ],
+      "deadlineObserved": "2026-10-25T21:00:00Z",
+      "watcherDeployed": null,
+      "publisherChanged": false
+    },
+    "learning": {
+      "channel": "instagram",
+      "format": "carousel",
+      "referenceId": "464929437",
+      "candidate": "Bestehender Entwurf zu drei Geschenkideen unter CHF 20 nach überprüften Preisen und Massen",
+      "oneChange": "Erste Karte nennt den konkreten Preisrahmen. Alle anderen Gestaltungsmerkmale soweit möglich beibehalten.",
+      "metric": "Speicherungen je 1000 Impressionen",
+      "baseline": null,
+      "state": "Vorschlag. Nur bei vergleichbarem Zeitraum und belastbaren Daten bewerten. Andere Produktgruppen sind ein Störfaktor.",
+      "after": "Ab 72 h nach bestätigter Veröffentlichung im Tagesabruf, bis dahin keine Erfolgswertung."
+    },
+    "page": {
+      "id": "698444710273",
+      "locales": [
+        "de",
+        "fr"
+      ],
+      "variants": [
+        "55778083996033",
+        "55777979629953",
+        "55778472591745",
+        "55893188149633"
+      ],
+      "widths": [
+        360,
+        390,
+        1440
+      ]
+    },
+    "addedPrintfulMedia": {
+      "mousepad-baehnli": [
+        "78611274695047"
+      ],
+      "kissen-alpaufzug": [
+        "78611275972999",
+        "78611276005767"
+      ],
+      "tote-matterhorn-sun": [
+        "78611276202375",
+        "78611276235143"
+      ],
+      "shirt-merci-vilmal": [
+        "78611276300679",
+        "78611276333447"
+      ],
+      "tasse-murmeli": [
+        "78611276693895",
+        "78611276726663",
+        "78611276759431"
+      ],
+      "keramik-tasse-selbst-gestalten": [
+        "78611274760583",
+        "78611274793351"
+      ],
+      "tasse-zum-selbstgestalten": [
+        "78611276792199",
+        "78611276824967"
+      ]
+    },
+    "galleryChecks": "14/14 DE/FR öffentlich. Beide personalisierbaren Tassen 325 zu 444 ml bis Druckvorschau geprüft. FR-Schaltflächen teilweise DE.",
+    "pendingTheme": "32a0cda7f202ed22703f5f117183e5766c12ef75",
+    "nextStep": "Vor Veröffentlichungen Rechte, Register, Medien und Kalender prüfen. Die konkrete Bestätigung der drei Produktkorrekturen sowie des Theme-Publish ist offen. Keine Änderungen an Preisen, Druck, Budget oder Intervallen."
   }
 }
