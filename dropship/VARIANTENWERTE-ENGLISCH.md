@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-12 12:10 UTC, Stand 2026-12-12 12:13 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-12 12:10 UTC, Stand 2026-12-12 12:15 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'081**
-- Optionen mit englischen Werten (Kandidaten): 18
+- Produkte gesehen: **1'805**
+- Optionen mit englischen Werten (Kandidaten): 27
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 122
+- Werte mit unbekanntem Wort (unverändert): 143
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 1
 
@@ -56,5 +56,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 29, `opp` 20, `chain` 16, `⟨satzbau:praeposition⟩` 12, `modelle` 6, `size` 6, `snake` 6, `bright` 4, `drei` 3, `elektrisch` 3, `bead` 3, `elephant` 3, `bear` 3, `hut` 3, `light` 2, `lagen` 2, `ball` 2, `base` 2, `hammered` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `rabbit` 2, `dinosaur` 2, `face` 2, `rimmed` 2, `horse` 2, `breathing` 2, `pin` 2, `diamant` 1, `tea` 1, `magic` 1, `color` 1, `mirror` 1, `electric` 1, `star` 1, `schwimmmatte` 1, `zwei` 1, `cross` 1, `starry` 1, `⟨satzbau:nomen-nomen⟩` 1, `four` 1, `paare` 1, `balloon` 1, `ground` 1, `grizzly` 1, `car` 1, `background` 1, `unicorn` 1, `including` 1
+`⟨satzbau:adjektiv-vor-nomen⟩` 29, `opp` 20, `chain` 16, `⟨satzbau:praeposition⟩` 12, `modelle` 6, `size` 6, `snake` 6, `tea` 5, `bright` 4, `drei` 3, `elektrisch` 3, `bead` 3, `elephant` 3, `bear` 3, `hut` 3, `light` 2, `lagen` 2, `ball` 2, `base` 2, `hammered` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `rabbit` 2, `dinosaur` 2, `face` 2, `rimmed` 2, `horse` 2, `breathing` 2, `pin` 2, `milk` 2, `bag` 2, `makeup` 2, `pinseltasche` 2, `diamant` 1, `magic` 1, `color` 1, `mirror` 1, `electric` 1, `star` 1, `schwimmmatte` 1, `zwei` 1, `cross` 1, `starry` 1, `⟨satzbau:nomen-nomen⟩` 1, `four` 1, `paare` 1, `balloon` 1, `ground` 1, `grizzly` 1, `car` 1, `background` 1, `unicorn` 1, `including` 1, `extended` 1, `packaginggray` 1, `kaki` 1, `obsidian` 1, `state` 1, `nail` 1, `tip` 1
 
