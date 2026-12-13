@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T17:44Z",
+ "stand": "2026-12-13T20:57Z",
  "profil": "gid://shopify/DeliveryProfile/152645108103",
  "stufe": 2,
  "stufe_roh": {
@@ -22,22 +22,220 @@
  "tarif_befunde": [],
  "transit_ok": true,
  "transit_befunde": [],
- "standort_befund": {},
+ "standort_befund": {
+  "unisex-t-shirt-selbst-gestalten": 9,
+  "unisex-hoodie-selbst-gestalten": 8,
+  "bio-jutebeutel-selbst-gestalten": 1
+ },
  "gesperrt": [],
- "mitglieder_regel": 0,
- "soll_produkte": 0,
- "soll_handles": [],
- "kosten_alter_tage": 0.0,
- "geloest": 245,
- "zugeordnet": 0,
+ "bremse": null,
+ "mitglieder_regel": 47,
+ "soll_produkte": 47,
+ "soll_handles": [
+  "shirt-1-august",
+  "shirt-alpaufzug",
+  "shirt-alphorn",
+  "shirt-apero-time",
+  "shirt-baehnli",
+  "shirt-baern",
+  "shirt-basel",
+  "shirt-bernese-dog",
+  "shirt-bernhardiner",
+  "shirt-braunvieh",
+  "shirt-buenzli",
+  "shirt-cervelat",
+  "shirt-chalet",
+  "shirt-chuchichaeschtli",
+  "shirt-edelweiss-line",
+  "shirt-eidgenoss",
+  "shirt-enzian",
+  "shirt-es-git-nu-eis-zueri",
+  "shirt-fasnacht-mask",
+  "shirt-feierabig",
+  "shirt-fondue",
+  "shirt-fondue-caquelon",
+  "shirt-gaell",
+  "shirt-gopfertami",
+  "shirt-gruezi-mitenand",
+  "shirt-haeee",
+  "shirt-haerzlech",
+  "shirt-heidi",
+  "shirt-hoi-zaeme",
+  "shirt-matterhorn",
+  "shirt-matterhorn-sun",
+  "shirt-merci-vilmal",
+  "shirt-murmeli",
+  "shirt-postauto-horn",
+  "shirt-prosit",
+  "shirt-raclette",
+  "shirt-sali-zaeme",
+  "shirt-schoggi-bar",
+  "shirt-steinbock",
+  "shirt-swiss-chocolate",
+  "shirt-swiss-cowbell",
+  "shirt-swiss-cross-badge",
+  "shirt-text-gruezi",
+  "shirt-text-hoi",
+  "shirt-text-merci",
+  "shirt-znueni",
+  "shirt-zum-selbstgestalten"
+ ],
+ "kosten_alter_tage": 0.1,
+ "soll_varianten": 245,
+ "teilweise": [],
+ "raus_geplant": 0,
+ "rein_geplant": 245,
+ "geloest": 0,
+ "zugeordnet": 245,
  "kein_tarif": {},
  "matrix": {
-  "zeilen": [],
+  "zeilen": [
+   {
+    "fall": "Druck allein CH",
+    "land": "CH",
+    "zwischensumme": 29.9,
+    "versand": 0.0,
+    "erwartet": 0.0,
+    "vorher": 4.9,
+    "tarife": [
+     [
+      0.0,
+      "Standard"
+     ]
+    ],
+    "urteil": "ok"
+   },
+   {
+    "fall": "Druck + Druck CH",
+    "land": "CH",
+    "zwischensumme": 59.8,
+    "versand": 0.0,
+    "erwartet": 0.0,
+    "vorher": 0.0,
+    "tarife": [
+     [
+      0.0,
+      "Kostenloser Versand"
+     ],
+     [
+      0.0,
+      "Standard"
+     ]
+    ],
+    "urteil": "ok"
+   },
+   {
+    "fall": "Druck + CJ klein CH",
+    "land": "CH",
+    "zwischensumme": 46.8,
+    "versand": 4.9,
+    "erwartet": 4.9,
+    "vorher": 4.9,
+    "tarife": [
+     [
+      4.9,
+      "Standard"
+     ]
+    ],
+    "urteil": "ok"
+   },
+   {
+    "fall": "Druck + CJ gross CH",
+    "land": "CH",
+    "zwischensumme": 74.8,
+    "versand": 0.0,
+    "erwartet": 0.0,
+    "vorher": 0.0,
+    "tarife": [
+     [
+      0.0,
+      "Kostenloser Versand"
+     ],
+     [
+      4.9,
+      "Standard"
+     ]
+    ],
+    "urteil": "ok"
+   },
+   {
+    "fall": "Druck + CH-Lager CH",
+    "fehlt": [
+     "K"
+    ]
+   },
+   {
+    "fall": "Druck allein LI",
+    "land": "LI",
+    "zwischensumme": 29.9,
+    "versand": 0.0,
+    "erwartet": 0.0,
+    "vorher": 14.9,
+    "tarife": [
+     [
+      0.0,
+      "Standard Liechtenstein"
+     ]
+    ],
+    "urteil": "ok"
+   },
+   {
+    "fall": "Druck + CJ klein LI",
+    "land": "LI",
+    "zwischensumme": 46.8,
+    "versand": 14.9,
+    "erwartet": 14.9,
+    "vorher": 14.9,
+    "tarife": [
+     [
+      14.9,
+      "Standard Liechtenstein"
+     ]
+    ],
+    "urteil": "ok"
+   },
+   {
+    "fall": "Sticker allein CH",
+    "land": "CH",
+    "zwischensumme": 4.9,
+    "versand": 4.9,
+    "erwartet": 4.9,
+    "vorher": 4.9,
+    "tarife": [
+     [
+      4.9,
+      "Standard"
+     ]
+    ],
+    "urteil": "ok"
+   },
+   {
+    "fall": "Sticker + Druck CH",
+    "land": "CH",
+    "zwischensumme": 34.8,
+    "versand": 4.9,
+    "erwartet": 4.9,
+    "vorher": 4.9,
+    "tarife": [
+     [
+      4.9,
+      "Standard"
+     ]
+    ],
+    "urteil": "ok"
+   }
+  ],
   "teurer": 0,
   "abweichend": 0,
   "artikel": {
-   "D": null,
-   "D2": null,
+   "D": [
+    "gid://shopify/ProductVariant/55792251076993",
+    29.9
+   ],
+   "D2": [
+    "gid://shopify/ProductVariant/55792251306369",
+    29.9
+   ],
    "S": [
     "gid://shopify/ProductVariant/55792018620801",
     4.9
@@ -53,9 +251,9 @@
    "K": null
   }
  },
- "im_profil_varianten": 0,
- "im_profil_produkte": 0,
- "zeichen": 0,
+ "im_profil_varianten": 245,
+ "im_profil_produkte": 47,
+ "zeichen": 47,
  "im_profil_ohne_zeichen": [],
  "zeichen_ohne_profil": [],
  "gegen_regel": [],

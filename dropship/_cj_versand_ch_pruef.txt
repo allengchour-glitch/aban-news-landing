@@ -19702,3 +19702,14 @@ lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product h
 lederarmband-im-literatur-stil-fur-samsung-s3-947392	1368805755024707584	16	5.02	ok	landeseite
 r5-sportuhr-mit-herzfrequenz-532032	1368097294360121344	7	6.64	ok	landeseite
 smart-armband-fur-sport-und-gesundheit-393664	1366934625246646272	7	6.82	ok	landeseite
+multi-sport-smart-bracelet-757760	1366216249046077440	7	8.46	ok	landeseite
+muckenabwehr-gerat-656256	1365943050894970880	7	10.27	ok	landeseite
+smartwatch-mit-schrittzahler-fur-sport-alltag-488af6	B5B38574-B047-4624-BAE3-2C3B2C845830	7	6.59	ok	landeseite
+cycplus-smart-herz-frequenz-gurt-fur-den-obera-f9a364	DC2A1C54-D51E-4671-B457-00E3DB737427	6	5.88	ok	landeseite
+f18-smartwatch-mit-metallarmband-fur-damen-77fcfb	271FF4CB-E771-4C68-B1DC-19A94E68AAAB	7	7.36	ok	landeseite
+smart-armband-mit-temperatur-und-herzfrequenzm-c3cf8c	20CE9606-0045-4F58-855E-4049001B9B0A	7	7.02	ok	landeseite
+zweifarbiger-doppelring-armband-2-gen-50e3a4	00AFB4B3-B2FB-4AEB-935E-755B657128C9	16	4.13	ok	landeseite
+smartes-sportarmband-mit-gesundheits-tracking-ae49e2	0B2EC884-418F-4B23-BAC7-583F29C25D93	6	7.33	ok	landeseite
+n8-hd-smart-armband-mit-touchscreen-27f5b2	15E96FD1-B2A6-4F4F-9F46-B0A3025A8868	7	7.64	ok	landeseite
+smartwatch-mit-musikplayer-und-armband-77aa67	8A5DCCBA-6FFD-4F46-9DED-EC551143BCFB	7	5.28	ok	landeseite
+smartwatch-mit-bluetooth-telefonie-temperaturm-666dde	1368753187053506560	7	7.73	ok	landeseite
