@@ -1,0 +1,171 @@
+{
+  "run": "R464",
+  "asOf": "2026-12-13T21:22:39+01:00",
+  "previous": "R463",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "ad42c9bed0e94430100da647163a883e58cacdc1",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Gemischte Auswahl lädt pro Tipp die nächste passende Kategorie nach. Einzelkategorien bleiben getrennt blätterbar. Grössere Seiten für einfache Listen und mehr Kategorien im Mixer. Bei Freitext im Katalog sucht Shopify shopweit. Alle Artikel auch in der vergrösserten Ansicht.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-filter.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-filter.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "snippets/lx-outfit-row.liquid": "c823ca969cab31fa5bb5e28502797be6340c1c3a0255f87425d2667ee978bab7",
+    "sections/lx-outfit-shop.liquid": "d0b5cc00463bd430b3cfe37428d45828a1f9f684e84c38c59618046d8ed29873",
+    "assets/lx-outfit-shop.css": "04389d861b1afa959c5b836a964e5f3503530a7c6fb5991980ef9d887039ac74",
+    "assets/lx-outfit-shop.js": "750657933ada1de3035259cf095d394f49fc7f6ef33f4bbac93e209f7c5ff9ea",
+    "sections/lx-outfit.liquid": "0b294ebd51d4b7fde5e4568e4a76755ebac2155c445de5ac3e0c84def590f772",
+    "templates/page.outfit-helfer.json": "35d9685a7fdff9a585d798d0ee4e884c2825b4785eb94d336d50b05dbc6919ef",
+    "assets/lx-outfit-filter.js": "a14c853a2ab02aa4a71699ca4324b8daf5df1215098b867c9865e72c176da4ea"
+  },
+  "checks": {
+    "htmlSHA256": "8d85ea67d783da660a5c7672edac17ec1808908000bdfe91f73e4e650fa3febe",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "viewports": [
+      "320x568",
+      "390x844"
+    ],
+    "directPicker": [
+      {
+        "name": "ready",
+        "templates": 3,
+        "items": 35,
+        "unique": 38,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "full",
+        "templates": 3,
+        "items": 35,
+        "unique": 38,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "damen-t-shirts",
+        "templates": 3,
+        "items": 70,
+        "unique": 73,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "damen-pullover",
+        "templates": 3,
+        "items": 92,
+        "unique": 95,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      }
+    ],
+    "choice": {
+      "handle": "wollpullover-mit-hohlgewebtem-design-635000",
+      "id": "67814772736391",
+      "price": "27.9",
+      "detail": "Raw Velvet Reis / M · CHF 27.90"
+    },
+    "amount": "CHF 50.80",
+    "requests": 4,
+    "search": {
+      "from": "uhren",
+      "q": "Creolen",
+      "firstPage": 13,
+      "requests": 4
+    },
+    "notes": "In der separaten HTML-Probe in Chromium öffentliche Shopdaten gelesen. Lokale Tests in beiden Sprachen mit simulierten Antworten für Kategorien, Suchabfragen, Filter, Varianten und 429. LiquidJS für beide Sprachen mit 31 Vorlagen und 113 Varianten. Kein echter Warenkorbtest."
+  },
+  "shopifyPreview": "Im Shopify-Entwurf in DE auf 390 px und FR auf 1440 px nach zweimal «Mehr» jeweils 93+ bei Damenoberteilen. Auch die mobile französische Ansicht geprüft. Diagnose entfernt und neun Moduldateien nach dem Speichern per SHA-256 bestätigt. Seite verborgen.",
+  "limits": "Bis zu 36 Produkte pro einfacher Seite. Variantenfilter laden in Shopify 12, in der eigenständigen HTML-Vorschau 8 pro Abruf. Es gelten Bild-, Varianten- und Sicherheitsprüfungen. Die Liquid-Seitennavigation reicht je Abfrage bis zum 25’000. Produkt. Für das übrige Sortiment gezielt suchen und Kategorien wählen. Einige FR-Produkttitel sind noch deutsch. HTML benötigt für weitere Artikel Internet. Keine Veröffentlichung.",
+  "next": "Vor einer gesonderten Veröffentlichung die 22 vorgemerkten Theme-Dateien prüfen. Weitere Abschnittsabfragen ausserhalb der 16 Startkategorien und den Warenkorb nach Freischaltung in DE und FR verifizieren.",
+  "catalog": {
+    "total": {
+      "count": 96465,
+      "precision": "EXACT"
+    },
+    "active": {
+      "count": 62579,
+      "precision": "EXACT"
+    },
+    "onlineStoreActive": {
+      "count": 62579,
+      "precision": "EXACT"
+    },
+    "draft": {
+      "count": 33725,
+      "precision": "EXACT"
+    },
+    "archived": {
+      "count": 161,
+      "precision": "EXACT"
+    },
+    "onlineStorePublication": "301970915713",
+    "collections": {
+      "damen-blusen-hemden": {
+        "count": 493,
+        "precision": "EXACT"
+      },
+      "damen-t-shirts": {
+        "count": 522,
+        "precision": "EXACT"
+      },
+      "damen-pullover": {
+        "count": 403,
+        "precision": "EXACT"
+      },
+      "herren-hemden": {
+        "count": 912,
+        "precision": "EXACT"
+      },
+      "herren-poloshirts": {
+        "count": 208,
+        "precision": "EXACT"
+      },
+      "herren-pullover-strick": {
+        "count": 462,
+        "precision": "EXACT"
+      },
+      "uhren": {
+        "count": 4632,
+        "precision": "EXACT"
+      },
+      "schmuck": {
+        "count": 2676,
+        "precision": "EXACT"
+      },
+      "damen-mode": {
+        "count": 14040,
+        "precision": "EXACT"
+      },
+      "fur-ihn": {
+        "count": 4628,
+        "precision": "EXACT"
+      }
+    },
+    "note": "Gezielte Zählungen in Shopify. Überschneidungen möglich. Keine Aussage über die Kaufbarkeit oder Kombinierbarkeit sämtlicher Artikel."
+  }
+}
