@@ -23,3 +23,10 @@
 - Alle 15 Pinterest-Importe führen unverändert zu Instagram. Vier der zugehörigen Artikel stehen jetzt im Bio-Regal. Die übrigen elf nur einzeln und nach Prüfung bearbeiten. Keine Änderung an veröffentlichten Pins, Konten, Publisher oder Zeitplan. Keine Buchung, keine Käuferzuordnung. Tagesdaten von R434 benutzt.
 
 [LUXESTYLE_R435_BIO_20261213]
+
+## R436 · Shop-App und französische Auswahl
+
+- Nur im Vertriebskanal Shop 301971014017 sind [Hundepullover](https://shop.com/m/58drqct2j3/collections/761693602183/hundepullover) und [Geschenke unter CHF 20](https://shop.com/m/58drqct2j3/collections/761693634951/geschenke-unter-chf-20) neu veröffentlicht. Zwei manuelle Kollektionen mit 2 und 4 Produkten, alle bereits auf Shop. Die 19 Geschenkvarianten kosteten CHF 14.90 bis 19.90. Vor weiterem Einsatz Preise erneut prüfen.
+- Auf Shop.com beide Sprachen und zwölf direkte Kartenlinks bis zum Variantenbild, Preis und Kaufknopf geprüft. Vier FR-Angaben an Kollektionen, weitere 31 bei Gesichtskissen und Pfanne. Beide Titel jetzt auch auf dem französischen Profil. [Details und URLs](SHOP-20261213-R436.json).
+- Suche auf Shop.com bestätigt. Die vier hervorgehobenen Karten sind gleich geblieben. Keine native Platzierung behaupten. Die drei lesbaren Shopify-Menüs sind kein separater Shop-Editor. Keine Theme- oder Kontoeinstellung geändert.
+- Bei der DE-Pfanne 15520407650689 nennt der Lieferumfang pauschal einen Deckel. Bei der Lampe 16797819765127 widerspricht Bild 7 dem Text. Aus Licht & Wohnen herausgelassen. Überschreiben der beiden DE-Texte angefragt und ausstehend. Keine weiteren Posts, Käufe oder Budgetänderungen.
