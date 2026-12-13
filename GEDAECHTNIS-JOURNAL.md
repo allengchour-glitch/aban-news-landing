@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 💍 Schmuckzone-Lizenz bezahlt (Betreiber 22:45 UTC «lizenz bezahlt», s1004 CSV-Daten inkl. Bildlizenz, 60 EUR netto, Vorkasse)
+Freischaltung auf csv4you nach Zahlungseingang (+ bis 24 h). Konto: app.csv4you.com/registrierung-fuer-neukunden-csv-datenservice.html (Betreiber). Danach Datenpool → Universaldateien (Modeschmuck DE + Bestandsdatei). Erinnerung 16.12. prüft Freischaltung (Zoho-Mail von GALLAY/csv4you).
+
 ## 2026-12-13 💍 Schmuckzone «alle artikel in shop»: BLOCKER Bildlizenz
 Login klappt (Kdn 46847). Seiten tragen Copyright-Hinweis (Kopieren von Bildern/Texten ohne schriftliche Einwilligung → rechtliche Schritte). Offizieller Weg: Bildlizenz EUR 71.40 einmalig inkl. MWST (Shop-Bestellung, Vorkasse) → CSV4you-Zugang (Modeschmuck DE/EN täglich, Bestand stündlich, Bildlinks). NICHT scrapen. Produktseite liefert sonst: EK netto (z. B. 3.60/3.24 EUR), EAN, Mass, Gewicht, Bestand, GPSR-Hersteller. Klickliste-Karte schmuckzone_lizenz. Import erst nach Freischaltung, nur Modeschmuck.
 
