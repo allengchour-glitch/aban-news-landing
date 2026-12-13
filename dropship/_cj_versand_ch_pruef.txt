@@ -19645,3 +19645,5 @@ smart-ring-bluetooth-fernbedienung-042176	1575831549155749888	7	5.01	ok	landesei
 herren-cargo-boots-aus-pu-leder-631600	2510290906521631800	16	17.42	ok	landeseite
 usb-3-0-stick-mit-metallgehause-und-halskette-310784	1611184527781670912	16	5.32	ok	landeseite
 usb-taschenlampe-fur-outdoor-und-zuhause-980224	1557558224088477696	7	7.97	ok	landeseite
+chelsea-boots-mit-stickerei-619700	2510280851151619900	16	23.27	ok	landeseite
+mini-usb-stick-mit-cartoon-anhanger-809152	1610513352978083840	16	4.81	ok	landeseite
