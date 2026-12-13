@@ -2699,3 +2699,6 @@ gid://shopify/Product/15508396441985	ok	Gesichtsbefeuchter mit Kaltspray-Funktio
 gid://shopify/Product/16769362198919	ok	Holzbausteine mit Magneten für Kinder
 gid://shopify/Product/15448829067649	nicht-versendbar	Essence Öl: Anti-Repair, nährend & festigend
 gid://shopify/Product/15495240286593	ok	3-in-1 Magnetisches Wireless Ladegerät
+gid://shopify/Product/15503283716481	ok	Magnetische Kugel-Armbanduhr im Ethno-Stil
+gid://shopify/Product/15516197486977	ok	Magnetisches Edelstahl-Armband für Apple Watch
+gid://shopify/Product/15523828302209	nicht-versendbar	Magnetischer Mesh-Regal für Sojasauce

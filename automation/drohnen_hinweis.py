@@ -28,7 +28,7 @@ HINWEIS = (MARKE +
  '<li><strong>Alter:</strong> Achte auf die Altersangabe des Modells. Drohnen mit Kamera sind meist nicht für kleine Kinder gedacht.</li>'
  '<li><strong>Lieferzeit:</strong> 10 bis 20 Werktage. Eine Lieferung bis zu einem bestimmten Datum, auch vor Weihnachten, können wir nicht garantieren.</li>'
  '</ul></div>')
-ZUBEHOER = re.compile(r"ladeger|rucksack|ständer|stander|lautsprecher|abwurf|halterung|akku-|ersatz|propeller|tasche|koffer(?!-design)|landeplatz|fernbedienung für|gimbal-halter|warnleucht|rotorbl|megaphon|für dji|schutz|display-st", re.I)
+ZUBEHOER = re.compile(r"ladeger|rucksack|ständer|stander|lautsprecher|abwurf|halterung|akku-|ersatz|propeller|tasche|koffer(?!-design)|landeplatz|fernbedienung für|gimbal-halter|warnleucht|messenger|bag\b|rotorbl|megaphon|für dji|schutz|display-st", re.I)
 DROHNE = re.compile(r"drohne|drone|quadcopter|quadrocopter|\buav\b|selfie-drohne", re.I)
 
 
