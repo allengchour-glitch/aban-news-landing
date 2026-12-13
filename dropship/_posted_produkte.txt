@@ -945,3 +945,6 @@ slug:goldfarbenes-rundarmband-mit-echten-perlen-badeed
 pid:1438095867159646208
 pid:16800047530375
 slug:wimpern-mit-magnet-technologie-wiederverwendba
+pid:1723208663940214784
+pid:16800443269511
+slug:bauklotze-veranderbare-serie-u-boot-kreatur
