@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 19:00 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 20:22 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 183 · **118 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 93, teilweise: 21, keine: 4; Preisspanne > 2×: 19) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 176 · **111 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 87, teilweise: 21, keine: 3; Preisspanne > 2×: 18) · 1 CJ-Variante: 64 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -47,7 +47,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Atmungsaktiver Keramik-Blumentopf aus Lila Ton (`atmungsaktiver-keramik-blumentopf-aus-lila-ton-607900`) | 38 | 19 | 3.09–7.99 | 32.90 | Yellow Oversized-Medium Purple Sand, Gao Lan Medium-Medium Purple Sand, Gao Lan Large-Medium Purple Sand, Galant Large-Medium Purple Sand |
 | Kissenbezug aus Plüsch · 35 x 55 cm (`kissenbezug-aus-plusch-35-x-55-cm-629248`) | 35 | 26 | 5.56–6.08 | 17.90 | Carbon Grey-35x55cm Throw Pillow Cover, Carbon Grey-45x45cm Throw Pillow Cover, Carbon Grey-50x50cm Throw Pillow Cover, Cloud Grey-35x55cm Throw Pillow Cover |
 | Rundes Rattan-Hängesesselkissen (`rundes-rattan-hangesesselkissen-606800`) | 32 | 32 | 8.09–11.41 | 39.90 | Dark Brown Round Pad-120cm, Dark Brown Round Pad-105cm, Rainbow Purple Round Pad-120cm, Rainbow Purple Round Pad-105cm |
-| Pet-Strickpullover aus Acryl (`pet-strickpullover-aus-acryl-393024`) | 30 | 30 | 2.45–2.62 | 16.90 | Black-XS, Black-S, Black-M, Black-L |
 | Pure Color UV Gel-Nagelsticker (`pure-color-uv-gel-nagelsticker-333824`) | 23 | 19 | 2.69–2.69 | 15.90 | BSS0195-Paper Box Packaging, BSS0196-Paper Box Packaging, BSS0197-Paper Box Packaging, BSS0198-Paper Box Packaging |
 | Kabelloser Mini Food Processor (`kabelloser-mini-food-processor-a67010`) | 22 | 18 | 3.36–12.0 | 22.90 | White 250ml, 3Colors, 3White, 2White1Green |
 | Transparente Bauklötze für Kinder (`transparente-bauklotze-fur-kinder-489856`) | 22 | 19 | 11.58–47.2 | 31.90 | Rounded corners 15pcs, Square corner 25pcs, Round and square 25pcs, Rounded corner light 25pcs |
@@ -81,8 +80,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Halteseil für Haustiere (`halteseil-fur-haustiere-607300`) | 8 | 8 | 2.9–2.9 | 22.90 | Mint Green, Grape Purple, Minute Maid, Sea Salt Blue |
 | Nagelclipper für Senioren – 5,7 cm & 8 cm (`nagelclipper-fur-senioren-5-7-cm-8-cm-138112`) | 8 | 8 | 2.18–5.51 | 19.90 | 3028is 5.7cm long, 3029is 5.7cm long, 30018is 8cm long, 30019is 8cm long |
 | Schwarze Sportuhr für Herren, 10 mm (`schwarze-sportuhr-fur-herren-10-mm-633000`) | 8 | 8 | 4.86–5.14 | 17.90 | Belt Rose Gold Black, Belt Black Shell Black, Belt Silver Case Black, Belt Silver Case Blue Surface |
-| Mäusefell-Velvet Teddy Pullover für Haustiere (`mausefell-velvet-teddy-pullover-fur-haustiere-154496`) | 8 | 8 | 11.1–11.1 | 20.90 | Navy Blue-S, Navy Blue-M, Navy Blue-L, Navy Blue-XL |
-| Hundekleid mit Schleife – Prinzessin-Style (`hundekleid-mit-schleife-prinzessin-style-854208`) | 8 | 8 | 3.68–3.68 | 16.90 | Purple-XS, Purple-S, Purple-M, Purple-L |
 | Trendige Velo-Schultertasche für Sport & Freizeit (`trendige-velo-schultertasche-fur-sport-freizei-959488`) | 7 | 7 | 5.51–5.51 | 18.90 | Green, Blue, Rose pink, Light Grey |
 | Umhängetasche PU 24 x 11 x 18 cm (`umhangetasche-pu-24-x-11-x-18-cm-632300`) | 7 | 7 | 5.14–5.14 | 24.90 | Black-24x11x18cm, Beige-24x11x18cm, Gray-24x11x18cm, Khaki-24x11x18cm |
 | Handgemachte, abnehmbare Kunstnägel (Kurz) (`handgemachte-abnehmbare-kunstnagel-kurz-981056`) | 6 | 6 | 5.02–5.02 | 15.90 | Jasmine flower-M New Short Square, Jasmine flower-S New Short Square, Jasmine flower-XS New Short Square, Jasmine flower-XS Short Ladder |
@@ -113,13 +110,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Miniatur Diamant-Partikel Häuschen Puzzle (`miniatur-diamant-partikel-hauschen-puzzle-616256`) | 4 | 4 | 4.36–4.36 | 23.90 | Sweetheart handmade, Afternoon time, Annies studio, Sunshine flower house |
 | Smartwatch mit HD-Display & Gesundheitsmonitoring (`smartwatch-mit-hd-display-gesundheitsmonitorin-622100`) | 4 | 4 | 15.71–16.48 | 36.90 | F59plus Vinyl, F59plus Ryuguang Silver Glue, F59plus Rose Gold, F59plus Black Leather |
 | Keramik-Vorratsdose für Gewürze (`keramik-vorratsdose-fur-gewurze-736000`) | 4 | 4 | 4.01–5.8 | 23.90 | Chiba 670ml, Chiba 1200ml, Little Yellow Flower 670ml, Little Yellow Flower 1200ml |
-| Transparente Schuhbox für Basketballschuhe (`transparente-schuhbox-fur-basketballschuhe-412608`) | 4 | 4 | 8.18–9.93 | 31.90 | Black-S, Black-L, White-S, White-L |
 | Ausziehbares Staufach für Mittelkonsole (`ausziehbares-staufach-fur-mittelkonsole-634700`) | 3 | 3 | 5.47–5.47 | 14.90 | Old Style, New And Refreshed Model, ModelY YL |
 | Kamera Bausteine mit Ewiger Blume Deko (`kamera-bausteine-mit-ewiger-blume-deko-614700`) | 3 | 3 | 10.93–17.64 | 44.90 | Huayu Polaroid, Huayu Instant Camera Gift Box, Huayu Polaroid Greeting Card |
-| Runde Smartwatch mit Herzfrequenz, wasserdicht (`runde-smartwatch-mit-herzfrequenz-wasserdicht-435840`) | 3 | 3 | 19.95–19.95 | 29.90 | Blue, Black, Silver |
-| Grosse Bausteine für Kinder · 36 cm (`grosse-bausteine-fur-kinder-36-cm-6f5802`) | 3 | 0 | 4.1–14.49 | 54.90 | 3.5cm, 5cm, 7cm |
 | Jade-Gesichtsmaske, 2 Grössen (`jade-gesichtsmaske-2-grossen-171456`) | 3 | 3 | 4.57–15.81 | 33.90 | Light green 16X9X9cm, Light green 25X12cm, Light yellow 25X12cm |
-| Elektrischer Wimpernkrümmer (`elektrischer-wimpernkrummer-615232`) | 3 | 3 | 3.85–3.85 | 16.90 | White, Blue, Pink |
 | Haarpflege-Spray (`haarpflege-spray-607400`) | 2 | 2 | 2.53–2.53 | 15.90 | 50ML-Untitled, 50ML-Original standard |
 | 3A Common Style Add Resin Jelly Glue Wear Armor · Press-on-Nägel (`3a-common-style-add-resin-jelly-glue-wear-armo-627800`) | 2 | 2 | 2.11–2.46 | 14.90 | 4 piece set, 5 piece set |
 | Eau de Parfum «Rosenduft» (`the-odour-of-roses-eau-de-parfum-630848`) | 2 | 2 | 2.1–2.1 | 14.90 | 100ml-7306a Royal Crown, 100ml-7306b Dark Rose |
