@@ -1,4 +1,4 @@
-# Klassen-Kontrolle (VOLLSCAN, 60841 aktive Produkte)
+# Klassen-Kontrolle (VOLLSCAN, 62476 aktive Produkte)
 
 > Gemessen AM OBJEKT mit tag-toleranten Mustern, nicht ueber die Shopify-Suche.
 > Eine Klassenzahl gilt nur fuer die Form, mit der man gesucht hat — deshalb dieser Lauf.
@@ -19,7 +19,7 @@ Vollstaendige Liste: `dropship/_klassen/sie-anrede-im-produkttext.txt`
 - `15509400781185` Wimpernkleber-Entferner mit Schallvibration
 - `15520411156865` Mini Heimprojektor für Kinder
 
-## Mess-Versprechen an Wearables — 3
+## Mess-Versprechen an Wearables — 1
 
 Kein optisches Armband misst Blutdruck, EKG oder Blutzucker (Lehre 11.08.).
 
@@ -28,10 +28,8 @@ Reparatur: `automation/wearable_messversprechen.py  (QUELLE=live)`
 Vollstaendige Liste: `dropship/_klassen/mess-versprechen-an-wearables.txt`
 
 - `15479417766273` KT80 Smartwatch mit HD-Display & Bluetooth-Anrufen
-- `16781665567111` Smartwatch H9 mit Bluetooth-Anruf und Herzfrequenz
-- `16782603583879` Smartwatch mit – 1,3-Zoll-Touch
 
-## Auswahl-Versprechen bei EINER Variante — 184
+## Auswahl-Versprechen bei EINER Variante — 190
 
 Der Text beschreibt das CJ-Listing, nicht was wir verkaufen (Lehre 27.08.).
 
@@ -47,7 +45,6 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 - `15448101552513` Farblich abgestimmtes Hemd mit Revers und Taillengürtel
 - `15448660279681` Plissiertes Langarm-Shirt mit Bubi-Ärmeln
 - `15448665850241` Colorblock Strickjacke im Oversize-Look
-- `15448801509761` Matter Lipliner
 - `15448837030273` Pizza- und Teigrädchen aus Kunststoff
 - `15448890245505` Digitaler Kalenderwecker mit Medikamenten-Erinnerung
 - `15448948375937` Weihnachts-Plüschtier mit Sound für Hunde & Katzen
@@ -64,5 +61,6 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 - `15450831585665` Perlen Armreif vergoldet, Vintage-Stil
 - `15451640398209` Dynamische Reflexion Keramik-Kaffeetasse
 - `15453623910785` Eleganter Valentinstag-Ring im Quadrat-Design
-- … und 159 weitere
+- `15453810065793` Elektrischer Porenreiniger & Fettstiftentferner
+- … und 165 weitere
 
