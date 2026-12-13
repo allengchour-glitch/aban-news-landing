@@ -19547,3 +19547,6 @@ lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been r
 kondensator-mikrofon-mit-rgb-beleuchtung-567872	1689451822135648256	7	12.89	ok	landeseite
 magnetische-mobile-ssd-618700	2501171004501618900	7	8.46	ok	landeseite
 usb-stick-aus-metall-mit-hoher-speicherkapazit-615600	2412020622551615800	16	4.87	ok	landeseite
+externe-mechanische-plug-and-play-gaming-festp-615300	2411250956431615500	16	7.13	ok	landeseite
+externes-multifunktions-cd-laufwerk-622600	2410261416481622900	16	9.10	ok	landeseite
+usb4-ssd-gehause-fur-notebooks-bis-40-gbit-s-614900	2410030304111615100	7	9.19	ok	landeseite
