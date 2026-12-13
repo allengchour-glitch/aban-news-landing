@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-13T11:57Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-13T13:10Z
 
-Aktive gescannt: 119 · ohne Kategorie: 119 · heute gesetzt: 108 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 303 · ohne Kategorie: 303 · heute gesetzt: 292 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- satin-kleid-mit-one-shoulder-trager-537600 · Damenmode → Apparel & Accessories > Clothing
-- brosche-mit-barockperle-und-zirkonia-567424 · Schmuck → Apparel & Accessories > Jewelry
-- kleid-mit-blumenprint-und-spitze-891072 · Damenmode → Apparel & Accessories > Clothing
-- kuhlmatte-fur-hunde-waschbar-stoff-623200 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- kleid-mit-karomuster-und-hoher-taille-784192 · Damenmode → Apparel & Accessories > Clothing
+- jacquard-spitze-v-ausschnitt-langarmbluse-406848 · Damenmode → Apparel & Accessories > Clothing
+- strickpullover-fur-hunde-und-katzen-041792 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- schurze-ohne-armel-aus-baumwolle-einfarbig-4aa9ea · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- herrenhemd-aus-baumwolle-solid-color-weiss-602700 · Herrenmode → Apparel & Accessories > Clothing
+- langarmliges-satin-top-mit-tiefem-v-ausschnitt-542656 · Damenmode → Apparel & Accessories > Clothing
 

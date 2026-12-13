@@ -634,3 +634,5 @@ gid://shopify/Product/16798273012103	Silber
 gid://shopify/Product/16798288904583	Braun
 gid://shopify/Product/16798290018695	Schwarz
 gid://shopify/Product/16798923882887	Rot
+gid://shopify/Product/16799741346183	Grün
+gid://shopify/Product/16799808291207	Silber
