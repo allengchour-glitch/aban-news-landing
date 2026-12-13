@@ -6612,3 +6612,5 @@ wasserdichte-smartwatch-mit-multi-sport-modus-579c10	gesetzt-2
 smartwatch-mit-personalisierbarem-zifferblatt-859ce9	gesetzt-4
 smartwatch-fur-kinder-mit-video-und-touch-6e1b49	gesetzt-5
 smartwatch-mit-herzfrequenz-schlafuberwachung-190049	gesetzt-4
+k60-bluetooth-smartwatch-mit-touchscreen-a0208a	gesetzt-4
+t6-robuste-smartwatch-1-3-zoll-7c037b	gesetzt-4
