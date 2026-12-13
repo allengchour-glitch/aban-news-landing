@@ -1,15 +1,15 @@
 {
  "trackingStatus": "Dispatched",
- "logisticName": "CJPacket Ordinary VIP",
+ "logisticName": "CJPacket EQ Sensitive",
  "routes": [
   {
    "acceptAddress": "CHINA",
-   "acceptTime": "2026-12-07 16:56:08",
+   "acceptTime": "2026-12-10 03:22:03",
    "remark": "Shipping Label Created"
   },
   {
    "acceptAddress": "",
-   "acceptTime": "2026-12-07 08:56:08",
+   "acceptTime": "2026-12-09 19:22:03",
    "remark": "Label created. Warehouse is processing this order. Please wait in patience."
   }
  ]

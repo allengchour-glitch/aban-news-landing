@@ -1,25 +1,10 @@
 {
- "stand": "13.12.2026 ~15:30 UTC",
+ "stand": "13.12.2026 ~17:45 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
    "hinweis": "Heute: CJ-Preisdifferenz (erledigt, versandt), Index-Links, Werbebudget freigeben, Mail an Lukas senden.",
    "items": [
-    {
-     "id": "cj_ticket_1056_1058",
-     "titel": "CJ-Ticket: LX1056 + LX1058 noch nicht versandt",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "Beide bezahlt (07./08.12.), Sendungsnummer da, aber noch nicht aus dem Lager. CJ-Support per Mail kann nichts prüfen und verlangt ein Ticket im Portal (nur mit deinem Login).",
-     "schritte": [
-      "https://cjdropshipping.com/mine/ticket öffnen, «New Ticket», Typ Bestellung/Versand.",
-      "Text unten einfügen und absenden."
-     ],
-     "einfuege": [
-      "Orders SD2612071559190661200 (LX1056, paid 2026-12-07) and SD2612080937590641300 (LX1058, paid 2026-12-08) are UNSHIPPED with tracking EQKPT8613703290YQ / EQKPT8613727880YQ but no outbound warehouse time after 5-6 days. Customers in Switzerland need them before Christmas. Please check the exact blocker (stock, variant, price difference) and dispatch now, or tell us immediately if they cannot ship."
-     ],
-     "danach": "Ich lese die CJ-Antwort und den API-Status (outWarehouseTime) täglich nach."
-    },
     {
      "id": "index_heute",
      "dynamisch": "index",
