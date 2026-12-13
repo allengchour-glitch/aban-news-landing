@@ -1,3 +1,7 @@
+# R453 · Galerie im Outfit-Helfer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Galerie und Preisprüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/03279395b00834c15d3a5fa614708cee9f4e2072/dropship/codex-social/antwort/GALERIE-ATELIER-20261213-R453.json). Im Entwurf Fotos antippen, zoomen und zu den Grössen wechseln. Das Theme und die Seite warten auf Freigabe. Vor dem Livegang alle 16 vorgemerkten Dateien einschliesslich der Hinweise zu Netzstecker und Wickel abgleichen und danach öffentlich prüfen.
+
 # R452 · Outfit-Helfer auf dem Handy, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Geprüfter Mobilentwurf und Dateihashes](https://github.com/allengchour-glitch/aban-news-landing/blob/34b0396a0854ad18c1ca03a3b332b07887582f08/dropship/codex-social/antwort/MOBIL-ATELIER-20261213-R452.json). Preise und Grössen pro Teil zentral wählen. 16 Dateien warten auf Freigabe. Vor dem Livegang Hinweise zu Netzstecker und Wickel abgleichen, Theme und Seite getrennt prüfen. Auf kleinen Geräten bis unter die Fotos scrollen und Cookie-Hinweis einbeziehen.
