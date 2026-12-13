@@ -19698,3 +19698,5 @@ intelligenter-handring-204224	1392049425391685632	7	7.19	ok	landeseite
 qs19-smart-armband-mit-gesundheitsmonitoring-235136	1371277545420492800	7	7.73	ok	landeseite
 dtx-smartwatch-1-78-hd-sport-alarm-356160	1370941663236722688	6	7.55	ok	landeseite
 smart-armband-fur-herzfrequenz-und-sport-065024	1370932855324151808	7	6.64	ok	landeseite
+lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lederarmband-im-literatur-stil-fur-samsung-s3-947392	1368805755024707584	16	5.02	ok	landeseite
