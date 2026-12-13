@@ -19742,3 +19742,4 @@ uberwachungsarmband	4D8CF606-067D-4C3F-B13E-F3C8F6238F77	7	9.37	ok	landeseite
 r3l-smartwatch-mit-touch-display-e3ec93	1FE873FC-B54B-4252-BF22-3C4598ED3647	7	7.19	ok	landeseite
 smart-armband-mit-integrierten-kopfhorern-13eeba	36504FCC-7837-4F03-B7DA-54447A8F7855	7	5.88	ok	landeseite
 led-drehlampe-wiederaufladbar-443520	1773552506241552384	7	9.01	ok	landeseite
+v19-smart-armband-mit-ppg-und-spo2	07C12653-55B7-4E3E-A596-B60E937DADC1	7	6.11	ok	landeseite
