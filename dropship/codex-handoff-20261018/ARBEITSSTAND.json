@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 447,
-  "updatedAt": "2026-12-13T13:49:03Z",
+  "revision": 448,
+  "updatedAt": "2026-12-13T14:15:29Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91732,5 +91732,22 @@
     "themeWrite": false,
     "metricoolWrite": false,
     "next": "Verkaufseinheit und genaue Farbzuordnung belegen. DE und FR separat kontrollieren. Keine Indexierungsänderung."
+  },
+  "addendum448": {
+    "run": "R448",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T14:15:29Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/cb29a5015d1384fdd5b224a07545e057c7fafaf4/dropship/codex-social/antwort/KAUFWEGE-FR-20261213-R448.json",
+    "frReplaced": 8,
+    "frAdded": 28,
+    "verifiedLinks": 17,
+    "variantsChecked": 4,
+    "themeWrite": false,
+    "metricoolWrite": false,
+    "next": "Freigabe für 37 Bildzuordnungen und zwei DE-Farbnamen prüfen. Rot ausgeschlossen. Stoffeinheit und Faser der Kratzsäule belegen."
   }
 }

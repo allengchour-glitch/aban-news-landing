@@ -1,3 +1,7 @@
+# R448 · Kaufwege FR, 13.12.2026
+
+- **SEO-KAUFWEG** · [Beleg und Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/cb29a5015d1384fdd5b224a07545e057c7fafaf4/dropship/codex-social/antwort/KAUFWEGE-FR-20261213-R448.json). Acht FR-Ersatztexte aus R447 öffentlich bestätigt. 17 Textziele und vier Produktseiten mit 28 neuen FR-Feldern geprüft. Vor Bildzuordnung und DE-Farbnamen die angefragte Zustimmung und den aktuellen Stand prüfen. Keine Zuordnung für Rot ohne Beleg. Verkaufseinheit von 15470075576705 und Material der Kratzsäule offen.
+
 # R447 · Einkaufswelten, 13.12.2026
 
 - **SEO-KAUFWEG** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b3ca67181f278db68f0641dad9f1ac70cd3d8047/dropship/codex-social/antwort/EINKAUFSWELTEN-20261213-R447.json). Fünf Hauptseiten mit 87 statt 85 Kachellinks pro Sprache, zehn Breiten und fünf Kaufwege geprüft. 86 neue FR-Felder öffentlich bestätigt, Indexierung unverändert. Acht Entwürfe für bestehende FR-Texte bleiben offen. Nächste Prüfung bei 15470075576705 zur Verkaufseinheit, bei 15413724676481 zur Farbzuordnung, bei 15465883763073 zum deutschen Optionswert.

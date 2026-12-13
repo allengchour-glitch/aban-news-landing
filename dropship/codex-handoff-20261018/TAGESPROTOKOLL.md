@@ -5134,3 +5134,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Offen | Acht FR-Ersatztexte vorbereitet. Angaben zu Stoff, Kleid und Shirt verglichen. | Bestätigung für bestehende Texte offen. CJ-Verifizierung verhindert Beleg für die Stoffeinheit. Kleid ohne Variantenbilder, DE-Shirtbezeichnung offen. |
 
 [LUXESTYLE_R447_EINKAUFSWELTEN_20261213]
+
+### 15.15 Uhr Zürich · R448 · Französische Kaufwege
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Rubriken | [Acht FR-Beschreibungen und Metatexte aus R447 ersetzt](https://github.com/allengchour-glitch/aban-news-landing/blob/cb29a5015d1384fdd5b224a07545e057c7fafaf4/dropship/codex-social/antwort/KAUFWEGE-FR-20261213-R448.json) und den irreführenden Kinderverweis aus dem Haustiertext entfernt. | Live. Alle 17 verbleibenden Textziele erreichbar. DE und Indexierung erhalten. |
+| Produktseiten | Vier verlinkte Artikel mit 28 FR-Feldern ergänzt und je eine Variante öffentlich geprüft. | Live. Vier CHF-Preise und aktive Warenkorbknöpfe bestätigt. Lokale Layoutprüfung auf acht FR-Seiten in vier Breiten. |
+| Varianten | Originalbilder gesichtet und zwei Farbnamen des Shirts verglichen. | 37 Bildzuordnungen und zwei Bezeichnungen als Entwurf. Kleid in Rot ausgenommen. Verkaufseinheit des Stoffs offen. |
+
+[LUXESTYLE_R448_KAUFWEGE_FR_20261213]
