@@ -19841,3 +19841,8 @@ diy-hakelset-fantasy-kapuzenmutze-616600	2607310908421617200	16	7.80	ok	landesei
 wasserfeste-volumen-mascara-638600	2607310921481639400	3	5.46	ok	landeseite
 weisse-leder-sneaker-mit-dicker-sohle-620800	2607311011491621800	16	21.30	ok	landeseite
 leder-sandalen-mit-klettverschluss-fur-herren-603800	2604270101231604300	16	13.43	ok	landeseite
+herren-leder-business-schuhe-mit-schnurung-627600	2608010326101628200	16	18.47	ok	landeseite
+business-casual-schuhe-mit-absatzerhohung-626400	2604210039591627000	16	18.66	ok	landeseite
+atmungsaktive-slip-on-loafers-fur-herren-614900	2604130150081615300	16	16.63	ok	landeseite
+vintage-lederimitat-herrenschuhe-611700	2604090643331612100	16	20.25	ok	landeseite
+high-heel-party-tanzschuhe-fur-herren-623300	2604090640561623800	16	19.98	ok	landeseite
