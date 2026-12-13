@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 21:44 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 23:01 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-10` · gemessen 766 · **267 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 221, teilweise: 32, keine: 14; Preisspanne > 2×: 66) · 1 CJ-Variante: 499 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-10` · gemessen 763 · **263 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 220, teilweise: 31, keine: 12; Preisspanne > 2×: 66) · 1 CJ-Variante: 500 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -51,7 +51,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Schmuckbeutel mit Wolkenmuster · 15 × 22 cm (`schmuckbeutel-mit-wolkenmuster-15-22-cm-612200`) | 33 | 16 | 3.01–4.3 | 19.90 | Butterfly Floral Pattern, Daisy beige base, Daisy On A Black Background, Fairy Tale |
 | Doppelseitiger Kaschmir-ähnlicher Schal mit Fransen (`doppelseitiger-kaschmir-ahnlicher-schal-mit-fr-207104`) | 33 | 20 | 3.26–3.26 | 16.90 | 01 Khaki-172x60CM, 02 Light Green-172x60CM, 03 Phantom Blue-172x60CM, 04 Golden Yellow-172x60CM |
 | Tragbarer Projektor (`tragbarer-projektor-d98986`) | 32 | 0 | 36.63–59.46 | 99.90 | Black-Android-US, Black-AI Android-UK, White-Basic class-AU, Black-AI Android-US |
-| Pullover-Schal aus Seidenbrokat (`pullover-schal-aus-seidenbrokat-615900`) | 31 | 17 | 2.02–2.02 | 16.90 | Style 1-110X110CM, Style 2-110X110CM, Style 3-110X110CM, Style 4-110X110CM |
 | Edelstahl-Armband für Herren (`edelstahl-armband-fur-herren-338784`) | 29 | 29 | 3.31–4.64 | 17.90 | Golden-10mm16.5cm, Golden-10mm18cm, Golden-15mm16.5cm, Golden-15mm18cm |
 | Futternapf aus Melamin mit Edelstahleinsatz (`futternapf-aus-melamin-mit-edelstahleinsatz-698176`) | 28 | 28 | 3.08–8.09 | 34.90 | S-White, S-Yellow, S-Orange, S-Black |
 | Massagepistole mit 4 Aufsätzen (`massagepistole-mit-4-aufsatzen-e7b240`) | 28 | 9 | 29.04–68.0 | 126.90 | Lemon yellow-Button-Box, EU-A2 lucid-EVA box, US-Black-EVA box, US-Carbon fiber-EVA box |
@@ -160,8 +159,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Edelstahl-Ring mit Gliederkette (`edelstahl-ring-mit-gliederkette-ba7839`) | 6 | 6 | 2.11–2.11 | 16.90 | Silver-US 13, Silver-US 12, Silver-US 8, Silver-US 11 |
 | Quadratisches Mikro-Intarsien-Zirkonium-Schnallenarmband (`quadratisches-mikro-intarsien-zirkonium-schnal-779904`) | 6 | 6 | 7.12–7.12 | 16.90 | Crystal white, Dark night black, Pomegranate red, Violet |
 | Quartz-Herrenuhr mit Datumsanzeige (`quartz-herrenuhr-mit-datumsanzeige-7c5cdd`) | 6 | 0 | 6.48–6.48 | 16.90 | 444 Black Disc Black Belt, 444 white disc black belt (box), 444 White Disk Dark Brown (Box), 444 Black Disk Light Brown (Box) |
-| Chiffon-Hijab-Schal aus Polyester, 70 × 170 cm (`chiffon-hijab-schal-aus-polyester-70-170-cm-515776`) | 6 | 6 | 2.28–2.28 | 16.90 | Black, Pink, Green, Champagne pink |
-| Winter Strick Schal aus Nylon (`winter-strick-schal-aus-nylon-729280`) | 6 | 6 | 2.67–3.57 | 16.90 | Grey-One size, Beige-One size, Black-One size, Red-One size |
+| Wasserbeständige Kopfhörer mit 10m Reichweite (`wasserbestandige-kopfhorer-mit-10m-reichweite-620300`) | 6 | 6 | 5.23–7.81 | 16.90 | Electroplated Black-Color Box Package, Electroplated Black-Version With Charging Case, Electroplating White-Color Box Package, Electroplating White-Version With Charging Case |
 | Zugseil-Set für Krafttraining · 1,4–2,5 m (`zugseil-set-fur-krafttraining-1-4-2-5-m-9a1c19`) | 5 | 5 | 7.32–27.0 | 90.90 | F054 10-2.5m, Suit-1.8m, F054 10-1.8m, F054 10-2m |
 | Herren-Quarzuhr, 48 mm, mit Kalender (`herren-quarzuhr-48-mm-mit-kalender-660480`) | 5 | 5 | 12.21–12.21 | 25.90 | Leather belt rose gold blue, Leather belt rose gold black, Belt silver blue, Belt silver black |
 | GaN Schnellladegerät Universal-Adapter Multi-Port USB (`gan-schnellladegerat-universal-adapter-multi-p-626000`) | 5 | 5 | 22.57–22.57 | 40.90 | Q16 TypeC Lightning-US, Q16 TypeC Lightning-EU, Q16 TypeC Lightning-UK, Q16 TypeC TypeC-US |
@@ -239,9 +237,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kuscheliges Bettkissen BZ22904 (`kuscheliges-bettkissen-bz22904-005952`) | 3 | 3 | 68.12–94.32 | 132.90 | BZ22904 48x48cm-Without core, BZ22904 48x48cm-With down core, BZ22904 48x48cm-With goose feather core |
 | Doppelfalten-Sticker Unsichtbare Natürliche Spitze (`doppelfalten-sticker-unsichtbare-naturliche-sp-614800`) | 3 | 3 | 2.28–2.28 | 16.90 | Crescent S Roll 120 Stickers, Crescent M Roll 120 Stickers, Olive M Roll 120 Stickers |
 | Kapsel-Lippenstift-Set in Veloursoptik (`kapsel-lippenstift-set-in-veloursoptik-273664`) | 3 | 3 | 3.18–9.22 | 20.90 | picture color, 3PCS, 2PCS |
-| UFO Sternenhimmel-Projektor Nachtlicht (`ufo-sternenhimmel-projektor-nachtlicht-8a4762`) | 3 | 0 | 6.23–6.23 | 20.90 | Green, White, Pink |
 | Delfin Nachtlicht mit Farbwechsel (`delfin-nachtlicht-mit-farbwechsel-171648`) | 3 | 3 | 5.76–12.6 | 31.90 | White-1PC, White1-1PC, White-2PCS |
-| Tragbare LED-Schreibtischlampe mit USB-Stromversorgung (`tragbare-led-schreibtischlampe-mit-usb-stromve-3ab75b`) | 3 | 0 | 4.62–4.62 | 16.90 | Grey, Orange, Green |
 | Panda-Umarmung kleine LED-Nachtlampe (`panda-umarmung-kleine-led-nachtlampe-619400`) | 3 | 3 | 4.02–4.86 | 16.90 | Chinese Version-Panda Hug, Chinese Version-Panda Group, English Version-Panda Hug |
 | Spülschüssel mit Sieb und Deckel, 28 cm, 3-teilig (`spulschussel-mit-sieb-und-deckel-28-cm-3-teili-7c3566`) | 2 | 2 | 3.07–8.13 | 26.90 | Sliver-2pcs Set, Silver-3 piece set |
 | Hip Hop Metallic Wassertröpfchen Armband (`hip-hop-metallic-wassertropfchen-armband-619200`) | 2 | 2 | 2.11–2.46 | 16.90 | JDBW2403014, JDBW2403014 S |
@@ -272,4 +268,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 6-Stück Lippenstift-Set mit Perlen-Velvet · 6 Stück (`6-stuck-lippenstift-set-mit-perlen-velvet-6-st-609300`) | 2 | 2 | 2.37–2.37 | 16.90 | Type A, Type B |
 | Titaniumstahl-Gold-Glanzarmband mit Zirkon (`titaniumstahl-gold-glanzarmband-mit-zirkon-230656`) | 2 | 2 | 4.19–4.7 | 16.90 | JDB2306002, JDB2306002 S |
 | Facial Steamer Nano Spray – 14x20x13,5 cm (`facial-steamer-nano-spray-14x20x13-5-cm-550400`) | 2 | 2 | 29.64–29.64 | 61.90 | Gold-US, Pink-US |
-| LED-Wandlicht für Hotelzimmer, drehbar (`led-wandlicht-fur-hotelzimmer-drehbar-881856`) | 2 | 2 | 8.45–8.45 | 33.90 | Black-7W, White-7W |
+| Brosche mit goldplattiertem Vogel-Mosaik (`brosche-mit-goldplattiertem-vogel-mosaik-422400`) | 2 | 2 | 13.04–13.04 | 21.90 | Light Blue, Pink |

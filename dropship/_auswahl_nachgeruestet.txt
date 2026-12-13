@@ -4964,3 +4964,4 @@
 16800588431751	Farbe:6:6	2026-12-13	winter-strick-schal-aus-nylon-729280
 16800586236295	Modell:31:31	2026-12-13	pullover-schal-aus-seidenbrokat-615900
 16800585056647	Farbe:6:6	2026-12-13	chiffon-hijab-schal-aus-polyester-70-170-cm-515776
+16800778617223	Farbe:2:2	2026-12-13	brosche-mit-goldplattiertem-vogel-mosaik-422400

@@ -19869,3 +19869,9 @@ britische-stiefeletten-aus-leder-mit-reissvers-609200	2603060913161609600	16	25.
 business-lederstiefel-mit-runder-kappe-618000	2603060859581618500	16	15.83	ok	landeseite
 business-casual-stiefeletten-628200	2603060853521628700	16	21.30	ok	landeseite
 bestickte-knochelhohe-martin-boots-fur-herren-623900	2603060845311624300	16	20.51	ok	landeseite
+herren-leder-business-schuhe-mit-spitzer-zehen-639600	2603060601171630000	16	19.32	ok	landeseite
+kabelloses-kragenmikrofon-874944	1737366708282732544	7	8.02	ok	landeseite
+kondensatormikrofon-791232	1619268722521288704	16	5.78	ok	landeseite
+kabelloses-ansteckmikrofon-mit-bluetooth-rausc-880320	1602951395655823360	7	7.19	ok	landeseite
+kabelloses-handmikrofon-fur-gesang-und-sprache-942016	1602929041097633792	16	7.84	ok	landeseite
+usb-gaming-mikrofon-fur-laptop-067456	1601444758105370624	16	9.47	ok	landeseite
