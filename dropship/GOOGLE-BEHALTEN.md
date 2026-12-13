@@ -1,12 +1,11 @@
-# Google behalten — Stand 2026-12-11 15:24 UTC
+# Google behalten — Stand 2026-12-13 06:19 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**214 Produkte sollen das Tag tragen** (Google-Besuch 214, Anlass 0) · neu 4 · weg 2 · nicht getaggt wegen Hausregel/Status 33 · Rückkehr offen (nicht auf Google, im Manifest): 14 · geschrieben
+**217 Produkte sollen das Tag tragen** (Google-Besuch 217, Anlass 0) · neu 5 · weg 2 · nicht getaggt wegen Hausregel/Status 32 · Rückkehr offen (nicht auf Google, im Manifest): 16 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
-- `2-in-1-wendegurtel-fur-damen-236417`: nicht aktiv
 - `22-teiliges-leder-nahset-fur-lederarbeiten-105857`: nicht aktiv
 - `bunte-tierpfoten-cosplay-handschuhe-611600`: Hausregel: Kostüm im Titel («Cosplay»)
 - `damenuhr-bellevue-b39-35-mm-295895`: nicht aktiv
@@ -56,7 +55,9 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `herren-cargo-hose-mit-bandeln-und-grossen-tasc-613600`
 - `herren-hemd-mit-vier-wege-stretch-und-polka-do-606200`
 - `herren-winterstiefel-mit-reissverschluss-309632`
+- `kabellose-funkmaus-im-camaro-design-501952`
 - `kabelloser-mini-entsafter-fur-fruchte-gemuse-545600`
+- `kurzarmhemd-aus-baumwoll-leinen-mix-im-ethno-s-635100`
 - `led-wasserwellen-projektionsleuchte-677504`
 - `weihnachts-print-hoodie-mit-glitzer-608700`
 - `xxl-hoodie-decke-mit-taschen-fur-sie-ihn-059264`
