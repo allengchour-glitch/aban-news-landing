@@ -19751,3 +19751,5 @@ game-card-schutzbox-372992	1600888026480259072	16	5.23	ok	landeseite
 herren-handtasche-aus-vollnarbigem-leder-625800	2607041400571626600	16	21.83	ok	landeseite
 leichte-wasserdichte-hufttasche-fur-outdoor-624100	2605260634181624700	16	5.74	ok	landeseite
 leichtes-strandzelt-fur-2-3-personen-619500	2607140840041610500	16	13.96	ok	landeseite
+kabelloses-lavalier-mikrofon-622600	2408160340351622800	7	7.82	ok	landeseite
+kabelloses-mikrofon-609400	2406240458091609600	7	6.82	ok	landeseite

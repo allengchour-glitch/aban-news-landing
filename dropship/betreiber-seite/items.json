@@ -1,5 +1,5 @@
 {
-  "stand": "13.12.2026 ~21:40 UTC",
+  "stand": "13.12.2026 ~22:30 UTC",
   "gruppen": [
     {
       "titel": "Jetzt",
@@ -15,6 +15,20 @@
             "Shopify-Admin → Apps → «Google & YouTube» → Einstellungen → Conversion-Tracking → «Verbinden/Aktivieren» (nur diesen einen Weg)."
           ],
           "danach": "Die Sitzung prüft in Google Ads, ob die Aktion «Kauf» Daten bekommt."
+        },
+        {
+          "id": "schmuckzone_lizenz",
+          "titel": "Schmuckzone: Bildlizenz kaufen (EUR 71.40 einmalig)",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "warum": "GALLAY verbietet das Kopieren von Bildern und Texten ohne Lizenz (droht mit rechtlichen Schritten). Mit der Lizenz gibt es alle Produkte als CSV (Bilder, Texte, Bestand stündlich) über csv4you.com – damit übernehme ich den ganzen Modeschmuck automatisch.",
+          "schritte": [
+            "schmuckzone.de einloggen → Service «Bilderservice» → Bildlizenz in den Warenkorb → bestellen (Vorkasse) und überweisen.",
+            "Auf csv4you.com mit info@luxestyle.ch ein Konto anlegen (falls GALLAY nicht selbst eines schickt).",
+            "Mir schreiben «lizenz bezahlt» – ab Freischaltung (bis 24 h) importiere ich."
+          ],
+          "einfuege": [],
+          "danach": "Ich lade die Modeschmuck-CSV, lege nur Ware an, die in die Schweiz darf (kein Gold/Silber), mit Bestand und Preis über Mindestgewinn."
         },
         {
           "id": "index_heute",

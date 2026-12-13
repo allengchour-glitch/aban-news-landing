@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 💍 Schmuckzone «alle artikel in shop»: BLOCKER Bildlizenz
+Login klappt (Kdn 46847). Seiten tragen Copyright-Hinweis (Kopieren von Bildern/Texten ohne schriftliche Einwilligung → rechtliche Schritte). Offizieller Weg: Bildlizenz EUR 71.40 einmalig inkl. MWST (Shop-Bestellung, Vorkasse) → CSV4you-Zugang (Modeschmuck DE/EN täglich, Bestand stündlich, Bildlinks). NICHT scrapen. Produktseite liefert sonst: EK netto (z. B. 3.60/3.24 EUR), EAN, Mass, Gewicht, Bestand, GPSR-Hersteller. Klickliste-Karte schmuckzone_lizenz. Import erst nach Freischaltung, nur Modeschmuck.
+
 ## 2026-12-13 💍 Neuer Lieferant GALLAY / schmuckzone.de (Betreiber «schmuckzone mail gekommen, erledige merke das alles»)
 Konto angelegt (Vorkasse), Zugang steht nur in der Registrierungsmail (Zoho, 13.12.) + /tmp/schmuckzone_env.sh. CH-Dropshipping: NUR Modeschmuck (kein Gold/Silber, Zoll), Warenpost Int. Premium EUR 6.60 bis EUR 30 Warenwert, sonst DHL EUR 24; Einfuhrabgaben trägt die Kundin; Modeschmuck ohne Rücknahme; Vorkasse je Bestellung (Bank = Betreiber). Volltext dropship/LIEFERANT-SCHMUCKZONE-1312.md. Kein Import ohne Betreiber-Wort. Ebenfalls 13.12.: Konto bei Shirtee.Cloud (POD) angelegt, wartet auf E-Mail-Bestätigung.
 
