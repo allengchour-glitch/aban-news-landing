@@ -5083,3 +5083,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Grössenwahl | Lokale DE/FR-Vorschau mit 25 Varianten, 50 Sprachkombinationen und 20 Auswahltests erstellt. | Nur Norwegermuster mit belegten Massen. Kein Theme-Eingriff. Stückzahl der Weihnachtsstrümpfe bei CJ offen, Angebot unverändert. |
 
 [LUXESTYLE_R442_ADAPTER_20261213]
+
+### R443 · Manuelle Prüfung vom 13.12. um 13.26 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Pinterest | [Öffentliche Importe und Metricool](https://github.com/allengchour-glitch/aban-news-landing/blob/3f6981e0f3d3da0d4a1d5da6d270dc9a5bf51165/dropship/codex-social/antwort/PINTEREST-SUCHE-20261213-R443.json) getrennt geprüft. | Zwei Importe von Instagram. Beide Produkte auf /ig in DE und FR ganz vorne. Metricool heute nur Instagram 08.52 Uhr bestätigt. Kein weiterer sichtbarer Termin bis 20.12. Keine eigene Publikation. |
+| Social | Heutigen Choker gegen Shopify geprüft. | Aktuell rueckhol-0907, keine neue Ausspielung. Zwei lokale Vorschläge für die Sperrprüfung, 60 Offline-Tests bestanden. Kein Deployment. |
+| Geschenke | 30 fehlende FR-Felder ergänzt. Alle sieben Varianten von Lampe und Heizdecke öffentlich in DE und FR geprüft. | Zwei direkte Farblinks live. 5 von 24 Titeln französisch. Gewicht der Decke offen. |
+| Mobile Suche | Newsletter und Hilfehinweis im lokalen Test für Suchseiten angepasst. Kartenbilder im Modell geprüft und 14 Taschenvarianten mit den Fotos verglichen. | Erstes Produktbild im Test bedienbar. Keine Änderung am aktiven Theme oder an Taschennamen. |
+
+[LUXESTYLE_R443_PINTEREST_20261213]

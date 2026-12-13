@@ -1,3 +1,8 @@
+# R443 · Pinterest und Suche, 13.12.2026
+
+- **LUXE_AUTONOM_1212 / SOCIAL_WACHSTUM_1212** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/3f6981e0f3d3da0d4a1d5da6d270dc9a5bf51165/dropship/codex-social/antwort/PINTEREST-SUCHE-20261213-R443.json). Zwei Importe ohne direkten Produktlink. In Metricool ist heute bisher nur Instagram 465980155 bestätigt. Choker aktuell mit rueckhol-0907 gesperrt. Bis 20.12. keine weiteren sichtbaren Termine. Vorlauf endet im Oktober. Vor dem nächsten direkten Pin Rechte, Freigabe, Register und Kalender gegenprüfen. Keine neue Messung oder Ausspielung.
+- **SEO-KAUFWEG** · 30 französische Felder auf den ersten zwei Geschenkkarten ergänzt und zurückgelesen. 7 Varianten in beiden Sprachen bestätigt. Suche, Kartenauswahl und Social-Sperren nur lokal getestet. Weiter mit einer echten Theme-Vorschau und Abklärung der widersprüchlichen Gewichtsangaben bei der Heizdecke. Offene Punkte aus R442 bleiben erhalten.
+
 # R442 · Reiseadapter und Hundepullover, 13.12.2026
 
 - **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/102cc55e9628ff61826b53de203b4338338d5895/dropship/codex-social/antwort/BIO-ADAPTER-20261213-R442.json). 16767468929415 aus Reel 459127814 steht nach dem Kühler auf Platz 10 im Bio-Regal. Alle vier Kurzlinks geprüft. 34 FR-Felder ergänzt. 26 Varianten geprüft. Die Grössenwahl für 16605072458119 und 16611936010631 ist lokal. Keine Masse zwischen Modellen übertragen.

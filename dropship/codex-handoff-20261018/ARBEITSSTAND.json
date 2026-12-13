@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 442,
-  "updatedAt": "2026-12-13T12:00:03Z",
+  "revision": 443,
+  "updatedAt": "2026-12-13T12:26:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91616,5 +91616,31 @@
     "checkedVariants": 26,
     "guide": "local_only",
     "nextStep": "Packungsinhalt je CJ-SKU zum Weihnachtsstrumpf vor weiterer Bewerbung prüfen. Beim Bärenmotiv keine Grössen in cm belegt. Bestätigung für R441 Geschirr bleibt offen."
+  },
+  "addendum443": {
+    "run": "R443",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T12:26:41Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG",
+      "LUXE_AUTONOM_1212",
+      "SOCIAL_WACHSTUM_1212"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/3f6981e0f3d3da0d4a1d5da6d270dc9a5bf51165/dropship/codex-social/antwort/PINTEREST-SUCHE-20261213-R443.json",
+    "productIds": [
+      "16744892563847",
+      "15454161994113"
+    ],
+    "addedFR": 30,
+    "checkedVariants": 7,
+    "instagramUUID": "4268474899685130720",
+    "importedPins": [
+      "https://www.pinterest.com/pin/1111333645587985438/",
+      "https://www.pinterest.com/pin/1111333645587984679/"
+    ],
+    "newPosts": false,
+    "theme": "local_only",
+    "nextStep": "Bildrechte und Register vor direktem Pin prüfen. Geschenkkarten sowie Suche in Vorschau testen."
   }
 }
