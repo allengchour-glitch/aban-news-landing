@@ -2702,3 +2702,21 @@ gid://shopify/Product/15495240286593	ok	3-in-1 Magnetisches Wireless Ladegerät
 gid://shopify/Product/15503283716481	ok	Magnetische Kugel-Armbanduhr im Ethno-Stil
 gid://shopify/Product/15516197486977	ok	Magnetisches Edelstahl-Armband für Apple Watch
 gid://shopify/Product/15523828302209	nicht-versendbar	Magnetischer Mesh-Regal für Sojasauce
+gid://shopify/Product/16617607856519	ok	Magnetisches 3-in-1-Ladegerät – faltbar
+gid://shopify/Product/15447572513153	ok	Prusa Mini Magnetisches Heizbett mit PEI-Platte
+gid://shopify/Product/15448826315137	nicht-versendbar	Foliage Silence Eau de Parfum 50ml
+gid://shopify/Product/15450855932289	ok	Magnetische Nackenhalterung für Smartphones
+gid://shopify/Product/15454106386817	ok	Glättungskamm mit Haarpflege-Öl
+gid://shopify/Product/15479467934081	ok	Nackenhalterung für Smartphones mit Magnetverschluss
+gid://shopify/Product/15493085069697	ok	Magnetischer Selfie Stick für Top-Down Aufnahmen
+gid://shopify/Product/15493777785217	ok	Nano Spray Auto-Duftmaschine
+gid://shopify/Product/15495319093633	ok	3-in-1 magnetisches Wireless-Ladegerät mit Nachtlicht
+gid://shopify/Product/15496530723201	ok	TYME 3-in-1 Spray-Glätteisen & Lockenstab
+gid://shopify/Product/15499725341057	ok	Magnetische Dreifach-Ladestation
+gid://shopify/Product/15499781800321	ok	Aromatherapie-Öl-Vernebler
+gid://shopify/Product/15501076726145	ok	Magnetischer Messerhalter aus Akazienholz, wandmontiert
+gid://shopify/Product/15524096737665	ok	3-in-1 Magnetischer kabelloser Ladegerät
+gid://shopify/Product/16609705755015	nicht-versendbar	Aluminium-Legierung Magnet-Lehrtafel 45 × 30,5 cm
+gid://shopify/Product/16614844432775	ok	Magnetisches Bauklötzchen-Set für Mädchen
+gid://shopify/Product/15495142375809	ok	S6 Magnetisches 3-in-1 Auto-Wireless-Ladegerät
+gid://shopify/Product/15496384184705	ok	Kabelloses Mini-Ladegerät, magnetisch, 15W
