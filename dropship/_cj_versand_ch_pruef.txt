@@ -19788,3 +19788,5 @@ kondensator-mikrofon-fur-computer-und-mobilger-698560	1632313067960807424	16	8.1
 usb-kondensatormikrofon-fur-desktop-notebook-153472	1632310482717650944	16	23.67	ok	landeseite
 usb-kondensator-mikrofon-mit-stativ-058304	1632308236596555776	16	10.55	ok	landeseite
 maono-shunk-pm320-live-mikrofon-set-521984	1632305911555436544	16	25.78	ok	landeseite
+kmc-45-lautsprechermikrofon-mit-headset-anschl-208064	1629369522664779776	16	6.76	ok	landeseite
+mikrofon-pop-schutz-netz-975104	1625307006653444096	16	6.69	ok	landeseite

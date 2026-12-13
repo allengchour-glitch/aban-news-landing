@@ -6609,3 +6609,4 @@ echtleder-armband-fur-smartwatch-44bfbb	gesetzt-2
 smartwatch-m6-mit-tws-headset-kombination-db37a9	gesetzt-6
 smartwatch-mit-korpertemperaturmessung-0063d9	gesetzt-4
 wasserdichte-smartwatch-mit-multi-sport-modus-579c10	gesetzt-2
+smartwatch-mit-personalisierbarem-zifferblatt-859ce9	gesetzt-4
