@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T19:32:21Z",
+ "stand": "2026-12-13T19:00:28Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,67 +18,67 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Neues KI-Modell von Deepmind: Wie Googles Alphafold die Kommunikation in unseren Zellen kartiert",
-   "u": "https://t3n.de/news/alphafold-kinome-google-deepmind-zellsignale-1778414/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-12T19:07:55Z",
-   "s": "Die räumliche Form von Millionen Proteinen ist in wissenschaftlichen Datenbanken heute bereits erfasst. Welches Molekül diese Bausteine im Gewebe gezielt aktiviert oder bremst, ist an fast allen bekan…",
+   "t": "Kyiv 2027: Ukrainer baut Strategiespiel mit Claude Code",
+   "u": "https://www.heise.de/news/Bei-Kyiv-2027-verteidigt-man-die-ukrainische-Hauptstadt-Spiel-entstand-mit-KI-11558753.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-13T16:57:00Z",
+   "s": "Ein Kiewer Entwickler hat in nur 25 Tagen ein Strategiespiel gebaut, in dem man die Stadt vor Luftangriffen schützen muss. Die gehören auch zu seinem Alltag.",
    "sprache": "de"
   },
   {
-   "t": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
-   "u": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+   "t": "US-Medien: OpenAI verfehlt Umsatzziele und will schneller an die Börse",
+   "u": "https://www.heise.de/news/US-Medien-OpenAI-verfehlt-Umsatzziele-und-will-schneller-an-die-Boerse-11558763.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-13T16:39:00Z",
+   "s": "Quellen verschiedener US-Medien geben an, dass OpenAI seine internen Ziele bisher verfehlt und dennoch bald den Börsengang plant.",
+   "sprache": "de"
+  },
+  {
+   "t": "There’s more to the AI viking slop that’s circulating the internet",
+   "u": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
    "q": "TechCrunch AI",
-   "d": "2026-12-12T18:00:00Z",
-   "s": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure A…",
+   "d": "2026-12-13T16:00:00Z",
+   "s": "These videos echo Viking-inspired imagery that lingers around far-right political movements.",
    "sprache": "en"
   },
   {
-   "t": "OpenAI reportedly sees major revenue slowdown",
-   "u": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+   "t": "FOBO: Warum viele Angst vor KI haben – und was du dagegen tun kannst",
+   "u": "https://t3n.de/news/fobo-angst-ki-jobverlust-tipps-1776096/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-13T15:10:00Z",
+   "s": "Viele Mitarbeitende befürchten, durch KI auf der Arbeit ersetzt zu werden. Warum diese Angst vielschichtiger ist, als man zunächst denkt, und wie man ihr begegnweiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+   "u": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
    "q": "TechCrunch AI",
-   "d": "2026-12-12T17:27:55Z",
-   "s": "OpenAI reportedly missed most of its revenue targets in November.",
+   "d": "2026-12-13T15:00:00Z",
+   "s": "Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks.",
    "sprache": "en"
   },
   {
-   "t": "ChatGPT bleibt in China gesperrt – OpenAI gründet dort trotzdem eine Firma",
-   "u": "https://t3n.de/news/openai-china-tochter-shanghai-hardware-1778404/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "KI entwickelt eigene Sprache: Microsoft warnt vor Kontrollverlust",
+   "u": "https://t3n.de/news/microsoft-warnt-ki-kontrollverlust-1777635/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-12T15:28:02Z",
-   "s": "OpenAI hält seine KI-Dienste seit Jahren von einem der größten Märkte der Welt fern und wirbt in Washington für noch mehr Abstand. Ein Eintrag in einem Firmenregister zeigt jetzt, dass diese Linie an …",
+   "d": "2026-12-13T13:30:00Z",
+   "s": "Muss die KI‑Entwicklung gebremst und stärker reguliert werden? Das fordert jetzt Microsoft, nachdem es mehrere Sicherheitsvorfälle in den vergangenen Monaten gab und KI-Tools sogar miteinander kommuni…",
    "sprache": "de"
   },
   {
-   "t": "GPT-6.3 Astra: Astra hört zu und denkt länger nach",
-   "u": "https://www.golem.de/news/gpt-6-3-astra-astra-hoert-zu-und-denkt-laenger-nach-2612-216310.html",
+   "t": "IPO: OpenAI könnte Anfang 2027 an die Börse gehen",
+   "u": "https://www.golem.de/news/ipo-openai-koennte-anfang-2027-an-die-boerse-gehen-2612-216324.html",
    "q": "Golem",
-   "d": "2026-12-12T10:29:02Z",
-   "s": "OpenAIs neues Modell GPT-6.3 Astra soll Audio und Video besser verstehen und technische Arbeiten erleichtern. (OpenAI, KI)",
+   "d": "2026-12-13T12:35:02Z",
+   "s": "Nach Zögern versucht OpenAI wohl, so schnell wie möglich auch an die Börse zu kommen. Anlass könnte der Erfolg von Anthropic sein. (OpenAI, Börse)",
    "sprache": "de"
   },
   {
-   "t": "GPT-6.3 Astra: OpenAI wirbt vor allem mit niedrigeren Kosten pro Aufgabe",
-   "u": "https://www.heise.de/news/GPT-6-3-Astra-OpenAI-wirbt-vor-allem-mit-niedrigeren-Kosten-pro-Aufgabe-11558434.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-12T09:42:00Z",
-   "s": "OpenAIs neues Spitzenmodell soll bei Terminal-Bench vorn liegen und pro Aufgabe deutlich weniger kosten. Externe Zahlen relativieren den Kostenvorteil.",
-   "sprache": "de"
-  },
-  {
-   "t": "(g+) Agentic Coding: Erst Rausch, dann Rechnung",
-   "u": "https://www.golem.de/news/agentic-coding-erst-rausch-dann-rechnung-2612-216289.html",
+   "t": "Huawei-VP: China plant für 2027 KI-Modelle mit zehn Billionen Parametern",
+   "u": "https://www.golem.de/news/huawei-vp-china-plant-fuer-2027-ki-modelle-mit-zehn-billionen-parametern-2612-216323.html",
    "q": "Golem",
-   "d": "2026-12-12T09:00:01Z",
-   "s": "20 Kundenprojekte, Agenten in jeder Pipeline: Die Zeit, die beim Schreiben von Code frei wird, taucht beim Prüfen wieder auf. Was von Agentic Coding übrig bleibt, wenn der Lärm aus den Timelines versc…",
-   "sprache": "de"
-  },
-  {
-   "t": "Getty verliert, Banana schichtet, Roman staunt – Fotonews der Woche 50/26",
-   "u": "https://www.heise.de/news/Getty-verliert-Banana-schichtet-Roman-staunt-Fotonews-der-Woche-50-26-11557935.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-12T09:00:00Z",
-   "s": "Getty scheitert in London erneut an Stability AI, Nano Banana 3 lernt Ebenen, Canon wehrt KI-Vorwürfe ab – und NASAs Roman liefert erste Gigapixel.",
+   "d": "2026-12-13T11:47:01Z",
+   "s": "Auch ohne Nvidia-Hardware sollen chinesische KI-Entwickler den Anschluss zu den USA halten - mit Servern von Huawei. (KI, Nvidia)",
    "sprache": "de"
   },
   {
