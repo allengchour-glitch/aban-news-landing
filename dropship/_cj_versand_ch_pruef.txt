@@ -19603,3 +19603,13 @@ bequeme-sandalen-mit-lochmuster-603700	2607080111471604600	16	11.92	ok	landeseit
 wasserdichter-bluetooth-lautsprecher-fur-bad-666048	1790659992161357824	7	8.83	ok	landeseite
 kabelloses-bluetooth-mikrofon-mit-rauschunterd-025088	1787419070292299776	7	6.07	ok	landeseite
 portables-bluetooth-audio-mit-kabellosem-mikro-654656	1784048013464317952	7	12.89	ok	landeseite
+1-6-zoll-lcd-display-fur-cpu-informationen-134272	1416158141460123648	16	5.47	ok	landeseite
+4-in-1-multi-funktions-kartenleser-88a2a4	0E92CFB6-6084-449E-BF1B-696590F03689	16	5.23	ok	landeseite
+hohenverstarkende-sneaker-629900	2607231151081620600	16	17.42	ok	landeseite
+weissrauschen-schlafhilfe-391936	1777321291536666624	7	8.83	ok	landeseite
+bluetooth-ubersetzungs-kopfhorer-625536	1769299254473928704	7	6.64	ok	landeseite
+business-casual-boots-fur-herren-605000	2511110749451605200	16	18.66	ok	landeseite
+fingerabdruck-vorhangeschloss-mit-app-269888	1768595929306767360	7	7.19	ok	landeseite
+pla-filament-fur-3d-drucker-und-3d-stifte-0b5f93	02DD216A-A547-48DE-AA31-C39F6BD0F089	16	22.61	ok	landeseite
+herren-retro-arbeitsstiefel-634300	2511110603371634500	16	18.66	ok	landeseite
+wasserdichte-smartwatch-mit-mp3-player-369792	1403210220532011008	7	5.73	ok	landeseite
