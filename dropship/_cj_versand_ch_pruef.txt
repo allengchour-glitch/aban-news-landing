@@ -19725,3 +19725,9 @@ magnetische-handy-kamerahilfe-moca-arco-608700	2606031256421609300	7	10.64	ok	la
 smart-armband-791808	1397361771714580480	7	7.19	ok	landeseite
 bluetooth-headset-armband-0103e8	4915457C-B969-4B52-8A2C-AE95C2126EFD	7	5.73	ok	landeseite
 sportliches-fitness-armband-f10e9b	51345CB7-B322-4F04-A365-7096F69259EB	7	6.82	ok	landeseite
+wasserdichtes-smart-armband-a7e068	C8BF2357-729D-47A2-87BF-C7DAC62EABA3	7	5.55	ok	landeseite
+s20-smart-armband-fur-schlaf-tracking-264ff2	188F468F-5472-4811-9F37-EF5B16556BEF	7	7.42	ok	landeseite
+wasserdichtes-sport-armband-mit-farbdisplay-317462	1CD88AE5-10DB-4242-9AA2-516748DBA1F4	7	6.64	ok	landeseite
+g26t-smart-armband-mit-temperaturmessung-29915a	418514E6-6127-44AD-931A-C1ABF8F26A29	7	6.72	ok	landeseite
+silikon-desinfektionsarmband-482c23	1377978913527042048	16	5.12	ok	landeseite
+lern-timer-fur-kuche-und-studium-617500	2409130251321617800	7	5.66	ok	landeseite
