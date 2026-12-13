@@ -718,3 +718,5 @@
 2026-12-11T17:54:04.364Z	luxe-epic-hybrid.wav	32	allgemein	cjreel-1562065404334452736	stimme:nein	anteil
 2026-12-12T08:17:35.795Z	luxe-adventure-uplift.wav	45.12	kinder	cjreel-1512084357622804480	stimme:nein	anteil
 2026-12-13T08:14:16.469Z	luxe-epic-sport.wav	44.9	gadget	cjreel-297F1763-6FB3-4572-B819-09D45641B0DA	stimme:nein	anteil
+2026-12-13T15:37:44.000Z	luxe-epic-spielerisch.wav	22.29	allgemein	bildreel-schmetterlingsbrosche-aus-kupfer-6f8e38	stimme:nein	fehler	quelle:bild
+2026-12-13T15:39:15.000Z	luxe-epic-glamour.wav	1.98	schmuck	bildreel-goldfarbenes-rundarmband-mit-echten-perlen-badeed	stimme:nein	anteil	quelle:bild
