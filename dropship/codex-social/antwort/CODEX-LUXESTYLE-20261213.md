@@ -15,3 +15,24 @@
 - Tagesabruf Pinterest am 13.12. schon erfolgt. Die beiden Pin-Entwürfe sind ohne Rechtebeleg und vollständige Publikationshistorie offen. Kein neuer Termin. Lokaler Linktest ohne Deployment.
 
 [LUXESTYLE_R434_PINTEREST_20261213]
+
+## R435 · Bio-Links und französische Produktseiten
+
+- [Zuordnung aller 15 Instagram-Importe, Produktfotos, geprüfte Pfade und Sperrgründe](BIO-20261213-R435.json). Die verlinkte manuelle Kollektion 756379189639 enthält neu 52 Produkte. Nur Neuzugänge eingeordnet. Adapter Platz 3, LED-Lichtband 4, Luvo 7. Alte 49 in unveränderter Reihenfolge, Bürstenlink erhalten. Alle drei über /ig, /fr/ig, /tt und /fr/tt bis zur kaufbaren Auswahl geprüft.
+- Für die drei Ziele und die Mütze 56 FR-Felder ergänzt, 11 Varianten und deren Preise geprüft. Bei der Mütze sind zwei Farben ungeklärt, beim Wasserhahn-Adapter widersprechen sich DE-Text und Foto zur Akkulaufzeit. Bestehende DE-Felder nicht geändert.
+- Alle 15 Pinterest-Importe führen unverändert zu Instagram. Vier der zugehörigen Artikel stehen jetzt im Bio-Regal. Die übrigen elf nur einzeln und nach Prüfung bearbeiten. Keine Änderung an veröffentlichten Pins, Konten, Publisher oder Zeitplan. Keine Buchung, keine Käuferzuordnung. Tagesdaten von R434 benutzt.
+
+[LUXESTYLE_R435_BIO_20261213]
+
+## R436 · Shop-App und französische Auswahl
+
+- Nur im Vertriebskanal Shop 301971014017 sind [Hundepullover](https://shop.com/m/58drqct2j3/collections/761693602183/hundepullover) und [Geschenke unter CHF 20](https://shop.com/m/58drqct2j3/collections/761693634951/geschenke-unter-chf-20) neu veröffentlicht. Zwei manuelle Kollektionen mit 2 und 4 Produkten, alle bereits auf Shop. Die 19 Geschenkvarianten kosteten CHF 14.90 bis 19.90. Vor weiterem Einsatz Preise erneut prüfen.
+- Auf Shop.com beide Sprachen und zwölf direkte Kartenlinks bis zum Variantenbild, Preis und Kaufknopf geprüft. Vier FR-Angaben an Kollektionen, weitere 31 bei Gesichtskissen und Pfanne. Beide Titel jetzt auch auf dem französischen Profil. [Details und URLs](SHOP-20261213-R436.json).
+- Suche auf Shop.com bestätigt. Die vier hervorgehobenen Karten sind gleich geblieben. Keine native Platzierung behaupten. Die drei lesbaren Shopify-Menüs sind kein separater Shop-Editor. Keine Theme- oder Kontoeinstellung geändert.
+- Bei der DE-Pfanne 15520407650689 nennt der Lieferumfang pauschal einen Deckel. Bei der Lampe 16797819765127 widerspricht Bild 7 dem Text. Aus Licht & Wohnen herausgelassen. Überschreiben der beiden DE-Texte angefragt und ausstehend. Keine weiteren Posts, Käufe oder Budgetänderungen.
+
+## R437 · Produktwahl im Shop-Profil
+
+- [Prüfbelege](SHOP-FR-20261213-R437.json). Auf der französischen Shop.com-Seite alle neun zuvor deutschen Titel unter den 30 sichtbaren Produkten auf Französisch bestätigt. Alle neun Karten bis zum Foto, CHF-Preis und Kaufknopf geprüft. Insgesamt 221 fehlende FR-Felder bei zwölf Produkten ergänzt, darunter 94 Bildbeschreibungen. 57 Varianten geprüft. Weihrauch und Bergamotte nicht kaufbar.
+- [Beauty & Ordnung](https://shop.com/m/58drqct2j3/collections/757437563271/beauty-ordnung) mit dem Wand-Organizer 16778340270471 von zwei auf drei Produkte erweitert. Alle drei Farben auf DE und FR bestätigt, je CHF 41.90. Keine neuen Vertriebskanäle. Das Drehmodell mit unklarem Schubfach nicht aufgenommen.
+- Das FR-Polygel-Set führt zur 80-W-Lampe. Mini-Lampe im Entwurf, 404 in DE und FR. Zum Entfernen des Links aus dem DE-Text Bestätigung ausstehend. Auch R436 bleibt offen. Keine Social-Sperre verändert. Mobile Suchdatei lokal auf elf Kategorien und 19 Artikel erweitert, keine Installation oder Theme-Änderung.

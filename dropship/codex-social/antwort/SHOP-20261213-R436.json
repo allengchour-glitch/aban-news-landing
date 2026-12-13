@@ -1,0 +1,215 @@
+{
+  "run": "R436",
+  "asOf": "2026-12-13T06:45:52Z",
+  "shop": "94368563585",
+  "host": "luxestyle.ch",
+  "currency": "CHF",
+  "brand": "6227837",
+  "onlyPublicationAdded": "301971014017",
+  "manualCollections": [
+    {
+      "id": "761693602183",
+      "title": "Hundepullover",
+      "fr": "Pulls pour chien",
+      "handle": "shop-hundepullover",
+      "url": {
+        "de": "https://shop.com/m/58drqct2j3/collections/761693602183/hundepullover",
+        "fr": "https://shop.com/m/58drqct2j3/collections/761693602183/pulls-pour-chien"
+      },
+      "sortOrder": "MANUAL",
+      "cover": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/collections/6f3fb6bb-1fb9-4873-8c79-73de5b18bece.jpg?v=1797143934",
+        "altText": "Weisser Hund mit einem Hundepullover im Norwegermuster"
+      },
+      "shop": true,
+      "onlineStore": false,
+      "products": [
+        "16605072458119",
+        "16611936010631"
+      ]
+    },
+    {
+      "id": "761693634951",
+      "title": "Geschenke unter CHF 20",
+      "fr": "Cadeaux à moins de 20 CHF",
+      "handle": "shop-geschenke-unter-20",
+      "url": {
+        "de": "https://shop.com/m/58drqct2j3/collections/761693634951/geschenke-unter-chf-20",
+        "fr": "https://shop.com/m/58drqct2j3/collections/761693634951/cadeaux-a-moins-de-20-chf"
+      },
+      "sortOrder": "MANUAL",
+      "cover": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/collections/7734549590656.jpg?v=1797143936",
+        "altText": "Nahaufnahme einer getragenen Strasskette am Hals"
+      },
+      "shop": true,
+      "onlineStore": false,
+      "products": [
+        "16690384765319",
+        "16700386607495",
+        "16706216132999",
+        "16706218951047"
+      ]
+    }
+  ],
+  "profile": "https://shop.com/m/58drqct2j3",
+  "shopProfileWebDEFR": "Diesen Shop durchsuchen / Rechercher dans cette boutique. Vier hervorgehobene Karten unverändert. Neue Kollektionen über Direktlinks bestätigt, Position in nativer App offen. Kein separates Shop-Menü unter den drei lesbaren Shopify-Menüs.",
+  "productChecks": [
+    {
+      "product": "16605072458119",
+      "variant": "67871075303815",
+      "chf": "21.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1b3169e1-fdbb-4fe5-8065-2afbd56a9644_cb2eb43d-b2e0-4d33-a2c6-7f4a9ebb1ab4.jpg?v=1793586125",
+      "selectionMatchesCardImage": false,
+      "variants": 10,
+      "de": {
+        "title": "Hundepullover mit Norwegermuster",
+        "variant": "Braun / XS",
+        "link": "https://shop.com/products/16605072458119/hundepullover-mit-norwegermuster?variantId=67871075303815"
+      },
+      "fr": {
+        "title": "Pull-over pour chien avec motif norvégien",
+        "variant": "Brun / XS",
+        "link": "https://shop.com/products/16605072458119/pull-over-pour-chien-avec-motif-norvegien?variantId=67871075303815"
+      }
+    },
+    {
+      "product": "16611936010631",
+      "variant": "67650421653895",
+      "chf": "17.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fbb701e9-5fb3-489c-90c2-c7f5c64556dc.png?v=1791438511",
+      "selectionMatchesCardImage": false,
+      "variants": 15,
+      "de": {
+        "title": "Hundepullover mit Bärenmotiv",
+        "variant": "Hellblau / XS",
+        "link": "https://shop.com/products/16611936010631/hundepullover-mit-baerenmotiv?variantId=67650421653895"
+      },
+      "fr": {
+        "title": "Pull-over pour chien avec motif d'ours",
+        "variant": "Bleu clair / XS",
+        "link": "https://shop.com/products/16611936010631/pull-over-pour-chien-avec-motif-dours?variantId=67650421653895"
+      }
+    },
+    {
+      "product": "16690384765319",
+      "variant": "67886036484487",
+      "chf": "14.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1154826990722.jpg?v=1793730198",
+      "selectionMatchesCardImage": false,
+      "variants": 8,
+      "de": {
+        "title": "Choker-Halskette Damen Voll Kristall-Strass Schmuck für Hochzeit",
+        "variant": "Bunt / 16 mm",
+        "link": "https://shop.com/products/16690384765319/choker-halskette-damen-voll-kristall-strass-schmuck-fuer-hochzeit?variantId=67886036484487"
+      },
+      "fr": {
+        "title": "Ras-du-cou en strass",
+        "variant": "Multicolore / 16 mm",
+        "link": "https://shop.com/products/16690384765319/ras-du-cou-en-strass?variantId=67886036484487"
+      }
+    },
+    {
+      "product": "16700386607495",
+      "variant": "68151217357191",
+      "chf": "15.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/705905417093.jpg?v=1794177117",
+      "selectionMatchesCardImage": true,
+      "variants": 3,
+      "de": {
+        "title": "Laptop-Hülle für 12 bis 14 Zoll",
+        "variant": "13 Zoll",
+        "link": "https://shop.com/products/16700386607495/laptop-huelle-fuer-12-bis-14-zoll?variantId=68151217357191"
+      },
+      "fr": {
+        "title": "Housse pour ordinateur portable de 12 à 14 pouces",
+        "variant": "13 Pouces",
+        "link": "https://shop.com/products/16700386607495/housse-pour-ordinateur-portable-de-12-a-14-pouces?variantId=68151217357191"
+      }
+    },
+    {
+      "product": "16706216132999",
+      "variant": "68190285889927",
+      "chf": "14.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9fb17e85-06f8-41c2-8f1d-93604daeec18.jpg?v=1794424912",
+      "selectionMatchesCardImage": false,
+      "variants": 2,
+      "de": {
+        "title": "Weihnachts-Fensteraufkleber",
+        "variant": "813 Weiss",
+        "link": "https://shop.com/products/16706216132999/weihnachts-fensteraufkleber?variantId=68190285889927"
+      },
+      "fr": {
+        "title": "Stickers de Noël pour fenêtres",
+        "variant": "813 Blanc",
+        "link": "https://shop.com/products/16706216132999/stickers-de-noel-pour-fenetres?variantId=68190285889927"
+      }
+    },
+    {
+      "product": "16706218951047",
+      "variant": "68190293459335",
+      "chf": "19.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5782a4c4-a219-4ecb-8ce6-21d5c444df97.jpg?v=1794425016",
+      "selectionMatchesCardImage": false,
+      "variants": 6,
+      "de": {
+        "title": "Katzentunnel aus Filz, verformbar und zusammenrollbar",
+        "variant": "Dunkelgrau/Orange",
+        "link": "https://shop.com/products/16706218951047/katzentunnel-aus-filz-verformbar-und-zusammenrollbar?variantId=68190293459335"
+      },
+      "fr": {
+        "title": "Tunnel en feutre pour chat, enroulable",
+        "variant": "Gris foncé / orange",
+        "link": "https://shop.com/products/16706218951047/tunnel-en-feutre-pour-chat-enroulable?variantId=68190293459335"
+      }
+    },
+    {
+      "product": "15525492359553",
+      "variant": "67948388254087",
+      "chf": "22.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/26b75eff-d6cb-4da4-bf58-243f24c2e1a1_trans.jpg?v=1788594327",
+      "selectionMatchesCardImage": false,
+      "variants": 2,
+      "de": {
+        "title": "Massagekissen für Gesichtsliege",
+        "variant": "Dunkelgrau",
+        "link": "https://shop.com/products/15525492359553/massagekissen-fuer-gesichtsliege?variantId=67948388254087"
+      },
+      "fr": {
+        "title": "Coussin facial pour table de massage",
+        "variant": "Gris foncé",
+        "link": "https://shop.com/products/15525492359553/coussin-facial-pour-table-de-massage?variantId=67948388254087"
+      }
+    },
+    {
+      "product": "15520407650689",
+      "variant": "67790198571399",
+      "chf": "33.90",
+      "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f9057aaf-6d4c-45b1-b21a-93719700aea5.jpg?v=1788052868",
+      "selectionMatchesCardImage": false,
+      "variants": 6,
+      "de": {
+        "title": "Edelstahl-Bratpfanne mit Schrägrand",
+        "variant": "Einzelne Bratpfanne / 20 cm",
+        "link": "https://shop.com/products/15520407650689/edelstahl-bratpfanne-mit-schraegrand?variantId=67790198571399"
+      },
+      "fr": {
+        "title": "Poêle en inox à bord incliné",
+        "variant": "Poêle seule / 20 cm",
+        "link": "https://shop.com/products/15520407650689/poele-en-inox-a-bord-incline?variantId=67790198571399"
+      }
+    }
+  ],
+  "checks": "52 Varianten in zwei Sprachen mit dem öffentlichen Shopify-Produktdatensatz abgeglichen. Auf Shop.com alle 12 Kartenlinks beider neuen Kollektionen separat aufgerufen. Ausgewählte Variante mit zutreffendem Erstbild, Preis und Kaufknopf. Keine Bestellung. Übersichtskarten können andere Farben oder Ausführungen zeigen.",
+  "frAdded": {
+    "collections": 4,
+    "15525492359553": 15,
+    "15520407650689": 16
+  },
+  "open": [
+    "Bei 15520407650689 nennt DE einen Deckel auch für die Einzelpfanne. Die Übersicht zeigt ihn beim Preis der Einzelpfanne. Die Variante selbst öffnet ohne Deckel.",
+    "16797819765127 nicht in Licht & Wohnen aufgenommen. Bild 7 zeigt 21 Motive und No music für Basic, Text nennt 12 Folien und Bluetooth. Liefermodell ungeklärt.",
+    "Keine bestehende deutsche Angabe überschrieben. Vor dem Hervorheben der Geschenkkollektion sämtliche Varianten erneut unter CHF 20 prüfen."
+  ],
+  "localGuideSha256": "dae2a1dfb552f900b9ba95da309ace00d843fea9c7430a800fe47fb2ac521944"
+}
