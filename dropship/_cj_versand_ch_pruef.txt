@@ -19878,3 +19878,17 @@ usb-gaming-mikrofon-fur-laptop-067456	1601444758105370624	16	9.47	ok	landeseite
 usb-kondensatormikrofon-fur-mobile-pc-559424	1600802437491863552	16	12.10	ok	landeseite
 dm30-gaming-mikrofon-fur-esports-590784	1600783083937214464	16	18.09	ok	landeseite
 schutzhulle-fur-nintendo-switch-03e496	09C61813-400E-4AD7-A44C-0BDAE4602CB9	16	5.12	ok	landeseite
+funkmikrofon-set-mit-echo-und-klangregelung-736192	1594937146069233664	7	18.48	ok	landeseite
+bluetooth-mikrofon-und-lautsprecher-526080	1588553402576023552	7	12.83	ok	landeseite
+kabelloses-lavalier-mikrofon-mit-ladecase-579648	1542157253032292352	7	6.64	ok	landeseite
+usb-kamera-mit-mikrofon-fur-desktop-666944	1530108012013301760	7	8.46	ok	landeseite
+mini-mikrofon-fur-live-streams-mit-stander-985152	1522045953774202880	7	11.73	ok	landeseite
+retro-metall-mikrofon-fur-zuhause-buhne-592512	1520259503080615936	7	14.50	ok	landeseite
+retro-kondensator-mikrofon-fur-gesang-aufnahme-955776	1519290120246145024	7	14.50	ok	landeseite
+kondensator-mikrofon-fur-gesang-streaming-679232	1519277472561508352	7	17.94	ok	landeseite
+profi-kondensator-mikrofon-fur-gaming-streamin-103296	1519274300900126720	7	24.88	ok	landeseite
+retro-dynamisches-mikrofon-389248	1519273131784024064	7	14.50	ok	landeseite
+usb-schwanenhals-mikrofon-fur-computer-835008	1494123882188247040	7	9.19	ok	landeseite
+kabelloses-lavalier-mikrofon-mit-dual-core-rau-417152	1472776353064554496	7	5.10	ok	landeseite
+kabelloses-2-4g-mikrofon-mit-live-soundkarte-848320	1463378323517345792	7	6.10	ok	landeseite
+usb-mikrofon-fur-gaming-und-streaming-652288	1462980536652926976	7	14.50	ok	landeseite
