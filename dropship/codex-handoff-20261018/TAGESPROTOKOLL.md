@@ -5276,3 +5276,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Outfit-Helfer | [Shopweite Suche und gemischte Auswahl](https://github.com/allengchour-glitch/aban-news-landing/blob/872e2c6903ee8572144c290b11160ec340cf5f5a/dropship/codex-social/antwort/KATALOG-20261213-R464.json) in sieben Theme-Dateien umgesetzt. Produktstatus in Shopify gezählt. | 62’579 aktive Artikel. Im Shopify-Entwurf 93+ nach zwei Erweiterungen, HTML-Probe 95. Sieben Änderungen gespeichert, neun Dateien zurückgelesen. Seite verborgen. |
 
 [LUXESTYLE_R464_KATALOG_20261213]
+
+### 21.35 Uhr Zürich · R465 · Mehr Auswahl beim Öffnen und gemeinsame Grössenprüfung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Outfit-Helfer | [Mix und Grössen](https://github.com/allengchour-glitch/aban-news-landing/blob/002670a83da0cd0b82670577e3df9fe9a965752d/dropship/codex-social/antwort/LOOKSTUDIO-20261213-R465.json) in vier Theme-Dateien geändert und zurückgelesen. | Mobile Shopify-Vorschau mit 390 px. DE zeigt sofort 93+ Damenoberteile, FR zeigt beide Grössengruppen und die gesperrte Warenkorbtaste. Prüfcode entfernt. Neun Dateihashes bestätigt. Seite verborgen. |
+| Handytest | DE und FR bei 320 und 390 px geprüft. Preise und Grössen geändert, Warenkorb simuliert. | 2XL erhöht die Beispielauswahl von CHF 40.80 auf CHF 41.80. Keine Bestellung und keine Veröffentlichung. |
+
+[LUXESTYLE_R465_LOOKSTUDIO_20261213]

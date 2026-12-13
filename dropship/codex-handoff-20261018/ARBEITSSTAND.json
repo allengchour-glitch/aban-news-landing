@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 464,
-  "updatedAt": "2026-12-13T20:22:39Z",
+  "revision": 465,
+  "updatedAt": "2026-12-13T20:35:37Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92111,5 +92111,34 @@
     "maxPieces": 5,
     "metricoolWrite": false,
     "next": "Vor einer gesonderten Veröffentlichung die 22 vorgemerkten Theme-Dateien prüfen. Weitere Abschnittsabfragen ausserhalb der 16 Startkategorien und den Warenkorb nach Freischaltung in DE und FR verifizieren."
+  },
+  "addendum465": {
+    "run": "R465",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T20:35:37Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/002670a83da0cd0b82670577e3df9fe9a965752d/dropship/codex-social/antwort/LOOKSTUDIO-20261213-R465.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "77ddcdb59ad783f8534b1fb6b848544d565b4b71",
+    "themePublished": false,
+    "supplierTab": false,
+    "maxEmbeddedCategories": 3,
+    "themeSample": 93,
+    "htmlTopSample": [
+      38,
+      73,
+      95
+    ],
+    "sizeReview": true,
+    "simulatedCartScenarios": 10,
+    "cartWrite": false,
+    "maxPieces": 5,
+    "metricoolWrite": false,
+    "next": "Vor Veröffentlichung alle 22 vorgemerkten Theme-Dateien einschliesslich der Produktseiten prüfen und die Freigabe einholen. Anschliessend Sichtbarkeit und echten Warenkorb in DE/FR separat verifizieren."
   }
 }
