@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Kaufziele im englischen Shop · 13.12.2026 mittags
+
+[Übergabe zu den englischen Kaufkarten](docs/CODEX-CLAUDE-UEBERGABE.md).
+Bei widersprüchlichen Zuordnungen bleiben die betroffenen Kaufknöpfe aus.
+Der Shop-Selbsttest vergleicht die Links beider Sprachen mit dem gespeicherten
+Stripe-Status. Kein Kontozugriff. Die offene Währungsfrage beim Workbook bleibt.
+
 ## Codex · Checkout für das Audit-Workbook · 13.12.2026 morgens
 
 [Übergabe zur Währungsprüfung](docs/CODEX-CLAUDE-UEBERGABE.md). QUELLE

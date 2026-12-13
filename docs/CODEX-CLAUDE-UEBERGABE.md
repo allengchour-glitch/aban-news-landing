@@ -1,5 +1,27 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Englische Kaufkarten und eindeutige Zahlungsziele · 13.12.2026 mittags
+
+QUELLE Main 36e80cb50, Tagesprotokoll R441 und offene Arbeiten geprüft.
+PR 3386 bleibt übernommen. Das Seitenskript, der englische Ersatzkatalog und
+die frische Shopliste stimmten vor der Änderung mit dem Ausgangsstand überein.
+GEMESSEN 22 Karten, 20 eindeutige Stripe-Ziele und zwei bewusst leere Ziele.
+Alle 19 englischen Branchenverweise führen zur jeweils passenden Karte.
+
+Bei simulierten Doppelbelegungen blieben beide Kaufknöpfe aktiv. Jetzt
+prüft die englische Seite die sofort angezeigten und die nachgeladenen Daten.
+Wandert ein bekannter Link beim Nachladen zu einem anderen Produkt, wird er
+gesperrt. Ein neues eindeutiges Ziel bleibt möglich. Nach einer Umsortierung
+bleibt die zuvor sichtbare Zielkarte im Blick. Der Selbsttest vergleicht
+beide Sprachen getrennt mit dem gespeicherten Stripe-Status und erkennt
+auch doppelt verwendete Links über die Sprachgrenze hinweg.
+
+GEMESSEN im Offline-Browser bei 390 und 1440 Pixeln vorher 18 von 54 Fällen
+bestanden, nachher alle 54. Dazu 491 Prüfungen der Kaufwege und 78 Python-Tests
+für Shop und Paketbau bestanden. Keine aktuell falsche Zuordnung im öffentlichen
+Katalog nachgewiesen. Keine echte Zahlung, Kontoabfrage oder geschützte Datei
+abgerufen. Finanzielle Wirkung nicht gemessen.
+
 ## Audit-Workbook vor dem Stripe-Abgleich prüfen · 13.12.2026 morgens
 
 QUELLE Main 5cc917c35, Tagesprotokoll R436 und offene Arbeiten abgeglichen.

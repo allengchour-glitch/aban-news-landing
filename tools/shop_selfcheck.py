@@ -54,6 +54,31 @@ def preisfehler(catalog, produkte):
     return fehler
 
 
+def kaufzielfehler(produkte, datei, belegte_ziele):
+    """Kaufziele mit dem gespeicherten Stripe-Status der jeweiligen Sprache vergleichen."""
+    status = json.loads(datei.read_text(encoding='utf-8')) if datei.exists() else {}
+    fehler = []
+    kennungen = set()
+    for p in produkte:
+        slug = p.get('slug')
+        if slug in kennungen:
+            fehler.append(f"Produkt {slug}: mehrfache Kennung im Shop")
+        kennungen.add(slug)
+        ziel = p.get('buy')
+        if ziel == '':
+            continue  # Bewusst gesperrte Angebote dürfen ihren alten Status behalten.
+        if not isinstance(ziel, str) or not re.fullmatch(r'https://buy\.stripe\.com/[A-Za-z0-9]+', ziel):
+            fehler.append(f"Produkt {slug}: ungültiges Stripe-Kaufziel")
+            continue
+        if ziel in belegte_ziele:
+            fehler.append(f"Produkt {slug}: mehrfach verwendetes Kaufziel")
+        belegte_ziele.add(ziel)
+        eintrag = status.get(slug) if isinstance(status, dict) else None
+        if not isinstance(eintrag, dict) or eintrag.get('link') != ziel:
+            fehler.append(f"Produkt {slug}: Kaufziel im gespeicherten Stripe-Status nicht bestätigt")
+    return fehler
+
+
 def main() -> int:
     # 1) Pflicht-Dateien der Verkaufskette
     for rel in ("data/kit-catalog.json", "shop.html", "danke-kit.html",
@@ -73,18 +98,19 @@ def main() -> int:
     live = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else []
     live_slugs = {p["slug"] for p in live}
     fail.extend(preisfehler(catalog, live))
+    belegte_ziele = set()
+    fail.extend(kaufzielfehler(live, REPO / 'data/stripe-state.json', belegte_ziele))
     # Englischer Export hat einen eigenen Katalog und darf keine DE-Zuordnung erben.
     en_cat, en_shop = REPO / 'data/kit-catalog-en.json', REPO / 'data/shop-products-en.json'
     if en_cat.exists() and en_shop.exists():
-        fail.extend(preisfehler(json.loads(en_cat.read_text(encoding='utf-8')),
-                               json.loads(en_shop.read_text(encoding='utf-8'))))
+        englisch = json.loads(en_shop.read_text(encoding='utf-8'))
+        fail.extend(preisfehler(json.loads(en_cat.read_text(encoding='utf-8')), englisch))
+        fail.extend(kaufzielfehler(englisch, REPO / 'data/stripe-state-en.json', belegte_ziele))
     for p in live:
         buy = str(p.get("buy", "")).strip()
         if not buy:
             # leer = bewusst „Bald verfügbar" (Shop zeigt sauberen Fallback) -> nur Hinweis
             warn.append(f"Produkt {p.get('slug')}: Bezahllink noch leer (zeigt 'Bald verfügbar')")
-        elif not buy.startswith("https://"):
-            fail.append(f"Produkt {p.get('slug')}: ungültiger Bezahllink")
     ok.append(f"Live-Produkte (shop-products.json): {len(live)}")
     for s in cat_slugs:
         if s not in live_slugs:

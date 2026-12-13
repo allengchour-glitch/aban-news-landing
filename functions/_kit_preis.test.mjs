@@ -288,5 +288,91 @@ pruefe((await karten(einzeln({ buy: '' }), false)).includes('href="' + beispiel.
 const gemischt = await karten([beispiel, { ...beispiel, slug: 'x', buy: '', desc: '<a href="/falsch">Falsch</a>' }], true);
 pruefe(gemischt.includes('href="' + beispiel.buy + '"') && !gemischt.includes('<a href="/falsch"'), 'Intakte Karten bleiben nutzbar, Beschreibungen sind Text');
 
+// Englischer Shop: den tatsächlichen Seitenclient erst mit dem Ersatz und dann
+// mit einer frischen Antwort ausführen. Kein Kaufziel wird aufgerufen.
+const englisch = [...seite('en/shop').matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .find(m => m[1].includes('/data/shop-products-en.json'))[1];
+async function enKarten(ersatz, frisch, fehler, positionen) {
+  const aufrufe = [], staende = [], spruenge = [];
+  const karte = {
+    style: {},
+    querySelector: () => ({ getBoundingClientRect() {
+      const top = positionen[staende.length - 1];
+      return { top, bottom: top + 40, height: 40 };
+    } }),
+    scrollIntoView: () => spruenge.push(staende.length),
+  };
+  const grid = { contains: el => el === karte, set innerHTML(text) { staende.push(text); } };
+  vm.runInNewContext(englisch, {
+    window: { ABAN_SHOP_EN: ersatz, innerHeight: 800 }, location: { hash: positionen ? '#kit-en-demo' : '' },
+    document: { getElementById: id => id === 'shop' ? grid :
+      id === 'kit-en-demo' && staende.at(-1)?.includes('id="kit-en-demo"') ? karte : null },
+    fetch: async (url, optionen) => {
+      aufrufe.push([url, optionen.cache]);
+      if (fehler === 'Netz') throw new Error('Offline');
+      return { ok: fehler !== 'HTTP', json: async () => frisch };
+    },
+  });
+  const start = staende[0];
+  await weiter();
+  pruefe(aufrufe.length === 1 && aufrufe[0][0] === '/data/shop-products-en.json' &&
+    aufrufe[0][1] === 'no-store', 'EN ruft nur den eigenen Katalog einmal ab');
+  return { start, ende: staende.at(-1), renders: staende.length, spruenge };
+}
+const enA = { ...beispiel, slug: 'en-demo', price: '€12' };
+const enB = { ...enA, slug: 'en-zwei', buy: 'https://buy.stripe.com/Zwei' };
+const intakt = { ...enA, slug: 'en-drei', buy: 'https://buy.stripe.com/Drei', price: '€12.50' };
+const kaufziele = html => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m => m[1]);
+for (const [positionen, erwartet] of [[[100, 920], '1,2'], [[100, 400], '1'], [[-220, 920], '1']]) {
+  const h = await enKarten([enA, enB], [enB, enA], null, positionen);
+  pruefe(h.spruenge.join() === erwartet, 'EN nur einen zuvor sichtbaren Kaufknopf nachführen');
+}
+{
+  const tausch = [{ ...enA, buy: enB.buy }, { ...enB, buy: enA.buy }, intakt];
+  const h = await enKarten([enA, enB, intakt], tausch);
+  pruefe(kaufziele(h.ende).join() === intakt.buy, 'EN vertauschte Ziele trotz gleicher Preise sperren');
+  const neu = { ...enA, buy: 'https://buy.stripe.com/DemoNeu', price: '€15' };
+  const aktualisiert = await enKarten([enA], [neu]);
+  pruefe(kaufziele(aktualisiert.ende).join() === neu.buy && aktualisiert.ende.includes('Buy — €15'),
+    'EN neuer eigener Checkout ersetzt die bisherige Zuordnung');
+}
+for (const [fall, zeilen] of [
+  ['Kennung doppelt', [enA, { ...enB, slug: enA.slug }]],
+  ['Kennung zurückgezogen und aktiv', [{ ...enA, buy: '' }, enA]],
+  ['Ziel doppelt', [enA, { ...enB, buy: enA.buy }]],
+  ['Ziel mit Kampagne wiederverwendet', [{ ...enB, buy: enA.buy + '?utm_source=demo' }, enA]],
+  ['Ziel mit DE-Eintrag geteilt', [enA, beispiel]],
+  ['Unbekanntes Ziel', [{ ...enA, buy: 'https://demo.invalid/anderes' }]],
+  ['Preis fehlt', [{ ...enA, price: '' }]],
+  ['Preis falsch formatiert', [{ ...enA, price: '12 <a href="/falsch">Text</a>' }]],
+  ['Ziel als Liste', [{ ...enA, buy: [enA.buy] }]],
+  ['Name fehlt', [{ ...enA, title: '' }]],
+]) {
+  const liste = [...zeilen, intakt];
+  const ausfall = await enKarten(liste, null, 'Netz');
+  const wechsel = await enKarten([enA, enB, intakt], liste);
+  for (const html of [ausfall.start, ausfall.ende, wechsel.ende]) {
+    pruefe((html.match(/id="kit-en-demo"/g) || []).length === 1, 'EN ein Sprungziel bei ' + fall);
+    pruefe(kaufziele(html).join() === intakt.buy && html.includes('Buy — €12.50'),
+      'EN nur unbeteiligte Karte kaufbar bei ' + fall);
+  }
+  const erholt = await enKarten(liste, [enA, enB, intakt]);
+  pruefe(kaufziele(erholt.ende).join() === [enA.buy, enB.buy, intakt.buy].join(), 'EN korrigierte Antwort bei ' + fall);
+}
+for (const [liste, fehler] of [[[], null], [null, null], [[null, 1, {}], null], [[beispiel], null],
+                               [[enA], null], [[enB], 'HTTP'], [[enB], 'Netz']]) {
+  const h = await enKarten([enA], liste, fehler);
+  pruefe(h.renders === 1 && kaufziele(h.ende).join() === enA.buy, 'EN intakten Ersatz ohne Neuzeichnen erhalten');
+}
+{
+  const text = { ...enA, title: 'A & B', desc: '<a href="/falsch">Text</a>' };
+  const h = await enKarten([], [null, text, beispiel, { ...enB, buy: '', price: '€14' }, intakt]);
+  pruefe(!h.ende.includes('id="kit-demo"') && h.ende.includes('Coming soon') && h.ende.includes('€14'),
+    'EN keine deutsche Karte und kein Kauf bei bewusst leerem Ziel');
+  pruefe(h.ende.includes('A &amp; B') && h.ende.includes('&lt;a ') && !h.ende.includes('<a href="/falsch"'),
+    'EN Produkttexte bleiben Text');
+  pruefe(kaufziele(h.ende).join() === intakt.buy, 'EN Konflikt mit fremdsprachiger Zuordnung wird erkannt');
+}
+
 console.log(`${anzahl - fehler} ok, ${fehler} Fehler`);
 process.exitCode = fehler ? 1 : 0;

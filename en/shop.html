@@ -99,6 +99,41 @@
   (function(){
     var el=document.getElementById('shop');
     var gezeigt,hashGesprungen=false;
+    function text(wert){
+      return typeof wert==='string'?wert.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):'';
+    }
+    // Konflikte auch bei fremdsprachigen Zeilen und Kampagnenparametern
+    // mitzählen. Als Kaufziel gilt nur der unveränderte Link aus dem Export.
+    function kaufkarten(liste,bisher){
+      if(!Array.isArray(liste))return [];
+      var karten=new Map(), links=new Map();
+      liste.forEach(function(p){
+        if(!p||typeof p!=='object')return;
+        var treffer=typeof p.buy==='string'&&/^https:\/\/buy\.stripe\.com(?::443)?\/([a-z0-9]+)\/?(?:[?#].*)?$/i.exec(p.buy.trim());
+        var ziel=treffer&&'https://buy.stripe.com/'+treffer[1];
+        if(ziel)links.set(ziel,(links.get(ziel)||0)+1);
+        if(typeof p.slug!=='string'||!/^en-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug))return;
+        if(karten.has(p.slug))karten.get(p.slug).mehrdeutig=true;
+        else karten.set(p.slug,{produkt:p,ziel:ziel});
+      });
+      return Array.from(karten.values(),function(karte){
+        var p=karte.produkt;
+        var eindeutig=!karte.mehrdeutig && typeof p.title==='string' && p.title.trim()
+          && typeof p.price==='string' && /^(?:[A-Z]{3} |€|\$)\d+(?:\.\d{2})?$/.test(p.price);
+        if(eindeutig && p.buy==='')return p;
+        // Ein frischer Link darf keinen bereits bekannten Checkout eines
+        // anderen Kits übernehmen, auch wenn beide gleich viel kosten.
+        if(eindeutig && p.buy===karte.ziel && links.get(p.buy)===1
+           && (!bisher||!bisher.has(p.buy)||bisher.get(p.buy)===p.slug))return p;
+        return Object.assign({},p,{buy:null,price:''});
+      });
+    }
+    function knopfSichtbar(karte){
+      var knopf=karte&&karte.querySelector('.btn');
+      if(!knopf)return false;
+      var r=knopf.getBoundingClientRect();
+      return r.height>0 && r.top>=0 && r.bottom<=window.innerHeight;
+    }
     function render(items){
       var stand=JSON.stringify(items);
       if(stand===gezeigt)return;
@@ -106,17 +141,22 @@
       var aktiv=el.contains(document.activeElement)&&document.activeElement.tagName==='A'?document.activeElement:null;
       var karte=aktiv&&aktiv.closest('.card');
       var fokus=karte?{id:karte.id,href:aktiv.getAttribute('href')}:null;
+      var anker=location.hash.slice(1);
+      var sichtbar=anker&&knopfSichtbar(document.getElementById(anker));
       if(!items||!items.length){el.innerHTML='<p>Kits are in preparation. <a href="https://abannews.beehiiv.com/subscribe" style="color:#b45309">Subscribe</a> to hear first.</p>';return;}
       el.innerHTML=items.map(function(p){
         var btn=p.buy?('<a class="btn" href="'+p.buy+'" target="_blank" rel="noopener">Buy — '+p.price+'</a>')
-                     :('<span class="btn soon">Coming soon</span>');
+                     :('<span class="btn soon">'+(p.buy===''?'Coming soon':'Currently unavailable')+'</span>');
         var badge=p.bundle?'<span style="display:inline-block;background:#b45309;color:#fff;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:.5rem">BEST VALUE</span><br>':'';
         var style='scroll-margin-top:1.5rem'+(p.bundle?';border-color:#b45309;box-shadow:0 0 0 2px rgba(180,83,9,.12)':'');
-        return '<div class="card" id="kit-'+p.slug+'" style="'+style+'">'+badge+'<h2>'+p.title+'</h2><p>'+p.desc+'</p><div class="price">'+p.price+'</div>'+btn+'</div>';
+        return '<div class="card" id="kit-'+p.slug+'" style="'+style+'">'+badge+'<h2>'+text(p.title)+'</h2><p>'+text(p.desc)+'</p><div class="price">'+p.price+'</div>'+btn+'</div>';
       }).join('');
-      if(location.hash){
-        var t=document.getElementById(location.hash.slice(1));
-        if(t){t.style.borderColor='#b45309';t.style.boxShadow='0 0 0 2px rgba(180,83,9,.15)';if(!hashGesprungen&&!fokus)t.scrollIntoView({block:'center'});hashGesprungen=true;}
+      var t=anker&&document.getElementById(anker);
+      if(t&&el.contains(t)){
+        t.style.borderColor='#b45309';t.style.boxShadow='0 0 0 2px rgba(180,83,9,.15)';
+        // Nach einem Wechsel der Reihenfolge nur ein noch sichtbares Ziel nachführen.
+        if(!fokus&&(!hashGesprungen||(sichtbar&&!knopfSichtbar(t))))t.scrollIntoView({block:'center'});
+        hashGesprungen=true;
       }
       // Nur denselben unveränderten Link wieder fokussieren, ohne die Seite zu verschieben.
       if(fokus){
@@ -126,11 +166,14 @@
       }
     }
     // Vorhandene Kaufkarten zeigen, auch wenn der frische Abruf hängt.
-    render(window.ABAN_SHOP_EN||[]);
+    var ersatz=kaufkarten(window.ABAN_SHOP_EN);
+    var bisher=new Map();
+    ersatz.forEach(function(p){if(p.buy)bisher.set(p.buy,p.slug);});
+    render(ersatz);
     fetch('/data/shop-products-en.json',{cache:'no-store'})
       .then(function(r){return r.ok?r.json():null;})
-      .then(function(d){ render(Array.isArray(d)&&d.length?d:(window.ABAN_SHOP_EN||[])); })
-      .catch(function(){ render(window.ABAN_SHOP_EN||[]); });
+      .then(function(d){ var frisch=kaufkarten(d,bisher); if(frisch.length)render(frisch); })
+      .catch(function(){ /* Der geprüfte Ersatzkatalog bleibt stehen. */ });
   })();
 </script>
 <script defer src="/js/announce.js"></script>
