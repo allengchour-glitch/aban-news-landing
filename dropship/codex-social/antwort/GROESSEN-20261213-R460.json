@@ -1,0 +1,72 @@
+{
+  "run": "R460",
+  "asOf": "2026-12-13T20:15:04+01:00",
+  "previous": "R459",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "21a4342e9bfd61afcc2e2ff4a242147f7d1ff723",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Grösse oder Armbandlänge im Mixer wählen und zurücksetzen. A und B mit eigener Variante und Preis vergleichen. Zusätzliche Shop-Variante direkt neu öffnen. Altersangaben sortiert und für FR lokalisiert.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit-shop.css": "f64157ddd0905fdb92c0694bea3bbe60c32ff6526683055068ee5375e2bdc2b2",
+    "assets/lx-outfit-shop.js": "94e7b5639d2cc9c79351df10e18930e77c8555b82e4b8c63a08884940d03e720",
+    "assets/lx-outfit.js": "0995b45231a239eed6cd7bc6221d5537ce05669f5d3729483c9fd58e4c70da62"
+  },
+  "checks": {
+    "htmlSHA256": "d295cdf6e4e42b735f771c300b0bf8e894dc46e6c54c75d2278fa616d851c850",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "sizeRuns": 6,
+    "viewports": [
+      "320x568",
+      "390x844",
+      "1280x840"
+    ],
+    "independentVariantTests": 4,
+    "mockChangeTests": 4,
+    "localComparisonRuns": 8,
+    "publicReadExample": {
+      "handle": "geometrische-halskette-im-sweet-cool-stil-625900",
+      "id": "67790428668295",
+      "cents": 1690,
+      "total": 5770,
+      "slot": "extra"
+    },
+    "publicRequests": 6,
+    "previewPrices": [
+      "ab CHF 57.70",
+      "ab CHF 60.70"
+    ],
+    "notes": "M und XL beim gleichen Herrenpullover mit Hose ergeben CHF 63.80 und CHF 64.80. Weitere Prüfung mit gleicher Preislage S und M. Offen und gewählt bleiben getrennt. Mit 21-cm-Armband, XL und Hose M total CHF 87.70. Katalogprobe Halskette Schwarz / Gold, Preis und Bild beim Wiederöffnen bestätigt."
+  },
+  "shopifyPreview": "Mobile Shopify-Vorschau in DE und FR geprüft. Testaufruf vor dem Speichern entfernt. Hashes aller sieben Moduldateien nach dem Commit im Entwurf bestätigt.",
+  "limits": "Vorlagen vom 13.12.2026. Zusätzliche Katalogsuche mit Internet. HTML im Browser mit setContent geprüft, direktes Öffnen als Datei in dieser Umgebung gesperrt. Kein öffentlicher Rollout oder Warenkorbtest. Keine Aussage über den ganzen Katalog.",
+  "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+}
