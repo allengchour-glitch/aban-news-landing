@@ -1,11 +1,14 @@
 {
- "stand": "2026-12-11T17:58Z",
+ "stand": "2026-12-13T14:16Z",
  "links_alt": 1535,
  "links_neu": 1529,
  "rueckgang": 6,
- "neu": [],
+ "neu": [
+  "spielzeug-vor-weihnachten"
+ ],
  "weg": [
   "akkus-18650-lithium",
+  "handtuchhalter-badregale",
   "powerbanks-gross",
   "powerbanks-magnetisch",
   "powerbanks-mini",
