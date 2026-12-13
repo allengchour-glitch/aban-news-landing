@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 432,
-  "updatedAt": "2026-12-12T22:52:10Z",
+  "revision": 433,
+  "updatedAt": "2026-12-13T05:50:58Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91336,5 +91336,22 @@
     "themeVersion": "3012415237d6ae54747bae35e8a058da6f9ef2fb",
     "themePublished": false,
     "nextStep": "Antwort zur Veröffentlichung des Adapterhinweises beachten. Eigenes Foto für den EU-Adapter nur nach zweifelsfreier Zuordnung verwenden."
+  },
+  "addendum433": {
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T05:50:58Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/ffb669e0c30753e989ad7bdc36909a917b3de7be/dropship/codex-social/antwort/STARTSEITE-20261213-R433.json",
+    "taskId": "SEO-KAUFWEG",
+    "manual": true,
+    "targetsBefore": 4,
+    "targetsAfter": 4,
+    "labelsInGermanBefore": 6,
+    "labelsInGermanAfter": 0,
+    "addedFrenchFields": 104,
+    "addedGermanAlts": 5,
+    "verifiedVariants": 33,
+    "themePublished": false,
+    "measurementEarliest": "2026-12-21",
+    "nextStep": "Bestehende DE-Texte zu Spiegel und Schuhen sowie getrennte Adapterfreigabe nur nach jeweiliger Bestätigung ändern. Vergleich der Suchdaten im regulären Tagesabruf, sofern vorhanden."
   }
 }

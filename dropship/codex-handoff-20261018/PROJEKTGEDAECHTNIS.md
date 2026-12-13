@@ -1,3 +1,8 @@
+# R433 · FR-Startseite, 13.12.2026
+
+- **SEO-KAUFWEG** · [Beleg mit URLs, Varianten und DE-Vorschlag](https://github.com/allengchour-glitch/aban-news-landing/blob/ffb669e0c30753e989ad7bdc36909a917b3de7be/dropship/codex-social/antwort/STARTSEITE-20261213-R433.json). Spiegel, Winterhausschuhe, Dackel und Weihnachtsmann-Dose. 104 neue FR-Einträge und fünf DE-Bildtexte öffentlich bestätigt. Vier unterschiedliche Produktziele vor und nach der Korrektur. Die sechs geprüften deutschen Titel und Bildtexte auf /fr sind übersetzt. Indexierung unverändert. Keine Auswertung vor 21.12. mit vollständigen Tagen und vergleichbaren CH-Daten.
+- Nur für Spiegel und Schuhe bestehende DE-Texte und Auswahlen zur Bestätigung vorgelegt. Separate Theme-Frage aus R432 weiter offen. Nicht erneut fragen. Vor Änderung aktuelle Belege, Freigabeumfang und FR-Fassung prüfen. Die DE-Behauptungen «Kindersicher» bei der Dackelfigur und «Spardose» bei der Dose nicht ungeprüft übernehmen. Keine Kennzahlen- oder Bestellabfragen im manuellen Schritt.
+
 # R432 · Produkte im französischen Warenkorb, 12.12.2026
 
 - **SEO-KAUFWEG** · [Abgleich](https://github.com/allengchour-glitch/aban-news-landing/blob/f5286331e068ab61b0050b2ae199bfefe5ff9aa4/dropship/codex-social/antwort/WARENKORB-20261212-R432.json). LED-Lampe, Press Lock, Paarfigur und Kinderschuhe auf /fr/cart und /fr/search in Französisch. 125 fehlende Texte ergänzt. Bei Gelb zeigen die Schuhe Ananas. Alle 55 Bildbeschreibungen über Haupt- und Variantenseiten bestätigt. Preis und Indexierung unverändert.

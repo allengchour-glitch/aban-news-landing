@@ -4984,3 +4984,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | LED-Lampe | Nur beim einzelnen Netzstecker auf Deutsch und Französisch einen Kaufhinweis in der Theme-Vorschau geprüft. | CHF 14.90 für den Stecker und CHF 37.90 für die schwarze USB-Lampe. Die Version ist gespeichert. Freigabe angefragt und öffentlich noch ohne Zusatz. Das Bild der EU-Ausführung bleibt offen. |
 
 [LUXESTYLE_R432_KAUFWEG_20261212]
+
+## 13.12.2026
+
+### R433 · Manuelle Weiterarbeit vor dem Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| FR-Startseite | [Vier Produkte](https://github.com/allengchour-glitch/aban-news-landing/blob/ffb669e0c30753e989ad7bdc36909a917b3de7be/dropship/codex-social/antwort/STARTSEITE-20261213-R433.json) direkt in Shopify und im Web geprüft. 19 Produktfelder, 33 Auswahltexte und 52 Bildbeschreibungen FR ergänzt. | An sechs geprüften Stellen vorab Deutsch, danach alle sechs auf Französisch. 33 Varianten mit gleichem Preis und gleicher Kaufbarkeit. Mobile HTML-Antwort für alle vier Produktziele kontrolliert. |
+| Bild und Auswahl | Fünf leere deutsche Bildtexte der Hausschuhe ergänzt. Deutsche Korrekturen für Spiegel und Schuhe vorbereitet. | Fünf Bildtexte öffentlich bestätigt. Bestehende DE-Texte unverändert, Bestätigung ausstehend. |
+| Adapter | Gespeicherten Theme-Hinweis aus R432 und öffentlich beide Sprachen nachgeprüft. | Entwurf unverändert. Veröffentlichung separat offen. Kein verifiziertes EU-Foto. |
+
+[LUXESTYLE_R433_STARTSEITE_20261213]
