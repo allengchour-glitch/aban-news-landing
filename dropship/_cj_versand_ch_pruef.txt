@@ -19762,3 +19762,9 @@ gaming-mikrofon-mit-gerauschunterdruckung-041984	1632988293321207808	7	17.69	ok	
 gaming-mikrofon-mit-rgb-und-dsp-rauschunterdru-218624	1632315882087133184	16	8.35	ok	landeseite
 pinguin-mini-handwarmer-powerbank-637000	2512061034241637300	7	9.20	ok	landeseite
 yoga-bluetooth-kopfhorer-stirnband-605600	2606080607111606200	7	7.01	ok	landeseite
+ear-clip-bluetooth-kopfhorer-mit-gerauschunter-601900	2606050102481602600	7	6.38	ok	landeseite
+ai-smart-bluetooth-kopfhorer-d55pro-624800	2606040908271625500	7	7.01	ok	landeseite
+innenreiniger-624400	2506230817221624600	0	-	KEINE CH-Option → DRAFT	landeseite
+spielkartenbox-35-in-1-052480	1490192083980521472	16	5.61	ok	landeseite
+silberne-sandalen-627800	2607140536351628400	16	12.50	ok	landeseite
+retro-slipper-618400	2607070446391610800	16	15.83	ok	landeseite
