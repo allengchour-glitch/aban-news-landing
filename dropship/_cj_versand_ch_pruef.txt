@@ -19635,3 +19635,10 @@ fashion-martin-worker-boots-630400	2511040538001630600	16	16.89	ok	landeseite
 f9-smart-armband-mit-farbdisplay-748096	1382649817066508288	7	6.10	ok	landeseite
 x6-smart-bracelet-bluetooth-anrufe-musik-989440	1377874593120915456	7	12.09	ok	landeseite
 android-auto-carplay-modul-furs-auto-134912	1588146764161495040	7	8.46	ok	landeseite
+britische-retro-stiefel-fur-herren-647400	2510311146161647600	16	18.66	ok	landeseite
+lederarmband-aus-rindsleder-486336	1586230075417178112	16	5.02	ok	landeseite
+smart-armband-mit-herzfrequenz-238400	1375732003198078976	7	6.64	ok	landeseite
+martin-booties-im-britischen-stil-647500	2510301026271647800	16	21.04	ok	landeseite
+vintage-lederarmband-fur-apple-watch-770752	1585607032349143040	16	5.12	ok	landeseite
+stahlkappen-mid-top-sicherheitsschuh-605400	2510300720491605700	16	19.46	ok	landeseite
+smart-ring-bluetooth-fernbedienung-042176	1575831549155749888	7	5.01	ok	landeseite
