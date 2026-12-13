@@ -5268,3 +5268,11 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Outfit-Helfer | [Direkte Artikelauswahl](https://github.com/allengchour-glitch/aban-news-landing/blob/f7a869b1c50138d7b7548dce87add86683c819f3/dropship/codex-social/antwort/SORTIMENT-20261213-R463.json) und Vollansicht in fünf Dateien ergänzt. | HTML-Probe mit 26 und danach 50 verschiedenen Damenoberteilen. Zuordnung von Foto, Preis, Grösse und Hose geprüft. DE und FR lokal getestet. Shopify-Entwurf gespeichert und zurückgelesen. Seite verborgen. |
 
 [LUXESTYLE_R463_SORTIMENT_20261213]
+
+### 21.22 Uhr Zürich · R464 · Shopweite Suche und mehr Auswahl im Mixer
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Outfit-Helfer | [Shopweite Suche und gemischte Auswahl](https://github.com/allengchour-glitch/aban-news-landing/blob/872e2c6903ee8572144c290b11160ec340cf5f5a/dropship/codex-social/antwort/KATALOG-20261213-R464.json) in sieben Theme-Dateien umgesetzt. Produktstatus in Shopify gezählt. | 62’579 aktive Artikel. Im Shopify-Entwurf 93+ nach zwei Erweiterungen, HTML-Probe 95. Sieben Änderungen gespeichert, neun Dateien zurückgelesen. Seite verborgen. |
+
+[LUXESTYLE_R464_KATALOG_20261213]

@@ -1,3 +1,7 @@
+# R464 · Shopweite Suche und mehr Auswahl im Mixer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/872e2c6903ee8572144c290b11160ec340cf5f5a/dropship/codex-social/antwort/KATALOG-20261213-R464.json). Gemischte und einzelne Kategorien, Freitextsuche im ganzen Shop. Deutsche Produkttitel in FR teilweise offen. Verborgen, kein echter Warenkorbtest. Vor einer gesonderten Veröffentlichung die 22 vorgemerkten Theme-Dateien prüfen. Weitere Abschnittsabfragen ausserhalb der 16 Startkategorien und den Warenkorb nach Freischaltung in DE und FR verifizieren.
+
 # R463 · Direkte Artikelauswahl im Mixer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f7a869b1c50138d7b7548dce87add86683c819f3/dropship/codex-social/antwort/SORTIMENT-20261213-R463.json). Dynamische Kategorien für Oberteil, Hose, Kinder, Baby und Extras im Mixer. Lieferanten bleiben intern. Verborgen, kein echter Warenkorbtest. Alle 22 vorgemerkten Theme-Dateien vor einer gesonderten Freigabe prüfen. Nach Veröffentlichung und Freischaltung der Seite die weiteren Seiten, Detailabfragen und den Warenkorb öffentlich in DE und FR prüfen.
