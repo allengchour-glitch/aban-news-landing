@@ -73,8 +73,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in zwei praktischen Varianten…»
 - `15496394539393` · Muschelförmiges Schmuckkästchen aus Samt
   - «…Erhältlich in sieben attraktiven Farben…»
-- `15496498905473` · Verstellbares Katzenhalsband mit Halstuch
-  - «…in verschiedenen Farben…»
 - `15496510439809` · Multifunktionale Nagelpoliermaschine mit Staubsauger
   - «…Erhältlich in zwei Ausführungen…»
 - `15496539898241` · Sturmfeuerzeug mit Power-Display und Puncher
@@ -151,8 +149,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…in drei Grössen…»
 - `15510336668033` · Armband im Ethno-Stil, handgeflochten
   - «…in verschiedenen Ausführungen…»
-- `15510405546369` · Glänzender matter Lidschatten-Stick
-  - «…Erhältlich in acht schimmernden Farbtönen…»
 - `15510892642689` · Auslaufsicheres Hundehalsband – 8 Grössen
   - «…Verfügbar in acht Längen…»
 - `15510913974657` · Fiona Fang: Selbstklebende Nagel-Patches · Press-on-Nägel
@@ -195,8 +191,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Farben: Schwarz, Kaffee, Marineblau, Grün, Weinrot, Karomuster, Grau, …»
 - `16766343676295` · Gesichtspflege-Set mit Vitamin C · 5-teilig
   - «…Grössen: 100 ml, 100 ml, 30 ml, 50 ml und …»
-- `16778008396167` · Kleine Umhängetasche mit Metallschloss · 19 cm
-  - «…Farben: Schwarz oder …»
 - `16778008691079` · Kissenhülle aus Baumwoll-Canvas
   - «…Grössen: 45 × 45 cm und 30 × 50 cm Modernes,…»
 - `16778599530887` · Schwarze Sportuhr für Herren, 10 mm
