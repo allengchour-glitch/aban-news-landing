@@ -1,0 +1,386 @@
+{
+  "revision": 433,
+  "task": "SEO-KAUFWEG",
+  "asOf": "2026-12-13T05:50:11Z",
+  "shop": "luxestyle.ch",
+  "brandId": 6227837,
+  "channelIdentitiesChecked": 6,
+  "changes": {
+    "productFR": 19,
+    "optionFR": 33,
+    "photoFR": 52,
+    "previouslyEmptyAltDE": 5
+  },
+  "home": {
+    "url": "https://luxestyle.ch/fr",
+    "germanLabelsBefore": 6,
+    "germanLabelsAfter": 0,
+    "scope": "Vier Titel und zwei Alt-Texte auf der FR-Startseite. Weitere Empfehlungen ausserhalb der Stichprobe nicht mitgezählt."
+  },
+  "products": [
+    {
+      "id": "15500457247105",
+      "url": "https://luxestyle.ch/fr/products/dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600",
+      "previous": "Dreifach LED-Makeup-Spiegel mit USB-Ladefunktion",
+      "now": "Miroir de maquillage LED, modèle au choix",
+      "placements": 2,
+      "firstVariant": "68122640449927",
+      "firstCHF": "38.90",
+      "minimumCHF": "38.90",
+      "variants": 11,
+      "photoAltsFR": 17,
+      "sourceSha256": "5e8d4d344d58b4322a6ecadf97164577f7ff3988654731546ce11a678106a662",
+      "directVariantsCheckedFR": [
+        "68122640449927",
+        "68122640482695",
+        "68122640515463",
+        "68122640548231",
+        "68122640580999",
+        "68122640613767",
+        "68122640646535",
+        "68122640679303",
+        "68122640712071",
+        "68122640744839",
+        "68122640777607"
+      ]
+    },
+    {
+      "id": "15483934441857",
+      "url": "https://luxestyle.ch/fr/products/winterschlupfer-702976",
+      "previous": "Winter-Hausschuhe aus Baumwolle",
+      "now": "Chaussons montants en peluche",
+      "placements": 2,
+      "firstVariant": "56026872349057",
+      "firstCHF": "22.90",
+      "minimumCHF": "19.90",
+      "variants": 20,
+      "photoAltsFR": 25,
+      "sourceSha256": "bc58b55724c6234ea31e2faf76b7b17ec7348e2bf6995b866416cf7562bceaa3",
+      "directVariantsCheckedFR": [
+        "56026872349057",
+        "56026872381825",
+        "56026872447361",
+        "56026872545665",
+        "56026872643969",
+        "56026872742273",
+        "56026872840577",
+        "56026872971649"
+      ]
+    },
+    {
+      "id": "16603986723207",
+      "url": "https://luxestyle.ch/fr/products/weihnachtskranz-mit-wursthund-dekoration-604500",
+      "previous": "Weihnachtsdeko Dackel-Figur mit Tannenbaum",
+      "now": "Figurine de Noël – teckel au sapin",
+      "placements": 1,
+      "firstVariant": "67613118235015",
+      "firstCHF": "27.90",
+      "minimumCHF": "27.90",
+      "variants": 1,
+      "photoAltsFR": 5,
+      "sourceSha256": "0b9767fd5c5a7ed1c23604e871285ab80c755ed3870cfcb82856c51e8cba86a4",
+      "directVariantsCheckedFR": [
+        "67613118235015"
+      ]
+    },
+    {
+      "id": "16604952068487",
+      "url": "https://luxestyle.ch/fr/products/keramik-weihnachtsmann-spardose-632500",
+      "previous": "Keramik-Weihnachtsmann-Dose mit Deckel",
+      "now": "Pot en céramique Père Noël avec couvercle",
+      "placements": 1,
+      "firstVariant": "67617577566599",
+      "firstCHF": "28.90",
+      "minimumCHF": "28.90",
+      "variants": 1,
+      "photoAltsFR": 5,
+      "sourceSha256": "e8b492fcf4afe7d84e93cbcdd0bd1b39778767280f5fc68dc38cb9ac30ea4d9f",
+      "directVariantsCheckedFR": [
+        "67617577566599"
+      ]
+    }
+  ],
+  "checks": {
+    "controls": "Absichtlich geänderter Preis, Bildverweis, Titel und Verkaufsstatus erkannt.",
+    "variantPrices": "33 Varianten DE und FR, CHF. ACTIVE, CONTINUE, ungetrackt.",
+    "mobile": "HTML per mobiler Kennung. Vier Startseitenziele mit Bild, Standardvariante, Preis, Canonical und aktivem Kaufknopf. Kein Checkout.",
+    "altTexts": "52 FR und fünf DE in Produktdaten und HTML nachgewiesen.",
+    "indexing": "Viermal FR noindex, follow. Keine Einreichung.",
+    "sizeSource": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3f360f28-a280-4c11-ba35-19a48e95ac8e.jpg?v=1790935594"
+  },
+  "adapter": {
+    "product": "15449407521153",
+    "variant": "55881569206657",
+    "themeFileSha256": "89503410a80c6d756d98b69e76f18e152e11c77ad32effd509a05bd40204e91e",
+    "published": false,
+    "scope": "R432 im Theme weiter gespeichert. Zusatz beim Kaufknopf fehlt öffentlich DE/FR. Keine Zuordnung eines EU-Fotos nachgewiesen."
+  },
+  "deDraft": {
+    "status": "Bestätigung angefragt, keine Überschreibung. Vorher aktuelle Quellen, ID und Digest prüfen. Bei einer Änderung den FR-Stand erhalten und erneut prüfen.",
+    "proposals": [
+      {
+        "id": "gid://shopify/Product/15500457247105",
+        "handle": "dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600",
+        "shaSource": [
+          [
+            "title",
+            "d707c9f1b11ef6a285869d4cfd1e2a59825a3558c422d7a5802c012fb6f4a69a"
+          ],
+          [
+            "body_html",
+            "a770ea592692e6d02bacddbfda26e9ae752a5033f633fa9b475b1cf1e0efad79"
+          ],
+          [
+            "handle",
+            "3ed6574d516b92345a9996e6a8543687cb7ee0184906ba9b68716371d5954a88"
+          ],
+          [
+            "product_type",
+            "e9cd7b5c00b5eb50905bf8abf5dbfd605625010e8ad8df7d6f1443b58418fafa"
+          ],
+          [
+            "meta_title",
+            "4554a19feedce7652de59b5706f1aca2fbe783a68e2f582bb4906e0b15237355"
+          ],
+          [
+            "meta_description",
+            "c38cd6df7fd73c6b71fffa31ec9af35b580ff84337d5086f9c06b9a12e7824ed"
+          ]
+        ],
+        "title": [
+          "Dreifach LED-Makeup-Spiegel mit USB-Ladefunktion",
+          "LED-Schminkspiegel in drei Formen"
+        ],
+        "seo_title": [
+          "Dreifach LED-Makeup-Spiegel mit USB-Ladefunktion | LuxeStyle CH",
+          "LED-Schminkspiegel, dreiteilig, rechteckig oder rund | LuxeStyle"
+        ],
+        "seo_description": [
+          "Dreifach LED-Makeup-Spiegel mit USB-Ladefunktion – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe.",
+          "Wähle einen LED-Schminkspiegel mit zwei Seitenflügeln, einen verstellbaren rechteckigen Spiegel oder ein rundes Modell mit Standfuss oder Griff."
+        ],
+        "beforeBoundary": "<div style=",
+        "replaceIntro": [
+          "<!-- ls-var-v1 --><p>Der Dreifach LED Makeup Spiegel ist ein multifunktionales Accessoire, das sich in verschiedenen Umgebungen einsetzen lässt. Es bietet drei verschiedene Lichtfarben: Weiss, Pink und Schwarz, die je nach Anwendungszweck angepasst werden können. Der Spiegel selbst besteht aus Silberglanz und ist auf einem ABS-Rahmen montiert. Er kann in verschiedenen Räumen wie Wohnzimmer, Schlafzimmer, Badezimmer oder sogar im Auto verwendet werden.</p><h3>Das zeichnet es aus</h3><ul>\n<li>USB-Ladefunktion für einfache Wartung</li>\n<li>Dreifach adjustable Lichtfarbe: Weiss, Pink und Schwarz</li>\n<li>Silberglanz-Spiegel</li>\n<li>ABS-Rahmen für Stabilität</li>\n</ul>\n",
+          "<!-- ls-var-v1 --><p>Du möchtest beim Schminken auch dein Profil sehen? Beim dreiteiligen Spiegel kannst du die beiden Seitenflügel ausklappen. Für die direkte Ansicht stehen auch rechteckige und runde Modelle zur Wahl.</p><h3>Welches Modell passt zu dir?</h3><ul><li><strong>Dreiteilig</strong> mit zwei klappbaren Seitenflügeln.</li><li><strong>Rechteckig</strong> mit verstellbarer Stütze in Weiss oder Rosa.</li><li><strong>Rund</strong> mit Standfuss oder Griff.</li></ul><p>Weiss, Rosa, Schwarz und Grün bezeichnen die Gehäusefarben. Die Auswahl zeigt dir das passende Bild und den Preis. USB ist bei der entsprechenden Ausführung im Namen angegeben.</p>\n"
+        ],
+        "options": [
+          [
+            "gid://shopify/ProductOption/17945688375681",
+            "Farbe",
+            "Modell"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848311968135",
+            "Weiß Akku",
+            "Dreiteilig – Weiss mit Akku"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312000903",
+            "Upgrade Akku 2400 MA",
+            "Dreiteilig – Akku «Upgrade 2400»"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312033671",
+            "Luxus Geschenkbox",
+            "Dreiteilig – Geschenkbox"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312066439",
+            "Rosa USB Akku",
+            "Dreiteilig – Rosa mit USB-Akku"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312099207",
+            "Schwarz Akku",
+            "Dreiteilig – Schwarz mit Akku"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312131975",
+            "Weiß verstellbar",
+            "Rechteckig, verstellbar – Weiss"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312164743",
+            "Rosa verstellbar",
+            "Rechteckig, verstellbar – Rosa"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312197511",
+            "Weiß Schleierkraut",
+            "Rund mit Standfuss – Weiss"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312230279",
+            "Rosa Schleierkraut",
+            "Rund mit Standfuss – Rosa"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312263047",
+            "Internet-Promi Grün",
+            "Rund mit Griff – Grün"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/58848312295815",
+            "Internet-Promi Weiß",
+            "Rund mit Griff – Weiss"
+          ]
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15483934441857",
+        "handle": "winterschlupfer-702976",
+        "shaSource": [
+          [
+            "title",
+            "e1dfa2f04ba4ff1452f2a416e4977df0e6c2e994aee56da2178f6c93d9f1d11a"
+          ],
+          [
+            "body_html",
+            "545b37362937cd5e97a4e83bcba22a939f45b8fb1593edd0f74e8a029cd6f486"
+          ],
+          [
+            "handle",
+            "210c349514cae044e6f8e626c4c2e46d70cdeac741483df6801bb470e10122d1"
+          ],
+          [
+            "product_type",
+            "5e23ec6a300dc60a79641769017e16e9bf042cbd8fd0a54586a048ab9da972ff"
+          ],
+          [
+            "meta_title",
+            "b7a0591c74a612d5c9a0e5acf6cb838404dd5acdce102319161f1469004b69cb"
+          ],
+          [
+            "meta_description",
+            "32de5ee7aa8eebc5d11f383fd14e9af6ddcc8c97d6ee039bf37ff55551104cc8"
+          ]
+        ],
+        "title": [
+          "Winter-Hausschuhe aus Baumwolle",
+          "Knöchelhohe Winterhausschuhe aus Plüsch"
+        ],
+        "seo_title": [
+          "Winter-Hausschuhe aus Baumwolle | LuxeStyle CH",
+          "Winterhausschuhe aus Plüsch, 36/37 bis 40/41 | LuxeStyle"
+        ],
+        "seo_description": [
+          "Winter-Hausschuhe aus Baumwolle bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10.",
+          "Knöchelhohe Hausschuhe aus Plüsch in fünf Farben. Die Grössenhilfe zeigt dir, welche Doppelgrösse zu deiner gewohnten Schuhgrösse passt."
+        ],
+        "beforeBoundary": "<!-- /ls-text-v2 -->",
+        "replaceIntro": [
+          "<!-- ls-text-v2 --><h4>Plüsch-Hausschuh mit Absatz</h4><p>Dieser Winter-Hausschuh ist ein gemütlicher Begleiter für kalte Tage, drinnen wie draussen. Das Obermaterial besteht aus Plüsch, die Sohle aus EVA. Das Modell ist schlicht gehalten und für Frauen und Männer gedacht. Anders als ein flacher Pantoffel hat er einen mittleren Absatz von 3 bis 5 cm.</p><h4>Farben und Grössen</h4><p>Zur Auswahl stehen Weiss, Pink, Khaki, Grün und Curry, dazu die Ausführungen Weiss Set und Khaki Set. Die Grössen 36/37, 38/39 und 40/41 gibt es bei den meisten Farben, Curry nur in 36/37 und 38/39.</p><p>Beim Wählen der Grösse lohnt sich ein genauer Blick, denn die Hausschuhe sind grosszügig bemessen. Für die Grösse 36/37 ist ein Fuss der Grösse 35 bis 36 vorgesehen, für 38/39 sind es die Grössen 37 bis 38 und für 40/41 die Grössen 39 bis 40. Im Lieferumfang ist ein Paar.</p>",
+          "<!-- ls-text-v2 --><p>Diese Winterhausschuhe reichen bis zum Knöchel. Sie haben ein flauschiges Obermaterial aus Plüsch und eine dicke, gerillte Sohle.</p><h3>Welche Grösse passt?</h3><p>Das Modell fällt gross aus. Der Anbieter empfiehlt folgende Zuordnung.</p><ul><li>Bei Schuhgrösse 35 oder 36 wählst du <strong>36/37</strong>.</li><li>Bei Schuhgrösse 37 oder 38 wählst du <strong>38/39</strong>.</li><li>Bei Schuhgrösse 39 oder 40 wählst du <strong>40/41</strong>.</li></ul><p>Wähle Farbe und Grösse zusammen aus. Curry gibt es in 36/37 und 38/39. Die Sets in Weiss und Khaki sind separat aufgeführt. Je nach Auswahl ändert sich der Preis.</p>"
+        ],
+        "options": [
+          [
+            "gid://shopify/ProductOption/17925093261697",
+            "Farbe",
+            "Farbe und Grösse"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263022854529",
+            "Weiss-36/37",
+            "Weiss – 36/37"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263022887297",
+            "Weiss-38/39",
+            "Weiss – 38/39"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263022920065",
+            "Weiss-40/41",
+            "Weiss – 40/41"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263022952833",
+            "Pink, 36/37",
+            "Pink – 36/37"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263022985601",
+            "Pink, 38/39",
+            "Pink – 38/39"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023018369",
+            "Pink, 40/41",
+            "Pink – 40/41"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023051137",
+            "Khaki-36/37",
+            "Khaki – 36/37"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023083905",
+            "Khaki-38/39",
+            "Khaki – 38/39"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023116673",
+            "Khaki-40/41",
+            "Khaki – 40/41"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023149441",
+            "Grün-36/37",
+            "Grün – 36/37"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023182209",
+            "Grün-38/39",
+            "Grün – 38/39"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023214977",
+            "Grün-40/41",
+            "Grün – 40/41"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023247745",
+            "Curry-36/37",
+            "Curry – 36/37"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023280513",
+            "Curry-38/39",
+            "Curry – 38/39"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023313281",
+            "Weiss Set-36/37",
+            "Set Weiss – 36/37"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023346049",
+            "Weiss Set-38/39",
+            "Set Weiss – 38/39"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023378817",
+            "Weiss Set-40/41",
+            "Set Weiss – 40/41"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023411585",
+            "Khaki Set-36/37",
+            "Set Khaki – 36/37"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023444353",
+            "Khaki Set-38/39",
+            "Set Khaki – 38/39"
+          ],
+          [
+            "gid://shopify/ProductOptionValue/12263023477121",
+            "Khaki Set-40/41",
+            "Set Khaki – 40/41"
+          ]
+        ]
+      }
+    ]
+  }
+}
