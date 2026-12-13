@@ -1,15 +1,4 @@
 {
- "gid://shopify/Product/15446273917313": {
-  "begriffe": [
-   "pool",
-   "pools",
-   "aufstellpool",
-   "swimmingpool",
-   "poolzubehör",
-   "pool zubehör"
-  ],
-  "handle": "rechteckiger-pool-fur-outdoor-wildnis-608700"
- },
  "gid://shopify/Product/15449116901761": {
   "begriffe": [
    "wichteln",
@@ -29,16 +18,6 @@
    "kleines geschenk"
   ],
   "handle": "kuscheltier-schottisches-hochlandrind-604400"
- },
- "gid://shopify/Product/15450836861313": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "3-in-1-wireless-ladestation-fur-apple-android-710200"
  },
  "gid://shopify/Product/15450848493953": {
   "begriffe": [
@@ -229,14 +208,6 @@
   ],
   "handle": "autoclean-kabelloser-handstaubsauger-de8c92"
  },
- "gid://shopify/Product/15481396265345": {
-  "begriffe": [
-   "powerbank",
-   "power bank",
-   "powerbanks"
-  ],
-  "handle": "kompakte-powerbank-mit-hoher-kapazitat-613400"
- },
  "gid://shopify/Product/15481712378241": {
   "begriffe": [
    "handwärmer",
@@ -245,14 +216,6 @@
    "taschenwärmer"
   ],
   "handle": "mini-usb-handwarmer-mit-magnetfunktion-639300"
- },
- "gid://shopify/Product/15481712640385": {
-  "begriffe": [
-   "powerbank",
-   "power bank",
-   "powerbanks"
-  ],
-  "handle": "mini-powerbank-abnehmbare-zylinderzellen-606800"
  },
  "gid://shopify/Product/15483934441857": {
   "begriffe": [
@@ -304,13 +267,13 @@
   ],
   "handle": "kabelloser-handstaubsauger-mit-lithium-akku-601700"
  },
- "gid://shopify/Product/15493500109185": {
+ "gid://shopify/Product/15493443453313": {
   "begriffe": [
    "powerbank",
    "power bank",
    "powerbanks"
   ],
-  "handle": "mini-powerbank-mit-hoher-kapazitat-815171"
+  "handle": "faltbarer-handyhalter-mit-powerbank-gehause-294948"
  },
  "gid://shopify/Product/15493811634561": {
   "begriffe": [
@@ -321,6 +284,14 @@
    "autostaubsauger"
   ],
   "handle": "mini-usb-tisch-staubsauger-880704"
+ },
+ "gid://shopify/Product/15493847843201": {
+  "begriffe": [
+   "powerbank",
+   "power bank",
+   "powerbanks"
+  ],
+  "handle": "kabellose-powerbank-fur-apple-watch-d41211"
  },
  "gid://shopify/Product/15495116030337": {
   "begriffe": [
@@ -368,17 +339,6 @@
   ],
   "handle": "camping-gaskocher-faltbar-865472"
  },
- "gid://shopify/Product/15496370782593": {
-  "begriffe": [
-   "pool",
-   "pools",
-   "aufstellpool",
-   "swimmingpool",
-   "poolzubehör",
-   "pool zubehör"
-  ],
-  "handle": "elektrische-luftpumpe-fur-pool-boote-834048"
- },
  "gid://shopify/Product/15496383660417": {
   "begriffe": [
    "staubsauger",
@@ -388,14 +348,6 @@
    "autostaubsauger"
   ],
   "handle": "kabelloser-mini-staubsauger-mit-geblase-616100"
- },
- "gid://shopify/Product/15497443705217": {
-  "begriffe": [
-   "powerbank",
-   "power bank",
-   "powerbanks"
-  ],
-  "handle": "mini-powerbank-schlusselanhanger-1200-mah-731136"
  },
  "gid://shopify/Product/15497472377217": {
   "begriffe": [
@@ -417,6 +369,9 @@
  },
  "gid://shopify/Product/15500904759681": {
   "begriffe": [
+   "powerbank",
+   "power bank",
+   "powerbanks",
    "geschenk für mann",
    "geschenk für ihn",
    "geschenke für männer",
@@ -424,14 +379,6 @@
    "geschenk für papa"
   ],
   "handle": "diy-qi-wireless-powerbank-kit-905920"
- },
- "gid://shopify/Product/15500929368449": {
-  "begriffe": [
-   "powerbank",
-   "power bank",
-   "powerbanks"
-  ],
-  "handle": "powerbank-10000-mah-oder-6000-mah-150400"
  },
  "gid://shopify/Product/15501007454593": {
   "begriffe": [
@@ -443,39 +390,6 @@
   ],
   "handle": "skmei-fashion-damenuhr-843456"
  },
- "gid://shopify/Product/15501866303873": {
-  "begriffe": [
-   "pool",
-   "pools",
-   "aufstellpool",
-   "swimmingpool",
-   "poolzubehör",
-   "pool zubehör"
-  ],
-  "handle": "hangekorb-fur-poolrand-643200"
- },
- "gid://shopify/Product/15503908929921": {
-  "begriffe": [
-   "pool",
-   "pools",
-   "aufstellpool",
-   "swimmingpool",
-   "poolzubehör",
-   "pool zubehör"
-  ],
-  "handle": "netz-buggy-tasche-fur-poolzubehor-614200"
- },
- "gid://shopify/Product/15503939862913": {
-  "begriffe": [
-   "pool",
-   "pools",
-   "aufstellpool",
-   "swimmingpool",
-   "poolzubehör",
-   "pool zubehör"
-  ],
-  "handle": "reinigungs-und-entwasserungsgerat-fur-pools-932992"
- },
  "gid://shopify/Product/15506302304641": {
   "begriffe": [
    "staubsauger",
@@ -486,16 +400,15 @@
   ],
   "handle": "kabelloser-usb-staubsauger-fur-auto-haushalt-061696"
  },
- "gid://shopify/Product/15506701287809": {
+ "gid://shopify/Product/15510858858881": {
   "begriffe": [
-   "pool",
-   "pools",
-   "aufstellpool",
-   "swimmingpool",
-   "poolzubehör",
-   "pool zubehör"
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
   ],
-  "handle": "drahtloses-pool-und-spa-thermometer-330624"
+  "handle": "multifunktionaler-chronograph-sport-quarzuhr-026688"
  },
  "gid://shopify/Product/15512281612673": {
   "begriffe": [
@@ -505,6 +418,16 @@
    "taschenwärmer"
   ],
   "handle": "winter-handwarmer-kissen-mit-cartoon-motiv-c420ff"
+ },
+ "gid://shopify/Product/15518599348609": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "commuter-laptop-rucksack-14-zoll-654464"
  },
  "gid://shopify/Product/15520388252033": {
   "begriffe": [
@@ -544,25 +467,6 @@
   ],
   "handle": "kubanische-gliederkette-mit-strass-45-cm-629400"
  },
- "gid://shopify/Product/15525502157185": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "quarzuhr-fur-damen-mit-farbverlauf-a9cdbd"
- },
- "gid://shopify/Product/16603595440519": {
-  "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
-  ],
-  "handle": "goldbeschichtete-kerze-mit-geburtstagsnachrich-160448"
- },
  "gid://shopify/Product/16603988197767": {
   "begriffe": [
    "kerze",
@@ -591,24 +495,23 @@
   ],
   "handle": "led-kerzen-weihnachtsdeko-618300"
  },
- "gid://shopify/Product/16647277052295": {
+ "gid://shopify/Product/16732099379591": {
   "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
+   "powerbank",
+   "power bank",
+   "powerbanks"
   ],
-  "handle": "grosser-rindsleder-rucksack-fur-herren-909760"
+  "handle": "aluminiumlegierung-powerbank-gehause-629800"
  },
- "gid://shopify/Product/16745327165831": {
+ "gid://shopify/Product/16744892563847": {
   "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
   ],
-  "handle": "aromatherapie-lampe-mit-duftkerze-und-rauchers-170176"
+  "handle": "duftlampe-mit-dimmbarer-kerzenlicht-base-827584"
  },
  "gid://shopify/Product/16767342281095": {
   "begriffe": [
@@ -672,15 +575,6 @@
   ],
   "handle": "trinkflasche-mit-strohhalm-500-ml-bpa-frei-3270e7"
  },
- "gid://shopify/Product/16776099234183": {
-  "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
-  ],
-  "handle": "handgemachtes-duftkerzen-set-274432"
- },
  "gid://shopify/Product/16776541176199": {
   "begriffe": [
    "wichteln",
@@ -691,7 +585,7 @@
   ],
   "handle": "weihnachtslichterkette-mit-roten-blumen-und-fr-664064"
  },
- "gid://shopify/Product/16776895627655": {
+ "gid://shopify/Product/16776899920263": {
   "begriffe": [
    "geschenk für mann",
    "geschenk für ihn",
@@ -699,6 +593,6 @@
    "geschenk für freund",
    "geschenk für papa"
   ],
-  "handle": "handtaschen-portemonnaie-aus-kuhleder-833728"
+  "handle": "erste-schicht-rindsleder-geldborse-mit-reissve-381312"
  }
 }
