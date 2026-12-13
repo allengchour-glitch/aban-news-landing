@@ -1,0 +1,720 @@
+{
+ "id": "gid://shopify/Product/15445270921601",
+ "title": "3-in-1 Nagellackstift · einzeln oder 5er-Set",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17876246266241",
+   "name": "Farbe",
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943457153",
+     "name": "Farbton 10-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943489921",
+     "name": "Farbton 10-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943522689",
+     "name": "Farbton 11-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943555457",
+     "name": "Farbton 11-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943588225",
+     "name": "Farbton 12-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943620993",
+     "name": "Farbton 12-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943653761",
+     "name": "Farbton 13-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943686529",
+     "name": "Farbton 13-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943719297",
+     "name": "Farbton 14-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943752065",
+     "name": "Farbton 14-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943784833",
+     "name": "Farbton 15-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943817601",
+     "name": "Farbton 15-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943850369",
+     "name": "Farbton 16-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943883137",
+     "name": "Farbton 16-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943915905",
+     "name": "Farbton 17-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943948673",
+     "name": "Farbton 17-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307943981441",
+     "name": "Farbton 18-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944014209",
+     "name": "Farbton 18-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58333997236615",
+     "name": "Farbton 19-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58333997269383",
+     "name": "Farbton 19-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944112513",
+     "name": "Farbton 1-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944145281",
+     "name": "Farbton 1-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944178049",
+     "name": "Farbton 20-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944210817",
+     "name": "Farbton 20-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944243585",
+     "name": "Farbton 2-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944276353",
+     "name": "Farbton 2-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944309121",
+     "name": "Farbton 3-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944341889",
+     "name": "Farbton 3-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944374657",
+     "name": "Farbton 4-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944407425",
+     "name": "Farbton 4-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944440193",
+     "name": "Farbton 5-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944472961",
+     "name": "Farbton 5-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944505729",
+     "name": "Farbton 6-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944538497",
+     "name": "Farbton 6-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944571265",
+     "name": "Farbton 7-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944604033",
+     "name": "Farbton 7-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944636801",
+     "name": "Farbton 8-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944669569",
+     "name": "Farbton 8-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944702337",
+     "name": "Farbton 9-1 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12307944735105",
+     "name": "Farbton 9-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58333997302151",
+     "name": "Farbton 11–15-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58333997334919",
+     "name": "Farbton 16–20-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58333997367687",
+     "name": "Farbton 1–5-5 Stück",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58333997400455",
+     "name": "Farbton 6–10-5 Stück",
+     "hasVariants": true
+    }
+   ]
+  }
+ ],
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/56060587835777",
+    "sku": "CJ-CJYD243239202BY",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 10-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060587868545",
+    "sku": "CJ-CJYD243239203CX",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 10-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060587901313",
+    "sku": "CJ-CJYD243239204DW",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 11-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060587934081",
+    "sku": "CJ-CJYD243239205EV",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 11-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060587966849",
+    "sku": "CJ-CJYD243239206FU",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 12-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060587999617",
+    "sku": "CJ-CJYD243239207GT",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 12-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588032385",
+    "sku": "CJ-CJYD243239208HS",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 13-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588065153",
+    "sku": "CJ-CJYD243239209IR",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 13-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588097921",
+    "sku": "CJ-CJYD243239210JQ",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 14-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588130689",
+    "sku": "CJ-CJYD243239211KP",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 14-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588163457",
+    "sku": "CJ-CJYD243239212LO",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 15-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588196225",
+    "sku": "CJ-CJYD243239213MN",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 15-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588228993",
+    "sku": "CJ-CJYD243239214NM",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 16-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588261761",
+    "sku": "CJ-CJYD243239215OL",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 16-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588294529",
+    "sku": "CJ-CJYD243239216PK",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 17-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588327297",
+    "sku": "CJ-CJYD243239217QJ",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 17-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588360065",
+    "sku": "CJ-CJYD243239218RI",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 18-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588392833",
+    "sku": "CJ-CJYD243239219SH",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 18-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588425601",
+    "sku": "CJ-CJYD243239220TG",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 19-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588458369",
+    "sku": "CJ-CJYD243239221UF",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 19-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588491137",
+    "sku": "CJ-CJYD243239222VE",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 1-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588523905",
+    "sku": "CJ-CJYD243239223WD",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 1-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588556673",
+    "sku": "CJ-CJYD243239224XC",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 20-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588589441",
+    "sku": "CJ-CJYD243239225YB",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 20-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588622209",
+    "sku": "CJ-CJYD243239226ZA",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 2-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588654977",
+    "sku": "CJ-CJYD243239227AZ",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 2-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588687745",
+    "sku": "CJ-CJYD243239228BY",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 3-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588720513",
+    "sku": "CJ-CJYD243239229CX",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 3-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588753281",
+    "sku": "CJ-CJYD243239230DW",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 4-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588786049",
+    "sku": "CJ-CJYD243239231EV",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 4-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588818817",
+    "sku": "CJ-CJYD243239232FU",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 5-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588851585",
+    "sku": "CJ-CJYD243239233GT",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 5-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588884353",
+    "sku": "CJ-CJYD243239234HS",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 6-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588917121",
+    "sku": "CJ-CJYD243239235IR",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 6-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588949889",
+    "sku": "CJ-CJYD243239236JQ",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 7-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060588982657",
+    "sku": "CJ-CJYD243239237KP",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 7-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060589015425",
+    "sku": "CJ-CJYD243239238LO",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 8-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060589048193",
+    "sku": "CJ-CJYD243239239MN",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 8-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060589080961",
+    "sku": "CJ-CJYD243239240NM",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 9-1 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060589113729",
+    "sku": "CJ-CJYD243239241OL",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 9-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060589146497",
+    "sku": "CJ-CJYD243239242PK",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 11–15-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060589179265",
+    "sku": "CJ-CJYD243239244RI",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 16–20-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060589212033",
+    "sku": "CJ-CJYD243239246TG",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 1–5-5 Stück"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56060589244801",
+    "sku": "CJ-CJYD243239248VE",
+    "price": "27.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Farbton 6–10-5 Stück"
+     }
+    ]
+   }
+  ]
+ }
+}
