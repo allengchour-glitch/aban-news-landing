@@ -1,0 +1,121 @@
+{
+  "run": "R451",
+  "asOf": "2026-12-13T16:18:41+01:00",
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "0e272bad13e5a592cbf02e29e025858e5edd4c30",
+  "hashes": {
+    "sections/luxe-edit-home.liquid": "8ab902b59f840e885a2ebb66d85a0cd89d4ff25ffb5f899aa1941a90dc679d1f",
+    "snippets/lx-atelier-start.liquid": "349e244bf156a9d5f18cd26f5e8985d2a2eaf47b5dc9c9f6f725df8af4220963",
+    "templates/index.json": "0191bfe19a4f76506ae0de13216ec6738e610c7abce5ad5908b50aa2aadf398c"
+  },
+  "pageId": "768333218183",
+  "published": false,
+  "previous": "R450",
+  "items": [
+    {
+      "code": "d2",
+      "handle": "satin-bluse-mit-langen-armeln-605700",
+      "variants": [
+        "67748026745223",
+        "67748026777991",
+        "67748026810759",
+        "67748026843527",
+        "67748026876295"
+      ]
+    },
+    {
+      "code": "d3",
+      "handle": "weite-anzughose-609100",
+      "variants": [
+        "67671678845319",
+        "67674607190407",
+        "67674607223175",
+        "67674607255943"
+      ]
+    },
+    {
+      "code": "h0",
+      "handle": "herren-locker-sitzender-crewneck-pullover-632800",
+      "variants": [
+        "67757023854983",
+        "67757023887751",
+        "67757023920519",
+        "67757023953287",
+        "67757023986055",
+        "67757024018823",
+        "67757024051591"
+      ]
+    },
+    {
+      "code": "h1",
+      "handle": "herren-cargo-hose-trail-multi-pocket-outdoor",
+      "variants": [
+        "55802471154049",
+        "55802471186817",
+        "55802471219585",
+        "55802471252353",
+        "55802471285121"
+      ]
+    },
+    {
+      "code": "k4",
+      "handle": "kinder-sweatshirt-set-aus-baumwolle-613200",
+      "variants": [
+        "67668156875143",
+        "67668156907911",
+        "67668156940679",
+        "67668156973447",
+        "67668157006215",
+        "67668157038983"
+      ]
+    },
+    {
+      "code": "b1",
+      "handle": "baby-strick-zweiteiler-mit-langen-armeln-614000",
+      "variants": [
+        "67676057796999",
+        "67676057829767",
+        "67676057862535",
+        "67676057895303",
+        "67676057928071"
+      ]
+    }
+  ],
+  "links": [
+    "/pages/outfit-helfer?stil=d",
+    "/pages/outfit-helfer?stil=h",
+    "/pages/outfit-helfer?stil=a",
+    "/pages/outfit-helfer?stil=b"
+  ],
+  "languages": [
+    "de",
+    "fr"
+  ],
+  "checks": {
+    "liquid": 228,
+    "layouts": 88,
+    "offlinePaths": 8,
+    "shopify": "DE/FR mobil und Desktop mit temporär sichtbarem Entwurf. Danach Sichtbarkeit an die Seite gebunden und im verborgenen Zustand gegengeprüft. Drei SHA-256 bestätigt."
+  },
+  "previewSha256": "9e1d22d3e5b26171e95002192230c0d7f952c5041cb9776b7b05df74d8128f69",
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "next": "Freigabe zum erweiterten Theme abwarten. Vor Publikation 16 vorgemerkte Dateien frisch vergleichen, einschliesslich der weiteren Hinweise in blocks/buy-buttons.liquid. Kein force. Erst Theme prüfen, dann Seite freischalten, alle DE/FR-Einstiege öffentlich zurücklesen."
+}
