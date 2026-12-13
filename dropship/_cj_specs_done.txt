@@ -6587,3 +6587,4 @@ sportliche-wasserdichte-uhr-1b1070	gesetzt-4
 sport-smartwatch-mit-touchscreen-595aa4	gesetzt-3
 pedometer-bluetooth-uhr-bc17a5	gesetzt-6
 rabbit-kinder-quarzuhr-565120	gesetzt-3
+smartwatch-mit-foto-und-schrittzahler-d38d13	gesetzt-2
