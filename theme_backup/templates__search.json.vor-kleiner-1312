@@ -1,0 +1,202 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "search": {
+      "type": "search-header",
+      "blocks": {
+        "heading": {
+          "type": "_heading",
+          "static": true,
+          "settings": {
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "text": "",
+            "read_only": true,
+            "alignment": "left",
+            "show_alignment": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "search": {
+          "type": "_search-input",
+          "static": true,
+          "settings": {
+            "width": "custom",
+            "custom_width": 50,
+            "inherit_color_scheme": true,
+            "color_scheme": ""
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "alignment": "flex-start",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 40,
+        "padding-block-end": 0
+      }
+    },
+    "main": {
+      "type": "search-results",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": true,
+            "filter_style": "horizontal",
+            "filter_width": "centered",
+            "text_label_case": "default",
+            "show_swatch_label": false,
+            "show_filter_label": false,
+            "enable_sorting": true,
+            "enable_grid_density": true,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "facets_margin_bottom": 8,
+            "facets_margin_right": 20
+          },
+          "blocks": {}
+        },
+        "product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_cFExAi": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_j7qXTx": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_fYkUgG": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_cFExAi",
+            "product_title_j7qXTx",
+            "price_fYkUgG"
+          ]
+        }
+      },
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "medium",
+        "mobile_product_card_size": "small",
+        "product_grid_width": "centered",
+        "full_width_on_mobile": true,
+        "columns_gap_horizontal": 16,
+        "columns_gap_vertical": 24,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
+    },
+    "lux_search_help": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{%- if search.performed and search.results_count == 0 -%}<div style=\"max-width:760px;margin:0 auto;text-align:center\"><h2 style=\"font-size:20px;margin:0 0 6px\">Nichts zu „{{ search.terms }}\" gefunden 🔍</h2><p style=\"color:#666;margin:0 0 14px\">Versuch's mit einem anderen Begriff – oder stöbere in unseren beliebten Bereichen:</p><div><a href=\"/collections/bestseller-shop\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">🔥 Bestseller</a><a href=\"/collections/damen-mode\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">👗 Damen-Mode</a><a href=\"/collections/fur-ihn\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">👨 Herren</a><a href=\"/collections/premium-schmuck\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">💎 Schmuck</a><a href=\"/collections/uhren\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">⌚ Uhren</a><a href=\"/collections/schuhe\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">👟 Schuhe</a><a href=\"/collections/audio-sub\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">🎧 Audio</a><a href=\"/collections/gaming\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">🎮 Gaming</a><a href=\"/collections/wohnen-dekoration\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">🏠 Wohnen</a><a href=\"/collections/premium-geschenke\" style=\"display:inline-block;padding:8px 14px;border:1px solid #ddd;border-radius:20px;text-decoration:none;color:#222;font-size:14px;margin:4px\">🎁 Geschenke</a></div><p style=\"margin:16px 0 0\"><a href=\"/pages/marken-kategorien\" style=\"color:#1a1a1a;font-weight:600\">→ Alle Marken & Kategorien ansehen</a></p></div>{%- endif -%}",
+        "section_width": "page-width",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    }
+  },
+  "order": [
+    "search",
+    "main",
+    "lux_search_help"
+  ]
+}

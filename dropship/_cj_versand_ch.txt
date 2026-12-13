@@ -2785,3 +2785,4 @@ gid://shopify/Product/15502304805249	ok	3-in-1 Kabelloses Ladegerät, faltbar, m
 gid://shopify/Product/15524079305089	ok	Magnetisches Lernspielzeug für Kinder
 gid://shopify/Product/16800083083655	ok	Kompakte Powerbank-Tasche in Schwarz
 gid://shopify/Product/16603767505287	ok	Tragbarer Infrarot-Zähler mit Magnetfuss
+gid://shopify/Product/16800550715783	ok	Facial Steamer Nano Spray – 14x20x13,5 cm

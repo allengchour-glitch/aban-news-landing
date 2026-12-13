@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 🔲 Produktkarten kleiner, mehr Produkte (Betreiber «bilder kleiner … mehr produkte anzeigen»)
+Live-Theme 214565814663: templates/collection.json, search.json, collection.lxwelten/lxkopf/lxbewegt/lxbewegt2.json → product_card_size medium→small (Mindestbreite Karte 260→180 px, Desktop ~5→7 je Reihe), products_per_page 24→36 (Schema-Max), Abstand 16/32→12/24; mobile war schon «small» (2 Spalten). Startseite: assets/luxe-edit.css Anhang `/* lx-kleiner-1312 */` Handy-Karussell 72%→46% Breite (≈2 Karten sichtbar statt 1,3). Alles zurückgelesen. Sicherungen theme_backup/*.vor-kleiner-1312. Rückweg: Sicherungen hochladen.
+
 ## 2026-12-13 💍 csv4you-Login geht (Betreiber gab Passwort im Chat 23:00 UTC)
 Zugang in /tmp/csv4you_env.sh (600; nach Neustart weg → aus Sitzungsprotokoll 13.12. oder per «Passwort vergessen» an info@). Login per POST login-csv-datenservice.html (Felder formular=send, sitename aus Formular, login_name, login_pass) → /?start=true. Stand 23:00: GALLAY-Daten NOCH NICHT freigeschaltet (Datenpool leer, keine Universaldateien) — wartet auf Zahlungseingang. Erinnerung 16.12. 09:17 UTC (trig_016f5UKucb49uCyLCx7WeTkV) prüft und importiert.
 
