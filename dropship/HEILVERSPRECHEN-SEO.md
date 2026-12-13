@@ -1,6 +1,6 @@
-# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-13 12:33 UTC
+# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-13 20:31 UTC
 
-Geprüft: 62340 aktive Produkte · SEO bereinigt: 0 · Fehler: 0
+Geprüft: 62579 aktive Produkte · SEO bereinigt: 2 · Fehler: 0
 
 ## Offen (Produkttitel selbst noch mit Muster → Hauptwache/Ersatztabelle)
 
@@ -9,6 +9,7 @@ Geprüft: 62340 aktive Produkte · SEO bereinigt: 0 · Fehler: 0
 - `beauty-instrument-zur-akne-marken-reparatur-563136` — SEO-Titel: Beauty-Instrument zur Akne-Marken-Reparatur | LuxeStyle CH
 - `akne-reinigungsgerat-ultraschall-214272` — SEO-Titel: Akne-Reinigungsgerät Ultraschall | LuxeStyle CH
 - `akne-lichttherapiegerat-kabellos-mit-ladestati-f9752b` — SEO-Titel: Akne-Lichttherapiegerät kabellos mit Ladestation | LuxeStyle CH
+- `wasserdichter-abdeckstift-fur-tattoos-narben-617600` — SEO-Titel: Wasserdichter Abdeckstift für Tattoos & Narben | LuxeStyle CH
 - `waschbare-inkontinenz-pads-fur-senioren-630800` — SEO-Titel: Waschbare Inkontinenz-Pads für Senioren | LuxeStyle CH
 
 ## Handles mit Krankheitswort (4) — Umbenennen nur mit 301, Betreiber-/Sichtprüfung

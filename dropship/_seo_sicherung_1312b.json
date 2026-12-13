@@ -1,0 +1,72 @@
+[
+ {
+  "typ": "produkt",
+  "handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
+  "id": "gid://shopify/Product/16592643817863",
+  "seo": {
+   "title": "Rizinusöl-Wickel Bauch & Nacken ab CHF 16.90 – wiederverwendbar",
+   "description": "Wiederverwendbarer Rizinusöl-Wickel für Bauch und Nacken, mit Knöpfen, Klett oder Gummiband, auch als Set. 4 Farben. Versand in der Schweiz CHF 4.90, gratis ab CHF 50."
+  }
+ },
+ {
+  "typ": "produkt",
+  "handle": "ambiente-luftbefeuchter-005440",
+  "id": "gid://shopify/Product/15454385373569",
+  "seo": {
+   "title": "Ambiente Luftbefeuchter | LuxeStyle CH",
+   "description": "Ambiente Luftbefeuchter bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  }
+ },
+ {
+  "typ": "produkt",
+  "handle": "flower-knows-unicorn-relief-puder-blush-203584",
+  "id": "gid://shopify/Product/15508202586497",
+  "seo": {
+   "title": "Flower Knows Unicorn Relief Puder-Blush | LuxeStyle CH",
+   "description": "Flower Knows Unicorn Relief Puder-Blush – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ {
+  "typ": "produkt",
+  "handle": "fressnapf-fur-katzen-kleine-hunde-619008",
+  "id": "gid://shopify/Product/15508716683649",
+  "seo": {
+   "title": "Fressnapf für Katzen & kleine Hunde | LuxeStyle CH",
+   "description": "Fressnapf für Katzen & kleine Hunde – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ {
+  "typ": "produkt",
+  "handle": "elektrisches-gesichtsreinigungsbursten-set-e2dc4a",
+  "id": "gid://shopify/Product/15450840400257",
+  "seo": {
+   "title": "Elektrisches Gesichtsreinigungsbürsten-Set | LuxeStyle CH",
+   "description": "Elektrisches Gesichtsreinigungsbürsten-Set bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code…"
+  }
+ },
+ {
+  "typ": "produkt",
+  "handle": "outdoor-sportuhr-mit-gps-und-bluetooth-telefon-620200",
+  "id": "gid://shopify/Product/15449119916417",
+  "seo": {
+   "title": null,
+   "description": "Outdoor-Sportuhr mit GPS und Bluetooth-Telefonie bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code…"
+  }
+ },
+ {
+  "typ": "kollektion",
+  "handle": "sub-aroma-diffuser",
+  "id": "gid://shopify/Collection/688563814785",
+  "seo": {
+   "title": "Aroma-Diffuser & Luftbefeuchter | LuxeStyle",
+   "description": "Aroma-Diffuser & Luftbefeuchter für Wohlfühl-Duft und besseres Raumklima. Gratis-Versand in der Schweiz ab CHF 50."
+  }
+ },
+ {
+  "typ": "artikel",
+  "handle": "rizinusoel-wickel-anwendung-anleitung",
+  "id": "gid://shopify/Article/1002487841153",
+  "title_tag": null,
+  "description_tag": null
+ }
+]

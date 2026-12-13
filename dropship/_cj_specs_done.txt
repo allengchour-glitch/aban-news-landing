@@ -6566,3 +6566,4 @@ fischschuppen-armband-fur-apple-watch-c3c2ed	gesetzt-1
 smartwatch-b57-mit-farbdisplay-fur-sport-und-a-0747b9	gesetzt-6
 outdoor-smartwatch-fur-ios-und-android-a8eb21	gesetzt-8
 kontrast-lederarmband-aca8ed	gesetzt-1
+smartwatch-mit-herzfrequenz-und-sporttracking-e83cf7	gesetzt-4

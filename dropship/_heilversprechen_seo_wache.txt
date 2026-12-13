@@ -56,3 +56,5 @@
 2026-12-09	gid://shopify/Product/16775535886727	title+description	plasma-gesichtsreinigungsgerat-pink-675136
 2026-12-10	gid://shopify/Product/16777676489095	title+description	elektrische-massagepistole-eb3bff
 2026-12-11	gid://shopify/Product/16781662028167	title+description	smart-bracelet-mit-herzfrequenz-blutdruck-und-436480
+2026-12-13	gid://shopify/Product/16800267370887	title+description	wasserdichter-abdeckstift-fur-tattoos-narben-617600
+2026-12-13	gid://shopify/Product/16800437600647	title+description	handgerat-zur-hochfrequenz-elektrotherapie-fdc117
