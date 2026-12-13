@@ -19695,3 +19695,6 @@ kabellose-bluetooth-kopfhoerer-622200	2606200534461623000	7	8.09	ok	landeseite
 kabellose-knochenschall-sport-kopfhorer-623600	2606170635171624300	7	8.46	ok	landeseite
 smart-armband-712704	1405837831313690624	7	5.73	ok	landeseite
 intelligenter-handring-204224	1392049425391685632	7	7.19	ok	landeseite
+qs19-smart-armband-mit-gesundheitsmonitoring-235136	1371277545420492800	7	7.73	ok	landeseite
+dtx-smartwatch-1-78-hd-sport-alarm-356160	1370941663236722688	6	7.55	ok	landeseite
+smart-armband-fur-herzfrequenz-und-sport-065024	1370932855324151808	7	6.64	ok	landeseite
