@@ -19824,3 +19824,12 @@ holz-bluetooth-lautsprecher-608200	2607310901361600200	7	15.77	ok	landeseite
 bluetooth-speaker-mit-mikrofon-stage-lights-610300	2509110238171610500	1	136.29	ok	landeseite
 polierscheibe-fur-spiegelglatte-autolacke-610500	2505180955401610700	16	8.54	ok	landeseite
 mh1-faltbares-over-ear-bluetooth-headset-604000	2607310822051604700	7	13.37	ok	landeseite
+metall-roboter-usb-stick-springman-050240	1611199476058828800	16	5.49	ok	landeseite
+usb-2-0-farbdisplay-tester-mit-bluetooth-786944	1610874310980284416	16	5.39	ok	landeseite
+kabelloses-ladegerat-615800	2607311012531617000	0	-	KEINE CH-Option → DRAFT	landeseite
+auto-organizer-beutel-fcf2db	4B73AAB0-3D2A-4CD9-B017-2897A36F759F	16	9.29	ok	landeseite
+manikure-diamant-schmuckset-24-facher-616900	2406220813061617100	16	7.13	ok	landeseite
+elegante-mid-heel-pumps-mit-offener-spitze-628400	2607311036101629000	16	11.80	ok	landeseite
+lost-paradise-nagel-set-im-dark-personality-st-610700	2406200322571611000	0	-	KEINE CH-Option → DRAFT	landeseite
+schlussel-organizer-aus-karbonfaser-aluminium-b75065	3B017948-E9F2-40BC-98F4-B2E50966236F	16	6.33	ok	landeseite
+vintage-pumps-mit-knochelriemen-628400	2607310931111629000	16	11.31	ok	landeseite

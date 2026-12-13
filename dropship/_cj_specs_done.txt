@@ -6616,3 +6616,5 @@ k60-bluetooth-smartwatch-mit-touchscreen-a0208a	gesetzt-4
 t6-robuste-smartwatch-1-3-zoll-7c037b	gesetzt-4
 dm12-fashion-smartwatch-mit-grossem-display-6b1c25	gesetzt-4
 smartwatch-mit-herzfrequenzmesser-schrittzahle-63193d	gesetzt-6
+h80-smartwatch-mit-blutsauerstoffmessung-10605c	gesetzt-6
+nylon-uhrenarmband-fur-outdoor-3dca9e	gesetzt-2
