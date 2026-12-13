@@ -139,19 +139,24 @@
     var gezeigt,hashGesprungen=false;
     // Pro Sprungziel nur eine Karte. Widersprüchliche Einträge dürfen
     // weder den ersten Treffer noch einen älteren Kaufknopf freigeben.
-    function kaufkarten(liste){
+    function kaufkarten(liste,bisher){
       if(!Array.isArray(liste))return [];
       var karten=new Map(), links=new Map();
       liste.forEach(function(p){
-        if(!p||typeof p.slug!=='string'||!/^[a-z0-9-]+$/.test(p.slug))return;
-        if(p.buy)links.set(p.buy,(links.get(p.buy)||0)+1);
+        if(!p||typeof p!=='object')return;
+        // Auch fremde Zeilen und Kampagnenvarianten belegen dasselbe Ziel.
+        var treffer=typeof p.buy==='string'&&/^https:\/\/buy\.stripe\.com(?::443)?\/([a-z0-9]+)\/?(?:[?#].*)?$/i.exec(p.buy.trim());
+        var ziel=treffer&&'https://buy.stripe.com/'+treffer[1];
+        if(ziel)links.set(ziel,(links.get(ziel)||0)+1);
+        if(typeof p.slug!=='string'||!/^(?!en-)[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug))return;
         if(karten.has(p.slug))karten.get(p.slug).mehrdeutig=true;
-        else karten.set(p.slug,{produkt:p});
+        else karten.set(p.slug,{produkt:p,ziel:ziel});
       });
       return Array.from(karten.values(),function(karte){
         var p=karte.produkt;
-        if(!karte.mehrdeutig && links.get(p.buy)===1 && typeof p.buy==='string'
-           && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(p.buy)
+        if(!karte.mehrdeutig && p.buy===karte.ziel && links.get(p.buy)===1
+           && (!bisher||!bisher.has(p.buy)||bisher.get(p.buy)===p.slug)
+           && typeof p.title==='string' && p.title.trim()
            && typeof p.price==='string' && /^(?:[A-Z]{3} |€|\$)\d+(?:\.\d{2})?$/.test(p.price))return p;
         return Object.assign({},p,{buy:'',price:''});
       });
@@ -207,11 +212,13 @@
     // Kaufkarten sofort aus derselben erzeugten Katalogquelle zeigen. Ein
     // hängender Abruf darf die vorhandenen Angebote nicht verstecken.
     var ersatz=kaufkarten(window.ABAN_SHOP);
+    var bisher=new Map();
+    ersatz.forEach(function(p){if(p.buy)bisher.set(p.buy,p.slug);});
     render(ersatz);
     // Frische Daten übernehmen; gleicher Inhalt erhält Karten und Tastaturfokus.
     fetch('/data/shop-products.json',{cache:'no-store'})
       .then(function(r){return r.ok?r.json():null;})
-      .then(function(d){ var frisch=kaufkarten(d); if(frisch.length)render(frisch); })
+      .then(function(d){ var frisch=kaufkarten(d,bisher); if(frisch.length)render(frisch); })
       .catch(function(){ /* Der bereits angezeigte Ersatzkatalog bleibt stehen. */ });
   })();
 </script>

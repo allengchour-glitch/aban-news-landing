@@ -25,6 +25,11 @@ import sys
 import pathlib
 from pathlib import Path
 
+if __package__:
+    from .shop_selfcheck import kaufzielfehler
+else:
+    from shop_selfcheck import kaufzielfehler
+
 ROOT = Path(__file__).resolve().parent.parent
 MARK = "data-aban-kit"
 SKRIPT = '<script defer src="/js/kit-preis.js"></script>'
@@ -159,11 +164,16 @@ BLOCK_RE = re.compile(r"<aside[^>]*\bdata-aban-kit\b.*?</aside>\s*", re.S | re.I
 def produkte() -> dict:
     """slug -> {title, price, buy} aus den live erzeugten Stripe-Produkten."""
     f = ROOT / "data" / "shop-products.json"
-    try:
-        liste = json.loads(f.read_text(encoding="utf-8"))
-    except Exception:  # noqa: BLE001
-        return {}
-    return {p["slug"]: p for p in liste if p.get("slug")}
+    liste = json.loads(f.read_text(encoding="utf-8"))
+    if not isinstance(liste, list) or not all(isinstance(p, dict) and isinstance(p.get("slug"), str)
+                                              and p["slug"] for p in liste):
+        raise ValueError("Shopliste oder Produktkennung fehlt")
+    # Vor der Umwandlung in ein Wörterbuch prüfen, sonst gehen doppelte
+    # Kennungen verloren und landen ohne JavaScript direkt im Kaufknopf.
+    fehler = kaufzielfehler(liste, ROOT / "data" / "stripe-state.json", set())
+    if fehler:
+        raise ValueError(" · ".join(fehler))
+    return {p["slug"]: p for p in liste}
 
 
 def block(slug: str, p: dict, einleitung: str = "Direkt loslegen?") -> str:
@@ -227,7 +237,11 @@ def skript(h: str) -> str:
 
 def main() -> int:
     dry = "--dry" in sys.argv
-    kat = produkte()
+    try:
+        kat = produkte()
+    except (OSError, ValueError) as exc:
+        print(f"✖ Kaufziele nicht bestätigt. Keine Seite geändert. {exc}")
+        return 1
     if not kat:
         print("✖ data/shop-products.json nicht lesbar — nichts geändert.")
         return 1

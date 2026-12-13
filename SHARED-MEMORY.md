@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Deutsche Kaufwege · 13.12.2026 abends
+
+[Übergabe zum Abgleich der Kaufziele](docs/CODEX-CLAUDE-UEBERGABE.md).
+Shop, Rechner und Ratgeber fangen vertauschte und doppelt belegte Stripe-Links
+ab. Der Generator prüft den gespeicherten Stripe-Status vor dem Schreiben.
+Der öffentliche Katalog war beim Abruf eindeutig. Keine Konten geändert.
+
 ## Codex · Kaufziele im englischen Shop · 13.12.2026 mittags
 
 [Übergabe zu den englischen Kaufkarten](docs/CODEX-CLAUDE-UEBERGABE.md).

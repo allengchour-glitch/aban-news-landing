@@ -36,10 +36,10 @@ function kasten(slug = 'demo', mitKnopf = true) {
   };
 }
 
-async function lauf(liste, { kaesten = [kasten()], ok = true, netzfehler = false, jsonfehler = false } = {}) {
+async function lauf(liste, { kaesten = [kasten()], ok = true, netzfehler = false, jsonfehler = false, ersatz } = {}) {
   const aufrufe = [];
   vm.runInNewContext(quelle, {
-    URL,
+    URL, window: { ABAN_SHOP: ersatz },
     document: { querySelectorAll: () => kaesten },
     fetch: async (url, optionen) => {
       aufrufe.push({ url, optionen });
@@ -232,20 +232,22 @@ for (const [name, slug] of Object.entries(seiten)) {
   const knopf = knoepfe[0] || '';
   const titel = knopf.match(/data-rechner-kauf="([^"]+)"/)?.[1];
   pruefe(knoepfe.length === 1 && knopf.includes('href="/shop.html#kit-' + slug + '"'), name + ': richtige Ersatzkarte');
+  pruefe(/<script defer src="\/js\/shop-config\.js"><\/script>\s*<script defer src="\/js\/kit-preis\.js"><\/script>/.test(html),
+    name + ': erzeugte Vergleichsdaten vor dem Preisabgleich laden');
   pruefe((html.match(/src="\/js\/kit-preis\.js"/g) || []).length === 1 && !html.includes('/data/shop-products.json'),
     name + ': ein gemeinsamer Abruf, kein konkurrierender Inline-Kaufweg');
   const a = rechnerLink(slug, titel);
-  const { aufrufe } = await lauf([null, { ...beispiel, slug }], { kaesten: [a] });
+  const { aufrufe } = await lauf([null, { ...beispiel, slug }], { kaesten: [a], ersatz: [{ ...beispiel, slug }] });
   pruefe(aufrufe.length === 1 && a.href === beispiel.buy && a.rel === 'noopener' && !a.target &&
     a.textContent === titel + ' kaufen — CHF 12', name + ': direkter Checkout mit passendem Kurztext');
 }
 
 const shopQuelle = [...seite('shop').matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .find(m => m[1].includes('/data/shop-products.json'))[1];
-async function karten(liste, ok) {
+async function karten(liste, ok, ersatz = [beispiel]) {
   const grid = { contains: () => false };
   vm.runInNewContext(shopQuelle, {
-    window: { ABAN_SHOP: [beispiel] }, location: { hash: '' },
+    window: { ABAN_SHOP: ersatz }, location: { hash: '' },
     document: { getElementById: id => id === 'shop' ? grid : null },
     fetch: async () => ({ ok, json: async () => liste }),
   });
@@ -265,7 +267,7 @@ for (const [fall, liste] of [
   ['Checkout doppelt', [beispiel, { ...beispiel, slug: 'fremd' }]],
 ]) {
   const a = rechnerLink('demo', 'Beispiel');
-  await lauf(liste, { kaesten: [a] });
+  await lauf(liste, { kaesten: [a], ersatz: [beispiel] });
   pruefe(a.href === '/shop.html#kit-demo' && a.textContent === 'Beispiel im Shop ansehen', fall + ': Karte beibehalten');
   const html = await karten(liste, true);
   pruefe((html.match(/id="kit-demo"/g) || []).length === 1 && !html.includes('<a ') &&
@@ -274,14 +276,14 @@ for (const [fall, liste] of [
 for (const price of ['CHF 14.95', '€29', '$15', 'GBP 19']) {
   const a = rechnerLink('demo', 'Beispiel');
   const neu = einzeln({ price, buy: 'https://buy.stripe.com/Neu' });
-  await lauf(neu, { kaesten: [a] });
+  await lauf(neu, { kaesten: [a], ersatz: [beispiel] });
   const html = await karten(neu, true);
   pruefe(a.href === neu[0].buy && a.textContent.endsWith(price) && html.includes('href="' + a.href + '"') &&
     html.includes('Kaufen — ' + price), 'Frische Zuordnung mit unveränderter Währung ' + price);
 }
 for (const optionen of [{ ok: false }, { netzfehler: true }, { jsonfehler: true }]) {
   const a = rechnerLink('demo', 'Beispiel');
-  await lauf([beispiel], { ...optionen, kaesten: [a] });
+  await lauf([beispiel], { ...optionen, kaesten: [a], ersatz: [beispiel] });
   pruefe(a.href === '/shop.html#kit-demo', 'Bei Abruffehler bleibt der Produktanker');
 }
 pruefe((await karten(einzeln({ buy: '' }), false)).includes('href="' + beispiel.buy + '"'), 'HTTP-Fehler erhält bereits geladene Ersatzkarte');
@@ -323,6 +325,60 @@ const enA = { ...beispiel, slug: 'en-demo', price: '€12' };
 const enB = { ...enA, slug: 'en-zwei', buy: 'https://buy.stripe.com/Zwei' };
 const intakt = { ...enA, slug: 'en-drei', buy: 'https://buy.stripe.com/Drei', price: '€12.50' };
 const kaufziele = html => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m => m[1]);
+// Gleicher Preis, getrennte Produkte. Neue Links, Rückzug und Erholung
+// mit demselben Client wie bei der Erstanzeige prüfen.
+const zwei = { ...beispiel, slug: 'zwei', buy: 'https://buy.stripe.com/Zwei' };
+const drei = { ...beispiel, slug: 'drei', buy: 'https://buy.stripe.com/Drei' };
+const bestand = [beispiel, zwei, drei];
+for (const [fall, zeilen] of [
+  ['Tausch', [{ ...beispiel, buy: zwei.buy }, { ...zwei, buy: beispiel.buy }]],
+  ['Doppeltes Ziel', [beispiel, { ...zwei, buy: beispiel.buy }]],
+  ['Doppelte Kennung', [beispiel, { ...beispiel, buy: '' }]],
+  ['Kampagne', [{ ...zwei, buy: beispiel.buy + '?utm_source=test' }, beispiel]],
+  ['Fremde Zeile', [beispiel, { slug: 'en-demo', buy: ' HTTPS://BUY.STRIPE.COM:443/Demo12/#test ' }]],
+  ['Fehlende Kennung', [{ buy: beispiel.buy }, beispiel]],
+  ['Falscher Besitzer nach Rückzug', [{ ...beispiel, buy: zwei.buy }, { ...zwei, buy: '' }]],
+]) {
+  const frisch = [...zeilen, drei];
+  const k = kasten(), a = rechnerLink('demo', 'Demo'), b = rechnerLink('drei', 'Drei');
+  k.knopf.href = beispiel.buy;
+  await lauf(frisch, { kaesten: [k] });
+  await lauf(frisch, { kaesten: [a, b], ersatz: bestand });
+  pruefe(k.knopf.getAttribute('href') === '/shop.html#kit-demo' && !k.knopf.target && !k.knopf.rel &&
+    k.knopf.textContent === (fall === 'Doppelte Kennung' ? 'Dieses Kit' : 'Demo') + ' im Shop ansehen' &&
+    k.attrs['aria-label'] === k.knopf.textContent,
+    fall + ': Ratgeber führt ohne Preisversprechen zur eigenen Karte');
+  pruefe(a.href === '/shop.html#kit-demo' && b.href === drei.buy, fall + ': nur den betroffenen Rechner zurückhalten');
+  const html = await karten(frisch, true, bestand);
+  pruefe(kaufziele(html).join() === drei.buy && html.includes('id="kit-demo"'), fall + ': nur eigene eindeutige Shopziele');
+  if (fall !== 'Tausch' && fall !== 'Falscher Besitzer nach Rückzug') {
+    pruefe(kaufziele(await karten(null, false, frisch)).join() === drei.buy, fall + ': auch beim Start keine Doppelbelegung');
+    pruefe(kaufziele(await karten(bestand, true, frisch)).join() === bestand.map(p => p.buy).join(),
+      fall + ': nach Korrektur wieder kaufbar');
+  }
+}
+for (const ersatz of [undefined, [], [zwei], [beispiel, beispiel]]) {
+  const a = rechnerLink('demo', 'Demo');
+  await lauf(bestand, { kaesten: [a], ersatz });
+  pruefe(a.href === '/shop.html#kit-demo', 'Kein direkter Rechnerkauf ohne eindeutiges Vergleichsprodukt');
+}
+{
+  const k = kasten(), a = rechnerLink('demo', 'Demo');
+  k.knopf.href = beispiel.buy;
+  await lauf([{ ...zwei, buy: beispiel.buy }], { kaesten: [k] });
+  pruefe(k.knopf.getAttribute('href') === '/shop.html#kit-demo', 'Gebauter Link wurde einem anderen Produkt zugeteilt');
+  await lauf(bestand, { kaesten: [k, a], ersatz: null });
+  pruefe(k.knopf.href === beispiel.buy && a.href === '/shop.html#kit-demo', 'Ratgeber erholt sich, Rechner ohne Vergleich behält die Karte');
+  const neu = { ...beispiel, buy: 'https://buy.stripe.com/Neu' };
+  await lauf([neu], { kaesten: [k] });
+  pruefe(k.knopf.getAttribute('href') === '/shop.html#kit-demo', 'Ratgeber lässt einen Linkwechsel im Shop prüfen');
+  await lauf([neu], { kaesten: [a], ersatz: bestand });
+  pruefe(a.href === neu.buy && kaufziele(await karten([neu], true, bestand)).join() === neu.buy, 'Neues freies Kaufziel zulassen');
+  k.knopf.href = beispiel.buy;
+  await lauf([{ ...beispiel, price: 'CHF 14.95' }, { ...zwei, buy: beispiel.buy.toLowerCase() }], { kaesten: [k] });
+  pruefe(k.knopf.href === beispiel.buy && k.knopf.textContent.endsWith('CHF 14.95'),
+    'Unterschiedliche Stripe-Kennungen bleiben getrennt, eine Preisaktualisierung bleibt möglich');
+}
 for (const [positionen, erwartet] of [[[100, 920], '1,2'], [[100, 400], '1'], [[-220, 920], '1']]) {
   const h = await enKarten([enA, enB], [enB, enA], null, positionen);
   pruefe(h.spruenge.join() === erwartet, 'EN nur einen zuvor sichtbaren Kaufknopf nachführen');
