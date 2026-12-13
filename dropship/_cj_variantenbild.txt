@@ -10863,3 +10863,6 @@ gid://shopify/Product/15492264821121	zugeordnet	35	Distressed Jeans für Herren
 gid://shopify/Product/15492264853889	zugeordnet	14	Herren American-Style Gradient Jeans
 gid://shopify/Product/15492303880577	zugeordnet	16	Platform-Stiefel · Damen
 gid://shopify/Product/15492303913345	zugeordnet	40	Chunky-Heel Boots mit Seitenreissverschluss
+gid://shopify/Product/15492304011649	zugeordnet	12	Franzoesische Sandalen
+gid://shopify/Product/15492304077185	zugeordnet	16	Vintage Western Boots mit Stickerei
+gid://shopify/Product/15492305092993	zugeordnet	30	Atmungsaktive Herren Casual Mesh Schuhe
