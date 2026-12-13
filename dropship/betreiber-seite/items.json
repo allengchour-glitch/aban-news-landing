@@ -1,5 +1,5 @@
 {
- "stand": "13.12.2026 ~14:30 UTC",
+ "stand": "13.12.2026 ~15:30 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -52,6 +52,19 @@
    "titel": "Danach (zusammen etwa 13 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
+    {
+     "id": "microsoft_freigeben",
+     "titel": "Microsoft: Konto für Messung freigeben + Gratis-Einträge an",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "warum": "Der Uhren-Test bei Microsoft läuft seit 07.12., aber ich kann die Ausgaben nicht lesen (Konto in HYPD nicht ausgewählt). Ohne Zahlen greift die Stopp-Regel (CHF 30 ohne Warenkorb) nicht. Bei Bing gibt es zudem Gratis-Produkteinträge wie bei Google.",
+     "schritte": [
+      "https://app.hypd.ai/sources?select=microsoft-ads öffnen und das Microsoft-Konto G107RP8C anhaken.",
+      "ads.microsoft.com → Tools → Microsoft Merchant Center → Store → «Free listings / Kostenlose Einträge» einschalten (falls vorhanden)."
+     ],
+     "einfuege": [],
+     "danach": "Ich lese Ausgaben/Klicks des Uhren-Tests und pausiere ihn selbst bei CHF 30 ohne Warenkorb."
+    },
     {
      "id": "meta_identitaet",
      "titel": "Meta: Identität bestätigen (blockiert die Anzeige)",
