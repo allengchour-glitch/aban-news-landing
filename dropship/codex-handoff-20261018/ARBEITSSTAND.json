@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 436,
-  "updatedAt": "2026-12-13T06:46:28Z",
+  "revision": 437,
+  "updatedAt": "2026-12-13T07:11:07Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91453,5 +91453,29 @@
       "16797819765127"
     ],
     "nextStep": "Deckel und Projektor-Angaben erst nach Bestätigung korrigieren. Geschenkpreise vor weiterer Bewerbung prüfen."
+  },
+  "addendum437": {
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T07:11:07Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/8efdd7c59ba22907752a6932d8cc69864f6a9472/dropship/codex-social/antwort/SHOP-FR-20261213-R437.json",
+    "taskIds": [
+      "SEO-KAUFWEG",
+      "LUXE_AUTONOM_1212"
+    ],
+    "manual": true,
+    "collection": "757437563271",
+    "addedProduct": "16778340270471",
+    "verifiedProfileCards": 9,
+    "frAdded": 221,
+    "products": 12,
+    "variants": 57,
+    "offlineCategories": 11,
+    "offlineProducts": 19,
+    "pendingDE": [
+      "15495230423425",
+      "15520407650689",
+      "16797819765127"
+    ],
+    "nextStep": "Bei Bestätigung den Link zum DRAFT 15479434019201 aus dem deutschen Set entfernen. Französischen Geschirrtitel prüfen. Keine zusätzliche Aktivierung."
   }
 }

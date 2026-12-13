@@ -1,3 +1,8 @@
+# R437 · Shop-Profil auf Französisch, 13.12.2026
+
+- **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Prüfbelege](https://github.com/allengchour-glitch/aban-news-landing/blob/8efdd7c59ba22907752a6932d8cc69864f6a9472/dropship/codex-social/antwort/SHOP-FR-20261213-R437.json). Sichtbare 30 Produktkarten im Shop.com-Profil abgeglichen, neun deutsche Titel auf FR korrigiert. 221 FR-Ergänzungen an zwölf Produkten. Wand-Organizer 16778340270471 in 757437563271 aufgenommen und öffentlich zurückgelesen. Betrifft keine Social-Freigabe. HTML-Suche bis CHF 20 mit zehn Einstiegsvarianten lokal getestet.
+- **Offen** · 15495230423425 hat auf DE noch den Mini-Lampen-Link zum Entwurf 15479434019201. Entfernen angefragt. FR führt nur zur 80-W-Lampe. R436 unverändert offen. Beim Geschirr 15525477187969 FR «lise» gegen «laisse» prüfen. Bei 16767297585543 ausziehbare Schublade unbestätigt. Profil-Webansicht und native Platzierung trennen.
+
 # R436 · Shop-Kanal, 13.12.2026
 
 - **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f78ff52467b0a66e6e68b4db58cbc8486b4a8fe0/dropship/codex-social/antwort/SHOP-20261213-R436.json). Nur Shop 301971014017. Manuelle Kollektionen Hundepullover 761693602183 und Geschenke unter CHF 20 761693634951 sind in DE und FR erreichbar. Vor erneutem Hervorheben Geschenkpreise prüfen. 35 FR-Ergänzungen. Suche auf Shop.com bestätigt. Native Platzierung und separate App-Suche bleiben offen. Keine Änderung an den drei Shopify-Menüs.

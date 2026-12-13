@@ -5027,3 +5027,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Navigation | Suche auf Shop.com und die drei Shopify-Menüs geprüft. Zweisprachige Fotoauswahl als lokale PDF erstellt. | Die vier hervorgehobenen Karten sind gleich geblieben. Native App-Platzierung offen. Kein Theme-, Budget- oder Social-Eingriff. |
 
 [LUXESTYLE_R436_SHOP_20261213]
+
+### R437 · Shop-Profil, manueller Auftrag
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shop und FR | [Zwölf Produktseiten](https://github.com/allengchour-glitch/aban-news-landing/blob/8efdd7c59ba22907752a6932d8cc69864f6a9472/dropship/codex-social/antwort/SHOP-FR-20261213-R437.json) um 221 FR-Angaben ergänzt. 57 Varianten geprüft. | Alle neun vorher deutschen Titel auf dem französischen Profil und die betreffenden Produktlinks öffentlich bestätigt. Weihrauch und Bergamotte aktuell nicht kaufbar. |
+| Beauty & Ordnung | Den Wand-Organizer 16778340270471 in die manuelle Shop-Kollektion aufgenommen. | Drei statt zwei Artikel auf Shop.com. Blau, Weiss und Rosa je CHF 41.90 für DE und FR bestätigt. Keine Kanaländerung. |
+| Produktlinks | Beim Polygel-Set auf FR nur die erreichbare 80-W-Lampe verlinkt und drei Farben überprüft. | Mini-Lampe im Entwurf und 404. Entfernen des DE-Verweises angefragt. Die bisherigen DE-Fragen bleiben offen. |
+| Suche | Separate HTML-Suche auf elf Kategorien und 19 Produkte erweitert. Zielbilder, Preise, Tippfehler und Preisgrenzen geprüft. | Lokale Datei, keine native Installation. Keine zusätzlichen Kennzahlabfragen. |
+
+[LUXESTYLE_R437_SHOP_FR_20261213]
