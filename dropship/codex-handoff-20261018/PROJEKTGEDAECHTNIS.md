@@ -1,3 +1,7 @@
+# R454 · Shopauswahl im Outfit-Helfer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Shopify-Suche und Variantenprüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/c7666d7e29bb47da0160310a3a5cb128740d1e48/dropship/codex-social/antwort/SHOP-AUSWAHL-20261213-R454.json). Der DE-/FR-Entwurf fragt Produkte zur Laufzeit ab. Die Offline-Demo zeigt 24 Artikel. Vor der Veröffentlichung 20 vorgemerkte Dateien einschliesslich der Wickel- und Netzsteckerhinweise kontrollieren. Freigabe des Themes und der verborgenen Seite abwarten. Anschliessend öffentliche Suche, Fotos, Varianten und Warenkorb auf Deutsch und Französisch prüfen.
+
 # R453 · Galerie im Outfit-Helfer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Galerie und Preisprüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/03279395b00834c15d3a5fa614708cee9f4e2072/dropship/codex-social/antwort/GALERIE-ATELIER-20261213-R453.json). Im Entwurf Fotos antippen, zoomen und zu den Grössen wechseln. Das Theme und die Seite warten auf Freigabe. Vor dem Livegang alle 16 vorgemerkten Dateien einschliesslich der Hinweise zu Netzstecker und Wickel abgleichen und danach öffentlich prüfen.

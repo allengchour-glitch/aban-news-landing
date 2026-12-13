@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 453,
-  "updatedAt": "2026-12-13T16:28:18Z",
+  "revision": 454,
+  "updatedAt": "2026-12-13T17:33:48Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91858,5 +91858,28 @@
     "dialogFlows": 24,
     "metricoolWrite": false,
     "next": "Vor Publikation Zustimmung zum benannten Theme beachten und alle 16 Dateien frisch vergleichen. Danach die beiden Sprachwege und die Galerie anhand der Produkte prüfen."
+  },
+  "addendum454": {
+    "run": "R454",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T17:33:48Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/c7666d7e29bb47da0160310a3a5cb128740d1e48/dropship/codex-social/antwort/SHOP-AUSWAHL-20261213-R454.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "3cbda545017ca1886ed7decf951652892f160d37",
+    "themePublished": false,
+    "productsChecked": 1,
+    "variantsChecked": 2,
+    "localShopFlows": 56,
+    "cartGuardNegative": 40,
+    "cartGuardPositiveSimulated": 4,
+    "shopCategories": 8,
+    "metricoolWrite": false,
+    "next": "Vor der Veröffentlichung 20 vorgemerkte Dateien einschliesslich der Wickel- und Netzsteckerhinweise kontrollieren. Freigabe des Themes und der verborgenen Seite abwarten. Anschliessend öffentliche Suche, Fotos, Varianten und Warenkorb auf Deutsch und Französisch prüfen."
   }
 }
