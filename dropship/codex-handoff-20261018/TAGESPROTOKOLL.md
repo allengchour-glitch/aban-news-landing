@@ -5047,3 +5047,11 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Sitelinks | Sechs Ziele und UTM-Links auf luxestyle.ch geprüft. [Entwurf](https://app.hypd.ai/change-history?account=7198263241) mit je sechs neuen Sitelinks und Zuordnungen nur zur Pyjama-Kampagne validiert und zurückgelesen. | 12 von 12 Vorgängen validiert, 0 angewendet. Ausdrückliche Zustimmung offen. Kein Start und keine Budgetänderung. |
 
 [LUXESTYLE_R438_SITELINKS_20261213]
+
+### R439 · Zielseiten der Google-Suche im Chat
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Sitelinks | Die Produktreihenfolge auf [Familienpyjamas](https://luxestyle.ch/collections/kinder-familie-pyjamas) und [Partnerlook](https://luxestyle.ch/collections/partnerlook-paare) verglichen. Lokale PDF-Vorschau mit sechs anklickbaren Zielen geprüft. | Elch, Herz und Dino unter den ersten vier Familienartikeln. Bei Paaren stehen die ersten zwei Titel mit «Pyjama» auf Platz 14 und 16. Der bestehende Entwurf nennt dort Shirts und Hoodies. Keine Anzeigenänderung. |
+
+[LUXESTYLE_R439_SITELINKZIELE_20261213]

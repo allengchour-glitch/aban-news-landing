@@ -1,3 +1,8 @@
+# R439 · Suchabsicht und Sitelinks, 13.12.2026
+
+- Stichprobe der ersten Seite am Mittag. [Familienpyjamas](https://luxestyle.ch/collections/kinder-familie-pyjamas) zeigt alle drei genannten Motive unter den ersten vier Artikeln. Bei [Partnerlook](https://luxestyle.ch/collections/partnerlook-paare) erscheint «Pyjama» im Titel erstmals auf Rang 14 von 24 geladenen Artikeln. Als breites Outfit-Ziel kennzeichnen. Vor einer späteren Ausspielung die Reihenfolge neu prüfen.
+- R438 bleibt ein einzelner validierter Entwurf für die pausierte Suche. Die sechs UTM-Ziele sind erreichbar. Keine zusätzliche Anlage, kein Start und keine Budgetänderung. HYPD verlangt die ausdrückliche Zustimmung zur Zuordnung der sechs Links.
+
 # R438 · Google Ads, 13.12.2026
 
 - [HYPD](https://app.hypd.ai/change-history?account=7198263241) für 7198263241. Empfehlung SITELINK_ASSET gehört zur pausierten Suche 24403263741. Entwurf ns726bn5zenj5dbb84m0p2z67d8m02s4 für Familienpyjamas, Partnerlook für Paare, Damenpyjamas, TWINT, Versand und Rückgabe nur auf Kampagnenebene. Verifiziert, keine Warnungen, nichts angewendet. Das angezeigte Plus betrifft den Optimierungsfaktor.

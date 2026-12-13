@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 438,
-  "updatedAt": "2026-12-13T11:06:08Z",
+  "revision": 439,
+  "updatedAt": "2026-12-13T11:12:49Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91491,5 +91491,26 @@
     "newSitelinksProposed": 6,
     "applied": 0,
     "nextStep": "Vor Umsetzung das ausdrückliche Ja und unveränderten Umfang prüfen. Keine Aktivierung und keine Budgetänderung."
+  },
+  "addendum439": {
+    "run": "R439",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T11:12:49Z",
+    "manual": true,
+    "sources": [
+      "https://luxestyle.ch/collections/kinder-familie-pyjamas",
+      "https://luxestyle.ch/collections/partnerlook-paare"
+    ],
+    "campaign": "24403263741",
+    "draftId": "ns726bn5zenj5dbb84m0p2z67d8m02s4",
+    "draftStatus": "validated",
+    "partnerlookFirstPage": {
+      "sample": 24,
+      "firstPyjamaTitlePositions": [
+        14,
+        16
+      ]
+    },
+    "nextStep": "Entwurf nur nach ausdrücklicher Bestätigung prüfen und anwenden. Keine Aktivierung oder Budgetänderung."
   }
 }
