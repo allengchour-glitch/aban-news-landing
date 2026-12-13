@@ -13,7 +13,8 @@ ENTSCHEID (Plan + Kritik, Bericht dropship/DRUCK-PROFIL-2026-10-13.md) — Muste
   Mischkorb zahlt nie mehr als heute (7 + 0, ab 45: 0 + 0, LI 14.90 + 0). Ein reiner Druck-Korb im Profil ist versandfrei.
   Das General profile bleibt unberührt → Google zeigt weiter 7.00 / gratis ab 45 / 10–20 T (nie tiefer als die Kasse).
 
-MITGLIEDSCHAFT (je Produkt, ALLE Varianten müssen sie erfüllen; täglich neu gerechnet, regel()):
+MITGLIEDSCHAFT (je Produkt; seit 13.12.2026 die LIEFERZEIT je VARIANTE: eine Variante über MAX_VERSANDTAGE bleibt im General
+  profile, ihre Geschwister kommen trotzdem ins Profil — Zeichen nur, wenn ALLE Varianten drin sind; täglich neu, regel()):
   aktiv · Tag printful_personalized_product · Printful-Katalogvariante aus der SKU («<sync>_<katalog>») im Kosten-Cache
   · Technik DTG (Kritik Punkt 3: Allover/Sublimation/Stick haben keine gemessene Produktionszeit; #1005 Allover brauchte
   7 Werktage bis zum Versand) · Printful-Versand nach CH UND LI gemessen, CH höchstens MAX_VERSANDTAGE
@@ -73,7 +74,16 @@ FX_PUFFER = 1.05        # Printful rechnet in USD ab, die CHF-Preise der API sin
 RABATT = 0.10           # WELCOME10 ODER Bündel −10 % (nicht kombinierbar, gemessen Kritik)
 GEBUEHR_SATZ, GEBUEHR_FIX = 0.03, 0.30   # Fixgebühr VERMUTUNG
 MARGE_MIN = 0.0         # nie Verlust auf einem reinen Druck-Korb, auch im schlechtesten Fall
-MAX_VERSANDTAGE = 7     # Printful STANDARD nach CH, maxDeliveryDays (nach dem Versand)
+MAX_VERSANDTAGE = 7     # Printful STANDARD nach CH, maxDeliveryDays (nach dem Versand) — Betreiber-Entscheid, nicht hier ändern
+GENERAL_CH_TARIF = 4.90  # General profile «Standard» CH unter GRATIS_AB_CH seit 13.12.2026 (vorher 7.00) — gleiche Zahl wie
+#                          google_org_richtlinien.VERSAND_CHF / faq_preis_wache.VERSAND_PREIS; der Selbsttest liest sie dort nach.
+GENERAL_LI_TARIF = 14.90  # Zone Liechtenstein (CLAUDE.md 09.10.), = google_org_richtlinien.LI_VERSAND_CHF
+# BREMSE (13.12.2026): am 13.12. (und 24.11.) löste der Tageslauf ALLE 245 Varianten still aus dem Profil — Printful meldete
+# 6–9 statt 3–6 Tage, MAX_VERSANDTAGE = 7, Soll fiel auf 0. Wenn «raus» > BREMSE_ANTEIL des Profils oder das Soll auf 0 fällt,
+# während das Profil nicht leer ist: KEIN Schreiben (nur Trockenlauf) + Push an den Betreiber. Aufheben nur von Hand: --ohne-bremse.
+# Die Rückwege (Tarif ≠ 0.00, Korb teurer, Kasse ohne Tarif) bremsen NICHT — die schützen die Kundin.
+BREMSE_ANTEIL = 0.30
+AMPEL_GELOEST_AB = 10    # Ampel warnt, wenn ein Lauf mehr als so viele Varianten gelöst hat
 KOSTEN_MAX_ALTER = 7    # Tage; danach holt der Scharf-Lauf neu (wenn PRINTFUL_API_KEY da ist)
 KOSTEN_SPERR_ALTER = 21  # Tage; älterer Cache → keine NEUEN Mitglieder
 STUFE_DATEI = os.path.join(REPO, "dropship", "_druck_profil_stufe.json")
@@ -332,7 +342,7 @@ def regel(p, kv):
     if DRUCK_TAG not in tags:
         aus["grund"] = "kein Printful-Druck (Kosten nicht messbar)"
         return aus
-    margen = []
+    margen, ok_vids, langsam = [], [], []
     for v in p["varianten"]:
         m = SKU_RE.match(v.get("sku") or "")
         k = kv.get(m.group(1)) if m else None
@@ -347,22 +357,75 @@ def regel(p, kv):
         if not ch or not li:
             aus["grund"] = f"Printful-Versand {'CH' if not ch else 'LI'} fehlt"
             return aus
-        if ch[3] > MAX_VERSANDTAGE:
-            aus["grund"] = f"Printful-Versand CH bis {ch[3]} T (> {MAX_VERSANDTAGE})"
-            return aus
+        if ch[3] > MAX_VERSANDTAGE:          # 13.12.2026: je Variante — nur DIESE Variante bleibt draussen
+            langsam.append(ch[3])
+            continue
         ek = max(float(v.get("ek") or 0), tech["dtg"])
         if p.get("rueckseite"):
             ek += max([x for kk, x in (k.get("placements") or {}).items() if kk.startswith("back")] or [0.0])
         margen.append(marge(float(v["preis"]), ek, max(ch[1], li[1])))
+        ok_vids.append(v["id"])
+    aus["langsam"] = len(langsam)
     if not margen:
-        aus["grund"] = "keine Varianten"
+        aus["grund"] = (f"Printful-Versand CH bis {max(langsam)} T (> {MAX_VERSANDTAGE})" if langsam else "keine Varianten")
         return aus
     aus["marge_min"] = min(margen)
     if aus["marge_min"] < MARGE_MIN:
         aus["grund"] = f"Marge {aus['marge_min']:.2f} < {MARGE_MIN:.2f} (schlechtester Fall)"
         return aus
-    aus["mitglied"], aus["grund"] = True, f"ok (Marge min {aus['marge_min']:.2f})"
+    aus["mitglied"], aus["grund"] = True, f"ok (Marge min {aus['marge_min']:.2f})" + (
+        f" · {len(langsam)} Variante(n) > {MAX_VERSANDTAGE} T bleiben draussen" if langsam else "")
+    aus["varianten"] = ok_vids
     return aus
+
+
+def ok_varianten(u, prod):
+    """Varianten-IDs, die ins Profil gehören (Urteil mit «varianten»; älteres Urteil ohne Liste = alle Varianten des Produkts)."""
+    if not u or not u.get("mitglied"):
+        return set()
+    if "varianten" in u:
+        return set(u["varianten"])
+    return {v["id"] for v in (prod or {}).get("varianten", [])}
+
+
+def bremse(n_profil, n_raus, n_soll_var):
+    """Grund, warum der Lauf NICHT schreiben darf — sonst ''. n_profil = Varianten jetzt im Profil, n_raus = zu lösende,
+    n_soll_var = Varianten, die nach dem Lauf drin sein sollen."""
+    if n_profil <= 0:
+        return ""
+    if n_soll_var == 0:
+        return f"Soll fiele auf 0 (Profil hat {n_profil} Varianten)"
+    if n_raus > BREMSE_ANTEIL * n_profil:
+        return f"{n_raus} von {n_profil} Varianten würden gelöst (> {int(BREMSE_ANTEIL * 100)} %)"
+    return ""
+
+
+def plan(inhalt, soll, urteile, nach):
+    """13.12.2026: je VARIANTE. inhalt = {variant_id: product_id} im Profil, soll = Produkt-IDs, urteile = regel()-Urteile,
+    nach = {product_id: produkt}. → (raus, rein, soll_vids, teil, bremse_grund). Fremde Produkte im Profil fliegen raus,
+    Varianten über MAX_VERSANDTAGE ebenso; teil = Soll-Produkte, von denen nur ein Teil der Varianten hinein darf."""
+    soll_vids = set().union(*(ok_varianten(urteile.get(x), nach.get(x)) for x in soll)) if soll else set()
+    teil = {x for x in soll if ok_varianten(urteile.get(x), nach.get(x)) != {v["id"] for v in nach[x]["varianten"]}}
+    raus = sorted(v for v, prod in inhalt.items() if prod not in soll or v not in soll_vids)
+    rein = sorted(v for v in soll_vids if v not in inhalt)
+    return raus, rein, soll_vids, teil, bremse(len(inhalt), len(raus), len(soll_vids))
+
+
+def bremse_melden(grund, senden=None):
+    """Push an den Betreiber (ein Mal je Tag, Schlüssel im Push-Ledger). senden injizierbar für den Selbsttest."""
+    if senden is None:
+        try:
+            from betreiber_push import senden  # noqa: PLC0415
+        except Exception as e:  # noqa: BLE001
+            print(f"   (Push nicht ladbar: {type(e).__name__})")
+            return False
+    try:
+        return bool(senden(f"druck-profil-bremse-{jetzt().date().isoformat()}", "Druck-Profil: Bremse gezogen",
+                           f"{grund}. Nichts gelöst. Prüfen: python3 automation/druck_profil.py (Trockenlauf); "
+                           f"bewusst: --scharf --ohne-bremse", prio="default", tags="warning"))
+    except Exception as e:  # noqa: BLE001
+        print(f"   (Push gescheitert: {type(e).__name__})")
+        return False
 
 
 # ---------------------------------------------------------------- Standort-Tor und Tarifprobe (20.10.2026)
@@ -590,13 +653,14 @@ def _chlager_artikel(max_p):
     return None
 
 
-def matrix_artikel(produkte, soll):
+def matrix_artikel(produkte, soll, ok_vids=None):
     """Testartikel: D/D2 = zwei Soll-Produkte (erste Variante, Preis < 45), S = Sticker (Druck, kein Mitglied, < 10),
     C = CJ General < 18 und 30–45, K = CH-Lager-Profil < 20 (D 29.90 + K < 45 nach Rabatt)."""
     nach = {p["id"]: p for p in produkte}
     dd = []
     for pid in sorted(soll, key=nr):
-        v = next((v for v in nach[pid]["varianten"] if v["preis"] < 45), None) if pid in nach else None
+        v = next((v for v in nach[pid]["varianten"] if v["preis"] < 45 and (ok_vids is None or v["id"] in ok_vids)),
+                 None) if pid in nach else None
         if v:
             dd.append((v["id"], v["preis"]))
         if len(dd) == 2:
@@ -614,7 +678,7 @@ def matrix_artikel(produkte, soll):
 
 def matrix(art, pid_druck):
     """→ (zeilen, fehler_teurer, fehler_soll). Erwartet: Korb nur aus 0.00-Profilen → 0.00; sonst General-Regel
-    (CH: 0 ab GRATIS_AB_CH nach Rabatt, sonst 7.00 · LI: 14.90). «Vorher» = derselbe Korb, Druck-Artikel im General profile."""
+    (CH: 0 ab GRATIS_AB_CH nach Rabatt, sonst GENERAL_CH_TARIF 4.90 seit 13.12.2026 · LI: GENERAL_LI_TARIF 14.90). «Vorher» = derselbe Korb, Druck-Artikel im General profile."""
     if not art.get("D"):
         return [], 0, 0
     inhalt_druck = set(profil_inhalt(pid_druck)) if pid_druck else set()
@@ -635,7 +699,7 @@ def matrix(art, pid_druck):
             falsch += 1
             continue
         billig = rates[0][0] if rates else None
-        general = (0.0 if sub >= GRATIS_AB_CH else 7.0) if land == "CH" else 14.9   # GRATIS_AB_CH: eine Quelle (ch_lager_profil)
+        general = general_tarif(sub, land)
         null_profil = all((k in ("D", "D2") and art[k][0] in inhalt_druck) or k == "K" for k in schl)
         erwartet = 0.0 if null_profil else general
         vorher_null = all(k == "K" for k in schl)          # ohne Druck-Profil: nur CH-Lager wäre 0.00
@@ -652,6 +716,15 @@ def matrix(art, pid_druck):
             z["urteil"] = "ok"
         zeilen.append(z)
     return zeilen, teurer, falsch
+
+
+def general_tarif(sub, land):
+    """Was das General profile für diesen Korb verlangt: CH 0 ab GRATIS_AB_CH (eine Quelle: ch_lager_profil), sonst
+    GENERAL_CH_TARIF (13.12.2026: 4.90, vorher fest 7.0 im Code — die Matrix hätte jeden Mischkorb als «≠ erwartet» gezählt);
+    LI GENERAL_LI_TARIF."""
+    if land == "CH":
+        return 0.0 if sub >= GRATIS_AB_CH else GENERAL_CH_TARIF
+    return GENERAL_LI_TARIF
 
 
 def _betrag(x):
@@ -687,7 +760,7 @@ def rueckweg(pid, scharf, grund="rueckweg"):
 
 
 # ---------------------------------------------------------------- Lauf
-def lauf(scharf):
+def lauf(scharf, ohne_bremse=False):
     pid = profil_finden()
     stufe, anzahl, stufe_roh = stufe_lesen()
     stand = {"stand": jetzt().strftime("%Y-%m-%dT%H:%MZ"), "profil": pid, "stufe": stufe, "stufe_roh": stufe_roh,
@@ -758,18 +831,33 @@ def lauf(scharf):
         vs = [v["id"] for v in (nach.get(prod_id) or {}).get("varianten", [])]
         return bool(vs) and all(v in inh for v in vs)
 
-    raus_prod = {prod for prod in inhalt.values() if prod not in soll}
-    raus = sorted(v for v, prod in inhalt.items() if prod in raus_prod)
-    rein = sorted(v["id"] for pid_ in soll for v in nach[pid_]["varianten"] if v["id"] not in inhalt)
-    print(f"Stufe {stufe}: Mitglieder nach Regel {sum(u['mitglied'] for u in urteile.values())} · Soll {len(soll)} Produkte · "
+    raus, rein, soll_vids, teil, brems = plan(inhalt, soll, urteile, nach)
+
+    def soll_voll(prod_id, inh):
+        vs = ok_varianten(urteile.get(prod_id), nach.get(prod_id))
+        return bool(vs) and all(v in inh for v in vs)
+
+    stand["bremse"] = brems or None
+    schreiben = scharf
+    if brems:
+        print(f"⚠️ DRUCK-PROFIL: BREMSE — {brems}" + (" · --ohne-bremse: schreibt trotzdem" if ohne_bremse else " · nur Trockenlauf"))
+        if scharf and not ohne_bremse:
+            schreiben = False
+            stand["modus"] = "gebremst"
+            ledger("bremse", len(inhalt), len(raus), brems)
+            stand["bremse_push"] = bremse_melden(brems)
+    print(f"Stufe {stufe}: Mitglieder nach Regel {sum(u['mitglied'] for u in urteile.values())} · Soll {len(soll)} Produkte / "
+          f"{len(soll_vids)} Varianten (davon {len(teil)} Produkte nur teilweise) · "
           f"im Profil {len(inhalt)} Varianten · rein {len(rein)} · raus {len(raus)} · Zeichen {len(zeichen_ist)} · "
           f"Tarife {'ok' if not tarif_bef else tarif_bef} · Transit {'ok' if not transit_bef else transit_bef} · "
           f"Kosten {alter:.1f} T alt")
     stand.update({"mitglieder_regel": sum(u["mitglied"] for u in urteile.values()), "soll_produkte": len(soll),
-                  "soll_handles": sorted(nach[x]["handle"] for x in soll), "kosten_alter_tage": round(alter, 1)})
+                  "soll_handles": sorted(nach[x]["handle"] for x in soll), "kosten_alter_tage": round(alter, 1),
+                  "soll_varianten": len(soll_vids), "teilweise": sorted(nach[x]["handle"] for x in teil),
+                  "raus_geplant": len(raus), "rein_geplant": len(rein)})
     matrix_bef = None
     kein = {}
-    if scharf:
+    if schreiben:
         # 1) Zeichen zuerst kürzen: nur Soll-Produkte, deren ALLE Varianten schon im Profil liegen
         z1 = {x for x in zeichen_ist if x in soll and voll_im_profil(x, inhalt)}
         if z1 != zeichen_ist and not zeichen_schreiben(shop_id, z1, "kuerzen"):
@@ -801,7 +889,7 @@ def lauf(scharf):
             soll = soll - set(kein)
             inhalt = profil_inhalt(pid)
         # 4) Korb-Matrix (täglich): teurer als ohne Profil → Rückweg
-        art = matrix_artikel(produkte, soll)
+        art = matrix_artikel(produkte, soll, soll_vids)
         zeilen, teurer, falsch = matrix(art, pid)
         stand["matrix"] = {"zeilen": zeilen, "teurer": teurer, "abweichend": falsch,
                            "artikel": {k: v for k, v in art.items()}}
@@ -822,7 +910,8 @@ def lauf(scharf):
     ohne_zeichen = sorted(nach.get(x, {}).get("handle", x) for x in im_profil_prod - zeichen_ist)
     zeichen_ohne = sorted(nach.get(x, {}).get("handle", x) for x in zeichen_ist if not voll_im_profil(x, inhalt))
     gegen_regel = sorted(nach.get(x, {}).get("handle", x) for x in im_profil_prod - soll)
-    fehlt = sorted(nach[x]["handle"] for x in soll if not voll_im_profil(x, inhalt))
+    fehlt = sorted(nach[x]["handle"] for x in soll if not soll_voll(x, inhalt))
+    ohne_zeichen = [h for h in ohne_zeichen if h not in {nach[x]["handle"] for x in teil}]   # Teil-Produkte: bewusst ohne Zeichen
     stand.update({"im_profil_varianten": len(inhalt), "im_profil_produkte": len(im_profil_prod),
                   "zeichen": len(zeichen_ist), "im_profil_ohne_zeichen": ohne_zeichen, "zeichen_ohne_profil": zeichen_ohne,
                   "gegen_regel": gegen_regel, "soll_fehlt": fehlt, "matrix_abweichend": matrix_bef})
@@ -831,12 +920,13 @@ def lauf(scharf):
         naechste = stufe_roh["stufe2_ab"]
     stand["naechste_stufe_ab"] = naechste
     json.dump(stand, open(STAND, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    probleme = (len(ohne_zeichen) if scharf else 0) + len(zeichen_ohne) + (len(gegen_regel) + len(fehlt) if scharf else 0) + len(kein)
+    probleme = (len(ohne_zeichen) if schreiben else 0) + len(zeichen_ohne) + (len(gegen_regel) + len(fehlt) if schreiben else 0) + len(kein)
     print(f"DRUCK-PROFIL: Stufe {stufe} · {len(im_profil_prod)} Produkte / {len(inhalt)} Varianten im Profil · Zeichen "
           f"{len(zeichen_ist)} · ohne Zeichen {len(ohne_zeichen)} · Zeichen ohne Profil {len(zeichen_ohne)} · gegen Regel "
           f"{len(gegen_regel)} · fehlt {len(fehlt)}" + (f" · zugeordnet {stand.get('zugeordnet', 0)} · gelöst "
-                                                         f"{stand.get('geloest', 0)}" if scharf else " (Probelauf)"))
-    return 0 if not (tarif_bef or transit_bef or probleme or matrix_bef) else 1
+                                                         f"{stand.get('geloest', 0)}" if schreiben else
+                                                         (" (GEBREMST)" if brems and scharf else " (Probelauf)")))
+    return 0 if not (tarif_bef or transit_bef or probleme or matrix_bef or (brems and scharf and not ohne_bremse)) else 1
 
 
 ALT_TAGE = 2.0
@@ -881,6 +971,10 @@ def zeile(pfad=None, jetzt_=None):
         teile.append(f"Korb-Matrix: teurer {m.get('teurer')} · abweichend {m.get('abweichend')}")
     if d.get("auto_rueckweg"):
         teile.append("automatischer Rückweg gefahren")
+    if d.get("bremse") and d.get("modus") == "gebremst":
+        teile.append(f"BREMSE gezogen, nichts gelöst ({d['bremse']})")
+    if (d.get("geloest") or 0) > AMPEL_GELOEST_AB:
+        teile.append(f"gelöst {d['geloest']} Varianten in einem Lauf (Lieferzeit-Kippe? Trockenlauf prüfen)")
     return ("⚠️ DRUCK-PROFIL: " + " · ".join(teile)) if teile else None
 
 
@@ -1050,9 +1144,127 @@ def selbsttest(leise=False):
         ("fehler_merken behält den Stand und setzt den Grund", fehler_roundtrip, ("2026-10-21T06:00Z", "RuntimeError: dauerhaft gedrosselt")),
         ("Tore: gesperrtes Mitglied wird Nicht-Mitglied, Rest unberührt", tor_sperre, ({}, {P1: False, P2: True})),
     ]
+    # 13.12.2026: Lieferzeit je Variante, Bremse, Tarif 4.90, Ampel «gelöst N» — Köder aus dem echten Fall (Printful 6–9 T)
+    kv2 = dict(kv)
+    kv2["8000"] = {"tech": {"dtg": 9.95}, "ship_CH": [["STANDARD", 8.67, 6, 9]], "ship_LI": [["STANDARD", 8.67, 6, 9]]}
+
+    def prodv(i, *skus, preis=29.9):
+        return {"id": f"gid://shopify/Product/{i}", "tags": [DRUCK_TAG], "aktiv": True, "editor": False, "rueckseite": False,
+                "varianten": [{"id": f"v{i}_{j}", "sku": sk, "preis": preis, "ek": 0.0} for j, sk in enumerate(skus)]}
+
+    def push_geschuetzt():
+        import betreiber_push as bp
+        import urllib.request as ur
+        alt_env, alt_open, gerufen = os.environ.get("LUXE_KEIN_PUSH"), ur.urlopen, []
+        os.environ["LUXE_KEIN_PUSH"] = "1"
+        ur.urlopen = lambda *a_, **k_: gerufen.append(1) or (_ for _ in ()).throw(RuntimeError("Netz im Test"))
+        try:
+            erg = still(lambda: gerufen.append(("erg", bremse_melden("Test", bp.senden))))
+        finally:
+            ur.urlopen = alt_open
+            if alt_env is None:
+                os.environ.pop("LUXE_KEIN_PUSH", None)
+            else:
+                os.environ["LUXE_KEIN_PUSH"] = alt_env
+        return [x for x in gerufen if x != 1] == [("erg", False)] and 1 not in gerufen and "LUXE_KEIN_PUSH" in erg
+
+    def tarif_quelle():
+        q = os.path.join(HIER, "google_org_richtlinien.py")
+        m = re.search(r"^VERSAND_CHF\s*=\s*([0-9.]+)", open(q, encoding="utf-8").read(), re.M) if os.path.exists(q) else None
+        return float(m.group(1)) if m else GENERAL_CH_TARIF
+    faelle += [
+        ("ECHT 13.12.: alle Varianten 6–9 T → kein Mitglied, Grund nennt 9 T",
+         lambda: (lambda u: (u["mitglied"], u["grund"].startswith("Printful-Versand CH bis 9 T")))(regel(prodv(30, "1_8000", "2_8000"), kv2)),
+         (False, True)),
+        ("je Variante: schnelle bleibt, langsame draussen",
+         lambda: (lambda u: (u["mitglied"], u["varianten"], u["langsam"]))(regel(prodv(31, "1_4012", "2_8000"), kv2)),
+         (True, ["v31_0"], 1)),
+        ("je Variante: ok_varianten aus Urteil", lambda: ok_varianten(regel(prodv(32, "1_4012", "2_8000"), kv2), None), {"v32_0"}),
+        ("ok_varianten: altes Urteil ohne Liste = alle", lambda: ok_varianten({"mitglied": True}, prodv(33, "1_4012", "2_4012")),
+         {"v33_0", "v33_1"}),
+        ("ok_varianten: Nicht-Mitglied = leer", lambda: ok_varianten({"mitglied": False, "varianten": ["x"]}, None), set()),
+        ("BREMSE ECHT 13.12.: 245 im Profil, 245 raus, Soll 0", lambda: "Soll fiele auf 0" in bremse(245, 245, 0), True),
+        ("BREMSE: 74 von 245 raus (> 30 %)", lambda: bool(bremse(245, 74, 171)), True),
+        ("Bremse: 73 von 245 raus (≤ 30 %) → frei", lambda: bremse(245, 73, 172), ""),
+        ("Bremse: leeres Profil (Aufbau) → frei", lambda: bremse(0, 0, 0), ""),
+        ("Bremse: nichts raus → frei", lambda: bremse(245, 0, 260), ""),
+        ("Bremse-Push mit LUXE_KEIN_PUSH: False, kein Netz", push_geschuetzt, True),
+        ("Tarif CH unter Schwelle = 4.90", lambda: general_tarif(30.0, "CH"), 4.90),
+        ("Tarif CH ab Schwelle = 0", lambda: general_tarif(GRATIS_AB_CH, "CH"), 0.0),
+        ("Tarif LI = 14.90", lambda: general_tarif(80.0, "LI"), 14.90),
+        ("Tarif-Konstante = google_org_richtlinien.VERSAND_CHF", lambda: tarif_quelle() == GENERAL_CH_TARIF, True),
+        ("Ampel ECHT 13.12.: gelöst 245 → Warnung", lambda: "gelöst 245" in (ampel_fall({"geloest": 245}) or ""), True),
+        ("Ampel: gelöst 10 → in Ordnung", lambda: ampel_fall({"geloest": 10}), None),
+        ("Ampel: gebremst → Warnung", lambda: "BREMSE" in (ampel_fall({"bremse": "x", "modus": "gebremst"}) or ""), True),
+        ("Ampel: Bremse nur im Trockenlauf → still", lambda: ampel_fall({"bremse": "x", "modus": "trocken"}), None),
+    ]
+    # Plan: ECHT 13.12. nachgestellt (Profil voll, alle Varianten 6–9 T) und gemischtes Produkt
+    pa, pb_, pc = prodv(40, "1_4012", "2_4012"), prodv(41, "1_4012", "2_8000"), prodv(42, "1_8000", "2_8000")
+    nach_p = {x["id"]: x for x in (pa, pb_, pc)}
+    ur_p = {x["id"]: regel(x, kv2) for x in (pa, pb_, pc)}
+    soll_p = soll_menge(ur_p, 2, 10)
+    inh_p = {v["id"]: x["id"] for x in (pa, pb_, pc) for v in x["varianten"]}
+    alle_langsam = {x["id"]: regel(x, {**kv2, "4012": kv2["8000"]}) for x in (pa, pb_, pc)}
+    faelle += [
+        ("Plan: langsame Variante + fremdes Produkt raus, schnelle bleiben",
+         lambda: (lambda r: (r[0], r[1], sorted(r[2]), sorted(r[3])))(plan(inh_p, soll_p, ur_p, nach_p)),
+         (["v41_1", "v42_0", "v42_1"], [], ["v40_0", "v40_1", "v41_0"], [pb_["id"]])),
+        ("Plan: neues Produkt nur mit schnellen Varianten rein",
+         lambda: plan({}, soll_p, ur_p, nach_p)[1], ["v40_0", "v40_1", "v41_0"]),
+        ("Plan ECHT 13.12.: alles 6–9 T → Soll 0 → BREMSE",
+         lambda: "Soll fiele auf 0" in plan(inh_p, soll_menge(alle_langsam, 2, 10), alle_langsam, nach_p)[4], True),
+    ]
+
+    # Prüfer 13.12.: lauf() selbst — die Bremse muss im SCHARFEN Lauf greifen (Mutation «if scharf and not ohne_bremse» → False
+    # blieb vorher grün). Shop vollständig ersetzt, Schreiber werfen, STAND/LEDGER im Temp-Verzeichnis.
+    def lauf_fall(ohne_bremse):
+        import tempfile
+        g = globals()
+        kv_lang = {**kv2, "4012": kv2["8000"]}
+        prods = [pa, pb_, pc]
+        tausch = {
+            "profil_finden": lambda *a_: "gid://shopify/DeliveryProfile/1",
+            "stufe_lesen": lambda: (2, 99, {"stufe": 2}), "bearbeitung": lambda: 1,
+            "gql": lambda *a_, **k_: {"deliveryProfile": {}}, "zonen_methoden": lambda *a_: {},
+            "tarife_pruefen": lambda *a_: [], "schwelle_pruefen": lambda *a_: [], "transit_pruefen": lambda *a_, **k_: [],
+            "kosten_laden": lambda: {"varianten": kv_lang}, "kosten_alter": lambda *a_: 0.1,
+            "produkte_laden": lambda: prods, "tore_anwenden": lambda *a_, **k_: ({}, {}),
+            "profil_inhalt": lambda *a_: dict(inh_p), "zeichen_lesen": lambda: ("gid://shopify/Shop/1", set()),
+        }
+        gerufen = []
+
+        def schreibt(*a_, **k_):
+            gerufen.append("schreibt")
+            raise RuntimeError("SCHREIBT")
+        for n_ in ("zeichen_schreiben", "profil_aendern", "rueckweg", "tarifprobe", "matrix"):
+            tausch[n_] = schreibt
+        tausch["bremse_melden"] = lambda grund, senden=None: gerufen.append("push") or False
+        alt = {n_: g[n_] for n_ in list(tausch) + ["STAND", "LEDGER"]}
+        with tempfile.TemporaryDirectory() as dd:
+            tausch["STAND"], tausch["LEDGER"] = os.path.join(dd, "s.json"), os.path.join(dd, "l.tsv")
+            g.update(tausch)
+            try:
+                try:
+                    rc = still(lambda: gerufen.append(("rc", lauf(True, ohne_bremse=ohne_bremse))))
+                except RuntimeError as e_:
+                    return ("wirft", str(e_), gerufen.count("push"))
+                st = json.load(open(tausch["STAND"], encoding="utf-8"))
+                led = open(tausch["LEDGER"], encoding="utf-8").read() if os.path.exists(tausch["LEDGER"]) else ""
+                return ([x for x in gerufen if isinstance(x, tuple)][0][1], st.get("modus"), "schreibt" in gerufen,
+                        gerufen.count("push"), "\tbremse\t" in led, "GEBREMST" in rc)
+            finally:
+                g.update(alt)
+    faelle += [
+        ("lauf ECHT 13.12. scharf: Profil voll, alles 6–9 T → gebremst, nichts geschrieben, 1 Push, Exit 1",
+         lambda: lauf_fall(False), (1, "gebremst", False, 1, True, True)),
+        ("lauf --ohne-bremse: schreibt (Schreiber gerufen), kein Push", lambda: lauf_fall(True), ("wirft", "SCHREIBT", 0)),
+    ]
     fehler = 0
     for name, f, soll in faelle:
-        ist = f()
+        try:
+            ist = f()
+        except Exception as e:  # noqa: BLE001  (ein Fall, der wirft, ist rot — nicht der ganze Selbsttest tot)
+            ist = f"WIRFT {type(e).__name__}: {e}"
         ok = ist == soll
         fehler += not ok
         if not leise or not ok:
@@ -1086,7 +1298,7 @@ def main():
     if "--rueckweg" in a:
         return rueckweg(profil_finden(), "--scharf" in a)
     try:
-        return lauf(scharf="--scharf" in a)
+        return lauf(scharf="--scharf" in a, ohne_bremse="--ohne-bremse" in a)
     except Exception as e:  # noqa: BLE001
         fehler_merken(e)
         raise

@@ -10,7 +10,7 @@ Regel: CJ antwortet 1602002 (ausgelistet) → DRAFT + Tags cj-entfernt / cj-entf
 productUpdate(tags:) löscht alle anderen Tags, eigener Fehler 27.09.). Jede andere Antwort (Netz, Drossel, unklar) = kein Urteil.
 Bericht: dropship/CJ-AUSGELISTET-SICHTBAR.md.   DRY=1 meldet nur.
 """
-import datetime, json, os, re, subprocess, sys, time, urllib.request
+import datetime, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "automation"))
@@ -30,23 +30,57 @@ def stok():
     return (os.environ.get("SHOPIFY_ADMIN_TOKEN") or open("/tmp/cj_shop_token.txt").read()).strip()
 
 
+try:   # 13.12.2026: gemeinsamer Shopify-Eimer (shopify_takt.py) — 143x «Throttled» im Log, Lauf starb nach 5 Versuchen
+    import shopify_takt as _st  # noqa: E402
+except Exception:  # pragma: no cover — fehlt das Modul, laeuft der Waechter wie vorher
+    _st = None
+GQL_GEDULD = int(os.environ.get("GQL_GEDULD", "40"))   # Drossel-Runden; zaehlen NICHT als Fehlversuch (Regel «drossel-ungeduldig»)
+
+
 def gql(q, v=None):
     # 28.09.: Grund nicht mehr verschlucken (zweites_gehirn «grund-verschluckt») — der Wächter der #1019-Klasse muss sagen,
     # WARUM er aufgibt (Drossel, 401, GraphQL-Fehler), sonst sieht «Shopify nicht erreichbar» wie ein Netzproblem aus.
+    # 13.12.2026: vor jedem Aufruf Platz im GEMEINSAMEN Eimer reservieren (shopify_takt.takt), danach den echten throttleStatus
+    # melden. THROTTLED ist kein Fehlversuch mehr: warten, so lange der Eimer braucht (höchstens GQL_GEDULD Runden), statt nach
+    # 5 Versuchen / 45 s mit «Shopify nicht erreichbar» abzubrechen (13.12.: 143 Drossel-Zeilen im Log, Lauf tot).
     grund = "?"
-    for a in range(5):
+    fehler = drossel = 0
+    while fehler < 5 and drossel < GQL_GEDULD:
+        if _st:
+            try:
+                _st.takt(q)
+            except Exception:
+                pass
         r = urllib.request.Request(f"https://{SHOP}/admin/api/2026-01/graphql.json", data=json.dumps({"query": q, "variables": v or {}}).encode(),
                                    headers={"X-Shopify-Access-Token": stok(), "Content-Type": "application/json"})
         try:
             j = json.load(urllib.request.urlopen(r, timeout=60))
+            w = 0.0
+            if _st:
+                try:
+                    w = _st.melden(j, q)
+                except Exception:
+                    w = 0.0
+            if any("THROTTL" in json.dumps(e) for e in (j.get("errors") or [])):
+                drossel += 1
+                grund = "Throttled"
+                if drossel in (1, 10, 20, 30) or drossel % 50 == 0:
+                    print(f"  gql gedrosselt ({drossel}/{GQL_GEDULD}), warte {max(w, 2.0):.0f} s", file=sys.stderr, flush=True)
+                time.sleep(max(w, 2.0))
+                continue
             if j.get("data"):
                 return j["data"]
             grund = "GraphQL: " + json.dumps(j.get("errors") or j)[:200]
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                drossel += 1; grund = "HTTP 429 Throttled"; time.sleep(4); continue
+            grund = f"{type(e).__name__}: {str(e)[:200]}"
         except Exception as e:
             grund = f"{type(e).__name__}: {str(e)[:200]}"
-        print(f"  gql Versuch {a + 1}/5: {grund}", file=sys.stderr, flush=True)
-        time.sleep(3 * (a + 1))
-    raise SystemExit(f"Shopify nicht erreichbar — letzter Grund: {grund}")
+        fehler += 1
+        print(f"  gql Versuch {fehler}/5: {grund}", file=sys.stderr, flush=True)
+        time.sleep(3 * fehler)
+    raise SystemExit(f"Shopify nicht erreichbar — letzter Grund: {grund}" + (f" ({drossel}x gedrosselt)" if drossel else ""))
 
 
 def cj_status(pid, tok):

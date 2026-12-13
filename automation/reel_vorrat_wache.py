@@ -44,6 +44,8 @@ SEED = os.path.join(REPO, "automation", "reels_seed.csv")
 NETZE_AUS = os.path.join(REPO, "dropship", "_bild_reel_netze_aus.json")
 LEDGER = os.path.join(REPO, "dropship", "_bild_reel_auswahl.tsv")
 POSTED = os.path.join(REPO, "dropship", "_posted_media.txt")
+VIDEO_INDEX = os.path.join(REPO, "dropship", "_cj_video_index.json")
+INDEX_MAX_H = 48         # 13.12.2026: wie reel_engine_runner.sh (INDEX_MAX_H) — älter = CJ-Video-Quelle verhungert
 
 # Takt je Kanal in Stunden: EINE Quelle, social_autopilot.sh (autopilot_takt.py). «instagram» = Instagram UND Facebook (ein Poster).
 KANAELE = tuple(autopilot_takt.NAMEN)
@@ -111,6 +113,23 @@ def luecke(cj, bild, aus, stunden=VORAUS_H, takt=None):
     return (b_gesperrt - cj_gesperrt) + (rest_erlaubt - cj_erlaubt), sum(b.values())
 
 
+def index_alter_h(pfad=VIDEO_INDEX, jetzt=None):
+    """Alter des CJ-Video-Index in Stunden (Feld «stand», sonst Datei-Zeit); None = fehlt/unlesbar.
+    13.12.2026 (Auftrag «reelindex»): der Index stand seit 08.12. 21:11 still (Index-Schritt als letzter der Runner-Schleife nie erreicht) → 0 CJ-Kandidaten,
+    und keine Zeile sagte es. Jetzt steht es hier."""
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        t = datetime.datetime.fromisoformat(str(json.load(open(pfad, encoding="utf-8")).get("stand", "")).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=datetime.timezone.utc)
+    except (OSError, ValueError, AttributeError):
+        try:
+            t = datetime.datetime.fromtimestamp(os.path.getmtime(pfad), datetime.timezone.utc)
+        except OSError:
+            return None
+    return (jetzt - t).total_seconds() / 3600
+
+
 def bild_deckel_heute(pfad=LEDGER, jetzt=None):
     """(ready heute, Renders heute) nach DERSELBEN Regel wie der Bauer (bild_reel_auswahl.tageszahlen, UTC-Tag), None bei Lesefehler."""
     jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
@@ -120,13 +139,14 @@ def bild_deckel_heute(pfad=LEDGER, jetzt=None):
         return None
 
 
-def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None):
+def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None, index_h=None):
     soll24 = sum(bedarf(24, takt).values())
     ist24 = sum(z["gepostet"].values())
     cj = z["cj"] + z["sonst"]
     fehl, bed = luecke(cj, z["bild"], aus, stunden, takt)
     zu_wenig = ist24 < MIN_ANTEIL * soll24
-    warn = fehl > 0 or zu_wenig
+    index_alt = index_h is not None and index_h > INDEX_MAX_H
+    warn = fehl > 0 or zu_wenig or index_alt
     haken = not warn and ist24 >= soll24        # 08.12.2026: Haken nur bei erreichtem Soll UND ohne Warnung (eine ⚠️-Zeile trägt nie einen Haken)
     je_kanal = " · ".join(f"{k} {v}" for k, v in z["gepostet"].items())
     teile = [f"ready {cj + z['bild']} postbar (cj {cj} · bild {z['bild']})" + (f" + {z['tot']} Zombie(s), Medium schon gepostet" if z["tot"] else ""),
@@ -138,6 +158,8 @@ def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None):
         teile.append("IG/FB hängt allein an CJ-Video-Reels (Quelle leer) → Betreiber: Bild-Reels auch auf Facebook/Instagram?")
     if deckel:
         teile.append(f"Bild-Deckel heute {deckel[0]} ready/{deckel[1]} Renders")
+    if index_alt:
+        teile.append(f"Index-Stand älter als {INDEX_MAX_H} h ⚠️ ({round(index_h)} h, dropship/_cj_video_index.json)")
     return ("⚠️ " if warn else "") + "REEL-VORRAT: " + " · ".join(teile)
 
 
@@ -226,6 +248,20 @@ def test():
                     if ("✓" in sz) != (not sz.startswith("⚠️") and i_ + t_ + y_ >= 9):
                         raster.append(("Haken ≠ (ohne Warnung und Soll erreicht)", cj_, bild_, i_, t_, y_))
     gleich("Raster (3 Vorräte × 3 × 6 × 5 Posts-Lagen): ⚠️-Zeile trägt nie einen Haken; Haken genau bei «ohne Warnung und Soll erreicht»", raster, [])
+    # --- 13.12.2026 (Auftrag «reelindex»): Index-Stand ------------------------------------------------------------------------------------------
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "idx.json")
+        json.dump({"stand": "2026-12-08T21:11:51.835Z", "cursor": {"k": 417}}, open(p, "w"))        # Köder: echter Stand vom 08.12.
+        j13 = datetime.datetime(2026, 12, 13, 12, 0, tzinfo=datetime.timezone.utc)
+        gleich("Index-Alter 08.12. 21:11 → 13.12. 12:00 = 110,8 h", round(index_alter_h(p, j13), 1), 110.8)
+        gleich("Index fehlt → None", index_alter_h(os.path.join(d, "nichts.json"), j13), None)
+        open(p, "w").write("kaputt")
+        gleich("kaputtes JSON → Datei-Zeit (frisch)", index_alter_h(p) < 1, True)
+    si = zeile(z9, {"instagram"}, "", takt=T, index_h=110.8)
+    gleich("echter Fall: Index 111 h → ⚠️ + «Index-Stand älter als 48 h ⚠️», kein Haken",
+           (si.startswith("⚠️"), "Index-Stand älter als 48 h ⚠️ (111 h" in si, "✓" in si), (True, True, False))
+    gleich("Index 47 h → still (Zeile wie ohne Index)", zeile(z9, {"instagram"}, "", takt=T, index_h=47), s9)
+    gleich("Index unbekannt (None) → keine Index-Zeile", "Index-Stand" in zeile(z9, {"instagram"}, "", takt=T), False)
     print("TEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"BESTANDEN ({n[0]} Prüfungen)"))
     return 1 if f else 0
 
@@ -244,7 +280,7 @@ def main(argv):
         gepostet = {l.strip().lower() for l in open(POSTED, encoding="utf-8") if l.strip()}
     except OSError:
         gepostet = frozenset()
-    print(zeile(zaehlen(zeilen, jetzt, gepostet), aus, grund, bild_deckel_heute(jetzt=jetzt)))
+    print(zeile(zaehlen(zeilen, jetzt, gepostet), aus, grund, bild_deckel_heute(jetzt=jetzt), index_h=index_alter_h(jetzt=jetzt)))
     return 0
 
 

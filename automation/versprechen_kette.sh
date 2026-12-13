@@ -44,4 +44,22 @@ grep -E '^POD-LAGER|SELBSTTEST FEHLER|^ABBRUCH|NICHT SPERRBAR|⚠️' /tmp/_vk_p
 # ⚠️ Ans ENDE gehängt (laufende bash-Datei: nichts vor der aktuellen Zeile ändern).
 schritt cj_lager_alter 600 timeout 600 python3 automation/cj_lager_alter_wache.py
 grep -E '^CJ-BESTANDSALTER|SELBSTTEST FEHLER|^ABBRUCH' /tmp/_vk_cj_lager_alter.out 2>/dev/null | tail -2
+# 13.12.2026: Preisfehler-Varianten im GESAMTBESTAND (Plan-Punkt «Preisfehler-Varianten»; 239 Produkte / 1'773 Varianten über 3× EK und 2× Sollpreis, z. B.
+# Grillthermometer 193.90 bei EK 6.80). preisfehler_varianten.py ALLE=1: Kandidaten aus dem Export von preis_ausr oben (Cache ≤ 12 h), Entscheid live je Produkt,
+# NUR senken (nie unter EK + 8), Ausnahmen Sperrgut/Teile/Zubehör/Set-Titel/POD/Grauzone, Selbsttest-Tor (592 Prüfungen + Node-Gegenprobe gegen cj_preis.mjs),
+# Sicherung je Lauf dropship/preisfehler-sicherung/vorher-<Zeit>.json (nie überschrieben), Rücklesen, Ledger dropship/_preisfehler_varianten.tsv, Rückweg --zurueck.
+# Erst Trockenlauf (Bericht dropship/PREISFEHLER-1312.md), scharf NUR wenn der Trockenlauf eine Schlusszeile hat; CAP 40 Produkte je Tag, PAUSE bei > 600 Kandidaten.
+# ⚠️ Ans ENDE gehängt (laufende bash-Datei: nichts vor der aktuellen Zeile ändern).
+[ -e /tmp/preisfehler.log ] || : > /tmp/preisfehler.log
+schritt preisfehler_tr 1800 ALLE=1 flock -w 600 /tmp/lock_preisfehler.lock timeout 1700 python3 automation/preisfehler_varianten.py
+pf_tr_neu=0; [ /tmp/_vk_preisfehler_tr.out -nt /tmp/preisfehler.log ] && pf_tr_neu=1
+if grep -q '^PREISFEHLER (TROCKEN)' /tmp/_vk_preisfehler_tr.out 2>/dev/null; then
+  schritt preisfehler 2400 ALLE=1 SCHARF=1 CAP=40 BERICHT_MD=/tmp/preisfehler_scharf.md flock -w 600 /tmp/lock_preisfehler.lock timeout 2300 python3 automation/preisfehler_varianten.py
+else
+  echo "· preisfehler: scharf übersprungen (Trockenlauf ohne Schlusszeile)"
+fi
+pf_sch_neu=0; [ /tmp/_vk_preisfehler.out -nt /tmp/preisfehler.log ] && pf_sch_neu=1
+{ [ "$pf_tr_neu" = 1 ] && { echo "=== $(date -u +%FT%TZ) trocken"; cat /tmp/_vk_preisfehler_tr.out; }
+  [ "$pf_sch_neu" = 1 ] && { echo "=== $(date -u +%FT%TZ) scharf"; cat /tmp/_vk_preisfehler.out; }; } >> /tmp/preisfehler.log 2>/dev/null
+grep -hE '^PREISFEHLER|SELBSTTEST FEHLER|^ABBRUCH|Sicherung geschrieben' /tmp/_vk_preisfehler_tr.out /tmp/_vk_preisfehler.out 2>/dev/null | tail -4
 exit 0

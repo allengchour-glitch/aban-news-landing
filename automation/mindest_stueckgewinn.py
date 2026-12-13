@@ -18,6 +18,8 @@ EINGABE: Voll-Export /tmp/kost28.jsonl (Kosten-Kette des Aufsehers, ≤ 3 Tage a
 jedes Produkt LIVE gelesen (Status, Tags, Preis, Streichpreis, unitCost) — der Export entscheidet nichts allein.
 LEDGER: dropship/_mindest_stueckgewinn.tsv (datum, produkt-gid, handle, varianten-gid, alt, neu, kosten). Rückweg: --zurueck
 (setzt nur Varianten zurück, deren Preis noch genau dem geschriebenen Wert entspricht).
+ERLEDIGT (13.12.2026): eine Variante gilt nur als erledigt, wenn ihre jüngste Ledger-Zeile denselben unitCost trägt UND der Preis ≥ dem
+geschriebenen Wert ist — sonst wird neu geprüft (EK nach dem Heben gestiegen → erneut anheben). GEPRUEFT_TAGE=-1 ignoriert die Merkdatei.
 
   python3 automation/mindest_stueckgewinn.py                 # Trockenlauf: Zählung + Beispiele
   SCHARF=1 [LIMIT=n] python3 automation/mindest_stueckgewinn.py
@@ -46,7 +48,7 @@ LEDGER = os.path.join(REPO, "dropship", "_mindest_stueckgewinn.tsv")
 # Geprüfte Produkte (01.12.2026): Der Container startet ~halbstündlich neu; ohne Merkdatei las jeder Lauf zuerst alle schon
 # erledigten/ausgeschlossenen Produkte einzeln bei Shopify nach (mit Eimer-Wartezeit) und kam nie zu neuer Arbeit.
 GEPRUEFT = os.path.join(REPO, "dropship", "_mindest_stueckgewinn_geprueft.tsv")
-GEPRUEFT_TAGE = 2
+GEPRUEFT_TAGE = int(os.environ.get("GEPRUEFT_TAGE", "2"))   # 13.12.: GEPRUEFT_TAGE=-1 = Merkdatei für EINEN Lauf ignorieren (nach Regeländerung)
 # Ledger-Rotation (02.12.2026): GitHub lehnt Dateien über 100 MB ab. GEMESSEN: Klartext-Ledger 53,5 MB (349'673 Zeilen), +2,4 MB/h → ab
 # ~11:30 UTC am 03.12. wäre JEDER Push (Aufseher-Autocommit, Turn-Ende, Container-Neustart-Sicherung) gescheitert; der Volllauf (≈ 612'000
 # Varianten) füllte die Datei am Ende auf ~90 MB. Darum: alles bis auf die jüngsten ROTIER_REST Bytes wandert beim Start als .tsv.gz ins Archiv
@@ -188,7 +190,13 @@ def ledger_zeilen(ledger=None, archiv=None):
     import glob, gzip
     ledger = ledger or LEDGER
     archiv = archiv or ARCHIV
-    for pfad in sorted(glob.glob(os.path.join(archiv, "*.tsv.gz"))):
+    # Sortierung nach (Zeitstempel, Zähler): «X-1.tsv.gz» (zweites Archiv derselben Sekunde) sortiert als Text VOR «X.tsv.gz» — seit
+    # 13.12.2026 entscheidet die Reihenfolge, welche Ledger-Zeile «die jüngste» ist (ledger_karte), darum numerisch.
+    def _schluessel(pfad):
+        stamm = os.path.basename(pfad)[:-len(".tsv.gz")]
+        ts, _, n = stamm.partition("-")
+        return ts, int(n) if n.isdigit() else 0
+    for pfad in sorted(glob.glob(os.path.join(archiv, "*.tsv.gz")), key=_schluessel):
         with gzip.open(pfad, "rt", encoding="utf-8") as f:
             yield from f
     if os.path.exists(ledger):
@@ -252,6 +260,79 @@ def zeilen_je_produkt(zeilen):
     return {pid: list(d) for pid, d in je.items()}
 
 
+# «Erledigt» neu gefasst (13.12.2026, Plan-Punkt Mindest-Stückgewinn): Bis heute galt jede Variante, die EINMAL im Ledger stand, für immer
+# als erledigt («if v['id'] in erledigt: continue»). GEMESSEN: ~100'009 aktive Varianten lagen danach wieder unter EK + 8, weil der
+# Kosten-Backfill (kosten_neu_runner, Fracht mit Versandgewicht) den unitCost NACH dem Heben erhöhte. Jetzt gilt eine Variante nur noch als
+# erledigt, wenn (a) die Kostenspalte ihrer JÜNGSTEN Ledger-Zeile dem aktuellen unitCost entspricht UND (b) der aktuelle Preis mindestens
+# dem damals geschriebenen Wert entspricht. Sonst prüft urteil() neu — mit allen alten Bremsen (×MAX_FAKTOR, Streichpreis, POD, Sperren).
+def ledger_karte(zeilen):
+    """Ledger-Zeilen → {varianten-gid: (geschrieben, kosten)}; die jüngste Zeile (Schreibreihenfolge) gewinnt."""
+    karte = {}
+    for z in zeilen:
+        t = z.rstrip("\n").split("\t")
+        if len(t) < 7:
+            continue
+        try:
+            karte[t[3]] = (float(t[5]), float(t[6]))
+        except ValueError:
+            continue
+    return karte
+
+
+def ist_erledigt(vid, preis, kosten, karte):
+    """True nur, wenn die Variante im Ledger steht, ihr EK seither gleich blieb und der Preis nicht unter den geschriebenen Wert fiel."""
+    e = karte.get(vid)
+    if not e:
+        return False
+    geschrieben, k_ledger = e
+    return abs(k_ledger - (kosten or 0)) < 0.005 and preis >= geschrieben - 0.005
+
+
+def grund(vid, preis, kosten, karte):
+    """Warum eine Variante (erneut) angehoben würde: neu | ek-gestiegen | ek-gesunken | preis-gesunken | erledigt."""
+    e = karte.get(vid)
+    if not e:
+        return "neu"
+    if ist_erledigt(vid, preis, kosten, karte):
+        return "erledigt"
+    if abs(e[1] - (kosten or 0)) >= 0.005:
+        return "ek-gestiegen" if (kosten or 0) > e[1] else "ek-gesunken"
+    return "preis-gesunken"
+
+
+AUFSCHLAG_STUFEN = ((1, "≤ 1"), (2, "1–2"), (3, "2–3"), (5, "3–5"), (8, "5–8"), (float("inf"), "> 8"))
+
+
+def trocken_bericht(plan, karte):
+    """Zählung für den Trockenlauf (nur Export + Ledger, keine Live-Filter): → dict mit
+    anheben/sprung je Grund, Verteilung des Aufschlags in CHF (anheben), Top-10-Sprünge (anheben, nach CHF) und Top-10 der gebremsten Sprünge."""
+    je_grund = {"anheben": {}, "sprung": {}}
+    stufen = {s: 0 for _, s in AUFSCHLAG_STUFEN}
+    summe, liste, gebremst = 0.0, [], []
+    for pid, vs in plan.items():
+        for vid, p, neu, k, a in vs:
+            g = grund(vid, p, k, karte)
+            je_grund[a][g] = je_grund[a].get(g, 0) + 1
+            if g == "erledigt":
+                continue
+            d = round(neu - p, 2)
+            if a == "anheben":
+                summe += d
+                for grenze, s in AUFSCHLAG_STUFEN:
+                    if d <= grenze + 1e-9:
+                        stufen[s] += 1
+                        break
+                liste.append((d, neu / p if p else 0, pid, vid, p, neu, k, g))
+            else:
+                gebremst.append((d, neu / p if p else 0, pid, vid, p, neu, k, g))
+    liste.sort(key=lambda x: (-x[0], -x[1]))
+    gebremst.sort(key=lambda x: (-x[1], -x[0]))
+    n = sum(stufen.values())
+    return {"je_grund": je_grund, "stufen": stufen, "n_anheben": n, "summe": round(summe, 2),
+            "schnitt": round(summe / n, 2) if n else 0.0, "top": liste[:10], "top_gebremst": gebremst[:10],
+            "produkte": len({x[2] for x in liste})}
+
+
 def main():
     from werbetest_sperre import gesperrt as wt_gesperrt  # noqa: E402 — Helfer der Werbetest-Sperre
     prod, plan, zahl = kandidaten()
@@ -259,17 +340,26 @@ def main():
     print(f"START {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}{'' if SCHARF else ' · TROCKEN'} · MIN CHF {MIN:.0f} · Varianten: "
           + " · ".join(f"{k} {v}" for k, v in zahl.items()) + f" · Produkte mit Anhebung/Sprung {len(plan)}", flush=True)
     if not SCHARF:
-        for pid, vs in list(plan.items())[:12]:
-            for vid, p, neu, k, a in vs[:2]:
-                print(f"  {a:8} {prod.get(pid, '')[:50]:50} {p:7.2f} → {neu:7.2f} (Kosten {k:.2f})")
-        print(f"FERTIG (trocken): {n_var} Varianten in {len(plan)} Produkten")
+        b = trocken_bericht(plan, ledger_karte(ledger_zeilen()))
+        print("NACH GRUND (Ledger-Abgleich): " + " · ".join(f"{a}: " + ", ".join(f"{g} {n}" for g, n in sorted(d.items()))
+                                                          for a, d in b["je_grund"].items()))
+        print(f"WÜRDE ANHEBEN: {b['n_anheben']} Varianten in {b['produkte']} Produkten (vor Live-Filtern Status/POD/Tags/Werbetest) · "
+              f"Aufschlag Summe CHF {b['summe']:.2f}, Ø CHF {b['schnitt']:.2f}")
+        print("VERTEILUNG AUFSCHLAG (CHF): " + " · ".join(f"{s}: {n}" for s, n in b["stufen"].items()))
+        print(f"DIE 10 GRÖSSTEN SPRÜNGE (angehoben, ≤ ×{MAX_FAKTOR}):")
+        for d, f, pid, vid, p, neu, k, g in b["top"]:
+            print(f"  +{d:7.2f} ×{f:.2f} {prod.get(pid, '')[:46]:46} {p:7.2f} → {neu:7.2f} (EK {k:.2f}, {g}) {vid.rsplit('/', 1)[-1]}")
+        print(f"GEBREMST (> ×{MAX_FAKTOR}, nur gemeldet) — die 10 grössten:")
+        for d, f, pid, vid, p, neu, k, g in b["top_gebremst"]:
+            print(f"  +{d:7.2f} ×{f:.2f} {prod.get(pid, '')[:46]:46} {p:7.2f} → {neu:7.2f} (EK {k:.2f}, {g}) {vid.rsplit('/', 1)[-1]}")
+        print(f"FERTIG (trocken): {n_var} Varianten in {len(plan)} Produkten im Plan · {b['n_anheben']} würden angehoben")
         return
     if dt.datetime.now(dt.timezone.utc) < BW_ENDE:
         print("ABBRUCH: Black Week läuft bis 30.11. 22:59 UTC — Preiserhöhung erst danach (Betreiber-Entscheid)"); sys.exit(3)
     n_rot = ledger_rotieren(erlaubt=ERLAUBT)
     if n_rot:
         print(f"LEDGER-ROTATION: {n_rot} Zeilen ins Archiv {os.path.relpath(ARCHIV, REPO)}", flush=True)
-    erledigt = {z.split("\t")[3] for z in ledger_zeilen() if z.count("\t") >= 6}
+    karte = ledger_karte(ledger_zeilen())      # NICHT mehr «einmal gehoben = für immer erledigt» (13.12.2026, s. ist_erledigt)
     geprueft = geprueft_laden()
     n_prod = n_ok = n_fehler = n_sprung = n_skip = 0
     for pid, vs in plan.items():
@@ -278,7 +368,7 @@ def main():
         if pid in geprueft:
             n_skip += 1
             continue
-        if all(v[0] in erledigt for v in vs if v[4] == "anheben") and any(v[4] == "anheben" for v in vs):
+        if all(ist_erledigt(v[0], v[1], v[3], karte) for v in vs if v[4] == "anheben") and any(v[4] == "anheben" for v in vs):
             geprueft_merken(pid); n_skip += 1
             continue
         try:
@@ -290,9 +380,9 @@ def main():
             continue
         updates = []
         for v in p["variants"]["nodes"]:
-            if v["id"] in erledigt:
-                continue
             k = float(((v.get("inventoryItem") or {}).get("unitCost") or {}).get("amount") or 0)
+            if ist_erledigt(v["id"], float(v["price"]), k, karte):
+                continue
             a, neu = urteil(float(v["price"]), k, float(v.get("compareAtPrice") or 0))
             if a == "anheben":
                 updates.append((v["id"], neu, float(v["price"]), k))
@@ -321,13 +411,36 @@ def main():
     print(f"FERTIG: {n_skip} übersprungen (geprüft) · {n_prod} Produkte · {n_ok} Varianten angehoben und zurückgelesen · {n_sprung} Sprünge > ×{MAX_FAKTOR} nur gemeldet · {n_fehler} Fehler")
 
 
+def zurueck_ziele(vs, akt):
+    """Rückweg-Ziele je Produkt → [(varianten-gid, alter_preis)], jede Variante höchstens EINMAL. Seit 13.12.2026 kann eine Variante
+    mehrere Ledger-Zeilen haben (erneut gehoben nach EK-Anstieg): die Kette läuft von der jüngsten Zeile rückwärts, solange der Preis
+    genau dem jeweils geschriebenen Wert entspricht (15.90→18.90→22.90 bei Ist 22.90 → 15.90 in einem Aufruf). Weicht der Ist-Preis
+    vom jüngsten geschriebenen Wert ab, bleibt die Variante unberührt (jemand hat sie danach geändert)."""
+    je = {}
+    for vid, alt, neu in vs:
+        je.setdefault(vid, []).append((alt, neu))
+    out = []
+    for vid, kette in je.items():
+        p = akt.get(vid)
+        if p is None:
+            continue
+        ziel = None
+        for alt, neu in reversed(kette):
+            if abs(p - neu) >= 0.005:
+                break
+            p = ziel = alt
+        if ziel is not None:
+            out.append((vid, ziel))
+    return out
+
+
 def zurueck():
     from seo_autopilot import gql
     je = zeilen_je_produkt(ledger_zeilen())
     n = 0
     for pid, vs in je.items():
         akt = {v["id"]: float(v["price"]) for v in live(pid)["variants"]["nodes"]}
-        u = [(vid, alt) for vid, alt, neu in vs if abs(akt.get(vid, -1) - neu) < 0.005]
+        u = zurueck_ziele(vs, akt)
         if u and SCHARF:
             schreiben(pid, u); n += len(u)
         elif u:
@@ -359,6 +472,8 @@ def selbsttest():
     soll(ist_pod({"handle": "poster-x", "tags": ["bild-ok"], "productType": "Poster & Prints", "variants": {"nodes": [{"sku": uu}]}}), True, "Poster ohne Tag (UUID-SKU)")
     soll(ist_pod({"handle": "lampe", "tags": ["cj-real"], "productType": "Poster", "variants": {"nodes": [{"sku": uu}]}}), False, "CJ mit UUID-SKU bleibt frei")
     soll(ist_pod({"handle": "laterne", "tags": ["cj-real"], "variants": {"nodes": [{"sku": "CJJT291381201AZ"}]}}), False, "CJ normal frei")
+    soll(ist_pod({"handle": "karte", "tags": ["gelato", "cj-real"], "variants": {"nodes": [{"sku": "ABC-1"}]}}), True, "Gelato-Tag schlägt cj-real (ohne POD-SKU)")
+    soll(ist_pod({"handle": "pod-tasse", "tags": ["cj-real"], "variants": {"nodes": [{"sku": "ABC-1"}]}}), True, "Handle pod- schlägt cj-real")
     import tempfile
     global GEPRUEFT
     alt_pfad = GEPRUEFT
@@ -391,6 +506,7 @@ def selbsttest():
         ledger_rotieren(led, arc, ab=100, rest=100, jetzt=dt.datetime(2026, 12, 2, 12, 0, 0))
         soll(len(os.listdir(arc)), 2, "Rotation: gleicher Zeitstempel überschreibt kein Archiv")
         soll(len(list(ledger_zeilen(led, arc))), 80, "Rotation: nach zwei Rotationen noch alle 80 Zeilen")
+        soll(list(ledger_zeilen(led, arc)), zl + zl, "Rotation: zweites Archiv derselben Sekunde wird NACH dem ersten gelesen (jüngste Zeile gewinnt)")
         # Schrumpf-Tor: gewollte Kürzung wird für heute und morgen gemeldet, idempotent, im Format pfad<TAB>Tag<TAB>Grund
         erl = os.path.join(tmp, "erlaubt.txt")
         jz = dt.datetime(2026, 12, 2, 23, 59, 0)
@@ -408,6 +524,47 @@ def selbsttest():
         je = zeilen_je_produkt(zl + zl[:5])
         soll(sum(len(v) for v in je.values()), 40, "Rückweg: Doppelzeilen zählen einmal")
         soll(zeilen_je_produkt(["kurz\tzeile\n"]), {}, "Rückweg: unvollständige Zeilen werden übergangen")
+    # «Erledigt» neu (13.12.2026) — Köder aus dem ECHTEN Fall: Variante am 01.12. bei EK 10.90 auf 18.90 gehoben, danach erhöhte der
+    # Kosten-Backfill den EK auf 14.50 (Fracht mit Versandgewicht). Der Preis 18.90 liegt nur noch 4.40 über EK → muss erneut angehoben werden.
+    vk = "gid://shopify/ProductVariant/4711"
+    karte = ledger_karte([f"2026-12-01\tgid://shopify/Product/1\th\t{vk}\t15.90\t18.90\t10.90\n"])
+    soll(ist_erledigt(vk, 18.90, 10.90, karte), True, "gleicher EK, Preis = geschrieben → erledigt")
+    soll(ist_erledigt(vk, 19.90, 10.90, karte), True, "gleicher EK, Preis über dem geschriebenen → erledigt")
+    soll(ist_erledigt(vk, 18.90, 14.50, karte), False, "KÖDER: EK nach dem Heben gestiegen → nicht erledigt")
+    soll(urteil(18.90, 14.50, 0), ("anheben", 22.90), "KÖDER: EK nach dem Heben gestiegen → anheben auf 22.90")
+    soll(grund(vk, 18.90, 14.50, karte), "ek-gestiegen", "Grund: ek-gestiegen")
+    soll(ist_erledigt(vk, 17.90, 10.90, karte), False, "Preis unter den geschriebenen Wert gefallen → neu prüfen")
+    soll(grund(vk, 17.90, 10.90, karte), "preis-gesunken", "Grund: preis-gesunken")
+    soll(ist_erledigt("gid://shopify/ProductVariant/9", 18.90, 10.90, karte), False, "nie im Ledger → nicht erledigt")
+    soll(grund("gid://shopify/ProductVariant/9", 15.90, 10.90, karte), "neu", "Grund: neu")
+    # die jüngste Ledger-Zeile gewinnt (zweites Heben nach EK-Anstieg)
+    karte2 = ledger_karte([f"2026-12-01\tgid://shopify/Product/1\th\t{vk}\t15.90\t18.90\t10.90\n",
+                           f"2026-12-14\tgid://shopify/Product/1\th\t{vk}\t18.90\t22.90\t14.50\n", "kaputt\tzeile\n"])
+    soll(karte2[vk], (22.90, 14.50), "Ledger-Karte: jüngste Zeile gewinnt, kaputte Zeilen übergangen")
+    soll(ist_erledigt(vk, 22.90, 14.50, karte2), True, "nach dem zweiten Heben erledigt")
+    # Bremsen bleiben: Sprung > ×1.6 nach EK-Anstieg nur gemeldet, Streichpreis bleibt unberührt
+    soll(urteil(9.90, 12.0, 0), ("sprung", 20.90), "Sprung-Bremse ×1.6 bleibt auch für erneut geprüfte Varianten")
+    soll(urteil(18.90, 14.50, 29.90), ("streichpreis", None), "Streichpreis-Ausnahme bleibt für erneut geprüfte Varianten")
+    # Trockenlauf-Zählung: Gründe, Verteilung, Top-Sprünge
+    plan = {"gid://shopify/Product/1": [(vk, 18.90, 22.90, 14.50, "anheben"),
+                                        ("gid://shopify/ProductVariant/9", 15.90, 18.90, 10.90, "anheben")],
+            "gid://shopify/Product/2": [("gid://shopify/ProductVariant/7", 9.90, 20.90, 12.0, "sprung")]}
+    b = trocken_bericht(plan, karte)
+    soll(b["je_grund"], {"anheben": {"ek-gestiegen": 1, "neu": 1}, "sprung": {"neu": 1}}, "Trocken: Zählung nach Grund")
+    soll((b["n_anheben"], b["summe"], b["produkte"]), (2, 7.00, 1), "Trocken: 2 Anhebungen, Summe +7.00, 1 Produkt")
+    soll((b["stufen"]["2–3"], b["stufen"]["3–5"]), (1, 1), "Trocken: Verteilung (+3.00 → «2–3», +4.00 → «3–5»)")
+    soll([x[3] for x in b["top"]], [vk, "gid://shopify/ProductVariant/9"], "Trocken: Top-Sprünge nach CHF absteigend")
+    soll([x[3] for x in b["top_gebremst"]], ["gid://shopify/ProductVariant/7"], "Trocken: gebremster Sprung separat")
+    b2 = trocken_bericht({"gid://shopify/Product/1": [(vk, 18.90, 18.90, 10.90, "anheben")]}, karte)
+    soll((b2["n_anheben"], b2["je_grund"]["anheben"]), (0, {"erledigt": 1}), "Trocken: erledigte Variante zählt nicht als Anhebung")
+    # Rückweg mit mehreren Ledger-Zeilen je Variante (13.12.2026)
+    va, vb = "gid://shopify/ProductVariant/A", "gid://shopify/ProductVariant/B"
+    kette = [(va, 15.90, 18.90), (va, 18.90, 22.90), (vb, 9.90, 12.90)]
+    soll(zurueck_ziele(kette, {va: 22.90, vb: 12.90}), [(va, 15.90), (vb, 9.90)], "Rückweg: Kette ganz zurück, jede Variante einmal")
+    soll(zurueck_ziele(kette, {va: 18.90, vb: 13.90}), [], "Rückweg: Ist ≠ jüngster geschriebener Wert → unberührt")
+    soll(zurueck_ziele([(va, 15.90, 18.90), (va, 17.90, 18.90)], {va: 18.90}), [(va, 17.90)],
+         "Rückweg: Hand-Senkung dazwischen → nur bis zum Handpreis, keine Doppel-Variante")
+    soll(zurueck_ziele(kette, {}), [], "Rückweg: Variante nicht mehr live → nichts")
     print(f"SELBSTTEST {'OK' if not f else 'FEHLER'}: {n - f}/{n}")
     return 1 if f else 0
 

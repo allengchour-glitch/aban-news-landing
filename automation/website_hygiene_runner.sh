@@ -17,8 +17,15 @@ exec 9>/tmp/website_hygiene.lock
 flock -n 9 || { echo "$(date -u +%H:%M) Website-Hygiene läuft bereits — dieser Start endet."; exit 0; }
 
 source /tmp/secrets_env.sh 2>/dev/null
+# Shopify-Takt (13.12.2026): vor jedem Schritt warten, bis der GEMEINSAME Eimer (automation/shopify_takt.py,
+# /tmp/shopify_takt.json) wieder >= EIMER_ZIEL (1000) Punkte hat — höchstens 120 s, danach geht der Schritt trotzdem.
+# Anlass: 31x THROTTLED im Hygiene-Log (Schritt kollektion_prompttext), die Schritte starteten in einen leeren Eimer,
+# den die Dauerläufer gerade geleert hatten. Der Takt bremst nur, er sperrt nie (Fehler hier = weiter wie vorher).
+takt_warten() { python3 automation/shopify_takt.py --warten 2>&1 | tail -1 || true; }
+
 while true; do
   echo "$(date -u +%H:%M) strip_supplier_leaks start"
+  takt_warten
   /opt/node22/bin/node automation/strip_supplier_leaks.mjs 2>&1 | tail -20
 
   # Prompt-Wache (14.08.2026): Drei veröffentlichte Kollektionen trugen monatelang den
@@ -26,6 +33,7 @@ while true; do
   # also im Google-Snippet. Der Generator lag nur in /tmp und ist weg; bleibend ist deshalb
   # nur die Kontrolle. Der Lauf schreibt nichts, er meldet nur (Exit 1 = Fund).
   echo "$(date -u +%H:%M) kollektion_prompttext --pruefen"
+  takt_warten
   python3 automation/kollektion_prompttext_fix.py --pruefen 2>&1 | tail -12 || true
 
   # Bewertungsfoto-Wache (14.08.2026): Zwölf Bewertungsfotos zeigten den Lieferanten
@@ -37,6 +45,7 @@ while true; do
   # jeder Cache-Erneuerung neu — ohne diesen Nachlauf wären die Bilder danach wieder da.
   # Der Lauf ist idempotent: findet er nichts, schreibt er nichts.
   echo "$(date -u +%H:%M) bewertungsfotos_saeubern"
+  takt_warten
   python3 automation/bewertungsfotos_saeubern.py --scharf 2>&1 | tail -8 || true
 
   sleep 7200 9>&-

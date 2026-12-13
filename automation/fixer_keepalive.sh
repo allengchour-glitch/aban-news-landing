@@ -1196,6 +1196,55 @@ while true; do
       echo "$(date -u +%H:%M) sort_tags_nachtragen gestartet"
     fi
   fi
+  # >>> SUCHQUEUE-NACHFÜLLEN, höchstens einmal täglich (13.12.2026, Plan «Silvester + CJ-Suchqueue»): automation/cj_search_queue.txt hatte
+  # 0 offene Aufträge (847 erledigt) → die Runner fielen auf den blinden Kategorie-Fill zurück. Hat die Queue < 10 offene Zeilen, hängt
+  # queue_auffuellen.py die Saisonliste dropship/queue_saison_1312.json an (Dubletten/Sperrklassen/Form prüft queue_auffuellen.py selbst;
+  # Begriffe mit abgelaufener «frist» fallen vorher weg — Silvester-Ware nach dem 18.12. kommt nicht mehr rechtzeitig an).
+  # Idempotent: ein zweiter Lauf findet nur Dubletten. Der Selbsttest zieht die beiden Funktionen zwischen den Markern heraus und
+  # läuft gegen eine KOPIE der Queue (CJ_QUEUE_DATEI); Log /tmp/suchqueue_nachfuellen.log, Sperre /tmp/lock_suchqueue_nachfuellen.lock.
+  suchqueue_offen() { grep -v '^[[:space:]]*#' "$1" 2>/dev/null | grep -c '[^[:space:]]'; }
+  suchqueue_nachfuellen() {  # $1 = Repo, $2 = Saisonliste (JSON); Queue = $CJ_QUEUE_DATEI oder <Repo>/automation/cj_search_queue.txt; Schwelle $SUCHQUEUE_MIN (10)
+    local repo="$1" liste="$2" q="${CJ_QUEUE_DATEI:-$1/automation/cj_search_queue.txt}" min="${SUCHQUEUE_MIN:-10}" vor nach tmp rc
+    echo "START suchqueue_nachfuellen $(date -u +%FT%H:%MZ) · Liste $(basename "$liste")"
+    [ -f "$q" ] || { echo "PAUSE: Queue-Datei fehlt ($q)"; return 1; }
+    [ -f "$liste" ] || { echo "PAUSE: Saisonliste fehlt ($liste)"; return 1; }
+    vor=$(suchqueue_offen "$q")
+    if [ "$vor" -ge "$min" ]; then echo "FERTIG suchqueue: $vor offene ≥ $min — nichts zu tun"; return 0; fi
+    tmp=$(mktemp /tmp/suchqueue_XXXXXX.json) || { echo "PAUSE: mktemp"; return 1; }
+    python3 - "$liste" "$tmp" "${SUCHQUEUE_HEUTE:-$(date -u +%F)}" "$q" "$repo/automation" <<'PY' || { rm -f "$tmp"; echo "PAUSE: Saisonliste nicht lesbar"; return 1; }
+import json, re, sys
+sys.path.insert(0, sys.argv[5])
+from queue_auffuellen import norm
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+liste = d.get("liste") if isinstance(d, dict) else d
+heute = sys.argv[3]
+gueltig = [k for k in liste or [] if not (k.get("frist") or "").strip() or k["frist"].strip() >= heute]
+# Prüfung 13.12.2026: queue_auffuellen.verlauf() kennt «#ohne-ergebnis DATUM search:…» (cj_queue_runner.sh nach 3 Fehlläufen) nicht →
+# solche Begriffe kämen bei jedem Nachfüllen wieder (je 3 CJ-Fehlläufe). Jeder Begriff, der in IRGENDEINER Queue-Zeile steht, bleibt draussen.
+schon = {norm(m.group(1)) for z in open(sys.argv[4], encoding="utf-8") for m in [re.search(r"search:(.+?)\s*$", z)] if m}
+neu = [k for k in gueltig if norm(re.sub(r"^\s*search:\s*", "", str(k.get("term", "")), flags=re.I)) not in schon]
+print(f"Saisonliste: {len(liste or [])} Begriffe, {len(liste or []) - len(gueltig)} mit abgelaufener Frist (vor {heute}), {len(gueltig) - len(neu)} schon in der Queue (jede Form) weggelassen")
+json.dump(neu, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False)
+PY
+    CJ_QUEUE_DATEI="$q" QUEUE_QUELLE="SUCHQUEUE-NACHFÜLLEN $(basename "$liste")" timeout 120 python3 "$repo/automation/queue_auffuellen.py" "$tmp" --schreiben
+    rc=$?
+    rm -f "$tmp"
+    nach=$(suchqueue_offen "$q")
+    echo "FERTIG suchqueue: offen vorher $vor, nachher $nach (rc $rc)"
+    [ "$rc" -eq 0 ]
+  }
+  export -f suchqueue_offen suchqueue_nachfuellen
+  SQN=/tmp/suchqueue_nachfuellen.log
+  SQN_LISTE="$REPO/dropship/queue_saison_1312.json"
+  if [ -f "$REPO/automation/queue_auffuellen.py" ] && [ -f "$SQN_LISTE" ] && [ "$(suchqueue_offen "$REPO/automation/cj_search_queue.txt")" -lt 10 ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$SQN" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$SQN"; then
+      touch "$SQN"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_suchqueue_nachfuellen.lock; flock -n 9 || exit 0; suchqueue_nachfuellen \"$REPO\" \"$SQN_LISTE\"" >> "$SQN" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) suchqueue_nachfuellen gestartet"
+    fi
+  fi
+  # <<< SUCHQUEUE-NACHFÜLLEN
   # BESTSELLER-ROTATION, einmal täglich (Betreiber 31.08.: «bestseller immernoch die gleichen
   # produkten»): mischt die MANUAL-Kollektion `bestseller` mit Datums-Seed — die Startseiten-
   # Reihe zeigt so jeden Tag eine andere Auswahl der 18 Bewertungssieger. Idempotent je Tag.

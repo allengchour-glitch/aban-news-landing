@@ -6574,3 +6574,4 @@ edelstahl-hohlarmband-fur-apple-watch-30021e	gesetzt-1
 lederarmband-mit-faltschliesse-37b6e1	gesetzt-1
 edles-uhrenarmband-mit-strasssteinen-b63a80	gesetzt-2
 z60-smartwatch-mit-bluetooth-telefonfunktion-6ddb76	gesetzt-3
+carbon-fiber-lederarmband-fur-iphone-2ae1ed	gesetzt-3

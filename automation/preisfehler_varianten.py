@@ -32,6 +32,15 @@ WAS DAS WERKZEUG TUT (je Produkt LIVE gelesen, der Export entscheidet nichts all
   SCHARF=1 python3 automation/preisfehler_varianten.py --zurueck     # Preise laut Ledger zurück (nur wenn der Preis noch dem geschriebenen entspricht)
   python3 automation/preisfehler_varianten.py --selbsttest           # Köder, Node-Gegenprobe, Mutationsprobe (kein Netz zu Shopify)
   NUR_HANDLE=a,b …   andere Produkte · AUCH_AUSGENOMMENE=1  Sperrgut/Teile mit einbeziehen (nur auf Anweisung) · SCHWELLE=2.5
+
+GESAMTBESTAND (13.12.2026, Plan-Punkt «Preisfehler-Varianten»): Der Lauf vom 06.12. sah nur die 10 Handles oben; im Export 13.12. standen 239 aktive
+Produkte / 1'773 Varianten über 3× EK UND über 2× Sollpreis (z. B. Bluetooth-Grillthermometer 193.90 bei EK 6.80). Neuer Modus:
+  ALLE=1 python3 automation/preisfehler_varianten.py                 # Trockenlauf über ALLE aktiven Produkte (Bericht dropship/PREISFEHLER-1312.md)
+  ALLE=1 SCHARF=1 python3 automation/preisfehler_varianten.py        # schreibt höchstens CAP (40) Produkte je Lauf, Sicherung je Lauf (nie überschrieben)
+Kandidaten kommen aus EINEM Bulk-Export (`preis_ausreisser_wache.export`, Cache /tmp/preis_export.jsonl ≤ 12 h); entschieden wird je Kandidat
+auf dem LIVE gelesenen Stand. Im ALLE-Modus gilt zusätzlich KLAR_FAKTOR (2): nur Varianten mit Preis > 2 × Sollpreis werden gesenkt — die Grauzone
+3× EK bis 2× Sollpreis (Preisleitern, Grössen) bleibt dem Betreiber/der Sitzung. Bremsen: mehr als MAX_KANDIDATEN (600) Kandidaten = Export
+verdächtig → PAUSE ohne Schreiben; CAP Produkte je Lauf; Klassen-Ausnahmen `AUSNAHME_TITEL` (aus der Sichtung der Trefferliste 13.12.).
 """
 import json
 import math
@@ -54,9 +63,30 @@ SPERRGUT_G = float(os.environ.get("SPERRGUT_G", "10000"))  # Versandgewicht übe
 SPERRGUT_TITEL = re.compile(r"hantel|dumbbell|kettlebell|fotorahmen", re.I)   # von der Hauptsitzung genannte Klassen
 TEILE_GEWICHT = 0.10
 TEILE_EK = 0.20
-POD_TAGS = ("printful", "pod", "selbst-gestalten", "editor")
+POD_TAGS = ("printful", "pod", "selbst-gestalten", "editor", "wunschdesign", "printful_personalized_product")
+# 13.12.2026: die Druck-Shirts/-Hoodies tragen KEINEN der alten Tags (gemessen: «printful_personalized_product», «wunschdesign», «sg-bekleidung») und
+# standen in der Trefferliste → Editor ist heilig (Regel 4): zusätzlich jeder Tag «printful…»/«sg-…» und der Titel «Selbst gestalten».
+POD_TITEL = re.compile(r"selbst\s*-?\s*gestalten", re.I)
 AUCH_AUSGENOMMENE = os.environ.get("AUCH_AUSGENOMMENE") == "1"
 SCHARF = os.environ.get("SCHARF") == "1"
+ALLE = os.environ.get("ALLE") == "1" or "--alle" in sys.argv
+KLAR_FAKTOR = float(os.environ.get("KLAR_FAKTOR", "2.0"))   # ALLE-Modus: nur Preis > KLAR_FAKTOR × Sollpreis gilt als klarer Preisfehler
+CAP = int(os.environ.get("CAP", "40"))                      # ALLE-Modus: höchstens so viele Produkte je scharfem Lauf
+MAX_KANDIDATEN = int(os.environ.get("MAX_KANDIDATEN", "600"))   # mehr = Export/EK-Daten verdächtig → PAUSE
+BERICHT_MD = os.environ.get("BERICHT_MD", os.path.join(REPO, "dropship", "PREISFEHLER-1312.md"))
+SICHERUNG_DIR = os.environ.get("SICHERUNG_DIR", os.path.join(REPO, "dropship", "preisfehler-sicherung"))
+# Klassen-Ausnahmen nach Sichtung der Trefferliste (13.12.2026): Titel, bei denen die Varianten verschiedene WAREN sind (Teile, Zubehör, Sets,
+# Mengen-/Rollenlängen) oder Sperrgut, das die Frachtformel nicht trägt. Wortgrenzen bewusst (Regel 9b: «Kette» ≠ «Kettensäge», «Rolle» ≠ «Rollo»).
+#   «Kissenbezug aus Baumwolle für Auto – 3-teiliger Set»: 9 Varianten sind EINZELTEILE (Schaltknaufabdeckung, Lenkradbezug) unter einem Set-Titel
+#   → «ab 19.90» für ein «3-teiliges Set» wäre irreführend; «Call-System Tischlampe»: Varianten sind Systemteile (Anruftaste, Empfänger);
+#   «Kettensäge»: NICHT per Titel — die Säge selbst wird gesenkt (06.12.), Kette/Zubehör fängt die Teile-Regel (Gewicht + EK); der Selbsttest hält das fest.
+AUSNAHME_TITEL = re.compile(r"\b\d+-teilig\w*\s+set\b|\bcall-system\b", re.I)
+# Zubehör/Ersatzteil im OPTIONSWERT einer Variante, deren EK unter ZUBEHOER_EK (50 %) des teuersten EK im Produkt liegt (Sichtung 13.12.: Uhrenarmband,
+# USB-Kabel neben der Smartwatch; Ersatzfilter, Schlauch neben der Dusche; Schwimmmatte neben der Babybadewanne; Schuhfolie neben dem Spender).
+# Die EK-Schwelle schützt Produkte, deren Hauptware das Wort trägt («Stahl / Armband / 1 Herz» EK 9.59 neben 17.30 bleibt senkbar).
+ZUBEHOER_WERTE = re.compile(r"\b(ersatz\w*|\w*filter\w*|schlauch|\w*kabel|uhrenarmband|watch ?band|armband|\w*folie|nachfüll\w*|refill|patrone\w*|kartusche\w*|"
+                            r"schwimmmatte|brotdose|anruftaste|\w*empfang\w*|zubehör|halterung|ladegerät|adapter)\b", re.I)
+ZUBEHOER_EK = 0.50
 
 LEDGER = os.path.join(REPO, "dropship", "_preisfehler_varianten.tsv")
 VORHER = os.environ.get("VORHER", os.path.join(REPO, "dropship", "alle-aufgaben-0612", "neu_preisfehler_varianten", "vorher.json"))
@@ -149,13 +179,17 @@ def gewicht_gramm(w):
     return float(w["value"]) * f if f else None
 
 
-def bewerte(prod, schwelle=None, sperrgut_g=None, sperrgut_titel=None, teile=True, nur_senken=True, auch_ausgenommene=None):
+def bewerte(prod, schwelle=None, sperrgut_g=None, sperrgut_titel=None, teile=True, nur_senken=True, auch_ausgenommene=None, klar=0.0, ausnahme_titel=None,
+            zubehoer_werte=None, pod_titel=None):
     """prod = {handle, titel, status, tags[], varianten[{id, sku, preis, streich, ek, gramm}]} → Liste je Variante
     {id, sku, aktion: senken|ok|ausgenommen, grund, alt, neu, ek, verhaeltnis}. Parameter sind nur für die Mutationsprobe offen."""
     schwelle = SCHWELLE if schwelle is None else schwelle
     sperrgut_g = SPERRGUT_G if sperrgut_g is None else sperrgut_g
     sperrgut_titel = SPERRGUT_TITEL if sperrgut_titel is None else sperrgut_titel
     auch = AUCH_AUSGENOMMENE if auch_ausgenommene is None else auch_ausgenommene
+    ausnahme_titel = AUSNAHME_TITEL if ausnahme_titel is None else ausnahme_titel
+    zubehoer_werte = ZUBEHOER_WERTE if zubehoer_werte is None else zubehoer_werte
+    pod_titel = POD_TITEL if pod_titel is None else pod_titel
     out = []
     vs = prod["varianten"]
     max_g = max([v["gramm"] for v in vs if v.get("gramm")] or [0])
@@ -163,11 +197,11 @@ def bewerte(prod, schwelle=None, sperrgut_g=None, sperrgut_titel=None, teile=Tru
     tags = [t.lower() for t in (prod.get("tags") or [])]
     for v in vs:
         ek, preis = v.get("ek"), v["preis"]
-        e = {"id": v["id"], "sku": v.get("sku"), "alt": preis, "neu": None, "ek": ek, "verhaeltnis": None, "aktion": "ok", "grund": ""}
+        e = {"id": v["id"], "sku": v.get("sku"), "werte": v.get("werte"), "gramm": v.get("gramm"), "alt": preis, "neu": None, "ek": ek, "verhaeltnis": None, "aktion": "ok", "grund": ""}
         out.append(e)
         if prod.get("status") != "ACTIVE":
             e.update(aktion="ausgenommen", grund="Produkt nicht ACTIVE"); continue
-        if any(t in tags for t in POD_TAGS):
+        if any(t in tags for t in POD_TAGS) or any(t.startswith(("printful", "sg-")) for t in tags) or pod_titel.search(prod.get("titel") or ""):
             e.update(aktion="ausgenommen", grund="Editor/POD"); continue
         if not ek or ek <= 0:
             e.update(aktion="ausgenommen", grund="kein Einkaufspreis"); continue
@@ -181,7 +215,13 @@ def bewerte(prod, schwelle=None, sperrgut_g=None, sperrgut_titel=None, teile=Tru
                 e.update(aktion="ausgenommen", grund="Sperrgut (Hantel/Kettlebell/Fotorahmen oder > 10 kg)"); continue
             if teile and max_g and v.get("gramm") and v["gramm"] < TEILE_GEWICHT * max_g and ek < TEILE_EK * max_ek:
                 e.update(aktion="ausgenommen", grund="Teile-/Zubehör-Verdacht (Gewicht und EK weit unter der Hauptvariante)"); continue
+            if ausnahme_titel.search(prod.get("titel") or ""):
+                e.update(aktion="ausgenommen", grund="Klassen-Ausnahme (Titel, Sichtung 13.12.)"); continue
+            if max_ek and ek < ZUBEHOER_EK * max_ek and zubehoer_werte.search(v.get("werte") or ""):
+                e.update(aktion="ausgenommen", grund="Zubehör/Ersatzteil im Optionswert (EK unter 50 % der Hauptvariante)"); continue
         soll = sollpreis_aus_ek(ek, v.get("gramm"))
+        if klar and preis <= klar * soll + 1e-9:
+            e.update(aktion="ausgenommen", grund=f"Grauzone: über {schwelle:g}× EK, aber ≤ {klar:g}× Sollpreis {soll:.2f} — nicht automatisch"); continue
         if nur_senken and soll >= preis - 0.005:
             e.update(grund=f"Sollpreis {soll:.2f} nicht niedriger — nie anheben"); continue
         e.update(aktion="senken", neu=soll, grund=f"{e['verhaeltnis']}× EK → Sollpreis {soll:.2f}")
@@ -274,7 +314,56 @@ def pruefe_zurueckgelesen(vorher, nachher, entsch):
     return fehler
 
 
-def lauf(handles):
+def kandidaten_aus_export(prod, schwelle=None, klar=None, toleranz=0.0):
+    """Reine Funktion auf `preis_ausreisser_wache.lies_export` → Handles mit mindestens einer Variante über schwelle × EK UND über klar × Sollpreis
+    (Sollpreis ohne Gewicht = kleinste Fracht, also der HÖCHSTE mögliche Sollpreis → nie zu viele Kandidaten). Nur Vorauswahl: entschieden wird live."""
+    schwelle = SCHWELLE if schwelle is None else schwelle
+    klar = KLAR_FAKTOR if klar is None else klar
+    out = []
+    for p in prod.values():
+        for preis, ek in p.get("paare") or []:
+            if ek and ek > 0 and preis > schwelle * ek + 1e-9 and preis > klar * sollpreis_aus_ek(ek, None) + toleranz:
+                out.append(p["handle"])
+                break
+    return sorted(out)
+
+
+def schreibe_bericht_md(plan, pfad=None, kandidaten=None, scharf=False):
+    """Trefferliste als Markdown (Handle, alt, neu, EK je Variante) + Ausnahmen nach Grund. Keine Kundendaten, keine Secrets."""
+    pfad = pfad or BERICHT_MD
+    jetzt = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    senk = [(p, e) for p, ents in plan for e in ents if e["aktion"] == "senken"]
+    aus = {}
+    for p, ents in plan:
+        for e in ents:
+            if e["aktion"] == "ausgenommen":
+                aus.setdefault(e["grund"].split(" — ")[0].split(":")[0], set()).add(p["handle"])
+    z = [f"# Preisfehler-Varianten — Gesamtbestand ({jetzt})", "",
+         f"Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, {'SCHARF' if scharf else 'Trockenlauf'}). Regel: Preis > {SCHWELLE:g}× EK UND > "
+         f"{KLAR_FAKTOR:g}× Sollpreis (Formel cj_preis.mjs, nie unter EK + {MIN_GEWINN:g}); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.", "",
+         f"**{len(kandidaten or [])} Kandidaten · {len(plan)} live gelesen · {len({p['handle'] for p, _ in senk})} Produkte / {len(senk)} Varianten zu senken.**", "",
+         "## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)", "",
+         "- **Sperrgut** (Hantel/Dumbbell/Kettlebell/Fotorahmen im Titel oder > 10 kg): Frachtformel nicht belastbar — unverändert seit 06.12.",
+         "- **Teile/Zubehör nach Gewicht** (< 10 % Gewicht UND < 20 % EK der Hauptvariante): Kettensäge-Kette, Kühlschrank-Box-Einsätze.",
+         "- **Zubehör im Optionswert** (EK < 50 % der teuersten Variante UND Wort wie Ersatzfilter/Schlauch/Kabel/Uhrenarmband/Folie/Schwimmmatte): "
+         "Chivo-Smartwatch (USB-Kabel, Armband), Reinigungsdusche (Filter, Schlauch), Babybadewanne (Schwimmmatte), Schuhüberzugsspender (Folie), Wasserautomat/Trinkwasserfilter (Ersatzfilter).",
+         "- **Einzelteile unter Set-/System-Titel** («3-teiliger Set», «Call-System»): Auto-Kissenbezug (Schaltknaufabdeckung als «Set ab 19.90»), Call-System-Lampe (Anruftaste).",
+         "- **Editor/POD** (Tag printful…/sg-…/wunschdesign oder Titel «Selbst gestalten»): T-Shirt und Hoodie standen OHNE die alten POD-Tags in der Liste.",
+         "- **Grauzone** (über 3× EK, aber ≤ 2× Sollpreis): Preisleitern/Mengen — nicht automatisch.",
+         "- Bewusst NICHT ausgenommen: Grössenleitern (Kissenbezüge, Sofadecken, Wandbilder) und Mengenstufen (Abstandsklebeband 5–20 Stück) — jede Variante trägt ihren eigenen EK, der Sollpreis folgt ihm.", "",
+         "## Ausgenommen (nach Grund, Anzahl Produkte)", ""]
+    for g, hs in sorted(aus.items(), key=lambda x: -len(x[1])):
+        z.append(f"- {g}: {len(hs)} — " + ", ".join(sorted(hs)[:12]) + (" …" if len(hs) > 12 else ""))
+    z += ["", "## Zu senken", "", "| Handle | Titel | Variante | alt | neu | EK | × EK |", "|---|---|---|---|---|---|---|"]
+    for p, e in sorted(senk, key=lambda x: -(x[1]["verhaeltnis"] or 0)):
+        z.append(f"| {p['handle']} | {p['titel'][:50].replace('|', '/')} | {str(e['sku'])[-24:]} | {e['alt']:.2f} | {e['neu']:.2f} | {e['ek']:.2f} | {e['verhaeltnis']} |")
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    with open(pfad, "w", encoding="utf-8") as f:
+        f.write("\n".join(z) + "\n")
+    return len(senk)
+
+
+def lauf(handles, klar=0.0, cap=None, kandidaten=None):
     gql = _gql()
     from eimer_etikette import bilanz
     produkte, plan = [], []
@@ -284,7 +373,7 @@ def lauf(handles):
             print(f"  ✗ {h}: nicht gefunden", flush=True)
             continue
         produkte.append(p)
-        plan.append((p, bewerte(p)))
+        plan.append((p, bewerte(p, klar=klar)))
     summe = {"senken": 0, "ausgenommen": 0, "ok": 0}
     for p, ents in plan:
         z = {"senken": 0, "ausgenommen": 0, "ok": 0}
@@ -301,15 +390,28 @@ def lauf(handles):
                 gruende[e["grund"]] = gruende.get(e["grund"], 0) + 1
         for g, n in gruende.items():
             print(f"     · {n}× ausgenommen: {g}", flush=True)
-    os.makedirs(os.path.dirname(BERICHT), exist_ok=True)
-    with open(BERICHT, "w", encoding="utf-8") as f:
+    bericht = BERICHT if kandidaten is None else os.environ.get("BERICHT_ALLE", "/tmp/preisfehler_plan.json")   # ALLE: 06.12.-Plan nicht überschreiben
+    os.makedirs(os.path.dirname(bericht), exist_ok=True)
+    with open(bericht, "w", encoding="utf-8") as f:
         json.dump({"stand": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "scharf": SCHARF, "schwelle": SCHWELLE,
                    "produkte": [{"handle": p["handle"], "titel": p["titel"], "entscheidungen": ents} for p, ents in plan]},
                   f, ensure_ascii=False, indent=1)
+    if kandidaten is not None:
+        schreibe_bericht_md(plan, kandidaten=kandidaten, scharf=SCHARF)
+        print(f"  Bericht: {os.path.relpath(BERICHT_MD, REPO)}", flush=True)
     if not SCHARF:
-        print(f"PREISFEHLER (TROCKEN): {len(plan)} Produkte · {summe['senken']} zu senken · {summe['ausgenommen']} ausgenommen · {summe['ok']} in Ordnung", flush=True)
+        n_prod = sum(1 for _, ents in plan if any(e["aktion"] == "senken" for e in ents))
+        print(f"PREISFEHLER (TROCKEN): {len(plan)} Produkte · {n_prod} Produkte / {summe['senken']} Varianten zu senken · {summe['ausgenommen']} ausgenommen · {summe['ok']} in Ordnung", flush=True)
         return 0
-    if sichere(produkte):
+    if cap is not None:   # ALLE-Modus: höchstens CAP Produkte je Lauf, eigene Sicherung je Lauf (nie überschrieben)
+        mit = [(p, ents) for p, ents in plan if any(e["aktion"] == "senken" for e in ents)][:cap]
+        plan = mit
+        pfad = os.path.join(SICHERUNG_DIR, "vorher-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ".json")
+        if not sichere([p for p, _ in plan], pfad):
+            print(f"PREISFEHLER: ABBRUCH — Sicherung {pfad} existiert schon (nie überschreiben)", flush=True)
+            return 2
+        print(f"  Sicherung geschrieben: {os.path.relpath(pfad, REPO)} ({len(plan)} Produkte, CAP {cap})", flush=True)
+    elif sichere(produkte):
         print(f"  Sicherung geschrieben: {os.path.relpath(VORHER, REPO)}", flush=True)
     gesenkt = 0
     for p, ents in plan:
@@ -473,6 +575,43 @@ def selbsttest():
         g2 = copy.deepcopy(gut)
         mut(g2)
         pruefe(pruefe_zurueckgelesen(vor, g2, ents) != [], f"Rücklesen erkennt «{text}» nicht")
+    # 5) Gesamtbestand-Modus (13.12.2026): Köder aus der ECHTEN Trefferliste
+    def pw(titel, varianten, tags=()):
+        return {"handle": "t", "titel": titel, "status": "ACTIVE", "tags": list(tags),
+                "varianten": [{"id": f"v{i}", "sku": f"S{i}", "preis": pr, "streich": None, "ek": ek, "gramm": g, "werte": w}
+                              for i, (w, pr, ek, g) in enumerate(varianten)]}
+    grill = pw("Bluetooth Grillthermometer-Fühler", [("TP300", 193.9, 6.8, 120), ("4 Stück", 330.9, 149.91, 480), ("TY520", 193.9, 33.94, 200)])
+    r = {e["werte"]: e for e in bewerte(grill, klar=2.0)}
+    pruefe(r["TP300"]["aktion"] == "senken" and r["TP300"]["neu"] == 16.90, f"Grillthermometer TP300 193.90/EK 6.80 → 16.90 erwartet: {r['TP300']}")
+    pruefe(r["4 Stück"]["aktion"] == "ok", "4 Stück 330.90 bei EK 149.91 (2.2×) bleibt")
+    grau = pw("Testlampe", [("A", 25.0, 6.0, 500)])          # 4.2× EK, aber Sollpreis 16.90 → 25 ≤ 2 × 16.90 (Grauzone gibt es nur, wo Böden den Preis tragen)
+    pruefe(bewerte(grau, klar=2.0)[0]["aktion"] == "ausgenommen" and "Grauzone" in bewerte(grau, klar=2.0)[0]["grund"], "Grauzone (≤ 2× Sollpreis) darf im ALLE-Modus nicht gesenkt werden")
+    pruefe(bewerte(grau)[0]["aktion"] == "senken", "ohne klar (Handle-Modus) bleibt das Verhalten vom 06.12. (3.5× → senken)")
+    chivo = pw("Chivo kw10pro Smartwatch für Damen", [("Gold Set", 66.9, 36.69, 300), ("USB Kabel", 35.9, 6.55, 30), ("Silber Uhrenarmband", 35.9, 7.98, 40)])
+    r = {e["werte"]: e for e in bewerte(chivo, klar=2.0)}
+    pruefe(r["USB Kabel"]["aktion"] == "ausgenommen" and "Zubehör" in r["USB Kabel"]["grund"], f"USB-Kabel neben der Smartwatch muss Zubehör sein: {r['USB Kabel']}")
+    pruefe(r["Silber Uhrenarmband"]["aktion"] == "ausgenommen", "Uhrenarmband neben der Smartwatch muss Zubehör sein")
+    amore = pw("Edelstahl-Armband «Amore» · Herz & Geburtsstein, Gold", [("Stahl / Armband / 1 Herz", 79.9, 9.59, 30), ("Gold / Armband / 4 Herzen", 79.9, 17.3, 40)])
+    pruefe(bewerte(amore, klar=2.0)[0]["aktion"] == "senken", "«Armband» als Hauptware (EK 9.59 neben 17.30, über 50 %) darf NICHT als Zubehör gelten")
+    auto = pw("Kissenbezug aus Baumwolle für Auto – 3-teiliger Set", [("1 Schaltknaufabdeckung", 64.9, 10.98, 100), ("Paket A", 109.9, 73.56, 900)])
+    pruefe(bewerte(auto, klar=2.0)[0]["aktion"] == "ausgenommen", "Einzelteil unter «3-teiliger Set»-Titel muss Klassen-Ausnahme sein")
+    hoodie = pw("Unisex Sweatshirt & Bio-Hoodie – Selbst gestalten", [("S", 200.0, 20.0, 400)], tags=["wunschdesign", "sg-bekleidung"])
+    pruefe(bewerte(hoodie, klar=2.0)[0]["aktion"] == "ausgenommen" and "POD" in bewerte(hoodie, klar=2.0)[0]["grund"], "Druck-Hoodie (Tag wunschdesign) ist Editor/POD")
+    for tg in (["wunschdesign"], ["printful_personalized_product"], ["sg-bekleidung"]):   # Tag allein (ohne «Selbst gestalten» im Titel) reicht
+        pruefe(bewerte(pw("Unisex Hoodie mit Wunschdruck", [("S", 200.0, 20.0, 400)], tags=tg), klar=2.0)[0]["aktion"] == "ausgenommen", f"POD-Tag {tg} muss ausnehmen")
+    shirt = pw("Klassisches Unisex-T-Shirt – Selbst gestalten", [("S", 200.0, 20.0, 400)], tags=["koll-shirts"])
+    pruefe(bewerte(shirt, klar=2.0)[0]["aktion"] == "ausgenommen", "Titel «Selbst gestalten» ohne POD-Tag ist trotzdem Editor/POD")
+    # Kandidaten aus dem Export: 3× EK UND klar × Sollpreis, sonst nicht
+    ex = {"a": {"handle": "grill", "paare": [(193.9, 6.8), (330.9, 149.91)]}, "b": {"handle": "grau", "paare": [(25.0, 6.0)]},
+          "c": {"handle": "ohne-ek", "paare": [(999.0, None)]}, "d": {"handle": "billig", "paare": [(16.9, 5.0)]}}
+    pruefe(kandidaten_aus_export(ex, schwelle=3.0, klar=2.0) == ["grill"], f"Kandidaten: nur «grill» erwartet, ist {kandidaten_aus_export(ex, schwelle=3.0, klar=2.0)}")
+    pruefe(set(kandidaten_aus_export(ex, schwelle=3.0, klar=0.0)) == {"grill", "grau", "billig"}, "ohne klar müssen Grauzone und Preisboden Kandidaten sein (Gegenprobe)")
+    # Mutationsprobe der neuen Bedingungen: jede ausgebaute Ausnahme MUSS einen Köder kippen
+    for name, prod_m, kw in [("klar aus", grau, dict(klar=0.0)), ("zubehör aus", chivo, dict(klar=2.0, zubehoer_werte=re.compile("(?!)"))),
+                             ("titel-ausnahme aus", auto, dict(klar=2.0, ausnahme_titel=re.compile("(?!)"))),
+                             ("pod-titel aus", shirt, dict(klar=2.0, pod_titel=re.compile("(?!)")))]:
+        basis = [e["aktion"] for e in bewerte(prod_m, klar=2.0)]
+        pruefe([e["aktion"] for e in bewerte(prod_m, **kw)] != basis, f"Mutation «{name}» ändert nichts — die Bedingung wird nicht geprüft")
     if fehler:
         print(f"SELBSTTEST FEHLER ({len(fehler)} von {n[0]}):")
         for x in fehler:
@@ -491,6 +630,18 @@ def main():
         print("ABBRUCH: Selbsttest rot — kein Lauf mit totem Messgerät")
         sys.exit(2)
     nur = [h.strip() for h in os.environ.get("NUR_HANDLE", "").split(",") if h.strip()]
+    if ALLE and not nur:
+        from preis_ausreisser_wache import export, lies_export, CACHE
+        if not export(neu="--neu" in sys.argv):
+            print("PREISFEHLER: PAUSE — kein brauchbarer Export (nichts geschrieben)")
+            sys.exit(3)
+        prod = lies_export(CACHE)
+        kand = kandidaten_aus_export(prod)
+        print(f"  Export: {len(prod)} aktive Produkte · {len(kand)} Kandidaten (> {SCHWELLE:g}× EK und > {KLAR_FAKTOR:g}× Sollpreis)", flush=True)
+        if len(prod) < 1000 or len(kand) > MAX_KANDIDATEN:
+            print(f"PREISFEHLER: PAUSE — Export verdächtig ({len(prod)} aktive, {len(kand)} Kandidaten > {MAX_KANDIDATEN}); nichts geschrieben")
+            sys.exit(3)
+        sys.exit(lauf(kand, klar=KLAR_FAKTOR, cap=CAP, kandidaten=kand))
     sys.exit(lauf(nur or HANDLES_0612))
 
 
