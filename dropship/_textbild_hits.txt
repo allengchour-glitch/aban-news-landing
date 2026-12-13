@@ -20712,3 +20712,4 @@ gid://shopify/Product/16798306861447	15->0	Langarmshirt mit Perlenknopf und Prin
 gid://shopify/Product/16798307156359	24->0	Sportflasche aus Tritan, Trinkflasche
 gid://shopify/Product/16798307713415	142->0	Langarmshirt aus Baumwolle, gewaschen
 gid://shopify/Product/16798308303239	40->0	Tunesische Häkelnadeln-Set mit Zubehör
+gid://shopify/Product/16798630019463	56->0	Highneck-Kleid mit Ausschnitt
