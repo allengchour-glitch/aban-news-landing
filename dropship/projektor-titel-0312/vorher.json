@@ -235,5 +235,33 @@
   "html_alt": "",
   "html_neu": "",
   "text_fehlt": []
+ },
+ {
+  "id": "gid://shopify/Product/16788377338247",
+  "handle": "mini-beamer-mit-hd-unterstutzung-20-80-zoll-bff1d9",
+  "alt": "Mini-Beamer mit HD-Unterstützung, 20–80 Zoll",
+  "neu": "Mini-Beamer mit -Unterstützung, 20–80 Zoll",
+  "status": "STREICHEN",
+  "grund": "Titel verspricht 720 Zeilen, nativ nur 240",
+  "seo_alt": "Mini-Beamer mit HD-Unterstützung, 20–80 Zoll | LuxeStyle CH",
+  "seo_neu": "Mini-Beamer mit -Unterstützung, 20–80 Zoll | LuxeStyle CH",
+  "seo_beschr": "Für Filmabende zu Hause oder Präsentationen unterwegs ist dieser kompakte Beamer eine praktische Lösung. Material: Kunststoff.",
+  "html_alt": "",
+  "html_neu": "",
+  "text_fehlt": []
+ },
+ {
+  "id": "gid://shopify/Product/16799702811015",
+  "handle": "mini-beamer-mit-hd-auflosung-fur-zuhause-76b502",
+  "alt": "Mini-Beamer mit HD-Auflösung für Zuhause",
+  "neu": "Mini-Beamer für Zuhause",
+  "status": "NICHT_BELEGT",
+  "grund": "Titel verspricht 720 Zeilen, Text nennt keine native Auflösung",
+  "seo_alt": "Mini-Beamer mit HD-Auflösung für Zuhause | LuxeStyle CH",
+  "seo_neu": "Mini-Beamer für Zuhause | LuxeStyle CH",
+  "seo_beschr": "Für Filmabende zu Hause oder Präsentationen im kleinen Kreis liest dieser Beamer Dateien direkt von USB-Stick, SD-Karte oder externer Festplatte.",
+  "html_alt": "",
+  "html_neu": "",
+  "text_fehlt": []
  }
 ]

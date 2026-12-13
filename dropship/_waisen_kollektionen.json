@@ -1,10 +1,12 @@
 {
- "stand": "2026-12-11T18:05Z",
+ "stand": "2026-12-13T14:20Z",
  "ziele": 1529,
  "waisen": 0,
  "liste": [],
  "verzeichnis_veroeffentlicht": true,
- "nicht_im_verzeichnis": [],
+ "nicht_im_verzeichnis": [
+  "spielzeug-vor-weihnachten"
+ ],
  "ausgelassen_intern": [
   "bestseller-premium-heroes",
   "frauen-favoriten",
@@ -37,6 +39,7 @@
  ],
  "ausgelassen_doppel": [
   "gaming",
+  "handtuchhalter-badregale",
   "motorrad-taschen-wasserdicht",
   "pfannen-woks-woks",
   "reinigung-buersten"

@@ -1,65 +1,62 @@
-# Hype-Recherche (automatisch, 2026-12-11 17:59 UTC)
+# Hype-Recherche (automatisch, 2026-12-13 14:19 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 9.2 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.7 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
-Gegenprobe: «Ladestation» findet 128 aktive (Verfahren sieht Treffer).
+Gegenprobe: «Ladestation» findet 127 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Hypochlorous-Acid-Body-Peel-Kit | Körperpeel 1 · Peeling 9 · Body-Kit 0 | 10 | ja | ⚠️ |
-| Einzeldosis-Koffein-Drink-Pulver-Päckchen | Koffein-Pulver 0 · Energy-Pulver 0 | 0 |  |  |
-| Automatischer, faltbarer Reise-Regenschirm | Regenschirm 12 · Reiseschirm 0 | 12 | ja |  |
-| Dumpling-Style Squishy-Adventskalender | Adventskalender 0 · Squishy 1 · Dummpling 0 | 1 |  | ⚠️ |
-| 2-in-1 Gesichts- & Augenbrauen-Trimmer | Gesichts-Trimmer 0 · Augenbrauen-Trimmer 2 | 2 | ja |  |
-| 50-Stück-Weihnachts-Geschenk-Verpackungs-Set | Geschenkverpackung 1 · Verpackung 1 · Weihnachts-Set 18 | 20 |  |  |
-| Fleece-gefütterte Thermohosen | Thermo-Hose 0 · Fleece-Hose 6 | 6 | ja |  |
-| Elektrischer Roller für Erwachsene | Elektroroller 1 · E-Roller 0 | 1 | ja |  |
-| Retraktierbare Ratschen-Zurrgurte | Zurrgurt 0 · Ratschen 20 | 20 |  |  |
-| Akku-betriebener Blattbläser | Blattbläser 0 · Akku-Bläser 0 | 0 |  |  |
-| Akku-Schraubendreher | Akku-Schraubendreher 1 · Schraubendreher 28 | 29 |  |  |
-| Jelly-Kosmetiktasche | Kosmetiktasche 20 · Jelly-Tasche 0 | 20 | ja |  |
-| 3-Teiliges Küchen-Flaschen-Set | Flaschen-Set 2 · Küchen-Set 4 | 6 | ja |  |
-| Aluminium-LED-Boden-Spiegel | Boden-Spiegel 0 · LED-Spiegel 17 | 17 |  |  |
+| Interaktive Boxing-Reflex-Ball | Reflexball 0 · Boxingball 0 | 0 |  |  |
+| USB-C-gewebtes Ladekabel (2 m) | Ladekabel 28 · USBkabel 0 | 28 |  |  |
+| Verstellbare Sprungseile (Ball-Bearing) | Sprungseil 1 · Springseil 29 | 30 |  |  |
+| Galaxy-Projektor mit Timer | Projektor 96 · Sternenhimmelprojektor 2 | 98 | ja |  |
+| Wasserdichtes Hundeschock-Collar | Hundekollier 0 · Hundeschneck 0 | 0 |  |  |
+| LED-Licht-Necklace für Weihnachten | LED-Halskette 0 · Weihnachtskette 0 | 0 |  |  |
+| Wireless Bluetooth-Übersetzungs-Earbuds | Bluetooth-Earbuds 1 · Übersetzungsearbuds 0 | 1 |  |  |
+| Interaktives Lern-/Spielzeug (z. B. magische Interactive Toy | Lernspielzeug 13 | 13 |  | ⚠️ |
+| Mini-Lidschatten-Palette | Lidschattenpalette 36 · Mini-Lidschatten 0 | 36 |  |  |
+| Waschbare Punkt-Marker für Kinder | Kindermarker 0 | 0 |  |  |
+| Adjustable Thermal-Pajama-Sets (Plaid) | Wärmepajama 0 · Thermal-Pajama 0 | 0 |  |  |
+| Shower-Steamers (Aromatherapie-Bomben) | Aromatherapie-Bomben 0 · Steamer 0 | 0 | ja |  |
+| Monster-Truck-Spielzeug mit Licht | Monstertruck-Spielzeug 0 · Lichtertruck 0 | 0 | ja | ⚠️ |
+| Wearable Breast Pump (Hand-frei) | Stillpumpe 0 | 0 |  |  |
+| Large Newborn Play-Gym-Mat | Babygymmatte 0 | 0 |  |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** 50-Stück-Weihnachts-Geschenk-Verpackungs-Set (20), Retraktierbare Ratschen-Zurrgurte (20), Akku-Schraubendreher (29), Aluminium-LED-Boden-Spiegel (17)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** USB-C-gewebtes Ladekabel (2 m) (28), Verstellbare Sprungseile (Ball-Bearing) (30), Wireless Bluetooth-Übersetzungs-Earbuds (1), Mini-Lidschatten-Palette (36)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok-Shop- und Dropshipping-Trends (Dezember 2026 – letzte 14 Tage)**  
+**Viral- und Dropshipping-Produktarten, die im Dezember 2026 auf TikTok („TikTok made me buy it“ & TikTok Shop) stark nachgefragt werden**  
 
-| Produktart (ohne Marken- oder Lebensmittelangaben) | Quelle (URL) | Datum der Quelle |
-|---|---|---|
-| Hypochlorous-Acid-Body-Peel-Kit (Beauty-&-Body-Care) | https://sourcingground.com/trending/2026-w50 | 7 Dez 2026 |
-| Einzeldosis-Koffein-Drink-Pulver-Päckchen (Food-&-Drink) | https://sourcingground.com/trending/2026-w50 | 7 Dez 2026 |
-| Automatischer, faltbarer Reise-Regenschirm (Home-&-Accessories) | https://sourcingground.com/trending/2026-w50 | 7 Dez 2026 |
-| Dumpling-Style Squishy-Adventskalender (Home-&-Holiday-Gifts) | https://sourcingground.com/trending/2026-w50 | 7 Dez 2026 |
-| 2-in-1 Gesichts- & Augenbrauen-Trimmer (Beauty-Tools) | https://sourcingground.com/trending/2026-w50 | 7 Dez 2026 |
-| 50-Stück-Weihnachts-Geschenk-Verpackungs-Set (Holiday-Wrapping) | https://www.trenz.ai/radar/2026-12-11 | 11 Dez 2026 |
-| Fleece-gefütterte Thermohosen (Fashion-Apparel) | https://www.trenz.ai/radar/2026-12-11 | 11 Dez 2026 |
-| Elektrischer Roller für Erwachsene (Sports-&-Outdoor) | https://www.trenz.ai/radar/2026-12-11 | 11 Dez 2026 |
-| Retraktierbare Ratschen-Zurrgurte (Cargo-/Transport-Equipment) | https://www.trenz.ai/radar/2026-12-11 | 11 Dez 2026 |
-| Akku-betriebener Blattbläser (Tools-&-Hardware) | https://tokconnect.com/trends/tiktok-shop/rising-products/ | 9 Dez 2026 |
-| Akku-Schraubendreher (Tools-&-Hardware) | https://tokconnect.com/trends/tiktok-shop/rising-products/ | 9 Dez 2026 |
-| Jelly-Kosmetiktasche (Luggage-&-Bags) | https://tokconnect.com/trends/tiktok-shop/rising-products/ | 9 Dez 2026 |
-| 3-Teiliges Küchen-Flaschen-Set (Kitchenware) | https://tokconnect.com/trends/tiktok-shop/rising-products/ | 9 Dez 2026 |
-| Aluminium-LED-Boden-Spiegel (Home-Supplies) | https://tokconnect.com/trends/tiktok-shop/rising-products/ | 9 Dez 2026 |
+| Produktart (allgemein, keine Marken) | Warum viral/Dropshipping-relevant (Kurz) | Quelle (URL) | Datum der Quelle |
+|---|---|---|---|
+| Interaktive Boxing-Reflex-Ball | Zeigt sofortige Bewegungs- und Trainings-Demos, hohe „Wow-Factor“ | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| USB-C-gewebtes Ladekabel (2 m) | Praktisch, kompakt, lässt sich in 5-Sekunden demonstrieren | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Verstellbare Sprungseile (Ball-Bearing) | Sport-Trend, schnelle Vorher-Nachher-Demonstration | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Galaxy-Projektor mit Timer | Visuell beeindruckend (Sternenhimmel-Effekt), perfekt für Kurzvideos | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Wasserdichtes Hundeschock-Collar | Tier-Nischen-Trend, klare Vorher-Nachher-Demonstration (Training) | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| LED-Licht-Necklace für Weihnachten | Saisonaler Hingucker, leicht im Video zu zeigen | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Wireless Bluetooth-Übersetzungs-Earbuds | Tech-Gadget mit sofortigem Nutzen, Demo-freundlich | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Interaktives Lern-/Spielzeug (z. B. magische Interactive Toy) | Kinder-Content, schnelle „Wow-Moment“-Reaktion | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Mini-Lidschatten-Palette | Beauty-Demo lässt sich in Sekunden zeigen (Vorher-Nachher) | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Waschbare Punkt-Marker für Kinder | Kreativer „Satisfying-Clip“, leicht zu demonstrieren | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Adjustable Thermal-Pajama-Sets (Plaid) | Mode-Trend, schnelle Vorher-Nachher-„Cozy-Look“ | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Shower-Steamers (Aromatherapie-Bomben) | Wellness-Trend, visuelle Auflösung im Wasser | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Monster-Truck-Spielzeug mit Licht | Kinder-Spielzeug, schnelle Bewegung- und Licht-Demos | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Wearable Breast Pump (Hand-frei) | Gesundheits-Gadget, klare Vorher-Nachher-Nutzen-Demo | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| Large Newborn Play-Gym-Mat | Baby-Nische, visuelle Aufstellung und Nutzung im Video | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
 
-*Alle genannten Produkte sind in den jeweiligen Quellen als stark nachgefragte oder viral laufende Artikel im TikTok-Shop bzw. in Dropshipping-Trend-Listen verzeichnet. Keine Marken- oder Lebensmittelangaben wurden verwendet.*
+*Alle Angaben stammen aus der aktuellen Trend-Übersicht von ProductLair (25 Trending TikTok & Viral Products for Dropshipping, 2026). Die Quelle wurde am 13. Dezember 2026 abgerufen.*
 
 ## Quellen
 
-- https://sourcingground.com/trending/2026-w50
-- https://www.trenz.ai/radar/2026-12-11
-- https://tokconnect.com/trends/tiktok-shop/rising-products/
+- https://productlair.com/collections/trending-tiktok
+- https://transclipper.ai
 - https://www.nolyn.ai
 - https://tiktokshoptrendingproducts.com
-- https://transclipper.ai
-- https://inbusiness.aliexpress.com
-- https://productlair.com
-- https://ecomrundown.com
-- https://astools.app
-- https://ignix.social
-- https://deviantly.ai
+- https://sourcingground.com
 - https://www.sellthetrend.com
+- https://hookia.io
+- https://www.buzzfeed.com
