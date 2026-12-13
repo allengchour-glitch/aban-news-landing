@@ -1,0 +1,65 @@
+{
+  "run": "R457",
+  "asOf": "2026-12-13T19:24:42+01:00",
+  "previous": "R456",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "03b8dc49cc49da9d0baf333f00950c0ea7e6c5d6",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Outfit-Helfer DE/FR. Mixen mit Shopauswahl und bis zu fünf Teilen. Gewählte Extras und konkret aus dem Shop übernommene Varianten beim Kombinieren behalten. CHF-Limit vor Übernahme prüfen.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit-shop.css": "d8f419d58e8bc776a5e0e749796de794d3afb82adb482d13a36f5ec2cf37fb21",
+    "assets/lx-outfit-shop.js": "0878f5ba3b0bf839b789df404371e79114046c2b89e47f0da1aa2bd54833dabd",
+    "assets/lx-outfit.js": "8f117eb9e875a29ae38690aa94cb89c421550b1fcddf5394b4865bbc745470bf"
+  },
+  "checks": {
+    "offlineHtmlSHA256": "59621576646ab6a64b9c9eff287cef76c84ab677eb659fef69218207d30bc5a7",
+    "localProducts": 28,
+    "localMixViews": 36,
+    "localResolutions": [
+      "320×568",
+      "390×844",
+      "1280×840"
+    ],
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "shopToMixMobileSessions": 4,
+    "localRegressionChecks": 60,
+    "simulatedShopRequestChecks": 42,
+    "example": "Cascade Modell 2, Variante 67870931550599, CHF 26.90. Foto und Variante in allen sechs Damenkombinationen erhalten. Gesamtbetrag mit Bluse und grauer Hose ab CHF 67.70. Günstigste Kombination in der Demo ab CHF 65.70.",
+    "quality": "Nach Korrektur des Tastaturfokus ohne gemeldete Fehler. Kein echter Warenkorbzugriff. Fünf Teile, doppelter Artikel, Grössenauswahl und Sprachwechsel lokal geprüft."
+  },
+  "shopifyPreview": "DE mobil Mixer mit Cascade Modell 2. FR Desktop Kombinationen mit identischem Schmuck. Temporäre Vorschau entfernt und normalen Aufruf mobil geprüft.",
+  "limits": [
+    "Vorschläge kombinieren die Auswahl mit vorhandenen Vorlagen. Keine virtuelle Anprobe. Shopartikel einzeln über die vorhandene Suche.",
+    "Demo ohne Kauf. Live-Suche, weitere Ergebnisseiten und echter Warenkorb im öffentlichen Shop unbestätigt."
+  ],
+  "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+}
