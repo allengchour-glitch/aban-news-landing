@@ -1174,6 +1174,17 @@ while true; do
       echo "$(date -u +%H:%M) bild_reel_auswahl --stand gestartet"
     fi
   fi
+  # VARIANTENNAMEN, einmal täglich (13.12.2026): die 600 zuletzt geänderten aktiven Produkte gegen die 425 geprüften
+  # Regeln (variantennamen_regeln.json) — fängt neue Importe mit fehlübersetzten Auswahlnamen; Sicherung + --zurueck.
+  VN=/tmp/variantennamen.log
+  if [ -f "$REPO/automation/variantennamen_korrigieren.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$VN" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$VN"; then
+      touch "$VN"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_variantennamen.lock; flock -n 9 || exit 0; exec python3 automation/variantennamen_korrigieren.py --neueste 600 --schreiben" >> "$VN" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) variantennamen_korrigieren gestartet"
+    fi
+  fi
   # UNTERKATEGORIEN, einmal täglich (13.12.2026, Betreiber «neue produkten sauber sortieren»):
   # neue Ware ohne sort-/kat-Tag bekommt die sicheren Tags nach (nur tagsAdd, Sicherung + --zurueck).
   ST=/tmp/sort_tags.log

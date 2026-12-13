@@ -19581,3 +19581,5 @@ modische-mules-mit-blockabsatz-636000	2607100715151636800	16	12.23	ok	landeseite
 kabelloses-mini-mikrofon-mit-rauschunterdrucku-606700	2408270352481606900	7	6.28	ok	landeseite
 silber-spiegel-finish-kunstnagel-601000	2407010523011601200	0	-	KEINE CH-Option → DRAFT	landeseite
 keilsandalen-mit-schleife-in-rosegold-623800	2607100230151625300	16	11.48	ok	landeseite
+kabelgebundenes-mikrofon-mit-soundkarte-617800	2408190649071618000	7	11.18	ok	landeseite
+handgemachte-cat-s-eye-press-on-nagel-621600	2406300242491621800	0	-	KEINE CH-Option → DRAFT	landeseite
