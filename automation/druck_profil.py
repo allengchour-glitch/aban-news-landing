@@ -74,7 +74,7 @@ FX_PUFFER = 1.05        # Printful rechnet in USD ab, die CHF-Preise der API sin
 RABATT = 0.10           # WELCOME10 ODER Bündel −10 % (nicht kombinierbar, gemessen Kritik)
 GEBUEHR_SATZ, GEBUEHR_FIX = 0.03, 0.30   # Fixgebühr VERMUTUNG
 MARGE_MIN = 0.0         # nie Verlust auf einem reinen Druck-Korb, auch im schlechtesten Fall
-MAX_VERSANDTAGE = 7     # Printful STANDARD nach CH, maxDeliveryDays (nach dem Versand) — Betreiber-Entscheid, nicht hier ändern
+MAX_VERSANDTAGE = 9     # Printful STANDARD nach CH, maxDeliveryDays (nach dem Versand) — Betreiber-Entscheid 13.12.2026 «Druck 9 Tage ja» (vorher 7), nicht ohne ihn ändern
 GENERAL_CH_TARIF = 4.90  # General profile «Standard» CH unter GRATIS_AB_CH seit 13.12.2026 (vorher 7.00) — gleiche Zahl wie
 #                          google_org_richtlinien.VERSAND_CHF / faq_preis_wache.VERSAND_PREIS; der Selbsttest liest sie dort nach.
 GENERAL_LI_TARIF = 14.90  # Zone Liechtenstein (CLAUDE.md 09.10.), = google_org_richtlinien.LI_VERSAND_CHF
@@ -1012,6 +1012,18 @@ def test_lauf():
 
 # ---------------------------------------------------------------- Selbsttest
 def selbsttest(leise=False):
+    # 13.12.2026: Die Fälle sind gegen die Grenze 7 gebaut (8–9 T = langsam). Produktiv gilt seit dem Betreiber-Entscheid 9;
+    # der Test fixiert 7, damit die Köder gültig bleiben, und stellt danach den Produktivwert wieder her.
+    global MAX_VERSANDTAGE
+    _max = MAX_VERSANDTAGE
+    MAX_VERSANDTAGE = 7
+    try:
+        return _selbsttest(leise)
+    finally:
+        MAX_VERSANDTAGE = _max
+
+
+def _selbsttest(leise=False):
     kv = {"4012": {"tech": {"dtg": 9.95, "embroidery": 11.95}, "placements": {"front": 5.5, "back": 5.5},
                    "ship_CH": [["STANDARD", 8.67, 3, 6]], "ship_LI": [["STANDARD", 8.67, 3, 6]]},
           "9000": {"tech": {"cut-sew": 30.0}, "ship_CH": [["STANDARD", 9.5, 3, 6]], "ship_LI": [["STANDARD", 9.5, 3, 6]]},
