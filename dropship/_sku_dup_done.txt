@@ -751,3 +751,5 @@ gid://shopify/Product/16788132692359	CJCZ125409801AZ	Luftkissen-Foundation 15 ml
 gid://shopify/Product/16789061403015	CJCZ124966701AZ	Schmuckkästchen mit Schminkspiegel, 2 kg
 gid://shopify/Product/16788315210119	CJCZ123266801AZ	Lidschatten-Palette mit 12 Make-up-Pinseln
 gid://shopify/Product/16784574939527	CJZN136489201AZ	Outdoor Sports Smartwatch mit Dreipositionierung
+gid://shopify/Product/16755532661127	CJJJCFCF01501-2 LAYER	Metallregal 2-Stöckig Silber/Weiss
+gid://shopify/Product/16798288740743	CJJJJFZT00690-CAUDAL PILLOW-45X74CM	Rechteckiges Kissen aus Polyester, 10–15 cm hoch
