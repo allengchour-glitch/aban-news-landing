@@ -5104,3 +5104,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Shop | 44 fehlende FR-Felder beim Portemonnaie und beim Kissen ergänzt und öffentlich geprüft. | Alle elf Varianten in DE und FR mit passendem Bild, Preis und aktivem Kaufknopf. Keine Bestellung. |
 
 [LUXESTYLE_R444_VORLAUF_20261213]
+
+### R445 · Manuell am 13.12. um 14.06 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Fototasse | [16 fehlende FR-Bildtexte ergänzt](https://github.com/allengchour-glitch/aban-news-landing/blob/f226767074318080e0a35f6da2802bc2949b8a0c/dropship/codex-social/antwort/PINTEREST-FOTOTASSE-20261213-R445.json) und beide Grössen in DE und FR geprüft. | Öffentlich bestätigt. Vier lokale Formularprüfungen mit Normal- und Fehlerfall bestanden. Kein Kauf. |
+| Pinterest | Printful-Original mit Shopify verglichen und einen Entwurf für Küche & Genuss erstellt. | 60 UUIDs vom 06.–12.12. ohne Tassentreffer. Frühere Historie und Einzelabnahme offen. Keine neuen Cascade-Dateien. Kein neuer Termin bis 20.12. |
+| Automatisierung | Lokalen Kalender- und Bildvergleich getestet. | 21 Tests bestanden. Kaffeepressenfoto in zwei Vorschauen identisch. Ziele offen. Kein Deployment. CJ-Stückzahl beim Bausteinset weiter ungeklärt. |
+
+[LUXESTYLE_R445_FOTOTASSE_20261213]

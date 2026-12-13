@@ -1,3 +1,8 @@
+# R445 · Fototasse und Pinterest, 13.12.2026
+
+- **SEO-KAUFWEG / FOTOTASSE-CH** · [Beleg und Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/f226767074318080e0a35f6da2802bc2949b8a0c/dropship/codex-social/antwort/PINTEREST-FOTOTASSE-20261213-R445.json). 16 neue FR-Bildtexte öffentlich bestätigt. Vier DE/FR-Kaufwege mit isoliertem Formular geprüft. Keine zusätzliche Ads-Messung. CJ-Verifizierungsseite beim Bausteinset, Stückzahl offen.
+- **LUXE_AUTONOM_1212 / SOCIAL_WACHSTUM_1212** · Nur Instagram 465980155 in der Planung bis 20.12. Zwei heutige Pinterest-Importe separat. Fototasse auf Küche & Genuss 1111333714239114040 ausrichten. Vor Ausspielung Einzelabnahme, Rechte, historische Pins, Sperrmarker, Reel-Belegung und aktuelles Board prüfen. Zwei identische Kaffeepressenbilder zuerst nach Ziel unterscheiden. In a064950 alle 112 Plätze weiter im Oktober. Keine Veröffentlichung oder Betriebsänderung.
+
 # R444 · Pinterest und Kaufweg, 13.12.2026
 
 - **LUXE_AUTONOM_1212 / SOCIAL_WACHSTUM_1212** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/573e8de1882b8a87039e926d43a5d3767dfe0794/dropship/codex-social/antwort/PINTEREST-VORLAUF-20261213-R444.json). Nur Instagram 465980155 in Metricool. Beide heutigen Pins sind Importe. Kein neuer Push. Vorlauf seit Oktober abgelaufen. Als Nächstes die unterschiedlichen Pin-Abstände und die produktive Sperrprüfung klären. Frist unverändert.

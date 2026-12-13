@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 444,
-  "updatedAt": "2026-12-13T12:52:20Z",
+  "revision": 445,
+  "updatedAt": "2026-12-13T13:06:31Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91665,5 +91665,26 @@
     "blockedCarousels": 3,
     "diagnosisOnly": true,
     "next": "Pin-Abstände, Rechte und Baukasten-Video prüfen"
+  },
+  "addendum445": {
+    "run": "R445",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T13:06:31Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG",
+      "FOTOTASSE-CH",
+      "LUXE_AUTONOM_1212",
+      "SOCIAL_WACHSTUM_1212"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/f226767074318080e0a35f6da2802bc2949b8a0c/dropship/codex-social/antwort/PINTEREST-FOTOTASSE-20261213-R445.json",
+    "productId": "15427282633089",
+    "addedFR": 16,
+    "checkedVariants": 2,
+    "offlineFormChecks": 4,
+    "metricoolWrite": false,
+    "pinBoard": "1111333714239114040",
+    "localTests": 21,
+    "next": "Einzelabnahme, Historie und Sperrstatus der Tasse und die Ziele der Kaffeepressenbilder prüfen"
   }
 }
