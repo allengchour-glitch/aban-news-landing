@@ -62,7 +62,7 @@ FAST_ALLE = 0.80          # «fast alle»  = mindestens 80 %
 MEISTEN = 0.50            # «die meisten» = mehr als 50 %
 ANTEIL_PP = 0.10          # «Bei N von M …»: Anteil darf um höchstens 10 Prozentpunkte abweichen
 GRATIS_SCHWELLE = 5000    # Rappen
-VERSAND_PREIS = 700
+VERSAND_PREIS = 490  # 13.12.2026 Betreiber: CHF 4.90 statt 7
 LAUF_MAX_S = 450          # 7,5 min, Rest bleibt für Ausgabe/Schreiben
 VERSUCHE = 3
 PAUSEN = (5, 15)

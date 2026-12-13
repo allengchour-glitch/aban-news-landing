@@ -43,7 +43,7 @@ ANKER = URL_ZEILE + '''
   }
 </script>'''
 RUECKGABE_TAGE = 30
-VERSAND_CHF = 7.00
+VERSAND_CHF = 4.90  # 13.12.2026 Betreiber: CHF 4.90 statt 7
 from ch_lager_profil import GRATIS_AB_CH as GRATIS_AB_CHF  # noqa: E402  (eine Quelle; Entscheid D 40.50 vorbereitet)
 LI_VERSAND_CHF = 14.90
 LAENDER = ["CH", "LI"]
