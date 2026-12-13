@@ -6,9 +6,12 @@
 """
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import add_kit_crosslink as k  # noqa: E402
@@ -25,6 +28,29 @@ SEITE = ("<html><body><p>Text</p>\n"
 
 def bauen(h: str, slug: str, p: dict) -> str:
     return k.skript(k.einfuegen(h, k.block(slug, p)))
+
+
+class TestKatalog(unittest.TestCase):
+    def test_keine_mehrdeutigen_kaufziele_im_statischen_kasten(self):
+        zwei = {**P_OHNE, "buy": "https://buy.stripe.com/TestZwei"}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(k, "ROOT", Path(tmp)):
+            daten = k.ROOT / "data"
+            daten.mkdir()
+            (daten / "stripe-state.json").write_text(json.dumps({
+                p["slug"]: {"link": p["buy"]} for p in [P_KAUF, zwei]
+            }))
+            for fall, liste in (
+                ("Tausch", [{**P_KAUF, "buy": zwei["buy"]}, {**zwei, "buy": P_KAUF["buy"]}]),
+                ("Doppeltes Ziel", [P_KAUF, {**zwei, "buy": P_KAUF["buy"]}]),
+                ("Doppelte Kennung", [P_KAUF, {**P_KAUF, "buy": ""}]),
+            ):
+                with self.subTest(fall=fall):
+                    (daten / "shop-products.json").write_text(json.dumps(liste))
+                    self.assertRaises(ValueError, k.produkte)
+            (daten / "shop-products.json").write_text(json.dumps([P_KAUF, {**zwei, "buy": ""}]))
+            kat = k.produkte()
+            self.assertEqual(kat["aerzte"]["buy"], P_KAUF["buy"])
+            self.assertEqual(kat["maler"]["buy"], "")
 
 
 class TestBlock(unittest.TestCase):

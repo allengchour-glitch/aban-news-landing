@@ -1,5 +1,24 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Deutsche Kaufwege bei einem Katalogwechsel · 13.12.2026 abends
+
+QUELLE Main c503c7b39, Übergabe R455 und offene Arbeiten abgeglichen.
+GEMESSEN 31 eindeutige Kaufziele im öffentlichen deutschen Katalog. Alle
+390 gebauten Ratgeber-Kästen stimmen mit den zugeordneten Angeboten überein.
+Erst mit vertauschten Testdaten führte der Budget-Plan zum Schulden-Plan.
+
+Die 14 Rechner- und Themenseiten vergleichen die frische Zuordnung mit dem
+vorhandenen Ersatzkatalog. Bei Konflikten bleibt der Link zur eigenen Karte.
+Ratgeber prüfen den eingebauten Link und verweisen bei einem Zielwechsel
+zur Prüfung in den Shop. Dort sind nur die strittigen Kaufknöpfe gesperrt.
+Der Generator prüft vor dem Schreiben den gespeicherten Stripe-Status.
+
+GEMESSEN im Offline-Browser bei 390 und 1440 Pixeln vorher 38 von 60 Fällen
+bestanden, danach alle 60. Dazu 545 Kaufwegprüfungen und 119 Python-Tests
+für Shop, Paketbau und Ratgeber bestanden. Das Workbook fehlt weiter im Shop.
+Lokale Hashprüfung ohne Download-Salt offen. Keine Kontoprüfung, Zahlung
+oder geschützte Datei abgerufen. Finanzielle Wirkung nicht gemessen.
+
 ## Englische Kaufkarten und eindeutige Zahlungsziele · 13.12.2026 mittags
 
 QUELLE Main 36e80cb50, Tagesprotokoll R441 und offene Arbeiten geprüft.

@@ -16,6 +16,17 @@
       return ziel.protocol === 'https:' && !ziel.username && !ziel.password ? ziel.href : '';
     } catch (e) { return ''; }
   }
+  // Kampagnenparameter ändern die Zuordnung eines Stripe-Links nicht.
+  // Die Gross-/Kleinschreibung seiner Kennung bleibt erhalten.
+  function stripeZiel(wert) {
+    var treffer = typeof wert === 'string' && /^https:\/\/buy\.stripe\.com(?::443)?\/([a-z0-9]+)\/?(?:[?#].*)?$/i.exec(wert.trim());
+    return treffer ? 'https://buy.stripe.com/' + treffer[1] : '';
+  }
+  function anderweitigBelegt(liste, slug, ziel) {
+    return ziel && liste.some(function (x) {
+      return x && x.slug !== slug && stripeZiel(x.buy) === ziel;
+    });
+  }
   // Bei Rechnern ist der feste Kartenlink auch die Produktkennung. Ist der
   // Katalog unklar, bleibt der Weg zur passenden Karte im selben Tab erhalten.
   function rechnerKauf(a, titel, liste) {
@@ -24,9 +35,12 @@
     var treffer = liste.filter(function (x) { return x && x.slug === karte[1]; });
     if (treffer.length !== 1) return;
     var p = treffer[0];
-    if (typeof p.buy !== 'string' || !/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(p.buy)
+    var bisher = window.ABAN_SHOP;
+    if (!Array.isArray(bisher) || bisher.filter(function (x) { return x && x.slug === p.slug; }).length !== 1) return;
+    if (!p.buy || stripeZiel(p.buy) !== p.buy
         || typeof p.price !== 'string' || !/^(?:[A-Z]{3} |€|\$)\d+(?:\.\d{2})?$/.test(p.price)
-        || liste.some(function (x) { return x && x !== p && x.buy === p.buy; })) return;
+        || anderweitigBelegt(liste, p.slug, p.buy)
+        || anderweitigBelegt(bisher, p.slug, p.buy)) return;
     a.href = p.buy;
     a.rel = 'noopener';
     a.textContent = titel + ' kaufen — ' + p.price;
@@ -42,24 +56,25 @@
         if (kurzname) return rechnerKauf(kasten, kurzname, liste);
         var slug = kasten.getAttribute('data-kit-slug');
         var treffer = liste.filter(function (x) { return x && x.slug === slug; });
-        if (treffer.length !== 1) return;
-        var p = treffer[0];
         var knopf = kasten.querySelector('[data-kit-kaufen]');
         if (!knopf) return;
+        var gebaut = stripeZiel(knopf.getAttribute('href'));
+        var konflikt = anderweitigBelegt(liste, slug, gebaut) || (gebaut && treffer.length > 1);
+        if (treffer.length !== 1 && !konflikt) return;
+        var p = treffer.length === 1 ? treffer[0] : {};
         var titel = typeof p.title === 'string' && p.title.trim() ? p.title : 'Dieses Kit';
-        // Ein ausdrücklich leeres Kaufziel ist ein bestätigter Rückzug. Den
-        // alten Checkout dann genauso wie der Generator durch den Shop ersetzen.
-        if (p.buy === '') {
+        // Der Kasten kennt nur seinen eigenen Link. Einen anderen Checkout
+        // erst auf der Shopkarte mit dem vollständigen Ersatzkatalog abgleichen.
+        var frisch = stripeZiel(p.buy);
+        var ziel = kaufziel(p.buy);
+        if (p.buy === '' || konflikt || anderweitigBelegt(liste, slug, frisch)
+            || (gebaut && ziel && frisch !== gebaut)) {
           knopf.href = '/shop.html#kit-' + encodeURIComponent(slug);
           knopf.removeAttribute('target');
           knopf.removeAttribute('rel');
           knopf.textContent = titel + ' im Shop ansehen';
           kasten.setAttribute('aria-label', titel + ' im Shop ansehen');
-        } else if (typeof p.buy === 'string' && p.buy.trim()
-                   && typeof p.price === 'string' && p.price.trim()) {
-          // Unklare Katalogziele dürfen den gebauten Kaufweg nicht ersetzen.
-          var ziel = kaufziel(p.buy);
-          if (!ziel) return;
+        } else if (ziel && typeof p.price === 'string' && p.price.trim()) {
           knopf.href = ziel;
           knopf.rel = 'noopener';
           knopf.target = '_blank';
