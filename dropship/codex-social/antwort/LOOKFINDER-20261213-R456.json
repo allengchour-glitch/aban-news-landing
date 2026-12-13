@@ -1,0 +1,66 @@
+{
+  "run": "R456",
+  "asOf": "2026-12-13T19:10:33+01:00",
+  "previous": "R455",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "cf48eb339cbf718deb467e4c11d1268208906101",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Outfit-Helfer DE/FR. Lookfinder nach Lieblingsstück, Budget und Accessoire. Auswahl ohne Kundenfoto. Vollständige kleine Variantenlisten für den Galeriestart, Warenkorbprüfung separat.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "snippets/lx-outfit-row.liquid": "837e98f505492cb0b573190fc6a3ec38a728d48fa24df65416ec1fa75189ab9b",
+    "assets/lx-outfit-shop.css": "a3744ac7543869f1ba12831d4dbc08f6417086d680bd2b42c8c2cbdc75bad848",
+    "assets/lx-outfit-shop.js": "c08e13853587ff0948d82ae5f4da98832b0cb2785febfcf7cdee4feab26f7d30",
+    "assets/lx-outfit.js": "e165f302d07d9bc19647254be10e6243a566dc0a4c6c87e4777ac3ffdfc01489",
+    "templates/page.outfit-helfer.json": "ad7cee97b9cfe2952fc07308a05d0275cb03bcd90410dcb5708f8b88f7e6cd87"
+  },
+  "checks": {
+    "localProducts": 28,
+    "photos": 31,
+    "variants": 113,
+    "women": 19,
+    "men": 16,
+    "womenJewellery": 9,
+    "menJewellery": 3,
+    "children": 5,
+    "baby": 4,
+    "groupAndFilterChecks": [
+      "de",
+      "fr"
+    ],
+    "browserScenarios": "DE und FR je 320×568, 390×844, 1280×840. Preise, Budget, leere Liste, Tastatur, Grössen und Überlappungen geprüft.",
+    "localSeedRequestChecks": 42,
+    "offlineHtmlSHA256": "da1eefbe5aa910a5cd0f6c7a5fbc9e62cb8a9abce0c1ede048a063fdddbff443"
+  },
+  "shopifyPreview": "Auf der Vorschauseite mit Outfit-Vorlage zeigten DE mobil 19 Damenlooks und 9 mit Schmuck, FR Desktop 16 Herrenlooks. Temporäre Öffnung entfernt. Schlussansicht mobil mit normalem Einstieg. Sichtprüfung des Entwurfs, keine Publikation.",
+  "limits": [
+    "Dynamische Suche, weitere Seiten und Warenkorb in der öffentlichen Ansicht unbestätigt. Offline-Demo mit 28 Artikeln und redaktionell gekürzten Namen.",
+    "Auswahl von maximal sechs Varianten je Produkt auf den ersten zwölf Positionen der Rubriken Schmuck, Uhren und Taschen in den ersten zwei Minuten möglich. 12 KiB Zusatzdaten pro Rubrik. Fehlende Detaildaten brauchen eine frische Shopify-Antwort."
+  ],
+  "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+}
