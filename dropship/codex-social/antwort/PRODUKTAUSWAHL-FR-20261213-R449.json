@@ -1,0 +1,471 @@
+{
+  "run": "R449",
+  "asOf": "2026-12-13T15:36:08+01:00",
+  "manual": true,
+  "task": "SEO-KAUFWEG",
+  "shop": "luxestyle.ch",
+  "shopId": "94368563585",
+  "metricoolIdentity": "6227837 Europe/Zurich, sechs Kanäle geprüft",
+  "status": "Live nur neue französische Shopify-Felder. Theme als lokaler Entwurf.",
+  "frFields": {
+    "body_html": 10,
+    "meta_title": 10,
+    "meta_description": 10,
+    "name": 49,
+    "alt": 85,
+    "product_type": 10,
+    "title": 3
+  },
+  "totalNew": 177,
+  "products": [
+    {
+      "product": "gid://shopify/Product/16603738964359",
+      "url": "https://luxestyle.ch/fr/products/wasserdichte-handtasche-aus-wachs-canvas-38fb75?variant=67790491910535",
+      "category": "/fr/collections/damen-handtaschen",
+      "selected": "Noir",
+      "variant": "67790491910535",
+      "chf": 67.9,
+      "variantMedia": "77436708356487",
+      "variantsChecked": 4,
+      "mediaChecked": 7,
+      "seoTitle": "Sac à main en toile cirée, 55 × 30 × 24 cm | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "body_html",
+        "meta_title",
+        "meta_description",
+        "product_type"
+      ],
+      "sourceFR": "R446",
+      "titleFR": "Sac à main en toile cirée à deux anses"
+    },
+    {
+      "product": "gid://shopify/Product/16611627565447",
+      "url": "https://luxestyle.ch/fr/products/computerrucksack-mit-hard-shell-501056?variant=67789692961159",
+      "category": "/fr/collections/laptop-business-rucksaecke",
+      "selected": "Noir",
+      "variant": "67789692961159",
+      "chf": 28.9,
+      "variantMedia": "77472049201543",
+      "variantsChecked": 3,
+      "mediaChecked": 6,
+      "seoTitle": "Sac à dos pour ordinateur à coque rigide | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "body_html",
+        "meta_title",
+        "meta_description",
+        "product_type"
+      ],
+      "sourceFR": "R446",
+      "titleFR": "Sac à dos pour ordinateur à coque rigide"
+    },
+    {
+      "product": "gid://shopify/Product/15493870518657",
+      "url": "https://luxestyle.ch/fr/products/wasserdichte-reisetasche-fur-outdoor-sport-615700?variant=56080616096129",
+      "category": "/fr/collections/reisegepaeck",
+      "selected": "Default Title",
+      "variant": "56080616096129",
+      "chf": 60.9,
+      "variantMedia": "70479300395393",
+      "variantsChecked": 1,
+      "mediaChecked": 5,
+      "seoTitle": "Sac de voyage et de sport noir à bretelles | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "body_html",
+        "meta_title",
+        "meta_description",
+        "product_type"
+      ],
+      "sourceFR": "R446",
+      "titleFR": "Sac de voyage et de sport"
+    },
+    {
+      "product": "gid://shopify/Product/16610141438343",
+      "url": "https://luxestyle.ch/fr/products/reise-organizer-fur-elektronik-629000?variant=67642596327815",
+      "category": "/fr/collections/kulturbeutel-organizer",
+      "selected": "Gris / S",
+      "variant": "67642596327815",
+      "chf": 25.9,
+      "variantMedia": "77468678586759",
+      "variantsChecked": 6,
+      "mediaChecked": 10,
+      "seoTitle": "Pochette pour câbles et chargeurs en S, L ou XL | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "body_html",
+        "meta_title",
+        "meta_description",
+        "product_type"
+      ],
+      "sourceFR": "R446",
+      "titleFR": "Pochette de voyage pour câbles et accessoires"
+    },
+    {
+      "product": "gid://shopify/Product/15453897785729",
+      "url": "https://luxestyle.ch/fr/products/leichter-trekking-rucksack-634900?variant=67789343883655",
+      "category": "/fr/collections/wander-outdoor-rucksaecke",
+      "selected": "Gris",
+      "variant": "67789343883655",
+      "chf": 22.9,
+      "variantMedia": "69928751989121",
+      "variantsChecked": 5,
+      "mediaChecked": 13,
+      "seoTitle": "Sac à dos de randonnée de moins de 20 litres | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "body_html",
+        "meta_title",
+        "meta_description",
+        "product_type"
+      ],
+      "sourceFR": "R446",
+      "titleFR": "Sac à dos léger de trekking"
+    },
+    {
+      "product": "gid://shopify/Product/15454852776321",
+      "url": "https://luxestyle.ch/fr/products/herren-motorrad-hufttasche-crossbody-328448?variant=67789681459591",
+      "category": "/fr/collections/herren-brusttaschen",
+      "selected": "Bleu marine / bleu",
+      "variant": "67789681459591",
+      "chf": 20.9,
+      "variantMedia": "69941377991041",
+      "variantsChecked": 4,
+      "mediaChecked": 7,
+      "seoTitle": "Sacoche de taille pour moto à fermeture zippée | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "body_html",
+        "meta_title",
+        "meta_description",
+        "product_type"
+      ],
+      "sourceFR": "R446",
+      "titleFR": "Sacoche de taille pour moto"
+    },
+    {
+      "product": "gid://shopify/Product/15450829226369",
+      "url": "https://luxestyle.ch/fr/products/magnetisches-leder-kartenetui-mit-stander-645696?variant=55889686495617",
+      "category": "/fr/collections/damen-kartenetuis",
+      "selected": "Bleu nuit",
+      "variant": "55889686495617",
+      "chf": 15.9,
+      "variantMedia": "69886881595777",
+      "variantsChecked": 18,
+      "mediaChecked": 20,
+      "seoTitle": "Porte-cartes magnétique avec support pour téléphone | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "body_html",
+        "meta_title",
+        "meta_description",
+        "product_type"
+      ],
+      "sourceFR": "R446",
+      "titleFR": "Porte-cartes magnétique avec support pour téléphone"
+    },
+    {
+      "product": "gid://shopify/Product/15449571197313",
+      "url": "https://luxestyle.ch/fr/products/schwarze-distressed-jeans-626300?variant=55882578362753",
+      "category": "/fr/collections/damen-jeans",
+      "verifiedCards": [
+        "damen-jeans",
+        "jeans-denim"
+      ],
+      "selected": "S",
+      "variant": "55882578362753",
+      "chf": 26.9,
+      "variantMedia": "69875450708353",
+      "variantsChecked": 6,
+      "mediaChecked": 6,
+      "seoTitle": "Jean noir délavé à coupe ample, du S au 3XL | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "title",
+        "product_type",
+        "meta_title",
+        "meta_description",
+        "body_html"
+      ],
+      "sourceFR": "R448",
+      "titleFR": "Jean noir délavé à coupe ample"
+    },
+    {
+      "product": "gid://shopify/Product/15480282743169",
+      "url": "https://luxestyle.ch/fr/products/astronaut-galaxy-projektionslampe-622000?variant=56003530916225",
+      "category": "/fr/collections/sub-beleuchtung",
+      "verifiedCards": [
+        "sub-beleuchtung"
+      ],
+      "selected": "Default Title",
+      "variant": "56003530916225",
+      "chf": 22.9,
+      "variantMedia": "70348369035649",
+      "variantsChecked": 1,
+      "mediaChecked": 5,
+      "seoTitle": "Lampe astronaute USB à projection galaxie | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "title",
+        "product_type",
+        "meta_title",
+        "meta_description",
+        "body_html"
+      ],
+      "sourceFR": "R448",
+      "titleFR": "Lampe de projection galaxie en forme d’astronaute"
+    },
+    {
+      "product": "gid://shopify/Product/15449433178497",
+      "url": "https://luxestyle.ch/fr/products/dinosaurier-hundespielzeug-fur-grosse-hunde-5674b4?variant=55881809494401",
+      "category": "/fr/collections/tierspielzeug",
+      "verifiedCards": [
+        "tierspielzeug"
+      ],
+      "selected": "Lot / 25 cm",
+      "variant": "55881809494401",
+      "chf": 23.9,
+      "variantMedia": "69872122626433",
+      "variantsChecked": 7,
+      "mediaChecked": 13,
+      "seoTitle": "Dinosaure en peluche pour grand chien, 25 ou 50 cm | LuxeStyle",
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "tracked": false,
+      "policy": "CONTINUE",
+      "frProductKeys": [
+        "title",
+        "product_type",
+        "meta_title",
+        "meta_description",
+        "body_html"
+      ],
+      "sourceFR": "R448",
+      "titleFR": "Dinosaure en peluche sonore pour grand chien"
+    }
+  ],
+  "publicChecks": {
+    "variantCount": 55,
+    "imagesSeen": 92,
+    "addedAlt": 85,
+    "html": "10 ausgewählte Varianten je Sprache. CHF, Bild, ID und aktiver Warenkorbknopf. Alle Varianten im öffentlichen Produkt-JSON gegen Shopify abgeglichen. FR noindex, follow erhalten.",
+    "layouts": "Lokaler Chromium mit Shop-HTML und CSS bei 320, 390, 768 und 1280 Pixeln. 40 Fälle, ohne horizontalen Überlauf.",
+    "selectionTest": "Chromium mit dem abgerufenen Theme-Code und echten Auswahlantworten, ohne Kauf, Warenkorbversand oder Analytics. Preis und Formular-ID in acht Wechseln geprüft. Vier Gewichte blieben gegenüber dem direkten Aufruf abweichend, auch mit 950 ms zusätzlicher Wartezeit. Keine Aussage zum tatsächlichen Nettogewicht.",
+    "switches": [
+      {
+        "i": 3,
+        "labels": [
+          "Gris",
+          "L"
+        ],
+        "refGrams": 270,
+        "id": "67671575265671",
+        "price": "CHF 32.90\nPrix promoti",
+        "button": "Ajouter au panier",
+        "weight": "170",
+        "img": "Pochette grise L ouverte avec séparateurs et vue de la pochette fermée",
+        "over": 0
+      },
+      {
+        "i": 3,
+        "labels": [
+          "Vert",
+          "L"
+        ],
+        "refGrams": 270,
+        "id": "67671575363975",
+        "price": "CHF 32.90\nPrix promoti",
+        "button": "Ajouter au panier",
+        "weight": "170",
+        "img": "Pochette verte L ouverte avec séparateurs et vue de la pochette fermée",
+        "over": 0
+      },
+      {
+        "i": 3,
+        "labels": [
+          "Vert",
+          "XL"
+        ],
+        "refGrams": 470,
+        "id": "67671575396743",
+        "price": "CHF 33.90\nPrix promoti",
+        "button": "Ajouter au panier",
+        "weight": "170",
+        "img": "Pochette verte XL ouverte avec compartiments et vue de la pochette fermée",
+        "over": 0
+      },
+      {
+        "i": 3,
+        "labels": [
+          "Vert",
+          "S"
+        ],
+        "refGrams": 170,
+        "id": "67671575331207",
+        "price": "CHF 25.90\nPrix promoti",
+        "button": "Ajouter au panier",
+        "weight": "170",
+        "img": "Pochette verte S ouverte avec câbles et vue de la pochette fermée",
+        "over": 0
+      },
+      {
+        "i": 5,
+        "labels": [
+          "Lot"
+        ],
+        "refGrams": 1032,
+        "id": "67789681557895",
+        "price": "CHF 41.90\nPrix promoti",
+        "button": "Ajouter au panier",
+        "weight": "350",
+        "img": "Montage de l’option lot montrant les modèles noir, bleu et gris",
+        "over": 0
+      },
+      {
+        "i": 5,
+        "labels": [
+          "Gris foncé"
+        ],
+        "refGrams": 350,
+        "id": "67789681525127",
+        "price": "CHF 20.90\nPrix promoti",
+        "button": "Ajouter au panier",
+        "weight": "350",
+        "img": "Sacoche gris foncé avec ceinture et sangle de cuisse",
+        "over": 0
+      },
+      {
+        "i": 6,
+        "labels": [
+          "Minuit"
+        ],
+        "refGrams": 70,
+        "id": "55889686921601",
+        "price": "CHF 15.90\nPrix promoti",
+        "button": "Ajouter au panier",
+        "weight": "70",
+        "img": "Porte-cartes bleu foncé fixé au dos d’un téléphone bleu",
+        "over": 0
+      },
+      {
+        "i": 6,
+        "labels": [
+          "Bleu nuit"
+        ],
+        "refGrams": 70,
+        "id": "55889686495617",
+        "price": "CHF 15.90\nPrix promoti",
+        "button": "Ajouter au panier",
+        "weight": "70",
+        "img": "Porte-cartes bleu foncé fixé au dos d’un téléphone bleu",
+        "over": 0
+      }
+    ],
+    "directRechecks": [
+      {
+        "product": "gid://shopify/Product/16610141438343",
+        "variant": "67671575265671",
+        "selected": [
+          "Gris",
+          "L"
+        ],
+        "url": "https://luxestyle.ch/fr/products/reise-organizer-fur-elektronik-629000?variant=67671575265671",
+        "priceCHF": "32.90",
+        "tableAfterSelectionGrams": 170,
+        "tableAfterDirectLoadGrams": 270,
+        "mediaAfterSelection": "Pochette grise L ouverte avec séparateurs et vue de la pochette fermée"
+      },
+      {
+        "product": "gid://shopify/Product/16610141438343",
+        "variant": "67671575363975",
+        "selected": [
+          "Vert",
+          "L"
+        ],
+        "url": "https://luxestyle.ch/fr/products/reise-organizer-fur-elektronik-629000?variant=67671575363975",
+        "priceCHF": "32.90",
+        "tableAfterSelectionGrams": 170,
+        "tableAfterDirectLoadGrams": 270,
+        "mediaAfterSelection": "Pochette verte L ouverte avec séparateurs et vue de la pochette fermée"
+      },
+      {
+        "product": "gid://shopify/Product/16610141438343",
+        "variant": "67671575396743",
+        "selected": [
+          "Vert",
+          "XL"
+        ],
+        "url": "https://luxestyle.ch/fr/products/reise-organizer-fur-elektronik-629000?variant=67671575396743",
+        "priceCHF": "33.90",
+        "tableAfterSelectionGrams": 170,
+        "tableAfterDirectLoadGrams": 470,
+        "mediaAfterSelection": "Pochette verte XL ouverte avec compartiments et vue de la pochette fermée"
+      },
+      {
+        "product": "gid://shopify/Product/15454852776321",
+        "variant": "67789681557895",
+        "selected": [
+          "Lot"
+        ],
+        "url": "https://luxestyle.ch/fr/products/herren-motorrad-hufttasche-crossbody-328448?variant=67789681557895",
+        "priceCHF": "41.90",
+        "tableAfterSelectionGrams": 350,
+        "tableAfterDirectLoadGrams": 1032,
+        "mediaAfterSelection": "Montage de l’option lot montrant les modèles noir, bleu et gris"
+      }
+    ]
+  },
+  "themeDraft": {
+    "applied": false,
+    "theme": "214565814663",
+    "filename": "templates/product.json",
+    "block": "lux_spezifikationen.settings.custom_liquid",
+    "originalMd5": "c693d147b3e074bdd8b870cd2da11cea",
+    "diffScope": "Auszug des Blocks, nicht auf die JSON-Datei direkt anwenden. Bei acht Artikeln nur die Gewichtszeile aus v.weight auslassen. Produktdetails erhalten. Französische Grösse, übrige Farben und Tissu Oxford berücksichtigen.",
+    "diff": "--- a/lux_spezifikationen.liquid\n+++ b/lux_spezifikationen.liquid\n@@ -51 +51 @@\n-{%- if option.name != 'Title' -%}{%- assign lx_ov = option.values | slice: 0, 14 | join: ', ' -%}{%- if lx_ov.size <= 220 -%}<tr><th>{{ option.name }}</th><td>{%- for val in option.values limit: 14 -%}{{ val }}{%- unless forloop.last %}, {% endunless -%}{%- endfor -%}{%- if option.values.size > 14 %} … (+{{ option.values.size | minus: 14 }} weitere){%- endif -%}</td></tr>{%- assign zeilen = zeilen | plus: 1 -%}{%- endif -%}{%- endif -%}\n+{%- if option.name != 'Title' -%}{%- assign lx_ov = option.values | slice: 0, 14 | join: ', ' -%}{%- if lx_ov.size <= 220 -%}<tr><th>{{ option.name }}</th><td>{%- for val in option.values limit: 14 -%}{{ val }}{%- unless forloop.last %}, {% endunless -%}{%- endfor -%}{%- if option.values.size > 14 %} … (+{{ option.values.size | minus: 14 }} {% if request.locale.iso_code == 'fr' %}autres{% else %}weitere{% endif %}){%- endif -%}</td></tr>{%- assign zeilen = zeilen | plus: 1 -%}{%- endif -%}{%- endif -%}\n@@ -53 +53 @@\n-{%- assign hat_groesse = false -%}{%- if optnames contains 'grösse' or optnames contains 'größe' or optnames contains 'size' or detailrows contains '<th>Grösse</th>' or detailrows contains '<th>Masse</th>' -%}{%- assign hat_groesse = true -%}{%- endif -%}\n+{%- assign hat_groesse = false -%}{%- if optnames contains 'grösse' or optnames contains 'größe' or optnames contains 'size' or optnames contains 'taille' or detailrows contains '<th>Grösse</th>' or detailrows contains '<th>Masse</th>' -%}{%- assign hat_groesse = true -%}{%- endif -%}\n@@ -55 +55,5 @@\n-{%- if g.material and hat_material == false -%}<tr><th>Material</th><td>{{ g.material.value }}</td></tr>{%- assign zeilen = zeilen | plus: 1 -%}{%- endif -%}\n+{%- if g.material and hat_material == false -%}<tr><th>Material</th><td>{%- if request.locale.iso_code == 'fr' and product.id == 16610141438343 and g.material.value == 'Oxford-Gewebe' -%}Tissu Oxford{%- else -%}{{ g.material.value }}{%- endif -%}</td></tr>{%- assign zeilen = zeilen | plus: 1 -%}{%- endif -%}\n+{%- comment -%}R449. Bei acht geprüften Artikeln bleiben nur Gewichte aus den Produktdetails sichtbar. Die Tabelle wird beim Variantenwechsel nicht neu geladen.{%- endcomment -%}\n+{%- assign lx449_ids = '16611627565447|15493870518657|16610141438343|15453897785729|15454852776321|15449571197313|15480282743169|15449433178497' | split: '|' -%}\n+{%- assign lx449_pid = product.id | append: '' -%}\n+{%- unless lx449_ids contains lx449_pid -%}\n@@ -56,0 +61 @@\n+{%- endunless -%}\n",
+    "tests": "LiquidJS 10.31.0, 110 DE-/FR-Fälle und sechs Kontrollen mit lokaler Gewichtsausgabe in Gramm. 20 Tabellen der Ausgangsversion stimmen zellenweise mit dem öffentlichen HTML überein. Kein Shopify-Theme-Test oder Deployment."
+  },
+  "open": [
+    "Widersprüche zwischen DE-Text und Tabelle bei Laptoprucksack, Reisetasche, Organizer, Trekkingrucksack, Hüfttasche und Lampe. Bei den drei neuen FR-Texten zu Reisetasche, Trekkingrucksack und Hüfttasche sind Textwerte und Tabellenwerte verschieden. Für die Entfernung der drei Gewichtsangaben im FR-Fliesstext wurde die Bestätigung angefragt.",
+    "Keine Stückzahl aus Set-Fotos ableiten. Kartenetui ohne Farbfoto je Variante. Frühere Freigabeanfrage R448 für zwei Farbnamen und 37 Zuordnungen offen.",
+    "Keine Änderungen an Kollektionstexten oder Zuteilung des SEO-Tests, keine Änderungen an Preis, Feed, Indexierung, Theme, Kampagnen oder Zeitplan. Keine Verkaufszuordnung."
+  ]
+}
