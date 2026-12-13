@@ -26529,3 +26529,30 @@ gid://shopify/Product/16798632083847	Farbe	gid://shopify/ProductOptionValue/6017
 gid://shopify/Product/16798632083847	Farbe	gid://shopify/ProductOptionValue/60173360791943	Black-XXXXL	Schwarz-XXXXL	2026-12-13T07:48Z
 gid://shopify/Product/16798633427335	Farbe	gid://shopify/ProductOptionValue/60173367935367	Green sleeveless	Grün ärmellos	2026-12-13T07:48Z
 gid://shopify/Product/16798633427335	Farbe	gid://shopify/ProductOptionValue/60173368066439	Light brown sleeveless	Hellbraun ärmellos	2026-12-13T07:48Z
+gid://shopify/Product/16798644208007	Farbe	gid://shopify/ProductOptionValue/60173401555335	Coffee A	Kaffeebraun A	2026-12-13T07:48Z
+gid://shopify/Product/16798644208007	Farbe	gid://shopify/ProductOptionValue/60173401653639	Brown A	Braun A	2026-12-13T07:48Z
+gid://shopify/Product/16798644208007	Farbe	gid://shopify/ProductOptionValue/60173401686407	Bright Green	Leuchtendes Grün	2026-12-13T07:48Z
+gid://shopify/Product/16798694965639	Farbe	gid://shopify/ProductOptionValue/60173576372615	Olive	Oliv	2026-12-13T07:48Z
+gid://shopify/Product/16798698701191	Farbe	gid://shopify/ProductOptionValue/60173585154439	Striped	Gestreift	2026-12-13T07:48Z
+gid://shopify/Product/16798700011911	Farbe	gid://shopify/ProductOptionValue/60173588038023	Floral	Geblümt	2026-12-13T07:48Z
+gid://shopify/Product/16798700011911	Farbe	gid://shopify/ProductOptionValue/60173588136327	Navy flowers	Marineblau geblümt	2026-12-13T07:48Z
+gid://shopify/Product/16798700011911	Farbe	gid://shopify/ProductOptionValue/60173588169095	Blue and brown stripes	Blau-Braun gestreift	2026-12-13T07:48Z
+gid://shopify/Product/16798700011911	Farbe	gid://shopify/ProductOptionValue/60173588431239	Orange pink stripes	Orange-Rosa gestreift	2026-12-13T07:48Z
+gid://shopify/Product/16798700011911	Farbe	gid://shopify/ProductOptionValue/60173588464007	Style 9	Muster 9	2026-12-13T07:48Z
+gid://shopify/Product/16798888657287	Farbe	gid://shopify/ProductOptionValue/60174013333895	Green Short sleeve	Grün Kurzarm	2026-12-13T07:48Z
+gid://shopify/Product/16798888657287	Farbe	gid://shopify/ProductOptionValue/60174013497735	Yellow Short sleeve	Gelb Kurzarm	2026-12-13T07:48Z
+gid://shopify/Product/16798894653831	Farbe	gid://shopify/ProductOptionValue/60174023852423	Sapphire Blue long style	Saphirblau lange Ausführung	2026-12-13T07:48Z
+gid://shopify/Product/16798894653831	Farbe	gid://shopify/ProductOptionValue/60174023885191	Style 1	Muster 1	2026-12-13T07:48Z
+gid://shopify/Product/16798895341959	Farbe	gid://shopify/ProductOptionValue/60174026310023	Flower Blue	Blau geblümt	2026-12-13T07:49Z
+gid://shopify/Product/16798895341959	Farbe	gid://shopify/ProductOptionValue/60174026506631	Medium Gray	Mittelgrau	2026-12-13T07:49Z
+gid://shopify/Product/16798895571335	Farbe	gid://shopify/ProductOptionValue/60174027587975	Yellow Plaid	Gelb kariert	2026-12-13T07:49Z
+gid://shopify/Product/16798895571335	Farbe	gid://shopify/ProductOptionValue/60174027620743	Dark Green Plaid	Dunkelgrün kariert	2026-12-13T07:49Z
+gid://shopify/Product/16798896423303	Farbe	gid://shopify/ProductOptionValue/60174031749511	Dark Gray With Velvet	Dunkelgrau gefüttert	2026-12-13T07:49Z
+gid://shopify/Product/16798896423303	Farbe	gid://shopify/ProductOptionValue/60174031815047	Light Gray With Velvet	Hellgrau gefüttert	2026-12-13T07:49Z
+gid://shopify/Product/16798896423303	Farbe	gid://shopify/ProductOptionValue/60174031847815	Beige Plus Velvet	Beige gefüttert	2026-12-13T07:49Z
+gid://shopify/Product/16798897013127	Farbe	gid://shopify/ProductOptionValue/60174033518983	Dark Gray Blue	Dunkelgrau-Blau	2026-12-13T07:49Z
+gid://shopify/Product/16798899798407	Farbe	gid://shopify/ProductOptionValue/60174040269191	Blue-XXXXL	Blau-XXXXL	2026-12-13T07:49Z
+gid://shopify/Product/16798920245639	Farbe	gid://shopify/ProductOptionValue/60174078247303	Rose Red	Rosarot	2026-12-13T07:49Z
+gid://shopify/Product/16798921228679	Farbe	gid://shopify/ProductOptionValue/60174080213383	Black leopard print	Schwarz Leopardenmuster	2026-12-13T07:49Z
+gid://shopify/Product/16798921228679	Farbe	gid://shopify/ProductOptionValue/60174080246151	Khaki leopard print	Khaki Leopardenmuster	2026-12-13T07:49Z
+gid://shopify/Product/16798921228679	Farbe	gid://shopify/ProductOptionValue/60174080278919	Black white flowers	Schwarz-Weiss geblümt	2026-12-13T07:49Z

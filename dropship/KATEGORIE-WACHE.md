@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-11T18:40Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-13T07:49Z
 
-Aktive gescannt: 45 · ohne Kategorie: 45 · heute gesetzt: 34 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 153 · ohne Kategorie: 153 · heute gesetzt: 142 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- feng-shui-glucksarmband-mit-neun-augenperlen-093440 · Schmuck → Apparel & Accessories > Jewelry
-- kurzarm-hemd-mit-stehkragen-streifen-braun-sch-610800 · Herrenmode → Apparel & Accessories > Clothing
-- augenbrauenstift-wasser-und-schweissfest-langa-495168 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- mini-automatische-vakuumpumpe-fb24e1 · Küche & Bar → Home & Garden > Kitchen & Dining
-- armband-set-mit-leopardenkopf-und-perlen-090816 · Schmuck → Apparel & Accessories > Jewelry
+- einfarbiger-strickpullover-mantel-634000 · Herrenmode → Apparel & Accessories > Clothing
+- eiswurfelbehalter-aus-edelstahl-304-afa710 · Küche & Bar → Home & Garden > Kitchen & Dining
+- kleid-mit-reverskragen-und-knopfleiste-097152 · Damenmode → Apparel & Accessories > Clothing
+- smartwatch-mit-dual-bluetooth-band-silikon-557632 · Uhren → Apparel & Accessories > Jewelry > Watches
+- einseitiges-kleid-mit-schlichtem-stichmuster-s-715776 · Damenmode → Apparel & Accessories > Clothing
 

@@ -4982,3 +4982,16 @@ gid://shopify/Product/16798545248647	Farbe	4
 gid://shopify/Product/16798547804551	Farbe	1
 gid://shopify/Product/16798632083847	Farbe	3
 gid://shopify/Product/16798633427335	Farbe	2
+gid://shopify/Product/16798644208007	Farbe	3
+gid://shopify/Product/16798694965639	Farbe	1
+gid://shopify/Product/16798698701191	Farbe	1
+gid://shopify/Product/16798700011911	Farbe	5
+gid://shopify/Product/16798888657287	Farbe	2
+gid://shopify/Product/16798894653831	Farbe	2
+gid://shopify/Product/16798895341959	Farbe	2
+gid://shopify/Product/16798895571335	Farbe	2
+gid://shopify/Product/16798896423303	Farbe	3
+gid://shopify/Product/16798897013127	Farbe	1
+gid://shopify/Product/16798899798407	Farbe	1
+gid://shopify/Product/16798920245639	Farbe	1
+gid://shopify/Product/16798921228679	Farbe	3
