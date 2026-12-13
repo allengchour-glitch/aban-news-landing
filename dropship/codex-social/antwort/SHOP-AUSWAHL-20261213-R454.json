@@ -1,0 +1,92 @@
+{
+  "run": "R454",
+  "asOf": "2026-12-13T18:33:48+01:00",
+  "previous": "R453",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "3cbda545017ca1886ed7decf951652892f160d37",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "In DE und FR lässt sich das öffentliche Shopify-Sortiment mit Freitext und acht Kategorien durchsuchen. Geeignete Artikel lassen sich zu Vorlagen hinzufügen, austauschen oder in einem eigenen Look mit bis zu fünf Teilen kombinieren. Varianten, Preise und Bilder werden vor dem Warenkorb erneut geprüft.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "snippets/lx-outfit-row.liquid": "975d97515341b98a3ad10c98e69e87649b3b21ce63422be65ab4db5af9635432",
+    "sections/lx-outfit-shop.liquid": "9b41f09b1ead58039438cfba1297f78b8246aeca6a4124e6f2a0662e78f9cd6d",
+    "assets/lx-outfit-shop.css": "2659d1f42b7ea07d6d84ffdb1e29b2db51367ee7bea1b26a552f421e9e60b142",
+    "assets/lx-outfit-shop.js": "f54cd469479f4f012ba65acc818a174d354e32fcce69d837637fb0b7e93d1397",
+    "assets/lx-outfit.js": "e6cb1ea76a81f9553b72f85567bc8f7fb6b18252f87e8cdee9924ce291a94a40",
+    "sections/lx-outfit.liquid": "753004517115863e69875400af2799ea094cf1ef973265ab2d695d2722b59821"
+  },
+  "shopifyPreview": [
+    "DE mobil und FR Desktop über die alternative Seitenvorlage auf schmuck-outfit-kombinieren.",
+    "Jeweils eine Stichprobe der Shopify-Ausgabe für die Gesamtansicht, Kollektion Schmuck, Suche Cascade und FR-Varianten. Keine Vollerhebung, keine öffentliche Prüfung der unveröffentlichten Seite."
+  ],
+  "variantCheck": [
+    {
+      "productId": "15431606829441",
+      "variantId": "67870931517831",
+      "priceCHF": "26.90",
+      "active": true,
+      "availableForSale": true,
+      "tracked": false,
+      "policy": "CONTINUE",
+      "imageMatches": true
+    },
+    {
+      "productId": "15431606829441",
+      "variantId": "67870931550599",
+      "priceCHF": "26.90",
+      "active": true,
+      "availableForSale": true,
+      "tracked": false,
+      "policy": "CONTINUE",
+      "imageMatches": true
+    }
+  ],
+  "checks": {
+    "localLiquid": 356,
+    "localShopFlows": 56,
+    "dialogViews": 20,
+    "cartGuardNegative": 40,
+    "cartGuardPositiveSimulated": 4,
+    "cartUnit": 29,
+    "localViews": 112,
+    "photoFlows": 24,
+    "sizeFlows": 24,
+    "offlineWidths": [
+      320,
+      390,
+      1280
+    ],
+    "offlineSampleProducts": 24,
+    "cartWrites": 0
+  },
+  "limits": [
+    "Die Shopify-Suche bestimmt die Treffer und die Blättergrenze. Bei grossen Listen gezielt suchen. Gesperrte, nicht verfügbare oder unzureichend belegte Artikel werden ausgelassen. Gestaltungsartikel und unklare Bildvarianten führen soweit möglich auf die Produktseite.",
+    "Kein Komplettimport. Die separate Demo enthält nur eine Auswahl. Produkt 15431606829441 hat zwei unterschiedlich abgebildete Modelle. Der Shop-Titel nennt Gold, die Demo verwendet eine neutrale Überschrift. Keine Katalogänderung."
+  ],
+  "next": "Vor der Veröffentlichung 20 vorgemerkte Dateien einschliesslich der Wickel- und Netzsteckerhinweise kontrollieren. Freigabe des Themes und der verborgenen Seite abwarten. Anschliessend öffentliche Suche, Fotos, Varianten und Warenkorb auf Deutsch und Französisch prüfen."
+}
