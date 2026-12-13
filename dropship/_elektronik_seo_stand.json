@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-11T12:29Z",
+ "zeit": "2026-12-13T12:27Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -84,7 +84,7 @@
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 465,
+   "produkte": 469,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
@@ -102,7 +102,7 @@
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 178,
+   "produkte": 183,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {

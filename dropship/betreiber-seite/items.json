@@ -1,24 +1,10 @@
 {
- "stand": "13.12.2026 ~12:40 UTC",
+ "stand": "13.12.2026 ~13:30 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
-   "hinweis": "Heute zwei Schritte: CJ-Preisdifferenz und die Index-Links.",
+   "hinweis": "Heute: CJ-Preisdifferenz (erledigt, versandt), Index-Links, Werbebudget freigeben, Mail an Lukas senden.",
    "items": [
-    {
-     "id": "cj_lx1061_preisdifferenz",
-     "titel": "CJ: Preisdifferenz bei LX1061 prüfen",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "CJ hat am 13.12. mit «Price Adjustment» auf die Bestellung SD2612091920100643700 (M22-Drohne, LX1061) hingewiesen. Der Auftrag steht seit dem 09.12. auf PROCESSING ohne Lagerabgang, vermutlich wegen dieser Differenz. Ich zahle bei CJ nie, die Schnittstelle zeigt nichts Offenes (Guthaben $55.74).",
-     "schritte": [
-      "CJ-App oder cjdropshipping.com > Bestellungen > LX1061 öffnen.",
-      "Die gemeldete Preisdifferenz ansehen und bestätigen oder bezahlen, wenn sie stimmt.",
-      "Ist sie unklar: kurz im CJ-Chat nachfragen (Bestellnummer SD2612091920100643700)."
-     ],
-     "einfuege": [],
-     "danach": "Ich prüfe danach in der Schnittstelle, ob der Auftrag das Lager verlässt, und kann dem Kunden eine Statusmail entwerfen."
-    },
     {
      "id": "index_heute",
      "dynamisch": "index",
@@ -31,6 +17,31 @@
       "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
      ],
      "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+    },
+    {
+     "id": "werbebudget_freigeben",
+     "titel": "Werbebudget freigeben (Betrag und Verteilung)",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Nächstes Ziel: Werbebudget investieren. Mein Vorschlag steht in dropship/WERBEBUDGET-PLAN-1312.md: Tranche 1 = CHF 150 über 14 Tage (Google 100, Microsoft 20, Reserve 30), danach mehr nur bei mindestens 1 Kauf je CHF 50 Ausgaben. Zahlen und Stopp-Regeln stehen im Plan.",
+     "schritte": [
+      "Plan lesen und mir den Betrag nennen (zum Beispiel «150 ok» oder eine andere Zahl).",
+      "In Google Ads und Microsoft Ads ein Zahlungsmittel hinterlegt lassen oder aufladen (nur du kannst Zahlungen eingeben)."
+     ],
+     "einfuege": [],
+     "danach": "Ich setze Budgets und Stopp-Regeln in den Kampagnen, messe täglich über Shopify und pausiere bei CHF 30 ohne Warenkorb."
+    },
+    {
+     "id": "lukas_mail_senden",
+     "titel": "Mail an Lukas (#1061) senden",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "warum": "Fertiger Entwurf liegt in Gmail (An Lukas, Betreff «Deine Bestellung #1061: Das Paket ist unterwegs»). Sendungsnummer EQKPT8613733586YQ, ehrliche Lieferzeit, keine erfundenen Werte.",
+     "schritte": [
+      "Gmail > Entwürfe > Entwurf an Lukas öffnen und «Senden» antippen, oder mir «senden» schreiben."
+     ],
+     "einfuege": [],
+     "danach": "Ich trage es im Journal ein und prüfe die Sendungsverfolgung."
     }
    ]
   },
@@ -51,6 +62,22 @@
      ],
      "einfuege": [],
      "danach": "Sobald Meta «verifiziert» zeigt, lege ich die Uhren-Anzeige pausiert an (Nutzlast fertig), lese sie zurück und schalte sie ein."
+    },
+    {
+     "id": "tiktok_neukonto_vertrag",
+     "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
+     "warum": "Seit Wochen «Vertrag offen», Guthaben 0. Nur nötig, wenn TikTok-Werbung wieder starten soll.",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
+      "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
+      "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
+      "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
+      "Ohne Startwunsch: nichts tun."
+     ],
+     "einfuege": [],
+     "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
     }
    ]
   },
@@ -111,22 +138,6 @@
    "titel": "Ruhen (nur wenn du es wieder willst)",
    "hinweis": "",
    "items": [
-    {
-     "id": "tiktok_neukonto_vertrag",
-     "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
-     "warum": "Seit Wochen «Vertrag offen», Guthaben 0. Nur nötig, wenn TikTok-Werbung wieder starten soll.",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "schritte": [
-      "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
-      "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
-      "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
-      "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
-      "Ohne Startwunsch: nichts tun."
-     ],
-     "einfuege": [],
-     "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
-    },
     {
      "id": "bot_still",
      "titel": "Hetzner-Agent in der Konsole prüfen",
