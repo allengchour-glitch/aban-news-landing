@@ -10856,3 +10856,10 @@ gid://shopify/Product/15492132929921	zugeordnet	6	Romantisches Spitzen-Top mit V
 gid://shopify/Product/16778442244487	zugeordnet	40	Herren Worker-Boots aus Leder
 gid://shopify/Product/16778619814279	zugeordnet	28	Sneaker aus Canvas mit Schnürung
 gid://shopify/Product/16787187597703	zugeordnet	98	Langarmhemd für Business und Freizeit
+gid://shopify/Product/15492262822273	zugeordnet	12	Vintage High-Street Jeans für Herren
+gid://shopify/Product/15492262855041	zugeordnet	9	Streetwear Straight-Leg Jeans für Herren
+gid://shopify/Product/15492263018881	zugeordnet	10	Jacquard Denim Jeans im American Style
+gid://shopify/Product/15492264821121	zugeordnet	35	Distressed Jeans für Herren
+gid://shopify/Product/15492264853889	zugeordnet	14	Herren American-Style Gradient Jeans
+gid://shopify/Product/15492303880577	zugeordnet	16	Platform-Stiefel · Damen
+gid://shopify/Product/15492303913345	zugeordnet	40	Chunky-Heel Boots mit Seitenreissverschluss

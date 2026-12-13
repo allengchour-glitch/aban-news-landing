@@ -729,7 +729,7 @@ done
 # Sendung hat 21). Die Bestell-Ampel darueber konnte das nicht sehen: sie meldet UNERFUELLTE
 # Bestellungen, diese hier sind in Shopify FULFILLED. Eine Sendungsnummer ist ein Label, keine
 # Uebergabe. MELDET NUR, und nur bei Befund.
-[ -f "$REPO_AUTO/versand_stillstand.py" ] && python3 "$REPO_AUTO/versand_stillstand.py" 2>/dev/null
+[ -f "$REPO_AUTO/versand_stillstand.py" ] && timeout 90 python3 "$REPO_AUTO/versand_stillstand.py" 2>/dev/null
 # CJ nimmt Guthaben erst ab USD 2000 an -> der Automat kann nie selbst bezahlen.
 # Deshalb MELDEN, was auf einen Betreiber-Klick wartet, statt es zu versuchen.
 python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar (Waechter fehlt oder CJ antwortet nicht)"
