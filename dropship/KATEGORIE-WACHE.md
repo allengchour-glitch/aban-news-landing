@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-13T08:14Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-13T11:57Z
 
-Aktive gescannt: 26 · ohne Kategorie: 26 · heute gesetzt: 15 (SCHARF, CAP 3000) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 119 · ohne Kategorie: 119 · heute gesetzt: 108 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- brosche-lotusblute-mit-perle-855552 · Schmuck → Apparel & Accessories > Jewelry
-- beleuchtete-usb-tastatur-mit-kabel-0b0841 · Elektronik → Electronics
-- haustier-geschirr-mit-westenform-und-leine-608900 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- armelloses-sommerkleid-mit-schlitz-und-taschen-606500 · Damenmode → Apparel & Accessories > Clothing
-- schlusselanhanger-geflochtenes-seil-mit-leopar-552128 · Schmuck → Apparel & Accessories > Jewelry
+- satin-kleid-mit-one-shoulder-trager-537600 · Damenmode → Apparel & Accessories > Clothing
+- brosche-mit-barockperle-und-zirkonia-567424 · Schmuck → Apparel & Accessories > Jewelry
+- kleid-mit-blumenprint-und-spitze-891072 · Damenmode → Apparel & Accessories > Clothing
+- kuhlmatte-fur-hunde-waschbar-stoff-623200 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- kleid-mit-karomuster-und-hoher-taille-784192 · Damenmode → Apparel & Accessories > Clothing
 
