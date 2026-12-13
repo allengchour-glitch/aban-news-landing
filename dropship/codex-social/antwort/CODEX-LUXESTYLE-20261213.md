@@ -128,3 +128,9 @@
 - [Mobile Grössenwahl und Preisleiste](MOBIL-ATELIER-20261213-R452.json) in Shopify unter c213cb279d9400170de77dc97dfc3e5be5fb881b als Entwurf gespeichert. Der Einstieg auf der Startseite braucht weniger Höhe. Unterhalb der Outfitbilder öffnet sich die Auswahl für alle Teile auf einmal. Budget und Gesamtpreis folgen den gewählten Varianten. Erst der separate Warenkorbknopf löst die Übertragung aus.
 - Neun Varianten der beiden Startartikel in Shopify verglichen. Lokal 112 Ansichten, 24 Dialogabläufe und 12 Kombinationen aus Sprache und Bildschirm mit simuliertem Cookie-Hinweis geprüft. Die Leiste liegt nach der Korrektur unter den Bildern. Auf kurzen Displays etwas scrollen. Shopify-Vorschau für Startseite und Helfer in DE und FR geprüft. Kein echter Warenkorbeintrag oder Testkauf.
 - Seite und Theme-Änderungen bleiben unveröffentlicht. Vor dem Livegang weiterhin die 16 vorgemerkten Dateien einschliesslich der Wickel- und Netzsteckerhinweise kontrollieren.
+
+## R453 · 13.12.2026 um 17.28 Uhr Zürich, Fotos im Outfit-Helfer
+
+- [Fotogalerie im Shopify-Entwurf 95016b8dc459cf5d9d5c7ecefae13d4cde1b5130](GALERIE-ATELIER-20261213-R453.json). Tippen öffnet das ausgewählte Produkt, Wischen wechselt zwischen den Teilen. Im Zoom lässt sich der Ausschnitt verschieben. Uhr und Armband in Shopify nach Preis, Bild und Variante geprüft.
+- Variantenpreise bleiben nach der ersten Wahl sichtbar. Wenn ein Extra das Budget übersteigt, steht der Mehrbetrag direkt am Artikel. Ein gemerkter Look verdeckt die Warnung nicht mehr. Bei komplett fixiertem Look lassen sich die Teile gemeinsam lösen.
+- 112 lokale Ansichten, 24 Galerieabläufe und 24 Abläufe zur Grössenwahl bestanden. Keine reale Bestellung und keine Publikation. Vor Freigabe alle vorgemerkten Dateien prüfen, danach Theme und Seite einzeln kontrollieren und beide Sprachwege auf echten Handys testen.
