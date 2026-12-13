@@ -6,6 +6,13 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 🛒 Kauf-Hebel umgesetzt (Workflow wf_05f872c3-24a, 4 Späher + 4 Gegenprüfer, alle Befunde «real»)
+- Rizinus-Wickel: Variante «Rosa / Bauchwickel · Klett» (einzige mit Verkäufen, CHF 16.90) auf Position 1 (vorher Khaki/Knöpfe 17.90); Ratgeber-Artikel: Zeile «Am häufigsten bestellt …» mit Direktlink unter der Produktkarte (Marke `<!--lx-bestseller-rizinus-->`). Sicherungen dropship/_rizinus_*_1312b.json.
+- Weihnachtspyjamas: 7 Produkte, 257 Variantenwerte ohne Lieferantencodes (JJF…color-, MGA…Style → «Design N»), Dad/Mom/Mother→Papa/Mama, Romper/Ha Yi→Strampler, Pet Clothes→Hund, 3to4Y→3–4 J, 6m→6 M; Option «Farbe» mit Grössen → «Ausführung & Grösse» bzw. «Design». 0 Kollisionen. familien-pyjama-mit-weihnachts-print-607200 (keine Grösse) → DRAFT + Tag keine-groesse-auto-draft. Sicherung dropship/_pyjama_optionen_sicherung_1312.json. Skript /tmp/claude-0/pj/pj.py (Wortliste wiederverwendbar).
+- Uhr 614000: Farben «Goldweiss, Goldschwarz, Goldblau, Weiss» statt «Weiss, Schwarz, Blau», «das Armband». Kollektion uhren-auswahl: «ab CHF 17.90» statt 33.90. Spec-Tabelle «Material: Glas» noch offen.
+- Versand: Tarif «Standard 4.90» jetzt mit Bedingung Gesamt ≤ 49.99 → ab CHF 50 nur noch «Kostenloser Versand» (Testkorb 16.90 → Standard 4.90; 199.90 → nur gratis). Zwei inaktive Gratis-≥45-Leichen bleiben (inaktiv, harmlos).
+- Nicht umgesetzt (schon erledigt/entschieden): Bewertungen (Trustpilot T+28 ab ~24.12.), Bot-Traffic-Filter (quellen_zeile.py), Uhren-Werbung (pausiert). Offen: FR-Seiten mit deutschem Text, Text «Kommt erst nach Weihnachten (Do, 24. Dez.) an» missverständlich, 100k Zeichen Menü vor Produkt.
+
 ## 2026-12-13 🔧 Werkzeug von CJ (Betreiber «gibts gute werkzeuge von cj»)
 Shop hat schon ~1'445 aktive mit Tag werkzeug (u. a. Akkuschrauber-Sets, Ratschen, BBQ-Werkzeug). CJ-Textsuche «tool set» streut stark (Bettwäsche, Schmuck) → nur über Queue mit Relevanz-Tor. 30 Werkzeug-Begriffe nach dem Elektronik-Block in cj_search_queue.txt (ohne Klingen/Messer/Sägen).
 

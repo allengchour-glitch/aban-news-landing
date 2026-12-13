@@ -1,0 +1,1298 @@
+{
+ "familien-pyjama-mit-weihnachts-print-607200": {
+  "id": "gid://shopify/Product/16739024634247",
+  "status": "ACTIVE",
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/19706455425415",
+    "name": "Title",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/59796603208071",
+      "name": "Default Title"
+     }
+    ]
+   }
+  ]
+ },
+ "weihnachts-pyjama-set-fur-die-ganze-familie-615100": {
+  "id": "gid://shopify/Product/15447966515585",
+  "status": "ACTIVE",
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17879365583233",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982551937",
+      "name": "Dad"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982584705",
+      "name": "JJF106230color-Dad 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982617473",
+      "name": "Kind"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982650241",
+      "name": "JJF106230color-Kind 3to4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982683009",
+      "name": "JJF106230color-Kind 4to5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982715777",
+      "name": "JJF106230color-Kind 6to7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982748545",
+      "name": "JJF106230color-Kind 8to9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982781313",
+      "name": "Kinder"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982814081",
+      "name": "Dad L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982846849",
+      "name": "Dad M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982879617",
+      "name": "Mutter"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982912385",
+      "name": "Mutter M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982945153",
+      "name": "Mutter XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982977921",
+      "name": "Mutter L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983010689",
+      "name": "Pet Clothes L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983043457",
+      "name": "Pet Clothes M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983076225",
+      "name": "Pet Clothes S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983108993",
+      "name": "Pet Clothes XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983141761",
+      "name": "Romper"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983174529",
+      "name": "JJF106230color-Romper 18m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983207297",
+      "name": "JJF106230color-Romper 3m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983240065",
+      "name": "JJF106230color-Romper 6m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983272833",
+      "name": "JJF106230color-Romper 9m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983305601",
+      "name": "Mutter S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983338369",
+      "name": "Dad XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983371137",
+      "name": "JJF111889color-Dad 2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983403905",
+      "name": "JJF111889color-Dad 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983436673",
+      "name": "JJF111889color-Kind 2Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983469441",
+      "name": "JJF111889color-Kind 3to4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983502209",
+      "name": "JJF111889color-Kind 4to5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983534977",
+      "name": "JJF111889color-Kind 6to7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983567745",
+      "name": "JJF111889color-Kind 8to9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983600513",
+      "name": "JJF111889color-Kinder 10to11Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983633281",
+      "name": "JJF111889color-Dad L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983666049",
+      "name": "JJF111889color-Dad M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983698817",
+      "name": "JJF111889color-Mother 2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983731585",
+      "name": "JJF111889color-Mother M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983764353",
+      "name": "JJF111889color-Mother Xl"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983797121",
+      "name": "JJF111889color-Mother L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983829889",
+      "name": "JJF111889color-Pet Clothes L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983862657",
+      "name": "JJF111889color-Pet Clothes M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983895425",
+      "name": "JJF111889color-Pet Clothes S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983928193",
+      "name": "JJF111889color-Pet Clothes XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983960961",
+      "name": "JJF111889color-Romper 12m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018983993729",
+      "name": "JJF111889color-Romper 18m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018984026497",
+      "name": "JJF111889color-Romper 3m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018984059265",
+      "name": "JJF111889color-Romper 6m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018984092033",
+      "name": "JJF111889color-Romper 9m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018984124801",
+      "name": "JJF111889color-Mother S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018984157569",
+      "name": "JJF111889color-Dad XL"
+     }
+    ]
+   }
+  ]
+ },
+ "weihnachts-homewear-fur-die-ganze-familie-615600": {
+  "id": "gid://shopify/Product/15447966351745",
+  "status": "ACTIVE",
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17879365386625",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12018980880769",
+      "name": "S Für Mutter"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018980913537",
+      "name": "Mutter M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018980946305",
+      "name": "Mutter L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018980979073",
+      "name": "Mutter XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981011841",
+      "name": "Mutter"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981044609",
+      "name": "JJF91889color"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981077377",
+      "name": "Kind"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981110145",
+      "name": "Kind 3to4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981142913",
+      "name": "Kind 4to5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981175681",
+      "name": "Kind 6to7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981208449",
+      "name": "Kind 8to9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981241217",
+      "name": "Kinder"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981273985",
+      "name": "Romper"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981306753",
+      "name": "Romper 6m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981339521",
+      "name": "Romper 9m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981372289",
+      "name": "Romper 12m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981405057",
+      "name": "Romper 18m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981437825",
+      "name": "Pet Clothes S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981470593",
+      "name": "Pet Clothes M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981503361",
+      "name": "Pet Clothes L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981536129",
+      "name": "Pet Clothes XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981568897",
+      "name": "JJF91color-S For Mother"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981601665",
+      "name": "JJF91color-Mother M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981634433",
+      "name": "JJF91color-Mother L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981667201",
+      "name": "JJF91color-Mother Xl"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981699969",
+      "name": "JJF91color-Mother 2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981732737",
+      "name": "JJF91color"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981765505",
+      "name": "JJF91color-Kind 2Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981798273",
+      "name": "JJF91color-Kind 3to4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981831041",
+      "name": "JJF91color-Kind 4to5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981863809",
+      "name": "JJF91color-Kind 6to7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981896577",
+      "name": "JJF91color-Kind 8to9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981929345",
+      "name": "JJF91color-Kinder 10to11Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981962113",
+      "name": "JJF91color-Romper 3m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018981994881",
+      "name": "JJF91color-Romper 6m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982027649",
+      "name": "JJF91color-Romper 9m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982060417",
+      "name": "JJF91color-Romper 12m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982093185",
+      "name": "JJF91color-Romper 18m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982125953",
+      "name": "JJF91color-Pet Clothes S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982158721",
+      "name": "JJF91color-Pet Clothes M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982191489",
+      "name": "JJF91color-Pet Clothes L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982224257",
+      "name": "JJF91color-Pet Clothes XL"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductOption/17879365419393",
+    "name": "Grösse",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982257025",
+      "name": "M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982289793",
+      "name": "L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982322561",
+      "name": "XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982355329",
+      "name": "2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018982388097",
+      "name": "3XL"
+     }
+    ]
+   }
+  ]
+ },
+ "weihnachts-homewear-im-partnerlook-605400": {
+  "id": "gid://shopify/Product/15447968219521",
+  "status": "ACTIVE",
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17879367352705",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996478337",
+      "name": "S Für Mutter"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996511105",
+      "name": "Mutter M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996543873",
+      "name": "Mutter L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996576641",
+      "name": "Mutter XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996609409",
+      "name": "Mom"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996642177",
+      "name": "Dad M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996674945",
+      "name": "Dad L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996707713",
+      "name": "Dad XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996740481",
+      "name": "Dad"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996773249",
+      "name": "JJF153358-Dad 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996806017",
+      "name": "Kind"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996838785",
+      "name": "JJF153358-Kind 3to4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996871553",
+      "name": "JJF153358-Kind 4to5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996904321",
+      "name": "JJF153358-Kind 6to7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996937089",
+      "name": "JJF153358-Kind 8to9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018996969857",
+      "name": "Kinder"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997002625",
+      "name": "Romper"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997035393",
+      "name": "JJF153358-Romper 6m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997068161",
+      "name": "JJF153358-Romper 9m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997100929",
+      "name": "JJF153358-Romper 12m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997133697",
+      "name": "JJF153358-Romper 18m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997166465",
+      "name": "JJF158894-S, Für Mutter"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997199233",
+      "name": "JJF158894-Mutter M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997232001",
+      "name": "JJF158894-Mutter Grösse L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997264769",
+      "name": "JJF158894-Mutter XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997297537",
+      "name": "JJF158894-Mom 2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997330305",
+      "name": "JJF158894-Dad M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997363073",
+      "name": "JJF158894-Dad L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997395841",
+      "name": "JJF158894-Dad XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997428609",
+      "name": "JJF158894-Dad 2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997461377",
+      "name": "JJF158894-Dad 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997494145",
+      "name": "JJF158894-Kind 2Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997526913",
+      "name": "JJF158894-Kind 3to4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997559681",
+      "name": "JJF158894-Kind 4to5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997592449",
+      "name": "JJF158894-Kind 6to7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997625217",
+      "name": "JJF158894-Kind 8to9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997657985",
+      "name": "JJF158894-Kinder 10–11 J"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997690753",
+      "name": "JJF158894-Romper 3m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997723521",
+      "name": "JJF158894-Romper 6m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997756289",
+      "name": "JJF158894-Romper 9m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997789057",
+      "name": "JJF158894-Romper 12m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997821825",
+      "name": "JJF158894-Romper 18m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997854593",
+      "name": "JJF1538895-S für Mutter"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997887361",
+      "name": "JJF1538895-Mutter M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997920129",
+      "name": "JJF1538895-Mutter Grösse L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997952897",
+      "name": "JJF1538895-Mutter XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018997985665",
+      "name": "JJF1538895-Mom 2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998018433",
+      "name": "JJF1538895-Dad M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998051201",
+      "name": "JJF1538895-Dad L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998083969",
+      "name": "JJF1538895-Dad XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998116737",
+      "name": "JJF1538895-Dad 2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998149505",
+      "name": "JJF1538895-Dad 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998182273",
+      "name": "JJF1538895-Kind 2Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998215041",
+      "name": "JJF1538895-Kind 3to4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998247809",
+      "name": "JJF1538895-Kind 4to5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998280577",
+      "name": "JJF1538895-Kind 6to7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998313345",
+      "name": "JJF1538895-Kind 8to9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998346113",
+      "name": "JJF1538895-Kinder 10–11 J"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998378881",
+      "name": "JJF1538895-Romper 3m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998411649",
+      "name": "JJF1538895-Romper 6m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998444417",
+      "name": "JJF1538895-Romper 9m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998477185",
+      "name": "JJF1538895-Romper 12m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998509953",
+      "name": "JJF1538895-Romper 18m"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998542721",
+      "name": "Rot S für Mutter"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998575489",
+      "name": "Rot Mutter M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998608257",
+      "name": "Rot Mutter L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998641025",
+      "name": "Rot Mutter XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998673793",
+      "name": "Rot Mom"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998706561",
+      "name": "Rot Dad M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998739329",
+      "name": "Rot Dad L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998772097",
+      "name": "Rot Dad XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998804865",
+      "name": "Rot Dad"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998837633",
+      "name": "Rot-Vater 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998870401",
+      "name": "Rot Kind"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998903169",
+      "name": "Rot-Kind 3–4 J"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998935937",
+      "name": "Rot-Kind 4–5 J"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018998968705",
+      "name": "Rot-Kind 6–7 J"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018999001473",
+      "name": "Rot-Kind 8–9 J"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018999034241",
+      "name": "Rot Kinder"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018999067009",
+      "name": "Rot Romper"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018999099777",
+      "name": "Rot-Strampler 6 M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018999132545",
+      "name": "Rot-Strampler 9 M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018999165313",
+      "name": "Rot-Strampler 12 M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018999198081",
+      "name": "Rot-Strampler 18 M"
+     }
+    ]
+   }
+  ]
+ },
+ "familien-pyjama-set-mit-tiermotiven-616100": {
+  "id": "gid://shopify/Product/15447969956225",
+  "status": "ACTIVE",
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17879369187713",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010306433",
+      "name": "Wie abgebildet-BOY2Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010339201",
+      "name": "Picture Color-BOY 3 to 4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010371969",
+      "name": "Picture Color-BOY 4 to 5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010404737",
+      "name": "Picture Color-BOY 6 to 7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010437505",
+      "name": "Picture Color-BOY 8 to 9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010470273",
+      "name": "Wie abgebildet-Damen S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010503041",
+      "name": "Wie abgebildet-Damen M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010535809",
+      "name": "Wie abgebildet-Damen L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010568577",
+      "name": "Wie abgebildet-Damen XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010601345",
+      "name": "Wie abgebildet-Herren M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010634113",
+      "name": "Wie abgebildet-Herren L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010666881",
+      "name": "Wie abgebildet-Herren XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010699649",
+      "name": "Wie abgebildet-Herren XXL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010732417",
+      "name": "Wie abgebildet, Baby 3–6 M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010765185",
+      "name": "Wie abgebildet, Baby 6–9 M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010797953",
+      "name": "Wie abgebildet, Baby 9–12 M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010830721",
+      "name": "Wie abgebildet, Baby 12–18 M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010863489",
+      "name": "Wie abgebildet, Baby 18–24 M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010896257",
+      "name": "Wie abgebildet, Hund S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010929025",
+      "name": "Wie abgebildet, Hund M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010961793",
+      "name": "Wie abgebildet, Hund L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019010994561",
+      "name": "Wie abgebildet-Mädchen 2Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019011027329",
+      "name": "Picture Color-GIRL 3 to 4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019011060097",
+      "name": "Picture Color-GIRL 4 to 5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019011092865",
+      "name": "Picture Color-GIRL 6 to 7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019011125633",
+      "name": "Picture Color-GIRL 8 to 9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019011158401",
+      "name": "Wie abgebildet-Set"
+     }
+    ]
+   }
+  ]
+ },
+ "weihnachtsbaum-print-hausanzug-625100": {
+  "id": "gid://shopify/Product/15447968842113",
+  "status": "ACTIVE",
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17879368008065",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12019001950593",
+      "name": "MGA4090401 Style"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019001983361",
+      "name": "MGA4090401 Style-110"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002016129",
+      "name": "MGA4090401 Style-120"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002048897",
+      "name": "MGA4090401 Style-130"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002081665",
+      "name": "MGA4090401 Style-140"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002114433",
+      "name": "MGA4090401 Style-150"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002147201",
+      "name": "MGA4090401 Style-160"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002179969",
+      "name": "MGA4090402 Style"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002212737",
+      "name": "MGA4090402 Style-110"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002245505",
+      "name": "MGA4090402 Style-120"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002278273",
+      "name": "MGA4090402 Style-130"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002311041",
+      "name": "MGA4090402 Style-140"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002343809",
+      "name": "MGA4090402 Style-150"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002376577",
+      "name": "MGA4090402 Style-160"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002409345",
+      "name": "MG4090403 Style"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002442113",
+      "name": "MG4090403 Style-110"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002474881",
+      "name": "MG4090403 Style-120"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002507649",
+      "name": "MG4090403 Style-130"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002540417",
+      "name": "MG4090403 Style-140"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002573185",
+      "name": "MG4090403 Style-150"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002605953",
+      "name": "MG4090403 Style-160"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002638721",
+      "name": "MG4090601 Style"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002671489",
+      "name": "MG4090601 Style-110"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002704257",
+      "name": "MG4090601 Style-120"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002737025",
+      "name": "MG4090601 Style-130"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002769793",
+      "name": "MG4090601 Style-140"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002802561",
+      "name": "MG4090601 Style-150"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002835329",
+      "name": "MG4090601 Style-160"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002868097",
+      "name": "MG4090602 Style"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002900865",
+      "name": "MG4090602 Style-110"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002933633",
+      "name": "MG4090602 Style-120"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002966401",
+      "name": "MG4090602 Style-130"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019002999169",
+      "name": "MG4090602 Style-140"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003031937",
+      "name": "MG4090602 Style-150"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003064705",
+      "name": "MG4090602 Style-160"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003097473",
+      "name": "MG4090901 Style"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003130241",
+      "name": "MG4090901 Style-110"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003163009",
+      "name": "MG4090901 Style-120"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003195777",
+      "name": "MG4090901 Style-130"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003228545",
+      "name": "MG4090901 Stil, 140"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003261313",
+      "name": "MG4090901 Stil, 150"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003294081",
+      "name": "MG4090901 Stil, 160"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductOption/17879368040833",
+    "name": "Grösse",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003326849",
+      "name": "S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003359617",
+      "name": "M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003392385",
+      "name": "L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003425153",
+      "name": "XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003457921",
+      "name": "2XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019003490689",
+      "name": "3XL"
+     }
+    ]
+   }
+  ]
+ },
+ "weihnachts-hausanzug-fur-die-ganze-familie-617300": {
+  "id": "gid://shopify/Product/15447965860225",
+  "status": "ACTIVE",
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17879364862337",
+    "name": "Ausführung & Grösse",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978718081",
+      "name": "Mama S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978750849",
+      "name": "Mama M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978783617",
+      "name": "Mama L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978816385",
+      "name": "Mama XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978849153",
+      "name": "Mama"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978881921",
+      "name": "Papa M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978914689",
+      "name": "Papa L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978947457",
+      "name": "Papa XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018978980225",
+      "name": "Papa"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979012993",
+      "name": "Papa 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979045761",
+      "name": "Kinder"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979078529",
+      "name": "Kind 3Yto4Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979111297",
+      "name": "Kind 4Yto5Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979144065",
+      "name": "Kind 6Yto7Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979176833",
+      "name": "Kind 8Yto9Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979209601",
+      "name": "Kind 10Yto11Y"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979242369",
+      "name": "Ha Yi"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979275137",
+      "name": "Ha Yi 6M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979307905",
+      "name": "Ha Yi 9M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979340673",
+      "name": "Ha Yi 12M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12018979373441",
+      "name": "Ha Yi 18M"
+     }
+    ]
+   }
+  ]
+ },
+ "pyjama-set-fur-die-ganze-familie-616700": {
+  "id": "gid://shopify/Product/15447968547201",
+  "status": "ACTIVE",
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17879367713153",
+    "name": "Ausführung & Grösse",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000082817",
+      "name": "New Flower Deer · Papa L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000115585",
+      "name": "New Flower Deer · Papa XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000148353",
+      "name": "New Flower Deer · Papa XXL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000181121",
+      "name": "New Flower Deer · Papa 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000213889",
+      "name": "New Flower Deer · Papa 4XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000246657",
+      "name": "New Flower Deer · Mama L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000279425",
+      "name": "New Flower Deer · Mama XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000312193",
+      "name": "New Flower Deer · Mama XXL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000344961",
+      "name": "New Flower Deer · Mama 3XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000377729",
+      "name": "New Flower Deer · Mama 4XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000410497",
+      "name": "New Flower Deer · Baby S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000443265",
+      "name": "New Flower Deer · Baby M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000476033",
+      "name": "New Flower Deer · Baby L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000508801",
+      "name": "New Flower Deer · Baby XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000541569",
+      "name": "New Flower Deer · Hunde-Halstuch S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000574337",
+      "name": "New Flower Deer · Hunde-Halstuch M"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000607105",
+      "name": "New Flower Deer · Hunde-Halstuch L"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000639873",
+      "name": "New Flower Deer · Hunde-Halstuch XL"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12019000672641",
+      "name": "New Flower Deer · Hunde-Halstuch XXL"
+     }
+    ]
+   }
+  ]
+ }
+}
