@@ -5244,3 +5244,11 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Outfit-Helfer | [Grössen und Längen](https://github.com/allengchour-glitch/aban-news-landing/blob/f0a7c77377d899a0fc6eaa00e3d1f1542f9c3d47/dropship/codex-social/antwort/GROESSEN-20261213-R460.json) in den Mixer und A/B-Vergleich integriert. Altersangaben auf Französisch korrigiert. | DE/FR bei 320, 390 und 1280 px geprüft. Shopvariante mit Foto und CHF 16.90 erneut geöffnet. Drei Dateien als Entwurf gespeichert. Seite verborgen, kein echter Warenkorb. |
 
 [LUXESTYLE_R460_GROESSEN_20261213]
+
+### 20.33 Uhr Zürich · R461 · Kategorien und Filter im Outfit-Helfer
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Outfit-Helfer | [Kategorien und Variantenfilter](https://github.com/allengchour-glitch/aban-news-landing/blob/ded21e8150bf1c15bdd7df722a9861a81add8fc5/dropship/codex-social/antwort/FILTER-20261213-R461.json) ergänzt und CJ-Tab in der Vorschau entfernt. | DE/FR auf 320 und 390 px geprüft. Artikel, Foto und Variante für CHF 44.90 in der öffentlichen Katalogprobe bestätigt. Sechs Dateien im Entwurf. Seite verborgen, kein echter Warenkorb. |
+
+[LUXESTYLE_R461_FILTER_20261213]

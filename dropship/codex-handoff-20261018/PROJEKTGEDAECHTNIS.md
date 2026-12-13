@@ -1,3 +1,7 @@
+# R461 · Kategorien und Filter im Outfit-Helfer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ded21e8150bf1c15bdd7df722a9861a81add8fc5/dropship/codex-social/antwort/FILTER-20261213-R461.json). Keine Lieferanten-Tabs für Kunden. Kategoriensuche und präziser Variantenfilter. Treffer und Ausweichmöglichkeiten betreffen die aktuelle Seite. Vor Veröffentlichung alle 22 vorgemerkten Theme-Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. DE/FR und neue Section im öffentlichen Shop separat prüfen.
+
 # R460 · Grössen im Mixer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f0a7c77377d899a0fc6eaa00e3d1f1542f9c3d47/dropship/codex-social/antwort/GROESSEN-20261213-R460.json). Grösse, Armbandlänge und abweichende Variantenpreise im Mixer wählbar. Im Vergleich sind offene und gewählte Grössen getrennt, auch bei gleichem Preis. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
