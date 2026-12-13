@@ -19550,3 +19550,34 @@ usb-stick-aus-metall-mit-hoher-speicherkapazit-615600	2412020622551615800	16	4.8
 externe-mechanische-plug-and-play-gaming-festp-615300	2411250956431615500	16	7.13	ok	landeseite
 externes-multifunktions-cd-laufwerk-622600	2410261416481622900	16	9.10	ok	landeseite
 usb4-ssd-gehause-fur-notebooks-bis-40-gbit-s-614900	2410030304111615100	7	9.19	ok	landeseite
+steam-deck-6-in-1-docking-station-618900	2409210732551619100	16	5.89	ok	landeseite
+lightning-m-2-ssd-gehause-mit-40-gbit-s-626700	2409210711191626900	7	9.73	ok	landeseite
+usb-festplattengehause-transparent-617300	2409210631191617500	7	5.47	ok	landeseite
+usb-3-0-festplattengehause-fur-3-5-zoll-sata-h-615000	2409210629431615200	7	12.64	ok	landeseite
+usb-isp-programmer-kabel-734208	1777653772928425984	7	5.28	ok	landeseite
+usb-stick-fur-auto-wasserdicht-usb-3-2-gen-1-172928	1764530250614059008	16	5.02	ok	landeseite
+usb-stick-luxusauto-modell-182848	1738067457992040448	16	5.61	ok	landeseite
+usb-3-0-externes-2-5-zoll-festplattengehause-322816	1734127441767043072	7	6.01	ok	landeseite
+m-2-ssd-externes-gehause-347200	1729329739850059776	7	6.77	ok	landeseite
+mobiles-2-5-zoll-usb-3-0-ssd-hdd-gehause-375936	1651881910454456320	16	6.80	ok	landeseite
+cartoon-usb-stick-64-gb-mit-grossem-speicher-357824	1622441244414717952	7	5.73	ok	landeseite
+v1spro-programmer-fur-bga315-festplatten-776896	1619877097734942720	16	7.15	ok	landeseite
+lenkrad-aufsatz-fur-ps5-controller-610500	2506090617301611100	16	5.48	ok	landeseite
+m-2-sata-nvme-high-speed-festplattengehause-969024	1614863325899272192	16	6.80	ok	landeseite
+metal-mikrofon-619000	2410300231361619300	7	13.00	ok	landeseite
+nageldeko-rose-612700	2409260209361612900	16	4.92	ok	landeseite
+moving-coil-mikrofon-619900	2410300228041610100	7	15.77	ok	landeseite
+dunkelblaues-katzenaugen-design-mit-strass-601400	2407270553051601700	16	5.32	ok	landeseite
+retro-sandalen-mit-eckiger-zehenpartie-627300	2607160139421628000	16	11.31	ok	landeseite
+karaoke-mikrofon-bluetooth-speaker-602500	2410260626301602700	7	9.01	ok	landeseite
+modern-look-weiss-zum-aufkleben-603700	2407270537101603900	16	4.71	ok	landeseite
+stereo-kameramikrofon-fur-professionelle-inter-628200	2410250744371628400	7	6.32	ok	landeseite
+dunkelgraue-cat-eye-press-on-nagel-kurz-620600	2407270530481620800	16	4.71	ok	landeseite
+stiletto-sandalen-mit-schnallenriemen-632500	2607100722061633200	16	11.08	ok	landeseite
+star-coffee-press-on-nagel-fur-damen-627600	2407270523031627800	16	4.71	ok	landeseite
+kabelloses-bluetooth-karaoke-mikrofon-set-603800	2409070746151604100	7	13.21	ok	landeseite
+press-on-nagel-taoxi-613400	2407270515321613600	0	-	KEINE CH-Option → DRAFT	landeseite
+modische-mules-mit-blockabsatz-636000	2607100715151636800	16	12.23	ok	landeseite
+kabelloses-mini-mikrofon-mit-rauschunterdrucku-606700	2408270352481606900	7	6.28	ok	landeseite
+silber-spiegel-finish-kunstnagel-601000	2407010523011601200	0	-	KEINE CH-Option → DRAFT	landeseite
+keilsandalen-mit-schleife-in-rosegold-623800	2607100230151625300	16	11.48	ok	landeseite
