@@ -60,7 +60,9 @@ class TestKatalog(unittest.TestCase):
     def test_eintrag_vorhanden_und_standalone(self):
         e = eintrag()
         self.assertTrue(e.get("standalone"), "kein Branchen-Kit → gehört nicht ins Bundle")
-        self.assertEqual(e["currency"], "chf")
+        # Die Verkaufsseite nennt «29 €» (sichtbar und im JSON-LD): der Katalog muss
+        # dieselbe Währung führen, sonst legt stripe_sync den Stripe-Link nicht an.
+        self.assertEqual(e["currency"], "eur")
 
     def test_preis_stimmt_mit_der_seite_ueberein(self):
         # Die wichtigste Gegenprobe: Katalog und sichtbarer Preis dürfen
@@ -68,6 +70,7 @@ class TestKatalog(unittest.TestCase):
         s = SEITE.read_text(encoding="utf-8")
         preise = set(re.findall(r'<div class="price">\s*([0-9]+)\s*€', s))
         self.assertEqual(preise, {str(eintrag()["price_cents"] // 100)}, preise)
+        self.assertIn('"priceCurrency":"' + eintrag()["currency"].upper() + '"', s)
 
     def test_slug_ist_einmalig(self):
         slugs = [e["slug"] for e in katalog()]
