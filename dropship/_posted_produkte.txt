@@ -942,3 +942,6 @@ slug:langarm-t-shirt-mit-asymmetrischem-streifen-pa
 slug:bildreel-goldfarbenes-rundarmband-mit-echten-perlen-badeed
 pid:16800288309639
 slug:goldfarbenes-rundarmband-mit-echten-perlen-badeed
+pid:1438095867159646208
+pid:16800047530375
+slug:wimpern-mit-magnet-technologie-wiederverwendba
