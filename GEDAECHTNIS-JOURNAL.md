@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 🔌 Elektronik: CJ-Grind + Startseite (Betreiber «elektronik cj grind und mehr auf webseite anzeigen»)
+(1) 41 neue Elektronik-Suchbegriffe (EN, keine Drohnen/Powerbanks wegen fehlender CH-Linie) OBEN in automation/cj_search_queue.txt; Queue-Runner nimmt sie nach Punkte-Reset 00:00 UTC (je Begriff bis 3 Produkte, Relevanz-Tor). (2) Startseite sections/luxe-edit-home.liquid: Reihe «tech» (elektronik-technik, Pool startseite-pool-technik 16 Produkte) von Platz 8 auf Platz 2 (nach Weihnachten), 8 statt 4 Karten. Sicherung theme_backup/sections__luxe-edit-home.liquid.vor-tech-1312, zurückgelesen.
+
 ## 2026-12-13 🔲 Produktkarten kleiner, mehr Produkte (Betreiber «bilder kleiner … mehr produkte anzeigen»)
 Live-Theme 214565814663: templates/collection.json, search.json, collection.lxwelten/lxkopf/lxbewegt/lxbewegt2.json → product_card_size medium→small (Mindestbreite Karte 260→180 px, Desktop ~5→7 je Reihe), products_per_page 24→36 (Schema-Max), Abstand 16/32→12/24; mobile war schon «small» (2 Spalten). Startseite: assets/luxe-edit.css Anhang `/* lx-kleiner-1312 */` Handy-Karussell 72%→46% Breite (≈2 Karten sichtbar statt 1,3). Alles zurückgelesen. Sicherungen theme_backup/*.vor-kleiner-1312. Rückweg: Sicherungen hochladen.
 

@@ -819,6 +819,48 @@
 #done search:christmas tree skirt
 #ohne-treffer 2026-11-25 search:table runner christmas
 #done search:felt christmas ornaments
+# 13.12.2026 Betreiber «elektronik cj grind und mehr auf webseite anzeigen» — Elektronik zuerst (keine Drohnen/Powerbanks: keine CH-Linie)
+search:wireless earbuds bluetooth
+search:bone conduction headphones
+search:open ear headphones
+search:bluetooth speaker portable
+search:mini projector portable
+search:smart watch fitness tracker
+search:wireless charging stand
+search:magnetic wireless charger
+search:usb c fast charger gan
+search:mechanical keyboard wireless
+search:wireless mouse silent
+search:gaming headset rgb
+search:gaming mouse pad rgb
+search:webcam 1080p
+search:ring light selfie
+search:phone tripod stand bluetooth remote
+search:gimbal stabilizer phone
+search:smart plug wifi
+search:smart led bulb rgb
+search:digital alarm clock led
+search:digital photo frame wifi
+search:dash cam car
+search:car bluetooth fm transmitter
+search:tablet stand adjustable
+search:monitor light bar
+search:electric shaver men
+search:hair clipper cordless
+search:eye massager heated
+search:neck massager electric
+search:mini printer thermal
+search:label maker portable
+search:digital kitchen scale
+search:meat thermometer wireless
+search:handheld fan portable
+search:mini vacuum cleaner car
+search:retro game console handheld
+search:kids camera digital
+search:walkie talkie kids
+search:translator device voice
+search:smart ring sleep tracker
+search:nintendo switch accessories case
 
 # 24.11.2026 Firecrawl-Trendrecherche (wf_eb3cb179-5e1; Google Holiday 100 2026 via nypost 09.11. + galaxus 19.11.): Bestand dünn bei Perlen-Ohrringen (7), Halstuch (13, meist CHF 16), roter Strickjacke (0), Packwürfeln (0), Decken-Hoodie (1).
 #ohne-treffer 2026-11-25 search:high waist wide leg denim pants
