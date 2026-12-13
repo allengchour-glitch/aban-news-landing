@@ -6618,3 +6618,5 @@ dm12-fashion-smartwatch-mit-grossem-display-6b1c25	gesetzt-4
 smartwatch-mit-herzfrequenzmesser-schrittzahle-63193d	gesetzt-6
 h80-smartwatch-mit-blutsauerstoffmessung-10605c	gesetzt-6
 nylon-uhrenarmband-fur-outdoor-3dca9e	gesetzt-2
+zweifarbiges-kalbsleder-armband-fur-uhren-7128ac	gesetzt-3
+3s-hd-smartwatch-mit-touchscreen-9c9cfe	gesetzt-4
