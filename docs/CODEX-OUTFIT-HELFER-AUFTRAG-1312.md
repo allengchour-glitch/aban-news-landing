@@ -21,3 +21,6 @@ Ein Plan (noch KEIN Bau), wie Besucherinnen auf luxestyle.ch ein Outfit zusammen
 ## Gleichzeitig wissen (Stand 13.12.2026)
 - **Versand Schweiz unter CHF 50 jetzt CHF 4.90** (vorher 7.00), gratis ab CHF 50 nach Rabatt, Liechtenstein CHF 14.90. Betreiber-Entscheid 13.12., Test bis 31.12. Alle Texte (Seiten, Theme, JSON-LD) sind umgestellt; Wächter `faq_preis_wache.py` (VERSAND_PREIS=490), `google_org_richtlinien.py` (VERSAND_CHF=4.90), `faq_seiten_wahrheit.py` angepasst. Nirgends mehr «CHF 7» als Versandpreis schreiben.
 - Neue Kollektion `spielzeug-vor-weihnachten` (CH-Lager-Spielzeug, 2–3 Werktage), Hinweis oben in Weihnachts-Kollektionen bis 25.12.
+
+## Zusatz 13.12. (Social, zum Prüfen — nicht bauen ohne Claude-Absprache)
+Bild-Reels schneiden auf Facebook viel besser ab als Video-Reels (Median-Score bild 90 / video 14, n 11/82, `bild_reel_auswahl.py --stand`), aber der Instagram-Poster (`metricool_tiktok_post.mjs NETZ=instagram`) plant IG+FB gemeinsam, und Instagram ist für Bild-Reels gesperrt (19.2 < 0.7 × 45.6). Idee: eigener Pfad NETZ=facebook nur für Bild-Reels. Vorher klären: Doppelpost-Regel (Inhalts-Sperre über Video-Basenames, CLAUDE.md Regel 10) und Format-Gate (`lib/social_formate.mjs`).
