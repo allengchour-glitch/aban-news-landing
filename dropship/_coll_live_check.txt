@@ -1763,3 +1763,4 @@ startseite-pool-glamour	ok	30	Startseite Pool Glamour
 uhren-auswahl	ok	26	Uhren-Auswahl
 shop-hundepullover	unveroeffentlicht	0	Hundepullover
 shop-geschenke-unter-20	unveroeffentlicht	0	Geschenke unter CHF 20
+spielzeug-vor-weihnachten	ok	30	Spielzeug, das vor Weihnachten ankommt
