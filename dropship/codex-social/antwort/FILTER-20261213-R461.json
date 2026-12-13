@@ -1,0 +1,84 @@
+{
+  "run": "R461",
+  "asOf": "2026-12-13T20:33:00+01:00",
+  "previous": "R460",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "45664dce1f94a5c4070b8799d562d0fec003bd04",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Kategorien und Unterkategorien durchsuchen. Preise, Farbe und Grösse am selben Artikel und derselben Variante filtern. Filter separat löschen, sortieren, ohne Lieferanten-Tab.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-filter.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-filter.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "snippets/lx-outfit-row.liquid": "8e3561d669a2bf13007a78f585e789c0c96c68ec011a4d38b169ed3cdf447451",
+    "assets/lx-outfit-shop.css": "21feaf3b47e8681db9dbc3b977376e0b771139b35ba32315a4e9cd2c26b24771",
+    "assets/lx-outfit-shop.js": "d43ab3c888342011e37e62f98f68ae6155a4323581947589fefe38e1f26bca34",
+    "sections/lx-outfit.liquid": "cea12cbda86433cc7697a55ae71cb5687e7f89d7b7d1e882770c3e862335b5df",
+    "assets/lx-outfit-filter.js": "f48e3733d779541e3b2a417da3ef5c07290597e7169fd760652f4a135ae680be",
+    "sections/lx-outfit-filter.liquid": "dd6be22eb467ce47646bdcc81cd6681ace529bee88c173d80f2016422e4d3361"
+  },
+  "checks": {
+    "htmlSHA256": "2cceb7e5215ab02daa55618daa4dd685eedeefacb64678dd51fa05705717a6d1",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "viewports": [
+      "320x568",
+      "390x844"
+    ],
+    "fixtureMenu": 758,
+    "publicCatalogChecks": {
+      "htmlBuildAtTest": "b456652c270fceda0422c63b5171440b96eca8986958dc3cbbef49d77378df71",
+      "tabs": [
+        "Alle",
+        "Damen",
+        "Schmuck",
+        "Uhren",
+        "Herren",
+        "Kinder",
+        "Baby",
+        "Taschen",
+        "Schuhe"
+      ],
+      "requests": 5,
+      "variant": "55802471186817",
+      "matchesAfterRemovingColor": [
+        "Herren Cargo-Hose «Trail» · Multi-Pocket Outdoor\nM\nCHF 44.90",
+        "Weite Anzughose\nM\nCHF 22.90"
+      ],
+      "detail": "M · CHF 44.90"
+    },
+    "filterRuns": 4,
+    "navigationTests": 4,
+    "notes": "Preis und Varianten mit kontrollierten Testdaten. Kategoriepfade, beide Sprachen, Sortieren, URL-Parameter, Blättern, Zurück und Entfernen mobiler Filter lokal geprüft. Öffentliche Katalogprobe vor abschliessender Anpassung der Höhe und der Schreibweise von Grössen. Abschliessende Grössen- und Filtertests offline."
+  },
+  "shopifyPreview": "Mobile Shopify-Vorschau für DE-Filter und FR-Kategorien geprüft. Prüfaufruf vor dem Speichern entfernt. Neun Moduldateien nach dem Commit per Hash abgeglichen.",
+  "limits": "Menüziele sind keine Aussage zur Anzahl kaufbarer Artikel. Filter und Vorschläge seitenweise. Vorschau bei Variantenfilter bis 8 Artikel und 60 Varianten je Artikel. Themesection 12 Artikel. HTML via setContent getestet. Keine öffentliche Theme-Veröffentlichung und kein echter Warenkorbtest.",
+  "next": "Vor Veröffentlichung alle 22 vorgemerkten Theme-Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. DE/FR und neue Section im öffentlichen Shop separat prüfen."
+}
