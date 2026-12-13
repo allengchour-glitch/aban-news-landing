@@ -5055,3 +5055,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Sitelinks | Die Produktreihenfolge auf [Familienpyjamas](https://luxestyle.ch/collections/kinder-familie-pyjamas) und [Partnerlook](https://luxestyle.ch/collections/partnerlook-paare) verglichen. Lokale PDF-Vorschau mit sechs anklickbaren Zielen geprüft. | Elch, Herz und Dino unter den ersten vier Familienartikeln. Bei Paaren stehen die ersten zwei Titel mit «Pyjama» auf Platz 14 und 16. Der bestehende Entwurf nennt dort Shirts und Hoodies. Keine Anzeigenänderung. |
 
 [LUXESTYLE_R439_SITELINKZIELE_20261213]
+
+### R440 · Bestätigte Sitelinks im Chat, 12.16 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Google Ads | Nach ausdrücklicher Zustimmung die sechs Sitelinks aus R438 erstellt und nur mit der Suche 24403263741 verknüpft. Texte, UTM-Ziele und Zuordnungen einzeln bei Google zurückgelesen. | [12 von 12 Vorgängen angewendet](https://app.hypd.ai/change-history?account=7198263241). Sechs Zuordnungen aktiv, alle sechs Links in Prüfung. Kampagne weiterhin pausiert, Gesamtbudget CHF 58 und Laufzeit unverändert. Uhren-Shopping unverändert. |
+| Kaufweg | [Weihnachtspyjamas](https://luxestyle.ch/collections/weihnachtspyjama-familie) erneut auf Lieferangaben geprüft. | Für die meisten Sets 10–20 Werktage. Keine Weihnachtszustellung zusagen. |
+
+[LUXESTYLE_R440_SITELINKS_20261213]

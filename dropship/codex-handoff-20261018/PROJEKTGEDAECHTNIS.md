@@ -1,3 +1,8 @@
+# R440 · Sitelinks hinzugefügt, 13.12.2026
+
+- Ersetzt den offenen Freigabestand von R438 und R439. [HYPD](https://app.hypd.ai/change-history?account=7198263241) bestätigt für ns726bn5zenj5dbb84m0p2z67d8m02s4 sechs neue Sitelinks und sechs Zuordnungen nur zur pausierten Suche 24403263741. Alle Texte und Ziele stimmen mit dem Entwurf überein. Keine kontoweite Zuordnung, keine Budgetänderung und kein Start.
+- Um 12.16 Uhr Zürich meldete Google für alle sechs REVIEW_IN_PROGRESS und zeigte SITELINK_ASSET noch an. Keine zweite Anlage. Bei Bedarf die in ARBEITSSTAND.json unter addendum440 belegten IDs nachlesen. Keine Auslieferung aus der Zuordnung ableiten.
+
 # R439 · Suchabsicht und Sitelinks, 13.12.2026
 
 - Stichprobe der ersten Seite am Mittag. [Familienpyjamas](https://luxestyle.ch/collections/kinder-familie-pyjamas) zeigt alle drei genannten Motive unter den ersten vier Artikeln. Bei [Partnerlook](https://luxestyle.ch/collections/partnerlook-paare) erscheint «Pyjama» im Titel erstmals auf Rang 14 von 24 geladenen Artikeln. Als breites Outfit-Ziel kennzeichnen. Vor einer späteren Ausspielung die Reihenfolge neu prüfen.

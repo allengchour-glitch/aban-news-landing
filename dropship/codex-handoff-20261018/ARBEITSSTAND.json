@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 439,
-  "updatedAt": "2026-12-13T11:12:49Z",
+  "revision": 440,
+  "updatedAt": "2026-12-13T11:17:04Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91512,5 +91512,57 @@
       ]
     },
     "nextStep": "Entwurf nur nach ausdrücklicher Bestätigung prüfen und anwenden. Keine Aktivierung oder Budgetänderung."
+  },
+  "addendum440": {
+    "run": "R440",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T11:17:04Z",
+    "manual": true,
+    "source": "https://app.hypd.ai/change-history?account=7198263241",
+    "campaign": "24403263741",
+    "status": "PAUSED",
+    "draftId": "ns726bn5zenj5dbb84m0p2z67d8m02s4",
+    "draftStatus": "applied",
+    "appliedAt": "2026-12-13T11:16:06.742Z",
+    "operationsApplied": 12,
+    "assets": [
+      {
+        "name": "Familienpyjamas",
+        "id": "448351653696",
+        "review": "REVIEW_IN_PROGRESS",
+        "approval": "UNSPECIFIED"
+      },
+      {
+        "name": "Partnerlook für Paare",
+        "id": "448182855938",
+        "review": "REVIEW_IN_PROGRESS",
+        "approval": "UNSPECIFIED"
+      },
+      {
+        "name": "Damenpyjamas",
+        "id": "448351673280",
+        "review": "REVIEW_IN_PROGRESS",
+        "approval": "UNSPECIFIED"
+      },
+      {
+        "name": "Mit TWINT bezahlen",
+        "id": "448351673364",
+        "review": "REVIEW_IN_PROGRESS",
+        "approval": "UNSPECIFIED"
+      },
+      {
+        "name": "Versand in der Schweiz",
+        "id": "448351673541",
+        "review": "REVIEW_IN_PROGRESS",
+        "approval": "UNSPECIFIED"
+      },
+      {
+        "name": "Rückgabe und Widerruf",
+        "id": "448283845423",
+        "review": "REVIEW_IN_PROGRESS",
+        "approval": "UNSPECIFIED"
+      }
+    ],
+    "nextStep": "Prüfstatus bei Bedarf anhand der IDs nachlesen. Kein erneutes Anlegen, keine Aktivierung."
   }
 }
