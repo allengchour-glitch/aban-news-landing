@@ -1,0 +1,125 @@
+{
+  "run": "R450",
+  "asOf": "2026-12-13T16:08:48+01:00",
+  "scope": "OUTFIT-HELFER",
+  "shop": "luxestyle.ch",
+  "brandId": 6227837,
+  "themeId": "214565814663",
+  "themeName": "LuxeStyle – Startseite 21.11.2026",
+  "themeCommit": "f7845d78e4dd471aa8a1b41aa8f330dc7ddfe9fa",
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "pageId": "768333218183",
+  "pageHandle": "outfit-helfer",
+  "pageSuffix": "outfit-helfer",
+  "pagePublished": false,
+  "themePublishedByThisRun": false,
+  "cartSimulationOnly": true,
+  "locales": [
+    "de",
+    "fr"
+  ],
+  "files": {
+    "assets/lx-outfit.css": "446c781f8e1e6dd77160818641758ab5febccb5cf2ec9fd35b9665a0a6cdbd01",
+    "assets/lx-outfit-cart.js": "c82804ce5c76748eb59d89d4cb966489877f2dd3806aad1e2263d4bce8a85b83",
+    "assets/lx-outfit.js": "58e86ed136f62399150dd60bdbd79613c43daacb6efdb89bf503393afa3215c4",
+    "sections/lx-outfit.liquid": "d7f7703ed907dc6623e89f119edf3ec276cb69bf89bf1b2de64bd394e2b58e96",
+    "snippets/lx-outfit-start.liquid": "5cc2278cf2f10d06933b893d9886c9500154447b303baa1752650405601b25ab",
+    "templates/page.outfit-helfer.json": "0b2ba03a1413db722e07d8b621093032358859dbfcb7e198a0705e5f2367f38c",
+    "sections/lx-collection-welten.liquid": "e534e504dc790578097bf8fd7e79dcd2bf1c452cf0ce6098b26d8b37bdee5de7"
+  },
+  "otherFilesAtReadback": [
+    {
+      "path": "blocks/buy-buttons.liquid",
+      "live": "5588ad17462fd3d86207d4ed6e434de2",
+      "pending": "cf8cc27aa8b649167aae673131e42f41"
+    },
+    {
+      "path": "snippets/cart-summary.liquid",
+      "live": "c93b7a0fa168f9a992b3cbf7c105615a",
+      "pending": "c93b7a0fa168f9a992b3cbf7c105615a"
+    },
+    {
+      "path": "templates/collection.lxbewegt.json",
+      "live": "a3084c0e1fbd086ad88512c55ecf19c8",
+      "pending": "a3084c0e1fbd086ad88512c55ecf19c8"
+    },
+    {
+      "path": "templates/collection.lxkopf.json",
+      "live": "2eede02d8daca100a8e8a74ca3c36bdd",
+      "pending": "2eede02d8daca100a8e8a74ca3c36bdd"
+    },
+    {
+      "path": "templates/product.json",
+      "live": "1626cb8271f3a1211136ac2682adf30c",
+      "pending": "1626cb8271f3a1211136ac2682adf30c"
+    },
+    {
+      "path": "templates/product.lxszene.json",
+      "live": "d39af1d84157cabeec7fd39e167a0085",
+      "pending": "d39af1d84157cabeec7fd39e167a0085"
+    }
+  ],
+  "previousNotes": "Nur blocks/buy-buttons.liquid weicht zusätzlich ab. Hinweis zum Netzstecker ohne Lampe, DE und FR, und französischer Wickelhinweis ohne Öl. Die übrigen fünf MD5 waren live gleich. Vor Freigabe alle neu vergleichen. Kein force.",
+  "templates": {
+    "women": 3,
+    "men": 3,
+    "children": 5,
+    "babies": 4
+  },
+  "adultExtras": [
+    "Tasche",
+    "Gliederarmband",
+    "Armband",
+    "Uhr"
+  ],
+  "collections": [
+    "damen-mode",
+    "uhren-damen",
+    "sub-taschen",
+    "schmuck",
+    "uhren",
+    "fur-ihn",
+    "herren-uhren",
+    "uhren-herren",
+    "sub-baby-kids",
+    "kinder-sets-outfits",
+    "kinder-oberteile-kleider-hosen",
+    "babykleidung"
+  ],
+  "products": 23,
+  "photoGroups": 24,
+  "variants": 106,
+  "checks": {
+    "storefront": "Shopify-Vorschau über alternative Seitenvorlage, DE Mobil und FR Desktop. Keine öffentliche Helferseite.",
+    "localLiquid": "DE/FR, je 24 Blöcke. 12 Rubrikziele je Sprache, Seite verborgen und Fremdkategorie als Gegenprobe.",
+    "cartUnit": 29,
+    "cartScenariosMocked": 19,
+    "layoutChecks": 60,
+    "comparisonChecks": 6,
+    "touchLocales": 2,
+    "offlineSlideViews": 84,
+    "buttonsLocal": "18 Layoutproben auf 3 kopierten Kategorieseiten in DE/FR mit jeweils 3 Breiten",
+    "lookbook": "5 Seiten mit 25 Produktlinks gegen Variantenliste geprüft"
+  },
+  "downloads": {
+    "LuxeStyle-Outfit-Helfer.html": "902664ec9200062174e48afc276bf9c533fd1b13b9fdaefb1611af8b2fb1c1d7",
+    "LuxeStyle-Lookbook.pdf": "c09c2b72dd9329269132e83b8e35170f13ff8a64b26152a4c9095d0ea3ea7732",
+    "LuxeStyle-Outfit-Theme.zip": "298afec72f1469ef0baf510bb5f742ea2544b5b0c599b262754c038cc9e0f0c4"
+  },
+  "next": "Ausdrückliche Freigabe für das namentlich genannte Theme, die zwei weiteren Hinweise und das Sichtbarschalten der Seite abwarten. Vor Publikation Shop, Marke, Produktdaten, Diffs und Warteschlange erneuern. Erst Theme prüfen, dann Seite freigeben und DE/FR öffentlich zurücklesen. Keine echte Bestellung.",
+  "impact": "Unbekannt. Kein Abo oder Kundenfoto. Kein externes Tracking ergänzt."
+}
