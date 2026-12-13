@@ -73,3 +73,11 @@
 - GEPRÜFT · Bis Ende 20.12. nur Instagram 465980155 in Metricool. Zwei heutige Pinterest-Importe separat. 60 UUIDs vom 06.–12.12. ohne Hinweis auf die Tasse. Letzter bestätigter direkter Pin im Ausschnitt 464147873 vom 11.12. um 17.23 Uhr. Die Gesamthistorie ist offen.
 - ENTWURF · Küche & Genuss 1111333714239114040 statt Herrenmode 1111333714239531706. Original Printful 1320, CHF 22.90, 325 ml. Vor einem Termin Einzelabnahme, Rechte für den konkreten Einsatz, Register, Sperrmarker, Reel-Belegung, Board in Metricool und Planung prüfen. Keine Terminierung. Keine neuen Cascade-Dateien in Drive.
 - LOKAL · 21 Tests für den Kalender- und Bildvergleich bestanden. Zwei von sechs Board-Vorschauen zeigen das gleiche Kaffeepressenbild. Ziele offen. Kein Deployment oder Löschen. In a064950 ändert sich nur der Zeitstempel des Vorlaufplans. Alle 112 Plätze liegen vom 19. bis 25. Oktober. Fensterende bleibt der 25.10. um 21 Uhr UTC. Vor jeder Verlängerung Sperren und Kollisionen prüfen. Beim Bausteinset führt CJ zur Verifizierungsseite. Stückzahl ungeklärt.
+
+## R446 · 13.12.2026 um 14.28 Uhr Zürich, Unterkategorien
+
+[Prüfbeleg](UNTERKATEGORIEN-20261213-R446.json) · [Deutsch](https://luxestyle.ch/collections/sub-taschen) · [Französisch](https://luxestyle.ch/fr/collections/sub-taschen)
+
+- LIVE · Auf «Taschen & Rucksäcke» haben Handtaschen, Brusttaschen & Gürteltaschen, Reisegepäck und Kartenetuis die ersten vier Plätze. Rucksäcke stehen nach dem Aufklappen auf Platz 5, zuvor 18. Das zuvor fehlende Feld lux.unterfilter priorisiert fünf vorhandene Ziele. Menü und Theme unverändert.
+- LIVE · Auf sieben französischen Unterseiten je Beschreibung, Seitentitel und Meta-Beschreibung ergänzt. Die jeweils erste Produktkarte hat einen französischen Namen und Bildtext. Die 35 neuen Übersetzungen gelten für die betreffenden Shopify-Objekte. DE und die bisherigen Indexierungsregeln bleiben erhalten.
+- GEPRÜFT · Je Sprache zehn Breiten von 320 bis 1280 px. Alle 22 Ziele ohne Duplikate erhalten. Tastatur bei 390 px geprüft. Lagerfilter und zweite Seite zeigen je 24 Karten. Je Unterseite eine Variante mit Produktfoto, CHF-Preis und aktivem Warenkorbknopf geprüft. Weitere Karten und Produktdetails bleiben separat zu prüfen. Kein Kauf und keine Ausspielung.

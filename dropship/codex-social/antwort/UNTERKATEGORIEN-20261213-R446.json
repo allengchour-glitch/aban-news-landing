@@ -1,0 +1,318 @@
+{
+  "asOf": "2026-12-13T14:28:14+01:00",
+  "run": "R446",
+  "shop": "luxestyle.ch",
+  "shopId": "94368563585",
+  "metricoolIdentity": "6227837",
+  "socialWrite": false,
+  "themeWrite": false,
+  "collectionId": "688563880321",
+  "field": {
+    "id": "gid://shopify/Metafield/213620796916103",
+    "namespace": "lux",
+    "key": "unterfilter",
+    "value": "[\"gid://shopify/Collection/755411386759\",\"gid://shopify/Collection/755413287303\",\"gid://shopify/Collection/689722065281\",\"gid://shopify/Collection/755411616135\",\"gid://shopify/Collection/689027776897\"]",
+    "type": "list.collection_reference",
+    "compareDigest": "855a0a20d99a82763f45bc10ad89e2def8cfcd6e208004d28c6d5363c35c2910"
+  },
+  "priorField": null,
+  "nav": {
+    "de": {
+      "before": [
+        "/collections/damen-handtaschen",
+        "/collections/damen-umhaengetaschen",
+        "/collections/damen-shopper",
+        "/collections/damen-reisetaschen",
+        "/collections/damen-weitere-taschen",
+        "/collections/damen-geldboersen",
+        "/collections/damen-kartenetuis",
+        "/collections/herren-umhaengetaschen",
+        "/collections/herren-brusttaschen",
+        "/collections/herren-aktentaschen",
+        "/collections/herren-handtaschen",
+        "/collections/herren-clutches",
+        "/collections/herren-shopper",
+        "/collections/herren-reisetaschen",
+        "/collections/herren-weitere-taschen",
+        "/collections/herren-geldboersen",
+        "/collections/herren-kartenetuis",
+        "/collections/rucksaecke",
+        "/collections/rucksaecke-spezial-gruppe",
+        "/collections/rucksaecke-material-gruppe",
+        "/collections/kulturbeutel-organizer",
+        "/collections/reisegepaeck"
+      ],
+      "after": [
+        "/collections/damen-handtaschen",
+        "/collections/herren-brusttaschen",
+        "/collections/reisegepaeck",
+        "/collections/damen-kartenetuis",
+        "/collections/rucksaecke",
+        "/collections/damen-umhaengetaschen",
+        "/collections/damen-shopper",
+        "/collections/damen-reisetaschen",
+        "/collections/damen-weitere-taschen",
+        "/collections/damen-geldboersen",
+        "/collections/herren-umhaengetaschen",
+        "/collections/herren-aktentaschen",
+        "/collections/herren-handtaschen",
+        "/collections/herren-clutches",
+        "/collections/herren-shopper",
+        "/collections/herren-reisetaschen",
+        "/collections/herren-weitere-taschen",
+        "/collections/herren-geldboersen",
+        "/collections/herren-kartenetuis",
+        "/collections/rucksaecke-spezial-gruppe",
+        "/collections/rucksaecke-material-gruppe",
+        "/collections/kulturbeutel-organizer"
+      ],
+      "widths": [
+        320,
+        360,
+        390,
+        430,
+        749,
+        750,
+        768,
+        990,
+        1024,
+        1280
+      ],
+      "folded": 4,
+      "expanded": 22,
+      "distinct": 22,
+      "overflow": 0,
+      "productCards": {
+        "page": 24,
+        "filter": 24
+      }
+    },
+    "fr": {
+      "before": [
+        "/fr/collections/damen-handtaschen",
+        "/fr/collections/damen-umhaengetaschen",
+        "/fr/collections/damen-shopper",
+        "/fr/collections/damen-reisetaschen",
+        "/fr/collections/damen-weitere-taschen",
+        "/fr/collections/damen-geldboersen",
+        "/fr/collections/damen-kartenetuis",
+        "/fr/collections/herren-umhaengetaschen",
+        "/fr/collections/herren-brusttaschen",
+        "/fr/collections/herren-aktentaschen",
+        "/fr/collections/herren-handtaschen",
+        "/fr/collections/herren-clutches",
+        "/fr/collections/herren-shopper",
+        "/fr/collections/herren-reisetaschen",
+        "/fr/collections/herren-weitere-taschen",
+        "/fr/collections/herren-geldboersen",
+        "/fr/collections/herren-kartenetuis",
+        "/fr/collections/rucksaecke",
+        "/fr/collections/rucksaecke-spezial-gruppe",
+        "/fr/collections/rucksaecke-material-gruppe",
+        "/fr/collections/kulturbeutel-organizer",
+        "/fr/collections/reisegepaeck"
+      ],
+      "after": [
+        "/fr/collections/damen-handtaschen",
+        "/fr/collections/herren-brusttaschen",
+        "/fr/collections/reisegepaeck",
+        "/fr/collections/damen-kartenetuis",
+        "/fr/collections/rucksaecke",
+        "/fr/collections/damen-umhaengetaschen",
+        "/fr/collections/damen-shopper",
+        "/fr/collections/damen-reisetaschen",
+        "/fr/collections/damen-weitere-taschen",
+        "/fr/collections/damen-geldboersen",
+        "/fr/collections/herren-umhaengetaschen",
+        "/fr/collections/herren-aktentaschen",
+        "/fr/collections/herren-handtaschen",
+        "/fr/collections/herren-clutches",
+        "/fr/collections/herren-shopper",
+        "/fr/collections/herren-reisetaschen",
+        "/fr/collections/herren-weitere-taschen",
+        "/fr/collections/herren-geldboersen",
+        "/fr/collections/herren-kartenetuis",
+        "/fr/collections/rucksaecke-spezial-gruppe",
+        "/fr/collections/rucksaecke-material-gruppe",
+        "/fr/collections/kulturbeutel-organizer"
+      ],
+      "widths": [
+        320,
+        360,
+        390,
+        430,
+        749,
+        750,
+        768,
+        990,
+        1024,
+        1280
+      ],
+      "folded": 4,
+      "expanded": 22,
+      "distinct": 22,
+      "overflow": 0,
+      "productCards": {
+        "page": 24,
+        "filter": 24
+      }
+    }
+  },
+  "translations": [
+    {
+      "collection": "gid://shopify/Collection/755411386759",
+      "handle": "damen-handtaschen",
+      "addedFR": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "product": "gid://shopify/Product/16603738964359",
+      "media": "gid://shopify/MediaImage/77436708356487",
+      "titleFR": "Sac à main en toile cirée à deux anses",
+      "altFR": "Sac à main noir avec deux anses brunes et une bandoulière",
+      "variant": "67790491910535",
+      "priceCHF": "67.90",
+      "tracked": false,
+      "policy": "CONTINUE",
+      "cartButtonDEFR": true,
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "titleTagFR": "\n  Sacs à main pour femme, sacs à anses et sacs Boston | LuxeStyle\n"
+    },
+    {
+      "collection": "gid://shopify/Collection/755684671879",
+      "handle": "laptop-business-rucksaecke",
+      "addedFR": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "product": "gid://shopify/Product/16611627565447",
+      "media": "gid://shopify/MediaImage/77472049201543",
+      "titleFR": "Sac à dos pour ordinateur à coque rigide",
+      "altFR": "Sac à dos noir avec coque avant en relief et logo rouge et blanc",
+      "variant": "67789692961159",
+      "priceCHF": "28.90",
+      "tracked": false,
+      "policy": "CONTINUE",
+      "cartButtonDEFR": true,
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "titleTagFR": "\n  Sacs à dos pour ordinateur et pour le bureau | LuxeStyle CH\n"
+    },
+    {
+      "collection": "gid://shopify/Collection/689722065281",
+      "handle": "reisegepaeck",
+      "addedFR": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "product": "gid://shopify/Product/15493870518657",
+      "media": "gid://shopify/MediaImage/70479300395393",
+      "titleFR": "Sac de voyage et de sport",
+      "altFR": "Sac de voyage noir ouvert sur des vêtements pliés et vues de ses poches latérales",
+      "variant": "56080616096129",
+      "priceCHF": "60.90",
+      "tracked": false,
+      "policy": "CONTINUE",
+      "cartButtonDEFR": true,
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "titleTagFR": "\n  Bagages, valises et sacs de voyage | LuxeStyle CH\n"
+    },
+    {
+      "collection": "gid://shopify/Collection/755392971143",
+      "handle": "kulturbeutel-organizer",
+      "addedFR": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "product": "gid://shopify/Product/16610141438343",
+      "media": "gid://shopify/MediaImage/77468678422919",
+      "titleFR": "Pochette de voyage pour câbles et accessoires",
+      "altFR": "Pochette grise ouverte avec séparateurs et pochette vert olive fermée",
+      "variant": "67642596327815",
+      "priceCHF": "25.90",
+      "tracked": false,
+      "policy": "CONTINUE",
+      "cartButtonDEFR": true,
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "titleTagFR": "\n  Trousses de toilette et organiseurs de valise | LuxeStyle CH\n"
+    },
+    {
+      "collection": "gid://shopify/Collection/755684999559",
+      "handle": "wander-outdoor-rucksaecke",
+      "addedFR": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "product": "gid://shopify/Product/15453897785729",
+      "media": "gid://shopify/MediaImage/69928751923585",
+      "titleFR": "Sac à dos léger de trekking",
+      "altFR": "Sac à dos noir avec cordon élastique à l’avant et détails rouges",
+      "variant": "67789343883655",
+      "priceCHF": "22.90",
+      "tracked": false,
+      "policy": "CONTINUE",
+      "cartButtonDEFR": true,
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "titleTagFR": "\n  Sacs à dos de randonnée et de trekking | LuxeStyle CH\n"
+    },
+    {
+      "collection": "gid://shopify/Collection/755413287303",
+      "handle": "herren-brusttaschen",
+      "addedFR": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "product": "gid://shopify/Product/15454852776321",
+      "media": "gid://shopify/MediaImage/69941377794433",
+      "titleFR": "Sacoche de taille pour moto",
+      "altFR": "Sacoche noire avec ceinture à boucle et sangle de cuisse",
+      "variant": "67789681459591",
+      "priceCHF": "20.90",
+      "tracked": false,
+      "policy": "CONTINUE",
+      "cartButtonDEFR": true,
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "titleTagFR": "\n  Sacs banane et sacs à porter en bandoulière | LuxeStyle CH\n"
+    },
+    {
+      "collection": "gid://shopify/Collection/755411616135",
+      "handle": "damen-kartenetuis",
+      "addedFR": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "product": "gid://shopify/Product/15450829226369",
+      "media": "gid://shopify/MediaImage/69886881595777",
+      "titleFR": "Porte-cartes magnétique avec support pour téléphone",
+      "altFR": "Porte-cartes bleu foncé fixé au dos d’un téléphone bleu",
+      "variant": "55889686495617",
+      "priceCHF": "15.90",
+      "tracked": false,
+      "policy": "CONTINUE",
+      "cartButtonDEFR": true,
+      "robotsFR": [
+        "noindex, follow"
+      ],
+      "titleTagFR": "\n  Étuis et porte-cartes pour femme | LuxeStyle CH\n"
+    }
+  ],
+  "next": "Weitere Produktkarten und Zielseiten in den sieben Unterkategorien stichprobenweise prüfen. Bestehende Indexierungsregeln erhalten."
+}
