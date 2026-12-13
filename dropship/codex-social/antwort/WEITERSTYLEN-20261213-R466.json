@@ -1,0 +1,203 @@
+{
+  "run": "R466",
+  "asOf": "2026-12-13T21:49:12+01:00",
+  "previous": "R465",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "c928dabb40ab3c3141ef37f5f73d2a7a40325822",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Geänderten Mix auf der Seite behalten, weiter kombinieren oder verwerfen. «Zum Look» übernimmt auch eine einzelne Grösse ohne Kauf. Passende Extras direkt aus eingebetteten Kategorien. Bei vollständig geprüften leeren Filterseiten höchstens zwei weitere Seiten lesen.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-filter.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-filter.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit-shop.css": "a5d5797281595cf4da5a4367545ba915b5f163cebbd7e069f49f7f1c620db8cc",
+    "assets/lx-outfit-shop.js": "b46ed5a943f5d7f1b5eec1f9348200a97616f8e82a4e145ab801b949026a4e1a",
+    "assets/lx-outfit.js": "cb5dd2cb143f5dbca7216be35823c79133ce6012961c3c823257bf0898392daf",
+    "assets/lx-outfit-filter.js": "04dfae6d93022e5dd50e51b6455b81631892979bcd7fc6ab7b34c57a8209d547"
+  },
+  "checks": {
+    "htmlSHA256": "50f89877f9ee382ddc4d1af1446781bbbcde063dc8977fe40a15d90851b28173",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "viewports": [
+      "320x568",
+      "390x844"
+    ],
+    "themeSample": 51,
+    "themeCounter": "51+ Extras",
+    "directPickerHTML": [
+      {
+        "name": "ready",
+        "templates": 3,
+        "items": 35,
+        "unique": 38,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "full",
+        "templates": 3,
+        "items": 35,
+        "unique": 38,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "damen-t-shirts",
+        "templates": 3,
+        "items": 70,
+        "unique": 73,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "damen-pullover",
+        "templates": 3,
+        "items": 92,
+        "unique": 95,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      }
+    ],
+    "choice": {
+      "handle": "wollpullover-mit-hohlgewebtem-design-635000",
+      "id": "67814772736391",
+      "price": "27.9",
+      "detail": "Raw Velvet Reis / M · CHF 27.90"
+    },
+    "amount": "CHF 50.80",
+    "publicQueryCount": 4,
+    "templates": 31,
+    "variants": 113,
+    "tests": {
+      "cartUnit": 29,
+      "simulatedCart": 10,
+      "mobileSizeFlows": 16,
+      "mixedCategories": 12,
+      "offlineThreeCollections": 4,
+      "accessoryMix": 4,
+      "variantPages": 20,
+      "keepDraft": 4
+    },
+    "notes": "Lokale Handytests mit synthetischen Daten. Sieben statt drei verschiedene Accessoires aus drei eingebetteten Kollektionen. Bei Filtern Treffer an Position 13 und 25 sowie Stopp bei 403, 429 und unvollständigen Daten geprüft. Separate HTML-Prüfung mit echten Shopdaten. Pullover M und Hose, CHF 50.80. Beim Übernehmen blieb die Grösse erhalten, die Hosenwahl offen. Kein echter Warenkorbtest.",
+    "preserved": true
+  },
+  "shopifyPreview": "DE zeigt 51+ Extras beim Öffnen. In FR zeigt «Garder cette tenue ?» beide Artikel und CHF 43.80. Diagnosecode entfernt. Vier Änderungen im Shopify-Entwurf gespeichert und alle 22 Dateihashes geprüft.",
+  "limits": "Die Auswahl bleibt auf der geöffneten Seite. Keine dauerhafte Speicherung. Die separate HTML-Vorschau lädt zusätzliche Shopartikel über Internet. Keine Zusicherung zur Kaufbarkeit aller Artikel.",
+  "next": "Shopify verlangt die ausdrückliche Zustimmung vor der Veröffentlichung von «LuxeStyle – Startseite 21.11.2026». Bei Freigabe Live-Abgleich wiederholen, Theme veröffentlichen, öffentliche Sichtbarkeit der Helferseite und Einstiegspunkte DE/FR separat prüfen.",
+  "preflight": {
+    "comparison": "13 neue Dateien für den Outfit-Helfer, drei geänderte Einstiege, fünf inhaltsgleiche Dateien. Separat enthält buy-buttons.liquid zwei Produkthinweise, die zu den aktuellen DE/FR-Daten für den Rizinusöl-Wickel und den separaten EU-Netzstecker passen. Keine Änderungen an diesen Hinweisen in R466.",
+    "files": {
+      "assets/lx-outfit-cart.js": "helper",
+      "assets/lx-outfit-filter.js": "helper",
+      "assets/lx-outfit-shop.css": "helper",
+      "assets/lx-outfit-shop.js": "helper",
+      "assets/lx-outfit.css": "helper",
+      "assets/lx-outfit.js": "helper",
+      "blocks/buy-buttons.liquid": "other",
+      "sections/luxe-edit-home.liquid": "entry",
+      "sections/lx-collection-welten.liquid": "entry",
+      "sections/lx-outfit-filter.liquid": "helper",
+      "sections/lx-outfit-shop.liquid": "helper",
+      "sections/lx-outfit.liquid": "helper",
+      "snippets/cart-summary.liquid": "unchanged",
+      "snippets/lx-atelier-start.liquid": "helper",
+      "snippets/lx-outfit-row.liquid": "helper",
+      "snippets/lx-outfit-start.liquid": "helper",
+      "templates/collection.lxbewegt.json": "unchanged",
+      "templates/collection.lxkopf.json": "unchanged",
+      "templates/index.json": "entry",
+      "templates/page.outfit-helfer.json": "helper",
+      "templates/product.json": "unchanged",
+      "templates/product.lxszene.json": "unchanged"
+    },
+    "draftHashes": {
+      "assets/lx-outfit-cart.js": "c82804ce5c76748eb59d89d4cb966489877f2dd3806aad1e2263d4bce8a85b83",
+      "assets/lx-outfit-filter.js": "04dfae6d93022e5dd50e51b6455b81631892979bcd7fc6ab7b34c57a8209d547",
+      "assets/lx-outfit-shop.css": "a5d5797281595cf4da5a4367545ba915b5f163cebbd7e069f49f7f1c620db8cc",
+      "assets/lx-outfit-shop.js": "b46ed5a943f5d7f1b5eec1f9348200a97616f8e82a4e145ab801b949026a4e1a",
+      "assets/lx-outfit.css": "c4987b66b05264c2dbfbf472d12437569f457f5ebbeceb93aa541869fbd47875",
+      "assets/lx-outfit.js": "cb5dd2cb143f5dbca7216be35823c79133ce6012961c3c823257bf0898392daf",
+      "blocks/buy-buttons.liquid": "89503410a80c6d756d98b69e76f18e152e11c77ad32effd509a05bd40204e91e",
+      "sections/luxe-edit-home.liquid": "8ab902b59f840e885a2ebb66d85a0cd89d4ff25ffb5f899aa1941a90dc679d1f",
+      "sections/lx-collection-welten.liquid": "e534e504dc790578097bf8fd7e79dcd2bf1c452cf0ce6098b26d8b37bdee5de7",
+      "sections/lx-outfit-filter.liquid": "dd6be22eb467ce47646bdcc81cd6681ace529bee88c173d80f2016422e4d3361",
+      "sections/lx-outfit-shop.liquid": "d0b5cc00463bd430b3cfe37428d45828a1f9f684e84c38c59618046d8ed29873",
+      "sections/lx-outfit.liquid": "0b294ebd51d4b7fde5e4568e4a76755ebac2155c445de5ac3e0c84def590f772",
+      "snippets/cart-summary.liquid": "200e90b7f2696548e8a3819aac012c720cb048ad6e782eea96043b2fe6771a04",
+      "snippets/lx-atelier-start.liquid": "030d43e7d08515ed57d8f01e2f94b43461b9699c9c528c6aa55ff82da87682e9",
+      "snippets/lx-outfit-row.liquid": "c823ca969cab31fa5bb5e28502797be6340c1c3a0255f87425d2667ee978bab7",
+      "snippets/lx-outfit-start.liquid": "5cc2278cf2f10d06933b893d9886c9500154447b303baa1752650405601b25ab",
+      "templates/collection.lxbewegt.json": "9c38d1dbf115c10c21bf2668d21e46631da88c597b8efc7411e6a13810ba68b4",
+      "templates/collection.lxkopf.json": "fcc0b4b19e2632a89cd416d8b68b13164f9d5f4bb1247397a3d3175c9b3236e1",
+      "templates/index.json": "0191bfe19a4f76506ae0de13216ec6738e610c7abce5ad5908b50aa2aadf398c",
+      "templates/page.outfit-helfer.json": "35d9685a7fdff9a585d798d0ee4e884c2825b4785eb94d336d50b05dbc6919ef",
+      "templates/product.json": "8408935b3fd91d495ff079a1b707735b49cb9d91d6b8d74628c6411dfe60c8f7",
+      "templates/product.lxszene.json": "1d357782ab8a757cbb8c09655e138cc559024f5255ab8475495ff0185d103707"
+    },
+    "productReadback": {
+      "store": "luxestyle.ch",
+      "oil": {
+        "handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
+        "status": "ACTIVE",
+        "de": [
+          true,
+          true
+        ],
+        "fr": [
+          true,
+          true
+        ],
+        "outdated": false
+      },
+      "plug": {
+        "id": "gid://shopify/ProductVariant/55881569206657",
+        "title": "Nur Netzstecker A (EU) – ohne Lampe",
+        "price": "14.90",
+        "product": {
+          "id": "gid://shopify/Product/15449407521153",
+          "status": "ACTIVE",
+          "handle": "intelligente-led-lampe-567488"
+        },
+        "selectedOptions": [
+          {
+            "value": "Nur Netzstecker A (EU) – ohne Lampe",
+            "optionValue": {
+              "id": "gid://shopify/ProductOptionValue/12034197291393",
+              "translations": [
+                {
+                  "key": "name",
+                  "value": "Adaptateur secteur A (UE) seul – sans lampe",
+                  "outdated": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
