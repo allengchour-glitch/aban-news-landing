@@ -49,7 +49,24 @@ def claude(text, key, post=None):
         return post(req)
     with urllib.request.urlopen(req, timeout=120) as r:
         d = json.loads(r.read())
-    return "".join(b.get("text", "") for b in d.get("content", []) if b.get("type") == "text")
+    text, befund = text_aus(d)
+    if befund:
+        print(befund)
+    return text
+
+
+def text_aus(d):
+    """Text der Antwort und, wenn er keinen JSON-Block trägt, eine Zeile Befund für das Protokoll.
+    10.12.2026: zwei Versuche endeten mit «kein JSON», im Protokoll stand nichts über die Antwort selbst."""
+    teile = d.get("content", []) if isinstance(d, dict) else []
+    text = "".join(b.get("text", "") for b in teile if isinstance(b, dict) and b.get("type") == "text")
+    if "{" in text and "}" in text:
+        return text, ""
+    arten = ",".join(str(b.get("type")) for b in teile if isinstance(b, dict)) or "keine"
+    nutzung = d.get("usage", {}).get("output_tokens") if isinstance(d, dict) and isinstance(d.get("usage"), dict) else None
+    kopf = " ".join(text.split())[:120]
+    stop = d.get("stop_reason") if isinstance(d, dict) else None
+    return text, f"Antwort ohne JSON: stop_reason={stop}, Blöcke={arten}, Ausgabe-Tokens={nutzung}, Länge={len(text)}, Anfang={kopf!r}"
 
 
 def lesen(roh):

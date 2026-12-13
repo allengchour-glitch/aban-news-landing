@@ -96,8 +96,10 @@ const jeAbfrage = [];
 for (const QUERY of QUERIES) {
  let cursor = null, nQ = 0, vorher = items.length;
  while (nQ < SCAN) {
+  // 12.12.2026: «Throttled» nach 6 Versuchen (rund 46 s) liess den Tageslauf rot enden und den Feed des Tages ausfallen
+  // (neben dem Feed liefen andere Shop-Läufe). 9 Versuche, jede Pause höchstens 30 s: rund 150 s Geduld.
   const daten = await shopifyGql(SHOP, API, TOKEN, SEITE,
-    { q: QUERY, after: cursor, sort: SORT, rev: REVERSE });
+    { q: QUERY, after: cursor, sort: SORT, rev: REVERSE }, { versuche: 9, maxWarteMs: 30000 });
   const p = daten?.products;
   if (!p) { console.log(`ABBRUCH: keine Produktdaten · ${JSON.stringify(daten).slice(0, 200)}`); process.exit(1); }
   for (const e of p.edges) {
