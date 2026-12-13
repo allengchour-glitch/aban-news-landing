@@ -1,3 +1,7 @@
+# R452 · Outfit-Helfer auf dem Handy, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Geprüfter Mobilentwurf und Dateihashes](https://github.com/allengchour-glitch/aban-news-landing/blob/34b0396a0854ad18c1ca03a3b332b07887582f08/dropship/codex-social/antwort/MOBIL-ATELIER-20261213-R452.json). Preise und Grössen pro Teil zentral wählen. 16 Dateien warten auf Freigabe. Vor dem Livegang Hinweise zu Netzstecker und Wickel abgleichen, Theme und Seite getrennt prüfen. Auf kleinen Geräten bis unter die Fotos scrollen und Cookie-Hinweis einbeziehen.
+
 # R451 · Startseite und Outfit-Helfer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Vier Einstiege in den Helfer und Prüfsummen](https://github.com/allengchour-glitch/aban-news-landing/blob/a9f7894b493cd67992ad75916eef1cdfd1b7432f/dropship/codex-social/antwort/ATELIER-STARTSEITE-20261213-R451.json). Auftrag zur Hervorhebung im Entwurf umgesetzt. Keine Publikation. Die Seite bleibt verborgen. Vor einer Freigabe alle 16 Dateien abgleichen, dann Theme und Seite getrennt prüfen. Ältere Netzstecker- und Wickelhinweise beachten.

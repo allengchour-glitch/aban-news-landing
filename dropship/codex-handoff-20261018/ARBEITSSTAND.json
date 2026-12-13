@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 451,
-  "updatedAt": "2026-12-13T15:18:41Z",
+  "revision": 452,
+  "updatedAt": "2026-12-13T16:16:56Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91815,5 +91815,26 @@
     "variantsChecked": 32,
     "metricoolWrite": false,
     "next": "Freigabe zum erweiterten Theme abwarten. Vor Publikation 16 vorgemerkte Dateien frisch vergleichen, einschliesslich der weiteren Hinweise in blocks/buy-buttons.liquid. Kein force. Erst Theme prüfen, dann Seite freischalten, alle DE/FR-Einstiege öffentlich zurücklesen."
+  },
+  "addendum452": {
+    "run": "R452",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T16:16:56Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/34b0396a0854ad18c1ca03a3b332b07887582f08/dropship/codex-social/antwort/MOBIL-ATELIER-20261213-R452.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "c213cb279d9400170de77dc97dfc3e5be5fb881b",
+    "themePublished": false,
+    "products": 2,
+    "variantsChecked": 9,
+    "mobileViews": 112,
+    "dialogFlows": 24,
+    "metricoolWrite": false,
+    "next": "Erst nach Freigabe des benannten Themes die 16 vorgemerkten Dateien einschliesslich der älteren Hinweise zu Wickel und Netzstecker abgleichen. Theme und Seite getrennt veröffentlichen und die öffentlichen Wege DE und FR prüfen."
   }
 }
