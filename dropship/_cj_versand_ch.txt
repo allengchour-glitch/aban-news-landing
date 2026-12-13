@@ -2723,3 +2723,5 @@ gid://shopify/Product/15496384184705	ok	Kabelloses Mini-Ladegerät, magnetisch, 
 gid://shopify/Product/16800045924743	ok	LED-Nagellampe 64 W mit Akku kabellos
 gid://shopify/Product/16800051724679	ok	OBD-Diagnosegerät für Autobatterie
 gid://shopify/Product/15503132164481	nicht-versendbar	Öl-elektrischer Hybrid-Feuerzeug
+gid://shopify/Product/15522243707265	ok	Nano Hydrating Mist Sprayer für zuhause
+gid://shopify/Product/15523850486145	ok	Bambus-Strickjacke: wasserabweisend, öl- & fleckenresistent
