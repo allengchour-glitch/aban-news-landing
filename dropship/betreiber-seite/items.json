@@ -17,19 +17,6 @@
           "danach": "Die Sitzung prüft in Google Ads, ob die Aktion «Kauf» Daten bekommt."
         },
         {
-          "id": "schmuckzone_lizenz",
-          "titel": "Schmuckzone: Daten-Link holen, sobald freigeschaltet",
-          "dauer": "3 Min.",
-          "art": "klick",
-          "warum": "csv4you-Konto steht (13.12.). Nach Zahlungseingang schaltet GALLAY die Schmuck-Dateien frei (Mail kommt). Der Tarif «Free» (25 Produkte) betrifft nur die Verwaltung in csv4you – die Dateien lade ich selbst und lege die Produkte direkt im Shop an.",
-          "schritte": [
-            "Nach der Freischalt-Mail: app.csv4you.com → Datenpool → Universaldateien.",
-            "Bei «Modeschmuck DE» und bei der «Bestandsdatei» den Download-Link kopieren (Rechtsklick → Link kopieren) und mir beide Links in den Chat schicken."
-          ],
-          "einfuege": [],
-          "danach": "Mit den festen Links lade ich die Daten selbst nach (Bestand stündlich) und importiere nur Modeschmuck."
-        },
-        {
           "id": "index_heute",
           "dynamisch": "index",
           "titel": "Google-Index: Seiten beantragen (heute)",

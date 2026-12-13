@@ -12,3 +12,8 @@
 - **Produktdaten:** CSV über csv4you.com, Bilder gegen einmalige Gebühr (Bilderservice).
 - **Urteil der Sitzung (13.12.):** Lohnt sich nur für Modeschmuck bis EUR 30 Einkauf mit Warenpost (EUR 6.60), Verkauf am besten ≤ CHF 60. Die Vorkasse je Bestellung bremst (Bank-Schritt). Kein Massenimport, bevor die Einkaufspreise nach dem Login und die Kosten für CSV/Bilder bekannt sind.
 - **Nächster Schritt (nur auf Betreiber-Wort):** Einkaufspreise prüfen, ein Probe-Sortiment von 20–30 Modeschmuck-Artikeln, eine Testbestellung an die eigene Adresse (laut GALLAY erlaubt).
+
+## Automatik (Betreiber 13.12.: «ich will nichts machen»)
+- csv4you-Konto vom Betreiber angelegt (Test bis 27.12., dann Free — egal, Dateien werden direkt geladen).
+- Zugang csv4you: per «Passwort vergessen» an info@luxestyle.ch selbst setzen (Zoho), nur in /tmp halten.
+- Einziger Betreiber-Schritt, der bleibt: Vorkasse-Überweisung je GALLAY-Bestellung (Push).
