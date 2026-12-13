@@ -4995,3 +4995,5 @@ gid://shopify/Product/16798897013127	Farbe	1
 gid://shopify/Product/16798899798407	Farbe	1
 gid://shopify/Product/16798920245639	Farbe	1
 gid://shopify/Product/16798921228679	Farbe	3
+gid://shopify/Product/16798921490823	Farbe	1
+gid://shopify/Product/16798924636551	Farbe	1

@@ -26556,3 +26556,5 @@ gid://shopify/Product/16798920245639	Farbe	gid://shopify/ProductOptionValue/6017
 gid://shopify/Product/16798921228679	Farbe	gid://shopify/ProductOptionValue/60174080213383	Black leopard print	Schwarz Leopardenmuster	2026-12-13T07:49Z
 gid://shopify/Product/16798921228679	Farbe	gid://shopify/ProductOptionValue/60174080246151	Khaki leopard print	Khaki Leopardenmuster	2026-12-13T07:49Z
 gid://shopify/Product/16798921228679	Farbe	gid://shopify/ProductOptionValue/60174080278919	Black white flowers	Schwarz-Weiss geblümt	2026-12-13T07:49Z
+gid://shopify/Product/16798921490823	Farbe	gid://shopify/ProductOptionValue/60174081130887	Gray-XXXXL	Grau-XXXXL	2026-12-13T07:50Z
+gid://shopify/Product/16798924636551	Farbe	gid://shopify/ProductOptionValue/60174095679879	Light Apricot	Hellaprikose	2026-12-13T07:50Z
