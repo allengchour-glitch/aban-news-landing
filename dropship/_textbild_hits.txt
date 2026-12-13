@@ -20702,3 +20702,13 @@ gid://shopify/Product/16798289920391	87->3	Sofakissen mit Jacquard-Muster · 45 
 gid://shopify/Product/16798291329415	12->0	Armband mit Zirkonia-Reihe, 925 Silber
 gid://shopify/Product/16798299292039	139->0	Strandkleid mit Cut-outs, schulterfrei
 gid://shopify/Product/16798300602759	16->0	9-teiliges Küchenutensilien-Set mit Kunststoffgriff
+gid://shopify/Product/16798303322503	65->0	Langarmshirt mit Reissverschlusskragen
+gid://shopify/Product/16798303617415	127->0	Gothic-Plaid-Minirock mit A-Linie
+gid://shopify/Product/16798303781255	8->0	Drei rosa Gänseblümchen-Ringe 925 Silber
+gid://shopify/Product/16798304829831	147->0	Maxikleid aus Perlen-Chiffon, einfarbig
+gid://shopify/Product/16798305845639	21->2	Kleid mit V-Ausschnitt und Knotendetail
+gid://shopify/Product/16798305911175	11->0	Kaffeebereiter aus Edelstahl, 70 × 273 mm
+gid://shopify/Product/16798306861447	15->0	Langarmshirt mit Perlenknopf und Print
+gid://shopify/Product/16798307156359	24->0	Sportflasche aus Tritan, Trinkflasche
+gid://shopify/Product/16798307713415	142->0	Langarmshirt aus Baumwolle, gewaschen
+gid://shopify/Product/16798308303239	40->0	Tunesische Häkelnadeln-Set mit Zubehör
