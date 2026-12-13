@@ -1,0 +1,73 @@
+{
+  "run": "R453",
+  "asOf": "2026-12-13T17:28:18+01:00",
+  "previous": "R452",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "95016b8dc459cf5d9d5c7ecefae13d4cde1b5130",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Galerie mit Zoom, Grössenpreisen und Budgethinweisen für den Outfit-Helfer in DE und FR.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit.css": "c4987b66b05264c2dbfbf472d12437569f457f5ebbeceb93aa541869fbd47875",
+    "assets/lx-outfit.js": "d2fa9c7bb23e05c11c7082108b898a81460acb6b8f74d7d459d0870df7175cdb"
+  },
+  "shopifyPreview": [
+    "DE und FR mobil, FR Desktop. Alternative Vorlage auf der bestehenden Seite schmuck-outfit-kombinieren. Erste DE-Aufnahme ohne geladene Zubehörfotos, alle drei Bilder bei der Gegenprobe DE und FR sichtbar."
+  ],
+  "variantCheck": [
+    {
+      "productId": "15516217901441",
+      "variantId": "67801611370887",
+      "priceCHF": "33.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16656725311879",
+      "variantId": "67801714164103",
+      "priceCHF": "22.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    }
+  ],
+  "localChecks": {
+    "mobileViews": 112,
+    "dialogFlows": 24,
+    "photoFlows": 24,
+    "photoScreens": 24,
+    "cartMocks": 19,
+    "cartUnitTests": 29,
+    "startTransitions": 8,
+    "budgetAndLockedPiecesDEFR": 6,
+    "pan": "Maus und Touch, Wechsel der Fotokarte und Verschieben im Zoom geprüft",
+    "limitations": "Lokal in Chromium. Keine physischen Mobilgeräte und kein echter Warenkorbeintrag. Die Shopseite bleibt verborgen."
+  },
+  "next": "Vor Publikation Zustimmung zum benannten Theme beachten und alle 16 Dateien frisch vergleichen. Danach die beiden Sprachwege und die Galerie anhand der Produkte prüfen."
+}
