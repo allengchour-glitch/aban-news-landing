@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 459,
-  "updatedAt": "2026-12-13T18:59:09Z",
+  "revision": 460,
+  "updatedAt": "2026-12-13T19:15:04Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91979,6 +91979,27 @@
     "pagePublished": false,
     "themeCommit": "91ba1fbf9f4534b56c4081405b6d890e254e6080",
     "themePublished": false,
+    "comparisonRuns": 8,
+    "catalogExampleVariant": "67790428668295",
+    "maxPieces": 5,
+    "metricoolWrite": false,
+    "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+  },
+  "addendum460": {
+    "run": "R460",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T19:15:04Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/f0a7c77377d899a0fc6eaa00e3d1f1542f9c3d47/dropship/codex-social/antwort/GROESSEN-20261213-R460.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "21a4342e9bfd61afcc2e2ff4a242147f7d1ff723",
+    "themePublished": false,
+    "sizeChecks": 6,
     "comparisonRuns": 8,
     "catalogExampleVariant": "67790428668295",
     "maxPieces": 5,

@@ -1,3 +1,7 @@
+# R460 · Grössen im Mixer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f0a7c77377d899a0fc6eaa00e3d1f1542f9c3d47/dropship/codex-social/antwort/GROESSEN-20261213-R460.json). Grösse, Armbandlänge und abweichende Variantenpreise im Mixer wählbar. Im Vergleich sind offene und gewählte Grössen getrennt, auch bei gleichem Preis. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
+
 # R459 · Looks im Mixer vergleichen, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/56871395c8471b5d661d278f702ba8848cd0ab6d/dropship/codex-social/antwort/STILVERGLEICH-20261213-R459.json). Zwei Looks im offenen Mixer vergleichen und Teile einzeln übernehmen. Händler-Vorschau mit gleicher Kette in beiden Looks getestet. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
