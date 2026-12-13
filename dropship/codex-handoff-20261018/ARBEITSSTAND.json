@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 434,
-  "updatedAt": "2026-12-13T06:09:12Z",
+  "revision": 435,
+  "updatedAt": "2026-12-13T06:30:16Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91398,5 +91398,36 @@
     "verifiedCowVariant": "67667348160903",
     "pinLinkCheckDeployed": false,
     "nextStep": "DE-Freigabe für zwei Hemden offen. Belege für Bildnutzung und Historie prüfen. Kein zweiter Publisher."
+  },
+  "addendum435": {
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T06:30:16Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/057f06510b6cbb5f5ea213a4a93dfb8f7c91ac24/dropship/codex-social/antwort/BIO-20261213-R435.json",
+    "taskIds": [
+      "SEO-KAUFWEG",
+      "LUXE_AUTONOM_1212",
+      "SOCIAL_WACHSTUM_1212"
+    ],
+    "manual": true,
+    "pinterestDailyReused": "R434",
+    "collection": "756379189639",
+    "before": 49,
+    "after": 52,
+    "existingRelativeOrderPreserved": true,
+    "newPositions": {
+      "16789069300103": 3,
+      "16742282428807": 4,
+      "15525498814849": 7
+    },
+    "checkedPaths": 12,
+    "productsWithFrenchAdditions": 4,
+    "frAdded": 56,
+    "verifiedVariants": 11,
+    "fromInstagram": 15,
+    "matchedBefore": 1,
+    "matchedAfter": 4,
+    "missing": 11,
+    "newPublicationsByCodex": 0,
+    "nextStep": "Mini-Getränkekühler gegen den beworbenen Preis und die richtige Variante abgleichen. Keine Werbung für ungeklärte Mützenfarben oder gesperrten Fusswärmer."
   }
 }

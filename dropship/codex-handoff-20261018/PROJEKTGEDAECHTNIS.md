@@ -1,3 +1,8 @@
+# R435 · Social-Kaufwege, 13.12.2026
+
+- **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Belege](https://github.com/allengchour-glitch/aban-news-landing/blob/057f06510b6cbb5f5ea213a4a93dfb8f7c91ac24/dropship/codex-social/antwort/BIO-20261213-R435.json). Manuelle Kollektion 756379189639 mit 52 Produkten. Die vier Einstiege zeigen Wasserhahn-Adapter, LED-Band und Luvo auf Platz 3, 4 und 7. Zwölf öffentliche Pfade geprüft. Die bisherige Reihenfolge und der Link zur rosa Bürste bleiben erhalten. Live 56 FR-Ergänzungen, DE unverändert.
+- **SOCIAL_WACHSTUM_1212** · Daten aus R434 verwendet. Pinterest heute nicht doppelt abfragen. 15 Importe führen weiter zu Instagram. 11 Produktpfade fehlen im Regal. Als Nächstes den Mini-Getränkekühler mit 12 Varianten und mehreren Preisen gegen das beworbene Modell prüfen. Keine pauschale Aufnahme. Die Mütze braucht Belege für zwei Lieferfarben und das Material. Bei Fusswärmer rueckhol-0907 beachten. Beim Wasserhahn-Adapter 16789069300103 widersprechen sich Text und Grafik zur Laufzeit. Anderes Produkt als in R432. Die bisherigen Freigabeanfragen sind davon unabhängig.
+
 # R434 · Pinterest, 13.12.2026
 
 - **SOCIAL_WACHSTUM_1212 / LUXE_AUTONOM_1212** · [Zielprüfung und Entwürfe](https://github.com/allengchour-glitch/aban-news-landing/blob/9f3d195388044eaa995918ba2a57a63cbbf179c8/dropship/codex-social/antwort/PINTEREST-20261213-R434.md). Pinterest-Tagesdaten bereits gelesen. Bei den drei Direkt-Pins kein positiver Impressionsnenner im Einzelabruf. Übrige Tagesprüfungen des regulären Laufs davon unberührt. 15 zusätzliche Instagram-Importe im Motivabgleich berücksichtigen. Kein leerer Planer als Nachweis fehlender Historie.

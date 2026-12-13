@@ -5007,3 +5007,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Vorbereitung | Zwei Pin-Entwürfe und lokalen Zieltest mit 18 Negativfällen an Claude übergeben. | Bildrechte und Verlauf je Master offen. Kein Deployment, keine neue Planung. Kenntnisnahme unbekannt. |
 
 [LUXESTYLE_R434_PINTEREST_20261213]
+
+### R435 · Bio-Regal vor dem Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shopify | [Drei fehlende Produkte](https://github.com/allengchour-glitch/aban-news-landing/blob/057f06510b6cbb5f5ea213a4a93dfb8f7c91ac24/dropship/codex-social/antwort/BIO-20261213-R435.json) in der Bio-Kollektion ergänzt und nur diese eingeordnet. | 52 Artikel. Wasserhahn-Adapter 3, LED-Lichtband 4, Luvo 7. Bisherige 49 in gleicher Reihenfolge. Vier Einstiege in DE und FR, alle zwölf Wege bis zum aktivierten Kaufknopf öffentlich bestätigt. |
+| Französisch | 56 neue FR-Angaben auf vier Seiten ergänzt und zurückgelesen. 11 Varianten geprüft. | Luvo-Farblinks und Mütze in Anthrazit bestätigt. Zwei Farben der Mütze auf FR als ungeklärt markiert. Lieferfarben und Akkulaufzeit des Wasserhahn-Adapters offen. Keine DE-Texte überschrieben. |
+| Pinterest | Vorhandene 15 Instagram-Importe mit den Produktpfaden abgeglichen. Sechs lokale Gegenproben. | Nun 4 statt 1 der Artikel im Bio-Regal. 11 fehlen. Mütze und Fusswärmer ausgelassen. Keine neuen Pins, keine neuen Kennzahlabfragen, kein Deployment. |
+
+[LUXESTYLE_R435_BIO_20261213]
