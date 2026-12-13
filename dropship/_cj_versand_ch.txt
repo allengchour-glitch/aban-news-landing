@@ -2725,3 +2725,48 @@ gid://shopify/Product/16800051724679	ok	OBD-Diagnosegerät für Autobatterie
 gid://shopify/Product/15503132164481	nicht-versendbar	Öl-elektrischer Hybrid-Feuerzeug
 gid://shopify/Product/15522243707265	ok	Nano Hydrating Mist Sprayer für zuhause
 gid://shopify/Product/15523850486145	ok	Bambus-Strickjacke: wasserabweisend, öl- & fleckenresistent
+gid://shopify/Product/16767427543431	ok	Selbstschutz-Set mit Spray & Alarm
+gid://shopify/Product/16778184720775	ok	Brettspiel: Holz-Magnet-Schachspiel
+gid://shopify/Product/15412306772353	ok	Reise-Schallzahnbürste – 4 Modi, Magnetschwebe-Motor, antibakterielle Box
+gid://shopify/Product/15448826970497	nicht-versendbar	Langanhaltendes Unisex Parfum mit natürlichen Inhaltsstoffen
+gid://shopify/Product/15448890769793	ok	Walkie-Talkie mit Frequenz-Scanning
+gid://shopify/Product/15449120899457	nicht-versendbar	Magnetische Vorhang-Raffhalter mit Blumenmuster (2er-Set)
+gid://shopify/Product/15449426428289	ok	4-in-1 Magnethalter mit RGB-Licht für iPhone & AirPods
+gid://shopify/Product/15449447235969	ok	Magnetische Moskitoschutztür ohne Bohren, hundefreundlich
+gid://shopify/Product/15449492160897	ok	Edle Schmuckbox mit Magnetverschluss
+gid://shopify/Product/15480632344961	ok	Kabelloses Mini-Mikrofon mit Magnetclip
+gid://shopify/Product/15490873196929	ok	Maniküre 3D Spray Paint Gel – 12 Farben Set
+gid://shopify/Product/15495125795201	ok	VR-Brillen Controller Magnetische Ladestation
+gid://shopify/Product/15495237173633	ok	Moocare Aromatherapie-Öl (20 Stk.)
+gid://shopify/Product/15495319814529	ok	Keramik-Lockenstab mit Flüssigkristall-Display
+gid://shopify/Product/15496379924865	ok	Magnetische Stahlbanduhr für Herren
+gid://shopify/Product/15496435663233	ok	Kreative Magnet-Schwebeuhr
+gid://shopify/Product/15502130774401	ok	Multifunktionales magnetisches 3-in-1 Wireless Ladegerät
+gid://shopify/Product/15508548256129	ok	Ätherisches Blumenkleid für Damen
+gid://shopify/Product/15523921101185	ok	Umhängetasche mit Magnetverschluss
+gid://shopify/Product/15524359405953	ok	Smartarmband mit TFT-Display, magnetische Aufladung
+gid://shopify/Product/16608486883719	ok	Gas-Schweissgerät Set mit 14 Teilen
+gid://shopify/Product/15447867588993	ok	3-in-1 Faltbarer Magnetischer Wireless Charger
+gid://shopify/Product/15448824250753	nicht-versendbar	Brustpump-Spray für Stillzeit
+gid://shopify/Product/15481799278977	nicht-versendbar	Magnetischer Wireless-Ladegerät
+gid://shopify/Product/15493366612353	ok	Magnetisches Wireless Auto-Ladegerät für iPhone
+gid://shopify/Product/15493706383745	ok	Ätherische Öle für Diffusor (14er-Set)
+gid://shopify/Product/15495104004481	ok	Magnetischer Kaffeepulver-Portionierer
+gid://shopify/Product/15495321158017	ok	Kabelloses 18W Spiegel-Ladegerät mit Magnet
+gid://shopify/Product/15496427864449	nicht-versendbar	Geschenkset: Quarzuhr, Portemonnaie & Parfum
+gid://shopify/Product/15500280562049	ok	Magnetischer Ladestand
+gid://shopify/Product/15500909904257	ok	Magnetischer Messerhalter aus Bambus
+gid://shopify/Product/15509377876353	ok	USB Spray Luftbefeuchter
+gid://shopify/Product/15520406602113	ok	Magnetische Motorrad-Tanktasche für Navigation
+gid://shopify/Product/16603617755527	ok	Aromatherapie-Öl im Kristallfläschchen
+gid://shopify/Product/16738685878663	ok	Kartenbeutel mit Magnetverschluss
+gid://shopify/Product/15449120571777	ok	Magnetischer Türvorhang aus EVA-Spitze, Schwarz
+gid://shopify/Product/15449425543553	ok	Kabellose Ladetischlampe mit Magnetfliegentechnik
+gid://shopify/Product/15500281381249	ok	2-in-1 Magnetisches Wireless-Ladegerät für Apple Watch
+gid://shopify/Product/15500912787841	ok	Nano Spray Wasserauffüller
+gid://shopify/Product/15509344780673	ok	Magnetisches Gewürzregal
+gid://shopify/Product/15509386133889	ok	Magnetischer Futterspender für Frostfutter
+gid://shopify/Product/15518700044673	ok	Magnetisches kabelloses Ladegerät für Handy
+gid://shopify/Product/15522116403585	ok	Magnetische Quarzuhr mit Edelstahlarmband
+gid://shopify/Product/15524878483841	ok	Kleine Umhängetasche mit Magnetverschluss
+gid://shopify/Product/15525509497217	ok	Schlüsselanhänger-Taschenlampe mit Magnet
