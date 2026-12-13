@@ -6599,3 +6599,4 @@ m2-smartwatch-mit-farbdisplay-1304d3	gesetzt-4
 smartwatch-mit-dual-zeitzonenanzeige-edb429	gesetzt-3
 wasserdichte-sportuhr-mit-pulsmesser-c7a2bb	gesetzt-3
 handgeflochtenes-armband-fur-apple-watch-d6f389	gesetzt-1
+x300-h1-smartwatch-mit-runddisplay-78f790	gesetzt-3
