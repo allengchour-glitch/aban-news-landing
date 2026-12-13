@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-11 18:07 UTC
+# Füllmenge fehlt — Stand 2026-12-13 05:46 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 149 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 148 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -81,7 +81,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [24k Roségold Elixir Make-up Öl](https://luxestyle.ch/products/24k-rosegold-elixir-make-up-ol-56a538) | — | nichts lesbar | 0.5 @ 68891925332.png |
 | [Orangen Enzym Peeling Gel](https://luxestyle.ch/products/orangen-enzym-peeling-gel-603300) | — | nichts lesbar |  |
 | [Intelligenter Ohrreiniger für zuhause](https://luxestyle.ch/products/intelligenter-ohrreiniger-fur-zuhause-629200) | — | nichts lesbar |  |
-| [Mildes Haarentfernungsspray](https://luxestyle.ch/products/mildes-haarentfernungsspray-636000) | — | nichts lesbar |  |
 | [Wasserfestes Augenbrauen-Gel](https://luxestyle.ch/products/wasserfestes-augenbrauen-gel-620900) | — | nichts lesbar |  |
 | [Ohrkanal-Trockner und -Reiniger](https://luxestyle.ch/products/ohrkanal-trockner-und-reiniger-628100) | — | nichts lesbar |  |
 | [Männer-Hautcreme](https://luxestyle.ch/products/manner-hautcreme-627300) | — | nichts lesbar |  |

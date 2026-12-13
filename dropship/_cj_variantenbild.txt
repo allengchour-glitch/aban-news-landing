@@ -10866,3 +10866,9 @@ gid://shopify/Product/15492303913345	zugeordnet	40	Chunky-Heel Boots mit Seitenr
 gid://shopify/Product/15492304011649	zugeordnet	12	Franzoesische Sandalen
 gid://shopify/Product/15492304077185	zugeordnet	16	Vintage Western Boots mit Stickerei
 gid://shopify/Product/15492305092993	zugeordnet	30	Atmungsaktive Herren Casual Mesh Schuhe
+gid://shopify/Product/15492305322369	zugeordnet	12	Vielseitige Vintage Casual Herrenschuhe
+gid://shopify/Product/15492305650049	zugeordnet	24	Retro Casual Halbschuhe für Herren
+gid://shopify/Product/15492305879425	zugeordnet	18	Retro-Sneaker für Herren – Bequem und Atmungsaktiv
+gid://shopify/Product/15492306141569	zugeordnet	24	Herren Sneaker mit atmungsaktivem Mesh und Plateausohle
+gid://shopify/Product/15492309647745	zugeordnet	27	Modische Mesh Sportschuhe für Herren
+gid://shopify/Product/15492310270337	zugeordnet	30	Atmungsaktive Herren-Sneakers für Alltag & Freizeit
