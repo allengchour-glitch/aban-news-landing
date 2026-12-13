@@ -33,6 +33,12 @@ TITEL = [  # (productType oder None, Muster, Tags)
  ('Nageldesign', W(r'nagelsticker|nail[- ]?art'), ['sort-nagelsticker-nail-art']),
  ('Büro & Home Office', W(r'laptop|tastatur|\bmaus\b|monitor|heftger|notizbuch|schul|ordner|stift|papier|schreib'), ['sort-buero', 'kat-buero']),
 ]
+# Geprüfte Regeln aus Workflow wf_daaf43d8-7a5 (13.12.2026): Präzision >=0.9, Stütze >=8 im Altbestand, unabhängig nachgerechnet
+try:
+    for _ty, _m, _t in json.load(open(__file__.rsplit('/',1)[0] + '/sort_tags_regeln.json')):
+        TITEL.append((_ty, re.compile(_m, re.I), _t))
+except FileNotFoundError:
+    pass
 # Fallen (9b): kein Tier-Tag für Menschen-Ware mit Tiermotiv
 NICHT = W(r'\b(motiv|print|aufdruck|druck|t-?shirt|pullover|hoodie|tasse|kissen)\b')
 
