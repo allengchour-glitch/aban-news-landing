@@ -587,3 +587,12 @@ gid://shopify/Product/16798553538951	boho-kleid-mit-lanzenarmeln-und-ruschen-606
 gid://shopify/Product/16798644208007	kleid-mit-umlegekragen-und-knopfleiste-655100	Kleid mit Umlegekragen und Knopfleiste
 gid://shopify/Product/16798644535687	eiswurfelform-mit-leichtem-losen-c090d5	Eiswürfelform mit leichtem Lösen
 gid://shopify/Product/16798644896135	anhanger-magic-teapot-aus-925er-silber-923968	Anhänger Magic Teapot aus 925er Silber
+gid://shopify/Product/16798645027207	langarmshirt-herren-slim-fit-606400	Langarmshirt Herren Slim Fit
+gid://shopify/Product/16798710628743	langarmkleid-mit-reissverschluss-und-fischschw-658000	Langarmkleid mit Reissverschluss und Fischschwanzsaum
+gid://shopify/Product/16798899634567	led-regenbogen-projektor-mit-zeitsteuerung-c1d96a	LED-Regenbogen-Projektor mit Zeitsteuerung
+gid://shopify/Product/16798899798407	kapuzenjacke-mit-baumwollfutter-ubergrosse-863616	Kapuzenjacke mit Baumwollfutter, Übergrösse
+gid://shopify/Product/16798899863943	kleid-mit-v-ausschnitt-und-kurzen-armeln-626700	Kleid mit V-Ausschnitt und kurzen Ärmeln
+gid://shopify/Product/16798924636551	sommerkleid-mit-one-shoulder-trager-eng-anlieg-921280	Sommerkleid mit One-Shoulder-Träger, eng anliegend
+gid://shopify/Product/16798926143879	spritzschutz-fur-kitchenaid-4-5-5-qt-767488	Spritzschutz für KitchenAid 4,5–5 QT
+gid://shopify/Product/16798996922759	strickkleid-mit-v-ausschnitt-und-streifen-611648	Strickkleid mit V-Ausschnitt und Streifen
+gid://shopify/Product/16798998069639	smartwatch-mit-herzfrequenz-und-schlafmonitor-144960	Smartwatch mit Herzfrequenz- und Schlafmonitor
