@@ -1,24 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-12T12:46Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-13T12:28Z
 
-Gescannt: 61735 aktive Produkte in 247 Seiten (vollständig), 770 s. Meldungen nur für Shopping Ads (ignoriert): 7232.
+Gescannt: 62305 aktive Produkte in 250 Seiten (vollständig), 351 s. Meldungen nur für Shopping Ads (ignoriert): 7289.
 
-Rückmeldungs-Abdeckung (21.10.2026): 54248 von 61735 aktiven Produkten (87.9 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 294 / 2534, jüngste Rückmeldung 2026-12-12T12:44:24Z.
+Rückmeldungs-Abdeckung (21.10.2026): 54762 von 62305 aktiven Produkten (87.9 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 271 / 800, jüngste Rückmeldung 2026-12-13T12:28:18Z.
 
-## Free-Listings-Blocker: 33
+## Free-Listings-Blocker: 30
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 18 | 0 | – |
-| Unable to show image | 6 | 0 | – |
+| Promotional overlay on image | 16 | 0 | – |
+| Unable to show image | 5 | 0 | – |
 | Image processing or experiencing delays | 4 | 0 | – |
-| Image not processed | 3 | 0 | – |
+| Image not processed | 4 | 0 | – |
 | Tobacco products & related equipment | 1 | 0 | – |
-| Image too small | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 75
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 41
 
-- Title under review: 40
 - Image under review: 35
+- Title under review: 6
 
 Verweildauer (dropship/_google_pruefung_seit.json): 3 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -36,28 +35,27 @@ Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 295
+- Inappropriate image: 302
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
 - Personalized advertising: personal hardships: 90
-- Personalized advertising: legal restrictions: 12
+- Personalized advertising: legal restrictions: 15
 - Personalized advertising: Identity and belief: 4
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 59
 - [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 3
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 1
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (18)
+### Promotional overlay on image (16)
 
 - intelligente-usb-heizhandschuhe-fur-den-winter-636200
 - wiederaufladbare-led-gesichtsmaske-309696
-- grosser-multifunktionaler-reise-rucksack-608500
 - kabellose-5-in-1-ladestation-mit-wecker-606900
 - taktisches-katzengeschirr-mit-leine-619000
 - zweifarbiges-kalbsleder-armband-fur-uhren-7128ac
@@ -72,37 +70,32 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232
 - pet-aufbewahrungsbox-mit-deckel-047552
 - heizende-massagekissen-fur-knie-und-schulter-165824
-- wandregal-fur-bad-mit-handtuchstange-und-haken-266048
 
 ### Image processing or experiencing delays (4)
 
 - leopard-print-sandalen-mit-grippsohle-696704
 - alphabet-babysuit-617300
-- sommerliche-lauflernschuhe-mit-klettverschluss-667072
-- zweiteiliges-harem-hosen-set-fur-babys-607680
+- wasserdichte-rutschfeste-herrenschuhe-zum-schn-611900
+- herren-freizeitschuh-aus-rindsleder-601400
 
 ### Tobacco products & related equipment (1)
 
 - intelligente-tragbare-kaffeetasse-081792
 
-### Image not processed (3)
+### Image not processed (4)
 
 - canvas-rucksack-retro-trend-college-style-273280
 - schultertasche-mit-retro-look-d9a8df
 - shopper-mit-print-und-reissverschlussfach-609500
+- langarm-hoodie-mit-lycra-uv-schutz-607000
 
-### Unable to show image (6)
+### Unable to show image (5)
 
-- quarzuhr-mit-edelstahlarmband-45-mm-cdf9e5
 - business-computer-rucksack-grosse-kapazitat-612500
 - nackenkissen-625600
-- herren-kulturtasche-aus-pu-wasserdicht-606800
 - business-armbanduhr-mechanisch-wasserdicht-30-666240
-- cashmere-strickschal-in-rot-schwarz-weinrot-511040
-
-### Image too small (1)
-
-- ring-aus-wolframstahl-mit-opal-und-abalonmusch-dec828
+- vnox-vintage-cool-doppel-curb-kette-armband-fu-149056
+- fitness-armband-mit-farbdisplay-und-herzfreque-284224
 
 ### wartet: Image under review (35) — die ältesten zuerst
 
@@ -142,46 +135,12 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - massagengurt-mit-vibration-und-warme-d8f40e (seit 2026-12-11)
 - multifunktionales-outdoor-survival-kit-664800 (seit 2026-12-12)
 
-### wartet: Title under review (40) — die ältesten zuerst
+### wartet: Title under review (6) — die ältesten zuerst
 
 - 3-in-1-kuchenarmatur-mit-wasserfilter-630600 (seit 2026-12-12)
-- 925-sterlingsilber-armband-unisex-805696 (seit 2026-12-12)
-- 925er-silber-vintage-twist-naturopal-ring-615936 (seit 2026-12-12)
-- armband-mit-zirkon-330752 (seit 2026-12-12)
-- armbanduhren-set-mit-stift-sonnenbrille-schlus-521216 (seit 2026-12-12)
-- automatik-armbanduhr-mit-offenem-mesh-armband-733696 (seit 2026-12-12)
-- cashmere-strickschal-in-rot-schwarz-weinrot-511040 (seit 2026-12-12)
-- edelstahl-becken-funfer-set-cac52c (seit 2026-12-12)
-- edelstahl-muschel-stern-armreif-628600 (seit 2026-12-12)
-- faltbare-reisetasche-28-mit-zahlenschloss-0a94bc (seit 2026-12-12)
-- gold-und-silberring-mit-edelstein-einlage-379584 (seit 2026-12-12)
 - gps-hundehalsband-mit-locator-479680 (seit 2026-12-12)
-- hartschalenkoffer-mit-aluminiumrahmen-324288 (seit 2026-12-12)
-- her-king-his-queen-armband-aus-titanstahl-cd6e68 (seit 2026-12-12)
-- herren-armbanduhr-mit-automatikwerk-522368 (seit 2026-12-12)
-- kissenbezug-im-handtaschenstil-612500 (seit 2026-12-12)
-- kleiner-hartschalen-reisekoffer-16-874496 (seit 2026-12-12)
-- kurzgewandter-faux-fur-kleidungsjacke-mit-blaz-614100 (seit 2026-12-12)
 - leder-handgepacktasche-41-x-19-5-x-24-cm-682752 (seit 2026-12-12)
 - nagelclipper-set-in-rot-und-grau-990080 (seit 2026-12-12)
-- obsidian-armband-0fc426 (seit 2026-12-12)
-- panzerkette-aus-titanstahl-18-22-cm-540416 (seit 2026-12-12)
-- perlenarmband-mit-edelstahlkette-wasserfest-621500 (seit 2026-12-12)
-- polygon-herren-mehrwasserfest-leuchtende-kalen-199168 (seit 2026-12-12)
-- quartz-uhr-mit-lederarmband-und-kalender-662144 (seit 2026-12-12)
-- ring-aus-wolframstahl-mit-opal-und-abalonmusch-dec828 (seit 2026-12-12)
-- silber-charm-armband-9f6aaf (seit 2026-12-12)
-- silikon-ofenmatte-in-5-grossen-607200 (seit 2026-12-12)
 - smartwatch-fur-damen-mit-schrittzahler-095552 (seit 2026-12-12)
-- smartwatch-mit-1-47-zoll-tft-display-006848 (seit 2026-12-12)
-- smartwatch-mit-kabellosem-laden-und-volltastdi-384960 (seit 2026-12-12)
-- smartwatch-mit-stahlarmband-368832 (seit 2026-12-12)
 - smartwatch-retro-mit-herzfrequenz-touchscreen-153792 (seit 2026-12-12)
-- sofa-cover-mit-streifenmuster-rotlich-orange-638100 (seit 2026-12-12)
-- titanium-stahl-armband-mit-strasssteinen-und-g-748288 (seit 2026-12-12)
-- uhr-mit-wasserkalender-rose-gold-lederarmband-658496 (seit 2026-12-12)
-- verstellbares-armband-aus-kupfer-und-zirkon-611776 (seit 2026-12-12)
-- vintage-geflochtenes-keelarmband-fur-herren-356224 (seit 2026-12-12)
-- zirkon-glanzarmband-mit-platin-inlay-817216 (seit 2026-12-12)
-- zweiteiliges-harem-hosen-set-fur-babys-607680 (seit 2026-12-12)
 
