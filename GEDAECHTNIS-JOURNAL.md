@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 ⏸️ Microsoft «Uhren CH - Test 1205» vom Betreiber pausiert
+Betreiber meldet «microsoft pausiert» (nicht rücklesbar: HYPD ohne Microsoft-Konto). Beide Uhren-Tests damit aus. Betreiber will Antworten auf Deutsch.
+
 ## 2026-12-13 ⏸️ Google «Uhren-Test 1205» pausiert (Betreiber «ja pausieren»)
 HYPD-Entwurf genehmigt + angewandt, Google meldet PAUSED (Kosten bis dahin CHF 33.80, 0 Käufe). Microsoft-Zwilling nur vom Betreiber pausierbar (HYPD ohne Microsoft-Konto) → Klickliste-Karte. Frage «Geld draufladen?»: Empfehlung NEIN bis Google Käufe zählt (0 vs. 14 Shopify) — Budget/Zahlung bleibt sein Entscheid. Klickliste: Uhren-/Mindestgewinn-/Druck-Karten entfernt (entschieden). Mindestgewinn-Volllauf läuft (Start 21:03 UTC).
 

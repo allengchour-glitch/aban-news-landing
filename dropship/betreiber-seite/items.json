@@ -1,22 +1,10 @@
 {
-  "stand": "13.12.2026 ~21:20 UTC",
+  "stand": "13.12.2026 ~21:40 UTC",
   "gruppen": [
     {
       "titel": "Jetzt",
       "hinweis": "Heute: Uhren-Werbung stoppen, Preis-Untergrenze entscheiden.",
       "items": [
-        {
-          "id": "microsoft_uhren_pause",
-          "titel": "Microsoft: Uhren-Test pausieren",
-          "dauer": "1 Min.",
-          "art": "klick",
-          "warum": "Google-Uhren ist seit 13.12. pausiert (CHF 33.80, 0 Käufe). Microsoft kann ich nicht erreichen (Konto in HYPD nicht ausgewählt).",
-          "schritte": [
-            "ads.microsoft.com → Kampagnen → «Uhren CH - Test 1205» → Status → Pausieren."
-          ],
-          "einfuege": [],
-          "danach": "Nach Freigabe des Kontos in HYPD lese ich den Status zurück (Paused)."
-        },
         {
           "id": "google_kauf_messung",
           "titel": "Google Ads: Käufe messen lassen",

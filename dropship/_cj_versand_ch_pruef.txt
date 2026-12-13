@@ -19722,3 +19722,6 @@ kabelloses-rgb-ladegerat-fur-s-auto-619200	2606091131311619800	7	7.64	ok	landese
 fokus-belichtungssteuerung-fur-smartphone-foto-625700	2606080245131626400	7	8.83	ok	landeseite
 welpen-quicksand-magnet-hulle-furs-iphone-624700	2606080241521625400	7	5.01	ok	landeseite
 magnetische-handy-kamerahilfe-moca-arco-608700	2606031256421609300	7	10.64	ok	landeseite
+smart-armband-791808	1397361771714580480	7	7.19	ok	landeseite
+bluetooth-headset-armband-0103e8	4915457C-B969-4B52-8A2C-AE95C2126EFD	7	5.73	ok	landeseite
+sportliches-fitness-armband-f10e9b	51345CB7-B322-4F04-A365-7096F69259EB	7	6.82	ok	landeseite
