@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 14:33 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 15:35 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 234 · **30 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 22, teilweise: 5, keine: 3; Preisspanne > 2×: 5) · 1 CJ-Variante: 203 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 233 · **29 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 21, teilweise: 5, keine: 3; Preisspanne > 2×: 5) · 1 CJ-Variante: 203 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -26,7 +26,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | ROCKBROS Velo Frontlicht USB-Ladefunktion (`rockbros-velo-frontlicht-usb-ladefunktion-0d243e`) | 8 | 7 | 5.15–23.68 | 20.90 | LUMEN TD-100, R31000-1000lumens bright headlights, D31000-1000lumens bright headlights, LUMEN BC02-700 |
 | DIY Stickset mit 50 Garnfarben (`diy-stickset-mit-50-garnfarben-cb3e23`) | 7 | 0 | 2.57–7.17 | 21.90 | 136pcs, 10pcs, 12pcs, Set AC177 |
 | Auto-Montierbarer 5G GPS-Tracker mit Aufnahmefunktion (`auto-montierbarer-5g-gps-tracker-mit-aufnahmef-634300`) | 6 | 6 | 4.9–9.8 | 18.90 | Enhanced Version-Cloud Storage, Deluxe Edition-Cloud Storage, Permanent Version-Cloud Storage, Endurance Edition-Cloud Storage |
-| GPS-Drohne mit Dual-Kamera (`gps-drohne-mit-dual-kamera-321088`) | 6 | 6 | 60.45–70.7 | 111.90 | Orange A, BlackA, Grey A, 608pRO Black |
 | Fischschuppen-Entferner (`fischschuppen-scraper-c60881`) | 5 | 4 | 0.04–1.88 | 15.90 | 20x5.5cm-GreenA, 20x5.5cm-Blue, 16x5.5x4.2cm-white, 16x5.5x4.2cm-blue |
 | 3D-gedruckte Gummimatte (`3d-gedruckte-gummimatte-621900`) | 4 | 4 | 4.86–4.86 | 14.90 | Black-33x60cm-US, Black-33x60cm-UK, Black-33x60cm-AU, Black-33x60cm-EU |
 | Kleine ABS-Teile für Bau- und Experimentierspiel (`kleine-abs-teile-fur-bau-und-experimentierspie-987520`) | 4 | 4 | 4.25–4.25 | 19.90 | Sweetheart handmade, Afternoon time, Annies studio, Sunshine Flower House |

@@ -1989,3 +1989,20 @@ gid://shopify/Product/16798280712583	a	toddler
 gid://shopify/Product/16798283923847	a	toddler
 gid://shopify/Product/16798284284295	a	toddler
 gid://shopify/Product/16798289822087	a	toddler
+gid://shopify/Product/16799731908999	w	Kleinteile	3-in-1 Montessori-Spielzeug – Zahlen- und Formen-Matching aus Holz
+gid://shopify/Product/16799738397063	w	Kleinteile	Holzkalender-Uhr mit Bausteinen
+gid://shopify/Product/16800039240071	w	Kleinteile	Holz-Bausteine zum Selberbauen
+gid://shopify/Product/16800041140615	w	Kleinteile	Puzzle-Bauspielzeug aus Kunststoff
+gid://shopify/Product/16800043336071	w	Kleinteile	Bausteine Rennauto 351 Teile
+gid://shopify/Product/16800044122503	w	Kleinteile	Bauklötze Lernspielzeug für Kinder
+gid://shopify/Product/16800044876167	w	Kleinteile	32 Ziffern-Bausteine aus Buchenholz
+gid://shopify/Product/16800045334919	w	Kleinteile	Holzbausteine 11,8 cm
+gid://shopify/Product/16800045498759	w	Kleinteile	Holzbausteine für Kinder im Fass
+gid://shopify/Product/16800045597063	w	Kleinteile	Baustein-Puzzle für Rennmodell
+gid://shopify/Product/16797801447815	a	toddler
+gid://shopify/Product/16798547771783	a	kids
+gid://shopify/Product/16798550753671	a	kids
+gid://shopify/Product/16798979228039	a	kids
+gid://shopify/Product/16799704351111	a	kids
+gid://shopify/Product/16800034488711	a	kids
+gid://shopify/Product/16800036127111	a	kids
