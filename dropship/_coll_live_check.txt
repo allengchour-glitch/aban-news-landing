@@ -1761,3 +1761,5 @@ bluetooth-mp3-geraete	ok	25	Bluetooth-Geräte mit MP3-Wiedergabe
 glamour-glitzer	ok	30	Glamour & Glitzer
 startseite-pool-glamour	ok	30	Startseite Pool Glamour
 uhren-auswahl	ok	26	Uhren-Auswahl
+shop-hundepullover	unveroeffentlicht	0	Hundepullover
+shop-geschenke-unter-20	unveroeffentlicht	0	Geschenke unter CHF 20
