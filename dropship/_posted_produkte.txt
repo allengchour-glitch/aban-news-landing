@@ -934,3 +934,6 @@ pid:1512084357622804480
 pid:16797819765127
 slug:projektor-nachtlampe-fur-kinderzimmer-usb-aufl
 slug:mehrlagige-bunte-perlen-choker-korperkette
+slug:bildreel-schmetterlingsbrosche-aus-kupfer-6f8e38
+pid:16800288473479
+slug:schmetterlingsbrosche-aus-kupfer-6f8e38
