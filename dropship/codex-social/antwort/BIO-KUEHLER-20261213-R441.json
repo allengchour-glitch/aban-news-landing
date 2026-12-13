@@ -1,0 +1,94 @@
+{
+  "run": "R441",
+  "asOf": "2026-12-13T11:42:18Z",
+  "manual": true,
+  "shop": "94368563585",
+  "brand": "6227837",
+  "scope": "Kaufweg ab Bio und französische Produktfelder. Keine eigene Veröffentlichung und keine neue Anzeige.",
+  "reference": {
+    "uuid": "-2174010257635065639",
+    "metricoolId": 460130711,
+    "url": "https://www.instagram.com/reel/Dgt5Pqmg8zE/",
+    "existingStatus": "PUBLISHED",
+    "sourceSha256": "1606ca523b42078cab4e257dfc0c2ca4a99e2292e6d25b3380bf9c7ecb05a897",
+    "result": "Helles Modell mit geriffelter Tasse, CHF 43.90. Die Variante passt zum Bild und eingeblendeten Preis. Kabelumfang ergibt sich aus dem Angebot."
+  },
+  "shelf": {
+    "id": "gid://shopify/Collection/756379189639",
+    "sort": "MANUAL",
+    "countBefore": 52,
+    "countAfter": 53,
+    "added": "gid://shopify/Product/16769683947911",
+    "position": 9,
+    "relativeOrderPreserved": true,
+    "jobDone": true,
+    "urls": [
+      "https://luxestyle.ch/ig",
+      "https://luxestyle.ch/tt",
+      "https://luxestyle.ch/fr/ig",
+      "https://luxestyle.ch/fr/tt"
+    ],
+    "oldVariantLinkPreserved": "67744616776071",
+    "visibleBefore": 0,
+    "visibleAfter": 4
+  },
+  "items": [
+    {
+      "product": "16769683947911",
+      "variant": "68462182629767",
+      "priceCHF": "43.90",
+      "fr": "https://luxestyle.ch/fr/products/mini-getrankekuhler-tassenwarmer-400-ml-950080",
+      "added": 24,
+      "alt": 9,
+      "variantsChecked": 12,
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "firstAvailable": true,
+      "shopPublished": true,
+      "localizedTitleAdded": true
+    },
+    {
+      "product": "15525477187969",
+      "variant": "67870974935431",
+      "priceCHF": "34.90",
+      "fr": "https://luxestyle.ch/fr/products/brustgeschirr-mit-leine-fur-katzen-und-kleine-846976",
+      "added": 7,
+      "alt": 7,
+      "variantsChecked": 6,
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "firstAvailable": true,
+      "shopPublished": true,
+      "localizedTitleAdded": false
+    }
+  ],
+  "sample": [
+    {
+      "id": "68462182629767",
+      "selection": "Milchgelb / Ohne Autokabel",
+      "priceCHF": "43.90",
+      "media": "78407684817287"
+    },
+    {
+      "id": "68462182662535",
+      "selection": "Milchgelb / Mit Autokabel",
+      "priceCHF": "45.90",
+      "media": "78407684817287"
+    },
+    {
+      "id": "68462182826375",
+      "selection": "Geschenkbox Milchgelb / Ohne Autokabel",
+      "priceCHF": "45.90",
+      "media": "78407684850055"
+    },
+    {
+      "id": "68462182990215",
+      "selection": "Geschenkbox Avocadogrün / Mit Autokabel",
+      "priceCHF": "47.90",
+      "media": "78407684784519"
+    }
+  ],
+  "checks": "Alle 18 Varianten in beiden Shopsprachen mit Preis, Kaufbarkeit und Variantenfoto verglichen. Vier mobile Bio-Wege auf Karte und Produkt geprüft. Je Sprache Gegenproben zu Preis, Bild, Auswahl, Formular-ID, Kaufknopf und Link. Kein Bestelltest.",
+  "indexNow": "Keine Meldung. Bio-Kollektion und FR-Seiten noindex, DE-Produkttexte unverändert.",
+  "open": "15525477187969. Bestätigung für FR-Titel, SEO-Titel und Beschreibung angefragt. «lise» zu «laisse», Farbnamen an Auswahl angleichen und «Agréablement» korrigieren."
+}
