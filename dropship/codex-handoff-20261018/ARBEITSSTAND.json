@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 462,
-  "updatedAt": "2026-12-13T19:55:28Z",
+  "revision": 463,
+  "updatedAt": "2026-12-13T20:10:43Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92053,5 +92053,32 @@
     "maxPieces": 5,
     "metricoolWrite": false,
     "next": "Vor einem Livegang alle 22 vorgemerkten Theme-Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen. Gesonderte Freigabe für Veröffentlichung und Sichtbarkeit abwarten. Öffentliche Kaufwege danach in DE und FR separat prüfen."
+  },
+  "addendum463": {
+    "run": "R463",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T20:10:43Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/f7a869b1c50138d7b7548dce87add86683c819f3/dropship/codex-social/antwort/SORTIMENT-20261213-R463.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "550c756e3306ac26425be18ca2444226ac076e96",
+    "themePublished": false,
+    "supplierTab": false,
+    "menuDestinations": 758,
+    "topSample": [
+      26,
+      50
+    ],
+    "directMixer": true,
+    "variantId": "67676128084359",
+    "cartWrite": false,
+    "maxPieces": 5,
+    "metricoolWrite": false,
+    "next": "Alle 22 vorgemerkten Theme-Dateien vor einer gesonderten Freigabe prüfen. Nach Veröffentlichung und Freischaltung der Seite die weiteren Seiten, Detailabfragen und den Warenkorb öffentlich in DE und FR prüfen."
   }
 }
