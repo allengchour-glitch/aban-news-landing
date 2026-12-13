@@ -1,7 +1,9 @@
 {
- "geprueft": "2026-12-11T17:49Z",
+ "geprueft": "2026-12-13T08:14Z",
  "v3": true,
  "unklar": false,
- "befunde": [],
+ "befunde": [
+  "Sektion weicht vom Soll ab (11203 statt 9724 Zeichen) — überschrieben? Soll: dropship/theme_live_backup/lux-merkliste.liquid.neu-2026-10-21"
+ ],
  "grund": ""
 }

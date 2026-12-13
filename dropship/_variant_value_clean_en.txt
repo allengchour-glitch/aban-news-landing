@@ -26558,3 +26558,35 @@ gid://shopify/Product/16798921228679	Farbe	gid://shopify/ProductOptionValue/6017
 gid://shopify/Product/16798921228679	Farbe	gid://shopify/ProductOptionValue/60174080278919	Black white flowers	Schwarz-Weiss geblümt	2026-12-13T07:49Z
 gid://shopify/Product/16798921490823	Farbe	gid://shopify/ProductOptionValue/60174081130887	Gray-XXXXL	Grau-XXXXL	2026-12-13T07:50Z
 gid://shopify/Product/16798924636551	Farbe	gid://shopify/ProductOptionValue/60174095679879	Light Apricot	Hellaprikose	2026-12-13T07:50Z
+gid://shopify/Product/16799303729543	Farbe	gid://shopify/ProductOptionValue/60175235416455	A Green	A Grün	2026-12-13T08:13Z
+gid://shopify/Product/16799303729543	Farbe	gid://shopify/ProductOptionValue/60175235449223	A Army Green	A Armeegrün	2026-12-13T08:13Z
+gid://shopify/Product/16799303729543	Farbe	gid://shopify/ProductOptionValue/60175235481991	A Purple	A Lila	2026-12-13T08:13Z
+gid://shopify/Product/16799303729543	Farbe	gid://shopify/ProductOptionValue/60175235514759	A Beige White	A Beige-Weiss	2026-12-13T08:13Z
+gid://shopify/Product/16799306416519	Farbe	gid://shopify/ProductOptionValue/60175245410695	Red Polka Dot	Rot gepunktet	2026-12-13T08:13Z
+gid://shopify/Product/16799307366791	Farbe	gid://shopify/ProductOptionValue/60175248982407	Black Set	Schwarz Set	2026-12-13T08:13Z
+gid://shopify/Product/16799312249223	Farbe	gid://shopify/ProductOptionValue/60175256093063	Red wine	Rot-Weinrot	2026-12-13T08:13Z
+gid://shopify/Product/16799577637255	Farbe	gid://shopify/ProductOptionValue/60176119890311	Small Flowers, Green	Klein geblümt, Grün	2026-12-13T08:13Z
+gid://shopify/Product/16799578423687	Farbe	gid://shopify/ProductOptionValue/60176125460871	Burgundy Navy Blue	Bordeaux-Marineblau	2026-12-13T08:13Z
+gid://shopify/Product/16799578423687	Farbe	gid://shopify/ProductOptionValue/60176125493639	Navy Blue Wine Red	Marineblau-Weinrot	2026-12-13T08:13Z
+gid://shopify/Product/16799578423687	Farbe	gid://shopify/ProductOptionValue/60176125559175	Dark Brown Khaki	Dunkelbraun-Khaki	2026-12-13T08:13Z
+gid://shopify/Product/16799578423687	Farbe	gid://shopify/ProductOptionValue/60176125591943	Brown Dark Coffee	Braun-Dunkelbraun	2026-12-13T08:13Z
+gid://shopify/Product/16799578423687	Farbe	gid://shopify/ProductOptionValue/60176125624711	Brown Navy Blue	Braun-Marineblau	2026-12-13T08:13Z
+gid://shopify/Product/16799578423687	Farbe	gid://shopify/ProductOptionValue/60176125657479	Black Army Green	Schwarz-Armeegrün	2026-12-13T08:13Z
+gid://shopify/Product/16799578423687	Farbe	gid://shopify/ProductOptionValue/60176125690247	Army Green Black	Armeegrün-Schwarz	2026-12-13T08:13Z
+gid://shopify/Product/16799680004487	Farbe	gid://shopify/ProductOptionValue/60176353853831	Picture 2	Wie abgebildet 2	2026-12-13T08:13Z
+gid://shopify/Product/16799680070023	Farbe	gid://shopify/ProductOptionValue/60176354476423	Apricot Silver	Aprikose-Silber	2026-12-13T08:13Z
+gid://shopify/Product/16799680168327	Farbe	gid://shopify/ProductOptionValue/60176355721607	Long sleeve blue	Langarm Blau	2026-12-13T08:13Z
+gid://shopify/Product/16799680168327	Farbe	gid://shopify/ProductOptionValue/60176355754375	Long sleeve black	Langarm Schwarz	2026-12-13T08:13Z
+gid://shopify/Product/16799680692615	Farbe	gid://shopify/ProductOptionValue/60176359358855	White With Fleece Lining	Weiss mit Fleecefutter	2026-12-13T08:13Z
+gid://shopify/Product/16799694029191	Farbe	gid://shopify/ProductOptionValue/60176381936007	Purple Velvet	Lila Samt	2026-12-13T08:13Z
+gid://shopify/Product/16799696650631	Farbe	gid://shopify/ProductOptionValue/60176387703175	Black flower	Schwarz geblümt	2026-12-13T08:13Z
+gid://shopify/Product/16799696650631	Farbe	gid://shopify/ProductOptionValue/60176387735943	Black dots	Schwarz gepunktet	2026-12-13T08:13Z
+gid://shopify/Product/16799698125191	Farbe	gid://shopify/ProductOptionValue/60176391799175	Dark Coffee	Dunkelbraun	2026-12-13T08:13Z
+gid://shopify/Product/16799698649479	Farbe	gid://shopify/ProductOptionValue/60176393109895	Red wine	Rot-Weinrot	2026-12-13T08:13Z
+gid://shopify/Product/16799702909319	Farbe	gid://shopify/ProductOptionValue/60176399270279	One size-Beige	Einheitsgrösse-Beige	2026-12-13T08:13Z
+gid://shopify/Product/16799702909319	Farbe	gid://shopify/ProductOptionValue/60176399303047	One size-White	Einheitsgrösse-Weiss	2026-12-13T08:13Z
+gid://shopify/Product/16799737938311	Farbe	gid://shopify/ProductOptionValue/60176455565703	Light gold	Hellgold	2026-12-13T08:13Z
+gid://shopify/Product/16799803965831	Farbe	gid://shopify/ProductOptionValue/60176544924039	Orange print	Orange bedruckt	2026-12-13T08:13Z
+gid://shopify/Product/16799829590407	Farbe	gid://shopify/ProductOptionValue/60176599155079	White V Neck	Weiss V-Ausschnitt	2026-12-13T08:13Z
+gid://shopify/Product/16799829590407	Farbe	gid://shopify/ProductOptionValue/60176599187847	Black V Neck	Schwarz V-Ausschnitt	2026-12-13T08:13Z
+gid://shopify/Product/16799829590407	Farbe	gid://shopify/ProductOptionValue/60176599220615	Beige V Neck	Beige V-Ausschnitt	2026-12-13T08:13Z

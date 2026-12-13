@@ -559,3 +559,7 @@ gid://shopify/Product/16790735552903	led-armbanduhr-mit-lcd-display-839104	LED-A
 gid://shopify/Product/16791411392903	herrenring-aus-wolframstahl-goldfarben-341ab6	Herrenring aus Wolframstahl, goldfarben
 gid://shopify/Product/16791411687815	trinkbecher-mit-strohhalm-und-henkel-268352	Trinkbecher mit Strohhalm und Henkel
 gid://shopify/Product/16791412113799	smartwatch-mit-kamera-sim-und-tf-karten-slot-492352	Smartwatch mit Kamera, SIM- und TF-Karten-Slot
+gid://shopify/Product/16791412179335	tageslinsen-farbig-14-1-14-2-mm-58-wassergehal-334592	Tageslinsen farbig, 14,1–14,2 mm, 58% Wassergehalt
+gid://shopify/Product/16793421578631	make-up-set-fur-halloween-effekte-3-stuck-623100	Make-up-Set für Halloween-Effekte · 3 Stück
+gid://shopify/Product/16794651459975	warme-kinderschuhe-mit-klettverschluss-718144	Warme Kinderschuhe mit Klettverschluss
+gid://shopify/Product/16795610972551	titanstahl-perlenarmband-aus-susswasserperlen-bb08c1	Titanstahl-Perlenarmband aus Süsswasserperlen

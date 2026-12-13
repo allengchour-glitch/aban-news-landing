@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-12 12:10 UTC, Stand 2026-12-13 07:48 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-12 12:10 UTC, Stand 2026-12-13 08:13 UTC — **vollständig**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **61'801**
-- Optionen mit englischen Werten (Kandidaten): 1'962
-- Optionen übersetzt: **34** · Werte übersetzt: **178**
+- Produkte gesehen: **62'132**
+- Optionen mit englischen Werten (Kandidaten): 2'004
+- Optionen übersetzt: **64** · Werte übersetzt: **235**
 - Optionen nur codebereinigt: 5
-- Werte mit unbekanntem Wort (unverändert): 6'324
+- Werte mit unbekanntem Wort (unverändert): 6'369
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 67
+- übersprungen «kleidungsstueck-im-wert»: 69
 - übersprungen «kollision-nach-uebersetzung»: 31
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -50,6 +50,7 @@
 - `16775782564231` [Farbe] **Baby-Set: Blumenstrickjacke & Shorts** — jacke, overall · Titel nennt Set: Romper Iron Yellow | Coat Iron Yellow
 - `16798126735751` [Farbe] **Baby Strampler Set aus Baumwolle, 2-teilig** — jacke, overall · Titel nennt Set: Red coat | Baby romper
 - `16798288576903` [Farbe] **Hanfu-Set für Familie · Baumwolle · Sommer** — hose, jacke, kleid · Titel nennt Set: Girl dress | Girl dress-100 | Girl dress-110 | Girl dress-120 | Girl dress-130 | Girl dress-140 | Girl dress-150 | Female dress
+- `16798895702407` [Farbe] **Ärmelloses V-Neck Kleid mit langem Cardigan** — jacke, kleid, rock, weste: Khaki Vest Skirt | Black Vest Skirt | Blue Vest Skirt | White Vest Skirt | Khaki coat | Black coat | Blue coat | White coat
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -116,5 +117,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 184, `powder` 137, `inner` 93, `high` 91, `core` 90, `french` 84, `size` 78, `elegant` 78, `opp` 72, `bear` 69, `one` 68, `of` 63, `cherry` 59, `×` 56, `to` 55, `diamond` 54, `color` 53, `four` 51, `shell` 50, `code` 47, `lotus` 46, `yards` 46, `star` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `rabbit` 42, `chain` 41, `little` 41, `weiß` 41, `avocado` 40, `basic` 38, `plush` 37, `light` 36, `(insole` 36, `full` 35, `carbon` 35, `old` 35, `three` 34, `⟨satzbau:material-vor-farbe⟩` 33, `space` 33, `li` 33, `unlocked` 33, `locked` 33, `two` 31, `tc` 31, `rice` 31, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `deer` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `dinosaur` 28, `gun` 28, `blossom` 28, `suit` 28, `intergold` 28, `about` 28, `tea` 27, `the` 26, `gel` 26, `stickers` 26, `happy` 25
+`⟨satzbau:adjektiv-vor-nomen⟩` 187, `powder` 139, `inner` 93, `high` 91, `core` 90, `french` 84, `size` 78, `elegant` 78, `opp` 72, `bear` 69, `one` 68, `of` 63, `cherry` 59, `×` 56, `color` 55, `to` 55, `diamond` 54, `four` 51, `shell` 50, `code` 47, `lotus` 46, `yards` 46, `star` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 42, `rabbit` 42, `little` 41, `weiß` 41, `avocado` 40, `basic` 38, `plush` 37, `light` 36, `(insole` 36, `full` 35, `carbon` 35, `old` 35, `three` 34, `⟨satzbau:material-vor-farbe⟩` 33, `rice` 33, `space` 33, `li` 33, `unlocked` 33, `locked` 33, `two` 31, `tc` 31, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `deer` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `dinosaur` 28, `gun` 28, `blossom` 28, `suit` 28, `intergold` 28, `about` 28, `tea` 27, `the` 26, `gel` 26, `stickers` 26, `happy` 25
 
