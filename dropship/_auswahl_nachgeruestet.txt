@@ -4838,3 +4838,6 @@
 16800371605895	Typ:3:3	2026-12-13	elektrischer-zahnreinigungsburste-mit-304-stah-eefe3a
 16800371540359	Farbe:3:3	2026-12-13	armband-uhr-set-grunes-blaues-pinkes-design-642688
 16800315867527	Menge:3:3	2026-12-13	magnetische-kunstliche-wimpern-mit-wimperntusc-d3af59
+16800445301127	Farbe:2:2	2026-12-13	elektrisches-augenmassagegerat-mit-rotlicht-vi-699648
+16800443564423	Farbe:9:9	2026-12-13	elastische-hundeleine-mit-doppelgriff-605400
+16800441500039	Farbe:3:3	2026-12-13	rosenquarz-massage-roller-fur-gesicht-hals-ruc-895eac
