@@ -327,3 +327,4 @@ gid://shopify/Product/16776234336647	Bambus-Obstkorb · 29 × 15 × 25 cm
 gid://shopify/Product/16782170227079	Smartwatch DZ09 1,56 Zoll LCD
 gid://shopify/Product/16793378357639	Titanium-Stahlarmband geometrisch weiss
 gid://shopify/Product/16793717539207	Herren Lederarmband mit Titanstahl
+gid://shopify/Product/16798287856007	Kissenhülle aus Satin und Samt · 50 x 50 cm
