@@ -1,0 +1,1072 @@
+{
+  "summary": "Big cleanliness audit of LuxeStyle shop: find defects per dimension, verify, return fix lists",
+  "agentCount": 12,
+  "logs": [],
+  "result": [
+    {
+      "dim": "produkt-texte",
+      "classes": [
+        {
+          "name": "Faktenblock «Produktdetails»: Zeilen «Farbe:/Varianten:» tragen rohe CJ-Variantenschlüssel (Lieferantencodes und englische Farbnamen)",
+          "count": "559 aktive Produkte, gezählt am Export /tmp/anschluss_katalog.jsonl vom 13.12. 20:22 UTC (62'579 ACTIVE). Davon 503 mit sauberer deutscher Farb-Option, aber altem Text, 34 ohne Farb-Option und 22, bei denen auch die Option selbst englisch oder codiert ist. Unter den 559 sind 79 mit reinen Artikelcodes (LDP…, XZWY…, JJF…, XC 1688 …).",
+          "examples": [
+            "15447601381761 sportliches-halb-zip-polo-shirt-mit-u-boot-aus-609100: «Farbe: LDP260325331, LDP260325332, …», hat keine Farb-Option",
+            "15449059164545 damen-kapuzenpullover-mit-blumenprint-606900: «Farbe: XZWY0784, XZWY0785, …», hat keine Farb-Option",
+            "15412945289601 armbanduhr-rettangolo-rechteckig-unisex: im Text steht «Black Belt Black Shell, Brown With Black Shell …», die Option sagt «Band Schwarz · Gehäuse Schwarz»",
+            "15447966515585 weihnachts-pyjama-set-fur-die-ganze-familie-615100: Text UND Option enthalten «JJF106230color-Dad 3XL», die Kundin sieht das auch in der Variantenauswahl",
+            "15449068175745 herren-kapuzenpullover-langarm-casual-637500: Text und Option zeigen «XC 1688 3514 …», also den Code UND die Lieferantenplattform 1688"
+          ],
+          "fix": "Werkzeug gibt es schon: automation/produktdetails_wahrheit.py (prüft gegen live).\n(a) Für die 503 Produkte: eine ID-Liste in dropship/_klassen/farbe_roh.txt schreiben, dann DRY=1 CAP=20 MODUS=spiegel LISTE=dropship/_klassen/farbe_roh.txt python3 automation/produktdetails_wahrheit.py, danach mit DRY=0. Die Zeile übernimmt dann die echten Optionswerte.\n(b) Für die 34 ohne Farb-Option: das <li> mit «<strong>Farbe:</strong> …» im Block ls-feed-details per productUpdate(descriptionHtml) entfernen. Regex: <li>\\s*<strong>Farben?:</strong>[^<]*</li>\\n? nur dann, wenn der Wert passt auf \\b[A-Z]{1,4}\\s?\\d{4,}|\\b(Black|White|Gray|Grey|Picture Colou?r|\\d+\\s?to\\s?\\d+\\s?Y)\\b. Das Werkzeug tut das heute nicht, weil es ohne Option nichts anfasst (Journal 10.10.).\n(c) Für die 22 zuerst die Optionswerte auf Deutsch bringen: productOptionUpdate mit optionValuesToUpdate, etwa «Picture Color» → «Wie abgebildet» und Codes → «Motiv 1..n». Erst danach (a) laufen lassen.\nWächter: die Klasse in den täglichen Klassen-Vollscan aufnehmen. Kandidaten-Regex auf <strong>Farben?:</strong>-Werte anwenden.",
+          "impact": "hoch",
+          "cause": "Beim Import hat cj_specs.mjs bzw. der Feed-Block die CJ-Variantennamen fest in den Text geschrieben. Später wurden die Optionen übersetzt, der Text blieb stehen. produktdetails_wahrheit.py lässt Produkte ohne Farb-Option aus, und MODUS=spiegel lief offenbar nicht über diese 503."
+        },
+        {
+          "name": "Doppelte Produkttitel (identisch nach Normalisierung von Gross-/Kleinschreibung und ä→ae)",
+          "count": "51 Titelgruppen mit zusammen 108 aktiven Produkten",
+          "examples": [
+            "«Arbeitsschuhe mit Stahlkappe» 6×: 15499158061441, 15525143675265, 15449433637249, 15450062782849, 15450067992961, 15495120552321",
+            "«Smartwatch mit Herzfrequenz» 3×: 15523084304769, 15523084534145, 15479397155201",
+            "«SmartWatch» 3×: 15522455650689, 16655500444039 (Handle smartwatch-mit-blut-zucker-627700), 16778184393095",
+            "«Multifunktions-Gemüseschneider» 2×: 15500939264385, 15504111370625 (die Umlaut-Dublette aus Lehre 9c)",
+            "«Hundehalsband» 2×: 15496497594753, 15500975079809 (Handle original-new-dog-collar-493120)"
+          ],
+          "fix": "Pro Gruppe zuerst prüfen, ob es dieselbe Ware ist: automation/dedup_by_image.mjs auf einem frischen Bulk-Export laufen lassen (Hauptbild-Vergleich). Ist es dieselbe Ware, das jüngere Produkt mit Tag duplikat-auto-draft auf DRAFT setzen (Regel 2, nie löschen). Ist es verschiedene Ware, den Titel um das unterscheidende Merkmal ergänzen (Farbe, Modell, Grösse oder Material aus der Option bzw. dem Faktenblock), zum Beispiel per productUpdate(title) im Muster «Arbeitsschuhe mit Stahlkappe · knöchelhoch, schwarz». Danach automation/dup_title_fix.mjs im Trockenlauf als Gegenprobe; Ziel sind 0 Gruppen.",
+          "impact": "mittel",
+          "cause": "Die Titel-Wache vergleicht nur beim Anlegen. Spätere Titel-Kürzungen und Übersetzungen (z. B. «Sicherheitsschuhe»/«Schutzschuhe» → «Arbeitsschuhe») haben verschiedene Produkte auf denselben generischen Titel gebracht."
+        },
+        {
+          "name": "Englische bzw. Denglisch-Titel (Lieferanten-Rohtitel nicht übersetzt)",
+          "count": "37 aktive Produkte mit strenger Heuristik: mindestens 3 englische Wörter, mindestens 50 % des Titels englisch, kein deutsches Funktionswort und kein Umlaut. Mit lockerer Heuristik rund 96 (darin auch zulässige Fachbegriffe wie «Cat Eye» und «Faux Fur»).",
+          "examples": [
+            "15497439543681 crossbody-bag-one-shoulder-black-canvas-bag-vb-372480: «Crossbody Bag One Shoulder Black Canvas Bag VB Bag»",
+            "15498839032193 american-retro-black-aromatherapy-candle-624800: «American Retro Black Aromatherapy Candle»",
+            "16746593616263 baer-cotton-two-piece-set-780288: «Baer Cotton Two-Piece Set»",
+            "15502599455105 outdoor-fashion-sports-upstream-shoes-625400: «Outdoor Fashion Sports Upstream Shoes»",
+            "15496383594881 mini-fast-charge-24w-wireless-charger-159488: «Mini Fast Charge 24W Wireless Charger»"
+          ],
+          "fix": "Die 37 Titel einzeln auf Deutsch neu schreiben, nicht per Kimi (Kimi-Regel): Produkttyp vorne, dann Merkmal, z. B. «Umhängetasche aus Canvas, schwarz», «Duftkerze im Retro-Look, schwarz», «Kabelloses Schnellladegerät 24 W, mini». Geschrieben wird per productUpdate(title). Handle und SEO-Titel bleiben (keine 404). Vorher DRY-Liste ausgeben (Regel 9b). Als Wächter die strenge Regel in den täglichen Klassen-Scan aufnehmen, damit sie auch Neuimporte erfasst.",
+          "impact": "mittel",
+          "cause": "Ältere CJ-Importe vor der Groq-Übersetzung oder mit Teilübersetzung: Das Modell liess Marketing-Englisch stehen («Fashion», «High Street Style», «Korean Style»)."
+        },
+        {
+          "name": "Umlaute als ae/oe/ue oder ganz ohne Umlaut («fuer», «Ladegeraet», «fur Maenner»)",
+          "count": "Titel: 16 Produkte (Mundart «Bärn/Baern» und «Faux Fur» sind ausgenommen). Beschreibungen: rund 230 Produkte mit ae/oe/ue-Formen («fuer» 302 Vorkommen, «taeglichen» 28, «Maenner» 18, «Groessen» 17) plus 96 Produkte mit fehlendem Umlaut («fur», «uber»).",
+          "examples": [
+            "15454066475393 sportuhr-fuer-maenner-633700: Titel «Sportuhr fuer Maenner»",
+            "15483933458817 laufshirt-fur-maenner-629000: Titel «Laufshirt fur Maenner»",
+            "15449825673601 magnetischer-wireless-ladegeraet-605000: Titel «Magnetischer Wireless-Ladegeraet»",
+            "15496183972225 kuechenbuerste-mit-langem-stiel-168832: Titel «Kuechenbuerste mit langem Stiel»",
+            "15421166092673 crossbody-tasche-nuit-elegant-im-vintage-look: Beschreibung enthält «strapazierfaehig», «Schluessel»"
+          ],
+          "fix": "Ersetzen mit einem Wörterbuch und Wortgrenzen, nur ganze Wörter (Regel 9b, erst DRY). Liste: fuer→für, Fuer→Für, Maenner→Männer, Geraet→Gerät, Ladegeraet→Ladegerät, Kueche→Küche, Buerste→Bürste, Schluessel→Schlüssel, taeglich→täglich, alltaeglich→alltäglich, Groesse(n)→Grösse(n) (Schweiz: ss, kein ß), Koerper→Körper, Haende→Hände, strapazierfaehig→strapazierfähig, Gruen→Grün, Militaergruen→Militärgrün, Fuesse→Füsse. Für «fur/uber» nur in deutschem Satzkontext: \\bfur\\b→für, aber nicht vor/nach «Faux»/«Rabbit»; \\buber\\b→über. Titel und descriptionHtml per productUpdate schreiben, NICHT im Handle. Ausnahmen: «Baern» (Berndeutsch, gewollt) und pod-sticker-text-* (Text des Kunden).",
+          "impact": "mittel",
+          "cause": "Die Titel-Normalisierung der Importer (Regel 9c ä→ae) ist in einzelnen Pfaden in den Kundentext gerutscht, und Groq-Texte enthielten ASCII-Umschrift."
+        },
+        {
+          "name": "Lieferanten-Rohtext-Reste: Vollbreitenzeichen aus China, Plattformnamen, englische Datenblattsätze, SKU im Titel, Markdown",
+          "count": "21 aktive Produkte: 11 mit Vollbreitenzeichen (ￗ statt ×, ， statt Komma), 4 mit Lieferanten- oder Plattformnamen, 3 mit englischen Datenblattsätzen, 2 mit SKU-Code im Titel, 1 mit rohem Markdown «**»",
+          "examples": [
+            "japanisches-kinderkissen-aus-baumwolle-411904: «Unterstützt Dropshipping.» in der Beschreibung",
+            "danyuan-l301-druckkopf-999808: «… Handelsplattformen wie Wish, Amazon und AliExpress … Exklusiver Lieferant für den grenzüberschreitenden …»",
+            "baumwoll-schlafdecke-unifarben-619000: «Masse: 150ￗ200 cm, 200ￗ230 cm», hochschnurstiefel-outdoor-pu-713536: «43，44,45»",
+            "3er-set-teppiche-mit-marmor-effekt-153088: «Dicke: appro × . 1.2MM (manual measurement with some deviation)», trainingsset-fur-hunde-mit-brustgeschirr-894912: «s small suitable for 15-25kg dogs»",
+            "Titel mit SKU: kuscheliges-bettkissen-bz22904-005952 «Kuscheliges Bettkissen BZ22904», bearings-spinnrolle-long-cast-sh10000-sh12000-889728; Markdown: swiss-alpine-cow-with-floral-crown-premium-semi-glossy-paper-poster «**Einzigartiges Alpenmotiv:**»"
+          ],
+          "fix": "Text ersetzen per productUpdate(descriptionHtml/title):\n(1) In allen descriptionHtml ￗ→«×» (mit Leerzeichen) und ，→«, »; zusätzlich ；：（） auf ASCII. Danach die Gegenprobe Regex [　-ヿ一-鿿＀-￯] = 0.\n(2) Die Sätze mit «Dropshipping», «AliExpress», «Wish», «Lieferant für den grenzüberschreitenden» und «1688» ersatzlos streichen.\n(3) Die 3 englischen Datenblattsätze von Hand übersetzen («ca. 1,2 mm (manuell gemessen, kleine Abweichung möglich)», «Grösse S: für Hunde von 15–25 kg», «spülmaschinenfest»).\n(4) SKU-Codes aus den 2 Titeln entfernen (Regel 3); «SH10000/SH12000» ist eine Modellangabe und darf bleiben, wenn sie gewollt ist.\n(5) «**x**» in <strong>x</strong> umwandeln.\nWächter: die Regex für CJK und Vollbreite sowie \\b(dropshipping|aliexpress|1688|wish)\\b in automation/strip_supplier_leaks laufen lassen (website_hygiene_runner läuft alle 2 h); sie fehlt dort offenbar.",
+          "impact": "mittel",
+          "cause": "Die Felder des CJ-Datenblatts wurden ungefiltert in den Faktenblock übernommen. strip_supplier_leaks kennt Vollbreitenzeichen und Plattformnamen in Fliesstext nicht."
+        },
+        {
+          "name": "Geprüft ohne Befund: Preise, Streichpreise, leere Beschreibungen, Titellänge, ß, HTML-Gerüst",
+          "count": "0 Defekte. Preise: 678'935 aktive Varianten, alle Endungen .90 (678'687), .00 (239) oder .50 (9), 0 auf CHF 0. Streichpreis: kein einziger compareAtPrice gesetzt, also auch 0 «Streichpreis ≤ Preis». Leere Beschreibung (< 40 Zeichen Text): 0. Titel über 140 Zeichen: 0. ß in Titel oder Beschreibung: 0. Ungleich offene/geschlossene p/ul/li/div/strong/table: 0. Die 460 Funde von «&lt;/&gt;» sind korrekt maskierte Zeichen (z. B. «50 cm < Länge ≤ 65 cm») und kein Defekt.",
+          "examples": [
+            "Preisquelle: /tmp/kost28.jsonl (13.12. 14:29) verbunden mit den ACTIVE-IDs aus /tmp/anschluss_katalog.jsonl (13.12. 20:22)",
+            "«&lt;» als Fehlalarm: herren-plus-size-fleece-jacke-mit-revers-627100 «(50cm &lt; Länge ≤ 65cm)» wird richtig als «<» angezeigt",
+            "Treffer «null» als Fehlalarm: msq-12-teiliges-make-up-pinselset-be137d «null Hautreizung» ist deutsches Wort"
+          ],
+          "fix": "Nichts zu tun. Hinweis: Es gibt null Streichpreise. Falls Rabatt-Anzeige gewünscht ist, wäre das ein Betreiber-Entscheid und keine Reparatur.",
+          "impact": "niedrig",
+          "cause": "Preisregel .90 wird von den Importern konsequent gesetzt."
+        }
+      ],
+      "verdicts": [
+        {
+          "name": "Faktenblock «Produktdetails»: Zeilen «Farbe:/Varianten:» tragen rohe CJ-Variantenschlüssel",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "All 5 examples reproduced on the 13.12. export: LDP…, XZWY…, XC 1688 …, JJF106230color in the text, English «Black Belt Black Shell» next to a German option. My regex is broader and finds 1'283 products with English words or codes in the Farbe line. Of those, 45 have no color option. Khaki and Beige produce many false hits, so the claimed 559 is plausible but was not reproduced exactly.",
+          "note": "The journal entry of 10.10. names exactly this gap (produktdetails_wahrheit.py ignores products without a color option) and leaves it open. The tool has MODUS=spiegel and LISTE. Step (c) must run before (a), otherwise spiegel copies the codes and English values from the option into the text. Example: XC 1688 is also in the option on 15449068175745 and must be changed there too («1688» is a platform name). The fix only touches descriptionHtml and option labels. Orders and the POD editor are unaffected. Exclude POD products from the list."
+        },
+        {
+          "name": "Doppelte Produkttitel",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Exactly 51 groups with 108 active products, reproduced. Arbeitsschuhe 6×, SmartWatch 3×, Gemüseschneider 2× and Hundehalsband 2× match the stated IDs.",
+          "note": "Rule 2 applies: put to DRAFT with duplikat-auto-draft only when the main image matches (dedup_by_image on a fresh export). Different goods get a distinguishing feature in the title. Drafting takes the product off Google, which is fine because that is ordinary duplicate cleanup and nothing is added back. Before drafting, check for open orders."
+        },
+        {
+          "name": "Englische bzw. Denglisch-Titel",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "27 active products with my rough word list (claimed: 37 with a stricter heuristic). All 5 examples confirmed, among them crossbody-bag-one-shoulder…, american-retro-black-aromatherapy-candle and mini-fast-charge-24w-wireless-charger.",
+          "note": "The journal entry of 06.12. only covers the newest 60 imports (0 English). The older backlog is untouched. Rewrite titles by hand, no Kimi. Keep handle and SEO. The Google feed only takes the title over, nothing is added back."
+        },
+        {
+          "name": "Umlaute als ae/oe/ue oder ohne Umlaut",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Titles: 10 with ae/oe/ue (sportuhr-fuer-maenner, kuechenbuerste…, magnetischer-wireless-ladegeraet …) plus 2 with fur/uber (laufshirt-fur-maenner, schutzhaube-fur-kinder), 12 in total against 16 claimed. Descriptions: 201 with ae/oe/ue forms against roughly 230 claimed.",
+          "note": "The journal has no entry, so this is open. Safe only with a DRY run, whole words only and the listed exceptions (Bärn/Baern, Faux Fur, pod-sticker-text, customer text). Do not run \\bfur\\b blindly over descriptions because of «faux fur». Never touch handles."
+        },
+        {
+          "name": "Lieferanten-Rohtext-Reste (Vollbreitenzeichen, Plattformnamen, englische Datenblattsätze, SKU im Titel, Markdown)",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Full-width/CJK characters: 11 products, reproduced (baumwoll-schlafdecke-unifarben-619000, hochschnurstiefel-outdoor-pu-713536 …). «Dropshipping»/«AliExpress» in the text: 2 (japanisches-kinderkissen…, danyuan-l301-druckkopf…). English datasheet sentences, SKU titles and Markdown were not measured separately.",
+          "note": "strip_supplier_leaks.mjs has no pattern for dropshipping, aliexpress or full-width characters (grep found nothing), so the gap in the watcher is confirmed. The fix is text-only. Do not cut «Wish» as a plain word without context, since it can also be an ordinary word."
+        },
+        {
+          "name": "Geprüft ohne Befund: Preise, Streichpreise, leere Beschreibungen, Titellänge, ß, HTML-Gerüst",
+          "real": false,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Prices confirmed from /tmp/kost28.jsonl: 678'963 variants, .90 = 678'715, .00 = 239, .50 = 9, 0 at CHF 0, 0 compareAtPrice set. The other parts were not measured again.",
+          "note": "There is no defect here, so nothing needs fixing. «0 strike-through prices» is not a defect. Whether to show discounts is the operator's decision."
+        }
+      ]
+    },
+    {
+      "dim": "bilder-varianten",
+      "classes": [
+        {
+          "name": "Absurde Ausreisser-Preise bei einzelnen Varianten (CJ-Einkaufspreis-Fehler wird 1:1 übernommen)",
+          "count": "27 Varianten in 14 aktiven Produkten kosten mehr als das Vierfache des Medianpreises ihres Produkts (Ausreisser über CHF 60, Set/Bundle/Stück-Varianten ausgenommen). Dazu 2 Produkte mit umgedrehter Mengenstaffel. Gemessen per Bulk-Export am 13.12.2026 um 22:20 UTC: 62'597 ACTIVE-Produkte, 678k Varianten. 0 Varianten liegen unter dem EK, also sind die Preise vom EK abgeleitet: Bei diesen Varianten liefert CJ selbst einen falschen EK.",
+          "examples": [
+            "sommer-fashion-strand-sandale-626200 (Produkt 15503948120449): Variante «Grau-Blau / 37» kostet CHF 1180.90, die Geschwister CHF 64.90–138.90 (EK 958.61)",
+            "damen-kleid-moonlight-melody-624800 (16615410958727): «Mondlichtfarbe / S» CHF 227.90, die übrigen Varianten CHF 21.90",
+            "berglaufschuhe-629600: alle Farben in Grösse 41 kosten CHF 129.90–130.90, die anderen Grössen CHF 28.90; dasselbe Muster bei kinder-winterstiefel-aus-leder-mit-fell-396160 (Gr. 33 CHF 150.90 statt 30.90) und high-waist-flared-jeans-im-vintage-look-616000 (L CHF 126.90 statt 29.90)",
+            "abstandsklebeband-2-m-e97e96: «1 Stück» CHF 154.90, «5 Stück» CHF 23.90 (umgedrehte Staffel); kugelbahn-bauset-mit-kugeln-337792: 100er CHF 175.90, 104er CHF 111.90",
+            "denim-jacke-fur-herren-fruhling-herbst-627600 «XXL» CHF 217.90 bei Median 37.90; franzosisches-a-linien-kleid-mit-geometrischem-602700 «L» CHF 108.90 bei Median 25.90"
+          ],
+          "cause": "Der Preislauf rechnet EK × Faktor. CJ führt bei einzelnen Varianten falsche variantSellPrice-Werte (z. B. 958 statt ~50). Ein Plausibilitäts-Gate innerhalb des Produkts gibt es nicht.",
+          "fix": "Nur lesend, ohne Wirkung vor dem Entscheid. Je Treffer den EK bei CJ nachfragen (product/variant/queryByVid). Ist der EK bei CJ wirklich so hoch, die Variante nicht verkaufen: inventoryItemUpdate(tracked:true), danach productVariantsBulkUpdate(inventoryPolicy:DENY) bei Menge 0 oder productVariantsBulkDelete für genau diese Varianten-IDs. Ist der CJ-EK falsch, den Preis auf den Median der Geschwister mit gleicher Grösse oder Farbe setzen, mit productVariantsBulkUpdate(price). Liste neu bauen: Bulk-Export variants{id title price inventoryItem{unitCost}}, Regel price > 4×median UND price−median > 60, Titel ohne Set/Bundle/Stück. Danach dieselbe Regel als Gate in den CJ-Preislauf und den Importer einbauen und als Wächter mit Ampelzeile führen, damit Neuimporte erfasst werden.",
+          "impact": "hoch"
+        },
+        {
+          "name": "Englische und Chinglish-Optionswerte im deutschen Shop",
+          "count": "587 aktive Produkte mit 2'089 Optionswerten, die echte englische Wörter enthalten. Lehnwörter wie Pink, Gold, Khaki, Beige, Orange, Set, Version und Box sind ausgenommen. Häufigste Wörter: Upgrade 463, Style 195, Black 123, Size 113, Blue 112, Light 92, Red 85, With 84, Green 84, Suit 81, Dark 76, Pieces 62.",
+          "examples": [
+            "akku-handsauger-fur-auto-heim-muhelose-sauberkeit: Farbe «English PackagingGray»",
+            "mattes-make-up-pinselset-mit-nylonborsten-618800: «Brush Set Zipper Bag» und «Brush Set Socket Bag»",
+            "20-teiliges-make-up-pinselset-champagner-614000: «Champagne-18 Pieces-Makeup Brush»",
+            "korean-cartoon-pants-set-2-stuck-fd1a59: «Dark powder-100»; sandalen-mit-perlen-und-stilettoabsatz-604000: «7cm Wine red»; wasserdichte-gummistiefel-mit-dinosaurier-moti-120896: «Rot edge blue»",
+            "augenmassagegerat-mit-warmekompresse-993088: «007Upgrade»; uv-nagellack-set-glitzer-uni-farben-619500: «6pcs18»"
+          ],
+          "cause": "Der Importer übersetzt den CJ-Wert variantKey/variantNameEn nur teilweise. Gemischte Werte wie «Rot edge blue» zeigen, dass die Farbübersetzung nur das erste Token ersetzt. Die vorhandenen Werkzeuge farbwerte_uebersetzen.py und farbwerte_zusammengesetzt.py erfassen den Rest nicht.",
+          "fix": "Bestehende Werkzeuge mit erweiterter Wortliste nutzen (automation/farbwerte_uebersetzen.py bzw. auswahl_werte.py, keinen neuen Übersetzer bauen). Zuerst ein Trockenlauf mit Wortgrenzen. Wortliste: black→Schwarz, blue→Blau, red→Rot, green→Grün, white→Weiss, light→Hell-, dark→Dunkel-, with→mit, without→ohne, and→und, pieces/pcs→Stück, upgrade(d)→verbessert, style→Stil, size→Grösse, suit→Set, plug→Stecker, package/packaging→Verpackung; «English Packaging» ganz streichen. Schreiben mit productOptionUpdate(productId, option{id}, optionValuesToUpdate:[{id,name}]). Danach die Varianten-Titel zurücklesen und bei Doppelwerten pro Option abbrechen, wegen der Farbwert-Dubletten-Falle. Erkennungs-Regex für einen Wächter: \\b(with|without|and|black|blue|red|green|white|light|dark|brown|grey|gray|navy|sky|size|suit|pieces?|plug|package|packaging|small|bag|button|type|upgrade|style|english)\\b auf options.values.",
+          "impact": "mittel"
+        },
+        {
+          "name": "Bild-Qualität: Hauptbild unter 500 px bzw. alle Bilder winzig",
+          "count": "188 aktive Produkte haben ein erstes Bild mit kürzerer Kante unter 500 px. Bei 8 davon sind ALLE Bilder unter 250 px. 41 der 188 sind Fortura-Spielwaren mit Handle «-fga…». Fehlende Bilder: 0. FAILED-Medien: 0. Produkte ohne featuredMedia: 0. Echte Platzhalterbilder: 0 (der einzige Treffer «Front_default.png» ist eine Printful-Datei und ein Fehlalarm).",
+          "examples": [
+            "sportliche-umhangetasche-mit-usb-ladeanschluss-371648 (16610148843911): alle Bilder ca. 220×320 px",
+            "mack-granite-mull-lkw-fga02812 (15470013350273): einziges Bild 450×204 px",
+            "bworld-frau-mit-hellem-hauttyp-und-blauer-fga060408 (15470032224641): 192×425 px",
+            "heizkissen-fur-rucken-und-korper-12x24-ebb212: 400×400; kissenbezug-personality-white-couple-2er-set-732928: 396×287",
+            "maulbeerseiden-gesichtsmaske-fur-damen-609500: Hauptbild 386×508"
+          ],
+          "cause": "Der Fortura-Feed liefert für Bruder-, Siku- und BWorld-Artikel nur Miniaturen. Bei einigen CJ-Produkten ist ein kleines Galeriebild an Position 1 gerückt. Weder Importer noch Wächter prüfen eine Mindestauflösung.",
+          "fix": "Für die 147 Nicht-Fortura-Produkte: Hat das Produkt weitere Bilder mit mindestens 800 px, das grösste mit productReorderMedia an Position 0 setzen. Dafür gibt es schon automation/hauptbild_grossbild.py, die Schwelle auf 500 px prüfen bzw. setzen und neu laufen lassen. Für die Fortura-«fga»-Produkte und die 8 mit ausschliesslich winzigen Bildern: Bild_2–5 aus dem Feed nachladen (fortura_image_backfill-Logik). Gibt es nichts Grösseres, das Produkt aus den Werbekanälen nehmen bzw. auf DRAFT setzen; Google verlangt für Bekleidung mindestens 250 px, gut sichtbar ist es erst ab 500 px. Liste: Bulk media{... on MediaImage{image{width height}}}, Regel min(width,height)<500 am ersten Bild.",
+          "impact": "mittel"
+        },
+        {
+          "name": "Nichtssagende Optionswerte «Modell 1 / Modell 2 / 1Farbe» ohne eigenes Variantenbild",
+          "count": "1'630 aktive Produkte (alle CJ), bei denen ALLE Werte einer Option nur aus Nummern bestehen («Modell N», «N Stil», «Nr.N», «NFarbe»). Optionen: Ausführung 631, Modell 620, Farbe 270. Davon sind 99 «Grösse»-Optionen echte Ringgrössen («No 7») und kein Fehler, bleiben also ca. 1'530. Stichprobe 40 Produkte: 34 haben ein eigenes Bild je Variante (Auswahl über das Bild geht). 6 von 40 (ca. 15 %, hochgerechnet ca. 200–230 Produkte) haben keine eigenen Variantenbilder, dort wählt die Kundin blind.",
+          "examples": [
+            "blumen-denim-patchwork-hoodie-fur-damen-603500: «Modell 1 / S»… ohne eigene Variantenbilder",
+            "freizeit-jacke-fur-herren-mit-print-609300: «Modell 1 / M»… ohne eigene Variantenbilder",
+            "sakura-optisch-variables-stickgarn-150d-881728: «Modell 1/2/3» ohne eigene Variantenbilder",
+            "gro-e-maus-matte-610700: Farbe «1Farbe … 5Farbe»",
+            "bronzefarbene-pferdeskulptur-fur-wohnzimmer-802176 (16778281353607): Farbe «1 Stil … 4 Stil»"
+          ],
+          "cause": "Der CJ-Importer ersetzt unbrauchbare CJ-Werte (Codes, Chinesisch) durch eine laufende Nummer, statt einen beschreibenden Wert aus dem CJ-Variantenbild abzuleiten.",
+          "fix": "Je Produkt prüfen, ob jede Variante ein eigenes Variantenbild hat: variants{image{url}}, alle gesetzt und voneinander verschieden. Wenn ja: Option in «Motiv» umbenennen und den Wert per Vision aus dem Variantenbild ableiten (z. B. «Blau mit Rosen»), Schreibweg productOptionUpdate(optionValuesToUpdate). Wenn nein: Variantenbilder aus CJ nachziehen (automation/cj_variante_bild.py bzw. cj_variantenbild.mjs), danach erst benennen. Die Regex für den Wächter ^(Stil|Modell|Model|Style|Typ|Type|Muster|Variante|Farbe|Nr\\.?)\\s?[A-Z]?\\d+[A-Z]?$|^\\d+\\s?(Farbe|Stil|Modell)$ nur auf Nicht-Grössen-Optionen anwenden.",
+          "impact": "mittel"
+        },
+        {
+          "name": "Bestandsführung falsch: tracked=true + inventoryPolicy CONTINUE bei Nicht-POD-Ware bzw. Menge 0",
+          "count": "108 aktive Varianten sind tracked und stehen auf CONTINUE. Davon 82 Printful-POD mit fester Menge 9999 (gewollt, ausgeklammert). Echte Risiken: 4 Varianten mit Fremd-SKU und echter Kleinmenge, 1 Printful-Variante mit Menge 0, dazu 22 CJ-Varianten mit Phantommengen 10'411–40'000. Verkaufte Ware ohne Lieferbarkeit (Ghost-Sale) ist das Muster hinter den Erstattungen #1007–#1010. Aktive Produkte, bei denen alle Varianten availableForSale=false sind: 0. Varianten mit Preis 0 oder unter CHF 2: 0. Optionen mit mehr als 100 Werten: 0.",
+          "examples": [
+            "smart-auto-lufterfrischer-nachfuellbar-aromatherapie: SKU «200000182:193#black cologne» (kein CJ-, BigBuy- oder Printful-Format), Menge 2 bzw. 3, CONTINUE → nach 2–3 Verkäufen Ghost-Sale",
+            "bio-jutebeutel-selbst-gestalten: Variante «Schwarz», SKU 2069171_10457, Menge 0, CONTINUE (Schwester «Oyster» 9999); vermutlich bei Printful nicht lieferbar, analog zur Lehre «Printful 5XL nur US → DENY statt 9999»",
+            "reise-hangematte-aus-fallschirm-nylon-86eb20: 19 Varianten mit Menge 40'000, tracked, CONTINUE",
+            "multifunktionaler-runder-gemuseschneider-be2e21: 3 Varianten mit Menge 10'411–13'462, CONTINUE"
+          ],
+          "cause": "Altimporte, die vor der Regel «tracked + DENY + echte Menge» angelegt wurden, plus ein Produkt aus einer unbekannten Quelle (AliExpress-artige SKU), das von keinem Lieferanten-Wächter erfasst wird.",
+          "fix": "Lufterfrischer: Lieferquelle klären; ohne prüfbare Lieferanten-Referenz nach Regel 14 (Tag keine-lieferanten-ref) auf DRAFT setzen, sonst productVariantsBulkUpdate(inventoryPolicy:DENY). Jutebeutel Schwarz: Printful-Verfügbarkeit von Variante 10457 abfragen; ist sie nicht lieferbar, inventoryPolicy DENY bei Menge 0, sonst die 9999 setzen wie bei den Schwestern. Hängematte und Gemüseschneider: Menge per CJ product/stock/queryByVid setzen und die Policy auf DENY stellen, damit sie zum CJ-Muster tracked+DENY (4'536 Varianten) passt. Wächter-Regel: tracked && inventoryPolicy==CONTINUE && SKU nicht Printful-Format ^\\d+_\\d+$.",
+          "impact": "mittel"
+        },
+        {
+          "name": "Zeichensalat in Varianten: chinesisches Zeichen und «Default Item»",
+          "count": "1 Produkt mit CJK-Zeichen im Optionswert (2 Varianten). 1 Produkt mit Optionswert «Default Item» (5 Varianten). Option-Namen mit CJK: 0.",
+          "examples": [
+            "yoga-und-sporttasche-cb873a: Farbe «Viole枟 Fitness Tasche M» und «… L» (gemeint ist «Violett»)",
+            "high-waisted-capri-jeans-fur-herren-605700: «Default Item / M», «Default Item / L», «Default Item / XL», «Default Item / 2XL», «Default Item / 3XL»"
+          ],
+          "cause": "Ein Kodierungsfehler beim Übersetzen bzw. Abschneiden (der Rest von «Violett» wurde zu einem CJK-Zeichen), und der CJ-Platzhalter «Default Item» als erste Option wurde nicht entfernt.",
+          "fix": "Yoga-Tasche: productOptionUpdate, Werte zu «Violett · Fitness-Tasche M» bzw. «… L». Capri-Jeans: die Option mit dem einzigen Wert «Default Item» per productOptionsDelete entfernen (bleibt nur die Grösse), alternativ den Wert in die echte Farbe aus dem Bild umbenennen. Gate in den Importer bzw. Wächter: Regex [　-鿿가-힯＀-￯] und \\bDefault Item\\b auf options.values.",
+          "impact": "niedrig"
+        }
+      ],
+      "verdicts": [
+        {
+          "name": "Absurde Ausreisser-Preise bei einzelnen Varianten (CJ-Einkaufspreis-Fehler wird 1:1 übernommen)",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "/tmp/preis_export.jsonl (13.12. 12:42, 62'407 aktive, 678'607 Varianten), Regel Preis > 4× Median UND Preis − Median > 60, ohne Set-Ausschluss: 21 Produkte mit 42 Varianten. Bei Abzug der Stück/Set-Fälle passt das zu 14/27. Live nachgemessen: Sandale 1180.90 (EK 958.61), Moonlight S 227.90 (EK 184.39), Berglaufschuh Gr. 41 129.90–130.90 (EK ~105), Winterstiefel Gr. 33 150.90 (EK 121.88), Jeans L 126.90 (EK 102.6), Denim XXL 217.90, A-Linien L 108.90. Weitere Treffer: intelligenter-rollball-fur-katzen-776896 368.9 bei Median 26.9, retro-deko-kunstset 905.9 bei Median 105.9, v1spro-programmer 369.9 bei Median 35.9.",
+          "note": "Die Klasse ist echt, und die Lücke ist nachgewiesen. preis_ausreisser_wache.py prüft nur den BILLIGSTEN Preis je Produktart. Die Varianten-Prüfung (variantenfehler) misst Preis > 3× EIGENER EK. Hier ist aber der EK selbst der Ausreisser (Preis ≈ 1,2 × EK), deshalb fängt keine der beiden Regeln das. Einschränkung zum Befund «umgedrehte Staffel»: Beim Abstandsklebeband kosten 1–4 Stück CHF 154.90 bei einem EK von 6–12. Das ist ein Preisfehler bei normalem EK und kein EK-Fehler. Die vorhandene Varianten-Prüfung führt ihn schon (PREIS-AUSREISSER.md, 24.9×), die Heilung ist preisfehler_varianten.py. Bei der Kugelbahn (100 Stück 175.90 bei EK 140.94, 104 Stück 111.90 bei EK 89.13) liegt das Problem im CJ-EK. Ein EK-Deckel ist bewusst abgelehnt (07.12.), betrifft aber nur absolut teure Ware, nicht diese Klasse. Sicherer Weg: zuerst den EK bei CJ nachfragen (queryByVid). Ist der hohe EK echt, die Variante auf DENY setzen und nicht löschen. Ist er falsch, Preis UND unitCost korrigieren, und zwar über preisfehler_varianten.py mit Sicherung. Die Bestellung läuft über SKU/vid und bleibt davon unberührt."
+        },
+        {
+          "name": "Englische und Chinglish-Optionswerte im deutschen Shop",
+          "real": true,
+          "already_handled": true,
+          "fix_safe": false,
+          "count_checked": "/tmp/farbmuster_export.jsonl (13.12. 12:24, 62'276 Produkte), Wortgrenzen-Regex aus dem Befund: 722 Produkte, 3'224 Werte. Die Zählung ist lockerer als die des Prüfers, deshalb liegt sie höher. Top-Wörter: upgrade 463, black 436, blue 379. Beispiele live bestätigt (EnglishPackagingSilverPurple, Brush Set Zipper Bag, Champagne-18 Pieces-Makeup Brush, 7cm Wine red, Grün edge green, 007Upgrade).",
+          "note": "Bekannt und bewusst konservativ behandelt. automation/variant_value_clean.py läuft täglich im Aufseher und hat am 13.12. 08:13 alles durchlaufen (dropship/VARIANTENWERTE-ENGLISCH.md: 2'004 Kandidaten-Optionen, 235 Werte übersetzt, 6'369 Werte mit unbekanntem Wort ABSICHTLICH stehen gelassen). Die Regel lautet: übersetzen nur, wenn JEDES Wort bekannt ist. Daneben läuft täglich variantenwert_ki.py mit MAX 60 (KI + Zweitprüfer). «Upgrade» gilt laut auswahl_werte v3 und Zweitprüfer-Prompt ausdrücklich als deutsch, also stimmt die Hauptzahl «Upgrade 463» nicht. Der vorgeschlagene Wort-für-Wort-Tausch (upgrade→verbessert, suit→Set, light→Hell-) erzeugt genau die Mischwerte, die die Regel verhindern soll, und widerspricht der Lehre «KI-Werte für Kundinnen brauchen einen Zweitprüfer». Dazu kommen die Fallen «kollision-nach-uebersetzung» (31) und Kleidungsstück-im-Wert (69). Wenn überhaupt: MAX von variantenwert_ki erhöhen. Keine neue Wortliste."
+        },
+        {
+          "name": "Bild-Qualität: Hauptbild unter 500 px bzw. alle Bilder winzig",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": false,
+          "count_checked": "Die Gesamtzahl 188 habe ich nicht neu gezählt. Alle 6 Beispiele live bestätigt: Umhängetasche 220×318 (alle Bilder), Mack-LKW 450×204, BWorld 192×425, Heizkissen 400×400 (weitere 782–786), Kissenbezug 396×287 (weiteres 1000×1000), Gesichtsmaske 386×508 (weitere 800×800).",
+          "note": "Teilweise bekannt. Die ersten drei tragen schon den Tag `bild-zu-klein`. Laut Journal (26.08. und A5) gibt es für 360 Produkte mit nur winzigen Bildern bei CJ und Fortura kein besseres Material, und Google beanstandet das nur für Shopping Ads, nicht für Gratis-Einträge. Dort ist das Draften also eine bewusst nicht gewählte Option. Echte offene Lücke: Heizkissen, Kissenbezug und Gesichtsmaske tragen `bild-ok`/`bildmass-ok-0906`, obwohl ihr Hauptbild unter 500 px liegt und im selben Produkt Grossbilder vorhanden sind. Das ist der Fall von hauptbild_grossbild.py (MINI=500, GROSS=800), und das Werkzeug ist nicht im Aufseher verdrahtet. Sicher ist nur Teil 1: hauptbild_grossbild.py MIT seiner Kontaktbogen-/Werbetafel-Prüfung laufen lassen (die erste Fassung hätte 44 % der Fälle verschlechtert, also kein blindes «grösstes Bild nach vorn»). Teil 2 (DRAFT bzw. aus den Werbekanälen nehmen) widerspricht dem Entscheid und greift in den Google-Kanal ein, der dem GMC-Schaufenster gehört."
+        },
+        {
+          "name": "Nichtssagende Optionswerte «Modell 1 / Modell 2 / 1Farbe» ohne eigenes Variantenbild",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "/tmp/farbmuster_export.jsonl: 1'511 Optionen (ohne Grösse/Size), deren Werte ALLE nur Nummern sind (Ausführung 627, Modell 606, Farbe 263, Variante 7, Stil 6). Das passt zu den ~1'530 des Prüfers. Live: blumen-denim-patchwork-hoodie 0/80 Varianten mit Bild, freizeit-jacke 0/78 → die Kundin wählt blind. Stickgarn 14/14 mit Bild, aber nur 1 verschiedenes → auch blind. Maus-Matte 18/18 (17 verschiedene) und Pferdeskulptur 4/4 (4 verschiedene) haben brauchbare Variantenbilder.",
+          "note": "«Modell N» ist ein bewusster Ersatz für Lieferantencodes (Journal 09.10., farbcode_modell.py) und kein Fehler an sich. Offen ist nur die Teilmenge ohne eigene, verschiedene Variantenbilder. Dafür gibt es keinen Wächter. Sicher ist zuerst der Bild-Teil: Variantenbilder aus CJ je vid nachziehen (cj_variantenbild.mjs), denn die CJ-Zuordnung je vid ist belegt. Ein Umbenennen per Vision nur mit zwei übereinstimmenden Modellen (Zweitprüfer-Regel), sonst «Modell N» stehen lassen. Die Bestellung läuft über die SKU (CJ-<vid>), deshalb bricht ein Umbenennen keine Bestellungen. «Farbe/Abmessung»-Paare mit «1Farbe» und eigenen Bildern sind kein Notfall."
+        },
+        {
+          "name": "Bestandsführung falsch: tracked=true + inventoryPolicy CONTINUE bei Nicht-POD-Ware bzw. Menge 0",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": false,
+          "count_checked": "/tmp/cj_lager_export.jsonl (13.12. 11:58): CJ-Varianten CONTINUE/untracked 666'910, DENY/tracked 4'535, DENY/untracked 114, CONTINUE/tracked 22 (stimmt mit «22» überein). Live: Lufterfrischer 4 Varianten CONTINUE/tracked, SKU «200000182:193#black cologne», Menge 2/3/96. Jutebeutel Schwarz 2069171_10457 Menge 0 CONTINUE (Oyster 9999). Hängematte 19 tracked mit 40'000 + 14 untracked, Gemüseschneider 10'411–13'462.",
+          "note": "Die Klasse ist echt, aber nur zwei Fälle haben echtes Risiko. (1) Der Lufterfrischer gehört zu den 38 «AliExpress-Property-Strings», die laut CJ-IMPORT-LOG.md «bewusst noch NICHT gedraftet» wurden (Grenzfall, manuelle Beschaffung möglich, Entscheid beim Betreiber). Bei Menge 2–3 auf CONTINUE ist er trotzdem eine Ghost-Sale-Gefahr, also dem Betreiber vorlegen und nicht still draften. (2) Jutebeutel Schwarz ist POD (Editor «heilig», Regel 4): erst die Printful-Verfügbarkeit klären, nach jeder Änderung pod_editor_qa.mjs. Die CJ-Teilklasse ist KEIN Risiko. Bei CJ ist CONTINUE der Normalfall (666k Varianten untracked), und 10k–40k sind CJ-Lagermengen, keine Phantome. CJ pauschal auf DENY + Menge umzustellen kann bei verzögertem Bestandsabgleich verkäufliche Ware sperren oder Bestellungen blockieren, darum ist der vorgeschlagene CJ-Fix nicht sicher."
+        },
+        {
+          "name": "Zeichensalat in Varianten: chinesisches Zeichen und «Default Item»",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Voll-Scan von /tmp/farbmuster_export.jsonl: genau 1 Produkt mit CJK im Optionswert (yoga-und-sporttasche-cb873a, «Viole枟 Fitness Tasche M»/«… L») und genau 1 Produkt mit «Default Item» (high-waisted-capri-jeans-fur-herren-605700, Option «Ausführung» mit dem einzigen Wert «Default Item», 5 Varianten). Beide live als ACTIVE bestätigt.",
+          "note": "Es sind Restfälle. variant_value_clean.py entfernt «Default Item» nur als Suffix («- Default Item», DEFITEM-Regex), nicht als einzigen Wert einer eigenen Option. CJK wird nirgends abgefangen. Die Fixes sind sicher und klein: Bei der Yoga-Tasche beide Werte mit productOptionUpdate umbenennen («Violette Fitness-Tasche M/L», passend zu den Geschwistern «Grüne Fitness Tasche M»). Bei der Capri-Jeans die Option «Ausführung» mit dem Einzelwert per productOptionsDelete entfernen. Die SKUs (CJ-<vid>) bleiben, deshalb ist die Bestellung nicht betroffen. Danach zurücklesen. CJK-Regex und «^Default Item$» in variant_value_clean.py ergänzen, damit Neuimporte erfasst werden. Die Wirkung ist gering (2 Produkte)."
+        }
+      ]
+    },
+    {
+      "dim": "kollektionen",
+      "classes": [
+        {
+          "name": "Sammelkollektion «Aufbewahrung» (aufbewahrung-sub) ist zur Hälfte fachfremd",
+          "count": "2'710 aktive Produkte in /collections/aufbewahrung-sub (Hauptmenü: Wohnen & Garten > Aufbewahrung & Möbel > «Alle Aufbewahrung»). Stichprobe: 132 von 237 aktiven Produkten (56 %) haben kein Wort für Aufbewahrung, Box, Korb, Organizer, Regal, Halter usw. im Titel. Von 2'724 aktiven Produkten mit dem Tag «Aufbewahrung» tragen 2'688 den Sammel-Produkttyp «Aufbewahrung & Organizer».",
+          "examples": [
+            "meeres-themen-badesalzkugeln-610600 «Meeres-Themen Badesalzkugeln» (Typ Aufbewahrung & Organizer)",
+            "m-2-ssd-aluminium-gehause-634500 «M.2 SSD Aluminium Gehäuse»",
+            "16-farben-nagelgel-set-fur-ombre-nail-art-629600 «16 Farben Nagelgel-Set»",
+            "portabler-gaskocher-fur-outdoor-629800 «Portabler Gaskocher für Outdoor»",
+            "flying-squirrel-backlit-24gbt-bluetooth-set-to-627000 «Mini-Tastatur mit Bluetooth» (in Kollektion gid://shopify/Collection/687966650753)"
+          ],
+          "cause": "Die Smart-Regel lautet nur «TAG EQUALS Aufbewahrung». Dieser Tag hängt am Sammel-Produkttyp «Aufbewahrung & Organizer», den Importer und produkttyp_vereinheitlichen.py als Auffangkorb vergeben (laut Journal vom 22.09. ein bekannter Sammeltyp). Zweite Folge: wohnen-dekoration schliesst mit «TAG NOT_EQUALS Aufbewahrung» genau diese fehlsortierten Teile aus, sodass Rollo, Ziergras und Kissenbügel aus Wohnen herausfallen.",
+          "fix": "Zuerst trocken laufen lassen (DRY), Regeln in dropship/_kollektion_regeln_alt.json sichern. (a) Schnellste Lösung: Regel von aufbewahrung-sub auf Titel-Wörter umstellen. Per collectionUpdate(input:{id:\"gid://shopify/Collection/687966650753\", ruleSet:{appliedDisjunctively:true, rules:[{column:TITLE,relation:CONTAINS,condition:\"Aufbewahrung\"},…\"Organizer\",\"Box\",\"Korb\",\"Regal\",\"Kiste\",\"Behälter\",\"Vakuumbeutel\",\"Schublade\",\"Ablage\"]}}) – Muster wie kollektion_regel_leck.py. Die neue Regel vorher gegen den GANZEN Katalog auf Zugänge messen (Lehre PC-Gaming 03.12.). Achtung Wortteile: «Box» trifft auch «Boxershorts» und «Musikbox», darum dort Ausschlussregeln setzen. (b) Gründliche Lösung: die 2'688 Produkte mit Typ «Aufbewahrung & Organizer» über die vorhandene Titel-Zuordnung in kategorie_rein.py bzw. cat_tags.mjs neu typisieren. Wo keine Zuordnung passt, den Tag «Aufbewahrung» entfernen (tagsRemove). Mit Bulk-Export, DRY und Ledger arbeiten.",
+          "impact": "hoch"
+        },
+        {
+          "name": "Grosse Hub-Kollektionen mit MANUAL-Sortierung stehen seit Monaten still",
+          "count": "641 veröffentlichte Smart-Kollektionen sind auf MANUAL sortiert. Bei den 40 grössten zeigen 39 auf den ersten 24 Karten kein Produkt, das in den letzten 30 Tagen angelegt wurde. Neue Ware hängt sich bei MANUAL hinten an. Einzige Ausnahme: neu-eingetroffen, die neuheiten_rotation.py täglich nachsortiert.",
+          "examples": [
+            "damen-mode «Damen-Mode» (11'726 aktiv, jüngste der ersten 24 Karten vom 04.08.)",
+            "elektronik-technik (3'454 aktiv, jüngste 01.08.; seit heute Abend Startseiten-Reihe 2 und Hauptmenü «Elektronik»)",
+            "trends-gadgets (2'887 aktiv, jüngste 03.08.; Menü Gaming & Gadgets > Lifestyle & Trends)",
+            "beauty-pflege (4'508, jüngste 11.08.), fur-ihn (3'904, 09.08.), uhren (3'308, 18.08.)",
+            "blitzversand-schweiz (1'596, jüngste 24.07.)"
+          ],
+          "cause": "Das Journal vom 28.07. hält für neu-eingetroffen, trends-gadgets, elektronik-technik, wohnen-dekoration und blitzversand-schweiz noch CREATED_DESC fest. Gemessen sind heute alle MANUAL. kollektion_auftauen.py fasst MANUAL nie an, weil es MANUAL für handkuratiert hält. Nur neu-eingetroffen hat eine Rotation. Zur Einordnung: Die Prüfung vom 03.12. bewertete die ersten Karten der ChatGPT-Landekollektionen als «sinnvoll». Die Reihenfolge ist also gepflegt, aber eingefroren, nicht falsch.",
+          "fix": "Nur Hubs ohne bewusste Kuratierung (nicht bestseller, Anlass- oder Saisonkollektionen, blitzversand mit kaufbar_dauerhaft). Variante A: dieselbe Kopf-Rotation wie in neuheiten_rotation.py auf die Top-20-Hubs ausweiten, also täglich die neuesten kaufbaren mit ≥2 Bildern per collectionReorderProducts auf Platz 1–24 holen. Variante B: collectionUpdate(input:{id, sortOrder:CREATED_DESC}) für Hubs ohne Eintrag in data/anlass_kollektionen.json oder in der Ledger von anlass_lieferzeit_wache. Vorher Liste per DRY und Ledger mit sortOrder «vorher». Danach prüfen, ob der Wächter AUSVERKAUFT_OBEN_MAX auch für diese Hubs gilt.",
+          "impact": "mittel"
+        },
+        {
+          "name": "Veröffentlichte Kollektionen mit 1–2 kaufbaren Produkten (Sackgassen), eine davon im Hauptmenü",
+          "count": "13 veröffentlichte Kollektionen haben ≤2 aktive Produkte (exakt gezählt per productsCount status:active AND collection_id). Keine trägt seo.hidden. Leer (0 aktiv) ist keine.",
+          "examples": [
+            "silberketten: 2 aktiv von 47, im Hauptmenü Schmuck > Halsketten & Anhänger > Silberketten (gid://shopify/Collection/755667206535)",
+            "parfuem-damen: 1 aktiv von 629 (gid://shopify/Collection/689883971969); damen-duefte: 1 aktiv von 647 (gid://shopify/Collection/689353392513)",
+            "powerbanks-mini 1/53, powerbanks-magnetisch 1/41, powerbanks-solar 1/26, powerbanks-mit-kabel 2/26, akkus-18650-lithium 2/36 (Powerbanks bewusst gedraftet, weil keine CH-Linie besteht)",
+            "saison-adventskalender 1/24, rizinusoel 2/6, top-5-start 2/6, ft-wohndeko-ft 2/9, verpackung-versand 2/12"
+          ],
+          "cause": "Die Ware wurde gedraftet (keine CH-Versandlinie, Dubletten, Lieferanten-Urteile), die Kollektionen blieben aber veröffentlicht. kollektion_leer.py meldet erst bei 0 aktiven, 1–2 bleiben darunter. Bei Silberketten liegt das Menü-Tor von koll_leer_heilen dazwischen.",
+          "fix": "Je Fall entscheiden. Menüpunkt «Silberketten» per menuUpdate auf die Elternkollektion (Halsketten) umhängen oder entfernen. Für die Powerbank-, Akku-, Parfum- und Duft-Kollektionen ohne Menüeintrag: Weiterleitung anlegen (urlRedirectCreate /collections/<handle> → nächste Elternkollektion, z. B. beauty-duefte bzw. handy-zubehoer), dann publishableUnpublish auf den Online Store. Wie koll_leer_heilen.py: Ledger, fail-closed. Alternativ nur metafieldsSet namespace seo, key hidden, value 1, damit Google sie nicht mehr listet. Schwelle in kollektion_leer.py auf ≤2 aktive heben.",
+          "impact": "mittel"
+        },
+        {
+          "name": "Hauptmenü verlinkt drei zusammengelegte, nicht mehr veröffentlichte Kollektionen",
+          "count": "3 Menüpunkte im main-menu zeigen per resourceId auf Kollektionen ohne Publikation. Für alle drei besteht eine 301-Weiterleitung (aus kollektion_doppel). Laut WebFetch rendert die Live-Seite zwei davon als Link, der erst über eine 301 läuft. «Spazieren & Unterwegs» erscheint nur noch als Gruppen-Label ohne Link.",
+          "examples": [
+            "MenuItem gid://shopify/MenuItem/1484191007111 «Haustiere > Spazieren & Unterwegs» → leinen-halsbaender-geschirre (unveröffentlicht, 301 → /collections/tier-leinen)",
+            "MenuItem gid://shopify/MenuItem/1486621016455 «Näpfe & Schüsseln» → tier-naepfe (unveröffentlicht, 301 → /collections/tier-naepfe-fuettern)",
+            "MenuItem gid://shopify/MenuItem/1486621278599 «Fell-, Krallen- & Zahnpflege» → tier-pflege (unveröffentlicht, 301 → /collections/tier-pflege-unterwegs)"
+          ],
+          "cause": "kollektion_doppel meldet die Duplikate ab und setzt eine 301, zieht aber die resourceId der Menüpunkte nicht auf die verbleibende Kollektion nach. menue_links.py würde «unveröffentlicht» erkennen, geht aber im /en/-Fehlalarm unter (nächste Klasse). Beide Kollektionen hatten updatedAt um 22:19 UTC heute, eventuell ist hier gerade jemand dran, also vorher live nachlesen.",
+          "fix": "Menü sichern (wie dropship/_menu_sicherung_1312.json). Dann im kompletten items-Baum von menuUpdate(id:\"gid://shopify/Menu/310224093569\") bei diesen 3 Einträgen resourceId ersetzen: → gid://shopify/Collection/756159840647 (tier-leinen), → gid://shopify/Collection/691319013761 (tier-naepfe-fuettern), → gid://shopify/Collection/691319079297 (tier-pflege-unterwegs), type COLLECTION. Zurücklesen und die Live-Hrefs per WebFetch prüfen. Dauerhaft: kollektion_doppel.py so ergänzen, dass Menüpunkte mit der resourceId der abgemeldeten Kollektion mit umgehängt werden.",
+          "impact": "niedrig"
+        },
+        {
+          "name": "Menü-Wächter menue_links.py meldet 675 erfundene 404",
+          "count": "dropship/MENUE-TOTE-LINKS.md (13.12. 04:27) enthält 675 Befunde «Sprachpfad /en/ ist nicht veröffentlicht → HTTP 404», also 100 % der Befunde. Die Live-Seite rendert alle 40 geprüften Menü-Hrefs ohne /en/ (WebFetch). Der Fehlalarm ist im Journal vom 13.12. schon als «NICHT ändern» vermerkt, aber das Werkzeug selbst ist seit dem 22.10. unverändert und alarmiert beim nächsten Lauf wieder.",
+          "examples": [
+            "/en/collections/damen-kleider (Admin-API-url eines COLLECTION-Eintrags; live /collections/damen-kleider)",
+            "/en/collections/damen-kleider-midi",
+            "/en/pages/selbst-gestalten (footer, type PAGE)",
+            "/en/blogs/ratgeber (footer, type BLOG)"
+          ],
+          "cause": "Die Admin-API liefert bei Menüpunkten mit Ressourcenbezug (COLLECTION, PAGE, BLOG) ein url-Feld mit Sprachpräfix /en/. menue_links.py, Zeilen ~150–160, wertet jedes /xx/-Präfix als unveröffentlichte Sprache. Die echten Befunde, etwa die 3 unveröffentlichten Kollektionen aus der Klasse davor, gehen darin unter.",
+          "fix": "In automation/menue_links.py den Sprachpfad-Test nur auf Einträge mit type HTTP anwenden. Bei type COLLECTION, PAGE oder BLOG mit resourceId die Ressource direkt prüfen (Kollektion: published und Anzahl aktiv; Seite: isPublished) und das Präfix per re.sub(r'^/[a-z]{2}(-[A-Z]{2})?/','/',url) ignorieren. Dazu im Selbsttest einen Fall «COLLECTION mit /en/-url → kein Befund» aufnehmen. Danach den Bericht neu erzeugen. Erwartet: die 3 unveröffentlichten Haustier-Ziele, sonst nichts.",
+          "impact": "niedrig"
+        },
+        {
+          "name": "Zwei Startseiten-Pool-Kollektionen öffentlich indexierbar, ohne Text und ohne SEO-Beschreibung",
+          "count": "20 veröffentlichte Kollektionen haben keine SEO-Beschreibung. Alle sind startseite-pool-*, 18 davon korrekt mit seo.hidden=1. Bei 2 fehlt seo.hidden, sie stehen also als kahle Seiten ohne Kollektionstext im Index. Nebenbefund ohne Kundenwirkung: 557 von 1'584 veröffentlichten Kollektionen haben kein Kollektionsbild. Alle 1'027 vorhandenen Bilder liefern HTTP 200, nur 6 sind kleiner als 400 px (z. B. kleber-klebebaender-reparatur 300×300).",
+          "examples": [
+            "startseite-pool-streetwear (45 aktiv, gid://shopify/Collection/760651481479), seo.hidden fehlt",
+            "startseite-pool-glamour (40 aktiv, gid://shopify/Collection/760793301383), seo.hidden fehlt",
+            "Vergleich: startseite-pool-technik, startseite-pool-kueche usw. tragen seo.hidden=1"
+          ],
+          "cause": "Die beiden jüngeren Pools wurden offenbar nach dem Lauf angelegt, der seo.hidden gesetzt hat. Der Pool-Bauer startseite_pools.mjs setzt das Feld beim Anlegen nicht selbst.",
+          "fix": "metafieldsSet(metafields:[{ownerId:\"gid://shopify/Collection/760651481479\",namespace:\"seo\",key:\"hidden\",type:\"number_integer\",value:\"1\"},{ownerId:\"gid://shopify/Collection/760793301383\",namespace:\"seo\",key:\"hidden\",type:\"number_integer\",value:\"1\"}]). Vorher bei einem bestehenden Pool den Typ des Felds nachlesen und genau so setzen. Dauerhaft: in automation/startseite_pools.mjs beim Anlegen eines Pools seo.hidden=1 mitschreiben.",
+          "impact": "niedrig"
+        }
+      ],
+      "verdicts": [
+        {
+          "name": "Sammelkollektion «Aufbewahrung» (aufbewahrung-sub) ist zur Hälfte fachfremd",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "productsCount: 2'710 aktiv in collection 687966650753, 2'724 aktiv mit Tag Aufbewahrung, 2'686 davon Typ «Aufbewahrung & Organizer». Erste 283 aktive Karten: 146 (52 %) ohne Aufbewahrungswort im Titel (breite Regex inkl. Tasche/Haken/Ständer/Dose).",
+          "note": "Nachgemessen und bestätigt. Die Regel lautet nur TAG EQUALS Aufbewahrung, die Sortierung ist MANUAL. Beispiele live: Badesalzkugeln, M.2-SSD-Gehäuse, Gaskocher, Nagelgel-Set, Mini-Tastatur, Gitarrensaiten, WLAN-Adapter, Wärmeleitpaste, Hundepullover, Rasierer. Alle tragen den Tag «aufbewahrung» und den Typ «Aufbewahrung & Organizer», und fast alle haben einen spezifischen sort-*-Tag (z. B. sort-festplattengehaeuse-docks, sort-camping-kocher-gasko). Das ist der bessere Fix-Anker als ein Titelwort. Im Journal steht der Sammeltyp nur als Ursache für falsche Google-Kategorien (kategorie_wache TITELREGELN), die Kollektion selbst wurde nie bereinigt. Zum Fix: Variante (a) mit TITLE CONTAINS ist riskant, weil Teilstrings «Box» in Boxershorts/Musikbox treffen und «Organizer» auch die getarnten Nunchaku-Titel vom 02.12. Besser: Tag «aufbewahrung» nur bei Produkten entfernen, deren sort-*-Tag nicht zur Aufbewahrung gehört (DRY plus Ledger). Achtung: Das Entfernen des Tags verschiebt diese Produkte automatisch in wohnen-dekoration (NOT_EQUALS-Regel), also vorher prüfen, ob dort fachfremde Ware landet. Eine Änderung des productType berührt Google-product_type und kategorie_wache, darum nur mit KORREKTUR-Logik. Bestellungen, POD, Rechtstexte und die Kanalzugehörigkeit bleiben unberührt."
+        },
+        {
+          "name": "Grosse Hub-Kollektionen mit MANUAL-Sortierung stehen seit Monaten still",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "10 Hubs nachgemessen (erste 24 aktive in COLLECTION_DEFAULT): damen-mode jüngste 04.08., elektronik-technik 01.08., trends-gadgets 03.08., beauty-pflege 11.08., fur-ihn 09.08., uhren 18.08., blitzversand-schweiz 24.07., aufbewahrung-sub 11.08., wohnen-dekoration 07.10.; alle MANUAL, 0 von 24 jünger als 30 T. Gegenprobe neu-eingetroffen: 24/24 jünger als 30 T. Die Gesamtzahl 641 wurde nicht nachgezählt.",
+          "note": "Bestätigt. kollektion_auftauen.py fasst MANUAL ausdrücklich nie an. Die Prüfung vom 03.12. hat nur «sinnvoll» festgestellt, keine bewusste Entscheidung für diese Hubs. Variante B (CREATED_DESC) ist nicht ratsam: Im Journal vom 21.10. zeigte erste-august unter CREATED_DESC 7 von 24 ausverkauft, und blitzversand-schweiz steht in anlass_lieferzeit_wache.kaufbar_dauerhaft. Diese Wache verlangt MANUAL und übergeht sonst die Sortierung. Sicher ist nur Variante A (Kopf-Rotation wie neuheiten_rotation mit Kaufbarkeits- und Bildfilter, nur Plätze 1–24, blitzversand-schweiz und Anlasskollektionen ausgenommen). Die Wirkung ist mittel, kein Kaufweg ist kaputt."
+        },
+        {
+          "name": "Veröffentlichte Kollektionen mit 1–2 kaufbaren Produkten (Sackgassen), eine davon im Hauptmenü",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Alle 13 nachgezählt (productsCount status:active AND collection_id). Werte exakt wie gemeldet: silberketten 2/47, parfuem-damen 1/629, damen-duefte 1/647, powerbanks-mini 1/53, -magnetisch 1/41, -solar 1/26, -mit-kabel 2/26, akkus-18650-lithium 2/36, saison-adventskalender 1/24, rizinusoel 2/6, top-5-start 2/6, ft-wohndeko-ft 2/9, verpackung-versand 2/12. Alle im Online Store veröffentlicht, keine mit seo.hidden. Silberketten steht im main-menu (MenuItem 1484950110599, Typ COLLECTION).",
+          "note": "Bestätigt. Einschränkung beim Fix: Nicht pauschal abmelden. rizinusoel ist laut Journal eine Gewinner- und ChatGPT-Landeseite («Entscheid 8: nichts ohne Auftrag»), top-5-start war Startseiten-Material. Beide höchstens mit Ware auffüllen, nicht abmelden oder weiterleiten. Für die Powerbank-, Akku-, Parfum- und Duft-Kollektionen ohne Menüeintrag sind Weiterleitung und publishableUnpublish nach dem Muster von koll_leer_heilen in Ordnung. Den Menüpunkt Silberketten auf HTTP /collections/halsketten (oder die passende Elternkollektion) umhängen, siehe die Lehre zu Menütypen. Den Schwellenwert in kollektion_leer.py anzuheben ist ein reiner Wächter-Change."
+        },
+        {
+          "name": "Hauptmenü verlinkt drei zusammengelegte, nicht mehr veröffentlichte Kollektionen",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "3/3 bestätigt. Die Menüpunkte 1484191007111, 1486621016455 und 1486621278599 zeigen per resourceId auf leinen-halsbaender-geschirre, tier-naepfe und tier-pflege, alle mit resourcePublicationsCount 0. Die 301-Weiterleitungen auf tier-leinen, tier-naepfe-fuettern und tier-pflege-unterwegs bestehen (urlRedirects gelesen). WebFetch der Live-Seite: «Näpfe & Schüsseln» → /collections/tier-naepfe, «Fell-…pflege» → /collections/tier-pflege, «Spazieren & Unterwegs» nur als Überschrift.",
+          "note": "Bestätigt, die Wirkung ist gering: Die 301 greift, ein Kunde landet also richtig, nur mit einem Umweg. Zum Fix: menuUpdate muss den ganzen Baum mit 810 Einträgen neu schreiben. Darum vorher das Menü frisch lesen und sichern, weil die Kollektionen heute 22:19 UTC aktualisiert wurden und vielleicht gerade jemand daran arbeitet. Nur die 3 resourceIds tauschen und danach zurücklesen. Es gibt eine Hausregel (Vault «Menuepunkt-Typ-COLLECTION-erzeugt-en-Link-404», Journal vom 02.10.): neue Menüpunkte als HTTP /collections/<handle> anlegen. Hier bleibt der Typ COLLECTION bestehen, was laut Journal vom 13.12. sprachrichtig gerendert wird. Die Umstellung auf HTTP wäre die hauskonforme Alternative. Eine dauerhafte Erweiterung von kollektion_doppel.py ist sinnvoll."
+        },
+        {
+          "name": "Menü-Wächter menue_links.py meldet 675 erfundene 404",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "dropship/MENUE-TOTE-LINKS.md: 675 Zeilen, alle 675 «Sprachpfad /en/ … nicht veroeffentlicht». Admin-API main-menu: 810 Einträge, davon 673 COLLECTION und 137 HTTP. menue_links.py zuletzt geändert am 22.10.2026, Zeilen 147–151 werten jedes /xx/-Präfix aus, ohne den Typ zu beachten.",
+          "note": "Bestätigt. Im Journal vom 13.12. ist es nur als Fehlalarm vermerkt mit «NICHT ändern» (gemeint ist das Menü), das Werkzeug wurde nicht korrigiert. Der Fix ist sicher, er betrifft nur den Wächter und schreibt nichts in den Shop. Wichtig: Der Sprachpfad-Test muss für Einträge vom Typ HTTP erhalten bleiben. Der echte Vorfall vom 15.09. (6 Menülinks mit /en/ = 404, «Alle Kategorien» /en/pages/…) waren HTTP- bzw. frisch angelegte Einträge, und genau diese Klasse soll der Wächter weiter finden. Für COLLECTION/PAGE/BLOG die Ressource prüfen (veröffentlicht? Anzahl aktiv). Der Selbsttest braucht beide Fälle: HTTP mit /en/ → Befund, COLLECTION mit /en/ → kein Befund."
+        },
+        {
+          "name": "Zwei Startseiten-Pool-Kollektionen öffentlich indexierbar, ohne Text und ohne SEO-Beschreibung",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "20 startseite-pool-* im Online Store veröffentlicht. 18 tragen seo.hidden=1 (number_integer), startseite-pool-streetwear (760651481479) und startseite-pool-glamour (760793301383) haben kein seo-Metafeld und keine SEO-Beschreibung. Die Nebenzahlen (557 ohne Bild, 6 unter 400 px) habe ich nicht nachgemessen.",
+          "note": "Bestätigt, aber die genannte Ursache stimmt nicht. startseite_pools.mjs auf origin/main setzt seo.hidden beim Anlegen bereits (Zeile 78, metafields im collectionCreate). Die beiden Pools stammen aus den Einmal-Skripten dropship/streetwear-0412/ und dropship/glamour-0512/ (Tags look-streetwear-start und look-glamour-start), die das Feld nicht setzen. Der vorgeschlagene Dauerfix in startseite_pools.mjs ist also unnötig, und Code auf main ginge ohnehin nur per PR. Das metafieldsSet mit number_integer «1» ist sicher und entspricht dem gemessenen Typ der übrigen Pools. Als Regel taugt besser ein Wächter: alle startseite-pool-* müssen seo.hidden=1 tragen."
+        }
+      ]
+    },
+    {
+      "dim": "seiten-links",
+      "classes": [
+        {
+          "name": "Tote Produktlinks (404) in veröffentlichten Ratgebern/Seiten: verlinkte Produkte sind DRAFT und haben keinen Redirect",
+          "count": "12 Produkt-Handles ohne Redirect, verlinkt aus 11 veröffentlichten Dokumenten (insgesamt 17 verlinkte Nicht-ACTIVE-Produkte, 5 davon haben schon einen Redirect). Geprüft wurden 696 verlinkte Produkt-Handles aus 229 Seiten, 358 Artikeln und 3 Menüs. Live bestätigt per WebFetch: /products/eau-de-parfum-fur-damen-fruchtig-floral-315586 liefert HTTP 404.",
+          "examples": [
+            "art ratgeber/parfum-finden-edp-vs-edt-die-4-duftfamilien-der-ratgeber und ratgeber/parfum-kaufen-2026-duftnoten-ratgeber verlinken 4 DRAFT-Düfte: eau-de-parfum-fur-damen-fruchtig-floral-315586, fruchtig-blumiges-eau-de-parfum-100ml-241730, fruchtig-elegantes-eau-de-parfum-100ml-124226, fruchtig-blumiges-eau-de-parfum-fur-damen-100m-153346",
+            "art ratgeber/powerbank-kaufen-mah-schwindel-2026 (30000-mah-powerbank-mit-lcd-display-9a8211, powerbank-mit-10000mah-und-dual-kabel-606001) und ratgeber/powerbank-handgepaeck-regeln-flug (mini-powerbank-mit-digitalanzeige-20000-mah-639700, power-bank-pd20w-dual-port-10000-mah-621400)",
+            "art magazin/manner-geschenke-unter-50-chf-7-ideen-die-wirklich-ankommen (magnetischer-messerhalter-aus-massivholz-623300, wasserdichte-solar-powerbank-mit-wireless-char-623500); magazin/reise-gadgets-2026-7-must-haves-fur-jeden-trip (gleiche Solar-Powerbank)",
+            "art ratgeber/make-up-basics-fur-einsteiger-das-schmink-1x1 und ratgeber/make-up-beauty-basics-2026 → farbwechselnde-foundation-30ml-845186",
+            "page wanderziele-schweiz-2026 → 20-000mah-solar-powerbank-mit-wireless-chargin-638600"
+          ],
+          "fix": "Ohne Body-Eingriff und reversibel: je Handle urlRedirectCreate(urlRedirect:{path:\"/products/<handle>\", target:\"/collections/<passend>\"}) anlegen. Ziele (Handles gemessen): Düfte → /collections/parfum-duefte (1286); Powerbanks → /collections/powerbanks (170), Solar-Modelle → /collections/powerbanks-solar (26); Foundation → /collections/make-up (848); Messerhalter → /collections/messerschaerfer prüfen oder /collections/bestseller. Vorher mit urlRedirects(query:\"path:/products/<h>\") prüfen, dass es keinen Doppel-Eintrag gibt. Als Klassen-Regel einen Wächter einbauen: Bodies aller veröffentlichten Pages/Articles/Kollektionen nach href=/products/<h> durchsuchen, und für jedes Produkt mit status≠ACTIVE ohne urlRedirect den Redirect automatisch setzen. Ursache ist sichtbar: die Draft-Läufe (z. B. CH-Linien-Prüfung Powerbank/Akku vom 08.12., Duft-/Beauty-Bereinigung) setzen keinen Redirect. Andere Abräumer tun das schon (magnet-zum-selbstgestalten, premium-leder-geldborse-slim, wm-trikot haben einen).",
+          "impact": "hoch",
+          "cause": "Produkte werden auf DRAFT gesetzt, ohne dass ein urlRedirect angelegt wird. Ratgebertexte verlinken Einzelprodukte hart, und kein Wächter gleicht Body-Links gegen den Produktstatus ab."
+        },
+        {
+          "name": "Versandrichtlinie (Rechtstext) nennt den CH-Tarif CHF 4.90 nicht, den LI-Tarif aber schon",
+          "count": "1 Rechtstext (SHIPPING_POLICY, updatedAt 2026-12-07, also vor dem Tarifwechsel am 13.12.). Laut Journal tragen 14 Seiten, das Theme und 48 Inhaltsstellen schon «Versand CHF 4.90»; die Richtlinie sagt nur «werden die Versandkosten transparent im Warenkorb … angezeigt».",
+          "examples": [
+            "/policies/shipping-policy, Abschnitt «Versandkosten»: «Gratis-Standardversand ab … CHF 50.– nach Abzug von Rabatten … Liechtenstein: CHF 14.90 pro Bestellung … Bei einem Bestellwert … unter CHF 50.– werden die Versandkosten transparent im Warenkorb … angezeigt»",
+            "Inkonsistenz zu den AGB-nahen Seiten (versand-lieferung, faq), die CHF 4.90 nennen. Wer nur den Rechtstext liest, findet keinen CH-Preis."
+          ],
+          "fix": "shopPolicyUpdate(shopPolicy:{type:SHIPPING_POLICY, body:<aktueller Body mit Ersatz>}). Textersatz: «Bei einem Bestellwert (nach Abzug von Rabatten) unter CHF 50.– werden die Versandkosten transparent im Warenkorb und im Checkout angezeigt» → «Bei einem Bestellwert (nach Abzug von Rabatten) unter CHF 50.– kostet der Standardversand innerhalb der Schweiz CHF 4.90 pro Bestellung; der Betrag wird im Warenkorb und im Checkout angezeigt». Die bestehende Ausnahme «Ware ab Schweizer Lager immer gratis» darf dabei nicht widersprochen werden. Wenn sie in der Richtlinie fehlt, den Halbsatz «(Artikel ab Schweizer Lager: immer gratis)» ergänzen. Danach zurücklesen und den Wächter faq_preis_wache um SHIPPING_POLICY erweitern.",
+          "impact": "mittel",
+          "cause": "Der Tarifwechsel vom 13.12. hat die Seiten, das Theme und die Blogs nachgezogen. Die Shop-Policy stand nicht auf der Liste (sie nannte vorher auch keine CHF 7)."
+        },
+        {
+          "name": "Theme-Vorlage product.viele-varianten.json zeigt noch «Versand in der Schweiz CHF 7» (DE und FR); der 4.90-Wechsel hat sie ausgelassen",
+          "count": "1 Theme-Datei mit 3 Fundstellen: der DE-Satz im else-Zweig für price_min < 5000 und die DE→FR-replace-Kette (DE-Schlüssel plus FR-Ziel «Livraison en Suisse CHF 7»). Live nutzt sie derzeit 1 aktives Produkt unter CHF 50 (Vollscan 62'612 aktive Produkte: templateSuffix viele-varianten = 1). Im WebFetch-Markdown war der Satz nicht sichtbar, er hängt wohl an einer Bedingung. Das Risiko trifft jedes künftig zugewiesene Produkt.",
+          "examples": [
+            "templates/product.viele-varianten.json: {% else %}<span>🚚 Versand in der Schweiz <strong>CHF 7</strong> · <strong>gratis</strong> ab CHF 50 nach Rabatt</span>",
+            "dieselbe Datei, FR-Zweig: replace: '🚚 Versand in der Schweiz <strong>CHF 7</strong> …', '🚚 Livraison en Suisse <strong>CHF 7</strong> · <strong>gratuite</strong> dès CHF 50 après rabais'",
+            "Produkt mit dieser Vorlage: /products/thermo-strumpfhose-mit-fleece-futter-065536 (CHF 17.90)",
+            "Sicherungen theme_backup/*.vor-versand490-1312 gibt es nur für product.json und product.lxszene.json, nicht für viele-varianten. Damit ist belegt, dass die Datei ausgelassen wurde."
+          ],
+          "fix": "Live-Datei holen (theme.files filenames:[\"templates/product.viele-varianten.json\"]), sichern als theme_backup/templates_product.viele-varianten.json.vor-versand490-1312. Dann alle 3 Stellen «<strong>CHF 7</strong>» → «<strong>CHF 4.90</strong>» ersetzen, so dass DE-Quelle, DE-Schlüssel und FR-Ziel gleich lauten wie in product.json. Danach themeFilesUpsert NUR für diese Datei (nicht theme_commit, wegen der fremden Änderung an blocks/buy-buttons.liquid). Zurücklesen: grep «CHF 7</strong>» = 0. Den Wächter (faq_preis_wache bzw. versandpreis_texte_490.py) auf ALLE templates/product*.json erweitern. In layout/theme.liquid stehen «CHF 7» nur in JS-Kommentaren, dort ist kein Eingriff nötig.",
+          "impact": "mittel",
+          "cause": "Das Wechselskript und die Wächter führten eine feste Dateiliste (product.json, product.lxszene.json, collection.lx*, cart-summary). Andere Skripte führen die dritte Produktvorlage längst mit (DATEIEN in optionszeile_0312.py/druck_text_0312.py)."
+        },
+        {
+          "name": "Veraltete Termine und widersprüchliche Lieferversprechen in Magazin-Artikeln",
+          "count": "2 veröffentlichte Artikel. Die übrigen Weihnachts-/Last-Minute-Texte (22 Erwähnungen) sind schon ehrlich mit 10–20 Werktagen formuliert.",
+          "examples": [
+            "art magazin/geschenk-guide-2026-fuer-jeden-typ: «🎄 Weihnachten → Bestellen bis 25.11. (Black Friday Sale!)» ist heute (13.12.) abgelaufen, und einen Black-Friday-Sale gibt es nicht. Dazu «Muttertag 10.05. → Bestellen bis 20.04.» und «Vatertag 07.06. → Bestellen bis 20.05.», auch im FAQ-JSON-LD («Du solltest deine Bestellung bis zum 20.04. aufgeben.»)",
+            "art magazin/diffuser-kaufen-schweiz-2026: Vorteils-Liste «✅ Versand 7-14 Tage» widerspricht der Versandrichtlinie (Direktversand 10–20 Werktage, ab CH-Lager 2–3)"
+          ],
+          "fix": "articleUpdate mit Textersatz im body. (1) Den Block «📅 Wichtige Deadlines 2026: …» und die Muttertag-FAQ (auch im <script type=application/ld+json>) ersetzen durch den evergreen Satz «Plane bei Direktversand 10–20 Werktage ein (ab Schweizer Lager meist 2–3) – die Angabe steht auf jeder Produktseite.» und «(Black Friday Sale!)» ersatzlos streichen. Oder für Weihnachten: «Für Weihnachten: Artikel ab Schweizer Lager oder die digitale Geschenkkarte (/pages/geschenkkarte-schweiz)». (2) «Versand 7-14 Tage» → «Versand ab CH-Lager 2–3, Direktversand 10–20 Werktage». Den Wächter anlass_lieferzeit_wache.py so erweitern, dass er Artikel-Bodies auf Muster «Bestellen bis \\d{1,2}\\.\\d{1,2}\\.» mit vergangenem Datum und auf «Versand \\d+[-–]\\d+ Tage» ungleich den Richtlinien-Spannen prüft.",
+          "impact": "mittel",
+          "cause": "Text aus dem Frühjahr 2026 mit festen Datumsangaben, die kein Wächter gegen das heutige Datum prüft. Die Lieferzeit-Floskel stammt aus einem älteren Textstand."
+        },
+        {
+          "name": "Umweg-Links (301) in Hauptmenü, Theme und Seiten, teils auf thematisch falsche Ziele",
+          "count": "17 verlinkte, nicht im Online Store veröffentlichte Kollektionen, alle mit urlRedirect (also kein 404). Davon stehen 3 im Hauptmenü und 1 im Theme (sections/luxe-studio.liquid). Dazu 1 Seite (/pages/datenschutz → /policies/privacy-policy) und 6 DRAFT-Produkte mit Redirect, darunter 1 Link in layout/theme.liquid. 3 Ziele passen thematisch nicht.",
+          "examples": [
+            "main-menu «Spazieren & Unterwegs» → /collections/leinen-halsbaender-geschirre (301 → tier-leinen); «Näpfe & Schüsseln» → tier-naepfe (301 → tier-naepfe-fuettern); «Fell-, Krallen- & Zahnpflege» → tier-pflege (301 → tier-pflege-unterwegs)",
+            "Falsches Ziel: page alle-kategorien → /collections/powerbanks-gross (301 → /collections/bestseller statt powerbanks); page marken-kategorien + sections/luxe-studio.liquid → sg-wohnen (301 → bestseller); page anime-figuren-funko-pop-schweiz → anime (301 → trends-gadgets)",
+            "page marken-kategorien hat 10 Umweg-Links (beleuchtung-lampen, buero-schreibwaren, fitness-sub, garten, halloween-2026, kinderspielzeug, trainingsanzuege-sets, yoga, geschenke-unter-30, sg-wohnen)",
+            "layout/theme.liquid verlinkt /products/edelstahl-uhr-herren-klassisch (DRAFT, nur per Redirect erreichbar); page newsletter-signup → /pages/datenschutz (Redirect auf die Policy)"
+          ],
+          "fix": "Ziel-URLs direkt eintragen statt über den Redirect. Menü per menuUpdate, wobei die drei Items als COLLECTION-Typ auf tier-leinen, tier-naepfe-fuettern und tier-pflege-unterwegs zeigen. Seiten per pageUpdate mit Textersatz href=\"/collections/<alt>\" → href=\"/collections/<redirect-target>\". Dabei die falschen Ziele korrigieren: powerbanks-gross → /collections/powerbanks; sg-wohnen → eine Wohnen-Kollektion (z. B. wohnen-dekoration), auch in sections/luxe-studio.liquid per themeFilesUpsert mit Sicherung; anime → eine passende Figuren-/Spielzeug-Kollektion. Außerdem die urlRedirects powerbanks-gross/sg-wohnen auf das neue Ziel umbiegen (urlRedirectUpdate). In newsletter-signup href=\"/policies/privacy-policy\" direkt setzen. Theme-Link auf edelstahl-uhr-herren-klassisch durch /collections/uhren ersetzen.",
+          "impact": "niedrig",
+          "cause": "Kollektionen wurden umbenannt oder zusammengelegt und Redirects angelegt, die Quell-Links aber nie umgeschrieben. Bei 3 Redirects wurde «bestseller»/«trends-gadgets» als Sammelziel gewählt."
+        },
+        {
+          "name": "Vergangene Saison-Landingpages ohne interne Verlinkung (Waisen)",
+          "count": "4 veröffentlichte Seiten mit 0 internen Links aus Seiten/Artikeln/Menüs; dazu ~30 veröffentlichte Saison-Artikel (Sommer/WM/1. August/Vatertag 2026). Die Artikel sind als Evergreen-SEO hingenommen, kein Defekt.",
+          "examples": [
+            "/pages/vatertag-geschenkideen-2026 (Vatertag 07.06.2026 vorbei, 0 eingehende Links)",
+            "/pages/geschenkideen-muttertag-2026 (0 eingehende Links)",
+            "/pages/reise-essentials-sommerferien-2026 und /pages/schweizer-lifestyle-sommer-2026 (0 eingehende Links)",
+            "Gegenbeispiel ohne Handlungsbedarf: Codes in Inhalten sind sauber. WELCOME10 (76 Seiten), HOCHZEIT15, FIRST15, FREUND5 sind alle ACTIVE, Prüfung per codeDiscountNodeByCode."
+          ],
+          "fix": "Ohne Löschen: Titel/Handle bleiben, im Body oben einen Satz einfügen wie «Vatertag 2027 ist am 6. Juni – die Ideen gelten weiter; Lieferzeiten siehe Produktseite». Alternativ seo.title ohne Jahreszahl setzen (pageUpdate). Nicht auf DRAFT setzen ohne urlRedirect, sonst entsteht Klasse 1 neu. Optional per Search Console messen, ob die Seiten Impressionen haben, bevor man sie auf /collections/geschenke-fuer-ihn bzw. geschenke-fuer-sie umleitet (dann pageUpdate isPublished:false plus urlRedirectCreate).",
+          "impact": "niedrig",
+          "cause": "Saisonseiten wurden für einen Anlass gebaut, nach dem Anlass aus Menü/Startseite genommen, aber nicht aktualisiert, umgeleitet oder entjahrt."
+        }
+      ],
+      "verdicts": [
+        {
+          "name": "Tote Produktlinks (404) in veröffentlichten Ratgebern/Seiten: verlinkte Produkte sind DRAFT und haben keinen Redirect",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Neu gemessen: 458 veröffentlichte Seiten und Artikel, 696 verlinkte Produkt-Handles. 18 davon sind nicht ACTIVE. 12 DRAFT-Produkte haben keinen Redirect, genau wie gemeldet. Zusätzlich gibt es 1 Handle, den es gar nicht gibt: hardcase-iphone (verlinkt aus page selbst-gestalten), ebenfalls ohne Redirect. 5 Produkte haben schon einen Redirect. Live per WebFetch: /products/30000-mah-powerbank-mit-lcd-display-9a8211 liefert HTTP 404.",
+          "note": "Alle Beispiele sind reproduziert (4 Düfte, 4 Powerbanks, Solar-Powerbank, Messerhalter, Foundation, 20000-mAh-Solar auf wanderziele-schweiz-2026). Die Ziel-Kollektionen existieren: parfum-duefte 1286, powerbanks 170, powerbanks-solar 26, make-up 848, messerschaerfer 24. Ein urlRedirect greift nur, wenn der Pfad 404 liefert. Wird ein Produkt wieder ACTIVE, ist der Redirect also wirkungslos, aber nicht schädlich. Das ist reversibel und berührt keine Bestellungen. Zusatzfund: hardcase-iphone auf der POD-Seite selbst-gestalten zeigt auf ein Produkt, das es nicht gibt. Den Editor-Body dort NICHT anfassen. Nur einen Redirect /products/hardcase-iphone auf die passende Handyhüllen- bzw. Selbst-gestalten-Kollektion setzen und danach pod_editor_qa laufen lassen."
+        },
+        {
+          "name": "Versandrichtlinie (Rechtstext) nennt den CH-Tarif CHF 4.90 nicht, den LI-Tarif aber schon",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "SHIPPING_POLICY updatedAt 2026-12-07T23:56. Der Abschnitt Versandkosten nennt «Liechtenstein: CHF 14.90», für Bestellungen unter CHF 50 aber nur «werden … im Warenkorb und im Checkout angezeigt». Ein CH-Betrag fehlt. Die AGB verweisen auf diese Versandbedingungen.",
+          "note": "Die Inkonsistenz ist echt, aber kein falscher Text: die Richtlinie war auch vor dem 13.12. betragsfrei. Im Journal steht dazu keine Entscheidung. Die Richtlinie erwähnt «Ab Schweizer Lager» nur bei den Lieferzeiten, die Ausnahme «immer gratis» fehlt. Der vorgeschlagene Halbsatz darf deshalb nur ergänzt werden, wenn der Tarif des Profils profil-ch-lager tatsächlich gratis ist. Vorher per deliveryProfiles nachlesen. Beim Schreiben den bestehenden Body mit exaktem Ersatz verwenden, alles andere unverändert lassen und danach zurücklesen. Der Betreiber hatte den 4.90-Test bis 31.12. angesetzt: der Text muss dann beim Rückweg mitgezogen werden, also im Wechselskript eintragen."
+        },
+        {
+          "name": "Theme-Vorlage product.viele-varianten.json zeigt noch «Versand in der Schweiz CHF 7» (DE und FR); der 4.90-Wechsel hat sie ausgelassen",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Live-Theme MAIN 214565814663: templates/product.viele-varianten.json enthält 3× «CHF 7</strong>» und 0× «CHF 4.90». product.json und product.lxszene.json haben je 3× «CHF 4.90» und 0× CHF 7. Das aktive Produkt thermo-strumpfhose-mit-fleece-futter-065536 nutzt diese Vorlage, Preis ab CHF 14.90 (nicht 17.90). theme_backup enthält kein vor-versand490-1312 für viele-varianten.",
+          "note": "Die Klasse ist bestätigt. Die anderen Skripte führen die Datei in ihren Listen (anlass_lieferzeit_wache, druck_lieferzeit_0612, anlass_hinweis_geschenkkarte_2711), nur der 4.90-Lauf nicht. Der Fix ist ein reiner Textersatz in einer Datei, mit Sicherung und themeFilesUpsert nur für diese Datei. Die Bestelllogik ist nicht betroffen. Vorher die Live-Datei holen."
+        },
+        {
+          "name": "Veraltete Termine und widersprüchliche Lieferversprechen in Magazin-Artikeln",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "2 veröffentlichte Artikel (Blog magazin) bestätigt. geschenk-guide-2026-fuer-jeden-typ enthält «Muttertag 10.05. → Bestellen bis 20.04.», «Vatertag 07.06. → Bestellen bis 20.05.», «Weihnachten → Bestellen bis 25.11. (Black Friday Sale!)» und dieselbe Muttertag-Antwort im FAQ-JSON-LD. diffuser-kaufen-schweiz-2026 enthält «✅ Versand 7-14 Tage».",
+          "note": "Den Rest der Behauptung «22 andere Erwähnungen sind ehrlich» habe ich nicht nachgeprüft. Beim Ersatz das JSON-LD gültig halten: Frage und Antwort gemeinsam ersetzen oder die Frage entfernen, danach JSON parsen. Die Zahlen 2–3 und 10–20 Werktage entsprechen der Versandrichtlinie."
+        },
+        {
+          "name": "Umweg-Links (301) in Hauptmenü, Theme und Seiten, teils auf thematisch falsche Ziele",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": false,
+          "count_checked": "main-menu: «Spazieren & Unterwegs» → leinen-halsbaender-geschirre (Redirect → tier-leinen), «Näpfe & Schüsseln» → tier-naepfe (→ tier-naepfe-fuettern), «Fell-, Krallen- & Zahnpflege» → tier-pflege (→ tier-pflege-unterwegs) bestätigt. Die Redirects powerbanks-gross → bestseller, sg-wohnen → bestseller und anime → trends-gadgets bestätigt. Die Kollektionen existieren, sind aber nicht im Online Store, deshalb greift der Redirect. Live geprüft: /collections/tier-naepfe zeigt «Näpfe & Füttern». edelstahl-uhr-herren-klassisch steht in layout/theme.liquid.",
+          "note": "Kein Kunde landet auf einem 404, nur auf einem Umweg. Menü-Umstellung, Seiten-Textersatz und urlRedirectUpdate (powerbanks-gross → powerbanks) sind sicher. NICHT sicher ist der vorgeschlagene Theme-Eingriff für sg-wohnen: der Handle steht in 7 Theme-Dateien (assets/luxe-studio-catalog.js, sections/luxe-category.liquid, sections/luxe-studio.liquid, snippets/lx-kopf-pfad.liquid, templates/collection.luxe-studio-catalog.liquid, collection.lxbewegt.json, collection.lxkopf.json). Das ist wahrscheinlich Logik oder Katalog-Mapping und kein reiner Link. Dort nichts ersetzen, nur das Redirect-Ziel von sg-wohnen auf wohnen-dekoration umbiegen. Der Link in layout/theme.liquid auf die DRAFT-Uhr ist nur per Redirect erreichbar. Ersatz nur mit Sicherung und themeFilesUpsert dieser einen Datei."
+        },
+        {
+          "name": "Vergangene Saison-Landingpages ohne interne Verlinkung (Waisen)",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Die 4 Seiten sind alle isPublished=true. Im gesamten Live-Theme (alle Dateien durchsucht) gibt es 0 Verweise auf vatertag-geschenkideen-2026, geschenkideen-muttertag-2026, reise-essentials-sommerferien-2026 und schweizer-lifestyle-sommer-2026. Die eingehenden Links aus Seiten, Artikeln und Menüs habe ich nicht separat neu gezählt.",
+          "note": "Geringer Kundeneinfluss: die Seiten sind nicht kaputt, nur verwaist und datiert. Unbedenklich ist nur das Entjahren bzw. ein Hinweissatz per pageUpdate. Nicht auf unveröffentlicht setzen, ohne vorher GSC-Impressionen zu messen und einen urlRedirect anzulegen, sonst entsteht Klasse 1 neu. Datum korrigieren: Vatertag 2027 in der Schweiz ist der 6. Juni 2027 (erster Sonntag im Juni), das stimmt."
+        }
+      ]
+    },
+    {
+      "dim": "theme-ux",
+      "classes": [
+        {
+          "name": "Warenkorb nennt noch CHF 7.00 Versand statt CHF 4.90 (DE und FR), dazu Widerspruch im selben Warenkorb",
+          "count": "1 Code-Stelle im Live-Layout (theme.liquid, Versandbalken auf JEDER Seite: Warenkorbseite und Drawer, jeder Korb unter CHF 50) + 3 Stellen in templates/product.viele-varianten.json (DE+FR, 1 aktives Produkt) + 4 Repo-Wächter mit Soll 7.00. Live gemessen am 13.12. mit echtem Browser-Korb (1× CHF 24.90): Balken «Aktuell CHF 24.90 + CHF 7.00 Versand = CHF 31.90», direkt darunter cart-summary «Versand in der Schweiz CHF 4.90». FR genauso: «+ CHF 7.00 de frais de livraison»",
+          "examples": [
+            "layout/theme.liquid (Live-Theme 214565814663, updatedAt 12.12.): `var SCHWELLE=5000, VERSAND=700, letzt=null;` → Ausgabe «+ CHF '+(VERSAND/100).toFixed(2)+' Versand» und «Du zahlst CHF end» mit +7.00",
+            "https://luxestyle.ch/cart und /fr/cart mit /products/3-in-1-wireless-ladestation-fur-apple-gerate-41bae0 im Korb: 7.00 im Balken, 4.90 im Hinweis darunter, «noch CHF 25.10» steht zweimal",
+            "templates/product.viele-varianten.json: «🚚 Versand in der Schweiz <strong>CHF 7</strong> · gratis ab CHF 50 nach Rabatt» + FR-replace «Livraison en Suisse <strong>CHF 7</strong>»; einziges aktives Produkt mit diesem Template: thermo-strumpfhose-mit-fleece-futter-065536 (Vollscan 62'612 aktive)",
+            "Repo-Wächter mit altem Soll: automation/warenkorb_einig.py Z.61 `TARIF, VERSAND = ..., 700` (prüft in --pruefen «VERSAND=700,» im Live-Theme, Z.402), automation/warenkorb_gratisversand.py Z.62 `VERSAND = 7.0` (Z.318 meldet «Standardversand CH 4.9 ≠ 7.0»), automation/gratisversand_mr_0312.py, tools/gratis_schwelle_theme.py — beide erstgenannten laufen täglich im fixer_keepalive (Z.2394/2408)"
+          ],
+          "fix": "Ursache: Die 4.90-Umstellung vom 13.12. hat cart-summary.liquid, product.json, product.lxszene.json und die Kollektionstexte erwischt, aber nicht den Balken im Layout und nicht das dritte Produkt-Template. Mechanisch (Live-Datei vorher holen, Sicherung theme_backup/*.vor-versand490-1312b): (1) layout/theme.liquid: genau eine Ersetzung `VERSAND=700,` → `VERSAND=490,` (Kommentare mit «CHF 7» sind historisch, dürfen bleiben). (2) templates/product.viele-varianten.json: `<strong>CHF 7</strong>` → `<strong>CHF 4.90</strong>` an allen 3 Stellen (DE-Text und beide Seiten des FR-replace, sonst greift die FR-Übersetzung nicht mehr). themeFilesUpsert, zurücklesen. (3) Repo: warenkorb_einig.py VERSAND 700→490, warenkorb_gratisversand.py VERSAND 7.0→4.9 (Meldetext «Hinweis nennt CHF 7» anpassen), gratisversand_mr_0312.py und tools/gratis_schwelle_theme.py nach 'CHF 7</strong>'/700 durchsuchen und gleich ziehen; Selbsttests der Wächter laufen lassen. Prüfweg: Browser-Korb 1× 24.90 → Balken muss «+ CHF 4.90 Versand = CHF 29.80» zeigen, identisch zur Zeile darunter; dasselbe unter /fr/cart.",
+          "impact": "hoch",
+          "cause": "Unvollständiger Sammel-Lauf der Tarifänderung 7.00→4.90: die Balken-Variable liegt in layout/theme.liquid ausserhalb der von den Wächtern umgeschriebenen Blöcke, und product.viele-varianten.json fehlte in der Liste der Produkt-Templates."
+        },
+        {
+          "name": "Desktop-Raster bleibt hart auf 5 Spalten: «Karten kleiner» wirkt am Desktop nicht, letzte Reihe hat 1 verwaiste Karte",
+          "count": "2 !important-Regeln in layout/theme.liquid treffen alle Kollektionen + Suche ab 990 px. Gemessen mit echtem Browser bei 1280/1440/1920 px auf /collections/hype-jetzt, /collections/all und /search?q=uhr: immer 5 Spalten, Karten 230/262/278 px breit (Journal 13.12. erwartete «Desktop ~5→7 je Reihe», Mindestbreite 180 px). 36 Produkte pro Seite / 5 Spalten = 7 volle Reihen + 1 Einzelkarte. Handy (2 Spalten, 189 px) und Tablet 820 px (4 Spalten, 176 px) sind in Ordnung, keine horizontale Scrollleiste, keine Preise fehlen, 0 JS-Fehler",
+          "examples": [
+            "layout/theme.liquid Kopf: `/* PF-0312 … */ @media screen and (min-width: 990px){.product-grid[product-grid-view='default']{--product-grid-columns-desktop:repeat(5, minmax(0, 1fr)) !important}}`",
+            "layout/theme.liquid Dokumentende: `/* luxGrid5: Desktop kompakter — 5 Spalten … */ --product-grid-columns-desktop: repeat(5, minmax(0, 1fr)) !important;`",
+            "https://luxestyle.ch/collections/hype-jetzt bei 1440 px: gridTemplateColumns = 5, Karte 262 px, 36 Karten = 7×5 + 1",
+            "Die Section-CSS setzt eigentlich `repeat(auto-fill, minmax(165px, 1fr))`, das !important überschreibt sie"
+          ],
+          "fix": "In layout/theme.liquid beide Vorkommen von `repeat(5, minmax(0, 1fr))` (PF-0312 und luxGrid5) durch `repeat(6, minmax(0, 1fr))` ersetzen: 36 = 6×6, also keine Einzelkarte; bei 1280 px ~190 px Karten = Wirkung von «kleiner». Beide Regeln gleich halten, sonst kommt der CLS-Sprung vom 03.12. zurück (Kopfregel und Endregel müssen dieselbe Spaltenzahl haben). Alternativ 7 Spalten nur ab 1440 px, dann aber products_per_page auf 35 (Schema-Max 36 → 35 = 5×7). Prüfweg: Browser 1280/1440/1920, gridTemplateColumns zählen, letzte Reihe voll.",
+          "impact": "mittel",
+          "cause": "Ältere Kompakt-Regel (luxGrid5, als Anti-CLS in den Kopf kopiert am 03.12.) erzwingt 5 Spalten mit !important; die Änderung vom 13.12. hat nur product_card_size/products_per_page gesetzt, die gegen das !important nicht ankommen."
+        },
+        {
+          "name": "Viel zu schweres HTML auf jeder Seite: Menü dreifach-tief zweimal gerendert",
+          "count": "main-menu = 21 / 242 / 547 Links (3 Ebenen) wird als Horizon-Drawer (391 KB, 701 Links) und als Desktop-Megamenü (~155 KB) in JEDE Seite geschrieben: Header-Section 575 KB, 1'508 <a>, 168 SVG. HTML-Grösse: Start 1.39 MB, Kollektion 1.97 MB, Produkt 1.10 MB, Warenkorb 0.99 MB, Suche 2.17 MB. Echter Handy-Browser: 374–467 Anfragen, ~2.9–3.5 MB übertragen, load 3.9–5.1 s. Zusätzlich Kollektionsfilter 314 KB vor der ersten Karte (252 SVG, Filter «Kategorie» 59 Werte doppelt).",
+          "examples": [
+            "https://luxestyle.ch/ → shopify-section-…__header_section = 574'705 Bytes, davon <header-drawer> 390'964 Bytes",
+            "https://luxestyle.ch/collections/hype-jetzt → template…__main 923 KB (36 Karten à ~17 KB + 314 KB Filter)",
+            "snippets/header-drawer.liquid: zwei Schleifen `{%- for grandchildlink in childlink.links -%}` (Pos. ~22'223 und ~26'853) rendern alle 547 Ebene-3-Links ins Handy-Menü",
+            "3 Menü-Links zeigen auf umbenannte Handles und laufen über 301: /collections/leinen-halsbaender-geschirre → tier-leinen, /collections/tier-pflege → tier-pflege-unterwegs, /collections/tier-naepfe → tier-naepfe-fuettern"
+          ],
+          "fix": "(1) snippets/header-drawer.liquid: in beiden grandchildlink-Schleifen die 3. Ebene nicht mehr ausgeben; die Ebene-2-Einträge als normale Links auf ihre Kollektion lassen (Accordion nur bis Ebene 2). Spart rechnerisch ~550 Links ≈ 250–300 KB pro Seitenaufruf am Handy, ohne Menüstruktur in Shopify zu ändern; Sicherung vorher, danach Handy-Menü im Browser öffnen und 3 Stichproben-Links klicken. (2) Menü main-menu: die 3 Redirect-Links per menuUpdate auf die Ziel-Handles setzen (tier-leinen, tier-pflege-unterwegs, tier-naepfe-fuettern). (3) Optional später: Kategorie-Filter auf Kollektionen mit wenigen Produkten ausblenden. Messgerät: Byte-Grösse der Header-Section vorher/nachher per curl (Struktur, nicht Inhalt).",
+          "impact": "mittel",
+          "cause": "Horizon rendert das komplette Menü zweimal (Desktop + Drawer) und das Menü hat 810 Einträge in 3 Ebenen; der Drawer-Accordion schreibt jede Ebene ins DOM, auch wenn niemand sie öffnet."
+        },
+        {
+          "name": "Lieferzeit-Widerspruch: Fusszeile «sonst 7–20 Werktage» gegen Versandrichtlinie/Produktseite «10–20 Werktage»",
+          "count": "1 Textstelle in sections/footer-group.json, auf jeder Seite sichtbar (Start, Kollektion, Produkt, Warenkorb, Suche gemessen). Versandrichtlinie (Shop-Policy) und Produkt-Templates product.json / lxszene / viele-varianten / collection.lxbewegt / lxkopf / meta-tags sagen 10–20.",
+          "examples": [
+            "sections/footer-group.json: «Lieferzeit ab Schweizer Lager meist 2–3 Werktage, sonst 7–20 Werktage (Liechtenstein 15–45 Tage)»",
+            "Produktseite /products/3-in-1-wireless-ladestation-fur-apple-gerate-41bae0: «Richtwerte: ab Schweizer Lager meist 2–3 Werktage, Direktversand 10–20 Werktage» und Lieferdatum «29. Dez. – 13. Jan.»",
+            "SHIPPING_POLICY: «… der grösste Teil des Sortiments): 10–20 Werktage»"
+          ],
+          "fix": "In sections/footer-group.json (Live-Datei holen) Text ersetzen: «sonst 7–20 Werktage» → «sonst 10–20 Werktage». Dann einen Wächter-Satz (z. B. liefergebiet_text_wache.py / versand_transit_wache.py) um diese Datei ergänzen, damit Fusszeile und Richtlinie dieselbe Spanne behalten. Den Druck-Text in index.luxe-legacy.json («insgesamt ca. 7–20 Werktage» für Selbst-gestalten) NICHT ändern, das ist eine andere Ware.",
+          "impact": "niedrig",
+          "cause": "Fusszeile wurde bei der Umstellung der Direktversand-Spanne auf 10–20 nicht mitgezogen."
+        },
+        {
+          "name": "Kollektionsseiten: erste Produktreihe am Desktop unter dem ersten Bildschirm",
+          "count": "Standard-Template templates/collection.json (worlds + lx_welten_bewegt vor main) und lxbewegt2/lxwelten. Gemessen bei 900 px Fensterhöhe: erste Karte beginnt bei y = 787 (1280 px), 848 (1440), 872 (1920) auf hype-jetzt; 727–802 auf /collections/all. Handy 390×844: Filterleiste bei ~630, Bildoberkante der ersten Karten bei ~660, Cookie-Banner deckt den Rest. Bei der Suche (ohne Kopfbereich) startet das Raster bei 454.",
+          "examples": [
+            "https://luxestyle.ch/collections/hype-jetzt 1440×900: Kopf «🔥 Gerade im Trend» + 3 Bild-Kacheln ~530 px hoch, Produkte erst ab 848 px",
+            "https://luxestyle.ch/collections/all 1440×900: erste Karte bei 780 px",
+            "templates/collection.json order: ['worlds','lx_welten_bewegt','luxe_review_assets','main','details']"
+          ],
+          "fix": "Kein Text-Fix, sondern Layout: Höhe der Section lx_welten_bewegt am Desktop begrenzen (z. B. per CSS im Section-Stil `max-height: 320px` bzw. Bildspalte auf aspect-ratio 21/9) oder die Section im Standard-Template hinter `main` stellen (templates/collection.json order umsortieren). Vorher/nachher mit Browser messen: Oberkante der ersten .product-grid__item bei 1440×900 soll < 600 px sein. Nur auf Betreiber-Geschmack prüfen lassen, falls der grosse Kopf gewollt ist (im Gedächtnis nichts dazu gefunden).",
+          "impact": "niedrig",
+          "cause": "Grosser bewegter Kollektionskopf vor dem Produktraster im Standard-Template."
+        },
+        {
+          "name": "Startseite: Produkt- und Kachelbilder ohne Alt-Text, kleine Dubletten",
+          "count": "132 von 143 <img> in der Section luxe_home tragen alt=\"\" (7 image_tag-Aufrufe mit alt: '' in sections/luxe-edit-home.liquid, 1 in luxe-home-reviews.liquid). 4 Produkte stehen doppelt auf der Startseite (Hero-Pins + Trend-/Entdecken-Reihe). Alle 518 Bild-URLs der 5 Seiten antworten HTTP 200, keine kaputten Bilder, keine Liquid-Fehler, kein «translation missing».",
+          "examples": [
+            "https://luxestyle.ch/ Kachel «Streetwear und Grafik»: <img src=…/collections/streetwear-grafik-kollage-0412.jpg … alt=\"\">",
+            "sections/luxe-edit-home.liquid: `image_tag: loading: 'lazy', widths: '320, 480, 640, 960', sizes: lx_world_sizes, alt: ''`",
+            "Doppelt: dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600, herzliches-liebespaar-statue-kunstharz-deko-797440, winterschlupfer-702976 (Kopf + «Trends entdecken»), lederarmband-mit-verschluss-unisex-604800 (Kopf + «Noch mehr entdecken»)"
+          ],
+          "fix": "In sections/luxe-edit-home.liquid bei den Produktbild-image_tags `alt: ''` → `alt: product.featured_media.alt | default: product.title | escape` (bzw. bei Kollektionskacheln `collection.title | escape`); reine Deko-Bilder dürfen alt='' behalten. Dubletten: in der Trend-Reihe die Handles der Kopf-Pins ausschliessen (Liquid-Zähler wie beim Fix #137 für Karte 21). Niedrige Priorität: Kartentitel stehen als Text daneben, Screenreader verlieren nichts, nur Google-Bildsuche.",
+          "impact": "niedrig",
+          "cause": "Bilder wurden als dekorativ markiert, weil der Titel als Text danebensteht; Kopf-Pins und Pool-Reihe werden unabhängig befüllt."
+        }
+      ],
+      "verdicts": [
+        {
+          "name": "Warenkorb nennt noch CHF 7.00 Versand statt CHF 4.90 (DE und FR), dazu Widerspruch im selben Warenkorb",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Live theme 214565814663 read via Admin API: layout/theme.liquid (updated 12.12.) has exactly 1× `VERSAND=700, letzt=null` feeding «+ CHF '+(VERSAND/100).toFixed(2)+' Versand»; snippets/cart-summary.liquid (13.12. 14:36) says «CHF 4.90». templates/product.viele-varianten.json (07.12.) has 3× `CHF 7</strong>` (DE text + both sides of the FR replace). Repo: warenkorb_einig.py:61 VERSAND=700 (and --pruefen checks for «VERSAND=700,» at :402); warenkorb_gratisversand.py:62 VERSAND=7.0. Journal 13.12. records the 4.90 rate but says nothing about the layout bar, so it was not a decision.",
+          "note": "Confirmed. Order matters for the fix: change the repo constants FIRST (warenkorb_einig VERSAND 700→490, incl. its JS_NEU/mutant test strings at :366/:570; warenkorb_gratisversand VERSAND 7.0→4.9 and the text «Hinweis nennt CHF 7»), then the theme. Both scripts run daily in fixer_keepalive and have SCHARF write paths (on «Marke fehlt» / «Hinweis fehlt»). If the theme is fixed first, a later write would put 700 / «CHF 7» back, because JS_NEU carries VERSAND=700 and _VORLAGE fills in @VERSAND_CHF@. Leave alone: tools/gratis_schwelle_theme.py lines 37-38 (historical replace pairs) and gratisversand_mr_0312.py:182 (a test fixture). Editing those blindly could break their self-tests or undo paths. Make one replacement `VERSAND=700,`→`VERSAND=490,` in theme.liquid and 3× `<strong>CHF 7</strong>`→`<strong>CHF 4.90</strong>` in viele-varianten. Read back afterwards. No effect on checkout or orders: the checkout rate is already 4.90."
+        },
+        {
+          "name": "Desktop-Raster bleibt hart auf 5 Spalten: «Karten kleiner» wirkt am Desktop nicht, letzte Reihe hat 1 verwaiste Karte",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "layout/theme.liquid holds 2× `repeat(5, minmax(0, 1fr)) !important` under @media (min-width:990px) on .product-grid[product-grid-view='default']: line 253 (LX-GRID5-KOPF-0312, CLS head copy) and line 944 (luxGrid5). templates/collection.json now has product_card_size small and products_per_page 36. Journal 13.12. expected «Desktop ~5→7 je Reihe», which the !important prevents. 36/5 = 7 rows plus 1 card. I did not re-measure pixel widths in a browser; the CSS evidence is clear.",
+          "note": "Real: the 13.12. change cannot work against the !important. The fix must change both rules to the SAME column count, otherwise the 03.12. CLS jump returns. Changing 5 to 6 in both gives 36 = 6×6 with no orphan card. The 31.08. journal entry shows luxGrid5 was itself the result of an earlier «bilder kleiner am pc» request, so 6 continues the same intent. CSS only; no orders, Google or POD impact. Back up theme.liquid first."
+        },
+        {
+          "name": "Viel zu schweres HTML auf jeder Seite: Menü dreifach-tief zweimal gerendert",
+          "real": true,
+          "already_handled": true,
+          "fix_safe": false,
+          "count_checked": "main-menu measured via Admin API: 21/242/547 items. snippets/header-drawer.liquid has 2× `for grandchildlink in childlink.links`. Live homepage (curl, possibly stale cache): 1'394'671 bytes, <header-drawer> 390'964 bytes, 1'775 <a>. The 3 menu links really point at old handles (/collections/leinen-halsbaender-geschirre, tier-pflege, tier-naepfe), and urlRedirects confirm the 301s to tier-leinen, tier-pflege-unterwegs, tier-naepfe-fuettern.",
+          "note": "The weight problem is known and was deliberately left to the operator. Journal 02.12. («STARTSEITEN-GEWICHT: das Dauer-Rot war das Menü») measured the same 556 KB / 1'477 links in the header. Options including «3. Ebene kürzen» went to the operator in dropship/STARTSEITE-MENUE-GEWICHT-2026-12-02.md with «NICHT geändert: Navigation». Journal 13.12. lists «100k Zeichen Menü vor Produkt» as still open. Dropping level 3 from the mobile drawer changes navigation, so it needs his decision; it is not a mechanical cleanup. The SAFE part is the 3 redirect links: menuUpdate repointing them to tier-leinen, tier-pflege-unterwegs and tier-naepfe-fuettern. menuUpdate rewrites the whole menu tree (810 items), so read the full tree, back it up, and write it back unchanged apart from those 3 URLs."
+        },
+        {
+          "name": "Lieferzeit-Widerspruch: Fusszeile «sonst 7–20 Werktage» gegen Versandrichtlinie/Produktseite «10–20 Werktage»",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "sections/footer-group.json (live, 03.12.): «Lieferzeit ab Schweizer Lager meist 2–3 Werktage, sonst 7–20 Werktage (Liechtenstein 15–45 Tage)», 1 occurrence. SHIPPING_POLICY: «Direktversand ab Lieferantenlager (der grösste Teil des Sortiments): 10–20 Werktage»; «7–14 oder 10–20» applies only to print-on-demand. templates/product.json: «Direktversand 10–20 Werktage».",
+          "note": "Confirmed. Replace the text «sonst 7–20 Werktage» → «sonst 10–20 Werktage» in footer-group.json (fetch the live file first, back it up, read it back). The shipping policy (the legal text) stays as it is; only the footer is brought into line with it. Do not touch the print-on-demand texts. Optionally add footer-group.json to liefergebiet_text_wache.py so it cannot drift again. Neither watcher references the footer today (grep empty)."
+        },
+        {
+          "name": "Kollektionsseiten: erste Produktreihe am Desktop unter dem ersten Bildschirm",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "templates/collection.json (live, updated 13.12. 22:06) order = ['worlds' (lx-collection-welten), 'lx_welten_bewegt' (custom-liquid), 'luxe_review_assets', 'main', 'details']. None are disabled and none has a height setting, so two header sections render before the grid. I could not re-measure the pixel offsets (787-872 px) myself, because our IP gets a stale cache and I ran no browser measurement.",
+          "note": "The structure is confirmed and the cause is plausible; the y-offsets are the auditor's numbers and I did not reproduce them. The journal records no deliberate decision about this header. It is a layout/taste change, low impact: the operator should agree before reordering sections, since he may want the large animated header. A CSS max-height on lx_welten_bewegt is reversible and does not affect orders, Google or POD. Measure the top of the first .product-grid__item at 1440×900 in a real browser before and after."
+        },
+        {
+          "name": "Startseite: Produkt- und Kachelbilder ohne Alt-Text, kleine Dubletten",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "sections/luxe-edit-home.liquid (live, 13.12. 22:08) has 7× `alt: ''`. Live homepage HTML (curl): 154 <img>, 133 with alt=\"\". Duplicates confirmed: dreifach-led-makeup-spiegel…605600 and winterschlupfer-702976 each appear in the top row (lxh-reihe) AND as lx-trend-card. herzliches-liebespaar…797440 has 3 links and lederarmband…604800 has 2. All other products have 1 link each (106×1).",
+          "note": "Real, low impact. The alt text is a template-only change in luxe-edit-home.liquid: use `product.featured_media.alt | default: product.title | escape` for product images, and the collection title for tiles. The section was changed today (Tech row moved to position 2), so fetch the live file fresh and back it up. Excluding the duplicates: filter the top-row handles out of the trend/discover rows with a Liquid counter, as done for #137. Do not change the hero pins themselves (operator choice 29.11., home_hero_products)."
+        }
+      ]
+    },
+    {
+      "dim": "seo-feed",
+      "classes": [
+        {
+          "name": "JSON-LD-Versandpreis steht noch auf CHF 7.00 statt 4.90, und der Wächter dafür ist blind",
+          "impact": "hoch",
+          "count": "2 Live-Theme-Dateien betreffen jede Produktseite und jede Seite mit Header (62'579 aktive Produkte). Zusätzlich liefert der Wächter google_org_richtlinien.py --pruefen seit der Tarifänderung 'Standardversand None'.",
+          "examples": [
+            "sections/header.liquid (Theme 214565814663): Organization.hasShippingService CH, orderValue 0–49.99, shippingRate value 7.0 (Marke LUX-ORG-RICHTLINIEN)",
+            "sections/product-information.liquid: {%- if luxe_schema_variant.price >= 5000 -%}{%- assign luxe_hm_ch = '0.00' -%}{%- else -%}{%- assign luxe_hm_ch = '7.00' -%} → OfferShippingDetails CH 7.00 bei jeder Variante unter CHF 50",
+            "python3 automation/google_org_richtlinien.py --pruefen (13.12. ~22:40 UTC) → '⚠️ Markup veraltet … · Standardversand None ≠ Markup 4.9'",
+            "Tarif live (General profile/Domestic): Standard 4.9 mit Bedingungen [GREATER_THAN_OR_EQUAL_TO 0.0, LESS_THAN_OR_EQUAL_TO 49.99]; Kostenloser Versand ≥ 50.0 aktiv"
+          ],
+          "cause": "Bei der Umstellung auf 4.90 am 13.12. wurde nur die Konstante VERSAND_CHF=4.90 in google_org_richtlinien.py geändert; das Theme-Markup schreibt der Aufseher nur bei 'Markup fehlt' neu, nicht bei 'veraltet'. Das per-Offer-Snippet hat 7.00 fest eingebaut. Ausserdem erkennt warenkorb_gratisversand.tarif() (Zeilen 228–234) den Standardtarif nicht mehr: Die neue Preisspanne trägt eine Bedingung GREATER_THAN_OR_EQUAL_TO 0.0, deshalb ist ab=[0.0] nicht leer und std bleibt None. Damit fällt jede Wache aus, die tarif() nutzt.",
+          "fix": "(1) In warenkorb_gratisversand.tarif() Bedingungen mit Betrag 0 ignorieren: ab=[a for a in ab if a>0]. (2) Mit Sicherung danach SCHARF=1 python3 automation/google_org_richtlinien.py ausführen (es ersetzt den LUX-ORG-Block mit VERSAND_CHF=4.90), oder den Text direkt per themeFilesUpsert ersetzen: '\"shippingRate\": {\"@type\": \"MonetaryAmount\", \"value\": 7.0,' → '\"shippingRate\": {\"@type\": \"MonetaryAmount\", \"value\": 4.9,'. (3) In sections/product-information.liquid \"{%- assign luxe_hm_ch = '7.00' -%}\" durch \"{%- assign luxe_hm_ch = '4.90' -%}\" ersetzen (Live-Datei holen, Sicherung theme_backup/*.vor-jsonld490-1312, themeFilesUpsert, zurücklesen). (4) Danach muss --pruefen ✓ melden. Rich-Results-Test auf einer Produktseite unter CHF 50 mit Firecrawl rawHtml, nicht mit WebFetch."
+        },
+        {
+          "name": "Übrige CHF-7-Versandtexte für Kundinnen nach der 4.90-Umstellung (Warenkorb-Balken, Vorlage viele-varianten, SEO-Beschreibungen)",
+          "impact": "hoch",
+          "count": "3 Stellen im Live-Theme (1 JS-Konstante, 2 Textbausteine DE+FR) und 3 aktive Produkt-SEO-Beschreibungen",
+          "examples": [
+            "layout/theme.liquid Gratisversand-Balken: 'var SCHWELLE=5000, VERSAND=700' → 'var end=((tot+(gratis?0:VERSAND))/100)'. Für Körbe unter CHF 50 zeigt der Balken 'Du zahlst CHF …' um CHF 2.10 zu hoch.",
+            "templates/product.viele-varianten.json: '🚚 Versand in der Schweiz <strong>CHF 7</strong> · <strong>gratis</strong> ab CHF 50 nach Rabatt' plus die FR-Ersetzung 'Livraison en Suisse <strong>CHF 7</strong>'",
+            "seo.description selfie-stick-stativ-mit-bluetooth-fernbedienun-dcc6fa: '… Versand CHF 7, gratis ab CHF 50.'",
+            "seo.description weihnachtlicher-stuhlbezug-aus-fleece-mit-schn-604100 und kartenetui-aus-aluminium-618500: 'Versand in der Schweiz CHF 7, ab CHF 50 gratis nach Rabatt.'"
+          ],
+          "cause": "Die Umstellung am 13.12. (Sicherungen *.vor-versand490-1312) hat cart-summary, product.json, product.lxszene.json und die Kollektionsvorlagen erfasst, aber nicht product.viele-varianten.json und nicht die VERSAND-Konstante im Balken-Skript von theme.liquid. Die Produkt-SEO-Felder wurden nicht gescannt.",
+          "fix": "Live-Dateien holen und sichern, dann per themeFilesUpsert: theme.liquid 'VERSAND=700' → 'VERSAND=490'. product.viele-varianten.json: 'Versand in der Schweiz <strong>CHF 7</strong>' → 'Versand in der Schweiz <strong>CHF 4.90</strong>' und 'Livraison en Suisse <strong>CHF 7</strong>' → 'Livraison en Suisse <strong>CHF 4.90</strong>'. Beide Vorkommen ersetzen, auch im replace-Filter, damit die FR-Übersetzung weiter greift. Die 3 Produkte per productUpdate(seo:{description}) mit 'CHF 7' → 'CHF 4.90'. Die Wächter faq_seiten_wahrheit / faq_preis_wache sollten künftig auch templates/product.*.json, layout/theme.liquid und products.seo.description auf 'CHF 7' prüfen."
+        },
+        {
+          "name": "Generische Ein-Wort-Produkttitel und SEO-Titel (dünn für Suche und Gratis-Einträge)",
+          "impact": "mittel",
+          "count": "592 aktive Produkte, bei denen Titel und SEO-Titel aus einem Wort unter 16 Zeichen bestehen (Export /tmp/heil_seo_export.jsonl, 62'579 aktive, 13.12. 20:30 UTC)",
+          "examples": [
+            "damen-hemd-631800 → 'Damen-Hemd | LuxeStyle CH'",
+            "herrenhemd-638200 / damenkleid-626800 → 'Herrenhemd' / 'Damenkleid'",
+            "kissen-119616 → 'Kissen'",
+            "sportuhr-612000, herrenuhr-606400, laufschuhe-614400",
+            "hunde-geschirr-611900, zebra-rollo-587841, 3d-druckstift-ca59c0"
+          ],
+          "cause": "Der Groq-Titelschritt beim CJ-Import hat lange Lieferantentitel auf das Produktnomen eingedampft, ohne Merkmal (Farbe, Material, Grösse, Zielgruppe). Daraus wird der SEO-Titel 'X | LuxeStyle CH' gebaut. Gedächtnis-Suche ('Einwort', 'kurze Titel', 'Titel zu kurz') findet keine bestehende Regel und keinen Entscheid.",
+          "fix": "Kandidaten aus dem Export ziehen (len(core.split())<=1 and len(core)<16). Je Produkt 1–2 belegte Merkmale aus productType, Optionsnamen/-werten und dem Faktenblock bzw. dem Material in der Beschreibung anhängen ('Damen-Hemd aus Baumwolle, langarm'). Zuerst DRY mit Ausgabe (Regel 9b: Wortgrenzen, kein erfundenes Merkmal), dann productUpdate mit title und seo.title GEMEINSAM (Lehre 12.12.: beide SEO-Felder zusammen schreiben). Nach dem Lauf dup_title_fix.mjs auf einem frischen Export. Den Wächter in den Importer einbauen: Ein-Wort-Titel ablehnen."
+        },
+        {
+          "name": "Kaputte oder abgeschnittene SEO-Felder bei aktiven Produkten",
+          "impact": "mittel",
+          "count": "6 SEO-Titel mit hängendem Wort oder Bindestrich (1 davon auch im Produkttitel), 11 SEO-Beschreibungen mitten im Wort abgeschnitten, 39 Beschreibungen unter 50 Zeichen, 14 leer, 19 Gruppen bzw. 40 Produkte mit doppeltem SEO-Titel, 26 Titel mit Modell- oder Herstellercodes",
+          "examples": [
+            "smartwatch-mit-771264: seo.title 'Smartwatch mit - | LuxeStyle CH', seo.description 'Smartwatch mit - – bei LuxeStyle Schweiz…'",
+            "smartwatch-mit-blutsauerstoff-381504: 'Smartwatch mit Blutsauerstoff & | LuxeStyle CH' / description '316‑Stahl‑Untergrund.'",
+            "wasserdichtes-smart-armband-mit-herz-343232 und smartwatch-mit-bluetooth-headset-herz-085248: '… Herz- | LuxeStyle CH'",
+            "set-kleeblatt-gluecks-duo / set-eternita-ring-stack: description endet auf '… Gratis-Versand ab C'; wiederaufladbare-led-gesichtsmaske-309696 endet auf '… für Augen und'",
+            "physiotherapie-kissen-fur-die-halswirbelsaule-818449, memory-kissen-mit-null-druck-30x50-cm-607900, herren-quarzuhr-mit-edelstahlband-58d411: seo.description leer (die letzte auch ohne SEO-Titel); Duplikat 'arbeitsschuhe mit stahlkappe | luxestyle ch' 3×, 'smartwatch mit herzfrequenz | luxestyle ch' 3×"
+          ],
+          "cause": "Beim Kürzen wurde an einer Zeichengrenze statt an einer Wortgrenze geschnitten. Beim Import wurden Titel an Kommas/Bindestrichen getrennt ('Herz-/Kreislauf' → 'Herz-'). Batch-Texte nehmen den ersten Beschreibungssatz, der bei Smartwatches oft nur ein Fragment ist. Die Uhren-/Smartwatch-Klasse ist überdurchschnittlich vertreten.",
+          "fix": "Mit dem Export filtern (Regex auf den Kern-Titel '(\\s(&|mit|und|für|aus|–|-)|[&,–-])$'; Beschreibung ohne Endzeichen [.!?»)]; len(desc)<50; leer). Je Treffer Titel und Beschreibung aus dem Produkttitel und der Beschreibung neu bilden (erster vollständiger Satz, an Wortgrenze ≤155 Zeichen, mit Punkt). productUpdate(input:{id, seo:{title, description}}) mit beiden Feldern zusammen. Bei Duplikaten ein unterscheidendes Merkmal (Farbe/Grösse/Set) anhängen. Dry-Run-Liste vorher (Regel 9b), Sicherung als dropship/_seo_sicherung_*.jsonl."
+        },
+        {
+          "name": "Interne Startseiten-Pool-Kollektionen indexierbar im Onlineshop",
+          "impact": "niedrig",
+          "count": "2 von 8 Pool-Kollektionen (die anderen 6 tragen seo.hidden=1)",
+          "examples": [
+            "startseite-pool-streetwear (45 Produkte, publiziert im Online Store, seo.hidden fehlt, seo.title 'Startseite Pool … kaufen | LuxeStyle Schweiz', ohne Meta-Beschreibung)",
+            "startseite-pool-glamour (40 Produkte, gleich)",
+            "Zum Vergleich korrekt: startseite-pool-trends / -schmuck / -wohnen / -mehr / -weihnachten mit seo.hidden=1"
+          ],
+          "cause": "Die zwei neueren Pools wurden vom Pool-Bauer (automation/startseite_pools.mjs auf main) bzw. von Hand angelegt, ohne den seo.hidden-Metafeld-Schritt der älteren Pools. Folge: dünne Duplikat-Listen mit internem Titel stehen in Sitemap und Index.",
+          "fix": "metafieldsSet für beide Kollektionen: [{ownerId:<collection gid>, namespace:'seo', key:'hidden', type:'number_integer', value:'1'}] (IDs per collectionByHandle). Im Pool-Bauer beim Anlegen denselben Metafeld-Schritt fest einbauen. Prüfen: WebFetch /collections/startseite-pool-streetwear muss <meta name=\"robots\" content=\"noindex,nofollow\"> liefern bzw. die Sitemap darf die Kollektion nicht mehr führen."
+        },
+        {
+          "name": "Google Free-Listing-Blocker bei aktiven Produkten (ohne CSS-Overcapacity) und LI-Versand",
+          "impact": "niedrig",
+          "count": "30 Blocker (16 Promotional overlay, 5 Unable to show image, 4 Image processing delays, 4 Image not processed, 1 Tobacco), dazu 2 'Missing shipping info [LI]' und 4 'Alcoholic beverages [LI]'. 41 warten nur auf Prüfung bei Google, nicht anfassen (dropship/GOOGLE-FEEDBACK.md, Scan 13.12. 12:28 UTC).",
+          "examples": [
+            "intelligente-usb-heizhandschuhe-fur-den-winter-636200 (Promotional overlay)",
+            "wiederaufladbare-led-gesichtsmaske-309696 (Promotional overlay, schon am 08.12. nachgemessen, weiter gemeldet)",
+            "kabellose-5-in-1-ladestation-mit-wecker-606900 (Promotional overlay)",
+            "taktisches-katzengeschirr-mit-leine-619000 (Promotional overlay)"
+          ],
+          "cause": "Lieferantenbilder mit Text- oder Logo-Overlay als Hauptbild. Die Bildklassen sind teils Verarbeitungszustände bei Google. LI-Versand übernimmt Google nie automatisch (bekannt, Betreiber-Option). Schaufenster und Google-Kanal NICHT anfassen: Produkte nicht zurück in Google holen und nicht aus dem Kanal nehmen.",
+          "fix": "Für die 16 Overlay-Fälle die bestehende Pipeline nutzen: automation/google_overlay_sichtung.py → google_bild_tausch.py / google_overlay_bereinigen.py. Ein Variantenbild ohne Text als Hauptbild setzen (productReorderMedia, Bild an Position 0), nur wenn ein sauberes Zweitbild existiert. Den Tobacco-Treffer gegen den Raucher-Tag-Weg in google_titel_reparatur.py (Regel RAUCH) prüfen. Image-processing-Fälle 72 h liegen lassen. Wirkung = Zahl im nächsten google_feedback_wache.py-Lauf."
+        }
+      ],
+      "verdicts": [
+        {
+          "name": "JSON-LD-Versandpreis steht noch auf CHF 7.00 statt 4.90, und der Wächter dafür ist blind",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "2 von 2 Live-Dateien bestätigt (Theme 214565814663 MAIN): header.liquid shippingRate value 7.0 für CH 0–49.99; product-information.liquid assign luxe_hm_ch = '7.00'. --pruefen am 13.12. erneut gelaufen: 'Standardversand None ≠ Markup 4.9'. Bug in tarif() bestätigt: Zeilen 229–234 zählen jede Bedingung GREATER_THAN_OR_EQUAL_TO, also auch die mit Betrag 0. Bei Standard 4.9 ist ab=[0.0] nicht leer, darum bleibt std None.",
+          "note": "Gedächtnis findet keine Erledigung. Die Kommentarzeile in product-information.liquid nennt ebenfalls noch 'CH Standard 7.00'. Fix (1) ab=[a for a in ab if a>0] betrifft auch warenkorb_einig.py:417, versand_band_wache.py:513 und warenkorb_gratisversand.py:302. Die Gratismethode mit Bedingung ≥50 bleibt richtig erkannt. Fix sicher, mit Sicherung und Rücklesen. Für den header-Block ist SCHARF=1 google_org_richtlinien.py der vorgesehene Weg. Danach muss --pruefen ✓ melden."
+        },
+        {
+          "name": "Übrige CHF-7-Versandtexte für Kundinnen nach der 4.90-Umstellung (Warenkorb-Balken, Vorlage viele-varianten, SEO-Beschreibungen)",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Live bestätigt: layout/theme.liquid 'var SCHWELLE=5000, VERSAND=700'. templates/product.viele-varianten.json hat 3 Vorkommen von 'CHF 7</strong>' (Anzeige DE, replace-Quelle DE, replace-Ziel FR). 3 Produkte ACTIVE, deren seo.description 'CHF 7' enthält (selfie-stick…dcc6fa, weihnachtlicher-stuhlbezug…604100, kartenetui…618500).",
+          "note": "In theme.liquid kommt 'CHF 7' auch in Kommentaren vor (Rabatt-Herleitung, «+ CHF 7»). Nur die Konstante VERSAND=700 → 490 ändern, die Kommentare nicht per Massen-Ersetzung anfassen. In viele-varianten alle 3 Stellen gleich ersetzen (DE-Anzeige, replace-Quelle, FR-Ziel), sonst greift die FR-Ersetzung nicht mehr. Das Produkt-SEO nicht per Muster über alle Produkte ändern, nur diese 3 und vorher einen frischen Scan machen. Den Balken nach der Änderung im Warenkorb unter CHF 50 nachrechnen."
+        },
+        {
+          "name": "Generische Ein-Wort-Produkttitel und SEO-Titel (dünn für Suche und Gratis-Einträge)",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": false,
+          "count_checked": "591 aktive im Export /tmp/heil_seo_export.jsonl (Titel ein Wort, <16 Zeichen), gemeldet waren 592. Live-Stichproben: damen-hemd-631800 'Damen-Hemd' / 'Damen-Hemd | LuxeStyle CH', kissen-119616 'Kissen'.",
+          "note": "Real und nicht entschieden: Gedächtnis findet unter 'Einwort' nichts. fix_safe=false, weil ein Massen-Umbenennen von 591 Produkttiteln den Google-Kanal und das GMC-Schaufenster berührt (Titeländerung kann zu 'Title under review' führen, das Manifest ist an Varianten gebunden). Merkmale per Heuristik bergen die Gefahr erfundener Merkmale (Regel 9/9b). Machbar wäre nur ein gestufter Lauf mit DRY-Liste, Stichprobe und Betreiber-Sicht. Sicherer: zuerst nur seo.title anreichern, den Produkttitel unverändert lassen."
+        },
+        {
+          "name": "Kaputte oder abgeschnittene SEO-Felder bei aktiven Produkten",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "Stichproben live bestätigt. smartwatch-mit-771264: seo.title 'Smartwatch mit - | LuxeStyle CH', Beschreibung 'Smartwatch mit - – …'; Produkttitel ist dort 'Smartwatch', also nicht kaputt. set-kleeblatt-gluecks-duo: Beschreibung endet auf '…Gratis-Versand ab C'. wiederaufladbare-led-gesichtsmaske-309696 endet auf '…für Augen und'. physiotherapie-kissen…818449: seo.description null. Gesamtzahlen (6/11/39/14/40) nicht einzeln nachgezählt.",
+          "note": "Real. Der Fix betrifft nur seo.title und seo.description, nicht den Produkttitel; damit ist er für den Google-Kanal unkritisch (Merchant nutzt den Produkttitel). Lehre 12.12. beachten: beide SEO-Felder gemeinsam schreiben. Ein leeres seo.description fällt in Shopify auf den Beschreibungstext zurück, das ist niedrige Priorität. In neuen Texten bei 'Gratis-Versand ab CHF 50' den Zusatz 'nach Rabatt' bzw. den 4.90-Tarif beachten."
+        },
+        {
+          "name": "Interne Startseiten-Pool-Kollektionen indexierbar im Onlineshop",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": true,
+          "count_checked": "2 bestätigt. startseite-pool-streetwear (gid 760651481479): 45 Produkte, metafield seo.hidden null, 2 Publikationen, seo.title 'Startseite Pool Streetwear kaufen | LuxeStyle Schweiz'. startseite-pool-glamour (gid 760793301383): 40 Produkte, seo.hidden null. Zum Vergleich startseite-pool-trends: seo.hidden=1.",
+          "note": "Das Journal vom 04.12. (Streetwear-Pool angelegt) nennt kein bewusstes Indexieren. metafieldsSet seo.hidden=1 blendet die Kollektion nur aus Suche und Sitemap aus und lässt die Startseiten-Reihe weiterlaufen, weil diese die Kollektion per Handle liest. Sicher."
+        },
+        {
+          "name": "Google Free-Listing-Blocker bei aktiven Produkten (ohne CSS-Overcapacity) und LI-Versand",
+          "real": true,
+          "already_handled": false,
+          "fix_safe": false,
+          "count_checked": "GOOGLE-FEEDBACK.md vom 13.12. 12:28Z: 30 Blocker (16 Overlay, 5 Unable to show, 4 Delays, 4 Not processed, 1 Tobacco), 41 warten bei Google auf Prüfung, LI 4 Alkohol und 2 Missing shipping. Keine Neumessung per Vollscan, die Werte sind aus dem Bericht übernommen.",
+          "note": "Bestehende Pipeline und laufender Prozess. Die LED-Maske wurde schon am 08.12. nachgemessen (Aufgabe #86 completed, 'sonst ausschliessen'), ein Teil ist also bekannt und in Arbeit. LI-Versand 'übernimmt Google nie' ist dokumentiert und Sache des Betreibers. fix_safe=false: Ein Bildtausch setzt die Google-Prüfung neu, und eine Hauptbild-Umsortierung berührt Produkte im Schaufenster-Kanal. Nur über die vorhandenen Skripte mit Sichtung, nicht als mechanischer Massenfix. Niedrige Wirkung."
+        }
+      ]
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Find"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "find:produkt-texte",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a69d09000e09fd046",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797199655740,
+      "queuedAt": 1797199655719,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797199987233,
+      "tokens": 263293,
+      "toolCalls": 19,
+      "durationMs": 331492,
+      "resultPreview": "{\"classes\":[{\"name\":\"Faktenblock «Produktdetails»: Zeilen «Farbe:/Varianten:» tragen rohe CJ-Variantenschlüssel (Lieferantencodes und englische Farbnamen)\",\"count\":\"559 aktive Produkte, gezählt am Export /tmp/anschluss_katalog.jsonl vom 13.12. 20:22 UTC (62'579 ACTIVE). Davon 503 mit sauberer deutscher Farb-Option, aber altem Text, 34 ohne Farb-Option und 22, bei denen auch die Option selbst engli…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "find:bilder-varianten",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a993c4ca378bf2ad7",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797199655741,
+      "queuedAt": 1797199655720,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797200758250,
+      "tokens": 280534,
+      "toolCalls": 29,
+      "durationMs": 1101073,
+      "resultPreview": "{\"classes\":[{\"name\":\"Absurde Ausreisser-Preise bei einzelnen Varianten (CJ-Einkaufspreis-Fehler wird 1:1 übernommen)\",\"count\":\"27 Varianten in 14 aktiven Produkten kosten mehr als das Vierfache des Medianpreises ihres Produkts (Ausreisser über CHF 60, Set/Bundle/Stück-Varianten ausgenommen). Dazu 2 Produkte mit umgedrehter Mengenstaffel. Gemessen per Bulk-Export am 13.12.2026 um 22:20 UTC: 62'597 …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "find:kollektionen",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a1b45fdb5866fb76f",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797199987244,
+      "queuedAt": 1797199655720,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797200660872,
+      "tokens": 312445,
+      "toolCalls": 41,
+      "durationMs": 673627,
+      "resultPreview": "{\"classes\":[{\"name\":\"Sammelkollektion «Aufbewahrung» (aufbewahrung-sub) ist zur Hälfte fachfremd\",\"count\":\"2'710 aktive Produkte in /collections/aufbewahrung-sub (Hauptmenü: Wohnen & Garten > Aufbewahrung & Möbel > «Alle Aufbewahrung»). Stichprobe: 132 von 237 aktiven Produkten (56 %) haben kein Wort für Aufbewahrung, Box, Korb, Organizer, Regal, Halter usw. im Titel. Von 2'724 aktiven Produkten m…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "find:seiten-links",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a4aff405279b88114",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797200660890,
+      "queuedAt": 1797199655720,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797201161419,
+      "tokens": 290715,
+      "toolCalls": 39,
+      "durationMs": 500527,
+      "resultPreview": "{\"classes\":[{\"name\":\"Tote Produktlinks (404) in veröffentlichten Ratgebern/Seiten: verlinkte Produkte sind DRAFT und haben keinen Redirect\",\"count\":\"12 Produkt-Handles ohne Redirect, verlinkt aus 11 veröffentlichten Dokumenten (insgesamt 17 verlinkte Nicht-ACTIVE-Produkte, 5 davon haben schon einen Redirect). Geprüft wurden 696 verlinkte Produkt-Handles aus 229 Seiten, 358 Artikeln und 3 Menüs. Li…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "find:theme-ux",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "abfe74a7c9e35214f",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797200758264,
+      "queuedAt": 1797199655720,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797201537209,
+      "tokens": 337884,
+      "toolCalls": 72,
+      "durationMs": 778944,
+      "resultPreview": "{\"classes\":[{\"name\":\"Warenkorb nennt noch CHF 7.00 Versand statt CHF 4.90 (DE und FR), dazu Widerspruch im selben Warenkorb\",\"count\":\"1 Code-Stelle im Live-Layout (theme.liquid, Versandbalken auf JEDER Seite: Warenkorbseite und Drawer, jeder Korb unter CHF 50) + 3 Stellen in templates/product.viele-varianten.json (DE+FR, 1 aktives Produkt) + 4 Repo-Wächter mit Soll 7.00. Live gemessen am 13.12. mi…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "find:seo-feed",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a1a6245bbe475d6d5",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797201161431,
+      "queuedAt": 1797199655720,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797201508897,
+      "tokens": 308194,
+      "toolCalls": 36,
+      "durationMs": 347465,
+      "resultPreview": "{\"classes\":[{\"name\":\"JSON-LD-Versandpreis steht noch auf CHF 7.00 statt 4.90, und der Wächter dafür ist blind\",\"impact\":\"hoch\",\"count\":\"2 Live-Theme-Dateien betreffen jede Produktseite und jede Seite mit Header (62'579 aktive Produkte). Zusätzlich liefert der Wächter google_org_richtlinien.py --pruefen seit der Tarifänderung 'Standardversand None'.\",\"examples\":[\"sections/header.liquid (Theme 21456…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:produkt-texte",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "acb1a5f5f79e9620e",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797201508910,
+      "queuedAt": 1797199987339,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797201587149,
+      "tokens": 234380,
+      "toolCalls": 7,
+      "durationMs": 78239,
+      "resultPreview": "{\"verdicts\":[{\"name\":\"Faktenblock «Produktdetails»: Zeilen «Farbe:/Varianten:» tragen rohe CJ-Variantenschlüssel\",\"real\":true,\"already_handled\":false,\"fix_safe\":true,\"count_checked\":\"All 5 examples reproduced on the 13.12. export: LDP…, XZWY…, XC 1688 …, JJF106230color in the text, English «Black Belt Black Shell» next to a German option. My regex is broader and finds 1'283 products with English w…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:kollektionen",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a12b5e2c2d0e7d6b1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797201537222,
+      "queuedAt": 1797200661022,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797201823211,
+      "tokens": 273931,
+      "toolCalls": 24,
+      "durationMs": 285989,
+      "resultPreview": "{\"verdicts\":[{\"name\":\"Sammelkollektion «Aufbewahrung» (aufbewahrung-sub) ist zur Hälfte fachfremd\",\"real\":true,\"already_handled\":false,\"fix_safe\":true,\"count_checked\":\"productsCount: 2'710 aktiv in collection 687966650753, 2'724 aktiv mit Tag Aufbewahrung, 2'686 davon Typ «Aufbewahrung & Organizer». Erste 283 aktive Karten: 146 (52 %) ohne Aufbewahrungswort im Titel (breite Regex inkl. Tasche/Hake…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "verify:bilder-varianten",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "aecfcf61e498e59d2",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797201587161,
+      "queuedAt": 1797200758362,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797201806338,
+      "tokens": 290263,
+      "toolCalls": 32,
+      "durationMs": 219176,
+      "resultPreview": "{\"verdicts\":[{\"name\":\"Absurde Ausreisser-Preise bei einzelnen Varianten (CJ-Einkaufspreis-Fehler wird 1:1 übernommen)\",\"real\":true,\"already_handled\":false,\"fix_safe\":true,\"count_checked\":\"/tmp/preis_export.jsonl (13.12. 12:42, 62'407 aktive, 678'607 Varianten), Regel Preis > 4× Median UND Preis − Median > 60, ohne Set-Ausschluss: 21 Produkte mit 42 Varianten. Bei Abzug der Stück/Set-Fälle passt da…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "verify:seiten-links",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "ac6d0ff9905059d55",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797201806350,
+      "queuedAt": 1797201161533,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797201949035,
+      "tokens": 259534,
+      "toolCalls": 16,
+      "durationMs": 142685,
+      "resultPreview": "{\"verdicts\":[{\"name\":\"Tote Produktlinks (404) in veröffentlichten Ratgebern/Seiten: verlinkte Produkte sind DRAFT und haben keinen Redirect\",\"real\":true,\"already_handled\":false,\"fix_safe\":true,\"count_checked\":\"Neu gemessen: 458 veröffentlichte Seiten und Artikel, 696 verlinkte Produkt-Handles. 18 davon sind nicht ACTIVE. 12 DRAFT-Produkte haben keinen Redirect, genau wie gemeldet. Zusätzlich gibt …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 11,
+      "label": "verify:seo-feed",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "ad61757ed0876c759",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797201823222,
+      "queuedAt": 1797201509011,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797201894805,
+      "tokens": 243757,
+      "toolCalls": 11,
+      "durationMs": 71582,
+      "resultPreview": "{\"verdicts\":[{\"name\":\"JSON-LD-Versandpreis steht noch auf CHF 7.00 statt 4.90, und der Wächter dafür ist blind\",\"real\":true,\"already_handled\":false,\"fix_safe\":true,\"count_checked\":\"2 von 2 Live-Dateien bestätigt (Theme 214565814663 MAIN): header.liquid shippingRate value 7.0 für CH 0–49.99; product-information.liquid assign luxe_hm_ch = '7.00'. --pruefen am 13.12. erneut gelaufen: 'Standardversand…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 12,
+      "label": "verify:theme-ux",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a704770f61e1e6290",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797201894817,
+      "queuedAt": 1797201537320,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Shop LuxeStyle CH (Shopify au3j0y-hq, live theme gid://shopify/OnlineStoreTheme/214565814663, repo /home/user/aban-news-landing). Operator order 13.12.2026: «riesen auftrag mache alles sauber». You are a READ-ONLY auditor: never write to Shopify, theme, ads or repo. Tools: Shopify MCP graphql_query (use bulk-ish paging, first<=100), python helpers in automation/ (from kaufwille_zeile import gql, r…",
+      "promptFramed": true,
+      "lastProgressAt": 1797202006093,
+      "tokens": 265689,
+      "toolCalls": 18,
+      "durationMs": 111275,
+      "resultPreview": "{\"verdicts\":[{\"name\":\"Warenkorb nennt noch CHF 7.00 Versand statt CHF 4.90 (DE und FR), dazu Widerspruch im selben Warenkorb\",\"real\":true,\"already_handled\":false,\"fix_safe\":true,\"count_checked\":\"Live theme 214565814663 read via Admin API: layout/theme.liquid (updated 12.12.) has exactly 1× `VERSAND=700, letzt=null` feeding «+ CHF '+(VERSAND/100).toFixed(2)+' Versand»; snippets/cart-summary.liquid …"
+    }
+  ],
+  "totalTokens": 3360619,
+  "totalToolCalls": 344
+}
