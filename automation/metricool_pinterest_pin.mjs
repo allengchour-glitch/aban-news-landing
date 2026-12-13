@@ -33,6 +33,7 @@
  *    POST /v2/scheduler/boards/pinterest).
  */
 import fs from 'node:fs';
+import { sperrTags } from './lib/kanal_sperren.mjs';
 import { publishAt } from './lib/publish_at.mjs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';   // ocrJetzt() — ohne diesen Import lief der OCR-Aufruf still in den catch (23.09. gemessen)
@@ -150,8 +151,8 @@ async function gql(query, variables = {}) {
       const r = await fetch(`https://${SHOP}/admin/api/2026-01/graphql.json`, { method: 'POST',
         headers: { 'X-Shopify-Access-Token': SHOPTOK, 'Content-Type': 'application/json' }, body: JSON.stringify({ query, variables }) });
       const d = await r.json();
-      if (d.data) return d;
-      if (!JSON.stringify(d.errors || '').includes('THROTTLED')) throw new Error(JSON.stringify(d.errors).slice(0, 200));
+      if (r.ok && d.data && !d.errors?.length) return d;
+      if (!JSON.stringify(d.errors || '').includes('THROTTLED')) throw new Error("Shopify-Antwort unvollständig oder ungültig (HTTP " + r.status + ")");
     } catch (e) { if (a === 3) throw e; }
     await new Promise(r => setTimeout(r, 3000 * (a + 1)));
   }
@@ -286,6 +287,30 @@ async function pinFassung(k) {
   } catch (e) { return { ...roh, grund: `raw nicht erreichbar (${String(e.message || e).slice(0, 60)})` }; }
 }
 
+function pinTagGrund(p, quelle) {
+  if (!Array.isArray(p.tags) || !p.tags.length || p.tags.some(t => typeof t !== 'string' || !t.trim()))
+    return 'Produkt-Tags fehlen oder sind ungültig';
+  const tags = p.tags.map(t => t.trim().toLowerCase());
+  if (sperrTags(tags).length || tags.some(t => SPERR.has(t) || t.includes('rueckhol'))) return 'Sperr-Tag';
+  if (halloweenOhneChLager(p.title, tags, quelle)) return `Halloween ohne ${CH_LAGER_TAG} (Übersee-Lieferzeit)`;
+  if (vorrangPflicht.has(quelle) && !tags.includes(vorrangPflicht.get(quelle)))
+    return `Vorrang «${quelle}» nur mit Tag ${vorrangPflicht.get(quelle)}`;
+  return '';
+}
+
+// Nach der Normalisierung unter dem bestehenden Lock. Keine Freigabe aus der alten Kandidatenliste.
+async function pinPlanen(k, body) {
+  const d = await gql(`query($id:ID!,$pub:ID!){ product(id:$id){ id handle title tags status onlineStoreUrl
+    publishedOnPublication(publicationId:$pub) } }`, { id: k.id, pub: PINTEREST_PUB });
+  const p = d.data.product;
+  if (!p || p.id !== k.id || p.handle !== k.handle || p.title !== k.title || p.status !== 'ACTIVE'
+      || !p.onlineStoreUrl || p.onlineStoreUrl !== k.onlineStoreUrl || p.publishedOnPublication !== true)
+    throw new Error('Pin gestoppt, Produkt oder Kanal nicht mehr bestätigt');
+  const grund = pinTagGrund(p, k.quelle);
+  if (grund) throw new Error('Pin gestoppt, ' + grund);
+  return mc('/v2/scheduler/posts', { method: 'POST', body: JSON.stringify(body) });
+}
+
 const kandidaten = [], abgelehnt = new Map();
 const ZIEL = NUR_LISTE || 25;   // 23.09.: 5 · 12.10.2026: 25 — am 11.10. lehnte die Gemini-Jury alle 5 ab (Halloween-Titel passten nicht
                                 // zum Bild), der Poster meldete Erfolg und schwieg 67 h. Urteile sind gecacht (_gemini_jury.tsv): Abgelehnte kosten nichts.
@@ -295,13 +320,11 @@ for (const quelle of QUELLEN) {
     priceRangeV2{ minVariantPrice{ amount } maxVariantPrice{ amount } } images(first:2){ nodes{ url width height } } } } } }`, { h: quelle, p: PINTEREST_PUB });
   const ns = d.data.collectionByHandle?.products?.nodes || [];
   for (const p of ns) {
-    const tags = p.tags.map(t => t.toLowerCase());
+    const tagGrund = pinTagGrund(p, quelle);
     const bild = p.images.nodes[0];
     const grund = p.status !== 'ACTIVE' ? 'nicht aktiv' : !p.onlineStoreUrl ? 'nicht im Onlineshop' : !p.publishedOnPublication ? 'nicht im Pinterest-Kanal'
       : p.images.nodes.length < 2 ? '<2 Bilder' : parseFloat(p.priceRangeV2.minVariantPrice.amount) < 19 ? 'unter CHF 19'
-      : tags.some(t => SPERR.has(t)) ? 'Sperr-Tag' : istKostuemTitel(p.title) ? 'Kostüm im Titel'
-      : halloweenOhneChLager(p.title, tags, quelle) ? `Halloween ohne ${CH_LAGER_TAG} (Übersee-Lieferzeit)`
-      : vorrangPflicht.has(quelle) && !tags.includes(vorrangPflicht.get(quelle)) ? `Vorrang «${quelle}» nur mit Tag ${vorrangPflicht.get(quelle)}`
+      : tagGrund ? tagGrund : istKostuemTitel(p.title) ? 'Kostüm im Titel'
       : HEIL.test(p.title) ? 'Heilwort im Titel'
       : LIZENZ_FIGUR.test(p.title) ? 'Lizenzfigur im Titel'
       : gepinnt.has(p.handle) ? 'schon gepinnt' : karussellHandles.has(p.handle) ? 'schon als Karussell beworben' : postSeen(bild.url) ? 'Bild schon gepostet'
@@ -383,11 +406,11 @@ try {
   const body = { publicationDate: { dateTime, timezone: TZ }, text: mitModel, providers: [{ network: 'pinterest' }], media: [norm],
     autoPublish: true, draft: false, shortener: false,
     pinterestData: { boardId: board.id, pinTitle: titel, pinLink: link, pinNewFormat: true } };
-  const r = await mc('/v2/scheduler/posts', { method: 'POST', body: JSON.stringify(body) });
+  const r = await pinPlanen(kandidat, body);
   const pid = String(r?.data?.id || r?.id || '');
   postMark(kandidat.bild.url);
   try { produktMerkenReel('', '', kandidat.id, kandidat.handle); } catch (e) { console.error('⚠️ Produkt-Ledger nicht geschrieben (Pin ist geplant):', String(e.message || e).slice(0, 120)); }
   fs.appendFileSync(LEDGER, `${new Date().toISOString()}\t${kandidat.handle}\t${board.name}\tmetricool:${pid}\t${kandidat.quelle}\t${fassung.art === '2:3-Fassung' ? 'bild=2:3' : 'bild=roh'}\n`);
   console.log(`✅ Pin geplant (${dateTime} ${TZ}) auf «${board.name}», Metricool-Post ${pid || '?'}, ${fassung.art}`);
-} catch (e) { console.error('✗ Pin fehlgeschlagen:', String(e.message || e)); process.exit(1); }
+} catch (e) { console.error('✗ Pin fehlgeschlagen:', String(e.message || e)); process.exitCode = 1; }
 finally { release(); }

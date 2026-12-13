@@ -20,6 +20,7 @@
  * ENV: IG_USER_ID (/tmp/meta_ig_id) · META_ACCESS_TOKEN (/tmp/meta_page_token) · FB_PAGE_ID · DRY=1 · NUR_SLUG=<slug>
  */
 import { mitFolgen, fbText as fbTextLib } from './lib/fb_text.mjs';   // 07.10.: FB ohne https-Link (Reichweite)
+import { sperrTags } from './lib/kanal_sperren.mjs';
 import { publishAt } from './lib/publish_at.mjs';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -60,7 +61,13 @@ async function mcNorm(url) {
   if (!n.ok || !norm) throw new Error(`Metricool normalize ${n.status}: ${nt.slice(0, 120)}`);
   return norm;
 }
-async function mcPlan(media, text, netz) {
+async function mcPlan(media, text, netz, produkte) {
+  // Nach Bildprüfung und Normalisierung jedes Produkt vor jedem Kanal neu prüfen.
+  if (!produkte?.length) throw new Error('Karussell ohne Produkte');
+  for (const handle of produkte) {
+    const stand = await produktLive(handle);
+    if (!stand.ok) throw new Error('Karussell gestoppt: ' + stand.grund);
+  }
   const body = { publicationDate: { dateTime: publishAt(4 * 60e3).toISOString().slice(0, 19), timezone: 'UTC' }, text,
                  providers: [{ network: netz }], media, autoPublish: true, draft: false, shortener: false };
   if (netz === 'instagram') body.instagramData = { autoPublish: true, type: 'POST' };
@@ -167,27 +174,15 @@ async function gql(q, v) {
   return null;
 }
 async function produktLive(handle) {
-  if (!STOK) {
-    // 27.09.2026: tokenlose Storefront API (frisch vom Ursprung) statt Abbruch.
-    for (let a = 0; a < 3; a++) {
-      try {
-        const r = await fetch(`https://${SHOP}/api/2025-07/graphql.json`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: `query($h:String!){ product(handle:$h){ availableForSale onlineStoreUrl title priceRange{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount currencyCode } } } }`, variables: { h: handle } }) });
-        const d = await r.json();
-        if (r.ok && d?.data && !d.errors?.length) {
-          const p = d.data.product;
-          if (!p) return { ok: false, grund: 'Storefront API: nicht veroeffentlicht (ohne Token kein Urteil)' };
-          return { ok: !!p.availableForSale && !!p.onlineStoreUrl, grund: `Storefront API ${p.availableForSale ? 'kaufbar' : 'nicht verfuegbar'} (ohne Token)`, title: p.title, url: p.onlineStoreUrl || '',
-                   spanne: chfSpanne(p.priceRange) };
-        }
-      } catch {}
-      await schlaf(2000 * (a + 1));
-    }
-    return { ok: false, grund: 'kein Shop-Token, Storefront API nicht erreichbar' };
-  }
-  const d = await gql(`query($h:String!){ productByHandle(handle:$h){ status onlineStoreUrl title priceRangeV2{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount currencyCode } } } }`, { h: handle });
+  if (!STOK) return { ok: false, grund: 'Admin-Zugang fehlt, Tags unbekannt' };
+  const d = await gql(`query($h:String!){ productByHandle(handle:$h){ status tags onlineStoreUrl title priceRangeV2{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount currencyCode } } } }`, { h: handle });
   if (!d) return { ok: false, grund: 'Shopify nicht erreichbar' };
   const p = d.productByHandle; if (!p) return { ok: false, grund: 'Produkt existiert nicht mehr' };
+  if (!Array.isArray(p.tags) || !p.tags.length || p.tags.some(t => typeof t !== 'string' || !t.trim()))
+    return { ok: false, grund: 'Produkt-Tags fehlen oder sind ungültig' };
+  // Jede Rückhol-Markierung sperrt Social, auch wenn der Shop sie zeigen darf.
+  if (sperrTags(p.tags).length || p.tags.some(t => /rueckhol/i.test(t)))
+    return { ok: false, grund: 'Social-Sperrtag' };
   return { ok: p.status === 'ACTIVE' && !!p.onlineStoreUrl, grund: `status ${p.status}, onlineStoreUrl ${p.onlineStoreUrl ? 'ja' : 'nein'}`, title: p.title, url: p.onlineStoreUrl || '', spanne: chfSpanne(p.priceRangeV2) };
 }
 function chfSpanne(bereich) {
@@ -379,7 +374,7 @@ if (VIA_MC) {
   let igPid = '';
   try {
     const media = []; for (const b of quellen) { media.push(await mcNorm(b)); await schlaf(500); }
-    igPid = await mcPlan(media, caption, 'instagram');
+    igPid = await mcPlan(media, caption, 'instagram', handles);
     for (const b of bilder) postMark(b);                       // Ledger SOFORT nach IG
     for (const h of handles) produktMerken(caption, h);
     for (const t of familienDesSets(cand, caption, handles).values()) familieMerken(t, 'karussell');
@@ -387,7 +382,7 @@ if (VIA_MC) {
     console.log(`✅ IG-Karussell ueber Metricool geplant ${igPid}`);
     // 09.10.2026: Facebook bekommt keine Foto-Karussells mehr (Fotos 1 Aufruf je Beitrag, data/kanal_formate.json)
     if (FORMATE.facebook?.karussell !== false) try {
-      const fbPid = await mcPlan(media, fbCaption, 'facebook');
+      const fbPid = await mcPlan(media, fbCaption, 'facebook', handles);
       setzen(cand, 'status', 'posted-ig-fb'); setzen(cand, 'post_url', `metricool:${igPid} metricool:${fbPid}`); writeLedger();
       console.log(`✅ FB-Beitrag ueber Metricool geplant ${fbPid}`);
     } catch (e) { console.error(`⚠️ FB fehlgeschlagen (IG ist geplant): ${e.message}`); }
