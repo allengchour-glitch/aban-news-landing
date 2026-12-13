@@ -1,0 +1,2127 @@
+[
+{
+"wort": "Weiß",
+"ersatz": "Weiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißlicht",
+"ersatz": "Weisslicht",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Außen",
+"ersatz": "Aussen",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Füße",
+"ersatz": "Füsse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "weißen",
+"ersatz": "weissen",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Sprayweiß",
+"ersatz": "Sprayweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kristallweiß",
+"ersatz": "Kristallweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kupferfuß",
+"ersatz": "Kupferfuss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Leukorrhoe",
+"ersatz": "Weisses Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Kleberschwarz",
+"ersatz": "Silikonarmband Schwarz",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Schwarzgurt",
+"ersatz": "Schwarzes Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Stahlstreifen",
+"ersatz": "Stahlarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "KAMOUFLAGE",
+"ersatz": "Camouflage",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kortex",
+"ersatz": "Leder",
+"produkttyp_regex": "Elektronik|Uhren"
+},
+{
+"wort": "Stückeset",
+"ersatz": "Teile",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Einzelfutter",
+"ersatz": "ungefüttert",
+"produkttyp_regex": "schuhe|Schuhe"
+},
+{
+"wort": "Sockenmund",
+"ersatz": "Sockenschaft",
+"produkttyp_regex": "schuhe|Schuhe"
+},
+{
+"wort": "Tragerüstung",
+"ersatz": "Press-on-Nägel",
+"produkttyp_regex": "Nageldesign"
+},
+{
+"wort": "Wheat",
+"ersatz": "Mikrofone",
+"produkttyp_regex": "^Gadget$"
+},
+{
+"wort": "Position",
+"ersatz": "Sitzer",
+"produkttyp_regex": "Wohnen"
+},
+{
+"wort": "Abschnitt",
+"ersatz": "Modell",
+"produkttyp_regex": "Küche|Uhren|Wohnen"
+},
+{
+"wort": "Capabala",
+"ersatz": "Capybara",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Sifang",
+"ersatz": "Quadratisch",
+"produkttyp_regex": "Küche"
+},
+{
+"wort": "Netzwerk",
+"ersatz": "Mesh",
+"produkttyp_regex": "Haustier"
+},
+{
+"wort": "Lotuswurzelfarbe",
+"ersatz": "Altrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Bohnenrosa",
+"ersatz": "Altrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Olivegrün",
+"ersatz": "Olivgrün",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Dunkelkameebraun",
+"ersatz": "Dunkelkamelbraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "WHITE",
+"ersatz": "Weiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Typec",
+"ersatz": "USB-C",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Package",
+"ersatz": "Paket",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kids",
+"ersatz": "Kinder",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "May",
+"ersatz": "Mai",
+"produkttyp_regex": "Schmuck"
+},
+{
+"wort": "Linen",
+"ersatz": "Leinen",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Platinum",
+"ersatz": "Platin",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Plush",
+"ersatz": "Plüsch",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Whale",
+"ersatz": "Wal",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Und",
+"ersatz": "und",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Hellkaffee",
+"ersatz": "Hellbraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Dunkelkaffeefarbe",
+"ersatz": "Dunkelbraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Rotkaffeefarbe",
+"ersatz": "Rotbraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Powder",
+"ersatz": "Rosa",
+"produkttyp_regex": "mode|Accessoires|schuh"
+},
+{
+"wort": "Puder",
+"ersatz": "Rosa",
+"produkttyp_regex": "Haustier|Beauty-To"
+},
+{
+"wort": "Meat",
+"ersatz": "Nude",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Rice",
+"ersatz": "Beige",
+"produkttyp_regex": "mode|schuh"
+},
+{
+"wort": "Reisgrau",
+"ersatz": "Beigegrau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weissmehl",
+"ersatz": "weisses Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "face",
+"ersatz": "Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Silbergürtel",
+"ersatz": "Silberarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Akupunkturnadel",
+"ersatz": "Dornschliesse",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Feinstahl",
+"ersatz": "Edelstahl",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Linsen",
+"ersatz": "Gläser",
+"produkttyp_regex": "Sonnenbri|Accessoires"
+},
+{
+"wort": "Durchschnittsgrösse",
+"ersatz": "Einheitsgrösse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Achse",
+"ersatz": "Switches",
+"produkttyp_regex": "Gadget|Elektronik|Gaming"
+},
+{
+"wort": "Gefräst",
+"ersatz": "Matt",
+"produkttyp_regex": "Taschen"
+},
+{
+"wort": "Explosionsschutz",
+"ersatz": "Anti-Zug",
+"produkttyp_regex": "Haustier"
+},
+{
+"wort": "Geld",
+"ersatz": "Modell",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Mittelalter",
+"ersatz": "Vintage",
+"produkttyp_regex": "Aufbewahr"
+},
+{
+"wort": "Edelblau",
+"ersatz": "Königsblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Jujuberot",
+"ersatz": "Weinrot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Tragerüstung",
+"ersatz": "Press-on-Nägel",
+"produkttyp_regex": "Nagel"
+},
+{
+"wort": "Bohrer",
+"ersatz": "Strass",
+"produkttyp_regex": "schuh|Nagel"
+},
+{
+"wort": "Batterietyp",
+"ersatz": "Batteriebetrieb",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Housing",
+"ersatz": "Kissenbezug",
+"produkttyp_regex": "Wohnen|Heimtext"
+},
+{
+"wort": "Ankela",
+"ersatz": "",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Red",
+"ersatz": "Rot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "NavyBlue",
+"ersatz": "Marineblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "LemonYellow",
+"ersatz": "Zitronengelb",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Warmweiß",
+"ersatz": "Warmweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "groß",
+"ersatz": "gross",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Größe",
+"ersatz": "Grösse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Süße",
+"ersatz": "Süsse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kaltweiß",
+"ersatz": "Kaltweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Großtablett",
+"ersatz": "Grosstablett",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Gießkanne",
+"ersatz": "Giesskanne",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Käseweiß",
+"ersatz": "Käseweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Black",
+"ersatz": "Schwarz",
+"produkttyp_regex": "^(?!Gaming)"
+},
+{
+"wort": "Blue",
+"ersatz": "Blau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Gray",
+"ersatz": "Grau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Sliver",
+"ersatz": "Silber",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißstahl",
+"ersatz": "Edelstahl",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Silicagel",
+"ersatz": "Silikonarmband",
+"produkttyp_regex": "Uhren|Gadget"
+},
+{
+"wort": "Strap",
+"ersatz": "Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Blauplatte",
+"ersatz": "Blaues Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Lackschale",
+"ersatz": "Lackgehäuse",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Titanium",
+"ersatz": "Titan",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kirschblütenpuder",
+"ersatz": "Kirschblütenrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Rosenpuder",
+"ersatz": "Rosenrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Lotuswurzelrosa",
+"ersatz": "Altrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "gules",
+"ersatz": "Rot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Xingyao",
+"ersatz": "",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Skyblue",
+"ersatz": "Himmelblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Lakegrün",
+"ersatz": "Seegrün",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Lavender",
+"ersatz": "Lavendel",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Rosegold",
+"ersatz": "Roségold",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Flannel",
+"ersatz": "Flanell",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Hundering",
+"ersatz": "Hundehalsband",
+"produkttyp_regex": "Haustier"
+},
+{
+"wort": "Tierkralle",
+"ersatz": "Tierpfote",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Taillenkissen",
+"ersatz": "Lendenkissen",
+"produkttyp_regex": "Wohnen"
+},
+{
+"wort": "Elektrodenloses",
+"ersatz": "Stufenloses",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Stahlkugel",
+"ersatz": "Stahlwolle",
+"produkttyp_regex": "Küche"
+},
+{
+"wort": "Einzelschuh",
+"ersatz": "Ungefüttert",
+"produkttyp_regex": "(?i)schuhe"
+},
+{
+"wort": "Ladegebühr",
+"ersatz": "Aufladbar",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Wellenpunkt",
+"ersatz": "Gepunktet",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Headrest",
+"ersatz": "Kopfstütze",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "OCTOBEP",
+"ersatz": "Oktober",
+"produkttyp_regex": "Schmuck"
+},
+{
+"wort": "Schuessel",
+"ersatz": "Schüssel",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Fruchtgrün",
+"ersatz": "Apfelgrün",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Ingwergelb",
+"ersatz": "Senfgelb",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Bildfarbe",
+"ersatz": "Wie abgebildet",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Perlweiß",
+"ersatz": "Perlweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Goldweiß",
+"ersatz": "Goldweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Pfaublau",
+"ersatz": "Pfauenblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "weißer",
+"ersatz": "weisser",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Silberoberfläche",
+"ersatz": "Silbernes Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Noodle",
+"ersatz": "Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Einzelfeuer",
+"ersatz": "Ohne Neutralleiter",
+"produkttyp_regex": "Gadget|Elektro|Beleuch"
+},
+{
+"wort": "Körner",
+"ersatz": "Teile",
+"produkttyp_regex": "Spielze"
+},
+{
+"wort": "Silberweiß",
+"ersatz": "Silberweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Altweiß",
+"ersatz": "Altweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Nylongürtel",
+"ersatz": "Nylonarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Khakigürtel",
+"ersatz": "Khaki-Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Blaugesicht",
+"ersatz": "Blaues Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Blauoberfläche",
+"ersatz": "Blaues Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Silberhalskette",
+"ersatz": "Silbernes Gliederarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Kamelfarbe",
+"ersatz": "Camel",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Fellball",
+"ersatz": "Windschutz",
+"produkttyp_regex": "Elektro"
+},
+{
+"wort": "Grobheit",
+"ersatz": "Stärke",
+"produkttyp_regex": "Make-up|Wimpern|Beauty"
+},
+{
+"wort": "Pfirsichpuder",
+"ersatz": "Pfirsichrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Mittelgröße",
+"ersatz": "Mittelgrösse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Süßkartoffel",
+"ersatz": "Süsskartoffel",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Fuß",
+"ersatz": "Fuss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Strauß",
+"ersatz": "Strauss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Einheitsgrosse",
+"ersatz": "Einheitsgrösse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Schmelzlampa",
+"ersatz": "Schmelzlampe",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Glod",
+"ersatz": "Gold",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "DarkGray",
+"ersatz": "Dunkelgrau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Winered",
+"ersatz": "Weinrot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Chocolate",
+"ersatz": "Schokolade",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Dolphin",
+"ersatz": "Delfin",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Carmine",
+"ersatz": "Karminrot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Walnut",
+"ersatz": "Walnuss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "AUGUST",
+"ersatz": "August",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Newborn",
+"ersatz": "Neugeboren",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißes",
+"ersatz": "Weisses",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Elfenbeinweiß",
+"ersatz": "Elfenbeinweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißweiß",
+"ersatz": "Weissweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Übergröße",
+"ersatz": "Übergrösse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Großpackung",
+"ersatz": "Grosspackung",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Süßer",
+"ersatz": "Süsser",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Süßorange",
+"ersatz": "Süssorange",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Fußball",
+"ersatz": "Fussball",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Silberkleber",
+"ersatz": "Silikonarmband Silber",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Silikongel",
+"ersatz": "Silikon",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Gürtelstil",
+"ersatz": "Armband-Stil",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "noodles",
+"ersatz": "Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Puder",
+"ersatz": "Rosa",
+"produkttyp_regex": "^(?!Make-up|Hautpflege|Nageldesign|Beauty & Pflege|Büro)"
+},
+{
+"wort": "Vorschriften",
+"ersatz": "Norm",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Fotofarbe",
+"ersatz": "Wie abgebildet",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Gules",
+"ersatz": "Rot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Reisaprikose",
+"ersatz": "Beige-Aprikose",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Leuchtendschwarz",
+"ersatz": "Glanzschwarz",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Nullfeuer",
+"ersatz": "Neutralleiter",
+"produkttyp_regex": "Gadget|Elektronik|Beleuchtung"
+},
+{
+"wort": "Kaki",
+"ersatz": "Khaki",
+"produkttyp_regex": "schuhe"
+},
+{
+"wort": "Pillowcase",
+"ersatz": "Kissenbezug",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Coreless",
+"ersatz": "ohne Füllung",
+"produkttyp_regex": "Wohnen"
+},
+{
+"wort": "Penguin",
+"ersatz": "Pinguin",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Purple",
+"ersatz": "Lila",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "BLACK",
+"ersatz": "Schwarz",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "WhiteBlack",
+"ersatz": "Weiss-Schwarz",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Bluegreen",
+"ersatz": "Blaugrün",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Azure",
+"ersatz": "Azurblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Pants",
+"ersatz": "Hose",
+"produkttyp_regex": "mode|Mode|Kinder"
+},
+{
+"wort": "Nightdress",
+"ersatz": "Nachthemd",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Adult",
+"ersatz": "Erwachsene ",
+"produkttyp_regex": "mode|Mode|Kinder"
+},
+{
+"wort": "SEPTEMBER",
+"ersatz": "September",
+"produkttyp_regex": "Schmuck|Ring"
+},
+{
+"wort": "January",
+"ersatz": "Januar",
+"produkttyp_regex": "Schmuck|Armband|Halskette"
+},
+{
+"wort": "October",
+"ersatz": "Oktober",
+"produkttyp_regex": "Schmuck|Armband|Halskette"
+},
+{
+"wort": "Gitter",
+"ersatz": "Karo",
+"produkttyp_regex": "Damenmode|Herrenmode"
+},
+{
+"wort": "Milchweiß",
+"ersatz": "Milchweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißer",
+"ersatz": "Weisser",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Colorful",
+"ersatz": "Bunt",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Male",
+"ersatz": "Herren",
+"produkttyp_regex": "Damenmode|Herrenschuhe"
+},
+{
+"wort": "Dress",
+"ersatz": "Kleid",
+"produkttyp_regex": "Damenmode"
+},
+{
+"wort": "Necklace",
+"ersatz": "Halskette",
+"produkttyp_regex": "Schmuck"
+},
+{
+"wort": "Flaggschiff",
+"ersatz": "Premium",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Left",
+"ersatz": "Links",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Wort",
+"ersatz": "Schlitz",
+"produkttyp_regex": "Werkzeug"
+},
+{
+"wort": "Zwischen",
+"ersatz": "Bicolor",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Reinweiß",
+"ersatz": "Reinweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Waffenschwarz",
+"ersatz": "Gunmetal",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Buckle",
+"ersatz": "Schnalle",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Rosenmuschel",
+"ersatz": "Roségold-Gehäuse",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "DarkBrown",
+"ersatz": "Dunkelbraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Schwarzgürtel",
+"ersatz": "Schwarzes Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Coffeecolor",
+"ersatz": "Kaffeebraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Armeefarbe",
+"ersatz": "Armeegrün",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Hooded",
+"ersatz": "Mit Kapuze",
+"produkttyp_regex": "mode"
+},
+{
+"wort": "Saucenlila",
+"ersatz": "Dunkelviolett",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Bergboden",
+"ersatz": "MTB-Sohle",
+"produkttyp_regex": "schuhe|Schuhe"
+},
+{
+"wort": "Regulierung",
+"ersatz": "Stecker",
+"produkttyp_regex": "Gadget"
+},
+{
+"wort": "großer",
+"ersatz": "grosser",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kleingröße",
+"ersatz": "Kleingrösse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kaffeeband",
+"ersatz": "Braunes Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Highway",
+"ersatz": "Strasse",
+"produkttyp_regex": "Schuhe|schuhe"
+},
+{
+"wort": "LightGrey",
+"ersatz": "Hellgrau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Rindfleischleder",
+"ersatz": "Rindsleder",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "USBPlugin",
+"ersatz": "USB-Stecker",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Engelsweiß",
+"ersatz": "Engelsweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Fleischfarbe",
+"ersatz": "Hautfarbe",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Milbeninstrument",
+"ersatz": "Milbensauger",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Pferdeauge",
+"ersatz": "Marquise",
+"produkttyp_regex": "Schmuck"
+},
+{
+"wort": "Crocodile",
+"ersatz": "Krokodil",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Chargeable",
+"ersatz": "Wiederaufladbar",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Warmweißes",
+"ersatz": "Warmweisses",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Klebstoff",
+"ersatz": "Silikonarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Cremeweiß",
+"ersatz": "Cremeweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Großes",
+"ersatz": "Grosses",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Mondweiß",
+"ersatz": "Mondweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Großgröße",
+"ersatz": "Grossgrösse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Rosenweiß",
+"ersatz": "Rosenweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Cremeweißes",
+"ersatz": "Cremeweisses",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Silikagel",
+"ersatz": "Silikonarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Darknet",
+"ersatz": "Dunkles Mesh",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Grüngürtel",
+"ersatz": "Grünes Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Goldschale",
+"ersatz": "Goldgehäuse",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Tape",
+"ersatz": "Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Kammouflage",
+"ersatz": "Camouflage",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Yards",
+"ersatz": "",
+"produkttyp_regex": "schuhe|Schuhe"
+},
+{
+"wort": "Einzelnetz",
+"ersatz": "Mesh",
+"produkttyp_regex": "schuhe|Schuhe"
+},
+{
+"wort": "Wickelabsatz",
+"ersatz": "Geschlossene Ferse",
+"produkttyp_regex": "schuhe|Schuhe"
+},
+{
+"wort": "Doppelstrom",
+"ersatz": "Doppelakku",
+"produkttyp_regex": "Gadget|Elektronik"
+},
+{
+"wort": "Doppelzimmer",
+"ersatz": "Zweisitzer",
+"produkttyp_regex": "Wohnen"
+},
+{
+"wort": "Linkshand",
+"ersatz": "Linke Hand",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Wansheng",
+"ersatz": "Halloween",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Nationalstil",
+"ersatz": "Ethno-Stil",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Lokator",
+"ersatz": "Tracker",
+"produkttyp_regex": "Haustier"
+},
+{
+"wort": "Asche",
+"ersatz": "Grau",
+"produkttyp_regex": "Küche|Haustier|mode|Wohnen|Taschen|schuhe|Aufbewahr"
+},
+{
+"wort": "Gänsegelb",
+"ersatz": "Hellgelb",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Meersalblau",
+"ersatz": "Meersalzblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Royalblue",
+"ersatz": "Royalblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Usb",
+"ersatz": "USB",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Satz",
+"ersatz": "Set",
+"produkttyp_regex": "Make-up"
+},
+{
+"wort": "December",
+"ersatz": "Dezember",
+"produkttyp_regex": "Schmuck"
+},
+{
+"wort": "Brass",
+"ersatz": "Messing",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Zircon",
+"ersatz": "Zirkon",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Cashmere",
+"ersatz": "Kaschmir",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Fox",
+"ersatz": "Fuchs",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "rabbit",
+"ersatz": "Hase",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Dunkelkaffee",
+"ersatz": "Dunkelbraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Schwarzkaffee",
+"ersatz": "Schwarzbraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kaffeegrau",
+"ersatz": "Graubraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Pulver",
+"ersatz": "Rosa",
+"produkttyp_regex": "Uhren|mode|Küche|schuh|Gadget|Taschen|Wohnen"
+},
+{
+"wort": "Kirschpuder",
+"ersatz": "Kirschblütenrosa",
+"produkttyp_regex": "Haustier"
+},
+{
+"wort": "Flesh",
+"ersatz": "Nude",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Reisweiss",
+"ersatz": "Cremeweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißplatte",
+"ersatz": "weisses Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Schwarzoberfläche",
+"ersatz": "schwarzes Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Silberstreifen",
+"ersatz": "Silberarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Goldgürtel",
+"ersatz": "Goldarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Leucorrhea",
+"ersatz": "Weisses Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Vinylmodell",
+"ersatz": "Silikonmodell",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Intergold",
+"ersatz": "Bicolor",
+"produkttyp_regex": "Uhren|Schmuck"
+},
+{
+"wort": "Einzelschuhe",
+"ersatz": "Ungefüttert",
+"produkttyp_regex": "schuh"
+},
+{
+"wort": "Linse",
+"ersatz": "Gläser",
+"produkttyp_regex": "Sonnenbri"
+},
+{
+"wort": "Durchschnittliche",
+"ersatz": "Einheitliche",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Abschleppseil",
+"ersatz": "Leine",
+"produkttyp_regex": "Haustier"
+},
+{
+"wort": "Tuba",
+"ersatz": "Gross",
+"produkttyp_regex": "Aufbewahr"
+},
+{
+"wort": "Waffenfarbe",
+"ersatz": "Gunmetal",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kühlschwarz",
+"ersatz": "Schwarz",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Primärfarbe",
+"ersatz": "Naturfarbe",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Leiterform",
+"ersatz": "Trapezform",
+"produkttyp_regex": "Nagel"
+},
+{
+"wort": "Nahtmaschinenmotor",
+"ersatz": "Nähmaschinenmotor",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Steckerzahlung",
+"ersatz": "Netzbetrieb",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Trichromatisches",
+"ersatz": "Dreifarbiges",
+"produkttyp_regex": "Beleucht"
+},
+{
+"wort": "Moyun",
+"ersatz": "",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Brown",
+"ersatz": "Braun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "DarkBlue",
+"ersatz": "Dunkelblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Creamywhite",
+"ersatz": "Cremeweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "weiße",
+"ersatz": "weisse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Groß",
+"ersatz": "Gross",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Großer",
+"ersatz": "Grosser",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "weißem",
+"ersatz": "weissem",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Mondlichtweiß",
+"ersatz": "Mondlichtweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Halbmondweiß",
+"ersatz": "Halbmondweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Wolkenweiß",
+"ersatz": "Wolkenweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Heiß",
+"ersatz": "Heiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "White",
+"ersatz": "Weiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Green",
+"ersatz": "Grün",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Silver",
+"ersatz": "Silber",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Shell",
+"ersatz": "Gehäuse",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Klebeband",
+"ersatz": "Silikonarmband",
+"produkttyp_regex": "Uhren|Gadget"
+},
+{
+"wort": "Pflanzenklasse",
+"ersatz": "Gliederarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Dreiperlen",
+"ersatz": "Dreiglieder",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Schwarznetz",
+"ersatz": "Schwarzes Mesh",
+"produkttyp_regex": "Uhren|Elektronik"
+},
+{
+"wort": "Handstück",
+"ersatz": "Gehäuse",
+"produkttyp_regex": "Gadget|Uhren"
+},
+{
+"wort": "Luminous",
+"ersatz": "Leuchtend",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "yards",
+"ersatz": "",
+"produkttyp_regex": "(?i)schuhe|baby|kinder"
+},
+{
+"wort": "Kirschblütenpulver",
+"ersatz": "Kirschblütenrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Gummipuder",
+"ersatz": "Altrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Schatzblau",
+"ersatz": "Royalblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kakir",
+"ersatz": "Khaki",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Drak",
+"ersatz": "Dunkel",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "SilveryGrey",
+"ersatz": "Silbergrau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Scarlet",
+"ersatz": "Scharlachrot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Lavander",
+"ersatz": "Lavendel",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Eucalyptus",
+"ersatz": "Eukalyptus",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Patentleder",
+"ersatz": "Lackleder",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Hundekrallen",
+"ersatz": "Hundepfoten",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Leiter",
+"ersatz": "Trapezform",
+"produkttyp_regex": "Nageldesign"
+},
+{
+"wort": "Perforiert",
+"ersatz": "Mit Ösen",
+"produkttyp_regex": "Wohnen"
+},
+{
+"wort": "Kessel",
+"ersatz": "Trinkflasche",
+"produkttyp_regex": "Taschen"
+},
+{
+"wort": "Pulverhammer",
+"ersatz": "Tamper",
+"produkttyp_regex": "Küche"
+},
+{
+"wort": "Einzelkreis",
+"ersatz": "Einreihig",
+"produkttyp_regex": "Schmuck"
+},
+{
+"wort": "Kopfbedeckung",
+"ersatz": "Kopfbügel",
+"produkttyp_regex": "Elektronik"
+},
+{
+"wort": "Vorderreihe",
+"ersatz": "Vordersitze",
+"produkttyp_regex": "Auto"
+},
+{
+"wort": "Standardausgabe",
+"ersatz": "Standardversion",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "JuLY",
+"ersatz": "Juli",
+"produkttyp_regex": "Schmuck"
+},
+{
+"wort": "Weiße",
+"ersatz": "Weisse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Reis",
+"ersatz": "Beige",
+"produkttyp_regex": "Damenmo|Herrenmo|Accesso"
+},
+{
+"wort": "Kamel",
+"ersatz": "Camel",
+"produkttyp_regex": "Damenmo|Herrenmo|Accesso|Auto-Zu|Taschen|Schuhe"
+},
+{
+"wort": "Reißverschluss",
+"ersatz": "Reissverschluss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Reisweiß",
+"ersatz": "Cremeweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Silberschale",
+"ersatz": "Silbernes Gehäuse",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Lotuswurzelstärke",
+"ersatz": "Altrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "weißes",
+"ersatz": "weisses",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Nudelmuster",
+"ersatz": "Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Unregelmäßig",
+"ersatz": "Unregelmässig",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Asch",
+"ersatz": "Grau",
+"produkttyp_regex": "Uhren|Taschen|Wohnen"
+},
+{
+"wort": "Bildstil",
+"ersatz": "Wie abgebildet",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Schneeweiß",
+"ersatz": "Schneeweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Webgürtel",
+"ersatz": "Webarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Kaffeegürtel",
+"ersatz": "Kaffeebraunes Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Weißgurt",
+"ersatz": "Weisses Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Blaufläche",
+"ersatz": "Blaues Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Weißoberfläche",
+"ersatz": "Weisses Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Rosenkreis",
+"ersatz": "Roségold-Lünette",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Einzelweizen",
+"ersatz": "Einzelmikrofon",
+"produkttyp_regex": "Elektro"
+},
+{
+"wort": "Fellbälle",
+"ersatz": "Windschutz",
+"produkttyp_regex": "Elektro"
+},
+{
+"wort": "Hellpuder",
+"ersatz": "Hellrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Süß",
+"ersatz": "Süss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Muschelweiß",
+"ersatz": "Muschelweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Einzelreißverschluss",
+"ersatz": "Einzelreissverschluss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Violettweiß",
+"ersatz": "Violettweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißkaninchen",
+"ersatz": "Weisses Kaninchen",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Holzschuessel",
+"ersatz": "Holzschüssel",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Balck",
+"ersatz": "Schwarz",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Coffe",
+"ersatz": "Kaffeebraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Darkbrown",
+"ersatz": "Dunkelbraun",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Mocha",
+"ersatz": "Mokka",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Elephant",
+"ersatz": "Elefant",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Octopus",
+"ersatz": "Oktopus",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Turmeric",
+"ersatz": "Kurkuma",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "NOVEMBER",
+"ersatz": "November",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "February",
+"ersatz": "Februar",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Pant",
+"ersatz": "Hose",
+"produkttyp_regex": "Damenmo|Herrenmo"
+},
+{
+"wort": "weiß",
+"ersatz": "weiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Porzellanweiß",
+"ersatz": "Porzellanweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißopal",
+"ersatz": "Weissopal",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Großformat",
+"ersatz": "Grossformat",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "große",
+"ersatz": "grosse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Süßherz",
+"ersatz": "Süssherz",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Straße",
+"ersatz": "Strasse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Dichtmittel",
+"ersatz": "Silikonarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Schwarzkleber",
+"ersatz": "Silikonarmband Schwarz",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Kieselgel",
+"ersatz": "Silikon",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Belt",
+"ersatz": "Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Netz",
+"ersatz": "Mesh",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Rauchpuder",
+"ersatz": "Rauchrosa",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Presbyopie",
+"ersatz": "Monogramm-Muster",
+"produkttyp_regex": "Taschen"
+},
+{
+"wort": "Bule",
+"ersatz": "Blau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Reiskaffee",
+"ersatz": "Beige-Kaffee",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Leuchtschwarz",
+"ersatz": "Glanzschwarz",
+"produkttyp_regex": "Sport|Haustier|Aufbewahr|Taschen"
+},
+{
+"wort": "Leuchtweiss",
+"ersatz": "Glanzweiss",
+"produkttyp_regex": "Sport|Aufbewahr"
+},
+{
+"wort": "Albumin",
+"ersatz": "Cremeweiss",
+"produkttyp_regex": "Damenmode|Herrenmode|Mode"
+},
+{
+"wort": "Doppelnetz",
+"ersatz": "Doppel-Mesh",
+"produkttyp_regex": "schuhe"
+},
+{
+"wort": "Housing",
+"ersatz": "Kissenbezug",
+"produkttyp_regex": "Wohnen"
+},
+{
+"wort": "pillow",
+"ersatz": "Kissen",
+"produkttyp_regex": "Wohnen"
+},
+{
+"wort": "Grey",
+"ersatz": "Grau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Yellow",
+"ersatz": "Gelb",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Blackred",
+"ersatz": "Schwarz-Rot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "AllBlack",
+"ersatz": "Ganz Schwarz",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Charcoal",
+"ersatz": "Anthrazit",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Women",
+"ersatz": "Damen ",
+"produkttyp_regex": "schuhe"
+},
+{
+"wort": "Men",
+"ersatz": "Herren ",
+"produkttyp_regex": "schuhe"
+},
+{
+"wort": "Coat",
+"ersatz": "Jacke",
+"produkttyp_regex": "mode|Mode"
+},
+{
+"wort": "Kid",
+"ersatz": "Kind",
+"produkttyp_regex": "mode|Mode|Kinder"
+},
+{
+"wort": "DECCMBER",
+"ersatz": "Dezember",
+"produkttyp_regex": "Schmuck|Ring"
+},
+{
+"wort": "June",
+"ersatz": "Juni",
+"produkttyp_regex": "Schmuck|Armband|Halskette"
+},
+{
+"wort": "July",
+"ersatz": "Juli",
+"produkttyp_regex": "Schmuck|Armband|Halskette"
+},
+{
+"wort": "Combination",
+"ersatz": "Kombination",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Stahlgürtel",
+"ersatz": "Stahlarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Große",
+"ersatz": "Grosse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Insole",
+"ersatz": "Innensohle",
+"produkttyp_regex": "schuhe|Schuhe"
+},
+{
+"wort": "Gun",
+"ersatz": "Gunmetal",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Zahlung",
+"ersatz": "Ausführung",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Einzelbecken",
+"ersatz": "Einzelnapf",
+"produkttyp_regex": "Haustierbedarf"
+},
+{
+"wort": "Marineblaublau",
+"ersatz": "Marineblau",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Pflanzen",
+"ersatz": "Gliederarmband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Wort",
+"ersatz": "Schrift",
+"produkttyp_regex": "Damenmode|Herrenmode|Elektronik"
+},
+{
+"wort": "Weißgold",
+"ersatz": "Weissgold",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Kopfband",
+"ersatz": "Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Metal",
+"ersatz": "Metall",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Portable",
+"ersatz": "Tragbar",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Elastikmund",
+"ersatz": "Gummibund",
+"produkttyp_regex": "schuhe|Schuhe"
+},
+{
+"wort": "Mehl",
+"ersatz": "Zifferblatt",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Verfärbung",
+"ersatz": "Farbwechsel",
+"produkttyp_regex": "Elektronik|Schmuck"
+},
+{
+"wort": "Tan",
+"ersatz": "Hellbraun",
+"produkttyp_regex": "Damenmode"
+},
+{
+"wort": "Saflor",
+"ersatz": "Rote Blumen",
+"produkttyp_regex": "Damenmode"
+},
+{
+"wort": "Timing",
+"ersatz": "Timer",
+"produkttyp_regex": "Beleuchtung"
+},
+{
+"wort": "Mattweiß",
+"ersatz": "Mattweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Weißkörper",
+"ersatz": "Weisses Gehäuse",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Grossrot",
+"ersatz": "Rot",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Blackorange",
+"ersatz": "Schwarz-Orange",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Hellweiß",
+"ersatz": "Hellweiss",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Eggplant",
+"ersatz": "Aubergine",
+"produkttyp_regex": "Damenmode"
+},
+{
+"wort": "Recharging",
+"ersatz": "Wiederaufladbar",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Moustache",
+"ersatz": "Schnurrbart",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Massivstahlgürtel",
+"ersatz": "Massivstahl-Armband",
+"produkttyp_regex": "Uhren"
+},
+{
+"wort": "Spleissstab",
+"ersatz": "Verlängerungsstange",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "anthracite",
+"ersatz": "Anthrazit",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Sweatpants",
+"ersatz": "Jogginghose",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Extragroß",
+"ersatz": "Extragross",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Gesüßte",
+"ersatz": "Gesüsste",
+"produkttyp_regex": ".*"
+},
+{
+"wort": "Eingeweide",
+"ersatz": "Einsätze",
+"produkttyp_regex": "Küche"
+}
+]

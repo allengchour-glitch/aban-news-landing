@@ -19546,3 +19546,4 @@ mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed f
 lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 kondensator-mikrofon-mit-rgb-beleuchtung-567872	1689451822135648256	7	12.89	ok	landeseite
 magnetische-mobile-ssd-618700	2501171004501618900	7	8.46	ok	landeseite
+usb-stick-aus-metall-mit-hoher-speicherkapazit-615600	2412020622551615800	16	4.87	ok	landeseite
