@@ -1,18 +1,23 @@
 {
- "stand": "2026-12-11T00:48:43Z",
+ "stand": "2026-12-13T15:45:42Z",
  "scharf": true,
- "leer_gefunden": 0,
- "duenn": 9,
- "abgemeldet": 0,
+ "leer_gefunden": 1,
+ "duenn": 12,
+ "abgemeldet": 1,
  "leer_nach_lauf": 0,
  "wiederholt": [],
- "ohne_tabelle": [],
+ "ohne_tabelle": [
+  "powerbanks-gross"
+ ],
  "uebersprungen": [],
  "fehler": [],
  "veroeffentlicht_48h": {
-  "apps": {},
-  "von": null,
-  "bis": null,
-  "gesamt": 0
+  "apps": {
+   "autopilot2": 3,
+   "Shopify ChatGPT MCP App": 2
+  },
+  "von": "2026-12-13T06:40:03Z",
+  "bis": "2026-12-13T13:30:43Z",
+  "gesamt": 5
  }
 }
