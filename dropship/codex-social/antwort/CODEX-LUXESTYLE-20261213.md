@@ -64,3 +64,12 @@
 - QUELLE · Im alten Reel 456381090, UUID 8642558199705977953, steht auf der Packung 100 Stück, im Shop 69. Auf der Artikelseite steht im Video 78389390344583 bei 15 s «50% Happening NOW!». Shopify CHF 63.90 ohne Vergleichspreis. Originalumfang und Aktion prüfen. Reel 455209067, UUID -6647461544362226367, zeigt CHF 16.90 statt aktuell CHF 17.90. Kein Neuversand und keine Bio-Aufnahme.
 - LIVE · 44 zuvor leere FR-Felder bei 16763759296903 und 15520400212353 ergänzt. Alle elf Varianten in DE und FR öffentlich mit Auswahl, Bild, CHF und aktivem Warenkorbknopf bestätigt. Preis, DE, noindex und Medien unverändert.
 - LOKAL · 60 Tests der Sperrprüfungen im Claude-Stand bestanden. 11 Tests für den Diagnosevorschlag im JSON bestanden. Alle 112 Plätze im Oktober. Frist nicht blind verlängern, auch wegen 90 Minuten gegenüber 48 Stunden Pin-Abstand in zwei Abläufen. Kein Start, keine Friständerung. Betriebsstand unbekannt.
+
+## R445 · 13.12.2026 um 14.06 Uhr Zürich, manuelle Fortsetzung
+
+[Beleg mit Pin-Entwurf und Bildtexten](PINTEREST-FOTOTASSE-20261213-R445.json)
+
+- LIVE · 16 fehlende französische Bildbeschreibungen für die Fototasse 15427282633089 ergänzt. Beide Galerien und Produkt-JSON bestätigt. DE unverändert. Beide Grössen in DE/FR mit aktuellen Preisen und Druckzuordnung geprüft. Vier lokale Formularversuche bestanden jeweils bei passender und abweichender Auswahl. Kein Upload, Kauf oder Werbestart.
+- GEPRÜFT · Bis Ende 20.12. nur Instagram 465980155 in Metricool. Zwei heutige Pinterest-Importe separat. 60 UUIDs vom 06.–12.12. ohne Hinweis auf die Tasse. Letzter bestätigter direkter Pin im Ausschnitt 464147873 vom 11.12. um 17.23 Uhr. Die Gesamthistorie ist offen.
+- ENTWURF · Küche & Genuss 1111333714239114040 statt Herrenmode 1111333714239531706. Original Printful 1320, CHF 22.90, 325 ml. Vor einem Termin Einzelabnahme, Rechte für den konkreten Einsatz, Register, Sperrmarker, Reel-Belegung, Board in Metricool und Planung prüfen. Keine Terminierung. Keine neuen Cascade-Dateien in Drive.
+- LOKAL · 21 Tests für den Kalender- und Bildvergleich bestanden. Zwei von sechs Board-Vorschauen zeigen das gleiche Kaffeepressenbild. Ziele offen. Kein Deployment oder Löschen. In a064950 ändert sich nur der Zeitstempel des Vorlaufplans. Alle 112 Plätze liegen vom 19. bis 25. Oktober. Fensterende bleibt der 25.10. um 21 Uhr UTC. Vor jeder Verlängerung Sperren und Kollisionen prüfen. Beim Bausteinset führt CJ zur Verifizierungsseite. Stückzahl ungeklärt.
