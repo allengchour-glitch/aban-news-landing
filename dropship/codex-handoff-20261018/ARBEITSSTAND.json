@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 461,
-  "updatedAt": "2026-12-13T19:33:00Z",
+  "revision": 462,
+  "updatedAt": "2026-12-13T19:55:28Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92027,5 +92027,31 @@
     "maxPieces": 5,
     "metricoolWrite": false,
     "next": "Vor Veröffentlichung alle 22 vorgemerkten Theme-Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. DE/FR und neue Section im öffentlichen Shop separat prüfen."
+  },
+  "addendum462": {
+    "run": "R462",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T19:55:28Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/8c0590d6c716dc0d48c994716ac9eb8da6a469f9/dropship/codex-social/antwort/BILD-20261213-R462.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "8d6618878a29965f5caab5ecd194e8c90cb49acc",
+    "themePublished": false,
+    "supplierTab": false,
+    "menuDestinations": 758,
+    "jewellerySample": [
+      23,
+      47
+    ],
+    "compactView": true,
+    "variantGallery": true,
+    "maxPieces": 5,
+    "metricoolWrite": false,
+    "next": "Vor einem Livegang alle 22 vorgemerkten Theme-Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen. Gesonderte Freigabe für Veröffentlichung und Sichtbarkeit abwarten. Öffentliche Kaufwege danach in DE und FR separat prüfen."
   }
 }

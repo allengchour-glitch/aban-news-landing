@@ -5252,3 +5252,11 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Outfit-Helfer | [Kategorien und Variantenfilter](https://github.com/allengchour-glitch/aban-news-landing/blob/ded21e8150bf1c15bdd7df722a9861a81add8fc5/dropship/codex-social/antwort/FILTER-20261213-R461.json) ergänzt und CJ-Tab in der Vorschau entfernt. | DE/FR auf 320 und 390 px geprüft. Artikel, Foto und Variante für CHF 44.90 in der öffentlichen Katalogprobe bestätigt. Sechs Dateien im Entwurf. Seite verborgen, kein echter Warenkorb. |
 
 [LUXESTYLE_R461_FILTER_20261213]
+
+### 20.55 Uhr Zürich · R462 · Mehr Shopartikel und Variantenbilder im Outfit-Helfer
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Outfit-Helfer | [Katalog und Bildansicht](https://github.com/allengchour-glitch/aban-news-landing/blob/8c0590d6c716dc0d48c994716ac9eb8da6a469f9/dropship/codex-social/antwort/BILD-20261213-R462.json) in vier Dateien ergänzt und die mobilen Kaufwege bis zur Auswahl geprüft. | DE/FR, 320 und 390 px. Schmuckprobe in der HTML-Vorschau von 23 auf 47 verschiedene Artikel erweitert. Shopify-Entwurf gespeichert und zurückgelesen. Seite verborgen, kein echter Warenkorb. |
+
+[LUXESTYLE_R462_BILD_20261213]

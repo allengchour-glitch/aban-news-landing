@@ -1,3 +1,7 @@
+# R462 · Mehr Shopartikel und Variantenbilder im Outfit-Helfer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/8c0590d6c716dc0d48c994716ac9eb8da6a469f9/dropship/codex-social/antwort/BILD-20261213-R462.json). Ohne Lieferanten-Tab. Pro Klick höchstens drei Folgeseiten prüfen. DE/FR nach Bild filtern und bei mehreren Grössen explizit wählen. Alternative Artikel und Produktseiten bleiben erreichbar. Vor einem Livegang alle 22 vorgemerkten Theme-Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen. Gesonderte Freigabe für Veröffentlichung und Sichtbarkeit abwarten. Öffentliche Kaufwege danach in DE und FR separat prüfen.
+
 # R461 · Kategorien und Filter im Outfit-Helfer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ded21e8150bf1c15bdd7df722a9861a81add8fc5/dropship/codex-social/antwort/FILTER-20261213-R461.json). Keine Lieferanten-Tabs für Kunden. Kategoriensuche und präziser Variantenfilter. Treffer und Ausweichmöglichkeiten betreffen die aktuelle Seite. Vor Veröffentlichung alle 22 vorgemerkten Theme-Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. DE/FR und neue Section im öffentlichen Shop separat prüfen.
