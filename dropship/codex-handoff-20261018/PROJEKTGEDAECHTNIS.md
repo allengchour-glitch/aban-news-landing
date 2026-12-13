@@ -1,3 +1,7 @@
+# R450 · Outfit-Helfer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Shopify-Entwurf, Prüfsummen und offene Freigabe](https://github.com/allengchour-glitch/aban-news-landing/blob/13d684b69ecc0f95cf214b52a2a7d29854bc3b4b/dropship/codex-social/antwort/OUTFIT-HELFER-20261213-R450.json). Der Folgeauftrag führte zum Bau der in R449 geplanten Seite. Noch verborgen. Bei Freigabe die sieben Outfit-Dateien und sechs weiteren vorgemerkten Dateien frisch vergleichen. In blocks/buy-buttons.liquid sind zusätzlich zwei Hinweise für Netzstecker und Wickel. Keine erzwungene Veröffentlichung. Theme vor der Seite prüfen, dann die Kaufwege DE/FR nachlesen. Messung nicht gestartet.
+
 # R449 · Produktauswahl FR, 13.12.2026
 
 - **SEO-KAUFWEG** · [Beleg, Variantenlinks und Liquid-Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/c70415369ef36b952066566e7523639d5025b143/dropship/codex-social/antwort/PRODUKTAUSWAHL-FR-20261213-R449.json). Zehn Produkte mit 177 neuen FR-Feldern live. 55 Varianten geprüft. Vier von acht Wechseln zeigten ein anderes Tabellengewicht als der Direktaufruf. Kein Theme-Write. Bestätigung für die drei FR-Kürzungen bei 15493870518657, 15453897785729 und 15454852776321 sowie die Bild- und Farbanfrage aus R448 prüfen. Tabellengewichte sind keine Belege für das Eigengewicht. [Outfit-Helfer](https://github.com/allengchour-glitch/aban-news-landing/blob/c70415369ef36b952066566e7523639d5025b143/dropship/codex-social/antwort/CODEX-OUTFIT-HELFER-PLAN-20261213.md) nur geplant, keine Umsetzung.
