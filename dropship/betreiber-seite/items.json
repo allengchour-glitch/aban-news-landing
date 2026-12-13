@@ -1,251 +1,229 @@
 {
- "stand": "13.12.2026 ~21:10 UTC",
- "gruppen": [
-  {
-   "titel": "Jetzt",
-   "hinweis": "Heute: Uhren-Werbung stoppen, Preis-Untergrenze entscheiden.",
-   "items": [
+  "stand": "13.12.2026 ~21:20 UTC",
+  "gruppen": [
     {
-     "id": "uhren_werbung_stopp",
-     "titel": "Uhren-Werbung jetzt stoppen (Google + Microsoft)",
-     "dauer": "2 Min.",
-     "art": "entscheid",
-     "warum": "30 Tage: rund 70 bezahlte Uhren-Besuche, 2 Warenkörbe, 0 Käufe; heute 17 Besuche, alle sofort weg. Das Geld bringt nichts.",
-     "schritte": [
-      "Im Chat «ja Uhren stoppen» schreiben — die Sitzung pausiert beide Kampagnen selbst.",
-      "Oder selbst: ads.google.com → Kampagnen → «Uhren-Test 1205» → Pausieren; ads.microsoft.com → «Uhren CH - Test 1205» → Pausieren."
-     ],
-     "danach": "Die Sitzung liest den Status beider Kampagnen zurück (PAUSED)."
+      "titel": "Jetzt",
+      "hinweis": "Heute: Uhren-Werbung stoppen, Preis-Untergrenze entscheiden.",
+      "items": [
+        {
+          "id": "microsoft_uhren_pause",
+          "titel": "Microsoft: Uhren-Test pausieren",
+          "dauer": "1 Min.",
+          "art": "klick",
+          "warum": "Google-Uhren ist seit 13.12. pausiert (CHF 33.80, 0 Käufe). Microsoft kann ich nicht erreichen (Konto in HYPD nicht ausgewählt).",
+          "schritte": [
+            "ads.microsoft.com → Kampagnen → «Uhren CH - Test 1205» → Status → Pausieren."
+          ],
+          "einfuege": [],
+          "danach": "Nach Freigabe des Kontos in HYPD lese ich den Status zurück (Paused)."
+        },
+        {
+          "id": "google_kauf_messung",
+          "titel": "Google Ads: Käufe messen lassen",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "warum": "Google zählt 0 Käufe, Shopify 14 in 30 Tagen. Ohne Kaufmessung kann Google nicht lernen, welche Klicks kaufen.",
+          "schritte": [
+            "Shopify-Admin → Apps → «Google & YouTube» → Einstellungen → Conversion-Tracking → «Verbinden/Aktivieren» (nur diesen einen Weg)."
+          ],
+          "danach": "Die Sitzung prüft in Google Ads, ob die Aktion «Kauf» Daten bekommt."
+        },
+        {
+          "id": "index_heute",
+          "dynamisch": "index",
+          "titel": "Google-Index: Seiten beantragen (heute)",
+          "dauer": "10 Min.",
+          "art": "klick",
+          "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Liste erneuert die Sitzung auf Zuruf; die Haken beginnen jeden Tag neu.",
+          "schritte": [
+            "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
+            "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
+          ],
+          "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+        }
+      ]
     },
     {
-     "id": "mindestgewinn_freigabe",
-     "titel": "Preis-Untergrenze (Einkauf + CHF 8) wieder einschalten?",
-     "dauer": "1 Min.",
-     "art": "entscheid",
-     "warum": "Die Regel «mindestens CHF 8 Gewinn pro Stück» war seit Wochen eingefroren, weil der Lieferant Einkaufspreise erhöht hat. Repariert würde sie rund 100'000 Varianten um im Schnitt CHF 2.65 anheben (nie mehr als ×1.6, Streichpreise und Druckware ausgenommen). Mehr Marge je Verkauf, aber etwas höhere Preise. Bis zu deinem Wort ist sie angehalten.",
-     "schritte": [
-      "Im Chat «Preisregel ja» (einschalten) oder «Preisregel nein» (aus lassen) schreiben."
-     ],
-     "danach": "Bei «ja»: zuerst Stichprobe 200 Varianten, Rücklesen, dann täglich; Rückweg vorhanden."
+      "titel": "Danach (zusammen etwa 13 Minuten)",
+      "hinweis": "Einer nach dem anderen.",
+      "items": [
+        {
+          "id": "werbebudget_freigeben",
+          "titel": "Werbebudget: erst nach der Kauf-Messung",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "warum": "Erst aufladen, wenn Google Käufe zählt (heute 0 bei Google, 14 in Shopify): sonst kann keine Kampagne lernen und ich kann nicht stoppen, was nichts bringt. Plan: dropship/WERBEBUDGET-PLAN-1312.md (Tranche 1 = CHF 150 / 14 Tage).",
+          "schritte": [
+            "Plan lesen und mir den Betrag nennen (zum Beispiel «150 ok» oder eine andere Zahl).",
+            "In Google Ads und Microsoft Ads ein Zahlungsmittel hinterlegt lassen oder aufladen (nur du kannst Zahlungen eingeben)."
+          ],
+          "einfuege": [],
+          "danach": "Ich setze Budgets und Stopp-Regeln in den Kampagnen, messe täglich über Shopify und pausiere bei CHF 30 ohne Warenkorb."
+        },
+        {
+          "id": "tiktok_bio_link",
+          "titel": "TikTok: Shop-Link ins Profil",
+          "dauer": "1 Min.",
+          "art": "klick",
+          "warum": "Im TikTok-Profil fehlt der Link zum Shop; Social bringt deshalb 0 Warenkörbe.",
+          "schritte": [
+            "TikTok-App → Profil → Profil bearbeiten → Website: luxestyle.ch/tt → Speichern."
+          ],
+          "danach": "Die Sitzung prüft das Profil."
+        },
+        {
+          "id": "microsoft_freigeben",
+          "titel": "Microsoft: Konto für Messung freigeben + Gratis-Einträge an",
+          "dauer": "3 Min.",
+          "art": "klick",
+          "warum": "Der Uhren-Test bei Microsoft läuft seit 07.12., aber ich kann die Ausgaben nicht lesen (Konto in HYPD nicht ausgewählt). Ohne Zahlen greift die Stopp-Regel (CHF 30 ohne Warenkorb) nicht. Bei Bing gibt es zudem Gratis-Produkteinträge wie bei Google.",
+          "schritte": [
+            "https://app.hypd.ai/sources?select=microsoft-ads öffnen und das Microsoft-Konto G107RP8C anhaken.",
+            "ads.microsoft.com → Tools → Microsoft Merchant Center → Store → «Free listings / Kostenlose Einträge» einschalten (falls vorhanden)."
+          ],
+          "einfuege": [],
+          "danach": "Ich lese Ausgaben/Klicks des Uhren-Tests und pausiere ihn selbst bei CHF 30 ohne Warenkorb."
+        },
+        {
+          "id": "meta_identitaet",
+          "titel": "Meta: Identität bestätigen (blockiert die Anzeige)",
+          "dauer": "10 Min.",
+          "art": "klick",
+          "warum": "Die Facebook-Seite ist freigegeben (10.12.). Meta blockiert das Anlegen der Anzeige aber noch wegen «Identitätsprüfung ausstehend». Ein Versuch gemacht, nicht wiederholt. Entweder prüft Meta noch, oder die Einreichung kam nicht an: bitte den Status ansehen und mir einen Screenshot schicken. **Nicht «Organisation» wählen** (verlangt Firmenpapiere), sondern «Dich selbst verifizieren» mit Ausweisfoto.",
+          "schritte": [
+            "Meta Business Suite oder Ads Manager öffnen (am Computer, Brave: Desktop-Website). Banner «Identität bestätigen» oder Einstellungen > Sicherheit.",
+            "Status ansehen. Steht «in Prüfung»: nur Screenshot schicken. Steht «Aktion nötig»: «Dich selbst verifizieren» > Schweiz > Ausweis > scharfes Foto > Senden.",
+            "Screenshot vom Status in den Chat schicken."
+          ],
+          "einfuege": [],
+          "danach": "Sobald Meta «verifiziert» zeigt, lege ich die Uhren-Anzeige pausiert an (Nutzlast fertig), lese sie zurück und schalte sie ein."
+        },
+        {
+          "id": "tiktok_neukonto_vertrag",
+          "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
+          "warum": "Seit Wochen «Vertrag offen», Guthaben 0. Nur nötig, wenn TikTok-Werbung wieder starten soll.",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "schritte": [
+            "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
+            "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
+            "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
+            "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
+            "Ohne Startwunsch: nichts tun."
+          ],
+          "einfuege": [],
+          "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
+        }
+      ]
     },
     {
-     "id": "index_heute",
-     "dynamisch": "index",
-     "titel": "Google-Index: Seiten beantragen (heute)",
-     "dauer": "10 Min.",
-     "art": "klick",
-     "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Liste erneuert die Sitzung auf Zuruf; die Haken beginnen jeden Tag neu.",
-     "schritte": [
-      "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
-      "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
-     ],
-     "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+      "titel": "Später: Klicks, wenn du Zeit hast",
+      "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
+      "items": [
+        {
+          "id": "fortura_probe",
+          "titel": "Fortura: eine Probebestellung (Mo 14. bis Mi 16.12.)",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "warum": "Wie lange Fortura von der Bestellung bis zur Haustür braucht, habe ich erst einmal gesehen (#1031: Datei 27.10., Lieferschein 30.10., geliefert 03.11.). Mit einer Bestellung von dir messe ich alle Schritte (Datei bei Fortura, Lieferschein, Sendungsnummer, Zustellung) und sage dir vor Weihnachten, bis wann Kundinnen noch bestellen können. Die Ware kommt zu dir: CHF 25.90, Versand gratis. **Erst ab Montag 14.12.**, vorher bitte nichts bestellen.",
+          "schritte": [
+            "Am Handy im Browser den ersten Link unten öffnen (kopieren und in die Adresszeile einfügen). Steht dort «ausverkauft», nimm den zweiten Link.",
+            "In den Warenkorb, zur Kasse. **Deine eigene Adresse** eintragen, genau wie sie ist; hat Strasse oder Ort einen Umlaut (ä, ö, ü), ist es der bessere Test. Bezahlen wie jede Kundin (TWINT oder Karte).",
+            "Im Chat «Probebestellung gemacht» schreiben. Mehr ist nicht zu tun."
+          ],
+          "einfuege": [
+            {
+              "label": "Link 1: Plüsch Hummel 17 cm (CHF 25.90)",
+              "text": "https://luxestyle.ch/products/plusch-hummel-17-cm-fga17761"
+            },
+            {
+              "label": "Link 2, falls Link 1 ausverkauft ist: Fischerhut Plüsch Leopard (CHF 23.90)",
+              "text": "https://luxestyle.ch/products/fischerhut-aus-plusch-leopard-fgabo44766"
+            }
+          ],
+          "danach": "Ich sehe die Bestellung beim nächsten Lauf, prüfe die Datei bei Fortura, den Lieferschein und die Zustellung und melde das Ergebnis in einer Zeile. Die Bestellung zählt nicht als Kundin."
+        },
+        {
+          "id": "microsoft_begruendung",
+          "titel": "Microsoft Ads: Kontonummer abgleichen",
+          "warum": "Der dokumentierte Microsoft-Guthabenbeleg und das damals geprüfte Werbekonto gehören zu unterschiedlichen Konten. In HYPD ist aktuell Google Ads ausgewählt. Der aktuelle Microsoft-Kontostatus ist offen.",
+          "dauer": "2 Min.",
+          "art": "klick",
+          "schritte": [
+            "In Microsoft Advertising die Kontonummer oben mit der Nummer auf dem Guthabenbeleg vergleichen.",
+            "Das vorhandene Begründungsfeld erst im passenden Konto öffnen. Den Text unten verwenden, falls das Formular ausdrücklich danach fragt."
+          ],
+          "einfuege": [
+            {
+              "label": "Zum Einfügen (englisch)",
+              "text": "LuxeStyle CH (luxestyle.ch) is a Swiss online shop selling consumer goods (e.g. watches, fashion accessories, home and lifestyle products) to customers in Switzerland. We do not offer, promote or arrange any financial services or financial products (no loans, credit, investments, insurance, crypto or payment services), and we are not regulated by the FCA. Our Microsoft Advertising campaigns target Switzerland only and promote only products sold in our own shop. We therefore believe the UK financial services verification does not apply to this account. If you still need a document or detail from us, please tell us which one."
+            }
+          ],
+          "danach": "Im richtigen Konto Guthaben, Kampagnenstatus und allfällige Verifizierung prüfen.",
+          "links": [
+            {
+              "label": "Microsoft Advertising öffnen",
+              "url": "https://ads.microsoft.com/"
+            }
+          ]
+        }
+      ]
     },
     {
-     "id": "werbebudget_freigeben",
-     "titel": "Werbebudget freigeben (Betrag und Verteilung)",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "Nächstes Ziel: Werbebudget investieren. Mein Vorschlag steht in dropship/WERBEBUDGET-PLAN-1312.md: Tranche 1 = CHF 150 über 14 Tage (Google 100, Microsoft 20, Reserve 30), danach mehr nur bei mindestens 1 Kauf je CHF 50 Ausgaben. Zahlen und Stopp-Regeln stehen im Plan.",
-     "schritte": [
-      "Plan lesen und mir den Betrag nennen (zum Beispiel «150 ok» oder eine andere Zahl).",
-      "In Google Ads und Microsoft Ads ein Zahlungsmittel hinterlegt lassen oder aufladen (nur du kannst Zahlungen eingeben)."
-     ],
-     "einfuege": [],
-     "danach": "Ich setze Budgets und Stopp-Regeln in den Kampagnen, messe täglich über Shopify und pausiere bei CHF 30 ohne Warenkorb."
+      "titel": "Ruhen (nur wenn du es wieder willst)",
+      "hinweis": "",
+      "items": [
+        {
+          "id": "bot_still",
+          "titel": "Hetzner-Agent in der Konsole prüfen",
+          "warum": "**Geprüft am 10.12. um 17.23 Uhr Zürich.** Der mobile Shop-Prüfauftrag wartet auf GitHub. Der letzte bestätigte Agentenlauf ist vom 3. November. Zehn Pinterest-Aufträge vom 6. Dezember sind noch offen und müssen vor einer Wiederaufnahme geprüft werden.",
+          "dauer": "2 Min.",
+          "art": "klick",
+          "schritte": [
+            "Die Konsole des Hetzner-Servers öffnen.",
+            "Die zwei Zeilen unten einfügen. Sie zeigen den Status und starten keinen Dienst.",
+            "Die ausgegebenen Statuszeilen in den Chat kopieren."
+          ],
+          "einfuege": [
+            {
+              "label": "Status abfragen",
+              "text": "systemctl show luxe-agent.timer -p ActiveState -p UnitFileState -p LastTriggerUSec --no-pager\nsystemctl show luxe-agent.service -p Result -p ExecMainStatus -p ExecMainExitTimestamp --no-pager"
+            }
+          ],
+          "danach": "Die Statusdaten zeigen, wann der Agent zuletzt gelaufen ist. Nach einer Wiederaufnahme gilt die GitHub-Quittung für den konkreten Shop-Prüfauftrag als Ausführungsbeleg.",
+          "links": [
+            {
+              "label": "Offener Shop-Prüfauftrag auf GitHub",
+              "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Hinweise",
+      "hinweis": "",
+      "items": [
+        {
+          "id": "spaeter",
+          "titel": "Hinweise (nichts zu tun)",
+          "art": "info",
+          "warum": "Nur zum Wissen. Was du tun kannst, steht in den Gruppen darüber. Neu 13.12.: Alle 86 Drohnen-Produkte tragen den Hinweisblock «Vor dem Kauf: Drohnen in der Schweiz» (Registrierung, Haftpflicht, Alter, Lieferzeit). Entscheid offen: Soll ich die Unterkategorien der 226 neuesten Produkte per Regel zuordnen (Trockenlauf und Sicherung zuerst)? Index-Runde 14 kommt Mo 14.12. ~06:30 UTC.",
+          "liste": [
+            "**Fortura läuft von selbst:** Bestellungen gehen als Datei an Fortura, ich sende keine Fortura-Mails mehr von mir aus. Dein Handy meldet sich nur bei «Fortura #…: hängt», «kein Lieferschein», «nicht lagernd» oder «Zugang»; ich lese es beim nächsten Lauf und lege dir bei Bedarf einen fertigen Mail-Entwurf hin, den du nur sendest.",
+            "**Entscheide führt die Sitzung aus:** Du hast am 07.12. «entscheide alles selber» gesagt. Rechtstexte (Druck-Lieferzeit), Theme-Satz auf Französisch, Herrenuhr als Hero-Pin, Sterne-Hinweis, Kaufleiste (zweiter Tipp), Entwürfe für Personalisierungs-Artikel ohne Eingabefeld und die Elektronik-Filter erledige ich; der Stand steht im Journal, du musst nichts tun.",
+            "**Microsoft-Identitätsprüfung:** nicht nötig, solange die Schweiz-Anzeige läuft (gemessen 07.12.: Einblendungen in der Schweiz; das rote Banner meint andere Märkte; Frist laut Microsoft 30 Tage ab Mail). Falls du sie doch machst: Typ «Einzelperson» (englisch: Individual) statt Unternehmen, mit Ausweis; D-U-N-S und Firmenpapiere entfallen. **Das UK-FCA-Formular («Finanzdienstleistungen im Vereinigten Königreich») gilt nicht für uns:** keine FCA-Nummer angeben oder erfinden; verlangt Microsoft eine Begründung, steht der wahre Text auf der Karte «Microsoft: Begründungstext».",
+            "**Google-Index:** frische Link-Liste kommt, wenn du «google index» schreibst; die von heute steht oben.",
+            "**Text-KI ab 14.12.:** Das Groq-Upgrade «Developer» ist bei Groq gerade gesperrt. Die Gratis-Limits tragen rund 400–500 Texte am Tag, du musst nichts tun. Der Gratis-Schlüssel von Google (Karte oben) gibt zusätzlich Reserve.",
+            "**Ich pausiere** die Pyjama-Kampagne am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt».",
+            "**Bitte nie** die Sitzung «Luxestyle status» archivieren oder löschen: an ihr hängen 38 Erinnerungen und Routinen.",
+            "**Buchhaltung läuft von selbst:** Am 4. jedes Monats (erster Lauf 04.01.2027) erstellt die Sitzung die Aufstellung Einnahmen/Ausgaben und legt sie in Google Drive «LuxeStyle Buchhaltung» ab. Du musst nur einmal im Monat Kreditkarten-/Bankauszug und PDF-Rechnungen in den Drive-Ordner «Eingang» legen (5 Minuten, Handy genügt). Fristen (Ausgleichskasse Fr 29.01.2027, Steuererklärung selbständig 15.05.2027, Brief im Januar/Februar) meldet die Sitzung rechtzeitig; eingereicht wird nur von dir.",
+            "**UID und Pinterest-Werbung:** Pinterest verlangt von Schweizer Firmen eine UID (ohne sie kein Anzeigenkonto). Die UID kommt gratis per Brief vom Bundesamt für Statistik, sobald die Ausgleichskasse dich gemeldet hat (Karte «Ausgleichskasse Bern»). Bis dahin das Pinterest-Formular offen lassen; die Pins laufen weiter. Dann im Formular `CHE` und neun Ziffern ohne Punkte, Striche und «MWST» eintragen.",
+            "**Sparmodus seit 08.12.:** Ich arbeite mit wenig Aufwand (keine grossen Prüfläufe, Kontrollen seltener). Aufheben: schreib «Drossel aus».",
+            "**HYPD (Starter-Abo) ist verbunden:** Ich kann Google Ads, Merchant Center, Meta, Microsoft Ads und Analytics lesen; Änderungen nur als Entwurf, den du freigibst. Abo-Kosten in den HYPD-Kontoeinstellungen prüfen; ich erinnere dich bei Bedarf am 11.01."
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "titel": "Danach (zusammen etwa 13 Minuten)",
-   "hinweis": "Einer nach dem anderen.",
-   "items": [
-    {
-     "id": "druck_lieferzeit_9",
-     "titel": "Druckware: Lieferzeit-Grenze von 7 auf 9 Tage?",
-     "dauer": "1 Min.",
-     "art": "entscheid",
-     "warum": "Printful liefert in die Schweiz jetzt 6–9 Tage. Mit der Grenze 7 sind alle 245 Druck-Varianten aus dem Druck-Versandprofil gefallen und rechnen den falschen Versand. Mit 9 kämen alle 245 zurück.",
-     "schritte": [
-      "Im Chat «Druck 9 Tage ja» schreiben."
-     ],
-     "danach": "Die Sitzung füllt das Profil (mit neuer Bremse) und prüft die Kasse."
-    },
-    {
-     "id": "google_kauf_messung",
-     "titel": "Google Ads: Käufe messen lassen",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "Google zählt 0 Käufe, Shopify 14 in 30 Tagen. Ohne Kaufmessung kann Google nicht lernen, welche Klicks kaufen.",
-     "schritte": [
-      "Shopify-Admin → Apps → «Google & YouTube» → Einstellungen → Conversion-Tracking → «Verbinden/Aktivieren» (nur diesen einen Weg)."
-     ],
-     "danach": "Die Sitzung prüft in Google Ads, ob die Aktion «Kauf» Daten bekommt."
-    },
-    {
-     "id": "tiktok_bio_link",
-     "titel": "TikTok: Shop-Link ins Profil",
-     "dauer": "1 Min.",
-     "art": "klick",
-     "warum": "Im TikTok-Profil fehlt der Link zum Shop; Social bringt deshalb 0 Warenkörbe.",
-     "schritte": [
-      "TikTok-App → Profil → Profil bearbeiten → Website: luxestyle.ch/tt → Speichern."
-     ],
-     "danach": "Die Sitzung prüft das Profil."
-    },
-    {
-     "id": "microsoft_freigeben",
-     "titel": "Microsoft: Konto für Messung freigeben + Gratis-Einträge an",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "Der Uhren-Test bei Microsoft läuft seit 07.12., aber ich kann die Ausgaben nicht lesen (Konto in HYPD nicht ausgewählt). Ohne Zahlen greift die Stopp-Regel (CHF 30 ohne Warenkorb) nicht. Bei Bing gibt es zudem Gratis-Produkteinträge wie bei Google.",
-     "schritte": [
-      "https://app.hypd.ai/sources?select=microsoft-ads öffnen und das Microsoft-Konto G107RP8C anhaken.",
-      "ads.microsoft.com → Tools → Microsoft Merchant Center → Store → «Free listings / Kostenlose Einträge» einschalten (falls vorhanden)."
-     ],
-     "einfuege": [],
-     "danach": "Ich lese Ausgaben/Klicks des Uhren-Tests und pausiere ihn selbst bei CHF 30 ohne Warenkorb."
-    },
-    {
-     "id": "meta_identitaet",
-     "titel": "Meta: Identität bestätigen (blockiert die Anzeige)",
-     "dauer": "10 Min.",
-     "art": "klick",
-     "warum": "Die Facebook-Seite ist freigegeben (10.12.). Meta blockiert das Anlegen der Anzeige aber noch wegen «Identitätsprüfung ausstehend». Ein Versuch gemacht, nicht wiederholt. Entweder prüft Meta noch, oder die Einreichung kam nicht an: bitte den Status ansehen und mir einen Screenshot schicken. **Nicht «Organisation» wählen** (verlangt Firmenpapiere), sondern «Dich selbst verifizieren» mit Ausweisfoto.",
-     "schritte": [
-      "Meta Business Suite oder Ads Manager öffnen (am Computer, Brave: Desktop-Website). Banner «Identität bestätigen» oder Einstellungen > Sicherheit.",
-      "Status ansehen. Steht «in Prüfung»: nur Screenshot schicken. Steht «Aktion nötig»: «Dich selbst verifizieren» > Schweiz > Ausweis > scharfes Foto > Senden.",
-      "Screenshot vom Status in den Chat schicken."
-     ],
-     "einfuege": [],
-     "danach": "Sobald Meta «verifiziert» zeigt, lege ich die Uhren-Anzeige pausiert an (Nutzlast fertig), lese sie zurück und schalte sie ein."
-    },
-    {
-     "id": "tiktok_neukonto_vertrag",
-     "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
-     "warum": "Seit Wochen «Vertrag offen», Guthaben 0. Nur nötig, wenn TikTok-Werbung wieder starten soll.",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "schritte": [
-      "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
-      "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
-      "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
-      "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
-      "Ohne Startwunsch: nichts tun."
-     ],
-     "einfuege": [],
-     "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
-    }
-   ]
-  },
-  {
-   "titel": "Später: Klicks, wenn du Zeit hast",
-   "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
-   "items": [
-    {
-     "id": "fortura_probe",
-     "titel": "Fortura: eine Probebestellung (Mo 14. bis Mi 16.12.)",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "Wie lange Fortura von der Bestellung bis zur Haustür braucht, habe ich erst einmal gesehen (#1031: Datei 27.10., Lieferschein 30.10., geliefert 03.11.). Mit einer Bestellung von dir messe ich alle Schritte (Datei bei Fortura, Lieferschein, Sendungsnummer, Zustellung) und sage dir vor Weihnachten, bis wann Kundinnen noch bestellen können. Die Ware kommt zu dir: CHF 25.90, Versand gratis. **Erst ab Montag 14.12.**, vorher bitte nichts bestellen.",
-     "schritte": [
-      "Am Handy im Browser den ersten Link unten öffnen (kopieren und in die Adresszeile einfügen). Steht dort «ausverkauft», nimm den zweiten Link.",
-      "In den Warenkorb, zur Kasse. **Deine eigene Adresse** eintragen, genau wie sie ist; hat Strasse oder Ort einen Umlaut (ä, ö, ü), ist es der bessere Test. Bezahlen wie jede Kundin (TWINT oder Karte).",
-      "Im Chat «Probebestellung gemacht» schreiben. Mehr ist nicht zu tun."
-     ],
-     "einfuege": [
-      {
-       "label": "Link 1: Plüsch Hummel 17 cm (CHF 25.90)",
-       "text": "https://luxestyle.ch/products/plusch-hummel-17-cm-fga17761"
-      },
-      {
-       "label": "Link 2, falls Link 1 ausverkauft ist: Fischerhut Plüsch Leopard (CHF 23.90)",
-       "text": "https://luxestyle.ch/products/fischerhut-aus-plusch-leopard-fgabo44766"
-      }
-     ],
-     "danach": "Ich sehe die Bestellung beim nächsten Lauf, prüfe die Datei bei Fortura, den Lieferschein und die Zustellung und melde das Ergebnis in einer Zeile. Die Bestellung zählt nicht als Kundin."
-    },
-    {
-     "id": "microsoft_begruendung",
-     "titel": "Microsoft Ads: Kontonummer abgleichen",
-     "warum": "Der dokumentierte Microsoft-Guthabenbeleg und das damals geprüfte Werbekonto gehören zu unterschiedlichen Konten. In HYPD ist aktuell Google Ads ausgewählt. Der aktuelle Microsoft-Kontostatus ist offen.",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "schritte": [
-      "In Microsoft Advertising die Kontonummer oben mit der Nummer auf dem Guthabenbeleg vergleichen.",
-      "Das vorhandene Begründungsfeld erst im passenden Konto öffnen. Den Text unten verwenden, falls das Formular ausdrücklich danach fragt."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen (englisch)",
-       "text": "LuxeStyle CH (luxestyle.ch) is a Swiss online shop selling consumer goods (e.g. watches, fashion accessories, home and lifestyle products) to customers in Switzerland. We do not offer, promote or arrange any financial services or financial products (no loans, credit, investments, insurance, crypto or payment services), and we are not regulated by the FCA. Our Microsoft Advertising campaigns target Switzerland only and promote only products sold in our own shop. We therefore believe the UK financial services verification does not apply to this account. If you still need a document or detail from us, please tell us which one."
-      }
-     ],
-     "danach": "Im richtigen Konto Guthaben, Kampagnenstatus und allfällige Verifizierung prüfen.",
-     "links": [
-      {
-       "label": "Microsoft Advertising öffnen",
-       "url": "https://ads.microsoft.com/"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "titel": "Ruhen (nur wenn du es wieder willst)",
-   "hinweis": "",
-   "items": [
-    {
-     "id": "bot_still",
-     "titel": "Hetzner-Agent in der Konsole prüfen",
-     "warum": "**Geprüft am 10.12. um 17.23 Uhr Zürich.** Der mobile Shop-Prüfauftrag wartet auf GitHub. Der letzte bestätigte Agentenlauf ist vom 3. November. Zehn Pinterest-Aufträge vom 6. Dezember sind noch offen und müssen vor einer Wiederaufnahme geprüft werden.",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "schritte": [
-      "Die Konsole des Hetzner-Servers öffnen.",
-      "Die zwei Zeilen unten einfügen. Sie zeigen den Status und starten keinen Dienst.",
-      "Die ausgegebenen Statuszeilen in den Chat kopieren."
-     ],
-     "einfuege": [
-      {
-       "label": "Status abfragen",
-       "text": "systemctl show luxe-agent.timer -p ActiveState -p UnitFileState -p LastTriggerUSec --no-pager\nsystemctl show luxe-agent.service -p Result -p ExecMainStatus -p ExecMainExitTimestamp --no-pager"
-      }
-     ],
-     "danach": "Die Statusdaten zeigen, wann der Agent zuletzt gelaufen ist. Nach einer Wiederaufnahme gilt die GitHub-Quittung für den konkreten Shop-Prüfauftrag als Ausführungsbeleg.",
-     "links": [
-      {
-       "label": "Offener Shop-Prüfauftrag auf GitHub",
-       "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/3d9baf71dc1e847ade06bc26996315fad4270f3d/auftraege/offen/herzarmband-weiterleitung-2026-12-10.json"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "titel": "Hinweise",
-   "hinweis": "",
-   "items": [
-    {
-     "id": "spaeter",
-     "titel": "Hinweise (nichts zu tun)",
-     "art": "info",
-     "warum": "Nur zum Wissen. Was du tun kannst, steht in den Gruppen darüber. Neu 13.12.: Alle 86 Drohnen-Produkte tragen den Hinweisblock «Vor dem Kauf: Drohnen in der Schweiz» (Registrierung, Haftpflicht, Alter, Lieferzeit). Entscheid offen: Soll ich die Unterkategorien der 226 neuesten Produkte per Regel zuordnen (Trockenlauf und Sicherung zuerst)? Index-Runde 14 kommt Mo 14.12. ~06:30 UTC.",
-     "liste": [
-      "**Fortura läuft von selbst:** Bestellungen gehen als Datei an Fortura, ich sende keine Fortura-Mails mehr von mir aus. Dein Handy meldet sich nur bei «Fortura #…: hängt», «kein Lieferschein», «nicht lagernd» oder «Zugang»; ich lese es beim nächsten Lauf und lege dir bei Bedarf einen fertigen Mail-Entwurf hin, den du nur sendest.",
-      "**Entscheide führt die Sitzung aus:** Du hast am 07.12. «entscheide alles selber» gesagt. Rechtstexte (Druck-Lieferzeit), Theme-Satz auf Französisch, Herrenuhr als Hero-Pin, Sterne-Hinweis, Kaufleiste (zweiter Tipp), Entwürfe für Personalisierungs-Artikel ohne Eingabefeld und die Elektronik-Filter erledige ich; der Stand steht im Journal, du musst nichts tun.",
-      "**Microsoft-Identitätsprüfung:** nicht nötig, solange die Schweiz-Anzeige läuft (gemessen 07.12.: Einblendungen in der Schweiz; das rote Banner meint andere Märkte; Frist laut Microsoft 30 Tage ab Mail). Falls du sie doch machst: Typ «Einzelperson» (englisch: Individual) statt Unternehmen, mit Ausweis; D-U-N-S und Firmenpapiere entfallen. **Das UK-FCA-Formular («Finanzdienstleistungen im Vereinigten Königreich») gilt nicht für uns:** keine FCA-Nummer angeben oder erfinden; verlangt Microsoft eine Begründung, steht der wahre Text auf der Karte «Microsoft: Begründungstext».",
-      "**Google-Index:** frische Link-Liste kommt, wenn du «google index» schreibst; die von heute steht oben.",
-      "**Text-KI ab 14.12.:** Das Groq-Upgrade «Developer» ist bei Groq gerade gesperrt. Die Gratis-Limits tragen rund 400–500 Texte am Tag, du musst nichts tun. Der Gratis-Schlüssel von Google (Karte oben) gibt zusätzlich Reserve.",
-      "**Ich pausiere** die Pyjama-Kampagne am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt».",
-      "**Bitte nie** die Sitzung «Luxestyle status» archivieren oder löschen: an ihr hängen 38 Erinnerungen und Routinen.",
-      "**Buchhaltung läuft von selbst:** Am 4. jedes Monats (erster Lauf 04.01.2027) erstellt die Sitzung die Aufstellung Einnahmen/Ausgaben und legt sie in Google Drive «LuxeStyle Buchhaltung» ab. Du musst nur einmal im Monat Kreditkarten-/Bankauszug und PDF-Rechnungen in den Drive-Ordner «Eingang» legen (5 Minuten, Handy genügt). Fristen (Ausgleichskasse Fr 29.01.2027, Steuererklärung selbständig 15.05.2027, Brief im Januar/Februar) meldet die Sitzung rechtzeitig; eingereicht wird nur von dir.",
-      "**UID und Pinterest-Werbung:** Pinterest verlangt von Schweizer Firmen eine UID (ohne sie kein Anzeigenkonto). Die UID kommt gratis per Brief vom Bundesamt für Statistik, sobald die Ausgleichskasse dich gemeldet hat (Karte «Ausgleichskasse Bern»). Bis dahin das Pinterest-Formular offen lassen; die Pins laufen weiter. Dann im Formular `CHE` und neun Ziffern ohne Punkte, Striche und «MWST» eintragen.",
-      "**Sparmodus seit 08.12.:** Ich arbeite mit wenig Aufwand (keine grossen Prüfläufe, Kontrollen seltener). Aufheben: schreib «Drossel aus».",
-      "**HYPD (Starter-Abo) ist verbunden:** Ich kann Google Ads, Merchant Center, Meta, Microsoft Ads und Analytics lesen; Änderungen nur als Entwurf, den du freigibst. Abo-Kosten in den HYPD-Kontoeinstellungen prüfen; ich erinnere dich bei Bedarf am 11.01."
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

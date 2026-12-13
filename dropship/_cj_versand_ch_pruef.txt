@@ -19720,3 +19720,5 @@ kabelloses-bluetooth-headset-mit-ladebox-d7ae21	57023E67-C4A9-41A4-9081-C7CB8055
 i7s-smartwatch-mit-herzfrequenzsensor-56f9bd	3BFC0637-FFDD-481A-BEDF-C8566A5BAAB0	7	8.83	ok	landeseite
 kabelloses-rgb-ladegerat-fur-s-auto-619200	2606091131311619800	7	7.64	ok	landeseite
 fokus-belichtungssteuerung-fur-smartphone-foto-625700	2606080245131626400	7	8.83	ok	landeseite
+welpen-quicksand-magnet-hulle-furs-iphone-624700	2606080241521625400	7	5.01	ok	landeseite
+magnetische-handy-kamerahilfe-moca-arco-608700	2606031256421609300	7	10.64	ok	landeseite

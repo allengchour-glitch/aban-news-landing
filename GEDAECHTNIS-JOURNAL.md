@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 ⏸️ Google «Uhren-Test 1205» pausiert (Betreiber «ja pausieren»)
+HYPD-Entwurf genehmigt + angewandt, Google meldet PAUSED (Kosten bis dahin CHF 33.80, 0 Käufe). Microsoft-Zwilling nur vom Betreiber pausierbar (HYPD ohne Microsoft-Konto) → Klickliste-Karte. Frage «Geld draufladen?»: Empfehlung NEIN bis Google Käufe zählt (0 vs. 14 Shopify) — Budget/Zahlung bleibt sein Entscheid. Klickliste: Uhren-/Mindestgewinn-/Druck-Karten entfernt (entschieden). Mindestgewinn-Volllauf läuft (Start 21:03 UTC).
+
 ## Beide SEO-Felder gemeinsam erhalten (2026-12-12)
 
 Bei den Produkt-IDs 16592643817863 und 15493858328961 gab `productUpdate` bei einem einseitigen SEO-Update für das jeweils andere Feld ausdrücklich null zurück. Den Ausgangswert wiederhergestellt und beide Felder im Admin und öffentlich geprüft. Künftig den vollständigen aktuellen SEO-Block lesen, nur das freigegebene Feld ändern und das vollständige Wertepaar zurückgeben. Vorher auf zwischenzeitliche Änderungen prüfen und danach beide Inhalte sowie Übersetzungen kontrollieren. Ein HTTP-Erfolg allein belegt den Erhalt der übrigen Felder nicht.
