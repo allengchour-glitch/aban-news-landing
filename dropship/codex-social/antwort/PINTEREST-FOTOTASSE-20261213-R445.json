@@ -1,0 +1,418 @@
+{
+  "asOf": "2026-12-13T14:06:31+01:00",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "shopId": "94368563585",
+  "brandId": "6227837",
+  "timezone": "Europe/Zurich",
+  "channelIdentityMatched": 6,
+  "metricool": {
+    "probe": {
+      "prior": [
+        {
+          "id": 464147873,
+          "uuid": "7731309419809554728",
+          "date": {
+            "dateTime": "2026-12-11T17:23:00",
+            "timezone": "Europe/Zurich"
+          },
+          "provider": {
+            "network": "pinterest",
+            "id": "1111333645587856648",
+            "status": "PUBLISHED",
+            "publicUrl": "https://www.pinterest.es/pin/1111333645587856648",
+            "detailedStatus": "Published"
+          }
+        }
+      ],
+      "windows": [
+        {
+          "a": "2026-12-13",
+          "b": "2026-12-13",
+          "count": 1,
+          "ids": [
+            "4268474899685130720"
+          ],
+          "keys": [
+            "data"
+          ],
+          "pins": [],
+          "matches": []
+        },
+        {
+          "a": "2026-12-14",
+          "b": "2026-12-16",
+          "count": 0,
+          "ids": [],
+          "keys": [
+            "data"
+          ],
+          "pins": [],
+          "matches": []
+        },
+        {
+          "a": "2026-12-17",
+          "b": "2026-12-20",
+          "count": 0,
+          "ids": [],
+          "keys": [
+            "data"
+          ],
+          "pins": [],
+          "matches": []
+        }
+      ]
+    },
+    "history": [
+      {
+        "a": "2026-12-06",
+        "b": "2026-12-06",
+        "count": 12,
+        "keys": [
+          "data"
+        ],
+        "pins": [],
+        "matches": []
+      },
+      {
+        "a": "2026-12-07",
+        "b": "2026-12-07",
+        "count": 8,
+        "keys": [
+          "data"
+        ],
+        "pins": [
+          [
+            457874762,
+            "PUBLISHED",
+            "2026-12-07T16:03:00"
+          ]
+        ],
+        "matches": []
+      },
+      {
+        "a": "2026-12-08",
+        "b": "2026-12-08",
+        "count": 9,
+        "keys": [
+          "data"
+        ],
+        "pins": [],
+        "matches": []
+      },
+      {
+        "a": "2026-12-09",
+        "b": "2026-12-09",
+        "count": 11,
+        "keys": [
+          "data"
+        ],
+        "pins": [
+          [
+            461034163,
+            "PUBLISHED",
+            "2026-12-09T16:43:00"
+          ]
+        ],
+        "matches": []
+      },
+      {
+        "a": "2026-12-10",
+        "b": "2026-12-10",
+        "count": 9,
+        "keys": [
+          "data"
+        ],
+        "pins": [],
+        "matches": []
+      },
+      {
+        "a": "2026-12-11",
+        "b": "2026-12-11",
+        "count": 8,
+        "keys": [
+          "data"
+        ],
+        "pins": [
+          [
+            464147873,
+            "PUBLISHED",
+            "2026-12-11T17:23:00"
+          ]
+        ],
+        "matches": []
+      },
+      {
+        "a": "2026-12-12",
+        "b": "2026-12-12",
+        "count": 3,
+        "keys": [
+          "data"
+        ],
+        "pins": [],
+        "matches": []
+      }
+    ],
+    "subset": "60 verschiedene UUIDs in sieben Tagesfenstern. Kein Hinweis auf diese Tasse anhand der geprüften IDs, des Handles, Dateinamens oder der Suchbegriffe. Die vollständige Historie bleibt offen.",
+    "calendar": {
+      "stand": "2026-12-13T13:55:24+01:00",
+      "tage": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "quelle": "gelesen",
+      "hinweise": [],
+      "beitraege": [
+        {
+          "tag": "2026-12-13",
+          "zeit": "2026-12-13T08:52:00+01:00",
+          "kanal": "instagram",
+          "status": "publiziert",
+          "uuid": "4268474899685130720",
+          "id": "465980155",
+          "ids": [
+            "465980155"
+          ],
+          "beleg": "https://www.instagram.com/p/Dg4YwZSjYD2/"
+        }
+      ],
+      "ohne_bestaetigten_beitrag": {
+        "instagram": [
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "facebook": [
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "tiktok": [
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "pinterest": [
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "threads": [
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "youtube": [
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ]
+      },
+      "pin_zeitpunkte_im_export": 0,
+      "pin_abstand_unter_48h": [],
+      "pin_abstand": "unbekannt",
+      "pin_hinweis": "Nur bekannte Publikationszeitpunkte im Export. Sperrmarker und frühere Pins separat prüfen.",
+      "pinterest_bilder": {
+        "status": "Warnung, identische Bildsignaturen",
+        "positionen": [
+          [
+            4,
+            5
+          ]
+        ],
+        "anzahl": 6,
+        "freigabe": false
+      }
+    },
+    "write": false
+  },
+  "pinterest": {
+    "account": "luxestyleCH",
+    "boardId": "1111333714239114040",
+    "board": "Küche & Genuss",
+    "boardUrl": "https://www.pinterest.com/luxestylech/k%c3%bcche-genuss/",
+    "profileRead": "2026-12-13T14:00:19+01:00",
+    "importsFromR444": [
+      {
+        "url": "https://www.pinterest.com/pin/1111333645587985438/",
+        "method": "instagram_api",
+        "at": "2026-12-13T06:02:12+01:00",
+        "link": "https://www.instagram.com/reel/Dg19vwhzElZ/",
+        "board": "1111333714239167067",
+        "read": "2026-12-13T13:50:43+01:00"
+      },
+      {
+        "url": "https://www.pinterest.com/pin/1111333645587984679/",
+        "method": "instagram_api",
+        "at": "2026-12-13T05:47:13+01:00",
+        "link": "https://www.instagram.com/p/Dg1y3ssEeth/",
+        "board": "1111333714239167067",
+        "read": "2026-12-13T13:51:12+01:00"
+      }
+    ],
+    "wrongBoardForMug": "1111333714239531706 · Herrenmode Schweiz",
+    "identicalPreviewPositions": [
+      4,
+      5
+    ],
+    "previewSHA256": "3443c12e5e15e64225e968a1d91531452c19c1abf22dfc74e49c560aa4dd9c19",
+    "note": "Gleiches Kaffeepressenbild. Ziele unbekannt. Keine Löschung.",
+    "draft": {
+      "board": "Küche & Genuss",
+      "boardId": "1111333714239114040",
+      "title": "Fototasse gestalten mit eurem Lieblingsbild · 325 ml",
+      "description": "Welches Foto bringt euch beide zum Lachen? Lade es hoch, füge euren Spruch hinzu und prüfe vor der Bestellung die ganze Druckdatei. Die weisse Tasse ist hier vor dem Druck zu sehen. 325 ml für CHF 22.90. Speichere die Idee für den nächsten Geburtstag und folge LuxeStyle für weitere persönliche Geschenkideen.",
+      "alt": "Weisse Tasse mit Henkel links, vor dem Druck. Das Modell mit 325 ml kostet CHF 22.90 und lässt sich mit einem eigenen Foto gestalten.",
+      "target": "https://luxestyle.ch/products/tasse-zum-selbstgestalten?variant=55792263233921&utm_source=pinterest&utm_medium=organic_social&utm_campaign=fototasse_ch&utm_content=rohling_325ml",
+      "status": "Entwurf"
+    },
+    "graphicSHA256": "3dcdd10245b2bdc4f3882dbc8341972e605e7a39106b5f53511bcbdec6021dfc",
+    "next": "Vor Termin Einzelabnahme, Rechte für konkreten Einsatz, bisherige Pins und Reel-Belegung, Sperrstatus, Board in Metricool und Planung erneut prüfen."
+  },
+  "product": {
+    "id": "15427282633089",
+    "handle": "tasse-zum-selbstgestalten",
+    "status": "ACTIVE",
+    "variants": [
+      {
+        "variant": "55792263233921",
+        "sku": "9000001_1320",
+        "title": "325 ml (Standard)",
+        "CHF": "22.90",
+        "available": true,
+        "tracked": false,
+        "policy": "CONTINUE"
+      },
+      {
+        "variant": "55792263266689",
+        "sku": "9000001_4830",
+        "title": "444 ml (Gross)",
+        "CHF": "25.90",
+        "available": true,
+        "tracked": false,
+        "policy": "CONTINUE"
+      }
+    ],
+    "source": "https://files.cdn.printful.com/products/19/1320_1663762583.jpg",
+    "terms": "https://www.printful.com/policies/terms-of-service",
+    "termsScope": "Digital Items nur für Printful-Produkte. Keine pauschale Freigabe.",
+    "originalSHA256": "a4e62720094d85c80e19441a89115d5b2f85620fef77508c47012f6bdbb08bd3",
+    "shopifySHA256": "58f409c6763e16f48a504c3d2d1704c18b291c882f5749c18fad184d50fdbbb4",
+    "imageMatch": "700 × 1000, normierter RMSE 0.00222833, gleiche Ansicht, unterschiedliche Kodierung.",
+    "liveChanges": [
+      {
+        "mediaId": "69711688368513",
+        "altFr": "Tasse blanche fumante sur une table en bois, près d’un livre et de lunettes."
+      },
+      {
+        "mediaId": "77921662828935",
+        "altFr": "Une femme tient par l’anse une tasse blanche sans motif."
+      },
+      {
+        "mediaId": "77921662861703",
+        "altFr": "Tasse blanche avant impression sur une planche en bois, anse à gauche."
+      },
+      {
+        "mediaId": "77921662894471",
+        "altFr": "Tasse blanche sur un bureau, entre un clavier et une plante, anse à droite."
+      },
+      {
+        "mediaId": "77921662927239",
+        "altFr": "Exemple de tasse tenue au creux des mains, anse à droite, sur fond de pull foncé."
+      },
+      {
+        "mediaId": "77921662960007",
+        "altFr": "Une main saisit l’anse à gauche et l’autre soutient la tasse par le dessous."
+      },
+      {
+        "mediaId": "77921662992775",
+        "altFr": "Vue de la tasse tenue à deux mains devant un haut clair, anse à gauche."
+      },
+      {
+        "mediaId": "77921663025543",
+        "altFr": "Tasse sans motif posée dans les mains, anse à droite, devant un haut clair."
+      },
+      {
+        "mediaId": "77921663058311",
+        "altFr": "Deux tasses blanches superposées, les anses orientées en sens opposés."
+      },
+      {
+        "mediaId": "77921902756231",
+        "altFr": "Tasse blanche avant impression, vue de face avec l’anse cachée."
+      },
+      {
+        "mediaId": "77921902788999",
+        "altFr": "Trois exemples de tasses imprimées de motifs rouges et orange sur fond turquoise."
+      },
+      {
+        "mediaId": "77921902821767",
+        "altFr": "Gros plan sur une femme qui tient une tasse blanche sans motif devant elle."
+      },
+      {
+        "mediaId": "77921902854535",
+        "altFr": "Tasse blanche sans motif à côté d’un ananas, vue de dessus."
+      },
+      {
+        "mediaId": "77921902887303",
+        "altFr": "Tasse blanche avant impression, anse à gauche, sur fond blanc."
+      },
+      {
+        "mediaId": "78611276792199",
+        "altFr": "Grande tasse blanche de 444 ml avant impression, anse à gauche."
+      },
+      {
+        "mediaId": "78611276824967",
+        "altFr": "Une femme tient la tasse blanche de 444 ml à deux mains."
+      }
+    ],
+    "proof": "Shopify und beide FR-Galerien und FR-Produkt-JSON bestätigt. DE-Produkt-JSON unverändert. DE/FR für 325 und 444 ml einschliesslich Druckkarte und lokal simuliertem Fehler- und Normalfall geprüft. Kein echter Upload oder Kauf."
+  },
+  "cascade": {
+    "masterId": "luxe_cascade_creolen_20261122",
+    "variant": "67870931517831",
+    "newDriveFiles": false,
+    "missing": "Originalaufnahmen und Einzelrechte",
+    "publish": false
+  },
+  "exception": "16615664451975 · 69 Teile in Shopify, 100 auf älterem Reel. CJ leitet zur Verifizierungsseite. Keine unabhängige Stückzahl, kein Eingriff.",
+  "localOnly": {
+    "tests": 21,
+    "checkerSHA256": "cdfdc22a628b88b35b5eba7f0a42e60a7576a500fa41a2da06c4b0c1565174be",
+    "deployed": false
+  }
+}
