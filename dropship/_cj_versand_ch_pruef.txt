@@ -19757,3 +19757,7 @@ solar-photovoltaik-panel-6w-ladegerat-628000	2509120138591628900	0	-	KEINE CH-Op
 rgb-usb-kondensator-mikrofon-mit-stimmungslich-685696	1782694007110377472	7	16.09	ok	landeseite
 drahtloses-kragen-mikrofon-set-372352	1723276165533675520	7	7.72	ok	landeseite
 handy-mikrofon-167488	1681194867994664960	16	5.61	ok	landeseite
+drahtloses-lavalier-mikrofon-1-zu-2-358080	1659826922454523904	7	5.61	ok	landeseite
+gaming-mikrofon-mit-gerauschunterdruckung-041984	1632988293321207808	7	17.69	ok	landeseite
+gaming-mikrofon-mit-rgb-und-dsp-rauschunterdru-218624	1632315882087133184	16	8.35	ok	landeseite
+pinguin-mini-handwarmer-powerbank-637000	2512061034241637300	7	9.20	ok	landeseite

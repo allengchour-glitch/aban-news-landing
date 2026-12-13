@@ -6589,3 +6589,4 @@ pedometer-bluetooth-uhr-bc17a5	gesetzt-6
 rabbit-kinder-quarzuhr-565120	gesetzt-3
 smartwatch-mit-foto-und-schrittzahler-d38d13	gesetzt-2
 p22-smartwatch-d51693	gesetzt-3
+edles-edelstahl-armband-fur-apple-watch-3f0d14	keine-fakten
