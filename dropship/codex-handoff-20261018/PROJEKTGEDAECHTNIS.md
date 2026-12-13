@@ -1,3 +1,8 @@
+# R438 · Google Ads, 13.12.2026
+
+- [HYPD](https://app.hypd.ai/change-history?account=7198263241) für 7198263241. Empfehlung SITELINK_ASSET gehört zur pausierten Suche 24403263741. Entwurf ns726bn5zenj5dbb84m0p2z67d8m02s4 für Familienpyjamas, Partnerlook für Paare, Damenpyjamas, TWINT, Versand und Rückgabe nur auf Kampagnenebene. Verifiziert, keine Warnungen, nichts angewendet. Das angezeigte Plus betrifft den Optimierungsfaktor.
+- Keine zweite Anlage. Vor Umsetzung ausdrückliches Ja für diesen Entwurf und erneute Status-, Ziel- und Dublettenprüfung. Keine Aktivierung, keine Budgetänderung und keine Ausweitung auf Konto oder Uhren-Shopping. Keine Weihnachtslieferung zusagen.
+
 # R437 · Shop-Profil auf Französisch, 13.12.2026
 
 - **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Prüfbelege](https://github.com/allengchour-glitch/aban-news-landing/blob/8efdd7c59ba22907752a6932d8cc69864f6a9472/dropship/codex-social/antwort/SHOP-FR-20261213-R437.json). Sichtbare 30 Produktkarten im Shop.com-Profil abgeglichen, neun deutsche Titel auf FR korrigiert. 221 FR-Ergänzungen an zwölf Produkten. Wand-Organizer 16778340270471 in 757437563271 aufgenommen und öffentlich zurückgelesen. Betrifft keine Social-Freigabe. HTML-Suche bis CHF 20 mit zehn Einstiegsvarianten lokal getestet.

@@ -5038,3 +5038,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Suche | Separate HTML-Suche auf elf Kategorien und 19 Produkte erweitert. Zielbilder, Preise, Tippfehler und Preisgrenzen geprüft. | Lokale Datei, keine native Installation. Keine zusätzlichen Kennzahlabfragen. |
 
 [LUXESTYLE_R437_SHOP_FR_20261213]
+
+### R438 · Google-Ads-Empfehlung aus dem Chat
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Google Ads | SITELINK_ASSET per HYPD der pausierten Suche 24403263741 zugeordnet. Bibliothek, Konto, Kampagne und Gruppe geprüft. | Keine bestehenden Sitelinks gefunden. Aktive Shopping-Kampagne 24606001564 separat, keine Änderung. |
+| Sitelinks | Sechs Ziele und UTM-Links auf luxestyle.ch geprüft. [Entwurf](https://app.hypd.ai/change-history?account=7198263241) mit je sechs neuen Sitelinks und Zuordnungen nur zur Pyjama-Kampagne validiert und zurückgelesen. | 12 von 12 Vorgängen validiert, 0 angewendet. Ausdrückliche Zustimmung offen. Kein Start und keine Budgetänderung. |
+
+[LUXESTYLE_R438_SITELINKS_20261213]

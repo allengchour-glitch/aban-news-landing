@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 437,
-  "updatedAt": "2026-12-13T07:11:07Z",
+  "revision": 438,
+  "updatedAt": "2026-12-13T11:06:08Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91477,5 +91477,19 @@
       "16797819765127"
     ],
     "nextStep": "Bei Bestätigung den Link zum DRAFT 15479434019201 aus dem deutschen Set entfernen. Französischen Geschirrtitel prüfen. Keine zusätzliche Aktivierung."
+  },
+  "addendum438": {
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T11:06:08Z",
+    "manual": true,
+    "source": "https://app.hypd.ai/change-history?account=7198263241",
+    "campaign": "24403263741",
+    "status": "PAUSED",
+    "recommendation": "SITELINK_ASSET",
+    "draftId": "ns726bn5zenj5dbb84m0p2z67d8m02s4",
+    "draftStatus": "validated",
+    "newSitelinksProposed": 6,
+    "applied": 0,
+    "nextStep": "Vor Umsetzung das ausdrückliche Ja und unveränderten Umfang prüfen. Keine Aktivierung und keine Budgetänderung."
   }
 }
