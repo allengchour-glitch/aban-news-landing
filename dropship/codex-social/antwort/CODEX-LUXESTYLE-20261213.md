@@ -15,3 +15,11 @@
 - Tagesabruf Pinterest am 13.12. schon erfolgt. Die beiden Pin-Entwürfe sind ohne Rechtebeleg und vollständige Publikationshistorie offen. Kein neuer Termin. Lokaler Linktest ohne Deployment.
 
 [LUXESTYLE_R434_PINTEREST_20261213]
+
+## R435 · Bio-Links und französische Produktseiten
+
+- [Zuordnung aller 15 Instagram-Importe, Produktfotos, geprüfte Pfade und Sperrgründe](BIO-20261213-R435.json). Die verlinkte manuelle Kollektion 756379189639 enthält neu 52 Produkte. Nur Neuzugänge eingeordnet. Adapter Platz 3, LED-Lichtband 4, Luvo 7. Alte 49 in unveränderter Reihenfolge, Bürstenlink erhalten. Alle drei über /ig, /fr/ig, /tt und /fr/tt bis zur kaufbaren Auswahl geprüft.
+- Für die drei Ziele und die Mütze 56 FR-Felder ergänzt, 11 Varianten und deren Preise geprüft. Bei der Mütze sind zwei Farben ungeklärt, beim Wasserhahn-Adapter widersprechen sich DE-Text und Foto zur Akkulaufzeit. Bestehende DE-Felder nicht geändert.
+- Alle 15 Pinterest-Importe führen unverändert zu Instagram. Vier der zugehörigen Artikel stehen jetzt im Bio-Regal. Die übrigen elf nur einzeln und nach Prüfung bearbeiten. Keine Änderung an veröffentlichten Pins, Konten, Publisher oder Zeitplan. Keine Buchung, keine Käuferzuordnung. Tagesdaten von R434 benutzt.
+
+[LUXESTYLE_R435_BIO_20261213]

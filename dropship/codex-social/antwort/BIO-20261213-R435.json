@@ -1,0 +1,528 @@
+{
+  "revision": 435,
+  "date": "2026-12-13",
+  "zone": "Europe/Zurich",
+  "shop": "luxestyle.ch",
+  "shopId": "94368563585",
+  "brandId": "6227837",
+  "manual": true,
+  "source": "R434, vorhandene Pinterest-Quellen und Metricool-Objekte vom 06.–12.12. Kein erneuter Tagesreport. 14 der 15 Instagram-Ziele mit ID und UUID zugeordnet. Der übrige Produktpfad stammt aus dem Pin-Text.",
+  "collectionId": "gid://shopify/Collection/756379189639",
+  "sourceId": "gid://shopify/CollectionConditionsSource/64991527303",
+  "sort": "MANUAL",
+  "previous": [
+    "16797819765127",
+    "16612740989319",
+    "16778347610503",
+    "16776541176199",
+    "15510323528065",
+    "16755864273287",
+    "16752416620935",
+    "16615813972359",
+    "16739518218631",
+    "16615812956551",
+    "16615812071815",
+    "15521256604033",
+    "16613836456327",
+    "15449427968385",
+    "15502038991233",
+    "15450838139265",
+    "15453775888769",
+    "15449177620865",
+    "16603941536135",
+    "15450836566401",
+    "15449425052033",
+    "15503083372929",
+    "16603943436679",
+    "15449426919809",
+    "16603897692551",
+    "15449427116417",
+    "16615274611079",
+    "15473085514113",
+    "16615820624263",
+    "16617685418375",
+    "15458603336065",
+    "15470029537665",
+    "15450839777665",
+    "15470021312897",
+    "15504073687425",
+    "15470023115137",
+    "15493248418177",
+    "15408458006913",
+    "15470016528769",
+    "15509362966913",
+    "15449425478017",
+    "16638319788423",
+    "15470015054209",
+    "15470018429313",
+    "15470017872257",
+    "15458467479937",
+    "16609707622791",
+    "15480485052801",
+    "15450847805825"
+  ],
+  "after": [
+    "16797819765127",
+    "16612740989319",
+    "16789069300103",
+    "16742282428807",
+    "16778347610503",
+    "16776541176199",
+    "15525498814849",
+    "15510323528065",
+    "16755864273287",
+    "16752416620935",
+    "16615813972359",
+    "16739518218631",
+    "16615812956551",
+    "16615812071815",
+    "15521256604033",
+    "16613836456327",
+    "15449427968385",
+    "15502038991233",
+    "15450838139265",
+    "15453775888769",
+    "15449177620865",
+    "16603941536135",
+    "15450836566401",
+    "15449425052033",
+    "15503083372929",
+    "16603943436679",
+    "15449426919809",
+    "16603897692551",
+    "15449427116417",
+    "16615274611079",
+    "15473085514113",
+    "16615820624263",
+    "16617685418375",
+    "15458603336065",
+    "15470029537665",
+    "15450839777665",
+    "15470021312897",
+    "15504073687425",
+    "15470023115137",
+    "15493248418177",
+    "15408458006913",
+    "15470016528769",
+    "15509362966913",
+    "15449425478017",
+    "16638319788423",
+    "15470015054209",
+    "15470018429313",
+    "15470017872257",
+    "15458467479937",
+    "16609707622791",
+    "15480485052801",
+    "15450847805825"
+  ],
+  "added": [
+    {
+      "productId": "16789069300103",
+      "pos": 3
+    },
+    {
+      "productId": "16742282428807",
+      "pos": 4
+    },
+    {
+      "productId": "15525498814849",
+      "pos": 7
+    }
+  ],
+  "descriptionChanged": false,
+  "placementJobsDone": [
+    "dad11465-98eb-4c81-b259-f96c52b39bd5",
+    "bd984003-b54b-4c37-b753-b77f7db2f07d"
+  ],
+  "checks": [
+    {
+      "lang": "de",
+      "channel": "ig",
+      "source": "https://luxestyle.ch/collections/aus-tiktok-und-instagram?utm_source=instagram&utm_medium=bio&utm_campaign=profil&utm_content=ig_kurzlink",
+      "targets": [
+        {
+          "position": 3,
+          "title": "Infrarot-Wasserhahn-Adapter mit USB-Ladung",
+          "href": "/products/infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad",
+          "price": "25.90",
+          "variant": "68509461610887"
+        },
+        {
+          "position": 4,
+          "title": "LED-Lichtband RGB 30 Stück/m 15W 12V",
+          "href": "/products/led-lichtband-rgb-30-stuck-m-15w-12v-808576",
+          "price": "48.90",
+          "variant": "68337805197703"
+        },
+        {
+          "position": 7,
+          "title": "Luvo Schleckmatte für Hunde",
+          "href": "/products/luvo-schleckmatte-fur-hunde-94ebc1",
+          "price": "27.90",
+          "variant": "67879900610951"
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "channel": "ig",
+      "source": "https://luxestyle.ch/fr/collections/aus-tiktok-und-instagram?utm_source=instagram&utm_medium=bio&utm_campaign=profil&utm_content=ig_kurzlink",
+      "targets": [
+        {
+          "position": 3,
+          "title": "Adaptateur de robinet à capteurs infrarouges, rechargeable par USB",
+          "href": "/fr/products/infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad",
+          "price": "25.90",
+          "variant": "68509461610887"
+        },
+        {
+          "position": 4,
+          "title": "Ruban LED RVB 12 V pour rétroéclairage TV",
+          "href": "/fr/products/led-lichtband-rgb-30-stuck-m-15w-12v-808576",
+          "price": "48.90",
+          "variant": "68337805197703"
+        },
+        {
+          "position": 7,
+          "title": "Tapis de léchage Luvo pour chien",
+          "href": "/fr/products/luvo-schleckmatte-fur-hunde-94ebc1",
+          "price": "27.90",
+          "variant": "67879900610951"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "channel": "tt",
+      "source": "https://luxestyle.ch/collections/aus-tiktok-und-instagram?utm_source=tiktok&utm_medium=bio&utm_campaign=profil&utm_content=tt_kurzlink",
+      "targets": [
+        {
+          "position": 3,
+          "title": "Infrarot-Wasserhahn-Adapter mit USB-Ladung",
+          "href": "/products/infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad",
+          "price": "25.90",
+          "variant": "68509461610887"
+        },
+        {
+          "position": 4,
+          "title": "LED-Lichtband RGB 30 Stück/m 15W 12V",
+          "href": "/products/led-lichtband-rgb-30-stuck-m-15w-12v-808576",
+          "price": "48.90",
+          "variant": "68337805197703"
+        },
+        {
+          "position": 7,
+          "title": "Luvo Schleckmatte für Hunde",
+          "href": "/products/luvo-schleckmatte-fur-hunde-94ebc1",
+          "price": "27.90",
+          "variant": "67879900610951"
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "channel": "tt",
+      "source": "https://luxestyle.ch/fr/collections/aus-tiktok-und-instagram?utm_source=tiktok&utm_medium=bio&utm_campaign=profil&utm_content=tt_kurzlink",
+      "targets": [
+        {
+          "position": 3,
+          "title": "Adaptateur de robinet à capteurs infrarouges, rechargeable par USB",
+          "href": "/fr/products/infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad",
+          "price": "25.90",
+          "variant": "68509461610887"
+        },
+        {
+          "position": 4,
+          "title": "Ruban LED RVB 12 V pour rétroéclairage TV",
+          "href": "/fr/products/led-lichtband-rgb-30-stuck-m-15w-12v-808576",
+          "price": "48.90",
+          "variant": "68337805197703"
+        },
+        {
+          "position": 7,
+          "title": "Tapis de léchage Luvo pour chien",
+          "href": "/fr/products/luvo-schleckmatte-fur-hunde-94ebc1",
+          "price": "27.90",
+          "variant": "67879900610951"
+        }
+      ]
+    }
+  ],
+  "french": [
+    {
+      "id": "gid://shopify/Product/16789069300103",
+      "titleDE": "Infrarot-Wasserhahn-Adapter mit USB-Ladung",
+      "titleFR": "Adaptateur de robinet à capteurs infrarouges, rechargeable par USB",
+      "urlFR": "https://luxestyle.ch/fr/products/infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad",
+      "addedFR": 13,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/68509461610887",
+          "de": "Default Title",
+          "fr": "Default Title",
+          "chf": "25.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1943391136971.jpg?v=1796981773"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/15525498814849",
+      "titleDE": "Luvo Schleckmatte für Hunde",
+      "titleFR": "Tapis de léchage Luvo pour chien",
+      "urlFR": "https://luxestyle.ch/fr/products/luvo-schleckmatte-fur-hunde-94ebc1",
+      "addedFR": 15,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/67879900610951",
+          "de": "Blau / Rot",
+          "fr": "Bleu / Rouge",
+          "chf": "27.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3537294459643.png?v=1795642513"
+        },
+        {
+          "id": "gid://shopify/ProductVariant/67879900643719",
+          "de": "Grün / Rot",
+          "fr": "Vert / Rouge",
+          "chf": "28.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1135090595154.png?v=1795642514"
+        },
+        {
+          "id": "gid://shopify/ProductVariant/67879900676487",
+          "de": "Kaffeebraun / Rot",
+          "fr": "Brun café / Rouge",
+          "chf": "26.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1385876184472.png?v=1795642514"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/16742282428807",
+      "titleDE": "LED-Lichtband RGB 30 Stück/m 15W 12V",
+      "titleFR": "Ruban LED RVB 12 V pour rétroéclairage TV",
+      "urlFR": "https://luxestyle.ch/fr/products/led-lichtband-rgb-30-stuck-m-15w-12v-808576",
+      "addedFR": 10,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/68337805197703",
+          "de": "Default Title",
+          "fr": "Default Title",
+          "chf": "48.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/81a46e23-4c6c-4d5f-9400-d052d4844dd3.jpg?v=1795791522"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/16603299185031",
+      "titleDE": "Kaschmir-Beanie für Damen und Herren",
+      "titleFR": "Bonnet côtelé à revers pour femme et homme",
+      "urlFR": "https://luxestyle.ch/fr/products/cashmere-beanie-fur-manner-und-frauen-638000",
+      "addedFR": 18,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/67797512192391",
+          "de": "Schwarz",
+          "fr": "Noir",
+          "chf": "26.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/91649d2e-32fd-44e9-a867-c0502a9d9285.jpg?v=1790872232"
+        },
+        {
+          "id": "gid://shopify/ProductVariant/67797512225159",
+          "de": "Grün Samt",
+          "fr": "Photo écrue – couleur à confirmer",
+          "chf": "26.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7ac7b7a1-e170-48f8-a635-5932ff112e51.jpg?v=1790872232"
+        },
+        {
+          "id": "gid://shopify/ProductVariant/67797512257927",
+          "de": "Anthrazit Grau",
+          "fr": "Gris anthracite",
+          "chf": "26.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2d9a4413-4499-40fc-92f9-0c1c6e826409.jpg?v=1790872231"
+        },
+        {
+          "id": "gid://shopify/ProductVariant/67797512290695",
+          "de": "Purpurrot",
+          "fr": "Rouge pourpre",
+          "chf": "26.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b21f1bd8-0f52-491e-a0d6-20b254925cba.jpg?v=1790872232"
+        },
+        {
+          "id": "gid://shopify/ProductVariant/67797512323463",
+          "de": "Mittelgrau",
+          "fr": "Gris moyen",
+          "chf": "26.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/eda0fc96-8830-44f6-9912-a5125f400fc6.jpg?v=1790872232"
+        },
+        {
+          "id": "gid://shopify/ProductVariant/67797512356231",
+          "de": "Lila Kaschmir",
+          "fr": "Photo taupe – couleur à confirmer",
+          "chf": "26.90",
+          "image": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dfa360e6-728f-44a7-afa1-decbced85497.jpg?v=1790872232"
+        }
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "pin": "1111333645587899750",
+      "ig": "https://www.instagram.com/reel/Dg0IC2iwKrx/",
+      "metricool": 463932897,
+      "uuid": "-7468953701256248943",
+      "handle": "infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad",
+      "before": null,
+      "after": 3,
+      "result": "ergänzt"
+    },
+    {
+      "pin": "1111333645587899482",
+      "ig": "https://www.instagram.com/reel/DgzC33Nvzhf/",
+      "metricool": 463253954,
+      "uuid": "7479756456215134357",
+      "handle": "herrenarmbanduhr-mit-lederband-und-datumsanzei-862208",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587822708",
+      "ig": "https://www.instagram.com/reel/Dgwy7j_go7Q/",
+      "metricool": 461858501,
+      "uuid": "2795939802370688060",
+      "handle": "weihnachtslichterkette-mit-roten-blumen-und-fr-664064",
+      "before": 4,
+      "after": 6,
+      "result": "bereits gelistet"
+    },
+    {
+      "pin": "1111333645587822499",
+      "ig": "https://www.instagram.com/p/Dgy4Ij_l86t/",
+      "metricool": 463409221,
+      "uuid": "4817110413361168587",
+      "handle": "cashmere-beanie-fur-manner-und-frauen-638000",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587746342",
+      "ig": "https://www.instagram.com/reel/Dgt5Pqmg8zE/",
+      "metricool": 460130711,
+      "uuid": "-2174010257635065639",
+      "handle": "mini-getrankekuhler-tassenwarmer-400-ml-950080",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587745813",
+      "ig": "https://www.instagram.com/reel/DgvFyI_g0Pz/",
+      "metricool": 461033514,
+      "uuid": "-1032225109008822435",
+      "handle": "tragbarer-usb-ladeventilator-faltbar-mini-629760",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587744963",
+      "ig": "https://www.instagram.com/p/DgwSrFEDHhY/",
+      "metricool": 461859168,
+      "uuid": "-6397708994454076643",
+      "handle": "led-lichtband-rgb-30-stuck-m-15w-12v-808576",
+      "before": null,
+      "after": 4,
+      "result": "ergänzt"
+    },
+    {
+      "pin": "1111333645587668059",
+      "ig": "https://www.instagram.com/reel/Dgr3Al1ifw9/",
+      "metricool": 459127814,
+      "uuid": "-879195537129912769",
+      "handle": "reiseadapter-mit-usb-und-universalsteckdose-30c345",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587666968",
+      "ig": "https://www.instagram.com/p/DgttbrdCHER/",
+      "metricool": 460298757,
+      "uuid": "3417461163620125962",
+      "handle": "fusswarmer-schnell-bequem-153984",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587589975",
+      "ig": "https://www.instagram.com/reel/DgqiCukNO8O/",
+      "metricool": 458540798,
+      "uuid": "528904892846326172",
+      "handle": "weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587589084",
+      "ig": "https://www.instagram.com/p/DgqtX73F2Xh/",
+      "metricool": 458645815,
+      "uuid": "-7356062444464880312",
+      "handle": "luvo-schleckmatte-fur-hunde-94ebc1",
+      "before": null,
+      "after": 7,
+      "result": "ergänzt"
+    },
+    {
+      "pin": "1111333645587513208",
+      "ig": "https://www.instagram.com/reel/DgmRydShU_S/",
+      "metricool": 455952625,
+      "uuid": "-4435510238737444948",
+      "handle": "schulterstutzkissen-fur-schwangere-frauen-487232",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587513002",
+      "ig": "https://www.instagram.com/reel/DgnXE-phCHT/",
+      "metricool": 456381090,
+      "uuid": "8642558199705977953",
+      "handle": "bausteine-fur-kindergarten-874880",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587512550",
+      "ig": "https://www.instagram.com/p/DgnQUBBCAKs/",
+      "metricool": 456541230,
+      "uuid": "4992639055539553694",
+      "handle": "gestreifter-retro-pullover-mit-rundhals-629700",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    },
+    {
+      "pin": "1111333645587428910",
+      "ig": "https://www.instagram.com/reel/Dgj-bYLh2DH/",
+      "metricool": null,
+      "uuid": null,
+      "handle": "matte-pu-leder-brieftasche-mit-schloss-c4e1a8",
+      "before": null,
+      "after": null,
+      "result": "fehlt"
+    }
+  ],
+  "testScope": "Vier mobile HTML-Einstiege, deren erste 24 Karten, Bild, Titel, Hauptpreis und Formular bis zum aktiven Warenkorbknopf für drei neue Ziele. Keine Bestellung. Die französischen Einzelvarianten wurden per Link oder HTTP überprüft. Shop.com zeigt die vier deutschen Produktseiten. Kein Test der nativen App.",
+  "observations": [
+    "Regal 1 auf 4 von 15 über den Produktpfad zugeordnet, 11 weitere fehlen. Kein Erfolgs- oder Klickbeleg. Verweise auf Instagram bleiben bestehen. Keine Änderungen an Pins oder Plattformprofilen.",
+    "Luvo zeigt im kompakten Raster den Mindestpreis CHF 26.90. Die reguläre Karte und erste Auswahl Blau/Rot zeigen CHF 27.90. Der französische Produkttext verlinkt Braun/Rot zu CHF 26.90 direkt sowie die anderen Farben. Keine Preisänderung.",
+    "Wasserhahn-Adapter 16789069300103 nennt in DE 6 Stunden, Bild 3 nennt 6 Monate. In FR keine Laufzeit oder Gesundheitsbehauptung. Andere Aufgabe als der Adapter aus R432.",
+    "Bei LED-Lichtband sind 30 LEDs je Meter keine Längenangabe. Keine Gesamtlänge hinzugefügt.",
+    "Fotos für CJBQ321171102BY und CJBQ321171106FU zeigen Creme und Taupe, statt der Farben Grün und Lila aus den deutschen Optionsnamen. Tatsächliche Lieferfarben und Material unbestätigt. Öffentliche CJ-Gegenprobe endete bei Human verification. In FR als unsichere Auswahl markiert. Keine SKU-Änderung oder Listung im Bio-Regal.",
+    "Fusswärmer 15480831050113 durch rueckhol-0907 gesperrt. Keine Bewerbung."
+  ],
+  "next": "Nächsten geeigneten fehlenden Artikel aus den vorhandenen Daten prüfen, z. B. Kühlgerät mit 12 Varianten und unterschiedlichen Preisen. Aktuelle SKU-Quelle für Mütze und Laufzeit des Wasserhahn-Adapters separat belegen. Vor DE-Überschreiben konkrete Bestätigung beachten."
+}
