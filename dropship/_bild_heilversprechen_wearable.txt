@@ -1089,3 +1089,15 @@ smartwatch-herzfrequenz-blutstoffaustausch-sch-836352	sauber	2026-12-13T14:41Z
 smartwatch-mit-1-7-display-und-silikonarmband-561216	sauber	2026-12-13T14:41Z
 smartwatch-mit-bluetooth-anruffunktion-fur-fra-609800	sauber	2026-12-13T14:41Z
 kinder-smartwatch-mit-telefonfunktion-4g-915072	sauber	2026-12-13T14:41Z
+smartwatch-mit-herzfrequenz-und-schlafmonitor-144960	sauber	2026-12-13T14:43Z
+smart-armband-fur-temperatur-herzfrequenz-blut-959168	sauber	2026-12-13T14:43Z
+smart-armband-mit-herzfrequenz-und-sauerstoffm-328256	sauber	2026-12-13T14:43Z
+smartwatch-mit-dual-bluetooth-band-silikon-557632	sauber	2026-12-13T14:43Z
+smartwatch-mit-bluetooth-herzfrequenz-spo2-603200	sauber	2026-12-13T14:43Z
+smartwatch-mit-touchscreen-herzfrequenz-blutsa-430720	sauber	2026-12-13T14:43Z
+smartwatch-mit-touchscreen-und-astronauten-zif-970112	sauber	2026-12-13T14:43Z
+sport-smartwatch-mit-bluetooth-anruf-ip68-795392	sauber	2026-12-13T14:43Z
+kinder-smartwatch-mit-kamera-ortung-943488	sauber	2026-12-13T14:43Z
+runde-smartwatch-mit-herzfrequenz-wasserdicht-435840	sauber	2026-12-13T14:43Z
+v5s-smartwatch-mit-farbbildschirm-ad7efc	sauber	2026-12-13T14:43Z
+smartwatch-mit-bluetooth-anruf-schlafmonitorin-336768	sauber	2026-12-13T14:43Z
