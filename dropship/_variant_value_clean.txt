@@ -4942,3 +4942,4 @@ gid://shopify/Product/16791366107527	Farbe	5
 gid://shopify/Product/16791409590663	Farbe	1
 gid://shopify/Product/16791915823495	Farbe	3
 gid://shopify/Product/15479485432193	Menge	2
+gid://shopify/Product/15497524806017	Ausführung	2
