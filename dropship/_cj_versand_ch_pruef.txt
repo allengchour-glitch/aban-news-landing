@@ -19700,3 +19700,5 @@ dtx-smartwatch-1-78-hd-sport-alarm-356160	1370941663236722688	6	7.55	ok	landesei
 smart-armband-fur-herzfrequenz-und-sport-065024	1370932855324151808	7	6.64	ok	landeseite
 lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 lederarmband-im-literatur-stil-fur-samsung-s3-947392	1368805755024707584	16	5.02	ok	landeseite
+r5-sportuhr-mit-herzfrequenz-532032	1368097294360121344	7	6.64	ok	landeseite
+smart-armband-fur-sport-und-gesundheit-393664	1366934625246646272	7	6.82	ok	landeseite
