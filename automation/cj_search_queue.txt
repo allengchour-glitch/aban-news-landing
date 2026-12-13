@@ -820,7 +820,7 @@
 #ohne-treffer 2026-11-25 search:table runner christmas
 #done search:felt christmas ornaments
 # 13.12.2026 Betreiber «elektronik cj grind und mehr auf webseite anzeigen» — Elektronik zuerst (keine Drohnen/Powerbanks: keine CH-Linie)
-search:wireless earbuds bluetooth
+#done search:wireless earbuds bluetooth
 search:bone conduction headphones
 search:open ear headphones
 search:bluetooth speaker portable

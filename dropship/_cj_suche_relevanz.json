@@ -61,7 +61,9 @@
   "ohne_treffer": 56
  },
  "2026-12-13": {
-  "suchen": 2,
-  "irrelevant": 10
+  "suchen": 4,
+  "irrelevant": 28,
+  "relevant": 2,
+  "angelegt": 1
  }
 }
