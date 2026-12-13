@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-11T01:00:05Z",
- "aktiv": 60832,
- "ausreisser": 41,
- "neu_24h": 3,
- "auswahl_offen": 1,
+ "stand": "2026-12-13T12:42:19Z",
+ "aktiv": 62407,
+ "ausreisser": 43,
+ "neu_24h": 1,
+ "auswahl_offen": 2,
  "regel": {
   "min_preis": 100.0,
   "faktor": 8.0,
@@ -18,12 +18,14 @@
   "verstellbare-zement-hantel-mit-gummibeschichtu-285440",
   "kinder-elektro-feuerwehrauto-fga41607",
   "lostrommel-plexiglas-fga60552",
+  "faltbares-solarpanel-100-300-w-fur-outdoor-614900",
   "gewichtssack-fur-krafttraining-10-kg-841344",
   "grosser-tragbarer-grill-fur-draussen-620700",
   "gusseiserne-kettlebell-4-24-kg-866816",
   "bucherregal-aus-schmiedeeisen-standregal-624000",
   "holzkohle-grill-fur-draussen-611100",
   "regenfestes-campingzelt-automatisch-aufstellba-331904",
+  "wandbild-mit-3d-sandstein-relief-40-x-80-cm-623400",
   "katzenhaus-mit-integrierter-katzentoilette-601200",
   "seagate-exos-enterprise-helium-festplatte-10-t-890240",
   "gummierte-kurzhantel-mit-stange-978112",
@@ -55,7 +57,7 @@
  ],
  "variantenverhaeltnis": {
   "produkte": 1513,
-  "varianten": 7479,
+  "varianten": 7484,
   "max": 135.5,
   "handles": [
    "holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400",
@@ -67,7 +69,6 @@
    "etikettendrucker-mini-3c80f3",
    "trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400",
    "manuelle-kartoffelschneidemaschine-611700",
-   "led-sensor-lichtleiste-5e2d3d",
    "sofa-bezug-mit-textur-muster-600500",
    "besteck-set-aus-edelstahl-western-stil-317696",
    "windseil-licht-10-2-1-5-cm-626700",
@@ -157,7 +158,8 @@
    "faltbare-babybadewanne-mit-temperaturanzeige-458112",
    "gestreifter-flanell-kissenbezug-162752",
    "titanstahl-halskette-mit-rundem-anhanger-636400",
-   "fahrradhelm-fur-herren-360576"
+   "fahrradhelm-fur-herren-360576",
+   "schwarze-aluminium-schalter-fur-schrankturen-026240"
   ]
  }
 }

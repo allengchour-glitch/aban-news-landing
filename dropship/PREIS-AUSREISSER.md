@@ -1,6 +1,6 @@
-# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-11T01:00:05Z
+# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-13T12:42:19Z
 
-Aktiv gemessen: **60832** · Treffer nach Regel: **41** (davon neu in 24 h: 3, Tag auswahl-offen: 1).
+Aktiv gemessen: **62407** · Treffer nach Regel: **43** (davon neu in 24 h: 1, Tag auswahl-offen: 2).
 
 Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 30 Produkten); ohne Median ab CHF 250. Ursache und Herleitung im Kopf von `automation/preis_ausreisser_wache.py`. **Messwerte, kein Urteil** — echt teure Nischenware steht hier mit.
 
@@ -13,12 +13,14 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 689.90 | 690–1320 | 499.8 | 23.1 | Sport & Outdoor | nein | [Verstellbare Zement-Hantel mit Gummibeschichtung](https://luxestyle.ch/products/verstellbare-zement-hantel-mit-gummibeschichtu-285440) |
 | 724.90 | 725–725 | 588.6 | 22.7 | Spielzeug & Spiele | nein | [Kinder Elektro Feuerwehrauto](https://luxestyle.ch/products/kinder-elektro-feuerwehrauto-fga41607) |
 | 530.90 | 531–531 | 430.78 | 21.3 | Haushalt & Wohnen | nein | [Lostrommel/Plexiglas](https://luxestyle.ch/products/lostrommel-plexiglas-fga60552) |
-| 585.90 | 586–593 | 429.83 | 19.6 | Sport & Outdoor | ja | [Gewichtssack für Krafttraining · 10 kg](https://luxestyle.ch/products/gewichtssack-fur-krafttraining-10-kg-841344) |
-| 519.90 | 520–520 | 377.9 | 17.4 | Küche & Bar | nein | [Grosser tragbarer Grill für draussen](https://luxestyle.ch/products/grosser-tragbarer-grill-fur-draussen-620700) |
+| 534.90 | 535–535 | 388.97 | 19.9 | Elektronik | ja | [Faltbares Solarpanel 100–300 W für Outdoor](https://luxestyle.ch/products/faltbares-solarpanel-100-300-w-fur-outdoor-614900) |
+| 585.90 | 586–593 | 429.83 | 19.6 | Sport & Outdoor | nein | [Gewichtssack für Krafttraining · 10 kg](https://luxestyle.ch/products/gewichtssack-fur-krafttraining-10-kg-841344) |
+| 519.90 | 520–600 | 436.0 | 17.4 | Küche & Bar | nein | [Grosser tragbarer Grill für draussen](https://luxestyle.ch/products/grosser-tragbarer-grill-fur-draussen-620700) |
 | 491.90 | 492–521 | 358.08 | 16.5 | Sport & Outdoor | nein | [Gusseiserne Kettlebell 4-24 kg](https://luxestyle.ch/products/gusseiserne-kettlebell-4-24-kg-866816) |
-| 401.90 | 402–402 | 294.03 | 15.5 | Aufbewahrung & Organizer | nein | [Bücherregal aus Schmiedeeisen – Standregal](https://luxestyle.ch/products/bucherregal-aus-schmiedeeisen-standregal-624000) |
+| 401.90 | 402–402 | 294.03 | 15.5 | Aufbewahrung & Organizer | ja | [Bücherregal aus Schmiedeeisen – Standregal](https://luxestyle.ch/products/bucherregal-aus-schmiedeeisen-standregal-624000) |
 | 460.90 | 461–461 | 335.93 | 15.4 | Küche & Bar | nein | [Holzkohle-Grill für draussen](https://luxestyle.ch/products/holzkohle-grill-fur-draussen-611100) |
 | 433.90 | 434–434 | 316.22 | 14.5 | Sport & Outdoor | nein | [Regenfestes Campingzelt, automatisch aufstellbar](https://luxestyle.ch/products/regenfestes-campingzelt-automatisch-aufstellba-331904) |
+| 321.90 | 322–322 | 236.57 | 14.1 | Basteln & DIY | nein | [Wandbild mit 3D-Sandstein-Relief · 40 x 80 cm](https://luxestyle.ch/products/wandbild-mit-3d-sandstein-relief-40-x-80-cm-623400) |
 | 332.90 | 333–347 | 245.38 | 13.9 | Haustierbedarf | nein | [Katzenhaus mit integrierter Katzentoilette](https://luxestyle.ch/products/katzenhaus-mit-integrierter-katzentoilette-601200) |
 | 334.90 | 335–335 | 271.17 | 12.4 | Elektronik | nein | [Seagate Exos Enterprise Helium Festplatte 10 TB](https://luxestyle.ch/products/seagate-exos-enterprise-helium-festplatte-10-t-890240) |
 | 363.90 | 364–503 | 267.5 | 12.2 | Sport & Outdoor | nein | [Gummierte Kurzhantel mit Stange](https://luxestyle.ch/products/gummierte-kurzhantel-mit-stange-978112) |
@@ -50,7 +52,7 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 
 ## Varianten über 3× Einkaufspreis
 
-**1513** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt (zusammen 7479 Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: `SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten nimmt das Heilwerkzeug bewusst aus.
+**1513** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt (zusammen 7484 Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: `SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten nimmt das Heilwerkzeug bewusst aus.
 
 | höchstes Verhältnis | Varianten über 3× / alle | Preis | EK | Titel |
 |---|---|---|---|---|
@@ -63,7 +65,6 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 16.2× | 18 / 36 | 124.90 | 7.72 | [Etikettendrucker Mini](https://luxestyle.ch/products/etikettendrucker-mini-3c80f3) |
 | 13.1× | 5 / 10 | 99.90 | 7.61 | [Trinkwasserfilter 14 L/h – 8-Lagen-Aktivkohle](https://luxestyle.ch/products/trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400) |
 | 13.1× | 2 / 5 | 129.90 | 9.88 | [Manuelle Kartoffelschneidemaschine](https://luxestyle.ch/products/manuelle-kartoffelschneidemaschine-611700) |
-| 11.6× | 3 / 20 | 88.90 | 7.66 | [LED Sensor-Lichtleiste](https://luxestyle.ch/products/led-sensor-lichtleiste-5e2d3d) |
 | 10.7× | 4 / 16 | 84.90 | 7.93 | [Sofa-Bezug mit Textur-Muster](https://luxestyle.ch/products/sofa-bezug-mit-textur-muster-600500) |
 | 10.3× | 7 / 10 | 104.90 | 10.18 | [Besteck-Set aus Edelstahl – Western-Stil](https://luxestyle.ch/products/besteck-set-aus-edelstahl-western-stil-317696) |
 | 9.9× | 1 / 2 | 97.90 | 9.92 | [Windseil-Licht 10×2×1,5 cm](https://luxestyle.ch/products/windseil-licht-10-2-1-5-cm-626700) |
@@ -94,3 +95,4 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 5.9× | 4 / 4 | 59.90 | 10.18 | [Boho-Jacke «Fiore» · Blüten-Stickerei, Bindeband](https://luxestyle.ch/products/boho-jacke-fiore-bluten-stickerei-bindeband) |
 | 5.9× | 3 / 4 | 35.90 | 6.05 | [Möbelgriff mit transparentem Kristall](https://luxestyle.ch/products/mobelgriff-mit-transparentem-kristall-cc3663) |
 | 5.9× | 1 / 10 | 41.90 | 7.07 | [Automatischer Trinkbrunnen für Katze 2,8 L](https://luxestyle.ch/products/automatischer-trinkbrunnen-fur-katze-2-8-l-2c31fc) |
+| 5.8× | 6 / 7 | 31.90 | 5.54 | [Stahl-Nagelfeile zum Entfernen von Nagelschmutz](https://luxestyle.ch/products/stahl-nagelfeile-zum-entfernen-von-nagelschmut-788e41) |
