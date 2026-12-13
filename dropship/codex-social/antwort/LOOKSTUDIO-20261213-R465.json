@@ -1,0 +1,107 @@
+{
+  "run": "R465",
+  "asOf": "2026-12-13T21:35:37+01:00",
+  "previous": "R464",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "77ddcdb59ad783f8534b1fb6b848544d565b4b71",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Der Mixer kombiniert bis zu drei bereits geladene Kollektionen pro Bereich und entfernt doppelte Artikel. Fotos, Grössen, Einzelpreise und Summe im selben Dialog. Separate Schaltflächen zum Weiterkombinieren und für den Warenkorb.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-filter.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-filter.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit-shop.css": "c800a1cf477afb597f2ef4bec80ffd2c4ab6caa2fb00cd8daeb7c66ae9a3b115",
+    "assets/lx-outfit-shop.js": "ec60eae242ac4b5f998b3313c9ab45f9785da70eddc7d61cc9453718e80c7e15",
+    "assets/lx-outfit.js": "fc11dbac1e6c747a22763a11016511d79aa63e9f64f2bd0e8522124d9eed2c8a",
+    "assets/lx-outfit-filter.js": "83d33211eff548c55bbd5e5775d8b3cf4b661742f79764b4176c03a9e1e3fd10"
+  },
+  "checks": {
+    "htmlSHA256": "21246046208c0642fd5dfbdec0b5b77323e0f06bd4d44e8f8a5113c473a6015e",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "viewports": [
+      "320x568",
+      "390x844"
+    ],
+    "themeSample": 93,
+    "themeCounter": "93+",
+    "directPickerHTML": [
+      {
+        "name": "ready",
+        "templates": 3,
+        "items": 35,
+        "unique": 38,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "full",
+        "templates": 3,
+        "items": 35,
+        "unique": 38,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "damen-t-shirts",
+        "templates": 3,
+        "items": 70,
+        "unique": 73,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "damen-pullover",
+        "templates": 3,
+        "items": 92,
+        "unique": 95,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      }
+    ],
+    "choice": {
+      "handle": "wollpullover-mit-hohlgewebtem-design-635000",
+      "id": "67814772736391",
+      "price": "27.9",
+      "detail": "Raw Velvet Reis / M · CHF 27.90"
+    },
+    "amount": "CHF 50.80",
+    "publicQueryCount": 4,
+    "templates": 31,
+    "variants": 113,
+    "tests": {
+      "cartUnit": 29,
+      "simulatedCart": 10,
+      "mobileSizeFlows": 16,
+      "mixedCategories": 12,
+      "offlineThreeCollections": 4
+    },
+    "notes": "Zwei Grössen gewählt und 2XL statt M bei der Bluse geprüft. Summe CHF 40.80 auf CHF 41.80. Drei eingebettete Kategorien mit Überschneidungen ergeben im Offline-Test sieben eindeutige Shopartikel ohne zusätzliche Anfragen. Kein echter Warenkorbtest."
+  },
+  "shopifyPreview": "Mobile Shopify-Vorschau mit 390 px. DE zeigt sofort 93+ Damenoberteile, FR zeigt beide Grössengruppen und die gesperrte Warenkorbtaste. Prüfcode entfernt. Neun Dateihashes bestätigt. Seite verborgen.",
+  "limits": "Stichprobe. 93+ ist die geladene Auswahl. Separate HTML-Vorschau mit schrittweiser Abfrage über die öffentliche Storefront, Internet für weitere Artikel erforderlich. Einzelne FR-Titel noch deutsch. Keine Theme-Veröffentlichung.",
+  "next": "Vor Veröffentlichung alle 22 vorgemerkten Theme-Dateien einschliesslich der Produktseiten prüfen und die Freigabe einholen. Anschliessend Sichtbarkeit und echten Warenkorb in DE/FR separat verifizieren."
+}
