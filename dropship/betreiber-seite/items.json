@@ -1,10 +1,33 @@
 {
- "stand": "13.12.2026 ~17:45 UTC",
+ "stand": "13.12.2026 ~21:10 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
-   "hinweis": "Heute: CJ-Preisdifferenz (erledigt, versandt), Index-Links, Werbebudget freigeben, Mail an Lukas senden.",
+   "hinweis": "Heute: Uhren-Werbung stoppen, Preis-Untergrenze entscheiden.",
    "items": [
+    {
+     "id": "uhren_werbung_stopp",
+     "titel": "Uhren-Werbung jetzt stoppen (Google + Microsoft)",
+     "dauer": "2 Min.",
+     "art": "entscheid",
+     "warum": "30 Tage: rund 70 bezahlte Uhren-Besuche, 2 Warenkörbe, 0 Käufe; heute 17 Besuche, alle sofort weg. Das Geld bringt nichts.",
+     "schritte": [
+      "Im Chat «ja Uhren stoppen» schreiben — die Sitzung pausiert beide Kampagnen selbst.",
+      "Oder selbst: ads.google.com → Kampagnen → «Uhren-Test 1205» → Pausieren; ads.microsoft.com → «Uhren CH - Test 1205» → Pausieren."
+     ],
+     "danach": "Die Sitzung liest den Status beider Kampagnen zurück (PAUSED)."
+    },
+    {
+     "id": "mindestgewinn_freigabe",
+     "titel": "Preis-Untergrenze (Einkauf + CHF 8) wieder einschalten?",
+     "dauer": "1 Min.",
+     "art": "entscheid",
+     "warum": "Die Regel «mindestens CHF 8 Gewinn pro Stück» war seit Wochen eingefroren, weil der Lieferant Einkaufspreise erhöht hat. Repariert würde sie rund 100'000 Varianten um im Schnitt CHF 2.65 anheben (nie mehr als ×1.6, Streichpreise und Druckware ausgenommen). Mehr Marge je Verkauf, aber etwas höhere Preise. Bis zu deinem Wort ist sie angehalten.",
+     "schritte": [
+      "Im Chat «Preisregel ja» (einschalten) oder «Preisregel nein» (aus lassen) schreiben."
+     ],
+     "danach": "Bei «ja»: zuerst Stichprobe 200 Varianten, Rücklesen, dann täglich; Rückweg vorhanden."
+    },
     {
      "id": "index_heute",
      "dynamisch": "index",
@@ -37,6 +60,39 @@
    "titel": "Danach (zusammen etwa 13 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
+    {
+     "id": "druck_lieferzeit_9",
+     "titel": "Druckware: Lieferzeit-Grenze von 7 auf 9 Tage?",
+     "dauer": "1 Min.",
+     "art": "entscheid",
+     "warum": "Printful liefert in die Schweiz jetzt 6–9 Tage. Mit der Grenze 7 sind alle 245 Druck-Varianten aus dem Druck-Versandprofil gefallen und rechnen den falschen Versand. Mit 9 kämen alle 245 zurück.",
+     "schritte": [
+      "Im Chat «Druck 9 Tage ja» schreiben."
+     ],
+     "danach": "Die Sitzung füllt das Profil (mit neuer Bremse) und prüft die Kasse."
+    },
+    {
+     "id": "google_kauf_messung",
+     "titel": "Google Ads: Käufe messen lassen",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Google zählt 0 Käufe, Shopify 14 in 30 Tagen. Ohne Kaufmessung kann Google nicht lernen, welche Klicks kaufen.",
+     "schritte": [
+      "Shopify-Admin → Apps → «Google & YouTube» → Einstellungen → Conversion-Tracking → «Verbinden/Aktivieren» (nur diesen einen Weg)."
+     ],
+     "danach": "Die Sitzung prüft in Google Ads, ob die Aktion «Kauf» Daten bekommt."
+    },
+    {
+     "id": "tiktok_bio_link",
+     "titel": "TikTok: Shop-Link ins Profil",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "warum": "Im TikTok-Profil fehlt der Link zum Shop; Social bringt deshalb 0 Warenkörbe.",
+     "schritte": [
+      "TikTok-App → Profil → Profil bearbeiten → Website: luxestyle.ch/tt → Speichern."
+     ],
+     "danach": "Die Sitzung prüft das Profil."
+    },
     {
      "id": "microsoft_freigeben",
      "titel": "Microsoft: Konto für Messung freigeben + Gratis-Einträge an",

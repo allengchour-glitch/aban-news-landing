@@ -1149,3 +1149,63 @@
 #done search:checkered tote bag women
 #done search:beaded waist chain
 #ohne-treffer 2026-12-08 search:satin sleep set women
+# 2026-12-13 SUCHQUEUE-NACHFÜLLEN queue_saison_1312.json: 59 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
+search:new year party decorations
+search:happy new year banner
+search:gold foil fringe curtain
+search:champagne glasses set
+search:disco ball decoration
+search:number foil balloon gold
+search:sequin party dress women
+search:glitter party top women
+search:new year party hats
+search:confetti balloon set
+search:champagne ice bucket
+search:sequin clutch bag
+search:couple bracelets set
+search:eternal rose gift box
+search:rose bear gift box
+search:heart earrings women
+search:red satin pajama set
+search:led heart night light
+search:love heart photo frame
+search:romantic led candle set
+search:heart charm bracelet
+search:thermal socks women
+search:wool scarf women
+search:touchscreen winter gloves
+search:snow boots women
+search:winter ear muffs
+search:car ice scraper
+search:fleece lined hoodie women
+search:chunky knit cardigan women
+search:plush bathrobe women
+search:faux fur coat women
+search:striped knit sweater women
+search:plaid wool coat women
+search:tartan pleated skirt
+search:body waist chain gold
+search:satin lace cami top
+search:seamless shapewear bodysuit
+search:crossbody phone bag women
+search:knit beanie hat women
+search:plaid scarf women
+search:rotating spice rack
+search:dog lick mat
+search:knee pillow side sleeper
+search:mini portable projector
+search:electric neck massager
+search:hotel down alternative pillow
+search:wearable hoodie blanket
+search:electric milk frother
+search:mini electric chopper
+search:magnetic car phone holder
+search:car vent phone mount
+search:wooden serving tray
+search:tiered cake stand
+search:abstract canvas wall art
+search:car detailing brush set
+search:family board game
+search:ceramic flower vase
+search:hanging closet organizer
+search:foldable wardrobe storage box
