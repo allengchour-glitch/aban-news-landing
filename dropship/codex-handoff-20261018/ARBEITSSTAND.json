@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 465,
-  "updatedAt": "2026-12-13T20:35:37Z",
+  "revision": 466,
+  "updatedAt": "2026-12-13T20:49:12Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92140,5 +92140,37 @@
     "maxPieces": 5,
     "metricoolWrite": false,
     "next": "Vor Veröffentlichung alle 22 vorgemerkten Theme-Dateien einschliesslich der Produktseiten prüfen und die Freigabe einholen. Anschliessend Sichtbarkeit und echten Warenkorb in DE/FR separat verifizieren."
+  },
+  "addendum466": {
+    "run": "R466",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T20:49:12Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/7bd153f529af190f797ee200102cab78c5207874/dropship/codex-social/antwort/WEITERSTYLEN-20261213-R466.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "c928dabb40ab3c3141ef37f5f73d2a7a40325822",
+    "themePublished": false,
+    "supplierTab": false,
+    "maxEmbeddedCategories": 3,
+    "extrasSample": 51,
+    "partialSize": true,
+    "keepMix": true,
+    "filterTests": 20,
+    "htmlTopSample": [
+      38,
+      73,
+      95
+    ],
+    "sizeReview": true,
+    "simulatedCartScenarios": 10,
+    "cartWrite": false,
+    "maxPieces": 5,
+    "metricoolWrite": false,
+    "next": "Shopify verlangt die ausdrückliche Zustimmung vor der Veröffentlichung von «LuxeStyle – Startseite 21.11.2026». Bei Freigabe Live-Abgleich wiederholen, Theme veröffentlichen, öffentliche Sichtbarkeit der Helferseite und Einstiegspunkte DE/FR separat prüfen."
   }
 }

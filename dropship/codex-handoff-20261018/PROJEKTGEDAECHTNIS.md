@@ -1,3 +1,7 @@
+# R466 · Mix behalten, mehr Extras und gezieltere Filter, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/7bd153f529af190f797ee200102cab78c5207874/dropship/codex-social/antwort/WEITERSTYLEN-20261213-R466.json). Geänderten Mix auf der Seite behalten, weiter kombinieren oder verwerfen. «Zum Look» übernimmt auch eine einzelne Grösse ohne Kauf. Passende Extras direkt aus eingebetteten Kategorien. Bei vollständig geprüften leeren Filterseiten höchstens zwei weitere Seiten lesen. Seite verborgen. Shopify verlangt die ausdrückliche Zustimmung vor der Veröffentlichung von «LuxeStyle – Startseite 21.11.2026». Bei Freigabe Live-Abgleich wiederholen, Theme veröffentlichen, öffentliche Sichtbarkeit der Helferseite und Einstiegspunkte DE/FR separat prüfen.
+
 # R465 · Mehr Auswahl beim Öffnen und gemeinsame Grössenprüfung, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/002670a83da0cd0b82670577e3df9fe9a965752d/dropship/codex-social/antwort/LOOKSTUDIO-20261213-R465.json). Der Mixer kombiniert bis zu drei bereits geladene Kollektionen pro Bereich und entfernt doppelte Artikel. Fotos, Grössen, Einzelpreise und Summe im selben Dialog. Separate Schaltflächen zum Weiterkombinieren und für den Warenkorb. Seite verborgen. Vor Veröffentlichung alle 22 vorgemerkten Theme-Dateien einschliesslich der Produktseiten prüfen und die Freigabe einholen. Anschliessend Sichtbarkeit und echten Warenkorb in DE/FR separat verifizieren.

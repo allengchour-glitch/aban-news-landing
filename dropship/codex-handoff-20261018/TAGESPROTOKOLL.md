@@ -5285,3 +5285,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Handytest | DE und FR bei 320 und 390 px geprüft. Preise und Grössen geändert, Warenkorb simuliert. | 2XL erhöht die Beispielauswahl von CHF 40.80 auf CHF 41.80. Keine Bestellung und keine Veröffentlichung. |
 
 [LUXESTYLE_R465_LOOKSTUDIO_20261213]
+
+### 21.49 Uhr Zürich · R466 · Mix behalten, mehr Extras und gezieltere Filter
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Outfit-Helfer | [Mix behalten und mehr Extras](https://github.com/allengchour-glitch/aban-news-landing/blob/7bd153f529af190f797ee200102cab78c5207874/dropship/codex-social/antwort/WEITERSTYLEN-20261213-R466.json) bei 320 und 390 px geprüft. | DE zeigt 51+ Extras beim Öffnen. In FR zeigt «Garder cette tenue ?» beide Artikel und CHF 43.80. Diagnosecode entfernt. Vier Änderungen im Shopify-Entwurf gespeichert und alle 22 Dateihashes geprüft. Seite verborgen. |
+| Suche und Theme | Treffer auf Seite zwei und drei, unvollständige Antworten und Fehler getestet. Entwurf mit Live-Shop abgeglichen. | 20 Filterfälle bestanden. 16 Dateien zum Helfer, fünf unverändert und eine mit zwei separaten Kaufhinweisen. Freigabe für die Veröffentlichung offen. |
+
+[LUXESTYLE_R466_WEITERSTYLEN_20261213]
