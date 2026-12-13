@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-13T22:22Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-13T23:20Z
 
-Aktive gescannt: 39 · ohne Kategorie: 39 · heute gesetzt: 28 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 3 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,7 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- nachtlicht-mit-simuliertem-sonnenaufgang-und-n-a55b66 · Beleuchtung → Home & Garden > Lighting
-- ufo-sternenhimmel-projektor-nachtlicht-8a4762 · Beleuchtung → Home & Garden > Lighting
-- delfin-nachtlicht-mit-farbwechsel-171648 · Beleuchtung → Home & Garden > Lighting
-- kleine-nachtlicht-entenlampe-mit-finger-design-614600 · Beleuchtung → Home & Garden > Lighting
-- 3d-gedruckte-mondlampe-galaxy-mondlicht-bcaf6b · Beleuchtung → Home & Garden > Lighting
+- antikgrune-kristallfedernbrosche-012160 · Schmuck → Apparel & Accessories > Jewelry
+- brosche-mit-goldplattiertem-vogel-mosaik-422400 · Schmuck → Apparel & Accessories > Jewelry
+- wasserbestandige-kopfhorer-mit-10m-reichweite-620300 · Elektronik → Electronics
 

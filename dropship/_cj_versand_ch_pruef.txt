@@ -19876,3 +19876,5 @@ kabelloses-ansteckmikrofon-mit-bluetooth-rausc-880320	1602951395655823360	7	7.19
 kabelloses-handmikrofon-fur-gesang-und-sprache-942016	1602929041097633792	16	7.84	ok	landeseite
 usb-gaming-mikrofon-fur-laptop-067456	1601444758105370624	16	9.47	ok	landeseite
 usb-kondensatormikrofon-fur-mobile-pc-559424	1600802437491863552	16	12.10	ok	landeseite
+dm30-gaming-mikrofon-fur-esports-590784	1600783083937214464	16	18.09	ok	landeseite
+schutzhulle-fur-nintendo-switch-03e496	09C61813-400E-4AD7-A44C-0BDAE4602CB9	16	5.12	ok	landeseite
