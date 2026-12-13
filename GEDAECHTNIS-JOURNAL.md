@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 💍 Neuer Lieferant GALLAY / schmuckzone.de (Betreiber «schmuckzone mail gekommen, erledige merke das alles»)
+Konto angelegt (Vorkasse), Zugang steht nur in der Registrierungsmail (Zoho, 13.12.) + /tmp/schmuckzone_env.sh. CH-Dropshipping: NUR Modeschmuck (kein Gold/Silber, Zoll), Warenpost Int. Premium EUR 6.60 bis EUR 30 Warenwert, sonst DHL EUR 24; Einfuhrabgaben trägt die Kundin; Modeschmuck ohne Rücknahme; Vorkasse je Bestellung (Bank = Betreiber). Volltext dropship/LIEFERANT-SCHMUCKZONE-1312.md. Kein Import ohne Betreiber-Wort. Ebenfalls 13.12.: Konto bei Shirtee.Cloud (POD) angelegt, wartet auf E-Mail-Bestätigung.
+
 ## 2026-12-13 🎯 Ursache 0 Käufe in Google Ads gefunden (Betreiber-Screenshots 22:00 UTC)
 Shopify-App «Google & YouTube» → Conversion measurement «On», aber Tabelle Shopify-Ereignisse → Ziel überall «–»: «Direktkauf abgeschlossen» war keinem Google-Ads-Ziel zugeordnet. Ads-Konto 7198263241 hat nur Aktion «Kauf» (WEBPAGE, primär, 0 Conversions 30 T). Betreiber soll Stift → Ziel «Kauf» setzen. Nachmessen 14.12. per GAQL (metrics.all_conversions).
 

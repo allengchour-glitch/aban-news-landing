@@ -466,6 +466,9 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-13 · 💍 **Lieferant GALLAY/schmuckzone.de registriert: CH nur Modeschmuck (kein Gold/Silber), Warenpost EUR 6.60 bis EUR 30, Vorkasse je Bestellung, keine Rücknahme Modeschmuck; Zugang nur in der Zoho-Mail. Kein Import ohne Betreiber-Wort.** `dropship/LIEFERANT-SCHMUCKZONE-1312.md`
+- 2026-12-13 · 🎯 **0 Käufe in Google Ads: In der Shopify-App «Google & YouTube» war «Direktkauf abgeschlossen» keinem Ziel zugeordnet (Ziel «–»). Betreiber setzt Ziel «Kauf»; Nachprüfung 14.12. 12:00 UTC.**
+
 - 12.12.2026 · Codex ab 16.58 Uhr. Beide SEO-Felder gemeinsam schreiben, zwei Merchant-Bilder korrigiert. [Protokoll](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md#kostenlose-einträge-und-kaufweg-am-12122026)
 - 12.12.2026 · Codex prüfte 15.11–15.34 Uhr den Vorlauf und ergänzte Printful-Beispiele. [Beleg](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md#metricool-und-printful-am-12122026)
 
