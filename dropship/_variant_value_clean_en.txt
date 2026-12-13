@@ -26347,3 +26347,7 @@ gid://shopify/Product/15479485432193	Menge	gid://shopify/ProductOptionValue/6017
 gid://shopify/Product/15479485432193	Menge	gid://shopify/ProductOptionValue/60172228264327	2PCS	2 Stück	2026-12-12T19:09Z
 gid://shopify/Product/15497524806017	Ausführung	gid://shopify/ProductOptionValue/60158631739783	ES074D Sternförmig Blau	Sternförmig Blau	2026-12-13T00:26Z
 gid://shopify/Product/15497524806017	Ausführung	gid://shopify/ProductOptionValue/60158631772551	Set1	Set 1	2026-12-13T00:26Z
+gid://shopify/Product/16741615042951	Grösse	gid://shopify/ProductOptionValue/60172287377799	Red Black	Rot-Schwarz	2026-12-13T05:49Z
+gid://shopify/Product/16741615042951	Grösse	gid://shopify/ProductOptionValue/60172287410567	White And Purple	Weiss-Lila	2026-12-13T05:49Z
+gid://shopify/Product/16741615042951	Grösse	gid://shopify/ProductOptionValue/60172287443335	White And Red	Weiss-Rot	2026-12-13T05:49Z
+gid://shopify/Product/16741615042951	Grösse	gid://shopify/ProductOptionValue/60172287476103	White Blue	Weiss-Blau	2026-12-13T05:49Z
