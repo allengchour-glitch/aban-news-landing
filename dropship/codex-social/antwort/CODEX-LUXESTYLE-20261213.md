@@ -97,3 +97,13 @@
 - LIVE · Nach dem Ja zu R447 die acht veralteten FR-Texte in Damen, Herren, Wohnen und Haustiere ersetzt. «Enfants & animaux» im FR-Haustiertext führte auf eine reine Kinderseite. Diesen Verweis entfernt, 17 verbleibende Textziele geprüft. DE und Indexierungsregeln unverändert.
 - LIVE · Für Blumenkleid, Karobluse, Acryl-Beistelltisch und Kratzsäule 28 fehlende FR-Felder ergänzt. Titel, Beschreibung, SEO und je ein Bildtext sowie insgesamt acht Optionsnamen und Farbwerte. Die aufgerufenen Varianten zeigten den geprüften CHF-Preis und einen aktiven Warenkorbknopf. Acht FR-Seiten einmal je Breite von 320, 390, 768 und 1280 px mit geladenen Styles lokal kontrolliert.
 - OFFEN · Fotozuordnung für 12 Kleid- und 25 Blusenvarianten und zwei deutsche Farbnamen des Sportshirts zur Freigabe vorbereitet. Rot beim Kleid ausgenommen. Stoffeinheit 15470075576705 und Material der Kratzsäule nicht gesichert. Keine Varianten- oder Bildzuordnung, keine Theme-, Konto-, Preis- oder Rabattänderung.
+
+## R449 · 13.12.2026 um 15.36 Uhr Zürich, französische Produktauswahl
+
+[Produktlinks, Messwerte und unveröffentlichter Liquid-Diff](PRODUKTAUSWAHL-FR-20261213-R449.json)
+
+- LIVE · Sieben Taschenangebote aus R446 sowie die schwarze Jeans, die Astronautenlampe und den Plüschdino ergänzt. 177 fehlende FR-Felder mit 85 Bildtexten, 49 Auswahlbezeichnungen und 43 Produktfeldern. 55 Varianten, zehn ausgewählte Kaufwege in DE und FR und vier weitere FR-Karten geprüft. Die sieben bisherigen FR-Titel, alle Preise und die Indexierung blieben erhalten.
+- TEST · Acht Wechsel mit Theme-Skripten und Shopantworten lieferten die richtige Varianten-ID und den Preis. Viermal blieb die Tabelle beim früheren Gewicht. Beim grünen Organizer XL standen dort weiter 170 g, der direkte Aufruf zeigte 470 g. Keine Testbestellung. Die Werte belegen kein Nettogewicht.
+- ENTWURF · In templates/product.json bei lux_spezifikationen den Rückgriff auf v.weight für acht Artikel auslassen und französische Resttexte korrigieren. Lokaler Test mit 110 Kombinationen und sechs Kontrollen. Keine Theme-Änderung. Vor jeder Übernahme den Originalblock neu vergleichen und eine unveröffentlichte Kopie prüfen.
+- PLAN · [Outfit-Helfer](CODEX-OUTFIT-HELFER-PLAN-20261213.md) gemäss Auftrag vom 13.12. Eigene DE/FR-Seite ohne Kundenfotos oder zusätzliches App-Abo empfohlen. Kein Bau und keine Aktivierung.
+- OFFEN · Bestätigung zum Kürzen dreier FR-Gewichtstexte und die Anfrage aus R448 stehen noch aus. Keine Stückzahl aus den Set-Fotos ableiten. Keine Änderungen an Werbekonten, Feed, Versand oder Publikationsplan.
