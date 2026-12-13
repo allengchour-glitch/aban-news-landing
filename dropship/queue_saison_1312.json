@@ -1,0 +1,509 @@
+{
+ "quelle": "queue_saison_1312 (13.12.2026, Plan-Punkt «Silvester + CJ-Suchqueue»): Silvester, Valentinstag 2027, Winter, Hype-Themen, dünne Kollektionen — gelesen von queue_auffuellen.py und vom Block SUCHQUEUE-NACHFÜLLEN in fixer_keepalive.sh",
+ "liste": [
+  {
+   "term": "new year party decorations",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "happy new year banner",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "gold foil fringe curtain",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "champagne glasses set",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "disco ball decoration",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "number foil balloon gold",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "sequin party dress women",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "glitter party top women",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "new year party hats",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "confetti balloon set",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "champagne ice bucket",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "sequin clutch bag",
+   "kategorie": "silvester",
+   "frist": "2026-12-18",
+   "prio": 1,
+   "grund": "Kollektion silvester-neujahr 0 Produkte (13.12.); Bestand mit Kern-Wort Silvester/Neujahr = 1; CJ CN→CH 7–10 T → Import bis 18.12. für Lieferung vor 31.12."
+  },
+  {
+   "term": "couple bracelets set",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "heart pendant necklace",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "eternal rose gift box",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "rose bear gift box",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "heart shaped jewelry box",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "couple keychain set",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "heart earrings women",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "red satin pajama set",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "led heart night light",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "love heart photo frame",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "romantic led candle set",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "heart charm bracelet",
+   "kategorie": "valentinstag",
+   "frist": "2027-01-20",
+   "prio": 1,
+   "grund": "Valentinstag 14.02.2027: Import bis ~20.01., damit Bilder/Texte/Kollektion vor dem Feb-Traffic stehen"
+  },
+  {
+   "term": "fleece lined leggings women",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "thermal socks women",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "sherpa slippers women",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "wool scarf women",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "touchscreen winter gloves",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "snow boots women",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "winter ear muffs",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "car windshield snow cover",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "car ice scraper",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "fleece lined hoodie women",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "chunky knit cardigan women",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "plush bathrobe women",
+   "kategorie": "winter",
+   "frist": "",
+   "prio": 2,
+   "grund": "Winter-Sortiment Dez–Feb (kein Heizakku: CH-Linie fraglich)"
+  },
+  {
+   "term": "faux fur coat women",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "wide leg jeans women",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "pearl drop earrings",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "striped knit sweater women",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "plaid wool coat women",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "tartan pleated skirt",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "body waist chain gold",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "satin lace cami top",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "seamless shapewear bodysuit",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "crossbody phone bag women",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "knit beanie hat women",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "plaid scarf women",
+   "kategorie": "hype-mode",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN (QUELLE 08.12./02.12.): Kunstfell, Wide-Leg-Jeans, Perlen-Ohrringe, Streifenpullover, Karo/Plaid, Taillenkette, Satin-Top, Shapewear, Handy-Umhängetasche"
+  },
+  {
+   "term": "rotating spice rack",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "dog lick mat",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "knee pillow side sleeper",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "mini portable projector",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "sunset lamp projector",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "heatless curling rod",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "electric neck massager",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "galaxy star projector",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "mini waffle maker",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "hotel down alternative pillow",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "candle warmer lamp",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "wearable hoodie blanket",
+   "kategorie": "hype-wohnen",
+   "frist": "",
+   "prio": 2,
+   "grund": "Hype-Themen hype_kuratieren.py THEMEN: Gewürzregal, Schleckmatte, Stützkissen, Mini-Beamer, Sunset-Lampe, Heatless Curls, Nackenmassage, Sternenhimmel-Projektor, Waffeleisen, Hotel-Kissen, Kerzenwärmer, Hoodie-Decke"
+  },
+  {
+   "term": "electric milk frother",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "mini electric chopper",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "magnetic car phone holder",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "car vent phone mount",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "wooden serving tray",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "tiered cake stand",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "abstract canvas wall art",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "car detailing brush set",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "family board game",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "ceramic flower vase",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "hanging closet organizer",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  },
+  {
+   "term": "foldable wardrobe storage box",
+   "kategorie": "duenne-kollektionen",
+   "frist": "",
+   "prio": 3,
+   "grund": "Kollektionen mit < 8 Produkten (gemessen 13.12.): kuechengeraete 1, auto-handy-laden 3, servieren 4, wandkunst 6, auto-reinigung 6, spielzeug-brettspiele 6, vasen 7, schrank-organizer 7"
+  }
+ ]
+}
