@@ -19773,3 +19773,11 @@ minimalistische-keilabsatz-sandalen-636000	2607060856121636700	16	12.07	ok	lande
 plateau-leder-zehensteg-sandalen-619100	2607060444271619800	16	14.22	ok	landeseite
 vibrierender-silikon-gesichtsreiniger-mit-warm-600400	2604300853001601000	7	7.08	ok	landeseite
 thermokamera-626600	2410130327371626800	16	5.85	ok	landeseite
+sternenprojektor-612000	2408230650431612200	7	20.78	ok	landeseite
+usb-weltraum-kapsel-sternenprojektor-624401	2408210503251624701	7	13.37	ok	landeseite
+hd-heimkino-projektor-fur-smart-home-612100	2407140957021612300	7	27.61	ok	landeseite
+smarter-hd-projektor-fur-zuhause-611900	2406220557451612100	7	18.17	ok	landeseite
+smarter-full-hd-heimkino-projektor-954944	1798586642383646720	3	52.87	ok	landeseite
+thermisches-stichheiler-gerat-092096	1798527124849172480	7	5.66	ok	landeseite
+mini-projektor-fur-smartphone-kabelgebunden-905920	1796074963485597696	7	10.27	ok	landeseite
+m100-mini-beamer-fur-zuhause-tragbar-174336	1794925955270586368	7	13.00	ok	landeseite
