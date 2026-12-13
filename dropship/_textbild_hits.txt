@@ -20673,3 +20673,5 @@ gid://shopify/Product/16797926064519	126->0	2er-Set Armbänder mit 8 mm Naturste
 gid://shopify/Product/16797934354823	90->0	Kubanerkette aus Legierung mit Strassbesatz
 gid://shopify/Product/16797939237255	9->0	Blumen-Armband aus Kupfer mit Zirkonia
 gid://shopify/Product/16797944152455	23->1	Geflochtenes Lederarmband mit Schädel
+gid://shopify/Product/16798009885063	25->0	Katzenkopf-Massagegerät mit 4 Vibrationsstufen
+gid://shopify/Product/16798010343815	38->0	Sommerliche Lauflernschuhe mit Klettverschluss
