@@ -5064,3 +5064,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg | [Weihnachtspyjamas](https://luxestyle.ch/collections/weihnachtspyjama-familie) erneut auf Lieferangaben geprüft. | Für die meisten Sets 10–20 Werktage. Keine Weihnachtszustellung zusagen. |
 
 [LUXESTYLE_R440_SITELINKS_20261213]
+
+### R441 · Manuelle Fortsetzung, 12.42 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Bio-Regal | [Reel und Kaufweg](https://github.com/allengchour-glitch/aban-news-landing/blob/dfa270d29e3051f0b6c65de31be7a7ab2df88a15/dropship/codex-social/antwort/BIO-KUEHLER-20261213-R441.json) geprüft. Mini-Getränkekühler 16769683947911 in die manuelle Kollektion 756379189639 eingefügt. | 52 auf 53 Produkte. Vier mobile Einstiege über /ig und /tt in DE und FR führen auf Platz 9 zum Kühler in Milchgelb ohne Autokabel für CHF 43.90. Kein neuer Post. |
+| Französisch | Kühler mit 24 FR-Feldern und Geschirr mit sieben FR-Bildbeschreibungen ergänzt. Preise, Fotos und Kaufbarkeit aller 18 Varianten in beiden Sprachen abgeglichen. | Ergänzungen öffentlich bestätigt. Bestehende französische Texte beim Geschirr noch offen. Keine Preisänderung. |
+
+[LUXESTYLE_R441_BIO_20261213]

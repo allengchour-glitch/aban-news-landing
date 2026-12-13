@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 440,
-  "updatedAt": "2026-12-13T11:17:04Z",
+  "revision": 441,
+  "updatedAt": "2026-12-13T11:42:18Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91564,5 +91564,31 @@
       }
     ],
     "nextStep": "Prüfstatus bei Bedarf anhand der IDs nachlesen. Kein erneutes Anlegen, keine Aktivierung."
+  },
+  "addendum441": {
+    "run": "R441",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T11:42:18Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG",
+      "LUXE_AUTONOM_1212"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/dfa270d29e3051f0b6c65de31be7a7ab2df88a15/dropship/codex-social/antwort/BIO-KUEHLER-20261213-R441.json",
+    "productIds": [
+      "16769683947911",
+      "15525477187969"
+    ],
+    "variantIds": [
+      "68462182629767",
+      "67870974935431"
+    ],
+    "shelf": "756379189639",
+    "countBefore": 52,
+    "countAfter": 53,
+    "position": 9,
+    "pathsVerified": 4,
+    "addedFR": 31,
+    "nextStep": "15525477187969. Bestätigung für FR-Titel, SEO-Titel und Beschreibung angefragt. «lise» zu «laisse», Farbnamen an Auswahl angleichen und «Agréablement» korrigieren."
   }
 }

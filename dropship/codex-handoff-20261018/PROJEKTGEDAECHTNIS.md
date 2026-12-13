@@ -1,3 +1,8 @@
+# R441 · Kaufweg ab Bio, 13.12.2026
+
+- **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/dfa270d29e3051f0b6c65de31be7a7ab2df88a15/dropship/codex-social/antwort/BIO-KUEHLER-20261213-R441.json). Der Kühler aus R435 ist auf Platz 9 im Bio-Regal sichtbar. CHF 43.90 für 68462182629767, Milchgelb ohne Autokabel. Die bisherigen 52 Produkte und der Variantenlink zur rosa Bürste blieben erhalten. 31 FR-Felder ergänzt. Bio und beide FR-Seiten bleiben noindex.
+- **Offen** · 15525477187969 hat neue Bildtexte. Für drei bestehende FR-Felder wurde die Bestätigung angefragt. Produkt- und SEO-Titel «lise» zu «laisse», in der Beschreibung «vert, violet et rose» und «Agréablement». Vor dem Schreiben die drei Werte und Digests erneut lesen. Die übrigen offenen Punkte aus R434–R437 bleiben separat.
+
 # R440 · Sitelinks hinzugefügt, 13.12.2026
 
 - Ersetzt den offenen Freigabestand von R438 und R439. [HYPD](https://app.hypd.ai/change-history?account=7198263241) bestätigt für ns726bn5zenj5dbb84m0p2z67d8m02s4 sechs neue Sitelinks und sechs Zuordnungen nur zur pausierten Suche 24403263741. Alle Texte und Ziele stimmen mit dem Entwurf überein. Keine kontoweite Zuordnung, keine Budgetänderung und kein Start.
