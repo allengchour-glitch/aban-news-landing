@@ -1,3 +1,7 @@
+# R456 · Lookfinder, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4656f4d91790094b4ec411fad89f4b8da57680c1/dropship/codex-social/antwort/LOOKFINDER-20261213-R456.json). 35 Kombinationen für Erwachsene, davon 12 mit Schmuck. Kinder und Baby verwenden separate Vorlagen. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
+
 # R455 · Schmuck und Unterkategorien, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfung und Umsetzung](https://github.com/allengchour-glitch/aban-news-landing/blob/7ff60ef86f0d68c8b87bd6a07a2c82814537660a/dropship/codex-social/antwort/ATELIER-SCHMUCK-20261213-R455.json). Im Entwurf erscheinen die Schmuckbilder auf Deutsch und Französisch. Keine öffentliche Prüfung der dynamischen Anfragen. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.

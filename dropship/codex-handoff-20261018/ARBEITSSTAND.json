@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 455,
-  "updatedAt": "2026-12-13T17:52:38Z",
+  "revision": 456,
+  "updatedAt": "2026-12-13T18:10:33Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91902,6 +91902,26 @@
     "menuAreas": 20,
     "jewelleryGroups": 10,
     "subEntries": 57,
+    "metricoolWrite": false,
+    "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+  },
+  "addendum456": {
+    "run": "R456",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T18:10:33Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/4656f4d91790094b4ec411fad89f4b8da57680c1/dropship/codex-social/antwort/LOOKFINDER-20261213-R456.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "cf48eb339cbf718deb467e4c11d1268208906101",
+    "themePublished": false,
+    "adultLooks": 35,
+    "jewelleryLooks": 12,
+    "localVariants": 113,
     "metricoolWrite": false,
     "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
   }
