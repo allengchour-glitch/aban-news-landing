@@ -585,3 +585,5 @@ gid://shopify/Product/16798308991367	herren-langarmshirt-einfarbig-654900	Herren
 gid://shopify/Product/16798552228231	langarmshirt-mit-henkelausschnitt-600100	Langarmshirt mit Henkelausschnitt
 gid://shopify/Product/16798553538951	boho-kleid-mit-lanzenarmeln-und-ruschen-606500	Boho-Kleid mit Lanzenärmeln und Rüschen
 gid://shopify/Product/16798644208007	kleid-mit-umlegekragen-und-knopfleiste-655100	Kleid mit Umlegekragen und Knopfleiste
+gid://shopify/Product/16798644535687	eiswurfelform-mit-leichtem-losen-c090d5	Eiswürfelform mit leichtem Lösen
+gid://shopify/Product/16798644896135	anhanger-magic-teapot-aus-925er-silber-923968	Anhänger Magic Teapot aus 925er Silber
