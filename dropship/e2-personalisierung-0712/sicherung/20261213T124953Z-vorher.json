@@ -1,0 +1,107 @@
+{
+ "zeit": "2026-12-13T12:49:53.756149+00:00",
+ "tag": "personalisierung-ohne-upload-0312",
+ "anzahl": 6,
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/16778484154759",
+   "handle": "malen-nach-zahlen-olmalerei-personalisiert-lan-523712",
+   "titel": "Malen nach Zahlen – Ölmalerei-Personalisiert Landschaftsbild",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "auswahl-nachgeruestet",
+    "basteln",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit"
+   ],
+   "grund": "personalisiert"
+  },
+  {
+   "id": "gid://shopify/Product/16780391219591",
+   "handle": "personalisierte-sportuhr-fur-herren-aus-edelst-508096",
+   "titel": "Personalisierte Sportuhr für Herren aus Edelstahl",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "accessoire",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "herren",
+    "kategorie-uhr",
+    "neuheit",
+    "uhr",
+    "uhren",
+    "varianten-nachgezogen-1025"
+   ],
+   "grund": "personalisiert"
+  },
+  {
+   "id": "gid://shopify/Product/16790623355271",
+   "handle": "mannlicher-personalisierter-sportrucksack-pu-l-604480",
+   "titel": "Männlicher personalisierter Sportrucksack – PU Leder",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "accessoire",
+    "cj-real",
+    "dropship",
+    "kategorie-tasche",
+    "neuheit",
+    "rucksack",
+    "tasche"
+   ],
+   "grund": "personalisiert"
+  },
+  {
+   "id": "gid://shopify/Product/16797788995975",
+   "handle": "personalisierte-namenarmband-aus-edelstahl-450816",
+   "titel": "Personalisierte Namenarmband aus Edelstahl",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kategorie-armband",
+    "neuheit",
+    "schmuck"
+   ],
+   "grund": "personalisiert"
+  },
+  {
+   "id": "gid://shopify/Product/16797798662535",
+   "handle": "personalisierte-tiermuster-flanelldecke-611200",
+   "titel": "Personalisierte Tiermuster-Flanelldecke",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "cj-real",
+    "dekoration",
+    "dropship",
+    "haushalt",
+    "neuheit",
+    "varianten-nachgezogen-1025",
+    "wohnen"
+   ],
+   "grund": "personalisiert"
+  },
+  {
+   "id": "gid://shopify/Product/16799829590407",
+   "handle": "personalisierte-strickkleid-fur-damen-975296",
+   "titel": "Personalisierte Strickkleid für Damen",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "cj-real",
+    "damen",
+    "dropship",
+    "kategorie-kleid",
+    "mode",
+    "neuheit"
+   ],
+   "grund": "personalisiert"
+  }
+ ]
+}
