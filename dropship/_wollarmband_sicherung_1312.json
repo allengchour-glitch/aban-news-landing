@@ -1,0 +1,713 @@
+{
+ "id": "gid://shopify/Product/15443497025921",
+ "title": "Smartwatch «ActiveOne» · Fitness & Anrufe",
+ "handle": "smartwatch-activeone-fitness-anrufe-101440",
+ "productType": "Gadget",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "fitness",
+  "gadget",
+  "gadgets",
+  "menue-kern-0906",
+  "menue-rueckhol-0907",
+  "sort-smartwatches",
+  "sort-smartwatches-anruf",
+  "tech",
+  "trend",
+  "uhr",
+  "uhren",
+  "vr-ai-neu"
+ ],
+ "descriptionHtml": "<p class=\"ls-liefer\" data-tier=\"direkt\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Lieferzeit</strong> Schweiz: <strong>10–20 Werktage</strong> <span style=\"opacity:.7;\">· Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein</span></p>\n<p><strong>Smartwatch «ActiveOne» · Fitness &amp; Anrufe</strong> — Fitness, Nachrichten &amp; Style am Handgelenk.</p>\n<h3>Eigenschaften</h3>\n<ul>\n<li>\n<strong>Funktionen:</strong> Herzfrequenz, Schritte, Schlaf</li>\n<li>\n<strong>Smart:</strong> Anruf- &amp; Nachrichten-Benachrichtigung</li>\n<li>\n<strong>Schutz:</strong> spritzwassergeschützt</li>\n<li>\n<strong>Betrieb:</strong> Akku (magnetisches USB-Laden)</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 30 g – 40 g (je nach Variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> 🇨🇭 Schweizer Shop · 📦 Lieferung ca. 10–20 Tage · 🔄 30 Tage Rückgabe · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "seo": {
+  "title": "Smartwatch «ActiveOne» – Fitness & Anrufe | LuxeStyle CH",
+  "description": "Smartwatch «ActiveOne» – Fitness & Anrufe bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+ },
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17873985995137",
+   "name": "Farbe",
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637519233",
+     "name": "Braun",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637552001",
+     "name": "1 Braun, 78 Generation 41 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637584769",
+     "name": "1 Braun, 45se6 Generation 44 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637617537",
+     "name": "1 Braun, 123 Generation 42 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637650305",
+     "name": "1 Braun, 45se6 Generation 40 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637683073",
+     "name": "1 Braun, 123 Generation 38 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637715841",
+     "name": "1 Braun",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637748609",
+     "name": "Braun Aprikose Gelb",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637781377",
+     "name": "Braun / Aprikose / Gelb, 78 Generation 41 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637814145",
+     "name": "Braun / Aprikose / Gelb, 45se6 Generation 44 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637846913",
+     "name": "Braun / Aprikose / Gelb, 123 Generation 42 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637879681",
+     "name": "Braun / Aprikose / Gelb, 45se6 Generation 40 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637912449",
+     "name": "Braun / Aprikose / Gelb, 123 Generation 38 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637945217",
+     "name": "Braun-Aprikose-Gelb",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294637977985",
+     "name": "Braun Aprikose Braun",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638010753",
+     "name": "Braun / Aprikose / Braun, 78 Generation 41 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638043521",
+     "name": "Braun / Aprikose / Braun, 45se6 Generation 44 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638076289",
+     "name": "Braun / Aprikose / Braun, 123 Generation 42 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638109057",
+     "name": "Braun / Aprikose / Braun, 45se6 Generation 40 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638141825",
+     "name": "Braun / Aprikose / Braun, 123 Generation 38 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638174593",
+     "name": "Braun-Aprikose-Braun",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638207361",
+     "name": "Aprikose Hell Blau",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638240129",
+     "name": "Aprikose / Hellblau, 78 Generation 41 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638272897",
+     "name": "Aprikose / Hellblau, 45se6 Generation 44 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638305665",
+     "name": "Aprikose / Hellblau, 123 Generation 42 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638338433",
+     "name": "Aprikose / Hellblau, 45se6 Generation 40 mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638371201",
+     "name": "Aprikose / Hellblau, 123 Generation 38mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638403969",
+     "name": "Aprikose-Hellblau",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638436737",
+     "name": "Schwarz / Grau",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638469505",
+     "name": "Schwarz / Grau, 78 Generation 41mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638502273",
+     "name": "Schwarz / Grau, 45se6 Generation 44mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638535041",
+     "name": "Schwarz / Grau, 123 Generation 42mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638567809",
+     "name": "Schwarz / Grau, 45se6 Generation 40mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638600577",
+     "name": "Schwarz / Grau, 123 Generation 38mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638633345",
+     "name": "Schwarz-Grau",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638666113",
+     "name": "Braun Aprikose",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638698881",
+     "name": "Braun / Aprikose, 78 Generation 41mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638731649",
+     "name": "Braun / Aprikose, 45se6 Generation 44mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638764417",
+     "name": "Braun / Aprikose, 123 Generation 42mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638797185",
+     "name": "Braun / Aprikose, 45se6 Generation 40mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638829953",
+     "name": "Braun / Aprikose, 123 Generation 38mm",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12294638862721",
+     "name": "Braunaprikose",
+     "hasVariants": true
+    }
+   ]
+  }
+ ],
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/56052116849025",
+    "sku": "CJ-CJYD191973401AZ",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052116881793",
+    "sku": "CJ-CJYD191973402BY",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "1 Braun, 78 Generation 41 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052116914561",
+    "sku": "CJ-CJYD191973403CX",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "1 Braun, 45se6 Generation 44 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052116947329",
+    "sku": "CJ-CJYD191973404DW",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "1 Braun, 123 Generation 42 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052116980097",
+    "sku": "CJ-CJYD191973405EV",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "1 Braun, 45se6 Generation 40 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117012865",
+    "sku": "CJ-CJYD191973406FU",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "1 Braun, 123 Generation 38 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117045633",
+    "sku": "CJ-CJYD191973407GT",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "1 Braun"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117078401",
+    "sku": "CJ-CJYD191973408HS",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun Aprikose Gelb"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117111169",
+    "sku": "CJ-CJYD191973409IR",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Gelb, 78 Generation 41 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117143937",
+    "sku": "CJ-CJYD191973410JQ",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Gelb, 45se6 Generation 44 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117176705",
+    "sku": "CJ-CJYD191973411KP",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Gelb, 123 Generation 42 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117209473",
+    "sku": "CJ-CJYD191973412LO",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Gelb, 45se6 Generation 40 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117242241",
+    "sku": "CJ-CJYD191973413MN",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Gelb, 123 Generation 38 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117275009",
+    "sku": "CJ-CJYD191973414NM",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun-Aprikose-Gelb"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117307777",
+    "sku": "CJ-CJYD191973415OL",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun Aprikose Braun"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117340545",
+    "sku": "CJ-CJYD191973416PK",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Braun, 78 Generation 41 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117373313",
+    "sku": "CJ-CJYD191973417QJ",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Braun, 45se6 Generation 44 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117406081",
+    "sku": "CJ-CJYD191973418RI",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Braun, 123 Generation 42 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117438849",
+    "sku": "CJ-CJYD191973419SH",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Braun, 45se6 Generation 40 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117471617",
+    "sku": "CJ-CJYD191973420TG",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose / Braun, 123 Generation 38 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117504385",
+    "sku": "CJ-CJYD191973421UF",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun-Aprikose-Braun"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117537153",
+    "sku": "CJ-CJYD191973422VE",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Aprikose Hell Blau"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117569921",
+    "sku": "CJ-CJYD191973423WD",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Aprikose / Hellblau, 78 Generation 41 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117602689",
+    "sku": "CJ-CJYD191973424XC",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Aprikose / Hellblau, 45se6 Generation 44 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117635457",
+    "sku": "CJ-CJYD191973425YB",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Aprikose / Hellblau, 123 Generation 42 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117668225",
+    "sku": "CJ-CJYD191973426ZA",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Aprikose / Hellblau, 45se6 Generation 40 mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117700993",
+    "sku": "CJ-CJYD191973427AZ",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Aprikose / Hellblau, 123 Generation 38mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117733761",
+    "sku": "CJ-CJYD191973428BY",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Aprikose-Hellblau"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117766529",
+    "sku": "CJ-CJYD191973429CX",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz / Grau"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117799297",
+    "sku": "CJ-CJYD191973430DW",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz / Grau, 78 Generation 41mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117832065",
+    "sku": "CJ-CJYD191973431EV",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz / Grau, 45se6 Generation 44mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117864833",
+    "sku": "CJ-CJYD191973432FU",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz / Grau, 123 Generation 42mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117897601",
+    "sku": "CJ-CJYD191973433GT",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz / Grau, 45se6 Generation 40mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117930369",
+    "sku": "CJ-CJYD191973434HS",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz / Grau, 123 Generation 38mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117963137",
+    "sku": "CJ-CJYD191973435IR",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz-Grau"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052117995905",
+    "sku": "CJ-CJYD191973436JQ",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun Aprikose"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052118028673",
+    "sku": "CJ-CJYD191973437KP",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose, 78 Generation 41mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052118061441",
+    "sku": "CJ-CJYD191973438LO",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose, 45se6 Generation 44mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052118094209",
+    "sku": "CJ-CJYD191973439MN",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose, 123 Generation 42mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052118126977",
+    "sku": "CJ-CJYD191973440NM",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose, 45se6 Generation 40mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052118159745",
+    "sku": "CJ-CJYD191973441OL",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braun / Aprikose, 123 Generation 38mm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56052118192513",
+    "sku": "CJ-CJYD191973442PK",
+    "price": "16.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Braunaprikose"
+     }
+    ]
+   }
+  ]
+ }
+}
