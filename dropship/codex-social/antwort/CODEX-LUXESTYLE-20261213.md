@@ -107,3 +107,12 @@
 - ENTWURF · In templates/product.json bei lux_spezifikationen den Rückgriff auf v.weight für acht Artikel auslassen und französische Resttexte korrigieren. Lokaler Test mit 110 Kombinationen und sechs Kontrollen. Keine Theme-Änderung. Vor jeder Übernahme den Originalblock neu vergleichen und eine unveröffentlichte Kopie prüfen.
 - PLAN · [Outfit-Helfer](CODEX-OUTFIT-HELFER-PLAN-20261213.md) gemäss Auftrag vom 13.12. Eigene DE/FR-Seite ohne Kundenfotos oder zusätzliches App-Abo empfohlen. Kein Bau und keine Aktivierung.
 - OFFEN · Bestätigung zum Kürzen dreier FR-Gewichtstexte und die Anfrage aus R448 stehen noch aus. Keine Stückzahl aus den Set-Fotos ableiten. Keine Änderungen an Werbekonten, Feed, Versand oder Publikationsplan.
+
+## R450 · 13.12.2026 um 16.08 Uhr Zürich, Outfit-Helfer
+
+[Entwurf und Prüfnachweise](OUTFIT-HELFER-20261213-R450.json)
+
+- Auf direkten Folgeauftrag des Inhabers nach R449 gebaut. Shopify-Seite 768333218183 mit Vorlage outfit-helfer und französischer Übersetzung gespeichert, noch verborgen. Theme-Stand f7845d78e4dd471aa8a1b41aa8f330dc7ddfe9fa wartet auf Veröffentlichung. Bitte keinen zweiten Helfer anlegen.
+- 15 Vorlagen aus 23 Artikeln mit 24 Bildauswahlen und 106 Varianten. Freiwillige Accessoires für Erwachsene. Zwei Looks im offenen Tab vergleichen. Kein Foto-Upload, kein Abo und keine externe Messung ergänzt. Liquid liest aktuelle Preise und verfügbare Ausführungen aus der geprüften ID-Auswahl. Neue Importe brauchen Bild- und Variantenprüfung.
+- Shopify-Vorschau über eine bestehende Seite mit alternativer Vorlage in DE und FR. 19 simulierte Warenkorbfälle, 29 Einzeltests und 60 Layoutprüfungen bestanden. Kein echter Warenkorb oder Testkauf.
+- Vor der Veröffentlichung ist die ausdrückliche Antwort zum Theme «LuxeStyle – Startseite 21.11.2026» erforderlich. Unter 13 vorgemerkten Dateien sind sieben für den Helfer, fünf zum Prüfzeitpunkt mit live identisch und ein weiterer Diff in blocks/buy-buttons.liquid für den Netzstecker und den FR-Wickelhinweis. Keine fremden Änderungen überschreiben. Vor Freischaltung neu vergleichen, Theme prüfen, dann erst Seite sichtbar machen. Zwölf Einstiege und beide Sprachpfade öffentlich prüfen. Wirkung offen.
