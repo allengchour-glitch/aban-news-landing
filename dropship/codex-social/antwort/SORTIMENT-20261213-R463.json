@@ -1,0 +1,90 @@
+{
+  "run": "R463",
+  "asOf": "2026-12-13T21:10:43+01:00",
+  "previous": "R462",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "550c756e3306ac26425be18ca2444226ac076e96",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Direkt im Outfit-Helfer passende Kategorien und Artikel laden, Auswahl auf dem Handy vergrössern und ein einzelnes Stück mit gewählter Variante ersetzen. Zwölf Startkategorien in Shopify mitgeliefert. DE und FR.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-filter.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-filter.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit-shop.css": "34b0a56c794101b93621df115d512438bea2746015653cfa94c8dd9cf36b2684",
+    "assets/lx-outfit-shop.js": "a7bc86350e79a1bbef14f69122b27e99daa880afc806ece6fd18a33f67a07953",
+    "sections/lx-outfit.liquid": "a81757dddcba2d99be4a6b337f02a532d98bdb6e0bd0a9adddf40df5925b833b",
+    "templates/page.outfit-helfer.json": "922b86532fbbd0831d2c91dff1cac9b67e0dd57c38183e6323376ffefd528c46",
+    "assets/lx-outfit-filter.js": "c2487edf06fa1bde56b578daf7165cc1293a1c3f9ac5eac946a70802da9fcda1"
+  },
+  "checks": {
+    "htmlSHA256": "19bd000ef1a8048728893c81f5a40b33cb04dc762e7bb455aca2fc96a32970ab",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "viewports": [
+      "320x568",
+      "390x844"
+    ],
+    "directPicker": [
+      {
+        "name": "ready",
+        "templates": 3,
+        "items": 23,
+        "unique": 26,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "full",
+        "templates": 3,
+        "items": 23,
+        "unique": 26,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      },
+      {
+        "name": "fifty",
+        "templates": 3,
+        "items": 47,
+        "unique": 50,
+        "example": "Langarm-Hemd mit Revers\nCHF 16.90"
+      }
+    ],
+    "choice": {
+      "handle": "einfarbiges-plissee-hemd-mit-langen-armeln-630200",
+      "id": "67676128084359",
+      "price": "17.9",
+      "detail": "S · CHF 17.90"
+    },
+    "amount": "CHF 40.80",
+    "requests": 3,
+    "notes": "HTML-Vorschau in Chromium über setContent mit öffentlichen Shopdaten der Kollektion damen-blusen-hemden geprüft. Eindeutige Produkte nach Handle. Reihenfolge, Kategorien, Grössen und doppelte Treffer lokal geprüft. Bei simuliertem HTTP 429 blieb die vorhandene Auswahl bestehen. Keine Bestellung."
+  },
+  "shopifyPreview": "Die erste deutsche Vorschau konnte über die Abschnittsabfrage keine weiteren Artikel laden. Nach Einbettung der ersten Kategorieseiten zeigten DE und FR im Shopify-Entwurf je 15 Damenoberteile inklusive Vorlagen. Diagnose entfernt und neun Moduldateien nach dem Speichern per SHA-256 bestätigt. Seite verborgen.",
+  "limits": "Stichprobe. Shopify lädt bis zu zwölf Artikel je Seite, die separate HTML-Vorschau bis zu 24 und braucht Internet. Der Katalog ist grösser als die direkte Auswahl. Fehlende Übersetzungen einzelner Produkttitel in FR möglich. Kein echter Warenkorbtest.",
+  "next": "Alle 22 vorgemerkten Theme-Dateien vor einer gesonderten Freigabe prüfen. Nach Veröffentlichung und Freischaltung der Seite die weiteren Seiten, Detailabfragen und den Warenkorb öffentlich in DE und FR prüfen."
+}
