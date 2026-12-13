@@ -1,0 +1,67 @@
+{
+  "run": "R458",
+  "asOf": "2026-12-13T19:48:34+01:00",
+  "previous": "R457",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "43e90b9bcea7804f3b9ba0bc9c8031cdb2734929",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Shopauswahl direkt im Mixer. Bilder, Variantenlink, Platzwahl und Sortierung. Katalogseite mit höchstens zwölf Artikeln. CJ-Filter nur in der lokalen Vorschau.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "snippets/lx-outfit-row.liquid": "4f6729476ff0a3ff880f57c7d6935f0bf4ba27e95314d543a1b25e102335271b",
+    "assets/lx-outfit-shop.css": "4493b3fd09bac33cd72cf6ea6076d037f3cf79d9fd4889e6b2f0af90ee065d50",
+    "assets/lx-outfit-shop.js": "5b74d401277f481f19675cfd6ca0308c69041396702759afcbf9efec824f82d4"
+  },
+  "checks": {
+    "htmlSHA256": "31defa0d3c24055208425d1c7581e24fd7d877dabec69cdf0a067a359b424e34",
+    "baseProducts": 28,
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "localPhoneRuns": 4,
+    "mockDetails": 25,
+    "mockErrors": 14,
+    "example": {
+      "handle": "geometrische-halskette-im-sweet-cool-stil-625900",
+      "id": "67790428668295",
+      "cents": 1690,
+      "total": 5770,
+      "slot": "extra"
+    },
+    "notes": "Beispiel ausserhalb der vorbereiteten Looks, CHF-Rappen. Shopify ACTIVE, cj-real, nicht verfolgt, CONTINUE, öffentlich wählbar. Kein Lagerbeleg. Bild und Variante bei erneutem Öffnen erhalten. Keine echten Warenkorbschreibvorgänge.",
+    "previewFirstPage": {
+      "herren": 12,
+      "uhren": 7
+    },
+    "languageTest": "DE / FR / DE mit erneuter Auswahl und Preiswächter in beiden Dialogen lokal geprüft."
+  },
+  "shopifyPreview": "390 px DE Herren und FR Damen auf der Vorschau über view=outfit-helfer geprüft. Katalogabläufe mit echten Lesedaten im separaten Browserdokument und lokal simuliert.",
+  "limits": "Kein CJ-Import. Kein Vollscan. Nicht jeder Artikel oder jede Variante ist geeignet. Browser-Test per setContent. Direktes Öffnen als lokale Datei in der Testumgebung gesperrt. Shopify und eigenständiges HTML nutzen unterschiedliche Katalogabfragen. Kein öffentlicher Funktionstest.",
+  "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+}
