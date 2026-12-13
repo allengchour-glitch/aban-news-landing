@@ -1,0 +1,291 @@
+{
+  "asOf": "2026-12-13T12:52:20Z",
+  "shop": "luxestyle.ch",
+  "shopId": "94368563585",
+  "brandId": "6227837",
+  "timezone": "Europe/Zurich",
+  "manual": true,
+  "changes": [
+    {
+      "product": "16763759296903",
+      "titleFR": "Portefeuille mat à patte de fermeture",
+      "addedFR": 23,
+      "url": "https://luxestyle.ch/fr/products/matte-pu-leder-brieftasche-mit-schloss-c4e1a8",
+      "imagesFR": 11,
+      "variants": [
+        {
+          "id": "68415185879431",
+          "de": "Rosa",
+          "fr": "Rose",
+          "CHF": "17.90",
+          "photo": "78375443661191",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68417520370055",
+          "de": "Braun",
+          "fr": "Brun",
+          "CHF": "17.90",
+          "photo": "78375443693959",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68417520402823",
+          "de": "Grau",
+          "fr": "Gris",
+          "CHF": "17.90",
+          "photo": "78375443726727",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68417520435591",
+          "de": "Blau",
+          "fr": "Bleu",
+          "CHF": "17.90",
+          "photo": "78375443759495",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68417520468359",
+          "de": "Grün",
+          "fr": "Vert",
+          "CHF": "17.90",
+          "photo": "78375443792263",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68417520501127",
+          "de": "Schwarz",
+          "fr": "Noir",
+          "CHF": "17.90",
+          "photo": "78375443825031",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        }
+      ],
+      "robots": [
+        "noindex, follow"
+      ]
+    },
+    {
+      "product": "15520400212353",
+      "titleFR": "Oreiller rectangulaire 45 × 74 cm, 1 pièce",
+      "addedFR": 21,
+      "url": "https://luxestyle.ch/fr/products/hotel-kissen-feder-samt-optik-waschbar-27846d",
+      "imagesFR": 10,
+      "variants": [
+        {
+          "id": "67948088131975",
+          "de": "Steißbeinkissen",
+          "fr": "Blanc à motif discret",
+          "CHF": "29.90",
+          "photo": "70718954733953",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "67948088164743",
+          "de": "Uni Weiß",
+          "fr": "Blanc à losanges",
+          "CHF": "29.90",
+          "photo": "70718954897793",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "67948088197511",
+          "de": "Buchweizenkissen",
+          "fr": "Blanc à lignes horizontales",
+          "CHF": "29.90",
+          "photo": "70718954865025",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "67948088230279",
+          "de": "Uni Schwarz",
+          "fr": "Foncé à bordure noire",
+          "CHF": "29.90",
+          "photo": "70718954963329",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "67948088263047",
+          "de": "Einseitig Weiß",
+          "fr": "Blanc uni, une face",
+          "CHF": "28.90",
+          "photo": "70718954832257",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        }
+      ],
+      "robots": [
+        "noindex, follow"
+      ]
+    }
+  ],
+  "storefrontRead": "2026-12-13T13:49:19+01:00",
+  "metricool": {
+    "windowZurich": [
+      "2026-12-13T00:00:00",
+      "2026-12-20T23:59:59"
+    ],
+    "checkedAtZurich": "2026-12-13T13:50+01:00",
+    "confirmed": [
+      {
+        "id": 465980155,
+        "uuid": "4268474899685130720",
+        "publicationDate": {
+          "dateTime": "2026-12-13T08:52:00",
+          "timezone": "Europe/Zurich"
+        },
+        "providers": [
+          {
+            "network": "instagram",
+            "id": "https://www.instagram.com/p/Dg4YwZSjYD2/",
+            "status": "PUBLISHED",
+            "publicUrl": "https://www.instagram.com/p/Dg4YwZSjYD2/",
+            "detailedStatus": "Published"
+          }
+        ],
+        "draft": false,
+        "autoPublish": true
+      }
+    ],
+    "additionalDateCheck": "21.–27.12. kein Termin sichtbar",
+    "writes": false
+  },
+  "publicPins": [
+    {
+      "url": "https://www.pinterest.com/pin/1111333645587985438/",
+      "method": "instagram_api",
+      "at": "2026-12-13T06:02:12+01:00",
+      "link": "https://www.instagram.com/reel/Dg19vwhzElZ/",
+      "board": "1111333714239167067",
+      "read": "2026-12-13T13:50:43+01:00"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/1111333645587984679/",
+      "method": "instagram_api",
+      "at": "2026-12-13T05:47:13+01:00",
+      "link": "https://www.instagram.com/p/Dg1y3ssEeth/",
+      "board": "1111333714239167067",
+      "read": "2026-12-13T13:51:12+01:00"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/1111333645587513002/",
+      "method": "instagram_api",
+      "at": "2026-12-07T05:58:10+01:00",
+      "link": "https://www.instagram.com/reel/DgnXE-phCHT/",
+      "board": "1111333714239167067",
+      "read": "2026-12-13T13:51:13+01:00"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/1111333645587428910/",
+      "method": "instagram_api",
+      "at": "2026-12-06T06:00:36+01:00",
+      "link": "https://www.instagram.com/reel/Dgj-bYLh2DH/",
+      "board": "1111333714239167067",
+      "read": "2026-12-13T13:51:15+01:00"
+    }
+  ],
+  "pinSampleOnly": true,
+  "queue": [
+    {
+      "slug": "top-5-unter-100-1207",
+      "checked": [
+        "led-sternenhimmel-projektionslampe-639100",
+        "mini-beamer-720p-716096",
+        "interaktives-haustierspielzeug-mit-sound-606300",
+        "diy-qi-wireless-powerbank-kit-905920",
+        "elektrischer-kopfhaut-massagekamm-mit-rotlicht-604800"
+      ],
+      "priceMatched": [
+        "CHF 26.90–28.90",
+        "CHF 98.90",
+        "CHF 26.90–28.90",
+        "CHF 29.90",
+        "CHF 28.90–32.90"
+      ],
+      "blockedByRueckhol0907": [
+        "interaktives-haustierspielzeug-mit-sound-606300"
+      ],
+      "approved": false
+    },
+    {
+      "slug": "bauchkontroll-shapewear-fur-yoga-radsport-600400",
+      "checked": [
+        "bauchkontroll-shapewear-fur-yoga-radsport-600400"
+      ],
+      "priceMatched": [
+        "CHF 42.90"
+      ],
+      "blockedByRueckhol0907": [
+        "bauchkontroll-shapewear-fur-yoga-radsport-600400"
+      ],
+      "approved": false
+    },
+    {
+      "slug": "chinesische-emaille-blumen-ohrringe-mit-perle-800001",
+      "checked": [
+        "chinesische-emaille-blumen-ohrringe-mit-perle-800001"
+      ],
+      "priceMatched": [
+        "CHF 30.90"
+      ],
+      "blockedByRueckhol0907": [
+        "chinesische-emaille-blumen-ohrringe-mit-perle-800001"
+      ],
+      "approved": false
+    },
+    {
+      "slug": "hotel-kissen-feder-samt-optik-waschbar-27846d",
+      "checked": [
+        "hotel-kissen-feder-samt-optik-waschbar-27846d"
+      ],
+      "priceMatched": [
+        "CHF 28.90–29.90"
+      ],
+      "blockedByRueckhol0907": [],
+      "approved": false
+    }
+  ],
+  "diagnostic": {
+    "repo": "a45403943a07756675dea5312d327f272481cd0e",
+    "lastSlotUTC": "2026-10-25T20:50:00Z",
+    "endUTC": "2026-10-25T21:00:00Z",
+    "archive": 112,
+    "reelsReady": 0,
+    "instagramCarouselReady": 4,
+    "testedGuard": 60,
+    "testedDiagnostic": 11,
+    "statusPatchOnly": "--- a/automation/social_vorlauf.py\n+++ b/automation/social_vorlauf.py\n@@ -1133,6 +1133,15 @@\n     except ValueError:\n         alt_h = 99\n     warn = \"\"\n+    # Auch bei null offenen Plätzen kann die feste Frist den gesamten Vorlauf verhindern.\n+    try:\n+        ende = datetime.fromisoformat(regeln[\"fenster_ende_utc\"].replace(\"Z\", \"+00:00\"))\n+        if ende.tzinfo is None:\n+            raise ValueError(\"Zeitzone fehlt\")\n+        if ende <= jetzt_utc:\n+            warn += f\"Hinweis · Planungsfenster am {ende.astimezone(TZ):%d.%m.%Y um %H.%M} Uhr Zürich abgelaufen · kein Vorlauf für neue Plätze · \"\n+    except (KeyError, TypeError, AttributeError, ValueError, OverflowError):\n+        warn += \"Hinweis · Ende des Planungsfensters unbekannt · fenster_ende_utc prüfen · \"\n     if plan.get(\"pruefer_sperre\"):\n         warn += f\"⚠️ PRÜFER-SCHUTZ: {plan['pruefer_sperre'][21:140]} · \"\n     if plan.get(\"pruefer_shop_blind\"):\n",
+    "deployedByCodex": false,
+    "runtime": "unknown",
+    "testScope": "Bei leerem Testkalender am 13.12. um 13.41 Uhr Zürich ergab nur die simulierte Friständerung 84 Rasterplätze, davon 28 für Pins. Keine Termine. Abstand der beiden Pinterest-Abläufe vorher abgleichen. Keine Friständerung."
+  },
+  "checkBeforeReuse": [
+    {
+      "product": "16615664451975",
+      "url": "https://luxestyle.ch/products/bausteine-fur-kindergarten-874880",
+      "pin": "https://www.pinterest.com/pin/1111333645587513002/",
+      "source": "https://www.instagram.com/reel/DgnXE-phCHT/",
+      "metricoolId": 456381090,
+      "uuid": "8642558199705977953",
+      "reason": "Das Reel zeigt 100 Teile bei 8,78 s. DE nennt 69. Das Video auf der Produktseite zeigt bei 15 s «50% Happening NOW!». Shopify meldet CHF 63.90 und keinen Vergleichspreis. Lieferumfang und Geltung einer Aktion offen.",
+      "reelSHA256": "72816edc98f015190dd3880b521ba299125fbfbabdaf02cb05598e7ed6b8a370",
+      "variant": {
+        "id": "gid://shopify/ProductVariant/67667384107399",
+        "price": "63.90",
+        "compareAtPrice": null,
+        "sku": "CJ-1422790855818874880"
+      },
+      "shopVideo": "gid://shopify/Video/78389390344583"
+    },
+    {
+      "product": "16763759296903",
+      "url": "https://luxestyle.ch/products/matte-pu-leder-brieftasche-mit-schloss-c4e1a8",
+      "pin": "https://www.pinterest.com/pin/1111333645587428910/",
+      "source": "https://www.instagram.com/reel/Dgj-bYLh2DH/",
+      "metricoolId": 455209067,
+      "uuid": "-6647461544362226367",
+      "reason": "Reel zeigt CHF 16.90. Alle sechs Varianten kosten jetzt CHF 17.90.",
+      "reelSHA256": "cdd13fdfcefa27e1441f599453e94e28e1b115e908f0cd69856afe41dc34f4c4"
+    }
+  ]
+}
