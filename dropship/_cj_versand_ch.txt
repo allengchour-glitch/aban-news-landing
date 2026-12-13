@@ -2672,3 +2672,29 @@ gid://shopify/Product/15524780048769	ok	Duschvorhang mit Magnetverschluss
 gid://shopify/Product/15524872618369	ok	Rindsleder-Messenger-Tasche mit Magnetverschluss
 gid://shopify/Product/15446267920769	nicht-versendbar	F1 Spray Racing-Auto mit Gestensteuerung
 gid://shopify/Product/15448825561473	nicht-versendbar	Blumig-orientalisches Parfum Spray
+gid://shopify/Product/16798641521031	ok	Magnetpumpe für Bierbrauen, 140 °C, 16 L/min
+gid://shopify/Product/15448825790849	nicht-versendbar	Florales festes Parfum
+gid://shopify/Product/15450829357441	ok	5-in-1 Magnetisches Wireless Ladegerät mit Nachtlicht
+gid://shopify/Product/15453769138561	ok	Magnetische falsche Wimpern mit Seifenhalter
+gid://shopify/Product/15479485104513	ok	Magnetisches M.2 SSD-Gehäuse mit 10 Gbit/s
+gid://shopify/Product/15499724849537	nicht-versendbar	Magnetische Ladestation
+gid://shopify/Product/15500510986625	nicht-versendbar	Magnetische Ladestation 10000mAh
+gid://shopify/Product/15517569089921	ok	Magnetische Küchenuhr ohne Bohren
+gid://shopify/Product/16767468405127	ok	Elektrischer Mini-Entsafter · USB-magnetisch · 350 ml
+gid://shopify/Product/15449430851969	ok	3-in-1 Magnetische Falt-Ladestation
+gid://shopify/Product/15479467671937	ok	Magnetischer 2-in-1 Selfie Stick
+gid://shopify/Product/15493853118849	ok	Magnetische Stahlkugel-Uhr
+gid://shopify/Product/15502304543105	ok	Kabelloser Magnet-Ladeständer Mini
+gid://shopify/Product/15506260820353	ok	Tanico Negativ-Ionen-Gesichtsspray
+gid://shopify/Product/15509377679745	ok	Tragbares Feuchtigkeitsspray-Gerät
+gid://shopify/Product/15509382857089	nicht-versendbar	Xinzuo Magnetischer Messerblock aus Akazienholz
+gid://shopify/Product/16732295102855	nicht-versendbar	Anzugschutzbeutel aus Oxford-Stoff, magnetischer Snap
+gid://shopify/Product/16769363444103	ok	Magnetisches Holzpuzzle mit Malschablonen
+gid://shopify/Product/15493862916481	ok	Magnetisches kabelloses Auto-Ladegerät
+gid://shopify/Product/15495121731969	ok	Faltbares magnetisches kabelloses Ladegerät
+gid://shopify/Product/15500070191489	ok	Magnetische WLAN-Ladestation
+gid://shopify/Product/15502661943681	ok	USB Walkie-Talkie Handstation
+gid://shopify/Product/15504173367681	ok	Outdoor Handfunkgerät 50 Mini Pilot Version
+gid://shopify/Product/15508396441985	ok	Gesichtsbefeuchter mit Kaltspray-Funktion
+gid://shopify/Product/16769362198919	ok	Holzbausteine mit Magneten für Kinder
+gid://shopify/Product/15448829067649	nicht-versendbar	Essence Öl: Anti-Repair, nährend & festigend
