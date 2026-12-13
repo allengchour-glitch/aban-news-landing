@@ -2770,3 +2770,16 @@ gid://shopify/Product/15518700044673	ok	Magnetisches kabelloses Ladegerät für 
 gid://shopify/Product/15522116403585	ok	Magnetische Quarzuhr mit Edelstahlarmband
 gid://shopify/Product/15524878483841	ok	Kleine Umhängetasche mit Magnetverschluss
 gid://shopify/Product/15525509497217	ok	Schlüsselanhänger-Taschenlampe mit Magnet
+gid://shopify/Product/16603589149063	ok	Magnetisches Schranklicht mit Bewegungssensor
+gid://shopify/Product/16767377998215	ok	Magnetischer Selbstrührender Kaffeebecher
+gid://shopify/Product/16769622442375	ok	Magnetischer Bilderrahmen für Kinderbilder A4
+gid://shopify/Product/15448826085761	nicht-versendbar	Classic Aromatic Cologne Spray
+gid://shopify/Product/15448911249793	ok	Magnetisches Milanaise-Armband für Smartwatches
+gid://shopify/Product/15450856358273	ok	Magnetische LED-Leuchte für Tisch und Wand
+gid://shopify/Product/15493706056065	ok	Aromatherapie Ätherische Öle Set
+gid://shopify/Product/15496520532353	ok	Ätherische Öle Set – 14 Düfte
+gid://shopify/Product/15499805917569	ok	Magnetische Nachtlicht-Ladestation
+gid://shopify/Product/15500459114881	ok	Magnetische Bauklotze
+gid://shopify/Product/15500953813377	ok	Magnetischer Ladestation
+gid://shopify/Product/15502304805249	ok	3-in-1 Kabelloses Ladegerät, faltbar, magnetisch
+gid://shopify/Product/15524079305089	ok	Magnetisches Lernspielzeug für Kinder
