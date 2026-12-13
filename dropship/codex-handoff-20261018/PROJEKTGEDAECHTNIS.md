@@ -1,3 +1,7 @@
+# R449 · Produktauswahl FR, 13.12.2026
+
+- **SEO-KAUFWEG** · [Beleg, Variantenlinks und Liquid-Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/c70415369ef36b952066566e7523639d5025b143/dropship/codex-social/antwort/PRODUKTAUSWAHL-FR-20261213-R449.json). Zehn Produkte mit 177 neuen FR-Feldern live. 55 Varianten geprüft. Vier von acht Wechseln zeigten ein anderes Tabellengewicht als der Direktaufruf. Kein Theme-Write. Bestätigung für die drei FR-Kürzungen bei 15493870518657, 15453897785729 und 15454852776321 sowie die Bild- und Farbanfrage aus R448 prüfen. Tabellengewichte sind keine Belege für das Eigengewicht. [Outfit-Helfer](https://github.com/allengchour-glitch/aban-news-landing/blob/c70415369ef36b952066566e7523639d5025b143/dropship/codex-social/antwort/CODEX-OUTFIT-HELFER-PLAN-20261213.md) nur geplant, keine Umsetzung.
+
 # R448 · Kaufwege FR, 13.12.2026
 
 - **SEO-KAUFWEG** · [Beleg und Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/cb29a5015d1384fdd5b224a07545e057c7fafaf4/dropship/codex-social/antwort/KAUFWEGE-FR-20261213-R448.json). Acht FR-Ersatztexte aus R447 öffentlich bestätigt. 17 Textziele und vier Produktseiten mit 28 neuen FR-Feldern geprüft. Vor Bildzuordnung und DE-Farbnamen die angefragte Zustimmung und den aktuellen Stand prüfen. Keine Zuordnung für Rot ohne Beleg. Verkaufseinheit von 15470075576705 und Material der Kratzsäule offen.

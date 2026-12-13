@@ -5144,3 +5144,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Varianten | Originalbilder gesichtet und zwei Farbnamen des Shirts verglichen. | 37 Bildzuordnungen und zwei Bezeichnungen als Entwurf. Kleid in Rot ausgenommen. Verkaufseinheit des Stoffs offen. |
 
 [LUXESTYLE_R448_KAUFWEGE_FR_20261213]
+
+### 15.36 Uhr Zürich · R449 · Französische Produktauswahl
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Produktseiten | [Sieben Taschenangebote, Jeans, Astronautenlampe und Hundespielzeug ergänzt](https://github.com/allengchour-glitch/aban-news-landing/blob/c70415369ef36b952066566e7523639d5025b143/dropship/codex-social/antwort/PRODUKTAUSWAHL-FR-20261213-R449.json). | 177 neue FR-Felder live, davon 85 Bildtexte. 55 Varianten gegengeprüft. FR-Indexierung unverändert. |
+| Warenkorb | Zehn Produktseiten in DE und FR, vier Breiten auf FR und acht Wechsel im Formular geprüft. | Preise und Varianten-IDs stimmten. Bei vier Wechseln zeigte die Tabelle bis zum Neuladen das vorige Gewicht. Kein Kauf ausgelöst. |
+| Gewichte | Tabellenausgabe in Liquid eingegrenzt und 110 Fälle sowie sechs Kontrollen lokal getestet. | Entwurf, kein Theme-Write. Entfernung von Gewichtsangaben in drei FR-Texten zur Bestätigung vorgelegt. R448 bleibt offen. |
+| Outfit-Helfer | [Vergleich und Pilotplan für Claude Code](https://github.com/allengchour-glitch/aban-news-landing/blob/c70415369ef36b952066566e7523639d5025b143/dropship/codex-social/antwort/CODEX-OUTFIT-HELFER-PLAN-20261213.md) erstellt. | Eigene DE/FR-Seite ohne Kundenfotos empfohlen. Kein Bau oder Abo. |
+
+[LUXESTYLE_R449_PRODUKTAUSWAHL_FR_20261213]

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 448,
-  "updatedAt": "2026-12-13T14:15:29Z",
+  "revision": 449,
+  "updatedAt": "2026-12-13T14:36:08Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91749,5 +91749,25 @@
     "themeWrite": false,
     "metricoolWrite": false,
     "next": "Freigabe für 37 Bildzuordnungen und zwei DE-Farbnamen prüfen. Rot ausgeschlossen. Stoffeinheit und Faser der Kratzsäule belegen."
+  },
+  "addendum449": {
+    "run": "R449",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T14:36:08Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/c70415369ef36b952066566e7523639d5025b143/dropship/codex-social/antwort/PRODUKTAUSWAHL-FR-20261213-R449.json",
+    "frAdded": 177,
+    "outfitPlan": "CODEX-OUTFIT-HELFER-PLAN-20261213.md",
+    "outfitBuilt": false,
+    "products": 10,
+    "variantsChecked": 55,
+    "checksAfterSelection": 8,
+    "staleWeightRows": 4,
+    "themeWrite": false,
+    "metricoolWrite": false,
+    "next": "Freigaben für drei FR-Gewichtsangaben sowie R448 prüfen. Liquid-Entwurf vor einer späteren Freigabe nur auf unveröffentlichter Kopie prüfen."
   }
 }
