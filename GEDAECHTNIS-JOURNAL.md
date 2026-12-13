@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 🎯 Ursache 0 Käufe in Google Ads gefunden (Betreiber-Screenshots 22:00 UTC)
+Shopify-App «Google & YouTube» → Conversion measurement «On», aber Tabelle Shopify-Ereignisse → Ziel überall «–»: «Direktkauf abgeschlossen» war keinem Google-Ads-Ziel zugeordnet. Ads-Konto 7198263241 hat nur Aktion «Kauf» (WEBPAGE, primär, 0 Conversions 30 T). Betreiber soll Stift → Ziel «Kauf» setzen. Nachmessen 14.12. per GAQL (metrics.all_conversions).
+
 ## 2026-12-13 📬 Mail-Check 21:50 UTC (Betreiber «check alle mails»)
 Zoho+Gmail gelesen. Neu: CJ «Price Adjustment» LX1061 (01:57 UTC) — erledigt, CJ-API zeigt SHIPPED 13.12. 06:09, Tracking da. LX1056/1058 weiter UNSHIPPED (CJ-Antwort 12:59 nur Floskel, Eskalation 16:38 gesendet, Wiedervorlage 14.12. 08:55). Registrierungen schmuckzone.de + Shirtee.Cloud (21:11–21:15, vom Betreiber selbst, Shirtee wartet auf E-Mail-Bestätigung). Samsung-Konto gesperrt (privat, nach Fehlversuchen). Rest = Info (Auszahlungen, Judge.me, TikTok-Dev, Newsletter).
 

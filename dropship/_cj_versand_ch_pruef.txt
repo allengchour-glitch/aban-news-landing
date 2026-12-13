@@ -19743,3 +19743,9 @@ r3l-smartwatch-mit-touch-display-e3ec93	1FE873FC-B54B-4252-BF22-3C4598ED3647	7	7
 smart-armband-mit-integrierten-kopfhorern-13eeba	36504FCC-7837-4F03-B7DA-54447A8F7855	7	5.88	ok	landeseite
 led-drehlampe-wiederaufladbar-443520	1773552506241552384	7	9.01	ok	landeseite
 v19-smart-armband-mit-ppg-und-spo2	07C12653-55B7-4E3E-A596-B60E937DADC1	7	6.11	ok	landeseite
+tragbares-magnetisches-wireless-ladegerat-fur-756288	1772867218603253760	7	5.73	ok	landeseite
+wasserdichtes-smartphone-armband-04bd80	39EDEE85-9B01-445D-AEAB-60934BFD8E5F	7	8.10	ok	landeseite
+smartwatch-mit-temperaturmessung-36e64b	1B5203A8-A31A-4116-A120-7F88B4CA1A3F	7	5.73	ok	landeseite
+xiaomi-sanzhu-metall-armband-d0385f	A8A35759-04AD-40B0-9E9F-6FB80260EE21	16	5.32	ok	landeseite
+game-card-schutzbox-372992	1600888026480259072	16	5.23	ok	landeseite
+herren-handtasche-aus-vollnarbigem-leder-625800	2607041400571626600	16	21.83	ok	landeseite
