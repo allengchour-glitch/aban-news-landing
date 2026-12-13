@@ -4996,3 +4996,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Adapter | Gespeicherten Theme-Hinweis aus R432 und öffentlich beide Sprachen nachgeprüft. | Entwurf unverändert. Veröffentlichung separat offen. Kein verifiziertes EU-Foto. |
 
 [LUXESTYLE_R433_STARTSEITE_20261213]
+
+### R434 · Manuelle Fortsetzung vor dem Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Pinterest | [18 Pin-Ziele und drei bestehende UUIDs](https://github.com/allengchour-glitch/aban-news-landing/blob/9f3d195388044eaa995918ba2a57a63cbbf179c8/dropship/codex-social/antwort/PINTEREST-20261213-R434.md) abgeglichen. Planung 13.–20.12. samt Teilfenstern und Folgewoche geprüft. | 15 Instagram-Importe führen zu Instagram, 3 Pins direkt zum Shop. Sechs Kanäle 13.–20.12. ohne sichtbare Termine. Keine eigene Publikation. |
+| Messung | Pinterest 06.–12.12. abgerufen, 06.–11.12. messbar. | 3444 Impressionen, 64 Interaktionen, 60 Pin-Klicks, 3 ausgehende Klicks, 4 Speicherungen. 12.12. hierfür unbekannt. Heute Pinterest nicht doppelt abrufen. |
+| Shopify | 72 fehlende FR-Felder bei drei Pin-Zielen und zwei weiteren Produkten ergänzt. 56 Varianten, neun mobile HTML-Aufrufe und fünf Shop.com-Seiten geprüft. | Live bestätigt. Kuhmotiv in FR direkt verlinkt. Pin vom 09.12. öffnet weiter Hunde. DE-Bestätigung für zwei Hemden angefragt. |
+| Vorbereitung | Zwei Pin-Entwürfe und lokalen Zieltest mit 18 Negativfällen an Claude übergeben. | Bildrechte und Verlauf je Master offen. Kein Deployment, keine neue Planung. Kenntnisnahme unbekannt. |
+
+[LUXESTYLE_R434_PINTEREST_20261213]

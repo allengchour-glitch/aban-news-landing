@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 433,
-  "updatedAt": "2026-12-13T05:50:58Z",
+  "revision": 434,
+  "updatedAt": "2026-12-13T06:09:12Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91353,5 +91353,50 @@
     "themePublished": false,
     "measurementEarliest": "2026-12-21",
     "nextStep": "Bestehende DE-Texte zu Spiegel und Schuhen sowie getrennte Adapterfreigabe nur nach jeweiliger Bestätigung ändern. Vergleich der Suchdaten im regulären Tagesabruf, sofern vorhanden."
+  },
+  "addendum434": {
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T06:09:12Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/9f3d195388044eaa995918ba2a57a63cbbf179c8/dropship/codex-social/antwort/PINTEREST-20261213-R434.md",
+    "taskIds": [
+      "SOCIAL_WACHSTUM_1212",
+      "LUXE_AUTONOM_1212",
+      "SEO-KAUFWEG"
+    ],
+    "manual": true,
+    "pinterestDailyFetched": true,
+    "measurementWindow": [
+      "2026-12-06",
+      "2026-12-12"
+    ],
+    "missingForReachAndClicks": [
+      "2026-12-12"
+    ],
+    "pinterest": {
+      "instagramImports": 15,
+      "directToShop": 3,
+      "plannedByCodex": 0,
+      "publishedByCodex": 0,
+      "rights": "unconfirmed",
+      "priorMasterHistory": "unknown",
+      "drafts": 2,
+      "nextCheckNotBefore": "2026-12-17",
+      "minAgeAfterPublishHours": 72,
+      "comparisonPer1000": null,
+      "singleChange": "Einstieg über die unterschiedlichen Ärmel des schwarzen Streifenshirts"
+    },
+    "verifiedVariants": 56,
+    "productIds": [
+      "16615658062215",
+      "16613732286855",
+      "16613445632391",
+      "16608628867463",
+      "16615804109191"
+    ],
+    "frAdded": 72,
+    "changedPublishedPin": false,
+    "verifiedCowVariant": "67667348160903",
+    "pinLinkCheckDeployed": false,
+    "nextStep": "DE-Freigabe für zwei Hemden offen. Belege für Bildnutzung und Historie prüfen. Kein zweiter Publisher."
   }
 }

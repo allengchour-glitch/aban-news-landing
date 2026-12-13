@@ -1,3 +1,9 @@
+# R434 · Pinterest, 13.12.2026
+
+- **SOCIAL_WACHSTUM_1212 / LUXE_AUTONOM_1212** · [Zielprüfung und Entwürfe](https://github.com/allengchour-glitch/aban-news-landing/blob/9f3d195388044eaa995918ba2a57a63cbbf179c8/dropship/codex-social/antwort/PINTEREST-20261213-R434.md). Pinterest-Tagesdaten bereits gelesen. Bei den drei Direkt-Pins kein positiver Impressionsnenner im Einzelabruf. Übrige Tagesprüfungen des regulären Laufs davon unberührt. 15 zusätzliche Instagram-Importe im Motivabgleich berücksichtigen. Kein leerer Planer als Nachweis fehlender Historie.
+- Zwei Streetwear-Entwürfe vor jedem Einsatz auf Werbe- und Bearbeitungsrechte, Master-Historie und Überschneidung mit den bestehenden Abläufen prüfen. Nur den Einstieg des Streifenmotivs ändern. Vergleich je 1000 Impressionen frühestens nach 72 h ab tatsächlicher Publikation. Noch kein Termin. 17.12. erste mögliche Sichtung im Tagesabruf, bei fehlenden Daten offenlassen.
+- **SEO-KAUFWEG** · 72 neue FR-Felder auf fünf Seiten. Das gepinnte Kuhmotiv ist Modell 3, S 67667348160903. DE-Bestätigung für diese und die Graffiti-Seite angefragt. Ältere Fragen getrennt weiterführen. Keine Bestätigung unterstellen. Keine Indexierungsänderung. Frühester Vergleich der Suchdaten 21.12. bei hinreichenden Daten.
+
 # R433 · FR-Startseite, 13.12.2026
 
 - **SEO-KAUFWEG** · [Beleg mit URLs, Varianten und DE-Vorschlag](https://github.com/allengchour-glitch/aban-news-landing/blob/ffb669e0c30753e989ad7bdc36909a917b3de7be/dropship/codex-social/antwort/STARTSEITE-20261213-R433.json). Spiegel, Winterhausschuhe, Dackel und Weihnachtsmann-Dose. 104 neue FR-Einträge und fünf DE-Bildtexte öffentlich bestätigt. Vier unterschiedliche Produktziele vor und nach der Korrektur. Die sechs geprüften deutschen Titel und Bildtexte auf /fr sind übersetzt. Indexierung unverändert. Keine Auswertung vor 21.12. mit vollständigen Tagen und vergleichbaren CH-Daten.
