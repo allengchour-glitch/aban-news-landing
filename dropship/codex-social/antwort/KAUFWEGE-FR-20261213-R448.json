@@ -1,0 +1,259 @@
+{
+  "run": "R448",
+  "asOf": "2026-12-13T15:15:29+01:00",
+  "shop": "luxestyle.ch",
+  "manual": true,
+  "categoryEdits": 8,
+  "addedProductFields": 28,
+  "collections": {
+    "damen-mode": {
+      "links": [
+        "/fr/collections/damen-kleider",
+        "/fr/collections/damen-jeans",
+        "/fr/collections/jeans-denim",
+        "/fr/collections/accessoires",
+        "/fr/products/elegantes-blumenkleid-639000",
+        "/fr/products/karierte-bluse-633600"
+      ],
+      "lead": "Robe ou jean, quelle longueur préférez-vous ?",
+      "meta": "Mode femme chez LuxeStyle. Comparez les coupes des robes et des jeans et choisissez la longueur qui vous convient.",
+      "cards": 29,
+      "robots": [
+        "noindex, follow"
+      ],
+      "id": "gid://shopify/Collection/687524381057"
+    },
+    "fur-ihn": {
+      "links": [
+        "/fr/collections/herren-pullover-strick",
+        "/fr/collections/herren-jacken-maentel"
+      ],
+      "lead": "Veste ou manteau, que porterez-vous dessous ?",
+      "meta": "Vestes, manteaux et pulls pour homme chez LuxeStyle. Comparez les coupes en tenant compte des vêtements que vous portez en dessous.",
+      "cards": 23,
+      "robots": [
+        "noindex, follow"
+      ],
+      "id": "gid://shopify/Collection/687522283905"
+    },
+    "wohnen-dekoration": {
+      "links": [
+        "/fr/collections/koerbe-behaelter",
+        "/fr/collections/vasen-blumenvasen",
+        "/fr/collections/vorhaenge",
+        "/fr/collections/sub-beleuchtung",
+        "/fr/products/acryl-beistelltisch-fur-wohn-und-schlafzimmer-184768"
+      ],
+      "lead": "Paniers et vases se choisissent aussi selon la profondeur de votre étagère.",
+      "meta": "Maison et décoration chez LuxeStyle. Choisissez vos paniers de rangement et vos vases selon la profondeur et la hauteur de vos étagères.",
+      "cards": 13,
+      "robots": [
+        "noindex, follow"
+      ],
+      "id": "gid://shopify/Collection/687522775425"
+    },
+    "sub-haustier": {
+      "links": [
+        "/fr/collections/tier-betten-koerbe",
+        "/fr/collections/tierspielzeug",
+        "/fr/collections/kratzbaeume",
+        "/fr/products/sisal-kratzsaule-fur-katzen-629500"
+      ],
+      "lead": "Couchage pour chien ou chat ? Observez la position de votre animal au repos.",
+      "meta": "Articles pour chiens et chats chez LuxeStyle. Choisissez un couchage selon la position de votre animal au repos et des jouets adaptés à sa taille.",
+      "cards": 12,
+      "robots": [
+        "noindex, follow"
+      ],
+      "id": "gid://shopify/Collection/688564470145"
+    }
+  },
+  "products": [
+    {
+      "url": "https://luxestyle.ch/fr/products/elegantes-blumenkleid-639000",
+      "product": "gid://shopify/Product/15454047437185",
+      "variant": "gid://shopify/ProductVariant/55907111928193",
+      "title": "Robe fleurie à manches courtes et col rond",
+      "photo": "gid://shopify/MediaImage/69930621993345",
+      "chf": "21.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "variantsRead": 5,
+      "button": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/products/karierte-bluse-633600",
+      "product": "gid://shopify/Product/15449568739713",
+      "variant": "gid://shopify/ProductVariant/55882553262465",
+      "title": "Chemisier à petits carreaux et manches courtes",
+      "photo": "gid://shopify/MediaImage/69875409027457",
+      "chf": "18.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "variantsRead": 25,
+      "button": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/products/acryl-beistelltisch-fur-wohn-und-schlafzimmer-184768",
+      "product": "gid://shopify/Product/15478274687361",
+      "variant": "gid://shopify/ProductVariant/55996400206209",
+      "title": "Petite table d’appoint en acrylique transparent",
+      "photo": "gid://shopify/MediaImage/70326074442113",
+      "chf": "63.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "variantsRead": 1,
+      "button": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/products/sisal-kratzsaule-fur-katzen-629500",
+      "product": "gid://shopify/Product/15453791125889",
+      "variant": "gid://shopify/ProductVariant/55904852148609",
+      "title": "Griffoir vertical pour chat en forme de banane",
+      "photo": "gid://shopify/MediaImage/69926764020097",
+      "chf": "79.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "variantsRead": 1,
+      "button": true
+    }
+  ],
+  "verifiedLinks": 17,
+  "removedMismatch": "/fr/collections/sub-baby-kids",
+  "browser": {
+    "test": "Lokale Wiedergabe der öffentlich gelesenen DE/FR-Kaufwege auf den acht FR-Seiten mit Styles, ohne Drittanbieter-Tracking. Sichtbare Titel, Kacheln oder Auswahlfelder, kein Überlauf. Kein Kauf.",
+    "widths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "cases": 32
+  },
+  "pending": {
+    "status": "Entwurf",
+    "changes": [
+      {
+        "id": "gid://shopify/Product/15413724676481",
+        "handle": "mini-kleid-mit-ruschen-spaghetti-trager-elastisch-sommer-2026",
+        "groups": [
+          {
+            "name": "Weiss",
+            "image": "gid://shopify/MediaImage/69556075659649",
+            "variantIds": [
+              "gid://shopify/ProductVariant/55751079461249",
+              "gid://shopify/ProductVariant/55751079494017",
+              "gid://shopify/ProductVariant/55751079526785",
+              "gid://shopify/ProductVariant/55751079559553"
+            ]
+          },
+          {
+            "name": "Schwarz",
+            "image": "gid://shopify/MediaImage/69556075495809",
+            "variantIds": [
+              "gid://shopify/ProductVariant/55751079592321",
+              "gid://shopify/ProductVariant/55751079625089",
+              "gid://shopify/ProductVariant/55751079657857",
+              "gid://shopify/ProductVariant/55751079690625"
+            ]
+          },
+          {
+            "name": "Blau",
+            "image": "gid://shopify/MediaImage/69556075463041",
+            "variantIds": [
+              "gid://shopify/ProductVariant/55751079723393",
+              "gid://shopify/ProductVariant/55751079756161",
+              "gid://shopify/ProductVariant/55751079788929",
+              "gid://shopify/ProductVariant/55751079821697"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/15449568739713",
+        "handle": "karierte-bluse-633600",
+        "groups": [
+          {
+            "name": "Gelb",
+            "image": "gid://shopify/MediaImage/69875409125761",
+            "variantIds": [
+              "gid://shopify/ProductVariant/55882553262465",
+              "gid://shopify/ProductVariant/55882553295233",
+              "gid://shopify/ProductVariant/55882553328001",
+              "gid://shopify/ProductVariant/55882553360769",
+              "gid://shopify/ProductVariant/55882553393537"
+            ]
+          },
+          {
+            "name": "Himmelblau",
+            "image": "gid://shopify/MediaImage/69875409256833",
+            "variantIds": [
+              "gid://shopify/ProductVariant/55882553426305",
+              "gid://shopify/ProductVariant/55882553459073",
+              "gid://shopify/ProductVariant/55882553491841",
+              "gid://shopify/ProductVariant/55882553524609",
+              "gid://shopify/ProductVariant/55882553557377"
+            ]
+          },
+          {
+            "name": "Schwarz",
+            "image": "gid://shopify/MediaImage/69875409027457",
+            "variantIds": [
+              "gid://shopify/ProductVariant/55882553590145",
+              "gid://shopify/ProductVariant/55882553622913",
+              "gid://shopify/ProductVariant/55882553655681",
+              "gid://shopify/ProductVariant/55882553688449",
+              "gid://shopify/ProductVariant/55882553721217"
+            ]
+          },
+          {
+            "name": "Braun",
+            "image": "gid://shopify/MediaImage/69875409322369",
+            "variantIds": [
+              "gid://shopify/ProductVariant/55882553753985",
+              "gid://shopify/ProductVariant/55882553786753",
+              "gid://shopify/ProductVariant/55882553819521",
+              "gid://shopify/ProductVariant/55882553852289",
+              "gid://shopify/ProductVariant/55882553885057"
+            ]
+          },
+          {
+            "name": "Pink",
+            "image": "gid://shopify/MediaImage/69875409158529",
+            "variantIds": [
+              "gid://shopify/ProductVariant/55882553917825",
+              "gid://shopify/ProductVariant/55882553950593",
+              "gid://shopify/ProductVariant/55882553983361",
+              "gid://shopify/ProductVariant/55882554016129",
+              "gid://shopify/ProductVariant/55882554048897"
+            ]
+          }
+        ]
+      }
+    ],
+    "optionNames": [
+      {
+        "product": "gid://shopify/Product/15465883763073",
+        "optionId": "gid://shopify/ProductOption/17903151448449",
+        "valueId": "gid://shopify/ProductOptionValue/12150799499649",
+        "old": "Schwarz mit roten Kordeln",
+        "new": "Schwarz mit roten Linien",
+        "affectedVariants": 5
+      },
+      {
+        "product": "gid://shopify/Product/15465883763073",
+        "optionId": "gid://shopify/ProductOption/17903151448449",
+        "valueId": "gid://shopify/ProductOptionValue/12150799532417",
+        "old": "Schwarz Grau Linie",
+        "new": "Schwarz mit grauen Linien",
+        "affectedVariants": 5
+      }
+    ]
+  },
+  "notes": [
+    "Unklare Farbe Rot beim Kleid ausgenommen.",
+    "Acryl laut Produkttext und Shopfoto 31 × 20 × 22 cm. Zweites Foto zeigt ein grösseres Format.",
+    "Kratzsäule mit abweichenden Angaben Sisal und Hanf. Französische Fassung ohne Faserzusage. Nur Verpackungsmasse angegeben.",
+    "Stoff 15470075576705 ohne verifizierte Verkaufseinheit, unverändert."
+  ]
+}
