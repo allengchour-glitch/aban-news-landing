@@ -1,10 +1,24 @@
 {
- "stand": "11.12.2026 ~21:00 UTC",
+ "stand": "13.12.2026 ~12:40 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
-   "hinweis": "Nur dieser eine Schritt. Alles andere eilt nicht.",
+   "hinweis": "Heute zwei Schritte: CJ-Preisdifferenz und die Index-Links.",
    "items": [
+    {
+     "id": "cj_lx1061_preisdifferenz",
+     "titel": "CJ: Preisdifferenz bei LX1061 prüfen",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "warum": "CJ hat am 13.12. mit «Price Adjustment» auf die Bestellung SD2612091920100643700 (M22-Drohne, LX1061) hingewiesen. Der Auftrag steht seit dem 09.12. auf PROCESSING ohne Lagerabgang, vermutlich wegen dieser Differenz. Ich zahle bei CJ nie, die Schnittstelle zeigt nichts Offenes (Guthaben $55.74).",
+     "schritte": [
+      "CJ-App oder cjdropshipping.com > Bestellungen > LX1061 öffnen.",
+      "Die gemeldete Preisdifferenz ansehen und bestätigen oder bezahlen, wenn sie stimmt.",
+      "Ist sie unklar: kurz im CJ-Chat nachfragen (Bestellnummer SD2612091920100643700)."
+     ],
+     "einfuege": [],
+     "danach": "Ich prüfe danach in der Schnittstelle, ob der Auftrag das Lager verlässt, und kann dem Kunden eine Statusmail entwerfen."
+    },
     {
      "id": "index_heute",
      "dynamisch": "index",
@@ -17,20 +31,6 @@
       "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
      ],
      "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
-    },
-    {
-     "id": "pixel_diagnose_trennen",
-     "titel": "Shopify: Pixel «Diagnose» trennen",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "warum": "Der Test-Pixel «Diagnose» hat seinen Zweck erfüllt. Er läuft sonst für alle Besucher weiter und sendet Testereignisse an Google Analytics. Der Pixel «LuxeStyle Trichter» bleibt verbunden.",
-     "schritte": [
-      "Shopify-App > Einstellungen > Kundenereignisse.",
-      "Beim Pixel «Diagnose» auf «Aktionen» tippen > «Trennen».",
-      "Prüfen, dass der Statuspunkt grau wird und «LuxeStyle Trichter» grün bleibt."
-     ],
-     "einfuege": [],
-     "danach": "Morgen 11:30 UTC lese ich in GA4 aus den Besuchen echter Kunden, ob add_to_cart und begin_checkout ankommen (view_item kam an)."
     }
    ]
   },
@@ -162,7 +162,7 @@
      "id": "spaeter",
      "titel": "Hinweise (nichts zu tun)",
      "art": "info",
-     "warum": "Nur zum Wissen. Was du tun kannst, steht in den Gruppen darüber.",
+     "warum": "Nur zum Wissen. Was du tun kannst, steht in den Gruppen darüber. Neu 13.12.: Alle 86 Drohnen-Produkte tragen den Hinweisblock «Vor dem Kauf: Drohnen in der Schweiz» (Registrierung, Haftpflicht, Alter, Lieferzeit). Entscheid offen: Soll ich die Unterkategorien der 226 neuesten Produkte per Regel zuordnen (Trockenlauf und Sicherung zuerst)? Index-Runde 14 kommt Mo 14.12. ~06:30 UTC.",
      "liste": [
       "**Fortura läuft von selbst:** Bestellungen gehen als Datei an Fortura, ich sende keine Fortura-Mails mehr von mir aus. Dein Handy meldet sich nur bei «Fortura #…: hängt», «kein Lieferschein», «nicht lagernd» oder «Zugang»; ich lese es beim nächsten Lauf und lege dir bei Bedarf einen fertigen Mail-Entwurf hin, den du nur sendest.",
       "**Entscheide führt die Sitzung aus:** Du hast am 07.12. «entscheide alles selber» gesagt. Rechtstexte (Druck-Lieferzeit), Theme-Satz auf Französisch, Herrenuhr als Hero-Pin, Sterne-Hinweis, Kaufleiste (zweiter Tipp), Entwürfe für Personalisierungs-Artikel ohne Eingabefeld und die Elektronik-Filter erledige ich; der Stand steht im Journal, du musst nichts tun.",
