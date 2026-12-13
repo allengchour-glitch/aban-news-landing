@@ -469,3 +469,14 @@
 | unklar |  | [Kinder-Telefonuhr mit Touchscreen](https://luxestyle.ch/products/kinder-telefonuhr-mit-touchscreen-03bdbf) |
 | unklar-sim | Anruf/Video ohne Netzangabe | [Smartwatch mit Bluetooth-Anruf, Herzfrequenz & GPS](https://luxestyle.ch/products/smartwatch-mit-bluetooth-anruf-herzfrequenz-gp-760320) |
 | unklar-sim | SIM ohne Netz | [Smartwatch mit Kamera, GPS und SIM-Kartenslot](https://luxestyle.ch/products/smartwatch-mit-kamera-gps-und-sim-kartenslot-766656) |
+
+## Lauf 2026-12-13 14:14 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| 4g | 4G | [4G Kinder Smartwatch mit Videoanruf](https://luxestyle.ch/products/4g-kinder-smartwatch-mit-videoanruf-200576) |
+| 4g | 4G | [Kinder-Smartwatch mit Telefonfunktion, 4G](https://luxestyle.ch/products/kinder-smartwatch-mit-telefonfunktion-4g-915072) |
+| 4g | 4G | [Smartwatch mit Videoanruf und GPS-Tracking](https://luxestyle.ch/products/smartwatch-mit-videoanruf-und-gps-tracking-800832) |
+| 4g | all Netcom | [Kinder-Smartwatch mit Kamera & Ortung](https://luxestyle.ch/products/kinder-smartwatch-mit-kamera-ortung-943488) |
+| teilweise-2g | GSM+Bluetooth | [Smartwatch mit Kamera, SIM- und TF-Karten-Slot](https://luxestyle.ch/products/smartwatch-mit-kamera-sim-und-tf-karten-slot-492352) |
+| unklar |  | [Kinder-Telefonuhr](https://luxestyle.ch/products/kinder-telefonuhr-41eadc) |

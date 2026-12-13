@@ -604,3 +604,7 @@ gid://shopify/Product/16799680692615	long-sleeve-t-shirt-mit-blumenstickerei-sch
 gid://shopify/Product/16799680725383	spitzenkleid-fur-schwangere-mit-kurzen-armeln-14e9e9	Spitzenkleid für Schwangere mit kurzen Ärmeln
 gid://shopify/Product/16799741673863	armelloses-kleid-mit-print-und-kurzem-ruckente-363712	Ärmelloses Kleid mit Print und kurzem Rückenteil
 gid://shopify/Product/16799809962375	hundegeschirr-mit-leine-sunset-orange-638100	Hundegeschirr mit Leine – Sunset Orange
+gid://shopify/Product/16799846367623	hundepullover-mit-totenkopf-motiv-weihnachten-456704	Hundepullover mit Totenkopf-Motiv · Weihnachten
+gid://shopify/Product/16799846498695	gestreiftes-freizeithemd-mit-kurzarm-609900	Gestreiftes Freizeithemd mit Kurzarm
+gid://shopify/Product/16800053985671	lidschatten-palette-9-5-g-630528	Lidschatten-Palette · 9,5 g
+gid://shopify/Product/16800065192327	concealer-stick-set-mit-3-farben-617300	Concealer-Stick-Set mit 3 Farben

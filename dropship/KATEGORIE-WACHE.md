@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-13T13:10Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-13T14:12Z
 
-Aktive gescannt: 303 · ohne Kategorie: 303 · heute gesetzt: 292 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 40 · ohne Kategorie: 40 · heute gesetzt: 29 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- jacquard-spitze-v-ausschnitt-langarmbluse-406848 · Damenmode → Apparel & Accessories > Clothing
-- strickpullover-fur-hunde-und-katzen-041792 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- schurze-ohne-armel-aus-baumwolle-einfarbig-4aa9ea · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- herrenhemd-aus-baumwolle-solid-color-weiss-602700 · Herrenmode → Apparel & Accessories > Clothing
-- langarmliges-satin-top-mit-tiefem-v-ausschnitt-542656 · Damenmode → Apparel & Accessories > Clothing
+- wc-rohrreiniger-mit-druckluft-1-stuck-040000 · Werkzeug & Heimwerken → Hardware > Tools
+- wandregal-aus-kiefernholz-mit-40-x-40-cm-620800 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- abdeckstift-mit-farbwechsel-effekt-605700 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
+- chenille-sofabezug-wasserabweisend-pflanzenmus-619400 · Wohnen & Deko → Home & Garden > Decor
+- kinder-freizeitschuhe-mit-rutschfester-gummiso-604608 · Kinderschuhe → Apparel & Accessories > Shoes
 
