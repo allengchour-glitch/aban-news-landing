@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kit-Download nach der Zahlung · 13.12.2026
+
+QUELLE Main 0c8a90ed6, Übergabe R432 und offene Arbeiten geprüft. Der Abgleich
+beginnt nach dem Kaufweg aus PR 3384. `automation/stripe_sync.py` setzt beim
+Anlegen die Produktkennung in den Rückkehrlink und in die Stripe-Metadaten.
+Die beiden Dankeseiten übergaben bisher nur die erste Bestellkennung.
+Bei sieben simulierten Widersprüchen gab die Funktion jeweils einen Link aus.
+Eine echte Fehlzustellung ist damit nicht nachgewiesen.
+
+Jetzt prüft `functions/api/kit-download.js` die Kennung der Stripe-Antwort
+und vergleicht das bezahlte Paket mit der Produktangabe im Link, falls vorhanden.
+Bei Abweichungen entfällt die Dateiprüfung. Beide Sprachversionen prüfen
+die Antwort zusätzlich. Wer schon gezahlt hat, kann die Prüfung wiederholen.
+Kein neuer Kauf nötig. Ältere eindeutige Links ohne Produktangabe bleiben gültig.
+
+GEMESSEN mit Testdaten bestanden 136 Lieferprüfungen und 84 Browserfälle
+auf Deutsch und Englisch bei 390 und 1440 Pixeln. Im Katalogtest bestanden
+alle 51 Zuordnungen mit Stripe-Link auch im alten Format. Alle 2550 vertauschten
+Zuordnungen blieben ohne Dateiprüfung und ohne Link. Keine echten Käufe,
+geschützten Downloads oder Nachrichten. Finanzielle Wirkung nicht gemessen.
+
 ## Kaufkarten aus Rechnern und Ratgebern · 12.12.2026 abends
 
 Main 7aaa1f3a6, Tagesprotokoll R425 und offene Arbeiten abgeglichen. Der
