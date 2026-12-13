@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-13T18:36Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-13T19:33Z
 
-Aktive gescannt: 41 · ohne Kategorie: 41 · heute gesetzt: 30 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 17 · ohne Kategorie: 17 · heute gesetzt: 6 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- armbanduhr-manner-quarz-multifunktion-minimali-405440 · Uhren → Apparel & Accessories > Jewelry > Watches
-- langarmliges-damenkleid-club-bar-6e97c9 · Damenmode → Apparel & Accessories > Clothing
-- bogenknoten-oberkorperloses-sommerkleid-rot-621700 · Damenmode → Apparel & Accessories > Clothing
-- steering-wheel-fashion-uhr-112256 · Uhren → Apparel & Accessories > Jewelry > Watches
-- v-ausschnitt-lange-armel-tailliert-langes-klei-830976 · Damenmode → Apparel & Accessories > Clothing
+- sandalen-mit-plattform-und-absatz-424448 · Damenschuhe → Apparel & Accessories > Shoes
+- leichte-sportsandale-fur-damen-345728 · Damenschuhe → Apparel & Accessories > Shoes
+- leoparden-sandalen-aus-pu-und-gummi-838439 · Damenschuhe → Apparel & Accessories > Shoes
+- flache-sandalen-mit-quadratischem-kopfteil-379392 · Damenschuhe → Apparel & Accessories > Shoes
+- hohe-sandalen-mit-zehenclip-und-kreuzriemen-524928 · Damenschuhe → Apparel & Accessories > Shoes
 
