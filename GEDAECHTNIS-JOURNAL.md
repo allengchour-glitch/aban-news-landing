@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 💍 csv4you-Login geht (Betreiber gab Passwort im Chat 23:00 UTC)
+Zugang in /tmp/csv4you_env.sh (600; nach Neustart weg → aus Sitzungsprotokoll 13.12. oder per «Passwort vergessen» an info@). Login per POST login-csv-datenservice.html (Felder formular=send, sitename aus Formular, login_name, login_pass) → /?start=true. Stand 23:00: GALLAY-Daten NOCH NICHT freigeschaltet (Datenpool leer, keine Universaldateien) — wartet auf Zahlungseingang. Erinnerung 16.12. 09:17 UTC (trig_016f5UKucb49uCyLCx7WeTkV) prüft und importiert.
+
 ## 2026-12-13 💍 Schmuckzone ganz automatisch (Betreiber «du sollst alles automatisieren, ich will nichts machen am schluss»)
 Klickliste-Karte entfernt. Weg ohne Betreiber: (1) Zoho info@ auf Freischalt-Mail GALLAY/csv4you beobachten; (2) csv4you-Zugang über «Passwort vergessen» an info@luxestyle.ch (Mail per Zoho lesbar) selbst setzen, Passwort nur in /tmp (600), jederzeit per Reset wiederholbar — Zugang zu schmuckzone.de liegt in der Registrierungsmail; (3) Universaldateien Modeschmuck DE + Bestand laden, Import nur Modeschmuck, Bestand per Aufseher stündlich. Bestellungen bei GALLAY bleiben Vorkasse = Zahlung durch Betreiber (Push), alles andere automatisch.
 
