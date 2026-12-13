@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 443,
-  "updatedAt": "2026-12-13T12:26:41Z",
+  "revision": 444,
+  "updatedAt": "2026-12-13T12:52:20Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91642,5 +91642,28 @@
     "newPosts": false,
     "theme": "local_only",
     "nextStep": "Bildrechte und Register vor direktem Pin prüfen. Geschenkkarten sowie Suche in Vorschau testen."
+  },
+  "addendum444": {
+    "run": "R444",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T12:52:20Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG",
+      "LUXE_AUTONOM_1212",
+      "SOCIAL_WACHSTUM_1212"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/573e8de1882b8a87039e926d43a5d3767dfe0794/dropship/codex-social/antwort/PINTEREST-VORLAUF-20261213-R444.json",
+    "productIds": [
+      "16763759296903",
+      "15520400212353"
+    ],
+    "addedFR": 44,
+    "checkedVariants": 11,
+    "metricoolWrite": false,
+    "verifiedImportsToday": 2,
+    "blockedCarousels": 3,
+    "diagnosisOnly": true,
+    "next": "Pin-Abstände, Rechte und Baukasten-Video prüfen"
   }
 }

@@ -5094,3 +5094,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Mobile Suche | Newsletter und Hilfehinweis im lokalen Test für Suchseiten angepasst. Kartenbilder im Modell geprüft und 14 Taschenvarianten mit den Fotos verglichen. | Erstes Produktbild im Test bedienbar. Keine Änderung am aktiven Theme oder an Taschennamen. |
 
 [LUXESTYLE_R443_PINTEREST_20261213]
+
+### R444 · Manuelle Fortsetzung am 13.12. um 13.52 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Pinterest | [Vier Pin-Ziele und die Planung bis 20.12. geprüft](https://github.com/allengchour-glitch/aban-news-landing/blob/573e8de1882b8a87039e926d43a5d3767dfe0794/dropship/codex-social/antwort/PINTEREST-VORLAUF-20261213-R444.json). | Zwei heutige Importe bestätigt. Nur Instagram 08.52 Uhr in Metricool. Kein eigener Post. Ältere Videos mit abweichender Stückzahl bzw. altem Preis. |
+| Vorlauf | Acht Artikel in vier Karussells abgeglichen und den Fristfehler nachgestellt. | Drei Karussells gesperrt. Beim Kissen fehlen Freigabebelege. 60 Tests der Sperren und 11 für die neue Warnung lokal bestanden. Kein Betriebsnachweis. |
+| Shop | 44 fehlende FR-Felder beim Portemonnaie und beim Kissen ergänzt und öffentlich geprüft. | Alle elf Varianten in DE und FR mit passendem Bild, Preis und aktivem Kaufknopf. Keine Bestellung. |
+
+[LUXESTYLE_R444_VORLAUF_20261213]

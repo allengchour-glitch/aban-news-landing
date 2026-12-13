@@ -1,3 +1,8 @@
+# R444 · Pinterest und Kaufweg, 13.12.2026
+
+- **LUXE_AUTONOM_1212 / SOCIAL_WACHSTUM_1212** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/573e8de1882b8a87039e926d43a5d3767dfe0794/dropship/codex-social/antwort/PINTEREST-VORLAUF-20261213-R444.json). Nur Instagram 465980155 in Metricool. Beide heutigen Pins sind Importe. Kein neuer Push. Vorlauf seit Oktober abgelaufen. Als Nächstes die unterschiedlichen Pin-Abstände und die produktive Sperrprüfung klären. Frist unverändert.
+- **SEO-KAUFWEG** · 44 französische Felder live. DE/FR für elf Varianten geprüft. Beim Baukasten 16615664451975 Stückzahl, Videoaktion und je nach Liefermodell passende Galerie klären. Portemonnaie-Reel zeigt alten Preis.
+
 # R443 · Pinterest und Suche, 13.12.2026
 
 - **LUXE_AUTONOM_1212 / SOCIAL_WACHSTUM_1212** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/3f6981e0f3d3da0d4a1d5da6d270dc9a5bf51165/dropship/codex-social/antwort/PINTEREST-SUCHE-20261213-R443.json). Zwei Importe ohne direkten Produktlink. In Metricool ist heute bisher nur Instagram 465980155 bestätigt. Choker aktuell mit rueckhol-0907 gesperrt. Bis 20.12. keine weiteren sichtbaren Termine. Vorlauf endet im Oktober. Vor dem nächsten direkten Pin Rechte, Freigabe, Register und Kalender gegenprüfen. Keine neue Messung oder Ausspielung.
