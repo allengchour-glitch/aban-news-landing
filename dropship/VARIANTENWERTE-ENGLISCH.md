@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-12 12:10 UTC, Stand 2026-12-13 06:22 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-12 12:10 UTC, Stand 2026-12-13 07:48 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **61'201**
-- Optionen mit englischen Werten (Kandidaten): 1'910
-- Optionen übersetzt: **4** · Werte übersetzt: **9**
-- Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 6'211
+- Produkte gesehen: **61'801**
+- Optionen mit englischen Werten (Kandidaten): 1'962
+- Optionen übersetzt: **34** · Werte übersetzt: **178**
+- Optionen nur codebereinigt: 5
+- Werte mit unbekanntem Wort (unverändert): 6'324
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 65
+- übersprungen «kleidungsstueck-im-wert»: 67
 - übersprungen «kollision-nach-uebersetzung»: 31
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -48,6 +48,8 @@
 - `16765781279111` [Farbe] **Baumwoll-Gazekleid für Neugeborene** — overall: Gauze Bear Beige Free Hat | Gauze Bear White Free Hat | Pink Gauze Bear Hat | Cherry Jumpsuit With Hat | Love Gauze Sling One Piece Hat | Green Flower Gauze Hat
 - `16765841473927` [Farbe] **Babykleidungs-Set aus Wollmischung, 2 Stück** — hose, jacke · Titel nennt Set: Purple set | Purple pants | Grey coat | Purple coat | Grey set | Grey trousers
 - `16775782564231` [Farbe] **Baby-Set: Blumenstrickjacke & Shorts** — jacke, overall · Titel nennt Set: Romper Iron Yellow | Coat Iron Yellow
+- `16798126735751` [Farbe] **Baby Strampler Set aus Baumwolle, 2-teilig** — jacke, overall · Titel nennt Set: Red coat | Baby romper
+- `16798288576903` [Farbe] **Hanfu-Set für Familie · Baumwolle · Sommer** — hose, jacke, kleid · Titel nennt Set: Girl dress | Girl dress-100 | Girl dress-110 | Girl dress-120 | Girl dress-130 | Girl dress-140 | Girl dress-150 | Female dress
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -114,5 +116,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 182, `powder` 126, `inner` 93, `high` 91, `core` 90, `french` 84, `size` 78, `elegant` 78, `opp` 72, `one` 68, `bear` 66, `of` 61, `cherry` 59, `×` 56, `diamond` 54, `to` 53, `four` 51, `color` 50, `shell` 50, `code` 47, `lotus` 46, `yards` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `star` 42, `rabbit` 42, `chain` 41, `little` 41, `weiß` 41, `avocado` 40, `basic` 38, `light` 36, `(insole` 36, `full` 35, `carbon` 35, `old` 35, `⟨satzbau:material-vor-farbe⟩` 33, `plush` 33, `space` 33, `li` 33, `unlocked` 33, `locked` 33, `two` 31, `tc` 31, `three` 30, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `deer` 29, `rice` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `dinosaur` 28, `gun` 28, `blossom` 28, `intergold` 28, `about` 28, `tea` 26, `the` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24
+`⟨satzbau:adjektiv-vor-nomen⟩` 184, `powder` 137, `inner` 93, `high` 91, `core` 90, `french` 84, `size` 78, `elegant` 78, `opp` 72, `bear` 69, `one` 68, `of` 63, `cherry` 59, `×` 56, `to` 55, `diamond` 54, `color` 53, `four` 51, `shell` 50, `code` 47, `lotus` 46, `yards` 46, `star` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `rabbit` 42, `chain` 41, `little` 41, `weiß` 41, `avocado` 40, `basic` 38, `plush` 37, `light` 36, `(insole` 36, `full` 35, `carbon` 35, `old` 35, `three` 34, `⟨satzbau:material-vor-farbe⟩` 33, `space` 33, `li` 33, `unlocked` 33, `locked` 33, `two` 31, `tc` 31, `rice` 31, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `deer` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `dinosaur` 28, `gun` 28, `blossom` 28, `suit` 28, `intergold` 28, `about` 28, `tea` 27, `the` 26, `gel` 26, `stickers` 26, `happy` 25
 
