@@ -5017,3 +5017,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Pinterest | Vorhandene 15 Instagram-Importe mit den Produktpfaden abgeglichen. Sechs lokale Gegenproben. | Nun 4 statt 1 der Artikel im Bio-Regal. 11 fehlen. Mütze und Fusswärmer ausgelassen. Keine neuen Pins, keine neuen Kennzahlabfragen, kein Deployment. |
 
 [LUXESTYLE_R435_BIO_20261213]
+
+### R436 · Manuelle Shop-Verbesserung vor dem Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shop | [Zwei manuelle Kollektionen](https://github.com/allengchour-glitch/aban-news-landing/blob/f78ff52467b0a66e6e68b4db58cbc8486b4a8fe0/dropship/codex-social/antwort/SHOP-20261213-R436.json) mit Originalbildern erstellt und nur auf Shop veröffentlicht. | Hundepullover mit 2 und Geschenke unter CHF 20 mit 4 Artikeln. 25 bzw. 19 Varianten geprüft. Alle zwölf direkten Produktlinks aus DE und FR öffnen das geprüfte Variantenbild mit Preis und Kaufknopf. |
+| Französisch | 4 Angaben für die Kollektionen und 31 für Gesichtskissen und Bratpfanne ergänzt. | Beide Titel auf dem FR-Profil und alle acht Varianten im Webshop bestätigt. DE-Lieferumfang der Pfanne und Lampentext zur Klärung ausstehend. |
+| Navigation | Suche auf Shop.com und die drei Shopify-Menüs geprüft. Zweisprachige Fotoauswahl als lokale PDF erstellt. | Die vier hervorgehobenen Karten sind gleich geblieben. Native App-Platzierung offen. Kein Theme-, Budget- oder Social-Eingriff. |
+
+[LUXESTYLE_R436_SHOP_20261213]

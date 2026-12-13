@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 435,
-  "updatedAt": "2026-12-13T06:30:16Z",
+  "revision": 436,
+  "updatedAt": "2026-12-13T06:46:28Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91429,5 +91429,29 @@
     "missing": 11,
     "newPublicationsByCodex": 0,
     "nextStep": "Mini-Getränkekühler gegen den beworbenen Preis und die richtige Variante abgleichen. Keine Werbung für ungeklärte Mützenfarben oder gesperrten Fusswärmer."
+  },
+  "addendum436": {
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T06:46:28Z",
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/f78ff52467b0a66e6e68b4db58cbc8486b4a8fe0/dropship/codex-social/antwort/SHOP-20261213-R436.json",
+    "taskIds": [
+      "SEO-KAUFWEG",
+      "LUXE_AUTONOM_1212"
+    ],
+    "manual": true,
+    "publication": "301971014017",
+    "newShopOnly": {
+      "761693602183": 2,
+      "761693634951": 4
+    },
+    "directProductLinksVerified": 12,
+    "frAdded": 35,
+    "shopWebSearch": true,
+    "nativePlacement": "unknown",
+    "pendingDE": [
+      "15520407650689",
+      "16797819765127"
+    ],
+    "nextStep": "Deckel und Projektor-Angaben erst nach Bestätigung korrigieren. Geschenkpreise vor weiterer Bewerbung prüfen."
   }
 }

@@ -1,3 +1,8 @@
+# R436 · Shop-Kanal, 13.12.2026
+
+- **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f78ff52467b0a66e6e68b4db58cbc8486b4a8fe0/dropship/codex-social/antwort/SHOP-20261213-R436.json). Nur Shop 301971014017. Manuelle Kollektionen Hundepullover 761693602183 und Geschenke unter CHF 20 761693634951 sind in DE und FR erreichbar. Vor erneutem Hervorheben Geschenkpreise prüfen. 35 FR-Ergänzungen. Suche auf Shop.com bestätigt. Native Platzierung und separate App-Suche bleiben offen. Keine Änderung an den drei Shopify-Menüs.
+- **Nächster Schritt** · Korrektur der bestehenden DE-Angaben bei 15520407650689 und 16797819765127 ausdrücklich angefragt, Antwort noch offen. Der Glasdeckel gehört nur zur entsprechenden Variante. Bei der Lampe Modell gegen Folien und Ton prüfen, bis dahin nicht in Licht & Wohnen aufnehmen. Keine weiteren Tagesabfragen.
+
 # R435 · Social-Kaufwege, 13.12.2026
 
 - **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Belege](https://github.com/allengchour-glitch/aban-news-landing/blob/057f06510b6cbb5f5ea213a4a93dfb8f7c91ac24/dropship/codex-social/antwort/BIO-20261213-R435.json). Manuelle Kollektion 756379189639 mit 52 Produkten. Die vier Einstiege zeigen Wasserhahn-Adapter, LED-Band und Luvo auf Platz 3, 4 und 7. Zwölf öffentliche Pfade geprüft. Die bisherige Reihenfolge und der Link zur rosa Bürste bleiben erhalten. Live 56 FR-Ergänzungen, DE unverändert.
