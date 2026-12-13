@@ -16,11 +16,11 @@
 <meta property="og:locale" content="de_DE"><meta property="og:site_name" content="aban news">
 <meta name="theme-color" content="#d97706">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">
+<script type="application/ld+json" id="workbook-produkt">
 {"@context":"https://schema.org","@type":"Product","name":"KI-Sichtbarkeits-Audit — selbst prüfen, ob KI dich nennt",
 "description":"Ausfüllbares Workbook mit Anleitung, Fragevorlagen, eigenem Prüfprotokoll und 90-Tage-Plan. KI-Antworten werden von dir selbst geprüft und eingetragen.",
 "brand":{"@type":"Organization","name":"aban news"},
-"offers":{"@type":"Offer","price":"29","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://abannews.com/ki-sichtbarkeit-audit.html"}}
+"offers":{"@type":"Offer","price":"29","priceCurrency":"EUR","url":"https://abannews.com/ki-sichtbarkeit-audit.html"}}
 </script>
 <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--amber:#d97706;--amber-dk:#b45309;--amber-lt:#fde9c8;--cream:#fef3c7;--ink:#1f2937;--ink2:#374151;--muted:#6b7280;--line:#ece3d4;--bg:#fffbf5;--card:#fff}
@@ -151,25 +151,54 @@ footer a{color:var(--muted)}</style>
 <script src="/js/checkout-config.js"></script>
 <script>
 var URL_=(window.ABAN_CHECKOUT&&window.ABAN_CHECKOUT.AUDIT_BUY_URL)||"";
-/* Reihenfolge: zentraler Eintrag in js/checkout-config.js, sonst der Kauf-Link aus
-   dem Shop-Katalog (den schreibt stripe-shop.yml), sonst Mail-Bestellung. So wird
-   der Knopf live, sobald der Katalog einen Link hat — ohne Codeänderung hier. */
+/* Die zentrale Konfiguration hat Vorrang vor dem Shop-Katalog.
+   Bei widersprüchlichen Angaben bleibt die E-Mail-Anfrage erhalten. */
 (function(){var b=document.getElementById("buybtn");
 function kaufziel(u){
   if(typeof u!=="string")return "";
   u=u.trim();if(!/^https:\/\//i.test(u)||/[\u0000-\u0020\u007f]/.test(u))return "";
   try{var ziel=new URL(u);return ziel.protocol==="https:"&&!ziel.username&&!ziel.password?ziel.href:"";}catch(e){return "";}
 }
-function scharf(u,preis){
+// Bei Stripe bestimmt der Pfad den Payment Link, auch mit Kampagnenparametern.
+function kennung(u){
+  var adresse=kaufziel(u);if(!adresse)return "";
+  var ziel=new URL(adresse);
+  ziel.hash="";
+  if(ziel.hostname==="buy.stripe.com")ziel.search="";
+  return ziel.href;
+}
+function preisGleich(preis,angebot){
+  var m=/^([A-Z]{3}|€|\$)?\s*(\d{1,9}(?:[.,]\d{2})?)\s*([A-Z]{3}|€|\$)?$/.exec(preis);
+  if(!m||(!m[1]&&!m[3])||(m[1]&&m[3]))return false;
+  var w=m[1]||m[3];
+  return (w==="€"?"EUR":w==="$"?"USD":w)===angebot.priceCurrency
+    &&Number(m[2].replace(",","."))===Number(angebot.price);
+}
+function preisPasst(preis){
+  var angebot;
+  try{angebot=JSON.parse(document.getElementById("workbook-produkt").textContent).offers;}
+  catch(e){return false;}
+  if(!angebot||typeof angebot.price!=="string"||!/^\d{1,9}(?:\.\d{2})?$/.test(angebot.price)
+     ||Number(angebot.price)<=0||!["EUR","CHF","USD"].includes(angebot.priceCurrency))return false;
+  var anzeige=document.querySelector(".buybox .price");
+  var text=anzeige&&anzeige.firstChild&&anzeige.firstChild.nodeValue;
+  // Bei fehlendem Katalogpreis bleibt der neutrale Knopf ohne Preistext.
+  return !!text&&preisGleich(text.trim(),angebot)&&(!preis||preisGleich(preis,angebot));
+}
+function scharf(u,preis,katalog){
   u=kaufziel(u);if(!u)return;
   var p=typeof preis==="string"?preis.trim():"";
+  if(!preisPasst(p))return;
+  var ziel=kennung(u), config=window.ABAN_CHECKOUT||{};
+  if(Object.keys(config).some(function(k){return k!=="AUDIT_BUY_URL"&&kennung(config[k])===ziel;}))return;
+  if(katalog&&katalog.some(function(x){return x&&x.slug!=="ki-sichtbarkeit-audit"&&kennung(x.buy)===ziel;}))return;
   b.href=u;b.target="_blank";b.rel="noopener";b.textContent=p?"Workbook holen — "+p:"Zum Workbook-Checkout";document.getElementById("bestellhinweis").textContent="Der Knopf öffnet den Checkout für das Audit-Workbook. Bitte prüfe die Zahlungs- und Lieferangaben vor dem Kauf.";
 }
 if(URL_){scharf(URL_);return;}
 fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){
   if(!Array.isArray(l))return;
   var treffer=l.filter(function(x){return x&&typeof x==="object"&&!Array.isArray(x)&&x.slug==='ki-sichtbarkeit-audit'});
-  if(treffer.length===1)scharf(treffer[0].buy,treffer[0].price);
+  if(treffer.length===1)scharf(treffer[0].buy,treffer[0].price,l);
 }).catch(function(){});})();
 </script>
 </div></main>

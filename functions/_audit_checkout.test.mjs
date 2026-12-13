@@ -16,13 +16,16 @@ const initialHref = text(anchor[0].match(/\bhref="([^"]*)"/i)[1]);
 const initialText = text(anchor[1]), initialNote = text(note[1]);
 const base = 'https://demo.invalid/ki-sichtbarkeit-audit.html';
 const own = { slug: 'ki-sichtbarkeit-audit', buy: 'https://demo.invalid/audit-workbook', price: '29 €' };
+const produkt = scripts.find(m => m[0].includes('id="workbook-produkt"'))?.[1];
+const boxPreis = html.match(/<div class="price">([^<]+)<small>/)?.[1];
 let ok = 0, fehler = 0;
 function pruefe(wert, name) {
   if (wert) ok++;
   else { fehler++; console.error('FEHLER: ' + name); }
 }
 
-async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, netzfehler = false, jsonfehler = false } = {}) {
+async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, netzfehler = false, jsonfehler = false,
+                               config = {}, angebot = produkt, sichtbar = boxPreis } = {}) {
   const b = { target: '', rel: '', textContent: initialText, _href: new URL(initialHref, base).href,
     setAttribute(name, value) { this[name] = String(value); },
     removeAttribute(name) { this[name] = ''; } };
@@ -35,9 +38,11 @@ async function lauf(katalog, { zentral = '', ohneConfig = false, status = 200, n
     },
   });
   const hint = { textContent: initialNote }, calls = [];
-  const window = ohneConfig ? {} : { ABAN_CHECKOUT: { AUDIT_BUY_URL: zentral } };
+  const window = ohneConfig ? {} : { ABAN_CHECKOUT: { ...config, AUDIT_BUY_URL: zentral } };
   vm.runInNewContext(source, { window, URL,
-    document: { getElementById: id => id === 'buybtn' ? b : id === 'bestellhinweis' ? hint : null },
+    document: { querySelector: sel => sel === '.buybox .price' && sichtbar ? {firstChild:{nodeValue:sichtbar}} : null,
+      getElementById: id => id === 'buybtn' ? b : id === 'bestellhinweis' ? hint :
+      id === 'workbook-produkt' && angebot ? {textContent:angebot} : null },
     fetch: async (url, options) => {
       calls.push({ url, options });
       if (url !== '/data/shop-products.json') throw new Error('Nur die lokale Demo-Katalogantwort ist erlaubt.');
@@ -142,6 +147,38 @@ for (const [name, buy] of [
   checkout(zentral, buy.trim(), name + ' aus der zentralen Config');
   pruefe(zentral.calls.length === 0, name + ': zentrale Config behält Vorrang');
 }
+pruefe(!!produkt && !produkt.includes('schema.org/InStock'), 'Keine unbestätigte Lagerzusage');
+for (const price of ['CHF 29', '29 CHF', '€19', '29,01 €', '€29.99', '$29', '29', 'ab 29 €', '29 €/Monat']) {
+  anfrage(await lauf([{ ...own, price }]), 'Abweichende oder unklare Konditionen ' + price);
+}
+for (const price of ['€29', 'EUR 29.00', '29,00 €', '29 €']) {
+  checkout(await lauf([{ ...own, price }]), own.buy, 'Betrag und Währung stimmen überein', price);
+}
+for (const angebot of [null, 'kein JSON', '{}', '{"offers":{"price":29,"priceCurrency":"CHF"}}']) {
+  anfrage(await lauf([own], {angebot}), 'Seitenpreis nicht bestätigt');
+}
+for (const sichtbar of [null, '29 CHF', '19 €']) {
+  anfrage(await lauf([own], {sichtbar}), 'Abweichende Kaufbox bei Kataloglink');
+  anfrage(await lauf([], {sichtbar, zentral:own.buy}), 'Abweichende Kaufbox bei zentralem Link');
+}
+anfrage(await lauf([{...own, price:'CHF 29'}], {angebot:'{"offers":{"price":"29","priceCurrency":"CHF"}}'}),
+  'Katalog und Suchdaten in CHF reichen bei sichtbarem Europreis nicht');
+for (const [buy, fremd] of [
+  [own.buy, own.buy], [own.buy, ' HTTPS://DEMO.invalid:443/a/../audit-workbook '],
+  ['https://buy.stripe.com/Demo1?utm_source=test', 'https://buy.stripe.com/Demo1#info'],
+]) {
+  const zeile = {...own, buy}, andere = {slug:'anderes', buy:fremd};
+  for (const liste of [[zeile, andere], [andere, zeile]]) {
+    anfrage(await lauf(liste), 'Gleiches Kaufziel in zwei Produkten');
+  }
+  for (const config of [{MONITOR_ABO_URL:fremd}, {PAKET_BUY_URL:fremd}]) {
+    anfrage(await lauf([zeile], {config}), 'Katalogziel schon anderweitig zugeordnet');
+    const h = await lauf([], {config, zentral:buy});
+    anfrage(h, 'Zentrales Ziel schon anderweitig zugeordnet');
+    pruefe(h.calls.length === 0, 'Widerspruch in der Konfiguration nicht übergehen');
+  }
+}
+checkout(await lauf([own], {config:{MONITOR_ABO_URL:own.buy+'-abo'}}), own.buy, 'Anderes Abo stört nicht', own.price);
 for (const status of [401, 403, 404, 429, 500]) anfrage(await lauf([own], { status }), 'HTTP' + status);
 anfrage(await lauf([own], { netzfehler: true }), 'Netzfehler');
 anfrage(await lauf([own], { jsonfehler: true }), 'JSON-Fehler');

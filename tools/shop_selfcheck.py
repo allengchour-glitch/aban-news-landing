@@ -88,7 +88,7 @@ def main() -> int:
     ok.append(f"Live-Produkte (shop-products.json): {len(live)}")
     for s in cat_slugs:
         if s not in live_slugs:
-            warn.append(f"Kit '{s}' noch nicht live — Stripe-Shop-Workflow dafür noch laufen lassen")
+            warn.append(f"Kit '{s}' fehlt im Shop. Vor dem Stripe-Abgleich Betrag, Währung und Lieferzuordnung prüfen.")
 
     # 3) Geschützte ZIPs
     kits_dir = REPO / "downloads" / "kits"

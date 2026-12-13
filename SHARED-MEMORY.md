@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Checkout für das Audit-Workbook · 13.12.2026 morgens
+
+[Übergabe zur Währungsprüfung](docs/CODEX-CLAUDE-UEBERGABE.md). QUELLE
+Verkaufsseite 29 EUR, Kit-Katalog 29 CHF. Entscheidung des Inhabers offen.
+Bei Abweichungen lässt der Stripe-Abgleich das Workbook aus. E-Mail-Anfrage
+bleibt verfügbar. Keine Preisänderung und kein eigener Checkout aktiviert.
+
 ## Codex · Bestellung vor dem Kit-Download abgleichen · 13.12.2026
 
 [Übergabe zum Download](docs/CODEX-CLAUDE-UEBERGABE.md). Nach der Rückkehr
