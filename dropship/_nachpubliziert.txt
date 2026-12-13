@@ -608,3 +608,5 @@ gid://shopify/Product/16799846367623	hundepullover-mit-totenkopf-motiv-weihnacht
 gid://shopify/Product/16799846498695	gestreiftes-freizeithemd-mit-kurzarm-609900	Gestreiftes Freizeithemd mit Kurzarm
 gid://shopify/Product/16800053985671	lidschatten-palette-9-5-g-630528	Lidschatten-Palette · 9,5 g
 gid://shopify/Product/16800065192327	concealer-stick-set-mit-3-farben-617300	Concealer-Stick-Set mit 3 Farben
+gid://shopify/Product/16800372883847	handgemachtes-kupfer-armband-mit-totenkopf-114688	Handgemachtes Kupfer-Armband mit Totenkopf
+gid://shopify/Product/16800372949383	automatischer-futterautomat-mit-app-steuerung-062976	Automatischer Futterautomat mit App-Steuerung
