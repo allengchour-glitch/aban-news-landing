@@ -227,5 +227,13 @@
     "link_id": "plink_1ULqRfRXvVMyfaIriS5U2X5g",
     "cents": 1400,
     "currency": "chf"
+  },
+  "ki-sichtbarkeit-audit": {
+    "product": "prod_Vnw4JfDvwe8mdu",
+    "price": "price_1UmKBtRXvVMyfaIriL5wfSTx",
+    "link": "https://buy.stripe.com/3cI3cx8ii93e03Zgvb5wI1a",
+    "link_id": "plink_1UmKBuRXvVMyfaIrBN71w0fh",
+    "cents": 2900,
+    "currency": "eur"
   }
 }
