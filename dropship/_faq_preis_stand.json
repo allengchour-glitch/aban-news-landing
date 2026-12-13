@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-10T14:59:47Z",
+ "zeit": "2026-12-13T20:04:43Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -31,7 +31,9 @@
     "bis_einstieg": "CHF 52.90",
     "median": "CHF 26.90"
    },
-   "befunde": []
+   "befunde": [
+    "selbst-gestalten: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "damen-jacken-kunstfell": {
    "block": true,
@@ -55,7 +57,9 @@
     "bis_einstieg": "CHF 140.90",
     "median": "CHF 37.90"
    },
-   "befunde": []
+   "befunde": [
+    "damen-jacken-kunstfell: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "weihnachtspyjama-familie": {
    "block": true,
@@ -85,7 +89,9 @@
     "bis_einstieg": "CHF 28.90",
     "median": "CHF 16.90"
    },
-   "befunde": []
+   "befunde": [
+    "weihnachtspyjama-familie: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "weihnachten-2026": {
    "block": true,
@@ -107,15 +113,17 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 433,
-    "aktiv": 333,
-    "aktiv_onlineshop": 333,
+    "produkte": 446,
+    "aktiv": 344,
+    "aktiv_onlineshop": 344,
     "ab": "CHF 14.90",
     "bis": "CHF 100.00",
     "bis_einstieg": "CHF 59.90",
     "median": "CHF 22.90"
    },
-   "befunde": []
+   "befunde": [
+    "weihnachten-2026: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "tier-pullover": {
    "block": true,
@@ -145,7 +153,9 @@
     "bis_einstieg": "CHF 34.90",
     "median": "CHF 20.90"
    },
-   "befunde": []
+   "befunde": [
+    "tier-pullover: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "punk-gothic-schmuck": {
    "block": true,
@@ -175,7 +185,9 @@
     "bis_einstieg": "CHF 60.90",
     "median": "CHF 18.90"
    },
-   "befunde": []
+   "befunde": [
+    "punk-gothic-schmuck: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "trinkbrunnen-katzen": {
    "block": true,
@@ -205,15 +217,17 @@
     "bis_einstieg": "CHF 232.90",
     "median": "CHF 40.90"
    },
-   "befunde": []
+   "befunde": [
+    "trinkbrunnen-katzen: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "futterautomaten": {
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 28.90",
+    "ab": "CHF 22.90",
     "bis": "CHF 157.90",
-    "median": "CHF 74.90",
+    "median": "CHF 79.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [],
@@ -221,15 +235,18 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 53,
-    "aktiv": 53,
-    "aktiv_onlineshop": 53,
-    "ab": "CHF 28.90",
+    "produkte": 61,
+    "aktiv": 61,
+    "aktiv_onlineshop": 61,
+    "ab": "CHF 25.90",
     "bis": "CHF 157.90",
     "bis_einstieg": "CHF 157.90",
-    "median": "CHF 74.90"
+    "median": "CHF 79.90"
    },
-   "befunde": []
+   "befunde": [
+    "futterautomaten: ab-Preis (CHF 22.90 → CHF 25.90)",
+    "futterautomaten: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "gliederarmbaender": {
    "block": true,
@@ -259,7 +276,9 @@
     "bis_einstieg": "CHF 97.90",
     "median": "CHF 22.90"
    },
-   "befunde": []
+   "befunde": [
+    "gliederarmbaender: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "personalisierte-ringe": {
    "block": true,
@@ -285,7 +304,8 @@
    },
    "befunde": [
     "personalisierte-ringe: bis-Preis (CHF 44.90 → CHF 20.90)",
-    "personalisierte-ringe: aktive Produkte (≥ 10 → 3)"
+    "personalisierte-ringe: aktive Produkte (≥ 10 → 3)",
+    "personalisierte-ringe: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
    ]
   },
   "make-up-sets": {
@@ -309,14 +329,16 @@
    },
    "ist": {
     "produkte": 84,
-    "aktiv": 83,
-    "aktiv_onlineshop": 83,
+    "aktiv": 80,
+    "aktiv_onlineshop": 80,
     "ab": "CHF 15.90",
     "bis": "CHF 70.90",
     "bis_einstieg": "CHF 69.90",
-    "median": "CHF 26.90"
+    "median": "CHF 27.90"
    },
-   "befunde": []
+   "befunde": [
+    "make-up-sets: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "zirkonia-moissanit-ketten": {
    "block": true,
@@ -348,7 +370,9 @@
     "bis_einstieg": "CHF 78.90",
     "median": "CHF 16.90"
    },
-   "befunde": []
+   "befunde": [
+    "zirkonia-moissanit-ketten: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "kratzbaeume": {
    "block": true,
@@ -372,7 +396,9 @@
     "bis_einstieg": "CHF 153.90",
     "median": "CHF 46.90"
    },
-   "befunde": []
+   "befunde": [
+    "kratzbaeume: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "licht-nachtlicht-projektor": {
    "block": true,
@@ -390,15 +416,17 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 317,
-    "aktiv": 308,
-    "aktiv_onlineshop": 308,
+    "produkte": 329,
+    "aktiv": 319,
+    "aktiv_onlineshop": 319,
     "ab": "CHF 15.90",
     "bis": "CHF 150.90",
     "bis_einstieg": "CHF 150.90",
     "median": "CHF 24.90"
    },
-   "befunde": []
+   "befunde": [
+    "licht-nachtlicht-projektor: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "weihnachtspullover": {
    "block": true,
@@ -428,7 +456,9 @@
     "bis_einstieg": "CHF 29.90",
     "median": "CHF 20.90"
    },
-   "befunde": []
+   "befunde": [
+    "weihnachtspullover: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "futterautomat-fur-katze-527488": {
    "block": false,
@@ -454,15 +484,17 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 290,
-    "aktiv": 141,
-    "aktiv_onlineshop": 141,
+    "produkte": 296,
+    "aktiv": 146,
+    "aktiv_onlineshop": 146,
     "ab": "CHF 15.90",
     "bis": "CHF 128.90",
     "bis_einstieg": "CHF 128.90",
     "median": "CHF 22.90"
    },
-   "befunde": []
+   "befunde": [
+    "pc-gaming: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "kochutensilien-sets": {
    "block": true,
@@ -492,7 +524,9 @@
     "bis_einstieg": "CHF 72.90",
     "median": "CHF 34.40"
    },
-   "befunde": []
+   "befunde": [
+    "kochutensilien-sets: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "glaetteisen-locken-foehn": {
    "block": true,
@@ -522,7 +556,9 @@
     "bis_einstieg": "CHF 134.90",
     "median": "CHF 29.90"
    },
-   "befunde": []
+   "befunde": [
+    "glaetteisen-locken-foehn: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "lockenstaebe": {
    "block": true,
@@ -552,7 +588,9 @@
     "bis_einstieg": "CHF 80.90",
     "median": "CHF 29.90"
    },
-   "befunde": []
+   "befunde": [
+    "lockenstaebe: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "wasserfester-schmuck": {
    "block": true,
@@ -582,7 +620,9 @@
     "bis_einstieg": "CHF 40.90",
     "median": "CHF 16.90"
    },
-   "befunde": []
+   "befunde": [
+    "wasserfester-schmuck: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "edelstahl-titanarmbaender-vergoldet": {
    "block": true,
@@ -612,7 +652,9 @@
     "bis_einstieg": "CHF 25.90",
     "median": "CHF 18.90"
    },
-   "befunde": []
+   "befunde": [
+    "edelstahl-titanarmbaender-vergoldet: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "stern-mond-schmuck": {
    "block": true,
@@ -642,7 +684,9 @@
     "bis_einstieg": "CHF 33.90",
     "median": "CHF 16.90"
    },
-   "befunde": []
+   "befunde": [
+    "stern-mond-schmuck: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "herren-jeans-bootcut": {
    "block": true,
@@ -672,7 +716,9 @@
     "bis_einstieg": "CHF 47.90",
     "median": "CHF 27.90"
    },
-   "befunde": []
+   "befunde": [
+    "herren-jeans-bootcut: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "herren-jeans-destroyed": {
    "block": true,
@@ -702,7 +748,9 @@
     "bis_einstieg": "CHF 56.90",
     "median": "CHF 26.40"
    },
-   "befunde": []
+   "befunde": [
+    "herren-jeans-destroyed: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "personalisierte-armbaender": {
    "block": true,
@@ -732,7 +780,9 @@
     "bis_einstieg": "CHF 26.90",
     "median": "CHF 17.40"
    },
-   "befunde": []
+   "befunde": [
+    "personalisierte-armbaender: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "personalisierte-ketten": {
    "block": true,
@@ -762,7 +812,9 @@
     "bis_einstieg": "CHF 24.90",
     "median": "CHF 16.40"
    },
-   "befunde": []
+   "befunde": [
+    "personalisierte-ketten: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "creolen-ohrclips": {
    "block": true,
@@ -792,7 +844,9 @@
     "bis_einstieg": "CHF 30.90",
     "median": "CHF 17.90"
    },
-   "befunde": []
+   "befunde": [
+    "creolen-ohrclips: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "kombisets-kette-armband-ohrringe": {
    "block": true,
@@ -822,7 +876,9 @@
     "bis_einstieg": "CHF 36.90",
     "median": "CHF 18.90"
    },
-   "befunde": []
+   "befunde": [
+    "kombisets-kette-armband-ohrringe: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "perlen-edelsteinarmbaender": {
    "block": true,
@@ -852,7 +908,9 @@
     "bis_einstieg": "CHF 100.90",
     "median": "CHF 19.90"
    },
-   "befunde": []
+   "befunde": [
+    "perlen-edelsteinarmbaender: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "ringsets-stapelringe": {
    "block": true,
@@ -882,7 +940,9 @@
     "bis_einstieg": "CHF 51.90",
     "median": "CHF 17.90"
    },
-   "befunde": []
+   "befunde": [
+    "ringsets-stapelringe: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "zirkonia-strassringe": {
    "block": true,
@@ -912,7 +972,9 @@
     "bis_einstieg": "CHF 71.90",
     "median": "CHF 16.90"
    },
-   "befunde": []
+   "befunde": [
+    "zirkonia-strassringe: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "perlen-ohrringe": {
    "block": true,
@@ -942,7 +1004,9 @@
     "bis_einstieg": "CHF 32.90",
     "median": "CHF 20.90"
    },
-   "befunde": []
+   "befunde": [
+    "perlen-ohrringe: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "armreifen-bangles": {
    "block": true,
@@ -972,7 +1036,9 @@
     "bis_einstieg": "CHF 52.90",
     "median": "CHF 25.90"
    },
-   "befunde": []
+   "befunde": [
+    "armreifen-bangles: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "edelstahl-titanketten": {
    "block": true,
@@ -1002,7 +1068,9 @@
     "bis_einstieg": "CHF 38.90",
     "median": "CHF 16.90"
    },
-   "befunde": []
+   "befunde": [
+    "edelstahl-titanketten: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "lederarmbaender": {
    "block": true,
@@ -1032,7 +1100,9 @@
     "bis_einstieg": "CHF 40.90",
     "median": "CHF 15.90"
    },
-   "befunde": []
+   "befunde": [
+    "lederarmbaender: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "schmuck-sets": {
    "block": true,
@@ -1062,7 +1132,9 @@
     "bis_einstieg": "CHF 59.90",
     "median": "CHF 18.90"
    },
-   "befunde": []
+   "befunde": [
+    "schmuck-sets: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "damen-jacken-kapuze": {
    "block": true,
@@ -1092,7 +1164,9 @@
     "bis_einstieg": "CHF 122.90",
     "median": "CHF 33.90"
    },
-   "befunde": []
+   "befunde": [
+    "damen-jacken-kapuze: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "damen-jacken-trench": {
    "block": true,
@@ -1122,7 +1196,9 @@
     "bis_einstieg": "CHF 60.90",
     "median": "CHF 32.90"
    },
-   "befunde": []
+   "befunde": [
+    "damen-jacken-trench: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "damen-kleider-satin": {
    "block": true,
@@ -1152,7 +1228,9 @@
     "bis_einstieg": "CHF 125.90",
     "median": "CHF 27.90"
    },
-   "befunde": []
+   "befunde": [
+    "damen-kleider-satin: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "damen-kleider-leinen": {
    "block": true,
@@ -1182,7 +1260,9 @@
     "bis_einstieg": "CHF 112.90",
     "median": "CHF 25.90"
    },
-   "befunde": []
+   "befunde": [
+    "damen-kleider-leinen: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "herren-jeans-loose": {
    "block": true,
@@ -1212,7 +1292,9 @@
     "bis_einstieg": "CHF 121.90",
     "median": "CHF 26.90"
    },
-   "befunde": []
+   "befunde": [
+    "herren-jeans-loose: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "herren-jacken-winter": {
    "block": true,
@@ -1242,7 +1324,9 @@
     "bis_einstieg": "CHF 119.90",
     "median": "CHF 37.90"
    },
-   "befunde": []
+   "befunde": [
+    "herren-jacken-winter: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "herren-jacken-kapuze": {
    "block": true,
@@ -1264,15 +1348,18 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 54,
-    "aktiv": 51,
-    "aktiv_onlineshop": 51,
+    "produkte": 55,
+    "aktiv": 52,
+    "aktiv_onlineshop": 52,
     "ab": "CHF 18.90",
-    "bis": "CHF 54.90",
-    "bis_einstieg": "CHF 51.90",
+    "bis": "CHF 63.90",
+    "bis_einstieg": "CHF 61.90",
     "median": "CHF 25.90"
    },
-   "befunde": []
+   "befunde": [
+    "herren-jacken-kapuze: bis-Preis (CHF 54.90 → CHF 63.90)",
+    "herren-jacken-kapuze: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "tanz-ballettschuhe": {
    "block": true,
@@ -1302,7 +1389,9 @@
     "bis_einstieg": "CHF 136.90",
     "median": "CHF 24.90"
    },
-   "befunde": []
+   "befunde": [
+    "tanz-ballettschuhe: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "tier-accessoires": {
    "block": true,
@@ -1332,7 +1421,9 @@
     "bis_einstieg": "CHF 73.90",
     "median": "CHF 19.90"
    },
-   "befunde": []
+   "befunde": [
+    "tier-accessoires: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "tier-anti-schling": {
    "block": true,
@@ -1362,7 +1453,9 @@
     "bis_einstieg": "CHF 84.90",
     "median": "CHF 24.90"
    },
-   "befunde": []
+   "befunde": [
+    "tier-anti-schling: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "tier-kleider-shirts": {
    "block": true,
@@ -1392,7 +1485,9 @@
     "bis_einstieg": "CHF 38.90",
     "median": "CHF 19.90"
    },
-   "befunde": []
+   "befunde": [
+    "tier-kleider-shirts: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "wandbilder-wanddeko": {
    "block": true,
@@ -1422,7 +1517,9 @@
     "bis_einstieg": "CHF 220.90",
     "median": "CHF 22.90"
    },
-   "befunde": []
+   "befunde": [
+    "wandbilder-wanddeko: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "vorhaenge": {
    "block": true,
@@ -1445,14 +1542,16 @@
    },
    "ist": {
     "produkte": 102,
-    "aktiv": 101,
-    "aktiv_onlineshop": 101,
+    "aktiv": 98,
+    "aktiv_onlineshop": 98,
     "ab": "CHF 16.90",
     "bis": "CHF 213.90",
     "bis_einstieg": "CHF 124.90",
     "median": "CHF 25.90"
    },
-   "befunde": []
+   "befunde": [
+    "vorhaenge: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "figuren-skulpturen": {
    "block": true,
@@ -1482,7 +1581,9 @@
     "bis_einstieg": "CHF 134.90",
     "median": "CHF 28.90"
    },
-   "befunde": []
+   "befunde": [
+    "figuren-skulpturen: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "kunstblumen-kraenze-girlanden": {
    "block": true,
@@ -1512,7 +1613,9 @@
     "bis_einstieg": "CHF 35.90",
     "median": "CHF 24.90"
    },
-   "befunde": []
+   "befunde": [
+    "kunstblumen-kraenze-girlanden: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "aufbewahrungsbeutel-taschen": {
    "block": true,
@@ -1542,7 +1645,9 @@
     "bis_einstieg": "CHF 83.90",
     "median": "CHF 22.90"
    },
-   "befunde": []
+   "befunde": [
+    "aufbewahrungsbeutel-taschen: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "handarbeitssets-sticken-haekeln": {
    "block": true,
@@ -1572,15 +1677,17 @@
     "bis_einstieg": "CHF 74.90",
     "median": "CHF 19.90"
    },
-   "befunde": []
+   "befunde": [
+    "handarbeitssets-sticken-haekeln: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "beamer-heimkino": {
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 17.90",
+    "ab": "CHF 20.90",
     "bis": "CHF 240.90",
-    "median": "CHF 74.90",
+    "median": "CHF 72.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -1594,16 +1701,16 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 153,
-    "aktiv": 98,
-    "aktiv_onlineshop": 98,
+    "produkte": 167,
+    "aktiv": 112,
+    "aktiv_onlineshop": 112,
     "ab": "CHF 20.90",
     "bis": "CHF 240.90",
     "bis_einstieg": "CHF 240.90",
-    "median": "CHF 74.90"
+    "median": "CHF 72.90"
    },
    "befunde": [
-    "beamer-heimkino: ab-Preis (CHF 17.90 → CHF 20.90)"
+    "beamer-heimkino: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
    ]
   },
   "gamepads-controller": {
@@ -1634,7 +1741,9 @@
     "bis_einstieg": "CHF 122.90",
     "median": "CHF 27.90"
    },
-   "befunde": []
+   "befunde": [
+    "gamepads-controller: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "powerbanks": {
    "block": true,
@@ -1657,14 +1766,17 @@
    },
    "ist": {
     "produkte": 170,
-    "aktiv": 81,
-    "aktiv_onlineshop": 81,
-    "ab": "CHF 16.90",
+    "aktiv": 5,
+    "aktiv_onlineshop": 5,
+    "ab": "CHF 17.90",
     "bis": "CHF 56.90",
     "bis_einstieg": "CHF 56.90",
-    "median": "CHF 21.90"
+    "median": "CHF 22.90"
    },
-   "befunde": []
+   "befunde": [
+    "powerbanks: aktive Produkte (≥ 10 → 5)",
+    "powerbanks: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "haushaltsgeraete": {
    "block": true,
@@ -1694,7 +1806,9 @@
     "bis_einstieg": "CHF 218.90",
     "median": "CHF 34.90"
    },
-   "befunde": []
+   "befunde": [
+    "haushaltsgeraete: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "wasserkocher-kaffeemaschinen": {
    "block": true,
@@ -1724,7 +1838,9 @@
     "bis_einstieg": "CHF 125.90",
     "median": "CHF 29.90"
    },
-   "befunde": []
+   "befunde": [
+    "wasserkocher-kaffeemaschinen: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "laptop-business-rucksaecke": {
    "block": true,
@@ -1747,14 +1863,16 @@
    },
    "ist": {
     "produkte": 640,
-    "aktiv": 636,
-    "aktiv_onlineshop": 636,
+    "aktiv": 635,
+    "aktiv_onlineshop": 635,
     "ab": "CHF 18.90",
     "bis": "CHF 162.90",
     "bis_einstieg": "CHF 162.90",
     "median": "CHF 38.90"
    },
-   "befunde": []
+   "befunde": [
+    "laptop-business-rucksaecke: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "leder-kunstleder-rucksaecke": {
    "block": true,
@@ -1777,14 +1895,16 @@
    },
    "ist": {
     "produkte": 291,
-    "aktiv": 290,
-    "aktiv_onlineshop": 290,
+    "aktiv": 288,
+    "aktiv_onlineshop": 288,
     "ab": "CHF 21.90",
     "bis": "CHF 188.90",
     "bis_einstieg": "CHF 188.90",
     "median": "CHF 70.90"
    },
-   "befunde": []
+   "befunde": [
+    "leder-kunstleder-rucksaecke: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "freizeit-sportrucksaecke": {
    "block": true,
@@ -1814,7 +1934,9 @@
     "bis_einstieg": "CHF 99.90",
     "median": "CHF 31.90"
    },
-   "befunde": []
+   "befunde": [
+    "freizeit-sportrucksaecke: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "inline-skates-rollschuhe": {
    "block": true,
@@ -1844,7 +1966,9 @@
     "bis_einstieg": "CHF 114.90",
     "median": "CHF 47.90"
    },
-   "befunde": []
+   "befunde": [
+    "inline-skates-rollschuhe: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "yogamatten-fitnessmatten": {
    "block": true,
@@ -1874,7 +1998,9 @@
     "bis_einstieg": "CHF 95.90",
     "median": "CHF 35.90"
    },
-   "befunde": []
+   "befunde": [
+    "yogamatten-fitnessmatten: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "geschenke-unter-50-franken": {
    "block": true,
@@ -1901,14 +2027,16 @@
    },
    "ist": {
     "produkte": 400,
-    "aktiv": 400,
-    "aktiv_onlineshop": 400,
+    "aktiv": 397,
+    "aktiv_onlineshop": 397,
     "ab": "CHF 20.90",
     "bis": "CHF 95.90",
     "bis_einstieg": "CHF 50.90",
     "median": "CHF 38.90"
    },
-   "befunde": []
+   "befunde": [
+    "geschenke-unter-50-franken: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "auto-schluessel-etuis": {
    "block": true,
@@ -1938,7 +2066,9 @@
     "bis_einstieg": "CHF 40.90",
     "median": "CHF 17.90"
    },
-   "befunde": []
+   "befunde": [
+    "auto-schluessel-etuis: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "auto-interieur-zierteile": {
    "block": true,
@@ -1968,7 +2098,9 @@
     "bis_einstieg": "CHF 55.90",
     "median": "CHF 20.40"
    },
-   "befunde": []
+   "befunde": [
+    "auto-interieur-zierteile: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "auto-duft-luft": {
    "block": true,
@@ -1998,7 +2130,9 @@
     "bis_einstieg": "CHF 66.90",
     "median": "CHF 21.90"
    },
-   "befunde": []
+   "befunde": [
+    "auto-duft-luft: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "geschenkverpackung": {
    "block": true,
@@ -2020,15 +2154,17 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 81,
-    "aktiv": 48,
-    "aktiv_onlineshop": 48,
+    "produkte": 83,
+    "aktiv": 50,
+    "aktiv_onlineshop": 50,
     "ab": "CHF 15.90",
     "bis": "CHF 199.90",
     "bis_einstieg": "CHF 199.90",
-    "median": "CHF 23.90"
+    "median": "CHF 24.40"
    },
-   "befunde": []
+   "befunde": [
+    "geschenkverpackung: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "tier-halskrausen": {
    "block": true,
@@ -2058,7 +2194,9 @@
     "bis_einstieg": "CHF 34.90",
     "median": "CHF 19.90"
    },
-   "befunde": []
+   "befunde": [
+    "tier-halskrausen: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "glieder-hiphop-ketten": {
    "block": true,
@@ -2088,7 +2226,9 @@
     "bis_einstieg": "CHF 78.90",
     "median": "CHF 18.40"
    },
-   "befunde": []
+   "befunde": [
+    "glieder-hiphop-ketten: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "golf-billard": {
    "block": true,
@@ -2118,7 +2258,9 @@
     "bis_einstieg": "CHF 68.90",
     "median": "CHF 25.90"
    },
-   "befunde": []
+   "befunde": [
+    "golf-billard: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "haarstyling-geraete": {
    "block": true,
@@ -2148,7 +2290,9 @@
     "bis_einstieg": "CHF 134.90",
     "median": "CHF 30.90"
    },
-   "befunde": []
+   "befunde": [
+    "haarstyling-geraete: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "teekannen-kaffeeservice": {
    "block": true,
@@ -2178,7 +2322,9 @@
     "bis_einstieg": "CHF 92.90",
     "median": "CHF 35.90"
    },
-   "befunde": []
+   "befunde": [
+    "teekannen-kaffeeservice: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "wanddeko": {
    "block": true,
@@ -2208,7 +2354,9 @@
     "bis_einstieg": "CHF 129.90",
     "median": "CHF 24.90"
    },
-   "befunde": []
+   "befunde": [
+    "wanddeko: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "kreuz-schmuck": {
    "block": true,
@@ -2238,7 +2386,9 @@
     "bis_einstieg": "CHF 31.90",
     "median": "CHF 16.90"
    },
-   "befunde": []
+   "befunde": [
+    "kreuz-schmuck: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "streaming-hdmi-adapter": {
    "block": true,
@@ -2268,7 +2418,9 @@
     "bis_einstieg": "CHF 125.90",
     "median": "CHF 33.90"
    },
-   "befunde": []
+   "befunde": [
+    "streaming-hdmi-adapter: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "nachtwaesche-pyjamas": {
    "block": true,
@@ -2298,7 +2450,9 @@
     "bis_einstieg": "CHF 50.90",
     "median": "CHF 19.90"
    },
-   "befunde": []
+   "befunde": [
+    "nachtwaesche-pyjamas: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   },
   "malen-nach-zahlen-sets": {
    "block": true,
@@ -2328,14 +2482,16 @@
     "bis_einstieg": "CHF 70.90",
     "median": "CHF 21.40"
    },
-   "befunde": []
+   "befunde": [
+    "malen-nach-zahlen-sets: Gratisversand-Schwelle (CHF 50.00 → CHF 7.00)"
+   ]
   }
  },
  "ohne_block": [
   "futterautomat-fur-katze-527488"
  ],
  "bloecke": 78,
- "abweichungen": 3,
+ "abweichungen": 83,
  "geprueft": 79,
- "dauer_s": 119.7
+ "dauer_s": 39.3
 }
