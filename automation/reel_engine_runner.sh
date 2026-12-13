@@ -44,11 +44,13 @@ while true; do
   if [ -z "${AZURE_SPEECH_KEY:-}" ] && [ -s /tmp/azure_speech.env ]; then set -a; . /tmp/azure_speech.env; set +a; fi
   if [ -n "${AZURE_SPEECH_KEY:-}" ]; then export STIMME_MOTOR=azure STIMME_ANTEIL="${STIMME_ANTEIL:-0.5}"; else export STIMME_ANTEIL=0; fi
   # 23.09.: LAUTHEIT_2PASS=1 — der einstufige Weg schrieb AAC 96 kHz Mono (loudnorm gibt 192 kHz aus); zweistufig = -14 LUFS, 48 kHz Stereo.
+  # 13.12.2026: Bild-Reels ZUERST (0 CJ-Aufrufe). Vorher kamen sie nach dem CJ-Motor, der bei ~stündlichen Container-Neustarts
+  # nie fertig wurde → 0 Bild-Reels, 0 Posts in 24 h (reel_vorrat_wache: ready 0, TikTok erlaubt, Deckel 0/4).
+  timeout 2400 python3 automation/bild_reel_auswahl.py --scharf --max "${BILD_MAX:-2}" 9>&- || true
   LAUTHEIT_2PASS=${LAUTHEIT_2PASS:-1} BATCH=${BATCH:-3} /opt/node22/bin/node automation/cj_video_reel_engine.mjs
   # 13.10.2026 (R2, A/B-Test Bild- gegen Video-Reels): danach Bild-Reels. Tagesdeckel, Gemini-Jury vor «ready» und die Abbruchregeln stehen im Skriptkopf;
   # es baut nur im Container (nicht auf dem Server). 03.12.2026: BILD_MAX = Bild-Reels je Durchlauf, Vorgabe 2 (vorher fest 1 → bei 4 Durchläufen am Tag höchstens
   # 4 Reels, der Deckel nach Bedarf [bis 6 ready/8 Renders] war damit gar nicht erreichbar; GEMESSEN: 4 Posts in 24 h statt 9 nach Takt, CJ-Video-Quelle 0 Kandidaten).
-  timeout 2400 python3 automation/bild_reel_auswahl.py --scharf --max "${BILD_MAX:-2}" 9>&- || true
   INDEX_CALLS=${INDEX_CALLS:-150} flock -n /tmp/cj_video_index.lock /opt/node22/bin/node automation/cj_video_index.mjs 9>&- || true
   sleep "${TAKT:-21600}" 9>&-
 done
