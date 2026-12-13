@@ -1,3 +1,7 @@
+# R458 · Shopauswahl im Mixer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5b79ae7c87f151a208ba75e2454f8698f43c873f/dropship/codex-social/antwort/SHOPSTUDIO-20261213-R458.json). «Alle Artikel» im Mixer mit passenden Kategorien, Variantenlink und Platzwahl. CJ-Filter nur in der privaten HTML-Vorschau. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
+
 # R457 · Outfit-Mixer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/059454861c49427d68e08685766f01f3201d7ad3/dropship/codex-social/antwort/MIXSTUDIO-20261213-R457.json). Schmuckvariante bleibt bei «Kombis» erhalten. Freie Artikelsuche im Mixer, Budgetprüfung und Rückkehr zur Hauptansicht. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.

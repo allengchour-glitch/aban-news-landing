@@ -5220,3 +5220,11 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Outfit-Helfer | [Mixer für bis zu fünf Teile](https://github.com/allengchour-glitch/aban-news-landing/blob/059454861c49427d68e08685766f01f3201d7ad3/dropship/codex-social/antwort/MIXSTUDIO-20261213-R457.json) mit genauer Schmuckauswahl, CHF-Limit und Rückgängig ergänzt. Tastaturfokus korrigiert. | Drei Dateien im Entwurf identisch zurückgelesen. DE/FR-Vorschau und lokale Tests bestanden. Seite verborgen. Nach Freigabe öffentliche Suche und Warenkorb prüfen. |
 
 [LUXESTYLE_R457_MIXSTUDIO_20261213]
+
+### 19.48 Uhr Zürich · R458 · Shopauswahl im Mixer
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Outfit-Helfer | [Shopartikel im Mix](https://github.com/allengchour-glitch/aban-news-landing/blob/5b79ae7c87f151a208ba75e2454f8698f43c873f/dropship/codex-social/antwort/SHOPSTUDIO-20261213-R458.json) mit Variantenlink, Sortierung und freier Platzwahl ergänzt. In der privaten Vorschau CJ-Auswahl und Sprachwechsel geprüft. | CHF 16.90 für Halskette ausserhalb der Vorlagen verifiziert. DE/FR getestet und drei Dateien im Shopify-Entwurf zurückgelesen. Seite verborgen. Kein Import oder echter Warenkorb. |
+
+[LUXESTYLE_R458_SHOPSTUDIO_20261213]

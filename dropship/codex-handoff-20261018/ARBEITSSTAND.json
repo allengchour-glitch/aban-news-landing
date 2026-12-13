@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 457,
-  "updatedAt": "2026-12-13T18:24:42Z",
+  "revision": 458,
+  "updatedAt": "2026-12-13T18:48:34Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91941,6 +91941,26 @@
     "themePublished": false,
     "localMixViews": 36,
     "shopMixSessions": 4,
+    "maxPieces": 5,
+    "metricoolWrite": false,
+    "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+  },
+  "addendum458": {
+    "run": "R458",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T18:48:34Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/5b79ae7c87f151a208ba75e2454f8698f43c873f/dropship/codex-social/antwort/SHOPSTUDIO-20261213-R458.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "43e90b9bcea7804f3b9ba0bc9c8031cdb2734929",
+    "themePublished": false,
+    "localPhoneRuns": 4,
+    "catalogExampleVariant": "67790428668295",
     "maxPieces": 5,
     "metricoolWrite": false,
     "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
