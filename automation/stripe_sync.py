@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -77,6 +78,36 @@ def kaufziel(status: dict, cents: int, currency: str) -> str:
     return link if isinstance(link, str) else ""
 
 
+def workbook_preis_passt(kit: dict) -> bool:
+    """Die eigene Verkaufsseite des Workbooks und der Shop müssen dasselbe anbieten."""
+    if type(kit.get("price_cents")) is not int or not isinstance(kit.get("currency"), str):
+        return False
+    try:
+        seite = (REPO / "ki-sichtbarkeit-audit.html").read_text(encoding="utf-8")
+        # Genau das Produkt, das auch der Kaufknopf liest. Bei fehlender oder
+        # doppelter Auszeichnung bleibt der E-Mail-Weg bestehen.
+        produkt, = re.findall(r'<script\b[^>]*\sid="workbook-produkt"[^>]*>(.*?)</script>', seite, re.S)
+        sichtbar, = re.findall(r'<div class="price">\s*([^<]+)<small>', seite)
+        angebot = json.loads(produkt)["offers"]
+        preis = angebot["price"]
+        waehrung = angebot["priceCurrency"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    if not isinstance(preis, str) or not re.fullmatch(r"[0-9]{1,9}(?:\.[0-9]{2})?", preis):
+        return False
+    anzeige = re.fullmatch(r"([0-9]{1,9}(?:[.,][0-9]{2})?)\s*(€|EUR|CHF|USD|\$)", sichtbar.strip())
+    if not anzeige:
+        return False
+    einheit = {"€": "EUR", "$": "USD"}.get(anzeige[2], anzeige[2])
+
+    def cents(wert):
+        betrag, _, rest = wert.replace(",", ".").partition(".")
+        return int(betrag) * 100 + int(rest or "0")
+
+    return (kit["currency"].upper() == waehrung == einheit
+            and kit["price_cents"] == cents(preis) == cents(anzeige[1]) > 0)
+
+
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
@@ -108,6 +139,10 @@ def main() -> int:
     created = 0
     for kit in catalog:
         slug, title = kit["slug"], kit["title"]
+        if slug == "ki-sichtbarkeit-audit" and not workbook_preis_passt(kit):
+            print("::warning::Audit-Workbook ausgelassen. Betrag und Währung auf der Verkaufsseite "
+                  "und im Katalog abgleichen. Kein Stripe-Aufruf für das Workbook.")
+            continue
         cents = int(kit["price_cents"])
         cur = kit.get("currency", "eur").lower()
         available = kit.get("available", True) is True

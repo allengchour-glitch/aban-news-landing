@@ -55,6 +55,66 @@ class ShopVerfuegbarkeitTest(unittest.TestCase):
             read_api.assert_not_called()
         return {p['slug']: p for p in json.loads(self.out.read_text())}
 
+    def workbook(self, **werte):
+        self.products[0] = {'slug': 'ki-sichtbarkeit-audit', 'title': 'Test-Workbook',
+                            'price_cents': 2900, 'currency': 'eur', **werte}
+        return self.products[0]['slug']
+
+    def test_workbook_zu_anderen_konditionen_nicht_anlegen_oder_exportieren(self):
+        for daten in ({'currency': 'chf'}, {'price_cents': 1900}, {'price_cents': 2900.5},
+                      {'currency': None}, {'currency': ''}, {'price_cents': '2900'}):
+            with self.subTest(daten=daten):
+                slug = self.workbook(**daten)
+                result = self.run_sync()
+                self.assertNotIn(slug, result)
+                self.assertEqual(result['en-demo-branche']['buy'], self.old_state['en-demo-branche']['link'])
+                self.assertEqual(json.loads(self.state.read_text()), self.old_state)
+
+    def test_workbook_ohne_explizite_waehrung_nicht_als_euro_anlegen(self):
+        slug = self.workbook()
+        del self.products[0]['currency']
+        self.assertNotIn(slug, self.run_sync())
+
+    def test_workbook_abweichenden_status_unveraendert_lassen(self):
+        slug = self.workbook(currency='chf')
+        for cents in (2900, 1900):
+            self.old_state[slug] = dict(self.old_state['en-demo-eigen'], cents=cents, currency='chf')
+            for key in ('', 'demo'):
+                with self.subTest(key=key, cents=cents):
+                    self.assertNotIn(slug, self.run_sync(key))
+                    self.assertEqual(json.loads(self.state.read_text()), self.old_state)
+
+    def test_workbook_ohne_eindeutiges_seitenangebot_auslassen(self):
+        slug = self.workbook()
+        page = self.root / 'ki-sichtbarkeit-audit.html'
+        source = (ROOT / page.name).read_text()
+        with patch.object(sync, 'REPO', self.root):
+            self.assertNotIn(slug, self.run_sync())
+            for html in ('', source + source, source.replace('class="price">29 €', 'class="price">19 €'),
+                         source.replace('class="price">29 €', 'class="price">29 CHF'),
+                         source.replace('"price":"29"', '"price":"29.001"'),
+                         source.replace('"priceCurrency":"EUR"', '"priceCurrency":"CHF"')):
+                page.write_text(html)
+                self.assertNotIn(slug, self.run_sync())
+            self.workbook(currency='chf')
+            self.assertNotIn(slug, self.run_sync())
+
+    def test_passender_workbook_preis_behaelt_eigenen_rueckweg(self):
+        slug = self.workbook()
+        calls = []
+        def antwort(path, params, key):
+            calls.append((path, dict(params)))
+            return {'id': 'demo', 'url': 'https://example.invalid/workbook'}
+        result = self.run_sync(api=antwort)
+        self.assertEqual([x[0] for x in calls], ['/products', '/prices', '/payment_links'])
+        self.assertEqual(calls[1][1]['currency'], 'eur')
+        self.assertEqual(calls[1][1]['unit_amount'], '2900')
+        self.assertEqual(calls[2][1]['metadata[slug]'], slug)
+        self.assertTrue(calls[2][1]['after_completion[redirect][url]'].endswith(
+            '/danke-kit.html?slug=ki-sichtbarkeit-audit&session_id={CHECKOUT_SESSION_ID}'))
+        self.assertEqual(result[slug]['buy'], 'https://example.invalid/workbook')
+        self.assertEqual(result[slug]['price'], '€29')
+
     def test_abweichender_betrag_ohne_schluessel_ohne_kaufziel(self):
         self.products[0]['available'] = True
         result = self.run_sync('')

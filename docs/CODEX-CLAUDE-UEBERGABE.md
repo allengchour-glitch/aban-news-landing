@@ -1,5 +1,28 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Audit-Workbook vor dem Stripe-Abgleich prüfen · 13.12.2026 morgens
+
+QUELLE Main 5cc917c35, Tagesprotokoll R436 und offene Arbeiten abgeglichen.
+Die sichtbare Kaufbox und die Suchdaten nennen 29 EUR. Im Kit-Katalog stehen
+29 CHF. Die öffentliche Konfiguration und der Shop führen keinen eigenen
+Workbook-Link. Der letzte auf GitHub sichtbare Lauf von stripe-shop.yml
+war ein Handstart am 01.10.2026. Kein aktueller Stripe-Kontonachweis.
+
+GEMESSEN mit simuliertem Anbieter hätte der manuelle Abgleich für das
+Workbook trotz des Widerspruchs Produkt, Preis und Link angelegt. Jetzt
+überspringt er es vor dem ersten Aufruf und lässt den Status unangetastet.
+Der Knopf verwirft widersprüchliche Preisangaben und erkennbare Doppelbelegungen
+von Kaufzielen. Kein unbelegtes InStock mehr. Die zentrale Zuordnung behält
+Vorrang und wird gegen andere zentrale Links geprüft. Der Katalogweg prüft
+zusätzlich andere Katalogzeilen. Die Anfrage bleibt bei Konflikten erhalten.
+
+GEMESSEN im Trockenlauf beide Shop-Exporte unverändert. 740 Prüfungen am
+Kaufknopf und 17 Tests am Abgleich bestanden. Offline im Browser 40 von 40
+statt 12 von 40 Fällen bestanden. Keine Zahlung, Nachricht oder Preisänderung.
+Finanzielle Wirkung nicht gemessen. Vor Freischaltung Abrechnungswährung
+entscheiden, eigenen Checkout und geschützte Lieferung samt verzögerter Zahlung
+prüfen. Monitor-Abo und automatischer Report bleiben getrennt.
+
 ## Kit-Download nach der Zahlung · 13.12.2026
 
 QUELLE Main 0c8a90ed6, Übergabe R432 und offene Arbeiten geprüft. Der Abgleich
