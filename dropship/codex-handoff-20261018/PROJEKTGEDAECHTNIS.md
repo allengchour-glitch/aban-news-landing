@@ -1,3 +1,7 @@
+# R446 · Taschen & Rucksäcke, 13.12.2026
+
+- **SEO-KAUFWEG** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e58b900e0665643aeabf7d12f6cac7e336fdeb14/dropship/codex-social/antwort/UNTERKATEGORIEN-20261213-R446.json). Auf sub-taschen priorisiert lux.unterfilter fünf vorhandene Ziele, alle 22 bleiben erhalten. DE/FR bei zehn Breiten geprüft. Sieben Unterseiten mit 21 neuen FR-Kollektionsfeldern und sieben erste Produktkarten mit 14 FR-Texten öffentlich bestätigt. FR noindex bleibt bestehen. Nächster Schritt ist die Prüfung weiterer Karten und Produktdetails. Keine Änderung am Theme oder Menü.
+
 # R445 · Fototasse und Pinterest, 13.12.2026
 
 - **SEO-KAUFWEG / FOTOTASSE-CH** · [Beleg und Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/f226767074318080e0a35f6da2802bc2949b8a0c/dropship/codex-social/antwort/PINTEREST-FOTOTASSE-20261213-R445.json). 16 neue FR-Bildtexte öffentlich bestätigt. Vier DE/FR-Kaufwege mit isoliertem Formular geprüft. Keine zusätzliche Ads-Messung. CJ-Verifizierungsseite beim Bausteinset, Stückzahl offen.

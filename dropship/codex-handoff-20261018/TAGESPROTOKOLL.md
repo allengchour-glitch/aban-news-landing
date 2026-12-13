@@ -5114,3 +5114,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Automatisierung | Lokalen Kalender- und Bildvergleich getestet. | 21 Tests bestanden. Kaffeepressenfoto in zwei Vorschauen identisch. Ziele offen. Kein Deployment. CJ-Stückzahl beim Bausteinset weiter ungeklärt. |
 
 [LUXESTYLE_R445_FOTOTASSE_20261213]
+
+### R446 · Manuell am 13.12. um 14.28 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Taschen & Rucksäcke | [Fünf vorhandene Ziele priorisiert](https://github.com/allengchour-glitch/aban-news-landing/blob/e58b900e0665643aeabf7d12f6cac7e336fdeb14/dropship/codex-social/antwort/UNTERKATEGORIEN-20261213-R446.json) und die Navigation in DE und FR geprüft. | Live. Vier unterschiedliche Einstiege, Rucksäcke auf Platz 5. Alle 22 Ziele bleiben erhalten. |
+| Französisch | Auf sieben Unterseiten je drei Kollektionsfelder sowie je einen Produktnamen und Bildtext ergänzt. | 35 Ergänzungen öffentlich bestätigt. Bisherige Indexierung unverändert. |
+| Kaufweg | Je Sprache zehn Breiten, Tastatur, Lagerfilter und Seite 2 sowie sieben Produktvarianten geprüft. | Filter und Seite 2 je 24 Karten. CHF-Preise und aktive Warenkorbknöpfe bestätigt. Weitere Produkttexte separat prüfen. |
+
+[LUXESTYLE_R446_UNTERKATEGORIEN_20261213]

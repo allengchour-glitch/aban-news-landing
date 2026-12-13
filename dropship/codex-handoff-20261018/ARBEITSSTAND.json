@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 445,
-  "updatedAt": "2026-12-13T13:06:31Z",
+  "revision": 446,
+  "updatedAt": "2026-12-13T13:28:14Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91686,5 +91686,26 @@
     "pinBoard": "1111333714239114040",
     "localTests": 21,
     "next": "Einzelabnahme, Historie und Sperrstatus der Tasse und die Ziele der Kaffeepressenbilder prüfen"
+  },
+  "addendum446": {
+    "run": "R446",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T13:28:14Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/e58b900e0665643aeabf7d12f6cac7e336fdeb14/dropship/codex-social/antwort/UNTERKATEGORIEN-20261213-R446.json",
+    "collectionId": "688563880321",
+    "metafieldId": "gid://shopify/Metafield/213620796916103",
+    "existingTargets": 22,
+    "prioritized": 5,
+    "frCollectionFields": 21,
+    "frProductTitles": 7,
+    "frImageAlt": 7,
+    "variantsChecked": 7,
+    "themeWrite": false,
+    "metricoolWrite": false,
+    "next": "Weitere Produktkarten und Zielseiten in den sieben Unterkategorien stichprobenweise prüfen. Bestehende Indexierungsregeln erhalten."
   }
 }
