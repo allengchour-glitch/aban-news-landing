@@ -1,0 +1,61 @@
+--- shirt/aktuell
++++ shirt/vorschlag
+@@ -1,2 +1,7 @@
+-[de.body] <p>Die Suche nach dem perfekten T-Shirt kann schnell überwältigend sein, wenn man zwischen unzähligen Schnitten, Farben und Materialien wählt. Doch mit den richtigen Kenntnissen findest du schnell Stücke, die nicht nur gut aussehen, sondern sich auch angenehm tragen. In diesem Ratgeber erfährst du, worauf du beim <a href="/collections/t-shirts-tops">T-Shirts &amp; Tops</a> Kauf besonders achten solltest, um eine fundierte Entscheidung zu treffen.</p>
++[de.body] <p>Bei einem schlichten Shirt verändert schon die Form der Ärmel den ganzen Look. Hier siehst du zwei Beispiele in derselben Grösse.</p>
++[de.body] <h2>Welcher Schnitt passt zu dir?</h2>
++[de.body] <ul>
++[de.body] <li><a href="/products/locker-sitzendes-ramie-t-shirt-mit-fledermausa-624300?variant=56123446165889">Lockeres T-Shirt mit Fledermausärmeln</a> (Gelb-Grün, Grösse M, CHF 20.90). Die weiten Dreiviertelärmel lassen die Handgelenke frei. Dazu passt eine schmale Jeans.</li>
++[de.body] <li><a href="/products/schwarzes-vintage-puffarmel-t-shirt-607900?variant=56107210211713">Schwarzes Shirt mit langen Puffärmeln</a> (Grösse M, CHF 25.90). Die transparenten Ärmel und der Reissverschluss setzen Akzente. Kombiniere das Shirt mit einer schlichten Hose.</li>
++[de.body] </ul>
+ [de.body] <h2>Das Wichtigste in Kürze</h2>
+@@ -22,17 +27,2 @@
+ [de.body] <p>Ein T-Shirt ist mehr als nur ein Basic. Es ist ein vielseitiges Kleidungsstück, das sich in fast jeden Look integrieren lässt. Zu einer Jeans und Sneakern wirkt es lässig und sportlich. Mit einem Blazer und einer Stoffhose wird es smarter und bürotauglich. Auch als Layering-Piece unter einem Cardigan oder einer Jacke ist es unverzichtbar. Achte bei der Farbwahl auf deine bestehende Garderobe. Neutrale Farben wie Schwarz, Weiss, Grau oder Beige sind extrem kombinierbar. Wenn du es bunter magst, kannst du mit Mustern oder Prints spielen. Ein gestreiftes oder bedrucktes Shirt kann ein Outfit aufpeppen, während ein einfarbiges Shirt als ruhiger Hintergrund dient.</p>
+-[de.body] <h2>Unsere Auswahl</h2>
+-[de.body] <p>Hier findest du eine kuratierte Auswahl an Shirts und Tops, die verschiedene Stile und Materialien abdecken. Ob für den Alltag, die Freizeit oder sportliche Aktivitäten – hier ist für jeden Geschmack etwas dabei.</p>
+-[de.body] <ul>
+-[de.body] <li>
+-[de.body] <a href="/products/stehkragen-langarmshirt-mit-streifen-613300">Stehkragen-Langarmshirt mit Streifen</a> (CHF 27.90): Ein schmal geschnittenes Langarmshirt mit vertikalen Streifen, ideal für den Alltag.</li>
+-[de.body] <li>
+-[de.body] <a href="/products/herren-v-ausschnitt-langarmshirt-619200">Herren V-Ausschnitt Langarmshirt</a> (CHF 27.90): Ein gestreiftes Oberteil mit V-Ausschnitt, das als Cardigan geschnitten ist.</li>
+-[de.body] <li>
+-[de.body] <a href="/products/herren-langarmshirt-stehkragen-610800">Herren Langarmshirt Stehkragen</a> (CHF 26.90): Ein unkompliziertes Shirt mit Stehkragen, perfekt als Basisschicht.</li>
+-[de.body] <li>
+-[de.body] <a href="/products/outdoor-t-shirt-a3776a">Outdoor T-Shirt</a> (CHF 30.90): Ein leichtes T-Shirt aus Polyester, geeignet für sportliche Aktivitäten im Freien.</li>
+-[de.body] <li>
+-[de.body] <a href="/products/langarmshirt-mit-reverskragen-625500">Langarmshirt mit Reverskragen</a> (CHF 29.90): Ein locker geschnittenes Shirt mit Stickereien, das einen bequemen Alltagslook bietet.</li>
+-[de.body] </ul>
+-[de.body] <p>Nimm dir die Zeit, die verschiedenen Optionen zu vergleichen, und wähle das Shirt, das am besten zu deinem persönlichen Stil und deinen Bedürfnissen passt. So sicherst du dir nicht nur ein gutes Kleidungsstück, sondern auch ein Stück, das du gerne und oft trägst.</p>
+ [de.body] <!-- lx-faq -->
+@@ -40,7 +30,25 @@
+ [de.body] <!-- /lx-faq -->
+-[de.image] {"url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/articles/26ce1744-e588-416a-a49c-98ee8a0f895e.jpg?v=1791154648", "altText": "T-Shirts kaufen Damen: Der grosse Ratgeber für deinen Style"}
+-[fr.title] null
+-[fr.body_html] null
+-[fr.summary_html] null
+-[fr.meta_title] null
+-[fr.meta_description] null
++[de.image] {"url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bb6bb6fe-ee36-4164-875b-91a068ba7455_50836e2b-6000-4144-9c48-a4d3e28ea232.jpg?v=1787030259", "altText": "Gelb-grünes Damen-T-Shirt mit V-Ausschnitt und weiten Dreiviertelärmeln"}
++[fr.title] T-shirts pour femme – bien choisir la coupe et la taille
++[fr.body_html] <p>La forme des manches change toute la silhouette d’un haut. Voici deux exemples présentés dans la même taille.</p>
++[fr.body_html] <h2>Quelle coupe te convient le mieux ?</h2>
++[fr.body_html] <ul>
++[fr.body_html] <li><a href="/fr/products/locker-sitzendes-ramie-t-shirt-mit-fledermausa-624300?variant=56123446165889">T-shirt ample à manches chauve-souris</a> (vert jaune, taille M, CHF 20.90). Les manches trois-quarts laissent les poignets dégagés. Porte-le avec un jean près du corps.</li>
++[fr.body_html] <li><a href="/fr/products/schwarzes-vintage-puffarmel-t-shirt-607900?variant=56107210211713">Haut noir à manches longues bouffantes</a> (taille M, CHF 25.90). Les manches transparentes et la fermeture éclair attirent le regard. Associe-le à un pantalon sobre.</li>
++[fr.body_html] </ul>
++[fr.body_html] <h2>Trouver ta taille</h2>
++[fr.body_html] <p>Pose un T-shirt qui te va bien à plat et mesure la largeur sous les bras ainsi que la longueur du haut de l’épaule jusqu’à l’ourlet. Compare ces valeurs avec les dimensions du vêtement lorsqu’elles sont disponibles. Si le guide donne un tour de poitrine, mesure directement ton corps.</p>
++[fr.body_html] <h2>Choisir une matière</h2>
++[fr.body_html] <p>La composition varie selon le modèle. Vérifie la fiche du produit avant de choisir. La coupe et l’épaisseur du tissu influencent aussi le tombé. Pour un haut que tu portes sous une veste, pense à la place que prennent les manches.</p>
++[fr.body_html] <h2>Entretenir ton haut</h2>
++[fr.body_html] <p>Vérifie les consignes de lavage sur l’étiquette. Ferme les fermetures éclair avant le lavage et utilise un filet pour protéger les manches délicates.</p>
++[fr.body_html] <!-- lx-faq -->
++[fr.body_html] <h2>Questions fréquentes</h2>
++[fr.body_html] <h3>Quelle coupe laisse les poignets dégagés ?</h3><p>Le modèle vert jaune a des manches trois-quarts amples.</p>
++[fr.body_html] <h3>Comment porter le haut noir ?</h3><p>Porte-le avec un pantalon sobre pour mettre en valeur les manches transparentes.</p>
++[fr.body_html] <h3>Pourquoi vérifier les mesures si je connais ma taille ?</h3><p>La coupe et les dimensions peuvent varier d’un modèle à l’autre.</p>
++[fr.body_html] <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle coupe laisse les poignets dégagés ?", "acceptedAnswer": {"@type": "Answer", "text": "Le modèle vert jaune a des manches trois-quarts amples."}}, {"@type": "Question", "name": "Comment porter le haut noir ?", "acceptedAnswer": {"@type": "Answer", "text": "Porte-le avec un pantalon sobre pour mettre en valeur les manches transparentes."}}, {"@type": "Question", "name": "Pourquoi vérifier les mesures si je connais ma taille ?", "acceptedAnswer": {"@type": "Answer", "text": "La coupe et les dimensions peuvent varier d’un modèle à l’autre."}}]}</script>
++[fr.body_html] <!-- /lx-faq -->
++[fr.summary_html] <p>Compare deux coupes de manches en taille M, puis découvre comment choisir la taille et entretenir ton haut.</p>
++[fr.meta_title] T-shirts pour femme – coupes, taille et entretien | LuxeStyle
++[fr.meta_description] Manches chauve-souris ou manches bouffantes ? Compare deux hauts en taille M et vérifie les mesures avec un T-shirt que tu portes déjà.

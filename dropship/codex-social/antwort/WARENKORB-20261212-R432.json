@@ -1,0 +1,162 @@
+{
+  "revision": 432,
+  "asOf": "2026-12-12T22:50:47Z",
+  "shop": "luxestyle.ch",
+  "shopId": "94368563585",
+  "brand": 6227837,
+  "zone": "Europe/Zurich",
+  "channelsVerified": 6,
+  "cartAndSearch": "Leerer Warenkorb, erste vier Empfehlungen auf Suchseite ohne Suchbegriff. Je vier Titel, Ziel und Preis der Standardausführung geprüft.",
+  "frAdds": {
+    "productFields": 19,
+    "optionFields": 51,
+    "imageAlts": 55,
+    "adminMatches": 125,
+    "htmlAltsWithVariants": 55
+  },
+  "checks": {
+    "addedOptionFields": 51,
+    "variantNames": 66,
+    "imageAltsPublicJSON": 55,
+    "imageAltsHTML": 54,
+    "links": 7,
+    "decart": 4,
+    "frcart": 4,
+    "desearch": 4,
+    "frsearch": 4
+  },
+  "checksScope": "Alle 66 im DE- und FR-Produkt-JSON auf Preis, ID und Kaufbarkeit verglichen. ACTIVE, ungetrackt, CONTINUE. 11 Direktlinks je Sprache zusätzlich auf aktives Formular, angezeigten Variantenpreis und Foto geprüft. Kein Kauf- oder Versandtest.",
+  "publicProducts": [
+    {
+      "product": "15449407521153",
+      "url": "https://luxestyle.ch/fr/products/intelligente-led-lampe-567488",
+      "before": "Intelligente LED-Lampe",
+      "after": "Lampe LED ou adaptateur secteur seul",
+      "variants": 8,
+      "frAlts": 20,
+      "frSource": "1fe4c2b9102ba94c4d52423d59245a9a924c240bf1fb41e834045624d976d253",
+      "variantProbe": [
+        {
+          "id": "55881568682369",
+          "CHF": "37.90",
+          "fr": "Lampe noire – USB",
+          "variantHasPhoto": false
+        },
+        {
+          "id": "55881569206657",
+          "CHF": "14.90",
+          "fr": "Adaptateur secteur A (UE) seul – sans lampe",
+          "variantHasPhoto": false
+        }
+      ]
+    },
+    {
+      "product": "15450851836289",
+      "url": "https://luxestyle.ch/fr/products/press-lock-schnursenkel-elastisch-bindefrei-755456",
+      "before": "Press Lock Schnürsenkel – Elastisch & Bindefrei",
+      "after": "Lacets élastiques Press Lock et accessoires",
+      "variants": 36,
+      "frAlts": 20,
+      "frSource": "d0d9c9d9ca7f2824928b6af17210b6d6b594bbce5d96c3358a729e64a06dd546",
+      "variantProbe": [
+        {
+          "id": "55889935073665",
+          "CHF": "15.90",
+          "fr": "Blanc",
+          "variantHasPhoto": false
+        },
+        {
+          "id": "55889935696257",
+          "CHF": "15.90",
+          "fr": "Boucle de chaussure blanche",
+          "variantHasPhoto": false
+        },
+        {
+          "id": "55889935729025",
+          "CHF": "14.90",
+          "fr": "Boucle de chaussure noire",
+          "variantHasPhoto": false
+        },
+        {
+          "id": "55889936220545",
+          "CHF": "17.90",
+          "fr": "Lot 11",
+          "variantHasPhoto": false
+        }
+      ]
+    },
+    {
+      "product": "15450852163969",
+      "url": "https://luxestyle.ch/fr/products/herzliches-liebespaar-statue-kunstharz-deko-797440",
+      "before": "Herzliches Liebespaar-Statue – Kunstharz Deko",
+      "after": "Statuette de couple en résine",
+      "variants": 2,
+      "frAlts": 8,
+      "frSource": "d06d7ecacfe450f24be4cdd623253d56334388b4064cd48fef020928914b44ac",
+      "variantProbe": [
+        {
+          "id": "55889941332353",
+          "CHF": "20.90",
+          "fr": "Blanc laiteux",
+          "variantHasPhoto": false
+        },
+        {
+          "id": "55889941365121",
+          "CHF": "22.90",
+          "fr": "Doré",
+          "variantHasPhoto": false
+        }
+      ]
+    },
+    {
+      "product": "15525488427393",
+      "url": "https://luxestyle.ch/fr/products/kinder-erdbeer-halbschuhe-332480",
+      "before": "Kinder Erdbeer-Halbschuhe",
+      "after": "Baskets enfant à motifs fraises ou ananas",
+      "variants": 20,
+      "frAlts": 7,
+      "frSource": "58ef3926cfba4332be026bdb8d300c305a40f030fcf441af3ce8a81299598ab4",
+      "variantProbe": [
+        {
+          "id": "56225574093185",
+          "CHF": "23.90",
+          "fr": "Rouge – fraises / 21",
+          "variantHasPhoto": true
+        },
+        {
+          "id": "56225574420865",
+          "CHF": "23.90",
+          "fr": "Jaune – ananas / 21",
+          "variantHasPhoto": true
+        },
+        {
+          "id": "56225574715777",
+          "CHF": "26.90",
+          "fr": "Jaune – ananas / 30",
+          "variantHasPhoto": true
+        }
+      ]
+    }
+  ],
+  "publicPagesSha256": {
+    "decart": "1f969130ff71a14651fb360333b6f5585123ebf323a1f9344307707910632201",
+    "frcart": "15df00158b3f79cc336e5bc327a4e4f379ebf231f1c6e6dbdad6adcdb59fa2dc",
+    "desearch": "30057d6159fae83fda482f2c81bfa2403269aa6bf43edf5925f7f48162eeda5a",
+    "frsearch": "d0f98a848e9851ef3c6695c5017a71fb3def4282f44f05dd86833edbf78bce76"
+  },
+  "deSourceUnchanged": true,
+  "frRobots": "noindex, follow",
+  "indexingChanged": false,
+  "socialWrites": false,
+  "adsWrites": false,
+  "adapter": {
+    "theme": "214565814663",
+    "file": "blocks/buy-buttons.liquid",
+    "before": "8bc0ca2a21bacd26f3db6394b51c1951ad9c4787d0d51caa292db2a4feb9c971",
+    "draft": "89503410a80c6d756d98b69e76f18e152e11c77ad32effd509a05bd40204e91e",
+    "commit": "3012415237d6ae54747bae35e8a058da6f9ef2fb",
+    "awaitingPublish": true,
+    "checked": "DE und FR direkt per Variantenlink auf Mobilgerät und Desktop. Ohne Zusatz bei USB DE Desktop bzw. FR mobil. Ohne interaktiven Wechsel. Öffentlich noch ohne Zusatz in beiden Sprachen.",
+    "next": "Separate Freigabe abwarten. Bei Freigabe Ziel und unveränderte Datei erneut prüfen. Kein eindeutig zugeordnetes Originalfoto des EU-Adapters in der Galerie."
+  }
+}
