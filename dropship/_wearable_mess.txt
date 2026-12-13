@@ -180,3 +180,5 @@ gid://shopify/Product/16784570352007	bereinigt
 gid://shopify/Product/16784572383623	bereinigt
 gid://shopify/Product/16784573235591	bereinigt
 gid://shopify/Product/16784576905607	bereinigt
+gid://shopify/Product/16799585272199	bereinigt
+gid://shopify/Product/16799696093575	bereinigt

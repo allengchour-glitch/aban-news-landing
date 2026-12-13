@@ -1186,3 +1186,7 @@
 15480563073409	keine-linie	magnetische-wireless-power-bank-fur-smartwatch-636100
 15480565301633	keine-linie	outdoor-solar-powerbank-10000mah-mit-led-kompass-602800
 15480566579585	keine-linie	powerbank-mit-integriertem-kabel-10-000-mah-634900
+15446267920769	wiederbelebt	f1-spray-racing-auto-mit-gestensteuerung-613300	21.89	12.61
+15473085415809	wiederbelebt	magnetisches-fliegengitter-fur-fenster-600400	24.98	17.98
+15474480447873	wiederbelebt	gas-wok-kocher-aus-gusseisen-mit-stander-619100	22.73	22.01
+15479484645761	wiederbelebt	acrylpulver-flussigkeit-fur-french-nails-614300	22.65	14.08

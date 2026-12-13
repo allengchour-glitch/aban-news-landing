@@ -1269,3 +1269,30 @@
 16778340139399	mehrere-varianten	2026-12-10	LED-Deckenleuchte r, schwarz-gold
 16778354819463	kein-stecker-merkmal	2026-12-10	Blumenstickfuss für Nähmaschine · 70 mm
 16778493231495	unklar-eu-vorhanden:EU/UK/US	2026-12-10	GaN Schnellladegerät Universal-Adapter Multi-Port USB
+16784706929031	kein-stecker-merkmal	2026-12-13	USB-C Adapter mit SD-Kartenleser
+16784712106375	kein-stecker-merkmal	2026-12-13	Adapter-Filter für Luftreiniger
+16788169785735	mehrere-varianten	2026-12-13	Wasserfester Lippenstift-Set · 2 Lippenstifte & 2 Lipliner
+16788280541575	mehrere-varianten	2026-12-13	Multifunktionaler Heissluftfritteuse Grosses Fassungsvermöge
+16788370194823	mehrere-varianten	2026-12-13	Mini-Entsafter kabellos
+16789069300103	kein-stecker-merkmal	2026-12-13	Infrarot-Wasserhahn-Adapter mit USB-Ladung
+16790710550919	mehrere-varianten	2026-12-13	Mattes Lippenöl mit Lipliner, 2-in-1, 4,5 g
+16790719922567	mehrere-varianten	2026-12-13	Matte Lipgloss & Lipliner-Set · 5 g + 0,8 g
+16794644414855	kein-stecker-merkmal	2026-12-13	Moderne schlichte LED Stehlampe für Wohnzimmer
+16797649666439	eu-variante-belegt	2026-12-13	Bambus-Ladestation für Handy und Uhr
+16798070079879	unklar-eu-vorhanden:EU/US	2026-12-13	Handdampfglätter für Haushalt, 800 W
+16798260658567	kein-stecker-merkmal	2026-12-13	Adapter für Akku-Werkzeuge
+16798264557959	kein-stecker-merkmal	2026-12-13	Nasen- und Barthaarschneider
+16798282088839	eu-variante-belegt	2026-12-13	Staubsaugerroboter mit Wischfunktion
+16798298669447	unklar-eu-vorhanden:EU/UK/US	2026-12-13	Heissluftfritteuse 6 L mit Sichtfenster
+16798307975559	kein-stecker-merkmal	2026-12-13	Faltbarer elektrischer Reisewasserkocher
+16799836471687	kein-stecker-merkmal	2026-12-13	Elektrischer Reise-Wasserkocher, 500 W, 1 l
+16800029147527	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-13	Nagellackentferner mit Staubsauger
+16800029507975	nur-eu-version	2026-12-13	Nagelfräse mit Staubsauger
+16800036159879	kein-stecker-merkmal	2026-12-13	Peel-off-Lipliner mit langem Halt
+16800041927047	kein-stecker-merkmal	2026-12-13	Mini-Spieluhr Nähmaschine Retro
+16800045269383	draft-kein-eu-stecker:US	2026-12-13	IPL-Laser-Epiliergerät für den ganzen Körper
+16800045465991	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-13	IPL-Haarentfernungsgerät mit LCD-Display
+16800051102087	kein-stecker-merkmal	2026-12-13	Elektrischer Tierhaarschneider mit Keramikklinge
+16800052183431	kein-stecker-merkmal	2026-12-13	Haarschneider mit Keramikkopf und 3–21 mm Kamm
+16800052937095	kein-stecker-merkmal	2026-12-13	Mini-Tischstaubsauger · 17,5 × 6,7 cm
+16800083116423	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-13	Staubsauger-Roboter mit 350 ml Staubbehälter

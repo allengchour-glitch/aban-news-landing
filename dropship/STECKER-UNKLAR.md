@@ -1,3 +1,18 @@
+# Netzstecker unklar — Stand 2026-12-13
+
+CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
+
+- `16798070079879` Handdampfglätter für Haushalt, 800 W — CJ EU/US · unsere SKU `CJ-1670304614610112512` · EU-SKU `CJYD178127802BY`
+- `16798298669447` Heissluftfritteuse 6 L mit Sichtfenster — CJ EU/UK/US · unsere SKU `CJ-1693832854343528448` · EU-SKU `CJCF182793002BY`
+- `16800029147527` Nagellackentferner mit Staubsauger — CJ AU/EU/UK/US · unsere SKU `CJ-7EC3C657-E44E-4BF6-A33E-B510BE20587C` · EU-SKU `CJBJZJMJ00438-White-EU`
+- `16800045465991` IPL-Haarentfernungsgerät mit LCD-Display — CJ AU/EU/UK/US · unsere SKU `CJ-3CD3AEF0-BAF7-4241-9859-6004C690FD13` · EU-SKU `CJBJPFST00467-Black-EU`
+- `16800083116423` Staubsauger-Roboter mit 350 ml Staubbehälter — CJ AU/EU/UK/US · unsere SKU `CJ-32A078DE-2B7D-4A6D-AC54-2C23CBF9BC9E` · EU-SKU `CJJJJTCF02630-White EU`
+
+## Auf DRAFT (keine EU-Version bei CJ)
+
+- `16800045269383` IPL-Laser-Epiliergerät für den ganzen Körper — nur US
+
+---
 # Netzstecker unklar — Stand 2026-12-10
 
 CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
@@ -79,6 +94,7 @@ Ledger `dropship/_cj_stecker_eu_varianten.txt`):
 Preise: heutiger Preis für alle Varianten bis 15 % über der günstigsten EU-Variante, teurere proportional
 (auf .90), nie darunter. Lager wie zuvor (CJ-Ware, keine Bestandsführung). Bilder je Farbe kommen nach dem
 Grow-Plan (~21.10., Dateispeicher). Jede Variante wurde nach dem Schreiben am Objekt zurückgelesen.
+
 
 
 
