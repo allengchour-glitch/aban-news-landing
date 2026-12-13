@@ -30,3 +30,9 @@
 - Auf Shop.com beide Sprachen und zwölf direkte Kartenlinks bis zum Variantenbild, Preis und Kaufknopf geprüft. Vier FR-Angaben an Kollektionen, weitere 31 bei Gesichtskissen und Pfanne. Beide Titel jetzt auch auf dem französischen Profil. [Details und URLs](SHOP-20261213-R436.json).
 - Suche auf Shop.com bestätigt. Die vier hervorgehobenen Karten sind gleich geblieben. Keine native Platzierung behaupten. Die drei lesbaren Shopify-Menüs sind kein separater Shop-Editor. Keine Theme- oder Kontoeinstellung geändert.
 - Bei der DE-Pfanne 15520407650689 nennt der Lieferumfang pauschal einen Deckel. Bei der Lampe 16797819765127 widerspricht Bild 7 dem Text. Aus Licht & Wohnen herausgelassen. Überschreiben der beiden DE-Texte angefragt und ausstehend. Keine weiteren Posts, Käufe oder Budgetänderungen.
+
+## R437 · Produktwahl im Shop-Profil
+
+- [Prüfbelege](SHOP-FR-20261213-R437.json). Auf der französischen Shop.com-Seite alle neun zuvor deutschen Titel unter den 30 sichtbaren Produkten auf Französisch bestätigt. Alle neun Karten bis zum Foto, CHF-Preis und Kaufknopf geprüft. Insgesamt 221 fehlende FR-Felder bei zwölf Produkten ergänzt, darunter 94 Bildbeschreibungen. 57 Varianten geprüft. Weihrauch und Bergamotte nicht kaufbar.
+- [Beauty & Ordnung](https://shop.com/m/58drqct2j3/collections/757437563271/beauty-ordnung) mit dem Wand-Organizer 16778340270471 von zwei auf drei Produkte erweitert. Alle drei Farben auf DE und FR bestätigt, je CHF 41.90. Keine neuen Vertriebskanäle. Das Drehmodell mit unklarem Schubfach nicht aufgenommen.
+- Das FR-Polygel-Set führt zur 80-W-Lampe. Mini-Lampe im Entwurf, 404 in DE und FR. Zum Entfernen des Links aus dem DE-Text Bestätigung ausstehend. Auch R436 bleibt offen. Keine Social-Sperre verändert. Mobile Suchdatei lokal auf elf Kategorien und 19 Artikel erweitert, keine Installation oder Theme-Änderung.
