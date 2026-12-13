@@ -1,0 +1,265 @@
+{
+  "post": {
+    "id": 459127814,
+    "uuid": "-879195537129912769",
+    "time": {
+      "dateTime": "2026-12-08T12:05:00",
+      "timezone": "Europe/Zurich"
+    },
+    "provider": {
+      "network": "instagram",
+      "id": "https://www.instagram.com/reel/Dgr3Al1ifw9/",
+      "status": "PUBLISHED",
+      "publicUrl": "https://www.instagram.com/reel/Dgr3Al1ifw9/",
+      "detailedStatus": "Published"
+    },
+    "media": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_47AA759E-CC74-4068-A235-150F9D30C345.mp4?v=1796647761",
+    "sha256": "b68deb32c7c6ccfbc3ea79e58782c46a1208ee3ca4de78aade239c0b9e014353",
+    "brandId": "6227837",
+    "seenPrice": "CHF 16.90",
+    "purpose": "Beleg zum bestehenden Reel. Keine neue Veröffentlichung und keine Rechtefreigabe."
+  },
+  "job": {
+    "id": "gid://shopify/Job/93c4c70d-dbe2-409e-8f5a-afddcc5831e9",
+    "done": true
+  },
+  "add": {
+    "id": "gid://shopify/Collection/756379189639",
+    "title": "Aus TikTok und Instagram",
+    "sortOrder": "MANUAL",
+    "hasProduct": true
+  },
+  "asOf": "2026-12-13T12:00:03Z",
+  "shop": "luxestyle.ch",
+  "shelf": {
+    "before": 53,
+    "after": 54,
+    "position": 10,
+    "relativeOrderPreserved": true,
+    "checked": [
+      "/ig",
+      "/fr/ig",
+      "/tt",
+      "/fr/tt"
+    ],
+    "retainedVariant": "67744616776071",
+    "verified": "Jeweils 24 sichtbare Karten. Foto, Preis, Produktziel der Adapterkarte, aktiver Warenkorbknopf und Auswahl geprüft. Kein Kauf und keine Warenkorbmutation."
+  },
+  "products": [
+    {
+      "product": "16611936010631",
+      "de": "https://luxestyle.ch/products/hundekuscheldecke-mit-v-ausschnitt-streifen-751040",
+      "fr": "https://luxestyle.ch/fr/products/hundekuscheldecke-mit-v-ausschnitt-streifen-751040",
+      "addedFR": 9,
+      "frImageAlt": 9,
+      "checkedVariants": [
+        {
+          "id": "67650421653895",
+          "selection": "Hellblau / XS",
+          "CHF": "17.90",
+          "media": "77474502607239"
+        },
+        {
+          "id": "67677707600263",
+          "selection": "Hellblau / S",
+          "CHF": "17.90",
+          "media": "77474502607239"
+        },
+        {
+          "id": "67677707633031",
+          "selection": "Hellblau / M",
+          "CHF": "17.90",
+          "media": "77474502607239"
+        },
+        {
+          "id": "67677707665799",
+          "selection": "Hellblau / L",
+          "CHF": "17.90",
+          "media": "77474502607239"
+        },
+        {
+          "id": "67677707698567",
+          "selection": "Hellblau / XL",
+          "CHF": "17.90",
+          "media": "77474502607239"
+        },
+        {
+          "id": "67677707731335",
+          "selection": "Beige / XS",
+          "CHF": "17.90",
+          "media": "77474502705543"
+        },
+        {
+          "id": "67677707764103",
+          "selection": "Beige / S",
+          "CHF": "18.90",
+          "media": "77474502705543"
+        },
+        {
+          "id": "67677707796871",
+          "selection": "Beige / M",
+          "CHF": "17.90",
+          "media": "77474502705543"
+        },
+        {
+          "id": "67677707829639",
+          "selection": "Beige / L",
+          "CHF": "17.90",
+          "media": "77474502705543"
+        },
+        {
+          "id": "67677707862407",
+          "selection": "Beige / XL",
+          "CHF": "17.90",
+          "media": "77474502705543"
+        },
+        {
+          "id": "67677707895175",
+          "selection": "Rot / XS",
+          "CHF": "17.90",
+          "media": "77474502672775"
+        },
+        {
+          "id": "67677707927943",
+          "selection": "Rot / S",
+          "CHF": "17.90",
+          "media": "77474502672775"
+        },
+        {
+          "id": "67677707960711",
+          "selection": "Rot / M",
+          "CHF": "17.90",
+          "media": "77474502672775"
+        },
+        {
+          "id": "67677707993479",
+          "selection": "Rot / L",
+          "CHF": "17.90",
+          "media": "77474502672775"
+        },
+        {
+          "id": "67677708026247",
+          "selection": "Rot / XL",
+          "CHF": "17.90",
+          "media": "77474502672775"
+        }
+      ]
+    },
+    {
+      "product": "16605072458119",
+      "de": "https://luxestyle.ch/products/hundelange-aus-braunem-faux-mink-wolle-601600",
+      "fr": "https://luxestyle.ch/fr/products/hundelange-aus-braunem-faux-mink-wolle-601600",
+      "addedFR": 11,
+      "frImageAlt": 11,
+      "checkedVariants": [
+        {
+          "id": "67871075303815",
+          "selection": "Braun / XS",
+          "CHF": "21.90",
+          "media": "77918629101959"
+        },
+        {
+          "id": "67871075336583",
+          "selection": "Braun / S",
+          "CHF": "22.90",
+          "media": "77918629101959"
+        },
+        {
+          "id": "67871075369351",
+          "selection": "Braun / M",
+          "CHF": "22.90",
+          "media": "77918629101959"
+        },
+        {
+          "id": "67871075402119",
+          "selection": "Braun / L",
+          "CHF": "22.90",
+          "media": "77918629101959"
+        },
+        {
+          "id": "67871075434887",
+          "selection": "Braun / XL",
+          "CHF": "22.90",
+          "media": "77918629101959"
+        },
+        {
+          "id": "67871075467655",
+          "selection": "Beige / L",
+          "CHF": "22.90",
+          "media": "77918629134727"
+        },
+        {
+          "id": "67871075500423",
+          "selection": "Beige / M",
+          "CHF": "28.90",
+          "media": "77918629134727"
+        },
+        {
+          "id": "67871075533191",
+          "selection": "Beige / S",
+          "CHF": "22.90",
+          "media": "77918629134727"
+        },
+        {
+          "id": "67871075565959",
+          "selection": "Beige / XL",
+          "CHF": "22.90",
+          "media": "77918629134727"
+        },
+        {
+          "id": "67871075598727",
+          "selection": "Beige / XS",
+          "CHF": "22.90",
+          "media": "77918629134727"
+        }
+      ]
+    },
+    {
+      "product": "16767468929415",
+      "de": "https://luxestyle.ch/products/reiseadapter-mit-usb-und-universalsteckdose-30c345",
+      "fr": "https://luxestyle.ch/fr/products/reiseadapter-mit-usb-und-universalsteckdose-30c345",
+      "addedFR": 14,
+      "frImageAlt": 9,
+      "checkedVariants": [
+        {
+          "id": "68427406115207",
+          "selection": "Default Title",
+          "CHF": "16.90",
+          "media": "78391467999623"
+        }
+      ]
+    }
+  ],
+  "scope": "DE/FR Produktdaten für 26 Varianten. Mobile Detailseiten für je eine Grösse M pro Farbe und Sprache sowie für den Adapter. FR- und Bio-Indexierung unverändert.",
+  "local": {
+    "name": "LuxeStyle-Hundepullover.html",
+    "sha256": "a4fc975278443b4a6c97c733301744c6dd2bd7778e399f5697b60ab7f3a84fa6",
+    "status": "Lokale Vorschau mit Originalbildern, keine Theme-Änderung. 50 Link-, Preis- und Bildkombinationen, 20 Tabellenaktionen, 8 Fensterbreiten offline geprüft."
+  },
+  "conflict": {
+    "product": "16766106927495",
+    "url": "https://luxestyle.ch/products/weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800",
+    "choice": [
+      {
+        "variant": "68462216053127",
+        "sku": "CJSD127013301AZ",
+        "option": "Alter Mann",
+        "media": "78384130064775"
+      },
+      {
+        "variant": "68462216085895",
+        "sku": "CJSD127013302BY",
+        "option": "Schneemann",
+        "media": "78384130294151"
+      },
+      {
+        "variant": "68462216118663",
+        "sku": "CJSD127013303CX",
+        "option": "Elch",
+        "media": "78384130032007"
+      }
+    ],
+    "problem": "Dreier-Set laut Titel, drei Motive als Einzelauswahl mit eigenem Foto. Stückzahl pro SKU unbekannt. CJ-Produktseite verlangte Verifizierung. Keine Änderung."
+  },
+  "open": "Packungsinhalt je CJ-SKU zum Weihnachtsstrumpf vor weiterer Bewerbung prüfen. Beim Bärenmotiv keine Grössen in cm belegt. Bestätigung für R441 Geschirr bleibt offen."
+}

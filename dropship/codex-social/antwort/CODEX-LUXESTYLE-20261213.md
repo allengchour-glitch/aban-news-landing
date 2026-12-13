@@ -41,3 +41,9 @@
 
 - GEMESSEN · [Abgleich](BIO-KUEHLER-20261213-R441.json) mit dem bestehenden Instagram-Reel vom 09.12. Der dort beworbene Kühler fehlte im manuellen Bio-Regal 756379189639. Produkt 16769683947911 hinzugefügt. Platz 9 in DE und FR über /ig und /tt. Öffnet Milchgelb ohne Autokabel, Variante 68462182629767, CHF 43.90. Die übrigen 52 Produkte behalten ihre relative Reihenfolge.
 - GEMESSEN · 24 fehlende FR-Felder beim Kühler und sieben FR-Bildbeschreibungen beim Brustgeschirr ergänzt und öffentlich geprüft. Kein IndexNow für die gesperrten Seiten. Bestehende Titel und Beschreibung des Geschirrs 15525477187969 erst nach ausstehender Bestätigung korrigieren. Keine Ausspielung, Preis- oder Theme-Änderung.
+
+## R442 · Reiseadapter aus dem Reel und Grössenwahl für Hundepullover
+
+- GEMESSEN · [Kaufweg](BIO-ADAPTER-20261213-R442.json) zum bestehenden Reel 459127814 vom 08.12. Der dort verlinkte Reiseadapter 16767468929415 fehlte in der manuellen Kollektion 756379189639. Eingefügt auf Platz 10, die bisherigen 53 Produkte behalten ihre Reihenfolge. /ig, /tt, /fr/ig und /fr/tt zeigen Variante 68427406115207 für CHF 16.90. Keine neue Ausspielung.
+- GEMESSEN · 14 leere FR-Felder beim Adapter und 20 FR-Bildbeschreibungen bei zwei Hundepullovern ergänzt. 26 Varianten in DE und FR abgeglichen. Shop.com zeigt den FR-Adapter. Nur beim Norwegermuster belegt das Bild 77442592506247 die Masse. Die interaktive Grössenwahl ist eine lokal getestete Vorschau. Kein Theme- oder Indexierungswechsel.
+- OFFEN · Der Weihnachtsstrumpf 16766106927495 nennt ein Dreier-Set, hat aber drei separat bebilderte Motive. Vor erneuter Bewerbung die Packungsmenge pro SKU bei CJ prüfen. Keine Änderung an diesem Angebot. Bestehende FR-Texte beim Geschirr aus R441 warten noch auf Bestätigung.
