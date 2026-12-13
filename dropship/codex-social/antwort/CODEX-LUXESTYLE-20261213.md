@@ -122,3 +122,9 @@
 - [Zum Outfit-Helfer aus R450 einen Einstieg direkt unter dem Titelbild ergänzt](ATELIER-STARTSEITE-20261213-R451.json). Frau, Mann, Kind und Baby öffnen die passende Vorlage. Sechs geprüfte Produkte und 32 Varianten. Der Preis stammt aus den verfügbaren Ausführungen. Keine zusätzliche App.
 - Shopify-Entwurf 0e272bad13e5a592cbf02e29e025858e5edd4c30 gespeichert. DE und FR in der mobilen und der Desktop-Vorschau geprüft. 228 Liquid-Prüfungen und 88 Browseransichten lokal. Die acht Wechsel zum Helfer zeigten dieselbe Auswahl und denselben Preis. Kein Testkauf.
 - Seite und Veröffentlichung offen. Das Highlight bleibt verborgen, bis die Seite sichtbar ist. Die Zustimmung für das erweiterte Theme wurde angefragt. Vor einem Livegang alle 16 vorgemerkten Dateien erneut vergleichen, insbesondere die beiden Hinweise aus R450. Keine Aktivierung durch diesen Vermerk.
+
+## R452 · 13.12.2026 um 17.16 Uhr Zürich, Outfit-Helfer auf dem Handy
+
+- [Mobile Grössenwahl und Preisleiste](MOBIL-ATELIER-20261213-R452.json) in Shopify unter c213cb279d9400170de77dc97dfc3e5be5fb881b als Entwurf gespeichert. Der Einstieg auf der Startseite braucht weniger Höhe. Unterhalb der Outfitbilder öffnet sich die Auswahl für alle Teile auf einmal. Budget und Gesamtpreis folgen den gewählten Varianten. Erst der separate Warenkorbknopf löst die Übertragung aus.
+- Neun Varianten der beiden Startartikel in Shopify verglichen. Lokal 112 Ansichten, 24 Dialogabläufe und 12 Kombinationen aus Sprache und Bildschirm mit simuliertem Cookie-Hinweis geprüft. Die Leiste liegt nach der Korrektur unter den Bildern. Auf kurzen Displays etwas scrollen. Shopify-Vorschau für Startseite und Helfer in DE und FR geprüft. Kein echter Warenkorbeintrag oder Testkauf.
+- Seite und Theme-Änderungen bleiben unveröffentlicht. Vor dem Livegang weiterhin die 16 vorgemerkten Dateien einschliesslich der Wickel- und Netzsteckerhinweise kontrollieren.
