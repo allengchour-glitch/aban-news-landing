@@ -1,3 +1,7 @@
+# R457 · Outfit-Mixer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/059454861c49427d68e08685766f01f3201d7ad3/dropship/codex-social/antwort/MIXSTUDIO-20261213-R457.json). Schmuckvariante bleibt bei «Kombis» erhalten. Freie Artikelsuche im Mixer, Budgetprüfung und Rückkehr zur Hauptansicht. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
+
 # R456 · Lookfinder, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4656f4d91790094b4ec411fad89f4b8da57680c1/dropship/codex-social/antwort/LOOKFINDER-20261213-R456.json). 35 Kombinationen für Erwachsene, davon 12 mit Schmuck. Kinder und Baby verwenden separate Vorlagen. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
