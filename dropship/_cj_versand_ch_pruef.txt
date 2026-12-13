@@ -19784,3 +19784,7 @@ m100-mini-beamer-fur-zuhause-tragbar-174336	1794925955270586368	7	13.00	ok	lande
 mini-beamer-fur-smartphone-projektion-872128	1794190849119629312	7	35.36	ok	landeseite
 graffiti-sky-projektionslampe-sternenhimmel-510400	1784769697402073088	7	29.36	ok	landeseite
 ezcast2-dual-band-wireless-4k-screen-saver-893120	1783057000549584896	16	5.66	ok	landeseite
+kondensator-mikrofon-fur-computer-und-mobilger-698560	1632313067960807424	16	8.17	ok	landeseite
+usb-kondensatormikrofon-fur-desktop-notebook-153472	1632310482717650944	16	23.67	ok	landeseite
+usb-kondensator-mikrofon-mit-stativ-058304	1632308236596555776	16	10.55	ok	landeseite
+maono-shunk-pm320-live-mikrofon-set-521984	1632305911555436544	16	25.78	ok	landeseite

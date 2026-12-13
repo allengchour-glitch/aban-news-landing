@@ -861,6 +861,37 @@ search:walkie talkie kids
 search:translator device voice
 search:smart ring sleep tracker
 search:nintendo switch accessories case
+# 13.12.2026 Betreiber «gibts gute werkzeuge von cj» — Werkzeug (keine Klingen/Messer/Sägen: kein Versand CN→CH; grosse Akkus prüft der CH-Linien-Wächter)
+search:precision screwdriver set magnetic
+search:electric screwdriver set usb
+search:ratchet wrench set
+search:socket wrench set
+search:adjustable wrench
+search:multi tool pliers
+search:digital multimeter
+search:laser distance meter
+search:laser level self leveling
+search:digital caliper
+search:stud finder wall scanner
+search:tape measure digital
+search:tool bag organizer
+search:tool box portable
+search:magnetic wristband tool holder
+search:headlamp rechargeable
+search:work light led magnetic
+search:soldering iron kit
+search:heat gun mini
+search:glue gun cordless
+search:cordless drill mini
+search:torque wrench bicycle
+search:bike repair tool kit
+search:car tire inflator portable
+search:jump starter clamps cable
+search:telescopic magnetic pickup tool
+search:hex key set ball end
+search:clamp set woodworking
+search:rivet gun hand
+search:wire stripper automatic
 
 # 24.11.2026 Firecrawl-Trendrecherche (wf_eb3cb179-5e1; Google Holiday 100 2026 via nypost 09.11. + galaxus 19.11.): Bestand dünn bei Perlen-Ohrringen (7), Halstuch (13, meist CHF 16), roter Strickjacke (0), Packwürfeln (0), Decken-Hoodie (1).
 #ohne-treffer 2026-11-25 search:high waist wide leg denim pants

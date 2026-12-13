@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 🔧 Werkzeug von CJ (Betreiber «gibts gute werkzeuge von cj»)
+Shop hat schon ~1'445 aktive mit Tag werkzeug (u. a. Akkuschrauber-Sets, Ratschen, BBQ-Werkzeug). CJ-Textsuche «tool set» streut stark (Bettwäsche, Schmuck) → nur über Queue mit Relevanz-Tor. 30 Werkzeug-Begriffe nach dem Elektronik-Block in cj_search_queue.txt (ohne Klingen/Messer/Sägen).
+
 ## 2026-12-13 🔌 Elektronik: CJ-Grind + Startseite (Betreiber «elektronik cj grind und mehr auf webseite anzeigen»)
 (1) 41 neue Elektronik-Suchbegriffe (EN, keine Drohnen/Powerbanks wegen fehlender CH-Linie) OBEN in automation/cj_search_queue.txt; Queue-Runner nimmt sie nach Punkte-Reset 00:00 UTC (je Begriff bis 3 Produkte, Relevanz-Tor). (2) Startseite sections/luxe-edit-home.liquid: Reihe «tech» (elektronik-technik, Pool startseite-pool-technik 16 Produkte) von Platz 8 auf Platz 2 (nach Weihnachten), 8 statt 4 Karten. Sicherung theme_backup/sections__luxe-edit-home.liquid.vor-tech-1312, zurückgelesen.
 
