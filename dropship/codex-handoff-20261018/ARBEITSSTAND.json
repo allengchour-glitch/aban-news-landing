@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 450,
-  "updatedAt": "2026-12-13T15:08:48Z",
+  "revision": 451,
+  "updatedAt": "2026-12-13T15:18:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91795,5 +91795,25 @@
     "cartTestsSimulated": true,
     "metricoolWrite": false,
     "next": "Ausdrückliche Freigabe für das namentlich genannte Theme, die zwei weiteren Hinweise und das Sichtbarschalten der Seite abwarten. Vor Publikation Shop, Marke, Produktdaten, Diffs und Warteschlange erneuern. Erst Theme prüfen, dann Seite freigeben und DE/FR öffentlich zurücklesen. Keine echte Bestellung."
+  },
+  "addendum451": {
+    "run": "R451",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T15:18:41Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/a9f7894b493cd67992ad75916eef1cdfd1b7432f/dropship/codex-social/antwort/ATELIER-STARTSEITE-20261213-R451.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "0e272bad13e5a592cbf02e29e025858e5edd4c30",
+    "themePublished": false,
+    "homepageEntries": 4,
+    "products": 6,
+    "variantsChecked": 32,
+    "metricoolWrite": false,
+    "next": "Freigabe zum erweiterten Theme abwarten. Vor Publikation 16 vorgemerkte Dateien frisch vergleichen, einschliesslich der weiteren Hinweise in blocks/buy-buttons.liquid. Kein force. Erst Theme prüfen, dann Seite freischalten, alle DE/FR-Einstiege öffentlich zurücklesen."
   }
 }

@@ -1,3 +1,7 @@
+# R451 · Startseite und Outfit-Helfer, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Vier Einstiege in den Helfer und Prüfsummen](https://github.com/allengchour-glitch/aban-news-landing/blob/a9f7894b493cd67992ad75916eef1cdfd1b7432f/dropship/codex-social/antwort/ATELIER-STARTSEITE-20261213-R451.json). Auftrag zur Hervorhebung im Entwurf umgesetzt. Keine Publikation. Die Seite bleibt verborgen. Vor einer Freigabe alle 16 Dateien abgleichen, dann Theme und Seite getrennt prüfen. Ältere Netzstecker- und Wickelhinweise beachten.
+
 # R450 · Outfit-Helfer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Shopify-Entwurf, Prüfsummen und offene Freigabe](https://github.com/allengchour-glitch/aban-news-landing/blob/13d684b69ecc0f95cf214b52a2a7d29854bc3b4b/dropship/codex-social/antwort/OUTFIT-HELFER-20261213-R450.json). Der Folgeauftrag führte zum Bau der in R449 geplanten Seite. Noch verborgen. Bei Freigabe die sieben Outfit-Dateien und sechs weiteren vorgemerkten Dateien frisch vergleichen. In blocks/buy-buttons.liquid sind zusätzlich zwei Hinweise für Netzstecker und Wickel. Keine erzwungene Veröffentlichung. Theme vor der Seite prüfen, dann die Kaufwege DE/FR nachlesen. Messung nicht gestartet.
