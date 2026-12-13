@@ -939,3 +939,6 @@ pid:16800288473479
 slug:schmetterlingsbrosche-aus-kupfer-6f8e38
 pid:16613445632391
 slug:langarm-t-shirt-mit-asymmetrischem-streifen-pa
+slug:bildreel-goldfarbenes-rundarmband-mit-echten-perlen-badeed
+pid:16800288309639
+slug:goldfarbenes-rundarmband-mit-echten-perlen-badeed
