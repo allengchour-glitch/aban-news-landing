@@ -6596,3 +6596,5 @@ geflochtenes-nylon-armband-fur-apple-watch-9bd2d8	gesetzt-1
 gw33-smartwatch-mit-bluetooth-anruffunktion-d0d3f7	gesetzt-3
 l13-smartwatch-mit-herzfrequenzmessung-e40574	gesetzt-5
 m2-smartwatch-mit-farbdisplay-1304d3	gesetzt-4
+smartwatch-mit-dual-zeitzonenanzeige-edb429	gesetzt-3
+wasserdichte-sportuhr-mit-pulsmesser-c7a2bb	gesetzt-3

@@ -19781,3 +19781,5 @@ smarter-full-hd-heimkino-projektor-954944	1798586642383646720	3	52.87	ok	landese
 thermisches-stichheiler-gerat-092096	1798527124849172480	7	5.66	ok	landeseite
 mini-projektor-fur-smartphone-kabelgebunden-905920	1796074963485597696	7	10.27	ok	landeseite
 m100-mini-beamer-fur-zuhause-tragbar-174336	1794925955270586368	7	13.00	ok	landeseite
+mini-beamer-fur-smartphone-projektion-872128	1794190849119629312	7	35.36	ok	landeseite
+graffiti-sky-projektionslampe-sternenhimmel-510400	1784769697402073088	7	29.36	ok	landeseite

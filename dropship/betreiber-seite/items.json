@@ -1,5 +1,5 @@
 {
-  "stand": "13.12.2026 ~22:50 UTC",
+  "stand": "13.12.2026 ~23:00 UTC",
   "gruppen": [
     {
       "titel": "Jetzt",
@@ -18,16 +18,16 @@
         },
         {
           "id": "schmuckzone_lizenz",
-          "titel": "Schmuckzone: Konto bei csv4you anlegen (Lizenz ist bezahlt)",
+          "titel": "Schmuckzone: Daten-Link holen, sobald freigeschaltet",
           "dauer": "3 Min.",
           "art": "klick",
-          "warum": "Lizenz bezahlt (13.12.). GALLAY schaltet die Produktdaten nach Zahlungseingang (Überweisung 1–2 Tage, dann bis 24 h) auf csv4you frei – dafür braucht es dort ein Konto.",
+          "warum": "csv4you-Konto steht (13.12.). Nach Zahlungseingang schaltet GALLAY die Schmuck-Dateien frei (Mail kommt). Der Tarif «Free» (25 Produkte) betrifft nur die Verwaltung in csv4you – die Dateien lade ich selbst und lege die Produkte direkt im Shop an.",
           "schritte": [
-            "https://app.csv4you.com/registrierung-fuer-neukunden-csv-datenservice.html öffnen, mit info@luxestyle.ch registrieren (Gratis-Konto genügt).",
-            "Mir das csv4you-Passwort NICHT schreiben – nur «csv4you ok». Ich frage dann im Chat nach einem Abruf-Link oder du lädst die Modeschmuck-CSV unter Datenpool → Universaldateien herunter und schickst sie mir."
+            "Nach der Freischalt-Mail: app.csv4you.com → Datenpool → Universaldateien.",
+            "Bei «Modeschmuck DE» und bei der «Bestandsdatei» den Download-Link kopieren (Rechtsklick → Link kopieren) und mir beide Links in den Chat schicken."
           ],
           "einfuege": [],
-          "danach": "Ich importiere nur Modeschmuck (CH-tauglich), mit Bestand, Mindestgewinn und eigenen Texten; Bestand stündlich nachgeführt."
+          "danach": "Mit den festen Links lade ich die Daten selbst nach (Bestand stündlich) und importiere nur Modeschmuck."
         },
         {
           "id": "index_heute",

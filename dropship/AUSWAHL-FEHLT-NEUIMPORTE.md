@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 20:23 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 21:44 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-10` · gemessen 748 · **257 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 215, teilweise: 30, keine: 12; Preisspanne > 2×: 63) · 1 CJ-Variante: 491 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-10` · gemessen 766 · **267 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 221, teilweise: 32, keine: 14; Preisspanne > 2×: 66) · 1 CJ-Variante: 499 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -42,13 +42,16 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sofa-Bezug aus Chiffon-Stretch – einfarbig (`sofa-bezug-aus-chiffon-stretch-einfarbig-626800`) | 44 | 44 | 7.81–13.02 | 73.90 | Milky White-90x140cm, Milky White-145x185cm, Milky White-190x230cm, Milky White-235x300cm |
 | Uhrenarmband aus Silikon (`uhrenarmband-aus-silikon-429440`) | 44 | 34 | 7.46–14.93 | 23.90 | Silver White-42or44or45or49MM, Silver White-38or40or41MM, Silver Gray-42or44or45or49MM, Silver Gray-38or40or41MM |
 | Hundelampe aus Resin – verschiedene Rassen (`hundelampe-aus-resin-verschiedene-rassen-618500`) | 40 | 20 | 3.34–7.46 | 22.90 | Pug Dog-Button Battery, Dachshund-Button Battery, Standing Posture Corgi-Button Battery, Bulldog-Button Battery |
+| 3D Delfin Nachtlicht mit LED und kabellosem Laden (`3d-delfin-nachtlicht-mit-led-und-kabellosem-la-663720`) | 40 | 20 | 8.84–9.95 | 26.90 | S, BB, T, V |
 | Fischgrät-Sofabezug aus Chenille, einfarbig (`fischgrat-sofabezug-aus-chenille-einfarbig-624400`) | 38 | 38 | 5.27–17.19 | 67.90 | Beige-130x180cm, Beige-180x180cm, Beige-180x230cm, Beige-180x260cm |
 | Kissenhülle mit Schneeflocken-Stickerei (`kissenhulle-mit-schneeflocken-stickerei-617200`) | 38 | 36 | 2.76–4.56 | 28.90 | Navy Blue Christmas Tree-45 X45cm pillowcase, Navy Blue Christmas Tree-45x45cm Pillow, merry-45 X45cm pillowcase, merry-45x45cm Pillow |
+| Nachtlicht mit Simuliertem Sonnenaufgang und Naturgeräuschen (`nachtlicht-mit-simuliertem-sonnenaufgang-und-n-a55b66`) | 38 | 38 | 17.78–71.13 | 130.90 | D20-UK3PC, WiFi version-EU2PC, SH01-EU, SH01-US |
 | Wasserdichte Luminöse Multifunktions-Uhr für Herren (`wasserdichte-luminose-multifunktions-uhr-fur-h-623600`) | 36 | 15 | 4.86–10.29 | 21.90 | Natural Black Steel Belt-Without Necklace, Blue Steel Belt-Without Necklace, Gold Black Surface Steel Belt-Without Necklace, Gold White Surface Steel Belt-Without Necklace |
 | Kissenbezug aus Plüsch · 35 x 55 cm (`kissenbezug-aus-plusch-35-x-55-cm-629248`) | 35 | 26 | 5.56–6.08 | 17.90 | Carbon Grey-35x55cm Throw Pillow Cover, Carbon Grey-45x45cm Throw Pillow Cover, Carbon Grey-50x50cm Throw Pillow Cover, Cloud Grey-35x55cm Throw Pillow Cover |
 | Schmuckbeutel mit Wolkenmuster · 15 × 22 cm (`schmuckbeutel-mit-wolkenmuster-15-22-cm-612200`) | 33 | 16 | 3.01–4.3 | 19.90 | Butterfly Floral Pattern, Daisy beige base, Daisy On A Black Background, Fairy Tale |
 | Doppelseitiger Kaschmir-ähnlicher Schal mit Fransen (`doppelseitiger-kaschmir-ahnlicher-schal-mit-fr-207104`) | 33 | 20 | 3.26–3.26 | 16.90 | 01 Khaki-172x60CM, 02 Light Green-172x60CM, 03 Phantom Blue-172x60CM, 04 Golden Yellow-172x60CM |
 | Tragbarer Projektor (`tragbarer-projektor-d98986`) | 32 | 0 | 36.63–59.46 | 99.90 | Black-Android-US, Black-AI Android-UK, White-Basic class-AU, Black-AI Android-US |
+| Pullover-Schal aus Seidenbrokat (`pullover-schal-aus-seidenbrokat-615900`) | 31 | 17 | 2.02–2.02 | 16.90 | Style 1-110X110CM, Style 2-110X110CM, Style 3-110X110CM, Style 4-110X110CM |
 | Edelstahl-Armband für Herren (`edelstahl-armband-fur-herren-338784`) | 29 | 29 | 3.31–4.64 | 17.90 | Golden-10mm16.5cm, Golden-10mm18cm, Golden-15mm16.5cm, Golden-15mm18cm |
 | Futternapf aus Melamin mit Edelstahleinsatz (`futternapf-aus-melamin-mit-edelstahleinsatz-698176`) | 28 | 28 | 3.08–8.09 | 34.90 | S-White, S-Yellow, S-Orange, S-Black |
 | Massagepistole mit 4 Aufsätzen (`massagepistole-mit-4-aufsatzen-e7b240`) | 28 | 9 | 29.04–68.0 | 126.90 | Lemon yellow-Button-Box, EU-A2 lucid-EVA box, US-Black-EVA box, US-Carbon fiber-EVA box |
@@ -56,6 +59,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Hundegeschirr-Set mit Leine und Halsband (`hundegeschirr-set-mit-leine-und-halsband-634800`) | 25 | 25 | 3.68–16.49 | 31.90 | Collar-XS, Collar-S, Collar-M, Collar-L |
 | Golfkeil-Nutwerkzeug · 11 cm (`golfkeil-nutwerkzeug-11-cm-a904f5`) | 24 | 14 | 2.7–7.65 | 20.90 | Blue 1, New Silver 1, White, Purple |
 | Wandbild mit 3D-Sandstein-Relief · 40 x 80 cm (`wandbild-mit-3d-sandstein-relief-40-x-80-cm-623400`) | 24 | 24 | 35.59–85.94 | 321.90 | A Style-40x80cm Without Light, A Style-50x100cm Without Light, A Style-70x140cm Without Light, A Style-80x160cm Without Lights |
+| Nachttischlampe Mädchen Traum Mond Sternenhimmel (`nachttischlampe-madchen-traum-mond-sternenhimm-897600`) | 24 | 24 | 6.89–8.26 | 44.90 | Beibai Baiyue-Ordinary light bulb-Button switch, Beibai Baiyue-Ordinary light bulb-Dimming switch, Beibai Baiyue-LED bulb-Button switch, Beibai Baiyue-LED bulb-Dimming switch |
 | Holz-Spieluhr mit Film- und Musikmotiven (`holz-spieluhr-mit-film-und-musikmotiven-414051`) | 22 | 16 | 3.28–4.44 | 18.90 | Brown-Harry Potter, Brown-Godfather, Blue-Wolf, Brown-Beauty and Beast |
 | Kuschelige Leinwand-Setzbeutel für Stricknadeln (`kuschelige-leinwand-setzbeutel-fur-stricknadel-650900`) | 21 | 19 | 2.11–10.33 | 29.90 | Beige-Handbag, Beige-Needle Stick Bag, Beige-2PCS Set, Army Green-Handbag |
 | Camping-Umkleidezelt mit UV-Schutz · 120 cm (`camping-umkleidezelt-mit-uv-schutz-120-cm-c1910b`) | 21 | 21 | 6.86–17.47 | 71.90 | A Rose-Double, A blue-Double, Orange splicing-Individual, A blue-Individual |
@@ -97,6 +101,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Staubsauger-Roboter mit 350 ml Staubbehälter (`staubsauger-roboter-mit-350-ml-staubbehalter-f9bc9e`) | 10 | 10 | 29.61–37.4 | 88.90 | Black US, White US, Black UK, White UK |
 | 3D Stereo Light Luxusplüschteppich (`3d-stereo-light-luxuspluschteppich-607900`) | 10 | 10 | 9.5–9.5 | 34.90 | White-80X180cm, Beige-80X180cm, Light Pink-80X180cm, Khaki-80X180cm |
 | Quadratische Herrenuhr mit Business-Quarzuhrwerk (`quadratische-herrenuhr-mit-business-quarzuhrwe-614100`) | 10 | 10 | 7.96–8.87 | 19.90 | Golden Blue Surface Steel Belt, Gold White Surface Steel Belt, Gold Black Surface Steel Belt, Golden Green Steel |
+| 3D gedruckte Mondlampe – Galaxy Mondlicht (`3d-gedruckte-mondlampe-galaxy-mondlicht-bcaf6b`) | 10 | 10 | 4.18–10.74 | 32.90 | 16colors-12cm, 3 colors-20cm, 3 colors-15cm, 7 colors-20cm |
 | Futterautomat mit Timer, Kamera und 5-Liter-Futterbehälter (`futterautomat-mit-timer-kamera-und-5-liter-fut-807680`) | 9 | 9 | 21.73–39.25 | 102.90 | White-Video 5G Dual Band Edition-US, White-Video 5G Dual Band Edition-EU, White-Video 5G Dual Band Edition-UK, White-Video version-US |
 | Wasserdichte Quarz-Armbanduhr mit Kalender (`wasserdichte-quarz-armbanduhr-mit-kalender-614900`) | 9 | 9 | 11.59–11.59 | 20.90 | Silver shell blue face, Silver shell with black face, Silver shell green face, Silver shell light blue face |
 | Kristall-Bienenbrosche im Antik-Look (`kristall-bienenbrosche-im-antik-look-618300`) | 9 | 9 | 3.02–3.02 | 16.90 | Purple, Violet, Colorful, Pink Honey |
@@ -155,6 +160,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Edelstahl-Ring mit Gliederkette (`edelstahl-ring-mit-gliederkette-ba7839`) | 6 | 6 | 2.11–2.11 | 16.90 | Silver-US 13, Silver-US 12, Silver-US 8, Silver-US 11 |
 | Quadratisches Mikro-Intarsien-Zirkonium-Schnallenarmband (`quadratisches-mikro-intarsien-zirkonium-schnal-779904`) | 6 | 6 | 7.12–7.12 | 16.90 | Crystal white, Dark night black, Pomegranate red, Violet |
 | Quartz-Herrenuhr mit Datumsanzeige (`quartz-herrenuhr-mit-datumsanzeige-7c5cdd`) | 6 | 0 | 6.48–6.48 | 16.90 | 444 Black Disc Black Belt, 444 white disc black belt (box), 444 White Disk Dark Brown (Box), 444 Black Disk Light Brown (Box) |
+| Chiffon-Hijab-Schal aus Polyester, 70 × 170 cm (`chiffon-hijab-schal-aus-polyester-70-170-cm-515776`) | 6 | 6 | 2.28–2.28 | 16.90 | Black, Pink, Green, Champagne pink |
+| Winter Strick Schal aus Nylon (`winter-strick-schal-aus-nylon-729280`) | 6 | 6 | 2.67–3.57 | 16.90 | Grey-One size, Beige-One size, Black-One size, Red-One size |
 | Zugseil-Set für Krafttraining · 1,4–2,5 m (`zugseil-set-fur-krafttraining-1-4-2-5-m-9a1c19`) | 5 | 5 | 7.32–27.0 | 90.90 | F054 10-2.5m, Suit-1.8m, F054 10-1.8m, F054 10-2m |
 | Herren-Quarzuhr, 48 mm, mit Kalender (`herren-quarzuhr-48-mm-mit-kalender-660480`) | 5 | 5 | 12.21–12.21 | 25.90 | Leather belt rose gold blue, Leather belt rose gold black, Belt silver blue, Belt silver black |
 | GaN Schnellladegerät Universal-Adapter Multi-Port USB (`gan-schnellladegerat-universal-adapter-multi-p-626000`) | 5 | 5 | 22.57–22.57 | 40.90 | Q16 TypeC Lightning-US, Q16 TypeC Lightning-EU, Q16 TypeC Lightning-UK, Q16 TypeC TypeC-US |
@@ -178,6 +185,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Leichte flüssige Basiscreme 30 ml (`leichte-flussige-basiscreme-30-ml-600500`) | 5 | 5 | 2.11–2.11 | 16.90 | Ivory White 30ml, Beige Pink 30ml, Natural Color 30ml, Deep Flesh Color 30ml |
 | Interaktive elektrische Maus für Katzen (`interaktive-elektrische-maus-fur-katzen-646900`) | 5 | 5 | 5.15–5.51 | 16.90 | Toast  Upgraded Version, Leopard Upgraded version, Brown, Powder gray |
 | Atmungsaktiver Sitzkissen aus Icesilk (`atmungsaktiver-sitzkissen-aus-icesilk-602900`) | 5 | 5 | 4.71–4.71 | 17.90 | Classic Black, Caramel Mocha, Mickey Color, Cayenne Brown |
+| Doppelseitiger Kaschmir-Schal 180x65 cm (`doppelseitiger-kaschmir-schal-180x65-cm-794240`) | 5 | 5 | 4.17–4.17 | 16.90 | Black orange edge, Black camel edge, Blue, Grey |
 | Spielzeug-Stab für Katze mit bunten Quasten und Glocken (`spielzeug-stab-fur-katze-mit-bunten-quasten-un-612000`) | 4 | 4 | 2.35–2.35 | 16.90 | Anthurium Andraeanum, Yellow Palm, Green Palm, Anthurium |
 | Fahrrad-Rücklicht mit Bremserkennung · 2 Halterungen (`fahrrad-rucklicht-mit-bremserkennung-2-halteru-615800`) | 4 | 4 | 3.42–7.81 | 20.90 | Basic Style, Induction Brake Model, Laser Model, Laser Brake Induction |
 | Schlafmaske aus Maulbeerseide (`schlafmaske-aus-maulbeerseide-624800`) | 4 | 4 | 20.66–20.66 | 31.90 | Black, Red, Sunny Diamond, Gray |
@@ -231,6 +239,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kuscheliges Bettkissen BZ22904 (`kuscheliges-bettkissen-bz22904-005952`) | 3 | 3 | 68.12–94.32 | 132.90 | BZ22904 48x48cm-Without core, BZ22904 48x48cm-With down core, BZ22904 48x48cm-With goose feather core |
 | Doppelfalten-Sticker Unsichtbare Natürliche Spitze (`doppelfalten-sticker-unsichtbare-naturliche-sp-614800`) | 3 | 3 | 2.28–2.28 | 16.90 | Crescent S Roll 120 Stickers, Crescent M Roll 120 Stickers, Olive M Roll 120 Stickers |
 | Kapsel-Lippenstift-Set in Veloursoptik (`kapsel-lippenstift-set-in-veloursoptik-273664`) | 3 | 3 | 3.18–9.22 | 20.90 | picture color, 3PCS, 2PCS |
+| UFO Sternenhimmel-Projektor Nachtlicht (`ufo-sternenhimmel-projektor-nachtlicht-8a4762`) | 3 | 0 | 6.23–6.23 | 20.90 | Green, White, Pink |
+| Delfin Nachtlicht mit Farbwechsel (`delfin-nachtlicht-mit-farbwechsel-171648`) | 3 | 3 | 5.76–12.6 | 31.90 | White-1PC, White1-1PC, White-2PCS |
+| Tragbare LED-Schreibtischlampe mit USB-Stromversorgung (`tragbare-led-schreibtischlampe-mit-usb-stromve-3ab75b`) | 3 | 0 | 4.62–4.62 | 16.90 | Grey, Orange, Green |
+| Panda-Umarmung kleine LED-Nachtlampe (`panda-umarmung-kleine-led-nachtlampe-619400`) | 3 | 3 | 4.02–4.86 | 16.90 | Chinese Version-Panda Hug, Chinese Version-Panda Group, English Version-Panda Hug |
 | Spülschüssel mit Sieb und Deckel, 28 cm, 3-teilig (`spulschussel-mit-sieb-und-deckel-28-cm-3-teili-7c3566`) | 2 | 2 | 3.07–8.13 | 26.90 | Sliver-2pcs Set, Silver-3 piece set |
 | Hip Hop Metallic Wassertröpfchen Armband (`hip-hop-metallic-wassertropfchen-armband-619200`) | 2 | 2 | 2.11–2.46 | 16.90 | JDBW2403014, JDBW2403014 S |
 | Holz-Aromatherapie-Wachslampe für Schlafzimmer (`holz-aromatherapie-wachslampe-fur-schlafzimmer-233728`) | 2 | 2 | 23.12–23.12 | 57.90 | Black-220V US, White-220V US |
@@ -260,6 +272,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 6-Stück Lippenstift-Set mit Perlen-Velvet · 6 Stück (`6-stuck-lippenstift-set-mit-perlen-velvet-6-st-609300`) | 2 | 2 | 2.37–2.37 | 16.90 | Type A, Type B |
 | Titaniumstahl-Gold-Glanzarmband mit Zirkon (`titaniumstahl-gold-glanzarmband-mit-zirkon-230656`) | 2 | 2 | 4.19–4.7 | 16.90 | JDB2306002, JDB2306002 S |
 | Facial Steamer Nano Spray – 14x20x13,5 cm (`facial-steamer-nano-spray-14x20x13-5-cm-550400`) | 2 | 2 | 29.64–29.64 | 61.90 | Gold-US, Pink-US |
-| Elektrische Gesichtsreinigungsbürste für Poren (`elektrische-gesichtsreinigungsburste-fur-poren-f14262`) | 2 | 2 | 14.63–14.63 | 33.90 | Blue, Pink |
-| RF-IPL Hautverjüngungsgerät (`rf-ipl-hautverjungungsgerat-955136`) | 2 | 2 | 17.24–17.24 | 30.90 | Green, White |
-| Ultraschall-Gesichtspflegegerät (`ultraschall-gesichtspflegegerat-7e3c23`) | 2 | 2 | 10.14–11.92 | 24.90 | White, Pink |
+| LED-Wandlicht für Hotelzimmer, drehbar (`led-wandlicht-fur-hotelzimmer-drehbar-881856`) | 2 | 2 | 8.45–8.45 | 33.90 | Black-7W, White-7W |

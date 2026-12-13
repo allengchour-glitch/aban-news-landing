@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-13 💍 csv4you-Konto angelegt (Betreiber-Screenshot 22:55 UTC)
+Testtarif bis 27.12.2026, danach «Free» (25 Produkte in csv4you verwaltbar — irrelevant, wir importieren die Universaldateien selbst in Shopify). Datenquelle 1 leer; GALLAY-Freischaltung nach Zahlungseingang ausstehend. Nächster Schritt: Download-Links Modeschmuck DE + Bestandsdatei vom Betreiber.
+
 ## 2026-12-13 💍 Schmuckzone-Lizenz bezahlt (Betreiber 22:45 UTC «lizenz bezahlt», s1004 CSV-Daten inkl. Bildlizenz, 60 EUR netto, Vorkasse)
 Freischaltung auf csv4you nach Zahlungseingang (+ bis 24 h). Konto: app.csv4you.com/registrierung-fuer-neukunden-csv-datenservice.html (Betreiber). Danach Datenpool → Universaldateien (Modeschmuck DE + Bestandsdatei). Erinnerung 16.12. prüft Freischaltung (Zoho-Mail von GALLAY/csv4you).
 
