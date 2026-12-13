@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-13",
+  "asOf": "2026-12-13T12:26:41Z",
+  "shop": "luxestyle.ch",
+  "shopId": "94368563585",
+  "brandId": "6227837",
+  "timezone": "Europe/Zurich",
+  "manual": true,
+  "changes": [
+    {
+      "product": "16744892563847",
+      "titleFR": "Lampe à abat-jour festonné pour bougie parfumée",
+      "addedFR": 16,
+      "url": "https://luxestyle.ch/fr/products/duftlampe-mit-dimmbarer-kerzenlicht-base-827584?variant=68359154499975",
+      "collectionPhoto": "78242574795143",
+      "default": "68359154434439",
+      "variants": [
+        {
+          "id": "68359154434439",
+          "de": "Schwarz",
+          "fr": "Noir",
+          "CHF": "41.90",
+          "photo": "78242574827911",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68359154467207",
+          "de": "Gold",
+          "fr": "Doré",
+          "CHF": "41.90",
+          "photo": "78242574762375",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68359154499975",
+          "de": "Grau",
+          "fr": "Gris",
+          "CHF": "41.90",
+          "photo": "78242574795143",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68359154532743",
+          "de": "Rosa",
+          "fr": "Rose",
+          "CHF": "41.90",
+          "photo": "78242574893447",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "68359154565511",
+          "de": "Weiss",
+          "fr": "Blanc",
+          "CHF": "41.90",
+          "photo": "78242574860679",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        }
+      ],
+      "robotsFR": "noindex, follow",
+      "publicFR": true
+    },
+    {
+      "product": "15454161994113",
+      "titleFR": "Couverture chauffante USB pour le bureau",
+      "addedFR": 14,
+      "url": "https://luxestyle.ch/fr/products/buro-heizdecke-mit-bauchstutze-629500?variant=67879777304967",
+      "collectionPhoto": "69932474925441",
+      "default": "67879777272199",
+      "variants": [
+        {
+          "id": "67879777272199",
+          "de": "Aprikose",
+          "fr": "Abricot",
+          "CHF": "37.90",
+          "photo": "69932475056513",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        },
+        {
+          "id": "67879777304967",
+          "de": "Armeegrün",
+          "fr": "Vert olive",
+          "CHF": "37.90",
+          "photo": "69932474925441",
+          "deAndFrSelectedPhotoPriceBuyButton": true
+        }
+      ],
+      "robotsFR": "noindex, follow",
+      "publicFR": true
+    }
+  ],
+  "publicPinterest": [
+    {
+      "public": "https://www.pinterest.com/pin/1111333645587985438/",
+      "at": "2026-12-13T06:02:12+01:00",
+      "method": "instagram_api",
+      "link": "https://www.instagram.com/reel/Dg19vwhzElZ/",
+      "bioDE_FR": 1,
+      "board": "1111333714239167067"
+    },
+    {
+      "public": "https://www.pinterest.com/pin/1111333645587984679/",
+      "at": "2026-12-13T05:47:13+01:00",
+      "method": "instagram_api",
+      "link": "https://www.instagram.com/p/Dg1y3ssEeth/",
+      "bioDE_FR": 2,
+      "board": "1111333714239167067"
+    }
+  ],
+  "metricool": {
+    "window": [
+      "2026-12-13",
+      "2026-12-20"
+    ],
+    "checkedUTC": "2026-12-13 12:26:40 UTC",
+    "found": {
+      "id": 465980155,
+      "uuid": "4268474899685130720",
+      "provider": {
+        "network": "instagram",
+        "id": "https://www.instagram.com/p/Dg4YwZSjYD2/",
+        "status": "PUBLISHED",
+        "publicUrl": "https://www.instagram.com/p/Dg4YwZSjYD2/",
+        "detailedStatus": "Published"
+      },
+      "published": {
+        "dateTime": "2026-12-13T08:52:00",
+        "timezone": "Europe/Zurich"
+      },
+      "draft": false,
+      "autoPublish": true
+    },
+    "checkedEmpty": [
+      "13.12. ab 13.19 Uhr",
+      "14.–16.12.",
+      "17.–20.12.",
+      "21.–27.12."
+    ],
+    "noNewPosts": true,
+    "choker": {
+      "product": "gid://shopify/Product/15448077468033",
+      "blockedTag": "rueckhol-0907",
+      "inBio": false
+    },
+    "lastDirectPin": {
+      "id": 464147873,
+      "uuid": "7731309419809554728",
+      "provider": {
+        "network": "pinterest",
+        "id": "1111333645587856648",
+        "status": "PUBLISHED",
+        "publicUrl": "https://www.pinterest.es/pin/1111333645587856648",
+        "detailedStatus": "Published"
+      },
+      "published": {
+        "dateTime": "2026-12-11T17:23:00",
+        "timezone": "Europe/Zurich"
+      },
+      "draft": false,
+      "autoPublish": true
+    },
+    "previousInstagramURLs": [
+      "https://www.instagram.com/p/Dg1y3ssEeth/",
+      "https://www.instagram.com/reel/Dg19vwhzElZ/"
+    ],
+    "ruleEnd": "2026-10-25T21:00:00Z",
+    "calendarDays": [
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-25"
+    ],
+    "intervalDefaultHours": 48,
+    "workerState": "unknown"
+  },
+  "limitations": "Teilprüfung. Kein Kauf, keine neue Publikation, keine Änderung an Theme, Sperrtags, Publisher, Kontoeinstellungen oder Indexierung. Externe Importe sind keine Metricool-Aufträge. Das Tag beim damaligen Versand ist unbekannt."
+}
