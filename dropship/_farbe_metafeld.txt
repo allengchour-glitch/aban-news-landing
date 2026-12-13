@@ -636,3 +636,5 @@ gid://shopify/Product/16798290018695	Schwarz
 gid://shopify/Product/16798923882887	Rot
 gid://shopify/Product/16799741346183	Grün
 gid://shopify/Product/16799808291207	Silber
+gid://shopify/Product/16800267239815	Gold
+gid://shopify/Product/16800371966343	Gold
