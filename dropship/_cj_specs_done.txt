@@ -6610,3 +6610,5 @@ smartwatch-m6-mit-tws-headset-kombination-db37a9	gesetzt-6
 smartwatch-mit-korpertemperaturmessung-0063d9	gesetzt-4
 wasserdichte-smartwatch-mit-multi-sport-modus-579c10	gesetzt-2
 smartwatch-mit-personalisierbarem-zifferblatt-859ce9	gesetzt-4
+smartwatch-fur-kinder-mit-video-und-touch-6e1b49	gesetzt-5
+smartwatch-mit-herzfrequenz-schlafuberwachung-190049	gesetzt-4

@@ -19790,3 +19790,14 @@ usb-kondensator-mikrofon-mit-stativ-058304	1632308236596555776	16	10.55	ok	lande
 maono-shunk-pm320-live-mikrofon-set-521984	1632305911555436544	16	25.78	ok	landeseite
 kmc-45-lautsprechermikrofon-mit-headset-anschl-208064	1629369522664779776	16	6.76	ok	landeseite
 mikrofon-pop-schutz-netz-975104	1625307006653444096	16	6.69	ok	landeseite
+kabelloses-lavalier-mikrofon-fur-mobiltelefone-579776	1618575337221271552	7	8.46	ok	landeseite
+grossmembran-kondensatormikrofon-522496	1618503896404602880	16	12.25	ok	landeseite
+ak-5-kondensatormikrofon-set-687936	1605829448841048064	16	26.56	ok	landeseite
+vlog-mikrofon-fur-kameras-und-notebooks-109248	1605103698944995328	16	14.09	ok	landeseite
+desktop-mikrofon-fur-pc-laptop-konsolen-915136	1604779024478384128	16	11.31	ok	landeseite
+drahtloses-ansteckmikrofon-mit-rauschunterdruc-651776	1603342198618206208	7	5.00	ok	landeseite
+drahtloses-ansteckmikrofon-little-bee-506368	1603333681131827200	7	12.89	ok	landeseite
+kabelloses-kragenclip-mikrofon-mit-rauschunter-530816	1602996928768389120	7	7.82	ok	landeseite
+mechanische-taschenuhr-mit-klappdeckel-604300	2604160902411604800	16	5.89	ok	landeseite
+multifunktionale-digitale-herrenuhr-614100	2604160425101614700	7	6.23	ok	landeseite
+stillkissen-mit-lagerungskissen-608100	2607310305481609000	16	21.17	ok	landeseite
