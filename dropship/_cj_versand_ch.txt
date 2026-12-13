@@ -2720,3 +2720,6 @@ gid://shopify/Product/16609705755015	nicht-versendbar	Aluminium-Legierung Magnet
 gid://shopify/Product/16614844432775	ok	Magnetisches Bauklötzchen-Set für Mädchen
 gid://shopify/Product/15495142375809	ok	S6 Magnetisches 3-in-1 Auto-Wireless-Ladegerät
 gid://shopify/Product/15496384184705	ok	Kabelloses Mini-Ladegerät, magnetisch, 15W
+gid://shopify/Product/16800045924743	ok	LED-Nagellampe 64 W mit Akku kabellos
+gid://shopify/Product/16800051724679	ok	OBD-Diagnosegerät für Autobatterie
+gid://shopify/Product/15503132164481	nicht-versendbar	Öl-elektrischer Hybrid-Feuerzeug
