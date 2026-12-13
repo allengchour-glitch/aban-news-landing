@@ -5196,3 +5196,11 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Outfit-Helfer | [Shopify-Suche, acht Kategorien und Austausch einzelner Artikel ergänzt](https://github.com/allengchour-glitch/aban-news-landing/blob/c7666d7e29bb47da0160310a3a5cb128740d1e48/dropship/codex-social/antwort/SHOP-AUSWAHL-20261213-R454.json). Zwei Cascade-Varianten geprüft. | Sechs Dateien im Entwurf gespeichert und zurückgelesen. Lokal 40 unzulässige Fälle vor dem Warenkorb gestoppt. Keine Publikation. Vor Freigabe alle 20 vorgemerkten Dateien abgleichen. |
 
 [LUXESTYLE_R454_SHOP_AUSWAHL_20261213]
+
+### 18.52 Uhr Zürich · R455 · Schmuck und Unterkategorien
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Outfit-Helfer | [Schmuck und das übrige Hauptmenü eingebunden](https://github.com/allengchour-glitch/aban-news-landing/blob/7ff60ef86f0d68c8b87bd6a07a2c82814537660a/dropship/codex-social/antwort/ATELIER-SCHMUCK-20261213-R455.json). Rückkehr zur Vorlage, Variantenauswahl und Warenkorbprüfung verbessert. | Im Entwurf gespeichert, sechs Dateien identisch zurückgelesen. 112 lokale Handyansichten bestanden. Öffentliche Datenabfragen und Kaufweg nach Freigabe prüfen. |
+
+[LUXESTYLE_R455_ATELIER_SCHMUCK_20261213]

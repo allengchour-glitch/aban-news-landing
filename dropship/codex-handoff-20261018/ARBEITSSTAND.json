@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 454,
-  "updatedAt": "2026-12-13T17:33:48Z",
+  "revision": 455,
+  "updatedAt": "2026-12-13T17:52:38Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91881,5 +91881,28 @@
     "shopCategories": 8,
     "metricoolWrite": false,
     "next": "Vor der Veröffentlichung 20 vorgemerkte Dateien einschliesslich der Wickel- und Netzsteckerhinweise kontrollieren. Freigabe des Themes und der verborgenen Seite abwarten. Anschliessend öffentliche Suche, Fotos, Varianten und Warenkorb auf Deutsch und Französisch prüfen."
+  },
+  "addendum455": {
+    "run": "R455",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T17:52:38Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/7ff60ef86f0d68c8b87bd6a07a2c82814537660a/dropship/codex-social/antwort/ATELIER-SCHMUCK-20261213-R455.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "7cf4015bfa7962db98ed3b7a6939bfd6778f0480",
+    "themePublished": false,
+    "localShopFlows": 60,
+    "cartGuardNegative": 56,
+    "cartGuardPositiveSimulated": 8,
+    "menuAreas": 20,
+    "jewelleryGroups": 10,
+    "subEntries": 57,
+    "metricoolWrite": false,
+    "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
   }
 }

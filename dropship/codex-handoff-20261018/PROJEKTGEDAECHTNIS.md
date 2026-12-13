@@ -1,3 +1,7 @@
+# R455 · Schmuck und Unterkategorien, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfung und Umsetzung](https://github.com/allengchour-glitch/aban-news-landing/blob/7ff60ef86f0d68c8b87bd6a07a2c82814537660a/dropship/codex-social/antwort/ATELIER-SCHMUCK-20261213-R455.json). Im Entwurf erscheinen die Schmuckbilder auf Deutsch und Französisch. Keine öffentliche Prüfung der dynamischen Anfragen. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
+
 # R454 · Shopauswahl im Outfit-Helfer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Shopify-Suche und Variantenprüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/c7666d7e29bb47da0160310a3a5cb128740d1e48/dropship/codex-social/antwort/SHOP-AUSWAHL-20261213-R454.json). Der DE-/FR-Entwurf fragt Produkte zur Laufzeit ab. Die Offline-Demo zeigt 24 Artikel. Vor der Veröffentlichung 20 vorgemerkte Dateien einschliesslich der Wickel- und Netzsteckerhinweise kontrollieren. Freigabe des Themes und der verborgenen Seite abwarten. Anschliessend öffentliche Suche, Fotos, Varianten und Warenkorb auf Deutsch und Französisch prüfen.
