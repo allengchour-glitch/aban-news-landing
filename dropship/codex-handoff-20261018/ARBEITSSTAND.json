@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 441,
-  "updatedAt": "2026-12-13T11:42:18Z",
+  "revision": 442,
+  "updatedAt": "2026-12-13T12:00:03Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91590,5 +91590,31 @@
     "pathsVerified": 4,
     "addedFR": 31,
     "nextStep": "15525477187969. Bestätigung für FR-Titel, SEO-Titel und Beschreibung angefragt. «lise» zu «laisse», Farbnamen an Auswahl angleichen und «Agréablement» korrigieren."
+  },
+  "addendum442": {
+    "run": "R442",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T12:00:03Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG",
+      "LUXE_AUTONOM_1212"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/102cc55e9628ff61826b53de203b4338338d5895/dropship/codex-social/antwort/BIO-ADAPTER-20261213-R442.json",
+    "productIds": [
+      "16611936010631",
+      "16605072458119",
+      "16767468929415"
+    ],
+    "variantId": "68427406115207",
+    "shelf": "756379189639",
+    "countBefore": 53,
+    "countAfter": 54,
+    "position": 10,
+    "pathsVerified": 4,
+    "addedFR": 34,
+    "checkedVariants": 26,
+    "guide": "local_only",
+    "nextStep": "Packungsinhalt je CJ-SKU zum Weihnachtsstrumpf vor weiterer Bewerbung prüfen. Beim Bärenmotiv keine Grössen in cm belegt. Bestätigung für R441 Geschirr bleibt offen."
   }
 }

@@ -1,3 +1,8 @@
+# R442 · Reiseadapter und Hundepullover, 13.12.2026
+
+- **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/102cc55e9628ff61826b53de203b4338338d5895/dropship/codex-social/antwort/BIO-ADAPTER-20261213-R442.json). 16767468929415 aus Reel 459127814 steht nach dem Kühler auf Platz 10 im Bio-Regal. Alle vier Kurzlinks geprüft. 34 FR-Felder ergänzt. 26 Varianten geprüft. Die Grössenwahl für 16605072458119 und 16611936010631 ist lokal. Keine Masse zwischen Modellen übertragen.
+- **Offen** · Packungsinhalt je CJ-SKU zum Weihnachtsstrumpf vor weiterer Bewerbung prüfen. Beim Bärenmotiv keine Grössen in cm belegt. Bestätigung für R441 Geschirr bleibt offen. Der CJ-Aufruf lieferte eine Verifizierungsseite. Keine automatischen Änderungen ableiten. Stand aus R441 bleibt im Übrigen gültig.
+
 # R441 · Kaufweg ab Bio, 13.12.2026
 
 - **SEO-KAUFWEG / LUXE_AUTONOM_1212** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/dfa270d29e3051f0b6c65de31be7a7ab2df88a15/dropship/codex-social/antwort/BIO-KUEHLER-20261213-R441.json). Der Kühler aus R435 ist auf Platz 9 im Bio-Regal sichtbar. CHF 43.90 für 68462182629767, Milchgelb ohne Autokabel. Die bisherigen 52 Produkte und der Variantenlink zur rosa Bürste blieben erhalten. 31 FR-Felder ergänzt. Bio und beide FR-Seiten bleiben noindex.

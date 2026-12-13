@@ -5073,3 +5073,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Französisch | Kühler mit 24 FR-Feldern und Geschirr mit sieben FR-Bildbeschreibungen ergänzt. Preise, Fotos und Kaufbarkeit aller 18 Varianten in beiden Sprachen abgeglichen. | Ergänzungen öffentlich bestätigt. Bestehende französische Texte beim Geschirr noch offen. Keine Preisänderung. |
 
 [LUXESTYLE_R441_BIO_20261213]
+
+### R442 · Manuelle Fortsetzung, 13.00 Uhr Zürich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Bio-Regal | [Adapter aus dem Reel](https://github.com/allengchour-glitch/aban-news-landing/blob/102cc55e9628ff61826b53de203b4338338d5895/dropship/codex-social/antwort/BIO-ADAPTER-20261213-R442.json) mit Variante 68427406115207 abgeglichen und in die bestehende Kollektion eingefügt. | Platz 10, CHF 16.90 auf allen vier mobilen Einstiegen. 53 auf 54 Produkte, kein neuer Post. |
+| Französisch | Beim Reiseadapter 14 Felder und bei zwei Hundepullovern 20 Bildbeschreibungen ergänzt. | 34 öffentlich bestätigt. 26 Varianten in DE und FR geprüft, kein Preis geändert. |
+| Grössenwahl | Lokale DE/FR-Vorschau mit 25 Varianten, 50 Sprachkombinationen und 20 Auswahltests erstellt. | Nur Norwegermuster mit belegten Massen. Kein Theme-Eingriff. Stückzahl der Weihnachtsstrümpfe bei CJ offen, Angebot unverändert. |
+
+[LUXESTYLE_R442_ADAPTER_20261213]
