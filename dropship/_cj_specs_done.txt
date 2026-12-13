@@ -6591,3 +6591,4 @@ smartwatch-mit-foto-und-schrittzahler-d38d13	gesetzt-2
 p22-smartwatch-d51693	gesetzt-3
 edles-edelstahl-armband-fur-apple-watch-3f0d14	keine-fakten
 quarzuhr-fur-damen-in-silber-rosegold-b3d320	gesetzt-6
+smartwatch-mit-hd-ips-farbdisplay-und-herzfreq-61a2eb	gesetzt-5

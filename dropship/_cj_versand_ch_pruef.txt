@@ -19768,3 +19768,8 @@ innenreiniger-624400	2506230817221624600	0	-	KEINE CH-Option → DRAFT	landeseit
 spielkartenbox-35-in-1-052480	1490192083980521472	16	5.61	ok	landeseite
 silberne-sandalen-627800	2607140536351628400	16	12.50	ok	landeseite
 retro-slipper-618400	2607070446391610800	16	15.83	ok	landeseite
+sandalen-mit-nieten-und-hohem-absatz-616900	2607070442061617600	16	12.10	ok	landeseite
+minimalistische-keilabsatz-sandalen-636000	2607060856121636700	16	12.07	ok	landeseite
+plateau-leder-zehensteg-sandalen-619100	2607060444271619800	16	14.22	ok	landeseite
+vibrierender-silikon-gesichtsreiniger-mit-warm-600400	2604300853001601000	7	7.08	ok	landeseite
+thermokamera-626600	2410130327371626800	16	5.85	ok	landeseite
