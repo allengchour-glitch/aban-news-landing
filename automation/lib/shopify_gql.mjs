@@ -45,6 +45,9 @@ export async function shopifyGql(shop, api, token, query, variables, opt = {}) {
   const basis = opt.basisMs ?? 1500;
   const fetchFn = opt.fetch ?? fetch;
   const warte = opt.warte ?? (ms => new Promise(r => setTimeout(r, ms)));
+  // Wartezeit wächst mit 2^i; opt.maxWarteMs deckelt sie (ohne Angabe wie bisher unbegrenzt). Wer mehr Versuche
+  // will (lange Läufe neben anderen Shop-Jobs), setzt beides, sonst wächst die Pause über Minuten.
+  const pause = i => Math.min(basis * 2 ** i, opt.maxWarteMs ?? Infinity);
   let letzter = '';
   for (let i = 0; i < versuche; i++) {
     let r, j;
@@ -55,12 +58,12 @@ export async function shopifyGql(shop, api, token, query, variables, opt = {}) {
         body: JSON.stringify({ query, variables }) });
     } catch (e) {                                   // Netzfehler: auch das ist ein Warte-Fall
       letzter = 'fetch: ' + e.message;
-      if (i + 1 < versuche) { await warte(basis * 2 ** i); continue; }
+      if (i + 1 < versuche) { await warte(pause(i)); continue; }
       throw new Error('GraphQL: ' + letzter);
     }
     if (r.status === 429 || r.status >= 500) {
       letzter = `HTTP ${r.status}`;
-      if (i + 1 < versuche) { await warte(basis * 2 ** i); continue; }
+      if (i + 1 < versuche) { await warte(pause(i)); continue; }
       throw new Error('GraphQL: ' + letzter);
     }
     if (r.status < 200 || r.status >= 300) {
@@ -69,7 +72,7 @@ export async function shopifyGql(shop, api, token, query, variables, opt = {}) {
     try { j = await r.json(); } catch (e) { throw new Error('GraphQL: Antwort nicht lesbar (HTTP ' + r.status + ')'); }
     if (j?.errors?.length) {
       const txt = JSON.stringify(j.errors).slice(0, 300);
-      if (DROSSEL.test(txt) && i + 1 < versuche) { letzter = txt; await warte(basis * 2 ** i); continue; }
+      if (DROSSEL.test(txt) && i + 1 < versuche) { letzter = txt; await warte(pause(i)); continue; }
       throw new Error('GraphQL: ' + txt);
     }
     if (!j || typeof j.data !== 'object' || j.data === null) {

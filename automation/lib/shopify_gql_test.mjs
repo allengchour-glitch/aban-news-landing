@@ -99,5 +99,16 @@ const kosten = (angefragt, frei, rate = 100) =>
   pruef('voller Eimer → gar nicht gewartet', d?.ok === 1 && l.gewartet.length === 0, JSON.stringify(l.gewartet));
 }
 
+// 8. maxWarteMs deckelt die Wartezeit, ohne Angabe bleibt sie unbegrenzt (altes Verhalten)
+{
+  const T = antwort({ errors: [{ message: 'Throttled' }] });
+  const o = antwort({ data: { ok: 1 } });
+  for (const [max, erwartet, name] of [[undefined, [10, 20, 40, 80, 160], 'ohne maxWarteMs: Pausen wachsen ungedeckelt'], [50, [10, 20, 40, 50, 50], 'maxWarteMs=50: Pausen gedeckelt']]) {
+    const g = []; let k = 0;
+    const d = await shopifyGql('test.myshopify.com', '2025-01', 't', '{x}', {}, { fetch: async () => (k++ < 5 ? T : o), warte: async ms => { g.push(ms); }, basisMs: 10, versuche: 6, maxWarteMs: max });
+    pruef(name, d?.ok === 1 && JSON.stringify(g) === JSON.stringify(erwartet), JSON.stringify(g));
+  }
+}
+
 console.log(fehler ? `\n${fehler} FEHLER` : '\nalle Tests gruen');
 process.exit(fehler ? 1 : 0);
