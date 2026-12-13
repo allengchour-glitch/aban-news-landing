@@ -6568,3 +6568,4 @@ outdoor-smartwatch-fur-ios-und-android-a8eb21	gesetzt-8
 kontrast-lederarmband-aca8ed	gesetzt-1
 smartwatch-mit-herzfrequenz-und-sporttracking-e83cf7	gesetzt-4
 lederarmband-mit-nieten-fur-watch-46a759	keine-fakten
+leder-uhrenarmband-mit-dornschliesse-cb02b3	gesetzt-1
