@@ -89,3 +89,11 @@
 - LIVE · Fünf fehlende Felder lux.unterfilter ergänzt. 85 bisherige Kachellinks je Sprache erhalten, zusätzlich damen-jacken-winter und tier-betten-koerbe. Alle sieben Positionen im 80/86-Versuch erhalten. Die veränderte Umgebung bei der Auswertung berücksichtigen. Kein Menü-, Theme- oder Indexierungswechsel.
 - LIVE · 86 zuvor fehlende FR-Felder öffentlich geprüft. 14 Kollektionen mit je Beschreibung und zwei SEO-Feldern, fünf Produktnamen, acht Bildtexte, 19 Options- und Farbnamen sowie vier Produkttexte mit je zwei SEO-Feldern. Je zehn Breiten in beiden Sprachen, alle Kacheln per Tastatur aufklappbar. Fünf Varianten mit CHF-Preis, Foto und aktivem Warenkorbknopf geprüft.
 - OFFEN · Acht FR-Ersatztexte auf vier Hauptseiten nur vorbereitet. Bei 15470075576705 Nähstoff gegen «1 Bettbezug» klären, CJ verlangt Verifizierung. Bei 15413724676481 keine Einzelbilder hinterlegt, Weiss startet mit schwarzem Foto und Rot wirkt pink. Bei 15465883763073 DE «Kordeln» trotz roter Linien. Keine Preise, Rabatte oder Bildzuordnungen geändert.
+
+## R448 · 13.12.2026 um 15.15 Uhr Zürich, französische Kaufwege
+
+[Prüfbeleg und separater Entwurf](KAUFWEGE-FR-20261213-R448.json)
+
+- LIVE · Nach dem Ja zu R447 die acht veralteten FR-Texte in Damen, Herren, Wohnen und Haustiere ersetzt. «Enfants & animaux» im FR-Haustiertext führte auf eine reine Kinderseite. Diesen Verweis entfernt, 17 verbleibende Textziele geprüft. DE und Indexierungsregeln unverändert.
+- LIVE · Für Blumenkleid, Karobluse, Acryl-Beistelltisch und Kratzsäule 28 fehlende FR-Felder ergänzt. Titel, Beschreibung, SEO und je ein Bildtext sowie insgesamt acht Optionsnamen und Farbwerte. Die aufgerufenen Varianten zeigten den geprüften CHF-Preis und einen aktiven Warenkorbknopf. Acht FR-Seiten einmal je Breite von 320, 390, 768 und 1280 px mit geladenen Styles lokal kontrolliert.
+- OFFEN · Fotozuordnung für 12 Kleid- und 25 Blusenvarianten und zwei deutsche Farbnamen des Sportshirts zur Freigabe vorbereitet. Rot beim Kleid ausgenommen. Stoffeinheit 15470075576705 und Material der Kratzsäule nicht gesichert. Keine Varianten- oder Bildzuordnung, keine Theme-, Konto-, Preis- oder Rabattänderung.
