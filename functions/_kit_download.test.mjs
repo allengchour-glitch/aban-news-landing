@@ -7,8 +7,8 @@ const source=readFileSync(new URL('./api/kit-download.js',import.meta.url),'utf8
 const api=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 let checks=0;
 const env={STRIPE_API_KEY:'demo-key',DOWNLOAD_SALT:'demo-salt',ASSETS:{}};
-const paid={payment_status:'paid',metadata:{slug:'demo-kit'}};
-async function request({config=env,id='cs_test_demo',status=200,body=paid,fail=false,
+const paid={id:'cs_test_demo',payment_status:'paid',metadata:{slug:'demo-kit'}};
+async function request({config=env,id='cs_test_demo',query='session_id='+encodeURIComponent(id),status=200,body=paid,fail=false,
    verifyHang=false,bodyHang=false,capture=null,fileStatus=200,fileType='application/zip',fileSize='1024',fileFail=false,fileHang=false}={}){
  let calls=0,assetCalls=0;
  globalThis.fetch=async(url,options)=>{
@@ -29,7 +29,7 @@ async function request({config=env,id='cs_test_demo',status=200,body=paid,fail=f
   const headers={};if(fileType!==null)headers['Content-Type']=fileType;if(fileSize!==null)headers['Content-Length']=fileSize;
   return new Response(null,{status:fileStatus,headers});
  }};
- const response=await api.onRequestGet({request:new Request('https://demo.invalid/api/kit-download?session_id='+encodeURIComponent(id),{headers:{Cookie:'nur-demo=privat'}}),env:{...config,...(config.ASSETS?{ASSETS:assets}:{})}});
+ const response=await api.onRequestGet({request:new Request('https://demo.invalid/api/kit-download?'+query,{headers:{Cookie:'nur-demo=privat'}}),env:{...config,...(config.ASSETS?{ASSETS:assets}:{})}});
  assert.equal(response.headers.get('cache-control'),'no-store');
  return {status:response.status,data:await response.json(),calls,assetCalls};
 }
@@ -62,7 +62,7 @@ for(const status of [401,403,429,500]){
 assert.equal((await request({status:404})).status,404);checks++;
 assert.equal((await request({fail:true})).status,502);checks++;
 for(const body of [null,{},'kein Objekt']){assert.equal((await request({body})).status,502);checks++;}
-assert.equal((await request({body:{payment_status:'paid',metadata:{}}})).status,422);checks++;
+assert.equal((await request({body:{...paid,metadata:{}}})).status,422);checks++;
 for(const slug of [123,{},[],true]){
  const r=await request({body:{...paid,metadata:{slug}}});assert.equal(r.status,422);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
 }
@@ -92,6 +92,30 @@ for(const fileType of ['application/zip','application/x-zip-compressed','applica
 }
 {
  const r=await request({id:'../fremd'});assert.equal(r.status,400);assert.equal(r.calls,0);checks++;
+}
+const bestellung='session_id=cs_test_demo';
+const unklar=['session_id=cs_test_demo','session_id=cs_test_zwei','slug=', 'slug=demo%20kit',
+ 'slug=demo-kit&slug=demo-kit','slug=demo-kit&slug=en-demo-kit'];
+for(const extra of unklar){
+ const r=await request({query:bestellung+'&'+extra});
+ assert.equal(r.status,400);assert.equal(r.calls,0);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
+}
+for(const id of [undefined,null,'cs_test_zwei',['cs_test_demo']]){
+ const r=await request({body:{...paid,id}});
+ assert.equal(r.status,502);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
+}
+for(const slug of [' ', ' demo-kit','demo kit','demo-kit/']){
+ const r=await request({body:{...paid,metadata:{slug}}});
+ assert.equal(r.status,422);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
+}
+for(const slug of ['en-demo-kit','Demo-Kit']){
+ const r=await request({query:bestellung+'&slug='+slug});
+ assert.equal(r.status,409);assert.equal(r.data.code,'product_mismatch');
+ assert.equal(r.calls,1);assert.equal(r.assetCalls,0);assert.ok(!r.data.url && !r.data.slug);checks++;
+}
+{
+ const r=await request({query:bestellung+'&slug=anderes',body:{...paid,payment_status:'unpaid'}});
+ assert.equal(r.status,402);assert.equal(r.assetCalls,0);assert.ok(!r.data.url);checks++;
 }
 // Die Achtsekundenfrist muss auch greifen, wenn ein Adapter das Abort-Signal
 // nicht weitergibt. Nur Demo-Antworten; die Testuhr wartet keine acht Sekunden.
@@ -127,6 +151,7 @@ function page(replies,search='?session_id=cs_test_demo',statuses=[]){
  vm.runInNewContext(script,{document:{getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,setTimeout:(fn,ms)=>{assert.equal(ms,15000);timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),fetch:async(url,opts)=>{
   assert.equal(opts.cache,'no-store');assert.equal(opts.referrerPolicy,'no-referrer');
   const status=statuses[calls]??200;const data=replies[calls++];if(data instanceof Error)throw data;
+  if(typeof data==='function')return data(url);
   return {ok:status>=200&&status<300,json:async()=>data};
  }});
  return {box,button,calls:()=>calls,expire:()=>{for(const fn of [...timers.values()])fn();},timers};
@@ -162,6 +187,44 @@ for (const search of ['', '?session_id=', '?session_id=ungueltig', '?session_id=
  assert.equal(p.calls(),0);assert.equal(p.button.hidden,true);assert.equal(p.timers.size,0);
  assert.match(p.box.textContent,bestellkennung);assert.match(p.box.textContent,kaufWarnung);
  assert.doesNotMatch(p.box.textContent,/Bitte über den Shop kaufen/);checks++;
+}
+for(const extra of unklar){
+ const p=page([], '?'+bestellung+'&'+extra);await settle();
+ assert.equal(p.calls(),0);assert.equal(p.button.hidden,true);assert.equal(p.timers.size,0);
+ assert.match(p.box.textContent,kaufWarnung);assert.match(p.box.textContent,bestellkennung);checks++;
+}
+const erwartet=lang==='de'?'demo-kit':'en-demo-kit';
+const rueckkehr='?slug='+erwartet+'&'+bestellung+'&quelle=demo';
+const gut={ok:true,slug:erwartet,url:'/downloads/kits/'+'a'.repeat(24)+'.zip'};
+for(const falsch of [{slug:'anderes'},{slug:undefined},{slug:''},{slug:[erwartet]},{url:[gut.url]}]){
+ const p=page([{...gut,...falsch},gut],rueckkehr);await settle();
+ assert.equal(p.box.innerHTML,'');assert.equal(p.button.hidden,false);assert.match(p.box.textContent,kaufWarnung);
+ p.button.click();await settle();assert.equal(p.calls(),2);assert.match(p.box.innerHTML,downloadWort);checks++;
+}
+// Echter Inlineclient und echte Funktion, nur Stripe und Dateiköpfe simuliert.
+for(const alt of [false,true]){
+ const laeufe=[];
+ function antwort(slug){
+  return url=>{
+   const lauf=request({query:url.split('?')[1],body:{...paid,metadata:{slug}}});
+   laeufe.push({url,lauf});
+   return lauf.then(r=>Response.json(r.data,{status:r.status}));
+  };
+ }
+ const p=page(alt?[antwort(erwartet)]:[antwort('anderes'),antwort(erwartet)],alt?'?'+bestellung:rueckkehr);
+ const ziel='/api/kit-download?'+bestellung+(alt?'':'&slug='+erwartet);
+ assert.equal(laeufe[0].url,ziel);
+ const zuerst=await laeufe[0].lauf;await settle();
+ if(!alt){
+  assert.equal(zuerst.status,409);assert.equal(zuerst.assetCalls,0);assert.equal(p.box.innerHTML,'');
+  assert.match(p.box.textContent,lang==='de'?/zuordnen/:/match the package/);
+  assert.match(p.box.textContent,kaufWarnung);assert.equal(p.button.hidden,false);assert.equal(p.calls(),1);
+  p.button.click();p.button.click();assert.equal(p.calls(),2);assert.equal(laeufe[1].url,ziel);checks++;
+ }
+ const fertig=await laeufe.at(-1).lauf;await settle();
+ assert.equal(fertig.status,200);assert.equal(fertig.assetCalls,1);assert.equal(fertig.data.slug,erwartet);
+ assert.match(p.box.innerHTML,downloadWort);assert.ok(p.box.innerHTML.includes(fertig.data.url));
+ assert.equal(p.button.hidden,true);assert.equal(p.timers.size,0);checks++;
 }
 // Widersprüchliche Transport-/Inhaltsantworten geben keinen Link frei.
 for(const status of [402,429,500]){

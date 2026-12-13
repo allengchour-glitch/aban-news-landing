@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Bestellung vor dem Kit-Download abgleichen · 13.12.2026
+
+[Übergabe zum Download](docs/CODEX-CLAUDE-UEBERGABE.md). Nach der Rückkehr
+prüfen beide Sprachversionen und die Downloadfunktion die Produktkennung,
+sofern der Link sie enthält. Die bestätigte Stripe-Sitzung bestimmt das Paket.
+Ältere Links mit nur einer Bestellkennung bleiben nutzbar. GEMESSEN im Test
+mit simulierten Antworten, keine Zahlung und kein geschützter Abruf.
+
 ## Codex · Kaufwege aus Rechnern und Ratgebern · 12.12.2026 abends
 
 [Übergabe zu den Kaufkarten](docs/CODEX-CLAUDE-UEBERGABE.md). Die 14 deutschen
