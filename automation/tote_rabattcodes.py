@@ -60,12 +60,13 @@ def gql(q, v=None):
 
 
 def alle(art, feld):
-    """Alle Seiten/Artikel, paginiert. Ohne das liest der Waechter nur die ersten 100."""
+    """Alle Seiten/Artikel/Kollektionen, paginiert. Ohne das liest der Waechter nur die ersten 100."""
     cur, raus = None, []
     while True:
         nach = ', after:"%s"' % cur if cur else ""
-        d = gql("query{ %s(first:100%s){ nodes{ handle isPublished body } "
-                "pageInfo{ hasNextPage endCursor } } }" % (art, nach))
+        knoten = ("handle body:descriptionHtml" if art == "collections" else "handle isPublished body")
+        d = gql("query{ %s(first:100%s){ nodes{ %s } "
+                "pageInfo{ hasNextPage endCursor } } }" % (art, nach, knoten))
         blk = d.get("data", {}).get(feld, {}) or {}
         raus.extend(blk.get("nodes", []) or [])
         pi = blk.get("pageInfo") or {}
@@ -75,7 +76,34 @@ def alle(art, feld):
         if not cur:
             return raus
 
+CODE_RX = re.compile(r"(?:[Cc]ode|Gutschein(?:-?[Cc]ode)?)\s*(?:<(?:code|strong|b)>|«|„|\")?\s*([A-Z][A-Z0-9]{3,19})(?![A-Za-z0-9])")
+_GIBT = {}
+
+
+def beworbene_codes(body):
+    """Codes, die im Text als Rabattcode beworben werden («Code WELCOME10», «Code <code>X</code>»)."""
+    return {m.group(1) for m in CODE_RX.finditer(re.sub(r"<(?!/?(?:code|strong|b)>)[^>]+>", " ", body or ""))}
+
+
+def code_existiert(code):
+    if code not in _GIBT:
+        d = gql('query($c:String!){codeDiscountNodeByCode(code:$c){id}}', {"c": code})
+        _GIBT[code] = bool(((d.get("data") or {}).get("codeDiscountNodeByCode") or {}).get("id"))
+    return _GIBT[code]
+
+
+def selbsttest():
+    f = [beworbene_codes("<p>Code <code>SILVESTER25</code> = 25%</p>") == {"SILVESTER25"},
+         beworbene_codes("–10% mit Code WELCOME10") == {"WELCOME10"},
+         beworbene_codes("Postleitzahl Code 8001") == set(),
+         beworbene_codes("der Code ist geheim") == set(),
+         beworbene_codes("Gutschein-Code «FREUND5»") == {"FREUND5"}]
+    print("Selbsttest", sum(f), "/", len(f)); sys.exit(0 if all(f) else 1)
+
+
 def main():
+    if "--selbsttest" in sys.argv:
+        selbsttest()
     d = gql("""query{ codeDiscountNodes(first:100){ nodes{ codeDiscount{
              ... on DiscountCodeBasic { title status codes(first:5){ nodes{ code } }
                minimumRequirement{ ... on DiscountMinimumSubtotal{
@@ -102,15 +130,21 @@ def main():
     print(f"Abgelaufene Codes: {', '.join(sorted(tot))}")
 
     funde = []
-    for art, feld in (("pages", "pages"), ("articles", "articles")):
+    # 13.12.2026: Kollektion silvester-neujahr bewarb «Code SILVESTER25 = 25%» — den Code gab es NIE (weder aktiv
+    # noch abgelaufen), darum sah ihn dieser Wächter nicht, und Kollektionstexte las er gar nicht. Jetzt: auch
+    # descriptionHtml der Kollektionen, und jeder beworbene Code muss im Shop existieren.
+    for art, feld in (("pages", "pages"), ("articles", "articles"), ("collections", "collections")):
         # ⚠️ 24.08.2026: Stand hier ohne Paginierung als `first:100`. Der Shop hat 221
         # Seiten — `faq-luxestyle` steht auf Platz 105, also hat dieser Waechter 121 Seiten
         # NIE gesehen, und genau dort stand der abgelaufene Code LAUNCH30. Ein Waechter, der
         # nur den Anfang der Liste liest, meldet «0 Fundstellen» und sieht dabei gesund aus.
         for n in alle(art, feld):
-            if not n.get("isPublished"):
+            if art != "collections" and not n.get("isPublished"):
                 continue
             body = n.get("body") or ""
+            for c in beworbene_codes(body):
+                if not code_existiert(c):
+                    funde.append((art, n["handle"], f"bewirbt den Code {c}, den es im Shop NICHT gibt"))
             for code in tot:
                 if code in body:
                     funde.append((art, n["handle"], f"bewirbt den abgelaufenen Code {code}"))
