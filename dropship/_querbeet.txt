@@ -314,3 +314,19 @@ gid://shopify/Product/16778313924999	2026-12-11	Kinder & Baby
 gid://shopify/Product/16778282402183	2026-12-11	Spielzeug & Plüsch
 gid://shopify/Product/16778007413127	2026-12-11	Sport, Fitness & Outdoor
 gid://shopify/Product/16784837378439	2026-12-11	Auto & KFZ-Zubehör
+gid://shopify/Product/16799808881031	2026-12-13	Damen-Mode
+gid://shopify/Product/16798983225735	2026-12-13	Herren-Mode
+gid://shopify/Product/16800045891975	2026-12-13	Schuhe
+gid://shopify/Product/16781667467655	2026-12-13	Uhren
+gid://shopify/Product/16800315638151	2026-12-13	Beauty & Pflege
+gid://shopify/Product/15448825725313	2026-12-13	Parfum & Düfte
+gid://shopify/Product/16797822812551	2026-12-13	Wohnen & Dekoration
+gid://shopify/Product/16800048087431	2026-12-13	Küche & Kochen
+gid://shopify/Product/16798265409927	2026-12-13	Elektronik & Technik
+gid://shopify/Product/16778346922375	2026-12-13	Smartwatches & Wearables
+gid://shopify/Product/16799842795911	2026-12-13	Haustierwelt
+gid://shopify/Product/16797819765127	2026-12-13	Kinder & Baby
+gid://shopify/Product/16799730729351	2026-12-13	Spielzeug & Plüsch
+gid://shopify/Product/16800036422023	2026-12-13	Sport, Fitness & Outdoor
+gid://shopify/Product/16800026231175	2026-12-13	Taschen & Rucksäcke
+gid://shopify/Product/16767252234631	2026-12-13	Auto & KFZ-Zubehör
