@@ -1162,6 +1162,18 @@ while true; do
       echo "$(date -u +%H:%M) querbeet_kuratieren gestartet"
     fi
   fi
+  # BILD-REEL-NETZE, alle 12 h (13.12.2026): --stand schreibt dropship/_bild_reel_netze_aus.json; die Poster nehmen
+  # Bild-Reels nur bei Stand < 48 h (fail-closed). Bisher schrieb ihn nur der Bau-Lauf im reel_engine_runner, der hinter dem
+  # CJ-Motor nie drankam → 56 fertige Bild-Reels gesperrt, 0 Posts in 24 h. Jetzt unabhängig vom Bau.
+  BN=/tmp/bild_reel_stand.log
+  if [ -f "$REPO/automation/bild_reel_auswahl.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$BN" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 43200 ]; then
+      touch "$BN"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_bild_reel_stand.lock; flock -n 9 || exit 0; exec timeout 600 python3 automation/bild_reel_auswahl.py --stand" >> "$BN" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) bild_reel_auswahl --stand gestartet"
+    fi
+  fi
   # UNTERKATEGORIEN, einmal täglich (13.12.2026, Betreiber «neue produkten sauber sortieren»):
   # neue Ware ohne sort-/kat-Tag bekommt die sicheren Tags nach (nur tagsAdd, Sicherung + --zurueck).
   ST=/tmp/sort_tags.log
