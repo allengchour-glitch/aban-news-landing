@@ -53,13 +53,21 @@ def main():
             r = json.loads(z)
             gql('mutation($id:ID!,$t:[String!]!){tagsRemove(id:$id,tags:$t){userErrors{message}}}', {'id': r['id'], 't': r['neu']})
         print('zurück: fertig'); return
-    src = next((x for x in a if not x.startswith('--')), '/tmp/claude-0/ohne_sort.json')
-    ps = json.load(open(src))
+    if '--abrufen' in a:  # Aufseher: die 400 neuesten aktiven selbst holen
+        from kaufwille_zeile import gql
+        q = 'query($c:String){products(first:200,after:$c,sortKey:CREATED_AT,reverse:true,query:"status:active"){pageInfo{endCursor} nodes{id title productType tags}}}'
+        ps, c = [], None
+        for _ in range(2):
+            d = gql(q, {'c': c})['products']; ps += d['nodes']; c = d['pageInfo']['endCursor']
+        ps = [p for p in ps if not any(t.startswith(('sort-', 'kategorie-', 'kat-')) for t in p['tags'])]
+    else:
+        src = next((x for x in a if not x.startswith('--')), '/tmp/claude-0/ohne_sort.json')
+        ps = json.load(open(src))
     plan = [(p, vorschlag(p)) for p in ps]
     plan = [(p, n) for p, n in plan if n]
     c = collections.Counter(x for _, n in plan for x in n)
     print(f'{len(plan)} von {len(ps)} Produkten bekommen Tags'); print(c.most_common())
-    for p, n in plan[:25]: print(' ', p['productType'], '|', p['title'][:60], '->', n)
+    for p, n in plan[:(0 if '--schreiben' in a else 25)]: print(' ', p['productType'], '|', p['title'][:60], '->', n)
     if '--schreiben' not in a: print('TROCKENLAUF'); return
     from kaufwille_zeile import gql
     ok = 0

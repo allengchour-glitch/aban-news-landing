@@ -1162,6 +1162,17 @@ while true; do
       echo "$(date -u +%H:%M) querbeet_kuratieren gestartet"
     fi
   fi
+  # UNTERKATEGORIEN, einmal täglich (13.12.2026, Betreiber «neue produkten sauber sortieren»):
+  # neue Ware ohne sort-/kat-Tag bekommt die sicheren Tags nach (nur tagsAdd, Sicherung + --zurueck).
+  ST=/tmp/sort_tags.log
+  if [ -f "$REPO/automation/sort_tags_nachtragen.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$ST" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$ST"; then
+      touch "$ST"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_sort_tags.lock; flock -n 9 || exit 0; exec python3 automation/sort_tags_nachtragen.py --abrufen --schreiben" >> "$ST" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) sort_tags_nachtragen gestartet"
+    fi
+  fi
   # BESTSELLER-ROTATION, einmal täglich (Betreiber 31.08.: «bestseller immernoch die gleichen
   # produkten»): mischt die MANUAL-Kollektion `bestseller` mit Datums-Seed — die Startseiten-
   # Reihe zeigt so jeden Tag eine andere Auswahl der 18 Bewertungssieger. Idempotent je Tag.
