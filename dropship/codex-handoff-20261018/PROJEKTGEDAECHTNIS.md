@@ -1,3 +1,7 @@
+# R459 · Looks im Mixer vergleichen, 13.12.2026
+
+- **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/56871395c8471b5d661d278f702ba8848cd0ab6d/dropship/codex-social/antwort/STILVERGLEICH-20261213-R459.json). Zwei Looks im offenen Mixer vergleichen und Teile einzeln übernehmen. Händler-Vorschau mit gleicher Kette in beiden Looks getestet. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.
+
 # R458 · Shopauswahl im Mixer, 13.12.2026
 
 - **OUTFIT-HELFER / SEO-KAUFWEG** · [Prüfbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5b79ae7c87f151a208ba75e2454f8698f43c873f/dropship/codex-social/antwort/SHOPSTUDIO-20261213-R458.json). «Alle Artikel» im Mixer mit passenden Kategorien, Variantenlink und Platzwahl. CJ-Filter nur in der privaten HTML-Vorschau. Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen.

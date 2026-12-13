@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 458,
-  "updatedAt": "2026-12-13T18:48:34Z",
+  "revision": 459,
+  "updatedAt": "2026-12-13T18:59:09Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91960,6 +91960,26 @@
     "themeCommit": "43e90b9bcea7804f3b9ba0bc9c8031cdb2734929",
     "themePublished": false,
     "localPhoneRuns": 4,
+    "catalogExampleVariant": "67790428668295",
+    "maxPieces": 5,
+    "metricoolWrite": false,
+    "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+  },
+  "addendum459": {
+    "run": "R459",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T18:59:09Z",
+    "manual": true,
+    "tasks": [
+      "OUTFIT-HELFER",
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/56871395c8471b5d661d278f702ba8848cd0ab6d/dropship/codex-social/antwort/STILVERGLEICH-20261213-R459.json",
+    "pageId": "768333218183",
+    "pagePublished": false,
+    "themeCommit": "91ba1fbf9f4534b56c4081405b6d890e254e6080",
+    "themePublished": false,
+    "comparisonRuns": 8,
     "catalogExampleVariant": "67790428668295",
     "maxPieces": 5,
     "metricoolWrite": false,
