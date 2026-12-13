@@ -1,0 +1,176 @@
+{
+  "run": "R452",
+  "asOf": "2026-12-13T17:16:56+01:00",
+  "previous": "R451",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "c213cb279d9400170de77dc97dfc3e5be5fb881b",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Mobile Grössenwahl, laufender Preis in CHF und kompakterer Einstieg auf der Startseite in DE und FR.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit.css": "8851260472bb35de52bf16eb043bd3565a183a887ec45b6db317218b52921c9f",
+    "assets/lx-outfit.js": "9bd9392a0b4b6433a24378b6dc9071fda730e0dc1efa269cb8c5217c00b10451",
+    "snippets/lx-atelier-start.liquid": "030d43e7d08515ed57d8f01e2f94b43461b9699c9c528c6aa55ff82da87682e9"
+  },
+  "pageGate": "{%- if target != blank or request.design_mode -%}",
+  "shopifyPreview": [
+    "/ · 390 px",
+    "/fr · 1440 px",
+    "/pages/schmuck-outfit-kombinieren?view=outfit-helfer · 390 px",
+    "/fr/pages/schmuck-outfit-kombinieren?view=outfit-helfer&stil=b · 1440 px"
+  ],
+  "previewDetails": "Startseite vorübergehend nur in der Theme-Vorschau geprüft. Sichtbarkeitsschranke vor dem Speichern wiederhergestellt. Helfer wegen verborgener Seite mit alternativer Vorlage geprüft. Kein öffentlicher Ausführungsnachweis.",
+  "variantCheck": [
+    {
+      "productId": "16654366409095",
+      "variantId": "67748026745223",
+      "title": "Weiss / S",
+      "priceCHF": "17.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16654366409095",
+      "variantId": "67748026777991",
+      "title": "Weiss / M",
+      "priceCHF": "17.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16654366409095",
+      "variantId": "67748026810759",
+      "title": "Weiss / L",
+      "priceCHF": "17.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16654366409095",
+      "variantId": "67748026843527",
+      "title": "Weiss / XL",
+      "priceCHF": "17.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16654366409095",
+      "variantId": "67748026876295",
+      "title": "Weiss / 2XL",
+      "priceCHF": "18.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16616503280007",
+      "variantId": "67671678845319",
+      "title": "S",
+      "priceCHF": "22.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16616503280007",
+      "variantId": "67674607190407",
+      "title": "M",
+      "priceCHF": "22.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16616503280007",
+      "variantId": "67674607223175",
+      "title": "L",
+      "priceCHF": "22.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    },
+    {
+      "productId": "16616503280007",
+      "variantId": "67674607255943",
+      "title": "XL",
+      "priceCHF": "22.90",
+      "active": true,
+      "availableForSale": true,
+      "imageMatches": true,
+      "inventoryPolicy": "CONTINUE",
+      "tracked": false
+    }
+  ],
+  "test": {
+    "localViews": 112,
+    "interactions": 24,
+    "dialogViews": 16,
+    "offlinePreviewLanguages": 2,
+    "startTransitions": 8,
+    "cartMocks": 19,
+    "cartUnitTests": 29,
+    "unwantedCartWrites": 0,
+    "phoneProbes": 12,
+    "sizes": [
+      "320×568",
+      "360×740",
+      "390×844",
+      "412×660",
+      "430×932",
+      "667×375"
+    ],
+    "simulatedCookiesPx": [
+      0,
+      46,
+      66
+    ],
+    "de390x844With64pxTestHeader": {
+      "oldTotalTop": 1374,
+      "newTotalBarTop": 776,
+      "barBottom": 844
+    },
+    "limits": "Lokaler Chromium-Test mit simulierten Berührungen. Kein Test auf physischen Geräten. Bei geringer Bildschirmhöhe zuerst bis unter die Bilder scrollen."
+  },
+  "next": "Erst nach Freigabe des benannten Themes die 16 vorgemerkten Dateien einschliesslich der älteren Hinweise zu Wickel und Netzstecker abgleichen. Theme und Seite getrennt veröffentlichen und die öffentlichen Wege DE und FR prüfen."
+}
