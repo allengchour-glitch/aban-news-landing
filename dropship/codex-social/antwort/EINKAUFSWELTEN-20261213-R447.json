@@ -1,0 +1,659 @@
+{
+  "asOf": "2026-12-13T14:49:03+01:00",
+  "shop": "luxestyle.ch",
+  "run": "R447",
+  "sources": "Shopify Admin, öffentliche Quelle und Browser mit unterdrücktem Tracking",
+  "collections": {
+    "damen-mode": {
+      "id": "gid://shopify/Collection/687524381057",
+      "fieldId": "gid://shopify/Metafield/213621094547847",
+      "priorities": [
+        "damen-jacken-winter",
+        "damen-kleider",
+        "damen-jeans",
+        "damen-blusen-hemden",
+        "damen-pullover",
+        "damen-t-shirts",
+        "damen-tops",
+        "damen-hosen"
+      ],
+      "screens": {
+        "de": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 28,
+          "after": 29,
+          "keyboardCount": 29,
+          "visible": [
+            "damen-jacken-winter",
+            "damen-kleider",
+            "damen-jeans",
+            "damen-blusen-hemden"
+          ],
+          "captionArrowMinGap": 13,
+          "retained": 28
+        },
+        "fr": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 28,
+          "after": 29,
+          "keyboardCount": 29,
+          "visible": [
+            "damen-jacken-winter",
+            "damen-kleider",
+            "damen-jeans",
+            "damen-blusen-hemden"
+          ],
+          "captionArrowMinGap": 41,
+          "retained": 28
+        }
+      },
+      "studyPositions": {
+        "damen-blusen-hemden": 4,
+        "damen-hosen": 8
+      },
+      "conditions": {
+        "matchType": "ANY",
+        "conditions": [
+          {
+            "__typename": "CollectionSourceInclusionConditionProductTag",
+            "matchType": "ANY",
+            "relation": "TAGGED_WITH",
+            "values": [
+              "kleid",
+              "damen-mode",
+              "damen-taschen",
+              "sandalen"
+            ]
+          },
+          {
+            "__typename": "CollectionSourceInclusionConditionProductType",
+            "matchType": "ANY",
+            "relation": "EQUALS",
+            "values": [
+              "Damenmode",
+              "Damenschuhe"
+            ]
+          }
+        ]
+      }
+    },
+    "fur-ihn": {
+      "id": "gid://shopify/Collection/687522283905",
+      "fieldId": "gid://shopify/Metafield/213621094515079",
+      "priorities": [
+        "herren-jacken-maentel",
+        "herren-pullover-strick",
+        "herren-hosen",
+        "herren-schuhe",
+        "herren-hemden",
+        "herren-t-shirts",
+        "herren-poloshirts",
+        "herren-hoodies-sweatshirts",
+        "herren-westen",
+        "herren-anzuege-sakkos",
+        "herren-shorts"
+      ],
+      "screens": {
+        "de": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 23,
+          "after": 23,
+          "keyboardCount": 23,
+          "visible": [
+            "herren-jacken-maentel",
+            "herren-pullover-strick",
+            "herren-hosen",
+            "herren-schuhe"
+          ],
+          "captionArrowMinGap": 26,
+          "retained": 23
+        },
+        "fr": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 23,
+          "after": 23,
+          "keyboardCount": 23,
+          "visible": [
+            "herren-jacken-maentel",
+            "herren-pullover-strick",
+            "herren-hosen",
+            "herren-schuhe"
+          ],
+          "captionArrowMinGap": 9,
+          "retained": 23
+        }
+      },
+      "studyPositions": {
+        "herren-shorts": 11
+      },
+      "conditions": {
+        "matchType": "ANY",
+        "conditions": [
+          {
+            "__typename": "CollectionSourceInclusionConditionProductTag",
+            "matchType": "ANY",
+            "relation": "TAGGED_WITH",
+            "values": [
+              "herrenschmuck",
+              "herrenuhr",
+              "vatertag"
+            ]
+          },
+          {
+            "__typename": "CollectionSourceInclusionConditionProductType",
+            "matchType": "ANY",
+            "relation": "EQUALS",
+            "values": [
+              "Herrenmode"
+            ]
+          }
+        ]
+      }
+    },
+    "wohnen-dekoration": {
+      "id": "gid://shopify/Collection/687522775425",
+      "fieldId": "gid://shopify/Metafield/213621094482311",
+      "priorities": [
+        "sub-beleuchtung",
+        "koerbe-behaelter",
+        "vasen-blumenvasen",
+        "kissen"
+      ],
+      "screens": {
+        "de": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 13,
+          "after": 13,
+          "keyboardCount": 13,
+          "visible": [
+            "sub-beleuchtung",
+            "koerbe-behaelter",
+            "vasen-blumenvasen",
+            "kissen"
+          ],
+          "captionArrowMinGap": 23,
+          "retained": 13
+        },
+        "fr": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 13,
+          "after": 13,
+          "keyboardCount": 13,
+          "visible": [
+            "sub-beleuchtung",
+            "koerbe-behaelter",
+            "vasen-blumenvasen",
+            "kissen"
+          ],
+          "captionArrowMinGap": 58,
+          "retained": 13
+        }
+      },
+      "studyPositions": {
+        "tueren-fenster-moebelbeschlaege": 13
+      },
+      "conditions": {
+        "matchType": "ALL",
+        "conditions": [
+          {
+            "__typename": "CollectionSourceInclusionConditionProductTag",
+            "matchType": "ALL",
+            "relation": "TAGGED_WITH",
+            "values": [
+              "wohnen"
+            ]
+          },
+          {
+            "__typename": "CollectionSourceInclusionConditionProductTag",
+            "matchType": "ALL",
+            "relation": "NOT_TAGGED_WITH",
+            "values": [
+              "Aufbewahrung"
+            ]
+          }
+        ]
+      }
+    },
+    "schmuck": {
+      "id": "gid://shopify/Collection/755392840071",
+      "fieldId": "gid://shopify/Metafield/213621094449543",
+      "priorities": [
+        "schmuck-personalisiert-gruppe",
+        "sub-ohrringe",
+        "halsketten-alle",
+        "sub-ringe"
+      ],
+      "screens": {
+        "de": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 10,
+          "after": 10,
+          "keyboardCount": 10,
+          "visible": [
+            "schmuck-personalisiert-gruppe",
+            "sub-ohrringe",
+            "halsketten-alle",
+            "sub-ringe"
+          ],
+          "captionArrowMinGap": 33,
+          "retained": 10
+        },
+        "fr": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 10,
+          "after": 10,
+          "keyboardCount": 10,
+          "visible": [
+            "schmuck-personalisiert-gruppe",
+            "sub-ohrringe",
+            "halsketten-alle",
+            "sub-ringe"
+          ],
+          "captionArrowMinGap": 13,
+          "retained": 10
+        }
+      },
+      "studyPositions": {},
+      "conditions": {
+        "matchType": "ALL",
+        "conditions": [
+          {
+            "__typename": "CollectionSourceInclusionConditionProductTag",
+            "matchType": "ALL",
+            "relation": "TAGGED_WITH",
+            "values": [
+              "sort-schmuck"
+            ]
+          }
+        ]
+      }
+    },
+    "sub-haustier": {
+      "id": "gid://shopify/Collection/688564470145",
+      "fieldId": "gid://shopify/Metafield/213621094416775",
+      "priorities": [
+        "haustier-hunde",
+        "haustier-katzen",
+        "hunde-katzen-kleidung",
+        "tier-betten-koerbe",
+        "tierspielzeug",
+        "tier-naepfe-fuettern"
+      ],
+      "screens": {
+        "de": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 11,
+          "after": 12,
+          "keyboardCount": 12,
+          "visible": [
+            "haustier-hunde",
+            "haustier-katzen",
+            "hunde-katzen-kleidung",
+            "tier-betten-koerbe"
+          ],
+          "captionArrowMinGap": 35,
+          "retained": 11
+        },
+        "fr": {
+          "widths": [
+            320,
+            360,
+            390,
+            430,
+            749,
+            750,
+            768,
+            990,
+            1024,
+            1280
+          ],
+          "before": 11,
+          "after": 12,
+          "keyboardCount": 12,
+          "visible": [
+            "haustier-hunde",
+            "haustier-katzen",
+            "hunde-katzen-kleidung",
+            "tier-betten-koerbe"
+          ],
+          "captionArrowMinGap": 32,
+          "retained": 11
+        }
+      },
+      "studyPositions": {
+        "haustier-katzen": 2,
+        "hunde-katzen-kleidung": 3,
+        "tier-naepfe-fuettern": 6
+      },
+      "conditions": {
+        "matchType": "ALL",
+        "conditions": [
+          {
+            "__typename": "CollectionSourceInclusionConditionProductTag",
+            "matchType": "ALL",
+            "relation": "TAGGED_WITH",
+            "values": [
+              "kat-haustier"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "publicChecks": [
+    {
+      "productId": "gid://shopify/Product/15413724676481",
+      "url": "https://luxestyle.ch/products/mini-kleid-mit-ruschen-spaghetti-trager-elastisch-sommer-2026",
+      "variantId": "gid://shopify/ProductVariant/55751079461249",
+      "chf": "29.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "enabledButton": true,
+      "newFrenchTitle": "Mini-robe à volants et fines bretelles en tissu extensible",
+      "newAltCount": 1,
+      "newOptionsCount": 6,
+      "bodyAndSEO": true
+    },
+    {
+      "productId": "gid://shopify/Product/15465883763073",
+      "url": "https://luxestyle.ch/products/langarm-compression-shirt-622100",
+      "variantId": "gid://shopify/ProductVariant/55951435792769",
+      "chf": "17.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "enabledButton": true,
+      "newFrenchTitle": "T-shirt de compression à manches longues pour homme",
+      "newAltCount": 2,
+      "newOptionsCount": 9,
+      "bodyAndSEO": true
+    },
+    {
+      "productId": "gid://shopify/Product/15470075576705",
+      "url": "https://luxestyle.ch/products/elastische-stoffhuelle-627900",
+      "variantId": "gid://shopify/ProductVariant/55970997469569",
+      "chf": "19.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "enabledButton": true,
+      "newFrenchTitle": "Tissu maille extensible beige pour la couture",
+      "newAltCount": 1,
+      "newOptionsCount": 0,
+      "bodyAndSEO": false
+    },
+    {
+      "productId": "gid://shopify/Product/15452919366017",
+      "url": "https://luxestyle.ch/products/perlencollier-385920",
+      "variantId": "gid://shopify/ProductVariant/68305132126599",
+      "chf": "15.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "enabledButton": true,
+      "newFrenchTitle": "Collier avec pendentif rectangulaire nacré",
+      "newAltCount": 2,
+      "newOptionsCount": 3,
+      "bodyAndSEO": true
+    },
+    {
+      "productId": "gid://shopify/Product/16605480911239",
+      "url": "https://luxestyle.ch/products/roter-weihnachtssweater-fur-hunde-442176",
+      "variantId": "gid://shopify/ProductVariant/67789960085895",
+      "chf": "24.90",
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "enabledButton": true,
+      "newFrenchTitle": "Pull de Noël rouge pour chien",
+      "newAltCount": 2,
+      "newOptionsCount": 1,
+      "bodyAndSEO": true
+    }
+  ],
+  "collectionFields": [
+    {
+      "url": "https://luxestyle.ch/fr/collections/damen-jacken-winter",
+      "id": "gid://shopify/Collection/755403653511",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/damen-kleider",
+      "id": "gid://shopify/Collection/755402637703",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/damen-jeans",
+      "id": "gid://shopify/Collection/755403817351",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/damen-pullover",
+      "id": "gid://shopify/Collection/755404603783",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/herren-jacken-maentel",
+      "id": "gid://shopify/Collection/755406668167",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/herren-pullover-strick",
+      "id": "gid://shopify/Collection/755405980039",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/kissen",
+      "id": "gid://shopify/Collection/755392086407",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/vasen-blumenvasen",
+      "id": "gid://shopify/Collection/756166918535",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/koerbe-behaelter",
+      "id": "gid://shopify/Collection/755391988103",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/schmuck",
+      "id": "gid://shopify/Collection/755392840071",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/halsketten-alle",
+      "id": "gid://shopify/Collection/755666977159",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/schmuck-personalisiert-gruppe",
+      "id": "gid://shopify/Collection/755669336455",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/tier-betten-koerbe",
+      "id": "gid://shopify/Collection/756161413511",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    },
+    {
+      "url": "https://luxestyle.ch/fr/collections/tierbetten-kratzbaeume",
+      "id": "gid://shopify/Collection/755393167751",
+      "keys": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "noindex": true
+    }
+  ],
+  "frAdded": 86,
+  "pending": [
+    "Acht bestehende FR-Felder auf vier Hauptseiten erfordern Bestätigung.",
+    "Stoff 15470075576705, Nähstoff und Bettbezug widersprechen sich. CJ verlangt Verifizierung, Einheit offen.",
+    "Minikleid 15413724676481, 16 Varianten ohne Einzelbild. Rot und Pink offen. Kein Medienwechsel.",
+    "Shirt 15465883763073, schwarze Version mit roten Linien heisst auf DE weiterhin Kordeln."
+  ],
+  "next": "Verkaufseinheit und genaue Farbzuordnung belegen. DE und FR separat kontrollieren. Keine Indexierungsänderung."
+}
