@@ -1,0 +1,119 @@
+{
+  "run": "R455",
+  "asOf": "2026-12-13T18:52:38+01:00",
+  "previous": "R454",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "7cf4015bfa7962db98ed3b7a6939bfd6778f0480",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Schmuck, Uhren und Taschen im Outfit-Helfer. Navigation aus dem Shopify-Hauptmenü. Letzte Auswahl, Rückkehr zur Vorlage, Rückgängig, Variantenfotos und -filter, Warenkorbprüfung für Vorlage und eigene Teile.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "snippets/lx-outfit-row.liquid": "8ec3c082570b21d303943c8a3716f6e85ce346a7f2e4c71cca060f55c6934609",
+    "assets/lx-outfit-shop.css": "e8fea7ef835d42cd9de444a19065d031f2679715fd523a7119607b2feed651fc",
+    "assets/lx-outfit-shop.js": "4f056fd2167458c0fd6641e6d2af58c1e1008e0cd594e863a526f05dc6df9a49",
+    "assets/lx-outfit.js": "31e78b0be6dc4d11b5b8b35e20660ba02d9ed1174f4501b133ca22483787b859",
+    "sections/lx-outfit.liquid": "436712665adea30b7034704a8dce0e03b63db47ae68ace279f07ca001fa4f427",
+    "templates/page.outfit-helfer.json": "1e8ade482e9e26da18399a80a6b93dbaa4dff771f15b6083e24e8ab8d4ec54bd"
+  },
+  "shopMenu": {
+    "roots": 20,
+    "jewellery": [
+      {
+        "label": "Ringe",
+        "count": 7
+      },
+      {
+        "label": "Ohrringe",
+        "count": 6
+      },
+      {
+        "label": "Halsketten & Anhänger",
+        "count": 7
+      },
+      {
+        "label": "Armbänder & Armreifen",
+        "count": 10
+      },
+      {
+        "label": "Für Herren",
+        "count": 2
+      },
+      {
+        "label": "Gravur & Namen",
+        "count": 3
+      },
+      {
+        "label": "Motive",
+        "count": 6
+      },
+      {
+        "label": "Stile",
+        "count": 6
+      },
+      {
+        "label": "Sets & Besonderes",
+        "count": 6
+      },
+      {
+        "label": "Zubehör",
+        "count": 4
+      }
+    ],
+    "subEntries": 57
+  },
+  "review": [
+    "Aktive Gruppe behält den Look. Nach Wechsel kehrt «Mein Look» zur eigenen Auswahl zurück. «Zur Vorlage» behält Grössen und Budget. Die Auswahl bleibt nur auf der aktuellen Seite.",
+    "Suche und Blättern brauchten bis zu 12 Tab-Schritte bis zum ersten Treffer. Im lokalen Test nun direkt fokussiert. Bei 180 Varianten bleiben Bezeichnung und Preis sichtbar. Neuanfang wird beim Artikelwechsel zurückgesetzt.",
+    "Fehlerhafte Karten blenden keine vollständige Ergebnisliste mehr aus. Vorlagen und dynamische Auswahl verwenden dieselben Regeln für Bild, Preis, Designpflicht und Mengen. Maximal zwei parallele Variantenabfragen."
+  ],
+  "checks": {
+    "localLiquid": 356,
+    "templatesPerLocale": 24,
+    "matchingVariantsPerLocale": 106,
+    "localShopFlows": 60,
+    "dialogViews": 20,
+    "cartGuardNegative": 56,
+    "cartGuardPositiveSimulated": 8,
+    "cartUnit": 29,
+    "mobileViews": 112,
+    "photoFlows": 24,
+    "sizeFlows": 24,
+    "localJewelleryPaths": 4,
+    "offlineSampleProducts": 28,
+    "cartWrites": 0
+  },
+  "shopifyPreview": [
+    "In der Voransicht führte das Nachladen per Fetch zum Fehler. Erste Seiten für Schmuck, Uhren und Taschen werden jetzt mit der Hauptseite geladen. Echte Schmuckfotos und übersetzte Kategorien in der DE- und FR-Vorschau geprüft.",
+    "Mobil DE und Desktop FR auf der bestehenden Alternativvorlage geprüft. Testaufruf entfernt, alle sechs geänderten Dateien identisch zurückgelesen."
+  ],
+  "limits": [
+    "Untermenüs sind Verweise, keine Anzahl kaufbarer Produkte. Stichprobe, keine Vollprüfung. Weitere Such- und Detailabfragen sowie ein echter Warenkorb sind öffentlich noch unbestätigt.",
+    "Die Offline-Demo führt 28 Beispielartikel. Titel teils redaktionell verkürzt und übersetzt. Keine Änderung an Produktdaten."
+  ],
+  "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+}
