@@ -1,0 +1,69 @@
+{
+  "run": "R459",
+  "asOf": "2026-12-13T19:59:09+01:00",
+  "previous": "R458",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "91ba1fbf9f4534b56c4081405b6d890e254e6080",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Outfit-Mixer mit Vergleich A/B, Einzeltausch, Preisabstand, Rückgängig für bis zu 20 Schritte, Bearbeitung gewählter Extras und Rückkehr zur Katalogsuche innerhalb des offenen Mixers.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit-shop.css": "4442c2726d530e3e16ad6c4ab8cccf23b60b617df5be295bd792772cb7838433",
+    "assets/lx-outfit-shop.js": "52b739a06778cab45e1fc53c5159ad00fa93814ad11ebd3e8c2ebb1cee10b0a1"
+  },
+  "checks": {
+    "htmlSHA256": "0cb0ea0cec1707626c6281b1917cf9337153a63c18be3b186cc307b291eab901",
+    "localComparisonRuns": 8,
+    "viewports": [
+      "320x568",
+      "360x740",
+      "390x844",
+      "1280x840"
+    ],
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "mockShopRuns": 4,
+    "publicReadExample": {
+      "handle": "geometrische-halskette-im-sweet-cool-stil-625900",
+      "id": "67790428668295",
+      "cents": 1690,
+      "total": 5770,
+      "slot": "extra"
+    },
+    "previewPrices": [
+      "ab CHF 57.70",
+      "ab CHF 60.70"
+    ],
+    "notes": "Mit derselben Halskette in beiden Looks CHF 3.00 Differenz. Artikel, Foto, Variante und Preis nach Rückkehr zu A bestätigt. Herrenbeispiel mit Armband und zwei Hosen ab CHF 86.70 bzw. ab CHF 71.70. Preise der Vorlagen vom 13.12.2026. Kein Kauf oder Lagerbeleg."
+  },
+  "shopifyPreview": "Mobile Shopify-Vorschau für DE und FR mit vorübergehendem lokalem Aufruf der Vergleichsansicht. Aufruf vor dem Speichern entfernt. Zwei Dateien im Entwurf geändert. Alle sieben Modul-Prüfsummen abgeglichen.",
+  "limits": "A und die Änderungshistorie bestehen nur im offenen Mixer. HTML-Vorschau im Browser mit setContent geprüft, direktes Öffnen als Datei in dieser Testumgebung gesperrt. Keine Live-Veröffentlichung, keine öffentliche Warenkorbprüfung und keine Aussage über den ganzen Katalog.",
+  "next": "Vor Veröffentlichung die 20 vorgemerkten Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen und Freigabe für Theme und verborgene Seite abwarten. Öffentliche Suche, Blättern und Detailabfragen in DE und FR separat testen."
+}
