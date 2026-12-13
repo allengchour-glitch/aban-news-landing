@@ -1,0 +1,84 @@
+{
+  "run": "R462",
+  "asOf": "2026-12-13T20:55:28+01:00",
+  "previous": "R461",
+  "manual": true,
+  "shop": "luxestyle.ch",
+  "themeId": "214565814663",
+  "themeCommit": "8d6618878a29965f5caab5ecd194e8c90cb49acc",
+  "pageId": "768333218183",
+  "published": false,
+  "scope": "Alle Artikel in DE und FR. Kategorieansicht mit überprüften Vorlagenfotos, kompaktes Raster, Mehr anzeigen mit Duplikatprüfung, Seitensprung in Shopify und Variantenbilder zum Wischen und Vergrössern. Keine neuen Apps.",
+  "pending": 0,
+  "awaitingPublish": [
+    "assets/lx-outfit-cart.js",
+    "assets/lx-outfit-filter.js",
+    "assets/lx-outfit-shop.css",
+    "assets/lx-outfit-shop.js",
+    "assets/lx-outfit.css",
+    "assets/lx-outfit.js",
+    "blocks/buy-buttons.liquid",
+    "sections/luxe-edit-home.liquid",
+    "sections/lx-collection-welten.liquid",
+    "sections/lx-outfit-filter.liquid",
+    "sections/lx-outfit-shop.liquid",
+    "sections/lx-outfit.liquid",
+    "snippets/cart-summary.liquid",
+    "snippets/lx-atelier-start.liquid",
+    "snippets/lx-outfit-row.liquid",
+    "snippets/lx-outfit-start.liquid",
+    "templates/collection.lxbewegt.json",
+    "templates/collection.lxkopf.json",
+    "templates/index.json",
+    "templates/page.outfit-helfer.json",
+    "templates/product.json",
+    "templates/product.lxszene.json"
+  ],
+  "sha256Readback": {
+    "assets/lx-outfit-shop.css": "e4b4e53a04b19ff45575ac9e9a087a35770444a973e94442e36acb1d57211a18",
+    "assets/lx-outfit-shop.js": "d6fc97f3bb85a027a9e03c29ac843c80cd2510127362d03dd15f6f3511d84f9c",
+    "assets/lx-outfit.js": "cd905880899e2e4362794c11b26e9844651e3600ca45d2411fdb80fc3fad8fda",
+    "assets/lx-outfit-filter.js": "6d8a08038396e5fabcbab503d3fa29ddb99572a85fd7a007f3e0a4905ca3f0fa"
+  },
+  "checks": {
+    "htmlSHA256": "9c8f5ae73547e7b92cecea7a80ab6cb045c72b55e594726749b240c1911f371b",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "viewports": [
+      "320x568",
+      "390x844"
+    ],
+    "fixtureMenu": 758,
+    "publicCatalogChecks": {
+      "requests": 3,
+      "templateProducts": 28,
+      "scope": "Öffentliche Shopabfrage in der HTML-Vorschau. Zwei Seiten der Kollektion schmuck, auch Artikel mit Produktseitenlink.",
+      "firstPage": 23,
+      "mergedDistinct": 47,
+      "duplicates": 0,
+      "tabs": [
+        "Alle",
+        "Damen",
+        "Schmuck",
+        "Uhren",
+        "Herren",
+        "Kinder",
+        "Baby",
+        "Taschen",
+        "Schuhe"
+      ],
+      "priorToRanking": {
+        "htmlBuildAtTest": "3006376fd16554bea66ea0898a414470b91b30bf729bfbad94ad4b79bc3885bf",
+        "requests": 5,
+        "variant": "55802471186817",
+        "detail": "M · CHF 44.90"
+      }
+    },
+    "notes": "Lokale Tests beider Sprachen auf zwei Handybreiten. Fotogalerie, Preise, identische Fotos mehrerer Grössen, Zurück, Filter und Links geprüft. Nachladen, leere Zwischenseite, Duplikate und HTTP 429 bei 320 px in DE und FR simuliert. Nach Anpassung der Testannahme zur deutschen Vorfilterung lokale Navigation mit Grösse und Taille bis Seite 15 geprüft. Bei Empfohlen haben Mode und Accessoires pro geladener Seite Vorrang."
+  },
+  "shopifyPreview": "Mobile Shopify-Entwurfsvorschau für DE-Kategorien und FR-Schmuck kontrolliert. Diagnosecode entfernt. Neun Moduldateien nach dem Commit per SHA-256 abgeglichen.",
+  "limits": "Keine vollständige Katalogzählung. 12 Artikel pro Themeseite, bis zu 24 pro Seite in der HTML-Vorschau oder bei Variantenfilter 8 Artikel mit bis zu 60 Varianten. Mehr anzeigen prüft pro Klick höchstens drei Folgeseiten. Produkt- und Sicherheitsregeln bleiben erhalten. HTML in Chromium mit setContent geprüft. Kein echter Warenkorb. Keine Theme-Veröffentlichung.",
+  "next": "Vor einem Livegang alle 22 vorgemerkten Theme-Dateien einschliesslich Wickel- und Netzsteckerhinweisen abgleichen. Gesonderte Freigabe für Veröffentlichung und Sichtbarkeit abwarten. Öffentliche Kaufwege danach in DE und FR separat prüfen."
+}
