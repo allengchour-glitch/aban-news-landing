@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 446,
-  "updatedAt": "2026-12-13T13:28:14Z",
+  "revision": 447,
+  "updatedAt": "2026-12-13T13:49:03Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -91707,5 +91707,30 @@
     "themeWrite": false,
     "metricoolWrite": false,
     "next": "Weitere Produktkarten und Zielseiten in den sieben Unterkategorien stichprobenweise prüfen. Bestehende Indexierungsregeln erhalten."
+  },
+  "addendum447": {
+    "run": "R447",
+    "date": "2026-12-13",
+    "updatedAt": "2026-12-13T13:49:03Z",
+    "manual": true,
+    "tasks": [
+      "SEO-KAUFWEG"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/b3ca67181f278db68f0641dad9f1ac70cd3d8047/dropship/codex-social/antwort/EINKAUFSWELTEN-20261213-R447.json",
+    "collections": [
+      "damen-mode",
+      "fur-ihn",
+      "wohnen-dekoration",
+      "schmuck",
+      "sub-haustier"
+    ],
+    "linksBefore": 85,
+    "linksAfter": 87,
+    "frAdded": 86,
+    "frPending": 8,
+    "variantsChecked": 5,
+    "themeWrite": false,
+    "metricoolWrite": false,
+    "next": "Verkaufseinheit und genaue Farbzuordnung belegen. DE und FR separat kontrollieren. Keine Indexierungsänderung."
   }
 }

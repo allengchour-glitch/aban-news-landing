@@ -5124,3 +5124,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg | Je Sprache zehn Breiten, Tastatur, Lagerfilter und Seite 2 sowie sieben Produktvarianten geprüft. | Filter und Seite 2 je 24 Karten. CHF-Preise und aktive Warenkorbknöpfe bestätigt. Weitere Produkttexte separat prüfen. |
 
 [LUXESTYLE_R446_UNTERKATEGORIEN_20261213]
+
+### 14.49 Uhr Zürich · R447 · Einkaufswelten
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kategorien | [Fünf Rubriken](https://github.com/allengchour-glitch/aban-news-landing/blob/b3ca67181f278db68f0641dad9f1ac70cd3d8047/dropship/codex-social/antwort/EINKAUFSWELTEN-20261213-R447.json) in DE und FR neu geordnet und in zehn Breiten geprüft. | Live. 85 Kachellinks je Sprache erhalten, Winterjacken und Tierbetten zusätzlich direkt verlinkt. Alle sieben Testpositionen erhalten. |
+| Kaufweg FR | 86 fehlende Felder ergänzt und öffentlich geprüft. Je eine Variante pro Rubrik kontrolliert. | 14 Kategorietexte mit SEO, fünf Produktnamen, acht Bildtexte, 19 Optionsbezeichnungen und vier Produktbeschreibungen mit SEO. Bei allen fünf Varianten CHF und aktiver Warenkorbknopf bestätigt. |
+| Offen | Acht FR-Ersatztexte vorbereitet. Angaben zu Stoff, Kleid und Shirt verglichen. | Bestätigung für bestehende Texte offen. CJ-Verifizierung verhindert Beleg für die Stoffeinheit. Kleid ohne Variantenbilder, DE-Shirtbezeichnung offen. |
+
+[LUXESTYLE_R447_EINKAUFSWELTEN_20261213]

@@ -1,3 +1,7 @@
+# R447 · Einkaufswelten, 13.12.2026
+
+- **SEO-KAUFWEG** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b3ca67181f278db68f0641dad9f1ac70cd3d8047/dropship/codex-social/antwort/EINKAUFSWELTEN-20261213-R447.json). Fünf Hauptseiten mit 87 statt 85 Kachellinks pro Sprache, zehn Breiten und fünf Kaufwege geprüft. 86 neue FR-Felder öffentlich bestätigt, Indexierung unverändert. Acht Entwürfe für bestehende FR-Texte bleiben offen. Nächste Prüfung bei 15470075576705 zur Verkaufseinheit, bei 15413724676481 zur Farbzuordnung, bei 15465883763073 zum deutschen Optionswert.
+
 # R446 · Taschen & Rucksäcke, 13.12.2026
 
 - **SEO-KAUFWEG** · [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e58b900e0665643aeabf7d12f6cac7e336fdeb14/dropship/codex-social/antwort/UNTERKATEGORIEN-20261213-R446.json). Auf sub-taschen priorisiert lux.unterfilter fünf vorhandene Ziele, alle 22 bleiben erhalten. DE/FR bei zehn Breiten geprüft. Sieben Unterseiten mit 21 neuen FR-Kollektionsfeldern und sieben erste Produktkarten mit 14 FR-Texten öffentlich bestätigt. FR noindex bleibt bestehen. Nächster Schritt ist die Prüfung weiterer Karten und Produktdetails. Keine Änderung am Theme oder Menü.
