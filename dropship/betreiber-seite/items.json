@@ -45,18 +45,6 @@
      ],
      "einfuege": [],
      "danach": "Ich setze Budgets und Stopp-Regeln in den Kampagnen, messe täglich über Shopify und pausiere bei CHF 30 ohne Warenkorb."
-    },
-    {
-     "id": "lukas_mail_senden",
-     "titel": "Mail an Lukas (#1061) senden",
-     "dauer": "1 Min.",
-     "art": "klick",
-     "warum": "Fertiger Entwurf liegt in Gmail (An Lukas, Betreff «Deine Bestellung #1061: Das Paket ist unterwegs»). Sendungsnummer EQKPT8613733586YQ, ehrliche Lieferzeit, keine erfundenen Werte.",
-     "schritte": [
-      "Gmail > Entwürfe > Entwurf an Lukas öffnen und «Senden» antippen, oder mir «senden» schreiben."
-     ],
-     "einfuege": [],
-     "danach": "Ich trage es im Journal ein und prüfe die Sendungsverfolgung."
     }
    ]
   },
