@@ -2698,3 +2698,4 @@ gid://shopify/Product/15504173367681	ok	Outdoor Handfunkgerät 50 Mini Pilot Ver
 gid://shopify/Product/15508396441985	ok	Gesichtsbefeuchter mit Kaltspray-Funktion
 gid://shopify/Product/16769362198919	ok	Holzbausteine mit Magneten für Kinder
 gid://shopify/Product/15448829067649	nicht-versendbar	Essence Öl: Anti-Repair, nährend & festigend
+gid://shopify/Product/15495240286593	ok	3-in-1 Magnetisches Wireless Ladegerät
