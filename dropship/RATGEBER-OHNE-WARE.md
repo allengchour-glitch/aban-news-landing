@@ -23,26 +23,14 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Die besten Aroma-Diffuser 2026 — Kaufratgeber für die Schwei](/blogs/ratgeber/beste-aroma-diffuser-2026-kaufratgeber-schweiz) | 0 |
 | [Open-Ear Kopfhörer: Die bessere Wahl für Sport, Velo & Büro?](/blogs/ratgeber/open-ear-kopfhoerer-sport-velo-ratgeber) | 0 |
 | [Gaming-Zubehör 2026: Maus, Headset & Tastatur richtig auswäh](/blogs/ratgeber/gaming-zubehoer-2026-maus-headset-tastatur) | 0 |
+| [Parfum kaufen 2026: Eau de Parfum, Toilette & Duftnoten vers](/blogs/ratgeber/parfum-kaufen-2026-duftnoten-ratgeber) | 4 |
 | [Markenprodukte günstig kaufen 2026: So erkennst du echte Qua](/blogs/ratgeber/markenprodukte-guenstig-kaufen-2026) | 0 |
 | [Personalisierte Geschenke 2026: Mit Namen, Foto & eigenem De](/blogs/ratgeber/personalisierte-geschenke-2026-selbst-gestalten) | 0 |
-| [Magnetische Wimpern & Cluster-Lashes auftragen: Schritt für ](/blogs/ratgeber/magnetische-wimpern-cluster-lashes-auftragen-schritt-fur-schritt) | 0 |
+| [Parfum finden: EdP vs. EdT & die 4 Duftfamilien – der Ratgeb](/blogs/ratgeber/parfum-finden-edp-vs-edt-die-4-duftfamilien-der-ratgeber) | 4 |
 | [3D-Drucker kaufen: der grosse Einsteiger-Ratgeber 2026](/blogs/ratgeber/3d-drucker-kaufen-der-grosse-einsteiger-ratgeber-2026) | 0 |
 | [3D-Stifte für Kinder & Kreative: worauf achten?](/blogs/ratgeber/3d-stifte-fur-kinder-kreative-worauf-achten) | 0 |
-| [Action-Cam & Kamera-Drohne für Einsteiger](/blogs/ratgeber/action-cam-kamera-drohne-fur-einsteiger) | 0 |
-| [Küchenhelfer, die jeder braucht: die smarte Grundausstattung](/blogs/ratgeber/kuchenhelfer-die-jeder-braucht-die-smarte-grundausstattung) | 0 |
-| [Make-up-Basics für Einsteiger: das Schmink-1x1](/blogs/ratgeber/make-up-basics-fur-einsteiger-das-schmink-1x1) | 0 |
-| [Nageldesign zuhause: Gel, Lack & Zubehör für schöne Nägel](/blogs/ratgeber/nageldesign-zuhause-gel-lack-zubehor-fur-schone-nagel) | 0 |
 | [Grill-Ratgeber: Gas, Holzkohle oder Elektro?](/blogs/ratgeber/grill-ratgeber-gas-holzkohle-oder-elektro) | 0 |
-| [Garten startklar machen: Werkzeug & Pflege im Überblick](/blogs/ratgeber/garten-startklar-machen-werkzeug-pflege-im-uberblick) | 0 |
-| [Fitness zuhause: das Home-Gym-Starter-Set](/blogs/ratgeber/fitness-zuhause-das-home-gym-starter-set) | 0 |
-| [Yoga für Anfänger: Matte, Zubehör & erste Übungen](/blogs/ratgeber/yoga-fur-anfanger-matte-zubehor-erste-ubungen) | 0 |
 | [E-Scooter & Velo: die richtige Wahl fürs Pendeln](/blogs/ratgeber/e-scooter-velo-die-richtige-wahl-furs-pendeln) | 0 |
-| [Sonnenbrillen-Guide: Form & UV-Schutz für dein Gesicht](/blogs/ratgeber/sonnenbrillen-guide-form-uv-schutz-fur-dein-gesicht) | 0 |
-| [Handtaschen-Ratgeber: welche Tasche für welchen Anlass?](/blogs/ratgeber/handtaschen-ratgeber-welche-tasche-fur-welchen-anlass) | 0 |
-| [Parfum finden: Dufttypen & Tipps zum Auftragen](/blogs/ratgeber/parfum-finden-dufttypen-tipps-zum-auftragen) | 0 |
-| [Katzen-Erstausstattung: alles für den Stubentiger](/blogs/ratgeber/katzen-erstausstattung-alles-fur-den-stubentiger) | 0 |
-| [Hundezubehör: Leine, Halsband, Bett & Spielzeug richtig wähl](/blogs/ratgeber/hundezubehor-leine-halsband-bett-spielzeug-richtig-wahlen) | 0 |
-| [Geschenkideen für Männer: Treffer statt Fehlkauf](/blogs/ratgeber/geschenkideen-fur-manner-treffer-statt-fehlkauf) | 0 |
 | [Geschenkideen für Frauen: von klein bis besonders](/blogs/ratgeber/geschenkideen-fur-frauen-von-klein-bis-besonders) | 0 |
 | [Reise-Gadgets & Packliste: clever unterwegs](/blogs/ratgeber/reise-gadgets-packliste-clever-unterwegs) | 0 |
 | [Camping-Ausrüstung für Einsteiger: die Basics](/blogs/ratgeber/camping-ausrustung-fur-einsteiger-die-basics) | 0 |
