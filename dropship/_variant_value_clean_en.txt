@@ -26656,3 +26656,12 @@ gid://shopify/Product/15495240778113	Farbe	gid://shopify/ProductOptionValue/5864
 gid://shopify/Product/15497428828545	Farbe	gid://shopify/ProductOptionValue/12366699135361	Cremeweiss-Inner length 11cm	Cremeweiss-Innenlänge 11 cm	2026-12-14T07:07Z
 gid://shopify/Product/15497428828545	Farbe	gid://shopify/ProductOptionValue/12366699168129	Cremeweiss-Inner length 12cm	Cremeweiss-Innenlänge 12 cm	2026-12-14T07:07Z
 gid://shopify/Product/15497428828545	Farbe	gid://shopify/ProductOptionValue/12366699200897	Cremeweiss-Inner length 13cm	Cremeweiss-Innenlänge 13 cm	2026-12-14T07:07Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378699530625	Kaffeebraun-23. 5cm	Kaffeebraun-23. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378699563393	Kaffeebraun-24. 5cm	Kaffeebraun-24. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378699628929	Kaffeebraun-25. 5cm	Kaffeebraun-25. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378699694465	Zitronengelb-23. 5cm	Zitronengelb-23. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378699727233	Zitronengelb-24. 5cm	Zitronengelb-24. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378699792769	Zitronengelb-25. 5cm	Zitronengelb-25. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378700022145	Silbergrau-23. 5cm	Silbergrau-23. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378700054913	Silbergrau-24. 5cm	Silbergrau-24. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378700120449	Silbergrau-25. 5cm	Silbergrau-25. 5 cm	2026-12-14T07:10Z
