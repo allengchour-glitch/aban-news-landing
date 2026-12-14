@@ -1,0 +1,22 @@
+{
+ "zeit": "2026-12-14T08:59:03.321844+00:00",
+ "tag": "personalisierung-ohne-upload-0312",
+ "anzahl": 1,
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/16800288866695",
+   "handle": "personalisierter-nagelring-mit-ziersteinen-56db5b",
+   "titel": "Personalisierter Nagelring mit Ziersteinen",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "neuheit",
+    "schmuck"
+   ],
+   "grund": "personalisiert"
+  }
+ ]
+}
