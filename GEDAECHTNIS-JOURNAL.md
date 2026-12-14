@@ -22,6 +22,10 @@
 
 
 
+
+## 2026-12-14 · 👗 Outfit-Helfer besser: mehr Platz für die Artikelliste am Handy
+Betreiber «outfit helfer besser machen». Gemessen: Seite 20/20 und 16/16 HTTP 200 (die 3 Fehler 500 vom Anfang waren der bekannte Zufalls-500 des ganzen Shops, nicht der Mixer); Browsertest `automation/mix_test_0.mjs` 42 Chips, 229→302 Artikel, keine JS-Fehler. Befund am Handy-Screenshot (390 px): Plätze oben nahmen ~40 % der Höhe, die Artikelliste nur 1,5 Zeilen. Änderung: `assets/lx-outfit-shop.css`, Zeile `.mx-layout` bei ≤ 730 px: `clamp(178px,34dvh,355px)` → `clamp(150px,27dvh,300px)`; Live-Rücklesen identisch, Screenshot nachher: ~70 px mehr Liste, Plätze weiter lesbar. Sicherung `theme_backup/assets__lx-outfit-shop.css.vor-platz-1412` (Rückweg: diese Datei hochladen). Offen (nur auf Wunsch): Chip-Leiste gruppieren, Seitengrösse 36 unverändert (Liquid-500-Risiko).
+
 ## 2026-12-14 · 🪫 Groq-Umstellung 09:30 UTC nachgemessen (nur messen)
 `/tmp/groq_kontingent.json` und frische Tarifmessung (`groq_schluessel_status.mjs --tarif-messen`): `lim` weiter 1'000/Tag je Modell und Organisation, NICHT 100 — die angekündigte Umstellung ist um 09:30 UTC noch nicht sichtbar (nach dem Stichtag erneut messen). Der wahre Engpass heute ist das Token-Tageslimit (TPD): Merker `/tmp/groq_tpd_leer.json` seit 08:50 UTC (art tag), Gemini-Gratis leer bis ~11:04 UTC (`/tmp/gemini_frei_leer.json`, GEMINI_API_KEY_TEXT gesetzt); Importer-Logs «PAUSE: Text-KI-Tageslimit (Groq TPD) — 0 angelegt». Folge: heute erst +48 Zeilen in `cj_niche_done.txt` (Soll 400–500). Selbsttests grün (groq_text 176, Gemini 57, Ampel). Offen: Tarif «Developer» (Betreiber-Entscheid, Kreditkarte) würde das Tageslimit aufheben; sonst Reset abwarten.
 
