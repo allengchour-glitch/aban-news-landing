@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-13 05:46 UTC
+# Füllmenge fehlt — Stand 2026-12-14 04:37 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 148 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 150 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -19,13 +19,9 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [OUHOE Serum für verbesserte Hauttextur](https://luxestyle.ch/products/ouhoe-serum-fur-verbesserte-hauttextur-484993) | — | nichts lesbar |  |
 | [SOUTH MOON Perianalpflege-Creme](https://luxestyle.ch/products/south-moon-perianalpflege-creme-056513) | — | nichts lesbar |  |
 | [OUHOE Feuchtigkeitsspendender Lippenbalsam](https://luxestyle.ch/products/ouhoe-feuchtigkeitsspendender-lippenbalsam-218241) | — | nichts lesbar |  |
-| [Florales festes Parfum](https://luxestyle.ch/products/florales-festes-parfum-956865) | — | nichts lesbar |  |
-| [Classic Aromatic Cologne Spray](https://luxestyle.ch/products/classic-aromatic-cologne-spray-843329) | — | nichts lesbar | 1.7 @ 7b38f857-9c1d-48a3-87f0-b2c914795ab1.jpg |
 | [Kameliensqualan Gesichtsöl](https://luxestyle.ch/products/kameliensqualan-gesichtsol-206978) | — | nichts lesbar |  |
-| [Langanhaltendes Unisex Parfum mit natürlichen Inhaltsstoffen](https://luxestyle.ch/products/langanhaltendes-unisex-parfum-mit-naturlichen-181186) | — | nichts lesbar |  |
 | [Natürliches Agarwood-Ätherisches Öl](https://luxestyle.ch/products/naturliches-agarwood-atherisches-ol-381634) | — | nichts lesbar |  |
 | [Glanz-Haaröl für geschmeidiges Haar](https://luxestyle.ch/products/glanz-haarol-fur-geschmeidiges-haar-624300) | — | nichts lesbar |  |
-| [Essence Öl: Anti-Repair, nährend & festigend](https://luxestyle.ch/products/essence-ol-anti-repair-nahrend-festigend-530434) | — | nichts lesbar |  |
 | [Nano-Ionen Gesichts- und Augenspray](https://luxestyle.ch/products/nano-ionen-gesichts-und-augenspray-309697) | — | nichts lesbar |  |
 | [Tisch-Luftreiniger gegen Gerüche und Rauch](https://luxestyle.ch/products/tisch-luftreiniger-gegen-geruche-und-rauch-614400) | — | nichts lesbar |  |
 | [Heiss-Kalt Gesichtsreiniger für Zuhause & Reise](https://luxestyle.ch/products/heiss-kalt-gesichtsreiniger-fur-zuhause-reise-039745) | — | nichts lesbar |  |
@@ -45,7 +41,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [DR Collagen Multi-Effekt Stärkendes Serum](https://luxestyle.ch/products/dr-collagen-multi-effekt-starkendes-serum-110274) | — | nichts lesbar |  |
 | [Heller werdender Anti-Falten Gesichtstoner](https://luxestyle.ch/products/heller-werdender-anti-falten-gesichtstoner-936193) | — | nichts lesbar |  |
 | [Collagen-Reinigungscreme von DR Snail](https://luxestyle.ch/products/collagen-reinigungscreme-von-dr-snail-134402) | — | nichts lesbar |  |
-| [DR Japanische Sakura Creme](https://luxestyle.ch/products/dr-japanische-sakura-creme-178242) | — | nichts lesbar |  |
 | [Ganzkörper Sonnencreme SPF50 mit Lichtschutz](https://luxestyle.ch/products/ganzkorper-sonnencreme-spf50-mit-lichtschutz-624700) | — | nichts lesbar |  |
 | [7-in-1 Gesichtsreiniger & Lifter](https://luxestyle.ch/products/7-in-1-gesichtsreiniger-lifter-216832) | — | nichts lesbar |  |
 | [Kapsel-Reiniger für die Haut](https://luxestyle.ch/products/kapsel-reiniger-fur-die-haut-5a9ade) | — | nichts lesbar |  |
@@ -154,3 +149,10 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Feuchtigkeitsspendende Lotion – 2-teiliger Set](https://luxestyle.ch/products/feuchtigkeitsspendende-lotion-2-teiliger-set-478976) | — | nichts lesbar |  |
 | [Elektrischer Pickel-Saugreiniger](https://luxestyle.ch/products/elektrischer-pickel-saugreiniger-728000) | — | nichts lesbar |  |
 | [Ultraschall-Gesichtsreiniger mit Ionenfunktion](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-ionenfunktion-8216d6) | — | nichts lesbar |  |
+| [Körpercreme für trockene Haut](https://luxestyle.ch/products/korpercreme-fur-trockene-haut-a1b7da) | — | nichts lesbar |  |
+| [Wimpernserum & Augen-Lippen-Reinigungsset](https://luxestyle.ch/products/wimpernserum-augen-lippen-reinigungsset-614500) | — | nichts lesbar |  |
+| [Augenpflege-Spraygerät · Kaltnebel](https://luxestyle.ch/products/augenpflege-spraygerat-kaltnebel-913088) | — | nichts lesbar |  |
+| [Augenbrauen- und Wimperncreme-Set](https://luxestyle.ch/products/augenbrauen-und-wimperncreme-set-604100) | — | nichts lesbar |  |
+| [Haarschaum Gel Matte für Männer](https://luxestyle.ch/products/haarschaum-gel-matte-fur-manner-230db9) | — | nichts lesbar |  |
+| [Facial Steamer Nano Spray – 14x20x13,5 cm](https://luxestyle.ch/products/facial-steamer-nano-spray-14x20x13-5-cm-550400) | — | nichts lesbar |  |
+| [Anti-Falten- und Straffungscreme](https://luxestyle.ch/products/anti-falten-und-straffungscreme-435ed0) | — | nichts lesbar |  |
