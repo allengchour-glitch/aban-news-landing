@@ -849,14 +849,14 @@
 #done search:hair clipper cordless
 #done search:eye massager heated
 #done search:neck massager electric
-search:mini printer thermal
-search:label maker portable
-search:digital kitchen scale
-search:meat thermometer wireless
-search:handheld fan portable
-search:mini vacuum cleaner car
-search:retro game console handheld
-search:kids camera digital
+#ohne-treffer 2026-12-14 search:mini printer thermal
+#ohne-treffer 2026-12-14 search:label maker portable
+#ohne-treffer 2026-12-14 search:digital kitchen scale
+#done search:meat thermometer wireless
+#done search:handheld fan portable
+#ohne-treffer 2026-12-14 search:mini vacuum cleaner car
+#ohne-treffer 2026-12-14 search:retro game console handheld
+#done search:kids camera digital
 search:walkie talkie kids
 search:translator device voice
 search:smart ring sleep tracker
