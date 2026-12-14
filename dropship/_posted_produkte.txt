@@ -951,3 +951,6 @@ slug:bauklotze-veranderbare-serie-u-boot-kreatur
 slug:bildreel-personalisierter-nagelring-mit-ziersteinen-56db5b
 pid:16800288866695
 slug:personalisierter-nagelring-mit-ziersteinen-56db5b
+slug:cjreel-cjls276680901az
+pid:15448784994689
+slug:fajas-colombianas-ganzkorper-shapewear-mit-bau

@@ -732,3 +732,4 @@
 2026-12-14T04:28:58.155Z	luxe-epic-glamour.wav	48.65	beauty	cjreel-CJKH287364101AZ	stimme:nein	anteil
 2026-12-14T04:30:25.218Z	luxe-epic-tech.wav	17.54	allgemein	cjreel-CJLS276680901AZ	stimme:nein	anteil
 2026-12-14T04:32:08.765Z	luxe-epic-elegant.wav	38.1	beauty	cjreel-CJKH285858801AZ	stimme:nein	anteil
+2026-12-14T05:28:58.045Z	luxe-epic-hybrid.wav	41.37	allgemein	cjreel-CJKH293346701AZ	stimme:nein	anteil
