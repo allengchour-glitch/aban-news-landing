@@ -857,15 +857,15 @@
 #ohne-treffer 2026-12-14 search:mini vacuum cleaner car
 #ohne-treffer 2026-12-14 search:retro game console handheld
 #done search:kids camera digital
-search:walkie talkie kids
-search:translator device voice
-search:smart ring sleep tracker
-search:nintendo switch accessories case
+#ohne-treffer 2026-12-14 search:walkie talkie kids
+#ohne-treffer 2026-12-14 search:translator device voice
+#ohne-treffer 2026-12-14 search:smart ring sleep tracker
+#ohne-treffer 2026-12-14 search:nintendo switch accessories case
 # 13.12.2026 Betreiber «gibts gute werkzeuge von cj» — Werkzeug (keine Klingen/Messer/Sägen: kein Versand CN→CH; grosse Akkus prüft der CH-Linien-Wächter)
-search:precision screwdriver set magnetic
-search:electric screwdriver set usb
-search:ratchet wrench set
-search:socket wrench set
+#ohne-treffer 2026-12-14 search:precision screwdriver set magnetic
+#ohne-treffer 2026-12-14 search:electric screwdriver set usb
+#done search:ratchet wrench set
+#ohne-treffer 2026-12-14 search:socket wrench set
 search:adjustable wrench
 search:multi tool pliers
 search:digital multimeter
