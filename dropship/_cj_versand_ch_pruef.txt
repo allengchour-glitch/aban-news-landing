@@ -20033,3 +20033,13 @@ usb-kartenleser-fur-mobiltelefone-051b30	68F3B5CB-DD58-44E2-B23C-33631BA6D385	16
 tiger-power-fpv-racing-drohne-604400	2604080802491604800	16	4.71	ok	landeseite
 bequeme-laufschuhe-mit-dicker-sohle-629900	2603310737351620600	16	12.10	ok	landeseite
 retro-kissenbezug-mit-geometrischem-muster-634000	2608010636031634600	16	6.80	ok	landeseite
+usb-c-otg-kartenleser-807f6a	1AA89E07-6646-4649-9FE5-1CF1FB64C103	16	5.32	ok	landeseite
+t6-smartwatch-leicht-stilvoll-vielseitig-633700	2603301000381634100	7	6.61	ok	landeseite
+m-2-ssd-kuhler-mit-aktiver-kuhlung-716992	1396354152979894272	16	5.89	ok	landeseite
+usb-stick-leder-optik-4-gb-128-gb-863040	1394496506509266944	16	4.92	ok	landeseite
+android-hd-netzwerk-player-set-top-box-392960	1392366667882958848	16	10.09	ok	landeseite
+usb-2-0-festplatten-dockingstation-mit-kartenl-950720	1381481548221648896	16	11.61	ok	landeseite
+externe-festplatte-680576	1379978940944355328	16	5.72	ok	landeseite
+mechanische-tastatur-769152	1370336589175197696	16	15.70	ok	landeseite
+height-chai-dog-key-cap-415296	1370307870264004608	16	10.55	ok	landeseite
+japanische-minimalistische-tastenkappe-schwarz-323520	1370303387412860928	16	11.31	ok	landeseite
