@@ -1,3 +1,16 @@
+# Netzstecker unklar — Stand 2026-12-14
+
+CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
+
+- `16801177207175` Haartrockner mit Styling-Aufsätzen · 1000 W — CJ EU/US · unsere SKU `CJ-1565150428394958848` · EU-SKU `CJJY155389502BY`
+- `16801265615239` Elektrischer Reiskocher 1–2 Personen 1 l — CJ AU/EU/UK/US · unsere SKU `CJ-CAB59E37-290E-4C6A-8EED-BF5E33EC9D4B` · EU-SKU `CJJJJTCF09011-Red-EU`
+
+## Auf DRAFT (keine EU-Version bei CJ)
+
+- `16801239138695` UK-Stecker Mini-Schnellladegerät · USB-Ausgang — nur UK
+- `16801397866887` Haartrockner-Bürste mit Ionenfunktion · 1200 W — nur US
+
+---
 # Netzstecker unklar — Stand 2026-12-13
 
 CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
@@ -94,6 +107,7 @@ Ledger `dropship/_cj_stecker_eu_varianten.txt`):
 Preise: heutiger Preis für alle Varianten bis 15 % über der günstigsten EU-Variante, teurere proportional
 (auf .90), nie darunter. Lager wie zuvor (CJ-Ware, keine Bestandsführung). Bilder je Farbe kommen nach dem
 Grow-Plan (~21.10., Dateispeicher). Jede Variante wurde nach dem Schreiben am Objekt zurückgelesen.
+
 
 
 

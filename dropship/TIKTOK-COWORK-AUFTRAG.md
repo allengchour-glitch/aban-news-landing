@@ -5,7 +5,7 @@
 > Im Bio steht die Adresse als **Text** (`luxestyle.ch`), aber **kein klickbarer
 > Link**. Der Abschluss-Slide sagt «Link in Bio»: ungenau, aber niemand läuft
 > mehr ins Leere — die Zuschauerin findet den Shop im Bio.
-> Gemessen: 566 Follower · 251 Videos · 465 Likes.
+> Gemessen: 565 Follower · 255 Videos · 468 Likes.
 >
 > **Was den klickbaren Link bringt** (lohnt sich, ist aber kein Blocker):
 > Das Website-Feld gibt es im Privatkonto nicht — live geprüft, «Profil
@@ -20,7 +20,7 @@
 **Automatisch fortgeschrieben.** Alle Dateien liegen öffentlich auf dem Shopify-CDN;
 Cowork kann sie direkt herunterladen, es braucht keinen Repo-Zugriff.
 
-**Profil am 2026-12-13 gemessen:** 566 Follower · 251 Videos · 465 Likes · Bio-Link: **keiner**
+**Profil am 2026-12-14 gemessen:** 565 Follower · 255 Videos · 468 Likes · Bio-Link: **keiner**
 
 ## So vorgehen (gilt für jeden Beitrag)
 1. **Zuerst das Profil ansehen:** tiktok.com/@luxestyle.ch — steht das Produkt dort schon,
@@ -829,6 +829,9 @@ Code WELCOME10 für −10%
 #fyp #schweiz #luxestyle #haul #musthaves
 ```
 
+**Video (stumm, für Trend-Sound):**
+https://cdn.shopify.com/s/files/1/0943/6856/3585/files/meisterwerk-1213-clean.mp4?v=1797172169
+
 **Slides in dieser Reihenfolge:**
 
 1. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01_7e769a9e-f5b5-48fc-b05a-c5ba6976b798.jpg?v=1797172140
@@ -838,6 +841,7 @@ Code WELCOME10 für −10%
 5. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05_9e70ce15-ffa9-4110-9841-aee2aac1d999.jpg?v=1797172157
 6. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/06_11393a28-77a6-447f-a1d3-e99be8006f5d.jpg?v=1797172164
 7. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/07_9f77c4c3-7ec2-4291-94ed-e342e438772f.jpg?v=1797172170
+8. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/08_31cdd0c1-976a-423e-ac25-e4bf9b029a7c.jpg?v=1797172164
 
 ---
 

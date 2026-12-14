@@ -1296,3 +1296,18 @@
 16800052183431	kein-stecker-merkmal	2026-12-13	Haarschneider mit Keramikkopf und 3–21 mm Kamm
 16800052937095	kein-stecker-merkmal	2026-12-13	Mini-Tischstaubsauger · 17,5 × 6,7 cm
 16800083116423	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-13	Staubsauger-Roboter mit 350 ml Staubbehälter
+16800288801159	mehrere-varianten	2026-12-14	Schnellladegerät mit LED-Beleuchtung und Dreifach-Spiegel
+16800315244935	mehrere-varianten	2026-12-14	Lipliner 2-in-1 matt wasserfest
+16800551666055	mehrere-varianten	2026-12-14	RF-IPL Hautverjüngungsgerät
+16800910541191	kein-stecker-merkmal	2026-12-14	Kabelloser Haarglätter & Lockenstab 535
+16801094009223	mehrere-varianten	2026-12-14	Nageltisch-Staubsauger · 80 W
+16801131594119	eu-variante-belegt	2026-12-14	Nagelfräse mit Staubsauger · 40 W
+16801177207175	unklar-eu-vorhanden:EU/US	2026-12-14	Haartrockner mit Styling-Aufsätzen · 1000 W
+16801234878855	kein-stecker-merkmal	2026-12-14	Staubsauger-Aufsatzset · 8-teilig · 32 mm
+16801239138695	draft-kein-eu-stecker:UK	2026-12-14	UK-Stecker Mini-Schnellladegerät · USB-Ausgang
+16801265615239	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-14	Elektrischer Reiskocher 1–2 Personen 1 l
+16801397866887	draft-kein-eu-stecker:US	2026-12-14	Haartrockner-Bürste mit Ionenfunktion · 1200 W
+16801424245127	kein-stecker-merkmal	2026-12-14	Lipliner-Set Holz, 12 Farben, matt
+16801424703879	kein-stecker-merkmal	2026-12-14	IPL-Gesichtsmaske mit Lichttherapie · 3 Stufen
+16801703920007	eu-variante-belegt	2026-12-14	Lockenstab für nasses und trockenes Haar
+16802626011527	kein-stecker-merkmal	2026-12-14	Facial Lifting Gerät IPL Ion

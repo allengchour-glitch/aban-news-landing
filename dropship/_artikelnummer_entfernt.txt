@@ -39,3 +39,4 @@ gid://shopify/Product/16778395943303	Anti-Schling-Napf mit Wabenmuster
 gid://shopify/Product/16782634680711	Silikon-Uhrenarmband
 gid://shopify/Product/16789059404167	Kuchenform-Set mit Muffinförmchen und Ausstechern
 gid://shopify/Product/16789710635399	Küchenhelfer-Set aus Edelstahl, 7-teilig
+gid://shopify/Product/16801703723399	Perlenarmband – mehrschichtiges Set
