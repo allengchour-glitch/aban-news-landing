@@ -1,62 +1,56 @@
-# Hype-Recherche (automatisch, 2026-12-13 14:19 UTC)
+# Hype-Recherche (automatisch, 2026-12-14 07:00 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.7 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 7.5 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
 Gegenprobe: «Ladestation» findet 127 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Interaktive Boxing-Reflex-Ball | Reflexball 0 · Boxingball 0 | 0 |  |  |
-| USB-C-gewebtes Ladekabel (2 m) | Ladekabel 28 · USBkabel 0 | 28 |  |  |
-| Verstellbare Sprungseile (Ball-Bearing) | Sprungseil 1 · Springseil 29 | 30 |  |  |
-| Galaxy-Projektor mit Timer | Projektor 96 · Sternenhimmelprojektor 2 | 98 | ja |  |
-| Wasserdichtes Hundeschock-Collar | Hundekollier 0 · Hundeschneck 0 | 0 |  |  |
-| LED-Licht-Necklace für Weihnachten | LED-Halskette 0 · Weihnachtskette 0 | 0 |  |  |
-| Wireless Bluetooth-Übersetzungs-Earbuds | Bluetooth-Earbuds 1 · Übersetzungsearbuds 0 | 1 |  |  |
-| Interaktives Lern-/Spielzeug (z. B. magische Interactive Toy | Lernspielzeug 13 | 13 |  | ⚠️ |
-| Mini-Lidschatten-Palette | Lidschattenpalette 36 · Mini-Lidschatten 0 | 36 |  |  |
-| Waschbare Punkt-Marker für Kinder | Kindermarker 0 | 0 |  |  |
-| Adjustable Thermal-Pajama-Sets (Plaid) | Wärmepajama 0 · Thermal-Pajama 0 | 0 |  |  |
-| Shower-Steamers (Aromatherapie-Bomben) | Aromatherapie-Bomben 0 · Steamer 0 | 0 | ja |  |
-| Monster-Truck-Spielzeug mit Licht | Monstertruck-Spielzeug 0 · Lichtertruck 0 | 0 | ja | ⚠️ |
-| Wearable Breast Pump (Hand-frei) | Stillpumpe 0 | 0 |  |  |
-| Large Newborn Play-Gym-Mat | Babygymmatte 0 | 0 |  |  |
+| Wasserdichter 3-D Augenschutz Dome (für Lash- & Brow-Pflege) | Augenschutz 3 · Dome 1 · Wasserdicht 1292 | 1296 | ja |  |
+| LED Glatte Licht Auto Head Light Reducer (Blende Entlastung) | LED 2806 · Lichtreducer 0 | 2806 |  |  |
+| Lice Comb & Scalp Massager Set (Kopfläuse Entferner) | Kopfläuse 0 · Kamm 31 · Massager 16 | 47 | ja |  |
+| Multifunktionaler Küchen Digital Picture Frame (Bild/ Musik  | Küchen 218 · Picture 0 | 218 | ja |  |
+| Bambus Matratzentopper mit Fitted Sheet (Betten Upgrade) | Matratzentopper 0 · Bambus 204 · Betten 0 | 204 |  |  |
+| Kodak Dock Plus 4x6 Foto Printer (Bluetooth Dock) | Bluetooth 742 · Dock 22 | 764 |  |  |
+| Magnetische Handy Halter & Mount Kits | Handyhalter 48 · Magnet 463 · Mount 67 | 578 | ja |  |
+| Küchen Tools Set (Multifunktions-Schneider, Spiralschneider) | Küchenwerkzeug 2 · Schneider 12 · Spiralschneider 4 | 18 | ja |  |
+| Reiniger und Aufräum Gadgets für Cleaning Room (Hand-Saug Mi | Reinigungsgerät 19 · Hand-Saug 0 | 19 | ja |  |
+| Auto Accessoire Licht Blitzer Abschirmung (kleiner Clip Gadg | Blitzer 0 · Licht 406 | 406 |  |  |
+| Haar Entwirr Bürste mit Kühl Komfort Griff (für glattes Haar | Entwirrbürste 0 · Kühlgriff 0 · Haar 450 | 450 |  |  |
+| Mini Projektor Licht Gadget (Portable Beamer für Zimmer) | Beamer 42 · Portable 64 | 106 | ja |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** USB-C-gewebtes Ladekabel (2 m) (28), Verstellbare Sprungseile (Ball-Bearing) (30), Wireless Bluetooth-Übersetzungs-Earbuds (1), Mini-Lidschatten-Palette (36)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** LED Glatte Licht Auto Head Light Reducer (Blende Entlastung) (2806), Bambus Matratzentopper mit Fitted Sheet (Betten Upgrade) (204), Kodak Dock Plus 4x6 Foto Printer (Bluetooth Dock) (764), Auto Accessoire Licht Blitzer Abschirmung (kleiner Clip Gadg (406), Haar Entwirr Bürste mit Kühl Komfort Griff (für glattes Haar (450)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**Viral- und Dropshipping-Produktarten, die im Dezember 2026 auf TikTok („TikTok made me buy it“ & TikTok Shop) stark nachgefragt werden**  
+**TikTok „Made Me Buy It“ & Dropshipping-Trendlisten – Dezember 2026 (letzte 14 Tage)**  
 
-| Produktart (allgemein, keine Marken) | Warum viral/Dropshipping-relevant (Kurz) | Quelle (URL) | Datum der Quelle |
-|---|---|---|---|
-| Interaktive Boxing-Reflex-Ball | Zeigt sofortige Bewegungs- und Trainings-Demos, hohe „Wow-Factor“ | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| USB-C-gewebtes Ladekabel (2 m) | Praktisch, kompakt, lässt sich in 5-Sekunden demonstrieren | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Verstellbare Sprungseile (Ball-Bearing) | Sport-Trend, schnelle Vorher-Nachher-Demonstration | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Galaxy-Projektor mit Timer | Visuell beeindruckend (Sternenhimmel-Effekt), perfekt für Kurzvideos | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Wasserdichtes Hundeschock-Collar | Tier-Nischen-Trend, klare Vorher-Nachher-Demonstration (Training) | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| LED-Licht-Necklace für Weihnachten | Saisonaler Hingucker, leicht im Video zu zeigen | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Wireless Bluetooth-Übersetzungs-Earbuds | Tech-Gadget mit sofortigem Nutzen, Demo-freundlich | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Interaktives Lern-/Spielzeug (z. B. magische Interactive Toy) | Kinder-Content, schnelle „Wow-Moment“-Reaktion | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Mini-Lidschatten-Palette | Beauty-Demo lässt sich in Sekunden zeigen (Vorher-Nachher) | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Waschbare Punkt-Marker für Kinder | Kreativer „Satisfying-Clip“, leicht zu demonstrieren | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Adjustable Thermal-Pajama-Sets (Plaid) | Mode-Trend, schnelle Vorher-Nachher-„Cozy-Look“ | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Shower-Steamers (Aromatherapie-Bomben) | Wellness-Trend, visuelle Auflösung im Wasser | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Monster-Truck-Spielzeug mit Licht | Kinder-Spielzeug, schnelle Bewegung- und Licht-Demos | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Wearable Breast Pump (Hand-frei) | Gesundheits-Gadget, klare Vorher-Nachher-Nutzen-Demo | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
-| Large Newborn Play-Gym-Mat | Baby-Nische, visuelle Aufstellung und Nutzung im Video | https://productlair.com/collections/trending-tiktok | Zugriff 13.12.2026 |
+| # | Produkt-Art (keine Marke, keine Lebensmittel) | Quelle & Datum |
+|---|-----------------------------------------------|----------------|
+| 1 | Wasserdichter 3-D-Augenschutz-Dome (für Lash- & Brow-Pflege) | Ignix Social, „TikTok Viral products trends this week“ – 14. Dez 2026 |
+| 2 | LED-Glatte-Licht-Auto-Head-Light-Reducer (Blende-Entlastung) | Ignix Social, „TikTok Viral products trends this week“ – 14. Dez 2026 |
+| 3 | Lice-Comb & Scalp-Massager-Set (Kopfläuse-Entferner) | Ignix Social, „TikTok Viral products trends this week“ – 14. Dez 2026 |
+| 4 | Multifunktionaler Küchen-Digital-Picture-Frame (Bild-/Musik-Player, Timer) | Ignix Social, „TikTok Viral products trends this week“ – 139-142 |
+| 5 | Bambus-Matratzen-Topper mit Fitted-Sheet (Betten-Upgrade) | TokConnect, „Top sellers on TikTok Shop US“ – 10 Dez 2026 |
+| 6 | KODAK Dock Plus 4×6-Foto-Printer (Bluetooth-Dock) | TokConnect, „Top sellers on TikTok Shop US“ – 10 Dez 2026 |
+| 7 | Magnetische Handy-Halter-&-Mount-Kits | TokConnect, „Phone accessories“ – 277-282 |
+| 8 | Küchen-Tools-Set (z. B. Multifunktions-Schneider, Spiralschneider) | TokConnect, „kitchentools“ – 13 Dez 2026 |
+| 9 | Reiniger- und Aufräum-Gadgets für „cleaning room“ (z. B. Hand-Saug-Mini-Cleaner) | TokConnect, „cleaning room“ – 8 Dez 2026 |
+|10 | Auto-Accessoire-Licht-Blitzer-Abschirmung (kleiner Clip-Gadget) | Ignix Social, „LED headlights“ – 45-48 |
+|11 | Haar-Entwirr-Bürste mit Kühl-Komfort-Griff (für glattes Haar) | Ignix Social, „Hair-Care Essentials“ – 70-74 |
+|12 | Mini-Projektor-Licht-Gadget (Portable-Beamer für Zimmer) | Ignix Social, „kitchen must-have“ – 139-142 |
 
-*Alle Angaben stammen aus der aktuellen Trend-Übersicht von ProductLair (25 Trending TikTok & Viral Products for Dropshipping, 2026). Die Quelle wurde am 13. Dezember 2026 abgerufen.*
+**Hinweis:** Alle genannten Produktarten stammen aus den angegebenen Quellen, die innerhalb der letzten 14 Tage (Stand 14-10 Dezember 2026) veröffentlicht wurden. Es handelt sich um Kategorien, nicht um konkrete Marken- oder Lebensmittelprodukte.
 
 ## Quellen
 
-- https://productlair.com/collections/trending-tiktok
-- https://transclipper.ai
-- https://www.nolyn.ai
-- https://tiktokshoptrendingproducts.com
-- https://sourcingground.com
-- https://www.sellthetrend.com
-- https://hookia.io
+- https://ignix.social/trends/tiktok/products
+- https://tokconnect.com/trends/products/
+- https://www.freebieshark.com
 - https://www.buzzfeed.com
+- https://transclipper.ai
+- https://tiktokshoptrendingproducts.com
+- https://www.today.com
+- https://benable.com

@@ -26651,3 +26651,5 @@ gid://shopify/Product/15495129006465	Farbe	gid://shopify/ProductOptionValue/1233
 gid://shopify/Product/15495129006465	Farbe	gid://shopify/ProductOptionValue/12339814007169	Weiss Navy Blau-Herren 42	Weiss-Marineblau-Blau-Herren 42	2026-12-14T06:59Z
 gid://shopify/Product/15495129006465	Farbe	gid://shopify/ProductOptionValue/12339814039937	Weiss Navy Blau-Herren 43	Weiss-Marineblau-Blau-Herren 43	2026-12-14T06:59Z
 gid://shopify/Product/15495129006465	Farbe	gid://shopify/ProductOptionValue/12339814072705	Weiss Navy Blau-Herren 44	Weiss-Marineblau-Blau-Herren 44	2026-12-14T06:59Z
+gid://shopify/Product/15495240778113	Farbe	gid://shopify/ProductOptionValue/58642431836551	Golden Weiss	Gold-Weiss	2026-12-14T07:00Z
+gid://shopify/Product/15495240778113	Farbe	gid://shopify/ProductOptionValue/58642431934855	Silber Rosa	Silber-Rosa	2026-12-14T07:00Z
