@@ -75,4 +75,12 @@ ok(t5 == "Nur Text" and "Antwort ohne JSON" in b5, "text_aus: nur Blöcke vom Ty
 t4, b4 = va.text_aus({"fehler": "x"})
 ok(t4 == "" and "Blöcke=keine" in b4, "text_aus: unerwartete Form stürzt nicht ab")
 ok(va.text_aus(None)[0] == "", "text_aus: None stürzt nicht ab")
+# rueckmeldung: erster Versuch ohne Zusatz, spätere nennen den Fehler und die Du/Sie-Regel
+ok(va.rueckmeldung([]) == "" and va.rueckmeldung(None) == "", "rueckmeldung: ohne Fehler kein Zusatz")
+r1 = va.rueckmeldung(["Brand-Voice-Linter: Sie-Drift: 1 occurrences"])
+ok("Sie-Drift" in r1 and "abgelehnt" in r1 and "Behebe genau das" in r1 and "nur im Mustertext" in r1 and "«du»" in r1, "rueckmeldung: nennt den Fehler und die Regel: " + r1)
+ok(len(va.rueckmeldung(["x" * 5000])) < 900, "rueckmeldung: lange Fehler werden gekürzt")
+# Schleife: drei Versuche, der Fehler des Vorversuchs steht im Prompt der folgenden (Quelltextprüfung)
+quelle = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vorlagen_artikel.py"), encoding="utf-8").read()
+ok("for versuch in (1, 2, 3):" in quelle and "rueckmeldung(fehler) if versuch > 1" in quelle, "main: drei Versuche mit Rückmeldung ab dem zweiten")
 print(f"ok Prüfungen Vorlagen-Artikel: {n}")

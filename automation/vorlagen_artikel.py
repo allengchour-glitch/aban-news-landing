@@ -216,6 +216,15 @@ def abstand_ok(daten, heute, min_tage=3, max_woche=2):
     return sum(1 for x in d if (heute - x).days < 7) < max_woche
 
 
+def rueckmeldung(fehler):
+    """Zusatz für den nächsten Versuch: was die Prüfung am letzten Entwurf bemängelt hat (14.12.2026: zwei Versuche
+    mit demselben Prompt scheiterten beide am Linter, «Sie» ausserhalb des Mustertexts)."""
+    if not fehler:
+        return ""
+    return ("\n\nDein letzter Entwurf wurde abgelehnt: " + "; ".join(str(f) for f in fehler)[:600]
+            + ". Behebe genau das. «Sie» steht nur im Mustertext, alle anderen Felder sprechen den Betrieb mit «du» an.")
+
+
 def main():
     if os.path.exists("data/vorlagen-PAUSE") and os.environ.get("TROCKEN") != "1":
         print("Pausiert (data/vorlagen-PAUSE).")
@@ -236,9 +245,9 @@ def main():
         return 1
     print("Thema:", t["titel"])
     fehler = ["kein Versuch"]
-    for versuch in (1, 2):
+    for versuch in (1, 2, 3):
         try:
-            d = lesen(claude(prompt(t), key))
+            d = lesen(claude(prompt(t) + (rueckmeldung(fehler) if versuch > 1 else ""), key))
             fehler = pruefen(d)
         except Exception as ex:
             fehler = [f"{type(ex).__name__}: {ex}"]
