@@ -26619,3 +26619,6 @@ gid://shopify/Product/15450855375233	Farbe	gid://shopify/ProductOptionValue/1204
 gid://shopify/Product/15452685271425	Ausführung	gid://shopify/ProductOptionValue/12314173047169	Nude Orange-M-1pc	Nude-Orange-M-1 Stück	2026-12-14T05:56Z
 gid://shopify/Product/15455759237505	Farbe	gid://shopify/ProductOptionValue/12094062494081	Lavendel Printing	Lavendel bedruckt	2026-12-14T06:36Z
 gid://shopify/Product/15455759237505	Farbe	gid://shopify/ProductOptionValue/12094062559617	Rosa Lila Print	Rosa-Lila bedruckt	2026-12-14T06:36Z
+gid://shopify/Product/15473084596609	Farbe	gid://shopify/ProductOptionValue/12195913073025	A Rosa Rosa, Einheitsgrösse	A Rosa, Einheitsgrösse	2026-12-14T06:43Z
+gid://shopify/Product/15473084596609	Farbe	gid://shopify/ProductOptionValue/12195913105793	A Pink Rosa	A Pink-Rosa	2026-12-14T06:43Z
+gid://shopify/Product/15479419404673	Farbe	gid://shopify/ProductOptionValue/58756671635847	Weiss mit Plug	Weiss mit Stecker	2026-12-14T06:45Z
