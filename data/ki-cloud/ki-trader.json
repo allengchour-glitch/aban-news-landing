@@ -808,6 +808,34 @@
     "btc": 47602.0625,
     "eth": 1457.7064208984375
    }
+  },
+  {
+   "stand": "2026-12-13",
+   "zeit": "2026-12-14T20:54:47+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 698,
+   "kosten_usd": 0.021079,
+   "stufe": "opus",
+   "eskaliert": {
+    "von": "claude-haiku-5-5",
+    "grund": "Haiku nur 0.50 sicher bei Bitcoin"
+   },
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Klarer Abwärtstrend: -26 % unter dem 50-Tage-Schnitt, -30 % in 30 Tagen. Nach dem Crash auf 43'018 bildet sich seit sechs Tagen eine Seitwärtszone um 46'900–47'600. Angst&Gier 7, MVRV 0,94 und negatives Funding zeigen Kapitulation und eine gute Chance auf eine Gegenbewegung. Der Trend spricht aber gegen mehr. Ich halte die kleine Long-Position unverändert, das spart Gebühren. Long erhält derzeit Funding.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.05,
+    "begruendung": "Ähnliches Bild wie bei BTC: Stabilisierung um 1'430–1'510 nach dem Tief bei 1'328. MVRV 0,78 ist stark unterbewertet, das Sentiment extrem negativ. Der Abstand zu den gleitenden Schnitten ist gross, der Trend weiter abwärts. Ich halte die Mini-Position unverändert und fasse kein fallendes Messer mit grösserem Einsatz an.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Positionen unverändert, keine Gebühren. Extreme Angst, MVRV unter 1 und negatives Funding stützen kleine Longs. Der Trend und die Volatilität von über 75 % sprechen gegen eine Aufstockung. Aufstocken erst, wenn BTC nachhaltig über 50'400 schliesst. Fällt BTC unter 43'000, gehe ich flach.",
+   "kurse": {
+    "btc": 47585.7734375,
+    "eth": 1469.527587890625
+   }
   }
  ]
 }
