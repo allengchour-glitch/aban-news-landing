@@ -1,25 +1,28 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-14 04:20 UTC, Stand 2026-12-14 05:30 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-14 04:20 UTC, Stand 2026-12-14 05:32 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **2'403**
-- Optionen mit englischen Werten (Kandidaten): 87
+- Produkte gesehen: **3'055**
+- Optionen mit englischen Werten (Kandidaten): 115
 - Optionen übersetzt: **1** · Werte übersetzt: **1**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 246
+- Werte mit unbekanntem Wort (unverändert): 310
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 1
+- übersprungen «kleidungsstueck-im-wert»: 5
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
 > Zwei verschiedene Kleidungsstücke in EINER Option, oder ein Kleidungsstück, das nicht zum Titel passt. Beispiel Jeansjacke: «Blue Coat» / «Blue Pants» — die zweite «Farbe» ist eine Hose. Entscheid am Bild und Preis: Option umbenennen (z. B. «Artikel»: Jacke/Hose) oder Variante entfernen.
 
 - `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** · 1 Sitzungen/30 T — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
+- `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-100 | coat-110 | coat-120 | coat-130 | coat-140 | coat-150 | coat-Female S
+- `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
+- `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -66,5 +69,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `⟨satzbau:praeposition⟩` 12, `hat` 9, `insert` 9, `modelle` 6, `size` 6, `tea` 6, `snake` 6, `⟨satzbau:adjektiv-vor-nomen⟩` 6, `waist` 6, `cherry` 5, `one` 5, `blossom` 5, `bright` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `drei` 3, `elephant` 3, `background` 3, `pure` 3, `hut` 3, `bead` 3, `elektrisch` 3, `milk` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `brushed` 3, `×` 3, `roman` 3, `rod` 3, `light` 2, `rimmed` 2, `horse` 2, `lagen` 2, `four` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `hammered` 2, `pin` 2, `breathing` 2, `ball` 2, `base` 2, `electric` 2, `bag` 2, `makeup` 2, `pinseltasche` 2, `hot` 2, `full` 2, `face` 2, `mask` 2, `protocol` 2, `smoke` 2, `making` 2, `use` 2
+`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `⟨satzbau:praeposition⟩` 12, `tea` 11, `hat` 10, `insert` 9, `degrees` 8, `rope` 8, `modelle` 6, `size` 6, `snake` 6, `⟨satzbau:adjektiv-vor-nomen⟩` 6, `waist` 6, `cherry` 5, `one` 5, `blossom` 5, `soft` 5, `bright` 4, `milk` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `drei` 3, `light` 3, `elephant` 3, `background` 3, `pure` 3, `hut` 3, `bead` 3, `elektrisch` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `brushed` 3, `×` 3, `⟨satzbau:adjektivfolge⟩` 3, `roman` 3, `rod` 3, `c6color` 3, `haqing` 3, `rimmed` 2, `horse` 2, `lagen` 2, `mirror` 2, `four` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `hammered` 2, `pin` 2, `breathing` 2
 
