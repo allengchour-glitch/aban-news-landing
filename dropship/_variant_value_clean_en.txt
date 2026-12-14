@@ -26616,3 +26616,4 @@ gid://shopify/Product/15450835157377	Farbe	gid://shopify/ProductOptionValue/1204
 gid://shopify/Product/15450835157377	Farbe	gid://shopify/ProductOptionValue/12046566490497	Set3-Wiederaufladbar	Set 3-Wiederaufladbar	2026-12-14T05:52Z
 gid://shopify/Product/15450848199041	Farbe	gid://shopify/ProductOptionValue/12451132080513	Nude Pink	Nude-Pink	2026-12-14T05:53Z
 gid://shopify/Product/15450855375233	Farbe	gid://shopify/ProductOptionValue/12046755955073	Plüsch flowers-Iphone 11	Plüsch geblümt-Iphone 11	2026-12-14T05:54Z
+gid://shopify/Product/15452685271425	Ausführung	gid://shopify/ProductOptionValue/12314173047169	Nude Orange-M-1pc	Nude-Orange-M-1 Stück	2026-12-14T05:56Z
