@@ -1,44 +1,48 @@
 {
- "datum": "2026-12-12",
- "runde": "Index-Runde 13",
- "titel": "Google-Index: 9 Seiten beantragen (Index-Runde 13)",
+ "datum": "2026-12-14",
+ "runde": "Index-Runde 14",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 14)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Wellness Geschenke & Self-Care",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=TBveyaBUiEURN5HI4usYLQ&utm_medium=link&utm_source=api"
+   "label": "1. Geschenkideen für Männer",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=mmK08oZsLboPgGPLB2DvnQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Bettwäsche-Ratgeber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=_mJCErJlBT4t25rxYYvHPA&utm_medium=link&utm_source=api"
+   "label": "2. Handtaschen-Ratgeber",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=z1Y9znqI2uTrMknveby0_Q&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Küchenhelfer & Vorrat",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=y78jcsyT2CSYmdnIOhLiAQ&utm_medium=link&utm_source=api"
+   "label": "3. Outfit-Helfer",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=b_knQULNNEBUbxk-6WcHMQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Gua Sha richtig anwenden",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=M6scy1ylZZaWGmmsepVliA&utm_medium=link&utm_source=api"
+   "label": "4. Adventskalender zum Befüllen",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=27L7lGjdd6ekNxZ7Sa3pRA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Hyaluron Vitamin C Serum",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=r4_NGBqdzjPmiOhh016zBQ&utm_medium=link&utm_source=api"
+   "label": "5. Parfum finden",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=mGngtxptNzmBcPC7kWocpw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Wasserfester Schmuck 2026",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=xyVoMajBXxMJ1PnnyA9fJw&utm_medium=link&utm_source=api"
+   "label": "6. Powerbank im Handgepäck",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=ZTW32WqQvtJODwZhISWPNw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "7. Fussballtrikots WM 2026",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=k8NdJA32KWAVClYWi518UQ&utm_medium=link&utm_source=api"
+   "label": "7. Leinenmode Sommer",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Hk9wnO05t9VpzNkbbBesEg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "8. Massage",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=qihEQW5TUAitNjynkIUtDA&utm_medium=link&utm_source=api"
+   "label": "8. Katzen-Erstausstattung",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=iHImbnDGYKXJHtHR_xTXdQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "9. Hightech-Gadgets",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=clmO5hyCvugSU040DWW0PA&utm_medium=link&utm_source=api"
+   "label": "9. Hundezubehör richtig wählen",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=sZT2u2SwSfZuBuHRCMoNiw&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "10. Home-Office gesünder einrichten",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=ktquQQJfEle7fAYzaVCTaw&utm_medium=link&utm_source=api"
   }
  ]
 }
