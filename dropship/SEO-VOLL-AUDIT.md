@@ -1,17 +1,17 @@
-# SEO-Voll-Audit · 11.12.2026 04:51 UTC
+# SEO-Voll-Audit · 14.12.2026 12:33 UTC
 
-Aktive Produkte im Onlineshop: **60951** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
+Aktive Produkte im Onlineshop: **63093** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
 
 | Klasse | Produkte | Beispiele |
 |---|---:|---|
 | titel_doppelt | 40 | 24-teiliges-make-up-pinselset-600200, smart-armband-mit-herzfrequenzmessung-798144, leichte-atmungsaktive-arbeitsschuhe-618500, automatischer-futterspender-fur-haustiere-729664 |
-| meta_doppelt | 0 |  |
+| meta_doppelt | 4 | herren-umhangetasche-mit-buchstaben-muster-kle-345472, business-rucksack-fur-reisen-20-35-l-623200, multifunktionaler-business-rucksack-fur-reisen-609000, umhangetasche-mit-nieten-schwarz-944448 |
 | h1_im_text | 0 |  |
 | meta_leer | 0 |  |
 | titel_lang | 0 |  |
 | meta_lang | 0 |  |
 | text_duenn | 50 | manueller-eisraspler-fur-zuhause-621600, stilvoller-tragbarer-zigarrenaschenbecher-au-618100, retro-zigarettenetui-metall-kartenhalter-616900, shisha-kopf-zubehor-612000 |
-| alt_leer | 8 | cardigan-mit-reissverschluss-street-fashion-lo-617601, 3d-aufkleber-fur-heckscheibe-horror-perspektiv-6a5049, tiger-aschenbecher-e2d400, elektrischer-weinflaschenoffner-jw-83dd74 |
+| alt_leer | 0 |  |
 
 ## Grösste Titel-Gruppen
 - 3× «smartwatch mit herzfrequenz | luxestyle ch»
@@ -31,3 +31,5 @@ Aktive Produkte im Onlineshop: **60951** · Prüfungen wie Semrush Site Audit, l
 - 2× «sternenprojektor für kinderzimmer | luxestyle ch»
 
 ## Grösste Meta-Gruppen
+- 2× «für den alltag mit den nötigsten dingen griffbereit. material: pu-leder.»
+- 2× «für geschäftsreisen und den täglichen pendelverkehr hält dieser rucksack laptop, unterlagen und persönliche ge»
