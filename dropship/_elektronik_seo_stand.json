@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-13T12:27Z",
+ "zeit": "2026-12-14T12:31Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -90,7 +90,7 @@
   {
    "handle": "sub-aroma-diffuser",
    "woerter": 52,
-   "produkte": 310,
+   "produkte": 313,
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
   },
   {
@@ -102,13 +102,13 @@
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 183,
+   "produkte": 185,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 175,
+   "produkte": 178,
    "pfad": "Elektronik > PC & Computer"
   },
   {

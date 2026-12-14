@@ -24,6 +24,10 @@
 
 
 
+
+## 2026-12-14 · 🧠 Verbesserungsrunde 12:25 UTC: Zweites-Gehirn-Wächter wieder still
+Gemessen: `tools/zweites_gehirn.py --wacht` meldete 2 NEU (`seo-teil` in `automation/seo-optimizer_test.mjs`, `stille-null` in `automation/test_anlass_lauf.py`). Beide sind Test-Dateien mit Absicht (Fake-Shop, der Shopifys Teil-seo-Nullung nachbildet; Test-Ersatz für gql) = Fehlalarme. Getan: beide Zeilen in `dropship/_zweites_gehirn_basis.txt`; Nachmessung 166 Befunde · 0 NEU. Sonst: Reels-Vorrat 8 (≥ 5), keine Tracebacks in /tmp/*.log, Aufseher=1, 4 CJ-Runner. Offen aus FOLGEAUFGABEN ohne Betreiber: Uhren-Kollektionen (7), Hunde-Chips (8).
+
 ## 2026-12-14 · 🛩️ Drohnen-Flugwetter wird täglich nachgezogen (Wächter + Regel)
 Neue Kamera-/Mini-Drohnen sollen den Hinweis automatisch bekommen: `fixer_keepalive.sh` ruft `drohne_wetterhinweis_0.py` (SCHARF=1, idempotent über Marke, Sicherung + Rücklesen) einmal je 24 h (Log /tmp/drohne_wetter.log). Gemessen: Syntax ok, Selbsttest ok, Trockenlauf 83 Kandidaten, 0 neu. Der laufende Aufseher liest die Änderung erst nach seinem nächsten Neustart (Bash hält die Schleife im Speicher).
 

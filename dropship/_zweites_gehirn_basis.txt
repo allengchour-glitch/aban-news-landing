@@ -166,3 +166,5 @@ eigene-cj-sku-regel	automation/cj_kosten_backfill.mjs	eigene CJ-SKU-Regex neben 
 eigene-cj-sku-regel	automation/cj_stecker_pruefen.py	eigene CJ-SKU-Regex neben automation/cj_sku.py (abfrage() nutzen)
 eigene-cj-sku-regel	automation/cj_versand_ch_sichtbar.py	eigene CJ-SKU-Regex neben automation/cj_sku.py (abfrage() nutzen)
 eigene-cj-sku-regel	automation/produkttext_duenn.py	eigene CJ-SKU-Regex neben automation/cj_sku.py (abfrage() nutzen)
+seo-teil	automation/seo-optimizer_test.mjs	seo-Objekt nur mit title — Shopify LOESCHT das andere Feld
+stille-null	automation/test_anlass_lauf.py	gql() endet mit einem leeren Ergebnis — der Aufrufer meldet daraus eine Null
