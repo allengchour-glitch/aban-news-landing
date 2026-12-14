@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T19:00:28Z",
+ "stand": "2026-12-14T20:44:45Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,84 +18,84 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Kyiv 2027: Ukrainer baut Strategiespiel mit Claude Code",
-   "u": "https://www.heise.de/news/Bei-Kyiv-2027-verteidigt-man-die-ukrainische-Hauptstadt-Spiel-entstand-mit-KI-11558753.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-13T16:57:00Z",
-   "s": "Ein Kiewer Entwickler hat in nur 25 Tagen ein Strategiespiel gebaut, in dem man die Stadt vor Luftangriffen schützen muss. Die gehören auch zu seinem Alltag.",
-   "sprache": "de"
-  },
-  {
-   "t": "US-Medien: OpenAI verfehlt Umsatzziele und will schneller an die Börse",
-   "u": "https://www.heise.de/news/US-Medien-OpenAI-verfehlt-Umsatzziele-und-will-schneller-an-die-Boerse-11558763.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-13T16:39:00Z",
-   "s": "Quellen verschiedener US-Medien geben an, dass OpenAI seine internen Ziele bisher verfehlt und dennoch bald den Börsengang plant.",
-   "sprache": "de"
-  },
-  {
-   "t": "There’s more to the AI viking slop that’s circulating the internet",
-   "u": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
+   "t": "Perplexity raises at $35 billion valuation with participation from Nvidia",
+   "u": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
    "q": "TechCrunch AI",
-   "d": "2026-12-13T16:00:00Z",
-   "s": "These videos echo Viking-inspired imagery that lingers around far-right political movements.",
+   "d": "2026-12-14T20:41:52Z",
+   "s": "Perplexity's pivot to enterprise AI is working.",
    "sprache": "en"
   },
   {
-   "t": "FOBO: Warum viele Angst vor KI haben – und was du dagegen tun kannst",
-   "u": "https://t3n.de/news/fobo-angst-ki-jobverlust-tipps-1776096/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-13T15:10:00Z",
-   "s": "Viele Mitarbeitende befürchten, durch KI auf der Arbeit ersetzt zu werden. Warum diese Angst vielschichtiger ist, als man zunächst denkt, und wie man ihr begegnweiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
-   "t": "Researchers found that video games like Tetris can hinder AI cyberattacks",
-   "u": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-13T15:00:00Z",
-   "s": "Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks.",
-   "sprache": "en"
-  },
-  {
-   "t": "KI entwickelt eigene Sprache: Microsoft warnt vor Kontrollverlust",
-   "u": "https://t3n.de/news/microsoft-warnt-ki-kontrollverlust-1777635/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-13T13:30:00Z",
-   "s": "Muss die KI‑Entwicklung gebremst und stärker reguliert werden? Das fordert jetzt Microsoft, nachdem es mehrere Sicherheitsvorfälle in den vergangenen Monaten gab und KI-Tools sogar miteinander kommuni…",
-   "sprache": "de"
-  },
-  {
-   "t": "IPO: OpenAI könnte Anfang 2027 an die Börse gehen",
-   "u": "https://www.golem.de/news/ipo-openai-koennte-anfang-2027-an-die-boerse-gehen-2612-216324.html",
-   "q": "Golem",
-   "d": "2026-12-13T12:35:02Z",
-   "s": "Nach Zögern versucht OpenAI wohl, so schnell wie möglich auch an die Börse zu kommen. Anlass könnte der Erfolg von Anthropic sein. (OpenAI, Börse)",
-   "sprache": "de"
-  },
-  {
-   "t": "Huawei-VP: China plant für 2027 KI-Modelle mit zehn Billionen Parametern",
-   "u": "https://www.golem.de/news/huawei-vp-china-plant-fuer-2027-ki-modelle-mit-zehn-billionen-parametern-2612-216323.html",
-   "q": "Golem",
-   "d": "2026-12-13T11:47:01Z",
-   "s": "Auch ohne Nvidia-Hardware sollen chinesische KI-Entwickler den Anschluss zu den USA halten - mit Servern von Huawei. (KI, Nvidia)",
-   "sprache": "de"
-  },
-  {
-   "t": "Introducing GPT‑6.3 Astra",
-   "u": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "t": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+   "u": "https://openai.com/index/norad-tracks-santa-2026",
    "q": "OpenAI",
-   "d": "2026-12-11T19:00:00Z",
-   "s": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+   "d": "2026-12-14T20:00:00Z",
+   "s": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
    "sprache": "en"
   },
   {
-   "t": "Öffentliche Verwaltung: Bund weicht rechtliche Hürden für KI-Einsatz auf",
-   "u": "https://netzpolitik.org/2026/oeffentliche-verwaltung-bund-weicht-rechtliche-huerden-fuer-ki-einsatz-auf/",
-   "q": "netzpolitik.org",
-   "d": "2026-12-11T14:11:47Z",
-   "s": "Die Arbeitslast in der Verwaltung ist hoch. (Symbolbild) – CC-BY 4.0: Better Images of AI / Fanny MaurelUm den Einsatz von KI in der öffentlichen Verwaltung zu erleichtern, will die Bundesregierung da…",
+   "t": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+   "u": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-14T19:38:11Z",
+   "s": "Skydive allows you to control your computer by speaking to OpenAI's models directly.",
+   "sprache": "en"
+  },
+  {
+   "t": "iOS 27.3: Diese Neuerungen gibt es jetzt für iPhone & Co.",
+   "u": "https://www.heise.de/news/iOS-27-3-Release-Das-ist-neu-auf-iPhones-Macs-und-iPads-11560493.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-14T18:19:00Z",
+   "s": "Mit den Updates liefert Apple neue Funktionen – auch umstrittene. Im Zentrum stehen das iPhone Duo und KI, in Deutschland fehlt manches davon.",
    "sprache": "de"
+  },
+  {
+   "t": "The AI clone economy",
+   "u": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-14T18:07:49Z",
+   "s": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Bria…",
+   "sprache": "en"
+  },
+  {
+   "t": "Meet Skydive",
+   "u": "https://openai.com/index/meet-skydive",
+   "q": "OpenAI",
+   "d": "2026-12-14T18:00:00Z",
+   "s": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+   "sprache": "en"
+  },
+  {
+   "t": "heise+ | Expertentalk: Lokale KI einrichten",
+   "u": "https://www.heise.de/ratgeber/Expertentalk-Lokale-KI-einrichten-11553325.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
+   "q": "heise",
+   "d": "2026-12-14T18:00:00Z",
+   "s": "KI lokal auf dem eigenen Rechner einrichten: Im Live-Expertentalk am Mittwoch, 16. Dezember 2026, beantworten wir ab 17.30 Uhr Ihre Fragen. Schalten Sie ein!",
+   "sprache": "de"
+  },
+  {
+   "t": "(g+) KI und IT-Sicherheit: Der wahre Preis der jüngsten Cyberpanik",
+   "u": "https://www.golem.de/news/ki-und-it-sicherheit-der-wahre-preis-der-juengsten-cyberpanik-2612-216366.html",
+   "q": "Golem",
+   "d": "2026-12-14T17:00:02Z",
+   "s": "Zwischen Alarmismus und Verharmlosung: Die Financial Times erklärt, was uns das Jahr-2000-Problem für die KI-Ära lehrt. Von Richard Waters (KI, Bruce Schneier)",
+   "sprache": "de"
+  },
+  {
+   "t": "KI-Agenten: Warum Lob bei KI bessere Ergebnisse bringen kann",
+   "u": "https://www.golem.de/news/ki-agenten-warum-lob-bei-ki-bessere-ergebnisse-bringen-kann-2612-216354.html",
+   "q": "Golem",
+   "d": "2026-12-14T14:21:02Z",
+   "s": "Ermutigende Prompts könnten KI-Agenten bei komplexen Aufgaben zu besseren Ergebnissen und mehr Ausdauer verhelfen. (LLM, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "The Download: AI clones of doctors and not-quite-breakthroughs",
+   "u": "https://www.technologyreview.com/2026/12/14/1152778/the-download-the-download-ai-doctor-clones-not-quite-breakthroughs/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-14T13:10:00Z",
+   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Doctors are getting paid $500 an hour to create AI clones of t…",
+   "sprache": "en"
   }
  ]
 }
