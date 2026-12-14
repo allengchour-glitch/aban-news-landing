@@ -740,3 +740,4 @@
 2026-12-14T09:00:13.814Z	luxe-orchestra.wav	21.88	schmuck	cjreel-1509412452797263872	stimme:nein	anteil
 2026-12-14T12:16:28.822Z	luxe-epic-warm.wav	18.36	kueche	cjreel-8FF0627D-031D-48B6-B92E-DBCCE9D67829	stimme:nein	anteil
 2026-12-14T12:47:10.148Z	luxe-epic-herbst.wav	35.36	kueche	cjreel-1623481952378564608	stimme:nein	anteil
+2026-12-14T18:39:45.623Z	luxe-epic-fantasy.wav	24.83	allgemein	cjreel-1379729612627644416	stimme:nein	anteil
