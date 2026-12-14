@@ -1,25 +1,10 @@
 {
- "stand": "14.12.2026 ~09:00 UTC",
+ "stand": "14.12.2026 ~19:40 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
    "hinweis": "Heute: Uhren-Werbung stoppen, Preis-Untergrenze entscheiden.",
    "items": [
-    {
-     "id": "cj_ticket_1056",
-     "titel": "CJ-Ticket zu LX1056 (7 Tage unversandt)",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "LX1058 ist heute früh bei CJ losgegangen, LX1056 liegt seit 7 Tagen im Lager Jinhua (bezahlt 07.12., kein Ausgangsdatum). Der CJ-Support antwortet per Mail nur mit «bitte Ticket im Portal». Das Ticket kann nur dein Login eröffnen; ich habe die Mail-Eskalation schon gesendet. Stornieren oder erstatten tue ich nichts (dein Entscheid 13.12.).",
-     "schritte": [
-      "cjdropshipping.com → einloggen → Mein CJ → Ticket (https://cjdropshipping.com/mine/ticket) → neues Ticket.",
-      "Auftrag SD2612071559190661200 auswählen und den Text unten einfügen, absenden."
-     ],
-     "einfuege": [
-      "Order SD2612071559190661200 (LX1056, Jinhua, CJPacket Ordinary VIP, tracking EQKPT8613703290YQ) was paid on 2026-12-07 and still has no outbound warehouse time after 7 days. Please tell us the exact reason (stock, variant, quality check, price difference) and the dispatch date. The customer in Switzerland is waiting for a Christmas delivery. If it cannot ship this week, please confirm so we can decide on a cancellation."
-     ],
-     "danach": "Ich prüfe morgen früh den CJ-Status; geht er raus, nehme ich die Karte weg."
-    },
     {
      "id": "google_kauf_messung",
      "titel": "Google Ads: Käufe messen lassen",

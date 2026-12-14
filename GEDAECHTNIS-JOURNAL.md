@@ -28,6 +28,10 @@
 
 
 
+
+## 2026-12-14 · 🎫 CJ-Ticket LX1056 über Cowork beantwortet
+Betreiber «verbinde mit cowork»: direkte Verbindung nicht möglich (PC «MSI» für Cloud-Sitzungen nicht verfügbar, keine erreichbare Sitzung; CJ-Portal-Login läuft über sein Google-Konto, ich habe keinen Zugang). Auftrag `dropship/COWORK-BEFEHL-1412.md` (nichts bezahlen/stornieren/Dispute) → Cowork-Bericht 19:29 Zürich: Ticket T202612131732483771 war das einzige offene; CJ-Nachricht: SD2612080937590641300 (LX1058) versandt, SD2612071559190661200 (LX1056) «vollständig montiert», voraussichtlich heute versandt; Standardtext gesendet (einmal), Auftrag im Portal «Verarbeitung», kein Hinweis auf Preisdifferenz/Lager/Zahlung. Klickliste v60 ohne Karte `cj_ticket_1056`. Wiedervorlage 15.12. 07:30 UTC (CJ-Status). Lehre: «Ticket Replied»-Mails von CJ nennen keine Nummer; Cowork im Browser des Betreibers ist der Weg für Portal-Aufgaben, Auftragsdatei im Repo + Zeile zum Einfügen.
+
 ## 2026-12-14 · ⌚ Fünf neue Uhren-Such-Kollektionen (Folgeaufgabe 7) — live
 Quarzuhren 735, Mechanische Uhren 252, Sportuhren 217, Digitaluhren 54, Taschenuhren 36 aktive Produkte (Regeln in `automation/data/suchbegriff_kollektionen.json`, Sicherung der alten Datei `dropship/_sbk_vor_uhren_1412.json`). «Wasserdichte Uhren» bewusst NICHT angelegt (Wasseraussagen nur mit Beleg, Folgeaufgabe 30/114); die Texte sagen nur «Angabe steht beim Modell». Kanarien 505/505 (je Regel ein Gegenfall, u. a. Rosenquarz, Uhrenbeweger, Lautsprecher mit LED-Uhr, Halskette mit Taschenuhr). Trockenlauf fand einen Fehlgriff («Donut-Halskette mit Taschenuhr») → nein-Muster `halsketten?|anhänger|ohrring` + Kanarie. Tags nur der fünf neuen Regeln gesetzt (Wrapper, NUR_PLUS, frischer Export mit Tags; die 308 anderen offenen Tags aus älteren Regeln — Smartband 100, Kamera 66, Herren-Jacken 50 … — bleiben für den Wächter). Kollektionen publiziert (7 Kanäle, 8 gemeldet), HTTP 200; Menü «Uhren» +5 Einträge (810 → 815, 0 verlorene IDs, Sicherung `dropship/menu_backup_2026-12-14_1413_vor_unterkat_ordnen.json`). Offen: Index-Runde mit den neuen Seiten, Nachmessung «Uhren ohne Chip» (Ziel < 25 %) per `unterkat_lauf.sh`.
 
