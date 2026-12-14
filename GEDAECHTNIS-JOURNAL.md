@@ -21,6 +21,10 @@
 
 
 
+
+## 2026-12-14 · 🪫 Groq-Umstellung 09:30 UTC nachgemessen (nur messen)
+`/tmp/groq_kontingent.json` und frische Tarifmessung (`groq_schluessel_status.mjs --tarif-messen`): `lim` weiter 1'000/Tag je Modell und Organisation, NICHT 100 — die angekündigte Umstellung ist um 09:30 UTC noch nicht sichtbar (nach dem Stichtag erneut messen). Der wahre Engpass heute ist das Token-Tageslimit (TPD): Merker `/tmp/groq_tpd_leer.json` seit 08:50 UTC (art tag), Gemini-Gratis leer bis ~11:04 UTC (`/tmp/gemini_frei_leer.json`, GEMINI_API_KEY_TEXT gesetzt); Importer-Logs «PAUSE: Text-KI-Tageslimit (Groq TPD) — 0 angelegt». Folge: heute erst +48 Zeilen in `cj_niche_done.txt` (Soll 400–500). Selbsttests grün (groq_text 176, Gemini 57, Ampel). Offen: Tarif «Developer» (Betreiber-Entscheid, Kreditkarte) würde das Tageslimit aufheben; sonst Reset abwarten.
+
 ## 2026-12-14 · 📜 Versandrichtlinie nennt jetzt den CH-Tarif CHF 4.90 (Aufräum-Klasse 4.90-Rest)
 `shopPolicyUpdate` SHIPPING_POLICY: «… unter CHF 50.– kostet der Standardversand innerhalb der Schweiz CHF 4.90 pro Bestellung. Die Versandkosten werden im Warenkorb und im Checkout angezeigt, …» (vorher nur «werden transparent … angezeigt»). Rücklesen OK, Sicherung des alten Textes `dropship/_shipping_policy_vor_1412.html`. Gemessen in derselben Runde: im Live-Theme (250 Dateien) keine Versandpreis-Angabe CHF 7 mehr in JSON-LD/MonetaryAmount. Offen: `faq_preis_wache` um SHIPPING_POLICY erweitern.
 
