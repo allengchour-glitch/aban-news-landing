@@ -20043,3 +20043,19 @@ externe-festplatte-680576	1379978940944355328	16	5.72	ok	landeseite
 mechanische-tastatur-769152	1370336589175197696	16	15.70	ok	landeseite
 height-chai-dog-key-cap-415296	1370307870264004608	16	10.55	ok	landeseite
 japanische-minimalistische-tastenkappe-schwarz-323520	1370303387412860928	16	11.31	ok	landeseite
+pbt-hot-lift-keycaps-kabellos-629504	1370301636953640960	16	10.85	ok	landeseite
+ice-cream-macaroni-tastenkappe-260480	1370299788255432704	16	9.78	ok	landeseite
+animal-crossing-tastenkappe-339392	1370295248907014144	16	9.78	ok	landeseite
+externes-usb-3-0-ssd-hdd-gehause-681536	1367735132127105024	16	6.33	ok	landeseite
+u03-aufnahme-stick-mit-drehbarer-karte-503616	1367064028765097984	7	5.01	ok	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+usb-3-0-festplattengehause-mit-gittermuster-179648	1357617761890734080	16	6.17	ok	landeseite
+high-speed-usb-3-0-mini-stick-469184	1355420726022246400	16	5.12	ok	landeseite
+xiake-hard-pro-mvp-160g-mobile-festplatte-160g-811136	1355403611747782656	16	7.25	ok	landeseite
+mirascreen-anycast-wireless-hdmi-dongle-b2877b	ABAB1D91-94D8-4768-B58D-68AF17EFD299	16	5.82	ok	landeseite
+usb-bluetooth-fm-transmitter-furs-auto-b5e124	00261841-D382-4F39-A938-2F9D13AC5C49	16	5.12	ok	landeseite
+xingyue-usb-stick-c2c233	50C40923-FB00-41C6-B760-1075C0A7B4FB	16	5.17	ok	landeseite
+usb-stick-lippenstift-design-9a6739	0742DC0D-464B-46E2-AF3D-9A92A0BDFADC	16	5.12	ok	landeseite
+kreativer-doktorhut-umarmungsring-622900	2608010834341623500	16	4.63	ok	landeseite
+vielseitiges-quasten-set-halskette-ohrringe-609100	2608010841251609700	16	5.12	ok	landeseite
+lange-quasten-halskette-mit-naturstein-anhange-634600	2608010603261635300	16	5.08	ok	landeseite
