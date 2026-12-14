@@ -18,6 +18,10 @@
 
 
 
+
+## 2026-12-14 · 📦 CJ-Nachfass LX1056/LX1058 (Erinnerung 08:55 UTC)
+API gemessen: LX1058 (SD2612080937590641300) SHIPPED, Ausgang 14.12. 08:04 UTC. LX1056 (SD2612071559190661200) weiter UNSHIPPED, kein Ausgangsdatum (7 Tage). CJ-Support antwortete am 13.12. nur «bitte Ticket im Portal» (Eskalation 16:38 gesendet, keine Antwort). Nur das Portal-Ticket mit dem Login des Betreibers bleibt: Karte `cj_ticket_1056` mit fertigem englischem Text oben auf der Klickliste (Version 59). Storno/Erstattung nicht vorgeschlagen (Betreiber 13.12. «nein nix erstatten»); keine Kundenmail.
+
 ## 2026-12-14 · 💸 Ausreisser-Preise einzelner Varianten: 20 Varianten gesperrt (Aufräum-Klasse 2 vom 13.12.)
 Frischer Bulk-Export (746'768 Objekte, `automation/ausreisser_preis_0.py --export`), Regel Preis > 4 × Median der Geschwister UND Abstand > CHF 60, ohne Set/Bundle/Stück: 33 Varianten in 17 Produkten (`dropship/_ausreisser_preis_alle_1412.tsv`). Gesperrt (inventoryPolicy DENY, Menge 0, Rücklesen 20/20, Sicherung `dropship/_ausreisser_preis_sicherung_1412.jsonl`) wurden die 20 klaren Grössen-/Farb-Ausreisser in 9 Produkten (Sandale CHF 1180.90 neben 67.90, Kleid S CHF 227.90 neben 21.90, Berglaufschuhe Gr. 41, Kinderstiefel Gr. 33, Canvas-Schuhe Gr. 40, Jeans L, Denim XXL, Kleid L, Baumwolljacke 4XL). Preis wurde bewusst NICHT auf den Median gesenkt: der CJ-EK steht in diesen Varianten selbst hoch (z. B. 958.61), ein gesenkter Preis wäre ein Verlust von hunderten CHF je Bestellung. NICHT gesperrt (Modellvarianten, echte Preisunterschiede möglich): V1SPro-Programmer, Bausteinsets/Puzzle, Skelettmodelle, Schweissflansch, Deko-Kunstset 9-teilig, Wäschekorb, Projektionslampe. Rückweg: Sicherungsdatei (Policy/tracked/Preis je Variante). Offen: derselbe Test als Gate im CJ-Preislauf/Importer und als Wächter mit Ampelzeile.
 

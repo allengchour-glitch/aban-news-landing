@@ -1,11 +1,10 @@
-# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-13 12:38 UTC
+# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-14 08:55 UTC
 
-Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Geändert: 2 · Fehler: 0 · nur gemeldet: 1
+Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Geändert: 1 · Fehler: 0 · nur gemeldet: 1
 
 ## Änderungen
 
-- `herren-worker-boots-aus-leder-290112` (leder, Material «pu-leder»): «Herren Worker-Boots aus Leder» → «Herren Worker-Boots aus Kunstleder» · Text angepasst
-- `herren-schlupfschuhe-aus-leder-851904` (leder, Material «pu-leder»): «Herren-Schlupfschuhe aus Leder» → «Herren-Schlupfschuhe aus Kunstleder»
+- `herren-lederjacke-mit-futter-626100` (leder, Material «pu-leder»): «Herren-Lederjacke mit Futter» → «Herren-Kunstlederjacke mit Futter»
 
 ## Nur gemeldet (Sichtprüfung)
 
