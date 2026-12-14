@@ -20,6 +20,10 @@
 
 
 
+
+## 2026-12-14 · 📜 Versandrichtlinie nennt jetzt den CH-Tarif CHF 4.90 (Aufräum-Klasse 4.90-Rest)
+`shopPolicyUpdate` SHIPPING_POLICY: «… unter CHF 50.– kostet der Standardversand innerhalb der Schweiz CHF 4.90 pro Bestellung. Die Versandkosten werden im Warenkorb und im Checkout angezeigt, …» (vorher nur «werden transparent … angezeigt»). Rücklesen OK, Sicherung des alten Textes `dropship/_shipping_policy_vor_1412.html`. Gemessen in derselben Runde: im Live-Theme (250 Dateien) keine Versandpreis-Angabe CHF 7 mehr in JSON-LD/MonetaryAmount. Offen: `faq_preis_wache` um SHIPPING_POLICY erweitern.
+
 ## 2026-12-14 · 🚁 Flugwetter-Hinweis auf 83 Drohnen-Seiten (Betreiber «ja», Auslöser Kundenfrage zu Regen/Schnee/Wind)
 `automation/drohne_wetterhinweis_0.py` (Standard Trockenlauf, `SCHARF=1`, Sicherung `dropship/_drohne_wetter_sicherung_1412.jsonl`, Marke `<!--lx-drohne-wetter-->`, nie doppelt): am Ende der Beschreibung «Flugwetter: Die Drohne ist nicht wasserdicht. Nicht bei Regen, Schnee oder Nebel fliegen und nur bei schwachem Wind starten. Schwebt sie unruhig oder driftet ab, sofort landen.» — bewusst allgemein, keine Windwerte (in den Produktdaten und bei CJ nicht gefunden). Kandidaten: aktive Produkte mit Tag `sort-kameradrohnen-quadrocopter` oder `sort-drohnen-mini-faltbar` (Zubehör ausgenommen). Echtlauf 83 von 83 geschrieben und zurückgelesen. Neue Drohnen-Importe tragen den Hinweis nicht: Wächter/Importer-Baustein fehlt noch. WhatsApp-Antwortentwurf an den Kunden steht im Chat (ohne Kundendaten hier).
 
