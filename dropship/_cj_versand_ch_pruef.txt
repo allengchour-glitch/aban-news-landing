@@ -20115,3 +20115,22 @@ trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	
 mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 universal-hundebett-628900	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+3d-relief-blumen-handgemachte-nagelspitzen-635000	2606290934401635600	16	4.92	ok	landeseite
+kabelloses-mikrofon-v12-fur-vielseitigen-einsa-608384	1412650750349283328	16	9.29	ok	landeseite
+manikure-set-wizard-of-oz-cartoon-rabbit-604800	2606290842141605900	16	4.92	ok	landeseite
+w108-mini-funkmikrofon-mit-usb-c-anschluss-466048	1404288079069581312	7	9.19	ok	landeseite
+kabelloses-karaoke-mikrofon-528832	1403261869468291072	7	11.73	ok	landeseite
+bjd-mini-mikrofon-fur-puppen-671680	1401838001184706560	16	5.43	ok	landeseite
+outdoor-handmikrofon-fur-buhne-ktv-340032	1401768139775152128	7	15.93	ok	landeseite
+digitales-usb-mikroskop-mit-hd-auflosung-472192	1392746766004260864	16	7.28	ok	landeseite
+wasserdichte-wlan-uberwachungskamera-mit-infra-409152	1390250409880326144	16	13.03	ok	landeseite
+gopro-8-metallgehause-fur-vlog-kameras-054464	1389499312899231744	16	7.28	ok	landeseite
+tisch-stativ-set-fur-live-aufnahme-mikrofon-483648	1388013429742243840	16	11.61	ok	landeseite
+rgb-computer-mikrofon-fur-live-calls-und-gamin-322368	1387301559850897408	16	10.85	ok	landeseite
+weinroter-cat-eye-nagellack-fur-herbst-winter-600100	2505020941071601200	16	4.60	ok	landeseite
+maillard-farbverlauf-manikure-zum-aufkleben-626300	2501200757011626600	16	4.92	ok	landeseite
