@@ -1,12 +1,12 @@
-# Hauptbilder mit Krankheits-/Heilversprechen — Stand 2026-12-13 15:33 UTC
+# Hauptbilder mit Krankheits-/Heilversprechen — Stand 2026-12-14 12:02 UTC
 
-Geprüft (Ledger): 2922 · getauscht: 4 · ohne sauberes Ersatzbild: 5 · belassen (von Hand gesichtet): 0 · unlesbar: 14
+Geprüft (Ledger): 3039 · getauscht: 5 · ohne sauberes Ersatzbild: 5 · belassen (von Hand gesichtet): 0 · unlesbar: 14
 
-Dieser Lauf: 27 geprüft · 0 Befunde · SCHARF · Treffer je Wort: {}
+Dieser Lauf: 117 geprüft · 1 Befunde · SCHARF · Treffer je Wort: {"heal": 1}
 
 ## Befunde dieses Laufs
 
-
+- bart-spray-60-ml-024512 · Bart Spray 60 ml · Wörter: heal → GETAUSCHT:heal · Wörter 8/3 · Lesung: | in hy yu Sy casa tag gin Be bs = 4 60ml ¦ ara, Pr a oa phase, you in tag gin Bex
 
 ## Ohne sauberes Ersatzbild (Sitzung sichtet die Galerie am Kontaktbogen: Bild von Hand wählen — Muster dropship/bild-heilversprechen-wearable-0712/manuell_tausch.py — oder Werbekanäle sperren; kein Draft)
 
