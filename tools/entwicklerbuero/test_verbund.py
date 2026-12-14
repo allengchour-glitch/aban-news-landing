@@ -48,7 +48,10 @@ class VerbundTest(unittest.TestCase):
             self.assertEqual(json.loads(re.search(r'id="kb-projektverbund">(.*?)</script>', html)[1]), verbund.katalog())
             self.assertIn('id="kb-wegpruefung">{}</script>', html)
         anfragen = {p['id'] for p in verbund.katalog() if p['gruppe'] == 'Anfrage'}
-        self.assertEqual(anfragen, {'audit', 'sichtbarkeit', 'notfall', 'automation', 'services'})
+        self.assertEqual(anfragen, {'sichtbarkeit', 'notfall', 'automation', 'services'})
+        audit = next(p for p in verbund.katalog() if p['id'] == 'audit')
+        self.assertEqual(audit['gruppe'], 'Kauflink')
+        self.assertEqual(audit['verkaufsweg'], 'Stripe · Workbook einmalig')
 
 
 class EinstiegeTest(unittest.TestCase):
@@ -58,8 +61,10 @@ class EinstiegeTest(unittest.TestCase):
         self.root = Path(tmp.name)
         (self.root/'data').mkdir()
         (self.root/'js').mkdir()
+        self.audit = (Path(__file__).resolve().parents[2]/'ki-sichtbarkeit-audit.html').read_text(encoding='utf-8')
+        self.workbook = {'slug':'ki-sichtbarkeit-audit', 'buy':'https://buy.stripe.com/Audit', 'price':'€29'}
         self.shop = [{'slug':'alle-kits', 'buy':'https://buy.stripe.com/Bundle'},
-                     {'slug':'finanz-kompass', 'buy':'https://buy.stripe.com/Kompass'}]
+                     {'slug':'finanz-kompass', 'buy':'https://buy.stripe.com/Kompass'}, self.workbook]
         self.schreiben('data/shop-products.json', json.dumps(self.shop))
         self.schreiben('js/shop-config.js', 'window.ABAN_SHOP = ' + json.dumps(self.shop) + ';')
         self.schreiben('js/kit-preis.js', """document.querySelectorAll('a[data-rechner-kauf]');
@@ -90,6 +95,7 @@ fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href 
             'cockpit': f'<a id="buy" href="{self.lemon}9">Pro</a>',
             'studio': '<a id="proBuyMonthly2"></a><a id="proBuyYearly"></a><script src="/js/pay-config.js"></script><script src="/js/ki-studio.js"></script>',
             'monitor': '<a id="buybtn" href="#"></a><script src="/js/checkout-config.js"></script><script>var MONITOR_ABO_URL=ABAN_CHECKOUT.MONITOR_ABO_URL;b.href=MONITOR_ABO_URL</script>',
+            'audit': self.audit,
             'automation': """<form id="f"><button type="submit" id="send"></button></form><script>f.addEventListener("submit",function(){var url="mailto:hallo@abannews.com?subject=Anfrage";window.location.href=url;})</script>""",
             'services': '<a href="mailto:hallo@abannews.com?subject=Anfrage%20Leistungen"></a>',
             'buecher': '<a href="/downloads/anti-hype-ebook.pdf"></a><a href="/downloads/anti-hype-ebook.epub"></a>',
@@ -97,8 +103,7 @@ fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href 
             'luxestyle': '<a href="https://luxestyle.ch"></a>',
             'marktplatz': '<input type="search" id="q"><button id="go"></button><a href="/angebote-suche.html"></a>',
         }
-        for ident, key, subject in [('audit','AUDIT','KI-Sichtbarkeits-Audit'),
-                                    ('notfall','NOTFALL','Der%20Notfall-Ordner'),
+        for ident, key, subject in [('notfall','NOTFALL','Der%20Notfall-Ordner'),
                                     ('sichtbarkeit','PAKET','KI-Sichtbarkeit%20Komplett-Paket')]:
             seiten[ident] = (f'<a id="buybtn" href="mailto:hallo@abannews.com?subject={subject}&amp;body=Anfrage"></a>'
                              f'<script src="/js/checkout-config.js"></script><script>ABAN_CHECKOUT.{key}_BUY_URL</script>')
@@ -113,11 +118,55 @@ fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href 
         self.assertEqual(list(self.stand().values()), ['gefunden'] * 14)
         self.schreiben('data/shop-products.json', json.dumps(self.shop + self.shop))
         self.assertEqual(self.stand()['kits'], 'abweichung')
-        self.schreiben('data/shop-products.json', json.dumps(self.shop + [{'slug':'ki-sichtbarkeit-audit','buy':'https://buy.stripe.com/Audit'}]))
+        self.schreiben('data/shop-products.json', json.dumps(self.shop[:-1] + [{'slug':'ki-sichtbarkeit-audit','buy':'https://buy.stripe.com/Audit'}]))
         self.assertEqual(self.stand()['audit'], 'abweichung')
         self.schreiben('data/shop-products.json', '{')
         self.assertEqual(self.stand()['finanzen'], 'unbekannt')
         self.assertEqual(self.stand()['newsletter'], 'gefunden')
+
+    def test_workbook_braucht_eigenes_ziel_und_passenden_preis(self):
+        self.schreiben('ki-sichtbarkeit-audit.html', self.audit)
+        for fall, eintraege in (
+            ('kein Produkt', []),
+            ('zurückgezogen', [dict(self.workbook, buy='')]),
+            ('anderer Anbieter', [dict(self.workbook, buy='https://example.invalid/produkt')]),
+            ('Abo', [dict(self.workbook, buy='https://buy.stripe.com/Abo')]),
+            ('Kennung doppelt', [self.workbook, dict(self.workbook, buy='https://buy.stripe.com/Zwei')]),
+            ('Kit-Ziel', [dict(self.workbook, buy=self.shop[0]['buy'])]),
+            ('Kampagnenlink', [self.workbook, {'slug':'fremd', 'buy':self.workbook['buy']+'?utm_source=test'}]),
+            ('Betrag', [dict(self.workbook, price='€19')]),
+            ('Währung', [dict(self.workbook, price='CHF 29')]),
+        ):
+            with self.subTest(fall=fall):
+                self.schreiben('data/shop-products.json', json.dumps(self.shop[:-1] + eintraege))
+                self.assertEqual(self.stand()['audit'], 'abweichung')
+        self.schreiben('data/shop-products.json', json.dumps(self.shop))
+        self.assertEqual(self.stand()['audit'], 'gefunden')
+
+    def test_workbook_braucht_verkaufsseite_mit_mailrueckfall_und_katalogzuweisung(self):
+        for alt, neu in (
+            ('mailto:hallo@abannews.com?subject=KI-Sichtbarkeits-Audit', 'mailto:hallo@abannews.com?subject=Monitor'),
+            ('src="/js/checkout-config.js"', ''), ('ABAN_CHECKOUT.AUDIT_BUY_URL', 'ABAN_CHECKOUT.MONITOR_ABO_URL'),
+            ("fetch('/data/shop-products.json'", "fetch('/data/falsch.json'"),
+            ("x.slug==='ki-sichtbarkeit-audit'", "x.slug==='anderes'"),
+            ('scharf(treffer[0].buy,treffer[0].price,l)', 'scharf(treffer[0].buy)'),
+            ('b.href=u;', '/* b.href=u; */'),
+            ('class="buybox"', ''), ('29 €<small>', '19 €<small>'),
+            ('"priceCurrency":"EUR"', '"priceCurrency":"CHF"'),
+        ):
+            with self.subTest(merkmal=alt):
+                self.assertIn(alt, self.audit)
+                self.schreiben('ki-sichtbarkeit-audit.html', self.audit.replace(alt, neu))
+                self.assertEqual(self.stand()['audit'], 'abweichung')
+        self.schreiben('ki-sichtbarkeit-audit.html', self.audit)
+        datei = 'js/checkout-config.js'
+        config = (self.root/datei).read_text()
+        self.schreiben(datei, config.replace('AUDIT_BUY_URL: ""', 'AUDIT_BUY_URL: "https://buy.stripe.com/Fremd"'))
+        self.assertEqual(self.stand()['audit'], 'abweichung')
+        self.schreiben(datei, config.replace('PAKET_BUY_URL: ""', 'PAKET_BUY_URL: "https://buy.stripe.com/Audit?utm_source=test"'))
+        self.assertEqual(self.stand()['audit'], 'abweichung')
+        self.schreiben(datei, config)
+        self.assertEqual(self.stand()['audit'], 'gefunden')
 
     def test_kompass_braucht_karte_und_gemeinsamen_kaufweg(self):
         name = 'finanz-kompass-schweiz.html'

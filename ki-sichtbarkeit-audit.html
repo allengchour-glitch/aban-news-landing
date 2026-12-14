@@ -36,6 +36,12 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand{font-weight:800;color:var(--amber);text-decoration:none}
 .btn{display:inline-block;background:var(--amber-dk);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:8px;border:0;cursor:pointer;font-size:1rem}
 .btn:hover{filter:brightness(1.05)}.btn.ghost{background:transparent;color:var(--amber-dk);border:1px solid var(--amber-lt)}
+@media(prefers-color-scheme:dark){.btn:not(.ghost),.skip{color:var(--bg)}}
+.auswahl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+#kaufen{scroll-margin-top:6rem}
+#buywrap{margin-top:16px}
+.buybox h2{margin:0 0 6px}
+@media(max-width:520px){.auswahl .btn,#buybtn{width:100%;padding-inline:12px}.buybox{padding:18px 14px}}
 .hero{padding:46px 0 18px;text-align:center}
 .hero h1{font-size:clamp(25px,4.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.13;margin-bottom:12px}
 .hero h1 .a{color:var(--amber)}
@@ -71,8 +77,8 @@ footer a{color:var(--muted)}</style>
     <h1>Wird deine Firma in <span class="a">KI-Antworten</span> genannt?</h1>
     <p class="lead">Mit diesem <strong>Workbook zum Ausfüllen</strong> prüfst du Schritt für Schritt, ob ChatGPT, Perplexity und KI-Antworten von Google deine Firma erwähnen. Du stellst selbst Fragen, trägst die Ergebnisse ein und erhältst daraus einen Überblick sowie einen <strong>90-Tage-Plan für offene Prüfpunkte</strong>.</p>
     <p><strong>„Audit“ bedeutet hier einfach Bestandsaufnahme.</strong> Das Workbook ist eine Datei für deinen Browser. Fachbegriffe werden erklärt; du kannst mit einer einzigen Frage beginnen.</p>
-    <p><a class="btn" href="#kaufen">Inhalt und Anfrage ansehen (29 €)</a>
-       <a class="btn ghost" href="/ki-erwaehnungs-check.html">Kostenlosen Check ansehen →</a></p>
+    <p class="auswahl"><a class="btn" href="#kaufen">Zum Workbook · 29 € einmalig</a>
+       <a class="btn ghost" href="/ki-erwaehnungs-check.html">Erst kostenlos Fragen erstellen →</a></p>
     <p class="note">Du prüfst die Antworten selbst. Das Workbook ruft keine KI-Dienste ab und verändert weder deine Website noch deine Konten.</p>
   </section>
   <section aria-labelledby="wofuer">
@@ -136,10 +142,11 @@ footer a{color:var(--muted)}</style>
       <p>Das Workbook versucht, Eingaben lokal in deinem Browser zu speichern. Es gibt kein Cloud-Konto und keine Synchronisation. Private Fenster, gelöschte Browserdaten oder ein Gerätewechsel können Einträge verlieren lassen. Sichere wichtige Ergebnisse zusätzlich als Druck- oder PDF-Kopie.</p>
     </details>
   </section>
-  <section id="kaufen">
+  <section id="kaufen" aria-labelledby="workbook-titel">
     <div class="buybox">
+      <h2 id="workbook-titel">KI-Sichtbarkeit selbst prüfen</h2>
       <div class="price">29 €<small> · einmalig · digitale Ausgabe</small></div>
-      <p>Ausfüllbares Browser-Workbook, Schritt-für-Schritt-Anleitung und Nutzungshinweise. Für deine eigenen Tests und deinen daraus abgeleiteten Plan.</p>
+      <p>Du erhältst ein <strong>deutschsprachiges Workbook</strong> für den Browser mit zwölf Fragevorlagen, Prüfprotokoll, 90-Tage-Plan und Anleitung. Du stellst die Fragen selbst und trägst die Antworten ein. Kein Abo und kein automatisch erstellter Bericht.</p>
       <p id="buywrap"><!--email_off--><a class="btn" id="buybtn" href="mailto:hallo@abannews.com?subject=KI-Sichtbarkeits-Audit&amp;body=Hallo%20Aban%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20KI-Sichtbarkeits-Audit-Workbook.%20Bitte%20best%C3%A4tige%20Verf%C3%BCgbarkeit%2C%20Zahlungsweg%20und%20Lieferung.">Per E-Mail anfragen</a><!--/email_off--></p>
       <p class="note" id="bestellhinweis">Der Knopf öffnet eine vorbereitete E-Mail. Verfügbarkeit, Abrechnungswährung, Zahlungsweg und Lieferung werden vor der Zahlung bestätigt.</p>
     </div>
@@ -192,7 +199,8 @@ function scharf(u,preis,katalog){
   var ziel=kennung(u), config=window.ABAN_CHECKOUT||{};
   if(Object.keys(config).some(function(k){return k!=="AUDIT_BUY_URL"&&kennung(config[k])===ziel;}))return;
   if(katalog&&katalog.some(function(x){return x&&x.slug!=="ki-sichtbarkeit-audit"&&kennung(x.buy)===ziel;}))return;
-  b.href=u;b.target="_blank";b.rel="noopener";b.textContent=p?"Workbook holen — "+p:"Zum Workbook-Checkout";document.getElementById("bestellhinweis").textContent="Der Knopf öffnet den Checkout für das Audit-Workbook. Bitte prüfe die Zahlungs- und Lieferangaben vor dem Kauf.";
+  b.href=u;b.target="_blank";b.rel="noopener";b.textContent=p?"Workbook holen — "+p:"Zum Workbook-Checkout";
+  document.getElementById("bestellhinweis").textContent="Der Checkout für das Audit-Workbook öffnet sich in einem neuen Tab. Lade nach bestätigter Zahlung auf der Rückkehrseite die ZIP-Datei herunter. Entpacke sie und öffne die HTML-Datei im Browser.";
 }
 if(URL_){scharf(URL_);return;}
 fetch('/data/shop-products.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){

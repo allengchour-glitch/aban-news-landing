@@ -232,7 +232,7 @@ for (const [name, breite, hoehe] of [['desktop', 1280, 900], ['handy', 390, 844]
   const treffer = () => register.locator('[data-projekt]:visible').evaluateAll((karten) => karten.map((k) => k.dataset.projekt));
   await projektSuche.fill('stripe');
   await p.evaluate(() => window.__alleZeichnen());
-  pruefe((await treffer()).join() === 'kits,finanzen,monitor', T('Verkaufsweg und Öffnung bleiben beim Nachladen erhalten'));
+  pruefe((await treffer()).join() === 'kits,finanzen,monitor,audit', T('Stripe-Suche umfasst auch das einzelne Workbook und bleibt beim Nachladen erhalten'));
   pruefe(await projektSuche.evaluate((el) => document.activeElement === el), T('Fokus bleibt im Suchfeld'));
   await register.locator('select').selectOption('Anfrage');
   pruefe((await treffer()).length === 0, T('Verkaufsweg und Suchwort gelten zusammen'));

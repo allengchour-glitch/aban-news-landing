@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Vom Gratis-Check zum eigenen Workbook · 14.12.2026
+
+QUELLE Main c5f9efccc, Empfang vom 13.12., R466 und offene Arbeiten
+abgeglichen. PR 3391 und der Stripe-Abgleich d6af9ac24 sind übernommen.
+GEMESSEN vor der Änderung auf abannews.com ein eigenes Workbook-Ziel
+für 29 EUR im Katalog. Im deutschen und englischen Studio führte der
+Gratis-Hinweis zum kostenpflichtigen Workbook. Der Gratis-Check warb für
+monatliche automatische Berichte. Das Büro meldete eine Abweichung und
+zeigte für das Workbook weiterhin den E-Mail-Weg.
+
+Beide Studioseiten trennen jetzt Gratisfragen und das deutsche Workbook.
+Nach den Fragen führt der Knopf zur Kaufbox. Das separate Abo führt zur
+Erklärung der noch zu klärenden Reportlieferung. Die Büroprüfung vergleicht
+Seitenquelle, Preis und Zuordnung im Shop und erkennt den Mail-Rückfall.
+
+GEMESSEN im Offline-Browser bei 320, 390 und 1440 Pixeln im hellen und
+dunklen Modus vorher 18 von 60 Kriterien, danach alle 60 erfüllt.
+Gegenprobe mit lokaler Antwort des Gratis-Checks und simuliertem Katalogausfall.
+Im lokalen Büroaufbau 14 von 14 Einstiegen im Quelltext gefunden.
+Keine Zahlung, kein Abruf geschützter Downloads. Ertrag nicht gemessen.
+
 ## Deutsche Kaufwege bei einem Katalogwechsel · 13.12.2026 abends
 
 QUELLE Main c503c7b39, Übergabe R455 und offene Arbeiten abgeglichen.

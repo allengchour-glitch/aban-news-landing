@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Werde ich von ChatGPT genannt? · KI-Erwähnungs-Check · aban news</title>
-<meta name="description" content="Kostenloses Tool: Finde heraus, mit welchen Fragen Kund:innen dich bei ChatGPT, Perplexity &amp; Google AI suchen — und was du tun kannst, damit du genannt wirst. Ohne Login, ohne Tracking.">
+<meta name="description" content="Erstelle kostenlos Beispielfragen für deine Branche und deinen Ort. Prüfe damit selbst bei ChatGPT, Perplexity und Google, ob deine Firma genannt wird.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://abannews.com/ki-erwaehnungs-check.html">
 <meta property="og:title" content="Werde ich von ChatGPT genannt? — KI-Erwähnungs-Check">
@@ -27,7 +27,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "inLanguage": "de",
-  "description": "Erzeugt die realistischen Such-Prompts, mit denen Kund:innen einen Anbieter bei ChatGPT, Perplexity und Google AI suchen, plus konkrete Maßnahmen, um in den KI-Antworten genannt zu werden.",
+  "description": "Erstellt Beispielfragen und eine Anleitung, um selbst zu prüfen, ob KI-Antworten die eigene Firma nennen.",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
   "publisher": {"@type": "Organization", "name": "aban news", "url": "https://abannews.com"}
 }
@@ -90,7 +90,7 @@ input[type=text]:focus{outline:2px solid var(--amber-light);border-color:var(--a
 .chip{font:inherit;font-size:13px;background:var(--bg);border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .15s}
 .chip:hover{background:var(--cream);border-color:var(--amber-light);color:var(--amber-dark)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.results{margin-top:20px;display:none}
+.results{margin-top:20px;display:none;scroll-margin-top:6rem}
 .results.show{display:block}
 h3.sec{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:24px 0 10px}
 ul.plain{list-style:none;display:grid;gap:8px}
@@ -114,7 +114,9 @@ ul.recs li span{font-size:13px;color:var(--ink-soft)}
 .cta{margin:34px 0 8px;background:var(--cream);border:1px solid var(--amber-light);border-radius:14px;padding:24px;text-align:center}
 .cta h2{font-size:22px;margin-bottom:6px}
 .cta p{color:var(--ink-soft);max-width:560px;margin:0 auto 16px}
-.cta .btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta .btn{max-width:100%;min-height:44px}
+.cross a{display:inline-block;padding:.65rem .2rem}
+@media(max-width:480px){.cta{padding:18px 14px}.cta .btn{width:100%}}
 .cross{margin:18px 0;font-size:14px;color:var(--ink-soft);text-align:center}
 .spin{display:inline-block;width:15px;height:15px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -139,7 +141,7 @@ footer a{color:var(--muted)}
 <section class="hero">
   <div class="wrap">
     <h1>Nennt dich <span class="accent">ChatGPT</span>?</h1>
-    <p>Kund:innen fragen heute KI: „Welche Steuerberatung in Bern kannst du empfehlen?" Wirst du dann genannt — oder deine Konkurrenz? Gib deine Branche ein. Du bekommst die echten Such-Prompts zum Selbst-Testen und konkrete Maßnahmen, damit KI dich nennt. Kein Login, kein Tracking.</p>
+    <p>„Welche Steuerberatung in Bern kannst du empfehlen?“ Gib deine Branche und deinen Ort ein. Du erhältst passende Beispielfragen, mit denen du selbst testen kannst, ob deine Firma oder andere Betriebe genannt werden.</p>
   </div>
 </section>
 <p data-aban-was style="max-width:760px;margin:14px auto 0;padding:10px 14px;background:#fef3c7;border:1px solid #fde9c8;border-radius:14px;color:#374151;font-size:.92rem;line-height:1.5;text-align:left">💡 <strong style="color:#1f2937">Was macht das?</strong> Hilft zu prüfen, ob KI dich nennt — und wie du sichtbarer wirst.</p>
@@ -178,9 +180,15 @@ footer a{color:var(--muted)}
         <div class="kibox" id="kibox"></div>
       </div>
 
-      <h3 class="sec">So sucht KI nach dir — teste diese Prompts</h3>
-      <p class="muted" style="font-size:13px;margin-bottom:10px">Stell jede Frage wortwörtlich in ChatGPT, Perplexity und Google. Wirst du genannt?</p>
+      <h3 class="sec">Deine Fragen zum Ausprobieren</h3>
+      <p class="muted" style="font-size:13px;margin-bottom:10px">Kopiere eine Frage und stelle sie bei ChatGPT, Perplexity oder Google. Notiere, welche Firmen in der Antwort stehen.</p>
       <ul class="plain" id="prompts"></ul>
+
+      <div class="cta">
+        <h2>Welche Antworten ändern sich in 90 Tagen?</h2>
+        <p>Für einen ersten Test reichen die kostenlosen Fragen oben. Im <strong>Audit-Workbook</strong> kannst du die Antworten zu zwölf Fragen selbst eintragen, Lücken in deinen Firmenangaben prüfen und nach 90 Tagen vergleichen.</p>
+        <a class="btn" href="/ki-sichtbarkeit-audit.html#kaufen">Workbook ansehen · 29 € einmalig →</a>
+      </div>
 
       <h3 class="sec">Schritt für Schritt selbst prüfen</h3>
       <ol class="steps" id="anleitung"></ol>
@@ -193,25 +201,12 @@ footer a{color:var(--muted)}
 
       <p class="note" id="hinweis"></p>
 
-      <div class="cross" style="margin-bottom:0">
-        Willst du das <em>gründlich selbst durchziehen</em> — alle Tools, klare Auswertung, 90-Tage-Plan? <a href="/ki-sichtbarkeit-audit.html">KI-Sichtbarkeits-Audit (einmalig 29 €) →</a>
-      </div>
-      <div class="cross" style="margin-bottom:0">
-        Oder das <em>jeden Monat automatisch</em> sehen, statt einmal? <a href="/ki-sichtbarkeit-monitor.html">KI-Sichtbarkeits-Monitor (9 €/Monat) →</a>
-      </div>
       <div class="cross">
-        Schon getestet und deine Seite kommt nicht vor? Dann prüf, ob deine Seite
-        überhaupt KI-lesbar ist: <a href="/ai-sichtbarkeit.html">AI-Sichtbarkeits-Check (Seiten-Reife) →</a>
+        <a href="/ai-sichtbarkeit.html">Lesbarkeit deiner Website prüfen</a> ·
+        <a href="/ai-sichtbarkeit.html#service">Einmalige Prüfung anfragen</a>
       </div>
 
-      <div class="cta">
-        <h2>Jeden Monat automatisch im Blick</h2>
-        <p>Der KI-Sichtbarkeits-Monitor prüft jeden Monat, ob ChatGPT, Gemini &amp; Perplexity dich nennen — mit klarem Report und konkreten Maßnahmen. Ohne Hype, jederzeit kündbar. Lieber einmalig? Dann der Sichtbarkeits-Service.</p>
-        <div class="btnrow">
-          <a class="btn" data-aban-monitor href="/ki-sichtbarkeit-monitor.html">Monitor abonnieren — 9 €/Monat →</a>
-          <a class="btn" href="/ai-sichtbarkeit.html#service" style="background:transparent;color:var(--amber-dark);border:1px solid var(--amber-light)">Lieber einmalig prüfen lassen</a>
-        </div>
-      </div>
+      <p class="note">Für wiederkehrende Berichte gibt es den <a href="/ki-sichtbarkeit-monitor.html">separaten Monitor für 9 €/Monat</a>. Kläre vor dem Abo, welche Abfragen enthalten sind und wann du den ersten Bericht erhältst. Ein automatischer Versand ist noch nicht bestätigt.</p>
     </div>
   </div>
 </section>
@@ -323,7 +318,5 @@ footer a{color:var(--muted)}
 })();
 </script>
 <script defer src="/js/announce.js"></script>
-<script src="/js/checkout-config.js"></script>
-<script data-aban-monitor-js>(function(){var u=(window.ABAN_CHECKOUT&&window.ABAN_CHECKOUT.MONITOR_ABO_URL)||"";if(!u)return;var a=document.querySelectorAll("a[data-aban-monitor]");for(var i=0;i<a.length;i++){a[i].href=u;a[i].target="_blank";a[i].rel="noopener";}})();</script>
 </body>
 </html>
