@@ -6529,6 +6529,13 @@ function updVerkehr(dt){
       if(fg<=0)continue;
       var t9=Math.max(0,Math.min(1,(fg-7.5)/6));
       if(t9<_frei)_frei=t9;}
+    /* 🚶 FUSSGAENGER VOR DEM WAGEN (User 14.12.: «durch auto laufen?»). Die Wagen kannten nur einander; wer auf der
+       Strasse stand, wurde ueberrollt, ohne dass etwas geschah. Jetzt bremst der Wagen wie vor einem Vordermann:
+       Figur zu Fuss, hoechstens 14 m voraus, hoechstens 2,4 m neben der Fahrlinie; Halt bei 4,5 m (Wagenmitte). */
+    if(v._fx!==undefined&&!(fahren&&driveCar)&&v.mesh.visible){
+      var _dxp=_sp.x-v.mesh.position.x,_dzp=_sp.z-v.mesh.position.z;
+      var _alp=_dxp*v._fx+_dzp*v._fz,_qup=Math.abs(-_dxp*v._fz+_dzp*v._fx);
+      if(_alp>0&&_alp<14&&_qup<2.4){var _tp=Math.max(0,Math.min(1,(_alp-4.5)/6.5));if(_tp<_frei)_frei=_tp;}}
     v._bremst=_frei<0.85;
     v.pos+=rd*(v.speed||v.route.speed)*_frei*dt;
     /* 🛞 Rollen: gefahrener Weg durch Radradius — HIER, direkt nach dem Vorruecken.
@@ -6632,6 +6639,7 @@ function updVerkehr(dt){
       var GZ=_strGrenzen(v.route);
       px=GZ.mitte-rd*GZ.versatz;pz=v.pos;fz=rd;
       v.mesh.position.set(px,v.homeY,pz);v.mesh.rotation.y=rd>0?-Math.PI/2:Math.PI/2;}
+    v._fx=fx;v._fz=fz;   /* Fahrtrichtung dieses Bildes: der Spieler vor dem Wagen (siehe unten) und steerMove lesen sie */
     if(v.route.axis==="viertel"){
       var _nah=Math.hypot(px-_sp.x,pz-_sp.z)<300;
       if(v.mesh.visible!==_nah)v.mesh.visible=_nah;}
@@ -17568,6 +17576,15 @@ function steerVec(si){
 /* 🧱 WELT-KOLLISION (User: "wände sollten nicht durchlaufen können"): Rechteck-Ringe pro Gebaeude.
    Aussenwand blockiert, aber die Tueroeffnung (door: Achse+Mitte+Breite) laesst durch → begehbar bleibt begehbar.
    Reine Datenliste, keine Physik-Engine: guenstig auf dem Handy. */
+/* 🚗 Liegt der Punkt im Wagenkasten eines fahrenden Verkehrsautos? (halbe Laenge 2,5 m, halbe Breite 1,1 m mit
+   Figurenrand). Nur sichtbare Wagen; der selbst gefahrene zaehlt nicht. Gebraucht von steerMove. */
+function imVerkehrsAuto(x,z){
+  for(var i=0;i<verkehr.length;i++){var v=verkehr[i];
+    if(v===driveCar||v._fx===undefined||!v.mesh||!v.mesh.visible)continue;
+    var dx=x-v.mesh.position.x;if(dx>6||dx<-6)continue;
+    var dz=z-v.mesh.position.z;if(dz>6||dz<-6)continue;
+    if(Math.abs(dx*v._fx+dz*v._fz)<2.5&&Math.abs(-dx*v._fz+dz*v._fx)<1.1)return true;}
+  return false;}
 function steerMove(s9,sv,dt,sprint){
   var lx=-Math.sin(camA),lz=-Math.cos(camA),rx=-lz,rz=lx;
   var mx=(-sv.z)*lx+sv.x*rx,mz=(-sv.z)*lz+sv.x*rz;
@@ -17586,6 +17603,9 @@ function steerMove(s9,sv,dt,sprint){
   var cx1=cellX(s9.x),cy1=cellY(s9.z),cx2=cellX(nx),cy2=cellY(nz);
   if(cx2!==cx1&&inLot(cx1,cy1)&&inLot(cx2,cy1)&&edgeBlocked(cx1,cy1,cx2,cy1))nx=s9.x;
   if(cy2!==cy1&&inLot(cx1,cy1)&&inLot(cx1,cy2)&&edgeBlocked(cx1,cy1,cx1,cy2))nz=s9.z;
+  var _imAuto=imVerkehrsAuto(s9.x,s9.z);   /* steckt die Figur schon im Wagen (er rollte heran), darf sie hinaus */
+  if(!_imAuto&&imVerkehrsAuto(nx,s9.z))nx=s9.x;
+  if(!_imAuto&&imVerkehrsAuto(nx,nz))nz=s9.z;
   if(inSolid(nx,s9.z)||imWasser(nx,s9.z))nx=s9.x;  /* 🧱 Gebaeude-Waende: pro Achse pruefen → Entlanggleiten bleibt moeglich; 🌊 Ufer ebenso */
   if(inSolid(s9.x,nz)||imWasser(s9.x,nz))nz=s9.z;
   s9.x=nx;s9.z=nz;s9.rot=Math.atan2(mx,mz);s9.walkT=(s9.walkT||0)+dt*9*(sprint?1.5:1);}
