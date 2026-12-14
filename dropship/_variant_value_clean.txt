@@ -5028,3 +5028,6 @@ gid://shopify/Product/15452685271425	Ausführung	1
 gid://shopify/Product/15455759237505	Farbe	2
 gid://shopify/Product/15473084596609	Farbe	2
 gid://shopify/Product/15479419404673	Farbe	1
+gid://shopify/Product/15493060755841	Farbe	1
+gid://shopify/Product/15493975933313	Ausführung	1
+gid://shopify/Product/15495129006465	Farbe	27
