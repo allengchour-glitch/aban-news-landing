@@ -94,8 +94,8 @@ def main():
             print("KEIN ZIEL (nur melden):", h, st, "←", quelle)
             ohne_ziel += 1
             continue
-        c = gql('query($h:String!){collectionByIdentifier(identifier:{handle:$h}){id publishedOnCurrentPublication productsCount{count}}}', {"h": z}).get("collectionByIdentifier")
-        if not c or not c.get("publishedOnCurrentPublication") or c["productsCount"]["count"] < 5:
+        c = gql('query($h:String!){collectionByIdentifier(identifier:{handle:$h}){id onlineStoreUrl productsCount{count}}}', {"h": z}).get("collectionByIdentifier")
+        if not c or not c.get("onlineStoreUrl") or c["productsCount"]["count"] < 5:
             print("ZIEL UNBRAUCHBAR:", h, "→", z)
             ohne_ziel += 1
             continue

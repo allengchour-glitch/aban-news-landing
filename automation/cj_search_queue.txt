@@ -821,18 +821,18 @@
 #done search:felt christmas ornaments
 # 13.12.2026 Betreiber «elektronik cj grind und mehr auf webseite anzeigen» — Elektronik zuerst (keine Drohnen/Powerbanks: keine CH-Linie)
 #done search:wireless earbuds bluetooth
-search:bone conduction headphones
-search:open ear headphones
-search:bluetooth speaker portable
-search:mini projector portable
-search:smart watch fitness tracker
-search:wireless charging stand
-search:magnetic wireless charger
-search:usb c fast charger gan
-search:mechanical keyboard wireless
-search:wireless mouse silent
-search:gaming headset rgb
-search:gaming mouse pad rgb
+#done search:bone conduction headphones
+#ohne-treffer 2026-12-14 search:open ear headphones
+#done search:bluetooth speaker portable
+#done search:mini projector portable
+#ohne-treffer 2026-12-14 search:smart watch fitness tracker
+#ohne-treffer 2026-12-14 search:wireless charging stand
+#done search:magnetic wireless charger
+#ohne-treffer 2026-12-14 search:usb c fast charger gan
+#done search:mechanical keyboard wireless
+#done search:wireless mouse silent
+#done search:gaming headset rgb
+#ohne-treffer 2026-12-14 search:gaming mouse pad rgb
 search:webcam 1080p
 search:ring light selfie
 search:phone tripod stand bluetooth remote

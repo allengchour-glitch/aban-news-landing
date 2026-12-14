@@ -6634,3 +6634,4 @@ mibro-air-smartwatch-internationale-version-684032	gesetzt-3
 herren-automatikuhr-commando-pilot-093184	gesetzt-10
 a1-smartwatch-mit-bluetooth-und-kamera-341760	gesetzt-3
 six-pin-quarzuhr-fur-herren-840448	gesetzt-6
+dt35-smartwatch-mit-farbdisplay-bluetooth-021184	gesetzt-5
