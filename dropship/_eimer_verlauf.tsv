@@ -267,3 +267,4 @@
 2026-12-13T23:45:32Z	up224min	DAUERZUSTAND	min1998	med1999	max1999	von2000	frei	3Skripte	cj_fulfill_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
 2026-12-14T00:06:15Z	up245min	DAUERZUSTAND	min985	med1276	max1569	von2000	frei	4Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
 2026-12-14T00:29:47Z	up268min	DAUERZUSTAND	min271	med279	max281	von2000	TIEF	7Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_sku_import,mindest_stueckgewinn,textbild_fix,website_hygiene_runner	aufseher
+2026-12-14T00:50:31Z	up289min	DAUERZUSTAND	min1989	med1999	max1999	von2000	frei	6Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_sku_import,cj_verfuegbarkeit,mindest_stueckgewinn,website_hygiene_runner	aufseher
