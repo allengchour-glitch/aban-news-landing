@@ -33,6 +33,9 @@
 
 
 
+## 14.12.2026 · Outfit-Helfer: automatisch nachladen
+Betreiber «zu wenig Auswahl immer noch»: Regal lädt jetzt beim Scrollen selbst die nächste Seite (IntersectionObserver auf «Mehr anzeigen», Marke auto-mehr-1412). Gemessen vorher/nachher beim Öffnen 314 Artikel, nach «Mehr» 420, keine JS-Fehler. Sicherung theme_backup/assets__lx-outfit-filter.js.vor-auto-1412b.
+
 ## 2026-12-14 · 📌 Katzenhängematte als erstes Hero-Produkt gepinnt (Betreiber «ja pinnen»)
 Beleg (ShopifyQL 45 T): Rizinusöl-Wickel 5 Bestellungen/CHF 127, Faltbare Katzenhängematte 2/CHF 117 (CHF 58 je Bestellung), sonst Einzelverkäufe. `templates/index.json` (Live-Theme 214565814663) `home_hero_products`: `faltbare-katzenhangematte-mit-saugnapfen-639500` an Position 1 (jetzt 10 Pins = Limit des Schemas 10; Deckel 20 Karten bleibt: 10 Pins + 10 wechselnde). Sicherung `dropship/hero-produkte-2911/templates__index.json.vor-hammock-1412`, Rücklesen identisch, Kundensicht (Abruf über zweiten Ausgang): erste Karte = Hängematte (Seitentext gekürzt, nur zusammengefasst). Rizinusöl-Wickel NICHT gepinnt: der Betreiber hatte ihn am 29.11. ausdrücklich gestrichen («1 … denke nicht») und das Limit von 10 Pins ist erreicht → Rückfrage. Rückweg: Sicherungsdatei zurückspielen oder die Zeile entfernen.
 

@@ -1,0 +1,715 @@
+(() => {
+  'use strict';
+  if(window.LXOutfitFilters)return;
+  const norm=s=>String(s||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD')
+    .replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const colors=[
+    ['Schwarz','Noir','#272323','black noire'],
+    ['Weiss','Blanc','#fff','white blanche'],
+    ['Beige','Beige','#dfc5a8','beige'],
+    ['Braun','Brun','#825033','marron brown dunkelbraun hellbraun'],
+    ['Grau','Gris','#8e8d8d','gray grey grise anthrazit anthracite dunkelgrau hellgrau'],
+    ['Blau','Bleu','#406492','blue bleue dunkelblau hellblau marineblau marine navy nachtblau royalblau jeansblau'],
+    ['Grün','Vert','#61795a','green verte dunkelgrun hellgrun olivgrun'],
+    ['Rosa','Rose','#e79ca8','pink rose hellrosa altrosa'],
+    ['Rot','Rouge','#a53e39','red dunkelrot weinrot bordeaux'],
+    ['Gold','Doré','#c89e53','goldfarben goldfarbig doree golden or'],
+    ['Silber','Argenté','#c4c9d0','silberfarben silberfarbig argent argentee silver'],
+    ['Violett','Violet','#9277a7','lila mauve violet purple violette'],
+    ['Gelb','Jaune','#f3cb50','yellow'],
+    ['Orange','Orange','#dc793c','orange']
+  ];
+  function matchesColor(value,wanted){
+    const key=norm(wanted),have=norm(value);
+    if(!key||!have)return false;
+    if(key===have)return true;
+    for(const [de,fr,,other] of colors){
+      const words=[norm(de),norm(fr),...other.split(' ')];
+      if([norm(de),norm(fr),other.split(' ')[0]].includes(key))return have.split(' ').some(w=>words.includes(w));
+    }
+    return (' '+have+' ').includes(' '+key+' ');
+  }
+  const sizeKey=s=>norm(String(s||'').replace(/(\d)\s*[-–—]\s*(?=\d)/g,'$1 to ').replace(/(\d)[.,](?=\d)/g,'$1 dot ')).replace(/^(?:taille|gr|gr[oö]sse|size|t) /,'')
+    .replace(/\b(?:mois|monate|months)\b/,'mo').replace(/\b(?:ans|jahre|years)\b/,'yr')
+    .replace(/(\d)\s+(\d)/g,'$1/$2').replace(/\s/g,'').replace(/^([2-5])xl$/,(_,n)=>'x'.repeat(+n)+'l');
+  const keyOf=x=>/^(?:farbe[n]?|colour|color|couleur|farbton|farbenwahl|coloris|farbe variante|armbandfarbe|couleur du bracelet|colour name|color name)$/.test(norm(x))?'color':
+    /^(?:gr[oö]sse|groesse|size|taille|lange|lange in cm|longueur|length|pointure|schuhgrosse|schuhgroesse|ringgrosse|ring size|taille de bague|konfektionsgrosse|kindergr[oö]sse|alter|age|grossen|grosse cm|shoe size)$/.test(norm(x))?'size':'';
+  const cents=x=>Math.round(100*Number(String(x).replace(',','.')));
+  const active=f=>Boolean(f&&Object.values(f).some(Boolean));
+  const variantFilter=f=>Boolean(f&&(f.min||f.max||f.size||f.color));
+  function testOne(row,f){
+    const [id,price,src,title,values]=row;
+    if(!/^[1-9]\d*$/.test(id)||typeof id!=='string'||!Number.isSafeInteger(price)||price<=0||
+      !src||!title||typeof title!=='string'||!values)return false;
+    return (!f.min||price>=cents(f.min))&&(!f.max||price<=cents(f.max))&&
+      (!f.color||values.some(([k,v])=>keyOf(k)==='color'&&matchesColor(v,f.color)))&&
+      (!f.size||values.some(([k,v])=>keyOf(k)==='size'&&sizeKey(v)===sizeKey(f.size)));
+  }
+  // Only accept combinations found on a single saleable, pictured variant.
+  function refine(data,state,photo,guide=true){
+    const f=state.filter||{},variant=variantFilter(f);
+    const words=state.category!=='all'&&state.query?norm(state.query).split(' '):[];
+    let partial=Boolean(data.partial);
+    const items=[];
+    for(const row of data.items){
+      if(!words.every(w=>norm([row.title,row.handle].join(' ')).includes(w)))continue;
+      if(f.direct&&!row.direct)continue;
+      if(!variant){items.push(row);continue}
+      if(!row.direct){
+        if(!f.size&&!f.color&&!row.range&&(!f.min||row.price>=cents(f.min))&&(!f.max||row.price<=cents(f.max)))items.push(row);
+        continue;
+      }
+      if(!Array.isArray(row.picks)||!Array.isArray(row.keys)){partial=true;continue}
+      const allowed=[];
+      for(const pick of row.picks){
+        if(!Array.isArray(pick)||!Array.isArray(pick[4])){partial=true;continue}
+        const [id,price,img,title,values]=pick,src=photo(img);
+        const pairs=row.keys.map((k,i)=>[k,values[i]]);
+        if(testOne([id,price,src,title,pairs],f))allowed.push({id,price,src,title});
+      }
+      if(!allowed.length)continue;
+      allowed.sort((a,b)=>a.price-b.price);
+      const best=allowed[0];
+      items.push({...row,allowed,price:best.price,range:best.price<allowed.at(-1).price,src:best.src,match:best.title==='Default Title'?'':best.title});
+    }
+    if(variant&&['low','high'].includes(state.order))items.sort((a,b)=>(state.order==='low'?1:-1)*(a.price-b.price));
+    // Rank within the fetched page only. Keep explicit searches, filters and sort orders intact.
+    if(state.category==='all'&&!state.query&&state.order==='top'&&!active(f)){
+      const wear=/(?:^| )(?:[a-z]*(?:pullover|jacke|hose|armband|armbanduhr|hemd|parka|kleid|bluse|blazer|jeans|shirt|mantel|schal|halskette|creolen|ohrringe|stiefel|handtasche)|ring|sneakers?|hoodie|pull|chemise|blouse|pantalon|collier|bague|bracelet|montre|manteau|veste|robe|baskets|sac a main|boucles d oreilles)(?: |$)/;
+      const rank=r=>Number(wear.test(norm(r.title+' '+r.handle)));
+      items.sort((a,b)=>rank(b)-rank(a));
+    }
+    const relax=[];
+    if(guide&&!items.length&&data.items.length){
+      for(const key of ['color','size','min','max','direct']){
+        if(!f[key])continue;
+        const changed={...state,filter:{...f,[key]:''}};
+        const count=refine(data,changed,photo,false).items.length;
+        if(count)relax.push({key,count});
+      }
+    }
+    return {...data,items,partial,relax};
+  }
+  function matched(variants,row){
+    if(!row?.allowed)return variants;
+    return variants.filter(v=>row.allowed.some(a=>a.id===v.id&&a.price===v.price&&a.title===v.title&&a.src===v.src))
+      .sort((a,b)=>a.price-b.price);
+  }
+  // Append only new handles. Keep the selected variant constraints of each row.
+  function combine(first,last){
+    const seen=new Set(first.items.map(v=>v.handle));
+    const fresh=last.items.filter(v=>!seen.has(v.handle)&&seen.add(v.handle));
+    return {fresh,data:{...last,first:first.first||first.page,opening:false,skipped:first.skipped||last.skipped,items:first.items.concat(fresh)}};
+  }
+  function install({dlg,nodes,top,t,esc,visuals,get,run}){
+    const bar=dlg.querySelector('.ofs-find');
+    const icon=s=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="'+s+'"/></svg>';
+    const grid=icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z');
+    const sliders=icon('M3 7h3m4 0h11M3 17h10m4 0h4M6 5h4v4H6zM13 15h4v4h-4z');
+    const sort=icon('M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4');
+    const codes={"damen-mode":"d2","fur-ihn":"h0","schmuck":"s3","uhren":"s2","sub-taschen":"d5","sub-baby-kids":"k1","kinder-sets-outfits":"k2","babykleidung":"b1","herren-hosen":"h1","herren-poloshirts":"h2","herren-pullover-strick":"h0","herren-anzuege-sakkos":"h4","damen-hosen":"d3","damen-t-shirts":"d0","damen-tops":"d4","damen-blusen-hemden":"d2","damen-handtaschen":"d5","sub-ringe":"s5","sub-ohrringe":"s3","halsketten-alle":"s6","sub-armbaender":"s0","schmuck-herren-gruppe":"s1","schmuck-sets-gruppe":"s8"};
+    const expected={"d0":"locker-sitzendes-ramie-t-shirt-mit-fledermausa-624300","d2":"satin-bluse-mit-langen-armeln-605700","d3":"weite-anzughose-609100","d4":"schwarzes-vintage-puffarmel-t-shirt-607900","d5":"schwarze-ledertasche-mit-schultergurt-448512","h0":"herren-locker-sitzender-crewneck-pullover-632800","h1":"herren-cargo-hose-trail-multi-pocket-outdoor","h2":"polo-langarm-button-down-shirt-607400","h4":"herren-blazer-einfarbig-615200","k1":"kinderkleid-mit-stufenrock-628900","k2":"jungen-strickpullover-mit-hose-620900","b1":"baby-strick-zweiteiler-mit-langen-armeln-614000","s0":"minimalistisches-armband-fur-damen-618200","s1":"herren-lederarmband-mit-geometrischem-muster-617300","s2":"quarz-armbanduhr-schwarz-11-mm-gehausedicke-624100","s3":"creolen-ohrhanger-cascade-mit-tropfen-gold","s5":"ring-mit-bunten-rechteckigen-strasssteinen-925-602300","s6":"achat-elefanten-halskette-606800","s8":"geometrisches-schmuck-set-4-teilig-607400"};
+    function imageFor(h){
+      const key=codes[h],image=key&&visuals?.get(key);
+      return image&&image.handle===expected[key]?image.src:'';
+    }
+    const pic=h=>{
+      const src=imageFor(h);
+      return src?'<img class="ofm-thumb" width="96" height="96" loading="lazy" src="'+esc(src)+'" alt="">':'';
+    };
+    for(const b of bar.querySelectorAll('[data-category]')){
+      const html=pic(b.dataset.category);
+      if(html){b.classList.add('ofm-chip');b.insertAdjacentHTML('afterbegin',html)}
+    }
+    dlg.addEventListener('error',e=>{
+      const img=e.target;
+      if(!img.classList?.contains('ofm-thumb'))return;
+      img.closest('button')?.classList.remove('ofm-chip');
+      img.remove();
+    },true);
+    const dense=document.createElement('button');
+    dense.type='button';dense.dataset.shop='dense';
+    dense.setAttribute('aria-label',t('Kompakte Ansicht','Vue compacte'));
+    dense.title=dense.getAttribute('aria-label');
+    dense.setAttribute('aria-pressed','false');
+    dense.innerHTML=icon('M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z');
+    dlg.querySelector('[data-shop=close]').before(dense);
+    function compact(){
+      const list=dlg.querySelector('.ofs-results');
+      const edge=list.getBoundingClientRect().top;
+      const start=[...list.querySelectorAll('.ofs-grid > *')].find(n=>n.getBoundingClientRect().bottom>edge+8);
+      const follow=start&&start.getBoundingClientRect().top<edge;
+      dense.setAttribute('aria-pressed',String(dlg.classList.toggle('ofm-dense')));
+      if(follow)list.scrollTop+=start.getBoundingClientRect().top-edge;
+    }
+    function note(s){
+      const status=dlg.querySelector('.ofm-progress');
+      if(status)status.textContent=s;
+      const more=dlg.querySelector('[data-shop=more]');
+      if(more)more.disabled=dlg.querySelector('.ofs-results').getAttribute('aria-busy')==='true';
+    }
+    function pager(data){
+      const {pages:n,page,cursorMode}=data;
+      const next=page<n?'<button type="button" data-shop="more">'+t('Mehr anzeigen','Afficher la suite')+
+        ' <span aria-hidden="true">＋</span></button>':'';
+      const jump=!cursorMode&&n>3?'<div class="ofm-jump"><label>'+t('Seite','Page')+' <input data-page-no type="number" inputmode="numeric" min="1" step="1" max="'+n+'" value="'+page+'" required> / '+n+
+        '</label><button type="button" data-shop="jump">'+t('Anzeigen','Afficher')+'</button></div>':'';
+      return '<div class="ofm-progress" role="status"></div>'+next+jump;
+    }
+    const title=t('Kategorien','Catégories'),ft=t('Filter','Filtres'),all=t('Alle Artikel','Tout le catalogue');
+    const orders=[['top',t('Empfohlen','Sélection')],['new',t('Neuheiten','Nouveautés')],['low',t('Preis aufsteigend','Prix croissant')],['high',t('Preis absteigend','Prix décroissant')],['az','A – Z'],['za','Z – A']];
+    const tools=document.createElement('div');
+    tools.className='ofx-tools';
+    bar.append(tools);
+    const menu=nodes.size?'<button type="button" data-shop="sections" aria-haspopup="dialog">'+grid+title+'</button>':'';
+    tools.innerHTML='<div class="ofx-line">'+menu+'<button type="button" data-shop="filters" aria-haspopup="dialog">'+sliders+'<span>'+ft+'</span></button>'+
+      '<label>'+sort+'<span>'+t('Sortieren','Trier')+'</span><select data-shop="order" aria-label="'+t('Sortieren','Trier')+'"></select></label></div><div class="ofx-tags"></div>';
+    const labelOf=key=>nodes.get(key)?.label||all;
+    function update(){
+      const state=get(),f=state.filter||{},n=Object.values(f).filter(Boolean).length;
+      const b=tools.querySelector('[data-shop=filters]');
+      b.querySelector('span').textContent=ft+(n?' · '+n:'');
+      b.classList.toggle('ofx-on',n>0);
+      const order=tools.querySelector('select');
+      const limited=state.query&&state.category==='all';
+      order.innerHTML=orders.filter(([k])=>!limited||['top','low','high'].includes(k)).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+      order.value=state.order;order.parentElement.classList.toggle('ofx-on',state.order!=='top');
+      const tags=[];
+      const tag=(key,s)=>tags.push('<button type="button" data-drop="'+key+'" aria-label="'+esc(t('Entfernen: ','Retirer : ')+s)+'">'+esc(s)+'<span aria-hidden="true">×</span></button>');
+      if(state.route){
+        const par=nodes.get(state.route)?.parent;
+        tag('cat',par?labelOf(par)+' · '+labelOf(state.route):labelOf(state.route));
+      }
+      if(state.query)tag('term','«'+state.query+'»');
+      if(f.min)tag('min',t('ab ','dès ')+'CHF '+f.min);
+      if(f.max)tag('max',t('bis ','jusqu’à ')+'CHF '+f.max);
+      if(f.color)tag('color',f.color);
+      if(f.size)tag('size',t('Gr. ','T. ')+f.size);
+      if(f.direct)tag('direct',t('Im Mixer','Dans la tenue'));
+      if(state.order!=='top')tag('order',orders.find(r=>r[0]===state.order)[1]);
+      const holder=tools.querySelector('.ofx-tags');
+      holder.innerHTML=(tags.length>1?'<button type="button" data-drop="all">'+t('Alles löschen','Effacer tout')+'</button>':'')+tags.join('');
+      holder.hidden=!tags.length;
+    }
+    function panel(cls,name,source){
+      const d=document.createElement('dialog');
+      d.className='ofx-modal '+cls;
+      d.setAttribute('aria-label',name);
+      d.innerHTML='<div class="ofx-title"><h3>'+esc(name)+'</h3><button type="button" aria-label="'+t('Schliessen','Fermer')+'" autofocus>×</button></div>';
+      d.querySelector('button').onclick=()=>d.close();
+      d.addEventListener('close',()=>{d.remove();if(dlg.open&&!bar.hidden)source.focus({preventScroll:true})},{once:true});
+      d.onclick=e=>e.stopPropagation();
+      dlg.append(d);
+      return d;
+    }
+    function sections(source){
+      const d=panel('ofs-sections',title,source);
+      const paths=new Map(),distinct=new Map();
+      for(const [key,node] of nodes){
+        const parent=paths.get(node.parent)||'';
+        const full=(parent?parent+' · ':'')+node.label;
+        paths.set(key,full);
+        if(!distinct.has(node.h))distinct.set(node.h,{...node,parentName:parent,terms:norm(full+' '+node.h)});
+      }
+      d.insertAdjacentHTML('beforeend','<div class="ofx-search"><input type="search" maxlength="70" autocomplete="off" aria-label="'+title+'" placeholder="'+t('z. B. Ringe, Hemden, Sneaker','p. ex. bagues, chemises, baskets')+'"></div><div class="ofx-body"><p role="status"></p><div class="ofx-tree"></div></div>');
+      const q=d.querySelector('input'),tree=d.querySelector('.ofx-tree'),status=d.querySelector('p');
+      let key=get().route,limit=24;
+      const item=(k,s,parent,more,hero=false)=>'<div'+(hero?' class="ofm-card"':'')+'><button type="button" data-pick="'+esc(k)+'">'+(parent!==null?pic(nodes.get(k)?.h):'')+'<span>'+esc(s)+(parent?'<small>'+esc(parent)+'</small>':'')+'</span></button>'+
+        (more?'<button type="button" data-sub="'+esc(k)+'" aria-label="'+esc(more+' '+t('Unterkategorien von ','Sous-catégories de ')+s)+'">' +icon('M4 4v12a2 2 0 0 0 2 2h4M4 6h6M14 3h7v6h-7zM14 15h7v6h-7z')+more+' ›</button>':'')+'</div>';
+      function render(extend=false){
+        const term=norm(q.value);
+        let rows='';
+        if(term){
+          const words=term.split(' '),score=r=>norm(r.label).startsWith(term)?0:norm(r.label).includes(term)?1:2;
+          const hits=[...distinct.values()].filter(r=>words.every(w=>r.terms.includes(w))).sort((a,b)=>score(a)-score(b));
+          status.textContent=hits.length+' '+t('Kategorien im Menü','catégories du menu');
+          rows=hits.slice(0,limit).map(n=>item(n.key,n.label,n.parentName,n.kids.length)).join('');
+          if(hits.length>limit)rows+='<button type="button" data-more>'+t('Weitere anzeigen','Afficher la suite')+'</button>';
+          if(!hits.length)rows='<button type="button" data-global>'+t('Als Produkt suchen','Chercher un produit')+'</button>';
+        }else{
+          const current=nodes.get(key);
+          status.textContent=current?paths.get(key):distinct.size+' '+t('Kategorien durchsuchen','catégories à explorer');
+          rows=current?'<button type="button" data-sub="'+esc(current.parent)+'">‹ '+esc(nodes.get(current.parent)?.label||title)+'</button>'+item(key,t('Alle in ','Tout dans ')+current.label,null):item('',all);
+          const children=current?current.kids:top;
+          const photos=children.filter(k=>imageFor(nodes.get(k).h));
+          const row=(k,hero)=>{const n=nodes.get(k);return item(k,n.label,'',n.kids.length,hero)};
+          if(photos.length>=2)rows+='<section class="ofm-tiles">'+photos.map(k=>row(k,true)).join('')+'</section>';
+          rows+=children.filter(k=>photos.length<2||!photos.includes(k)).map(k=>row(k,false)).join('');
+        }
+        tree.innerHTML=rows;
+        if(!extend)tree.parentElement.scrollTop=0;
+      }
+      q.oninput=()=>{limit=24;render()};
+      tree.onclick=e=>{
+        const b=e.target.closest('button');if(!b)return;
+        if(b.hasAttribute('data-more')){
+          const n=limit;limit+=24;render(true);tree.querySelectorAll('[data-pick]')[n]?.focus();return;
+        }
+        if(b.hasAttribute('data-sub')){
+          key=b.dataset.sub;q.value='';render();tree.querySelector('button')?.focus({preventScroll:true});return;
+        }
+        d.close();
+        if(b.hasAttribute('data-global'))run({route:'',category:'all',query:q.value.trim(),order:'top'});
+        else run({route:b.dataset.pick,category:nodes.get(b.dataset.pick)?.h||'all',query:'',order:'top'});
+      };
+      render();d.showModal();
+    }
+    function filters(source){
+      const d=panel('ofs-filter',ft,source),values={...get().filter};
+      const amount=(key,name)=>'<label>'+name+'<input type="text" inputmode="decimal" data-filter="'+key+'" maxlength="10" placeholder="CHF"></label>';
+      const badge=(k,v,label,hex)=>'<button type="button" data-value="'+esc(v)+'" data-for="'+k+'" aria-pressed="false"'+(hex?' aria-label="'+esc(v)+'" title="'+esc(v)+'"':'')+'>'+
+        (hex?'<i style="background:'+hex+'"></i>':esc(label))+'</button>';
+      const free=(k,name,hint)=>'<label class="ofx-field">'+name+'<input type="text" data-filter="'+k+'" autocomplete="off" placeholder="'+hint+'" maxlength="36"></label>';
+      const price=t('Preis pro Artikel','Prix par article');
+      d.insertAdjacentHTML('beforeend','<form><div class="ofx-body">'+
+        '<fieldset><legend>'+price+' · CHF</legend><div class="ofx-price">'+amount('min',t('Von','Min.'))+amount('max',t('Bis','Max.'))+'</div>'+
+        '<div class="ofx-pills">'+[25,50,75,100].map(x=>badge('max',String(x),t('Bis ','Max. ')+x)).join('')+'</div></fieldset>'+
+        '<fieldset>'+free('color',t('Farbe','Couleur'),t('z. B. Marine','p. ex. marine'))+
+        '<div class="ofx-palette">'+colors.map(([de,fr,hex])=>badge('color',t(de,fr),'',hex)).join('')+'</div></fieldset>'+
+        '<fieldset>'+free('size',t('Grösse oder Länge','Taille ou longueur'),t('z. B. 38, M, 21 cm','p. ex. 38, M, 21 cm'))+
+        '<div class="ofx-pills">'+['XS','S','M','L','XL','XXL','3XL'].map(x=>badge('size',x,x)).join('')+'</div></fieldset>'+
+        '<label class="ofx-check"><input type="checkbox" data-filter="direct">'+t('Nur direkt kombinierbare Artikel','Articles à combiner directement')+'</label>'+
+        '<p>'+t('Preis, Farbe und Grösse müssen zur selben verfügbaren Variante passen. Wir prüfen die Auswahl seitenweise.','Prix, couleur et taille doivent correspondre à la même variante disponible. Vérification page par page.')+'</p></div>'+
+        '<div class="ofx-bottom"><p role="alert" hidden></p><button type="button" data-shop="filter-clear">'+t('Zurücksetzen','Réinitialiser')+'</button><button type="submit" data-shop="filter-apply">'+t('Anwenden','Appliquer')+'</button></div></form>');
+      const form=d.querySelector('form'),error=d.querySelector('[role=alert]'),input=k=>form.querySelector('[data-filter="'+k+'"]');
+      const each=['min','max','color','size'];
+      function light(){
+        error.hidden=true;
+        for(const b of form.querySelectorAll('[data-for]')){
+          const k=b.dataset.for,v=input(k).value.trim();
+          b.setAttribute('aria-pressed',String(k==='color'?matchesColor(v,b.dataset.value):norm(b.dataset.value)===norm(v)));
+        }
+      }
+      function fill(f){
+        for(const k of each)input(k).value=f[k]||'';
+        input('direct').checked=Boolean(f.direct);light();
+      }
+      fill(values);
+      form.oninput=light;
+      form.onclick=e=>{
+        const b=e.target.closest('button');if(!b)return;
+        if(b.dataset.shop==='filter-clear'){fill({});return}
+        if(!b.dataset.for)return;
+        const field=input(b.dataset.for);
+        field.value=b.getAttribute('aria-pressed')==='true'?'':b.dataset.value;
+        light();
+      };
+      function invalid(k,msg){
+        error.textContent=msg;error.hidden=false;input(k).focus();
+      }
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const f={direct:input('direct').checked};
+        for(const k of each)f[k]=input(k).value.trim();
+        for(const k of ['min','max'])if(f[k]&&!/^\d{1,6}(?:[.,]\d{1,2})?$/.test(f[k]))
+          return invalid(k,t('Bitte einen CHF-Betrag eingeben.','Saisissez un montant en CHF.'));
+        if(f.max&&(cents(f.max)<cents(f.min)||!cents(f.max)))return invalid('max',t('Die Obergrenze ist zu tief.','Le maximum est trop bas.'));
+        for(const k of ['color','size'])if(f[k]&&!norm(f[k]))return invalid(k,t('Bitte Buchstaben oder Zahlen eingeben.','Saisissez des lettres ou des chiffres.'));
+        d.close();run({filter:f});
+      };
+      d.showModal();
+    }
+    tools.onclick=e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.shop==='sections')sections(b);
+      else if(b.dataset.shop==='filters')filters(b);
+      else if(b.dataset.drop){
+        const k=b.dataset.drop;
+        if(k==='all')run({filter:{},category:'all',route:'',order:'top',query:''});
+        else if(k==='cat')run({category:'all',route:'',order:'top'});
+        else if(k==='term')run({query:''});
+        else if(k==='order')run({order:'top'});
+        else run({filter:{...get().filter,[k]:''}});
+      }
+    };
+    return {update,compact,note,pager};
+  }
+  function gallery({dlg,variants,select,esc,t,money,label,refresh,option,start}){
+    const root=select.closest('.ofs-detail'), box=root?.querySelector('.ofs-pic');
+    if(!box||!variants.length||box.querySelector('[data-shop=zoom]'))return;
+    const query=root.querySelector('[data-shop=filter]'), title=root.querySelector('h3').textContent;
+    const icon=d=>'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+    const plus=icon('M11 4a7 7 0 1 0 .01 0M16 16l5 5M8 11h6m-3-3v6');
+    const minus=icon('M11 4a7 7 0 1 0 .01 0M16 16l5 5M8 11h6');
+    const enlarge=t('Bild vergrössern','Agrandir la photo'), back=t('Schliessen','Fermer');
+    const trigger=document.createElement('button');
+    trigger.type='button';trigger.dataset.shop='zoom';
+    trigger.setAttribute('aria-haspopup','dialog');
+    box.append(trigger);
+    const reset=document.createElement('button');
+    reset.type='button';reset.dataset.shop='all-variants';reset.hidden=true;
+    reset.textContent=t('Alle Varianten','Toutes les variantes');
+    select.parentElement.after(reset);
+    // The supplied variants already obey the catalogue filters. The text field can narrow this set further.
+    let allowed=variants;
+    const groupRows=()=>{
+      const byImage=new Map();
+      for(const v of allowed){
+        if(!byImage.has(v.src))byImage.set(v.src,[]);
+        byImage.get(v.src).push(v);
+      }
+      return [...byImage.values()];
+    };
+    function hint(){
+      const n=groupRows().length;
+      trigger.disabled=!n;
+      trigger.setAttribute('aria-label',enlarge+' · '+title);
+      trigger.innerHTML='<span>'+plus+(n>1?'<b>'+n+' '+t('Bilder','photos')+'</b>':'')+'</span>';
+    }
+    function options(rows,id){
+      select.innerHTML=(rows.length>1?option('',start):'')+rows.map(v=>option(v.id,label(v)+' · '+money(v.price))).join('');
+      select.value=id;select.disabled=false;
+      reset.hidden=rows.length===allowed.length;
+      refresh();
+    }
+    reset.onclick=()=>{options(allowed,select.value);select.focus()};
+    // The original input handler rebuilds select.options first. Never reintroduce excluded options.
+    query?.addEventListener('input',()=>{
+      const ids=new Set([...select.options].map(o=>o.value));
+      allowed=variants.filter(v=>ids.has(v.id));
+      reset.hidden=true;hint();
+    });
+    hint();
+    trigger.onclick=()=>{
+      if(!dlg.open||!root.isConnected||dlg.querySelector('.ofp-view')||!allowed.length)return;
+      const sets=groupRows(), active=select.value||select.options[1]?.value;
+      let pos=Math.max(0,sets.findIndex(group=>group.some(v=>v.id===active)));
+      let zoomed=false, press=null;
+      const pane=document.createElement('dialog');
+      pane.className='ofp-view';
+      pane.setAttribute('aria-label',t('Produktbilder','Photos du produit')+' · '+title);
+      const btn=(key,name,content,extra='')=>'<button type="button" data-photo="'+key+'" aria-label="'+esc(name)+'" '+extra+'>'+content+'</button>';
+      pane.innerHTML='<div class="ofp-top"><h3>'+esc(title)+'</h3>'+
+        btn('zoom',enlarge,plus,'aria-pressed="false" disabled')+
+        btn('close',back,icon('M6 6l12 12M18 6L6 18'),'autofocus')+'</div>'+
+        '<div class="ofp-stage"><div class="ofp-pan" tabindex="0" role="group" aria-label="'+esc(title)+'"></div><span class="ofp-loading" role="status"></span></div>'+
+        '<div class="ofp-strip"'+(sets.length===1?' hidden':'')+'>'+
+        btn('prev',t('Vorheriges Bild','Photo précédente'),icon('M15 5l-7 7 7 7'))+
+        '<div class="ofp-rail">'+sets.map(([v],i)=>btn('jump',t('Bild ','Photo ')+(i+1)+' / '+sets.length,
+          '<img loading="lazy" alt="" src="'+esc(v.src)+'" width="46" height="46">','data-index="'+i+'"')).join('')+'</div>'+
+        btn('next',t('Nächstes Bild','Photo suivante'),icon('M9 5l7 7-7 7'))+'</div>'+
+        '<div class="ofp-bottom"><div class="ofp-info" aria-live="polite" aria-atomic="true"></div>'+
+        '<button type="button" data-photo="use" disabled></button></div>';
+      const get=q=>pane.querySelector(q), action=k=>get('[data-photo="'+k+'"]');
+      const pan=get('.ofp-pan'), rail=get('.ofp-rail'), loading=get('.ofp-loading');
+      const use=action('use'), zoom=action('zoom');
+      function magnify(large){
+        zoomed=large;pan.classList.toggle('ofp-big',large);
+        zoom.setAttribute('aria-label',large?t('Verkleinern','Réduire'):enlarge);
+        zoom.setAttribute('aria-pressed',String(large));zoom.innerHTML=large?minus:plus;
+        pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2;
+        pan.scrollTop=(pan.scrollHeight-pan.clientHeight)/2;
+      }
+      function show(index){
+        pos=(index+sets.length)%sets.length;
+        const rows=sets[pos],first=rows[0],multi=rows.length>1;
+        const prices=rows.map(v=>v.price),min=Math.min(...prices);
+        const price=(Math.max(...prices)>min?t('ab ','dès '):'')+money(min);
+        const detail=multi?rows.length+t(' Varianten zu diesem Bild',' variantes pour cette photo'):label(first);
+        const count=(pos+1)+' / '+sets.length;
+        get('.ofp-info').innerHTML='<div><small>'+count+'</small><strong>'+esc(price)+'</strong></div><p>'+esc(detail)+'</p>';
+        use.textContent=multi?t('Variante wählen','Choisir une variante'):t('Variante übernehmen','Choisir cette variante');
+        zoom.disabled=use.disabled=true;
+        loading.hidden=false;loading.textContent=t('Bild lädt …','Chargement …');
+        const img=new Image();
+        img.draggable=false;img.alt=title+' · '+detail;
+        img.onload=()=>{
+          if(!img.isConnected||img!==pan.firstChild||!img.naturalWidth)return;
+          loading.hidden=true;zoom.disabled=use.disabled=false;
+        };
+        img.onerror=()=>{
+          if(img!==pan.firstChild)return;
+          img.hidden=true;loading.textContent=t('Foto nicht verfügbar','Photo indisponible');
+        };
+        pan.replaceChildren(img);magnify(false);img.src=first.src;
+        for(const [i,tile] of [...rail.children].entries())tile.setAttribute('aria-pressed',String(i===pos));
+        const current=rail.children[pos];
+        rail.scrollLeft=current.offsetLeft-(rail.clientWidth-current.offsetWidth)/2;
+      }
+      pane.addEventListener('click',event=>{
+        event.stopPropagation();
+        const b=event.target.closest('button');
+        if(!b||b.disabled)return;
+        switch(b.dataset.photo){
+          case 'next':show(pos+1);break;
+          case 'prev':show(pos-1);break;
+          case 'jump':show(Number(b.dataset.index));break;
+          case 'zoom':magnify(!zoomed);break;
+          case 'close':pane.close();break;
+          case 'use':{
+            const rows=sets[pos];
+            if(!dlg.open||!root.isConnected||rows.some(v=>!allowed.includes(v)))return;
+            options(rows.length===1?allowed:rows,rows.length===1?rows[0].id:'');
+            pane.close(rows.length>1?'choose':'picked');break;
+          }
+        }
+      });
+      pane.addEventListener('keydown',e=>{
+        if(zoomed||sets.length<2||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+        e.preventDefault();e.stopPropagation();show(pos+(e.key==='ArrowRight'?1:-1));
+      });
+      pan.addEventListener('pointerdown',e=>{
+        press=e.isPrimary&&!zoomed?{x:e.clientX,y:e.clientY,id:e.pointerId}:null;
+        if(press)pan.setPointerCapture(e.pointerId);
+      });
+      pan.addEventListener('pointercancel',()=>{press=null});
+      pan.addEventListener('pointerup',e=>{
+        const origin=press;press=null;
+        if(!origin||origin.id!==e.pointerId||sets.length<2||zoomed)return;
+        const dx=e.clientX-origin.x,dy=e.clientY-origin.y;
+        if(Math.abs(dx)>Math.max(44,Math.abs(dy)*1.5))show(pos+(dx<0?1:-1));
+      });
+      pane.addEventListener('close',()=>{
+        pane.remove();
+        if(!dlg.open||!root.isConnected)return;
+        if(pane.returnValue==='choose')select.focus();
+        else trigger.focus({preventScroll:true});
+      },{once:true});
+      dlg.append(pane);pane.showModal();show(pos);
+    };
+  }
+
+  // One collection page per explicit choice. Only a fresh product detail can enter a look.
+  function shelf({dlg,grid,group,adult,baby,t,esc,fmt,available,embeddedHandles,fetchRows,choose}){
+    const sets={
+      dt:[['damen-blusen-hemden','Blusen','Blouses'],['damen-t-shirts','T-Shirts','T-shirts'],['damen-pullover','Pullover','Pulls'],['damen-tops','Tops','Tops'],['damen-strickjacken','Strickjacken','Gilets'],['damen-hoodies-sweatshirts','Hoodies','Sweats'],['damen-jacken-maentel','Jacken','Vestes']],
+      ht:[['herren-hemden','Hemden','Chemises'],['herren-poloshirts','Polos','Polos'],['herren-pullover-strick','Pullover','Pulls'],['herren-t-shirts','T-Shirts','T-shirts'],['herren-hoodies-sweatshirts','Hoodies','Sweats'],['herren-jacken-maentel','Jacken','Vestes'],['herren-anzuege-sakkos','Sakkos','Vestons']],
+      db:[['damen-hosen','Hosen','Pantalons'],['damen-jeans','Jeans','Jeans'],['damen-shorts','Shorts','Shorts']],
+      hb:[['herren-hosen','Hosen','Pantalons'],['herren-jeans','Jeans','Jeans'],['herren-shorts','Shorts','Shorts']],
+      kids:[['kinder-sets-outfits','Kinder-Sets','Ensembles'],['kinder-oberteile-kleider-hosen','Kleidung','Vêtements']],
+      baby:[['kinder-baby-sets','Baby-Sets','Ensembles bébé'],['kinder-baby-strampler-bodys','Bodys','Bodies'],['kinder-baby-kleider-oberteile','Kleidung','Vêtements']],
+      small:[['kinder-lauflernschuhe','Babyschuhe','Chaussures bébé']],
+      junior:[['kinder-accessoires','Accessoires','Accessoires'],['kinderschuhe','Schuhe','Chaussures'],['kinder-sneaker','Sneaker','Baskets']],
+      jewels:[['sub-ringe','Ringe','Bagues'],['halsketten-alle','Ketten','Colliers'],['sub-armbaender','Armbänder','Bracelets'],['sub-ohrringe','Ohrringe','Boucles'],['schmuck-sets','Schmucksets','Parures'],['uhren','Uhren','Montres'],['sub-taschen','Taschen','Sacs'],['schuhe','Schuhe','Chaussures']]
+    };
+    const j=['schmuck','Schmuck','Bijoux'];
+    sets.dx=[j,['uhren-damen','Damenuhren','Montres femme'],['damen-handtaschen','Handtaschen','Sacs à main'],...sets.jewels];
+    sets.hx=[['herrenarmbaender','Herrenarmbänder','Bracelets homme'],['uhren-herren','Herrenuhren','Montres homme'],j,...sets.jewels];
+    sets.ht.push(['herren-westen','Westen','Gilets']);
+    sets.kids.push(['kinder-nachtwaesche-bademode','Nacht- & Bademode','Nuit et bain'],['kinder-familien-looks','Familienlooks','En famille']);
+    sets.db.push(['damen-roecke','Röcke','Jupes']);
+    sets.junior.push(['kinder-stiefel','Stiefel','Bottes'],['kinder-sandalen','Sandalen','Sandales']);
+    sets.dx.push(['damen-umhaengetaschen','Umhängetaschen','Sacs bandoulière']);
+    sets.hx.push(['herren-umhaengetaschen','Umhängetaschen','Sacs bandoulière']);
+    const watches=[['smartwatches','Smartwatches','Montres connectées'],['chronographen-automatik','Chronographen','Chronographes'],['holzuhren','Holzuhren','Montres en bois'],['uhrenarmbaender','Uhrenarmbänder','Bracelets de montre']];
+    sets.dx.push(['damen-haarschmuck','Haarschmuck','Bijoux de cheveux'],['damen-sonnenbrillen','Sonnenbrillen','Lunettes de soleil'],['damen-guertel','Gürtel','Ceintures'],['damen-schals-tuecher','Schals','Écharpes'],['damen-kopfbedeckung','Kopfbedeckung','Chapeaux'],['damen-handschuhe','Handschuhe','Gants'],['damen-schuhe','Damenschuhe','Chaussures femme'],['broschen-pins','Broschen','Broches'],['koerper-fussschmuck','Fussschmuck','Bijoux de cheville'],...watches);
+    sets.hx.push(['herrenringe','Herrenringe','Bagues homme'],['herren-sonnenbrillen','Sonnenbrillen','Lunettes de soleil'],['herren-guertel','Gürtel','Ceintures'],['herren-kopfbedeckung','Kopfbedeckung','Chapeaux'],['herren-handschuhe','Handschuhe','Gants'],['herren-schuhe','Herrenschuhe','Chaussures homme'],...watches);
+    // slots-mehr-1412 (Maximum): je Platz ALLE Kleidungs-, Schuh-, Taschen-, Schmuck- und Uhren-Kollektionen des Hauptmenüs (Betreiber «mehr bitte auf maximum»)
+    const MAXD=[["damen-kleider","Kleider","Robes"],["damen-kleider","Kleider nach L\u00e4nge & Schnitt","Kleider nach L\u00e4nge & Schnitt"],["damen-kleider","Kleider nach Anlass & Saison","Kleider nach Anlass & Saison"],["damen-kleider","Kleider nach Material & Muster","Kleider nach Material & Muster"],["damen-t-shirts","T-Shirts & Langarmshirts","T-shirts"],["damen-tops","Tops & Oberteile","Tops & Oberteile"],["damen-blusen-hemden","Blusen & Hemden","Chemisiers"],["damen-pullover","Pullover & Strick","Pulls"],["damen-strickjacken","Strickjacken & Cardigans","Strickjacken & Cardigans"],["damen-hoodies-sweatshirts","Hoodies & Sweatshirts","Hoodies & Sweatshirts"],["damen-hosen","Hosen","Pantalons"],["damen-jeans","Jeans","Jeans"],["damen-shorts","Shorts","Shorts"],["damen-roecke","R\u00f6cke","Jupes"],["damen-jumpsuits","Jumpsuits & Overalls","Jumpsuits & Overalls"],["damen-jacken-maentel","Jacken & M\u00e4ntel","Vestes et manteaux"],["damen-sets","Zweiteiler & Sets","Zweiteiler & Sets"],["damen-sportbekleidung","Sportbekleidung","Sport"],["damen-bademode","Bademode","Maillots"],["damen-dessous","Dessous & Unterw\u00e4sche","Dessous & Unterw\u00e4sche"],["damen-nachtwaesche","Nachtw\u00e4sche & Loungewear","Nachtw\u00e4sche & Loungewear"],["damen-umstandsmode","Umstandsmode","Umstandsmode"],["partnerlook-paare","Partnerlook & Paar-Outfits","Partnerlook & Paar-Outfits"],["damen-guertel","G\u00fcrtel","Ceintures"],["damen-kopfbedeckung","M\u00fctzen, H\u00fcte & Caps","M\u00fctzen, H\u00fcte & Caps"],["damen-sturmhauben-gesichtsmasken","Sturmhauben & Gesichtsmasken","Sturmhauben & Gesichtsmasken"],["damen-schals-tuecher","Schals & T\u00fccher","\u00c9charpes"],["damen-handschuhe","Handschuhe","Gants"],["damen-sonnenbrillen","Sonnenbrillen","Lunettes de soleil"],["damen-haarschmuck","Haarschmuck","Haarschmuck"],["damen-schuhe","Schuhe","Chaussures"],["damen-schuhe","Damenschuhe","Damenschuhe"],["sneaker-sportschuhe","Sportschuhe","Sportschuhe"],["damen-handtaschen","Handtaschen","Handtaschen"],["damen-umhaengetaschen","Umh\u00e4nge- & Schultertaschen","Umh\u00e4nge- & Schultertaschen"],["damen-shopper","Shopper & Tragetaschen","Shopper & Tragetaschen"],["damen-reisetaschen","Reise- & Sporttaschen","Reise- & Sporttaschen"],["damen-weitere-taschen","Weitere Taschen & Rucks\u00e4cke","Weitere Taschen & Rucks\u00e4cke"],["damen-geldboersen","Geldb\u00f6rsen & Portemonnaies","Geldb\u00f6rsen & Portemonnaies"],["damen-kartenetuis","Kartenetuis & Kartenhalter","Kartenetuis & Kartenhalter"],["sub-ringe","Ringe","Bagues"],["sub-ohrringe","Ohrringe","Boucles"],["halsketten-alle","Halsketten & Anh\u00e4nger","Colliers"],["sub-armbaender","Armb\u00e4nder & Armreifen","Bracelets"],["uhren-damen","Damenuhren","Damenuhren"]],MAXH=[["herren-hemden","Hemden","Chemises"],["herren-t-shirts","T-Shirts & Shirts","T-Shirts & Shirts"],["herren-poloshirts","Poloshirts","Poloshirts"],["herren-pullover-strick","Pullover & Strick","Pulls"],["herren-hoodies-sweatshirts","Hoodies & Sweatshirts","Hoodies & Sweatshirts"],["herren-jacken-maentel","Jacken & M\u00e4ntel","Vestes et manteaux"],["herren-westen","Westen","Gilets"],["herren-anzuege-sakkos","Anz\u00fcge & Sakkos","Anz\u00fcge & Sakkos"],["herren-hosen","Hosen","Pantalons"],["herren-jeans","Jeans","Jeans"],["herren-shorts","Shorts","Shorts"],["herren-overalls","Overalls & Jumpsuits","Overalls & Jumpsuits"],["herren-sets","Sets & Zweiteiler","Sets & Zweiteiler"],["herren-sportbekleidung","Sportbekleidung","Sport"],["partnerlook-paare","Partnerlook & Paar-Outfits","Partnerlook & Paar-Outfits"],["herren-guertel","G\u00fcrtel","Ceintures"],["herren-kopfbedeckung","M\u00fctzen, H\u00fcte & Caps","M\u00fctzen, H\u00fcte & Caps"],["herren-sturmhauben-gesichtsmasken","Sturmhauben & Gesichtsmasken","Sturmhauben & Gesichtsmasken"],["herren-handschuhe","Handschuhe","Gants"],["herren-sonnenbrillen","Sonnenbrillen","Lunettes de soleil"],["herren-schuhe","Schuhe","Chaussures"],["herren-uhren","Uhren","Uhren"],["sub-bart-rasur","Bart & Rasur","Bart & Rasur"],["herren-schuhe","Herrenschuhe","Herrenschuhe"],["sneaker-sportschuhe","Sportschuhe","Sportschuhe"],["herren-umhaengetaschen","Umh\u00e4nge- & Schultertaschen","Umh\u00e4nge- & Schultertaschen"],["herren-brusttaschen","Brust- & G\u00fcrteltaschen","Brust- & G\u00fcrteltaschen"],["herren-aktentaschen","Aktentaschen & Laptoptaschen","Aktentaschen & Laptoptaschen"],["herren-handtaschen","Handtaschen","Handtaschen"],["herren-clutches","Clutches & Abendtaschen","Clutches & Abendtaschen"],["herren-shopper","Shopper & Tragetaschen","Shopper & Tragetaschen"],["herren-reisetaschen","Reise- & Sporttaschen","Reise- & Sporttaschen"],["herren-weitere-taschen","Weitere Taschen & Rucks\u00e4cke","Weitere Taschen & Rucks\u00e4cke"],["herren-geldboersen","Geldb\u00f6rsen & Portemonnaies","Geldb\u00f6rsen & Portemonnaies"],["herren-kartenetuis","Kartenetuis & Kartenhalter","Kartenetuis & Kartenhalter"],["sub-ringe","Ringe","Bagues"],["sub-ohrringe","Ohrringe","Boucles"],["halsketten-alle","Halsketten & Anh\u00e4nger","Colliers"],["sub-armbaender","Armb\u00e4nder & Armreifen","Bracelets"],["uhren-herren","Herrenuhren","Herrenuhren"],["herrenarmbaender","Herrenarmb\u00e4nder","Herrenarmb\u00e4nder"],["herrenringe","Herrenringe","Herrenringe"],["muetzen-schals","M\u00fctzen & Schals","M\u00fctzen & Schals"]];
+    for(const key of ['dt','db','dx'])sets[key]=sets[key].concat(MAXD);
+    for(const key of ['ht','hb','hx'])sets[key]=sets[key].concat(MAXH);
+    for(const key of Object.keys(sets)){const seen=new Set();sets[key]=sets[key].filter(row=>!seen.has(row[0])&&seen.add(row[0]));}
+    const bookmarks=new Map(),cache=new Map(),broken=new Set(),queues=new Map();
+    let sequence=0;
+    const cap=dlg.querySelector('.mx-cap');
+    function toggleLabel(b){
+      const on=dlg.classList.contains('mxl-full');
+      const title=on?t('Mix einblenden','Revoir la tenue'):t('Auswahl vergrössern','Agrandir la sélection');
+      b.title=title;b.setAttribute('aria-label',title);
+      b.setAttribute('aria-expanded',String(on));
+      const path=on?'M2 8h6V2m8 0v6h6M2 16h6v6m8 0v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6';
+      b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+    }
+    cap.addEventListener('click',e=>{
+      const b=e.target.closest('[data-shelf=full]');if(!b)return;
+      e.stopPropagation();dlg.classList.toggle('mxl-full');toggleLabel(b);
+      grid.scrollTop=0;
+    });
+    let current=null,frame=null,frameId=0;
+    const abort=()=>{if(frame){frame.abort();frame=null}};
+    dlg.addEventListener('close',()=>{current=null;abort();cache.clear()},{once:true});
+    function mode(slot){
+      if(!adult)return group==='b'?(slot==='set'?'baby':'small'):(slot==='set'?'kids':'junior');
+      return group+(slot==='top'?'t':slot==='bottom'?'b':'x');
+    }
+    function record(h){
+      if(!cache.has(h))cache.set(h,{h,page:0,next:true,items:[],cursors:[null],warning:''});
+      return cache.get(h);
+    }
+    // One page per tap. Rotate across this slot's collections, each with its own cursor.
+    function upcoming({kind,list}){
+      const selected=bookmarks.get(kind);
+      if(selected)return record(selected);
+      const start=queues.get(kind)||0;
+      for(let n=0;n<list.length;n++){
+        const page=record(list[(n+start)%list.length][0]);
+        if(page.next)return page;
+      }
+      return record(list[0][0]);
+    }
+    const active=ctx=>ctx&&ctx===current&&dlg.open&&grid.isConnected&&!grid.classList.contains('mx-pairs');
+    function button(action,body){
+      return '<button type="button" data-shelf="'+action+'">'+body+'</button>';
+    }
+    function paint(ctx,jump=false){
+      const {list,used,templates,kind,limit,rest}=ctx;
+      const old=grid.querySelector('.mxl-nav'),x=old?.scrollLeft||ctx.x||0;
+      const saved=grid.scrollTop;
+      grid.querySelectorAll('[data-mxl]').forEach(n=>n.remove());
+      const h=bookmarks.get(kind)||'',page=upcoming(ctx);
+      const picks=grid.querySelectorAll('[data-mix-code]');
+      for(const b of picks)b.hidden=Boolean(h);
+      const seen=new Set(used);
+      if(!h)for(const name of templates)seen.add(name);
+      const pool=h?page.items:list.flatMap(([k])=>cache.get(k)?.items||[]);
+      const missing=pool.some(item=>broken.has(item.src));
+      const unique=pool.filter(item=>!broken.has(item.src)&&!seen.has(item.handle)&&seen.add(item.handle));
+      if(!h){
+        const who=group==='b'?baby:group;
+        const other=who==='d'?/\b(herren|homme|men)\b/i:who==='h'?/\b(damen|femme|women)\b/i:
+          who==='m'?/\b(knaben?|jungen?|garçons?|boys?)\b/i:who==='j'?/\b(mädchen|maedchen|madchen|filles?|girls?)\b/i:null;
+        const rank=r=>(other?.test(r.title+' '+r.handle)?2:0)+(kind.endsWith('b')&&/\b(hemd|chemise|shirt|bluse)\b/i.test(r.title)?1:0);
+        unique.sort((a,b)=>a.batch-b.batch||rank(a)-rank(b)||(a.round||0)-(b.round||0));
+      }
+      const count=unique.length+(h?0:new Set(templates.filter(name=>!used.includes(name))).size);
+      const rail=document.createElement('div');
+      rail.className='mxl-nav';rail.dataset.mxl='';rail.setAttribute('role','group');
+      rail.setAttribute('aria-label',t('Weitere Auswahl','Plus de choix'));
+      const nextName=list.find(([code])=>code===page.h);
+      const topic=nextName?t(nextName[1],nextName[2]):'';
+      const loaded=count+t(' geladen',' chargés');
+      const extra=page.next&&!frame&&!page.warning;
+      rail.innerHTML=[['',t('Auswahl','Sélection')],...list].map(([code,de,fr])=>{
+        const name=code?t(de,fr):de,on=code===h;
+        const hint=on?name+' · '+loaded+(page.next?t(' · weitere Seiten',' · pages suivantes'):''):name;
+        return '<button type="button" data-shelf-category="'+code+'" aria-label="'+esc(hint)+'" aria-pressed="'+on+'">'+
+          name+(on&&count?'<b>'+count+(page.next?'+':'')+'</b>':'')+'</button>'+
+          (on&&extra?'<button type="button" data-shelf="expand" aria-label="'+esc(t('Mehr laden','Afficher plus')+' · '+topic)+'">'+t('Mehr','Plus')+' ↓</button>':'');
+      }).join('');
+      grid.prepend(rail);rail.scrollLeft=x;ctx.rail=rail;
+      const footer=grid.querySelector('[data-mix=reset]');
+      const items=unique.map(({handle,title,src,range,price})=>{
+        const over=limit&&rest+price>limit;
+        const value=(range?t('ab ','dès '):'')+fmt(price);
+        return '<button type="button" data-mxl data-shelf-handle="'+esc(handle)+'" data-cost="'+price+'" aria-haspopup="dialog">'+
+          '<span class="mx-cut"><img loading="lazy" decoding="async" alt="" src="'+esc(src)+'"></span>'+
+          '<span>'+esc(title)+'</span><b>'+value+'</b>'+
+          (over?'<small>'+t('Über Budget','Hors budget')+'</small>':'')+'</button>';
+      });
+      const add=(markup,before=footer)=>{
+        const f=document.createElement('template');f.innerHTML=markup;grid.insertBefore(f.content,before);
+      };
+      // Show fresh options in the first row, retaining the curated pieces.
+      if(!h&&picks.length>1&&items.length)add(items.shift(),picks[1]);
+      const message=frame?t('Auswahl wird geladen …','Chargement …'):page.warning||
+        (!count?t('Hier sind momentan keine passenden Artikel.','Aucun article adapté ici pour le moment.'):loaded+
+        (h&&Number.isSafeInteger(page.sourceTotal)&&page.sourceTotal>=count&&page.sourceTotal<25000?
+          ' · '+page.sourceTotal.toLocaleString(t('de-CH','fr-CH'))+t(' in der Kollektion vor der Auswahlprüfung',' dans la collection avant vérification'):''));
+      const moreLabel=t('Mehr anzeigen','Afficher la suite')+(!h&&topic?' · '+topic:'');
+      const next=page.next?button('more',page.warning?t('Nochmals versuchen','Réessayer'):moreLabel):'';
+      add(items.join('')+'<div data-mxl class="mxl-tail"><p role="status">'+esc(message)+'</p>'+
+        (!frame?next:'')+(!frame&&missing?button('photos',t('Bilder erneut laden','Recharger les photos')):'')+'</div>');
+      grid.scrollTop=jump?0:saved;
+      const activeBtn=rail.querySelector('[aria-pressed=true]');
+      if(jump){
+        activeBtn.focus({preventScroll:true});
+        rail.scrollLeft=activeBtn.offsetLeft-(rail.clientWidth-activeBtn.offsetWidth)/2;
+      }
+    }
+    async function load(ctx,page,manual=false){
+      if(frame||!page.next||!active(ctx))return;
+      const ticket=new AbortController();frame=ticket;
+      page.warning='';
+      const old=new Set([...grid.querySelectorAll('[data-shelf-handle]')].map(b=>b.dataset.shelfHandle));
+      paint(ctx);
+      try{
+        const n=page.page+1;
+        const batch=await fetchRows(page.h,n,page.cursors,ticket.signal);
+        if(ticket!==frame||!active(current))return;
+        if(batch.next&&page.cursors.includes(batch.next))throw Error('Cursor');
+        const handles=new Set(page.items.map(r=>r.handle));
+        const rows=batch.items.filter(r=>!handles.has(r.handle)&&handles.add(r.handle));
+        ++sequence;
+        for(const row of rows)page.items.push({...row,batch:sequence});
+        page.page=n;page.next=batch.pages>n;page.sourceTotal=batch.sourceTotal;
+        if(!bookmarks.get(current.kind)){
+          const ix=current.list.findIndex(([h])=>h===page.h);
+          if(ix!==-1)queues.set(current.kind,(ix+1)%current.list.length);
+        }
+        if(batch.next)page.cursors.push(batch.next);
+      }catch(e){
+        if(frame!==ticket||!active(current))return;
+        page.warning=e.message==='429'?t('Zu viele Anfragen. Bitte später nochmals versuchen.','Trop de demandes. Réessayez plus tard.'):
+          t('Weitere Artikel konnten nicht geladen werden.','Chargement des autres articles impossible.');
+      }finally{
+        if(frame===ticket){
+          frame=null;
+          if(active(current)){
+            paint(current);
+            if(manual){
+              const first=[...grid.querySelectorAll('[data-shelf-handle]')].find(b=>!old.has(b.dataset.shelfHandle));
+              const focus=first||grid.querySelector('[data-shelf=more]')||grid.querySelector('.mxl-nav [aria-pressed=true]');
+              focus?.focus({preventScroll:true});
+              if(first)first.scrollIntoView({block:'nearest'});
+            }
+          }
+        }
+      }
+    }
+    // Use up to three already embedded pages. Never fetch extra lists on opening.
+    async function opening(ctx,page){
+      if(bookmarks.get(ctx.kind))return load(ctx,page);
+      const ticket=new AbortController();frame=ticket;
+      const choices=ctx.list.filter(([h])=>embeddedHandles.has(h)).concat(ctx.list.filter(([h])=>!embeddedHandles.has(h))).slice(0,14); /* viel-mehr-1412 max-1412 */
+      const batches=await Promise.all(choices.map(([h])=>
+        record(h).page?null:fetchRows(h,1,[null],ticket.signal,embeddedHandles.has(h)).catch(()=>null)));
+      if(frame!==ticket)return;
+      frame=null;
+      if(!active(current))return;
+      for(let i=0;i<batches.length;i++){
+        const batch=batches[i],dest=record(choices[i][0]);
+        if(!batch||dest.page||batch.cursorMode)continue;
+        dest.page=1;dest.next=batch.pages>1;dest.sourceTotal=batch.sourceTotal;
+        const used=new Set();
+        dest.items=batch.items.filter(v=>!used.has(v.handle)&&used.add(v.handle))
+          .map((v,round)=>({...v,batch:0,round}));
+      }
+      const first=ctx.list.findIndex(([code])=>!record(code).page);
+      queues.set(ctx.kind,Math.max(0,first));
+      if(page.page)paint(current);else load(current,page);
+    }
+    function update(ctx,jump=false){
+      const category=bookmarks.get(ctx.kind)||ctx.list[0][0],page=record(category);
+      if(current?.category!==category||current?.kind!==ctx.kind||current?.tab!==bookmarks.get(ctx.kind))abort();
+      ctx.tab=bookmarks.get(ctx.kind);
+      ctx.category=category;current=ctx;
+      paint(ctx,jump);
+      if(!page.page&&!frame&&!page.warning)queueMicrotask(()=>{if(active(ctx))opening(ctx,page)});
+    }
+    grid.addEventListener('click',e=>{
+      const b=e.target.closest('button');
+      if(!b||b.disabled||!active(current))return;
+      if(!b.matches('[data-shelf],[data-shelf-category],[data-shelf-handle]'))return;
+      e.stopPropagation();
+      if(b.dataset.shelf==='photos'){broken.clear();paint(current);return}
+      if(b.hasAttribute('data-shelf-category')){
+        const h=b.dataset.shelfCategory;
+        if(h&&!current.list.some(([code])=>code===h))return;
+        bookmarks.set(current.kind,h);update({...current},true);
+      }else if(['more','expand'].includes(b.dataset.shelf)){(async()=>{const reps=bookmarks.get(current.kind)?6:10;for(let i=0;i<reps;i++){if(!active(current))break;const p=upcoming(current);if(!p.next)break;await load(current,p,i===0);}})();/* viel-mehr-1412 */}
+      else if(b.dataset.shelfHandle)choose(b);
+    });
+    grid.addEventListener('error',e=>{
+      const b=e.target.closest?.('[data-shelf-handle]');
+      if(!b||!b.isConnected||!active(current))return;
+      const url=e.target.getAttribute('src');
+      if(!url||broken.has(url))return;
+      broken.add(url);
+      if(!frameId)frameId=requestAnimationFrame(()=>{
+        frameId=0;if(active(current))paint(current);
+      });
+    },true);
+    return ctx=>{
+      if(!ctx){abort();current=null;dlg.classList.remove('mxl-full');return}
+      const kind=mode(ctx.slot);
+      const list=sets[kind]?.filter(([code])=>available.has(code))||[];
+      if(!list.length){abort();current=null;return}
+      grid.querySelector('.mx-empty')?.remove();
+      const full=document.createElement('button');
+      full.type='button';full.dataset.shelf='full';toggleLabel(full);
+      cap.querySelector('[data-mix=shop]')?.before(full);
+      update({...ctx,kind,list,x:current?.kind===kind?ctx.x||0:0});
+    };
+  }
+  window.LXOutfitFilters=Object.freeze({install,active,variantFilter,refine,matched,gallery,combine,shelf});
+})();
