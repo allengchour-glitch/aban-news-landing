@@ -623,3 +623,6 @@ gid://shopify/Product/16801207320967	luftentfeuchter-box-150-ml-wiederverwendbar
 gid://shopify/Product/16801296613767	herren-sneaker-mit-mesh-obermaterial-und-schnu-863680	Herren-Sneaker mit Mesh-Obermaterial und Schnürung
 gid://shopify/Product/16801409433991	augenbrauen-stempel-set-mit-schablonen-245248	Augenbrauen-Stempel-Set mit Schablonen
 gid://shopify/Product/16801830338951	dreifach-body-shaping-gerat-mit-gel-61ebe5	Dreifach-Body-Shaping-Gerät mit Gel
+gid://shopify/Product/16802884518279	elektrisches-schulterheizkissen-9af4d3	Elektrisches Schulterheizkissen
+gid://shopify/Product/16803000091015	elektrischer-pickel-und-porenreiniger-4ce976	Elektrischer Pickel- und Porenreiniger
+gid://shopify/Product/16803109503367	herrenarmband-aus-titanstahl-mit-totenkopf-198464	Herrenarmband aus Titanstahl mit Totenkopf
