@@ -6635,3 +6635,4 @@ herren-automatikuhr-commando-pilot-093184	gesetzt-10
 a1-smartwatch-mit-bluetooth-und-kamera-341760	gesetzt-3
 six-pin-quarzuhr-fur-herren-840448	gesetzt-6
 dt35-smartwatch-mit-farbdisplay-bluetooth-021184	gesetzt-5
+s6-smartwatch-w26-652096	gesetzt-2

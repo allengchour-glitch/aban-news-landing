@@ -19992,3 +19992,11 @@ handgelenk-ventilator-mit-spiegel-140416	1376788210071506944	7	7.19	ok	landeseit
 herren-brieftasche-aus-vollnarbenleder-mit-rfi-608000	2604010638311609300	16	5.85	ok	landeseite
 retro-punk-gothic-ring-aus-titanstahl-609800	2608010231021600500	16	4.47	ok	landeseite
 moissanite-crown-ring-627500	2607311144211628200	16	4.58	ok	landeseite
+herren-mesh-sandalen-mit-hohl-design-639600	2605130642401630100	16	11.16	ok	landeseite
+trendige-herren-sandalen-aus-echtem-leder-607900	2603120812401608200	16	13.96	ok	landeseite
+herren-sandalen-sommer-flip-flops-616500	2603100925211617000	16	12.76	ok	landeseite
+outdoor-slip-on-strandschuhe-fur-paare-615200	2603100837331615600	16	11.31	ok	landeseite
+lederpantoffeln-628300	2603080520361628700	16	16.36	ok	landeseite
+atmungsaktive-freizeit-strandschuhe-fur-herren-603800	2603070731111604100	16	12.10	ok	landeseite
+thai-herren-sandalen-aus-recyceltem-reifengumm-613000	2603030355591613300	16	12.36	ok	landeseite
+handgemachte-abnehmbare-kunstnagel-kurz-981056	1798901702788255744	0	-	KEINE CH-Option → DRAFT	landeseite

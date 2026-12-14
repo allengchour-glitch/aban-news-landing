@@ -833,10 +833,10 @@
 #done search:wireless mouse silent
 #done search:gaming headset rgb
 #ohne-treffer 2026-12-14 search:gaming mouse pad rgb
-search:webcam 1080p
-search:ring light selfie
-search:phone tripod stand bluetooth remote
-search:gimbal stabilizer phone
+#ohne-treffer 2026-12-14 search:webcam 1080p
+#ohne-treffer 2026-12-14 search:ring light selfie
+#ohne-treffer 2026-12-14 search:phone tripod stand bluetooth remote
+#ohne-treffer 2026-12-14 search:gimbal stabilizer phone
 search:smart plug wifi
 search:smart led bulb rgb
 search:digital alarm clock led
