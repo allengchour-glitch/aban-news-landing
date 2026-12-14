@@ -65,6 +65,11 @@ PLAN = {
         "reihenfolge": [],
         "einhaengen": [
             ("Holzuhren", "holzuhren", None),
+            ("Quarzuhren", "quarzuhren", None),
+            ("Mechanische Uhren", "mechanische-uhren", None),
+            ("Sportuhren", "sportuhren", None),
+            ("Digitaluhren", "digitaluhren", None),
+            ("Taschenuhren", "taschenuhren", None),
             ("Smartwatches", "smartwatches", "smartwatches-wearables"),
             ("Fitness-Tracker", "fitness-tracker-smartbands", "smartwatches-wearables"),
             ("Smartwatch-Armbänder", "uhrenarmbaender-smartwatch", "uhrenarmbaender"),
