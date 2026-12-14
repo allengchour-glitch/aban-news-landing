@@ -26590,3 +26590,4 @@ gid://shopify/Product/16799803965831	Farbe	gid://shopify/ProductOptionValue/6017
 gid://shopify/Product/16799829590407	Farbe	gid://shopify/ProductOptionValue/60176599155079	White V Neck	Weiss V-Ausschnitt	2026-12-13T08:13Z
 gid://shopify/Product/16799829590407	Farbe	gid://shopify/ProductOptionValue/60176599187847	Black V Neck	Schwarz V-Ausschnitt	2026-12-13T08:13Z
 gid://shopify/Product/16799829590407	Farbe	gid://shopify/ProductOptionValue/60176599220615	Beige V Neck	Beige V-Ausschnitt	2026-12-13T08:13Z
+gid://shopify/Product/15447890821505	Farbe	gid://shopify/ProductOptionValue/12309917303169	14 Ivory Rosa	14 Elfenbein-Rosa	2026-12-14T05:30Z

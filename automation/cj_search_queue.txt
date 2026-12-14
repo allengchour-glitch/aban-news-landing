@@ -890,8 +890,8 @@
 #ohne-treffer 2026-12-14 search:telescopic magnetic pickup tool
 #ohne-treffer 2026-12-14 search:hex key set ball end
 #ohne-treffer 2026-12-14 search:clamp set woodworking
-search:rivet gun hand
-search:wire stripper automatic
+#ohne-treffer 2026-12-14 search:rivet gun hand
+#ohne-treffer 2026-12-14 search:wire stripper automatic
 
 # 24.11.2026 Firecrawl-Trendrecherche (wf_eb3cb179-5e1; Google Holiday 100 2026 via nypost 09.11. + galaxus 19.11.): Bestand dünn bei Perlen-Ohrringen (7), Halstuch (13, meist CHF 16), roter Strickjacke (0), Packwürfeln (0), Decken-Hoodie (1).
 #ohne-treffer 2026-11-25 search:high waist wide leg denim pants
@@ -1223,16 +1223,16 @@ search:wire stripper automatic
 #done search:beaded waist chain
 #ohne-treffer 2026-12-08 search:satin sleep set women
 # 2026-12-13 SUCHQUEUE-NACHFÜLLEN queue_saison_1312.json: 59 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
-search:new year party decorations
-search:happy new year banner
-search:gold foil fringe curtain
-search:champagne glasses set
-search:disco ball decoration
-search:number foil balloon gold
-search:sequin party dress women
-search:glitter party top women
-search:new year party hats
-search:confetti balloon set
+#ohne-treffer 2026-12-14 search:new year party decorations
+#ohne-treffer 2026-12-14 search:happy new year banner
+#ohne-treffer 2026-12-14 search:gold foil fringe curtain
+#ohne-treffer 2026-12-14 search:champagne glasses set
+#done search:disco ball decoration
+#ohne-treffer 2026-12-14 search:number foil balloon gold
+#done search:sequin party dress women
+#ohne-treffer 2026-12-14 search:glitter party top women
+#ohne-treffer 2026-12-14 search:new year party hats
+#ohne-treffer 2026-12-14 search:confetti balloon set
 search:champagne ice bucket
 search:sequin clutch bag
 search:couple bracelets set
