@@ -1,24 +1,31 @@
-# Feinkategorie (automatisch, 2026-12-14 01:07 UTC)
+# Feinkategorie (automatisch, 2026-12-14 04:19 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 40788 |
-| shopify-feiner | 17648 |
-| anderer-zweig | 1675 |
-| rueckfall-grob | 1311 |
-| kein-google | 1092 |
+| gleich | 40847 |
+| shopify-feiner | 17662 |
+| anderer-zweig | 1688 |
+| rueckfall-grob | 1285 |
+| kein-google | 1093 |
+| ohne-kategorie | 34 |
 | titelprobe-nein | 29 |
-| ohne-kategorie | 22 |
-| kreuz | 13 |
+| kreuz | 14 |
 | schon-im-ledger | 13 |
+| verfeinern | 11 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 11 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 4 → Audio > Audio Components > Headphones & Headsets
+- 2 → Audio > Audio Components > Speakers
+- 1 → Electronics Accessories > Computer Components > Input Devices > Keyboards
+- 1 → Electronics Accessories > Cables
+- 1 → Personal Care > Hair Care > Hair Styling Tools
+- 1 → Cameras & Optics
+- 1 → Electronics Accessories > Power > Batteries
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 

@@ -870,14 +870,14 @@
 #done search:multi tool pliers
 #ohne-treffer 2026-12-14 search:digital multimeter
 #ohne-treffer 2026-12-14 search:laser distance meter
-search:laser level self leveling
-search:digital caliper
-search:stud finder wall scanner
-search:tape measure digital
-search:tool bag organizer
-search:tool box portable
-search:magnetic wristband tool holder
-search:headlamp rechargeable
+#done search:laser level self leveling
+#ohne-treffer 2026-12-14 search:digital caliper
+#done search:stud finder wall scanner
+#ohne-treffer 2026-12-14 search:tape measure digital
+#ohne-treffer 2026-12-14 search:tool bag organizer
+#done search:tool box portable
+#ohne-treffer 2026-12-14 search:magnetic wristband tool holder
+#done search:headlamp rechargeable
 search:work light led magnetic
 search:soldering iron kit
 search:heat gun mini
