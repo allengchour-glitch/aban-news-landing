@@ -20913,3 +20913,17 @@ gid://shopify/Product/16800551240071	41->1	Flat Butterfly Sandalen
 gid://shopify/Product/15427281027457	13->0	T-Shirt «Merci»
 gid://shopify/Product/15427283091841	14->0	Mauspad «Baehnli»
 gid://shopify/Product/15427284992385	30->0	Tasche «Matterhorn»
+gid://shopify/Product/16798307975559	24->0	Faltbarer elektrischer Reisewasserkocher
+gid://shopify/Product/16800585056647	52->0	Chiffon-Hijab-Schal aus Polyester, 70 × 170 cm
+gid://shopify/Product/16800692011399	90->3	3D gedruckte Mondlampe – Galaxy Mondlicht
+gid://shopify/Product/16800692732295	20->1	Dinosaurier 3D Nachtlicht mit Fernbedienung
+gid://shopify/Product/16800693387655	11->0	LED-Wandlicht für Hotelzimmer, drehbar
+gid://shopify/Product/16800694436231	91->0	LED-Nachtlicht süsse Tierform
+gid://shopify/Product/16800695910791	45->0	Panda-Umarmung kleine LED-Nachtlampe
+gid://shopify/Product/16800718291335	32->1	Jungen Kurzarm-Shirt mit Shorts – 2-Teile-Set
+gid://shopify/Product/16800718389639	10->0	Fleecegefütterter Baby-Overall mit Kapuze
+gid://shopify/Product/16800718717319	48->0	Strickkleid für Mädchen · Baumwolle
+gid://shopify/Product/16800718848391	59->0	Baby-Strickset aus Baumwolle
+gid://shopify/Product/16800718913927	9->0	Boys Bib einfarbiges Shirt mit langen Ärmeln – Set
+gid://shopify/Product/16800899498375	59->2	Bluetooth-Lautsprecher mit Mikrofon für Tablet
+gid://shopify/Product/16800899826055	37->2	Bluetooth-Knochenleitung-Hörgerät Schwarz

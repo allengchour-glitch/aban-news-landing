@@ -948,3 +948,6 @@ slug:wimpern-mit-magnet-technologie-wiederverwendba
 pid:1723208663940214784
 pid:16800443269511
 slug:bauklotze-veranderbare-serie-u-boot-kreatur
+slug:bildreel-personalisierter-nagelring-mit-ziersteinen-56db5b
+pid:16800288866695
+slug:personalisierter-nagelring-mit-ziersteinen-56db5b
