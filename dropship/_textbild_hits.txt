@@ -20927,3 +20927,15 @@ gid://shopify/Product/16800718848391	59->0	Baby-Strickset aus Baumwolle
 gid://shopify/Product/16800718913927	9->0	Boys Bib einfarbiges Shirt mit langen Ärmeln – Set
 gid://shopify/Product/16800899498375	59->2	Bluetooth-Lautsprecher mit Mikrofon für Tablet
 gid://shopify/Product/16800899826055	37->2	Bluetooth-Knochenleitung-Hörgerät Schwarz
+gid://shopify/Product/16800905036167	64->3	Gaming-Headset mit beleuchteter Kabelverbindung
+gid://shopify/Product/16800909721991	28->1	Flexibler faltbarer Stand – Halter für Telefon Tablet Laptop
+gid://shopify/Product/16800912900487	22->0	Bluetooth-Dual-Probe-Thermometer für Grill & Backen
+gid://shopify/Product/16800918471047	25->0	Plüsch-Tiertragetasche für kleine Haustiere
+gid://shopify/Product/16800964182407	14->0	Corduroy-Tooling Jacke mit langen Ärmeln
+gid://shopify/Product/16800964247943	10->1	Lenker-Fronttasche für Mountainbike, 32 × 11 × 17 cm
+gid://shopify/Product/16800964575623	38->3	Isolier-Rucksack für Picknick – 35 ml
+gid://shopify/Product/16800964739463	13->2	Selbstnivellierender Laser-Nivelliergerät
+gid://shopify/Product/16800968835463	37->0	Sporttasche mit Nassfach – Oxford, 53 cm
+gid://shopify/Product/16801089913223	12->0	Pilates-Ring-Set mit Latex- und Stretch-Ausrüstung
+gid://shopify/Product/16801089978759	23->0	Yoga-Ring-Tasche mit Rollen – schwarz
+gid://shopify/Product/16801090044295	39->0	Mini-Massagegerät mit Wärmefunktion

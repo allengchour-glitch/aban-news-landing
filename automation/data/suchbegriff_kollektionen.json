@@ -869,6 +869,120 @@
      "Worker-Boots für Herren, Mid-Top"
     ]
    }
+  },
+  {
+   "handle": "quarzuhren",
+   "titel": "Quarzuhren",
+   "tag": "such-quarzuhren",
+   "ja": "quarz-?(armband)?uhr|quarzwerk|quarz-?armbanduhr|(armband)?uhr[\\w ,-]{0,25}quarz",
+   "nein": "smartwatch|smart watch|apple watch|rosenquarz|bergkristall|kristall|batterie|werkzeug|ersatz|uhrenbox|wanduhr|wecker|taschenuhr|armband f",
+   "seo_title": "Quarzuhren für Herren & Damen kaufen | LuxeStyle",
+   "seo_desc": "Quarzuhren mit Edelstahl-, Leder- oder Silikonband: genau, pflegeleicht und für jeden Tag. Für Herren und Damen, Versand in die Schweiz.",
+   "html": "<p>Eine Quarzuhr geht genau, braucht keine Pflege und läuft mit einer Batterie. Darum ist sie die Uhr für jeden Tag. Hier findest du Quarz-Armbanduhren für Herren und Damen, vom schlichten Business-Modell bis zur Uhr mit Datum oder Chronograph.</p><h2>Worauf achten?</h2><ul><li><strong>Werk:</strong> Quarz läuft mit Batterie. Nach einigen Jahren ist ein Batteriewechsel fällig.</li><li><strong>Grösse:</strong> Der Gehäusedurchmesser steht auf der Produktseite. Vergleiche ihn mit deinem Handgelenk.</li><li><strong>Armband:</strong> Edelstahl wirkt formell, Leder klassisch, Silikon ist sportlich und leicht zu reinigen.</li><li><strong>Wasser:</strong> Achte auf die Angabe zur Wasserdichtigkeit beim einzelnen Modell, sie unterscheidet sich je nach Uhr.</li></ul><p>Mehr Uhren: <a href=\"/collections/uhren\">Uhren</a>, <a href=\"/collections/smartwatches-wearables\">Smartwatches &amp; Wearables</a>, <a href=\"/collections/mechanische-uhren\">Mechanische Uhren</a>. Lieferzeit und Versandweg stehen auf jeder Produktseite. Bezahlen kannst du mit TWINT oder Klarna.</p>",
+   "kanarien": {
+    "ja": [
+     "Herren-Quarzuhr mit Kalender und Edelstahlarmband",
+     "Armbanduhr mit Quarzwerk, 30 m wasserdicht",
+     "Elegante Quarzuhr mit Strasssteinen für Herren",
+     "Multifunktions-Chronograph Quarzuhr"
+    ],
+    "nein": [
+     "Rosenquarz Anhänger Kette",
+     "Smartwatch mit Herzfrequenz",
+     "Quarzuhr Batterie Ersatz 10er Set",
+     "Mechanische Taschenuhr mit römischen Ziffern"
+    ]
+   }
+  },
+  {
+   "handle": "mechanische-uhren",
+   "titel": "Mechanische Uhren",
+   "tag": "such-mechanische-uhren",
+   "ja": "(mechanisch\\w*|automatik\\w*|automatic)[\\w -]{0,30}uhr|uhr[\\w -]{0,20}(mechanik|automatik)|mechanik-?uhr",
+   "nein": "smartwatch|smart watch|apple watch|uhrenbeweger|uhrenbox|wanduhr|wecker|werkzeug|ersatz|armband f|aufzug|kuckuck|quarz",
+   "seo_title": "Mechanische Uhren & Automatikuhren kaufen | LuxeStyle",
+   "seo_desc": "Mechanische Uhren und Automatikuhren für Herren: ohne Batterie, mit Sichtboden oder Skelett-Design. Versand in die Schweiz.",
+   "html": "<p>Eine mechanische Uhr läuft ohne Batterie. Das Werk wird von Hand aufgezogen oder, bei der Automatikuhr, durch die Bewegung deines Handgelenks. Hier findest du mechanische Armbanduhren und Automatikuhren, darunter Modelle mit Sichtboden oder Skelett-Design.</p><h2>Worauf achten?</h2><ul><li><strong>Aufzug:</strong> Automatikuhren ziehen sich beim Tragen selbst auf. Bleibt sie liegen, bleibt sie nach einiger Zeit stehen.</li><li><strong>Gangabweichung:</strong> Mechanische Werke gehen weniger genau als Quarz. Ein paar Sekunden pro Tag sind normal.</li><li><strong>Sichtboden:</strong> Bei manchen Modellen siehst du das Werk durch das Glas.</li><li><strong>Wasser:</strong> Die Angabe zur Wasserdichtigkeit steht beim einzelnen Modell, sie unterscheidet sich je nach Uhr.</li></ul><p>Mehr Uhren: <a href=\"/collections/uhren\">Uhren</a>, <a href=\"/collections/smartwatches-wearables\">Smartwatches &amp; Wearables</a>, <a href=\"/collections/quarzuhren\">Quarzuhren</a>. Lieferzeit und Versandweg stehen auf jeder Produktseite. Bezahlen kannst du mit TWINT oder Klarna.</p>",
+   "kanarien": {
+    "ja": [
+     "Herren-Automatic-Mechanik-Uhr",
+     "Mechanische Herrenuhr mit Silikonarmband",
+     "Submarine Automatikuhr für Herren",
+     "Mechanische Herrenuhr im Skelett-Design"
+    ],
+    "nein": [
+     "Uhrenbeweger für Automatikuhren",
+     "Tonneau Skelett Quarz Armbanduhr",
+     "Uhrenbox für 6 Uhren",
+     "Quarzuhr mit Datumsanzeige"
+    ]
+   }
+  },
+  {
+   "handle": "taschenuhren",
+   "titel": "Taschenuhren",
+   "tag": "such-taschenuhren",
+   "ja": "taschen-?uhr",
+   "nein": "kette f|etui|halter|box|ersatz",
+   "seo_title": "Taschenuhren mit Kette kaufen | LuxeStyle",
+   "seo_desc": "Taschenuhren im Vintage-Stil: mit Kette und Klappdeckel, mechanisch oder mit Quarzwerk. Ein Geschenk mit Charakter. Versand in die Schweiz.",
+   "html": "<p>Die Taschenuhr kommt aus einer Zeit, in der man die Zeit aus der Westentasche zog. Heute ist sie ein Statement und ein Geschenk mit Charakter. Hier findest du Taschenuhren im Vintage-Stil, meist mit Kette und Klappdeckel.</p><h2>Worauf achten?</h2><ul><li><strong>Werk:</strong> Es gibt mechanische Modelle und solche mit Quarzwerk. Die Angabe steht auf der Produktseite.</li><li><strong>Kette:</strong> Die Länge der Kette steht beim einzelnen Modell.</li><li><strong>Zifferblatt:</strong> Römische oder arabische Ziffern, mit oder ohne Sekundenanzeige.</li><li><strong>Geschenk:</strong> Viele Modelle kommen in einer Geschenkbox, die Angabe steht auf der Produktseite.</li></ul><p>Mehr Uhren: <a href=\"/collections/uhren\">Uhren</a>, <a href=\"/collections/smartwatches-wearables\">Smartwatches &amp; Wearables</a>, <a href=\"/collections/mechanische-uhren\">Mechanische Uhren</a>. Lieferzeit und Versandweg stehen auf jeder Produktseite. Bezahlen kannst du mit TWINT oder Klarna.</p>",
+   "kanarien": {
+    "ja": [
+     "Taschenuhr Silber",
+     "Mechanische Taschenuhr mit römischen Ziffern",
+     "Vintage-Taschenuhr mit Quarzwerk"
+    ],
+    "nein": [
+     "Taschenuhr Etui aus Leder",
+     "Kette für Taschenuhr Ersatz",
+     "Armbanduhr mit Datum"
+    ]
+   }
+  },
+  {
+   "handle": "digitaluhren",
+   "titel": "Digitaluhren",
+   "tag": "such-digitaluhren",
+   "ja": "digital[\\w -]{0,12}(armband)?uhr|led-?(armband)?uhr|(armband)?uhr[\\w ,-]{0,15}digital",
+   "nein": "smartwatch|smart watch|apple watch|wecker|wanduhr|tischuhr|werkzeug|ersatz|armband f|stoppuhr|k(ü|ue)chen|lautsprecher|radio|projektor|kamera",
+   "seo_title": "Digitaluhren & LED-Uhren für Herren kaufen | LuxeStyle",
+   "seo_desc": "Digitaluhren mit LED- oder LCD-Anzeige: Datum, Stoppuhr und Licht. Für Alltag, Sport und Schule. Versand in die Schweiz.",
+   "html": "<p>Eine Digitaluhr zeigt die Zeit als Zahlen, oft mit Datum, Stoppuhr und Licht. Sie ist praktisch im Alltag, beim Sport und in der Schule. Hier findest du Digitaluhren und LED-Armbanduhren für Herren und Damen.</p><h2>Worauf achten?</h2><ul><li><strong>Anzeige:</strong> LED leuchtet von selbst, LCD braucht für die Ablesung im Dunkeln eine Beleuchtung.</li><li><strong>Funktionen:</strong> Datum, Wecker, Stoppuhr: Was die Uhr kann, steht auf der Produktseite.</li><li><strong>Stromversorgung:</strong> Je nach Modell Batterie oder Akku zum Aufladen.</li><li><strong>Wasser:</strong> Die Angabe zur Wasserdichtigkeit steht beim einzelnen Modell.</li></ul><p>Mehr Uhren: <a href=\"/collections/uhren\">Uhren</a>, <a href=\"/collections/smartwatches-wearables\">Smartwatches &amp; Wearables</a>, <a href=\"/collections/sportuhren\">Sportuhren</a>. Lieferzeit und Versandweg stehen auf jeder Produktseite. Bezahlen kannst du mit TWINT oder Klarna.</p>",
+   "kanarien": {
+    "ja": [
+     "Retro-Digitaluhr mit Multifunktionsanzeige",
+     "Digitale Quarzuhr aus Edelstahl",
+     "Sportliche Digitaluhr mit Stahlband"
+    ],
+    "nein": [
+     "Bluetooth Lautsprecher mit LED-Uhr",
+     "Digital Wecker mit Projektion",
+     "Smartwatch digital mit Herzfrequenz"
+    ]
+   }
+  },
+  {
+   "handle": "sportuhren",
+   "titel": "Sportuhren",
+   "tag": "such-sportuhren",
+   "ja": "sport-?(armband)?uhr|outdoor-?uhr|lauf-?uhr|taucher-?uhr|tauchuhr|milit(ä|ae)r-?uhr",
+   "nein": "smartwatch|smart watch|fitness-?tracker|apple watch|stoppuhr|armband f|wecker|wanduhr|ersatz",
+   "seo_title": "Sportuhren & Outdoor-Uhren für Herren | LuxeStyle",
+   "seo_desc": "Sportuhren und Outdoor-Uhren mit Leuchtanzeige, Datum und robustem Band: für Training, Wandern und Alltag. Versand in die Schweiz.",
+   "html": "<p>Eine Sportuhr darf mehr aushalten als eine Businessuhr. Sie hat ein robustes Band, eine gut ablesbare Anzeige und oft eine Leuchtfunktion. Hier findest du Sportuhren und Outdoor-Uhren für Herren und Damen.</p><h2>Worauf achten?</h2><ul><li><strong>Ablesbarkeit:</strong> Grosse Ziffern und Leuchtzeiger helfen bei wenig Licht.</li><li><strong>Band:</strong> Silikon oder Nylon sind leicht und lassen sich abwischen.</li><li><strong>Funktionen:</strong> Datum, Stoppuhr, Doppelanzeige: Was die Uhr kann, steht auf der Produktseite.</li><li><strong>Wasser:</strong> Die Angabe zur Wasserdichtigkeit steht beim einzelnen Modell. Sie unterscheidet sich stark, lies sie vor dem Schwimmen oder Tauchen.</li></ul><p>Mehr Uhren: <a href=\"/collections/uhren\">Uhren</a>, <a href=\"/collections/smartwatches-wearables\">Smartwatches &amp; Wearables</a>, <a href=\"/collections/digitaluhren\">Digitaluhren</a>. Lieferzeit und Versandweg stehen auf jeder Produktseite. Bezahlen kannst du mit TWINT oder Klarna.</p>",
+   "kanarien": {
+    "ja": [
+     "Taktische Sportuhr mit vielen Funktionen",
+     "Solar Sportuhr mit Leuchtanzeige",
+     "Taucheruhr Klassik Leuchtend Saphir Stahl Mechanisch"
+    ],
+    "nein": [
+     "Sport-Smartwatch mit Herzfrequenz",
+     "Fitness-Tracker Armband",
+     "Stoppuhr für Training"
+    ]
+   }
   }
  ]
 }
