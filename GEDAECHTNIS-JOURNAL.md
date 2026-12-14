@@ -15,6 +15,10 @@
 
 
 
+
+## 2026-12-14 · 🎄 Wiedervorlage Weihnachts-Datumstext: NICHT freigegeben (frei bleibt false)
+Bedingung 1 offen: Fortura schrieb am 07.12. («bis 12 Uhr am 23.12. normal, Zustellung vor 24.12.») nur für das Datei-Verfahren und am 10.12. «technische Probleme, bitte jede Bestellung zusätzlich per Mail melden» — keine schriftliche Bestätigung für das XML-Verfahren. Bedingung 2 (Kasse am Vormittag für CH-Lager gemessen) nicht gemessen. Bis 22.12. 12:00 gilt für Fortura-Ware weiter der Mailweg; die Anlass-Wache bleibt ohne den Zusagetext. Nächster Schritt: Mail an info@fortura.ch bleibt nur auf Betreiber-«senden» (Entwurf nicht nötig, solange keine Zusage gebraucht wird).
+
 ## 2026-12-14 · 👗 Outfit-Helfer «da geht viel mehr»: Vorladen + Mehr-Taste auf Maximum
 `assets/lx-outfit-filter.js` (Marke `viel-mehr-1412`, Sicherung `theme_backup/assets__lx-outfit-filter.js.vor-viel-1412`): (a) beim Öffnen eines Platzes werden bis zu 8 Kategorien parallel vorgeladen (vorher 3, nur eingebettete); (b) «Mehr» lädt je Tipp mehrere Seiten (Gesamtansicht bis 5, einzelne Kategorie bis 3). Messung im echten Browser (neues Werkzeug `automation/mix_test_0.mjs`, Mobilansicht 390 px, läuft über curl wie site_shot): Mixer öffnet, 42 Kategorie-Chips, 229 Artikel sofort geladen («Auswahl 305+» im Screenshot), nach «Mehr» 302; keine JS-Fehler (nur die Shopify-Kontomenü-Meldung). Live-Rücklesen identisch, Seite 12/12 HTTP 200. Nicht angefasst: Seitengrösse 36 je Abruf (steckt an fünf Stellen in Abschnitt und Snippet, Änderung riskiert Zeitgrenze und falsche Seitenzahlen).
 
