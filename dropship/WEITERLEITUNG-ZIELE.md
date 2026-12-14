@@ -1,10 +1,10 @@
-# Weiterleitungen ins Leere — Stand 2026-12-13 14:34 UTC (FIX, Lauf 2026-12-13T1427)
+# Weiterleitungen ins Leere — Stand 2026-12-14 16:23 UTC (FIX, Lauf 2026-12-14T1618)
 
 Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Regel und Anlass: Kopf des Skripts.
 
-- Weiterleitungen gesamt: 1989
-- Ziel lebt: 1951 · zwei Sprünge (Kette): 0 · ins Leere: 4 (4 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
-- Dieser Lauf: gedreht 2 · angelegt 2 · offen 2 · Fehler 0
+- Weiterleitungen gesamt: 2015
+- Ziel lebt: 1979 · zwei Sprünge (Kette): 0 · ins Leere: 2 (2 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
+- Dieser Lauf: gedreht 0 · angelegt 0 · offen 2 · Fehler 0
 - Set → Einzelteil (gemeldet, nicht gedreht): 14 bestehende · 0 verworfene Zwillinge
 
 ## Offen (Mensch entscheidet)
@@ -13,16 +13,6 @@ Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Reg
 |---|---:|---|
 | /products/kostum-hexe-magie-fgssck4194 | 1 | kein eindeutiges Ziel |
 | /products/y2hdmax-retro-gaming-konsole-3b78d0 | 1 | kein eindeutiges Ziel |
-
-## Neu angelegt (totes Ziel → Ersatz)
-
-- /products/outdoor-solar-powerbank-10000mah-mit-led-kompass-602800 → /collections/elektronik-laden (Kategorie aus Produkt)
-- /products/powerbank-10000-mah-mit-digitalanzeige-629400 → /collections/elektronik-laden (Kategorie aus Produkt)
-
-## Gedreht
-
-- /products/outdoor-solar-powerbank-20000mah-mit-led-kompa-602800 : /products/outdoor-solar-powerbank-10000mah-mit-led-kompass-602800 → /collections/elektronik-laden (Kategorie aus Produkt)
-- /products/mini-powerbank-20000-mah-mit-digitalanzeige-629400 : /products/powerbank-10000-mah-mit-digitalanzeige-629400 → /collections/elektronik-laden (Kategorie aus Produkt)
 
 ## Set/Stück/«mit X» fehlt im Ziel — melden, nicht drehen (automation/bestandteil_regel.py)
 
