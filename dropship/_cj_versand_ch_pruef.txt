@@ -20028,3 +20028,7 @@ usb-stick-mit-lederhulle-367936	1393814324857933824	16	5.32	ok	landeseite
 high-speed-speicherkarte-fur-diverse-gerate-367424	1384317177938710528	16	4.71	ok	landeseite
 wasserdichter-usb-2-0-stick-aus-metall-363072	1372102856634667008	16	4.63	ok	landeseite
 multi-funktions-kartenleser-fur-pc-handy-9acd1d	55C1CC3A-FF2D-4864-AB14-73C456FBBF58	16	5.31	ok	landeseite
+hochgeschwindigkeits-ssd-fur-laptops-7a08b2	860FE5A6-861F-403C-9751-FA5BCF0012CD	16	5.39	ok	landeseite
+usb-kartenleser-fur-mobiltelefone-051b30	68F3B5CB-DD58-44E2-B23C-33631BA6D385	16	5.61	ok	landeseite
+tiger-power-fpv-racing-drohne-604400	2604080802491604800	16	4.71	ok	landeseite
+bequeme-laufschuhe-mit-dicker-sohle-629900	2603310737351620600	16	12.10	ok	landeseite

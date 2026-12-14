@@ -845,10 +845,10 @@
 #ohne-treffer 2026-12-14 search:car bluetooth fm transmitter
 #done search:tablet stand adjustable
 #ohne-treffer 2026-12-14 search:monitor light bar
-search:electric shaver men
-search:hair clipper cordless
-search:eye massager heated
-search:neck massager electric
+#ohne-treffer 2026-12-14 search:electric shaver men
+#done search:hair clipper cordless
+#done search:eye massager heated
+#done search:neck massager electric
 search:mini printer thermal
 search:label maker portable
 search:digital kitchen scale
