@@ -8,6 +8,10 @@
 
 
 
+
+## 2026-12-14 · 👗💍 Outfit-Helfer: 30 Kategorie-Chips für Kleider, Schmuck und Accessoires (Betreiber «outfit helfer mit allem kleider und schmuck»)
+`templates/page.outfit-helfer.json` `filters` = 30 geprüfte Kollektionen (Damen: Kleider, Blusen, T-Shirts, Pullover, Strickjacken, Hosen, Jeans, Röcke, Sets, Jacken, Hoodies · Herren: Hemden, Poloshirts, T-Shirts, Pullover, Hosen, Jeans, Jacken, Hoodies · Schmuck: Ohrringe, Ringe, Ketten mit Anhänger, Schmuck-Sets, Premium-Schmuck · Accessoires: Mützen/Schals, Caps/Hüte, Tücher, Gürtel, Handschuhe, Taschen); Schema-Limit in `sections/lx-outfit.liquid` von 12 auf 30. Chips lesen nur Titel/Handle (billig); Produktseiten-Last bleibt bei `opening` (16, unverändert). Sicherungen `theme_backup/*.vor-alles-1412`, Rücklesen OK (30 Chips im HTML). Stabilität: direkt nach dem Schreiben 3 von 32 Abrufen HTTP 500 (Warmlauf), danach 20/20 und 29/30. Rückweg: die zwei Sicherungsdateien zurückschreiben. Schmuck-Handles heissen `sub-ohrringe`/`sub-ringe` (nicht `ohrringe`); Armbänder und Halsketten haben keine eigene gleichnamige Kollektion.
+
 ## 2026-12-14 · ✅ Top-50-Landeseiten gegen CJ-Namen geprüft (Erinnerung 01:35 UTC)
 Alle 50 Produkt-Landeseiten (30 T) per CJ-API abgefragt (`/tmp/claude-0/kw/top50.py`): bei keiner weicht die Produktart vom CJ-Namen ab. Stichproben genauer gelesen: «Fleece-Bademantel» (CJ «Pajama Set Loungewear») ist laut Hauptbild ein Bademantel; M22-Drohne nennt 4K UND 6K korrekt je Variante; 3-teiliges Winterset passt. 14 Seiten ohne CJ-Namen sind eigene Druck-/Fortura-Produkte (kein CJ). Variantennamen-Erstlauf: `_variantennamen_sicherung.jsonl` 2'882 Zeilen (≈ 2'900) = fertig. Uhren-Satzregeln (Schale→Gehäuse, Zifferblatt) bleiben offen, noch kein Skript dafür.
 

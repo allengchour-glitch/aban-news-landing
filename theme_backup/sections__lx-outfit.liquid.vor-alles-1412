@@ -1,0 +1,92 @@
+{%- comment -%}
+  LuxeStyle Outfit-Helfer. One block per reviewed colour, sizes by Shopify ID.
+  Keep the selected article and approved IDs together. No photo uploads.
+{%- endcomment -%}
+{%- liquid
+  assign fr = false
+  if request.locale.iso_code == 'fr'
+    assign fr = true
+  endif
+-%}
+{{ 'lx-outfit.css' | asset_url | stylesheet_tag }}
+{{ 'lx-outfit-shop.css' | asset_url | stylesheet_tag }}
+<lx-outfit class="lxof" data-lang="{% if fr %}fr{% else %}de{% endif %}" data-currency="{{ cart.currency.iso_code | escape }}" data-root="{{ routes.root_url | escape }}">
+  <header class="of-head">
+    <div>
+      <span class="of-brand">LuxeStyle <i></i> Atelier</span>
+      <h1>{% if fr %}Composez votre tenue{% else %}Outfit-Helfer{% endif %}</h1>
+    </div>
+    <p>{% if fr %}Un look pour commencer. Changez une pièce, gardez vos coups de cœur.{% else %}Starte mit einem Look. Tausche Teile und behalte deine Favoriten.{% endif %}</p>
+  </header>
+  {%- for category in section.settings.filters -%}
+    <span hidden data-catalog-filter="{{ category.handle | escape }}">{{ category.title | escape }}</span>
+  {%- endfor -%}
+  {%- comment -%}Read the three menu levels, without fetching each collection or its products.{%- endcomment -%}
+  {%- capture paths -%}[
+    {%- for area in linklists['main-menu'].links -%}
+      {%- unless forloop.first -%},{%- endunless -%}
+      [{{ area.url | json }},{{ area.title | json }},[
+        {%- for group in area.links -%}
+          {%- unless forloop.first -%},{%- endunless -%}
+          [{{ group.url | json }},{{ group.title | json }},[
+            {%- for leaf in group.links -%}
+              {%- unless forloop.first -%},{%- endunless -%}
+              [{{ leaf.url | json }},{{ leaf.title | json }}]
+            {%- endfor -%}
+          ]]
+        {%- endfor -%}
+      ]]
+    {%- endfor -%}
+  ]{%- endcapture -%}
+  <div hidden data-of-menu>{{ paths | escape }}</div>
+  {%- if cart.currency.iso_code == 'CHF' -%}
+    {%- for gallery in section.settings.opening -%}
+      {%- if gallery.handle != blank and gallery.products_count > 0 -%}
+        {%- capture first_page -%}
+          {%- render 'lx-outfit-row', rows: gallery.products, pager: gallery, opening: true, currency: cart.currency.iso_code -%}
+        {%- endcapture -%}
+        <div hidden data-of-first="{{ gallery.handle | escape }}">{{ first_page | escape }}</div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  <div data-studio>
+    <p>{% if fr %}Vos tenues se préparent.{% else %}Deine Looks werden zusammengestellt.{% endif %}</p>
+    <a href="{{ routes.collections_url }}">{% if fr %}Voir les collections{% else %}Kollektionen entdecken{% endif %}</a>
+  </div>
+  <p class="of-sr" data-notice role="status" aria-live="polite" aria-atomic="true"></p>
+  <script type="application/json" data-catalog>[
+  {%- capture escaped_lt -%}\u003c{%- endcapture -%}
+  {%- assign sent = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.article == blank or block.settings.code == blank -%}{%- continue -%}{%- endif -%}
+    {%- capture row -%}
+      {%- render 'lx-outfit-row', detail: block.settings.article, preset: block.settings, french: fr, currency: cart.currency.iso_code -%}
+    {%- endcapture -%}
+    {%- if row != blank -%}
+      {%- if sent > 0 -%},{%- endif -%}
+      {{- row | replace: '<', escaped_lt -}}
+      {%- assign sent = sent | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  ]</script>
+</lx-outfit>
+<script src="{{ 'lx-outfit-cart.js' | asset_url }}" defer></script>
+<script src="{{ 'lx-outfit-filter.js' | asset_url }}" defer></script>
+<script src="{{ 'lx-outfit-shop.js' | asset_url }}" defer></script>
+<script src="{{ 'lx-outfit.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name":"LuxeStyle Outfit-Helfer",
+  "tag":"section",
+  "max_blocks":40,
+  "settings":[{"type":"collection_list","id":"filters","label":"Kategorien für die Shopauswahl","limit":12},
+    {"type":"collection_list","id":"opening","label":"Erste Seite direkt laden","limit":16}],
+  "blocks":[{"type":"piece","name":"Geprüfte Ausführung","settings":[
+    {"type":"product","id":"article","label":"Artikel"},
+    {"type":"text","id":"code","label":"Platz in der Vorlage","info":"Beim Austausch den Code behalten. Neue IDs und Bild prüfen."},
+    {"type":"text","id":"de","label":"Kurzname Deutsch"},
+    {"type":"text","id":"fr","label":"Kurzname Französisch"},
+    {"type":"textarea","id":"ids","label":"Freigegebene Varianten-IDs","info":"Nur eine Farbe pro Block. Grössen mit Komma trennen."}
+  ]}]
+}
+{% endschema %}
