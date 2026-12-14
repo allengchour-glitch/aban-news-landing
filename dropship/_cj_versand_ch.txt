@@ -2786,3 +2786,11 @@ gid://shopify/Product/15524079305089	ok	Magnetisches Lernspielzeug für Kinder
 gid://shopify/Product/16800083083655	ok	Kompakte Powerbank-Tasche in Schwarz
 gid://shopify/Product/16603767505287	ok	Tragbarer Infrarot-Zähler mit Magnetfuss
 gid://shopify/Product/16800550715783	ok	Facial Steamer Nano Spray – 14x20x13,5 cm
+gid://shopify/Product/16801090306439	ok	90° Drehmomentschlüssel akkubetrieben
+gid://shopify/Product/16800923287943	ok	Mini-Akku-Schraubendreher-Set – 88-Teile
+gid://shopify/Product/16800968966535	ok	Elektrische Lunchbox mit Akku
+gid://shopify/Product/16800904872327	ok	Magnetisches Bluetooth-Tastatur-Set für iPad
+gid://shopify/Product/16800551993735	ok	Künstliche Wimpern mit magnetischem Eyeliner-Set
+gid://shopify/Product/16800900809095	ok	Wandlampe mit Magnet-Sensor und wiederaufladbarer LED
+gid://shopify/Product/16766895653255	ok	Universal Presswasserhahn-Sprayer 360° drehbar
+gid://shopify/Product/15448951718273	ok	Kinder Velohelm mit Magnetbrille
