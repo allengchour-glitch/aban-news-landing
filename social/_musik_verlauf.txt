@@ -726,3 +726,4 @@
 2026-12-13T20:05:41.313Z	luxe-epic-warm.wav	28.8	allgemein	cjreel-1723208663940214784	stimme:nein	fehler
 2026-12-13T20:31:06.713Z	luxe-epic-fantasy.wav	34.48	allgemein	cjreel-EAD69758-E1CF-41B1-AEA9-53CE524CEC27	stimme:nein	anteil
 2026-12-14T01:46:15.000Z	luxe-epic-anime.wav	4.86	haustier	bildreel-plusch-tiertragetasche-fur-kleine-haustiere-646400	stimme:nein	anteil	quelle:bild
+2026-12-14T01:47:25.000Z	luxe-epic-hero.wav	5.72	beauty	bildreel-multifunktionales-elektrisches-kopfmassagegera-623900	stimme:nein	anteil	quelle:bild
