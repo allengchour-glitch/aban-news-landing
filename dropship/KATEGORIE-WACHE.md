@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-14T11:30Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-14T12:43Z
 
-Aktive gescannt: 70 · ohne Kategorie: 70 · heute gesetzt: 37 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 51 · ohne Kategorie: 51 · heute gesetzt: 18 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- bambusfaser-make-up-entferner-pad-mit-waschbar-1c7cd8 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- rhombus-zirkonia-kubanische-kette-471134 · Schmuck → Apparel & Accessories > Jewelry
-- armreif-in-rosegold-77320f · Schmuck → Apparel & Accessories > Jewelry
-- paar-armband-aus-titanstahl-dce2a0 · Schmuck → Apparel & Accessories > Jewelry
-- armband-mit-muschelblume-293376 · Schmuck → Apparel & Accessories > Jewelry
+- hefengyu-mannercreme-feuchtigkeitsspendend-olf-062260 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- silikon-gesichtspflegeinstrument-6000-rpm-806928 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- led-lichtmaske-fur-das-gesicht-504128 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- bart-spray-60-ml-024512 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- rotierbare-ems-warme-augencreme-therapie-instr-863680 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
 

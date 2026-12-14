@@ -1,11 +1,13 @@
 {
- "stand": "2026-12-13T15:35Z",
+ "stand": "2026-12-14T12:44Z",
  "profil": "gid://shopify/DeliveryProfile/152621121927",
  "stufe": 3,
  "stufe_seit": "2026-11-27",
  "google_stichprobe": 31,
- "tarife_ok": true,
- "befunde": [],
+ "tarife_ok": false,
+ "befunde": [
+  "CH/Standard: Bedingungen [[]] ≠ General [[('TOTAL_PRICE', 'GREATER_THAN_OR_EQUAL_TO', 0.0), ('TOTAL_PRICE', 'LESS_THAN_OR_EQUAL_TO', 49.99)]]"
+ ],
  "schwelle_befunde": [],
  "soll_produkte": 1596,
  "im_profil_varianten": 3916,
