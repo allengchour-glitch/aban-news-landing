@@ -25,6 +25,10 @@
 
 
 
+
+## 2026-12-14 · 📬 CJ-Mail zu LX1056/LX1058 gelesen (nur lesen, nichts gesendet)
+CJ-Support (14.12. 12:24 UTC) lehnt jede Auskunft per Mail ab (keine Ursache, kein Versanddatum, keine Stornierung): nur Ticket im CJ-Portal oder Online-Chat → Betreiber-Karte `cj_ticket_1056` auf der Klickliste bleibt. Dazu zwei CJ-Notifications «Price Adjustment» (SD2612080937590641300 = LX1058, 14.12.; SD2612091920100643700 = LX1061, 13.12.): beide Aufträge stehen laut API auf SHIPPED (LX1056 UNSHIPPED, ohne Preismail). Ob die Preisdifferenz noch offen ist, sieht nur der Betreiber im CJ-Konto; Zahlung bleibt seine.
+
 ## 2026-12-14 · 🧠 Verbesserungsrunde 12:25 UTC: Zweites-Gehirn-Wächter wieder still
 Gemessen: `tools/zweites_gehirn.py --wacht` meldete 2 NEU (`seo-teil` in `automation/seo-optimizer_test.mjs`, `stille-null` in `automation/test_anlass_lauf.py`). Beide sind Test-Dateien mit Absicht (Fake-Shop, der Shopifys Teil-seo-Nullung nachbildet; Test-Ersatz für gql) = Fehlalarme. Getan: beide Zeilen in `dropship/_zweites_gehirn_basis.txt`; Nachmessung 166 Befunde · 0 NEU. Sonst: Reels-Vorrat 8 (≥ 5), keine Tracebacks in /tmp/*.log, Aufseher=1, 4 CJ-Runner. Offen aus FOLGEAUFGABEN ohne Betreiber: Uhren-Kollektionen (7), Hunde-Chips (8).
 
