@@ -1,10 +1,12 @@
 {
- "stand": "2026-12-13T14:16Z",
+ "stand": "2026-12-14T06:46Z",
  "links_alt": 1535,
- "links_neu": 1529,
- "rueckgang": 6,
+ "links_neu": 1528,
+ "rueckgang": 7,
  "neu": [
-  "spielzeug-vor-weihnachten"
+  "schneidebretter",
+  "spielzeug-vor-weihnachten",
+  "wandregale"
  ],
  "weg": [
   "akkus-18650-lithium",
@@ -13,7 +15,10 @@
   "powerbanks-magnetisch",
   "powerbanks-mini",
   "powerbanks-mit-kabel",
-  "powerbanks-solar"
+  "powerbanks-solar",
+  "regale-wandregale-wand",
+  "rizinusoel",
+  "schneidebretter-bretter"
  ],
  "geschrieben": false
 }
