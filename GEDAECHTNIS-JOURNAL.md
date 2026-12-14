@@ -23,6 +23,10 @@
 
 
 
+
+## 2026-12-14 · 🛩️ Drohnen-Flugwetter wird täglich nachgezogen (Wächter + Regel)
+Neue Kamera-/Mini-Drohnen sollen den Hinweis automatisch bekommen: `fixer_keepalive.sh` ruft `drohne_wetterhinweis_0.py` (SCHARF=1, idempotent über Marke, Sicherung + Rücklesen) einmal je 24 h (Log /tmp/drohne_wetter.log). Gemessen: Syntax ok, Selbsttest ok, Trockenlauf 83 Kandidaten, 0 neu. Der laufende Aufseher liest die Änderung erst nach seinem nächsten Neustart (Bash hält die Schleife im Speicher).
+
 ## 2026-12-14 · 👗 Outfit-Helfer besser: mehr Platz für die Artikelliste am Handy
 Betreiber «outfit helfer besser machen». Gemessen: Seite 20/20 und 16/16 HTTP 200 (die 3 Fehler 500 vom Anfang waren der bekannte Zufalls-500 des ganzen Shops, nicht der Mixer); Browsertest `automation/mix_test_0.mjs` 42 Chips, 229→302 Artikel, keine JS-Fehler. Befund am Handy-Screenshot (390 px): Plätze oben nahmen ~40 % der Höhe, die Artikelliste nur 1,5 Zeilen. Änderung: `assets/lx-outfit-shop.css`, Zeile `.mx-layout` bei ≤ 730 px: `clamp(178px,34dvh,355px)` → `clamp(150px,27dvh,300px)`; Live-Rücklesen identisch, Screenshot nachher: ~70 px mehr Liste, Plätze weiter lesbar. Sicherung `theme_backup/assets__lx-outfit-shop.css.vor-platz-1412` (Rückweg: diese Datei hochladen). Offen (nur auf Wunsch): Chip-Leiste gruppieren, Seitengrösse 36 unverändert (Liquid-500-Risiko).
 

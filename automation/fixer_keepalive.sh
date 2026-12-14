@@ -1717,6 +1717,17 @@ PY
       echo "$(date -u +%H:%M) groessenwert_normieren: $(tail -1 "$GK")"
     fi
   fi
+  # DROHNEN-FLUGWETTER (14.12.2026, Betreiber «ja» nach Kundenfrage Regen/Wind): neue Kamera-/Mini-Drohnen bekommen den Hinweis täglich
+  # nachgezogen (idempotent über Marke <!--lx-drohne-wetter-->, Sicherung + Rücklesen im Skript).
+  DW=/tmp/drohne_wetter.log
+  if [ -f "$REPO/automation/drohne_wetterhinweis_0.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$DW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ]; then
+      touch "$DW"
+      ( cd "$REPO" && SCHARF=1 timeout 900 python3 automation/drohne_wetterhinweis_0.py >> "$DW" 2>&1 )
+      echo "$(date -u +%H:%M) drohne_wetter: $(tail -1 "$DW")"
+    fi
+  fi
   # GOOGLE-NACHFRAGE-LÜCKE (02.10.2026, Betreiber «weiter push überall»): 57 % der Google-Sitzungen (150 T) landeten auf
   # Seiten, die heute Entwürfe sind (Dry Bag 82, Rizinus-Set 55) — Google listet nur Kaufbares. Täglich: tote Google-
   # Landeseiten mit Nachfrage → generischer CJ-Suchauftrag VORNE in cj_search_queue.txt (Hausregeln, Marken, Saison).
