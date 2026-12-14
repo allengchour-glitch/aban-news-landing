@@ -611,3 +611,7 @@ gid://shopify/Product/16800065192327	concealer-stick-set-mit-3-farben-617300	Con
 gid://shopify/Product/16800372883847	handgemachtes-kupfer-armband-mit-totenkopf-114688	Handgemachtes Kupfer-Armband mit Totenkopf
 gid://shopify/Product/16800372949383	automatischer-futterautomat-mit-app-steuerung-062976	Automatischer Futterautomat mit App-Steuerung
 gid://shopify/Product/16800969032071	cardigan-jacke-aus-polyester-605500	Cardigan-Jacke aus Polyester
+gid://shopify/Product/16801103020423	uv-led-nagellampe-mit-display-45-w-15-lampen-64d04d	UV/LED-Nagellampe mit Display · 45 W · 15 Lampen
+gid://shopify/Product/16801103053191	press-on-nagel-mit-totenkopf-781952	Press-on-Nägel mit Totenkopf
+gid://shopify/Product/16801103085959	stiftehalter-mit-stauraum-fur-den-schreibtisch-1d5222	Stiftehalter mit Stauraum für den Schreibtisch
+gid://shopify/Product/16801136148871	kunstliche-fingernagel-zum-aufkleben-lang-spit-531200	Künstliche Fingernägel zum Aufkleben, lang spitz

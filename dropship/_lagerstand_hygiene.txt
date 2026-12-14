@@ -1367,3 +1367,5 @@ gid://shopify/Product/15448803508609	draft-ausverkauft	Vitamin E Feuchtigkeitssp
 gid://shopify/Product/15448803574145	draft-ausverkauft	Fruchtiger Lipgloss, 8er-Pack
 gid://shopify/Product/15448803639681	draft-ausverkauft	Abziehbare Lippenfarbe Matt
 gid://shopify/Product/15448803803521	draft-ausverkauft	Shuguang Lip Honey Frucht-Geschmack
+gid://shopify/Product/15501865550209	draft-ausverkauft	Elektrische Pinselreiniger
+gid://shopify/Product/15501941211521	draft-ausverkauft	Rückentasche aus Vintage-Leder
