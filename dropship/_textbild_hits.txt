@@ -20910,3 +20910,6 @@ gid://shopify/Product/16800442974599	21->1	Atmungsaktiver Sitzkissen aus Icesilk
 gid://shopify/Product/16800500646279	35->0	Flache Sandalen mit quadratischem Kopfteil
 gid://shopify/Product/16800550715783	13->0	Facial Steamer Nano Spray – 14x20x13,5 cm
 gid://shopify/Product/16800551240071	41->1	Flat Butterfly Sandalen
+gid://shopify/Product/15427281027457	13->0	T-Shirt «Merci»
+gid://shopify/Product/15427283091841	14->0	Mauspad «Baehnli»
+gid://shopify/Product/15427284992385	30->0	Tasche «Matterhorn»
