@@ -866,10 +866,10 @@
 #ohne-treffer 2026-12-14 search:electric screwdriver set usb
 #done search:ratchet wrench set
 #ohne-treffer 2026-12-14 search:socket wrench set
-search:adjustable wrench
-search:multi tool pliers
-search:digital multimeter
-search:laser distance meter
+#ohne-treffer 2026-12-14 search:adjustable wrench
+#done search:multi tool pliers
+#ohne-treffer 2026-12-14 search:digital multimeter
+#ohne-treffer 2026-12-14 search:laser distance meter
 search:laser level self leveling
 search:digital caliper
 search:stud finder wall scanner

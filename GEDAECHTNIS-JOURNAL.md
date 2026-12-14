@@ -7,6 +7,10 @@
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
 
+
+## 2026-12-14 · ✅ Top-50-Landeseiten gegen CJ-Namen geprüft (Erinnerung 01:35 UTC)
+Alle 50 Produkt-Landeseiten (30 T) per CJ-API abgefragt (`/tmp/claude-0/kw/top50.py`): bei keiner weicht die Produktart vom CJ-Namen ab. Stichproben genauer gelesen: «Fleece-Bademantel» (CJ «Pajama Set Loungewear») ist laut Hauptbild ein Bademantel; M22-Drohne nennt 4K UND 6K korrekt je Variante; 3-teiliges Winterset passt. 14 Seiten ohne CJ-Namen sind eigene Druck-/Fortura-Produkte (kein CJ). Variantennamen-Erstlauf: `_variantennamen_sicherung.jsonl` 2'882 Zeilen (≈ 2'900) = fertig. Uhren-Satzregeln (Schale→Gehäuse, Zifferblatt) bleiben offen, noch kein Skript dafür.
+
 ## 2026-12-14 · 🔗 Tote Produktlinks in Ratgebern: 12 Umleitungen angelegt
 Befund aus dem Aufräum-Lauf 13.12.: 12 gedraftete Produkte (4 Düfte, 6 Powerbanks inkl. 2 Solar, Foundation, Messerhalter) wurden aus 11 veröffentlichten Ratgebern/Seiten verlinkt und lieferten 404, weil Draft-Läufe keinen urlRedirect setzen. Neues Werkzeug `automation/tote_produktlinks_umleiten.py` (Standard Trockenlauf, `SCHARF=1` schreibt; Selbsttest 9/9; Ziel nur wenn Kollektion Veröffentlichungen hat und ≥ 5 Produkte; Body der Seiten wird nie angefasst). Echtlauf: 12 angelegt (Düfte → parfum-duefte, Powerbanks → powerbanks / powerbanks-solar, Foundation → make-up, Messerhalter → messerschaerfer), Mutation gab je Redirect-ID zurück. Offen: POD-Handle `hardcase-iphone…` (Editor-Seite, kein passendes Ziel, nicht anfassen) und Einbau als Tageswächter im Aufseher (`tools/taegliche_pruefungen.py`). Lehre: Fehler der Admin-API-Felder (`publishedOnCurrentPublication`, `onlineStoreUrl` gibt es auf Collection nicht) → `resourcePublicationsCount`.
 
