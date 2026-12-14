@@ -26592,3 +26592,22 @@ gid://shopify/Product/16799829590407	Farbe	gid://shopify/ProductOptionValue/6017
 gid://shopify/Product/16799829590407	Farbe	gid://shopify/ProductOptionValue/60176599220615	Beige V Neck	Beige V-Ausschnitt	2026-12-13T08:13Z
 gid://shopify/Product/15447890821505	Farbe	gid://shopify/ProductOptionValue/12309917303169	14 Ivory Rosa	14 Elfenbein-Rosa	2026-12-14T05:30Z
 gid://shopify/Product/15448925307265	Farbe	gid://shopify/ProductOptionValue/12296634139009	Rose Man-45x45 Kissenbezug	Rosé Herren-45x45 Kissenbezug	2026-12-14T05:40Z
+gid://shopify/Product/15449121784193	Farbe	gid://shopify/ProductOptionValue/12450899034497	Retro Rot, Mit Ösen	Retro-Rot, Mit Ösen	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064142727	Set1	Set 1	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064175495	Set2	Set 2	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064208263	Set3	Set 3	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064241031	Set4	Set 4	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064273799	Set5	Set 5	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064306567	Set6	Set 6	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064339335	Set7	Set 7	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064372103	Set8	Set 8	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064404871	Set9	Set 9	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064437639	Set10	Set 10	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064470407	Set11	Set 11	2026-12-14T05:47Z
+gid://shopify/Product/15449133613441	Farbe	gid://shopify/ProductOptionValue/58746064503175	Set12	Set 12	2026-12-14T05:47Z
+gid://shopify/Product/15449407619457	Ausführung	gid://shopify/ProductOptionValue/12034198798721	Hellrosa, 1200ML-1 Stück	Hellrosa, 1200 ml-1 Stück	2026-12-14T05:47Z
+gid://shopify/Product/15449489310081	Modell	gid://shopify/ProductOptionValue/58746069582215	Set1	Set 1	2026-12-14T05:47Z
+gid://shopify/Product/15449489310081	Modell	gid://shopify/ProductOptionValue/58746069614983	Set2	Set 2	2026-12-14T05:47Z
+gid://shopify/Product/15449489310081	Modell	gid://shopify/ProductOptionValue/58746069647751	Set3	Set 3	2026-12-14T05:47Z
+gid://shopify/Product/15449489310081	Modell	gid://shopify/ProductOptionValue/58746069680519	Set4	Set 4	2026-12-14T05:47Z
+gid://shopify/Product/15449489310081	Modell	gid://shopify/ProductOptionValue/58746069713287	Set5	Set 5	2026-12-14T05:47Z
