@@ -31,6 +31,10 @@
 
 
 
+
+## 2026-12-14 · 🐕 Folgeaufgabe 8 (Hunde «zu grob») gemessen: überholt
+Frischer Export mit Tags: 2'186 aktive Produkte mit `kat-hunde`, 324 (15 %) ohne `sort-tier-*`; das Hauptmenü «Haustiere» führt alle Unterkollektionen (tier-leinen, tier-halsbaender, tier-geschirre, tier-halsband-leine-sets, tierspielzeug, tier-naepfe-fuettern, haustier-tech, tierbetten-kratzbaeume, hunde-katzen-kleidung …). Die Lücke von 52 % stammte aus dem Stand vor dem Menü-Umbau. Nichts geändert.
+
 ## 2026-12-14 · ✉️ Fünf Warenkorb-Mails gesendet (Betreiber «ja, mach mails an die abgebrochenen kassen»)
 Messung 14 T: Sitzungen +35 % ggü. Vormonat; Google product_sync 43 Sitzungen → 2 Käufe (4,6 %), chatgpt.com 701 → 6 (0,9 %); Startseite 286 Sitzungen, 125 mit Warenkorb, 28 an der Kasse, 1 Kauf = Kasse ist der Engpass. 9 abgebrochene Kassen seit 30.11. (CHF 476), alle mit E-Mail; Klaviyo «Abandoned Checkout · 1 Std» live. Gesendet über Zoho ALS info@luxestyle.ch an die 5 Kassen, die ≥ 24 h alt, nicht abgeschlossen und von Neukunden waren (ausgelassen: 2 von heute — Klaviyo-Erinnerung läuft noch —, 1 ohne Erreichbarkeit unter 24 h, 1 Bestandskunde mit laufender Drohnen-Betreuung). Text: kein Rabatt, Hilfsangebot, Zahlarten TWINT/Karte/Klarna, Rückkehr-Link, ehrlich «10–20 Werktage, bis Weihnachten nicht garantiert». Vorname leer lassen, wenn das Namensfeld offenbar ein Nachname ist (einmal «Bachmann»). Adressen/Namen/Links NICHT im Repo (Temp-Dateien gelöscht). Wiedervorlage 15.12. 09:00 UTC: Antworten (Entwurf, nicht senden) + Wirkung.
 
