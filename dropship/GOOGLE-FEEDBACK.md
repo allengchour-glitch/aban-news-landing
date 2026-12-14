@@ -1,23 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-13T12:28Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-14T08:53Z
 
-Gescannt: 62305 aktive Produkte in 250 Seiten (vollständig), 351 s. Meldungen nur für Shopping Ads (ignoriert): 7289.
+Gescannt: 63054 aktive Produkte in 253 Seiten (vollständig), 706 s. Meldungen nur für Shopping Ads (ignoriert): 7091.
 
-Rückmeldungs-Abdeckung (21.10.2026): 54762 von 62305 aktiven Produkten (87.9 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 271 / 800, jüngste Rückmeldung 2026-12-13T12:28:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 55720 von 63054 aktiven Produkten (88.4 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 1014 / 1042, jüngste Rückmeldung 2026-12-14T08:41:19Z.
 
-## Free-Listings-Blocker: 30
+## Free-Listings-Blocker: 25
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 16 | 0 | – |
-| Unable to show image | 5 | 0 | – |
-| Image processing or experiencing delays | 4 | 0 | – |
-| Image not processed | 4 | 0 | – |
+| Promotional overlay on image | 19 | 0 | – |
+| Image processing or experiencing delays | 2 | 0 | – |
+| Image not processed | 2 | 0 | – |
 | Tobacco products & related equipment | 1 | 0 | – |
+| Image too small | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 41
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 31
 
-- Image under review: 35
-- Title under review: 6
+- Image under review: 29
+- Title under review: 2
 
 Verweildauer (dropship/_google_pruefung_seit.json): 3 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -35,32 +35,34 @@ Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 302
+- Inappropriate image: 289
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 90
-- Personalized advertising: legal restrictions: 15
+- Personalized advertising: personal hardships: 87
+- Personalized advertising: legal restrictions: 11
 - Personalized advertising: Identity and belief: 4
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 59
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 3
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 60
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 4
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (16)
+### Promotional overlay on image (19)
 
 - intelligente-usb-heizhandschuhe-fur-den-winter-636200
 - wiederaufladbare-led-gesichtsmaske-309696
 - kabellose-5-in-1-ladestation-mit-wecker-606900
+- futterautomat-mit-kamera-fur-hunde-und-katzen-294976
 - taktisches-katzengeschirr-mit-leine-619000
 - zweifarbiges-kalbsleder-armband-fur-uhren-7128ac
 - satin-kissenbezug-diverse-farben-e39822
 - pilates-stange-mit-widerstandsbandern-dd3223
+- wandlampe-mit-drehschlussel-613248
 - wasserfester-freizeitrucksack-695ec9
 - agenda-buch-mit-englischem-inhalt-643456
 - teekanne-mit-magnetfilter-und-holzgriff-612900
@@ -70,45 +72,35 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232
 - pet-aufbewahrungsbox-mit-deckel-047552
 - heizende-massagekissen-fur-knie-und-schulter-165824
+- wandregal-fur-bad-mit-handtuchstange-und-haken-266048
 
-### Image processing or experiencing delays (4)
+### Image processing or experiencing delays (2)
 
 - leopard-print-sandalen-mit-grippsohle-696704
 - alphabet-babysuit-617300
-- wasserdichte-rutschfeste-herrenschuhe-zum-schn-611900
-- herren-freizeitschuh-aus-rindsleder-601400
 
 ### Tobacco products & related equipment (1)
 
 - intelligente-tragbare-kaffeetasse-081792
 
-### Image not processed (4)
+### Image not processed (2)
 
-- canvas-rucksack-retro-trend-college-style-273280
 - schultertasche-mit-retro-look-d9a8df
 - shopper-mit-print-und-reissverschlussfach-609500
-- langarm-hoodie-mit-lycra-uv-schutz-607000
 
-### Unable to show image (5)
+### Image too small (1)
 
-- business-computer-rucksack-grosse-kapazitat-612500
-- nackenkissen-625600
-- business-armbanduhr-mechanisch-wasserdicht-30-666240
-- vnox-vintage-cool-doppel-curb-kette-armband-fu-149056
-- fitness-armband-mit-farbdisplay-und-herzfreque-284224
+- herren-plaid-hoodie-mit-fleece-futter-637400
 
-### wartet: Image under review (35) — die ältesten zuerst
+### wartet: Image under review (29) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
 - matter-langanhaltender-flussiglippenstift-606500 (seit 2026-11-23)
-- peach-blossom-frosted-handgemalte-nagel-316928 (seit 2026-11-30)
 - 7er-set-kompressions-reisetaschen-616400 (seit 2026-12-05)
 - messengerbag-im-ethno-stil-canvas-f384ef (seit 2026-12-09)
 - 12-teiliges-lidschatten-eyeliner-pinselset-701184 (seit 2026-12-10)
-- 3-farben-ice-jelly-nude-gel-nagellack-set-629300 (seit 2026-12-10)
 - 8-teiliges-make-up-pinselset-mit-aufbewahrung-459584 (seit 2026-12-10)
-- air-cushion-bb-cream-feuchtigkeitsspendend-mat-620400 (seit 2026-12-10)
 - buro-shelf-629300 (seit 2026-12-10)
 - dinosaurier-rucksack-fur-kinder-mit-wirbelsaul-586624 (seit 2026-12-10)
 - doppelschirm-fur-zwei-personen-76-cm-4bd1aa (seit 2026-12-10)
@@ -117,30 +109,23 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - florales-midikleid-fur-selbstbewusste-frauen-617700 (seit 2026-12-10)
 - handgefertigtes-skizzenbuch-aus-rindsleder-633408 (seit 2026-12-10)
 - hd-digital-camcorder-mit-flip-screen-610600 (seit 2026-12-10)
-- herren-crossbody-tasche-aus-oxford-stoff-780712 (seit 2026-12-10)
-- herren-sneaker-mit-nieten-808960 (seit 2026-12-10)
 - japanische-porzellan-schale-fur-nudeln-reis-418688 (seit 2026-12-10)
 - kabelloses-2-4-ghz-tastatur-maus-set-807296 (seit 2026-12-10)
 - kissen-sandwich-keks-35-cm-992896 (seit 2026-12-10)
 - kuchen-schredder-aus-draht-abs-edelstahl-f6851b (seit 2026-12-10)
 - rattanmatte-und-eisseiden-kissenbezug-600900 (seit 2026-12-10)
 - rosen-beeren-baumwoll-twillstoff-840192 (seit 2026-12-10)
-- rundes-dekokissen-mit-cartoon-motiv-901504 (seit 2026-12-10)
 - titanium-schlange-armreif-620500 (seit 2026-12-10)
 - transparente-pe-zipper-kleidersacke-50-stk-612400 (seit 2026-12-10)
-- transporttasche-fur-war-drum-bluetooth-speaker-601400 (seit 2026-12-10)
 - wasserfester-universalkleber-c6fcd4 (seit 2026-12-10)
 - ceramische-quarz-uhr-mit-wasserdichtem-barrel-627900 (seit 2026-12-11)
 - herren-business-armbanduhr-leder-leuchtzeiger-617900 (seit 2026-12-11)
 - massagengurt-mit-vibration-und-warme-d8f40e (seit 2026-12-11)
-- multifunktionales-outdoor-survival-kit-664800 (seit 2026-12-12)
+- flache-romersandale-mit-d-ring-schnalle-406656 (seit 2026-12-14)
+- stiletto-pantolette-mit-transparenten-strassst-942720 (seit 2026-12-14)
 
-### wartet: Title under review (6) — die ältesten zuerst
+### wartet: Title under review (2) — die ältesten zuerst
 
-- 3-in-1-kuchenarmatur-mit-wasserfilter-630600 (seit 2026-12-12)
 - gps-hundehalsband-mit-locator-479680 (seit 2026-12-12)
-- leder-handgepacktasche-41-x-19-5-x-24-cm-682752 (seit 2026-12-12)
-- nagelclipper-set-in-rot-und-grau-990080 (seit 2026-12-12)
-- smartwatch-fur-damen-mit-schrittzahler-095552 (seit 2026-12-12)
-- smartwatch-retro-mit-herzfrequenz-touchscreen-153792 (seit 2026-12-12)
+- cardigan-mit-rundhalsausschnitt-und-3d-druck-671800 (seit 2026-12-14)
 

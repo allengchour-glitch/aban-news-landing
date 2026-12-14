@@ -1,27 +1,29 @@
 {
- "stand": "2026-12-13T12:28Z",
- "gescannt": 62305,
- "seiten": 250,
+ "stand": "2026-12-14T08:53Z",
+ "gescannt": 63054,
+ "seiten": 253,
  "vollstaendig": true,
- "blocker": 30,
+ "blocker": 25,
  "klassen": {
-  "Promotional overlay on image": 16,
-  "Unable to show image": 5,
-  "Image processing or experiencing delays": 4,
-  "Image not processed": 4,
-  "Tobacco products & related equipment": 1
+  "Promotional overlay on image": 19,
+  "Image processing or experiencing delays": 2,
+  "Image not processed": 2,
+  "Tobacco products & related equipment": 1,
+  "Image too small": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 7289,
+ "anzeigen_meldungen": 7091,
  "handles": {
   "Promotional overlay on image": [
    "intelligente-usb-heizhandschuhe-fur-den-winter-636200",
    "wiederaufladbare-led-gesichtsmaske-309696",
    "kabellose-5-in-1-ladestation-mit-wecker-606900",
+   "futterautomat-mit-kamera-fur-hunde-und-katzen-294976",
    "taktisches-katzengeschirr-mit-leine-619000",
    "zweifarbiges-kalbsleder-armband-fur-uhren-7128ac",
    "satin-kissenbezug-diverse-farben-e39822",
    "pilates-stange-mit-widerstandsbandern-dd3223",
+   "wandlampe-mit-drehschlussel-613248",
    "wasserfester-freizeitrucksack-695ec9",
    "agenda-buch-mit-englischem-inhalt-643456",
    "teekanne-mit-magnetfilter-und-holzgriff-612900",
@@ -30,42 +32,35 @@
    "einhand-tastatur-mit-maus-und-handyhalter-be7b37",
    "kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232",
    "pet-aufbewahrungsbox-mit-deckel-047552",
-   "heizende-massagekissen-fur-knie-und-schulter-165824"
+   "heizende-massagekissen-fur-knie-und-schulter-165824",
+   "wandregal-fur-bad-mit-handtuchstange-und-haken-266048"
   ],
   "Image processing or experiencing delays": [
    "leopard-print-sandalen-mit-grippsohle-696704",
-   "alphabet-babysuit-617300",
-   "wasserdichte-rutschfeste-herrenschuhe-zum-schn-611900",
-   "herren-freizeitschuh-aus-rindsleder-601400"
+   "alphabet-babysuit-617300"
   ],
   "Tobacco products & related equipment": [
    "intelligente-tragbare-kaffeetasse-081792"
   ],
   "Image not processed": [
-   "canvas-rucksack-retro-trend-college-style-273280",
    "schultertasche-mit-retro-look-d9a8df",
-   "shopper-mit-print-und-reissverschlussfach-609500",
-   "langarm-hoodie-mit-lycra-uv-schutz-607000"
+   "shopper-mit-print-und-reissverschlussfach-609500"
   ],
-  "Unable to show image": [
-   "business-computer-rucksack-grosse-kapazitat-612500",
-   "nackenkissen-625600",
-   "business-armbanduhr-mechanisch-wasserdicht-30-666240",
-   "vnox-vintage-cool-doppel-curb-kette-armband-fu-149056",
-   "fitness-armband-mit-farbdisplay-und-herzfreque-284224"
+  "Image too small": [
+   "herren-plaid-hoodie-mit-fleece-futter-637400"
   ]
  },
  "andere_apps": {
-  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 59,
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 3
+  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 60,
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 4
  },
  "nur_ausland": {
   "Alcoholic beverages [LI]": 4,
   "Missing shipping info in some countries [LI]": 2
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 90,
-  "Personalized advertising: legal restrictions": 15,
+  "Personalized advertising: personal hardships": 87,
+  "Personalized advertising: legal restrictions": 11,
   "Personalized advertising: Identity and belief": 4
  },
  "ziel_leer": {},
@@ -82,6 +77,7 @@
   ],
   "Personalized advertising: personal hardships": [
    "nagelpflege-stift-set-615900",
+   "ximonth-krauter-pflegestift-mit-pfefferminze-461762",
    "ximonth-nagelpflege-pflaster-956673",
    "high-waist-capri-leggings-aus-denim-613400",
    "umstands-leggings-mit-hoher-taille-und-ausgest-630700",
@@ -91,10 +87,10 @@
    "gelenkpflege-salbe-040769",
    "south-moon-perianalpflege-creme-056513",
    "south-moon-fuss-pflegelosung-944002",
-   "brustpump-spray-fur-stillzeit-114817",
    "schwangerschaftsstreifen-creme-30g-079362",
    "ximonth-nagelpflege-essenz-mit-bienengift-843393",
    "nagelpflege-stift-977410",
+   "smartwatch-mit-herzfrequenz-und-schlaf-trackin-947328",
    "kupfer-flechtkette-im-vintage-stil-622700",
    "tragetasche-fur-sauerstoffkonzentrator-613100",
    "microneedling-derma-roller-0-25-mm-399106",
@@ -107,7 +103,6 @@
    "aufblasbare-gehhilfe-fgaou914155",
    "atemaktiver-gurt-fur-schwangerschaft-633728",
    "stillkissen-mit-lagerungskissen-608100",
-   "schulter-und-umhangetasche-aus-vollnarbenleder-614900",
    "umstands-jeans-shorts-mit-rissen-637900",
    "u-formiges-schwangerschafts-und-stillkissen-617200",
    "kabellose-tattoo-maschine-4-gang-einstellbar-627008",
@@ -145,7 +140,6 @@
    "tattoo-und-augenbrauen-maschine-433280",
    "danhui-hand-tattoo-stift-set-001088",
    "mutterkissen-mit-rucken-und-bauchstutze-633200",
-   "halbliegendes-kissen-fur-magen-und-speiserohre-609600",
    "umstands-kleid-mit-ruschensaum-634400",
    "u-formiges-seitenschlaf-wickelkissen-616000",
    "elektrischer-haarschneider-mit-akku-7d2ddd",
@@ -168,9 +162,7 @@
    "stillkissen-in-u-form-205120",
    "seitenschlaferkissen-mit-baumwollfullung-30x57-656000",
    "schwangerschaftskissen-u-form-mit-bezug-467776",
-   "stillkissen-mit-gurtel-und-stutzkissen-749376",
-   "umstandspyjama-mit-blumenmuster-3-teilig-818432",
-   "spitzen-midikleid-fur-schwangerschaft-schwarz-042944"
+   "fetaler-herzfrequenzmesser-mit-doppler-sensor-394944"
   ],
   "Personalized advertising: legal restrictions": [
    "thermohose-mit-knieschutz-618600",
@@ -183,27 +175,20 @@
    "edelstahl-ruhrspaten-fur-maische-und-wurze-168000",
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
    "elastisches-seidenhemd-fur-herren-langarmlig-619500",
-   "lassige-shirtjacke-mit-blau-weissem-karomuster-607300",
-   "kristallglas-vortex-rotwein-entkorker-set-541440",
-   "abendkleid-mit-off-shoulder-50a39e",
-   "suspendiertes-meerjungfraukleid-692352",
-   "strickkleid-mit-silberfaden-zopfmuster-936896"
+   "lassige-shirtjacke-mit-blau-weissem-karomuster-607300"
   ]
  },
  "wartet": {
-  "Image under review": 35,
-  "Title under review": 6
+  "Image under review": 29,
+  "Title under review": 2
  },
  "handles_wartet": {
   "Image under review": [
-   "3-farben-ice-jelly-nude-gel-nagellack-set-629300",
    "dreilagiges-magnetarmband-aus-rotkupfer-634400",
    "matter-langanhaltender-flussiglippenstift-606500",
    "hd-digital-camcorder-mit-flip-screen-610600",
    "3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264",
-   "air-cushion-bb-cream-feuchtigkeitsspendend-mat-620400",
    "herren-business-armbanduhr-leder-leuchtzeiger-617900",
-   "rundes-dekokissen-mit-cartoon-motiv-901504",
    "dinosaurier-rucksack-fur-kinder-mit-wirbelsaul-586624",
    "8-teiliges-make-up-pinselset-mit-aufbewahrung-459584",
    "lederrucksack-crazy-horse-im-retro-stil-959488",
@@ -212,13 +197,10 @@
    "buro-shelf-629300",
    "7er-set-kompressions-reisetaschen-616400",
    "rosen-beeren-baumwoll-twillstoff-840192",
-   "transporttasche-fur-war-drum-bluetooth-speaker-601400",
    "transparente-pe-zipper-kleidersacke-50-stk-612400",
-   "peach-blossom-frosted-handgemalte-nagel-316928",
    "florales-midikleid-fur-selbstbewusste-frauen-617700",
    "12-teiliges-lidschatten-eyeliner-pinselset-701184",
    "rattanmatte-und-eisseiden-kissenbezug-600900",
-   "herren-crossbody-tasche-aus-oxford-stoff-780712",
    "ceramische-quarz-uhr-mit-wasserdichtem-barrel-627900",
    "handgefertigtes-skizzenbuch-aus-rindsleder-633408",
    "kuchen-schredder-aus-draht-abs-edelstahl-f6851b",
@@ -227,22 +209,18 @@
    "kabelloses-2-4-ghz-tastatur-maus-set-807296",
    "doppelschirm-fur-zwei-personen-76-cm-4bd1aa",
    "elektrischer-damenrasierer-2-in-1-usb-aufladba-616400",
-   "herren-sneaker-mit-nieten-808960",
    "wasserfester-universalkleber-c6fcd4",
    "massagengurt-mit-vibration-und-warme-d8f40e",
-   "multifunktionales-outdoor-survival-kit-664800"
+   "stiletto-pantolette-mit-transparenten-strassst-942720",
+   "flache-romersandale-mit-d-ring-schnalle-406656"
   ],
   "Title under review": [
    "gps-hundehalsband-mit-locator-479680",
-   "3-in-1-kuchenarmatur-mit-wasserfilter-630600",
-   "nagelclipper-set-in-rot-und-grau-990080",
-   "smartwatch-fur-damen-mit-schrittzahler-095552",
-   "smartwatch-retro-mit-herzfrequenz-touchscreen-153792",
-   "leder-handgepacktasche-41-x-19-5-x-24-cm-682752"
+   "cardigan-mit-rundhalsausschnitt-und-3d-druck-671800"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 302
+  "Inappropriate image": 289
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -296,7 +274,6 @@
    "stahlflasche-sport-damen-500-ml-631500",
    "vulkan-flammen-aroma-diffusor-luftbefeuchter-860288",
    "erhohter-futternapf-fur-katzen-mit-transparent-253504",
-   "seifenblasen-maschinenpistole-583168",
    "einpersonen-schlafpad-638600",
    "arm-strength-trainer-627900",
    "farbenfroher-luftbefeuchter-mit-mikroatomisier-549504",
@@ -363,7 +340,6 @@
    "micro-strahl-lifting-apparat-618900",
    "aromatherapie-box-e59a5e",
    "kabelloses-vertikal-ladegerat-fur-smartphones-412288",
-   "aroma-diffuser-mit-flammen-simulation-611000",
    "taktischer-camping-rucksack-669440",
    "4d-netz-badewannenkissen-mit-7-saugnapfen-804352",
    "leichtes-jagd-stuhl-630400",
@@ -395,7 +371,6 @@
    "jedi-survival-chicken-tarn-bergrucksack-4a4cb8",
    "multifunktionale-canvas-schultertasche-8d7782",
    "fire-maple-outdoor-kochsystem-822a27",
-   "aufbewahrungsbox-aus-wasserhyazinthe-rattan-619700",
    "offensives-carbon-badmintonschlager-370496",
    "aufblasbare-gesichtsstraffungs-bandage-683328",
    "haltungs-korrekturgurt-mit-s-tragern-267392",
@@ -469,7 +444,6 @@
    "shark-design-taschentuchhalter-501907",
    "digitaler-leckage-detektor-d333d3",
    "schleuderkraft-wasserpistole-626c9a",
-   "sandstrahlpistole-anti-rost-7d06a2",
    "alkoholfuehrter-kochtopf-aus-kohlenstoffstahl-600100",
    "messenger-tasche-aus-canvas-45x16x32-cm-325824",
    "multifunktionales-bauchmuskelrad-fur-home-gym-767936",
@@ -537,29 +511,20 @@
    "schlossoffnungswerkzeug-mit-feder-be1dc1",
    "weihnachtselfen-kleid-fur-damen-629300",
    "ruckfluss-raucherofel-schnecke-sandelholz-613504",
-   "yogakissen-mit-memory-foam-fullung-017434",
-   "taktischer-rucksack-mit-tarnmuster-36-55-l-607600",
-   "solarbetriebene-ananas-lichterkette-fur-garten-2bb78b",
-   "silikon-saugnapfschale-fur-kinder-4a3013",
-   "halloween-medieval-crow-doctor-kleid-157632",
-   "stretch-kleid-sommer-nude-sport-078722",
-   "kapuzenpullover-mit-print-langarm-loose-fit-653800",
-   "minikleid-aus-pu-mit-wortkragen-198976",
-   "mittelalter-umhang-mit-kapuze-127040",
-   "halloween-alien-kopfbedeckung-aus-vinyl-a13e82",
-   "halloween-resin-ornament-set-047616"
+   "kinder-fleece-set-mit-langarm-und-shorts-393344",
+   "bodycon-rock-set-mit-tiefem-v-ausschnitt-637000"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 62305,
-  "leer": 54762,
-  "leer_prozent": 87.9,
-  "frisch_24h": 271,
-  "frisch_72h": 800,
-  "juengste": "2026-12-13T12:28:18Z"
+  "gescannt": 63054,
+  "leer": 55720,
+  "leer_prozent": 88.4,
+  "frisch_24h": 1014,
+  "frisch_72h": 1042,
+  "juengste": "2026-12-14T08:41:19Z"
  },
- "dauer_s": 351,
- "wartet_summe": 41,
+ "dauer_s": 706,
+ "wartet_summe": 31,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 3,
  "wartet_aeltestes": "2026-11-23"
