@@ -1269,10 +1269,10 @@
 #done search:mini portable projector
 #done search:electric neck massager
 #ohne-treffer 2026-12-14 search:hotel down alternative pillow
-search:wearable hoodie blanket
-search:electric milk frother
-search:mini electric chopper
-search:magnetic car phone holder
+#ohne-treffer 2026-12-14 search:wearable hoodie blanket
+#ohne-treffer 2026-12-14 search:electric milk frother
+#done search:mini electric chopper
+#done search:magnetic car phone holder
 search:car vent phone mount
 search:wooden serving tray
 search:tiered cake stand

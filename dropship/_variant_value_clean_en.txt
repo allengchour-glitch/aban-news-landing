@@ -26668,3 +26668,7 @@ gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/1237
 gid://shopify/Product/15500896895361	Farbe	gid://shopify/ProductOptionValue/58654987518343	2pcs Weiss	2 Stück Weiss	2026-12-14T07:13Z
 gid://shopify/Product/15500896895361	Farbe	gid://shopify/ProductOptionValue/58654987551111	3pcs Weiss	3 Stück Weiss	2026-12-14T07:13Z
 gid://shopify/Product/15500897583489	Farbe	gid://shopify/ProductOptionValue/12389403066753	Nude Rosa	Nude-Rosa	2026-12-14T07:13Z
+gid://shopify/Product/15503039136129	Farbe	gid://shopify/ProductOptionValue/58642392482183	Room Gold Weiss	Roségold-Weiss	2026-12-14T07:17Z
+gid://shopify/Product/15503237185921	Farbe	gid://shopify/ProductOptionValue/12406006645121	7cm Wine red	7 cm Weinrot	2026-12-14T07:17Z
+gid://shopify/Product/15503237185921	Farbe	gid://shopify/ProductOptionValue/12406006743425	7cm Wine Rot	7 cm Weinrot-Rot	2026-12-14T07:17Z
+gid://shopify/Product/15503241478529	Farbe	gid://shopify/ProductOptionValue/12406027747713	Schwarz Beige	Schwarz-Beige	2026-12-14T07:17Z

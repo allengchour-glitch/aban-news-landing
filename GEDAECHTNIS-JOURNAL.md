@@ -10,6 +10,10 @@
 
 
 
+
+## 2026-12-14 · 🎨 Farbzeile ohne Farb-Option (Teil b der Klasse)
+`automation/farbzeile_ohne_option_streichen.py` (Standard Trockenlauf, `SCHARF=1` mit Sicherung `dropship/_farbzeile_ohne_option_sicherung_1412.jsonl` und Rücklesen; Selbsttest OK): von den 390 Kandidaten der Liste blieben nach dem Spiegeln nur 2 Produkte ohne Farb-Option mit Code-Zeile (nicht 34 wie im Audit gezählt) — beide scharf geschrieben, Rücklesen 2/2. Der Rest der Klasse: 22 Produkte mit englischer/codierter Option selbst (`productOptionUpdate`) und der Wächter im Klassen-Vollscan. Lehre: Der Lauf braucht ~25 Min für 390 Produkte, weil der Preislauf denselben Shopify-Eimer teilt; lange Messläufe immer im Hintergrund mit Log.
+
 ## 2026-12-14 · 🎨 Faktenblock «Farbe:» mit rohen CJ-Codes: 352 Produkte gespiegelt (Aufräum-Klasse 1 vom 13.12.)
 Liste aus dem Export vom 13.12. (`dropship/_klassen/farbe_roh.txt`, 390 aktive Produkte mit Code/englischem Farbwert in der Zeile «Farbe:»). `MODUS=spiegel LISTE=… IGNORIERE_LEDGER=1 python3 automation/produktdetails_wahrheit.py` (erst DRY mit CAP=20, dann 3 scharf mit Rücklesen, dann Rest): 349 geändert + 3 vorab, 41 ohne Befund. Stichprobe 12 zufällige live gelesen: 0 Codes mehr, die Zeile trägt die echten deutschen Optionswerte (z. B. «Band Schwarz · Gehäuse Schwarz»). Offen aus der Klasse: 34 Produkte ganz ohne Farb-Option (Zeile entfernen, Werkzeug fasst sie nicht an) und 22 mit englischer/codierter Option selbst (Optionswerte erst übersetzen, dann spiegeln); Wächter im Klassen-Vollscan fehlt noch.
 

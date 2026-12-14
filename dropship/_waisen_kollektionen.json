@@ -1,11 +1,19 @@
 {
- "stand": "2026-12-13T14:20Z",
- "ziele": 1529,
- "waisen": 0,
- "liste": [],
+ "stand": "2026-12-14T07:17Z",
+ "ziele": 1528,
+ "waisen": 1,
+ "liste": [
+  {
+   "handle": "schneidebretter",
+   "titel": "Schneidebretter",
+   "aktiv": 83
+  }
+ ],
  "verzeichnis_veroeffentlicht": true,
  "nicht_im_verzeichnis": [
-  "spielzeug-vor-weihnachten"
+  "schneidebretter",
+  "spielzeug-vor-weihnachten",
+  "wandregale"
  ],
  "ausgelassen_intern": [
   "bestseller-premium-heroes",
@@ -48,11 +56,11 @@
   "besteck-essstaebchen",
   "maeuse-gaming",
   "motorrad-rucksaecke",
+  "regale-wandregale-wand",
   "rucksaecke-laptop",
-  "schneidebretter",
+  "schneidebretter-bretter",
   "tier-kratz-baeume",
   "uhrenarmbaender",
-  "wandregale",
   "wandteppiche-wandbehaenge",
   "wecker"
  ]
