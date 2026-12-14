@@ -923,7 +923,7 @@
    "titel": "Taschenuhren",
    "tag": "such-taschenuhren",
    "ja": "taschen-?uhr",
-   "nein": "kette f|etui|halter|box|ersatz",
+   "nein": "kette f|etui|halter|box|ersatz|halsketten?|anh(ä|ae)nger|ohrring",
    "seo_title": "Taschenuhren mit Kette kaufen | LuxeStyle",
    "seo_desc": "Taschenuhren im Vintage-Stil: mit Kette und Klappdeckel, mechanisch oder mit Quarzwerk. Ein Geschenk mit Charakter. Versand in die Schweiz.",
    "html": "<p>Die Taschenuhr kommt aus einer Zeit, in der man die Zeit aus der Westentasche zog. Heute ist sie ein Statement und ein Geschenk mit Charakter. Hier findest du Taschenuhren im Vintage-Stil, meist mit Kette und Klappdeckel.</p><h2>Worauf achten?</h2><ul><li><strong>Werk:</strong> Es gibt mechanische Modelle und solche mit Quarzwerk. Die Angabe steht auf der Produktseite.</li><li><strong>Kette:</strong> Die Länge der Kette steht beim einzelnen Modell.</li><li><strong>Zifferblatt:</strong> Römische oder arabische Ziffern, mit oder ohne Sekundenanzeige.</li><li><strong>Geschenk:</strong> Viele Modelle kommen in einer Geschenkbox, die Angabe steht auf der Produktseite.</li></ul><p>Mehr Uhren: <a href=\"/collections/uhren\">Uhren</a>, <a href=\"/collections/smartwatches-wearables\">Smartwatches &amp; Wearables</a>, <a href=\"/collections/mechanische-uhren\">Mechanische Uhren</a>. Lieferzeit und Versandweg stehen auf jeder Produktseite. Bezahlen kannst du mit TWINT oder Klarna.</p>",
@@ -936,7 +936,8 @@
     "nein": [
      "Taschenuhr Etui aus Leder",
      "Kette für Taschenuhr Ersatz",
-     "Armbanduhr mit Datum"
+     "Armbanduhr mit Datum",
+     "Donut-Halskette mit Taschenuhr"
     ]
    }
   },

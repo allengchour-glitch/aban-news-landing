@@ -20959,3 +20959,8 @@ gid://shopify/Product/16801122189703	25->0	Nagelpflegegerät – Elektrische Fei
 gid://shopify/Product/16801122222471	153->3	Arduino Lernkit mit RFID und Schrittmotor
 gid://shopify/Product/16801122386311	37->0	Yogamatte aus Naturkautschuk 183 × 68 cm
 gid://shopify/Product/16801122550151	98->0	Nagel-Set mit UV-Lampe und Poliermaschine
+gid://shopify/Product/16801122779527	35->0	Yoga-Gurt für Suspension Training
+gid://shopify/Product/16801126482311	8->1	Nagelpflege-Set aus Edelstahl
+gid://shopify/Product/16801127825799	8->0	Fleece-gefütterte Touchscreen-Sporthandschuhe mit USB-Heizun
+gid://shopify/Product/16801127891335	41->0	Bambus-Leserahmen mit Hohlboden
+gid://shopify/Product/16801131430279	39->1	Faltbare Ohrenwärmer aus Plüsch
