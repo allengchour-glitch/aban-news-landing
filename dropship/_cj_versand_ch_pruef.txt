@@ -19984,3 +19984,7 @@ drahtloser-signal-und-kamera-detektor-279808	1385873717850148864	7	6.04	ok	lande
 selbstheizender-rucken-und-taillengurt-805120	1383649085214560256	7	10.46	ok	landeseite
 portabler-mini-ventilator-fur-schreibtisch-unt-511872	1382935210152300544	7	9.64	ok	landeseite
 reptilien-heizmatte-mit-thermostat-280064	1382904970583609344	16	8.92	ok	landeseite
+igs50e-gps-fahrradcomputer-854784	1381795221972586496	7	8.10	ok	landeseite
+tragbarer-luftreiniger-mit-negativ-ionen-821568	1381159005413576704	7	7.04	ok	landeseite
+automatisches-multimeter-mit-intelligenter-erk-521088	1380774770936778752	16	6.33	ok	landeseite
+smartes-fingerabdruck-vorhangeschloss-506560	1377212706435764224	7	7.55	ok	landeseite
