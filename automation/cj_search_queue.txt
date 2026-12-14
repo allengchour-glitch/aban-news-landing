@@ -878,14 +878,14 @@
 #done search:tool box portable
 #ohne-treffer 2026-12-14 search:magnetic wristband tool holder
 #done search:headlamp rechargeable
-search:work light led magnetic
-search:soldering iron kit
-search:heat gun mini
-search:glue gun cordless
-search:cordless drill mini
-search:torque wrench bicycle
-search:bike repair tool kit
-search:car tire inflator portable
+#ohne-treffer 2026-12-14 search:work light led magnetic
+#ohne-treffer 2026-12-14 search:soldering iron kit
+#done search:heat gun mini
+#ohne-treffer 2026-12-14 search:glue gun cordless
+#ohne-treffer 2026-12-14 search:cordless drill mini
+#done search:torque wrench bicycle
+#ohne-treffer 2026-12-14 search:bike repair tool kit
+#ohne-treffer 2026-12-14 search:car tire inflator portable
 search:jump starter clamps cable
 search:telescopic magnetic pickup tool
 search:hex key set ball end
