@@ -19,6 +19,10 @@
 
 
 
+
+## 2026-12-14 · 🚁 Flugwetter-Hinweis auf 83 Drohnen-Seiten (Betreiber «ja», Auslöser Kundenfrage zu Regen/Schnee/Wind)
+`automation/drohne_wetterhinweis_0.py` (Standard Trockenlauf, `SCHARF=1`, Sicherung `dropship/_drohne_wetter_sicherung_1412.jsonl`, Marke `<!--lx-drohne-wetter-->`, nie doppelt): am Ende der Beschreibung «Flugwetter: Die Drohne ist nicht wasserdicht. Nicht bei Regen, Schnee oder Nebel fliegen und nur bei schwachem Wind starten. Schwebt sie unruhig oder driftet ab, sofort landen.» — bewusst allgemein, keine Windwerte (in den Produktdaten und bei CJ nicht gefunden). Kandidaten: aktive Produkte mit Tag `sort-kameradrohnen-quadrocopter` oder `sort-drohnen-mini-faltbar` (Zubehör ausgenommen). Echtlauf 83 von 83 geschrieben und zurückgelesen. Neue Drohnen-Importe tragen den Hinweis nicht: Wächter/Importer-Baustein fehlt noch. WhatsApp-Antwortentwurf an den Kunden steht im Chat (ohne Kundendaten hier).
+
 ## 2026-12-14 · 📦 CJ-Nachfass LX1056/LX1058 (Erinnerung 08:55 UTC)
 API gemessen: LX1058 (SD2612080937590641300) SHIPPED, Ausgang 14.12. 08:04 UTC. LX1056 (SD2612071559190661200) weiter UNSHIPPED, kein Ausgangsdatum (7 Tage). CJ-Support antwortete am 13.12. nur «bitte Ticket im Portal» (Eskalation 16:38 gesendet, keine Antwort). Nur das Portal-Ticket mit dem Login des Betreibers bleibt: Karte `cj_ticket_1056` mit fertigem englischem Text oben auf der Klickliste (Version 59). Storno/Erstattung nicht vorgeschlagen (Betreiber 13.12. «nein nix erstatten»); keine Kundenmail.
 
