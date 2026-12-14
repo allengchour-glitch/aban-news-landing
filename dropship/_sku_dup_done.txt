@@ -755,3 +755,5 @@ gid://shopify/Product/16755532661127	CJJJCFCF01501-2 LAYER	Metallregal 2-Stöcki
 gid://shopify/Product/16798288740743	CJJJJFZT00690-CAUDAL PILLOW-45X74CM	Rechteckiges Kissen aus Polyester, 10–15 cm hoch
 gid://shopify/Product/16800045203847	CJQT234152501AZ	Wolfsmotiv Auto-Aufkleber · 130 × 50 cm · 1 Paar
 gid://shopify/Product/16801102922119	CJZJ102891201AZ	Nail Art Pailletten Box für Nageldesign
+gid://shopify/Product/16801178747271	CJYD188809701AZ	Elektrischer Nagelschleifer für Kinder
+gid://shopify/Product/16801136148871	CJZJ102099401AZ	Künstliche Fingernägel zum Aufkleben, lang spitz

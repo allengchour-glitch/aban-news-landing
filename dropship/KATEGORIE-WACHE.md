@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-14T13:54Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-14T15:51Z
 
-Aktive gescannt: 42 · ohne Kategorie: 42 · heute gesetzt: 16 (SCHARF, CAP 1500) · danach offen: 26 · Fehler: 0
+Aktive gescannt: 58 · ohne Kategorie: 58 · heute gesetzt: 32 (SCHARF, CAP 1500) · danach offen: 26 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- elastisches-memory-armband-fur-frauen-600700 · Schmuck → Apparel & Accessories > Jewelry
-- 3-farben-7-farben-beauty-maske-389696 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- austrian-blue-crystal-925-silberarmband-eb523c · Schmuck → Apparel & Accessories > Jewelry
-- collagen-hautmaske-mit-feuchtigkeitsspendender-499520 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- amethyst-herzarmband-fur-freundschaft-675968 · Schmuck → Apparel & Accessories > Jewelry
+- feuchtigkeitscreme-mit-lichtschutzfaktor-spf30-362048 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- blackhead-entferner-stick-ff0d4e · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- elektrisches-rotierendes-gesichtsreinigungsins-494400 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- beard-pflege-set-mit-kamm-burste-creme-ol-wass-c30dd3 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- rosmarin-feuchtigkeitsol-fur-gesicht-011968 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
 

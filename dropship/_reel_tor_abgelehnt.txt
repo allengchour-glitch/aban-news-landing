@@ -162,3 +162,4 @@ CJKH288803101AZ	2026-12-14	schnitt 4: PRUEFUNG: Loop-Naht 29.23 > 1,3 x Referenz
 F726BDBE-70A8-4C80-8962-6BF8DEA4E618	2026-12-14	schnitt 4: PRUEFUNG: Loop-Naht 12.06 > 1,3 x Referenz 8.12
 1502466081280241664	2026-12-14	schnitt 4: PRUEFUNG: Loop-Naht 21.33 > 1,3 x Referenz 8.35
 1381889146330681344	2026-12-14	schnitt 3: UNGEEIGNET: nur 2.5 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+1760125925909336064	2026-12-14	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 11 lateinische Woerter (align, bracelet, circle, halfa, here, keyhole))
