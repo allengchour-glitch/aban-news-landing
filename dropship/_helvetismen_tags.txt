@@ -415,3 +415,7 @@
 2026-12-13	gid://shopify/Product/16798060183943	natel	Handyhalterung für Auto-Rücksitz
 2026-12-13	gid://shopify/Product/16799840469383	natel	Handy-Bildschirmlupe mit Ständer
 2026-12-14	gid://shopify/Product/16800965198215	natel	Radtasche für Lenker mit Handyfach
+2026-12-14	gid://shopify/Product/16801179074951	natel	UV-Desinfektionsbox für Smartphones · 12 W
+2026-12-14	gid://shopify/Product/16801252540807	natel	Handyhülle mit Schafleder-Optik, magnetisch
+2026-12-14	gid://shopify/Product/16801255915911	natel	Kugelgelenk-Basis für Handyhalterung · 17 mm
+2026-12-14	gid://shopify/Product/16801293173127	finken	Herren-Winter-Hausschuhe aus Leder mit Gummisohle

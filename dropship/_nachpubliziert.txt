@@ -615,3 +615,6 @@ gid://shopify/Product/16801103020423	uv-led-nagellampe-mit-display-45-w-15-lampe
 gid://shopify/Product/16801103053191	press-on-nagel-mit-totenkopf-781952	Press-on-Nägel mit Totenkopf
 gid://shopify/Product/16801103085959	stiftehalter-mit-stauraum-fur-den-schreibtisch-1d5222	Stiftehalter mit Stauraum für den Schreibtisch
 gid://shopify/Product/16801136148871	kunstliche-fingernagel-zum-aufkleben-lang-spit-531200	Künstliche Fingernägel zum Aufkleben, lang spitz
+gid://shopify/Product/16801179074951	uv-desinfektionsbox-fur-smartphones-12-w-081daf	UV-Desinfektionsbox für Smartphones · 12 W
+gid://shopify/Product/16801179140487	boxtraining-set-mit-pu-bezug-6712c9	Boxtraining-Set mit PU-Bezug
+gid://shopify/Product/16801179173255	mechanische-tastatur-und-maus-kabelgebunden-198976	Mechanische Tastatur und Maus, kabelgebunden
