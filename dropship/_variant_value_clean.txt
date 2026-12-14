@@ -5034,3 +5034,5 @@ gid://shopify/Product/15495129006465	Farbe	27
 gid://shopify/Product/15495240778113	Farbe	2
 gid://shopify/Product/15497428828545	Farbe	3
 gid://shopify/Product/15499052482945	Farbe	9
+gid://shopify/Product/15500896895361	Farbe	2
+gid://shopify/Product/15500897583489	Farbe	1

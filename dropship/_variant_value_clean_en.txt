@@ -26665,3 +26665,6 @@ gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/1237
 gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378700022145	Silbergrau-23. 5cm	Silbergrau-23. 5 cm	2026-12-14T07:10Z
 gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378700054913	Silbergrau-24. 5cm	Silbergrau-24. 5 cm	2026-12-14T07:10Z
 gid://shopify/Product/15499052482945	Farbe	gid://shopify/ProductOptionValue/12378700120449	Silbergrau-25. 5cm	Silbergrau-25. 5 cm	2026-12-14T07:10Z
+gid://shopify/Product/15500896895361	Farbe	gid://shopify/ProductOptionValue/58654987518343	2pcs Weiss	2 Stück Weiss	2026-12-14T07:13Z
+gid://shopify/Product/15500896895361	Farbe	gid://shopify/ProductOptionValue/58654987551111	3pcs Weiss	3 Stück Weiss	2026-12-14T07:13Z
+gid://shopify/Product/15500897583489	Farbe	gid://shopify/ProductOptionValue/12389403066753	Nude Rosa	Nude-Rosa	2026-12-14T07:13Z
