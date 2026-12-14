@@ -20162,3 +20162,12 @@ in-ear-bluetooth-kopfhorer-mit-anc-635800	2603200713291636200	7	6.46	ok	landesei
 auto-ladegerat-mit-ausziehbaren-kabeln-610200	2505260209361610500	16	5.81	ok	landeseite
 nagel-gel-set-fur-zuhause-987328	1639157218589290496	3	6.07	ok	landeseite
 over-ear-kopfhorer-mit-kabel-und-usb-c-604000	2603200706121604900	16	6.01	ok	landeseite
+ladegerat-fur-elektro-schubkarre-balance-car-612300	2505260113181612900	7	10.83	ok	landeseite
+nagellack-gel-set-30-pop-farben-im-milchtee-st-330880	1638816651758022656	0	-	KEINE CH-Option → DRAFT	landeseite
+kabellose-in-ear-kopfhorer-mit-qualcomm-chip-636300	2603191024571636700	7	6.10	ok	landeseite
+kabelloses-15w-auto-ladegerat-mit-sensor-601300	2505241122141601500	16	13.03	ok	landeseite
+multi-port-usb-c-schnellladegerat-601600	2505240704341602000	7	5.79	ok	landeseite
+gamepad-ladestation-mit-lichteffekt-fur-ps5-627200	2505070605031627400	7	8.83	ok	landeseite
+lichtbasis-mit-rgb-umgebungslicht-fur-ps5-621200	2505050403551621500	7	9.19	ok	landeseite
+ladestation-fur-ps5-portal-controller-mit-rgb-626300	2505050356471626500	7	8.64	ok	landeseite
+switch2-controller-ladestation-615800	2505050328491616100	7	8.28	ok	landeseite
