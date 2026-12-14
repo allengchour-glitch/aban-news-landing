@@ -30,6 +30,10 @@
 
 
 
+
+## 2026-12-14 · ✉️ Fünf Warenkorb-Mails gesendet (Betreiber «ja, mach mails an die abgebrochenen kassen»)
+Messung 14 T: Sitzungen +35 % ggü. Vormonat; Google product_sync 43 Sitzungen → 2 Käufe (4,6 %), chatgpt.com 701 → 6 (0,9 %); Startseite 286 Sitzungen, 125 mit Warenkorb, 28 an der Kasse, 1 Kauf = Kasse ist der Engpass. 9 abgebrochene Kassen seit 30.11. (CHF 476), alle mit E-Mail; Klaviyo «Abandoned Checkout · 1 Std» live. Gesendet über Zoho ALS info@luxestyle.ch an die 5 Kassen, die ≥ 24 h alt, nicht abgeschlossen und von Neukunden waren (ausgelassen: 2 von heute — Klaviyo-Erinnerung läuft noch —, 1 ohne Erreichbarkeit unter 24 h, 1 Bestandskunde mit laufender Drohnen-Betreuung). Text: kein Rabatt, Hilfsangebot, Zahlarten TWINT/Karte/Klarna, Rückkehr-Link, ehrlich «10–20 Werktage, bis Weihnachten nicht garantiert». Vorname leer lassen, wenn das Namensfeld offenbar ein Nachname ist (einmal «Bachmann»). Adressen/Namen/Links NICHT im Repo (Temp-Dateien gelöscht). Wiedervorlage 15.12. 09:00 UTC: Antworten (Entwurf, nicht senden) + Wirkung.
+
 ## 2026-12-14 · 📬 Mail-Durchsicht abends (Zoho info@ + Gmail, nur lesen)
 Nichts zu beantworten. Shopify-Wochenbericht 7.–13.12.: 8 Bestellungen, CHF 337, Conversion 0,98 %, Sitzungen 714; Auszahlungen 14.12. CHF 72.69, 11.12. CHF 108.40. Google Merchant Center (Ticket 8-1489000042896, 13.12.): Kontingenterhöhung für Shopping-Anzeigen auf 180'000 abgelehnt (erst nach Klicks/aktiven Shopping-Kampagnen), Limit bleibt 150'000, kostenlose Einträge unberührt (≈165'500 von 350'000). Ahrefs «Site Audit crawl failed» (luxestyle.ch und abannews.com, 14.12. 18:04) — keine Wirkung auf den Shop. Samsung-Account des Betreibers gesperrt (seine Anmeldeversuche, nicht unser Konto). csv4you/Schmuckzone/Shirtee: Registrierungs- und Bestellbestätigungen vom 13.12. CJ: Ticket-Erinnerung beantwortet (Cowork), Rest siehe 🎫. Kundenmails: keine neuen.
 
