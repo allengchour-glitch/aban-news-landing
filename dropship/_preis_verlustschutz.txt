@@ -430308,3 +430308,6 @@
 68498796806535	heben	118.90	128.90	103.96	2026-12-12	chenille-sofadecke-mit-blumenmuster-639800
 68498797298055	heben	118.90	128.90	103.96	2026-12-12	chenille-sofadecke-mit-blumenmuster-639800
 68498797789575	heben	118.90	128.90	103.96	2026-12-12	chenille-sofadecke-mit-blumenmuster-639800
+68538255376775	heben	36.90	37.90	29.76	2026-12-14	gesichtsstraffungsgerat-mit-ems-licht-warme-3d57e1
+68538250232199	heben	57.90	59.90	47.78	2026-12-14	ipl-haarentfernungsgerat-mit-lcd-display-90fd13
+68536976146823	heben	54.90	61.90	49.64	2026-12-14	vase-aus-organischem-glas-geometrische-form-04826e
