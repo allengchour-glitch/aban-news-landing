@@ -480,3 +480,9 @@
 | 4g | all Netcom | [Kinder-Smartwatch mit Kamera & Ortung](https://luxestyle.ch/products/kinder-smartwatch-mit-kamera-ortung-943488) |
 | teilweise-2g | GSM+Bluetooth | [Smartwatch mit Kamera, SIM- und TF-Karten-Slot](https://luxestyle.ch/products/smartwatch-mit-kamera-sim-und-tf-karten-slot-492352) |
 | unklar |  | [Kinder-Telefonuhr](https://luxestyle.ch/products/kinder-telefonuhr-41eadc) |
+
+## Lauf 2026-12-14 00:11 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| unklar | CJ nicht erreicht | [LEMFO Y99 Kinder Smartwatch mit 4G & GPS](https://luxestyle.ch/products/lemfo-y99-kinder-smartwatch-mit-4g-gps-323584) |
