@@ -17,7 +17,7 @@ PROJEKTE = [
     ('cockpit', 'Business-Cockpit', 'Entwicklerbüro', 'entwicklung', '/business-cockpit', 'Kauflink', 'Lemon Squeezy · Pro einmalig', 'Freischaltung der Cockpit-Extras mit der Einmallizenz prüfen.'),
     ('studio', 'KI-Studio', 'Entwicklerbüro', 'entwicklung', '/ki-studio', 'Kauflink', 'Lemon Squeezy · Monats- und Jahresabo', 'Beide Pro-Abos, Lizenzfreischaltung und Modellbetrieb getrennt prüfen.'),
     ('monitor', 'Sichtbarkeits-Monitor', 'Entwicklerbüro', 'integration', '/ki-sichtbarkeit-monitor', 'Kauflink', 'Stripe · Monatsabo', 'Zuordnung zum Abo, Reportlauf und tatsächliche Lieferung einzeln nachweisen.'),
-    ('audit', 'Sichtbarkeits-Workbook', 'Entwicklerbüro', 'zahlung', '/ki-sichtbarkeit-audit', 'Anfrage', 'E-Mail zum Workbook', 'Eigenen Kaufweg und geschützte Workbook-Lieferung prüfen. Pro-Report getrennt halten.'),
+    ('audit', 'Sichtbarkeits-Workbook', 'Entwicklerbüro', 'zahlung', '/ki-sichtbarkeit-audit', 'Kauflink', 'Stripe · Workbook einmalig', 'Eigenen Kaufweg und geschützte Workbook-Lieferung prüfen. Pro-Report getrennt halten.'),
     ('sichtbarkeit', 'Sichtbarkeits-Komplettpaket', 'Shop', 'zahlung', '/ki-sichtbarkeit-paket', 'Anfrage', 'E-Mail zum Komplettpaket', 'Eigenen Checkout, Download und Monitor-Einrichtung zuordnen und prüfen.'),
     ('notfall', 'Notfall-Ordner', 'Shop', 'zahlung', '/notfall-ordner', 'Anfrage', 'E-Mail zum PDF', 'Eigenen Kaufweg und geschützte PDF-Lieferung vor Automatisierung prüfen.'),
     ('automation', 'Automationen für Unternehmen', 'Entwicklerbüro', 'automation', '/ki-automation', 'Anfrage', 'Formular für eine E-Mail', 'Einen Pilot mit Firmenwissen und Entwurfsprüfung vorbereiten. Zugang und Abnahme sind offen.'),
@@ -87,7 +87,7 @@ def ohne_kommentare(code):
     return re.sub(r'/\*.*?\*/|^[ \t]*//.*?$', '', code, flags=re.S | re.M)
 
 
-def eintrag(root, datei, name):
+def eintraege(root, datei, name):
     # Nur den vorhandenen einfachen Konfigurationsstil lesen. JavaScript nie ausführen.
     quelle = (root / 'js' / datei).read_text(encoding='utf-8')
     objekt = 'ABAN_PAY' if datei == 'pay-config.js' else 'ABAN_CHECKOUT'
@@ -96,7 +96,11 @@ def eintrag(root, datei, name):
         raise ValueError('Unvollständiger Kommentar in Konfiguration.')
     if not re.fullmatch(r'\s*window\.' + objekt + r'\s*=\s*\{[^{}]*\};\s*', quelle, re.S):
         raise ValueError('Konfigurationsobjekt nicht eindeutig.')
-    werte = re.findall(r'^\s*' + name + r'\s*:\s*"([^"\n]*)"\s*,?\s*(?://.*)?$', quelle, re.M)
+    return re.findall(r'^\s*' + name + r'\s*:\s*"([^"\n]*)"\s*,?\s*(?://.*)?$', quelle, re.M)
+
+
+def eintrag(root, datei, name):
+    werte = eintraege(root, datei, name)
     if len(werte) != 1:
         raise ValueError('Konfiguration fehlt oder ist mehrdeutig.')
     return werte[0]
@@ -112,6 +116,47 @@ def produkte(root):
 
 def stripe(ziel):
     return bool(re.fullmatch(r'https://buy\.stripe\.com/[A-Za-z0-9]+', ziel))
+
+
+def workbook_einstieg(root, s, html):
+    """Nur den öffentlichen Katalogweg prüfen, keine Aussage über Zahlungen oder Dateien."""
+    liste = produkte(root)
+    treffer = [k for k in liste if k['slug'] == 'ki-sichtbarkeit-audit']
+    if len(treffer) != 1 or not stripe(treffer[0]['buy']):
+        return False
+    workbook = treffer[0]
+    kennung = workbook['buy'].rsplit('/', 1)[1]
+
+    # Bei Stripe belegen auch Kampagnenlinks dieselbe Kennung.
+    def belegt(wert):
+        m = re.fullmatch(r'https://buy\.stripe\.com(?::443)?/([A-Za-z0-9]+)/?(?:[?#].*)?', wert.strip(), re.I)
+        return m and m[1] == kennung
+
+    # Der Seitenclient sperrt ein Ziel auch bei Kollision mit dem Monitor
+    # oder einem anderen Eintrag der zentralen Konfiguration.
+    if (any(k is not workbook and belegt(k['buy']) for k in liste)
+            or any(map(belegt, eintraege(root, 'checkout-config.js', r'[A-Z0-9_]+')))):
+        return False
+    if not (s.hat('script', id='workbook-produkt', type='application/ld+json')
+            and s.hat('div', **{'class':'buybox'}) and s.hat('div', **{'class':'price'})):
+        return False
+    try:
+        produkt, = re.findall(r'<script\b[^>]*\sid="workbook-produkt"[^>]*>(.*?)</script>', html, re.S)
+        sichtbar, = re.findall(r'<div class="price">\s*([^<]+)<small>', html)
+        angebot = json.loads(produkt)['offers']
+        preis = angebot['price']
+        if not isinstance(preis, str) or not re.fullmatch(r'[0-9]{1,9}(?:\.[0-9]{2})?', preis):
+            return False
+        if (angebot['priceCurrency'] != 'EUR' or float(preis) <= 0
+                or sichtbar.strip() != preis + ' €' or workbook.get('price') != '€' + preis):
+            return False
+    except (ValueError, KeyError, TypeError):
+        return False
+    return all(teil in s.code for teil in (
+        'document.getElementById("buybtn")', "fetch('/data/shop-products.json'",
+        "x.slug==='ki-sichtbarkeit-audit'", 'if(treffer.length===1)scharf(treffer[0].buy,treffer[0].price,l)',
+        'if(!preisPasst(p))return', 'b.href=u;',
+    ))
 
 
 def lemon(ziel):
@@ -172,11 +217,11 @@ def einstieg(root, p):
         if ident == 'monitor':
             return (s.ziel('buybtn') == '#' and 'b.href=MONITOR_ABO_URL' in s.code and stripe(wert)
                     and all(k['buy'] != wert for k in produkte(root)))
-        if ident == 'audit' and any(k['slug'] == 'ki-sichtbarkeit-audit' for k in produkte(root)):
-            return False
         betreff = {'notfall':'Der Notfall-Ordner', 'audit':'KI-Sichtbarkeits-Audit',
                    'sichtbarkeit':'KI-Sichtbarkeit Komplett-Paket'}[ident]
-        return not wert and unquote(s.ziel('buybtn')).startswith('mailto:hallo@abannews.com?subject=' + betreff + '&body=')
+        if wert or not unquote(s.ziel('buybtn')).startswith('mailto:hallo@abannews.com?subject=' + betreff + '&body='):
+            return False
+        return ident != 'audit' or workbook_einstieg(root, s, html)
     if ident == 'automation':
         return (s.hat('form', id='f') and s.hat('button', id='send', type='submit', _formular='f')
                 and 'f.addEventListener("submit"' in s.code and 'mailto:hallo@abannews.com?subject=' in s.code

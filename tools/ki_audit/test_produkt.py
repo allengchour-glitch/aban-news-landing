@@ -78,6 +78,37 @@ class TestKatalog(unittest.TestCase):
 
 
 class TestVerkaufsseite(unittest.TestCase):
+    def test_studio_trennt_gratisfragen_und_workbook_in_beiden_sprachen(self):
+        preis = eintrag()["price_cents"] // 100
+        for datei, gratis, einmalig in (("ki-studio.html", "Gratis", f"{preis} € einmalig"),
+                                        ("en/ki-studio.html", "Free", f"€{preis} once")):
+            with self.subTest(datei=datei):
+                seite = (ROOT / datei).read_text(encoding="utf-8")
+                hinweis = seite.split('id="outAeo"', 1)[1].split('id="toolTranslate"', 1)[0]
+                links = dict(re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)</a>', hinweis))
+                self.assertEqual(set(links), {"/ki-erwaehnungs-check.html", f"/{SLUG}.html"})
+                self.assertIn(gratis, links["/ki-erwaehnungs-check.html"])
+                angebot = links[f"/{SLUG}.html"]
+                self.assertIn(einmalig, angebot)
+                self.assertNotIn(gratis.lower(), angebot.lower())
+
+    def test_vom_gratisergebnis_zur_kaufbox(self):
+        check = (ROOT / "ki-erwaehnungs-check.html").read_text(encoding="utf-8")
+        ergebnis = check.split('id="results"', 1)[1].split("</main>", 1)[0]
+        ziel = f'/{SLUG}.html#kaufen'
+        links = re.findall(r'<a\b[^>]*class="btn"[^>]*href="([^"]+)">([^<]+)</a>', ergebnis)
+        self.assertTrue(links, "Kein Knopf im Ergebnis des Gratis-Checks")
+        self.assertEqual(links[0][0], ziel)
+        self.assertIn(f'{eintrag()["price_cents"] // 100} € einmalig', links[0][1])
+        self.assertLess(ergebnis.index('id="prompts"'), ergebnis.index(ziel))
+        self.assertLess(ergebnis.index(ziel), ergebnis.index('id="anleitung"'))
+        self.assertIn('href="/ki-sichtbarkeit-monitor.html"', ergebnis)
+        self.assertNotIn("data-aban-monitor", ergebnis)
+        self.assertNotIn("Jeden Monat automatisch", ergebnis)
+        seite = SEITE.read_text(encoding="utf-8")
+        self.assertIn('id="buybtn"', seite.split('id="kaufen"', 1)[1].split('</section>', 1)[0])
+        self.assertNotIn("Anfrage", seite.split('href="#kaufen"', 1)[1].split('</a>', 1)[0])
+
     def test_holt_den_kauflink_aus_dem_katalog(self):
         s = SEITE.read_text(encoding="utf-8")
         self.assertIn("/data/shop-products.json", s)

@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Vom Gratis-Check zum Workbook · 14.12.2026
+
+[Übergabe zum Workbook](docs/CODEX-CLAUDE-UEBERGABE.md).
+QUELLE PR 3391 und der folgende Shop-Abgleich haben die Währungsfrage
+erledigt. Das Workbook hat einen eigenen Stripe-Link für einmalig 29 EUR.
+Die früheren Hinweise zur offenen Währung und zum reinen Mailweg sind überholt.
+Der Büroprüfer gleicht die Zuordnung ab. Käufe und Reportversand bleiben unbelegt.
+
 ## Codex · Deutsche Kaufwege · 13.12.2026 abends
 
 [Übergabe zum Abgleich der Kaufziele](docs/CODEX-CLAUDE-UEBERGABE.md).
