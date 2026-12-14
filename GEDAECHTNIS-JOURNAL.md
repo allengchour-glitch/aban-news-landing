@@ -26,6 +26,11 @@
 
 
 
+
+## 2026-12-14 · 👗 Outfit-Helfer «Maximum Auswahl» + CJ-Ticket-Lage
+Betreiber «4 maximum auswahl»: `assets/lx-outfit-filter.js` Vorladen beim Öffnen 8 → 14 Kategorien, «Mehr» lädt 6 (mit gewählter Kategorie) bzw. 10 Seiten je Tipp (vorher 3/5); Marker `max-1412`; Sicherung `theme_backup/assets__lx-outfit-filter.js.vor-max-1412`; Rücklesen identisch, `node --check` ok. Browsertest: Artikel beim Öffnen 229 → 315, nach «Mehr» 302 → 421, 42 Chips, keine JS-Fehler; Seite nach den üblichen 500ern direkt nach dem Schreiben 15/15 HTTP 200. Rückweg: Sicherungsdatei hochladen.
+CJ-Ticket LX1056 («1 2 mach du»): CJ-API kennt kein Ticket ausser Dispute (= Storno + Erstattung); Betreiber 13.12. «nein nix erstatten» → KEIN Dispute angelegt; das Portal-Ticket braucht Login und bleibt Betreiber-Schritt (Karte `cj_ticket_1056`). Preisdifferenz LX1058/LX1061: API zeigt orderAmount = bezahlt, beide SHIPPED, Zahlungswache «nichts offen» → nichts offen. Abend-Erinnerung 18:30 UTC für Lukas' Drohne gesetzt.
+
 ## 2026-12-14 · 📬 CJ-Mail zu LX1056/LX1058 gelesen (nur lesen, nichts gesendet)
 CJ-Support (14.12. 12:24 UTC) lehnt jede Auskunft per Mail ab (keine Ursache, kein Versanddatum, keine Stornierung): nur Ticket im CJ-Portal oder Online-Chat → Betreiber-Karte `cj_ticket_1056` auf der Klickliste bleibt. Dazu zwei CJ-Notifications «Price Adjustment» (SD2612080937590641300 = LX1058, 14.12.; SD2612091920100643700 = LX1061, 13.12.): beide Aufträge stehen laut API auf SHIPPED (LX1056 UNSHIPPED, ohne Preismail). Ob die Preisdifferenz noch offen ist, sieht nur der Betreiber im CJ-Konto; Zahlung bleibt seine.
 
