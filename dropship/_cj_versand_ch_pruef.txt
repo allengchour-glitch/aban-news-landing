@@ -19988,3 +19988,7 @@ igs50e-gps-fahrradcomputer-854784	1381795221972586496	7	8.10	ok	landeseite
 tragbarer-luftreiniger-mit-negativ-ionen-821568	1381159005413576704	7	7.04	ok	landeseite
 automatisches-multimeter-mit-intelligenter-erk-521088	1380774770936778752	16	6.33	ok	landeseite
 smartes-fingerabdruck-vorhangeschloss-506560	1377212706435764224	7	7.55	ok	landeseite
+handgelenk-ventilator-mit-spiegel-140416	1376788210071506944	7	7.19	ok	landeseite
+herren-brieftasche-aus-vollnarbenleder-mit-rfi-608000	2604010638311609300	16	5.85	ok	landeseite
+retro-punk-gothic-ring-aus-titanstahl-609800	2608010231021600500	16	4.47	ok	landeseite
+moissanite-crown-ring-627500	2607311144211628200	16	4.58	ok	landeseite
