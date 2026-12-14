@@ -1,12 +1,12 @@
-# Fortura-Bestandsabgleich — 2026-12-13 20:29 UTC
+# Fortura-Bestandsabgleich — 2026-12-14 18:05 UTC
 
-Feed: /tmp/fortura_feed.csv (20978 Zeilen, 19510 ArtNr, Fingerabdruck a03e140123bb)
+Feed: /tmp/fortura_feed.csv (20973 Zeilen, 19505 ArtNr, Fingerabdruck 8dcfe22ab886)
 Shop: 8416 Varianten mit SKU `fortura-*`
 
 | | Anzahl |
 |---|---|
-| Menge geändert | 0 |
-| unverändert (Feed = Shop) | 8416 |
+| Menge geändert | 1156 |
+| unverändert (Feed = Shop) | 7260 |
 | auf 0 gesetzt (nicht mehr im Feed) | 0 |
 | beim Schreiben offen geblieben (nächster Lauf) | 0 |
 | ohne Bestandsführung, unangetastet | 0 |
