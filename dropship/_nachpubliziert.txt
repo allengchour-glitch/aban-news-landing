@@ -618,3 +618,8 @@ gid://shopify/Product/16801136148871	kunstliche-fingernagel-zum-aufkleben-lang-s
 gid://shopify/Product/16801179074951	uv-desinfektionsbox-fur-smartphones-12-w-081daf	UV-Desinfektionsbox für Smartphones · 12 W
 gid://shopify/Product/16801179140487	boxtraining-set-mit-pu-bezug-6712c9	Boxtraining-Set mit PU-Bezug
 gid://shopify/Product/16801179173255	mechanische-tastatur-und-maus-kabelgebunden-198976	Mechanische Tastatur und Maus, kabelgebunden
+gid://shopify/Product/16801179533703	nahtloser-sport-body-mit-kontrast-paspel-620500	Nahtloser Sport-Body mit Kontrast-Paspel
+gid://shopify/Product/16801207320967	luftentfeuchter-box-150-ml-wiederverwendbar-25be09	Luftentfeuchter-Box 150 ml, wiederverwendbar
+gid://shopify/Product/16801296613767	herren-sneaker-mit-mesh-obermaterial-und-schnu-863680	Herren-Sneaker mit Mesh-Obermaterial und Schnürung
+gid://shopify/Product/16801409433991	augenbrauen-stempel-set-mit-schablonen-245248	Augenbrauen-Stempel-Set mit Schablonen
+gid://shopify/Product/16801830338951	dreifach-body-shaping-gerat-mit-gel-61ebe5	Dreifach-Body-Shaping-Gerät mit Gel

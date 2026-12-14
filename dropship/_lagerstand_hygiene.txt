@@ -1369,3 +1369,4 @@ gid://shopify/Product/15448803639681	draft-ausverkauft	Abziehbare Lippenfarbe Ma
 gid://shopify/Product/15448803803521	draft-ausverkauft	Shuguang Lip Honey Frucht-Geschmack
 gid://shopify/Product/15501865550209	draft-ausverkauft	Elektrische Pinselreiniger
 gid://shopify/Product/15501941211521	draft-ausverkauft	Rückentasche aus Vintage-Leder
+gid://shopify/Product/15448591794561	draft-ausverkauft	Lässiger Cardigan mit langen Ärmeln

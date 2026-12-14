@@ -1070,3 +1070,4 @@
 2026-12-11T16:46:51Z	gid://shopify/Product/16782695072135	google-gesperrt-adult	Google & YouTube	katzen-pinwheel-spielzeug-mit-saugball-625216
 2026-12-13T08:13:45Z	gid://shopify/Product/16798991319431	kostuem	Google & YouTube	halloween-hexenkostum-fur-damen-552700
 2026-12-13T14:13:23Z	gid://shopify/Product/16800030130567	smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	feuerzeug-mit-zigarettenetui-2b77c1
+2026-12-14T16:14:50Z	gid://shopify/Product/16801179074951	google-kanal-desinfektion	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	uv-desinfektionsbox-fur-smartphones-12-w-081daf
