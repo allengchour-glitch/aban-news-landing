@@ -26672,3 +26672,17 @@ gid://shopify/Product/15503039136129	Farbe	gid://shopify/ProductOptionValue/5864
 gid://shopify/Product/15503237185921	Farbe	gid://shopify/ProductOptionValue/12406006645121	7cm Wine red	7 cm Weinrot	2026-12-14T07:17Z
 gid://shopify/Product/15503237185921	Farbe	gid://shopify/ProductOptionValue/12406006743425	7cm Wine Rot	7 cm Weinrot-Rot	2026-12-14T07:17Z
 gid://shopify/Product/15503241478529	Farbe	gid://shopify/ProductOptionValue/12406027747713	Schwarz Beige	Schwarz-Beige	2026-12-14T07:17Z
+gid://shopify/Product/15506302042497	Farbe	gid://shopify/ProductOptionValue/58709565702535	Elfenbeinweiss 2PCS	Elfenbeinweiss · 2 Stück	2026-12-14T07:17Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997156737	Rosa, 16 Innenlänge 11.5cm	Rosa, 16 Innenlänge 11.5 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997189505	Rosa, 17 Innenlänge 12cm	Rosa, 17 Innenlänge 12 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997222273	Rosa, 18 Innenlänge 12.5cm	Rosa, 18 Innenlänge 12.5 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997484417	Beige-16 inner length 11.5cm	Beige-16 Innenlänge 11.5 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997517185	Beige-17 inner length 12cm	Beige-17 Innenlänge 12 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997549953	Beige-18 inner length 12.5cm	Beige-18 Innenlänge 12.5 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997582721	Beige-19 inner length 13cm	Beige-19 Innenlänge 13 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997615489	Beige-20 inner length 13.5cm	Beige-20 Innenlänge 13.5 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997648257	Beige-22 inner length 13.5cm	Beige-22 Innenlänge 13.5 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997681025	Beige-23 inner length 14cm	Beige-23 Innenlänge 14 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997713793	Beige-24 inner length 14.5cm	Beige-24 Innenlänge 14.5 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997746561	Beige-25 inner length 15cm	Beige-25 Innenlänge 15 cm	2026-12-14T07:18Z
+gid://shopify/Product/15506532204929	Farbe	gid://shopify/ProductOptionValue/12425997779329	Beige-26 inner length 15.5cm	Beige-26 Innenlänge 15.5 cm	2026-12-14T07:18Z
