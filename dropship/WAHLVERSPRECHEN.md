@@ -9,8 +9,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Grössen: Einheitsgrösse Muster/…»
 - `15448080712065` · Gestreifter Fluffy Woll-Cardigan (Slim-Fit)
   - «…Grössen: Einheitsgrösse Muster/…»
-- `15448801509761` · Matter Lipliner
-  - «…Erhältlich in verschiedenen Farbtönen…»
 - `15448948375937` · Weihnachts-Plüschtier mit Sound für Hunde & Katzen
   - «…Erhältlich in drei festlichen Designs…»
 - `15448960139649` · Ausziehbares Staufach für Mittelkonsole
@@ -41,8 +39,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Grössen…»
 - `15485579755905` · French Manicure zum Aufkleben · Press-on-Nägel
   - «…in verschiedenen Grössen…»
-- `15491398238593` · Powerbank mit Schminkspiegel und integriertem Kabel
-  - «…Erhältlich in verschiedenen Farben…»
 - `15491408298369` · Gestreiftes Baumwoll-Bettwäsche-Set
   - «…Erhältlich in den Farben…»
 - `15491417309569` · Edelstahl-Halskette mit U-Form & Perle
@@ -135,8 +131,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Grössen…»
 - `15508479213953` · Umhängetasche für Herren aus Nylon
   - «…Erhältlich in drei Grössen…»
-- `15509382463873` · Mini Powerbank mit LED-Taschenlampe
-  - «…Schwarz, Rot oder Blau verfügbar…»
 - `15509392982401` · Tutu Samt-Bettwäsche, 4-teilig
   - «…Erhältlich in verschiedenen Farbkombinationen…»
 - `15509401207169` · Kabelloser Mini Food Processor
@@ -195,3 +189,25 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Grössen: 45 × 45 cm und 30 × 50 cm Modernes,…»
 - `16778599530887` · Schwarze Sportuhr für Herren, 10 mm
   - «…Farben: Schwarz, Blau, Roségold Gehäuse‑Farben: Schwarz, Silber,…»
+- `16784573235591` · Sportuhr mit Herzfrequenz& Sauerstoff
+  - «…Farben: schwarz, rot, silber,…»
+- `16784970908039` · Kissenbezug aus Plüsch · 35 x 55 cm
+  - «…Verfügbar in elf Farbvarianten…»
+- `16785056465287` · Tragbarer atmungsaktiver Tiertransporter für Katzen und Hunde
+  - «…in drei Grössen…»
+- `16788905984391` · Uhrenarmband aus Leder · 41 mm · mit Schutzhülle
+  - «…Farben: Schwarz, Braun, Orange, Navy, Leinenblau, Graubraun,…»
+- `16791899701639` · Kerosene-Lichtschalter mit Messing-Pulverkuchen
+  - «…Farben: Original Messing‑Pulverkuchen, Blau‑Eis‑Pulverkuchen,…»
+- `16797803807111` · Chenille Sofabettbezug in nordischem Stil
+  - «…Farben: weisse Kante – dunkles Grau, weisse Kante – Grün, weisse Kante…»
+- `16798070440327` · Autositzbezug aus Frottee, wasser- und schweissfest
+  - «…Erhältlich in 6 Farben…»
+- `16800010731911` · Strickpullover für Haustier – Blau
+  - «…Grössen: Rückenlänge und Brustumfang XS 20‑28 cm, S 25‑34 cm,…»
+- `16800030359943` · Nagelsequenzen 12 Farben · 12 Dosen
+  - «…Grössen: 1, 2 und 3 mm Auch für Gesicht, Körper und …»
+- `16800051233159` · Jade-Gesichtsmaske, 2 Grössen
+  - «…Verfügbare Grössen:…»
+- `16800243253639` · Häschen Kissen 40 cm
+  - «…Farben: Rosa, Weiss, Grau,…»
