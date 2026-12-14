@@ -14,6 +14,10 @@
 
 
 
+
+## 2026-12-14 · 👗 Outfit-Helfer «da geht viel mehr»: Vorladen + Mehr-Taste auf Maximum
+`assets/lx-outfit-filter.js` (Marke `viel-mehr-1412`, Sicherung `theme_backup/assets__lx-outfit-filter.js.vor-viel-1412`): (a) beim Öffnen eines Platzes werden bis zu 8 Kategorien parallel vorgeladen (vorher 3, nur eingebettete); (b) «Mehr» lädt je Tipp mehrere Seiten (Gesamtansicht bis 5, einzelne Kategorie bis 3). Messung im echten Browser (neues Werkzeug `automation/mix_test_0.mjs`, Mobilansicht 390 px, läuft über curl wie site_shot): Mixer öffnet, 42 Kategorie-Chips, 229 Artikel sofort geladen («Auswahl 305+» im Screenshot), nach «Mehr» 302; keine JS-Fehler (nur die Shopify-Kontomenü-Meldung). Live-Rücklesen identisch, Seite 12/12 HTTP 200. Nicht angefasst: Seitengrösse 36 je Abruf (steckt an fünf Stellen in Abschnitt und Snippet, Änderung riskiert Zeitgrenze und falsche Seitenzahlen).
+
 ## 2026-12-14 · 👗 Outfit-Helfer Slots auf Maximum (Betreiber «mehr bitte auf maximum»)
 `assets/lx-outfit-filter.js` (Marke `slots-mehr-1412`, ersetzt den Zusatz davor, Basis = Sicherung `vor-slot-1412`): je Platz ALLE Kleidungs-, Schuh-, Taschen-, Schmuck- und Uhren-Kollektionen des Hauptmenüs, Doppelte entfernt. Chips je Platz: Oberteil/Unterteil Damen 41, Oberteil/Unterteil Herren 42, Extra Damen 52, Extra Herren 51 (vorher 4–10). Listen aus dem Menü erzeugt (`/tmp/claude-0/th/slotmax.py`, keine geratenen Handles), `node --check` OK, Segment in Node ausgeführt, Live-Rücklesen identisch, Seite danach 40/40 HTTP 200 (davor Stichproben 1/16 bis 2/15 Fehler 500 = Grundrauschen der Seite, nicht vom JS). Rückweg: `theme_backup/assets__lx-outfit-filter.js.vor-slot-1412` zurückschreiben. FR-Beschriftungen nur für häufige Titel, sonst deutsch.
 
