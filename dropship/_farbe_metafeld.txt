@@ -640,3 +640,6 @@ gid://shopify/Product/16800267239815	Gold
 gid://shopify/Product/16800371966343	Gold
 gid://shopify/Product/16801431028103	Mehrfarbig
 gid://shopify/Product/16801704214919	Silber
+gid://shopify/Product/16801914257799	Silber
+gid://shopify/Product/16802522857863	Schwarz
+gid://shopify/Product/16802626273671	Silber
