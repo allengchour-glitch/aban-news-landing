@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Sparse aktiviert bei checkout v4 einen Fetch ohne Blobs. Nur die
           # fuer diese Pruefungen unbenoetigten Medien/3D-Dateien auslassen;
@@ -37,7 +37,7 @@ jobs:
             !*.wav
             !*.stl
             !*.glb
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 

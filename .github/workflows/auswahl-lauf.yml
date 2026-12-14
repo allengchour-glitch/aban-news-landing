@@ -56,7 +56,7 @@ jobs:
       MODUS: ${{ inputs.modus || 'lauf' }}
       EREIGNIS: ${{ github.event_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           sparse-checkout: |
@@ -64,7 +64,7 @@ jobs:
             /dropship/cj_varianten_ledger.txt
             /dropship/AUSWAHL-ACTIONS-FREI.txt
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -248,7 +248,7 @@ jobs:
 
       - name: Protokoll sichern
         if: ${{ always() && steps.frei.outputs.weiter == '1' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: auswahl-lauf-${{ github.run_id }}-${{ github.run_attempt }}
           path: |

@@ -109,7 +109,7 @@ jobs:
     # Ohne checkout/setup-node/setup-python, die in der Nachspielung fehlen, blieben von 300 s nur 93 s (31 %) Luft. Das Limit schuetzt vor haengenden Laeufen, nicht vor langsamen Tests.
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             automation/lib
@@ -186,10 +186,10 @@ jobs:
             dropship/selbst-gestalten-fertig-0511/bestellweg
             dropship/selbst-gestalten-fertig-0511/werkzeuge/preisformel.mjs
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Renderer stays text-only (no rendering or network)
@@ -434,7 +434,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             automation/lib
@@ -447,10 +447,10 @@ jobs:
             .github/workflows/lager-waechter.yml
             .github/workflows/luxestyle-automation-tests.yml
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Werkzeuge fuer die Tests (PyYAML, LiquidJS 10.30.1)
@@ -472,7 +472,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             automation/lib
@@ -494,7 +494,7 @@ jobs:
             .github/workflows/luxestyle-automation-tests.yml
             .github/workflows/pod-v63-description-rollout.yml
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Modell-Fabrik (Plan, Tore, Sperre, Glossar, Charge, Anlegen, Beschreibung, Bildmass, Versand)

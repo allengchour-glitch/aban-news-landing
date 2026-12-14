@@ -67,7 +67,7 @@ jobs:
       EREIGNIS: ${{ github.event_name }}
       SCHREIBEN_EINGABE: ${{ inputs.schreiben }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           filter: blob:none
@@ -81,12 +81,12 @@ jobs:
             dropship/codex-katalog/ausblenden.json
             dropship/PRINTFUL-LAGER-FREI.txt
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Zustand vom letzten Lauf holen
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: printful-lager-zustand.json
           key: printful-lager-zustand-${{ github.run_id }}
@@ -123,14 +123,14 @@ jobs:
 
       - name: Zustand für den nächsten Lauf sichern
         if: always() && hashFiles('printful-lager-zustand.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: printful-lager-zustand.json
           key: printful-lager-zustand-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Protokoll aufbewahren
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: printful-lager-protokoll
           path: |
