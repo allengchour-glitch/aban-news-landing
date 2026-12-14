@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T12:51Z",
+ "stand": "2026-12-14T00:01Z",
  "zeilen": [
   {
    "datei": "templates/cart.json",
@@ -65,7 +65,7 @@
    "datei": "templates/cart.json",
    "tier": "EU-Lager",
    "zeichen": "mit",
-   "seite": "16.12.–23.12.",
+   "seite": "17.12.–24.12.",
    "rechnung": "Kalendertage 3–10",
    "kasse": "28.12.–11.01.",
    "profil": "General profile",
@@ -76,7 +76,7 @@
    "datei": "templates/cart.json",
    "tier": "EU-Lager",
    "zeichen": "ohne",
-   "seite": "16.12.–23.12.",
+   "seite": "17.12.–24.12.",
    "rechnung": "Kalendertage 3–10",
    "kasse": "28.12.–11.01.",
    "profil": "General profile",
