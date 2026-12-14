@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-14T07:32Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-14T08:47Z
 
-Aktive gescannt: 54 · ohne Kategorie: 54 · heute gesetzt: 21 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 153 · ohne Kategorie: 153 · heute gesetzt: 120 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -14,9 +14,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- winterstiefel-mit-integrierter-fullung-068480 · Damenschuhe → Apparel & Accessories > Shoes
-- stiefelette-mit-pfennigabsatz-und-spitze-1745fe · Damenschuhe → Apparel & Accessories > Shoes
-- keramik-vase-granatapfel-design-621000 · Haushalt & Wohnen → Home & Garden > Decor > Vases
-- wimpernlifting-set-mit-farbemittel-627200 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- leder-stiefelette-mit-schnalle-und-vintage-loo-818112 · Damenschuhe → Apparel & Accessories > Shoes
+- lippenstift-set-12-matte-farbtone-427648 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
+- lippenstift-und-pflegeprodukte-aufbewahrungsbo-878283 · Haushalt & Wohnen → Home & Garden > Household Supplies > Storage & Organization
+- herren-winter-hausschuhe-aus-leder-mit-gummiso-acd9de · Herrenschuhe → Apparel & Accessories > Shoes
+- keramikvase-matt-20-4-cm-1c094e · Haushalt & Wohnen → Home & Garden > Decor > Vases
+- matte-lippenstifte-set-6-farben-3-5-g-602496 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
 
