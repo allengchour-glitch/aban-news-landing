@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-13 23:01 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-14 00:17 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-10` · gemessen 763 · **263 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 220, teilweise: 31, keine: 12; Preisspanne > 2×: 66) · 1 CJ-Variante: 500 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-11` · gemessen 600 · **218 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 182, teilweise: 24, keine: 12; Preisspanne > 2×: 56) · 1 CJ-Variante: 382 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -10,8 +10,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Böhmischer Sofabezug mit geometrischem Muster (`bohmischer-sofabezug-mit-geometrischem-muster-613700`) | 98 | 98 | 5.27–24.13 | 103.90 | Black-180X130, Black-180X150, Black-180X180, Black-180X230 |
 | Sofabezug mit Blumenmuster und ausgestelltem Saum (`sofabezug-mit-blumenmuster-und-ausgestelltem-s-632300`) | 96 | 64 | 5.27–10.42 | 38.90 | Balen Skirt Hem-Single, Balen Skirt Hem-Double, Balen Skirt Hem-Three, Balen Skirt Hem-Four People |
 | Sofa-Kissenbezug Striped Cool-Touch Silk (`sofa-kissenbezug-striped-cool-touch-silk-634900`) | 96 | 96 | 2.55–12.03 | 46.90 | Blue-70x70cm, Blue-70x90cm, Blue-70x120cm, Blue-70x150cm |
-| Chenille-Sofakissenbezug rutschfest · 70×70 cm (`chenille-sofakissenbezug-rutschfest-70-70-cm-601100`) | 95 | 95 | 3.16–15.1 | 56.90 | Deep Coffee-70x70cm, Deep Coffee-70x90cm, Deep Coffee-70x120cm, Deep Coffee-70x150cm |
-| Hundehalsband aus Samtstoff (`hundehalsband-aus-samtstoff-964736`) | 95 | 95 | 18.13–18.96 | 36.90 | Pink-XS, Pink-S, Pink-M, Pink-L |
 | Chenille-Decke · 230x300 cm (`chenille-decke-230x300-cm-623600`) | 93 | 93 | 8.85–20.66 | 100.90 | Light Gray-230x300cm, Light Gray-230x340cm, Light Gray-230x380cm, Light Gray-230x420cm |
 | Rutschfester Sofabezug mit Streifen, katzensicher (`rutschfester-sofabezug-mit-streifen-katzensich-634800`) | 91 | 91 | 6.18–24.17 | 115.90 | Brown-180x130cm, Brown-180x150cm, Brown-180x180cm, Brown-180x200cm |
 | Sofaüberzug aus Chenille, 70 × 70 cm (`sofauberzug-aus-chenille-70-70-cm-624800`) | 90 | 90 | 2.39–8.68 | 38.90 | Light Coffee-70x70cm, Light Coffee-70x90cm, Light Coffee-70x120cm, Light Coffee-70x150cm |
@@ -25,14 +23,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sofabezug Schutz vor Katzensprüchen – Herbst & Winter (`sofabezug-schutz-vor-katzenspruchen-herbst-win-617500`) | 70 | 70 | 4.07–15.09 | 75.90 | Galaxy Dream Finding-180×130cm, Galaxy Dream Finding-180×180cm, Galaxy Dream Finding-180×230cm, Galaxy Dream Finding-180×260cm |
 | Mini Series Tageskontaktlinsen – Gold-Powder (`mini-series-tageskontaktlinsen-gold-powder-772864`) | 67 | 67 | 2.22–2.22 | 16.90 | Gravity free solo-0Degree, Gravity free solo-100Degree, Gravity free solo-125Degree, Gravity free solo-150Degree |
 | Strickpullover für Haustier – Blau (`strickpullover-fur-haustier-blau-140224`) | 66 | 66 | 2.7–5.15 | 16.90 | Blue Excluding bags-S, Blue Excluding bags-M, Blue Excluding bags-L, Blue Excluding bags-XL |
-| Brustgeschirr für Hunde – Nylon, mehrere Farben (`brustgeschirr-fur-hunde-nylon-mehrere-farben-676672`) | 60 | 60 | 2.1–3.0 | 16.90 | Blue-S, Blue-M, Blue-L, Blue-XL |
 | Hundehalsband mit Leine aus Samt (`hundehalsband-mit-leine-aus-samt-185920`) | 60 | 60 | 5.33–7.15 | 17.90 | Dog pen dog rope1-XS, Dog pen dog rope1-S, Dog pen dog rope1-M, Dog pen dog rope1-L |
 | Nylon-Rucksack für Hund mit Tragehaken (`nylon-rucksack-fur-hund-mit-tragehaken-441344`) | 60 | 60 | 13.58–17.4 | 30.90 | Lake Blue-XS, Lake Blue-S, Lake Blue-M, Lake Blue-L |
 | Chenille Sofabezug rutschfest (`chenille-sofabezug-rutschfest-615400`) | 57 | 57 | 6.94–25.35 | 107.90 | Blues Afterglow-180x130cm, Blues Afterglow-180x150cm, Blues Afterglow-180x180cm, Blues Afterglow-180x200cm |
-| Kissenhülle mit geometrischem Muster (`kissenhulle-mit-geometrischem-muster-639100`) | 56 | 56 | 6.77–13.02 | 29.90 | White-40×40cm, White-55×55cm, White-45X45cm, White-50×50cm |
 | Hundeleine mit Anti-Ziehen-Gürtel – 1-Stück-Set (`hundeleine-mit-anti-ziehen-gurtel-1-stuck-set-628600`) | 50 | 50 | 6.75–8.23 | 22.90 | Orange-XS, Orange-S, Orange-M, Orange-L |
-| Hängematte mit Moskitonetz · 260×140 cm (`hangematte-mit-moskitonetz-260-140-cm-1cbefa`) | 49 | 22 | 9.1–12.89 | 41.90 | Blue, Pink Blue, 260x140cm black, 260x140cm GreenA with canopy |
-| Chenille Sofabezug – Leopardenmuster (`chenille-sofabezug-leopardenmuster-613800`) | 48 | 48 | 9.38–27.78 | 90.90 | Beige-180×130cm, Beige-180×150cm, Beige-180×180cm, Beige-180×230cm |
 | Sofaabdeckung Minimalist – Vollschutz, rutschfest (`sofaabdeckung-minimalist-vollschutz-rutschfest-630300`) | 48 | 48 | 5.67–9.09 | 52.90 | Dark Gray-Single Seat, Dark Gray-Double Seat, Dark Gray-Three People, Dark Gray-Four Seats |
 | Ring mit bunten rechteckigen Strasssteinen · 925 Silber (`ring-mit-bunten-rechteckigen-strasssteinen-925-602300`) | 48 | 48 | 19.4–20.45 | 29.90 | White-US Size 5, White-US Size 6, White-US Size 7, White-US Size 8 |
 | Sofabezug aus Plüsch, rutschfest, 70 x 70 cm (`sofabezug-aus-plusch-rutschfest-70-x-70-cm-618700`) | 48 | 48 | 2.39–10.42 | 45.90 | Green-70x70cm, Green-70x150cm, Green-70x180cm, Green-70x210cm |
@@ -46,20 +40,14 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Fischgrät-Sofabezug aus Chenille, einfarbig (`fischgrat-sofabezug-aus-chenille-einfarbig-624400`) | 38 | 38 | 5.27–17.19 | 67.90 | Beige-130x180cm, Beige-180x180cm, Beige-180x230cm, Beige-180x260cm |
 | Kissenhülle mit Schneeflocken-Stickerei (`kissenhulle-mit-schneeflocken-stickerei-617200`) | 38 | 36 | 2.76–4.56 | 28.90 | Navy Blue Christmas Tree-45 X45cm pillowcase, Navy Blue Christmas Tree-45x45cm Pillow, merry-45 X45cm pillowcase, merry-45x45cm Pillow |
 | Nachtlicht mit Simuliertem Sonnenaufgang und Naturgeräuschen (`nachtlicht-mit-simuliertem-sonnenaufgang-und-n-a55b66`) | 38 | 38 | 17.78–71.13 | 130.90 | D20-UK3PC, WiFi version-EU2PC, SH01-EU, SH01-US |
-| Wasserdichte Luminöse Multifunktions-Uhr für Herren (`wasserdichte-luminose-multifunktions-uhr-fur-h-623600`) | 36 | 15 | 4.86–10.29 | 21.90 | Natural Black Steel Belt-Without Necklace, Blue Steel Belt-Without Necklace, Gold Black Surface Steel Belt-Without Necklace, Gold White Surface Steel Belt-Without Necklace |
 | Kissenbezug aus Plüsch · 35 x 55 cm (`kissenbezug-aus-plusch-35-x-55-cm-629248`) | 35 | 26 | 5.56–6.08 | 17.90 | Carbon Grey-35x55cm Throw Pillow Cover, Carbon Grey-45x45cm Throw Pillow Cover, Carbon Grey-50x50cm Throw Pillow Cover, Cloud Grey-35x55cm Throw Pillow Cover |
-| Schmuckbeutel mit Wolkenmuster · 15 × 22 cm (`schmuckbeutel-mit-wolkenmuster-15-22-cm-612200`) | 33 | 16 | 3.01–4.3 | 19.90 | Butterfly Floral Pattern, Daisy beige base, Daisy On A Black Background, Fairy Tale |
 | Doppelseitiger Kaschmir-ähnlicher Schal mit Fransen (`doppelseitiger-kaschmir-ahnlicher-schal-mit-fr-207104`) | 33 | 20 | 3.26–3.26 | 16.90 | 01 Khaki-172x60CM, 02 Light Green-172x60CM, 03 Phantom Blue-172x60CM, 04 Golden Yellow-172x60CM |
 | Tragbarer Projektor (`tragbarer-projektor-d98986`) | 32 | 0 | 36.63–59.46 | 99.90 | Black-Android-US, Black-AI Android-UK, White-Basic class-AU, Black-AI Android-US |
-| Edelstahl-Armband für Herren (`edelstahl-armband-fur-herren-338784`) | 29 | 29 | 3.31–4.64 | 17.90 | Golden-10mm16.5cm, Golden-10mm18cm, Golden-15mm16.5cm, Golden-15mm18cm |
-| Futternapf aus Melamin mit Edelstahleinsatz (`futternapf-aus-melamin-mit-edelstahleinsatz-698176`) | 28 | 28 | 3.08–8.09 | 34.90 | S-White, S-Yellow, S-Orange, S-Black |
 | Massagepistole mit 4 Aufsätzen (`massagepistole-mit-4-aufsatzen-e7b240`) | 28 | 9 | 29.04–68.0 | 126.90 | Lemon yellow-Button-Box, EU-A2 lucid-EVA box, US-Black-EVA box, US-Carbon fiber-EVA box |
 | Wandbehang aus Baumwolle mit Holzstange · 60 x 80 cm (`wandbehang-aus-baumwolle-mit-holzstange-60-x-8-610700`) | 26 | 26 | 3.13–3.34 | 16.90 | Tiger Girl-1Stick 1rope adhesive 1hook, Tiger Girl-3 Nails And 3 Clips, Dog Park-1Stick 1rope adhesive 1hook, Dog Park-3 Nails And 3 Clips |
 | Hundegeschirr-Set mit Leine und Halsband (`hundegeschirr-set-mit-leine-und-halsband-634800`) | 25 | 25 | 3.68–16.49 | 31.90 | Collar-XS, Collar-S, Collar-M, Collar-L |
-| Golfkeil-Nutwerkzeug · 11 cm (`golfkeil-nutwerkzeug-11-cm-a904f5`) | 24 | 14 | 2.7–7.65 | 20.90 | Blue 1, New Silver 1, White, Purple |
 | Wandbild mit 3D-Sandstein-Relief · 40 x 80 cm (`wandbild-mit-3d-sandstein-relief-40-x-80-cm-623400`) | 24 | 24 | 35.59–85.94 | 321.90 | A Style-40x80cm Without Light, A Style-50x100cm Without Light, A Style-70x140cm Without Light, A Style-80x160cm Without Lights |
 | Nachttischlampe Mädchen Traum Mond Sternenhimmel (`nachttischlampe-madchen-traum-mond-sternenhimm-897600`) | 24 | 24 | 6.89–8.26 | 44.90 | Beibai Baiyue-Ordinary light bulb-Button switch, Beibai Baiyue-Ordinary light bulb-Dimming switch, Beibai Baiyue-LED bulb-Button switch, Beibai Baiyue-LED bulb-Dimming switch |
-| Holz-Spieluhr mit Film- und Musikmotiven (`holz-spieluhr-mit-film-und-musikmotiven-414051`) | 22 | 16 | 3.28–4.44 | 18.90 | Brown-Harry Potter, Brown-Godfather, Blue-Wolf, Brown-Beauty and Beast |
 | Kuschelige Leinwand-Setzbeutel für Stricknadeln (`kuschelige-leinwand-setzbeutel-fur-stricknadel-650900`) | 21 | 19 | 2.11–10.33 | 29.90 | Beige-Handbag, Beige-Needle Stick Bag, Beige-2PCS Set, Army Green-Handbag |
 | Camping-Umkleidezelt mit UV-Schutz · 120 cm (`camping-umkleidezelt-mit-uv-schutz-120-cm-c1910b`) | 21 | 21 | 6.86–17.47 | 71.90 | A Rose-Double, A blue-Double, Orange splicing-Individual, A blue-Individual |
 | Eiskissenbezug 48 x 74 cm (`eiskissenbezug-48-x-74-cm-622100`) | 21 | 12 | 2.19–2.19 | 16.90 | Light Gray-48x74cm Single, Cameo Brown-48x74cm Single, Jade Color-48x74cm Single, Blue-48x74cm Single |
@@ -76,12 +64,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Taktischer Outdoor-Rucksack 45 l (`taktischer-outdoor-rucksack-45-l-620500`) | 15 | 15 | 12.67–12.67 | 47.90 | Blue-45L, Purple-45L, Khaki-45L, Red-45L |
 | Strickpullover für kleine und mittlere Hunde – Rot (`strickpullover-fur-kleine-und-mittlere-hunde-r-523648`) | 15 | 15 | 2.99–4.73 | 16.90 | Red Strawberry-XS, Red Strawberry-S, Red Strawberry-M, Red Strawberry-L |
 | Schlichte Damenuhr mit Mesh-Armband (`schlichte-damenuhr-mit-mesh-armband-46f20c`) | 15 | 15 | 7.78–23.33 | 36.90 | 2pc Rose golden needle, 3pc Rose golden needle, 2pc Red needle, 3pc Red needle |
-| Metall-Smartwatch mit Touchscreen und Schrittzähler (`metall-smartwatch-mit-touchscreen-und-schrittz-952768`) | 14 | 14 | 23.45–26.72 | 38.90 | DT3MAX Black skin, DT3MAX Brown skin, DT3MAX black steel, DT3MAX silver steel |
 | Herrenring aus Edelstahl mit Zirkonia (`herrenring-aus-edelstahl-mit-zirkonia-452736`) | 14 | 14 | 3.41–3.41 | 16.90 | Ruby 7, Ruby 8, Ruby 9, Ruby 10 |
 | Peel-off-Lipliner mit langem Halt (`peel-off-lipliner-mit-langem-halt-601600`) | 14 | 14 | 2.17–2.95 | 16.90 | Light Brown  , Dark brown,   Claret, 01 Model A |
-| Herrenuhr mit Mondphase und Chronograph (`herrenuhr-mit-mondphase-und-chronograph-604700`) | 13 | 13 | 6.55–7.2 | 16.90 | 882 Rose Gold Black Dial, 882 Rose Gold White Face, 882 Rose Gold Blue Dial, 882 Rose Gold Green Face |
-| Quartz-Uhr mit Datumsanzeige · 45 mm (`quartz-uhr-mit-datumsanzeige-45-mm-b748c5`) | 12 | 11 | 23.0–23.52 | 37.90 | Gold Mesh belt-No box, Gold Mesh belt-Box, Gold Belt-Box, Black Belt-Box |
-| Magnetische schwarze Metallschmuckuhr (`magnetische-schwarze-metallschmuckuhr-246d68`) | 12 | 12 | 26.53–30.74 | 41.90 | Silver silicone, Yellow Silver, Silver steel belt, Black |
 | Lidschatten-Glitter mit metallischem Glanz (`lidschatten-glitter-mit-metallischem-glanz-311552`) | 12 | 12 | 2.34–2.34 | 16.90 | Violet, Naked Gold, Brown, Big Red |
 | Couple Bracelet Edelstahl – Gold 19+5 cm, Schwarz 21+5 cm (`couple-bracelet-edelstahl-gold-19-5-cm-schwarz-8ad06f`) | 12 | 0 | 2.21–4.42 | 16.90 | His Beauty Gold, Her beast BLACK, 2 pieces B, Queen gold |
 | Tischleuchte mit Metallsockel und Fernbedienung (`tischleuchte-mit-metallsockel-und-fernbedienun-637824`) | 12 | 12 | 14.76–14.76 | 51.90 | Serpentine black-EU-Monochrome warm light, Serpentine black-EU-Monochrome white light, Serpentine black-US-Monochrome warm light, Serpentine black-US-Monochrome white light |
@@ -89,11 +73,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Astronauten-Figur aus Harz (`astronauten-figur-aus-harz-479744`) | 12 | 12 | 9.35–10.9 | 37.90 | Gold-A, Gold-B, Gold-C, Gold-D |
 | Häschen Kissen 40 cm (`haschen-kissen-40-cm-21f138`) | 12 | 0 | 3.56–7.83 | 24.90 | Brown-40cm, Cream colored-60cm, Cream colored-40cm, Grey-40cm |
 | Herren Vintage Quadrat Kalender wasserdichte Leuchtuhr (`herren-vintage-quadrat-kalender-wasserdichte-l-609152`) | 12 | 12 | 5.33–5.33 | 16.90 | Black Steel Rose Nail, Black steel white nails, Black steel rose nails, Full gold nails |
-| Abfalleimer aus Edelstahl, oval, 6 l (`abfalleimer-aus-edelstahl-oval-6-l-600500`) | 11 | 11 | 6.77–6.94 | 47.90 | Moonlight Silver, Light Luxury White, Deep Luxury Black, Rose Gold |
 | Trinkflasche 1 l, Farbverlauf (`trinkflasche-1-l-farbverlauf-191424`) | 11 | 11 | 7.45–8.71 | 20.90 | Grey, Red, Blue, Green |
 | Handgefertigtes geflochtenes Steinarmband (`handgefertigtes-geflochtenes-steinarmband-342336`) | 11 | 11 | 2.65–3.46 | 16.90 | default, A, B, C |
 | Punk-Style Lederarmband mit Naturstein (`punk-style-lederarmband-mit-naturstein-430272`) | 11 | 11 | 2.64–3.02 | 16.90 | 1-One size, 2-One size, 3-One size, 4-One size |
-| Business-Uhr mit Strassstein-Einsatz, 13 mm, wasserdicht (`business-uhr-mit-strassstein-einsatz-13-mm-was-611200`) | 10 | 10 | 5.0–6.14 | 19.90 | Golden And Blue Surface, Golden Green Surface, Golden Black Noodles, Golden White Noodles |
 | Schwarzes Mehrschicht Lederarmband für Herren (`schwarzes-mehrschicht-lederarmband-fur-herren-933056`) | 10 | 10 | 14.13–14.13 | 23.90 | [1372] Bracelet, [911] 18.5CM long, [911] 20.5CM long, [901] 18.5CM long |
 | Feuchtigkeitsspendende Foundation (`feuchtigkeitsspendende-foundation-617200`) | 10 | 10 | 3.03–3.03 | 16.90 | 1pcs01, 1pcs02, 1pcs03, 1pcs04 |
 | Keramikbecher mit Deckel und Henkel · 401–500 ml (`keramikbecher-mit-deckel-und-henkel-401-500-ml-939520`) | 10 | 10 | 2.19–2.84 | 20.90 | Black-Single cup, Black-Suit, Pink-Single cup, Pink-Suit |
@@ -101,18 +83,11 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 3D Stereo Light Luxusplüschteppich (`3d-stereo-light-luxuspluschteppich-607900`) | 10 | 10 | 9.5–9.5 | 34.90 | White-80X180cm, Beige-80X180cm, Light Pink-80X180cm, Khaki-80X180cm |
 | Quadratische Herrenuhr mit Business-Quarzuhrwerk (`quadratische-herrenuhr-mit-business-quarzuhrwe-614100`) | 10 | 10 | 7.96–8.87 | 19.90 | Golden Blue Surface Steel Belt, Gold White Surface Steel Belt, Gold Black Surface Steel Belt, Golden Green Steel |
 | 3D gedruckte Mondlampe – Galaxy Mondlicht (`3d-gedruckte-mondlampe-galaxy-mondlicht-bcaf6b`) | 10 | 10 | 4.18–10.74 | 32.90 | 16colors-12cm, 3 colors-20cm, 3 colors-15cm, 7 colors-20cm |
-| Futterautomat mit Timer, Kamera und 5-Liter-Futterbehälter (`futterautomat-mit-timer-kamera-und-5-liter-fut-807680`) | 9 | 9 | 21.73–39.25 | 102.90 | White-Video 5G Dual Band Edition-US, White-Video 5G Dual Band Edition-EU, White-Video 5G Dual Band Edition-UK, White-Video version-US |
-| Wasserdichte Quarz-Armbanduhr mit Kalender (`wasserdichte-quarz-armbanduhr-mit-kalender-614900`) | 9 | 9 | 11.59–11.59 | 20.90 | Silver shell blue face, Silver shell with black face, Silver shell green face, Silver shell light blue face |
 | Kristall-Bienenbrosche im Antik-Look (`kristall-bienenbrosche-im-antik-look-618300`) | 9 | 9 | 3.02–3.02 | 16.90 | Purple, Violet, Colorful, Pink Honey |
 | Elektrische Nagelfräse für Maniküre (`elektrische-nagelfrase-fur-manikure-1704f3`) | 9 | 0 | 6.42–12.65 | 27.90 | Silver-EU, Pink-EU, Silver-UK, Silver-AU |
 | Wandmontierter Zahnbürstenhalter mit Zahnpastaspender (`wandmontierter-zahnburstenhalter-mit-zahnpasta-581632`) | 9 | 9 | 3.73–7.23 | 27.90 | White-2cups, White-3cups, White-4cups, Dark green-2cups |
 | Flüssiger Rouge-Stift mit Glitzer-Effekt (`flussiger-rouge-stift-mit-glitzer-effekt-623100`) | 9 | 9 | 3.18–3.18 | 16.90 | A02 Blush, S01 Repair, S02 Repair, 01 Highlight |
 | Goldplattiertes Armband mit Steinen (`goldplattiertes-armband-mit-steinen-182400`) | 9 | 9 | 10.39–13.36 | 22.90 | Platinum-7INCH, Platinum-8INCH, Platinum-9INCH, Genuine gold-7INCH |
-| Schwarze Sportuhr für Herren, 10 mm (`schwarze-sportuhr-fur-herren-10-mm-633000`) | 8 | 8 | 4.86–5.14 | 17.90 | Belt Rose Gold Black, Belt Black Shell Black, Belt Silver Case Black, Belt Silver Case Blue Surface |
-| Leuchtende Quarzuhr für Herren · 10 mm (`leuchtende-quarzuhr-fur-herren-10-mm-621300`) | 8 | 8 | 4.36–4.7 | 18.90 | Steel Belt Black Shell Black, Steel Belt Rose Gold Black, Steel Belt Silver Case Black, Steel Belt Silver Case Blue |
-| Automatischer Haustiernapf (`automatischer-haustiernapf-612900`) | 8 | 4 | 2.43–3.32 | 23.90 | Reinforced And Durable-Second Generation Gray, Reinforced And Durable-Second Generation Blue, Reinforced And Durable-Second Generation Yellow, Reinforced And Durable-Second Generation Pink |
-| Mini Beamer B11 H723 mit Autofokus (`mini-beamer-b11-h723-mit-autofokus-622900`) | 8 | 8 | 44.27–49.48 | 93.90 | Black-US-H723 720P, Black-US-H723 1080P, Black-EU-H723 720P, Black-EU-H723 1080P |
-| Luminous Herren-Armbanduhr 10 mm (`luminous-herren-armbanduhr-10-mm-625800`) | 8 | 8 | 5.47–5.47 | 16.90 | Silver Case White Noodles, Silver Case Black Noodles, Silver Case Blue Face, Golden Shell White Noodles |
 | Hundeharnisch für verletzte Hunde (`hundeharnisch-fur-verletzte-hunde-613800`) | 8 | 8 | 4.6–6.08 | 16.90 | Heather Gray-S, Heather Gray-M, Heather Gray-L, Heather Gray-XL |
 | Modeschmuck-Armband mit Zirkonia und Krone (`modeschmuck-armband-mit-zirkonia-und-krone-24d98c`) | 8 | 8 | 4.47–4.73 | 16.90 | Rose gold B, Black, Silver, Black B |
 | Silberkristall-Herzarmband-Set (`silberkristall-herzarmband-set-608300`) | 8 | 8 | 2.55–3.32 | 16.90 | Golden SBK570, Silver SBP570, Golden SBK444, Silver SBP444 |
@@ -123,7 +98,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sofabezug im Karomuster (`sofabezug-im-karomuster-639000`) | 8 | 8 | 6.68–9.55 | 39.90 | Yellow Plaid-180×230cm, Yellow Plaid-180×260cm, Yellow Plaid-180×300cm, Yellow Plaid-180×340cm |
 | Nackenkissen mit Memory-Foam (`nackenkissen-mit-memory-foam-520064`) | 8 | 8 | 3.33–4.84 | 17.90 | Pink Headrest, Blue Headrest, Gray Headrest, Black Headrest |
 | Handgerät zur Hochfrequenz-Elektrotherapie (`handgerat-zur-hochfrequenz-elektrotherapie-fdc117`) | 8 | 8 | 12.42–14.34 | 40.90 | Purple light-US, Purple light-EU, Purple light-UK, Purple light-AU |
-| Bauchtrainer mit automatischem Rücklauf · inkl. Kniepad (`bauchtrainer-mit-automatischem-rucklauf-inkl-k-607680`) | 7 | 7 | 6.29–11.65 | 60.90 | Power Orange, Upgrade smart orange, Blue, Pink |
 | Wasserfester Sportrucksack 36–55 L (`wasserfester-sportrucksack-36-55-l-617900`) | 7 | 7 | 7.16–7.16 | 31.90 | Black-36to55L, Mud Color-36to55L, Army Green-36to55L, CP Color-36to55L |
 | LED-Sternenprojektor Vier Jahreszeiten · 220 V (`led-sternenprojektor-vier-jahreszeiten-220-v-f96dfd`) | 7 | 7 | 2.58–3.61 | 17.90 | Purple, Blue, Multiple, Bule light |
 | Kuchenform-Set mit Muffinförmchen und Ausstechern (`kuchenform-set-mit-muffinformchen-und-ausstech-377408`) | 7 | 7 | 8.76–41.4 | 61.90 | Storage cake mold, Madeleine suit, Hemisphere cup set, Fenmai cup set |
@@ -137,11 +111,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Tattoo-Abdeckcreme wasserfest · 103 ml (`tattoo-abdeckcreme-wasserfest-103-ml-620400`) | 7 | 7 | 6.15–6.15 | 18.90 | BRONZERADIANCE set, DEEPRADIANCE  set, FAIRRADIANCE  set, GOLDENRADIANCE set |
 | Quadratische Herrenuhr mit Strass (`quadratische-herrenuhr-mit-strass-636300`) | 7 | 7 | 10.24–13.23 | 22.90 | Color 1, Color 2, Color 3, Color 4 |
 | Multifunktionale Herren-Quarzuhr aus Metall (`multifunktionale-herren-quarzuhr-aus-metall-783488`) | 7 | 7 | 27.89–27.89 | 38.90 | Interband blue, Interband white, Interband black, Steel strip all gold |
-| Seilzug-Trainingsgerät mit Kletterseil (`seilzug-trainingsgerat-mit-kletterseil-0c1d1d`) | 6 | 6 | 4.0–18.46 | 74.90 | Color biceps muscle rope 70cm, Color biceps muscle rope 90cm, Double head, Set 1 |
-| Kissenhülle aus Baumwoll-Canvas (`kissenhulle-aus-baumwoll-canvas-398b01`) | 6 | 6 | 6.0–23.99 | 69.90 | A Set, B Set, CR05 45x45, CR04 30X50 |
-| Edelstahl Uhrenarmband (`edelstahl-uhrenarmband-156224`) | 6 | 6 | 10.18–11.75 | 23.90 | Black-38 40 41MM, Black-42 44 45 49mm, Titanium Gray-38 40 41MM, Titanium Gray-42 44 45 49mm |
-| Multifunktionale Quarz-Sportuhr mit Silikonarmband (`multifunktionale-quarz-sportuhr-mit-silikonarm-198720`) | 6 | 6 | 12.5–12.5 | 25.90 | 01 Rose Shell Blue Surface, 02 Rose Shell Black Surface, 03 Steel Case Black Surface, 04 Rose Shell Coffee Surface |
-| Wasserdichte Multifunktions-Quarz-Uhr für Herren (`wasserdichte-multifunktions-quarz-uhr-fur-herr-602200`) | 6 | 6 | 9.2–9.2 | 21.90 | P928 Silver Case Blue Surface, P928 Silver Case Black Surface, P928 Rose Gold Blue, P928 Rose Gold Black Surface |
 | Lendenkissen mit Streifen · 60 x 35 x 12 cm (`lendenkissen-mit-streifen-60-x-35-x-12-cm-612300`) | 6 | 6 | 4.01–4.36 | 23.90 | Light Green-60X35X12CM, Carlo Blue-60X35X12CM, Cindy Pink-60X35X12CM, Lanjing Tencel Pink-60X35X12CM |
 | Tragbarer atmungsaktiver Tiertransporter für Katzen und Hunde (`tragbarer-atmungsaktiver-tiertransporter-fur-k-636100`) | 6 | 6 | 2.85–2.85 | 16.90 | S Code-Lomi Brown, S Code-Crystal Orange, M Code-Lomi Brown, M Code-Crystal Orange |
 | Lidschattenpalette mit 15 Farben · 8,5 x 12,2 cm (`lidschattenpalette-mit-15-farben-8-5-x-12-2-cm-657664`) | 6 | 6 | 4.42–4.42 | 16.90 | Fruit Punch, Lemon Drop, Blue Tonic, Grape Shot |
@@ -160,12 +129,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Quadratisches Mikro-Intarsien-Zirkonium-Schnallenarmband (`quadratisches-mikro-intarsien-zirkonium-schnal-779904`) | 6 | 6 | 7.12–7.12 | 16.90 | Crystal white, Dark night black, Pomegranate red, Violet |
 | Quartz-Herrenuhr mit Datumsanzeige (`quartz-herrenuhr-mit-datumsanzeige-7c5cdd`) | 6 | 0 | 6.48–6.48 | 16.90 | 444 Black Disc Black Belt, 444 white disc black belt (box), 444 White Disk Dark Brown (Box), 444 Black Disk Light Brown (Box) |
 | Wasserbeständige Kopfhörer mit 10m Reichweite (`wasserbestandige-kopfhorer-mit-10m-reichweite-620300`) | 6 | 6 | 5.23–7.81 | 16.90 | Electroplated Black-Color Box Package, Electroplated Black-Version With Charging Case, Electroplating White-Color Box Package, Electroplating White-Version With Charging Case |
-| Zugseil-Set für Krafttraining · 1,4–2,5 m (`zugseil-set-fur-krafttraining-1-4-2-5-m-9a1c19`) | 5 | 5 | 7.32–27.0 | 90.90 | F054 10-2.5m, Suit-1.8m, F054 10-1.8m, F054 10-2m |
-| Herren-Quarzuhr, 48 mm, mit Kalender (`herren-quarzuhr-48-mm-mit-kalender-660480`) | 5 | 5 | 12.21–12.21 | 25.90 | Leather belt rose gold blue, Leather belt rose gold black, Belt silver blue, Belt silver black |
-| GaN Schnellladegerät Universal-Adapter Multi-Port USB (`gan-schnellladegerat-universal-adapter-multi-p-626000`) | 5 | 5 | 22.57–22.57 | 40.90 | Q16 TypeC Lightning-US, Q16 TypeC Lightning-EU, Q16 TypeC Lightning-UK, Q16 TypeC TypeC-US |
-| Multifunktionale Herren Business-Uhr wasserdicht (`multifunktionale-herren-business-uhr-wasserdic-832128`) | 5 | 5 | 8.29–8.29 | 21.90 | Gun Black, Black Belt, Brown Belt, White Noodles |
-| Herrenarmbanduhr mit Lederband und Datumsanzeige (`herrenarmbanduhr-mit-lederband-und-datumsanzei-862208`) | 5 | 5 | 3.03–3.03 | 16.90 | 209 Silver Case White Noodles, 209 Silver Case Black Noodles, 209 Rose Shell Black Surface, 209 Black Shell Black Surface |
-| Wasserdichte Herrenuhr mit Leuchtzifferblatt und Kalender (`wasserdichte-herrenuhr-mit-leuchtzifferblatt-u-792064`) | 5 | 5 | 3.62–3.62 | 16.90 | Black Shell Gold Noodle, Silver Shell Black Face, Silver Shell Blue Face, Silver Shell Green Face |
 | Sportuhr mit Herzfrequenz& Sauerstoff (`sportuhr-mit-herzfrequenz-sauerstoff-878784`) | 5 | 5 | 34.04–34.04 | 45.90 | Black, Red, Silver brown, A black |
 | Titanium-Stahlarmband mit Kronenverzierung (`titanium-stahlarmband-mit-kronenverzierung-894912`) | 5 | 5 | 6.95–7.63 | 16.90 | ZJ4958 gold, ZJ4959 silver gold, ZJ4960 silver, ZJ4961 black gold |
 | Kerosene-Lichtschalter mit Messing-Pulverkuchen (`kerosene-lichtschalter-mit-messing-pulverkuche-880384`) | 5 | 5 | 13.19–13.19 | 22.90 | Raw copper powder powder, Blue Ice Powder, Business Black Powder, Vermilion powder powder |
@@ -184,9 +147,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Interaktive elektrische Maus für Katzen (`interaktive-elektrische-maus-fur-katzen-646900`) | 5 | 5 | 5.15–5.51 | 16.90 | Toast  Upgraded Version, Leopard Upgraded version, Brown, Powder gray |
 | Atmungsaktiver Sitzkissen aus Icesilk (`atmungsaktiver-sitzkissen-aus-icesilk-602900`) | 5 | 5 | 4.71–4.71 | 17.90 | Classic Black, Caramel Mocha, Mickey Color, Cayenne Brown |
 | Doppelseitiger Kaschmir-Schal 180x65 cm (`doppelseitiger-kaschmir-schal-180x65-cm-794240`) | 5 | 5 | 4.17–4.17 | 16.90 | Black orange edge, Black camel edge, Blue, Grey |
-| Spielzeug-Stab für Katze mit bunten Quasten und Glocken (`spielzeug-stab-fur-katze-mit-bunten-quasten-un-612000`) | 4 | 4 | 2.35–2.35 | 16.90 | Anthurium Andraeanum, Yellow Palm, Green Palm, Anthurium |
-| Fahrrad-Rücklicht mit Bremserkennung · 2 Halterungen (`fahrrad-rucklicht-mit-bremserkennung-2-halteru-615800`) | 4 | 4 | 3.42–7.81 | 20.90 | Basic Style, Induction Brake Model, Laser Model, Laser Brake Induction |
-| Schlafmaske aus Maulbeerseide (`schlafmaske-aus-maulbeerseide-624800`) | 4 | 4 | 20.66–20.66 | 31.90 | Black, Red, Sunny Diamond, Gray |
 | Kissen mit Memory Foam, weiss (`kissen-mit-memory-foam-weiss-557641`) | 4 | 4 | 3.48–10.32 | 29.90 | white-Box, White3pc-OPP bags, White-OPP bags, White2pc-OPP bags |
 | Press-on-Nägel mit Schmetterling · 10 Stück (`press-on-nagel-mit-schmetterling-10-stuck-516672`) | 4 | 4 | 7.41–7.41 | 16.90 | Nail enhancement tools-XS, Nail enhancement tools-S, Nail enhancement tools-M, Nail enhancement tools-L |
 | Press-on-Nägel Cat-Eye-Look · 57 Stück (`press-on-nagel-cat-eye-look-57-stuck-705728`) | 4 | 4 | 8.91–8.91 | 17.90 | XS, S, M, L |
@@ -213,10 +173,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Lidschatten-Palette mit 15 Farben und Glitzer (`lidschatten-palette-mit-15-farben-und-glitzer-806080`) | 4 | 4 | 2.45–2.45 | 16.90 | 1color, 2color, 3color, 4color |
 | Armbanduhr Männer Quarz Multifunktion Minimalismus (`armbanduhr-manner-quarz-multifunktion-minimali-405440`) | 4 | 4 | 33.0–33.0 | 46.90 | White Shell Orange Noodles, White Shell Pink Surface White, Yellow Shell, Black |
 | 11-teiliges Silikon-Gesichtspad-Set für Haut & Nacken (`11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3`) | 4 | 4 | 6.88–26.67 | 44.90 | 2pcs, 3pcs, 4pcs, One set |
-| Elektronische Bausteine mit 56 Teilen (`elektronische-bausteine-mit-56-teilen-fd5cdb`) | 3 | 3 | 6.14–28.42 | 117.90 | 300 Combo, 300 Combo 2pcs, White |
-| Häkel-DIY-Set mit Hochlandrind-Anleitung (`hakel-diy-set-mit-hochlandrind-anleitung-621500`) | 3 | 3 | 2.94–4.21 | 18.90 | Highland Cattle, Milky White, Turtle |
-| Smartwatch H9 mit Bluetooth-Anruf und Herzfrequenz (`smartwatch-h9-mit-bluetooth-anruf-und-herzfreq-603400`) | 3 | 3 | 4.18–4.18 | 16.90 | H9 Gray Glue, H9 Vinyl, H9 Pink Capsule |
-| Automatisches Fressnapf-System für Hunde und Katzen (`automatisches-fressnapf-system-fur-hunde-und-k-b9d47e`) | 3 | 3 | 37.98–50.88 | 105.90 | Wifi-USB, Wifi-US, Video-US |
 | Wasserfester Taktik-Rucksack bis 20 L (`wasserfester-taktik-rucksack-bis-20-l-615500`) | 3 | 3 | 43.4–43.4 | 77.90 | CP Camouflage, Ranger Green, Black |
 | Armreif mit Zirkonia (`armreif-mit-zirkonia-a23d7f`) | 3 | 1 | 2.89–3.28 | 16.90 | Rose gold, Steel color, 18K Gold |
 | Elektrische Nagelfräse mit 6 Schleifköpfen (`elektrische-nagelfrase-mit-6-schleifkopfen-173248`) | 3 | 3 | 24.78–24.78 | 52.90 | Black-US, Pink-US, White-US |
@@ -268,4 +224,3 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 6-Stück Lippenstift-Set mit Perlen-Velvet · 6 Stück (`6-stuck-lippenstift-set-mit-perlen-velvet-6-st-609300`) | 2 | 2 | 2.37–2.37 | 16.90 | Type A, Type B |
 | Titaniumstahl-Gold-Glanzarmband mit Zirkon (`titaniumstahl-gold-glanzarmband-mit-zirkon-230656`) | 2 | 2 | 4.19–4.7 | 16.90 | JDB2306002, JDB2306002 S |
 | Facial Steamer Nano Spray – 14x20x13,5 cm (`facial-steamer-nano-spray-14x20x13-5-cm-550400`) | 2 | 2 | 29.64–29.64 | 61.90 | Gold-US, Pink-US |
-| Brosche mit goldplattiertem Vogel-Mosaik (`brosche-mit-goldplattiertem-vogel-mosaik-422400`) | 2 | 2 | 13.04–13.04 | 21.90 | Light Blue, Pink |
