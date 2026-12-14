@@ -1,14 +1,15 @@
-# Google behalten — Stand 2026-12-13 06:19 UTC
+# Google behalten — Stand 2026-12-14 04:20 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**217 Produkte sollen das Tag tragen** (Google-Besuch 217, Anlass 0) · neu 5 · weg 2 · nicht getaggt wegen Hausregel/Status 32 · Rückkehr offen (nicht auf Google, im Manifest): 16 · geschrieben
+**215 Produkte sollen das Tag tragen** (Google-Besuch 215, Anlass 0) · neu 3 · weg 5 · nicht getaggt wegen Hausregel/Status 34 · Rückkehr offen (nicht auf Google, im Manifest): 18 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
 - `22-teiliges-leder-nahset-fur-lederarbeiten-105857`: nicht aktiv
 - `bunte-tierpfoten-cosplay-handschuhe-611600`: Hausregel: Kostüm im Titel («Cosplay»)
 - `damenuhr-bellevue-b39-35-mm-295895`: nicht aktiv
+- `dr-japanische-sakura-creme-178242`: nicht aktiv
 - `fajas-colombianas-postpartum-shapewear-889346`: nicht aktiv
 - `faltbares-36w-solarpanel-fur-outdoor-626600`: nicht aktiv
 - `fitness-smart-armband-mit-schrittzahler-und-le-623600`: Hausregel: Tag «auto-entwurf-0926»
@@ -36,6 +37,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `schwingerhose-fgahb2887ml`: nicht aktiv
 - `seiden-satin-haarhaube-fur-die-nacht-205378`: nicht aktiv
 - `taiyaki-eisen-fur-waffeln-und-kuchen-7878a9`: Hausregel: Tag «sort-waffeleisen-sandwichmaker-toaster»
+- `tunmate-rizinusol-382081`: nicht aktiv
 - `turkis-ohrringe-fur-frauen-614800`: nicht aktiv
 - `waschmaschinen-untergestell-mit-rollen-2-stk-306370`: nicht aktiv
 
@@ -45,6 +47,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 
 ## Rückkehr offen (Handstart «aufnehmen» im Workflow «Google-Schaufenster»)
 
+- `absatz-reparaturset-fur-stockelschuhe-632100`
 - `automatischer-lockenstab-mit-infrarot-technolo-092096`
 - `blumenstickerei-1dbbbc`
 - `einfache-rechteckige-armbanduhr-fur-herren-6ccbde`
@@ -53,6 +56,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `gamepad-halter-617700`
 - `hd-4k-quadcopter-mit-dual-kamera-f9b6e3`
 - `herren-cargo-hose-mit-bandeln-und-grossen-tasc-613600`
+- `herren-hemd-mit-schneeflocken-krawatten-print-610000`
 - `herren-hemd-mit-vier-wege-stretch-und-polka-do-606200`
 - `herren-winterstiefel-mit-reissverschluss-309632`
 - `kabellose-funkmaus-im-camaro-design-501952`
