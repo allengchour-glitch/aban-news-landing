@@ -1,4 +1,4 @@
-# Feinkategorie (automatisch, 2026-12-14 00:10 UTC)
+# Feinkategorie (automatisch, 2026-12-14 01:07 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
