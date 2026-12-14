@@ -886,10 +886,10 @@
 #done search:torque wrench bicycle
 #ohne-treffer 2026-12-14 search:bike repair tool kit
 #ohne-treffer 2026-12-14 search:car tire inflator portable
-search:jump starter clamps cable
-search:telescopic magnetic pickup tool
-search:hex key set ball end
-search:clamp set woodworking
+#ohne-treffer 2026-12-14 search:jump starter clamps cable
+#ohne-treffer 2026-12-14 search:telescopic magnetic pickup tool
+#ohne-treffer 2026-12-14 search:hex key set ball end
+#ohne-treffer 2026-12-14 search:clamp set woodworking
 search:rivet gun hand
 search:wire stripper automatic
 
