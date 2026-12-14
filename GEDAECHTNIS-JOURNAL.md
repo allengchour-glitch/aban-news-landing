@@ -11,6 +11,10 @@
 
 
 
+
+## 2026-12-14 · 👗 Outfit-Helfer «zu wenig Auswahl»: Chips 30 → 50 (Betreiber «outfit push auf maximum produkt auswahl», «zu wenig auswahl»)
+`filters` = 50 geprüfte Kollektionen (alle ≥ 20 Produkte): Damen 19 (Kleider, Tops, T-Shirts, Blusen, Pullover, Strickjacken, Hoodies, Hosen, Jeans, Shorts, Röcke, Jumpsuits, Jacken, Sets, Sport, Bademode, Dessous, Nachtwäsche, Sonnenbrillen), Herren 12 (inkl. Westen, Anzüge/Sakkos, Shorts, Sport), Schmuck 6 (Ohrringe, Ringe, Halsketten, Armbänder, Sets, Premium), Schuhe 4, Taschen 2, Accessoires 5, Kinder 2; Schema-Limit 30 → 50 (= Shopify-Maximum). Sicherungen `theme_backup/*.vor-50-1412`; Rücklesen OK, 50 Chips im HTML, DE 25/25 HTTP 200. Gemessen vorher: der Shop-Dialog des Helfers erreicht über das Hauptmenü ohnehin den GANZEN Katalog (810 Menüpunkte, 36 Produkte je Seite), die Chips sind nur Schnellzugriff; die 31 Looks (`piece`-Blöcke) und die 16 vorab gerenderten `opening`-Reihen blieben unverändert (jede Erhöhung treibt die Seite Richtung Liquid-Zeitgrenze, 500er-Rate 1/16 bis 3/32 gemessen). Offene Rückfrage an den Betreiber: welche Stelle wirkt zu klein (Looks, Teile-Auswahl pro Slot oder Kategorien)?
+
 ## 2026-12-14 · 🎨 Farbzeile ohne Farb-Option (Teil b der Klasse)
 `automation/farbzeile_ohne_option_streichen.py` (Standard Trockenlauf, `SCHARF=1` mit Sicherung `dropship/_farbzeile_ohne_option_sicherung_1412.jsonl` und Rücklesen; Selbsttest OK): von den 390 Kandidaten der Liste blieben nach dem Spiegeln nur 2 Produkte ohne Farb-Option mit Code-Zeile (nicht 34 wie im Audit gezählt) — beide scharf geschrieben, Rücklesen 2/2. Der Rest der Klasse: 22 Produkte mit englischer/codierter Option selbst (`productOptionUpdate`) und der Wächter im Klassen-Vollscan. Lehre: Der Lauf braucht ~25 Min für 390 Produkte, weil der Preislauf denselben Shopify-Eimer teilt; lange Messläufe immer im Hintergrund mit Log.
 

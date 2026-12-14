@@ -4965,3 +4965,5 @@
 16800586236295	Modell:31:31	2026-12-13	pullover-schal-aus-seidenbrokat-615900
 16800585056647	Farbe:6:6	2026-12-13	chiffon-hijab-schal-aus-polyester-70-170-cm-515776
 16800778617223	Farbe:2:2	2026-12-13	brosche-mit-goldplattiertem-vogel-mosaik-422400
+16801135821191	Farbe:3+Grösse:5:15	2026-12-14	warme-freizeithose-mit-samtfutter-626400
+16801132446087	Grösse:4:4	2026-12-14	press-on-nagel-mit-french-gradient-design-629500

@@ -1,0 +1,416 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lx-outfit",
+      "settings": {
+        "opening": [
+          "schmuck",
+          "uhren",
+          "sub-taschen",
+          "damen-blusen-hemden",
+          "damen-t-shirts",
+          "damen-pullover",
+          "herren-hemden",
+          "herren-poloshirts",
+          "herren-pullover-strick",
+          "damen-hosen",
+          "herren-hosen",
+          "kinder-sets-outfits",
+          "kinder-baby-sets",
+          "herrenarmbaender",
+          "herren-jacken",
+          "damen-jacken-maentel"
+        ],
+        "filters": [
+          "damen-kleider",
+          "damen-blusen-hemden",
+          "damen-t-shirts",
+          "damen-pullover",
+          "damen-strickjacken",
+          "damen-hosen",
+          "damen-jeans",
+          "damen-roecke",
+          "damen-sets",
+          "damen-jacken-maentel",
+          "damen-hoodies-sweatshirts",
+          "herren-hemden",
+          "herren-poloshirts",
+          "herren-t-shirts",
+          "herren-pullover-strick",
+          "herren-hosen",
+          "herren-jeans",
+          "herren-jacken",
+          "herren-hoodies-sweatshirts",
+          "sub-ohrringe",
+          "sub-ringe",
+          "ketten-mit-anhaenger",
+          "schmuck-sets",
+          "premium-schmuck",
+          "muetzen-schals",
+          "caps-huete",
+          "damen-schals-tuecher",
+          "guertel",
+          "handschuhe",
+          "sub-taschen"
+        ]
+      },
+      "blocks": {
+        "piece_d0": {
+          "type": "piece",
+          "settings": {
+            "article": "locker-sitzendes-ramie-t-shirt-mit-fledermausa-624300",
+            "code": "d0",
+            "de": "Shirt in Hellblau",
+            "fr": "Haut bleu ciel",
+            "ids": "56123446329729,56123446362497,56123446395265,56123446428033,56123446460801,56123446493569"
+          }
+        },
+        "piece_d1": {
+          "type": "piece",
+          "settings": {
+            "article": "breite-karomuster-hose-aus-baumwoll-polyester-605900",
+            "code": "d1",
+            "de": "Weite Karohose",
+            "fr": "Pantalon large à carreaux",
+            "ids": "68301209043335,68301209076103,68301209108871,68301209141639,68301209174407,68301209207175"
+          }
+        },
+        "piece_d2": {
+          "type": "piece",
+          "settings": {
+            "article": "satin-bluse-mit-langen-armeln-605700",
+            "code": "d2",
+            "de": "Bluse mit Wasserfallausschnitt",
+            "fr": "Blouse à col drapé",
+            "ids": "67748026745223,67748026777991,67748026810759,67748026843527,67748026876295"
+          }
+        },
+        "piece_d3": {
+          "type": "piece",
+          "settings": {
+            "article": "weite-anzughose-609100",
+            "code": "d3",
+            "de": "Graue Anzughose",
+            "fr": "Pantalon de tailleur gris",
+            "ids": "67671678845319,67674607190407,67674607223175,67674607255943"
+          }
+        },
+        "piece_d4": {
+          "type": "piece",
+          "settings": {
+            "article": "schwarzes-vintage-puffarmel-t-shirt-607900",
+            "code": "d4",
+            "de": "Top mit transparenten Ärmeln",
+            "fr": "Haut à manches transparentes",
+            "ids": "56107210178945,56107210211713,56107210244481,56107210277249,56107210310017"
+          }
+        },
+        "piece_d5": {
+          "type": "piece",
+          "settings": {
+            "article": "schwarze-ledertasche-mit-schultergurt-448512",
+            "code": "d5",
+            "de": "Schwarze Henkeltasche",
+            "fr": "Sac à main noir",
+            "ids": "67738903150983"
+          }
+        },
+        "piece_h0": {
+          "type": "piece",
+          "settings": {
+            "article": "herren-locker-sitzender-crewneck-pullover-632800",
+            "code": "h0",
+            "de": "Schwarzer Rundhalspullover",
+            "fr": "Pull noir à col rond",
+            "ids": "67757023854983,67757023887751,67757023920519,67757023953287,67757023986055,67757024018823,67757024051591"
+          }
+        },
+        "piece_h1": {
+          "type": "piece",
+          "settings": {
+            "article": "herren-cargo-hose-trail-multi-pocket-outdoor",
+            "code": "h1",
+            "de": "Cargohose in Oliv",
+            "fr": "Pantalon cargo olive",
+            "ids": "55802471154049,55802471186817,55802471219585,55802471252353,55802471285121"
+          }
+        },
+        "piece_h2": {
+          "type": "piece",
+          "settings": {
+            "article": "polo-langarm-button-down-shirt-607400",
+            "code": "h2",
+            "de": "Langarm-Polo in Marineblau",
+            "fr": "Polo marine à manches longues",
+            "ids": "67752089551239,67752089584007,67752089616775,67752089649543,67752089682311,67752089715079"
+          }
+        },
+        "piece_h3": {
+          "type": "piece",
+          "settings": {
+            "article": "herren-leinenhose-lino-locker-atmungsaktiv",
+            "code": "h3",
+            "de": "Hose Lino in Khaki",
+            "fr": "Pantalon Lino kaki",
+            "ids": "55748694606209"
+          }
+        },
+        "piece_h4": {
+          "type": "piece",
+          "settings": {
+            "article": "herren-blazer-einfarbig-615200",
+            "code": "h4",
+            "de": "Schwarzer Blazer",
+            "fr": "Blazer noir",
+            "ids": "67667350487431,67667350520199,67667350552967,67667350585735,67667350618503,67667350651271,67667350684039,67667351634311"
+          }
+        },
+        "piece_h5": {
+          "type": "piece",
+          "settings": {
+            "article": "herren-leinenhose-lino-locker-atmungsaktiv",
+            "code": "h5",
+            "de": "Hose Lino in Grau",
+            "fr": "Pantalon Lino gris",
+            "ids": "55748695589249"
+          }
+        },
+        "piece_k0": {
+          "type": "piece",
+          "settings": {
+            "article": "herbst-overall-fur-madchen-rosa-blumen-set-609800",
+            "code": "k0",
+            "de": "Rosa Latzset mit Blumen",
+            "fr": "Ensemble rose à fleurs",
+            "ids": "67668149076359,67668149109127,67668149141895,67668149174663"
+          }
+        },
+        "piece_k1": {
+          "type": "piece",
+          "settings": {
+            "article": "kinderkleid-mit-stufenrock-628900",
+            "code": "k1",
+            "de": "Stufenkleid in Orange",
+            "fr": "Robe orange à volants",
+            "ids": "67666231198087,67666231230855,67666231263623,67666231296391,67666231329159,67666231361927"
+          }
+        },
+        "piece_k2": {
+          "type": "piece",
+          "settings": {
+            "article": "jungen-strickpullover-mit-hose-620900",
+            "code": "k2",
+            "de": "Strickpullover und Hose",
+            "fr": "Pull en maille et pantalon",
+            "ids": "67617532543367,67617532576135,67617532608903,67617532641671,67617532674439,67617532707207"
+          }
+        },
+        "piece_k3": {
+          "type": "piece",
+          "settings": {
+            "article": "kinder-set-mit-hosen-langarmshirt-und-mutze-wa-40be72",
+            "code": "k3",
+            "de": "Dreiteiler mit Mütze",
+            "fr": "Ensemble avec bonnet, 3 pièces",
+            "ids": "68371339641223,68371339673991,68371339706759,68371339739527"
+          }
+        },
+        "piece_k4": {
+          "type": "piece",
+          "settings": {
+            "article": "kinder-sweatshirt-set-aus-baumwolle-613200",
+            "code": "k4",
+            "de": "Zweiteiler mit Print",
+            "fr": "Ensemble imprimé, 2 pièces",
+            "ids": "67668156875143,67668156907911,67668156940679,67668156973447,67668157006215,67668157038983"
+          }
+        },
+        "piece_b0": {
+          "type": "piece",
+          "settings": {
+            "article": "baby-set-langarmshirt-und-hose-624600",
+            "code": "b0",
+            "de": "Rosa Set mit Schleife",
+            "fr": "Ensemble rose avec nœud",
+            "ids": "67676050030983,67676050063751,67676050096519,67676050129287,67676050162055"
+          }
+        },
+        "piece_b1": {
+          "type": "piece",
+          "settings": {
+            "article": "baby-strick-zweiteiler-mit-langen-armeln-614000",
+            "code": "b1",
+            "de": "Strickset in Creme",
+            "fr": "Ensemble en maille écru",
+            "ids": "67676057796999,67676057829767,67676057862535,67676057895303,67676057928071"
+          }
+        },
+        "piece_b2": {
+          "type": "piece",
+          "settings": {
+            "article": "baby-set-pullover-und-hose-aus-baumwolle-619400",
+            "code": "b2",
+            "de": "Weisses Strickset",
+            "fr": "Ensemble blanc en maille",
+            "ids": "67756890161543,67756890194311,67756890227079,67756890259847,67756890292615,67756890325383"
+          }
+        },
+        "piece_b3": {
+          "type": "piece",
+          "settings": {
+            "article": "braunes-baumwoll-set-mit-hemd-und-strampler-621800",
+            "code": "b3",
+            "de": "Braunes Set mit Hemd",
+            "fr": "Ensemble brun avec chemise",
+            "ids": "67751990493575,67751990526343,67751990559111,67751990591879"
+          }
+        },
+        "piece_s0": {
+          "type": "piece",
+          "settings": {
+            "article": "minimalistisches-armband-fur-damen-618200",
+            "code": "s0",
+            "de": "Goldfarbenes Gliederarmband",
+            "fr": "Bracelet à maillons dorés",
+            "ids": "67801611370887"
+          }
+        },
+        "piece_s1": {
+          "type": "piece",
+          "settings": {
+            "article": "herren-lederarmband-mit-geometrischem-muster-617300",
+            "code": "s1",
+            "de": "Armband mit goldfarbenem Detail",
+            "fr": "Bracelet avec détail doré",
+            "ids": "67801580798343,67801580831111,67801580863879"
+          }
+        },
+        "piece_s2": {
+          "type": "piece",
+          "settings": {
+            "article": "quarz-armbanduhr-schwarz-11-mm-gehausedicke-624100",
+            "code": "s2",
+            "de": "Schwarze Quarzuhr",
+            "fr": "Montre à quartz noire",
+            "ids": "67801714164103"
+          }
+        },
+        "piece_s3": {
+          "type": "piece",
+          "settings": {
+            "article": "creolen-ohrhanger-cascade-mit-tropfen-gold",
+            "code": "s3",
+            "de": "Creolen Cascade, goldfarben",
+            "fr": "Créoles Cascade dorées",
+            "ids": "67870931517831"
+          }
+        },
+        "piece_s4": {
+          "type": "piece",
+          "settings": {
+            "article": "creolen-ohrhanger-cascade-mit-tropfen-gold",
+            "code": "s4",
+            "de": "Creolen Cascade, silberfarben",
+            "fr": "Créoles Cascade argentées",
+            "ids": "67870931550599"
+          }
+        },
+        "piece_s5": {
+          "type": "piece",
+          "settings": {
+            "article": "ring-mit-bunten-rechteckigen-strasssteinen-925-602300",
+            "code": "s5",
+            "de": "Ring mit blauem Strassstein",
+            "fr": "Bague à strass bleu",
+            "ids": "68530749833607"
+          }
+        },
+        "piece_s6": {
+          "type": "piece",
+          "settings": {
+            "article": "achat-elefanten-halskette-606800",
+            "code": "s6",
+            "de": "Elefantenkette am grünen Band",
+            "fr": "Collier éléphant à cordon vert",
+            "ids": "67737577488775"
+          }
+        },
+        "piece_s7": {
+          "type": "piece",
+          "settings": {
+            "article": "achat-elefanten-halskette-606800",
+            "code": "s7",
+            "de": "Elefantenkette am hellen Band",
+            "fr": "Collier éléphant à cordon clair",
+            "ids": "67740567830919"
+          }
+        },
+        "piece_s8": {
+          "type": "piece",
+          "settings": {
+            "article": "geometrisches-schmuck-set-4-teilig-607400",
+            "code": "s8",
+            "de": "Geometrisches Schmuckset",
+            "fr": "Parure géométrique",
+            "ids": "67666226217351"
+          }
+        },
+        "piece_s9": {
+          "type": "piece",
+          "settings": {
+            "article": "kirsch-brosche-720576",
+            "code": "s9",
+            "de": "Kirschbrosche",
+            "fr": "Broche cerises",
+            "ids": "67757104005511"
+          }
+        }
+      },
+      "block_order": [
+        "piece_d0",
+        "piece_d1",
+        "piece_d2",
+        "piece_d3",
+        "piece_d4",
+        "piece_d5",
+        "piece_h0",
+        "piece_h1",
+        "piece_h2",
+        "piece_h3",
+        "piece_h4",
+        "piece_h5",
+        "piece_k0",
+        "piece_k1",
+        "piece_k2",
+        "piece_k3",
+        "piece_k4",
+        "piece_b0",
+        "piece_b1",
+        "piece_b2",
+        "piece_b3",
+        "piece_s0",
+        "piece_s1",
+        "piece_s2",
+        "piece_s3",
+        "piece_s4",
+        "piece_s5",
+        "piece_s6",
+        "piece_s7",
+        "piece_s8",
+        "piece_s9"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
