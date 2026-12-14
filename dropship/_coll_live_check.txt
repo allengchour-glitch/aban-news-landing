@@ -1764,3 +1764,8 @@ uhren-auswahl	ok	26	Uhren-Auswahl
 shop-hundepullover	unveroeffentlicht	0	Hundepullover
 shop-geschenke-unter-20	unveroeffentlicht	0	Geschenke unter CHF 20
 spielzeug-vor-weihnachten	ok	30	Spielzeug, das vor Weihnachten ankommt
+quarzuhren	ok	42	Quarzuhren
+mechanische-uhren	ok	42	Mechanische Uhren
+taschenuhren	ok	42	Taschenuhren
+digitaluhren	ok	42	Digitaluhren
+sportuhren	ok	42	Sportuhren

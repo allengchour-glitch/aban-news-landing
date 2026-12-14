@@ -964,3 +964,6 @@ slug:hotel-kissen-feder-samt-optik-waschbar-27846d
 name:matterabziehlipstain
 pid:15448803934593
 slug:matter-abzieh-lip-stain
+pid:1623481952378564608
+pid:16801263747463
+slug:kuchen-wasserfestes-faltbares-thermometer
