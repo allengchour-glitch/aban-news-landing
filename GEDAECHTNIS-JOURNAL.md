@@ -13,6 +13,10 @@
 
 
 
+
+## 2026-12-14 · 👗 Outfit-Helfer Slots auf Maximum (Betreiber «mehr bitte auf maximum»)
+`assets/lx-outfit-filter.js` (Marke `slots-mehr-1412`, ersetzt den Zusatz davor, Basis = Sicherung `vor-slot-1412`): je Platz ALLE Kleidungs-, Schuh-, Taschen-, Schmuck- und Uhren-Kollektionen des Hauptmenüs, Doppelte entfernt. Chips je Platz: Oberteil/Unterteil Damen 41, Oberteil/Unterteil Herren 42, Extra Damen 52, Extra Herren 51 (vorher 4–10). Listen aus dem Menü erzeugt (`/tmp/claude-0/th/slotmax.py`, keine geratenen Handles), `node --check` OK, Segment in Node ausgeführt, Live-Rücklesen identisch, Seite danach 40/40 HTTP 200 (davor Stichproben 1/16 bis 2/15 Fehler 500 = Grundrauschen der Seite, nicht vom JS). Rückweg: `theme_backup/assets__lx-outfit-filter.js.vor-slot-1412` zurückschreiben. FR-Beschriftungen nur für häufige Titel, sonst deutsch.
+
 ## 2026-12-14 · 👗 Outfit-Helfer «pro Slot zu wenig Auswahl»: Kategorien je Platz erweitert
 Ursache gemessen: Im Mixer zeigt die Leiste «Weitere Auswahl» je Platz nur die Kollektionen aus `sets` in `assets/lx-outfit-filter.js` (Oberteil Damen 7, Unterteil Damen 4, Oberteil Herren 8, Unterteil Herren 3; je Tippen eine Seite à 36, «Mehr ↓» lädt weiter). Kleider, Sets, Jumpsuits, Sport fehlten ganz. Ergänzt (Marke `slots-mehr-1412`, alle Handles aus dem Hauptmenü, Doppelte entfernt): Oberteil Damen 11 (+Kleider, Zweiteiler & Sets, Jumpsuits, Sport), Unterteil Damen 7, Oberteil Herren 10, Unterteil Herren 6 (+Sets, Sport, Overalls), Extra Damen 33, Extra Herren 28 (+Jacken, Strick, Nachtwäsche, Dessous, Bademode, Sneaker, Taschen, Mützen/Schals). Syntax `node --check` OK, `sets`-Block in Node ausgeführt, Live-Rücklesen identisch, Seite 9/10 HTTP 200. Sicherung `theme_backup/assets__lx-outfit-filter.js.vor-slot-1412`. Nicht im Browser durchgeklickt (kein Konto-Zugang nötig, aber Optik ungeprüft): Betreiber-Sicht entscheidet.
 
