@@ -5024,3 +5024,5 @@
 16800895926663	Farbe:3:3	2026-12-14	mini-massage-faszienpistole-5-geschwindigkeits-626100
 16800895861127	Farbe:2:2	2026-12-14	bluetooth-lautsprecher-mit-weissem-rauschen-653300
 16800895762823	Farbe:3:3	2026-12-14	knochenleitungs-bluetooth-earphones-mit-ohrhak-623300
+16801408352647	Farbe:3:3	2026-12-14	lendenwirbel-massagegurtel-532864
+16801407795591	stecker-eu	2026-12-14	hy320-4k-beamer-aus-kunststoff-620300
