@@ -837,14 +837,14 @@
 #ohne-treffer 2026-12-14 search:ring light selfie
 #ohne-treffer 2026-12-14 search:phone tripod stand bluetooth remote
 #ohne-treffer 2026-12-14 search:gimbal stabilizer phone
-search:smart plug wifi
-search:smart led bulb rgb
-search:digital alarm clock led
-search:digital photo frame wifi
-search:dash cam car
-search:car bluetooth fm transmitter
-search:tablet stand adjustable
-search:monitor light bar
+#ohne-treffer 2026-12-14 search:smart plug wifi
+#ohne-treffer 2026-12-14 search:smart led bulb rgb
+#done search:digital alarm clock led
+#ohne-treffer 2026-12-14 search:digital photo frame wifi
+#ohne-treffer 2026-12-14 search:dash cam car
+#ohne-treffer 2026-12-14 search:car bluetooth fm transmitter
+#done search:tablet stand adjustable
+#ohne-treffer 2026-12-14 search:monitor light bar
 search:electric shaver men
 search:hair clipper cordless
 search:eye massager heated
