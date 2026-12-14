@@ -414,3 +414,4 @@
 2026-12-13	gid://shopify/Product/16797649666439	natel	Bambus-Ladestation für Handy und Uhr
 2026-12-13	gid://shopify/Product/16798060183943	natel	Handyhalterung für Auto-Rücksitz
 2026-12-13	gid://shopify/Product/16799840469383	natel	Handy-Bildschirmlupe mit Ständer
+2026-12-14	gid://shopify/Product/16800965198215	natel	Radtasche für Lenker mit Handyfach

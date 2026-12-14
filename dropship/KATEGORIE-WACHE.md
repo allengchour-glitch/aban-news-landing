@@ -1,22 +1,22 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-14T01:44Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-14T06:34Z
 
-Aktive gescannt: 46 · ohne Kategorie: 46 · heute gesetzt: 31 (SCHARF, CAP 1500) · danach offen: 15 · Fehler: 0
+Aktive gescannt: 126 · ohne Kategorie: 126 · heute gesetzt: 100 (SCHARF, CAP 1500) · danach offen: 26 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Trend-Produkt: 8
-- Büro & Home Office: 5
+- Büro & Home Office: 13
+- Trend-Produkt: 11
 - Baby & Kinder: 1
 - Outdoor-Messer: 1
 
 ## Beispiele (heute gesetzt)
 
-- knochenleitungs-bluetooth-earphones-mit-ohrhak-623300 · Elektronik → Electronics
-- bluetooth-lautsprecher-mit-weissem-rauschen-653300 · Elektronik → Electronics
-- mini-massage-faszienpistole-5-geschwindigkeits-626100 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- bluetooth-kopfhorer-mit-knochenleitung-ohrklam-607400 · Elektronik → Electronics
-- bluetooth-lautsprecher-mit-mikrofon-fur-tablet-654400 · Elektronik → Electronics
+- grosse-tauchtasche-aus-netz-polyester-50-l-951104 · Sport & Outdoor → Sporting Goods
+- corduroy-tooling-jacke-mit-langen-armeln-622500 · Herrenmode → Apparel & Accessories > Clothing
+- lenker-fronttasche-fur-mountainbike-32-11-17-c-555584 · Sport & Outdoor → Sporting Goods
+- freizeithemd-herren-baumwolle-622200 · Herrenmode → Apparel & Accessories > Clothing
+- isolier-rucksack-fur-picknick-35-ml-700672 · Sport & Outdoor → Sporting Goods
 
