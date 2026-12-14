@@ -251,6 +251,11 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/armbaender-leder` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/armbaender-silikon` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/holzuhren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/quarzuhren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/mechanische-uhren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/sportuhren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/digitaluhren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/taschenuhren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/augen-make-up` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/augenbrauen-wimpernpflege` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/kuenstliche-wimpern` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
