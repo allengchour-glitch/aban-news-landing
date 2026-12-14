@@ -32,6 +32,10 @@
 
 
 
+
+## 2026-12-14 · 📌 Katzenhängematte als erstes Hero-Produkt gepinnt (Betreiber «ja pinnen»)
+Beleg (ShopifyQL 45 T): Rizinusöl-Wickel 5 Bestellungen/CHF 127, Faltbare Katzenhängematte 2/CHF 117 (CHF 58 je Bestellung), sonst Einzelverkäufe. `templates/index.json` (Live-Theme 214565814663) `home_hero_products`: `faltbare-katzenhangematte-mit-saugnapfen-639500` an Position 1 (jetzt 10 Pins = Limit des Schemas 10; Deckel 20 Karten bleibt: 10 Pins + 10 wechselnde). Sicherung `dropship/hero-produkte-2911/templates__index.json.vor-hammock-1412`, Rücklesen identisch, Kundensicht (Abruf über zweiten Ausgang): erste Karte = Hängematte (Seitentext gekürzt, nur zusammengefasst). Rizinusöl-Wickel NICHT gepinnt: der Betreiber hatte ihn am 29.11. ausdrücklich gestrichen («1 … denke nicht») und das Limit von 10 Pins ist erreicht → Rückfrage. Rückweg: Sicherungsdatei zurückspielen oder die Zeile entfernen.
+
 ## 2026-12-14 · 🐕 Folgeaufgabe 8 (Hunde «zu grob») gemessen: überholt
 Frischer Export mit Tags: 2'186 aktive Produkte mit `kat-hunde`, 324 (15 %) ohne `sort-tier-*`; das Hauptmenü «Haustiere» führt alle Unterkollektionen (tier-leinen, tier-halsbaender, tier-geschirre, tier-halsband-leine-sets, tierspielzeug, tier-naepfe-fuettern, haustier-tech, tierbetten-kratzbaeume, hunde-katzen-kleidung …). Die Lücke von 52 % stammte aus dem Stand vor dem Menü-Umbau. Nichts geändert.
 
