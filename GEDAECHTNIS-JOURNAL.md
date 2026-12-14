@@ -29,6 +29,10 @@
 
 
 
+
+## 2026-12-14 · 📬 Mail-Durchsicht abends (Zoho info@ + Gmail, nur lesen)
+Nichts zu beantworten. Shopify-Wochenbericht 7.–13.12.: 8 Bestellungen, CHF 337, Conversion 0,98 %, Sitzungen 714; Auszahlungen 14.12. CHF 72.69, 11.12. CHF 108.40. Google Merchant Center (Ticket 8-1489000042896, 13.12.): Kontingenterhöhung für Shopping-Anzeigen auf 180'000 abgelehnt (erst nach Klicks/aktiven Shopping-Kampagnen), Limit bleibt 150'000, kostenlose Einträge unberührt (≈165'500 von 350'000). Ahrefs «Site Audit crawl failed» (luxestyle.ch und abannews.com, 14.12. 18:04) — keine Wirkung auf den Shop. Samsung-Account des Betreibers gesperrt (seine Anmeldeversuche, nicht unser Konto). csv4you/Schmuckzone/Shirtee: Registrierungs- und Bestellbestätigungen vom 13.12. CJ: Ticket-Erinnerung beantwortet (Cowork), Rest siehe 🎫. Kundenmails: keine neuen.
+
 ## 2026-12-14 · 🎫 CJ-Ticket LX1056 über Cowork beantwortet
 Betreiber «verbinde mit cowork»: direkte Verbindung nicht möglich (PC «MSI» für Cloud-Sitzungen nicht verfügbar, keine erreichbare Sitzung; CJ-Portal-Login läuft über sein Google-Konto, ich habe keinen Zugang). Auftrag `dropship/COWORK-BEFEHL-1412.md` (nichts bezahlen/stornieren/Dispute) → Cowork-Bericht 19:29 Zürich: Ticket T202612131732483771 war das einzige offene; CJ-Nachricht: SD2612080937590641300 (LX1058) versandt, SD2612071559190661200 (LX1056) «vollständig montiert», voraussichtlich heute versandt; Standardtext gesendet (einmal), Auftrag im Portal «Verarbeitung», kein Hinweis auf Preisdifferenz/Lager/Zahlung. Klickliste v60 ohne Karte `cj_ticket_1056`. Wiedervorlage 15.12. 07:30 UTC (CJ-Status). Lehre: «Ticket Replied»-Mails von CJ nennen keine Nummer; Cowork im Browser des Betreibers ist der Weg für Portal-Aufgaben, Auftragsdatei im Repo + Zeile zum Einfügen.
 
