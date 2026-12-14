@@ -16,6 +16,10 @@
 
 
 
+
+## 2026-12-14 · 🔤 40 englische Produkttitel von Hand ins Deutsche (Aufräum-Klasse «Denglisch-Titel»)
+`automation/titel_deutsch_0.py` (Standard Trockenlauf, `SCHARF=1`, Sicherung `dropship/_titel_deutsch_sicherung_1412.jsonl` mit altem Titel, Rücklesen je Produkt) + von Hand geschriebene Liste `dropship/_titel_deutsch_1412.tsv` (nicht per KI-Massenlauf; Handle und SEO-Titel unverändert, keine 404). Echtlauf: 40 von 40 geschrieben und zurückgelesen (z. B. «Crossbody Bag One Shoulder Black Canvas Bag VB Bag» → «Umhängetasche aus Canvas, schwarz»). Bewusst NICHT angefasst: unklare Produktarten (Upstream-/Board-Schuhe, «Touchscreen Smart Electric Toy Balance Charger»), Fachbegriffe («Smart Ring», «Cat Eye») und «Iron Man QI Wireless Charger Stand» (Lizenzmarke, eigene Klasse). Rest der Klasse laut Heuristik ~90 Titel mit gemischten Begriffen; Wächter im Klassen-Vollscan fehlt noch. Rückweg: alte Titel stehen in der Sicherungsdatei.
+
 ## 2026-12-14 · 🎄 Wiedervorlage Weihnachts-Datumstext: NICHT freigegeben (frei bleibt false)
 Bedingung 1 offen: Fortura schrieb am 07.12. («bis 12 Uhr am 23.12. normal, Zustellung vor 24.12.») nur für das Datei-Verfahren und am 10.12. «technische Probleme, bitte jede Bestellung zusätzlich per Mail melden» — keine schriftliche Bestätigung für das XML-Verfahren. Bedingung 2 (Kasse am Vormittag für CH-Lager gemessen) nicht gemessen. Bis 22.12. 12:00 gilt für Fortura-Ware weiter der Mailweg; die Anlass-Wache bleibt ohne den Zusagetext. Nächster Schritt: Mail an info@fortura.ch bleibt nur auf Betreiber-«senden» (Entwurf nicht nötig, solange keine Zusage gebraucht wird).
 
