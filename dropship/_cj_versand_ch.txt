@@ -2816,3 +2816,11 @@ gid://shopify/Product/15459990798721	ok	Magnetischer Messerhalter aus Massivholz
 gid://shopify/Product/15490702705025	ok	Magnetische Wimpern mit integrierter Zange
 gid://shopify/Product/15491613294977	ok	Ultraschall-Porenreiniger mit Nano-Spray
 gid://shopify/Product/15493084905857	ok	Magnetischer Handyhalter mit Kartenetui
+gid://shopify/Product/16801423982983	ok	Akkusäge mit 100 mm Sägeblatt
+gid://shopify/Product/16801094730119	ok	Nagelfräse mit LED-Anzeige und Akku
+gid://shopify/Product/15496608088449	ok	M6 Kabelloses magnetisches Auto-Ladegerät
+gid://shopify/Product/15504098263425	ok	Keramik Öl- und Essigflasche mit Marmor-Muster
+gid://shopify/Product/15507721945473	ok	Öl- und abriebfeste Freizeitschuhe für Herren
+gid://shopify/Product/15510922330497	ok	Pearl Glitter Set flüssiger Lidschatten
+gid://shopify/Product/15524872290689	ok	Trinkflasche mit Magnetgriff und Strohhalm
+gid://shopify/Product/15525500256641	ok	Magnetarmband aus Titan und Edelstahl
