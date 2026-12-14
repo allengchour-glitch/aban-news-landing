@@ -1,24 +1,54 @@
-# Feinkategorie (automatisch, 2026-12-14 09:30 UTC)
+# Feinkategorie (automatisch, 2026-12-14 10:31 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 40847 |
-| shopify-feiner | 17662 |
-| anderer-zweig | 1688 |
-| rueckfall-grob | 1295 |
-| kein-google | 1093 |
-| ohne-kategorie | 34 |
+| gleich | 40813 |
+| shopify-feiner | 17783 |
+| anderer-zweig | 1757 |
+| rueckfall-grob | 1285 |
+| kein-google | 1100 |
+| verfeinern | 230 |
+| ohne-kategorie | 58 |
 | titelprobe-nein | 29 |
-| kreuz | 14 |
-| schon-im-ledger | 14 |
+| kreuz | 19 |
+| schon-im-ledger | 13 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 230 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 82 → Clothing > Shirts & Tops
+- 30 → Clothing > Outerwear > Coats & Jackets
+- 29 → Exercise & Fitness
+- 9 → Lighting > Night Lights & Ambient Lighting
+- 7 → Clothing Accessories > Scarves & Shawls
+- 5 → Pet Supplies > Dog Supplies
+- 5 → Decor > Throw Pillows
+- 5 → Jewelry > Bracelets
+- 5 → Handbags, Wallets & Cases > Handbags
+- 4 → Jewelry > Brooches & Lapel Pins
+- 3 → Lighting > Lamps
+- 3 → Electronics Accessories > Computer Components > Input Devices > Keyboards
+- 3 → Clothing > Underwear & Socks
+- 2 → Electronics Accessories > Cables
+- 2 → Jewelry > Charms & Pendants
+- 2 → Clothing > Pants
+- 2 → Toys > Building Toys
+- 2 → Decor > Slipcovers
+- 2 → Electronics Accessories > Power > Power Adapters & Chargers
+- 1 → Clothing > Swimwear
+- 1 → Electronics Accessories > Computer Accessories > Mouse Pads
+- 1 → Clothing > Activewear
+- 1 → Pet Supplies > Pet Collars & Harnesses
+- 1 → Clothing > One-Pieces > Jumpsuits & Rompers
+- 1 → Clothing > Skirts
+- 1 → Video > Projectors
+- 1 → Audio > Audio Components > Speakers
+- 1 → Exercise & Fitness > Ab Wheels & Rollers
+- 1 → Kitchen & Dining > Tableware > Drinkware > Mugs
+- 1 → Lighting
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
