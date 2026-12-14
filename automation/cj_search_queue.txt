@@ -1277,8 +1277,8 @@
 #done search:wooden serving tray
 #done search:tiered cake stand
 #done search:abstract canvas wall art
-search:car detailing brush set
-search:family board game
-search:ceramic flower vase
-search:hanging closet organizer
+#ohne-treffer 2026-12-14 search:car detailing brush set
+#done search:family board game
+#done search:ceramic flower vase
+#ohne-treffer 2026-12-14 search:hanging closet organizer
 search:foldable wardrobe storage box
