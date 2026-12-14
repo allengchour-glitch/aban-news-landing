@@ -960,3 +960,4 @@ slug:radtasche-fur-lenker-mit-handyfach-7f4da0
 name:6ersetmatterflüssiglippenstifte
 pid:15448806261121
 slug:6er-set-matter-flussig-lippenstifte
+slug:hotel-kissen-feder-samt-optik-waschbar-27846d
