@@ -20032,3 +20032,4 @@ hochgeschwindigkeits-ssd-fur-laptops-7a08b2	860FE5A6-861F-403C-9751-FA5BCF0012CD
 usb-kartenleser-fur-mobiltelefone-051b30	68F3B5CB-DD58-44E2-B23C-33631BA6D385	16	5.61	ok	landeseite
 tiger-power-fpv-racing-drohne-604400	2604080802491604800	16	4.71	ok	landeseite
 bequeme-laufschuhe-mit-dicker-sohle-629900	2603310737351620600	16	12.10	ok	landeseite
+retro-kissenbezug-mit-geometrischem-muster-634000	2608010636031634600	16	6.80	ok	landeseite
