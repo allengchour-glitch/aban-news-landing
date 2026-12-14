@@ -9,6 +9,10 @@
 
 
 
+
+## 2026-12-14 · 🎨 Faktenblock «Farbe:» mit rohen CJ-Codes: 352 Produkte gespiegelt (Aufräum-Klasse 1 vom 13.12.)
+Liste aus dem Export vom 13.12. (`dropship/_klassen/farbe_roh.txt`, 390 aktive Produkte mit Code/englischem Farbwert in der Zeile «Farbe:»). `MODUS=spiegel LISTE=… IGNORIERE_LEDGER=1 python3 automation/produktdetails_wahrheit.py` (erst DRY mit CAP=20, dann 3 scharf mit Rücklesen, dann Rest): 349 geändert + 3 vorab, 41 ohne Befund. Stichprobe 12 zufällige live gelesen: 0 Codes mehr, die Zeile trägt die echten deutschen Optionswerte (z. B. «Band Schwarz · Gehäuse Schwarz»). Offen aus der Klasse: 34 Produkte ganz ohne Farb-Option (Zeile entfernen, Werkzeug fasst sie nicht an) und 22 mit englischer/codierter Option selbst (Optionswerte erst übersetzen, dann spiegeln); Wächter im Klassen-Vollscan fehlt noch.
+
 ## 2026-12-14 · 👗💍 Outfit-Helfer: 30 Kategorie-Chips für Kleider, Schmuck und Accessoires (Betreiber «outfit helfer mit allem kleider und schmuck»)
 `templates/page.outfit-helfer.json` `filters` = 30 geprüfte Kollektionen (Damen: Kleider, Blusen, T-Shirts, Pullover, Strickjacken, Hosen, Jeans, Röcke, Sets, Jacken, Hoodies · Herren: Hemden, Poloshirts, T-Shirts, Pullover, Hosen, Jeans, Jacken, Hoodies · Schmuck: Ohrringe, Ringe, Ketten mit Anhänger, Schmuck-Sets, Premium-Schmuck · Accessoires: Mützen/Schals, Caps/Hüte, Tücher, Gürtel, Handschuhe, Taschen); Schema-Limit in `sections/lx-outfit.liquid` von 12 auf 30. Chips lesen nur Titel/Handle (billig); Produktseiten-Last bleibt bei `opening` (16, unverändert). Sicherungen `theme_backup/*.vor-alles-1412`, Rücklesen OK (30 Chips im HTML). Stabilität: direkt nach dem Schreiben 3 von 32 Abrufen HTTP 500 (Warmlauf), danach 20/20 und 29/30. Rückweg: die zwei Sicherungsdateien zurückschreiben. Schmuck-Handles heissen `sub-ohrringe`/`sub-ringe` (nicht `ohrringe`); Armbänder und Halsketten haben keine eigene gleichnamige Kollektion.
 

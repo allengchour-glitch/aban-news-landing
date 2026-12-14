@@ -1245,10 +1245,10 @@
 #ohne-treffer 2026-12-14 search:romantic led candle set
 #done search:heart charm bracelet
 #ohne-treffer 2026-12-14 search:thermal socks women
-search:wool scarf women
-search:touchscreen winter gloves
-search:snow boots women
-search:winter ear muffs
+#done search:wool scarf women
+#done search:touchscreen winter gloves
+#done search:snow boots women
+#done search:winter ear muffs
 search:car ice scraper
 search:fleece lined hoodie women
 search:chunky knit cardigan women
