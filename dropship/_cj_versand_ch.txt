@@ -2827,3 +2827,9 @@ gid://shopify/Product/15525500256641	ok	Magnetarmband aus Titan und Edelstahl
 gid://shopify/Product/16801765851527	ok	Handliches Gesichtspflegegerät mit Lithium-Batterie
 gid://shopify/Product/16801830044039	ok	Bart Spray 60 ml
 gid://shopify/Product/16606856479111	ok	Vertikaler Magnethalter für iPhone 12
+gid://shopify/Product/16609940177287	ok	Faltbarer Gas-Campingkocher mit Windschutz
+gid://shopify/Product/16767238209927	ok	4-in-1 Flüssig-Foundation 30 g
+gid://shopify/Product/16800083739015	ok	Aroma-Öl-Set mit 6 Düften
+gid://shopify/Product/15449079251329	ok	Magnetischer Fliegenvorhang mit Spitze
+gid://shopify/Product/15449079415169	ok	Magnetischer Türvorhang – Insektenschutz mit Streifen
+gid://shopify/Product/15449079546241	ok	Magnetischer Moskitovorhang mit Spitzen-Design
