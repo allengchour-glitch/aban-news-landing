@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-14T06:34Z",
- "gescannt": 126,
- "ohne_kategorie_vorher": 126,
- "gesetzt": 100,
- "ohne_kategorie_nachher": 26,
+ "stand": "2026-12-14T07:25Z",
+ "gescannt": 139,
+ "ohne_kategorie_vorher": 139,
+ "gesetzt": 106,
+ "ohne_kategorie_nachher": 33,
  "fehler": 0,
  "unbekannte_typen": {
-  "Büro & Home Office": 13,
-  "Trend-Produkt": 11,
+  "Büro & Home Office": 16,
+  "Trend-Produkt": 15,
   "Baby & Kinder": 1,
   "Outdoor-Messer": 1
  },

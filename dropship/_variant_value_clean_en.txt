@@ -26819,3 +26819,30 @@ gid://shopify/Product/16800968638855	Farbe	gid://shopify/ProductOptionValue/6018
 gid://shopify/Product/16801098858887	Farbe	gid://shopify/ProductOptionValue/60181244379527	Black-XXXXL	Schwarz-XXXXL	2026-12-14T07:25Z
 gid://shopify/Product/16801098858887	Farbe	gid://shopify/ProductOptionValue/60181244445063	Blue-XXXXL	Blau-XXXXL	2026-12-14T07:25Z
 gid://shopify/Product/16801099186567	Farbe	gid://shopify/ProductOptionValue/60181245723015	Light Gray 2	Hellgrau 2	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250343303	Black Stand Collar	Schwarz Stehkragen	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250376071	Wine Red Stand Collar	Weinrot Stehkragen	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250408839	Navy Blue Stand Collar	Marineblau Stehkragen	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250441607	Army Green Stand Collar	Armeegrün Stehkragen	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250474375	Silver Gray Stand Collar	Silber-Grau Stehkragen	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250507143	Sapphire Blue Stand Collar	Saphirblau Stehkragen	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250539911	Black Hooded	Schwarz mit Kapuze	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250572679	Wine Red Hooded	Weinrot mit Kapuze	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250605447	Navy Blue Hooded	Marineblau mit Kapuze	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250638215	Silver Gray Hooded	Silber-Grau mit Kapuze	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250670983	Sapphire Blue Hooded	Saphirblau mit Kapuze	2026-12-14T07:25Z
+gid://shopify/Product/16801102987655	Farbe	gid://shopify/ProductOptionValue/60181250703751	Army Green Hooded	Armeegrün mit Kapuze	2026-12-14T07:25Z
+gid://shopify/Product/16801264763271	Farbe	gid://shopify/ProductOptionValue/60181705752967	Red A	Rot A	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717418375	Black-34-6cm	Schwarz-34-6 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717451143	Black-34-9cm	Schwarz-34-9 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717483911	Black-35-6cm	Schwarz-35-6 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717516679	Black-35-9cm	Schwarz-35-9 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717549447	Black-36-6cm	Schwarz-36-6 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717582215	Black-36-9cm	Schwarz-36-9 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717614983	Black-37-6cm	Schwarz-37-6 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717647751	Black-37-9cm	Schwarz-37-9 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717680519	Black-38-6cm	Schwarz-38-6 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717713287	Black-38-9cm	Schwarz-38-9 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717746055	Black-39-6cm	Schwarz-39-6 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717778823	Black-39-9cm	Schwarz-39-9 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717811591	Black-40-6cm	Schwarz-40-6 cm	2026-12-14T07:25Z
+gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717844359	Black-40-9cm	Schwarz-40-9 cm	2026-12-14T07:25Z
