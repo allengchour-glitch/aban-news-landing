@@ -118,3 +118,25 @@
   .roomTools button{margin:0}
   .members .member:has(.roomWins){font-size:.92em}
 }
+.saveTools{display:flex;gap:.45em;margin-top:.75em}
+.saveTools .mini{flex:1;padding:0 .38em;white-space:nowrap;font-size:.93em}
+.saveTools [data-act=showLevel]{color:var(--y)}
+.saveTools [data-act=restoreCloud]{color:#90e5ff}
+[data-cloud-status]{color:#90e5ff}
+.secretCard{display:flex;align-items:center;gap:.9em}
+.secretCard img{width:4em;height:4em;object-fit:cover;border-radius:5px}
+.secretCard small{display:block;margin-top:.4em}
+#privateKey{display:block;padding:1.1em .3em;width:100%;user-select:all;-webkit-user-select:all;font:700 clamp(13px,4vw,20px)/1.5 monospace;background:#0b0d16;color:var(--y);text-align:center;border:1px dashed #ffdf2455;border-radius:6px}
+#playerKey{text-transform:uppercase}
+#playerKey::placeholder{font-size:.78em}
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px){
+  .mbody .connectBox{grid-row:1/7}
+  .saveTools .mini{font-size:.88em;padding:0 .2em}
+}
+
+.roomTools [data-act=roomLevel]{width:auto;min-width:5.4em;font-size:.94em;color:var(--y);white-space:nowrap}
+.roomTools button{line-height:1.08}
+@media(max-width:360px),(orientation:landscape) and (max-height:520px) and (max-width:700px){
+  .roomTools [data-act=roomLevel]{min-width:4.6em}
+  .saveTools .mini{font-size:.85em}
+}

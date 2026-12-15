@@ -309,6 +309,7 @@ function playerPanel(i){
     (d===-1?title('Schwierigkeit')+options('level',diffs,seat(i).level):`
       <label for="nickname">Spielername</label>
       ${Party.field(i,playerNames[i])}
+      ${typeof CloudSave!=='undefined'&&CloudSave.available()?'<p class="saveHint">„Speichern“ sichert dein Profil verschlüsselt auf dem Server.</p>':''}
       ${btn('profiles',icon('user')+'Profile wechseln',i)}
       <p>${useTouch()?i?'Weitere Spieler am selben Gerät brauchen ein Gamepad oder eine Tastatur. Für eigene Handys wählt „Online & Profile“.':'Du steuerst mit den Bildschirmtasten.':''}</p>
       ${title('Steuerung · Tastatur')}${options('device',[1,2,3,4].map(k=>'Set '+k),d)}
@@ -467,7 +468,7 @@ function settingsPanel(){
 function statsPanel(){
   const record=Profiles.get(playerNames[0])?.stats??stats;
   const goals=[['Erster Sieg',record.wins,1],['Combo-Meister',record.combo,10],['Parade-Profi',record.parries,10],['Volle Kraft',record.ults,20],['Legende',record.clears,1],['Meister der 36',record.heroes.length,36]];
-  panel('stats','Statistik & Erfolge','<p>Lokale Ergebnisse · '+escapeHTML(playerNames[0]||'Gerätebilanz')+'. Training zählt nicht.</p><div class="numbers">'+
+  panel('stats','Statistik & Erfolge',(playerNames[0]?Progress.bar(record):'')+'<p>Ergebnisse · '+escapeHTML(playerNames[0]||'Gerätebilanz')+'. Training zählt nicht.</p><div class="numbers">'+
     [['Kämpfe',record.played],['Siege',record.wins],['K. o.',record.kos],['Arcade',record.arcade+'/5']].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
     goals.map(([name,n,goal])=>`<div class="achievement ${n>=goal?'unlocked':''}">${icon('trophy')}<b>${name}</b><span>${n} / ${goal}</span></div>`).join('')+
     '<p>Schließe für „Legende“ alle fünf Arcade-Kämpfe ab. Gewinne für „Meister der 36“ mit allen Helden.</p>'+foot())
@@ -479,6 +480,7 @@ function pausePanel(){
 }
 function result(){
   const me=game.options.localSeat??0,s=game.roster[me];
+  const before=Profiles.get(s.profile)?.stats;
   const won=game.winner===s.team,draw=game.winner<0;
   const champ=game.units.find(f=>f.team===game.winner);
   const next=game.arcade&&won&&arc<4,cleared=game.arcade&&won&&arc===4;
@@ -501,6 +503,7 @@ function result(){
     (champ?`<div class="victor"><img src="${img(champ.hero.index)}" alt=""><b>${escapeHTML(game.team?line:champ.seat.display)}</b></div>`:'')+
     '<div class="score"><small>Kämpfer</small><small>Siege</small><small>Schaden</small><small>Kombo</small><small>K. o.</small>'+
     game.roster.map(f=>`<b style="color:${f.tint}">${escapeHTML(f.display)}</b><span>${game.wins[f.team]}</span><span>${f.damage}</span><span>${f.best}</span><span>${f.kos}</span>`).join('')+'</div>'+
+    Progress.summary(before,Profiles.get(s.profile)?.stats)+
     (game.options.online?btn('roomReturn','Zurück in den Raum',0,'primary')+btn('roomExit','Raum verlassen'):
     btn(next?'nextArcade':cleared?'againArcade':'restart',next?'Nächster Kampf':cleared?'Neue Arcade-Leiter':game.arcade?'Nochmal versuchen':'Revanche',0,'primary')+
     (Replay.length?btn('replay',icon('play')+'Letzte Sekunden ansehen'):'')+
