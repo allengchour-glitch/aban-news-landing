@@ -29,7 +29,7 @@
   <a href="/datenschutz.html">Datenschutz</a>
 </div>
 <noscript>Für Rift Rush musst du JavaScript aktivieren.</noscript>
-<main id="lobby">
+<main id="lobby" aria-label="Rift Rush – Spielauswahl">
   <header>
     <div class="brand"><svg viewBox="0 0 51 44" fill="currentColor"><path d="M2 42 16 15H6l6-11h31l-8 11h-9L13 38zM21 43l11-22h-5l9-5L49 0 38 19h10z"/></svg><span>RIFT<b>RUSH</b></span></div>
     <nav id="nav"></nav>
@@ -62,15 +62,15 @@
   </section>
   <footer id="bottom"></footer>
 </main>
-<main id="battle" hidden>
-  <canvas width="1280" height="720" id="world" aria-label="Kampfarena"></canvas>
+<main id="battle" aria-label="Rift Rush – Kampf" hidden>
+  <canvas width="1280" height="720" id="world">Kampfarena von Rift Rush</canvas>
   <span hidden id="benchmark"></span>
   <span hidden id="fps"></span>
   <button type="button" class="square" data-act="pause" aria-label="Pause"><i data-icon="pause"></i></button>
   <div id="touch"></div>
   <div id="replay" hidden></div>
 </main>
-<dialog id="modal" aria-labelledby="heading"></dialog>
+<dialog id="modal" aria-labelledby="heading"><h2 id="heading">Rift Rush</h2></dialog>
 <div id="toast" role="status"></div>
 <script src="/js/arcade.js"></script>
 <script src="/assets/rift-rush/v1/data.js"></script>
