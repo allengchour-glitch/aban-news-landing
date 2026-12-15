@@ -58,6 +58,15 @@ PLAN = {
             ("Nachtlichter & Ambiente-Licht", "nachtlichter-ambiente", "smart-home-gadgets"),
         ],
     },
+    # Wohnen & Garten (Messung 14.12.2026: 930 von 3'853 = 24 % ohne Unterkollektion; Lücke stand v. a. in Küche 244 (NICHT als Chip: 2'666 Produkte = zu grob), Party & Deko 188, Geschirr/Tassen): vorhandene Fachkollektionen
+    # doppelt einhängen (Doppelplatz gewollt). Nachmessung: unterkat_lauf.sh.
+    "Wohnen & Garten": {
+        "reihenfolge": [],
+        "einhaengen": [
+            ("Party & Deko", "party-deko-ch", None),
+            ("Keramik & Porzellan", "tassen-kaffeebecher-keramik", None),
+        ],
+    },
     # Uhren: 1'153 von 2'974 (38 %) ohne Chip — meist unisex-Quarz-/Sport-/Armbanduhren ohne «Herren»/«Damen» im Titel. Vorhandene Fachkollektionen decken davon
     # ~250 (Holzuhren 72, Smartwatch-Armbänder 72, Smartwatches 46, Metallarmbänder 20, Fitness-Tracker 21 …); der grosse Rest braucht NEUE Kollektionen (Sport-, Quarz-,
     # Taschenuhren) — Messdaten vorher/nachher: dropship/alle-aufgaben-0612/unterkategorien_6_hauptkategorien/ (vorher_messung.json, nachher_messung.json).

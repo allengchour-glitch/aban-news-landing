@@ -33,6 +33,9 @@
 
 
 
+## 15.12.2026 · Menü Wohnen & Garten: Party & Deko + Keramik & Porzellan eingehängt
+Messung 14.12.: 930 von 3'853 ohne Unterkollektion. `menue_unterkat_ordnen.py` PLAN «Wohnen & Garten»: Party & Deko (346 aktiv), Keramik & Porzellan (53) eingehängt; «Küche» bewusst NICHT (2'666 Produkte = zu grob). Menü 815 → 817, verlorene IDs 0, Sicherung dropship/menu_backup_2026-12-15_0519_vor_unterkat_ordnen.json. Nachmessung: unterkat_lauf.sh (wöchentlich).
+
 ## 15.12.2026 · Unterkategorie-Messung: Elektronik-Lücke ist meist Uhren
 Messung 14.12.: Elektronik 980/4'645 ohne Unterkollektion (21 %), Wohnen & Garten 930, Auto 180; Uhren nur noch 14 %. Bei Elektronik sind die häufigsten Titelwörter Uhren (Quarz-/Herren-/Sportuhr): sie liegen schon in Uhren-Unterkollektionen, also Messartefakt/Zuordnung, kein Fehlen. Folgeaufgabe 26 in FOLGEAUFGABEN.md. Shop-Kanal: 41 von 63'000 aktiven Produkten fehlen dort, alle Tabak/Shisha/Puppen, richtig so.
 
