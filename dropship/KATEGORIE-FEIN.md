@@ -1,28 +1,38 @@
-# Feinkategorie (automatisch, 2026-12-15 20:32 UTC)
+# Feinkategorie (automatisch, 2026-12-15 21:43 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 41194 |
-| shopify-feiner | 18002 |
-| anderer-zweig | 1776 |
-| rueckfall-grob | 1288 |
-| kein-google | 1102 |
-| ohne-kategorie | 57 |
-| titelprobe-nein | 37 |
+| gleich | 41088 |
+| shopify-feiner | 18252 |
+| anderer-zweig | 1769 |
+| rueckfall-grob | 1284 |
+| kein-google | 1089 |
+| verfeinern | 37 |
 | kreuz | 30 |
-| schon-im-ledger | 30 |
+| titelprobe-nein | 24 |
+| ohne-kategorie | 21 |
+| schon-im-ledger | 13 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 37 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 16 → Handbags, Wallets & Cases > Handbags
+- 9 → Exercise & Fitness
+- 3 → Toys > Building Toys
+- 2 → Duffel Bags
+- 2 → Outdoor Recreation > Cycling > Bicycle Accessories
+- 1 → Messenger Bags
+- 1 → Suitcases
+- 1 → Exercise & Fitness > Ab Wheels & Rollers
+- 1 → Backpacks
+- 1 → Fanny Packs
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
-- 25 × Bracelets
+- 12 × Bracelets
 - 4 × Dresses
 - 3 × Activewear
 - 2 × Necklaces
