@@ -10934,3 +10934,4 @@ gid://shopify/Product/16798899798407	zugeordnet	6	Kapuzenjacke mit Baumwollfutte
 gid://shopify/Product/16798899863943	zugeordnet	29	Kleid mit V-Ausschnitt und kurzen Ärmeln
 gid://shopify/Product/16798996922759	zugeordnet	9	Strickkleid mit V-Ausschnitt und Streifen
 gid://shopify/Product/15492255711617	zugeordnet	6	Bluse mit 3D-Blumen und Rüschen
+gid://shopify/Product/15492255744385	zugeordnet	30	Samt-Hoodie mit Laternenärmeln
