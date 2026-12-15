@@ -1,0 +1,82 @@
+name: Rift Rush Spielstände einrichten
+
+on:
+  workflow_dispatch:
+    inputs:
+      anlegen:
+        description: Eigenen KV-Speicher für Rift Rush in Produktion einrichten
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: rift-speicher
+  cancel-in-progress: false
+
+jobs:
+  einrichten:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Spielstände getrennt von anderen Diensten speichern
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_KV_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ANLEGEN: ${{ inputs.anlegen }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          token, konto = os.environ["CF_TOKEN"], os.environ["CF_ACCOUNT"]
+          if not token or not konto:
+              raise SystemExit("Cloudflare-Zugang fehlt.")
+          aktiv = os.environ["ANLEGEN"] == "true"
+          def api(pfad, methode="GET", daten=None):
+              req = urllib.request.Request(
+                  "https://api.cloudflare.com/client/v4/accounts/" + konto + pfad,
+                  method=methode, data=json.dumps(daten).encode() if daten else None,
+                  headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      antwort = json.load(r)
+              except urllib.error.HTTPError as e:
+                  raise SystemExit(f"Cloudflare {methode} HTTP {e.code}") from None
+              if not antwort.get("success"):
+                  raise SystemExit("Cloudflare konnte die Anfrage nicht ausführen.")
+              return antwort["result"]
+
+          projekt = "/pages/projects/abannews"
+          def bindungen():
+              return api(projekt)["deployment_configs"]["production"].get("kv_namespaces") or {}
+          def speicher():
+              for seite in range(1, 101):
+                  werte = api(f"/storage/kv/namespaces?per_page=100&page={seite}")
+                  for ns in werte:
+                      if ns["title"] == "ABAN_RIFT_SPIELSTAENDE":
+                          return ns["id"]
+                  if len(werte) < 100:
+                      return None
+              raise SystemExit("Liste unvollständig.")
+
+          ns = speicher()
+          alt = bindungen()
+          if "RIFT_KV" in alt:
+              if not ns or alt["RIFT_KV"].get("namespace_id") != ns:
+                  raise SystemExit("RIFT_KV ist anderweitig belegt. Keine Änderung.")
+              print("RIFT_KV ist bereits eingerichtet.")
+          elif not aktiv:
+              print("Plan. Eigener Speicher vorhanden", bool(ns), "und Bindung fehlt.")
+          else:
+              if not ns:
+                  ns = api("/storage/kv/namespaces", "POST", {"title": "ABAN_RIFT_SPIELSTAENDE"})["id"]
+              if bindungen() != alt:
+                  raise SystemExit("Projekt wurde inzwischen geändert. Keine Bindung gesetzt.")
+              neu = dict(alt, RIFT_KV={"namespace_id": ns})
+              api(projekt, "PATCH", {"deployment_configs": {"production": {"kv_namespaces": neu}}})
+              danach = bindungen()
+              if danach.get("RIFT_KV", {}).get("namespace_id") != ns or any(danach.get(k) != v for k, v in alt.items()):
+                  raise SystemExit("Bindungen konnten nicht verifiziert werden.")
+              print("RIFT_KV eingerichtet und geprüft. Wirksam mit dem nächsten Deploy.")
+          PY
