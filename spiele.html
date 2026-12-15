@@ -132,6 +132,22 @@ footer a{color:var(--purple);text-decoration:none}
 .hero-start{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;margin-top:22px;padding:12px 24px;border-radius:10px;background:#b4c79c;color:#20362a;text-decoration:none;font-weight:800}
 .hero-start:hover{background:#c4d4af}.hero-start:focus-visible{outline:3px solid #e7d49f;outline-offset:5px}
 .more-games{margin-top:32px}.more-games>summary{cursor:pointer;padding:16px;border:1px solid #52614c;border-radius:12px;min-height:48px;font-weight:700}.more-games>summary:focus-visible{outline:3px solid #e7d49f;outline-offset:4px}
+
+/* Rift Rush */
+.card.rift{--c:#ffe331;grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;padding:0;background:#0c0e19}
+.rift-info{padding:26px 28px;align-self:center}
+.rift-info .tag{margin-top:0}
+.rift-info h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.12}
+.rift-info p{color:#d0d6e9;line-height:1.55}
+.rift-info small{display:block;margin-top:13px;color:#afb8d1;font-size:.77rem}
+.rift-info .play{border-radius:10px;box-shadow:none}
+.rift-info .play::before{content:"";width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
+.rift-duel{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:#ffe331}
+.rift-duel img{position:absolute;inset:0 auto 0 0;width:57%;height:100%;object-fit:cover;object-position:50% 52%;clip-path:polygon(0 0,99.5% 0,75% 100%,0 100%)}
+.rift-duel img+img{left:auto;right:0;clip-path:polygon(25% 0,100% 0,100% 100%,.5% 100%)}
+.rift-duel b{position:relative;transform:skew(-12deg) rotate(-7deg);font-size:clamp(2.5rem,5vw,4rem);line-height:1;letter-spacing:-.08em;font-weight:1000;color:#ffe331;-webkit-text-stroke:1px #0a0b14;text-shadow:3px 4px #090914}
+.card.rift:focus-visible{outline:3px solid var(--c);outline-offset:4px}
+@media(max-width:700px){.card.rift{grid-template-columns:1fr}.rift-duel{grid-row:1;aspect-ratio:2.35}.rift-info{padding:20px 22px}}
 </style>
 </head>
 <body>
@@ -163,7 +179,7 @@ footer a{color:var(--purple);text-decoration:none}
     }catch(e){try{localStorage.removeItem("aban_last_game");}catch(_){}}
     document.addEventListener("click",function(ev){
       var a=ev.target&&ev.target.closest?ev.target.closest("a"):null;if(!a||a.id==="contLink")return; /* 🩹 eigener Link zählt nicht (sonst „▶ Weiterspielen:"-Präfix-Schneeball) */
-      var h=a.getAttribute("href")||"";if(!/^\/?(neon-|lebenspfad|traumhaus|minispiele)/.test(h))return;
+      var h=a.getAttribute("href")||"";if(!/^\/?(neon-|lebenspfad|traumhaus|minispiele|rift-rush)/.test(h))return;
       var nm=a.getAttribute("data-game-name")||(a.querySelector("h2,h3,b,strong")||{}).textContent||a.textContent||"Spiel";
       try{localStorage.setItem("aban_last_game",JSON.stringify({href:h,name:nm.trim().slice(0,40)}));}catch(e){}
     },true);
@@ -195,6 +211,23 @@ footer a{color:var(--purple);text-decoration:none}
 
   <h2 class="sect">Weitere Spielwelten</h2>
   <div class="grid-games">
+    <a class="card rift" href="/rift-rush.html" data-game-name="Rift Rush">
+      <div class="rift-info">
+        <span class="tag">Anime-Arena · 1–4 Spieler an einem Gerät</span>
+        <h2>Rift Rush</h2>
+        <p>Wähle deinen Helden aus 36 Kämpfern. Tritt gegen die CPU an, spielt zwei gegen zwei oder fordert zu dritt einen Boss heraus.</p>
+        <div class="recs">
+          <span class="rec" data-best="rift.stats" data-json="combo" data-icon="⚡" data-prefix="Beste Kombo · " data-suffix=" Treffer" data-chip="⚡ Rift Rush · # Treffer"></span>
+        </div>
+        <span class="play">Rift Rush spielen</span>
+        <small>Stilisierte Gewalt · Blut und Körperteile sind abschaltbar.</small>
+      </div>
+      <div class="rift-duel" aria-hidden="true">
+        <img src="/assets/rift-rush/v1/hero0.webp" width="764" height="508" alt="" loading="lazy" decoding="async">
+        <img src="/assets/rift-rush/v1/hero1.webp" width="764" height="508" alt="" loading="lazy" decoding="async">
+        <b>VS</b>
+      </div>
+    </a>
     <a class="card feat" href="/lebenspfad.html" style="--c:#ffcf6e">
       <div class="emo">🎲</div>
       <div class="body">
