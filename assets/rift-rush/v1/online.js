@@ -1,7 +1,7 @@
 // Ein Gastgeber ordnet alle Eingaben. Jeder Browser zeichnet den Kampf selbst.
 // Die Profile, Statistiken und Grafikeinstellungen bleiben auf dem eigenen Gerät.
 const Room=(()=>{
-  let nextLobby=null,link=null,code='',id=-1,phase='',players=[],rules,watch,epoch=0;
+  let renaming='',nextLobby=null,link=null,code='',id=-1,phase='',players=[],rules,watch,epoch=0;
   let message='',choosing=false,chosenPage=0,me=0;
   const seen=new Map();
   const host=()=>id===0;
@@ -9,7 +9,7 @@ const Room=(()=>{
   const validHero=h=>Number.isInteger(h)&&h>=0&&h<roster.length;
   const validId=k=>Number.isInteger(k)&&k>=0&&k<4;
   const send=(m,to=0)=>link?.send(to,m);
-  const player=k=>({id:k,hero:seat(0).hero,name:playerNames[0],ready:k===0});
+  const player=k=>({id:k,hero:seat(0).hero,name:playerNames[0],ready:k===0,wins:0});
   const validPerson=p=>p&&validId(p.id)&&validHero(p.hero)&&typeof p.name==='string'&&p.name.length<=14&&!!Profiles.clean(p.name);
   const validRoster=ps=>Array.isArray(ps)&&ps.length<=4&&ps.every(validPerson)&&
     ps[0]?.id===0&&ps.some(p=>p.id===id)&&new Set(ps.map(p=>p.id)).size===ps.length;
@@ -34,19 +34,48 @@ const Room=(()=>{
       if(!u)return '<div class="member vacant"><span>Platz '+(i+1)+' frei</span></div>';
       const you=u.id===id;
       return '<div class="member'+(you?' mine':'')+'" style="--who:'+slotColors[i]+'"><img alt="" src="'+img(u.hero)+'">'+
-        '<div><b>'+escapeHTML(u.name)+(you?' · Du':'')+'</b><small>P'+(i+1)+' · '+roster[u.hero].name+'</small></div>'+
+        '<div><b>'+escapeHTML(u.name)+(you?' · Du':'')+'</b><small>P'+(i+1)+' · '+roster[u.hero].name+'</small>'+
+        (players.some(x=>x.wins)?'<span class="roomWins">'+icon('trophy')+u.wins+(u.wins===1?' Sieg':' Siege')+'</span>':'')+'</div>'+
         (you?btn('roomHero','Held ändern',0,'mini'):host()?btn('roomKick','Entfernen',u.id,'mini'):'')+
         '<span class="'+(u.ready?'yes':'')+'">'+(i===0?'Host':u.ready?'Bereit':'Wählt')+'</span></div>'
     }).join('');
     panel('room','Alle gegen alle',
       '<div class="roomHeading"><div><small>Raumcode</small><b id="roomPin">'+code+'</b></div>'+
-      btn('roomCopy','Link kopieren',0,'mini')+'</div>'+
+      btn('roomQR','QR-Code',0,'mini')+btn('roomCopy','Link kopieren',0,'mini')+'</div>'+
       '<p class="roomMessage" role="status">'+escapeHTML(message)+'</p>'+
       '<div class="roomCount">'+icon('user')+players.length+' / 4 · '+stages[rules.stage]+' · '+rules.hp+' HP · '+(rules.time?rules.time+' s':'∞')+'</div>'+
       '<div class="members">'+list+'</div>'+
       '<button class="primary" data-act="'+(host()?'roomStart':'roomReady')+'" '+(host()&&!ready?'disabled':'')+'>'+label+'</button>'+
-      btn('roomExit',host()?'Raum schließen':'Raum verlassen'),false,true);
+      '<div class="roomTools">'+btn('roomName','Name ändern')+btn('roomExit',host()?'Raum schließen':'Raum verlassen')+'</div>',false,true);
     modal.classList.add('partyDialog')
+  }
+  function editName(){
+    choosing=true;
+    if(!host()&&mine().ready)send({t:'ready',ready:false});
+    panel('roomName','Dein Spielername','<label for="roomNickname">Name im Raum und im Profil</label>'+
+      '<input type="text" id="roomNickname" autocomplete="off" maxlength="14" spellcheck="false" enterkeyhint="done" value="'+escapeHTML(playerNames[0])+'">'+
+      '<p class="roomMessage" role="status"></p><p>Deine Siege und dein Held bleiben erhalten. Für einen anderen Spieler wechselst du vor dem Beitritt das Profil.</p>'+
+      btn('roomNameSave','Namen speichern',0,'primary')+btn('close','Abbrechen'));
+    modal.classList.add('partyDialog');
+    $('#roomNickname').focus();$('#roomNickname').select()
+  }
+  function saveName(){
+    const name=Profiles.clean($('#roomNickname').value);
+    if(!name||!Profiles.rename(playerNames[0],name)){
+      $('.roomMessage').textContent=name?'Dieser Name ist auf dem Gerät schon belegt.':'Bitte gib einen Namen ein.';return
+    }
+    mine().name=name;choosing=false;renderMenu();
+    if(host())announce();
+    else{renaming=name;send({t:'rename',name});refresh()}
+  }
+  function qr(){
+    choosing=true;
+    panel('roomQR','Raum teilen',
+      '<div class="roomTicket"><canvas id="inviteQR" aria-label="Einladung zur Gruppe"></canvas>'+
+      '<div><small>Raumcode</small><b>'+code+'</b><p>Scanne den Code mit der Handykamera. Gib im Spiel deinen Namen ein und tippe auf Beitreten.</p>'+
+      btn('roomCopy','Link kopieren')+'<p class="roomMessage" role="status"></p></div></div>'+foot('Zurück zum Raum'));
+    modal.classList.add('partyDialog');
+    if(!InviteQR.draw($('#inviteQR'),code))$('#inviteQR').hidden=true
   }
   function heroes(){
     choosing=true;
@@ -62,7 +91,7 @@ const Room=(()=>{
   function shutdown(reason=''){
     const old=link,invite=!host()?code:'';
     link=null;clearInterval(watch);seen.clear();old?.close();
-    phase='';id=-1;players=[];choosing=false;
+    phase='';id=-1;players=[];choosing=false;renaming='';
     if(game?.options.online)leaveFight();
     if(!game){modal.close();currentModal=''}
     if(reason)Party.open(invite,reason)
@@ -126,8 +155,10 @@ const Room=(()=>{
       const p=players.find(u=>u.id===k);
       if(phase==='lobby'){
         if(m.t==='hello'&&!p&&players.length<4&&validPerson({id:k,hero:m.hero,name:m.name})){
-          players.push({id:k,hero:m.hero,name:Profiles.clean(m.name),ready:false});
+          players.push({id:k,hero:m.hero,name:Profiles.clean(m.name),ready:false,wins:0});
           message='';announce()
+        }else if(p&&m.t==='rename'&&typeof m.name==='string'&&m.name.length<=14&&Profiles.clean(m.name)){
+          p.name=Profiles.clean(m.name);p.ready=false;announce()
         }else if(p&&m.t==='pick'&&validHero(m.hero)){
           p.hero=m.hero;p.ready=false;announce()
         }else if(p&&m.t==='ready'&&typeof m.ready==='boolean'&&p.ready!==m.ready){
@@ -147,7 +178,10 @@ const Room=(()=>{
     if(m.t==='lobby'&&validRoster(m.players)&&validRules(m.rules)){
       // Ein langsameres Handy kann den letzten Treffer noch zeichnen.
       if(phase==='match'){nextLobby=m;return}
-      players=m.players.map(p=>({id:p.id,name:Profiles.clean(p.name),hero:p.hero,ready:!!p.ready}));
+      if(renaming&&m.players.find(p=>p.id===id).name!==renaming)return;
+      renaming='';
+      players=m.players.map(p=>({id:p.id,name:Profiles.clean(p.name),hero:p.hero,ready:!!p.ready,
+        wins:Number.isSafeInteger(p.wins)&&p.wins>0?p.wins:0}));
       if(mine().name!==playerNames[0])return shutdown('Spielername stimmt nicht überein. Bitte erneut beitreten.');
       rules=m.rules;phase='lobby';
       message=typeof m.message==='string'?m.message.slice(0,96):'';
@@ -280,6 +314,7 @@ const Room=(()=>{
       if(battle.dataset.status!==hp)battle.dataset.status=hp
     }
     if(game.phase==='done'){
+      if(players[game.winner])players[game.winner].wins++;
       clearKeys();result();phase='lobby';
       players.forEach(p=>p.ready=p.id===0);
       if(host())announce();
@@ -317,6 +352,9 @@ const Room=(()=>{
         else navigator.clipboard.writeText(url.href).then(()=>{msg.textContent='Einladungslink kopiert.'},fallback);
         break
       }
+      case 'roomQR':qr();break;
+      case 'roomName':editName();break;
+      case 'roomNameSave':saveName();break;
       case 'roomReturn':leaveFight();refresh();break;
       case 'roomStart':start();break;
       case 'roomReady':if(!host())send({t:'ready',ready:!p.ready});break;
@@ -340,9 +378,9 @@ const Room=(()=>{
   }
   function invite(){
     const m=/^#raum=([a-z]{6})$/i.exec(location.hash);
-    if(!m||link||game)return;
+    if((!m&&location.hash!=='#online')||link||game)return;
     history.replaceState(null,'',location.pathname+location.search);
-    Party.open(m[1].toUpperCase())
+    Party.open(m?m[1].toUpperCase():'')
   }
   addEventListener('hashchange',invite);
   addEventListener('pagehide',()=>{if(link)shutdown()});

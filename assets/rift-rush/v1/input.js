@@ -125,8 +125,10 @@ function configureTouch(){
     meters=['skill','range','ult','dash','nova'].map(key=>({key,el:touchArea.querySelector('[data-touch='+key+']')}));
     drawTouchMeters();
   }
+  BattleHUD.install(game);
 }
 function drawTouchMeters(){
+  BattleHUD.tick(game);
   const f=game.units[game.options.localSeat??0];
   for(const m of meters){
     const percent=m.key==='ult'?Math.floor(f.energy):Math.floor(100*(1-f.cd[m.key]/cooldowns[m.key]));
@@ -161,6 +163,9 @@ window.addEventListener('keydown',e=>{
     if(editKey>=0){
       e.preventDefault();
       if(!e.repeat)setBinding(e.code);
+    }
+    if(!e.isComposing&&e.key==='Enter'&&e.target.id==='roomNickname'){
+      e.preventDefault();modal.querySelector('[data-act=roomNameSave]')?.click();return
     }
     if(!e.isComposing&&e.key==='Enter'&&['nickname','roomCode'].includes(e.target.id)){
       e.preventDefault();
@@ -237,6 +242,7 @@ function resume(){
   modal.close();currentModal='';paused=false;tick=0;lag=0;clearKeys();AudioFX.scene('fight')
 }
 function leaveFight(){
+  BattleHUD.clear();
   delete battle.dataset.you;delete battle.dataset.status;
   battle.style.removeProperty('--who');
   Replay.reset();FramePacer.reset();
