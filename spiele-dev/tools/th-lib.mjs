@@ -15,7 +15,8 @@ import { join } from 'node:path'
 /* Der Pfad laesst sich per TH_REPO ueberschreiben — mehrere Sessions arbeiten in
    eigenen git-worktrees, und ohne das misst das Werkzeug die Datei der Nachbarsession. */
 export const REPO = process.env.TH_REPO || '/home/user/aban-news-landing'
-export const PORT = 8899
+/* TH_PORT: zwei Arbeitsordner zugleich brauchen zwei Ports, sonst liefert der Server des anderen 404 fuer die Testseite. */
+export const PORT = +(process.env.TH_PORT || 8899)
 export const CHROMIUM = '/opt/pw-browsers/chromium'
 
 /* Der Server MUSS aus dem Repo laufen — Playwright-Skripte ebenso, sonst findet

@@ -317,15 +317,15 @@ canvas{display:block}
 #emoteBar button:active{transform:scale(.9)}
 #hideBtn{position:fixed;right:134px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,200,80,.96);box-shadow:0 6px 18px rgba(120,80,20,.34);font-size:1.4rem;cursor:pointer;display:none}
 #kmBtn{position:fixed;right:258px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(58,154,208,.96);box-shadow:0 6px 18px rgba(20,60,100,.34);font-size:1.4rem;cursor:pointer;display:none}
-#kmMenue{position:fixed;inset:0;z-index:60;background:rgba(20,24,30,.55);display:flex;align-items:center;justify-content:center;padding:14px}
-#kmMenue .karte{background:#fffaf0;color:#2a2620;border-radius:18px;max-width:440px;width:100%;max-height:86vh;overflow:auto;padding:16px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-#kmMenue h2{margin:0 0 4px;font-size:1.15rem}
-#kmMenue p{margin:0 0 10px;font-size:.88rem;line-height:1.35}
-#kmMenue button.einsatz{display:block;width:100%;text-align:left;border:2px solid #e6d6b8;background:#fff;border-radius:14px;padding:10px 12px;margin:0 0 8px;font:inherit;cursor:pointer}
-#kmMenue button.einsatz[disabled]{opacity:.5;cursor:not-allowed}
-#kmMenue button.einsatz b{display:block;font-size:.98rem}
-#kmMenue button.einsatz span{display:block;font-size:.82rem;color:#5a5246;margin-top:2px}
-#kmMenue button.zu{border:0;background:#2a2620;color:#fffaf0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer}
+#kmMenue,.km-dialog{position:fixed;inset:0;z-index:60;background:rgba(20,24,30,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+#kmMenue .karte,.km-dialog .karte{background:#fffaf0;color:#2a2620;border-radius:18px;max-width:440px;width:100%;max-height:86vh;overflow:auto;padding:16px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#kmMenue h2,.km-dialog h2{margin:0 0 4px;font-size:1.15rem}
+#kmMenue p,.km-dialog p{margin:0 0 10px;font-size:.88rem;line-height:1.35}
+#kmMenue button.einsatz,.km-dialog button.einsatz{display:block;width:100%;text-align:left;border:2px solid #e6d6b8;background:#fff;border-radius:14px;padding:10px 12px;margin:0 0 8px;font:inherit;cursor:pointer}
+#kmMenue button.einsatz[disabled],.km-dialog button.einsatz[disabled]{opacity:.5;cursor:not-allowed}
+#kmMenue button.einsatz b,.km-dialog button.einsatz b{display:block;font-size:.98rem}
+#kmMenue button.einsatz span,.km-dialog button.einsatz span{display:block;font-size:.82rem;color:#5a5246;margin-top:2px}
+#kmMenue button.zu,.km-dialog button.zu{border:0;background:#2a2620;color:#fffaf0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer}
 #pingBtn{position:fixed;right:72px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(58,208,255,.96);box-shadow:0 6px 18px rgba(20,80,120,.34);font-size:1.4rem;cursor:pointer;display:none}
 #pingBtn:active{transform:scale(.9)}
 #chatSend{border:0;background:#ffd166;padding:0 14px;cursor:pointer;font-weight:800;border-radius:0 0 14px 0}
@@ -450,7 +450,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <button id="kircheBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(190px + env(safe-area-inset-bottom));z-index:14;border:0;border-radius:14px;padding:12px 20px;font-weight:900;cursor:pointer;color:var(--tinte);background:var(--creme)">Kirchlich heiraten · 800 $</button>
 <button id="werkBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(190px + env(safe-area-inset-bottom));z-index:14;border:0;border-radius:14px;padding:12px 20px;font-weight:900;cursor:pointer;color:var(--tinte);background:var(--creme)">Auto umlackieren · 250 $</button>
 <button id="markthalleBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(190px + env(safe-area-inset-bottom));z-index:14;border:0;border-radius:14px;padding:12px 20px;font-weight:900;cursor:pointer;color:#2a3a10;background:var(--creme)">Ernte verkaufen</button>
-<button id="shopBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(190px + env(safe-area-inset-bottom));z-index:14;border:0;border-radius:14px;padding:12px 20px;font-weight:900;cursor:pointer;color:#3a2a10;background:var(--creme)">Einkaufen · 60 $</button>
+<button id="shopBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(190px + env(safe-area-inset-bottom));z-index:14;border:0;border-radius:14px;padding:12px 20px;font-weight:900;cursor:pointer;color:#3a2a10;background:var(--creme)">🛒 Einkaufen</button>
 <button id="npcBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(190px + env(safe-area-inset-bottom));z-index:14;border:0;border-radius:14px;padding:12px 20px;font-weight:900;cursor:pointer;color:var(--tinte);background:var(--creme)">Ansprechen</button>
 <button id="fahrtBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(190px + env(safe-area-inset-bottom));z-index:14;border:0;border-radius:14px;padding:12px 20px;font-weight:900;cursor:pointer;color:var(--tinte);background:var(--creme)">Einsteigen</button>
 <div id="coupHud" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(112px + env(safe-area-inset-top));z-index:17;background:rgba(30,10,20,.88);color:#ffd9e0;border:2px solid #b02a5a;border-radius:14px;padding:8px 18px;font-weight:900;font-size:.95rem"></div>
@@ -1085,11 +1085,16 @@ var TEXLOADER=new THREE.TextureLoader();
 /* 🧱 WELT-KOLLISION (frueh deklariert, damit alle Bau-Funktionen registrieren koennen) */
 /* 🗺️ Orte der Welt — gemeinsame Quelle fuer Radar + grosse Karte (User: „map ist noch zu klein") */
 var WELT=window.Traumstadt?window.Traumstadt.bounds:{x0:-400,x1:900,z0:-700,z1:620};
+/* 🛒 EINE QUELLE fuer den Laden. Das Modell steht seit Runde 102 auf (-19|78), Kollider-Mitte
+   (-18,65|78,95), Tuer nach +x. Knopf, Kartenmarke und Tagesauftrag zeigten noch auf den alten
+   Ort (-24|74) — das ist der Gastraum des Wirtshauses nebenan. */
+var LADEN={x:-18.65,z:78.95,hw:3.5,hd:4.6,kasseX:-20.6,kasseZ:78.95,tuerX:-13.2,tuerZ:78.95};
+function imLaden(x,z){return Math.abs(x-LADEN.x)<LADEN.hw&&Math.abs(z-LADEN.z)<LADEN.hd;}
 var WORLD_POIS=[
   /* ⚠️ Die Zahlen hier sind nur der Startwert — die echte Lage zieht `domMarke()`
      beim Bau der Kathedrale nach (siehe dort). Wer sie hier aendert, aendert nichts. */
   [-58,-78,"⛪","Kathedrale"],[-136,-196,"🌬️","Windmühle"],[-40,-196,"🚜","Bauernhof"],
-  [-26,95,"🥕","Markthalle"],[-24,74,"🛒","Laden"],[-6,88,"🔧","Werkstatt"],[-46,80,"🏠","Stadthaus"],
+  [-26,95,"🥕","Markthalle"],[LADEN.x,LADEN.z,"🛒","Laden"],[-6,88,"🔧","Werkstatt"],[-46,80,"🏠","Stadthaus"],
   [-33,86,"🏛️","Altstadt"],[68,68,"🌳","Stadtpark"],[96,14,"⛲","Brunnmatt"],
   [57,-3,"🛝","Spielplatz"],   /* Runde 102: Spielplatz liegt im Quartierspark beim th16-Set, nicht mehr zwischen den Sunnehalde-Villen */[0,102,"🚉","Bahnhof"],[26,67,"🏪","Marktplatz"],
   [96,-33,"🏰","Sunnehalde"],[-96,18,"🏰","Rebhalde"],[10,139,"⛵","Seepark"],[-131,-56,"🌊","Meer"],   /* am Strand (Strandkoerbe z -46…-67), nicht 100 m draussen in der Meerplatten-Mitte (Runde 93) */
@@ -10897,7 +10902,7 @@ setTimeout(function baueGebaeude(){
       kl._ti=0;kl._max=1.0;nachtLampen.push(kl);
     })();
     /* 💡 Innenraum-Licht für die begehbaren Gebaeude — nachts warm erleuchtet (Fade wie Strassenlampen) */
-    [[-26,95,4.5,0xffe0b0,1.1],[-46,80,3.4,0xffd9a0,0.9],[-24,74,2.6,0xfff0c8,0.9],
+    [[-26,95,4.5,0xffe0b0,1.1],[-46,80,3.4,0xffd9a0,0.9],[LADEN.x,LADEN.z,2.6,0xfff0c8,0.9],
      [-6,88,3.2,0xd8f0ff,0.8],[-58,-78,7.0,0xffd08a,1.2]].forEach(function(L9){
       var _il=new THREE.PointLight(L9[3],0,16,2);_il.position.set(L9[0],L9[2],L9[1]);scene.add(_il);
       _il._ti=0;_il._max=L9[4];nachtLampen.push(_il);});
@@ -14525,7 +14530,7 @@ function missTxt(){
    (-64,28, baueRampe), Enten-See (0,146), Fussball (53,155, BALL-Anstoss), Laden (-24,74).
    Fehlt ein Eintrag (Emotes, Strassenmusik 17-21 Uhr), ist die Mission ortlos — kein Marker.
    📦 Lieferung zeigt aufs eigene Auto (dort einsteigen), sonst Zuhause. */
-var MISS_ORTE={0:[0,0],1:[0,0],2:[0,0],4:[-64,28],5:[0,0],6:[0,0],9:[0,0],10:[0,146],11:[53,155],12:[-24,74]};
+var MISS_ORTE={0:[0,0],1:[0,0],2:[0,0],4:[-64,28],5:[0,0],6:[0,0],9:[0,0],10:[0,146],11:[53,155],12:[LADEN.x,LADEN.z]};
 function missZiele(){
   if(!missHeute)return [];
   var out=[],belegt={};
@@ -15336,6 +15341,8 @@ function onNetMsg(m){
   else if(m.t==="stufe"&&!mpHost){wohnstufe=m.ws|0;naechsteAbnahme=m.na||tag+4;
     if(m.txt)hint(m.txt);if(buildMode)renderPalette();stufeHudUpd();updHUD();}
   else if(m.t==="teamq"&&!mpHost){teamIdx=m.i;}
+  else if(m.t==="kauf"&&mpHost){kaufen(m.id,m._von|0||1);}
+  else if(m.t==="kaufOk"&&!mpHost){if(m.inv)stats.inv=m.inv;hint(m.x||"");if(m.ok)beep(680,.08,"triangle",.05);ladenMenueNeu();}
   else if(m.t==="km")kmNetz(m);
   else if(m.t==="kmEnde"&&!mpHost){kmEndeZeigen(!!m.ok,m.x||"");}
   else if(m.t==="kmReq"&&mpHost){if(m.id==="stopp")kmAbbruch();else if(!KM.an)kmStart(m.id);}
@@ -16018,7 +16025,7 @@ function updCrime(dt){
   (function(){ /* 🛒🔧🥕 Innenraum-Interaktionen der begehbaren Gebaeude */
     var p9=spielerPos(),an=running&&!buildMode;
     var b9=document.getElementById("shopBtn");
-    if(b9)b9.style.display=(an&&Math.abs(p9.x+24)<3.8&&Math.abs(p9.z-74)<4.3)?"block":"none";
+    if(b9)b9.style.display=(an&&!fahren&&imLaden(p9.x,p9.z)&&!document.getElementById("ladenMenue"))?"block":"none";
     var w9=document.getElementById("werkBtn"); /* Werkstatt (-6,88): umlackieren gegen Fahndung */
     if(w9)w9.style.display=(an&&fahren&&Math.abs(p9.x+6)<6.8&&Math.abs(p9.z-88)<5.8)?"block":"none";
     var m9=document.getElementById("markthalleBtn"); /* Markthalle (-26,95): Ernte zu Marktpreisen */
@@ -17625,10 +17632,14 @@ function kmStart(id){
   else if(id==="staffel"){var vor=m;for(var j=0;j<8;j++){var q=kmPunkt(vor.x,vor.z,16,32,KM.z,10);if(!q)break;KM.z.push({x:q.x,z:q.z,ok:0});vor=q;}
     KM.t=40+KM.z.length*16;}
   else if(id==="platten"){if(!kmPlatten(n)){KM.id=null;hint("Hier ist kein Platz für den Einsatz. Geht ein Stück weiter.");return false;}KM.t=75;}
-  else if(id==="ueberfall"){var L=kmLaden(m);var k9=kmPunkt(L.x,L.z,2,9,null,0);if(!k9){KM.id=null;hint("Kein Laden in Reichweite.");return false;}
+  else if(id==="ueberfall"){var L=kmLaden(m);
+    /* Liegt der echte Laden in Reichweite, steht die Kasse DRIN (begehbar, Tuer nach +x) und die Wachposten davor. */
+    var k9=L.innen?{x:LADEN.kasseX,z:LADEN.kasseZ}:kmPunkt(L.x,L.z,2,9,null,0);if(!k9){KM.id=null;hint("Kein Laden in Reichweite.");return false;}
     KM.z.push({x:k9.x,z:k9.z,ok:0,art:"k"});
-    for(var w=1;w<n;w++){var wp=kmPunkt(k9.x,k9.z,9,17,KM.z,6);if(wp)KM.z.push({x:wp.x,z:wp.z,ok:0,art:"w"});}
+    for(var w=1;w<n;w++){var wp=L.innen?kmPunkt(LADEN.tuerX+4,LADEN.tuerZ,1,9,KM.z,4):kmPunkt(k9.x,k9.z,9,17,KM.z,6);if(wp)KM.z.push({x:wp.x,z:wp.z,ok:0,art:"w"});}
     if(KM.z.length<n){KM.id=null;hint("Zu eng für Wachposten. Sucht einen anderen Platz.");return false;}
+    KM.kz=vorratNimm("dietrich")?5:8;KM.maske=vorratNimm("maske")?1:0;
+    if(KM.kz<8||KM.maske)hint("Im Gepäck: "+(KM.kz<8?"Dietrich ":"")+(KM.maske?"Maske":""));
     KM.t=120;}
   if(KM.z.length<(id==="platten"||id==="ueberfall"?n:3)){KM.id=null;hint("Hier ist kein Platz für den Einsatz. Geht ein Stück weiter.");return false;}
   KM.an=true;KM.sendT=0;kmAnAlle();kmZielGps();
@@ -17641,17 +17652,18 @@ function kmPlatten(n){var m=kmMitte(),c=kmPunkt(m.x,m.z,18,46,null,0);if(!c)retu
 function kmLaden(m){var best=null,bd=1e9;
   if(typeof WORLD_POIS!=="undefined")WORLD_POIS.forEach(function(P){if(!/Kiosk|Laden|Markt|Shop|Bäckerei|Cafe|Café|Boutique|Supermarkt/i.test(String(P[3])))return;
     var d=Math.hypot(P[0]-m.x,P[1]-m.z);if(d<bd){bd=d;best={x:P[0],z:P[1],name:P[3]};}});
+  if(best&&best.name==="Laden"&&bd<260)best.innen=1;
   return (best&&bd<260)?best:{x:m.x,z:m.z,name:"Laden"};}
 /* Ordnet jedem Ziel hoechstens EINEN Spieler zu (wer am naechsten steht) und liefert die Zahl besetzter Ziele. */
 function kmBesetzt(r){var sp=kmSpieler(),frei=sp.slice(),n=0;
   KM.z.forEach(function(zl){zl.ok=0;var bi=-1,bd=r;for(var i=0;i<frei.length;i++){var p=kmPos(frei[i]),d=Math.hypot(p.x-zl.x,p.z-zl.z);if(d<bd){bd=d;bi=i;}}
     if(bi>=0){zl.ok=1;frei.splice(bi,1);n++;}});
   return n;}
-function kmStand(){return {t:"km",an:KM.an?1:0,id:KM.id,ph:KM.ph,ti:Math.round(KM.t*10)/10,h:Math.round(KM.hold*10)/10,b:KM.beute,r:KM.runde,l:KM.letzter,
+function kmStand(){return {t:"km",kz:KM.kz||8,an:KM.an?1:0,id:KM.id,ph:KM.ph,ti:Math.round(KM.t*10)/10,h:Math.round(KM.hold*10)/10,b:KM.beute,r:KM.runde,l:KM.letzter,
   z:KM.z.map(function(q){return [Math.round(q.x*10)/10,Math.round(q.z*10)/10,q.ok,q.art||""];})};}
 function kmAnAlle(){if(MPs&&mpHost)netSend(kmStand());}
 function kmNetz(m){if(mpHost)return;var war=KM.an,warPh=KM.ph,warId=KM.id;
-  KM.an=!!m.an;KM.id=m.id;KM.ph=m.ph;KM.t=m.ti;KM.hold=m.h;KM.beute=m.b;KM.runde=m.r;KM.letzter=m.l;
+  KM.an=!!m.an;KM.kz=m.kz||8;KM.id=m.id;KM.ph=m.ph;KM.t=m.ti;KM.hold=m.h;KM.beute=m.b;KM.runde=m.r;KM.letzter=m.l;
   KM.z=(m.z||[]).map(function(q){return {x:q[0],z:q[1],ok:q[2],art:q[3]};});
   if(KM.an&&(!war||warPh!==KM.ph||warId!==KM.id))kmZielGps();}
 function kmZielGps(){try{var me=spielerPos(),b=null,bd=1e9;KM.z.forEach(function(q){if(q.ok&&KM.id!=="platten"&&KM.id!=="ueberfall")return;var d=Math.hypot(q.x-me.x,q.z-me.z);if(d<bd){bd=d;b=q;}});
@@ -17697,11 +17709,11 @@ function kmTakt(dt){
       if(KM.t<=0){kmEnde(false,"⏱️ Zeit um in Runde "+KM.runde+".",120*(KM.runde-1));return;}}
     else if(KM.id==="ueberfall"){
       if(KM.ph===1){var b2=kmBesetzt(2.2);
-        if(b2===KM.z.length){KM.hold+=dt;if(KM.hold>=8){
+        if(b2===KM.z.length){KM.hold+=dt;if(KM.hold>=(KM.kz||8)){
           KM.ph=2;KM.hold=0;KM.beute=500+260*sp.length+Math.floor(Math.random()*300);
           var k0=KM.z[0],fp=kmPunkt(k0.x,k0.z,55,85,null,0)||kmPunkt(k0.x,k0.z,30,55,null,0)||{x:k0.x+20,z:k0.z};
           KM.z=[{x:fp.x,z:fp.z,ok:0,art:"f"}];KM.t=95;
-          try{setWanted(Math.max(wanted||0,2));if(MPs)netSend({t:"wanted",w:wanted});}catch(e){}
+          try{setWanted(Math.max(wanted||0,KM.maske?1:2));if(MPs)netSend({t:"wanted",w:wanted});}catch(e){}
           hint("🚨 Alarm! Beute "+KM.beute+" $. Alle zum Fluchtpunkt.");beep(880,.15,"square",.06);kmZielGps();}}
         else KM.hold=0;
         if(KM.t<=0){kmEnde(false,"🏪 Zu lange gezögert. Der Laden hat zugemacht.",0);return;}}
@@ -17715,7 +17727,7 @@ function kmTakt(dt){
     if(KM.id==="sammeln")tx+=KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" Kisten";
     else if(KM.id==="staffel")tx+=KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" Punkte"+((KM.letzter===meinSi()&&kmSpieler().length>1)?"  ·  jemand anderes ist dran":"");
     else if(KM.id==="platten")tx+="Runde "+KM.runde+" / 3  ·  "+KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" besetzt"+(KM.hold>0?"  ·  halten "+(2.5-KM.hold).toFixed(1)+" s":"");
-    else if(KM.id==="ueberfall")tx+=(KM.ph===1?(KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" Posten"+(KM.hold>0?"  ·  Kasse "+Math.ceil(8-KM.hold)+" s":"")):("Flucht  ·  "+KM.beute+" $"));
+    else if(KM.id==="ueberfall")tx+=(KM.ph===1?(KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" Posten"+(KM.hold>0?"  ·  Kasse "+Math.ceil((KM.kz||8)-KM.hold)+" s":"")):("Flucht  ·  "+KM.beute+" $"));
     if(hud.textContent!==tx)hud.textContent=tx;}}
 /* Ziele in der Welt: flacher Ring + hohe Lichtsaeule, damit man sie von weitem sieht. */
 function kmZeichnen(dt){
@@ -17873,7 +17885,7 @@ function _vdAufbau(){var L=[],G=[],ac=window.autoRec&&window.autoRec.mesh,me=sim
     if(w>14&&!(bb.min.y>=5&&w<=40))return;
     L.push(o);});
   _vdListe=L;_vdGross=G;}
-function _vdFrei(o){if(o._vdMat){var k=o.material;o.material=o._vdMat;o._vdMat=null;if(k&&k.dispose)k.dispose();}}
+function _vdFrei(o){if(o._vdMat){var k=o.material;o.material=o._vdMat;o._vdMat=null;if(Array.isArray(k))k.forEach(function(q){if(q&&q.dispose)q.dispose();});else if(k&&k.dispose)k.dispose();}}
 function _vdAlleFrei(){for(var i=0;i<_vdAktiv.length;i++)_vdFrei(_vdAktiv[i]);_vdAktiv=[];}
 function updVerdecker(){
   if(!running||buildMode||egoMode||window._vdAus){if(_vdAktiv.length)_vdAlleFrei();return;}
@@ -17909,7 +17921,11 @@ function updVerdecker(){
     var hs=_vdRay.intersectObjects(nah,false);for(var j=0;j<hs.length;j++)treffer[hs[j].object.id]=hs[j].object;}
   var bleibt=[];
   for(var k=0;k<_vdAktiv.length;k++){var ak=_vdAktiv[k];if(treffer[ak.id]){bleibt.push(ak);delete treffer[ak.id];}else _vdFrei(ak);}
-  for(var id in treffer){var o2=treffer[id];if(!o2._vdMat){o2._vdMat=o2.material;var m2=o2.material.clone();m2.transparent=true;m2.opacity=0.22;m2.depthWrite=false;o2.material=m2;}bleibt.push(o2);}
+  for(var id in treffer){var o2=treffer[id];if(!o2._vdMat){o2._vdMat=o2.material;
+      /* Ein Mesh kann MEHRERE Materialien tragen (Array): `.clone()` gibt es dort nicht —
+         gemessen als "o2.material.clone is not a function" im Vier-Spieler-Lauf. */
+      var _vdKl=function(m9){var m2=m9.clone();m2.transparent=true;m2.opacity=0.22;m2.depthWrite=false;return m2;};
+      o2.material=Array.isArray(o2.material)?o2.material.map(_vdKl):_vdKl(o2.material);}bleibt.push(o2);}
   _vdAktiv=bleibt;}
 
 var _eigenRing=null,_eigenRingDunkel=null,_eigenRingT=0;
@@ -18717,12 +18733,40 @@ document.getElementById("markthalleBtn").onclick=function(){ /* 🥕 Markthalle:
   hint(e9+" Ernten verkauft: +"+erloes+" $ (Marktpreis!)");
   sims.forEach(function(s8){simEmoji(s8,"🤑");});
   beep(700,.09,"triangle",.05);setTimeout(function(){beep(950,.12,"triangle",.06);},120);updHUD();};
-document.getElementById("shopBtn").onclick=function(){ /* 🛒 Einkauf: kostet Geld, hebt Laune, zaehlt fuer die Tagesmission */
-  if(geld<60){hint("Zu wenig Geld. 60 $ nötig.");return;}
-  geld-=60;geldSend();stats.einkaeufe=(stats.einkaeufe||0)+1;
-  sims.forEach(function(s9){s9.needs.spass=Math.min(100,(s9.needs.spass||100)+15);simEmoji(s9,"🛍️");});
-  hint("Eingekauft. Frische Snacks für alle. +Laune");
-  beep(680,.08,"triangle",.05);setTimeout(function(){beep(900,.1,"triangle",.05);},110);updHUD();};
+/* 🛒 LADEN: Sortiment statt eines einzigen Knopfs. Gekauft wird aus der gemeinsamen Kasse;
+   der Host bucht (auch fuer Gaeste, {t:"kauf"}), damit Geld und Vorrat nicht doppelt laufen.
+   Dietrich und Maske sind Verbrauchsware fuer den Koop-Einsatz «Ladenüberfall». */
+var WAREN=[
+ {id:"snack",n:"🥨 Snacks für alle",p:60,t:"Hebt die Laune im ganzen Haushalt."},
+ {id:"blumen",n:"💐 Blumenstrauss",p:120,t:"Ein Geschenk: +6 Liebe."},
+ {id:"dietrich",n:"🗝️ Dietrich-Set",p:250,t:"Beim nächsten Ladenüberfall ist die Kasse in 5 statt 8 Sekunden offen. Wird dabei verbraucht.",lager:1},
+ {id:"maske",n:"🎭 Maske",p:300,t:"Beim nächsten Ladenüberfall sucht euch die Polizei nur auf Stufe 1 statt 2. Wird dabei verbraucht.",lager:1}];
+function vorrat(id){return (stats.inv&&stats.inv[id])|0;}
+function vorratNimm(id){if(vorrat(id)>0){stats.inv[id]--;return true;}return false;}
+function kaufen(id,wer){
+  var w=null;WAREN.forEach(function(q){if(q.id===id)w=q;});if(!w)return false;
+  if(MPs&&!mpHost){netSend({t:"kauf",id:id});return true;}
+  var name=wer?(LOBBY.spieler[wer]||"Mitspieler"):null;
+  if(geld<w.p){var zw="Zu wenig Geld. "+w.p+" $ nötig.";if(wer&&MPs&&MPs.sendAn)MPs.sendAn(wer,{t:"kaufOk",ok:0,x:zw});else hint(zw);return false;}
+  geld-=w.p;geldSend();stats.einkaeufe=(stats.einkaeufe||0)+1;
+  if(w.lager){if(!stats.inv)stats.inv={};stats.inv[id]=vorrat(id)+1;}
+  if(id==="snack")sims.forEach(function(s9){s9.needs.spass=Math.min(100,(s9.needs.spass||100)+15);simEmoji(s9,"🛍️");});
+  if(id==="blumen"){liebe=Math.min(100,liebe+6);try{hearts(LADEN.x,LADEN.z);}catch(e){}}
+  var tx=(name?name+" hat gekauft: ":"Gekauft: ")+w.n+(w.lager?" (Vorrat "+vorrat(id)+")":"");
+  hint(tx);if(MPs)netSend({t:"kaufOk",ok:1,x:tx,inv:stats.inv||{}});
+  beep(680,.08,"triangle",.05);setTimeout(function(){beep(900,.1,"triangle",.05);},110);updHUD();ladenMenueNeu();return true;}
+function ladenMenueNeu(){if(document.getElementById("ladenMenue")){ladenMenue();ladenMenue();}}
+function ladenMenue(){
+  var alt=document.getElementById("ladenMenue");if(alt){alt.remove();return;}
+  var w=document.createElement("div");w.id="ladenMenue";w.className="km-dialog";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","Laden");
+  var k=document.createElement("div");k.className="karte";
+  k.innerHTML="<h2>🛒 Laden</h2><p>In der Kasse: "+Math.floor(geld)+" $."+(MPs?" Ihr zahlt aus der gemeinsamen Kasse.":"")+"</p>";
+  WAREN.forEach(function(d){var b=document.createElement("button");b.className="einsatz";b.type="button";b.dataset.ware=d.id;
+    b.innerHTML="<b>"+d.n+" · "+d.p+" $"+(d.lager?"  (Vorrat "+vorrat(d.id)+")":"")+"</b><span>"+d.t+"</span>";
+    if(geld<d.p)b.disabled=true;b.onclick=function(){kaufen(d.id,0);};k.appendChild(b);});
+  var z=document.createElement("button");z.className="zu";z.type="button";z.textContent="Schliessen";z.onclick=function(){w.remove();};k.appendChild(z);
+  w.appendChild(k);w.addEventListener("click",function(e){if(e.target===w)w.remove();});document.body.appendChild(w);}
+document.getElementById("shopBtn").onclick=ladenMenue;
 // ---- Mini-Game: Timing-Bar (3 Runden, Ergebnis 0..1) ----
 var MG={on:false,pos:0,dir:1,speed:1.6,round:0,scores:[],cb:null,raf:0};
 function mgDraw(){
