@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-14T12:31Z",
+ "zeit": "2026-12-15T16:02Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -78,13 +78,13 @@
   {
    "handle": "pc-komponenten",
    "woerter": 36,
-   "produkte": 546,
+   "produkte": 549,
    "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
   },
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 469,
+   "produkte": 470,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
@@ -94,21 +94,21 @@
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
   },
   {
+   "handle": "ersatzteile-zubehoer",
+   "woerter": 23,
+   "produkte": 193,
+   "pfad": "Elektronik > Ersatzteile & Zubehör"
+  },
+  {
    "handle": "gamepads-controller",
    "woerter": 17,
    "produkte": 193,
    "pfad": "Elektronik > Gaming & VR > Gamepads & Controller"
   },
   {
-   "handle": "ersatzteile-zubehoer",
-   "woerter": 23,
-   "produkte": 185,
-   "pfad": "Elektronik > Ersatzteile & Zubehör"
-  },
-  {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 178,
+   "produkte": 182,
    "pfad": "Elektronik > PC & Computer"
   },
   {
@@ -244,6 +244,12 @@
    "pfad": "Elektronik > Handy & Laden > Selfie, Stative & Foto"
   },
   {
+   "handle": "kalender-planer",
+   "woerter": 10,
+   "produkte": 28,
+   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
+  },
+  {
    "handle": "radios-audioplayer-diktiergeraete",
    "woerter": 14,
    "produkte": 27,
@@ -260,12 +266,6 @@
    "woerter": 6,
    "produkte": 26,
    "pfad": "Elektronik > Sicherheit & Überwachung > Schlösser & Safes"
-  },
-  {
-   "handle": "kalender-planer",
-   "woerter": 10,
-   "produkte": 25,
-   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
   },
   {
    "handle": "auto-diagnose-messgeraete",

@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-14T12:31Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-15T16:02Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -76,12 +76,12 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
 | 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
-| 546 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
-| 469 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 549 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
+| 470 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
 | 313 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
+| 193 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
-| 185 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
-| 178 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
+| 182 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
 | 149 | 10 | `aktentaschen-messenger` | Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags |
 | 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |
 | 109 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |
@@ -104,10 +104,10 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 29 | 7 | `smartwatch-zubehoer` | Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör |
 | 28 | 15 | `vr-brillen-zubehoer` | Elektronik > Gaming & VR > VR-Zubehör |
 | 28 | 15 | `selfie-stative-foto` | Elektronik > Handy & Laden > Selfie, Stative & Foto |
+| 28 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
 | 27 | 14 | `radios-audioplayer-diktiergeraete` | Elektronik > Kopfhörer & Audio > Radios & MP3-Player |
 | 26 | 23 | `starthilfe-batterie-wandler` | Auto & Motorrad > Auto-Elektronik & Laden > Starthilfe & Batterieladegeräte |
 | 26 | 6 | `schloesser-safes` | Elektronik > Sicherheit & Überwachung > Schlösser & Safes |
-| 25 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
 | 24 | 15 | `auto-diagnose-messgeraete` | Auto & Motorrad > Auto-Elektronik & Laden > Diagnose, Messgeräte & Anzeigen |
 | 24 | 14 | `streaming-hdmi-adapter` | Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI |
 | 24 | 11 | `messerschaerfer` | Küche > Küchengeräte > Messerschärfer |

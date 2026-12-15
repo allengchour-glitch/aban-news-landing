@@ -1,7 +1,6 @@
-# Google-Nachfrage-Lücke (automatisch, 2026-12-14 12:31 UTC)
+# Google-Nachfrage-Lücke (automatisch, 2026-12-15 16:01 UTC)
 
-Google-Landeseiten 180 T: 396. Neu bewertet: 1 — marke 1. CJ-Aufträge vorne eingereiht: 0.
+Google-Landeseiten 180 T: 397. Neu bewertet: 0 — . CJ-Aufträge vorne eingereiht: 0.
 
 | Seite | Sitz. | WK | Ergebnis | Suchbegriff / Grund |
 |---|---|---|---|---|
-| tunmate-rizinusol-382081 | 11 | 0 | marke | Herstellermarke — kein generischer Ersatz |
