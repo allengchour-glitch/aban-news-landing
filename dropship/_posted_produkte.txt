@@ -1022,3 +1022,11 @@ pid:15523939058049
 slug:hawaii-hemd-aus-eisseide-mit-blumenmuster
 pid:15523938533761
 slug:kurzarmhemd-mit-blumenmuster
+pid:15522693546369
+slug:japanisches-double-layer-baumwollgaze-langarms
+pid:15522692956545
+slug:besticktes-denim-hemd-fur-damen
+pid:15522645803393
+slug:loose-fit-langarmshirt-mit-digitaldruck
+pid:15522167816577
+slug:kariertes-oversize-hemd-im-retro-look

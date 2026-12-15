@@ -1101,57 +1101,85 @@
   "pin-20261219T1840": {
    "basis_utc": "2026-12-19T18:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "japanisches-double-layer-baumwollgaze-langarms",
+    "pid:15522693546369"
+   ],
    "letzter_versuch": "2026-12-15T22:30:57Z",
-   "mc_ids": [],
+   "mc_ids": [
+    470277942
+   ],
    "reserviert_um": "2026-12-15T22:30:57Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-19T18:40:00Z",
    "versuche": 1
   },
   "pin-20261219T2050": {
    "basis_utc": "2026-12-19T20:50:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:56:28Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:56:28Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "besticktes-denim-hemd-fur-damen",
+    "pid:15522692956545"
+   ],
+   "letzter_versuch": "2026-12-15T22:31:23Z",
+   "mc_ids": [
+    470278370
+   ],
+   "reserviert_um": "2026-12-15T22:31:23Z",
+   "status": "geplant",
    "termin_utc": "2026-12-19T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261220T1340": {
    "basis_utc": "2026-12-20T13:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:56:41Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:56:41Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "loose-fit-langarmshirt-mit-digitaldruck",
+    "pid:15522645803393"
+   ],
+   "letzter_versuch": "2026-12-15T22:31:48Z",
+   "mc_ids": [
+    470278834
+   ],
+   "reserviert_um": "2026-12-15T22:31:48Z",
+   "status": "geplant",
    "termin_utc": "2026-12-20T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261220T1610": {
    "basis_utc": "2026-12-20T16:10:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:56:54Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:56:54Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "kariertes-oversize-hemd-im-retro-look",
+    "pid:15522167816577"
+   ],
+   "letzter_versuch": "2026-12-15T22:32:15Z",
+   "mc_ids": [
+    470279700
+   ],
+   "reserviert_um": "2026-12-15T22:32:15Z",
+   "status": "geplant",
    "termin_utc": "2026-12-20T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261220T1840": {
    "basis_utc": "2026-12-20T18:40:00Z",
    "format": "pin",
    "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:57:07Z",
+   "letzter_versuch": "2026-12-15T22:33:06Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:57:07Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-15T22:33:06Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-20T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261220T2050": {
    "basis_utc": "2026-12-20T20:50:00Z",
@@ -2685,6 +2713,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-15T22:30:57Z",
+ "stand": "2026-12-15T22:33:06Z",
  "version": 1
 }
