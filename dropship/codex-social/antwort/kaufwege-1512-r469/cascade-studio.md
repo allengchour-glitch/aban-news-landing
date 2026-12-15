@@ -1,0 +1,68 @@
+# Cascade Modell 1 · Was im ersten Augenblick zu sehen ist
+
+15.12.2026 · Direkter Folgeauftrag nach R469. Ein [Schnittentwurf](cascade.md) für `luxe_cascade_creolen_20261122`, Variante 67870931517831. Keine Master-MP4. Die Aufnahmen A, B und C sowie die kommerziellen Schnitt- und Werberechte fehlen weiterhin.
+
+## Welche Idee wir übernehmen
+
+Acht Kurzbeiträge als Vorauswahl, drei davon mit vidIQ-Szenenanalyse. Hinzu kommen drei öffentliche Pinterest-Motive. Die folgenden Links führen zu den Originalbeiträgen. Fremde Bilder, Videos und Tonspuren sind im Entwurf nicht enthalten. Die Stichprobe erlaubt keine Aussage zur Ursache der Reichweite. Pin-Kennzahlen, Weiterleitungen und Verkäufe sind unbekannt.
+
+- [Missfav Jewelry](https://www.instagram.com/reel/DgVHIAZgbGN/) · Instagram · 8,0 s · Die Kamera bleibt beim Schliessen der Creole ganz nah. Ohne Text ist die Handlung unmittelbar sichtbar. Für uns beginnt der Film direkt am Schmuck.
+- [Blushe Jewellery](https://www.instagram.com/reel/DdZj-LST7dB/) · Instagram · 10,2 s · Der Wechsel zwischen ruhendem und bewegtem Schmuck macht die Länge sichtbar. Wir zeigen zuerst den Ring und dann das Paar in voller Höhe.
+- [@susiee07](https://www.tiktok.com/@susiee07/video/7693284998731877645) · TikTok · 8,9 s · Eine leichte Bewegung verändert den Reflex. Bei Cascade erzeugt die echte Kamerafahrt diesen Wechsel. Die goldfarbene Oberfläche soll ihre Kontur behalten.
+- [Mejuri](https://www.pinterest.com/pin/e1_AfqPShwUuPKztNqQzrX5chnvj0a32CRUVgfX0QtARKHey7SZtbaz/) · Pinterest · 2026 · Ein Finger lenkt den Blick auf den Tropfen. In unserer Makroaufnahme übernimmt die Lichtkante diese Aufgabe.
+- [Astrid & Miyu](https://www.pinterest.com/pin/e1_AfqPShyJCckHHuqCd9FyFezn11q014GDtGK5kCfJ0mrc7uK0usNW/) · Pinterest · 2024 · Die Blüte rahmt die Anhänger ein, überlagert aber einen Teil der Kontur. Bei Cascade bleiben beide Tropfen vor ruhigem Taupe frei.
+- [Astrid & Miyu](https://www.pinterest.com/pin/e1_AfqPShzYRmMA2T-sYaQABtOoxOBz1bq1ICD-ENS16lILGMThMVJW/) · Pinterest · 2022 · Drei kleine Produktansichten begleiten das Ohrfoto. Für die kleine Handyansicht wählen wir nur das Paar und eine lesbare Titelzeile.
+
+## Die Umsetzung beim Dreh
+
+Die Musikprobe verwendet ausschliesslich die im [Abendbericht](cascade.md) geprüfte Eigenproduktion, Quelle 10 bis vor 28 s. Am Akzent bei 3,75 s die Lichtkante am Ring halten. Bei 4,00 s von B auf A schneiden. Die Begleitung setzt bei 10 s ein. Die Kamera fährt jetzt seitlich. Bei 12,50 s soll der Reflex auf der Kugel stehen. Bei 15 s folgt die ruhige Paaransicht bis zum Ende bei 18 s. Keine Stimme. Den zweiten Einstieg «Ein Paar. Drei Formen.» als Alternative zurückstellen.
+
+In der lokalen HTML-Drehprobe die fertigen Standbilder 119 und 120 bei 30 fps ab Bild 0 vergleichen. In beiden auf den unteren Ring der linken Creole tippen. Die angezeigte Korrektur bezieht sich auf das Paarbild und 1080 × 1920. Gemeinsame Zielposition x420/y970. Im Paarbild für die Schrift oben und unten den Bereich zwischen y556 und y1256 einhalten. Der Vergleich erfolgte bisher mit Testkoordinaten. Er ersetzt keine Bildabnahme.
+
+## Ein offener Vergleich
+
+Am 11.12. waren es auf Instagram beim Adapter 5,58 von 10 Sekunden mittlere Sehdauer und eine Speicherung, bei der Uhr 2,57 von 8 Sekunden. Unterschiedliche Motive und Längen. Für Cascade nur die erste Zeile «Siehst du den Ring?» als Änderung untersuchen. Bei gleicher Laufzeit und gleichem Alter mit Schmuck-Reels vergleichen, frühestens am 19.12. und 72 Stunden nach bestätigter Veröffentlichung im Tagesabruf. Speicherungen, Teilungen, neue Follows und Klicks je 1’000 belegte Impressionen nur bei positivem Nenner. Fehlende Werte bleiben offen.
+
+## Texte und Zieladressen zur Prüfung
+
+### Instagram
+
+Siehst du den Ring? Behalte die linke Creole im Blick. Findest du ihn nach dem Schnitt wieder? Folge LuxeStyle für Schmuckdetails, die man auf den ersten Blick übersieht.
+
+Auf luxestyle.ch nach «Creolen Cascade» suchen und Modell 1 wählen. Messlink nur als geprüftes Profilziel verwenden. [Ziel](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=instagram&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=instagram_cascade_modell1)
+
+### TikTok
+
+Vier Sekunden Zeit. Finde den kleinen Ring zwischen Kugel und Tropfen. Dann schau, wo er beim Schnitt bleibt. Cascade, Modell 1 auf luxestyle.ch.
+
+Keine klickbare Produktadresse im Text versprechen. Profilziel vorab bestätigen. [Ziel](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=tiktok&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=tiktok_cascade_modell1)
+
+### YouTube Shorts
+
+Creolen Cascade im Detail | Wohin wandert der Lichtreflex?
+
+Titelentwurf. Erst nach Klärung der Zielgruppe verwenden. Das Messziel gehört in einen geprüften Profilpfad. [Ziel](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=youtube&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=youtube_cascade_modell1)
+
+### Facebook
+
+Auf dem ersten Bild siehst du nur ein Stück der linken Creole. Nach vier Sekunden kommt das ganze Paar ins Bild. Schau auf den kleinen Ring direkt unter der Kugel. Cascade Modell 1 ansehen.
+
+Den geprüften Produktlink zum Modell direkt anhängen. [Ziel](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=facebook&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=facebook_cascade_modell1)
+
+### Threads
+
+Bei welcher Form bleibt dein Blick zuerst hängen, bei der Kugel oder beim Tropfen? Dazwischen sitzt das kleinste Detail von Cascade.
+
+Produktlink ergänzen, wenn er für diesen Kanal freigegeben ist. [Ziel](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=threads&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=threads_cascade_modell1)
+
+### Pinterest
+
+Goldfarbene Creolen mit Kugel und Tropfen | Cascade Modell 1. Speichere die Paaransicht für deinen Schmuckvergleich. In der Nahaufnahme siehst du, wie Kugel und Tropfen verbunden sind.
+
+Schmuck & Accessoires · 1111333714239531707. Vor Verwendung Board, Rechte und frühere Pins neu prüfen. Das Bild muss Modell 1 zeigen. [Ziel](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931517831&utm_source=pinterest&utm_medium=organic_social&utm_campaign=cascade_master_18s&utm_content=pinterest_cascade_modell1)
+
+## Pinterest-Preise im Arbeitszweig
+
+Zum [Variantenbefund](pin.md) vom Abend prüft der Helfer in `automation/lib/pin_preis.mjs` Währung und Preisspanne in ganzen Rappen. Die Textzeile beim Shirt lautet «ab CHF 21.90». Bei gleichem Preis entfällt «ab». Vor der Übergabe sperren Preiswechsel, fehlende Kaufbarkeit zum Einstiegspreis und nicht vollständig gelesene Varianten den Pin. Ein veralteter Bildpreis schliesst die entsprechende 2:3-Fassung aus. Die Zuordnung von Farbe, Bild und Zielvariante bleibt separat zu belegen. Der vorhandene Pin mit dem beigen Shirt bleibt unverändert.
+
+74 lokale Preisprüfungen und 70 isolierte Prüfungen der Reservierungen und Zählung bestanden. 22 Preiszeilen des Bildverzeichnisses gegen die Formatierung geprüft. Die zwölf Shopify-Varianten aus der zweiten Abfrage R469 ergeben den erwarteten Einstiegspreis. Keine Ausführung des produktiven Versandwegs, keine Änderung an Freigaben oder Terminen.

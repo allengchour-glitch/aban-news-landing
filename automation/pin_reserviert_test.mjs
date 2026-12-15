@@ -54,7 +54,7 @@ const csv = rows => serialisieren([KOPF, ...rows]);
 const produkt = (handle, id) => ({
   id: `gid://shopify/Product/${id}`, handle, title: handle.replace(/-\d+$/, '').replace(/-/g, ' '), productType: 'Test', tags: ['hype-jetzt'], status: 'ACTIVE',
   onlineStoreUrl: `https://luxestyle.ch/products/${handle}`, descriptionHtml: '<p>Beschreibung.</p>', publishedOnPublication: true,
-  priceRangeV2: { minVariantPrice: { amount: '29.90' }, maxVariantPrice: { amount: '29.90' } },
+  priceRangeV2: { minVariantPrice: { amount: '29.90', currencyCode: 'CHF' }, maxVariantPrice: { amount: '29.90', currencyCode: 'CHF' } },
   images: { nodes: [1, 2].map(i => ({ url: `https://cdn.example/${handle}-${i}.jpg`, width: 1200, height: 1200 })) },
 });
 // Jede Schutzbedingung des Posters hat EINEN eigenen Handle (so zeigt eine Mutation genau, welche Bedingung fehlt).
@@ -119,7 +119,7 @@ function laufeRoh(poster, { csvText, nodes = knoten(), env = {}, ohnePatch = fal
     }
     fs.writeFileSync(path.join(d, 'automation', 'metricool_pinterest_pin.mjs'), quelle);
     fs.copyFileSync(path.join(HIER, 'post_guard.mjs'), path.join(d, 'automation', 'post_guard.mjs'));
-    for (const f of ['publish_at.mjs', 'queue_csv.mjs']) fs.copyFileSync(path.join(HIER, 'lib', f), path.join(d, 'automation', 'lib', f));
+    for (const f of ['publish_at.mjs', 'queue_csv.mjs', 'kanal_sperren.mjs', 'pin_preis.mjs']) fs.copyFileSync(path.join(HIER, 'lib', f), path.join(d, 'automation', 'lib', f));
     if (csvText !== null) fs.writeFileSync(path.join(d, 'automation', 'reels_seed.csv'), csvText);
     for (const [rel, inhalt] of Object.entries(dateien)) { fs.mkdirSync(path.dirname(path.join(d, rel)), { recursive: true }); fs.writeFileSync(path.join(d, rel), inhalt); }
     const koeder = {};

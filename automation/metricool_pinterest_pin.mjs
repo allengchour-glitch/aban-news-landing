@@ -33,6 +33,7 @@
  *    POST /v2/scheduler/boards/pinterest).
  */
 import fs from 'node:fs';
+import { pinPreis, pinPreisBestaetigt, pinBildpreis, pinGeldImText } from './lib/pin_preis.mjs';
 import { sperrTags } from './lib/kanal_sperren.mjs';
 import { publishAt } from './lib/publish_at.mjs';
 import crypto from 'node:crypto';
@@ -274,8 +275,7 @@ async function pinFassung(k) {
   const roh = { url: k.bild.url, art: 'Rohbild' };
   const m = pinIndex.get(`${k.handle}\tpin`);
   if (!m) return { ...roh, grund: 'keine 2:3-Fassung im Manifest' };
-  const min = parseFloat(k.priceRangeV2.minVariantPrice.amount).toFixed(2), max = parseFloat(k.priceRangeV2.maxVariantPrice.amount).toFixed(2);
-  if (m.preis_min !== min || m.preis_max !== max) return { ...roh, grund: `Preis im Bild ${m.preis_text} ≠ Shop ${min}/${max} → neu rendern` };
+  if (!pinBildpreis(k.pinPreis, m)) return { ...roh, grund: `Preis im Bild ${m.preis_text} ≠ Shop ${k.pinPreis.min}/${k.pinPreis.max} → neu rendern` };
   if ((m.hauptbild || m.bild) !== k.bild.url.split('?')[0]) return { ...roh, grund: 'Hauptbild seit dem Rendern getauscht → neu rendern' };
   const url = `${RAW_PINS}${m.datei}?v=${m.sha1}`;
   try {
@@ -301,6 +301,8 @@ function pinTagGrund(p, quelle) {
 // Nach der Normalisierung unter dem bestehenden Lock. Keine Freigabe aus der alten Kandidatenliste.
 async function pinPlanen(k, body) {
   const d = await gql(`query($id:ID!,$pub:ID!){ product(id:$id){ id handle title tags status onlineStoreUrl
+    priceRangeV2{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount currencyCode } }
+    variants(first:50){ pageInfo{ hasNextPage } nodes{ id price availableForSale } }
     publishedOnPublication(publicationId:$pub) } }`, { id: k.id, pub: PINTEREST_PUB });
   const p = d.data.product;
   if (!p || p.id !== k.id || p.handle !== k.handle || p.title !== k.title || p.status !== 'ACTIVE'
@@ -308,6 +310,7 @@ async function pinPlanen(k, body) {
     throw new Error('Pin gestoppt, Produkt oder Kanal nicht mehr bestätigt');
   const grund = pinTagGrund(p, k.quelle);
   if (grund) throw new Error('Pin gestoppt, ' + grund);
+  if (!pinPreisBestaetigt(k.pinPreis, p)) throw new Error('Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt');
   return mc('/v2/scheduler/posts', { method: 'POST', body: JSON.stringify(body) });
 }
 
@@ -317,15 +320,16 @@ const ZIEL = NUR_LISTE || 25;   // 23.09.: 5 · 12.10.2026: 25 — am 11.10. leh
 for (const quelle of QUELLEN) {
   const d = await gql(`query($h:String!,$p:ID!){ collectionByHandle(handle:$h){ products(first:100, sortKey:BEST_SELLING){ nodes{
     id handle title productType tags status onlineStoreUrl descriptionHtml publishedOnPublication(publicationId:$p)
-    priceRangeV2{ minVariantPrice{ amount } maxVariantPrice{ amount } } images(first:2){ nodes{ url width height } } } } } }`, { h: quelle, p: PINTEREST_PUB });
+    priceRangeV2{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount currencyCode } } images(first:2){ nodes{ url width height } } } } } }`, { h: quelle, p: PINTEREST_PUB });
   const ns = d.data.collectionByHandle?.products?.nodes || [];
   for (const p of ns) {
     const tagGrund = pinTagGrund(p, quelle);
+    const spanne = pinPreis(p.priceRangeV2);
     const bild = p.images.nodes[0];
     const grund = p.status !== 'ACTIVE' ? 'nicht aktiv' : !p.onlineStoreUrl ? 'nicht im Onlineshop' : !p.publishedOnPublication ? 'nicht im Pinterest-Kanal'
-      : p.images.nodes.length < 2 ? '<2 Bilder' : parseFloat(p.priceRangeV2.minVariantPrice.amount) < 19 ? 'unter CHF 19'
+      : p.images.nodes.length < 2 ? '<2 Bilder' : !spanne ? 'CHF-Preis unklar' : spanne.von < 1900 ? 'unter CHF 19'
       : tagGrund ? tagGrund : istKostuemTitel(p.title) ? 'Kostüm im Titel'
-      : HEIL.test(p.title) ? 'Heilwort im Titel'
+      : pinGeldImText(p.title) ? 'Preisangabe im Titel' : HEIL.test(p.title) ? 'Heilwort im Titel'
       : LIZENZ_FIGUR.test(p.title) ? 'Lizenzfigur im Titel'
       : gepinnt.has(p.handle) ? 'schon gepinnt' : karussellHandles.has(p.handle) ? 'schon als Karussell beworben' : postSeen(bild.url) ? 'Bild schon gepostet'
       : (produktGepostet('', p.handle) || produktGepostet('', 'x-' + String(p.id).split('/').pop())) ? 'Ware schon in einem anderen Kanal beworben (Produkt-Ledger)'   // Hausregel «gleiches Produkt nie zweimal, auch nicht plattformübergreifend» (Prüfung 19.10.: drei Waren liefen als Reel UND als Pin)
@@ -333,7 +337,7 @@ for (const quelle of QUELLEN) {
       : reelBelegt(p.handle, String(p.id).split('/').pop()) ? 'Ware als Reel/Short vorgemerkt oder gepostet (reels_seed.csv)'   // 08.12. C2: gebautes, noch nicht gepostetes Reel (ready) sieht produktGepostet nicht
       : bildtextAlle.has(p.handle) ? 'Lieferantentext in allen Bildern (OCR, _uebersprungen.tsv)'
       : kandidaten.some(k => k.handle === p.handle) ? 'doppelt in Quellen' : '';
-    if (!grund) { kandidaten.push({ ...p, bild, quelle }); if (kandidaten.length >= ZIEL) break; }
+    if (!grund) { kandidaten.push({ ...p, bild, quelle, pinPreis: spanne }); if (kandidaten.length >= ZIEL) break; }
     else { const k = `${quelle}: ${grund}`; abgelehnt.set(k, (abgelehnt.get(k) || 0) + 1); }
   }
   if (kandidaten.length >= ZIEL) break;
@@ -349,7 +353,7 @@ for (const k of kandidaten) {   // 23.09. 22:58: Text-Hauptbild nie als Rohbild 
   if (f.art === 'Rohbild' && textImBild(k.bild.url)) { log(`   ⛔ ${k.handle}: Hauptbild trägt Lieferantentext (OCR ${bildtext.get(k.bild.url.split('?')[0])} Wörter), 2:3-Fassung nicht nutzbar (${f.grund}) → übersprungen`); continue; }
   // 28.09.2026 Gemini-Vision-Jury («jede post ein meisterwerk»): Pin-Bild + Titel/Preis wie eine Kundin ansehen.
   // Urteile liegen im Cache (dropship/_gemini_jury.tsv) — ein abgelehntes Bild kostet beim naechsten Lauf nichts.
-  { const j = juryPruefen(f.url, `${k.title}\nCHF ${parseFloat(k.priceRangeV2.minVariantPrice.amount).toFixed(2)}`, 'bild');
+  { const j = juryPruefen(f.url, `${k.title}\n${k.pinPreis.text}`, 'bild');
     if (j.status !== 0) { log(`   ⛔ ${k.handle}: Gemini-Jury ${j.status === 4 ? '' : 'ohne Urteil '}${j.info} → übersprungen`); continue; }
     log(`   ✅ Gemini-Jury: ${j.info}`); }
   kandidat = k; fassung = f; break;
@@ -382,8 +386,8 @@ const boards = DRY && !TOKEN ? [] : (await mc('/v2/scheduler/boards/pinterest?br
 const board = boards.find(b => b.name === boardName)
   || (streetwear ? boards.find(b => b.name === (/damen|frauen|women/i.test(suchtext) ? 'Sommerkleider & Damenmode 2026' : 'Herrenmode Schweiz')) : null)
   || boards.find(b => b.name === 'Geschenkideen Schweiz');
-const preis = `CHF ${parseFloat(kandidat.priceRangeV2.minVariantPrice.amount).toFixed(2)}`;
-const saetze = text(kandidat.descriptionHtml).split(/(?<=[.!?])\s+/).filter(s => s.length > 25 && !HEIL.test(s) && !/vergriffen|Sommer 2026|Premium-Liebling/i.test(s)
+const preis = kandidat.pinPreis.text;
+const saetze = text(kandidat.descriptionHtml).split(/(?<=[.!?])\s+/).filter(s => s.length > 25 && !pinGeldImText(s) && !HEIL.test(s) && !/vergriffen|Sommer 2026|Premium-Liebling/i.test(s)
   && !/Warum bei LuxeStyle|Details\s*Marke|hochwertige Qualit|Schweizer Support|info@luxestyle|\?\s*$/i.test(s));   // 18.10.: Fortura-Vorlagenmüll («…Warum bei LuxeStyle kaufen?») stand in 9 von 19 geplanten Pins
 const beschreibung = `${(saetze.slice(0, 2).join(' ') || kandidat.title).slice(0, 330)}\n\n${preis} · Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · Kleiner Schweizer Shop 🇨🇭`.slice(0, 480);
 // 30.09.2026 Betreiber «immer sie markieren und auch andere orte»: Model-Material nur mit @tatjanalarsinamoira (post_guard.modelSperre) — beim Pin steht sie im Text

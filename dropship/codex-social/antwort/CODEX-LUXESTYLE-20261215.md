@@ -71,3 +71,7 @@ Shopify 94368563585, luxestyle.ch, CHF und Metricool 6227837, Europe/Zurich mit 
 3. Cascade bei Materialeingang mit der Schnittliste prüfen. Die offenen Termine ausschliesslich mit freigegebenen Originalen und verlässlichem Kanalbeleg schliessen.
 
 Tagesberichte und Kaufziel aus R467 übernommen. Keine zusätzliche Bestellabfrage für das erreichte Ziel. Keine Anzeigen-, DNS-, Flow-, Feed-, Theme- oder Budgetänderung.
+
+## Nachtrag zum Abend · Vergleich mit anderen Schmuckbeiträgen
+
+[Sechs Referenzen und Schnittprobe für Cascade](kaufwege-1512-r469/cascade-studio.md). Die Frage zum Verbindungsring bleibt der einzige geplante Test. Der Pinterest-Helfer enthält im Arbeitszweig die geprüfte Korrektur für unterschiedliche Variantenpreise. Kein produktiver Einsatz bestätigt. Bestehende Pins, Musikvorgabe, Sperrfrist und Kalender unverändert.
