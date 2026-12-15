@@ -2919,3 +2919,12 @@ gid://shopify/Product/15508422099329	ok	Flüssig-Blush – Matt & Seidig
 gid://shopify/Product/15509385019777	ok	Magnetisches Silikon-Etui mit Ständer
 gid://shopify/Product/15509394030977	ok	Flüssiger Body & Face Highlighter
 gid://shopify/Product/15509394686337	ok	CAKAILA 8er-Set Flüssig-Eyeliner
+gid://shopify/Product/16805470011783	ok	Xiangsi Holz Magnetischer Messerhalter 4-seitig
+gid://shopify/Product/15495188971905	nicht-versendbar	Vollschutzmaske gegen Staub und Gas
+gid://shopify/Product/16803800678791	ok	Gold Magnet Maske
+gid://shopify/Product/15510929310081	ok	Rubin-Doppelseitiger Öl-Wetzstein
+gid://shopify/Product/15517783884161	nicht-versendbar	Kreuzförmiger Magnet für Cat-Eye-Nagellack
+gid://shopify/Product/15522116993409	ok	Magnetisches 2-in-1 Wireless-Ladegerät
+gid://shopify/Product/15523129196929	ok	Magnetisches Silikon-Armband für Smartwatches
+gid://shopify/Product/15523180118401	ok	Monochromer matter flüssiger Lidschatten
+gid://shopify/Product/15523850846593	ok	Tattoo-Hautreinigungs-Flüssigkeit Grünalgen
