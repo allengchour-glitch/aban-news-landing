@@ -351,7 +351,7 @@ const View=(()=>{
     }
     ctx.restore()
   }
-  function fighter(f,t){
+  function fighter(f,t,injury){
     if(f.dismembered||f.death>1.5)return;
     const {x,y,color:c}=f;
     ctx.save();
@@ -376,7 +376,7 @@ const View=(()=>{
       ctx.save();ctx.globalAlpha=.54;ctx.translate(sign*85,-9+sin(t*9)*5);drawFighter(ctx,f,t+sign*.1,true);ctx.restore()
     }
     if(f.boss){ctx.save();ctx.translate(x,y);ctx.scale(1.27,1.27);ctx.translate(-x,-y)}
-    drawFighter(ctx,f,t);
+    drawFighter(ctx,f,t,false,injury);
     if(f.boss){ctx.restore();if(f.armor){round(x,y-65,78,"#ffc132",3)}}
     if(f.frozen){
       poly('#9afcff80',x-45,y,x-38,y-98,x,y-136,x+32,y-95,x+47,y);
@@ -622,7 +622,8 @@ const View=(()=>{
       if(detail>=2&&e.life<(detail===3?.10:.06))continue;
       ctx.globalAlpha=e.life*2.25;drawFighter(ctx,e.f,t-e.life,true);ctx.globalAlpha=1;
     }
-    for(const f of game.units)fighter(f,t);
+    const breaks=game.options.blood&&game.options.fractures!==false?game.fractures:null;
+    for(const f of game.units)fighter(f,t,breaks?.length?breaks.find(e=>e.i===f.i):null);
     for(const s of game.shots)shot(s,t);
     if(game.options.blood&&game.ink)InkFX.draw(ctx,game,true,detail);
     frontEffects(game,t);
@@ -631,6 +632,10 @@ const View=(()=>{
     if(!prefs.low){
       if(game.dark>.12||game.light>.07)impactLines(Math.max(game.light*3,game.dark),t,game.callout?.f.color);
       if(game.light){ctx.globalAlpha=game.light;box(0,0,1280,720,'#fff');ctx.globalAlpha=1}
+    }
+    if(breaks?.length&&!game.callout){
+      const e=breaks.find(b=>b.focus);
+      if(e)FractureFX.closeup(ctx,e,detail)
     }
     hud(game);
     if(game.callout)cutin(game.callout);

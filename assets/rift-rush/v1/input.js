@@ -218,7 +218,7 @@ function startFight(){
   const options={
     tab:cfg.tab,mode:cfg.mode,arc,dummy:cfg.dummy,stage:cfg.stage<0?Math.floor(Math.random()*stages.length):cfg.stage,
     time:cfg.tab===2?0:cfg.tab===1?180:cfg.time,hp:cfg.tab?850:cfg.hp,rounds:cfg.tab?1:cfg.rounds,
-    power:cfg.tab?0:cfg.power,breakable:cfg.tab?true:cfg.breakable,speed:cfg.tab?1:cfg.speed,smooth:prefs.smooth,chaos:prefs.chaos,low:prefs.low,blood:prefs.blood,numbers:prefs.numbers,
+    power:cfg.tab?0:cfg.power,breakable:cfg.tab?true:cfg.breakable,speed:cfg.tab?1:cfg.speed,smooth:prefs.smooth,chaos:prefs.chaos,low:prefs.low,blood:prefs.blood,fractures:prefs.fractures,numbers:prefs.numbers,
     slots:cfg.slots.slice(0,numPlayers()).map((s,i)=>({
       ...s,keys:getKeys(s.device),tag:tag(i),tint:seatColor(i),profile:human(i)?playerNames[i]:'',
       display:tag(i)+' · '+(human(i)&&playerNames[i]||roster[s.hero].name)

@@ -447,7 +447,7 @@ const fighterRig = (() => {
       elapsed,span,from};
   }
 
-  function render(ctx,f,t=0,ghost,headOnly=false) {
+  function render(ctx,f,t=0,ghost,headOnly=false,injury) {
     const id=f.hero.id || f.hero.name.toLowerCase();
     const pose=f.pose || 'idle', p=poseProgress(f,pose,t);
     const boosted=f.boost>0, flashed=!ghost&&f.flash>0;
@@ -462,7 +462,9 @@ const fighterRig = (() => {
     const large = id==='onyx'||id==='thor'||id==='daichi';
     const scale = large ? 1.06 : id==='mika' ? .96 : 1;
     const legWidth=large?10.5:id==='mika'?8.8:8.3,armWidth=large?9.6:7.45;
-    const [hx,hy,lean,tilt,fx,fy,bx,by,ax,ay,cx,cy]=rig?.body??posture(f,t,id,p,pose);
+    const body=rig?.body??posture(f,t,id,p,pose);
+    const scan=injury&&pose==='hurt'&&injury.age<.34;
+    const [hx,hy,lean,tilt,fx,fy,bx,by,ax,ay,cx,cy]=scan?FractureFX.recoil(body,injury):body;
     const hip=[hx,hy], shoulder=[hx+sin(lean)*26,hy-cos(lean)*26];
     const [sx,sy]=shoulder;
     const headX=sx+sin(.55*lean+.45*tilt)*17, headY=sy-cos(.55*lean+.45*tilt)*17;
@@ -1458,6 +1460,11 @@ const fighterRig = (() => {
     chest();
     portrait();
     arm([cx,cy],true);
+    if(scan){
+      const hand=[cx,cy],foot=[fx,fy],anchor=[sx-3,sy+2];
+      FractureFX.skeleton(ctx,injury,hip,shoulder,[headX,headY],tilt,
+        kneeAt(foot),foot,elbowAt(anchor,hand,true),hand)
+    }
     if(pose==='guard') {
       const k=sin(t*14)*2;
       glow(30,-55,24);
@@ -1468,8 +1475,8 @@ const fighterRig = (() => {
   }
   return {render,step};
 })();
-function drawFighter(ctx,f,t,ghost=false) {
-  fighterRig.render(ctx,f,t,ghost);
+function drawFighter(ctx,f,t,ghost=false,injury) {
+  fighterRig.render(ctx,f,t,ghost,false,injury);
 }
 function drawFighterHead(ctx,hero,t) {
   fighterRig.render(ctx,{hero,pose:'idle',ground:true},t,false,true);

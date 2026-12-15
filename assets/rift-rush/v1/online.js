@@ -224,7 +224,7 @@ const Room=(()=>{
     resetInputs();frameNo=0;buffer=[];received=0;
     Replay.reset();FramePacer.reset();
     enterBattle({...rules,tab:0,mode:players.length-2,arc:0,seed,online:true,localSeat:me,
-      low:prefs.low,numbers:prefs.numbers,blood:prefs.blood,
+      low:prefs.low,numbers:prefs.numbers,blood:prefs.blood,fractures:prefs.fractures,
       slots:players.map((p,i)=>({
         profile:p.name,hero:p.hero,device:i,level:1,tag:'P'+(i+1),tint:slotColors[i],
         display:'P'+(i+1)+' · '+p.name,keys:getKeys(seat(0).device)

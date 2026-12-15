@@ -52,7 +52,7 @@ class Fight{
     this.count=2.4;
     this.time=this.options.time||Infinity;
     this.elapsed=this.stop=this.shake=this.light=this.dark=0;
-    this.links=[null,null];this.attempts=new Set();this.ink=null;this.fx=[];this.shots=[];this.events=[];this.ghosts=[];this.callout=null;
+    this.links=[null,null];this.attempts=new Set();this.ink=null;this.fractures=[];this.fx=[];this.shots=[];this.events=[];this.ghosts=[];this.callout=null;
     this.platforms=Stage.layout(this.stage);
     this.units=this.roster.map((seat,i)=>{
       const n=this.roster.length,x=this.raid?[160,320,480,1000][i]:([[],[],[325,955],[190,640,1090],[154,424,856,1126]])[n][i];
@@ -129,6 +129,42 @@ class Fight{
       }
     }
   }
+  // Rein lokale Trefferbilder. Weder die Zufallsfolge des Raums noch die
+  // Trefferpausen, Bewegungen oder Lebenspunkte hängen von dieser Option ab.
+  fracture(g,part,dir,kind,priority){
+    if(!this.options.blood||this.options.fractures===false)return;
+    const previous=this.fractures.findIndex(e=>e.i===g.i);
+    const ko=kind==='shatter';
+    if(previous>=0){
+      const old=this.fractures[previous];
+      if(!ko&&(old.ko||old.age<(kind==='crunch'?.12:priority>old.priority?.21:.49)))return;
+      this.fractures.splice(previous,1)
+    }
+    // Maximal eine Nahaufnahme zur selben Zeit. Die anderen Treffer bleiben
+    // am jeweiligen Kämpfer sichtbar, auch bei vier gleichzeitigen Novas.
+    const focus=this.fractures.find(e=>e.focus);
+    const show=!focus||priority>focus.priority||focus.age>.42;
+    if(focus&&show)focus.focus=false;
+    // Die freie Seite einmal beim Einschlag wählen. So bleibt die Tafel
+    // beim Hochwerfen und selbst bei einem Kamerawechsel an ihrem Platz.
+    let panelX=640,best=Infinity;
+    if(show)for(const x of [303,640,977]){
+      let cost=0;
+      for(const unit of this.units){
+        if(!unit.hp&&unit!==g)continue;
+        const dx=Math.abs(640+(unit.x-this.cameraX)*this.zoom-x);
+        const dy=Math.abs(360+(unit.y-58-this.cameraY)*this.zoom-270);
+        const gap=Math.max(0,1-dx/435);
+        cost+=gap*(unit===g?4:1)*(1+Math.max(0,2-dy/125))
+      }
+      if(cost<best){best=cost;panelX=x}
+    }
+    this.fractures.push({i:g.i,part,dir,ko,priority,focus:show,age:0,panelX,
+      size:(this.units.length>2?.84:1)*(ko?1.19:1),
+      duration:ko?.79:kind==='crunch'?.45:.55,
+      tint:g.seat.tint||g.color,seed:g.i*67+Math.floor(this.t*120)});
+    AudioFX.play(kind)
+  }
   hit(f,g,dmg,kx,ky,opts={}){
     if(g.hp<=0||g.inv>0||f.team===g.team)return false;
     const dir=opts.dir||Math.sign(g.x-f.x)||f.dir;
@@ -164,7 +200,12 @@ class Fight{
     const crush=this.options.chaos&&(ko||opts.crusher||hard&&(damage>=29||ultimate&&damage>=20||f.combo>=5&&f.chain>0));
     if(this.options.blood){
       InkFX.hit(this,f,g,damage,dir,hard,ultimate,ko);
-      if(crush)InkFX.crush(this,g,dir,ko)
+      if(crush)InkFX.crush(this,g,dir,ko);
+      if(ko||hard&&!g.armor&&!g.action?.super&&!opts.freeze){
+        const part=ko&&ultimate?'skull':opts.crusher||ultimate?'ribs':
+          ky>=700?'leg':opts.launch||ky<-620?'skull':kx>=450?'arm':'ribs';
+        this.fracture(g,part,dir,ko?'shatter':'fracture',ko?4:crush||ultimate?2:1)
+      }
     }
     if(crush){
       this.effect('recoil',g.x,g.y-49,f.color,ko?.79:.42,{dir,ko});
@@ -551,6 +592,7 @@ class Fight{
       this.effect('comic',f.x,f.y-110,'#56fff5',.55,{dir:d,text:'NOPE!'});
       this.rumble(4,.023);AudioFX.play('counter');return
     }
+    this.fracture(f,ground?'leg':'arm',d,'crunch',3);
     f.stun=.31;
     f.bowling={source,dir:d,until:this.t+.3};
     this.effect('comic',f.x,f.y-121,'#ffda26',.59,{dir:d,text:ground?'KRACH!':'BOING!'});
@@ -982,6 +1024,11 @@ class Fight{
   step(dt,read){
     if(this.phase==='done')return;
     if(this.phase==='play')for(const f of this.units)if(f.device>=0)this.collect(f,read(f.device),dt);
+    // Die Nahaufnahme läuft auch während des kurzen Trefferstopps.
+    for(let i=this.fractures.length-1;i>=0;i--){
+      const e=this.fractures[i];
+      if(!this.options.blood||this.options.fractures===false||(e.age+=dt)>=e.duration)this.fractures.splice(i,1)
+    }
     if(this.stop>0){this.stop-=dt;return}
     this.t+=dt;
     if(this.options.blood)InkFX.step(this,dt);
