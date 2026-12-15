@@ -5344,5 +5344,7 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg · R475 | Farbangaben für Cascade in DE und FR live korrigiert und vier französische Bildtexte ergänzt. | Beide Modelle je CHF 26.90. Vier Links und beide Wechsel je Sprache bei 390 × 844 geprüft. Zwei DE-Bildtexte für Modell 2 warten auf ein Ja. |
 | Handy · R475 | Kompaktere Galerie in DE und FR lokal geprüft. | Bei 390 Pixeln Breite 303 Pixel weniger Leerraum. Kein Theme geändert. |
 | Cascade · R475 | Schnittprojekt mit 44 Marken und drei Texteinblendungen erstellt. Suchhinweis in DE und FR überprüft. | Textzeiten über 540 Bildpositionen getestet. Originale und Rechte fehlen. Kein fertiger Film. |
+| Cascade · R476 | Zwei DE-Bildtexte für Modell 2 nach Freigabe auf silberfarben korrigiert. Vier Links und Bildtext-Helfer geprüft. | Öffentlich bestätigt. FR unverändert. CHF 26.90 je Modell. |
+| Handy · R476 | CSS-Entwurf für kleine Displays verfeinert und Prüfbericht gespeichert. | In DE und FR bei 320 × 568 alle vier Bildtasten erreichbar. Live-Theme unverändert. Echte Geräte und Videowiedergabe offen. |
 
 [LUXESTYLE_R469_ABEND_20261215]

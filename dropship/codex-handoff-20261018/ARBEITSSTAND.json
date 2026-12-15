@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 475,
-  "updatedAt": "2026-12-15T22:18:41Z",
+  "revision": 476,
+  "updatedAt": "2026-12-15T22:26:36Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92750,5 +92750,28 @@
     "next": "Zwei deutsche Bildtexte bei Modell 2 nennen noch Gold. Separates Ja für Tragefoto 77410490319239 und Paarfoto 77410490352007 angefragt. Vor einer Änderung aktuelle Zuordnung und danach FR-Übersetzungen gegenprüfen.",
     "cut": "18 Sekunden als Schnittprojekt mit drei Texteinblendungen und 44 Marken vorbereitet. Die Originale A, B und C sowie Schnitt- und Werberechte fehlen. R472 bleibt abgelehnt. Kein fertiger Film, kein neuer Termin und keine Werbeausgabe.",
     "projectZipSHA256": "4ee49aa485a4f6aa0f2ba8a90002dbdb0c2b059255df649ea8928ab68dad9a25"
+  },
+  "addendum476": {
+    "run": "R476",
+    "manual": true,
+    "task": "SEO-KAUFWEG",
+    "updatedAt": "2026-12-15T22:26:36Z",
+    "source": "dropship/codex-social/antwort/kaufwege-1512-r475/cascade.md#r476",
+    "productId": "15431606829441",
+    "variantId": "67870931550599",
+    "altUpdates": [
+      {
+        "id": "gid://shopify/MediaImage/77410490319239",
+        "alt": "Silberfarbene Creole «Cascade» mit Kugel und Tropfenanhänger am Ohr, Modell 2"
+      },
+      {
+        "id": "gid://shopify/MediaImage/77410490352007",
+        "alt": "Zwei silberfarbene Creolen «Cascade» mit Kugel und Tropfenanhänger, Modell 2"
+      }
+    ],
+    "verified": "Die beiden deutschen Bildtexte für Cascade Modell 2 nennen jetzt «silberfarben». Shopify und öffentliche Galerie bestätigt. FR unverändert und aktuell. Alle vier Variantenlinks geprüft, je CHF 26.90. Die Rückfrage aus R475 ist erledigt.",
+    "localDraft": "Der lokale Entwurf hält bei 320 × 568 in DE und FR alle vier Galerietasten über dem Cookie-Hinweis. Das vollständige Foto ist dort 252 statt 320 Pixel hoch. Zoom und Videovorschau geprüft. Vor einer Übernahme auf echten Geräten und mit Videowiedergabe prüfen. Kein Theme geändert.",
+    "themeChanged": false,
+    "workPackageSHA256": "a802221da4c50c57b7294dc879ef1c957238212cf227a2430c0881bc4d30b87a"
   }
 }
