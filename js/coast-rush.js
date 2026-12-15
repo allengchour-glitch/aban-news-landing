@@ -17,7 +17,7 @@
       'Bremst ungeschützte Karts bis zu 48 Meter vor dir.',
       'Bis zu 216 km/h. Mit Turbo innerhalb von 1,5 Sekunden kommst du auf 250 km/h.',
       'Zieht Extras und Turbofelder zehn Sekunden lang aus allen Spuren an.',
-      'Fahre vier Sekunden durch Rivalen. Zieh dicht an ihnen vorbei für einen Schub.',
+      'Vier Sekunden Schutz. Überhole dicht neben dem Gegner für einen Schub.',
       'Hinterlässt einen Strudel, der das nächste Fahrzeug auf deiner Spur bremst.',
     ],
     // Eine Silhouette pro Extra für Auswahl, Anzeige und schwebende Kristalle.
@@ -33,6 +33,11 @@
     ],
     glyphs = symbols.map((path) => new Path2D(path)),
     timers = [
+      'shove',
+      'ringOut',
+      'recover',
+      'ramFlash',
+      'slipTime',
       'hop',
       'flare',
       'impact',
@@ -382,7 +387,7 @@
       pause: false,
       c: Array.from({ length: size }, (_, i) => ({
         i,
-        d: -3 - floor(i / 2) * 4.32,
+        d: -3 - floor(i / 2) * 4.98,
         x: i % 2 ? 2 : -2,
         v: 0,
         u: 0,
@@ -403,6 +408,16 @@
         hitKind: 0,
         hitSeq: 0,
         hitDelta: 0,
+        back: 0,
+        shove: 0,
+        ramBy: 0,
+        ramSide: 0,
+        ramSpeed: 0,
+        ringOut: 0,
+        recover: 0,
+        ramFlash: 0,
+        knockouts: 0,
+        slipTime: 0,
         noseL: 0,
         noseR: 0,
         doorL: 0,
@@ -524,7 +539,7 @@
     if (c.magnet) pickUp(c, prize(n, (lane + 1) % 3));
   }
   function protectedKart(c) {
-    return c.h || c.j || c.phase || c.grace;
+    return c.h || c.j || c.phase || c.grace || c.ringOut;
   }
   function slow(c) {
     c.z = 1.25;
@@ -579,12 +594,20 @@
   // Simulationsschritt für alle Startplätze gleich reagiert.
   function resolveExtras(dt) {
     for (const c of S.c) {
-      if (c.w || !(c.wave || c.vortex || c.phase)) continue;
+      if (c.w || c.ringOut || !(c.wave || c.vortex || c.phase)) continue;
       for (const q of S.c) {
-        if (q === c || q.w) continue;
+        if (q === c || q.w || q.ringOut) continue;
         const distance = gap(c, q);
         const sameRoute = c.path * q.path >= 0;
-        if (sameRoute && c.phase && distance <= 0 && distance + (c.v - q.v) * dt > 0 && abs(c.x - q.x) < 3.5)
+        if (
+          sameRoute &&
+          c.phase &&
+          !c.recover &&
+          !q.recover &&
+          distance <= 0 &&
+          distance + (c.v - q.v) * dt > 0 &&
+          abs(c.x - q.x) < 3.5
+        )
           c.b = max(c.b, 1.3);
         if (protectedKart(q)) continue;
         if (sameRoute && c.wave && distance > 0 && distance < 48 && distance <= (0.78 - c.wave) * 95 + 1.2)
@@ -600,6 +623,8 @@
     }
   }
   function bot(c) {
+    // Ein Bot kann erst nach einer kurzen Reaktion gegenlenken.
+    if (c.shove > 0.42 + 0.035 * c.i) return 0;
     const skill = c.i + (8 - S.c.length) * 0.5;
     const n = floor(c.d / step) + 1,
       dist = n * step - c.d;
@@ -619,7 +644,7 @@
     if (!c.path && !c.j && !c.z && dist > 15 && (!sky || partAt(c.d) < 120 || partAt(c.d) > 743)) {
       let nearest = 16;
       for (const q of S.c) {
-        if (q === c || q.w || q.j || q.phase || q.path || q.v > c.v + 0.6) continue;
+        if (q === c || q.w || q.ringOut || airborneGap(c, q) || q.path || q.v > c.v + 0.6) continue;
         const z = gap(c, q);
         if (z <= 0 || z >= nearest || abs(q.x - aim) > 2.8 || abs(q.x - c.x) > 3.4) continue;
         const side =
@@ -759,6 +784,9 @@
       f = (m - a[0]) / (b[0] - a[0]);
     const d = 5 * (l + f),
       x = (a[1] + (b[1] - a[1]) * f) / 100;
+    // Die persönliche Bestfahrt ist eine Aufzeichnung. Blende sie
+    // aus, sobald sie einen echten Wagen verdecken würde.
+    if (S.c.some((q) => !q.w && !q.ringOut && abs(gap(q, { d })) < 6.5 && abs(q.x - x) < 4.1)) return null;
     const j = a[2] + (b[2] - a[2]) * f;
     return {
       i: 0,
@@ -827,7 +855,7 @@
   // Nur der Gastgeber rechnet die Physik. Der kurze Kontaktspeicher ist lokal.
   const contacts = new WeakMap();
   function impact(c, speed, side = 0, end = 1, kind = 0, rival = 0) {
-    if (c.h || c.phase || c.j || c.w) return;
+    if (c.h || c.phase || c.j || c.w || c.ringOut) return;
     const threshold = kind === 2 ? 2.1 : 3.8;
     const loss = clip((speed * speed - threshold ** 2) * 0.124, 0, 38);
     if (loss < 0.5) return;
@@ -843,6 +871,9 @@
     c.damage = min(100, (c.damage || 0) + loss);
     c.impact = 0.35;
     c.hitPower = min(1, speed / 17.5);
+    // Der seitliche Kraftschluss bricht beim Unfall ein. Bei einem
+    // versetzten Treffer verstärkt der Drehimpuls den Schlupf.
+    if (speed > 4.6) c.slipTime = max(c.slipTime, clip((speed - 4.6) * 0.046 + abs(c.spin) * 0.042, 0, 0.8));
     c.hitSide = side;
     c.hitEnd = end;
     if (loss > 7) {
@@ -1015,7 +1046,10 @@
     const wear = c.damage * 0.01;
     const surface = (1 - 0.3 * rough) * (1 - (S.sport ? 0.08 : 0.16) * wear);
     const used = clip(longitudinal / (15.8 * surface), -0.89, 0.72);
-    const grip = surface * Math.sqrt(1 - used * used) * (1 - 0.52 * driftHeight(c));
+    const sliding = ease(max(c.slipTime / 0.56, c.shove / 0.57));
+    const catchSlide = u * turn < -0.15 ? abs(turn) : 0;
+    const contact = 1 - sliding * (0.82 - 0.4 * catchSlide);
+    const grip = surface * Math.sqrt(1 - used * used) * (1 - 0.52 * driftHeight(c)) * contact;
     const outward = lateralG * (drift ? 1.02 : 1.29) * (1 - parts[2] * 0.035);
     const counter = u * turn < -0.05;
     // Ein Dash ersetzt den normalen Lenkimpuls. Gegenlenken kann ihn vor
@@ -1043,7 +1077,8 @@
     const angle = drift ? c.slide * 0.232 + turn * (turn * c.slide > 0 ? 0.48 : 0.62) : turn;
     const demand = angle * steer * (c.j ? 0.54 : 1 - rough * 0.15 - wear * 0.08 - 0.29 * used * used);
     const force = dash ? 0 : c.j ? demand : clip(demand - outward * (1 + 0.48 * (1 - grip)), -18.6, 18.6);
-    const limit = dt * (c.j ? 23 : drift ? 108 : counter ? (direct ? 280 : 198) : 154) * grip;
+    const responseLimit = c.j ? 23 : drift ? 108 : counter ? (direct ? 280 : 198) : 154;
+    const limit = dt * min(responseLimit * grip, responseLimit * (1 - sliding) + 3.4 + catchSlide * 8.2);
     const old = c.u;
     c.scrape = max(0, (c.scrape || 0) - dt * 3.6);
     if (S.sport) {
@@ -1051,7 +1086,8 @@
       sportTires(c, angle, dt, grip, longitudinal, corner, drift);
     } else {
       c.rack = turn;
-      c.spin += (-9 * c.spin - 26 * c.yaw) * dt;
+      const aim = clip(c.u * 0.018 + c.slide * 0.19, -0.55, 0.55);
+      c.spin += (-12 * c.spin + 49 * (aim - c.yaw)) * dt;
       c.yaw = clip(c.yaw + c.spin * dt, -1.1, 1.1);
       const control = 1 - c.impact * c.hitPower * 2.15;
       c.u = clip(
@@ -1061,10 +1097,113 @@
         19,
       );
     }
+    if (c.shove && !c.j && !c.phase && !c.h) {
+      // Wenn sich die Räder seitlich verhaken, lenkt der Kontakt
+      // Vorwärtsbewegung um. Gegenlenken und Bremsen lösen ihn früher.
+      const side = c.ramSide;
+      const escape = max(0, -turn * side);
+      const brake = c.k & 4 ? 1 : 0;
+      const slide = ease((c.shove - 0.18) / 0.35);
+      const speed = Math.hypot(c.v, c.u);
+      const bound = min(13, c.ramSpeed * 0.89, speed * 0.48);
+      const inward = c.u * side;
+      if (inward > 0 && inward < bound && slide) {
+        const du = min(
+          bound - inward,
+          dt * min(c.ramSpeed * 2.65, 20) * slide * (1 - 0.8 * escape) * (1 - 0.63 * brake),
+        );
+        c.v = Math.sqrt(max(0, c.v * c.v - du * (2 * inward + du)));
+        c.u += side * du;
+      }
+      c.shove = max(0, c.shove - dt * (escape * 1.22 + brake * 0.52));
+    }
     c.x = x + (old + c.u) * 0.5 * dt + dash;
     if (abs(c.x) >= roadEdge) railContact(c, Math.sign(c.x), roadEdge, dash / dt, dt);
   }
+  // Die Querbewegung muss vom anderen Auto stammen. Ein eigenes
+  // Lenkmanöver in die Leitplanke zählt nie als Rammstoß.
+  function rememberShove(target, source, impulse, approach, sideSpeed, closing) {
+    const direction = Math.sign(impulse);
+    if (!direction || abs(impulse) < 1.7 || approach < 4.8 || target.u * direction < 1.6) return;
+    if (sideSpeed * direction < 2.6 && closing < 7.5) return;
+    if (target.h || target.phase || target.j || target.recover) return;
+    if (target.x * direction < 1 || target.d < 18 || source.d < 18 || target.v < 8) return;
+    if (target.shove && abs(impulse) < target.ramSpeed * 0.6 && target.ramSide === direction) return;
+    target.shove = clip(0.34 + approach * 0.06, 0.49, 0.94);
+    target.ramSide = direction;
+    target.ramBy = source.i + 1;
+    target.ramSpeed = min(31, approach);
+  }
+  function offTrack(c, normal, approach) {
+    if (!c.shove || c.ramSide !== normal || c.ringOut || c.w || c.h || c.phase || c.j) return false;
+    const other = S.c[c.ramBy - 1];
+    // Keine Ausfahrt durch Tunnelwände. Der Stoß an der Innenkante
+    // der Streckenteilung wird wie ein normales Abprallen behandelt.
+    if (!other || other === c || (gp && !hasLoop(c.d) && partAt(c.d) >= 300 && partAt(c.d) < 725))
+      return false;
+    if (approach < 3.6 || c.v < 7 || c.d >= finish - 2) return false;
+    c.ramSpeed = min(25, approach);
+    c.ringOut = 1.5;
+    c.shove =
+      c.scrape =
+      c.slipTime =
+      c.dash =
+      c.b =
+      c.surge =
+      c.comet =
+      c.hyper =
+      c.duck =
+      c.z =
+      c.magnet =
+        0;
+    c.roll = c.f = c.pro = c.axis = c.rack = c.u = c.s = c.r = c.slide = c.hop = 0;
+    c.spin = 0;
+    c.v = min(33, c.v * 0.9);
+    c.k = 0;
+    other.knockouts++;
+    other.ramFlash = 1.48;
+    return true;
+  }
+  function returnLane(c) {
+    // Beim Wiedereinstieg die belegten Spuren in der gleichen
+    // Fahrtrichtung berücksichtigen, auch auf einer Abkürzung.
+    let best = 0,
+      score = -Infinity;
+    for (const x of [-7.4, -4, -1.95, 0, 1.95, 4, 7.4]) {
+      if (c.path && x * c.path < max(1.95, divider(c.d))) continue;
+      let room = 8;
+      for (const q of S.c) {
+        if (q === c || q.w || q.ringOut || q.path * c.path < 0) continue;
+        const dz = gap(c, q);
+        if (abs(dz) < 8 || abs(dz + (q.v - c.v) * 0.47) < 7) room = min(room, abs(q.x - x));
+      }
+      const value = room - abs(x - c.ramSide * 6) * 0.13;
+      if (value > score) {
+        score = value;
+        best = x;
+      }
+    }
+    return best;
+  }
+  function coastOut(c, dt) {
+    // Der Wagen behält beim Abflug Vorwärtsimpuls. Keine Abkürzung,
+    // kein Einsammeln und kein Zielübertritt während des Ausfalls.
+    const old = c.d;
+    const line = (floor(old / step) + 1) * step;
+    const travel = min(c.v * dt, max(0, line - 0.04 - old), max(0, finish - 0.04 - old));
+    c.d += travel;
+    if (!c.i && recording) sample(c, old, c.x, dt);
+    c.v = travel < c.v * dt ? 0 : c.v * exp(-dt * (0.48 + 4.2 * ease((0.98 - c.ringOut) / 0.55)));
+    // Synchron zum auf Millisekunden gerundeten Netzpaket zurücksetzen.
+    if (c.ringOut > 1e-8) return;
+    c.ringOut = 0;
+    c.v = 12;
+    c.x = returnLane(c);
+    c.u = c.yaw = c.spin = c.ramSide = c.ramBy = c.ramSpeed = 0;
+    c.phase = c.recover = 1.4;
+  }
   function railContact(c, normal, edge, impulse = 0, dt = 1 / 120) {
+    if (c.ringOut) return;
     c.x = normal * edge;
     c.r = c.slide = c.hop = 0;
     const approach = normal * (c.u + impulse);
@@ -1077,6 +1216,8 @@
     const end = abs(c.yaw) < 0.06 ? 0 : Math.sign(normal * c.yaw);
     const force = min(1, approach / 16);
     impact(c, approach, normal, approach > 6 ? end : 0, 1);
+    if (edge === roadEdge && offTrack(c, normal, approach)) return;
+    c.shove = 0;
     if (!c.h && !c.phase && !c.j && !c.w) {
       if (fresh && !c.damage) c.hitSide = normal;
       c.scrape = max(c.scrape || 0, min(1, speed / 30) * (0.26 + 0.74 * force));
@@ -1101,47 +1242,113 @@
     impact(c, hit, side, end, 2, other.i);
   }
 
-  // Zwei gleich schwere Karosserien mit abgerundeten Enden. Die kürzeste
-  // Verbindung ihrer Längsachsen liefert Kontaktnormale und Hebelarme.
-  function kartContact(a, b, dx, dt) {
-    const half = 1.21,
-      radius = 0.94,
-      length = 2 * (half + radius);
-    if (abs(dx) > length) return;
+  // Die Fahrzeugwahl ist auch online rein optisch. Beide Modelle verwenden
+  // die Außenmaße des größeren GT, einschließlich Spiegel und Federweg.
+  const bodyWidth = 1.24,
+    bodyLength = 2.28; // halbe Ausdehnung in Metern
+  const altitude = (c) => (c.j ? flyingHeight(c) : sky ? launchHeight(c.d) : 0);
+  const airborneGap = (a, b) => (a.j || b.j) && abs(altitude(a) - altitude(b)) > 2.18;
+  // Trennachsensatz für zwei gedrehte Rechtecke. Auf der Kurveninnenseite
+  // liegen die Mitten näher beieinander als der Abstand auf der Leitlinie.
+  // In der Gabelung zählen die wirklichen Spurabstände beider Straßen.
+  function carPatch(a, b) {
+    if (a.w || b.w || a.ringOut || b.ringOut) return null;
     const dz = gap(b, a);
-    if (dz * dz + dx * dx > length * length) return;
-    const ax = sin(a.yaw || 0),
-      az = cos(a.yaw || 0);
-    const bx = sin(b.yaw || 0),
-      bz = cos(b.yaw || 0);
-    const dot = ax * bx + az * bz;
-    const alongA = ax * dx + az * dz,
-      alongB = bx * dx + bz * dz;
-    let sa = abs(dot) > 0.9999 ? -alongA / 2 : (dot * alongB - alongA) / (1 - dot * dot);
-    sa = clip(sa, -half, half);
-    const sb = clip(alongB + dot * sa, -half, half);
-    sa = clip(dot * sb - alongA, -half, half);
-    let nx = dx + sa * ax - sb * bx,
-      nz = dz + sa * az - sb * bz;
-    const dist = Math.hypot(nx, nz);
-    if (dist >= 2 * radius) return;
-    if (dist > 1e-5) {
-      nx /= dist;
-      nz /= dist;
-    } else {
-      const offset = Math.hypot(dx, dz);
-      nx = offset ? dx / offset : a.i < b.i ? -1 : 1;
-      nz = offset ? dz / offset : 0;
+    if (abs(dz) > 8.5 || abs(a.x - b.x) > 7.5 || airborneGap(a, b)) return null;
+    const x1 = a.x + Math.sign(a.x) * spread(a.d),
+      x2 = b.x + Math.sign(b.x) * spread(b.d);
+    const bend = 0.32 * (yaw(a.d) - yaw(a.d - dz));
+    const dx = (x1 - x2) * cos(bend);
+    const z = dz * (1 - (bend * bend) / 6) - (x1 + x2) * sin(bend);
+    if (abs(dx) > 5.6 || abs(z) > 5.6) return null;
+    const headingA = (a.yaw || 0) + bend,
+      headingB = (b.yaw || 0) - bend;
+    const ax = sin(headingA),
+      az = cos(headingA),
+      bx = sin(headingB),
+      bz = cos(headingB);
+    const parallel = abs(ax * bx + az * bz),
+      crossed = abs(ax * bz - az * bx);
+    const wide = bodyWidth * (1 + parallel) + bodyLength * crossed;
+    const longAxis = bodyLength * (1 + parallel) + bodyWidth * crossed;
+    let depth = Infinity,
+      nx = 0,
+      nz = 0;
+    for (let i = 0; i < 4; i++) {
+      const sx = i < 2 ? ax : bx,
+        sz = i < 2 ? az : bz,
+        along = i & 1;
+      const x = along ? sx : sz,
+        y = along ? sz : -sx,
+        projected = x * dx + y * z;
+      const amount = (along ? longAxis : wide) - abs(projected);
+      if (amount <= 0) return null;
+      if (amount < depth) {
+        depth = amount;
+        const sign = Math.sign(projected) || (a.i < b.i ? -1 : 1);
+        nx = sign * x;
+        nz = sign * y;
+      }
     }
-    const xA = sa * ax - radius * nx,
-      zA = sa * az - radius * nz;
-    const xB = sb * bx + radius * nx,
-      zB = sb * bz + radius * nz;
-    const armA = zA * nx - xA * nz,
-      armB = zB * nx - xB * nz;
+    // Mittelpunkt der gemeinsamen Kontaktfläche, jeweils bezogen auf
+    // den Schwerpunkt. Ein schräger Treffer erzeugt einen Hebelarm.
+    const across = dx * nz - z * nx;
+    const reachA = bodyLength * abs(ax * nz - az * nx) + bodyWidth * abs(az * nz + ax * nx);
+    const reachB = bodyLength * abs(bx * nz - bz * nx) + bodyWidth * abs(bz * nz + bx * nx);
+    const line = 0.5 * (max(across - reachA, -reachB) + min(across + reachA, reachB));
+    const armA = across - line,
+      armB = -line;
+    const normalA = bodyLength * abs(ax * nx + az * nz) + bodyWidth * abs(az * nx - ax * nz);
+    const normalB = bodyLength * abs(bx * nx + bz * nz) + bodyWidth * abs(bz * nx - bx * nz);
+    const xA = -normalA * nx - armA * nz,
+      zA = -normalA * nz + armA * nx;
+    const xB = normalB * nx - armB * nz,
+      zB = normalB * nz + armB * nx;
+    return { nx, nz, depth, ax, az, bx, bz, armA, armB, xA, zA, xB, zB };
+  }
+  function solidOverlap(a, b) {
+    return carPatch(a, b)?.depth || 0;
+  }
+  function moveAcross(c, delta) {
+    const before = c.x,
+      inside = c.path ? divider(c.d) : 0;
+    c.x = clip(c.x + delta, c.path > 0 ? inside : -roadEdge, c.path < 0 ? -inside : roadEdge);
+    return c.x - before;
+  }
+  function separatePair(a, b, hit, physical, dt) {
+    const { nx, nz, depth } = hit;
+    let left = depth + 0.002;
+    // Neben der Planke übernimmt der freie Wagen den restlichen Weg.
+    // Beim Auffahren wird die Bewegung des hinteren Wagens begrenzt.
+    // So schiebt die Korrektur niemanden über eine Zeitmesslinie.
+    if (abs(nx) >= 0.6) {
+      const want = left / nx;
+      let got = moveAcross(a, want * 0.5);
+      got -= moveAcross(b, got - want);
+      got += moveAcross(a, want - got);
+      left -= got * nx;
+    }
+    if (left > 0.00001) {
+      const diff = gap(b, a);
+      const trailing = diff < 0 || (!diff && a.i > b.i) ? a : b;
+      const amount = min(left / max(0.55, abs(nz)), max(0, trailing.d + 20));
+      if (physical && amount) trailing.back = max(trailing.back || 0, trailing.d);
+      trailing.d -= amount;
+    }
+    if (physical)
+      for (const q of [a, b]) {
+        if (abs(q.x) >= roadEdge && q.x * q.u > 0) railContact(q, Math.sign(q.x), roadEdge, 0, dt);
+      }
+  }
+  function kartContact(a, b, dx, dt) {
+    const hitArea = carPatch(a, b);
+    if (!hitArea) return false;
+    const { nx, nz, ax, az, bx, bz, armA, armB, xA, zA, xB, zB } = hitArea;
     const wa = a.spin || 0,
       wb = b.spin || 0;
-    const du = b.u + dashTravel(b, dt) / dt + wb * zB - a.u - dashTravel(a, dt) / dt - wa * zA;
+    const speedA = a.u + dashTravel(a, dt) / dt,
+      speedB = b.u + dashTravel(b, dt) / dt;
+    const du = speedB + wb * zB - speedA - wa * zA;
     const dv = b.v - wb * xB - a.v + wa * xA;
     const approach = du * nx + dv * nz;
     if (approach > 0) {
@@ -1175,31 +1382,47 @@
       b.u -= fx;
       a.spin = clip(wa + (zA * fx - xA * fz) / inertia, -4, 4);
       b.spin = clip(wb - (zB * fx - xB * fz) / inertia, -4, 4);
+      // Nur der tatsächlich übertragene Querimpuls löst einen
+      // Rammstoß aus. Ein reiner Hecktreffer bleibt ein Auffahrunfall.
+      if (abs(nx) > 0.43 && fx * nx > 0) {
+        rememberShove(a, b, fx, approach, speedB, dv);
+        rememberShove(b, a, -fx, approach, speedA, -dv);
+      }
       const hit = Math.hypot(fx, fz);
       bodyContact(a, b, hit, xA, zA, ax, az);
       bodyContact(b, a, hit, xB, zB, bx, bz);
       if (a.dash && a.dir * nx < -0.4) a.dash = 0;
       if (b.dash && b.dir * nx > 0.4) b.dash = 0;
     }
-    // Kein Vorversetzen über Zeitmesspunkte und Ziellinien. Ist eine Seite
-    // an der Leitplanke, übernimmt die andere den restlichen Ausgleich.
-    // Nach Ablauf von Schild oder Phantom können zwei exakt ausgerichtete
-    // Wagen ineinander stehen. Nur in diesem Fall seitlich entflechten.
-    const penetration = 2 * radius - dist;
-    const separation = penetration > 0.86 && abs(nx) < 0.01 ? Math.sign(dx) || (a.i < b.i ? -1 : 1) : nx;
-    const spread = separation * min(0.14, penetration * 0.68);
-    const before = a.x;
-    a.x = clip(a.x + spread * 0.5, -roadEdge, roadEdge);
-    const moved = a.x - before;
-    const beforeB = b.x;
-    b.x = clip(b.x - (spread - moved), -roadEdge, roadEdge);
-    a.x = clip(a.x + (spread - moved) + b.x - beforeB, -roadEdge, roadEdge);
-    for (const q of [a, b]) {
-      if (q.path && q.path * q.x < divider(q.d)) q.x = q.path * divider(q.d);
-      if (abs(q.x) >= roadEdge && q.x * q.u > 0) railContact(q, Math.sign(q.x), roadEdge, 0, dt);
+    separatePair(a, b, hitArea, true, dt);
+    return true;
+  }
+  // Nach einer Kollision kann die verschobene Karosserie einen dritten
+  // Wagen berühren. Mehrere Durchgänge lösen auch eingeklemmte Gruppen.
+  // Die Ansicht korrigiert nur Positionen, nie Tempo, Schaden oder Punkte.
+  function settle(cars, dt = 0) {
+    if (cars.length < 2) return;
+    for (let pass = 0; pass < 72; pass++) {
+      let active = false;
+      for (let i = 0; i < cars.length - 1; i++)
+        for (let j = i + 1; j < cars.length; j++) {
+          const a = cars[i],
+            b = cars[j];
+          if (dt && pass < 3) {
+            if (kartContact(a, b, a.x - b.x, dt)) active = true;
+          } else {
+            const hit = carPatch(a, b);
+            if (!hit) continue;
+            // Dichte Gruppen drücken sich gegenseitig zurück. Nur den Restfehler
+            // etwas stärker korrigieren, ohne zusätzliche Energie einzuspeisen.
+            if (pass >= 3) hit.depth += min(0.36, hit.depth * 0.57);
+            separatePair(a, b, hit, dt > 0, dt);
+            active = true;
+          }
+        }
+      if (!active) return;
     }
   }
-
   function canSurf(c) {
     return c.s >= 0.82 && !c.surge && !c.cool && !c.j && !c.z && c.v >= 12.5;
   }
@@ -1212,7 +1435,18 @@
     c.k = k;
     c.axis = turn;
     let dash = dashTravel(c, dt);
-    for (const key of timers) if (c[key]) c[key] = max(0, c[key] - dt);
+    const outside = c.ringOut;
+    // Während der Bergung den Loop-Turbo anhalten. So bleibt der
+    // Scheitelpunkt nach der Rückkehr für eine zweite Wertung gesperrt.
+    for (const key of timers) if (c[key] && !(outside && key === 'pulse')) c[key] = max(0, c[key] - dt);
+    if (outside) {
+      c.axis = 0;
+      coastOut(c, dt);
+      return;
+    }
+    if (!c.shove || c.h || c.phase || c.j || c.u * c.ramSide < -0.4) {
+      c.shove = c.ramSide = c.ramBy = c.ramSpeed = 0;
+    }
     if (!c.chainTime) c.chain = 0;
     // Der Host prüft das Tempo, die Abklingzeit und die Fahrbahngrenzen.
     const dodge = tap & 192;
@@ -1259,7 +1493,7 @@
       blocked = false;
     const sign = Math.sign(turn);
     for (const q of S.c) {
-      if (q === c || q.w || q.j || q.phase || c.path * q.path < 0) continue;
+      if (q === c || q.w || q.ringOut || q.j || q.phase || c.path * q.path < 0) continue;
       const z = gap(c, q),
         dx = x - q.x;
       if (abs(z) < 4 && abs(dx) < 2.15) blocked = true;
@@ -1304,16 +1538,21 @@
     c.v = traction(c, top, dt, parts, throttle, k & 4 ? brake : 0);
     if (sky) skyVelocity(c, tap, dt, v, top, k & 4 ? brake : 0);
     tireStep(c, turn, dt, parts, ai, dash, setting === 2 && !!(k & 3), (c.v - v) / dt);
+    if (c.ringOut) return;
     // Die violette Innenlinie ist 45 m kürzer. d misst den normierten
     // Rennfortschritt und bleibt für die Platzierung auf beiden Wegen vergleichbar.
     c.d += (c.v * dt) / progressRatio(c);
-    if (gp) crossCrab(c, d, dt);
+    if (gp && (!c.back || c.d > c.back)) crossCrab(c, max(d, c.back || d), dt);
     if (!i && recording && !sky) sample(c, d, x, dt);
     const n = floor(c.d / step);
     // Bei einer Kantenquerung zählt der Rest des Schritts bereits als Flug.
     const flightAge = d < n * step ? (dt * (c.d - n * step)) / (c.d - d) : 0;
-    if (sky) ringCrossing(c, d);
-    if (d < n * step && n > 0 && arch(n)) {
+    // Ein Rückstoß vor die zuletzt passierte Linie darf kein Extra,
+    // keine Reparatur und keine Zwischenzeit ein zweites Mal auslösen.
+    const crossing = max(d, c.back || d);
+    if (c.d >= c.back) c.back = 0;
+    if (sky && crossing < c.d) ringCrossing(c, crossing);
+    if (crossing < n * step && n > 0 && arch(n)) {
       if (c.d < finish) repair(c, 20);
       const t = S.t + dt - flightAge;
       c.last = t - c.split;
@@ -1326,7 +1565,7 @@
         railContact(c, -c.path, -margin, dash / dt, dt);
       }
     } else c.path = 0;
-    if (d < n * step && splitPad(n)) {
+    if (crossing < n * step && splitPad(n)) {
       if (c.path !== side(n * step)) {
         if (splitIndex(n) === 6) {
           c.z = 0;
@@ -1341,11 +1580,11 @@
         }
         if (splitIndex(n) === 9) turboPad(c, 1.65);
       }
-    } else if (d < n * step && onRamp(n)) {
+    } else if (crossing < n * step && onRamp(n)) {
       c.j = launchTime - flightAge;
       c.v = max(c.v, 34);
       c.u *= 0.88;
-    } else if (d < n * step && !arch(n) && !reserved(n)) {
+    } else if (crossing < n * step && !arch(n) && !reserved(n)) {
       const onPad = abs(c.x - gate(n)) < 2.15;
       if (n % 3 === 1) collect(c, n);
       if (!c.j && n % 3 === 0 && onPad) c.j = 0.84 - flightAge;
@@ -1380,7 +1619,17 @@
     resolveExtras(dt);
     for (const a of S.c)
       for (const b of S.c) {
-        if (a.i >= b.i || a.path * b.path < 0 || a.w || b.w) continue;
+        if (
+          a.i >= b.i ||
+          a.path * b.path < 0 ||
+          a.w ||
+          b.w ||
+          a.ringOut ||
+          b.ringOut ||
+          a.recover ||
+          b.recover
+        )
+          continue;
         const dx = a.x - b.x;
         // Nur echte Positionswechsel auf derselben Route. Die Startaufstellung
         // und Überrundungen dürfen keine Serien auslösen.
@@ -1390,9 +1639,8 @@
           if (previous < 0 && lead >= 0) stunt(a, 3);
           if (previous > 0 && lead <= 0) stunt(b, 3);
         }
-        if (a.j || b.j || a.h || b.h || a.phase || b.phase) continue;
-        kartContact(a, b, dx, dt);
       }
+    settle(S.c, dt);
     S.t += dt;
     if (crashTrial) return endTrial();
     if (S.t >= S.end || S.c.every((c) => c.w)) {
@@ -2971,7 +3219,7 @@
     if ((car.e === 1 && car.reserve === 4) || (car.e === 4 && car.reserve === 1))
       return pad.connected ? '2× X → HYPER' : touch ? '2× EXTRA → HYPER' : '2× E → HYPER';
     if (car.s > 0.46 && !car.cool) return 'WINDSCHATTEN';
-    if (abs(car.x) > shoulderEdge && !car.h) return 'ZURÜCK!';
+    if (abs(car.x) > shoulderEdge && !car.h && !car.ringOut && !car.recover) return 'ZURÜCK!';
     return '';
   }
   const rainbow = ['#ff4274', '#ff9637', '#ffe94c', '#49f892', '#42dbff', '#ac75ff'];
@@ -4290,6 +4538,12 @@ uniform sampler2D logo;
 void main(){
  float r=dot(uv,uv);
  if(ink.a>1.5)rgba=texture(logo,uv*.5+.5);
+ else if(ink.a>0. && ink.r>0.){
+   // Weiche, halbtransparente Staubwolke mit vormultiplizierter Farbe.
+   float w=1.-smoothstep(.01,1.,r);
+   float alpha=ink.a*w*w;
+   rgba=vec4(ink.rgb*alpha,alpha);
+ }
  else if(ink.a>=0.)rgba=vec4(0.,0.,0.,ink.a*(1.-smoothstep(.29,1.,r)));
  else rgba=vec4(ink.rgb*(-ink.a)*max(0.,.97-r)*(.15+.85*exp(-8.*r)),0.);
 }`,
@@ -4360,7 +4614,7 @@ void main(){
           card(point(o, 0, sign * 0.675, 7.65), mul(o.r, -sign * 4.92), mul(o.u, 0.91), '#ffffff', 2);
       }
       for (const { base, c, lift, visibility } of vehicles) {
-        if (c.ghost || visibility < 0.025) continue;
+        if (c.ghost || c.ringOut || visibility < 0.025) continue;
         const o = orbitMath.rotate(base, c.yaw || 0);
         card(
           point(o, 0, 0, 0.054),
@@ -4375,9 +4629,16 @@ void main(){
             card(point(o, j * 1.19, 5.41, 0.07), mul(o.r, 2.72), mul(o.f, 5.88), '#8fddff', -0.48);
         }
       }
-      for (const [p, r, color, amount] of flares)
+      for (const [p, r, color, amount] of flares) {
         if (amount > 0)
           card(add(p, view.forward, -0.11), mul(view.right, r), mul(view.up, r), color, -amount);
+        else if (amount < 0) {
+          // Beim Durchfahren der Wolke die Sicht kurz vor der Kamera freigeben.
+          const distance = orbitMath.dot(view.forward, add(p, view.eye, -1));
+          const alpha = -amount * ease((distance - 0.88) / 2.75);
+          if (alpha > 0.005) card(p, mul(view.right, r), mul(view.up, r * 0.69), color, alpha);
+        }
+      }
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
       gl.depthMask(false);
@@ -4478,8 +4739,8 @@ void main(){
         : grade;
       const base = rotate(road, 0, grade);
       base.p = point(road, x, 0, ramp);
-      const lean = own ? motion.skid : c.slide;
-      const heading = (c.yaw || 0) + (S.sport ? 0 : c.u * 0.018) + (lean || 0) * 0.22;
+      // Die sichtbare Karosserie folgt derselben Drehung wie die Kollisionsform.
+      const heading = c.yaw || 0;
       const trick = effects && c.roll && c.j > 0 ? c.dir * TAU * ease(1 - c.j / c.roll) : 0;
       // Beim perfekt getroffenen Schanzentrick dreht der Wagen um
       // die Hochachse. Die Kamera bleibt entlang der Flugbahn stabil.
@@ -4489,9 +4750,50 @@ void main(){
         : rotate(road, heading, flight, trick);
       const center = point(road, x, 0, lift + ramp + 0.54);
       frame.p = add(center, frame.u, -0.54);
+      // Lokales Flugbild über der Außenplanke. Der Bezugspunkt der
+      // Kamera bleibt auf der Fahrbahn, auch im gedrehten Looping.
+      let exitTime = 0,
+        railSide = 0;
+      if (c.ringOut > 0) {
+        exitTime = clip(1.5 - c.ringOut, 0, 1.5);
+        railSide = c.ramSide || Math.sign(c.x) || 1;
+        const age = min(1.18, exitTime);
+        const force = clip(((c.ramSpeed || 10) - 10) / 6, -1, 1);
+        const spin = effects ? age * (1 - 0.14 * age) * (1 + force * 0.12) : age * 0.14;
+        // Die Leitplanke lenkt einen Teil der Geschwindigkeit nach oben.
+        // Nach dem Abheben folgt der Schwerpunkt einer Wurfparabel.
+        const launch = clip(3.82 + 0.235 * c.ramSpeed, 4.76, 6.3);
+        const up = age * (launch - 0.5 * 9.81 * age);
+        const out = age * (10.1 + 0.85 * force - 2.5 * age);
+        const tumble = rotate(
+          road,
+          heading + railSide * spin * 3.75,
+          sin(age * PI * 2) * (effects ? 0.43 : 0.12),
+          railSide * spin * 5.69,
+        );
+        const axis = point(base, railSide * out, 0, up + 0.62);
+        tumble.p = add(axis, tumble.u, -0.62);
+        Object.assign(frame, tumble);
+        if (own) {
+          // In der letzten Drittelsekunde zurück über die freie Spur.
+          s.cameraX = x - railSide * (1.18 * ease(age / 0.29) + 3.26 * ease((exitTime - 1.02) / 0.48));
+          s.off = true;
+        }
+      } else if (own && s.cameraX !== undefined) {
+        if (s.off) {
+          s.slideBack = s.cameraX - x;
+          s.off = false;
+        }
+        s.slideBack *= exp(-dt * 9);
+        if (abs(s.slideBack) < 0.005) delete s.cameraX;
+        else s.cameraX = x + s.slideBack;
+      }
       return {
         c,
         road,
+        exitTime,
+        railSide,
+        cameraX: s.cameraX,
         frame,
         base,
         lift,
@@ -4549,9 +4851,12 @@ void main(){
     const x = c.x + spread(c.d) * Math.sign(c.x);
     const crosswind = dynamic * clip(c.u * 0.029, -0.5, 0.5);
     const height = lift + (sky && !c.j ? launchHeight(c.d) : 0);
-    const pivot = point(road, x, 0, height + 0.72);
+    const flight = ride.exitTime;
+    const pan = ride.railSide * ease(flight / 0.55) * (1 - ease((flight - 0.82) / 0.5));
+    const pivot = point(road, ride.cameraX ?? x, 0, height + 0.72);
     line.p = pivot;
     let rise = dist * sin(tilt) + bump;
+    rise += abs(pan) * 1.24;
     if (tunnel) rise = min(rise, 5.7);
     if (sky && loopAt(c.d) > -15 && loopAt(c.d) < 195) rise = max(rise, 1.5 + (dist * dist) / 54);
     if (sky && partAt(c.d) > 225 && partAt(c.d) < 240 && !c.j) rise = max(rise, 4.8);
@@ -4562,17 +4867,18 @@ void main(){
       -dist * cos(tilt),
       rise + shock * 0.13 * sin(c.impact * 91),
     );
-    if (tunnel) {
+    if (tunnel || ride.railSide) {
       const lateral = orbitMath.dot(add(eye, road.p, -1), road.r);
-      const edge = 12.4 - 0.44 * rise;
+      const edge = tunnel ? 12.4 - 0.44 * rise : 11.42 + spread(c.d);
       const fix = clip(lateral, -edge, edge) - lateral;
       if (fix) {
         for (let i = 0; i < 3; i++) eye[i] += road.r[i] * fix;
-        eye[2] += min(1, abs(fix) * 0.52);
+        if (tunnel) eye[2] += min(1, abs(fix) * 0.52);
       }
     }
     const lead = 0.92 * min(1, c.v / 27);
-    const aim = point(line, 0, lead, (1.14 - side * 0.91) * cos(tilt) - min(1, lift * 0.13));
+    const gaze = abs(pan) * (0.36 - ease((flight - 0.55) / 0.4) * 0.9);
+    const aim = point(line, pan * 3.77, lead, (1.14 - side * 0.91) * cos(tilt) - min(1, lift * 0.13) + gaze);
     const up = rotate(line, 0, 0, dynamic * clip(ride.suspension[1] * 0.62, -0.028, 0.028)).u;
     return {
       ...orbitProject(eye, aim, up, tanH, tanV),
@@ -5492,6 +5798,7 @@ void main() {
 
   // Funken, Leuchten und Extras bewegen sich mit der Karosserie, auch im Looping.
   // Nur die Rennuhr steuert ihre Bewegung. Eine Pause hält auch Splitter an.
+  const orbitWrecks = new Map();
   function orbitEffects(mesh, frame, c, t, own) {
     if (c.w || c.ghost || (!effects && !(c.h || c.phase || c.magnet || c.service))) return;
     const pt = (x, y, z) => mesh.point(frame, x, y, z);
@@ -5516,6 +5823,95 @@ void main() {
       const tip = pt(x + dx, y + dy, z + dz);
       mesh.tri(pt(x - r, y, z), pt(x + r, y, z), tip, color, 1);
       mesh.tri(pt(x, y, z - r), pt(x, y, z + r), tip, color, 1);
+    }
+
+    // Nur bei harten Schlägen. Der Ursprung bleibt am Kontaktpunkt im
+    // Raum, auch wenn der Wagen sich dreht oder über die Leitplanke fliegt.
+    const hard = c.impact && c.hitPower >= 0.64;
+    let wreck = orbitWrecks.get(c.i);
+    if (effects && hard && (!wreck || wreck.seq !== c.hitSeq || wreck.race !== S.id || t < wreck.at)) {
+      const elapsed = clip(0.35 - c.impact, 0, 0.35);
+      const v = clip(c.v, 0, 96);
+      wreck = {
+        seq: c.hitSeq,
+        race: S.id,
+        at: t - elapsed,
+        v,
+        frame: { ...frame, p: pt(0, -v * elapsed, 0) },
+        side: c.hitSide,
+        end: c.hitEnd,
+        power: c.hitPower,
+      };
+      orbitWrecks.set(c.i, wreck);
+    }
+    if (wreck && (t - wreck.at >= 0.52 || t < wreck.at || wreck.seq !== c.hitSeq || wreck.race !== S.id)) {
+      orbitWrecks.delete(c.i);
+      wreck = null;
+    }
+    if (effects && wreck) {
+      const { side, end, v, power } = wreck;
+      const seed = id + wreck.seq * 43;
+      const age = t - wreck.at;
+      const point = (x, y, z) => mesh.point(wreck.frame, x, y, z);
+      const x0 = end ? 0.78 : 1.02;
+      const y0 = length * end;
+      const haze = rich ? 5 : own ? 3 : 2;
+      const bloom = 1 - exp(-10 * age);
+      const opacity = power * ease(age / 0.075) * ease((0.49 - age) / 0.37);
+      // Negative Intensität erzeugt Staub im selben Durchgang wie die Leuchten.
+      if (opacity > 0.01) {
+        for (let i = 0; i < haze; i++) {
+          const key = seed + 13 * i;
+          const k = rand(key + 3);
+          const x = (side || (i % 2 ? -1 : 1)) * ((side ? x0 : 0.23) + (k * 1.32 - 0.24) * bloom);
+          const y = y0 + (v * (0.65 + 0.39 * k) * bloom) / 10 + (rand(key + 4) - 0.5) * bloom;
+          const z = 0.38 + bloom * (0.24 + 0.52 * rand(key + 5));
+          const radius = 0.24 + bloom * (0.66 + k * 0.54) + age * 0.45;
+          const shade = street ? (i % 2 ? '#888e99' : '#626572') : i % 2 ? '#c5c6c5' : '#9d9fa2';
+          mesh.flare(point(x, y, z), radius, shade, -opacity * (rich ? 0.4 : 0.48));
+        }
+      }
+      // Gefaltete Blechteile und kleinere Glassplitter erben den Vortrieb.
+      // Die schwereren Teile rollen nach dem ersten Aufprall aus.
+      const count = rich ? 9 : own ? 5 : 3;
+      for (let i = 0; i < count; i++) {
+        const key = seed + 13 * i;
+        const k = rand(key + 1);
+        const glass = i % 3 === 1;
+        const a = age - rand(key + 4) * 0.042;
+        if (a <= 0) continue;
+        const fade = ease((0.38 + k * 0.14 - a) / 0.13);
+        if (fade <= 0) continue;
+        const j = side || (i % 2 ? -1 : 1);
+        const drift = (1 - exp(-2.3 * a)) / 2.3;
+        const x = j * ((side ? x0 : 0.21) + 0.28 * (rand(key + 10) - 0.5) + (1.85 + 6.2 * k) * drift * power);
+        const y =
+          y0 + 0.25 * (rand(key + 11) - 0.5) + (end * 3.1 + (0.63 + 0.34 * rand(key + 2)) * v) * drift;
+        const lift = (5.4 * rand(key + 6) - 1.47) * power;
+        const down = Math.sqrt(lift * lift + 9.81);
+        const bounce = (lift + down) / 9.81;
+        const flight = a > bounce ? a - bounce : a;
+        const h = a > bounce ? flight * (down * 0.31 - 4.905 * flight) : 0.5 + a * (lift - 4.905 * a);
+        const r = (glass ? 0.065 : 0.099) * (0.77 + rand(key + 7)) * fade;
+        const z = 0.025 + max(h, r * 0.51);
+        const yaw = i * 2.41 + j * (a + drift) * (4 + k * 7);
+        const roll = 1.27 * i + (glass ? 51 : 23) * drift;
+        const u = cos(yaw) * r,
+          w = sin(yaw) * r;
+        const corner = (s, b, e = 0) =>
+          point(x + u * s - w * b * cos(roll), y + w * s + u * b * cos(roll), z + r * (b * sin(roll) + e));
+        const l = corner(-1, -0.32),
+          m = corner(0.74, -0.18),
+          n = corner(0.16, 0.66);
+        if (glass) {
+          const glint = abs(cos(roll));
+          mesh.tri(l, m, n, glint > 0.83 ? '#ebfcff' : '#74b1c9', glint ** 6);
+        } else {
+          mesh.tri(l, m, n, colors[c.i], 0.21);
+          mesh.tri(l, corner(-0.39, -0.63, 0.28), m, '#46525d', 0.05);
+          mesh.tri(m, corner(1.03, 0.33, 0.26), n, end < 0 && i === 2 ? '#d52437' : '#b3c5cf', 0.13);
+        }
+      }
     }
 
     // Trefferpunkt, Bewegungsenergie und Richtung des Abriebs bestimmen den Fächer.
@@ -5558,6 +5954,7 @@ void main() {
         const velocity = rebound ? down * 0.39 : lift;
         const z = 0.04 + max(0, (rebound ? 0 : 0.4) + time * (velocity - fall * time));
         const size = (1 - age) * (0.01 + 0.022 * strength);
+        if (hard && n % 3 === 0) continue;
         if (!scrape && strength > 0.46 && n % 3 === 0) {
           const r = size * (2 + 3 * k),
             a = n + age * (6 + k * 13);
@@ -5709,6 +6106,38 @@ void main() {
           a = d;
           b = e;
         }
+      }
+    }
+  }
+
+  // Splitter und Schleiffunken bleiben an der Leitplanke, während das
+  // Fahrzeug frei weiterfliegt. Die Rennuhr hält auch die Partikel an.
+  function orbitRailBurst(mesh, ride) {
+    const { point, rotate } = orbitMath;
+    const { c, exitTime, railSide, base } = ride;
+    if (!effects || exitTime >= 0.81) return;
+    const count = detail && effects === 2 ? 39 : 15;
+    const origin = { ...base, p: point(base, 0.89 * railSide, -min(6, exitTime * 4.25), 0.81) };
+    const flash = 1 - ease(exitTime / 0.34);
+    if (flash) mesh.flare(origin.p, 1.42, '#ff9d38', flash);
+    for (let i = 0; i < count; i++) {
+      const key = 83 * c.i + 11 * i;
+      const age = exitTime - 0.12 * rand(key);
+      if (age <= 0 || age >= 0.34 + rand(key + 1) * 0.44) continue;
+      const vx = (rand(key + 2) - 0.48) * 12;
+      const vy = 2.5 - 12 * rand(key + 3);
+      const vz = 1.25 + 8 * rand(key + 4);
+      const z = (vz - age * 12) * age;
+      if (z < -0.79) continue;
+      const p = point(origin, age * vx, age * vy, z);
+      if (i % 4 === 1) {
+        const part = rotate(origin, age * 20, i + age * 17, age * 8);
+        part.p = p;
+        mesh.box(part, 0, 0, 0, 0.13, 0.31, 0.046, i % 3 ? '#38475f' : colors[c.i], 0.27);
+      } else {
+        const tail = point(origin, (age - 0.057) * vx, (age - 0.057) * vy, z - (vz - 24 * age) * 0.057);
+        mesh.beam(p, tail, 0.031, i % 3 ? '#ffb339' : '#fff3c5', 1);
+        if (i % 5 === 0) mesh.flare(p, 0.29, '#ff6822', 0.72);
       }
     }
   }
@@ -5869,6 +6298,7 @@ void main() {
             axis: 0,
             k: 0,
             impact: 0,
+            ringOut: 0,
             b: 0,
             phase: 0,
           };
@@ -5889,10 +6319,16 @@ void main() {
           const ahead = dot(view.forward, relative);
           const lateral = abs(dot(view.right, relative));
           const depth = dot(view.forward, add(v.frame.p, view.eye, -1));
-          if (ahead > 1.35 && lateral < 2.46) {
+          if (!own.railSide && ahead > 1.35 && lateral < 2.46) {
             v.visibility = 1 - ease((ahead - 1.35) / 1.15) * ease((2.46 - lateral) / 1.3);
           }
           v.visibility *= ease((depth - 0.54) / 1.9);
+        }
+        if (v.railSide) {
+          marks.delete(v.c.i);
+          v.visibility *= 1 - ease((v.exitTime - 1.01) / 0.17);
+          if (v.visibility > 0.5) orbitRailBurst(dynamic, v);
+          continue;
         }
         if (v.visibility < 0.025) continue;
         if (!v.c.ghost) {
@@ -5913,7 +6349,7 @@ void main() {
       g.drawImage(canvas, 0, 0, W, 720);
       // Namensschilder verbleiben oberhalb der Fahrzeuge.
       for (const v of vehicles) {
-        if (v.own || v.c.ghost || v.visibility < 0.55) continue;
+        if (v.own || v.c.ghost || v.railSide || v.visibility < 0.55) continue;
         const p = point(v.frame, 0, 0, carGT ? 2.05 : 2.55),
           r = add(p, view.eye, -1);
         const z = dot(r, view.forward);
@@ -6588,6 +7024,21 @@ void main() {
   // Sprunghöhe, Gegnern und Fahrbahn bleibt unabhängig von der Karosserie.
   const vehicleScale = 0.84;
   function kart(c, x, y, s, own, t, orbit = 0) {
+    if (c.ringOut && !c.ghost) {
+      const age = 1.5 - c.ringOut;
+      if (age > 1.1) return;
+      g.save();
+      if (effects) {
+        g.globalAlpha *= 1 - ease((age - 0.76) / 0.34);
+        g.translate(c.ramSide * age * 6 * s, -s * age * (9.8 - 11.4 * age));
+        g.translate(x, y);
+        g.rotate(c.ramSide * age * 5.66);
+        g.translate(-x, -y);
+      }
+      kart({ ...c, ringOut: 0 }, x, y, s, own, t, orbit);
+      g.restore();
+      return;
+    }
     const col = colors[c.i],
       lift = (kartLift(c) + (effects ? 0.26 * driftHeight(c) : 0)) / vehicleScale;
     g.save();
@@ -10514,7 +10965,7 @@ void main() {
         const near = dist < 3.2 && dx < 4.8;
         const score = dist + 0.49 * dx - (near ? 4 : 0) - (state.id === q.i ? 1.45 : 0) + (1 - visible) * 3;
         if (score >= best || visible <= 0.001) continue;
-        const open = car.j || q.j || car.h || q.h || car.phase || q.phase;
+        const open = car.ringOut || q.ringOut || airborneGap(car, q);
         best = score;
         pick = { id: q.i, z: dz, v: dv, risk: !open && near };
         amount = visible;
@@ -10960,8 +11411,8 @@ void main() {
     else motion.celebration = max(0, motion.celebration - dt);
     g.save();
     const remainder = live && !me && !S.pause && S.t > 0 && clock > 0 && clock < 1 / 120 ? clock : 0;
-    function pose(q) {
-      if (!remainder || q.w) return q;
+    function extrapolate(q) {
+      if (!remainder || q.w || q.ringOut) return { ...q };
       const d = min(finish, q.d + (q.v * remainder) / progressRatio(q));
       const x = clip(q.x + q.u * remainder + dashTravel(q, remainder), -roadEdge, roadEdge);
       const leaving = sky && !q.j && partAt(q.d) < 225 && partAt(d) >= 225;
@@ -10973,6 +11424,9 @@ void main() {
         j: leaving ? launchTime - (partAt(d) - 225) / max(q.v, 1) : max(0, q.j - remainder),
       };
     }
+    const poses = live && (remainder || me || S.t <= 0) ? S.c.map(extrapolate) : null;
+    if (poses) settle(poses);
+    const pose = (q) => (poses ? poses[q.i] : q);
     const follow = pose(live && car.w ? order().find((c) => !c.w) || car : car);
     const d = live ? follow.d : sky ? 540 : mod(t * 19 + 105, L);
     const focusId = live ? S.id * 9 + follow.i : -1;
@@ -11408,7 +11862,7 @@ void main() {
     slab(0, 0, 75, 61, cream);
     if (crashTrial) {
       label('TEST', 38, 38, 21, '#101833', 'center', false);
-      label(crashTrial.id + 1 + ' / 5', 114, 40, 23, '#eeeeff', 'center', false);
+      label(crashTrial.id + 1 + ' / ' + exercise.options.length, 114, 40, 23, '#eeeeff', 'center', false);
     } else if (official.length === 1) {
       label('ZEIT', 38, 39, 22, '#101833', 'center', false);
       label('FAHREN', 114, 39, 20, '#eeeeff', 'center', false);
@@ -11607,7 +12061,16 @@ void main() {
     }
     g.restore();
     const wait = gp ? 900 - partAt(d) : 600 - mod(d, 2000),
-      route = (long || gp) && wait > (gp ? 16 : 48) && wait < 155 && !car.w && !S.pause;
+      route =
+        !car.ringOut &&
+        !car.recover &&
+        !car.shove &&
+        !car.ramFlash &&
+        (long || gp) &&
+        wait > (gp ? 16 : 48) &&
+        wait < 155 &&
+        !car.w &&
+        !S.pause;
     const rowY =
       sky && loopAt(d) > 0 && loopAt(d) < 185
         ? small
@@ -11668,14 +12131,25 @@ void main() {
         if (lit) oval('#ffe1d8', x - 3, y - 4, 4);
       }
     }
-    const advice = sky && live && !car.w ? skyHint(car, touch) : '';
+    const contest = car.ringOut
+      ? 'RAUS!  ' + car.ringOut.toFixed(1) + ' s'
+      : car.ramFlash
+        ? 'RAUSGERAMMT!  ×' + car.knockouts
+        : car.recover
+          ? 'ZURÜCK · GESCHÜTZT'
+          : car.shove > 0.16
+            ? 'GEGENLENKEN!'
+            : '';
+    const duelStart = crashTrial?.id === 7 && !car.hitSeq && S.t < 1.24 && !S.pause;
+    const advice =
+      contest || (duelStart ? 'RECHTS LENKEN!' : '') || (sky && live && !car.w ? skyHint(car, touch) : '');
     const msg = S.pause
       ? 'PAUSE'
       : car.w
         ? (official.length === 1 ? 'ZIEL' : 'ZIEL · PLATZ ' + pos) + '   ' + formatTime(car.w)
         : S.t < 0
           ? Math.ceil(-S.t)
-          : !crashTrial && S.t < 0.75
+          : !contest && !crashTrial && S.t < 0.75
             ? 'LOS!'
             : advice
               ? advice
@@ -11694,7 +12168,7 @@ void main() {
                     : motion.dash > 0.03 && !car.surge
                       ? 'DASH!'
                       : effectMessage(car, touch);
-    if (!route) {
+    if (!route || contest) {
       if (!msg && car.last && S.t - car.split < 4)
         label('ABSCHNITT · ' + car.last.toFixed(2) + ' s', cen, rowY, min(30, W / 14), '#ccffff');
       if (msg) {
@@ -11712,7 +12186,40 @@ void main() {
                   : car.phase
                     ? tones[6]
                     : cream;
-        label(msg, cen, rowY + 10, min(car.w ? 36 : S.t < 0.75 ? 75 : 40, W / (car.w ? 16 : 11)), tint);
+        if (duelStart && !contest) {
+          const cue = S.t < 0 ? Math.ceil(-S.t) + '  ·  RECHTS HALTEN!' : 'RECHTS HALTEN!';
+          const size = min(30, W / 16);
+          g.save();
+          g.translate(cen, rowY);
+          g.scale(size / 30, size / 30);
+          slab(-168, -26, 336, 49, ink, 9);
+          label(cue, 0, 10, 26, cream, 'center', false);
+          g.restore();
+        } else if (contest && !S.pause && !car.w) {
+          const size = min(32, W / 16);
+          const hue = car.ringOut ? '#ff8f69' : car.ramFlash ? cream : aqua;
+          g.save();
+          g.translate(cen, rowY);
+          g.scale(size / 32, size / 32);
+          slab(-183, -29, 366, 53, ink, 9);
+          rect(
+            hue,
+            -165,
+            20,
+            330 *
+              (car.ringOut
+                ? car.ringOut / 1.5
+                : car.ramFlash
+                  ? car.ramFlash / 1.48
+                  : car.recover
+                    ? car.recover / 1.4
+                    : car.shove / 0.94),
+            3,
+          );
+          label(contest, 0, 10, 27, hue, 'center', false);
+          g.restore();
+        } else
+          label(msg, cen, rowY + 10, min(car.w ? 36 : S.t < 0.75 ? 75 : 40, W / (car.w ? 16 : 11)), tint);
       }
     }
 
@@ -11787,7 +12294,7 @@ void main() {
     jitter = 0,
     spacing = 1 / 15;
   const fields =
-    'd x v u axis surge b h j r f e k w z s split last path pro flash roll reserve used usedAt comet hyper phase magnet wave grace vortex vd vx dash cool dir chain chainTime chainMove duck quacks rings apex pulse halo slide hop tier flare damage impact service rack yaw spin hitSide hitEnd hitPower scrape noseL noseR doorL doorR tailL tailR hitKind hitSeq hitDelta'.split(
+    'd x v u axis surge b h j r f e k w z s split last path pro flash roll reserve used usedAt comet hyper phase magnet wave grace vortex vd vx dash cool dir chain chainTime chainMove duck quacks rings apex pulse halo slide hop tier flare damage impact service rack yaw spin hitSide hitEnd hitPower scrape noseL noseR doorL doorR tailL tailR hitKind hitSeq hitDelta back shove ramBy ramSide ramSpeed ringOut recover ramFlash knockouts slipTime'.split(
       ' ',
     );
   // Für laufende Rennen ganzzahlige Millimeterwerte übertragen. Die Lobby nutzt vollständige Daten.
@@ -11844,13 +12351,31 @@ void main() {
     } else if (id === 2) {
       Object.assign(a, { d: 302, v: 18 });
       Object.assign(b, { x: -0.64, v: 60, comet: 1.6 });
+    } else if (id === 7) {
+      Object.assign(a, { x: 3.55, d: 278, v: 34 });
+      Object.assign(b, { x: 9.35, d: 278, v: 34 });
+      crashTrial.until = 3.7;
+    } else if (id === 5 || id === 6) {
+      const [inside, outside] = id === 5 ? [a, b] : [b, a];
+      Object.assign(inside, {
+        x: S.sport ? 8.5 : 8.73,
+        d: 339,
+        v: 36,
+        u: 16.5,
+        yaw: S.sport ? 0.21 : 0.07,
+        rack: 0.85,
+      });
+      Object.assign(outside, { x: 11.79, d: 339.51, v: 34 });
+      crashTrial.until = 2.12;
     } else {
       Object.assign(a, { x: S.sport ? 5.9 : 10.5, v: 48, u: 17, yaw: 0.39 });
     }
     screen(true);
   }
   function endTrial() {
-    if (S.c[0].hitSeq) crashTrial.until = min(crashTrial.until, S.t + (crashTrial.id === 4 ? 1.78 : 1.25));
+    if (crashTrial.id === 7 && S.c[0].knockouts) crashTrial.until = min(crashTrial.until, S.t + 1.95);
+    if (crashTrial.id < 5 && S.c[0].hitSeq)
+      crashTrial.until = min(crashTrial.until, S.t + (crashTrial.id === 4 ? 1.78 : 1.25));
     if (S.t < crashTrial.until) return;
     crashTrial.over = S.pause = true;
     reset();
@@ -12016,6 +12541,7 @@ void main() {
           ? 'Karosserieschaden'
           : 'Kein Schaden',
     );
+
     put('inspectLoss', Math.ceil(c.damage) + ' %');
     let worst = 4;
     for (const [i, b] of Array.from(zoneList.children).entries()) {
@@ -12043,7 +12569,11 @@ void main() {
       showroom
         ? '360°  /  FAHRZEUG'
         : crashTrial
-          ? 'CRASHTEST  /  ' + exercise.value.toUpperCase()
+          ? crashTrial.id === 7 && crashTrial.over
+            ? S.c[0].knockouts
+              ? 'ERFOLGREICH RAUSGERAMMT'
+              : 'NOCHMAL MIT MEHR SCHWUNG'
+            : 'CRASHTEST  /  ' + exercise.value.toUpperCase()
           : 'PAUSE  /  SCHADENSANALYSE',
     );
     inspector.hidden = showroom;
@@ -12060,7 +12590,10 @@ void main() {
           ),
       ),
     );
-    inspector.value = String(me);
+    // Bei einem erfolgreichen Rammversuch direkt den Schaden am
+    // getroffenen Fahrzeug zeigen. Der eigene Wagen bleibt auswählbar.
+    const showTarget = crashTrial?.over && (crashTrial.id === 5 || crashTrial.id === 7) && S.c[0].knockouts;
+    inspector.value = String(showTarget ? 1 : me);
     inspector.disabled = S.c.length === 1;
     selectBody();
     if (showroom) put('inspectHit', carGT ? '808 GT' : 'Fennec');
@@ -12951,6 +13484,7 @@ void main() {
             : 'PLATZ ' + pos + ' / ' + rank.length;
       const result = document.createElement('strong');
       result.textContent = winner.w ? formatTime(winner.w) : 'Zeitlimit erreicht';
+      if (winner.knockouts) result.textContent += ' · ' + winner.knockouts + '× rausgerammt';
       if (S.c[me].quacks) result.textContent += ' · ' + S.c[me].quacks + '× Quak-Turbo';
       podium.replaceChildren(title, result);
     }
@@ -13154,11 +13688,11 @@ void main() {
           c.quacks > 800 ||
           c.duck > 2.4 ||
           c.chainTime > 8 ||
-          c.vd < -16 ||
+          c.vd < -20 ||
           c.vd > 24000 ||
           timers.some((k) => c[k] < 0 || c[k] > 10) ||
           abs(c.x) > roadEdge ||
-          c.d < -16 ||
+          c.d < -20 ||
           c.d > 24000,
       )
     )
@@ -13235,6 +13769,16 @@ void main() {
       const p = a.c[c.i];
       const elapsed = max(0, at - a.t);
       const { d, v, u } = c;
+      // Die Kante und die neue Spur sind getrennte Positionen. Keine
+      // Zwischenbilder quer durch andere Fahrzeuge interpolieren.
+      if (p.ringOut || c.ringOut) {
+        Object.assign(c, p);
+        if (p.ringOut) {
+          c.ringOut = max(0.001, p.ringOut - elapsed);
+          if (b?.c[c.i].ringOut) c.d += (b.c[c.i].d - p.d) * clip(elapsed / (b.t - a.t), 0, 1);
+        }
+        continue;
+      }
       const lateral = own ? c.x + dashTravel(c, dt) : 0;
       const steer = own ? steeringAngle(c, keys, dt, localAxis, profile) : 0;
       Object.assign(c, p);
@@ -13261,6 +13805,7 @@ void main() {
       c.x = clip(c.x, -roadEdge, roadEdge);
       if (c.path && c.x * c.path < divider(c.d)) c.x = divider(c.d) * c.path;
     }
+    settle(S.c);
   }
   // Ein gescheiterter WebRTC-Kanal meldet nicht immer ein PeerJS-close.
   function watchConnection(c, drop) {
@@ -15096,6 +15641,9 @@ void main() {
       xp += c.apex * 14 + c.rings * 10;
       coins += c.apex * 10 + c.rings * 8;
     }
+    const rams = min(c.knockouts, 5);
+    xp += rams * 10;
+    coins += rams * 5;
     const old = { ...career };
     career.races++;
     career.wins += Number(win);
@@ -15158,6 +15706,19 @@ void main() {
       [-1, 0, 1].includes(c.hitEnd) &&
       integer(c.hitKind, 2) &&
       integer(c.hitSeq, 9999) &&
+      c.back >= 0 &&
+      c.back <= 24000 &&
+      integer(c.knockouts, 29999) &&
+      integer(c.ramBy, 8) &&
+      [-1, 0, 1].includes(c.ramSide) &&
+      c.ramSpeed >= 0 &&
+      c.ramSpeed <= 38 &&
+      c.shove <= 0.941 &&
+      c.ringOut <= 1.501 &&
+      c.recover <= 1.401 &&
+      c.ramFlash <= 1.481 &&
+      c.slipTime <= 0.801 &&
+      (!c.ringOut || (c.ramSide !== 0 && c.ramBy !== 0 && !c.w)) &&
       c.hitDelta >= 0 &&
       c.hitDelta <= 150 &&
       c.hitPower >= 0 &&
@@ -15229,6 +15790,16 @@ void main() {
           'hitKind',
           'hitSeq',
           'hitDelta',
+          'back',
+          'shove',
+          'ramBy',
+          'ramSide',
+          'ramSpeed',
+          'ringOut',
+          'recover',
+          'ramFlash',
+          'knockouts',
+          'slipTime',
           'scrape',
         ])
           c[key] ??= 0;
@@ -15249,7 +15820,7 @@ void main() {
           !c ||
           c.i !== i ||
           !fields.every((k) => Number.isFinite(c[k]) && abs(c[k]) < 30000) ||
-          c.d < -16 ||
+          c.d < -20 ||
           c.d > length ||
           !skyFields(c) ||
           abs(c.x) > roadEdge ||

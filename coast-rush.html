@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#071632">
   <link rel="canonical" href="https://abannews.com/coast-rush.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=drive6">
-  <link rel="stylesheet" href="/css/coast-rush.css?v=drive6">
+  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=impact7">
+  <link rel="stylesheet" href="/css/coast-rush.css?v=impact7">
 </head>
 <body>
 <canvas id="view">Für das Rennen braucht dein Browser Canvas.</canvas>
@@ -92,6 +92,9 @@
         <option>Hecktreffer</option>
         <option>Leitplanke</option>
         <option>Kettenreaktion</option>
+        <option selected>Rausrammen</option>
+        <option>Überschlag</option>
+        <option>Rammduell</option>
       </select>
     </div>
     <button type="button" id="host">Online-Raum erstellen</button>
@@ -186,6 +189,7 @@
       </select>
       <p id="steerTip"></p>
       <p><b>Drift</b> · Ab 47 km/h in die Kurve lenken und Drift halten. Nach dem Hüpfer lenkt das Fahrzeug mit. Gegenlenken öffnet den Radius. Lass bei türkisen, goldenen oder pinken Funken für einen zunehmend längeren Turbo los.</p>
+      <p><b>Rausrammen</b> · Fahre innen neben einen Gegner und lenke mit Schwung in seine Seite. Ein kräftiger Stoß zur Außenplanke kann ihn über die Kante drücken. Gegenlenken und Bremsen helfen beim Abfangen. Im Tunnel hält die Wand. Nach 1,5 Sekunden geht es mit kurzem Schutz weiter. Pro Rauswurf bekommst du im Ziel 10 XP und 5 Münzen für die ersten fünf Treffer. Im Crashtest kannst du beide Seiten ausprobieren.</p>
       <p><b>Schaden</b> · Streifst du die Leitplanke, verlierst du Tempo. Bei harten Treffern kann das Heck ausbrechen. Schäden kosten Anzug und Haftung. Pausiere nach einem Unfall mit Esc oder der Pausentaste, um alle sechs Zonen zu prüfen. Im Crashtest kannst du ausweichen, bremsen oder den Aufprall ausprobieren. Die Übung verändert deinen Spielstand nicht. Ein Schild repariert 25 Punkte, die grüne Spur 35 und ein Zwischenzeitbogen 20. Jedes Rennen startet mit einem intakten Fahrzeug.</p>
       <p><b>Überholen</b> · Fahre im Windschatten. Wenn „Ausscheren“ erscheint, lenke auf die freie Seite. Sobald du Platz hast, beschleunigt dein Wagen. Im Kartmodus kannst du auch einen Dash einsetzen.</p>
       <p><b>Tastatur</b> · Lenke mit A/D oder den Pfeilen. Im Kartmodus startet Umschalt einen Dash. S bremst, die Leertaste driftet. Auch ein Doppeltipp in dieselbe Richtung löst einen Dash aus.</p>
@@ -202,7 +206,7 @@
       <p><b>Hyper mit bis zu 250 km/h</b> · Sammle Turbo und Komet. Setze beide innerhalb von 1,5 Sekunden ein, egal in welcher Reihenfolge. Drücke dafür zweimal E oder tippe zweimal auf „Extra“.</p>
       <p>Halte in der Kurve Drift oder die Leertaste und lass für einen Turbo los. Drücke beim Sprung noch einmal in der Luft. In der Mitte des Sprungs bekommst du den stärksten Schub.</p>
       <p>Lenke mit den Pfeilen oder A und D. Mit S bremst du. Die drei Kristalle auf der Strecke zeigen dir, welches Extra du in welcher Spur bekommst. Du kannst zwei tragen. Nutze das erste mit E oder „Extra“. Drücke Q oder tippe auf die Reserve, um sie nach vorne zu holen.</p>
-      <p>Der Gastgeber wählt das Start-Extra für alle. Kombiniere zum Beispiel Phantom mit Komet, um durchs Feld zu ziehen. Ein Schild oder ein gut getimter Sprung schützt vor Wirbel und Welle. An Gabelungen gibt dir Türkis einen Schild und Violett führt zur Rampe.</p>
+      <p>Der Gastgeber wählt das Start-Extra für alle. Phantom schützt vor Schaden und gibt beim knappen Überholen Turbo. Die Wagen bleiben auch mit Schild oder Phantom fest. Ein Schild oder ein gut getimter Sprung schützt vor Wirbel und Welle. An Gabelungen gibt dir Türkis einen Schild und Violett führt zur Rampe.</p>
       <p>Erstelle einen Raum und teile die Einladung über WhatsApp. Deine Freunde öffnen den Link und tippen auf „Beitreten“. Du kannst auch einen kopierten Link ins Codefeld einfügen. Jeder spielt auf seinem Gerät. Freie Plätze übernehmen Bots. Lass als Gastgeber den Tab offen und im Vordergrund. Online verbindet euch PeerJS über WebRTC. Dabei können andere Teilnehmer deine IP-Adresse sehen.</p>
     </details>
     <details id="settings">
@@ -343,6 +347,6 @@
   <input type="range" id="motorLevel" min="0" max="100" value="73">
   <div class="deckFoot"><span id="radioStatus" role="status"></span><button type="button" id="muteDeck">Ton ausschalten</button></div>
 </section>
-<script src="/js/coast-rush.js?v=drive6"></script>
+<script src="/js/coast-rush.js?v=impact7"></script>
 </body>
 </html>
