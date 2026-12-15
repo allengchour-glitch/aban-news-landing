@@ -15720,6 +15720,99 @@ function spawnKind(baby){
   var k={mesh:m,name:nm,x:cx(3),z:cz(GH-2),rot:0,alter:baby?0:2,walkT:0,path:[],emoji:null,emoT:0,net:null,baby:!!baby};
   kinder.push(k);return k;}
 // Realistische geriggte Charaktere (Meshy-Rigging, echte Walk-Animation)
+/* 🎞️ ANIMATIONS-BIBLIOTHEK (User: "bessere animationen, wie die profis").
+   th_mann und th_frau bringen genau EINEN Clip mit (Gehen). Stehen war darum ein eingefrorenes
+   Geh-Bild, und Rennen derselbe Schritt, nur schneller abgespielt. `hero_meshy.glb` hat dasselbe
+   Skelett (24 Gelenke, gleiche Namen, gleicher Rigger) und dazu «idle» und «run». Von dort kommen
+   nur die DREHUNGEN der Knochen (keine Verschiebung, keine Skalierung — die Figuren sind
+   verschieden gross), und die drei Zustaende werden weich ueberblendet statt umgeschaltet. */
+var ANIM_BIB=null,ANIM_BIB_LAEDT=false,ANIM_SPENDER="anime_boy.glb";
+/* ⚠️ «idle» KOMMT NICHT VOM SPENDER. Gemessen (Fussabstand vor/zurueck durch Hueftjoehe):
+   hero_meshy 0,85 · class_ranger 0,87 · anime_boy 0,72 · anime_girl 0,55 — alles Kampfstellungen,
+   die Modelle stammen aus Kampfspielen. Eine Bewohnerin, die im Wohnzimmer im Ausfallschritt
+   steht, ist schlechter als ein eingefrorenes Bild. Das Atmen im Stand entsteht darum aus der
+   EIGENEN neutralen Haltung der Figur (Stand-Bild des Geh-Clips, t = 1,049 s) plus kleinen
+   Drehungen in Welt-Achsen: Brust hebt sich, Gewicht wandert, Kopf schaut leicht umher. */
+function animAtmen(sim,gehClip){
+  var root=sim.glb,mx=new THREE.AnimationMixer(root),ak=mx.clipAction(gehClip);ak.play();mx.setTime(1.049);root.updateMatrixWorld(true);
+  var qr=new THREE.Quaternion();root.getWorldQuaternion(qr);qr.invert();
+  var N=97,D=8,zeiten=new Float32Array(N),spuren=[],X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(0,0,1);
+  for(var i=0;i<N;i++)zeiten[i]=D*i/(N-1);
+  /* je Knochen: [Achse, Ausschlag in Grad, Perioden je 8 s, Phase] — klein halten, sonst wirkt es wie Schwanken */
+  var plan={Hips:[[Z,0.9,1,0]],Spine:[[Z,-0.7,1,0],[X,0.5,2,0]],Spine01:[[X,0.8,2,0.3]],Spine02:[[X,1.1,2,0.5]],
+            neck:[[Y,2.2,1,1.2]],Head:[[Y,2.6,1,1.5],[X,0.9,2,2.0]],
+            LeftArm:[[X,1.6,2,2.4],[Z,0.7,1,0.4]],RightArm:[[X,1.6,2,2.6],[Z,-0.7,1,0.4]],LeftForeArm:[[X,1.2,2,2.9]],RightForeArm:[[X,1.2,2,3.1]]};
+  root.traverse(function(b){if(!b.isBone)return;var basis=b.quaternion.clone(),pl=plan[b.name];
+    var w=new Float32Array(N*4),pw=new THREE.Quaternion(),pwi=new THREE.Quaternion(),r=new THREE.Quaternion(),e=new THREE.Quaternion(),q=new THREE.Quaternion();
+    if(b.parent){b.parent.getWorldQuaternion(pw);pw.premultiply(qr);}pwi.copy(pw).invert();
+    for(var i=0;i<N;i++){q.copy(basis);
+      if(pl){r.set(0,0,0,1);for(var k=0;k<pl.length;k++){var a=1.7*pl[k][1]*Math.PI/180*Math.sin(6.2832*pl[k][2]*i/(N-1)+pl[k][3]);e.setFromAxisAngle(pl[k][0],a);r.premultiply(e);}
+        /* Weltdrehung r in den lokalen Rahmen des Knochens holen: lokal' = Eltern^-1 * r * Eltern * lokal */
+        q.copy(pwi).multiply(r).multiply(pw).multiply(basis);}
+      w[i*4]=q.x;w[i*4+1]=q.y;w[i*4+2]=q.z;w[i*4+3]=q.w;}
+    spuren.push(new THREE.QuaternionKeyframeTrack(b.name+".quaternion",zeiten,w));});
+  /* Die Huefte bleibt auf der Hoehe des Stand-Bilds; ohne diese Spur fiele sie auf die in der Datei gespeicherte Schritt-Haltung zurueck. */
+  root.traverse(function(b){if(b.isBone&&b.name==="Hips")spuren.push(new THREE.VectorKeyframeTrack("Hips.position",[0,D],[b.position.x,b.position.y,b.position.z,b.position.x,b.position.y,b.position.z]));});
+  ak.stop();mx.uncacheRoot(root);
+  return new THREE.AnimationClip("atmen",D,spuren);}
+/* ⚠️ GLEICHE KNOCHENNAMEN HEISSEN NICHT GLEICHE RUHELAGE. Die erste Fassung uebernahm die
+   Drehungen des Spenders unveraendert: die Messung war gruen (Gewichte, Bewegung), das Bild
+   zeigte die Figur im Stand in einem tiefen Ausfallschritt. Jeder Rigger legt die lokalen
+   Achsen je Modell neu. Darum wird umgerechnet, in WELT-Drehungen:
+     Abweichung = SpenderWelt(t) * SpenderRuhe^-1      (was der Knochen gegenueber seiner Ruhe tut)
+     ZielWelt   = Abweichung * ZielRuhe
+     ZielLokal  = ElternZielWelt^-1 * ZielWelt
+   Die Ruhelage der Zielfigur wird beim Laden gemerkt (`animRuhe`), bevor ein Clip laeuft. */
+/* ⚠️ UND DIE DATEI LIEGT NICHT IN DER GRUNDHALTUNG. Zweite Fassung: Ruhe = Haltung beim Laden.
+   Bild: Oberkoerper aufrecht, Beine weiter im Schritt — th_mann.glb ist mitten im Gehen
+   gespeichert. Die echte Grundhaltung steht im Skelett selbst: `boneInverses` sind die
+   Kehrwerte der Knochen-Weltmatrizen im Moment des Bindens (dort passt das Netz zum Skelett). */
+function animRuhe(root){var R={},qr=new THREE.Quaternion(),q=new THREE.Quaternion(),bind={},m=new THREE.Matrix4(),p=new THREE.Vector3(),sk=new THREE.Vector3();
+  root.updateMatrixWorld(true);root.getWorldQuaternion(qr);qr.invert();
+  root.traverse(function(n){if(n.isSkinnedMesh&&n.skeleton)n.skeleton.bones.forEach(function(b,i){if(bind[b.name]||!n.skeleton.boneInverses[i])return;
+    m.copy(n.skeleton.boneInverses[i]).invert();var bq=new THREE.Quaternion();m.decompose(p,bq,sk);bind[b.name]=bq;});});
+  root.traverse(function(n){if(!n.isBone)return;var e=n.parent,pq=new THREE.Quaternion();
+    if(e){e.getWorldQuaternion(pq);pq.premultiply(qr);}
+    if(bind[n.name])q.copy(bind[n.name]);else{n.getWorldQuaternion(q);q.premultiply(qr);}
+    R[n.name]={q:q.clone(),eltern:(e&&e.isBone)?e.name:null,elternQ:pq};});
+  return R;}
+function animBibLaden(){if(ANIM_BIB||ANIM_BIB_LAEDT||!GL)return;ANIM_BIB_LAEDT=true;
+  GL.load("/models/"+ANIM_SPENDER,function(g){
+    var clips={};(g.animations||[]).forEach(function(c){if(c.name==="run")clips[c.name]=c;});
+    if(!clips.run){ANIM_BIB_LAEDT=false;return;}
+    /* Netz und Texturen des Spenders werden nie gezeigt: freigeben, das Skelett bleibt zum Umrechnen. */
+    g.scene.traverse(function(o){if(o.geometry)o.geometry.dispose();var m=o.material;if(m){(Array.isArray(m)?m:[m]).forEach(function(q){if(q.map)q.map.dispose();q.dispose();});}});
+    ANIM_BIB={szene:g.scene,ruhe:animRuhe(g.scene),clips:clips,fertig:{}};
+    sims.forEach(animBibAn);
+  },undefined,function(){ANIM_BIB_LAEDT=false;});}
+/* Einen Spender-Clip fuer EINE Zielfigur umrechnen (30 Stuetzstellen je Sekunde, einmal je Modell). */
+function animUmrechnen(clip,ziel){
+  var B=ANIM_BIB,sz=B.szene,mx=new THREE.AnimationMixer(sz),ak=mx.clipAction(clip);ak.play();
+  var kn=[];sz.traverse(function(n){if(n.isBone&&ziel[n.name]&&B.ruhe[n.name])kn.push(n);});   /* traverse: Eltern vor Kindern */
+  var n9=Math.max(2,Math.ceil(clip.duration*30)+1),zeiten=new Float32Array(n9),werte={},welt={};
+  kn.forEach(function(b){werte[b.name]=new Float32Array(n9*4);});
+  var qr=new THREE.Quaternion(),qw=new THREE.Quaternion(),d=new THREE.Quaternion(),tw=new THREE.Quaternion(),pi=new THREE.Quaternion(),inv=new THREE.Quaternion();
+  for(var i=0;i<n9;i++){var t=Math.min(clip.duration,i/30);zeiten[i]=t;mx.setTime(t);sz.updateMatrixWorld(true);
+    sz.getWorldQuaternion(qr);qr.invert();
+    for(var k=0;k<kn.length;k++){var b=kn[k],zr=ziel[b.name];
+      b.getWorldQuaternion(qw);qw.premultiply(qr);
+      inv.copy(B.ruhe[b.name].q).invert();d.copy(qw).multiply(inv);          /* Abweichung von der Ruhe */
+      tw.copy(d).multiply(zr.q);welt[b.name]=(welt[b.name]||new THREE.Quaternion()).copy(tw);
+      pi.copy((zr.eltern&&welt[zr.eltern])?welt[zr.eltern]:zr.elternQ).invert();
+      tw.premultiply(pi);tw.normalize();
+      /* gleiches Vorzeichen wie die Stuetzstelle davor, sonst dreht die Ueberblendung den langen Weg */
+      var w=werte[b.name],o=i*4;if(i>0&&(w[o-4]*tw.x+w[o-3]*tw.y+w[o-2]*tw.z+w[o-1]*tw.w)<0){tw.x=-tw.x;tw.y=-tw.y;tw.z=-tw.z;tw.w=-tw.w;}
+      w[o]=tw.x;w[o+1]=tw.y;w[o+2]=tw.z;w[o+3]=tw.w;}}
+  ak.stop();mx.uncacheRoot(sz);
+  /* Ruhelage des Spenders wiederherstellen, damit der naechste Clip wieder von ihr ausgeht */
+  return new THREE.AnimationClip("bib_"+clip.name,clip.duration,kn.map(function(b){return new THREE.QuaternionKeyframeTrack(b.name+".quaternion",zeiten,werte[b.name]);}));}
+function animBibAn(s){if(!ANIM_BIB||!s||!s.mixer||!s.walkAction||s.akt||!s._ruhe)return;
+  var key=s._ruheKey||"?",F=ANIM_BIB.fertig[key];
+  if(!F){F=ANIM_BIB.fertig[key]={idle:animAtmen(s,s.walkAction.getClip()),run:animUmrechnen(ANIM_BIB.clips.run,s._ruhe)};}
+  s.akt={idle:s.mixer.clipAction(F.idle),run:s.mixer.clipAction(F.run)};
+  s.akt.idle.play();s.akt.run.play();s.akt.idle.setEffectiveWeight(0);s.akt.run.setEffectiveWeight(0);
+  s.akt.idle.time=Math.random()*F.idle.duration;               /* nicht alle im Gleichtakt atmen */
+  s._gw={walk:1,idle:0,run:0};s.walkAction.paused=false;}
 function attachRealChar(sim,file,height){
   if(!GL)return;
   GL.load("/models/"+file,function(g){
@@ -15737,12 +15830,13 @@ function attachRealChar(sim,file,height){
     // prozedurale Teile ausblenden (Sprite-Emojis bleiben moeglich)
     sim.mesh.children.slice().forEach(function(c){if(!c.isSprite)c.visible=false;});
     sim.mesh.add(root);
-    sim.glb=root;sim.gelenke={};
+    sim.glb=root;sim.gelenke={};sim._ruhe=animRuhe(root);sim._ruheKey=file;   /* Ruhelage merken, BEVOR ein Clip die Knochen bewegt */
     root.traverse(function(n){if(n.isBone&&/^(Spine|Head|LeftArm|RightArm|LeftForeArm|RightForeArm)$/.test(n.name))sim.gelenke[n.name]={bone:n,basis:new THREE.Quaternion(),aktiv:false};});
     if(g.animations&&g.animations.length){
       sim.mixer=new THREE.AnimationMixer(root);
       sim.walkAction=sim.mixer.clipAction(g.animations[0]);
-      sim.walkAction.play();sim.walkAction.paused=true;}
+      sim.walkAction.play();sim.walkAction.paused=true;
+      animBibLaden();animBibAn(sim);}
   },undefined,function(){});}
 var sims=simDefs.map(function(sd,i){
   return {name:sd.name,mesh:mkBewohner(sd),x:cx(2+i*2),z:cz(GH-2),rot:0,
@@ -16923,7 +17017,15 @@ function updSim(s,si,dt,now){
        `s._v` das SOLL-Tempo von simWalk (Anfahren/Ausrollen). Beide im selben Feld haetten sich jedes Bild
        ueberschrieben: das gemessene Tempo (in Kurven kleiner) waere als Soll zurueckgeflossen. */
     var v9=Math.hypot(dx9,dz9)/Math.max(dt,0.001);s._vg=(s._vg||0)*0.6+v9*0.4;
-    if(s.walkAction){var a9=s.walkAction;
+    if(s.akt){
+      /* Stehen = Atmen (idle), bis 3,3 m/s Gehen, darueber Rennen. Die Gewichte laufen weich
+         aufeinander zu (rund 0,25 s), das Abspieltempo folgt dem echten Weg je Bild. */
+      var ziel9=(s.state!=="dance"&&moving&&s._vg>0.25)?(s._vg>3.3?"run":"walk"):"idle",g9=s._gw,k9=Math.min(1,dt*9);
+      g9.walk+=((ziel9==="walk"?1:0)-g9.walk)*k9;g9.run+=((ziel9==="run"?1:0)-g9.run)*k9;g9.idle+=((ziel9==="idle"?1:0)-g9.idle)*k9;
+      s.walkAction.paused=false;s.walkAction.setEffectiveWeight(g9.walk);s.akt.run.setEffectiveWeight(g9.run);s.akt.idle.setEffectiveWeight(g9.idle);
+      s.walkAction.timeScale=Math.min(2.6,Math.max(0.5,s._vg/1.45));s.akt.run.timeScale=Math.min(1.5,Math.max(0.6,s._vg/5.2));
+      s._at=s.walkAction.time;}
+    else if(s.walkAction){var a9=s.walkAction;
       if(s.state==="dance"){a9.paused=true;a9.time=1.049;s.mixer.update(0);}
       else if(moving&&s._vg>0.05){a9.paused=false;a9.timeScale=Math.min(2.6,Math.max(0.25,s._vg/1.45));} /* Untergrenze 0,25 statt 0,55: seit th-runde90 faehrt die Figur an (0 → 2,6 m/s in 27 Schritten) — bei 0,52 m/s liefen die Beine sonst 50 % zu schnell (probe-schritt) */
       else{var tn=a9.time,tp=(s._at!==undefined?s._at:tn);   /* Zeit vor/nach dem letzten mixer.update */
