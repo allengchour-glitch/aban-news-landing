@@ -288,7 +288,7 @@
     }
     return aim;
   }
-  const airtime = (c) => (sky && partAt(c.d) >= 225 && partAt(c.d) < 375 ? launchTime : 0.84);
+  const airtime = (c) => c.flight || (sky && partAt(c.d) >= 225 && partAt(c.d) < 375 ? launchTime : 0.84);
   const jumpFraction = (c) => clip(c.j / airtime(c), 0, 1);
   const onRamp = (n) => sky && mod(n, gp ? 20 : 12) === 3;
   const reserved = (n) => sky && hasLoop(n * step) && mod(n, gp ? 20 : 12) >= 5 && mod(n, gp ? 20 : 12) <= 9;
@@ -312,7 +312,8 @@
   function skyVelocity(c, tap, dt, v, top, brake) {
     const s = loopAt(c.d);
     const ramp = partAt(c.d) - 187;
-    if (ramp >= 0 && ramp < rampSpan && !c.j) c.v = max(c.v, 7 + 27 * ease(ramp / rampSpan));
+    if (!S.sport && ramp >= 0 && ramp < rampSpan && !c.j) c.v = max(c.v, 7 + 27 * ease(ramp / rampSpan));
+    if (S.sport && c.j) return;
     if (c.j && airtime(c) > 1) c.v = max(c.v, 28);
     if (s >= -70 && s < 180) {
       if (tap & 8 && summitOpen(c)) {
@@ -337,6 +338,7 @@
   function ringCrossing(c, d) {
     const meter = partAt(d);
     if (meter < 257 && meter + c.d - d >= 257 && c.j && abs(c.x - skyRingAt(d)) < 2.6) {
+      if (S.sport && Math.hypot(c.x - skyRingAt(d), flyingHeight(c) + 0.65 - 8.38) > 2.86) return;
       c.rings++;
       c.halo = 1.2;
       c.b = max(c.b, 2.75);
@@ -346,7 +348,17 @@
   const rampRise = 4.6,
     rampSpan = 38;
   function rampHeight(m) {
-    return rampRise * clip(m / rampSpan, 0, 1) ** 3;
+    return rampRise * clip(m / rampSpan, 0, 1) ** (S.sport ? 2 : 3);
+  }
+  function rampGradient(m) {
+    const power = S.sport ? 2 : 3;
+    return ((power * rampRise) / rampSpan) * clip(m / rampSpan, 0, 1) ** (power - 1);
+  }
+  function jumpTime(v) {
+    // Freier Fall von der Schanzenhöhe. Die Vertikalkomponente folgt der
+    // Tangente, bei Turbo begrenzt sie die Reichweite vor dem Looping.
+    const vz = min(9.1, v * rampGradient(rampSpan));
+    return (vz + Math.sqrt(vz * vz + 2 * gravity * rampRise)) / gravity;
   }
   function launchHeight(d) {
     const x = partAt(d);
@@ -355,6 +367,10 @@
   function flyingHeight(c) {
     const j = jumpFraction(c),
       elapsed = 1 - j;
+    if (S.sport) {
+      const duration = airtime(c);
+      return (duration > 0.9 ? rampRise * j : 0) + 0.5 * gravity * duration * duration * j * elapsed;
+    }
     if (airtime(c) < 1) return 4 * 2.65 * j * elapsed;
     // Am Absprung entspricht die Steigung der Rampentangente. Der
     // Geschwindigkeitseinfluss klingt bis zur Landung weich ab.
@@ -420,6 +436,9 @@
         ramFlash: 0,
         knockouts: 0,
         slipTime: 0,
+        loadLong: 0,
+        loadSide: 0,
+        flight: 0,
         noseL: 0,
         noseR: 0,
         doorL: 0,
@@ -892,9 +911,87 @@
     c.service = 1.25;
   }
 
+  // Sport. Alle Kräfte sind durch die Fahrzeugmasse geteilt und in m/s².
+  // Gleicher Kurvenradius wie in der 3D-Straße, auch bei der automatischen Anfahrt.
+  const gravity = 9.81,
+    halfTrack = 0.81,
+    cgHeight = 0.49;
+  const turnRate = (d) => 0.64 * curve(d);
+  function sportPace(c, maxSpeed, parts) {
+    // v² = vZiel² + 2as. Vor einer engen Kurve Gas wegnehmen oder bremsen.
+    // Die Linie bestimmt weiterhin der Fahrer. Keine zusätzliche Seitenkraft.
+    let square = maxSpeed * maxSpeed;
+    const grip = (10.8 + 0.22 * parts[2]) * (1 - 0.0016 * c.damage);
+    for (let m = 0; m <= min(88, 20 + 2 * c.v); m += 8) {
+      const k = abs(turnRate(c.d + m));
+      if (k > 0.002) square = min(square, grip / k + max(0, m - 4) * 13.8);
+    }
+    return Math.sqrt(square);
+  }
+  function airDrag(c) {
+    return (0.00039 + 0.0000028 * min(75, c.doorL + c.doorR)) * c.v * c.v;
+  }
+  function sportGrade(d) {
+    const x = partAt(d) - 187;
+    return (
+      (sky && x >= 0 && x < rampSpan ? rampGradient(x) : 0) +
+      (long || gp ? (roadHeight(d + 1) - roadHeight(d - 1)) * 0.5 : 0)
+    );
+  }
+  function dirtAt(x) {
+    return ease((abs(x) - shoulderEdge + 0.18) / 0.48);
+  }
+  function shoulderShare(c) {
+    if (c.h || c.phase || abs(c.x) < shoulderEdge - 2) return 0;
+    const sa = sin(c.yaw),
+      half = halfTrack * cos(c.yaw);
+    const front = c.x + frontArm * sa,
+      rear = c.x - rearArm * sa;
+    return (dirtAt(front - half) + dirtAt(front + half) + dirtAt(rear - half) + dirtAt(rear + half)) * 0.25;
+  }
+  function sportResistance(c) {
+    const slope = sportGrade(c.d);
+    return 0.16 + airDrag(c) + (gravity * slope) / Math.sqrt(1 + slope * slope) + 0.95 * shoulderShare(c);
+  }
+  function motorRequest(c, top, parts, pedal, brake, automatic) {
+    if (c.j) return 0;
+    const v = c.v,
+      wear = c.damage * 0.01;
+    const coast = 0.39 + 0.012 * v;
+    const braking = coast + (10.65 - coast) * brake;
+    const drive =
+      min(8.15, 163 / max(v, 1)) *
+      (1 + 0.05 * parts[1]) *
+      (1 - 0.34 * wear) *
+      (1 - c.impact * 2.2 * c.hitPower);
+    const target = top * (1 - wear * 0.125) * (1 - 0.48 * shoulderShare(c));
+    const control = automatic ? sportPace(c, target, parts) : target;
+    // Beim Überschreiten der Nenngeschwindigkeit ausrollen. Nur der
+    // Kurvenassistent und Hindernisse können aktiv verzögern.
+    const assist = c.z || (automatic && control < target - 0.05) ? clip((v - control) * 1.9, 0, 8.6) : 0;
+    if (brake || !pedal) return -max(braking, assist);
+    if (assist) return -assist;
+    const torque = clip((control - v) * 1.55 + 0.16 + airDrag(c), -coast, drive);
+    return torque * pedal - coast * (1 - pedal);
+  }
+  function sportSpeed(c, top, dt, wheels, brake) {
+    if (c.j) return c.v - dt * airDrag(c);
+    let a = wheels - sportResistance(c);
+    if (!brake && !c.z && (c.comet || c.duck || c.surge || c.b)) {
+      // Der Extraschub wirkt zusätzlich zum Antrieb, unabhängig vom Reifengrip.
+      a +=
+        clip((top * (1 - c.damage * 0.00045) - c.v) * 3.9 - a, 0, 32) *
+        (1 - shoulderShare(c)) *
+        (1 - ease((-wheels - 1.5) / 3.5));
+    }
+    return c.v + dt * a;
+  }
+
   // Längsdynamik in m/s. Begrenzter Antrieb bei niedriger Geschwindigkeit,
   // Leistungsgrenze bei hohem Tempo. Das Gas kann zum Rollen gelöst werden.
-  function traction(c, top, dt, parts, pedal = 1, brake = c.k & 4 ? 1 : 0) {
+  function traction(c, top, dt, parts, pedal = 1, brake = c.k & 4 ? 1 : 0, wheels = null) {
+    if (S.sport)
+      return sportSpeed(c, top, dt, wheels ?? motorRequest(c, top, parts, pedal, brake, false), brake);
     const powered = c.comet || c.duck || c.surge || c.b;
     const v = c.v;
     if (c.j) {
@@ -962,7 +1059,7 @@
     // den Radius, ohne den aufgebauten Schub sofort zu verwerfen.
     if (!c.slide && abs(turn) >= 0.12 && !c.hop) {
       c.slide = Math.sign(turn);
-      c.hop = hopTime;
+      c.hop = S.sport ? 0 : hopTime;
     }
     if (!c.slide) return;
     const into = turn * c.slide;
@@ -974,86 +1071,122 @@
       c.r = min(1.8, c.r + dt * (0.97 + 0.39 * into + 0.2 * corner) * corner);
     } else c.r = max(0, c.r - dt * (bend < -0.004 ? 1.6 : 0.32));
   }
-  // Einspurmodell in Bahnkoordinaten. x und u liegen quer zur Fahrbahn.
+  // Vier Radaufstandspunkte in Bahnkoordinaten. x und u liegen quer zur Fahrbahn.
   // yaw ist der Winkel zur Tangente, spin die relative Gierrate in rad/s.
   // Gleiche Fahrzeugmasse für alle. Trägheitsmoment pro kg in m².
   const inertia = 1.52,
     frontArm = 1.18,
     rearArm = 1.42;
-  function axleLoss(left, right, shift) {
-    return min(0.22, (left * (1 + shift) + right * (1 - shift)) * 0.0032);
+  // Vereinfachtes Bürstenmodell. Am Kraftmaximum beginnt der Reifen zu
+  // gleiten. Darüber fällt die übertragbare Seitenkraft allmählich ab.
+  function tireResponse(demand) {
+    const x = abs(demand);
+    if (x < 0.68) return demand;
+    return Math.sign(demand) * (1 - 0.32 * exp(-3.125 * (x - 0.68)) - 0.12 * ease((x - 1.42) / 2.7));
   }
-  function sportTires(c, request, dt, grip, longitudinal, corner, drift) {
-    const v = c.v,
+  function sportSteer(c) {
+    const speed = max(6, c.v);
+    const target = c.rack * min(0.46, 10.8 / speed) * (1 - 0.19 * ease((c.v - 11) / 50));
+    return clip(1.16 * (target - c.yaw) - 0.124 * c.spin, -0.54, 0.54);
+  }
+  function sportTires(c, request, dt, grip, longitudinal, corner, drift, parts = zeroParts, wheels = 0) {
+    const v = max(0, c.v),
       u = c.u;
-    // Lenkwinkel mit Rückstellung, schneller beim Gegenlenken. Auch ein
-    // digitaler Richtungswechsel dauert mehrere Physikschritte.
     const high = ease((v - 11) / 50);
     const rate = (c.rack * request < 0 ? 10 : request ? 7.6 : 8.7) * (1 - 0.24 * high);
     c.rack += clip(request - c.rack, -dt * rate, dt * rate);
     if (c.j) {
-      // Keine Reifenkräfte in der Luft.
       c.spin *= exp(-dt * 2);
       c.yaw = clip(c.yaw + c.spin * dt, -1.1, 1.1);
       return;
     }
-    const speed = max(v, 6);
+    const wheelbase = frontArm + rearArm,
+      staticFront = rearArm / wheelbase;
+    const speed = max(6, v),
+      road = ease(v / 8);
+    const steer = sportSteer(c);
     const slip = Math.atan2(u, speed) - c.yaw;
-    const limit = (14.5 + min(6, v * v * 0.0026)) * grip;
-    const load = clip((rearArm - (0.49 * longitudinal) / 9.81) / (frontArm + rearArm), 0.33, 0.74);
-    // Das kurvenäußere Rad ist stärker belastet. Einseitige Schäden
-    // fallen deshalb je nach Kurvenrichtung unterschiedlich ins Gewicht.
-    const shift = 0.35 * clip(c.rack + corner / 22, -1, 1);
-    const front = limit * load * (1 - axleLoss(c.noseL, c.noseR, shift)),
-      rear = limit * (1 - load) * (1 - axleLoss(c.tailL, c.tailR, shift)) * (drift ? 0.71 : 1);
-    // Die Fahrhilfe richtet die Räder relativ zum Straßenverlauf aus.
-    // Die Radlast und der Schräglauf begrenzen die Kraft jeder Achse.
-    const target = c.rack * min(0.46, 10.8 / speed) * (1 - 0.19 * high);
-    const steer = clip(1.18 * (target - c.yaw) - 0.118 * c.spin, -0.54, 0.54);
     const frontSlip = steer - slip - (frontArm * c.spin) / speed;
     const rearSlip = -slip + (rearArm * c.spin) / speed;
-    const assist = (drift ? 0.64 : 0.86) * corner;
-    const fa = clip(92 * frontSlip + assist * load, -front, front);
-    const ra = clip(100 * rearSlip + assist * (1 - load), -rear, rear);
-    // Bei Schrittgeschwindigkeit geht das dynamische in ein kinematisches
-    // Modell über. So können die Räder das Auto im Stand nicht versetzen.
-    const road = ease(v / 8);
-    const moment = (fa * frontArm - ra * rearArm) / inertia;
+    // Das Chassis folgt dem Lastwechsel mit kurzer Verzögerung.
+    // Die Längs- und Querkräfte teilen sich an jedem Rad dieselbe Haftgrenze.
+    const aero = min(5.4, 0.00118 * v * v);
+    const normal = gravity + aero;
+    const ax = clip(0.55 * c.loadLong + 0.45 * longitudinal, -11, 9);
+    const frontShare = clip(staticFront - (ax * cgHeight) / (normal * wheelbase), 0.34, 0.76);
+    const loadSide = clip(
+      ((0.73 * c.loadSide + 0.27 * (corner + 10 * c.rack)) * cgHeight) / (normal * halfTrack),
+      -0.78,
+      0.78,
+    );
+    const brake = wheels < 0;
+    const bias = brake ? clip(0.07 + 0.91 * frontShare, 0.58, 0.75) : 0.39;
+    const friction = 1.11 * grip * (1 + 0.021 * parts[2]) * (1 - 0.0011 * c.damage);
+    const assist = (drift ? 0.65 : 0.79) * corner;
+    const ca = cos(c.yaw),
+      sa = sin(c.yaw);
+    let fa = 0,
+      ra = 0,
+      drive = 0,
+      moment = 0,
+      drag = 0;
+    for (let i = 0; i < 4; i++) {
+      const front = i < 2,
+        side = i % 2 ? 1 : -1;
+      const share = front ? frontShare : 1 - frontShare;
+      const split = 0.5 * (1 - side * loadSide);
+      const load = normal * share * split;
+      const x = c.x + sa * (front ? frontArm : -rearArm) + ca * halfTrack * side;
+      const dirt = c.h || c.phase ? 0 : dirtAt(x);
+      const damage = front ? (side < 0 ? c.noseL : c.noseR) : side < 0 ? c.tailL : c.tailR;
+      const mu =
+        friction *
+        (1 - 0.41 * dirt) *
+        (1 - min(0.34, damage * 0.0042)) *
+        (1 - 0.085 * ((4 * load) / normal - 1));
+      const capacity = max(0.02, mu * load);
+      const lateral =
+        ((front ? 92 * frontSlip : 100 * rearSlip) + assist * (front ? staticFront : 1 - staticFront)) *
+        split;
+      const radial = tireResponse(lateral / capacity);
+      // Elektronische Bremskraftverteilung und Traktionskontrolle lassen
+      // beim Einlenken eine Reserve für die Seitenführung.
+      const target = wheels * (front ? bias : 1 - bias) * split;
+      const use = min(abs(target) / capacity, Math.sqrt(1 - (brake ? 0.46 : 0.62) * radial * radial));
+      const fx = Math.sign(wheels) * capacity * use;
+      const fy = capacity * radial * Math.sqrt(max(0, 1 - use * use)) * (drift && !front ? 0.7 : 1);
+      if (front) fa += fy;
+      else ra += fy;
+      drive += fx;
+      moment -= side * halfTrack * fx;
+      drag += dirt * load * 0.064;
+    }
+    const delivered = (longitudinal + drive - wheels) * ease(v / 0.85);
+    c.loadLong += (clip(delivered, -12, 10) - c.loadLong) * (1 - exp(-dt * 13));
+    c.loadSide += (clip(fa + ra, -16, 16) - c.loadSide) * (1 - exp(-dt * 11));
+    const turn = (fa * frontArm - ra * rearArm + moment) / inertia;
+    const target = c.rack * min(0.46, 10.8 / speed) * (1 - 0.19 * high);
     const align = (target * road - c.yaw) * (14 - 10 * road);
-    c.spin = clip(c.spin + (moment * road + align - (3.8 - 1.35 * road) * c.spin) * dt, -4, 4);
+    c.spin = clip(c.spin + (turn * road + align - (3.8 - 1.35 * road) * c.spin) * dt, -4, 4);
     c.yaw = clip(c.yaw + c.spin * dt, -1.1, 1.1);
-    const slow = clip((v * sin(c.yaw) - u) * 8, -limit, limit);
+    const slow = clip((v * sin(c.yaw) - u) * 8, -normal, normal);
     const accel = (fa + ra - corner) * road + slow * (1 - road);
-    c.u = clip(u + dt * accel, -19, 19);
-    // Umlenkung von Vortrieb in Seitenbewegung sowie Reibarbeit bei Schlupf.
-    const slipLoss = min(13, (abs(fa * frontSlip) + abs(ra * rearSlip)) * 0.41);
-    const transfer = max(0, c.u * c.u - u * u);
-    c.v = max(0, Math.sqrt(max(0, v * v - transfer)) - dt * slipLoss * road);
+    const nextU = clip(u + dt * accel, -19, 19);
+    const slipLoss = min(10, (abs(fa * frontSlip) + abs(ra * rearSlip)) * 0.48);
+    const forward = max(0, c.v + dt * (drive - wheels - drag - slipLoss * road));
+    const transfer = max(0, nextU * nextU - u * u);
+    c.v = clip(Math.sqrt(max(0, forward * forward - transfer)), 0, sky ? loopMax : 70);
+    c.u = nextU;
   }
 
-  function tireStep(c, turn, dt, parts, ai, dash, direct, longitudinal = 0) {
+  function tireStep(c, turn, dt, parts, ai, dash, direct, longitudinal = 0, wheels = 0) {
     const v = c.v,
       u = c.u,
       x = c.x;
     const drift = c.slide !== 0;
-    const high = ease((v - 28) / 54);
-    const rough = c.j || c.phase || c.h ? 0 : ease((abs(x) - shoulderEdge + 0.25) / 1.6);
-    // Der Radius folgt der Krümmung der Leitlinie. Höhere Geschwindigkeit
-    // verlangt mehr Querführung, die Haftung begrenzt diese Korrektur.
-    const bend = curve(c.d),
-      lateralG = clip((bend * v * v) / 9.81, -7.4, 7.4);
-    const steer = (drift ? 14.2 : 15.2) * min(1, v / 13) * (1 - 0.23 * high);
-    // Reibellipse. Was die Reifen für den Längskraftanteil aufbringen,
-    // steht für die seitliche Führung nur noch teilweise zur Verfügung.
-    const wear = c.damage * 0.01;
-    const surface = (1 - 0.3 * rough) * (1 - (S.sport ? 0.08 : 0.16) * wear);
-    const used = clip(longitudinal / (15.8 * surface), -0.89, 0.72);
     const sliding = ease(max(c.slipTime / 0.56, c.shove / 0.57));
     const catchSlide = u * turn < -0.15 ? abs(turn) : 0;
     const contact = 1 - sliding * (0.82 - 0.4 * catchSlide);
-    const grip = surface * Math.sqrt(1 - used * used) * (1 - 0.52 * driftHeight(c)) * contact;
-    const outward = lateralG * (drift ? 1.02 : 1.29) * (1 - parts[2] * 0.035);
-    const counter = u * turn < -0.05;
     // Ein Dash ersetzt den normalen Lenkimpuls. Gegenlenken kann ihn vor
     // dem Ende abbrechen, ohne ein zweites Mal seitlich zu beschleunigen.
     if (dash && turn * c.dir < -0.14) {
@@ -1061,32 +1194,47 @@
       c.dash = 0;
       dash = 0;
     }
-    const response = c.j
-      ? 2.9
-      : drift
-        ? counter
-          ? 14
-          : 8.4
-        : ai
-          ? 14
-          : counter
-            ? 28
-            : abs(turn) > 0.001
-              ? 21
-              : 24;
     // Beim Driften hält das Heck seinen Schräglauf auch bei neutralem
     // Stick. Die Gegenrichtung steuert die Außenseite der Kurve an.
     const angle = drift ? c.slide * 0.232 + turn * (turn * c.slide > 0 ? 0.48 : 0.62) : turn;
-    const demand = angle * steer * (c.j ? 0.54 : 1 - rough * 0.15 - wear * 0.08 - 0.29 * used * used);
-    const force = dash ? 0 : c.j ? demand : clip(demand - outward * (1 + 0.48 * (1 - grip)), -18.6, 18.6);
-    const responseLimit = c.j ? 23 : drift ? 108 : counter ? (direct ? 280 : 198) : 154;
-    const limit = dt * min(responseLimit * grip, responseLimit * (1 - sliding) + 3.4 + catchSlide * 8.2);
     const old = c.u;
     c.scrape = max(0, (c.scrape || 0) - dt * 3.6);
     if (S.sport) {
-      const corner = clip(lateralG * 9.81 * (0.35 - 0.009 * parts[2]), -24, 24);
-      sportTires(c, angle, dt, grip, longitudinal, corner, drift);
+      const corner = clip(turnRate(c.d) * v * v, -34, 34);
+      sportTires(c, angle, dt, contact, longitudinal, corner, drift, parts, wheels);
     } else {
+      const high = ease((v - 28) / 54);
+      const rough = c.j || c.phase || c.h ? 0 : ease((abs(x) - shoulderEdge + 0.25) / 1.6);
+      // Der Radius folgt der Krümmung der Leitlinie. Höhere Geschwindigkeit
+      // verlangt mehr Querführung, die Haftung begrenzt diese Korrektur.
+      const bend = curve(c.d),
+        lateralG = clip((bend * v * v) / 9.81, -7.4, 7.4);
+      const steer = (drift ? 14.2 : 15.2) * min(1, v / 13) * (1 - 0.23 * high);
+      // Reibellipse. Was die Reifen für den Längskraftanteil aufbringen,
+      // steht für die seitliche Führung nur noch teilweise zur Verfügung.
+      const wear = c.damage * 0.01;
+      const surface = (1 - 0.3 * rough) * (1 - 0.16 * wear);
+      const used = clip(longitudinal / (15.8 * surface), -0.89, 0.72);
+      const grip = surface * Math.sqrt(1 - used * used) * (1 - 0.52 * driftHeight(c)) * contact;
+      const outward = lateralG * (drift ? 1.02 : 1.29) * (1 - parts[2] * 0.035);
+      const counter = u * turn < -0.05;
+      const response = c.j
+        ? 2.9
+        : drift
+          ? counter
+            ? 14
+            : 8.4
+          : ai
+            ? 14
+            : counter
+              ? 28
+              : abs(turn) > 0.001
+                ? 21
+                : 24;
+      const demand = angle * steer * (c.j ? 0.54 : 1 - rough * 0.15 - wear * 0.08 - 0.29 * used * used);
+      const force = dash ? 0 : c.j ? demand : clip(demand - outward * (1 + 0.48 * (1 - grip)), -18.6, 18.6);
+      const responseLimit = c.j ? 23 : drift ? 108 : counter ? (direct ? 280 : 198) : 154;
+      const limit = dt * min(responseLimit * grip, responseLimit * (1 - sliding) + 3.4 + catchSlide * 8.2);
       c.rack = turn;
       const aim = clip(c.u * 0.018 + c.slide * 0.19, -0.55, 0.55);
       c.spin += (-12 * c.spin + 49 * (aim - c.yaw)) * dt;
@@ -1104,7 +1252,7 @@
       // Vorwärtsbewegung um. Gegenlenken und Bremsen lösen ihn früher.
       const side = c.ramSide;
       const escape = max(0, -turn * side);
-      const brake = c.k & 4 ? 1 : 0;
+      const brake = c.k & 4 ? (S.sport ? clip(-wheels / 10.65, 0, 1) : 1) : 0;
       const slide = ease((c.shove - 0.18) / 0.35);
       const speed = Math.hypot(c.v, c.u);
       const bound = min(13, c.ramSpeed * 0.89, speed * 0.48);
@@ -1223,6 +1371,28 @@
     if (!c.h && !c.phase && !c.j && !c.w) {
       if (fresh && !c.damage) c.hitSide = normal;
       c.scrape = max(c.scrape || 0, min(1, speed / 30) * (0.26 + 0.74 * force));
+    }
+    if (S.sport) {
+      // Schräger Stoß an der Ecke. Der wirksame Hebelarm wird bei
+      // flächigem Kontakt kleiner. Nur der Normalanteil federt zurück.
+      const arm = normal * 1.12 * sin(2 * c.yaw);
+      const incoming = normal * (c.u + arm * c.spin);
+      const restitution = 0.07 + 0.16 * exp(-approach / 5);
+      const push = ((1 + restitution) * max(0, incoming)) / (1 + (arm * arm) / inertia);
+      c.u = normal * clip(normal * c.u - push, -4, 0);
+      const spin = c.spin - (normal * arm * push) / inertia;
+      // Reibung am Blech bremst entlang der Planke. Die Gierbewegung
+      // bestimmt mit, wie schnell sich der Kontaktpunkt vorbeibewegt.
+      const lever = normal * 0.48;
+      const slide = max(0, speed - spin * lever);
+      const drag = min(
+        speed,
+        slide / (1 + (lever * lever) / inertia),
+        push * (0.19 + force * 0.11) + speed * 0.046 * dt,
+      );
+      c.v -= drag;
+      c.spin = clip(spin + (lever * drag) / inertia, -4, 4);
+      return;
     }
     const rebound = min(4, max(0, approach - 1.4) * (0.24 - 0.1 * force));
     c.u = -normal * rebound;
@@ -1428,7 +1598,7 @@
   function canSurf(c) {
     return c.s >= 0.82 && !c.surge && !c.cool && !c.j && !c.z && c.v >= 12.5;
   }
-  function drive(c, k, dt, ai = false, axis = 0, setting = 0, throttle = 1, brake = 1) {
+  function drive(c, k, dt, ai = false, axis = 0, setting = 0, throttle = 1, brake = 1, automatic = false) {
     if (c.w) return;
     const parts = !peer && !c.i && !ai && !bench ? activeParts : zeroParts;
     const { i, d, x, v } = c,
@@ -1442,10 +1612,11 @@
     // Scheitelpunkt nach der Rückkehr für eine zweite Wertung gesperrt.
     for (const key of timers) if (c[key] && !(outside && key === 'pulse')) c[key] = max(0, c[key] - dt);
     if (outside) {
-      c.axis = 0;
+      c.axis = c.loadLong = c.loadSide = 0;
       coastOut(c, dt);
       return;
     }
+    if (!c.j) c.flight = 0;
     if (!c.shove || c.h || c.phase || c.j || c.u * c.ramSide < -0.4) {
       c.shove = c.ramSide = c.ramBy = c.ramSpeed = 0;
     }
@@ -1522,24 +1693,27 @@
     }
     c.s = c.surge ? 0 : clip(c.s + dt * (draft ? 1.85 * tow : c.s >= 0.82 ? -0.27 : -1.16), 0, 1);
     const dirt = abs(x) > shoulderEdge && !c.h && !c.j && !c.phase;
-    const top = dirt
-      ? 17
-      : c.z
-        ? 22
-        : c.hyper
-          ? 250 / 3.6
-          : c.comet
-            ? 60
-            : c.duck
-              ? 55
-              : c.surge
-                ? 52.5
-                : c.b
-                  ? 49
-                  : (ai ? 26.5 + (i + (8 - S.c.length) * 0.5) * 0.77 : 34 + (parts[0] * 2.5) / 3.6) + c.s * 5;
-    c.v = traction(c, top, dt, parts, throttle, k & 4 ? brake : 0);
+    const top =
+      dirt && !S.sport
+        ? 17
+        : c.z
+          ? 22
+          : c.hyper
+            ? 250 / 3.6
+            : c.comet
+              ? 60
+              : c.duck
+                ? 55
+                : c.surge
+                  ? 52.5
+                  : c.b
+                    ? 49
+                    : (ai ? 26.5 + (i + (8 - S.c.length) * 0.5) * 0.77 : 34 + (parts[0] * 2.5) / 3.6) +
+                      c.s * 5;
+    const wheels = S.sport ? motorRequest(c, top, parts, throttle, k & 4 ? brake : 0, automatic) : 0;
+    c.v = traction(c, top, dt, parts, throttle, k & 4 ? brake : 0, wheels);
     if (sky) skyVelocity(c, tap, dt, v, top, k & 4 ? brake : 0);
-    tireStep(c, turn, dt, parts, ai, dash, setting === 2 && !!(k & 3), (c.v - v) / dt);
+    tireStep(c, turn, dt, parts, ai, dash, setting === 2 && !!(k & 3), (c.v - v) / dt, wheels);
     if (c.ringOut) return;
     // Die violette Innenlinie ist 45 m kürzer. d misst den normierten
     // Rennfortschritt und bleibt für die Platzierung auf beiden Wegen vergleichbar.
@@ -1578,14 +1752,21 @@
       } else if (abs(c.x - gate(n)) < 1.85) {
         if (splitIndex(n) === 7) {
           c.j = 0.84 - flightAge;
-          if (gp) c.v = max(c.v, 38);
+          if (gp && !S.sport) c.v = max(c.v, 38);
         }
         if (splitIndex(n) === 9) turboPad(c, 1.65);
       }
     } else if (crossing < n * step && onRamp(n)) {
-      c.j = launchTime - flightAge;
-      c.v = max(c.v, 34);
-      c.u *= 0.88;
+      if (S.sport) {
+        c.v /= Math.hypot(1, rampGradient(rampSpan));
+        c.flight = jumpTime(c.v);
+        c.j = c.flight - flightAge;
+        c.loadLong = c.loadSide = 0;
+      } else {
+        c.j = launchTime - flightAge;
+        c.v = max(c.v, 34);
+        c.u *= 0.88;
+      }
     } else if (crossing < n * step && !arch(n) && !reserved(n)) {
       const onPad = abs(c.x - gate(n)) < 2.15;
       if (n % 3 === 1) collect(c, n);
@@ -1612,9 +1793,20 @@
       const m = slots[c.i],
         ai = c.i > 0 && (!peers[c.i] || !m || now() - m.t > 1);
       if (ai && crashTrial) drive(c, crashTrial.id === 1 && !c.hitSeq ? 1 : 0, dt, true, 0, 0, 0);
-      else if (ai) drive(c, bot(c), dt, true);
-      else if (c.i) drive(c, m.k | m.edge, dt, false, m.axis, m.profile, m.gas, m.brake || 1);
-      else drive(c, keys | edge, dt, !!bench, localAxis, profile, bench ? 1 : throttle, braking || 1);
+      else if (ai) drive(c, bot(c), dt, true, 0, 0, 1, 1, true);
+      else if (c.i) drive(c, m.k | m.edge, dt, false, m.axis, m.profile, m.gas, m.brake || 1, m.automatic);
+      else
+        drive(
+          c,
+          keys | edge,
+          dt,
+          !!bench,
+          localAxis,
+          profile,
+          bench ? 1 : throttle,
+          braking || 1,
+          !crashTrial && (!!bench || !manual()),
+        );
       if (m) m.edge = 0;
     }
     edge = 0;
@@ -4666,6 +4858,65 @@ void main(){
   // Gedämpfte Bewegung des Aufbaus. Nur der sichtbare Aufbau federt,
   // der Kontaktpunkt der Reifen folgt unverändert der Rennphysik.
   function orbitMotion() {
+    // Der Aufbau hat drei gedämpfte Freiheitsgrade. Exakte Lösung für
+    // konstante Last zwischen zwei Bildern, unabhängig von der Bildrate.
+    function damper(body, key, rest, omega, ratio, dt) {
+      const rate = 'v' + key;
+      const x = body[key] - rest,
+        v = body[rate];
+      const decay = ratio * omega,
+        oscillation = Math.sqrt(omega * omega - decay * decay);
+      const gain = exp(-decay * dt),
+        a = gain * cos(oscillation * dt),
+        b = (gain * sin(oscillation * dt)) / oscillation;
+      body[key] = rest + a * x + b * (v + decay * x);
+      body[rate] = a * v - b * (decay * v + omega * omega * x);
+    }
+    function sportBody(s, c, d, dt) {
+      // Nur die sichtbare Karosserie bewegt sich. Achsen, Kamerafeder
+      // und die verbindlichen Fahrdaten bleiben davon unabhängig.
+      if (!effects || !S.sport || c.ringOut || c.w) {
+        s.body = null;
+        return null;
+      }
+      if (!s.body) s.body = { pitch: 0, vpitch: 0, roll: 0, vroll: 0, h: 0, vh: 0 };
+      const body = s.body;
+      if (dt > 0) {
+        // Längs- und Querbeschleunigung aus dem mitdrehenden Bahnrahmen
+        // auf die Fahrzeugachsen projizieren. Rechtskurve belastet links.
+        const v = 0.5 * (c.v + s.v),
+          u = 0.5 * (c.u + s.u);
+        const omega = 0.64 * curve(d) * v;
+        const forward = (c.v - s.v) / dt - omega * u;
+        const across = (c.u - s.u) / dt + omega * v;
+        const gain = c.j || s.off ? 0 : 1 - driftHeight(c);
+        const longitudinal = gain * clip(forward * cos(c.yaw) + across * sin(c.yaw), -17, 14);
+        const lateral = gain * clip(across * cos(c.yaw) - forward * sin(c.yaw), -20, 20);
+        const rough = ease((abs(c.x) - shoulderEdge + 0.5) / 1.5);
+        const bump = gain * ease(v / 8) * (0.002 * sin(d * 0.81) + rough * 0.009 * sin(d * 1.36));
+        if (s.j && !c.j) {
+          body.vh -= airtime(c) > 1 ? 1.67 : 1.13;
+          body.vpitch -= 0.15;
+        }
+        if (c.impact && s.seq !== c.hitSeq) {
+          body.vpitch -= c.hitEnd * c.hitPower * 0.68;
+          body.vroll += c.hitSide * c.hitPower * 0.91;
+          body.vh -= c.hitPower * 0.32;
+        }
+        damper(body, 'pitch', 0.00185 * longitudinal, 12.1, 0.64, dt);
+        damper(body, 'roll', -0.00225 * lateral, 10.5, 0.68, dt);
+        damper(body, 'h', c.j ? 0.011 : bump, 15.4, 0.54, dt);
+      }
+      // Aus den halben Modellmaßen die maximale Absenkung einer Ecke
+      // bestimmen. Die Anschläge begrenzen gleichzeitiges Nicken, Wanken
+      // und Einfedern, bevor die Frontschürze den lokalen Boden berührt.
+      const pitch = clip(body.pitch, -0.032, 0.029),
+        roll = clip(body.roll, -0.047, 0.047);
+      const h = clip(body.h, -0.055, 0.023);
+      const drop = (carGT ? 2.23 : 1.27) * abs(pitch) + (carGT ? 1.2 : 0.82) * abs(roll) - h;
+      const scale = min(1, (carGT ? 0.069 : 0.041) / max(0.001, drop));
+      return [pitch * scale, roll * scale, h * scale];
+    }
     const states = new Map();
     const { rotate, point, add } = orbitMath;
     function spring(s, key, target, w, dt) {
@@ -4697,6 +4948,7 @@ void main(){
         });
       const s = states.get(c.i);
       const dt = clip(t - s.t, 0, 0.12);
+      const bodyMotion = own && c.i === me ? sportBody(s, c, d, dt) : null;
       if (dt > 0) {
         const ax = clip((c.v - s.v) / dt, -22, 16);
         const ay = clip((c.u - s.u) / dt + curve(d) * c.v * c.v * 0.46, -24, 24);
@@ -4711,11 +4963,8 @@ void main(){
         spring(s, 'roll', c.j ? 0 : clip(-ay * 0.00155, -0.033, 0.033), 11, dt);
         spring(s, 'h', bump, 17, dt);
         // Gleicher Sollwinkel wie bei der Lenkhilfe der Vorderachse.
-        const speed = max(6, c.v),
-          lock = min(0.46, 10.8 / speed) * (1 - 0.19 * ease((c.v - 11) / 50));
-        const steering = S.sport
-          ? 1.18 * (c.rack * lock - c.yaw) - 0.118 * c.spin
-          : c.axis * min(0.4, 14 / speed) - c.slide * 0.26;
+        const speed = max(6, c.v);
+        const steering = S.sport ? sportSteer(c) : c.axis * min(0.4, 14 / speed) - c.slide * 0.26;
         const turning = c.j ? 0 : Math.atan((frontArm + rearArm) * curve(d) * 0.64);
         spring(s, 'rack', clip(steering + turning, -0.54, 0.54), 26, dt);
         Object.assign(s, { t, v: c.v, u: c.u, j: c.j, seq: c.hitSeq });
@@ -4724,13 +4973,18 @@ void main(){
       const x = c.x + spread(d) * Math.sign(c.x);
       const ramp = sky && !c.j ? launchHeight(d) : 0;
       const lift = c.j ? flyingHeight(c) : driftHeight(c) * 0.11;
-      const grade = ramp ? Math.atan(((3 * rampRise) / rampSpan) * ((partAt(d) - 187) / rampSpan) ** 2) : 0;
+      const grade = ramp ? Math.atan(rampGradient(partAt(d) - 187)) : 0;
       // Beim Abheben der Rampentangente folgen. Vor dem Bodenkontakt
       // richten sich die Achsen wieder parallel zur Fahrbahn aus.
       const flight = c.j
-        ? (jumpFraction(c) * 2 - 1) *
-          (airtime(c) > 1 ? Math.atan((3 * rampRise) / rampSpan) : 0.22) *
-          ease(lift / 1.42)
+        ? S.sport
+          ? Math.atan2(
+              gravity * (c.j - airtime(c) * 0.5) - (airtime(c) > 0.9 ? rampRise / airtime(c) : 0),
+              max(12, c.v),
+            ) * ease(lift / 1.45)
+          : (jumpFraction(c) * 2 - 1) *
+            (airtime(c) > 1 ? Math.atan((3 * rampRise) / rampSpan) : 0.22) *
+            ease(lift / 1.42)
         : grade;
       const base = rotate(road, 0, grade);
       base.p = point(road, x, 0, ramp);
@@ -4794,6 +5048,7 @@ void main(){
         lift,
         own,
         steer: s.rack,
+        bodyMotion,
         suspension: effects
           ? [clip(s.pitch, -0.029, 0.029), clip(s.roll, -0.046, 0.046), clip(s.h, -0.024, 0.028)]
           : [0, 0, 0],
@@ -4897,7 +5152,7 @@ void main(){
       ...view,
       origin: o.frame.p,
       basis: new Float32Array([...o.frame.r, ...o.frame.f, ...o.frame.u]),
-      suspension: o.suspension,
+      suspension: o.bodyMotion || o.suspension,
       fade: (o.visibility ?? 1) * (o.c.ghost ? 0.33 : o.c.phase ? 0.57 : 1),
     };
   }
@@ -11585,6 +11840,20 @@ void main() {
         (c.slide > 0 ? ' ›' : '');
       fill = c.r / 1.8;
       color = driftHue(c);
+    } else if (
+      S.sport &&
+      manual() &&
+      !bench &&
+      !crashTrial &&
+      !c.j &&
+      !c.z &&
+      c.v > 18 &&
+      !(c.k & 4) &&
+      (!sky || loopAt(d) < -75 || loopAt(d) > 274) &&
+      sportPace(c, c.v, peer ? zeroParts : activeParts) < c.v - 1.7
+    ) {
+      cue = 'BREMSEN';
+      color = '#ff9975';
     } else if (motion.pass > 0) {
       cue = '+' + motion.count + ' ÜBERHOLT';
       color = '#7fffb9';
@@ -11895,12 +12164,14 @@ void main() {
       const d = min(finish, q.d + (q.v * remainder) / progressRatio(q));
       const x = clip(q.x + q.u * remainder + dashTravel(q, remainder), -roadEdge, roadEdge);
       const leaving = sky && !q.j && partAt(q.d) < 225 && partAt(d) >= 225;
+      const flight = leaving && S.sport ? jumpTime(q.v / Math.hypot(1, rampGradient(rampSpan))) : q.flight;
       return {
         ...q,
         d,
         x: q.path && x * q.path < divider(d) ? q.path * divider(d) : x,
         dash: max(0, q.dash - remainder),
-        j: leaving ? launchTime - (partAt(d) - 225) / max(q.v, 1) : max(0, q.j - remainder),
+        flight,
+        j: leaving ? (flight || launchTime) - (partAt(d) - 225) / max(q.v, 1) : max(0, q.j - remainder),
       };
     }
     const poses = live && (remainder || me || S.t <= 0) ? S.c.map(extrapolate) : null;
@@ -12347,7 +12618,7 @@ void main() {
     jitter = 0,
     spacing = 1 / 15;
   const fields =
-    'd x v u axis surge b h j r f e k w z s split last path pro flash roll reserve used usedAt comet hyper phase magnet wave grace vortex vd vx dash cool dir chain chainTime chainMove duck quacks rings apex pulse halo slide hop tier flare damage impact service rack yaw spin hitSide hitEnd hitPower scrape noseL noseR doorL doorR tailL tailR hitKind hitSeq hitDelta back shove ramBy ramSide ramSpeed ringOut recover ramFlash knockouts slipTime'.split(
+    'd x v u axis surge b h j r f e k w z s split last path pro flash roll reserve used usedAt comet hyper phase magnet wave grace vortex vd vx dash cool dir chain chainTime chainMove duck quacks rings apex pulse halo slide hop tier flare damage impact service rack yaw spin hitSide hitEnd hitPower scrape noseL noseR doorL doorR tailL tailR hitKind hitSeq hitDelta back shove ramBy ramSide ramSpeed ringOut recover ramFlash knockouts slipTime loadLong loadSide flight'.split(
       ' ',
     );
   // Für laufende Rennen ganzzahlige Millimeterwerte übertragen. Die Lobby nutzt vollständige Daten.
@@ -12883,6 +13154,7 @@ void main() {
     for (const m of slots) if (m) m.k = m.edge = m.axis = m.gas = m.brake = 0;
     held.clear();
     pointers.clear();
+    for (const pedal of document.querySelectorAll('#pedalPad [data-level]')) showPedal(pedal, 1);
     throttle = manual() ? 0 : 1;
     braking = 0;
     idleStick();
@@ -12988,14 +13260,19 @@ void main() {
       oldGas = throttle,
       oldBrake = braking;
     keys = 0;
-    // Bei überlappenden Fingern oder Tasten entscheidet die jüngste Richtung.
-    for (const k of held.values()) {
+    // Beim Lenken zählt die letzte Richtung. Auf demselben Pedal
+    // gilt der stärkste Finger, bis er loslässt.
+    throttle = manual() ? 0 : 1;
+    braking = 0;
+    for (const [id, k] of held) {
       if (k & 3) keys &= ~3;
       keys |= k;
+      if (k & 4) braking = max(braking, pointers.get(id)?.level ?? 1);
+      if (k & 512) throttle = max(throttle, pointers.get(id)?.level ?? 1);
     }
-    throttle = manual() ? (keys & 512 ? 1 : 0) : 1;
-    braking = keys & 4 ? 1 : 0;
-    keys = (keys & 63) | (braking ? 4 : 0);
+    // Der Gastgeber erwartet das Bremsbit nur bei positiver Bremskraft.
+    if (keys & 4 && !braking) edge &= ~4;
+    keys = (keys & 59) | (braking ? 4 : 0);
     localAxis = direction(keys) || (stickTouch === null ? 0 : stickAxis);
     const pressed = keys & ~old;
     if (pressed & 8) tapKey = 0;
@@ -13006,10 +13283,9 @@ void main() {
       if (
         !edge &&
         keys === old &&
-        oldGas === throttle &&
-        oldBrake === braking &&
-        localAxis &&
-        previousAxis * localAxis > 0 &&
+        !!oldGas === !!throttle &&
+        !!oldBrake === !!braking &&
+        Math.sign(previousAxis) === Math.sign(localAxis) &&
         now() - sent < 1 / 60
       ) {
         pendingAxis = true;
@@ -13020,6 +13296,7 @@ void main() {
         id: S.id,
         k: keys,
         tap: edge,
+        automatic: !manual(),
         gas: Math.round(throttle * 1000),
         brake: Math.round(braking * 1000),
         steer: Math.sign(localAxis) * Math.round(abs(localAxis) * 1000),
@@ -13766,7 +14043,7 @@ void main() {
       for (const name of timers) c[name] = max(0, p[name] - elapsed);
       if (own) {
         const blend = 1 - exp(-dt * 24);
-        const lead = steer * min(1, c.v / 14) * 0.26;
+        const lead = S.sport && c.j ? 0 : steer * min(1, c.v / 14) * 0.26;
         c.d = d + (c.d - d) * blend;
         c.x = lateral + (c.x + lead - lateral) * (1 - exp(-dt * (c.dash ? 60 : 24)));
         c.v = v + (c.v - v) * blend;
@@ -13850,6 +14127,7 @@ void main() {
         }
         m.axis = v.steer / 1000;
         m.profile = v.profile;
+        m.automatic = v.automatic === true;
         m.gas = v.gas / 1000;
         m.brake = v.brake / 1000;
         if (v.k & 3 && (v.k ^ m.k) & 3) m.edge &= ~3;
@@ -13908,7 +14186,7 @@ void main() {
           document.head.append(e);
         });
       if (id !== gen) return;
-      const rid = 'aban-impact-v4-' + room,
+      const rid = 'aban-grip-v4-' + room,
         opt = { secure: true };
       const p = (peer = host ? new Peer(rid, opt) : new Peer(opt));
       p.on('error', (e) => {
@@ -14127,12 +14405,73 @@ void main() {
     if (start && abs(raw) > 0.67) directionalTap(Math.sign(raw));
   }
   const rideButtons = [...document.querySelectorAll('[data-k], #useItem')];
+  function showPedal(el, value) {
+    if (value === 1) {
+      if (el.hasAttribute('data-level')) {
+        el.removeAttribute('data-level');
+        el.style.removeProperty('--power');
+      }
+      return;
+    }
+    const percent = String(Math.round(value * 100));
+    if (el.dataset.level === percent) return;
+    el.dataset.level = percent;
+    el.style.setProperty('--power', value);
+  }
   function lightButtons() {
-    for (const el of rideButtons)
-      el.classList.toggle(
-        'on',
-        el.id === 'gasKey' ? !!throttle : !!(keys & (el.id === 'useItem' ? 16 : +el.dataset.k)),
-      );
+    for (const el of rideButtons) {
+      const key = el.id === 'useItem' ? 16 : +el.dataset.k;
+      el.classList.toggle('on', key === 512 ? !!throttle : !!(keys & key));
+      if (key === 4 || key === 512) {
+        const value = key === 4 ? braking : throttle;
+        // Auch ganz entlastet bleibt der Daumen auf dem Pedal.
+        const active = value || Array.from(held.values()).some((mask) => mask & key);
+        showPedal(el, active ? value : 1);
+      }
+    }
+  }
+  function movePedal(point, e) {
+    const key = held.get(e.pointerId);
+    const target = point.pedals.find(
+      ({ box }) =>
+        e.clientX > box.left + 2 &&
+        e.clientX < box.right - 2 &&
+        e.clientY > box.top + 2 &&
+        e.clientY < box.bottom - 2,
+    );
+    if (S.sport && (key === 4 || key === 512)) {
+      // Der freie Platz über der Bremse ist von beiden Pedalen erreichbar.
+      // Senkrecht vom Gas zum Drift bleibt der bisherige Tastenwechsel.
+      const gas = key === 512;
+      const dx = point.startX - e.clientX,
+        dy = point.startY - e.clientY;
+      const distance = gas ? (dx + dy) * Math.SQRT1_2 : dy;
+      const drag = gas ? dx > max(6, dy * 0.48) && dy > max(6, dx * 0.39) : dy > 7 && abs(dx) < dy * 0.72 + 3;
+      const crossing = target && target.key !== key;
+      if (point.dosing || drag) {
+        const changing = crossing && (target.key === 8 ? dx < max(8, dy * 0.25) : dy < 8);
+        if (!changing && distance > 7) {
+          point.dosing = true;
+          const width = gas ? point.bounds.width : point.bounds.height;
+          const path = gas ? clip(width, 72, 104) : clip(width, 56, 72);
+          const level = Math.round(clip((path - distance) / (path - 7), 0, 1) * 1000) / 1000;
+          if (point.level === level) return false;
+          point.level = level;
+          return true;
+        }
+        point.dosing = false;
+      }
+    }
+    if (target && target.key !== key) {
+      const next = target.key === 8 ? (key & 512) | 8 : target.key;
+      if (next === key) return false;
+      held.set(e.pointerId, next);
+      point.startX = e.clientX;
+      point.startY = e.clientY;
+      point.bounds = target.box;
+    } else if (point.level === 1) return false;
+    point.level = 1;
+    return true;
   }
   function release(e) {
     if (!pointers.delete(e.pointerId)) return;
@@ -14173,7 +14512,14 @@ void main() {
               .map((el) => ({ key: +el.dataset.k, box: el.getBoundingClientRect() }))
           : null;
       button.setPointerCapture(e.pointerId);
-      pointers.set(e.pointerId, { bounds, pedals });
+      pointers.set(e.pointerId, {
+        bounds,
+        pedals,
+        startX: e.clientX,
+        startY: e.clientY,
+        level: 1,
+        dosing: false,
+      });
       if (button === stick) {
         stickTouch = e.pointerId;
         stick.classList.add('active');
@@ -14196,20 +14542,7 @@ void main() {
         tapKey = 0;
         held.set(e.pointerId, next);
       } else if (pedals) {
-        const current = held.get(e.pointerId);
-        const target = pedals.find(
-          ({ box }) =>
-            e.clientX > box.left + 2 &&
-            e.clientX < box.right - 2 &&
-            e.clientY > box.top + 2 &&
-            e.clientY < box.bottom - 2,
-        );
-        if (!target) return;
-        // Gas beim direkten Übergang zum Drift halten, bis der Daumen
-        // abhebt oder zur Bremse wechselt. Andere Finger bleiben unabhängig.
-        const next = target.key === 8 ? (current & 512) | 8 : target.key;
-        if (current === next) return;
-        held.set(e.pointerId, next);
+        if (!movePedal(point, e)) return;
       } else return;
       input();
       lightButtons();
@@ -14321,19 +14654,25 @@ void main() {
         x = Math.abs(c.x || 0);
       const ground = !flying && !c.w && !c.phase;
       const moving = ground ? Math.min(1, v / 30) : 0;
-      const edge = x > shoulderEdge && !c.h;
+      const dirt = S.sport ? shoulderShare(c) : Number(x > shoulderEdge && !c.h);
+      const edge = dirt > 0.26;
       const fresh = !reset && dt < 0.22;
       const side = fresh ? Math.min(1, Math.abs(u - lateral) / (120 * dt)) : 0;
       const steer = Math.abs(c.axis || 0);
-      const turn = Math.max(0, 0.55 * side + 0.36 * steer - 0.14);
+      const turn = S.sport
+        ? max(
+            0.64 * ease((abs(c.loadSide) - 6) / 5),
+            ease((abs(Math.atan2(u, max(v, 6)) - c.yaw) - 0.049) / 0.19),
+          )
+        : Math.max(0, 0.55 * side + 0.36 * steer - 0.14);
       const slide = c.slide ? Math.min(1, steer * 0.63 + Math.abs(u) / 22 + (c.r || 0) * 0.35) : 0;
-      const brake = c.k & 4 ? Math.min(1, Math.max(0, (v - 9) / 12)) : 0;
+      const brake = c.k & 4 ? ease((v - 9) / 12) * (S.sport ? ease((-c.loadLong - 2) / 9) : 1) : 0;
       const slip =
         c.z || c.dash
           ? 0
           : Math.max(turn, slide, brake * 0.84, (c.scrape || 0) * 1.7, min(1, abs(c.spin || 0) * 0.45));
       const grip = moving * (edge ? 0.036 : 0.082) * slip;
-      const rumble = moving * (edge ? 0.088 : 0.019);
+      const rumble = moving * (0.019 + 0.069 * dirt);
       const hz = 760 + 8 * Math.min(v, 55) + 330 * slide + 190 * brake + 150 * side;
       if (Math.abs(grip - scrubLevel) > 0.0003 || (!grip && scrubLevel))
         scrub.level.setTargetAtTime((scrubLevel = grip), at, ground ? 0.045 : 0.011);
@@ -14356,7 +14695,7 @@ void main() {
       }
       lateral = u;
       airborne = !!flying;
-      shoulder = x > shoulderEdge || (shoulder && x > shoulderEdge - 0.25 && fresh);
+      shoulder = edge || (shoulder && dirt > 0.06 && fresh);
     }
     // Schaltpunkte in m/s. Getrennte Schwellen verhindern Pendeln zwischen zwei Gängen.
 
@@ -15704,7 +16043,12 @@ void main() {
       integer(c.apex, 6) &&
       c.pulse <= 2 &&
       c.halo <= 1.2 &&
-      c.j <= 1.64
+      abs(c.loadLong) <= 12 &&
+      abs(c.loadSide) <= 16 &&
+      c.flight >= 0 &&
+      c.flight <= 2.4 &&
+      (c.flight === 0 || c.flight >= 0.95) &&
+      c.j <= (c.flight || 1.64) + 0.001
     );
   }
   function checkedSave(value, account) {
@@ -15764,6 +16108,9 @@ void main() {
           'ramFlash',
           'knockouts',
           'slipTime',
+          'loadLong',
+          'loadSide',
+          'flight',
           'scrape',
         ])
           c[key] ??= 0;

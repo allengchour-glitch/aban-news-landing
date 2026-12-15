@@ -3037,3 +3037,33 @@ input[type='text'],
 #race.testing #inventory {
   display: none;
 }
+
+/* Die Zahl ersetzt das Pedalsymbol nur beim Dosieren. */
+#race #pedalPad button[data-level] {
+  position: relative;
+  padding-bottom: 5px;
+}
+#race #pedalPad button[data-level] svg {
+  display: none;
+}
+#race #pedalPad button[data-level]::before {
+  content: attr(data-level) '%';
+  font:
+    italic 950 clamp(14px, 4vh, 19px)/1.1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+#race #pedalPad button[data-level]::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  bottom: 7px;
+  left: 17%;
+  right: 17%;
+  height: 3px;
+  border-radius: 4px;
+  background: currentColor;
+  transform: scaleX(var(--power));
+  transform-origin: left;
+}

@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#071632">
   <link rel="canonical" href="https://abannews.com/coast-rush.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=phone8">
-  <link rel="stylesheet" href="/css/coast-rush.css?v=phone8">
+  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=grip9">
+  <link rel="stylesheet" href="/css/coast-rush.css?v=grip9">
 </head>
 <body>
 <canvas id="view">Für das Rennen braucht dein Browser Canvas.</canvas>
@@ -142,12 +142,13 @@
         <option value="kart">Fahrphysik · Kart</option>
         <option value="sport">Fahrphysik · Sport</option>
       </select>
-      <p>Im Sportmodus verlagert Bremsen die Last auf die Vorderachse. Bremse vor der Kurve und lenke weich ein. Bei einem Treffer am Heck hilft vorsichtiges Gegenlenken. Der Dash entfällt. Online legt der Gastgeber die Fahrphysik fest.</p>
+      <p>Im Sportmodus verteilt sich die Last auf vier Räder. Bremse vor einer engen Kurve und löse die Bremse beim Einlenken. Auf dem Randstreifen lässt die Haftung nach. Bleib mit allen vier Rädern auf Asphalt. Mit automatischem Gas hilft dir das Auto beim Anbremsen. Bei manuellem Gas bestimmst du den Bremspunkt selbst. Online wählt der Gastgeber die Fahrphysik.</p>
       <select id="pedals" aria-label="Gaspedal">
         <option value="auto">Gas · Automatisch</option>
         <option value="manual">Gas · Manuell</option>
       </select>
       <p>Mit automatischem Gas kannst du dich aufs Lenken konzentrieren. Bei manuellem Gas halte rechts „Gas“ und gleite für den Drift zur Drift-Taste. Tippe links auf das Extra, um es einzusetzen.</p>
+      <p>Sport · Halten gibt volle Leistung. Für weniger Bremskraft zieh die Bremse nach oben. Für weniger Gas zieh die Gastaste schräg nach links oben. Zieh den Daumen zurück, um den Druck wieder zu erhöhen.</p>
       <select id="steering" aria-label="Touch-Lenkung">
         <option value="buttons">Touch · Pfeiltasten</option>
         <option value="stick">Touch · Analogregler</option>
@@ -173,7 +174,7 @@
         <option value="off">Handy · Vibration aus</option>
       </select>
       <p id="steerTip"></p>
-      <p><b>Drift</b> · Ab 47 km/h in die Kurve lenken und Drift halten. Nach dem Hüpfer lenkt das Fahrzeug mit. Gegenlenken öffnet den Radius. Lass bei türkisen, goldenen oder pinken Funken für einen zunehmend längeren Turbo los.</p>
+      <p><b>Drift</b> · Ab 47 km/h in die Kurve lenken und Drift halten. Im Sportmodus löst sich das Heck, im Kartmodus beginnt der Drift mit einem Hüpfer. Gegenlenken öffnet den Radius. Lass bei türkisen, goldenen oder pinken Funken für einen zunehmend längeren Turbo los.</p>
       <p><b>Rausrammen</b> · Fahre innen neben einen Gegner und lenke mit Schwung in seine Seite. Ein kräftiger Stoß zur Außenplanke kann ihn über die Kante drücken. Gegenlenken und Bremsen helfen beim Abfangen. Im Tunnel hält die Wand. Nach 1,5 Sekunden geht es mit kurzem Schutz weiter. Pro Rauswurf bekommst du im Ziel 10 XP und 5 Münzen für die ersten fünf Treffer. Im Crashtest kannst du beide Seiten ausprobieren.</p>
       <p><b>Schaden</b> · Streifst du die Leitplanke, verlierst du Tempo. Bei harten Treffern kann das Heck ausbrechen. Schäden kosten Anzug und Haftung. Tippe nach einem Unfall auf Pause, um alle sechs Zonen zu prüfen. Im Crashtest kannst du ausweichen, bremsen oder den Aufprall ausprobieren. Die Übung verändert deinen Spielstand nicht. Ein Schild repariert 25 Punkte, die grüne Spur 35 und ein Zwischenzeitbogen 20. Jedes Rennen startet mit einem intakten Fahrzeug.</p>
       <p><b>Überholen</b> · Fahre im Windschatten. Wenn „Ausscheren“ erscheint, lenke auf die freie Seite. Sobald du Platz hast, beschleunigt dein Wagen. Im Kartmodus kannst du auch einen Dash einsetzen.</p>
@@ -185,7 +186,7 @@
       <p><b>Hol dir die Ente!</b> Löse einen Drift-Turbo aus, lande einen Trick, triff ein Turbofeld oder überhole knapp. Drei Treffer mit höchstens acht Sekunden Abstand bringen dir 2,4 Sekunden Quak-Turbo mit Regenbogenspur. Auch im Zeitfahren kannst du die Serie schaffen.</p>
       <p>Bei 0 Bots fährst du gegen die Uhr. Im Kartmodus kannst du ab 45 km/h durch zweimaliges Antippen derselben Richtung seitlich ausweichen. Nach 2,5 Sekunden ist das Manöver wieder bereit.</p>
       <p><b>Sturmkap GP</b> Drei Runden mit je einem Looping und einem Tunnel. Drifte in den Kehren. Weiche bei Nacht den leuchtenden Sperren und an der Küste den Krabben aus. Wähle vor der Gabelung die grüne Spur für einen Schild oder die violette Abkürzung. Triff auf der Abkürzung die Sprungrampe, um über das Hindernis zu fliegen. Die Abkürzung spart 45 Meter. Die Seite wechselt im Rennen.</p>
-      <p><b>Skyloop und Sturmkap GP</b> Die Schanze hebt dich automatisch ab. In 3D dreht sich dein Wagen bei einem Trick im grünen Zeitfenster einmal um die eigene Hochachse. Mit anderem Timing macht er eine Rolle. Schalte dafür die Effekte ein. Lenke auf den Goldring zu. Oben im Looping wird der Balken türkis. Tippe dann kurz auf „Drift“ für den Loop-Turbo mit bis zu 342 km/h. Pro Ring gibt es 10 XP und 8 Münzen, pro Loop-Turbo 14 XP und 10 Münzen. Die Belohnungen erhältst du im Ziel.</p>
+      <p><b>Skyloop und Sturmkap GP</b> Nimm Anlauf für die Schanze. Im Sportmodus bestimmen dein Tempo und der Absprungwinkel die Flugweite. Lenke schon vor dem Absprung auf den Ring zu. In 3D dreht sich dein Wagen bei einem Trick im grünen Zeitfenster einmal um die eigene Hochachse. Mit anderem Timing macht er eine Rolle. Schalte dafür die Effekte ein. Oben im Looping wird der Balken türkis. Tippe dann kurz auf „Drift“ für den Loop-Turbo mit bis zu 342 km/h. Pro Ring gibt es 10 XP und 8 Münzen, pro Loop-Turbo 14 XP und 10 Münzen. Die Belohnungen erhältst du im Ziel.</p>
       <p>Halte beim Trick in der Luft links oder rechts, um die Drehrichtung zu wählen. Triff den grünen Bereich der Sprunganzeige für eine perfekte Landung.</p>
       <p><b>Hyper mit bis zu 250 km/h</b> · Sammle Turbo und Komet. Setze beide innerhalb von 1,5 Sekunden ein, egal in welcher Reihenfolge. Tippe zweimal auf „Extra“.</p>
       <p>Halte in der Kurve Drift und lass für einen Turbo los. Tippe beim Sprung noch einmal in der Luft. In der Mitte des Sprungs bekommst du den stärksten Schub.</p>
@@ -382,6 +383,6 @@
   <input type="range" id="motorLevel" min="0" max="100" value="73">
   <div class="deckFoot"><span id="radioStatus" role="status"></span><button type="button" id="muteDeck">Ton ausschalten</button></div>
 </section>
-<script src="/js/coast-rush.js?v=phone8"></script>
+<script src="/js/coast-rush.js?v=grip9"></script>
 </body>
 </html>
