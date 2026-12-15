@@ -87,3 +87,9 @@ Offen bleiben Originale und Rechte. Als Nächstes beim Materialeingang die genau
 [Französischer Kaufweg, Anzeigenstand und Gegenproben](kaufwege-1512-r471/neukunden.md) · 13 fehlende französische Werte für Magnate ergänzt und am Handy bestätigt. Die erste Aufgabe aus der Absprache vom 15.12. hat jetzt einen getesteten Patch für Variantenlinks. Kein Einbau. Bestehendes Kaufpixel v1 hat das passende Ads-Ziel, die App nennt zusätzlich ein anderes. Kein nachgewiesener Ausfall oder Kauf daraus.
 
 Offen und als Nächstes · FR-Angebot bei Google erneut lesen, bestehende Kaufmessung unter realen Bedingungen verifizieren, den Pinterest-Anschluss isoliert prüfen. Kein neuer Werbestart.
+
+## R472 · Musik, Beiträge und Ads · Bitte vor dem TikTok-Termin prüfen
+
+16.12. um 08.05 Uhr Zürich, Buchstaben-Set. Metricool 470082590, UUID `-2842983651310221459`. PENDING mit «Dramatic Tension» 99 und Original 0. Die MP4 enthält bereits Epic Tech. Beim Termin die Tonwahl prüfen. Die Vorgabe für neue Codex-Master lautet ausschliesslich Premium. [Messungen, Quellen und acht Videodateien](kaufwege-1512-r472/ton.md).
+
+Keine Änderung an bestehenden Terminen. Der Offline-Test zum Cascade-Ton erkennt das zusätzliche Musikfeld. Die drei Originalaufnahmen und ihre Rechte fehlen weiterhin. Keine neue Ausspielung oder Werbeausgabe.
