@@ -98,6 +98,9 @@ export const BELEUCHTUNG_NEIN = new RegExp([
 ].join('|'));
 
 /** Normalisiert wie catTags (klein, Umlaute ohne Punkte: ä→a, ü→u). */
+// Masken, die keine Hautpflege sind (Schutz, Sport, Kälte, Verkleidung). Läuft auf normTitel (ohne Umlaute).
+export const MASKE_NICHT_HAUT = /atemschutz|staub|\bffp[123]\b|\bkn95\b|\bn95\b|aktivkohle|schutzfilter|schutzmaske|vollgesichtsmaske|gasmaske|trainingsmaske|sauerstoffbarriere|hohentraining|sportmaske|airsoft|paintball|stahlgitter|skimaske|sturmhaube|balaclava|fahrrad|velo|radfahren|ohrenschlaufe|ohrhaken|baumwollmaske|kostum|cosplay|halloween|horror|zombie|totenkopf|\bskull\b|clown|\blatex maske|tiermaske|steampunk|fasnacht|karneval|maskerade|venezian|dia de los|glitzernde gesichtsmaske/;
+export function istMaskeNichtHaut(text) { return MASKE_NICHT_HAUT.test(normTitel(text)); }
 export function normTitel(text) {
   return ' ' + (text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + ' ';
 }
@@ -194,6 +197,9 @@ export function catTags(text) {
     [/\bdamen\b|\bfrauen\b|\bwomen\b|\bwomens\b/,               ['damen']],
   ];
   for (const [re, tags] of R) if (re.test(s)) tags.forEach(t => out.add(t));
+  // 15.12.2026: «gesichtsmaske» traf auch Staub-/Atemschutz-, Sport-, Velo-/Ski- und Kostümmasken → 30 standen in
+  // hautpflege-tools/-skincare (Bericht dropship/HAUTPFLEGE-MASKEN-1512.md). Solche Masken sind keine Hautpflege.
+  if (out.has('hautpflege') && istMaskeNichtHaut(s)) { out.delete('hautpflege'); if (![...R].some(([re, t]) => !t.includes('hautpflege') && t.includes('beauty') && re.test(s))) out.delete('beauty'); }
   if (PARFUM_JA.test(s) && !PARFUM_NEIN.test(s)) { out.add('beauty'); out.add('parfum'); }
   if (istBeleuchtung(text)) out.add('beleuchtung');
   if (istGuertel(s)) out.add('Gurtel');
@@ -279,6 +285,14 @@ if (process.argv[1] && process.argv[1].endsWith('cat_tags.mjs') && process.argv.
   for (const [t, soll] of _DF.kanarien) if (istDesinfektion(t) !== soll) { fehler++; console.log(`FALSCH desinfektion soll=${soll}: ${t}`); }
   const dfJa = catTags('UV-Desinfektionslampe E27 UV Disinfection Lamp'), dfNein = catTags('Sprossen-Keimglas aus Glas mit Ständer');
   if (!DESINFEKTION_TAGS.every(t => dfJa.includes(t)) || DESINFEKTION_TAGS.some(t => dfNein.includes(t))) { fehler++; console.log('FALSCH desinfektion: Tags aus catTags', dfJa, dfNein); }
+  // 15.12.2026 Masken: Schutz-/Sport-/Kostümmasken nicht in Hautpflege, echte Pflegemasken bleiben drin.
+  const hatHaut = t => catTags(t).includes('hautpflege');
+  pruefe('maske', ['Kollagen Gesichtsmaske für strahlende Haut', 'LED-Gesichtsmaske mit 7 Lichtfarben', 'Sauerstoff-Gesichtsmaske Bubble',
+    'Gesichtsmaske mit Photonen-Lichttherapie', 'Aloe Vera Gesichtsmaske Tuchmaske'], true, hatHaut);
+  pruefe('maske', ['Staubdichte Gesichtsmaske Schwarz', 'Gesichtsmaske mit Schutzfilter', 'Gesichtsmaske Totenkopf Clown',
+    'Gesichtsmaske Dìa de los', 'Steampunk Gesichtsmaske', 'Glitzernde Gesichtsmaske', 'Fleece-Gesichtsmaske für Radfahren',
+    'Wärme-Fahrrad-Gesichtsschutzmaske'], false, hatHaut);
+  if (catTags('Staubdichte Gesichtsmaske Schwarz').includes('beauty')) { fehler++; console.log('FALSCH maske: beauty bleibt bei Staubmaske'); }
   // Nebenwirkungsprobe: die übrigen Regeln bleiben unverändert (Stichprobe)
   const ring = catTags('Silberner Damenring mit Zirkonia');
   if (!ring.includes('schmuck')) { fehler++; console.log('FALSCH Nebenwirkung: Ring ohne schmuck', ring); }

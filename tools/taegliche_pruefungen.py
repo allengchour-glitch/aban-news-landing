@@ -115,6 +115,8 @@ PRUEFUNGEN = [
     # 7 Tage), das nur Fälle NACH der Reparatur zählt (der Einzelfall vom 03./04.12. bleibt bis ca. 10.12. im Fenster).
     ("PIN-RESERVIERT-TEST", [NODE, "automation/pin_reserviert_test.mjs"], "exit", "_test.mjs"),
     ("PIN-DOPPEL", [NODE, "automation/pin_doppel_zaehlen.mjs", "--pruefen", "--nach", "2026-12-08T08:10:00Z"], "wache", "--pruefen"),
+    # 15.12.2026: Schutz-/Sport-/Kostümmasken nicht in Hautpflege (Regel cat_tags.istMaskeNichtHaut + dropship/hautpflege_masken_extra.txt); nur melden, Heilung von Hand: SCHARF=1 node automation/hautpflege_masken_wache.mjs.
+    ("HAUTPFLEGE-MASKEN", [NODE, "automation/hautpflege_masken_wache.mjs"], "wache", "hautpflege_masken_wache.mjs"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
