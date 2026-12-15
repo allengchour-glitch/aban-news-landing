@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 472,
-  "updatedAt": "2026-12-15T20:45:23Z",
+  "revision": 473,
+  "updatedAt": "2026-12-15T21:32:37Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92706,5 +92706,17 @@
     "audio": "Interne Tonprobe 18 s aus Premium. Kein Film. Test des Musikfelds und der Tonspur lokal. Kein Anschluss an den Publisher.",
     "next": "Gleiche UUID und Plattformton prüfen. Bei Cascade auf Originale A/B/C und Rechte prüfen. Echter Kaufempfang vor Werbeeinsatz offen.",
     "dailyReads": "Vorhandene Tagesberichte verwendet. Aktuellen Kalender und Medien zum Musikauftrag geprüft. Keine Kontoänderungen oder neue Werbeausgaben."
+  },
+  "addendum473": {
+    "run": "R473",
+    "updatedAt": "2026-12-15T21:32:37Z",
+    "manual": true,
+    "task": "SOCIAL_WACHSTUM_1212",
+    "masterId": "luxe_cascade_creolen_20261122",
+    "source": "Inhaberchat 15.12.2026 nach R472 · «musik nein», «passt nicht»",
+    "scope": "Cascade-Hörprobe R472, 18 Sekunden",
+    "audioApproval": "REJECTED",
+    "audioSha256": "ce5f1f2321f73a2e3b2b65bb0bf9279eda4ee170b32973359be4856b51398a81",
+    "next": "Hörprobe nicht für Posts oder Anzeigen verwenden. Tonwahl offen. Keine weiteren Musikrechte oder Planänderungen abgeleitet."
   }
 }

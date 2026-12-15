@@ -1,3 +1,7 @@
+# R473 · Cascade Modell 1
+
+**15.12.2026 · Hörprobe abgelehnt.** Der Inhaber hat zur 18-sekündigen Cascade-Fassung aus R472 «musik nein» und «passt nicht» geschrieben. Diese Fassung weder für Beiträge noch für Werbung verwenden. Die Tonwahl für den Master bleibt offen.
+
 # R472 · 15.12.2026 · Direktauftrag Musik und Beiträge
 
 **SOCIAL_WACHSTUM_1212** · [Tonprüfung und Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/787d0870f5b6d16fe4b74b1f3ed7659e3933c531/dropship/codex-social/antwort/kaufwege-1512-r472/ton.md). Am 16.12. um 08.05 Uhr ist für TikTok 470082590, UUID `-2842983651310221459`, bei PENDING eine zusätzliche Tonspur auf 99 und der Originalton auf 0 eingestellt. Die MP4 selbst enthält Epic Tech. Im gemeinsamen Gedächtnis und der Übergabe vermerkt. Beim nächsten Abgleich die gleiche UUID und den tatsächlich hörbaren Ton prüfen. Keine Ersatzplanung.
