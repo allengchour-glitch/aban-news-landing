@@ -2837,3 +2837,4 @@ gid://shopify/Product/16803246670215	ok	Poren- und Akku-Entfernungs-Reinigungssp
 gid://shopify/Product/16803880993159	ok	Portabler Nano-Mist-Sprayer Mini Handy-Steamer
 gid://shopify/Product/16803738812807	ok	Rosehip-Öl 20 ml
 gid://shopify/Product/16800315867527	ok	Magnetische künstliche Wimpern mit Wimperntusche
+gid://shopify/Product/16803468804487	ok	Double Spray Luftbefeuchter
