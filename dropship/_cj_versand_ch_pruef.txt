@@ -20304,3 +20304,7 @@ leder-gurtel-747d66	4B24717A-AA95-4EF1-9BBC-134E10524248	16	8.26	ok	landeseite
 schnellladestation-800192	1395919013044948992	16	6.64	ok	landeseite
 automatische-zugleine-534400	1449597269316866048	16	11.61	ok	landeseite
 dino-kids-t-shirt-152527	194407DB-E755-4F42-B69E-250F4423B05B	16	6.01	ok	landeseite
+boho-tapestry-1195df	1358AE99-6F75-4966-AE0C-1D46A3B70F22	16	9.78	ok	landeseite
+canvas-rucksack-39b2dc	62F80912-44AF-47D0-8523-03A7F43BCA66	16	15.19	ok	landeseite
+gemuese-scheibe-6e2cf8	0FF1D9E2-9904-4E87-B5FA-E2E72FF20580	16	13.06	ok	landeseite
+schuhe-fur-den-alltag-610400	2407030106091610700	16	15.43	ok	landeseite
