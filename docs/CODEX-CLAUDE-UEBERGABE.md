@@ -1,5 +1,18 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Interne Monitorpfade direkt sperren · 15.12.2026
+
+QUELLE PR 3399 und Lauf 49437327029. GEMESSEN Cloudflare bestätigte
+45 von 45 Bereinigungspaketen. Trotzdem antwortete die Hauptdomain
+für den alten Generator noch mit HTTP 200 und der früheren Prüfsumme.
+Der Versionsabruf und die neue Bereitstellung lieferten HTTP 404.
+Eine erfolgreiche Bereinigung allein belegt daher keine Entfernung.
+
+Die vorhandene Pages-Anwendung beantwortet Unterpfade des Monitorordners
+direkt mit HTTP 404 ohne Speicherung. Die Kurzadresse /monitor führt
+weiter zum Angebot. GEMESSEN lokal 186 API-Prüfungen einschliesslich
+simulierter alter Kopie und 27 Monitorprüfungen bestanden.
+
 ## Cache der früheren Monitorquellen · 15.12.2026
 
 QUELLE PR 3398, Cloudflare-Lauf 49436140504. GEMESSEN nach dem Upload

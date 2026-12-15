@@ -4,6 +4,7 @@
 // Der echte Claude-Pfad wird NICHT übers Netz aufgerufen — nur Fallback ohne
 // Key sowie ein gemocktes globalThis.fetch für den Key-Pfad.
 import { onRequest, onRequestPost, onRequestOptions } from "./api/hype-check.js";
+import { onRequest as monitor } from "./monitor/[[datei]].js";
 
 import { validateLicense } from "./_pro.mjs";
 import { readFileSync } from "node:fs";
@@ -39,6 +40,24 @@ function hasSecurityHeaders(res) {
 }
 
 async function run() {
+  {
+    const aufruf = (pfad, method = "GET") => monitor({
+      request: new Request("https://abannews.com" + pfad, { method }),
+      next: () => new Response("Alte statische Kopie"),
+    });
+    const kurz = await aufruf("/monitor");
+    const ziel = "/ki-sichtbarkeit-monitor.html";
+    const regeln = readFileSync(new URL("../_redirects", import.meta.url), "utf8");
+    check("Monitor: Kurzadresse führt weiterhin zur Angebotsseite", kurz.status === 301 &&
+      kurz.headers.get("location") === "https://abannews.com" + ziel &&
+      regeln.split("\n").some(zeile => zeile.trim().split(/\s+/).join(" ") === "/monitor " + ziel + " 301"));
+    for (const [pfad, methode] of [["/monitor/", "GET"], ["/monitor/generate_report.py", "GET"],
+      ["/monitor/ausgabe/test.html?stand=1", "GET"], ["/monitor/test.json", "HEAD"]]) {
+      const res = await aufruf(pfad, methode);
+      check("Monitor: keine statische Kopie für " + pfad,
+        res.status === 404 && res.headers.get("cache-control") === "no-store" && !(await res.text()));
+    }
+  }
   // 1) analyze → 200 mit score/findings
   console.log("\nTest 1 — analyze:");
   {

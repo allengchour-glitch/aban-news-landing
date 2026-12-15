@@ -6,7 +6,8 @@
 Die Berichterstellung verwendet bei einem Wiederanlauf die bereits
 gespeicherte Monatsmessung. Der öffentliche Seitenbau lässt den
 Monitor-Ordner aus. Nach PR 3398 blieb der frühere Generator im Cache.
-Die bestehende Bereinigung erfasst deshalb auch die Monitorquellen aus Git.
+Auch nach der bestätigten Bereinigung in PR 3399 war die alte Kopie
+abrufbar. Die Website sperrt die Unterpfade deshalb direkt.
 Aboabgleich und Versand sind weiter offen.
 
 ## Codex · Vom Gratis-Check zum Workbook · 14.12.2026
