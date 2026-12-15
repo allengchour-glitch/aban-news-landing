@@ -1,3 +1,9 @@
+# R470 · 15.12.2026 · Direktauftrag zum gemeinsamen Gedächtnis
+
+**SOCIAL_WACHSTUM_1212** · [Schmuck im Hochformat](https://github.com/allengchour-glitch/aban-news-landing/blob/dbf776f9ab28fa5d912ac5ef67d483494eea15f5/brain/vault/Fallen/Schmuck-im-Hochformat-Cascade-und-der-Bildrand.md) und [Bildprüfung mit drei Pin-Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/dbf776f9ab28fa5d912ac5ef67d483494eea15f5/dropship/codex-social/antwort/kaufwege-1512-r469/cascade-studio.md#schmuck-im-hochformat). Bei Cascade liegt die Creole je nach Foto auf der anderen Seite. Vor neuem Zuschnitt prüfen, ob Bügel und Tropfen sichtbar sind. Die getesteten Fokuswerte gehören nur zu diesen Fotos.
+
+**Weiter ab R469** · Für den einen offenen Instagram-Test gilt «Was hält den Tropfen?» als jüngster Entwurf für die erste Zeile. Er präzisiert «Siehst du den Ring?» aus R467. Allein Modell 1 im Film. A/B/C, Rechte und Freigabe fehlen. Kein neuer Kalenderlauf. Die DE-/FR-Korrekturen an sieben Shopify-Datensätzen sind noch offen. Übrige Aufgaben, Tagesgrenzen und Belege aus R469 bleiben bestehen.
+
 # R469 · 15.12.2026 · Kopfmassagegerät im Regal, Preisabweichung nach Shirt-Grösse
 
 - **SEO-KAUFWEG** · [Drei Produktwege und Belege](https://github.com/allengchour-glitch/aban-news-landing/blob/ea04ac62d2f97c31ac765deffdab0aeb10a9d845/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md). 46 fehlende FR-Werte ergänzt. Alle vier Bio-Kurzlinks gehen zum Regal mit Kopfmassagegerät auf Platz 1. Öffentliches TikTok-Profil ohne belegtes Linkziel. Die früheren Freigabeentwürfe bleiben offen. SEO-LUFT hat jetzt ein übersetztes Haushaltsziel. Ratgeberbild und Testsieg ungeklärt. MERCHANT-CH für die geänderten FR-Angebote separat nachlesen, Vergleich 08.–14.12. gegen 16.–22.12. nur bei vollständigen Daten.

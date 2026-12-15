@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 469,
-  "updatedAt": "2026-12-15T18:14:36Z",
+  "revision": 470,
+  "updatedAt": "2026-12-15T19:53:12Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92611,5 +92611,46 @@
     "MERCHANT-CH": "R467 übernommen. Google-Übernahme der drei FR-Korrekturen unbekannt. Je URL CH 08.–14.12. gegen 16.–22.12. frühestens 23.12. mit vollständigen Daten. Keine Einreichung für noindex.",
     "dailyReads": "R467 einschliesslich FOTOTASSE-CH, CJ-EU, Metricool-Kennzahlen, Hypd, Klaviyo, DNS und Ads übernommen. Keine Wiederholung.",
     "next": "Versandnachweise und CJ-Hinweis getrennt prüfen. Vor weiterer Verwendung des Shirts Preisabstand neu belegen. Cascade erst mit Originalen und Rechten. Bisherige Freigaben und offene Entwürfe erhalten."
+  },
+  "addendum470": {
+    "run": "R470",
+    "date": "2026-12-15",
+    "updatedAt": "2026-12-15T19:53:12Z",
+    "manual": true,
+    "tasks": [
+      "SOCIAL_WACHSTUM_1212"
+    ],
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/dbf776f9ab28fa5d912ac5ef67d483494eea15f5/dropship/codex-social/antwort/kaufwege-1512-r469/cascade-studio.md#schmuck-im-hochformat",
+    "memory": "https://github.com/allengchour-glitch/aban-news-landing/blob/dbf776f9ab28fa5d912ac5ef67d483494eea15f5/brain/vault/Fallen/Schmuck-im-Hochformat-Cascade-und-der-Bildrand.md",
+    "previousOperationalRun": "R469",
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-15",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1, Detail am Verbindungsring",
+      "comparison": "11.12. Adapter 5,575 s von 10 s, 1 Speicherung. Uhr 2,565 s von 8 s, 0 Speicherungen. Keine Impressionsrate.",
+      "oneChange": "Nur die erste Zeile des offenen Entwurfs präzisieren. «Was hält den Tropfen?» statt «Siehst du den Ring?» aus R467.",
+      "review": "Frühestens 19.12. und erst mindestens 72 h nach bestätigter Auslieferung im regulären Tagesabruf.",
+      "state": "Entwurf, nicht gestartet",
+      "masterId": "luxe_cascade_creolen_20261122",
+      "mp4": null,
+      "qa": "Die lokale Bildprüfung ist kein zweiter Test. Modell 1 im Film, Modell 2 nur Gegenprobe. A/B/C und Rechte fehlen.",
+      "variantId": "67870931517831"
+    },
+    "bildprobe": {
+      "quellen": "Ania Haie und BaubleBar, drei Pinterest-Vorschauen",
+      "formate": [
+        "1:1",
+        "4:5",
+        "2:3",
+        "9:16"
+      ],
+      "kombinationen": 8,
+      "mitBildfokus": 8,
+      "mitVertauschtemFokus": 3,
+      "browserAnsichten": 64,
+      "plattformWirkung": "unbekannt"
+    },
+    "dailyReads": "Keine Wiederholung der Tagesberichte. Keine Änderung von Shop, Kalender oder Publikationsregister.",
+    "next": "Originale mit der Drehkarte abgleichen. Bei veränderten Fotos den Bildrand neu prüfen. Weitere operative Aufgaben aus R469 beibehalten."
   }
 }
