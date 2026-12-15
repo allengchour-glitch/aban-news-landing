@@ -26848,3 +26848,56 @@ gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/6018
 gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717844359	Black-40-9cm	Schwarz-40-9 cm	2026-12-14T07:25Z
 gid://shopify/Product/16797646553479	Farbe	gid://shopify/ProductOptionValue/60191080186247	014 Color Dots	Farbton 014 gepunktet	2026-12-15T12:16Z
 gid://shopify/Product/16797646553479	Farbe	gid://shopify/ProductOptionValue/60191080219015	016 Color Dots	Farbton 016 gepunktet	2026-12-15T12:16Z
+gid://shopify/Product/16801099022727	Grösse	gid://shopify/ProductOptionValue/60183038689671	Small	Klein	2026-12-15T12:18Z
+gid://shopify/Product/16801099022727	Grösse	gid://shopify/ProductOptionValue/60183038755207	Big	Gross	2026-12-15T12:18Z
+gid://shopify/Product/16801179533703	Farbe	gid://shopify/ProductOptionValue/60182905979271	Maroon	Kastanienbraun	2026-12-15T12:18Z
+gid://shopify/Product/16801278919047	Farbe	gid://shopify/ProductOptionValue/60181735014791	Bright black	Leuchtendes Schwarz	2026-12-15T12:18Z
+gid://shopify/Product/16801278919047	Farbe	gid://shopify/ProductOptionValue/60181735047559	Braun velvet	Braun Samt	2026-12-15T12:18Z
+gid://shopify/Product/16801278919047	Farbe	gid://shopify/ProductOptionValue/60181735080327	Schwarz velvet	Schwarz Samt	2026-12-15T12:18Z
+gid://shopify/Product/16801397473671	Farbe	gid://shopify/ProductOptionValue/60181964161415	Black red-47.	Schwarz-Rot-47.	2026-12-15T12:18Z
+gid://shopify/Product/16801397473671	Farbe	gid://shopify/ProductOptionValue/60181964194183	Navy Blue-47.	Marineblau-47.	2026-12-15T12:18Z
+gid://shopify/Product/16801397473671	Farbe	gid://shopify/ProductOptionValue/60181964226951	White-47.	Weiss-47.	2026-12-15T12:18Z
+gid://shopify/Product/16801399734663	Farbe	gid://shopify/ProductOptionValue/60183202562439	Set01	Set 01	2026-12-15T12:18Z
+gid://shopify/Product/16801401340295	Farbe	gid://shopify/ProductOptionValue/60183202070919	SET1	Set 1	2026-12-15T12:18Z
+gid://shopify/Product/16801401340295	Farbe	gid://shopify/ProductOptionValue/60183202103687	SET2	Set 2	2026-12-15T12:18Z
+gid://shopify/Product/16801401340295	Farbe	gid://shopify/ProductOptionValue/60183202136455	SET3	Set 3	2026-12-15T12:18Z
+gid://shopify/Product/16801401340295	Farbe	gid://shopify/ProductOptionValue/60183202169223	SET4	Set 4	2026-12-15T12:18Z
+gid://shopify/Product/16801401340295	Farbe	gid://shopify/ProductOptionValue/60183202201991	SET5	Set 5	2026-12-15T12:18Z
+gid://shopify/Product/16801401340295	Farbe	gid://shopify/ProductOptionValue/60183202234759	SET6	Set 6	2026-12-15T12:18Z
+gid://shopify/Product/16801403175303	Farbe	gid://shopify/ProductOptionValue/60181978415495	Light Blue Plaid	Hellblau kariert	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057517447	black-16.8CM	Schwarz-16.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057550215	Apricot-17.8cm	Aprikose-17.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057582983	Wine red-17.8cm	Weinrot-17.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057615751	black-18.8cm	Schwarz-18.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057648519	Wine red-15.8CM	Weinrot-15.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057681287	black-17.8cm	Schwarz-17.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057714055	black-13.8CM	Schwarz-13.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057746823	black-12.8CM	Schwarz-12.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057779591	Apricot-14.8CM	Aprikose-14.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057812359	Wine red-12.8CM	Weinrot-12.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057845127	Wine red-14.8CM	Weinrot-14.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057877895	Apricot-13.8CM	Aprikose-13.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057910663	Apricot-16.8CM	Aprikose-16.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057943431	Apricot-15.8CM	Aprikose-15.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182057976199	Wine red-18.8cm	Weinrot-18.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058008967	Wine red-11.8CM	Weinrot-11.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058041735	Apricot-11.8CM	Aprikose-11.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058074503	Apricot-18.8cm	Aprikose-18.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058107271	Wine red-16.8CM	Weinrot-16.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058140039	Wine red-13.8CM	Weinrot-13.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058172807	black-14.8CM	Schwarz-14.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058205575	black-11.8CM	Schwarz-11.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058238343	black-15.8CM	Schwarz-15.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801433616775	Farbe	gid://shopify/ProductOptionValue/60182058271111	Apricot-12.8CM	Aprikose-12.8 cm	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078030215	Green-21.	Grün-21.	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078161287	Black-21.	Schwarz-21.	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078259591	Deep brown	Dunkelbraun	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078292359	Deep brown-21.	Dunkelbraun-21.	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078357895	Dark Grey-21.	Dunkelgrau-21.	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078554503	Cream-21.	Creme-21.	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078587271	Baby pink	Baby Pink	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078620039	Baby pink-21.	Baby Pink-21.	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078685575	Turquoise-21.	Türkis-21.	2026-12-15T12:18Z
+gid://shopify/Product/16801440498055	Farbe	gid://shopify/ProductOptionValue/60182078882183	Light Grey-21.	Hellgrau-21.	2026-12-15T12:18Z
+gid://shopify/Product/16801467466119	Menge	gid://shopify/ProductOptionValue/60182895591815	1PCS	1 Stück	2026-12-15T12:18Z
+gid://shopify/Product/16801467466119	Menge	gid://shopify/ProductOptionValue/60182895624583	2PCS	2 Stück	2026-12-15T12:18Z

@@ -5091,3 +5091,13 @@ gid://shopify/Product/16801102987655	Farbe	12
 gid://shopify/Product/16801264763271	Farbe	1
 gid://shopify/Product/16801270727047	Farbe	14
 gid://shopify/Product/16797646553479	Farbe	2
+gid://shopify/Product/16801099022727	Grösse	2
+gid://shopify/Product/16801179533703	Farbe	1
+gid://shopify/Product/16801278919047	Farbe	3
+gid://shopify/Product/16801397473671	Farbe	3
+gid://shopify/Product/16801399734663	Farbe	1
+gid://shopify/Product/16801401340295	Farbe	6
+gid://shopify/Product/16801403175303	Farbe	1
+gid://shopify/Product/16801433616775	Farbe	24
+gid://shopify/Product/16801440498055	Farbe	10
+gid://shopify/Product/16801467466119	Menge	2

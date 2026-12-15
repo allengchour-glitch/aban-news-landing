@@ -492,3 +492,10 @@
 | Urteil | Beleg | Produkt |
 |---|---|---|
 | unklar | CJ nicht erreicht | [LEMFO Y99 Kinder Smartwatch mit 4G & GPS](https://luxestyle.ch/products/lemfo-y99-kinder-smartwatch-mit-4g-gps-323584) |
+
+## Lauf 2026-12-15 12:19 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| 4g | 4G | [WLAN-Dongle für 3G/4G, 150 Mbit/s](https://luxestyle.ch/products/wlan-dongle-fur-3g-4g-150-mbit-s-017941) |
+| unklar |  | [GPS-Sportuhr mit AMOLED-Display · 47 mm](https://luxestyle.ch/products/gps-sportuhr-mit-amoled-display-47-mm-894400) |

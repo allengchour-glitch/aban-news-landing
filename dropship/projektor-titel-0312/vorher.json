@@ -263,5 +263,19 @@
   "html_alt": "",
   "html_neu": "",
   "text_fehlt": []
+ },
+ {
+  "id": "gid://shopify/Product/16801407795591",
+  "handle": "hy320-4k-beamer-aus-kunststoff-620300",
+  "alt": "HY320 4K Beamer aus Kunststoff",
+  "neu": "HY320 Beamer aus Kunststoff",
+  "status": "NICHT_BELEGT",
+  "grund": "Titel verspricht 2160 Zeilen, Text nennt keine native Auflösung",
+  "seo_alt": "HY320 4K Beamer aus Kunststoff | LuxeStyle CH",
+  "seo_neu": "HY320 Beamer aus Kunststoff | LuxeStyle CH",
+  "seo_beschr": "Für Filmabende zu Hause oder Präsentationen im Büro zeigt dieser Beamer Bilder in 4K-Auflösung. Betriebssystem Android 13.",
+  "html_alt": "",
+  "html_neu": "",
+  "text_fehlt": []
  }
 ]

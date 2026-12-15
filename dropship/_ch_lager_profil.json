@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T12:44Z",
+ "stand": "2026-12-15T12:00Z",
  "profil": "gid://shopify/DeliveryProfile/152621121927",
  "stufe": 3,
  "stufe_seit": "2026-11-27",
@@ -9,12 +9,12 @@
   "CH/Standard: Bedingungen [[]] ≠ General [[('TOTAL_PRICE', 'GREATER_THAN_OR_EQUAL_TO', 0.0), ('TOTAL_PRICE', 'LESS_THAN_OR_EQUAL_TO', 49.99)]]"
  ],
  "schwelle_befunde": [],
- "soll_produkte": 1596,
+ "soll_produkte": 1589,
  "im_profil_varianten": 3916,
- "fehlt_varianten": 0,
+ "fehlt_varianten": 3,
  "falsch_varianten": 0,
  "google_produkte_im_soll": 609,
- "ch_lager_aktiv": 1596,
+ "ch_lager_aktiv": 1589,
  "zugeordnet": 0,
  "geloest": 0,
  "marke": {
