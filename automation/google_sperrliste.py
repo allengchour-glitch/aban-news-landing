@@ -462,7 +462,7 @@ def heilschmuck_kanarien():
 # Wortende und nicht als Damenanzug. Kanarien in google_sperrtags_durchsetzen.py --kanarien (0 Fehler Pflicht).
 KOSTUEM_KONTEXT = re.compile(
     r'horror|latex|zombie|totenkopf|skull|cosplay|halloween|grusel|vampir|hexe|clown|pl[üu]sch|fasnacht|fasching|'
-    r'karneval|steampunk|viking|wikinger|monster|teufel|d[äa]mon|geist|fratze|joker|scream|maskerade|party', re.I)
+    r'karneval|steampunk|viking|wikinger|monster|teufel|d[äa]mon|geist|fratze|joker|scream|maskerade|party|tiermaske|d[ií]a de los muertos|catrina', re.I)
 KOSTUEM_MASKE = re.compile(r'\w*maske\b|\bmask\b', re.I)
 KOSTUEM_WORT = re.compile(r'\w*kost[üu]e?m(?:e|en)?\b|\bkost[üu]m(?:kleid|handschuhe?|set|zubeh[öo]r)\w*|halbmaske|maskenb[aä]ll|'
                           r'(?<![\wäöüß])verkleidung\b', re.I)
@@ -558,6 +558,9 @@ KOSTUEM_KANARIEN = [
     ("Viking Ugly Latex Maske", "Hautpflege", True),
     ("Skull Maske", "Hautpflege", True),
     ("Horror Zombie Maske", "Hautpflege", True),
+    ("Realistische Tiermaske", "Kostüme & Verkleidung", True),           # 15.12.2026 (Latex, Halloween laut Text)
+    ("Maske Día de los Muertos", "Kostüme & Verkleidung", True),         # 15.12.2026
+    ("Halbgesichts-Schutzmaske, winddicht und staubdicht", "Sport & Outdoor", False),
     ("Steampunk Cosplay Maske", "Hautpflege", True),
     ("Kinderkostüm Falbala", "Kinderkostüme", True),
     ("Latex-Horrormaske «Verrottete Fratze»", "", True),

@@ -1,7 +1,7 @@
 {
  "datum": "2026-12-15",
  "runde": "Index-Runde 15",
- "titel": "Google-Index: 6 Seiten beantragen (Index-Runde 15)",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 15)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
@@ -27,6 +27,22 @@
   {
    "label": "6. Ratgeber Handstaubsauger",
    "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=2sk77tWCBz0alFWmcXm5Fg&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "7. Geschenke unter CHF 100",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=s6Hyv94xz4WQKEE-6E_Tjg&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "8. Kinderspielzeug",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Nd-KMjsnG1C0o1Puk5HNaw&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "9. Handtaschen & Umhängetaschen",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=b7oDZzS-Zw_WJcTfOAtA0A&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "10. Bauchtaschen & Gürteltaschen",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=HmiCDCGHradbhya1luuAWw&utm_medium=link&utm_source=api"
   }
  ]
 }

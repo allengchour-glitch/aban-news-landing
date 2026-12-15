@@ -19,3 +19,13 @@
 **Offen:** Titelregeln «Gesichtsmaske» in den Kollektionen `hautpflege` und `beauty-hautpflege` (ODER-Regeln) ziehen Kostüm-/Schutz-
 «Gesichtsmasken» weiter per Titel herein (z. B. «Gesichtsmaske Totenkopf Clown») — ODER-Regeln kennen kein «nicht»; Lösung bräuchte
 Umbau auf Tag-Regel. Zweiter Teil von Folgeaufgabe 9 (hautpflege-tools ≈ hautpflege-skincare zusammenlegen) bleibt offen.
+
+## Teil 2 (15.12. abends): Typ, Titel und Beauty-Tag
+- 41 Masken: Produkttyp «Hautpflege»/«Damenmode» → «Sport & Outdoor» (Schutz/Sport), «Kostüme & Verkleidung» (Halloween/Party), «Accessoires» (Latex-Augenmaske);
+  Tag `beauty` bei 11 entfernt; 12 Titel ohne «Gesichtsmaske» (die Titelregeln von `hautpflege`/`beauty-hautpflege` zogen sie sonst herein),
+  z. B. «Staubdichte Gesichtsmaske Schwarz» → «Staubschutzmaske Schwarz», «Gesichtsmaske Totenkopf Clown» → «Maske Totenkopf Clown».
+  SEO-Titel mitgezogen. Ledger mit allen Altwerten (Rückweg): `dropship/_hautpflege_masken_typ_titel_1512.tsv`.
+- Falle: «Halbmaske» ist ein Kostümwort in `google_sperrliste.KOSTUEM_WORT` → Titel «Halbgesichts-Schutzmaske, winddicht und staubdicht» statt «Halbmaske …»
+  (sonst wäre eine Staubmaske aus dem Google-Kanal geflogen).
+- `google_sperrliste.KOSTUEM_KONTEXT` kennt jetzt «tiermaske», «día de los muertos», «catrina» (3 neue Kanarien, 91/91 richtig).
+- Wächter erweitert: prüft Masken mit Tag `hautpflege`/`beauty` ODER Typ «Hautpflege» (4'862 geprüft → 0 nach der Bereinigung).

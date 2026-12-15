@@ -40,15 +40,17 @@ export function istFalsch(titel) { return istMaskeNichtHaut(titel) || extra.has(
 let alle = [], cur = null;
 try {
   for (;;) {
-    const d = await gql(`query($c:String){products(first:250,after:$c,query:"tag:hautpflege status:active"){pageInfo{hasNextPage endCursor} nodes{id handle title tags}}}`, { c: cur });
+    const d = await gql(`query($c:String){products(first:250,after:$c,query:\"(tag:hautpflege OR tag:beauty OR product_type:Hautpflege) AND status:active\"){pageInfo{hasNextPage endCursor} nodes{id handle title tags productType}}}`, { c: cur });
     alle.push(...d.products.nodes);
     if (!d.products.pageInfo.hasNextPage) break;
     cur = d.products.pageInfo.endCursor;
   }
 } catch (e) { console.log(`HAUTPFLEGE-MASKEN: unklar (Abfrage: ${e.message})`); process.exit(2); }
 
-const falsch = alle.filter(p => /mask/i.test(p.title) && istFalsch(p.title));
-for (const p of falsch) console.log(`  ${p.handle} | ${p.title}`);
+// 15.12. abends: auch Tag «beauty» und Typ «Hautpflege» zählen (Kollektionen beauty-pflege/hautpflege-tools ziehen danach).
+// Tags heilt SCHARF=1; ein falscher Typ wird nur gemeldet («Typ!») — Typ ändern = Kollektionswechsel, von Hand mit Bericht.
+const falsch = alle.filter(p => /mask/i.test(p.title) && istFalsch(p.title) && (p.tags.some(t => ['hautpflege','beauty','Hautpflege'].includes(t)) || p.productType === 'Hautpflege'));
+for (const p of falsch) console.log(`  ${p.handle} | ${p.title}${p.productType === 'Hautpflege' ? ' | Typ!' : ''}`);
 if (process.env.SCHARF === '1' && falsch.length) {
   let n = 0;
   for (const p of falsch.slice(0, DECKEL)) {
@@ -68,5 +70,5 @@ if (process.env.SCHARF === '1' && falsch.length) {
   const offen = rest.length + Math.max(0, falsch.length - DECKEL);
   console.log(`${offen ? '⚠️ ' : ''}HAUTPFLEGE-MASKEN: ${offen} falsch einsortiert (vorher ${falsch.length}, ${n} bereinigt, ${alle.length} mit Tag hautpflege)`);
 } else {
-  console.log(`${falsch.length ? '⚠️ ' : ''}HAUTPFLEGE-MASKEN: ${falsch.length} falsch einsortiert (${alle.length} aktive mit Tag hautpflege)${falsch.length ? ' → SCHARF=1 node automation/hautpflege_masken_wache.mjs' : ''}`);
+  console.log(`${falsch.length ? '⚠️ ' : ''}HAUTPFLEGE-MASKEN: ${falsch.length} falsch einsortiert (${alle.length} geprüfte Masken in Beauty/Hautpflege)${falsch.length ? ' → SCHARF=1 node automation/hautpflege_masken_wache.mjs' : ''}`);
 }
