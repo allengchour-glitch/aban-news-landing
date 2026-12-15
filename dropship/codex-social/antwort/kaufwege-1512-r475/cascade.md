@@ -1,5 +1,7 @@
 # R475 · Cascade · 15.12.2026
 
+> Nachtrag vom 15.12.2026 · [R476](#r476) schliesst beide offenen Bildtexte ab und enthält die neuere CSS-Fassung.
+
 ## Kaufweg
 
 **GEMESSEN · Shopify Admin und öffentliche Produktseiten.** Shopify 15431606829441. Modell 1 ist goldfarben, Modell 2 silberfarben. Beide kosten CHF 26.90. Titel, Beschreibungen und SEO auf Deutsch und Französisch korrigiert, vier französische Bildtexte ergänzt. Die vier Bilder wurden mit den Modellfotos und den Variantenmedien verglichen. Die alte Farbangabe im gemeinsamen Titel und in den Suchtexten passte nur zu Modell 1. Die URL mit «gold» bleibt für bestehende Links erhalten.
@@ -250,3 +252,61 @@ Modell 1 wählen
 ```
 
 </details>
+
+## R476
+
+**GEMESSEN · 15.12.2026 · Shopify 15431606829441, Variante 67870931550599.** Die beiden deutschen Bildtexte für Cascade Modell 2 nennen jetzt «silberfarben». Shopify und öffentliche Galerie bestätigt. FR unverändert und aktuell. Alle vier Variantenlinks geprüft, je CHF 26.90. Die Rückfrage aus R475 ist erledigt. Freigabe im Inhaberchat «weiter und speichere». Für das Tragefoto und das Paarfoto wurde je nur das Feld `alt` geändert.
+
+- 77410490319239 · Silberfarbene Creole «Cascade» mit Kugel und Tropfenanhänger am Ohr, Modell 2
+- 77410490352007 · Zwei silberfarbene Creolen «Cascade» mit Kugel und Tropfenanhänger, Modell 2
+
+Die drei geprüften Routinen `alt_text_guard.mjs`, `alt_text_backfill.mjs` und `alt_texte_nachziehen.py` befüllen leere Bildtexte. Der lokal geprüfte Filter aus `alttext_lieferantencode.py` schlug bei keinem der beiden Texte an. Eine künstliche Codeprobe löste ihn aus. Kein Kataloglauf gestartet.
+
+### Handygalerie
+
+Lokaler Entwurf für Shopify-Produkt 15431606829441. Das Live-Theme bleibt unverändert.
+
+### Befund
+
+Auf kleinen Handys lag der Cookie-Hinweis über den vier Bedienelementen der Galerie. Getestet wurden gespeicherte DE- und FR-Produktseiten von Modell 1 in Chromium mit simulierten Berührungen. Die Screenshots «alt» zeigen den lokalen R475-Entwurf, «neu» die Anpassung in Cascade-Handy.css.
+
+Bei 320 × 568 begann der Cookie-Hinweis bei y449. Die vier Mittelpunkte lagen im vorherigen Entwurf bei y478. Nach der Anpassung liegen sie bei y410. Alle vier waren in beiden Sprachen per Trefferprüfung erreichbar. Die Vorschau des vorhandenen Videos liess sich auswählen. Der Wechsel zurück zum Foto, das Öffnen und das Schliessen der Zoomansicht funktionierten ebenfalls. Die Videowiedergabe wurde nicht geprüft.
+
+### Höhe der Galerie in Pixeln
+
+| Fenster | Sprache | R475 | Neuer Entwurf |
+|---|---|---:|---:|
+| 320 × 568 | DE, FR | 320 | 252 |
+| 360 × 640 | DE, FR | 360 | 344 |
+| 375 × 667 | DE | 375 | 371 |
+| 390 × 844 | DE, FR | 390 | 390 |
+| 390 × 1210 | DE | 390 | 390 |
+
+Die quadratischen Fotos bleiben vollständig sichtbar. Auf sehr kleinen Bildschirmen erscheinen sie kleiner. Die Vorlage berücksichtigt die Kopfhöhe und reserviert 136 CSS-Pixel für die beiden unteren Leisten und einen kleinen Abstand. Die Systemeinstellung zum unteren Sicherheitsbereich kommt hinzu. Bei 750 × 840 und 1280 × 850 blieben die geprüften Desktop-Bildmasse unverändert. In den getesteten Fenstern gab es keinen horizontalen Überlauf.
+
+Vor einer Übernahme in ein Theme auf echten Geräten prüfen, insbesondere bei vergrösserter Schrift, Querformat, geänderter Höhe der Leisten und der Wiedergabe des Hochformatvideos.
+
+```css
+/* LuxeStyle · Nur Cascade auf dem Handy. Platz für Cookie-Hinweis und Kaufleiste auf kleinen Handys. */
+@media screen and (max-width: 749px) {
+  main:has(sticky-add-to-cart[data-product-id="15431606829441"])
+    media-gallery > slideshow-component slideshow-slide.product-media-container {
+    --lx-cascade-height: min(100vw, 70dvh, max(220px, 100dvh - var(--header-group-height, 180px) - 136px - env(safe-area-inset-bottom, 0px)));
+    height: var(--lx-cascade-height);
+    min-height: 0;
+    max-height: var(--lx-cascade-height);
+  }
+  main:has(sticky-add-to-cart[data-product-id="15431606829441"])
+    media-gallery > slideshow-component .product-media {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+  }
+  main:has(sticky-add-to-cart[data-product-id="15431606829441"])
+    media-gallery > slideshow-component :is(.product-media__image, video) {
+    object-fit: contain;
+  }
+}
+```
+
+Das Arbeitspaket `LuxeStyle-Cascade-R476.zip` trägt SHA-256 `a802221da4c50c57b7294dc879ef1c957238212cf227a2430c0881bc4d30b87a`. Das Schnittprojekt für Modell 1 bleibt ohne Originalaufnahmen und ohne Ton.

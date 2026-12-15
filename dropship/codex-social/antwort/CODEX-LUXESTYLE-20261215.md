@@ -103,3 +103,9 @@ Keine Änderung an bestehenden Terminen. Der Offline-Test zum Cascade-Ton erkenn
 Shopify 15431606829441. Modell 1 ist goldfarben, Modell 2 silberfarben. Beide kosten CHF 26.90. Titel, Beschreibungen und SEO auf Deutsch und Französisch korrigiert, vier französische Bildtexte ergänzt. Bei 390 × 844 in Chromium stimmten vier Direktlinks und die Modellwechsel in beide Richtungen je Sprache mit Foto, URL und Formular-ID überein. Keine Bestellung ausgelöst. Lokaler CSS-Test für Cascade spart bei 390 Pixeln Breite 303 Pixel Leerraum. Bei 390 × 1210 ist die Modellwahl damit direkt erreichbar. Theme unverändert. Zoom und Video noch prüfen. Zwei deutsche Bildtexte bei Modell 2 nennen noch Gold. Separates Ja für Tragefoto 77410490319239 und Paarfoto 77410490352007 angefragt. Vor einer Änderung aktuelle Zuordnung und danach FR-Übersetzungen gegenprüfen.
 
 18 Sekunden als Schnittprojekt mit drei Texteinblendungen und 44 Marken vorbereitet. Die Originale A, B und C sowie Schnitt- und Werberechte fehlen. R472 bleibt abgelehnt. Kein fertiger Film, kein neuer Termin und keine Werbeausgabe. [Prüfbeleg und Schnittdaten](kaufwege-1512-r475/cascade.md)
+
+## R476 · Cascade am 15.12.2026
+
+Die beiden deutschen Bildtexte für Cascade Modell 2 nennen jetzt «silberfarben». Shopify und öffentliche Galerie bestätigt. FR unverändert und aktuell. Alle vier Variantenlinks geprüft, je CHF 26.90. Die Rückfrage aus R475 ist erledigt.
+
+Der lokale Entwurf hält bei 320 × 568 in DE und FR alle vier Galerietasten über dem Cookie-Hinweis. Das vollständige Foto ist dort 252 statt 320 Pixel hoch. Zoom und Videovorschau geprüft. Vor einer Übernahme auf echten Geräten und mit Videowiedergabe prüfen. Kein Theme geändert. [Prüfbeleg und Entwurf](kaufwege-1512-r475/cascade.md#r476)
