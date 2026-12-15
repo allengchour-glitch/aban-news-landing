@@ -1,6 +1,6 @@
 # SEO-Autopilot — Wirkung
 
-Stand 2026-12-14 20:19 UTC · Quelle ShopifyQL (human, 90 T)
+Stand 2026-12-15 10:03 UTC · Quelle ShopifyQL (human, 90 T)
 
 | Datum | Artikel | Phrase | Sitzungen | Warenkörbe | Urteil |
 |---|---|---|---|---|---|
@@ -31,3 +31,4 @@ Stand 2026-12-14 20:19 UTC · Quelle ShopifyQL (human, 90 T)
 | 2026-11-30 | [klemmbausteine-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/klemmbausteine-weihnachten-ratgeber) | klemmbausteine weihnachten | 0 | 0 | zu jung (15 T) |
 | 2026-12-01 | [hoodies-kaufen-herren-ratgeber](https://luxestyle.ch/blogs/ratgeber/hoodies-kaufen-herren-ratgeber) | hoodies kaufen herren | 0 | 0 | zu jung (14 T) |
 | 2026-12-08 | [beleuchtung-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/beleuchtung-weihnachten-ratgeber) | beleuchtung weihnachten | 0 | 0 | zu jung (7 T) |
+| 2026-12-15 | [elektronik-kleinteile-ratgeber](https://luxestyle.ch/blogs/ratgeber/elektronik-kleinteile-ratgeber) | elektronik kleinteile | 0 | 0 | zu jung (0 T) |

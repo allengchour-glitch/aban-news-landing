@@ -10926,3 +10926,10 @@ gid://shopify/Product/15492253843841	zugeordnet	25	Trägerloses Casual Maxikleid
 gid://shopify/Product/15492253909377	zugeordnet	30	Elegantes Neckholder Maxi-Kleid
 gid://shopify/Product/15492254925185	zugeordnet	30	Samt-Fischschwanzkleid mit Reissverschluss
 gid://shopify/Product/15492255646081	zugeordnet	24	Off-Shoulder Satin-Kleid mit Taillenschnürung
+gid://shopify/Product/16798308991367	zugeordnet	72	Herren Langarmshirt einfarbig
+gid://shopify/Product/16798553538951	zugeordnet	7	Boho-Kleid mit Lanzenärmeln und Rüschen
+gid://shopify/Product/16798644208007	zugeordnet	95	Kleid mit Umlegekragen und Knopfleiste
+gid://shopify/Product/16798645027207	zugeordnet	25	Langarmshirt Herren Slim Fit
+gid://shopify/Product/16798899798407	zugeordnet	6	Kapuzenjacke mit Baumwollfutter, Übergrösse
+gid://shopify/Product/16798899863943	zugeordnet	29	Kleid mit V-Ausschnitt und kurzen Ärmeln
+gid://shopify/Product/16798996922759	zugeordnet	9	Strickkleid mit V-Ausschnitt und Streifen
