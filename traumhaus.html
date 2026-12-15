@@ -16311,11 +16311,14 @@ function autoFahr(dt){
     /* 📦 Gegenstaende vor dem Wagen: Zerbrechliches splittert, Schiebbares fliegt weg, Festes (Baum, Laterne,
        Bude) haelt den Wagen auf. Nur wer rechnet (allein oder Host); wer schon IN einem Kasten steht, darf hinaus. */
     if(!MPs||mpHost){var _vz9=sp<0?-1:1,_fx9=Math.sin(carRot)*_vz9,_fz9=Math.cos(carRot)*_vz9;
-      var _pv=propBei(m.position.x+_fx9*1.9,m.position.z+_fz9*1.9);
+      /* 🚗 Ganze Wagenbreite pruefen (Mitte, dann je 0,5 und 0,95 m links und rechts). Vorher gab es nur den
+         Punkt in der Mitte: ab 0,7 m seitlichem Versatz fuhr der 2,2 m breite Wagen durch Baum und Mast. */
+      var _pv=null,_q9=0,_Q9=[0,0.5,-0.5,0.95,-0.95];
+      for(var _qi=0;_qi<5&&!_pv;_qi++){_q9=_Q9[_qi];_pv=propBei(m.position.x+_fx9*1.9+_fz9*_q9,m.position.z+_fz9*1.9-_fx9*_q9);}
       if(_pv){
         if(_pv.bruch&&fahrt>1.2){propBruch(_pv,_fx9*fahrt,_fz9*fahrt);carSpeed*=0.93;}
         else if(_pv.schieb&&fahrt>1.2){propStoss(_pv,_fx9*fahrt*1.15,_fz9*fahrt*1.15);carSpeed*=0.82;}
-        else if(!propBei(_ax9,_az9)&&!propBei(_ax9+_fx9*1.9,_az9+_fz9*1.9)){
+        else if(!propBei(_ax9,_az9)&&!propBei(_ax9+_fx9*1.9+_fz9*_q9,_az9+_fz9*1.9-_fx9*_q9)){
           /* ⚠️ AUCH LANGSAM. Die erste Fassung hielt nur ab 1,2 m/s: der Wagen prallte ab und kroch dann
              im Schritttempo durch den Baum (th-schieben, gemessen: Wagen 9 m hinter der Birke). */
           m.position.x=_ax9;m.position.z=_az9;if(fahrt>5&&typeof beep==="function")beep(140,.14,"sawtooth",.06);carSpeed=fahrt>1.2?carSpeed*-0.22:0;}}}
