@@ -33,6 +33,9 @@
 
 
 
+## 15.12.2026 · Warenkorb-Mails Wirkung (nach ~12 h)
+Zoho info@: keine Kundenantworten auf die 5 Mails vom 14.12. Shopify: seit 14.12. 20:00 UTC keine neue Bestellung ausser #1063 (19:35 UTC, vor den Mails, nicht aus ihnen). Zu früh für ein Urteil; nächste Messung 18.12.
+
 ## 15.12.2026 · Mindest-Stückgewinn: Wirkung gemessen, behalten
 ShopifyQL 14 T vor/nach 01.12.: Bestellungen 10 → 12, Ø Bestellwert 29.17 → 43.18, gross_profit 87.88 → 130.04, conversion_rate 0.35 % → 0.75 %, Sitzungen 1'979 → 1'337 (alle Besucher, nicht nur Menschen). Entscheidungsregel: (b) greift nicht (Bestellungen +20 %), (a) Warenkorbquote nicht einzeln gemessen. Ergebnis: behalten, keine Rücknahme.
 
