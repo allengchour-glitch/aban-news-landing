@@ -1101,3 +1101,9 @@ kinder-smartwatch-mit-kamera-ortung-943488	sauber	2026-12-13T14:43Z
 runde-smartwatch-mit-herzfrequenz-wasserdicht-435840	sauber	2026-12-13T14:43Z
 v5s-smartwatch-mit-farbbildschirm-ad7efc	sauber	2026-12-13T14:43Z
 smartwatch-mit-bluetooth-anruf-schlafmonitorin-336768	sauber	2026-12-13T14:43Z
+m1-smart-bracelet-bluetooth-headset-155520	sauber	2026-12-15T17:03Z
+smartwatch-mit-holzarmband-37-mm-459072	sauber	2026-12-15T17:03Z
+wasserdichter-nfc-smart-ring-aus-keramik-28842f	sauber	2026-12-15T17:03Z
+smartwatch-ws10-mit-128-gb-speicher-618100	sauber	2026-12-15T17:03Z
+ersatzarmband-aus-leder-fur-smartwatch-mit-nie-548800	sauber	2026-12-15T17:03Z
+echtes-lederarmband-fur-smartwatch-slub-leder-133376	sauber	2026-12-15T17:03Z
