@@ -37,6 +37,10 @@
 
 
 
+
+## 🎫 «cj mail gekommen» (15.12.2026 ~17:45 UTC)
+CJ-Gmail 17:41 UTC «Ticket Replied / Awaiting your reply» (Ticket LX1056, Portal). LX1056 laut API weiter UNSHIPPED. Betreiber bekam fertigen englischen Antworttext fürs Portal (Versand + Ausgangsdatum, ggf. welche Variante fehlt; kein Storno). Nachprüfung über die Bestell-Ampel.
+
 ## 🎭 Routine-Runde 15.12.2026 16:25 UTC: Schutz- und Kostümmasken raus aus Hautpflege (Folgeaufgabe 9, Teil 1)
 - **Gemessen:** 998 aktive mit Tag `hautpflege`, 30 davon Staub-/Atemschutz-, Sport-, Velo/Ski- und Halloween-Masken. Ursache `cat_tags.mjs` «gesichtsmaske → beauty+hautpflege» ohne Ausnahme.
 - **Getan:** `istMaskeNichtHaut()` im Importer-Mapper (+ Kanarien, Mutationsprobe 8 FEHLER ohne Ausnahme), Bestand 30 → 0 (`automation/hautpflege_masken_wache.mjs`, SCHARF, zurückgelesen), Handliste `dropship/hautpflege_masken_extra.txt`, Tageswache HAUTPFLEGE-MASKEN (nur melden; Selbsttest der Tagesprüfungen verbietet Schreiber — richtig so). Bericht `dropship/HAUTPFLEGE-MASKEN-1512.md`.
