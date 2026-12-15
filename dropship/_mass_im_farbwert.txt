@@ -248,3 +248,5 @@
 16761086378375	einheitlich:73×56cm	Babyschlafsack aus Baumwolle
 16765840294279	getrennt:Grösse:4	Grüner Dinosaurier-Kleid mit Schuhabdeckung
 16766357766535	einheitlich:102×76cm	Baby-Einschlagdecke mit Punkten · 102 x 76 cm
+16797646553479	getrennt:Grösse:2	Handgestrickte Baby-Strumpfhose aus Baumwolle
+16798306730375	getrennt:Grösse:2	Umstandspyjama mit Blumenmuster, 3-teilig
