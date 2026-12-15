@@ -1,24 +1,27 @@
 {
- "stand": "2026-12-14T08:53Z",
- "gescannt": 63054,
- "seiten": 253,
+ "stand": "2026-12-15T11:46Z",
+ "gescannt": 63446,
+ "seiten": 254,
  "vollstaendig": true,
- "blocker": 25,
+ "blocker": 28,
  "klassen": {
-  "Promotional overlay on image": 19,
+  "Promotional overlay on image": 18,
   "Image processing or experiencing delays": 2,
   "Image not processed": 2,
   "Tobacco products & related equipment": 1,
-  "Image too small": 1
+  "Adult-oriented content": 1,
+  "Inappropriate title": 1,
+  "Restricted adult content": 1,
+  "Unable to show image": 1,
+  "Item pending processing": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 7091,
+ "anzeigen_meldungen": 7362,
  "handles": {
   "Promotional overlay on image": [
    "intelligente-usb-heizhandschuhe-fur-den-winter-636200",
    "wiederaufladbare-led-gesichtsmaske-309696",
    "kabellose-5-in-1-ladestation-mit-wecker-606900",
-   "futterautomat-mit-kamera-fur-hunde-und-katzen-294976",
    "taktisches-katzengeschirr-mit-leine-619000",
    "zweifarbiges-kalbsleder-armband-fur-uhren-7128ac",
    "satin-kissenbezug-diverse-farben-e39822",
@@ -46,24 +49,41 @@
    "schultertasche-mit-retro-look-d9a8df",
    "shopper-mit-print-und-reissverschlussfach-609500"
   ],
-  "Image too small": [
-   "herren-plaid-hoodie-mit-fleece-futter-637400"
+  "Adult-oriented content": [
+   "penispumpe-mit-vakuumpumpe-und-expander-029824"
+  ],
+  "Inappropriate title": [
+   "penispumpe-mit-vakuumpumpe-und-expander-029824"
+  ],
+  "Restricted adult content": [
+   "penispumpe-mit-vakuumpumpe-und-expander-029824"
+  ],
+  "Unable to show image": [
+   "samt-umhangetasche-20-16-7-cm-939dad"
+  ],
+  "Item pending processing": [
+   "15-wasserdichte-lippenglosses-dec03e"
   ]
  },
  "andere_apps": {
-  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 60,
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 4
+  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 64,
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 3
  },
  "nur_ausland": {
   "Alcoholic beverages [LI]": 4,
-  "Missing shipping info in some countries [LI]": 2
+  "Missing shipping info in some countries [LI]": 1
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 87,
+  "Personalized advertising: personal hardships": 88,
   "Personalized advertising: legal restrictions": 11,
-  "Personalized advertising: Identity and belief": 4
+  "Personalized advertising: Identity and belief": 4,
+  "Personalized advertising: Sexual interests": 1
  },
- "ziel_leer": {},
+ "ziel_leer": {
+  "Adult-oriented content": 1,
+  "Inappropriate title": 1,
+  "Restricted adult content": 1
+ },
  "lieferlaender": [
   "CH",
   "LI"
@@ -162,7 +182,8 @@
    "stillkissen-in-u-form-205120",
    "seitenschlaferkissen-mit-baumwollfullung-30x57-656000",
    "schwangerschaftskissen-u-form-mit-bezug-467776",
-   "fetaler-herzfrequenzmesser-mit-doppler-sensor-394944"
+   "umstandspyjama-mit-blumenmuster-3-teilig-818432",
+   "inkontinenzunterwasche-fur-senioren-grosse-s-9a2f29"
   ],
   "Personalized advertising: legal restrictions": [
    "thermohose-mit-knieschutz-618600",
@@ -176,11 +197,14 @@
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
    "elastisches-seidenhemd-fur-herren-langarmlig-619500",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300"
+  ],
+  "Personalized advertising: Sexual interests": [
+   "penispumpe-mit-vakuumpumpe-und-expander-029824"
   ]
  },
  "wartet": {
-  "Image under review": 29,
-  "Title under review": 2
+  "Image under review": 27,
+  "Title under review": 1
  },
  "handles_wartet": {
   "Image under review": [
@@ -210,17 +234,14 @@
    "doppelschirm-fur-zwei-personen-76-cm-4bd1aa",
    "elektrischer-damenrasierer-2-in-1-usb-aufladba-616400",
    "wasserfester-universalkleber-c6fcd4",
-   "massagengurt-mit-vibration-und-warme-d8f40e",
-   "stiletto-pantolette-mit-transparenten-strassst-942720",
-   "flache-romersandale-mit-d-ring-schnalle-406656"
+   "massagengurt-mit-vibration-und-warme-d8f40e"
   ],
   "Title under review": [
-   "gps-hundehalsband-mit-locator-479680",
-   "cardigan-mit-rundhalsausschnitt-und-3d-druck-671800"
+   "gps-hundehalsband-mit-locator-479680"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 289
+  "Inappropriate image": 290
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -295,10 +316,8 @@
    "durchsichtiges-kleid-620300",
    "bruder-polizistin-mit-dunklem-fga060431",
    "e-gitarre-skelett-55-cm-fgapc24061",
-   "man-tga-holztransport-lkw-mit-ladekran-und-fga02769",
    "bruder-polizistin-mit-hellem-fga060430",
    "bruder-bworld-polizist-fga060051",
-   "bruder-bworld-figur-police-fga062151",
    "knicklichter-mega-party-pack-fga33101",
    "gruselpuppe-50-cm-weiss-fga910036",
    "pluschtier-hute-fur-haustiere-634600",
@@ -414,6 +433,7 @@
    "titanstahlring-mit-roboter-alien-design-633100",
    "beinruhekissen-aus-memory-schaum-mit-riemen-600200",
    "bogenpfeil-set-fur-bogensport-194560",
+   "pagani-design-totenkopf-quarzuhr-a8c488",
    "metall-wanddekoration-fur-wohnraume-659700",
    "multifunktions-entsaftermixer-618368",
    "rucksack-mit-totenkopfmotiv-898944",
@@ -475,7 +495,6 @@
    "outdoor-taktik-rucksack-fur-bergsport-871936",
    "laptop-rucksack-aus-pu-leder-36-55-l-908096",
    "luminoser-skelet-rucksack-20-35-l-906752",
-   "flanell-lazydecke-130-180-cm-601800",
    "leichte-elastische-camouflage-aufbewahrungstas-631500",
    "zundkerze-fur-gasherde-601200",
    "herren-umhangetasche-camouflage-603400",
@@ -511,20 +530,23 @@
    "schlossoffnungswerkzeug-mit-feder-be1dc1",
    "weihnachtselfen-kleid-fur-damen-629300",
    "ruckfluss-raucherofel-schnecke-sandelholz-613504",
-   "kinder-fleece-set-mit-langarm-und-shorts-393344",
-   "bodycon-rock-set-mit-tiefem-v-ausschnitt-637000"
+   "multifunktionales-outdoor-uberlebenskit-20-5-c-639400",
+   "herzvase-aus-kunstharz-14-10-19-5-cm-251776",
+   "penispumpe-mit-vakuumpumpe-und-expander-029824",
+   "gewichtsgurtel-fur-klimmzuge-und-dip-training-671424",
+   "vitamin-c-creme-feuchtigkeit-399872"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 63054,
-  "leer": 55720,
-  "leer_prozent": 88.4,
-  "frisch_24h": 1014,
-  "frisch_72h": 1042,
-  "juengste": "2026-12-14T08:41:19Z"
+  "gescannt": 63446,
+  "leer": 55844,
+  "leer_prozent": 88.0,
+  "frisch_24h": 626,
+  "frisch_72h": 1445,
+  "juengste": "2026-12-15T11:10:18Z"
  },
- "dauer_s": 706,
- "wartet_summe": 31,
+ "dauer_s": 2501,
+ "wartet_summe": 28,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 3,
  "wartet_aeltestes": "2026-11-23"

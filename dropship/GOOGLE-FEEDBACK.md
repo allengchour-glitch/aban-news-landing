@@ -1,23 +1,27 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-14T08:53Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-15T11:46Z
 
-Gescannt: 63054 aktive Produkte in 253 Seiten (vollständig), 706 s. Meldungen nur für Shopping Ads (ignoriert): 7091.
+Gescannt: 63446 aktive Produkte in 254 Seiten (vollständig), 2501 s. Meldungen nur für Shopping Ads (ignoriert): 7362.
 
-Rückmeldungs-Abdeckung (21.10.2026): 55720 von 63054 aktiven Produkten (88.4 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 1014 / 1042, jüngste Rückmeldung 2026-12-14T08:41:19Z.
+Rückmeldungs-Abdeckung (21.10.2026): 55844 von 63446 aktiven Produkten (88.0 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 626 / 1445, jüngste Rückmeldung 2026-12-15T11:10:18Z.
 
-## Free-Listings-Blocker: 25
+## Free-Listings-Blocker: 28
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 19 | 0 | – |
+| Promotional overlay on image | 18 | 0 | – |
 | Image processing or experiencing delays | 2 | 0 | – |
 | Image not processed | 2 | 0 | – |
 | Tobacco products & related equipment | 1 | 0 | – |
-| Image too small | 1 | 0 | – |
+| Adult-oriented content | 1 | 0 | 1 |
+| Inappropriate title | 1 | 0 | 1 |
+| Restricted adult content | 1 | 0 | 1 |
+| Unable to show image | 1 | 0 | – |
+| Item pending processing | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 31
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 28
 
-- Image under review: 29
-- Title under review: 2
+- Image under review: 27
+- Title under review: 1
 
 Verweildauer (dropship/_google_pruefung_seit.json): 3 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -29,35 +33,35 @@ Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in
 Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 - Alcoholic beverages [LI]: 4
-- Missing shipping info in some countries [LI]: 2
+- Missing shipping info in some countries [LI]: 1
 
 «Missing shipping info … [LI]»: In Shopify gibt es den Tarif (General profile, Zone «Liechtenstein» CHF 14.90, seit 09.10.), Google hat ihn nicht übernommen — und übernimmt ihn von selbst NIE: QUELLE Shopify Help (help.shopify.com/en/manual/online-sales-channels/google/requirements) «You can import rates to ship your products only to the target country in your Google & YouTube channel» — die automatische Versandübernahme gilt nur für das EINE Zielland (CH). «Versand neu importieren» hilft deshalb nicht (GEMESSEN: 9 Tage seit der Freigabe ohne Wirkung). Optionen (Betreiber): (a) nichts tun — die Schweiz ist nicht betroffen, LI ist ein sehr kleiner Markt; (b) im Merchant Center unter «Versand und Rückgaben» einen Service «Liechtenstein, CHF 14.90» von Hand anlegen — QUELLE Google (support.google.com/merchants/answer/14232591): der Shopify-Sync «may overwrite manual updates from Merchant Center», ob der LI-Service überlebt, ist UNBELEGT. NICHT das Land aus dem Shopify-Markt entfernen — LI ist Lieferland. Wirkung = diese Zahl beim nächsten Scan.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 289
+- Inappropriate image: 290
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 87
+- Personalized advertising: personal hardships: 88
 - Personalized advertising: legal restrictions: 11
 - Personalized advertising: Identity and belief: 4
+- Personalized advertising: Sexual interests: 1
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 60
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 4
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 64
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 3
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (19)
+### Promotional overlay on image (18)
 
 - intelligente-usb-heizhandschuhe-fur-den-winter-636200
 - wiederaufladbare-led-gesichtsmaske-309696
 - kabellose-5-in-1-ladestation-mit-wecker-606900
-- futterautomat-mit-kamera-fur-hunde-und-katzen-294976
 - taktisches-katzengeschirr-mit-leine-619000
 - zweifarbiges-kalbsleder-armband-fur-uhren-7128ac
 - satin-kissenbezug-diverse-farben-e39822
@@ -88,11 +92,27 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - schultertasche-mit-retro-look-d9a8df
 - shopper-mit-print-und-reissverschlussfach-609500
 
-### Image too small (1)
+### Adult-oriented content (1)
 
-- herren-plaid-hoodie-mit-fleece-futter-637400
+- penispumpe-mit-vakuumpumpe-und-expander-029824
 
-### wartet: Image under review (29) — die ältesten zuerst
+### Inappropriate title (1)
+
+- penispumpe-mit-vakuumpumpe-und-expander-029824
+
+### Restricted adult content (1)
+
+- penispumpe-mit-vakuumpumpe-und-expander-029824
+
+### Unable to show image (1)
+
+- samt-umhangetasche-20-16-7-cm-939dad
+
+### Item pending processing (1)
+
+- 15-wasserdichte-lippenglosses-dec03e
+
+### wartet: Image under review (27) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
@@ -121,11 +141,8 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - ceramische-quarz-uhr-mit-wasserdichtem-barrel-627900 (seit 2026-12-11)
 - herren-business-armbanduhr-leder-leuchtzeiger-617900 (seit 2026-12-11)
 - massagengurt-mit-vibration-und-warme-d8f40e (seit 2026-12-11)
-- flache-romersandale-mit-d-ring-schnalle-406656 (seit 2026-12-14)
-- stiletto-pantolette-mit-transparenten-strassst-942720 (seit 2026-12-14)
 
-### wartet: Title under review (2) — die ältesten zuerst
+### wartet: Title under review (1) — die ältesten zuerst
 
 - gps-hundehalsband-mit-locator-479680 (seit 2026-12-12)
-- cardigan-mit-rundhalsausschnitt-und-3d-druck-671800 (seit 2026-12-14)
 
