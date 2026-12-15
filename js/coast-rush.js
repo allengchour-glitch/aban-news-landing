@@ -1468,6 +1468,7 @@
   }
   $('gfx').onchange = () => {
     detail = [2, 0, 3, 3][$('gfx').selectedIndex];
+    if ($('gfx').selectedIndex === 1 && orbitChoice.value === 'on') orbitChoice.value = 'auto';
     useStudio();
     setupDriver();
     resize();
@@ -1507,13 +1508,23 @@
     const { fps, p95, slow } = (lastStats = measure(perfFrames));
     perfFrames = [];
     elapsed = 0;
+    if (orbitEnabled() && orbitChoice.value === 'auto' && detail === 0 && fps < 22 && p95 > 48) {
+      orbitFailed = true;
+      orbitStatus();
+      orbitNotice('Klassische Ansicht · 360° schaltet wieder um');
+    }
     if (showPerf)
       put(
         'meter',
-        (renderLabel ? renderLabel + ' · ' : '') + Math.round(fps) + ' FPS · P95 ' + Math.round(p95) + ' ms',
+        (orbitEnabled() ? '3D 360° · ' : renderLabel ? renderLabel + ' · ' : '') +
+          Math.round(fps) +
+          ' FPS · P95 ' +
+          Math.round(p95) +
+          ' ms',
       );
     roadPass?.adapt(fps, p95);
-    if (driver && fps < 34 && (!$('gfx').selectedIndex || $('gfx').selectedIndex === 3)) driverSlow = true;
+    if (driver && !orbitEnabled() && fps < 34 && (!$('gfx').selectedIndex || $('gfx').selectedIndex === 3))
+      driverSlow = true;
     if ($('gfx').selectedIndex) return;
     if ((fps < 47 || p95 > 29 || slow >= 3) && detail > 0) {
       detail--;
@@ -3140,6 +3151,7 @@
       return null;
     }
     const program = gl.createProgram();
+    const vao = gl.createVertexArray();
     const vbo = gl.createBuffer();
     const ibo = gl.createBuffer();
     const sky = gl.createTexture();
@@ -3149,6 +3161,7 @@
       if (disposed) return;
       disposed = true;
       gl.deleteProgram(program);
+      gl.deleteVertexArray(vao);
       gl.deleteBuffer(vbo);
       gl.deleteBuffer(ibo);
       gl.deleteTexture(sky);
@@ -3171,6 +3184,9 @@ layout(location=0) in vec3 position;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec2 ids;
 uniform mat3 pose;
+uniform bool orbit;
+uniform mat4 projection;
+uniform vec3 origin, suspension;
 uniform vec4 hub[5], spin[5], base[24], surface[24];
 uniform vec3 paint, leftDent, rightDent;
 out vec3 P, N;
@@ -3237,9 +3253,26 @@ void main() {
       p=q;
     }
   }
+  if(orbit && part==0){
+    // Kleine Nick- und Wankwinkel um den Schwerpunkt des Aufbaus,
+    // einschließlich des quadratischen Terms. Die Räder bleiben auf der Straße.
+    vec3 angle=vec3(suspension.xy,0.);
+    vec3 dp=cross(angle,p-vec3(0.,0.,.39));
+    vec3 dn=cross(angle,n);
+    p+=dp+.5*cross(angle,dp);
+    p.z+=suspension.z;
+    n+=dn+.5*cross(angle,dn);
+  }
+  N=pose*n;
+  if(orbit){
+    // Die drei Achsen enthalten bereits Neigung und Drehung der Karosserie.
+    // Die Position des Modells liegt zwischen den Radaufstandspunkten.
+    P=pose*p;
+    gl_Position=projection*vec4(P+origin,1.);
+    return;
+  }
   vec3 pivot=vec3(0,0,.52);
   P=pose*(p-pivot)+pivot;
-  N=pose*n;
   vec2 yz=mat2(.15643447,.98768834,.98768834,-.15643447)*vec2(P.y,P.z-.62);
   gl_Position=vec4(P.x*(200./480.), yz.x*(200./285.), yz.y*.18, 1.);
 }`,
@@ -3257,7 +3290,10 @@ uniform vec4 light;
 uniform vec2 coast;
 uniform sampler2D city, lettering;
 out vec4 result;
-const vec3 eye=vec3(0.,-.98768834,.15643447);
+uniform bool orbit;
+uniform vec3 observer;
+uniform vec4 fogFade;
+vec3 eye;
 float sq(float x){return x*x;}
 float pow5(float x){return x*sq(sq(x));}
 // Glanz der metallischen Grundierung und getrennte Klarlackschicht.
@@ -3279,6 +3315,8 @@ float foldLine(vec2 p, vec2 axis, float width, float slope, inout vec2 tilt) {
   return d*d;
 }
 void main(){
+  // Blickrichtung je Bildpunkt für den Klarlack und die Spiegelungen.
+  eye=orbit?normalize(observer-P):vec3(0.,-.98768834,.15643447);
   vec3 n=normalize(N);
   if(dot(n,eye)<0.) n=-n;
   float stress=0., scar=0., glint=0., socket=0., dent=0.;
@@ -3373,14 +3411,65 @@ void main(){
     if(glass) clear=vec3(.013,.051,.099)+image*vec3(.13,.20,.24)+high*vec3(.025,.057,.081);
     rgb=mix(rgb,clear,coast.x);
   }
-  float ao=smoothstep(.02,.67,P.z);
-  rgb*=mix(.18,1.,ao)*(.49+.51*smoothstep(-.69,.12,n.z));
+  // Unterboden und Rücklichter folgen dem Wagen, auch im Looping.
+  vec3 local=orbit ? transpose(pose)*P : P;
+  float ao=smoothstep(.02,.67,local.z);
+  float up=orbit ? dot(pose[2],n) : n.z;
+  rgb*=mix(.18,1.,ao)*(.49+.51*smoothstep(-.69,.12,up));
   if(tint.a==5.) rgb+=vec3(.76,.001,.007)*(1.+light.z*1.35);
   else if(tint.a==6.) rgb+=vec3(4.,.092,.096)+light.z*vec3(4.,.41,.31);
   else rgb+=albedo*finish.w;
-  if(P.y < -1.92){
-    float z=P.z-.644-.077*abs(P.x);
-    rgb+=vec3(.65,.001,.003)*(1.+light.z*1.8)*exp(-abs(z)*29.)*smoothstep(.07,.56,abs(P.x));
+  vec3 rear=orbit?body:local;
+  if(rear.y < -1.92){
+    float z=rear.z-.644-.077*abs(rear.x);
+    rgb+=vec3(.65,.001,.003)*(1.+light.z*1.8)*exp(-abs(z)*29.)*smoothstep(.07,.56,abs(rear.x));
+  }
+  // Die Front hat schmale Lichtbänder, eingelassene Projektoren und
+  // Kühllamellen. Alle Details folgen beim Eindrücken dem Blech.
+  float pitchWidth=fwidth(body.z)*31.;
+  if(orbit && body.y>1.24){
+    float x=abs(body.x), z=body.z;
+    float h=(2.16-body.y)*.45+(z-.48)*.75;
+    float wing=smoothstep(.38,.98,x);
+    if(h>.0 && z>.43 && x>.32){
+      float y=h-.025-.107*wing;
+      float span=smoothstep(.385,.50,x)*(1.-smoothstep(.885,.968,x-.37*y));
+      float border=abs(y-.042)-(.018+.054*wing);
+      float pane=1.-smoothstep(-.006,.002,border);
+      vec3 lens=vec3(.006,.015,.032)+.13*rgb;
+      float strip=abs(y+.005+.015*wing);
+      float tube=1.-smoothstep(.009,.024,strip);
+      float bar=(1.-smoothstep(.007,.013,abs(y-.074-.016*wing)))*smoothstep(.55,.65,x);
+      vec2 module=vec2((fract((x+.04-.2*y)/.093)-.5)*.093,y-.038);
+      float bulb=length(module*vec2(1.,1.28));
+      float ring=smoothstep(.56,.62,x)*(1.-smoothstep(.827,.89,x))*(1.-smoothstep(.023,.034,bulb));
+      lens+=vec3(.42,.85,1.)*(.22+4.5*max(tube,bar)+ring*(.53+1.55*(1.-smoothstep(.0,.014,bulb))));
+      float frame=smoothstep(.0,.018,-border);
+      rgb=mix(rgb,lens*(.17+.83*frame),span*pane);
+      rgb+=span*vec3(.23,.61,1.)*exp(-24.*strip);
+    }
+    if(z>.51 && x<.72){
+      // Zwei nach innen gezogene Luftauslässe mit versenkten Streben.
+      float arc=x+.27*body.y-.85;
+      float slot=max(abs(arc)-.063,abs(body.y-1.58)-.135);
+      float ribs=smoothstep(.02,.98,sin(body.y*86.+x*14.));
+      rgb+=vec3(.16,.2,.26)*(1.-smoothstep(.003,.011,abs(slot)));
+      rgb=mix(rgb,vec3(.005,.018,.031)+vec3(.019,.026,.032)*ribs,1.-smoothstep(-.017,.0,slot));
+    }
+    if(body.y>2.07 && z>.16 && z<.455){
+      float f=x+.38*(z-.22);
+      float rim=abs(z-.304)-.124;
+      float mask=1.-smoothstep(-.017,.0,max(f-.628,rim));
+      float band=z*31.;
+      float fins=pow(.5+.5*cos(band*6.283),3.)*(1.-smoothstep(.34,.7,pitchWidth));
+      vec3 metal=vec3(.072,.119,.148);
+      rgb=mix(rgb,vec3(.005,.008,.017)+metal*fins*.64,mask);
+      float crest=max(abs(x*.46+.311-z)-.011,x-.084);
+      rgb+=vec3(.73,.96,1.)*(1.-smoothstep(.0,.007,crest));
+      float duct=smoothstep(.64,.68,f)*(1.-smoothstep(.838,.87,x))*(1.-smoothstep(-.013,.0,rim));
+      rgb=mix(rgb,vec3(.003,.008,.011)+metal*fins*.55,duct);
+      rgb+=metal*(1.-smoothstep(.004,.018,abs(f-.645)))*(1.-smoothstep(-.02,.0,rim));
+    }
   }
   // Die zersplitterte Leuchte verliert nur am Einschlag ihr Licht.
   if(dent>0.){
@@ -3390,7 +3479,11 @@ void main(){
     rgb=mix(rgb,vec3(.007,.011,.02),scar);
     rgb+=vec3(.93,1.07,1.21)*glint;
   }
-  result=vec4(pow(1.-exp(-max(rgb,vec3(0.))*1.04),vec3(.45455)),1.);
+  vec3 color=pow(1.-exp(-max(rgb,vec3(0.))*1.04),vec3(.45455));
+  if(orbit){
+    color=mix(color,fogFade.rgb,smoothstep(42.,159.,length(observer-P)));
+    result=vec4(color*fogFade.a,fogFade.a);
+  }else result=vec4(color,1.);
 }`,
     );
     gl.linkProgram(program);
@@ -3402,6 +3495,7 @@ void main(){
     gl.useProgram(program);
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
+    gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
@@ -3410,6 +3504,7 @@ void main(){
     gl.vertexAttribPointer(1, 3, gl.BYTE, true, 12, 6);
     gl.vertexAttribPointer(2, 2, gl.UNSIGNED_BYTE, false, 12, 9);
     for (let i = 0; i < 3; i++) gl.enableVertexAttribArray(i);
+    gl.bindVertexArray(null);
     const loc = (name) => gl.getUniformLocation(program, name);
     const types = {
       'Arc teal metal': 1,
@@ -3473,6 +3568,12 @@ void main(){
     const matrix = new Float32Array(9);
     const wheels = new Float32Array(20);
     const pose = loc('pose'),
+      orbit = loc('orbit'),
+      projection = loc('projection'),
+      origin = loc('origin'),
+      suspension = loc('suspension'),
+      observer = loc('observer'),
+      fogFade = loc('fogFade'),
       leftDent = loc('leftDent'),
       rightDent = loc('rightDent'),
       spin = loc('spin[0]'),
@@ -3484,19 +3585,7 @@ void main(){
       last = 0,
       finish;
     const linear = (x) => Math.pow(((x & 255) / 255 + 0.055) / 1.055, 2.4);
-    function draw(yaw, pitch, roll, steer, distance, paint, brake, clock, car, still = false) {
-      if (disposed || gl.isContextLost()) return null;
-      const sceneMap = street ? cityImage : $('bridge');
-      if (!loaded && sceneMap.naturalWidth) {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sceneMap);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        loaded = true;
-      }
-      if (finish !== paint) {
-        finish = paint;
-        const value = parseInt(paint.slice(1), 16);
-        gl.uniform3f(color, linear(value >> 16), linear(value >> 8), linear(value));
-      }
+    function legacyPose(yaw, pitch, roll) {
       const ca = Math.cos(yaw),
         sa = Math.sin(yaw),
         cp = Math.cos(pitch),
@@ -3512,7 +3601,62 @@ void main(){
       matrix[6] = ca * sr - sa * sp * cr;
       matrix[7] = -sa * sr - ca * sp * cr;
       matrix[8] = cp * cr;
-      gl.uniformMatrix3fv(pose, false, matrix);
+      return matrix;
+    }
+    function draw(yaw, pitch, roll, steer, distance, paint, brake, clock, car, still = false, view = null) {
+      if (disposed || gl.isContextLost()) return null;
+      // Der Rundumblick teilt sich den Tiefenpuffer mit Fahrbahn und Gegnern.
+      // Die Einzelansicht hat ihre eigene feste Größe und transparenten Grund.
+      if (!view) {
+        if (canvas.width !== 960) canvas.width = 960;
+        if (canvas.height !== 570) canvas.height = 570;
+        gl.viewport(0, 0, 960, 570);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clearDepth(1);
+      }
+      gl.useProgram(program);
+      gl.bindVertexArray(vao);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LESS);
+      gl.depthMask(true);
+      gl.enable(gl.CULL_FACE);
+      gl.frontFace(gl.CCW);
+      gl.cullFace(gl.BACK);
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.colorMask(true, true, true, true);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, tyre);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, sky);
+      gl.uniform1i(orbit, view ? 1 : 0);
+      const opacity = view?.fade ?? 1;
+      if (view) {
+        const { matrix, origin: at, eye, fog } = view;
+        gl.uniformMatrix4fv(projection, false, matrix);
+        gl.uniform3fv(origin, at);
+        if (view.suspension) gl.uniform3fv(suspension, view.suspension);
+        else gl.uniform3f(suspension, 0, 0, 0);
+        gl.uniform3f(observer, eye[0] - at[0], eye[1] - at[1], eye[2] - at[2]);
+        gl.uniform4f(fogFade, fog[0], fog[1], fog[2], opacity);
+      }
+      if (opacity < 1) {
+        gl.enable(gl.BLEND);
+        gl.blendEquation(gl.FUNC_ADD);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      } else gl.disable(gl.BLEND);
+      const sceneMap = street ? cityImage : $('bridge');
+      if (!loaded && sceneMap.naturalWidth) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sceneMap);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        loaded = true;
+      }
+      if (finish !== paint) {
+        finish = paint;
+        const value = parseInt(paint.slice(1), 16);
+        gl.uniform3f(color, linear(value >> 16), linear(value >> 8), linear(value));
+      }
+      gl.uniformMatrix3fv(pose, false, view ? view.basis : legacyPose(yaw, pitch, roll));
       gl.uniform3f(leftDent, dentDepth(car?.noseL), dentDepth(car?.doorL), dentDepth(car?.tailL));
       gl.uniform3f(rightDent, dentDepth(car?.noseR), dentDepth(car?.doorR), dentDepth(car?.tailR));
       for (let i = 1; i < 5; i++) {
@@ -3529,8 +3673,13 @@ void main(){
         const shade = gp ? reefFade(distance) : 0;
         gl.uniform2f(coast, (0.56 + 0.44 * sun) * (1 - 0.48 * shade), sun * (1 - 0.91 * shade));
       }
-      const speed =
-        still || previous === undefined ? 0 : Math.abs(distance - previous) / Math.max(0.001, clock - last);
+      const speed = still
+        ? 0
+        : view
+          ? Math.abs(car?.v || 0)
+          : previous === undefined
+            ? 0
+            : Math.abs(distance - previous) / Math.max(0.001, clock - last);
       const phase = distance * (Math.PI / 18) + clock * 0.12;
       gl.uniform4f(
         light,
@@ -3540,15 +3689,17 @@ void main(){
         1 / (1 + speed * 0.11),
       );
       // Beim Fahrzeugwechsel im Stand die Radunschärfe der Rennkamera nicht verändern.
-      if (!still) {
+      if (!still && !view) {
         previous = distance;
         last = clock;
       }
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      if (!view) gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
+      gl.bindVertexArray(null);
+      if (opacity < 1) gl.disable(gl.BLEND);
       return canvas;
     }
-    return { draw, dispose };
+    return { draw, dispose, gl, canvas };
   }
 
   function dentDepth(loss) {
@@ -3559,10 +3710,2429 @@ void main(){
   let driver = null,
     driverRequest = 0,
     driverSlow = false;
-  function loadDriverMesh() {
-    const file = $('gtMesh');
+  // 3D-Bahn mit rechtshändigem Koordinatensystem. Eine Einheit ist ein Meter.
+  function orbitCoordinates() {
+    const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+    const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const norm = (a) => mul(a, 1 / (Math.hypot(...a) || 1));
+    const point = ({ p, r, f, u }, x = 0, y = 0, z = 0) => [
+      p[0] + r[0] * x + f[0] * y + u[0] * z,
+      p[1] + r[1] * x + f[1] * y + u[1] * z,
+      p[2] + r[2] * x + f[2] * y + u[2] * z,
+    ];
+    const rotate = (o, turn, pitch = 0, roll = 0) => {
+      const r = add(mul(o.r, cos(turn)), o.f, -sin(turn));
+      const along = add(mul(o.f, cos(turn)), o.r, sin(turn));
+      const f = add(mul(along, cos(pitch)), o.u, sin(pitch));
+      const up = cross(r, f);
+      return {
+        p: o.p,
+        r: add(mul(r, cos(roll)), up, -sin(roll)),
+        f,
+        u: add(mul(up, cos(roll)), r, sin(roll)),
+      };
+    };
+    return { add, mul, dot, cross, norm, point, rotate };
+  }
+  const orbitMath = orbitCoordinates();
+  function orbitRoute() {
+    const { add, mul, cross, norm } = orbitMath;
+    // Bahnrahmen kontinuierlich um den Looping führen. Die Ausfahrt
+    // verläuft neben der Einfahrt. Am Scheitel zeigt oben zur Straße.
+    const centers = new Map([[0, [0, 0, roadHeight(0)]]]);
+    let lo = 0,
+      hi = 0;
+    function frame(d) {
+      const flat = yaw(d) * 0.64;
+      const s = sky ? clip(loopAt(d), 0, 180) : 0;
+      const phase = (s * TAU) / 180;
+      const right = [cos(flat), -sin(flat), 0];
+      const forward = [sin(flat), cos(flat), 0];
+      const slope = (roadHeight(d + 0.25) - roadHeight(d - 0.25)) * 2;
+      const up = [0, 0, 1];
+      const bend = 0.205 * (1 - cos(phase));
+      const v = add(add(mul(forward, cos(phase)), up, sin(phase) + slope), right, bend);
+      const f = norm(v);
+      const normal = norm(cross(right, f)),
+        r = cross(f, normal);
+      return { r, f, u: normal, v };
+    }
+    function center(n) {
+      while (hi < n) {
+        const next = add(centers.get(hi), frame(hi + 0.5).v);
+        centers.set(++hi, next);
+      }
+      while (lo > n) {
+        const next = add(centers.get(lo), frame(lo - 0.5).v, -1);
+        centers.set(--lo, next);
+      }
+      return centers.get(n);
+    }
+    return (d) => {
+      const i = floor(d),
+        s = d - i,
+        p = center(i),
+        a = frame(d);
+      a.p = s ? add(mul(p, 1 - s), center(i + 1), s) : p;
+      return a;
+    };
+  }
+  function orbitProgram(gl, vert, frag) {
+    const p = gl.createProgram();
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, vert],
+      [gl.FRAGMENT_SHADER, frag],
+    ]) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, '#version 300 es\nprecision highp float;\n' + source);
+      gl.compileShader(sh);
+      gl.attachShader(p, sh);
+      gl.deleteShader(sh);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+  function orbitSurfaces(gl) {
+    const { point, cross, norm, add, mul } = orbitMath;
+    const program = orbitProgram(
+      gl,
+      `
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec4 tint;
+layout(location=3) in vec2 coords;
+uniform mat4 camera;
+uniform vec3 eye;
+out vec3 P,N;
+out vec4 color;
+out vec2 uv;
+void main(){
+  P=position-eye;
+  N=normal;
+  color=tint;
+  uv=coords;
+  gl_Position=camera*vec4(position,1.);
+}`,
+      `
+in vec3 P,N;
+in vec4 color;
+in vec2 uv;
+uniform vec3 haze;
+uniform bool night;
+uniform sampler2D asphalt;
+out vec4 outColor;
+float stripe(float d,float w){
+ float k=max(.005,fwidth(d)*.54);
+ return 1.-smoothstep(w-k,w+k,abs(d));
+}
+void main(){
+  float range=length(P);
+  if(range>256.)discard;
+  vec3 n=N;
+  if(dot(n,P)>0.)n=-n;
+  vec3 v=normalize(-P);
+  float facing=clamp(dot(n,v),0.,1.);
+  float rim=pow(1.-facing,4.);
+  vec3 sun=normalize(vec3(.5,.32,.83));
+  float diff=max(dot(n,sun),0.);
+  float highlight=pow(max(dot(reflect(-sun,n),v),0.),32.);
+  vec3 rgb=color.rgb;
+  float lit=color.a;
+  if(lit< -2.5){
+    // Tragprofil, Laufrichtung und Lichtband unter der Schleife.
+    float x=abs(uv.x),t=uv.y;
+    float seam=stripe(mod(t,4.)-2.,.11);
+    vec3 edge=night?vec3(.95,.19,.56):vec3(1.,.33,.04);
+    vec3 led=vec3(.09,.91,1.);
+    vec3 metal=night?vec3(.056,.11,.23):vec3(.14,.23,.36);
+    rgb=metal*(.85+.28*seam+.41*stripe(x-6.,.23));
+    rgb=mix(rgb,led,stripe(x-10.27,.52));
+    rgb=mix(rgb,edge,stripe(x-12.35,.61));
+    float arrows=stripe(mod(t+x*.56,12.)-6.,1.62)*(1.-smoothstep(4.44,4.64,x));
+    rgb=mix(rgb,edge,arrows);
+  }else if(lit<-.5){
+    // Straßengeometrie und Markierungen teilen sich Tiefe und Texturkoordinaten.
+    float x=abs(uv.x);
+    float t=uv.y;
+    float grain=texture(asphalt,uv*vec2(.297,.24)).r-.5;
+    float cloud=texture(asphalt,uv*vec2(.016,.008)).r-.5;
+    float tire=texture(asphalt,uv*vec2(.051,.002)).r-.5;
+    float lane=abs(mod(uv.x+3.5,7.)-3.5);
+    float groove=1.-smoothstep(.12,.89,abs(lane-.84+tire*.28));
+    float spec=clamp(.58+cloud*1.6+tire*.9,0.,1.);
+    vec3 road=night?vec3(.075,.109,.177):vec3(.27,.316,.377);
+    road+=(.12*grain+.064*cloud+.054*tire-.036*groove);
+    road+=rim*(night?vec3(.055,.15,.21):vec3(.23,.25,.28))*(.45+spec);
+    road+=highlight*vec3(.67,.61,.47)*(.57+cloud);
+    if(night){
+      float lamp=.46+.54*cos(t*.52);
+      road+=vec3(.04,.25,.35)*exp(-abs(x-10.)*.94)*(.2+.8*spec);
+      road+=vec3(.45,.125,.26)*pow(spec,4.)*(.2+.8*lamp)*smoothstep(3.,12.,x);
+    }
+    float edge=smoothstep(10.52,10.57,x);
+    road=mix(road,night?vec3(.06,.16,.22):vec3(.13,.32,.38),edge*.7);
+    float dash=1.-smoothstep(1.55,1.7,abs(mod(t+6.,12.)-6.));
+    float line=max(stripe(x-10.46,.095),dash*stripe(x-3.5,.082));
+    if(lit< -1.5)line=max(line,stripe(x-.13,.13));
+    road=mix(road,vec3(.93,.974,1.)*(.95+.18*grain),line*(1.-smoothstep(51.,126.,range)));
+    if(x>11.6){
+      float part=step(1.,mod(t*.48,2.));
+      vec3 curb=mix(night?vec3(.08,.78,.93):vec3(.98,.18,.135),vec3(.93,.95,1.),part);
+      road=mix(road,curb*(.85+grain*.25),.93-.37*smoothstep(45.,110.,range));
+    }
+    rgb=road*mix(1.,.76,smoothstep(12.,13.,x));
+    if(!night)rgb*=.88+.14*diff;
+  }else{
+    float light=night?.48+.19*diff:.72+.38*diff;
+    rgb=mix(rgb*light+vec3(.1,.13,.18)*rim*.45+highlight*.16,rgb*1.09,lit);
+  }
+  float mist=(lit< -2.5?.8:1.)*smoothstep(64.,262.,range);
+  outColor=vec4(mix(rgb,haze,mist*.97),1.);
+}`,
+    );
+    const loc = (k) => gl.getUniformLocation(program, k);
+    const camera = loc('camera'),
+      eye = loc('eye'),
+      haze = loc('haze'),
+      night = loc('night');
+    gl.useProgram(program);
+    const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + 3);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    const grain = new Uint8Array(256 * 256);
+    let seed = 1451;
+    for (let i = 0; i < grain.length; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      grain[i] = seed >>> 24;
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, grain);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.uniform1i(loc('asphalt'), 3);
+    gl.activeTexture(gl.TEXTURE0);
+    const palette = new Map();
+    function mesh(dynamic = false) {
+      const vao = gl.createVertexArray(),
+        data = gl.createBuffer();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, data);
+      for (const [i, n, offset] of [
+        [0, 3, 0],
+        [1, 3, 12],
+        [2, 4, 24],
+        [3, 2, 40],
+      ]) {
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, n, gl.FLOAT, false, 48, offset);
+      }
+      gl.bindVertexArray(null);
+      let buf = new Float32Array(dynamic ? 32768 : 196608),
+        cursor = 0,
+        count = 0;
+      const flares = [];
+      function face(a, b, c, d, color, glow, uv) {
+        let rgb = palette.get(color);
+        if (!rgb) {
+          const i = Number.parseInt(color.slice(1), 16);
+          rgb = [(i >> 16) / 255, ((i >> 8) & 255) / 255, (i & 255) / 255];
+          palette.set(color, rgb);
+        }
+        if (cursor + 72 > buf.length) {
+          const next = new Float32Array(2 * buf.length);
+          next.set(buf);
+          buf = next;
+        }
+        const n = norm(cross(add(b, a, -1), add(c, a, -1)));
+        function vertex(v, i) {
+          buf[cursor++] = v[0];
+          buf[cursor++] = v[1];
+          buf[cursor++] = v[2];
+          buf[cursor++] = n[0];
+          buf[cursor++] = n[1];
+          buf[cursor++] = n[2];
+          buf[cursor++] = rgb[0];
+          buf[cursor++] = rgb[1];
+          buf[cursor++] = rgb[2];
+          buf[cursor++] = glow;
+          buf[cursor++] = uv ? uv[i] : 0;
+          buf[cursor++] = uv ? uv[i + 1] : 0;
+        }
+        vertex(a, 0);
+        vertex(b, 2);
+        vertex(c, 4);
+        if (d) {
+          vertex(c, 4);
+          vertex(d, 6);
+          vertex(a, 0);
+        }
+      }
+      function quad(a, b, c, d, color, glow = 0, uv) {
+        face(a, b, c, d, color, glow, uv);
+      }
+      function tri(a, b, c, color, glow = 0) {
+        face(a, b, c, null, color, glow);
+      }
+      function box(o, x, y, z, w, l, h, color, glow = 0) {
+        const p = point(o, x - 0.5 * w, y - 0.5 * l, z - 0.5 * h),
+          q = add(p, o.r, w);
+        const s = add(q, o.f, l),
+          v = add(p, o.f, l);
+        const a = add(p, o.u, h),
+          b = add(q, o.u, h),
+          c = add(s, o.u, h),
+          d = add(v, o.u, h);
+        quad(p, q, s, v, color, glow);
+        quad(a, b, c, d, color, glow);
+        quad(p, q, b, a, color, glow);
+        quad(q, s, c, b, color, glow);
+        quad(s, v, d, c, color, glow);
+        quad(v, p, a, d, color, glow);
+      }
+      function beam(a, b, w, color, glow = 0) {
+        const dir = add(b, a, -1),
+          f = norm(dir),
+          r = norm(cross(f, abs(f[2]) > 0.9 ? [0, 1, 0] : [0, 0, 1]));
+        box({ p: mul(add(a, b), 0.5), r, f, u: cross(r, f) }, 0, 0, 0, w, Math.hypot(...dir), w, color, glow);
+      }
+      return {
+        tri,
+        quad,
+        point,
+        box,
+        beam,
+        flares,
+        flare(p, radius, color, amount = 1) {
+          flares.push([p, radius, color, amount]);
+        },
+        upload() {
+          gl.bindBuffer(gl.ARRAY_BUFFER, data);
+          gl.bufferData(gl.ARRAY_BUFFER, buf.subarray(0, cursor), dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+          count = cursor / 12;
+          if (!dynamic) buf = null;
+        },
+        clear() {
+          cursor = 0;
+          flares.length = 0;
+        },
+        draw() {
+          gl.bindVertexArray(vao);
+          gl.drawArrays(gl.TRIANGLES, 0, count);
+        },
+        dispose() {
+          gl.deleteVertexArray(vao);
+          gl.deleteBuffer(data);
+        },
+      };
+    }
+    function use(view) {
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(true);
+      gl.disable(gl.CULL_FACE);
+      gl.disable(gl.BLEND);
+      gl.useProgram(program);
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.uniformMatrix4fv(camera, false, view.matrix);
+      gl.uniform3fv(eye, view.eye);
+      gl.uniform3fv(haze, view.fog);
+      gl.uniform1i(night, view.night ? 1 : 0);
+    }
+    return {
+      mesh,
+      use,
+      dispose() {
+        gl.deleteProgram(program);
+        gl.deleteTexture(tex);
+      },
+    };
+  }
+
+  function orbitPavement(mesh, at, from, to, night) {
+    const { quad, point, box, beam } = mesh;
+    const metal = night ? '#252746' : '#364760',
+      white = night ? '#5c7eae' : '#c9dbe4',
+      signal = night ? '#ff4191' : '#ff5425';
+    const cyan = night ? '#45efff' : '#16c3da';
+    for (let d = from; d < to; ) {
+      const length = sky && partAt(d) >= 182 && partAt(d) < 690 ? 1 : 2;
+      const a = at(d),
+        b = at(d + length),
+        s = spread(d),
+        e = spread(d + length),
+        fork = s + e > 0;
+      function ribbon(x, y, h, h2, c, glow = 0) {
+        quad(point(a, x, 0, h), point(a, y, 0, h2), point(b, y, 0, h2), point(b, x, 0, h), c, glow);
+      }
+      function strip(x, y, h, h2, c, glow = 0, sign = 1) {
+        const x1 = (x + s) * sign,
+          y1 = (y + s) * sign,
+          x2 = (x + e) * sign,
+          y2 = (y + e) * sign;
+        quad(point(a, x1, 0, h), point(a, y1, 0, h2), point(b, y2, 0, h2), point(b, x2, 0, h), c, glow, [
+          x,
+          d,
+          y,
+          d,
+          y,
+          d + length,
+          x,
+          d + length,
+        ]);
+      }
+      if (!fork) strip(-13, 13, 0, 0, '#586583', -1);
+      const loop = sky && hasLoop(d) && partAt(d) >= 450 && partAt(d) < 630;
+      for (const j of [-1, 1]) {
+        if (fork) {
+          strip(0, 13, 0, 0, '#546779', -2, j);
+          strip(0, 0, 0.01, 0.61, metal, 0, j);
+          strip(0, 0.22, 0.62, 0.62, side(d) === j ? '#bd77ff' : '#23ffc2', 1, j);
+        }
+        strip(12.98, 12.98, -0.92, 0.72, metal, 0, j);
+        strip(12.94, 12.94, 0.17, 0.52, white, 0, j);
+        strip(12.95, 12.95, 0.55, 0.7, loop || d % 12 < 6 ? signal : cyan, 0.9, j);
+        strip(12.89, 13.23, 0.73, 0.73, white, 0.17, j);
+        if (mod(d, 12) === 0) {
+          box(a, j * (13.15 + s), 0, 0.36, 0.33, 0.4, 1.28, metal);
+          box(a, j * (13.15 + s), 0, 0.98, 0.44, 0.44, 0.13, cyan, 1);
+        }
+        if (!loop && mod(d, 42) === 0) {
+          box(a, j * (10.9 + s), 0, -6.7, 1.5, 2.3, 12.7, metal);
+        }
+        strip(0, 13, -0.91, -0.91, metal, loop ? -3 : 0, j);
+      }
+      if (sky && partAt(d) >= 187 && partAt(d) < 225) {
+        const z = launchHeight(d),
+          z2 = rampHeight(partAt(d + length) - 187);
+        for (const [x, y, tint] of [
+          [-13, -12.4, '#fff0a5'],
+          [-12.4, 12.4, '#6847c3'],
+          [12.4, 13, '#fff0a5'],
+        ]) {
+          quad(
+            point(a, x, 0, z + 0.025),
+            point(a, y, 0, z + 0.025),
+            point(b, y, 0, z2 + 0.025),
+            point(b, x, 0, z2 + 0.025),
+            tint,
+            0.48,
+          );
+        }
+        if (d % 5 === 0)
+          for (const j of [-9, -3, 3, 9]) {
+            for (const k of [-1, 1])
+              quad(
+                point(a, j, 0, z + 0.06),
+                point(a, j + 2 * k, -1, z + 0.06 - (z2 - z)),
+                point(a, j + 2 * k, -0.44, z + 0.06 - (z2 - z) * 0.44),
+                point(a, j, 0.56, z + 0.06 + (z2 - z) * 0.56),
+                '#faffff',
+                1,
+              );
+          }
+        for (const j of [-13, 13])
+          quad(point(a, j, 0, 0), point(a, j, 0, z), point(b, j, 0, z2), point(b, j, 0, 0), metal);
+        if (partAt(d) === 224) {
+          box(b, 0, 0, rampRise / 2, 26, 0.16, rampRise, '#482797', 0.69);
+          for (const h of [0.2, 4.42]) box(b, 0, 0.092, h, 26, 0.08, 0.22, cyan, 1);
+          for (let i = -4; i <= 4; i++) {
+            const x = i * 2.9;
+            for (const h of [1.46, 2.83])
+              for (const k of [-1, 1]) {
+                const color = i % 2 === 0 ? '#f3fbff' : '#ffa833';
+                quad(
+                  point(b, x, 0.12, h),
+                  point(b, x + 1.18 * k, 0.12, h - 0.93),
+                  point(b, x + 1.18 * k, 0.12, h - 0.21),
+                  point(b, x, 0.12, h + 0.72),
+                  color,
+                  1,
+                );
+              }
+          }
+        }
+      }
+      if (gp && !hasLoop(d) && partAt(d) >= 348 && partAt(d) < 720) {
+        const light = night ? '#fd5a93' : '#60fcff';
+        for (const j of [-1, 1]) {
+          ribbon(j * 13.4, j * 10, 0.4, 7.8, '#173858');
+          ribbon(j * 10, j * 6.4, 7.8, 9.9, '#215479');
+          ribbon(j * 6.4, 0, 9.9, 10.4, '#0a1c35');
+          ribbon(j * 5.2, j * 4.86, 9.93, 9.95, cyan, 1);
+          ribbon(j * 11.33, j * 11.16, 4.4, 4.68, light, 1);
+          if (d % 12 === 0) {
+            beam(point(a, j * 13, 0, 0.7), point(a, j * 9.6, 0, 7.7), 0.36, cyan, 0.77);
+            beam(point(a, j * 9.6, 0, 7.7), point(a, j * 6.3, 0, 9.61), 0.26, light, 1);
+            beam(point(a, j * 6.3, 0, 9.61), point(a, 0, 0, 10.1), 0.27, white, 0.65);
+          }
+        }
+      }
+      d += length;
+    }
+    for (let n = Math.ceil(from / step); n * step < to; n++) {
+      const d = n * step,
+        o = at(d);
+      if (n < 0 || onRamp(n) || reserved(n)) continue;
+      if (arch(n)) {
+        for (const j of [-1, 1]) {
+          box(o, j * 12.85, 0, 3.9, 0.7, 1.4, 7.8, metal);
+          box(o, j * 12.45, 0, 3.95, 0.15, 1.32, 6.6, cyan, 1);
+        }
+        box(o, 0, 0, 7.65, 26.4, 1.28, 1.98, '#0a182e');
+        box(o, 0, 0, 8.7, 26.5, 1.35, 0.16, signal, 1);
+        for (let i = -12; i < 12; i++) {
+          if (abs(i + 0.5) > 5)
+            box(o, i + 0.5, 0, 7.65 + (i % 2 ? 0.46 : -0.46), 0.95, 1.32, 0.87, '#fffdf3', 0.95);
+          box(o, i + 0.5, i % 2 ? 0.45 : -0.45, 0.045, 0.98, 0.88, 0.023, '#f9ffff', 0.86);
+        }
+      } else if (n % 3 !== 1 || splitPad(n)) {
+        const fork = splitPad(n),
+          safe = fork && [6, 8].includes(splitIndex(n));
+        const jump = fork ? !safe && splitIndex(n) === 7 : n % 3 === 0;
+        const x = fork ? side(d) * (safe ? -1 : 1) * (4.35 + spread(d)) : gate(n);
+        const tone = safe ? '#14e7b4' : jump ? '#ac62ff' : '#ff7024';
+        box(o, x, 0, 0.057, 4.3, 4.78, 0.105, tone, 0.9);
+        for (let k = -1; k <= 1; k++)
+          for (const j of [-1, 1]) {
+            const y = k * 1.34;
+            quad(
+              point(o, x, y + 0.16, 0.121),
+              point(o, x + 1.72 * j, y - 0.69, 0.121),
+              point(o, x + 1.72 * j, y - 0.13, 0.121),
+              point(o, x, y + 0.72, 0.121),
+              '#fffed4',
+              1,
+            );
+          }
+      }
+    }
+    orbitScenery(mesh, at, from, to - 0.001, night);
+  }
+
+  function orbitCourseItems(mesh, at, d, t, follow) {
+    const { box, beam, quad, tri, point } = mesh;
+    const { rotate } = orbitMath;
+    for (let n = max(1, Math.ceil((d - 115) / step)); n * step < d + 155; n++) {
+      if (splitPad(n) || arch(n) || reserved(n) || onRamp(n) || n % 3 !== 1) continue;
+      const o = at(n * step);
+      for (let j = 0; j < slotsAt.length; j++) {
+        const slot = slotsAt[j],
+          pull = follow.magnet ? ease((42 - abs(d - n * step)) / 34) : 0;
+        const x = slot + (follow.x - slot) * pull;
+        const color = tones[prize(n, j)];
+        const k = rotate(o, t * 2.1 + j, 0, 0.22);
+        k.p = point(o, x, 0, 1.38 + 0.21 * sin(t * 3.5 + j));
+        const top = point(k, 0, 0, 1.04),
+          bottom = point(k, 0, 0, -1.04);
+        for (let v = 0; v < 5; v++) {
+          const c = (TAU * v) / 5,
+            e = c + TAU / 5;
+          const a = point(k, 0.74 * cos(c), 0.74 * sin(c)),
+            b = point(k, 0.74 * cos(e), 0.74 * sin(e));
+          tri(top, a, b, color, v % 2 ? 0.9 : 0.4);
+          tri(bottom, a, b, color, 0.02);
+          beam(top, a, 0.04, '#fffde3', 1);
+          beam(a, b, 0.036, '#fffde3', 1);
+        }
+        mesh.flare(top, 1.27, color, 0.54);
+      }
+    }
+    if (sky)
+      for (let i = max(0, sectorAt(d) - 1); i <= sectorAt(d) + 1; i++) {
+        const origin = i * sectorSize(),
+          ringAt = origin + 257;
+        if (abs(ringAt - d) < 176) {
+          const a = at(ringAt),
+            x = skyRingAt(ringAt);
+          const pt = (q) => point(a, x + 3.36 * cos(q), 0, 8.38 + 3.36 * sin(q));
+          for (let j = 0; j < 40; j++) {
+            const q = (TAU * j) / 40;
+            beam(pt(q), pt(q + TAU / 40), 0.42, j % 4 ? '#ffbc17' : '#fff5a4', 1);
+            if (j % 5 === 0) mesh.flare(pt(q), 1.18, '#ffb716', 0.75);
+          }
+        }
+        if (gp)
+          for (const mark of obstacles(origin)) {
+            const meter = origin + mark;
+            if (abs(meter - d) > 129) continue;
+            const o = at(meter),
+              z = 1.1 + 0.11 * sin(7 * t),
+              lane = crabLane(origin, mark, S.t);
+            const x = lane + Math.sign(lane) * spread(meter);
+            box(o, x, 0, z, 2.57, 1.04, 1.15, '#ef3f34');
+            box(o, x, 0, z + 0.22, 2.37, 1.13, 0.32, '#250f26');
+            for (const j of [-1, 1]) {
+              box(o, x + j * 0.69, 0, z + 0.27, 0.36, 1.2, 0.25, '#ffee75', 1);
+              box(o, x + j * 1.48, 0, z + 0.41, 0.56, 0.97, 0.65, '#df2525');
+              for (const k of [-1, 1]) {
+                beam(
+                  point(o, x + j * 0.82, k * 0.34, z - 0.24),
+                  point(o, x + j * 1.63, k * 0.91, 0.18 + 0.13 * sin(t * 11 + j + k)),
+                  0.22,
+                  '#8c2229',
+                );
+              }
+            }
+          }
+      }
+  }
+
+  // Ein einziger Durchgang für Kontaktschatten, Lichtkränze und Bogen-Schilder.
+  function orbitLights(gl) {
+    const { point, add, mul } = orbitMath;
+    const program = orbitProgram(
+      gl,
+      `
+layout(location=0)in vec3 pos;
+layout(location=1)in vec2 st;
+layout(location=2)in vec4 color;
+uniform mat4 camera;
+out vec4 ink;
+out vec2 uv;
+void main(){ink=color;uv=st;gl_Position=camera*vec4(pos,1.);}`,
+      `
+in vec4 ink;
+in vec2 uv;
+out vec4 rgba;
+uniform sampler2D logo;
+void main(){
+ float r=dot(uv,uv);
+ if(ink.a>1.5)rgba=texture(logo,uv*.5+.5);
+ else if(ink.a>=0.)rgba=vec4(0.,0.,0.,ink.a*(1.-smoothstep(.29,1.,r)));
+ else rgba=vec4(ink.rgb*(-ink.a)*max(0.,.97-r)*(.15+.85*exp(-8.*r)),0.);
+}`,
+    );
+    const matrix = gl.getUniformLocation(program, 'camera');
+    const vao = gl.createVertexArray(),
+      vbo = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    for (const [i, n, o] of [
+      [0, 3, 0],
+      [1, 2, 12],
+      [2, 4, 20],
+    ]) {
+      gl.vertexAttribPointer(i, n, gl.FLOAT, false, 36, o);
+      gl.enableVertexAttribArray(i);
+    }
+    gl.bindVertexArray(null);
+    const sign = document.createElement('canvas');
+    sign.width = 1024;
+    sign.height = 192;
+    const pen = sign.getContext('2d');
+    pen.fillStyle = '#09182c';
+    pen.fillRect(0, 0, 1024, 192);
+    pen.textAlign = 'center';
+    pen.font = 'italic 1000 128px system-ui';
+    pen.fillStyle = '#f7fdff';
+    pen.fillText('COAST', 258, 141);
+    pen.fillStyle = '#ffcf37';
+    pen.fillText('RUSH', 704, 141);
+    pen.fillStyle = '#58fff7';
+    pen.fillText('4', 956, 141);
+    const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sign);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.useProgram(program);
+    gl.uniform1i(gl.getUniformLocation(program, 'logo'), 4);
+    gl.activeTexture(gl.TEXTURE0);
+    const buf = new Float32Array(54 * 176);
+    let count = 0;
+    function card(o, x, y, color, alpha) {
+      if (count + 54 > buf.length) return;
+      const n = Number.parseInt(color.slice(1), 16);
+      function vertex(s, t) {
+        for (let i = 0; i < 3; i++) buf[count++] = o[i] + x[i] * s - y[i] * t;
+        buf[count++] = s;
+        buf[count++] = t;
+        buf[count++] = (n >> 16) / 255;
+        buf[count++] = ((n >> 8) & 255) / 255;
+        buf[count++] = (n & 255) / 255;
+        buf[count++] = alpha;
+      }
+      vertex(-1, -1);
+      vertex(1, -1);
+      vertex(1, 1);
+      vertex(1, 1);
+      vertex(-1, 1);
+      vertex(-1, -1);
+    }
+    function draw(view, at, vehicles, flares) {
+      count = 0;
+      const period = step * (gp || long ? 20 : 12);
+      for (let m = max(0, Math.ceil((view.d - 120) / period)) * period; m < view.d + 120; m += period) {
+        const o = at(m);
+        for (const sign of [-1, 1])
+          card(point(o, 0, sign * 0.675, 7.65), mul(o.r, -sign * 4.92), mul(o.u, 0.91), '#ffffff', 2);
+      }
+      for (const { base, c, lift, visibility } of vehicles) {
+        if (c.ghost || visibility < 0.025) continue;
+        const o = orbitMath.rotate(base, c.yaw || 0);
+        card(
+          point(o, 0, 0, 0.054),
+          mul(o.r, 1.53),
+          mul(o.f, carGT ? 2.92 : 1.82),
+          '#000000',
+          (0.84 * visibility) / (1 + lift * 0.57),
+        );
+        if (view.night && effects && lift < 0.03 && visibility > 0.6) {
+          card(point(o, 0, -2.64, 0.07), mul(o.r, 1.95), mul(o.f, 2.4), '#ff1749', -0.39);
+          for (const j of [-1, 1])
+            card(point(o, j * 1.19, 5.41, 0.07), mul(o.r, 2.72), mul(o.f, 5.88), '#8fddff', -0.48);
+        }
+      }
+      for (const [p, r, color, amount] of flares)
+        if (amount > 0)
+          card(add(p, view.forward, -0.11), mul(view.right, r), mul(view.up, r), color, -amount);
+      gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.CULL_FACE);
+      gl.depthMask(false);
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(program);
+      gl.bindVertexArray(vao);
+      gl.activeTexture(gl.TEXTURE4);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.uniformMatrix4fv(matrix, false, view.matrix);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, buf.subarray(0, count), gl.DYNAMIC_DRAW);
+      gl.drawArrays(gl.TRIANGLES, 0, count / 9);
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+      gl.bindVertexArray(null);
+    }
+    return {
+      draw,
+      dispose() {
+        gl.deleteProgram(program);
+        gl.deleteBuffer(vbo);
+        gl.deleteVertexArray(vao);
+        gl.deleteTexture(tex);
+      },
+    };
+  }
+
+  // Gedämpfte Bewegung des Aufbaus. Nur der sichtbare Aufbau federt,
+  // der Kontaktpunkt der Reifen folgt unverändert der Rennphysik.
+  function orbitMotion() {
+    const states = new Map();
+    const { rotate, point, add } = orbitMath;
+    function spring(s, key, target, w, dt) {
+      const v = 'v' + key,
+        x = s[key] - target;
+      const k = (s[v] + w * x) * dt,
+        decay = exp(-w * dt);
+      s[key] = target + (x + k) * decay;
+      s[v] = (s[v] - w * k) * decay;
+    }
+    return (at, c, d, t, own) => {
+      const old = states.get(c.i);
+      if (!old || old.id !== S.id || t < old.t || t - old.t > 0.45)
+        states.set(c.i, {
+          t,
+          id: S.id,
+          v: c.v,
+          u: c.u,
+          j: c.j,
+          seq: c.hitSeq,
+          pitch: 0,
+          vpitch: 0,
+          roll: 0,
+          vroll: 0,
+          h: 0,
+          vh: 0,
+          rack: 0,
+          vrack: 0,
+        });
+      const s = states.get(c.i);
+      const dt = clip(t - s.t, 0, 0.12);
+      if (dt > 0) {
+        const ax = clip((c.v - s.v) / dt, -22, 16);
+        const ay = clip((c.u - s.u) / dt + curve(d) * c.v * c.v * 0.46, -24, 24);
+        if (s.j && !c.j) s.vh -= 0.94;
+        if (c.impact && s.seq !== c.hitSeq) {
+          s.vpitch -= c.hitEnd * c.hitPower * 0.88;
+          s.vroll += c.hitSide * c.hitPower * 1.35;
+          s.vh -= 0.36 * c.hitPower;
+        }
+        const bump = c.j ? 0 : sin(d * 2.4) * 0.002 + sin(d * 0.81) * 0.004;
+        spring(s, 'pitch', c.j ? 0 : clip(ax * 0.00185, -0.024, 0.022), 13, dt);
+        spring(s, 'roll', c.j ? 0 : clip(-ay * 0.00155, -0.033, 0.033), 11, dt);
+        spring(s, 'h', bump, 17, dt);
+        // Gleicher Sollwinkel wie bei der Lenkhilfe der Vorderachse.
+        const speed = max(6, c.v),
+          lock = min(0.46, 10.8 / speed) * (1 - 0.19 * ease((c.v - 11) / 50));
+        const steering = S.sport
+          ? 1.18 * (c.rack * lock - c.yaw) - 0.118 * c.spin
+          : c.axis * min(0.4, 14 / speed) - c.slide * 0.26;
+        const turning = c.j ? 0 : Math.atan((frontArm + rearArm) * curve(d) * 0.64);
+        spring(s, 'rack', clip(steering + turning, -0.54, 0.54), 26, dt);
+        Object.assign(s, { t, v: c.v, u: c.u, j: c.j, seq: c.hitSeq });
+      }
+      const road = at(d);
+      const x = c.x + spread(d) * Math.sign(c.x);
+      const ramp = sky && !c.j ? launchHeight(d) : 0;
+      const lift = c.j ? flyingHeight(c) : driftHeight(c) * 0.11;
+      const grade = ramp ? Math.atan(((3 * rampRise) / rampSpan) * ((partAt(d) - 187) / rampSpan) ** 2) : 0;
+      // Beim Abheben der Rampentangente folgen. Vor dem Bodenkontakt
+      // richten sich die Achsen wieder parallel zur Fahrbahn aus.
+      const flight = c.j
+        ? (jumpFraction(c) * 2 - 1) *
+          (airtime(c) > 1 ? Math.atan((3 * rampRise) / rampSpan) : 0.22) *
+          ease(lift / 1.42)
+        : grade;
+      const base = rotate(road, 0, grade);
+      base.p = point(road, x, 0, ramp);
+      const lean = own ? motion.skid : c.slide;
+      const heading = (c.yaw || 0) + (S.sport ? 0 : c.u * 0.018) + (lean || 0) * 0.22;
+      const trick = effects && c.roll && c.j > 0 ? c.dir * TAU * ease(1 - c.j / c.roll) : 0;
+      // Beim perfekt getroffenen Schanzentrick dreht der Wagen um
+      // die Hochachse. Die Kamera bleibt entlang der Flugbahn stabil.
+      const flatSpin = c.pro && airtime(c) > 1;
+      const frame = flatSpin
+        ? rotate(road, heading + trick, flight, 0.16 * sin(trick))
+        : rotate(road, heading, flight, trick);
+      const center = point(road, x, 0, lift + ramp + 0.54);
+      frame.p = add(center, frame.u, -0.54);
+      return {
+        c,
+        road,
+        frame,
+        base,
+        lift,
+        own,
+        steer: s.rack,
+        suspension: effects
+          ? [clip(s.pitch, -0.029, 0.029), clip(s.roll, -0.046, 0.046), clip(s.h, -0.024, 0.028)]
+          : [0, 0, 0],
+      };
+    };
+  }
+  function orbitProject(eye, aim, upGuide, tanH, tanV) {
+    const { add, dot, norm, cross } = orbitMath;
+    const forward = norm(add(aim, eye, -1)),
+      right = norm(cross(forward, upGuide)),
+      up = cross(right, forward);
+    const near = 0.12,
+      far = 540,
+      k = (far + near) / (far - near);
+    const matrix = new Float32Array(16);
+    for (let i = 0; i < 3; i++) {
+      matrix[i * 4] = right[i] / tanH;
+      matrix[i * 4 + 1] = up[i] / tanV;
+      matrix[i * 4 + 2] = forward[i] * k;
+      matrix[i * 4 + 3] = forward[i];
+    }
+    matrix[12] = -dot(eye, right) / tanH;
+    matrix[13] = -dot(eye, up) / tanV;
+    matrix[15] = -dot(eye, forward);
+    matrix[14] = matrix[15] * k - (2 * far * near) / (far - near);
+    return { matrix, right, up, forward, eye, tanH, tanV };
+  }
+  function orbitCamera(ride, dt, a) {
+    const { c, road, lift } = ride;
+    const { point, rotate, add } = orbitMath;
+    advanceOrbit(dt);
+    const shot = orbitControl;
+    const dynamic = effects ? 1 : 0;
+    const straight = Math.max(0, cos(shot.yaw)) ** 4;
+    const turn = shot.yaw + straight * (c.yaw * 0.29 + motion.skid * 0.06) * dynamic;
+    const line = rotate(road, turn);
+    const boosted = dynamic * zoom;
+    const th = 0.53 + dynamic * ease((c.v - 12) / 45) * 0.032 + boosted * 0.036;
+    const ratio = W / 720;
+    const tanV = Math.max(th, 0.62 / ratio),
+      tanH = tanV * ratio;
+    const side = abs(sin(turn));
+    const tunnel = gp && reefFade(c.d) > 0.06;
+    const accel = dynamic * motion.pitch;
+    const dist = clip(shot.distance + side * 1.35 + boosted * 0.29, 4.5, 12.5);
+    const tilt = clip(shot.tilt + 0.012 * accel, 0.112, 1.23);
+    const bump = effects ? clip(ride.suspension[2] * 2, -0.04, 0.04) : 0;
+    const shock = dynamic * c.hitPower * (c.impact / 0.35) ** 2;
+    const x = c.x + spread(c.d) * Math.sign(c.x);
+    const crosswind = clip(c.u * 0.029, -0.5, 0.5) * straight;
+    const height = lift + (sky && !c.j ? launchHeight(c.d) : 0);
+    const pivot = point(road, x, 0, height + 0.72);
+    line.p = pivot;
+    let rise = dist * sin(tilt) + bump;
+    if (tunnel) rise = min(rise, 5.7);
+    if (sky && loopAt(c.d) > -15 && loopAt(c.d) < 195) rise = max(rise, 1.5 + (dist * dist) / 54);
+    if (sky && partAt(c.d) > 225 && partAt(c.d) < 240 && !c.j) rise = max(rise, 4.8);
+    // Im Tunnel die Kamera an der Innenseite halten. So bleibt der
+    // Wagen auch beim Rundblick direkt neben der Leitplanke sichtbar.
+    const eye = point(
+      line,
+      -crosswind + shock * 0.084 * sin(c.impact * 79),
+      -dist * cos(tilt),
+      rise + shock * 0.13 * sin(c.impact * 91),
+    );
+    if (tunnel) {
+      const lateral = orbitMath.dot(add(eye, road.p, -1), road.r);
+      const edge = 12.4 - 0.44 * rise;
+      const fix = clip(lateral, -edge, edge) - lateral;
+      if (fix) {
+        for (let i = 0; i < 3; i++) eye[i] += road.r[i] * fix;
+        eye[2] += min(1, abs(fix) * 0.52);
+      }
+    }
+    const lead = straight * 0.92 * min(1, c.v / 27);
+    const aim = point(
+      line,
+      0,
+      lead,
+      Math.max(0.08, 1.14 - side * 0.91) * cos(tilt) * min(1, dist / 6.8) - min(1, lift * 0.13) * straight,
+    );
+    const up = rotate(line, 0, 0, dynamic * clip(ride.suspension[1] * 0.62, -0.028, 0.028)).u;
+    return {
+      ...orbitProject(eye, aim, up, tanH, tanV),
+      d: c.d,
+      a,
+      night: street,
+      offset: [0, 0],
+      sea: -9.5,
+      fog: street ? [0.08, 0.135, 0.235] : [0.71, 0.886, 1],
+    };
+  }
+
+  function orbitBodyView(view, o) {
+    return {
+      ...view,
+      origin: o.frame.p,
+      basis: new Float32Array([...o.frame.r, ...o.frame.f, ...o.frame.u]),
+      suspension: o.suspension,
+      fade: (o.visibility ?? 1) * (o.c.ghost ? 0.33 : o.c.phase ? 0.57 : 1),
+    };
+  }
+  function orbitDriverDraw(scene, o, view, t) {
+    const { c, steer } = o;
+    const params = orbitBodyView(view, o);
+    const paint = c.ghost ? '#93faff' : colors[c.i];
+    if (carGT) {
+      return scene.renderer.draw(0, 0, 0, steer, c.d, paint, !!(c.k & 4), t, c, false, params);
+    }
+    const { gl } = scene.renderer;
+    if (params.fade < 1) {
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    } else gl.disable(gl.BLEND);
+    scene.kart.draw(params, { ...c, rack: steer / 0.41, axis: steer / 0.41 }, paint, t);
+    gl.disable(gl.BLEND);
+  }
+
+  // Die Kulissen hängen von festen Meterpositionen ab. So bleiben die
+  // Objekte beim Drehen der Kamera und beim Wechsel eines Abschnitts gleich.
+  function orbitScenery(mesh, at, from, to, night) {
+    const sea = -9.5,
+      steel = night ? '#162441' : '#354c6a',
+      chrome = night ? '#44638b' : '#bddeef';
+    const aqua = night ? '#37e8ff' : '#0dcac8',
+      sun = night ? '#fc53ba' : '#ff921d';
+    const white = night ? '#b7deff' : '#fffaf1',
+      dark = '#101b35',
+      neon = night ? 1 : 0.58;
+    const shirts = night
+      ? ['#ff56c8', '#75ddff', '#5470dc', '#ffab4f', '#956eff', '#265697']
+      : ['#47c2e7', '#ff5b48', '#fff4bc', '#ffc327', '#304297', '#18728b'];
+    // Horizontale Rahmen halten Masten und Türme auch am Hang senkrecht.
+    function frame(q, x, base, a = 0) {
+      const p = mesh.point(q, x, 0, 0),
+        len = Math.hypot(q.r[0], q.r[1]) || 1;
+      const c = (q.r[0] * cos(a) - q.r[1] * sin(a)) / len,
+        s = (q.r[0] * sin(a) + q.r[1] * cos(a)) / len;
+      return { p: [p[0], p[1], base], r: [c, s, 0], f: [-s, c, 0], u: [0, 0, 1] };
+    }
+    const closed = (d) =>
+      sky && (hasLoop(d) ? partAt(d) > 399 && partAt(d) < 682 : partAt(d) > 329 && partAt(d) < 752);
+    // Auf Haarnadeln und an der Ausfahrt des Loopings kann dieselbe
+    // Straße dicht hinter den Aufbauten vorbeiführen.
+    const samples = new Map();
+    function sample(d) {
+      if (!samples.has(d)) samples.set(d, at(d));
+      return samples.get(d);
+    }
+    function room(p, d, radius) {
+      for (let offset = -128; offset <= 128; offset += 8) {
+        const q = sample(d + offset).p;
+        if (q[2] > p[2] + 49) continue;
+        const gap = radius + 13.9 + spread(d + offset);
+        if ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 < gap * gap) return false;
+      }
+      return true;
+    }
+    function chevrons(o, sign) {
+      const c = night ? '#55ffff' : '#ffc227';
+      for (const j of [-1, 1]) mesh.box(o, j * 1.55, 0, -9.6, 0.17, 0.18, 23.6, steel);
+      mesh.box(o, 0, 0, 2.69, 4.44, 0.28, 2.52, dark);
+      mesh.box(o, 0, -0.148, 3.89, 4.44, 0.075, 0.095, c, neon);
+      mesh.box(o, 0, -0.148, 1.49, 4.44, 0.075, 0.095, c, neon);
+      // Im Rückblick kennzeichnet das Streckenlogo die Rückwand.
+      const back = (x, z) => mesh.point(o, x, 0.2, 2.69 + z);
+      mesh.quad(back(-2.18, -1.22), back(2.18, -1.22), back(2.18, 1.22), back(-2.18, 1.22), steel, 0.33);
+      for (const k of [-1, 0, 1]) {
+        const m = (x, z) => mesh.point(o, 0.96 * k + x, 0.255, 2.69 + z);
+        mesh.quad(m(-0.77, -0.76), m(-0.12, -0.76), m(0.77, 0.76), m(0.12, 0.76), k ? aqua : white, 0.83);
+      }
+      for (const x of [-0.98, 0.98]) {
+        const p = (z, f) => mesh.point(o, x + sign * (0.86 - abs(z) * 0.88 - 0.9 * f), -0.22, 2.69 + z);
+        for (const j of [-1, 1]) mesh.quad(p(0, 0), p(j, 0), p(j, 1), p(0, 1), c, neon);
+      }
+    }
+    function pennant(o, sign, color, h = 6.7) {
+      mesh.box(o, 0, 0, h / 2 - 11, 0.085, 0.085, h + 22, steel);
+      const p = (x, z) => mesh.point(o, sign * x, 0.48 * x, h + z);
+      // Direkt zusammenhängende Stoffbahnen bleiben beidseitig lesbar.
+      const stripes = [
+        [0, -0.19],
+        [-1.84, -1.14],
+        [-2.28, -1.58],
+        [-2.88, -2.18],
+        [-3.32, -2.62],
+        [-4.66, -3.93],
+      ];
+      for (let i = 0; i < 5; i++) {
+        const [a, b] = stripes[i],
+          [c, d] = stripes[i + 1];
+        mesh.quad(p(0.04, a), p(1.15, b), p(1.15, d), p(0.04, c), i % 2 ? white : color, i % 2 ? 0.68 : 0.32);
+      }
+    }
+    function terrace(o, sign, n) {
+      const p = (x, y, z) => mesh.point(o, x * sign, y, z),
+        box = (x, y, z, w, l, h, c, g) => mesh.box(o, x * sign, y, z, w, l, h, c, g);
+      const accent = n % 2 ? sun : aqua;
+      box(0, 0, -0.9, 10, 27, 3.1, steel);
+      box(-4.92, 0, 1.24, 0.3, 27, 1.2, dark);
+      box(-5.09, 0, 1.72, 0.07, 27, 0.14, accent, neon);
+      // Leichte, gespannte Zeltdächer mit einzeln aufgehängten Spitzen.
+      for (let j = 0; j < 4; j++) {
+        const y = j * 9 - 13.5;
+        for (const x of [-3.9, 3.9]) box(x, y, -12.3, 0.69, 0.7, 21.4, steel);
+        box(4.3, y, 4.64, 0.32, 0.3, 10, chrome);
+        mesh.beam(p(4.3, y, 4.4), p(-5.7, y, 8.25), 0.22, steel);
+        mesh.beam(p(4.3, y, 9.56), p(-5.7, y, 8.25), 0.12, chrome);
+        if (j === 3) continue;
+        const peak = p(1.1, y + 4.5, 11.3);
+        const a = p(-5.7, y, 8.3),
+          b = p(4.7, y, 8.85),
+          c = p(4.7, y + 9, 8.85),
+          d = p(-5.7, y + 9, 8.3);
+        mesh.tri(a, b, peak, chrome, 0.17);
+        mesh.tri(b, c, peak, accent, 0.25);
+        mesh.tri(c, d, peak, white, 0.28);
+        mesh.tri(d, a, peak, j === 1 ? accent : white, 0.34);
+        box(-5.7, y + 4.5, 8.12, 0.16, 9, 0.36, j === 1 ? white : accent, 0.6);
+        box(-5.8, y + 4.5, 7.95, 0.14, 8.9, 0.065, white, 1);
+      }
+      for (let i = 0; i < 5; i++) {
+        const z = 0.96 + i * 0.78,
+          x = -3.6 + i * 1.68;
+        box(x, 0, z - 0.25, 1.68, 26.8, 0.77, night ? '#192853' : '#4777a4');
+        for (let j = 0; j < 32; j++) {
+          if (mod(j, 11) === 10) continue;
+          const seed = n * 977 + 32 * i + j;
+          if (rand(seed) < 0.12) continue;
+          const y = -12.53 + j * 0.806,
+            h = 0.69 + 0.42 * rand(seed + 490);
+          const color = shirts[floor(6 * rand(seed + 7))];
+          // Flache Farbfelder für die Zuschauer in den einzelnen Reihen.
+          const a = p(x - 0.48, y - 0.32, z + 0.08),
+            b = p(x - 0.48, y + 0.32, z + 0.08);
+          const c = p(x - 0.1, y + 0.26, z + h),
+            d = p(x - 0.1, y - 0.26, z + h);
+          mesh.quad(a, b, c, d, color, night ? 0.38 : 0.18);
+          mesh.tri(
+            p(x - 0.13, y - 0.26, z + h - 0.16),
+            p(x - 0.13, y + 0.26, z + h - 0.16),
+            p(x + 0.035, y, z + h + 0.34),
+            j % 2 ? '#e9a474' : '#774941',
+            0.2,
+          );
+        }
+      }
+      for (const y of [-10.8, -5.4, 0, 5.4, 10.8]) {
+        for (const k of [-1, 0, 1]) {
+          const l = y + sign * k * 0.97;
+          mesh.quad(
+            p(-5.13, l - 0.63, 0.84),
+            p(-5.13, l - 0.04, 0.84),
+            p(-5.13, l + 0.63, 1.53),
+            p(-5.13, l + 0.04, 1.53),
+            k ? accent : white,
+            0.77,
+          );
+        }
+      }
+    }
+    function palm(o, seed) {
+      const p = (x, y, z) => mesh.point(o, x, y, z);
+      const h = 6.9 + rand(seed) * 5.3,
+        wind = rand(seed + 8) * 2.7 - 1.35;
+      // Sandbank und schmale Basaltschicht bis ins Wasser.
+      const ring = (i, r, z) => p(r * cos((i * TAU) / 8), r * sin((i * TAU) / 8), z);
+      const shore = sea - o.p[2] - 0.4;
+      for (let i = 0; i < 8; i++) {
+        const rim = (j) => ring(j, 4.1 + 0.76 * rand(seed + mod(j, 8)), -1.15);
+        const top = (j) => ring(j, 2.7, -0.35);
+        mesh.quad(
+          ring(i, 5.25, shore),
+          ring(i + 1, 5.25, shore),
+          rim(i + 1),
+          rim(i),
+          i % 2 ? '#956552' : '#bd8360',
+        );
+        mesh.quad(rim(i), rim(i + 1), top(i + 1), top(i), '#ffcf82');
+        mesh.tri(top(i), top(i + 1), o.p, '#a9bc4e');
+      }
+      const trunk = (i, j) => {
+        const u = i * 0.2,
+          r = 0.34 - 0.14 * u;
+        return p(r * cos((j * TAU) / 5) + wind * u * u, r * sin((j * TAU) / 5) + u * u * 0.77, h * u - 0.17);
+      };
+      for (let i = 0; i < 5; i++)
+        for (let j = 0; j < 5; j++)
+          mesh.quad(
+            trunk(i, j),
+            trunk(i + 1, j),
+            trunk(i + 1, j + 1),
+            trunk(i, j + 1),
+            i % 2 ? '#925035' : '#ad6941',
+          );
+      // Zwei versetzte Blattkränze. Die Mittelrippe knickt im Wind ein,
+      // die schmaleren unteren Wedel hängen bis unter die Krone.
+      for (let j = 0; j < 11; j++) {
+        const angle = j * 2.4 + seed,
+          x = cos(angle),
+          y = sin(angle);
+        const len = 3.45 + rand(seed + j) * 1.5,
+          rise = j % 2 ? 5.7 : 3.3,
+          drop = j % 2 ? 4.33 : 5.7;
+        const leaf = (i, k) => {
+          const u = i * 0.25,
+            v = len * u,
+            w = k * 0.73 * sin(PI * u);
+          return p(
+            wind + x * v - y * w,
+            0.77 + y * v + x * w,
+            h - 0.23 + u * (rise - u * drop) - abs(w) * 0.55,
+          );
+        };
+        for (const side of [-1, 1]) {
+          const color = side === 1 ? (j % 2 ? '#65b950' : '#21966a') : j % 2 ? '#27a064' : '#19785b';
+          mesh.tri(leaf(0, 0), leaf(1, side), leaf(1, 0), color, 0.15);
+          for (let i = 1; i < 3; i++)
+            mesh.quad(leaf(i, 0), leaf(i, side), leaf(i + 1, side), leaf(i + 1, 0), color, 0.14);
+          mesh.tri(leaf(3, 0), leaf(3, side), leaf(4, 0), color, 0.15);
+        }
+      }
+    }
+    function beacon(o, sign, accent) {
+      mesh.box(o, 0, 0, -7, 0.21, 0.21, 33.8, steel);
+      const a = mesh.point(o, 0, 0, 9.84),
+        b = mesh.point(o, -2.36 * sign, 0, 11.08);
+      mesh.beam(a, b, 0.21, chrome);
+      mesh.box(o, -3.11 * sign, 0, 11.08, 1.75, 0.61, 0.2, steel);
+      mesh.box(o, -3.11 * sign, 0, 10.96, 1.73, 0.55, 0.08, '#dcffff', 1);
+      mesh.box(o, 0, 0, 7.06, 0.237, 0.237, 3.36, accent, 1);
+    }
+    function tower(o, seed, accent) {
+      const h = 26 + floor(rand(seed) * 16) * 3,
+        w = 10 + rand(seed + 9) * 7;
+      const hull = seed % 2 ? '#151e40' : '#142b4e';
+      mesh.box(o, 0, 0, h / 2, w, w, h, hull);
+      mesh.box(o, 0, 0, h + 0.73, w * 0.77, w * 0.77, 1.5, steel);
+      mesh.box(o, 0, 0, h - 0.5, w + 0.08, w + 0.08, 0.32, accent, 0.87);
+      for (const j of [-1, 1]) {
+        mesh.box(o, j * (w * 0.5 - 0.24), j * (w * 0.5 - 0.24), h * 0.5, 0.55, 0.55, h, accent, 0.72);
+        const p = (i, u, z) => mesh.point(o, i ? u : j * (w * 0.5 + 0.085), i ? j * (w * 0.5 + 0.085) : u, z);
+        for (let i = 0; i < 2; i++)
+          for (let z = 3; z < h - 2; z += 3) {
+            const r = rand(seed * 71 + z + j * 17 + i * 31);
+            if (r < 0.19) continue;
+            const x = (r < 0.5 ? -0.44 : -0.03) * w,
+              end = (r > 0.37 ? 0.44 : 0.09) * w;
+            mesh.quad(
+              p(i, x, z),
+              p(i, end, z),
+              p(i, end, z + 0.72),
+              p(i, x, z + 0.72),
+              r > 0.85 ? '#ffb271' : r > 0.55 ? '#5ea2de' : '#385385',
+              0.8,
+            );
+          }
+      }
+    }
+    function yacht(o, seed) {
+      const p = (x, y, z) => mesh.point(o, x, y, z),
+        col = seed % 2 ? '#fa5534' : '#118eba';
+      for (const side of [-1, 1]) {
+        mesh.quad(p(0, 8, 0.95), p(0, 5, -0.48), p(2 * side, -5, -0.48), p(2.17 * side, -6, 1), white, 0.39);
+        mesh.tri(p(0, 8, 0.95), p(2.17 * side, -6, 1), p(0, -6, 1), chrome, 0.39);
+      }
+      mesh.box(o, 0, 0, 8, 0.11, 0.11, 15, chrome);
+      mesh.box(o, 0, -2, 1.22, 2, 3, 1, white, 0.4);
+      mesh.tri(p(0, 0, 15.4), p(0, 0.3, 2.45), p(0.6, 7, 2.12), white, 0.37);
+      const l = (v) => p(-1.46 * v, -5.9 * v, 15.4 - 13.28 * v),
+        r = (v) => p(0, -0.27 * v, 15.4 - 12.94 * v);
+      mesh.tri(l(0), l(0.32), r(0.32), col, 0.45);
+      mesh.quad(r(0.32), l(0.32), l(0.42), r(0.42), white, 0.6);
+      mesh.quad(r(0.42), l(0.42), l(1), r(1), col, 0.45);
+      mesh.quad(p(-2.17, -6, 1), p(2.17, -6, 1), p(2, -5, -0.48), p(-2, -5, -0.48), steel, 0.29);
+    }
+    for (let i = Math.ceil(from / 18); i <= floor(to / 18); i++) {
+      const d = i * 18;
+      if (closed(d)) continue;
+      const q = sample(d),
+        z = q.p[2],
+        edge = 13 + spread(d);
+      const turn = curve(d),
+        outside = turn > 0.013 ? -1 : turn < -0.013 ? 1 : 0;
+      const k = mod(i - 1, 14),
+        stand = d + (k > 7 ? 14 - k : -k) * 18;
+      const standSide = Math.sign(-curve(stand + 10)) || -1;
+      const space = abs(d - stand) < 19 && !closed(stand) && !spread(stand);
+      for (const j of [-1, 1]) {
+        const n = i * 3 + j,
+          tone = mod(i + (j + 1), 4) < 2 ? aqua : sun;
+        let taken = false;
+        if (j === standSide && space) {
+          const o = frame(sample(stand), j * 23.5, sample(stand).p[2]);
+          if (
+            room(o.p, stand, 8.8) &&
+            room(mesh.point(o, 0, -13, 0), stand, 5.9) &&
+            room(mesh.point(o, 0, 13, 0), stand, 5.9)
+          ) {
+            if (k === 0) terrace(o, j, n);
+            taken = true;
+          }
+        }
+        if (!taken && outside === j) {
+          chevrons(frame(q, j * (edge + 1.79), z, -j * 0.49), -j);
+        } else if (!taken && j * (turn * 100) < 1.6) {
+          if (!night && mod(i + j, 3) !== 1 && !spread(d)) {
+            const o = frame(q, j * (edge + 7.85), z);
+            if (room(o.p, d, 5.7)) {
+              palm(o, n);
+              taken = true;
+            }
+          }
+          if (!taken && night && mod(i, 2) === 0) beacon(frame(q, j * (edge + 1.66), z), j, tone);
+          else if (!taken && mod(i + j, 3) !== 0) pennant(frame(q, j * (edge + 1.6), z), j, tone);
+        }
+        if (outside === -j) continue;
+        if (night && mod(i + j, 3) === 0) {
+          const o = frame(q, j * (44 + rand(n + 8) * 19), sea - 0.45);
+          if (room(o.p, d, 15)) tower(o, n, tone);
+        } else if (!night && mod(i + j, 6) === 0) {
+          const o = frame(q, j * (50 + rand(n + 5) * 24), sea, rand(n + 6) * 2.8);
+          if (room(o.p, d, 11)) yacht(o, n);
+        }
+      }
+    }
+  }
+
+  // Rundblick mit festem Horizont. Die beiden Küstenmotive bilden je einen
+  // Halbkreis. In der oberen Hemisphäre setzt ein Wolkenfeld den Himmel fort.
+  function makeOrbitSky(gl) {
+    const program = gl.createProgram();
+    const vao = gl.createVertexArray();
+    const horizon = gl.createTexture(),
+      waves = gl.createTexture();
+    function dispose() {
+      gl.deleteTexture(horizon);
+      gl.deleteTexture(waves);
+      gl.deleteVertexArray(vao);
+      gl.deleteProgram(program);
+    }
+    function stage(type, source) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, source);
+      gl.compileShader(s);
+      gl.attachShader(program, s);
+      gl.deleteShader(s);
+      return s;
+    }
+    const vertex = stage(
+      gl.VERTEX_SHADER,
+      `#version 300 es
+      uniform vec3 rightRay, topRay, centerRay;
+      out vec3 sight;
+      void main() {
+        vec2 corner=vec2(gl_VertexID==1?3.:-1., gl_VertexID==2?3.:-1.);
+        gl_Position=vec4(corner,1.,1.);
+        sight=centerRay+rightRay*corner.x+topRay*corner.y;
+      }`,
+    );
+    const fragment = stage(
+      gl.FRAGMENT_SHADER,
+      `#version 300 es
+      precision highp float;
+      in vec3 sight;
+      uniform sampler2D coastMap, swell;
+      uniform vec3 eyeAtSea, mist, blend;
+      uniform float clock;
+      out vec4 color;
+      vec3 scene(vec3 ray, float longitude, float theme) {
+        bool street=theme>2.5, dark=theme>1.5, dusk=theme>.5 && !dark;
+        float x=longitude+(street?.314:(dusk?.211:.256));
+        float shore=ray.z+min(.15,eyeAtSea.z*.0015);
+        float dy=shore*(street?1.05:1.26);
+        // Der Winkel läuft über eine volle Umdrehung. Eine explizite
+        // Mip-Stufe vermeidet eine unscharfe Linie am Sprung von atan.
+        vec3 horizon=textureLod(coastMap, vec2(x,(theme+clamp(.651-dy,.011,.976))*.25),0.).rgb;
+        vec3 sun=vec3(-.51,.712,.483);
+        float highlight=max(dot(sun,ray),0.);
+        if(shore>=0.) {
+          if(dy>.32) {
+            vec2 p=ray.xy/max(.12,ray.z);
+            vec4 clouds=textureLod(swell,p*vec2(.279,.358)+vec2(clock*.0008,.07),0.);
+            float cumulus=clouds.b*.54+textureLod(swell,p.yx*.92+vec2(.03,clock*.0012),0.).b*.29;
+            cumulus+=textureLod(swell,p*2.34+vec2(.24,clock*.0023),0.).b*.17;
+            float haze=smoothstep(.43,.758,cumulus);
+            vec3 overhead=street?vec3(.011,.037,.092):dark?vec3(.041,.047,.235):
+              dusk?vec3(.36,.135,.365):vec3(.027,.37,.844);
+            vec3 wisp=street?vec3(.062,.14,.216):dark?vec3(.22,.19,.54):
+              dusk?vec3(.995,.453,.237):vec3(.72,.928,1.);
+            overhead=mix(overhead,wisp,haze*.72);
+            if(dark){
+              vec2 stars=p*69.;
+              float spark=textureLod(swell,(floor(stars)+.5)/256.,0.).a;
+              float size=max(.0,.82-2.7*length(fract(stars)-.5));
+              overhead+=smoothstep(.963,1.,spark)*size*(street?.38:.92);
+            }
+            horizon=mix(horizon,overhead,smoothstep(.32,.65,dy));
+          }
+          if(theme<.5) {
+            vec3 glow=vec3(1.,.83,.49);
+            horizon+=glow*(.16*pow(highlight,14.)+.54*pow(highlight,211.));
+            horizon+=vec3(1.,.96,.815)*smoothstep(.99946,.99972,highlight);
+          }
+          return horizon;
+        }
+        // Schnitt des Sehstrahls mit dem Wasser. Der Ursprung läuft in
+        // Weltkoordinaten mit, sodass sich die Wellen unter der Brücke bewegen.
+        float dist=eyeAtSea.z/max(.001,-ray.z);
+        vec2 point=eyeAtSea.xy+ray.xy*dist;
+        float lod=clamp(log2(max(.5,dist*dist/(58.*eyeAtSea.z))),0.,5.);
+        vec2 uv=point*vec2(.037,.061);
+        vec3 a=textureLod(swell,uv*.53+vec2(clock*.028,-clock*.009),lod).rgb;
+        vec3 b=textureLod(swell,uv.yx*vec2(1.,.68)+vec2(-clock*.031,clock*.019),lod+.5).rgb;
+        vec2 normal=a.rg+.65*b.gr-.825;
+        float nearWater=smoothstep(.005,.145,-shore);
+        float amplitude=nearWater*(.5+min(.5,-ray.z));
+        float depth=clamp(.651-dy+.066*normal.y*amplitude,.651,.972);
+        vec3 reflection=textureLod(coastMap,vec2(x+.008*normal.x*amplitude,(theme+depth)*.25),0.).rgb;
+        vec3 water=street?vec3(.018,.062,.123):dark?vec3(.046,.062,.244):
+          dusk?vec3(.32,.085,.207):vec3(.015,.546,.714);
+        float foam=abs(a.b+.57*b.b-.785);
+        float crest=(1.-smoothstep(.0,.064,foam))*(.26+.74*max(normal.x,normal.y));
+        water*=.77+.44*a.b+.45*normal.y;
+        vec3 white=street?vec3(.22,.32,.42):dark?vec3(.24,.29,.62):dusk?vec3(1.,.488,.246):vec3(.62,1.,1.);
+        water+=white*crest*(dark?.21:.42);
+        float spark=smoothstep(.33,.636,normal.y+.62*normal.x);
+        float light=smoothstep(.35,.89,max(reflection.r,reflection.g));
+        vec3 sea=mix(reflection,water,mix(.674-.23*light,1.,smoothstep(.24,.9,-ray.z))*smoothstep(.04,.46,-shore));
+        sea+=white*spark*(.143+.32*light)*nearWater;
+        return mix(horizon,sea,smoothstep(0.,.073,-shore));
+      }
+      void main() {
+        vec3 ray=normalize(sight);
+        float longitude=atan(ray.x,ray.y+.000001)*.1591549431;
+        vec3 rgb=scene(ray,longitude,blend.y);
+        if(blend.z<1.) rgb=mix(scene(ray,longitude,blend.x),rgb,blend.z);
+        color=vec4(mix(rgb,mist,.045*(1.-abs(ray.z))),1.);
+      }`,
+    );
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      const message =
+        gl.getShaderInfoLog(vertex) || gl.getShaderInfoLog(fragment) || gl.getProgramInfoLog(program);
+      dispose();
+      throw Error(message);
+    }
+    gl.useProgram(program);
+    const at = (name) => gl.getUniformLocation(program, name);
+    const right = at('rightRay'),
+      up = at('topRay'),
+      forward = at('centerRay'),
+      eye = at('eyeAtSea'),
+      theme = at('blend'),
+      clock = at('clock'),
+      fog = at('mist');
+    gl.uniform1i(at('coastMap'), 5);
+    gl.uniform1i(at('swell'), 6);
+
+    // Nahtloses Höhenfeld. Rot und Grün enthalten die Steigungen, Blau
+    // enthält die Höhe und Alpha die Helligkeit einzelner Sterne.
+    function waveTile() {
+      const tile = new Uint8Array(256 * 256 * 4);
+      let seed = 413;
+      for (let i = 3; i < tile.length; i += 4) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        tile[i] = seed >>> 24;
+      }
+      const at = (x, y) => 4 * ((x & 255) + 256 * (y & 255));
+      for (let y = 0; y < 256; y++)
+        for (let x = 0; x < 256; x++) {
+          let v = 0;
+          for (let size = 32; size >= 2; size >>= 1) {
+            const i = x & -size,
+              j = y & -size;
+            const u = (x - i) / size,
+              w = (y - j) / size;
+            const a = u * u * (3 - 2 * u),
+              b = w * w * (3 - 2 * w);
+            const p = tile[at(i, j) + 3] * (1 - a) + tile[at(i + size, j) + 3] * a;
+            const q = tile[at(i, j + size) + 3] * (1 - a) + tile[at(i + size, j + size) + 3] * a;
+            v += (p * (1 - b) + q * b) * Math.sqrt(size);
+          }
+          tile[at(x, y) + 2] = v / 15.8995;
+        }
+      const h = (x, y) => tile[at(x, y) + 2];
+      const slope = (d) => Math.max(0, Math.min(255, 128 + 4 * d));
+      for (let y = 0; y < 256; y++)
+        for (let x = 0; x < 256; x++) {
+          tile[at(x, y)] = slope(h(x + 1, y) - h(x - 1, y));
+          tile[at(x, y) + 1] = slope(h(x, y + 1) - h(x, y - 1));
+        }
+      return tile;
+    }
+    gl.activeTexture(gl.TEXTURE6);
+    gl.bindTexture(gl.TEXTURE_2D, waves);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, waveTile());
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.activeTexture(gl.TEXTURE5);
+    gl.bindTexture(gl.TEXTURE_2D, horizon);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      1,
+      1,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      new Uint8Array([99, 178, 222, 255]),
+    );
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.activeTexture(gl.TEXTURE0);
+    const images = ['bridge', 'bay', 'skyline'].map((id) => document.getElementById(id));
+    let uploaded = false,
+      previous = -1,
+      current = -1,
+      changed = -10;
+    function upload() {
+      if (!images.every((img) => img?.complete && img.naturalWidth)) return;
+      const atlas = document.createElement('canvas');
+      const w = (atlas.width = Math.min(3072, gl.getParameter(gl.MAX_TEXTURE_SIZE)));
+      atlas.height = 2048;
+      const strip = document.createElement('canvas');
+      const target = atlas.getContext('2d', { alpha: false, willReadFrequently: true });
+      const brush = strip.getContext('2d', { willReadFrequently: true });
+      strip.height = 512;
+      // Die Ufer in allen vier Bändern auf dieselbe Höhe legen. Ein schmaler
+      // Übergang verbindet abweichende Klippen und Lichter über dem Wasser.
+      function band(row, img, x0, x1, sx, sw, top, shore, bottom, flip = false) {
+        const start = Math.round(x0 * w),
+          end = Math.round(x1 * w);
+        const seam = 44,
+          width = (strip.width = end - start + seam);
+        brush.setTransform(flip ? -1 : 1, 0, 0, 1, flip ? width : 0, 0);
+        brush.drawImage(img, sx, top, sw, shore - top, 0, 0, width, 333);
+        brush.drawImage(img, sx, shore, sw, bottom - shore, 0, 333, width, 179);
+        brush.resetTransform();
+        const mask = brush.createLinearGradient(0, 0, seam, 0);
+        mask.addColorStop(0, '#000');
+        mask.addColorStop(1, '#0000');
+        brush.globalCompositeOperation = 'destination-out';
+        brush.fillStyle = mask;
+        if (start) brush.fillRect(0, 0, seam, 512);
+        if (end === w) {
+          brush.setTransform(-1, 0, 0, 1, width, 0);
+          brush.fillRect(0, 0, seam, 512);
+        }
+        target.drawImage(strip, start, row * 512);
+        if (end === w) {
+          // Das Ende der Uferlinie blendet in den Anfang über.
+          target.drawImage(strip, width - seam, 0, seam, 512, 0, row * 512, seam, 512);
+        }
+      }
+      const [bridge, bay, city] = images;
+      for (let i = 0; i < 3; i++) {
+        const row = 374 * i;
+        band(i, bridge, 0, 0.5, 0, 1402, row + 3, row + [254, 251, 239][i], row + 371);
+        // Kein zweiter Sonnenuntergang auf der Rückseite.
+        if (i === 1) {
+          band(i, bay, 0.5, 0.826, 0, 818, 377, 623, 745);
+          band(i, bay, 0.826, 1, 1050, 352, 377, 623, 745);
+        } else band(i, bay, 0.5, 1, 0, 1402, row + 3, row + [224, 249, 216][i], row + 371);
+      }
+      band(3, city, 0, 0.615, 0, 1774, 1, 519, 885);
+      band(3, city, 0.615, 1, 426, 864, 173, 519, 870, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas);
+      uploaded = true;
+    }
+    function draw(view, t) {
+      gl.activeTexture(gl.TEXTURE5);
+      gl.bindTexture(gl.TEXTURE_2D, horizon);
+      if (!uploaded) upload();
+      gl.activeTexture(gl.TEXTURE6);
+      gl.bindTexture(gl.TEXTURE_2D, waves);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.useProgram(program);
+      gl.bindVertexArray(vao);
+      gl.disable(gl.DEPTH_TEST);
+      gl.depthMask(false);
+      gl.disable(gl.CULL_FACE);
+      gl.disable(gl.BLEND);
+      const next = view.night ? 3 : view.a;
+      if (current !== next) {
+        previous = current < 0 ? next : current;
+        current = next;
+        changed = t;
+      }
+      const mix = previous === current || t < changed ? 1 : Math.min(1, (t - changed) / 1.7);
+      gl.uniform3f(theme, previous, current, mix * mix * (3 - 2 * mix));
+      gl.uniform1f(clock, t);
+      const axis = (loc, v, k) => gl.uniform3f(loc, v[0] * k, v[1] * k, v[2] * k);
+      axis(right, view.right, view.tanH);
+      axis(up, view.up, view.tanV);
+      gl.uniform3fv(forward, view.forward);
+      gl.uniform3fv(fog, view.fog);
+      gl.uniform3f(
+        eye,
+        view.eye[0] + view.offset[0],
+        view.eye[1] + view.offset[1],
+        Math.max(0.2, view.eye[2] - view.sea),
+      );
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.depthMask(true);
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.CULL_FACE);
+      gl.bindVertexArray(null);
+    }
+    return { draw, dispose };
+  }
+
+  // Fennec-Kart aus dem Blender-Modell. Farbe, Achsen, Fahrer und Schal
+  // verwenden dasselbe Dreiecksnetz. Umgebungsverdeckung pro Eckpunkt.
+  function makeOrbitKart(gl, buffer) {
+    const vertexCount = 18906,
+      indexCount = 68460;
+    const bytes = vertexCount * 12;
+    if (buffer.byteLength !== bytes + indexCount * 2) throw Error('Kart-Modell unvollständig');
+    const data = ArrayBuffer.isView(buffer) ? buffer.buffer : buffer;
+    const offset = buffer.byteOffset || 0;
+    const vao = gl.createVertexArray();
+    const vbo = gl.createBuffer();
+    const ibo = gl.createBuffer();
+    const program = gl.createProgram();
+    function dispose() {
+      gl.deleteVertexArray(vao);
+      gl.deleteBuffer(vbo);
+      gl.deleteBuffer(ibo);
+      gl.deleteProgram(program);
+    }
+    function stage(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+      return shader;
+    }
+    const vert = stage(
+      gl.VERTEX_SHADER,
+      `#version 300 es
+precision highp float;
+layout(location=0) in vec3 vertex;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 details;
+uniform mat4 clipFromWorld;
+uniform mat3 pose;
+uniform vec3 origin, paint, leftPanel, rightPanel;
+uniform vec4 move, wheels;
+uniform vec3 suspension;
+uniform vec4 base[17];
+out vec3 P, N, body;
+out float ambient, damage;
+flat out vec4 tint;
+flat out int material, part;
+mat2 rotateAxis(float a) {
+  float s=sin(a), c=cos(a);
+  return mat2(c,s,-s,c);
+}
+void main(){
+  vec3 p=vertex/4096.;
+  vec3 n=normal;
+  material=int(details.x);
+  part=int(details.y);
+  ambient=details.z/255.;
+  tint=base[material];
+  if(material==2) tint.rgb=paint;
+  if(material==9) tint.rgb=paint*vec3(.26,.39,.49);
+  body=p;
+  damage=0.;
+  if(part==1 || part==2){
+    bool front=part==2;
+    vec3 center=front?vec3(1.17,1.21,.46):vec3(1.27,-1.14,.555);
+    center.x*=sign(p.x);
+    p-=center;
+    vec2 cs=front?wheels.zw:wheels.xy;
+    mat2 turn=mat2(cs.x,-cs.y,cs.y,cs.x);
+    p.yz=turn*p.yz;
+    n.yz=turn*n.yz;
+    if(front){
+      mat2 steer=rotateAxis(-move.x*.35);
+      p.xy=steer*p.xy;
+      n.xy=steer*n.xy;
+    }
+    p+=center;
+  }else if(part==3){
+    // Der Helm schaut leicht in die Kurve. Seitliche Last neigt den Kopf.
+    p.z-=1.58;
+    mat2 focus=rotateAxis(-move.x*.25);
+    mat2 lean=rotateAxis(move.x*.083);
+    p.xz=lean*p.xz; n.xz=lean*n.xz;
+    p.xy=focus*p.xy; n.xy=focus*n.xy;
+    p.z+=1.58+move.z;
+  }else if(part==4){
+    mat2 steer=rotateAxis(-move.x*.29);
+    p.z-=1.22; p.xz=steer*p.xz; n.xz=steer*n.xz; p.z+=1.22;
+  }else if(part==5){
+    float freeEnd=smoothstep(.53,1.42,-p.y);
+    float phase=p.y*9.+move.y;
+    p.xz+=freeEnd*vec2(.126*sin(phase)-.22*move.x,.105*cos(phase))*move.w;
+  }else if(any(greaterThan(leftPanel+rightPanel,vec3(0.)))){
+    vec3 panel=p.x<0.?leftPanel:rightPanel;
+    float x=abs(p.x),y=abs(p.y);
+    float side=sign(p.x);
+    float door=panel.y*smoothstep(.62,1.2,x)*(1.-smoothstep(.15,.75,y));
+    float end=(p.y>0.?panel.x:panel.z)*smoothstep(1.37,2.,y)*smoothstep(.03,.61,x);
+    float fold=cos(p.z*19.+p.x*7.);
+    end*=1.-.62*smoothstep(1.12,1.4,p.z);
+    damage=max(door,end);
+    p.y-=end*sign(p.y)*(.23+.038*fold);
+    p.x-=side*(.16*door+.06*end);
+    p.z+=damage*(.053*fold-.08*smoothstep(1.,1.4,p.z));
+    n.z+=damage*.7*sin(19.*p.z+p.x*7.);
+  }
+  vec3 scale=vec3(.557,.6,.6);
+  p*=scale;
+  n/=scale;
+  if(part!=1&&part!=2){
+    // Federweg relativ zur Achshöhe, Reifen bleiben auf der Straße.
+    p.z-=.32;
+    mat2 pitch=rotateAxis(suspension.x), roll=rotateAxis(-suspension.y);
+    p.yz=pitch*p.yz; n.yz=pitch*n.yz;
+    p.xz=roll*p.xz; n.xz=roll*n.xz;
+    p.z+=.32+suspension.z;
+  }
+  P=origin+pose*p;
+  N=pose*n;
+  gl_Position=clipFromWorld*vec4(P,1.);
+}`,
+    );
+    const frag = stage(
+      gl.FRAGMENT_SHADER,
+      `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec3 eye, fog;
+uniform vec4 light;
+in vec3 P, N, body;
+in float ambient, damage;
+flat in vec4 tint;
+flat in int material, part;
+out vec4 color;
+float line(float x,float w){return 1.-smoothstep(0.,w,abs(x));}
+void main() {
+  vec3 v=normalize(eye-P),n=normalize(N);
+  if(dot(v,n)<0.)n=-n;
+  vec3 r=reflect(-v,n);
+  float rim=pow(clamp(1.-dot(v,n),0.,1.),3.);
+  vec3 l=normalize(vec3(-.45,-.53,.77));
+  float sun=max(dot(n,l),0.),up=clamp(.5+.5*n.z,0.,1.);
+  float gloss=tint.w;
+  vec3 sky=mix(vec3(.052,.08,.13),vec3(.29,.55,.86),smoothstep(-.12,.7,r.z));
+  float ribbon=line(r.z-.22+abs(r.x)*.13+.025*light.x,.144);
+  sky+=vec3(1.,1.11,1.35)*ribbon;
+  sky+=mix(vec3(.11,.91,1.2),vec3(1.48,.64,.18),step(0.,r.x))*line(abs(r.x)-.76+.09*r.z,.083);
+  vec3 fill=mix(vec3(.17,.19,.28),vec3(.71,.86,1.05),up);
+  vec3 base=mix(fill*.69,fill,light.z)+vec3(1.05,.94,.82)*sun*light.z;
+  vec3 paint=tint.rgb;
+  if(material==2&&part==0&&body.y>.83&&body.z>.5){
+    float u=abs(body.x);
+    float band=smoothstep(.019,.05,u)*(1.-smoothstep(.168,.179,u));
+    paint=mix(paint,vec3(.91,.97,1.),band);
+  }
+  vec3 rgb=paint*base;
+  float spec=pow(max(0.,dot(r,l)),mix(17.,196.,gloss));
+  rgb+=sky*(rim*.48+gloss*gloss*.122)+vec3(1.,.91,.78)*gloss*3.5*spec;
+  if(material==11){
+    // Dunkles Visier mit goldener Spiegelung des Horizonts.
+    rgb=mix(vec3(.012,.022,.074),vec3(.084,.20,.37),smoothstep(-.06,.79,r.z));
+    rgb+=sky*(.053+rim*.41)+vec3(.69,.28,.11)*line(r.z-.08,.034)+spec;
+    if(part==3&&body.y>.58){
+      vec2 eyePos=vec2((abs(body.x)-.224)/.052,(body.z-2.034)/.112);
+      float mask=1.-smoothstep(.64,1.12,length(eyePos));
+      rgb+=vec3(1.8,.64,.13)*mask;
+    }
+  }else if(material==0){
+    // Flache umlaufende Rillen auf der Lauffläche.
+    float hub=part==1?1.27:1.17;
+    float width=part==1?.64:.51;
+    float stripe=abs(fract((abs(body.x)-hub)*4./width+.5)-.5);
+    rgb*=mix(.44,1.,smoothstep(.03,.118,stripe));
+  }
+  rgb*=mix(.12,1.,ambient)*(.51+.49*smoothstep(.04,.49,body.z));
+  float intact=1.-.975*smoothstep(.38,.79,damage);
+  if(material==7)rgb+=vec3(1.16,.002,.012)*(1.+1.3*light.y)*intact;
+  if(material==8)rgb+=(vec3(3.2,.127,.14)+light.y*vec3(3.7,.51,.42))*intact;
+  if(material==15)rgb+=vec3(.43,2.6,3.9)*intact;
+  if(damage>.015){
+    // Lokale Schleifspur im Blech. Das Rücklicht wird bei hartem Aufprall matt.
+    float u=abs(body.x)*.87+abs(body.y)*.67;
+    float q=body.z-.68+(u-2.)*.26+.015*sin(21.*u);
+    float scar=1.-smoothstep(.07,.23,abs(q));
+    float chip=(line(q-.075,.021)+line(q-.03,.028)+line(q+.023,.009))*scar;
+    rgb*=1.-damage*(.29+.62*scar);
+    rgb+=vec3(.41,.51,.60)*damage*chip;
+  }
+  vec3 mapped=pow(1.-exp(-max(rgb,vec3(0.))*1.13),vec3(.454545));
+  color=vec4(mix(mapped,fog,smoothstep(42.,159.,distance(eye,P))),light.w);
+}`,
+    );
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      const message = gl.getShaderInfoLog(vert) || gl.getShaderInfoLog(frag) || gl.getProgramInfoLog(program);
+      dispose();
+      throw Error(message);
+    }
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(data, offset, bytes), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    gl.bufferData(
+      gl.ELEMENT_ARRAY_BUFFER,
+      new Uint8Array(data, offset + bytes, indexCount * 2),
+      gl.STATIC_DRAW,
+    );
+    gl.vertexAttribPointer(0, 3, gl.SHORT, false, 12, 0);
+    gl.vertexAttribPointer(1, 3, gl.BYTE, true, 12, 6);
+    gl.vertexAttribPointer(2, 3, gl.UNSIGNED_BYTE, false, 12, 9);
+    for (let i = 0; i < 3; i++) gl.enableVertexAttribArray(i);
+    gl.bindVertexArray(null);
+    gl.useProgram(program);
+    const loc = (name) => gl.getUniformLocation(program, name);
+    const linear = (channel) => Math.pow((channel & 255) / 255, 2.2);
+    const base = [
+      [0x222536, 0.17],
+      [0x0a0e1c, 0.41],
+      [0x00bfd6, 0.69],
+      [0x8996af, 0.74],
+      [0x232b41, 0.42],
+      [0xe4edef, 0.95],
+      [0xff7706, 0.55],
+      [0xce0028, 0.66],
+      [0xff0422, 0.33],
+      [0x007a9b, 0.56],
+      [0xeff7fc, 0.56],
+      [0x1d2449, 0.94],
+      [0xf56411, 0.12],
+      [0xffe2ae, 0.12],
+      [0xff7950, 0.12],
+      [0x9cffff, 0.42],
+      [0xfa2614, 0.21],
+    ];
+    gl.uniform4fv(
+      loc('base[0]'),
+      base.flatMap(([c, g]) => [linear(c >> 16), linear(c >> 8), linear(c), g]),
+    );
+    const pose = loc('pose'),
+      matrix = loc('clipFromWorld'),
+      origin = loc('origin'),
+      color = loc('paint'),
+      light = loc('light'),
+      move = loc('move'),
+      wheels = loc('wheels'),
+      eye = loc('eye'),
+      fog = loc('fog'),
+      left = loc('leftPanel'),
+      right = loc('rightPanel'),
+      suspension = loc('suspension');
+    const dent = (v) => 1 - Math.exp(-0.045 * (v || 0));
+    function draw(view, c, paint, t) {
+      if (view.fade === 0) return;
+      gl.useProgram(program);
+      gl.bindVertexArray(vao);
+      gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.CULL_FACE);
+      gl.uniformMatrix4fv(matrix, false, view.matrix);
+      gl.uniformMatrix3fv(pose, false, view.basis);
+      gl.uniform3fv(eye, view.eye);
+      gl.uniform3fv(origin, view.origin);
+      if (view.suspension) gl.uniform3fv(suspension, view.suspension);
+      else gl.uniform3f(suspension, 0, 0, 0);
+      gl.uniform3fv(fog, view.fog);
+      const value = parseInt(paint.slice(1), 16);
+      gl.uniform3f(color, linear(value >> 16), linear(value >> 8), linear(value));
+      const distance = c.d || 0,
+        rear = distance / 0.333,
+        front = distance / 0.276;
+      gl.uniform4f(wheels, Math.cos(rear), Math.sin(rear), Math.cos(front), Math.sin(front));
+      const steer = c.rack || c.axis || 0,
+        speed = Math.min(1, (c.v || 0) / 25);
+      const motion = effects ? speed : 0;
+      gl.uniform4f(move, steer, t * 14 + distance * 0.15, 0.016 * Math.sin(t * 8) * motion, motion);
+      gl.uniform4f(
+        light,
+        Math.sin(t * 1.6 + distance * 0.134),
+        c.k & 4 ? 1 : 0,
+        street ? 0.3 : 1,
+        view.fade ?? 1,
+      );
+      gl.uniform3f(left, dent(c.noseL), dent(c.doorL), dent(c.tailL));
+      gl.uniform3f(right, dent(c.noseR), dent(c.doorR), dent(c.tailR));
+      gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
+      gl.bindVertexArray(null);
+    }
+    return { draw, dispose };
+  }
+
+  // Funken, Leuchten und Extras bewegen sich mit der Karosserie, auch im Looping.
+  // Nur die Rennuhr steuert ihre Bewegung. Eine Pause hält auch Splitter an.
+  function orbitEffects(mesh, frame, c, t, own) {
+    if (c.w || c.ghost || (!effects && !(c.h || c.phase || c.magnet || c.service))) return;
+    const pt = (x, y, z) => mesh.point(frame, x, y, z);
+    const rich = own && detail && effects === 2;
+    const speed = clip(c.v / 55, 0, 1),
+      length = carGT ? 2.18 : 1.23;
+    const boost = !c.z && (c.b || c.comet || c.surge || c.duck || c.pulse || c.hyper);
+    const drift = !c.j && (c.slide || c.flare),
+      brake = !!(c.k & 4);
+    const hue = c.flare
+      ? driftColors[c.tier]
+      : c.duck
+        ? '#ffe733'
+        : c.hyper
+          ? '#ce62ff'
+          : c.comet
+            ? '#ff8125'
+            : '#2486ff';
+    const id = c.i * 113;
+    // Zwei gekreuzte Keile halten die dünne Lichtspur auch von der Seite sichtbar.
+    function spark(x, y, z, dx, dy, dz, r, color) {
+      const tip = pt(x + dx, y + dy, z + dz);
+      mesh.tri(pt(x - r, y, z), pt(x + r, y, z), tip, color, 1);
+      mesh.tri(pt(x, y, z - r), pt(x, y, z + r), tip, color, 1);
+    }
+
+    // Trefferpunkt, Bewegungsenergie und Richtung des Abriebs bestimmen den Fächer.
+    if (effects && !c.j && (c.impact || c.scrape)) {
+      const scrape = !c.impact,
+        strength = scrape ? c.scrape : c.hitPower;
+      const inside = c.path && abs(c.x) < (roadEdge + divider(c.d)) * 0.5;
+      const side = scrape ? (inside ? -c.path : Math.sign(c.x)) : c.hitSide;
+      const end = scrape ? 0 : c.hitEnd;
+      const x0 = end ? (side ? 0.78 : 0.45) : 1.02,
+        y0 = end * length;
+      const burst = clip(1 - c.impact / 0.35, 0, 1);
+      const seed = id + c.hitSeq * 43;
+      const count = rich ? 25 : own ? 14 : 7;
+      const flash = (scrape ? 0.25 : (1 - burst) ** 3) * strength;
+      if (flash > 0.01) mesh.flare(pt((side || 1) * x0, y0, 0.44), 0.54 + strength * 0.78, '#ff9c38', flash);
+      for (let n = 0; n < count; n++) {
+        const key = seed + n * 13,
+          k = rand(key + 1);
+        const delay = n % 4 ? 0.35 * rand(key + 5) : 0;
+        if (!scrape && burst < delay) continue;
+        const life = (0.58 + 0.42 * k) * (1 - delay);
+        const age = scrape ? mod(t * (3.6 + k) + k * 9, 1) : (burst - delay) / life;
+        if (age >= 1) continue;
+        const j = side || (n & 1 ? 1 : -1);
+        const dx =
+          j * (scrape ? 0.1 + rand(key + 2) * 0.45 : (0.5 + 2.8 * rand(key + 2)) * (0.47 + strength * 0.53));
+        const dy = scrape
+          ? -(1.1 + speed * (2.8 + 2 * k))
+          : end * rand(key + 3) * 1.1 - (0.6 + 4.5 * speed) * k;
+        const x = j * x0 + dx * age,
+          y = y0 + dy * age;
+        const lift = (rand(key + 4) * 2.4 - 0.92) * (0.35 + strength);
+        // Kurze Flugbahn mit gedämpftem Abprallen auf der Fahrbahn.
+        const fall = 1.78;
+        const down = Math.sqrt(lift * lift + 4 * fall * 0.4);
+        const bounce = (lift + down) / (2 * fall);
+        const rebound = age > bounce;
+        const time = rebound ? age - bounce : age;
+        const velocity = rebound ? down * 0.39 : lift;
+        const z = 0.04 + max(0, (rebound ? 0 : 0.4) + time * (velocity - fall * time));
+        const size = (1 - age) * (0.01 + 0.022 * strength);
+        if (!scrape && strength > 0.46 && n % 3 === 0) {
+          const r = size * (2 + 3 * k),
+            a = n + age * (6 + k * 13);
+          const u = r * cos(a),
+            v = r * sin(a);
+          const color = n % 2 ? colors[c.i] : end < 0 ? '#d5203b' : '#162738';
+          const l = pt(x - u, y - v, z),
+            m = pt(x + u, y + v, z);
+          const edge = pt(x - v * 0.55, y + u * 0.55, z + 0.68 * r * cos(a * 1.3));
+          mesh.tri(l, m, edge, color, 0.2);
+          mesh.tri(l, pt(x + v * 0.4, y - u * 0.4, z - r * 0.4), m, '#9cacc0', 0.12);
+        } else {
+          const b = -0.092 * (1 - age) * (0.38 + strength);
+          spark(
+            x,
+            y,
+            z,
+            b * dx,
+            b * dy,
+            b * (velocity - 2 * fall * time),
+            size,
+            k > 0.65 ? '#fff8c4' : k > 0.21 ? '#ffba34' : '#ff6725',
+          );
+        }
+      }
+    }
+    for (let j = -1; j <= 1; j += 2) {
+      const dent = carGT ? dentDepth(j < 0 ? c.tailL : c.tailR) : 0;
+      if (effects && (own || brake || street) && dent < 0.57) {
+        const rear = carGT
+          ? pt(j * (0.76 - 0.115 * dent), -2.215 + 0.29 * dent, 0.7 - 0.13 * dent)
+          : pt(j * 0.313, -1.255, 0.48);
+        mesh.flare(
+          rear,
+          brake ? 0.72 : 0.43,
+          '#ff1532',
+          (brake ? 0.8 : street ? 0.46 : 0.2) * (1 - ease(dent * 1.6)),
+        );
+      }
+      if (effects && (own || street)) {
+        const front = carGT ? pt(j * 0.93, 2.088, 0.59) : pt(j * 0.267, 1.266, 0.29);
+        mesh.flare(
+          front,
+          street ? 0.64 : 0.37,
+          '#c4f2ff',
+          (street ? 0.68 : 0.24) * (1 - dentDepth(j < 0 ? c.noseL : c.noseR)),
+        );
+      }
+      if (effects && boost) {
+        // Die Flamme wächst aus dem verformten Endrohr.
+        const x = j * (carGT ? 0.72 - 0.071 * dent : 0.208),
+          y = -length + (carGT ? 0.244 * dent : 0);
+        const z = carGT ? 0.265 + 0.072 * dent : 0.24;
+        const thrust =
+          (0.85 + 0.1 * sin(t * 57 + j) + 0.08 * sin(t * 31)) * (c.hyper ? 1.87 : c.comet ? 1.44 : 1.08);
+        const hot = pt(x, y - thrust * 0.33, z);
+        const tone = c.hyper && j > 0 ? '#42f9ff' : hue;
+        // Innerer heißer Kern und zwei unregelmäßige, schmalere Flammenzungen.
+        const nozzle = pt(x, y + 0.033, z);
+        const edge = pt(x + j * 0.025, y - 0.52 * thrust, z + 0.016);
+        const core = pt(x + 0.02 * j, y - 0.69 * thrust, z + 0.046);
+        const p = pt(x + 0.104, y - 0.19, z),
+          q = pt(x, y - 0.19, z + 0.096),
+          r = pt(x - 0.104, y - 0.19, z),
+          s = pt(x, y - 0.19, z - 0.096);
+        mesh.tri(p, q, nozzle, '#eeffff', 1);
+        mesh.tri(q, r, nozzle, '#bffeff', 1);
+        mesh.tri(r, s, nozzle, '#669fff', 1);
+        mesh.tri(s, p, nozzle, '#9bcfff', 1);
+        mesh.tri(p, q, core, '#acffff', 1);
+        mesh.tri(q, r, core, '#e9ffff', 1);
+        mesh.tri(r, s, edge, tone, 1);
+        mesh.tri(s, p, edge, tone, 1);
+        const color = c.comet ? '#ffda66' : '#65dfff';
+        spark(x + 0.035 * j, y - 0.48 * thrust, z + 0.044, 0.03 * j, -0.52 * thrust, 0.03, 0.067, tone);
+        spark(x - 0.05 * j, y - 0.2, z, -0.031 * j, -thrust * 0.62, 0.076, 0.051, color);
+        spark(x + 0.04 * j, y - 0.23, z - 0.036, 0.051 * j, -thrust * 0.52, -0.019, 0.04, tone);
+        mesh.flare(hot, 0.73, tone, 0.86);
+      }
+      const dirt = abs(c.x) > shoulderEdge,
+        spray = drift || c.dash || dirt || (street && rich && brake);
+      if (effects && !c.j && c.v > 8 && spray) {
+        const dust = drift ? (c.flare ? hue : driftHue(c)) : dirt ? '#ffc175' : '#88caff';
+        for (let i = 0; i < (rich ? 10 : own ? 5 : 2); i++) {
+          const k = rand(id + i * 9 + 12 * j),
+            phase = mod(t * (2.4 + k) + k * 19, 1);
+          const x = j * (0.91 + phase * (0.22 + k * 0.95)) - clip(c.u / 13, -1, 1) * phase;
+          const y = -(carGT ? 1.43 : 0.81) - phase * (0.91 + 2.78 * speed);
+          const z = 0.06 + sin(PI * phase) * (0.075 + 0.48 * k);
+          spark(
+            x,
+            y,
+            z,
+            j * 0.18 * k,
+            -0.19 - speed * 0.31,
+            0.1 * cos(PI * phase),
+            (0.035 - 0.03 * phase) * (drift ? 1 : 0.61),
+            i % 4 ? dust : '#fffbed',
+          );
+        }
+      }
+    }
+    // Wasserdampf hinter einer beschädigten Front oder am Auspuff.
+    if (rich && !boost && c.damage > 48) {
+      const pressure = ease((c.damage - 48) / 50);
+      for (let i = 0; i < 2; i++) {
+        const sign = i ? 1 : -1;
+        const front = (i ? c.noseR : c.noseL) > (i ? c.tailR : c.tailL);
+        const age = mod(t * 1.7 + 0.5 * i, 1);
+        const x = sign * (0.81 + age * 0.37) + 0.1 * cos(t * 4 + i);
+        const y = (front ? length * 0.66 : -length) - age * (1.16 + speed);
+        const z = (front ? 0.76 : 0.34) + age * 1.29;
+        mesh.flare(pt(x, y, z), 0.25 + age * 0.88, '#e1e7ef', sin(PI * age) * pressure * 0.28);
+      }
+    }
+    // Leuchtsegmente sitzen seitlich und unterhalb der Fensterlinie.
+    if (c.h || c.phase || c.magnet || c.service) {
+      const radius = 1.39 + (effects ? 0.048 * sin(t * 5) : 0);
+      const tone = c.h ? '#59faff' : c.phase ? '#c182ff' : c.service ? '#67ffb2' : '#ff5a93';
+      const steps = rich ? 9 : 5;
+      for (let j = -1; j <= 1; j += 2) {
+        const offset = (effects ? t * 2.1 : 0) + (j > 0 ? 0 : PI);
+        const ring = (ang, r, z = 0) =>
+          pt(
+            sin(ang) * r,
+            (cos(ang) * r * (length + 0.48)) / radius,
+            0.39 + 0.15 * cos(ang * 2 + offset) + z,
+          );
+        let a = ring(offset, radius),
+          b = ring(offset, radius + 0.059, 0.044);
+        const tint = c.magnet && j > 0 && !c.h && !c.phase ? '#67b8ff' : tone;
+        for (let n = 1; n <= steps; n++) {
+          const angle = offset + (2.52 * n) / steps;
+          const taper = 1 - n / (steps + 1);
+          const d = ring(angle, radius),
+            e = ring(angle, radius + 0.059 * taper, 0.044 * taper);
+          mesh.quad(a, b, e, d, tint, 1);
+          if (rich && n < steps) {
+            const start = angle - 0.24;
+            mesh.quad(
+              ring(start, radius, 0.21),
+              ring(start, radius + 0.02, 0.236),
+              ring(angle, radius + 0.02, 0.236),
+              ring(angle, radius, 0.21),
+              n < 3 ? '#eaffff' : tint,
+              1,
+            );
+          }
+          a = d;
+          b = e;
+        }
+      }
+    }
+  }
+
+  function makeOrbitScene(renderer, kartBuffer) {
+    const { gl, canvas } = renderer;
+    const surfaces = orbitSurfaces(gl),
+      backdrop = makeOrbitSky(gl),
+      lights = orbitLights(gl);
+    const kart = kartBuffer ? makeOrbitKart(gl, kartBuffer) : null;
+    const dynamic = surfaces.mesh(true),
+      chunks = new Map();
+    const { dot, add, point, rotate } = orbitMath;
+    let trackId = -1,
+      at,
+      rideAt;
+    const marks = new Map();
+    // Beide Hinterräder hinterlassen bei Schlupf zwei Spuren im
+    // Weltkoordinatensystem. Beim Springen wird der Verlauf unterbrochen.
+    function rubber(o) {
+      const { c, frame } = o;
+      let trail = marks.get(c.i);
+      if (!trail || trail.id !== S.id || c.d < trail.d || c.d - trail.d > 9 || trail.path !== c.path) {
+        trail = { id: S.id, path: c.path, d: c.d, points: [] };
+        marks.set(c.i, trail);
+      }
+      const points = trail.points;
+      if (c.j || c.phase || c.hop || c.w) {
+        points.length = 0;
+        return;
+      }
+      if (!points.length || c.d - trail.d > 0.43) {
+        const slip = abs(Math.atan2(c.u, max(c.v, 6)) - c.yaw);
+        const level =
+          min(1, max(0, (slip - 0.06) * 5.4, abs(c.spin) * 0.38, c.slide ? 0.82 : 0, c.k & 4 ? 0.6 : 0)) *
+          ease((c.v - 5) / 10);
+        if (!points.length && !level) return;
+        const pair = [];
+        for (const j of [-1, 1]) {
+          for (const k of [-1, 1])
+            pair.push(point(frame, j * (carGT ? 0.855 : 0.696) + k * 0.112, carGT ? -1.42 : -0.69, 0.046));
+        }
+        points.push({ level, pair });
+        trail.d = c.d;
+        if (points.length > 42) points.shift();
+        if (!level && !points.some((p) => p.level)) points.length = 0;
+      }
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1],
+          b = points[i];
+        if (!a.level) continue;
+        const strength = a.level * min(1, i / 7);
+        const ink = street ? '#0d1727' : strength > 0.6 ? '#202939' : strength > 0.24 ? '#293344' : '#343f50';
+        for (const j of [0, 2]) dynamic.quad(a.pair[j], a.pair[j + 1], b.pair[j + 1], b.pair[j], ink, 0.17);
+      }
+    }
+    function releaseTrack() {
+      for (const tile of chunks.values()) tile.dispose();
+      chunks.clear();
+      trackId = -1;
+    }
+    function draw(follow, pose, dt, t, a) {
+      if (gl.isContextLost()) throw Error('WebGL 2 unterbrochen');
+      const d = follow.d;
+      if (trackId !== S.a) {
+        releaseTrack();
+        at = orbitRoute();
+        rideAt = orbitMotion();
+        trackId = S.a;
+      }
+      const limit = detail > 2 ? 2048 : detail === 2 ? 1680 : detail ? 1280 : 896;
+      const width = min(cv.width, limit),
+        height = Math.round((width * 720) / W);
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      gl.viewport(0, 0, width, height);
+      gl.clearColor(0, 0, 0, 1);
+      gl.depthMask(true);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const own = rideAt(at, follow, d, S.t, true);
+      const view = orbitCamera(own, dt, a);
+      backdrop.draw(view, t);
+      const index = floor(d / 64);
+      // Ein Looping belegt 180 Streckenmeter, liegt räumlich aber
+      // fast über seiner Einfahrt. Die ganze Schleife zusammen laden.
+      const first = index - (sky && hasLoop(d) && partAt(d) > 450 ? 7 : 4);
+      const last = index + (sky && hasLoop(d) && partAt(d) < 630 ? 7 : 4);
+      for (const [id, tile] of chunks)
+        if (id < first || id > last) {
+          tile.dispose();
+          chunks.delete(id);
+        }
+      surfaces.use(view);
+      for (let id = first; id <= last; id++) {
+        const mid = at(id * 64 + 32).p;
+        const visible = dot(add(mid, view.eye, -1), view.forward) > -43;
+        let tile = chunks.get(id);
+        if (!tile) {
+          tile = surfaces.mesh();
+          orbitPavement(tile, at, id * 64, (id + 1) * 64, street);
+          tile.upload();
+          chunks.set(id, tile);
+        }
+        if (visible) tile.draw();
+      }
+      dynamic.clear();
+      orbitCourseItems(dynamic, at, d, S.t, follow);
+      const vehicles = [own];
+      for (const q of S.c) {
+        if (q.w) continue;
+        if (q.vortex) {
+          const meter = d + gap(follow, { d: q.vd });
+          if (abs(meter - d) < 110) {
+            const o = at(meter),
+              x = q.vx + Math.sign(q.vx) * spread(meter);
+            for (let i = 0; i < 24; i++) {
+              const u = i * 0.35 + t * 5,
+                r = 1.55 - i * 0.042;
+              dynamic.beam(
+                point(o, x + r * cos(u), r * sin(u), 0.15 + 0.1 * i),
+                point(o, x + r * cos(u + 0.39), r * sin(u + 0.39), 0.25 + 0.1 * i),
+                0.23,
+                i % 2 ? '#fb73ff' : '#8f67ec',
+                1,
+              );
+            }
+          }
+        }
+        if (q.wave) {
+          const meter = d + gap(follow, q) + min(48, (0.78 - q.wave) * 95);
+          if (abs(meter - d) < 120) {
+            const o = at(meter);
+            for (const sign of [-1, 1])
+              dynamic.box(o, sign * (6.3 + spread(meter)), 0, 0.32, 12.6, 0.44, 0.46, '#7dffff', 1);
+          }
+        }
+        if (q.i === follow.i) continue;
+        const c = pose(q),
+          meter = d + gap(follow, c);
+        if (abs(meter - d) < 157) vehicles.push(rideAt(at, c, meter, S.t, false));
+      }
+      if (personal && !follow.w) {
+        const best = replay(S.t);
+        if (best && abs(d - best.d) < 96 && abs(d - best.d) > 1.4) {
+          const c = {
+            ...S.c[0],
+            ...best,
+            i: 0,
+            yaw: 0,
+            slide: 0,
+            rack: 0,
+            roll: 0,
+            damage: 0,
+            hop: 0,
+            axis: 0,
+            k: 0,
+            impact: 0,
+            b: 0,
+            phase: 0,
+          };
+          for (const k of panels) c[k] = 0;
+          const o = at(best.d),
+            base = { ...o, p: point(o, c.x + Math.sign(c.x) * spread(c.d), 0, 0) };
+          const lift = c.j ? flyingHeight(c) : sky ? launchHeight(c.d) : 0;
+          vehicles.push({ frame: { ...base, p: point(base, 0, 0, lift) }, base, c, lift, steer: 0 });
+        }
+      }
+      // Bei engem Startfeld oder beim Drehen darf sich kein Wagen
+      // zwischen Kamera und Fahrer schieben. Nur die Sichtbarkeit
+      // anpassen, die Position und der Kontakt bleiben unverändert.
+      for (const v of vehicles) {
+        v.visibility = 1;
+        if (!v.own) {
+          const relative = add(own.frame.p, v.frame.p, -1);
+          const ahead = dot(view.forward, relative);
+          const lateral = abs(dot(view.right, relative));
+          const depth = dot(view.forward, add(v.frame.p, view.eye, -1));
+          if (ahead > 1.35 && lateral < 2.46) {
+            v.visibility = 1 - ease((ahead - 1.35) / 1.15) * ease((2.46 - lateral) / 1.3);
+          }
+          v.visibility *= ease((depth - 0.54) / 1.9);
+        }
+        if (v.visibility < 0.025) continue;
+        if (!v.c.ghost) {
+          if (detail && effects) rubber(v);
+          if (v.visibility > 0.56) orbitEffects(dynamic, v.frame, v.c, S.t, v.own);
+        }
+      }
+      dynamic.upload();
+      dynamic.draw();
+      gl.bindVertexArray(null);
+      const translucent = (o) => Number(!!(o.c.phase || o.c.ghost || o.visibility < 1));
+      vehicles.sort((a, b) => translucent(a) - translucent(b));
+      for (const vehicle of vehicles) {
+        if (vehicle.visibility < 0.025) continue;
+        orbitDriverDraw(scene, vehicle, view, t);
+      }
+      lights.draw(view, at, vehicles, dynamic.flares);
+      g.drawImage(canvas, 0, 0, W, 720);
+      // Namensschilder verbleiben oberhalb der Fahrzeuge, auch bei Rückblick.
+      for (const v of vehicles) {
+        if (v.own || v.c.ghost || v.visibility < 0.55) continue;
+        const p = point(v.frame, 0, 0, carGT ? 2.05 : 2.55),
+          r = add(p, view.eye, -1);
+        const z = dot(r, view.forward);
+        if (z < 4 || z > 48 || Math.hypot(...r) > 55) continue;
+        const x = ((1 + dot(r, view.right) / (z * view.tanH)) * W) / 2,
+          y = (1 - dot(r, view.up) / (z * view.tanV)) * 360;
+        if (y < 94 || y > 530) continue;
+        label(S.drivers?.[v.c.i] || String(v.c.i + 1), x, y, clip(285 / z, 13, 21), colors[v.c.i]);
+      }
+    }
+    function dispose() {
+      releaseTrack();
+      backdrop.dispose();
+      lights.dispose();
+      surfaces.dispose();
+      dynamic.dispose();
+      kart?.dispose();
+    }
+    const scene = { renderer, kart, draw, dispose };
+    return scene;
+  }
+
+  const orbitChoice = $('orbitView');
+  remember(orbitChoice, 'auto');
+  let orbitScene = null,
+    kartBuffer = null,
+    orbitLoading = false,
+    orbitFailed = false,
+    noticeTimer;
+  const orbitKeys = new Set();
+  const orbitControl = {
+    yaw: 0,
+    target: 0,
+    tilt: 0.327,
+    elevation: 0.327,
+    distance: 7.32,
+    radius: 7.32,
+    axis: 0,
+    vertical: 0,
+    button: false,
+  };
+  function orbitNotice(message) {
+    const info = $('orbitHint');
+    put('orbitHint', message);
+    info.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => (info.hidden = true), 2900);
+  }
+  function resetOrbit(immediate = false) {
+    const s = orbitControl;
+    s.target = s.yaw - Math.atan2(sin(s.yaw), cos(s.yaw));
+    s.elevation = 0.327;
+    s.radius = 7.32;
+    if (immediate) Object.assign(s, { yaw: 0, target: 0, tilt: s.elevation, distance: s.radius });
+  }
+  function clearOrbit() {
+    orbitKeys.clear();
+    orbitPointers.clear();
+    Object.assign(orbitControl, { axis: 0, vertical: 0, button: false });
+  }
+  function advanceOrbit(dt) {
+    const s = orbitControl;
+    s.target += (s.axis + Number(orbitKeys.has('KeyL')) - Number(orbitKeys.has('KeyJ'))) * dt * 2.65;
+    s.elevation = clip(
+      s.elevation + (s.vertical + Number(orbitKeys.has('KeyI')) - Number(orbitKeys.has('KeyK'))) * dt * 1.35,
+      0.125,
+      1.19,
+    );
+    const dest = orbitKeys.has('KeyR') ? PI : s.target;
+    s.radius = clip(
+      s.radius + dt * 4 * (Number(orbitKeys.has('KeyO')) - Number(orbitKeys.has('KeyU'))),
+      4.9,
+      11.5,
+    );
+    const step = 1 - exp(-dt * 16);
+    s.yaw += Math.atan2(sin(dest - s.yaw), cos(dest - s.yaw)) * step;
+    s.tilt += (s.elevation - s.tilt) * step;
+    s.distance += (s.radius - s.distance) * step;
+  }
+  function orbitEnabled() {
+    return (
+      orbitChoice.value !== 'flat' &&
+      $('gfx').selectedIndex !== 1 &&
+      !!driver &&
+      !orbitFailed &&
+      (carGT || !!kartBuffer)
+    );
+  }
+  function orbitStatus() {
+    const active = orbitEnabled();
+    const b = $('camera360');
+    b.setAttribute('aria-pressed', String(active));
+    b.title = active ? 'Kamera zentrieren · C' : '3D-Kamera aktivieren · C';
+    b.setAttribute('aria-label', b.title);
+  }
+  function enterOrbit() {
+    if (orbitEnabled()) return true;
+    if (orbitLoading) return false;
+    if ($('gfx').selectedIndex === 1) {
+      $('gfx').selectedIndex = 0;
+      detail = 2;
+      resize();
+    }
+    orbitChoice.value = 'on';
+    setupDriver();
+    if (!orbitEnabled()) orbitNotice(orbitLoading ? '3D wird geladen …' : 'WebGL 2 ist nicht verfügbar.');
+    return orbitEnabled();
+  }
+  function showOrbit(follow, pose, dt, t, a) {
+    if (!orbitEnabled()) return false;
+    try {
+      if (!orbitScene) orbitScene = makeOrbitScene(driver, kartBuffer);
+      orbitScene.draw(follow, pose, dt, t, a);
+      return true;
+    } catch (error) {
+      console.warn('3D-Kamera', error);
+      orbitFailed = true;
+      orbitStatus();
+      orbitNotice('3D unterbrochen · Klassische Kamera aktiv');
+      return false;
+    }
+  }
+  orbitChoice.onchange = () => {
+    if (orbitChoice.value === 'on' && $('gfx').selectedIndex === 1) {
+      $('gfx').selectedIndex = 0;
+      detail = 2;
+      resize();
+    }
+    setupDriver();
+  };
+  $('camera360').onclick = () => {
+    if (enterOrbit()) {
+      resetOrbit();
+      orbitNotice('360° · Ziehen zum Drehen · Scrollen für Zoom');
+    }
+  };
+  function orbitPad(device) {
+    const s = orbitControl;
+    s.axis = analogValue(device?.axes[2] || 0, 0.17);
+    s.vertical = -analogValue(device?.axes[3] || 0, 0.17);
+    const button = !!device?.buttons[11]?.pressed;
+    if (!S.pause && live && !bench) {
+      if (button && !s.button) {
+        enterOrbit();
+        resetOrbit();
+      } else if ((s.axis || s.vertical) && orbitChoice.value !== 'flat' && !orbitEnabled() && !orbitFailed)
+        enterOrbit();
+    }
+    s.button = button;
+  }
+  const orbitPointers = new Map();
+  const raceSurface = $('race');
+  function pinchSpan() {
+    const [a, b] = orbitPointers.values();
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  }
+  raceSurface.addEventListener('pointerdown', (e) => {
+    if (!live || bench || e.target !== raceSurface || e.button !== 0 || !inspection.hidden) return;
+    if (orbitPointers.size >= 2 || !enterOrbit()) return;
+    raceSurface.setPointerCapture(e.pointerId);
+    orbitPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  });
+  raceSurface.addEventListener('pointermove', (e) => {
+    const p = orbitPointers.get(e.pointerId);
+    if (!p) return;
+    const old = pinchSpan(),
+      s = orbitControl;
+    if (!old) {
+      s.target += ((e.clientX - p.x) * TAU) / max(320, innerWidth * 0.84);
+      s.elevation = clip(s.elevation + ((p.y - e.clientY) * 1.9) / innerHeight, 0.125, 1.19);
+    }
+    p.x = e.clientX;
+    p.y = e.clientY;
+    if (old > 1) s.radius = clip((s.radius * old) / max(1, pinchSpan()), 4.9, 11.5);
+  });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    raceSurface.addEventListener(name, (e) => orbitPointers.delete(e.pointerId));
+  raceSurface.addEventListener(
+    'wheel',
+    (e) => {
+      if (!live || bench || !inspection.hidden || !enterOrbit()) return;
+      e.preventDefault();
+      const s = orbitControl;
+      s.radius = clip(s.radius + clip(e.deltaY * 0.007, -1.4, 1.4), 4.9, 11.5);
+    },
+    { passive: false },
+  );
+  function cameraKey(e, down) {
+    if (!['KeyJ', 'KeyL', 'KeyI', 'KeyK', 'KeyR', 'KeyC', 'KeyU', 'KeyO'].includes(e.code)) return false;
+    if (!down) {
+      orbitKeys.delete(e.code);
+      return true;
+    }
+    if (e.repeat) return true;
+    if (e.code === 'KeyC') $('camera360').click();
+    else {
+      enterOrbit();
+      orbitKeys.add(e.code);
+    }
+    return true;
+  }
+
+  function loadDriverMesh(kart = false) {
+    const file = $(kart ? 'orbitKartMesh' : 'gtMesh');
     if (!file)
-      return fetch('/assets/coast-808.bin').then((request) => {
+      return fetch(kart ? '/assets/coast-fennec.bin' : '/assets/coast-808.bin').then((request) => {
         if (!request.ok) throw Error('GT-Modell fehlt');
         return request.arrayBuffer();
       });
@@ -3572,30 +6142,46 @@ void main(){
     return bytes.buffer;
   }
   function setupDriver() {
+    garageKart?.dispose();
+    garageKart = null;
+    orbitScene?.dispose();
+    orbitScene = null;
+    orbitFailed = false;
+    orbitLoading = false;
     stillDriver?.dispose();
     stillDriver = null;
+    driver?.dispose();
+    driver = null;
+    kartBuffer = null;
     const mode = $('gfx').selectedIndex;
     const id = ++driverRequest;
     driverSlow = false;
-    if (driver) {
-      driver.dispose();
-      driver = null;
-    }
-    if (!carGT || mode === 1) return;
+    orbitStatus();
+    if (mode === 1 || (!carGT && orbitChoice.value === 'flat')) return;
+    orbitLoading = true;
     const start = async () => {
-      if (id !== driverRequest) return;
       try {
-        const data = loadDriverMesh();
-        const mesh = data instanceof ArrayBuffer ? data : await data;
-        if (id !== driverRequest || driverSlow) return;
-        driver = makeDriverGL(mesh, mode === 0);
+        const data = loadDriverMesh(),
+          kart = carGT ? null : loadDriverMesh(true);
+        const [mesh, second] = data instanceof ArrayBuffer ? [data, kart] : await Promise.all([data, kart]);
+        if (id !== driverRequest) return;
+        driver = makeDriverGL(mesh, mode === 0 && orbitChoice.value !== 'on');
+        kartBuffer = second;
         if (driver && !inspection.hidden) drawInspection();
-      } catch {
-        driver = null;
+      } catch (error) {
+        if (id === driverRequest) {
+          orbitFailed = true;
+          driver = null;
+          console.warn('Grafikbeschleunigung', error);
+        }
+      } finally {
+        if (id === driverRequest) {
+          orbitLoading = false;
+          orbitStatus();
+        }
       }
     };
-    if ($('gtMesh')) start();
-    else void start();
+    void start();
   }
   function drawDriver(c, yaw, t) {
     if (!driver || driverSlow || !detail) return null;
@@ -8599,379 +11185,382 @@ void main(){
     const section = clip(floor(d / 2000), 0, 11);
     const chase = live && sky && $('loopCamera').value === 'follow';
     const onArc = chase && loopAt(d) > -207 && loopAt(d) < 181;
-    if (onArc) arcBackground(loopAt(d), d, t, cam);
-    else if (street) nightSky(d, t, cam);
-    else world(d, t, cam);
-    // Nur die Strecke neigt sich. Horizont und Anzeigen bleiben stabil.
-    const sLoop = loopAt(d);
-    if (!live && carGT) nightShowcase(t);
-    else if (!live && sky) {
-      g.translate(W * 0.17, 0);
-      const demo = 540 + (effects ? sin(t * 0.55) * 20 : 0);
-      loopView(demo, { d: demo, x: 0 }, 0, t, F, pose, false);
-    } else if (!chase && live && sky && sLoop >= -105 && sLoop <= 285) {
-      loopView(d, follow, cam, t, F, pose, false);
-    } else {
-      raceCamera(car);
-      const row = [],
-        obj = [];
-      const height = roadHeight;
-      const base =
-        height(d) +
-        (sky && live
-          ? ((follow.j ? (airtime(follow) > 1 ? flyingHeight(follow) : 0) : launchHeight(d)) * 0.55 * F) /
-            1000
-          : 0);
-      if (!chase && live && sky && sLoop < -105 && sLoop > -240) loopView(d, follow, cam, t, F, pose, true);
-      let X = 0,
-        V = 0;
-      for (let i = 0; i <= 210; i += 2) {
-        row.push(X);
-        const k = curve(d + i - 7);
-        X += V * 2 + k * 2;
-        V += 2 * k;
-      }
-      const arc = onArc ? followArc(sLoop, F, behind, heightAtCar) : null;
-      function proj(z, l = 0) {
-        const i = floor(z / 2),
-          v = row[i] + (row[i + 1] - row[i]) * (z / 2 - i);
-        const extra = spread(d + z - 8) * Math.sign(l);
-        if (arc) return arc(z, l + extra, v, cam, base - height(d + z - 8));
-        const depth = max(0.5, z + behind - 8);
-        return {
-          x: W / 2 + ((v + l + extra - cam) * F) / depth,
-          y: 270 + (heightAtCar * behind + (base - height(d + z - 8)) * 430) / depth,
-          s: F / depth,
-          depth,
-        };
-      }
-      if (street) {
-        skylineEdge(d, proj, t);
-        streetTunnel(d, proj, t);
+    const spatial = live && showOrbit(follow, pose, dt, t, a);
+    if (!spatial) {
+      if (onArc) arcBackground(loopAt(d), d, t, cam);
+      else if (street) nightSky(d, t, cam);
+      else world(d, t, cam);
+      // Nur die Strecke neigt sich. Horizont und Anzeigen bleiben stabil.
+      const sLoop = loopAt(d);
+      if (!live && carGT) nightShowcase(t);
+      else if (!live && sky) {
+        g.translate(W * 0.17, 0);
+        const demo = 540 + (effects ? sin(t * 0.55) * 20 : 0);
+        loopView(demo, { d: demo, x: 0 }, 0, t, F, pose, false);
+      } else if (!chase && live && sky && sLoop >= -105 && sLoop <= 285) {
+        loopView(d, follow, cam, t, F, pose, false);
       } else {
-        festival(d, proj, t);
-        reefTunnel(d, proj, t);
-      }
-      const asphalt = street
-        ? grad(275, 440, '#425165', '#192535', '#0f1825')
-        : grad(
-            280,
-            430,
-            ...[
-              ['#9caec2', '#68788e', '#535f79', '#424f67'],
-              ['#af7185', '#674963', '#36314c', '#24263e'],
-              ['#7355a6', '#3e3266', '#1e1d48', '#101132'],
-            ][a],
-          );
-      const trackNodes = [];
-      for (let n = floor((d - 5) / 2); n < floor((d + 198) / 2); n++) {
-        const z = n * 2 + 8 - d;
-        if (z <= 2 || z > 206) continue;
-        if (!chase && live && sky && sLoop < 0 && z > 15 - sLoop) break;
-        if (arc && sLoop < 136 && z > 55 - min(0, sLoop)) break;
-        if ((z > (detail ? 54 : 32) && n % 2) || (z > (detail ? 108 : 78) && n % 4)) continue;
-        const p = proj(z);
-        trackNodes.push({ s: p.s, x: p.x, y: p.y, n, h: spread(n * 2) * p.s, z, depth: p.depth || z });
-        if (arc && p.y < -155) break;
-      }
-      function lane(j, u, v, c, y1 = 0, y2 = 0, limit = trackNodes.length) {
-        g.fillStyle = c;
-        g.beginPath();
-        for (let i = 0; i < limit; i++) {
-          const p = trackNodes[i];
-          const x = p.x + j * (u * p.s + p.h),
-            y = p.y - y1 * p.s;
-          if (i === 0) g.moveTo(x, y);
-          else g.lineTo(x, y);
+        raceCamera(car);
+        const row = [],
+          obj = [];
+        const height = roadHeight;
+        const base =
+          height(d) +
+          (sky && live
+            ? ((follow.j ? (airtime(follow) > 1 ? flyingHeight(follow) : 0) : launchHeight(d)) * 0.55 * F) /
+              1000
+            : 0);
+        if (!chase && live && sky && sLoop < -105 && sLoop > -240) loopView(d, follow, cam, t, F, pose, true);
+        let X = 0,
+          V = 0;
+        for (let i = 0; i <= 210; i += 2) {
+          row.push(X);
+          const k = curve(d + i - 7);
+          X += V * 2 + k * 2;
+          V += 2 * k;
         }
-        for (let i = limit - 1; i >= 0; i--) {
-          const p = trackNodes[i];
-          g.lineTo(p.x + j * (v * p.s + p.h), p.y - y2 * p.s);
+        const arc = onArc ? followArc(sLoop, F, behind, heightAtCar) : null;
+        function proj(z, l = 0) {
+          const i = floor(z / 2),
+            v = row[i] + (row[i + 1] - row[i]) * (z / 2 - i);
+          const extra = spread(d + z - 8) * Math.sign(l);
+          if (arc) return arc(z, l + extra, v, cam, base - height(d + z - 8));
+          const depth = max(0.5, z + behind - 8);
+          return {
+            x: W / 2 + ((v + l + extra - cam) * F) / depth,
+            y: 270 + (heightAtCar * behind + (base - height(d + z - 8)) * 430) / depth,
+            s: F / depth,
+            depth,
+          };
         }
-        g.closePath();
-        g.fill();
-      }
-      const night = a === 2,
-        bank = street ? '#192531' : ['#ffdc92', '#fd995c', '#313468'][a],
-        glint = street ? '#a5b7c9' : night ? '#ef54d2' : '#b7f5ff';
-      for (let j of [-1, 1]) {
-        lane(j, 0, 16.5, bank);
-        lane(j, -0.012, 12.15, asphalt);
-      }
-      roadLight(d, trackNodes, lane, cam, a);
-      if (street) {
-        steelRails(d, trackNodes, lane);
-        streetTunnelLight(d, proj, t);
-      } else {
-        dryRoad(trackNodes, lane, a);
-        coastRails(trackNodes, lane, a);
-        reefLight(d, proj, t);
-      }
-      for (let i = 1; i < trackNodes.length; i++) {
-        const p = trackNodes[i - 1],
-          q = trackNodes[i],
-          n = q.n,
-          z = q.z;
-        const mile = n * 2;
-        const fork = gp
-          ? partAt(mile - 1) >= 900 && partAt(mile - 1) < 1200
-          : long && mod(mile - 1, 2000) >= 600 && mod(mile - 1, 2000) < 1000;
-        function bar(j, l, r, c, y = 0, h = 0) {
-          poly(
-            c,
-            p.x + j * (p.h + l * p.s),
-            p.y - y * p.s,
-            p.x + j * (p.h + r * p.s),
-            p.y - h * p.s,
-            q.x + j * (q.h + r * q.s),
-            q.y - h * q.s,
-            q.x + j * (q.h + l * q.s),
-            q.y - y * q.s,
-          );
+        if (street) {
+          skylineEdge(d, proj, t);
+          streetTunnel(d, proj, t);
+        } else {
+          festival(d, proj, t);
+          reefTunnel(d, proj, t);
         }
-        if (z < 98)
+        const asphalt = street
+          ? grad(275, 440, '#425165', '#192535', '#0f1825')
+          : grad(
+              280,
+              430,
+              ...[
+                ['#9caec2', '#68788e', '#535f79', '#424f67'],
+                ['#af7185', '#674963', '#36314c', '#24263e'],
+                ['#7355a6', '#3e3266', '#1e1d48', '#101132'],
+              ][a],
+            );
+        const trackNodes = [];
+        for (let n = floor((d - 5) / 2); n < floor((d + 198) / 2); n++) {
+          const z = n * 2 + 8 - d;
+          if (z <= 2 || z > 206) continue;
+          if (!chase && live && sky && sLoop < 0 && z > 15 - sLoop) break;
+          if (arc && sLoop < 136 && z > 55 - min(0, sLoop)) break;
+          if ((z > (detail ? 54 : 32) && n % 2) || (z > (detail ? 108 : 78) && n % 4)) continue;
+          const p = proj(z);
+          trackNodes.push({ s: p.s, x: p.x, y: p.y, n, h: spread(n * 2) * p.s, z, depth: p.depth || z });
+          if (arc && p.y < -155) break;
+        }
+        function lane(j, u, v, c, y1 = 0, y2 = 0, limit = trackNodes.length) {
+          g.fillStyle = c;
+          g.beginPath();
+          for (let i = 0; i < limit; i++) {
+            const p = trackNodes[i];
+            const x = p.x + j * (u * p.s + p.h),
+              y = p.y - y1 * p.s;
+            if (i === 0) g.moveTo(x, y);
+            else g.lineTo(x, y);
+          }
+          for (let i = limit - 1; i >= 0; i--) {
+            const p = trackNodes[i];
+            g.lineTo(p.x + j * (v * p.s + p.h), p.y - y2 * p.s);
+          }
+          g.closePath();
+          g.fill();
+        }
+        const night = a === 2,
+          bank = street ? '#192531' : ['#ffdc92', '#fd995c', '#313468'][a],
+          glint = street ? '#a5b7c9' : night ? '#ef54d2' : '#b7f5ff';
+        for (let j of [-1, 1]) {
+          lane(j, 0, 16.5, bank);
+          lane(j, -0.012, 12.15, asphalt);
+        }
+        roadLight(d, trackNodes, lane, cam, a);
+        if (street) {
+          steelRails(d, trackNodes, lane);
+          streetTunnelLight(d, proj, t);
+        } else {
+          dryRoad(trackNodes, lane, a);
+          coastRails(trackNodes, lane, a);
+          reefLight(d, proj, t);
+        }
+        for (let i = 1; i < trackNodes.length; i++) {
+          const p = trackNodes[i - 1],
+            q = trackNodes[i],
+            n = q.n,
+            z = q.z;
+          const mile = n * 2;
+          const fork = gp
+            ? partAt(mile - 1) >= 900 && partAt(mile - 1) < 1200
+            : long && mod(mile - 1, 2000) >= 600 && mod(mile - 1, 2000) < 1000;
+          function bar(j, l, r, c, y = 0, h = 0) {
+            poly(
+              c,
+              p.x + j * (p.h + l * p.s),
+              p.y - y * p.s,
+              p.x + j * (p.h + r * p.s),
+              p.y - h * p.s,
+              q.x + j * (q.h + r * q.s),
+              q.y - h * q.s,
+              q.x + j * (q.h + l * q.s),
+              q.y - y * q.s,
+            );
+          }
+          if (z < 98)
+            for (const j of [-1, 1]) {
+              if (fork) {
+                const tone = side(mile) === j ? '#ba8aff' : '#10ffdb';
+                bar(j, 0, 0.32, tone);
+                bar(j, 0.32, 0.85, side(mile) === j ? '#ba8aff55' : '#10ffdb55');
+              } else if (mod(n, 6) < 2) {
+                bar(j, 3.44, 3.62, street ? '#f9f5dfbc' : '#bfdbeaaf');
+                if (detail && z < 56) bar(j, 3.44, 3.48, '#ffffffb3');
+              }
+              if (street && z < 54 && detail) {
+                if (mod(n, 9) === 1) bar(j, 0, 10.5, '#15223218');
+                if (mod(n, 9) === 0) bar(j, 0, 10.5, '#040d221d');
+              }
+            }
+        }
+        if (live && S.sport && carGT && detail && effects) tireMarks(follow, proj);
+        if (chase && sLoop > -56 && sLoop < 203) {
+          g.save();
+          g.globalAlpha = ease(min(sLoop + 56, 203 - sLoop) / 24);
+          arcLights(d, trackNodes, lane);
+          g.restore();
+        } else if (live) lightRun(follow, d, proj, a);
+        if (gp) {
+          for (const mark of obstacles(d)) {
+            const z = mark + 8 - partAt(d);
+            if (z >= 4 && z < 168) obj.push([z, 'crab', crabLane(d, mark, S.t), mark]);
+          }
+        }
+        if (sky) {
+          springboard(d, proj);
+          const target = sectorAt(d) * sectorSize() + 257;
+          const z = target + 8 - d;
+          if (z > 4 && z < 190) obj.push([z, 'gold', skyRingAt(target)]);
+        }
+        for (let n = Math.ceil((d - 4) / 18); n * 18 - d < 175; n++) {
+          const z = n * 18 - d + 8;
+          if (
+            (sky && partAt(n * 18) > 315 && partAt(n * 18) < 748) ||
+            (gp && partAt(n * 18) >= 895 && partAt(n * 18) < 1205)
+          )
+            continue;
+          const bend = gp ? curve(n * 18) : 0;
           for (const j of [-1, 1]) {
-            if (fork) {
-              const tone = side(mile) === j ? '#ba8aff' : '#10ffdb';
-              bar(j, 0, 0.32, tone);
-              bar(j, 0.32, 0.85, side(mile) === j ? '#ba8aff55' : '#10ffdb55');
-            } else if (mod(n, 6) < 2) {
-              bar(j, 3.44, 3.62, street ? '#f9f5dfbc' : '#bfdbeaaf');
-              if (detail && z < 56) bar(j, 3.44, 3.48, '#ffffffb3');
+            if (abs(bend) > 0.016 && Math.sign(bend) === -j) obj.push([z, 'bend', j * 13.45, -j]);
+            else obj.push([z, 'tree', j * 13.45, n]);
+          }
+        }
+        for (let n = floor((d - 8) / step) + 1; n * step - d < 195; n++) {
+          const z = n * step - d + 8;
+          if (reserved(n) || onRamp(n)) continue;
+          if (!splitPad(n) && !arch(n) && n % 3 === 1) {
+            for (let j = 0; j < slotsAt.length; j++) {
+              const dx = slotsAt[j];
+              const pull = live && follow.magnet ? ease((42 - z) / 34) : 0;
+              obj.push([z, 'item', dx + (follow.x - dx) * pull, prize(n, j)]);
             }
-            if (street && z < 54 && detail) {
-              if (mod(n, 9) === 1) bar(j, 0, 10.5, '#15223218');
-              if (mod(n, 9) === 0) bar(j, 0, 10.5, '#040d221d');
+          } else if (!splitPad(n)) obj.push([z, 'pad', n]);
+          else {
+            if (splitIndex(n) === 6 || splitIndex(n) === 8) obj.push(bonus(z, n, true));
+            if (splitIndex(n) !== 8) obj.push(bonus(z, n, false));
+          }
+        }
+        if (live) {
+          for (const c of S.c) {
+            if (c.vortex) obj.push([8 + gap(follow, { d: c.vd }), 'vortex', c.vx, c.vortex]);
+            if (c.wave) {
+              const front = min(48, (0.78 - c.wave) * 95);
+              const ahead = gap(follow, c) + front;
+              obj.push([8 + ahead, 'wave', c.path ? c.path * 4.6 : 0, c.wave]);
             }
           }
-      }
-      if (live && S.sport && carGT && detail && effects) tireMarks(follow, proj);
-      if (chase && sLoop > -56 && sLoop < 203) {
-        g.save();
-        g.globalAlpha = ease(min(sLoop + 56, 203 - sLoop) / 24);
-        arcLights(d, trackNodes, lane);
-        g.restore();
-      } else if (live) lightRun(follow, d, proj, a);
-      if (gp) {
-        for (const mark of obstacles(d)) {
-          const z = mark + 8 - partAt(d);
-          if (z >= 4 && z < 168) obj.push([z, 'crab', crabLane(d, mark, S.t), mark]);
-        }
-      }
-      if (sky) {
-        springboard(d, proj);
-        const target = sectorAt(d) * sectorSize() + 257;
-        const z = target + 8 - d;
-        if (z > 4 && z < 190) obj.push([z, 'gold', skyRingAt(target)]);
-      }
-      for (let n = Math.ceil((d - 4) / 18); n * 18 - d < 175; n++) {
-        const z = n * 18 - d + 8;
-        if (
-          (sky && partAt(n * 18) > 315 && partAt(n * 18) < 748) ||
-          (gp && partAt(n * 18) >= 895 && partAt(n * 18) < 1205)
-        )
-          continue;
-        const bend = gp ? curve(n * 18) : 0;
-        for (const j of [-1, 1]) {
-          if (abs(bend) > 0.016 && Math.sign(bend) === -j) obj.push([z, 'bend', j * 13.45, -j]);
-          else obj.push([z, 'tree', j * 13.45, n]);
-        }
-      }
-      for (let n = floor((d - 8) / step) + 1; n * step - d < 195; n++) {
-        const z = n * step - d + 8;
-        if (reserved(n) || onRamp(n)) continue;
-        if (!splitPad(n) && !arch(n) && n % 3 === 1) {
-          for (let j = 0; j < slotsAt.length; j++) {
-            const dx = slotsAt[j];
-            const pull = live && follow.magnet ? ease((42 - z) / 34) : 0;
-            obj.push([z, 'item', dx + (follow.x - dx) * pull, prize(n, j)]);
+          if (personal && !car.w) {
+            const best = replay(S.t + remainder);
+            if (best && best.d > follow.d + 1 && best.d < follow.d + 100)
+              obj.push([8 + best.d - follow.d, best, best.x]);
           }
-        } else if (!splitPad(n)) obj.push([z, 'pad', n]);
-        else {
-          if (splitIndex(n) === 6 || splitIndex(n) === 8) obj.push(bonus(z, n, true));
-          if (splitIndex(n) !== 8) obj.push(bonus(z, n, false));
-        }
-      }
-      if (live) {
-        for (const c of S.c) {
-          if (c.vortex) obj.push([8 + gap(follow, { d: c.vd }), 'vortex', c.vx, c.vortex]);
-          if (c.wave) {
-            const front = min(48, (0.78 - c.wave) * 95);
-            const ahead = gap(follow, c) + front;
-            obj.push([8 + ahead, 'wave', c.path ? c.path * 4.6 : 0, c.wave]);
+          for (const q of S.c)
+            if (!q.w || q.i === follow.i) {
+              const c = q.i === follow.i ? follow : pose(q);
+              obj.push([8 + gap(follow, c), c, c.x]);
+            }
+        } else
+          for (let i = 0; i < min(4, S.c.length, room ? 8 : Number(bots.value) + 1); i++) {
+            const offset = [2.05, 4.5, -1.3, 2.8][i] + 0.75 * sin(t * 0.85 + i);
+            const preview = { ...S.c[i], u: 3 * sin(t + i) };
+            if (!i) {
+              const key = ['', 'b', 'h', 'wave', 'comet', 'magnet', 'phase', 'vortex'][starter];
+              preview[key] = 1;
+              if (starter === 7) obj.push([17, 'vortex', -0.62, 6]);
+              if (starter === 3) obj.push([13 + mod(t, 2) * 10, 'wave', 0, 0.58]);
+            }
+            obj.push([8 + i * 6, preview, offset]);
           }
-        }
-        if (personal && !car.w) {
-          const best = replay(S.t + remainder);
-          if (best && best.d > follow.d + 1 && best.d < follow.d + 100)
-            obj.push([8 + best.d - follow.d, best, best.x]);
-        }
-        for (const q of S.c)
-          if (!q.w || q.i === follow.i) {
-            const c = q.i === follow.i ? follow : pose(q);
-            obj.push([8 + gap(follow, c), c, c.x]);
-          }
-      } else
-        for (let i = 0; i < min(4, S.c.length, room ? 8 : Number(bots.value) + 1); i++) {
-          const offset = [2.05, 4.5, -1.3, 2.8][i] + 0.75 * sin(t * 0.85 + i);
-          const preview = { ...S.c[i], u: 3 * sin(t + i) };
-          if (!i) {
-            const key = ['', 'b', 'h', 'wave', 'comet', 'magnet', 'phase', 'vortex'][starter];
-            preview[key] = 1;
-            if (starter === 7) obj.push([17, 'vortex', -0.62, 6]);
-            if (starter === 3) obj.push([13 + mod(t, 2) * 10, 'wave', 0, 0.58]);
-          }
-          obj.push([8 + i * 6, preview, offset]);
-        }
-      for (const [z, b, l, index] of obj.sort((a, b) => b[0] - a[0])) {
-        if (z < 4 || z > 202 || (arc && z > trackNodes.at(-1).z + 1)) continue;
-        const gateMode = b === 'pad',
-          v = gateMode ? gate(l) : l;
-        const { x, y, s } = proj(z, v);
-        if (typeof b === 'object') {
-          if (b.ghost) {
-            if (z <= 9 || z >= 108) continue;
+        for (const [z, b, l, index] of obj.sort((a, b) => b[0] - a[0])) {
+          if (z < 4 || z > 202 || (arc && z > trackNodes.at(-1).z + 1)) continue;
+          const gateMode = b === 'pad',
+            v = gateMode ? gate(l) : l;
+          const { x, y, s } = proj(z, v);
+          if (typeof b === 'object') {
+            if (b.ghost) {
+              if (z <= 9 || z >= 108) continue;
+              g.save();
+              g.globalAlpha = 0.42 * ease((z - 9) / 5) * ease((108 - z) / 40);
+              kart(b, x, y, s, true, t);
+              if (s > 15) label('BEST', x, y - 2.1 * s, 14, '#9cfff0');
+              g.restore();
+              continue;
+            }
+            const own = live ? b === follow : b.i === 0;
+            if (z < 7.75 && !own) continue;
+            if (live && !own && z < 10 && abs(b.x - follow.x) < 1.35 && abs(b.j - follow.j) < 0.22) continue;
+            if (!own && (x < -2 * s || x > W + 2 * s)) continue;
             g.save();
-            g.globalAlpha = 0.42 * ease((z - 9) / 5) * ease((108 - z) / 40);
-            kart(b, x, y, s, true, t);
-            if (s > 15) label('BEST', x, y - 2.1 * s, 14, '#9cfff0');
+            g.globalAlpha = ease((205 - z) / 50) * (own ? 1 : ease((z - 7.75) / 2.5));
+            kart(b, x, y, s * (close && own ? 0.89 : 1), own, t);
             g.restore();
             continue;
           }
-          const own = live ? b === follow : b.i === 0;
-          if (z < 7.75 && !own) continue;
-          if (live && !own && z < 10 && abs(b.x - follow.x) < 1.35 && abs(b.j - follow.j) < 0.22) continue;
-          if (!own && (x < -2 * s || x > W + 2 * s)) continue;
+          if (b === 'tree' && (x < -s * 5 || x > W + 5 * s || (!detail && z > 112))) continue;
           g.save();
-          g.globalAlpha = ease((205 - z) / 50) * (own ? 1 : ease((z - 7.75) / 2.5));
-          kart(b, x, y, s * (close && own ? 0.89 : 1), own, t);
-          g.restore();
-          continue;
-        }
-        if (b === 'tree' && (x < -s * 5 || x > W + 5 * s || (!detail && z > 112))) continue;
-        g.save();
-        g.globalAlpha = ease(
-          (!detail && b === 'tree' ? 112 - z : 200 - z) / (!detail && b === 'tree' ? 34 : 66),
-        );
-        g.translate(x, y);
-        g.scale(s, s);
-        if (b === 'crab') {
-          g.globalAlpha *= ease((z - 4) / 4);
-          if (street) roadBlock(t, index, s);
-          else reefCrab(t, index, s);
-        } else if (b === 'gold') {
-          g.globalAlpha *= ease((z - 4) / 5);
-          goldRing(t);
-        } else if (b === 'vortex') {
-          whirl(t, index);
-        } else if (b === 'wave') {
-          const r = l ? 5.9 : 11.7;
-          g.globalAlpha *= min(1, index * 4);
-          oval('#247cff66', 0, 0, r, 0.7);
-          for (let i = 0; i < 3; i++) {
-            ring(i === 1 ? '#d2fff8' : '#40e6ff', 0, -0.23 - i * 0.24, r, 0.82 + 0.25 * i, 0.16, PI, PI);
-          }
-        } else if (b === 'item') {
-          g.globalAlpha *= ease((z - 7.8) / 2.85);
-          crystal(index, t, s);
-        } else if (b === 'safe' || b === 'jump') {
-          const safe = b === 'safe',
-            tone = safe ? '#29f9df' : '#ba87ff';
-          if (index === 6) {
-            for (let x of [-3.55, 3.55]) rect(tone, x - 0.09, -5, 0.18, 5);
-            rect('#091632', -3.6, -6, 7.2, 1.35);
-            rect(tone, -3.6, -6.12, 7.2, 0.12);
-            label(safe ? 'SCHILD' : gp ? '−45 M' : 'SPRUNG', 0, -4.96, 1.02, tone);
-          } else {
-            const ramp = index === 7;
-            poly(
-              ramp ? '#7446e7' : '#f2732d',
-              -1.85,
-              0,
-              -1.5,
-              ramp ? -1.2 : -0.47,
-              1.5,
-              ramp ? -1.2 : -0.47,
-              1.85,
-              0,
-            );
-            for (let j of [-1, 1])
-              poly(
-                '#fff8da',
-                j * 0.85 - 0.8,
-                -0.03,
-                j * 0.85,
-                ramp ? -1.05 : -0.44,
-                j * 0.85 + 0.8,
-                -0.03,
-                j * 0.85,
-                -0.28,
-              );
-          }
-        } else if (b === 'bend') {
-          if (street && z > 9) streetBend(index, s);
-          else if (z > 9) {
-            g.scale(index, 1);
-            for (const post of [-1.18, 1.18]) {
-              rect('#0b1435', post - 0.08, -2, 0.18, 2);
-              rect('#a8eaff', post - 0.08, -2, 0.06, 2);
-            }
-            rect('#071731', -1.72, -3.74, 3.44, 2.68);
-            rect(night ? '#49ffff' : '#fff9d4', -1.63, -3.65, 3.26, 2.5);
-            rect(night ? '#141349' : '#221930', -1.52, -3.54, 3.04, 2.28);
-            for (const x of [-1.42, -0.16])
-              poly(
-                night ? '#43ffe3' : '#ffbb16',
-                x,
-                -3.45,
-                x + 0.72,
-                -3.45,
-                x + 1.53,
-                -2.4,
-                x + 0.72,
-                -1.35,
-                x,
-                -1.35,
-                x + 0.78,
-                -2.4,
-              );
-          }
-        } else if (b === 'tree') {
-          if (street) streetSide(Math.sign(l), index, t, s);
-          else landmark(long ? clip(floor((index * 18) / 8000), 0, 2) : a, index, Math.sign(l), t);
-        } else if (arch(l)) {
-          for (let j of [-12.45, 12.45]) rect('#07163b', j - 0.22, -6, 0.44, 6);
-          rect('#061531', -12.7, -6.7, 25.4, 1.6);
-          for (let k = -12; k < 12; k++)
-            if (abs(k + 0.5) > 4) rect('#fff', k, -6.65 + mod(k, 2) * 0.75, 1, 0.75);
-          label(
-            gp && mod(l, 40) === 20
-              ? street
-                ? 'HAFENTUNNEL'
-                : 'KORALLENRIFF'
-              : gp
-                ? 'STURMKAP GP'
-                : sky && mod(l, 24) === 12
-                  ? 'SKYLOOP'
-                  : long && l > 0 && l < 240
-                    ? l / 10 + ' KM'
-                    : 'COAST RUSH',
-            0,
-            -5.49,
-            1.04,
-            '#ffd24d',
+          g.globalAlpha = ease(
+            (!detail && b === 'tree' ? 112 - z : 200 - z) / (!detail && b === 'tree' ? 34 : 66),
           );
-          rect('white', -10.5, 0, 21, 0.14);
-        } else {
-          rect(l % 3 ? '#f96c21' : '#8d46ff', -2.12, -0.6, 4.24, 0.65);
-          for (let j of [-1, 1]) poly('#fff3cb', j - 1, -0.06, j, -0.55, j + 1, -0.06, j, -0.27);
-          if (l % 3 === 0) rect('#c994ff', -2.1, -0.86, 4.2, 0.24);
+          g.translate(x, y);
+          g.scale(s, s);
+          if (b === 'crab') {
+            g.globalAlpha *= ease((z - 4) / 4);
+            if (street) roadBlock(t, index, s);
+            else reefCrab(t, index, s);
+          } else if (b === 'gold') {
+            g.globalAlpha *= ease((z - 4) / 5);
+            goldRing(t);
+          } else if (b === 'vortex') {
+            whirl(t, index);
+          } else if (b === 'wave') {
+            const r = l ? 5.9 : 11.7;
+            g.globalAlpha *= min(1, index * 4);
+            oval('#247cff66', 0, 0, r, 0.7);
+            for (let i = 0; i < 3; i++) {
+              ring(i === 1 ? '#d2fff8' : '#40e6ff', 0, -0.23 - i * 0.24, r, 0.82 + 0.25 * i, 0.16, PI, PI);
+            }
+          } else if (b === 'item') {
+            g.globalAlpha *= ease((z - 7.8) / 2.85);
+            crystal(index, t, s);
+          } else if (b === 'safe' || b === 'jump') {
+            const safe = b === 'safe',
+              tone = safe ? '#29f9df' : '#ba87ff';
+            if (index === 6) {
+              for (let x of [-3.55, 3.55]) rect(tone, x - 0.09, -5, 0.18, 5);
+              rect('#091632', -3.6, -6, 7.2, 1.35);
+              rect(tone, -3.6, -6.12, 7.2, 0.12);
+              label(safe ? 'SCHILD' : gp ? '−45 M' : 'SPRUNG', 0, -4.96, 1.02, tone);
+            } else {
+              const ramp = index === 7;
+              poly(
+                ramp ? '#7446e7' : '#f2732d',
+                -1.85,
+                0,
+                -1.5,
+                ramp ? -1.2 : -0.47,
+                1.5,
+                ramp ? -1.2 : -0.47,
+                1.85,
+                0,
+              );
+              for (let j of [-1, 1])
+                poly(
+                  '#fff8da',
+                  j * 0.85 - 0.8,
+                  -0.03,
+                  j * 0.85,
+                  ramp ? -1.05 : -0.44,
+                  j * 0.85 + 0.8,
+                  -0.03,
+                  j * 0.85,
+                  -0.28,
+                );
+            }
+          } else if (b === 'bend') {
+            if (street && z > 9) streetBend(index, s);
+            else if (z > 9) {
+              g.scale(index, 1);
+              for (const post of [-1.18, 1.18]) {
+                rect('#0b1435', post - 0.08, -2, 0.18, 2);
+                rect('#a8eaff', post - 0.08, -2, 0.06, 2);
+              }
+              rect('#071731', -1.72, -3.74, 3.44, 2.68);
+              rect(night ? '#49ffff' : '#fff9d4', -1.63, -3.65, 3.26, 2.5);
+              rect(night ? '#141349' : '#221930', -1.52, -3.54, 3.04, 2.28);
+              for (const x of [-1.42, -0.16])
+                poly(
+                  night ? '#43ffe3' : '#ffbb16',
+                  x,
+                  -3.45,
+                  x + 0.72,
+                  -3.45,
+                  x + 1.53,
+                  -2.4,
+                  x + 0.72,
+                  -1.35,
+                  x,
+                  -1.35,
+                  x + 0.78,
+                  -2.4,
+                );
+            }
+          } else if (b === 'tree') {
+            if (street) streetSide(Math.sign(l), index, t, s);
+            else landmark(long ? clip(floor((index * 18) / 8000), 0, 2) : a, index, Math.sign(l), t);
+          } else if (arch(l)) {
+            for (let j of [-12.45, 12.45]) rect('#07163b', j - 0.22, -6, 0.44, 6);
+            rect('#061531', -12.7, -6.7, 25.4, 1.6);
+            for (let k = -12; k < 12; k++)
+              if (abs(k + 0.5) > 4) rect('#fff', k, -6.65 + mod(k, 2) * 0.75, 1, 0.75);
+            label(
+              gp && mod(l, 40) === 20
+                ? street
+                  ? 'HAFENTUNNEL'
+                  : 'KORALLENRIFF'
+                : gp
+                  ? 'STURMKAP GP'
+                  : sky && mod(l, 24) === 12
+                    ? 'SKYLOOP'
+                    : long && l > 0 && l < 240
+                      ? l / 10 + ' KM'
+                      : 'COAST RUSH',
+              0,
+              -5.49,
+              1.04,
+              '#ffd24d',
+            );
+            rect('white', -10.5, 0, 21, 0.14);
+          } else {
+            rect(l % 3 ? '#f96c21' : '#8d46ff', -2.12, -0.6, 4.24, 0.65);
+            for (let j of [-1, 1]) poly('#fff3cb', j - 1, -0.06, j, -0.55, j + 1, -0.06, j, -0.27);
+            if (l % 3 === 0) rect('#c994ff', -2.1, -0.86, 4.2, 0.24);
+          }
+          g.restore();
         }
-        g.restore();
       }
     }
     g.restore();
-    optics(a, d, cam);
+    if (!spatial) optics(a, d, cam);
     if (street) drizzle(t, car);
     if (!live) {
       if (!careerFX(t)) finishFX(t);
@@ -9267,7 +11856,9 @@ void main(){
             : advice
               ? advice
               : car.flash || car.pro
-                ? 'PERFEKT!'
+                ? spatial && effects && car.pro && car.j && airtime(car) > 1
+                  ? '360° PERFEKT!'
+                  : 'PERFEKT!'
                 : car.f
                   ? 'TRICK!'
                   : car.j
@@ -9452,7 +12043,6 @@ void main(){
   const zoneColor = (v) => (v >= 24 ? '#ff796d' : v >= 10 ? '#ffb563' : v > 0 ? '#ffe689' : '#6be4d9');
   let inspectionYaw = 0,
     cleanView = false,
-    inspectDrag,
     rotateFrame = 0,
     stillDriver;
   // Der kleine Wagen in der Anzeige und die Ansicht ohne WebGL verwenden
@@ -9508,25 +12098,30 @@ void main(){
     ctx.clearRect(0, 0, 960, 458);
     let image = null;
     const renderer = driver || stillDriver;
-    if (carGT && renderer && $('gfx').selectedIndex !== 1) {
+    if (renderer) {
       try {
-        image = renderer.draw(
-          inspectionYaw, 0, 0, 0, car.d, colors[car.i], false, 0, cleanView ? null : car, true,
-        );
-      } catch {}
+        image = galleryModel(renderer, car);
+      } catch (error) {
+        console.warn('Fahrzeugansicht', error);
+      }
     }
     if (image) {
-      const half = 230 + 230 * abs(sin(inspectionYaw));
+      const lift = sin(inspectElevation);
+      const half =
+        ((carGT ? 220 : 178) * (1 + 0.64 * abs(sin(inspectionYaw)))) / (1 + lift * 0.65) / inspectScale;
       ctx.save();
-      ctx.translate(480, 369);
-      ctx.scale(half, 53);
+      ctx.translate(
+        480,
+        229 + ((carGT ? 115 : 141) * cos(inspectElevation)) / (1 + lift * 0.74) / inspectScale,
+      );
+      ctx.scale(half, (50 + lift * (carGT ? 136 : 80)) / inspectScale);
       const shade = ctx.createRadialGradient(0, 0, 0.1, 0, 0, 1.1);
       shade.addColorStop(0, '#000613f5');
       shade.addColorStop(1, '#020b1a00');
       ctx.fillStyle = shade;
       ctx.fillRect(-1.1, -1.1, 2.2, 2.2);
       ctx.restore();
-      ctx.drawImage(image, 0, -57);
+      ctx.drawImage(image, 0, 0);
     } else {
       inspectSprite(ctx, car);
     }
@@ -9535,8 +12130,15 @@ void main(){
       'aria-label',
       image ? 'Auto drehen mit Ziehen oder Pfeiltasten' : 'Schadenszonen von oben',
     );
-    put('inspectHint', image ? 'Ziehen zum Drehen · 360°' : 'Draufsicht · Front oben');
-    compare.hidden = !car.damage;
+    put('inspectHint', image ? '360° · Ziehen und zoomen' : 'Draufsicht · Front oben');
+    compare.hidden = showroom || !car.damage;
+    if (showroom)
+      put(
+        'inspectNote',
+        image
+          ? 'Mit Maus oder Finger drehen. Mausrad oder zwei Finger zum Zoomen.'
+          : 'Klassische Ansicht · Für die 3D-Ansicht brauchst du WebGL 2.',
+      );
     compare.setAttribute('aria-pressed', String(cleanView));
     put('inspectCompare', cleanView ? 'Mit Schaden' : 'Intakt ansehen');
   }
@@ -9571,6 +12173,8 @@ void main(){
         : panelNames[i] + ' · Intakt.',
     );
     inspectionYaw = panelViews[i];
+    inspectElevation = 0.24;
+    inspectScale = 1;
     drawInspection();
   }
   function selectBody() {
@@ -9600,23 +12204,29 @@ void main(){
       b.title = panelNames[i] + ' · ' + (v ? Math.ceil(v) + ' Schadenspunkte' : 'intakt');
       b.setAttribute('aria-label', b.title);
     }
-    selectPanel(worst);
+    selectPanel(showroom ? 0 : worst);
   }
   function checkBody() {
-    const show = live && S.pause && !bench && (!!crashTrial || S.c.some((c) => c.damage));
+    const show = showroom || (live && S.pause && !bench && (!!crashTrial || S.c.some((c) => c.damage)));
     if (show === !inspection.hidden) return;
     inspection.hidden = !show;
     $('race').classList.toggle('inspecting', !!show);
-    inspectDrag = null;
+    modelPointers.clear();
     if (!show) return;
     inspection.scrollTop = 0;
     put(
       'inspectTitle',
-      crashTrial ? 'CRASHTEST  /  ' + exercise.value.toUpperCase() : 'PAUSE  /  SCHADENSANALYSE',
+      showroom
+        ? '360°  /  FAHRZEUG'
+        : crashTrial
+          ? 'CRASHTEST  /  ' + exercise.value.toUpperCase()
+          : 'PAUSE  /  SCHADENSANALYSE',
     );
-    $('inspectResume').hidden = !!me || !!crashTrial?.over;
+    inspector.hidden = showroom;
+    inspection.querySelector('.pit-total').hidden = showroom;
+    $('inspectResume').hidden = showroom || !!me || !!crashTrial?.over;
     $('inspectRetry').hidden = $('inspectNext').hidden = !crashTrial;
-    put('inspectExit', peer ? 'Raum verlassen' : 'Hauptmenü');
+    put('inspectExit', showroom ? 'Zurück' : peer ? 'Raum verlassen' : 'Hauptmenü');
     inspector.replaceChildren(
       ...S.c.map(
         (c, i) =>
@@ -9629,14 +12239,15 @@ void main(){
     inspector.value = String(me);
     inspector.disabled = S.c.length === 1;
     selectBody();
-    // Auch bei automatischer Grafik ohne GPU reicht für die Pause ein
-    // einzelnes Standbild. Ein schwaches Gerät muss es nicht laufend zeichnen.
-    if (!driver && !stillDriver && carGT && $('gfx').selectedIndex === 0) {
+    if (showroom) put('inspectHit', carGT ? '808 GT' : 'Fennec');
+    if (!driver && !stillDriver && (showroom || $('gfx').selectedIndex !== 1)) {
+      const id = driverRequest;
       Promise.resolve()
-        .then(loadDriverMesh)
-        .then((data) => {
-          if (inspection.hidden || driver || stillDriver) return;
+        .then(() => Promise.all([loadDriverMesh(), carGT ? null : kartBuffer || loadDriverMesh(true)]))
+        .then(([data, kart]) => {
+          if (inspection.hidden || driver || stillDriver || id !== driverRequest) return;
           stillDriver = makeDriverGL(data, false);
+          kartBuffer = kart;
           drawInspection();
         })
         .catch(() => {});
@@ -9648,21 +12259,118 @@ void main(){
     zone.onclick = () => selectPanel(i);
     zoneList.append(zone);
   }
+  // Dieselbe Karosserie und dieselben Dellen wie im Rennen. Im Stand
+  // genügt ein Bild pro Eingabe, auch bei langsamer Grafik.
+  let showroom = false,
+    inspectElevation = 0.24,
+    inspectScale = 1,
+    garageKart = null;
+  const modelPointers = new Map();
+  function galleryModel(renderer, car) {
+    const { gl, canvas } = renderer;
+    if (gl.isContextLost() || (!carGT && !kartBuffer)) return null;
+    if (canvas.width !== 960) canvas.width = 960;
+    if (canvas.height !== 458) canvas.height = 458;
+    gl.viewport(0, 0, 960, 458);
+    gl.clearColor(0, 0, 0, 0);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const z = carGT ? 0.71 : 0.97;
+    const r = (carGT ? 7.85 : 6.85) * inspectScale;
+    const lift = sin(inspectElevation),
+      radius = cos(inspectElevation) * r;
+    const eye = [radius * sin(inspectionYaw), -radius * cos(inspectionYaw), z + lift * r];
+    const vf = (carGT ? 0.182 : 0.204) + lift * (carGT ? 0.195 : 0.09);
+    const view = orbitProject(eye, [0, 0, z], [0, 0, 1], (vf * 960) / 458, vf);
+    const frame = { p: [0, 0, 0], r: [1, 0, 0], f: [0, 1, 0], u: [0, 0, 1] };
+    const data = cleanView ? { i: car.i, d: car.d } : car;
+    const vehicle = { c: { ...data, k: 0, v: 0, phase: 0 }, frame, steer: 0, suspension: [0, 0, 0] };
+    if (!carGT && !orbitScene?.kart && !garageKart) garageKart = makeOrbitKart(gl, kartBuffer);
+    orbitDriverDraw(
+      { renderer, kart: orbitScene?.kart || garageKart },
+      vehicle,
+      { ...view, fog: [0.59, 0.78, 1] },
+      0,
+    );
+    return canvas;
+  }
+  $('look360').onclick = () => {
+    if (live || peer) return;
+    showroom = true;
+    $('menu').inert = true;
+    checkBody();
+    $('inspectExit').focus({ preventScroll: true });
+  };
+  function closeGallery() {
+    showroom = false;
+    $('menu').inert = false;
+    checkBody();
+    $('look360').focus({ preventScroll: true });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (showroom && e.code === 'Escape') closeGallery();
+  });
+  function inspectSpan() {
+    const [a, b] = modelPointers.values();
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  }
   model.onpointerdown = (e) => {
-    if (model.tabIndex < 0) return;
+    if (model.tabIndex < 0 || modelPointers.size >= 2 || e.button !== 0) return;
     model.setPointerCapture(e.pointerId);
-    inspectDrag = { id: e.pointerId, x: e.clientX, yaw: inspectionYaw };
+    modelPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   };
   model.onpointermove = (e) => {
-    if (inspectDrag?.id === e.pointerId)
-      turnInspection(inspectDrag.yaw + ((e.clientX - inspectDrag.x) * TAU) / model.clientWidth);
-  };
-  model.onlostpointercapture = () => (inspectDrag = null);
-  model.onkeydown = (e) => {
-    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
-      e.preventDefault();
-      turnInspection(inspectionYaw + (e.code === 'ArrowLeft' ? -0.14 : 0.14));
+    const p = modelPointers.get(e.pointerId);
+    if (!p) return;
+    const span = inspectSpan();
+    if (!span) {
+      inspectionYaw += ((e.clientX - p.x) * TAU) / model.clientWidth;
+      inspectElevation = clip(inspectElevation + ((p.y - e.clientY) * 1.55) / model.clientHeight, 0.04, 1.44);
     }
+    p.x = e.clientX;
+    p.y = e.clientY;
+    if (span > 1) inspectScale = clip((inspectScale * span) / max(1, inspectSpan()), 0.66, 1.4);
+    turnInspection(inspectionYaw);
+  };
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    model.addEventListener(event, (e) => modelPointers.delete(e.pointerId));
+  model.addEventListener(
+    'wheel',
+    (e) => {
+      if (model.tabIndex < 0) return;
+      e.preventDefault();
+      inspectScale = clip(inspectScale + clip(e.deltaY * 0.001, -0.14, 0.14), 0.66, 1.4);
+      turnInspection(inspectionYaw);
+    },
+    { passive: false },
+  );
+  model.onkeydown = (e) => {
+    if (model.tabIndex < 0) return;
+    switch (e.code) {
+      case 'ArrowLeft':
+        inspectionYaw -= 0.14;
+        break;
+      case 'ArrowRight':
+        inspectionYaw += 0.14;
+        break;
+      case 'ArrowUp':
+        inspectElevation = min(1.44, inspectElevation + 0.08);
+        break;
+      case 'ArrowDown':
+        inspectElevation = max(0.04, inspectElevation - 0.08);
+        break;
+      case 'Minus':
+        inspectScale = min(1.4, inspectScale + 0.06);
+        break;
+      case 'Equal':
+        inspectScale = max(0.66, inspectScale - 0.06);
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+    turnInspection(inspectionYaw);
   };
   compare.onclick = () => {
     cleanView = !cleanView;
@@ -9670,7 +12378,7 @@ void main(){
   };
   inspector.onchange = selectBody;
   $('inspectResume').onclick = () => $('pause').click();
-  $('inspectExit').onclick = () => exit();
+  $('inspectExit').onclick = () => (showroom ? closeGallery() : exit());
   $('inspectRetry').onclick = $('crashStart').onclick = crashStart;
   $('inspectNext').onclick = () => {
     exercise.selectedIndex = (exercise.selectedIndex + 1) % exercise.options.length;
@@ -9759,6 +12467,7 @@ void main(){
     stick.firstElementChild.style.left = '';
   }
   function reset() {
+    clearOrbit();
     tapTime = -1;
     tapKey = 0;
     shift = pendingAxis = false;
@@ -9925,6 +12634,7 @@ void main(){
     } catch {
       return;
     }
+    if (live && !bench) orbitPad(device);
     pad.rumble = device?.vibrationActuator;
     if (pad.connected !== !!device) {
       pad.connected = !!device;
@@ -10008,7 +12718,22 @@ void main(){
     closeDeck(false);
     preview = false;
     live = on;
+    resetOrbit(true);
+    $('orbitHint').hidden = true;
     if (on) {
+      if (
+        !bench &&
+        !orbitEnabled() &&
+        !orbitLoading &&
+        orbitChoice.value !== 'flat' &&
+        $('gfx').selectedIndex !== 1
+      ) {
+        orbitNotice(
+          orbitChoice.value === 'auto'
+            ? 'Klassische Kamera · 360° einschalten mit C oder 360°'
+            : 'Klassische Kamera · WebGL 2 nicht verfügbar',
+        );
+      }
       motion.id = -1;
       motion.pass = motion.celebration = 0;
     }
@@ -11017,6 +13742,7 @@ void main(){
         skyline: $('skyline').src,
         gtHero: $('gtHero').src,
         mesh: $('gtMesh').textContent,
+        kartMesh: $('orbitKartMesh').textContent,
         solar: $('songData0').textContent,
         midnight: $('songData1').textContent,
         peer: $('filePeer').textContent,
@@ -11071,6 +13797,7 @@ void main(){
       (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Enter')
     )
       return;
+    if (inspection.hidden && cameraKey(e, down)) return;
     if (e.code === 'KeyM' && down && !e.repeat) {
       toggleSound();
       return;
@@ -12977,7 +15704,7 @@ void main(){
     motionSounds();
     adapt(raw);
     // Im Menü und bei Pause weniger häufig zeichnen, die Eingaben bleiben aktiv.
-    if ((live && !S.pause) || t - paintTime >= (live ? 0.12 : 0.031)) {
+    if (inspection.hidden && ((live && !S.pause) || t - paintTime >= (live ? 0.12 : 0.031))) {
       paint();
       paintTime = t;
     }
