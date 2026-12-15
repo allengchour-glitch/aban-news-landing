@@ -752,7 +752,10 @@ var _rrMax=Math.min(devicePixelRatio,_mobil?(_sparStufe>1?1.0:1.35):1.6);
 /* 📱 Runde 107 (User: „auflösung sieht nicht so toll aus"): auf dem Handy nie unter Pixelratio 1. Die Regelung fiel bis
    auf 0,675 — ein 844 px breiter Schirm zeichnete dann 570 px und streckte sie: matschig. Auf dem Telefon bremsen die
    Zeichenaufrufe und das JavaScript (Runde 106), nicht die Bildpunkte; unter 1 kauft man fast nichts und sieht alles. */
-var _rrBoden=_mobil?Math.min(_rrMax,1):0;
+/* 🖥️ Auch am Rechner ein Boden (User 15.12.: „warum so pixelig?"). GEMESSEN mit th-schaerfe: ohne Boden fiel die Regelung
+   bei schwacher Grafik auf 0,5 — ein 900 px breites Fenster zeichnete 450 px und streckte sie (Treppenkanten, matschige
+   Schrift auf Modellen). Bis rund 2,6 Mio. Bildpunkte (etwa 2200x1200) nie unter 1, darueber nie unter 0,8. */
+var _rrBoden=_mobil?Math.min(_rrMax,1):Math.min(_rrMax,(innerWidth*innerHeight>2.6e6)?0.8:1);
 var _rrStufen=[_rrMax,_rrMax*0.8,_rrMax*0.62,_rrMax*0.5].map(function(v){return Math.max(v,_rrBoden);})
   .filter(function(v,i,a){return i===0||v<a[i-1]-1e-6;}), _rrIdx=0;
 renderer.setPixelRatio(_rrMax);renderer.setSize(W,H);
@@ -19252,6 +19255,26 @@ function kursSlot(k,slot){var off=slot===0?3.2:(slot===1?-3.2:0),y=k.start.yaw;r
    bis th50_gt.glb da ist; dann wird sie ausgeblendet und der GT haengt in derselben Gruppe (Position,
    Drehung, Kollision und Fahrphysik bleiben unberuehrt). Lack glaenzend in der Klassenfarbe: autoFarbe
    findet ihn ueber denselben Farbvergleich wie bisher. Bug (Scheinwerfer) zeigt nach +z wie die Kiste. */
+/* Weiche Normalen mit Knickwinkel: Flaechen, die weniger als `grad` gegeneinander stehen, teilen sich die Normale
+   (runde Karosserie), schaerfere Kanten bleiben Kanten (Fensterrahmen, Schweller). Gibt eine NEUE Geometrie zurueck. */
+function glattNormalen(geo,grad){
+  var g=geo.index?geo.toNonIndexed():geo.clone(),p=g.attributes.position,n=p.count,cosG=Math.cos(grad*Math.PI/180);
+  var fn=new Float32Array(n*3),alt=g.attributes.normal||null,a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),karte={},i,k;
+  for(i=0;i<n;i+=3){a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1);c.fromBufferAttribute(p,i+2);
+    b.sub(a);c.sub(a);b.cross(c);   /* Laenge = doppelte Flaeche: grosse Flaechen zaehlen mehr */
+    /* Seite aus den Normalen der Datei: gespiegelte Haelften haben umgekehrte Wicklung, die reine Kreuzprodukt-
+       Normale zeigte dort nach innen (erste Fassung: halbes Auto schwarz, am Bild gesehen). */
+    if(alt){c.set(alt.getX(i)+alt.getX(i+1)+alt.getX(i+2),alt.getY(i)+alt.getY(i+1)+alt.getY(i+2),alt.getZ(i)+alt.getZ(i+1)+alt.getZ(i+2));if(b.dot(c)<0)b.negate();}
+    for(k=0;k<3;k++){fn[(i+k)*3]=b.x;fn[(i+k)*3+1]=b.y;fn[(i+k)*3+2]=b.z;
+      var key=Math.round(p.getX(i+k)*2000)+"_"+Math.round(p.getY(i+k)*2000)+"_"+Math.round(p.getZ(i+k)*2000);
+      (karte[key]||(karte[key]=[])).push(i+k);}}
+  var aus=new Float32Array(n*3),e=new THREE.Vector3(),f=new THREE.Vector3(),s=new THREE.Vector3();
+  for(var key2 in karte){var L=karte[key2];
+    for(i=0;i<L.length;i++){e.set(fn[L[i]*3],fn[L[i]*3+1],fn[L[i]*3+2]);var le=e.length();s.set(0,0,0);
+      for(k=0;k<L.length;k++){f.set(fn[L[k]*3],fn[L[k]*3+1],fn[L[k]*3+2]);var lf=f.length();
+        if(le>0&&lf>0&&e.dot(f)/(le*lf)>=cosG)s.add(f);}
+      if(s.lengthSq()===0)s.copy(e);s.normalize();aus[L[i]*3]=s.x;aus[L[i]*3+1]=s.y;aus[L[i]*3+2]=s.z;}}
+  g.setAttribute("normal",new THREE.BufferAttribute(aus,3));return g;}
 function leihModell(rec){if(!rec||!rec.mesh||rec._modell||typeof ladeWagen!=="function")return;
   ladeWagen("th50_gt.glb",function(tpl){if(!tpl||rec._modell)return;
     var m=tpl.clone(true),lack=null,kopf=new THREE.Box3(),hatKopf=false;
@@ -19259,7 +19282,8 @@ function leihModell(rec){if(!rec||!rec.mesh||rec._modell||typeof ladeWagen!=="fu
       var nm=n.material.name||"";
       if(/lack/i.test(nm)){if(!lack){lack=n.material.clone();lack.name="LeihLack";lack.color.setHex(rec._fHex).convertSRGBToLinear();rec._lack=lack;
           if("metalness" in lack){lack.metalness=0.18;lack.roughness=0.28;lack.envMapIntensity=0.55;}}
-        n.material=lack;}
+        n.material=lack;lack.flatShading=false;
+        if(n.geometry&&n.geometry.attributes.position&&!n.geometry._leihGlatt){n.geometry=glattNormalen(n.geometry,38);n.geometry._leihGlatt=true;}}
       else if(/licht/i.test(nm)){if(!n.material._leih){n.material=n.material.clone();n.material._leih=true;
           if(n.material.emissive)n.material.emissiveIntensity=1.6;}
         if(/vorn/i.test(nm)){kopf.expandByObject(n);hatKopf=true;}}});
