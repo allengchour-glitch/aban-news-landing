@@ -54,3 +54,20 @@ Shopify 94368563585, luxestyle.ch, CHF und Metricool 6227837, Europe/Zurich mit 
 ### Nächste Kontrolle
 
 #1059 und #1061 bei neuen Versandbelegen abgleichen. Bei der Gesichtspflege erst die Ausführung belegen und Werbebilder prüfen. Einträge für die zwei geänderten Varianten beim nächsten gezielten Google-Abgleich separat nachlesen. Der Vergleich vom 08.–14.12. mit 16.–22.12. bleibt je URL und Quelle bis zu vollständigen Daten offen.
+
+## R469 · 15.12.2026 · Abend Zürich
+
+- **[Kaufwege](kaufwege-1512-r469/kaufweg.md)** · 46 fehlende französische Felder für Kopfmassagegerät, Langarmshirt und Luftreiniger ergänzt. Vier Bio-Kurzlinks, 22 mobile Ansichten und 15 Varianten über die öffentlichen Produktdaten in beiden Sprachen kontrolliert. Kopfmassagegerät im Regal von fehlend auf Platz 1, 57 auf 58 Produkte. Das TikTok-Profil lieferte kein bestätigtes Linkziel. Bei geteilten Variantenlinks kann das allgemeine Foto erscheinen.
+- **[Metricool](kaufwege-1512-r469/kalender.md)** · Seit R468 haben bestehende Abläufe das Shirt auf Pinterest um 17.36 Uhr und das Massagegerät auf TikTok um 18.05 Uhr veröffentlicht. Heute sieben Auslieferungen, YouTube und Threads offen. Vom 16. bis 22.12. alle sechs Kanäle ohne bestätigte Termine. Keine eigene Veröffentlichung.
+- **[SEO-LUFT](kaufwege-1512-r469/seo.md)** · Ein Haushaltsgerät unter fünf Zielen. Sein FR-Kaufweg ist jetzt übersetzt. Die Artikelüberschrift «Testsieger 2024» ist für dieses Gerät unbelegt. Titelbild abweichend. Keine Artikeländerung.
+- **[Cascade](kaufwege-1512-r469/cascade.md)** · Der Entwurf «Siehst du den Ring?» bleibt der einzige Einstieg im geplanten Vergleich. Eine neue Drehhilfe prüft vor der Aufnahme, ob der Schmuck in beiden Einstellungen zwischen die Texte passt. Originale A/B/C und Rechte fehlen. Keine Master-MP4.
+- **Versand** · #1059 weiter UNFULFILLED, eine Packung à zehn, letzte Fortura-Nachricht 10.12. zur Störung. #1061 FULFILLED, letzter CJPacket-Scan am 14.12. um 16.39 Uhr «Returned to Original depot» in Shanghai. Kein Termin. Automatische CJ-Meldung von 18.41 Uhr bittet um Antwort, Bezug unbekannt. Keine neue BFS-Antwort oder neue Bildrechte für CJYD1999610. Keine Nachricht oder Bestellung ausgelöst.
+- **[Verkaufsaktion zur Freigabe](kaufwege-1512-r469/pin.md)** · Künftige Pinterest-Preise bei unterschiedlichen Varianten mit «ab» anzeigen und vor Planung prüfen, ob eine Ausführung zum Einstiegspreis kaufbar ist. 52 Preis- und 70 Reservierungsprüfungen lokal bestanden, zusätzliche Shopify-Leseprobe gelungen. Der aktuelle Pin bleibt unverändert. Keine Installation oder Aktivierung.
+
+### Nächste drei Schritte
+
+1. Im CJ-Supportportal die offene Meldung intern zuordnen. #1059 und #1061 getrennt mit neuen Versandnachweisen abgleichen.
+2. Beim nächsten Google-Tagesabruf die FR-Angebote mit eindeutig zugeordneten Ressourcen prüfen. Den Preisabstand beim Shirt vor jeder weiteren Verwendung neu lesen. Der heutige Pin zeigt Beige, das Produkt öffnet mit Weiss.
+3. Cascade bei Materialeingang mit der Schnittliste prüfen. Die offenen Termine ausschliesslich mit freigegebenen Originalen und verlässlichem Kanalbeleg schliessen.
+
+Tagesberichte und Kaufziel aus R467 übernommen. Keine zusätzliche Bestellabfrage für das erreichte Ziel. Keine Anzeigen-, DNS-, Flow-, Feed-, Theme- oder Budgetänderung.
