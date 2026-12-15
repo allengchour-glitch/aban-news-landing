@@ -81,3 +81,9 @@ Tagesberichte und Kaufziel aus R467 übernommen. Keine zusätzliche Bestellabfra
 [Schmuck im Hochformat](kaufwege-1512-r469/cascade-studio.md#schmuck-im-hochformat) · Drei weitere Pinterest-Vorschauen gesichtet und den Bildrand an zwei Originalfotos geprüft. Der Befund betrifft den lokalen Zuschnitt. Keine neue Tagesauswertung.
 
 Offen bleiben Originale und Rechte. Als Nächstes beim Materialeingang die genaue Modellzuordnung prüfen, im Original die beiden Ringe vergleichen und die Lesbarkeit des einen Einstiegs im finalen Bild testen. Die DE-/FR-Korrekturen am Produkt warten separat auf Bestätigung.
+
+## R471 · Direktauftrag Neukunden
+
+[Französischer Kaufweg, Anzeigenstand und Gegenproben](kaufwege-1512-r471/neukunden.md) · 13 fehlende französische Werte für Magnate ergänzt und am Handy bestätigt. Die erste Aufgabe aus der Absprache vom 15.12. hat jetzt einen getesteten Patch für Variantenlinks. Kein Einbau. Bestehendes Kaufpixel v1 hat das passende Ads-Ziel, die App nennt zusätzlich ein anderes. Kein nachgewiesener Ausfall oder Kauf daraus.
+
+Offen und als Nächstes · FR-Angebot bei Google erneut lesen, bestehende Kaufmessung unter realen Bedingungen verifizieren, den Pinterest-Anschluss isoliert prüfen. Kein neuer Werbestart.
