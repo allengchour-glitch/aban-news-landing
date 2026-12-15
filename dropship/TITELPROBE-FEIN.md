@@ -1,13 +1,22 @@
-# Titelprobe-Fein — Stand 2026-12-10 16:28 UTC
+# Titelprobe-Fein — Stand 2026-12-15 20:57 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 14 · gesetzt 14 · fehler 0.
 
+- 6 → Necklaces
+- 1 → Body Jewelry
+- 1 → Rings
+- 1 → Anklets
+- 1 → Jumpsuits & Rompers
+- 1 → Shirts & Tops
+- 1 → Belts
+- 1 → Jewelry Sets
+- 1 → Watches
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
 - Velours-Kolbenrock mit V-Ausschnitt
 
-## Ohne Treffer — bleibt grob (51)
+## Ohne Treffer — bleibt grob (62)
 
 - Ear-Cuffs «Papillon» – blauer Schmetterling  [G: Earrings]
 - Damen- und Kind-Freizeitanzug mit Print  [G: Activewear]
@@ -28,6 +37,14 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - Einseitiger Rüschensprunganzug  [G: Jumpsuits & Rompers]
 - Einteiliger Rückenfreier Sommeranzug  [G: Jumpsuits & Rompers]
 - Knöchelgerissene Kurzbeine für Damen  [G: Pants]
+- Einseitige Schulter, Midi-Länge  [G: Dresses]
+- Leichte Golf-Bekleidung für Herren  [G: Activewear]
+- Farbenfrohes Handgeflecht  [G: Bracelets]
+- Kristall-Handschmeichler  [G: Bracelets]
+- Langärmelige Bead- und Diamanten-Verzierter Rock  [G: Dresses]
+- Blauer Striped-Langarm-Shirtrock  [G: Dresses]
+- Akryl-Blechlinge  [G: Bracelets]
+- Farbenfrohes Körperkreuz  [G: Dresses]
 - Türkisfarbener Boho-Handgelenk-Band  [G: Bracelets]
 - Langtrench mit Slim-Fit  [G: Coats & Jackets]
 - Mittellanger Damen-Trench mit Taschen  [G: Coats & Jackets]
@@ -50,13 +67,16 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - RGB-Stehlampe mit Fernbedienung und Musikmodus  [G: Necklaces]
 - Eisen-Mond-Pendelleuchte  [G: Necklaces]
 - Paillettenkleid mit Fransen  [G: Necklaces]
-- Einseitige Schulter, Midi-Länge  [G: Dresses]
-- Leichte Golf-Bekleidung für Herren  [G: Activewear]
+- Ladeband für Armbanduhr – 20 cm  [G: Bracelets]
+- Leder-Armmanschette mit Lebensbaum  [G: Bracelets]
+- Leidermansband mit gebundenem Design  [G: Bracelets]
+- Kupfer-Platin-Band mit Wind-Venom Design  [G: Bracelets]
+- Handgelenk-Accessoire aus Naturstein – Sieben Chakren  [G: Bracelets]
+- Handgemachtes Herzband aus Naturstein & Leder  [G: Bracelets]
+- Roter Kupfer-Magnet-Bangle  [G: Bracelets]
+- Runde Sterling-Silber-Bangle 17,5 mm  [G: Bracelets]
+- Schmetterlingsbrosche aus Kupfer  [G: Bracelets]
+- Titaniumstahl-Band für Herren  [G: Bracelets]
+- Ruili-Stil Herzform-Agate-Handgelenkband  [G: Bracelets]
 - Damen-V-Ausschnitt-Maxi in A-Linie  [G: Dresses]
 - Obst-Nackchen · Damen  [G: Necklaces]
-- Farbenfrohes Handgeflecht  [G: Bracelets]
-- Kristall-Handschmeichler  [G: Bracelets]
-- Langärmelige Bead- und Diamanten-Verzierter Rock  [G: Dresses]
-- Blauer Striped-Langarm-Shirtrock  [G: Dresses]
-- Akryl-Blechlinge  [G: Bracelets]
-- Farbenfrohes Körperkreuz  [G: Dresses]
