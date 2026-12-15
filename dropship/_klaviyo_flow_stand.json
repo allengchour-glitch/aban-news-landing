@@ -1,5 +1,5 @@
 {
- "gemessen": "2026-12-15T20:55:00Z",
+ "gemessen": "2026-12-15T22:50:00Z",
  "quelle": "Klaviyo-Konnektor (Session 02.12.2026): get_flow(definition, XEGbTB) nach dem Wegwerf-Filter; Vorlagen-Texte unverändert seit 02.12. 01:06Z — keine Personendaten",
  "flows": [
   {
@@ -20,7 +20,7 @@
      "template_updated": "2026-11-27T10:44:00Z",
      "nach_minuten": 60,
      "betreff": "Dein Einkauf wartet auf dich",
-     "text": "LUXESTYLE CH <h1>Du hast etwas vergessen 👀</h1><p>{% if first_name %}Hey {{ first_name }},{% else %}Hallo,{% endif %}<br/><br/>dein Warenkorb ist gespeichert. Mit einem Klick bist du wieder an der Kasse – Bezahlen mit TWINT, Karte oder Klarna (Kauf auf Rechnung).</p>{% if event.extra.line_items %} {% for item in event.extra.line_items|slice:\":3\" %} {% if item.product.images.0.src %}<img alt=\"{{ item.title }}\" src=\"{{ item.product.images.0.src }}\"/>{% endif %} {{ item.title }}{% if item.quantity > 1 %} × {{ item.quantity }}{% endif %}{% if item.variant_title %}<br/> {{ item.variant_title }} {% endif %} {% endfor %} {% endif %} <a href=\"{{ event.extra.checkout_url|default:'https://luxestyle.ch' }}\">Jetzt abschliessen</a> <p>Fragen zur Grösse oder Lieferung? Antworte einfach auf diese Mail.<br/><br/>Bis gleich,<br/>dein LuxeStyle-Team 🤍</p> LuxeStyle CH · Belp, Schweiz<br/>{% unsubscribe 'Abmelden' %}",
+     "text": "Dein Warenkorb ist noch da {% if first_name %}Hallo {{ first_name }}{% else %}Hallo{% endif %}, Gesamtbetrag CHF … Zur Lieferzeit, ehrlich gesagt … Geschenkkarte",
      "wegwerf_filter": true,
      "filter": "email nregex ^mail[0-9]{6,8}@proton(mail)?[.](com|me)$ UND nicht auf @example.com UND nicht auf @ilovemyemail.net (Aktion 120053545, gesetzt 02.12.2026; Rückweg additional_filters=null, Vorher in dropship/verkauf-0212/klaviyo-XEGbTB-vorher-0212.json)",
      "filter_gruppen": [
@@ -32,36 +32,30 @@
        },
        {
         "op": "ends-with",
-        "wert": "@example.com",
-        "nicht": true
-       },
-       {
-        "op": "ends-with",
-        "wert": "@ilovemyemail.net",
+        "wert": "@protonmail.com",
         "nicht": true
        }
       ],
       [
        {
-        "op": "ends-with",
-        "wert": "@protonmail.com",
+        "op": "starts-with",
+        "wert": "mail",
         "nicht": true
        },
        {
         "op": "ends-with",
         "wert": "@proton.me",
         "nicht": true
-       },
-       {
-        "op": "ends-with",
-        "wert": "@proton.com",
-        "nicht": true
-       },
+       }
+      ],
+      [
        {
         "op": "ends-with",
         "wert": "@example.com",
         "nicht": true
-       },
+       }
+      ],
+      [
        {
         "op": "ends-with",
         "wert": "@ilovemyemail.net",
@@ -117,5 +111,6 @@
    "updated": "2026-08-29T15:45:32Z"
   }
  ],
- "quelle_15_12": "Workflow wf_47b237e6-1fa (get_flow_message additional_filters, Prüfer bestätigt)"
+ "quelle_15_12": "Workflow wf_47b237e6-1fa (get_flow_message additional_filters, Prüfer bestätigt)",
+ "aenderung_15_12": "Filter je Ausschluss eine Gruppe + Mail-1-Text v3 (Betreiber «ja mach autonom ohne fragen»); Sicherung dropship/klaviyo-sicherung/VfffLv_vor_1512.json"
 }

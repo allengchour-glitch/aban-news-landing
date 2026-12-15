@@ -188,6 +188,29 @@ try {
     const nackt = /^\s*(\d{15,20})\s*$/.exec(pu); if (nackt) reelVon.set('igid:' + nackt[1], id);
   }
 } catch (e) { console.log('   reels_seed.csv nicht lesbar:', String(e.message || e).slice(0, 80)); }
+// 15.12.2026 (Musik-Workflow Schritt 5a): seit 06.10. trägt reels_seed.csv für IG-Reels über Metricool nur «metricool:<id> fb:<id>»
+// (GEMESSEN: 82 IG-Reels seit 06.10., 0 mit Reel-ID). automation/post_adressen_nachtrag.py liest den Metricool-Planer (nur GET) und
+// schreibt die öffentlichen Adressen nach social/_post_adressen.tsv (reel_id · netz · mc_id · url · termin · nachgetragen).
+// Vor jedem echten Lauf einmal nachtragen (DRY liest nur), dann wie post_url zuordnen. POST_NACHTRAG=0 schaltet den Aufruf ab.
+const POST_ADRESSEN = 'social/_post_adressen.tsv';
+if (!DRY && process.env.POST_NACHTRAG !== '0') {
+  try {
+    const { spawnSync } = await import('node:child_process');
+    const r = spawnSync('python3', ['automation/post_adressen_nachtrag.py'], { encoding: 'utf8', timeout: 180000 });
+    const zeile = ((r.stdout || '') + (r.stderr || '')).trim().split('\n').pop();
+    if (zeile) console.log('   ' + zeile.slice(0, 200));
+  } catch (e) { console.log('   Post-Adressen-Nachtrag nicht gelaufen:', String(e.message || e).slice(0, 80)); }
+}
+let adressenNachtrag = 0;
+try {
+  for (const z of fs.readFileSync(POST_ADRESSEN, 'utf8').split('\n')) {
+    const [id, netz, , url] = z.split('\t'); if (!id || !url) continue;
+    let k = null;
+    if (netz === 'instagram') { const m = /instagram\.com\/(?:reel|reels|p)\/([\w-]+)/.exec(url); if (m) k = 'ig:' + m[1]; }
+    else if (netz === 'tiktok') { const m = /tiktok\.com\/@[^/\s]+\/video\/(\d+)/.exec(url); if (m) k = 'tt:' + m[1]; }
+    if (k && !reelVon.has(k)) { reelVon.set(k, id); adressenNachtrag++; }
+  }
+} catch { /* Datei fehlt: nur post_url */ }
 const kurzcode = url => (/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/.exec(url || '') || [])[1] || null;
 
 // Musik-Verlauf: Zeit · Musikdatei · Einstieg · Thema · Reel-ID · stimme:ja|nein · Stimme/Grund (TSV, ohne Kopf)
@@ -541,6 +564,7 @@ console.log(`Lernwert TikTok: ${lernwertTikTok.halt} Posts aus der Sehdauer, ${l
 console.log(`Themen: ${kurz(themen, 10)}`);
 console.log(`Belastbare Hooks für den Reel-Motor: ${Object.keys(hooks).length ? Object.entries(hooks).map(([k, v]) => `${k} ${v}`).join(' · ') : 'keiner (alle n < ' + MIN_N + ') → Motor wählt neutral'}`);
 console.log(`Zeitfenster belastbar: ${kurz(Object.fromEntries(Object.entries(zeitfenster).filter(([, v]) => v.belastbar)), 8) || '—'}`);
+{ const igR = reif.filter(o => o.kanal === 'instagram' && o.format === 'reel'); console.log(`IG-Reels mit Reel-ID: ${igR.filter(o => o.reelId).length}/${igR.length} (${adressenNachtrag} Adressen aus ${POST_ADRESSEN})`); }
 console.log(`Musik: ${verlaufZeilen ? `${musikVerknuepft} verknüpft · ${kurz(musik, 6)}` : 'Verlauf fehlt'}`);
 console.log(`Quelle (A/B): ${kurz(quelle, 4) || '—'} · je Kanal ≥ 48 h: ${Object.entries(quelleJeKanal).sort().map(([k, v]) => `${k} n=${v.n} Median ${v.median_score}`).join(' · ') || '—'}`);
 if (alt?.themen) console.log(`Vorher (v1) Themen: ${Object.entries(alt.themen).map(([k, v]) => `${k} ${typeof v === 'number' ? v : v.gewicht}`).join(' · ')}`);

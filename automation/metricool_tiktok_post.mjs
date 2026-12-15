@@ -24,6 +24,7 @@ import { fbText, mitFolgen } from './lib/fb_text.mjs';   // 07.10.: FB-eigener T
 import fs from 'node:fs';
 import { trendTrack, trendMerken, videoDauer } from './lib/tt_trend.mjs';   // 18.10.2026: TikTok-Trendton (Commercial Music Library) ueber Metricool
 import { verlaufLesen, musikSortieren } from './lib/musik_sortiert.mjs';   // 18.10.2026: kein Stueck zweimal hintereinander
+import { gruppeAusVerlauf } from './lib/musik_ab.mjs';   // 15.12.2026: Musik-A/B — Trendton nur fuer Gruppe B
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
 import { stand as bildNetzeStand, bildReelErlaubt, gesperrteZaehlen } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (A/B-Regel 2 je Kanal, fail-closed)
 const _socialPause = pauseSchluessel();
@@ -305,9 +306,17 @@ const id = get(cand, 'id'), url = get(cand, 'video_url'), tags = get(cand, 'hash
 //  bis ein begleiteter Pilot belegt hat, dass TikTok den Titel uebernimmt (Seite: music.original=false). Jeder Fehler → wie bisher.
 let trend = null;
 const _stimmeReel = (() => { try { return !!verlaufLesen(new URL('../social/_musik_verlauf.txt', import.meta.url).pathname).get(id)?.stimme; } catch { return false; } })();
+// 15.12.2026 (Musik-Workflow Schritt 5): A/B-Test — Gruppe B (Hash Warengruppe|Produkt-ID, lib/musik_ab.mjs) bekommt den Trendton,
+// Gruppe A behaelt die eigene Musik. Ohne Verlaufszeile/Produkt-ID = keine Gruppe = eigene Musik. MUSIK_AB=0 = wie vorher (alle Trendton).
+// Auswertung: tools/musik_ab_auswertung.py (Ergebnis erst ab n ≥ 30 je Gruppe und ≥ 0,3 s Unterschied).
+const _abGruppe = (NETZ === 'tiktok' && process.env.TT_TREND === '1' && process.env.MUSIK_AB !== '0')
+  ? (() => { try { return gruppeAusVerlauf(new URL('../social/_musik_verlauf.txt', import.meta.url).pathname, id); } catch { return null; } })() : 'B';
 if (NETZ === 'tiktok' && process.env.TT_TREND === '1' && (_stimmeReel || /^montage-/.test(id))) {
   console.log(`  Trendton uebersprungen: ${_stimmeReel ? 'Reel traegt eine Sprecherstimme' : 'Sammelvideo (Montage)'} — originalVolume 0 wuerde sie stummschalten`);
+} else if (NETZ === 'tiktok' && process.env.TT_TREND === '1' && _abGruppe !== 'B') {
+  console.log(`  Musik-A/B: Gruppe ${_abGruppe || 'ohne Zuteilung'} → eigene Musik (kein Trendton)`);
 } else if (NETZ === 'tiktok' && process.env.TT_TREND === '1') {
+  console.log('  Musik-A/B: Gruppe B → Trendton');
   try {
     const sek = videoDauer(url);
     trend = await trendTrack({ token: TOKEN, user: USER, blog: BLOG, reelId: id, videoSek: sek, ledger: 'social/_tt_trend_verlauf.txt' });

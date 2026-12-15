@@ -23,6 +23,7 @@
 import { anhaengen as queueAnhaengen } from './lib/queue_csv.mjs';
 import fs from 'node:fs';
 import { musikWahlV3 } from './lib/musik_wahl.mjs';   // 18.10.2026: Stueck- und Fenster-Rotation
+import { abGruppe, mitAbSpalte } from './lib/musik_ab.mjs';   // 15.12.2026: Musik-A/B (Spalte 9 im Verlauf)
 import { execFileSync, execSync, spawnSync } from 'node:child_process';
 import { nachlauf } from './eimer_etikette.mjs';
 import { takt as cjTakt } from './cj_takt.mjs';
@@ -121,9 +122,12 @@ function musikWahl(th, pid) {
   const pool = (STIMMUNG[th] || ALLE_EIGENEN).filter(m => fs.existsSync('automation/music/' + m));
   return musikWahlV3(pool.length ? pool : MUSIC, pid, { verlaufPfad: VERLAUF });
 }
-// Verlauf-Zeile: Zeit · Musik · Einstieg · Thema · Reel-ID · stimme:ja|nein · Stimme (bei ja) bzw. Grund (anteil|fehler)
+// Verlauf-Zeile: Zeit · Musik · Einstieg · Thema · Reel-ID · stimme:ja|nein · Stimme (bei ja) bzw. Grund (anteil|fehler) · (leer) · ab:A|B
+// 15.12.2026: Spalte 9 = Musik-A/B-Gruppe (lib/musik_ab.mjs; Spalte 8 bleibt hier leer, Bild-Reels tragen dort «quelle:bild»).
 function musikMerken(id, m, th, st = { ja: false, grund: 'anteil' }) {
-  try { fs.appendFileSync(VERLAUF, `${new Date().toISOString()}\t${m.datei}\t${m.start}\t${th}\t${id}\tstimme:${st.ja ? 'ja' : 'nein'}\t${st.ja ? st.stimme : st.grund || ''}\n`); } catch {}
+  let z = `${new Date().toISOString()}\t${m.datei}\t${m.start}\t${th}\t${id}\tstimme:${st.ja ? 'ja' : 'nein'}\t${st.ja ? st.stimme : st.grund || ''}`;
+  try { z = mitAbSpalte(z, abGruppe(th, id)); } catch {}
+  try { fs.appendFileSync(VERLAUF, z + '\n'); } catch {}
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // 23.09.2026 19:40: Vorgabe 0 (opt-in). Die Stimme ist gebaut und gemessen, aber (a) der beste Klang (edge-tts) ist ein

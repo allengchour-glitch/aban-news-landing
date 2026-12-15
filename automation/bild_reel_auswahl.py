@@ -859,9 +859,15 @@ def bauen(k, bogen_dir, out_dir):
             return "fehler", f"Freigabe: {meld}", bogen
         ja = bool(res.get("stimme"))
         grund = f"azure:{res.get('stimme_name')}" if ja else ("fehler" if k["stimme"] else "anteil")
+        zeile = (f"{jetzt().strftime('%Y-%m-%dT%H:%M:%S.000Z')}\t{res.get('musik', k['musik'])}\t{res.get('musik_start', 0)}\t{k['thema']}\t"
+                 f"bildreel-{h}\tstimme:{'ja' if ja else 'nein'}\t{grund}\tquelle:bild")
+        try:   # 15.12.2026: Spalte 9 = Musik-A/B-Gruppe (automation/musik_ab.py); fehlt das Modul, rechnet die Auswertung dieselbe Gruppe
+            from musik_ab import ab_gruppe, mit_ab_spalte
+            zeile = mit_ab_spalte(zeile, ab_gruppe(k["thema"], f"bildreel-{h}"))
+        except Exception:
+            pass
         with open(VERLAUF, "a", encoding="utf-8") as f:
-            f.write(f"{jetzt().strftime('%Y-%m-%dT%H:%M:%S.000Z')}\t{res.get('musik', k['musik'])}\t{res.get('musik_start', 0)}\t{k['thema']}\t"
-                    f"bildreel-{h}\tstimme:{'ja' if ja else 'nein'}\t{grund}\tquelle:bild\n")
+            f.write(zeile + "\n")
         return "ready", f"{fr['url']} · {note} · {res.get('musik')} · {res.get('dauer')} s · {res.get('bilder')} Bilder", bogen
     finally:
         for x in (datei, datei + ".schnitt.json"):
