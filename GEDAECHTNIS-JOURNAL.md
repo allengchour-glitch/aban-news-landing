@@ -42,6 +42,10 @@
 
 
 
+## Kaufmessung · App und eigenes Pixel getrennt prüfen (2026-12-15)
+
+GEMESSEN · Drei Produkte zeigen in der Shopify-App für purchase eine andere Ads-Kennung. Das zusätzlich ausgelieferte benutzerdefinierte Pixel v1 trifft dagegen die Zielkennung und das Label der aktiven Google-Ads-Aktion «Kauf». Keine Zieländerung allein wegen der App-Kennung. Im isolierten Test erzeugte ein paralleler Doppelaufruf bei v1 zwei Sendebefehle, beim v2-Entwurf einen. Ein Beleg für eine tatsächliche Doppelzählung fehlt. [Prüfweg und Grenzen](dropship/codex-social/antwort/kaufwege-1512-r471/neukunden.md)
+
 ## Schmuck im Hochformat · Cascade (2026-12-15)
 
 GEMESSEN · Bei den beiden Tragefotos von Cascade schneidet mittiges Füllen den goldfarbenen Ohrring schon bei 2:3 an. Bei 9:16 bleibt vom Schmuck fast nichts übrig. Mit dem pro Foto geprüften Fokus passten alle acht Kombinationen aus zwei Bildern und vier Formaten. Bei vertauschtem Fokus scheiterten fünf. Die 390 px breite Shopsuche zeigte 4:5, die Produktgalerie passte die Fotos vollständig ein. Kein Beschnittfehler im geprüften Shop-Ausschnitt belegt.

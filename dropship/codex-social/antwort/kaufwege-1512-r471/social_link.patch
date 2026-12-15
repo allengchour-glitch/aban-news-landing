@@ -1,0 +1,138 @@
+diff --git a/automation/lib/social_link.mjs b/automation/lib/social_link.mjs
+new file mode 100644
+index 0000000..ccfdcac
+--- /dev/null
++++ b/automation/lib/social_link.mjs
+@@ -0,0 +1,67 @@
++// Organisches Ziel aus Motivbeleg, Shopify Admin und lokalisiertem Storefront-JSON.
++// Erst nach frischem Shop- und Markenabgleich verwenden. Keine Veröffentlichung.
++// Ein Fehler sperrt das Ziel. Im Aufrufer nie durch den ersten Artikel ersetzen.
++import { sperrTags } from './kanal_sperren.mjs';
++
++const KANAELE = new Set(['instagram', 'facebook', 'tiktok', 'pinterest', 'threads', 'youtube']);
++function pruefe(ok, grund) {
++  if (!ok) throw new Error('Social-Link gesperrt: ' + grund);
++}
++function id(value, typ) {
++  const prefix = 'gid://shopify/' + typ + '/';
++  pruefe(typeof value === 'string' && value.startsWith(prefix), typ);
++  const nr = value.slice(prefix.length);
++  pruefe(/^[1-9]\d{0,19}$/.test(nr), typ);
++  return nr;
++}
++function rappen(preis) {
++  const m = typeof preis === 'string' && /^(0|[1-9]\d{0,12})(?:\.(\d{1,2})0*)?$/.exec(preis);
++  pruefe(m, 'Preisformat');
++  const chf = Number(m[1] + (m[2] || '').padEnd(2, '0'));
++  pruefe(Number.isSafeInteger(chf) && chf > 0, 'Preis');
++  return chf;
++}
++function eindeutig(nodes, match, grund) {
++  const treffer = Array.isArray(nodes) && nodes.filter(n => n && match(n));
++  pruefe(treffer.length === 1, grund);
++  return treffer[0];
++}
++
++// Motiv = ausdrücklich zugeordnete Produkt-, Varianten- und Bild-GIDs + Preis in CHF.
++// shop und produkt aus GraphQL, storefront aus /[fr/]products/<handle>.js für CH.
++export function zielLink({ shop, produkt, storefront, motiv, kanal, sprache, kampagne }) {
++  pruefe(shop?.id === 'gid://shopify/Shop/94368563585' && shop.primaryDomain?.host === 'luxestyle.ch' && shop.currencyCode === 'CHF', 'Shop');
++  pruefe(KANAELE.has(kanal) && (sprache === 'de' || sprache === 'fr'), 'Ziel');
++  pruefe(typeof kampagne === 'string' && /^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(kampagne)
++    && kampagne.length <= 100, 'Kampagne');
++  const pid = id(motiv?.produktId, 'Product'), vid = id(motiv.varianteId, 'ProductVariant');
++  id(motiv.bildId, 'MediaImage');
++  pruefe(produkt?.id === motiv.produktId && produkt.status === 'ACTIVE', 'Produkt');
++  const { tags, handle } = produkt;
++  pruefe(Array.isArray(tags) && tags.length > 0 && Array.from(tags).every(t =>
++    typeof t === 'string' && t.trim() && !/rueckhol/i.test(t)) && !sperrTags(tags).length, 'Tags');
++  pruefe(typeof handle === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(handle)
++    && produkt.onlineStoreUrl === 'https://luxestyle.ch/products/' + handle, 'Produktadresse');
++  const v = eindeutig(produkt.variants?.nodes, n => n.id === motiv.varianteId, 'Variante');
++  pruefe(v.availableForSale === true && typeof v.inventoryItem?.tracked === 'boolean'
++    && ['DENY', 'CONTINUE'].includes(v.inventoryPolicy), 'Kaufbarkeit und Bestandsregel');
++  eindeutig(v.media?.nodes, n => n.id === motiv.bildId, 'Variantenbild');
++  const bild = eindeutig(produkt.media?.nodes, n => n.id === motiv.bildId, 'Produktbild');
++  const pfad = (sprache === 'fr' ? '/fr' : '') + '/products/' + handle;
++  pruefe(Number.isSafeInteger(storefront?.id) && String(storefront.id) === pid
++    && storefront.handle === handle && storefront.url === pfad, 'Shopseite');
++  const angebot = eindeutig(storefront.variants,
++    n => Number.isSafeInteger(n.id) && String(n.id) === vid, 'Shopvariante');
++  pruefe(angebot.available === true && angebot.price === rappen(v.price)
++    && angebot.price === rappen(motiv.preisCHF), 'Shopangebot');
++  pruefe(bild.mediaContentType === 'IMAGE' && typeof bild.image?.url === 'string'
++    && bild.image.url.startsWith('https://cdn.shopify.com/')
++    && angebot.featured_image?.src === bild.image.url, 'Shopfoto');
++
++  const url = new URL(pfad, 'https://luxestyle.ch');
++  url.search = new URLSearchParams({
++    variant: vid, utm_source: kanal, utm_medium: 'organic_social',
++    utm_campaign: kampagne, utm_content: [kanal, pid, vid].join('_')
++  }).toString();
++  return url.href;
++}
+diff --git a/automation/lib/social_link_test.mjs b/automation/lib/social_link_test.mjs
+new file mode 100644
+index 0000000..d0fa178
+--- /dev/null
++++ b/automation/lib/social_link_test.mjs
+@@ -0,0 +1,59 @@
++import assert from 'node:assert/strict';
++import { zielLink } from './social_link.mjs';
++const gid = 'gid://shopify/', produktId = gid + 'Product/123', varianteId = gid + 'ProductVariant/456';
++const bildId = gid + 'MediaImage/789', src = 'https://cdn.shopify.com/s/files/abc.jpg?v=8';
++const muster = {
++  kanal: 'pinterest', sprache: 'de', kampagne: 'creolen_202612',
++  shop: { id:gid+'Shop/94368563585', primaryDomain: { host: 'luxestyle.ch' }, currencyCode: 'CHF' },
++  motiv: { produktId, varianteId, bildId, preisCHF: '25.90' },
++  produkt: {
++    id: produktId, status: 'ACTIVE', tags: ['schmuck'], handle: 'test',
++    onlineStoreUrl: 'https://luxestyle.ch/products/test',
++    variants: { nodes: [{id: gid+'ProductVariant/999'}, {id: varianteId, price: '25.9',
++      inventoryItem: {tracked: false}, inventoryPolicy: 'CONTINUE', availableForSale: true,
++      media: { nodes: [{id:bildId}] }}] },
++    media: {nodes:[{id:bildId,mediaContentType:'IMAGE',image:{url:src}}]}
++  },
++  storefront: { id:123, url:'/products/test', handle:'test', variants: [
++    {id:999}, {id:456, price:2590, available:true, featured_image:{src}}
++  ]}
++};
++let n=0;
++const ziele = new Set();
++for (const kanal of ['instagram','tiktok','facebook','pinterest','youtube','threads']) {
++  for (const sprache of ['de','fr']) {
++    const args=structuredClone(muster);
++    args.sprache=sprache;
++    args.kanal=kanal;
++    const pfad=(sprache==='de'?'':'/fr')+'/products/test';
++    args.storefront.url=pfad;
++    const url=zielLink(args);
++    assert.equal(url, 'https://luxestyle.ch'+pfad+'?variant=456&utm_source='+kanal+
++      '&utm_medium=organic_social&utm_campaign=creolen_202612&utm_content='+kanal+'_123_456');
++    ziele.add(url); n++;
++  }
++}
++assert.equal(ziele.size,12);
++for (const aendern of [
++  a=>a.shop.id='gid://shopify/Shop/42', a=>a.shop.primaryDomain.host='fremd.ch', a=>a.shop.currencyCode='USD',
++  a=>a.kanal='ads', a=>a.sprache='it', a=>a.sprache='fr', a=>a.kampagne='',
++  a=>a.kampagne='test&variant=3', a=>a.produkt.status='DRAFT', a=>a.produkt.handle='../test',
++  a=>a.produkt.onlineStoreUrl+='?variant=999', a=>a.motiv.varianteId=gid+'Product/456',
++  a=>a.motiv.produktId=gid+'Product/765', a=>a.motiv.varianteId=gid+'ProductVariant/222',
++  a=>a.motiv.bildId=gid+'MediaImage/900',a=>a.motiv.preisCHF='25.91',a=>a.motiv.preisCHF='25.901',
++  a=>a.produkt.variants.nodes.pop(), a=>a.produkt.variants.nodes.push(a.produkt.variants.nodes[1]),
++  a=>a.produkt.variants.nodes[1].availableForSale=false,
++  a=>a.produkt.variants.nodes[1].inventoryPolicy=null, a=>a.produkt.variants.nodes[1].inventoryItem=null,
++  a=>a.produkt.variants.nodes[1].media=null, a=>a.produkt.media.nodes=[],
++  a=>a.storefront.id=999, a=>a.storefront.handle='falsch',a=>a.storefront.variants[1].id=900,
++  a=>a.storefront.variants.push(a.storefront.variants[1]), a=>a.storefront.variants[1].available=false,
++  a=>a.storefront.variants[1].price=2591, a=>a.storefront.variants[1].featured_image.src+='x',
++  ...[undefined,[],[' '],['ok',null], ...['18plus','adult','nicht-bewerben','medizinprodukt',
++    'social-pause','nicht-versendbar','marge-verlust','compliance-pruefen','RUECKHOL-0907',
++    'abc-raus-2026','google-policy-flag'].map(x=>['ok',x])].map(tags=>a=>a.produkt.tags=tags)
++]) {
++  const a=structuredClone(muster);
++  aendern(a);
++  assert.throws(()=>zielLink(a), /Social-Link gesperrt/, String(aendern)); n++;
++}
++console.log(n+' ok, 0 Fehler');
