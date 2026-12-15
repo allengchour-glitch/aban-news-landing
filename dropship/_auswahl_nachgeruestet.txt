@@ -5030,3 +5030,4 @@
 16801400455559	Farbe:3:3	2026-12-15	ultraschall-gesichtsmassagegerat-mit-rf-ems-febdcc
 16801397899655	Farbe:2:2	2026-12-15	gesichtsreinigungsburste-mit-ultraschall-e98ebd
 16801395966343	Farbe:2+Grösse:3:6	2026-12-15	keramikvase-r-glasiert-1-stuck-959424
+16801385251207	Farbe:3:3	2026-12-15	vibrations-und-licht-gesichtsgerat-5-modus-f9ba9c
