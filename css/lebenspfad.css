@@ -487,3 +487,19 @@ body:has(#netHud:not(.hide)) #journeyPanel { bottom: 248px; }
   #progMap { left: auto !important; right: 14px; transform: none !important; width: calc(100vw - 234px) !important; }
   #hint { left: auto; right: 14px; transform: none; bottom: 130px; max-width: calc(100vw - 234px); }
 }
+
+/* Online-Lobby: Platzliste, Name ändern, QR-Einladung */
+.net-seats{display:grid;gap:6px;max-width:380px;margin:8px auto;text-align:left}
+.net-seat{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:12px;background:#fff;border:1px solid var(--lp-line);border-left:5px solid var(--pc,#888);font-weight:800;font-size:.88rem;color:var(--lp-ink)}
+.net-seat.is-free{border-left:1px dashed var(--lp-line);border-style:dashed;background:transparent;color:var(--lp-muted);font-weight:700;justify-content:center}
+.net-seat-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.net-seat-badge{flex:none;font-size:.74rem;color:var(--lp-muted)}
+.net-seat-kick{flex:none;border:1px solid var(--lp-line);background:#fff;border-radius:10px;min-height:36px;padding:0 10px;font:inherit;font-size:.74rem;font-weight:800;color:#a8322d;cursor:pointer}
+.net-seat-kick:hover{background:#fdeeee}
+.net-rename{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:4px auto 8px}
+.net-rename button{border:1px solid var(--lp-line);background:#fff;border-radius:12px;min-height:40px;padding:0 12px;font:inherit;font-size:.8rem;font-weight:800;color:var(--lp-ink);cursor:pointer}
+.net-rename span{display:inline-flex;gap:6px;align-items:center}
+.net-rename span[hidden]{display:none}
+.net-rename input{width:150px;min-height:40px;padding:0 10px;border:1px solid var(--lp-line);border-radius:12px;font:inherit;font-size:16px;color:var(--lp-ink);background:#fff}
+.net-qr{margin:8px auto;font-size:.76rem;color:var(--lp-muted)}
+.net-qr canvas{display:block;width:176px;height:176px;margin:0 auto 4px;border-radius:10px;border:1px solid var(--lp-line);background:#fff;image-rendering:pixelated}
