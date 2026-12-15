@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 470,
-  "updatedAt": "2026-12-15T19:53:12Z",
+  "revision": 471,
+  "updatedAt": "2026-12-15T20:07:31Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92652,5 +92652,29 @@
     },
     "dailyReads": "Keine Wiederholung der Tagesberichte. Keine Änderung von Shop, Kalender oder Publikationsregister.",
     "next": "Originale mit der Drehkarte abgleichen. Bei veränderten Fotos den Bildrand neu prüfen. Weitere operative Aufgaben aus R469 beibehalten."
+  },
+  "addendum471": {
+    "run": "R471",
+    "date": "2026-12-15",
+    "updatedAt": "2026-12-15T20:07:31Z",
+    "manual": true,
+    "previousOperationalRun": "R469",
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/121164bab16ebfdb4da61aadaa4534035082d2b0/dropship/codex-social/antwort/kaufwege-1512-r471/neukunden.md",
+    "tasks": [
+      "SEO-KAUFWEG",
+      "MERCHANT-CH",
+      "FOTOTASSE-CH",
+      "SOCIAL_WACHSTUM_1212"
+    ],
+    "action": {
+      "product": "15412945355137",
+      "addedFrFields": 13,
+      "publicChecks": "4 FR und 1 DE mit passenden Fotos, Varianten, CHF 44.90 und Formular. Keine Bestellung."
+    },
+    "ads": "Google drei pausiert. Meta Uhren aktiv ohne Anzeige. Microsoft extern nicht bestätigt. Keine Änderungen.",
+    "tracking": "Abweichende App-Kennung. Separates Kaufpixel v1 trifft das richtige Ziel im isolierten Test. Echte Einwilligung, Empfang und Zuordnung offen. Keine Pixeländerung.",
+    "organic": "58 lokale Tests für Variantenlinks. Patch im Beleg. Kein Einsatz.",
+    "dailyReads": "Vorhandene Tageskennzahlen genutzt. Nur gezielte technische Gegenproben und Status des Meta-Tests bei aktiver Anzeigengruppe ohne Anzeige.",
+    "next": "Google-Titel FR und FREE_LISTINGS CH für 55747981803905 nachlesen. Shopifys bestehendes Kaufpixel im Pixel Helper prüfen. Fototasse weiterhin nur Startprüfung."
   }
 }

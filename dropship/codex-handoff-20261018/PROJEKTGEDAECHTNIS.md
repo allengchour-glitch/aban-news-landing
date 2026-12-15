@@ -1,3 +1,9 @@
+# R471 · 15.12.2026 · Direktauftrag Kundengewinnung
+
+[Massnahmen und Belege](https://github.com/allengchour-glitch/aban-news-landing/blob/121164bab16ebfdb4da61aadaa4534035082d2b0/dropship/codex-social/antwort/kaufwege-1512-r471/neukunden.md) · **SEO-KAUFWEG** · 13 fehlende FR-Felder am Herrenuhr-Set Magnate live ergänzt. Alle vier Farben und eine DE-Gegenprobe am Handy geprüft. **MERCHANT-CH** · Bei 55747981803905 steht der frühere DE-Titel noch in der FR-Zeile von Shopping. Beim nächsten Tagesabruf FR-Übernahme und kostenlose Einträge je CH-Ziel getrennt prüfen.
+
+**FOTOTASSE-CH** · Kein neuer Werbestart. Das separate Kaufpixel v1 passt zum Google-Ads-Ziel, die App hat eine andere Zuordnung. Beide Wege vor jeder Änderung zusammen prüfen. Kein echter CHF-Empfang belegt. Druckkosten, Fracht, Steuern und Gesamtdeckel weiter offen. **SOCIAL_WACHSTUM_1212** · Die Variante im organischen Link ist als Patch geprüft, ohne Anbindung an Publisher. Sonstige Aufgaben aus R469 und R470 bleiben bestehen.
+
 # R470 · 15.12.2026 · Direktauftrag zum gemeinsamen Gedächtnis
 
 **SOCIAL_WACHSTUM_1212** · [Schmuck im Hochformat](https://github.com/allengchour-glitch/aban-news-landing/blob/dbf776f9ab28fa5d912ac5ef67d483494eea15f5/brain/vault/Fallen/Schmuck-im-Hochformat-Cascade-und-der-Bildrand.md) und [Bildprüfung mit drei Pin-Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/dbf776f9ab28fa5d912ac5ef67d483494eea15f5/dropship/codex-social/antwort/kaufwege-1512-r469/cascade-studio.md#schmuck-im-hochformat). Bei Cascade liegt die Creole je nach Foto auf der anderen Seite. Vor neuem Zuschnitt prüfen, ob Bügel und Tropfen sichtbar sind. Die getesteten Fokuswerte gehören nur zu diesen Fotos.
