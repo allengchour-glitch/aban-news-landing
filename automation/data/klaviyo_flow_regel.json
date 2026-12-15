@@ -8,11 +8,37 @@
   "erste_mail_braucht_wegwerf_filter": true,
   "wegwerf_filter_grund": "02.12.2026: 7 von 12 ersten Abbruch-Mails gingen hart zurück (550 5.1.1 Adresse existiert nicht) — Bot-Kassen mit Adressen mailNNNNNNN@protonmail.com, ilovemyemail.net, example.com; Muster in dropship/verkauf-0212/QUELLEN-VERKAUF-0212.md",
   "verbotene_saetze": [
-    {"muster": "nur f(ü|ue)r kurze Zeit", "grund": "WELCOME10 läuft bis 31.12.2027 — falsche Verknappung (UWG)"},
-    {"muster": "reserviert", "grund": "Dropshipping reserviert nichts — der Warenkorb ist nur gespeichert"},
-    {"muster": "ß", "grund": "Schweizer Schreibweise: ss"},
-    {"muster": "Hey \\{\\{ ?first_name\\|default:''", "grund": "ohne Vorname steht «Hey ,» — {% if first_name %} benutzen"}
+    {
+      "muster": "nur f(ü|ue)r kurze Zeit",
+      "grund": "WELCOME10 läuft bis 31.12.2027 — falsche Verknappung (UWG)"
+    },
+    {
+      "muster": "reserviert",
+      "grund": "Dropshipping reserviert nichts — der Warenkorb ist nur gespeichert"
+    },
+    {
+      "muster": "ß",
+      "grund": "Schweizer Schreibweise: ss"
+    },
+    {
+      "muster": "Hey \\{\\{ ?first_name\\|default:''",
+      "grund": "ohne Vorname steht «Hey ,» — {% if first_name %} benutzen"
+    }
   ],
   "stand_datei": "dropship/_klaviyo_flow_stand.json",
-  "max_alter_tage": 7
+  "max_alter_tage": 7,
+  "filter_testadressen": {
+    "bots_muessen_raus": [
+      "mail1234567@protonmail.com",
+      "mail7654321@proton.me",
+      "test@example.com",
+      "x@ilovemyemail.net"
+    ],
+    "echte_muessen_durch": [
+      "anna.muster@gmail.com",
+      "info@bluewin.ch",
+      "mailand.fan@gmx.ch"
+    ]
+  },
+  "filter_testadressen_grund": "15.12.2026 (dropship/KASSENABBRUCH-MAILS-1512.md): der Filter vom 09.11. war vorhanden, liess aber alles durch (Klaviyo: ODER in der Gruppe, UND zwischen Gruppen) — 5 von 6 Bounces waren Bots. Der Prüfer rechnet die gemessenen Gruppen an diesen Adressen nach."
 }

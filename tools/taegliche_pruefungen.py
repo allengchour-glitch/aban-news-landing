@@ -121,6 +121,7 @@ PRUEFUNGEN = [
     ("FR-THEME-TEST", ["python3", "tools/fr_theme_luecken.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MENUE-UNTERKAT-TEST", ["python3", "automation/menue_unterkat_ordnen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("BIO-REGAL-TEST", ["python3", "automation/bio_regal_sync.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("KLAVIYO-FILTER-TEST", ["python3", "automation/klaviyo_flow_pruefen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FR-THEME", ["python3", "tools/fr_theme_luecken.py"], "wache", "fr_theme_luecken.py"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),

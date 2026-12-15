@@ -26,6 +26,30 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGEL = json.load(open(os.path.join(REPO, "automation", "data", "klaviyo_flow_regel.json"), encoding="utf-8"))
 
 
+def bedingung(adr, b):
+    """b = {"op": "starts-with"|"ends-with"|"contains", "wert": str, "nicht": bool} — Klaviyo-Profilbedingung auf die E-Mail."""
+    a, w = adr.lower(), (b.get("wert") or "").lower()
+    treffer = a.startswith(w) if b.get("op") == "starts-with" else a.endswith(w) if b.get("op") == "ends-with" else w in a
+    return not treffer if b.get("nicht") else treffer
+
+
+def filter_laesst_durch(gruppen, adr):
+    """Klaviyo-Logik (15.12.2026 gemessen): Bedingungen IN einer Gruppe = ODER, zwischen Gruppen = UND."""
+    return all(any(bedingung(adr, b) for b in g) for g in gruppen)
+
+
+def filter_befunde(gruppen):
+    t = REGEL.get("filter_testadressen") or {}
+    durch = [a for a in t.get("bots_muessen_raus", []) if filter_laesst_durch(gruppen, a)]
+    blockiert = [a for a in t.get("echte_muessen_durch", []) if not filter_laesst_durch(gruppen, a)]
+    out = []
+    if durch:
+        out.append(f"Wegwerf-Filter wirkt nicht: lässt {len(durch)} Bot-Testadressen durch (z. B. {durch[0]}) — Gruppen-Logik ODER/UND prüfen")
+    if blockiert:
+        out.append(f"Wegwerf-Filter sperrt echte Adressen ({blockiert[0]}) — zu breit")
+    return out
+
+
 def pruefen(stand, jetzt=None):
     """Liefert (fehler: list[str], hinweise: list[str], zeile: str)."""
     jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
@@ -57,6 +81,10 @@ def pruefen(stand, jetzt=None):
                 m1 = min(f["mails"], key=lambda m: int(m.get("nach_minuten") or 0))
                 if not m1.get("wegwerf_filter"):
                     fehler.append(f"{f['id']}/{m1.get('template_id')}: erste Mail ohne Bot-/Wegwerf-Adressen-Filter — Hard-Bounces belasten die Sendedomain (02.12.)")
+                elif m1.get("filter_gruppen") is None:
+                    hinweise.append(f"{f['id']}/{m1.get('template_id')}: Filter-Gruppen nicht mitgemessen — Wirkung ungeprüft")
+                else:
+                    fehler += [f"{f['id']}/{m1.get('template_id')}: {x}" for x in filter_befunde(m1["filter_gruppen"])]
             teile.append(f"{f['id']} live, erste Mail nach {erste} min, {len(f.get('mails') or [])} Mails")
     try:
         alter = max(0, (jetzt - dt.datetime.fromisoformat(stand["gemessen"].replace("Z", "+00:00"))).days)
@@ -95,6 +123,16 @@ def selbsttest():
         ("ß und «Hey ,»", {"gemessen": "2026-10-10T08:15:00Z", "flows": [dict(neu, mails=[
             {"template_id": "E", "nach_minuten": 60, "wegwerf_filter": True, "text": "Hey {{ first_name|default:'' }}, Jetzt abschließen"}])]}, 2),
     ]
+    N = lambda op, w: {"op": op, "wert": w, "nicht": True}
+    kaputt = [[N("starts-with", "mail"), N("ends-with", "@example.com"), N("ends-with", "@ilovemyemail.net")],
+              [N("ends-with", "@protonmail.com"), N("ends-with", "@proton.me"), N("ends-with", "@example.com"), N("ends-with", "@ilovemyemail.net")]]
+    richtig = [[N("starts-with", "mail"), N("ends-with", "@protonmail.com")], [N("starts-with", "mail"), N("ends-with", "@proton.me")],
+               [N("ends-with", "@example.com")], [N("ends-with", "@ilovemyemail.net")]]
+    zu_breit = [[N("starts-with", "mail")]]
+    mit = lambda g: {"gemessen": "2026-10-10T08:15:00Z", "flows": [dict(neu, mails=[dict(gut_mail[0], filter_gruppen=g), gut_mail[1]])]}
+    faelle += [("Filter vom 09.11. (ODER in der Gruppe) wirkt nicht", mit(kaputt), 1),
+               ("Filter je Ausschluss eine Gruppe wirkt", mit(richtig), 0),
+               ("Filter «beginnt nicht mit mail» sperrt mailand.fan@gmx.ch und lässt example.com durch", mit(zu_breit), 2)]
     ok = 0
     for name, stand, soll in faelle:
         f, _, _ = pruefen(stand, jetzt)
