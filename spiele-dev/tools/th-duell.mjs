@@ -71,7 +71,14 @@ const SONDE = `function(){
 const DUELLP = `function(was){
   if(was==="einladen"){buildMode=false;duellEinladen();return 1;}
   if(was==="annehmen"){var b=document.querySelector("#duellKarte button");if(b){b.click();return 1;}return 0;}
-  if(was==="ablehnen"){var n=document.querySelectorAll("#duellKarte button")[1];if(n){n.click();return 1;}return 0;}
+  if(was==="ablehnen"){var bs=document.querySelectorAll("#duellKarte button"),n=bs[bs.length-1];if(n){n.click();return 1;}return 0;}
+  if(was&&was.indexOf("klasse:")===0){var kb=document.querySelector('#duellKarte button[data-klasse="'+was.slice(7)+'"]');if(kb){kb.click();return 1;}return 0;}
+  if(was&&was.indexOf("tempo:")===0){var kl9=klasseNach(was.slice(6));RENNEN.kl=kl9;RENNEN.an=true;RENNEN.start=0;
+    var m9=driveCar.mesh;m9.position.set(560,.05,-300);m9.rotation.y=0;carRot=0;steer.x=0;steer.z=-1;carSpeed=0;
+    for(var i9=0;i9<20;i9++)autoFahr(.05);var anf=carSpeed;
+    for(var j9=0;j9<260;j9++){autoFahr(.05);if(m9.position.z>280){m9.position.z=-300;}}
+    var top=carSpeed;steer.z=0;carSpeed=0;RENNEN.an=false;return {anf:+anf.toFixed(2),top:+top.toFixed(2)};}
+  if(was&&was.indexOf("wahl:")===0){var w=was.slice(5).split(",");RWAHL.k=+w[0];RWAHL.c=+w[1];return 1;}
   if(was==="countdown0"){RENNEN.start=0;return 1;}
   if(was==="ring"){/* Auto auf den naechsten Ring stellen: zaehlt als Checkpoint */
     var q=RENNEN.ring.position;driveCar.mesh.position.x=q.x;driveCar.mesh.position.z=q.z;return RENNEN.schritte;}
@@ -85,7 +92,11 @@ const DUELLP = `function(was){
           wert:(document.getElementById("ergebnisWert")||{}).textContent||"",
           text:(document.getElementById("ergebnisText")||{}).textContent||"",
           erg:MINI_ERG.on,hud:(document.getElementById("rennenText")||{}).textContent||"",
-          stadt:!!STADT,auto:!!RENNEN.auto};}`
+          stadt:!!STADT,auto:!!RENNEN.auto,
+          kurs:RENNEN.kurs?RENNEN.kurs.id:null,kl:RENNEN.kl?RENNEN.kl.id:null,ringe:RENNEN.kurs?RENNEN.kurs.ringe:0,
+          ghostFarbe:g?g._fHex:null,
+          autoFarbe:(function(){var h=RENNEN.auto._fHex,n=0;RENNEN.auto.mesh.traverse(function(o){if(o.material&&o.material.color&&o.material.color.getHex()===h)n++;});return {hex:h,echt:n};})(),
+          ghostEcht:(function(){if(!g)return 0;var h=g._fHex,n=0;g.mesh.traverse(function(o){if(o.material&&o.material.color&&o.material.color.getHex()===h)n++;});return n;})()};}`
 mitSonden(datei, { koop: SONDE, koopWatch: WATCH, duell: DUELLP }, tmp)
 koopServer()
 
@@ -300,6 +311,45 @@ ok('Ergebnis ohne Wartezeit', await warte(async () => (await D(host)).erg, 8, 50
 const rh2 = await D(host)
 console.log(`    Host: «${rh2.titel}» · ${rh2.text}`)
 ok('Gegner aufgegeben: Host gewinnt', rh2.erg && /gewinnst/.test(rh2.titel) && /nicht ins Ziel/.test(rh2.text))
+
+/* 6. Andere Strecke, andere Autos: Host Mini-Ring + Flitzer, Gast wählt Kraftpaket */
+for (const p of [host, gast]) await p.evaluate(() => { const b = document.getElementById('ergebnisZu'); if (b) b.click() })
+await warte(async () => !(await D(host)).erg && !(await D(gast)).erg, 20, 400)
+await act(host, 'wahl:3,1')
+await act(host, 'einladen')
+ok('3. Einladung kommt an', await warte(async () => (await D(gast)).karte))
+const knoepfe = await gast.evaluate(() => [...document.querySelectorAll('#duellKarte button')].map((b) => b.textContent))
+ok('Karte bietet drei Autos und eine Absage', knoepfe.length === 4, knoepfe.join(' | '))
+const kartenText = await gast.evaluate(() => (document.querySelector('#duellKarte div') || {}).textContent || '')
+ok('Karte nennt Strecke und Auto des Gegners', /Mini-Ring/.test(kartenText) && /Flitzer/.test(kartenText), kartenText.slice(0, 90))
+await act(gast, 'klasse:kraft')
+ok('3. Duell läuft auf beiden Seiten', await warte(async () => (await D(host)).an && (await D(gast)).an))
+const m = [await D(host), await D(gast)]
+ok('Beide fahren den Mini-Ring', m[0].kurs === 'mini' && m[1].kurs === 'mini', `${m[0].kurs}/${m[1].kurs}`)
+ok('Host fährt Flitzer, Gast Kraftpaket', m[0].kl === 'flitzer' && m[1].kl === 'kraft', `${m[0].kl}/${m[1].kl}`)
+ok('Drei Runden = 24 Ringe', m[0].ringe === 24 && m[1].ringe === 24)
+ok('Autos wirklich umgefärbt', m[0].autoFarbe.hex === 0xd23c3c && m[0].autoFarbe.echt > 0 && m[1].autoFarbe.hex === 0x2f6fd0 && m[1].autoFarbe.echt > 0, JSON.stringify([m[0].autoFarbe, m[1].autoFarbe]))
+await act(host, 'countdown0'); await act(gast, 'countdown0')
+await warte(async () => (await D(host)).ghost && (await D(gast)).ghost)
+const gf = [await D(host), await D(gast)]
+ok('Geisterauto trägt die Farbe des Gegners', gf[0].ghostFarbe === 0x2f6fd0 && gf[0].ghostEcht > 0 && gf[1].ghostFarbe === 0xd23c3c && gf[1].ghostEcht > 0, `${gf[0].ghostFarbe}/${gf[1].ghostFarbe}`)
+ok('Startplätze auf dem Mini-Ring, nebeneinander', Math.hypot(m[0].x - m[1].x, m[0].z - m[1].z) > 5 && Math.abs(m[0].x - 680) < 60 && Math.abs(m[0].z - 120) < 60, `Host (${m[0].x}|${m[0].z}) Gast (${m[1].x}|${m[1].z})`)
+let g3 = 0
+while ((await D(host)).rennen && g3++ < 60) { await act(host, 'ring'); await wach(1, 350) }
+g3 = 0
+while ((await D(gast)).rennen && g3++ < 60) { await act(gast, 'ring'); await wach(1, 350) }
+ok('Beide kommen nach 24 Ringen ins Ziel', await warte(async () => (await D(host)).erg && (await D(gast)).erg))
+const e3 = await D(host)
+ok('Ergebnis nennt die Strecke', /Mini-Ring/.test(e3.text), e3.text)
+
+/* 7. Die Klassen fahren wirklich verschieden (Beschleunigung nach 1 s, Höchsttempo) */
+const tp = {}
+await host.evaluate(() => { const b = document.getElementById('ergebnisZu'); if (b) b.click() })
+ok('Host sitzt noch im Auto', await warte(async () => (await D(host)).fahren && !(await D(host)).erg, 20, 400))
+for (const c of ['aus', 'flitzer', 'kraft']) tp[c] = await act(host, 'tempo:' + c)
+console.log(`    Tempo: ${JSON.stringify(tp)}`)
+ok('Höchsttempo: Flitzer > Ausgewogen > Kraftpaket', tp.flitzer.top > tp.aus.top + 0.8 && tp.aus.top > tp.kraft.top + 0.5)
+ok('Beschleunigung nach 1 s: Kraftpaket > Ausgewogen > Flitzer', tp.kraft.anf > tp.aus.anf + 0.5 && tp.aus.anf > tp.flitzer.anf + 0.5)
 
 console.log(`\n  JS-Fehler: ${fehler.length}${fehler.length ? '\n   ' + fehler.slice(0, 6).join('\n   ') : ''}`)
 const schlecht = erg.filter((r) => !r.bed).length
