@@ -10933,3 +10933,4 @@ gid://shopify/Product/16798645027207	zugeordnet	25	Langarmshirt Herren Slim Fit
 gid://shopify/Product/16798899798407	zugeordnet	6	Kapuzenjacke mit Baumwollfutter, Übergrösse
 gid://shopify/Product/16798899863943	zugeordnet	29	Kleid mit V-Ausschnitt und kurzen Ärmeln
 gid://shopify/Product/16798996922759	zugeordnet	9	Strickkleid mit V-Ausschnitt und Streifen
+gid://shopify/Product/15492255711617	zugeordnet	6	Bluse mit 3D-Blumen und Rüschen
