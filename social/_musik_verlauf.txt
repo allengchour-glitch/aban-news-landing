@@ -743,3 +743,5 @@
 2026-12-14T18:39:45.623Z	luxe-epic-fantasy.wav	24.83	allgemein	cjreel-1379729612627644416	stimme:nein	anteil
 2026-12-14T20:39:40.491Z	luxe-epic-anime.wav	18.73	allgemein	cjreel-9EDB0502-FF7C-4805-8F70-532739DACF6B	stimme:nein	anteil
 2026-12-15T04:25:32.000Z	luxe-epic-hero.wav	21.87	home	bildreel-led-farbenmaske-mit-sieben-farben-872448	stimme:nein	anteil	quelle:bild
+2026-12-15T07:26:21.000Z	luxe-epic-trailer.wav	17.5	mode	bildreel-grosse-reisetasche-24-77ad85	stimme:nein	anteil	quelle:bild
+2026-12-15T07:27:41.000Z	luxe-epic-glamour.wav	37.54	beauty	bildreel-augencreme-ringe-und-feuchtigkeit-261504	stimme:nein	anteil	quelle:bild
