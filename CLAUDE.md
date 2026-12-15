@@ -477,7 +477,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 12.12.2026 · Codex prüfte 15.11–15.34 Uhr den Vorlauf und ergänzte Printful-Beispiele. [Beleg](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261212.md#metricool-und-printful-am-12122026)
 
 - 2026-12-09 · 📣 **google ads pimp (Kipptag): Pyjama-Kampagne 24403263741 PAUSIERT (7 T: 35 Klicks, CHF 17.37, 0 Käufe); Uhren-Test 1205 läuft (CHF 5.66, Deckel 70, Pause von Hand 19.12.). Daten `dropship/google-ads-0512/`, Tore `dropship/tore/google-ads-besucher-0512.md`.** `GEDAECHTNIS-JOURNAL.md` 09.12. 📣
-- 2026-12-09 · 🔫 **Waffen-Volllauf blieb nach dem Neustart liegen (Stempel seit 01.12.): `uw_fortsetzen`/`still_gestorben` lasen die Vorab-Zeile «FERTIG: 0 aus dem Google-Kanal …» des Wächters als Lauf-Ende. Jetzt gilt nur «FERTIG waffen-guard …» (Gegenprobe `automation/uw_fortsetzen_test.sh`, alt rot / neu 4/4 grün); maskierende Zeile im Live-Log umbenannt, Aufseher setzt fort. Lehre: Schlusszeilen nur über einen Marker des Aufruf-Blocks erkennen.** `GEDAECHTNIS-JOURNAL.md` 09.12. 🔫
 
 
 
