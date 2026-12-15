@@ -2,8 +2,9 @@
 
 Der Generator baut private Monatsberichte. Die Verkaufsseite
 `ki-sichtbarkeit-monitor.html` bezieht den vorhandenen Abolink aus
-`js/checkout-config.js`. Der Generator liest keine Zahlungen und verschickt
-keine Berichte. Der Zeitplan in `.github/workflows/sichtbarkeit-monitor.yml`
+`js/checkout-config.js`. Der Generator kann die Zuordnung privater Aufträge
+zu bezahlten Stripe-Abos vor dem Lauf lesen. Er verschickt keine Berichte.
+Der Zeitplan in `.github/workflows/sichtbarkeit-monitor.yml`
 ist pausiert. Der manuelle Workflow hat bei einem normalen Checkout keine
 private Abodatei. Ein erfolgreicher Seitenbau bestätigt keinen Reportversand.
 
@@ -27,8 +28,10 @@ und Empfänger separat prüfen. Die Datei `abos.json` enthält wie in der
 Vorlage pro Eintrag eine dauerhafte eindeutige `id`, `firma`, `branche`,
 `ort`, `leistungen` und `email`. Fehlende Statusfelder belegen keine Zahlung.
 Wenn angegeben, müssen `status` den Wert `active` und `paid` den Wahrheitswert
-`true` haben. Bei widersprüchlichen Angaben, doppelten oder unsicheren IDs
-stoppt der gesamte Lauf vor der ersten Modellanfrage.
+`true` haben. Die lokale ID darf nicht mit `sub_` beginnen. Bei weiteren
+Feldern, widersprüchlichen Angaben, doppelten oder unsicheren IDs stoppt
+der gesamte Lauf vor der ersten Modellanfrage. Der folgende Aufruf ist
+nur für manuell geprüfte Aufträge ohne Stripe-Felder vorgesehen.
 
 ```bash
 # Aus monitor/ ausführen. Kann kostenpflichtige Anbieter aufrufen.
@@ -41,6 +44,43 @@ wiederholen. Unter Linux verhindert eine Sperre parallele Läufe im selben
 Datenordner. Auch beim bisherigen Aufruf ohne Option bleibt eine fehlende
 `monitor/abos.json` ein Abbruchgrund. Der Seitenbau schliesst den gesamten
 Ordner `monitor/` aus. Keine privaten Daten in Git ablegen.
+
+## Stripe-Abos vor dem Monatslauf prüfen
+
+Für diesen Modus in einer privaten Python-Umgebung das geprüfte SDK mit
+`python3 -m pip install 'stripe==17.1.0'` einschliesslich Abhängigkeiten
+verwenden. Erforderlich ist ein separat bereitgestellter, eingeschränkter
+Live-Schlüssel in `STRIPE_READ_ONLY_KEY`. Er braucht ausschliesslich
+Leserechte für Checkout-Sitzungen, Zahlungslinks, Positionen, Preise,
+Abos, Kunden und Rechnungen. Die Rechte vorab separat prüfen. Das
+Schlüsselpräfix allein belegt keine Beschränkung auf Lesezugriffe.
+Ausführliche SDK-Protokolle ausgeschaltet lassen.
+
+Im privaten Ordner braucht jeder Eintrag zusätzlich `stripe_abo` mit der
+eindeutigen Stripe-Abo-ID und eine zum Kundenkonto passende `email`.
+Die Zuordnung zur Firma vorab prüfen. Für manuell geprüfte Aufträge
+ohne Stripe einen getrennten Ordner verwenden.
+
+```bash
+# Aus monitor/ ausführen. Nur lesen, keine Modellanfragen oder Berichtsdateien.
+python3 -B generate_report.py --datenordner "$HOME/privat/monitor-stripe" --stripe pruefen
+
+# Prüft erneut und kann danach kostenpflichtige Modellanfragen auslösen.
+python3 -B generate_report.py --datenordner "$HOME/privat/monitor-stripe" --stripe berichte
+```
+
+Der Abgleich verlangt den konfigurierten Zahlungslink, einen abgeschlossenen
+bezahlten Checkout, dasselbe Produkt zum Monatspreis von 9 EUR und ein
+aktives, unpausiertes Abo mit bezahlter Rechnung für die laufende Periode.
+Bei Gutschriften nach Zahlung, mehrdeutigen Positionen, einem Lesefehler
+oder einer Drosselung stoppt der Lauf. Nach Klärung denselben Befehl
+wiederholen. Jede Ausführung prüft alle Zuordnungen erneut. Die Messung
+gilt weiterhin je Kalendermonat und Firmenprofil mit derselben Abo-ID.
+
+Der Abgleich importiert keine neuen Abos und erkennt Rückerstattungen und
+Zahlungsstreitfälle nicht vollständig. Für den laufenden Betrieb fehlen
+der Nachweis am echten Konto, signierte Zahlungs- und Aboereignisse
+und ein privater Test der Zustellung.
 
 ## Was beim nächsten Start passiert
 

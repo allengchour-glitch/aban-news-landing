@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import Mock, patch
 import generate_report as report
 from pruefung_seitenbau import MonitorSeitenbauTest
+from pruefung_stripe import StripeAbgleichTest
 
 
 class ReportStartTest(unittest.TestCase):

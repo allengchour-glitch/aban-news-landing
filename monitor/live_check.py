@@ -84,7 +84,8 @@ def _mentioned(answer, firma):
 def run_live(input_data, prompts, env=None):
     """Fragt alle Anbieter mit Key ab. Rückgabe: dict mit pro-Engine-Ergebnis + Aggregat.
     Gibt None zurück, wenn KEIN Live-Key gesetzt ist (dann nutzt der Aufrufer den Fallback)."""
-    env = env or os.environ
+    if env is None:
+        env = os.environ
     firma = (input_data.get("firma") or "").strip()
     if not firma:
         return None

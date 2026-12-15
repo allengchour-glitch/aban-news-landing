@@ -2,9 +2,9 @@
 """Baut Monatsberichte für den KI-Sichtbarkeits-Monitor.
 
 --beispiel läuft offline. Für private Berichte --datenordner ausserhalb
-des Repositorys verwenden. Die manuell geprüfte abos.json ist die Eingabe.
-Der Generator kann kostenpflichtige Modellanfragen auslösen. Er prüft
-keine Zahlungen und versendet keine Berichte.
+des Repositorys verwenden. --stripe pruefen gleicht nur die Zuordnung ab.
+--stripe berichte kann danach kostenpflichtige Modellanfragen auslösen.
+Der Generator versendet keine Berichte.
 """
 import argparse
 import hashlib
@@ -16,6 +16,7 @@ from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 import live_check
+import stripe_abgleich
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "ausgabe"
@@ -179,11 +180,14 @@ def lauf_sperren(ordner):
         os.close(fd)
 
 
-def auftraege(abos, verlauf, ym, out, beispiel):
+def auftraege(abos, verlauf, ym, out, beispiel, stripe_modus=None):
     """Den gesamten Lauf prüfen, bevor die erste Anfrage Geld kosten kann."""
     if not isinstance(abos, list) or not abos or not isinstance(verlauf, dict):
         raise ValueError("Aboliste leer oder ungültiges Datenformat")
     gesehen = set()
+    felder = {"id", "firma", "branche", "ort", "leistungen", "email", "status", "paid"}
+    if stripe_modus:
+        felder.add("stripe_abo")
     for nr, abo in enumerate(abos, 1):
         kennung = abo.get("id") if isinstance(abo, dict) else None
         if not isinstance(kennung, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,119}", kennung):
@@ -191,6 +195,8 @@ def auftraege(abos, verlauf, ym, out, beispiel):
         if kennung.casefold() in gesehen:
             raise ValueError(f"Eintrag {nr} mit doppelter Abo-ID")
         gesehen.add(kennung.casefold())
+        if kennung.startswith("sub_") or set(abo) - felder:
+            raise ValueError(f"Eintrag {nr} braucht eine lokale ID und passende Felder. Stripe mit --stripe prüfen.")
         if (("status" in abo and abo["status"] != "active")
                 or ("paid" in abo and abo["paid"] is not True)):
             raise ValueError(f"Eintrag {nr} mit widersprüchlichem Abo- oder Zahlungsstatus")
@@ -199,6 +205,8 @@ def auftraege(abos, verlauf, ym, out, beispiel):
                 or not all(isinstance(l, str) and l.strip() for l in abo.get("leistungen", []))):
             raise ValueError(f"Eintrag {nr} mit unvollständigen Firmendaten")
         daten = {k: abo.get(k) for k in ("id", "firma", "branche", "ort", "leistungen")}
+        if stripe_modus:
+            daten["stripe_abo"] = abo.get("stripe_abo")
         profil = hashlib.sha256(json.dumps(daten, sort_keys=True).encode()).hexdigest()
         stand = verlauf.get(kennung, {})
         if not isinstance(stand, dict):
@@ -225,8 +233,11 @@ def auftraege(abos, verlauf, ym, out, beispiel):
 
 def messen(abo, env):
     prompts = prompts_for(abo.get("branche", ""), abo.get("ort", ""), abo.get("leistungen", []))
+    # Keine Stripe-Daten oder Mailadresse an die Modellprüfung weiterreichen.
+    profil = {"id": abo["id"], "firma": abo["firma"]}
+    env = {k: v for k, v in env.items() if k.startswith(("ANTHROPIC_", "OPENAI_", "GEMINI_", "PERPLEXITY_"))}
     try:
-        ki = live_check.run_live(abo, prompts, env)
+        ki = live_check.run_live(profil, prompts, env)
         if ki is not None:
             # Keine Fehlermeldungen mit Anfragedetails im privaten Verlauf speichern.
             for engine in ki.get("engines", []):
@@ -242,10 +253,16 @@ def messen(abo, env):
     return None
 
 
-def bauen(abos, datei, out, beispiel):
+def bauen(abos, datei, out, beispiel, stripe_modus=None):
     ym = date.today().strftime("%Y-%m")
     verlauf = json.loads(datei.read_text(encoding="utf-8")) if not beispiel and datei.exists() else {}
-    plan = list(auftraege(abos, verlauf, ym, out, beispiel))
+    plan = list(auftraege(abos, verlauf, ym, out, beispiel, stripe_modus))
+    if stripe_modus:
+        link = stripe_abgleich.monitor_link()
+        stripe_abgleich.pruefen(abos, stripe_abgleich.leser(), link)
+        print(f"Monitor-Abos mit aktueller bezahlter Rechnung abgeglichen: {len(plan)}. Kein Versand.")
+        if stripe_modus == "pruefen":
+            return
     out.mkdir(mode=0o700, parents=True, exist_ok=True)
     wiederverwendet = 0
     unbekannt = 0
@@ -279,7 +296,8 @@ def bauen(abos, datei, out, beispiel):
             html += "\n" + entwurf
         atomar(ziel, html)
     print(f"Berichte {len(plan)}, Messungen wiederverwendet {wiederverwendet}, unbekannt {unbekannt}.")
-    print("Kein Abgleich mit Stripe und kein Versand.")
+    if not stripe_modus:
+        print("Kein Abgleich mit Stripe und kein Versand.")
 
 
 def main(argv=None):
@@ -288,7 +306,11 @@ def main(argv=None):
     modus.add_argument('--beispiel', action='store_true',
                        help='Offline-Beispiel ohne Anbieteraufruf oder Änderung des Aboverlaufs')
     modus.add_argument('--datenordner', type=Path, help='Privater Ordner ausserhalb des Repositorys')
+    parser.add_argument('--stripe', choices=('pruefen', 'berichte'),
+                        help='Abos lesend prüfen, mit berichte danach Monatsberichte bauen')
     args = parser.parse_args(argv)
+    if args.stripe and not args.datenordner:
+        parser.error("--stripe erfordert einen privaten --datenordner.")
     abos, datei, out = ABOS, VERLAUF, OUT
     if args.datenordner:
         basis = args.datenordner.resolve()
@@ -304,7 +326,7 @@ def main(argv=None):
         parser.error("Abodatei fehlt. Abbruch ohne Anbieteraufruf. Offline testen mit --beispiel.")
     try:
         with lauf_sperren(abos.parent):
-            bauen(json.loads(abos.read_text(encoding="utf-8")), datei, out, args.beispiel)
+            bauen(json.loads(abos.read_text(encoding="utf-8")), datei, out, args.beispiel, args.stripe)
     except (json.JSONDecodeError, UnicodeError):
         parser.error("Ungültige JSON-Datei. Bitte Abodatei und Verlauf prüfen.")
     except ValueError as fehler:
