@@ -17842,7 +17842,7 @@ function imVerkehrsAuto(x,z){
    Modell kam spaeter), darf hinaus. Die Figur hat 0,25 m Koerperradius.
    Grenzen: Bewohner, die das Spiel selbst fuehrt (Wegsuche), und Autos sind hiervon nicht erfasst. */
 var KOERPER=0.25,PROP_ZELLE=8,PROP_GRID={},PROP_N=-1,PROP_T=0,PROP_ZAHL=0;
-var PROP_DURCH=/rampe|treppe|steg|bruecke|teppich|platte|belag|markier|gleis|schiene|zebra|dach|pavillon|pergola|bogen|portal|arkade|eingang|blume|gras|schilf|rabatte|beet|busch|hecke|strauch|pflanz|landebahn|vorfahrt|anleger|landeplatz|hang|rodel|zelt|unterstand|tribuene|kaimauer|fahne|wimpel|girlande|seil|kabel|leine|spielturm|schaukel|klettergeruest|rutsche|wippe|kran|tor\b|grillplatz|eisbahn|dock|sandkasten|terrasse|auto|wagen|bus|lkw|limousine|kombi|sportwagen|lieferwagen|bagger|radlader|mischer|boot|schiff|gondel|zug|lok|tram|ente|schwan|katze|hund|reh|hase|heli|ballon|flugzeug|vogel|fisch|kuh|schaf|pferd|huhn/i;
+var PROP_DURCH=/rampe|treppe|steg|bruecke|teppich|platte|belag|markier|gleis|schiene|zebra|dach|pavillon|pergola|bogen|portal|arkade|eingang|blume|gras|schilf|rabatte|beet|busch|hecke|strauch|pflanz|landebahn|vorfahrt|anleger|landeplatz|hang|rodel|zelt|unterstand|tribuene|kaimauer|fahne|wimpel|girlande|seil|kabel|leine|spielturm|schaukel|klettergeruest|rutsche|wippe|kran|_tor[._]|grillplatz|eisbahn|dock|sandkasten|terrasse|auto|wagen|bus|lkw|limousine|kombi|sportwagen|lieferwagen|bagger|radlader|mischer|boot|schiff|gondel|zug|lok|tram|ente|schwan|katze|hund|reh|hase|heli|ballon|flugzeug|vogel|fisch|kuh|schaf|pferd|huhn/i;
 var PROP_STAMM=/baum|eiche|buche|ahorn|birke|fichte|tanne|pappel|weide|kastanie|linde|erle|ulme|kiefer|zypresse|palm|olive/i;
 var PROP_MAST=/laterne|mast|leuchte|ampel|schild|bake|pylon|schirm|kandelaber|stange|pfosten|wegweiser/i;
 var PROP_LISTE=[];
@@ -17851,7 +17851,8 @@ function propsBauen(){
   var halbX=GW*CS/2,halbZ=GH*CS/2;
   for(var i=0;i<G.length;i++){var w=G[i];if(!w||!w.parent)continue;var ud=w.userData||{};
     if(ud.nieAusblenden||ud._bewegt||w._bewegt)continue;
-    var d=ud.datei||"";if(!d||PROP_DURCH.test(d))continue;
+    var d=ud.datei||"",sockel=/stuetze/i.test(d);   /* Seilbahnstuetze: schlanker Mast auf Betonsockel; ihr Name enthaelt «seil» und fiele sonst unter die Ausnahmen */
+    if(!d||(!sockel&&PROP_DURCH.test(d)))continue;
     /* ⚠️ DER KASTEN LIEGT IM MODELL, NICHT IN DER WELT. Ein achsparalleler Weltkasten
        macht aus einem schraeg stehenden Zaun (2,9 x 0,2 m) ein 2,1 x 2,1 m grosses
        Quadrat — gemessen an th4_zaun_holz, th21_bauzaun_modul und th39_leitplanke.
@@ -17870,7 +17871,7 @@ function propsBauen(){
     if(h<0.6||kb[4]>0.7)continue;                                 /* flach oder schwebend */
     var mx=w.position.x+kb[0]*co+kb[1]*si,mz=w.position.z-kb[0]*si+kb[1]*co,hw,hd,art;
     if(Math.abs(mx)<halbX&&Math.abs(mz)<halbZ)continue;             /* eigenes Grundstueck: dort gelten Waende und Moebel */
-    var sockel=/stuetze/i.test(d);   /* Seilbahnstuetze: schlanker Mast auf einem Betonsockel, der breite Kasten kommt vom Ausleger oben (Bild b_stuetze) */
+    /* Sockel: der breite Kasten der Stuetze kommt vom Ausleger oben (Bild b_stuetze), gesperrt wird nur der Fuss. */
     if(sockel||PROP_STAMM.test(d)||PROP_MAST.test(d)){art=(PROP_MAST.test(d)||sockel)?"mast":"stamm";   /* Mast zuerst: in «Oberleitungsmast» steckt «erle» */
       hw=hd=sockel?Math.min(bx,bz)*0.12:(art==="mast"?0.22:Math.min(0.45,Math.max(0.2,Math.min(bx,bz)*0.08)));
       /* Stamm und Mast stehen am Ursprung des Modells, nicht in der Mitte von Krone oder Ausleger. */
