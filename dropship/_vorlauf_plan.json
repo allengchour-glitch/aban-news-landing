@@ -383,12 +383,12 @@
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
    "grund": "Vorrat leer (20:29 UTC)",
-   "letzter_versuch": "2026-12-15T20:29:00Z",
+   "letzter_versuch": "2026-12-15T20:38:37Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-15T20:29:00Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:38:37Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T20:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "karussell-20261218T2015": {
    "basis_utc": "2026-12-18T20:15:00Z",
@@ -907,33 +907,33 @@
   "pin-20261217T1340": {
    "basis_utc": "2026-12-17T13:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
    "letzter_versuch": "2026-12-15T20:37:48Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-15T20:37:48Z",
    "status": "reserviert",
    "termin_utc": "2026-12-17T13:40:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261217T1610": {
    "basis_utc": "2026-12-17T16:10:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T20:28:34Z",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:38:11Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-15T20:28:34Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:38:11Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T16:10:00Z",
    "versuche": 0
   },
   "pin-20261217T1840": {
    "basis_utc": "2026-12-17T18:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T20:28:47Z",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:38:24Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-15T20:28:47Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:38:24Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T18:40:00Z",
    "versuche": 0
   },
@@ -2593,6 +2593,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-15T20:37:48Z",
+ "stand": "2026-12-15T20:38:37Z",
  "version": 1
 }
