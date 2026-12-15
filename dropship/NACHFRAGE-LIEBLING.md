@@ -1,12 +1,12 @@
-# Nachfrage-Lieblinge (automatisch, 2026-12-14 13:18 UTC)
+# Nachfrage-Lieblinge (automatisch, 2026-12-15 16:13 UTC)
 
 > `automation/nachfrage_liebling.py`: Produktseiten mit ≥2 Warenkorb- oder ≥1 Kassen-Sitzung (90 T, nur Menschen) → Tag `nachfrage-liebling` → Vorrang in allen Social-Queues (nach `kunden-liebling`).
 
 | Handle | Sitzungen | Warenkorb | Kasse | Status |
 |---|---:|---:|---:|---|
-| rizinusol-wickel-wiederverwendbar-bauch-nacken | 87 | 9 | 5 | ✅ Tag |
+| rizinusol-wickel-wiederverwendbar-bauch-nacken | 89 | 9 | 5 | ✅ Tag |
 | 2-teiliges-leinen-set-provence-hemd-wide-leg-hose | 50 | 2 | 2 | ✅ Tag |
-| shirt-zum-selbstgestalten | 20 | 2 | 2 | ✅ Tag |
+| shirt-zum-selbstgestalten | 21 | 2 | 2 | ✅ Tag |
 | led-wasserwellen-projektionsleuchte-677504 | 19 | 2 | 2 | ✅ Tag |
 | thermo-strumpfhose-mit-fleece-futter-065536 | 16 | 2 | 0 | ✅ Tag |
 | kristall-set-3-teilig | 8 | 2 | 2 | — fehlt |
@@ -18,18 +18,18 @@
 | faltbare-katzenhangematte-mit-saugnapfen-639500 | 4 | 1 | 1 | ✅ Tag |
 | faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4 | 3 | 1 | 1 | ✅ Tag |
 | bondi-blue-petpullover-fur-katzen-760576 | 2 | 1 | 1 | ✅ Tag |
+| microneedling-gerat-dg04-mit-zwei-akkus-622300 | 2 | 1 | 1 | ✅ Tag |
+| draculagebiss-fga59774 | 2 | 1 | 1 | ✅ Tag |
 | waffel-und-kuchenform-fur-haushalt-557f6d | 2 | 1 | 1 | ✅ Tag |
 | polygel-nagelverlangerungs-kit-caefd5 | 2 | 1 | 1 | ✅ Tag |
-| draculagebiss-fga59774 | 2 | 1 | 1 | ✅ Tag |
-| microneedling-gerat-dg04-mit-zwei-akkus-622300 | 2 | 1 | 1 | ✅ Tag |
 | exquisite-herren-quarzuhr-604500 | 1 | 1 | 1 | ✅ Tag |
-| nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 | 1 | 1 | 1 | — DRAFT |
+| kinder-telefonuhr-mit-vielen-sprachen-186112 | 1 | 1 | 1 | ✅ Tag |
 | jeanskleid-mit-reverskragen-und-kurzen-armeln-615900 | 1 | 1 | 1 | ✅ Tag |
 | nibosi-quarzuhr-mit-edelstahlband-e89d0a | 1 | 1 | 1 | — DRAFT |
+| multifunktionaler-chronograph-sport-quarzuhr-026688 | 1 | 1 | 1 | ✅ Tag |
+| kubanische-gliederkette-mit-strass-45-cm-629400 | 1 | 1 | 1 | ✅ Tag |
+| nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 | 1 | 1 | 1 | — DRAFT |
 | scheinwerfer-vernebler-becher-a1978c | 1 | 1 | 1 | ✅ Tag |
 | dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600 | 1 | 1 | 1 | ✅ Tag |
 | irisierender-opalring-aus-925-sterling-silber-614500 | 1 | 1 | 1 | — DRAFT |
-| multifunktionaler-chronograph-sport-quarzuhr-026688 | 1 | 1 | 1 | ✅ Tag |
 | y2k-harajuku-hoodie-mit-nieten-629700 | 1 | 1 | 1 | ✅ Tag |
-| kinder-telefonuhr-mit-vielen-sprachen-186112 | 1 | 1 | 1 | ✅ Tag |
-| kubanische-gliederkette-mit-strass-45-cm-629400 | 1 | 1 | 1 | ✅ Tag |

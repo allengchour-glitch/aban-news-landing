@@ -35,6 +35,12 @@
 
 
 
+
+## 📬 «zoho mail machen» (15.12.2026 ~16:15 UTC): Zoho-Posteingang gelesen
+- **Fortura (sgertsch@, 14.12., PDF gelesen):** Versandpauschale für Streckenlieferungen ab **01.04.2027 CHF 15.00 exkl. MwSt** (≈16.22 inkl.) je Bestellung, bis 31.03.2027 gilt die alte (in unitCost steckt bisher «DPD 9.50») → +≈6.72 je Fortura-Bestellung. Erinnerung `trig_01F1etKZ6f95euZ882fS54LW` am 01.03.2027: Margen messen, Preisplan dem Betreiber vorlegen. Keine Antwort nötig.
+- **CJ (14.12. ~22:04 UTC) zu LX1056/LX1058:** wieder nur «Ticket im Portal oder Online-Chat», keine Ursache, kein Datum. LX1056 laut API 15.12. weiter UNSHIPPED. Nur Portal-Ticket (Betreiber/Cowork) bleibt.
+- Rest Info, nichts zu tun: TikTok-Werbung, Shopify-Auszahlung 14.12. (72.69), csv4you-Registrierung erfolgreich (Bestätigung erledigt), Schmuckzone-Bestellung 468471 (Lizenz, vom Betreiber), Shirtee-Willkommen, Google-Merchant-Kontingentanfrage, Judge.me-Statistik, AK-Empfangsbestätigung.
+
 ## 📊 «weiter machen und verb.» (15.12.2026 ~16:00 UTC): Einstiegsseiten + Werbung gemessen, nichts Neues zu reparieren
 - ShopifyQL 14 T nach Einstiegsseite: Startseite 294 Sitzungen / 124 mit Korb / 27 Kasse / 1 Kauf (Korbquote unplausibel hoch, vermutlich eigene/Bot-Sitzungen — nicht weiter verfolgt); Uhren-Seiten aus der Werbung ~100 Sitzungen, 0–1 Korb. Uhren-Produkte selbst sauber (8–10 Bilder, Text, Farben, 33.90–43.90). Wahrscheinlicher Bremser: Lieferzeit 10–20 Werktage vor Weihnachten — strukturell, nicht reparierbar.
 - Google Ads «Uhren-Test 1205» steht PAUSIERT (05.–15.12.: 97 Klicks, CHF 45.51, 0 Käufe); Pyjama-Kampagne ebenfalls pausiert. Microsoft (Kampagne bis 19.12.) nicht messbar: HYPD hat das Konto «nicht ausgewählt», Opus-Growth-Probezeit abgelaufen. Shopify sieht bing seit 07.12.: 24 Sitzungen, 1 Korb, 0 Käufe.
