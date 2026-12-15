@@ -59,6 +59,71 @@ const Party=(()=>{
     modal.classList.add('partyDialog');
     if(!playerNames[0]&&!invite)$('#nickname').setAttribute('placeholder','Spitznamen eingeben')
   }
+  // Ein Raumlink verlangt immer eine ausdrückliche Profilwahl. Die Liste
+  // verweist auf stabile lokale IDs, auch wenn sich die Reihenfolge ändert.
+  let invitedId='',inviteRows=[];
+  function invitation(pin,id='',message=''){
+    if(!available()||!InviteQR.url(pin))return;
+    at=0;origin='invite';code=pin;
+    const chosen=id&&Profiles.byId(id);
+    invitedId=chosen?id:'';
+    const list=Profiles.list();
+    inviteRows=list.map(p=>Profiles.idOf(p.name));
+    const card=p=>avatar(p.hero)+'<span><bdi>'+escapeHTML(p.name)+'</bdi><small>'+roster[p.hero].name+
+      ' · Level '+Progress.rank(p.stats).level+' · '+p.stats.wins+(p.stats.wins===1?' Sieg':' Siege')+'</small></span>';
+    const ticket='<div class="inviteTicket">'+avatar(0)+avatar(1)+
+      '<div><small>Raumcode</small><b id="invitePin">'+pin+'</b><span>Alle gegen alle · 2–4 Spieler</span></div></div>';
+    const noticeText=message?'<p class="roomMessage" role="status">'+escapeHTML(message)+'</p>':'';
+    let content='';
+    if(chosen){
+      content='<div class="inviteConfirm">'+title('Dein Profil')+
+        '<div class="invPlayer invChosen">'+card(chosen)+icon('check')+'</div>'+
+        '<p>Die anderen im Raum sehen deinen Namen, Helden, dein Level und deine Gesamtsiege.</p>'+
+        btn('inviteJoin',icon('swords')+'Raum beitreten',0,'primary')+btn('inviteChange','Anderes Profil wählen')+'</div>'
+    }else{
+      const rows=list.map((p,i)=>btn('invitePick',card(p)+icon('next'),i,'invPlayer')).join('');
+      content=(rows?'<div class="inviteExisting">'+title('Mit welchem Profil spielst du?')+
+        '<div class="inviteList">'+rows+'</div></div>':'')+
+        '<div class="inviteNew"><label for="nickname">'+(rows?'Neues Profil':'Wie möchtest du heißen?')+'</label>'+
+        '<div class="nickRow"><input id="nickname" type="text" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Dein Spitzname">'+
+        btn('inviteCreate','Erstellen',0,'saveNick')+'</div><div id="nameError" role="status"></div>'+
+        '<p class="saveHint">'+notice()+'</p>'+(onlineSaves()?btn('restoreCloud','Mit Spielercode laden'):'')+'</div>'
+    }
+    panel('invite',chosen?'Bereit für den Kampf?':'Deine Einladung',ticket+noticeText+content);
+    modal.classList.add('partyDialog','inviteDialog');modal.scrollTop=0
+  }
+  function chooseInvite(a,n){
+    if(currentModal!=='invite'||!InviteQR.url(code))return;
+    if(a==='inviteChange'){invitation(code);return}
+    if(a==='inviteCreate'){
+      const field=$('#nickname'),error=$('#nameError');
+      if(!field)return;
+      const name=Profiles.clean(field.value);
+      if(!name||Profiles.get(name)){
+        error.textContent=name?'Diesen Namen gibt es schon. Wähle das Profil aus oder nutze einen anderen Namen.':'Gib zuerst deinen Spitznamen ein.';
+        field.focus();return
+      }
+      // Beim Erstellen bleibt auch ein bisher namenloses Profil erhalten.
+      const created=Profiles.select(0,name,seat(0).hero);
+      if(!created)return;
+      renderMenu();
+      if(onlineSaves())CloudSave.enable(created.name);
+      invitation(code,Profiles.idOf(created.name),Profiles.persistent?'Profil erstellt.':'Profil nur für diese Sitzung erstellt.');
+      return
+    }
+    const id=a==='invitePick'?inviteRows[n]:invitedId;
+    const p=id&&Profiles.byId(id);
+    if(!p){invitation(code,'','Wähle bitte ein verfügbares Profil.');return}
+    if(a==='invitePick'){invitation(code,id);return}
+    use(p.name);
+    if(onlineSaves())CloudSave.enable(p.name);
+    clearInvite();
+    Room.open(code)
+  }
+  function clearInvite(){
+    if(/^#raum=/i.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search);
+    invitedId='';inviteRows=[]
+  }
   function profiles(i,from){
     at=i;origin=from;editing='';
     const rows=Profiles.list().map((p,n)=>'<div class="person">'+
@@ -84,7 +149,8 @@ const Party=(()=>{
     modal.classList.add('partyDialog')
   }
   function back(){
-    if(origin==='party')open(code);
+    if(origin==='invite')invitation(code);
+    else if(origin==='party')open(code);
     else playerPanel(at)
   }
   let previous='',target='';
@@ -125,6 +191,9 @@ const Party=(()=>{
     try{
       const name=await CloudSave.recover(input.value);
       if(!input.isConnected)return;
+      if(origin==='invite'){
+        invitation(code,Profiles.idOf(name),'Spielstand geladen.');return
+      }
       use(name);back();
       $('#nameError').textContent='Spielstand geladen.'
     }catch(e){
@@ -146,6 +215,7 @@ const Party=(()=>{
     if(currentModal==='party')code=$('#roomCode')?.value||'';
     switch(a){
       case 'party':open();break;
+      case 'invitePick':case 'inviteCreate':case 'inviteJoin':case 'inviteChange':chooseInvite(a,n);break;
       case 'showBalance':case 'showRanking':case 'myCode':case 'showLevel':case 'restoreCloud':tools(a);break;
       case 'cloudBack':returnTo();break;
       case 'loadCloud':restore();break;
@@ -203,6 +273,7 @@ const Party=(()=>{
     }
   }
   function close(){
+    if(currentModal==='invite'){clearInvite();return false}
     if(['cloudCode','cloudLoad','progress'].includes(currentModal)){returnTo();return true}
     if(currentModal==='profileList'){back();return true}
     if(currentModal==='manage'||currentModal==='remove'){profiles(at,origin);return true}
@@ -210,5 +281,5 @@ const Party=(()=>{
     if(currentModal==='party'&&$('#nickname').value.trim())read();
     return false
   }
-  return {open,action,field,acceptLocal,close}
+  return {open,invitation,action,field,acceptLocal,close}
 })();
