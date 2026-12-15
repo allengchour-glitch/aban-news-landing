@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kit-Download nach unterbrochener Prüfung · 15.12.2026
+
+QUELLE Main f7d1b9eba, Übergabe R467 und offene Arbeiten abgeglichen.
+Die öffentliche deutsche und englische Rückkehrseite enthielten denselben
+Prüfcode wie im Repository. Bei fehlendem AbortController, einem sofortigen
+Anfragefehler oder einem wiederhergestellten gesperrten Knopf konnte die
+Anzeige bei der Zahlungsprüfung stehen bleiben.
+
+Beide Seiten lassen die Prüfung nach Fehlern manuell erneut zu. Die Frist
+umfasst auch das Lesen der Antwort. Späte Antworten ändern das Ergebnis
+eines neuen Versuchs nicht. Ohne JavaScript oder nötige Browserfunktionen
+bleibt ein Hinweis zum Browserwechsel und gegen einen zweiten Kauf sichtbar.
+Die serverseitige Zuordnung aus der bisherigen Lieferprüfung bleibt bestehen.
+
+GEMESSEN mit simulierten Antworten in Chromium bei 320 und 390 Pixeln
+vorher 8 von 36, danach 36 von 36 Fällen bestanden. Weitere 84 Browserfälle,
+152 Lieferprüfungen und 545 Kaufwegprüfungen bestanden. Im Katalogtest
+stimmten 52 Zuordnungen auch im alten Format. Alle 2652 vertauschten
+Zuordnungen blieben gesperrt. Keine Zahlung oder geschützte Datei abgerufen.
+Reale Kaufabschlüsse, Supportaufwand und finanzielle Wirkung sind unbekannt.
+
 ## Bezahlte Monitor-Abos vor dem Monatslauf prüfen · 15.12.2026
 
 QUELLE Stand 3850ef8db und `js/checkout-config.js`. GEMESSEN mit
