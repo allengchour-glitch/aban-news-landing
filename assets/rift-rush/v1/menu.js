@@ -270,6 +270,11 @@ function panel(id,heading,content,wide=false,lock=false){
 function closePanel(){
   editKey=-1;
   if(currentModal==='result')return;
+  if(currentModal==='career'||currentModal==='ranking'){
+    const a=Career.back();
+    if(!a)return;
+    if(a!=='close'){clickAction(a,0);return}
+  }
   if(typeof Room!=='undefined'&&Room.active){Room.closePanel();return}
   if(Party.close())return;
   if(currentModal==='music'&&paused)AudioFX.scene('pause');
@@ -309,7 +314,7 @@ function playerPanel(i){
     (d===-1?title('Schwierigkeit')+options('level',diffs,seat(i).level):`
       <label for="nickname">Spielername</label>
       ${Party.field(i,playerNames[i])}
-      ${typeof CloudSave!=='undefined'&&CloudSave.available()?'<p class="saveHint">„Speichern“ sichert dein Profil verschlüsselt auf dem Server.</p>':''}
+      ${typeof CloudSave!=='undefined'&&CloudSave.available()?'<p class="saveHint">Beim Speichern und nach dem Kampf sichern wir dein Profil verschlüsselt auf dem Server.</p>':''}
       ${btn('profiles',icon('user')+'Profile wechseln',i)}
       <p>${useTouch()?i?'Weitere Spieler am selben Gerät brauchen ein Gamepad oder eine Tastatur. Für eigene Handys wählt „Online & Profile“.':'Du steuerst mit den Bildschirmtasten.':''}</p>
       ${title('Steuerung · Tastatur')}${options('device',[1,2,3,4].map(k=>'Set '+k),d)}
@@ -471,6 +476,7 @@ function statsPanel(){
   const goals=[['Erster Sieg',record.wins,1],['Combo-Meister',record.combo,10],['Parade-Profi',record.parries,10],['Volle Kraft',record.ults,20],['Legende',record.clears,1],['Meister der 36',record.heroes.length,36]];
   panel('stats','Statistik & Erfolge',(playerNames[0]?Progress.bar(record):'')+'<p>Ergebnisse · '+escapeHTML(playerNames[0]||'Gerätebilanz')+'. Training zählt nicht.</p><div class="numbers">'+
     [['Kämpfe',record.played],['Siege',record.wins],['K. o.',record.kos],['Arcade',record.arcade+'/5']].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
+    (playerNames[0]?btn('statsSelf','Meine Kampfbilanz'):'')+btn('statsList',icon('trophy')+'Lokale Rangliste')+
     goals.map(([name,n,goal])=>`<div class="achievement ${n>=goal?'unlocked':''}">${icon('trophy')}<b>${name}</b><span>${n} / ${goal}</span></div>`).join('')+
     '<p>Schließe für „Legende“ alle fünf Arcade-Kämpfe ab. Gewinne für „Meister der 36“ mit allen Helden.</p>'+foot())
 }
@@ -479,34 +485,81 @@ function pausePanel(){
     (isTraining()?btn('dummy',icon('target')+'Trainingspartner'):'')+
     btn('settings',icon('settings')+'Einstellungen')+btn('restart',isTraining()?'Training zurücksetzen':'Kampf neu starten')+btn('leave','Zur Auswahl'));
 }
+// Genau eine Abrechnung pro abgeschlossenem Kampf. Wiederholung und
+// Profilansicht können den Ergebnisbildschirm danach beliebig oft öffnen.
+function settleMatch(me,cleared){
+  const id=Profiles.matchId(),time=Math.floor(Date.now()/1000);
+  const mode=game.options.online?'online':game.arcade?'arcade':game.raid?'raid':game.team?'team':'versus';
+  const results=[];
+  function award(record,f,personal){
+    const victory=game.winner===f.team,draw=game.winner<0;
+    record.played++;record.wins+=+victory;record.kos+=f.kos;record.combo=Math.max(record.combo,f.best);
+    record.ults+=f.ults;record.parries+=f.parries;record.clears+=+(cleared&&victory);
+    if(victory&&!record.heroes.includes(f.hero.id))record.heroes.push(f.hero.id);
+    if(game.arcade&&victory)record.arcade=Math.max(record.arcade,game.options.arc+1);
+    if(!personal)return;
+    record.losses+=+(!victory&&!draw);record.draws+=+draw;
+    if(!victory){record.lastBreak=time;record.streakStart=0}
+    else if(!record.streak)record.streakStart=time;
+    record.streak=victory?record.streak+1:0;
+    record.bestStreak=Math.max(record.streak,record.bestStreak);
+    record.damage+=f.damage;record.hits+=f.hits;
+    record.bestDamage=Math.max(record.bestDamage,f.damage);
+    record.rounds+=game.round;record.roundWins+=game.wins[f.team];
+    if(game.options.online){record.onlinePlayed++;record.onlineWins+=+victory}
+    const hero=f.hero.index;
+    record.byHero[hero][0]++;record.byHero[hero][1]+=+victory;
+    record.history.unshift({id,time,hero,stage:game.stage,mode,result:victory?'win':draw?'draw':'loss',
+      damage:f.damage,kos:f.kos,combo:f.best})
+  }
+  award(stats,game.roster[me],false);
+  saveData('stats',stats);
+  for(const f of game.roster){
+    if(f.device<0||!f.profileId||game.options.online&&f.i!==me)continue;
+    const was=Profiles.byId(f.profileId);
+    if(!was)continue;
+    const now=Profiles.recordId(f.profileId,f.hero.index,record=>award(record,f,true));
+    if(!now)continue;
+    results[f.i]={before:was.stats,after:now.stats};
+    if(typeof CloudSave!=='undefined')CloudSave.enable(now.name)
+  }
+  return results
+}
+function scoreCards(){
+  return '<div class="matchRecords">'+game.roster.map(f=>{
+    const row=game.results[f.i],p=row&&Profiles.byId(f.profileId);
+    if(!p)return '';
+    const level=Progress.rank(row.after),xp=level.xp-Progress.rank(row.before).xp;
+    const s=p.stats,quote=s.played?Math.round(s.wins*100/s.played):0;
+    const info=typeof CloudSave!=='undefined'&&CloudSave.available()?CloudSave.info(p.name):null;
+    const status=info?'<small data-cloud-status="'+f.profileId+'">'+escapeHTML(info.text)+'</small>':
+      '<small>'+(Profiles.persistent?'Auf diesem Gerät gespeichert':'Nur für diese Sitzung')+'</small>';
+    return '<button class="matchRecord" '+dataAct('matchStats',f.i)+'><img src="'+img(f.hero.index)+'" alt="">'+
+      '<span><b>'+escapeHTML(p.name)+'</b><strong>'+s.wins+(s.wins===1?' Sieg':' Siege')+' · '+quote+' %</strong>'+
+      '<small>Level '+level.level+' · +'+xp+' XP'+(s.streak>1?' · '+s.streak+' Siege in Folge':'')+'</small>'+status+'</span>'+icon('next')+'</button>'
+  }).join('')+'</div>'
+}
 function result(){
+  if(!game||game.practice||game.phase!=='done')return;
   const me=game.options.localSeat??0,s=game.roster[me];
-  const before=Profiles.get(s.profile)?.stats;
   const won=game.winner===s.team,draw=game.winner<0;
   const champ=game.units.find(f=>f.team===game.winner);
   const next=game.arcade&&won&&arc<4,cleared=game.arcade&&won&&arc===4;
-  function award(record,f){
-    const victory=game.winner===f.team;
-    record.played++;record.wins+=+victory;record.kos+=f.kos;record.combo=Math.max(record.combo,f.best);
-    record.ults+=f.ults;record.parries+=f.parries;record.clears+=+cleared;
-    if(victory&&!record.heroes.includes(f.hero.id))record.heroes.push(f.hero.id);
-    if(game.arcade&&victory)record.arcade=Math.max(record.arcade,arc+1)
+  if(!game.results){
+    game.results=settleMatch(me,cleared);
+    AudioFX.scene('result');AudioFX.play(won?'win':'lose')
   }
-  award(stats,s);
-  for(const f of game.roster){
-    if(f.device<0||game.options.online&&f.i!==me)continue;
-    Profiles.record(f.profile,f.hero.index,record=>award(record,f))
-  }
-  saveData('stats',stats);
-  AudioFX.scene('result');AudioFX.play(won?'win':'lose');
+  const own=game.results[me];
   const line=draw?'Unentschieden':game.team?(won?'Team Blau':game.raid?'Der Boss':'Team Rot')+' gewinnt':escapeHTML(champ.seat.profile||champ.hero.name)+' gewinnt';
   panel('result',cleared?'Arcade geschafft!':line,
     (champ?`<div class="victor"><img src="${img(champ.hero.index)}" alt=""><b>${escapeHTML(game.team?line:champ.seat.display)}</b></div>`:'')+
-    '<div class="score"><small>Kämpfer</small><small>Siege</small><small>Schaden</small><small>Kombo</small><small>K. o.</small>'+
+    '<div class="score"><small>Kämpfer</small><small>Runden</small><small>Schaden</small><small>Kombo</small><small>K. o.</small>'+
     game.roster.map(f=>`<b style="color:${f.tint}">${escapeHTML(f.display)}</b><span>${game.wins[f.team]}</span><span>${f.damage}</span><span>${f.best}</span><span>${f.kos}</span>`).join('')+'</div>'+
-    Progress.summary(before,Profiles.get(s.profile)?.stats)+
-    (game.options.online?btn('roomReturn','Zurück in den Raum',0,'primary')+btn('roomExit','Raum verlassen'):
-    btn(next?'nextArcade':cleared?'againArcade':'restart',next?'Nächster Kampf':cleared?'Neue Arcade-Leiter':game.arcade?'Nochmal versuchen':'Revanche',0,'primary')+
+    (own?Progress.summary(own.before,own.after):'')+
+    (game.options.online?btn('roomReturn','Zurück in den Raum',0,'primary'):
+    btn(next?'nextArcade':cleared?'againArcade':'restart',next?'Nächster Kampf':cleared?'Neue Arcade-Leiter':game.arcade?'Nochmal versuchen':'Revanche',0,'primary'))+
+    title('Gesamtbilanz')+scoreCards()+
+    (game.options.online?btn('roomExit','Raum verlassen'):
     (Replay.length?btn('replay',icon('play')+'Letzte Sekunden ansehen'):'')+
     btn('leave','Zur Auswahl')),true,true)
 }
@@ -524,9 +577,14 @@ function assignDevice(d){
   renderMenu();playerPanel(selected)
 }
 function clickAction(a,n,el){
+  if(a.startsWith('career')&&Career.action(a,n,el))return;
   if(currentModal==='player'&&['controller','device','pad'].includes(a))Party.acceptLocal();
   const refresh=()=>{if(!game)renderMenu()};
   switch(a){
+    case 'matchStats':Career.show(Profiles.byId(game.roster[n].profileId),'toResult');break;
+    case 'toResult':result();break;
+    case 'statsList':Career.board('stats');break;
+    case 'statsSelf':Career.show(Profiles.get(playerNames[0]),'stats');break;
     case 'replay':Replay.open();break;
     case 'playback':Replay.toggle();break;
     case 'replaySpeed':Replay.cycleSpeed();break;

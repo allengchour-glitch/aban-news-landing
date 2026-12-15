@@ -140,3 +140,29 @@
   .roomTools [data-act=roomLevel]{min-width:4.6em}
   .saveTools .mini{font-size:.85em}
 }
+.recordLinks,.matchRecords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em;margin-top:.55em}
+.recordLinks button,.matchRecord{display:flex;align-items:center;justify-content:center;gap:.54em;min-width:0;min-height:43px}
+.recordLinks button:only-child,.matchRecord:only-child{grid-column:1/-1}
+.recordLinks .mini{color:#8bdeff;background:#58c4ff10;border-color:#58c4ff40}
+.recordLinks svg,.matchRecord svg{width:1.1em;height:1.1em;flex:none}
+.matchRecord{justify-content:flex-start;gap:.7em;padding:.62em .7em;text-align:left;border-radius:6px;border:1px solid #414759;background:#121523}
+.matchRecord img{width:3.8em;aspect-ratio:1;object-fit:cover;border-radius:5px}
+.matchRecord>span{min-width:0;flex:1}
+.matchRecord b,.matchRecord strong,.matchRecord small{display:block;overflow-wrap:anywhere}
+.matchRecord b{font-size:1.08em}
+.matchRecord strong{color:#ffdf32;font:1.32em Drive;text-transform:uppercase;letter-spacing:.015em}
+.matchRecord small{color:#ced3e5;font-size:.86em}
+.matchRecord small+small{color:#87d6f4;margin-top:.2em}
+.matchRecord:hover,.recordLinks button:hover{border-color:var(--y)}
+.mbody .roomSession{font-size:.86em;margin:.4em 0}
+@media(max-width:610px){
+  .matchRecords{grid-template-columns:minmax(0,1fr)}
+  .matchRecord img{width:3.35em}
+}
+
+.memberScore{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;row-gap:0}
+.roomTotal{font-size:.82em;font-weight:700;color:#adc4dd}
+.roomWins+.roomTotal{font-size:.76em}
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px){
+  .mbody .connectBox,.mbody .members{grid-row:1/9}
+}

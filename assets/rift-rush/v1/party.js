@@ -5,8 +5,14 @@ const Party=(()=>{
   const available=()=>typeof Room!=='undefined';
   const avatar=(h)=>'<img alt="" src="'+img(h)+'">';
   const onlineSaves=()=>typeof CloudSave!=='undefined'&&CloudSave.available();
-  const notice=()=>onlineSaves()?'Beim Speichern oder Online-Spielen sichern wir Spitzname, Held und Erfolge verschlüsselt auf dem Server.':Profiles.persistent?'Profile bleiben in diesem Browser. Nutze einen Spitznamen.':'Speicher blockiert. Die Profile bleiben nur bis zum Neuladen.';
+  const notice=()=>onlineSaves()?'Beim Speichern und nach dem Kampf sichern wir Spitzname, Held und Bilanz verschlüsselt auf dem Server.':Profiles.persistent?'Profile bleiben in diesem Browser. Nutze einen Spitznamen.':'Speicher blockiert. Die Profile bleiben nur bis zum Neuladen.';
   function use(name){
+    // Der erste eigene Name darf das automatisch angelegte Profil übernehmen.
+    // In „Neues Profil“ bleiben eigene und fremde Spielstände stets getrennt.
+    if(currentModal!=='profileList'&&Profiles.provisional(playerNames[at])&&Profiles.clean(name)&&!Profiles.get(name)){
+      Profiles.rename(playerNames[at],name);
+      if(onlineSaves())CloudSave.enable(playerNames[at])
+    }
     const p=Profiles.select(at,name,seat(at).hero);
     if(p)seat(at).hero=p.hero;
     if(at===selected)page=Math.floor(seat(at).hero/12);
@@ -36,16 +42,20 @@ const Party=(()=>{
     const profile=here(), hero=roster[seat(0).hero];
     const info=onlineSaves()&&profile?CloudSave.info(profile.name):null;
     const hint=info?.code?serverHint(info)+' · '+profile.stats.wins+(profile.stats.wins===1?' Sieg':' Siege'):notice();
+    const details=(profile?btn('showBalance',icon('swords')+'Bilanz',0,'mini'):'')+
+      btn('showRanking',icon('trophy')+'Rangliste',0,'mini');
     const online=available()?'<div class="connectBox">'+
       '<div class="roomTitle"><b>Alle gegen alle</b><span>2–4 Handys</span></div>'+
       (invite?'<p class="inviteNote">Du hast eine Einladung. Gib deinen Namen ein und tippe auf Beitreten.</p>':btn('roomCreate',icon('swords')+'Raum erstellen',0,'primary'))+
       '<div class="joinRow"><input type="text" id="roomCode" placeholder="Raumcode" maxlength="6" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Raumcode" value="'+escapeHTML(code)+'">'+
       btn('roomJoin','Beitreten',0,invite?'invited':'secondary')+'</div><p id="roomError" role="status">'+escapeHTML(message)+'</p>'+
-      '<p>Jeder spielt auf dem eigenen Handy. Der Gastgeber wählt Arena und Regeln vor dem Erstellen. PeerJS verbindet die Geräte. Name, Level, Held und Eingaben werden im Raum geteilt.</p></div>':
+      '<p>Jeder spielt auf dem eigenen Handy. Der Gastgeber wählt Arena und Regeln vor dem Erstellen. PeerJS verbindet die Geräte. Im Raum teilt ihr Name, Level, Held, Gesamtsiege und Eingaben.</p></div>':
       '<a class="webLink" href="https://abannews.com/rift-rush#online">Auf eigenen Handys online spielen ↗</a>';
     panel('party',available()?'Online & Profile':'Spieler & Profile',
       '<div class="identity">'+avatar(hero.index)+'<div><small>Dein Held</small><b>'+hero.name+'</b></div>'+btn('profiles',icon('user')+'Profile',0,'mini')+'</div>'+
-      '<label for="nickname" class="partyLabel">Dein Spielername</label>'+field(0,playerNames[0])+'<p class="saveHint">'+hint+'</p>'+saveTools(profile)+online);
+      '<label for="nickname" class="partyLabel">Dein Spielername</label>'+field(0,playerNames[0])+'<p class="saveHint">'+hint+'</p>'+saveTools(profile)+
+      (profile&&Profiles.provisional(profile.name)?'<p class="saveHint">Dein erster eigener Name übernimmt diese Bilanz. Für eine andere Person wähle „Profile“.</p>':'')+
+      '<div class="recordLinks">'+details+'</div>'+online);
     modal.classList.add('partyDialog');
     if(!playerNames[0]&&!invite)$('#nickname').setAttribute('placeholder','Spitznamen eingeben')
   }
@@ -56,7 +66,7 @@ const Party=(()=>{
       '<span><b>'+escapeHTML(p.name)+'</b><small>'+roster[p.hero].name+' · Level '+Progress.rank(p.stats).level+' · '+p.stats.wins+(p.stats.wins===1?' Sieg':' Siege')+'</small></span>'+icon(p.name===playerNames[i]?'check':'next')+'</button>'+
       btn('manageName',icon('sliders'),n,'mini')+'</div>').join('');
     panel('profileList','Profile wechseln',title('Neues Profil')+field(i,'')+
-      (onlineSaves()?'<p class="saveHint">'+notice()+'</p>'+btn('restoreCloud','Mit Spielercode laden'):'')+title('Gespeicherte Spieler')+
+      (onlineSaves()?'<p class="saveHint">'+notice()+'</p>'+btn('restoreCloud','Mit Spielercode laden'):'')+btn('showRanking',icon('trophy')+'Lokale Rangliste')+title('Gespeicherte Spieler')+
       (rows||'<p>Hier erscheinen deine gespeicherten Profile.</p>')+
       btn('profileBack','Zurück'));
     modal.classList.add('partyDialog');
@@ -68,7 +78,7 @@ const Party=(()=>{
     panel('manage','Profil bearbeiten',
       '<div class="identity">'+avatar(p.hero)+'<div><small>Zuletzt gespielt</small><b>'+roster[p.hero].name+'</b></div></div>'+
       field(at,p.name,true)+'<div class="numbers">'+[['Kämpfe',s.played],['Siege',s.wins],['Kombo',s.combo],['K. o.',s.kos]].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
-      Progress.bar(s)+btn('showLevel','Titel und Erfolge')+
+      Progress.bar(s)+btn('showBalance','Kampfbilanz und Verlauf')+btn('showLevel','Titel und Erfolge')+
       (onlineSaves()?btn('myCode',CloudSave.info(p.name).code?'Mein Code':'Auf dem Server sichern'):'')+
       btn('profileList','Zurück zu den Profilen')+btn('removeName','Profil löschen',0,'secondary danger'));
     modal.classList.add('partyDialog')
@@ -86,6 +96,8 @@ const Party=(()=>{
   function tools(a){
     previous=currentModal;
     target=previous==='manage'?editing:playerNames[at];
+    if(a==='showBalance'){Career.show(Profiles.get(target),'cloudBack');return}
+    if(a==='showRanking'){Career.board('cloudBack');return}
     if(a==='showLevel'){Progress.show(Profiles.get(target),'cloudBack');return}
     if(!onlineSaves())return;
     if(a==='restoreCloud'){
@@ -134,7 +146,7 @@ const Party=(()=>{
     if(currentModal==='party')code=$('#roomCode')?.value||'';
     switch(a){
       case 'party':open();break;
-      case 'myCode':case 'showLevel':case 'restoreCloud':tools(a);break;
+      case 'showBalance':case 'showRanking':case 'myCode':case 'showLevel':case 'restoreCloud':tools(a);break;
       case 'cloudBack':returnTo();break;
       case 'loadCloud':restore();break;
       case 'deleteBoth':removeRemote();break;

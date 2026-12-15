@@ -12,10 +12,90 @@ const Profiles=(()=>{
     return ()=>listeners.delete(fn)
   }
   const fields=['played','wins','kos','combo','arcade','clears','ults','parries'];
+  const totals=['played','wins','kos','ults','parries','clears','losses','draws','rounds','roundWins',
+    'damage','hits','onlinePlayed','onlineWins'];
+  const peaks=['combo','arcade','bestStreak','bestDamage'];
+  const count=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+  const modes=['versus','team','raid','arcade','online'];
+  const outcomes=['win','loss','draw'];
+  function recentGames(log){
+    const games=[],seen=new Set();
+    if(!Array.isArray(log))return games;
+    for(const raw of log){
+      if(!raw)continue;
+      let {id,time,hero,stage,mode,result,damage,kos,combo}=raw;
+      if(Array.isArray(raw)){
+        [id,time,hero,stage,mode,result,damage,kos,combo]=raw;
+        mode=modes[mode];result=outcomes[result]
+      }
+      if(typeof id!=='string'||!/^[a-f0-9]{16}$/.test(id)||seen.has(id)||!validHero(hero)||
+        count(time)===0||time>253402300799||!Number.isInteger(stage)||stage<0||stage>=stages.length||
+        !modes.includes(mode)||!outcomes.includes(result))continue;
+      seen.add(id);
+      games.push({id,time,hero,stage,mode,result,damage:count(damage),kos:count(kos),combo:count(combo)});
+      if(games.length===10)break
+    }
+    return games
+  }
   function scores(s){
     const out={};
-    for(const k of fields)out[k]=Number.isSafeInteger(s?.[k])&&s[k]>=0?s[k]:0;
+    for(const k of [...totals,...peaks,'streak','streakStart','lastBreak'])out[k]=count(s?.[k]);
     out.heroes=Array.isArray(s?.heroes)?[...new Set(s.heroes.filter(h=>heroes.has(h)))]:[];
+    out.byHero=roster.map((_,i)=>{
+      const pair=s?.byHero?.[i],played=count(pair?.[0]);
+      return [played,Math.min(played,count(pair?.[1]))]
+    });
+    out.history=recentGames(s?.history);
+    return out
+  }
+  // Im verschlüsselten Spielstand nur die Werte der letzten zehn Kämpfe senden.
+  function packed(s){
+    return {...s,history:s.history.map(e=>[e.id,e.time,e.hero,e.stage,modes.indexOf(e.mode),
+      outcomes.indexOf(e.result),e.damage,e.kos,e.combo])}
+  }
+  // Neue Zähler seit dem letzten gemeinsamen Stand addieren. Alte Ausgänge
+  // bleiben unbekannt, weil früher nur Kämpfe und Siege erfasst wurden.
+  function mergeScores(remote,base,local){
+    const r=scores(remote),b=scores(base),l=scores(local),out=scores(r);
+    const plus=(a,n,p)=>a+Math.max(0,n-p);
+    for(const k of totals)out[k]=plus(r[k],l[k],b[k]);
+    for(const k of peaks)out[k]=Math.max(l[k],r[k]);
+    out.heroes=[...new Set([...r.heroes,...l.heroes])];
+    out.byHero=r.byHero.map((pair,i)=>pair.map((v,j)=>plus(v,l.byHero[i][j],b.byHero[i][j])));
+    const delta=(s)=>s.history.slice(0,Math.max(0,s.played-b.played));
+    const changes=[...delta(l),...delta(r)].sort((x,y)=>y.time-x.time);
+    out.history=recentGames([...changes,...r.history,...l.history]);
+    if(l.played>b.played&&r.played<=b.played){
+      out.streak=l.streak;out.streakStart=l.streakStart;out.lastBreak=l.lastBreak
+    }else if(l.played>b.played&&r.played>b.played){
+      const allWins=out.wins-b.wins===out.played-b.played;
+      // Die Zeitmarken der Serie erhalten auch lange Siegesserien, wenn der
+      // letzte verlorene Kampf schon aus dem Verlauf gefallen ist.
+      const lastStop=s=>{
+        if(s.played-b.played===s.wins-b.wins)return 0;
+        return s.lastBreak||delta(s).find(e=>e.result!=='win')?.time||delta(s).at(-1)?.time||0
+      };
+      const stop=Math.max(lastStop(l),lastStop(r));
+      out.lastBreak=stop||b.lastBreak;
+      const suffix=s=>{
+        const length=Math.min(s.streak,s.played-b.played);
+        if(lastStop(s)===stop||s.streakStart>stop)return length;
+        return delta(s).slice(0,length).filter(e=>e.time>stop&&e.result==='win').length
+      };
+      out.streak=allWins?b.streak+out.played-b.played:suffix(l)+suffix(r);
+      if(out.played-b.played===changes.length){
+        let run=b.streak;
+        for(const e of changes.slice().reverse()){
+          run=e.result==='win'?run+1:0;
+          out.bestStreak=Math.max(run,out.bestStreak)
+        }
+        out.streak=run
+      }
+      const starts=[l.streakStart,r.streakStart,...changes.filter(e=>e.result==='win').map(e=>e.time)]
+        .filter(t=>t>out.lastBreak);
+      out.streakStart=out.streak&&starts.length?Math.min(...starts):0
+    }
+    out.bestStreak=Math.max(out.streak,out.bestStreak);
     return out
   }
   const copy=p=>p?{name:p.name,hero:p.hero,stats:scores(p.stats)}:null;
@@ -58,7 +138,7 @@ const Profiles=(()=>{
         id=newId();migrated=true
       }
       ids.add(id);
-      db.players.push({id,name,hero:validHero(p.hero)?p.hero:0,stats:scores(p.stats)})
+      db.players.push({id,name,auto:p.auto===true,hero:validHero(p.hero)?p.hero:0,stats:scores(p.stats)})
     }
     for(let i=0;i<4;i++){
       const name=find(data.names?.[i])?.name;
@@ -98,12 +178,12 @@ const Profiles=(()=>{
     save()
   }
   names.splice(0,4,...db.names);
-  function select(i,name,hero){
+  function select(i,name,hero,auto=false){
     if(!Number.isInteger(i)||i<0||i>=4)return null;
     refresh();
     name=clean(name);
     const existing=find(name);
-    const p=name?(existing||{id:newId(),name,hero:validHero(hero)?hero:i,stats:scores(i===0?db.legacy:null)}):null;
+    const p=name?(existing||{id:newId(),name,auto,hero:validHero(hero)?hero:i,stats:scores(i===0?db.legacy:null)}):null;
     if(i===0&&p)db.legacy=null;
     for(let j=0;j<4;j++){
       if(j===i)names[j]=p?.name||'';
@@ -123,6 +203,7 @@ const Profiles=(()=>{
     const p=find(oldName),other=find(name);
     name=clean(name);
     if(!p||!name||(other&&other!==p))return false;
+    p.auto=false;
     replaceName(p,name);recent(p,'update');return true
   }
   function remove(name){
@@ -132,9 +213,19 @@ const Profiles=(()=>{
     db.players.splice(db.players.indexOf(p),1);
     replaceName(p,'');save(p,'remove');return true
   }
-  function record(name,hero,update){
+  function prepare(i,hero){
     refresh();
-    const p=find(name);
+    if(!find(names[i])){
+      const label='Spieler '+(i+1);
+      let name=label;
+      for(let n=2;find(name);n++)name=label+' '+n;
+      select(i,name,hero,true)
+    }
+    return find(names[i]).id
+  }
+  function recordId(id,hero,update){
+    refresh();
+    const p=lookup(id);
     if(!p)return;
     if(update){
       const s=scores(p.stats);
@@ -142,7 +233,12 @@ const Profiles=(()=>{
       p.stats=scores(s)
     }
     if(validHero(hero))p.hero=hero;
-    recent(p,'update')
+    recent(p,'update');
+    return copy(p)
+  }
+  function record(name,hero,update){
+    refresh();
+    return recordId(find(name)?.id,hero,update)
   }
   // Die Geräte-ID kommt nie aus der Sicherung. Nur eine explizite lokale
   // Zuordnung darf ein vorhandenes Profil ersetzen, auch bei gleichem Namen.
@@ -160,12 +256,16 @@ const Profiles=(()=>{
       name=clean(base.slice(0,14-suffix.length))+suffix
     }
     const p=target||{id:newId(),name};
-    if(target)replaceName(target,name);
+    if(target){
+      if(target.name!==name)target.auto=false;
+      replaceName(target,name)
+    }
     p.hero=snapshot.hero;p.stats=scores(s);
     recent(p);
     return name
   }
-  return {names,clean,list:()=>db.players.map(copy),get:name=>copy(find(name)),select,rename,remove,restore,onChange,
+  return {names,clean,prepare,recordId,scores,packed,mergeScores,matchId:()=>newId().slice(0,16),
+    provisional:name=>!!find(name)?.auto,list:()=>db.players.map(copy),get:name=>copy(find(name)),select,rename,remove,restore,onChange,
     idOf:name=>find(name)?.id||'',byId:id=>{refresh();return copy(lookup(id))},
     hero:(name,index)=>record(name,index),record,get persistent(){return persistent}}
 })();
