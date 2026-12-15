@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#071632">
   <link rel="canonical" href="https://abannews.com/coast-rush.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=orbit5">
-  <link rel="stylesheet" href="/css/coast-rush.css?v=orbit5">
+  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=drive6">
+  <link rel="stylesheet" href="/css/coast-rush.css?v=drive6">
 </head>
 <body>
 <canvas id="view">Für das Rennen braucht dein Browser Canvas.</canvas>
@@ -66,14 +66,6 @@
       <option value="kart">Kart · Küste</option>
     </select>
     </div>
-    <div class="orbit-row">
-      <select id="orbitView" aria-label="Darstellung im Rennen">
-        <option value="auto">3D 360° · Automatisch</option>
-        <option value="on">3D 360° · Aktiv</option>
-        <option value="flat">Klassische Ansicht</option>
-      </select>
-      <button id="look360" type="button">Auto ansehen</button>
-    </div>
     <p id="skyInfo">Flieg durch die Goldringe. Für den Turbo oben im Looping kurz „Drift“, Leertaste oder A am Gamepad drücken.</p>
     <div class="solo-grid">
       <button type="button" id="solo">Solo starten</button>
@@ -126,6 +118,7 @@
       <div id="shop">
         <p id="nextXP"></p>
         <canvas id="showroom" role="img" width="640" height="320" aria-label="Dein Fahrzeug mit aktueller Lackierung"></canvas>
+        <button id="look360" type="button">Auto von allen Seiten ansehen</button>
         <div class="choice"><strong id="paintTitle"></strong><span id="stats"></span></div>
         <div id="paints"></div>
         <p id="shopStatus" role="status"></p>
@@ -187,18 +180,9 @@
         <option value="double">Dash · Doppeltipp oder Taste</option>
         <option value="key">Dash · Nur Umschalt oder LB/RB</option>
       </select>
-      <p><b>3D 360°</b> · Ziehe im Rennen über die freie Bildfläche oder bewege den rechten Stick. J und L drehen, I und K ändern die Höhe. Zoome mit U und O, dem Mausrad oder zwei Fingern. Halte R für den Blick zurück. Mit C, dem 360°-Knopf oder Druck auf den rechten Stick zentrierst du die Kamera. WebGL 2 ist erforderlich.</p>
-      <select id="chaseView" aria-label="Perspektive im klassischen GT">
-        <option value="gt">Klassisch · Tiefe GT-Kamera</option>
-        <option value="classic">Klassisch · Hohe GT-Kamera</option>
-      </select>
       <select id="vibrations" aria-label="Gamepad-Vibration">
         <option value="on">Gamepad · Vibration bei Treffern und Landungen</option>
         <option value="off">Gamepad · Vibration aus</option>
-      </select>
-      <select id="loopCamera" aria-label="Kamera im Looping">
-        <option value="follow">Klassisch · Looping von hinten</option>
-        <option value="side">Klassisch · Looping von der Seite</option>
       </select>
       <p id="steerTip"></p>
       <p><b>Drift</b> · Ab 47 km/h in die Kurve lenken und Drift halten. Nach dem Hüpfer lenkt das Fahrzeug mit. Gegenlenken öffnet den Radius. Lass bei türkisen, goldenen oder pinken Funken für einen zunehmend längeren Turbo los.</p>
@@ -231,10 +215,10 @@
       <select id="gfx" aria-label="Grafik">
         <option>Grafik · Automatisch</option>
         <option>Grafik · Sparsam</option>
-        <option>Grafik · Hoch mit 3D-GT</option>
+        <option>Grafik · Hoch</option>
         <option>Grafik · Studio (WebGL 2)</option>
       </select>
-      <p>Mit WebGL 2 kannst du die Kamera frei um GT und Kart drehen. Bei „Automatisch“ wechselt das Spiel bei niedriger Bildrate zur klassischen Ansicht. „Sparsam“ nutzt vorgerenderte Ansichten.</p>
+      <p>Das Rennen startet automatisch in 3D. Die Kamera folgt deinem Fahrzeug auch im Looping. Ohne WebGL 2 oder mit „Sparsam“ läuft die Fahrt in der klassischen Ansicht.</p>
       <p id="gpuInfo" role="status" hidden></p>
       <label><input type="checkbox" id="ghost" checked> Bestfahrt im Solo anzeigen</label>
       <label><input type="checkbox" id="perf"> FPS und Bildzeiten anzeigen</label>
@@ -281,7 +265,6 @@
 <section id="race" hidden>
   <output id="meter" hidden></output>
   <nav aria-label="Rennen">
-    <button type="button" id="camera360" aria-label="3D-Kamera aktivieren" aria-pressed="false">360°</button>
     <button type="button" id="mixRace" aria-label="Musik und Lautstärke" title="Musik und Lautstärke" aria-expanded="false" aria-controls="deck">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="15" rx="3" ry="2.5" fill="currentColor"/></svg>
     </button>
@@ -291,7 +274,6 @@
     <button type="button" id="pause" aria-label="Pause" aria-pressed="false"></button>
     <button type="button" id="out" aria-label="Rennen verlassen">×</button>
   </nav>
-  <output id="orbitHint" hidden></output>
   <div id="inventory">
     <button type="button" id="useItem">
       <span class="symbol"></span>
@@ -361,6 +343,6 @@
   <input type="range" id="motorLevel" min="0" max="100" value="73">
   <div class="deckFoot"><span id="radioStatus" role="status"></span><button type="button" id="muteDeck">Ton ausschalten</button></div>
 </section>
-<script src="/js/coast-rush.js?v=orbit5"></script>
+<script src="/js/coast-rush.js?v=drive6"></script>
 </body>
 </html>

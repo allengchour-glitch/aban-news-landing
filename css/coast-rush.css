@@ -1918,75 +1918,12 @@ main:has(#home.tuning) .links {
   }
 }
 
-/* Rundblick */
-.orbit-row {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 7px;
-}
-.orbit-row select,
-.orbit-row button {
-  font-size: 13px;
-  padding: 10px 7px;
-}
-#orbitView {
-  color: #95fff1;
-  background: #15394d;
-  border: 1px solid #4fe6d64c;
-}
 #look360 {
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 9px;
   background: #193252;
   border: 1px solid #adeaff50;
-}
-#race #camera360 {
-  color: #c8e6ff;
+  color: #95fff1;
   font-size: 13px;
-  font-style: italic;
-  font-weight: 900;
-}
-#race #camera360[aria-pressed='true'] {
-  color: #71fff1;
-  border-color: #41fdea8a;
-}
-#race.testing #camera360,
-#race.inspecting #camera360 {
-  display: none;
-}
-#orbitHint {
-  position: absolute;
-  top: 14%;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  padding: 9px 12px;
-  color: #8ffff4;
-  background: #07172df0;
-  border: 1px solid #7deaf855;
-  border-radius: 12px;
-  max-width: 86vw;
-  font-size: 13px;
-  pointer-events: none;
-}
-@media (max-width: 510px) {
-  #race nav {
-    gap: 2px;
-    top: max(6px, env(safe-area-inset-top));
-    right: 6px;
-  }
-  #race nav button {
-    padding: 4px;
-    min-width: 30px;
-    min-height: 35px;
-  }
-  #race #camera360 {
-    font-size: 11px;
-  }
-  .orbit-row select,
-  .orbit-row button {
-    font-size: 12px;
-  }
-  #orbitHint {
-    top: 21%;
-    width: max-content;
-  }
 }

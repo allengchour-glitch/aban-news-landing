@@ -1468,7 +1468,6 @@
   }
   $('gfx').onchange = () => {
     detail = [2, 0, 3, 3][$('gfx').selectedIndex];
-    if ($('gfx').selectedIndex === 1 && orbitChoice.value === 'on') orbitChoice.value = 'auto';
     useStudio();
     setupDriver();
     resize();
@@ -1508,15 +1507,10 @@
     const { fps, p95, slow } = (lastStats = measure(perfFrames));
     perfFrames = [];
     elapsed = 0;
-    if (orbitEnabled() && orbitChoice.value === 'auto' && detail === 0 && fps < 22 && p95 > 48) {
-      orbitFailed = true;
-      orbitStatus();
-      orbitNotice('Klassische Ansicht · 360° schaltet wieder um');
-    }
     if (showPerf)
       put(
         'meter',
-        (orbitEnabled() ? '3D 360° · ' : renderLabel ? renderLabel + ' · ' : '') +
+        (orbitEnabled() ? '3D · ' : renderLabel ? renderLabel + ' · ' : '') +
           Math.round(fps) +
           ' FPS · P95 ' +
           Math.round(p95) +
@@ -3123,7 +3117,7 @@
   gt.addEventListener('load', paintPreview);
 
   // Orthografische GT-Kamera, dieselben 200 Pixel/m und 9° wie im 808-Atlas.
-  function makeDriverGL(data, autoMode) {
+  function makeDriverGL(data) {
     const header = new DataView(data).getUint32(0, true);
     const model = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, header)));
     const { vertexCount, indexCount, materials, parts } = model;
@@ -3135,7 +3129,6 @@
     canvas.height = 570;
     const gl = canvas.getContext('webgl2', {
       alpha: true,
-      failIfMajorPerformanceCaveat: autoMode,
       antialias: true,
       premultipliedAlpha: true,
     });
@@ -3146,10 +3139,6 @@
       /swiftshader|llvmpipe|softpipe|software|basic render|lavapipe|swrast/i.test(
         gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
       );
-    if (software && autoMode) {
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      return null;
-    }
     const program = gl.createProgram();
     const vao = gl.createVertexArray();
     const vbo = gl.createBuffer();
@@ -3699,7 +3688,7 @@ void main(){
       if (opacity < 1) gl.disable(gl.BLEND);
       return canvas;
     }
-    return { draw, dispose, gl, canvas };
+    return { draw, dispose, gl, canvas, software };
   }
 
   function dentDepth(loss) {
@@ -4535,14 +4524,15 @@ void main(){
     matrix[14] = matrix[15] * k - (2 * far * near) / (far - near);
     return { matrix, right, up, forward, eye, tanH, tanV };
   }
-  function orbitCamera(ride, dt, a) {
+  // Die Fahrbahn gibt Blickrichtung und Horizont vor. Beim Einlenken
+  // folgt der Blick sanft der Kurve, auch wenn das Heck ausbricht.
+  function orbitCamera(ride, a) {
     const { c, road, lift } = ride;
     const { point, rotate, add } = orbitMath;
-    advanceOrbit(dt);
-    const shot = orbitControl;
     const dynamic = effects ? 1 : 0;
-    const straight = Math.max(0, cos(shot.yaw)) ** 4;
-    const turn = shot.yaw + straight * (c.yaw * 0.29 + motion.skid * 0.06) * dynamic;
+    const own = c.i === me;
+    const yaw = own ? motion.yaw : c.yaw;
+    const turn = dynamic * clip(yaw * 0.22 + (own ? motion.tilt * 0.072 : 0), -0.19, 0.19);
     const line = rotate(road, turn);
     const boosted = dynamic * zoom;
     const th = 0.53 + dynamic * ease((c.v - 12) / 45) * 0.032 + boosted * 0.036;
@@ -4551,13 +4541,13 @@ void main(){
       tanH = tanV * ratio;
     const side = abs(sin(turn));
     const tunnel = gp && reefFade(c.d) > 0.06;
-    const accel = dynamic * motion.pitch;
-    const dist = clip(shot.distance + side * 1.35 + boosted * 0.29, 4.5, 12.5);
-    const tilt = clip(shot.tilt + 0.012 * accel, 0.112, 1.23);
+    const accel = own ? dynamic * motion.pitch : 0;
+    const dist = 7.32 + side * 1.35 + boosted * 0.29;
+    const tilt = 0.327 + 0.012 * accel;
     const bump = effects ? clip(ride.suspension[2] * 2, -0.04, 0.04) : 0;
     const shock = dynamic * c.hitPower * (c.impact / 0.35) ** 2;
     const x = c.x + spread(c.d) * Math.sign(c.x);
-    const crosswind = clip(c.u * 0.029, -0.5, 0.5) * straight;
+    const crosswind = dynamic * clip(c.u * 0.029, -0.5, 0.5);
     const height = lift + (sky && !c.j ? launchHeight(c.d) : 0);
     const pivot = point(road, x, 0, height + 0.72);
     line.p = pivot;
@@ -4565,8 +4555,7 @@ void main(){
     if (tunnel) rise = min(rise, 5.7);
     if (sky && loopAt(c.d) > -15 && loopAt(c.d) < 195) rise = max(rise, 1.5 + (dist * dist) / 54);
     if (sky && partAt(c.d) > 225 && partAt(c.d) < 240 && !c.j) rise = max(rise, 4.8);
-    // Im Tunnel die Kamera an der Innenseite halten. So bleibt der
-    // Wagen auch beim Rundblick direkt neben der Leitplanke sichtbar.
+    // An der Leitplanke bleibt die Kamera innerhalb der Tunnelwand.
     const eye = point(
       line,
       -crosswind + shock * 0.084 * sin(c.impact * 79),
@@ -4582,13 +4571,8 @@ void main(){
         eye[2] += min(1, abs(fix) * 0.52);
       }
     }
-    const lead = straight * 0.92 * min(1, c.v / 27);
-    const aim = point(
-      line,
-      0,
-      lead,
-      Math.max(0.08, 1.14 - side * 0.91) * cos(tilt) * min(1, dist / 6.8) - min(1, lift * 0.13) * straight,
-    );
+    const lead = 0.92 * min(1, c.v / 27);
+    const aim = point(line, 0, lead, (1.14 - side * 0.91) * cos(tilt) - min(1, lift * 0.13));
     const up = rotate(line, 0, 0, dynamic * clip(ride.suspension[1] * 0.62, -0.028, 0.028)).u;
     return {
       ...orbitProject(eye, aim, up, tanH, tanV),
@@ -5786,7 +5770,7 @@ void main() {
       chunks.clear();
       trackId = -1;
     }
-    function draw(follow, pose, dt, t, a) {
+    function draw(follow, pose, t, a) {
       if (gl.isContextLost()) throw Error('WebGL 2 unterbrochen');
       const d = follow.d;
       if (trackId !== S.a) {
@@ -5795,7 +5779,10 @@ void main() {
         rideAt = orbitMotion();
         trackId = S.a;
       }
-      const limit = detail > 2 ? 2048 : detail === 2 ? 1680 : detail ? 1280 : 896;
+      // Auch auf langsamen Geräten die 3D-Perspektive behalten.
+      // Nur die Szene wird kleiner gerendert, Anzeigen bleiben scharf.
+      const limit =
+        renderer.software && detail < 3 ? [448, 560, 720][detail] : [768, 1280, 1680, 2048][detail];
       const width = min(cv.width, limit),
         height = Math.round((width * 720) / W);
       if (canvas.width !== width) canvas.width = width;
@@ -5805,7 +5792,7 @@ void main() {
       gl.depthMask(true);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const own = rideAt(at, follow, d, S.t, true);
-      const view = orbitCamera(own, dt, a);
+      const view = orbitCamera(own, a);
       backdrop.draw(view, t);
       const index = floor(d / 64);
       // Ein Looping belegt 180 Streckenmeter, liegt räumlich aber
@@ -5892,7 +5879,7 @@ void main() {
           vehicles.push({ frame: { ...base, p: point(base, 0, 0, lift) }, base, c, lift, steer: 0 });
         }
       }
-      // Bei engem Startfeld oder beim Drehen darf sich kein Wagen
+      // Bei engem Startfeld oder nach einem Stoß darf sich kein Wagen
       // zwischen Kamera und Fahrer schieben. Nur die Sichtbarkeit
       // anpassen, die Position und der Kontakt bleiben unverändert.
       for (const v of vehicles) {
@@ -5924,7 +5911,7 @@ void main() {
       }
       lights.draw(view, at, vehicles, dynamic.flares);
       g.drawImage(canvas, 0, 0, W, 720);
-      // Namensschilder verbleiben oberhalb der Fahrzeuge, auch bei Rückblick.
+      // Namensschilder verbleiben oberhalb der Fahrzeuge.
       for (const v of vehicles) {
         if (v.own || v.c.ghost || v.visibility < 0.55) continue;
         const p = point(v.frame, 0, 0, carGT ? 2.05 : 2.55),
@@ -5949,184 +5936,23 @@ void main() {
     return scene;
   }
 
-  const orbitChoice = $('orbitView');
-  remember(orbitChoice, 'auto');
   let orbitScene = null,
     kartBuffer = null,
-    orbitLoading = false,
-    orbitFailed = false,
-    noticeTimer;
-  const orbitKeys = new Set();
-  const orbitControl = {
-    yaw: 0,
-    target: 0,
-    tilt: 0.327,
-    elevation: 0.327,
-    distance: 7.32,
-    radius: 7.32,
-    axis: 0,
-    vertical: 0,
-    button: false,
-  };
-  function orbitNotice(message) {
-    const info = $('orbitHint');
-    put('orbitHint', message);
-    info.hidden = false;
-    clearTimeout(noticeTimer);
-    noticeTimer = setTimeout(() => (info.hidden = true), 2900);
-  }
-  function resetOrbit(immediate = false) {
-    const s = orbitControl;
-    s.target = s.yaw - Math.atan2(sin(s.yaw), cos(s.yaw));
-    s.elevation = 0.327;
-    s.radius = 7.32;
-    if (immediate) Object.assign(s, { yaw: 0, target: 0, tilt: s.elevation, distance: s.radius });
-  }
-  function clearOrbit() {
-    orbitKeys.clear();
-    orbitPointers.clear();
-    Object.assign(orbitControl, { axis: 0, vertical: 0, button: false });
-  }
-  function advanceOrbit(dt) {
-    const s = orbitControl;
-    s.target += (s.axis + Number(orbitKeys.has('KeyL')) - Number(orbitKeys.has('KeyJ'))) * dt * 2.65;
-    s.elevation = clip(
-      s.elevation + (s.vertical + Number(orbitKeys.has('KeyI')) - Number(orbitKeys.has('KeyK'))) * dt * 1.35,
-      0.125,
-      1.19,
-    );
-    const dest = orbitKeys.has('KeyR') ? PI : s.target;
-    s.radius = clip(
-      s.radius + dt * 4 * (Number(orbitKeys.has('KeyO')) - Number(orbitKeys.has('KeyU'))),
-      4.9,
-      11.5,
-    );
-    const step = 1 - exp(-dt * 16);
-    s.yaw += Math.atan2(sin(dest - s.yaw), cos(dest - s.yaw)) * step;
-    s.tilt += (s.elevation - s.tilt) * step;
-    s.distance += (s.radius - s.distance) * step;
-  }
+    orbitFailed = false;
   function orbitEnabled() {
-    return (
-      orbitChoice.value !== 'flat' &&
-      $('gfx').selectedIndex !== 1 &&
-      !!driver &&
-      !orbitFailed &&
-      (carGT || !!kartBuffer)
-    );
+    return $('gfx').selectedIndex !== 1 && !!driver && !orbitFailed && (carGT || !!kartBuffer);
   }
-  function orbitStatus() {
-    const active = orbitEnabled();
-    const b = $('camera360');
-    b.setAttribute('aria-pressed', String(active));
-    b.title = active ? 'Kamera zentrieren · C' : '3D-Kamera aktivieren · C';
-    b.setAttribute('aria-label', b.title);
-  }
-  function enterOrbit() {
-    if (orbitEnabled()) return true;
-    if (orbitLoading) return false;
-    if ($('gfx').selectedIndex === 1) {
-      $('gfx').selectedIndex = 0;
-      detail = 2;
-      resize();
-    }
-    orbitChoice.value = 'on';
-    setupDriver();
-    if (!orbitEnabled()) orbitNotice(orbitLoading ? '3D wird geladen …' : 'WebGL 2 ist nicht verfügbar.');
-    return orbitEnabled();
-  }
-  function showOrbit(follow, pose, dt, t, a) {
+  function showOrbit(follow, pose, t, a) {
     if (!orbitEnabled()) return false;
     try {
       if (!orbitScene) orbitScene = makeOrbitScene(driver, kartBuffer);
-      orbitScene.draw(follow, pose, dt, t, a);
+      orbitScene.draw(follow, pose, t, a);
       return true;
     } catch (error) {
-      console.warn('3D-Kamera', error);
-      orbitFailed = true;
-      orbitStatus();
-      orbitNotice('3D unterbrochen · Klassische Kamera aktiv');
+      console.warn('3D-Ansicht', error);
+      orbitFailed = driverSlow = true;
       return false;
     }
-  }
-  orbitChoice.onchange = () => {
-    if (orbitChoice.value === 'on' && $('gfx').selectedIndex === 1) {
-      $('gfx').selectedIndex = 0;
-      detail = 2;
-      resize();
-    }
-    setupDriver();
-  };
-  $('camera360').onclick = () => {
-    if (enterOrbit()) {
-      resetOrbit();
-      orbitNotice('360° · Ziehen zum Drehen · Scrollen für Zoom');
-    }
-  };
-  function orbitPad(device) {
-    const s = orbitControl;
-    s.axis = analogValue(device?.axes[2] || 0, 0.17);
-    s.vertical = -analogValue(device?.axes[3] || 0, 0.17);
-    const button = !!device?.buttons[11]?.pressed;
-    if (!S.pause && live && !bench) {
-      if (button && !s.button) {
-        enterOrbit();
-        resetOrbit();
-      } else if ((s.axis || s.vertical) && orbitChoice.value !== 'flat' && !orbitEnabled() && !orbitFailed)
-        enterOrbit();
-    }
-    s.button = button;
-  }
-  const orbitPointers = new Map();
-  const raceSurface = $('race');
-  function pinchSpan() {
-    const [a, b] = orbitPointers.values();
-    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
-  }
-  raceSurface.addEventListener('pointerdown', (e) => {
-    if (!live || bench || e.target !== raceSurface || e.button !== 0 || !inspection.hidden) return;
-    if (orbitPointers.size >= 2 || !enterOrbit()) return;
-    raceSurface.setPointerCapture(e.pointerId);
-    orbitPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  });
-  raceSurface.addEventListener('pointermove', (e) => {
-    const p = orbitPointers.get(e.pointerId);
-    if (!p) return;
-    const old = pinchSpan(),
-      s = orbitControl;
-    if (!old) {
-      s.target += ((e.clientX - p.x) * TAU) / max(320, innerWidth * 0.84);
-      s.elevation = clip(s.elevation + ((p.y - e.clientY) * 1.9) / innerHeight, 0.125, 1.19);
-    }
-    p.x = e.clientX;
-    p.y = e.clientY;
-    if (old > 1) s.radius = clip((s.radius * old) / max(1, pinchSpan()), 4.9, 11.5);
-  });
-  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    raceSurface.addEventListener(name, (e) => orbitPointers.delete(e.pointerId));
-  raceSurface.addEventListener(
-    'wheel',
-    (e) => {
-      if (!live || bench || !inspection.hidden || !enterOrbit()) return;
-      e.preventDefault();
-      const s = orbitControl;
-      s.radius = clip(s.radius + clip(e.deltaY * 0.007, -1.4, 1.4), 4.9, 11.5);
-    },
-    { passive: false },
-  );
-  function cameraKey(e, down) {
-    if (!['KeyJ', 'KeyL', 'KeyI', 'KeyK', 'KeyR', 'KeyC', 'KeyU', 'KeyO'].includes(e.code)) return false;
-    if (!down) {
-      orbitKeys.delete(e.code);
-      return true;
-    }
-    if (e.repeat) return true;
-    if (e.code === 'KeyC') $('camera360').click();
-    else {
-      enterOrbit();
-      orbitKeys.add(e.code);
-    }
-    return true;
   }
 
   function loadDriverMesh(kart = false) {
@@ -6147,7 +5973,6 @@ void main() {
     orbitScene?.dispose();
     orbitScene = null;
     orbitFailed = false;
-    orbitLoading = false;
     stillDriver?.dispose();
     stillDriver = null;
     driver?.dispose();
@@ -6156,16 +5981,22 @@ void main() {
     const mode = $('gfx').selectedIndex;
     const id = ++driverRequest;
     driverSlow = false;
-    orbitStatus();
-    if (mode === 1 || (!carGT && orbitChoice.value === 'flat')) return;
-    orbitLoading = true;
+    if (mode === 1) return;
     const start = async () => {
       try {
         const data = loadDriverMesh(),
           kart = carGT ? null : loadDriverMesh(true);
         const [mesh, second] = data instanceof ArrayBuffer ? [data, kart] : await Promise.all([data, kart]);
         if (id !== driverRequest) return;
-        driver = makeDriverGL(mesh, mode === 0 && orbitChoice.value !== 'on');
+        driver = makeDriverGL(mesh);
+        driver.canvas.addEventListener('webglcontextlost', (event) => {
+          if (id !== driverRequest) return;
+          event.preventDefault();
+          orbitFailed = driverSlow = true;
+        });
+        driver.canvas.addEventListener('webglcontextrestored', () => {
+          if (id === driverRequest) setupDriver();
+        });
         kartBuffer = second;
         if (driver && !inspection.hidden) drawInspection();
       } catch (error) {
@@ -6173,11 +6004,6 @@ void main() {
           orbitFailed = true;
           driver = null;
           console.warn('Grafikbeschleunigung', error);
-        }
-      } finally {
-        if (id === driverRequest) {
-          orbitLoading = false;
-          orbitStatus();
         }
       }
     };
@@ -11159,9 +10985,7 @@ void main() {
     }
     if (!live || !S.pause) look += (lateral - look) * (1 - exp(-dt * (follow.dash ? 17 : 11.5)));
     const aim =
-      live && carGT && chaseView.value === 'gt' && effects && !car.w
-        ? clip(motion.yaw * 0.82, -0.42, 0.42) * min(1, car.v / 12)
-        : 0;
+      live && carGT && effects && !car.w ? clip(motion.yaw * 0.82, -0.42, 0.42) * min(1, car.v / 12) : 0;
     const cam = lateral + 1.48 * Math.tanh((look - lateral) / 1.48) + aim;
     const a = street ? 2 : long ? clip(floor(d / 8000), 0, 2) : sky ? floor(vistaAt(sectorAt(d)) / 2) : S.a;
     if (!live || !S.pause)
@@ -11176,16 +11000,16 @@ void main() {
     const impulse = live && effects && !car.w ? max(motion.kick * 2, motion.dash, car.j * 0.46) : 0;
     // Tiefere Perspektive hinter dem GT. Die Tangente im Looping benutzt
     // dieselbe Kamera und denselben Abstand wie die Anfahrt.
-    const close = live && carGT && chaseView.value === 'gt' && $('loopCamera').value === 'follow';
+    const close = live && carGT && !reduceMotion;
     const behind = close ? 6.48 : 8;
     const heightAtCar = close ? 318 + (effects ? 10 * motion.pitch : 0) : 310;
     const speedLens = close && effects ? 0.044 * motion.speedLens : 0;
     const F =
       (min(W * 0.793, 615) - (zoom + 0.57 * impulse) * min(33, W * 0.038)) * (close ? 0.925 - speedLens : 1);
     const section = clip(floor(d / 2000), 0, 11);
-    const chase = live && sky && $('loopCamera').value === 'follow';
+    const chase = live && sky && !reduceMotion;
     const onArc = chase && loopAt(d) > -207 && loopAt(d) < 181;
-    const spatial = live && showOrbit(follow, pose, dt, t, a);
+    const spatial = live && showOrbit(follow, pose, t, a);
     if (!spatial) {
       if (onArc) arcBackground(loopAt(d), d, t, cam);
       else if (street) nightSky(d, t, cam);
@@ -12246,7 +12070,7 @@ void main() {
         .then(() => Promise.all([loadDriverMesh(), carGT ? null : kartBuffer || loadDriverMesh(true)]))
         .then(([data, kart]) => {
           if (inspection.hidden || driver || stillDriver || id !== driverRequest) return;
-          stillDriver = makeDriverGL(data, false);
+          stillDriver = makeDriverGL(data);
           kartBuffer = kart;
           drawInspection();
         })
@@ -12415,11 +12239,9 @@ void main() {
   remember(steering, 'buttons');
   remember(response, 'balanced');
   remember($('quickDash'), 'double');
-  const chaseView = $('chaseView'),
-    vibrations = $('vibrations');
-  remember(chaseView, 'gt');
-  remember(vibrations, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
-  remember($('loopCamera'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 'side' : 'follow');
+  const vibrations = $('vibrations');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  remember(vibrations, reduceMotion ? 'off' : 'on');
   let profile = response.selectedIndex;
   function setupSteering() {
     const analog = steering.value === 'stick',
@@ -12467,7 +12289,6 @@ void main() {
     stick.firstElementChild.style.left = '';
   }
   function reset() {
-    clearOrbit();
     tapTime = -1;
     tapKey = 0;
     shift = pendingAxis = false;
@@ -12634,7 +12455,6 @@ void main() {
     } catch {
       return;
     }
-    if (live && !bench) orbitPad(device);
     pad.rumble = device?.vibrationActuator;
     if (pad.connected !== !!device) {
       pad.connected = !!device;
@@ -12718,22 +12538,8 @@ void main() {
     closeDeck(false);
     preview = false;
     live = on;
-    resetOrbit(true);
-    $('orbitHint').hidden = true;
     if (on) {
-      if (
-        !bench &&
-        !orbitEnabled() &&
-        !orbitLoading &&
-        orbitChoice.value !== 'flat' &&
-        $('gfx').selectedIndex !== 1
-      ) {
-        orbitNotice(
-          orbitChoice.value === 'auto'
-            ? 'Klassische Kamera · 360° einschalten mit C oder 360°'
-            : 'Klassische Kamera · WebGL 2 nicht verfügbar',
-        );
-      }
+      if (orbitFailed) setupDriver();
       motion.id = -1;
       motion.pass = motion.celebration = 0;
     }
@@ -13797,7 +13603,6 @@ void main() {
       (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Enter')
     )
       return;
-    if (inspection.hidden && cameraKey(e, down)) return;
     if (e.code === 'KeyM' && down && !e.repeat) {
       toggleSound();
       return;
