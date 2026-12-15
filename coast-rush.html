@@ -2,15 +2,19 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Coast Rush 4 – Island Rally für bis zu 8 Spieler | aban Arcade</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <title>Coast Rush 4 – Mobile · Rennspiel für bis zu 8 Spieler | aban Arcade</title>
   <meta name="description" content="Fahre im Sturmkap GP durch den Tunnel und in Skyloop über Schanzen und durch Loopings, fahre den 24-km-Marathon oder hol den Pokal. Fahre allein gegen die Uhr, mit bis zu sieben Bots oder online mit bis zu acht Personen.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Coast Rush 4">
   <meta name="aban-nav" content="off">
   <meta name="theme-color" content="#071632">
   <link rel="canonical" href="https://abannews.com/coast-rush.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=impact7">
-  <link rel="stylesheet" href="/css/coast-rush.css?v=impact7">
+  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=phone8">
+  <link rel="stylesheet" href="/css/coast-rush.css?v=phone8">
 </head>
 <body>
 <canvas id="view">Für das Rennen braucht dein Browser Canvas.</canvas>
@@ -21,16 +25,87 @@
 <img id="streetGT" src="/assets/coast-gt.webp" alt="" hidden>
 <img id="skyline" src="/assets/coast-skyline.webp" alt="" hidden>
 <main id="menu">
-  <header>
-    <small>ABANNEWS <b>//</b> ISLAND RALLY</small>
+  <header id="phoneBanner">
+    <div class="phoneBar">
+      <button type="button" id="quickPilot" aria-label="Fahrerprofil"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m2 16 1-6a9 9 0 0 1 18 3v6H7l-5-3Z"/><path d="M4 9h11l-4 6H3m12 1h3"/></svg><span id="phoneName">Fahrer</span><b id="grade">LV 1</b></button>
+      <button type="button" id="phoneFull" aria-label="Vollbild" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+    </div>
     <h1>COAST <em>RUSH</em> <span>4</span></h1>
+    <small><b></b>ISLAND RALLY<b></b></small>
   </header>
-  <p id="msg" role="status"></p>
-  <section id="home">
+  <div id="phonePanel">
+    <div class="pheading"><button type="button" id="phoneBack" aria-label="Zum Rennen"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m14 5-7 7 7 7"/></svg></button>
+      <h2 id="pageTitle">Rennen</h2>
+      <span id="raceClass"></span>
+    </div>
+    <p id="msg" role="status"></p>
+    <section id="home">
+    <div id="phoneRace">
     <button type="button" id="resume" hidden></button>
     <p id="saveHint" hidden>Ein neues Solorennen ersetzt die gespeicherte Fahrt nach dem Countdown.</p>
+    <div class="series">
+    <label class="choose"><span>Strecke</span><select id="mode" aria-label="Strecke">
+      <option>Inselmarathon</option>
+      <option>Pokal</option>
+      <option>Korallenbucht</option>
+      <option>Glutpass</option>
+      <option>Neonhafen</option>
+      <option>Skyloop</option>
+      <option selected>Sturmkap GP</option>
+    </select></label>
+    <label class="choose"><span>Fahrzeug</span><select id="appearance" aria-label="Fahrzeug und Umgebung">
+      <option value="island">GT · Küste</option>
+      <option value="street">GT · Nacht</option>
+      <option value="kart">Kart · Küste</option>
+    </select></label>
+    </div>
+    <div class="solo-grid">
+      <button type="button" id="pickExtra" aria-label="Start-Extra wählen"><span>Start-Extra</span><strong id="pcEnergy"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M13.5 2 4 14h7l-.5 8 10-13H13z"/></svg><b id="pcExtra">Turbo</b></strong></button>
+      <div class="bot-picker">
+        <button type="button" id="fewer" aria-label="Einen Bot entfernen">−</button>
+        <select id="bots" aria-label="Anzahl Bots im Solo">
+          <option value="0">0 Bots</option>
+          <option value="1">1 Bot</option>
+          <option value="2">2 Bots</option>
+          <option value="3">3 Bots</option>
+          <option value="4">4 Bots</option>
+          <option value="5">5 Bots</option>
+          <option value="6">6 Bots</option>
+          <option value="7" selected>7 Bots</option>
+        </select>
+        <button type="button" id="more" aria-label="Einen Bot hinzufügen">+</button>
+      </div>
+    </div>
+    <button type="button" id="solo">Solo starten</button>
+    <div class="crash-grid">
+      <button type="button" id="crashStart">Crashtest</button>
+      <select id="crashCase" aria-label="Szenario für den Crashtest">
+        <option>Auffahren</option>
+        <option>Seitentreffer</option>
+        <option>Hecktreffer</option>
+        <option>Leitplanke</option>
+        <option>Kettenreaktion</option>
+        <option selected>Rausrammen</option>
+        <option>Überschlag</option>
+        <option>Rammduell</option>
+      </select>
+    </div>
+    </div>
+    <div id="phoneOnline" hidden>
+    <p>Bis zu 8 Fahrer. Jeder spielt auf seinem eigenen Handy.</p>
+    <button type="button" id="onlineTrack"></button>
+    <button type="button" id="host">Online-Raum erstellen</button>
+    <form id="entry">
+      <input type="text" id="code" enterkeyhint="go" placeholder="Raumcode" maxlength="6" aria-label="Sechsstelliger Raumcode" autocapitalize="characters" spellcheck="false" autocomplete="off">
+      <button type="submit" id="join">Beitreten</button>
+    </form>
+    <p id="invited" hidden>Einladung erkannt. Mit „Beitreten“ verbindest du dich mit der Gruppe. Dabei können Mitspieler deine IP-Adresse sehen.</p>
+    <p class="note">Alle brauchen diese Spielversion und Internet. Beim Spielen können andere Fahrer deine IP-Adresse sehen.</p>
+    </div>
+    <div id="phonePilot" hidden>
+    <label for="driverName">Dein Fahrername</label>
     <div class="identity">
-      <input id="driverName" type="text" placeholder="Fahrername" maxlength="14" aria-label="Fahrername, bis zu 14 Zeichen" autocomplete="off" spellcheck="false">
+      <input id="driverName" type="text" enterkeyhint="done" placeholder="Fahrername" maxlength="14" aria-label="Fahrername, bis zu 14 Zeichen" autocomplete="off" spellcheck="false">
       <button type="button" id="rankToggle" aria-controls="recordsPanel" aria-expanded="false">Rangliste</button>
     </div>
     <section id="recordsPanel" aria-label="Gespeicherte Bestzeiten" hidden>
@@ -50,59 +125,9 @@
       <div id="recordList" aria-live="polite"></div>
       <p>Hier zählt die beste Zeit pro Name aus deinen Rennen in diesem Browser. Online sehen andere deinen Fahrernamen und können die Zeit ebenfalls speichern. Wähle einen Spitznamen.</p>
     </section>
-    <div class="series">
-    <select id="mode" aria-label="Strecke">
-      <option>Inselmarathon · 24 km</option>
-      <option>Pokal · Drei Klassiker</option>
-      <option>Korallenbucht · 3 Runden</option>
-      <option>Glutpass · 3 Runden</option>
-      <option>Neonhafen · 3 Runden</option>
-      <option>Skyloop · 3 Runden</option>
-      <option selected>Sturmkap GP · 9 km</option>
-    </select>
-    <select id="appearance" aria-label="Fahrzeug und Umgebung">
-      <option value="island">GT · Küste</option>
-      <option value="street">GT · Nacht</option>
-      <option value="kart">Kart · Küste</option>
-    </select>
+    <button type="button" id="pilotSave">Spielstand sichern oder laden</button>
     </div>
-    <p id="skyInfo">Flieg durch die Goldringe. Für den Turbo oben im Looping kurz „Drift“, Leertaste oder A am Gamepad drücken.</p>
-    <div class="solo-grid">
-      <button type="button" id="solo">Solo starten</button>
-      <div class="bot-picker">
-        <button type="button" id="fewer" aria-label="Einen Bot entfernen">−</button>
-        <select id="bots" aria-label="Anzahl Bots im Solo">
-          <option value="0">0 Bots</option>
-          <option value="1">1 Bot</option>
-          <option value="2">2 Bots</option>
-          <option value="3">3 Bots</option>
-          <option value="4">4 Bots</option>
-          <option value="5">5 Bots</option>
-          <option value="6">6 Bots</option>
-          <option value="7" selected>7 Bots</option>
-        </select>
-        <button type="button" id="more" aria-label="Einen Bot hinzufügen">+</button>
-      </div>
-    </div>
-    <div class="crash-grid">
-      <button type="button" id="crashStart">Crashtest</button>
-      <select id="crashCase" aria-label="Szenario für den Crashtest">
-        <option>Auffahren</option>
-        <option>Seitentreffer</option>
-        <option>Hecktreffer</option>
-        <option>Leitplanke</option>
-        <option>Kettenreaktion</option>
-        <option selected>Rausrammen</option>
-        <option>Überschlag</option>
-        <option>Rammduell</option>
-      </select>
-    </div>
-    <button type="button" id="host">Online-Raum erstellen</button>
-    <form id="entry">
-      <input type="text" id="code" placeholder="Raumcode" maxlength="6" aria-label="Sechsstelliger Raumcode" autocapitalize="characters" spellcheck="false" autocomplete="off">
-      <button type="submit" id="join">Beitreten</button>
-    </form>
-    <p id="invited" hidden>Einladung erkannt. Mit „Beitreten“ verbindest du dich mit der Gruppe. Dabei können Mitspieler deine IP-Adresse sehen.</p>
+    <div id="phoneSetup" hidden>
     <div id="radio">
       <button id="previewSong" type="button" aria-label="Hörprobe starten" aria-pressed="false"><i></i></button>
       <button id="openDeck" type="button" aria-expanded="false" aria-controls="deck" aria-label="Musik und Lautstärke">
@@ -111,7 +136,91 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>
       </button>
     </div>
-    <details id="garage">
+    <details id="controls">
+      <summary>Steuerung · Fahrphysik, Gas und Drift</summary>
+      <select id="handling" aria-label="Fahrphysik">
+        <option value="kart">Fahrphysik · Kart</option>
+        <option value="sport">Fahrphysik · Sport</option>
+      </select>
+      <p>Im Sportmodus verlagert Bremsen die Last auf die Vorderachse. Bremse vor der Kurve und lenke weich ein. Bei einem Treffer am Heck hilft vorsichtiges Gegenlenken. Der Dash entfällt. Online legt der Gastgeber die Fahrphysik fest.</p>
+      <select id="pedals" aria-label="Gaspedal">
+        <option value="auto">Gas · Automatisch</option>
+        <option value="manual">Gas · Manuell</option>
+      </select>
+      <p>Mit automatischem Gas kannst du dich aufs Lenken konzentrieren. Bei manuellem Gas halte rechts „Gas“ und gleite für den Drift zur Drift-Taste. Tippe links auf das Extra, um es einzusetzen.</p>
+      <select id="steering" aria-label="Touch-Lenkung">
+        <option value="buttons">Touch · Pfeiltasten</option>
+        <option value="stick">Touch · Analogregler</option>
+      </select>
+      <select id="response" aria-label="Lenkverhalten">
+        <option value="balanced">Lenkung · Ausgewogen</option>
+        <option value="fine">Lenkung · Fein</option>
+        <option value="direct">Lenkung · Direkt</option>
+      </select>
+      <label class="adjust" for="padLine">Feingefühl am Stick <span id="lineText">54 %</span></label>
+      <input id="padLine" type="range" min="0" max="94" value="54" step="1">
+      <label class="adjust" for="padDead">Totzone in der Mitte <span id="deadText">6 %</span></label>
+      <input id="padDead" type="range" min="0" max="22" value="6" step="1">
+      <p class="adjust">Lenkung testen <output id="axisAmount">0 %</output></p>
+      <div id="padMeter"><i id="axisNeedle"></i></div>
+      <p>Wische zum Testen über die Skala. Mehr Feingefühl macht kleine Korrekturen sanfter. Erhöhe die Totzone, wenn der Wagen von selbst lenkt.</p>
+      <select id="quickDash" aria-label="Dash auslösen">
+        <option value="double">Dash · Doppeltipp</option>
+        <option value="key">Dash · Aus</option>
+      </select>
+      <select hidden id="vibrations" aria-label="Handy-Vibration">
+        <option value="on">Handy · Vibration bei Treffern und Landungen</option>
+        <option value="off">Handy · Vibration aus</option>
+      </select>
+      <p id="steerTip"></p>
+      <p><b>Drift</b> · Ab 47 km/h in die Kurve lenken und Drift halten. Nach dem Hüpfer lenkt das Fahrzeug mit. Gegenlenken öffnet den Radius. Lass bei türkisen, goldenen oder pinken Funken für einen zunehmend längeren Turbo los.</p>
+      <p><b>Rausrammen</b> · Fahre innen neben einen Gegner und lenke mit Schwung in seine Seite. Ein kräftiger Stoß zur Außenplanke kann ihn über die Kante drücken. Gegenlenken und Bremsen helfen beim Abfangen. Im Tunnel hält die Wand. Nach 1,5 Sekunden geht es mit kurzem Schutz weiter. Pro Rauswurf bekommst du im Ziel 10 XP und 5 Münzen für die ersten fünf Treffer. Im Crashtest kannst du beide Seiten ausprobieren.</p>
+      <p><b>Schaden</b> · Streifst du die Leitplanke, verlierst du Tempo. Bei harten Treffern kann das Heck ausbrechen. Schäden kosten Anzug und Haftung. Tippe nach einem Unfall auf Pause, um alle sechs Zonen zu prüfen. Im Crashtest kannst du ausweichen, bremsen oder den Aufprall ausprobieren. Die Übung verändert deinen Spielstand nicht. Ein Schild repariert 25 Punkte, die grüne Spur 35 und ein Zwischenzeitbogen 20. Jedes Rennen startet mit einem intakten Fahrzeug.</p>
+      <p><b>Überholen</b> · Fahre im Windschatten. Wenn „Ausscheren“ erscheint, lenke auf die freie Seite. Sobald du Platz hast, beschleunigt dein Wagen. Im Kartmodus kannst du auch einen Dash einsetzen.</p>
+    </details>
+    <details>
+      <summary>Tricks und Streckentipps</summary>
+    <p id="skyInfo">Flieg durch die Goldringe. Für den Turbo oben im Looping kurz „Drift“ antippen.</p>
+
+      <p><b>Hol dir die Ente!</b> Löse einen Drift-Turbo aus, lande einen Trick, triff ein Turbofeld oder überhole knapp. Drei Treffer mit höchstens acht Sekunden Abstand bringen dir 2,4 Sekunden Quak-Turbo mit Regenbogenspur. Auch im Zeitfahren kannst du die Serie schaffen.</p>
+      <p>Bei 0 Bots fährst du gegen die Uhr. Im Kartmodus kannst du ab 45 km/h durch zweimaliges Antippen derselben Richtung seitlich ausweichen. Nach 2,5 Sekunden ist das Manöver wieder bereit.</p>
+      <p><b>Sturmkap GP</b> Drei Runden mit je einem Looping und einem Tunnel. Drifte in den Kehren. Weiche bei Nacht den leuchtenden Sperren und an der Küste den Krabben aus. Wähle vor der Gabelung die grüne Spur für einen Schild oder die violette Abkürzung. Triff auf der Abkürzung die Sprungrampe, um über das Hindernis zu fliegen. Die Abkürzung spart 45 Meter. Die Seite wechselt im Rennen.</p>
+      <p><b>Skyloop und Sturmkap GP</b> Die Schanze hebt dich automatisch ab. In 3D dreht sich dein Wagen bei einem Trick im grünen Zeitfenster einmal um die eigene Hochachse. Mit anderem Timing macht er eine Rolle. Schalte dafür die Effekte ein. Lenke auf den Goldring zu. Oben im Looping wird der Balken türkis. Tippe dann kurz auf „Drift“ für den Loop-Turbo mit bis zu 342 km/h. Pro Ring gibt es 10 XP und 8 Münzen, pro Loop-Turbo 14 XP und 10 Münzen. Die Belohnungen erhältst du im Ziel.</p>
+      <p>Halte beim Trick in der Luft links oder rechts, um die Drehrichtung zu wählen. Triff den grünen Bereich der Sprunganzeige für eine perfekte Landung.</p>
+      <p><b>Hyper mit bis zu 250 km/h</b> · Sammle Turbo und Komet. Setze beide innerhalb von 1,5 Sekunden ein, egal in welcher Reihenfolge. Tippe zweimal auf „Extra“.</p>
+      <p>Halte in der Kurve Drift und lass für einen Turbo los. Tippe beim Sprung noch einmal in der Luft. In der Mitte des Sprungs bekommst du den stärksten Schub.</p>
+      <p>Lenke links und bremse rechts. Tippe auf dein Extra, um es einzusetzen, oder auf die Reserve, um die beiden zu tauschen.</p>
+      <p>Der Gastgeber wählt das Start-Extra für alle. Phantom schützt vor Schaden und gibt beim knappen Überholen Turbo. Die Wagen bleiben auch mit Schild oder Phantom fest. Ein Schild oder ein gut getimter Sprung schützt vor Wirbel und Welle. An Gabelungen gibt dir Türkis einen Schild und Violett führt zur Rampe.</p>
+      <p>Teile den Raumcode über WhatsApp. Alle öffnen dieselbe Handy-Version und geben unter „Online“ den Code ein. Lass als Gastgeber das Spiel im Vordergrund.</p>
+    </details>
+    <details id="settings">
+      <summary>Effekte, Grafik und Bestfahrt</summary>
+      <select id="effects" aria-label="Effektstärke">
+        <option value="2">Effekte · Extrem</option>
+        <option value="1">Effekte · Normal</option>
+        <option value="0">Effekte · Reduziert</option>
+      </select>
+      <select id="gfx" aria-label="Grafik">
+        <option>Grafik · Automatisch</option>
+        <option>Grafik · Sparsam</option>
+        <option>Grafik · Hoch</option>
+        <option>Grafik · Studio (WebGL 2)</option>
+      </select>
+      <p>Das Rennen startet automatisch in 3D. Die Kamera folgt deinem Fahrzeug auch im Looping. Ohne WebGL 2 oder mit „Sparsam“ läuft die Fahrt in der klassischen Ansicht.</p>
+      <p id="gpuInfo" role="status" hidden></p>
+      <label><input type="checkbox" id="ghost" checked> Bestfahrt im Solo anzeigen</label>
+      <label><input type="checkbox" id="perf"> FPS und Bildzeiten anzeigen</label>
+      <button type="button" id="benchmark">Grafiktest starten · 12 Sekunden</button>
+      <p id="results" hidden aria-live="polite"></p>
+    </details>
+  <div class="links">
+    <a href="/spiele.html">Arcade</a>
+    <a href="/suchmaschine.html">Suche</a>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+  </div>
+    </div>
+    <details id="garage" hidden>
       <summary>
         <span class="rankBadge" id="level">Level 1</span>
         <span>Garage</span>
@@ -145,90 +254,12 @@
         <button type="button" id="doneTuning">Zurück zum Rennen</button>
       </div>
     </details>
-    <section id="loadout" aria-label="Start-Extra für alle Fahrer">
+    <section id="loadout" hidden aria-label="Start-Extra für alle Fahrer">
       <div class="choice">Start-Extra für alle <strong id="chosen"></strong></div>
       <div id="powers"></div>
       <p id="hint" aria-live="polite"></p>
     </section>
-    <p class="quick"><span>A/D lenkt, Leertaste driftet, E aktiviert, Q tauscht.</span><span>Lenke mit dem linken Daumen. Halte rechts „Drift“ und lass für den Turbo los.</span></p>
-    <details id="controls">
-      <summary>Steuerung · Fahrphysik, Gas und Drift</summary>
-      <select id="handling" aria-label="Fahrphysik">
-        <option value="kart">Fahrphysik · Kart</option>
-        <option value="sport">Fahrphysik · Sport</option>
-      </select>
-      <p>Im Sportmodus verlagert Bremsen die Last auf die Vorderachse. Bremse vor der Kurve und lenke weich ein. Bei einem Treffer am Heck hilft vorsichtiges Gegenlenken. Der Dash entfällt. Online legt der Gastgeber die Fahrphysik fest.</p>
-      <select id="pedals" aria-label="Gaspedal">
-        <option value="auto">Gas · Automatisch</option>
-        <option value="manual">Gas · Manuell</option>
-      </select>
-      <p>Manuell gibst du mit W, ↑, RT oder „Gas“ selbst Gas. RT und LT lassen sich stufenlos dosieren. Auf dem Handy tippst du auf das Extra im Inventar.</p>
-      <select id="steering" aria-label="Touch-Lenkung">
-        <option value="buttons">Touch · Pfeiltasten</option>
-        <option value="stick">Touch · Analogregler</option>
-      </select>
-      <select id="response" aria-label="Lenkverhalten">
-        <option value="balanced">Lenkung · Ausgewogen</option>
-        <option value="fine">Lenkung · Fein</option>
-        <option value="direct">Lenkung · Direkt</option>
-      </select>
-      <label class="adjust" for="padLine">Feingefühl am Stick <span id="lineText">54 %</span></label>
-      <input id="padLine" type="range" min="0" max="94" value="54" step="1">
-      <label class="adjust" for="padDead">Totzone in der Mitte <span id="deadText">6 %</span></label>
-      <input id="padDead" type="range" min="0" max="22" value="6" step="1">
-      <p class="adjust">Lenkung testen <output id="axisAmount">0 %</output></p>
-      <div id="padMeter"><i id="axisNeedle"></i></div>
-      <p>Zieh über die Skala oder bewege den linken Stick. Mehr Feingefühl macht kleine Korrekturen sanfter. Erhöhe die Totzone, wenn der Wagen von selbst lenkt.</p>
-      <select id="quickDash" aria-label="Dash auslösen">
-        <option value="double">Dash · Doppeltipp oder Taste</option>
-        <option value="key">Dash · Nur Umschalt oder LB/RB</option>
-      </select>
-      <select id="vibrations" aria-label="Gamepad-Vibration">
-        <option value="on">Gamepad · Vibration bei Treffern und Landungen</option>
-        <option value="off">Gamepad · Vibration aus</option>
-      </select>
-      <p id="steerTip"></p>
-      <p><b>Drift</b> · Ab 47 km/h in die Kurve lenken und Drift halten. Nach dem Hüpfer lenkt das Fahrzeug mit. Gegenlenken öffnet den Radius. Lass bei türkisen, goldenen oder pinken Funken für einen zunehmend längeren Turbo los.</p>
-      <p><b>Rausrammen</b> · Fahre innen neben einen Gegner und lenke mit Schwung in seine Seite. Ein kräftiger Stoß zur Außenplanke kann ihn über die Kante drücken. Gegenlenken und Bremsen helfen beim Abfangen. Im Tunnel hält die Wand. Nach 1,5 Sekunden geht es mit kurzem Schutz weiter. Pro Rauswurf bekommst du im Ziel 10 XP und 5 Münzen für die ersten fünf Treffer. Im Crashtest kannst du beide Seiten ausprobieren.</p>
-      <p><b>Schaden</b> · Streifst du die Leitplanke, verlierst du Tempo. Bei harten Treffern kann das Heck ausbrechen. Schäden kosten Anzug und Haftung. Pausiere nach einem Unfall mit Esc oder der Pausentaste, um alle sechs Zonen zu prüfen. Im Crashtest kannst du ausweichen, bremsen oder den Aufprall ausprobieren. Die Übung verändert deinen Spielstand nicht. Ein Schild repariert 25 Punkte, die grüne Spur 35 und ein Zwischenzeitbogen 20. Jedes Rennen startet mit einem intakten Fahrzeug.</p>
-      <p><b>Überholen</b> · Fahre im Windschatten. Wenn „Ausscheren“ erscheint, lenke auf die freie Seite. Sobald du Platz hast, beschleunigt dein Wagen. Im Kartmodus kannst du auch einen Dash einsetzen.</p>
-      <p><b>Tastatur</b> · Lenke mit A/D oder den Pfeilen. Im Kartmodus startet Umschalt einen Dash. S bremst, die Leertaste driftet. Auch ein Doppeltipp in dieselbe Richtung löst einen Dash aus.</p>
-      <p><b>Gamepad</b> · Lenke mit dem linken Stick oder dem Steuerkreuz. A driftet, X zündet das Extra, Y tauscht, B oder LT bremst. Im Kartmodus lösen LB und RB den Dash aus. Start pausiert als Gastgeber oder im Solo.</p>
-      <p id="padStatus" role="status">Drücke eine Taste am verbundenen Standard-Gamepad.</p>
-    </details>
-    <details>
-      <summary>Quak-Turbo, Tricks und Online-Spiel</summary>
-      <p><b>Hol dir die Ente!</b> Löse einen Drift-Turbo aus, lande einen Trick, triff ein Turbofeld oder überhole knapp. Drei Treffer mit höchstens acht Sekunden Abstand bringen dir 2,4 Sekunden Quak-Turbo mit Regenbogenspur. Auch im Zeitfahren kannst du die Serie schaffen.</p>
-      <p>Bei 0 Bots fährst du gegen die Uhr. Im Kartmodus kannst du ab 45 km/h durch zweimaliges Antippen derselben Richtung seitlich ausweichen. Nach 2,5 Sekunden ist das Manöver wieder bereit.</p>
-      <p><b>Sturmkap GP</b> Drei Runden mit je einem Looping und einem Tunnel. Drifte in den Kehren. Weiche bei Nacht den leuchtenden Sperren und an der Küste den Krabben aus. Wähle vor der Gabelung die grüne Spur für einen Schild oder die violette Abkürzung. Triff auf der Abkürzung die Sprungrampe, um über das Hindernis zu fliegen. Die Abkürzung spart 45 Meter. Die Seite wechselt im Rennen.</p>
-      <p><b>Skyloop und Sturmkap GP</b> Die Schanze hebt dich automatisch ab. In 3D dreht sich dein Wagen bei einem Trick im grünen Zeitfenster einmal um die eigene Hochachse. Mit anderem Timing macht er eine Rolle. Schalte dafür die Effekte ein. Lenke auf den Goldring zu. Oben im Looping wird der Balken türkis. Drücke dann kurz die Trick-Taste für den Loop-Turbo mit bis zu 342 km/h. Pro Ring gibt es 10 XP und 8 Münzen, pro Loop-Turbo 14 XP und 10 Münzen. Die Belohnungen erhältst du im Ziel.</p>
-      <p>Halte beim Trick in der Luft links oder rechts, um die Drehrichtung zu wählen. Triff den grünen Bereich der Sprunganzeige für eine perfekte Landung.</p>
-      <p><b>Hyper mit bis zu 250 km/h</b> · Sammle Turbo und Komet. Setze beide innerhalb von 1,5 Sekunden ein, egal in welcher Reihenfolge. Drücke dafür zweimal E oder tippe zweimal auf „Extra“.</p>
-      <p>Halte in der Kurve Drift oder die Leertaste und lass für einen Turbo los. Drücke beim Sprung noch einmal in der Luft. In der Mitte des Sprungs bekommst du den stärksten Schub.</p>
-      <p>Lenke mit den Pfeilen oder A und D. Mit S bremst du. Die drei Kristalle auf der Strecke zeigen dir, welches Extra du in welcher Spur bekommst. Du kannst zwei tragen. Nutze das erste mit E oder „Extra“. Drücke Q oder tippe auf die Reserve, um sie nach vorne zu holen.</p>
-      <p>Der Gastgeber wählt das Start-Extra für alle. Phantom schützt vor Schaden und gibt beim knappen Überholen Turbo. Die Wagen bleiben auch mit Schild oder Phantom fest. Ein Schild oder ein gut getimter Sprung schützt vor Wirbel und Welle. An Gabelungen gibt dir Türkis einen Schild und Violett führt zur Rampe.</p>
-      <p>Erstelle einen Raum und teile die Einladung über WhatsApp. Deine Freunde öffnen den Link und tippen auf „Beitreten“. Du kannst auch einen kopierten Link ins Codefeld einfügen. Jeder spielt auf seinem Gerät. Freie Plätze übernehmen Bots. Lass als Gastgeber den Tab offen und im Vordergrund. Online verbindet euch PeerJS über WebRTC. Dabei können andere Teilnehmer deine IP-Adresse sehen.</p>
-    </details>
-    <details id="settings">
-      <summary>Effekte, Grafik und Bestfahrt</summary>
-      <select id="effects" aria-label="Effektstärke">
-        <option value="2">Effekte · Extrem</option>
-        <option value="1">Effekte · Normal</option>
-        <option value="0">Effekte · Reduziert</option>
-      </select>
-      <select id="gfx" aria-label="Grafik">
-        <option>Grafik · Automatisch</option>
-        <option>Grafik · Sparsam</option>
-        <option>Grafik · Hoch</option>
-        <option>Grafik · Studio (WebGL 2)</option>
-      </select>
-      <p>Das Rennen startet automatisch in 3D. Die Kamera folgt deinem Fahrzeug auch im Looping. Ohne WebGL 2 oder mit „Sparsam“ läuft die Fahrt in der klassischen Ansicht.</p>
-      <p id="gpuInfo" role="status" hidden></p>
-      <label><input type="checkbox" id="ghost" checked> Bestfahrt im Solo anzeigen</label>
-      <label><input type="checkbox" id="perf"> FPS und Bildzeiten anzeigen</label>
-      <button type="button" id="benchmark">Grafiktest starten · 12 Sekunden</button>
-      <p id="results" hidden aria-live="polite"></p>
-    </details>
+    <button type="button" id="powerDone" hidden>Zurück zum Rennen</button>
   </section>
   <section id="room" hidden>
     <div id="invite" hidden>
@@ -259,12 +290,9 @@
     <section id="seriesBoard" aria-label="Raumrangliste" hidden></section>
     <button type="button" id="leave">Hauptmenü</button>
   </section>
-  <div class="links">
-    <a href="/spiele.html">Arcade</a>
-    <a href="/suchmaschine.html">Suche</a>
-    <a href="/impressum.html">Impressum</a>
-    <a href="/datenschutz.html">Datenschutz</a>
   </div>
+  <div id="phoneDock" role="navigation" aria-label="Hauptmenü"><button type="button" data-page="race" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22V4c5-4 10 3 16-1v11c-7 4-10-3-16 1"/><path d="M6 4h4v5H6zm4 5h5v5h-5zm5-4h5v5h-5z" stroke="none" fill="currentColor"/></svg>Rennen</button><button type="button" data-page="online" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C6 7 6 17 12 21.5c6-4.5 6-14.5 0-19Z"/></svg>Online</button><button type="button" data-page="garage" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21V8l10-5 10 5v13M5 20v-5l2-4h10l2 4v5H5zm1-5h12M8 17.5h1m6 0h1"/></svg>Garage</button><button type="button" data-page="pilot" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m2 16 1-6a9 9 0 0 1 18 3v6H7l-5-3Z"/><path d="M4 9h11l-4 6H3m12 1h3"/></svg>Fahrer</button><button type="button" data-page="setup" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>Setup</button></div>
+  <aside id="touchNotice" hidden><strong>Auf dem Handy spielen</strong>Öffne Coast Rush 4 auf deinem Smartphone. Zum Lenken und Driften brauchst du einen Touchscreen.</aside>
 </main>
 <section id="race" hidden>
   <output id="meter" hidden></output>
@@ -278,27 +306,34 @@
     <button type="button" id="pause" aria-label="Pause" aria-pressed="false"></button>
     <button type="button" id="out" aria-label="Rennen verlassen">×</button>
   </nav>
+  <aside hidden id="phonePause" aria-labelledby="pauseTitle">
+    <div><h2 id="pauseTitle">Pause</h2>
+      <p id="pauseTrack"></p>
+      <button type="button" id="phoneContinue">Weiterfahren</button>
+      <button type="button" id="phoneExit">Zum Hauptmenü</button>
+    </div>
+  </aside>
   <div id="inventory">
     <button type="button" id="useItem">
       <span class="symbol"></span>
-      <span><small>Extra <kbd>E</kbd></small><b></b></span>
+      <span><small>Extra </small><b></b></span>
     </button>
     <button type="button" id="swapItem" data-k="32">
       <span class="symbol"></span>
-      <span><small>Reserve <kbd>Q</kbd></small><b></b></span>
+      <span><small>Reserve </small><b></b></span>
     </button>
   </div>
   <footer>
     <div id="wheel">
       <button type="button" data-k="1" aria-label="Links"></button>
       <button type="button" data-k="2" aria-label="Rechts"></button>
-      <span id="stick" aria-hidden="true" hidden><i></i></span>
+      <span id="stick" aria-hidden="true" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><circle cx="12" cy="12" r="2.4"/><path d="M2.7 10.6 9.5 12m11.8-1.4L14.5 12M12 14.5v7M11 5.4h2"/></svg></i></span>
     </div>
-    <div>
-      <button type="button" data-k="4">Bremse</button>
-      <button type="button" data-k="8">Drift</button>
-      <button type="button" id="gasKey" data-k="512" hidden>Gas</button>
-      <button type="button" id="extraKey" data-k="16">Extra</button>
+    <div id="pedalPad">
+      <button type="button" data-k="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M4 5a10.7 10.7 0 0 0 0 14M20 5a10.7 10.7 0 0 1 0 14M12 9v3.4m0 2.2v.25"/></svg><span>Bremse</span></button>
+      <button type="button" data-k="8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 2 10 3 2 4-2 6L4 11l1-5zM5 7l12 4M5 15q5 1 .5 3t0 4m6-5q5 1 1.5 4"/></svg><span>Drift</span></button>
+      <button type="button" id="gasKey" data-k="512" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 18 7-6 7 6M5 11l7-6 7 6"/></svg><span>Gas</span></button>
+      <button type="button" id="extraKey" data-k="16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 2-10 12h7L9.5 22l11-13h-8z" fill="currentColor"/></svg><span>Extra</span></button>
     </div>
   </footer>
 </section>
@@ -347,6 +382,6 @@
   <input type="range" id="motorLevel" min="0" max="100" value="73">
   <div class="deckFoot"><span id="radioStatus" role="status"></span><button type="button" id="muteDeck">Ton ausschalten</button></div>
 </section>
-<script src="/js/coast-rush.js?v=impact7"></script>
+<script src="/js/coast-rush.js?v=phone8"></script>
 </body>
 </html>

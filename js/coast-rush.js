@@ -163,6 +163,8 @@
       button.setAttribute('aria-disabled', String(!id));
       if (!swap) {
         $('extraKey').classList.toggle('ready', !!id);
+        $('extraKey').setAttribute('aria-disabled', String(!id));
+        $('extraKey').setAttribute('aria-label', id ? extras[id] + ' einsetzen' : 'Kein Extra');
         $('extraKey').style.setProperty('--item', tones[id]);
       }
     }
@@ -1683,22 +1685,12 @@
     return long ? 5.4 * ease(min(mod(d, 2000) - 600, 1000 - mod(d, 2000)) / 70) : 0;
   }
   const rand = (n) => mod(sin(n * 16.387) * 48575.37, 1);
-  let maneuverSlot;
-  // Im Querformat den Platz zwischen den Touch-Tasten nur bei Layoutwechsel ausmessen.
+  const hudInset = { top: 0, left: 0, right: 0 };
+  // Die Aussparung für die Frontkamera nur bei Layoutwechseln abfragen.
   function placeManeuver() {
-    maneuverSlot = null;
-    if (!live || bench || W < 760) return;
-    const [left, right] = document.querySelectorAll('#race footer div');
-    const a = left.getBoundingClientRect(),
-      b = right.getBoundingClientRect();
-    const unit = 720 / Math.max(1, innerHeight);
-    const space = (b.left - a.right - 10) * unit;
-    if (space >= 144)
-      maneuverSlot = {
-        x: (a.right + b.left) * 0.5 * unit,
-        y: (a.top + a.height * 0.5) * unit + 5,
-        size: min(1.16, space / 208),
-      };
+    const style = getComputedStyle(cv);
+    for (const key of ['top', 'left', 'right'])
+      hudInset[key] = parseFloat(style.getPropertyValue('--hud-' + key)) || 0;
   }
   function resize() {
     W = (720 * max(1, innerWidth)) / max(1, innerHeight);
@@ -1706,7 +1698,12 @@
     const native = max(1, innerHeight) * min(2, devicePixelRatio || 1);
     // Auch bei 720p muss die mittlere Stufe merklich weniger Pixel zeichnen.
     const ratio = native >= 675 ? [0.78, 0.9, 1, 1][level] : 1;
-    D = min([0.83, 1, 1.5, 2][level], (native * ratio) / 720, [1152, 1536, 2048, 2880][level] / W);
+    // Die Instrumente behalten in 3D auch bei reduzierter Auflösung
+    // ihre Lesbarkeit. Der WebGL-Puffer erhält ein eigenes Pixelbudget.
+    const flat = $('gfx').selectedIndex === 1 || !window.WebGL2RenderingContext;
+    D = flat
+      ? min([0.9, 1, 1.5, 2][level], (native * ratio) / 720, [1152, 1536, 2048, 2304][level] / W)
+      : min(native / 720, Math.sqrt(1650000 / (720 * W)), 2304 / W, 2.6);
     cv.width = max(1, Math.round(W * D));
     cv.height = max(1, Math.round(720 * D));
     g.setTransform(cv.width / W, 0, 0, cv.height / 720, 0, 0);
@@ -3201,9 +3198,8 @@
       oval('#fffced', u, -7, 9, 13);
     }
   }
-  function effectMessage(car, touch) {
-    if (manual() && !throttle && car.v < 1 && S.t > 0.8)
-      return pad.connected ? 'RT · GAS' : touch ? 'GAS' : 'W · GAS';
+  function effectMessage(car) {
+    if (manual() && !throttle && car.v < 1 && S.t > 0.8) return 'GAS';
     if (car.z) return 'GEBREMST';
     if (car.duck && (car.duck > 1.2 || !car.hyper)) return 'QUAK-TURBO!';
     if (car.hyper) return 'HYPER';
@@ -3211,13 +3207,12 @@
     if (car.flare) return ['', 'DRIFT-TURBO', 'DOPPEL-TURBO', 'ULTRA-DRIFT!'][car.tier];
     if (car.slide) return '';
     if (canSurf(car)) return 'AUSSCHEREN';
-    if (canCombine(car)) return pad.connected ? 'X → HYPER' : touch ? 'EXTRA → HYPER' : 'E → HYPER';
+    if (canCombine(car)) return 'EXTRA → HYPER';
     if (car.used && S.t - car.usedAt < 0.92) return extras[car.used];
     if (car.comet) return 'KOMET';
     if (car.phase) return car.b ? 'PHANTOM + TURBO' : 'PHANTOM';
     if (car.b) return 'TURBO';
-    if ((car.e === 1 && car.reserve === 4) || (car.e === 4 && car.reserve === 1))
-      return pad.connected ? '2× X → HYPER' : touch ? '2× EXTRA → HYPER' : '2× E → HYPER';
+    if ((car.e === 1 && car.reserve === 4) || (car.e === 4 && car.reserve === 1)) return '2× EXTRA → HYPER';
     if (car.s > 0.46 && !car.cool) return 'WINDSCHATTEN';
     if (abs(car.x) > shoulderEdge && !car.h && !car.ringOut && !car.recover) return 'ZURÜCK!';
     return '';
@@ -4844,7 +4839,7 @@ void main(){
     const side = abs(sin(turn));
     const tunnel = gp && reefFade(c.d) > 0.06;
     const accel = own ? dynamic * motion.pitch : 0;
-    const dist = 7.32 + side * 1.35 + boosted * 0.29;
+    const dist = 7.36 + 0.7 * ease((ratio - 1) / 0.65) + side * 1.35 + boosted * 0.29;
     const tilt = 0.327 + 0.012 * accel;
     const bump = effects ? clip(ride.suspension[2] * 2, -0.04, 0.04) : 0;
     const shock = dynamic * c.hitPower * (c.impact / 0.35) ** 2;
@@ -4878,7 +4873,13 @@ void main(){
     }
     const lead = 0.92 * min(1, c.v / 27);
     const gaze = abs(pan) * (0.36 - ease((flight - 0.55) / 0.4) * 0.9);
-    const aim = point(line, pan * 3.77, lead, (1.14 - side * 0.91) * cos(tilt) - min(1, lift * 0.13) + gaze);
+    const targetHeight = 1.16 - 0.34 * ease((ratio - 1) / 0.53);
+    const aim = point(
+      line,
+      pan * 3.77,
+      lead,
+      (targetHeight - side * 0.91) * cos(tilt) - min(1, lift * 0.13) + gaze,
+    );
     const up = rotate(line, 0, 0, dynamic * clip(ride.suspension[1] * 0.62, -0.028, 0.028)).u;
     return {
       ...orbitProject(eye, aim, up, tanH, tanV),
@@ -6212,8 +6213,12 @@ void main() {
       // Nur die Szene wird kleiner gerendert, Anzeigen bleiben scharf.
       const limit =
         renderer.software && detail < 3 ? [448, 560, 720][detail] : [768, 1280, 1680, 2048][detail];
-      const width = min(cv.width, limit),
-        height = Math.round((width * 720) / W);
+      const pixels =
+        renderer.software && detail < 3
+          ? [130000, 200000, 350000][detail]
+          : [290000, 568000, 1024000, 1640000][detail];
+      const width = max(1, min(cv.width, limit, floor(Math.sqrt((pixels * W) / 720)))),
+        height = max(1, Math.round((width * 720) / W));
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
       gl.viewport(0, 0, width, height);
@@ -7123,23 +7128,10 @@ void main() {
   // Eine kurze Rückmeldung pro Aufprall. Auch ohne Aktuator bleiben
   // Eingabe und Rennzustand unabhängig von der Anzeige.
   function feedback(power, length) {
-    if (
-      !pad.rumble?.playEffect ||
-      !pad.connected ||
-      vibrations.value === 'off' ||
-      bench ||
-      document.hidden ||
-      !document.hasFocus()
-    )
+    if (!navigator.vibrate || vibrations.value === 'off' || bench || document.hidden || !live || S.pause)
       return;
     try {
-      const pulse = pad.rumble.playEffect('dual-rumble', {
-        startDelay: 0,
-        duration: length,
-        weakMagnitude: min(1, 0.15 + power * 0.76),
-        strongMagnitude: min(1, power),
-      });
-      pulse?.catch(() => {});
+      navigator.vibrate(Math.round(clip(length * power * 0.25, 8, 38)));
     } catch {}
   }
   function updateMotion(c, dt, rank) {
@@ -7766,9 +7758,9 @@ void main() {
     g.restore();
   }
 
-  function skyHint(c, touch) {
+  function skyHint(c) {
     const s = loopAt(c.d),
-      key = pad.connected ? 'A' : touch ? 'DRIFT' : 'LEERTASTE';
+      key = 'DRIFT';
     if (c.pulse) return 'LOOP-TURBO!';
     if (summitOpen(c)) return key + '!';
     if (s > 16 && s <= 90 - apexWindow) return 'BEREIT?';
@@ -8467,7 +8459,6 @@ void main() {
   }
 
   function skyBonus(c) {
-    const s = loopAt(c.d);
     const bonus = max(c.halo, c.pulse ? c.pulse - 0.8 : 0);
     if (bonus > 0 && effects) {
       const age = (1.2 - bonus) / 1.2;
@@ -8483,18 +8474,6 @@ void main() {
       }
       g.restore();
     }
-    if (s < 0 || s > 90 + apexWindow || c.pulse || S.pause) return;
-    const open = summitOpen(c);
-    const y = W < 760 ? 240 : 142;
-    g.save();
-    g.globalAlpha = ease(s / 10);
-    g.translate(W / 2, y);
-    rect('#0b1538', -99, -7, 198, 14);
-    const zone = (95 * apexWindow) / 90;
-    rect(open ? '#4bfff1' : '#ffd24a', -zone, -4, zone * 2, 8);
-    const cursor = clip((s - 90) / 90, -1, 1) * 95;
-    rect('#fff', cursor - 2, -10, 4, 20);
-    g.restore();
   }
 
   // Der Materialpass liegt unter den Markierungen und Fahrzeugen.
@@ -9605,59 +9584,6 @@ void main() {
         }
       }
     }
-    g.restore();
-  }
-
-  // Drehzahlband und Schaltpunkte folgen dem Motor. Der Zahlenwert zeigt km/h.
-  function cockpit(c, small, touch) {
-    const gear = motion.gear;
-    const level = clip(
-      (c.v - (gear ? gears[gear - 1] - 2.6 : 0)) / (gears[gear] - (gear ? gears[gear - 1] - 2.6 : 0)),
-      0,
-      1,
-    );
-    const rpm = gear ? 0.58 + 0.42 * level : 0.08 + 0.92 * level;
-    const high = c.hyper || c.pulse || c.b || c.comet;
-    const tone = rpm > 0.965 ? '#ff6c3e' : high ? '#60eaff' : '#d9f4ff';
-    const start = PI * 0.79,
-      sweep = 1.42 * PI,
-      end = start + sweep * rpm;
-    g.save();
-    if (small) {
-      g.translate(163, 7);
-      g.scale(0.835, 0.835);
-    } else g.translate(137, touch ? 3 : 12);
-    aura('#011321cb', 0, 0, 151, 143);
-    oval(grad(-100, 208, '#030c1be8', '#041326e6', '#080e1887'), 0, 0, 101);
-    ring('#d6f5ff52', 0, 0, 101, 101, 1.4);
-    ring('#375066', 0, 0, 86, 86, 9, start, sweep);
-    ring('#ff4e28', 0, 0, 86, 86, 9, start + 0.882 * sweep, 0.118 * sweep);
-    ring(high ? '#1ce7ff' : tone, 0, 0, 86, 86, 6, start, sweep * min(0.88, rpm));
-    if (high && detail && effects) ring('#4cc5ff54', 0, 0, 82, 82, 23, start, sweep * rpm);
-    for (let i = 0; i <= 40; i++) {
-      const a = start + (sweep * i) / 40;
-      g.save();
-      g.rotate(a);
-      rect(
-        i >= 35 ? '#ff9a76' : i % 5 === 0 ? '#f4fbff' : '#9bb6ce',
-        i % 5 === 0 ? 79 : 92,
-        -1,
-        i % 5 === 0 ? 18 : 4,
-        i % 5 === 0 ? 2 : 1.4,
-      );
-      g.restore();
-    }
-    g.save();
-    g.rotate(end);
-    poly('#ff582e', 68, -1, 101, -3, 101, 3, 68, 1);
-    rect('#fff5d7', 76, -1, 26, 2);
-    g.restore();
-    label(c.w ? 'ZIEL' : Math.round(c.v * 3.6), -2, 13, 60, '#ffffff', 'center', false);
-    label('KM/H', 0, 37, 18, '#b0d1e5', 'center', false);
-    poly(tone, -15, 51, 21, 51, 15, 85, -21, 85);
-    label(c.v < 1 ? 'N' : gear + 1, -1, 78, 27, '#07182a', 'center', false);
-    if (c.k & 4) label('BREMSE', 0, -44, 14, '#ff7c50', 'center', false);
-    else if (high) label('BOOST', 0, -44, 14, '#62faff', 'center', false);
     g.restore();
   }
 
@@ -10938,7 +10864,7 @@ void main() {
     const dt = S.pause ? 0 : clip(t - memo.t, 0, 0.085);
     memo.t = t;
     memo.start = S.t;
-    const touch = !small && (innerWidth <= 800 || window.matchMedia?.('(pointer: coarse)').matches);
+    const touch = !small;
     const slots = touch ? [car.comet, car.phase, car.h, car.magnet, car.vortex].filter(Boolean).length : 0;
     const zoom = small ? min(0.72, W / 435) : touch ? 0.85 : 1;
     const middle = small ? 340 : touch ? min(310, 358 - 31 * slots) : 349;
@@ -11398,6 +11324,555 @@ void main() {
     }
   }
 
+  // Alle Instrumente verwenden CSS-Pixel. So bleiben Schrift und Symbole
+  // unabhängig von der automatischen Auflösung der 3D-Szene gut lesbar.
+  function mobileHUD(c, t, pos, cars, d, section, spatial) {
+    const w = innerWidth,
+      h = innerHeight;
+    const left = 9 + hudInset.left,
+      top = 9 + hudInset.top,
+      right = w - 9 - hudInset.right;
+    const span = right - left;
+    const compact = span < 442;
+    const unit = min(1.13, (span - 99) / 196, max(1, h / 525));
+    const bar = 196 * unit;
+    const ink = '#06152bef',
+      mint = '#58ffe6',
+      gold = '#ffda4b',
+      white = '#f6ffff';
+    const sx = left + bar + 7,
+      room = span - bar - 108;
+    const alertX = (left + right) * 0.5;
+    const meter = bench || showPerf;
+    const wide = !compact && room >= 136;
+    const second = wide ? top : top + 44 * unit + 6;
+    const width = wide ? min(342, room) : min(span - (meter ? 155 : 0), 408);
+    const x = wide ? clip(alertX - width * 0.5, sx, right - 101 - width) : left;
+    const high = c.comet || c.hyper || c.pulse || c.b;
+    const v = Math.round(c.v * 3.6);
+    motion.gear = shiftGear(motion.gear || 0, c.v);
+    function block(x, y, width, height, fill = ink, slant = 6) {
+      poly(fill, x + slant, y, x + width, y, x + width - slant, y + height, x, y + height);
+    }
+    function word(value, x, y, size, fill = white, maxWidth = span, align = 'center') {
+      g.font = 'italic 900 ' + size + 'px system-ui,sans-serif';
+      g.fillStyle = fill;
+      g.textAlign = align;
+      g.fillText(value, x, y, maxWidth);
+    }
+    g.save();
+    g.setTransform(cv.width / w, 0, 0, cv.height / h, 0, 0);
+    // Position und Tempo teilen eine Zeile. Rechts bleiben die Tasten frei.
+    g.save();
+    g.translate(left, top);
+    g.scale(unit, unit);
+    block(0, 0, 196, 44, ink, 7);
+    block(0, 0, 57, 44, gold, 7);
+    if (crashTrial || cars.length === 1) {
+      word(crashTrial ? 'TEST' : 'ZEIT', 28, 26, 15, ink, 41);
+    } else {
+      word(pos, 19, 31, 27, ink, 21);
+      word('/' + cars.length, 38, 29, 15, ink, 18);
+    }
+    if (crashTrial) {
+      word(exercise.value.toUpperCase(), 88, 18, 10, white, 54);
+      word(crashTrial.id + 1 + ' / ' + exercise.options.length, 86, 34, 14, mint, 53);
+    } else {
+      word(long ? 'VON 24 KM' : 'RUNDE', 88, 16, 10, '#c5d4ea', 53);
+      word(
+        long ? (max(0, c.d) / 1000).toFixed(2) : clip(1 + floor(c.d / L), 1, 3) + ' / 3',
+        86,
+        34,
+        16,
+        mint,
+        51,
+      );
+    }
+    poly('#516484', 120, 7, 121, 7, 117, 36, 116, 36);
+    const gear = motion.gear;
+    const speedTone = c.k & 4 ? '#ff9679' : high ? gold : mint;
+    word(c.w ? 'ZIEL' : v, 145, 29, 23, white, 43);
+    word('KM/H', 180, 14, 9, speedTone, 22);
+    block(167, 18, 21, 15, speedTone, 3);
+    word(c.v < 1 ? 'N' : gear + 1, 177, 30, 12, ink, 14);
+    const rpm = clip(
+      (c.v - (gear ? gears[gear - 1] - 2.6 : 0)) / (gears[gear] - (gear ? gears[gear - 1] - 2.6 : 0)),
+      0,
+      1,
+    );
+    for (let n = 0; n < 12; n++)
+      block(
+        120 + 5.5 * n,
+        37,
+        5,
+        3,
+        n < (gear ? 0.56 + 0.44 * rpm : rpm) * 12 ? (n >= 10 ? '#ff6b54' : speedTone) : '#31435d',
+        1,
+      );
+    g.restore();
+
+    // Strecke und Positionen im Feld, mit Platz für die optionale FPS-Anzeige.
+    const name = long
+      ? stageNames[section]
+      : gp
+        ? hasLoop(max(0, d))
+          ? 'STURMKAP'
+          : street
+            ? 'TUNNEL'
+            : 'RIFF'
+        : names[S.a];
+    const time = formatTime(max(0, S.t)).slice(0, cars.length === 1 ? -2 : -4);
+    g.save();
+    g.translate(x, second);
+    const compactBar = width < 216;
+    const tall = wide ? 44 : 37;
+    block(0, 0, width, tall);
+    const sy = wide ? 19 : 16;
+    if (sky && !compactBar) {
+      const cx = width * 0.44;
+      word(name.toUpperCase(), 12, sy, 12, white, cx - 25, 'left');
+      ring(gold, cx, sy - 4, 4.4, 4.4, 2);
+      word(c.rings + '/6', cx + 9, sy, 11, gold, 24, 'left');
+      ring(mint, cx + 43, sy - 4, 4.4, 4.4, 1.8, -0.2, TAU - 0.7);
+      poly(mint, cx + 46, sy - 10, cx + 51, sy - 10, cx + 49, sy - 6);
+      word(c.apex + (gp ? '/3' : '/6'), cx + 52, sy, 11, mint, 24, 'left');
+    } else {
+      word(name.toUpperCase(), 12, sy, 12, white, width - 83, 'left');
+    }
+    const end = S.end < raceLimit(S.a) && !c.w;
+    word(
+      end ? Math.ceil(max(0, S.end - S.t)) + ' s' : time,
+      width - 12,
+      sy,
+      13,
+      end ? '#ff9679' : mint,
+      compactBar ? 51 : width * 0.5 - 58,
+      'right',
+    );
+    const bx = 12,
+      bw = width - 27,
+      by = tall - 10;
+    rect('#34445d', bx, by - 1.5, bw, 3);
+    rect(mint, bx, by - 1.5, (bw * max(0, c.d)) / finish, 3);
+    const marks = long ? 12 : 3;
+    for (let j = 1; j < marks; j++) rect('#eef7ffaa', bx + (bw * j) / marks, by - 3.5, 1.5, 7);
+    for (const q of cars) {
+      if (q.i === me) continue;
+      const u = bx + (bw * max(0, q.d)) / finish;
+      oval('#030c22', u, by, 4.2);
+      oval(colors[q.i], u, by, 3.1);
+    }
+    const own = bx + (bw * max(0, c.d)) / finish;
+    oval('#030c22', own, by, 6.5);
+    oval(colors[c.i], own, by, 5);
+    oval(white, own, by, 2.2);
+    g.restore();
+
+    // Seitenangaben kurz halten, damit die nächste Kurve sichtbar bleibt.
+    const line = second + tall + 5;
+    let below = line;
+    if (!c.w && (c.damage || c.service)) {
+      const fixed = !!c.service;
+      const tone = fixed ? '#70ffb9' : c.impact || c.damage > 61 ? '#ff8865' : gold;
+      block(left, below, 110, 23, ink, 4);
+      word(
+        fixed ? 'SERVICE' : c.impact ? ['TREFFER', 'PLANKE', 'KONTAKT'][c.hitKind] : 'SCHADEN',
+        left + 9,
+        below + 15,
+        10,
+        tone,
+        57,
+        'left',
+      );
+      word(Math.ceil(c.damage) + '%', left + 99, below + 15, 11, white, 33, 'right');
+      rect(tone, left + 4, below + 20, c.damage, 2);
+      below += 26;
+    }
+    if (delta !== null && !c.w && !crashTrial) {
+      block(left, below, 110, 21, ink, 4);
+      word(
+        'BEST ' + (delta > 0 ? '+' : '') + delta.toFixed(2) + ' s',
+        left + 55,
+        below + 14,
+        10,
+        delta <= 0 ? mint : '#ff957f',
+        95,
+      );
+      below += 24;
+    }
+    const zone = wide ? top + 50 : line;
+    let sideY = max(zone, meter ? top + 83 : 0);
+    if (!c.w && (c.duck || (c.chain && c.chainTime))) {
+      const hue = c.duck ? gold : c.chain === 2 ? '#ff90dc' : mint;
+      const y = sideY;
+      block(right - 113, y, 113, 23, ink, 4);
+      const title = c.duck ? 'QUAK-TURBO' : c.chainTime > 7 ? chainMoves[c.chainMove] : 'SERIE';
+      word(title, right - 104, y + 15, 10, hue, 68, 'left');
+      word(c.duck ? c.duck.toFixed(1) + 's' : c.chain + '/3', right - 11, y + 15, 11, white, 31, 'right');
+      rect(hue, right - 111, y + 20, 103 * (c.duck ? c.duck / 2.4 : c.chainTime / 8), 2);
+      sideY += 26;
+    }
+    if (!c.w) {
+      for (const [id, key, duration] of [
+        [4, 'comet', 2.25],
+        [6, 'phase', 4],
+        [2, 'h', 7],
+        [5, 'magnet', 10],
+        [7, 'vortex', 7],
+      ]) {
+        if (!c[key] || (c.recover && key === 'phase')) continue;
+        const shade = id === 4 && c.hyper ? mint : tones[id];
+        const limit = h * (wide ? 0.47 : 0.265) - 18;
+        const leftSide = sideY > limit;
+        const yy = leftSide ? below : sideY;
+        if (yy > limit) break;
+        const px = leftSide ? left : right - 94;
+        block(px, yy, 94, 19, ink, 4);
+        word(id === 4 && c.hyper ? 'HYPER' : extras[id], px + 9, yy + 13, 10, shade, 50, 'left');
+        word(c[key].toFixed(1) + 's', px + 86, yy + 13, 10, white, 25, 'right');
+        rect(shade, px + 2, yy + 17, 86 * min(1, c[key] / duration), 2);
+        if (leftSide) below += 22;
+        else sideY += 22;
+      }
+    }
+
+    const duel = crashTrial?.id === 7 && !c.hitSeq && S.t < 1.24;
+    const wait = gp ? 900 - partAt(d) : 600 - mod(d, 2000);
+    const fork = (long || gp) && wait > (gp ? 16 : 48) && wait < 155;
+    const draft = c.s > 0.09 && !c.z && !c.j && !c.phase && !c.cool && !c.r && c.v >= 12.5;
+    const main = sky ? skyHint(c) : '';
+    const timer = c.ringOut || c.ramFlash || c.recover || 0;
+    const loop = sky && loopAt(d) >= 0 && loopAt(d) <= 90 + apexWindow && !c.pulse;
+    const launch = c.j && !c.f;
+    let cue = '',
+      color = mint,
+      fill = 0;
+    if (S.pause) cue = 'PAUSE';
+    else if (c.w) cue = (cars.length > 1 ? 'PLATZ ' + pos : 'ZIEL') + '  ·  ' + formatTime(c.w);
+    else if (c.ringOut) {
+      cue = 'RAUS!  ' + c.ringOut.toFixed(1) + ' s';
+      color = '#ff9d79';
+      fill = c.ringOut / 1.5;
+    } else if (c.ramFlash) {
+      cue = 'RAUSGERAMMT!  ×' + c.knockouts;
+      color = gold;
+      fill = c.ramFlash / 1.48;
+    } else if (c.recover) {
+      cue = 'ZURÜCK · GESCHÜTZT';
+      fill = c.recover / 1.4;
+    } else if (c.shove > 0.16) {
+      cue = 'GEGENLENKEN!';
+      fill = c.shove / 0.94;
+    } else if (duel) cue = 'RECHTS HALTEN!';
+    else if (S.t < 0) cue = String(Math.ceil(-S.t));
+    else if (!crashTrial && S.t < 0.75) cue = 'LOS!';
+    else if (fork)
+      cue =
+        (side(d) > 0 ? '‹ SCHILD' : '‹ ' + (gp ? 'KÜRZER' : 'SPRUNG')) +
+        '   ' +
+        Math.ceil(wait) +
+        ' m   ' +
+        (side(d) < 0 ? 'SCHILD ›' : (gp ? 'KÜRZER' : 'SPRUNG') + ' ›');
+    else if (main) cue = main;
+    else if (c.flash || c.pro)
+      cue = spatial && effects && c.pro && c.j && airtime(c) > 1 ? '360° PERFEKT!' : 'PERFEKT!';
+    else if (c.f) cue = 'TRICK!';
+    else if (launch) cue = 'DRIFT!';
+    else if (c.slide) {
+      cue =
+        (c.slide < 0 ? '‹ ' : '') +
+        ['DRIFT', 'TURBO I', 'TURBO II', 'TURBO III'][driftStage(c.r)] +
+        (c.slide > 0 ? ' ›' : '');
+      fill = c.r / 1.8;
+      color = driftHue(c);
+    } else if (motion.pass > 0) {
+      cue = '+' + motion.count + ' ÜBERHOLT';
+      color = '#7fffb9';
+    } else if (motion.dash > 0.03 && !c.surge) cue = 'DASH!';
+    else if (draft && !c.b && !c.comet && !c.hyper) {
+      cue = canSurf(c) ? (S.sport ? 'AUSSCHEREN' : '2× LINKS / RECHTS') : 'WINDSCHATTEN';
+      fill = c.s / 0.82;
+    } else {
+      cue = effectMessage(c);
+      color = c.z ? tones[7] : gold;
+      if (!cue && c.cool) {
+        cue = 'DASH · ' + c.cool.toFixed(1) + ' s';
+        fill = 1 - c.cool / 2.5;
+      }
+      if (!cue && c.last && S.t - c.split < 4) cue = 'ABSCHNITT · ' + c.last.toFixed(2) + ' s';
+    }
+    const y = wide ? top + 59 + (h > 340 ? 10 : 0) : min(h * 0.317, max(below, sideY, line + 18) + 19);
+    if (cue) {
+      if (!duel && !S.pause && S.t < 0.75 && !crashTrial) {
+        label(cue, alertX, y + 13, 36, gold);
+      } else {
+        const big = cue.length > 14;
+        const overlap = !wide && (below > y - 17 || sideY > y - 17);
+        const ww = min(
+          wide || overlap ? max(150, span - 242) : span - 12,
+          big ? (cue.length > 20 ? 256 : 201) : 165,
+        );
+        const height = fill || loop || launch ? 32 : 27;
+        block(alertX - ww / 2, y - height / 2, ww, height, ink, 5);
+        word(cue, alertX, y + (height === 27 ? 5 : 2), big ? 14 : 16, color, ww - 16);
+        if (fill > 0) rect(color, alertX - ww / 2 + 5, y + 11, (ww - 13) * clip(fill, 0, 1), 3);
+      }
+    }
+    if (!timer && !S.pause && (launch || loop)) {
+      const left = alertX - 68;
+      const f = launch ? 1 - jumpFraction(c) : clip((loopAt(d) - 90) / 180 + 0.5, 0, 1);
+      const amount = launch ? 0.175 : apexWindow / 180;
+      rect('#546e87', left, y + 7, 136, 5);
+      rect(mint, left + 136 * (0.5 - amount), y + 7, 272 * amount, 5);
+      rect(white, left + 132 * f, y + 5, 4, 9);
+    }
+    if (S.t < 0 && !S.pause) {
+      const n = Math.ceil(-S.t);
+      for (let i = 0; i < 3; i++) {
+        const x = alertX + (i - 1) * 22,
+          lit = i <= 3 - n;
+        oval(ink, x, y + 29, 9);
+        oval(lit ? '#ff4664' : '#435678', x, y + 29, 6);
+        if (lit) oval('#ffe1d8', x - 1, y + 27, 2);
+      }
+    }
+    g.restore();
+  }
+
+  // Die Startansicht nutzt die Fahrzeugbilder aus dem Rennen. Bei einem
+  // Seitenwechsel bleiben Strecke, Lack und Musik erhalten.
+  function phoneScene(t) {
+    const box = $('phoneBanner').getBoundingClientRect();
+    const factor = 720 / max(1, innerHeight);
+    const w = box.width * factor,
+      h = box.height * factor;
+    rect('#071329', 0, 0, W, 720);
+    if (!w || !h) return;
+    g.save();
+    g.translate(box.left * factor, box.top * factor);
+    g.beginPath();
+    g.rect(0, 0, w, h);
+    g.clip();
+    const background = street ? cityImage : $('bridge');
+    const section = mode === 3 ? 1 : mode === 4 ? 2 : 0;
+    const floorY = h * 0.731;
+    rect(grad(0, h, '#08366e', '#19bfd4', '#20365b'), 0, 0, w, h);
+    if (background.naturalWidth) {
+      const bh = background.naturalHeight / (street ? 1 : 3),
+        bw = background.naturalWidth;
+      const zoom = max(w / bw, floorY / bh);
+      const sx = (bw - w / zoom) * 0.5,
+        sy = max(0, bh - floorY / zoom) * 0.58;
+      g.drawImage(background, sx, sy + (street ? 0 : section * bh), w / zoom, floorY / zoom, 0, 0, w, floorY);
+    }
+    rect(grad(0, h * 0.51, '#020819cd', '#07122d69', '#00112c00'), 0, 0, w, h * 0.51);
+    rect('#102444', 0, floorY - h * 0.024, w, h * 0.032);
+    rect('#a4d3e4', 0, floorY - h * 0.025, w, h * 0.004);
+    for (let i = -1; i < 22; i++) {
+      rect(i % 2 ? '#e95544' : '#eaf6ff', i * w * 0.06, floorY - h * 0.019, w * 0.061, h * 0.014);
+    }
+    rect(
+      grad(floorY, h - floorY, street ? '#273248' : '#667996', '#273752', '#0e1f3d'),
+      0,
+      floorY,
+      w,
+      h - floorY,
+    );
+    g.save();
+    g.globalAlpha = 0.25;
+    g.drawImage(asphaltTile(), 0, 0, 1024, 224, 0, floorY, w, h - floorY);
+    g.restore();
+    for (let i = -1; i < 7; i++) {
+      const a = i * w * 0.27;
+      poly(
+        '#fcc451a6',
+        a,
+        h * 0.935,
+        a + w * 0.18,
+        h * 0.935,
+        a + w * 0.21,
+        h * 0.929,
+        a + w * 0.03,
+        h * 0.929,
+      );
+    }
+    const c = { i: 0, v: 0, k: 0 },
+      angle = (40 * PI) / 180;
+    const r = min(w / (carGT ? 642 : 395), h / (carGT ? 410 : 527));
+    g.save();
+    g.translate(w * 0.5, h * 0.828);
+    g.scale(r, r);
+    if (street && carGT) gtPool(c, angle, true, t, 100);
+    g.save();
+    g.rotate(-0.1);
+    aura('#010516fa', -6, -12, carGT ? 316 : 186, 73);
+    oval('#020716af', 0, -15, carGT ? 237 : 125, 29);
+    g.restore();
+    if (carGT) {
+      aura('#ff2d137c', -184, 16, 86, 95);
+      aura('#acf1ff42', 210, -36, 120, 58);
+    }
+    fennecKart(c, angle, true, t, 100);
+    g.restore();
+    rect(grad(h * 0.864, h * 0.137, '#07132900', '#071329b3', '#071329'), 0, h * 0.864, w, h * 0.14);
+    g.restore();
+  }
+
+  function phoneStatus() {
+    put('grade', 'LV ' + rankAt(career.xp));
+    put('phoneName', driverName.value.trim() || 'Fahrer');
+    put('raceClass', $('handling').value === 'sport' ? 'Sport' : 'Kart');
+    const route = $('mode').selectedOptions[0].textContent;
+    put('onlineTrack', route + '  ·  ' + $('raceClass').textContent + '   ›');
+    const energy = $('pcEnergy');
+    energy.replaceChildren(icon(starter), document.createTextNode(extras[starter]));
+    energy.style.color = tones[starter];
+  }
+  function phonePage(name) {
+    const menu = $('menu');
+    if (!menu || live) return;
+    const pages = {
+      race: 'Rennen',
+      online: 'Online',
+      pilot: 'Fahrer',
+      garage: 'Garage',
+      setup: 'Setup',
+      power: 'Start-Extra',
+    };
+    menu.dataset.page = name;
+    $('phoneRace').hidden = name !== 'race';
+    $('phoneOnline').hidden = name !== 'online';
+    $('phonePilot').hidden = name !== 'pilot';
+    $('phoneSetup').hidden = name !== 'setup';
+    $('loadout').hidden = $('powerDone').hidden = name !== 'power';
+    $('garage').hidden = name !== 'garage';
+    $('garage').open = name === 'garage';
+    if (name === 'race' && !$('msg').classList.contains('summaryLine') && !peer) select();
+    $('home').classList.toggle('tuning', name === 'garage');
+    for (const btn of $('phoneDock').children)
+      btn.setAttribute('aria-pressed', String(btn.dataset.page === (name === 'power' ? 'race' : name)));
+    put('pageTitle', pages[name]);
+    $('phonePanel').scrollTop = 0;
+    phoneStatus();
+    if (name === 'garage') refreshGarage();
+  }
+  // Die Bildschirm-Sperre nur auf aktiven Fahrten verhindern. Ohne
+  // Unterstützung durch den Browser läuft das Spiel unverändert weiter.
+  let wakeToken = null,
+    wakePending = false;
+  async function awake() {
+    if (!navigator.wakeLock) return;
+    if (document.hidden || !live || S.pause) {
+      const lock = wakeToken;
+      wakeToken = null;
+      if (lock)
+        try {
+          await lock.release();
+        } catch {}
+      return;
+    }
+    if (wakeToken || wakePending) return;
+    wakePending = true;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      wakeToken = lock;
+      lock.addEventListener(
+        'release',
+        () => {
+          if (wakeToken === lock) wakeToken = null;
+        },
+        { once: true },
+      );
+      if (document.hidden || !live || S.pause) await awake();
+    } catch {
+    } finally {
+      wakePending = false;
+    }
+  }
+  function phonePauseUI() {
+    const paused = live && S.pause && inspection.hidden && !bench;
+    $('phonePause').hidden = !paused;
+    $('race').classList.toggle('phonePaused', paused);
+    $('out').hidden = !bench && !me;
+    $('phoneContinue').hidden = !!me;
+    if (paused) {
+      put('pauseTitle', me ? 'Pause beim Gastgeber' : 'Pause');
+      put('pauseTrack', crashTrial ? exercise.value : names[S.a]);
+      put('phoneExit', peer ? 'Raum verlassen' : 'Hauptmenü');
+    }
+    awake();
+  }
+  function setupPhone() {
+    for (const btn of $('phoneDock').children) btn.onclick = () => phonePage(btn.dataset.page);
+    $('phoneBack').onclick = $('powerDone').onclick = $('onlineTrack').onclick = () => phonePage('race');
+    $('quickPilot').onclick = () => {
+      if (!$('home').hidden) phonePage('pilot');
+    };
+    $('pickExtra').onclick = () => phonePage('power');
+    $('pilotSave').onclick = () => {
+      phonePage('garage');
+      requestAnimationFrame(() => $('storageInfo').scrollIntoView({ block: 'center' }));
+    };
+    $('phoneContinue').onclick = () => $('pause').click();
+    $('phoneExit').onclick = () => $('out').click();
+    $('powers').addEventListener('click', phoneStatus);
+    driverName.addEventListener('change', phoneStatus);
+    $('mode').addEventListener('change', phoneStatus);
+    $('handling').addEventListener('change', phoneStatus);
+    const full = $('phoneFull');
+    full.hidden = !document.fullscreenEnabled || !document.documentElement.requestFullscreen;
+    full.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      } catch {
+        full.hidden = true;
+      }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      full.setAttribute('aria-label', document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild');
+      full.setAttribute('aria-pressed', String(!!document.fullscreenElement));
+    });
+    // Nach einer Drehung keine Lenk- oder Gaswerte vom alten Layout übernehmen.
+    let landscape = innerWidth > innerHeight;
+    addEventListener('resize', () => {
+      const next = innerWidth > innerHeight;
+      if (live && landscape !== next) {
+        reset();
+        input();
+      }
+      landscape = next;
+    });
+    const keyboard = () => {
+      const vv = window.visualViewport;
+      const editing = !live && document.activeElement?.matches('input[type="text"]:not([readonly])');
+      const height = editing && vv ? Math.round(vv.height) : innerHeight;
+      $('menu').classList.toggle('typing', editing);
+      $('menu').style.setProperty('--phone-height', height + 'px');
+      if (editing) requestAnimationFrame(() => document.activeElement.scrollIntoView({ block: 'nearest' }));
+    };
+    for (const k of ['focusin', 'focusout'])
+      document.addEventListener(k, () => requestAnimationFrame(keyboard));
+    window.visualViewport?.addEventListener('resize', keyboard);
+    addEventListener('resize', keyboard);
+    keyboard();
+    document.addEventListener('visibilitychange', awake);
+    addEventListener('pagehide', () => {
+      if (live) {
+        checkpoint();
+        reset();
+      }
+    });
+    $('vibrations').hidden = typeof navigator.vibrate !== 'function';
+    const noTouch =
+      navigator.maxTouchPoints === 0 &&
+      !('ontouchstart' in window) &&
+      !matchMedia('(any-pointer:coarse)').matches;
+    $('menu').classList.toggle('noTouch', noTouch);
+    $('touchNotice').hidden = !noTouch;
+    phonePage($('invited').hidden ? 'race' : 'online');
+  }
+
   function paint() {
     const tm = now(),
       dt = min(0.08, max(0, tm - previous));
@@ -11405,6 +11880,10 @@ void main() {
     if (!live || !S.pause) anim += dt;
     const t = anim,
       car = S.c[me];
+    if (!live) {
+      phoneScene(t);
+      return;
+    }
     const official = live ? standings() : null,
       pos = live ? official.findIndex((q) => q.i === me) + 1 : 0;
     if (live) updateMotion(car, dt, pos);
@@ -11456,7 +11935,8 @@ void main() {
     // dieselbe Kamera und denselben Abstand wie die Anfahrt.
     const close = live && carGT && !reduceMotion;
     const behind = close ? 6.48 : 8;
-    const heightAtCar = close ? 318 + (effects ? 10 * motion.pitch : 0) : 310;
+    const heightAtCar =
+      (close ? 318 + (effects ? 10 * motion.pitch : 0) : 310) - (live ? 116 - 74 * ease((W - 515) / 550) : 0);
     const speedLens = close && effects ? 0.044 * motion.speedLens : 0;
     const F =
       (min(W * 0.793, 615) - (zoom + 0.57 * impulse) * min(33, W * 0.038)) * (close ? 0.925 - speedLens : 1);
@@ -11844,438 +12324,11 @@ void main() {
       if (!careerFX(t)) finishFX(t);
       return;
     }
-    const cen = W * 0.5;
-    const small = W < 760,
-      barWidth = min(458, W * 0.425);
-    const ink = '#09132cef',
-      aqua = '#61fff1',
-      cream = '#ffe052';
-    function slab(x, y, w, h, fill = ink, k = 10) {
-      poly(fill, x + k, y, x + w, y, x + w - k, y + h, x, y + h);
-    }
     speedFX(car, t);
-    sideRadar(car, t, small);
-    g.save();
-    g.translate(16, 15);
-    if (small) g.scale(0.74, 0.74);
-    slab(0, 0, 167, 61);
-    slab(0, 0, 75, 61, cream);
-    if (crashTrial) {
-      label('TEST', 38, 38, 21, '#101833', 'center', false);
-      label(crashTrial.id + 1 + ' / ' + exercise.options.length, 114, 40, 23, '#eeeeff', 'center', false);
-    } else if (official.length === 1) {
-      label('ZEIT', 38, 39, 22, '#101833', 'center', false);
-      label('FAHREN', 114, 39, 20, '#eeeeff', 'center', false);
-    } else {
-      label(pos, 38, 47, 46, '#101833', 'center', false);
-      label('/ ' + official.length, 114, 42, 32, '#eeeeff', 'center', false);
-    }
-    slab(0, 65, 158, 30);
-    label(
-      crashTrial
-        ? exercise.value
-        : long
-          ? (max(0, car.d) / 1000).toFixed(2) + ' / 24 KM'
-          : 'RUNDE ' + clip(1 + floor(car.d / L), 1, 3) + '/3',
-      77,
-      86,
-      16,
-      aqua,
-      'center',
-      false,
-    );
-    if (delta !== null && !car.w && !small) {
-      slab(0, 100, 158, 29);
-      label(
-        'BEST  ' + (delta > 0 ? '+' : '') + delta.toFixed(2) + ' s',
-        77,
-        121,
-        16,
-        delta <= 0 ? aqua : '#ff988a',
-        'center',
-        false,
-      );
-    }
-    g.restore();
-    if (!car.w && (car.damage > 0 || car.service)) {
-      const fixed = car.service > 0;
-      const tint = fixed
-        ? '#68ffb8'
-        : car.impact || car.damage > 62
-          ? '#ff7559'
-          : car.damage > 30
-            ? '#ffbc51'
-            : '#ffe39e';
-      g.save();
-      const below = delta !== null ? 147 : 115;
-      g.translate(small ? 10 : 16, small ? 166 : below);
-      if (small) g.scale(0.76, 0.76);
-      slab(0, 0, 176, 41, ink, 7);
-      panelMap(g, car, 21, 20.5, 0.76);
-      const caption = fixed
-        ? 'SERVICE'
-        : car.impact
-          ? ['TREFFER', 'PLANKE', 'KONTAKT'][car.hitKind]
-          : 'SCHADEN';
-      label(caption, 38, 22, 14, tint, 'left', false);
-      label(Math.ceil(car.damage) + ' %', 161, 22, 15, '#fff', 'right', false);
-      rect('#43526b', 38, 28, 123, 4);
-      rect(tint, 38, 28, 1.23 * car.damage, 4);
-      g.restore();
-    }
-    if (motion.pass > 0 && !car.w) {
-      g.save();
-      g.globalAlpha = clip(motion.pass * 4, 0, 1);
-      const x = small ? 12 : 18,
-        y = (small ? 170 : delta !== null ? 154 : 120) + (car.damage || car.service ? (small ? 34 : 42) : 0);
-      const k = small ? 0.82 : 1;
-      g.translate(x - 35 * max(0, motion.pass - 1) * 10, y);
-      g.scale(k, k);
-      slab(0, 0, 160, 30, '#6bffbe');
-      label('+' + motion.count + '  ÜBERHOLT', 79, 21, 16, '#081831', 'center', false);
-      g.restore();
-    }
-    if (!car.w && (car.duck || (car.chain && car.chainTime))) {
-      const full = car.duck > 0;
-      const size = small ? min(0.71, W / 450) : 1;
-      const hue = full ? '#ffdf43' : car.chain === 2 ? '#ff90dc' : '#63fcff';
-      const time = full ? car.duck / 2.4 : car.chainTime / 8;
-      const display = full ? 'QUAK-TURBO' : car.chainTime > 7 ? chainMoves[car.chainMove] : 'SERIE';
-      g.save();
-      g.translate(W - (small ? 10 : 18) - 192 * size, small ? 167 : Math.max(82, (43 * 720) / innerHeight));
-      g.scale(size, size);
-      slab(0, 0, 192, 40, ink, 8);
-      g.save();
-      g.translate(23, 26);
-      g.scale(0.31, 0.31);
-      duckIcon();
-      g.restore();
-      label(display, 46, 24, 15, hue, 'left', false);
-      label(full ? car.duck.toFixed(1) + 's' : car.chain + ' / 3', 172, 24, 16, '#fff', 'right', false);
-      rect('#354467', 10, 33, 170, 4);
-      rect(hue, 10, 33, 170 * time, 4);
-      g.restore();
-    }
-    const cy = small ? 102 : 15;
-    const timer = formatTime(max(S.t, 0)).slice(0, official.length === 1 ? -2 : -4);
-    const name = long
-      ? stageNames[section]
-      : gp
-        ? hasLoop(d)
-          ? 'STURMKAP'
-          : street
-            ? 'TUNNEL'
-            : 'RIFF'
-        : names[S.a];
-    const wid = small ? min(W - 12, 360) : barWidth;
-    slab(cen - wid / 2, cy, wid, 44, ink);
-    label(
-      (long ? String(section + 1).padStart(2, '0') + '   ' : '') + name.toUpperCase(),
-      sky ? cen - wid * 0.31 : cen - 42,
-      cy + 28,
-      sky && small ? min(15, wid * 0.046) : small ? 15 : 18,
-      '#ffffff',
-      'center',
-      false,
-    );
-    if (sky) {
-      g.save();
-      g.translate(cen - wid * 0.115, cy + 22);
-      const scale = min(1, wid / 353);
-      g.scale(scale, scale);
-      ring(cream, 0, 0, 7, 7, 3);
-      label(car.rings + '/6', 14, 6, 16, cream, 'left', false);
-      ring(aqua, 64, 0, 7, 7, 2.6, -0.2, TAU - 0.7);
-      poly(aqua, 69, -7, 75, -8, 72, 0);
-      label(car.apex + (gp ? '/3' : '/6'), 78, 6, 16, aqua, 'left', false);
-      g.restore();
-    }
-    label(timer, cen + wid * 0.35, cy + 28, 19, aqua, 'center', false);
-    const bw = wid - 20,
-      bx = cen - bw / 2;
-    rect(ink, bx, cy + 51, bw, 6);
-    rect(aqua, bx, cy + 51, (bw * max(0, car.d)) / finish, 6);
-    for (let i = 1; i < (long ? 12 : 3); i++)
-      rect('#ffffffaa', bx + (bw * i) / (long ? 12 : 3), cy + 49, 2, 10);
-    for (let q of [...official.filter((q) => q.i !== me), official[pos - 1]]) {
-      const x = bx + (bw * max(0, q.d)) / finish;
-      oval('#081332', x, cy + 54, q.i === me ? 11 : 7);
-      oval(colors[q.i], x, cy + 54, q.i === me ? 8 : 5);
-      if (q.i === me) oval('#ffffff', x, cy + 54, 3);
-    }
-    const touch = innerWidth <= 800 || window.matchMedia?.('(pointer: coarse)').matches;
+    sideRadar(car, t, W < 760);
     inventory(car);
-    // Die Restzeit bleibt auch bei gleichzeitig aktiven Extras sichtbar.
-    let active = 0;
-    for (const [id, key, duration] of [
-      [4, 'comet', 2.25],
-      [6, 'phase', 4],
-      [2, 'h', 7],
-      [5, 'magnet', 10],
-      [7, 'vortex', 7],
-    ]) {
-      if (!car[key]) continue;
-      const size = small ? 0.69 : 1;
-      const x = small ? 8 : 22,
-        y = (small ? 551 : touch ? 413 : 566) - active * 31 * size;
-      g.save();
-      g.translate(x, y);
-      g.scale(size, size);
-      slab(0, 0, 148, 28, ink, 6);
-      const hue = id === 4 && car.hyper ? aqua : tones[id];
-      rect(hue, 1, 25, 139 * min(1, car[key] / duration), 3);
-      label(id === 4 && car.hyper ? 'HYPER' : extras[id], 11, 19, 14, hue, 'left', false);
-      label(car[key].toFixed(1) + 's', 135, 19, 14, '#fff', 'right', false);
-      g.restore();
-      active++;
-    }
-    g.save();
-    g.translate(W - (small ? 132 : 264), small ? 590 : touch ? 433 : 587);
-    if (small) g.scale(0.49, 0.49);
-    const speedTone = car.pulse || car.hyper ? '#63ffff' : car.v > 59 ? '#ffe356' : aqua;
-    motion.gear = shiftGear(motion.gear || 0, car.v);
-    if (carGT) cockpit(car, small, touch);
-    else {
-      slab(-1, 2, 251, 104, speedTone + '52', 15);
-      slab(0, 0, 248, 103, grad(0, 103, '#162952ee', '#070d27f9'), 15);
-      slab(17, 1, 225, 2, speedTone, 1);
-      const boost = car.pulse || car.comet || car.b;
-      if (boost && effects && detail) aura(speedTone + '40', 128, 52, 104, 44);
-      slab(21, 22, 43, 43, speedTone, 7);
-      label(car.v < 1 ? 'N' : motion.gear + 1, 42, 54, 28, '#0b1835', 'center', false);
-      label(car.w ? 'ZIEL' : Math.round(car.v * 3.6), 125, 64, 56, '#fff', 'center', false);
-      label('KM/H', 207, 60, 16, speedTone, 'center', false);
-      const range = sky ? loopMax : 250 / 3.6;
-      const lit = Math.ceil(clip(car.v / range, 0, 1) * 22);
-      for (let j = 0; j < 22; j++) {
-        const height = 8 + j * 0.37;
-        slab(
-          14 + j * 9.9,
-          89 - height,
-          9.1,
-          height,
-          j < lit ? (j < 13 ? aqua : j < 18 ? cream : '#ff5376') : '#2c3954',
-          3,
-        );
-      }
-    }
-    g.restore();
-    const wait = gp ? 900 - partAt(d) : 600 - mod(d, 2000),
-      route =
-        !car.ringOut &&
-        !car.recover &&
-        !car.shove &&
-        !car.ramFlash &&
-        (long || gp) &&
-        wait > (gp ? 16 : 48) &&
-        wait < 155 &&
-        !car.w &&
-        !S.pause;
-    const rowY =
-      sky && loopAt(d) > 0 && loopAt(d) < 185
-        ? small
-          ? 199
-          : 108
-        : small
-          ? car.chain || car.duck || motion.pass > 0 || car.damage || car.service
-            ? motion.pass && (car.damage || car.service)
-              ? 247
-              : 226
-            : 204
-          : 152;
-    if (small && delta !== null && !car.w && !route && car.last && S.t - car.split < 4)
-      label(
-        'BEST  ' + (delta > 0 ? '+' : '') + delta.toFixed(2) + ' s',
-        cen,
-        264,
-        18,
-        delta <= 0 ? aqua : '#ff988a',
-      );
-    if (route) {
-      const right = side(d) > 0;
-      slab(cen - 158, rowY - 21, 316, 49);
-      label(
-        right ? '‹ SCHILD' : gp ? '‹ KÜRZER' : '‹ SPRUNG',
-        cen - 80,
-        rowY + 11,
-        21,
-        right ? aqua : '#c99bff',
-        'center',
-        false,
-      );
-      label(
-        !right ? 'SCHILD ›' : gp ? 'KÜRZER ›' : 'SPRUNG ›',
-        cen + 80,
-        rowY + 11,
-        21,
-        !right ? aqua : '#c99bff',
-        'center',
-        false,
-      );
-      label(Math.ceil(wait) + ' m', cen, rowY + 56, 21);
-    }
-    if (car.j && !car.f) {
-      rect('#091836dd', cen - 102, 426, 204, 18);
-      rect('#21efca', cen - 35, 428, 74, 14);
-      rect('#fff', cen - 102 + (1 - jumpFraction(car)) * 200, 422, 5, 26);
-    }
-    if (S.t < 0 && !S.pause) {
-      const n = Math.ceil(-S.t);
-      for (let j = -1; j <= 1; j++) {
-        const x = cen + j * 42,
-          y = small ? 258 : 222;
-        const lit = j + 1 <= 3 - n;
-        if (lit && effects) aura('#ff435796', x, y, 40, 40);
-        oval('#0a1633', x, y, 17);
-        oval(lit ? '#ff385b' : '#354765', x, y, 12);
-        if (lit) oval('#ffe1d8', x - 3, y - 4, 4);
-      }
-    }
-    const contest = car.ringOut
-      ? 'RAUS!  ' + car.ringOut.toFixed(1) + ' s'
-      : car.ramFlash
-        ? 'RAUSGERAMMT!  ×' + car.knockouts
-        : car.recover
-          ? 'ZURÜCK · GESCHÜTZT'
-          : car.shove > 0.16
-            ? 'GEGENLENKEN!'
-            : '';
-    const duelStart = crashTrial?.id === 7 && !car.hitSeq && S.t < 1.24 && !S.pause;
-    const advice =
-      contest || (duelStart ? 'RECHTS LENKEN!' : '') || (sky && live && !car.w ? skyHint(car, touch) : '');
-    const msg = S.pause
-      ? 'PAUSE'
-      : car.w
-        ? (official.length === 1 ? 'ZIEL' : 'ZIEL · PLATZ ' + pos) + '   ' + formatTime(car.w)
-        : S.t < 0
-          ? Math.ceil(-S.t)
-          : !contest && !crashTrial && S.t < 0.75
-            ? 'LOS!'
-            : advice
-              ? advice
-              : car.flash || car.pro
-                ? spatial && effects && car.pro && car.j && airtime(car) > 1
-                  ? '360° PERFEKT!'
-                  : 'PERFEKT!'
-                : car.f
-                  ? 'TRICK!'
-                  : car.j
-                    ? touch
-                      ? 'DRIFT!'
-                      : pad.connected
-                        ? 'A · TRICK!'
-                        : 'LEERTASTE!'
-                    : motion.dash > 0.03 && !car.surge
-                      ? 'DASH!'
-                      : effectMessage(car, touch);
-    if (!route || contest) {
-      if (!msg && car.last && S.t - car.split < 4)
-        label('ABSCHNITT · ' + car.last.toFixed(2) + ' s', cen, rowY, min(30, W / 14), '#ccffff');
-      if (msg) {
-        const tint =
-          advice && !S.pause
-            ? car.halo
-              ? cream
-              : aqua
-            : car.z
-              ? tones[7]
-              : car.hyper || car.surge || canSurf(car) || canCombine(car)
-                ? aqua
-                : car.used && msg === extras[car.used]
-                  ? tones[car.used]
-                  : car.phase
-                    ? tones[6]
-                    : cream;
-        if (duelStart && !contest) {
-          const cue = S.t < 0 ? Math.ceil(-S.t) + '  ·  RECHTS HALTEN!' : 'RECHTS HALTEN!';
-          const size = min(30, W / 16);
-          g.save();
-          g.translate(cen, rowY);
-          g.scale(size / 30, size / 30);
-          slab(-168, -26, 336, 49, ink, 9);
-          label(cue, 0, 10, 26, cream, 'center', false);
-          g.restore();
-        } else if (contest && !S.pause && !car.w) {
-          const size = min(32, W / 16);
-          const hue = car.ringOut ? '#ff8f69' : car.ramFlash ? cream : aqua;
-          g.save();
-          g.translate(cen, rowY);
-          g.scale(size / 32, size / 32);
-          slab(-183, -29, 366, 53, ink, 9);
-          rect(
-            hue,
-            -165,
-            20,
-            330 *
-              (car.ringOut
-                ? car.ringOut / 1.5
-                : car.ramFlash
-                  ? car.ramFlash / 1.48
-                  : car.recover
-                    ? car.recover / 1.4
-                    : car.shove / 0.94),
-            3,
-          );
-          label(contest, 0, 10, 27, hue, 'center', false);
-          g.restore();
-        } else
-          label(msg, cen, rowY + 10, min(car.w ? 36 : S.t < 0.75 ? 75 : 40, W / (car.w ? 16 : 11)), tint);
-      }
-    }
-
     if (sky && !car.w) skyBonus(car);
-    const drafting = car.s > 0.09 && !car.z && !car.j && !car.cool && !car.r && car.v >= 12.5;
-    if (!car.w && S.t > 0 && (car.slide || car.cool || drafting)) {
-      const { x, y, size } = maneuverSlot || {
-        x: cen,
-        y: small ? 466 : touch ? 562 : 645,
-        size: small ? 0.74 : 1,
-      };
-      const hue = car.slide ? driftHue(car) : '#7ef2ff',
-        fill = car.slide ? car.r / 1.8 : drafting ? min(1, car.s / 0.82) : 1 - car.cool / 2.5;
-      g.save();
-      g.translate(x, y);
-      g.scale(size, size);
-      slab(-104, -24, 208, 39, ink, 9);
-      label(
-        car.slide
-          ? (car.slide < 0 ? '‹ ' : '') +
-              ['DRIFT', 'TURBO I', 'TURBO II', 'TURBO III'][driftStage(car.r)] +
-              (car.slide > 0 ? ' ›' : '')
-          : drafting
-            ? canSurf(car)
-              ? S.sport
-                ? 'AUSSCHEREN'
-                : pad.connected
-                  ? 'LB / RB'
-                  : touch
-                    ? '2× LINKS / RECHTS'
-                    : 'UMSCHALT + ← / →'
-              : 'WINDSCHATTEN'
-            : 'DASH · ' + car.cool.toFixed(1) + ' s',
-        0,
-        -5,
-        16,
-        hue,
-        'center',
-        false,
-      );
-      for (let n = 0; n < 18; n++) {
-        const tier = n < 5 ? 1 : n < 11 ? 2 : 3,
-          next = car.slide ? driftColors[tier] : hue;
-        slab(
-          -96 + n * 10.5,
-          1,
-          car.slide && (n === 4 || n === 10) ? 7 : 10,
-          8,
-          n < fill * 18 ? next : car.slide ? next + '49' : '#364761',
-          2,
-        );
-      }
-      g.restore();
-    }
-    if (!route && S.end < raceLimit(S.a) && !(sky && loopAt(d) > 0 && loopAt(d) < 90 + apexWindow))
-      label(Math.ceil(max(0, S.end - S.t)) + ' s', cen, rowY + 58, 24);
+    mobileHUD(car, t, pos, official, d, section, spatial);
   }
   let peer,
     link,
@@ -12323,7 +12376,8 @@ void main() {
     tickets = {};
   function say(t) {
     put('msg', t);
-    $('menu').scrollTop = 0;
+    $('msg').classList.remove('summaryLine');
+    $('phonePanel').scrollTop = 0;
   }
   // Die Übung läuft im normalen Rennen mit definierten Anfahrten.
   // Es gibt dafür weder einen Karriereeintrag noch eine Zeitmessung.
@@ -12744,6 +12798,7 @@ void main() {
 
   function pauseLabel() {
     checkBody();
+    phonePauseUI();
     $('pause').hidden = !!me || !!crashTrial?.over;
     $('pause').setAttribute('aria-pressed', String(!!S.pause));
     $('pause').setAttribute('aria-label', S.pause ? 'Weiterfahren' : 'Pause');
@@ -12757,19 +12812,20 @@ void main() {
   remember(pedals, 'auto');
   remember($('handling'), 'sport');
   $('handling').onchange = () => {
-    const top = $('menu').scrollTop;
+    const top = $('phonePanel').scrollTop;
     select();
     setupSteering();
-    $('menu').scrollTop = top;
+    $('phonePanel').scrollTop = top;
   };
   const manual = () => pedals.value === 'manual';
   function pedalLayout() {
     $('gasKey').hidden = !manual();
     $('extraKey').hidden = manual();
+    $('pedalPad').classList.toggle('manual', manual());
   }
   pedals.onchange = pedalLayout;
   pedalLayout();
-  remember(steering, 'buttons');
+  remember(steering, 'stick');
   remember(response, 'balanced');
   remember($('quickDash'), 'double');
   const vibrations = $('vibrations');
@@ -12804,13 +12860,12 @@ void main() {
   $('quickDash').onchange = steering.onchange = response.onchange = setupSteering;
   setupSteering();
   const direction = (k) => Number(!!(k & 2)) - Number(!!(k & 1));
-  const pad = { axis: 0, gas: 0, brake: 0, connected: false, mask: 0, locked: false };
+  let testAxis = 0;
   let stickTouch = null,
     stickAxis = 0,
     localAxis = 0,
     throttle = manual() ? 0 : 1,
     braking = 0,
-    shift = false,
     pendingAxis = false;
   let tapTime = -1,
     tapKey = 0;
@@ -12819,17 +12874,15 @@ void main() {
     stickAxis = 0;
     stickTouch = null;
     stick.classList.remove('active');
-    stick.firstElementChild.style.left = '';
+    stick.firstElementChild.style.transform = '';
   }
   function reset() {
     tapTime = -1;
     tapKey = 0;
-    shift = pendingAxis = false;
+    pendingAxis = false;
     for (const m of slots) if (m) m.k = m.edge = m.axis = m.gas = m.brake = 0;
     held.clear();
     pointers.clear();
-    pad.locked = !!(pad.axis || pad.gas || pad.brake || pad.mask & 255);
-    pad.axis = pad.gas = pad.brake = 0;
     throttle = manual() ? 0 : 1;
     braking = 0;
     idleStick();
@@ -12861,7 +12914,7 @@ void main() {
   function tuneAxis() {
     $('lineText').textContent = lineControl.value + ' %';
     $('deadText').textContent = deadControl.value + ' %';
-    showSteering(analogValue(+(pad.test || 0), +deadControl.value / 100));
+    showSteering(analogValue(testAxis, +deadControl.value / 100));
   }
   function showSteering(value) {
     $('axisNeedle').style.left = 50 + 47 * value + '%';
@@ -12897,8 +12950,8 @@ void main() {
   function tryStick(e) {
     if (e.pointerId !== previewTouch) return;
     const r = previewBar.getBoundingClientRect();
-    pad.test = clip((e.clientX - r.left - r.width * 0.5) / (r.width * 0.47), -1, 1);
-    showSteering(analogValue(pad.test, +deadControl.value * 0.01));
+    testAxis = clip((e.clientX - r.left - r.width * 0.5) / (r.width * 0.47), -1, 1);
+    showSteering(analogValue(testAxis, +deadControl.value * 0.01));
   }
   previewBar.onpointerdown = (e) => {
     previewTouch = e.pointerId;
@@ -12908,7 +12961,7 @@ void main() {
   previewBar.onpointermove = tryStick;
   previewBar.onlostpointercapture = () => {
     previewTouch = null;
-    pad.test = 0;
+    testAxis = 0;
     showSteering(0);
   };
   // Erst die seit dem letzten Bild verstrichene Zeit mit der bisherigen
@@ -12940,10 +12993,10 @@ void main() {
       if (k & 3) keys &= ~3;
       keys |= k;
     }
-    throttle = manual() ? (keys & 512 ? 1 : pad.gas) : 1;
-    braking = keys & 4 ? 1 : pad.brake;
+    throttle = manual() ? (keys & 512 ? 1 : 0) : 1;
+    braking = keys & 4 ? 1 : 0;
     keys = (keys & 63) | (braking ? 4 : 0);
-    localAxis = direction(keys) || (stickTouch === null ? pad.axis : stickAxis);
+    localAxis = direction(keys) || (stickTouch === null ? 0 : stickAxis);
     const pressed = keys & ~old;
     if (pressed & 8) tapKey = 0;
     if (pressed & 3) edge &= ~3;
@@ -12976,92 +13029,6 @@ void main() {
       edge = 0;
     }
   }
-  function readGamepad() {
-    if (!navigator.getGamepads || document.hidden || bench || !document.hasFocus()) return;
-    let device;
-    try {
-      for (const item of navigator.getGamepads())
-        if (item?.connected && item.mapping === 'standard') {
-          device = item;
-          break;
-        }
-    } catch {
-      return;
-    }
-    pad.rumble = device?.vibrationActuator;
-    if (pad.connected !== !!device) {
-      pad.connected = !!device;
-      $('useItem').querySelector('kbd').textContent = device ? 'X' : 'E';
-      $('swapItem').querySelector('kbd').textContent = device ? 'Y' : 'Q';
-      $('padStatus').classList.toggle('connected', !!device);
-      put(
-        'padStatus',
-        device
-          ? 'Gamepad verbunden · Bereit zum Fahren'
-          : 'Drücke eine Taste am verbundenen Standard-Gamepad.',
-      );
-    }
-    if (!device && !pad.mask && !pad.axis && !pad.gas && !pad.brake && !pad.locked) {
-      if (!live && pad.test && previewTouch === null) {
-        pad.test = 0;
-        showSteering(0);
-      }
-      return;
-    }
-    const down = (i) => !!device?.buttons[i]?.pressed;
-    const digital = down(14) ? 1 : down(15) ? 2 : 0;
-    const raw = analogValue(device?.axes[0], +deadControl.value * 0.01);
-    if (!live && previewTouch === null && pad.test !== (device?.axes[0] || 0)) {
-      pad.test = device?.axes[0] || 0;
-      showSteering(raw);
-    }
-    const trigger = (i) => {
-      const b = device?.buttons[i];
-      return b ? Math.round(1000 * clip(((b.value || (b.pressed ? 1 : 0)) - 0.04) / 0.96, 0, 1)) * 0.001 : 0;
-    };
-    const gas = manual() ? trigger(7) : 0,
-      brake = trigger(6);
-    const mask =
-      digital |
-      (down(1) ? 4 : 0) |
-      (down(0) ? 8 : 0) |
-      (down(2) ? 16 : 0) |
-      (down(3) ? 32 : 0) |
-      (down(4) ? 64 : 0) |
-      (down(5) ? 128 : 0) |
-      (down(9) ? 256 : 0);
-    const pressed = mask & ~pad.mask;
-    pad.mask = mask;
-    if (!live) return;
-    if (!me && pressed & 256) {
-      $('pause').click();
-      return;
-    }
-    if (S.pause) {
-      pad.locked = !!(raw || gas || brake || mask & 255);
-      return;
-    }
-    if (pad.locked) {
-      if (raw || gas || brake || mask & 255) return;
-      pad.locked = false;
-    }
-    if (
-      (held.get('pad') || 0) === (mask & 63) &&
-      pad.axis === raw &&
-      pad.gas === gas &&
-      pad.brake === brake &&
-      !(pressed & 192)
-    )
-      return;
-    pad.gas = gas;
-    pad.brake = brake;
-    pad.axis = raw;
-    if (mask & 63) held.set('pad', mask & 63);
-    else held.delete('pad');
-    if (pressed & 192) dash(pressed & 64 ? -1 : 1);
-    else if (pressed & 3) directionalTap(direction(digital));
-    input(true);
-  }
   function screen(on) {
     if (on) {
       $('garage').open = false;
@@ -13092,7 +13059,9 @@ void main() {
     sent = -1;
     auto = false;
     $('menu').hidden = on;
+    if (!on) phoneStatus();
     $('race').hidden = !on;
+    paintTime = -1;
     $('pause').hidden = !!me;
     soundFrame(true);
     radioControls();
@@ -13115,15 +13084,15 @@ void main() {
               ? '3 Rennen'
               : 'Einzelrennen') + (sky ? '' : ' · Bis zu 8 Spieler online'),
     );
-    if (S.sport) $('msg').textContent += ' · Sport';
+    $('msg').classList.add('summaryLine');
     $('skyInfo').hidden = !sky;
     put(
       'skyInfo',
       gp
         ? street
-          ? 'Zum Überholen im Windschatten anfahren und ausscheren. Für den Turbo oben im Looping Drift, Leertaste oder A drücken.'
+          ? 'Zum Überholen im Windschatten anfahren und ausscheren. Für den Turbo oben im Looping „Drift“ antippen.'
           : 'Lenke in der Kurve ein und halte Drift. Lass bei farbigen Funken für den Turbo los. Die grüne Spur repariert Schäden.'
-        : 'Flieg durch die Goldringe. Für den Turbo oben im Looping kurz „Drift“, Leertaste oder A am Gamepad drücken.',
+        : 'Flieg durch die Goldringe. Für den Turbo oben im Looping kurz „Drift“ antippen.',
     );
   }
   function exit(t) {
@@ -13151,6 +13120,7 @@ void main() {
     screen(false);
     $('home').hidden = false;
     $('room').hidden = true;
+    phonePage('race');
     select();
     if (t) say(t);
   }
@@ -13206,6 +13176,7 @@ void main() {
   function commitName() {
     driverName.value = validPilot(nickname(driverName.value)) ? nickname(driverName.value) : '';
     writeLocal(pilotKey, driverName.value);
+    phoneStatus();
   }
   function configureDrivers() {
     driverName.value = nickname(readLocal(pilotKey));
@@ -13458,6 +13429,7 @@ void main() {
     screen(false);
     $('home').hidden = true;
     $('room').hidden = false;
+    $('phonePanel').scrollTop = 0;
     showInvitation();
     $('go').hidden = !!me;
     const cup = S.m === 1,
@@ -13905,6 +13877,7 @@ void main() {
     room = host
       ? Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rand() % 32]).join('')
       : $('code').value.trim().toUpperCase();
+    $('code').blur();
     if (!validCode.test(room)) return say('Bitte sechs Zeichen eingeben.');
     const id = ++gen,
       stop = (t) => {
@@ -14002,10 +13975,7 @@ void main() {
   const hosted =
     /^https?:$/.test(location.protocol) && !/^(localhost|127(?:\.\d+){3}|\[::1\])$/.test(location.hostname);
   function invitationURL() {
-    const address = hosted
-      ? location.origin + location.pathname
-      : document.querySelector('link[rel="canonical"]').href;
-    return address + '#raum=' + room;
+    return location.origin + location.pathname + '#raum=' + room;
   }
   function showInvitation() {
     $('invite').hidden = !room;
@@ -14014,12 +13984,12 @@ void main() {
     $('copy').setAttribute('aria-label', 'Raumcode ' + room + ' kopieren');
     const note = hosted
       ? 'Öffne den Link und tippe auf „Beitreten“.'
-      : 'Öffne die Island-Rally-Datei und tippe mit diesem Code auf „Beitreten“. Der Weblink funktioniert nach Veröffentlichung.';
+      : 'Öffne die Handy-Version und gib unter Online diesen Code ein.';
     const text = [
       '🏁 Coast Rush 4 · ' + (S.m === 1 ? 'Pokal' : names[S.a]),
       'Fährst du mit? Raumcode ' + room,
       note,
-      invitationURL(),
+      ...(hosted ? [invitationURL()] : []),
     ].join('\n');
     $('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     $('manualCopy').hidden = true;
@@ -14027,7 +13997,7 @@ void main() {
       'shareStatus',
       hosted
         ? 'Nur mit Freunden teilen. Kehre nach dem Teilen ins Spiel zurück.'
-        : 'Vor der Veröffentlichung kannst du die gespeicherte Datei als Dokument teilen.',
+        : 'Teile die Einladungsdatei als Dokument. Bei Freunden mit der Handy-Version genügt der Code.',
     );
   }
   async function copyInvite(asLink) {
@@ -14057,6 +14027,7 @@ void main() {
     const code = hash.match(/^#raum=([A-Z2-9]{6})$/i)?.[1];
     if (!code) return;
     codeField.value = code.toUpperCase();
+    if ($('menu').dataset.page) phonePage('online');
     inviteHint(true);
   }
   codeField.addEventListener('input', () => inviteHint(false));
@@ -14073,7 +14044,8 @@ void main() {
   });
   window.addEventListener('hashchange', () => acceptInvite(location.hash));
   $('copy').onclick = () => copyInvite(false);
-  $('copyLink').onclick = () => copyInvite(true);
+  if (!hosted) $('copyLink').hidden = true;
+  $('copyLink').onclick = () => copyInvite(hosted);
   // Die Dateiversion enthält eine leere HTML-Vorlage. Keine Sitzungsdaten,
   // Spielstände oder Wiederbeitrittsschlüssel aus dem laufenden Raum kopieren.
   const fileSource = $('fileSource');
@@ -14103,7 +14075,7 @@ void main() {
       const download = document.createElement('a');
       const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
       download.href = url;
-      download.download = 'Coast-Rush-4-' + room + '.html';
+      download.download = 'Coast-Rush-4-Mobile-' + room + '.html';
       download.click();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       put('shareStatus', 'Teile die HTML-Datei als Dokument. Der Code ist beim Öffnen eingetragen.');
@@ -14121,15 +14093,20 @@ void main() {
     broadcast();
   };
   window.onblur = () => {
+    if (live && !peer && !bench && !S.pause && !crashTrial?.over) $('pause').click();
     reset();
     input();
   };
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) checkpoint();
     if (!document.hidden && link) stamp = now();
+    if (document.hidden && live && me) {
+      reset();
+      input();
+    }
     if (!live || me) return;
     if (document.hidden) {
-      auto = !S.pause;
+      auto = !!(peer || bench) && !S.pause;
       S.pause = true;
     } else if (auto) S.pause = false;
     clock = 0;
@@ -14138,66 +14115,15 @@ void main() {
     reset();
     broadcast();
   });
-  window.onkeydown = window.onkeyup = (e) => {
-    if (!live || bench || (e.type === 'keydown' && (e.altKey || e.metaKey || e.ctrlKey))) return;
-    const down = e.type === 'keydown';
-    if (!inspection.hidden && inspection.contains(e.target) && e.code !== 'Escape') return;
-    if (
-      !$('deck').hidden &&
-      $('deck').contains(e.target) &&
-      (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Enter')
-    )
-      return;
-    if (e.code === 'KeyM' && down && !e.repeat) {
-      toggleSound();
-      return;
-    }
-    if (e.code === 'KeyF' && down && !e.repeat) {
-      showPerf = !showPerf;
-      $('perf').checked = showPerf;
-      $('meter').hidden = !showPerf;
-      return;
-    }
-    if (!me && e.code === 'Escape' && down && !e.repeat) {
-      $('pause').click();
-      return;
-    }
-    const k = {
-      KeyA: 1,
-      ArrowLeft: 1,
-      KeyD: 2,
-      ArrowRight: 2,
-      KeyW: 512,
-      ArrowUp: 512,
-      KeyS: 4,
-      ArrowDown: 4,
-      Space: 8,
-      KeyE: 16,
-      KeyQ: 32,
-    }[e.code];
-    const modifier = e.code === 'ShiftLeft' || e.code === 'ShiftRight';
-    if (!k && !modifier) return;
-    e.preventDefault();
-    if (e.repeat || S.pause) return;
-    if (modifier) {
-      shift = down;
-      if (shift) dash(direction(keys));
-    } else if (down) {
-      held.set(e.code, k);
-      if (k & 3) {
-        if (shift || e.shiftKey) dash(direction(k));
-        else directionalTap(direction(k));
-      }
-    } else held.delete(e.code);
-    input();
-  };
   function moveStick(e, bounds, start) {
     const width = bounds.width;
     const raw = clip((e.clientX - bounds.left - width / 2) / (width * 0.39), -1, 1);
     stickAxis = analogValue(raw, +deadControl.value * 0.01);
     stick.style.setProperty('--from', 50 + min(0, stickAxis) * 41 + '%');
     stick.style.setProperty('--angle', abs(stickAxis) * 41 + '%');
-    stick.firstElementChild.style.left = 50 + raw * 33 + '%';
+    const travel = (width - bounds.height) * 0.5;
+    stick.firstElementChild.style.transform =
+      'translate3d(' + (raw * travel).toFixed(2) + 'px,0,0) rotate(' + Math.round(86 * stickAxis) + 'deg)';
     if (start && abs(raw) > 0.67) directionalTap(Math.sign(raw));
   }
   const rideButtons = [...document.querySelectorAll('[data-k], #useItem')];
@@ -14217,14 +14143,37 @@ void main() {
     lightButtons();
   }
   for (const button of [...rideButtons, stick]) {
+    // Nach einem Unfall darf das Loslassen keinen Klick im neuen Menü erzeugen.
+    button.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.cancelable) e.preventDefault();
+      },
+      { passive: false },
+    );
     const action = button.id === 'useItem' ? 16 : +button.dataset.k;
     button.onpointerdown = (e) => {
-      if (!live || bench || S.pause || e.button !== 0 || button.getAttribute('aria-disabled') === 'true')
+      if (
+        e.pointerType === 'mouse' ||
+        !live ||
+        bench ||
+        S.pause ||
+        e.button !== 0 ||
+        button.getAttribute('aria-disabled') === 'true'
+      )
         return;
       if (button === stick && stickTouch !== null) return;
       const bounds = (action & 3 ? wheel : button).getBoundingClientRect();
+      // Beim Wechsel zwischen Gas, Drift und Bremse kann der Daumen
+      // auf dem Display bleiben. Maße einmal am Anfang der Geste lesen.
+      const pedals =
+        action & (512 | 8 | 4)
+          ? rideButtons
+              .filter((el) => !el.hidden && +el.dataset.k & (512 | 8 | 4))
+              .map((el) => ({ key: +el.dataset.k, box: el.getBoundingClientRect() }))
+          : null;
       button.setPointerCapture(e.pointerId);
-      pointers.set(e.pointerId, bounds);
+      pointers.set(e.pointerId, { bounds, pedals });
       if (button === stick) {
         stickTouch = e.pointerId;
         stick.classList.add('active');
@@ -14237,13 +14186,29 @@ void main() {
       lightButtons();
     };
     button.onpointermove = (e) => {
-      const bounds = pointers.get(e.pointerId);
-      if (!bounds) return;
+      const point = pointers.get(e.pointerId);
+      if (!point) return;
+      const { bounds, pedals } = point;
       if (button === stick) moveStick(e, bounds, false);
       else if (action & 3) {
         const next = e.clientX < bounds.left + bounds.width / 2 ? 1 : 2;
         if (next === held.get(e.pointerId)) return;
         tapKey = 0;
+        held.set(e.pointerId, next);
+      } else if (pedals) {
+        const current = held.get(e.pointerId);
+        const target = pedals.find(
+          ({ box }) =>
+            e.clientX > box.left + 2 &&
+            e.clientX < box.right - 2 &&
+            e.clientY > box.top + 2 &&
+            e.clientY < box.bottom - 2,
+        );
+        if (!target) return;
+        // Gas beim direkten Übergang zum Drift halten, bis der Daumen
+        // abhebt oder zur Bremse wechselt. Andere Finger bleiben unabhängig.
+        const next = target.key === 8 ? (current & 512) | 8 : target.key;
+        if (current === next) return;
         held.set(e.pointerId, next);
       } else return;
       input();
@@ -14537,7 +14502,7 @@ void main() {
     $('radio').classList.toggle('silent', !sound);
     $('sound').setAttribute('aria-pressed', String(sound));
     $('sound').setAttribute('aria-label', sound ? 'Ton ausschalten' : 'Ton einschalten');
-    $('sound').title = (sound ? 'Ton aus' : 'Ton an') + ' (M)';
+    $('sound').title = sound ? 'Ton aus' : 'Ton an';
     put('muteDeck', sound ? 'Ton ausschalten' : 'Ton einschalten');
     records.forEach((r, i) => $(r.id).setAttribute('aria-pressed', String(radio.song === i)));
     for (const key of ['music', 'motor']) {
@@ -15466,6 +15431,7 @@ void main() {
   }
   function storeCareer() {
     writeLocal(profileKey, career);
+    phoneStatus();
     refreshGarage();
   }
   function usePaint() {
@@ -15601,16 +15567,14 @@ void main() {
     if (open) {
       refreshGarage();
       put('shopStatus', 'Tippe auf eine Farbe oder baue ein neues Teil ein. L zeigt das benötigte Level.');
-      $('menu').scrollTop = 0;
     }
   };
   $('doneTuning').onclick = () => {
-    $('garage').open = false;
-    $('menu').scrollTop = 0;
+    phonePage('race');
   };
   $('toGarage').onclick = () => {
     exit();
-    $('garage').open = true;
+    phonePage('garage');
   };
   function beginRide() {
     lastPrize = '';
@@ -16053,7 +16017,7 @@ void main() {
       raw = max(0, t - last),
       dt = min(raw, 0.15);
     last = t;
-    if (live || $('controls').open) readGamepad();
+
     if (live) {
       if (link) {
         if (!document.hidden && !S.pause && t - stamp > 12) {
@@ -16080,7 +16044,11 @@ void main() {
     motionSounds();
     adapt(raw);
     // Im Menü und bei Pause weniger häufig zeichnen, die Eingaben bleiben aktiv.
-    if (inspection.hidden && ((live && !S.pause) || t - paintTime >= (live ? 0.12 : 0.031))) {
+    if (
+      !document.hidden &&
+      inspection.hidden &&
+      ((live && !S.pause) || t - paintTime >= (live ? 0.12 : 0.25))
+    ) {
       paint();
       paintTime = t;
     }
@@ -16091,5 +16059,6 @@ void main() {
   acceptInvite(location.hash);
   configureDrivers();
   select();
+  setupPhone();
   frame();
 })();

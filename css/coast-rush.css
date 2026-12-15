@@ -1927,3 +1927,1113 @@ main:has(#home.tuning) .links {
   color: #95fff1;
   font-size: 13px;
 }
+
+/* Coast Rush Mobile */
+:root {
+  color-scheme: dark;
+  --top: env(safe-area-inset-top, 0px);
+  --bot: env(safe-area-inset-bottom, 0px);
+  --left: env(safe-area-inset-left, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --mint: #59f4df;
+  --gold: #ffcf43;
+  --surface: #142748;
+  --line: #829fce45;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+#view {
+  --hud-top: env(safe-area-inset-top, 0px);
+  --hud-left: env(safe-area-inset-left, 0px);
+  --hud-right: env(safe-area-inset-right, 0px);
+}
+button,
+select,
+summary,
+a,
+label,
+#race {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+input[type='text'],
+#driverName {
+  font-size: 16px;
+  user-select: text;
+}
+#menu {
+  --dock: clamp(60px, 8.4dvh, 74px);
+  --panel: clamp(275px, 41dvh, 363px);
+  --gap: clamp(8px, 1.35dvh, 13px);
+  --indent: clamp(14px, 4.6vw, 25px);
+  inset: 0;
+  transform: none;
+  padding: 0;
+  width: 100%;
+  height: var(--phone-height, 100dvh);
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, min(var(--panel), 63%)) calc(var(--dock) + var(--bot));
+  color: white;
+}
+#menu,
+#phonePanel,
+#phonePanel > * {
+  min-width: 0;
+}
+#phoneBanner {
+  position: relative;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-height: 0;
+  padding: calc(var(--top) + 5px) calc(var(--right) + 13px) 0 calc(var(--left) + 13px);
+  overflow: hidden;
+}
+.phoneBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+}
+#menu .phoneBar button {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 850;
+  color: white;
+  text-shadow: 0 1px 4px #051337;
+}
+.picon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: block;
+}
+#menu #phoneFull {
+  padding: 0;
+  width: 44px;
+  justify-content: center;
+}
+#phoneName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 39vw;
+}
+#grade {
+  background: #0b1836d9;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--mint);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #61f5f080;
+}
+#phoneBanner h1 {
+  color: #fff;
+  white-space: nowrap;
+  font:
+    italic 1000 min(11.5vw, 6.4dvh, 68px)/1.05 system-ui,
+    sans-serif;
+  margin: clamp(0px, calc(3dvh - 17px), 13px) 0 0;
+  letter-spacing: -0.065em;
+  filter: drop-shadow(0 3px 0 #041036) drop-shadow(0 3px 7px #061737b0);
+}
+#phoneBanner h1 span {
+  color: #07132d;
+  background: var(--mint);
+  font-size: 0.75em;
+  border-radius: 3px;
+  margin-left: 1px;
+  vertical-align: 5%;
+  padding: 0.035em 0.19em 0.06em 0.11em;
+}
+#phoneBanner em {
+  color: var(--gold);
+}
+#phoneBanner small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: clamp(9px, 1.35dvh, 13px);
+  letter-spacing: 0.27em;
+  color: white;
+  margin-top: 6px;
+  font-weight: 900;
+  text-shadow:
+    0 1px 5px #020920,
+    0 1px 1px #020920;
+}
+#phoneBanner small b {
+  background: var(--mint);
+  transform: skewX(-30deg);
+  height: 3px;
+  width: 18px;
+  box-shadow: 0 1px 3px #020920;
+}
+#phonePanel {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #395579 transparent;
+  padding: 0 calc(var(--indent) + var(--right)) 12px calc(var(--indent) + var(--left));
+  background: linear-gradient(180deg, #071329 0%, #0d1e39 100%);
+}
+#phonePanel button,
+#phonePanel select,
+#phonePanel summary,
+#phonePanel input[type='text'],
+#phonePanel .sharing a {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+#phonePanel select,
+#phonePanel button,
+#phonePanel input[type='text'] {
+  border-radius: 10px;
+}
+#phonePanel details {
+  border-color: var(--line);
+}
+#phonePanel summary {
+  padding: 14px 6px;
+  color: #e3f1ff;
+}
+#phonePanel details p,
+.note,
+#phoneOnline p {
+  line-height: 1.46;
+  color: #bfd2ef;
+  font-weight: 500;
+  font-size: 14px;
+}
+.pheading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 54px;
+}
+.pheading h2,
+#phonePause h2 {
+  font-size: 24px;
+  font-weight: 950;
+  letter-spacing: -0.035em;
+  font-style: italic;
+  text-transform: uppercase;
+  margin: 0;
+}
+#phoneBack {
+  padding: 0 8px 0 2px;
+  width: 40px;
+  margin: 0;
+  background: none;
+}
+#raceClass {
+  color: var(--mint);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-left: auto;
+}
+#menu[data-page='race'] .pheading,
+#menu:has(#home[hidden]) .pheading,
+#menu:not([data-page='race']) #msg.summaryLine {
+  display: none;
+}
+#phonePanel #msg {
+  font-size: 14px;
+  line-height: 1.25;
+  margin: 6px 0 12px;
+}
+#menu[data-page='race'] #msg.summaryLine {
+  color: #c6d9f4;
+  font-size: clamp(12px, 1.65dvh, 14px);
+  font-weight: 690;
+  text-align: center;
+  letter-spacing: 0.035em;
+  margin: 0 auto var(--gap);
+}
+#phoneRace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+#phoneRace .series,
+#phoneRace .solo-grid,
+#phoneRace .crash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+#phoneRace .solo-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+#phoneRace .crash-grid {
+  grid-template-columns: 0.92fr 1.23fr;
+  gap: 0;
+  background: #122744;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+#phoneRace .choose,
+#phoneRace button,
+#phoneRace select {
+  margin: 0;
+  font-weight: 760;
+}
+#phoneRace .choose,
+#phoneRace #pickExtra,
+#phoneRace .bot-picker {
+  height: clamp(47px, 7.1dvh, 65px);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: linear-gradient(150deg, #1b3256, #132643);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  text-align: left;
+  gap: 1px;
+  min-width: 0;
+  padding: 0 12px;
+}
+#phoneRace .choose > span,
+#phoneRace #pickExtra > span {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #a9c2e1;
+  font-weight: 800;
+}
+#phoneRace .choose:after,
+#phoneRace #pickExtra:after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: calc(50% - 4px);
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid #a8c2e1;
+  border-bottom: 2px solid #a8c2e1;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+#phoneRace #pickExtra:after {
+  transform: rotate(-45deg);
+}
+#phoneRace #pcEnergy {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 20px;
+  font-weight: 900;
+}
+#pcEnergy svg {
+  height: 18px;
+  width: 18px;
+}
+#phoneRace .choose {
+  padding: 0;
+}
+#phoneRace .choose > span {
+  pointer-events: none;
+  position: absolute;
+  left: 12px;
+  top: calc(50% - 17px);
+}
+#phoneRace .choose select {
+  cursor: pointer;
+  background: transparent;
+  color: white;
+  height: 100%;
+  border: none;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: 14px 22px 0 12px;
+  font-size: clamp(13px, 3.9vw, 16px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+#phoneRace .bot-picker {
+  grid-area: auto;
+  flex-direction: row;
+  padding: 0;
+  align-items: stretch;
+  gap: 0;
+  order: -1;
+}
+#phoneRace .bot-picker button {
+  min-width: 40px;
+  width: 26%;
+  max-width: 55px;
+  color: var(--mint);
+  background: none;
+  padding: 0;
+  line-height: 1;
+  font-size: 25px;
+}
+#phoneRace .bot-picker select {
+  font-size: 15px;
+  appearance: none;
+  text-align: center;
+  text-align-last: center;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+#phoneRace #solo,
+#phonePanel #go,
+#phoneContinue,
+#powerDone {
+  background: linear-gradient(110deg, #ffda5e, #ffc12b);
+  color: #0a162d;
+  height: clamp(49px, 7.3dvh, 64px);
+  box-shadow:
+    inset 0 -3px #d4792069,
+    0 5px 22px #ffa51f17;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(18px, 2.6dvh, 23px);
+  font-weight: 950;
+  letter-spacing: -0.025em;
+}
+#phoneRace #solo:after,
+#phonePanel #go:after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-right: 4px solid;
+  border-top: 4px solid;
+  transform: rotate(45deg) skew(-7deg, -7deg);
+  margin-left: 14px;
+}
+#phoneRace #crashStart {
+  background: transparent;
+  border: 0;
+  color: #ffbc88;
+  font-size: 15px;
+  padding: 5px;
+  font-weight: 850;
+}
+#phoneRace #crashCase {
+  color: #e4efff;
+  background: transparent;
+  font-size: 14px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding: 6px 8px;
+  text-align: center;
+  text-align-last: center;
+}
+#phoneRace #resume {
+  background: var(--mint);
+  color: #07132d;
+  padding: 10px;
+}
+#phonePanel #saveHint {
+  color: #cadbf2;
+  font-size: 12px;
+  margin: 0;
+}
+#phoneDock {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background: #071327;
+  border-top: 1px solid var(--line);
+  padding: 0 var(--right) var(--bot) var(--left);
+}
+#phoneDock button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 20%;
+  gap: 4px;
+  margin: 0;
+  position: relative;
+  background: none;
+  padding: 0;
+  color: #9eb6d7;
+  font-size: clamp(11px, 2.7vw, 14px);
+  font-weight: 700;
+  border-radius: 0;
+}
+#phoneDock button[aria-pressed='true'] {
+  color: var(--mint);
+  background: linear-gradient(#1efce21c, transparent);
+}
+#phoneDock button[aria-pressed='true']:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: var(--mint);
+  box-shadow: 0 2px 12px #1bfada66;
+}
+#phoneDock button[aria-pressed='true'] svg {
+  filter: drop-shadow(0 2px 7px #42fff045);
+}
+#menu:not([data-page='race']),
+#menu:has(#home[hidden]),
+#menu:has(#resume:not([hidden])) {
+  grid-template-rows: minmax(0, 1fr) minmax(0, 64%) calc(var(--dock) + var(--bot));
+}
+#menu:not([data-page='race']) #phoneBanner small,
+#menu:not([data-page='race']) #phoneBanner h1,
+#menu:has(#home[hidden]) #phoneBanner h1,
+#menu:has(#home[hidden]) #phoneBanner small,
+#menu:has(#resume:not([hidden])) #phoneBanner :is(h1, small) {
+  display: none;
+}
+#menu:has(#home[hidden]) #phoneDock,
+#menu.typing #phoneDock {
+  display: none;
+}
+#menu:has(#home[hidden]) {
+  grid-template-rows: minmax(0, 24%) minmax(0, 1fr);
+}
+#menu:has(#home[hidden]) #phonePanel {
+  padding-bottom: calc(15px + var(--bot));
+}
+#menu #phoneOnline #onlineTrack {
+  margin: 3px 0 8px;
+  color: var(--mint);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+#phoneOnline #entry {
+  margin-block: 8px;
+}
+#phonePilot #driverName,
+#phoneOnline #code {
+  padding-inline: 10px;
+}
+#phonePilot #pilotSave {
+  font-size: 14px;
+  color: #c8eefe;
+  background: #0b1730;
+  border: 1px solid var(--line);
+}
+#menu[data-page='garage'] #garage summary {
+  list-style: none;
+  pointer-events: none;
+}
+#menu[data-page='garage'] #garage summary::after {
+  display: none;
+}
+#menu #home #garage #paints button {
+  min-height: 44px;
+}
+#menu #home #garage #paints {
+  gap: 7px;
+}
+#menu #phonePanel #powers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+#menu #phonePanel #powers button {
+  width: 100%;
+  min-height: 49px;
+}
+#menu .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+  justify-content: center;
+}
+#menu .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a8c1df;
+}
+#menu.typing {
+  grid-template-rows: 0 1fr;
+  grid-template-columns: 1fr;
+  background: #071329;
+  padding-top: var(--top);
+}
+#menu.typing #phoneBanner {
+  visibility: hidden;
+}
+@media (orientation: landscape) {
+  #menu,
+  #menu:has(#home[hidden]),
+  #menu:not([data-page='race']),
+  #menu:has(#resume:not([hidden])) {
+    --dock: clamp(54px, 15dvh, 66px);
+    --gap: clamp(6px, 2dvh, 11px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(49% + var(--right)));
+    grid-template-rows: minmax(0, 1fr) calc(var(--dock) + var(--bot));
+  }
+  #phoneBanner {
+    padding-top: calc(var(--top) + 2px);
+    padding-right: 10px;
+  }
+  #phoneBanner h1 {
+    font-size: min(5.49vw, 11.1dvh);
+    margin: 0;
+  }
+  #phoneBanner small {
+    margin-top: 3px;
+    font-size: 10px;
+  }
+  #phonePanel {
+    --indent: clamp(12px, 2.45vw, 33px);
+    padding-left: var(--indent);
+    padding-top: calc(var(--top) + 10px);
+    box-shadow: -20px 0 48px #03132b66;
+  }
+  #menu #phoneDock {
+    grid-column: 1/-1;
+    justify-content: space-around;
+  }
+  #menu #phoneDock button {
+    flex-direction: row;
+    gap: 9px;
+    font-size: 13px;
+  }
+  #menu #phoneDock .picon {
+    width: 22px;
+    height: 22px;
+  }
+  #menu:has(#home[hidden]),
+  #menu.typing {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  #menu.typing,
+  #menu.typing:not([data-page='race']) {
+    grid-template-columns: 0 1fr;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  #menu[data-page='race']:not(:has(#resume:not([hidden]))) #phonePanel {
+    display: flex;
+    flex-direction: column;
+  }
+  #phonePanel #msg.summaryLine {
+    margin-top: auto !important;
+  }
+  #phonePanel #home {
+    margin-bottom: auto;
+  }
+  #phoneRace .choose,
+  #phoneRace #pickExtra,
+  #phoneRace .bot-picker {
+    height: clamp(46px, 14dvh, 60px);
+  }
+  #phoneRace #solo {
+    height: clamp(47px, 14.6dvh, 63px);
+  }
+  #phoneRace .choose select {
+    font-size: 14px;
+  }
+  #menu:not([data-page='race']) #phoneBanner h1,
+  #menu:has(#resume:not([hidden])) #phoneBanner h1,
+  #menu:has(#home[hidden]) #phoneBanner h1 {
+    display: block;
+  }
+}
+@media (max-height: 330px) and (orientation: landscape) {
+  #menu[data-page='race'] #msg.summaryLine,
+  #phoneBanner small {
+    display: none;
+  }
+  #phoneBanner h1 {
+    font-size: min(5.25vw, 10dvh);
+  }
+  #phonePanel {
+    padding-block: 5px;
+  }
+}
+@media (max-width: 361px), (orientation: landscape) and (max-width: 730px) {
+  #phoneRace .choose select {
+    font-size: 13px;
+    padding-left: 8px;
+  }
+  #phoneRace .choose > span {
+    left: 8px;
+  }
+  #phoneRace #pickExtra {
+    padding: 0 8px;
+  }
+  #phoneRace #pcEnergy {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #phoneRace .bot-picker select {
+    font-size: 13px;
+  }
+  #phoneRace .series,
+  #phoneRace .solo-grid {
+    gap: 7px;
+  }
+  #phoneRace .choose:after,
+  #phoneRace #pickExtra:after {
+    right: 9px;
+  }
+}
+#race nav {
+  top: calc(var(--top) + 9px);
+  right: calc(var(--right) + 9px);
+  gap: 6px;
+}
+#race nav button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  background: #081730e6;
+  border-color: #80ecff62;
+  border-radius: 12px;
+}
+#race nav #sound,
+#race.inspecting nav,
+#race.testing nav #mixRace {
+  display: none;
+}
+#race #meter {
+  right: calc(var(--right) + 9px);
+  top: calc(var(--top) + 58px);
+  max-width: 150px;
+  font-size: 11px;
+  text-align: right;
+  pointer-events: none;
+}
+#phonePause {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #040f24ac;
+  backdrop-filter: blur(7px);
+  padding: var(--top) var(--right) var(--bot) var(--left);
+  overflow: auto;
+}
+#race.phonePaused #inventory,
+#race.phonePaused footer,
+#race.phonePaused nav {
+  visibility: hidden;
+}
+#phonePause > div {
+  width: min(88vw, 360px);
+  background: #0c1c37f7;
+  border: 1px solid #6cdfff5e;
+  padding: 20px;
+  text-align: center;
+  border-radius: 20px;
+}
+#phonePause #pauseTrack {
+  color: var(--mint);
+  margin-block: 5px 15px;
+}
+#phonePause button {
+  width: 100%;
+  min-height: 46px;
+}
+#phonePause #phoneExit {
+  margin-top: 9px;
+  background: #1c3357;
+}
+#phonePause #phoneContinue {
+  background: #ffd347;
+  color: #09162b;
+}
+#inspection {
+  padding: calc(8px + var(--top)) calc(10px + var(--right)) calc(8px + var(--bot)) calc(10px + var(--left));
+}
+#inspection .pit {
+  margin: auto;
+  max-width: 780px;
+  padding: 12px;
+}
+#inspection .pit-actions {
+  gap: 6px;
+}
+#inspection .pit-actions button {
+  min-height: 43px;
+  font-size: 13px;
+  line-height: 1.1;
+  padding: 6px;
+  flex: 1;
+}
+#inspection #inspectExit {
+  margin-right: 0;
+}
+#inspection .pit-tools button,
+#inspection #inspectDriver {
+  min-height: 42px;
+  font-size: 13px;
+}
+#inspection #inspectZones button {
+  min-height: 41px;
+}
+#inspection .pit-top small {
+  letter-spacing: 0.09em;
+  font-size: 10px;
+  display: block;
+}
+#inspection .pit-top h2 {
+  font-size: 18px;
+}
+#inspection #inspectNote {
+  font-size: 13px;
+  display: block;
+}
+#deck button {
+  min-height: 44px;
+}
+@media (orientation: portrait) {
+  #inspection .pit-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-block: 10px;
+  }
+  #inspection #inspectModel {
+    max-height: 28dvh;
+    width: 100%;
+    object-fit: contain;
+  }
+  #inspection #inspectZones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #inspection #inspectZones button {
+    font-size: 12px;
+  }
+}
+/* Beim Schreiben braucht das Eingabefeld auch neben der Kerbe Platz. */
+#menu.typing #phonePanel {
+  padding: 0 calc(var(--right) + var(--indent)) 16px calc(var(--left) + var(--indent));
+  scroll-padding-block: 10px;
+}
+#menu.typing input[type='text'] {
+  scroll-margin-block: 8px;
+}
+#menu.typing #phoneOnline > p,
+#menu.typing #onlineTrack,
+#menu.typing #host {
+  display: none;
+}
+#menu[data-page='garage'] #garage .cash:after {
+  content: none;
+}
+#menu:has(#home[hidden]) #quickPilot {
+  pointer-events: none;
+}
+#menu.noTouch #phoneDock,
+#menu.noTouch #phonePanel,
+#menu.noTouch .phoneBar {
+  display: none !important;
+}
+#menu.noTouch {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: 1fr;
+  pointer-events: none;
+}
+#menu.noTouch #phoneBanner {
+  padding-top: 6vh;
+}
+#menu.noTouch #phoneBanner h1 {
+  display: block;
+}
+#touchNotice {
+  background: #081831;
+  padding: 24px;
+  text-align: center;
+  color: #cee4ff;
+  line-height: 1.5;
+}
+#touchNotice strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--mint);
+  font-size: 21px;
+}
+
+/* Die beiden Daumenfelder halten Mitte und Blick auf die Straße frei. */
+#race {
+  --pad-l: calc(env(safe-area-inset-left, 0px) + clamp(9px, 2.3vw, 24px));
+  --pad-r: calc(env(safe-area-inset-right, 0px) + clamp(9px, 2.3vw, 24px));
+  --pad-b: calc(env(safe-area-inset-bottom, 0px) + clamp(9px, 2.65vh, 19px));
+  --pad-w: min(192px, calc((100vw - var(--pad-l) - var(--pad-r) - 12px) / 2.11));
+  --pad-gap: clamp(6px, 1.8vh, 10px);
+  --pad-h: clamp(52px, 14.8vh, 71px);
+  --aux-h: clamp(44px, 12.4vh, 55px);
+  --pad-ink: linear-gradient(155deg, #122949ed, #051022df);
+  --pad-border: #bef2ff72;
+  --pad-glow: inset 0 1px #ffffff29, inset 0 -3px #02081960, 0 2px 7px #03132940;
+}
+#race footer {
+  display: flex;
+  position: absolute;
+  left: var(--pad-l);
+  right: var(--pad-r);
+  bottom: var(--pad-b);
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+#race #wheel,
+#race #pedalPad {
+  align-items: stretch;
+  width: var(--pad-w);
+  gap: var(--pad-gap);
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#race #wheel {
+  height: var(--pad-h);
+}
+#race #stick {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #75f7f7b0;
+  border-radius: 64px;
+  background: var(--pad-ink);
+  box-shadow: var(--pad-glow);
+  --handle: calc(var(--pad-h) - 10px);
+}
+#race #stick::before {
+  inset: 32% 10%;
+  height: 36%;
+  width: auto;
+  border: 0;
+  background:
+    linear-gradient(135deg, transparent 40%, #bcfaff 43% 56%, transparent 59%) left top / 11px 52%,
+    linear-gradient(45deg, transparent 40%, #bcfaff 43% 56%, transparent 59%) left bottom / 11px 52%,
+    linear-gradient(45deg, transparent 40%, #bcfaff 43% 56%, transparent 59%) right top / 11px 52%,
+    linear-gradient(135deg, transparent 40%, #bcfaff 43% 56%, transparent 59%) right bottom / 11px 52%,
+    repeating-linear-gradient(90deg, #76ceee73 0 2px, transparent 2px 11%) center / 64% 5px;
+  background-repeat: no-repeat;
+}
+#race #stick i {
+  position: relative;
+  left: 0;
+  transform: none;
+  border-radius: 50%;
+  height: var(--handle);
+  width: var(--handle);
+  border: 1px solid #d4fffc;
+  color: #06213d;
+  background: linear-gradient(#adfff8, #51e6ec);
+  pointer-events: none;
+}
+#race #stick i::after {
+  content: none;
+}
+#race #stick svg {
+  width: 76%;
+}
+#race #stick.active {
+  border-color: #e2fff8;
+  box-shadow:
+    var(--pad-glow),
+    inset 0 0 16px #19ded956;
+}
+#race #stick.active::after {
+  bottom: 5px;
+  background: #61fff1;
+}
+#race #stick.active i {
+  background: #edfff9;
+}
+#race #pedalPad {
+  display: grid;
+  grid-template: var(--aux-h) var(--pad-h) / 0.91fr 1.09fr;
+}
+#race footer button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  border: 1px solid var(--pad-border);
+  background: var(--pad-ink);
+  color: #e3f3ff;
+  box-shadow: var(--pad-glow);
+  font:
+    italic 900 clamp(10px, 2.9vw, 13px)/1.05 system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  transform: none;
+}
+#race #pedalPad svg {
+  width: clamp(20px, 6.15vh, 28px);
+  height: clamp(20px, 6.15vh, 28px);
+  pointer-events: none;
+}
+#race #pedalPad [data-k='4'] {
+  grid-area: 2 / 1;
+  border-color: #ffada18c;
+  color: #ffbbb1;
+}
+#race #pedalPad [data-k='8'] {
+  grid-area: 2 / 2;
+  color: #ffe385;
+  border-color: #ffdf68;
+  background: linear-gradient(155deg, #553724e8, #13172bed);
+}
+#race #pedalPad #gasKey {
+  grid-area: 2 / 2;
+  color: #96ffda;
+  border-color: #75ffc1;
+}
+#race #pedalPad.manual [data-k='8'],
+#race #pedalPad #extraKey {
+  grid-area: 1 / 2;
+  border-radius: 17px;
+}
+#race #pedalPad.manual [data-k='8'] svg,
+#race #pedalPad #extraKey svg {
+  height: 18px;
+}
+#race #pedalPad #extraKey {
+  color: #bacbe5;
+}
+#race #pedalPad #extraKey.ready {
+  background: var(--item);
+  border-color: #fff8;
+  color: #06132b;
+}
+#race #pedalPad [data-k='4'].on {
+  background: #ff978a;
+  color: #240d17;
+}
+#race #pedalPad [data-k='8'].on {
+  background: #ffdc64;
+  color: #07172c;
+}
+#race #pedalPad #gasKey.on {
+  background: #71ffbc;
+  color: #031e23;
+}
+#race #wheel button.on,
+#race #pedalPad #extraKey.on {
+  background: #9df9ff;
+  color: #06132b;
+}
+#race #inventory {
+  position: absolute;
+  left: var(--pad-l);
+  bottom: calc(var(--pad-b) + var(--pad-h) + var(--pad-gap));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aux-h);
+  width: var(--pad-w);
+  gap: min(6px, var(--pad-gap));
+  align-items: center;
+}
+#race #inventory #useItem,
+#race #inventory #swapItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+  height: var(--aux-h);
+  padding: 3px;
+  gap: 4px;
+  border: 1px solid currentColor;
+  border-radius: 15px;
+  color: var(--item);
+  background: var(--pad-ink);
+  box-shadow: var(--pad-glow);
+  -webkit-tap-highlight-color: transparent;
+}
+#race #inventory #swapItem {
+  flex-direction: column;
+  gap: 1px;
+}
+#race #inventory kbd,
+#race #inventory #swapItem b {
+  display: none;
+}
+#race #inventory b {
+  font:
+    italic 950 clamp(10px, 3.1vw, 13px)/1.1 system-ui,
+    sans-serif;
+}
+#race #inventory small {
+  display: block;
+  font:
+    800 8px/1.1 system-ui,
+    sans-serif;
+  color: #d4e6ff;
+  letter-spacing: 0.03em;
+}
+#race #inventory #swapItem small {
+  font-size: 8px;
+}
+#race #inventory button .symbol {
+  width: clamp(20px, 6.2vw, 27px);
+}
+#race #inventory #swapItem .symbol {
+  width: clamp(18px, 5.2vw, 24px);
+}
+#race #inventory button.on {
+  border-color: #fff;
+}
+#race #inventory button[aria-disabled='true'] {
+  opacity: 0.78;
+}
+@media (max-width: 354px) {
+  #race #inventory #useItem {
+    flex-direction: column;
+    gap: 1px;
+  }
+  #race #inventory #useItem small {
+    display: none;
+  }
+}
+#race.testing footer,
+#race.testing #inventory {
+  display: none;
+}
