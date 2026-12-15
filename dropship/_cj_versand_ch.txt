@@ -2858,3 +2858,59 @@ gid://shopify/Product/15508461322625	ok	Luftreiniger Magic Crystal Sprayer
 gid://shopify/Product/15510826877313	ok	Magnetisches Multifunktions-Küchenregal
 gid://shopify/Product/15516198535553	ok	Fashion Touchscreen-Uhr mit Magnetarmband
 gid://shopify/Product/15519798690177	ok	12er-Set matter Flüssig-Eyeliner, schnelltrocknend
+gid://shopify/Product/15523116253569	ok	Slim Denim Magnetverschluss Uhrenarmband
+gid://shopify/Product/15524700389761	ok	Kupferarmband mit Magneten für Damen
+gid://shopify/Product/16603588460935	ok	Magnetische Kaltlicht-Fülllampe für Action-Kamera
+gid://shopify/Product/16603617657223	ok	Aromatherapie-Öl-Set für Duftspender · 6 Stück
+gid://shopify/Product/16614845055367	ok	Magnetisches Holzpuzzle für Kinder
+gid://shopify/Product/16789062091143	ok	Elektrischer Rührbecher aus Edelstahl, magnetisch
+gid://shopify/Product/16790730604935	ok	Magnet-Tassenhalter für Regalboden · Edelstahl
+gid://shopify/Product/16800037175687	ok	Magnetische Wimpern mit Eyeliner-Set
+gid://shopify/Product/16801436533127	ok	Badekugel-Set mit ätherischen Ölen · 6 Stück
+gid://shopify/Product/15447901536641	nicht-versendbar	Florale Magnetbrosche
+gid://shopify/Product/15448823955841	ok	Gelenk-Pflegespray für Kniegelenke
+gid://shopify/Product/15448935858561	nicht-versendbar	Nano-Ionen Gesichts- und Augenspray
+gid://shopify/Product/15449079120257	ok	Magnetischer Fliegengitter-Türvorhang
+gid://shopify/Product/15449079742849	ok	Magnetischer Türvorhang mit 3D-Muster
+gid://shopify/Product/15449429049729	ok	Rückenmassagegerät 10 Magnetpunkte 96 Nadeln
+gid://shopify/Product/15449583878529	ok	Magnetischer Kartenhalter mit Sicherheitsschutz
+gid://shopify/Product/15453769433473	ok	Weiche magnetische Wimpern – dicht, haltbar und wiederverwendbar
+gid://shopify/Product/15453826220417	ok	Trendige Weiche Magnetische Augenwimpern
+gid://shopify/Product/15455531204993	ok	Portabler Desinfektions-Sprayer
+gid://shopify/Product/15467103519105	ok	Wasserdichte Magnet-Zahnbürste
+gid://shopify/Product/15478744088961	ok	Magnetischer Handy-Ständer
+gid://shopify/Product/15479434117505	ok	Controller Silikonhülle «Spray Soldier 3»
+gid://shopify/Product/15481712378241	ok	Mini USB Handwärmer mit Magnetfunktion
+gid://shopify/Product/15483792851329	ok	Magnetischer Handyhalter
+gid://shopify/Product/15490775548289	ok	Vollbesetztes Armband mit Magnetverschluss
+gid://shopify/Product/15493075403137	ok	Magnetische Handyhalterung mit Ladefunktion
+gid://shopify/Product/15495087718785	ok	Bartpflege-Set mit Wachs, Öl und Bürste
+gid://shopify/Product/15496271135105	ok	Strawberry Cupid Flüssig-Rouge
+gid://shopify/Product/15504074113409	ok	Luftbefeuchter mit ätherischem Öl
+gid://shopify/Product/15506708038017	ok	Aromatherapie Luftbefeuchter mit Dual-Spray
+gid://shopify/Product/15509344878977	ok	2-in-1 Öl- und Essigspender aus Glas
+gid://shopify/Product/15509388722561	ok	Magnetisches Lebensbaum-Kupferarmband
+gid://shopify/Product/15524879696257	ok	Magnetarmband aus rotem Kupfer für Damen
+gid://shopify/Product/16604910551431	ok	Kopftuch mit integriertem Magnetverschluss
+gid://shopify/Product/16604922937735	ok	Magnetischer Kartenhalter mit MagSafe
+gid://shopify/Product/16760186405255	ok	Bartpflege-Set mit Öl, Creme, Bürste & Zubehör
+gid://shopify/Product/16788387824007	ok	Trinkbecher mit Magnet-Trennwand · 550 ml
+gid://shopify/Product/15447579525505	ok	Magnetarmband aus gebürsteter Bronze
+gid://shopify/Product/15448806261121	nicht-versendbar	6er Set matter Flüssig-Lippenstifte
+gid://shopify/Product/15448881037697	ok	Magnetisches Uhrenarmband aus Titan
+gid://shopify/Product/15449079480705	ok	Magnetischer Türvorhang mit Sonnenblumen-Print
+gid://shopify/Product/15449120702849	ok	Magnetischer Fliegengittervorhang mit Sonnenblumenmuster
+gid://shopify/Product/15449133285761	ok	Magnetische falsche Wimpern
+gid://shopify/Product/15454105534849	ok	Spray-Kamm mit Vibration
+gid://shopify/Product/15454116479361	ok	Wassersprayer aus Edelstahl
+gid://shopify/Product/15463670514049	ok	Kleiner Nachtlicht-Luftbefeuchter mit Spray
+gid://shopify/Product/15480339104129	ok	Magnetische kabellose Handyhalterung fürs Auto
+gid://shopify/Product/15480339399041	ok	Smartphone-Halterung fürs Auto, magnetisch
+gid://shopify/Product/15481800425857	ok	Magnetische kabellose Auto-Ladehalterung A8
+gid://shopify/Product/15495064879489	ok	Magnetisches Multifunktions-Handy-Ladegerät
+gid://shopify/Product/15495237894529	nicht-versendbar	Körperspray Set mit 4 Düften
+gid://shopify/Product/15496395227521	ok	Spa Öl-Set für Feuchtigkeit & Hautverjüngung
+gid://shopify/Product/15497445867905	ok	Rosmarinöl, ätherisch 10ml
+gid://shopify/Product/15500515082625	ok	Dreistöckiges Katzenspielzeug «Spray-painted»
+gid://shopify/Product/15502070481281	ok	3-in-1 Magnetisches Faltbares Wireless Ladegerät
+gid://shopify/Product/15507783909761	ok	Magnetischer Bithalter, multidirektional
