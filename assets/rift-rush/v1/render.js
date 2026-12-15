@@ -145,7 +145,7 @@ const View=(()=>{
     }
     ctx.restore()
   }
-  const behind=new Set(['rifts','pillar','danger','pull','sigil','trail','puff','union','crater','spectacle']);
+  const behind=new Set(['recoil','fault','shock','rifts','pillar','danger','pull','sigil','trail','puff','union','crater','spectacle']);
   function effect(e,t){
     if(detail && (e.type==='chip'||e.type==='debris') && (Math.abs(e.vx)|0)%(detail+1))return;
     const p=clamp(1-e.life/e.duration,0,1),q=1-p,o=1-q*q;
@@ -156,6 +156,60 @@ const View=(()=>{
     ctx.save();
     ctx.globalAlpha=Math.min(1,q*2);
     switch(e.type){
+      case 'recoil':{
+        // Harte Schlagsilhouette und kurze, gerichtete Energiespur.
+        ctx.translate(x,y);ctx.scale(e.dir,1);ctx.rotate(-.19);
+        const z=(e.ko?1.72:1)*(.4+.6*o);
+        ctx.scale(z,z);
+        ctx.globalAlpha=Math.min(1,q*1.65);
+        const n=20-detail*4;
+        for(let i=0;i<n;i++){
+          const k=sin(14*i+.8),l=(124+Math.abs(sin(i*189))*208)*(.9+p*.3);
+          const d=i%4?1:-1,h=k*(22+94*o),w=(5+i%7)*q;
+          poly('#0a0715',d*18,h*.2,d*l,h*1.38,d*128,h*.6+w*2);
+          poly(i%3?c:'#fff6c7',d*9,0,d*l*.94,h*1.3,d*88,h*.47+w)
+        }
+        if(e.ko)star(0,0,135*q,.46,'#fff4c8',8);
+        break
+      }
+      case 'shock':{
+        ctx.translate(x,y);ctx.scale(e.dir,1);
+        if(e.ground)ctx.rotate(-Math.PI/2);
+        const z=e.ko?1.53:1;
+        ctx.scale(z,z);
+        // Versetzte Druckfronten mit weissem Kern.
+        for(let i=0;i<(detail>=2?2:3);i++){
+          const k=Math.min(1,Math.max(0,(p-i*.073)*1.39));
+          if(k<=0||k>=1)continue;
+          ctx.globalAlpha=(1-k)*.97;
+          const r=(1-(1-k)**3)*167;
+          ctx.beginPath();ctx.ellipse(21+k*145,0,9+r*.44,11+r*1.18,0,-1.86,1.86);
+          ctx.lineWidth=(1-k)*17;ctx.strokeStyle=i===1?'#151020':c;ctx.stroke();
+          ctx.lineWidth=(1-k)*6;ctx.strokeStyle='#fff';ctx.stroke()
+        }
+        break
+      }
+      case 'fault':{
+        ctx.translate(x,y);
+        const k=Math.min(1,p*6);
+        ctx.globalAlpha=Math.min(1,q*2);
+        round(0,5,201*k,'#090610c4',0,18*k);
+        for(let i=0;i<16-detail*3;i++){
+          const d=i%2?1:-1,l=(77+Math.abs(cos(i*87))*158)*k;
+          const a=d*l,v=sin(i*28)*27;
+          poly('#100c1d',0,0,a*.5,v-9,a*.71,v*.33,a,1.6*v,a*.7,v*.5,a*.54,v+6);
+          poly(c,0,2,a*.5,v-4,a*.71,v*.33,a*.49,v+2);
+          const u=p*(1.14+(i%5)*.21);
+          if(u>1)continue;
+          const ox=a*(.22+u*.8),oy=-4*u*(1-u)*(38+Math.abs(sin(i*66))*122);
+          ctx.save();ctx.translate(ox,oy);ctx.rotate(d*u*6+i);
+          const r=(4+i%8)*(1-u*.41);
+          poly('#120d20',-r,-r,0,-1.6*r,1.4*r,-r,r,r,-r*.7,r*.8);
+          poly(c,-r,-r,0,-1.6*r,1.4*r,-r,0,-.78*r);
+          ctx.restore()
+        }
+        break
+      }
       case 'rifts':{
         ctx.translate(x,y);ctx.scale(e.dir,1);
         if(e.ground)ctx.rotate(-Math.PI/2);
@@ -458,7 +512,7 @@ const View=(()=>{
       if(humans.length===1){
         const f=humans[0],keys=f.seat.keys;
         const specials=!f.ground?Techniques.list(f.hero).slice(2):f.inputs.down?Techniques.list(f.hero):f.hero.moves;
-        const tips=[[4,'Dash','dash'],[5,'Kombo'],[6,'Schwer'],[10,'Block'],[7,specials[0].name,'skill'],[8,specials[1].name,'range'],[-1,f.block?'Konter':'Nova','nova'],[9,'Ultimate','ult']];
+        const tips=[[4,'Dash','dash'],[5,'Kombo'],[6,game.options.chaos&&f.ground&&f.inputs.down&&!f.cd.dash?'Titanenfaust':'Schwer'],[10,'Block'],[7,specials[0].name,'skill'],[8,specials[1].name,'range'],[-1,f.block?'Konter':'Nova','nova'],[9,'Ultimate','ult']];
         let pos=40;
         for(const [k,name,cd] of tips){
           const w=cd==='skill'||cd==='range'?213:cd==='ult'?142:cd==='nova'?150:118;
@@ -552,8 +606,14 @@ const View=(()=>{
     const shake=prefs.shake?game.shake:0;
     ctx.save();
     ctx.translate(640+sin(t*277)*shake,360+cos(t*191)*shake*.65);
-    ctx.scale(game.zoom+shake*.0018,game.zoom+shake*.0018);
-    ctx.translate(-game.cameraX,-game.cameraY);
+    // Zoom bleibt innerhalb der Arena. Die Wiederholung benutzt dieselbe Effektzeit.
+    const strike=prefs.shake&&!prefs.low&&game.fx.find(e=>e.type==='recoil'&&e.ko);
+    const punch=strike?Math.sin(Math.PI*(strike.life/strike.duration)**2)*.23:0;
+    const zoom=game.zoom+shake*.0018+punch;
+    const focusX=strike?clamp(game.cameraX+(strike.x-game.cameraX)*punch*2,640/zoom,1280-640/zoom):game.cameraX;
+    const focusY=strike?clamp(game.cameraY+(strike.y-game.cameraY)*punch*2,360/zoom,720-360/zoom):game.cameraY;
+    ctx.scale(zoom,zoom);
+    ctx.translate(-focusX,-focusY);
     Stage.draw(ctx,game.stage,stageImage(game.stage),game.platforms,t,prefs.low||detail>=2);
     if(game.dark){ctx.globalAlpha=game.dark*.71;box(0,0,1280,720,'#08071b');ctx.globalAlpha=1}
     if(game.options.blood&&game.ink)InkFX.draw(ctx,game,false,detail);

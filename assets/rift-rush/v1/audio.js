@@ -136,7 +136,8 @@ const AudioFX = (() => {
     if (suppressed) return
     if (!ctx || !fxLevel || document.hidden) return
     const t = now() + .004
-    const gap = name === 'hover' ? .075 : name === 'hit' ? .032 : .05
+    const gap = name === 'hover' ? .075 : name === 'hit' ? .032 :
+      name === 'crusher' ? .076 : name === 'rupture' ? .16 : name === 'overkill' ? .32 : .05
     if (last.has(name) && t - last.get(name) < gap) return
     last.set(name, t)
     const r = .93 + .14 * Math.random()
@@ -150,11 +151,12 @@ const AudioFX = (() => {
       tone(d, 'triangle', hz(note), 0, len, level)
       tone(d, 'sine', hz(note)*2.01, 0, len*.55, level*.45)
     }
-    if (['go', 'smash', 'clash', 'ult', 'ko', 'win', 'lose', 'nova', 'counter', 'ascend'].includes(name) && current?.duck) {
+    if (['go', 'smash', 'clash', 'ult', 'ko', 'win', 'lose', 'nova', 'counter', 'ascend', 'crusher', 'rupture'].includes(name) && current?.duck) {
       const duck = current.duck
+      const short = name === 'smash' || name === 'crusher'
       duck.gain.cancelScheduledValues(t)
-      glide(duck, name==='smash' ? .84 : .72, t, .014)
-      glide(duck, 1, t + (name === 'smash' ? .08 : name==='nova' ? .57 : .34), .14)
+      glide(duck, short ? .84 : .72, t, .014)
+      glide(duck, 1, t + (short ? .08 : name==='nova' ? .57 : .34), .14)
     }
     switch (name) {
       case 'hover':
@@ -215,6 +217,30 @@ const AudioFX = (() => {
         air(0, 4000*r, 310, .215, .65)
         air(.035, 711, 80, .56, .65)
         tone(.017, 'sawtooth', 255*r, 45, .29, .21, { filter: [1450, 90] })
+        break
+      case 'crusher':
+        // A tight crack leads the body of the hit by a few milliseconds.
+        air(0,5400*r,1280,.091,.59,{attack:.0015,hold:.006})
+        tone(.003,'triangle',720*r,84,.142,.31,{knee:[.027,186*r]})
+        tone(.006,'sine',210*r,45,.37,.6,{knee:[.048,76*r],hold:.047})
+        air(.019,1720*r,210,.253,.45,{hold:.017})
+        break
+      case 'rupture':
+        // Low pressure wave followed by two widening trails of falling debris.
+        tone(0,'sine',148*r,32,.85,.49,{knee:[.071,59*r],hold:.099})
+        tone(.012,'sawtooth',246*r,57,.51,.21,{knee:[.086,114],filter:[1360,118]})
+        air(0,3600*r,185,.34,.56,{hold:.012})
+        air(.038,555,79,.86,.71,{hold:.078})
+        air(.095,4610*r,510,.23,.28,{pan:-.53})
+        air(.173,3110*r,390,.32,.24,{pan:.61})
+        break
+      case 'overkill':
+        // The K.O. cue supplies the bass. Add a metallic streak and its echo.
+        air(0,7900,2110,.28,.29,{attack:.014})
+        tone(.013,'triangle',1530*r,242,.39,.145,{knee:[.041,917],pan:-.32})
+        tone(.143,'sine',1170,1046,.89,.168,{knee:[.032,1046],hold:.051,pan:.38})
+        tone(.161,'sine',1590,1568,.82,.123,{hold:.042,pan:-.38})
+        air(.116,3900,220,.76,.32,{attack:.057})
         break
       case 'charge':
         tone(0, 'triangle', 147, 880, .66, .15, { attack: .42 })

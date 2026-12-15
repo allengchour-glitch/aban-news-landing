@@ -136,7 +136,21 @@ class Fight{
     const real=Math.min(g.hp,damage);
     g.pressure=g.quiet>.77?1:g.pressure+1;
     g.hp-=real;g.lastHit=f;g.quiet=0;
-    if(this.options.blood)InkFX.hit(this,f,g,damage,dir,hard,ultimate,!g.hp);
+    const ko=!g.hp;
+    const crush=this.options.chaos&&(ko||opts.crusher||hard&&(damage>=29||ultimate&&damage>=20||f.combo>=5&&f.chain>0));
+    if(this.options.blood){
+      InkFX.hit(this,f,g,damage,dir,hard,ultimate,ko);
+      if(crush)InkFX.crush(this,g,dir,ko)
+    }
+    if(crush){
+      this.effect('recoil',g.x,g.y-49,f.color,ko?.79:.42,{dir,ko});
+      if(ko||opts.crusher){
+        this.dark=Math.max(this.dark,ko?.65:.36);
+        this.effect('shock',g.x,g.y-49,f.color,ko?.72:.46,{dir,ko});
+        this.chip(g.x,g.y-16,ko?158:91,ko?121:62,ko?3:1)
+      }
+      if(!ko){this.rumble(11,.068,.115);AudioFX.play('crusher')}
+    }
     f.seat.damage+=real;f.seat.hits++;
     g.energy=Math.min(100,g.energy+damage*(this.turbo?.81:.53));
     if(this.raid&&g.boss&&g.hp){
@@ -184,9 +198,10 @@ class Fight{
     if(!g.hp||hard||f.combo===5||f.combo===10)this.impact(x,y,f.color,dir,!g.hp?1.85:ultimate?1.17:.84);
     if(this.options.numbers)this.effect('number',x+dir*24,y-40,hard?'#ffe358':'#fff',.55,{text:damage,dir,hard});
     this.rumble(hard?8:3.7,opts.fast?.017:hard?.061:.034,hard?.09:0);
-    AudioFX.play(hard?'smash':'hit');
+    if(!crush)AudioFX.play(hard?'smash':'hit');
     if(g.hp<=0){
       if(this.options.chaos){
+        AudioFX.play('overkill');
         this.effect('comic',g.x,g.y-144,'#ff423d',.79,{text:ultimate?'KABOOM!':f.combo>4?'ZACK!':'BÄM!',dir,finisher:true});
         this.effect('rifts',g.x,g.y-58,f.color,.46,{dir,finisher:true});
       }
@@ -241,6 +256,9 @@ class Fight{
       else if(!f.cd.skill)a.skill=true;
       if(a.skill||a.range)return a
     }
+    if(this.options.chaos&&!f.cd.dash&&f.ground&&dist>125&&dist<286&&Math.abs(dy)<50&&rand()<.075){
+      a.down=a.heavy=true;return a
+    }
     if(!near&&dist>37)a[dx<0?'left':'right']=true;
     if(near){
       if(!f.cd.skill&&rand()<.2)a.skill=true;
@@ -266,6 +284,36 @@ class Fight{
   act(f,pose,duration,hitAt,trigger,opts={}){
     f.action={pose,t:0,duration,hitAt,trigger,...opts};f.block=false;
     f.pose=pose;f.progress=0;
+  }
+  // Die Titanenfaust teilt sich die Abklingzeit mit dem Dash.
+  titan(f){
+    f.queue.heavy=0;f.step=f.stepTime=0;f.cd.dash=cooldowns.dash;
+    f.vx=f.vy=0;
+    this.effect('pull',f.x,f.y-57,f.color,.115,{size:101});
+    this.act(f,'heavy',.51,.105,()=>{
+      f.vx=f.dir*1530;
+      this.effect('trail',f.x-104*f.dir,f.y-53,f.color,.18,{x2:f.x+197*f.dir,y2:f.y-53,size:29});
+      AudioFX.play('heavy')
+    },{titan:true,lock:true,melee:true});
+  }
+  titanStep(f,a){
+    const d=f.dir;
+    if(a.t<.105||a.spent)return;
+    if(a.t>.258){
+      f.vx*=.12;a.spent=true;return
+    }
+    let target=null,dist=96;
+    for(const g of this.units){
+      const dx=(g.x-f.x)*d;
+      if(g.team!==f.team&&g.hp&&!g.inv&&dx>-8&&dx<dist&&Math.abs(g.y-f.y)<78){
+        target=g;dist=dx
+      }
+    }
+    if(!target)return;
+    a.spent=true;f.vx=-d*72;
+    if(this.hit(f,target,36,1390,-402,{dir:d,hard:true,crusher:true,stun:.43})&&target.hp){
+      this.effect('comic',target.x,target.y-168,f.color,.48,{dir:d,text:'WUMM!'})
+    }
   }
   attack(f,heavy){
     const i=!heavy&&f.stepTime?f.step:0,finisher=i===2;
@@ -386,6 +434,9 @@ class Fight{
       f.ground=false;f.coyote=0;f.vy=-931;
       AudioFX.play('jump');
     }
+    if(this.options.chaos&&f.ground&&a.down&&q.heavy>0&&!f.cd.dash&&!(q.ult>0||q.range>0||q.skill>0)){
+      this.titan(f);return
+    }
     f.downHeld=a.down?(f.downHeld||0)+dt:0;
     if(f.downHeld>.105&&!a.skill&&!a.range&&f.platform&&f.ground){f.drop=.18;f.ground=false;f.y+=4}
     if(a.down&&!a.skill&&!a.range&&!f.ground)f.vy=Math.max(880,f.vy);
@@ -437,6 +488,7 @@ class Fight{
     if(a.t>=a.hitAt&&a.trigger){
       const fn=a.trigger;a.trigger=null;fn();
     }
+    if(a.titan&&f.action===a)this.titanStep(f,a);
     if(a.rush&&f.action===a){
       a.next=(a.next||0)-dt;
       if(a.next<=0){
@@ -479,9 +531,20 @@ class Fight{
     f.bowling={source,dir:d,until:this.t+.3};
     this.effect('comic',f.x,f.y-121,'#ffda26',.59,{dir:d,text:ground?'KRACH!':'BOING!'});
     this.effect('rifts',f.x,y,color,.48,{dir:d,ground});
-    if(ground)this.chip(f.x,f.y,76,29,2);
+    this.effect('shock',f.x,y,color,.54,{dir:d,ground});
+    if(ground){
+      // Der Aufprall trifft weitere Gegner nur einmal und löst keine Kettenreaktion aus.
+      this.chip(f.x,f.y,117,42,3);
+      this.effect('fault',f.x,f.y,color,1.27,{dir:d});
+      if(source.hp)for(const o of this.units){
+        if(o===f||o.team===source.team||Math.abs(o.x-f.x)>149||Math.abs(o.y-f.y)>65)continue;
+        this.hit(source,o,13,392,-552,{dir:Math.sign(o.x-f.x)||d,ranged:true,bowling:true,hard:true});
+        f.bowling=null
+      }
+      AudioFX.play('rupture')
+    }
     if(this.options.blood)InkFX.splat(this,f,d,ground);
-    this.rumble(10,.048,.11);AudioFX.play(ground?'slam':'ricochet')
+    this.rumble(10,.048,.11);if(!ground)AudioFX.play('ricochet')
   }
   rollIntoRival(f){
     const {source,dir,until}=f.bowling;

@@ -388,6 +388,7 @@ function controlsPanel(k=0){
     '<div class="keys">'+labels.map((s,i)=>`<div><span>${s}</span>${k===4?'<kbd>'+keys[i]+'</kbd>':btn('bind',editKey===i?'Taste …':keys[i],i,'binding '+(editKey===i?'armed':''))}</div>`).join('')+'</div>'+
     '<p class="extraMoves"><b>Nova</b> &nbsp; '+moveCommands(keys)[7]+' &nbsp; · &nbsp; <b>Konter bei Parade</b> &nbsp; '+moveCommands(keys)[8]+'</p>'+
     '<p>Halte Kombo für drei Treffer. Springe an einer Wand erneut. Springe nach einem schweren Treffer direkt hinterher. Blocke kurz vor einem Treffer für eine Parade. Block + Dash befreit dich nach zwei Kombotreffern (9 s Abklingzeit). Ein Dash bricht Angriffe ab. Probiere Techniken auch in der Luft und mit gedrückter Abwärtsrichtung.</p>'+
+    '<p><b>Titanenfaust</b> · '+keys[3]+' + '+keys[6]+' am Boden, wenn dein Dash bereit ist. Die Faust schleudert einen Gegner durch die Arena. Ein schwerer Lufttreffer zerbricht instabile Plattformen und trifft Gegner im Umkreis.</p>'+
     '<p><b>Chaos</b> · Triff an der Wand mit dem dritten Komboschlag oder in der Luft mit Schwer. Abprallende Gegner können andere Gegner umwerfen. Drücke direkt vor dem Aufprall Block für einen Ausbruch mit „NOPE!“. F3 zeigt die Bildrate.</p>'+
     (k===1?'<p>Ohne Ziffernblock tauscht Set 2 die belegten Tasten mit den anderen Sets.</p>'+btn('laptop','Set 2 ohne Ziffernblock'):'')+
     (k!==4?btn('defaults','Alle Tasten zurücksetzen'):'')+foot(),true);
@@ -448,7 +449,7 @@ function settingsPanel(){
     title('Grafik')+options('graphics',['Auto · 120 FPS','Details','Leicht'],prefs.low?2:prefs.full?1:0)+
     '<p>Auto passt Details und Auflösung an die Last an. Für 120 FPS brauchst du ein schnelles Gerät und einen Bildschirm mit mindestens 120 Hz.</p>'+
     (!game?btn('benchmark',icon('bolt')+'FPS-Test · 4 CPU · 10 s'):'')+
-    toggle('fps','FPS anzeigen · F3')+toggle('smooth','Kurze Trefferpausen')+toggle('chaos','Chaos · Abpraller & Comic-Effekte')+
+    toggle('fps','FPS anzeigen · F3')+toggle('smooth','Kurze Trefferpausen')+toggle('chaos','Chaos · Titanenfaust & Abpraller')+
     toggle('shake','Kamerawackeln')+toggle('numbers','Schadenszahlen')+toggle('blood','Blut & Körperteile')+
     title('Touch-Steuerung')+options('touch',['Automatisch','An','Aus'],['auto','on','off'].indexOf(prefs.touch))+
     (!game?btn('stats',icon('trophy')+'Statistik & Erfolge'):'')+foot())

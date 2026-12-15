@@ -21,12 +21,12 @@ const InkFX = (() => {
     const w=min(58,r*(3.5+random(s)*4));
     const h=2+min(6,r*.9);
     s.stains.push({x,y:y+(ledge?0:1.5),ledge,w,h,age:0,
-      leak:w>12?(ledge?11:21)*random(s)+3:0,seed:random(s)});
+      leak:w>12?(ledge?23:36)*random(s)+4:0,seed:random(s)});
   }
   function addPart(s,g,kind,x,y,vx,vy,angle,r,spin) {
     s.parts.push({hero:g.hero,dir:g.dir,kind,x:g.x+x,y:g.y+y,
       vx,vy,angle,r,spin,age:0,trail:0,bounces:0,ground:null,
-      life:kind==='shard'?.79:s.practice?.97:2.7});
+      life:kind==='shard'?.79:s.practice?.97:kind==='chunk'?1.34:2.7});
   }
   function hit(game,f,g,damage,dir,hard,ultimate,ko) {
     const s=state(game),rand=()=>random(s);
@@ -35,7 +35,7 @@ const InkFX = (() => {
     const big=hard||ultimate;
     // A heavy launcher draws a steep arc, projectiles tear a horizontal wake.
     const vy=g.vy||0, angle=max(-1.02,min(.37,vy*.00074-.24));
-    const val=ko?1.65:big?1.16:.79;
+    const val=ko?1.79:big?1.28:.79;
     const strength=val*min(1.2,.86+damage*.014);
     const x=g.x-dir*6, y=g.y-53;
     const count=s.low?(ko?31:big?14:7):(ko?107:big?47:20);
@@ -47,12 +47,12 @@ const InkFX = (() => {
         power*cos(a)*sign,power*sin(a)-55-rand()*90,
         (.85+rand()**2*3.5)*val,i%3===0);
     }
-    const tails=(ko?17:big?10:5)*(s.low?.52:1);
+    const tails=(ko?18:big?11:5)*(s.low?.52:1);
     for(let i=0;i<tails;i++) {
       const a=angle+(rand()-.5)*(i%3?1.25:3);
       const side=dir*(i%5?1:-1),len=(91+rand()*173)*strength;
       s.jets.push({x,y:y+rand()*14-7,dx:cos(a)*len*side,dy:sin(a)*len,
-        bend:(rand()-.58)*len*.45,r:(1.8+rand()*7.3)*strength,
+        bend:(rand()-.58)*len*.52,r:(1.8+rand()*8.2)*strength,
         age:0,life:(.18+rand()*.18)*(ko?1.3:1),front:i%4===1});
     }
     // A new impact shakes nearby fragments loose, even in a four-way brawl.
@@ -72,20 +72,57 @@ const InkFX = (() => {
       g.dismembered=true;
       // Keep each piece legible even when the finishing hit lands against a wall.
       const d=g.x>1050?-1:g.x<230?1:dir;
-      addPart(s,g,'head',0,-80,d*(230+rand()*220),-696,0,15,7*d);
-      addPart(s,g,'body',0,-52,d*189,-365,.22,10,-8*d);
+      addPart(s,g,'head',0,-80,d*(285+rand()*240),-775,0,15,10*d);
+      addPart(s,g,'body',0,-52,d*224,-402,.22,10,-12*d);
       for(const k of [-1,1]) {
-        addPart(s,g,'arm',k*19,-52,d*121+k*550,-468+k*92,k*.83,6,k*13);
-        addPart(s,g,'leg',k*12,-23,d*116+k*342,-313+k*80,k*1.25,6,k*9);
+        addPart(s,g,'arm',k*19,-52,d*134+k*673,-544+k*94,k*.83,6,k*18);
+        addPart(s,g,'leg',k*12,-23,d*123+k*411,-348+k*105,k*1.25,6,k*13);
       }
       if(g.y>FLOOR-25)stain(s,g.x,FLOOR,12,null);
     }
     trim(s);
   }
+  // A second fan crosses the first one on a critical impact. Reuse the
+  // existing fragment and spray fields so recorded frames stay self-contained.
+  function crush(game,g,dir,ko) {
+    if(!game.options.blood)return;
+    const s=state(game), rand=()=>random(s), x=g.x,y=g.y-53;
+    const side=x>1070?-1:x<210?1:dir;
+    s.low=game.options.low;s.practice=game.practice;
+    const n=s.low?(ko?4:2):(ko?9:4);
+    for(let i=0;i<n;i++) {
+      const d=i%3?side:-side, a=-(.15+rand()*1.27);
+      const len=(176+rand()*165)*(ko?1.27:1);
+      const dx=d*cos(a)*len,dy=sin(a)*len;
+      s.jets.push({x,y,dx,dy,bend:d*len*(i%2?.28:-.37),r:(ko?13:9)+rand()*8,
+        age:0,life:.26+rand()*.17,front:false});
+      for(let j=0;j<(s.low?2:5);j++) {
+        const q=.085+rand()*.29;
+        drop(s,x+dx*q,y+dy*q,dx*1.79+rand()*91,dy*1.81+rand()*91,2+rand()*5.7,j===0,.96);
+      }
+      const speed=392+rand()*(ko?636:378);
+      addPart(s,g,'chunk',dx*.065,-53+dy*.065,cos(a)*speed*d,sin(a)*speed-75,
+        rand()*tau,4+rand()*(ko?6:3.5),d*(8+rand()*18));
+    }
+    // A wide ink-blot at the strike point blooms during the hit freeze.
+    const bloom={hero:g.hero,dir:side,kind:'burst',x,y,vx:0,vy:0,r:ko?165:107,
+      angle:rand()*.74-.57,age:0,life:ko?.315:.21};
+    s.parts.push(bloom);
+    trim(s);
+  }
   function trim(s) {
     cap(s.jets,s.low?13:50);
     cap(s.spray,s.low?75:335);
-    cap(s.parts,48);
+    const maxParts=s.low?24:48;
+    if(s.parts.length>maxParts) {
+      let remove=s.parts.length-maxParts, keep=0;
+      for(const p of s.parts) {
+        if(remove&&(p.kind==='shard'||p.kind==='chunk'))remove--;
+        else s.parts[keep++]=p;
+      }
+      s.parts.length=keep;
+      cap(s.parts,maxParts);
+    }
     cap(s.stains,s.low?28:92);
   }
   // Rebound spray follows the outgoing impulse. A wall leaves tall streaks,
@@ -154,6 +191,7 @@ const InkFX = (() => {
       p.age+=dt;
       if(p.age>=p.life)continue;
       s.parts[keep++]=p;
+      if(p.kind==='burst')continue;
       if(p.ground) {
         if(p.ground.hp<=0){p.ground=null;p.bounces=0}
         else continue;
@@ -169,22 +207,27 @@ const InkFX = (() => {
       if(ledge||p.y+p.r>=FLOOR) {
         const y=ledge?ledge.y:FLOOR;
         p.y=y-p.r;
-        if(p.kind!=='shard'&&!p.bounces) {
-          stain(s,p.x,y,p.r*.71,ledge);
+        if(p.kind!=='shard'&&p.bounces<(s.low?1:2)) {
+          const scale=p.bounces?.54:1;
+          stain(s,p.x,y,p.r*.94*scale,ledge);
           for(let n=0;n<(s.low?2:6);n++)
-            drop(s,p.x,y-3,(random(s)-.5)*451,-40-random(s)*167,1.4+random(s)*2,true,.45);
+            drop(s,p.x,y-3,(random(s)-.5)*584*scale,(-65-random(s)*228)*scale,1.5+random(s)*3,true,.55);
+          if(!s.low&&!p.bounces&&p.vy>240)for(const d of [-1,1]) {
+            s.jets.push({x:p.x,y:y-1,dx:d*(30+random(s)*62),dy:-19-random(s)*47,
+              bend:d*23,r:p.r*.78,age:0,life:.19,front:false});
+          }
         }
         p.bounces++;
         if(p.bounces>=3||p.vy<108) {
           p.ground=ledge||{hp:1};
           if(p.kind!=='head')p.angle=Math.round(p.angle/PI)*PI;
         }else{
-          p.vy*=-.36;p.vx*=.53;p.spin*=-.54;
+          p.vy*=p.kind==='chunk'?-.51:-.41;p.vx*=.61;p.spin*=-.67;
         }
       }
-      if(p.kind!=='shard'&&p.age<.36&&p.trail<=p.age) {
-        drop(s,p.x,p.y,.23*p.vx,.27*p.vy,2.4+random(s)*2.3,false);
-        p.trail+=s.low?.082:.041;
+      if(p.kind!=='shard'&&p.age<.53&&p.trail<=p.age) {
+        drop(s,p.x,p.y,.23*p.vx,.27*p.vy,2.4+random(s)*2.7,false);
+        p.trail+=s.low?.105:p.kind==='chunk'?.065:.037;
       }
     }
     s.parts.length=keep;
@@ -200,8 +243,7 @@ const InkFX = (() => {
       } else s.spray[keep++]=b;
     }
     s.spray.length=keep;
-    cap(s.stains,s.low?28:92);
-    cap(s.spray,s.low?75:335);
+    trim(s);
   }
   function oval(c,x,y,w,h,color) {
     c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fill();
@@ -228,10 +270,10 @@ const InkFX = (() => {
     }
     oval(c,x,y,w+1,h*.87,dark);
     if(b.leak>0&&!low) {
-      const end=y+b.leak*min(1,b.age*1.7);
-      line(c,dx,y,dx,end,3.6,dark);
-      line(c,dx,y,dx,end,2,red);
-      oval(c,dx,end,1.9,2.8,red);
+      const end=y+b.leak*min(1,b.age*1.47);
+      line(c,dx,y,dx,end,4.4,dark);
+      line(c,dx,y,dx,end,2.7,red);
+      oval(c,dx,end,2.4,3.3,scarlet);
     }
     oval(c,x,y-.9,w,h*.67,red);
     oval(c,x-w*.49,y-1,w*.42,h*.33,scarlet);
@@ -312,6 +354,15 @@ const InkFX = (() => {
       c.scale(p.dir,1);
       drawFighterHead(c,p.hero,t);
       oval(c,0,14,6,2.7,red);
+    } else if(p.kind==='chunk') {
+      const r=p.r;
+      c.beginPath();c.moveTo(-1.32*r,-.47*r);c.lineTo(-.26*r,-r);
+      c.lineTo(.1*r,-.56*r);c.lineTo(r,-.35*r);c.lineTo(.8*r,.58*r);
+      c.lineTo(.13*r,r);c.lineTo(-.84*r,.59*r);c.closePath();
+      c.fillStyle=dark;c.fill();c.strokeStyle='#150318';c.lineWidth=1.5;c.stroke();
+      c.beginPath();c.moveTo(-1.25*r,-.4*r);c.lineTo(-.31*r,-.85*r);c.lineTo(.1*r,-.31*r);
+      c.lineTo(.94*r,-.26*r);c.lineTo(-.43*r,.35*r);c.closePath();c.fillStyle=scarlet;c.fill();
+      line(c,-.4*r,.69*r,.32*r,.51*r,1.45,col);
     } else if(p.kind==='shard') {
       c.fillStyle='#101122';c.strokeStyle=col;c.lineWidth=1.4;
       c.beginPath();c.moveTo(-p.r*2,1);c.lineTo(-1,-p.r);
@@ -334,6 +385,37 @@ const InkFX = (() => {
         line(c,11,mid*.38-r,13,mid*.38+r,1.2,'#bbbcd4');
       }
       oval(c,-len-2,0,3,r+.7,red);oval(c,-len-3,-1,1.6,r*.48,scarlet);
+    }
+    c.restore();
+  }
+  function bloom(c,p,detail) {
+    const t=p.age/p.life, r=p.r*(.72+.54*(1-(1-t)**3));
+    c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.scale(p.dir,.69);
+    c.globalAlpha=(1-t*t)*.94;
+    const n=detail>=2?12:23;
+    const core=r*(1-t)*.35;
+    oval(c,0,0,core,core*.92,red);
+    for(let layer=0;layer<(detail>=2?1:2);layer++) {
+      c.beginPath();
+      for(let i=0;i<n;i++) {
+        const a=tau*i/n;
+        const base=(.34+.1*sin(17*i))*r*(1-t);
+        const edge=r*(.65+.33*sin(i*13.75+p.angle))*(layer?.71:1);
+        const cut=layer?.25:.54;
+        c.moveTo(cos(a-cut)*base,sin(a-cut)*base);
+        c.lineTo(cos(a)*edge,sin(a)*edge);
+        c.lineTo(cos(a+cut*.67)*base,sin(a+cut*.67)*base);c.closePath();
+      }
+      c.fillStyle=layer?scarlet:red;c.fill();
+      if(!layer&&detail<2){c.strokeStyle=dark;c.lineWidth=1.25;c.stroke()}
+    }
+    if(t<.54) {
+      const flash=core*(1-t/.54);
+      c.fillStyle=light;
+      c.beginPath();c.moveTo(-flash*1.2,0);c.lineTo(-flash*.18,-flash*.16);
+      c.lineTo(0,-flash*.84);c.lineTo(flash*.18,-flash*.16);
+      c.lineTo(flash*1.46,0);c.lineTo(flash*.18,flash*.16);
+      c.lineTo(0,flash*.71);c.lineTo(-flash*.18,flash*.16);c.closePath();c.fill();
     }
     c.restore();
   }
@@ -386,15 +468,20 @@ const InkFX = (() => {
       if(detail)pools(ctx,s.stains,detail);
       else for(const b of s.stains)puddle(ctx,b,false);
     }
-    if(s.jets.length) {
+    if(s.jets.length||!front&&s.parts.length) {
       ctx.save();ctx.beginPath();ctx.rect(-25,-25,1330,FLOOR+30);ctx.clip();
+      if(!front)for(const p of s.parts)if(p.kind==='burst')bloom(ctx,p,detail);
       for(const j of s.jets)if(j.front===front&&j.r>=detail*1.4)jet(ctx,j,detail);
       ctx.restore();
     }
     ctx.globalAlpha=1;
     spray(ctx,s.spray,front,detail);
-    if(front)for(const p of s.parts)if(p.kind!=='shard'||p.r>=detail*1.5)segment(ctx,p,game.t);
+    if(front)for(const p of s.parts) {
+      if(p.kind==='burst'||p.kind==='shard'&&p.r<detail*1.5)continue;
+      if(p.kind==='chunk'&&p.r<detail*2.3)continue;
+      segment(ctx,p,game.t);
+    }
     ctx.restore();
   }
-  return {hit,splat,step,draw};
+  return {hit,splat,crush,step,draw};
 })();
