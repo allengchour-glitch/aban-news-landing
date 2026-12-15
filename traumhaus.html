@@ -316,6 +316,16 @@ canvas{display:block}
 #emoteBar button{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:2px solid #e8b04a;background:rgba(255,253,246,.98);font-size:1.6rem;cursor:pointer;box-shadow:0 4px 12px rgba(60,40,10,.22);line-height:1}
 #emoteBar button:active{transform:scale(.9)}
 #hideBtn{position:fixed;right:134px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,200,80,.96);box-shadow:0 6px 18px rgba(120,80,20,.34);font-size:1.4rem;cursor:pointer;display:none}
+#kmBtn{position:fixed;right:258px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(58,154,208,.96);box-shadow:0 6px 18px rgba(20,60,100,.34);font-size:1.4rem;cursor:pointer;display:none}
+#kmMenue{position:fixed;inset:0;z-index:60;background:rgba(20,24,30,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+#kmMenue .karte{background:#fffaf0;color:#2a2620;border-radius:18px;max-width:440px;width:100%;max-height:86vh;overflow:auto;padding:16px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#kmMenue h2{margin:0 0 4px;font-size:1.15rem}
+#kmMenue p{margin:0 0 10px;font-size:.88rem;line-height:1.35}
+#kmMenue button.einsatz{display:block;width:100%;text-align:left;border:2px solid #e6d6b8;background:#fff;border-radius:14px;padding:10px 12px;margin:0 0 8px;font:inherit;cursor:pointer}
+#kmMenue button.einsatz[disabled]{opacity:.5;cursor:not-allowed}
+#kmMenue button.einsatz b{display:block;font-size:.98rem}
+#kmMenue button.einsatz span{display:block;font-size:.82rem;color:#5a5246;margin-top:2px}
+#kmMenue button.zu{border:0;background:#2a2620;color:#fffaf0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer}
 #pingBtn{position:fixed;right:72px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(58,208,255,.96);box-shadow:0 6px 18px rgba(20,80,120,.34);font-size:1.4rem;cursor:pointer;display:none}
 #pingBtn:active{transform:scale(.9)}
 #chatSend{border:0;background:#ffd166;padding:0 14px;cursor:pointer;font-weight:800;border-radius:0 0 14px 0}
@@ -452,6 +462,8 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <button id="crimeBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:14;border:0;border-radius:14px;padding:13px 22px;font-weight:900;font-size:1rem;cursor:pointer;color:#ffe;background:var(--tinte);color:var(--creme);box-shadow:0 8px 22px rgba(36,28,18,.4)">Krummes Ding drehen …</button>
 <button id="chatToggle" title="Chat" aria-label="Chat"><svg class="ik" aria-hidden="true"><use href="#i-chat"/></svg></button>
 <button id="emoteToggle" title="Emotes" aria-label="Emotes" aria-controls="emoteBar" aria-expanded="false"><svg class="ik" aria-hidden="true"><use href="#i-smile"/></svg></button>
+<div id="kmHud" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(112px + env(safe-area-inset-top));z-index:17;max-width:92vw;background:rgba(16,30,44,.9);color:#e8f4ff;border:2px solid #3a9ad0;border-radius:14px;padding:8px 16px;font-weight:800;font-size:.92rem;text-align:center"></div>
+<button id="kmBtn" title="Koop-Einsatz" aria-label="Koop-Einsatz">🎯</button>
 <button id="pingBtn" title="Treffpunkt setzen" aria-label="Treffpunkt setzen"><svg class="ik" aria-hidden="true"><use href="#i-pin"/></svg></button>
 <button id="hideBtn" title="Verstecken spielen" aria-label="Verstecken spielen"><svg class="ik" aria-hidden="true"><use href="#i-eyeoff"/></svg></button>
 <div id="hideHud" style="position:fixed;top:calc(100px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:16;display:none;background:rgba(40,30,10,.86);color:#fff;border:2px solid #ffc850;border-radius:14px;padding:6px 16px;font-weight:800;font-size:1.05rem"></div>
@@ -15196,6 +15208,16 @@ function loadSnapshot(sn){
   kinder.slice().forEach(function(k){scene.remove(k.mesh);});kinder=[];
   (sn.ki||[]).forEach(function(kd){var nk=spawnKind(kd.b);if(nk){nk.name=kd.n;nk.alter=kd.a;}});
   updHUD();}
+var NETZ_WEITER={chat:1,emote:1,ping:1,geld:1,loveEv:1,rom:1,pi:1,pickup:1,stadtOev:1,coasterStart:1,coupStart:1,crimeAsk:1,crimeJoin:1,crimeNo:1,crimeGo:1};
+function lobbySenden(){if(MPs&&mpHost)netSend({t:"lobby",s:LOBBY.spieler});lobbyNamenUpd();}
+function spielerWeg(k){
+  if(k<1||k>=MAX_SP)return;var nm=LOBBY.spieler[k];
+  LOBBY.spieler[k]=null;while(LOBBY.spieler.length&&!LOBBY.spieler[LOBBY.spieler.length-1])LOBBY.spieler.pop();
+  if(sims[k]){sims[k].netSteer=null;try{oevLoesen(k);}catch(e){}}
+  simPlatz(k,false);lobbySenden();
+  if(nm){chatAdd("System",nm+" hat den Raum verlassen.");if(running)hint(nm+" ist weg."+(spielerZahl()>1?"":" Der Raum bleibt offen."));}
+  if(DUELL.wer===k&&(DUELL.an||DUELL.wartet)){DUELL.weg=true;if(DUELL.ghost)DUELL.ghost.mesh.visible=false;duellPruefen();}
+  if(typeof kmSpielerWeg==="function")kmSpielerWeg(k);}
 function onNetMsg(m){
   /* ⚠️ DER HOST IST DIE REIHENFOLGE. Gemessen im Zwei-Seiten-Test: greifen beide
      im selben Moment dieselbe Zelle an, wendet jede Seite erst ihre eigene und
@@ -15215,6 +15237,12 @@ function onNetMsg(m){
      gehaengt. Eine Zeile, die still die halbe Nachrichtenbehandlung umhaengt,
      findet beim naechsten Mal niemand. Der Inhalt ist in beiden Faellen
      derselbe: diese Nachrichten sind aus sich heraus vollstaendig. */
+  /* 👥 Zu dritt und viert: was ein Gast an ALLE richtet, reicht der Host den anderen
+     Gaesten weiter (`_von` = Platz des Absenders bleibt dran). Nachrichten, die nur der
+     Host auswertet (steer, Statistik, Duell), stehen bewusst nicht in der Liste. */
+  if(mpHost&&MPs&&m._von&&MPs.sendAusser&&NETZ_WEITER[m.t])MPs.sendAusser(m._von,m);
+  if(m.t==="__da")return;
+  if(m.t==="__weg"){if(mpHost)spielerWeg(m._von|0);return;}
   if(mpHost&&MPs&&(m.t==="wall"||m.t==="paint"||m.t==="floor"||m.t==="furn"||m.t==="furnG"||m.t==="del"))netSend(m);
   if(m.t==="wall")doPlaceWall(m.x,m.y,m.d,m.ty,true);
   else if(m.t==="paint")doPaint(m.x,m.y,m.d,m.c,true);
@@ -15262,18 +15290,22 @@ function onNetMsg(m){
   else if(m.t==="brunnen"&&!mpHost){var B9=window._brunnen;if(B9)hearts(B9.x,B9.z);if(sims[m.si])simEmoji(sims[m.si],"✨");beep(720,.08,"sine",.04);hint("Kalt und klar, Brunnenwasser. +Laune");}
   else if(m.t==="pickup"&&pickups[m.i]){pickups[m.i].active=m.on;pickups[m.i].mesh.visible=m.on;}
   else if(m.t==="hallo"&&mpHost){
-    LOBBY.spieler=[myName,(m.n||"Gast")];lobbyNamenUpd();lobbyStartKnopf(!LOBBY.gestartet);
-    netSend({t:"lobby",s:LOBBY.spieler});
-    netSend({t:"state",sn:snapshot()});chatAdd("System",m.n+" baut jetzt mit!");
-    if(LOBBY.gestartet)netSend({t:"los"});}
+    var _hk=Math.max(1,Math.min(MAX_SP-1,m._von|0||1)),_hn=String(m.n||"Gast").slice(0,12);
+    LOBBY.spieler[0]=myName;LOBBY.spieler[_hk]=_hn;simPlatz(_hk,true);
+    lobbySenden();lobbyStartKnopf(!LOBBY.gestartet);
+    var _hs={t:"state",sn:snapshot()};
+    if(MPs.sendAn){MPs.sendAn(_hk,_hs);if(LOBBY.gestartet)MPs.sendAn(_hk,{t:"los"});}
+    else{netSend(_hs);if(LOBBY.gestartet)netSend({t:"los"});}
+    chatAdd("System",_hn+" baut jetzt mit!");if(running)hint(_hn+" ist dabei. Ihr seid jetzt zu "+["","","zweit","dritt","viert"][spielerZahl()]+".");
+    if(typeof kmAnAlle==="function")kmAnAlle();}
   /* Antwort fuer den Raum-Browser: ohne die bleibt der eigene Raum in MP.suche()
      unsichtbar, weil die Probe nur auf „__lobby" hoert. */
-  else if(m.t==="__lobby?"&&mpHost)netSend({t:"__lobby",n:myName,p:LOBBY.spieler.length||1});
-  else if(m.t==="lobby"&&!mpHost){LOBBY.spieler=m.s||[];lobbyNamenUpd();}
+  else if(m.t==="__lobby?"&&mpHost)netSend({t:"__lobby",n:myName,p:spielerZahl()});
+  else if(m.t==="lobby"&&!mpHost){LOBBY.spieler=m.s||[];for(var _li=2;_li<MAX_SP;_li++){if(LOBBY.spieler[_li])simPlatz(_li,true);else if(sims[_li])simPlatz(_li,false);}lobbyNamenUpd();}
   else if(m.t==="los"&&!mpHost){LOBBY.gestartet=true;if(!running)startGame();}
   else if(m.t==="state"&&!mpHost){loadSnapshot(m.sn);if(LOBBY.gestartet&&!running)startGame();}  /* Start wartet auf {t:"los"} vom Host */
   else if(m.t==="sims"&&!mpHost){var _jt=performance.now();
-    m.a.forEach(function(sd,i){if(sims[i])netAnnehmen(sims[i],sd,_jt);});
+    m.a.forEach(function(sd,i){if(!sims[i]&&i<MAX_SP&&!sd.w)simExtra(i);if(sims[i]){if(i>=2&&!!sd.w!==!!sims[i].weg)simPlatz(i,!sd.w);netAnnehmen(sims[i],sd,_jt);}});
     var cm9=m.ca?((m.ca.vi>=0&&verkehr[m.ca.vi])?verkehr[m.ca.vi]:window.autoRec):null;
     if(cm9&&cm9.mesh){cm9.mesh.visible=true;cm9.mesh.position.x=m.ca.x;cm9.mesh.position.z=m.ca.z;cm9.mesh.rotation.y=m.ca.r;}
     if(!arbeiten&&sims[0]&&sims[0].mesh)sims[0].mesh.visible=!m.ca;
@@ -15304,9 +15336,12 @@ function onNetMsg(m){
   else if(m.t==="stufe"&&!mpHost){wohnstufe=m.ws|0;naechsteAbnahme=m.na||tag+4;
     if(m.txt)hint(m.txt);if(buildMode)renderPalette();stufeHudUpd();updHUD();}
   else if(m.t==="teamq"&&!mpHost){teamIdx=m.i;}
+  else if(m.t==="km")kmNetz(m);
+  else if(m.t==="kmEnde"&&!mpHost){kmEndeZeigen(!!m.ok,m.x||"");}
+  else if(m.t==="kmReq"&&mpHost){if(m.id==="stopp")kmAbbruch();else if(!KM.an)kmStart(m.id);}
   else if(m.t==="duell")duellNet(m);
-  else if(m.t==="dz")duellPos(m);
-  else if(m.t==="steer"&&mpHost){if(sims[1])sims[1].netSteer={x:m.x,z:m.z,s:!!m.s,t:performance.now()};}
+  else if(m.t==="dz"){if(!(mpHost&&m._von&&DUELL.wer&&m._von!==DUELL.wer))duellPos(m);}
+  else if(m.t==="steer"&&mpHost){var _sk=m._von|0||1;if(sims[_sk])sims[_sk].netSteer={x:m.x,z:m.z,s:!!m.s,t:performance.now()};}
   else if(m.t==="wachs"&&!mpHost){m.a.forEach(function(e9){
     for(var i9=0;i9<furn.length;i9++){var f9=furn[i9];
       if(f9.fid===e9.fid){f9.wachs=e9.w;
@@ -15359,7 +15394,37 @@ function partnerAct(k,silent,fromName){
 document.getElementById("piWink").onclick=function(){partnerAct("wink");};
 document.getElementById("piGift").onclick=function(){partnerAct("gift");};
 document.getElementById("piDance").onclick=function(){partnerAct("dance");};
-function meinSi(){return (MPs&&!mpHost)?1:0;}
+/* 👥 BIS ZU 4 SPIELER. Platz 0 ist der Host, die Gaeste sitzen auf 1..3 — die Nummer
+   ist zugleich der Index ihrer Figur in `sims`. Der Gast erfaehrt seinen Platz von der
+   Verbindungsschicht (MP.joinMehr -> MPs.platz). */
+var MAX_SP=4,MEIN_SI=1;
+function meinSi(){return (MPs&&!mpHost)?(MEIN_SI||1):0;}
+function spielerDa(i){return i===0||!!(LOBBY&&LOBBY.spieler&&LOBBY.spieler[i]);}
+function spielerZahl(){var n=0;for(var i=0;i<MAX_SP;i++)if(spielerDa(i))n++;return n;}
+/* Die Figuren aller ANDEREN Mitspieler (ohne geparkte Plaetze). Zu zweit bleibt es
+   dabei: Max und Mia sind immer da, auch wenn niemand die zweite Figur steuert. */
+function mitspielerSims(){var a=[],ich=meinSi();
+  for(var i=0;i<sims.length;i++){if(i===ich||!sims[i]||sims[i].weg)continue;if(i<2||spielerDa(i))a.push(sims[i]);}
+  return a;}
+function partnerSim(){var a=mitspielerSims(),ich=sims[meinSi()],b=null,bd=1e9;
+  for(var i=0;i<a.length;i++){var d=ich?Math.hypot(a[i].x-ich.x,a[i].z-ich.z):i;if(d<bd){bd=d;b=a[i];}}
+  return b;}
+/* Figuren fuer Platz 2 und 3 entstehen erst, wenn jemand dort sitzt; geht die Person,
+   wird die Figur geparkt (`weg`), nicht geloescht — die Indizes bleiben stabil. */
+var SIM_EXTRA=[{name:"Tom",skin:0xe8b888,hair:0x2a2a30,top:0x4aa86a,bottom:0x3a3a44,dress:false,longHair:false,glb:"th_mann.glb",h:1.48},
+               {name:"Lea",skin:0xffd0a8,hair:0xd8b060,top:0xe8a030,bottom:0x6a4a8a,dress:true,longHair:true,glb:"th_frau.glb",h:1.40}];
+function simExtra(i){
+  if(i<2||i>=MAX_SP)return sims[i]||null;
+  while(sims.length<=i){var n=sims.length,sd=SIM_EXTRA[(n-2)%SIM_EXTRA.length];
+    var ns={name:sd.name,mesh:mkBewohner(sd),x:cx(2+n*2),z:cz(GH-2),rot:0,
+      needs:{hunger:90,energie:90,spass:90,hygiene:90},
+      state:"idle",pose:"stand",path:[],target:null,useT:0,walkT:0,net:null,emoji:null,emoT:0,glb:null,mixer:null,walkAction:null,weg:true};
+    ns.mesh.position.set(ns.x,0,ns.z);ns.mesh.visible=false;sims.push(ns);
+    try{attachRealChar(ns,sd.glb,sd.h);}catch(e){}}
+  return sims[i];}
+function simPlatz(i,da){var s9=simExtra(i);if(!s9||i<2)return;
+  if(da&&s9.weg&&(!MPs||mpHost)){var h9=sims[0];s9.x=h9.x+(i===2?1.6:-1.6);s9.z=h9.z+1.2;s9.state="idle";s9.path=[];s9.target=null;}
+  s9.weg=!da;s9.mesh.visible=!!da;if(!da)s9.netSteer=null;}
 var EMOTES=[["😍","liebe"],["❤️","herz"],["👋","winken"],["😂","lachen"],["🎉","party"],["👍","daumen"],["😮","wow"],["🧡","danke"]];
 function doEmote(k){window._emoteCount=(window._emoteCount||0)+1;
   var si=meinSi(),s9=sims[si];if(!s9)return;
@@ -15698,7 +15763,7 @@ function updPartnerMark(dt,now){
   if(hideSpiel){if(partnerMark)partnerMark.visible=false;if(partnerDist)partnerDist.visible=false;return;} // Verstecken: kein Marker!
   if(!MPs){if(partnerMark)partnerMark.visible=false;if(partnerDist)partnerDist.visible=false;return;}
   var pm=ensurePartnerMark();
-  var partner=sims[mpHost?1:0]; // Host verfolgt Mia, Gast verfolgt Max
+  var partner=partnerSim(); // der naechste Mitspieler
   if(!partner||!partner.mesh){pm.visible=false;partnerDist.visible=false;return;}
   pm.visible=true;partnerDist.visible=true;
   var bob=Math.sin(now*0.004)*0.15;
@@ -16777,6 +16842,7 @@ function simGestenTakt(s,dt,now){
     if(f===1)g.von=null;}
 }
 function updSim(s,si,dt,now){
+  if(s.weg){s.mesh.visible=false;return;} /* geparkter Platz 3/4 */
   if((!MPs||mpHost)&&si===meinSi()&&!fahren&&s._oev===undefined&&document.getElementById("stadtPanel").style.display==="flex"){s._manualT=performance.now();return;}
   if(s._oev!==undefined){s.state="oev";s.pose="stand";}
   else if(MPs&&!mpHost){ // Gast
@@ -16819,7 +16885,7 @@ function updSim(s,si,dt,now){
       s.state="steer";s.pose="stand";s._manualT=performance.now(); /* 🕹️ merken: Spieler steuert */
       /* Beim Gast (si 1) zaehlt sein gemeldetes Sprint-Flag; nur wenn ein alter
          Client es nicht schickt, bleibt der alte Stick-Ausschlag als Ersatz. */
-      var _ns9=(si===1&&sims[1])?sims[1].netSteer:null;
+      var _ns9=(si>=1&&sims[si])?sims[si].netSteer:null;
       var sprint9=(si===0)?(shiftHeld||joyEdge)
                  :(_ns9&&_ns9.s!==undefined?_ns9.s:(Math.hypot(sv9.x,sv9.z)>0.92));
       steerMove(s,sv9,dt,sprint9);
@@ -16828,7 +16894,7 @@ function updSim(s,si,dt,now){
     var ehe=verheiratet?0.82:1;
     NEEDS.forEach(function(nd){s.needs[nd[0]]=100;}); /* 🎮 User: „einfach, ohne Survival — wie GTA" → Bedürfnisse abgeschaltet (immer voll); Sims leben ambient weiter */
     if(s.state==="dance"||s.state==="propose"){s.useT-=dt;if(s.useT<=0){s.state="idle";}}
-    if(s.state==="idle")simThink(s,si);
+    if(s.state==="idle"){if(si<2)simThink(s,si);} /* Gastfiguren 3/4 warten, statt allein durchs Haus zu ziehen */
     else if(s.state==="walk")simWalk(s,dt);
     else if(s.state==="use")simUse(s,dt);
     // Romantik-Ankunft
@@ -17486,11 +17552,11 @@ function updCoup(dt){
   var hud=document.getElementById("coupHud");
   if(COUP.phase===0){if(hud)hud.style.display="none";return;}
   var me=spielerPos(),z=coupZone(),fl=coupFluchtZone();
-  var partner=MPs?sims[1-meinSi()]:null;
+  var partner=MPs?partnerSim():null;
   COUP.t-=dt;
   if(COUP.phase===1){
     var ichDa=Math.hypot(me.x-z.x,me.z-z.z)<14;
-    var duDa=partner?Math.hypot(partner.x-z.x,partner.z-z.z)<14:false;
+    var duDa=partner?mitspielerSims().every(function(q){return Math.hypot(q.x-z.x,q.z-z.z)<14;}):false;
     if(!ichDa||!duDa){coupEnde("🏦 Abgebrochen — ihr müsst BEIDE an der Bank bleiben.",180);return;}
     if(COUP.t<=0){
       COUP.phase=2;COUP.t=60;
@@ -17504,7 +17570,7 @@ function updCoup(dt){
       beep(880,.15,"square",.06);}}
   else if(COUP.phase===2){
     var ichWeg=Math.hypot(me.x-fl.x,me.z-fl.z)<16;
-    var duWeg=partner?Math.hypot(partner.x-fl.x,partner.z-fl.z)<16:false;
+    var duWeg=partner?mitspielerSims().every(function(q){return Math.hypot(q.x-fl.x,q.z-fl.z)<16;}):false;
     if(ichWeg&&duWeg){
       /* 🩹 Schwarm-4: Auszahlung + Entwarnung nur beim Host (Geld erreicht den Gast via geld-Delta) */
       if(!MPs||mpHost){geld+=COUP.beute;geldSend();updHUD();
@@ -17518,6 +17584,166 @@ function updCoup(dt){
     hud.textContent=(COUP.phase===1?"🏦 Tresor knacken  ":"🚨 Flucht zum Parkplatz  ")
       +Math.max(0,Math.ceil(COUP.t))+" s"
       +(COUP.phase===2?"  ·  "+COUP.beute+" $":"");}}
+
+/* ===================== 🎯 KOOP-EINSAETZE (1 bis 4 Spieler) =====================
+   Vier kurze Einsaetze in der Naehe der Gruppe, zu Fuss machbar. Der Host rechnet
+   (Ziele, Zeit, Wertung, Geld), die Gaeste zeichnen nur, was er schickt ({t:"km"}).
+   Die Zahl der Ziele und Platten richtet sich nach der Spielerzahl.
+     sammeln    Kisten einsammeln, jeder hilft            (ab 1)
+     staffel    Kontrollpunkte der Reihe nach, abwechselnd (ab 1)
+     platten    alle Platten gleichzeitig besetzen         (ab 2)
+     ueberfall  Kasse + Wachposten halten, dann gemeinsam fliehen (ab 2) */
+var KM={an:false,id:null,ph:0,t:0,z:[],hold:0,beute:0,letzter:-1,runde:0,sendT:0,mesh:[],serie:0,flucht:null};
+var KM_DEFS=[
+ {id:"sammeln",name:"📦 Sammelrausch",min:1,text:"Kisten liegen rund um euch verstreut. Sammelt alle ein, bevor die Zeit abläuft. Mehr Spieler, mehr Kisten."},
+ {id:"staffel",name:"🏃 Staffellauf",min:1,text:"Kontrollpunkte der Reihe nach. Zu mehreren darf niemand zwei Punkte hintereinander nehmen."},
+ {id:"platten",name:"🟦 Auf Position",min:2,text:"Jeder stellt sich auf eine Platte. Erst wenn alle gleichzeitig stehen, zählt die Runde. Drei Runden."},
+ {id:"ueberfall",name:"🏪 Ladenüberfall",min:2,text:"Einer an die Kasse, die anderen stehen Schmiere. Danach alle zum Fluchtpunkt. Die Polizei sucht euch."}];
+function kmDef(id){for(var i=0;i<KM_DEFS.length;i++)if(KM_DEFS[i].id===id)return KM_DEFS[i];return null;}
+/* Wer spielt mit? Indizes der Figuren mit einem Menschen dahinter. */
+function kmSpieler(){var a=[0];if(MPs)for(var i=1;i<MAX_SP;i++)if(spielerDa(i)&&sims[i]&&!sims[i].weg)a.push(i);return a;}
+function kmPos(i){if(i===meinSi()&&(!MPs||mpHost))return spielerPos();var q=sims[i];return {x:q.x,z:q.z};}
+function kmMitte(){var a=kmSpieler(),x=0,z=0;a.forEach(function(i){var p=kmPos(i);x+=p.x;z+=p.z;});return {x:x/a.length,z:z/a.length};}
+function kmFrei(x,z){return x>WELT.x0+25&&x<WELT.x1-25&&z>WELT.z0+25&&z<WELT.z1-25&&!imBau(x,z)&&!inSolid(x,z)&&!(typeof imWasser==="function"&&imWasser(x,z));} /* imBau: auch das INNERE eines Gebaeudes zaehlt, inSolid kennt nur die Wand */
+/* Ein begehbarer Punkt im Ring rmin..rmax um (mx,mz), mit Abstand zu schon vergebenen Zielen. */
+function kmPunkt(mx,mz,rmin,rmax,meid,abst){
+  for(var v=0;v<120;v++){var w=Math.random()*6.283,r=rmin+Math.random()*(rmax-rmin)*(v<80?1:1.6),x=mx+Math.sin(w)*r,z=mz+Math.cos(w)*r;
+    if(!kmFrei(x,z)||!kmFrei(x+1.2,z)||!kmFrei(x-1.2,z)||!kmFrei(x,z+1.2)||!kmFrei(x,z-1.2))continue;
+    var ok=true;if(meid)for(var i=0;i<meid.length;i++)if(Math.hypot(meid[i].x-x,meid[i].z-z)<(abst||6)){ok=false;break;}
+    if(ok)return {x:x,z:z};}
+  return null;}
+function kmBelegt(){return RENNEN.an||DUELL.an||COUP.phase>0||!!hideSpiel||(typeof missionAn==="function"&&missionAn())||MINI_ERG.on||(typeof HETZE!=="undefined"&&HETZE.an)||(typeof RALLY!=="undefined"&&RALLY.an);}
+function kmStart(id){
+  var d=kmDef(id);if(!d)return false;
+  if(MPs&&!mpHost){netSend({t:"kmReq",id:id});hint("Anfrage an den Gastgeber …");return false;}
+  if(KM.an){hint("Es läuft schon ein Einsatz.");return false;}
+  if(kmBelegt()){hint("Erst das Laufende beenden, dann der Einsatz.");return false;}
+  var n=kmSpieler().length;if(n<d.min){hint("Dafür braucht ihr mindestens "+d.min+" Spieler.");return false;}
+  var m=kmMitte();KM.id=id;KM.ph=1;KM.z=[];KM.hold=0;KM.beute=0;KM.letzter=-1;KM.runde=1;KM.flucht=null;
+  if(id==="sammeln"){var zahl=5+2*n;for(var i=0;i<zahl;i++){var p=kmPunkt(m.x,m.z,12,58,KM.z,7);if(p)KM.z.push({x:p.x,z:p.z,ok:0});}
+    KM.t=70+KM.z.length*9;}
+  else if(id==="staffel"){var vor=m;for(var j=0;j<8;j++){var q=kmPunkt(vor.x,vor.z,16,32,KM.z,10);if(!q)break;KM.z.push({x:q.x,z:q.z,ok:0});vor=q;}
+    KM.t=40+KM.z.length*16;}
+  else if(id==="platten"){if(!kmPlatten(n)){KM.id=null;hint("Hier ist kein Platz für den Einsatz. Geht ein Stück weiter.");return false;}KM.t=75;}
+  else if(id==="ueberfall"){var L=kmLaden(m);var k9=kmPunkt(L.x,L.z,2,9,null,0);if(!k9){KM.id=null;hint("Kein Laden in Reichweite.");return false;}
+    KM.z.push({x:k9.x,z:k9.z,ok:0,art:"k"});
+    for(var w=1;w<n;w++){var wp=kmPunkt(k9.x,k9.z,9,17,KM.z,6);if(wp)KM.z.push({x:wp.x,z:wp.z,ok:0,art:"w"});}
+    if(KM.z.length<n){KM.id=null;hint("Zu eng für Wachposten. Sucht einen anderen Platz.");return false;}
+    KM.t=120;}
+  if(KM.z.length<(id==="platten"||id==="ueberfall"?n:3)){KM.id=null;hint("Hier ist kein Platz für den Einsatz. Geht ein Stück weiter.");return false;}
+  KM.an=true;KM.sendT=0;kmAnAlle();kmZielGps();
+  hint(d.name+" läuft. "+(id==="ueberfall"?"Einer zur Kasse, die anderen auf die Wachposten.":id==="platten"?"Jeder auf eine Platte.":"Los!"));beep(660,.12,"triangle",.05);
+  return true;}
+function kmPlatten(n){var m=kmMitte(),c=kmPunkt(m.x,m.z,18,46,null,0);if(!c)return false;var neu=[];
+  for(var i=0;i<n;i++){var p=kmPunkt(c.x,c.z,3,11,neu,5);if(!p)return false;neu.push({x:p.x,z:p.z,ok:0});}
+  KM.z=neu;KM.hold=0;return true;}
+/* Der naechste Laden laut Karte; ohne Treffer der Platz, an dem die Gruppe steht. */
+function kmLaden(m){var best=null,bd=1e9;
+  if(typeof WORLD_POIS!=="undefined")WORLD_POIS.forEach(function(P){if(!/Kiosk|Laden|Markt|Shop|Bäckerei|Cafe|Café|Boutique|Supermarkt/i.test(String(P[3])))return;
+    var d=Math.hypot(P[0]-m.x,P[1]-m.z);if(d<bd){bd=d;best={x:P[0],z:P[1],name:P[3]};}});
+  return (best&&bd<260)?best:{x:m.x,z:m.z,name:"Laden"};}
+/* Ordnet jedem Ziel hoechstens EINEN Spieler zu (wer am naechsten steht) und liefert die Zahl besetzter Ziele. */
+function kmBesetzt(r){var sp=kmSpieler(),frei=sp.slice(),n=0;
+  KM.z.forEach(function(zl){zl.ok=0;var bi=-1,bd=r;for(var i=0;i<frei.length;i++){var p=kmPos(frei[i]),d=Math.hypot(p.x-zl.x,p.z-zl.z);if(d<bd){bd=d;bi=i;}}
+    if(bi>=0){zl.ok=1;frei.splice(bi,1);n++;}});
+  return n;}
+function kmStand(){return {t:"km",an:KM.an?1:0,id:KM.id,ph:KM.ph,ti:Math.round(KM.t*10)/10,h:Math.round(KM.hold*10)/10,b:KM.beute,r:KM.runde,l:KM.letzter,
+  z:KM.z.map(function(q){return [Math.round(q.x*10)/10,Math.round(q.z*10)/10,q.ok,q.art||""];})};}
+function kmAnAlle(){if(MPs&&mpHost)netSend(kmStand());}
+function kmNetz(m){if(mpHost)return;var war=KM.an,warPh=KM.ph,warId=KM.id;
+  KM.an=!!m.an;KM.id=m.id;KM.ph=m.ph;KM.t=m.ti;KM.hold=m.h;KM.beute=m.b;KM.runde=m.r;KM.letzter=m.l;
+  KM.z=(m.z||[]).map(function(q){return {x:q[0],z:q[1],ok:q[2],art:q[3]};});
+  if(KM.an&&(!war||warPh!==KM.ph||warId!==KM.id))kmZielGps();}
+function kmZielGps(){try{var me=spielerPos(),b=null,bd=1e9;KM.z.forEach(function(q){if(q.ok&&KM.id!=="platten"&&KM.id!=="ueberfall")return;var d=Math.hypot(q.x-me.x,q.z-me.z);if(d<bd){bd=d;b=q;}});
+  if(b&&bd>25&&typeof gpsSetz==="function")gpsSetz(b.x,b.z);}catch(e){}}
+function kmEnde(ok,txt,lohn){
+  if(MPs&&!mpHost)return;
+  var bonus=0;if(ok){KM.serie=Math.min(5,(KM.serie||0)+1);bonus=Math.round(lohn*0.1*(KM.serie-1));stats.koopEinsaetze=(stats.koopEinsaetze||0)+1;}else KM.serie=0;
+  var summe=(lohn||0)+bonus;KM.lohn=summe;if(summe>0){geld+=summe;geldSend();updHUD();}
+  var voll=txt+(summe>0?" +"+summe+" $":"")+(bonus>0?" (Serie ×"+KM.serie+": +"+bonus+" $)":"");
+  KM.an=false;KM.id=null;KM.z=[];KM.ph=0;
+  if(MPs)netSend({t:"kmEnde",ok:ok?1:0,x:voll});kmAnAlle();kmEndeZeigen(ok,voll);try{saveGame();}catch(e){}}
+function kmEndeZeigen(ok,txt){hint(txt);beep(ok?880:200,.18,ok?"triangle":"sawtooth",.06);if(ok){try{var p=spielerPos();hearts(p.x,p.z);}catch(e){}}}
+function kmAbbruch(){if(!KM.an)return;if(MPs&&!mpHost){netSend({t:"kmReq",id:"stopp"});return;}kmEnde(false,"Einsatz abgebrochen.",0);}
+function kmSpielerWeg(k){if(!KM.an||(MPs&&!mpHost))return;var n=kmSpieler().length,d=kmDef(KM.id);
+  if(d&&n<d.min){kmEnde(false,"Einsatz beendet: zu wenige Spieler.",0);return;}
+  if(KM.id==="platten"||(KM.id==="ueberfall"&&KM.ph===1)){while(KM.z.length>n)KM.z.pop();KM.hold=0;}
+  kmAnAlle();}
+function kmTakt(dt){
+  var hud=document.getElementById("kmHud"),btn=document.getElementById("kmBtn");
+  if(btn)btn.style.display=(running&&!buildMode&&!fahren&&!KM.an)?"block":"none";
+  kmZeichnen(dt);
+  if(!KM.an){if(hud&&hud.style.display!=="none")hud.style.display="none";return;}
+  if(!MPs||mpHost){
+    KM.t-=dt;var sp=kmSpieler(),vorher=JSON.stringify(KM.z.map(function(q){return q.ok;}))+KM.ph+"|"+KM.runde;
+    if(KM.id==="sammeln"){
+      KM.z.forEach(function(q){if(q.ok)return;for(var i=0;i<sp.length;i++){var p=kmPos(sp[i]);if(Math.hypot(p.x-q.x,p.z-q.z)<2.4){q.ok=1;beep(990,.06,"sine",.04);break;}}});
+      var da=KM.z.filter(function(q){return q.ok;}).length;
+      if(da===KM.z.length){kmEnde(true,"📦 Alle "+da+" Kisten eingesammelt.",110*da);return;}
+      if(KM.t<=0){kmEnde(false,"⏱️ Zeit um: "+da+" von "+KM.z.length+" Kisten.",30*da);return;}}
+    else if(KM.id==="staffel"){
+      var idx=-1;for(var a=0;a<KM.z.length;a++)if(!KM.z[a].ok){idx=a;break;}
+      if(idx>=0){var q2=KM.z[idx];for(var b=0;b<sp.length;b++){if(sp.length>1&&sp[b]===KM.letzter)continue;var p2=kmPos(sp[b]);
+        if(Math.hypot(p2.x-q2.x,p2.z-q2.z)<2.4){q2.ok=1;KM.letzter=sp[b];beep(990,.06,"sine",.04);break;}}}
+      var fertig=KM.z.filter(function(q){return q.ok;}).length;
+      if(fertig===KM.z.length){kmEnde(true,"🏃 Staffel geschafft, "+Math.ceil(KM.t)+" s übrig.",140*fertig+Math.round(Math.max(0,KM.t))*4);return;}
+      if(KM.t<=0){kmEnde(false,"⏱️ Zeit um: "+fertig+" von "+KM.z.length+" Punkten.",25*fertig);return;}}
+    else if(KM.id==="platten"){
+      var bes=kmBesetzt(1.9);
+      if(bes===KM.z.length&&bes>=2){KM.hold+=dt;if(KM.hold>=2.5){
+        if(KM.runde>=3){kmEnde(true,"🟦 Drei Runden gehalten. Sauber abgestimmt.",260*3+90*sp.length);return;}
+        KM.runde++;if(!kmPlatten(sp.length)){kmEnde(true,"🟦 Geschafft.",260*KM.runde);return;}KM.t=75;beep(880,.1,"triangle",.05);hint("Runde "+KM.runde+" von 3: neue Platten.");kmZielGps();}}
+      else KM.hold=0;
+      if(KM.t<=0){kmEnde(false,"⏱️ Zeit um in Runde "+KM.runde+".",120*(KM.runde-1));return;}}
+    else if(KM.id==="ueberfall"){
+      if(KM.ph===1){var b2=kmBesetzt(2.2);
+        if(b2===KM.z.length){KM.hold+=dt;if(KM.hold>=8){
+          KM.ph=2;KM.hold=0;KM.beute=500+260*sp.length+Math.floor(Math.random()*300);
+          var k0=KM.z[0],fp=kmPunkt(k0.x,k0.z,55,85,null,0)||kmPunkt(k0.x,k0.z,30,55,null,0)||{x:k0.x+20,z:k0.z};
+          KM.z=[{x:fp.x,z:fp.z,ok:0,art:"f"}];KM.t=95;
+          try{setWanted(Math.max(wanted||0,2));if(MPs)netSend({t:"wanted",w:wanted});}catch(e){}
+          hint("🚨 Alarm! Beute "+KM.beute+" $. Alle zum Fluchtpunkt.");beep(880,.15,"square",.06);kmZielGps();}}
+        else KM.hold=0;
+        if(KM.t<=0){kmEnde(false,"🏪 Zu lange gezögert. Der Laden hat zugemacht.",0);return;}}
+      else{var fz=KM.z[0],alle=sp.every(function(i){var p=kmPos(i);return Math.hypot(p.x-fz.x,p.z-fz.z)<7;});
+        fz.ok=sp.some(function(i){var p=kmPos(i);return Math.hypot(p.x-fz.x,p.z-fz.z)<7;})?1:0;
+        if(alle){try{setWanted(0);if(MPs)netSend({t:"wanted",w:0});}catch(e){}stats.ueberfaelle=(stats.ueberfaelle||0)+1;kmEnde(true,"🏪✅ Entkommen. Die Beute wird geteilt.",KM.beute);return;}
+        if(KM.t<=0){kmEnde(false,"🚔 Zu langsam. Die Beute ist weg.",0);return;}}}
+    KM.sendT-=dt;var jetzt=JSON.stringify(KM.z.map(function(q){return q.ok;}))+KM.ph+"|"+KM.runde;
+    if(MPs&&mpHost&&(jetzt!==vorher||KM.sendT<=0)){KM.sendT=0.5;kmAnAlle();}}
+  if(hud){hud.style.display="block";var d=kmDef(KM.id),tx=(d?d.name:"")+"  "+Math.max(0,Math.ceil(KM.t))+" s  ·  ";
+    if(KM.id==="sammeln")tx+=KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" Kisten";
+    else if(KM.id==="staffel")tx+=KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" Punkte"+((KM.letzter===meinSi()&&kmSpieler().length>1)?"  ·  jemand anderes ist dran":"");
+    else if(KM.id==="platten")tx+="Runde "+KM.runde+" / 3  ·  "+KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" besetzt"+(KM.hold>0?"  ·  halten "+(2.5-KM.hold).toFixed(1)+" s":"");
+    else if(KM.id==="ueberfall")tx+=(KM.ph===1?(KM.z.filter(function(q){return q.ok;}).length+" / "+KM.z.length+" Posten"+(KM.hold>0?"  ·  Kasse "+Math.ceil(8-KM.hold)+" s":"")):("Flucht  ·  "+KM.beute+" $"));
+    if(hud.textContent!==tx)hud.textContent=tx;}}
+/* Ziele in der Welt: flacher Ring + hohe Lichtsaeule, damit man sie von weitem sieht. */
+function kmZeichnen(dt){
+  var n=KM.an?KM.z.length:0;KM._puls=(KM._puls||0)+dt*3;
+  while(KM.mesh.length<n){var g=new THREE.Group();
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(1.5,0.14,8,28),new THREE.MeshBasicMaterial({color:0xffd23a}));ring.rotation.x=Math.PI/2;ring.position.y=0.12;g.add(ring);
+    var saeule=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,16,10,1,true),new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:0.22,depthWrite:false,side:THREE.DoubleSide}));saeule.position.y=8;g.add(saeule);
+    g.userData={ring:ring,saeule:saeule};scene.add(g);KM.mesh.push(g);}
+  for(var i=0;i<KM.mesh.length;i++){var m=KM.mesh[i];if(i>=n){m.visible=false;continue;}var q=KM.z[i];
+    var naechste=(KM.id==="staffel")?(function(){for(var a=0;a<KM.z.length;a++)if(!KM.z[a].ok)return a;return -1;})():-1;
+    var weg=(KM.id==="sammeln"||KM.id==="staffel")&&q.ok,matt=(KM.id==="staffel"&&i!==naechste&&!q.ok);
+    m.visible=!weg;if(weg)continue;m.position.set(q.x,0,q.z);
+    var farbe=q.art==="f"?0x3ad0ff:(q.art==="k"?0xff5a4a:(q.ok?0x4ade80:0xffd23a));
+    m.userData.ring.material.color.setHex(farbe);m.userData.saeule.material.color.setHex(farbe);
+    m.userData.saeule.material.opacity=matt?0.06:0.22;m.userData.saeule.visible=!matt||true;
+    var sc=(q.art==="f"?4.2:1)*(1+Math.sin(KM._puls+i)*0.06);m.userData.ring.scale.set(sc,sc,1);}}
+function kmMenue(){
+  var alt=document.getElementById("kmMenue");if(alt){alt.remove();return;}
+  var n=kmSpieler().length,gast=MPs&&!mpHost,w=document.createElement("div");w.id="kmMenue";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","Koop-Einsätze");
+  var k=document.createElement("div");k.className="karte";
+  k.innerHTML="<h2>🎯 Koop-Einsätze</h2><p>"+(MPs?("Ihr seid zu "+["","eins","zweit","dritt","viert"][Math.min(4,n)]+". "):"Du spielst allein. Zwei Einsätze gehen auch so, für die anderen braucht es Mitspieler. ")+(gast?"Der Gastgeber startet. Dein Tipp geht als Anfrage an ihn.":"Die Ziele entstehen in eurer Nähe.")+(KM.serie>1?" Serie: ×"+KM.serie+".":"")+"</p>";
+  KM_DEFS.forEach(function(d){var b=document.createElement("button");b.className="einsatz";b.type="button";b.dataset.km=d.id;
+    b.innerHTML="<b>"+d.name+(d.min>1?"  (ab "+d.min+" Spielern)":"")+"</b><span>"+d.text+"</span>";
+    if(n<d.min)b.disabled=true;
+    b.onclick=function(){w.remove();kmStart(d.id);};k.appendChild(b);});
+  var z=document.createElement("button");z.className="zu";z.type="button";z.textContent="Schliessen";z.onclick=function(){w.remove();};k.appendChild(z);
+  w.appendChild(k);w.addEventListener("click",function(e){if(e.target===w)w.remove();});document.body.appendChild(w);}
+(function(){var b=document.getElementById("kmBtn");if(b)b.onclick=kmMenue;var h=document.getElementById("kmHud");if(h)h.onclick=function(){if(KM.an&&confirm("Einsatz abbrechen?"))kmAbbruch();};})();
 function egoToggle(){
   egoMode=!egoMode;
   var _me=sims[meinSi()]||sims[0];
@@ -17572,9 +17798,9 @@ function steerVec(si){
      Schueben statt zu gehen. Der Gast rechnet seine eigene Figur jetzt SOFORT
      mit (Vorhersage) und wird in updSim() sanft auf die Wahrheit des Hosts
      zurueckgezogen. Der Host bleibt die Instanz, die entscheidet. */
-  if(MPs&&!mpHost)return (si===1&&!fahren&&steerActive())?{x:steer.x,z:steer.z}:null;
+  if(MPs&&!mpHost)return (si===meinSi()&&!fahren&&steerActive())?{x:steer.x,z:steer.z}:null;
   if(si===0&&steerActive())return {x:steer.x,z:steer.z};
-  if(MPs&&mpHost&&si===1){var ns=sims[1]&&sims[1].netSteer;
+  if(MPs&&mpHost&&si>=1){var ns=sims[si]&&sims[si].netSteer;
     if(ns&&performance.now()-ns.t<700&&(Math.abs(ns.x)>0.12||Math.abs(ns.z)>0.12))return {x:ns.x,z:ns.z};}
   return null;}
 /* 🧱 WELT-KOLLISION (User: "wände sollten nicht durchlaufen können"): Rechteck-Ringe pro Gebaeude.
@@ -17827,7 +18053,7 @@ function updMinimap(dt){
   // Polizei
   c.fillStyle="#ff3020";for(var q=0;q<polizei.length;q++){var s3=S(polizei[q].mesh.position.x,polizei[q].mesh.position.z);c.beginPath();c.arc(s3[0],s3[1],2.6,0,6.283);c.fill();}
   // Koop-Partner
-  if(MPs&&!hideSpiel){var pa=sims[1-meinSi()];if(pa){var s4=S(pa.x,pa.z);c.fillStyle="#3ad0ff";c.beginPath();c.arc(s4[0],s4[1],3,0,6.283);c.fill();c.strokeStyle="#fff";c.lineWidth=1.2;c.stroke();}}
+  if(MPs&&!hideSpiel){mitspielerSims().forEach(function(pa){var s4=S(pa.x,pa.z);c.fillStyle="#3ad0ff";c.beginPath();c.arc(s4[0],s4[1],3,0,6.283);c.fill();c.strokeStyle="#fff";c.lineWidth=1.2;c.stroke();});}
   c.restore();
   // Spieler-Pfeil in der Mitte (Blickrichtung)
   c.save();c.translate(Cc,Cc);c.rotate(Math.atan2(Math.cos(head),Math.sin(head))+Math.PI/2);
@@ -17963,8 +18189,8 @@ function drawBigMap(){
     c.font="900 12px system-ui";c.fillStyle="#fff";c.strokeStyle="rgba(0,0,0,.6)";c.lineWidth=3;
     c.strokeText("DU",mp[0],mp[1]-15);c.fillText("DU",mp[0],mp[1]-15);}
   // Koop-Partner
-  if(MPs){var pa=sims[1-meinSi()];if(pa){var pp=S(pa.x,pa.z);
-    c.beginPath();c.arc(pp[0],pp[1],6,0,6.283);c.fillStyle="#3ad0ff";c.fill();c.strokeStyle="#fff";c.lineWidth=2;c.stroke();}}
+  if(MPs){mitspielerSims().forEach(function(pa){var pp=S(pa.x,pa.z);
+    c.beginPath();c.arc(pp[0],pp[1],6,0,6.283);c.fillStyle="#3ad0ff";c.fill();c.strokeStyle="#fff";c.lineWidth=2;c.stroke();});}
   // 🎯 Missions-Marker (gelb wie in GTA) — Tipp in der Naehe rastet ein und setzt das GPS
   var mz=missZiele();
   for(var mi=0;mi<mz.length;mi++){var mq=S(mz[mi].x,mz[mi].z);
@@ -18628,7 +18854,7 @@ function oevAussteigen(si,still,stop){
   if(!still)netSend({t:"stadtOev",on:0,stop:OEV.stops.indexOf(st)});return true;
 }
 function oevLoesen(si){var s=sims[si];if(!s||s._oev===undefined)return;delete s._oev;s.mesh.visible=true;s.state="idle";s._manualT=performance.now();if(si===meinSi()){OEV.ride=null;document.body.classList.remove("stadt-oev");document.getElementById("oevHud").style.display="none";window._camHebung=0;}}
-function oevNet(m){if(!OEV.ready)return;var si=mpHost?1:0;if(m.on===1&&Number.isInteger(m.line)&&m.line>=0&&m.line<OEV.lines.length)oevEinsteigen(m.line,si,true);else if(m.on===0&&Number.isInteger(m.stop))oevAussteigen(si,true,m.stop);}
+function oevNet(m){if(!OEV.ready)return;var si=m._von|0;if(mpHost&&!si)si=1;if(!sims[si])return;if(m.on===1&&Number.isInteger(m.line)&&m.line>=0&&m.line<OEV.lines.length)oevEinsteigen(m.line,si,true);else if(m.on===0&&Number.isInteger(m.stop))oevAussteigen(si,true,m.stop);}
 function stadtMenue(art){
   if(art==="leben"){lebenMenue();return;}
   stadtPedaleLos();
@@ -18695,12 +18921,15 @@ function rennenAufbau(k,kl,slot){
    des anderen ist ein Geisterauto (nicht fest, man fährt durch): es zählt die Zeit. Sieger = kleinere
    Zeit inkl. Streckenstrafe. */
 var DUELL={an:false,frei:false,ghost:null,geg:null,mein:null,sein:null,weg:false,wartet:0,einl:null,lt:0,cg:null};
-function duellPartner(){return (LOBBY&&LOBBY.spieler&&LOBBY.spieler[1-meinSi()])||(sims[1-meinSi()]&&sims[1-meinSi()].name)||"Mitspieler";}
+function duellPartner(){var i=mpHost?(DUELL.wer||(MPs&&MPs.gaeste&&MPs.gaeste()[0])||1):0;return (LOBBY&&LOBBY.spieler&&LOBBY.spieler[i])||(sims[i]&&sims[i].name)||"Mitspieler";}
+/* Zu dritt/viert: die Einladung geht an alle Gaeste, wer zuerst zusagt, faehrt (DUELL.wer).
+   Danach spricht der Host nur noch mit dieser Person. */
+function duellSend(o,schnell){if(mpHost&&MPs&&MPs.sendAn&&DUELL.wer){if(schnell)MPs.sendFastAn(DUELL.wer,o);else MPs.sendAn(DUELL.wer,o);}else if(schnell)netFast(o);else netSend(o);}
 function duellEinladen(){
   if(!MPs||!mpHost){hint("Das Duell startet der Gastgeber.");return;}
   if(missionAn()){hint("Beende zuerst deinen Stadtauftrag.");return;}
   document.getElementById("stadtPanel").style.display="none";
-  netSend({t:"duell",s:"einl",n:myName,k:KURSE[RWAHL.k].id,c:KLASSEN[RWAHL.c].id});hint("Einladung geschickt. Warte auf "+duellPartner()+" …");
+  DUELL.wer=0;netSend({t:"duell",s:"einl",n:myName,k:KURSE[RWAHL.k].id,c:KLASSEN[RWAHL.c].id});hint("Einladung geschickt. Warte auf "+duellPartner()+" …");
   DUELL.einl="host";clearTimeout(DUELL._et);DUELL._et=setTimeout(function(){if(DUELL.einl==="host"){DUELL.einl=null;hint("Keine Antwort. Duell abgesagt.");}},30000);
 }
 function duellKarte(n,k,kl){
@@ -18717,12 +18946,15 @@ function duellKarte(n,k,kl){
   clearTimeout(DUELL._et);DUELL._et=setTimeout(function(){var x=document.getElementById("duellKarte");if(x){x.remove();DUELL.einl=null;}},30000);
 }
 function duellNet(m){
+  if(mpHost&&m._von&&DUELL.wer&&m._von!==DUELL.wer)return; /* nicht der Duellgegner */
+  if(m.s==="vergeben"&&!mpHost){var _vk=document.getElementById("duellKarte");if(_vk)_vk.remove();DUELL.einl=null;return;}
   if(m.s==="einl"&&MPs&&!mpHost){
     if(RENNEN.an||DUELL.an||MINI_ERG.on||missionAn()||(OEV&&OEV.ride)){netSend({t:"duell",s:"nein",b:1});return;}
     DUELL.einl="gast";duellKarte(m.n||"Mitspieler",kursNach(m.k),klasseNach(m.c));}
   else if(m.s==="ja"&&mpHost&&DUELL.einl==="host"){DUELL.einl=null;clearTimeout(DUELL._et);
     var ch=KLASSEN[RWAHL.c].id,cg=klasseNach(m.c).id,kid=KURSE[RWAHL.k].id;
-    netSend({t:"duell",s:"los",k:kid,ch:ch,cg:cg});duellLos(0,kid,ch,cg);}
+    DUELL.wer=m._von|0||1;if(MPs.sendAusser)MPs.sendAusser(DUELL.wer,{t:"duell",s:"vergeben"});
+    duellSend({t:"duell",s:"los",k:kid,ch:ch,cg:cg});var _dw=DUELL.wer;duellLos(0,kid,ch,cg);DUELL.wer=_dw;}
   else if(m.s==="nein"&&mpHost){DUELL.einl=null;clearTimeout(DUELL._et);hint(m.b?duellPartner()+" ist gerade beschäftigt.":duellPartner()+" möchte gerade nicht.");}
   else if(m.s==="los"&&MPs&&!mpHost){var x=document.getElementById("duellKarte");if(x)x.remove();DUELL.einl=null;duellLos(1,m.k,m.cg,m.ch);}
   else if(m.s==="ziel"){DUELL.sein=m.z;duellPruefen();}
@@ -18756,12 +18988,12 @@ function duellTakt(dt){
   if(DUELL.wartet>0){DUELL.wartet-=dt;if(DUELL.wartet<=0){DUELL.weg=true;duellPruefen();}}
   if(!DUELL.an||!fahren||!MPs)return;
   DUELL.lt-=dt;if(DUELL.lt>0)return;DUELL.lt=0.1;
-  var p=spielerPos();netFast({t:"dz",x:p.x,z:p.z,r:carRot,sc:RENNEN.schritte});
+  var p=spielerPos();duellSend({t:"dz",x:p.x,z:p.z,r:carRot,sc:RENNEN.schritte},true);
 }
 function duellEnde(fertig){
   /* Aufruf aus rennenEnde: RENNEN.an ist hier schon false. */
-  if(!fertig){netSend({t:"duell",s:"abbr"});DUELL.an=false;DUELL.wartet=0;if(DUELL.ghost)DUELL.ghost.mesh.visible=false;return;}
-  DUELL.an=false;DUELL.mein=RENNEN.t+RENNEN.strafe;netSend({t:"duell",s:"ziel",z:DUELL.mein});
+  if(!fertig){duellSend({t:"duell",s:"abbr"});DUELL.an=false;DUELL.wartet=0;if(DUELL.ghost)DUELL.ghost.mesh.visible=false;return;}
+  DUELL.an=false;DUELL.mein=RENNEN.t+RENNEN.strafe;duellSend({t:"duell",s:"ziel",z:DUELL.mein});
   DUELL.wartet=DUELL.sein==null&&!DUELL.weg?25:0;duellPruefen();
 }
 function duellPruefen(){
@@ -20325,11 +20557,12 @@ document.getElementById("mpBackBtn").onclick=function(){
      ▶ Starten        -> nur der Host; erst dann laeuft das Spiel los. */
 var LOBBY={spieler:[],gestartet:false};
 function lobbyNamenUpd(){
-  if(MPs&&mpHost)MPs.info={n:LOBBY.spieler[0]||myName,p:LOBBY.spieler.length||1};
+  if(MPs&&mpHost)MPs.info={n:LOBBY.spieler[0]||myName,p:spielerZahl()};
   var el=document.getElementById("mpSpieler");if(!el)return;
   if(!LOBBY.spieler.length){el.innerHTML="";return;}
-  el.innerHTML="<div style='font-weight:800;color:#2a6ab0;margin-bottom:4px'>👥 Im Raum:</div>"+
+  el.innerHTML="<div style='font-weight:800;color:#2a6ab0;margin-bottom:4px'>👥 Im Raum ("+LOBBY.spieler.filter(Boolean).length+" von "+MAX_SP+"):</div>"+
     LOBBY.spieler.map(function(n,i){
+      if(!n)return "";
       return "<div style='padding:5px 10px;background:#fff8ec;border:2px solid #f0c8a0;border-radius:14px;margin-bottom:5px'>"+
              (i===0?"👑 ":"🙋 ")+String(n).replace(/[<>&]/g,"")+"</div>";}).join("");}
 function lobbyStartKnopf(an){
@@ -20365,7 +20598,7 @@ function raumEroeffnen(belegt){
   myName=(document.getElementById("mpName").value.trim()||"Host").slice(0,12);
   LOBBY.spieler=[myName];LOBBY.gestartet=false;
   try{var cs=localStorage.getItem("th_save_coop");if(cs)loadSnapshot(JSON.parse(cs));}catch(e){}
-  MPs=MP.hostPublic("traumhaus",belegt);mpHost=true;window._roomCode=MPs.code;
+  MPs=MP.mehrHost(MP.hostPublic("traumhaus",belegt),"traumhaus",MAX_SP);mpHost=true;window._roomCode=MPs.code;
   MPs.info={n:myName,p:1};   /* Rauminfo fuer den Raum-Browser */
   lobbyAnzeigen(MPs.code);
   MPs.onMessage(onNetMsg);
@@ -20378,7 +20611,8 @@ function lobbyAnzeigen(code){
   document.getElementById("mpCodeShow").textContent=code;
   lobbyNamenUpd();}
 function hostStatus(st){
-  var txt={waiting:"Warte auf Mitspieler …",connected:"Verbunden!",lost:"Verbindung verloren — versuche Reconnect …",closed:"Verbindung beendet"}[st];
+  if(st==="waiting"&&running&&LOBBY.spieler.filter(Boolean).length<=1){document.getElementById("netBadge").style.background="rgba(190,150,60,.9)";}
+  var txt={waiting:"Warte auf Mitspieler … (bis zu "+MAX_SP+" Spieler)",connected:"Verbunden!",lost:"Verbindung verloren — versuche Reconnect …",closed:"Verbindung beendet"}[st];
   if(st==="suche")txt="Suche Vermittlungs-Server "+(MPs._serverNr||1)+"/"+(MPs._serverAnzahl||1)+" …";
   document.getElementById("mpStatus").textContent=txt||st;
   if(st==="waiting"){document.getElementById("mpCodeShow").textContent=MPs.code;window._roomCode=MPs.code;}
@@ -20390,12 +20624,12 @@ function hostStatus(st){
 function beitreten(code){
   myName=(document.getElementById("mpName").value.trim()||"Gast").slice(0,12);
   LOBBY.spieler=[];LOBBY.gestartet=false;
-  MPs=MP.join("traumhaus",code);mpHost=false;window._roomCode=code;
+  MPs=MP.joinMehr("traumhaus",code,MAX_SP);mpHost=false;MEIN_SI=1;window._roomCode=code;
   lobbyAnzeigen(code);
   document.getElementById("mpStatus").textContent="Verbinde …";
   MPs.onMessage(onNetMsg);
   MPs.onStatus(function(st){
-    if(st==="connected"){document.getElementById("mpStatus").textContent="Verbunden — warte auf Start durch den Host …";netSend({t:"hallo",n:myName});}
+    if(st==="connected"){MEIN_SI=Math.max(1,Math.min(MAX_SP-1,MPs.platz|0||1));simExtra(MEIN_SI);document.getElementById("mpStatus").textContent="Verbunden — warte auf Start durch den Host …";netSend({t:"hallo",n:myName});}
     if(st==="lost")document.getElementById("mpStatus").textContent="Verbindung verloren — Reconnect …";
     if(st==="closed"){document.getElementById("mpStatus").textContent="Verbindung beendet";document.getElementById("mpBackBtn").style.display="inline-block";
       /* 🩹 Schwarm-4: Host weg MITTEN im Spiel — die Meldung oben liegt im versteckten #start,
@@ -20409,7 +20643,7 @@ document.getElementById("hostBtn").onclick=function(){
   myName=(document.getElementById("mpName").value.trim()||"Host").slice(0,12);
   LOBBY.spieler=[myName];LOBBY.gestartet=false;
   try{var cs=localStorage.getItem("th_save_coop");if(cs)loadSnapshot(JSON.parse(cs));}catch(e){} /* 🩹 Schwarm-P1: gemeinsames Haus überlebt jetzt einen Host-Reload */
-  MPs=MP.host("traumhaus");mpHost=true;window._roomCode=MPs.code;
+  MPs=MP.mehrHost(MP.host("traumhaus"),"traumhaus",MAX_SP);mpHost=true;window._roomCode=MPs.code;
   MPs.info={n:myName,p:1};
   lobbyAnzeigen(MPs.code);
   MPs.onMessage(onNetMsg);
@@ -20792,7 +21026,7 @@ function loop(now){
     if(Math.abs(camRT-camR)>0.02){camR+=(camRT-camR)*Math.min(1,dt*8);
       if(Math.abs(camRT-camR)<=0.02)camR=camRT;updCam();}
     updEigenRing(dt);updFollow(dt);updVerdecker();updMinimap(dt);updLampPool(dt);updCoaster(dt,now);coasterBtnUpd();
-    updFahrt(dt);updSeilbahn(dt);fahrtBtnUpd();npcBtnUpd();updCoup(dt);coupBtnUpd();tragBtnUpd();
+    updFahrt(dt);updSeilbahn(dt);fahrtBtnUpd();npcBtnUpd();updCoup(dt);coupBtnUpd();kmTakt(dt);tragBtnUpd();
     stadtTakt(dt,now);missionTakt(dt);
     sims.forEach(function(s,si){updSim(s,si,dt,now);});
     for(var ki=0;ki<kinder.length;ki++)updKind(kinder[ki],dt,now);
@@ -20841,7 +21075,7 @@ function loop(now){
       window._thHbT=(window._thHbT||0)-dt; /* 🩹 Schwarm-P1: Keepalive alle 2s — der 6s-Watchdog in mp.js trennte idle Gäste */
       if(window._thHbT<=0){window._thHbT=2;netSend({t:"hb"});}}
     simTick+=dt;if(simTick>0.35){simTick=0;updHUD();if(!MPs||mpHost){checkAch();checkQuest();checkTeamQ();missCheck();rangPruef();orteCheck();}
-      if(MPs&&mpHost)netFast({t:"sims",ca:(fahren&&driveCar&&!DUELL.an?{x:driveCar.mesh.position.x,z:driveCar.mesh.position.z,r:carRot,vi:verkehr.indexOf(driveCar)}:null),a:sims.map(function(s){return {x:s.x,z:s.z,r:s.rot,p:s.pose,nd:s.needs,v:s.mesh.visible};}),k:kinder.map(function(k){return {x:k.x,z:k.z,r:k.rot,b:k.baby,n:k.name};}),np:npcs.map(function(n){return {t:n.typ,x:n.x,z:n.z,r:n.rot};})});
+      if(MPs&&mpHost)netFast({t:"sims",ca:(fahren&&driveCar&&!DUELL.an?{x:driveCar.mesh.position.x,z:driveCar.mesh.position.z,r:carRot,vi:verkehr.indexOf(driveCar)}:null),a:sims.map(function(s){return {x:s.x,z:s.z,r:s.rot,p:s.pose,nd:s.needs,v:s.mesh.visible,w:s.weg?1:0};}),k:kinder.map(function(k){return {x:k.x,z:k.z,r:k.rot,b:k.baby,n:k.name};}),np:npcs.map(function(n){return {t:n.typ,x:n.x,z:n.z,r:n.rot};})});
       if(MPs&&mpHost){netTick++;if(netTick%8===0){netSend({t:"uhr",u:uhrzeit,d:tag});
         netSend({t:"love",v:liebe,ve:verlobt,he:verheiratet,sk:skills,ar:arbeiten,st:stats,ac:achDone});
         var wa9=furn.filter(function(f9){return f9.grow||f9.beet;}).map(function(f9){return {fid:f9.fid,w:f9.wachs||0};});

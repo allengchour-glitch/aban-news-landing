@@ -143,7 +143,13 @@
       S._setStatus("closed");
       try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {}
     }
-    function recv(d) { lastRecv = Date.now(); if (d && d.t === "__ka") return; /* Transport-Keepalive zählt nur für lastRecv, geht NICHT ans Spiel */ S._emit(d); }
+    var gotData = false;
+    function recv(d) { lastRecv = Date.now();
+      /* Mehrspieler: ein belegter Platz sagt "__voll", statt nur aufzulegen. Nur vor dem
+         ersten echten Datenpaket gueltig, damit ein Reconnect des eigenen Gasts nie daran stirbt. */
+      if (d && d.t === "__voll") { if (!isHost && !gotData) { S._voll = true; fail("Raum ist voll."); } return; }
+      if (d && d.t !== "__ka") gotData = true;
+      if (d && d.t === "__ka") return; /* Transport-Keepalive zählt nur für lastRecv, geht NICHT ans Spiel */ S._emit(d); }
     function wireFast(c) { c.on("data", function (d) { if (c !== fast) return; recv(d); }); } /* A1: Zombie-Kanal füttert lastRecv nicht */
     function wireMain(c) {
       /* A1 (Rest-Audit): Identitäts-Guards — Events eines ERSETZTEN Kanals (ICE-Timeout
@@ -251,7 +257,9 @@
           if (fast && fast !== conn) { try { fast.close(); } catch (e) {} } /* 🩹 Schwarm-P3: Zombie-fast vom selben Gast ersetzen — nach Reconnect blieb der Spam-Kanal sonst tot */
           fast = conn; wireFast(conn); return;
         }
-        if (main) { try { conn.close(); } catch (e) {} return; } // Raum voll (1v1) — auch PENDING zählt als belegt (close/error geben den Slot frei)
+        if (main) { (function (c) { var zu = function () { try { c.close(); } catch (e) {} };
+          c.on("open", function () { try { c.send({ t: "__voll" }); } catch (e) {} setTimeout(zu, 600); });
+          setTimeout(zu, 4000); })(conn); return; } // Raum voll (1v1) — auch PENDING zählt als belegt (close/error geben den Slot frei)
         main = conn; wireMain(conn);
       });
       (function (pInst) {
@@ -304,9 +312,13 @@
     var bc = new BroadcastChannel("aban-mp-" + gameId + "-" + S.code);
     var pc = new RTCPeerConnection({ iceServers: [] }); // Loopback braucht kein STUN
     var main = null, fast = null, me = isHost ? "h" : "j", pend = [], lastRecv = 0, wd = null;
+    var eigen = Math.random().toString(36).slice(2), gast = null; /* Mehrspieler: wer spricht mit wem auf dem Kanal */
     /* 🔎 Warum die Sitzung endete — ohne das ist ein fehlgeschlagener Beitritt
        nicht zu unterscheiden von "Raum gibt es nicht". Kostet ein Feld. */
-    function gone(grund) { if (S.status === "closed") return; S._why = grund || ("pc:" + pc.connectionState + "/" + pc.iceConnectionState); S._setStatus("lost"); S._setStatus("closed"); }
+    function gone(grund) { if (S.status === "closed") return; S._why = grund || ("pc:" + pc.connectionState + "/" + pc.iceConnectionState); S._setStatus("lost"); S._setStatus("closed");
+      /* Kanal und Verbindung wirklich schliessen: sonst antwortet diese tote Sitzung auf dem
+         BroadcastChannel weiter mit "voll" und der Platz ist fuer Nachruecker gesperrt. */
+      if (wd) clearInterval(wd); try { pc.close(); } catch (e) {} try { bc.close(); } catch (e) {} }
     function startWd() {
       lastRecv = Date.now();
       if (wd) clearInterval(wd);
@@ -347,7 +359,7 @@
       var st = pc.connectionState;
       if (st === "failed" || st === "closed" || st === "disconnected") gone("pcstate:" + st);
     };
-    function post(t, d) { bc.postMessage({ t: t, from: me, d: d }); }
+    function post(t, d, an) { bc.postMessage({ t: t, from: me, d: d, id: eigen, to: an || (isHost ? gast : null) }); }
     function addIce(d) {
       var c = JSON.parse(d);
       if (pc.remoteDescription) pc.addIceCandidate(c).catch(function () {});
@@ -391,7 +403,9 @@
       };
       bc.onmessage = function (ev) {
         var m = ev.data; if (!m || m.from === me) return;
+        if (gast && m.id && m.id !== gast) { if (m.t === "offer") post("voll", "", m.id); return; } /* Platz belegt */
         if (m.t === "offer") {
+          gast = m.id || null;
           pc.setRemoteDescription(JSON.parse(m.d))
             .then(function () { flushIce(); return pc.createAnswer(); })
             .then(function (a) { return pc.setLocalDescription(a); })
@@ -403,6 +417,8 @@
       fast = pc.createDataChannel("fast", { ordered: false, maxRetransmits: 0 }); wired(fast, true);
       bc.onmessage = function (ev) {
         var m = ev.data; if (!m || m.from === me) return;
+        if (m.to && m.to !== eigen) return; /* Antwort an einen anderen Gast */
+        if (m.t === "voll") { if (S.status !== "connected") { S._voll = true; S._why = "voll"; S._setStatus("closed"); S._rej(new Error("Raum ist voll.")); try { pc.close(); bc.close(); } catch (e) {} } return; }
         if (m.t === "answer") pc.setRemoteDescription(JSON.parse(m.d)).then(flushIce);
         else if (m.t === "ice") addIce(m.d);
       };
@@ -600,5 +616,107 @@
       outer.close = function () { closedByUs = true; if (retryT) clearTimeout(retryT); if (inner) inner.close(); settle(); outer._setStatus("closed"); };
       return outer;
     }
+  };
+  /* ===== MEHRSPIELER (bis `max` Spieler, Stern um den Host) =================
+     Die beiden Engines koennen genau EINE Gegenstelle. Statt sie umzubauen, haelt der
+     Host je Gast eine eigene 1:1-Sitzung ("Platz"): Platz 1 ist der normale Raum
+     (gameId, Code), Platz k>1 liegt unter gameId+"~k" mit demselben Code. Ein Gast
+     probiert die Plaetze der Reihe nach; ein belegter Platz antwortet "__voll".
+     Fuer das Spiel sieht es aus wie EINE Sitzung:
+       - jede empfangene Nachricht traegt `_von` = Platznummer des Absenders (1..max-1),
+       - send/sendFast gehen an alle, sendAn(k,o) an einen, sendAusser(k,o) an die anderen,
+       - {t:"__da",_von:k} / {t:"__weg",_von:k} melden Kommen und Gehen.
+     Verlaesst ein Gast den Raum, wird sein Platz neu geoeffnet (Nachruecken moeglich). */
+  window.MP.mehrHost = function (basis, gameId, max) {
+    max = Math.max(2, Math.min(8, max || 4));
+    var outer = mkSession("host", basis.code), slots = [], zu = false, _info = null, bereit = false, da = {}, pause = {};
+    outer.multi = true; outer.max = max;
+    try {
+      Object.defineProperty(outer, "info", { get: function () { return _info; }, set: function (v) { _info = v; for (var i = 1; i < max; i++) if (slots[i]) slots[i].info = v; } });
+      Object.defineProperty(outer, "_peer", { get: function () { return slots[1] && slots[1]._peer; } });
+    } catch (e) {}
+    function gid(k) { return k === 1 ? gameId : gameId + "~" + k; }
+    function offen(k) { return !!(slots[k] && da[k] && slots[k].status === "connected"); }
+    function lage() { if (zu || !bereit) return; var n = 0; for (var i = 1; i < max; i++) if (offen(i)) n++; outer._setStatus(n ? "connected" : "waiting"); }
+    function neuAuf(k) {
+      if (zu) return;
+      pause[k] = Math.min(10000, (pause[k] || 600) * 1.6);
+      setTimeout(function () { if (!zu && !slots[k]) haenge(k, MP._hostFixed(gid(k), outer.code)); }, pause[k]);
+    }
+    function haenge(k, sess) {
+      slots[k] = sess; sess.info = _info;
+      sess.onMessage(function (d) { if (slots[k] !== sess) return; if (d && typeof d === "object") d._von = k; outer._emit(d); });
+      function st(s) {
+        if (slots[k] !== sess) return;
+        if (k === 1 && !bereit) {
+          outer._serverNr = sess._serverNr; outer._serverAnzahl = sess._serverAnzahl;
+          if (s === "waiting" || s === "connected") {
+            bereit = true; outer.code = sess.code;
+            for (var i = 2; i < max; i++) if (!slots[i]) haenge(i, MP._hostFixed(gid(i), outer.code));
+          } else if (s === "closed") { zu = true; outer._setStatus("closed"); return; }
+          else { outer._setStatus(s); return; }
+        }
+        if (s === "connected") {
+          pause[k] = 0; da[k] = true;
+          try { sess.send({ t: "__platz", k: k, max: max }); } catch (e) {}
+          outer._emit({ t: "__da", _von: k }); lage(); outer._res(outer);
+        } else if (s === "closed") {
+          var war = da[k]; da[k] = false; slots[k] = null;
+          if (war) outer._emit({ t: "__weg", _von: k });
+          lage(); neuAuf(k);
+        } else if (s === "waiting") lage();
+      }
+      sess.onStatus(st);
+      if (sess.status !== "connecting") setTimeout(function () { st(sess.status); }, 0);
+    }
+    basis.ready.catch(function (e) { if (!bereit) { outer.ready.catch(function () {}); outer._rej(e); } });
+    haenge(1, basis);
+    function jeder(f, ausser) { for (var i = 1; i < max; i++) if (i !== ausser && offen(i)) { try { f(slots[i]); } catch (e) {} } }
+    outer.send = function (o) { jeder(function (s) { s.send(o); }); };
+    outer.sendFast = function (o) { jeder(function (s) { s.sendFast(o); }); };
+    outer.sendAn = function (k, o) { if (offen(k)) { try { slots[k].send(o); } catch (e) {} } };
+    outer.sendFastAn = function (k, o) { if (offen(k)) { try { slots[k].sendFast(o); } catch (e) {} } };
+    outer.sendAusser = function (k, o) { jeder(function (s) { s.send(o); }, k); };
+    outer.sendFastAusser = function (k, o) { jeder(function (s) { s.sendFast(o); }, k); };
+    outer.gaeste = function () { var a = []; for (var i = 1; i < max; i++) if (offen(i)) a.push(i); return a; };
+    outer.close = function () { zu = true; for (var i = 1; i < max; i++) if (slots[i]) { try { slots[i].close(); } catch (e) {} } outer.ready.catch(function () {}); try { outer._rej(new Error("geschlossen")); } catch (e) {} outer._setStatus("closed"); };
+    return outer;
+  };
+  window.MP.joinMehr = function (gameId, code, max) {
+    max = Math.max(2, Math.min(8, max || 4));
+    code = String(code || "").toUpperCase().replace(/[^A-Z]/g, "");
+    var outer = mkSession("join", code), k = 1, inner = null, zu = false, ok = false, alt = null;
+    outer.multi = true; outer.platz = 0;
+    try { Object.defineProperty(outer, "_peer", { get: function () { return inner && inner._peer; } }); } catch (e) {}
+    function drin(platz, mx) { ok = true; if (alt) { clearTimeout(alt); alt = null; } outer.platz = platz; if (mx) outer.max = mx; outer._setStatus("connected"); outer._res(outer); }
+    function versuch() {
+      var sess = MP.join(k === 1 ? gameId : gameId + "~" + k, code); inner = sess;
+      sess.onMessage(function (d) {
+        if (inner !== sess) return;
+        if (d && d.t === "__platz") { drin(d.k | 0, d.max | 0); return; }
+        if (ok) outer._emit(d);
+      });
+      function st(s) {
+        if (inner !== sess || zu) return;
+        if (s === "closed") {
+          if (!ok && sess._voll && k < max - 1) { k++; versuch(); return; }
+          outer.ready.catch(function () {});
+          sess.ready.then(function () { outer._rej(new Error("Verbindung beendet")); }, function (e) { outer._rej(sess._voll ? new Error("Der Raum ist voll (" + max + " Spieler).") : e); });
+          outer._setStatus("closed");
+        } else if (s === "connected") {
+          if (ok) outer._setStatus("connected");
+          /* Host ohne Mehrspieler-Schicht (alter Stand im Cache) schickt nie "__platz" */
+          else if (!alt) alt = setTimeout(function () { if (!ok && !zu && inner === sess && sess.status === "connected") drin(1, 2); }, 2500);
+        } else if (s === "lost") { if (ok) outer._setStatus("lost"); }
+      }
+      sess.onStatus(st);
+      sess.ready.catch(function () {});
+      if (sess.status === "closed") setTimeout(function () { st("closed"); }, 0);
+    }
+    outer.send = function (o) { if (inner && ok) inner.send(o); };
+    outer.sendFast = function (o) { if (inner && ok) inner.sendFast(o); };
+    outer.close = function () { zu = true; if (alt) clearTimeout(alt); if (inner) { try { inner.close(); } catch (e) {} } outer.ready.catch(function () {}); try { outer._rej(new Error("geschlossen")); } catch (e) {} outer._setStatus("closed"); };
+    versuch();
+    return outer;
   };
 })();
