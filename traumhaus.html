@@ -9178,46 +9178,71 @@ setTimeout(function baueGebaeude(){
         if(kand.length>=900)break;
       }
       if(!kand.length)return;
-      var n=kand.length;
-      var stG=new THREE.CylinderGeometry(0.45,0.75,3.2,5),
-          krG=new THREE.ConeGeometry(2.7,9.0,7,2);
-      var stM=_standardMat({color:0x5a4432,roughness:1,flatShading:true,envMapIntensity:0.15}),
-          krM=_standardMat({color:0xffffff,roughness:1,flatShading:true,envMapIntensity:0.15});
-      var st=new THREE.InstancedMesh(stG,stM,n), kr=new THREE.InstancedMesh(krG,krM,n);
-      var M4=new THREE.Matrix4(), Q=new THREE.Quaternion(), P=new THREE.Vector3(), S=new THREE.Vector3();
-      var C=new THREE.Color();
-      for(var k=0;k<n;k++){
-        var w=kand[k], sk=0.72+((w[2]*17)%9)*0.075;             // 0,72 … 1,32
-        Q.setFromAxisAngle(new THREE.Vector3(0,1,0),(w[2]*0.7)%6.283);
-        P.set(w[0],1.6*sk,w[1]); S.set(sk,sk,sk);
-        st.setMatrixAt(k,M4.compose(P,Q,S));
-        P.set(w[0],(3.2+4.5)*sk,w[1]);
-        kr.setMatrixAt(k,M4.compose(P,Q,S));
-        C.setHSL(0.30+((w[2]*11)%9)*0.006, 0.34+((w[2]*7)%5)*0.03, 0.20+((w[2]*5)%7)*0.022);
-        kr.setColorAt(k,C);
-      }
-      st.instanceMatrix.needsUpdate=true; kr.instanceMatrix.needsUpdate=true;
-      if(kr.instanceColor)kr.instanceColor.needsUpdate=true;
-      st.castShadow=kr.castShadow=true; st.userData.nieAusblenden=kr.userData.nieAusblenden=1;
-      /* ⚠️ EINEN NAMEN GEBEN, SONST IST DER WALD FUER JEDES WERKZEUG UNSICHTBAR.
-         Gemessen: 208 InstancedMeshes in der Szene, davon 38 ohne `userData.datei` mit
-         zusammen 2923 Instanzen — die grosse Gruppe darin ist dieser Wald. Ein
-         Werkzeug, das nach Pflanzen sucht, fand darum 118 einzelne Baeume und KEINEN
-         einzigen der bis zu 900 Waldbaeume, und meldete trotzdem eine Zahl. Dieselbe
-         Klasse wie #2365 (Instanzen unsichtbar fuer th-3d), nur eine Ebene tiefer.
-         Die Schreibweise ist die vorhandene: `eiswagen(prozedural)`. */
-      st.userData.datei="wald_baum_stamm(prozedural)";
-      kr.userData.datei="wald_baum_krone(prozedural)";
-      st.userData.satz=kr.userData.satz=kand.map(function(w9){return [w9[0],w9[1],0];});
-      /* ⚠️ InstancedMesh-Falle: three.js cullt gegen die Bounding-Sphere der EINEN
-         Geometrie am Objektursprung — nicht gegen die Instanzen. Der ganze Wald
-         verschwand darum, sobald die Kamera nicht zufaellig Richtung Weltmitte
-         schaute; in der Draufsicht standen nur ein paar Gruppen. Entweder man
-         rechnet eine Sphere ueber alle Matrizen, oder man schaltet das Culling
-         fuer diese zwei Objekte ab — bei 2 Zeichenaufrufen lohnt der Aufwand nicht. */
-      st.frustumCulled=false; kr.frustumCulled=false;
-      scene.add(st); scene.add(kr);
-      if(stadtSicht){stadtSicht.add(st);stadtSicht.add(kr);}
+      /* 🌲🌳 SECHS BAUMARTEN STATT EINER (User: "viel mehr verschieden bäume … mehrere bäumearten oder formen").
+         Bisher war jeder Waldbaum derselbe Kegel auf demselben Zylinder. Jetzt: Tanne, Fichte (drei Etagen),
+         runder und breiter Laubbaum, Birke (heller Stamm) und Kiefer (hoher Stamm, flache Krone). Wie im echten
+         Wald stehen sie in BESTAENDEN: ein langwelliges Muster ueber der Karte entscheidet, wo Nadel- und wo
+         Laubwald waechst, dazwischen mischt es sich. Je Art zwei Zeichenaufrufe (Stamm, Krone), alles instanziert.
+         Die Namen folgen dem bisherigen Muster, damit Werkzeuge und Kollision die Baeume weiter finden. */
+      var ARTEN=[
+        {id:"tanne",  st:[0.45,0.75,3.2], stF:0x5a4432, kr:new THREE.ConeGeometry(2.7,9.0,7,2),              ky:7.7,  h:0.30,sa:0.36,li:0.21},
+        {id:"fichte", st:[0.35,0.60,4.0], stF:0x4e3a2a, kr:new THREE.LatheGeometry([[0,10.4],[1.0,8.2],[0.55,8.2],[1.7,5.6],[0.85,5.6],[2.5,2.6],[0,2.6]].map(function(q){return new THREE.Vector2(q[0],q[1]);}),7), ky:0, h:0.33,sa:0.34,li:0.17},
+        {id:"laub",   st:[0.40,0.62,3.4], stF:0x5e4a36, kr:new THREE.IcosahedronGeometry(3.1,1).scale(1,0.9,1),   ky:6.0,  h:0.27,sa:0.42,li:0.26},
+        {id:"linde",  st:[0.50,0.82,3.0], stF:0x58432f, kr:new THREE.DodecahedronGeometry(3.6,0).scale(1.25,0.72,1.25), ky:5.5, h:0.25,sa:0.40,li:0.24},
+        {id:"birke",  st:[0.20,0.28,5.4], stF:0xe6e2d6, kr:new THREE.IcosahedronGeometry(1.9,0).scale(1,1.5,1),   ky:6.9,  h:0.23,sa:0.46,li:0.34},
+        {id:"kiefer", st:[0.30,0.48,7.6], stF:0x7a4a32, kr:new THREE.IcosahedronGeometry(2.6,0).scale(1,0.5,1),   ky:8.3,  h:0.31,sa:0.30,li:0.19}];
+      ARTEN.forEach(function(a){a.L=[];});
+      for(var kk=0;kk<kand.length;kk++){var w0=kand[kk],hh=((w0[2]*37)%100)/100,
+          feld=Math.sin(w0[0]*0.013+1.3)+Math.cos(w0[1]*0.017-0.6)+Math.sin((w0[0]+w0[1])*0.009),ai;
+        if(hh<0.08)ai=5;                                             /* einzelne Kiefern ueberall */
+        else if(feld<-0.7)ai=hh<0.55?0:1;                            /* Nadelwald */
+        else if(feld>0.7)ai=hh<0.40?2:(hh<0.72?3:4);                 /* Laubwald */
+        else ai=[0,1,2,3,4,2][Math.floor(hh*6)%6];                   /* Mischwald */
+        ARTEN[ai].L.push(w0);}
+      var M4=new THREE.Matrix4(), Q=new THREE.Quaternion(), P=new THREE.Vector3(), S=new THREE.Vector3(), C=new THREE.Color(), YA=new THREE.Vector3(0,1,0);
+      function instanz(geo,mat,n,datei,satz){var m=new THREE.InstancedMesh(geo,mat,n);m.castShadow=true;m.userData.nieAusblenden=1;
+        /* Name: sonst ist das Netz fuer jedes Werkzeug unsichtbar (th-platz, th-baeume, Kollision). Culling aus:
+           three.js prueft nur die Kugel der EINEN Geometrie am Ursprung, nicht die Instanzen. */
+        m.userData.datei=datei;m.userData.satz=satz;m.frustumCulled=false;scene.add(m);if(stadtSicht)stadtSicht.add(m);return m;}
+      var waldZahl={};
+      ARTEN.forEach(function(a){var n=a.L.length;waldZahl[a.id]=n;if(!n)return;
+        var satz=a.L.map(function(w9){return [w9[0],w9[1],0];});
+        var st=instanz(new THREE.CylinderGeometry(a.st[0],a.st[1],a.st[2],5),_standardMat({color:a.stF,roughness:1,flatShading:true,envMapIntensity:0.15}),n,"wald_"+a.id+"_stamm(prozedural)",satz);
+        var kr=instanz(a.kr,_standardMat({color:0xffffff,roughness:1,flatShading:true,envMapIntensity:0.15}),n,"wald_"+a.id+"_krone(prozedural)",satz);
+        for(var k=0;k<n;k++){var w=a.L[k], sk=0.72+((w[2]*17)%9)*0.075;             // 0,72 … 1,32
+          Q.setFromAxisAngle(YA,(w[2]*0.7)%6.283);
+          P.set(w[0],a.st[2]/2*sk,w[1]); S.set(sk,sk,sk); st.setMatrixAt(k,M4.compose(P,Q,S));
+          P.set(w[0],a.ky*sk,w[1]); kr.setMatrixAt(k,M4.compose(P,Q,S));
+          C.setHSL(a.h+((w[2]*11)%9)*0.006, a.sa+((w[2]*7)%5)*0.03, a.li+((w[2]*5)%7)*0.022); kr.setColorAt(k,C);}
+        st.instanceMatrix.needsUpdate=true; kr.instanceMatrix.needsUpdate=true; if(kr.instanceColor)kr.instanceColor.needsUpdate=true;});
+      /* 🪨🌿 UNTERHOLZ (User: "steine etc viel mehr details"). Zwischen den Staemmen lag nur Rasen. Jetzt streut
+         jeder zweite Baum etwas in seine Naehe: Felsbrocken, Buesche, Farne, Baumstuempfe, Blumen. Dieselben
+         Platzregeln wie die Baeume (`_freiPlatz`, Fahrbahn), alles aus dem Baumindex abgeleitet, also auf jedem
+         Geraet gleich. Grosse Felsen sperren (Kollision), der Rest ist Bodendecke. */
+      var UH={fels:[],busch:[],farn:[],stumpf:[],blume:[]},_S8=window._viertelSolver;
+      for(var u=0;u<kand.length;u++){var b0=kand[u],z1=(b0[2]*53)%97,z2=(b0[2]*29)%89;
+        for(var r9=0;r9<2;r9++){var wk=((b0[2]*13+r9*41)%63)/10,ab=2.2+((b0[2]*7+r9*19)%35)/10,ux=b0[0]+Math.sin(wk)*ab,uz=b0[1]+Math.cos(wk)*ab,was=(z1+r9*31)%10;
+          if(window._freiPlatz&&!window._freiPlatz(ux,uz,1.5))continue;
+          if(_S8&&_S8.fahrbahn&&_S8.fahrbahn(ux-1.5,ux+1.5,uz-1.5,uz+1.5))continue;
+          if(typeof imBau==="function"&&imBau(ux,uz))continue;
+          var e=[ux,uz,b0[2]*3+r9];
+          if(was<2)UH.fels.push(e);else if(was<5)UH.busch.push(e);else if(was<7)UH.farn.push(e);else if(was<8)UH.stumpf.push(e);else UH.blume.push(e);}}
+      function streu(L,geo,farbe,datei,fn){if(!L.length)return;var m=instanz(geo,_standardMat({color:0xffffff,roughness:1,flatShading:true,envMapIntensity:0.12}),L.length,datei,L.map(function(q){return [q[0],q[1],0];}));
+        if(datei.indexOf("blume")>=0||datei.indexOf("farn")>=0)m.castShadow=false;
+        for(var k=0;k<L.length;k++){var q=L[k];fn(q,k);m.setMatrixAt(k,M4.compose(P,Q,S));m.setColorAt(k,C);}
+        m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}
+      streu(UH.fels,new THREE.DodecahedronGeometry(1,0),0,"wald_fels(prozedural)",function(q){var g=0.45+((q[2]*17)%14)*0.1;   /* 0,45 … 1,75 m */
+        Q.setFromAxisAngle(YA,(q[2]*1.3)%6.283);S.set(g*(0.9+((q[2]*5)%5)*0.08),g*(0.55+((q[2]*3)%4)*0.1),g);P.set(q[0],S.y*0.55,q[1]);
+        C.setHSL(0.09+((q[2]*7)%5)*0.01,0.05+((q[2]*3)%4)*0.02,0.36+((q[2]*11)%8)*0.022);});
+      streu(UH.busch,new THREE.IcosahedronGeometry(0.9,0),0,"wald_busch(prozedural)",function(q){var g=0.7+((q[2]*13)%8)*0.1;
+        Q.setFromAxisAngle(YA,(q[2]*0.9)%6.283);S.set(g,g*0.72,g);P.set(q[0],0.5*g,q[1]);C.setHSL(0.27+((q[2]*7)%6)*0.012,0.42,0.22+((q[2]*5)%6)*0.02);});
+      streu(UH.farn,new THREE.ConeGeometry(0.85,0.55,6,1,true),0,"wald_farn(prozedural)",function(q){var g=0.7+((q[2]*11)%7)*0.09;
+        Q.setFromAxisAngle(YA,(q[2]*0.5)%6.283);S.set(g,g,g);P.set(q[0],0.26*g,q[1]);C.setHSL(0.29,0.50,0.27+((q[2]*5)%5)*0.02);});
+      streu(UH.stumpf,new THREE.CylinderGeometry(0.42,0.55,0.6,7),0,"wald_stumpf(prozedural)",function(q){var g=0.8+((q[2]*7)%6)*0.09;
+        Q.setFromAxisAngle(YA,(q[2]*0.4)%6.283);S.set(g,g,g);P.set(q[0],0.3*g,q[1]);C.setHSL(0.07,0.30,0.22+((q[2]*3)%5)*0.02);});
+      streu(UH.blume,new THREE.IcosahedronGeometry(0.16,0),0,"wald_blume(prozedural)",function(q){var g=0.8+((q[2]*5)%6)*0.12,f=[[0.14,0.85,0.58],[0.78,0.45,0.62],[0,0,0.92],[0.02,0.75,0.56]][q[2]%4];
+        Q.set(0,0,0,1);S.set(g,g,g);P.set(q[0],0.22,q[1]);C.setHSL(f[0],f[1],f[2]);});
+      window._waldZahl={arten:waldZahl,unterholz:{fels:UH.fels.length,busch:UH.busch.length,farn:UH.farn.length,stumpf:UH.stumpf.length,blume:UH.blume.length}};
     },1400);
     /* Park-Ausstattung entlang der Hauptachse: Wegweiser, Plan, Beete, Laternen */
     /* ═══ 🪑 STRASSENMOEBEL FUER DIE KAHLEN VIERTEL ══════════════════════════════
@@ -18248,8 +18273,11 @@ function propsBauen(){
      am selben Ort: je Ort nur ein Kasten. */
   var _iv=new THREE.Vector3(),_iq=new THREE.Quaternion(),_is9=new THREE.Vector3(),_iM=new THREE.Matrix4(),_ort={};PROP_INST=0;
   scene.traverse(function(o){if(!o.isInstancedMesh)return;var d=(o.userData&&o.userData.datei)||"";if(!d)return;
-    var im=propIstMast(d),ist=!im&&propIstStamm(d);if(!im&&!ist)return;
+    var im=propIstMast(d),ist=!im&&propIstStamm(d),fe=!im&&!ist&&_nameTeile(d).indexOf("fels")>=0;if(!im&&!ist&&!fe)return;
     for(var i=0;i<o.count;i++){o.getMatrixAt(i,_iM);_iM.premultiply(o.matrixWorld);_iM.decompose(_iv,_iq,_is9);if(_is9.x<1e-4)continue;
+      if(fe){if(Math.max(_is9.x,_is9.z)<0.95||(Math.abs(_iv.x)<halbX&&Math.abs(_iv.z)<halbZ))continue;   /* nur Brocken ab rund 1 m sperren */
+        var fh=Math.max(_is9.x,_is9.z)*0.72,pf={x:_iv.x,z:_iv.z,hw:fh+KOERPER,hd:fh+KOERPER,c:1,s:0,w:null,d:d,art:"klein",key:null,schieb:false,bruch:false,inst:1};
+        PROP_ZAHL++;PROP_INST++;PROP_LISTE.push([d,"klein",pf]);propGridRein(pf);continue;}
       if(Math.abs(_iv.x)<halbX&&Math.abs(_iv.z)<halbZ)continue;
       var ok=(im?"m":"s")+Math.round(_iv.x*2)+"_"+Math.round(_iv.z*2);if(_ort[ok])continue;_ort[ok]=1;
       var hw=im?0.22:0.3,pi={x:_iv.x,z:_iv.z,hw:hw+KOERPER,hd:hw+KOERPER,c:1,s:0,w:null,d:d,art:im?"mast":"stamm",key:null,schieb:false,bruch:false,inst:1};
@@ -18282,8 +18310,9 @@ function gruenRetten(){var G=window._gebaeude||[],n=0,SZr=GH*CS/2+12;
     var dx=S.hw-Math.abs(x-S.x),dz=S.hd-Math.abs(z-S.z),nx=x,nz=z;
     if(dx<dz)nx=S.x+(x>=S.x?1:-1)*(S.hw+1.2);else nz=S.z+(z>=S.z?1:-1)*(S.hd+1.2);
     ud._gerettet=1;n++;
-    if(imBau(nx,nz)||imWasser(nx,nz)||fahrbahn(nx,nz)){w.position.y-=60;ud._kaputt=2;}   /* kein Platz: weg (2 = nie wieder aufbauen) */
-    else{w.position.x=nx;w.position.z=nz;}
+    /* kein Platz: ganz aus der Szene. Die erste Fassung versenkte den Baum 60 m; th-boden meldete ihn als «im Fels». */
+    if(imBau(nx,nz)||imWasser(nx,nz)||fahrbahn(nx,nz)){ud._kaputt=2;w.parent.remove(w);continue;}
+    w.position.x=nx;w.position.z=nz;
     if(!w.matrixAutoUpdate)w.updateMatrix();w.updateMatrixWorld(true);ud._pk=null;}
   window._gruenGerettet=(window._gruenGerettet||0)+n;return n;}
 function imProp(x,z){var b=PROP_GRID[Math.floor(x/PROP_ZELLE)+"_"+Math.floor(z/PROP_ZELLE)];if(!b)return false;

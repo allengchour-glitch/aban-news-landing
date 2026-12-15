@@ -10,6 +10,7 @@
  *   C  im Wasser (imWasser)
  *   D  doppelt: zwei gleichartige naeher als 0,5 m
  *   E  ohne Kollision: der Stamm oder Mast haelt die Figur nicht (imProp an seinem Fuss)
+ *   F  Vielfalt: mindestens fuenf Baumarten, Unterholz, grosse Felsen mit Kollision
  * Ausgabe: Zahl je Befund und die ersten Stellen. Rueckgabe 1, sobald A bis E einen Treffer hat.
  */
 import { mitSonden, spielOeffnen, aufraeumen } from './th-lib.mjs'
@@ -49,7 +50,9 @@ const SONDE = `function(){
     if(nb&&Math.hypot(nb.x-p.x,nb.z-p.z)<0.5)R.D.push(eintrag(p,"neben "+nb.x.toFixed(1)+"|"+nb.z.toFixed(1)));else raster[k]=p;
     var aufLot=Math.abs(p.x)<GW*CS/2&&Math.abs(p.z)<GH*CS/2;
     if(!aufLot&&!imProp(p.x,p.z))R.E.push(eintrag(p));});
-  R.gerettet=window._gruenGerettet|0;return R;}`
+  R.gerettet=window._gruenGerettet|0;R.wald=window._waldZahl||null;
+  /* grosse Felsbrocken sollen sperren: zaehlen, wie viele Fels-Instanzen einen Kasten haben */
+  R.felsFest=PROP_LISTE.filter(function(e){return e[0].indexOf("wald_fels")===0;}).length;return R;}`
 mitSonden(datei, { platz: SONDE }, TMP)
 const { browser, page, jsFehler } = await spielOeffnen(TMP, { warten: 60000, viewport: { width: 480, height: 300 }, screen: { width: 1280, height: 900 } })
 for (let i = 0; i < 80; i++) { const z = await page.evaluate(() => ({ g: (window._gebaeude || []).length, l: window._ladeOffen | 0 })); if (z.g > 200 && z.l === 0) break; await page.waitForTimeout(3000) }
@@ -63,6 +66,11 @@ for (const [k, name] of [['A', 'auf der Fahrbahn'], ['B', 'im Gebaeude'], ['C', 
   console.log(`${n ? '❌' : '✅'} ${name}: ${n}`)
   R[k].slice(0, 14).forEach((e) => console.log('     ' + e)); if (n > 14) console.log(`     … und ${n - 14} weitere`)
 }
+/* F  Vielfalt des Waldes: mindestens fuenf Baumarten mit je mindestens fuenf Baeumen, Unterholz vorhanden, grosse Felsen fest */
+const W = R.wald, arten = W ? Object.entries(W.arten).filter(([, n]) => n >= 5) : [], uh = W ? Object.values(W.unterholz).reduce((a, b) => a + b, 0) : 0
+const fOk = arten.length >= 5 && uh >= 100 && R.felsFest >= 3
+if (!fOk) rot++
+console.log(`${fOk ? '✅' : '❌'} Vielfalt: ${arten.length} Baumarten (${W ? Object.entries(W.arten).map(([k, n]) => k + ' ' + n).join(', ') : 'keine Angabe'}) · Unterholz ${uh} (${W ? Object.entries(W.unterholz).map(([k, n]) => k + ' ' + n).join(', ') : ''}) · ${R.felsFest} Felsen mit Kollision`)
 if (R.zahl.baum + R.zahl.lampe < 50) { console.log('⚠️ zu wenig erfasst: das Werkzeug misst nichts'); rot++ }
 console.log('\nJS-Fehler:', jsFehler.length)
 process.exit(rot ? 1 : 0)
