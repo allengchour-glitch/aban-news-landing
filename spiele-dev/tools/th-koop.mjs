@@ -169,7 +169,8 @@ const seite = async (tag) => {
 }
 const host = await seite('Host')
 const gast = await seite('Gast')
-for (const p of [host, gast]) await p.waitForSelector('#mpName', { state: 'visible' })
+/* Die Koop-Felder liegen im eingeklappten <details id=koopAuswahl> — ohne Aufklappen bleibt #mpName unsichtbar. */
+for (const p of [host, gast]) { await p.evaluate(() => { const d = document.getElementById('koopAuswahl'); if (d) d.open = true }); await p.waitForSelector('#mpName', { state: 'visible' }) }
 
 async function raumAuf() {
   await host.fill('#mpName', 'Host')

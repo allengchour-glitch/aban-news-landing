@@ -15304,6 +15304,8 @@ function onNetMsg(m){
   else if(m.t==="stufe"&&!mpHost){wohnstufe=m.ws|0;naechsteAbnahme=m.na||tag+4;
     if(m.txt)hint(m.txt);if(buildMode)renderPalette();stufeHudUpd();updHUD();}
   else if(m.t==="teamq"&&!mpHost){teamIdx=m.i;}
+  else if(m.t==="duell")duellNet(m);
+  else if(m.t==="dz")duellPos(m);
   else if(m.t==="steer"&&mpHost){if(sims[1])sims[1].netSteer={x:m.x,z:m.z,s:!!m.s,t:performance.now()};}
   else if(m.t==="wachs"&&!mpHost){m.a.forEach(function(e9){
     for(var i9=0;i9<furn.length;i9++){var f9=furn[i9];
@@ -16028,12 +16030,12 @@ var driveKopf=null,driveHeck=null;
 function ensureDriveLights(){if(driveKopf)return;driveKopf=[mkLicht("w"),mkLicht("w")];driveHeck=[mkLicht("r"),mkLicht("r")];}
 function einsteigen(rec,geklaut){
   if(OEV&&OEV.ride){hint("Steige zuerst an einer Haltestelle aus.");return;}
-  if(MPs&&!mpHost){hint("Nur der Gastgeber fährt. Steig ein.");return;}
+  if(MPs&&!mpHost&&!DUELL.frei){hint("Nur der Gastgeber fährt. Steig ein.");return;}
   var a=rec||window.autoRec;if(!a||fahren)return;
   fahren=true;driveCar=a;driveGeklaut=!!geklaut;if(a._stadt)a.parked=true;
   document.body.classList.add("stadt-fahren");
   if(a.state!==undefined)a.state="fahren";
-  sims[0].mesh.visible=false;followSim=null;
+  sims[meinSi()].mesh.visible=false;followSim=null;
   carRot=a.mesh.rotation.y;carSpeed=0;carLenk=0;carStandT=0;camR=Math.min(40,Math.max(camR,26));camRT=camR;
   camTx=a.mesh.position.x;camTz=a.mesh.position.z;updCam(); /* einmal hart aufs Auto — danach folgt die Kamera weich (autoFahr) */
   document.getElementById("exitCar").style.display="block";
@@ -16048,7 +16050,7 @@ function einsteigen(rec,geklaut){
     setTimeout(function(){if(fahren)wantedPlus(2);},1500);}
   else{var _sh=null;try{_sh=localStorage.getItem("th_stickhint");}catch(e){} if(!_sh){try{localStorage.setItem("th_stickhint","1");}catch(e){} hint("Gas und Bremse rechts halten, mit dem linken Stick lenken. Am PC bleibt WASD aktiv.");}}
   // Beifahrer: steht der Partner nahe am Auto, faehrt er wirklich mit (Koop: "alles zu 2")
-  var bf=sims[1];
+  var bf=DUELL.frei?null:sims[1];
   if(bf&&Math.hypot(bf.x-a.mesh.position.x,bf.z-a.mesh.position.z)<4.5){
     if(bf.target){bf.target.busy=false;bf.target=null;}bf.path=null;bf.state="idle";
     bf._bf=true;bf.mesh.visible=false;
@@ -16058,9 +16060,10 @@ function aussteigen(){
   if(!fahren)return;fahren=false;document.body.classList.remove("stadt-fahren");stadtPedaleLos();
   if(RENNEN&&RENNEN.an)rennenEnde(false);
   var a=driveCar||window.autoRec;
-  sims[0].mesh.visible=true;
-  sims[0].x=a.mesh.position.x+Math.cos(carRot)*1.6;sims[0].z=a.mesh.position.z-Math.sin(carRot)*1.6;
-  sims[0].state="idle";sims[0].pose="stand";
+  var _me9=sims[meinSi()];
+  _me9.mesh.visible=true;
+  _me9.x=a.mesh.position.x+Math.cos(carRot)*1.6;_me9.z=a.mesh.position.z-Math.sin(carRot)*1.6;
+  _me9.state="idle";_me9.pose="stand";
   if(a===window.autoRec){a.state="parkt";
     a.gx=Math.round(a.mesh.position.x/CS+GW/2-0.5);a.gy=Math.round(a.mesh.position.z/CS+GH/2-0.5);
     a.homeX=cx(a.gx);a.homeZ=cz(a.gy);}
@@ -16162,7 +16165,8 @@ function autoFahr(dt){
      `aussteigen()` setzt den Koerper ohnehin ans Auto; jetzt ist er die ganze Fahrt
      ueber dort. Der Zustand "faehrt" haelt zusaetzlich simThink davon ab, den
      unsichtbaren Koerper von sich aus loslaufen zu lassen. */
-  if(sims[0]){sims[0].x=m.position.x;sims[0].z=m.position.z;sims[0].state="faehrt";}
+  var _ich9=sims[meinSi()];
+  if(_ich9){_ich9.x=m.position.x;_ich9.z=m.position.z;_ich9.state="faehrt";}
   // Rampe + Sprungphysik laufen IMMER (auch ohne Lenk-Input — sonst friert der Flug ein)
   /* Jede Rampe hat ihre EIGENE Abklingzeit — eine gemeinsame haette bedeutet, dass
      ein Sprung im Osten die Rampe im Westen fuer zwei Sekunden sperrt. */
@@ -16798,12 +16802,12 @@ function updSim(s,si,dt,now){
         if(_f>6){s.x=s.net.x;s.z=s.net.z;}
         else if(_f>0.15){var _k=Math.min(1,dt*1.6);s.x+=_fx*_k;s.z+=_fz*_k;}
         if(s.net.nd)s.needs=s.net.nd;
-        if(s.net.v!==undefined)s.mesh.visible=s.net.v;
+        if(s.net.v!==undefined)s.mesh.visible=s.net.v&&!(fahren&&si===meinSi());
         if(s.net.e&&s.net.e!==s._lastE){simEmoji(s,s.net.e);s._lastE=s.net.e;}}}
     else if(s.net){ // fremde Figur (und die eigene, solange niemand steuert)
       var _sz=netZiel(s,performance.now());
       s._netMoved=Math.hypot(_sz.x-s.x,_sz.z-s.z)>0.05;s.x+=(_sz.x-s.x)*Math.min(1,dt*8);s.z+=(_sz.z-s.z)*Math.min(1,dt*8);
-      s.rot=s.net.r;s.pose=s.net.p;if(s.net.nd)s.needs=s.net.nd;if(s.net.v!==undefined)s.mesh.visible=s.net.v;if(s.net.e&&s.net.e!==s._lastE){simEmoji(s,s.net.e);s._lastE=s.net.e;}}}
+      s.rot=s.net.r;s.pose=s.net.p;if(s.net.nd)s.needs=s.net.nd;if(s.net.v!==undefined)s.mesh.visible=s.net.v&&!(fahren&&si===meinSi());if(s.net.e&&s.net.e!==s._lastE){simEmoji(s,s.net.e);s._lastE=s.net.e;}}}
   else{
     if(s.state==="work")return;
     if(s._bf)return; // sitzt als Beifahrer im Auto
@@ -17568,7 +17572,7 @@ function steerVec(si){
      Schueben statt zu gehen. Der Gast rechnet seine eigene Figur jetzt SOFORT
      mit (Vorhersage) und wird in updSim() sanft auf die Wahrheit des Hosts
      zurueckgezogen. Der Host bleibt die Instanz, die entscheidet. */
-  if(MPs&&!mpHost)return (si===1&&steerActive())?{x:steer.x,z:steer.z}:null;
+  if(MPs&&!mpHost)return (si===1&&!fahren&&steerActive())?{x:steer.x,z:steer.z}:null;
   if(si===0&&steerActive())return {x:steer.x,z:steer.z};
   if(MPs&&mpHost&&si===1){var ns=sims[1]&&sims[1].netSteer;
     if(ns&&performance.now()-ns.t<700&&(Math.abs(ns.x)>0.12||Math.abs(ns.z)>0.12))return {x:ns.x,z:ns.z};}
@@ -18634,8 +18638,96 @@ function stadtMenue(art){
   var box=document.getElementById("stadtInhalt");box.textContent="";
   if(!STADT||!OEV.lines.length){box.textContent="Das Verkehrsnetz wird vorbereitet … öffne es gleich noch einmal.";}
   else if(art==="oev")OEV.lines.forEach(function(line,idx){var card=document.createElement("details");card.className="oev-linie";var h=document.createElement("summary"),mark=document.createElement("span");mark.className="linie-marke";mark.style.background="#"+line.color.toString(16).padStart(6,"0");mark.textContent=line.id;h.appendChild(mark);h.appendChild(document.createTextNode(line.name));card.appendChild(h);var list=document.createElement("ul");Array.from(new Set(line.ids)).forEach(function(k){var st=OEV.stops[k],li=document.createElement("li"),tx=document.createElement("span");tx.textContent=st.name;var eta=document.createElement("small");eta.dataset.etaLinie=idx;eta.dataset.etaHalt=k;eta.textContent="Fahrplan wird geladen …";tx.appendChild(eta);var b=document.createElement("button");b.textContent="GPS zur Haltestelle";b.onclick=function(){var p=oevStand(line),me=spielerPos();if(p.halt&&p.stop===k&&Math.hypot(me.x-p.x,me.z-p.z)<32){if(!oevEinsteigen(idx))hint("Zum Einsteigen aus dem Auto steigen und die Aktion beenden.");}else{st.walk=stadtSichererHalt(st);if(st.walk){gpsSetz(st.walk.x,st.walk.z);el.style.display="none";}else hint("Haltestelle wird noch freigeräumt.");}};b.dataset.linie=idx;b.dataset.halt=k;li.appendChild(tx);li.appendChild(b);list.appendChild(li);});card.appendChild(list);box.appendChild(card);});
-  else{var info=document.createElement("p");info.textContent=RENNEN.best?"Dein Bestwert: "+RENNEN.best.toFixed(2)+" s":"Dein erster Bestwert wartet auf dich.";box.appendChild(info);var row=document.createElement("div");row.className="stadt-schnell";[["GPS zum Motorsportpark",function(){gpsSetz(770,320);el.style.display="none";}],["Leihwagen & Rennen starten",rennenStart]].forEach(function(a){var b=document.createElement("button");b.textContent=a[0];b.onclick=a[1];row.appendChild(b);});box.appendChild(row);}
+  else{var info=document.createElement("p");info.textContent=RENNEN.best?"Dein Bestwert: "+RENNEN.best.toFixed(2)+" s":"Dein erster Bestwert wartet auf dich.";box.appendChild(info);var row=document.createElement("div");row.className="stadt-schnell";[["GPS zum Motorsportpark",function(){gpsSetz(770,320);el.style.display="none";}],["Leihwagen & Rennen starten",rennenStart]].concat(MPs&&mpHost?[["👥 Duell mit "+duellPartner()+" starten",duellEinladen]]:[]).forEach(function(a){var b=document.createElement("button");b.textContent=a[0];b.onclick=a[1];row.appendChild(b);});box.appendChild(row);}
   el.style.display="flex";el.firstElementChild.scrollTop=0;box.scrollTop=0;document.getElementById("stadtZu").focus();
+}
+/* 👥 DUELL (User 15.12.: "Rennen gegen andere Spieler"). Jeder fährt sein EIGENES Leihauto auf dem
+   Rundkurs (kein geteiltes Auto, darum kein Host-Entscheid im Fahren). Der Host lädt ein, der Gast
+   sagt ja, beide starten gleichzeitig. Das Auto des anderen ist ein Geisterauto (nicht fest, man
+   fährt durch): es zählt die Zeit. Sieger = kleinere Zeit inkl. Streckenstrafe. */
+var DUELL={an:false,frei:false,ghost:null,geg:null,mein:null,sein:null,weg:false,wartet:0,einl:null,lt:0};
+function duellPartner(){return (LOBBY&&LOBBY.spieler&&LOBBY.spieler[1-meinSi()])||(sims[1-meinSi()]&&sims[1-meinSi()].name)||"Mitspieler";}
+function duellEinladen(){
+  if(!MPs||!mpHost){hint("Das Duell startet der Gastgeber.");return;}
+  if(missionAn()){hint("Beende zuerst deinen Stadtauftrag.");return;}
+  document.getElementById("stadtPanel").style.display="none";
+  netSend({t:"duell",s:"einl",n:myName});hint("Einladung geschickt. Warte auf "+duellPartner()+" …");
+  DUELL.einl="host";clearTimeout(DUELL._et);DUELL._et=setTimeout(function(){if(DUELL.einl==="host"){DUELL.einl=null;hint("Keine Antwort. Duell abgesagt.");}},30000);
+}
+function duellKarte(n){
+  var k=document.getElementById("duellKarte");if(k)k.remove();
+  k=document.createElement("div");k.id="duellKarte";k.setAttribute("role","dialog");k.setAttribute("aria-label","Duell-Einladung");
+  k.style.cssText="position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:60;background:rgba(20,24,30,.94);color:#fff;border:2px solid #ffd66c;border-radius:14px;padding:14px 16px;max-width:86vw;text-align:center;font:600 15px/1.35 system-ui,sans-serif";
+  var t=document.createElement("div");t.textContent="🏁 "+n+" fordert dich zum Duell auf dem Rundkurs heraus. Zwei Runden, jede Seite fährt ein eigenes Auto.";k.appendChild(t);
+  var r=document.createElement("div");r.style.cssText="margin-top:10px;display:flex;gap:10px;justify-content:center";
+  [["Los!","ja"],["Nein danke","nein"]].forEach(function(a){var b=document.createElement("button");b.type="button";b.textContent=a[0];b.style.cssText="padding:9px 16px;border-radius:10px;border:0;font:700 15px system-ui,sans-serif;background:"+(a[1]==="ja"?"#ffd66c":"#555")+";color:"+(a[1]==="ja"?"#222":"#fff");
+    b.onclick=function(){k.remove();DUELL.einl=null;netSend({t:"duell",s:a[1]});};r.appendChild(b);});
+  k.appendChild(r);document.body.appendChild(k);r.firstChild.focus();
+  clearTimeout(DUELL._et);DUELL._et=setTimeout(function(){var x=document.getElementById("duellKarte");if(x){x.remove();DUELL.einl=null;}},30000);
+}
+function duellNet(m){
+  if(m.s==="einl"&&MPs&&!mpHost){
+    if(RENNEN.an||DUELL.an||MINI_ERG.on||missionAn()||(OEV&&OEV.ride)){netSend({t:"duell",s:"nein",b:1});return;}
+    DUELL.einl="gast";duellKarte(m.n||"Mitspieler");}
+  else if(m.s==="ja"&&mpHost&&DUELL.einl==="host"){DUELL.einl=null;clearTimeout(DUELL._et);netSend({t:"duell",s:"los"});duellLos(0);}
+  else if(m.s==="nein"&&mpHost){DUELL.einl=null;clearTimeout(DUELL._et);hint(m.b?duellPartner()+" ist gerade beschäftigt.":duellPartner()+" möchte gerade nicht.");}
+  else if(m.s==="los"&&MPs&&!mpHost){var x=document.getElementById("duellKarte");if(x)x.remove();DUELL.einl=null;duellLos(1);}
+  else if(m.s==="ziel"){DUELL.sein=m.z;duellPruefen();}
+  else if(m.s==="abbr"&&DUELL.an||m.s==="abbr"&&DUELL.wartet){DUELL.weg=true;if(DUELL.ghost)DUELL.ghost.mesh.visible=false;hint(duellPartner()+" hat das Duell verlassen.");duellPruefen();}
+}
+function duellLos(slot){
+  if(!STADT||!RENNEN.auto)return;
+  if(fahren)aussteigen();
+  if(buildMode)document.getElementById("modeBtn").click();
+  document.getElementById("stadtPanel").style.display="none";
+  DUELL.frei=true;DUELL.an=true;DUELL.geg=null;DUELL.mein=null;DUELL.sein=null;DUELL.weg=false;DUELL.wartet=0;DUELL.lt=0;
+  var a=RENNEN.auto;a.mesh.position.set(752,.05,340+(slot?3.2:-3.2));a.mesh.rotation.y=Math.PI/2;
+  einsteigen(a,false);DUELL.frei=false;
+  if(!fahren){DUELL.an=false;return;}
+  carRot=Math.PI/2;carSpeed=0;stadtPedaleLos();RENNEN.an=true;RENNEN.start=3;RENNEN.t=0;RENNEN.schritte=0;RENNEN.strafe=0;RENNEN.tickAt=performance.now();
+  if(!RENNEN.ring){RENNEN.ring=new THREE.Mesh(new THREE.TorusGeometry(6,.18,4,24),new THREE.MeshBasicMaterial({color:0xffd66c}));RENNEN.ring._bewegt=true;scene.add(RENNEN.ring);}RENNEN.ring.visible=true;rennenZiel();
+  if(!DUELL.ghost){DUELL.ghost=Traumstadt.vehicle(THREE,0x3a7bd5,false);scene.add(DUELL.ghost.mesh);}
+  DUELL.ghost.mesh.visible=false;
+  hint("Duell gegen "+duellPartner()+": zwei Runden, wer zuerst im Ziel ist.");
+}
+function duellPos(m){
+  if(!DUELL.an&&!DUELL.wartet)return;
+  DUELL.geg={x:m.x,z:m.z,r:m.r,sc:m.sc|0,t:performance.now()};
+  var g=DUELL.ghost;if(g&&!g.mesh.visible){g.mesh.position.set(m.x,.05,m.z);g.mesh.rotation.y=m.r;g.mesh.visible=true;}
+}
+function duellRingPos(n){var p=Traumstadt.sample(STADT.track,((n+1)%8)/8*STADT.track.length);return p;}
+function duellPlatz(){
+  var g=DUELL.geg;if(!g)return 1;
+  if(RENNEN.schritte!==g.sc)return RENNEN.schritte>g.sc?1:2;
+  var rp=duellRingPos(g.sc),me=spielerPos();
+  return Math.hypot(me.x-rp.x,me.z-rp.z)<=Math.hypot(g.x-rp.x,g.z-rp.z)?1:2;
+}
+function duellTakt(dt){
+  var g=DUELL.ghost,q=DUELL.geg;
+  if(g&&q&&g.mesh.visible){var k=Math.min(1,dt*10);g.mesh.position.x+=(q.x-g.mesh.position.x)*k;g.mesh.position.z+=(q.z-g.mesh.position.z)*k;
+    var da=((q.r-g.mesh.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;g.mesh.rotation.y+=da*k;}
+  if(DUELL.wartet>0){DUELL.wartet-=dt;if(DUELL.wartet<=0){DUELL.weg=true;duellPruefen();}}
+  if(!DUELL.an||!fahren||!MPs)return;
+  DUELL.lt-=dt;if(DUELL.lt>0)return;DUELL.lt=0.1;
+  var p=spielerPos();netFast({t:"dz",x:p.x,z:p.z,r:carRot,sc:RENNEN.schritte});
+}
+function duellEnde(fertig){
+  /* Aufruf aus rennenEnde: RENNEN.an ist hier schon false. */
+  if(!fertig){netSend({t:"duell",s:"abbr"});DUELL.an=false;DUELL.wartet=0;if(DUELL.ghost)DUELL.ghost.mesh.visible=false;return;}
+  DUELL.an=false;DUELL.mein=RENNEN.t+RENNEN.strafe;netSend({t:"duell",s:"ziel",z:DUELL.mein});
+  DUELL.wartet=DUELL.sein==null&&!DUELL.weg?25:0;duellPruefen();
+}
+function duellPruefen(){
+  if(DUELL.mein==null){
+    /* Gegner fertig, ich noch unterwegs: das Rennen läuft weiter, die Wertung kommt mit meinem Ziel. */
+    return;}
+  if(DUELL.sein==null&&!DUELL.weg)return;
+  DUELL.wartet=0;if(DUELL.ghost)DUELL.ghost.mesh.visible=false;
+  var gew=DUELL.sein==null||DUELL.mein<=DUELL.sein,n=duellPartner();
+  var text=DUELL.sein==null?n+" ist nicht ins Ziel gekommen.":"Du: "+DUELL.mein.toFixed(2)+" s · "+n+": "+DUELL.sein.toFixed(2)+" s";
+  var w=DUELL.mein;DUELL.mein=null;DUELL.sein=null;DUELL.weg=false;
+  carSpeed=0;stadtPedaleLos();
+  rundeZeigen({symbol:gew?"🏆":"🏁",titel:gew?"Du gewinnst das Duell!":n+" gewinnt das Duell",wert:w.toFixed(2)+" s",text:text,sterne:gew?3:1,nochmal:mpHost?duellEinladen:undefined});
 }
 function rennenStart(){
   if(missionAn()){hint("Beende zuerst deinen Stadtauftrag.");return;}
@@ -18650,6 +18742,7 @@ function rennenStart(){
 function rennenZiel(){var p=Traumstadt.sample(STADT.track,((RENNEN.schritte+1)%8)/8*STADT.track.length);RENNEN.ring.position.set(p.x,6.3,p.z);RENNEN.ring.rotation.y=p.yaw;}
 function rennenEnde(fertig){
   if(!RENNEN.an)return;RENNEN.an=false;document.getElementById("rennenHud").style.display="none";if(RENNEN.ring)RENNEN.ring.visible=false;
+  if(DUELL.an){duellEnde(fertig);if(!fertig){hint("Duell beendet.");}return;}
   if(!fertig){hint("Rennen beendet. Der Rundkurs bleibt frei befahrbar.");return;}carSpeed=0;stadtPedaleLos();var zeit=RENNEN.t+RENNEN.strafe,rek=!RENNEN.best||zeit<RENNEN.best;
   if(rek){RENNEN.best=zeit;try{localStorage.setItem("th_rundkurs_best_v1",String(zeit));}catch(e){}}
   rundeZeigen({symbol:"🏎️",titel:rek?"Neuer Rundkurs-Bestwert!":"Zwei Runden geschafft!",wert:zeit.toFixed(2)+" s",text:"Bestwert: "+RENNEN.best.toFixed(2)+" s · Streckenstrafe: "+RENNEN.strafe.toFixed(1)+" s",sterne:RENNEN.strafe<1?3:(RENNEN.strafe<15?2:1),nochmal:rennenStart});
@@ -18666,7 +18759,7 @@ function stadtTakt(dt,now){
   OEV.lines.forEach(function(line){var p=oevStand(line);line.stand=p;line.bus.mesh.position.set(p.x,.05,p.z);var da=((p.yaw-line.bus.mesh.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;line.bus.mesh.rotation.y+=da*Math.min(1,dt*7);if(!p.halt)line.bus.wheels.forEach(function(w){w.rotation.x+=dt*35;});line.bus.mesh.visible=Math.hypot(p.x-me.x,p.z-me.z)<200;
     sims.forEach(function(s,si){if(s._oev===OEV.lines.indexOf(line)){s.x=p.x;s.z=p.z;s.mesh.visible=false;if(si===meinSi()){followSim=s;window._camHebung=1.2;if(OEV.ride&&OEV.ride.exit&&p.halt)oevAussteigen(si);}}});});
   stadtAutos.forEach(function(a){if(!a._npc||a.parked||a===driveCar)return;var p=Traumstadt.sample(a.pfad,(Date.now()/1000*7+a.phase)%a.pfad.length);a.mesh.position.set(p.x,.05,p.z);var da=((p.yaw-a.mesh.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;a.mesh.rotation.y+=da*Math.min(1,dt*8);a.mesh.visible=Math.hypot(p.x-me.x,p.z-me.z)<190;});
-  rennenTakt(dt);stadtUiT-=dt;if(stadtUiT>0)return;stadtUiT=.15;
+  rennenTakt(dt);duellTakt(dt);stadtUiT-=dt;if(stadtUiT>0)return;stadtUiT=.15;
   var busy=buildMode||TANZ.on||KOCH.on||ANGEL.on||MG.on||MINI_ERG.on;
   var action=document.getElementById("stadtAktion");action.style.display="none";
   if(!busy&&!fahren&&!OEV.ride){var nearest=null;OEV.lines.forEach(function(l,i){var p=l.stand;if(p&&p.halt){var d=Math.hypot(p.x-me.x,p.z-me.z);if(d<24&&(!nearest||d<nearest.d))nearest={line:i,d:d};}});
@@ -18676,7 +18769,7 @@ function stadtTakt(dt,now){
   if(!busy&&!fahren&&!OEV.ride&&LEBEN.ziel&&action.style.display==="none"){var motiv=lebenMotiv(LEBEN.ziel);if(motiv&&lebenNah(motiv)){action.textContent="📷 "+motiv.name+" aufnehmen";action.onclick=lebenFoto;action.style.display="block";}}
   var hud=document.getElementById("oevHud");hud.style.display=OEV.ride&&!busy?"flex":"none";
   if(OEV.ride){var l=OEV.lines[OEV.ride.line],p=l.stand;document.getElementById("oevTitel").textContent=l.id+" · "+l.name;document.getElementById("oevText").textContent=(p.halt?"Halt: ":"Nächster Halt: ")+OEV.stops[p.halt?p.stop:p.next].name+(OEV.ride.exit?" · Ausstieg vorgemerkt":"");}
-  var rh=document.getElementById("rennenHud");rh.style.display=RENNEN.an&&!busy?"flex":"none";if(RENNEN.an){document.getElementById("rennenTitel").textContent=RENNEN.start>0?"Start in "+Math.ceil(RENNEN.start):"Runde "+(Math.floor(RENNEN.schritte/8)+1)+" / 2 · "+RENNEN.t.toFixed(1)+" s";document.getElementById("rennenText").textContent="Checkpoint "+(RENNEN.schritte%8+1)+" / 8"+(RENNEN.strafe>0?" · +"+RENNEN.strafe.toFixed(1)+" s Strafe":"");}
+  var rh=document.getElementById("rennenHud");rh.style.display=RENNEN.an&&!busy?"flex":"none";if(RENNEN.an){document.getElementById("rennenTitel").textContent=RENNEN.start>0?"Start in "+Math.ceil(RENNEN.start):"Runde "+(Math.floor(RENNEN.schritte/8)+1)+" / 2 · "+RENNEN.t.toFixed(1)+" s";document.getElementById("rennenText").textContent="Checkpoint "+(RENNEN.schritte%8+1)+" / 8"+(RENNEN.strafe>0?" · +"+RENNEN.strafe.toFixed(1)+" s Strafe":"")+(DUELL.an&&RENNEN.start<=0?" · Platz "+duellPlatz()+" / 2":"");}
   document.querySelectorAll("[data-eta-linie]").forEach(function(e){if(document.getElementById("stadtPanel").style.display==="flex"){var t=oevAnkunft(OEV.lines[+e.dataset.etaLinie],+e.dataset.etaHalt);if(e.textContent!==t)e.textContent=t;}});
   document.querySelectorAll("button[data-linie]").forEach(function(b){if(document.getElementById("stadtPanel").style.display!=="flex")return;var l=OEV.lines[+b.dataset.linie],p=l.stand,k=+b.dataset.halt;var nah=p.halt&&p.stop===k&&Math.hypot(me.x-p.x,me.z-p.z)<32;b.textContent=nah?"Einsteigen":"GPS zur Haltestelle";});
 }
@@ -20696,7 +20789,7 @@ function loop(now){
     document.getElementById("zoomBtns").style.display=(running&&!buildMode)?"flex":"none"; /* 🩹 Schwarm-6: lagen sonst (z14) ueber der Bau-Palette (z12) — wie beim crimeBtn */
     document.getElementById("hideBtn").style.display=(running&&!buildMode&&!fahren&&MPs&&mpHost)?"block":"none"; // nur im Koop (Solo-Verstecken war "doof")
     if(MPs&&!mpHost){steerNetT-=dt;
-      if(steerNetT<=0){steerNetT=0.09;var act9=steerActive();
+      if(steerNetT<=0){steerNetT=0.09;var act9=steerActive()&&!fahren;
         /* ⚠️ Sprint MUSS mitgeschickt werden. Der Gast sagt lokal 1,65-fache
            Geschwindigkeit voraus, der Host kannte nur den Richtungsvektor und
            lief einfach — die Vorhersage waere dem Host dauerhaft davongelaufen
@@ -20705,7 +20798,7 @@ function loop(now){
       window._thHbT=(window._thHbT||0)-dt; /* 🩹 Schwarm-P1: Keepalive alle 2s — der 6s-Watchdog in mp.js trennte idle Gäste */
       if(window._thHbT<=0){window._thHbT=2;netSend({t:"hb"});}}
     simTick+=dt;if(simTick>0.35){simTick=0;updHUD();if(!MPs||mpHost){checkAch();checkQuest();checkTeamQ();missCheck();rangPruef();orteCheck();}
-      if(MPs&&mpHost)netFast({t:"sims",ca:(fahren&&driveCar?{x:driveCar.mesh.position.x,z:driveCar.mesh.position.z,r:carRot,vi:verkehr.indexOf(driveCar)}:null),a:sims.map(function(s){return {x:s.x,z:s.z,r:s.rot,p:s.pose,nd:s.needs,v:s.mesh.visible};}),k:kinder.map(function(k){return {x:k.x,z:k.z,r:k.rot,b:k.baby,n:k.name};}),np:npcs.map(function(n){return {t:n.typ,x:n.x,z:n.z,r:n.rot};})});
+      if(MPs&&mpHost)netFast({t:"sims",ca:(fahren&&driveCar&&!DUELL.an?{x:driveCar.mesh.position.x,z:driveCar.mesh.position.z,r:carRot,vi:verkehr.indexOf(driveCar)}:null),a:sims.map(function(s){return {x:s.x,z:s.z,r:s.rot,p:s.pose,nd:s.needs,v:s.mesh.visible};}),k:kinder.map(function(k){return {x:k.x,z:k.z,r:k.rot,b:k.baby,n:k.name};}),np:npcs.map(function(n){return {t:n.typ,x:n.x,z:n.z,r:n.rot};})});
       if(MPs&&mpHost){netTick++;if(netTick%8===0){netSend({t:"uhr",u:uhrzeit,d:tag});
         netSend({t:"love",v:liebe,ve:verlobt,he:verheiratet,sk:skills,ar:arbeiten,st:stats,ac:achDone});
         var wa9=furn.filter(function(f9){return f9.grow||f9.beet;}).map(function(f9){return {fid:f9.fid,w:f9.wachs||0};});
