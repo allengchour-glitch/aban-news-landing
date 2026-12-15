@@ -204,7 +204,7 @@ const AudioFX = (() => {
       return
     }
     const gap = name === 'hover' ? .075 : name === 'hit' ? .032 :
-      name === 'crusher' ? .076 : name === 'rupture' ? .16 : name === 'overkill' ? .32 : .05
+      name === 'crusher' ? .076 : name === 'rupture' || name === 'breakout' ? .16 : name === 'overkill' ? .32 : .05
     if (last.has(name) && t - last.get(name) < gap) return
     last.set(name, t)
     const r = .93 + .14 * Math.random()
@@ -218,7 +218,7 @@ const AudioFX = (() => {
       tone(d, 'triangle', hz(note), 0, len, level)
       tone(d, 'sine', hz(note)*2.01, 0, len*.55, level*.45)
     }
-    if (['go', 'smash', 'clash', 'ult', 'ko', 'win', 'lose', 'nova', 'counter', 'ascend', 'crusher', 'rupture'].includes(name) && current?.duck) {
+    if (['go', 'smash', 'clash', 'ult', 'ko', 'win', 'lose', 'nova', 'counter', 'ascend', 'crusher', 'rupture', 'showdown'].includes(name) && current?.duck) {
       const duck = current.duck
       const short = name === 'smash' || name === 'crusher'
       duck.gain.cancelScheduledValues(t)
@@ -313,6 +313,35 @@ const AudioFX = (() => {
         tone(0, 'triangle', 147, 880, .66, .15, { attack: .42 })
         tone(0, 'sine', 222, 887, .62, .115, { attack: .34 })
         air(0, 150, 4900, .78, .25, { attack: .52 })
+        break
+      case 'riftOpen':
+        // Der Kern zieht Luft ein und rastet mit einem hellen Klirren ein.
+        air(0,260,4850,.39,.37,{attack:.24})
+        tone(0,'triangle',118,710,.37,.23,{attack:.23,knee:[.26,705]})
+        tone(.24,'sine',732,702,.31,.17,{hold:.032})
+        tone(.249,'sine',1730,1690,.23,.099)
+        break
+      case 'riftTake':
+        // Schneller Energieschub mit dem Oberton des Kerns.
+        tone(0,'sine',215,66,.205,.4,{knee:[.04,93]})
+        air(0,930,6100,.18,.34,{attack:.034})
+        tone(.008,'triangle',255,1870,.18,.25,{knee:[.084,1610],hold:.078})
+        tone(.088,'sine',1675,1700,.25,.15,{hold:.026})
+        break
+      case 'breakout':
+        // Breite Druckwelle mit rauer Mitte für kleine Lautsprecher.
+        air(0,5100,380,.25,.61,{hold:.012})
+        tone(.004,'sine',192,39,.36,.55,{knee:[.046,81],hold:.039})
+        tone(.008,'sawtooth',337,75,.29,.26,{filter:[2050,195],hold:.033})
+        air(.052,370,2790,.31,.47,{attack:.049})
+        break
+      case 'showdown':
+        // Zwei gegenläufige Schnitte treffen sich im Schlussakzent.
+        air(0,670,7050,.17,.49,{attack:.056,pan:-.58})
+        air(.108,6400,310,.35,.55,{hold:.027,pan:.58})
+        tone(.112,'sine',178,40,.46,.52,{knee:[.073,67],hold:.081})
+        tone(.119,'sawtooth',267,64,.39,.24,{filter:[1510,133],hold:.065})
+        tone(.126,'triangle',2330,723,.414,.18,{knee:[.025,910],hold:.046})
         break
       case 'shot':
         tone(0, 'sawtooth', 915*r, 48, .28, .185, { filter: [2400, 181] })

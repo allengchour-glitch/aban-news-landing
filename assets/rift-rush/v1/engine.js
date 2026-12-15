@@ -1,6 +1,7 @@
 // Fixed-step simulation. The browser, canvas and hardware input are kept out of this file.
 const FLOOR=622, WALL=41;
 const cooldowns={skill:2.35,range:2.75,dash:.57,nova:6};
+const coreDelay=1.1,coreDuration=8;
 // Bedenkzeit in Sekunden und Wahrscheinlichkeiten pro Entscheidung.
 // Alle Stufen verwenden dieselben Treffer, Lebenspunkte und Abklingzeiten.
 const botLevels=[
@@ -60,6 +61,9 @@ class Fight{
     this.count=2.4;
     this.time=this.options.time||Infinity;
     this.elapsed=this.stop=this.shake=this.light=this.dark=0;
+    const four=this.options.tab===0&&this.options.mode===2&&this.roster.length===4;
+    this.rift=four&&(!this.options.online||this.options.rift===true)
+      ?{opened:0,next:4.5,core:null,duel:false,notice:null,hits:[[],[],[],[]]}:null;
     this.links=[null,null];this.attempts=new Set();this.ink=null;this.fractures=[];this.fx=[];this.shots=[];this.events=[];this.ghosts=[];this.callout=null;
     this.platforms=Stage.layout(this.stage);
     this.units=this.roster.map((seat,i)=>{
@@ -282,8 +286,88 @@ class Fight{
       g.action=null;g.stun=0;g.boost=0;g.frozen=0;g.pose='ko';g.block=false;
       g.vx=dir*520;g.vy=-440;g.ground=false;g.death=.001;
       f.seat.kos++;this.rumble(15,.11,.28);this.burst(x,y,'#fff',2);AudioFX.play('ko');
+      if(this.rift){
+        g.outAt=this.elapsed;
+        f.multi=this.elapsed-f.lastKO<=2?f.multi+1:1;
+        f.lastKO=this.elapsed;
+        this.rift.notice={kind:'ko',at:this.t,who:f.i,out:g.i,multi:f.multi}
+      }
+    }else if(this.rift&&!this.rift.duel&&!g.escape){
+      // Erst nach mehreren Treffern verschiedener Gegner aus der Zange befreien.
+      const hits=this.rift.hits[g.i];
+      while(hits.length&&this.t-hits[0].at>1.1)hits.shift();
+      hits.push({at:this.t,from:f.i});
+      if(hits.length>=3&&g.stun&&hits.some(h=>h.from!==f.i)){
+        hits.length=0;
+        g.stun=g.frozen=g.pressure=g.vx=g.vy=0;
+        g.rebound=g.bowling=null;
+        g.escape=9;g.inv=.48;g.pose='guard';
+        this.riftWave(g,true)
+      }
     }
     return true
+  }
+  riftWave(f,escape){
+    const radius=escape?235:175;
+    for(const g of this.units){
+      if(g===f||!g.hp||g.inv||g.armor||g.block||g.action?.super)continue;
+      const dx=g.x-f.x,dy=g.y-f.y;
+      if(dx*dx+dy*dy>radius*radius)continue;
+      // Die Welle schafft Platz, ohne Treffer, Schaden oder K. o. gutzuschreiben.
+      g.vx=(Math.sign(dx)||-g.dir)*(escape?890:660);
+      g.vy=-265;g.ground=false;g.stun=Math.max(g.stun,.21);
+      g.action=g.rebound=g.bowling=null;g.pose='hurt'
+    }
+    const c=escape?f.seat.tint||f.color:'#ffe331';
+    this.effect('riftWave',f.x,f.y-53,c,.53,{size:radius});
+    this.burst(f.x,f.y-53,c,1.18);
+    this.rumble(7,.04,.06);
+    if(!this.rift.notice||this.rift.notice.kind!=='ko'||this.t-this.rift.notice.at>.75)
+      this.rift.notice={kind:escape?'escape':'take',at:this.t,who:f.i};
+    AudioFX.play(escape?'breakout':'riftTake')
+  }
+  riftStep(dt,alive){
+    const r=this.rift;
+    if(r.duel)return;
+    if(alive===2){
+      r.core=null;r.duel=true;
+      const [a,b]=this.units.filter(f=>f.hp);
+      for(const f of [a,b]){
+        f.energy=100;
+        this.effect('sigil',f.x,f.y-52,f.color,.79,{size:112})
+      }
+      const multi=r.notice?.kind==='ko'?r.notice.multi:0;
+      r.notice={kind:'duel',at:this.t,who:a.x<b.x?a.i:b.i,other:a.x<b.x?b.i:a.i,multi};
+      this.rumble(9,.17,.08);AudioFX.play('showdown');
+      return
+    }
+    if(!r.core){
+      if(this.elapsed<r.next)return;
+      // Die erste Position liegt in der Mitte. Danach wechseln die Seiten.
+      const side=this.round%2?1:-1;
+      const x=r.opened===0?640:640+(r.opened%2?side:-side)*320;
+      r.opened++;
+      r.core={x,y:FLOOR-59,age:0};
+      AudioFX.play('riftOpen');
+      return
+    }
+    const core=r.core;
+    core.age+=dt;
+    if(core.age<coreDelay)return;
+    if(core.age>=coreDuration){r.core=null;r.next=this.elapsed+6;return}
+    // Erst alle Abstände vergleichen. Bei Gleichstand gewinnt kein Platz automatisch.
+    let closest=null,best=76*76+1;
+    for(const f of this.units){
+      if(!f.hp||f.stun||f.frozen)continue;
+      const dx=f.x-core.x,dy=f.y-59-core.y,d=dx*dx+dy*dy;
+      if(d<best){best=d;closest=f}
+      else if(d===best)closest=null
+    }
+    if(!closest)return;
+    r.core=null;r.next=this.elapsed+12;
+    closest.energy=100;
+    closest.cd.skill=closest.cd.range=closest.cd.nova=0;
+    this.riftWave(closest,false)
   }
   area(f,x,y,w,h,dmg,kx,ky,opts={}){
     for(const g of this.units){
@@ -1042,6 +1126,16 @@ class Fight{
     this.cameraX=clamp(this.cameraX+((x1+x2)/2-this.cameraX)*dt*6,w,1280-w);
     this.cameraY=clamp(this.cameraY+((y1+y2)/2-164-this.cameraY)*dt*6,h,720-h);
   }
+  standings(){
+    // Rundensiege zählen zuerst, dann die HP und zuletzt die Überlebenszeit.
+    const compare=(a,b)=>this.wins[b.team]-this.wins[a.team]||b.hp-a.hp||(b.outAt||0)-(a.outAt||0);
+    const sorted=this.units.slice().sort(compare);
+    let rank=1;
+    return sorted.map((f,i)=>{
+      if(i&&compare(sorted[i-1],f))rank=i+1;
+      return {rank,seat:f.seat}
+    })
+  }
   finishRound(){
     const points=[0,0,0,0];
     for(const f of this.units)points[f.team]+=f.hp;
@@ -1124,6 +1218,10 @@ class Fight{
     }
     this.advanceShots(dt);
     for(const f of this.units)if(typeof stepFighterPose==='function')stepFighterPose(f,this.t,dt);
-    if(!this.practice&&(this.time<=0||new Set(this.units.filter(f=>f.hp).map(f=>f.team)).size<=1))this.finishRound();
+    if(!this.practice){
+      const alive=new Set(this.units.filter(f=>f.hp).map(f=>f.team)).size;
+      if(this.time<=0||alive<=1)this.finishRound();
+      else if(this.rift)this.riftStep(dt,alive)
+    }
   }
 }

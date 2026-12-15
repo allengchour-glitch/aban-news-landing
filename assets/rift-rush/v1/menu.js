@@ -287,7 +287,7 @@ function closePanel(){
   }else{currentModal='';modal.close()}
 }
 function showMode(){
-  const descriptions=['Zwei Kämpfer treten gegeneinander an.','Dreikampf. Nur einer bleibt stehen.','Vier Kämpfer. Jeder gegen jeden.','Kein Teamschaden. Startet beide Ultimates innerhalb von 1,2 Sekunden für ein Team-Finale.','Drei Helden gegen einen riesigen Boss mit dreifachen HP. Auch der Boss ist spielbar.'];
+  const descriptions=['Zwei Kämpfer treten gegeneinander an.','Dreikampf. Nur einer bleibt stehen.','Hol dir den goldenen Kern für Ultimate und Nova. Im Finalduell starten beide mit voller Energie.','Kein Teamschaden. Startet beide Ultimates innerhalb von 1,2 Sekunden für ein Team-Finale.','Drei Helden gegen einen riesigen Boss mit dreifachen HP. Auch der Boss ist spielbar.'];
   panel('mode','Spielmodus',(typeof RoomLink==='undefined'?'':btn('party',icon('swords')+'Online · Alle gegen alle',0,'primary')+title('An diesem Gerät'))+modes.map((m,i)=>`<button class="choice" aria-pressed="${cfg.mode===i}" ${dataAct('chooseMode',i)}>
     <b>${['1 vs. 1','1 vs. 1 vs. 1','4 Spieler','2 vs. 2','3 vs. 1'][i]}</b><div>${m}<p>${descriptions[i]}</p></div>${icon(cfg.mode===i?'check':'next')}</button>`).join('')+
     '<p>Über die Spielerfelder am Porträt kannst du Freunde hinzufügen oder die CPU einstellen.</p>');
@@ -459,6 +459,7 @@ function controlsPanel(k=0,keyboard=false){
     '<p class="extraMoves"><b>Nova</b> &nbsp; '+moveCommands(keys)[7]+' &nbsp; · &nbsp; <b>Konter bei Parade</b> &nbsp; '+moveCommands(keys)[8]+'</p>'+
     '<p>Halte Kombo für drei Treffer. Springe an einer Wand erneut. Springe nach einem schweren Treffer direkt hinterher. Blocke kurz vor einem Treffer für eine Parade. Block + Dash befreit dich nach zwei Kombotreffern (9 s Abklingzeit). Ein Dash bricht Angriffe ab. Probiere Techniken auch in der Luft und mit gedrückter Abwärtsrichtung.</p>'+
     '<p><b>Titanenfaust</b> · '+keys[3]+' + '+keys[6]+' am Boden, wenn dein Dash bereit ist. Die Faust schleudert einen Gegner durch die Arena. Ein schwerer Lufttreffer zerbricht instabile Plattformen und trifft Gegner im Umkreis.</p>'+
+    '<p><b>Viererduell</b> · Lauf zum goldenen Kern für volle Energie und alle Spezialtechniken. Treffen dich mehrere Gegner dreimal in kurzer Folge, stößt du sie automatisch zurück. Im Finale bekommen beide ihre Ultimate.</p>'+
     '<p><b>Chaos</b> · Triff an der Wand mit dem dritten Komboschlag oder in der Luft mit Schwer. Abprallende Gegner können andere Gegner umwerfen. Drücke direkt vor dem Aufprall Block für einen Ausbruch mit „NOPE!“. F3 zeigt die Bildrate.</p>'+
     (k===1?'<p>Ohne Ziffernblock tauscht Set 2 die belegten Tasten mit den anderen Sets.</p>'+btn('laptop','Set 2 ohne Ziffernblock'):'')+
     (k!==4?btn('defaults','Alle Tasten zurücksetzen'):'')+foot(),true);
@@ -604,11 +605,12 @@ function result(){
     AudioFX.scene('result');AudioFX.play(won?'win':'lose')
   }
   const own=game.results[me];
+  const board=game.rift?game.standings():game.roster.map(seat=>({seat}));
   const line=draw?'Unentschieden':game.team?(won?'Team Blau':game.raid?'Der Boss':'Team Rot')+' gewinnt':escapeHTML(champ.seat.profile||champ.hero.name)+' gewinnt';
   panel('result',cleared?'Arcade geschafft!':line,
     (champ?`<div class="victor"><img src="${img(champ.hero.index)}" alt=""><b>${escapeHTML(game.team?line:champ.seat.display)}</b></div>`:'')+
     '<div class="score"><small>Kämpfer</small><small>Runden</small><small>Schaden</small><small>Kombo</small><small>K. o.</small>'+
-    game.roster.map(f=>`<b style="color:${f.tint}">${escapeHTML(f.display)}</b><span>${game.wins[f.team]}</span><span>${f.damage}</span><span>${f.best}</span><span>${f.kos}</span>`).join('')+'</div>'+
+    board.map(({seat:f,rank})=>`<b style="color:${f.tint}">${rank?rank+'. ':''}${escapeHTML(f.display)}</b><span>${game.wins[f.team]}</span><span>${f.damage}</span><span>${f.best}</span><span>${f.kos}</span>`).join('')+'</div>'+
     (own?Progress.summary(own.before,own.after):'')+
     (game.options.online?btn('roomReturn','Zurück in den Raum',0,'primary'):
     btn(next?'nextArcade':cleared?'againArcade':'restart',next?'Nächster Kampf':cleared?'Neue Arcade-Leiter':game.arcade?'Nochmal versuchen':'Revanche',0,'primary'))+
