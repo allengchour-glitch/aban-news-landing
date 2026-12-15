@@ -747,3 +747,4 @@
 2026-12-15T07:27:41.000Z	luxe-epic-glamour.wav	37.54	beauty	bildreel-augencreme-ringe-und-feuchtigkeit-261504	stimme:nein	anteil	quelle:bild
 2026-12-15T08:20:16.552Z	luxe-epic-elegant.wav	1.8	home	cjreel-1772796977965707264	stimme:nein	anteil
 2026-12-15T18:42:03.000Z	luxe-epic-tech.wav	7.86	allgemein	bildreel-buchstaben-formen-set-fur-epoxidharz-142106	stimme:nein	anteil	quelle:bild
+2026-12-15T19:26:29.742Z	luxe-epic-hybrid.wav	22.62	allgemein	cjreel-321BF732-72FD-4921-B291-7AEBAFB86F0F	stimme:nein	anteil
