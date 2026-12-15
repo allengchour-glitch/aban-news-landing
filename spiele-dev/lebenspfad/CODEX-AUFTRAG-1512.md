@@ -26,7 +26,7 @@ Der Besitzer will Lebenspfad als «sehr gutes Spiel» (15.12.: «mache alles bes
 5. **Gang verfeinern.** Anlaufen und Abbremsen am Zuganfang und Zugende, Kurvenlage, Treppen bei Höhenwechsel der Felder. Werkzeug: `gang-bogen.cjs` (Winkel und tiefste Sohle je Bild).
 6. **`solo-qa.cjs` lokal lauffähig machen.** Sie verlangt eine CSP-Kopfzeile; der einfache Testserver sendet keine. Entweder einen Testserver mit den Kopfzeilen aus `_headers` beilegen oder die Prüfung per Umgebungsvariable abschaltbar machen.
 7. **`charakter-qa.cjs`: 8 Fehler «Alter 0–3».** Auf `origin/main` vor dem 15.12. genauso rot. Ursache suchen: Prüfung veraltet oder echter Fehler der Spezial-Figuren.
-8. **Online-Lobby.** Claude übernimmt aus Rift Rush: QR-Einladung, Name ändern in der Lobby, Platzliste, Entfernen durch den Host, Raumwertung. Falls das beim Lesen dieses Auftrags noch fehlt: nicht doppelt bauen, erst `SHARED-MEMORY.md` und `CLAUDE.md` lesen.
+8. **Online-Lobby: Rest.** Erledigt am 15.12. durch Claude (`LOBBY.md`): Platzliste, Name ändern, Entfernen, QR-Einladung, Link-Bereinigung. Offen: Raumwertung über mehrere Runden (Eingriff in `showEnd`, nur Anzeige, kein Spielzustand) und eine Frist für stumme Gäste in der Lobby. Vorher mit zwei echten Geräten prüfen, ob Entfernen und Nachrücken zuverlässig sind.
 
 ## Abgabe
 
