@@ -341,10 +341,14 @@ const Room=(()=>{
     paused=value;resetInputs();
     if(value){
       AudioFX.scene('pause');
-      panel('roomPause','Online-Pause',
-        (host()?btn('roomResume','Weiterkämpfen',0,'primary'):'<p>Der Gastgeber kann den Kampf fortsetzen.</p>')+
-        btn('roomExit',host()?'Raum schließen':'Raum verlassen'),false,true)
+      showPause()
     }else{modal.close();currentModal='';AudioFX.scene('fight')}
+  }
+  function showPause(){
+    if(phase!=='match'||!paused)return;
+    panel('roomPause','Online-Pause',
+      (host()?btn('roomResume','Weiterkämpfen',0,'primary'):'<p>Der Gastgeber kann den Kampf fortsetzen.</p>')+
+      assistOptions()+btn('roomExit',host()?'Raum schließen':'Raum verlassen'),false,true)
   }
   function pause(){
     if(paused||phase!=='match')return;
@@ -403,5 +407,5 @@ const Room=(()=>{
   addEventListener('hashchange',invite);
   addEventListener('pagehide',()=>{if(link)shutdown()});
   queueMicrotask(invite);
-  return {open,frame,pause,action,closePanel,get active(){return !!link}}
+  return {open,frame,pause,showPause,action,closePanel,get active(){return !!link}}
 })();

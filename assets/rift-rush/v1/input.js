@@ -4,27 +4,67 @@ let pads=[],oldPads=[],tick=0,lag=0,loopId=0;
 const dt=1/120;
 const touchArea=$('#touch');
 const chords=new Map();
-let meters=[];
+let meters=[],specialKey='';
 function clearKeys(){
-  down.clear();pending.clear();touches.clear();taps.clear();chords.clear();
+  down.clear();pending.clear();touches.clear();taps.clear();chords.clear();specialKey='';
   touchArea.querySelectorAll('.held').forEach(el=>el.classList.remove('held'));
   if(game&&!game.options.online)for(const f of game.units){f.inputs={};f.queue={}}
 }
+// Die Hilfe erzeugt nur normale Eingaben. Online wird auch bei gemischten
+// Belegungen dieselbe Bitmaske wie bei der klassischen Steuerung übertragen.
+function followCombo(state,f){
+  if(!state.light||state.left||state.right||state.jump||state.down||state.dash||
+    state.heavy||state.skill||state.range||state.ult||state.guard||!f.hp)return;
+  const target=game.target(f);
+  if(!target)return;
+  const dx=target.x-f.x,dy=target.y-f.y;
+  const far=Math.abs(dx)>72+f.hero.reach;
+  if(far)state[dx<0?'left':'right']=true;
+  // Auf eine höhere Ebene springen oder eine Plattform verlassen.
+  if(dy<-80&&f.ground&&target.ground&&Math.abs(dx)<174)state.jump=true;
+  if(dy>80&&f.ground&&f.platform)state.down=true;
+  if(far||Math.abs(dy)>80)state.light=false
+}
+function chooseSpecial(f,guard){
+  if(guard||f.riposte)return 'skill';
+  const target=game.target(f);
+  const near=target&&Math.abs(target.x-f.x)<175+f.hero.reach;
+  if(!f.cd.skill&&(near||f.cd.range))return 'skill';
+  return f.cd.range&&f.cd.skill<f.cd.range?'skill':'range'
+}
 function readInput(d){
   const state={};
+  const localTouch=game.options.touch&&d===seat(0).device;
   actions.forEach((k,i)=>{
     if(d<4){
       const key=bindings[d][i];
       state[k]=down.has(key)||pending.has(key)
     }else state[k]=!!pads[d-4]?.[padIndices[i]];
-    if(d===seat(0).device&&game.options.touch&&(taps.has(k)||[...touches.values()].includes(k)))state[k]=true
+    if(localTouch&&taps.has(k))state[k]=true
   });
-  if(game.options.touch&&d===seat(0).device&&(taps.has('nova')||[...touches.values()].includes('nova'))){
-    state.skill=state.range=true;
+  const f=game.options.online?game.units[game.options.localSeat]:game.units.find(u=>u.device===d);
+  if(localTouch){
+    let nova=taps.has('nova'),special=taps.has('special');
+    for(const key of touches.values()){
+      if(key==='nova')nova=true;
+      else if(key==='special')special=true;
+      else if(key)state[key]=true
+    }
+    if(nova)state.skill=state.range=true;
+    if(prefs.simple&&f&&special&&!nova){
+      // Eine Berührung bleibt bei einer Technik, auch wenn der Gegner
+      // die Distanz wechselt oder die Abklingzeit gerade begonnen hat.
+      if(!specialKey||taps.has('special'))specialKey=chooseSpecial(f,state.guard);
+      state[specialKey]=true;
+      if(state.light&&f.ground&&!state.guard)state.down=true;
+      chords.delete(d);
+      return state
+    }
+    specialKey=''
   }
+  if(prefs.simple&&f)followCombo(state,f);
   // Give two fingers a short overlap window. Release a tap immediately,
   // and never delay a guard, directional move, held beam or basic attack.
-  const f=game.options.online?game.units[game.options.localSeat]:game.units.find(u=>u.device===d);
   const solo=state.skill!==state.range;
   const previous=chords.get(d);
   if(!f||state.guard||state.down||f.riposte||f.cd.nova||!solo){
@@ -120,9 +160,13 @@ function configureTouch(){
   game.options.touch=active;touchArea.hidden=!active;
   meters=[];
   if(active){
-    const layout={left:'←',right:'→',down:'↓',jump:'↑',guard:'Block',dash:'Dash',light:'Hit',heavy:'Stark',skill:'S1',range:'S2',ult:'Ult',nova:'Nova'};
-    touchArea.innerHTML=Object.entries(layout).map(([k,v])=>'<button data-touch="'+k+'">'+v+'</button>').join('');
-    meters=['skill','range','ult','dash','nova'].map(key=>({key,el:touchArea.querySelector('[data-touch='+key+']')}));
+    touchArea.classList.toggle('simple',prefs.simple);
+    const layout=prefs.simple?
+      {left:'←',right:'→',jump:'↑',guard:'Block',light:'Kombo',special:'Spezial',nova:'Nova',ult:'Ult'}:
+      {left:'←',right:'→',down:'↓',jump:'↑',guard:'Block',dash:'Dash',light:'Hit',heavy:'Stark',skill:'S1',range:'S2',ult:'Ult',nova:'Nova'};
+    const names={left:'Links',right:'Rechts',jump:'Springen',down:'Abwärts',ult:'Ultimate',light:prefs.simple?'Kombo halten':'Hit',special:'Spezial',skill:'Technik 1',range:'Technik 2'};
+    touchArea.innerHTML=Object.entries(layout).map(([k,v])=>'<button data-touch="'+k+'" aria-label="'+(names[k]||v)+'">'+v+'</button>').join('');
+    meters=(prefs.simple?['special','ult','nova']:['skill','range','ult','dash','nova']).map(key=>({key,el:touchArea.querySelector('[data-touch='+key+']')}));
     drawTouchMeters();
   }
   BattleHUD.install(game);
@@ -131,7 +175,8 @@ function drawTouchMeters(){
   BattleHUD.tick(game);
   const f=game.units[game.options.localSeat??0];
   for(const m of meters){
-    const percent=m.key==='ult'?Math.floor(f.energy):Math.floor(100*(1-f.cd[m.key]/cooldowns[m.key]));
+    const key=m.key==='special'?chooseSpecial(f,false):m.key;
+    const percent=key==='ult'?Math.floor(f.energy):Math.floor(100*(1-f.cd[key]/cooldowns[key]));
     if(m.last===percent)continue;
     m.last=percent;
     m.el.style.setProperty('--charge',clamp(percent,0,100)+'%');
