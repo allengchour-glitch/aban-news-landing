@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-15T19:50Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-15T20:47Z
 
-Aktive gescannt: 60 · ohne Kategorie: 60 · heute gesetzt: 41 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 33 · ohne Kategorie: 33 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- fleckenentfernungsstift-miniatur-lasergerat-521984 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- indian-god-mud-reinigungsmaske-pulver-3afaba · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- xiangsi-holz-magnetischer-messerhalter-4-seiti-653900 · Küche & Bar → Home & Garden > Kitchen & Dining
-- augenbrauenrasierer-mit-zubehor-e99e13 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- led-phototherapiegerat-fur-aknebehandlung-d46587 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- acne-essence-30-ml-200896 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- traubenkernol-fur-gesichtspflege-cc411f · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- gesichtspflege-reinigungsschwamm-mit-kurkuma-k-613900 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- gesichtsol-aufsaug-blatter-100-stuck-692544 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- goldener-gesichts-massage-stab-223ba2 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
 
