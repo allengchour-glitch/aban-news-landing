@@ -164,6 +164,9 @@ window.addEventListener('keydown',e=>{
       e.preventDefault();
       if(!e.repeat)setBinding(e.code);
     }
+    if(!e.isComposing&&e.key==='Enter'&&e.target.id==='playerKey'){
+      e.preventDefault();modal.querySelector('[data-act=loadCloud]')?.click();return
+    }
     if(!e.isComposing&&e.key==='Enter'&&e.target.id==='roomNickname'){
       e.preventDefault();modal.querySelector('[data-act=roomNameSave]')?.click();return
     }
