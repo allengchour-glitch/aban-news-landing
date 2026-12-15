@@ -229,6 +229,15 @@ function startFight(){
 function enterBattle(options){
   modal.close();currentModal='';clearKeys();paused=false;
   game=new Fight(options);
+  // Nur die eigenen menschlichen Plätze verknüpfen. Die ID bleibt auf diesem
+  // Gerät, selbst wenn zwei Teilnehmer online denselben Spitznamen wählen.
+  if(!game.practice)for(const f of game.roster){
+    if(f.device<0||options.online&&f.i!==options.localSeat)continue;
+    const i=options.online?0:f.i;
+    f.profileId=Profiles.prepare(i,f.hero.index);
+    f.profile=playerNames[i];
+    f.display=f.tag+' · '+f.profile
+  }
   lobby.hidden=true;battle.hidden=false;
   window.scrollTo(0,0);configureTouch();
   scoreBattle();AudioFX.scene('fight');

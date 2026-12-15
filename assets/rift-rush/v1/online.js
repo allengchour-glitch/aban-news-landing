@@ -1,5 +1,5 @@
 // Ein Gastgeber ordnet alle Eingaben. Jeder Browser zeichnet den Kampf selbst.
-// Die Profile, Statistiken und Grafikeinstellungen bleiben auf dem eigenen Gerät.
+// Als Profilwerte teilen wir im Raum nur Spitzname, Held, Level und Siege.
 const Room=(()=>{
   let renaming='',nextLobby=null,link=null,code='',id=-1,phase='',players=[],rules,watch,epoch=0;
   let message='',choosing=false,chosenPage=0,me=0;
@@ -10,8 +10,10 @@ const Room=(()=>{
   const validId=k=>Number.isInteger(k)&&k>=0&&k<4;
   const send=(m,to=0)=>link?.send(to,m);
   const level=()=>Progress.rank(Profiles.get(playerNames[0])?.stats).level;
+  const wins=()=>Profiles.get(playerNames[0])?.stats.wins||0;
+  const safeWins=n=>Number.isSafeInteger(n)&&n>=0?n:null;
   const safeLevel=n=>Number.isInteger(n)&&n>0&&n<=999999?n:1;
-  const player=k=>({id:k,hero:seat(0).hero,name:playerNames[0],ready:k===0,level:level(),wins:0});
+  const player=k=>({id:k,hero:seat(0).hero,name:playerNames[0],ready:k===0,level:level(),total:wins(),wins:0});
   const validPerson=p=>p&&validId(p.id)&&validHero(p.hero)&&typeof p.name==='string'&&p.name.length<=14&&!!Profiles.clean(p.name);
   const validRoster=ps=>Array.isArray(ps)&&ps.length<=4&&ps.every(validPerson)&&
     ps[0]?.id===0&&ps.some(p=>p.id===id)&&new Set(ps.map(p=>p.id)).size===ps.length;
@@ -27,7 +29,7 @@ const Room=(()=>{
     refresh()
   }
   function refresh(){
-    if(phase!=='lobby'||choosing||currentModal==='result')return;
+    if(phase!=='lobby'||choosing||game?.phase==='done')return;
     const p=mine();if(!p)return;
     const ready=players.length>=2&&players.every(x=>x.ready);
     const label=host()?(players.length<2?'Auf Mitspieler warten':ready?'Kampf starten':'Noch nicht alle bereit'):p.ready?'Bereit ✓ · Ändern':'Bereit';
@@ -37,18 +39,22 @@ const Room=(()=>{
       const you=u.id===id;
       return '<div class="member'+(you?' mine':'')+'" style="--who:'+slotColors[i]+'"><img alt="" src="'+img(u.hero)+'">'+
         '<div><b>'+escapeHTML(u.name)+(you?' · Du':'')+'</b><small>P'+(i+1)+' · Lv. '+u.level+' · '+roster[u.hero].name+'</small>'+
-        (players.some(x=>x.wins)?'<span class="roomWins">'+icon('trophy')+u.wins+(u.wins===1?' Sieg':' Siege')+'</span>':'')+'</div>'+
+        '<div class="memberScore">'+(players.some(x=>x.wins)?'<span class="roomWins">'+icon('trophy')+u.wins+(u.wins===1?' Sieg':' Siege')+'</span>':'')+
+        (u.total===null?'':'<span class="roomTotal">'+u.total+(players.some(x=>x.wins)?' gesamt':u.total===1?' Sieg gesamt':' Siege gesamt')+'</span>')+'</div></div>'+
         (you?btn('roomHero','Held ändern',0,'mini'):host()?btn('roomKick','Entfernen',u.id,'mini'):'')+
         '<span class="'+(u.ready?'yes':'')+'">'+(i===0?'Host':u.ready?'Bereit':'Wählt')+'</span></div>'
     }).join('');
+    const total=wins();
     panel('room','Alle gegen alle',
       '<div class="roomHeading"><div><small>Raumcode</small><b id="roomPin">'+code+'</b></div>'+
       btn('roomQR','QR-Code',0,'mini')+btn('roomCopy','Link kopieren',0,'mini')+'</div>'+
       '<p class="roomMessage" role="status">'+escapeHTML(message)+'</p>'+
       '<div class="roomCount">'+icon('user')+players.length+' / 4 · '+stages[rules.stage]+' · '+rules.hp+' HP · '+(rules.time?rules.time+' s':'∞')+'</div>'+
       '<div class="members">'+list+'</div>'+
+      (players.some(p=>p.wins)?'<p class="roomSession">Pokale zählen Siege in diesem Raum.</p>':'')+
       '<button class="primary" data-act="'+(host()?'roomStart':'roomReady')+'" '+(host()&&!ready?'disabled':'')+'>'+label+'</button>'+
-      '<div class="roomTools">'+btn('roomName','Name ändern')+btn('roomLevel','Level '+level())+btn('roomExit',host()?'Raum schließen':'Raum verlassen')+'</div>',false,true);
+      '<div class="roomTools">'+btn('roomName','Name ändern')+btn('roomLevel','Level '+level())+btn('roomExit',host()?'Raum schließen':'Raum verlassen')+'</div>'+
+      btn('roomBalance',icon('trophy')+'Meine Bilanz · '+total+(total===1?' Sieg gesamt':' Siege gesamt')),false,true);
     modal.classList.add('partyDialog')
   }
   function editName(){
@@ -137,7 +143,7 @@ const Room=(()=>{
           refresh()
         }else{
           seen.set(0,performance.now());
-          send({t:'hello',level:level(),name:playerNames[0],hero:seat(0).hero});
+          send({t:'hello',level:level(),total:wins(),name:playerNames[0],hero:seat(0).hero});
           waiting('Platz wird reserviert …')
         }
         watch=setInterval(heartbeat,1000)
@@ -157,10 +163,10 @@ const Room=(()=>{
       const p=players.find(u=>u.id===k);
       if(phase==='lobby'){
         if(m.t==='hello'&&!p&&players.length<4&&validPerson({id:k,hero:m.hero,name:m.name})){
-          players.push({id:k,hero:m.hero,name:Profiles.clean(m.name),ready:false,level:safeLevel(m.level),wins:0});
+          players.push({id:k,hero:m.hero,name:Profiles.clean(m.name),ready:false,level:safeLevel(m.level),total:safeWins(m.total),wins:0});
           message='';announce()
-        }else if(p&&m.t==='level'&&safeLevel(m.level)!==p.level){
-          p.level=safeLevel(m.level);announce()
+        }else if(p&&m.t==='level'&&(safeLevel(m.level)!==p.level||safeWins(m.total)!==p.total)){
+          p.level=safeLevel(m.level);p.total=safeWins(m.total);announce()
         }else if(p&&m.t==='rename'&&typeof m.name==='string'&&m.name.length<=14&&Profiles.clean(m.name)){
           p.name=Profiles.clean(m.name);p.ready=false;announce()
         }else if(p&&m.t==='pick'&&validHero(m.hero)){
@@ -184,7 +190,7 @@ const Room=(()=>{
       if(phase==='match'){nextLobby=m;return}
       if(renaming&&m.players.find(p=>p.id===id).name!==renaming)return;
       renaming='';
-      players=m.players.map(p=>({id:p.id,name:Profiles.clean(p.name),hero:p.hero,ready:!!p.ready,level:safeLevel(p.level),
+      players=m.players.map(p=>({id:p.id,name:Profiles.clean(p.name),hero:p.hero,ready:!!p.ready,level:safeLevel(p.level),total:safeWins(p.total),
         wins:Number.isSafeInteger(p.wins)&&p.wins>0?p.wins:0}));
       if(mine().name!==playerNames[0])return shutdown('Spielername stimmt nicht überein. Bitte erneut beitreten.');
       rules=m.rules;phase='lobby';
@@ -320,8 +326,8 @@ const Room=(()=>{
     if(game.phase==='done'){
       if(players[game.winner])players[game.winner].wins++;
       clearKeys();result();phase='lobby';
-      mine().level=level();
-      if(!host())send({t:'level',level:level()});
+      mine().level=level();mine().total=wins();
+      if(!host())send({t:'level',level:level(),total:wins()});
       players.forEach(p=>p.ready=p.id===0);
       if(host())announce();
       else if(nextLobby){receive(0,nextLobby);nextLobby=null}
@@ -359,13 +365,17 @@ const Room=(()=>{
         break
       }
       case 'roomQR':qr();break;
+      case 'roomBalance':
+        choosing=true;
+        if(!host()&&p.ready)send({t:'ready',ready:false});
+        Career.show(Profiles.get(playerNames[0]),'close');break;
       case 'roomLevel':
         choosing=true;
         if(!host()&&p.ready)send({t:'ready',ready:false});
         Progress.show(Profiles.get(playerNames[0]),'close');break;
       case 'roomName':editName();break;
       case 'roomNameSave':saveName();break;
-      case 'roomReturn':leaveFight();if(!host())send({t:'level',level:level()});refresh();break;
+      case 'roomReturn':leaveFight();if(!host())send({t:'level',level:level(),total:wins()});refresh();break;
       case 'roomStart':start();break;
       case 'roomReady':if(!host())send({t:'ready',ready:!p.ready});break;
       case 'roomKick':if(host()&&n)link.kick(n);break;

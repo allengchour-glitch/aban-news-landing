@@ -3,7 +3,7 @@
 const Replay=(()=>{
   const count=420;
   const container=document.querySelector('#replay');
-  let frames=[],index=0,length=0,step=0,playing=false,speed=1,active=false,at=0,last=0,dialogBefore;
+  let frames=[],index=0,length=0,step=0,playing=false,speed=1,active=false,at=0,last=0;
   const pauseButton=document.querySelector('#battle [data-act="pause"]');
   // A rig is replaced as a whole by stepFighterPose, including its body array.
   // Hero definitions and move data are static. Other live combat objects never
@@ -14,7 +14,7 @@ const Replay=(()=>{
   function reset(){
     frames=[];effects=new WeakMap();length=index=step=at=last=0;
     fxView.length=0;inkView.parts=null;
-    container.hidden=true;pauseButton.hidden=false;active=false;dialogBefore=null;
+    container.hidden=true;pauseButton.hidden=false;active=false;
   }
   function pose(out,f){
     out.hero=f.hero;out.rig=f.rig;out.pose=f.pose;out.progress=f.progress;
@@ -178,7 +178,7 @@ const Replay=(()=>{
   function open(){
     if(active||!length)return;
     active=true;at=last=0;playing=true;speed=1;
-    dialogBefore=modal.innerHTML;modal.close();currentModal='replay';
+    modal.close();currentModal='replay';
     pauseButton.hidden=true;touchArea.hidden=true;container.hidden=false;
     container.innerHTML=`<div class="replayTag">Replay</div>
       <button data-act="playback" title="Pause / Wiedergabe">${icon('pause')}</button>
@@ -209,8 +209,8 @@ const Replay=(()=>{
   function close(){
     if(!active)return;
     active=false;container.hidden=true;pauseButton.hidden=false;
-    currentModal='result';modal.innerHTML=dialogBefore;modal.showModal();
-    modal.querySelector('[data-act=replay]').focus({preventScroll:true});dialogBefore=null;
+    result();
+    modal.querySelector('[data-act=replay]')?.focus({preventScroll:true});
   }
   return {reset,record,open,toggle,cycleSpeed,loop,close,get active(){return active},get length(){return length}}
 })();
