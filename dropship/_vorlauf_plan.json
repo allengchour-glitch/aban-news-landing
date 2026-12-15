@@ -1029,46 +1029,67 @@
   "pin-20261218T1840": {
    "basis_utc": "2026-12-18T18:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "herren-biker-jacke-im-retro-look",
+    "pid:15523963306369"
+   ],
    "letzter_versuch": "2026-12-15T22:28:44Z",
-   "mc_ids": [],
+   "mc_ids": [
+    470275546
+   ],
    "reserviert_um": "2026-12-15T22:28:44Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-18T18:40:00Z",
    "versuche": 1
   },
   "pin-20261218T2050": {
    "basis_utc": "2026-12-18T20:50:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:55:33Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:55:33Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "freizeitshirt-mit-blumenprint-locker-geschnitt",
+    "pid:15523951837569"
+   ],
+   "letzter_versuch": "2026-12-15T22:29:34Z",
+   "mc_ids": [
+    470276175
+   ],
+   "reserviert_um": "2026-12-15T22:29:34Z",
+   "status": "geplant",
    "termin_utc": "2026-12-18T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261219T1340": {
    "basis_utc": "2026-12-19T13:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:55:47Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:55:47Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "hawaii-hemd-aus-eisseide-mit-blumenmuster",
+    "pid:15523939058049"
+   ],
+   "letzter_versuch": "2026-12-15T22:29:59Z",
+   "mc_ids": [
+    470276789
+   ],
+   "reserviert_um": "2026-12-15T22:29:59Z",
+   "status": "geplant",
    "termin_utc": "2026-12-19T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261219T1610": {
    "basis_utc": "2026-12-19T16:10:00Z",
    "format": "pin",
    "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:56:00Z",
+   "letzter_versuch": "2026-12-15T22:30:25Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:56:00Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-15T22:30:25Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-19T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261219T1840": {
    "basis_utc": "2026-12-19T18:40:00Z",
@@ -2657,6 +2678,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-15T22:28:44Z",
+ "stand": "2026-12-15T22:30:25Z",
  "version": 1
 }

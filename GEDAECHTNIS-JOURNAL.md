@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-15 · 📌 Vorlauf verbrannte seine Zeit am selben Pin
+Vorlauf füllte nach dem rollenden Fenster nur 2 von 83 Slots. `_vorlauf_log.tsv`: 122 Pin-Versuche (19:53–21:57 UTC) wählten jedes Mal dasselbe Hemd und scheiterten an «Preis geändert oder Kaufbarkeit nicht bestätigt» (günstigste Variante ausverkauft / >50 Varianten). Die Prüfung stand nur in `pinPlanen` direkt vor dem Planen, die Kandidatenwahl kannte sie nicht → derselbe Kandidat bei jedem Lauf, ~13 s je Versuch, das 38-min-Budget war weg, bevor Reel/YouTube drankamen. Fix `metricool_pinterest_pin.mjs`: `kaufbarJetzt()` (dieselbe `pinPreisBestaetigt`-Prüfung) VOR OCR/Jury in der Auswahl; Trockenlauf überspringt 3 nicht kaufbare Waren und wählt einen gültigen Cardigan. Lehre: eine Prüfung, die nur am Ende scheitert, muss auch in die Auswahl, sonst wird der Fehlschlag zur Schleife.
+
 ## Kaufmessung · App und eigenes Pixel getrennt prüfen (2026-12-15)
 
 GEMESSEN · Drei Produkte zeigen in der Shopify-App für purchase eine andere Ads-Kennung. Das zusätzlich ausgelieferte benutzerdefinierte Pixel v1 trifft dagegen die Zielkennung und das Label der aktiven Google-Ads-Aktion «Kauf». Keine Zieländerung allein wegen der App-Kennung. Im isolierten Test erzeugte ein paralleler Doppelaufruf bei v1 zwei Sendebefehle, beim v2-Entwurf einen. Ein Beleg für eine tatsächliche Doppelzählung fehlt. [Prüfweg und Grenzen](dropship/codex-social/antwort/kaufwege-1512-r471/neukunden.md)

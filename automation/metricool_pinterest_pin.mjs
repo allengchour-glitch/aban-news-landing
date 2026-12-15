@@ -347,7 +347,18 @@ if (process.env.GRUENDE === '1') for (const [k, n] of [...abgelehnt].sort((x, y)
 if (NUR_LISTE) { for (const k of kandidaten) console.log(k.handle); process.exit(0); }
 if (vorrang.length) log(`Vorrang-Quellen (${VORRANG}): ${vorrang.join(', ')}`);
 let kandidat = null, fassung = null;
+// 15.12.2026: Kaufbarkeit VOR OCR/Jury prüfen (dieselbe Prüfung wie pinPlanen). Vorher stand die Prüfung nur direkt vor dem Planen:
+// ein Produkt, das sie nie besteht (günstigste Variante ausverkauft, >50 Varianten), wurde bei JEDEM Lauf wieder gewählt und scheiterte
+// — 122 Fehlversuche am 15.12. 19:53–21:57 UTC, derselbe Hemd-Kandidat, und der Vorlauf verbrauchte damit sein Zeitbudget.
+async function kaufbarJetzt(k) {
+  try {
+    const d = await gql(`query($id:ID!){ product(id:$id){ priceRangeV2{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount currencyCode } }
+      variants(first:50){ pageInfo{ hasNextPage } nodes{ id price availableForSale } } } }`, { id: k.id });
+    return pinPreisBestaetigt(k.pinPreis, d.data.product);
+  } catch { return false; }
+}
 for (const k of kandidaten) {   // 23.09. 22:58: Text-Hauptbild nie als Rohbild — ohne nutzbare 2:3-Fassung der naechste
+  if (!(await kaufbarJetzt(k))) { log(`   ⛔ ${k.handle}: beworbener Preis nicht kaufbar (günstigste Variante ausverkauft oder >50 Varianten) → übersprungen`); continue; }
   const f = await pinFassung(k);
   if (f.art === 'Rohbild') ocrJetzt(k.handle, k.bild.url);
   if (f.art === 'Rohbild' && textImBild(k.bild.url)) { log(`   ⛔ ${k.handle}: Hauptbild trägt Lieferantentext (OCR ${bildtext.get(k.bild.url.split('?')[0])} Wörter), 2:3-Fassung nicht nutzbar (${f.grund}) → übersprungen`); continue; }

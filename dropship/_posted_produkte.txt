@@ -1014,3 +1014,9 @@ pid:15524941889921
 slug:baumwollhemd-mit-blumenmuster
 pid:15524696064385
 slug:kurzarmhemd-aus-baumwolle-mit-stickerei
+pid:15523963306369
+slug:herren-biker-jacke-im-retro-look
+pid:15523951837569
+slug:freizeitshirt-mit-blumenprint-locker-geschnitt
+pid:15523939058049
+slug:hawaii-hemd-aus-eisseide-mit-blumenmuster

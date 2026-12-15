@@ -87,3 +87,6 @@
 2026-12-15T22:27:50.667Z	herren-hemd-mit-leopardenmuster-626200	Herrenmode Schweiz	metricool:470273748	streetwear-grafik	bild=roh
 2026-12-15T22:28:14.562Z	baumwollhemd-mit-blumenmuster-610700	Herrenmode Schweiz	metricool:470274224	streetwear-grafik	bild=roh
 2026-12-15T22:28:38.446Z	kurzarmhemd-aus-baumwolle-mit-stickerei-600300	Herrenmode Schweiz	metricool:470274661	streetwear-grafik	bild=roh
+2026-12-15T22:29:27.905Z	herren-biker-jacke-im-retro-look-614000	Herrenmode Schweiz	metricool:470275546	streetwear-grafik	bild=roh
+2026-12-15T22:29:52.720Z	freizeitshirt-mit-blumenprint-locker-geschnitt-610200	Herrenmode Schweiz	metricool:470276175	streetwear-grafik	bild=roh
+2026-12-15T22:30:18.878Z	hawaii-hemd-aus-eisseide-mit-blumenmuster-621400	Herrenmode Schweiz	metricool:470276789	streetwear-grafik	bild=roh
