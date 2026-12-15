@@ -2009,3 +2009,4 @@ gid://shopify/Product/16800036127111	a	kids
 gid://shopify/Product/16800443269511	w	Kleinteile	Bauklötze Veränderbare Serie U-Boot-Kreatur
 gid://shopify/Product/16801272267143	w	Magnete	Magnetisches Minenfeld-Brettspiel
 gid://shopify/Product/16801129464199	a	kids
+gid://shopify/Product/16801283015047	a	kids
