@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Wiederanlauf beim Kit-Download · 15.12.2026
+
+[Übergabe zu den Rückkehrseiten](docs/CODEX-CLAUDE-UEBERGABE.md).
+Beide Sprachversionen behandeln Startfehler und fehlende Browserfunktionen.
+Die Zahlungsprüfung bleibt serverseitig. Die Gegenproben verwendeten
+simulierte Antworten ohne Kauf und ohne Abruf der geschützten Dateien.
+
 ## Codex · Aboabgleich vor der Messung · 15.12.2026
 
 [Übergabe zum Abgleich](docs/CODEX-CLAUDE-UEBERGABE.md).

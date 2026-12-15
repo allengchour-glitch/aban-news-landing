@@ -145,15 +145,22 @@ const bestellkennung=lang==='de'?/Bestellkennung/:/order reference/i;
 const downloadWort=lang==='de'?/Kit herunterladen/:/Download kit/;
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function page(replies,search='?session_id=cs_test_demo',statuses=[]){
- const box={textContent:'',innerHTML:''},button={hidden:true,disabled:false,addEventListener(type,fn){this.click=fn;}};
+function page(replies,search='?session_id=cs_test_demo',statuses=[],browser={}){
+ const box={textContent:html.match(/<div [^>]*id="box"[^>]*>(.*?)<\/div>/s)[1].replace(/<[^>]+>/g,''),innerHTML:''};
+ const button={hidden:true,disabled:!!browser.gesperrt,addEventListener(type,fn){this.click=fn;}};
  let calls=0;const timers=new Map();let timerId=0;
- vm.runInNewContext(script,{document:{getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,setTimeout:(fn,ms)=>{assert.equal(ms,15000);timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),fetch:async(url,opts)=>{
-  assert.equal(opts.cache,'no-store');assert.equal(opts.referrerPolicy,'no-referrer');
-  const status=statuses[calls]??200;const data=replies[calls++];if(data instanceof Error)throw data;
-  if(typeof data==='function')return data(url);
-  return {ok:status>=200&&status<300,json:async()=>data};
- }});
+ const context={document:{getElementById:id=>id==='box'?box:button},location:{search},URLSearchParams,AbortController,
+  setTimeout:(fn,ms)=>{assert.equal(ms,15000);timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),
+  fetch(url,opts){
+   assert.equal(opts.cache,'no-store');assert.equal(opts.referrerPolicy,'no-referrer');
+   assert.equal('signal' in opts,browser.fehlt!=='AbortController');
+   const status=statuses[calls]??200;const data=replies[calls++];if(data instanceof Error)return Promise.reject(data);
+   if(typeof data==='function')return Promise.resolve(data(url));
+   return Promise.resolve({ok:status>=200&&status<300,json:async()=>data});
+  }
+ };
+ if(browser.fehlt)context[browser.fehlt]=undefined;
+ vm.runInNewContext((browser.ohneFinally?'Promise.prototype.finally=undefined;':'')+script,context);
  return {box,button,calls:()=>calls,expire:()=>{for(const fn of [...timers.values()])fn();},timers};
 }
 {
@@ -195,9 +202,43 @@ for(const extra of unklar){
 }
 const erwartet=lang==='de'?'demo-kit':'en-demo-kit';
 const rueckkehr='?slug='+erwartet+'&'+bestellung+'&quelle=demo';
-const gut={ok:true,slug:erwartet,url:'/downloads/kits/'+'a'.repeat(24)+'.zip'};
-for(const falsch of [{slug:'anderes'},{slug:undefined},{slug:''},{slug:[erwartet]},{url:[gut.url]}]){
- const p=page([{...gut,...falsch},gut],rueckkehr);await settle();
+const passend={ok:true,slug:erwartet,url:'/downloads/kits/'+'a'.repeat(24)+'.zip'};
+// Eingebettete Browser können den Knopfzustand wiederherstellen oder
+// einzelne Funktionen vermissen. Keine lokale Freigabe und keine Dauerschleife.
+for(const fehlt of ['fetch','Promise','URLSearchParams']){
+ const p=page([passend],rueckkehr,[],{fehlt});await settle();
+ assert.equal(p.calls(),0);assert.equal(p.timers.size,0);assert.equal(p.button.hidden,true);
+ assert.match(p.box.textContent,kaufWarnung);assert.match(p.box.textContent,/JavaScript/);
+ assert.equal(p.box.innerHTML,'');checks++;
+}
+for(const browser of [{gesperrt:true},{fehlt:'AbortController'},{ohneFinally:true}]){
+ const p=page([{...passend,slug:'fremd'},passend],rueckkehr,[],browser);await settle();
+ assert.equal(p.calls(),1);assert.equal(p.button.hidden,false);assert.equal(p.button.disabled,false);
+ assert.match(p.box.textContent,kaufWarnung);assert.equal(p.box.innerHTML,'');assert.equal(p.timers.size,0);
+ p.button.click();p.button.click();await settle();assert.equal(p.calls(),2);
+ assert.match(p.box.innerHTML,downloadWort);assert.equal(p.timers.size,0);checks++;
+}
+{
+ const p=page([()=>{throw new TypeError('Start fehlgeschlagen');},passend],rueckkehr);
+ await settle();assert.equal(p.calls(),1);assert.equal(p.timers.size,0);
+ assert.equal(p.button.hidden,false);assert.equal(p.button.disabled,false);
+ assert.match(p.box.textContent,kaufWarnung);assert.equal(p.box.innerHTML,'');
+ p.button.click();await settle();assert.equal(p.calls(),2);assert.match(p.box.innerHTML,downloadWort);checks++;
+}
+{
+ let fertig;
+ const p=page([()=>Promise.resolve({ok:true,json:()=>new Promise(resolve=>{fertig=resolve;})}),passend],
+   rueckkehr,[],{fehlt:'AbortController',ohneFinally:true});
+ await settle();p.expire();await settle();
+ assert.equal(p.calls(),1);assert.equal(p.timers.size,0);assert.equal(p.box.innerHTML,'');
+ assert.equal(p.button.hidden,false);assert.equal(p.button.disabled,false);assert.match(p.box.textContent,kaufWarnung);
+ p.button.click();await settle();assert.ok(p.box.innerHTML.includes(passend.url));
+ const link=p.box.innerHTML;
+ fertig({...passend,url:'/downloads/kits/'+'b'.repeat(24)+'.zip'});await settle();
+ assert.equal(p.box.innerHTML,link);assert.equal(p.calls(),2);assert.equal(p.timers.size,0);checks++;
+}
+for(const falsch of [{slug:'anderes'},{slug:undefined},{slug:''},{slug:[erwartet]},{url:[passend.url]}]){
+ const p=page([{...passend,...falsch},passend],rueckkehr);await settle();
  assert.equal(p.box.innerHTML,'');assert.equal(p.button.hidden,false);assert.match(p.box.textContent,kaufWarnung);
  p.button.click();await settle();assert.equal(p.calls(),2);assert.match(p.box.innerHTML,downloadWort);checks++;
 }
