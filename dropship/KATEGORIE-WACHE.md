@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-15T20:47Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-15T21:52Z
 
-Aktive gescannt: 33 · ohne Kategorie: 33 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 41 · ohne Kategorie: 41 · heute gesetzt: 22 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- acne-essence-30-ml-200896 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- traubenkernol-fur-gesichtspflege-cc411f · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- gesichtspflege-reinigungsschwamm-mit-kurkuma-k-613900 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- gesichtsol-aufsaug-blatter-100-stuck-692544 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- goldener-gesichts-massage-stab-223ba2 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- gesichts-cupping-set-mit-silikonball-d7700f · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- kupfer-wandlampe-mit-nachtlicht-607400 · Beleuchtung → Home & Garden > Lighting
+- mizon-schnecken-ampullen-reparatur-regeneratio-da6b72 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- vulkanische-lava-bodenlampe-179520 · Beleuchtung → Home & Garden > Lighting
+- feuchtigkeitsmaske-mit-blaubeere-785344 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
 
