@@ -970,3 +970,6 @@ slug:kuchen-wasserfestes-faltbares-thermometer
 slug:cjreel-8ff0627d-031d-48b6-b92e-dbcce9d67829
 pid:16801268564359
 slug:kaffeebereiter-mit-filter-und-tragetasche-d67829
+slug:bildreel-amethystarmband-mit-sonnenblumen-perlen
+pid:16800287949191
+slug:amethystarmband-mit-sonnenblumen-perlen
