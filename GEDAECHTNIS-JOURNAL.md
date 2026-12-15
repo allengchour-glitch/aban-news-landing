@@ -33,6 +33,9 @@
 
 
 
+## 15.12.2026 · Unterkategorie-Messung: Elektronik-Lücke ist meist Uhren
+Messung 14.12.: Elektronik 980/4'645 ohne Unterkollektion (21 %), Wohnen & Garten 930, Auto 180; Uhren nur noch 14 %. Bei Elektronik sind die häufigsten Titelwörter Uhren (Quarz-/Herren-/Sportuhr): sie liegen schon in Uhren-Unterkollektionen, also Messartefakt/Zuordnung, kein Fehlen. Folgeaufgabe 26 in FOLGEAUFGABEN.md. Shop-Kanal: 41 von 63'000 aktiven Produkten fehlen dort, alle Tabak/Shisha/Puppen, richtig so.
+
 ## 14.12.2026 · Outfit-Helfer: automatisch nachladen
 Betreiber «zu wenig Auswahl immer noch»: Regal lädt jetzt beim Scrollen selbst die nächste Seite (IntersectionObserver auf «Mehr anzeigen», Marke auto-mehr-1412). Gemessen vorher/nachher beim Öffnen 314 Artikel, nach «Mehr» 420, keine JS-Fehler. Sicherung theme_backup/assets__lx-outfit-filter.js.vor-auto-1412b.
 
