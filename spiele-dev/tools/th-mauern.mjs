@@ -34,16 +34,22 @@ const sonde = `function(){
     `boot|schiff|gondel|zug|lok|tram|ente|schwan|katze|hund|reh|hase|`+
     `landebahn|vorfahrt|teppich|platte|belag|`+
     `dach|pavillon|anleger|landeplatz|hang|rodel|zelt|pergola|unterstand|tribuene|`+
-    `bruecke|portal|bogen|torbogen|eingang|arkade/i;
+    `bruecke|portal|bogen|torbogen|eingang|arkade|`+
+    /* offene Bauten, an Bildern geprueft (b_turm, b_kran): unter Spielturm, Schaukel und Portalkran geht man durch */
+    `spielturm|schaukel|kran|grillplatz|eisbahn|palm/i;
   /* ⚠️ NICHT window.WORLD_SOLIDS — die Liste ist eine Modul-Variable, kein Fenster-
      Feld. Der erste Lauf meldete 0 Kollider und daraufhin ALLE 144 Gebaeude als
      durchlaufbar; die Zahl 0 war der Verraeter. Die Sonde laeuft ohnehin INNERHALB
      der IIFE, also einfach direkt. */
   var S=(typeof WORLD_SOLIDS!=="undefined")?WORLD_SOLIDS:[];
   if(!S.length)return {fehler:"WORLD_SOLIDS leer — Sonde misst nichts"};
+  /* Seit 15.12.2026 gibt es eine ZWEITE Quelle: propsBauen() sperrt kleine Dinge, Staemme, Masten und
+     gebaeudegrosse Modelle ohne eigenen Kollider (imProp). Was dort gedeckt ist, laeuft man nicht mehr durch. */
+  if(typeof propsBauen==="function")propsBauen();
   function gedeckt(x,z){
     for(var i=0;i<S.length;i++){var s=S[i];
       if(Math.abs(x-s.x)<=s.hw&&Math.abs(z-s.z)<=s.hd)return true;}
+    if(typeof imProp==="function"&&imProp(x,z))return true;
     return false;}
   var bb=new THREE.Box3(), offen=[], geprueft=0, gedecktN=0;
   (window._gebaeude||[]).forEach(function(w){

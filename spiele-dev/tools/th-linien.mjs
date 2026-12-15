@@ -23,6 +23,7 @@ const sonde = `function(){
   scene.traverse(function(o){
     if(!o.isMesh||!o.geometry)return;
     bb.setFromObject(o);
+    if(!isFinite(bb.min.x)||!isFinite(bb.max.z))return;   /* leeres Netz: Kasten ist ±Infinity und ergab die Scheinzeile z=NaN */
     if(bb.max.y>0.02)return;
     var bd=bb.max.z-bb.min.z; if(bd>0.5)return;
     var m=(bb.min.z+bb.max.z)/2;

@@ -1,125 +1,75 @@
-/* th-laden.mjs — Wie lange dauert der Start, und wann reagiert das Spiel wieder?
+/* th-laden.mjs — der Laden: begehbar durch die Tuer, dicht an den Waenden, Sortiment kaufbar.
  *
- * WARUM DIESES WERKZEUG. Der User fragte: „das spiel laedt am anfang lange? eine
- * ladebildschirm bis alles geladen ist?" Eine ehrliche Antwort braucht zwei Zahlen,
- * und nur eine davon ist die Ladezeit:
+ *   node spiele-dev/tools/th-laden.mjs [datei.html]
  *
- *   1. WIEVIEL kommt herein und WANN — am Netz gemessen, nicht im Spiel. Eine erste
- *      Sonde, die `window._glbVorlage` umwickelte, meldete ueber vier Minuten hinweg
- *      NULL Modelle. Das kann nicht sein: ohne Modelle gaebe es keine Stadt. Am Netz
- *      waren es 340 Modelle und 157 MB. Lehre: das Messgeraet war kaputt, nicht die
- *      Welt — und die Gegenprobe („0 Modelle sind unmoeglich") hat es entlarvt.
- *
- *   2. OB DER HAUPTFADEN BLOCKIERT. Das ist die Zahl, die der Spieler wirklich spuert.
- *      Beim ersten Netz-Lauf brauchte ein Klick auf „Solo bauen" 34 Sekunden, bis er
- *      ankam — nicht weil der Knopf fehlte, sondern weil der Hauptfaden mit dem
- *      Auspacken von 220 Modellen beschaeftigt war. Eine Ladeanzeige, die in dieser
- *      Zeit selbst einfriert, waere nichts wert.
- *
- * GEGENPROBE IST EINGEBAUT (Runbook-Lehre 1). Das Werkzeug blockiert den Hauptfaden
- * absichtlich zwei Sekunden und prueft, ob der Stau-Messer das auch meldet. Schlaegt
- * die Gegenprobe nicht an, misst es nichts und sagt das, statt „alles gut" zu melden.
- *
- * Aufruf:  node spiele-dev/tools/th-laden.mjs [pc|handy]
+ * Auslöser: Einkaufsknopf, Kartenmarke und Tagesauftrag zeigten auf (-24|74). Dort steht seit
+ * Runde 102 das Wirtshaus; der Laden steht auf (-18,65|78,95). Geprueft wird mit der echten
+ * Laufphysik (`steerMove`), nicht am Quelltext:
+ *   1  von der Tuer (Ostseite) erreicht man die Kasse
+ *   2  von Norden, Sueden und Westen kommt man NICHT hinein (Wand haelt)
+ *   3  der Knopf erscheint im Laden und nicht mehr am alten Ort
+ *   4  das Menue hat vier Waren; Kaufen bucht Geld, Vorrat und Wirkung
+ *   5  ohne Geld wird nichts gebucht
+ *   6  der Koop-Einsatz «Ladenüberfall» erkennt den Laden als Innenraum
  */
-import { chromium } from 'playwright'
-import { serverStarten, PORT, CHROMIUM, REPO } from './th-lib.mjs'
-
-const FORMAT = (process.argv[2] || 'handy') === 'pc'
-  ? { name: 'PC 1440', viewport: { width: 1440, height: 900 }, screen: { width: 1440, height: 900 } }
-  : { name: 'Handy 390', viewport: { width: 390, height: 844 }, screen: { width: 390, height: 844 } }
-
-/* Der Stau-Messer laeuft IM Spiel und wird vor jedem Skript eingesetzt. Ein Takt alle
-   50 ms; wird er spaeter gerufen, war der Hauptfaden so lange blockiert. */
-const STAU = `(function(){var letzte=performance.now(),max=0,summe=0,anz=0;
-  setInterval(function(){var n=performance.now(),d=n-letzte-50;letzte=n;
-    if(d>max)max=d; if(d>100){summe+=d;anz++;}},50);
-  window.__stau=function(){return {max:Math.round(max),summe:Math.round(summe),anz:anz};};
-  window.__stauNull=function(){max=0;summe=0;anz=0;};})()`
-
-serverStarten()
-const browser = await chromium.launch({ executablePath: CHROMIUM })
-const page = await browser.newPage({ viewport: FORMAT.viewport, screen: FORMAT.screen })
-await page.addInitScript(STAU)
-
-const t0 = Date.now()
-const netz = []
-page.on('response', async (r) => {
-  const u = r.url(); if (!u.includes(`:${PORT}/`)) return
-  let n = 0; try { n = (await r.body()).length } catch (e) {}
-  netz.push({ t: Date.now() - t0, u: u.split(`:${PORT}/`)[1], n })
-})
-const jsFehler = []
-page.on('pageerror', (e) => jsFehler.push(String(e).slice(0, 160)))
-
-await page.goto(`http://127.0.0.1:${PORT}/traumhaus.html`, { waitUntil: 'domcontentloaded', timeout: 60000 })
-const tDom = Date.now() - t0
-
-/* ---- 1. Wie lange wartet ein Fingertipp auf den Startknopf? ----
-   Kein Playwright-Klick mit seiner eigenen Wartelogik, sondern: wir bitten die Seite,
-   etwas Winziges zu tun. Wie lange sie dafuer braucht, IST die Blockade. */
-await page.waitForTimeout(2000)
-const tTippAb = Date.now()
-await page.evaluate(() => 1)
-const tippWartet = Date.now() - tTippAb
-
-/* ---- 2. Ladeanzeige: gibt es ueberhaupt eine, und bewegt sie sich? ---- */
-const anzeige = await page.evaluate(() => {
-  /* ⚠️ Der Balken trägt keinen Text — der steht in der Zeile darunter. Wer den
-     Balken fragt, bekommt immer "" zurück und hält die Anzeige für stumm. */
-  const el = document.getElementById('ladeAnzeige') || document.getElementById('ladeBalken')
-  if (!el) return { da: false }
-  const txtEl = document.getElementById('ladeText') || el
-  const s = getComputedStyle(el)
-  return { da: true, sichtbar: s.display !== 'none' && s.visibility !== 'hidden', text: (txtEl.textContent || '').trim().slice(0, 60) }
-})
-
-/* ---- 3. Jetzt wirklich starten und schauen, wann es ruhig wird ---- */
-const tKlickAb = Date.now()
-await page.evaluate(() => { const b = document.getElementById('soloBtn'); if (b) b.click() })
-const klickWartet = Date.now() - tKlickAb
-await page.waitForTimeout(600)
-await page.evaluate(() => { const b = document.querySelector('button[data-m="klassisch"]'); if (b) b.click() })
-await page.waitForTimeout(1500)
-await page.evaluate(() => { const b = document.getElementById('introOk'); if (b) b.click() })
-
-let offenNull = null
-for (let i = 0; i < 60; i++) {
-  await page.waitForTimeout(2000)
-  const offen = await page.evaluate(() => window._ladeOffen || 0)
-  if (offen === 0 && netz.length > 50) { offenNull = Date.now() - t0; break }
+import { mitSonden, spielOeffnen, aufraeumen } from './th-lib.mjs'
+const datei = process.argv[2] || 'traumhaus.html', TMP = '_laden_tmp.html'
+const SONDE = `function(was,arg){
+  var s=sims[0];
+  if(was==="geh"){camA=0;s.x=arg[0];s.z=arg[1];s.state="steer";var n=0;
+    for(;n<500;n++){var dx=arg[2]-s.x,dz=arg[3]-s.z,d=Math.hypot(dx,dz);if(d<0.35)break;steerMove(s,{x:dx/d,z:dz/d},0.05,false);}
+    return {x:+s.x.toFixed(2),z:+s.z.toFixed(2),rest:+Math.hypot(arg[2]-s.x,arg[3]-s.z).toFixed(2),schritte:n};}
+  if(was==="tp"){s.x=arg[0];s.z=arg[1];s.state="idle";s.path=[];s.mesh.position.set(s.x,0,s.z);followSim=s;return 1;}
+  if(was==="geld"){geld=arg;geldLast=arg;return geld;}
+  if(was==="kauf"){var gv=geld,lv=liebe,r=kaufen(arg,0);return {ok:r,kostet:gv-geld,liebe:liebe-lv,liebeVor:lv};}
+  if(was==="gesperrt"){geld=arg;geldLast=arg;var m9=document.getElementById("ladenMenue");if(m9)m9.remove();ladenMenue();
+    var o={};document.querySelectorAll("#ladenMenue button[data-ware]").forEach(function(b){o[b.dataset.ware]=b.disabled;});return o;}
+  if(was==="laden"){var L=kmLaden({x:arg[0],z:arg[1]});return {name:L.name,innen:!!L.innen};}
+  return {L:LADEN,geld:geld,inv:stats.inv||{},liebe:liebe,eink:stats.einkaeufe|0,
+          knopf:getComputedStyle(document.getElementById("shopBtn")).display,
+          menue:document.querySelectorAll("#ladenMenue button[data-ware]").length,
+          kasseWand:inSolid(LADEN.kasseX,LADEN.kasseZ),kasseBau:imBau(LADEN.kasseX,LADEN.kasseZ),
+          poi:WORLD_POIS.filter(function(P){return P[3]==="Laden";}).map(function(P){return [P[0],P[1]];}),
+          hint:(document.getElementById("hint")||{}).textContent||""};}`
+mitSonden(datei, { laden: SONDE }, TMP)
+const { browser, page, jsFehler } = await spielOeffnen(TMP, { warten: 45000, viewport: { width: 480, height: 300 }, screen: { width: 1280, height: 900 } })
+const tu = (w, a) => page.evaluate(([w, a]) => window.__th.laden(w, a), [w, a])
+let ok = 0, rot = 0
+const pruef = (n, g, i = '') => { if (g) { ok++; console.log('  OK   ' + n) } else { rot++; console.log('  ROT  ' + n + (i ? '  -> ' + i : '')) } }
+for (let i = 0; i < 40; i++) { const da = await page.evaluate(() => !!(window.__th && window.__th.laden)); if (da) break; await page.waitForTimeout(3000) }
+const z0 = await tu()
+const L = z0.L
+pruef('Kartenmarke «Laden» liegt auf dem Laden', z0.poi.length === 1 && Math.abs(z0.poi[0][0] - L.x) < 0.1 && Math.abs(z0.poi[0][1] - L.z) < 0.1, JSON.stringify(z0.poi))
+pruef('die Kasse steht im Haus und nicht in einer Wand', z0.kasseBau === true && z0.kasseWand === false, JSON.stringify([z0.kasseBau, z0.kasseWand]))
+const tuer = await tu('geh', [L.tuerX + 0.4, L.tuerZ, L.kasseX, L.kasseZ])   /* Gasse vor der Tuer: 3,2 m bis zum Nachbarhaus */
+pruef('1  durch die Tuer bis zur Kasse', tuer.rest < 0.4, JSON.stringify(tuer))
+for (const [name, von] of [['Norden', [L.x, L.z + L.hd + 5]], ['Sueden', [L.x, L.z - L.hd - 5]], ['Westen', [L.x - L.hw - 6, L.z]]]) {
+  const w = await tu('geh', [von[0], von[1], L.kasseX, L.kasseZ])
+  pruef(`2  von ${name} haelt die Wand`, w.rest > 1.5, JSON.stringify(w))
 }
-const stau = await page.evaluate(() => window.__stau())
-
-/* ---- 4. GEGENPROBE: Hauptfaden absichtlich 2 s blockieren ---- */
-await page.evaluate(() => window.__stauNull())
-await page.evaluate(() => { const bis = performance.now() + 2000; while (performance.now() < bis) {} })
-await page.waitForTimeout(400)
-const probe = await page.evaluate(() => window.__stau())
-
-const glb = netz.filter(d => d.u.endsWith('.glb'))
-const mb = (a) => (a.reduce((s, d) => s + d.n, 0) / 1048576).toFixed(1)
-const s = glb.map(d => d.t).sort((a, b) => a - b)
-const q = (p) => s.length ? (s[Math.floor((s.length - 1) * p)] / 1000).toFixed(1) : '—'
-
-console.log(`\n⏱  TH-LADEN · ${FORMAT.name}`)
-console.log(`HTML gelesen nach ${(tDom / 1000).toFixed(1)} s`)
-console.log(`Dateien: ${netz.length} (${mb(netz)} MB) · davon Modelle ${glb.length} (${mb(glb)} MB)`)
-console.log(`Modelle: erstes ${q(0)} s · Haelfte ${q(.5)} s · 90 % ${q(.9)} s · letztes ${q(1)} s`)
-console.log(`Welt fertig geladen (_ladeOffen === 0) bei ${offenNull ? (offenNull / 1000).toFixed(1) + ' s' : 'nicht erreicht'}`)
-console.log(`\n👆 Ein Fingertipp wartete auf den Hauptfaden: ${(tippWartet / 1000).toFixed(1)} s`)
-console.log(`   Der Klick auf „Solo bauen": ${(klickWartet / 1000).toFixed(1)} s`)
-console.log(`🧱 Laengste Blockade des Hauptfadens: ${(stau.max / 1000).toFixed(1)} s · ` +
-  `insgesamt ${(stau.summe / 1000).toFixed(1)} s in ${stau.anz} Blockaden ueber 0,1 s`)
-const anzTxt = !anzeige.da ? 'KEINE'
-  : anzeige.sichtbar ? 'ja, sichtbar — „' + anzeige.text + '“'
-  : 'vorhanden, aber unsichtbar'
-console.log(`🖼  Ladeanzeige im Spiel: ${anzTxt}`)
-console.log(`JS-Fehler: ${jsFehler.length ? jsFehler.slice(0, 2).join(' | ') : 'keine'}`)
-
-const probeOk = probe.max >= 1500
-console.log(`\n🔍 Gegenprobe (2 s absichtlich blockiert): gemeldet ${(probe.max / 1000).toFixed(1)} s → ` +
-  (probeOk ? 'Messgeraet reagiert ✅' : 'MESSGERAET MELDET NICHTS ❌ — die Zahlen oben sind wertlos'))
-
-await browser.close()
-process.exit(probeOk ? 0 : 1)
+await tu('tp', [L.kasseX, L.kasseZ]); await page.waitForTimeout(3500)
+pruef('3  Knopf sichtbar im Laden', (await tu()).knopf === 'block', (await tu()).knopf)
+await tu('tp', [-24, 74]); await page.waitForTimeout(3500)
+pruef('3  am alten Ort (Wirtshaus) kein Knopf mehr', (await tu()).knopf === 'none', (await tu()).knopf)
+await tu('tp', [L.kasseX, L.kasseZ]); await page.waitForTimeout(3500)
+await page.evaluate(() => document.getElementById('shopBtn').click())
+pruef('4  Menue zeigt vier Waren', (await tu()).menue === 4, String((await tu()).menue))
+await tu('geld', 1000)
+const v = await tu()
+await page.evaluate(() => document.querySelector('#ladenMenue button[data-ware="dietrich"]').click())
+let n = await tu()
+pruef('4  Dietrich: 250 $ weg, Vorrat 1, Einkauf gezaehlt', n.geld === 750 && n.inv.dietrich === 1 && n.eink === v.eink + 1, JSON.stringify([n.geld, n.inv, n.eink]))
+pruef('4  das Menue zeigt den neuen Vorrat', await page.evaluate(() => /Vorrat 1/.test(document.querySelector('#ladenMenue button[data-ware="dietrich"]').textContent)))
+const bl = await tu('kauf', 'blumen')
+pruef('4  Blumen: 120 $ weg, Liebe steigt (oder steht schon auf 100)', bl.ok === true && bl.kostet === 120 && (bl.liebe > 0 || bl.liebeVor >= 100), JSON.stringify(bl))
+await tu('geld', 100)
+const arm = await tu('kauf', 'maske'); n = await tu()
+pruef('5  ohne Geld: kein Kauf, kein Vorrat, nichts abgebucht', arm.ok === false && arm.kostet === 0 && !n.inv.maske, JSON.stringify([arm, n.inv]))
+const sp = await tu('gesperrt', 100)   /* Geld setzen und Menue neu zeichnen in EINEM Schritt: dazwischen darf kein Lohn eingehen */
+pruef('5  mit 100 $: Snacks frei, Blumen, Dietrich und Maske gesperrt', sp.snack === false && sp.blumen === true && sp.dietrich === true && sp.maske === true, JSON.stringify(sp))
+const nah = await tu('laden', [L.x + 10, L.z]), fern = await tu('laden', [600, 100])
+pruef('6  Ueberfall nahe am Laden: Kasse im Innenraum', nah.innen === true, JSON.stringify(nah))
+pruef('6  weit weg: kein Innenraum, Ersatzort', fern.innen === false, JSON.stringify(fern))
+pruef('keine JavaScript-Fehler', jsFehler.length === 0, jsFehler.slice(0, 3).join(' | '))
+console.log(`\n${ok} gruen, ${rot} rot`)
+await browser.close(); aufraeumen(TMP); process.exit(rot ? 1 : 0)
