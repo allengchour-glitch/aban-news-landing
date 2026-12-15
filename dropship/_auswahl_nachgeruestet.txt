@@ -5026,3 +5026,5 @@
 16800895762823	Farbe:3:3	2026-12-14	knochenleitungs-bluetooth-earphones-mit-ohrhak-623300
 16801408352647	Farbe:3:3	2026-12-14	lendenwirbel-massagegurtel-532864
 16801407795591	stecker-eu	2026-12-14	hy320-4k-beamer-aus-kunststoff-620300
+16801424703879	Farbe:3:3	2026-12-15	ipl-gesichtsmaske-mit-lichttherapie-3-stufen-647616
+16801400455559	Farbe:3:3	2026-12-15	ultraschall-gesichtsmassagegerat-mit-rf-ems-febdcc
