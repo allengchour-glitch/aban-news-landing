@@ -1,0 +1,80 @@
+[
+ {
+  "locale": "fr",
+  "key": "section.404.json.main.text_kat404.text:2uyk0xqnbqbbz",
+  "value": "<p>Ou directement vers : <a href=\"/fr/collections/damen-mode\">Mode femme</a> · <a href=\"/fr/collections/fur-ihn\">Mode homme</a> · <a href=\"/fr/collections/premium-schmuck\">Bijoux</a> · <a href=\"/fr/collections/beauty-geraete\">Beauté</a> · <a href=\"/fr/collections/elektronik-technik\">High-tech</a> · <a href=\"/fr/pages/alle-kategorien\">Toutes les catégories</a></p>",
+  "translatableContentDigest": "066cbf2961566f655eed0b6c17d7589efa020681c52c2a2cd4a684e706242658"
+ },
+ {
+  "locale": "fr",
+  "key": "section.404.json.product_list_iA96Tq.static-header__text_WJEa9Q.text:3gwqztskn9i3u",
+  "value": "<p>⭐ Nos meilleures ventes</p>",
+  "translatableContentDigest": "a7692357dce9e1664a658c14cb888da1a3620e71948638ba58a16aa02677b57d"
+ },
+ {
+  "locale": "fr",
+  "key": "section.page.selbst-gestalten.json.pod_produkte.static-header__product_list_button_MWeP9V.label:2emq7qv090o1v",
+  "value": "Tout afficher",
+  "translatableContentDigest": "d8612756c353d2bf56ef7bf905e15dd954f7b50e6dfe6ac3f42dac302abb4e47"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.lxszene.json.main.product-details__accordion_xfeWHx__accordion_row_rnWFPw.heading:1yluzhpan0jzb",
+  "value": "Expédition et livraison",
+  "translatableContentDigest": "25e74b9e49804d6450aa809dfad38a8a8e2a6336cec00646dea7787c25135a47"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.lxszene.json.main.product-details__accordion_xfeWHx__accordion_row_N47Gja.heading:3oomn6sv7qoh8",
+  "value": "Retour et échange",
+  "translatableContentDigest": "9bd43d275bd18533bef9e98802b0f2ba1f80ff95ae67e3f542dfc71561fe95e1"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.lxszene.json.product_recommendations_qggXJq.collection_button_label:3vg6ewnh3z0rh",
+  "value": "Voir plus dans {kategorie}",
+  "translatableContentDigest": "0a341bbc0d45a4dc90e47dce9d3d9ef9bb4a4857599590e4c40435a94fa2296e"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.lxszene.json.product_recommendations_qggXJq.text_cbcgyb.text:2tx0crbppditd",
+  "value": "<h3>Produits similaires</h3>",
+  "translatableContentDigest": "a6a363d55e520daed98bb44c7b160d28d3ed121b062d9b2644e60ef5a46e6c31"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.lxszene.json.luxe_videos.heading:1czvmmch47ht5",
+  "value": "Vidéos",
+  "translatableContentDigest": "c9a9639463c21952df7b8b15ebd3f526a3d49a3c2c5fdc32b0d8405263b6322f"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.viele-varianten.json.main.product-details__accordion_xfeWHx__accordion_row_rnWFPw.heading:1175h4it3amra",
+  "value": "Expédition et livraison",
+  "translatableContentDigest": "25e74b9e49804d6450aa809dfad38a8a8e2a6336cec00646dea7787c25135a47"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.viele-varianten.json.main.product-details__accordion_xfeWHx__accordion_row_N47Gja.heading:299lc0z95o1fh",
+  "value": "Retour et échange",
+  "translatableContentDigest": "9bd43d275bd18533bef9e98802b0f2ba1f80ff95ae67e3f542dfc71561fe95e1"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.viele-varianten.json.product_recommendations_qggXJq.collection_button_label:zi6ltqaccju4",
+  "value": "Voir plus dans {kategorie}",
+  "translatableContentDigest": "0a341bbc0d45a4dc90e47dce9d3d9ef9bb4a4857599590e4c40435a94fa2296e"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.viele-varianten.json.product_recommendations_qggXJq.text_cbcgyb.text:jyqbn21t3oj4",
+  "value": "<h3>Produits similaires</h3>",
+  "translatableContentDigest": "a6a363d55e520daed98bb44c7b160d28d3ed121b062d9b2644e60ef5a46e6c31"
+ },
+ {
+  "locale": "fr",
+  "key": "section.product.viele-varianten.json.luxe_videos.heading:1xkwzfmauz4zc",
+  "value": "Vidéos",
+  "translatableContentDigest": "c9a9639463c21952df7b8b15ebd3f526a3d49a3c2c5fdc32b0d8405263b6322f"
+ }
+]

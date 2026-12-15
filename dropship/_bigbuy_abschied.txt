@@ -333,3 +333,8 @@ gid://shopify/Product/16800236732807	Werkzeug – Schraubenschlüssel mit polier
 gid://shopify/Product/16801415528839	Gesichtsroller mit Germanium und Jade
 gid://shopify/Product/16801433125255	Silikon-Fugenglätter-Set mit Schaber und 3 Aufsätzen
 gid://shopify/Product/16802641871239	Gerät zur Messung von Hautverunreinigungen
+gid://shopify/Product/16800693977479	3D Delfin Nachtlicht mit LED und kabellosem Laden
+gid://shopify/Product/16803831480711	Ultraschall-Gesichtsreiniger für Poren
+gid://shopify/Product/16804141236615	Kosmetikstift zur Fleckenentfernung
+gid://shopify/Product/16804508828039	Aufhellende Cremes für das Gesicht
+gid://shopify/Product/16805303157127	IPL Massagegerät für die Augen

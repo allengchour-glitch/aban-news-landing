@@ -428,6 +428,8 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/kleber-klebebaender-reparatur` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/maler-spachtel-renovieren` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/elektro-installation` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/party-deko-ch` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/tassen-kaffeebecher-keramik` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/powerbanks` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/ladegeraete-netzteile` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/kabellos-laden` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404

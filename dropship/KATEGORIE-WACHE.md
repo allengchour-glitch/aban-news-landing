@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-15T16:14Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-15T17:45Z
 
-Aktive gescannt: 44 · ohne Kategorie: 44 · heute gesetzt: 25 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 38 · ohne Kategorie: 38 · heute gesetzt: 19 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- bauklotze-zum-basteln-cc3599 · Spass-Elektronik → Toys & Games > Toys > Building Toys
-- sportliche-umhangetasche-aus-oxford-gewebe-d90c49 · Taschen → Luggage & Bags
-- spitze-zehen-stiletto-sandalen-mit-riemchen-551488 · Damenschuhe → Apparel & Accessories > Shoes
-- hautverjungungsgerat-mit-usb-ladung-1012e4 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- schreibtisch-organizer-mit-schubladen-612700 · Spass-Elektronik → Home & Garden > Household Supplies > Storage & Organization
+- led-photon-gesichtsmaske-3-5-mm-dunn-331904 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- augenmassager-mit-warme-negativionen-058048 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- blaue-braune-graue-sneaker-herren-601000 · Herrenschuhe → Apparel & Accessories > Shoes
+- manner-sneaker-mit-baumwoll-polster-und-fleece-518336 · Herrenschuhe → Apparel & Accessories > Shoes
+- halloween-style-umhangetasche-aus-pvc-102656 · Taschen → Luggage & Bags
 
