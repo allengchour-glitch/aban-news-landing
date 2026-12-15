@@ -430351,3 +430351,9 @@
 68542179934599	heben	165.90	166.90	134.59	2026-12-15	kuhltasche-fur-angeltouren-20-80-l-581504
 68542178722183	heben	25.90	27.90	21.58	2026-12-15	manikure-set-mit-nagellampe-zubehor-249088
 68542172365191	heben	52.90	59.90	47.84	2026-12-15	gewichts-befestigungs-wasserbag-fur-fitness-e0086a
+68542106927495	heben	48.90	49.90	39.65	2026-12-15	bluetooth-tastatur-mit-ziffernblock-fur-laptop-278976
+68555751293319	heben	48.90	49.90	39.65	2026-12-15	bluetooth-tastatur-mit-ziffernblock-fur-laptop-278976
+68555751326087	heben	48.90	49.90	39.65	2026-12-15	bluetooth-tastatur-mit-ziffernblock-fur-laptop-278976
+68555747950983	heben	48.90	49.90	40.20	2026-12-15	elektrischer-reiskocher-1-2-personen-1-l-ec9d4b
+68555747983751	heben	48.90	49.90	40.20	2026-12-15	elektrischer-reiskocher-1-2-personen-1-l-ec9d4b
+68555748016519	heben	48.90	49.90	40.20	2026-12-15	elektrischer-reiskocher-1-2-personen-1-l-ec9d4b
