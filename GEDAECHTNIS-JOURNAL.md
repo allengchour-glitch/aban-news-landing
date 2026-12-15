@@ -42,6 +42,9 @@
 
 
 
+## 🧪 menue_unterkat_ordnen: Selbsttest deckt jetzt pruefe_ziel und main (15.12.2026 ~19:30 UTC, Folgeaufgabe 16)
+Vorher 5/5 Mutanten, aber `pruefe_ziel`/`main` ungedeckt. Neu `welt_faelle()`: nachgebauter Shop (Kollektionen + Menü, Fake-Modul für `kollektion_accessoires_fix`) — pruefe_ziel 5 Fälle (fehlt/zu klein/nicht Onlineshop/nicht Headless/ok, 3 Rückgabewerte), main 4 Läufe (normal mit Sicherung, DRY schreibt nicht, fremd geändertes Menü → Exit 3, verlorene ID → Exit 1). 12/12 Mutanten erkannt, auch als Kopie unter /tmp. Lehre: der Mutant «verlorene IDs ignoriert» blieb zuerst grün, weil die Zählprüfung ihn maskierte — der Störfall muss die Zahl gleich lassen (ID ersetzt statt Eintrag gelöscht). Täglich als MENUE-UNTERKAT-TEST. Live-DRY: 817 Einträge, +0.
+
 ## 👯 Doppelte Titel entdoppelt (15.12.2026 ~18:55 UTC, Folgeaufgabe 11)
 Frischer Export (63'335 aktive) → 49 Titelgruppen/105 Produkte. `dup_title_fix.mjs` live: 8 echte Duplikate DRAFT + Tag `duplikat-auto-draft`, 1 per Farbe, 47 per « · Modell N», 0 Fehler. Rücklesen: Gemüseschneider DRAFT mit Tag, zwei «Modell 2» ACTIVE. Rückweg: Tag entfernen / alte Titel im Bericht `dropship/dup_title_report.md` (15.12. 18:53).
 

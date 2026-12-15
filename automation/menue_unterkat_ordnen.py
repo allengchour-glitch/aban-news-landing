@@ -165,6 +165,112 @@ def signatur(items):
     return tuple((i.get("id"), i.get("title"), i.get("type"), i.get("url"), i.get("resourceId"), signatur(i.get("items") or [])) for i in items)
 
 
+def welt_faelle(m):
+    """Nachgebauter Shop (Kollektionen + Hauptmenü) für pruefe_ziel() und main() — prüft Bedingungen, Schreib-Schutz und Rücklesen ohne Netz."""
+    import copy, io, contextlib, tempfile, types
+    f = []
+    KOLL = {"n": ("gid://shopify/Collection/5", 40, True, True), "k": ("gid://shopify/Collection/6", 3, True, True),
+            "o": ("gid://shopify/Collection/7", 40, False, True), "h": ("gid://shopify/Collection/8", 40, True, False),
+            "a": ("gid://shopify/Collection/9", 40, True, True)}
+
+    def welt(stoer=None):
+        st = {"menu": {"id": "M", "title": "Hauptmenü", "handle": "main-menu", "items": [
+            {"id": "1", "title": "Elektronik", "type": "HTTP", "url": "/collections/el", "items": [
+                {"id": "2", "title": "B", "type": "COLLECTION", "url": "/collections/b", "resourceId": "rb", "items": []},
+                {"id": "3", "title": "A", "type": "COLLECTION", "url": "/collections/a", "resourceId": "ra", "items": []}]}]},
+              "lesungen": 0, "schreiben": 0, "naechste": 100}
+
+        def gql(q, v=None):
+            v = v or {}
+            if "collectionByHandle" in q:
+                k = KOLL.get(v["h"])
+                return {"collectionByHandle": None if not k else {"id": k[0], "publishedOnPublication": k[2], "hl": k[3]}}
+            if "productsCount" in q:
+                cid = v["q"].split("collection_id:")[1].split()[0]
+                return {"productsCount": {"count": next(k[1] for k in KOLL.values() if k[0].endswith("/" + cid))}}
+            if "menuUpdate" in q:
+                st["schreiben"] += 1
+
+                def ids(its):
+                    for i in its:
+                        if not i.get("id"):
+                            st["naechste"] += 1
+                            i["id"] = str(st["naechste"])
+                        ids(i.get("items") or [])
+                its = copy.deepcopy(v["items"])
+                ids(its)
+                if stoer == "verliert":
+                    for i in its[0]["items"]:        # Eintrag neu angelegt statt behalten: gleiche Zahl, gleiche Reihenfolge, nur die ID ist weg
+                        if i["id"] == "2":
+                            i["id"] = "999"
+                st["menu"]["items"] = its
+                return {"menuUpdate": {"menu": {"id": "M"}, "userErrors": []}}
+            raise ValueError("unbekannte Abfrage")
+
+        def lesen():
+            st["lesungen"] += 1
+            mm = copy.deepcopy(st["menu"])
+            if stoer == "fremd" and st["lesungen"] == 2:
+                mm["items"][0]["title"] = "Elektronik (fremd geändert)"
+            return mm
+        fake = types.ModuleType("kollektion_accessoires_fix")
+        fake.gql, fake._menu_lesen = gql, lesen
+        fake._zaehle_items = lambda its: sum(1 + fake._zaehle_items(i.get("items") or []) for i in its)
+        fake._als_input = lambda its: copy.deepcopy(its)
+        return st, fake, gql
+
+    st, fake, gql = welt()
+    soll = {"n": (40, None), "k": (3, "nur 3 aktive"), "o": (40, "nicht im Onlineshop veröffentlicht"), "h": (40, "nicht im Headless-Kanal (App)"), "x": (None, "Kollektion fehlt")}
+    for h, (n, grund) in soll.items():
+        r = m.pruefe_ziel(gql, h)
+        if len(r) != 3 or r[:2] != (n, grund):
+            f.append(f"H pruefe_ziel({h}) = {r}, soll {(n, grund)}")
+    if m.pruefe_ziel(gql, "n")[2] != KOLL["n"][0]:
+        f.append("H2 pruefe_ziel liefert die Kollektions-ID nicht")
+
+    def lauf(stoer=None, scharf=True):
+        st, fake, _ = welt(stoer)
+        alt = (m.PLAN, m.SCHARF, m.REPO, m.MIN_AKTIV, sys.modules.get("kollektion_accessoires_fix"), list(sys.argv))
+        tmp = tempfile.mkdtemp()
+        os.makedirs(os.path.join(tmp, "dropship"))
+        m.PLAN = {"Elektronik": {"reihenfolge": ["a", "b"], "einhaengen": [("Neu", "n", "a"), ("Klein", "k", None), ("A doppelt", "a", None)]}}
+        m.SCHARF, m.REPO, m.MIN_AKTIV = scharf, tmp, 30
+        sys.modules["kollektion_accessoires_fix"] = fake
+        sys.argv = [sys.argv[0]]
+        aus = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(aus):
+                rc = m.main()
+        finally:
+            m.PLAN, m.SCHARF, m.REPO, m.MIN_AKTIV, mod, sys.argv[:] = alt
+            if mod is None:
+                sys.modules.pop("kollektion_accessoires_fix", None)
+            else:
+                sys.modules["kollektion_accessoires_fix"] = mod
+        return rc, st, aus.getvalue(), os.listdir(os.path.join(tmp, "dropship"))
+
+    rc, st, aus, dateien = lauf()
+    el = st["menu"]["items"][0]["items"]
+    if rc != 0 or st["schreiben"] != 1:
+        f.append(f"I1 Normallauf rc={rc} schreiben={st['schreiben']}")
+    if [m.handle_von(i) for i in el] != ["a", "b"]:
+        f.append(f"I2 Reihenfolge nach main {[m.handle_von(i) for i in el]}")
+    if [m.handle_von(i) for i in el[0].get("items") or []] != ["n"] or m.alle_handles(el) != {"a", "b", "n"}:
+        f.append(f"I3 Einhängen nach main: {m.alle_handles(el)} (k zu klein, a schon da)")
+    if len(dateien) != 1:
+        f.append(f"I4 keine Sicherung vor dem Schreiben: {dateien}")
+    rc, st, _, _ = lauf(scharf=False)
+    if rc != 0 or st["schreiben"]:
+        f.append("I5 DRY hat geschrieben")
+    rc, st, _, dateien = lauf("fremd")
+    if rc != 3 or st["schreiben"]:
+        f.append(f"I6 Schreib-Schutz: fremd geändertes Menü überschrieben (rc={rc})")
+    rc, st, _, _ = lauf("verliert")
+    if rc != 1:
+        f.append(f"I7 Rücklesen übersieht verlorene ID (rc={rc})")
+    return f
+
+
 def selbsttest():
     import types
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
@@ -202,12 +308,20 @@ def selbsttest():
             ae(b)
             if m.signatur(b) == m.signatur(a1):
                 f.append(f"G2 Signatur übersieht Änderung: {name}")
+        f += welt_faelle(m)
         return f
     fehler = faelle(sys.modules[__name__])
     mut = [("Sortierung kehrt um", "key=lambda i: (pos.get(handle_von(i), len(" + "pos)),)", "key=lambda i: (-pos.get(handle_von(i), len(pos)),)"),
            ("falscher Eltern-Vergleich", "if handle_von(i) == " + "eltern:", "if handle_von(i) != eltern:"),
            ("3. Ebene wird 2. Ebene", "i.setdefault(\"items\", []).append(" + "eintrag)", "items.append(eintrag)"),
            ("Signatur ignoriert Kinder", "signatur(i.get(\"items\") " + "or []))", "())"),
+           ("Headless egal", "if not c[" + "\"hl\"]:", "if False:"),
+           ("Onlineshop egal", "if not c[" + "\"publishedOnPublication\"]:", "if False:"),
+           ("Mindestzahl aus", "if n < " + "MIN_AKTIV:", "if False:"),
+           ("Schreib-Schutz aus", "if signatur(frisch[" + "\"items\"]) != signatur(m[\"items\"]):", "if False:"),
+           ("Doppel-Prüfung aus", "if handle in " + "drin_hier:", "if False:"),
+           ("verlorene IDs ignoriert", "and not " + "verloren and", "and"),
+           ("DRY schreibt", "if not " + "SCHARF:\n        return 0", "if False:\n        return 0"),
            ("Eintrag ohne resourceId", "if " + "rid:\n        eintrag = {\"title\": titel, \"type\": \"COLLECTION\"", "if False:\n        eintrag = {\"title\": titel, \"type\": \"COLLECTION\"")]
     erkannt = 0
     for name, alt, neu in mut:
@@ -227,7 +341,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: 8 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: 8 Fälle + Welt (pruefe_ziel 5, main 4 Läufe), {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 
