@@ -980,3 +980,6 @@ slug:3-in-1-wireless-ladestation-fur-apple-gerate-41bae0
 pid:1772796977965707264
 pid:16803969139079
 slug:rotierendes-puls-behandlungsinstrument-mit-far
+slug:bildreel-multifunktionales-elektrisches-kopfmassagegera
+pid:16800911589767
+slug:multifunktionales-elektrisches-kopfmassagegera
