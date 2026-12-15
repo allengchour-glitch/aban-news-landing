@@ -33,6 +33,9 @@
 
 
 
+## 15.12.2026 · Mindest-Stückgewinn: Wirkung gemessen, behalten
+ShopifyQL 14 T vor/nach 01.12.: Bestellungen 10 → 12, Ø Bestellwert 29.17 → 43.18, gross_profit 87.88 → 130.04, conversion_rate 0.35 % → 0.75 %, Sitzungen 1'979 → 1'337 (alle Besucher, nicht nur Menschen). Entscheidungsregel: (b) greift nicht (Bestellungen +20 %), (a) Warenkorbquote nicht einzeln gemessen. Ergebnis: behalten, keine Rücknahme.
+
 ## 15.12.2026 · Menü Wohnen & Garten: Party & Deko + Keramik & Porzellan eingehängt
 Messung 14.12.: 930 von 3'853 ohne Unterkollektion. `menue_unterkat_ordnen.py` PLAN «Wohnen & Garten»: Party & Deko (346 aktiv), Keramik & Porzellan (53) eingehängt; «Küche» bewusst NICHT (2'666 Produkte = zu grob). Menü 815 → 817, verlorene IDs 0, Sicherung dropship/menu_backup_2026-12-15_0519_vor_unterkat_ordnen.json. Nachmessung: unterkat_lauf.sh (wöchentlich).
 
