@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-15T12:19Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-15T12:27Z
 
-Aktive gescannt: 209 · ohne Kategorie: 209 · heute gesetzt: 190 (SCHARF, CAP 3000) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 23 · ohne Kategorie: 23 · heute gesetzt: 4 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,8 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- augenmaske-mit-feuchtigkeitsspendender-wirkung-57a6eb · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- gesichtsbandage-mit-buzzer-fur-straffung-611800 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- gua-sha-werkzeug-20-w-9-v-1-5-a-ff623b · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- automatischer-seifenspender-mit-induktion-b2e079 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- digitaler-fetalldoppler-mit-dual-display-788032 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- silikon-reinigungsinstrument-ultraschall-c36842 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- blackhead-sauggerat-mit-grossem-display-1078b2 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- tasche-aus-pferdefell-grosse-kapazitat-994816 · Taschen → Luggage & Bags
+- usb-ladiesrasierer-mit-nasen-und-augenbrauenkl-eef5ec · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
 

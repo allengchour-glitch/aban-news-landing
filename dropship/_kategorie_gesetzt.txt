@@ -62949,3 +62949,7 @@ ultraschall-schwarzkopf-entferner-mit-infrarot-fa1b60	hb-3-2-9	Hautpflege	2026-1
 hundeleine-mit-passender-weste-und-halsband-625400	ap-2	Haustierbedarf	2026-12-15T12:19Z
 elektrotherapie-stab-fur-gesicht-und-korper-772992	hb-3-2-9	Hautpflege	2026-12-15T12:19Z
 haarschneider-mit-lade-und-netzbetrieb-894848	hb-3-2-9	Hautpflege	2026-12-15T12:19Z
+silikon-reinigungsinstrument-ultraschall-c36842	hb-3-2-9	Hautpflege	2026-12-15T12:27Z
+blackhead-sauggerat-mit-grossem-display-1078b2	hb-3-2-9	Hautpflege	2026-12-15T12:27Z
+tasche-aus-pferdefell-grosse-kapazitat-994816	lb	Taschen	2026-12-15T12:27Z
+usb-ladiesrasierer-mit-nasen-und-augenbrauenkl-eef5ec	hb-3-2-9	Hautpflege	2026-12-15T12:27Z
