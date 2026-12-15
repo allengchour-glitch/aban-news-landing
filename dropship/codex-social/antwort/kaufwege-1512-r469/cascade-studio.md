@@ -89,3 +89,26 @@ Die Pins [Sophee Silver](https://www.pinterest.com/pin/e1_AfqPShxphc-6qNy36k9VWy
 Bei Produkt 15431606829441 zeigt [Modell 2](https://luxestyle.ch/products/creolen-ohrhanger-cascade-mit-tropfen-gold?variant=67870931550599) die silberfarbene Ausführung. Trotzdem steht in der Überschrift Gold bzw. «couleur dorée». Bei sechs mobilen Aufrufen auf DE und FR und vier Wechseln über die sichtbare Bildauswahl (390 px) passten Paarfoto, Varianten-ID im Formular und Preis von je CHF 26.90. Das Formular wurde nie abgeschickt. Das Vorschaubild für geteilte Links (og:image) ist bei beiden Varianten das goldfarbene Tragefoto. Das Theme blieb unverändert. Die Bio-Kollektion 756379189639 enthielt den Artikel beim Abruf nicht.
 
 Die private Vorschau zeigt beide Modelle am Ohr und als Paar. DE «Modell 1 · goldfarben» und «Modell 2 · silberfarben» sowie FR «Modèle 1 · ton doré» und «Modèle 2 · ton argenté» passten im lokalen Test der Shop-Auswahl bei 320, 360, 390 und 414 px jeweils auf zwei Zeilen. Die Farbwahl trifft keine Materialaussage. Vor der Live-Korrektur für ein Produkt samt Titel und SEO, zwei Auswahlwerte und vier Bildtexte auf DE/FR steht die Shopify-Bestätigung aus. Danach den Stand und Diff erneut prüfen und beide Kaufwege öffentlich nachlesen.
+
+## Schmuck im Hochformat
+
+15.12.2026 · Direkter Lernauftrag. Für die Bildprüfung die drei kleinen öffentlichen Pin-Vorschauen aus den Feeds von [Ania Haie](https://www.pinterest.com/aniahaie/feed.rss) und [BaubleBar](https://www.pinterest.com/baublebar/feed.rss) angesehen. Die Posts dienen dem Vergleich. Reichweite, Zielseiten, Verkäufe und Nutzungsrechte sind daraus nicht belegt.
+
+| Quelle | Beobachtung am Vorschaubild | Anwendung im Shop |
+|---|---|---|
+| [Ania Haie, 24.04.2026](https://www.pinterest.com/pin/694469205082593522/) | Bei 235 Pixeln Breite führt die Hand zum Ohr, der Schmuck bleibt klein. | Die Erkennbarkeit am Handy prüfen, bevor Text hinzukommt. |
+| [BaubleBar, 02.12.2026](https://www.pinterest.com/pin/216102482118731974/) | Bei 236 Pixeln sind Ohrläppchen und beide Hänger gut zu sehen. Weitere Stecker sind im Bild. | Das Paarfoto klärt, was zusammengehört. Das passende Tragefoto zeigt, wie tief der Tropfen hängt. |
+| [Ania Haie, 21.04.2026](https://www.pinterest.com/pin/694469205082547495/) | Kirsche, Walnuss und Golfball geben drei Grössen einen vertrauten Bezug. | Den Grösseneindruck von realen Massen trennen. Keine Massangabe aus Bildern ableiten. |
+
+**GEMESSEN am 15.12.2026** · Im mobilen Browser bei 390 px war die Suchkarte DE und FR 189 × 236,25 px gross, mittig gefüllt (4:5). Die Produktgalerie für DE Modell 1 und FR Modell 2 verwendete `contain`. In dieser Probe kein abgeschnittener Ohrring. Das in der Linkvorschau für beide Varianten hinterlegte goldfarbene Bild und die Gold-Bezeichnung beim silberfarbenen Modell sind separate Befunde.
+
+**Lokale Gegenprobe** · Je 800 × 800 px. SETZUNG für die Prüfung ist ein von Hand gesetztes Rechteck mit etwas Luft um den Schmuck, gemessen ab links oben. Zahlen in den Formatspalten sind die gerundeten seitlichen Randabstände in Quellpixeln bei mittigem `cover`. Minus bedeutet Beschnitt des Prüfrechtecks.
+
+| Shopify-Tragefoto | Rechteck x1/y1 bis x2/y2 | 1:1 | 4:5 | 2:3 | 9:16 | geprüfter Fokus horizontal |
+|---|---|---:|---:|---:|---:|---:|
+| [Modell 1 · goldfarben](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a2e93be2-66e1-4e6b-8522-a9b03f6b2149.jpg?v=1781592754) · 69696931332481 | 616/252 bis 682/494 | 118 | 38 | −15,3 | −57 | 90 % |
+| [Modell 2 · silberfarben](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/311d60e6-425a-4557-affc-b5ad354da6f6.jpg?v=1790745331) · 77410490319239 | 176/254 bis 240/505 | 176 | 96 | 42,7 | 1 | 10 % |
+
+Bei 9:16 bleiben 450 von 800 px Breite. Mittig liegt der Bereich bei x175 bis x625. Für die anderen Ausschnitte ergibt sich der linke Rand aus (800 − sichtbare Breite) × Fokusanteil. Beide Bildpositionen hielten zusammen alle acht Prüfrechtecke im Bild, vertauscht nur drei. Im Browser zusätzlich die mittige Ansicht und die passende Position bei 320, 390, 768 und 1280 px geprüft, insgesamt 64 Darstellungen. Keine Simulation von Plattform-Bedienelementen. Bei neuen Fotos den Fokus neu festlegen. Diese Werte gelten weder für Bewegtbild noch für andere Artikel.
+
+**Ein Test bleibt offen** · Für das Instagram-Reel mit Modell 1 ist «Was hält den Tropfen?» der neuere Wortlaut zum Einstieg aus R467 («Siehst du den Ring?»). Der neuere Entwurf benennt den unteren der beiden Ringe durch seine Funktion. Nur die erste Zeile variiert. Kein paralleler Bildtest, kein zweiter Post. Der Vergleich beginnt erst nach einer bestätigten Auslieferung. Frühestens am 19.12. und nach mindestens 72 Stunden im Tagesabruf ähnlich alte Schmuck-Reels gleicher Länge vergleichen. Ohne passende Vergleichsbeiträge oder belegte positive Impressionen bleibt die Rate offen.

@@ -75,3 +75,9 @@ Tagesberichte und Kaufziel aus R467 übernommen. Keine zusätzliche Bestellabfra
 ## Nachtrag zum Abend · Vergleich mit anderen Schmuckbeiträgen
 
 [Sechs Referenzen und Schnittprobe für Cascade](kaufwege-1512-r469/cascade-studio.md). Die Frage zum Verbindungsring bleibt der einzige geplante Test. Der Pinterest-Helfer enthält im Arbeitszweig die geprüfte Korrektur für unterschiedliche Variantenpreise. Kein produktiver Einsatz bestätigt. Bestehende Pins, Musikvorgabe, Sperrfrist und Kalender unverändert.
+
+## Direktauftrag · Gemeinsames Gedächtnis
+
+[Schmuck im Hochformat](kaufwege-1512-r469/cascade-studio.md#schmuck-im-hochformat) · Drei weitere Pinterest-Vorschauen gesichtet und den Bildrand an zwei Originalfotos geprüft. Der Befund betrifft den lokalen Zuschnitt. Keine neue Tagesauswertung.
+
+Offen bleiben Originale und Rechte. Als Nächstes beim Materialeingang die genaue Modellzuordnung prüfen, im Original die beiden Ringe vergleichen und die Lesbarkeit des einen Einstiegs im finalen Bild testen. Die DE-/FR-Korrekturen am Produkt warten separat auf Bestätigung.

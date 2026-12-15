@@ -560,6 +560,9 @@ stumm die erste Grösse. Wiederherstellen nach einem Theme-Update:
 
 ## 📊 LIVE-STAND (von jeder Session nach Aktionen aktualisieren)
 
+### LuxeStyle · 15.12.2026 · Gemeinsame Bildprüfung
+[Schmuck im Hochformat](brain/vault/Fallen/Schmuck-im-Hochformat-Cascade-und-der-Bildrand.md) · Zwei Tragefotos als Gegenprobe. Nur das goldfarbene Modell 1 gehört zum Cascade-Film. Kein neuer Post, keine Änderung am Shop. Bei einer neuen Bildversion den Fokus erneut prüfen.
+
 ### 🎉🎉 2026-07-05 — ERSTE ECHTE VERKÄUFE! Voller Order-Audit (Status-Session, live per Admin-API verifiziert)
 **Zwei bezahlte Bestellungen (Klaviyo zeigt fälschlich 0):**
 - **#1004 (25.06.) = USER-TESTKAUF (per Order-Events verifiziert):** LED-Laterne «Boho» (BigBuy `bb-S3414715`),

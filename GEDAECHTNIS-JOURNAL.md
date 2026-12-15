@@ -42,6 +42,12 @@
 
 
 
+## Schmuck im Hochformat · Cascade (2026-12-15)
+
+GEMESSEN · Bei den beiden Tragefotos von Cascade schneidet mittiges Füllen den goldfarbenen Ohrring schon bei 2:3 an. Bei 9:16 bleibt vom Schmuck fast nichts übrig. Mit dem pro Foto geprüften Fokus passten alle acht Kombinationen aus zwei Bildern und vier Formaten. Bei vertauschtem Fokus scheiterten fünf. Die 390 px breite Shopsuche zeigte 4:5, die Produktgalerie passte die Fotos vollständig ein. Kein Beschnittfehler im geprüften Shop-Ausschnitt belegt.
+
+QUELLE · [Drei Pins und reproduzierbare Bildprobe](dropship/codex-social/antwort/kaufwege-1512-r469/cascade-studio.md#schmuck-im-hochformat). Erst prüfen, ob das Motiv sichtbar bleibt, danach den Blick auf das richtige Detail lenken. «Was hält den Tropfen?» präzisiert die ältere Frage nach dem Ring. Ein Entwurf, keine Ausspielung und keine gemessene Wirkung. Den Hinweis vom 28.11. zu den abweichenden Verbindungsstücken der KI-Vorschau beibehalten.
+
 ## 🎁 Verkaufs-Hebel-Recherche + Geschenkkarte oben (15.12.2026 ~20:15 UTC)
 Workflow wf_7b8715b0-a04 (5 Späher, Synthese, Skeptiker; Ergebnis /tmp-Ausgabe, Kern hier). Haltbar: (1) CH-Lager-Datum bis Mo 21.12. — gesperrt, weil Fortura-Frist nicht schriftlich (schnell_bis_zusage.frei=false), Betreiber-Rückfrage an info@fortura.ch nötig; (2) Weihnachten-Kollektion: Geschenkkarte stand auf Platz 8 hinter CJ-Deko; (3) Geschenkkarte mit Wunschdatum = einziges sicher rechtzeitiges Produkt; (4) Abbruch-Flow Klaviyo XEGbTB: 15 Empfänger, 6 Fehler (40 %), 0 Klicks; Kasse→Kauf CH 17/52; (7) Weihnachts-Mail an Liste als Entwurf; (9) Trichter-Werkzeuge ohne Länderfilter (USA/China verzerren); (10) Januar: Titel für Begriffe Pos. 8–20. Nicht haltbar (schon umgesetzt): Karten-Kennzeichen CH-Lager, Rizinusöl-SEO, Uhren-Tests pausiert.
 GETAN: `anlass_lieferzeit_wache.py` kennt Feld [6] «sofort» (Tag geschenkkarte) — `sofort_zuerst()` setzt aktive Geschenkkarten an Platz 1, in ziel_reihenfolge UND im Zweig «auch Schweizer Lager zu spät» (vorher: nichts umgestellt). Selbsttest OK (2 neue Fälle). Live: Gutschein in weihnachten-2026 auf Platz 1 (zurückgelesen). Weiterleitung /collections/weihnachten → weihnachten-2026 angelegt (war 404). Sicherung der alten Reihenfolge `dropship/_weihnachten2026_reihenfolge_vor_1512.json`.
