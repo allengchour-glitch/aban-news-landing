@@ -5294,3 +5294,21 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Suche und Theme | Treffer auf Seite zwei und drei, unvollständige Antworten und Fehler getestet. Entwurf mit Live-Shop abgeglichen. | 20 Filterfälle bestanden. 16 Dateien zum Helfer, fünf unverändert und eine mit zwei separaten Kaufhinweisen. Freigabe für die Veröffentlichung offen. |
 
 [LUXESTYLE_R466_WEITERSTYLEN_20261213]
+
+## 15.12.2026
+
+### 08.25 Uhr Zürich · R467 · Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261212 | [Shopify-Zahlung und vollständiges Fenster geprüft](https://github.com/allengchour-glitch/aban-news-landing/blob/caf2464f40b8d8e3a7130cff794d3665e30f95fb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md). | ERREICHT. #1063 vom 14.12. um 20.35.49 Uhr Zürich, CHF 31.80 bezahlt, kein Test, kein Storno und keine Erstattung. Nur diese Wache beendet. Keine Attribution. |
+| Versand und Post | Shopify, Fortura, Gmail und CJPacket lesend abgeglichen. | #1059 weiter ohne Versandbeleg. #1061 am 14.12. laut CJPacket zurück im Ausgangsdepot Shanghai. Keine neue BFS-Antwort oder neuen Bildrechte zum Sprüher gefunden. Kein Versandauftrag, keine Nachricht. |
+| SEO-KAUFWEG | Die zwei im TikTok-Schlussbild beworbenen Ziele im manuellen Bio-Regal ergänzt. 25 FR-Felder bei Tasche und Armband angelegt. | Von 0 auf 2 passende Ziele, insgesamt 54 auf 56. Alle vier Kurzlinks, acht mobile Ansichten und die bisherige Reihenfolge geprüft. Kein IndexNow für noindex. SEO-30 und Wohnratgeber DE/FR nachgelesen. Ersatz fürs Rouge nur entworfen. |
+| MERCHANT-CH und Search Console | Bei der beigen Variante 68540052570503 Google nach der Korrektur separat gelesen. CH-Websuche 06.–12.12. verglichen. | FR-Titel, Text, Typ, Bild und CHF 23.90 bestätigt, FREE_LISTINGS CH zugelassen. 57 Klicks bei 7’413 Impressionen gegenüber 61 bei 6’156. Keine Kaufzuordnung. |
+| LUXE_AUTONOM_1212 | Planer bis 22.12., Historie und Folgefenster bis 29.12., 58 UUIDs und Vorlauf geprüft. | Bestehendes TikTok 468675630 PUBLISHED, 468956929 für 10.05 Uhr PENDING. TikTok 16.–22.12. offen, übrige fünf 15.–22.12. offen. Elf lokale Tests zu Bio-Hinweisen bestanden. Kein eigener Post. |
+| SOCIAL_WACHSTUM_1212 | Tageswerte 08.–14.12. kanalweise geprüft. Cascade-Einstieg «Siehst du den Ring?» und Textspur auf drei Grössen getestet. | Keine MP4. Originale A/B/C und Rechte offen. Frühestens am 19.12. und 72 Stunden nach Veröffentlichung prüfen. |
+| FOTOTASSE-CH und Ads | Prüfsummen cf7cadca und vier DE/FR-Wege 325/444 ml einschliesslich simulierter Formulare geprüft. | Alle bestanden. Druck, CH-Fracht, Steuern, Kaufereignis in CHF und sieben Tage mit CHF 21 Gesamtbudget unbelegt. Keine Aktivierung. |
+| Klaviyo und DNS | W7XTVD und Flow-Bericht 08.–14.12. sowie Domain abgeglichen. | Sieben Bestellereignisse. Checkout zwei von vier zugestellt, zwei Hard Bounces. Warenkorb 1/1, Welcome 3/3. Vier DNS-Werte bestätigt. Nichts geändert. |
+| CJ-EU und Mindestgewinn | DE-Probe 68540052570503 und ShopifyQL für 17.–30.11. vs. 01.–14.12. geprüft. | CJ-Zugang fehlt. Shopify-Bruttogewinn pro Bestellung CHF 8.79 auf 10.84, Kaufquote 0,35 auf 0,75 Prozent. Kleine Stichprobe, Wirkung offen. |
+
+[LUXESTYLE_R467_MORGEN_20261215]

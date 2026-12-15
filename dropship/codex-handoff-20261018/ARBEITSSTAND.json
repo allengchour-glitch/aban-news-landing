@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 466,
-  "updatedAt": "2026-12-13T20:49:12Z",
+  "revision": 467,
+  "updatedAt": "2026-12-15T07:25:52Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92172,5 +92172,143 @@
     "maxPieces": 5,
     "metricoolWrite": false,
     "next": "Shopify verlangt die ausdrückliche Zustimmung vor der Veröffentlichung von «LuxeStyle – Startseite 21.11.2026». Bei Freigabe Live-Abgleich wiederholen, Theme veröffentlichen, öffentliche Sichtbarkeit der Helferseite und Einstiegspunkte DE/FR separat prüfen."
+  },
+  "addendum467": {
+    "run": "R467",
+    "date": "2026-12-15",
+    "updatedAt": "2026-12-15T07:25:52Z",
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/caf2464f40b8d8e3a7130cff794d3665e30f95fb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md",
+    "shop": "94368563585",
+    "brandId": "6227837",
+    "KAUFZIEL_20261212": {
+      "taskId": "KAUFZIEL_20261212",
+      "status": "ERREICHT",
+      "active": false,
+      "createdAfter": "2026-12-12T12:59:23Z",
+      "checkedThrough": "2026-12-15T07:09:40Z",
+      "windowComplete": true,
+      "ordersInWindow": 1,
+      "qualifiedOrder": {
+        "name": "#1063",
+        "createdAt": "2026-12-14T19:35:49Z",
+        "test": false,
+        "cancelledAt": null,
+        "displayFinancialStatus": "PAID",
+        "totalCHF": "31.80",
+        "refundedCHF": "0.00",
+        "nonTestTransaction": "shopify_payments SALE SUCCESS CHF 31.80"
+      },
+      "attribution": null,
+      "scheduleUnchanged": true,
+      "stopChecking": true
+    },
+    "LX1059": {
+      "status": "OPEN",
+      "shopify": "UNFULFILLED",
+      "fortura": "bestellt",
+      "dispatchProof": null,
+      "followUp": "Versand separat abgleichen, keine Bestellung auslösen."
+    },
+    "LX1061": "CJPacket 14.12. 16.39.05 Returned to Original depot, SHANGHAI. Grund und Neuversand offen.",
+    "LUXE_AUTONOM_1212": {
+      "untilLocal": "2026-12-22T23:59:59+01:00",
+      "channel": "tiktok",
+      "existing": [
+        {
+          "id": "468675630",
+          "uuid": "6298238203865941979",
+          "state": "PUBLISHED",
+          "platformId": "7719407911683869991"
+        },
+        {
+          "id": "468956929",
+          "uuid": "-6206483509623635958",
+          "state": "PENDING",
+          "local": "2026-12-15T10:05:00+01:00"
+        }
+      ],
+      "metricoolWrites": 0,
+      "blocked": "Keine neuen freigegebenen Originale und kein belegtes Master-Register. TikTok 16.–22.12., übrige fünf 15.–22.12. offen."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-15",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1, Detail am Verbindungsring",
+      "comparison": "11.12. Adapter 5,575 s von 10 s, 1 Speicherung. Uhr 2,565 s von 8 s, 0 Speicherungen. Keine Impressionsrate.",
+      "oneChange": "Nur Einstieg «Siehst du den Ring?»",
+      "review": "Frühestens 19.12. und erst mindestens 72 h nach bestätigter Auslieferung im regulären Tagesabruf.",
+      "state": "Entwurf, nicht gestartet",
+      "masterId": "luxe_cascade_creolen_20261122",
+      "mp4": null
+    },
+    "SEO-KAUFWEG": {
+      "collectionId": "756379189639",
+      "before": 54,
+      "after": 56,
+      "matchingBefore": 0,
+      "matchingAfter": 2,
+      "orderPreserved": true,
+      "products": [
+        [
+          "16800918471047",
+          [
+            "68540052570503",
+            "68542185111943",
+            "68542185144711"
+          ],
+          "23.90",
+          16,
+          "https://luxestyle.ch/products/plusch-tiertragetasche-fur-kleine-haustiere-646400"
+        ],
+        [
+          "16800287949191",
+          [
+            "68537343279495"
+          ],
+          "16.90",
+          9,
+          "https://luxestyle.ch/products/amethystarmband-mit-sonnenblumen-perlen-260416"
+        ]
+      ],
+      "mobileViews": 8,
+      "bioPaths": [
+        "/ig",
+        "/tt",
+        "/fr/ig",
+        "/fr/tt"
+      ],
+      "publishedTranslations": 25,
+      "indexNow": false,
+      "seo30": "Artikel 1002368401793, zwei direkte Ziele unverändert. Ein ausgewiesener Preis unter CHF 30. Ersatz Armband CHF 16.90 nur als Vorschlag."
+    },
+    "MERCHANT-CH": {
+      "offer": "shopify_ZZ_16800918471047_68540052570503",
+      "sourceFR": "10762220830",
+      "updated": "2026-12-15T07:14:50.455059Z",
+      "french": true,
+      "freeListingsCH": "APPROVED",
+      "review": "08.–14. und 16.–22.12. sobald vollständig, kein Zusatzabruf."
+    },
+    "FOTOTASSE-CH": {
+      "checked": "2026-12-15",
+      "paths": 4,
+      "formsPassed": 4,
+      "liveCart": false,
+      "approvedForAds": false,
+      "missing": "CH-Druckkosten mit Fracht und Steuern, Kaufmessung CHF, Gesamtbudget CHF 21 für sieben Tage."
+    },
+    "CJ-EU": "DE 68540052570503 unbekannt, CJ-Lesezugang fehlt.",
+    "dailyReads": [
+      "Metricool",
+      "Klaviyo",
+      "Google Ads",
+      "Search Console CH",
+      "Merchant CH",
+      "ShopifyQL Mindestgewinn",
+      "Fototasse",
+      "CJ-EU"
+    ],
+    "dns": "Alle vier Einträge bestätigt, Versanddomain aktiv. Keine Änderung.",
+    "next": "#1059 und fällige UUIDs nachlesen, #1061 Rücklauf klären. Kaufwache 12.12. beendet. Cascade A/B/C und Rechte, sonst SEO-Kaufweg weiterführen."
   }
 }
