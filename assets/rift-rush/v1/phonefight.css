@@ -1,0 +1,126 @@
+/* Ein Touch-Feld. Der untere Rand bleibt für die Daumen frei. */
+#battle:not(.shared):has(#touch:not([hidden])){
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --view-w:calc(100vw - var(--safe-l) - var(--safe-r));
+  --view-h:calc(100dvh - var(--safe-t) - var(--safe-b));
+  --rim:clamp(8px,2.5vmin,22px);
+  --gap:clamp(4px,1.35vmin,9px);
+  --key:min(74px,15vmin,(var(--view-w) - 4 * var(--rim) - 4 * var(--gap)) / 6);
+  --step:calc(var(--key) + var(--gap));
+  --pad-h:calc(3 * var(--step) - var(--gap));
+  --arena-h:min(var(--view-w) * .5625,var(--view-h) - var(--pad-h) - 2 * var(--rim) - 58px);
+  --slack:max(0px,var(--view-h) - var(--arena-h) - var(--pad-h) - 2 * var(--rim) - 58px);
+  --top:calc(var(--safe-t) + 58px + .48 * var(--slack));
+  --deck:calc(var(--safe-b) + var(--rim) + min(8dvh,.31 * var(--slack)));
+  padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+  background:radial-gradient(ellipse at 45% 0%,#191f32,transparent 48%),
+             radial-gradient(ellipse at 10% 84%,#102031,transparent 40%),
+             radial-gradient(ellipse at 90% 84%,#211b32,transparent 44%),#080a12;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+}
+#battle:not(.shared):has(#touch:not([hidden])) #world{
+  position:absolute;top:var(--top);left:calc(var(--safe-l) + var(--view-w) / 2);transform:translateX(-50%);
+  width:calc(var(--arena-h) * 16 / 9);height:var(--arena-h);
+  box-shadow:0 0 0 1px #ffffff17,0 0 30px #010207c7;
+}
+#battle:not(.shared):has(#touch:not([hidden]))::before{
+  content:'RIFT RUSH';position:absolute;top:calc(var(--top) - 52px);left:calc(var(--safe-l) + var(--rim));
+  width:auto;text-align:left;font:24px/1 Racing;letter-spacing:-.05em;transform:skew(-5deg);color:var(--y);
+}
+#battle:not(.shared):has(#touch:not([hidden]))::after{
+  content:'Im Querformat ist die Arena größer';position:absolute;top:calc(var(--top) - 25px);
+  left:calc(var(--safe-l) + var(--rim));color:#c8cad8;font:500 13px/1.2 Barlow,sans-serif;
+}
+#battle:not(.shared):has(#touch:not([hidden])) .square{
+  top:calc(var(--top) - 52px);right:calc(var(--safe-r) + var(--rim));bottom:auto;
+  width:44px;height:44px;border-radius:13px;background:#161a28ec;font-size:16px;
+}
+#battle:not(.shared):has(#touch:not([hidden])) #fps{
+  bottom:calc(var(--safe-b) + 2px);
+}
+#battle:not(.shared) #touch:not([hidden]){
+  inset:auto calc(var(--safe-r) + var(--rim)) var(--deck) calc(var(--safe-l) + var(--rim));
+  height:var(--pad-h);--sz:var(--key);
+}
+#battle:not(.shared) #touch:not([hidden]) button{
+  inset:auto;bottom:0;letter-spacing:.015em;
+  border:1px solid #ccdcff75;background:#20283bed;opacity:1;
+  font-size:calc(.325 * var(--key));box-shadow:inset 0 3px 12px #ffffff12,0 3px 7px #02040c77;
+}
+#battle:not(.shared) #touch:not([hidden]) button:is([data-touch=left],[data-touch=right],[data-touch=jump],[data-touch=down]){
+  color:transparent;text-shadow:none;
+}
+#battle:not(.shared) #touch:not([hidden]) button:is([data-touch=left],[data-touch=right],[data-touch=jump],[data-touch=down])::before{
+  content:'';width:42%;height:42%;background:#f1f6ff;position:absolute;transform:rotate(var(--direction));
+  clip-path:polygon(0 34%,50% 100%,100% 34%,82% 12%,50% 53%,18% 12%);
+}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=left]{--direction:90deg;left:0;bottom:var(--step)}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=right]{--direction:-90deg;left:calc(var(--step) * 2);bottom:var(--step)}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=jump]{--direction:180deg;left:var(--step);bottom:calc(var(--step) * 2)}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=down]{--direction:0deg;left:var(--step)}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=dash]{left:calc(var(--step) * 2);bottom:calc(var(--step) * 2);background:#114d6d}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=guard]{right:calc(var(--step) * 2)}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=heavy]{right:var(--step);background:#833442}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=light]{right:0;background:#b0394b}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=skill]{right:var(--step);bottom:var(--step);background:#155797}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=range]{right:0;bottom:var(--step);background:#155797}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=ult]{right:0;bottom:calc(var(--step) * 2);--meter:var(--y)}
+#battle:not(.shared) #touch:not([hidden]) [data-touch=nova]{right:var(--step);bottom:calc(var(--step) * 2);--meter:#4edaff}
+#battle:not(.shared) #touch:not([hidden]) button.charging{color:#c1c7d9;background:#0b111d;border-color:transparent}
+#battle:not(.shared) #touch:not([hidden]) button.ready{background:var(--meter);border-color:#fff9;color:#090c17;box-shadow:0 0 .75em color-mix(in srgb,var(--meter) 42%,transparent)}
+#battle:not(.shared) #touch:not([hidden]) button.held{filter:brightness(1.45);box-shadow:inset 0 0 .75em #ffffff66;border:2px solid #fff}
+@media (orientation:portrait){
+  #battle:not(.shared):has(#touch:not([hidden])) #fps{
+    left:auto;bottom:auto;top:calc(var(--top) - 53px);right:calc(var(--safe-r) + var(--rim) + 54px);transform:none;
+  }
+}
+@media (orientation:landscape){
+  #battle:not(.shared):has(#touch:not([hidden])){
+    --key:min(clamp(44px,13.3dvh,68px),(var(--view-w) - 2 * var(--rim) - var(--gap) * 5 - 64px) / 6);
+    --deck:calc(var(--safe-b) + var(--rim));
+    --top:var(--safe-t);
+    --arena-h:min((var(--view-w) - 2 * var(--rim) - 92px) * .5625,var(--view-h) * .97,
+      max((var(--view-h) - 2 * var(--step) - var(--rim)) * 1.15,
+          (var(--view-w) - 4 * var(--step) - 2 * var(--rim)) * .5625));
+  }
+  #battle:not(.shared):has(#touch:not([hidden]))::before,
+  #battle:not(.shared):has(#touch:not([hidden]))::after{content:none}
+  #battle:not(.shared):has(#touch:not([hidden])) .square{top:calc(var(--safe-t) + var(--rim))}
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=dash]{left:0}
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=right],
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=left]{bottom:calc(var(--step) * .7)}
+}
+@media (orientation:landscape) and (max-aspect-ratio:2/1){
+  #battle:not(.shared):has(#touch:not([hidden])){
+    --key:min(clamp(44px,13.3dvh,68px),(var(--view-w) - 2 * var(--rim) - var(--gap) * 7 - 44px) / 6,(var(--view-w) - 2 * var(--rim) - var(--gap) * 6) / 7);
+    --arena-h:min(var(--view-w) * .5625,(var(--view-h) - 2 * var(--step) - var(--rim)) * 1.15);
+  }
+  #battle:not(.shared):has(#touch:not([hidden])) .square{
+    inset:auto auto calc(var(--deck) - max(0px,44px - var(--key))) calc(var(--safe-l) + var(--view-w) / 2 - 22px)
+  }
+  #battle:not(.shared):has(#touch:not([hidden])) #fps{
+    left:calc(var(--safe-l) + var(--rim));bottom:calc(var(--deck) + var(--step) * 1.26);
+    width:var(--key);transform:none;padding:.35em 0;font-size:min(11px,calc(var(--key) * .227));text-align:center;
+  }
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=dash]{left:calc(var(--step) * 2);bottom:var(--step)}
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=jump]{bottom:var(--step)}
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=right],
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=left]{bottom:0}
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=ult]{bottom:var(--step)}
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=nova]{bottom:var(--step);right:calc(var(--step) * 3)}
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=skill]{right:calc(var(--step) * 2)}
+  #battle:not(.shared) #touch:not([hidden]) [data-touch=range]{right:var(--step)}
+}
+
+@media (orientation:portrait){
+  #battle[data-you]:not(.shared):has(#touch:not([hidden]))::before{
+    content:attr(data-you);color:var(--who);font:clamp(17px,5.1vw,24px)/1 Drive;
+    letter-spacing:0;text-transform:uppercase;max-width:calc(var(--view-w) - 2 * var(--rim) - 114px);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+  #battle[data-status]:not(.shared):has(#touch:not([hidden]))::after{content:attr(data-status);font-weight:700}
+}

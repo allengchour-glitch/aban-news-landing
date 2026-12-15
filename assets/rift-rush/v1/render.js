@@ -443,8 +443,8 @@ const View=(()=>{
     ctx.restore();
     const left=mirror?'right':'left';
     const a=s+8,b=w-a-14,h=small?25:31;
-    label(f.hero.name.toUpperCase(),a*right,h*.5,small?20:26,'#fff',left,0,'Drive',b*(small?.62:.44));
-    label(f.seat.tag,(w-21)*right,h*.5,small?17:21,c,mirror?'left':'right');
+    label((game.options.online?f.seat.profile:f.hero.name).toUpperCase(),a*right,h*.5,small?20:26,'#fff',left,0,'Drive',b*(small?.62:.44));
+    label(game.options.online&&game.options.localSeat===f.i?'DU':f.seat.tag,(w-21)*right,h*.5,small?17:21,c,mirror?'left':'right');
     ctx.save();ctx.scale(right,1);
     box(a,h,b,small?13:17,'#342735',-3);
     box(a,h,b*f.red/f.maxHP,small?13:17,'#fff5df',-3);
@@ -506,7 +506,7 @@ const View=(()=>{
         label(hint,640,165,20,'#fff','center',5,'Barlow',282)
       }
     }
-    const humans=game.units.filter(f=>f.device>=0);
+    const humans=game.options.online?[game.units[game.options.localSeat]]:game.units.filter(f=>f.device>=0);
     const bottom=ctx.createLinearGradient(0,640,0,720);bottom.addColorStop(0,'#07081200');bottom.addColorStop(1,'#070812ed');box(0,640,1280,80,bottom);
     if(!game.options.touch){
       if(humans.length===1){

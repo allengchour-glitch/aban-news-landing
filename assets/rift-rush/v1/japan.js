@@ -220,7 +220,7 @@ const Japan=(()=>{
         f.inv=.21;
         game.act(f,'cast',.385,.099,()=>{
           const x=f.x,y=f.y-53;
-          for(const shot of game.shots)if(!shot.ult&&shot.owner.team!==f.team&&Math.hypot(shot.x-x,shot.y-y)<269){
+          for(const shot of game.shots)if(!shot.ult&&shot.owner.team!==f.team&&CombatMath.hypot(shot.x-x,shot.y-y)<269){
             shot.life=0;game.burst(shot.x,shot.y,c,.72);
           }
           motif(game,f,'shield',x,y,239,.42);
@@ -239,7 +239,7 @@ const Japan=(()=>{
         f.inv=.24;f.vx=0;
         game.act(f,'rush',.395,.106,()=>{
           const x=f.x,y=f.y;
-          const reach=Math.hypot(x-g.x,y-g.y)<477;
+          const reach=CombatMath.hypot(x-g.x,y-g.y)<477;
           f.x=clamp(reach?g.x+d*71:x+d*460,WALL,1280-WALL);
           if(reach){f.y=g.y;f.dir=-d}
           game.effect('pull',x,y-54,c,.19,{size:108});
@@ -328,7 +328,7 @@ const Japan=(()=>{
           const a=i*Math.PI*.75,x=g.x,y=g.y-52,dx=Math.cos(a)*193,dy=Math.sin(a)*161;
           const startX=f.x,startY=f.y;
           const nextX=clamp(x+(i%2?-1:1)*93,WALL,1280-WALL);
-          const nextY=Math.max(139,g.y-(i===7?0:68+65*Math.sin(i*1.45)));
+          const nextY=Math.max(139,g.y-(i===7?0:68+65*CombatMath.sin(i*1.45)));
           f.dir=Math.sign(nextX-startX)||d;
           f.action.pose=i%2?'spin':'rush';
           for(let j=1;j<=6;j++)game.later(j*.012,()=>{
@@ -415,7 +415,7 @@ const Japan=(()=>{
         game.effect('pull',x,y,c,.59,{size:329});
         for(let i=0;i<10;i++){
           const a=i*Math.PI/5;
-          const dx=Math.cos(a),dy=Math.sin(a);
+          const dx=CombatMath.cos(a),dy=CombatMath.sin(a);
           game.effect('slash',x+214*dx,y+214*dy,c,.4,{size:109,dir:dx>0?1:-1});
           game.projectile(f,'star',-dx*696,-dy*696,22,5,{x:x+dx*258,y:y+dy*258,ult:true,home:1370,kx:89,ky:0});
         }
@@ -472,7 +472,7 @@ const Japan=(()=>{
           const x=o.x;
           motif(game,f,'seal',x,o.y,175,.34,{flat:true});
           pulse(9,.037,i=>{
-            const dx=(i-4)*38,h=414+Math.sin(i*2)*90;
+            const dx=(i-4)*38,h=414+CombatMath.sin(i*2)*90;
             if(i%3===1)game.effect('pillar',x+dx,FLOOR,c,.36,{size:25,height:h});
             line(game,f,x+dx,FLOOR,x+dx*1.3,FLOOR-h,7,.36);
             for(const s of [-1,1])line(game,f,x+dx*1.18,FLOOR-h*.7,x+dx*1.3+s*39,FLOOR-h*.7-44,5,.35);

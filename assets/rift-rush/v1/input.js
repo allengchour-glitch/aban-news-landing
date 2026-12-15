@@ -8,7 +8,7 @@ let meters=[];
 function clearKeys(){
   down.clear();pending.clear();touches.clear();taps.clear();chords.clear();
   touchArea.querySelectorAll('.held').forEach(el=>el.classList.remove('held'));
-  if(game)for(const f of game.units){f.inputs={};f.queue={}}
+  if(game&&!game.options.online)for(const f of game.units){f.inputs={};f.queue={}}
 }
 function readInput(d){
   const state={};
@@ -24,7 +24,7 @@ function readInput(d){
   }
   // Give two fingers a short overlap window. Release a tap immediately,
   // and never delay a guard, directional move, held beam or basic attack.
-  const f=game.units.find(u=>u.device===d);
+  const f=game.options.online?game.units[game.options.localSeat]:game.units.find(u=>u.device===d);
   const solo=state.skill!==state.range;
   const previous=chords.get(d);
   if(!f||state.guard||state.down||f.riposte||f.cd.nova||!solo){
@@ -58,6 +58,10 @@ function pollPads(){
       else if(pressed(2))Replay.cycleSpeed();
       return
     }
+    if(game?.options.online&&!modal.open){
+      if(pressed(9)&&seat(0).device===i+4)pause();
+      return
+    }
     if(game&&!paused&&!modal.open){
       if(pressed(9)&&(Benchmark.active||game.units.some(f=>f.device===i+4)))pause();
       return
@@ -66,7 +70,7 @@ function pollPads(){
     AudioFX.unlock();
     if(modal.open){
       if(pressed(1)||pressed(9)){
-        if(currentModal==='result'){
+        if(currentModal==='result'&&!game?.options.online){
           if(pressed(9))modal.querySelector('.primary').click();
           else modal.querySelector('[data-act=leave]').click()
         }else closePanel();
@@ -123,7 +127,7 @@ function configureTouch(){
   }
 }
 function drawTouchMeters(){
-  const f=game.units[0];
+  const f=game.units[game.options.localSeat??0];
   for(const m of meters){
     const percent=m.key==='ult'?Math.floor(f.energy):Math.floor(100*(1-f.cd[m.key]/cooldowns[m.key]));
     if(m.last===percent)continue;
@@ -144,7 +148,7 @@ function lightTouch(){
 }
 touchArea.onpointerdown=e=>{e.preventDefault();touchArea.setPointerCapture(e.pointerId);updateTouch(e)};
 touchArea.onpointermove=e=>{if(touches.has(e.pointerId))updateTouch(e)};
-touchArea.onlostpointercapture=e=>{touches.delete(e.pointerId);lightTouch()};
+touchArea.onpointerup=touchArea.onpointercancel=touchArea.onlostpointercapture=e=>{touches.delete(e.pointerId);lightTouch()};
 touchArea.oncontextmenu=e=>e.preventDefault();
 window.addEventListener('keydown',e=>{
   if(!e.repeat)AudioFX.unlock();
@@ -158,7 +162,11 @@ window.addEventListener('keydown',e=>{
       e.preventDefault();
       if(!e.repeat)setBinding(e.code);
     }
-    if(e.target.id==='nickname'&&e.key==='Enter'){e.preventDefault();closePanel()}
+    if(!e.isComposing&&e.key==='Enter'&&['nickname','roomCode'].includes(e.target.id)){
+      e.preventDefault();
+      const action=e.target.id==='roomCode'?'roomJoin':currentModal==='manage'?'renameConfirm':'saveName';
+      modal.querySelector('[data-act='+action+']')?.click()
+    }
     return
   }
   if(e.altKey||e.metaKey||e.ctrlKey&&e.code!=='ControlLeft'&&e.code!=='ControlRight')return;
@@ -182,7 +190,7 @@ window.addEventListener('keyup',e=>down.delete(e.code));
 window.addEventListener('blur',()=>{clearKeys();if(game&&!paused&&game.phase!=='done')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&game&&!paused)pause()});
 window.addEventListener('gamepadconnected',e=>{
-  if(currentModal==='player')playerPanel(selected);
+  if(currentModal==='player'){Party.acceptLocal();playerPanel(selected)}
   if(!game)toast('Gamepad '+(e.gamepad.index+1)+' · Mit A beitreten')
 });
 window.addEventListener('gamepaddisconnected',e=>{
@@ -199,16 +207,19 @@ function startFight(){
       return
     }
   }
-  modal.close();currentModal='';clearKeys();paused=false;
   const options={
     tab:cfg.tab,mode:cfg.mode,arc,dummy:cfg.dummy,stage:cfg.stage<0?Math.floor(Math.random()*stages.length):cfg.stage,
     time:cfg.tab===2?0:cfg.tab===1?180:cfg.time,hp:cfg.tab?850:cfg.hp,rounds:cfg.tab?1:cfg.rounds,
     power:cfg.tab?0:cfg.power,breakable:cfg.tab?true:cfg.breakable,speed:cfg.tab?1:cfg.speed,smooth:prefs.smooth,chaos:prefs.chaos,low:prefs.low,blood:prefs.blood,numbers:prefs.numbers,
     slots:cfg.slots.slice(0,numPlayers()).map((s,i)=>({
-      ...s,keys:getKeys(s.device),tag:tag(i),tint:seatColor(i),
+      ...s,keys:getKeys(s.device),tag:tag(i),tint:seatColor(i),profile:human(i)?playerNames[i]:'',
       display:tag(i)+' · '+(human(i)&&playerNames[i]||roster[s.hero].name)
     }))
   };
+  enterBattle(options)
+}
+function enterBattle(options){
+  modal.close();currentModal='';clearKeys();paused=false;
   game=new Fight(options);
   lobby.hidden=true;battle.hidden=false;
   window.scrollTo(0,0);configureTouch();
@@ -218,6 +229,7 @@ function startFight(){
 function pause(){
   if(Benchmark.active){Benchmark.cancel();return}
   if(!game||paused||game.phase==='done')return;
+  if(game.options.online){Room.pause();return}
   clearKeys();paused=true;AudioFX.scene('pause');pausePanel();
 }
 function resume(){
@@ -225,6 +237,8 @@ function resume(){
   modal.close();currentModal='';paused=false;tick=0;lag=0;clearKeys();AudioFX.scene('fight')
 }
 function leaveFight(){
+  delete battle.dataset.you;delete battle.dataset.status;
+  battle.style.removeProperty('--who');
   Replay.reset();FramePacer.reset();
   modal.close();currentModal='';clearKeys();game=null;paused=false;
   battle.hidden=true;lobby.hidden=false;
@@ -239,6 +253,7 @@ function frame(ms){
   loopId=requestAnimationFrame(frame);
   pollPads();
   if(Replay.active){FramePacer.rest(ms);Replay.loop(ms);return}
+  if(game?.options.online){Room.frame(ms);return}
   if(!game||paused||game.phase==='done'){FramePacer.rest(ms);return}
   const before=performance.now();
   FramePacer.begin(ms);

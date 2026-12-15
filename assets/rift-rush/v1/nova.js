@@ -51,6 +51,7 @@ const Nova=(()=>{
     soul:'#bdf8ff',shadow:'#b496ff',void:'#ff57d8',blade:'#eaf8ff'
   };
   function cast(game,f,g,n){
+    const {sin,cos,hypot}=CombatMath;
     if(!f.hp||!g?.hp||f.team===g.team)return;
     const [,,offense,,,counter,trait]=book[f.hero.id];
     const type=n?counter:offense,c=f.color,tint=shades[trait];
