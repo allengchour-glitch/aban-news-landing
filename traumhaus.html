@@ -15302,7 +15302,7 @@ function onNetMsg(m){
     if(MPs.sendAn){MPs.sendAn(_hk,_hs);if(LOBBY.gestartet)MPs.sendAn(_hk,{t:"los"});}
     else{netSend(_hs);if(LOBBY.gestartet)netSend({t:"los"});}
     chatAdd("System",_hn+" baut jetzt mit!");if(running)hint(_hn+" ist dabei. Ihr seid jetzt zu "+["","","zweit","dritt","viert"][spielerZahl()]+".");
-    if(typeof kmAnAlle==="function")kmAnAlle();}
+    if(typeof kmAnAlle==="function")kmAnAlle();propsSenden();}
   /* Antwort fuer den Raum-Browser: ohne die bleibt der eigene Raum in MP.suche()
      unsichtbar, weil die Probe nur auf „__lobby" hoert. */
   else if(m.t==="__lobby?"&&mpHost)netSend({t:"__lobby",n:myName,p:spielerZahl()});
@@ -15343,6 +15343,7 @@ function onNetMsg(m){
   else if(m.t==="teamq"&&!mpHost){teamIdx=m.i;}
   else if(m.t==="kauf"&&mpHost){kaufen(m.id,m._von|0||1);}
   else if(m.t==="kaufOk"&&!mpHost){if(m.inv)stats.inv=m.inv;hint(m.x||"");if(m.ok)beep(680,.08,"triangle",.05);ladenMenueNeu();}
+  else if(m.t==="pr")propNetzAn(m);
   else if(m.t==="km")kmNetz(m);
   else if(m.t==="kmEnde"&&!mpHost){kmEndeZeigen(!!m.ok,m.x||"");}
   else if(m.t==="kmReq"&&mpHost){if(m.id==="stopp")kmAbbruch();else if(!KM.an)kmStart(m.id);}
@@ -16301,11 +16302,23 @@ function autoFahr(dt){
     fx.material.opacity=0.5+Math.random()*0.5;}
   else fx.visible=false;
   if(fahrt>0.05){
+    var _ax9=m.position.x,_az9=m.position.z;
     var _cnx=m.position.x+Math.sin(carRot)*sp*dt,_cnz=m.position.z+Math.cos(carRot)*sp*dt; /* 🚗 Gebaeude blockieren auch das Auto */
     var _hit=false;
     if(!inSolid(_cnx,m.position.z)&&!imWasser(_cnx,m.position.z))m.position.x=_cnx;else _hit=true;
     if(!inSolid(m.position.x,_cnz)&&!imWasser(m.position.x,_cnz))m.position.z=_cnz;else _hit=true;   /* 🌊 kein Auto auf dem See */
     if(_hit){if(fahrt>7&&typeof beep==="function")beep(150,.12,"sawtooth",.05);carSpeed*=0.3;} /* Rumms: abbremsen + Ton */
+    /* 📦 Gegenstaende vor dem Wagen: Zerbrechliches splittert, Schiebbares fliegt weg, Festes (Baum, Laterne,
+       Bude) haelt den Wagen auf. Nur wer rechnet (allein oder Host); wer schon IN einem Kasten steht, darf hinaus. */
+    if(!MPs||mpHost){var _vz9=sp<0?-1:1,_fx9=Math.sin(carRot)*_vz9,_fz9=Math.cos(carRot)*_vz9;
+      var _pv=propBei(m.position.x+_fx9*1.9,m.position.z+_fz9*1.9);
+      if(_pv){
+        if(_pv.bruch&&fahrt>1.2){propBruch(_pv,_fx9*fahrt,_fz9*fahrt);carSpeed*=0.93;}
+        else if(_pv.schieb&&fahrt>1.2){propStoss(_pv,_fx9*fahrt*1.15,_fz9*fahrt*1.15);carSpeed*=0.82;}
+        else if(!propBei(_ax9,_az9)&&!propBei(_ax9+_fx9*1.9,_az9+_fz9*1.9)){
+          /* ⚠️ AUCH LANGSAM. Die erste Fassung hielt nur ab 1,2 m/s: der Wagen prallte ab und kroch dann
+             im Schritttempo durch den Baum (th-schieben, gemessen: Wagen 9 m hinter der Birke). */
+          m.position.x=_ax9;m.position.z=_az9;if(fahrt>5&&typeof beep==="function")beep(140,.14,"sawtooth",.06);carSpeed=fahrt>1.2?carSpeed*-0.22:0;}}}
     /* Gleiche Grenze wie zu Fuss (Schwarm P0: 5 von 9 Lieferzielen lagen ausserhalb) */
     m.position.x=Math.max(WELT.x0+20,Math.min(WELT.x1-20,m.position.x));
     m.position.z=Math.max(WELT.z0+20,Math.min(WELT.z1-20,m.position.z));
@@ -17947,12 +17960,97 @@ var KOERPER=0.25,PROP_ZELLE=8,PROP_GRID={},PROP_N=-1,PROP_T=0,PROP_ZAHL=0;
 var PROP_DURCH=/rampe|treppe|steg|bruecke|teppich|platte|belag|markier|gleis|schiene|zebra|dach|pavillon|pergola|bogen|portal|arkade|eingang|blume|gras|schilf|rabatte|beet|busch|hecke|strauch|pflanz|landebahn|vorfahrt|anleger|landeplatz|hang|rodel|zelt|unterstand|tribuene|kaimauer|fahne|wimpel|girlande|seil|kabel|leine|spielturm|schaukel|klettergeruest|rutsche|wippe|kran|_tor[._]|grillplatz|eisbahn|dock|sandkasten|terrasse|auto|wagen|bus|lkw|limousine|kombi|sportwagen|lieferwagen|bagger|radlader|mischer|boot|schiff|gondel|zug|lok|tram|ente|schwan|katze|hund|reh|hase|heli|ballon|flugzeug|vogel|fisch|kuh|schaf|pferd|huhn/i;
 var PROP_STAMM=/baum|eiche|buche|ahorn|birke|fichte|tanne|pappel|weide|kastanie|linde|erle|ulme|kiefer|zypresse|palm|olive/i;
 var PROP_MAST=/laterne|mast|leuchte|ampel|schild|bake|pylon|schirm|kandelaber|stange|pfosten|wegweiser/i;
-var PROP_LISTE=[];
+var PROP_LISTE=[],PROP_KEY={},PROP_W={};
+/* 📦 SCHIEBEN UND KAPUTT MACHEN (User: "sachen schieben, sachen kaputt machen").
+   Schiebbar: was ein Mensch wegruecken kann. Zerbrechlich: was bei einem Sprint oder einem Auto
+   nachgibt. Alles andere bleibt fest — und haelt jetzt auch das Auto auf. Der Host rechnet; die
+   Gaeste bekommen Ort und Zustand je Gegenstand ({t:"pr"}). Zerbrochenes steht nach 90 s wieder,
+   wenn niemand danebensteht: die Stadt soll nach einer Stunde nicht leer sein. */
+var PROP_SCHIEB=/muelleimer|papierkorb|muellcontainer|crate|barrel|chest|holzkiste|heuballen|handkarren|gepaeckkarre|rollstuhl|zwerg|bake|pylon|futtertrog|woodpile|betonrohre/i;
+var PROP_BRUCH=/crate|barrel|holzkiste|zaun_holz|zierzaun|bauzaun|briefkasten|muelleimer|papierkorb|marktstand|brezelstand|obststand|schneemaenn|woodpile|gravestone|samtkordel|picknick|gartenbank|parkbank/i;
+var PROP_DYN=[],PROP_KAPUTT=[],TRUEMMER=[],_vandal=[];
+function propBei(x,z){var b=PROP_GRID[Math.floor(x/PROP_ZELLE)+"_"+Math.floor(z/PROP_ZELLE)];if(!b)return null;
+  for(var i=0;i<b.length;i++){var p=b[i],dx=x-p.x,dz=z-p.z,lx=dx*p.c-dz*p.s,lz=dx*p.s+dz*p.c;if(lx>-p.hw&&lx<p.hw&&lz>-p.hd&&lz<p.hd)return p;}return null;}
+/* Darf der Gegenstand mit seiner Mitte nach (nx,nz)? Mitte und vier Ecken: kein Gebaeude, kein Wasser,
+   nicht aufs eigene Grundstueck, nicht aus der Welt. Andere Gegenstaende zaehlen nicht (sie duerfen sich beruehren). */
+function propFrei(p,nx,nz){var a=Math.max(0.1,p.hw-KOERPER),b=Math.max(0.1,p.hd-KOERPER),E=[[0,0],[a,b],[a,-b],[-a,b],[-a,-b]];
+  for(var i=0;i<E.length;i++){var x=nx+E[i][0]*p.c+E[i][1]*p.s,z=nz-E[i][0]*p.s+E[i][1]*p.c;
+    if(imBau(x,z)||inSolid(x,z)||imWasser(x,z))return false;
+    if(Math.abs(x)<GW*CS/2&&Math.abs(z)<GH*CS/2)return false;
+    if(x<WELT.x0+22||x>WELT.x1-22||z<WELT.z0+22||z>WELT.z1-22)return false;}
+  return true;}
+function propSetz(p,nx,nz){var w=p.w,ud=w.userData;w.position.x+=nx-p.x;w.position.z+=nz-p.z;
+  if(!w.matrixAutoUpdate)w.updateMatrix();w.updateMatrixWorld(true);
+  ud._beruehrt=1;ud._pk=w.position.x.toFixed(2)+"|"+w.position.z.toFixed(2)+"|"+w.scale.x.toFixed(3);   /* Kasten bleibt gueltig: nur verschoben */
+  propGridRaus(p);p.x=nx;p.z=nz;propGridRein(p);ud._net=1;if(PROP_DYN.indexOf(w)<0)PROP_DYN.push(w);}
+function propStoss(p,vx,vz){var ud=p.w.userData;ud._vx=vx;ud._vz=vz;ud._beruehrt=1;if(PROP_DYN.indexOf(p.w)<0)PROP_DYN.push(p.w);}
+function truemmerWurf(x,z,farbe,vx,vz){
+  for(var i=0;i<9;i++){var t=null;for(var k=0;k<TRUEMMER.length;k++)if(TRUEMMER[k].t<=0){t=TRUEMMER[k];break;}
+    if(!t){if(TRUEMMER.length>=54)break;var g=0.16+Math.random()*0.2;
+      t={m:new THREE.Mesh(new THREE.BoxGeometry(g,g*0.5,g*1.4),new THREE.MeshLambertMaterial({color:farbe,transparent:true})),t:0};scene.add(t.m);TRUEMMER.push(t);}
+    t.m.material.color.setHex(farbe);t.m.material.opacity=1;t.m.visible=true;t.m.position.set(x+(Math.random()-.5)*0.6,0.4+Math.random()*0.6,z+(Math.random()-.5)*0.6);
+    t.vx=vx*0.35+(Math.random()-.5)*4;t.vz=vz*0.35+(Math.random()-.5)*4;t.vy=2.5+Math.random()*3.5;t.dr=(Math.random()-.5)*12;t.t=1.8;}}
+function propBruch(p,vx,vz,still){var w=p.w,ud=w.userData;if(ud._kaputt)return;
+  ud._kaputt=1;ud._kaputtT=90;ud._beruehrt=1;ud._vx=ud._vz=0;propGridRaus(p);delete PROP_KEY[p.key];
+  var i=PROP_LISTE.findIndex(function(e){return e[2]===p;});if(i>=0){PROP_LISTE.splice(i,1);PROP_ZAHL--;}
+  w.position.y=ud._heim[1]-60;if(!w.matrixAutoUpdate)w.updateMatrix();w.updateMatrixWorld(true);
+  truemmerWurf(p.x,p.z,/muell|papier|container|brief/i.test(p.d)?0x5c6660:(/stein|grave|beton/i.test(p.d)?0x8a8a86:0x9a6b3c),vx||0,vz||0);
+  if(typeof beep==="function"){beep(170,.09,"sawtooth",.06);setTimeout(function(){beep(110,.14,"square",.04);},60);}
+  if(PROP_KAPUTT.indexOf(w)<0)PROP_KAPUTT.push(w);
+  if(still)return;
+  stats.kaputt=(stats.kaputt||0)+1;ud._net=1;propNetz(w);
+  /* Drei Sachbeschaedigungen in einer Minute: die Polizei wird aufmerksam. */
+  var jetzt=performance.now();_vandal=_vandal.filter(function(t){return jetzt-t<60000;});_vandal.push(jetzt);
+  if(_vandal.length>=3&&(wanted|0)<1){_vandal=[];try{wantedPlus(1);hint("🚔 Sachbeschädigung gemeldet. Fahndung Stufe 1.");}catch(e){}}}
+function propHeil(w){var ud=w.userData;ud._kaputt=0;ud._beruehrt=0;ud._vx=ud._vz=0;
+  w.position.set(ud._heim[0],ud._heim[1],ud._heim[2]);if(!w.matrixAutoUpdate)w.updateMatrix();w.updateMatrixWorld(true);
+  ud._pk=null;ud._net=1;propNetz(w);propsBauen();}
+function propNetz(w){var ud=w.userData;if(!ud._net)return;ud._net=0;
+  if(MPs&&mpHost)netSend({t:"pr",k:ud._key,x:+w.position.x.toFixed(2),z:+w.position.z.toFixed(2),b:ud._kaputt?1:0});}
+function propNetzAn(m){if(mpHost)return;var w=PROP_W[m.k];if(!w)return;var ud=w.userData,p=PROP_KEY[m.k];
+  if(m.b&&!ud._kaputt){if(p)propBruch(p,0,0,true);else{ud._kaputt=1;w.position.y=(ud._heim?ud._heim[1]:0)-60;}}
+  else if(!m.b){var war=ud._kaputt;ud._kaputt=0;ud._beruehrt=1;
+    w.position.x=m.x;w.position.z=m.z;if(ud._heim)w.position.y=ud._heim[1];ud._pk=null;
+    if(!w.matrixAutoUpdate)w.updateMatrix();w.updateMatrixWorld(true);_propNeu=0.25;}}
+var _propNeu=0;
+function propsSenden(){if(!MPs||!mpHost)return;for(var k in PROP_W){var w=PROP_W[k];if(w.userData._beruehrt||w.userData._kaputt){w.userData._net=1;propNetz(w);}}}
+function propsDyn(dt){
+  if(_propNeu>0){_propNeu-=dt;if(_propNeu<=0)propsBauen();}
+  for(var i=TRUEMMER.length-1;i>=0;i--){var t=TRUEMMER[i];if(t.t<=0)continue;t.t-=dt;
+    t.vy-=14*dt;t.m.position.x+=t.vx*dt;t.m.position.z+=t.vz*dt;t.m.position.y+=t.vy*dt;t.m.rotation.x+=t.dr*dt;t.m.rotation.z+=t.dr*0.7*dt;
+    if(t.m.position.y<0.06){t.m.position.y=0.06;t.vy=-t.vy*0.3;t.vx*=0.6;t.vz*=0.6;t.dr*=0.5;}
+    t.m.material.opacity=Math.min(1,t.t/0.6);if(t.t<=0)t.m.visible=false;}
+  if(MPs&&!mpHost)return;
+  for(var j=PROP_DYN.length-1;j>=0;j--){var w=PROP_DYN[j],ud=w.userData,p=PROP_KEY[ud._key];
+    if(!p||ud._kaputt){PROP_DYN.splice(j,1);continue;}
+    var vx=ud._vx||0,vz=ud._vz||0,v=Math.hypot(vx,vz);
+    if(v>0.15){var nx=p.x+vx*dt,nz=p.z+vz*dt;
+      if(propFrei(p,nx,p.z)){}else{nx=p.x;ud._vx=-vx*0.25;}
+      if(propFrei(p,nx,nz)){}else{nz=p.z;ud._vz=-vz*0.25;}
+      if(nx!==p.x||nz!==p.z)propSetz(p,nx,nz);
+      var br=Math.exp(-2.6*dt);ud._vx*=br;ud._vz*=br;}
+    else{ud._vx=ud._vz=0;}
+    ud._sendT=(ud._sendT||0)-dt;
+    if(ud._net&&(ud._sendT<=0||v<=0.15)){ud._sendT=0.12;propNetz(w);}
+    if(v<=0.15&&!ud._net)PROP_DYN.splice(j,1);}
+  for(var q=PROP_KAPUTT.length-1;q>=0;q--){var w2=PROP_KAPUTT[q],u2=w2.userData;if(!u2._kaputt){PROP_KAPUTT.splice(q,1);continue;}
+    u2._kaputtT-=dt;if(u2._kaputtT>0)continue;
+    var nah=false;for(var si=0;si<sims.length;si++){var s9=sims[si];if(!s9.weg&&Math.hypot(s9.x-u2._heim[0],s9.z-u2._heim[2])<7)nah=true;}
+    if(nah){u2._kaputtT=5;continue;}
+    PROP_KAPUTT.splice(q,1);propHeil(w2);}}
+/* Die Figur drueckt gegen einen Gegenstand: schieben oder (im Sprint) zerbrechen. true = der Weg wird frei. */
+function propDruck(x,z,dx,dz,sprint){
+  if(MPs&&!mpHost)return false;var p=propBei(x,z);if(!p)return false;
+  if(sprint&&p.bruch){propBruch(p,dx*40,dz*40);return true;}
+  if(!p.schieb)return false;
+  var nx=p.x+dx,nz=p.z+dz;if(!propFrei(p,nx,nz))return false;
+  propSetz(p,nx,nz);return true;}
 function propsBauen(){
-  var G=window._gebaeude||[],bb=new THREE.Box3();PROP_GRID={};PROP_ZAHL=0;PROP_LISTE=[];
+  var G=window._gebaeude||[],bb=new THREE.Box3();PROP_GRID={};PROP_ZAHL=0;PROP_LISTE=[];PROP_KEY={};
   var halbX=GW*CS/2,halbZ=GH*CS/2;
   for(var i=0;i<G.length;i++){var w=G[i];if(!w||!w.parent)continue;var ud=w.userData||{};
     if(ud.nieAusblenden||ud._bewegt||w._bewegt)continue;
+    if(ud._kaputt)continue;                                        /* zerbrochen: liegt bis zum Wiederaufbau unter der Welt */
     var d=ud.datei||"",sockel=/stuetze/i.test(d);   /* Seilbahnstuetze: schlanker Mast auf Betonsockel; ihr Name enthaelt «seil» und fiele sonst unter die Ausnahmen */
     if(!d||(!sockel&&PROP_DURCH.test(d)))continue;
     /* ⚠️ DER KASTEN LIEGT IM MODELL, NICHT IN DER WELT. Ein achsparalleler Weltkasten
@@ -17983,11 +18081,18 @@ function propsBauen(){
       art=Math.min(bx,bz)>=4?"gross":"klein";
       if(art==="gross"&&imBau(mx,mz))continue;                      /* Gebaeude mit eigenem Kollider (Tuer!) */
       hw=Math.max(0.15,bx/2-0.12);hd=Math.max(0.15,bz/2-0.12);}
-    var p={x:mx,z:mz,hw:hw+KOERPER,hd:hd+KOERPER,c:co,s:si};PROP_ZAHL++;PROP_LISTE.push([d,art,p]);
-    var R=Math.hypot(p.hw,p.hd);
-    var g0=Math.floor((mx-R)/PROP_ZELLE),g1=Math.floor((mx+R)/PROP_ZELLE),h0=Math.floor((mz-R)/PROP_ZELLE),h1=Math.floor((mz+R)/PROP_ZELLE);
-    for(var gx=g0;gx<=g1;gx++)for(var gz=h0;gz<=h1;gz++){var k=gx+"_"+gz;(PROP_GRID[k]||(PROP_GRID[k]=[])).push(p);}}
+    /* Heimat und Name: solange niemand das Ding beruehrt hat, gilt sein jetziger Platz (der Entwirrer
+       rueckt beim Laden noch). Der Schluessel ist auf allen Geraeten gleich und traegt den Koop-Abgleich. */
+    if(!ud._beruehrt){ud._heim=[w.position.x,w.position.y,w.position.z];ud._key=d+"@"+Math.round(w.position.x*2)+"|"+Math.round(w.position.z*2);}
+    var p={x:mx,z:mz,hw:hw+KOERPER,hd:hd+KOERPER,c:co,s:si,w:w,d:d,art:art,key:ud._key,
+           schieb:art!=="gross"&&PROP_SCHIEB.test(d),bruch:art!=="gross"&&PROP_BRUCH.test(d)};
+    PROP_ZAHL++;PROP_LISTE.push([d,art,p]);PROP_KEY[p.key]=p;PROP_W[p.key]=w;
+    propGridRein(p);}
   PROP_N=G.length;}
+function propGridRein(p){var R=Math.hypot(p.hw,p.hd);p._zellen=[];
+  var g0=Math.floor((p.x-R)/PROP_ZELLE),g1=Math.floor((p.x+R)/PROP_ZELLE),h0=Math.floor((p.z-R)/PROP_ZELLE),h1=Math.floor((p.z+R)/PROP_ZELLE);
+  for(var gx=g0;gx<=g1;gx++)for(var gz=h0;gz<=h1;gz++){var k=gx+"_"+gz;(PROP_GRID[k]||(PROP_GRID[k]=[])).push(p);p._zellen.push(k);}}
+function propGridRaus(p){(p._zellen||[]).forEach(function(k){var b=PROP_GRID[k];if(!b)return;var i=b.indexOf(p);if(i>=0)b.splice(i,1);});p._zellen=[];}
 /* Die Welt waechst nach (GLB-Ladungen) und der Entwirrer rueckt Objekte noch einmal:
    darum alle 6 s nachsehen und neu bauen, bis die Ladung steht; danach nur bei neuer Zahl. */
 var PROP_NACH=4;
@@ -18039,8 +18144,10 @@ function steerMove(s9,sv,dt,sprint){
   if(inSolid(s9.x,nz)||imWasser(s9.x,nz))nz=s9.z;
   /* 🧱 Moebel und Stadtmoebel — je Achse, damit man an ihnen entlanggleitet (Hauswaende: siehe edgeBlocked oben). */
   if(!imHindernis(s9.x,s9.z)){
-    if(nx!==s9.x&&imHindernis(nx,s9.z))nx=s9.x;
-    if(nz!==s9.z&&imHindernis(nx,nz))nz=s9.z;}
+    /* Schiebbares weicht (die Figur kommt dabei nur gut halb so schnell voran), Zerbrechliches gibt im Sprint nach. */
+    if(nx!==s9.x&&imHindernis(nx,s9.z))nx=propDruck(nx,s9.z,nx-s9.x,0,sprint)?s9.x+(nx-s9.x)*0.55:s9.x;
+    if(nz!==s9.z&&imHindernis(nx,nz))nz=propDruck(nx,nz,0,nz-s9.z,sprint)?s9.z+(nz-s9.z)*0.55:s9.z;
+    if(imHindernis(nx,nz)){nx=s9.x;nz=s9.z;}}
   s9.x=nx;s9.z=nz;s9.rot=Math.atan2(mx,mz);s9.walkT=(s9.walkT||0)+dt*9*(sprint?1.5:1);}
 // Folge-Kamera: beim aktiven Steuern schneller + leicht vorausschauend (fühlt sich flott an)
 /* 🌳 VERDECKER AUSBLENDEN. Gemessen (th-verdeckung, 4 Strassen x 300 Bilder): das Auto war
@@ -21261,7 +21368,7 @@ function loop(now){
     if(Math.abs(camRT-camR)>0.02){camR+=(camRT-camR)*Math.min(1,dt*8);
       if(Math.abs(camRT-camR)<=0.02)camR=camRT;updCam();}
     updEigenRing(dt);updFollow(dt);updVerdecker();updMinimap(dt);updLampPool(dt);updCoaster(dt,now);coasterBtnUpd();
-    updFahrt(dt);updSeilbahn(dt);fahrtBtnUpd();npcBtnUpd();updCoup(dt);coupBtnUpd();kmTakt(dt);propsTakt(dt);tragBtnUpd();
+    updFahrt(dt);updSeilbahn(dt);fahrtBtnUpd();npcBtnUpd();updCoup(dt);coupBtnUpd();kmTakt(dt);propsTakt(dt);propsDyn(dt);tragBtnUpd();
     stadtTakt(dt,now);missionTakt(dt);
     sims.forEach(function(s,si){updSim(s,si,dt,now);});
     for(var ki=0;ki<kinder.length;ki++)updKind(kinder[ki],dt,now);
