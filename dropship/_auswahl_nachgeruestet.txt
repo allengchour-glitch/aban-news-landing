@@ -5048,3 +5048,5 @@
 16801176781191	Farbe:3:3	2026-12-15	airbrush-kompressor-set-fur-nageldesign-7431e0
 16801174618503	stecker-eu	2026-12-15	nagellack-trockengerat-72-w-7c76fa
 16801135919495	Farbe:3:3	2026-12-15	taktische-helmhalterung-fur-den-dumper-b66e00
+16801438105991	stecker-eu	2026-12-15	elektrisches-haarentfernungsgerat-fur-zuhause-188032
+16801423982983	stecker-eu	2026-12-15	akkusage-mit-100-mm-sageblatt-d36999
