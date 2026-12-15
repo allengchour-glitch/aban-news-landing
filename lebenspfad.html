@@ -610,9 +610,13 @@ var fields=[];
     if(ty==="m"){ // Gold-Ring + Fähnchen
       var gr=new THREE.Mesh(new THREE.TorusGeometry(2.38,.10,8,24),mat(0xffb84a,0xffb84a,0.7));
       gr.rotation.x=Math.PI/2;gr.position.set(p.x,.40+yoff,p.z);scene.add(gr);vparts.push(gr);
-      var fp2=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,2.6,5),mat(0xf0e8d8));fp2.position.set(p.x+1.9,1.55,p.z-1.4);scene.add(fp2);
+      /* Fähnchen quer zum Weg neben das Feld: der feste Versatz (+1,9 | −1,4) stand bei vier Meilensteinen mitten im Laufweg. */
+      var fpA=pathPts[Math.max(0,i-1)],fpB=pathPts[Math.min(pathPts.length-1,i+1)],fdx=fpB.x-fpA.x,fdz=fpB.z-fpA.z,fdl=Math.hypot(fdx,fdz)||1;
+      var fnx=-fdz/fdl,fnz=fdx/fdl;if(fnz>0||(fnz===0&&fnx<0)){fnx=-fnx;fnz=-fnz;} // die vom Betrachter abgewandte Seite
+      var fpx=p.x+fnx*2.7,fpz=p.z+fnz*2.7;
+      var fp2=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,2.6,5),mat(0xf0e8d8));fp2.position.set(fpx,1.55,fpz);scene.add(fp2);
       var fl2=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.7),new THREE.MeshBasicMaterial({color:CHAPTERS[Math.min(7,Math.ceil(i/FIELDS_PER))].accent,side:THREE.DoubleSide}));
-      fl2.position.set(p.x+2.45,2.5,p.z-1.4);scene.add(fl2);}
+      fl2.position.set(fpx+0.55,2.5,fpz);scene.add(fl2);}
     fields.push({x:p.x,z:p.z,type:ty,disc:disc,vparts:vparts,rsock:rr0+0.35,yoff:0});
 
   }
@@ -681,30 +685,36 @@ var dekoCoins=[];
 (function(){var cm2=new THREE.MeshStandardMaterial({color:0xffd166,emissive:0xcf9a20,emissiveIntensity:0.55,flatShading:true});
   for(var ci=FIELDS_PER;ci<NFIELDS;ci+=FIELDS_PER){var fd=fields[ci-1];
     var coin=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.09,16),cm2);
-    coin.rotation.x=Math.PI/2;coin.position.set(fd.x,2.6,fd.z);coin.castShadow=true;scene.add(coin);
-    dekoCoins.push({m:coin,b:2.6,ph:ci});}
+    coin.rotation.x=Math.PI/2;coin.position.set(fd.x,4.1,fd.z);coin.castShadow=true;scene.add(coin);
+    dekoCoins.push({m:coin,b:4.1,ph:ci,tile:ci-1,lift:0});}
 })();
-function updDekoCoins(t){for(var i=0;i<dekoCoins.length;i++){var c=dekoCoins[i];c.m.rotation.z=t*1.6+c.ph;c.m.position.y=c.b+Math.sin(t*1.3+c.ph)*0.18;}}
+function updDekoCoins(t){for(var i=0;i<dekoCoins.length;i++){var c=dekoCoins[i],occ=0; // vorher auf 2,6: mitten im Kopf einer Figur auf dem Feld
+    if(G)for(var k=0;k<G.players.length;k++)if(G.players[k].tile===c.tile||(k===G.turn&&moveTo===c.tile))occ=1;
+    c.lift+=(occ*2.3-c.lift)*0.08;c.m.rotation.z=t*1.6+c.ph;c.m.position.y=c.b+c.lift+Math.sin(t*1.3+c.ph)*0.18;}}
 // START-Schild + ZIEL-Bogen
 (function(){
   var f0=fields[0],fz=fields[NFIELDS-1];
-  var p1=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,2.4,5),mat(0x8a5a3a));p1.position.set(f0.x-1.2,1.2,f0.z+2.6);scene.add(p1);
-  var p2=p1.clone();p2.position.x=f0.x+1.2;scene.add(p2);
+  /* Das Schild stand VOR dem Startfeld: es verdeckte die Figuren, und der rechte Pfosten stand im Laufweg zum ersten Feld.
+     Jetzt als hohes Banner HINTER dem Feld (frei gemessen), die Figuren stehen davor. */
+  var p1=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,3.9,5),mat(0x8a5a3a));p1.position.set(f0.x-1.75,1.95,f0.z-2.5);scene.add(p1);
+  var p2=p1.clone();p2.position.x=f0.x+1.75;scene.add(p2);
   var cv=document.createElement("canvas");cv.width=512;cv.height=128;var cx=cv.getContext("2d");
   cx.fillStyle="#f5e8d0";cx.fillRect(0,0,512,128);cx.fillStyle="#8a5a3a";cx.font="bold 80px sans-serif";cx.textAlign="center";cx.fillText("START",256,90);
   var sgn=new THREE.Mesh(new THREE.PlaneGeometry(3.2,0.8),new THREE.MeshBasicMaterial({map:crispTex(cv),side:THREE.DoubleSide}));
-  sgn.position.set(f0.x,2.1,f0.z+2.6);scene.add(sgn);
+  sgn.position.set(f0.x,3.45,f0.z-2.5);scene.add(sgn);
   // Meshy-Triumphbogen (PBR) am Ziel; Torus als Fallback bis er lädt
   var arch=new THREE.Mesh(new THREE.TorusGeometry(3.0,0.3,8,24,Math.PI),mat(0xffd166,0xffd166,0.5));
   arch.position.set(fz.x,0.3,fz.z);scene.add(arch);
   if(THREE.GLTFLoader)new THREE.GLTFLoader().load("/models/lp_zielbogen.glb",function(g){
     var o=fitModel(g.scene,8.5);o.position.x+=fz.x;o.position.z+=fz.z;
-    o.rotation.y=Math.PI/2;scene.add(o);scene.remove(arch);
+    /* Öffnung zum Betrachter (vorher um 90° gedreht: ein Pfeiler stand auf dem Zielfeld und verdeckte die Figur ganz).
+       So stehen alle am Ziel sichtbar unter dem Bogen, die Pfeiler links und rechts neben dem Feld. */
+    scene.add(o);scene.remove(arch);
   },undefined,function(){});
   var cv2=document.createElement("canvas");cv2.width=512;cv2.height=128;var cx2=cv2.getContext("2d");
   cx2.fillStyle="#ffd166";cx2.font="bold 88px sans-serif";cx2.textAlign="center";cx2.fillText("ZIEL",256,96);
   var zl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,0.65),new THREE.MeshBasicMaterial({map:crispTex(cv2),transparent:true,side:THREE.DoubleSide}));
-  zl.position.set(fz.x,3.6,fz.z);scene.add(zl);})();
+  zl.position.set(fz.x,5.6,fz.z+1.2);scene.add(zl);})(); // über den Köpfen, vor dem Bogen
 // Teiche mit Wellen (ThinMatrix-Rezept) — abseits des Pfads
 var ponds=[];
 lpBasins.forEach(function(pp){
@@ -754,7 +764,8 @@ var balloons=[];
     var b=new THREE.Mesh(new THREE.SphereGeometry(0.45,10,8),mat(cols[i],cols[i],0.35));b.scale.y=1.15;b.position.y=3.4+i*0.3;g.add(b);
     var lg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0.6,0),new THREE.Vector3(0,b.position.y-0.4,0)]);
     g.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0x8a8a96})));
-    g.position.set(f0.x-2.6+i*1.3,0,f0.z+3.4);scene.add(g);
+    var bp=[[-3.5,-2.3],[-4.5,-1.1],[-3.0,-3.6],[4.3,-1.9],[5.2,-0.7]][i]; // zwei Sträusse seitlich hinter dem Feld statt einer Reihe vor den Figuren
+    g.position.set(f0.x+bp[0],0,f0.z+bp[1]);scene.add(g);
     balloons.push({g:g,ph:i*1.3,b:b});}})();
 function updBalloons(t){for(var i=0;i<balloons.length;i++){var bl=balloons[i];
   bl.g.rotation.z=Math.sin(t*0.9+bl.ph)*0.09;bl.g.rotation.x=Math.cos(t*0.7+bl.ph)*0.07;}}
@@ -1760,15 +1771,21 @@ function lpBioParas(p){ // -> [{ch, items:[Halbsatz,…]}], Kapitelabschluss-Zei
   for(var i=0;i<bio.length;i++){var t=lpBioClean(bio[i]);if(!t)continue;
     var ch=(typeof chs[i]==="number")?chs[i]:-1,close=/^schloss das Kapitel .+ ab$/i.test(t);
     if(close){cur=null;continue;}
+    if(!cur&&ch>=0&&out.length&&out[out.length-1].ch===ch)cur=out[out.length-1]; // gleicher Lebensabschnitt geht im selben Absatz weiter
     if(!cur||(ch>=0&&cur.ch!==ch)||(ch<0&&cur.items.length>=4)){cur={ch:ch,items:[]};out.push(cur);}
     cur.items.push(t);}
   return out;}
-function lpBioSentences(p,para,k){ // ein Absatz als Sätze; der Name steht am Absatzanfang, danach wechselnde Übergänge
-  var s=[],last=-1;
+function lpBioSubj(p){ // «sie»/«er» aus der gewählten Figur; unbekannt -> der Name
+  var i=G?G.players.indexOf(p):-1,pw=i>=0?pawns[i]:null,c=pw&&pw.userData&&pw.userData.cfg;
+  if(p.bot)return "er";if(c&&!c.meshy&&(c.g==="f"||c.g==="m"))return c.g==="f"?"sie":"er";return p.name;}
+function lpBioSentences(p,para,k){ // ein Absatz als Sätze: «Mia bat …. Danach bestach sie …» (nach dem Übergang steht das Subjekt hinter dem Verb)
+  var s=[],last=-1,subj=lpBioSubj(p);
   para.items.forEach(function(t,j){
     if(j===0||/^(verstarb|erreichte den Lebensabend)/.test(t)){s.push(p.name+" "+t+".");return;}
     var li=(k*2+j)%LP_BIO_LINK.length;if(li===last)li=(li+1)%LP_BIO_LINK.length;last=li;
-    s.push(LP_BIO_LINK[li]+" "+t+".");});
+    var sp=t.indexOf(" "),verb=sp<0?t:t.slice(0,sp),rest=sp<0?"":t.slice(sp),komma="";
+    if(/,$/.test(verb)){verb=verb.slice(0,-1);komma=",";} // «versuchte, den Hund …» -> «versuchte sie, den Hund …»
+    s.push(LP_BIO_LINK[li]+" "+verb+" "+subj+komma+rest+".");});
   return s;}
 function lpBioHtml(p){ // Fliesstext für den Endbildschirm (alles maskiert: Namen kommen auch von Mitspielern)
   var paras=lpBioParas(p);if(!paras.length)return "";
@@ -2003,9 +2020,12 @@ function updMove(dt){
         :human?(pw.userData.bob||0) // Schritt-Auf-und-Ab aus dem Gang
         :Math.sin(k*Math.PI)*(OPT.motion?(jump?4.2:0.55*runFlat):0.2*runFlat); // Hüpf-Parabel (Zeitsprung: hoher Bogen)
   var base=fieldSurface(p.tile)*(1-k)+fieldSurface(moveTo)*k+pawnClearance(pw);
+  var um=pw.userData,nowM=performance.now();
+  if(!um.laneT||nowM-um.laneT>400){um.laneX=px-x;um.laneZ=pz-z;} // Zug beginnt (oder ging nach einer Wahl weiter): vom Standplatz weich auf die Wegmitte
+  um.laneT=nowM;var lk=jump?0:Math.exp(-dt*5);um.laneX*=lk;um.laneZ*=lk;x+=um.laneX;z+=um.laneZ;
+  var mdl=Math.hypot(to.x-hopFrom.x,to.z-hopFrom.z)||1;lpMoveDir.x=(to.x-hopFrom.x)/mdl;lpMoveDir.z=(to.z-hopFrom.z)/mdl;lpMoveDir.on=!jump;
   pw.position.set(x,base+y,z);
   pw.userData.stretch=(!drv&&OPT.motion&&!human)?Math.sin(k*Math.PI)*0.9*(pw.userData.gacts&&!jump?0.2:1):0; // Stretch im Flug (Anime: kaum)
-  var o=pawnOffset(G.turn);pw.position.x+=o.x;pw.position.z+=o.z;
   var yawT=Math.atan2(to.x-hopFrom.x,to.z-hopFrom.z);pw.rotation.y=human?lpTurnTo(pw.rotation.y,yawT,Math.min(1,dt*10)):yawT; // in Laufrichtung schauen (Mensch dreht weich)
   var stepD=Math.hypot(pw.position.x-px,pw.position.z-pz);
   if(drv&&pw.userData.wheels){ // Räder drehen ∝ zurückgelegter Distanz
@@ -2014,12 +2034,58 @@ function updMove(dt){
     if(pw.userData.car)pw.userData.car.rotation.z=Math.sin(performance.now()*0.012)*0.02;}
   animWalk(pw,true,dt,stepD);
 }
-function pawnOffset(i){var a=i/4*Math.PI*2;return {x:Math.cos(a)*0.55,y:0,z:Math.sin(a)*0.55};}
+/* 🧍 Abstand halten: Figuren, Begleiter und Autos durchdringen sich nicht. Jede stehende Figur will in die Feldmitte,
+   ein kleiner Kreis-Löser schiebt sie auseinander (wie Kugeln, die sich berühren). Wer gerade zieht, hat Vortritt:
+   alle anderen machen die Gasse frei. Rein optisch: liest nur p.tile, schreibt nur Objektpositionen — Spielstand,
+   Zufall und Koop-Abgleich bleiben unberührt. */
+var LP_GAP=0.05,_lpBx=new THREE.Box3(),_lpBxT=new THREE.Box3(),lpMoveDir={x:0,z:1,on:false};
+function lpFootBox(o){ // sichtbare Geometrie, Hochachse und Kipplage neutral
+  var ry=o.rotation.y,rz=o.rotation.z;o.rotation.y=0;o.rotation.z=0;o.updateMatrixWorld(true);_lpBx.makeEmpty();
+  o.traverseVisible(function(n){if(!n.isMesh||!n.geometry||n.isSkinnedMesh)return;if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
+    _lpBxT.copy(n.geometry.boundingBox).applyMatrix4(n.matrixWorld);_lpBx.union(_lpBxT);});
+  o.rotation.y=ry;o.rotation.z=rz;o.updateMatrixWorld(true);return _lpBx;}
+function lpBodyR(o){var u=o.userData,key=(u.driving?"c":"f")+(u.ageStage|0)+"|"+o.scale.x.toFixed(2);
+  if(u._brKey!==key&&(!u.emote||!u._br)){ // nicht mitten in einer Geste messen (ausgestreckte Arme)
+    u._brKey=key;var b=lpFootBox(o),w=b.max.x-b.min.x,d=b.max.z-b.min.z;
+    u._br=(isFinite(w)&&w>0.05)?Math.max(0.24,Math.min(1.75,u.driving?Math.hypot(w,d)*0.5:Math.max(w,d)*0.5)):0.6;} // Auto: halbe Diagonale, es dreht sich // Skinned-GLB ohne brauchbare Grenzen -> 0,6
+  return u._br;}
+var lpSepB=[];
+function lpSeparate(dt,settle){
+  if(!G||!G.players)return;var B=lpSepB,i,j,it;B.length=0;
+  var mover=(G.phase==="moving")?G.turn:-1,mv=null;
+  for(i=0;i<pawns.length;i++){var pw=pawns[i],p=G.players[i];if(!pw||!p||pw.visible===false)continue;
+    var f=fields[p.tile]||fields[0],fix=(i===mover)||!!p.dead;
+    var b={o:pw,r:p.dead?0.55:lpBodyR(pw),w:fix?0:1,hx:f.x,hz:f.z,id:i,x0:pw.position.x,z0:pw.position.z,pawn:true};B.push(b);if(i===mover)mv=b;
+    if(pw.followers)for(j=0;j<pw.followers.length;j++){var fo=pw.followers[j];if(fo.visible===false)continue;
+      B.push({o:fo,r:lpBodyR(fo),w:2.5,id:8+i*6+j,x0:fo.position.x,z0:fo.position.z,pawn:false});}}
+  // stehende Figuren ziehen zur Feldmitte
+  var kHome=Math.min(1,dt*3.2);
+  for(i=0;i<B.length;i++){var a=B[i];if(!a.pawn||!a.w)continue;var ps=a.o.position;
+    if(!settle){ps.x+=(a.hx-ps.x)*kHome;ps.z+=(a.hz-ps.z)*kHome;}}
+  // Gasse für die ziehende Figur: wer vor oder neben ihr steht, tritt seitlich weg
+  if(mv&&lpMoveDir.on&&!settle){var vx=lpMoveDir.x,vz=lpMoveDir.z,mp=mv.o.position,side=Math.min(1,dt*7);
+    for(i=0;i<B.length;i++){var c=B[i];if(c===mv||!c.w)continue;var cp=c.o.position,rx=cp.x-mp.x,rz=cp.z-mp.z,along=rx*vx+rz*vz,need=mv.r+c.r+LP_GAP;
+      if(along<-need||along>need+2.6)continue;var lx=rx-along*vx,lz=rz-along*vz,lat=Math.hypot(lx,lz);if(lat>=need)continue;
+      var sx,sz;if(lat<0.02){var sg=(c.id%2)?1:-1;sx=-vz*sg;sz=vx*sg;}else{sx=lx/lat;sz=lz/lat;}
+      var push=(need-lat)*side;cp.x+=sx*push;cp.z+=sz*push;}}
+  // harte Bedingung: Kreise überlappen nicht
+  for(it=0;it<(settle?40:5);it++)for(i=0;i<B.length;i++)for(j=i+1;j<B.length;j++){var p1=B[i],p2=B[j],ws=p1.w+p2.w;if(!ws)continue;
+    var dx=p2.o.position.x-p1.o.position.x,dz=p2.o.position.z-p1.o.position.z,min=p1.r+p2.r+LP_GAP,d2=dx*dx+dz*dz;if(d2>=min*min)continue;
+    var d=Math.sqrt(d2);if(d<1e-4){var ta=(p1.id*2.4+p2.id*1.1);dx=Math.cos(ta);dz=Math.sin(ta);d=1;}
+    var ov=(min-d)/d,m1=p1.w/ws,m2=p2.w/ws;
+    p1.o.position.x-=dx*ov*m1;p1.o.position.z-=dz*ov*m1;p2.o.position.x+=dx*ov*m2;p2.o.position.z+=dz*ov*m2;}
+  // wie weit wurde eine stehende Figur in diesem Bild verschoben? (-> Schritte statt Rutschen)
+  for(i=0;i<B.length;i++){var e=B[i];if(!e.pawn)continue;e.o.userData.pushD=e.w?Math.hypot(e.o.position.x-e.x0,e.o.position.z-e.z0):0;}
+}
 function fieldSurface(tile){var f=fields[tile];return f&&f.disc?f.disc.position.y+.13:0;}
 function fieldSurfaceAt(x,z){var y=_lpPathArt&&_lpPathArt.surfaceAt?_lpPathArt.surfaceAt(x,z):0;for(var i=0;i<fields.length;i++){var f=fields[i];if(!f.disc)continue;var dx=x-f.x,dz=z-f.z,r=f.disc.geometry.parameters.radiusTop+.08;if(dx*dx+dz*dz<=r*r)y=Math.max(y,fieldSurface(i));}return y;}
 function pawnClearance(pw){return pw.userData.meshy||pw.userData.driving?0:.12*pw.scale.y;}
-function pawnStand(i){return fieldSurface(G.players[i].tile)+pawnClearance(pawns[i]);}
-function placePawn(i){var p=G.players[i],o=pawnOffset(i);pawns[i].position.set(fields[p.tile].x+o.x,pawnStand(i),fields[p.tile].z+o.z);}
+function pawnStand(i){var pw=pawns[i],t=G.players[i].tile,f=fields[t];
+  if(f&&f.disc){var dx=pw.position.x-f.x,dz=pw.position.z-f.z,r=f.disc.geometry.parameters.radiusTop+.08;
+    if(dx*dx+dz*dz>r*r)return fieldSurfaceAt(pw.position.x,pw.position.z)+pawnClearance(pw);} // zur Seite getreten: steht auf Weg oder Wiese
+  return fieldSurface(t)+pawnClearance(pw);}
+function placePawn(i){var p=G.players[i],pa=i*1.571+0.35;pawns[i].position.set(fields[p.tile].x+Math.cos(pa)*0.02,fieldSurface(p.tile)+pawnClearance(pawns[i]),fields[p.tile].z+Math.sin(pa)*0.02);
+  lpSeparate(0,true);for(var k=0;k<pawns.length;k++)if(pawns[k]&&G.players[k]&&!G.players[k].dead&&!pawns[k].userData.emote)pawns[k].position.y=pawnStand(k);}
 // ===================== Feld-Logik (Stufe 2 füllt EVENTS) =====================
 var discBounce=[];
 function updDiscBounce(dt){for(var i=discBounce.length-1;i>=0;i--){var db=discBounce[i];db.t+=dt*7;
@@ -2039,7 +2105,7 @@ function explainField(ty){if(!FIELD_EXPLAIN[ty]||_explained[ty])return;_explaine
 function onLand(){
   var p=G.players[G.turn],f=fields[p.tile];
   discBounce.push({d:f.disc,y0:f.disc.position.y,t:0}); // Feld federt beim Landen
-  placePawn(G.turn);
+  // kein hartes Umsetzen mehr: die Figur steht schon in der Feldmitte, wer dort wartet, rückt zur Seite (lpSeparate)
   // 🎯 Landungs-Impact: Ring-Welle in Feld-Farbe + Feld-Icon hüpft + satter Squash + „plopp"
   var fcol=(f.disc&&f.disc.material)?f.disc.material.color.getHex():0xffffff;
   landRing(f.x,f.z,fcol,f.type==="m");hopFieldIcon(p.tile);
@@ -2644,6 +2710,9 @@ window.__lp={
   pan:function(x,z){panOff.x=x||0;panOff.z=z||0;panning=false;return panOff;},
   zoom:function(z){if(z!==undefined)zoomK=Math.max(0.6,Math.min(1.9,z));return zoomK;},
   pawnScreen:function(i){if(!G)return null;var pw=pawns[i==null?G.turn:i];if(!pw)return null;var v=pw.position.clone();v.y+=1;v.project(camera);return {x:(v.x+1)/2,y:(1-v.y)/2,phase:G.phase};}, // Test-Only: Figur im Bild (0..1)
+  world:function(){return {scene:scene,pawns:pawns,fields:fields,camera:camera,coins:dekoCoins};}, // Test-Only: Messungen an der Szene (lesen)
+  bodies:function(){return lpSepB.map(function(b){return {id:b.id,pawn:b.pawn,r:+b.r.toFixed(3),x:+b.o.position.x.toFixed(3),z:+b.o.position.z.toFixed(3),y:+b.o.position.y.toFixed(3),w:b.w};});}, // Test-Only: Körperkreise des Abstands-Lösers
+  family:function(i,partner,kids,dog,car){if(!G||!G.players[i])return null;var p=G.players[i];p.fam=p.fam||{};p.fam.partner=!!partner;p.fam.kids=kids|0;p.fam.dog=!!dog;if(car){p.items=p.items||{};p.items.auto=true;enableCar(i);}syncFam(i);placePawn(i);return (pawns[i].followers||[]).length;}, // Test-Only: Begleiter/Auto für Standbilder
   state:function(){return G;},fieldIcons:function(){return fieldSprites.length;},
   zfight:function(){ /* Test-Only: kleinster Hoehen-Abstand aller sich beruehrenden Feld-Paare */
     var worst=99,pair=null;
@@ -2692,7 +2761,7 @@ function loop(now){
   requestAnimationFrame(loop);
   var rawDt=(now-last)/1000,dt=Math.min(0.05,rawDt);last=now;window._lastLoopT=now; // Schwarm-4: Lebenszeichen der Simulation (Checksum/Sync-Sender prüfen das)
   if(lpLocalPaused())return;
-  if(running&&G){tuneGraphics(rawDt);G.t+=dt;updBot(dt);updAfk(dt);updMove(dt);updMusic(dt);updConfs(dt);updDie(dt);updLandRings(dt);updPonds(G.t);updFlies(dt,G.t);updFam(dt);updTurnMarker(dt);updDucks(dt,G.t);updBalloons(G.t);updStorks(dt);updEmotes(dt);updDiscBounce(dt);updLandmarks(dt,G.t);updPawnBlobs();updClouds(dt);updButterflies(dt,G.t);updBirds(dt,G.t);updIdleLife(dt);updDekoCoins(G.t);updDriftBalloons(dt,G.t);updBdayCakes(dt);updNet();
+  if(running&&G){tuneGraphics(rawDt);G.t+=dt;updBot(dt);updAfk(dt);updMove(dt);updMusic(dt);updConfs(dt);updDie(dt);updLandRings(dt);updPonds(G.t);updFlies(dt,G.t);updFam(dt);lpSeparate(dt);updTurnMarker(dt);updDucks(dt,G.t);updBalloons(G.t);updStorks(dt);updEmotes(dt);updDiscBounce(dt);updLandmarks(dt,G.t);updPawnBlobs();updClouds(dt);updButterflies(dt,G.t);updBirds(dt,G.t);updIdleLife(dt);updDekoCoins(G.t);updDriftBalloons(dt,G.t);updBdayCakes(dt);updNet();
     if(window._lpWindmill)window._lpWindmill.rotation.z+=dt*(OPT.motion?1.15:0); // Windrad dreht
     if(window._lpFlag)for(var fq=0;fq<window._lpFlag.length;fq++){var _q=window._lpFlag[fq];
       _q.rotation.y=OPT.motion?Math.sin(G.t*3-fq*0.7)*0.45:0;_q.position.z=OPT.motion?Math.sin(G.t*3-fq*0.7)*0.05*fq:0;} // Fahne weht
@@ -2707,8 +2776,9 @@ function loop(now){
     if(window._lpTree)window._lpTree.rotation.z=Math.sin(G.t*0.6)*0.02;
     // Felder pulsieren leicht; aktives Feld stärker
     for(var i=0;i<pawns.length;i++){if(G.phase!=="moving"||i!==G.turn){
-      animWalk(pawns[i],false,dt);
-      if(!G.players[i].dead&&!pawns[i].userData.emote){pawns[i].position.y=pawnStand(i);
+      var pushD=pawns[i].userData.pushD||0,stepAside=pushD>dt*0.7&&!G.players[i].dead; // macht Platz: kleine Schritte statt Rutschen
+      animWalk(pawns[i],stepAside,dt,stepAside?pushD:0);
+      if(!G.players[i].dead&&!pawns[i].userData.emote){pawns[i].position.y=pawnStand(i)+(stepAside&&pawns[i].userData.upper?(pawns[i].userData.bob||0):0);
         if(pawns[i].userData.upper){var pwS=pawns[i],yS=Math.atan2(camera.position.x-pwS.position.x,camera.position.z-pwS.position.z)+(i===G.turn?0:Math.sin(G.t*0.23+i*2.1)*0.5);
           pwS.rotation.y=lpTurnTo(pwS.rotation.y,yS,Math.min(1,dt*2.4));} // 🚶 Mensch wendet sich ruhig dem Spieler zu statt sich zu drehen
         else pawns[i].rotation.y+=dt*(i===G.turn?0.6:0.15);}}}

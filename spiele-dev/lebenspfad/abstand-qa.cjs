@@ -1,0 +1,101 @@
+/* Abstand halten: Figuren, Begleiter, Autos und feste Dekoration durchdringen sich nicht.
+   Prüft (1) Standbilder mit 4 Figuren, Familien und Autos, (2) fremde Geometrie im Standraum jedes Feldes
+   und im Laufweg zwischen den Feldern, (3) die Münze über den Meilensteinen, (4) echte Züge mit vier
+   Spielenden: kleinster Abstand in jedem Bild. Standbilder nutzen die Test-Hilfen __lp.family/__lp.state;
+   Teil 4 bedient nur die Knöpfe.  LP_BASE, LP_OUT, LP_CHROME, LP_TURNS */
+const fs=require('node:fs'),path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const base=process.env.LP_BASE||'http://localhost:8150',out=process.env.LP_OUT||'/tmp/lebenspfad-abstand';
+const TOL=0.02,TURNS=+(process.env.LP_TURNS||10);
+(async()=>{
+  fs.mkdirSync(out,{recursive:true});
+  const browser=await chromium.launch({executablePath:process.env.LP_CHROME||undefined,args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+  const res={checks:[],fails:[],errors:[]};
+  const ok=(c,name,info)=>{(c?res.checks:res.fails).push(name+(info?' — '+info:''));if(!c)console.log('FEHLER',name,info||'');};
+  async function start(n,motion){
+    const ctx=await browser.newContext({viewport:{width:960,height:680}});
+    await ctx.addInitScript((m)=>{localStorage.setItem('lp_tut_seen','1');localStorage.setItem('lp_opt',JSON.stringify({tempo:1.7,motion:m,music:false,sfx:false,graphics:'light'}));},motion);
+    const p=await ctx.newPage();p.setDefaultTimeout(30000);p.on('pageerror',e=>res.errors.push(e.message));
+    await p.goto(base+'/lebenspfad.html',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__lp);
+    await p.locator('#pselect button').nth(n-1).click();if(n===1)await p.locator('#botChk').uncheck();
+    await p.locator('#startBtn').click();await p.waitForFunction(()=>__lp.state()&&__lp.world().pawns.length>0);await p.waitForTimeout(2500);
+    return {ctx,p};
+  }
+  const clearance=p=>p.evaluate(()=>{const B=__lp.bodies();let min=9,pair='';for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const c=Math.hypot(B[i].x-B[j].x,B[i].z-B[j].z)-B[i].r-B[j].r;if(c<min){min=c;pair=B[i].id+'/'+B[j].id;}}return {n:B.length,min:+min.toFixed(3),pair};});
+  try{
+    // ---------- 1) Standbilder ----------
+    let {ctx,p}=await start(4,false);
+    for(const tile of [0,5,17,143]){
+      await p.evaluate(t=>{const g=__lp.state();g.players.forEach(pl=>pl.tile=t);for(let i=0;i<4;i++)__lp.family(i,0,0,0,0);},tile);
+      await p.waitForTimeout(2200);let c=await clearance(p);ok(c.n===4&&c.min>=-TOL,'Feld '+tile+': vier Figuren ohne Überschneidung',JSON.stringify(c));
+      const onDisc=await p.evaluate(t=>{const W=__lp.world(),f=W.fields[t],r=f.disc.geometry.parameters.radiusTop;return W.pawns.map(q=>+(Math.hypot(q.position.x-f.x,q.position.z-f.z)).toFixed(2)).every(d=>d<r);},tile);
+      ok(onDisc,'Feld '+tile+': alle vier Figuren stehen mit den Füssen auf dem Deckel');
+      await p.evaluate(()=>{__lp.family(0,1,2,1,0);__lp.family(1,1,1,1,0);__lp.family(2,1,2,0,0);__lp.family(3,0,0,1,0);});
+      await p.waitForTimeout(3500);c=await clearance(p);ok(c.n===15&&c.min>=-TOL,'Feld '+tile+': vier Figuren mit Familie und Hund (15 Körper)',JSON.stringify(c));
+      if(tile===5)await p.screenshot({path:path.join(out,'stand-familie.png')});
+    }
+    await p.evaluate(()=>{const g=__lp.state();g.players.forEach(pl=>pl.tile=23);for(let i=0;i<4;i++)__lp.family(i,1,1,1,1);});
+    await p.waitForTimeout(3500);let c=await clearance(p);ok(c.n===4&&c.min>=-TOL,'vier Autos auf einem Feld',JSON.stringify(c));
+    const carY=await p.evaluate(()=>{const W=__lp.world(),f=W.fields[23],top=f.disc.position.y+.13,r=f.disc.geometry.parameters.radiusTop+.08;return W.pawns.map(q=>({d:+Math.hypot(q.position.x-f.x,q.position.z-f.z).toFixed(2),y:+q.position.y.toFixed(2),top:+top.toFixed(2),r}));});
+    ok(carY.every(a=>a.d<=a.r?Math.abs(a.y-a.top)<0.05:a.y<a.top+0.02),'Autos neben dem Deckel stehen nicht in der Luft',JSON.stringify(carY));
+    await p.screenshot({path:path.join(out,'stand-autos.png')});
+    // ---------- 3) Münze über den Meilensteinen ----------
+    const coin=await p.evaluate(async()=>{const W=__lp.world(),g=__lp.state(),T=THREE,r=[];
+      for(const c of W.coins.slice(0,3)){g.players.forEach(pl=>pl.tile=c.tile);for(let i=0;i<4;i++)__lp.family(i,0,0,0,0);await new Promise(s=>setTimeout(s,2600));
+        let top=-9;W.pawns.forEach(q=>{q.updateMatrixWorld(true);q.traverseVisible(n=>{if(n.isMesh&&n.geometry){if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();const b=n.geometry.boundingBox.clone().applyMatrix4(n.matrixWorld);top=Math.max(top,b.max.y);}});});
+        r.push({tile:c.tile,coinBottom:+(c.m.position.y-0.6).toFixed(2),figureTop:+top.toFixed(2)});}return r;});
+    ok(coin.length===3&&coin.every(a=>a.coinBottom>a.figureTop+0.1),'Münze schwebt über den Köpfen auf dem Meilenstein',JSON.stringify(coin));
+    await ctx.close();
+    // ---------- 2) fremde Geometrie im Standraum und im Laufweg ----------
+    ({ctx,p}=await start(1,false));await p.waitForTimeout(3500);
+    const geo=await p.evaluate(()=>{
+      const W=__lp.world(),T=THREE,F=W.fields;W.scene.updateMatrixWorld(true);
+      const zones=[];F.forEach((f,i)=>zones.push({k:'Feld '+i,x:f.x,z:f.z,r:1.0,y0:(f.disc?f.disc.position.y:0)+.13}));
+      const lane=(a,b,name)=>{const d=Math.hypot(b.x-a.x,b.z-a.z);if(d>12)return;const n=Math.ceil(d/0.5);for(let s=1;s<n;s++){const t=s/n;zones.push({k:name,x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,r:0.55,y0:Math.max((a.disc?a.disc.position.y:0),(b.disc?b.disc.position.y:0))+.13});}};
+      const MAIN=144; // Hauptpfad 0..143, danach Nebenrouten mit eigenem nxt
+      for(let i=0;i<F.length;i++){const f=F[i];
+        if(f.nxt!==undefined){if(F[f.nxt])lane(f,F[f.nxt],'Weg '+i+'→'+f.nxt);}else if(i<MAIN-1)lane(f,F[i+1],'Weg '+i+'→'+(i+1));
+        if(f.fork&&F[f.fork.b])lane(f,F[f.fork.b],'Weg '+i+'→'+f.fork.b);}
+      const cell=3,grid=new Map();zones.forEach((zo,i)=>{const k=Math.floor(zo.x/cell)+','+Math.floor(zo.z/cell);(grid.get(k)||grid.set(k,[]).get(k)).push(i);});
+      const skip=o=>{for(let q=o;q;q=q.parent){if(W.pawns.includes(q))return true;}return false;},discs=new Set(F.map(f=>f.disc));
+      const hits={},v=new T.Vector3(),m=new T.Matrix4();let verts=0;
+      function test(o,mat,label){const pos=o.geometry.attributes.position;if(!pos)return;
+        for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(mat);verts++;const gx=Math.floor(v.x/cell),gz=Math.floor(v.z/cell);
+          for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const L=grid.get((gx+a)+','+(gz+c));if(!L)continue;
+            for(const zi of L){const zo=zones[zi],dx=v.x-zo.x,dz=v.z-zo.z;if(dx*dx+dz*dz>zo.r*zo.r)continue;const h=v.y-zo.y0;if(h<0.35||h>2.6)continue;
+              const key=zo.k+'|'+label;hits[key]=(hits[key]||0)+1;}}}}
+      W.scene.traverse(o=>{if(!o.isMesh||!o.geometry||skip(o)||discs.has(o))return;for(let q=o;q;q=q.parent)if(!q.visible)return;
+        let nm=o.name||'';for(let q=o.parent;q&&!nm;q=q.parent)nm=q.name||'';nm=(nm||o.geometry.type).replace(/:-?\d+,-?\d+$/,'');
+        if(o.isInstancedMesh){for(let k=0;k<o.count;k++){o.getMatrixAt(k,m);m.premultiply(o.matrixWorld);test(o,m,nm);}}else test(o,o.matrixWorld,nm);});
+      return {zones:zones.length,lanes:zones.filter(z=>z.k[0]==='W').length,verts,hits};});
+    const hk=Object.keys(geo.hits);
+    ok(geo.zones>300&&geo.verts>100000,'Geometrieprüfung hat gemessen',geo.zones+' Zonen ('+geo.lanes+' Wegpunkte), '+geo.verts+' Eckpunkte');
+    ok(hk.length===0,'keine fremde Geometrie im Standraum der Felder und im Laufweg',hk.slice(0,12).map(k=>k+'×'+geo.hits[k]).join('; ')+(hk.length>12?' … '+hk.length:''));
+    res.geometrie={zonen:geo.zones,wegpunkte:geo.lanes,eckpunkte:geo.verts,treffer:geo.hits};
+    await ctx.close();
+    // ---------- 4) echte Züge mit vier Spielenden ----------
+    ({ctx,p}=await start(4,true));
+    await p.evaluate(()=>{__lp.family(0,1,1,1,0);__lp.family(2,1,2,0,0);
+      window.__abst={min:9,pair:'',n:0,moving:0,worst:[]};(function loop(){const B=__lp.bodies(),g=__lp.state();if(g&&B.length){window.__abst.n++;if(g.phase==='moving')window.__abst.moving++;
+        for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const c=Math.hypot(B[i].x-B[j].x,B[i].z-B[j].z)-B[i].r-B[j].r;if(c<window.__abst.min){window.__abst.min=c;window.__abst.pair=B[i].id+'/'+B[j].id+' '+g.phase;}}}requestAnimationFrame(loop);})();});
+    let turns=0,lastKey='',lastWheel='',lastCard='';const dl=Date.now()+420000;let shot=false;
+    while(Date.now()<dl&&turns<TURNS){
+      const s=await p.evaluate(()=>{const g=__lp.state(),roll=document.getElementById('rollBtn'),rad=document.getElementById('rad');return {phase:g.phase,round:g.round,turn:g.turn,roll:!roll.disabled&&!roll.classList.contains('hide'),rad:!!rad&&getComputedStyle(rad).display!=='none',card:document.getElementById('card').classList.contains('on'),seq:window._cardSeq,title:document.getElementById('cTitle').textContent,end:!document.getElementById('endO').classList.contains('hide'),tiles:g.players.map(x=>x.tile)};});
+      if(s.end)break;const key=s.round+':'+s.turn;
+      if(s.card){const k=s.seq+':'+s.title;if(k!==lastCard){lastCard=k;await p.locator('#cOpts button').first().click().catch(()=>{});}}
+      else if(s.phase==='idle'&&s.roll&&key!==lastKey){lastKey=key;turns++;await p.locator('#rollBtn').click().catch(()=>{});}
+      else if(s.rad&&s.phase==='rolling'&&key!==lastWheel){const hit=await p.locator('#rad').evaluate(el=>{const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return el.contains(document.elementFromPoint(x,y))?{x,y}:null;});if(hit){lastWheel=key;await p.mouse.click(hit.x,hit.y);}}
+      else if(s.phase==='moving'&&!shot&&turns>=3){shot=true;await p.screenshot({path:path.join(out,'zug.png')}).catch(()=>{});}
+      const mp=p.locator('#meetPick:not(.hide) button').first();if(await mp.count())await mp.click().catch(()=>{});
+      await p.waitForTimeout(160);
+    }
+    const a=await p.evaluate(()=>window.__abst);res.zuege={turns,bilder:a.n,davonImLauf:a.moving,kleinsterAbstand:+a.min.toFixed(3),paar:a.pair};
+    ok(turns>=Math.min(TURNS,8)&&a.moving>40,'echte Züge gemessen',JSON.stringify(res.zuege));
+    ok(a.min>=-0.06,'in keinem Bild überschneiden sich Körper (Toleranz 6 cm im Lauf)',JSON.stringify(res.zuege));
+    await ctx.close();
+    ok(res.errors.length===0,'keine Browserfehler',res.errors.slice(0,3).join(' | '));
+  }catch(e){res.failure=e.stack;}
+  finally{fs.writeFileSync(path.join(out,'ergebnis.json'),JSON.stringify(res,null,1));
+    console.log(JSON.stringify({ok:res.checks.length,fehler:res.fails,failure:res.failure&&res.failure.split('\n').slice(0,3).join(' '),zuege:res.zuege}));
+    process.exitCode=(res.fails.length||res.failure)?1:0;await browser.close();}
+})();
