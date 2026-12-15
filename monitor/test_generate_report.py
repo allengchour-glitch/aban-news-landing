@@ -1,10 +1,14 @@
 """Nur temporäre Dateien und simulierte Anbieter; keine Kundendaten/Netzaufrufe."""
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
+from datetime import date
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 import generate_report as report
+from pruefung_seitenbau import MonitorSeitenbauTest
 
 
 class ReportStartTest(unittest.TestCase):
@@ -62,6 +66,179 @@ class ReportStartTest(unittest.TestCase):
             live.assert_called_once()
             claude.assert_not_called()
         self.assertEqual(len(list(report.OUT.glob("*.html"))), 1)
+
+
+class MonatslaufTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.abos = self.root / "abos.json"
+        self.verlauf = self.root / "verlauf.json"
+        self.ausgabe = self.root / "ausgabe"
+        self.abo = {"id": "test", "firma": "Beispielfirma", "branche": "Werkstatt"}
+        self.abos.write_text(json.dumps([self.abo]))
+        self.ergebnis = {"live": True, "genannt": True, "engines": []}
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.log = stack.enter_context(redirect_stdout(io.StringIO()))
+        stack.enter_context(redirect_stderr(self.log))
+        stack.enter_context(patch.dict(report.os.environ, {}, clear=True))
+        self.live = stack.enter_context(patch.object(report.live_check, "run_live", return_value=self.ergebnis))
+        self.datum = stack.enter_context(patch.object(report, "date"))
+        self.datum.today.return_value = date(2026, 11, 20)
+
+    def starten(self):
+        report.main(["--datenordner", str(self.root)])
+
+    def test_gesamte_liste_vor_erster_anfrage(self):
+        for falsch in (None, {}, {"id": "test", "firma": "Andere"}, {"id": "TEST", "firma": "Andere"},
+                       {"id": "../x", "firma": "Andere"}, {"id": "leer", "firma": " "},
+                       {"id": "ab", "firma": "Andere", "paid": False},
+                       {"id": "ab", "firma": "Andere", "status": "canceled"},
+                       {"id": "ab", "firma": "Andere", "leistungen": "Wartung"}):
+            with self.subTest(falsch=falsch):
+                self.abos.write_text(json.dumps([self.abo, falsch]))
+                with self.assertRaises(SystemExit):
+                    self.starten()
+                self.live.assert_not_called()
+                self.assertFalse(self.verlauf.exists())
+                self.assertFalse(self.ausgabe.exists())
+
+    def test_abbruch_nach_messung_und_wiederanlauf(self):
+        self.abos.write_text(json.dumps([self.abo, dict(self.abo, id="zwei", firma="Zweite")]))
+        schreiben = report.atomar
+
+        def abbruch(ziel, text):
+            if ziel.suffix == ".html":
+                raise OSError("Test")
+            schreiben(ziel, text)
+
+        with patch.object(report, "atomar", side_effect=abbruch), self.assertRaises(SystemExit):
+            self.starten()
+        self.assertEqual(list(json.loads(self.verlauf.read_text())), ["test"])
+        self.assertFalse(list(self.ausgabe.iterdir()))
+        self.starten()
+        self.assertEqual([c.args[0]["id"] for c in self.live.call_args_list], ["test", "zwei"])
+        datei = self.ausgabe / "test-202611.html"
+        text = datei.read_text()
+        self.assertIn("Beispielfirma", text)
+        self.assertNotIn("Zweite", text)
+        self.assertNotIn("automatisch wieder", text)
+        self.assertIn("Zweite", (self.ausgabe / "zwei-202611.html").read_text())
+        self.assertEqual(datei.stat().st_mode & 0o077, 0)
+        datei.unlink()
+        self.starten()
+        self.assertEqual(datei.read_text(), text)
+        self.assertEqual(self.live.call_count, 2)
+        self.assertNotIn("Beispielfirma", self.log.getvalue())
+
+    def test_monatsauftrag_geaendert_keine_fremde_datei(self):
+        self.starten()
+        vorher = self.verlauf.read_bytes()
+        self.abos.write_text(json.dumps([dict(self.abo, firma="Andere")]))
+        with self.assertRaises(SystemExit):
+            self.starten()
+        self.live.assert_called_once()
+        self.assertEqual(self.verlauf.read_bytes(), vorher)
+        self.assertNotIn("Andere", (self.ausgabe / "test-202611.html").read_text())
+
+    def test_luecke_hat_ein_datum_und_keinen_erfundenen_vormonat(self):
+        self.starten()
+        alt = self.verlauf.read_bytes()
+        self.datum.today.return_value = date(2026, 12, 1)
+        self.live.return_value = dict(self.ergebnis, genannt=None)
+        self.starten()
+        self.assertEqual(self.verlauf.read_bytes(), alt)
+        self.assertIn("unbekannt", (self.ausgabe / "test-202612.html").read_text())
+        self.datum.today.return_value = date(2027, 1, 1)
+        self.live.return_value = dict(self.ergebnis, genannt=False)
+        self.starten()
+        self.starten()
+        html = (self.ausgabe / "test-202701.html").read_text()
+        self.assertIn("Geändert gegenüber 2026-11", html)
+        self.assertNotIn("Vormonat", html)
+        self.assertEqual(self.live.call_count, 3)
+
+    def test_ausfall_erneut_pruefbar_und_altdaten_ohne_monat(self):
+        self.verlauf.write_text('{"test":{"genannt":false}}')
+        self.live.side_effect = [RuntimeError("PrivateFehlermeldung"), self.ergebnis]
+        self.starten()
+        self.starten()
+        self.assertEqual(self.live.call_count, 2)
+        self.assertNotIn("PrivateFehlermeldung", self.log.getvalue())
+        self.assertNotIn("gegenüber", (self.ausgabe / "test-202611.html").read_text())
+
+    def test_fehlerdetails_bleiben_aus_bericht_und_verlauf(self):
+        self.live.return_value = dict(self.ergebnis, engines=[{"engine": "Demo", "fehler": "intern"}])
+        self.starten()
+        for datei in (self.verlauf, self.ausgabe / "test-202611.html"):
+            self.assertNotIn("intern", datei.read_text())
+
+    def test_datenordner_im_projekt_oder_verknuepft(self):
+        with self.assertRaises(SystemExit):
+            report.main(["--datenordner", str(report.ROOT)])
+        self.ausgabe.symlink_to(self.root)
+        with self.assertRaises(SystemExit):
+            self.starten()
+        self.live.assert_not_called()
+
+    def test_privater_ordner_in_fremdem_arbeitsbaum(self):
+        (self.root / ".git").write_text("gitdir: test")
+        with self.assertRaises(SystemExit):
+            self.starten()
+        self.live.assert_not_called()
+        self.assertFalse(self.ausgabe.exists())
+
+    @unittest.skipUnless(report.os.name == "posix", "Ordnersperre für POSIX")
+    def test_paralleler_start_nach_ersetzter_abodatei(self):
+        with report.lauf_sperren(self.root):
+            report.atomar(self.abos, self.abos.read_text())
+            with self.assertRaises(SystemExit):
+                self.starten()
+            self.live.assert_not_called()
+        self.starten()
+        self.live.assert_called_once()
+
+    def test_offener_bericht_ist_an_seine_firma_gebunden(self):
+        self.live.return_value = None
+        self.starten()
+        self.abos.write_text(json.dumps([dict(self.abo, firma="Andere")]))
+        with self.assertRaises(SystemExit):
+            self.starten()
+        self.live.assert_called_once()
+        self.assertFalse(self.verlauf.exists())
+        self.assertIn("Beispielfirma", (self.ausgabe / "test-202611.html").read_text())
+
+    def test_anbieterwechsel_ist_kein_rueckgang(self):
+        self.starten()
+        self.datum.today.return_value = date(2026, 12, 1)
+        self.live.return_value = dict(self.ergebnis, genannt=False, engines=[{"engine": "Andere"}])
+        self.starten()
+        self.assertNotIn("gegenüber", (self.ausgabe / "test-202612.html").read_text())
+
+    def test_defekter_letzter_pruefstand_stoppt_vor_erster_anfrage(self):
+        self.starten()
+        alt = json.loads(self.verlauf.read_text())
+        alt["test"]["messung"]["engines"] = [None]
+        self.verlauf.write_text(json.dumps(alt))
+        self.abos.write_text(json.dumps([dict(self.abo, id="neu"), self.abo]))
+        with self.assertRaises(SystemExit):
+            self.starten()
+        self.live.assert_called_once()
+        self.assertFalse((self.ausgabe / "neu-202611.html").exists())
+
+    def test_ungueltige_stellvertreterantwort_bleibt_unbekannt(self):
+        self.live.return_value = None
+        with patch.dict(report.os.environ, {"ANTHROPIC_API_KEY": "demo"}), \
+                patch("urllib.request.urlopen") as antwort:
+            for wert in ({}, {"genannt": "false"}, {"genannt": None}):
+                antwort.return_value.__enter__.return_value.read.return_value = json.dumps(
+                    {"content": [{"type": "text", "text": json.dumps(wert)}]})
+                self.starten()
+                self.assertFalse(self.verlauf.exists())
+                self.assertIn("unbekannt", (self.ausgabe / "test-202611.html").read_text())
+            self.assertEqual(antwort.call_count, 3)
 
 
 class LiveStatusTest(unittest.TestCase):

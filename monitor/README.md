@@ -1,60 +1,62 @@
-# KI-Sichtbarkeits-Monitor — Abo-Produkt (`monitor/`)
+# KI-Sichtbarkeits-Monitor
 
-Report-Generator für das bestehende Monitor-Angebot. Quellcode und ein gespeicherter
-Auftrag belegen keinen laufenden Abo-/Versandbetrieb. Abgleich bezahlter Abos und
-Reportversand sind hier nicht angebunden. Baut auf der Logik von
-`functions/_visibility-engine.mjs` auf.
+Der Generator baut private Monatsberichte. Die Verkaufsseite
+`ki-sichtbarkeit-monitor.html` bezieht den vorhandenen Abolink aus
+`js/checkout-config.js`. Der Generator liest keine Zahlungen und verschickt
+keine Berichte. Der Zeitplan in `.github/workflows/sichtbarkeit-monitor.yml`
+ist pausiert. Der manuelle Workflow hat bei einem normalen Checkout keine
+private Abodatei. Ein erfolgreicher Seitenbau bestätigt keinen Reportversand.
 
-- **Verkaufsseite:** `ki-sichtbarkeit-monitor.html` (Self-Checkout, 9 €/Monat, kündbar).
-- **Report-Engine:** `monitor/generate_report.py` (stdlib; optional `anthropic`).
+## Offline prüfen
 
-## Bauen / testen
 ```bash
 cd monitor
-python3 generate_report.py --beispiel # offline, auch bei gesetzten Anbieter-Keys
+python3 -B generate_report.py --beispiel
 python3 -B -m unittest discover -p 'test_generate_report.py'
-python3 generate_report.py            # erfordert abos.json; kann Anbieter aufrufen
 ```
-Fehlt `abos.json`, endet der normale Lauf mit Exitcode2 vor jeder Anbieteranfrage und
-ohne Ausgabe oder Verlauf. Kein automatischer Ersatz durch Beispielkund:innen.
-`--beispiel` nutzt ausschliesslich `abos.example.json`, überspringt alle Anbieter,
-schreibt nach `ausgabe/beispiel/` und verändert `verlauf.json` nicht. Die HTML-Datei
-ist als Offline-Beispiel markiert; sie ist kein Kundenreport und wird nicht versandt.
-Ohne `ANTHROPIC_API_KEY`: Report mit Prompts + Selbst-Test + Maßnahmen. Mit Key zusätzlich
-Stellvertreter-Check (kennt ein Modell die Firma?) + Veränderung ggü. Vormonat (`verlauf.json`).
-Output: `monitor/ausgabe/<id>-<YYYYMM>.html` (git-ignored). `abos.json` + `verlauf.json` sind
-git-ignored (enthalten Kundendaten/E-Mails — **nie committen**).
 
-## Live schalten (3 Schalter — deine Konten)
-1. **Stripe-Abo:** Subscription-Payment-Link anlegen (9 €/Monat), URL in
-   `ki-sichtbarkeit-monitor.html` bei `MONITOR_ABO_URL` eintragen (leer → Mail-Fallback).
-2. **Abonnent:innen erfassen:** aus Stripe (Webhook/Export) je Abo `{id, firma, branche, ort,
-   leistungen[], email}` nach `monitor/abos.json` schreiben. Vorlage: `abos.example.json`.
-3. **Versand:** den monatlichen Lauf an einen Mail-Weg hängen — z. B. die fertigen HTML-Reports
-   per SMTP/Resend/Make-Webhook an `email` schicken. (Bewusst nicht fest verdrahtet, damit kein
-   Dienst erzwungen wird.)
+Das gekennzeichnete Beispiel unter `ausgabe/beispiel/` verwendet nur
+`abos.example.json`. Auch bei vorhandenen Zugangsdaten ruft es keinen
+Anbieter auf und ändert den Verlauf nicht.
 
-## Automatik
-Der Cron in `.github/workflows/sichtbarkeit-monitor.yml` ist pausiert; der Workflow
-ist nur manuell auslösbar. Er erwartet eine bereitgestellte private Abodatei, die ein
-normaler Repository-Checkout nicht enthält. Ohne sie bricht er vor Anbieteranfragen ab.
-Dieser Code ergänzt weder eine Abosynchronisierung noch Versand und aktiviert keinen
-Zeitplan. Die vorhandene Deploy-Prüfung führt die Offline-Gegenproben aus.
+## Privaten Lauf vorbereiten
 
-## Ehrlich
-Ein belegter API-Treffer bleibt positiv. Ein negatives Gesamtergebnis erfordert
-verwertbare Antworten aller angefragten Anbieter für alle geplanten Prompts
-(höchstens5 je Anbieter). Anbieterfehler, leere Antworten oder abgebrochene
-Prüfungen ohne Treffer bleiben unbekannt. Der Report zeigt das ausdrücklich,
-erfindet keinen Rückgang und ersetzt dadurch keinen früheren bekannten Status.
-Ohne neuen bekannten Status bleibt die Verlaufsdatei unverändert.
+Nur manuell geprüfte Monitor-Abos in einem privaten Ordner **ausserhalb
+des Repositorys** ablegen. Vorher Abostatus, Zuordnung der Firma, Umfang
+und Empfänger separat prüfen. Die Datei `abos.json` enthält wie in der
+Vorlage pro Eintrag eine dauerhafte eindeutige `id`, `firma`, `branche`,
+`ort`, `leistungen` und `email`. Fehlende Statusfelder belegen keine Zahlung.
+Wenn angegeben, müssen `status` den Wert `active` und `paid` den Wahrheitswert
+`true` haben. Bei widersprüchlichen Angaben, doppelten oder unsicheren IDs
+stoppt der gesamte Lauf vor der ersten Modellanfrage.
 
-Kein Live-ChatGPT, keine Garantie auf Nennung. Der Wert ist das monatliche Dranbleiben +
-der Maßnahmenplan. Daten „ohne Gewähr".
+```bash
+# Aus monitor/ ausführen. Kann kostenpflichtige Anbieter aufrufen.
+python3 -B generate_report.py --datenordner "$HOME/privat/ki-monitor"
+```
 
-## Live-Modus (echtes SaaS)
-`monitor/live_check.py` fragt mit gesetzten Keys echte Engines ab (statt Stellvertreter):
-- `PERPLEXITY_API_KEY` (empfohlen, Websuche), `OPENAI_API_KEY`, `GEMINI_API_KEY`.
-- `generate_report.py` nutzt automatisch Live, wenn ein Key da ist; sonst Claude-Fallback;
-  ohne jeden Key nur Prompts+Maßnahmen. Kosten-Deckel: 5 Prompts/Engine.
-- Vollprodukt-Briefing (Stripe/Speicher/Versand): `docs/MONITOR-SAAS-BRIEFING.md`.
+Die Dateien `verlauf.json` und `ausgabe/<id>-<YYYYMM>.html` liegen neben
+der Abodatei. Nach einem Abbruch denselben Befehl mit denselben Daten
+wiederholen. Unter Linux verhindert eine Sperre parallele Läufe im selben
+Datenordner. Auch beim bisherigen Aufruf ohne Option bleibt eine fehlende
+`monitor/abos.json` ein Abbruchgrund. Der Seitenbau schliesst den gesamten
+Ordner `monitor/` aus. Keine privaten Daten in Git ablegen.
+
+## Was beim nächsten Start passiert
+
+- Der Generator speichert je Abo das letzte bekannte Ergebnis mit Monat
+  und Vergleich vor der HTML-Ausgabe. Aus dieser Messung baut er im selben
+  Kalendermonat auch eine fehlende Datei ohne neue Anbieteranfrage.
+  Ein Abbruch vor dem Speichern kann eine erneute Anfrage erfordern.
+- Bei Konflikten die Zuordnung und den vorhandenen Bericht prüfen. Ein
+  Bericht ohne passenden Prüfstand darf nicht still überschrieben werden.
+  Fehlt im alten Verlauf der Monat, entfällt der zeitliche Vergleich.
+  Ein Vergleich setzt dasselbe Firmenprofil und dieselben Anbieter voraus.
+- Ein Treffer zählt auch bei einem Teilausfall. Ein negatives Ergebnis
+  benötigt vollständige Antworten. Unbekannte Ergebnisse bleiben erneut
+  prüfbar und ersetzen den letzten bekannten Stand nicht.
+- `live_check.py` nutzt je nach Einrichtung Perplexity, OpenAI oder Gemini
+  mit höchstens fünf Fragen je Anbieter. Ohne diese Zugänge kann ein
+  Anthropic-Schlüssel eine Stellvertreterprüfung ermöglichen. Ohne Zugänge
+  bleiben Fragevorlagen und Prüfpunkte für die Website. API-Antworten
+  können von den Antworten der Weboberflächen abweichen.

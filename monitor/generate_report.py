@@ -1,29 +1,18 @@
 #!/usr/bin/env python3
-"""
-monitor/generate_report.py — KI-Sichtbarkeits-Monitor (Abo-Produkt #1).
+"""Baut Monatsberichte für den KI-Sichtbarkeits-Monitor.
 
-Erzeugt pro Abonnent:in einen monatlichen Report: Wirst du in KI-Antworten genannt?
-Was hat sich seit letztem Monat verändert? Was als Nächstes tun? Reuse der Logik aus
-`functions/_visibility-engine.mjs` (hier in Python gespiegelt, bewusst klein gehalten).
-
-- Ohne `ANTHROPIC_API_KEY`: Report mit Such-Prompts + Selbst-Test-Anleitung + Maßnahmen
-  (deterministisch). Mit Key: zusätzlich eine Stellvertreter-Einschätzung eines Modells
-  (kennt es die Firma?) + Veränderung ggü. Vormonat.
-- Ehrlich: keine Garantie, kein Live-ChatGPT — klar markiert.
-
-Eingabe:  `monitor/abos.json`  (git-ignored; Vorlage: `abos.example.json`)
-Ausgabe:  `monitor/ausgabe/<id>-<YYYYMM>.html`  (git-ignored)
-Verlauf:  `monitor/verlauf.json`  (git-ignored; speichert je Abo den letzten genannt-Status)
-
-Versand: bewusst NICHT fest verdrahtet. Reports landen als Dateien; Anbindung an einen
-Mail-Weg (Lemon Squeezy / Stripe-Webhook / SMTP / Make-Webhook) steht im README.
-Reine stdlib (+ optional `anthropic`).
+--beispiel läuft offline. Für private Berichte --datenordner ausserhalb
+des Repositorys verwenden. Die manuell geprüfte abos.json ist die Eingabe.
+Der Generator kann kostenpflichtige Modellanfragen auslösen. Er prüft
+keine Zahlungen und versendet keine Berichte.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
-import sys
+import tempfile
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 import live_check
@@ -85,7 +74,9 @@ def claude_check(firma, branche, ort, leistungen, env):
     txt = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
     m = re.search(r"\{[\s\S]*\}", txt)
     parsed = json.loads(m.group(0) if m else txt)
-    return bool(parsed.get("genannt")), str(parsed.get("einschaetzung", ""))[:400]
+    if not isinstance(parsed, dict) or type(parsed.get("genannt")) is not bool:
+        raise ValueError("Kein eindeutiges Prüfergebnis")
+    return parsed["genannt"], str(parsed.get("einschaetzung", ""))[:400]
 
 
 CSS = ("body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;color:#1f2937;"
@@ -102,20 +93,17 @@ def render(abo, ym, ki, vorher):
     ps = prompts_for(abo.get("branche", ""), abo.get("ort", ""), abo.get("leistungen", []))
     genannt = ki.get("genannt") if isinstance(ki, dict) else None
     delta = ""
-    if genannt is not None and vorher is not None:
-        if genannt and not vorher:
-            delta = '<p class="flag ja">Neu: Du wirst jetzt genannt — letzten Monat noch nicht. 👍</p>'
-        elif not genannt and vorher:
-            delta = '<p class="flag nein">Achtung: Letzten Monat genannt, diesen Monat nicht mehr.</p>'
-        else:
-            delta = '<p class="muted">Keine Veränderung ggü. Vormonat.</p>'
+    if type(genannt) is bool and isinstance(vorher, dict) and type(vorher.get("genannt")) is bool:
+        status = "genannt" if vorher["genannt"] else "nicht genannt"
+        vergleich = "Unverändert" if vorher["genannt"] == genannt else "Geändert"
+        delta = f'<p class="muted">{vergleich} gegenüber {esc(vorher.get("monat"))}. Damals {status}.</p>'
     kibox = ""
     if isinstance(ki, dict) and ki.get("live"):
         # Echte Live-Abfrage: pro Engine ein Ergebnis.
         rows = ""
         for e in ki.get("engines", []):
             if e.get("fehler"):
-                rows += f'<li>{esc(e["engine"])}: <span class="muted">nicht geprüft ({esc(e["fehler"])})</span></li>'
+                rows += f'<li>{esc(e["engine"])}: <span class="muted">Anbieterprüfung fehlgeschlagen</span></li>'
                 continue
             if e.get("genannt") is None:
                 rows += f'<li>{esc(e["engine"])}: <span class="muted">nicht vollständig geprüft</span></li>'
@@ -123,7 +111,7 @@ def render(abo, ym, ki, vorher):
             cls = "ja" if e.get("genannt") else "nein"
             lbl = "genannt" if e.get("genannt") else "nicht genannt"
             rows += (f'<li><span class="flag {cls}">{lbl}</span> {esc(e["engine"])} '
-                     f'— {e.get("treffer",0)}/{e.get("geprueft",0)} Prompts</li>')
+                     f'— {esc(str(e.get("treffer",0)))}/{esc(str(e.get("geprueft",0)))} Prompts</li>')
         head_cls = "ja" if genannt else "nein"
         head_lbl = "Du wirst in KI-Antworten genannt" if genannt else "Noch nicht in KI-Antworten genannt"
         if genannt is None:
@@ -132,7 +120,7 @@ def render(abo, ym, ki, vorher):
                  f'<ul style="margin:10px 0 0 18px">{rows}</ul>{delta}'
                  '<p class="muted">API-Prüfversuche bei den oben genannten Engines. Ausfälle und leere Antworten sind keine negative Messung. Momentaufnahme — '
                  'Web-Oberflächen können wegen Region/Personalisierung abweichen. Prompts unten zum Selbsttest.</p></div>')
-    elif isinstance(ki, dict):
+    elif type(genannt) is bool:
         # Stellvertreter-Fallback (kein Live-Key).
         cls = "ja" if genannt else "nein"
         lbl = "Modell kennt dich" if genannt else "Modell kennt dich (noch) nicht"
@@ -140,6 +128,8 @@ def render(abo, ym, ki, vorher):
                  f'<p>{esc(ki.get("einschaetzung", ""))}</p>{delta}'
                  '<p class="muted">Stellvertreter-Einschätzung eines Sprachmodells aus Trainingswissen — '
                  'kein Live-Abgriff. Teste die Prompts unten selbst.</p></div>')
+    else:
+        kibox = '<div class="box">Keine verwertbare Modellprüfung. Der Status bleibt unbekannt.</div>'
     prompts_html = "".join(f"<li>{esc(p)}</li>" for p in ps)
     mass_html = "".join(f"<li><b>{esc(t)}</b> — {esc(d)}</li>" for t, d in MASSNAHMEN)
     return f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
@@ -148,71 +138,181 @@ def render(abo, ym, ki, vorher):
 <h1>KI-Sichtbarkeits-Report — {esc(firma)}</h1>
 <p class="muted">Monat {esc(ym)} · erstellt von aban news · {esc(SITE)}</p>
 {kibox}
-<h2>So sucht KI nach dir — teste diese Prompts</h2>
+<h2>Beispielfragen zum Selbsttest</h2>
 <p class="muted">Stell jede Frage in ChatGPT, Perplexity und Google. Wirst du genannt?</p>
 <ul>{prompts_html}</ul>
 <h2>Was du tun kannst, damit KI dich nennt</h2>
 <ul>{mass_html}</ul>
-<h2>Nächster Monat</h2>
-<p>Dieser Report kommt automatisch wieder. KI-Antworten ändern sich — nur die Entwicklung zählt.
-Keine Garantie auf Nennung; Sichtbarkeit ist beeinflussbar, nicht kaufbar.</p>
+<h2>Beim nächsten Vergleich</h2>
+<p>Stell dieselben Fragen erneut und notiere Datum, Anbieter und Antwort.
+Eine Nennung ist nicht garantiert. Termin und Versandweg richten sich nach der vereinbarten Einrichtung.</p>
 <p class="muted">Abo verwalten/kündigen: jederzeit per Mail an hallo@abannews.com.</p>
 </body></html>"""
 
 
+def atomar(ziel, text):
+    """Erst die vollständige, nur für den Besitzer lesbare Datei freigeben."""
+    tmp = tempfile.NamedTemporaryFile(dir=ziel.parent, delete=False, mode="w", encoding="utf-8")
+    name = Path(tmp.name)
+    try:
+        with tmp:
+            tmp.write(text)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        name.replace(ziel)
+    finally:
+        name.unlink(missing_ok=True)
+
+
+@contextmanager
+def lauf_sperren(ordner):
+    """Unter Linux bleibt der Ordner auch beim Ersetzen der Abodatei gesperrt."""
+    if os.name != "posix":
+        yield
+        return
+    import fcntl
+    fd = os.open(ordner, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+    finally:
+        os.close(fd)
+
+
+def auftraege(abos, verlauf, ym, out, beispiel):
+    """Den gesamten Lauf prüfen, bevor die erste Anfrage Geld kosten kann."""
+    if not isinstance(abos, list) or not abos or not isinstance(verlauf, dict):
+        raise ValueError("Aboliste leer oder ungültiges Datenformat")
+    gesehen = set()
+    for nr, abo in enumerate(abos, 1):
+        kennung = abo.get("id") if isinstance(abo, dict) else None
+        if not isinstance(kennung, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,119}", kennung):
+            raise ValueError(f"Eintrag {nr} ohne gültige Abo-ID")
+        if kennung.casefold() in gesehen:
+            raise ValueError(f"Eintrag {nr} mit doppelter Abo-ID")
+        gesehen.add(kennung.casefold())
+        if (("status" in abo and abo["status"] != "active")
+                or ("paid" in abo and abo["paid"] is not True)):
+            raise ValueError(f"Eintrag {nr} mit widersprüchlichem Abo- oder Zahlungsstatus")
+        if (not all(isinstance(abo.get(k, ""), str) for k in ("firma", "branche", "ort", "email"))
+                or not abo.get("firma", "").strip() or not isinstance(abo.get("leistungen", []), list)
+                or not all(isinstance(l, str) and l.strip() for l in abo.get("leistungen", []))):
+            raise ValueError(f"Eintrag {nr} mit unvollständigen Firmendaten")
+        daten = {k: abo.get(k) for k in ("id", "firma", "branche", "ort", "leistungen")}
+        profil = hashlib.sha256(json.dumps(daten, sort_keys=True).encode()).hexdigest()
+        stand = verlauf.get(kennung, {})
+        if not isinstance(stand, dict):
+            raise ValueError(f"Ungültiger Verlauf bei Eintrag {nr}")
+        monat = stand.get("monat")
+        if monat is not None:
+            messung = stand.get("messung", {})
+            if (not isinstance(monat, str) or not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", monat)
+                    or monat > ym or type(stand.get("genannt")) is not bool
+                    or not isinstance(messung, dict) or not isinstance(messung.get("engines", []), list)
+                    or not all(isinstance(e, dict) and isinstance(e.get("engine"), str)
+                               for e in messung.get("engines", []))):
+                raise ValueError(f"Prüfstand bei Eintrag {nr} nicht zuordenbar")
+            if monat == ym and (stand.get("profil") != profil or type(messung.get("live")) is not bool
+                                or messung.get("genannt") is not stand["genannt"]):
+                raise ValueError(f"Abweichender Monatsauftrag bei Eintrag {nr}, bitte Zuordnung prüfen")
+        ziel = out / f"{kennung}-{ym.replace('-', '')}.html"
+        entwurf = f'<!-- Entwurf {profil} -->'
+        if not beispiel and monat != ym and ziel.exists():
+            if ziel.is_symlink() or not ziel.read_text(encoding="utf-8").endswith(entwurf):
+                raise ValueError(f"Vorhandener Bericht ohne passende Messung bei Eintrag {nr}")
+        yield abo, profil, stand, ziel, entwurf
+
+
+def messen(abo, env):
+    prompts = prompts_for(abo.get("branche", ""), abo.get("ort", ""), abo.get("leistungen", []))
+    try:
+        ki = live_check.run_live(abo, prompts, env)
+        if ki is not None:
+            # Keine Fehlermeldungen mit Anfragedetails im privaten Verlauf speichern.
+            for engine in ki.get("engines", []):
+                if engine.get("fehler"):
+                    engine["fehler"] = True
+            return ki
+        if env.get("ANTHROPIC_API_KEY"):
+            g, txt = claude_check(abo["firma"], abo.get("branche", ""), abo.get("ort", ""),
+                                  abo.get("leistungen", []), env)
+            return {"live": False, "genannt": g, "einschaetzung": txt}
+    except Exception:
+        print("Anbieterprüfung fehlgeschlagen. Status unbekannt.")
+    return None
+
+
+def bauen(abos, datei, out, beispiel):
+    ym = date.today().strftime("%Y-%m")
+    verlauf = json.loads(datei.read_text(encoding="utf-8")) if not beispiel and datei.exists() else {}
+    plan = list(auftraege(abos, verlauf, ym, out, beispiel))
+    out.mkdir(mode=0o700, parents=True, exist_ok=True)
+    wiederverwendet = 0
+    unbekannt = 0
+    for abo, profil, stand, ziel, entwurf in plan:
+        kennung = abo["id"]
+        vorher = None
+        if stand.get("monat") == ym:
+            ki = stand["messung"]
+            vorher = stand.get("vergleich")
+            wiederverwendet += 1
+        else:
+            ki = None if beispiel else messen(abo, os.environ)
+            if ki is not None and type(ki.get("genannt")) is bool:
+                alt = stand.get("messung", {})
+                if (stand.get("monat") and stand.get("profil") == profil
+                        and alt.get("live") == ki.get("live")
+                        and [e["engine"] for e in alt.get("engines", [])]
+                        == [e["engine"] for e in ki.get("engines", [])]):
+                    vorher = {"monat": stand["monat"], "genannt": stand["genannt"]}
+                # Vor der HTML-Ausgabe sichern. Nach Abbruch lässt sich der Bericht
+                # aus der letzten Messung erneut bauen, ohne den Anbieter zu belasten.
+                verlauf[kennung] = {**stand, "monat": ym, "profil": profil, "genannt": ki["genannt"],
+                                    "messung": ki, "vergleich": vorher}
+                atomar(datei, json.dumps(verlauf, ensure_ascii=False, indent=2))
+            else:
+                unbekannt += 1
+        html = render(abo, ym, ki, vorher)
+        if beispiel:
+            html = html.replace('<h1>', '<p><strong>Offline-Beispiel: kein Abo-Report, keine KI-Abfrage, kein Versand.</strong></p><h1>', 1)
+        elif ki is None or type(ki.get("genannt")) is not bool:
+            html += "\n" + entwurf
+        atomar(ziel, html)
+    print(f"Berichte {len(plan)}, Messungen wiederverwendet {wiederverwendet}, unbekannt {unbekannt}.")
+    print("Kein Abgleich mit Stripe und kein Versand.")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--beispiel', action='store_true',
-                        help='Offline-Beispiel ohne Anbieteraufruf oder Änderung des Aboverlaufs')
+    modus = parser.add_mutually_exclusive_group()
+    modus.add_argument('--beispiel', action='store_true',
+                       help='Offline-Beispiel ohne Anbieteraufruf oder Änderung des Aboverlaufs')
+    modus.add_argument('--datenordner', type=Path, help='Privater Ordner ausserhalb des Repositorys')
     args = parser.parse_args(argv)
+    abos, datei, out = ABOS, VERLAUF, OUT
+    if args.datenordner:
+        basis = args.datenordner.resolve()
+        abos, datei, out = basis / "abos.json", basis / "verlauf.json", basis / "ausgabe"
+        # Ein leerer .git-Platzhalter in einem temporären Ordner ist kein Checkout.
+        git_pfade = [p / ".git" for p in (basis, *basis.parents)]
+        if (basis.is_relative_to(ROOT.parent) or any(g.is_file() or (g / "HEAD").is_file() for g in git_pfade)
+                or any(p.is_symlink() for p in (abos, datei, out))):
+            parser.error("Privaten Datenordner ausserhalb des Repositorys ohne Verknüpfungen verwenden.")
     if args.beispiel:
-        abos = json.loads((ROOT / 'abos.example.json').read_text(encoding='utf-8'))
-    elif not ABOS.exists():
-        print(f"Keine {ABOS.name} gefunden. Vorlage: monitor/abos.example.json "
-              "(je Abo: id, firma, branche, ort, leistungen[], email). "
-              "Abbruch ohne Anbieteraufruf. Offline testen: --beispiel")
-        sys.exit(2)
-    else:
-        abos = json.loads(ABOS.read_text(encoding="utf-8"))
-    env = {} if args.beispiel else os.environ
-    has_key = bool(env.get("ANTHROPIC_API_KEY"))
-    verlauf = json.loads(VERLAUF.read_text(encoding="utf-8")) if not args.beispiel and VERLAUF.exists() else {}
-    verlauf_geaendert = False
-    out = OUT / 'beispiel' if args.beispiel else OUT
-    out.mkdir(parents=True, exist_ok=True)
-    ym = date.today().strftime("%Y-%m")
-    for abo in abos:
-        ki = None
-        prompts = prompts_for(abo.get("branche", ""), abo.get("ort", ""), abo.get("leistungen", []))
-        # 1) Echte Live-Abfrage, wenn ein Anbieter-Key gesetzt ist (das "echte SaaS").
-        try:
-            ki = None if args.beispiel else live_check.run_live(abo, prompts, env)
-        except Exception as e:
-            print(f"  Live-Check Fehler für {abo.get('id')}: {e}")
-            ki = None
-        # 2) Sonst Stellvertreter-Check via Claude (Fallback), wenn ANTHROPIC_API_KEY da ist.
-        if ki is None and has_key and abo.get("firma"):
-            try:
-                g, txt = claude_check(abo["firma"], abo.get("branche", ""), abo.get("ort", ""),
-                                      abo.get("leistungen", []), env)
-                ki = {"live": False, "genannt": g, "einschaetzung": txt}
-            except Exception as e:
-                print(f"  KI-Check übersprungen für {abo.get('id')}: {e}")
-        vorher = verlauf.get(abo.get("id", ""), {}).get("genannt")
-        html = render(abo, ym, ki, vorher)
-        if args.beispiel:
-            html = html.replace('<h1>', '<p><strong>Offline-Beispiel: kein Abo-Report, keine KI-Abfrage, kein Versand.</strong></p><h1>', 1)
-            html = html.replace('Dieser Report kommt automatisch wieder.', 'Dieses Beispiel wird nicht automatisch wiederholt.')
-        f = out / f"{abo.get('id','abo')}-{ym.replace('-','')}.html"
-        f.write_text(html, encoding="utf-8")
-        if ki is not None and type(ki.get("genannt")) is bool:
-            verlauf.setdefault(abo.get("id", ""), {})["genannt"] = ki.get("genannt")
-            verlauf_geaendert = True
-        print(f"  ✓ Report: {f.name}" + ("  [live]" if ki and ki.get("live") else ""))
-    if not args.beispiel and verlauf_geaendert:
-        VERLAUF.write_text(json.dumps(verlauf, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n{len(abos)} Report(s) → {out}" + ("" if has_key else "  (ohne Stellvertreter-Check)"))
-    print("Versand nicht automatisch — siehe monitor/README.md (Stripe/Lemon-Squeezy + Mail).")
+        abos, out = ROOT / "abos.example.json", OUT / "beispiel"
+    if not abos.is_file():
+        parser.error("Abodatei fehlt. Abbruch ohne Anbieteraufruf. Offline testen mit --beispiel.")
+    try:
+        with lauf_sperren(abos.parent):
+            bauen(json.loads(abos.read_text(encoding="utf-8")), datei, out, args.beispiel)
+    except (json.JSONDecodeError, UnicodeError):
+        parser.error("Ungültige JSON-Datei. Bitte Abodatei und Verlauf prüfen.")
+    except ValueError as fehler:
+        parser.error(str(fehler))
+    except BlockingIOError:
+        parser.error("Ein Lauf für diese Abodatei ist bereits aktiv.")
+    except OSError:
+        parser.error("Dateifehler. Nach Behebung denselben Lauf erneut starten.")
 
 
 if __name__ == "__main__":

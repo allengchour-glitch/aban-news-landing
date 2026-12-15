@@ -106,6 +106,7 @@ tar -cf - \
   --exclude='./content' \
   --exclude='./downloads/packs' \
   --exclude='./buero' \
+  --exclude='./monitor' \
   --exclude='./apps' \
   --exclude='./automation' \
   --exclude='./server' \
@@ -151,6 +152,8 @@ if [ -e _site/downloads/packs ]; then echo "FEHLER: downloads/packs/ ist im Depl
 # lokalen "bash build-pages.sh" mit vorhandenen Rechnungen. Gemessen 04.10.2026: ein Testlauf legte
 # buero/2026-001-rechnung.html an, und build-pages.sh haette sie mitkopiert.
 if [ -e _site/buero ]; then echo "FEHLER: buero/ ist im Deploy (Rechnungen mit Kundendaten und IBAN oeffentlich) — Abbruch." >&2; exit 1; fi
+# Lokale Abodaten, Verlauf und Berichte sind auch bei ignorierten Dateien für tar sichtbar.
+if [ -e _site/monitor ] || [ -L _site/monitor ]; then echo "FEHLER: monitor/ ist im Deploy (private Abodaten und Berichte) — Abbruch." >&2; exit 1; fi
 # Projektbau frisch prüfen und nur drei öffentliche Entwicklerstationen verbinden.
 python3 -B tools/buero/projektstatus.py _site/ki-buero.html
 
