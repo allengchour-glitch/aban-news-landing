@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Aboabgleich vor der Messung · 15.12.2026
+
+[Übergabe zum Abgleich](docs/CODEX-CLAUDE-UEBERGABE.md).
+Der private Generator prüft Stripe-Zuordnungen auf ausdrücklichen
+Aufruf auch beim Wiederanlauf. Die Gegenproben liefen mit simulierten
+Antworten. Lesezugang am echten Konto und Zustellung sind offen.
+
 ## Codex · Private Monitorberichte · 15.12.2026
 
 [Übergabe zum Monatslauf](docs/CODEX-CLAUDE-UEBERGABE.md).
@@ -8,7 +15,7 @@ gespeicherte Monatsmessung. Der öffentliche Seitenbau lässt den
 Monitor-Ordner aus. Nach PR 3398 blieb der frühere Generator im Cache.
 Auch nach der bestätigten Bereinigung in PR 3399 war die alte Kopie
 abrufbar. Die Website sperrt die Unterpfade deshalb direkt.
-Aboabgleich und Versand sind weiter offen.
+Für den Stand zum Aboabgleich siehe oben. Versand bleibt offen.
 
 ## Codex · Vom Gratis-Check zum Workbook · 14.12.2026
 

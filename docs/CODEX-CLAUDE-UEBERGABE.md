@@ -1,5 +1,23 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Bezahlte Monitor-Abos vor dem Monatslauf prüfen · 15.12.2026
+
+QUELLE Stand 3850ef8db und `js/checkout-config.js`. GEMESSEN mit
+Testdaten lösten eine ungeprüfte Stripe-Zuordnung, ein fremdes Produkt
+und eine Testzahlung jeweils eine simulierte Modellprüfung aus.
+Jetzt stoppen alle drei Eingaben vor der Messung und der Ausgabe.
+
+Der private [Monatslauf](../monitor/README.md) kann Checkout, Zahlungslink,
+Kundenkonto, Abo und bezahlte Rechnungsperiode lesend abgleichen.
+Jeder Wiederanlauf prüft erneut. GEMESSEN lokal 38 Monitorprüfungen
+und 14 Fälle mit dem Stripe-SDK und simulierten Antworten bestanden.
+Ein Abbruch bei Drosselung liess den vorhandenen Bericht unverändert.
+
+Offen sind ein bestätigter Lesezugang und die private Zuordnung der
+Abos. Zuerst nur `--stripe pruefen` ausführen. Signierte Ereignisse
+für Folgezahlungen und Rückerstattungen sowie die geschützte Zustellung
+bleiben zu prüfen. Kein Versand und keine Änderung am Zeitplan.
+
 ## Interne Monitorpfade direkt sperren · 15.12.2026
 
 QUELLE PR 3399 und Lauf 49437327029. GEMESSEN Cloudflare bestätigte
