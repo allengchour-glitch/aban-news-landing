@@ -5056,3 +5056,5 @@
 16805608522119	Farbe:2:2	2026-12-15	seiden-imitat-schal-mit-geometrischem-muster-114752
 16805608423815	Farbe:2:2	2026-12-15	handgefertigter-leder-body-harness-mit-quasten-40eb83
 16805607899527	Farbe:5:5	2026-12-15	kunstkaschmir-schal-fur-damen-65-190-cm-007104
+16805606097287	Farbe:5:5	2026-12-15	fellkragen-pullover-mit-kordel-gestricktes-cap-036992
+16805604098439	Farbe:5:5	2026-12-15	tassel-cape-und-schal-khaki-camel-rot-grau-gru-422912
