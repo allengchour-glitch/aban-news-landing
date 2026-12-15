@@ -643,3 +643,17 @@ gid://shopify/Product/16801704214919	Silber
 gid://shopify/Product/16801914257799	Silber
 gid://shopify/Product/16802522857863	Schwarz
 gid://shopify/Product/16802626273671	Silber
+gid://shopify/Product/16802902081927	Grün
+gid://shopify/Product/16803011035527	Schwarz
+gid://shopify/Product/16803011887495	Silber
+gid://shopify/Product/16803014050183	Silber
+gid://shopify/Product/16803095937415	Silber
+gid://shopify/Product/16803097248135	Grün
+gid://shopify/Product/16803105636743	Gold
+gid://shopify/Product/16803165241735	Silber
+gid://shopify/Product/16803840131463	Schwarz
+gid://shopify/Product/16804345512327	Gold
+gid://shopify/Product/16804597203335	Schwarz
+gid://shopify/Product/16804613194119	Schwarz
+gid://shopify/Product/16804614111623	Grau
+gid://shopify/Product/16805111202183	Schwarz

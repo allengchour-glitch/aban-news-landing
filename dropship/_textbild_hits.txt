@@ -21122,3 +21122,4 @@ gid://shopify/Product/16805109727623	39->2	Elektrischer Heissluftbürsten-Roller
 gid://shopify/Product/16805109793159	75->0	Blockabsatz-High-Heel-Sandaletten aus Kunstleder
 gid://shopify/Product/16805111005575	24->0	Hautverjüngungsgerät mit USB-Ladung
 gid://shopify/Product/16805114511751	58->0	Weisse Sneaker mit dicker Sohle
+gid://shopify/Product/16805115724167	12->0	Leopardenmuster Stiefel aus Veloursleder
