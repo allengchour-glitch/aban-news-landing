@@ -2,7 +2,7 @@
 function musicURL(key){return '/audio/rift-rush/v1/'+key+'.mp3'}
 const AudioFX = (() => {
   let ctx,master,fx,music,noise,current,pending=0,serial=0
-  let mode='off',fxLevel=.68,musicLevel=.68,stage=0,selection=0,intensity=0
+  let mode='off',fxLevel=.68,musicLevel=0,stage=0,selection=0,intensity=0
   const tracks=Object.freeze(['Auto','Stormbreak','Overdrive','Crimson Eclipse','Dawn of Rivals','Hikari no Saki e'])
   const files=['','stormbreak','overdrive','eclipse','dawn','opening']
   const arenaSong=[5,2,3,2,5,3,3,1]
