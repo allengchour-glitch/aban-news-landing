@@ -635,7 +635,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
    <div class="start-house" aria-hidden="true">
     <svg viewBox="0 0 440 220" fill="none"><ellipse cx="224" cy="192" rx="186" ry="20" fill="#adc0a3"/><path d="M83 182L218 211L363 164L228 139Z" fill="#75936d"/><path d="M127 106L232 132V190L127 163Z" fill="#f8ead3"/><path d="M232 132L319 96V155L232 190Z" fill="#d1c2a8"/><path d="M110 111L178 40L247 123L232 139Z" fill="#2d5147"/><path d="M178 40L267 26L332 98L247 123Z" fill="#42695a"/><path d="M147 112L176 119V144L147 137Z" fill="#b1ccbf"/><path d="M160 115V140M147 124L176 131" stroke="#fff9eb" stroke-width="3"/><path d="M195 142L218 148V186L195 180Z" fill="#b77c4d"/><path d="M253 139L277 129V151L253 161ZM287 124L309 115V137L287 146Z" fill="#89aaa0"/><path d="M261 173L277 180L251 201L234 197Z" fill="#e9d7b6"/><path d="M85 164V119M349 165V106" stroke="#6b6847" stroke-width="6"/><circle cx="85" cy="104" r="25" fill="#5c8057"/><circle cx="349" cy="91" r="28" fill="#6f8e5b"/><circle cx="70" cy="116" r="18" fill="#70975f"/><circle cx="365" cy="104" r="20" fill="#567c51"/><path d="M284 49V22L296 20V62" fill="#c0a58b"/></svg>
    </div>
-   <div class="start-features"><span>Bauen &amp; einrichten</span><span>Leben &amp; entdecken</span><span>Allein oder zu zweit</span></div>
+   <div class="start-features"><span>Bauen &amp; einrichten</span><span>Leben &amp; entdecken</span><span>Allein oder online bis zu viert</span></div>
   </section>
   <section class="start-play" aria-label="Spiel starten">
    <div class="start-eyebrow">TRAUMHAUS</div>
@@ -646,7 +646,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
     <div id="ladeBalken"><div id="ladeFuell"></div></div>
     <div id="ladeText">Deine Umgebung wird vorbereitet …</div>
    </div>
-   <details class="start-details" id="koopAuswahl"><summary>Zusammen spielen <span>Online-Koop · 2 Spieler</span></summary>
+   <details class="start-details" id="koopAuswahl"><summary>Zusammen spielen <span>Online-Koop · 2–4 Spieler</span></summary>
     <div id="netSetup" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">
       <input type="text" id="mpName" placeholder="Dein Name" maxlength="12" style="width:120px">
       <button class="btn ghost" id="hostBtn" style="margin-top:0">Raum erstellen</button>
@@ -713,7 +713,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/mp.js?v=koop4"></script>
 <link rel="stylesheet" href="/js/traumhaus-stadt.css?v=3">
 <script src="/js/traumhaus-stadt.js?v=5"></script>
 <script src="/js/traumhaus-stadtbild.js?v=1"></script>
@@ -20931,7 +20931,7 @@ document.getElementById("sucheBtn").onclick=function(){
       gefunden.map(function(r,i){
         return "<button class='btn ghost' data-i='"+i+"'"+(r.voll?" disabled":"")+
                " style='display:block;width:100%;margin:0 0 6px;font-size:.92rem;padding:9px 14px;text-align:left"+(r.voll?";opacity:.45":"")+"'>"+
-               "🎮 "+String(r.name).replace(/[<>&]/g,"")+" · Raum "+r.code+" · "+r.spieler+"/2"+(r.voll?" (voll)":"")+"</button>";}).join("");
+               "🎮 "+String(r.name).replace(/[<>&]/g,"")+" · Raum "+r.code+" · "+r.spieler+"/"+MAX_SP+(r.voll?" (voll)":"")+"</button>";}).join("");
     Array.prototype.forEach.call(box.querySelectorAll("button[data-i]"),function(b){
       b.onclick=function(){var r=gefunden[+b.getAttribute("data-i")];if(!r.voll)beitreten(r.code);};});}
   MP.suche("traumhaus",{fund:function(r){gefunden.push(r);zeichne();},

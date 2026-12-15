@@ -148,6 +148,56 @@ footer a{color:var(--purple);text-decoration:none}
 .rift-duel b{position:relative;transform:skew(-12deg) rotate(-7deg);font-size:clamp(2.5rem,5vw,4rem);line-height:1;letter-spacing:-.08em;font-weight:1000;color:#ffe331;-webkit-text-stroke:1px #0a0b14;text-shadow:3px 4px #090914}
 .card.rift:focus-visible{outline:3px solid var(--c);outline-offset:4px}
 @media(max-width:700px){.card.rift{grid-template-columns:1fr}.rift-duel{grid-row:1;aspect-ratio:2.35}.rift-info{padding:20px 22px}}
+/* Nach Gruppengröße filtern. Dieselben Spielkarten bleiben die Startlinks. */
+.game-filter{display:flex;justify-content:center;gap:4px;margin:0 auto 6px;width:fit-content;max-width:100%;padding:4px;border:1px solid #55725f;background:#0a1d17;border-radius:16px}
+.game-filter a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:12px;font-size:.96rem;color:#dcf0e3;font-weight:750;text-decoration:none}
+.game-filter a:hover{background:#203d30}
+.game-filter a[aria-current]{background:#c0daa9;color:#173321}
+.game-filter a:focus-visible,.card:focus-visible{outline:3px solid #ffdf8a;outline-offset:3px}
+.card.feat .race-cover{width:min(440px,100%);height:auto;border-radius:12px;box-shadow:0 8px 28px #02041b99}
+.card.feat .race-best{max-width:100%;white-space:normal}
+.four-only{display:none}
+.four .all-only,.four #contBar,.four .pbar,.four .sect,.four .more-games,.four .card:not([data-four]),.four .card .feats,.four .card .recs,.four .card p:not(.four-only),.four .card .tag{display:none!important}
+.four .four-only{display:block}
+.four .hero{padding-top:18px}
+.four .hero::before{max-width:100%}
+.four .library .card .play::before{content:"";width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
+.four .library .card small{order:1}
+.four .library .card .play{order:2}
+.four .hero h1{font-size:clamp(2rem,5vw,3.7rem)}
+.four .hero p{margin-top:12px}
+.four .library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.four .library>.grid-games{display:contents}
+.four .library a.card{display:grid;grid-column:auto;grid-template-columns:39% 1fr;align-items:stretch;gap:0;padding:0;background:#13281f;color:#f8f5ed;border:1px solid #486359;border-radius:16px;box-shadow:0 8px 24px #0002}
+.four .library a.card:hover{border-color:var(--c);transform:translateY(-3px)}
+.four .library .card::before{display:none}
+.four .library .card>img,.four .rift-duel,.four .card .emo{grid-column:1;grid-row:1;order:0;border-radius:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;min-height:0;min-width:0}
+.four .library .card>img{object-position:56% 50%}
+.four .library .card>.race-cover{object-position:48% 50%}
+.four .library .card .emo{display:grid;place-items:center;filter:none;background:radial-gradient(ellipse at center,#fef6d8,#e6b466)}
+.four .library .card .emo svg{width:100%;height:auto}
+.four .library .card .emo span{display:none}
+.four .library .card :is(.main-game-body,.body,.rift-info){grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;padding:19px 20px;min-width:0}
+.four .library h2{font:800 clamp(1.24rem,2.6vw,1.58rem)/1.15 system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 7px;color:#fff}
+.four .library .card p{color:#d3e1d8;font-size:.89rem;line-height:1.45;margin:0 0 14px}
+.four .library .card small{font-size:.69rem;line-height:1.4;color:#b5c8be;margin:0 0 9px}
+.four .library .play{color:#0d251b;padding:9px 14px;font-size:.87rem;box-shadow:none;border-radius:10px;background:var(--c);max-width:100%;width:auto;min-height:44px}
+.four .rift-duel b{font-size:2rem}
+.four .rift-duel img{width:62%}
+.four .rift-duel img+img{left:auto;right:0}
+@media(max-width:815px){.four .library{grid-template-columns:1fr;max-width:580px;margin-inline:auto;gap:12px}}
+@media(max-width:520px){
+  .game-filter a{font-size:.9rem;padding-inline:13px}
+  .grid-games{grid-template-columns:minmax(0,1fr)}
+  .four .wrap{padding-inline:12px;padding-top:10px}
+  .four .library a.card{grid-template-columns:32% 1fr}
+  .four .library .card :is(.main-game-body,.body,.rift-info){padding:14px}
+  .four .library .card p{font-size:.83rem;margin-bottom:11px}
+  .four .hero p{font-size:.92rem}
+  .four .library .card>.race-cover{object-position:50% 50%}
+  .four .rift-duel b{font-size:1.5rem}
+  .four .library .play{font-size:.82rem;padding-inline:10px}
+}
 </style>
 </head>
 <body>
@@ -159,10 +209,54 @@ footer a{color:var(--purple);text-decoration:none}
 </div>
 
 <div class="wrap">
-  <div class="hero">
+  <nav class="game-filter" aria-label="Spiele nach Gruppengröße">
+    <a href="?">Alle Spiele</a>
+    <a href="?spieler=4">
+      <svg width="23" height="20" viewBox="0 0 26 21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8" cy="4.5" r="2.7"/><circle cx="18" cy="4.5" r="2.7"/>
+        <path d="M2 13c0-5 9-6 11-1 2-5 11-4 11 1"/>
+        <circle cx="7" cy="12" r="2.5" fill="currentColor"/><circle cx="19" cy="12" r="2.5" fill="currentColor"/>
+        <path d="M1.5 19c.5-5 10-5 11 0m1 0c1-5 10-5 11 0"/>
+      </svg>
+      4 Spieler
+    </a>
+  </nav>
+  <script>
+    (function () {
+      const filters = document.querySelectorAll(".game-filter a");
+      const title = document.title;
+      function update() {
+        const four = new URLSearchParams(location.search).get("spieler") === "4";
+        document.documentElement.classList.toggle("four", four);
+        document.title = four ? "Spiele für 4 Spieler · aban Arcade" : title;
+        filters.forEach((link, index) => {
+          if (four === (index === 1)) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      }
+      filters.forEach((link, index) => link.addEventListener("click", event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (link.hasAttribute("aria-current")) return;
+        const url = new URL(location.href);
+        if (index) url.searchParams.set("spieler", "4");
+        else url.searchParams.delete("spieler");
+        history.pushState(null, "", url);
+        update();
+      }));
+      window.addEventListener("popstate", update);
+      update();
+    })();
+  </script>
+  <div class="hero four-only">
+    <div class="kick">aban arcade</div>
+    <h1>Zu viert online spielen</h1>
+    <p>Erstellt einen Raum und teilt den Code. Jeder spielt am eigenen Gerät.</p>
+  </div>
+  <div class="hero all-only">
     <div class="kick">aban arcade</div>
     <h1>Deine Stadt wartet.</h1>
-    <p>Unser Hauptspiel <b>Traumhaus</b>: Baue dein Zuhause, entdecke die Stadt und gestalte das Leben von Max &amp; Mia. Allein oder zusammen mit einem Freund.</p>
+    <p>Baue in <b>Traumhaus</b> dein Zuhause und erkunde mit Max &amp; Mia die Stadt. Spiele allein oder online mit bis zu drei Freunden.</p>
     <a class="hero-start" href="/traumhaus.html" data-game-name="Traumhaus">Traumhaus spielen <span aria-hidden="true">→</span></a>
   </div>
 
@@ -179,7 +273,7 @@ footer a{color:var(--purple);text-decoration:none}
     }catch(e){try{localStorage.removeItem("aban_last_game");}catch(_){}}
     document.addEventListener("click",function(ev){
       var a=ev.target&&ev.target.closest?ev.target.closest("a"):null;if(!a||a.id==="contLink")return; /* 🩹 eigener Link zählt nicht (sonst „▶ Weiterspielen:"-Präfix-Schneeball) */
-      var h=a.getAttribute("href")||"";if(!/^\/?(neon-|lebenspfad|traumhaus|minispiele|rift-rush)/.test(h))return;
+      var h=a.getAttribute("href")||"";if(!/^\/?(neon-|lebenspfad|traumhaus|minispiele|rift-rush|coast-rush)/.test(h))return;
       var nm=a.getAttribute("data-game-name")||(a.querySelector("h2,h3,b,strong")||{}).textContent||a.textContent||"Spiel";
       try{localStorage.setItem("aban_last_game",JSON.stringify({href:h,name:nm.trim().slice(0,40)}));}catch(e){}
     },true);
@@ -188,14 +282,16 @@ footer a{color:var(--purple);text-decoration:none}
 
 
 
+  <div class="library">
   <h2 class="sect">Unser Hauptspiel</h2>
   <div class="grid-games main-game-grid">
-    <a class="card main-game" href="/traumhaus.html" style="--c:#9db78a">
+    <a data-four class="card main-game" href="/traumhaus.html" style="--c:#9db78a">
       <div class="main-game-body">
         <span class="tag">Hauptspiel · Stadtleben &amp; Bauen</span>
         <h2>Traumhaus</h2>
+        <p class="four-only">Baut gemeinsam ein Zuhause und erkundet die Stadt im Online-Koop.</p>
         <p>Dein Zuhause in einer lebendigen Stadt. Richte Räume ein, erkunde die Quartiere und begleite Max &amp; Mia durch ihren Alltag.</p>
-        <ul class="feats"><li>Haus bauen &amp; einrichten</li><li>Die Stadt entdecken</li><li>Solo oder Online-Koop</li></ul>
+        <ul class="feats"><li>Haus bauen &amp; einrichten</li><li>Die Stadt entdecken</li><li>Online-Koop mit 2–4 Spielern</li></ul>
         <span class="play" id="traumhausStart">Stadt betreten</span>
         <small>Gratis im Browser · Ab 18 · Spielstand wird automatisch gespeichert</small>
       </div>
@@ -211,10 +307,22 @@ footer a{color:var(--purple);text-decoration:none}
 
   <h2 class="sect">Weitere Spielwelten</h2>
   <div class="grid-games">
-    <a class="card rift" href="/rift-rush.html" data-game-name="Rift Rush">
+    <a data-four class="card feat" href="/coast-rush.html" style="--c:#60f7e9" data-game-name="Coast Rush 4">
+      <img class="race-cover" src="/assets/coast-rush.webp?v=island" loading="lazy" width="1280" height="720" alt="Blauer GT auf der Küstenstrecke von Sturmkap">
+      <div class="body">
+        <span class="tag">Solo oder online · Bis zu 8 Spieler</span>
+        <h2>Coast Rush 4</h2>
+        <p class="four-only">Rennen mit bis zu 8 Fahrern. Stellt das Bot-Limit auf 0, um nur zu viert zu fahren.</p>
+        <p>Jagt im GT oder Kart durch Loopings und über Schanzen. Fahrt online zu viert oder mit bis zu acht Fahrern. Solo wählst du bis zu sieben Bots.</p>
+        <div class="recs"><span class="rec race-best" data-best="coast4-solo-3" data-icon="🏁" data-prefix="Inselmarathon solo · " data-suffix=" s" data-chip="🏁 Inselmarathon · # s"></span></div>
+        <span class="play">Zur Startlinie</span>
+      </div>
+    </a>
+    <a data-four class="card rift" href="/rift-rush.html" data-game-name="Rift Rush">
       <div class="rift-info">
         <span class="tag">Anime-Arena · 1–4 Spieler · Online &amp; lokal</span>
         <h2>Rift Rush</h2>
+        <p class="four-only">Wählt eure Helden und kämpft in der Arena alle gegen alle.</p>
         <p>Jeder auf seinem Handy. Erstellt einen Raum und kämpft zu viert alle gegen alle. Wählt aus 36 Helden oder spielt lokal gegen die CPU.</p>
         <div class="recs">
           <span class="rec" data-best="rift.stats" data-json="combo" data-icon="⚡" data-prefix="Beste Kombo · " data-suffix=" Treffer" data-chip="⚡ Rift Rush · # Treffer"></span>
@@ -228,11 +336,28 @@ footer a{color:var(--purple);text-decoration:none}
         <b>VS</b>
       </div>
     </a>
-    <a class="card feat" href="/lebenspfad.html" style="--c:#ffcf6e">
-      <div class="emo">🎲</div>
+    <a data-four class="card feat" data-game-name="Lebenspfad" href="/lebenspfad.html" style="--c:#ffcf6e">
+      <div class="emo"><span>🎲</span>
+        <svg class="four-only" viewBox="0 0 200 185" aria-hidden="true">
+          <path d="M-8 53Q40 -6 139 43T212 112Q186 173 112 148T-12 155" fill="none" stroke="#b46e37" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 15"/>
+          <g transform="translate(41 25) rotate(-14 55 65)">
+            <path d="M6 51L61 20 116 51 116 108 61 139 6 108Z" fill="#89462d" opacity=".2"/>
+            <path d="M6 43L61 13 116 43 61 74Z" fill="#fffdfa"/>
+            <path d="M6 43L61 74V130L6 100Z" fill="#f9ebd9"/>
+            <path d="M61 74L116 43V100L61 130Z" fill="#ccb7a6"/>
+            <ellipse cx="61" cy="43" rx="11" ry="6" fill="#df5543"/>
+            <g fill="#305448">
+              <ellipse cx="21" cy="66" rx="5" ry="7"/><ellipse cx="45" cy="107" rx="5" ry="7"/>
+              <ellipse cx="75" cy="81" rx="5" ry="7"/><ellipse cx="102" cy="67" rx="5" ry="7"/>
+              <ellipse cx="75" cy="108" rx="5" ry="7"/><ellipse cx="102" cy="94" rx="5" ry="7"/>
+            </g>
+          </g>
+        </svg>
+      </div>
       <div class="body">
         <span class="tag">Brettspiel · 1–4 Spieler · 🌐 Online-Koop · 🎙️ Voice-Chat</span>
         <h2>Lebenspfad</h2>
+        <p class="four-only">Würfelt euch durch acht Lebenskapitel und entscheidet, wie ihr leben wollt.</p>
         <p>Das riesige Würfel-Brettspiel übers ganze Leben: <b>272 Ereignisse</b> über 8 Lebenskapitel, Berufswahl, Heirat &amp; Kinder, die dir übers Brett folgen, der Storch, 8 animierte Wahrzeichen — und am Ende <b>deine Biografie mit Lebenskurven</b>. Im <b>Online-Koop</b> treten Freunde per Raum-Code vom eigenen Handy bei und reden per <b>Voice-Chat</b> mit.</p>
         <ul class="feats">
           <li>🌐 <b>Online-Koop</b> mit Raum-Code</li>
@@ -365,6 +490,8 @@ footer a{color:var(--purple);text-decoration:none}
 
   </details>
 
+  </div>
+
   <div class="cta">
     <strong>Mehr von aban?</strong>
     <p>5 Minuten KI ohne Hype — werktäglich, für Selbstständige. Gratis.</p>
@@ -397,7 +524,7 @@ footer a{color:var(--purple);text-decoration:none}
         var card=el.closest?el.closest("a.card"):null;
         if(card&&cardsDone.indexOf(card)<0)cardsDone.push(card);
         el.textContent=(el.getAttribute("data-icon")||"🏆")+" "+(el.getAttribute("data-prefix")||"Rekord: ")+v+(el.getAttribute("data-suffix")||"");
-        el.className="rec on";
+        el.classList.add("on");
         var c=el.getAttribute("data-chip");if(c)chips.push(c.replace("#",v));
       }
     }catch(e){}
