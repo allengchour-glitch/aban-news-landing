@@ -5789,7 +5789,16 @@ function ladeWagen(datei,cb){
      inzwischen auch Gebaeude benutzen. */
   window._glbVorlage(datei,function(sz){
     if(!sz){cb(null);return;}
-    sz.traverse(function(n){if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});
+    sz.traverse(function(n){if(n.isMesh){n.castShadow=true;n.receiveShadow=true;
+      /* Lackteile an der VORLAGE glaetten (einmal je Datei, alle Klone teilen die Geometrie): die Karosserien
+         kamen mit Flaechen-Normalen, jede Kante war sichtbar. Lack dazu etwas glaenzender. Nur Materialien
+         mit Lack-Namen, damit kein Gebaeude-Material mitgeaendert wird. */
+      var mm=n.material,nm=(mm&&!Array.isArray(mm))?(mm.name||""):"";
+      if(/^(Sd|Nf)Lack|^Taxi|^Polizei/.test(nm)&&typeof glattNormalen==="function"){
+        if(n.geometry&&n.geometry.attributes.position&&!n.geometry._leihGlatt){n.geometry=glattNormalen(n.geometry,38);n.geometry._leihGlatt=true;}
+        if(!mm._wagenLack){mm._wagenLack=true;mm.flatShading=false;
+          if("metalness" in mm){mm.roughness=Math.min(mm.roughness,0.34);mm.metalness=Math.max(mm.metalness,0.15);mm.envMapIntensity=0.5;}
+          mm.needsUpdate=true;}}}});
     if(/^th(37|40|50)_/.test(datei))_raederAnlegen(sz);
     MODELS[datei]=sz;cb(sz);});}
 /* 🛞 RAEDER ROLLEN LASSEN. Die th37-Wagen fuhren mit stehenden Raedern — nur der
@@ -19132,7 +19141,9 @@ function stadtInit(){
   OEV.ready=OEV.lines.length===5;missionInit();
   RENNEN.auto=Traumstadt.vehicle(THREE,0xe5ac39,false);RENNEN.auto._fHex=0xe5ac39;leihModell(RENNEN.auto);RENNEN.auto.mesh.position.set(758,.05,322);RENNEN.auto.homeX=758;RENNEN.auto.homeZ=322;RENNEN.auto.mesh.rotation.y=Math.PI/2;scene.add(RENNEN.auto.mesh);stadtAutos.push(RENNEN.auto);
   var tours=[[[562,2],[798,2],[798,238],[562,238]],[[642,2],[718,2],[718,158],[642,158]],[[562,82],[798,82],[798,158],[562,158]],[[562,162],[718,162],[718,238],[562,238]]];
-  tours.forEach(function(p,i){var a=Traumstadt.vehicle(THREE,[0xd4d9d3,0x788fa8,0x9e655b,0x4c6f62][i],false);a._npc=true;a.pfad=Traumstadt.path(p,true);a.phase=i*23;scene.add(a.mesh);stadtAutos.push(a);});
+  tours.forEach(function(p,i){var a=Traumstadt.vehicle(THREE,[0xd4d9d3,0x788fa8,0x9e655b,0x4c6f62][i],false);a._npc=true;
+    /* Rundfahrt-Autos waren Kastenautos: jetzt echte Modelle in ihrer Farbe (Kasten bleibt, bis das Modell geladen ist). */
+    a._fHex=[0xd4d9d3,0x788fa8,0x9e655b,0x4c6f62][i];leihModell(a,["th50_limousine2.glb","th50_suv.glb","th50_coupe.glb","th50_kompakt.glb"][i%4],[4.4,4.6,4.3,3.9][i%4]);a.pfad=Traumstadt.path(p,true);a.phase=i*23;scene.add(a.mesh);stadtAutos.push(a);});
   _gpsFrei=null;_gpsStr=null;window._stadtWelt=STADT;window._stadtOev=OEV;
 }
 setTimeout(stadtInit,1800);
@@ -19275,8 +19286,8 @@ function glattNormalen(geo,grad){
         if(le>0&&lf>0&&e.dot(f)/(le*lf)>=cosG)s.add(f);}
       if(s.lengthSq()===0)s.copy(e);s.normalize();aus[L[i]*3]=s.x;aus[L[i]*3+1]=s.y;aus[L[i]*3+2]=s.z;}}
   g.setAttribute("normal",new THREE.BufferAttribute(aus,3));return g;}
-function leihModell(rec){if(!rec||!rec.mesh||rec._modell||typeof ladeWagen!=="function")return;
-  ladeWagen("th50_gt.glb",function(tpl){if(!tpl||rec._modell)return;
+function leihModell(rec,datei,laenge){if(!rec||!rec.mesh||rec._modell||typeof ladeWagen!=="function")return;
+  ladeWagen(datei||"th50_gt.glb",function(tpl){if(!tpl||rec._modell)return;
     var m=tpl.clone(true),lack=null,kopf=new THREE.Box3(),hatKopf=false;
     m.traverse(function(n){n._bewegt=true;n.matrixAutoUpdate=true;if(!n.isMesh||!n.material)return;
       var nm=n.material.name||"";
@@ -19290,7 +19301,7 @@ function leihModell(rec){if(!rec||!rec.mesh||rec._modell||typeof ladeWagen!=="fu
     var bb=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3(),mi=new THREE.Vector3();bb.getSize(sz);bb.getCenter(mi);
     var kc=new THREE.Vector3();if(hatKopf)kopf.getCenter(kc);else kc.copy(mi);
     m.rotation.y=sz.x>sz.z?(kc.x>=mi.x?-Math.PI/2:Math.PI/2):(kc.z>=mi.z?0:Math.PI);
-    m.scale.setScalar(4.3/(Math.max(sz.x,sz.z)||1));m.updateMatrixWorld(true);
+    m.scale.setScalar((laenge||4.3)/(Math.max(sz.x,sz.z)||1));m.updateMatrixWorld(true);
     bb.setFromObject(m);bb.getCenter(mi);m.position.set(-mi.x,-bb.min.y,-mi.z);
     m.userData.nieAusblenden=true;
     rec.mesh.children.forEach(function(c){c.visible=false;});
@@ -19465,7 +19476,7 @@ function missionGast(){if(MPs&&!mpHost){hint('Der Gastgeber führt Stadtmissione
 function missionPause(){return !running||document.hidden||buildMode||MINI_ERG.on||TANZ.on||KOCH.on||ANGEL.on||MG.on||HETZE.an||RALLY.an||RENNEN.an||document.getElementById('stadtPanel').style.display==='flex'||document.getElementById('achPanel').style.display==='flex'||document.getElementById('bigmapWrap').style.display==='flex'||!!_fahrt||!!(window._coaster&&window._coaster.mit);}
 function missionInit(){
   if(!STADT||!STADT.plan.expansion||MISSION.car)return;var p=STADT.plan.expansion.depot;
-  MISSION.car=Traumstadt.vehicle(THREE,0x438da5,false);MISSION.car.mesh.position.set(p[0]+3,.05,p[1]);MISSION.car.homeX=p[0]+3;MISSION.car.homeZ=p[1];MISSION.car.mesh.rotation.y=Math.PI;MISSION.car._mission=true;scene.add(MISSION.car.mesh);stadtAutos.push(MISSION.car);
+  MISSION.car=Traumstadt.vehicle(THREE,0x438da5,false);MISSION.car._fHex=0x438da5;leihModell(MISSION.car,"th50_kompakt.glb",3.9);MISSION.car.mesh.position.set(p[0]+3,.05,p[1]);MISSION.car.homeX=p[0]+3;MISSION.car.homeZ=p[1];MISSION.car.mesh.rotation.y=Math.PI;MISSION.car._mission=true;scene.add(MISSION.car.mesh);stadtAutos.push(MISSION.car);
   /* Sichtbare Auftragsorte: Pakete, Werkbank und Schaltschrank teilen einen Zeichenaufruf. */
   var items=[],marks=[],E=STADT.plan.expansion;
   [['depot','DEPOT · PAKETE',0xbf925e],['garage','GARAGE · ÜBERFÜHRUNG',0x668d9f],['service','TECHNIK · STROM',0x78927b]].forEach(function(v){var q=E[v[0]],x=q[0]+6,z=q[1]-6;items.push({x:x,y:.7,z:z,w:2,h:1.4,d:1.3,c:v[2]});items.push({x:x,y:1.55,z:z,w:1.2,h:.3,d:.9,c:0xd8b360});addSolid(x,z,2,1.5,null);
