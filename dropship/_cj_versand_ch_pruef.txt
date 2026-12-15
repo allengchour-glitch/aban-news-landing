@@ -20319,3 +20319,14 @@ gedrucktes-hoodie-a58c7f	02542029-C7A3-4864-96BC-A41285AEB636	16	14.22	ok	landes
 kuhlmatte-fur-hunde-580608	1398156085357056000	16	5.61	ok	landeseite
 bauch-und-busen-shaper-294336	1701521811538071552	16	8.92	ok	landeseite
 ratchetschraubensatz-144512	1625330057814224896	16	19.98	ok	landeseite
+doppeldisplay-halter-bcc975	4116EA53-B8A9-4D97-8A52-185574121D67	1	8.40	ok	landeseite
+solar-beleuchtung-264896	1384100017974939648	7	7.08	ok	landeseite
+winterschlupfer-702976	1588397643066257408	16	11.02	ok	landeseite
+seifengrinder-619300	2409141008341619600	3	12.97	ok	landeseite
+holzduft-parfum-822272	1665918898660708352	0	-	KEINE CH-Option → DRAFT	landeseite
+wasser-tropfen-befeuchter-373504	1557965351839870976	7	13.19	ok	landeseite
+led-werbe-display-287552	1747181378027917312	16	7.16	ok	landeseite
+auto-luftreiniger-d6e66b	72F8A97C-F80D-4612-A4B4-241228252EBC	16	13.13	ok	landeseite
+kinderanzug-94f08c	2CDC9CB7-FF91-4CDC-8160-FF496EA0A03B	16	7.43	ok	landeseite
+dicke-absatz-sandalen-027968	1530440848658411520	16	14.75	ok	landeseite
+jungens-outfit-104960	1769604114360573952	16	11.31	ok	landeseite
