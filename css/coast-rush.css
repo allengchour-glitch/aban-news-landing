@@ -3067,3 +3067,101 @@ input[type='text'],
   transform: scaleX(var(--power));
   transform-origin: left;
 }
+
+/* Die Ente sitzt neben dem Profil, auch bei langen Spielernamen. */
+#menu #quickPilot {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+#menu #phoneFull,
+#grade,
+#menu #chaosSwitch {
+  flex: none;
+  white-space: nowrap;
+}
+#menu .phoneBar {
+  gap: 3px;
+}
+#menu #chaosSwitch {
+  isolation: isolate;
+  justify-content: center;
+  position: relative;
+  padding: 0 9px 0 0;
+  gap: 6px;
+  margin-left: auto;
+  color: #fff;
+  font-weight: 950;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  font-size: 12px;
+  text-shadow: none;
+}
+#chaosSwitch::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 6px 0 6px 8px;
+  border-radius: 8px;
+  transform: skew(-7deg);
+  background: #091a38ee;
+  border: 1px solid #a7cbe7;
+  box-shadow:
+    0 2px 0 #081a36,
+    0 3px 8px #05143144;
+}
+#menu #chaosSwitch[aria-pressed='true']::before {
+  background: linear-gradient(125deg, #ff68b7, #de165f 65%);
+  border-color: #ffb2d5;
+  box-shadow:
+    0 3px 0 #810d49,
+    0 5px 9px #07112e9e;
+}
+#quacker {
+  width: 43px;
+  height: 43px;
+  margin-right: -4px;
+  pointer-events: none;
+}
+#chaosSwitch[aria-pressed='false'] #quacker {
+  filter: grayscale(1);
+}
+#chaosSwitch i {
+  background: #051736a8;
+  border-radius: 12px;
+  width: 23px;
+  padding: 2px;
+  display: flex;
+}
+#chaosSwitch i::after {
+  content: '';
+  background: white;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+}
+#chaosSwitch[aria-pressed='true'] i::after {
+  background: #ffde43;
+  margin-left: auto;
+}
+#menu:has(#home[hidden]) #chaosSwitch,
+#menu:not([data-page='race']):not([data-page='online']) #chaosSwitch {
+  display: none;
+}
+@media (max-width: 360px), (orientation: landscape) and (max-width: 850px) {
+  #menu #quickPilot {
+    gap: 4px;
+    padding: 0;
+  }
+  #menu #quickPilot .picon {
+    display: none;
+  }
+  #menu #chaosSwitch {
+    gap: 4px;
+    font-size: 11px;
+  }
+  #quacker {
+    width: 40px;
+    height: 40px;
+  }
+}

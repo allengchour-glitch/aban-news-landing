@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-  <title>Coast Rush 4 – Mobile · Rennspiel für bis zu 8 Spieler | aban Arcade</title>
+  <title>Coast Rush 4 – Mobile Chaos · Rennspiel für bis zu 8 Spieler | aban Arcade</title>
   <meta name="description" content="Fahre im Sturmkap GP durch den Tunnel und in Skyloop über Schanzen und durch Loopings, fahre den 24-km-Marathon oder hol den Pokal. Fahre allein gegen die Uhr, mit bis zu sieben Bots oder online mit bis zu acht Personen.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#071632">
   <link rel="canonical" href="https://abannews.com/coast-rush.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=grip9">
-  <link rel="stylesheet" href="/css/coast-rush.css?v=grip9">
+  <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=chaos10">
+  <link rel="stylesheet" href="/css/coast-rush.css?v=chaos10">
 </head>
 <body>
 <canvas id="view">Für das Rennen braucht dein Browser Canvas.</canvas>
@@ -28,6 +28,7 @@
   <header id="phoneBanner">
     <div class="phoneBar">
       <button type="button" id="quickPilot" aria-label="Fahrerprofil"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m2 16 1-6a9 9 0 0 1 18 3v6H7l-5-3Z"/><path d="M4 9h11l-4 6H3m12 1h3"/></svg><span id="phoneName">Fahrer</span><b id="grade">LV 1</b></button>
+      <button type="button" id="chaosSwitch" aria-pressed="true" aria-label="Chaosmodus"><canvas id="quacker" width="144" height="144" aria-hidden="true"></canvas><span>Chaos</span><i aria-hidden="true"></i></button>
       <button type="button" id="phoneFull" aria-label="Vollbild" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
     </div>
     <h1>COAST <em>RUSH</em> <span>4</span></h1>
@@ -120,6 +121,8 @@
         <select id="recordType" aria-label="Feld der Rangliste">
           <option value="solo">Solo</option>
           <option value="online">Online</option>
+          <option value="solo-chaos">Solo · Chaos</option>
+          <option value="online-chaos">Online · Chaos</option>
         </select>
       </div>
       <div id="recordList" aria-live="polite"></div>
@@ -181,6 +184,9 @@
     </details>
     <details>
       <summary>Tricks und Streckentipps</summary>
+      <p><b>Chaos</b> · Die Rennente jagt die Spitze. Sie klaut ein Extra und bremst dich, vertauscht kurz links und rechts oder lässt dein Auto hüpfen. Beim Hüpfen kannst du mit Drift tricksen. Auf der Schanze, im Flug und im Looping entkommst du den Flummireifen. Die Ente merkt sich beim Quaken, wer vorn und wer hinten liegt.</p>
+      <p>Letzter Platz? Du bekommst Hyper-Turbo und Magnet. Hast du die Ente am Hals, zünde vor dem Treffer Schild oder Phantom. Dann kassierst du den Bonus selbst. Hinten im Feld gibt es an den Kristallen öfter ein zweites Extra.</p>
+      <p>Tippe oben auf Chaos, um auf Klassik umzuschalten. Im Raum entscheidet der Gastgeber. Chaos hat eigene Ranglisten. Deine Vergleichsfahrt bleibt für Klassik und Zeitfahren reserviert.</p>
     <p id="skyInfo">Flieg durch die Goldringe. Für den Turbo oben im Looping kurz „Drift“ antippen.</p>
 
       <p><b>Hol dir die Ente!</b> Löse einen Drift-Turbo aus, lande einen Trick, triff ein Turbofeld oder überhole knapp. Drei Treffer mit höchstens acht Sekunden Abstand bringen dir 2,4 Sekunden Quak-Turbo mit Regenbogenspur. Auch im Zeitfahren kannst du die Serie schaffen.</p>
@@ -383,6 +389,6 @@
   <input type="range" id="motorLevel" min="0" max="100" value="73">
   <div class="deckFoot"><span id="radioStatus" role="status"></span><button type="button" id="muteDeck">Ton ausschalten</button></div>
 </section>
-<script src="/js/coast-rush.js?v=grip9"></script>
+<script src="/js/coast-rush.js?v=chaos10"></script>
 </body>
 </html>

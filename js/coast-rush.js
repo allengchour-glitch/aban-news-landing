@@ -558,7 +558,140 @@
     if (!c.magnet && abs(c.x - slotsAt[lane]) > 2.3) return;
     pickUp(c, prize(n, lane));
     if (c.magnet) pickUp(c, prize(n, (lane + 1) % 3));
+    // Im hinteren Feld legt die Ente einen zweiten Kristall dazu.
+    if (S.chaos && !c.reserve && n % 2 === 0) {
+      let ahead = 0;
+      for (const rival of S.c) if (rival.d > c.d) ahead++;
+      if (ahead * 2 >= S.c.length) pickUp(c, c.e === 4 ? 1 : 4);
+    }
   }
+  // Nur der Gastgeber zieht die Streiche und legt die beiden Ziele fest.
+  // Zeitpunkt und Ergebnis reisen mit dem Rennen, auch bei einer Pause.
+  const pranks = ['', 'KLAUENTE', 'LENKCHAOS', 'FLUMMIREIFEN'];
+  const prankSeconds = [0, 1.25, 1.85, 2.72];
+  function chaosRace() {
+    return {
+      round: 0,
+      kind: 0,
+      previous: 0,
+      victim: -1,
+      thief: -1,
+      at: 0,
+      next: 3,
+      outcome: 0,
+      jumps: 0,
+      stolen: 0,
+    };
+  }
+  function validChaos(z, size) {
+    if (z == null) return true;
+    if (
+      size < 2 ||
+      !integer(z.round, 160) ||
+      !integer(z.kind, 3) ||
+      !integer(z.previous, 3) ||
+      !integer(z.outcome, 4) ||
+      !integer(z.stolen, 7) ||
+      !integer(z.jumps, 3) ||
+      ![z.at, z.next].every((n) => Number.isFinite(n) && n >= 0 && n < 1850)
+    )
+      return false;
+    if (!z.round) return z.kind === 0 && z.victim === -1 && z.thief === -1 && !z.outcome && !z.jumps;
+    return (
+      z.kind > 0 &&
+      integer(z.victim, size - 1) &&
+      integer(z.thief, size - 1) &&
+      z.victim !== z.thief &&
+      z.at >= 2 &&
+      z.next >= z.at + 10
+    );
+  }
+  const racing = (c) => !c.w && !c.ringOut && !c.recover;
+  function wrongWay(c) {
+    const z = S.chaos;
+    return z?.kind === 2 && z.victim === c.i && z.outcome === 1 && S.t < z.at + prankSeconds[2] && racing(c);
+  }
+  // Im Flug und auf der Anfahrt zur Schanze bleiben die Räder ruhig.
+  function canBounce(d, v) {
+    if (!sky) return true;
+    const section = partAt(d);
+    return section + 0.84 * v < 185 || section >= (hasLoop(d) ? 735 : 375);
+  }
+  function chaosStep() {
+    const z = S.chaos;
+    if (!z) return;
+    if (S.t + 1e-7 >= z.next) {
+      const group = order().filter(racing);
+      if (group.length < 2) {
+        z.next += 1;
+        return;
+      }
+      z.victim = group[0].i;
+      z.thief = group[group.length - 1].i;
+      // Pro Dreiergruppe kommt jeder Streich einmal vor. Auch an der
+      // Grenze zweier Gruppen gibt es keine direkte Wiederholung.
+      const choices = [1, 2, 3].filter((k) => k !== z.kind && (z.round % 3 !== 2 || k !== z.previous));
+      const front = group[0];
+      // Wo möglich einen anderen Streich für Schanze und Looping ziehen.
+      if (choices.length > 1 && choices.includes(3) && !canBounce(front.d + front.v * 2, front.v))
+        choices.pop();
+      z.previous = z.kind;
+      z.kind = choices[floor(Math.random() * choices.length)];
+      z.round++;
+      z.at = S.t + 2;
+      z.next = z.at + 14 + floor(Math.random() * 5);
+      z.jumps = z.outcome = z.stolen = 0;
+    }
+    const age = S.t - z.at;
+    if (!z.round || age < -1e-7 || age > 3) return;
+    const first = S.c[z.victim],
+      last = S.c[z.thief];
+    if (!z.outcome) {
+      if (!racing(first) || !racing(last)) {
+        z.outcome = 3;
+        return;
+      }
+      // Schild oder Phantom dreht den Spieß um. Dann bekommt die Spitze den Schub.
+      const block = first.h || first.phase;
+      z.outcome = block ? 2 : 1;
+      const lucky = block ? first : last;
+      lucky.comet = lucky.hyper = 2.25;
+      lucky.z = 0;
+      lucky.magnet = max(lucky.magnet, 5);
+      if (block) return;
+      if (z.kind === 1) {
+        // Ist die Tasche voll, wird das geklaute Extra sofort gezündet.
+        if (first.e) {
+          const item = first.e;
+          z.stolen = item;
+          first.e = first.reserve;
+          first.reserve = 0;
+          if (last.reserve) {
+            const held = last.e,
+              spare = last.reserve;
+            last.e = item;
+            activate(last);
+            last.e = held;
+            last.reserve = spare;
+          } else pickUp(last, item);
+        }
+        first.b = first.comet = first.hyper = first.surge = first.duck = 0;
+        slow(first);
+      }
+    }
+    // Kein zweiter Absprung mitten in einem Flug oder im Looping.
+    if (z.kind !== 3 || z.outcome !== 1 || z.jumps === 3 || age + 1e-7 < z.jumps * 0.94) return;
+    if (!racing(first) || first.j || first.f || first.phase || first.h || !canBounce(first.d, first.v)) {
+      // Schon in der Luft? Diesmal hat die Ente das Nachsehen.
+      if (!z.jumps) z.outcome = 4;
+      else z.jumps = 3;
+      return;
+    }
+    z.jumps++;
+    first.flight = first.r = first.slide = first.hop = first.dash = 0;
+    first.j = 0.84;
+  }
+
   function protectedKart(c) {
     return c.h || c.j || c.phase || c.grace || c.ringOut;
   }
@@ -756,7 +889,7 @@
             (!i || p[0] > r[i - 1][0]) &&
             abs(p[1]) <= roadEdge * 100 &&
             p[2] >= 0 &&
-            p[2] <= (sky ? 1640 : 840),
+            p[2] <= (sky ? 2400 : 840),
         )
       )
         personal = r;
@@ -836,8 +969,9 @@
   // Ein / Aus bewegt die Lenkung mit definierter Geschwindigkeit. Die
   // Stellung des Sticks ist bereits proportional, auch beim Gegenlenken.
   function steeringAngle(c, k, dt, axis, setting) {
-    const sign = direction(k);
-    if (!sign) return axis;
+    const flip = wrongWay(c) ? -1 : 1;
+    const sign = direction(k) * flip;
+    if (!sign) return axis * flip;
     if (setting === 2) return sign * min(1, max(0.4, c.axis * sign) + dt * 7.2);
     const fine = setting === 1,
       high = ease((c.v - 30) / 50);
@@ -1602,7 +1736,7 @@
     if (c.w) return;
     const parts = !peer && !c.i && !ai && !bench ? activeParts : zeroParts;
     const { i, d, x, v } = c,
-      turn = ai ? direction(k) : steeringAngle(c, k, dt, axis, setting),
+      turn = ai ? direction(k) * (wrongWay(c) ? -1 : 1) : steeringAngle(c, k, dt, axis, setting),
       tap = k & ~c.k;
     c.k = k;
     c.axis = turn;
@@ -1624,7 +1758,7 @@
     // Der Host prüft das Tempo, die Abklingzeit und die Fahrbahngrenzen.
     const dodge = tap & 192;
     if (!S.sport && (dodge === 64 || dodge === 128) && !c.cool && !c.j && !c.z && v >= 12.5) {
-      const dir = dodge === 64 ? -1 : 1;
+      const dir = (dodge === 64 ? -1 : 1) * (wrongWay(c) ? -1 : 1);
       if (x * dir < roadEdge - 0.4 && (!c.path || c.path === dir || abs(x) > divider(d) + 0.4)) {
         c.dir = dir;
         if (canSurf(c)) {
@@ -1811,6 +1945,7 @@
     }
     edge = 0;
     resolveExtras(dt);
+    chaosStep();
     for (const a of S.c)
       for (const b of S.c) {
         if (
@@ -11581,6 +11716,323 @@ void main() {
 
   // Alle Instrumente verwenden CSS-Pixel. So bleiben Schrift und Symbole
   // unabhängig von der automatischen Auflösung der 3D-Szene gut lesbar.
+  function duckMascot(ctx, x, y, size, t, mood) {
+    if (!(size > 0)) return;
+    const panic = mood === 'panic',
+      joy = mood === 'joy',
+      fine = size >= 76;
+    const ink = '#15223b',
+      snow = '#fffdf3',
+      syrup = '#9f3d21';
+    const beat = t * (panic ? 21 : joy ? 11 : 6.4),
+      wave = Math.sin(beat);
+    const flap = Math.sin(beat + 0.55),
+      nod = Math.sin(beat * 0.5);
+    const cache = duckMascot.paths || (duckMascot.paths = new Map());
+    function path(d, fill, stroke = ink, width = 4.8) {
+      let p = cache.get(d);
+      if (!p) {
+        p = new Path2D(d);
+        cache.set(d, p);
+      }
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill(p);
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width;
+        ctx.stroke(p);
+      }
+      return p;
+    }
+    function oval(a, b, rx, ry, fill, angle = 0) {
+      ctx.beginPath();
+      ctx.ellipse(a, b, rx, ry, angle, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    function shade(a, b, c, d, e) {
+      const g = ctx.createLinearGradient(0, a, 0, b);
+      g.addColorStop(0, c);
+      g.addColorStop(0.59, d);
+      g.addColorStop(1, e);
+      return g;
+    }
+    function pivot(a, b, r, sx = 1, sy = sx) {
+      ctx.save();
+      ctx.translate(a, b);
+      ctx.rotate(r);
+      ctx.scale(sx, sy);
+    }
+    function wing(side) {
+      pivot(side > 0 ? 141 : 59, 161, side * (flap * (panic ? 0.32 : 0.14) - (joy ? 0.27 : 0)), side, 1);
+      path(
+        'M-8 -1 Q-6 -9 6 -13 Q23 -19 42 -32 C50 -36 54 -24 42 -14 C57 -17 54 -1 37 5 C48 9 35 23 12 21 Q-10 19 -8 -1Z',
+        shade(-28, 20, '#fff985', '#ffcb19', '#ed8320'),
+      );
+      path('M-2 12 Q14 21 38 7 Q19 24 5 16Z', '#fe9916', null);
+      path('M42 -14 L30 -6 M37 5 L25 9', null, syrup, 3);
+      if (fine) path('M14 -12 L39 -26', null, '#fffbb4', 3.5);
+      ctx.restore();
+    }
+    function lens(a, b, far) {
+      pivot(a, b, far ? 0.1 : -0.1, far ? 0.86 : 1, far ? 0.91 : 1);
+      path(
+        'M-34 -10 Q-34 -30 -1 -31 Q33 -32 34 -11 C35 12 23 29 0 29 Q-35 28 -34 -10Z',
+        shade(-30, 29, '#94fff4', '#15d4d7', '#087797'),
+      );
+      const glass = path(
+        'M-26 -9 Q-26 -23 0 -23 Q26 -24 26 -9 C26 11 16 21 0 21 Q-26 21 -26 -9Z',
+        shade(-22, 21, '#a6e6fe', '#ffffff', '#d8fbff'),
+        ink,
+        3.8,
+      );
+      ctx.save();
+      ctx.clip(glass);
+      const blink = Math.pow(Math.max(0, Math.cos(2.23 * t + 2.5)), 130);
+      if (joy || blink > 0.55) {
+        path(joy ? 'M-14 8 Q0 -16 15 7' : 'M-16 3 Q2 10 15 4', null, ink, 7);
+      } else {
+        const dx = panic ? 5 * nod : (far ? 5 : 8) + 2 * nod;
+        const dy = panic ? -1 : 4;
+        const r = panic ? 8.8 : 12.5;
+        oval(dx, dy, r, r * 1.18, ink);
+        if (fine) oval(dx, dy + r * 0.71, r * 0.58, r * 0.24, '#247394', -0.15);
+        oval(dx - 3, dy - 5, 4, 4, 'white');
+        if (fine) oval(dx + 4, dy + 2, 1.8, 1.8, '#ccffff');
+        if (!panic && !far) {
+          path('M-28 -26 H28 V3 Q-3 -4 -28 -14Z', '#ffce24', ink, 5);
+        }
+      }
+      if (fine) path('M-25 2 L-13 -17 M-20 7 L-16 1', null, '#ffffff91', 3.5);
+      ctx.restore();
+      path('M-26 -19 Q-17 -28 4 -27', null, '#eeffff', 3.1);
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size / 200, size / 200);
+    ctx.translate(-100, -112);
+    ctx.lineJoin = ctx.lineCap = 'round';
+    oval(101, 211, 58 - wave * 3, 8, '#0a142d40');
+    ctx.translate(0, -2 + wave * (joy ? 3.6 : 2.1));
+    wing(1);
+    // Schwimmfüße und Bauch
+    for (const side of [-1, 1]) {
+      pivot(101 + side * 30, 191, side * (0.17 + 0.21 * wave * side), side, 1);
+      path(
+        'M-16 9 Q-19 -8 1 -10 Q16 -12 25 -3 Q36 5 23 8 Q26 18 12 16 Q2 24 -16 9Z',
+        shade(-5, 18, '#ffb419', '#ff7420', '#db4521'),
+      );
+      ctx.restore();
+    }
+    path(
+      'M52 147 Q95 110 140 138 C168 172 145 206 102 206 C58 206 43 181 52 147Z',
+      shade(147, 206, '#d75c13', '#ffbd0b', '#ff9f10'),
+    );
+    oval(108, 182, 33, 19, '#fff18b');
+    // Rennschal
+    path('M52 134 Q97 153 147 133 Q158 145 145 156 Q110 174 55 155 Q43 148 52 134Z', '#da2040');
+    path('M55 146 Q92 166 135 155', null, '#ff6750', 4);
+    wing(-1);
+    pivot(100, 108, panic ? 0.06 * wave : joy ? 0.075 * nod : -0.055 + 0.029 * nod);
+    ctx.translate(-100, -108);
+    // Kopf mit windzerzaustem Schopf
+    path(
+      'M30 93 Q29 64 56 50 Q45 44 42 34 Q61 33 71 41 Q76 39 82 39 C133 26 173 56 173 97 C189 129 153 153 107 153 C57 156 14 130 30 93Z',
+      shade(32, 151, '#fff785', '#ffdb16', '#ff9713'),
+    );
+    path('M39 117 Q54 133 80 131 Q90 142 123 146 Q66 153 39 117Z', '#ffbf14', null);
+    if (fine) path('M119 44 Q145 49 154 66', null, '#fffcb2', 6);
+    oval(58, 124, 13, 7, '#ff893e', 0.12);
+    oval(162, 116, 10, 6, '#ff893e', -0.25);
+    if (fine) path('M51 125 L54 121 M59 126 L62 122', null, '#ffcb65', 3);
+    // Pilotenbrille
+    path('M30 75 L53 74 L51 97 L28 94Z', '#184668');
+    path('M31 83 L45 84', null, '#40deeb', 5);
+    path('M98 77 Q110 70 122 76 L120 93 Q110 87 99 94Z', '#22d2cd');
+    lens(139, 89, true);
+    lens(74, 90, false);
+    if (panic) {
+      path('M55 56 Q67 58 79 51 M128 51 Q140 58 150 57', null, ink, 5.7);
+      path('M177 51 C180 61 193 66 188 76 C185 85 170 82 171 72 Q171 65 177 51Z', '#43edff', ink, 3.8);
+      oval(181, 72, 2.6, 4, snow, -0.45);
+    } else if (!joy) {
+      path('M58 55 Q70 51 88 58 M122 56 Q133 47 148 55', null, ink, 5.2);
+    }
+    // Beweglicher Unterschnabel
+    pivot(117, 126, 0, panic ? 0.77 : 1, (panic ? 1.18 : joy ? 1.08 : 0.69) + 0.13 * wave);
+    path(panic ? 'M-34 1 C-33 45 31 45 34 1Z' : 'M-39 -4 Q-22 35 3 34 Q29 33 38 -6Z', '#ff7d19');
+    const mouth = path(
+      panic ? 'M-27 1 C-28 36 27 36 27 1Z' : 'M-36 -5 Q-20 26 2 26 Q27 25 34 -4Z',
+      '#591831',
+      syrup,
+      3,
+    );
+    ctx.save();
+    ctx.clip(mouth);
+    path('M-24 25 Q-13 10 -2 15 Q7 11 18 24 L15 29 H-20Z', '#ff6077', null);
+    ctx.restore();
+    ctx.restore();
+    path(
+      panic
+        ? 'M86 124 C98 116 98 104 117 104 C134 104 137 119 150 121 C160 123 155 134 143 132 Q119 119 95 133 C85 138 80 129 86 124Z'
+        : 'M76 121 C95 121 101 103 117 104 C134 104 133 116 155 117 C169 117 163 129 149 131 Q110 140 81 127 Q73 124 76 121Z',
+      shade(104, 133, '#ffdf4e', '#ff9913', '#ff7218'),
+      ink,
+      4.3,
+    );
+    if (!panic) path('M70 126 Q72 119 80 119', null, ink, 4.3);
+    oval(107, 117, 3.8, 2.2, syrup, -0.46);
+    oval(129, 115, 3.6, 2.2, syrup, 0.46);
+    if (fine && !panic) path('M90 124 Q111 131 138 125', null, '#ffca48', 3);
+    // Schiefe Krone
+    pivot(86, 35, -0.25 + 0.06 * flap);
+    path(
+      'M-21 12 L-28 -13 L-11 -5 L0 -20 L11 -5 L28 -13 L21 12 Q1 19 -21 12Z',
+      shade(-20, 15, '#fffeb2', '#ffda26', '#ff8d00'),
+      ink,
+      4.5,
+    );
+    path('M-22 8 Q0 13 22 8', null, syrup, 2.4);
+    path('M0 -11 L7 -2 L0 6 L-7 -2Z', '#ff3d56', syrup, 2.5);
+    if (fine) oval(-1, -4, 2, 2, snow);
+    for (const i of [-1, 0, 1]) {
+      const a = 28 * i,
+        b = i ? -13 : -20;
+      oval(a, b, 5, 5, ink);
+      oval(a, b, 2.9, 2.9, '#ffed65');
+    }
+    ctx.restore();
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function paintDuck(t) {
+    const canvas = $('quacker');
+    if (!canvas.offsetWidth) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 144, 144);
+    duckMascot(ctx, 72, 73, 133, effects && chaosEnabled ? t : 0, chaosEnabled ? 'smug' : 'panic');
+  }
+  const botNames = ['Kai', 'Juno', 'Rio', 'Sora', 'Nova', 'Taro', 'Mika', 'Lio'];
+  function chaosHUD(c, x, y, span, wide, stuntCue, block, word) {
+    const z = S.chaos;
+    if (!z?.round) return false;
+    const age = S.t - z.at;
+    const incoming = !z.outcome,
+      leader = c.i === z.victim,
+      lucky = c.i === z.thief,
+      blocked = z.outcome === 2,
+      escaped = z.outcome === 4;
+    const seconds = blocked || lucky ? 2.25 : leader ? prankSeconds[z.kind] : 1.65;
+    if (age >= seconds || z.outcome === 3 || (stuntCue && !(leader || lucky))) return false;
+    const other = S.drivers?.[z.victim] || botNames[z.victim];
+    const color = incoming ? '#ffe04d' : blocked ? '#78ffed' : leader ? '#ff87c5' : '#ffde4c';
+    const title = incoming
+      ? leader
+        ? 'ENTE IM ANFLUG!'
+        : lucky
+          ? 'LETZTER? JACKPOT!'
+          : pranks[z.kind] + '!'
+      : blocked
+        ? leader
+          ? 'GEKONTERT!'
+          : 'ABGEBLOCKT!'
+        : lucky
+          ? 'GESCHENKT!'
+          : escaped
+            ? 'ENTWISCHT!'
+            : pranks[z.kind] + '!';
+    let detail;
+    if (incoming)
+      detail = leader ? firstAdvice(c, z.kind) : lucky ? 'Gleich gibt’s Hyper-Turbo' : 'Sie jagt ' + other;
+    else if (blocked) detail = leader ? 'Du kassierst den Turbo!' : other + ' behält die Krone';
+    else if (lucky) detail = z.stolen ? 'Hyper + ' + extras[z.stolen] + ' geklaut!' : 'Hyper-Turbo + Magnet';
+    else if (escaped) detail = leader ? 'Die Ente geht leer aus!' : other + ' ist davongeflogen';
+    else if (leader)
+      detail = [
+        '',
+        z.stolen ? extras[z.stolen] + ' weg. Quak!' : 'Ausgebremst. Quak!',
+        'Links ist rechts!',
+        'Drift für einen Trick!',
+      ][z.kind];
+    else detail = other + ['', ' wurde ausgebremst', ' lenkt verkehrt', ' hüpft davon'][z.kind];
+    const time = effects ? S.t : 0;
+    const zoom = effects ? 1 + 0.15 * exp(-max(0, age + 2) * 8) * sin(21 * (age + 2)) : 1;
+    const width = min(238, wide ? span - 238 : span - 12),
+      left = -width * 0.5;
+    const size = min(innerHeight < 460 && !wide ? 42 : 54, width * 0.24);
+    const center = left + size + 3;
+    const area = width - size - 14;
+    const ratio = clip(incoming ? -age * 0.5 : 1 - age / seconds, 0, 1);
+    // Bei Schanzen und Loopings bleibt die Leiste für das Trickfenster frei.
+    g.save();
+    g.translate(x, y);
+    g.scale(zoom, zoom);
+    block(left + 11, -20, width - 9, 41, '#071636f5', 7);
+    block(left + 11, -20, 9, 41, color, 7);
+    block(-left - 8, -20, 10, 41, '#ff418b', 7);
+    if (!stuntCue) {
+      rect('#405375', center, 14, area, 3);
+      rect(color, center, 14, area * ratio, 3);
+    }
+    word(title, center + area * 0.5, stuntCue ? 0 : -3, 16, color, area);
+    if (!stuntCue) word(detail, center + area * 0.5, 10, 11, '#f5ffff', area);
+    const dx = left + size * 0.48;
+    if (effects) {
+      for (let i = 0; i < 8; i++) {
+        const a = time * 1.6 + i * PI * 0.25,
+          r = size * (0.5 + 0.05 * sin(time * 11 + i));
+        const tx = dx + cos(a) * r,
+          ty = sin(a) * r;
+        const b = 2.9 + 1.4 * sin(time * 8 + i);
+        poly(
+          color,
+          tx - b,
+          ty,
+          tx - 0.7,
+          ty - 1,
+          tx,
+          ty - b * 1.5,
+          tx + 0.7,
+          ty - 1,
+          tx + b,
+          ty,
+          tx + 0.7,
+          ty + 1,
+          tx,
+          ty + b * 1.5,
+          tx - 0.7,
+          ty + 1,
+        );
+      }
+    }
+    duckMascot(
+      g,
+      dx,
+      sin(9 * time) * 1.4,
+      size,
+      time,
+      blocked || escaped ? 'panic' : incoming ? 'smug' : 'joy',
+    );
+    g.restore();
+    return true;
+  }
+  function firstAdvice(c, kind) {
+    if (c.h || c.phase) return 'Schutz aktiv!';
+    if (c.e === 2 || c.e === 6) return extras[c.e] + ' zünden!';
+    if (c.reserve === 2 || c.reserve === 6) return 'Tausch zu ' + extras[c.reserve] + '!';
+    return [
+      '',
+      c.e ? 'Extra schnell zünden!' : 'Festhalten!',
+      'Gleich ist links rechts!',
+      'Vorsicht, Flummireifen!',
+    ][kind];
+  }
+
   function mobileHUD(c, t, pos, cars, d, section, spatial) {
     const w = innerWidth,
       h = innerHeight;
@@ -11871,7 +12323,14 @@ void main() {
       if (!cue && c.last && S.t - c.split < 4) cue = 'ABSCHNITT · ' + c.last.toFixed(2) + ' s';
     }
     const y = wide ? top + 59 + (h > 340 ? 10 : 0) : min(h * 0.317, max(below, sideY, line + 18) + 19);
-    if (cue) {
+    const prankY = wide ? top + 78 : max(y, min(innerHeight * 0.36, max(below, sideY) + 28));
+    const prank =
+      !S.pause &&
+      !c.w &&
+      !timer &&
+      !c.shove &&
+      chaosHUD(c, alertX, prankY, span, wide, loop || launch, block, word);
+    if (cue && !prank) {
       if (!duel && !S.pause && S.t < 0.75 && !crashTrial) {
         label(cue, alertX, y + 13, 36, gold);
       } else {
@@ -11888,12 +12347,13 @@ void main() {
       }
     }
     if (!timer && !S.pause && (launch || loop)) {
-      const left = alertX - 68;
+      const baseY = prank ? prankY : y;
+      const left = alertX - 68 + (prank ? 18 : 0);
       const f = launch ? 1 - jumpFraction(c) : clip((loopAt(d) - 90) / 180 + 0.5, 0, 1);
       const amount = launch ? 0.175 : apexWindow / 180;
-      rect('#546e87', left, y + 7, 136, 5);
-      rect(mint, left + 136 * (0.5 - amount), y + 7, 272 * amount, 5);
-      rect(white, left + 132 * f, y + 5, 4, 9);
+      rect('#546e87', left, baseY + 7, 136, 5);
+      rect(mint, left + 136 * (0.5 - amount), baseY + 7, 272 * amount, 5);
+      rect(white, left + 132 * f, baseY + 5, 4, 9);
     }
     if (S.t < 0 && !S.pause) {
       const n = Math.ceil(-S.t);
@@ -11992,7 +12452,10 @@ void main() {
     put('phoneName', driverName.value.trim() || 'Fahrer');
     put('raceClass', $('handling').value === 'sport' ? 'Sport' : 'Kart');
     const route = $('mode').selectedOptions[0].textContent;
-    put('onlineTrack', route + '  ·  ' + $('raceClass').textContent + '   ›');
+    put(
+      'onlineTrack',
+      route + '  ·  ' + $('raceClass').textContent + (chaosEnabled ? ' · Chaos' : '') + '   ›',
+    );
     const energy = $('pcEnergy');
     energy.replaceChildren(icon(starter), document.createTextNode(extras[starter]));
     energy.style.color = tones[starter];
@@ -12072,6 +12535,18 @@ void main() {
     awake();
   }
   function setupPhone() {
+    const toggle = $('chaosSwitch');
+    function showRules() {
+      toggle.setAttribute('aria-pressed', String(chaosEnabled));
+      toggle.querySelector('span').textContent = chaosEnabled ? 'Chaos' : 'Klassik';
+      phoneStatus();
+    }
+    showRules();
+    toggle.onclick = () => {
+      chaosEnabled = !chaosEnabled;
+      writeLocal(chaosKey, chaosEnabled ? 'chaos' : 'classic');
+      showRules();
+    };
     for (const btn of $('phoneDock').children) btn.onclick = () => phonePage(btn.dataset.page);
     $('phoneBack').onclick = $('powerDone').onclick = $('onlineTrack').onclick = () => phonePage('race');
     $('quickPilot').onclick = () => {
@@ -13490,12 +13965,13 @@ void main() {
   function validTimes(value) {
     return (
       Array.isArray(value) &&
-      value.length <= 240 &&
+      value.length <= 480 &&
       value.every(
         (r) =>
           r &&
           validPilot(r.name) &&
           integer(r.a, 5) &&
+          (r.chaos === undefined || typeof r.chaos === 'boolean') &&
           typeof r.sport === 'boolean' &&
           typeof r.online === 'boolean' &&
           integer(r.time, 1801000) &&
@@ -13511,12 +13987,13 @@ void main() {
     const data = readLocal(boardKey);
     return validTimes(data) ? data : [];
   }
-  const category = (r) => r.a * 4 + Number(r.online) * 2 + Number(r.sport);
+  const category = (r) => r.a * 8 + (r.chaos ? 4 : 0) + Number(r.online) * 2 + Number(r.sport);
+  const recordClass = (r) => (r.online ? 'online' : 'solo') + (r.chaos ? '-chaos' : '');
   let lastRaceType = 'solo';
   function saveTimes() {
     if (!S.done || !S.drivers || bench) return;
     const online = !!peer;
-    lastRaceType = online ? 'online' : 'solo';
+    lastRaceType = recordClass({ online, chaos: S.chaos });
     const key = category({ ...S, online });
     const stored = raceTimes(),
       same = stored.filter((r) => category(r) === key);
@@ -13526,6 +14003,7 @@ void main() {
       const row = {
         name,
         online,
+        chaos: !!S.chaos,
         sport: S.sport,
         a: S.a,
         time: Math.round(c.w * 1000),
@@ -13567,7 +14045,7 @@ void main() {
       (r) =>
         r.a === +$('recordTrack').value &&
         r.sport === ($('recordStyle').value === 'sport') &&
-        r.online === ($('recordType').value === 'online'),
+        recordClass(r) === $('recordType').value,
     );
     rows
       .sort((a, b) => a.time - b.time)
@@ -13610,6 +14088,7 @@ void main() {
     S.drivers = nameGrid(size);
     S.paints = eight((i) => (i ? slots[i]?.paint || 0 : career.paint));
     S.cap = Number(onlineBots.value);
+    S.chaos = chaosEnabled && size > 1 ? chaosRace() : null;
     usePaint();
   }
   function scoreRoom() {
@@ -13735,6 +14214,7 @@ void main() {
       result.textContent = winner.w ? formatTime(winner.w) : 'Zeitlimit erreicht';
       if (winner.knockouts) result.textContent += ' · ' + winner.knockouts + '× rausgerammt';
       if (S.c[me].quacks) result.textContent += ' · ' + S.c[me].quacks + '× Quak-Turbo';
+      if (S.chaos?.round) result.textContent += ' · ' + S.chaos.round + '× Entenalarm';
       podium.replaceChildren(title, result);
     }
     for (const [j, c] of rank.entries()) {
@@ -13744,7 +14224,7 @@ void main() {
       row.textContent = trial
         ? (S.drivers?.[0] || pilot()) + ' · ' + names[S.a] + (cup ? ' · Rennen ' + (S.a + 1) + '/3' : '')
         : (S.done ? j + 1 + '.  ' : '') +
-          (S.drivers?.[i] || ['Kai', 'Juno', 'Rio', 'Sora', 'Nova', 'Taro', 'Mika', 'Lio'][i]) +
+          (S.drivers?.[i] || botNames[i]) +
           ' · ' +
           (i === me ? 'Du' : online[i] ? 'Online' : 'Bot') +
           (S.done ? ' · ' + (c.w ? c.w.toFixed(3) + ' s' : 'DNF') + (cup ? ' · ' + S.p[i] + ' P' : '') : '');
@@ -13753,6 +14233,7 @@ void main() {
     say(
       (final ? 'Pokalstand' : names[S.a]) +
         (S.sport ? ' · Sport' : '') +
+        (S.chaos ? ' · Chaos' : '') +
         ' · ' +
         (solo
           ? trial
@@ -13765,7 +14246,7 @@ void main() {
     if (!list) broadcast(online);
     if (!storageOK && lastPrize) $('reward').textContent += '\nSpeicher gesperrt · In der Garage sichern.';
     if (S.done && !peer && report) $('msg').textContent += ' · ' + report;
-    if (S.done && S.c[me].w)
+    if (!S.chaos && S.done && S.c[me].w)
       try {
         const key = (peer ? 'coast4-online-' : 'coast4-solo-') + (S.sport ? 'sport-' : '') + S.a,
           v = min(S.c[me].w, Number(localStorage.getItem(key)) || Infinity);
@@ -13835,12 +14316,14 @@ void main() {
     if (peer) raceGrid();
     else {
       const size = S.done ? S.c.length : 1 + Number(bots.value);
+      const chaos = S.done ? !!S.chaos : chaosEnabled;
       if (S.done && S.m === 1 && S.a < 2) {
         const sport = S.sport;
         fresh(S.a + 1, S.p.slice(), size);
         S.sport = sport;
       } else fresh(undefined, undefined, size);
       S.drivers = nameGrid(size);
+      S.chaos = chaos && size > 1 ? chaosRace() : null;
     }
     for (let m of slots)
       if (m) {
@@ -13852,7 +14335,7 @@ void main() {
       S.paints = eight((i) => (i ? slots[i]?.paint || 0 : career.paint));
       usePaint();
     }
-    beginRecord(!peer && $('ghost').checked);
+    beginRecord(!S.chaos && !peer && $('ghost').checked);
     screen(true);
     broadcast();
   }
@@ -13871,6 +14354,7 @@ void main() {
     const q = decode(v.s);
     if (
       !q ||
+      !validChaos(q.chaos, count) ||
       typeof q.sport !== 'boolean' ||
       !Number.isFinite(q.t) ||
       !Number.isInteger(q.id) ||
@@ -14186,7 +14670,7 @@ void main() {
           document.head.append(e);
         });
       if (id !== gen) return;
-      const rid = 'aban-grip-v4-' + room,
+      const rid = 'aban-chaos-v4-' + room,
         opt = { secure: true };
       const p = (peer = host ? new Peer(rid, opt) : new Peer(opt));
       p.on('error', (e) => {
@@ -15372,6 +15856,11 @@ void main() {
       [0, 740, 1110, 0.14, 0.038],
       [0.075, 1110, 1480, 0.19, 0.025],
     ],
+    swindle: [
+      [0, 1150, 230, 0.24, 0.043, 'triangle'],
+      [0.12, 570, 95, 0.2, 0.026, 'sawtooth'],
+      [0.26, 240, 650, 0.13, 0.034, 'triangle'],
+    ],
     quack: [
       [0, 390, 710, 0.051, 0.051, 'sawtooth'],
       [0.032, 705, 327, 0.164, 0.05, 'triangle'],
@@ -15462,7 +15951,9 @@ void main() {
       } else {
         let cue;
         if (c.impact && c.hitSeq !== d.hitSeq) crashAudio(c);
-        if (c.quacks > d.quacks) cue = 'quack';
+        if ((S.chaos && d.alarm !== S.chaos.round) || c.quacks > d.quacks) cue = 'quack';
+        else if (S.chaos?.outcome && !d.prank)
+          cue = S.chaos.outcome === 2 ? 'perfect' : S.chaos.kind === 3 ? 'lift' : 'swindle';
         else if (sky && c.apex > d.apex) cue = 'loopBell';
         else if (sky && c.rings > d.rings) cue = 'skyRing';
         else if (sky && c.j > 1.25 && c.j > d.jump + 0.3) cue = 'skiRush';
@@ -15490,6 +15981,8 @@ void main() {
     d.jump = c.j;
     d.hitSeq = c.hitSeq;
     d.quacks = c.quacks;
+    d.alarm = S.chaos?.round;
+    d.prank = S.chaos?.outcome;
     d.rings = c.rings;
     d.apex = c.apex;
     d.chain = c.chain;
@@ -15724,6 +16217,8 @@ void main() {
     };
   }
   let storageOK = true;
+  const chaosKey = 'coast4-rules';
+  let chaosEnabled = readLocal(chaosKey) !== 'classic';
   function readLocal(key) {
     try {
       return JSON.parse(localStorage.getItem(key));
@@ -15996,7 +16491,7 @@ void main() {
           row[0] <= 1801000 &&
           (!i || row[0] > track[i - 1][0]) &&
           abs(row[1]) <= roadEdge * 100 &&
-          integer(row[2], length === 5400 || length === 9000 ? 1640 : 840),
+          integer(row[2], length === 5400 || length === 9000 ? 2400 : 840),
       )
     );
   }
@@ -16071,6 +16566,8 @@ void main() {
       !Array.isArray(s.c) ||
       s.c.length < 1 ||
       s.c.length > 8 ||
+      !validChaos(s.chaos, s.c.length) ||
+      (s.chaos && value.recording !== null) ||
       !Array.isArray(s.p) ||
       s.p.length !== s.c.length ||
       !s.p.every((p) => integer(p, 45)) ||
@@ -16162,6 +16659,7 @@ void main() {
         id: 0,
         a: s.a,
         sport: s.sport === true,
+        chaos: s.chaos ?? null,
         drivers: validGrid(s.drivers, s.c.length)
           ? [s.drivers[0], ...Array(s.c.length - 1).fill(null)]
           : null,
@@ -16397,6 +16895,7 @@ void main() {
       ((live && !S.pause) || t - paintTime >= (live ? 0.12 : 0.25))
     ) {
       paint();
+      if (!live && !peer && !$('home').hidden) paintDuck(t);
       paintTime = t;
     }
     requestAnimationFrame(frame);
