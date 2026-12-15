@@ -21,3 +21,10 @@ Betreiber 15.12.: «mit codex lernen für sozial post, videos und ads und alles 
 
 ## Betreiber-Entscheid offen (weder Claude noch Codex ändern es ohne sein Wort)
 - ✅ ENTSCHIEDEN 15.12. (Betreiber «ja metricool 7 tage voraus planen»): Fenster ist jetzt «rollend» (`fenster_ende()` in social_vorlauf.py). Früher: **Metricool-Vorlauf rollend (Lehre 1):** `automation/data/vorlauf_regeln.json` endet seit 25.10.; alle 6 Kanäle haben 7 Tage voraus keinen Termin. Ein rollendes 7-Tage-Fenster setzt voraus, dass der Gemini-Jury-Puffer hält (Folgeaufgabe 41/46).
+
+## Kunden holen bis Weihnachten (Betreiber 15.12. abends: «verbessere alles mögliche und hole kunde mit codex»)
+Grund (Verkaufs-Hebel-Recherche wf_7b8715b0, Journal 15.12. 🎁): CJ-Ware kommt ab heute nicht mehr vor dem 24.12. an; rechtzeitig sind nur Ware ab Schweizer Lager (Tag `profil-ch-lager`, Karte «🇨🇭 Ab Schweizer Lager») und die Geschenkkarte (per E-Mail am Wunschtag, `/products/luxestyle-gutschein`). Kasse→Kauf in der CH: 17 von 52.
+6. **Social bis 24.12. nur mit rechtzeitiger Ware:** Reels/Karussells/Pins für Produkte mit `profil-ch-lager` und die Geschenkkarte («kommt per E-Mail am Wunschtag — auch noch am 24.12.»). Keine Lieferdatum-Versprechen für CJ-Ware, kein Countdown, keine erfundene Knappheit. Jeder Post als Zeile in `automation/reels_seed.csv` (dann zieht das Bio-Regal automatisch nach).
+7. **Geschenkkarten-Reel (nur Video, kein Voiceover):** 6–8 s, Hook ab Bild 0 = Karte auf dem Handy mit «Senden am 24.12.», Preise CHF 25/50/100 aus der Produktseite; Link mit UTM (Aufgabe 1).
+8. **Zahlungs-Vertrauen in Captions:** «TWINT · Klarna (Rechnung) · Versand CH ab CHF 4.90, gratis ab CHF 50 nach Rabatt» — nur diese geprüften Fakten.
+Claude baut parallel: Länderfilter in den Trichter-Messgeräten, Diagnose der Kassenabbruch-Mails (Klaviyo, 40 % Fehler), Geschenkkarte immer oben in Anlass-Kollektionen (fertig).
