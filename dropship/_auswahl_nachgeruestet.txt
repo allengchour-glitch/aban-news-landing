@@ -5053,3 +5053,6 @@
 16805645549959	Farbe:4:4	2026-12-15	silicon-gesichtsreinigungsgerat-mit-ultraschal-b48ce4
 16805644632455	Gewicht:2:2	2026-12-15	sunsilk-feuchtigkeitscreme-fur-mischhaut-9b9376
 16805611471239	Modell:8:8	2026-12-15	karomuster-schal-aus-kaschmirimitat-288448
+16805608522119	Farbe:2:2	2026-12-15	seiden-imitat-schal-mit-geometrischem-muster-114752
+16805608423815	Farbe:2:2	2026-12-15	handgefertigter-leder-body-harness-mit-quasten-40eb83
+16805607899527	Farbe:5:5	2026-12-15	kunstkaschmir-schal-fur-damen-65-190-cm-007104

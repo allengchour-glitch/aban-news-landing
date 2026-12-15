@@ -79,3 +79,4 @@ trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung:
 # 15.12. 15:55 UTC: trig_01Fhr9LUoToFCzbSW6HYmAXt | 2027-01-22T08:37:00Z | AHV-Rechnung 556.50 bis 30.01. + ePortal (Betreiber fragen), einmalig, diese Sitzung
 # 15.12. 16:16 UTC: trig_01F1etKZ6f95euZ882fS54LW | 2027-03-01T09:07:00Z | Fortura-Versand CHF 15 ab 01.04.2027: Margen messen, Preisplan, einmalig, diese Sitzung
 # 15.12. 18:40 UTC: trig_01Fhr9LUoToFCzbSW6HYmAXt GELÖSCHT (AHV-Rechnung bezahlt, Betreiber); neu trig_015afDrYBX3mCPNcYzAE2hsA | 2027-01-05T08:47:00Z | UID-Brief + ePortal AK prüfen, einmalig, diese Sitzung
+# 15.12. 23:15 UTC: trig_011ECXMe59RakPNdsz6nxVKK | 2026-12-29T09:20:00Z | Musik-A/B auswerten + Klaviyo XEGbTB Bot-Bounces/Klicks nachmessen
