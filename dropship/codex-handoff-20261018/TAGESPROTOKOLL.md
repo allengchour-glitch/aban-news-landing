@@ -5312,3 +5312,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | CJ-EU und Mindestgewinn | DE-Probe 68540052570503 und ShopifyQL für 17.–30.11. vs. 01.–14.12. geprüft. | CJ-Zugang fehlt. Shopify-Bruttogewinn pro Bestellung CHF 8.79 auf 10.84, Kaufquote 0,35 auf 0,75 Prozent. Kleine Stichprobe, Wirkung offen. |
 
 [LUXESTYLE_R467_MORGEN_20261215]
+
+### 14.09 Uhr Zürich · R468 · Nachmittag
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| LUXE_AUTONOM_1212 | [Metricool und alle sechs Identitäten geprüft](https://github.com/allengchour-glitch/aban-news-landing/blob/6641a5c4375e1cf84ca78f5a9be4f84cea132fde/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md). 61 UUIDs vom 08.–22.12. und Folgefenster bis 29.12. verglichen. | Tiertragetasche 468956929 PUBLISHED. Heute fünf bestätigte Posts bestehender Abläufe. Pinterest, YouTube und Threads heute offen. 16.–22.12. alle sechs offen. Kein eigener Post oder Termin. |
+| SEO-KAUFWEG | Zwei fehlende Instagram-Ziele geprüft. Ladestation 56100038607233 auf Platz 1 ergänzt. Bei beiden Produkten 29 fehlende FR-Felder angelegt. | Ein Ziel von zwei im Regal, 56 auf 57. Vorige Reihenfolge, vier Kurzlinks und acht mobile Seiten bestätigt. Beim Gerät 68552860565895 Lieferfarbe und Wirkungsangaben ungeklärt. DE-Texte nur entworfen. |
+| SEO-LUFT und MERCHANT-CH | Shopify-Artikel 1016232018311 und beide Sprachpfade verglichen. Tagesdaten aus R467 verwendet. | Fünf verschiedene Produktlinks, einer nennt den Haushalt. FR deutsch, Tippfehler. Kein Artikel geändert. Google-Status der zwei neuen FR-Texte offen. |
+| SOCIAL_WACHSTUM_1212 | Beim Cascade-Schrifttest den Startzeitstempel korrigiert und 540 Positionen kontrolliert. Einen Threads-Text ergänzt. Karussell-Helfer und lokale Regalprobe mit vier Testgruppen geprüft. | Test bestanden. Drei Aufnahmen und Rechte fehlen. Keine Master-MP4. Keine Änderung am Publisher. |
+| Versand und Mail | #1059 und #1061 mit Shopify, Fortura, CJPacket und Gmail abgeglichen. UID-Verlauf und Sprüher geprüft. | Kein Versandnachweis für #1059. #1061 zuletzt Rückkehr ins Depot Shanghai. Keine neue BFS-Antwort oder neue Bildrechte gefunden. Keine Nachricht gesendet. |
+
+[LUXESTYLE_R468_NACHMITTAG_20261215]

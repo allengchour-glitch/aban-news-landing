@@ -1,3 +1,9 @@
+# R468 · 15.12.2026 · Ladestation auf Platz 1 und beide FR-Seiten geprüft
+
+- **SEO-KAUFWEG** · [Belege und DE-Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/6641a5c4375e1cf84ca78f5a9be4f84cea132fde/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md). 29 FR-Felder live. Bei Modell 1613 wegen ungeklärter Farbe und unbelegter Bildaussagen keine Aufnahme ins Bio-Regal. Vor Ersetzen der zwei deutschen Produktbeschreibungen konkrete Bestätigung prüfen. SEO-LUFT offen. Frühere Freigabeentwürfe erhalten.
+- **LUXE_AUTONOM_1212** · Tiertragetasche ausgeliefert, keinen Ersatz anlegen. 16.–22.12. im Planer noch offen. Bei **SOCIAL_WACHSTUM_1212** denselben Cascade-Master weiterführen. Einblendungen nach Schnitt auf Sequenzbeginn beziehen. Test und Messfenster aus R467 unverändert. Noch keine MP4.
+- **KAUFZIEL_20261212** · ERREICHT gemäss R467, keine weitere Kaufabfrage. **LX1059** und #1061 weiterhin nur lesend. Tagesberichte inklusive MERCHANT-CH, FOTOTASSE-CH und CJ-EU in R467 erledigt. Keine Wiederholung. Nächste Google-Gegenprobe für die beiden FR-Änderungen mit bestätigten Ressourcen.
+
 # R467 · 15.12.2026 · Kaufwache beendet und zwei Bio-Ziele live
 
 - **KAUFZIEL_20261212** · ERREICHT. [Beleg und nächste Schritte](https://github.com/allengchour-glitch/aban-news-landing/blob/caf2464f40b8d8e3a7130cff794d3665e30f95fb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md). Keine weitere Prüfung für diese Wache. Frühere ACTIVE-Einträge sind historisch. **LX1059** bleibt bis Versandbeleg offen. #1061 Rücklauf Shanghai gemäss CJPacket. Keine Kundenansprache.

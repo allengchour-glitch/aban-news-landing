@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 467,
-  "updatedAt": "2026-12-15T07:25:52Z",
+  "revision": 468,
+  "updatedAt": "2026-12-15T13:09:59Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92310,5 +92310,121 @@
     ],
     "dns": "Alle vier Einträge bestätigt, Versanddomain aktiv. Keine Änderung.",
     "next": "#1059 und fällige UUIDs nachlesen, #1061 Rücklauf klären. Kaufwache 12.12. beendet. Cascade A/B/C und Rechte, sonst SEO-Kaufweg weiterführen."
+  },
+  "addendum468": {
+    "run": "R468 · Nachmittag",
+    "date": "2026-12-15",
+    "updatedAt": "2026-12-15T13:09:59Z",
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/6641a5c4375e1cf84ca78f5a9be4f84cea132fde/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md",
+    "shop": "94368563585 luxestyle.ch CHF",
+    "brandId": 6227837,
+    "identity": "Europe/Zurich, 6/6",
+    "KAUFZIEL_20261212": {
+      "status": "ERREICHT",
+      "active": false,
+      "stopChecking": true,
+      "source": "addendum467",
+      "rechecked": false
+    },
+    "LX1059": "UNFULFILLED, fortura-59774 × 1. Keine neue Versandbestätigung. Nur lesend fortführen. Nie an CJ.",
+    "LX1061": "Shopify FULFILLED. CJPacket zuletzt 14.12. 16.39 Uhr Rückkehr ins Ausgangsdepot Shanghai. Keine neue ETA oder Nachricht gefunden.",
+    "LUXE_AUTONOM_1212": {
+      "through": "2026-12-22T23:59:59+01:00",
+      "check": "14.09 Zürich, ab 13.57 leer, Folgefenster bis 29.12. geprüft",
+      "publishedToday": [
+        [
+          "TikTok",
+          "468675630",
+          "6298238203865941979"
+        ],
+        [
+          "Instagram",
+          "469038074",
+          "7703875913209039061"
+        ],
+        [
+          "TikTok",
+          "468956929",
+          "-6206483509623635958"
+        ],
+        [
+          "Instagram",
+          "469052652",
+          "2854696302502300887"
+        ],
+        [
+          "Facebook",
+          "469052663",
+          "-8234784975471030409"
+        ]
+      ],
+      "open": "Pinterest, YouTube, Threads 15.–22.12. TikTok, Instagram, Facebook 16.–22.12. Keine neuen Termine.",
+      "calendarEvidence": "kaufwege-1512-r468/kalender.md",
+      "writes": 0
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-15",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1, Detail am Verbindungsring",
+      "comparison": "11.12. Adapter 5,575 s von 10 s, 1 Speicherung. Uhr 2,565 s von 8 s, 0 Speicherungen. Keine Impressionsrate.",
+      "oneChange": "Nur Einstieg «Siehst du den Ring?»",
+      "review": "Frühestens 19.12. und erst mindestens 72 h nach bestätigter Auslieferung im regulären Tagesabruf.",
+      "state": "Entwurf, nicht gestartet",
+      "masterId": "luxe_cascade_creolen_20261122",
+      "mp4": null,
+      "qa": "Alle 540 Textpositionen mit auf 0 gesetztem Start geprüft. Threads-Text im Entwurf ergänzt. Weiter A/B/C und Rechte offen."
+    },
+    "SEO-KAUFWEG": {
+      "bio": "https://luxestyle.ch/collections/aus-tiktok-und-instagram",
+      "targetCountBefore": 0,
+      "targetCountAfter": 1,
+      "collection": "756379189639",
+      "countBefore": 56,
+      "countAfter": 57,
+      "reorderJob": "gid://shopify/Job/2a0baf90-6cef-4f63-883c-cbd7b03d376a",
+      "products": [
+        {
+          "url": "https://luxestyle.ch/products/3-in-1-wireless-ladestation-fur-apple-gerate-41bae0",
+          "id": "15497472475521",
+          "variant": "56100038607233",
+          "chf": "24.90",
+          "frAdded": 13,
+          "position": 1,
+          "held": null
+        },
+        {
+          "url": "https://luxestyle.ch/products/rotierendes-puls-behandlungsinstrument-mit-far-707264",
+          "id": "16803969139079",
+          "variant": "68552860565895",
+          "chf": "35.90",
+          "frAdded": 16,
+          "position": null,
+          "held": "Lieferfarbe unklar, unbelegte Wirkung in Bildern"
+        }
+      ],
+      "checked": "8 mobile Seiten, 4 Kurzlinks bestanden. DE-Beschreibungen vor Überschreiben bestätigen lassen. Nur FR und Bio geändert.",
+      "seoLuft": {
+        "id": "1016232018311",
+        "url": "https://luxestyle.ch/blogs/ratgeber/luftreiniger-test-worauf-du-beim-kauf-achten-solltest",
+        "linksBefore": 5,
+        "linksAfter": 5,
+        "householdAnchor": 1,
+        "matchedVariants": null,
+        "status": "FR deutsch, Tippfehler. Keine Artikeländerung."
+      }
+    },
+    "MERCHANT-CH": "R467 Tagesstand gilt. CH-Freigabe und neue FR-Werte der beiden Varianten bei Google offen. Je URL 08.–14. mit 16.–22.12. erst bei vollständigen Daten vergleichen.",
+    "dailyReadsFrom": "addendum467",
+    "alreadyChecked": [
+      "Metricool",
+      "Klaviyo",
+      "Google Ads",
+      "Search Console CH",
+      "Merchant CH",
+      "ShopifyQL Mindestgewinn",
+      "Fototasse",
+      "CJ-EU"
+    ],
+    "next": "Lieferfarbe und Bilder belegen. DE-Entwurf auf Freigabe prüfen. Keine doppelte Ausspielung oder Berichtsabfrage."
   }
 }
