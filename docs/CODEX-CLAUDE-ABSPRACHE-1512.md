@@ -20,4 +20,4 @@ Betreiber 15.12.: «mit codex lernen für sozial post, videos und ads und alles 
 5. **Pinterest (Lehre 6):** Auto-Importe verlinken auf Instagram statt in den Shop (15 von 18 Pins) — Quelle klären (Pinterest «Auto-publish»?), Betreiber-Schritt formulieren.
 
 ## Betreiber-Entscheid offen (weder Claude noch Codex ändern es ohne sein Wort)
-- **Metricool-Vorlauf rollend (Lehre 1):** `automation/data/vorlauf_regeln.json` endet seit 25.10.; alle 6 Kanäle haben 7 Tage voraus keinen Termin. Ein rollendes 7-Tage-Fenster setzt voraus, dass der Gemini-Jury-Puffer hält (Folgeaufgabe 41/46).
+- ✅ ENTSCHIEDEN 15.12. (Betreiber «ja metricool 7 tage voraus planen»): Fenster ist jetzt «rollend» (`fenster_ende()` in social_vorlauf.py). Früher: **Metricool-Vorlauf rollend (Lehre 1):** `automation/data/vorlauf_regeln.json` endet seit 25.10.; alle 6 Kanäle haben 7 Tage voraus keinen Termin. Ein rollendes 7-Tage-Fenster setzt voraus, dass der Gemini-Jury-Puffer hält (Folgeaufgabe 41/46).

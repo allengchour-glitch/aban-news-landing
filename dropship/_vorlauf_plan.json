@@ -362,6 +362,54 @@
    "termin_utc": "2026-10-25T20:15:00Z",
    "versuche": 1
   },
+  "karussell-20261216T2015": {
+   "basis_utc": "2026-12-16T20:15:00Z",
+   "format": "karussell",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T20:15:00Z",
+   "versuche": 0
+  },
+  "karussell-20261217T2015": {
+   "basis_utc": "2026-12-17T20:15:00Z",
+   "format": "karussell",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T20:15:00Z",
+   "versuche": 0
+  },
+  "karussell-20261218T2015": {
+   "basis_utc": "2026-12-18T20:15:00Z",
+   "format": "karussell",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T20:15:00Z",
+   "versuche": 0
+  },
+  "karussell-20261219T2015": {
+   "basis_utc": "2026-12-19T20:15:00Z",
+   "format": "karussell",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T20:15:00Z",
+   "versuche": 0
+  },
+  "karussell-20261220T2015": {
+   "basis_utc": "2026-12-20T20:15:00Z",
+   "format": "karussell",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T20:15:00Z",
+   "versuche": 0
+  },
+  "karussell-20261221T2015": {
+   "basis_utc": "2026-12-21T20:15:00Z",
+   "format": "karussell",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T20:15:00Z",
+   "versuche": 0
+  },
   "pin-20261019T1240": {
    "basis_utc": "2026-10-19T12:40:00Z",
    "format": "pin",
@@ -781,6 +829,230 @@
    "termin_utc": "2026-10-25T20:50:00Z",
    "versuche": 1
   },
+  "pin-20261215T2050": {
+   "basis_utc": "2026-12-15T20:50:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-15T20:50:00Z",
+   "versuche": 0
+  },
+  "pin-20261216T1340": {
+   "basis_utc": "2026-12-16T13:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T13:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261216T1610": {
+   "basis_utc": "2026-12-16T16:10:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T16:10:00Z",
+   "versuche": 0
+  },
+  "pin-20261216T1840": {
+   "basis_utc": "2026-12-16T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T18:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261216T2050": {
+   "basis_utc": "2026-12-16T20:50:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T20:50:00Z",
+   "versuche": 0
+  },
+  "pin-20261217T1340": {
+   "basis_utc": "2026-12-17T13:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T13:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261217T1610": {
+   "basis_utc": "2026-12-17T16:10:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T16:10:00Z",
+   "versuche": 0
+  },
+  "pin-20261217T1840": {
+   "basis_utc": "2026-12-17T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T18:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261217T2050": {
+   "basis_utc": "2026-12-17T20:50:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T20:50:00Z",
+   "versuche": 0
+  },
+  "pin-20261218T1340": {
+   "basis_utc": "2026-12-18T13:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T13:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261218T1610": {
+   "basis_utc": "2026-12-18T16:10:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T16:10:00Z",
+   "versuche": 0
+  },
+  "pin-20261218T1840": {
+   "basis_utc": "2026-12-18T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T18:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261218T2050": {
+   "basis_utc": "2026-12-18T20:50:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T20:50:00Z",
+   "versuche": 0
+  },
+  "pin-20261219T1340": {
+   "basis_utc": "2026-12-19T13:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T13:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261219T1610": {
+   "basis_utc": "2026-12-19T16:10:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T16:10:00Z",
+   "versuche": 0
+  },
+  "pin-20261219T1840": {
+   "basis_utc": "2026-12-19T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T18:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261219T2050": {
+   "basis_utc": "2026-12-19T20:50:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T20:50:00Z",
+   "versuche": 0
+  },
+  "pin-20261220T1340": {
+   "basis_utc": "2026-12-20T13:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T13:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261220T1610": {
+   "basis_utc": "2026-12-20T16:10:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T16:10:00Z",
+   "versuche": 0
+  },
+  "pin-20261220T1840": {
+   "basis_utc": "2026-12-20T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T18:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261220T2050": {
+   "basis_utc": "2026-12-20T20:50:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T20:50:00Z",
+   "versuche": 0
+  },
+  "pin-20261221T1340": {
+   "basis_utc": "2026-12-21T13:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T13:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261221T1610": {
+   "basis_utc": "2026-12-21T16:10:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T16:10:00Z",
+   "versuche": 0
+  },
+  "pin-20261221T1840": {
+   "basis_utc": "2026-12-21T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T18:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261221T2050": {
+   "basis_utc": "2026-12-21T20:50:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T20:50:00Z",
+   "versuche": 0
+  },
+  "pin-20261222T1340": {
+   "basis_utc": "2026-12-22T13:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T13:40:00Z",
+   "versuche": 0
+  },
+  "pin-20261222T1610": {
+   "basis_utc": "2026-12-22T16:10:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T16:10:00Z",
+   "versuche": 0
+  },
+  "pin-20261222T1840": {
+   "basis_utc": "2026-12-22T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T18:40:00Z",
+   "versuche": 0
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -1015,6 +1287,118 @@
    "status": "geplant",
    "termin_utc": "2026-10-25T19:15:00Z",
    "versuche": 3
+  },
+  "reel_igfb-20261216T1115": {
+   "basis_utc": "2026-12-16T11:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T11:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261216T1915": {
+   "basis_utc": "2026-12-16T19:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T19:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261217T1115": {
+   "basis_utc": "2026-12-17T11:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T11:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261217T1915": {
+   "basis_utc": "2026-12-17T19:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T19:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261218T1115": {
+   "basis_utc": "2026-12-18T11:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T11:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261218T1915": {
+   "basis_utc": "2026-12-18T19:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T19:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261219T1115": {
+   "basis_utc": "2026-12-19T11:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T11:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261219T1915": {
+   "basis_utc": "2026-12-19T19:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T19:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261220T1115": {
+   "basis_utc": "2026-12-20T11:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T11:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261220T1915": {
+   "basis_utc": "2026-12-20T19:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T19:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261221T1115": {
+   "basis_utc": "2026-12-21T11:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T11:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261221T1915": {
+   "basis_utc": "2026-12-21T19:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T19:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261222T1115": {
+   "basis_utc": "2026-12-22T11:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T11:15:00Z",
+   "versuche": 0
+  },
+  "reel_igfb-20261222T1915": {
+   "basis_utc": "2026-12-22T19:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T19:15:00Z",
+   "versuche": 0
   },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
@@ -1590,6 +1974,177 @@
    "termin_utc": "2026-10-25T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261216T0705": {
+   "basis_utc": "2026-12-16T07:05:00Z",
+   "format": "tiktok",
+   "grund": "rc=3: chtigkeit-261504 (Strafe 20, vorher Platz 2)\n\n⛔ Kein Post — Preis veraltet (Caption 20.90 ≠ live 23.90–23.90): bildreel-augencreme-ringe-und-feuchtigkeit-261504",
+   "letzter_versuch": "2026-12-15T20:03:35Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-15T20:03:35Z",
+   "status": "reserviert",
+   "termin_utc": "2026-12-16T07:05:00Z",
+   "versuche": 2
+  },
+  "tiktok-20261216T1205": {
+   "basis_utc": "2026-12-16T12:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T12:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261216T1905": {
+   "basis_utc": "2026-12-16T19:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T19:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261217T0705": {
+   "basis_utc": "2026-12-17T07:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T07:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261217T1205": {
+   "basis_utc": "2026-12-17T12:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T12:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261217T1905": {
+   "basis_utc": "2026-12-17T19:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T19:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261218T0705": {
+   "basis_utc": "2026-12-18T07:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T07:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261218T1205": {
+   "basis_utc": "2026-12-18T12:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T12:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261218T1905": {
+   "basis_utc": "2026-12-18T19:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T19:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261219T0705": {
+   "basis_utc": "2026-12-19T07:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T07:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261219T1205": {
+   "basis_utc": "2026-12-19T12:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T12:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261219T1905": {
+   "basis_utc": "2026-12-19T19:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T19:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261220T0705": {
+   "basis_utc": "2026-12-20T07:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T07:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261220T1205": {
+   "basis_utc": "2026-12-20T12:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T12:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261220T1905": {
+   "basis_utc": "2026-12-20T19:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T19:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261221T0705": {
+   "basis_utc": "2026-12-21T07:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T07:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261221T1205": {
+   "basis_utc": "2026-12-21T12:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T12:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261221T1905": {
+   "basis_utc": "2026-12-21T19:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T19:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261222T0705": {
+   "basis_utc": "2026-12-22T07:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T07:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261222T1205": {
+   "basis_utc": "2026-12-22T12:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T12:05:00Z",
+   "versuche": 0
+  },
+  "tiktok-20261222T1905": {
+   "basis_utc": "2026-12-22T19:05:00Z",
+   "format": "tiktok",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T19:05:00Z",
+   "versuche": 0
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -1803,8 +2358,120 @@
    "status": "geplant",
    "termin_utc": "2026-10-25T15:05:00Z",
    "versuche": 1
+  },
+  "youtube-20261216T0620": {
+   "basis_utc": "2026-12-16T06:20:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T06:20:00Z",
+   "versuche": 0
+  },
+  "youtube-20261216T1505": {
+   "basis_utc": "2026-12-16T15:05:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-16T15:05:00Z",
+   "versuche": 0
+  },
+  "youtube-20261217T0620": {
+   "basis_utc": "2026-12-17T06:20:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T06:20:00Z",
+   "versuche": 0
+  },
+  "youtube-20261217T1505": {
+   "basis_utc": "2026-12-17T15:05:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-17T15:05:00Z",
+   "versuche": 0
+  },
+  "youtube-20261218T0620": {
+   "basis_utc": "2026-12-18T06:20:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T06:20:00Z",
+   "versuche": 0
+  },
+  "youtube-20261218T1505": {
+   "basis_utc": "2026-12-18T15:05:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-18T15:05:00Z",
+   "versuche": 0
+  },
+  "youtube-20261219T0620": {
+   "basis_utc": "2026-12-19T06:20:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T06:20:00Z",
+   "versuche": 0
+  },
+  "youtube-20261219T1505": {
+   "basis_utc": "2026-12-19T15:05:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-19T15:05:00Z",
+   "versuche": 0
+  },
+  "youtube-20261220T0620": {
+   "basis_utc": "2026-12-20T06:20:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T06:20:00Z",
+   "versuche": 0
+  },
+  "youtube-20261220T1505": {
+   "basis_utc": "2026-12-20T15:05:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-20T15:05:00Z",
+   "versuche": 0
+  },
+  "youtube-20261221T0620": {
+   "basis_utc": "2026-12-21T06:20:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T06:20:00Z",
+   "versuche": 0
+  },
+  "youtube-20261221T1505": {
+   "basis_utc": "2026-12-21T15:05:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-21T15:05:00Z",
+   "versuche": 0
+  },
+  "youtube-20261222T0620": {
+   "basis_utc": "2026-12-22T06:20:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T06:20:00Z",
+   "versuche": 0
+  },
+  "youtube-20261222T1505": {
+   "basis_utc": "2026-12-22T15:05:00Z",
+   "format": "youtube",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-22T15:05:00Z",
+   "versuche": 0
   }
  },
- "stand": "2026-12-15T19:54:01Z",
+ "stand": "2026-12-15T20:03:35Z",
  "version": 1
 }

@@ -312,9 +312,19 @@ def slot_id(fmt, t_utc):
     return f"{fmt}-{t_utc:%Y%m%dT%H%M}"
 
 
+def fenster_ende(regeln, jetzt_utc):
+    """15.12.2026 (Betreiber «ja metricool 7 tage voraus planen»; Codex-Lehre 1: das feste Fenster endete 25.10., seither 0 Termine):
+    fenster_ende_utc = "rollend" (oder leer) → immer jetzt + max_tage_voraus; ein festes Datum deckelt zusätzlich."""
+    roll = jetzt_utc + timedelta(days=regeln["max_tage_voraus"])
+    fest = regeln.get("fenster_ende_utc")
+    if not fest or str(fest).strip().lower() == "rollend":
+        return roll
+    return min(von_iso(fest), roll)
+
+
 def slots_erzeugen(regeln, jetzt_utc, planer, plan, nur=None):
     """Neue Slots (noch nicht im Plan) bis max_tage_voraus/fenster_ende; verschiebt bei Konflikt um versatz_min, sonst «belegt»."""
-    ende = min(von_iso(regeln["fenster_ende_utc"]), jetzt_utc + timedelta(days=regeln["max_tage_voraus"]))
+    ende = fenster_ende(regeln, jetzt_utc)
     frueh = jetzt_utc + timedelta(minutes=regeln["mindest_vorlauf_min"])
     neu, belegt = [], []
     tag = jetzt_utc.astimezone(TZ).date()
@@ -1204,8 +1214,18 @@ def selbsttest():
     ok(datetime(2026, 10, 25, 20, 5, tzinfo=TZ).astimezone(UTC).hour == 19, "25.10. 20:05 Zürich = 19:05 UTC (Winterzeit)")
     # 2. Slots: Fenster 19.10. 00:00 Zürich bis 25.10. 22:00 Zürich, kein Slot nach dem Ende, alle ≥ Mindestvorlauf
     jetzt_t = datetime(2026, 10, 18, 22, 0, tzinfo=UTC)
+    regeln_alt = regeln
+    regeln = {**regeln, "fenster_ende_utc": "2026-10-25T21:00:00Z"}   # Prüffall mit festem Fenster (Stand Oktober)
     neu, belegt = slots_erzeugen(regeln, jetzt_t, [], {"slots": {}})
     ende = von_iso(regeln["fenster_ende_utc"])
+    # 2b. rollendes Fenster (15.12.): Ende = jetzt + max_tage_voraus, auch weit nach dem alten Datum; festes Datum deckelt weiter
+    j_dez = datetime(2026, 12, 15, 20, 0, tzinfo=UTC)
+    ok(fenster_ende({**regeln, "fenster_ende_utc": "rollend"}, j_dez) == j_dez + timedelta(days=regeln["max_tage_voraus"]), "rollendes Fenster falsch")
+    ok(fenster_ende({**regeln, "fenster_ende_utc": None}, j_dez) == j_dez + timedelta(days=regeln["max_tage_voraus"]), "leeres Fenster = rollend")
+    ok(fenster_ende(regeln, j_dez) == von_iso("2026-10-25T21:00:00Z"), "festes Datum muss weiter deckeln")
+    neu_r, _ = slots_erzeugen({**regeln, "fenster_ende_utc": "rollend"}, j_dez, [], {"slots": {}})
+    ok(len({von_iso(s["termin_utc"]).astimezone(TZ).date() for _, s in neu_r}) >= 7, f"rollend: zu wenige Tage ({len(neu_r)} Slots)")
+    regeln_r = regeln_alt
     ok(all(von_iso(s["termin_utc"]) <= ende for _, s in neu), "Slot nach Fensterende")
     ok(all(von_iso(s["termin_utc"]) >= jetzt_t + timedelta(minutes=30) for _, s in neu), "Slot vor Mindestvorlauf")
     tage = {von_iso(s["termin_utc"]).astimezone(TZ).date() for _, s in neu}
