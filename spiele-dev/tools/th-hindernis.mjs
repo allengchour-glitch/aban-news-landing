@@ -24,8 +24,10 @@ const SONDE = `function(was,arg){
   if(was==="stadt"){propsBauen();var out={stamm:[],mast:[],klein:[],gross:[]};
     PROP_LISTE.forEach(function(e){out[e[1]].push(e);});
     var erg={namen:{}};PROP_LISTE.forEach(function(e){if(e[1]==="gross")erg.namen[e[0]]=1;});erg.namen=Object.keys(erg.namen);
-    Object.keys(out).forEach(function(art){var L=out[art],schritt=Math.max(1,Math.floor(L.length/arg)),r={zahl:L.length,geprueft:0,haelt:0,durch:[],raus:0,rausRot:[]};
-      for(var i=0;i<L.length&&r.geprueft<arg;i+=schritt){var e=L[i],q=e[2],weit=q.hd+2.5,nx=q.s,nz=q.c,alt=PROP_GRID;
+    Object.keys(out).forEach(function(art){var L=out[art],schritt=Math.max(1,Math.floor(L.length/(arg*1.6))),r={zahl:L.length,geprueft:0,haelt:0,durch:[],raus:0,rausRot:[]};
+      for(var i=0;i<L.length&&r.geprueft<arg;i+=schritt){var e=L[i],q=e[2];
+        if(q.schieb){r.schiebbar=(r.schiebbar||0)+1;continue;}   /* weicht mit Absicht (th-schieben prueft das); hier zaehlt nur, was FEST ist */
+        var weit=q.hd+2.5,nx=q.s,nz=q.c,alt=PROP_GRID;
         /* quer durch die Mitte, entlang der kurzen Achse des Modells */
         var ax=q.x-nx*weit,az=q.z-nz*weit,bx=q.x+nx*weit,bz=q.z+nz*weit;
         PROP_GRID={};var frei=geh(ax,az,bx,bz)<0.4;PROP_GRID=alt;
