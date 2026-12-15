@@ -275,7 +275,7 @@ const Techniques=(()=>{
       for(const o of this.foes()){
         const ox=o.x-x,oy=o.y-52-y;
         const p=clamp((ox*dx+oy*dy)/(dx*dx+dy*dy||1),0,1);
-        if(Math.hypot(dx*p-ox,dy*p-oy)<=width+30){
+        if(CombatMath.hypot(dx*p-ox,dy*p-oy)<=width+30){
           if(this.game.hit(this.f,o,damage,kx,ky,{dir:Math.sign(dx)||this.d,...opts}))count++;
         }
       }
@@ -310,7 +310,7 @@ const Techniques=(()=>{
         this.fx('cyclone',f.x,f.y-44,r,.365,{inward:true});
         game.effect('pull',f.x,f.y-45,c,.23,{size:r});
         for(const o of this.foes()){
-          if(Math.hypot(o.x-f.x,o.y-f.y)>r)continue;
+          if(CombatMath.hypot(o.x-f.x,o.y-f.y)>r)continue;
           if(game.hit(f,o,6,0,-147,{fast:true,stun:.3})&&!o.action?.super&&o.hp>0){
             o.vx=(f.x+Math.sign(o.x-f.x)*42-o.x)*5.4;
             o.vy=clamp((f.y-o.y)*3-275,-740,190);
@@ -354,14 +354,14 @@ const Techniques=(()=>{
       let reflected=0;
       for(let i=0;i<16;i++)on(.008+i*.02,()=>{
         for(const s of game.shots){
-          if(s.owner.team===f.team||s.ult||s.life<=0||s.kind==='beam'||Math.hypot(s.x-f.x,s.y-f.y+49)>112+s.r)continue;
+          if(s.owner.team===f.team||s.ult||s.life<=0||s.kind==='beam'||CombatMath.hypot(s.x-f.x,s.y-f.y+49)>112+s.r)continue;
           s.life=0;
           game.burst(s.x,s.y,c,.75);
           AudioFX.play('clash');
           if(kind==='frost'||reflected>=2)continue;
-          const angle=Math.atan2(s.owner.y-51-s.y,s.owner.x-s.x);
+          const [dx,dy]=CombatMath.direction(s.owner.x-s.x,s.owner.y-51-s.y);
           reflected++;
-          game.projectile(f,kind==='sun'?'star':s.kind,1080*Math.cos(angle),1080*Math.sin(angle),
+          game.projectile(f,kind==='sun'?'star':s.kind,1080*dx,1080*dy,
             Math.min(s.r,36),Math.min(13,s.damage),{x:s.x,y:s.y});
         }
       });
@@ -405,7 +405,7 @@ const Techniques=(()=>{
         let x=f.x,y=f.y-53;
         const targets=this.foes();
         for(let i=0;i<count&&targets.length;i++){
-          const distance=o=>Math.hypot(o.x-x,o.y-53-y);
+          const distance=o=>CombatMath.hypot(o.x-x,o.y-53-y);
           targets.sort((a,b)=>distance(a)-distance(b));
           const g=targets.shift();
           if(distance(g)>range){
@@ -477,7 +477,7 @@ const Techniques=(()=>{
             game.explode(f,x,y,r,kind==='bind'?8:12,
               {freeze:kind==='bind',kx:kind==='sun'?915:526,ky:kind==='fire'?-710:-188});
           }else for(const o of this.foes()){
-            if(Math.hypot(o.x-x,o.y-y-52)>r+15)continue;
+            if(CombatMath.hypot(o.x-x,o.y-y-52)>r+15)continue;
             const hit=game.hit(f,o,5,11,-206,{stun:.206,ranged:true,fast:true});
             if(hit&&kind==='pull'&&!o.action?.super&&o.hp>0)o.vx=(x-o.x)*5.2;
           }
@@ -493,7 +493,7 @@ const Techniques=(()=>{
         this.fx('seal',x,y,83,1.91,{mark});
         if(kind==='clone')this.fx('double',x,y+39,85,1.91,{pose:'idle',mark});
         const check=(n)=>{
-          if(this.foes().some(o=>Math.hypot(o.x-x,o.y-y-42)<102)){
+          if(this.foes().some(o=>CombatMath.hypot(o.x-x,o.y-y-42)<102)){
             mark.active=false;
             if(kind==='fire')game.effect('pillar',x,y+40,c,.36,{size:88,height:226});
             game.explode(f,x,y,127,kind==='bind'?14:22,
@@ -516,7 +516,7 @@ const Techniques=(()=>{
           this.seal(x,y,r,.343,()=>{
             if(kind==='blade')this.fx('line',x,5,33,.22,{x2:x,y2:y+60});
             for(const o of this.foes()){
-              if(hit.has(o)||Math.hypot(o.x-x,o.y-53-y)>r+24)continue;
+              if(hit.has(o)||CombatMath.hypot(o.x-x,o.y-53-y)>r+24)continue;
               hit.add(o);
               game.hit(f,o,points.length>1?16:21,440,kind==='blade'?810:-452,{ranged:true});
             }
@@ -528,12 +528,13 @@ const Techniques=(()=>{
       const {game,f,g}=this;
       const on=this.wind('cast',.319);
       on(.094,()=>{
-        const angle=Math.atan2(g.y-f.y,g.x-f.x);
+        const [vx,vy]=CombatMath.direction(g.x-f.x,g.y-f.y);
         f.vx=-Math.sign(g.x-f.x||f.dir)*kick;
         for(let i=0;i<n;i++){
-          const a=angle+(i-(n-1)/2)*.152;
-          game.projectile(f,kind,Math.cos(a)*speed,Math.sin(a)*speed,n===1?33:21,damage,
-            {x:f.x+Math.cos(a)*33,y:f.y-50+Math.sin(a)*33,home,kx:n>1?205:612,ky:-151});
+          const a=(i-(n-1)/2)*.152,c=CombatMath.cos(a),s=CombatMath.sin(a);
+          const dx=vx*c-vy*s,dy=vy*c+vx*s;
+          game.projectile(f,kind,dx*speed,dy*speed,n===1?33:21,damage,
+            {x:f.x+dx*33,y:f.y-50+dy*33,home,kx:n>1?205:612,ky:-151});
         }
         AudioFX.play('shot');
       });
@@ -547,8 +548,8 @@ const Techniques=(()=>{
         const contacts=[new Set(),new Set(),new Set()];
         for(let i=0;i<n;i++){
           const dx=clamp(g.x-f.x,-350,350)+(i-(n-1)/2)*spread/n;
-          const a=Math.atan2(Math.max(112,g.y-f.y),dx);
-          game.projectile(f,kind,Math.cos(a)*873,Math.sin(a)*873,kind==='wave'?32:16,damage,
+          const [vx,vy]=CombatMath.direction(dx,Math.max(112,g.y-f.y));
+          game.projectile(f,kind,vx*873,vy*873,kind==='wave'?32:16,damage,
             {x:f.x,y:f.y-17,kx:241,ky:345,hit:contacts[i%contacts.length]});
         }
         AudioFX.play('shot');
@@ -561,7 +562,7 @@ const Techniques=(()=>{
         const x=g.x,y=g.y-52;
         this.fx('seal',x,y,134,.324);
         for(let i=0;i<n;i++){
-          const a=Math.PI*1.5+TAU*i/n,dx=Math.cos(a),dy=Math.sin(a);
+          const a=Math.PI*1.5+TAU*i/n,dx=CombatMath.cos(a),dy=CombatMath.sin(a);
           const sx=clamp(x+dx*168,2,1278),sy=clamp(y+dy*168,26,679);
           this.seal(sx,sy,28,.242,()=>{
             game.projectile(f,kind,(x-sx)*5,(y-sy)*5,18,damage,
@@ -623,8 +624,8 @@ const Techniques=(()=>{
       const on=this.wind('cast',.385);
       on(.132,()=>{
         const x=f.x,y=f.y-52;
-        const a=kind==='rail'?(d>0?0:Math.PI):Math.atan2(g.y-f.y,g.x-f.x);
-        const x2=x+r*Math.cos(a),y2=y+r*Math.sin(a);
+        const [dx,dy]=kind==='rail'?[d,0]:CombatMath.direction(g.x-f.x,g.y-f.y);
+        const x2=x+r*dx,y2=y+r*dy;
         this.fx('line',x,y,23,.264,{x2,y2});
         AudioFX.play('beam');
         const count=this.line(x,y,x2,y2,18,damage,618,-260,{ranged:true,freeze:kind==='ice'});
@@ -635,9 +636,9 @@ const Techniques=(()=>{
     pounce(pose,r,damage,bounce,refresh=false,freeze=false){
       const {game,f,g,c}=this;
       const x=f.x,y=f.y;
-      const a=Math.atan2(g.y-y,g.x-x);
-      const distance=Math.min(r,Math.hypot(g.x-x,g.y-y));
-      const vx=Math.cos(a)*distance/.207,vy=Math.sin(a)*distance/.207;
+      const [dx,dy,len]=CombatMath.direction(g.x-x,g.y-y);
+      const distance=Math.min(r,len);
+      const vx=dx*distance/.207,vy=dy*distance/.207;
       const on=this.wind('dash',.419,vx,vy,false);
       f.dir=Math.sign(g.x-x)||this.d;f.inv=.101;
       if(vy>0)f.drop=.21;
@@ -658,9 +659,9 @@ const Techniques=(()=>{
     }
     flyby(r,kind){
       const {f,g}=this,x=f.x,y=f.y;
-      const a=Math.atan2(g.y-y,g.x-x);
-      const distance=Math.min(r,Math.hypot(g.x-x,g.y-y)+121);
-      const vx=Math.cos(a)*distance/.225,vy=Math.sin(a)*distance/.225;
+      const [dx,dy,len]=CombatMath.direction(g.x-x,g.y-y);
+      const distance=Math.min(r,len+121);
+      const vx=dx*distance/.225,vy=dy*distance/.225;
       const on=this.wind('dash',.323,vx,vy,false);
       f.dir=Math.sign(g.x-x)||this.d;
       f.drop=.22;f.inv=.205;

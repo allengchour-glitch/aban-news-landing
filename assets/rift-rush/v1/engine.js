@@ -1,9 +1,33 @@
 // Fixed-step simulation. The browser, canvas and hardware input are kept out of this file.
 const FLOOR=622, WALL=41;
 const cooldowns={skill:2.35,range:2.75,dash:.57,nova:6};
+// Im Kampf zählen nur die Eingaben und der Startwert des Raums. Audio,
+// Partikel und andere lokale Effekte dürfen unabhängig Math.random nutzen.
+function matchRandom(seed){
+  if(!Number.isInteger(seed))return Math.random;
+  let state=seed>>>0;
+  return ()=>{
+    state=(Math.imul(state,1664525)+1013904223)>>>0;
+    return state/4294967296
+  }
+}
+// Normierte Vektoren vermeiden die Umrechnung über atan2 und zurück.
+// Die wenigen festen Winkel und Dämpfungen runden wir einheitlich auf
+// Float32, da die letzten Bits der Math-Funktionen je Browser abweichen.
+const CombatMath={
+  hypot:(x,y)=>Math.sqrt(x*x+y*y),
+  sin:a=>Math.fround(Math.sin(a)),
+  cos:a=>Math.fround(Math.cos(a)),
+  damping:(base,dt)=>Math.fround(Math.pow(base,dt)),
+  direction(dx,dy){
+    const length=CombatMath.hypot(dx,dy);
+    return length?[dx/length,dy/length,length]:[1,0,0]
+  }
+};
 class Fight{
   constructor(options){
     this.options=options;
+    this.random=matchRandom(options.seed);
     this.practice=options.tab===2;
     this.arcade=options.tab===1;
     this.raid=options.tab===0&&options.mode===4;
@@ -50,7 +74,7 @@ class Fight{
   target(f,front=false){
     let best,d=Infinity;
     for(const g of this.units)if(g.team!==f.team&&g.hp>0){
-      const distance=Math.hypot(g.x-f.x,(g.y-f.y)*1.3)+(front&&(g.x-f.x)*f.dir<0?160:0);
+      const distance=CombatMath.hypot(g.x-f.x,(g.y-f.y)*1.3)+(front&&(g.x-f.x)*f.dir<0?160:0);
       if(distance<d){d=distance;best=g}
     }
     return best
@@ -226,7 +250,7 @@ class Fight{
     const a=f.bot={};
     if(!target)return a;
     const dx=target.x-f.x,dy=target.y-f.y,dist=Math.abs(dx),near=dist<83+f.hero.reach&&Math.abs(dy)<80;
-    const rand=Math.random;
+    const rand=this.random;
     f.think=(.8+rand()*.5)*[.32,.19,.125,.082][lv];
     if(f.action?.pose==='charge'&&f.action.t<(dist<425?.19:.3+lv*.08)){a.range=true;return a}
     if(f.stun>0){
@@ -380,7 +404,7 @@ class Fight{
       this.rumble(8,.046);AudioFX.play('clash');return
     }
     if(f.stun>0){
-      f.vx*=Math.pow(.045,dt);
+      f.vx*=CombatMath.damping(.045,dt);
       f.pose='hurt';f.progress=1-Math.min(1,f.stun/.3);return
     }
     if(f.chase&&f.juggle?.hp&&q.jump>0){
@@ -401,7 +425,7 @@ class Fight{
       q.dash=0;
       const v=Number(!!a.down)-Number(!!a.jump);
       const dx=dir||(!v||f.ground&&v>0?f.dir:0);
-      const k=1430/Math.hypot(dx,v);
+      const k=1430/CombatMath.hypot(dx,v);
       if(dx)f.dir=dx;
       f.vx=dx*k;f.vy=v*k;f.inv=.135;f.cd.dash=cooldowns.dash;
       if(!f.ground||v<0){f.airDash=Math.max(0,f.airDash-1);f.ground=false}
@@ -416,7 +440,7 @@ class Fight{
       }
       if(q.skill>0){f.counterIntent=this.t+.14;q.skill=0}
       if(!f.block)f.parry=.092;
-      f.block=true;f.pose='guard';f.vx*=Math.pow(.00001,dt);
+      f.block=true;f.pose='guard';f.vx*=CombatMath.damping(.00001,dt);
       f.guard+=dt*.25;
       if(f.guard>=1){f.guardLock=1;f.guard=0;f.block=false;this.word(f,'PAUSE','#ffa048')}
       return
@@ -482,7 +506,7 @@ class Fight{
       return
     }
     f.pose=a.pose;f.progress=Math.min(1,a.t/a.duration);
-    if(!a.lock)f.vx*=Math.pow(.002,dt);
+    if(!a.lock)f.vx*=CombatMath.damping(.002,dt);
     if(a.hover)f.vy=0;
     if(a.t>=a.hitAt&&a.trigger&&a.melee&&this.clash(f))return;
     if(a.t>=a.hitAt&&a.trigger){
@@ -609,7 +633,7 @@ class Fight{
         f.inv=.23;f.vx=0;
         this.act(f,'rush',.36,.088,()=>{
           const x=f.x,y=f.y,reach=id==='blink'?535:410;
-          const aim=Math.hypot(g.x-x,g.y-y)<reach;
+          const aim=CombatMath.hypot(g.x-x,g.y-y)<reach;
           f.x=clamp(aim?g.x+d*61:x+d*reach,WALL,1280-WALL);
           if(aim){f.y=g.y;f.dir=Math.sign(g.x-f.x)||-d}
           this.effect('bolt',x,y-53,c,.24,{x2:f.x,y2:f.y-53,straight:id==='phase'});
@@ -646,7 +670,7 @@ class Fight{
       case 'pull':{
         this.act(f,'cast',.34,.09,()=>{
           this.effect('pull',f.x,f.y-48,c,.34,{size:383});
-          for(const o of this.units)if(o.team!==f.team&&o.hp>0&&Math.hypot(f.x-o.x,f.y-o.y)<384){
+          for(const o of this.units)if(o.team!==f.team&&o.hp>0&&CombatMath.hypot(f.x-o.x,f.y-o.y)<384){
             if(this.hit(f,o,10,0,0,{stun:.48})){
               o.vx=(f.x+Math.sign(o.x-f.x)*46-o.x)*4.1;
               o.vy=Math.min(-120,(f.y-o.y)*3-190);
@@ -732,11 +756,12 @@ class Fight{
       if(s.home||s.back){
         const g=s.back?f:this.target(f);
         if(g){
-          const angle=Math.atan2(g.y-51-s.y,g.x-s.x),speed=s.back?1110:Math.hypot(s.vx,s.vy);
+          const dx=g.x-s.x,dy=g.y-51-s.y,distance=CombatMath.hypot(dx,dy);
+          const speed=s.back?1110:CombatMath.hypot(s.vx,s.vy);
           const turn=s.back?1:Math.min(1,s.home*dt/Math.max(100,speed));
-          s.vx+=(Math.cos(angle)*speed-s.vx)*turn;
-          s.vy+=(Math.sin(angle)*speed-s.vy)*turn;
-          if(s.back&&Math.hypot(f.x-s.x,f.y-51-s.y)<30)s.life=0;
+          s.vx+=((distance?dx/distance:1)*speed-s.vx)*turn;
+          s.vy+=((distance?dy/distance:0)*speed-s.vy)*turn;
+          if(s.back&&distance<30)s.life=0;
         }
       }
       s.x+=s.vx*dt;s.y+=s.vy*dt;
@@ -747,7 +772,7 @@ class Fight{
       for(const other of this.shots){
         if(other.owner.team===f.team||other.life<=0)continue;
         const cx=other.kind==='beam'?clamp(s.x,Math.min(other.start,other.x),Math.max(other.start,other.x)):other.x;
-        if(Math.hypot(cx-s.x,other.y-s.y)>s.r+other.r+8)continue;
+        if(CombatMath.hypot(cx-s.x,other.y-s.y)>s.r+other.r+8)continue;
         this.burst(cx,s.y,'#fff',2);this.rumble(13,.091,.16);AudioFX.play('clash');
         this.effect('text',cx,s.y-64,'#ffdf24',.62,{text:'CLASH!'});
         this.impact(cx,s.y,f.color,Math.sign(s.vx)||1,1.62,other.owner.color);
@@ -877,7 +902,7 @@ class Fight{
         case 'hail':case 'comet':{
           const ice=id==='hail';
           series(ice?25:14,.047,i=>{
-            const x=i%3===0?g.x:Math.random()*1280;
+            const x=i%3===0?g.x:this.random()*1280;
             this.projectile(f,ice?'ice':'star',-180,1080,ice?27:46,ice?7:10,{x:x+85,y:8,freeze:ice,ult:true,kx:60,ky:140});
           });break
         }
@@ -1009,7 +1034,7 @@ class Fight{
       if(f.hp>0){
         if(f.device<0)this.collect(f,this.ai(f,dt),dt);
         this.control(f,dt);
-      }else{f.death+=dt;f.vx*=Math.pow(.065,dt)}
+      }else{f.death+=dt;f.vx*=CombatMath.damping(.065,dt)}
       this.physics(f,dt);
     }
     for(const f of this.units)for(const g of this.units)if(g.i>f.i&&f.hp&&g.hp&&!f.inv&&!g.inv&&Math.abs(f.y-g.y)<68){

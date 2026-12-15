@@ -35,8 +35,7 @@ const icon=(key)=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stro
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
 const lobby=$('#lobby'), battle=$('#battle'), modal=$('#modal');
 const cpu=(hero,level=1)=>({hero,device:-1,level});
-const arcadeName=window.AbanArcade?.profile().name;
-const playerNames=loadData('names',[typeof arcadeName==='string'?arcadeName.trim().slice(0,14):'','','','']);
+const playerNames=Profiles.names;
 const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const playerName=i=>playerNames[i]||'Spieler '+(i+1);
 const hpValues=[400,850,1500,3000,5000];
@@ -47,6 +46,11 @@ const cfg={tab:0,mode:0,stage:0,rounds:1,
   hp:hpValues.includes(lastRules.hp)?lastRules.hp:850,power:0,breakable:true,speed:1,
   slots:[{hero:0,device:0,level:1},cpu(1),cpu(2),cpu(3)],dummy:0};
 let page=0,selected=0, tabKey=0, editKey=-1, toastTimer, arc=0, ladder=[], game=null, paused=false, currentModal='';
+for(const [i,name] of playerNames.entries()){
+  const saved=Profiles.get(name);
+  if(saved)cfg.slots[i].hero=saved.hero
+}
+page=Math.floor(cfg.slots[0].hero/12);
 const numPlayers=()=>cfg.tab?2:sizes[cfg.mode];
 const teamMode=()=>!cfg.tab && cfg.mode===3;
 const raid=()=>!cfg.tab&&cfg.mode===4;
@@ -54,7 +58,7 @@ const seatColor=i=>slotColors[raid()?Number(i===3):teamMode()?Math.floor(i/2):i]
 const seat=i=>cfg.slots[i];
 const human=i=>seat(i).device>=0;
 const tag=i=>raid()&&i===3?'BOSS':human(i)?'P'+(i+1):cfg.tab===2?'BOT':cfg.tab===1&&i===1&&arc===4?'BOSS':'CPU';
-const modeTitle=()=>['1 vs. 1','3 Spieler','4 Spieler','2 vs. 2','3 vs. Boss'][cfg.mode];
+const modeTitle=()=>['1 vs. 1','3 Spieler','Alle gg. alle','2 vs. 2','3 vs. Boss'][cfg.mode];
 const dataAct=(a,i)=>'data-act="'+a+'" data-n="'+i+'"';
 const img=(hero)=>heroImage(hero).src;
 const isTraining=()=>cfg.tab===2;
@@ -107,14 +111,16 @@ function renderMenu(){
   paintSelection();
   const cell=(a,ic,title,value)=>`<button class="cell" data-act="${a}">${ic.startsWith('<')?ic:icon(ic)}<span><small>${title}</small><b>${value}</b></span>${icon('down')}</button>`;
   const map=cfg.stage<0?icon('shuffle'):'<img alt="" src="'+stageImage(cfg.stage).src+'">';
-  $('#bottom').innerHTML=(cfg.tab===0?cell('mode','swords','Spielmodus',modeTitle()):cfg.tab===1?cell('stats','trophy','Arcade','Bestleistungen'):cell('dummy','target','Training',['Passiv','Blocken','Aktiv'][cfg.dummy]))+
+  $('#bottom').innerHTML=(cfg.tab===0?cell('mode','swords',cfg.mode===2?'4 Spieler':'Spielmodus',modeTitle()):cfg.tab===1?cell('stats','trophy','Arcade','Bestleistungen'):cell('dummy','target','Training',['Passiv','Blocken','Aktiv'][cfg.dummy]))+
     cell(cfg.tab===1?'arcade':'map',map,'Arena',stages[cfg.stage]||'Zufällig')+
     cell(cfg.tab===1?'arcade':cfg.tab===2?'controls':'rules',cfg.tab===1?'cpu':cfg.tab===2?'pad':'sliders',cfg.tab===1?'Kampf '+(arc+1)+'/5':cfg.tab===2?'Tasten':'Regeln',cfg.tab===1?roster[seat(1).hero].name:cfg.tab===2?'Steuerung':cfg.hp+' HP <strong>·</strong> '+(cfg.time?cfg.time+' Sek.':'∞'))+
+    (cfg.tab?'':'<button type="button" data-act="party" class="party">'+icon('user')+'<span>'+(typeof RoomLink==='undefined'?'Spieler':'Online')+' &amp; Profile</span></button>')+
     '<button class="start" data-act="start"><span>'+(cfg.tab===2?'Training starten':'Kampf starten')+'</span><svg viewBox="0 0 40 28"><path fill="currentColor" d="M1 0h10l10 14-10 14H1l10-14zM17 0h10l10 14-10 14H17l10-14z"/></svg></button>';
 }
 let selectionPulse=-1000;
 function changeHero(h){
   page=Math.floor(h/12);seat(selected).hero=h;
+  if(human(selected))Profiles.hero(playerNames[selected],h);
   selectionPulse=performance.now();
   if(cfg.tab===1 && ladder.includes(h)){
     const ix=ladder.indexOf(h);
@@ -264,6 +270,8 @@ function panel(id,heading,content,wide=false,lock=false){
 function closePanel(){
   editKey=-1;
   if(currentModal==='result')return;
+  if(typeof Room!=='undefined'&&Room.active){Room.closePanel();return}
+  if(Party.close())return;
   if(currentModal==='music'&&paused)AudioFX.scene('pause');
   if(game&&paused){
     if(currentModal==='pause')resume();
@@ -272,7 +280,7 @@ function closePanel(){
 }
 function showMode(){
   const descriptions=['Zwei Kämpfer treten gegeneinander an.','Dreikampf. Nur einer bleibt stehen.','Vier Kämpfer. Jeder gegen jeden.','Kein Teamschaden. Startet beide Ultimates innerhalb von 1,2 Sekunden für ein Team-Finale.','Drei Helden gegen einen riesigen Boss mit dreifachen HP. Auch der Boss ist spielbar.'];
-  panel('mode','Spielmodus',modes.map((m,i)=>`<button class="choice" aria-pressed="${cfg.mode===i}" ${dataAct('chooseMode',i)}>
+  panel('mode','Spielmodus',(typeof RoomLink==='undefined'?'':btn('party',icon('swords')+'Online · Alle gegen alle',0,'primary')+title('An diesem Gerät'))+modes.map((m,i)=>`<button class="choice" aria-pressed="${cfg.mode===i}" ${dataAct('chooseMode',i)}>
     <b>${['1 vs. 1','1 vs. 1 vs. 1','4 Spieler','2 vs. 2','3 vs. 1'][i]}</b><div>${m}<p>${descriptions[i]}</p></div>${icon(cfg.mode===i?'check':'next')}</button>`).join('')+
     '<p>Über die Spielerfelder am Porträt kannst du Freunde hinzufügen oder die CPU einstellen.</p>');
 }
@@ -300,11 +308,13 @@ function playerPanel(i){
     (i?options('controller',['Lokal','CPU'],+(d===-1)):'')+
     (d===-1?title('Schwierigkeit')+options('level',diffs,seat(i).level):`
       <label for="nickname">Spielername</label>
-      <input type="text" id="nickname" maxlength="14" autocomplete="off" placeholder="Spieler ${i+1}" value="${escapeHTML(playerNames[i])}">
+      ${Party.field(i,playerNames[i])}
+      ${btn('profiles',icon('user')+'Profile wechseln',i)}
+      <p>${useTouch()?i?'Weitere Spieler am selben Gerät brauchen ein Gamepad oder eine Tastatur. Für eigene Handys wählt „Online & Profile“.':'Du steuerst mit den Bildschirmtasten.':''}</p>
       ${title('Steuerung · Tastatur')}${options('device',[1,2,3,4].map(k=>'Set '+k),d)}
       ${title('Gamepads')}${options('pad',[0,1,2,3].map(k=>(gamepads()[k]?'● ':'')+'Pad '+(k+1)),d>=4?d-4:-1)}
       <p>Drücke eine Taste am Gamepad, damit der Browser es erkennt. Ein belegtes Gerät wird mit dem anderen Spieler getauscht.</p>`)+
-    foot())
+    foot());modal.classList.add('partyDialog')
 }
 function dummyPanel(){
   panel('dummy','Trainingspartner',title('Verhalten')+options('dummy',['Passiv','Blocken','Aktiv'],cfg.dummy)+
@@ -455,9 +465,10 @@ function settingsPanel(){
     (!game?btn('stats',icon('trophy')+'Statistik & Erfolge'):'')+foot())
 }
 function statsPanel(){
-  const goals=[['Erster Sieg',stats.wins,1],['Combo-Meister',stats.combo,10],['Parade-Profi',stats.parries,10],['Volle Kraft',stats.ults,20],['Legende',stats.clears,1],['Meister der 36',stats.heroes.length,36]];
-  panel('stats','Statistik & Erfolge','<p>Lokale Ergebnisse von Spieler 1. Training zählt nicht.</p><div class="numbers">'+
-    [['Kämpfe',stats.played],['Siege',stats.wins],['K. o.',stats.kos],['Arcade',stats.arcade+'/5']].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
+  const record=Profiles.get(playerNames[0])?.stats??stats;
+  const goals=[['Erster Sieg',record.wins,1],['Combo-Meister',record.combo,10],['Parade-Profi',record.parries,10],['Volle Kraft',record.ults,20],['Legende',record.clears,1],['Meister der 36',record.heroes.length,36]];
+  panel('stats','Statistik & Erfolge','<p>Lokale Ergebnisse · '+escapeHTML(playerNames[0]||'Gerätebilanz')+'. Training zählt nicht.</p><div class="numbers">'+
+    [['Kämpfe',record.played],['Siege',record.wins],['K. o.',record.kos],['Arcade',record.arcade+'/5']].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
     goals.map(([name,n,goal])=>`<div class="achievement ${n>=goal?'unlocked':''}">${icon('trophy')}<b>${name}</b><span>${n} / ${goal}</span></div>`).join('')+
     '<p>Schließe für „Legende“ alle fünf Arcade-Kämpfe ab. Gewinne für „Meister der 36“ mit allen Helden.</p>'+foot())
 }
@@ -467,23 +478,33 @@ function pausePanel(){
     btn('settings',icon('settings')+'Einstellungen')+btn('restart',isTraining()?'Training zurücksetzen':'Kampf neu starten')+btn('leave','Zur Auswahl'));
 }
 function result(){
-  const won=game.winner===0,draw=game.winner<0,s=game.roster[0];
+  const me=game.options.localSeat??0,s=game.roster[me];
+  const won=game.winner===s.team,draw=game.winner<0;
   const champ=game.units.find(f=>f.team===game.winner);
   const next=game.arcade&&won&&arc<4,cleared=game.arcade&&won&&arc===4;
-  stats.played++;stats.wins+=+won;stats.kos+=s.kos;stats.combo=Math.max(stats.combo,s.best);
-  stats.ults+=s.ults;stats.parries+=s.parries;stats.clears+=+cleared;
-  if(won&&!stats.heroes.includes(s.hero.id))stats.heroes.push(s.hero.id);
-  if(game.arcade&&won)stats.arcade=Math.max(stats.arcade,arc+1);
+  function award(record,f){
+    const victory=game.winner===f.team;
+    record.played++;record.wins+=+victory;record.kos+=f.kos;record.combo=Math.max(record.combo,f.best);
+    record.ults+=f.ults;record.parries+=f.parries;record.clears+=+cleared;
+    if(victory&&!record.heroes.includes(f.hero.id))record.heroes.push(f.hero.id);
+    if(game.arcade&&victory)record.arcade=Math.max(record.arcade,arc+1)
+  }
+  award(stats,s);
+  for(const f of game.roster){
+    if(f.device<0||game.options.online&&f.i!==me)continue;
+    Profiles.record(f.profile,f.hero.index,record=>award(record,f))
+  }
   saveData('stats',stats);
   AudioFX.scene('result');AudioFX.play(won?'win':'lose');
-  const line=draw?'Unentschieden':game.team?(won?'Team Blau':game.raid?'Der Boss':'Team Rot')+' gewinnt':champ.hero.name+' gewinnt';
+  const line=draw?'Unentschieden':game.team?(won?'Team Blau':game.raid?'Der Boss':'Team Rot')+' gewinnt':escapeHTML(champ.seat.profile||champ.hero.name)+' gewinnt';
   panel('result',cleared?'Arcade geschafft!':line,
     (champ?`<div class="victor"><img src="${img(champ.hero.index)}" alt=""><b>${escapeHTML(game.team?line:champ.seat.display)}</b></div>`:'')+
     '<div class="score"><small>Kämpfer</small><small>Siege</small><small>Schaden</small><small>Kombo</small><small>K. o.</small>'+
     game.roster.map(f=>`<b style="color:${f.tint}">${escapeHTML(f.display)}</b><span>${game.wins[f.team]}</span><span>${f.damage}</span><span>${f.best}</span><span>${f.kos}</span>`).join('')+'</div>'+
+    (game.options.online?btn('roomReturn','Zurück in den Raum',0,'primary')+btn('roomExit','Raum verlassen'):
     btn(next?'nextArcade':cleared?'againArcade':'restart',next?'Nächster Kampf':cleared?'Neue Arcade-Leiter':game.arcade?'Nochmal versuchen':'Revanche',0,'primary')+
     (Replay.length?btn('replay',icon('play')+'Letzte Sekunden ansehen'):'')+
-    btn('leave','Zur Auswahl'),true,true)
+    btn('leave','Zur Auswahl')),true,true)
 }
 
 function switchSlot(i){
@@ -499,6 +520,7 @@ function assignDevice(d){
   renderMenu();playerPanel(selected)
 }
 function clickAction(a,n,el){
+  if(currentModal==='player'&&['controller','device','pad'].includes(a))Party.acceptLocal();
   const refresh=()=>{if(!game)renderMenu()};
   switch(a){
     case 'replay':Replay.open();break;
@@ -589,6 +611,7 @@ function clickAction(a,n,el){
     case 'resume':resume();break;
     case 'leave':if(game.arcade&&arc===4&&game.winner===0&&game.phase==='done')buildLadder();leaveFight();break;
     case 'close':closePanel();break;
+    default:Party.action(a,n);
   }
 }
 document.addEventListener('pointerdown',()=>AudioFX.unlock());
@@ -609,9 +632,8 @@ modal.addEventListener('click',e=>{
   }
 });
 modal.addEventListener('input',e=>{
-  if(e.target.id==='nickname'){
-    playerNames[selected]=e.target.value.trim();saveData('names',playerNames);renderMenu()
-  }
+  if(e.target.id==='roomCode')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');
+  if(e.target.id==='nickname')$('#nameError').textContent='';
   const key=e.target.dataset.volume;
   if(key){
     prefs[key]=Number(e.target.value);prefs.mute=false;
