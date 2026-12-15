@@ -983,3 +983,5 @@ slug:rotierendes-puls-behandlungsinstrument-mit-far
 slug:bildreel-multifunktionales-elektrisches-kopfmassagegera
 pid:16800911589767
 slug:multifunktionales-elektrisches-kopfmassagegera
+pid:16615807713671
+slug:langarmshirt-mit-totenkopf-print
