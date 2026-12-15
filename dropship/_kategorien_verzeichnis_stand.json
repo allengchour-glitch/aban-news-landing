@@ -1,11 +1,16 @@
 {
- "stand": "2026-12-14T07:04Z",
+ "stand": "2026-12-15T11:59Z",
  "links_alt": 1535,
- "links_neu": 1528,
- "rueckgang": 7,
+ "links_neu": 1533,
+ "rueckgang": 2,
  "neu": [
+  "digitaluhren",
+  "mechanische-uhren",
+  "quarzuhren",
   "schneidebretter",
   "spielzeug-vor-weihnachten",
+  "sportuhren",
+  "taschenuhren",
   "wandregale"
  ],
  "weg": [
@@ -20,5 +25,5 @@
   "rizinusoel",
   "schneidebretter-bretter"
  ],
- "geschrieben": false
+ "geschrieben": true
 }
