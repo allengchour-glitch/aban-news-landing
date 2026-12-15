@@ -1,48 +1,32 @@
 {
- "datum": "2026-12-14",
- "runde": "Index-Runde 14",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 14)",
+ "datum": "2026-12-15",
+ "runde": "Index-Runde 15",
+ "titel": "Google-Index: 6 Seiten beantragen (Index-Runde 15)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Geschenkideen für Männer",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=mmK08oZsLboPgGPLB2DvnQ&utm_medium=link&utm_source=api"
+   "label": "1. Quarzuhren",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=fCTLlj4ErEzQ_eS0-8__2A&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Handtaschen-Ratgeber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=z1Y9znqI2uTrMknveby0_Q&utm_medium=link&utm_source=api"
+   "label": "2. Mechanische Uhren",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=uhz159TULiL-W9PogS4k6g&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Outfit-Helfer",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=b_knQULNNEBUbxk-6WcHMQ&utm_medium=link&utm_source=api"
+   "label": "3. Sportuhren",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=fi0P62Tg3zHBNuOujIJyjA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Adventskalender zum Befüllen",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=27L7lGjdd6ekNxZ7Sa3pRA&utm_medium=link&utm_source=api"
+   "label": "4. Digitaluhren",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=FSJro6PHFELZ8PjH7Gm6iw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Parfum finden",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=mGngtxptNzmBcPC7kWocpw&utm_medium=link&utm_source=api"
+   "label": "5. Taschenuhren",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=m33V9x15bwxYZKazJrdF3Q&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Powerbank im Handgepäck",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=ZTW32WqQvtJODwZhISWPNw&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "7. Leinenmode Sommer",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Hk9wnO05t9VpzNkbbBesEg&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "8. Katzen-Erstausstattung",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=iHImbnDGYKXJHtHR_xTXdQ&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "9. Hundezubehör richtig wählen",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=sZT2u2SwSfZuBuHRCMoNiw&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "10. Home-Office gesünder einrichten",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=ktquQQJfEle7fAYzaVCTaw&utm_medium=link&utm_source=api"
+   "label": "6. Ratgeber Handstaubsauger",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=2sk77tWCBz0alFWmcXm5Fg&utm_medium=link&utm_source=api"
   }
  ]
 }
