@@ -42,6 +42,10 @@
 
 
 
+## 🎁 Verkaufs-Hebel-Recherche + Geschenkkarte oben (15.12.2026 ~20:15 UTC)
+Workflow wf_7b8715b0-a04 (5 Späher, Synthese, Skeptiker; Ergebnis /tmp-Ausgabe, Kern hier). Haltbar: (1) CH-Lager-Datum bis Mo 21.12. — gesperrt, weil Fortura-Frist nicht schriftlich (schnell_bis_zusage.frei=false), Betreiber-Rückfrage an info@fortura.ch nötig; (2) Weihnachten-Kollektion: Geschenkkarte stand auf Platz 8 hinter CJ-Deko; (3) Geschenkkarte mit Wunschdatum = einziges sicher rechtzeitiges Produkt; (4) Abbruch-Flow Klaviyo XEGbTB: 15 Empfänger, 6 Fehler (40 %), 0 Klicks; Kasse→Kauf CH 17/52; (7) Weihnachts-Mail an Liste als Entwurf; (9) Trichter-Werkzeuge ohne Länderfilter (USA/China verzerren); (10) Januar: Titel für Begriffe Pos. 8–20. Nicht haltbar (schon umgesetzt): Karten-Kennzeichen CH-Lager, Rizinusöl-SEO, Uhren-Tests pausiert.
+GETAN: `anlass_lieferzeit_wache.py` kennt Feld [6] «sofort» (Tag geschenkkarte) — `sofort_zuerst()` setzt aktive Geschenkkarten an Platz 1, in ziel_reihenfolge UND im Zweig «auch Schweizer Lager zu spät» (vorher: nichts umgestellt). Selbsttest OK (2 neue Fälle). Live: Gutschein in weihnachten-2026 auf Platz 1 (zurückgelesen). Weiterleitung /collections/weihnachten → weihnachten-2026 angelegt (war 404). Sicherung der alten Reihenfolge `dropship/_weihnachten2026_reihenfolge_vor_1512.json`.
+
 ## 🧪 menue_unterkat_ordnen: Selbsttest deckt jetzt pruefe_ziel und main (15.12.2026 ~19:30 UTC, Folgeaufgabe 16)
 Vorher 5/5 Mutanten, aber `pruefe_ziel`/`main` ungedeckt. Neu `welt_faelle()`: nachgebauter Shop (Kollektionen + Menü, Fake-Modul für `kollektion_accessoires_fix`) — pruefe_ziel 5 Fälle (fehlt/zu klein/nicht Onlineshop/nicht Headless/ok, 3 Rückgabewerte), main 4 Läufe (normal mit Sicherung, DRY schreibt nicht, fremd geändertes Menü → Exit 3, verlorene ID → Exit 1). 12/12 Mutanten erkannt, auch als Kopie unter /tmp. Lehre: der Mutant «verlorene IDs ignoriert» blieb zuerst grün, weil die Zählprüfung ihn maskierte — der Störfall muss die Zahl gleich lassen (ID ersetzt statt Eintrag gelöscht). Täglich als MENUE-UNTERKAT-TEST. Live-DRY: 817 Einträge, +0.
 

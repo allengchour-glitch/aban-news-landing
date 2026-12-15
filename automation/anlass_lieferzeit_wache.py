@@ -436,7 +436,14 @@ def ziel_reihenfolge(produkte, kostuem_zuerst=False):
     b = [p for p in gut if not p[2]]
     c = [p for p in aus if p[2]] + [p for p in aus if not p[2]]
     d = [p for p in produkte if not p[1]]
-    return [p[0] for p in a + b + c + d]
+    return sofort_zuerst(a + b + c + d)
+
+
+def sofort_zuerst(produkte):
+    """15.12.2026 (Verkaufs-Hebel-Recherche wf_7b8715b0): die Geschenkkarte (Tag geschenkkarte, Feld [6]) kommt per E-Mail am Wunschtag und ist damit als
+    einziges Produkt IMMER rechtzeitig — sie stand in weihnachten-2026 auf Platz 8 hinter CJ-Deko. Aktive Sofort-Produkte zuerst, sonst stabil."""
+    s = [p for p in produkte if p[1] and len(p) > 6 and p[6]]
+    return [p[0] for p in s + [p for p in produkte if p not in s]]
 
 
 def kaufbar_reihenfolge(produkte):
@@ -465,7 +472,7 @@ def lade(gql, handle):
             kaufbar = (not p.get("tracksInventory")) or (p.get("totalInventory") or 0) > 0
             out.append((p["id"], p["status"] == "ACTIVE", schnell_profil(p["tags"], sku, prof), p["title"],
                         kostuem_klasse(p["title"], p.get("productType"), [o["name"] for o in p.get("options") or []], p["tags"]),
-                        kaufbar))
+                        kaufbar, "geschenkkarte" in (p["tags"] or [])))   # 15.12.2026: [6] sofort = kommt per E-Mail, rechtzeitig zu jedem Anlass
         if not pg["pageInfo"]["hasNextPage"]:
             return c, out
         cur = pg["pageInfo"]["endCursor"]
@@ -1172,7 +1179,13 @@ def main(nur_hinweis=False, gql=None, tab=None, jetzt=None, simuliert=None):
         if not nur_hinweis:
             if schnell_zu_spaet:
                 zahl["zu_spaet_alles"] += 1
-                zeilen.append(f"| {a['handle']} | {a['datum']} | auch Schweizer Lager zu spät — nichts umgestellt | {c['sortOrder']} |")
+                ziel = sofort_zuerst(prods)   # 15.12.2026: nach dem Lager-Bestellschluss bleibt nur die Geschenkkarte rechtzeitig → nach oben
+                if [p[0] for p in prods][:KOPF] != ziel[:KOPF]:
+                    fehler = umsortieren(gql, c, ziel, c["sortOrder"]) if SCHARF else None
+                    zeilen.append(f"| {a['handle']} | {a['datum']} | auch Schweizer Lager zu spät — "
+                                  f"{'⚠️ ' + fehler if fehler else 'Geschenkkarte (per E-Mail) nach oben'}{'' if SCHARF else ' (TROCKEN)'} | {c['sortOrder']} |")
+                else:
+                    zeilen.append(f"| {a['handle']} | {a['datum']} | auch Schweizer Lager zu spät — nichts umgestellt | {c['sortOrder']} |")
             else:
                 ziel = ziel_reihenfolge(prods, a.get("kostuem_zuerst", False))
                 if [p[0] for p in prods][:KOPF] == ziel[:KOPF] and c["sortOrder"] == "MANUAL":
@@ -1728,6 +1741,10 @@ def selbsttest():
         (ziel_reihenfolge([("i", False, True, "", (0, "x"), True), ("aus", True, True, "", (0, "x"), False)]), ["aus", "i"],
          "Entwurf bleibt ganz hinten, auch hinter Ausverkauftem"),
         (ziel_reihenfolge([("a", True, True), ("b", True, False)]), ["a", "b"], "ohne Kaufbar-Feld gilt kaufbar (alte Aufrufer)"),
+        (ziel_reihenfolge([("s", True, True, "", (0, "x"), True, False), ("g", True, False, "", (3, "x"), True, True)]), ["g", "s"],
+         "Geschenkkarte (sofort) vor schneller Lager-Ware"),
+        (sofort_zuerst([("a", True, False, "", (3, "x"), True, False), ("gi", False, False, "", (3, "x"), True, True),
+                        ("g", True, False, "", (3, "x"), True, True)]), ["g", "a", "gi"], "sofort_zuerst: nur aktive Geschenkkarte nach oben, sonst stabil"),
         (kaufbar_reihenfolge([("aus", True, True, "", (0, "x"), False), ("ok", True, False, "", (0, "x"), True),
                               ("ent", False, True, "", (0, "x"), True), ("ok2", True, True, "", (0, "x"), True)]),
          ["ok", "ok2", "aus", "ent"], "kaufbar_reihenfolge: stabil, Ausverkauftes hinter Kaufbarem, Entwurf zuletzt"),

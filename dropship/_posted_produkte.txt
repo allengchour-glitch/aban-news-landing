@@ -988,3 +988,6 @@ slug:langarmshirt-mit-totenkopf-print
 slug:bildreel-grosse-reisetasche-24-77ad85
 pid:16803921461639
 slug:grosse-reisetasche-24-77ad85
+slug:cjreel-321bf732-72fd-4921-b291-7aebafb86f0f
+pid:16805535089031
+slug:glasteekanne-mit-bambusgriff-im-japanischen-st-b86f0f
