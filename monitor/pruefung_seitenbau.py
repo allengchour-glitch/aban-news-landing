@@ -1,5 +1,6 @@
 """Nur den Kopierschritt und die Monitorsperre mit Testdateien ausführen."""
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -36,3 +37,18 @@ class MonitorSeitenbauTest(unittest.TestCase):
         lauf = self.bauen()
         self.assertNotEqual(lauf.returncode, 0)
         self.assertIn("monitor/ ist im Deploy", lauf.stderr)
+
+    def test_cache_leert_alte_monitorquellen_und_keine_lokalen_dateien(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/cf-deploy-mainsite.yml"
+        liste = re.search(r'(?m)^ +((?:\{ )?git ls-files .+?) \| python3 -c "$', workflow.read_text())
+        self.assertIsNotNone(liste)
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        intern = {"monitor/generate_report.py", "monitor/README.md", "content/werk.html", "intern.md"}
+        dateien = intern | {"downloads/test.md", "ki-sichtbarkeit-monitor.html"}
+        for datei in dateien:
+            (self.root / datei).parent.mkdir(exist_ok=True)
+            (self.root / datei).touch()
+        subprocess.run(["git", "add", "--", *dateien], cwd=self.root, check=True)
+        ausgabe = subprocess.check_output(["bash", "-euo", "pipefail", "-c", liste[1]],
+                                          cwd=self.root, text=True)
+        self.assertCountEqual(ausgabe.splitlines(), intern)
