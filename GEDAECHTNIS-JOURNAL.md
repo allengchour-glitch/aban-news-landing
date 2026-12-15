@@ -38,8 +38,14 @@
 
 
 
+
+## 🇫🇷 FR-Theme-Lücken (15.12.2026 ~18:10 UTC, «weiter alles verbessern»)
+- **Gemessen:** Live-Theme 5'799 übersetzbare Schlüssel; sichtbarer deutscher Text ohne fr: «Ähnliche Produkte», «Versand & Lieferung», «Rückgabe & Umtausch», «Mehr aus {kategorie} ansehen», «Videos» (Produktvorlagen lxszene + viele-varianten), 404-Text + «Unsere Bestseller», «Alle anzeigen» (Selbstgestalten) = 13; dazu Warenkorb-Fehlertext «ne peux pas» (Folgeaufgabe 12).
+- **Getan:** 13 fr-Übersetzungen per translationsRegister (Wortlaut wie section.product.json), «ne peut pas» korrigiert; Sicherung/Text `dropship/_fr_theme_luecken_1512.json`. Wächter `tools/fr_theme_luecken.py` (Selbsttest 10 Fälle; Felder mit eigenem _fr/.fr-Zwilling ausgenommen) → 0 Lücken; Tagesprüfungen FR-THEME + FR-THEME-TEST (Selbsttest 181).
+- Offen: deutsche Quelle «Dein Warenkorb darf nicht mehr als %{max} artikel.» ist kaputtes Deutsch (Theme-Locale, nur mit Live-Datei + Sicherung).
+
 ## 🎫 «cj mail gekommen» (15.12.2026 ~17:45 UTC)
-CJ-Gmail 17:41 UTC «Ticket Replied / Awaiting your reply» (Ticket LX1056, Portal). LX1056 laut API weiter UNSHIPPED. Betreiber bekam fertigen englischen Antworttext fürs Portal (Versand + Ausgangsdatum, ggf. welche Variante fehlt; kein Storno). Nachprüfung über die Bestell-Ampel.
+CJ-Gmail 17:41 UTC «Ticket Replied / Awaiting your reply» (Ticket LX1056, Portal). LX1056 laut API weiter UNSHIPPED. Betreiber bekam fertigen englischen Antworttext fürs Portal (Versand + Ausgangsdatum, ggf. welche Variante fehlt; kein Storno). Nachprüfung über die Bestell-Ampel. **Betreiber 15.12. ~17:55 UTC: «habe gesendet» (Ticket-Antwort im Portal).** BFS-Entwurf noch NICHT gesendet (Gmail «Gesendet» leer).
 
 ## 🎭 Routine-Runde 15.12.2026 16:25 UTC: Schutz- und Kostümmasken raus aus Hautpflege (Folgeaufgabe 9, Teil 1)
 - **Gemessen:** 998 aktive mit Tag `hautpflege`, 30 davon Staub-/Atemschutz-, Sport-, Velo/Ski- und Halloween-Masken. Ursache `cat_tags.mjs` «gesichtsmaske → beauty+hautpflege» ohne Ausnahme.

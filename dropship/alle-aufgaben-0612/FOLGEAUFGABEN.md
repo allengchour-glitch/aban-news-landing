@@ -24,6 +24,7 @@ Belege stehen im Journal (Abschnitte «🧰 Welle 2» und «🧰 Welle 1», 07.1
 
 ## Französisch
 12. **FR-Reste**: `luxe_home.help.answer_design` (Hilfetext der Startseite duzt noch), in weihnachtspyjama-familie das Textstück «Zur Übersicht: Geschenke & Weihnachten» → «Vue d'ensemble : Cadeaux & Noël» vor jedem weiteren `--live`, `aus-tiktok-und-instagram` (body_html, meta_description) auf «vous», 4 veraltete FR-Texte der Batch-9-Seiten (viral-hits zuerst), Shopify-Systemtext `shopify.notices.cart.too_many_line_items_error` («ne peux pas» → «ne peut pas»). 93 veraltete FR-Übersetzungen insgesamt: erst nach dem Text-KI-Entscheid (Groq «Developer» / Gemini-Schlüssel).
+   ✅ **Teil erledigt 15.12.2026:** «ne peux pas» → «ne peut pas» (Warenkorb-Fehlertext) und 13 sichtbare deutsche Theme-Texte auf /fr/ übersetzt; Wächter `tools/fr_theme_luecken.py` (Tagesprüfung FR-THEME). Offen bleiben die übrigen Punkte dieser Zeile.
 13. **Theme (nur mit Live-Datei, Sicherung und Betreiber-Ja):** `snippets/mega-menu-list.liquid` Z. 15 trägt «Alles in «X» ansehen →» fest deutsch (19× auf /fr/); Vorschlag `{% if request.locale.iso_code == 'fr' %}Tout voir dans «{{ parent_link.title }}»{% else %}Alles in «{{ parent_link.title }}» ansehen →{% endif %}`.
 
 ## Wächter und Technik

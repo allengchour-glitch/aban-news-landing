@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-15 12:07 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-15 17:49 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 182 · **117 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 21, keine: 4; Preisspanne > 2×: 18) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 175 · **110 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 86, teilweise: 21, keine: 3; Preisspanne > 2×: 16) · 1 CJ-Variante: 64 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -64,12 +64,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Herbst/Winter Press-on Nägel (`herbst-winter-press-on-nagel-859520`) | 12 | 12 | 2.55–2.55 | 15.90 | XS-Long Ladder Ruby, XS-Short Ladder Ruby, XS-Super Short Ladder Ruby, S-Long Ladder Ruby |
 | Portabler HD-Heimprojektor (`portabler-hd-heimprojektor-203584`) | 12 | 12 | 61.99–102.31 | 153.90 | Basic Edition-US, Basic Edition-EU, Basic Edition-UK, Basic Edition-AU |
 | Alice Wonderland aufklebbare Nägel (`alice-wonderland-aufklebbare-nagel-669824`) | 12 | 12 | 2.41–2.41 | 21.90 | Short Ladder-Extra Small XS, Short Ladder-Small Size S, Short Ladder-Medium M, Short Ladder-Large L |
-| Häschen Kissen 40 cm (`haschen-kissen-40-cm-21f138`) | 12 | 0 | 3.56–7.83 | 24.90 | Brown-40cm, Cream colored-60cm, Cream colored-40cm, Grey-40cm |
 | Boxhandschuhe · Taekwondo-Handschutz (`boxhandschuhe-taekwondo-handschutz-36ab86`) | 11 | 11 | 6.48–6.48 | 16.90 | White-XL-Gloves, White-M-Gloves, White-L-Foot protection, White-2XL-Foot protection |
 | Sturmfeuerzeug mit Power-Display und Puncher (`sturmfeuerzeug-mit-power-display-und-puncher-605700`) | 10 | 10 | 6.38–6.38 | 19.90 | HB198 Blue, HB198 Black Brushed, HB198 Flame Red, HB198 Orange |
 | Floral Lederkartenbeutel (`floral-lederkartenbeutel-616000`) | 10 | 10 | 2.99–2.99 | 16.90 | 1 Light Pink, 2 Rose Red, 3 Deep Pink, 4 Yellow |
 | Magnetisches Bluetooth-Tastatur-Set für iPad (`magnetisches-bluetooth-tastatur-set-fur-ipad-648100`) | 10 | 10 | 32.12–43.14 | 78.90 | Y Deep Space Black-iPAD 11, Y Deep Space Black-iPad Air11, Y Deep Space Black-iPad Pro11, Y Deep Space Black-13 inch IPad Air |
-| Weihnachtliche Fussmatte, rutschfest, 40×60 cm (`weihnachtliche-fussmatte-rutschfest-40-60-cm-648400`) | 10 | 10 | 2.12–2.12 | 22.90 | Floor Mat 1-80×120cm, Floor Mat 2-80×120cm, Floor Mat 3-80×120cm, Floor Mat 4-80×120cm |
 | Windspiel Kolibri für Garten & Balkon (`windspiel-kolibri-fur-garten-balkon-630300`) | 9 | 9 | 3.46–3.46 | 15.90 | Hummingbird Style A-17x30cm, Hummingbird Style B-17x30cm, Gold Wing Finch-17x30cm, Robin-17x30cm |
 | Magnetisches L-förmiges Ladekabel für diverse Geräte (`magnetisches-l-formiges-ladekabel-fur-diverse-947712`) | 9 | 9 | 3.87–3.87 | 16.90 | Red-8PIN, Red-Micro USB, Red-Typc, Black-8PIN |
 | Gestreifter Natursteinring für Damen (`gestreifter-natursteinring-fur-damen-604801`) | 9 | 6 | 2.93–2.93 | 22.90 | Lapis Lazuli-6, Lapis Lazuli-7, Lapis Lazuli-8, Pearl-6 |
@@ -83,7 +81,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Halteseil für Haustiere (`halteseil-fur-haustiere-607300`) | 8 | 8 | 2.9–2.9 | 22.90 | Mint Green, Grape Purple, Minute Maid, Sea Salt Blue |
 | Nagelclipper für Senioren – 5,7 cm & 8 cm (`nagelclipper-fur-senioren-5-7-cm-8-cm-138112`) | 8 | 8 | 2.18–5.51 | 19.90 | 3028is 5.7cm long, 3029is 5.7cm long, 30018is 8cm long, 30019is 8cm long |
 | Schwarze Sportuhr für Herren, 10 mm (`schwarze-sportuhr-fur-herren-10-mm-633000`) | 8 | 8 | 4.86–5.14 | 17.90 | Belt Rose Gold Black, Belt Black Shell Black, Belt Silver Case Black, Belt Silver Case Blue Surface |
-| Uhrenarmband mit Kette und Strass (`uhrenarmband-mit-kette-und-strass-993152`) | 8 | 8 | 3.96–3.96 | 16.90 | Black-38 Mm40mm 41mm, Black-42 Mm44mm 45mm, Silver-38 Mm40mm 41mm, Silver-42 Mm44mm 45mm |
 | Trendige Velo-Schultertasche für Sport & Freizeit (`trendige-velo-schultertasche-fur-sport-freizei-959488`) | 7 | 7 | 5.51–5.51 | 18.90 | Green, Blue, Rose pink, Light Grey |
 | Rollender Messerschärfer mit Diamantbeschichtung (`rollender-messerscharfer-mit-diamantbeschichtu-627600`) | 6 | 6 | 9.95–11.5 | 28.90 | Wood Black Leather, Wood Color Graywall, Black, Set1 |
 | Bucheriti Cat's Eye Press-on Nägel (`bucheriti-cat-s-eye-press-on-nagel-867712`) | 6 | 6 | 4.87–4.87 | 17.90 | XS Short Square, S Short Square, M Short Square, XS Short Ladder |
@@ -113,13 +110,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Smartwatch mit HD-Display & Gesundheitsmonitoring (`smartwatch-mit-hd-display-gesundheitsmonitorin-622100`) | 4 | 4 | 15.71–16.48 | 36.90 | F59plus Vinyl, F59plus Ryuguang Silver Glue, F59plus Rose Gold, F59plus Black Leather |
 | Keramik-Vorratsdose für Gewürze (`keramik-vorratsdose-fur-gewurze-736000`) | 4 | 4 | 4.01–5.8 | 23.90 | Chiba 670ml, Chiba 1200ml, Little Yellow Flower 670ml, Little Yellow Flower 1200ml |
 | Nagelschmuck-Set Gold und Silber · Mondform (`nagelschmuck-set-gold-und-silber-mondform-914752`) | 4 | 0 | 2.19–2.19 | 16.90 | Gold-100PCS, Silver-100PCS, Champagne gold-100PCS, K gold-100PCS |
-| Portabler Zahnbürsten-Desinfektionsbox (`portabler-zahnbursten-desinfektionsbox-723840`) | 4 | 4 | 8.44–8.44 | 17.90 | Pink, Sky Blue, Thin green, Pure white |
 | Ausziehbares Staufach für Mittelkonsole (`ausziehbares-staufach-fur-mittelkonsole-634700`) | 3 | 3 | 5.47–5.47 | 14.90 | Old Style, New And Refreshed Model, ModelY YL |
 | Kamera Bausteine mit Ewiger Blume Deko (`kamera-bausteine-mit-ewiger-blume-deko-614700`) | 3 | 3 | 10.93–17.64 | 44.90 | Huayu Polaroid, Huayu Instant Camera Gift Box, Huayu Polaroid Greeting Card |
-| Jade-Gesichtsmaske, 2 Grössen (`jade-gesichtsmaske-2-grossen-171456`) | 3 | 3 | 4.57–15.81 | 33.90 | Light green 16X9X9cm, Light green 25X12cm, Light yellow 25X12cm |
-| IPL-Gesichtsmaske mit Lichttherapie · 3 Stufen (`ipl-gesichtsmaske-mit-lichttherapie-3-stufen-647616`) | 3 | 3 | 13.28–13.28 | 27.90 | Yellow-USB, Blue-USB, Red-USB |
 | Haarpflege-Spray (`haarpflege-spray-607400`) | 2 | 2 | 2.53–2.53 | 15.90 | 50ML-Untitled, 50ML-Original standard |
 | 3A Common Style Add Resin Jelly Glue Wear Armor · Press-on-Nägel (`3a-common-style-add-resin-jelly-glue-wear-armo-627800`) | 2 | 2 | 2.11–2.46 | 14.90 | 4 piece set, 5 piece set |
 | Eau de Parfum «Rosenduft» (`the-odour-of-roses-eau-de-parfum-630848`) | 2 | 2 | 2.1–2.1 | 14.90 | 100ml-7306a Royal Crown, 100ml-7306b Dark Rose |
 | Kissenbezug Samtoptik – Hase & Avocado (`kissenbezug-samtoptik-hase-avocado-220928`) | 2 | 2 | 2.24–2.6 | 15.90 | Rabbit fur big green love-45x45cm, Teddy Avocado-45x45cm |
-| Abstrakte Menschenkopf-Deko aus Harz (`abstrakte-menschenkopf-deko-aus-harz-608500`) | 2 | 2 | 6.14–10.6 | 33.90 | White, Black |
