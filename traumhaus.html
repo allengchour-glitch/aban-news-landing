@@ -234,7 +234,7 @@ canvas{display:block}
   #uhr{font-size:1rem;padding:9px 13px;font-weight:900}
   .needs{font-size:.64rem;min-width:104px;gap:2px;padding:7px 9px}
   .needs .nbar{height:6px}
-  #achBtn{width:46px;height:46px;font-size:1.2rem}
+  #achBtn{min-width:46px;height:46px;font-size:1.2rem;padding:0 10px}
   #modeBtn,#lebenBtn{font-size:1.05rem;padding:14px 24px}
   #tipRow{font-size:.74rem}
 }
@@ -553,7 +553,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
      Jetzt rechts unter der Geldanzeige, rechtsbuendig, mit gedeckelter Breite —
      dort ist bis zu den runden Knoepfen am rechten Rand nichts. -->
 <div id="achToast" style="position:fixed;top:calc(64px + env(safe-area-inset-top));right:10px;max-width:min(58vw,320px);transform:translateY(-140px);z-index:26;pointer-events:none;background:#fff6dc;border:2px solid #e8b04a;border-radius:14px;padding:10px 20px;font-size:.95rem;text-align:center;box-shadow:0 10px 30px rgba(140,90,20,.35);transition:transform .5s cubic-bezier(.2,1.2,.4,1)"><div style="font-size:.7rem;letter-spacing:2px;color:#b8862a">🏆 ERFOLG FREIGESCHALTET</div><div id="achToastTxt"></div></div>
-<button id="achBtn" title="Spielmodi und Erfolge" aria-label="Spielmodi und Erfolge" style="position:fixed;left:10px;top:calc(64px + env(safe-area-inset-top));z-index:14;display:none;border:0;background:rgba(255,253,248,.95);border-radius:14px;width:48px;height:48px;font-size:1.25rem;cursor:pointer;box-shadow:0 6px 18px rgba(40,30,10,.24)"><svg class="ik" aria-hidden="true"><use href="#i-trophy"/></svg></button>
+<button id="achBtn" title="Spielmodi und Erfolge" aria-label="Spielmodi und Erfolge" style="position:fixed;left:10px;top:calc(64px + env(safe-area-inset-top));z-index:14;display:none;border:0;background:rgba(255,253,248,.95);border-radius:14px;min-width:48px;height:48px;padding:0 12px;font-size:1.25rem;font-weight:800;color:#3a2f1a;cursor:pointer;box-shadow:0 6px 18px rgba(40,30,10,.24)"><svg class="ik" aria-hidden="true"><use href="#i-trophy"/></svg><span class="ach-lbl" style="font-size:.78rem;margin-left:6px;vertical-align:middle">Missionen</span></button>
 <canvas id="minimap" width="156" height="156" style="position:fixed;left:10px;top:calc(120px + env(safe-area-inset-top));z-index:14;display:none;border-radius:50%;border:0;box-shadow:0 6px 20px rgba(20,30,15,.42);background:#3a5a34;cursor:pointer"></canvas>
 <!-- 🗺️ Grosse Karte (User: „map ist noch zu klein") — Tipp auf das Radar oeffnet die ganze Welt -->
 <div id="bigmapWrap" style="position:fixed;inset:0;z-index:60;display:none;background:rgba(12,16,12,.86);backdrop-filter:blur(3px);align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:10px">
@@ -653,7 +653,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 
    </details>
    <details class="start-details"><summary>So spielst du</summary>
-    <p id="tipRow"><b>Bewegen:</b> WASD oder Joystick. Shift zum Rennen.<br><b>Bauen:</b> „Bauen“ öffnen, etwas wählen und aufs Grundstück tippen.<br><b>Kamera:</b> ziehen, mit Q/E drehen, mit Mausrad oder zwei Fingern zoomen.<br><b>Dein Ziel:</b> Räume einrichten und die Bauabnahme bestehen.</p>
+    <p id="tipRow"><b>Bewegen:</b> WASD oder Joystick. Shift zum Rennen.<br><b>Bauen:</b> „Bauen“ öffnen, etwas wählen und aufs Grundstück tippen.<br><b>Kamera:</b> ziehen, mit Q/E drehen, mit Mausrad oder zwei Fingern zoomen.<br><b>Dein Ziel:</b> Stadt erkunden, Aufträge erledigen (Knopf „Missionen“ oben links) oder Räume einrichten und die Bauabnahme bestehen.</p>
    </details>
    <details class="start-details"><summary>Grafik &amp; Leistung</summary>
     <div class="grafik-profile" aria-label="Grafikprofil">
@@ -18634,7 +18634,7 @@ function stadtMenue(art){
   var box=document.getElementById("stadtInhalt");box.textContent="";
   if(!STADT||!OEV.lines.length){box.textContent="Das Verkehrsnetz wird vorbereitet … öffne es gleich noch einmal.";}
   else if(art==="oev")OEV.lines.forEach(function(line,idx){var card=document.createElement("details");card.className="oev-linie";var h=document.createElement("summary"),mark=document.createElement("span");mark.className="linie-marke";mark.style.background="#"+line.color.toString(16).padStart(6,"0");mark.textContent=line.id;h.appendChild(mark);h.appendChild(document.createTextNode(line.name));card.appendChild(h);var list=document.createElement("ul");Array.from(new Set(line.ids)).forEach(function(k){var st=OEV.stops[k],li=document.createElement("li"),tx=document.createElement("span");tx.textContent=st.name;var eta=document.createElement("small");eta.dataset.etaLinie=idx;eta.dataset.etaHalt=k;eta.textContent="Fahrplan wird geladen …";tx.appendChild(eta);var b=document.createElement("button");b.textContent="GPS zur Haltestelle";b.onclick=function(){var p=oevStand(line),me=spielerPos();if(p.halt&&p.stop===k&&Math.hypot(me.x-p.x,me.z-p.z)<32){if(!oevEinsteigen(idx))hint("Zum Einsteigen aus dem Auto steigen und die Aktion beenden.");}else{st.walk=stadtSichererHalt(st);if(st.walk){gpsSetz(st.walk.x,st.walk.z);el.style.display="none";}else hint("Haltestelle wird noch freigeräumt.");}};b.dataset.linie=idx;b.dataset.halt=k;li.appendChild(tx);li.appendChild(b);list.appendChild(li);});card.appendChild(list);box.appendChild(card);});
-  else{var info=document.createElement("p");info.textContent=RENNEN.best?"Dein Bestwert: "+RENNEN.best.toFixed(2)+" s":"Dein erster Bestwert wartet auf dich.";box.appendChild(info);var row=document.createElement("div");row.className="stadt-schnell";[["GPS zum Motorsportpark",function(){gpsSetz(770,320);el.style.display="none";}],["Leihwagen & Rennen starten",rennenStart]].forEach(function(a){var b=document.createElement("button");b.textContent=a[0];b.onclick=a[1];row.appendChild(b);});box.appendChild(row);}
+  else{var info=document.createElement("p");info.textContent=RENNEN.best?"Dein Bestwert: "+RENNEN.best.toFixed(2)+" s":"Dein erster Bestwert wartet auf dich.";box.appendChild(info);var row=document.createElement("div");row.className="stadt-schnell";(function(){var p=spielerPos(),fern=Math.hypot(p.x-770,p.z-340)>55;return fern?[["Zum Motorsportpark navigieren",function(){gpsSetz(770,320);el.style.display="none";hint("Fahre oder nimm X3 zum Motorsportpark. Dort startet das Rennen.");}]]:[["Leihwagen nehmen & Rennen starten",rennenStart]];})().forEach(function(a){var b=document.createElement("button");b.textContent=a[0];b.onclick=a[1];row.appendChild(b);});box.appendChild(row);}
   el.style.display="flex";el.firstElementChild.scrollTop=0;box.scrollTop=0;document.getElementById("stadtZu").focus();
 }
 function rennenStart(){
