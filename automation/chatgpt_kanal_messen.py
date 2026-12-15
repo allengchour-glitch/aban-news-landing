@@ -22,6 +22,9 @@ Kleine Zahlen: 22 Kassen sind wenig. Die Zeile nennt immer «a/b»; das Urteil �
     python3 automation/chatgpt_kanal_messen.py            # eine Zeile (höchstens alle 6 h neu gemessen, sonst aus /tmp/_chatgpt_kanal.json)
     python3 automation/chatgpt_kanal_messen.py --neu      # sofort neu messen, Bericht + Verlauf schreiben
     python3 automation/chatgpt_kanal_messen.py --selbsttest
+    python3 automation/chatgpt_kanal_messen.py --alle-laender   # altes Verhalten ohne Länderfilter (misst neu, schreibt weder Bericht noch Verlauf noch Stand)
+LÄNDERFILTER (15.12.2026): Standard = nur Besucher aus CH+LI (`session_country IN ('Switzerland', 'Liechtenstein')`, Feld per Abfrage gemessen).
+Verlauf bis 14.12. = alle Länder, ab 16.12. = CH+LI (Zeile 15.12. noch alle Länder) (Unterschied 30 T am 15.12.: ~10 % weniger Sitzungen).
 Zugang: SHOPIFY_SHOP + SHOPIFY_ADMIN_TOKEN aus der Umgebung (der Aufseher setzt sie wie bei variant_links_wache); der Host wird mit lib/shopify_host geprüft.
 Fehler (kein Zugang, Abfrage, leere Tabellen) = «unklar», nie «0». Ein unbekannter Schalter bricht mit Exit 2 ab und startet nie einen Lauf.
 """
@@ -46,6 +49,7 @@ FRISCH_H = 6
 MIN_KASSEN_CHAT = 15      # mobile ChatGPT-Kassen für ein Urteil
 MIN_KASSEN_REST = 6       # mobile Kassen der übrigen Besucher für den Vergleich
 FAKTOR_LUECKE = 0.6       # Abschluss unter 60 % des Abschlusses der übrigen = Lücke
+LAND_FILTER = "session_country IN ('Switzerland', 'Liechtenstein')"
 EINBRUCH = 0.5            # letzte volle Woche unter 50 % des Medians der drei Wochen davor = ⚠️
 
 
@@ -150,17 +154,25 @@ def ql_ausfuehren(host, token, q, timeout=60):
     return tabelle(s.get("tableData"))
 
 
-def messen(ql, tage=30):
+def basis(alle_laender=False):
+    """WHERE-Teil: nur Menschen, standardmässig nur CH+LI."""
+    h = "WHERE human_or_bot_session = 'human'"
+    return h if alle_laender else f"{h} AND {LAND_FILTER}"
+
+
+def messen(ql, tage=30, alle_laender=False):
     """ql(q) → Zeilen. Gibt die Messung zurück oder wirft (dann «unklar»)."""
+    w = basis(alle_laender)
+
     def gruppe(bed, t):
-        return trichter(ql(f"FROM sessions SHOW {FELDER} WHERE human_or_bot_session = 'human' AND {bed} "
+        return trichter(ql(f"FROM sessions SHOW {FELDER} {w} AND {bed} "
                            f"GROUP BY session_device_type SINCE -{t}d UNTIL today ORDER BY sessions DESC"))
     chat, rest = gruppe("utm_source = 'chatgpt.com'", tage), gruppe("utm_source != 'chatgpt.com'", tage)
     if summe(chat)[0] + summe(rest)[0] == 0:
         raise RuntimeError("alle Tabellen leer (Kanarienvogel)")
     wochen = [zahl(r.get("sessions")) for r in ql(
-        "FROM sessions SHOW sessions WHERE human_or_bot_session = 'human' AND utm_source = 'chatgpt.com' TIMESERIES week SINCE -35d UNTIL today")]
-    return {"tage": tage, "chat": chat, "rest": rest, "wochen": wochen,
+        f"FROM sessions SHOW sessions {w} AND utm_source = 'chatgpt.com' TIMESERIES week SINCE -35d UNTIL today")]
+    return {"tage": tage, "laender": "alle" if alle_laender else "CH+LI", "chat": chat, "rest": rest, "wochen": wochen,
             "chat60": gruppe("utm_source = 'chatgpt.com'", 60), "rest60": gruppe("utm_source != 'chatgpt.com'", 60)}
 
 
@@ -173,7 +185,7 @@ def bericht(d, jetzt):
         return z
     zeit = dt.datetime.fromtimestamp(jetzt, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     z = ["# ChatGPT-Kanal — Trichter und Lücke (Messgerät `automation/chatgpt_kanal_messen.py`)", "",
-         f"Stand {zeit}. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).", "",
+         f"Stand {zeit}. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Länder: {d.get('laender', 'alle')}, Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).", "",
          "Lesart: ChatGPT bringt rund die Hälfte der echten Besucher und legt doppelt so oft in den Warenkorb wie alle anderen. Dass nur etwa jede fünfte mobile Kasse mit einem",
          "Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt unten) KEIN Zahlungsfehler: ChatGPT-Besucher, die ihre E-Mail eingeben, kaufen so oft wie alle",
          "(8 von 15). Der Verlust liegt vor der E-Mail-Eingabe. Kleine Zahlen (Kassen im Bereich 20–30): ein Hinweis, kein Beweis.", ""]
@@ -224,9 +236,9 @@ def schreibe(d, jetzt):
         open(VERLAUF, "w", encoding="utf-8").write(alt + verlauf_zeile(d, tag) + "\n")
 
 
-def lauf(neu=False, ausgabe=print, jetzt=None, ql=None):
+def lauf(neu=False, ausgabe=print, jetzt=None, ql=None, alle_laender=False):
     jetzt = time.time() if jetzt is None else jetzt
-    if not neu and os.path.exists(STAND):
+    if not neu and not alle_laender and os.path.exists(STAND):
         try:
             s = json.load(open(STAND, encoding="utf-8"))
             if frisch(s.get("ts"), jetzt):
@@ -241,8 +253,11 @@ def lauf(neu=False, ausgabe=print, jetzt=None, ql=None):
             if not host or not token:
                 raise RuntimeError("kein Zugang (SHOPIFY_SHOP/SHOPIFY_ADMIN_TOKEN)")
             ql = lambda q: ql_ausfuehren(host, token, q)  # noqa: E731
-        d = messen(ql)
+        d = messen(ql, alle_laender=alle_laender)
         z = zeile(d)
+        if alle_laender:                       # Vergleichsmessung: Verlauf/Bericht/Stand bleiben CH+LI
+            ausgabe(z + " · alle Länder")
+            return 0
         schreibe(d, jetzt)
         json.dump({"ts": jetzt, "zeile": z}, open(STAND, "w", encoding="utf-8"), ensure_ascii=False)
         ausgabe(z)
@@ -321,6 +336,21 @@ def selbsttest():
     aus = []
     lauf(neu=True, ausgabe=aus.append, ql=ql_leer)
     pr("leere Tabellen = «unklar» (Kanarienvogel)", len(aus) == 1 and "unklar" in aus[0])
+
+    # Länderfilter: jede Abfrage trägt ihn, mit --alle-laender keine (Gegenprobe gegen einen Mutanten ohne Filter)
+    def ql_fang(liste):
+        return lambda q: liste.append(q) or [{"session_device_type": "mobile", "sessions": "5"}]
+    for alle in (False, True):
+        gesehen = []
+        messen(ql_fang(gesehen), alle_laender=alle)
+        mit = [q for q in gesehen if LAND_FILTER in q]
+        if alle:
+            pr(f"--alle-laender: keine der {len(gesehen)} Abfragen filtert auf Land", len(gesehen) == 5 and not mit and all("session_country" not in q for q in gesehen))
+        else:
+            pr(f"Standard: alle {len(gesehen)} Abfragen filtern auf CH+LI", len(gesehen) == 5 and len(mit) == 5 and all("human_or_bot_session = 'human' AND " + LAND_FILTER in q for q in gesehen))
+    aus = []
+    lauf(alle_laender=True, ausgabe=aus.append, ql=ql_fang([]))
+    pr("--alle-laender misst ohne Cache und markiert die Zeile", len(aus) == 1 and aus[0].endswith("· alle Länder"))
     print(f"SELBSTTEST {'OK' if not n[1] else str(n[1]) + ' FEHLER'} ({n[0]} Prüfungen)")
     return n[1] == 0
 
@@ -329,11 +359,11 @@ def main():
     args = sys.argv[1:]
     if "--selbsttest" in args:
         return 0 if selbsttest() else 1
-    unbekannt = [a for a in args if a not in ("--neu", "--zeile")]
+    unbekannt = [a for a in args if a not in ("--neu", "--zeile", "--alle-laender")]
     if unbekannt:
         print("unbekannter Schalter: " + " ".join(unbekannt))
         return 2
-    return lauf(neu="--neu" in args)
+    return lauf(neu="--neu" in args, alle_laender="--alle-laender" in args)
 
 
 if __name__ == "__main__":
