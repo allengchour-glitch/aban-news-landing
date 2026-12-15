@@ -995,3 +995,6 @@ slug:bildreel-buchstaben-formen-set-fur-epoxidharz
 pid:15525493113217
 slug:buchstaben-formen-set-fur-epoxidharz
 slug:vibrations-heizkissen-fur-buro-und-zuhause
+name:vielseitigerwärmeschal19070cm
+pid:16805607801223
+slug:vielseitiger-warmeschal-190-70-cm

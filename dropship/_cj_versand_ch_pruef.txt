@@ -20292,3 +20292,8 @@ mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed f
 lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+turschloss-fur-kinder-048576	1362634595178254336	16	6.48	ok	landeseite
+luxus-damenarmbanduhr-7b9081	062CFF50-8220-4F9D-A9B1-DC2E342F44ED	7	6.28	ok	landeseite
+casual-schuhe-030336	1430711898894110720	16	12.07	ok	landeseite
+hundematte-mit-motiv-937408	1392649158770429952	16	9.84	ok	landeseite
+tarn-hoodie-13f729	1FD9B77E-9EC9-4B89-B3CB-76F86FC795E6	16	10.85	ok	landeseite
