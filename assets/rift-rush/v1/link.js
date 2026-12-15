@@ -49,6 +49,15 @@ const RoomLink=(()=>{
       if(++server<servers.length)start();
       else fail(miss?'Raum nicht gefunden. Prüfe den Code.':'Verbindung fehlgeschlagen. Prüfe dein Netz und versuche es erneut.')
     }
+    // Bei einem kurz unterbrochenen Beitritt einmal neu verbinden.
+    // Nach der Platzvergabe und beim Verlassen nie automatisch neu beitreten.
+    let retried=false;
+    function joinFailed(){
+      if(hosting||retried){tryNext();return}
+      retried=true;
+      dispose();
+      retry=setTimeout(start,450)
+    }
     function send(id,obj){
       if(closed||!opened||!obj||typeof obj!=='object')return;
       const text=JSON.stringify(obj);
@@ -124,7 +133,7 @@ const RoomLink=(()=>{
         source=peer=new Peer(prefix+(hosting?code:randomId(18)),options)
       }
       catch{fail('Der Browser konnte die Online-Verbindung nicht starten.');return}
-      timer=setTimeout(tryNext,hosting?9000:12000);
+      timer=setTimeout(joinFailed,hosting?9000:12000);
       source.on('open',()=>{
         if(source!==peer||opened)return;
         if(hosting){opened=true;clearTimeout(timer);handlers.open(code,0)}
@@ -140,6 +149,7 @@ const RoomLink=(()=>{
       source.on('error',err=>{
         if(source!==peer||opened)return;
         if(err.type==='unavailable-id'&&collisions++<2){dispose();start();return}
+        if(err.type==='network'||err.type==='webrtc'){joinFailed();return}
         if(err.type==='peer-unavailable')miss=true;
         tryNext()
       });

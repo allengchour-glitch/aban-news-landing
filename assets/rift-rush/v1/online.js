@@ -13,7 +13,7 @@ const Room=(()=>{
   const wins=()=>Profiles.get(playerNames[0])?.stats.wins||0;
   const safeWins=n=>Number.isSafeInteger(n)&&n>=0?n:null;
   const safeLevel=n=>Number.isInteger(n)&&n>0&&n<=999999?n:1;
-  const player=k=>({id:k,hero:seat(0).hero,name:playerNames[0],ready:k===0,level:level(),total:wins(),wins:0});
+  const player=k=>({id:k,rift:true,hero:seat(0).hero,name:playerNames[0],ready:k===0,level:level(),total:wins(),wins:0});
   const validPerson=p=>p&&validId(p.id)&&validHero(p.hero)&&typeof p.name==='string'&&p.name.length<=14&&!!Profiles.clean(p.name);
   const validRoster=ps=>Array.isArray(ps)&&ps.length<=4&&ps.every(validPerson)&&
     ps[0]?.id===0&&ps.some(p=>p.id===id)&&new Set(ps.map(p=>p.id)).size===ps.length;
@@ -31,6 +31,7 @@ const Room=(()=>{
   function refresh(){
     if(phase!=='lobby'||choosing||game?.phase==='done')return;
     const p=mine();if(!p)return;
+    const four=players.length===4&&players.every(p=>p.rift);
     const ready=players.length>=2&&players.every(x=>x.ready);
     const label=host()?(players.length<2?'Auf Mitspieler warten':ready?'Kampf starten':'Noch nicht alle bereit'):p.ready?'Bereit ✓ · Ändern':'Bereit';
     const list=Array.from({length:4},(_,i)=>{
@@ -51,6 +52,7 @@ const Room=(()=>{
       '<p class="roomMessage" role="status">'+escapeHTML(message)+'</p>'+
       '<div class="roomCount">'+icon('user')+players.length+' / 4 · '+stages[rules.stage]+' · '+rules.hp+' HP · '+(rules.time?rules.time+' s':'∞')+'</div>'+
       '<div class="members">'+list+'</div>'+
+      (four?'<p class="roomSession">Schnapp dir den goldenen Kern für Ultimate und Nova. Im Finalduell bekommen beide volle Energie.</p>':'')+
       (players.some(p=>p.wins)?'<p class="roomSession">Pokale zählen Siege in diesem Raum.</p>':'')+
       '<button class="primary" data-act="'+(host()?'roomStart':'roomReady')+'" '+(host()&&!ready?'disabled':'')+'>'+label+'</button>'+
       '<div class="roomTools">'+btn('roomName','Name ändern')+btn('roomLevel','Level '+level())+btn('roomExit',host()?'Raum schließen':'Raum verlassen')+'</div>'+
@@ -146,7 +148,7 @@ const Room=(()=>{
           refresh()
         }else{
           seen.set(0,performance.now());
-          send({t:'hello',analog:true,level:level(),total:wins(),name:playerNames[0],hero:seat(0).hero});
+          send({t:'hello',analog:true,rift:true,level:level(),total:wins(),name:playerNames[0],hero:seat(0).hero});
           waiting('Platz wird reserviert …')
         }
         watch=setInterval(heartbeat,1000)
@@ -166,7 +168,7 @@ const Room=(()=>{
       const p=players.find(u=>u.id===k);
       if(phase==='lobby'){
         if(m.t==='hello'&&!p&&players.length<4&&validPerson({id:k,hero:m.hero,name:m.name})){
-          players.push({id:k,analog:m.analog===true,hero:m.hero,name:Profiles.clean(m.name),ready:false,level:safeLevel(m.level),total:safeWins(m.total),wins:0});
+          players.push({id:k,rift:m.rift===true,analog:m.analog===true,hero:m.hero,name:Profiles.clean(m.name),ready:false,level:safeLevel(m.level),total:safeWins(m.total),wins:0});
           message='';announce()
         }else if(p&&m.t==='level'&&(safeLevel(m.level)!==p.level||safeWins(m.total)!==p.total)){
           p.level=safeLevel(m.level);p.total=safeWins(m.total);announce()
@@ -193,7 +195,7 @@ const Room=(()=>{
       if(phase==='match'){nextLobby=m;return}
       if(renaming&&m.players.find(p=>p.id===id).name!==renaming)return;
       renaming='';
-      players=m.players.map(p=>({id:p.id,name:Profiles.clean(p.name),hero:p.hero,ready:!!p.ready,level:safeLevel(p.level),total:safeWins(p.total),
+      players=m.players.map(p=>({id:p.id,rift:p.rift===true,name:Profiles.clean(p.name),hero:p.hero,ready:!!p.ready,level:safeLevel(p.level),total:safeWins(p.total),
         wins:Number.isSafeInteger(p.wins)&&p.wins>0?p.wins:0}));
       if(mine().name!==playerNames[0])return shutdown('Spielername stimmt nicht überein. Bitte erneut beitreten.');
       rules=m.rules;phase='lobby';
@@ -201,7 +203,7 @@ const Room=(()=>{
       refresh()
     }else if(m.t==='start'&&phase==='lobby'&&mine()?.ready&&players.length>1&&
       Number.isSafeInteger(m.epoch)&&m.epoch>epoch&&Number.isInteger(m.seed)){
-      epoch=m.epoch;begin(m.seed,m.analog===true)
+      epoch=m.epoch;begin(m.seed,m.analog===true,m.rift===true)
     }else if(phase==='match'&&m.epoch===epoch){
       if(m.t==='frame')receiveFrame(m);
       if(m.t==='paused')setPaused(true);
@@ -227,16 +229,18 @@ const Room=(()=>{
     // Ältere Spielseiten verstehen nur die elf Tasten. Bei gemischten
     // Versionen bleiben die Richtungen für die ganze Runde digital.
     const analog=players.every(p=>p.id===0||p.analog);
-    send({t:'start',epoch,seed,analog});
-    begin(seed,analog)
+    // Ein noch geöffneter älterer Tab spielt mit den bisherigen Regeln.
+    const rift=players.length===4&&players.every(p=>p.rift);
+    send({t:'start',epoch,seed,analog,rift});
+    begin(seed,analog,rift)
   }
-  function begin(seed,analog){
+  function begin(seed,analog,rift){
     usePace=analog;
     phase='match';choosing=false;nextLobby=null;
     me=players.findIndex(p=>p.id===id);
     resetInputs();frameNo=0;buffer=[];received=0;
     Replay.reset();FramePacer.reset();
-    enterBattle({...rules,tab:0,mode:players.length-2,arc:0,seed,online:true,localSeat:me,
+    enterBattle({...rules,tab:0,mode:players.length-2,arc:0,seed,rift,online:true,localSeat:me,
       low:prefs.low,numbers:prefs.numbers,blood:prefs.blood,fractures:prefs.fractures,
       slots:players.map((p,i)=>({
         profile:p.name,hero:p.hero,device:i,level:1,tag:'P'+(i+1),tint:slotColors[i],
