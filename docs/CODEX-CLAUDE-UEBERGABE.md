@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Monitorberichte nach Abbruch wieder aufnehmen · 15.12.2026
+
+QUELLE Main 553fe610c, PR 3393, R466 und offene Arbeiten abgeglichen.
+GEMESSEN mit synthetischen Eingaben vor der Korrektur zwei Abfragen,
+aber nur eine Datei für zwei Firmen mit derselben ID. Der zweite Lauf
+im selben Monat deutete die erste Messung als Vormonat. Der lokale
+Seitenbau kopierte drei private Testdateien ins Ausgabeziel.
+
+Der Generator prüft jetzt die ganze Liste vor einer Anfrage, speichert
+bekannte Messungen vor der HTML-Ausgabe und kann damit nach einem Abbruch
+den Bericht im selben Monat wiederherstellen. Unbekannt bleibt erneut
+prüfbar. Für private Daten den externen Ordner laut monitor/README.md
+verwenden. Der Seitenbau schliesst monitor/ aus und prüft das Ziel.
+
+GEMESSEN nach der Korrektur keine Anfrage bei ID-Konflikt, eine simulierte
+Messung für zwei gleiche Monatsläufe. Keine der drei Testdateien mitkopiert.
+Lokal 26 Monitorprüfungen, 19 Kaufknopfprüfungen und vier Prüfungen der
+Bereitstellung bestanden. Keine Kundendaten, keine Zahlung, kein Versand.
+Stripe-Zuordnung und automatische Zustellung bleiben offen. Wirtschaftliche
+Wirkung unbekannt.
+
 ## Vom Gratis-Check zum eigenen Workbook · 14.12.2026
 
 QUELLE Main c5f9efccc, Empfang vom 13.12., R466 und offene Arbeiten
