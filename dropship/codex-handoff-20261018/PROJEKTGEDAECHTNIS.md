@@ -1,3 +1,7 @@
+# R474 · Cascade Modell 1 · 15.12.2026
+
+Der Inhaber bevorzugt [Missfav Jewelry](https://www.instagram.com/reel/DgVHIAZgbGN/) als Stilreferenz für Cascade Modell 1. Für den Schnitt schlagen wir einen klaren Beat ab dem ersten Bild und rund 120 BPM vor. Die Hörprobe R472 bleibt abgelehnt. Keine Übernahme der fremden Tonspur und keine Freigabe zur Veröffentlichung.
+
 # R473 · Cascade Modell 1
 
 **15.12.2026 · Hörprobe abgelehnt.** Der Inhaber hat zur 18-sekündigen Cascade-Fassung aus R472 «musik nein» und «passt nicht» geschrieben. Diese Fassung weder für Beiträge noch für Werbung verwenden. Die Tonwahl für den Master bleibt offen.
