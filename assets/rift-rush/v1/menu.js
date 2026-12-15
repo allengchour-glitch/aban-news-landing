@@ -462,6 +462,7 @@ function settingsPanel(){
     (!game?btn('benchmark',icon('bolt')+'FPS-Test · 4 CPU · 10 s'):'')+
     toggle('fps','FPS anzeigen · F3')+toggle('smooth','Kurze Trefferpausen')+toggle('chaos','Chaos · Titanenfaust & Abpraller')+
     toggle('shake','Kamerawackeln')+toggle('numbers','Schadenszahlen')+toggle('blood','Blut & Körperteile')+
+    (prefs.blood?toggle('fractures','Knochenbrüche · Röntgen & Ton'):'')+
     title('Touch-Steuerung')+options('touch',['Automatisch','An','Aus'],['auto','on','off'].indexOf(prefs.touch))+
     (!game?btn('stats',icon('trophy')+'Statistik & Erfolge'):'')+foot())
 }
@@ -597,7 +598,9 @@ function clickAction(a,n,el){
       else if(a==='touch')prefs.touch=['auto','on','off'][n];else prefs[key]=!prefs[key];
       if(game){
         game.options.smooth=prefs.smooth;game.options.chaos=prefs.chaos;game.options.numbers=prefs.numbers;game.options.low=prefs.low;game.options.blood=prefs.blood;
+        game.options.fractures=prefs.fractures;
         if(!prefs.blood)game.ink=null;
+        if(!prefs.blood||!prefs.fractures)game.fractures.length=0;
         configureTouch()
       }
       saveData('prefs',prefs);settingsPanel();break
