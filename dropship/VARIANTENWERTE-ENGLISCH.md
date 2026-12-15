@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-15 04:22 UTC, Stand 2026-12-15 04:27 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-15 04:22 UTC, Stand 2026-12-15 04:32 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **3'058**
-- Optionen mit englischen Werten (Kandidaten): 114
+- Produkte gesehen: **5'438**
+- Optionen mit englischen Werten (Kandidaten): 186
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 310
+- Werte mit unbekanntem Wort (unverändert): 432
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 5
+- übersprungen «kleidungsstueck-im-wert»: 6
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -69,5 +69,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `⟨satzbau:praeposition⟩` 12, `tea` 11, `hat` 10, `insert` 9, `degrees` 8, `rope` 8, `modelle` 6, `size` 6, `snake` 6, `⟨satzbau:adjektiv-vor-nomen⟩` 6, `waist` 6, `cherry` 5, `one` 5, `blossom` 5, `soft` 5, `bright` 4, `milk` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `drei` 3, `light` 3, `elephant` 3, `background` 3, `elektrisch` 3, `pure` 3, `hut` 3, `bead` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `brushed` 3, `×` 3, `⟨satzbau:adjektivfolge⟩` 3, `roman` 3, `rod` 3, `c6color` 3, `haqing` 3, `pin` 2, `rimmed` 2, `horse` 2, `lagen` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `four` 2, `ball` 2, `base` 2, `electric` 2
+`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `tea` 13, `one` 13, `⟨satzbau:praeposition⟩` 12, `hat` 10, `insert` 9, `⟨satzbau:adjektiv-vor-nomen⟩` 8, `degrees` 8, `rope` 8, `hot` 7, `blossom` 7, `modelle` 6, `size` 6, `snake` 6, `cherry` 6, `handle` 6, `waist` 6, `stone` 6, `washed` 6, `bright` 5, `milk` 5, `soft` 5, `meter` 5, `light` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `elegant` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `ice` 4, `otg` 4, `drei` 3, `elephant` 3, `background` 3, `elektrisch` 3, `pure` 3, `hut` 3, `star` 3, `bead` 3, `dragon` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `smoke` 3, `two` 3, `brushed` 3, `×` 3, `roman` 3, `rod` 3
 

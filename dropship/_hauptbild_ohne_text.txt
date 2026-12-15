@@ -67262,3 +67262,16 @@ gid://shopify/Product/16803739304327	umgestellt	13	gid://shopify/MediaImage/7863
 gid://shopify/Product/16803739271559	alle-mit-text	-
 gid://shopify/Product/16803739238791	schon-sauber	1
 gid://shopify/Product/16803739173255	schon-sauber	0
+gid://shopify/Product/16803739140487	umgestellt	6	gid://shopify/MediaImage/78639052980615	gid://shopify/MediaImage/78639053013383
+gid://shopify/Product/16803739074951	schon-sauber	0
+gid://shopify/Product/16803739009415	schon-sauber	3
+gid://shopify/Product/16803738943879	schon-sauber	0
+gid://shopify/Product/16803738911111	schon-sauber	0
+gid://shopify/Product/16803738878343	schon-sauber	2
+gid://shopify/Product/16803738845575	umgestellt	20	gid://shopify/MediaImage/78639030436231	gid://shopify/MediaImage/78639030468999
+gid://shopify/Product/16803738812807	schon-sauber	0
+gid://shopify/Product/16803475194247	schon-sauber	0
+gid://shopify/Product/16803475095943	schon-sauber	0
+gid://shopify/Product/16803474932103	schon-sauber	0
+gid://shopify/Product/16803474702727	schon-sauber	0
+gid://shopify/Product/16803474669959	schon-sauber	0
