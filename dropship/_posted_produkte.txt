@@ -973,3 +973,6 @@ slug:kaffeebereiter-mit-filter-und-tragetasche-d67829
 slug:bildreel-amethystarmband-mit-sonnenblumen-perlen
 pid:16800287949191
 slug:amethystarmband-mit-sonnenblumen-perlen
+slug:bildreel-plusch-tiertragetasche-fur-kleine-haustiere
+pid:16800918471047
+slug:plusch-tiertragetasche-fur-kleine-haustiere
