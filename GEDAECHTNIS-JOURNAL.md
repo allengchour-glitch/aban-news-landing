@@ -33,6 +33,12 @@
 
 
 
+
+## 📨 Zwei Briefe der Ausgleichskasse Bern vom 11.12.2026 (Betreiber-Fotos 15.12.2026 ~16:00 UTC; hier ohne Personendaten und ohne Codes)
+1. **Anschlussbestätigung «für Arbeitgebende»**, angeschlossen ab 01.07.2026, mit Abrechnungsnummer (nur im Entwurf, nicht im Repo). Nach Plan (`dropship/BUCHHALTUNG-STEUERN.md`) als fertiger Antwortentwurf im BFS-Thread Ticket 982485 an uid@bfs.admin.ch angelegt (Gmail-Entwurf `r3712927881771704864`, 1 Anhang = Foto Seite 1). Gesendet wird nur auf «senden». Danach kommt die UID per Brief vom BFS → erst dann Pinterest-Steuerfeld.
+2. **ePortal-Zugang** (my.akbern.ch), Registrierungs-ID + Code einmalig gültig bis 10.01.2027 — Codes stehen NUR auf dem Brief, nie ins Repo/Journal. Betreiber-Schritt, nicht dringend.
+- Auffällig: Brief nennt «Arbeitgebende», gemeldet war Selbständigerwerbender. Kann bedeuten: jährliche Lohnmeldung (0 Lohn). Bei der Wiedervorlage 22.12. mitprüfen, ob die Kasse dazu noch etwas schreibt.
+
 ## 15.12.2026 · Warenkorb-Mails Wirkung (nach ~12 h)
 Zoho info@: keine Kundenantworten auf die 5 Mails vom 14.12. Shopify: seit 14.12. 20:00 UTC keine neue Bestellung ausser #1063 (19:35 UTC, vor den Mails, nicht aus ihnen). Zu früh für ein Urteil; nächste Messung 18.12.
 
