@@ -1,0 +1,41 @@
+# LuxeStyle · Morgenlauf vom 15. Dezember 2026
+
+R467 · Europe/Zurich · [Tagesprotokoll](https://github.com/allengchour-glitch/aban-news-landing/blob/codex/luxestyle-claude-handoff-20261018/dropship/codex-handoff-20261018/TAGESPROTOKOLL.md) · Shopify 94368563585, luxestyle.ch, CHF und Metricool 6227837 mit allen sechs Kanalidentitäten bestätigt. Letzte dokumentierte Revision vor diesem Lauf war R466 vom 13.12. Für den 14.12. liegt in diesem Protokoll kein Laufbeleg vor.
+
+## Erledigt
+
+- **KAUFZIEL_20261212 erreicht.** Shopify-Fenster nach 12.12. um 12.59.23 UTC bis einschliesslich 15.12. um 07.09.40 UTC aufsteigend vollständig, hasNextPage=false. Erster Treffer #1063 am 14.12. um 20.35.49 Zürich, CHF 31.80, PAID, test=false, cancelledAt=null, Erstattung CHF 0.00. Erfolgreiche Nicht-Test-SALE über Shopify Payments CHF 31.80. Nur diese Wache ist beendet. Keine Kanalzuordnung. Die gesonderte Versandprüfung zeigt im CJ-Abgleich UNSHIPPED und in Shopify UNFULFILLED.
+- **TikTok-Kaufweg live.** Beide Schlussbilder nennen «Link in Bio». Die [manuelle Kollektion](https://luxestyle.ch/collections/aus-tiktok-und-instagram) 756379189639 enthielt keines der zwei Produkte. Beide Produkte hinzugefügt und auf Platz 1 und 2 gesetzt. Der Sortierauftrag 3c88d887-aa54-4b95-857a-06a834131281 ist abgeschlossen. 54 bisherige Produkte in gleicher Reihenfolge, Beschreibung und Direktlink zur rosa Bürste erhalten. 56 Produkte. Öffentlich alle vier Wege /tt, /ig, /fr/tt und /fr/ig mit passendem UTM-Ziel, beiden Titeln, Kartenbildern, CHF-Preisen und Produktpfaden geprüft. Das klickbare Feld im TikTok-Profil bleibt unbestätigt.
+- **Französisch live.** Nur fehlende Übersetzungen ergänzt. Shopify bestätigt 25 aktuelle Felder. Mobil bei 390 × 844 px acht deutsche und französische Formularansichten anhand von Sprache, Bild, Varianten-ID, Canonical, Preis und aktivem Kaufknopf geprüft. Französische Beschreibung, SEO und erstes Variantenbild je Auswahl geprüft. Früher Zwischenspeicher auf der beigen URL zeigte noch Deutsch. Der folgende öffentliche Abruf bestätigte die neue Fassung. Beide FR-Seiten und die Bio-Kollektion bleiben noindex. Keine IndexNow-Meldung. Keine Testbestellung.
+- **MERCHANT-CH.** Google hat den neuen französischen Titel, die Beschreibung und «Sacs» für Beige übernommen. CHF 23.90, Foto und FREE_LISTINGS CH zugelassen. [Suchbericht](kaufwege-1512-r467/suche.md). Kein Feed-Eingriff.
+
+| Platz | Ziel | Produkt und Auswahl | Prüfung |
+|---|---|---|---|
+| 1 | [Tiertragetasche DE](https://luxestyle.ch/products/plusch-tiertragetasche-fur-kleine-haustiere-646400) · [FR](https://luxestyle.ch/fr/products/plusch-tiertragetasche-fur-kleine-haustiere-646400) | 16800918471047 · Beige 68540052570503, Blau 68542185111943, Rosa 68542185144711 | Je CHF 23.90, 13 Tags, alle acht Fotos überprüft, 16 FR-Felder |
+| 2 | [Armband DE](https://luxestyle.ch/products/amethystarmband-mit-sonnenblumen-perlen-260416) · [FR](https://luxestyle.ch/fr/products/amethystarmband-mit-sonnenblumen-perlen-260416) | 16800287949191 · 68537343279495 | CHF 16.90, acht Tags, vier Fotos überprüft, neun FR-Felder. Die Farbe erinnert an Amethyst, der Stein ist künstlich. |
+
+Beide ACTIVE und im Storefront kaufbar, CONTINUE, Tracking aus. Keine Treffer beim Kanalwächter und der zusätzlichen rueckhol-Prüfung. Keine Aussage zu Lager oder Lieferzeit. CJ-EU mit 68540052570503 für DE im Originalhelfer geprüft. Lokaler CJ-Lesezugang fehlt, Abbruch vor der Netzabfrage. Lager, Fracht und Marge unbekannt. Die Auftragslogik in 96c3b6b7 nennt CN. Keine Ersatzroute.
+
+## Vergleich zum 1. Dezember
+
+ShopifyQL, Kalendertage Zürich. Rohertrag laut Shopify geteilt durch Bestellungen. Die Kaufquote stammt aus der separaten Sitzungsmessung.
+
+| Zeitraum | Bestellungen | Nettoumsatz | Bruttogewinn | Pro Bestellung | Sitzungen | Kaufquote |
+|---|---:|---:|---:|---:|---:|---:|
+| 17.–30.11. | 10 | CHF 216.62 | CHF 87.88 | CHF 8.79 | 1’979 | 0,35 % |
+| 01.–14.12. | 12 | CHF 471.43 | CHF 130.04 | CHF 10.84 | 1’337 | 0,75 % |
+
+Die Stichprobe ist klein. Der Umfang der in Shopify hinterlegten Kosten ist unbekannt. Die Zusatzspalte net_sales_with_cost war ungültig. Die beiden Umsatzabfragen ohne diese Spalte gelangen. Die Zahlen belegen weder den Nettogewinn noch eine Wirkung der Preisregel. Keine Preisanpassung.
+
+## Noch offen
+
+- **Versand.** #1059 weiterhin UNFULFILLED. Fortura führt 59774 × 1 als bestellt. Nach der Störungsmeldung vom 10.12. fehlt der Versandbeleg. Zu #1061 meldet CJPacket für die verifizierte Shopify-Sendungsnummer am 14.12. um 16.39.05 Uhr «Returned to Original depot, SHANGHAI». Zeitzone des Scans offen. Kein belegter Neuversand, kein Zustelldatum. Kein Kontakt, kein Bestelleingriff. Keine neue BFS-Antwort im UID-Verlauf und kein neuer Foto- oder Rechtebeleg zum Sprüher CJYD1999610 gefunden.
+- **Metricool.** [Kalender und UUIDs](kaufwege-1512-r467/kalender.md) · [Kennzahlen](kaufwege-1512-r467/kennzahlen.md). Bestehender TikTok-Beitrag 468675630 veröffentlicht, 468956929 für 10.05 Uhr PENDING. Keine eigenen Posts oder Terminänderungen. TikTok 16.–22.12. offen, alle fünf anderen Kanäle 15.–22.12. offen. Kein nachweislich freigegebenes neues Material. Der alte Vorlauf endet im Oktober. Der [Cascade-Schnittplan](kaufwege-1512-r467/cascade.md) mit sechs Kanaltexten und der geprüften Textspur ist kein Film.
+- **Shop und Suche.** [Fototasse](kaufwege-1512-r467/fototasse.md) in beiden Grössen und Sprachen geprüft. Werbestart bleibt offen. [Klaviyo](kaufwege-1512-r467/klaviyo.md) weist bei vier Checkout-Mails zwei Hard Bounces aus. Die vier DNS-Werte sind vorhanden. Keine Änderung. Der [Wohnratgeber](https://luxestyle.ch/blogs/ratgeber/wohnen-gemutlich-einrichten-deko-tipps-fur-jeden-raum) zeigte bei 56 CH-Impressionen keinen Klick. In beiden Sprachpfaden vier verschiedene Kissen- bzw. Kissenbezug-Links, keine zusätzlichen Karten. Titelbild mit Küchengerät und deutscher Text auf FR. Eignung der vier einzelnen Varianten nicht geprüft. Artikel und Kollektionstest unverändert.
+- **Verkaufsaktion zur Freigabe.** [SEO-30 mit einem konkreten Ersatz](kaufwege-1512-r467/geschenk.md). Der Geschenkführer unter CHF 30 enthält ein Rouge zu CHF 38.90. Stattdessen das verifizierte violette Armband zu CHF 16.90 einsetzen und die Kurzfassung anpassen. Noch kein Artikel geändert.
+
+## Nächste drei Schritte
+
+1. Bei #1061 den Grund der Rücksendung und die weitere Behandlung klären. Bei #1059 Shopify und neue Fortura-Belege lesen. Keine zweite Bestellung.
+2. Im nächsten bestehenden Lauf bei der Tiertragetasche UUID -6206483509623635958 gezielt auf Auslieferung prüfen. Der neue lokale Test hat elf Fälle für Bio-Hinweise bestanden und ist nicht produktiv. Keine zweite Einplanung.
+3. Für Cascade zuerst neue Originale und Rechte prüfen. Wenn sie fehlen, einen belegten DE-/FR-Fehler weiterbearbeiten. R422/R423 erst nach vollständigem 19.12. auswerten, Änderungen vom 15.12. erst mit vollständigen Daten bis 22.12. Kein zusätzlicher Abruf.
