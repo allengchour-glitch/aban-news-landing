@@ -1,3 +1,9 @@
+# R472 · 15.12.2026 · Direktauftrag Musik und Beiträge
+
+**SOCIAL_WACHSTUM_1212** · [Tonprüfung und Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/787d0870f5b6d16fe4b74b1f3ed7659e3933c531/dropship/codex-social/antwort/kaufwege-1512-r472/ton.md). Am 16.12. um 08.05 Uhr ist für TikTok 470082590, UUID `-2842983651310221459`, bei PENDING eine zusätzliche Tonspur auf 99 und der Originalton auf 0 eingestellt. Die MP4 selbst enthält Epic Tech. Im gemeinsamen Gedächtnis und der Übergabe vermerkt. Beim nächsten Abgleich die gleiche UUID und den tatsächlich hörbaren Ton prüfen. Keine Ersatzplanung.
+
+**Cascade** · Interne 18-s-Hörprobe aus Premium. Nur die Einstiegsfrage aus R470 als möglicher öffentlicher Vergleich. Zuerst echte Aufnahmen A, B und C sowie Rechte prüfen. Weder Film noch Freigabe. Die übrigen Aufgaben aus R469 bis R471 bleiben bestehen.
+
 # R471 · 15.12.2026 · Direktauftrag Kundengewinnung
 
 [Massnahmen und Belege](https://github.com/allengchour-glitch/aban-news-landing/blob/121164bab16ebfdb4da61aadaa4534035082d2b0/dropship/codex-social/antwort/kaufwege-1512-r471/neukunden.md) · **SEO-KAUFWEG** · 13 fehlende FR-Felder am Herrenuhr-Set Magnate live ergänzt. Alle vier Farben und eine DE-Gegenprobe am Handy geprüft. **MERCHANT-CH** · Bei 55747981803905 steht der frühere DE-Titel noch in der FR-Zeile von Shopping. Beim nächsten Tagesabruf FR-Übernahme und kostenlose Einträge je CH-Ziel getrennt prüfen.

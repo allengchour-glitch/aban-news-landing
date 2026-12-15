@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 471,
-  "updatedAt": "2026-12-15T20:07:31Z",
+  "revision": 472,
+  "updatedAt": "2026-12-15T20:45:23Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92676,5 +92676,35 @@
     "organic": "58 lokale Tests für Variantenlinks. Patch im Beleg. Kein Einsatz.",
     "dailyReads": "Vorhandene Tageskennzahlen genutzt. Nur gezielte technische Gegenproben und Status des Meta-Tests bei aktiver Anzeigengruppe ohne Anzeige.",
     "next": "Google-Titel FR und FREE_LISTINGS CH für 55747981803905 nachlesen. Shopifys bestehendes Kaufpixel im Pixel Helper prüfen. Fototasse weiterhin nur Startprüfung."
+  },
+  "addendum472": {
+    "run": "R472",
+    "date": "2026-12-15",
+    "updatedAt": "2026-12-15T20:45:23Z",
+    "manual": true,
+    "previousOperationalRun": "R469",
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/787d0870f5b6d16fe4b74b1f3ed7659e3933c531/dropship/codex-social/antwort/kaufwege-1512-r472/ton.md",
+    "tasks": [
+      "SOCIAL_WACHSTUM_1212",
+      "LUXE_AUTONOM_1212"
+    ],
+    "observed": {
+      "brandId": 6227837,
+      "postId": 470082590,
+      "uuid": "-2842983651310221459",
+      "date": "2026-12-16T08:05:00+01:00",
+      "timezone": "Europe/Zurich",
+      "platform": "tiktok",
+      "state": "PENDING",
+      "mp4Music": "Epic Tech",
+      "music": "Dramatic Tension",
+      "originalVolume": 0,
+      "soundVolume": 99,
+      "heardInApp": "unknown"
+    },
+    "test": "Instagram Reel · Cascade Modell 1 · Nur Wortlaut des Einstiegs aus R470. Vergleichswert ähnlich alter 18-s-Schmuck-Reels offen. Frühestens 19.12. und mindestens 72 h nach bestätigter Veröffentlichung. Keine parallele öffentliche Musikvariante.",
+    "audio": "Interne Tonprobe 18 s aus Premium. Kein Film. Test des Musikfelds und der Tonspur lokal. Kein Anschluss an den Publisher.",
+    "next": "Gleiche UUID und Plattformton prüfen. Bei Cascade auf Originale A/B/C und Rechte prüfen. Echter Kaufempfang vor Werbeeinsatz offen.",
+    "dailyReads": "Vorhandene Tagesberichte verwendet. Aktuellen Kalender und Medien zum Musikauftrag geprüft. Keine Kontoänderungen oder neue Werbeausgaben."
   }
 }
