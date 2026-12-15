@@ -41,6 +41,10 @@
 
 
 
+
+## 📥 csv4you-Registrierung bestätigt (Betreiber-Screenshot 15.12.2026 ~19:00 UTC)
+Mail vom 13.12. 21:47: Registrierung csv4you.com abgeschlossen, Nutzung grundsätzlich gratis, Tarif je Produktzahl, **14 Tage Premium ab Registrierung → bis ~27.12.2026**. Kein Import ohne Betreiber-Wort (Schmuckzone-Regel). Erinnerung 16.12. 09:17 UTC prüft die Lizenz/Freischaltung.
+
 ## 🔐 AK-ePortal registriert (15.12.2026 ~18:50 UTC)
 Betreiber hat das ePortal-Konto der Ausgleichskasse angelegt (Mail mit Portal-ID + temporärem Passwort; beides NICHT gespeichert). Firma im Formular = Nachname (Einzelfirma, nicht änderbar bei der Registrierung — normal). Die Erinnerung 05.01. braucht die ePortal-Frage damit nicht mehr; UID-Teil bleibt.
 
