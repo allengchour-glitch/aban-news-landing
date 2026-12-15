@@ -1,6 +1,14 @@
 // Fixed-step simulation. The browser, canvas and hardware input are kept out of this file.
 const FLOOR=622, WALL=41;
 const cooldowns={skill:2.35,range:2.75,dash:.57,nova:6};
+// Bedenkzeit in Sekunden und Wahrscheinlichkeiten pro Entscheidung.
+// Alle Stufen verwenden dieselben Treffer, Lebenspunkte und Abklingzeiten.
+const botLevels=[
+  {delay:.39, pause:.24,ult:.18,nova:.025,close:.13,approach:.24,range:.12,dash:.10},
+  {delay:.255,pause:.20,ult:.34,nova:.073,close:.18,approach:.36,range:.22,dash:.18},
+  {delay:.125,pause:.08,ult:.58,nova:.123,close:.20,approach:.42,range:.34,dash:.22},
+  {delay:.082,pause:.02,ult:.58,nova:.157,close:.20,approach:.42,range:.43,dash:.22}
+];
 // Im Kampf zählen nur die Eingaben und der Startwert des Raums. Audio,
 // Partikel und andere lokale Effekte dürfen unabhängig Math.random nutzen.
 function matchRandom(seed){
@@ -65,7 +73,7 @@ class Fight{
         hp:maxHP,red:maxHP,maxHP,awakened:false,energy:this.practice||this.turbo?100:boss?60:25,
         combo:0,chain:0,action:null,cd:{dash:0,skill:0,range:0,nova:0},guard:0,block:false,riposte:null,
         inv:0,flash:0,stun:0,frozen:0,armor:0,raidPhase:0,boost:0,step:0,stepTime:0,drop:0,coyote:0,
-        inputs:{},queue:{},bot:{},think:0,ghost:0,clones:0,death:0,quiet:0,
+        inputs:{},queue:{},bot:{},think:seat.device<0&&seat.level===0 ? .4 : 0,ghost:0,clones:0,death:0,quiet:0,
         rebound:null,bowling:null,bounceCD:0,lastHit:null,parry:0,guardLock:0,escape:0,pressure:0,chase:0
       }
     });
@@ -286,13 +294,20 @@ class Fight{
   ai(f,dt){
     if(this.practice&&this.options.dummy!==2)return {guard:this.options.dummy===1};
     f.think-=dt;
+    // Auf Leicht ist ein Schlag ein kurzer Tastendruck. Gedrückthalten
+    // würde bei der längeren Bedenkzeit eine ganze Kombo auslösen.
+    if(f.level===0&&f.bot.light)f.bot={};
     if(f.think>0)return f.bot;
-    const lv=f.level, target=this.target(f);
+    const lv=f.level??0, plan=botLevels[lv], target=this.target(f);
     const a=f.bot={};
     if(!target)return a;
     const dx=target.x-f.x,dy=target.y-f.y,dist=Math.abs(dx),near=dist<83+f.hero.reach&&Math.abs(dy)<80;
     const rand=this.random;
-    f.think=(.8+rand()*.5)*[.32,.19,.125,.082][lv];
+    f.think=(.8+rand()*.5)*plan.delay;
+    // Die Kombo-Uhr läuft nach jedem Treffer von 0,83 s auf null.
+    // Auf Leicht bleibt nach jedem Treffer Zeit für einen Gegenangriff.
+    if(lv===0&&(f.action||f.chain>.4))return a;
+    if(lv===1&&f.combo>=3&&f.chain>.54)return a;
     if(f.action?.pose==='charge'&&f.action.t<(dist<425?.19:.3+lv*.08)){a.range=true;return a}
     if(f.stun>0){
       if(!f.escape&&f.pressure>=3&&rand()<.19*lv){a.guard=true;a.dash=true}
@@ -307,11 +322,11 @@ class Fight{
       a.guard=true;if(!f.cd.nova&&rand()<lv*.23)a.skill=true;
       return a
     }
-    if(rand()<[.35,.14,.08,.02][lv])return a;
+    if(rand()<plan.pause)return a;
     const link=this.links[f.team];
     if(link&&link.ally!==f&&f.energy>=100){a.ult=true;return a}
-    if(f.energy>=100&&rand()<.58&&dist<({athena:335,akari:585,medusa:510}[f.hero.id]||670)){a.ult=true;return a}
-    if(!f.action&&!f.cd.nova&&dist<330&&Math.abs(dy)<116&&rand()<.055+lv*.034){
+    if(f.energy>=100&&rand()<plan.ult&&dist<({athena:335,akari:585,medusa:510}[f.hero.id]||670)){a.ult=true;return a}
+    if(!f.action&&!f.cd.nova&&dist<330&&Math.abs(dy)<116&&rand()<plan.nova){
       a.skill=a.range=true;return a
     }
     if(dy>90&&f.y<FLOOR-5)a.down=true;
@@ -321,18 +336,18 @@ class Fight{
       else if(!f.cd.skill)a.skill=true;
       if(a.skill||a.range)return a
     }
-    if(this.options.chaos&&!f.cd.dash&&f.ground&&dist>125&&dist<286&&Math.abs(dy)<50&&rand()<.075){
+    if(lv>0&&this.options.chaos&&!f.cd.dash&&f.ground&&dist>125&&dist<286&&Math.abs(dy)<50&&rand()<.075){
       a.down=a.heavy=true;return a
     }
     if(!near&&dist>37)a[dx<0?'left':'right']=true;
     if(near){
-      if(!f.cd.skill&&rand()<.2)a.skill=true;
+      if(!f.cd.skill&&rand()<plan.close)a.skill=true;
       else if(rand()<.17+.012*lv)a.heavy=true;
       else a.light=true;
     }else if(Math.abs(dy)<85){
-      if(dist<(f.hero.id==='amaterasu'?171:320)&&!f.cd.skill&&rand()<.42)a.skill=true;
-      else if(!f.cd.range&&(f.hero.id!=='sora'||dist<170)&&rand()<.16+lv*.09)a.range=true;
-      else if(dist>255&&!f.cd.dash&&rand()<.22)a.dash=true;
+      if(dist<(f.hero.id==='amaterasu'?171:320)&&!f.cd.skill&&rand()<plan.approach)a.skill=true;
+      else if(!f.cd.range&&(f.hero.id!=='sora'||dist<170)&&rand()<plan.range)a.range=true;
+      else if(dist>255&&!f.cd.dash&&rand()<plan.dash)a.dash=true;
       else if(rand()<.025&&f.ground)a.jump=true;
     }
     if(f.ground&&(a.skill||a.range)&&rand()<.33)a.down=true;

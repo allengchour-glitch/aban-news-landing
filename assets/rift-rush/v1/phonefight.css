@@ -124,3 +124,83 @@
   }
   #battle[data-status]:not(.shared):has(#touch:not([hidden]))::after{content:attr(data-status);font-weight:700}
 }
+
+/* Einfach: zwei Reihen pro Daumen. Die breite Lücke bleibt für die Arena frei. */
+#battle:not(.shared):has(#touch.simple:not([hidden])){
+  --gap:clamp(6px,1.85vmin,12px);
+  --key:min(96px,20vmin,(var(--view-w) - 2 * var(--rim) - 5 * var(--gap)) / 4);
+  --pad-h:calc(2 * var(--key) + var(--gap));
+}
+#battle:not(.shared) #touch.simple:not([hidden]){
+  display:grid;
+  grid-template-columns:var(--key) var(--key) 1fr var(--key) var(--key);
+  grid-template-areas:"block jump . nova ult" "left right . special combo";
+  gap:var(--gap);
+}
+#battle:not(.shared) #touch.simple:not([hidden]) button{
+  position:relative;inset:auto;border-radius:23%;font-size:calc(.297 * var(--key));
+  background-image:linear-gradient(165deg,#ffffff16,transparent 55%,#04091926);
+  text-shadow:none;line-height:1;
+}
+#touch.simple [data-touch=left]{grid-area:left}
+#touch.simple [data-touch=right]{grid-area:right}
+#touch.simple [data-touch=jump]{grid-area:jump}
+#touch.simple [data-touch=guard]{grid-area:block}
+#touch.simple [data-touch=light]{grid-area:combo;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em}
+#touch.simple [data-touch=light]::after{content:'Halten';font:700 max(10px,calc(var(--key) * .155))/1 Barlow,sans-serif;letter-spacing:.06em;color:#ffedee}
+#touch.simple [data-touch=nova]{grid-area:nova}
+#touch.simple [data-touch=ult]{grid-area:ult}
+#battle:not(.shared) #touch.simple:not([hidden]) [data-touch=special]{
+  grid-area:special;--meter:#61bbff;font-size:calc(.254 * var(--key));
+}
+#battle:not(.shared) #touch.simple [data-touch=special]:not(.charging){background-color:#165d9f;color:#fff}
+#battle:not(.shared) #touch.simple button.charging::after{
+  inset:auto 15% 18%;height:5%;min-height:3px;border-radius:4px;mask:none;
+  background:linear-gradient(90deg,var(--meter) var(--charge),#475167 0);
+}
+#battle:not(.shared) #touch.simple button.held{transform:scale(.96)}
+@media (orientation:landscape){
+  #battle:not(.shared):has(#touch.simple:not([hidden])){
+    --key:min(clamp(48px,var(--view-h) * .156,88px),(var(--view-w) - 2 * var(--rim) - 4 * var(--gap) - 68px) / 4);
+    --arena-h:min(var(--view-w) * .5625,var(--view-h) - var(--rim) - var(--pad-h) - var(--gap));
+    --top:calc(var(--safe-t) + (var(--view-h) - var(--rim) - var(--pad-h) - var(--gap) - var(--arena-h)) / 2);
+  }
+  #battle:not(.shared):has(#touch.simple:not([hidden])) .square{
+    inset:auto auto calc(var(--deck) + (var(--key) - 44px) / 2) calc(var(--safe-l) + var(--view-w) / 2 - 22px);
+  }
+  #battle:not(.shared):has(#touch.simple:not([hidden])) #fps{
+    inset:auto auto calc(var(--deck) + var(--step) + var(--key) / 2) calc(var(--safe-l) + var(--view-w) / 2);
+    transform:translate(-50%,50%);width:auto;font-size:12px;padding:.3em .5em;white-space:nowrap;
+  }
+}
+@media (orientation:landscape) and (min-aspect-ratio:2/1){
+  #battle:not(.shared):has(#touch.simple:not([hidden])){
+    --arena-h:min(var(--view-h),(var(--view-w) - 2 * var(--rim) - 4 * var(--step)) * .5625);
+    --top:calc(var(--safe-t) + (var(--view-h) - var(--arena-h)) / 2);
+  }
+  #battle:not(.shared):has(#touch.simple:not([hidden])) .square{
+    inset:calc(var(--safe-t) + var(--rim)) calc(var(--safe-r) + var(--rim)) auto auto;
+  }
+  #battle:not(.shared):has(#touch.simple:not([hidden])) #fps{
+    inset:calc(var(--safe-t) + var(--rim)) auto auto calc(var(--safe-l) + var(--rim));transform:none;
+  }
+}
+
+/* Die Tastenhilfe ist auch während einer Pause erreichbar. */
+.mbody .assistBox{display:grid;gap:.7em;margin:1em 0}
+.mbody .assistBox:first-child{margin-top:0}
+.mbody .assistBox h3,.mbody .assistBox p{margin:0}
+.mbody .assistBox p{color:#d1d6e4;font-size:.98em}
+.mbody .assistBox p b{color:#ffe454}
+.mbody .assistBox button,.mbody button[data-act=botGroup],.mbody button[data-act=level]{min-height:44px}
+.mbody .opts:has([data-act=botGroup],[data-act=level]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mbody .opts button:is([data-act=botGroup],[data-act=level]){min-width:0;padding-inline:0}
+.helperDialog .assistBox h3{display:none}
+.touchGuide{display:grid;gap:.25em}
+.touchGuide>div{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:.75em;border-top:1px solid var(--line);padding:.42em 0}
+.touchGuide>div b{color:#88d8ff;background:#121827;border:1px solid #36415c;padding:.32em .2em;text-align:center;border-radius:.32em}
+.touchGuide>div:last-child b{color:var(--y)}
+.touchGuide>div span{font-size:.97em}
+@media (max-width:360px){
+  .mbody .opts button:is([data-act=botGroup],[data-act=level]){font-size:.9em}
+}
