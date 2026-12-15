@@ -1,3 +1,9 @@
+# R475 · Cascade · 15.12.2026
+
+Shopify 15431606829441. Modell 1 ist goldfarben, Modell 2 silberfarben. Beide kosten CHF 26.90. Titel, Beschreibungen und SEO auf Deutsch und Französisch korrigiert, vier französische Bildtexte ergänzt. Bei 390 × 844 in Chromium stimmten vier Direktlinks und die Modellwechsel in beide Richtungen je Sprache mit Foto, URL und Formular-ID überein. Keine Bestellung ausgelöst. Lokaler CSS-Test für Cascade spart bei 390 Pixeln Breite 303 Pixel Leerraum. Bei 390 × 1210 ist die Modellwahl damit direkt erreichbar. Theme unverändert. Zoom und Video noch prüfen. Zwei deutsche Bildtexte bei Modell 2 nennen noch Gold. Separates Ja für Tragefoto 77410490319239 und Paarfoto 77410490352007 angefragt. Vor einer Änderung aktuelle Zuordnung und danach FR-Übersetzungen gegenprüfen.
+
+18 Sekunden als Schnittprojekt mit drei Texteinblendungen und 44 Marken vorbereitet. Die Originale A, B und C sowie Schnitt- und Werberechte fehlen. R472 bleibt abgelehnt. Kein fertiger Film, kein neuer Termin und keine Werbeausgabe. Beleg auf `claude/luxestyle-status-tztnn1` unter `dropship/codex-social/antwort/kaufwege-1512-r475/cascade.md`.
+
 # R474 · Cascade Modell 1 · 15.12.2026
 
 Der Inhaber bevorzugt [Missfav Jewelry](https://www.instagram.com/reel/DgVHIAZgbGN/) als Stilreferenz für Cascade Modell 1. Für den Schnitt schlagen wir einen klaren Beat ab dem ersten Bild und rund 120 BPM vor. Die Hörprobe R472 bleibt abgelehnt. Keine Übernahme der fremden Tonspur und keine Freigabe zur Veröffentlichung.

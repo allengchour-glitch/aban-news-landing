@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 474,
-  "updatedAt": "2026-12-15T22:02:25Z",
+  "revision": 475,
+  "updatedAt": "2026-12-15T22:18:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92729,5 +92729,26 @@
     "preferredStyle": "Missfav Jewelry",
     "reference": "https://www.instagram.com/reel/DgVHIAZgbGN/",
     "scope": "Stilreferenz. 120 BPM als Schnittvorschlag. Kein Track freigegeben, Absage aus R473 bleibt bestehen."
+  },
+  "addendum475": {
+    "run": "R475",
+    "updatedAt": "2026-12-15T22:18:41Z",
+    "manual": true,
+    "tasks": [
+      "SOCIAL_WACHSTUM_1212",
+      "SEO-KAUFWEG"
+    ],
+    "masterId": "luxe_cascade_creolen_20261122",
+    "source": "dropship/codex-social/antwort/kaufwege-1512-r475/cascade.md",
+    "productId": "15431606829441",
+    "variants": [
+      "67870931517831",
+      "67870931550599"
+    ],
+    "shop": "Shopify 15431606829441. Modell 1 ist goldfarben, Modell 2 silberfarben. Beide kosten CHF 26.90. Titel, Beschreibungen und SEO auf Deutsch und Französisch korrigiert, vier französische Bildtexte ergänzt.",
+    "mobile": "Bei 390 × 844 in Chromium stimmten vier Direktlinks und die Modellwechsel in beide Richtungen je Sprache mit Foto, URL und Formular-ID überein. Keine Bestellung ausgelöst. Lokaler CSS-Test für Cascade spart bei 390 Pixeln Breite 303 Pixel Leerraum. Bei 390 × 1210 ist die Modellwahl damit direkt erreichbar. Theme unverändert. Zoom und Video noch prüfen.",
+    "next": "Zwei deutsche Bildtexte bei Modell 2 nennen noch Gold. Separates Ja für Tragefoto 77410490319239 und Paarfoto 77410490352007 angefragt. Vor einer Änderung aktuelle Zuordnung und danach FR-Übersetzungen gegenprüfen.",
+    "cut": "18 Sekunden als Schnittprojekt mit drei Texteinblendungen und 44 Marken vorbereitet. Die Originale A, B und C sowie Schnitt- und Werberechte fehlen. R472 bleibt abgelehnt. Kein fertiger Film, kein neuer Termin und keine Werbeausgabe.",
+    "projectZipSHA256": "4ee49aa485a4f6aa0f2ba8a90002dbdb0c2b059255df649ea8928ab68dad9a25"
   }
 }

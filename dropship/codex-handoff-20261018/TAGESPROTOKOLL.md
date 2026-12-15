@@ -5341,5 +5341,8 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade und Anzeigen · R472 | Drei Schmuckfilme und vier Plattformquellen ausgewertet. Hörprobe und Export lokal geprüft, Werbetext entworfen. | Nur Ton. Keine Master-MP4. Keine neue Schaltung. Originale und Nutzungsrechte prüfen, Kaufmessung vor Budgeteinsatz bestätigen. |
 | Cascade · R473 | Rückmeldung zur 18-Sekunden-Hörprobe R472 dokumentiert. | Vom Inhaber abgelehnt. Keine Verwendung in Beiträgen oder Anzeigen. Tonwahl offen, bestehende Termine unverändert. |
 | Cascade · R474 | [Missfav Jewelry](https://www.instagram.com/reel/DgVHIAZgbGN/) als bevorzugte Stilreferenz festgehalten. | Tonwahl offen. Weder Musik noch Termine geändert. |
+| Kaufweg · R475 | Farbangaben für Cascade in DE und FR live korrigiert und vier französische Bildtexte ergänzt. | Beide Modelle je CHF 26.90. Vier Links und beide Wechsel je Sprache bei 390 × 844 geprüft. Zwei DE-Bildtexte für Modell 2 warten auf ein Ja. |
+| Handy · R475 | Kompaktere Galerie in DE und FR lokal geprüft. | Bei 390 Pixeln Breite 303 Pixel weniger Leerraum. Kein Theme geändert. |
+| Cascade · R475 | Schnittprojekt mit 44 Marken und drei Texteinblendungen erstellt. Suchhinweis in DE und FR überprüft. | Textzeiten über 540 Bildpositionen getestet. Originale und Rechte fehlen. Kein fertiger Film. |
 
 [LUXESTYLE_R469_ABEND_20261215]
