@@ -21241,7 +21241,9 @@ function loop(now){
        aber ueber diesem Kommentar steht die Beschwerde „man sieht nichts" — die Nacht war
        schon einmal zu dunkel. Wer sie wieder heller will, aendert genau die 0,13. */
     /* Stadtbild: tags mehr gerichtetes Licht, weniger gleichmaessiger Schleier; Nacht-Sockel unveraendert. */
-    sun.intensity=(0.10+dayA*1.00)*wDim;hemi.intensity=0.13+dayA*0.34;
+    /* Tag war ausgewaschen (helle Platten und Waende fast weiss, kaum Schatten-Kontrast): weniger Himmelsschleier und
+       etwas weniger Belichtung am Tag. Nacht und Daemmerung (dayA nahe 0) bleiben auf die Stelle gleich. */
+    sun.intensity=(0.10+dayA*1.06)*wDim;hemi.intensity=0.13+dayA*0.22;
     hemi.groundColor.setRGB(0.22+dayA*0.13,0.24+dayA*0.13,0.25+dayA*0.11); // nachts blau-grau statt oliv
     var warm=Math.max(0,1-dayA*1.8); // 1 bei Daemmerung/Nacht, 0 bei hohem Sonnenstand
     sun.color.setHex(0xfff5e7);if(warm>0)sun.color.lerp(new THREE.Color(0xff8a3a),warm*0.8);
@@ -21251,7 +21253,7 @@ function loop(now){
        lag alles ausserhalb der Box und wurde komplett schwarz (User-Screenshot).
        Licht UND Ziel wandern jetzt mit der Kamera mit, die Box ist immer um den Spieler. */
     _sonneAufKamera(camTx,camTz,Math.cos((hh-5.75)/14*Math.PI)*34,4+dayA*36,18); // tiefer bei Daemmerung -> lange Schatten
-    renderer.toneMappingExposure=0.62+dayA*0.34*(wetter==="sonne"?1:.86); // Wetter dimmt das Sonnenlicht, nicht nochmals den Nacht-Sockel.
+    renderer.toneMappingExposure=0.62+dayA*0.22*(wetter==="sonne"?1:.86); // Wetter dimmt das Sonnenlicht, nicht nochmals den Nacht-Sockel.
     /* 🌙 DIE NACHT WAR TAGHELL — und diese eine Zeile war der Grund.
        `scene.environmentIntensity` gibt es erst ab three.js r163; geladen ist
        r128. Die `undefined`-Abfrage hat die Abdunklung darum still uebersprungen,
