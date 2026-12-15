@@ -365,17 +365,27 @@
   "karussell-20261216T2015": {
    "basis_utc": "2026-12-16T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "vibrations-heizkissen-fur-buro-und-zuhause"
+   ],
    "letzter_versuch": "2026-12-15T20:05:46Z",
-   "mc_ids": [],
+   "mc_ids": [
+    470085722
+   ],
    "reserviert_um": "2026-12-15T20:05:46Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-16T20:15:00Z",
    "versuche": 1
   },
   "karussell-20261217T2015": {
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
+   "grund": "Vorrat leer (20:07 UTC)",
+   "letzter_versuch": "2026-12-15T20:07:12Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-15T20:07:12Z",
    "status": "offen",
    "termin_utc": "2026-12-17T20:15:00Z",
    "versuche": 0
@@ -878,66 +888,89 @@
   "pin-20261216T2050": {
    "basis_utc": "2026-12-16T20:50:00Z",
    "format": "pin",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:06:22Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:06:22Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-16T20:50:00Z",
    "versuche": 0
   },
   "pin-20261217T1340": {
    "basis_utc": "2026-12-17T13:40:00Z",
    "format": "pin",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:06:34Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:06:34Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T13:40:00Z",
    "versuche": 0
   },
   "pin-20261217T1610": {
    "basis_utc": "2026-12-17T16:10:00Z",
    "format": "pin",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:06:47Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:06:47Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T16:10:00Z",
    "versuche": 0
   },
   "pin-20261217T1840": {
    "basis_utc": "2026-12-17T18:40:00Z",
    "format": "pin",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:06:59Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:06:59Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T18:40:00Z",
    "versuche": 0
   },
   "pin-20261217T2050": {
    "basis_utc": "2026-12-17T20:50:00Z",
    "format": "pin",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:07:21Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:07:21Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T20:50:00Z",
    "versuche": 0
   },
   "pin-20261218T1340": {
    "basis_utc": "2026-12-18T13:40:00Z",
    "format": "pin",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:07:33Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:07:33Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-18T13:40:00Z",
    "versuche": 0
   },
   "pin-20261218T1610": {
    "basis_utc": "2026-12-18T16:10:00Z",
    "format": "pin",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
+   "letzter_versuch": "2026-12-15T20:07:45Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:07:45Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-18T16:10:00Z",
    "versuche": 0
   },
   "pin-20261218T1840": {
    "basis_utc": "2026-12-18T18:40:00Z",
    "format": "pin",
+   "letzter_versuch": "2026-12-15T20:07:58Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-15T20:07:58Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-18T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261218T2050": {
    "basis_utc": "2026-12-18T20:50:00Z",
@@ -2503,6 +2536,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-15T20:05:46Z",
+ "stand": "2026-12-15T20:07:58Z",
  "version": 1
 }
