@@ -34,6 +34,14 @@
 
 
 
+
+## 📊 «weiter machen und verb.» (15.12.2026 ~16:00 UTC): Einstiegsseiten + Werbung gemessen, nichts Neues zu reparieren
+- ShopifyQL 14 T nach Einstiegsseite: Startseite 294 Sitzungen / 124 mit Korb / 27 Kasse / 1 Kauf (Korbquote unplausibel hoch, vermutlich eigene/Bot-Sitzungen — nicht weiter verfolgt); Uhren-Seiten aus der Werbung ~100 Sitzungen, 0–1 Korb. Uhren-Produkte selbst sauber (8–10 Bilder, Text, Farben, 33.90–43.90). Wahrscheinlicher Bremser: Lieferzeit 10–20 Werktage vor Weihnachten — strukturell, nicht reparierbar.
+- Google Ads «Uhren-Test 1205» steht PAUSIERT (05.–15.12.: 97 Klicks, CHF 45.51, 0 Käufe); Pyjama-Kampagne ebenfalls pausiert. Microsoft (Kampagne bis 19.12.) nicht messbar: HYPD hat das Konto «nicht ausgewählt», Opus-Growth-Probezeit abgelaufen. Shopify sieht bing seit 07.12.: 24 Sitzungen, 1 Korb, 0 Käufe.
+- Abgebrochene Kassen Dez: 8 echte (26.90–119.80), Warenkorb-Mails liefen am 14.12.
+- Prozessliste: mehrere «fixer_keepalive.sh»-Zeilen sind Unter-Shells des EINEN Aufsehers (gleiche argv, PPID 1 nach setsid), kein Doppel — nicht abräumen.
+- LX1056 weiter UNSHIPPED (CJ-API 15.12.), offene Frage an Betreiber (Cowork-Nachfass) bleibt.
+
 ## 📨 Zwei Briefe der Ausgleichskasse Bern vom 11.12.2026 (Betreiber-Fotos 15.12.2026 ~16:00 UTC; hier ohne Personendaten und ohne Codes)
 1. **Anschlussbestätigung «für Arbeitgebende»**, angeschlossen ab 01.07.2026, mit Abrechnungsnummer (nur im Entwurf, nicht im Repo). Nach Plan (`dropship/BUCHHALTUNG-STEUERN.md`) als fertiger Antwortentwurf im BFS-Thread Ticket 982485 an uid@bfs.admin.ch angelegt (Gmail-Entwurf `r3712927881771704864`, 1 Anhang = Foto Seite 1). Gesendet wird nur auf «senden». Danach kommt die UID per Brief vom BFS → erst dann Pinterest-Steuerfeld.
 2. **ePortal-Zugang** (my.akbern.ch), Registrierungs-ID + Code einmalig gültig bis 10.01.2027 — Codes stehen NUR auf dem Brief, nie ins Repo/Journal. Betreiber-Schritt, nicht dringend.
