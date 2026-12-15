@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-14T21:43Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-15T00:24Z
 
-Aktive gescannt: 95 · ohne Kategorie: 95 · heute gesetzt: 69 (SCHARF, CAP 1500) · danach offen: 26 · Fehler: 0
+Aktive gescannt: 40 · ohne Kategorie: 40 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 26 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- elektrische-multifunktions-gesichtsreinigungsb-337024 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- armband-aus-kupfer-legierung-mit-halbedelstein-670976 · Schmuck → Apparel & Accessories > Jewelry
-- mannerparfum-50-ml-amber-duft-612900 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- silikon-uhrarmband-fur-garmin-approach-s2-s4-235200 · Uhren → Apparel & Accessories > Jewelry > Watches
-- ultraschall-blackhead-entferner-f78c16 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- acne-treatment-30-ml-643aef · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- ems-mikrostrom-schonheitsgerat-d81f45 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- mini-nasenhaarschneider-09b914 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- manuelle-rasierburste-fur-manner-weiche-nylonb-613632 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- akne-entferner-mit-mikro-kristall-suction-99ae14 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
 

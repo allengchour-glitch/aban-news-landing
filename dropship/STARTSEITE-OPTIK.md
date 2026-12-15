@@ -1,4 +1,4 @@
-# Startseiten-Optik (Handy 390 px) — Stand 2026-12-14T00:06Z
+# Startseiten-Optik (Handy 390 px) — Stand 2026-12-15T00:23Z
 
 Prüft die GERENDERTE Seite: Leerräume > 150 px in einer Sektion, kaputte/leere/winzige Bilder (< 64 px), waagrechtes Scrollen. Befunde doppelt abgerufen (Cache-Kopien).
 
