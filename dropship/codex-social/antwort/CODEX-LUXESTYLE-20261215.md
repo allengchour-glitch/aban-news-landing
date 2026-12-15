@@ -39,3 +39,18 @@ Die Stichprobe ist klein. Der Umfang der in Shopify hinterlegten Kosten ist unbe
 1. Bei #1061 den Grund der Rücksendung und die weitere Behandlung klären. Bei #1059 Shopify und neue Fortura-Belege lesen. Keine zweite Bestellung.
 2. Im nächsten bestehenden Lauf bei der Tiertragetasche UUID -6206483509623635958 gezielt auf Auslieferung prüfen. Der neue lokale Test hat elf Fälle für Bio-Hinweise bestanden und ist nicht produktiv. Keine zweite Einplanung.
 3. Für Cascade zuerst neue Originale und Rechte prüfen. Wenn sie fehlen, einen belegten DE-/FR-Fehler weiterbearbeiten. R422/R423 erst nach vollständigem 19.12. auswerten, Änderungen vom 15.12. erst mit vollständigen Daten bis 22.12. Kein zusätzlicher Abruf.
+
+## R468 · Nachmittag vom 15.12.2026
+
+Shopify 94368563585, luxestyle.ch, CHF und Metricool 6227837, Europe/Zurich mit sechs passenden Kanalidentitäten bestätigt. Die Tagesberichte inklusive FOTOTASSE-CH und CJ-EU bleiben beim Morgenstand R467. Die beendete Kaufwache wurde nicht erneut ausgeführt.
+
+- **[Kalender](kaufwege-1512-r468/kalender.md)** · Fünf heutige Veröffentlichungen bestehender Abläufe. Die Tiertragetasche 468956929 ist unter derselben UUID auf TikTok ausgeliefert. Die Ladestation auf Instagram und die Gesichtspflege auf Instagram und Facebook sind hinzugekommen. Im Planer heute Pinterest, YouTube und Threads offen, vom 16. bis 22.12. alle sechs Kanäle. Keine eigenen Posts oder neuen Termine.
+- **[Kaufwege](kaufwege-1512-r468/kaufweg.md)** · Die Ladestation ist im manuellen Bio-Regal ergänzt und auf Platz 1, 57 Artikel. Beim Pflegegerät bleiben Lieferfarbe und Wirkungsangaben in den Bildern offen. Keine Aufnahme ins Regal. 29 fehlende französische Felder bei zwei Produkten angelegt. Alle acht mobilen Seiten und vier Kurzlinks bestätigt. Keine Bestellung, kein Preis-, Feed-, Anzeigen-, Theme- oder Indexierungswechsel.
+- **[SEO-LUFT](kaufwege-1512-r468/seo.md)** · Fünf verschiedene Produktlinks im Ratgeber. Ein Anker nennt den Haushalt, vier andere Einsatzzwecke. Französische Route mit deutschem Text. Keine Änderung an der redaktionellen Auswahl.
+- **[Cascade](kaufwege-1512-r468/cascade.md)** · Beim Import mit einer Stunde Zeitversatz fehlten alle drei Einblendungen an den Prüfpunkten. Auf den Sequenzbeginn bezogen stimmten alle 540 Bildpositionen im lokalen Schrifttest. Originale A/B/C und Werberechte fehlen weiter. Kein fertiger Film.
+- **Versand und Post** · #1059 bleibt im Shop ohne Versandbeleg. Fortura meldete zuletzt die technische Störung. Bei #1061 zeigt CJPacket als letzten Eintrag weiterhin die Rückkehr ins Ausgangsdepot Shanghai am 14.12. um 16.39 Uhr gemäss Tracking. Shopify FULFILLED ohne erkennbares Zustelldatum. Kein neuer Nachweis für einen Weitertransport. Keine neue UID-Antwort des BFS oder neue Rechte zu CJYD1999610 gefunden. Keine Nachricht oder Nachbestellung.
+- **[Eine Freigabe](kaufwege-1512-r468/de-entwurf.md)** · Bei genau zwei bestehenden deutschen Beschreibungen die Angaben zu Ladekompatibilität und Lieferfarbe korrigieren. Nur Entwurf. Keine Änderung an den bisherigen Freigabefragen.
+
+### Nächste Kontrolle
+
+#1059 und #1061 bei neuen Versandbelegen abgleichen. Bei der Gesichtspflege erst die Ausführung belegen und Werbebilder prüfen. Einträge für die zwei geänderten Varianten beim nächsten gezielten Google-Abgleich separat nachlesen. Der Vergleich vom 08.–14.12. mit 16.–22.12. bleibt je URL und Quelle bis zu vollständigen Daten offen.
