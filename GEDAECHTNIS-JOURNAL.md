@@ -39,6 +39,10 @@
 
 
 
+
+## ✅ «rechnung bezahlt und mail gesendet» (15.12.2026 ~18:38 UTC)
+AHV-Beitragsrechnung 2026 (CHF 556.50) vom Betreiber bezahlt. BFS-Mail (Ticket 982485, Anschlussbestätigung Selbständigerwerbender) GESENDET 18:37:44 UTC (Gmail gemessen). Erinnerung 22.01. (Zahlung) gelöscht; neu 05.01.2027 08:47 UTC `trig_015afDrYBX3mCPNcYzAE2hsA`: UID-Brief/uid.admin.ch + ePortal-Frage.
+
 ## 🇫🇷 FR-Theme-Lücken (15.12.2026 ~18:10 UTC, «weiter alles verbessern»)
 - **Gemessen:** Live-Theme 5'799 übersetzbare Schlüssel; sichtbarer deutscher Text ohne fr: «Ähnliche Produkte», «Versand & Lieferung», «Rückgabe & Umtausch», «Mehr aus {kategorie} ansehen», «Videos» (Produktvorlagen lxszene + viele-varianten), 404-Text + «Unsere Bestseller», «Alle anzeigen» (Selbstgestalten) = 13; dazu Warenkorb-Fehlertext «ne peux pas» (Folgeaufgabe 12).
 - **Getan:** 13 fr-Übersetzungen per translationsRegister (Wortlaut wie section.product.json), «ne peut pas» korrigiert; Sicherung/Text `dropship/_fr_theme_luecken_1512.json`. Wächter `tools/fr_theme_luecken.py` (Selbsttest 10 Fälle; Felder mit eigenem _fr/.fr-Zwilling ausgenommen) → 0 Lücken; Tagesprüfungen FR-THEME + FR-THEME-TEST (Selbsttest 181).
