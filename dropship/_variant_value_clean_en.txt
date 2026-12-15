@@ -26846,3 +26846,5 @@ gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/6018
 gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717778823	Black-39-9cm	Schwarz-39-9 cm	2026-12-14T07:25Z
 gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717811591	Black-40-6cm	Schwarz-40-6 cm	2026-12-14T07:25Z
 gid://shopify/Product/16801270727047	Farbe	gid://shopify/ProductOptionValue/60181717844359	Black-40-9cm	Schwarz-40-9 cm	2026-12-14T07:25Z
+gid://shopify/Product/16797646553479	Farbe	gid://shopify/ProductOptionValue/60191080186247	014 Color Dots	Farbton 014 gepunktet	2026-12-15T12:16Z
+gid://shopify/Product/16797646553479	Farbe	gid://shopify/ProductOptionValue/60191080219015	016 Color Dots	Farbton 016 gepunktet	2026-12-15T12:16Z

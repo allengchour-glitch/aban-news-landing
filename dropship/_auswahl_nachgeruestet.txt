@@ -5028,3 +5028,5 @@
 16801407795591	stecker-eu	2026-12-14	hy320-4k-beamer-aus-kunststoff-620300
 16801424703879	Farbe:3:3	2026-12-15	ipl-gesichtsmaske-mit-lichttherapie-3-stufen-647616
 16801400455559	Farbe:3:3	2026-12-15	ultraschall-gesichtsmassagegerat-mit-rf-ems-febdcc
+16801397899655	Farbe:2:2	2026-12-15	gesichtsreinigungsburste-mit-ultraschall-e98ebd
+16801395966343	Farbe:2+Grösse:3:6	2026-12-15	keramikvase-r-glasiert-1-stuck-959424

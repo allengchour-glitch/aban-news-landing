@@ -5090,3 +5090,4 @@ gid://shopify/Product/16801099186567	Farbe	1
 gid://shopify/Product/16801102987655	Farbe	12
 gid://shopify/Product/16801264763271	Farbe	1
 gid://shopify/Product/16801270727047	Farbe	14
+gid://shopify/Product/16797646553479	Farbe	2
