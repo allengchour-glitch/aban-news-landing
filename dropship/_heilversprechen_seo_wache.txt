@@ -58,3 +58,5 @@
 2026-12-11	gid://shopify/Product/16781662028167	title+description	smart-bracelet-mit-herzfrequenz-blutdruck-und-436480
 2026-12-13	gid://shopify/Product/16800267370887	title+description	wasserdichter-abdeckstift-fur-tattoos-narben-617600
 2026-12-13	gid://shopify/Product/16800437600647	title+description	handgerat-zur-hochfrequenz-elektrotherapie-fdc117
+2026-12-15	gid://shopify/Product/16803468214663	title+description	akne-entferner-mit-mikro-kristall-suction-99ae14
+2026-12-15	gid://shopify/Product/16803743465863	title+description	inkontinenzunterwasche-fur-senioren-grosse-s-9a2f29
