@@ -2914,3 +2914,8 @@ gid://shopify/Product/15497445867905	ok	Rosmarinöl, ätherisch 10ml
 gid://shopify/Product/15500515082625	ok	Dreistöckiges Katzenspielzeug «Spray-painted»
 gid://shopify/Product/15502070481281	ok	3-in-1 Magnetisches Faltbares Wireless Ladegerät
 gid://shopify/Product/15507783909761	ok	Magnetischer Bithalter, multidirektional
+gid://shopify/Product/15508396835201	ok	Magnetischer Kabeleinzieher mit Nylonseil
+gid://shopify/Product/15508422099329	ok	Flüssig-Blush – Matt & Seidig
+gid://shopify/Product/15509385019777	ok	Magnetisches Silikon-Etui mit Ständer
+gid://shopify/Product/15509394030977	ok	Flüssiger Body & Face Highlighter
+gid://shopify/Product/15509394686337	ok	CAKAILA 8er-Set Flüssig-Eyeliner
