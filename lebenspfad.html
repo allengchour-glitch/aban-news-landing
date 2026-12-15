@@ -351,6 +351,7 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 <script src="/js/lebenspfad/terrain.js?v=17b632b7258b"></script>
 <script src="/js/lebenspfad/scenery.js?v=3451c0e2267c"></script>
 <script src="/js/lebenspfad/waterside.js?v=b9e001825ed7"></script>
+<script src="/js/lebenspfad/ground-detail.js?v=8823e7a839af"></script>
 <script src="/js/lebenspfad/atmosphere.js?v=554f3af1f405"></script>
 <script src="/js/lebenspfad/character-art.js?v=3c10a135efe5"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
@@ -583,6 +584,55 @@ lpArtLandmarks.forEach(function(spec){
 // ===================== Felder auf dem Pfad =====================
 // Feld-Typen: e=Ereignis, g+=Geld, g-=Kosten, h=Glück, w=Wissen, f=Freunde, m=Meilenstein (Kapitelende)
 var FTYPE_COL={e:0xffffff,"g+":0xffc21f,"g-":0xff4d4d,h:0xff5db8,w:0x2f7dff,f:0x1fd97a,m:0xff8c1f,q:0x8a5aff,x:0x1fc4c8,r:0xff7a2a,z:0xd94fd0};
+/* 🎨 Feld-Schmuck: jedes Feld bekommt ein eingelegtes Muster auf dem Deckel (Ringe, Glanz, Zeichenkranz je Feldart)
+   und einen Kranz kleiner Farbsteine auf dem Steinsockel. Flach bzw. unter Schuhhöhe: nichts ragt in den Standraum. */
+var lpFieldPatternTex={},lpStudGeo={},lpStudMat={};
+function lpFieldPattern(ty){
+  if(lpFieldPatternTex[ty])return lpFieldPatternTex[ty];
+  var S=256,cv=document.createElement("canvas");cv.width=cv.height=S;var cx=cv.getContext("2d"),c=S/2,R=S/2-2;
+  var ink=ty==="e"?"185,160,105":"255,255,255"; // weisses Ereignisfeld: warmes Gold statt Weiss auf Weiss
+  cx.translate(c,c);
+  // weiche Strahlen aus der Mitte
+  for(var r=0;r<16;r++){cx.rotate(Math.PI/8);cx.fillStyle="rgba("+ink+","+(r%2?0.055:0.02)+")";cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,R*0.74,-0.1,0.1);cx.closePath();cx.fill();}
+  // Emaille-Glanz oben links
+  var gl=cx.createRadialGradient(-R*0.35,-R*0.4,2,-R*0.2,-R*0.25,R*0.95);gl.addColorStop(0,"rgba(255,255,255,0.30)");gl.addColorStop(0.55,"rgba(255,255,255,0.05)");gl.addColorStop(1,"rgba(255,255,255,0)");
+  cx.fillStyle=gl;cx.beginPath();cx.arc(0,0,R,0,Math.PI*2);cx.fill();
+  // dunkler Rand innen: der Deckel wirkt gewölbt
+  var sh=cx.createRadialGradient(0,0,R*0.72,0,0,R);sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(30,20,10,0.20)");
+  cx.fillStyle=sh;cx.beginPath();cx.arc(0,0,R,0,Math.PI*2);cx.fill();
+  cx.strokeStyle="rgba("+ink+",0.75)";cx.lineWidth=5;cx.beginPath();cx.arc(0,0,R*0.94,0,Math.PI*2);cx.stroke();
+  cx.strokeStyle="rgba("+ink+",0.4)";cx.lineWidth=2.5;cx.beginPath();cx.arc(0,0,R*0.74,0,Math.PI*2);cx.stroke();
+  // Zeichenkranz zwischen den Ringen
+  var N=ty==="m"?12:16,rr=R*0.84,g=R*0.062;cx.fillStyle="rgba("+ink+",0.72)";cx.strokeStyle="rgba("+ink+",0.72)";cx.lineWidth=3;cx.lineCap="round";
+  function star(n,ro,ri){cx.beginPath();for(var k=0;k<n*2;k++){var a=k*Math.PI/n-Math.PI/2,q=k%2?ri:ro;cx[k?"lineTo":"moveTo"](Math.cos(a)*q,Math.sin(a)*q);}cx.closePath();cx.fill();}
+  for(var k=0;k<N;k++){cx.save();cx.rotate(k/N*Math.PI*2);cx.translate(0,-rr);
+    if(ty==="g+"){cx.beginPath();cx.arc(0,0,g,0,Math.PI*2);cx.fill();}
+    else if(ty==="g-"){cx.fillRect(-g*1.1,-g*0.32,g*2.2,g*0.64);}
+    else if(ty==="h"){cx.beginPath();cx.moveTo(0,g*0.9);cx.bezierCurveTo(-g*1.7,-g*0.2,-g*0.7,-g*1.4,0,-g*0.45);cx.bezierCurveTo(g*0.7,-g*1.4,g*1.7,-g*0.2,0,g*0.9);cx.fill();}
+    else if(ty==="w"){star(4,g*1.25,g*0.42);}
+    else if(ty==="f"){cx.beginPath();cx.arc(-g*0.62,0,g*0.6,0,Math.PI*2);cx.arc(g*0.62,0,g*0.6,0,Math.PI*2);cx.fill();}
+    else if(ty==="q"){cx.beginPath();cx.arc(0,-g*0.3,g*0.6,Math.PI,Math.PI*2.5);cx.stroke();cx.beginPath();cx.arc(0,g*1.05,g*0.22,0,Math.PI*2);cx.fill();}
+    else if(ty==="x"){cx.beginPath();cx.moveTo(-g,-g*0.3);cx.lineTo(g*0.8,-g*0.3);cx.moveTo(g*0.3,-g*0.9);cx.lineTo(g,-g*0.3);cx.moveTo(g,g*0.5);cx.lineTo(-g*0.8,g*0.5);cx.moveTo(-g*0.3,g*1.1);cx.lineTo(-g,g*0.5);cx.stroke();}
+    else if(ty==="r"){cx.fillRect(-g,-g,g,g);cx.fillRect(0,0,g,g);}
+    else if(ty==="z"){cx.beginPath();cx.moveTo(0,-g*1.2);cx.lineTo(g*0.8,0);cx.lineTo(0,g*1.2);cx.lineTo(-g*0.8,0);cx.closePath();cx.fill();}
+    else if(ty==="m"){star(5,g*1.5,g*0.62);}
+    else{star(4,g*1.1,g*0.3);cx.beginPath();cx.arc(g*1.3,-g*1.0,g*0.25,0,Math.PI*2);cx.fill();}
+    cx.restore();}
+  var tx=crispTex(cv);tx.encoding=THREE.sRGBEncoding;return (lpFieldPatternTex[ty]=tx);}
+function lpStudRing(rad,n){var key=rad.toFixed(2)+"|"+n;if(lpStudGeo[key])return lpStudGeo[key];
+  var pos=[],w=0.085,h=0.07;
+  for(var k=0;k<n;k++){var a=k/n*Math.PI*2+0.13,cx=Math.cos(a)*rad,cz=Math.sin(a)*rad;
+    var c=[[cx-w,0,cz],[cx,0,cz-w],[cx+w,0,cz],[cx,0,cz+w]],t=[cx,h,cz];
+    for(var e=0;e<4;e++){var p1=c[e],p2=c[(e+3)%4];pos.push(p1[0],p1[1],p1[2],p2[0],p2[1],p2[2],t[0],t[1],t[2]);}}
+  var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return (lpStudGeo[key]=g);}
+function lpFieldDeco(ty,rr0,disc,x,z,vparts){
+  // Muster liegt auf dem Deckel und federt mit ihm
+  var pat=new THREE.Mesh(new THREE.CircleGeometry(rr0-0.03,rr0>2?32:28),new THREE.MeshBasicMaterial({map:lpFieldPattern(ty),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1.5,polygonOffsetUnits:-1.5}));
+  pat.rotation.x=-Math.PI/2;pat.position.y=0.133;pat.name="lp-field-pattern";disc.add(pat);disc.userData.pat=pat;
+  // Farbsteine auf dem Sockelrand
+  var n=IS_COARSE?(rr0>2?12:8):(rr0>2?22:14);
+  if(!lpStudMat[ty]){var sc=ty==="e"?0xe9c46a:FTYPE_COL[ty];lpStudMat[ty]=mat(sc,sc,0.42);}
+  var studs=new THREE.Mesh(lpStudRing(rr0+0.2,n),lpStudMat[ty]);studs.position.set(x,0.16,z);studs.name="lp-field-studs";scene.add(studs);vparts.push(studs);}
 var lpBoardObjectStart=scene.children.length;
 var fields=[];
 (function(){
@@ -605,6 +655,7 @@ var fields=[];
     var disc=new THREE.Mesh(new THREE.CylinderGeometry(rr0,rr0+.08,.26,sg0),discMat); // satter Farbdeckel
     disc.material.polygonOffset=true;disc.material.polygonOffsetFactor=-1;disc.material.polygonOffsetUnits=-2;
     disc.position.set(p.x,.28+yoff,p.z);disc.receiveShadow=true;disc.castShadow=true;scene.add(disc);vparts.push(disc);
+    lpFieldDeco(ty,rr0,disc,p.x,p.z,vparts);
     if(ty!=="m"&&ty!=="e"){var trg=new THREE.Mesh(new THREE.TorusGeometry(rr0+0.12,0.09,6,22),mat(FTYPE_COL[ty],FTYPE_COL[ty],0.55));
       trg.rotation.x=Math.PI/2;trg.position.set(p.x,.39+yoff,p.z);scene.add(trg);vparts.push(trg);}
     if(ty==="m"){ // Gold-Ring + Fähnchen
@@ -639,6 +690,7 @@ var fields=[];
       var trg=new THREE.Mesh(new THREE.TorusGeometry(1.51,.07,6,20),mat(FTYPE_COL[ty],FTYPE_COL[ty],0.55));
       trg.rotation.x=Math.PI/2;trg.position.set(p.x,.39+yoff2,p.z);scene.add(trg);
       vparts2.push(sock,disc,trg);
+      lpFieldDeco(ty,1.4,disc,p.x,p.z,vparts2);
       fields.push({x:p.x,z:p.z,type:ty,disc:disc,vparts:vparts2,rsock:1.7,yoff:0,mchap:mch,prog:fk.at+(fk.rejoin-fk.at)*(j+1)/(fk.types.length+1)});
       var idx=fields.length-1;
       if(j===0)first=idx;else fields[idxPrev].nxt=idx;
@@ -910,10 +962,31 @@ function hearts(x,z){for(var i=0;i<8;i++){var sp=emojiSprite("💗",0.8+Math.ran
   sp.position.set(x+(Math.random()-0.5)*1.6,1.2,z+(Math.random()-0.5)*1.6);scene.add(sp);
   confs.push({m:sp,vx:(Math.random()-0.5)*1.2,vy:2.2+Math.random(),vz:(Math.random()-0.5)*1.2,rx:0,rz:0,life:1.6,heart:true});}}
 function updConfs(dt){for(var i=confs.length-1;i>=0;i--){var c=confs[i];c.life-=dt;
-  if(c.life<=0){scene.remove(c.m);if(c.m.material.map)c.m.material.map.dispose();c.m.material.dispose();if(c.m.geometry)c.m.geometry.dispose();confs.splice(i,1);continue;}
+  if(c.life<=0){scene.remove(c.m);if(c.m.material.map)c.m.material.map.dispose();c.m.material.dispose();if(c.m.geometry&&!c.keep)c.m.geometry.dispose();confs.splice(i,1);continue;}
   c.vy-=(c.heart?1.2:5.5)*dt;c.m.position.x+=c.vx*dt;c.m.position.y=Math.max(0.1,c.m.position.y+c.vy*dt);c.m.position.z+=c.vz*dt;
   if(!c.heart){c.m.rotation.x+=c.rx*dt;c.m.rotation.z+=c.rz*dt;}
-  if(c.m.material.opacity!==undefined)c.m.material.opacity=Math.min(1,c.life);}}
+  if(c.m.material.opacity!==undefined)c.m.material.opacity=Math.min(1,c.life*(c.fade||1));
+  if(c.spark){var ss=c.spark*Math.min(1,c.life*c.fade)*(0.75+0.25*Math.sin(c.life*40));c.m.scale.set(ss,ss,1);}}}
+/* ✨ Funken: kleine leuchtende Rauten (Sprites ohne Textur, 45° gedreht). Nur Optik, eigener Math.random wie Konfetti. */
+function lpSpark(x,y,z,hex,vx,vy,vz,life,size){if(!OPT.motion||confs.length>220)return;
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({color:hex,transparent:true,depthWrite:false,rotation:Math.PI/4,blending:THREE.AdditiveBlending}));
+  sp.scale.set(size,size,1);sp.position.set(x,y,z);scene.add(sp);
+  confs.push({m:sp,vx:vx,vy:vy,vz:vz,rx:0,rz:0,life:life,heart:true,keep:true,spark:size,fade:1/Math.min(0.5,life)});}
+function lpRimBurst(f,hex,n){if(!f||!f.disc)return;var r=f.disc.geometry.parameters.radiusTop+0.15,y=f.disc.position.y+0.2;
+  for(var i=0;i<n;i++){var a=i/n*Math.PI*2+Math.random()*0.3,sp=1.6+Math.random()*1.6;
+    lpSpark(f.x+Math.cos(a)*r,y,f.z+Math.sin(a)*r,hex,Math.cos(a)*sp,1.6+Math.random()*1.4,Math.sin(a)*sp,0.55+Math.random()*0.35,0.2+Math.random()*0.14);}}
+var lpTrailT=0;
+function lpWalkTrail(pw,hex,dt){lpTrailT-=dt;if(lpTrailT>0)return;lpTrailT=0.07;
+  lpSpark(pw.position.x+(Math.random()-0.5)*0.5,pw.position.y+0.12+Math.random()*0.5,pw.position.z+(Math.random()-0.5)*0.5,hex,(Math.random()-0.5)*0.5,0.7+Math.random()*0.6,(Math.random()-0.5)*0.5,0.5+Math.random()*0.3,0.16+Math.random()*0.1);}
+/* 🎨 Deckelmuster lebt: dreht sich beim Landen einmal schwungvoll, auf dem Feld der aktiven Figur langsam weiter; die Farbsteine funkeln. */
+function updFieldFx(dt,t){
+  var act=(G&&G.players[G.turn]&&!G.players[G.turn].done)?G.players[G.turn].tile:-1,mo=OPT.motion;
+  for(var i=0;i<fields.length;i++){var f=fields[i],pat=f.disc&&f.disc.userData.pat;if(!pat)continue;
+    var sp=f.patSpin||0;if(sp>0.002){pat.rotation.z+=dt*sp*9;f.patSpin=sp*Math.exp(-dt*2.6);}else if(sp)f.patSpin=0;
+    if(mo&&i===act&&G.phase==="idle")pat.rotation.z+=dt*0.3;}
+  var k=0;for(var ty in lpStudMat){lpStudMat[ty].emissiveIntensity=mo?0.42+0.3*Math.max(0,Math.sin(t*2.4+k*0.9)):0.42;k++;}
+  if(window._lpGroundDetail&&mo)window._lpGroundDetail.wind.value=t;}
+
 // ===== Jahreszeiten-Metapher: die Welt altert mit dem Lebensweg =====
 // Frühling (Kindheit/Schule) → Sommer (Ausbildung/Karriere) → Herbst (Familie/Reife) → Winter (Lebensabend)
 function seasonOf(ch){return ch<=1?"spring":(ch<=4?"summer":(ch<=6?"autumn":"winter"));}
@@ -2033,6 +2106,7 @@ function updMove(dt){
     for(var wi=0;wi<pw.userData.wheels.length;wi++)pw.userData.wheels[wi].rotation.x+=dd/0.33;
     if(pw.userData.car)pw.userData.car.rotation.z=Math.sin(performance.now()*0.012)*0.02;}
   animWalk(pw,true,dt,stepD);
+  if(!jump)lpWalkTrail(pw,p.col,dt); // ✨ Funkenspur in der Farbe der Figur
 }
 /* 🧍 Abstand halten: Figuren, Begleiter und Autos durchdringen sich nicht. Jede stehende Figur will in die Feldmitte,
    ein kleiner Kreis-Löser schiebt sie auseinander (wie Kugeln, die sich berühren). Wer gerade zieht, hat Vortritt:
@@ -2108,7 +2182,7 @@ function onLand(){
   // kein hartes Umsetzen mehr: die Figur steht schon in der Feldmitte, wer dort wartet, rückt zur Seite (lpSeparate)
   // 🎯 Landungs-Impact: Ring-Welle in Feld-Farbe + Feld-Icon hüpft + satter Squash + „plopp"
   var fcol=(f.disc&&f.disc.material)?f.disc.material.color.getHex():0xffffff;
-  landRing(f.x,f.z,fcol,f.type==="m");hopFieldIcon(p.tile);
+  landRing(f.x,f.z,fcol,f.type==="m");hopFieldIcon(p.tile);f.patSpin=OPT.motion?1:0;lpRimBurst(f,f.type==="e"?0xffe9a8:fcol,f.type==="m"?26:14); // ✨ Muster dreht, Funken springen vom Rand
   if(OPT.motion){var pw0=pawns[G.turn];if(pw0&&!pw0.userData.upper)pw0.userData.squash=0.75;}
   beep(300,.09,"sine",.05);setTimeout(function(){beep(180,.07,"sine",.04);},40); // weicher „plopp"
   // 😮 Near-Miss-Drama: 1 Feld neben einem Meilenstein gelandet? kurzes „Fast!"-Feedback
@@ -2594,6 +2668,19 @@ var _lpScenery=null,_lpWaterside=null;
 if(window.LPScenery){var sceneryFields=fields.map(function(f){return {x:f.x,z:f.z,radius:f.disc.geometry.parameters.radiusTop};});lpBasins.forEach(function(p){sceneryFields.push({x:p.x,z:p.z,radius:Math.max(p.rx,p.rz)+1});});
   _lpScenery=LPScenery(THREE,{scene:scene,fields:sceneryFields,terrainHeight:terrainH,chapters:CHAPTERS,anchors:lpSites.sites,coarse:IS_COARSE});window._lpScenery=_lpScenery;}
 if(window.LPWaterside){_lpWaterside=LPWaterside(THREE,{scene:scene,basins:lpBasins,fields:fields,terrainHeight:terrainH});window._lpWaterside=_lpWaterside;}
+// 🌼 Bodendetails entlang des Wegs: Grasbüschel, Blüten, Kiesel und kleine Dinge je Lebenskapitel (rein dekorativ, eigener Hash)
+if(window.LPGroundDetail){(function(){
+  var lanes=[],av=[],i,f;
+  function lane(a,b){if(a&&b&&Math.hypot(b.x-a.x,b.z-a.z)<12)lanes.push({ax:a.x,az:a.z,bx:b.x,bz:b.z});}
+  for(i=0;i<fields.length;i++){f=fields[i];if(f.nxt!==undefined)lane(f,fields[f.nxt]);else if(i<NFIELDS-1)lane(f,fields[i+1]);if(f.fork)lane(f,fields[f.fork.b]);}
+  lpSites.sites.forEach(function(s){av.push({x:s.x,z:s.z,r:s.r+0.4});});
+  lpBasins.forEach(function(p){av.push({x:p.x,z:p.z,r:Math.max(p.rx,p.rz)+1.6});});
+  if(_lpScenery&&_lpScenery.placements)_lpScenery.placements.forEach(function(p){av.push({x:p.x,z:p.z,r:Math.max(0.35,(p.footprint||0.8)*0.75)});});
+  av.push({x:fields[0].x,z:fields[0].z-3.2,r:4.6},{x:fields[0].x-4,z:fields[0].z+2,r:1.6}); // Startbanner, Bauklötze, Ballons, Kapitelschild
+  av.push({x:fields[NFIELDS-1].x,z:fields[NFIELDS-1].z,r:5.2}); // Zielbogen
+  try{window._lpGroundDetail=LPGroundDetail(THREE,{scene:scene,fields:fields,lanes:lanes,avoid:av,chapters:CHAPTERS,terrainHeight:terrainH,coarse:IS_COARSE,chapterOfField:chapterOf});}
+  catch(e){console.warn("Bodendetails ausgelassen:",e&&e.message);}
+})();}
 function updDriftBalloons(dt,t){
   if(!OPT.motion)return; // reduzierte Bewegung: Ballons stehen still
   for(var i=0;i<driftBalloons.length;i++){var b=driftBalloons[i];
@@ -2710,7 +2797,7 @@ window.__lp={
   pan:function(x,z){panOff.x=x||0;panOff.z=z||0;panning=false;return panOff;},
   zoom:function(z){if(z!==undefined)zoomK=Math.max(0.6,Math.min(1.9,z));return zoomK;},
   pawnScreen:function(i){if(!G)return null;var pw=pawns[i==null?G.turn:i];if(!pw)return null;var v=pw.position.clone();v.y+=1;v.project(camera);return {x:(v.x+1)/2,y:(1-v.y)/2,phase:G.phase};}, // Test-Only: Figur im Bild (0..1)
-  world:function(){return {scene:scene,pawns:pawns,fields:fields,camera:camera,coins:dekoCoins};}, // Test-Only: Messungen an der Szene (lesen)
+  world:function(){return {scene:scene,pawns:pawns,fields:fields,camera:camera,coins:dekoCoins,ground:terrainH};}, // Test-Only: Messungen an der Szene (lesen)
   bodies:function(){return lpSepB.map(function(b){return {id:b.id,pawn:b.pawn,r:+b.r.toFixed(3),x:+b.o.position.x.toFixed(3),z:+b.o.position.z.toFixed(3),y:+b.o.position.y.toFixed(3),w:b.w};});}, // Test-Only: Körperkreise des Abstands-Lösers
   family:function(i,partner,kids,dog,car){if(!G||!G.players[i])return null;var p=G.players[i];p.fam=p.fam||{};p.fam.partner=!!partner;p.fam.kids=kids|0;p.fam.dog=!!dog;if(car){p.items=p.items||{};p.items.auto=true;enableCar(i);}syncFam(i);placePawn(i);return (pawns[i].followers||[]).length;}, // Test-Only: Begleiter/Auto für Standbilder
   state:function(){return G;},fieldIcons:function(){return fieldSprites.length;},
@@ -2761,7 +2848,7 @@ function loop(now){
   requestAnimationFrame(loop);
   var rawDt=(now-last)/1000,dt=Math.min(0.05,rawDt);last=now;window._lastLoopT=now; // Schwarm-4: Lebenszeichen der Simulation (Checksum/Sync-Sender prüfen das)
   if(lpLocalPaused())return;
-  if(running&&G){tuneGraphics(rawDt);G.t+=dt;updBot(dt);updAfk(dt);updMove(dt);updMusic(dt);updConfs(dt);updDie(dt);updLandRings(dt);updPonds(G.t);updFlies(dt,G.t);updFam(dt);lpSeparate(dt);updTurnMarker(dt);updDucks(dt,G.t);updBalloons(G.t);updStorks(dt);updEmotes(dt);updDiscBounce(dt);updLandmarks(dt,G.t);updPawnBlobs();updClouds(dt);updButterflies(dt,G.t);updBirds(dt,G.t);updIdleLife(dt);updDekoCoins(G.t);updDriftBalloons(dt,G.t);updBdayCakes(dt);updNet();
+  if(running&&G){tuneGraphics(rawDt);G.t+=dt;updBot(dt);updAfk(dt);updMove(dt);updMusic(dt);updConfs(dt);updDie(dt);updLandRings(dt);updPonds(G.t);updFlies(dt,G.t);updFam(dt);lpSeparate(dt);updTurnMarker(dt);updDucks(dt,G.t);updBalloons(G.t);updStorks(dt);updEmotes(dt);updDiscBounce(dt);updLandmarks(dt,G.t);updPawnBlobs();updClouds(dt);updButterflies(dt,G.t);updBirds(dt,G.t);updIdleLife(dt);updDekoCoins(G.t);updFieldFx(dt,G.t);updDriftBalloons(dt,G.t);updBdayCakes(dt);updNet();
     if(window._lpWindmill)window._lpWindmill.rotation.z+=dt*(OPT.motion?1.15:0); // Windrad dreht
     if(window._lpFlag)for(var fq=0;fq<window._lpFlag.length;fq++){var _q=window._lpFlag[fq];
       _q.rotation.y=OPT.motion?Math.sin(G.t*3-fq*0.7)*0.45:0;_q.position.z=OPT.motion?Math.sin(G.t*3-fq*0.7)*0.05*fq:0;} // Fahne weht

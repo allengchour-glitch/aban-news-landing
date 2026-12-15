@@ -72,6 +72,35 @@ const TOL=0.02,TURNS=+(process.env.LP_TURNS||10);
     ok(geo.zones>300&&geo.verts>100000,'Geometrieprüfung hat gemessen',geo.zones+' Zonen ('+geo.lanes+' Wegpunkte), '+geo.verts+' Eckpunkte');
     ok(hk.length===0,'keine fremde Geometrie im Standraum der Felder und im Laufweg',hk.slice(0,12).map(k=>k+'×'+geo.hits[k]).join('; ')+(hk.length>12?' … '+hk.length:''));
     res.geometrie={zonen:geo.zones,wegpunkte:geo.lanes,eckpunkte:geo.verts,treffer:geo.hits};
+    // ---------- 2b) Bodendetails: Abstandsregeln und keine Überschneidung mit anderen Dingen ----------
+    const gd=await p.evaluate(()=>{
+      const D=window._lpGroundDetail;if(!D)return null;const W=__lp.world(),T=THREE,F=W.fields;
+      const seg=(px,pz,a,b)=>{const dx=b.x-a.x,dz=b.z-a.z;let t=((px-a.x)*dx+(pz-a.z)*dz)/(dx*dx+dz*dz||1);t=Math.max(0,Math.min(1,t));return Math.hypot(px-a.x-dx*t,pz-a.z-dz*t);};
+      const lanes=[];for(let i=0;i<F.length;i++){const f=F[i];const add=j=>{if(F[j]&&Math.hypot(F[j].x-f.x,F[j].z-f.z)<12)lanes.push([f,F[j]]);};if(f.nxt!==undefined)add(f.nxt);else if(i<143)add(i+1);if(f.fork)add(f.fork.b);}
+      let minField=9,minLane=9;D.placements.forEach(q=>{F.forEach(f=>{minField=Math.min(minField,Math.hypot(q.x-f.x,q.z-f.z));});lanes.forEach(l=>{minLane=Math.min(minLane,seg(q.x,q.z,l[0],l[1]));});});
+      // niedriger Bewuchs: kleinster Abstand zu Feldmitte und Wegmitte
+      let lowField=9,lowLane=9,n=0;const m=new T.Matrix4(),v=new T.Vector3();
+      D.roots.forEach(r=>{if(!/tuft|head|pebble/.test(r.name))return;for(let k=0;k<r.count;k+=3){r.getMatrixAt(k,m);v.setFromMatrixPosition(m);n++;F.forEach(f=>{const d=Math.hypot(v.x-f.x,v.z-f.z);if(d<lowField)lowField=d;});}});
+      // fremde Geometrie im Fussabdruck der grösseren Dinge
+      W.scene.updateMatrixWorld(true);const own=o=>{for(let q=o;q;q=q.parent)if(/LPGroundDetail/.test(q.name||''))return true;return false;};
+      const cell=4,grid=new Map();D.placements.forEach((q,i)=>{const k=Math.floor(q.x/cell)+','+Math.floor(q.z/cell);(grid.get(k)||grid.set(k,[]).get(k)).push(i);});
+      const hit={};let verts=0;
+      function test(o,mat,label){const pos=o.geometry.attributes.position;if(!pos)return;for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(mat);verts++;const gx=Math.floor(v.x/cell),gz=Math.floor(v.z/cell);
+        for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const L=grid.get((gx+a)+','+(gz+c));if(!L)continue;for(const qi of L){const q=D.placements[qi];const dx=v.x-q.x,dz=v.z-q.z;if(dx*dx+dz*dz>q.r*q.r)continue;
+          if(q.y0===undefined){q.y0=0;}const h=v.y;if(h<q.gy+0.12||h>q.gy+1.4)continue;hit[qi+'|'+label]=(hit[qi+'|'+label]||0)+1;}}}}
+      D.placements.forEach(q=>{q.gy=W.ground(q.x,q.z);});
+      W.scene.traverse(o=>{if(!o.isMesh||!o.geometry||own(o)||W.pawns.some(pw=>{for(let q=o;q;q=q.parent)if(q===pw)return true;return false;}))return;for(let q=o;q;q=q.parent)if(!q.visible)return;
+        let nm=o.name||'';for(let q=o.parent;q&&!nm;q=q.parent)nm=q.name||'';nm=(nm||o.geometry.type).replace(/:-?\d+,-?\d+$/,'');if(/terrain|Terrain/.test(nm))return;
+        const big=o.geometry.boundingSphere&&o.geometry.boundingSphere.radius>60&&!o.isInstancedMesh;if(big&&/Plane|lp-terrain/.test(nm+o.geometry.type))return;
+        if(o.isInstancedMesh){for(let k=0;k<o.count;k++){o.getMatrixAt(k,m);m.premultiply(o.matrixWorld);test(o,m,nm);}}else test(o,o.matrixWorld,nm);});
+      return {stats:D.stats,rules:D.rules,minField:+minField.toFixed(2),minLane:+minLane.toFixed(2),lowField:+lowField.toFixed(2),lowN:n,hit,verts};});
+    if(gd){
+      ok(gd.stats.instances>1500&&gd.stats.props>40,'Bodendetails vorhanden',JSON.stringify(gd.stats.types)+' · '+gd.stats.props+' grössere Dinge');
+      ok(gd.minField>=gd.rules.prop.field-0.7&&gd.minLane>=gd.rules.prop.lane-0.01,'grössere Dinge halten Abstand zu Feldern und Wegen','Feld '+gd.minField+' · Weg '+gd.minLane);
+      ok(gd.lowField>=gd.rules.tuft.field-0.9,'niedriger Bewuchs bleibt ausserhalb der Feldringe','kleinster Abstand zur Feldmitte '+gd.lowField+' ('+gd.lowN+' Stichproben)');
+      const hk2=Object.keys(gd.hit);ok(hk2.length===0,'grössere Bodendinge stehen nicht in anderer Geometrie',hk2.slice(0,10).map(k=>k+'×'+gd.hit[k]).join('; ')+(hk2.length>10?' … '+hk2.length:''));
+      res.bodendetails={stats:gd.stats,minField:gd.minField,minLane:gd.minLane,treffer:gd.hit};
+    }else ok(false,'Bodendetails vorhanden','window._lpGroundDetail fehlt');
     await ctx.close();
     // ---------- 4) echte Züge mit vier Spielenden ----------
     ({ctx,p}=await start(4,true));
