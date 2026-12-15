@@ -2833,3 +2833,7 @@ gid://shopify/Product/16800083739015	ok	Aroma-Öl-Set mit 6 Düften
 gid://shopify/Product/15449079251329	ok	Magnetischer Fliegenvorhang mit Spitze
 gid://shopify/Product/15449079415169	ok	Magnetischer Türvorhang – Insektenschutz mit Streifen
 gid://shopify/Product/15449079546241	ok	Magnetischer Moskitovorhang mit Spitzen-Design
+gid://shopify/Product/16803246670215	ok	Poren- und Akku-Entfernungs-Reinigungsspatel für das Gesicht
+gid://shopify/Product/16803880993159	ok	Portabler Nano-Mist-Sprayer Mini Handy-Steamer
+gid://shopify/Product/16803738812807	ok	Rosehip-Öl 20 ml
+gid://shopify/Product/16800315867527	ok	Magnetische künstliche Wimpern mit Wimperntusche
