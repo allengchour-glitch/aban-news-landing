@@ -982,7 +982,7 @@ function lpWalkTrail(pw,hex,dt){lpTrailT-=dt;if(lpTrailT>0)return;lpTrailT=0.07;
 function updFieldFx(dt,t){
   var act=(G&&G.players[G.turn]&&!G.players[G.turn].done)?G.players[G.turn].tile:-1,mo=OPT.motion;
   for(var i=0;i<fields.length;i++){var f=fields[i],pat=f.disc&&f.disc.userData.pat;if(!pat)continue;
-    var sp=f.patSpin||0;if(sp>0.002){pat.rotation.z+=dt*sp*9;f.patSpin=sp*Math.exp(-dt*2.6);}else if(sp)f.patSpin=0;
+    var sp=mo?(f.patSpin||0):0;if(sp>0.002){pat.rotation.z+=dt*sp*9;f.patSpin=sp*Math.exp(-dt*2.6);}else if(f.patSpin)f.patSpin=0;
     if(mo&&i===act&&G.phase==="idle")pat.rotation.z+=dt*0.3;}
   var k=0;for(var ty in lpStudMat){lpStudMat[ty].emissiveIntensity=mo?0.42+0.3*Math.max(0,Math.sin(t*2.4+k*0.9)):0.42;k++;}
   if(window._lpGroundDetail&&mo)window._lpGroundDetail.wind.value=t;}
@@ -2562,6 +2562,7 @@ function updIdleLife(dt){
   function grp(ci,slot){var g=new THREE.Group();var p=at(ci,slot);g.position.copy(p);
     // Bestehende kosmetische Ziehfolge bleibt gleich; freie Kunstplätze gelten auch für Streudeko.
     g.visible=!lpArtLandmarks.some(function(spec){var site=lpSites.get(spec.key);return Math.hypot(p.x-site.x,p.z-site.z)<site.r+3;});
+    if(g.visible)(window._lpDekoSpots=window._lpDekoSpots||[]).push({x:p.x,z:p.z,r:2.5}); // Bodendetails weichen der Streudeko aus
     scene.add(g);return g;}
   function box(g,w,h,d,c,x,y,z){var m2=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m2.position.set(x,y,z);m2.castShadow=true;g.add(m2);return m2;}
   function ball(g,r,c,x,y,z){var m2=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat(c));m2.position.set(x,y,z);m2.castShadow=true;g.add(m2);return m2;}
@@ -2676,6 +2677,7 @@ if(window.LPGroundDetail){(function(){
   lpSites.sites.forEach(function(s){av.push({x:s.x,z:s.z,r:s.r+0.4});});
   lpBasins.forEach(function(p){av.push({x:p.x,z:p.z,r:Math.max(p.rx,p.rz)+1.6});});
   if(_lpScenery&&_lpScenery.placements)_lpScenery.placements.forEach(function(p){av.push({x:p.x,z:p.z,r:Math.max(0.35,(p.footprint||0.8)*0.75)});});
+  (window._lpDekoSpots||[]).forEach(function(p){av.push(p);}); // zufällig gesetzte Kapitel-Deko (Häuschen, Schneemänner …)
   av.push({x:fields[0].x,z:fields[0].z-3.2,r:4.6},{x:fields[0].x-4,z:fields[0].z+2,r:1.6}); // Startbanner, Bauklötze, Ballons, Kapitelschild
   av.push({x:fields[NFIELDS-1].x,z:fields[NFIELDS-1].z,r:5.2}); // Zielbogen
   try{window._lpGroundDetail=LPGroundDetail(THREE,{scene:scene,fields:fields,lanes:lanes,avoid:av,chapters:CHAPTERS,terrainHeight:terrainH,coarse:IS_COARSE,chapterOfField:chapterOf});}
