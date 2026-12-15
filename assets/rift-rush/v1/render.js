@@ -636,6 +636,8 @@ const View=(()=>{
     if(game.callout)cutin(game.callout);
     if(game.phase==='intro'||game.phase==='end'||!game.practice&&game.elapsed<.41){
       const intro=game.phase==='intro',end=game.phase==='end';
+      // Erst den letzten Treffer zeigen. Das K.-o.-Banner folgt nach dem Comic-Effekt.
+      if(end&&game.time>0&&game.fx.some(e=>e.type==='comic'&&e.finisher))return;
       if(intro&&prefs.music&&!prefs.mute){
         const title=AudioFX.songName(game.stage);
         ctx.save();
@@ -649,7 +651,8 @@ const View=(()=>{
         ctx.restore()
       }
       const msg=intro?Math.ceil(game.count/.8):end?game.time<=0?'ZEIT!':'K.O.!':'FIGHT!';
-      const h=intro?1-game.count%.8/.8:end?1-game.count/1.74:game.elapsed/.41;
+      const bannerTime=game.time>0&&prefs.chaos?1.74-.79:1.74;
+      const h=intro?1-game.count%.8/.8:end?Math.max(0,1-game.count/bannerTime):game.elapsed/.41;
       ctx.save();ctx.translate(640,330);ctx.rotate(-.065);
       const z=1+Math.max(0,.25-h)*1.38;ctx.scale(z,z);
       poly('#090a10ef',-224,-38,244,-64,142,2,215,45,-225,58,-130,25);
