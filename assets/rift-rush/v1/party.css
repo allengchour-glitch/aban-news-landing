@@ -81,3 +81,40 @@
   .members .member img{width:2.8em;height:2.8em}
   .partyDialog .mbody:has(.members)>*:not(.members){grid-column:1;margin:0}
 }
+.mbody .partyLabel{margin:.82em 0 -.35em;font-size:.95em}
+.mbody .connectBox .inviteNote{margin:.72em 0;color:#fff}
+.joinRow .invited{height:46px;padding:0 1em;background:var(--y);color:#080910;border-radius:5px;font-weight:800}
+.roomHeading{padding:.7em;gap:.52em}
+.roomHeading>div{margin-right:auto}
+.roomHeading b{display:block}
+.roomHeading .mini{padding:0 .65em;white-space:nowrap}
+.roomTools{display:flex;gap:.55em}
+.roomTools button{margin:.55em 0 0;min-height:42px}
+.roomWins{display:flex;align-items:center;gap:.34em;color:var(--y);font-size:.82em;font-weight:700;line-height:1.3}
+.roomWins .icon{width:1.06em;height:1.06em}
+.roomTicket{text-align:center}
+#inviteQR{width:min(250px,68vw);height:auto;border-radius:5px;image-rendering:pixelated}
+.roomTicket small{display:block;margin:.55em 0 .2em}
+.roomTicket b{font:2.45em/1 Drive;letter-spacing:.12em;color:var(--y)}
+.mbody .roomTicket p{margin:.55em 0}
+.roomTicket .secondary{margin-top:.2em}
+@media(max-width:400px){
+  .roomHeading .mini{font-size:.9em;padding:0 .52em}
+  .roomHeading b{font-size:1.96em}
+}
+@media(max-width:359px),(orientation:landscape) and (max-height:520px) and (min-width:560px){
+  .roomHeading{display:grid;grid-template-columns:1fr 1fr;gap:.4em;padding:.5em}
+  .roomHeading>div{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.75em;margin:0}
+  .roomHeading b{font-size:1.92em}
+  .roomHeading .mini,.roomTools button{font-size:.9em;padding:0 .32em}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px){
+  .partyDialog:has(.roomTicket){width:min(96vw,42em);max-height:96dvh}
+  .roomTicket{display:grid;grid-template-columns:auto 1fr;gap:1em;align-items:center}
+  #inviteQR{width:min(240px,51dvh)}
+  .roomTicket small{margin-top:0}
+  .roomTicket+.primary{margin-top:.52em}
+  .roomCount{font-size:.91em}
+  .roomTools button{margin:0}
+  .members .member:has(.roomWins){font-size:.92em}
+}

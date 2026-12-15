@@ -1,0 +1,27 @@
+/* Im Hochformat mittig zwischen Spielfeld und Tasten. */
+#battle .rivals{display:none}
+@media (orientation:portrait){
+  #battle:not(.shared):has(#touch:not([hidden])) .rivals{
+    position:absolute;inset:calc(var(--top) + var(--arena-h)) calc(var(--safe-r) + var(--rim)) calc(var(--deck) + var(--pad-h)) calc(var(--safe-l) + var(--rim));
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+    align-items:center;gap:var(--gap);max-width:600px;margin-inline:auto;
+    pointer-events:none;overflow:hidden;
+  }
+  #battle .rival{
+    display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:16px 14px 4px;
+    column-gap:6px;row-gap:1px;padding:3px 5px;align-items:center;
+    background:linear-gradient(110deg,#ffffff0c,#ffffff03);
+    border-radius:5px;color:#f3f7ff;
+  }
+  #battle .rival img{
+    grid-row:1/3;width:30px;height:30px;object-fit:cover;
+    border-left:2px solid var(--tint);border-radius:3px;
+  }
+  #battle .rival b{
+    font:700 13px/16px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #battle .rival span{font:13px/14px Drive,sans-serif;color:var(--tint);letter-spacing:.025em}
+  #battle .rival div{grid-column:1/-1;height:4px;background:#ffffff21;overflow:hidden;border-radius:1px}
+  #battle .rival i{display:block;height:100%;background:var(--tint);transform-origin:left}
+  #battle .rival.out{filter:grayscale(1);opacity:.65}
+}

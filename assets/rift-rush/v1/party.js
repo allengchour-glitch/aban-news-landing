@@ -26,15 +26,16 @@ const Party=(()=>{
     const profile=here(), hero=roster[seat(0).hero];
     const online=available()?'<div class="connectBox">'+
       '<div class="roomTitle"><b>Alle gegen alle</b><span>2–4 Handys</span></div>'+
-      btn('roomCreate',icon('swords')+'Raum erstellen',0,'primary')+
+      (invite?'<p class="inviteNote">Du hast eine Einladung. Gib deinen Namen ein und tippe auf Beitreten.</p>':btn('roomCreate',icon('swords')+'Raum erstellen',0,'primary'))+
       '<div class="joinRow"><input type="text" id="roomCode" placeholder="Raumcode" maxlength="6" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Raumcode" value="'+escapeHTML(code)+'">'+
-      btn('roomJoin','Beitreten')+'</div><p id="roomError" role="status">'+escapeHTML(message)+'</p>'+
+      btn('roomJoin','Beitreten',0,invite?'invited':'secondary')+'</div><p id="roomError" role="status">'+escapeHTML(message)+'</p>'+
       '<p>Jeder spielt auf dem eigenen Handy. Der Gastgeber wählt Arena und Regeln vor dem Erstellen. PeerJS verbindet die Geräte. Name, Held und Eingaben werden im Raum geteilt.</p></div>':
       '<a class="webLink" href="https://abannews.com/rift-rush">Auf eigenen Handys online spielen ↗</a>';
     panel('party',available()?'Online & Profile':'Spieler & Profile',
       '<div class="identity">'+avatar(hero.index)+'<div><small>Dein Held</small><b>'+hero.name+'</b></div>'+btn('profiles',icon('user')+'Profile',0,'mini')+'</div>'+
-      field(0,playerNames[0])+'<p class="saveHint">'+(profile?profile.stats.wins+' Siege · Kombo '+profile.stats.combo+' · ':'')+notice()+'</p>'+online);
+      '<label for="nickname" class="partyLabel">Dein Spielername</label>'+field(0,playerNames[0])+'<p class="saveHint">'+(profile?profile.stats.wins+' Siege · Kombo '+profile.stats.combo+' · ':'')+notice()+'</p>'+online);
     modal.classList.add('partyDialog');
+    if(!playerNames[0]&&!invite)$('#nickname').setAttribute('placeholder','Spitznamen eingeben')
   }
   function profiles(i,from){
     at=i;origin=from;editing='';
