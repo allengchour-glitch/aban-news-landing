@@ -503,3 +503,19 @@ body:has(#netHud:not(.hide)) #journeyPanel { bottom: 248px; }
 .net-rename input{width:150px;min-height:40px;padding:0 10px;border:1px solid var(--lp-line);border-radius:12px;font:inherit;font-size:16px;color:var(--lp-ink);background:#fff}
 .net-qr{margin:8px auto;font-size:.76rem;color:var(--lp-muted)}
 .net-qr canvas{display:block;width:176px;height:176px;margin:0 auto 4px;border-radius:10px;border:1px solid var(--lp-line);background:#fff;image-rendering:pixelated}
+
+/* Biografie am Lebensabend: Absätze je Lebensabschnitt statt eines einzigen Satzbandes */
+#bio .bio-text p { margin: 0 0 10px; }
+#bio .bio-lead { font-family: Georgia, serif; font-size: 1.04em; color: var(--lp-ink); }
+#bio .bio-chap { display: inline-block; margin-right: 4px; font-size: .72em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--lp-teal); }
+#bio .bio-motto { margin-top: 12px; color: #8a5f1c; font-weight: 700; font-style: italic; }
+
+@media (max-width: 640px) {
+  /* Die vier Werte bleiben in einer Zeile, auch zwei- und dreistellig: vorher rutschte der vierte Chip allein in eine zweite Zeile. */
+  .pcard .st { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+  .pcard .st span { padding: 3px 1px; text-align: center; word-spacing: -2px; overflow: hidden; }
+  /* Rundenziel: eine Zeile, gekürzter Text kommt aus updChapter(). */
+  #goalTag { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
+  /* Die Begegnungs-Auswahl braucht die Breite: die Lebensreise macht so lange Platz. */
+  body:has(#meetPick:not(.hide)) #journeyPanel { display: none; }
+}
