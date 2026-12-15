@@ -52,6 +52,10 @@ GEMESSEN · Bei den beiden Tragefotos von Cascade schneidet mittiges Füllen den
 
 QUELLE · [Drei Pins und reproduzierbare Bildprobe](dropship/codex-social/antwort/kaufwege-1512-r469/cascade-studio.md#schmuck-im-hochformat). Erst prüfen, ob das Motiv sichtbar bleibt, danach den Blick auf das richtige Detail lenken. «Was hält den Tropfen?» präzisiert die ältere Frage nach dem Ring. Ein Entwurf, keine Ausspielung und keine gemessene Wirkung. Den Hinweis vom 28.11. zu den abweichenden Verbindungsstücken der KI-Vorschau beibehalten.
 
+## 🇫🇷 FR-Reste + alter Versandpreis in FR-Übersetzungen (15.12.2026 ~21:30 UTC)
+Folgeaufgabe 12 (Teil): Theme `locales/fr.json` answer_design «Ouvre» → «Ouvrez» (zurückgelesen); weihnachtspyjama-familie FR body_html neu (Kopfblock vor Weihnachten übersetzt, «Vue d’ensemble : Cadeaux & Noël», Versand «CHF 7» → 4.90) und aus-tiktok-und-instagram body + meta auf vous (outdated jetzt false). **Klasse gefunden:** die Versandpreis-Umstellung 13.12. (7 → 4.90) hatte die FR-Übersetzungen nicht erfasst — Scan 2'365 Ressourcen: 3 weitere Stellen (1 Kollektion, 2 Seiten) korrigiert, Rücksendekosten «CHF 7–15» bleiben. Neue Wache `tools/fr_versandpreis_wache.py` (Selbsttest 12 Fälle inkl. Fehlalarm-Kanarien 7–15/7.90/70), jetzt 0 Stellen, täglich FR-VERSANDPREIS. Lehre: jede Preis-/Text-Umstellung auch in den Übersetzungen suchen.
+Metricool-Vorlauf: Plan 195 Slots, 83 neu, je Runde ~2 gefüllt (36 Poster-Aufrufe) — läuft an.
+
 ## 🧪 Routine 20:25: Klaviyo-Wächter rechnet den Bot-Filter nach (15.12.2026)
 Klasse «Filter vorhanden ≠ Filter wirkt»: `klaviyo_flow_pruefen.py` kennt jetzt `filter_gruppen` (Klaviyo-Logik ODER in der Gruppe, UND zwischen Gruppen) und prüft Bot-Testadressen (müssen raus) und echte (müssen durch, Kanarie mailand.fan@gmx.ch) aus `klaviyo_flow_regel.json` → `filter_testadressen`. Selbsttest 12/12, Mutant (any/all vertauscht) 10/12 rot; täglich KLAVIYO-FILTER-TEST. Stand-Datei mit den gemessenen Gruppen vom 15.12. → Ampel jetzt ⚠️ «lässt 4 Bot-Testadressen durch», bis der Betreiber den Filter nach `dropship/KASSENABBRUCH-MAILS-1512.md` umbaut (danach Stand neu messen). Erinnerungs-Sonde: beide Proben ok.
 

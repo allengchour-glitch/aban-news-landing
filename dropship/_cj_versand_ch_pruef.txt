@@ -20297,3 +20297,10 @@ luxus-damenarmbanduhr-7b9081	062CFF50-8220-4F9D-A9B1-DC2E342F44ED	7	6.28	ok	land
 casual-schuhe-030336	1430711898894110720	16	12.07	ok	landeseite
 hundematte-mit-motiv-937408	1392649158770429952	16	9.84	ok	landeseite
 tarn-hoodie-13f729	1FD9B77E-9EC9-4B89-B3CB-76F86FC795E6	16	10.85	ok	landeseite
+laufshirt-fur-maenner-629000	2503250515381629200	16	9.29	ok	landeseite
+quarz-uhr-e7d8b5	4C5C2724-ACA0-4AEE-8C47-BF2D3AD1C20D	7	6.64	ok	landeseite
+kompaktes-funkgerat-9869f2	0347A12A-8574-4D55-91AC-B799259DE883	7	8.66	ok	landeseite
+leder-gurtel-747d66	4B24717A-AA95-4EF1-9BBC-134E10524248	16	8.26	ok	landeseite
+schnellladestation-800192	1395919013044948992	16	6.64	ok	landeseite
+automatische-zugleine-534400	1449597269316866048	16	11.61	ok	landeseite
+dino-kids-t-shirt-152527	194407DB-E755-4F42-B69E-250F4423B05B	16	6.01	ok	landeseite
