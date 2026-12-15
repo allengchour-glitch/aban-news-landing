@@ -21086,3 +21086,6 @@ gid://shopify/Product/16803921428871	23->0	Liquid Blush zur Hautaufhellung
 gid://shopify/Product/16803924836743	158->3	Fitbit Blaze Edelstahl-Armband 23 mm
 gid://shopify/Product/16803966026119	33->0	Handgehaltenes Druckgerät zur Porenreinigung
 gid://shopify/Product/16803981001095	23->2	Exfolierende Mousse – 80 g
+gid://shopify/Product/16803808182663	30->0	Herbalkräuter-Akne-Creme 30 ml
+gid://shopify/Product/16804045947271	27->0	Silikon-Uhrenarmband für Santos 20/23 mm
+gid://shopify/Product/16804049715591	133->0	Grosses Crossbody-Boarding-Umhängetasche 20-35 L
