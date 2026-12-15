@@ -42,6 +42,9 @@
 
 
 
+## 👯 Doppelte Titel entdoppelt (15.12.2026 ~18:55 UTC, Folgeaufgabe 11)
+Frischer Export (63'335 aktive) → 49 Titelgruppen/105 Produkte. `dup_title_fix.mjs` live: 8 echte Duplikate DRAFT + Tag `duplikat-auto-draft`, 1 per Farbe, 47 per « · Modell N», 0 Fehler. Rücklesen: Gemüseschneider DRAFT mit Tag, zwei «Modell 2» ACTIVE. Rückweg: Tag entfernen / alte Titel im Bericht `dropship/dup_title_report.md` (15.12. 18:53).
+
 ## 📥 csv4you-Registrierung bestätigt (Betreiber-Screenshot 15.12.2026 ~19:00 UTC)
 Mail vom 13.12. 21:47: Registrierung csv4you.com abgeschlossen, Nutzung grundsätzlich gratis, Tarif je Produktzahl, **14 Tage Premium ab Registrierung → bis ~27.12.2026**. Kein Import ohne Betreiber-Wort (Schmuckzone-Regel). Erinnerung 16.12. 09:17 UTC prüft die Lizenz/Freischaltung.
 

@@ -985,3 +985,6 @@ pid:16800911589767
 slug:multifunktionales-elektrisches-kopfmassagegera
 pid:16615807713671
 slug:langarmshirt-mit-totenkopf-print
+slug:bildreel-grosse-reisetasche-24-77ad85
+pid:16803921461639
+slug:grosse-reisetasche-24-77ad85
