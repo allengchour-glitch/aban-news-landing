@@ -1,4 +1,4 @@
-# Social-Qualität — Stand 2026-12-14 00:04 UTC
+# Social-Qualität — Stand 2026-12-15 00:23 UTC
 
 Erzeugt von `automation/social_qualitaet_wache.mjs` — **nur lesend**: kein Post, keine Caption, kein Profil und keine Planung wurde geändert. Jede Aktion unten ist ein **Vorschlag**.
 
@@ -6,38 +6,45 @@ Erzeugt von `automation/social_qualitaet_wache.mjs` — **nur lesend**: kein Pos
 
 - Instagram: 100 Beiträge (letzte 100, mit Aufrufen/Reichweite aus Insights)
 - Facebook: 101 Seitenbeiträge + 0 Reels ohne Seitenbeitrag (letzte 60 Tage; Profil-/Titelbildwechsel ausgenommen)
-- Metricool-Planer: 338 Einträge (−30/+7 Tage) · Pinterest-Analyse: 76 Pins
-- Geprüft: 615 Beiträge, 916 Medien (ffprobe/ebur128/Tesseract)
-- Shopify live: Gratisversand CH ab CHF ? Warenkorb nach Rabatt (öffentliche Aussage «ab CHF 50» ist damit gedeckt) · Standard CHF ? · Kanarienvogel Suche: ok (sku: und title: liefern 0 für Unsinn)
+- Metricool-Planer: 336 Einträge (−30/+7 Tage) · Pinterest-Analyse: 78 Pins
+- Geprüft: 615 Beiträge, 924 Medien (ffprobe/ebur128/Tesseract)
+- Shopify live: Gratisversand CH ab CHF 50 Warenkorb nach Rabatt (öffentliche Aussage «ab CHF 50» ist damit gedeckt) · Standard CHF 4.9 · Kanarienvogel Suche: ok (sku: und title: liefern 0 für Unsinn)
 
 ## Zusammenfassung
 
-**200 Fehler · 176 Warnungen · 258 Hinweise** — Fehler/Warnungen in 319 von 615 Beiträgen.
+**194 Fehler · 168 Warnungen · 255 Hinweise** — Fehler/Warnungen in 312 von 615 Beiträgen.
 
 Vorgeschlagene Aktionen (nichts davon ausgeführt):
 
-- Facebook: 58 × Caption korrigieren · 47 × löschen/neu posten — beides per API möglich, sobald freigegeben [Q1]
-- Instagram: 53 × Caption in der App korrigieren (API kann es nicht [Q2]) · 76 × löschen/neu posten (nur App/PC oder Facebook-User-Token [Q2])
-- TikTok/YouTube/Pinterest: 85 × in der jeweiligen App (Metricool löscht nur Geplantes [Q3])
+- Facebook: 57 × Caption korrigieren · 46 × löschen/neu posten — beides per API möglich, sobald freigegeben [Q1]
+- Instagram: 53 × Caption in der App korrigieren (API kann es nicht [Q2]) · 75 × löschen/neu posten (nur App/PC oder Facebook-User-Token [Q2])
+- TikTok/YouTube/Pinterest: 81 × in der jeweiligen App (Metricool löscht nur Geplantes [Q3])
 - Schutzregel: 0 Beiträge über 500 Aufrufe → nie löschen, nur Caption
 
-| Klasse | Instagram | Facebook | TikTok | YouTube | Pinterest | Summe |
+| Klasse | Instagram | Facebook | TikTok | Pinterest | YouTube | Summe |
 |---|---:|---:|---:|---:|---:|---:|
-| CODE | 8 | 8 | 4 | · | 3 | 23 |
-| DIREKTLINK | · | · | · | · | 76 | 76 |
+| CODE | 8 | 8 | 4 | 3 | · | 23 |
+| DIREKTLINK | · | · | · | 78 | · | 78 |
 | DOPPEL | 59 | 36 | · | · | · | 95 |
-| FORMAT | 65 | 33 | 40 | · | 32 | 170 |
-| PREIS | 44 | 39 | 23 | 14 | 15 | 135 |
-| PRODUKT | 6 | 2 | 1 | · | 4 | 13 |
-| TEXT | 18 | 18 | · | · | · | 36 |
-| TON | 16 | 18 | 12 | 11 | · | 57 |
-| VERSAND | 6 | 19 | 1 | · | 3 | 29 |
+| FORMAT | 59 | 31 | 40 | 31 | · | 161 |
+| PREIS | 45 | 39 | 21 | 16 | 13 | 134 |
+| PRODUKT | 6 | 2 | 2 | 4 | · | 14 |
+| TEXT | 17 | 17 | · | · | · | 34 |
+| TON | 15 | 17 | 9 | · | 9 | 50 |
+| VERSAND | 6 | 19 | 1 | 2 | · | 28 |
 
-Produkt zugeordnet: 354 von 615 Beiträgen (Link 232, Titel 98, Ledger 24).
+Produkt zugeordnet: 362 von 615 Beiträgen (Link 241, Titel 97, Ledger 24).
 
-Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit Preis, aber ohne sichere Produktzuordnung · 0 Beiträge mit nicht messbaren Medien.
+Dazu: 96 Facebook-Beiträge ohne Direktlink (Liste unten) · 101 Beiträge mit Preis, aber ohne sichere Produktzuordnung · 0 Beiträge mit nicht messbaren Medien.
 
 ## Befunde (Fehler zuerst, dann nach Aufrufen; Hinweise stehen gesammelt weiter unten)
+
+### FEHLER · Instagram reel · 2026-12-13 19:09 UTC · 1169 Aufrufe
+- Post: https://www.instagram.com/reel/Dg5mJSETff8/
+- Text: «Wimpern 👀 «Wimpern mit Magnet-Technologie, wiederverwendbar» — Für einen natürlichen Look am Morgen ohne Extra-Produkte im Badezimmer. CHF…»
+- Produkt: Wimpern mit Magnet-Technologie, wiederverwendbar (ACTIVE, https://luxestyle.ch/products/wimpern-mit-magnet-technologie-wiederverwendba-646208, SKU CJ-1438095867159646208) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 19.90 («Wimpern mit Magnet-Technologie, wiederverwendbar», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 
 ### FEHLER · Instagram reel · 2026-12-11 16:10 UTC · 861 Aufrufe
 - Post: https://www.instagram.com/reel/Dg0IC2iwKrx/
@@ -60,7 +67,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 17.90 (ab), Shop CHF 22.90–23.90 («3-in-1 Faltbares Wireless Charger Nachtlicht», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
-### FEHLER · TikTok video · 2026-11-15 12:00 UTC · 276 Aufrufe
+### FEHLER · TikTok video · 2026-11-15 12:00 UTC · 277 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7708352119962733856
 - Text: «Wichtelgeschenk unter CHF 20? Dieser Panda wartet schon 🐼 Plüsch Panda, 15 cm, empfohlen ab 3 Jahren · CHF 19.90 Schweiz: ab Schweizer Lag…»
 - (+ 1 Hinweis, siehe Hinweis-Liste)
@@ -77,7 +84,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Post: https://www.facebook.com/reel/2423587991713335/ · Zwilling: https://www.instagram.com/reel/DgIg5ebCokG/
 - Text: «Lenkrad-Tisch 👀 «Lenkrad-Tisch für unterwegs» — Dieser multifunktionale Lenkrad-Tisch ist dein idealer Begleiter für unterwegs. CHF 19.90 …»
 - Produkt: Lenkrad-Tisch für unterwegs (ACTIVE, https://luxestyle.ch/products/lenkrad-tisch-fur-unterwegs-8f43ff, SKU CJ-CJQCNBFX00015-black) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 23.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
+- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 24.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · TikTok video · 2026-11-17 13:00 UTC · 258 Aufrufe
@@ -86,14 +93,14 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · TikTok video · 2026-11-23 18:05 UTC · 254 Aufrufe
+### FEHLER · TikTok video · 2026-11-23 18:05 UTC · 255 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7711416333551848736
 - Text: «Rock mit Pailletten rosa CHF 30.90 · Gratis Versand ab CHF 50 · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/rock-mit-pailletten-rosa-fgssc…»
 - Produkt: Rock mit Pailletten rosa (ACTIVE, https://luxestyle.ch/products/rock-mit-pailletten-rosa-fgssck4741, SKU fortura-CK4741S) — Zuordnung: Link im Text
 - **FEHLER PREIS:** Lockpreis: Caption CHF 30.90, Shop CHF 32.90 («Rock mit Pailletten rosa», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · TikTok video · 2026-12-02 08:05 UTC · 253 Aufrufe
+### FEHLER · TikTok video · 2026-12-02 08:05 UTC · 254 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7714599354279021857
 - Text: «Metall-Holzplatten-Griff 👀 «Metall-Holzplatten-Griff mit Schnellclip» — Für das schnelle Befestigen von Holz‑ oder Metallplatten im Werkst…»
 - Produkt: Metall-Holzplatten-Griff mit Schnellclip (ACTIVE, https://luxestyle.ch/products/metall-holzplatten-griff-mit-schnellclip-b72717, SKU CJ-291D5EAB-AD94-4D5F-A904-9) — Zuordnung: Link im Text
@@ -106,31 +113,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · TikTok video · 2026-11-14 12:00 UTC · 253 Aufrufe
-- Post: https://www.tiktok.com/@luxestyle.ch/video/7707980998968937760
-- Text: «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in Schwarz, Blau oder Braun mit Hufeisen-Schnalle aus Edelstahl, Länge 20 oder 22 cm…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-
-### FEHLER · TikTok video · 2026-11-14 18:00 UTC · 249 Aufrufe
-- Post: https://www.tiktok.com/@luxestyle.ch/video/7708074199721512225
-- Text: «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfahrer mit Rennrad und Helm, Gliedmassen und Kopf sind beweglich, die Hände greifen…»
-- Produkt: bworld Rennrad mit Radfahrer (ACTIVE, https://luxestyle.ch/products/bworld-rennrad-mit-radfahrer-fga063110, SKU fortura-063110) — Zuordnung: erste Zeile
-- **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («bworld Rennrad mit Radfahrer», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-
-### FEHLER · TikTok video · 2026-11-14 09:00 UTC · 249 Aufrufe
-- Post: https://www.tiktok.com/@luxestyle.ch/video/7707934434254802208
-- Text: «Wichtelgeschenk für sie gesucht, das unter CHF 20 bleibt? 🍪 Ein nachgebildeter Keks auf brauner Spange (4 g, Kunstharz), wahlweise als Her…»
-- Produkt: Haarspange Keks (ACTIVE, https://luxestyle.ch/products/schokoladen-ohrring-haarstecker-609700, SKU CJJT298338704DW) — Zuordnung: erste Zeile
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-- **WARNUNG PREIS:** veraltet: Caption CHF 20.00, Shop CHF 15.90 («Haarspange Keks», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-
-### FEHLER · TikTok video · 2026-11-17 19:00 UTC · 246 Aufrufe
+### FEHLER · TikTok video · 2026-11-17 19:00 UTC · 247 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7709203187554651425
 - Text: «Licht im Detail: der Sternenlicht-Projektor für Schlafzimmer. Welche Ausführung welche Scheiben mitbringt, steht beim Artikel. Shop: luxest…»
 - **FEHLER TON:** stumm: -70 LUFS  
@@ -150,19 +133,19 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 16.90 (ab), Shop CHF 18.90–21.90 («Bondi Blue Katzenpullover für Katzen», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
+### FEHLER · TikTok video · 2026-12-06 21:05 UTC · 242 Aufrufe
+- Post: https://www.tiktok.com/@luxestyle.ch/video/7716285092598943015
+- Text: «Verstellbarer Messbecher 👀 «Verstellbarer Messbecher mit Drehmechanismus» — Für das präzise Abmessen von klebrigen Zutaten wie Honig oder …»
+- Produkt: Verstellbarer Messbecher mit Drehmechanismus (ACTIVE, https://luxestyle.ch/products/verstellbarer-messbecher-mit-drehmechanismus-315712, SKU CJ-1600698227555315712) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 24.90, Shop CHF 27.90 («Verstellbarer Messbecher mit Drehmechanismus», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+
 ### FEHLER · TikTok video · 2026-11-20 19:30 UTC · 242 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7710323035911245089
 - Text: «Licht wie Wasserwellen. ✨ Die LED-Wasserwellen-Projektionsleuchte wirft bewegte Lichtmuster an Wand und Decke. Schau dir den Effekt im Vide…»
 - Produkt: LED Wasserwellen Projektionsleuchte (ACTIVE, https://luxestyle.ch/products/led-wasserwellen-projektionsleuchte-677504, SKU CJ-CJYD188109102BY) — Zuordnung: Link im Text
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-
-### FEHLER · TikTok video · 2026-12-06 21:05 UTC · 241 Aufrufe
-- Post: https://www.tiktok.com/@luxestyle.ch/video/7716285092598943015
-- Text: «Verstellbarer Messbecher 👀 «Verstellbarer Messbecher mit Drehmechanismus» — Für das präzise Abmessen von klebrigen Zutaten wie Honig oder …»
-- Produkt: Verstellbarer Messbecher mit Drehmechanismus (ACTIVE, https://luxestyle.ch/products/verstellbarer-messbecher-mit-drehmechanismus-315712, SKU CJ-1600698227555315712) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 24.90, Shop CHF 27.90 («Verstellbarer Messbecher mit Drehmechanismus», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
 ### FEHLER · TikTok video · 2026-11-27 10:05 UTC · 237 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7712775631217364257
@@ -171,18 +154,18 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 27.90, Shop CHF 29.90 («Multifunktionaler Vertikal-Spiralschneider», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
+### FEHLER · TikTok video · 2026-11-25 18:05 UTC · 236 Aufrufe
+- Post: https://www.tiktok.com/@luxestyle.ch/video/7712158985285029153
+- Text: «Handyhalterung 👀 «Magnetische Handyhalterung fürs Auto» — Diese magnetische Handyhalterung fürs Auto bietet zuverlässigen Halt für dein Sm…»
+- Produkt: Magnetische Handyhalterung fürs Auto (ACTIVE, https://luxestyle.ch/products/magnetische-handyhalterung-furs-auto-333952, SKU CJ-CJYD195670501AZ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 15.90 (ab), Shop CHF 19.90–41.90 («Magnetische Handyhalterung fürs Auto», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+
 ### FEHLER · TikTok video · 2026-12-05 21:05 UTC · 235 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7715913937383968033
 - Text: «Gesichtsmassagegerät 👀 «Gesichtsmassagegerät mit Negativ- und Positiv-Ionen» — Für die tägliche Hautpflege zu Hause unterstützt das Gerät …»
 - Produkt: Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (ACTIVE, https://luxestyle.ch/products/gesichtsmassagegerat-mit-negativ-und-positiv-i-952832, SKU CJ-1384075557720952832) — Zuordnung: Link im Text
 - **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90 («Gesichtsmassagegerät mit Negativ- und Positiv-Ionen», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-
-### FEHLER · TikTok video · 2026-11-25 18:05 UTC · 234 Aufrufe
-- Post: https://www.tiktok.com/@luxestyle.ch/video/7712158985285029153
-- Text: «Handyhalterung 👀 «Magnetische Handyhalterung fürs Auto» — Diese magnetische Handyhalterung fürs Auto bietet zuverlässigen Halt für dein Sm…»
-- Produkt: Magnetische Handyhalterung fürs Auto (ACTIVE, https://luxestyle.ch/products/magnetische-handyhalterung-furs-auto-333952, SKU CJ-CJYD195670501AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 15.90 (ab), Shop CHF 19.90–41.90 («Magnetische Handyhalterung fürs Auto», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
 ### FEHLER · Facebook reel · 2026-12-11 16:10 UTC · 233 Aufrufe
@@ -211,11 +194,18 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · TikTok video · 2026-12-07 07:05 UTC · 226 Aufrufe
+### FEHLER · TikTok video · 2026-12-07 07:05 UTC · 227 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7716439306276965665
 - Text: «Dumpling-Former 👀 «Doppelter Dumpling-Former» — Für schnelles Formen von Dumplings und Teigtaschen zu Hause. CHF 23.90 · Gratis Versand ab…»
 - Produkt: Doppelter Dumpling-Former · 460 g (ACTIVE, https://luxestyle.ch/products/doppelter-dumpling-former-460-g-486272, SKU CJ-1539489956098486272) — Zuordnung: Link im Text
 - **FEHLER PREIS:** Lockpreis: Caption CHF 23.90, Shop CHF 26.90 («Doppelter Dumpling-Former · 460 g», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+
+### FEHLER · TikTok video · 2026-11-26 21:05 UTC · 223 Aufrufe
+- Post: https://www.tiktok.com/@luxestyle.ch/video/7712573971178327329
+- Text: «Fächer für Rave wild XL 64 cm CHF 21.90 · Gratis Versand ab CHF 50 · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/facher-fur-rave-wild-xl-6…»
+- Produkt: Fächer für Rave wild XL 64 cm (ACTIVE, https://luxestyle.ch/products/facher-fur-rave-wild-xl-64-cm-fgabo18601, SKU fortura-BO18601) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 21.90, Shop CHF 25.90 («Fächer für Rave wild XL 64 cm», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
 ### FEHLER · TikTok video · 2026-11-23 18:48 UTC · 223 Aufrufe
@@ -225,14 +215,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 24.90, Shop CHF 27.90 («Perücke Valentina neon orange», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · TikTok video · 2026-11-26 21:05 UTC · 222 Aufrufe
-- Post: https://www.tiktok.com/@luxestyle.ch/video/7712573971178327329
-- Text: «Fächer für Rave wild XL 64 cm CHF 21.90 · Gratis Versand ab CHF 50 · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/facher-fur-rave-wild-xl-6…»
-- Produkt: Fächer für Rave wild XL 64 cm (ACTIVE, https://luxestyle.ch/products/facher-fur-rave-wild-xl-64-cm-fgabo18601, SKU fortura-BO18601) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 21.90, Shop CHF 25.90 («Fächer für Rave wild XL 64 cm», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-
-### FEHLER · TikTok video · 2026-12-10 18:05 UTC · 219 Aufrufe
+### FEHLER · TikTok video · 2026-12-10 18:05 UTC · 220 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7717724573214510375
 - Text: «Wein-Glashalter 👀 «Wein-Glashalter zum Aufhängen, Holz» — Für Picknicks im Freien oder gemütliche Abende auf dem Balkon hält dieses Tablet…»
 - Produkt: Wein-Glashalter zum Aufhängen, Holz (ACTIVE, https://luxestyle.ch/products/wein-glashalter-zum-aufhangen-holz-151808, SKU CJ-1419961647644151808) — Zuordnung: Link im Text
@@ -253,7 +236,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 16.90 (ab), Shop CHF 20.90–22.90 («Flanell-Bodysuit mit Kapuze für Babys», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · TikTok video · 2026-12-10 10:05 UTC · 204 Aufrufe
+### FEHLER · TikTok video · 2026-12-10 10:05 UTC · 205 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7717599630443253025
 - Text: «Karo Tote Alltag Schultertasche Herren CHF 31.90 · Gratis Versand ab CHF 50 nach Rabatt · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/karo…»
 - Produkt: Karo Tote Alltag Schultertasche Herren (ACTIVE, https://luxestyle.ch/products/karo-tote-alltag-schultertasche-herren-833792, SKU CJ-1790336324092833792) — Zuordnung: Link im Text
@@ -274,19 +257,12 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 17.90, Shop CHF 22.90 («Eier-Aufbewahrungsbox mit Schublade», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · TikTok video · 2026-12-09 10:05 UTC · 188 Aufrufe
+### FEHLER · TikTok video · 2026-12-09 10:05 UTC · 189 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7717228482782072103
 - Text: «Eieröffner 👀 «Eieröffner aus Edelstahl mit Eiertrenner» — Für sauberes und schnelles Öffnen von Eiern sorgt dieser Küchenhelfer mit integr…»
 - Produkt: Eieröffner aus Edelstahl mit Eiertrenner (ACTIVE, https://luxestyle.ch/products/eieroffner-aus-edelstahl-mit-eiertrenner-945344, SKU CJ-1419900185189945344) — Zuordnung: Link im Text
 - **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90 («Eieröffner aus Edelstahl mit Eiertrenner», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-
-### FEHLER · Facebook reel · 2026-10-15 08:06 UTC · 173 Aufrufe
-- Post: https://www.facebook.com/reel/2190678898507248/
-- Text: «Endlich Ruhe beim Gassi? 👀 «Haustier-Reisematte für das Auto» — Diese vielseitige Haustier-Reisematte ist die ideale Lösung für den Transp…»
-- Produkt: Haustier-Reisematte für das Auto (ACTIVE, https://luxestyle.ch/products/haustier-reisematte-fur-das-auto-830208, SKU CJQC111254201AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 23.90, Shop CHF 27.90 («Haustier-Reisematte für das Auto», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Facebook reel · 2026-12-01 17:36 UTC · 167 Aufrufe
 - Post: https://www.facebook.com/reel/1868604404277345/ · Zwilling: https://www.instagram.com/reel/Dgah9yYp20j/
@@ -299,7 +275,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Post: https://www.instagram.com/reel/DgIg5ebCokG/
 - Text: «Lenkrad-Tisch 👀 «Lenkrad-Tisch für unterwegs» — Dieser multifunktionale Lenkrad-Tisch ist dein idealer Begleiter für unterwegs. CHF 19.90 …»
 - Produkt: Lenkrad-Tisch für unterwegs (ACTIVE, https://luxestyle.ch/products/lenkrad-tisch-fur-unterwegs-8f43ff, SKU CJ-CJQCNBFX00015-black) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 23.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
+- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 24.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 
 ### FEHLER · Facebook reel · 2026-10-21 10:16 UTC · 140 Aufrufe
@@ -316,6 +292,13 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 15.90, Shop CHF 17.90 («Kleiner Cartoon-Dampfer», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 
+### FEHLER · Instagram reel · 2026-12-05 09:38 UTC · 136 Aufrufe
+- Post: https://www.instagram.com/reel/Dgj-bYLh2DH/
+- Text: «Brieftasche mit Schloss 👀 «Matte PU-Leder Brieftasche mit Schloss» — Für den geordneten Transport von Dokumenten und Wertsachen. CHF 16.90…»
+- Produkt: Matte PU-Leder Brieftasche mit Schloss (ACTIVE, https://luxestyle.ch/products/matte-pu-leder-brieftasche-mit-schloss-c4e1a8, SKU CJBHNSNS08802-Pink) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 17.90 («Matte PU-Leder Brieftasche mit Schloss», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
+
 ### FEHLER · Instagram reel · 2026-11-18 09:09 UTC · 136 Aufrufe
 - Post: https://www.instagram.com/reel/Df4JbXMFFpv/
 - Text: «Knoblauch und Zwiebeln per Druck hacken: der Knoblauch- und Zwiebelhacker arbeitet mit einem einfachen Druckmechanismus. Er zerkleinert Zwi…»
@@ -327,13 +310,6 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Text: «Zucchini wird zu Spiralen. 🥒 Der 3-in-1 Gemüsehobel hobelt, schneidet und zerkleinert, mit Saugfuss für mehr Stabilität und drei Edelstahl…»
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
-
-### FEHLER · Instagram reel · 2026-12-05 09:38 UTC · 135 Aufrufe
-- Post: https://www.instagram.com/reel/Dgj-bYLh2DH/
-- Text: «Brieftasche mit Schloss 👀 «Matte PU-Leder Brieftasche mit Schloss» — Für den geordneten Transport von Dokumenten und Wertsachen. CHF 16.90…»
-- Produkt: Matte PU-Leder Brieftasche mit Schloss (ACTIVE, https://luxestyle.ch/products/matte-pu-leder-brieftasche-mit-schloss-c4e1a8, SKU CJBHNSNS08802-Pink) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 17.90 («Matte PU-Leder Brieftasche mit Schloss», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 
 ### FEHLER · Facebook reel · 2026-11-25 09:08 UTC · 133 Aufrufe
 - Post: https://www.facebook.com/reel/1046219018530122/ · Zwilling: https://www.instagram.com/reel/DgKLDwFhH2H/
@@ -456,7 +432,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Post: https://www.facebook.com/reel/1420552990231131/
 - Text: «Haltungs-Korrektor 👀 «Haltungs-Korrektor für Rücken und Schlüsselbein» — Dieser Haltungs-Korrektor unterstützt dich dabei, eine aufrechte …»
 - Produkt: Haltungs-Korrektor für Rücken und Schlüsselbein (ACTIVE, https://luxestyle.ch/products/haltungs-korrektor-fur-rucken-und-schlusselbei-5da7b0, SKU CJ-CJYDQTJM00295-Black-L) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 15.90, Shop CHF 18.90 («Haltungs-Korrektor für Rücken und Schlüsselbein», Zuordnung: Link im Text)  
+- **FEHLER PREIS:** Lockpreis: Caption CHF 15.90, Shop CHF 18.90–20.90 («Haltungs-Korrektor für Rücken und Schlüsselbein», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Instagram karussell · 2026-12-02 21:38 UTC · 27 Aufrufe
@@ -465,6 +441,12 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Produkt: Gusseisen Teekessel „Diamond“ 1000ml (ACTIVE, https://luxestyle.ch/products/gusseisen-teekessel-diamond-1000ml-622400, SKU CJYD234443201AZ) — Zuordnung: erste Zeile
 - **FEHLER PREIS:** Lockpreis: Caption CHF 46.90, Shop CHF 47.90 («Gusseisen Teekessel „Diamond“ 1000ml», Zuordnung: erste Zeile)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
+
+### FEHLER · Instagram reel · 2026-11-14 14:06 UTC · 27 Aufrufe
+- Post: https://www.instagram.com/reel/DfuYIc7gPGV/ · Zwilling: https://www.facebook.com/reel/2152756682106461/
+- Text: «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in Schwarz, Blau oder Braun mit Hufeisen-Schnalle aus Edelstahl, Länge 20 oder 22 cm…»
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
 ### FEHLER · Instagram karussell · 2026-11-06 17:10 UTC · 27 Aufrufe
 - Post: https://www.instagram.com/p/DfaHBaADcge/ · Zwilling: https://www.facebook.com/122102579637350792/posts/122151516747350792
@@ -495,12 +477,6 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 87.90, Shop CHF 89.90 («Eleganter Kerzenhalter Gold-Marmor», Zuordnung: erste Zeile)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 
-### FEHLER · Instagram reel · 2026-11-14 14:06 UTC · 25 Aufrufe
-- Post: https://www.instagram.com/reel/DfuYIc7gPGV/
-- Text: «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in Schwarz, Blau oder Braun mit Hufeisen-Schnalle aus Edelstahl, Länge 20 oder 22 cm…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
-
 ### FEHLER · Instagram bild · 2026-11-28 20:28 UTC · 22 Aufrufe
 - Post: https://www.instagram.com/p/DgTHJ9yCCRT/
 - Text: «Kinder-Winterschneeschuhe mit weicher Sohle · CHF 35.90 Kleiner Schweizer Shop aus Belp, kein Konzern. Lieferung 10–20 Werktage, dafür ehrl…»
@@ -528,7 +504,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
   → Vorschlag: Produkt nicht kaufbar: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
 ### FEHLER · Instagram karussell · 2026-11-14 10:03 UTC · 20 Aufrufe
-- Post: https://www.instagram.com/p/Dft8g1YjeOX/
+- Post: https://www.instagram.com/p/Dft8g1YjeOX/ · Zwilling: https://www.facebook.com/122102579637350792/posts/122153165379350792
 - Text: «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfahrer mit Rennrad und Helm, Gliedmassen und Kopf sind beweglich, die Hände greifen…»
 - Produkt: bworld Rennrad mit Radfahrer (ACTIVE, https://luxestyle.ch/products/bworld-rennrad-mit-radfahrer-fga063110, SKU fortura-063110) — Zuordnung: erste Zeile
 - **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («bworld Rennrad mit Radfahrer», Zuordnung: erste Zeile)  
@@ -545,7 +521,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### FEHLER · Facebook reel · 2026-12-05 09:37 UTC · 17 Aufrufe
+### FEHLER · Facebook reel · 2026-12-05 09:37 UTC · 18 Aufrufe
 - Post: https://www.facebook.com/reel/1173111368601599/ · Zwilling: https://www.instagram.com/reel/Dgj-bYLh2DH/
 - Text: «Brieftasche mit Schloss 👀 «Matte PU-Leder Brieftasche mit Schloss» — Für den geordneten Transport von Dokumenten und Wertsachen. CHF 16.90…»
 - Produkt: Matte PU-Leder Brieftasche mit Schloss (ACTIVE, https://luxestyle.ch/products/matte-pu-leder-brieftasche-mit-schloss-c4e1a8, SKU CJBHNSNS08802-Pink) — Zuordnung: Link im Text
@@ -579,6 +555,15 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
+### FEHLER · TikTok video · 2026-11-24 18:05 UTC · 14 Aufrufe
+- Post: https://www.tiktok.com/@luxestyle.ch/video/7711787381690518823
+- Text: «LED Sensor-Lichtleiste 👀 «LED Sensor-Lichtleiste» — Diese LED Sensor-Lichtleiste ist ein vielseitiges Trend-Produkt, das für seine praktis…»
+- Produkt: LED Sensor-Lichtleiste (DRAFT, nicht im Onlineshop, SKU CJ-CJJZLELE00235-Cold light ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 15.90–88.90 («LED Sensor-Lichtleiste», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+- **FEHLER PRODUKT:** Beworbenes Produkt «LED Sensor-Lichtleiste» ist DRAFT, nicht im Onlineshop (Zuordnung: Link im Text)  
+  → Vorschlag: Produkt nicht kaufbar: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+
 ### FEHLER · Instagram reel · 2026-12-03 17:14 UTC · 13 Aufrufe
 - Post: https://www.instagram.com/reel/DgfpCrchlJQ/
 - Text: «Verstellbares Armband 👀 «Verstellbares Armband mit Süsswasserperlen» — Für den Alltag, wenn du dein Outfit dezent akzentuieren möchtest, i…»
@@ -592,14 +577,12 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### FEHLER · TikTok video · 2026-11-24 18:05 UTC · 13 Aufrufe
-- Post: https://www.tiktok.com/@luxestyle.ch/video/7711787381690518823
-- Text: «LED Sensor-Lichtleiste 👀 «LED Sensor-Lichtleiste» — Diese LED Sensor-Lichtleiste ist ein vielseitiges Trend-Produkt, das für seine praktis…»
-- Produkt: LED Sensor-Lichtleiste (DRAFT, nicht im Onlineshop, SKU CJ-CJJZLELE00235-Cold light ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 15.90–88.90 («LED Sensor-Lichtleiste», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
-- **FEHLER PRODUKT:** Beworbenes Produkt «LED Sensor-Lichtleiste» ist DRAFT, nicht im Onlineshop (Zuordnung: Link im Text)  
-  → Vorschlag: Produkt nicht kaufbar: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+### FEHLER · Facebook reel · 2026-12-13 19:09 UTC · 12 Aufrufe
+- Post: https://www.facebook.com/reel/1241660731758020/ · Zwilling: https://www.instagram.com/reel/Dg5mJSETff8/
+- Text: «Wimpern 👀 «Wimpern mit Magnet-Technologie, wiederverwendbar» — Für einen natürlichen Look am Morgen ohne Extra-Produkte im Badezimmer. CHF…»
+- Produkt: Wimpern mit Magnet-Technologie, wiederverwendbar (ACTIVE, https://luxestyle.ch/products/wimpern-mit-magnet-technologie-wiederverwendba-646208, SKU CJ-1438095867159646208) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 19.90 («Wimpern mit Magnet-Technologie, wiederverwendbar», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · TikTok video · 2026-11-24 13:00 UTC · 12 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7711707348577815841
@@ -726,7 +709,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Post: https://www.facebook.com/reel/3021707761505821/
 - Text: «Fitness Leggings 👀 «Fitness Leggings mit Po-Push-up Effekt» — Diese Fitness Leggings sind ein absolutes Trend-Produkt und ideal für Yoga, …»
 - Produkt: Fitness Leggings mit Po-Push-up Effekt (ACTIVE, https://luxestyle.ch/products/fitness-leggings-mit-po-push-up-effekt-609216, SKU CJ-CJJS109445501AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 19.90–26.90 («Fitness Leggings mit Po-Push-up Effekt», Zuordnung: Link im Text)  
+- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 19.90–28.90 («Fitness Leggings mit Po-Push-up Effekt», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Pinterest pin · 2026-12-06 05:00 UTC · 1 Aufrufe
@@ -779,6 +762,39 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Produkt: Ärmelloser flared Jumpsuit für Yoga & Fitness (ACTIVE, https://luxestyle.ch/products/armelloser-flared-jumpsuit-fur-yoga-fitness-735168, SKU CJ-CJTZ200810301AZ) — Zuordnung: Link im Text
 - **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 19.90–22.90 («Ärmelloser flared Jumpsuit für Yoga & Fitness», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### FEHLER · TikTok video · 2026-12-14 07:05 UTC · n/a Aufrufe
+- Post: https://www.tiktok.com/@luxestyle.ch/video/7719038149552524577
+- Text: «Personalisierter Nagelring mit Ziersteinen CHF 16.90 · Gratis Versand ab CHF 50 nach Rabatt · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/…»
+- Produkt: Personalisierter Nagelring mit Ziersteinen (DRAFT, nicht im Onlineshop, SKU CJ-CD626882-DE39-487A-8BDA-4) — Zuordnung: Link im Text
+- **FEHLER PRODUKT:** Beworbenes Produkt «Personalisierter Nagelring mit Ziersteinen» ist DRAFT, nicht im Onlineshop (Zuordnung: Link im Text)  
+  → Vorschlag: Produkt nicht kaufbar: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+
+### FEHLER · Instagram video · 2026-12-13 20:08 UTC · n/a Aufrufe
+- Post: https://www.instagram.com/reel/Dg5mJSETff8/ · Zwilling: https://facebook.com/reel/1241660731758020
+- Text: «Wimpern 👀 «Wimpern mit Magnet-Technologie, wiederverwendbar» — Für einen natürlichen Look am Morgen ohne Extra-Produkte im Badezimmer. CHF…»
+- Produkt: Wimpern mit Magnet-Technologie, wiederverwendbar (ACTIVE, https://luxestyle.ch/products/wimpern-mit-magnet-technologie-wiederverwendba-646208, SKU CJ-1438095867159646208) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 19.90 («Wimpern mit Magnet-Technologie, wiederverwendbar», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-13 19:09 UTC gepostet: https://www.instagram.com/reel/Dg5mJSETff8/  
+  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
+
+### FEHLER · Facebook video · 2026-12-13 20:08 UTC · n/a Aufrufe
+- Post: https://facebook.com/reel/1241660731758020 · Zwilling: https://www.instagram.com/reel/Dg5mJSETff8/
+- Text: «Wimpern 👀 «Wimpern mit Magnet-Technologie, wiederverwendbar» — Für einen natürlichen Look am Morgen ohne Extra-Produkte im Badezimmer. CHF…»
+- Produkt: Wimpern mit Magnet-Technologie, wiederverwendbar (ACTIVE, https://luxestyle.ch/products/wimpern-mit-magnet-technologie-wiederverwendba-646208, SKU CJ-1438095867159646208) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 19.90 («Wimpern mit Magnet-Technologie, wiederverwendbar», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-13 19:09 UTC gepostet: https://www.facebook.com/reel/1241660731758020/  
+  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
+### FEHLER · Pinterest pin · 2026-12-13 05:02 UTC · 0 Aufrufe
+- Post: https://www.pinterest.com/pin/1111333645587985438/
+- Text: «Projektor-Nachtlampe 👀 «Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Folien» — Für ruhige Schlafenszeiten im Kinderzimmer sorg…»
+- Produkt: Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Folien (ACTIVE, https://luxestyle.ch/products/projektor-nachtlampe-fur-kinderzimmer-usb-aufl-804480, SKU CJ-1512084357622804480) — Zuordnung: Link im Text
+- (+ 1 Hinweis, siehe Hinweis-Liste)
+- **FEHLER PREIS:** Lockpreis: Caption CHF 37.90, Shop CHF 38.90 («Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Fo…», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
 
 ### FEHLER · Instagram video · 2026-12-12 10:18 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/reel/Dg19vwhzElZ/ · Zwilling: https://facebook.com/reel/1946600169839446
@@ -1162,7 +1178,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Text: «Lenkrad-Tisch 👀 «Lenkrad-Tisch für unterwegs» — Dieser multifunktionale Lenkrad-Tisch ist dein idealer Begleiter für unterwegs. CHF 19.90 …»
 - Produkt: Lenkrad-Tisch für unterwegs (ACTIVE, https://luxestyle.ch/products/lenkrad-tisch-fur-unterwegs-8f43ff, SKU CJ-CJQCNBFX00015-black) — Zuordnung: Link im Text
 - (+ 1 Hinweis, siehe Hinweis-Liste)
-- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 23.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
+- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 24.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
 
 ### FEHLER · Pinterest pin · 2026-11-25 04:52 UTC · 0 Aufrufe
@@ -1217,7 +1233,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Post: https://www.instagram.com/reel/DgIg5ebCokG/ · Zwilling: https://facebook.com/reel/2423587991713335
 - Text: «Lenkrad-Tisch 👀 «Lenkrad-Tisch für unterwegs» — Dieser multifunktionale Lenkrad-Tisch ist dein idealer Begleiter für unterwegs. CHF 19.90 …»
 - Produkt: Lenkrad-Tisch für unterwegs (ACTIVE, https://luxestyle.ch/products/lenkrad-tisch-fur-unterwegs-8f43ff, SKU CJ-CJQCNBFX00015-black) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 23.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
+- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 24.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-24 17:41 UTC gepostet: https://www.instagram.com/reel/DgIg5ebCokG/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
@@ -1226,7 +1242,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Post: https://facebook.com/reel/2423587991713335 · Zwilling: https://www.instagram.com/reel/DgIg5ebCokG/
 - Text: «Lenkrad-Tisch 👀 «Lenkrad-Tisch für unterwegs» — Dieser multifunktionale Lenkrad-Tisch ist dein idealer Begleiter für unterwegs. CHF 19.90 …»
 - Produkt: Lenkrad-Tisch für unterwegs (ACTIVE, https://luxestyle.ch/products/lenkrad-tisch-fur-unterwegs-8f43ff, SKU CJ-CJQCNBFX00015-black) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 23.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
+- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 24.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-24 17:40 UTC gepostet: https://www.facebook.com/reel/2423587991713335/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
@@ -1235,7 +1251,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - Post: https://www.youtube.com/shorts/E_6pVFgs8pg
 - Text: «Handstaubsauger 👀 «Kabelloser Handstaubsauger für Auto & Zuhause» — Dieser kabellose Handstaubsauger ist ein echtes Trend-Produkt und idea…»
 - Produkt: Kabelloser Handstaubsauger für Auto & Zuhause (ACTIVE, https://luxestyle.ch/products/kabelloser-handstaubsauger-fur-auto-zuhause-3da44c, SKU CJ-CJQCQCCZ00034-7903black-W) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 18.90–20.90 («Kabelloser Handstaubsauger für Auto & Zuhause», Zuordnung: Link im Text)  
+- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 20.90–24.90 («Kabelloser Handstaubsauger für Auto & Zuhause», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
 
 ### FEHLER · YouTube video · 2026-11-24 13:00 UTC · n/a Aufrufe
@@ -1453,60 +1469,6 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-10-20 08:04 UTC gepostet: https://www.facebook.com/reel/932383226401475/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
-### FEHLER · YouTube video · 2026-11-14 16:00 UTC · n/a Aufrufe
-- Post: https://www.youtube.com/shorts/0rPdx6l8fhs
-- Text: «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in Schwarz, Blau oder Braun mit Hufeisen-Schnalle aus Edelstahl, Länge 20 oder 22 cm…»
-- Produkt: Geflochtenes Lederarmband mit Hufeisen-Schnalle (ACTIVE, https://luxestyle.ch/products/geflochtenes-lederarmband-mit-hufeisen-schnall-639500, SKU CJSL276540401AZ) — Zuordnung: Link im Text
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
-
-### FEHLER · Facebook video · 2026-11-14 15:00 UTC · n/a Aufrufe
-- Post: https://facebook.com/reel/2152756682106461 · Zwilling: https://www.instagram.com/reel/DfuYIc7gPGV/
-- Text: «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in Schwarz, Blau oder Braun mit Hufeisen-Schnalle aus Edelstahl, Länge 20 oder 22 cm…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-- **WARNUNG DOPPEL:** dieselbe Caption schon am 2026-11-14 14:03 UTC gepostet: https://www.facebook.com/reel/2152756682106461/  
-  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Instagram video · 2026-11-14 15:00 UTC · n/a Aufrufe
-- Post: https://www.instagram.com/reel/DfuYIc7gPGV/ · Zwilling: https://facebook.com/reel/2152756682106461
-- Text: «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in Schwarz, Blau oder Braun mit Hufeisen-Schnalle aus Edelstahl, Länge 20 oder 22 cm…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
-- **WARNUNG DOPPEL:** dieselbe Caption schon am 2026-11-14 14:06 UTC gepostet: https://www.instagram.com/reel/DfuYIc7gPGV/  
-  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
-
-### FEHLER · Facebook bild · 2026-11-14 11:00 UTC · n/a Aufrufe
-- Post: https://facebook.com/122108214291350792/posts/122153165379350792 · Zwilling: https://www.instagram.com/p/Dft8g1YjeOX/
-- Text: «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfahrer mit Rennrad und Helm, Gliedmassen und Kopf sind beweglich, die Hände greifen…»
-- Produkt: bworld Rennrad mit Radfahrer (ACTIVE, https://luxestyle.ch/products/bworld-rennrad-mit-radfahrer-fga063110, SKU fortura-063110) — Zuordnung: erste Zeile
-- **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («bworld Rennrad mit Radfahrer», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
-- **WARNUNG FORMAT:** Bild 424×484 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2)  
-  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-- **WARNUNG FORMAT:** Bild 408×467 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2)  
-  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Instagram bild · 2026-11-14 11:00 UTC · n/a Aufrufe
-- Post: https://www.instagram.com/p/Dft8g1YjeOX/ · Zwilling: https://facebook.com/122108214291350792/posts/122153165379350792
-- Text: «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfahrer mit Rennrad und Helm, Gliedmassen und Kopf sind beweglich, die Hände greifen…»
-- Produkt: bworld Rennrad mit Radfahrer (ACTIVE, https://luxestyle.ch/products/bworld-rennrad-mit-radfahrer-fga063110, SKU fortura-063110) — Zuordnung: erste Zeile
-- **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («bworld Rennrad mit Radfahrer», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
-- **WARNUNG FORMAT:** Bild 424×484 — Breite unter 1080 (Medium 1/2)  
-  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
-- **WARNUNG FORMAT:** Bild 408×467 — Breite unter 1080 (Medium 2/2)  
-  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
-
-### FEHLER · YouTube video · 2026-11-14 10:00 UTC · n/a Aufrufe
-- Post: https://www.youtube.com/shorts/JqfSBJEJwEc
-- Text: «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfahrer mit Rennrad und Helm, Gliedmassen und Kopf sind beweglich, die Hände greifen…»
-- Produkt: bworld Rennrad mit Radfahrer (ACTIVE, https://luxestyle.ch/products/bworld-rennrad-mit-radfahrer-fga063110, SKU fortura-063110) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («bworld Rennrad mit Radfahrer», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
-
 ### FEHLER · Facebook reel · 2026-11-10 11:05 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/reel/1704177608010716/ · Zwilling: https://www.instagram.com/reel/Dfjwjw9Co7L/
 - Text: «Ein Bagger, dessen Aufsatz um 360° schwenkt 🏗️ JCB Mikrobagger 8010 CTS, Massstab 1:16, ab 3 Jahren · CHF 26.90 Ab Schweizer Lager · Liefe…»
@@ -1530,7 +1492,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **FEHLER PREIS:** Lockpreis: Caption CHF 20.00, Shop CHF 23.90 («Plüsch Panda 15 cm», Zuordnung: erste Zeile)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
-<details><summary>122 Beiträge nur mit Warnungen (aufklappen)</summary>
+<details><summary>119 Beiträge nur mit Warnungen (aufklappen)</summary>
 
 ### WARNUNG · TikTok video · 2026-12-04 18:05 UTC · 221 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7715498719277370663
@@ -1539,7 +1501,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **WARNUNG PREIS:** veraltet: Caption CHF 34.90 (ab), Shop CHF 16.90 («Brustgeschirr mit Leine für Katzen und kleine Hunde», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### WARNUNG · TikTok bild · 2026-11-27 18:00 UTC · 218 Aufrufe
+### WARNUNG · TikTok bild · 2026-11-27 18:00 UTC · 219 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457
 - Text: «Ein Bommel oder zwei: welche Wichtel hängst du auf? Weihnachts-Plüschfiguren im 5er-Set, aus Stoff, mit Schlaufe zum Aufhängen. Zwei Modell…»
 - (+ 4 Hinweise, siehe Hinweis-Liste)
@@ -1553,14 +1515,14 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «ck Week bis 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
   → Vorschlag: belegen oder streichen. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### WARNUNG · TikTok bild · 2026-11-29 18:00 UTC · 194 Aufrufe
+### WARNUNG · TikTok bild · 2026-11-29 18:00 UTC · 195 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177
 - Text: «Fünf Farben, ein Kartenetui: Welche passt zu dir? Kartenetui aus Aluminiumlegierung im schlichten, minimalistischen Stil. Für Kreditkarten …»
 - (+ 4 Hinweise, siehe Hinweis-Liste)
 - **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «bis morgen, 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
   → Vorschlag: belegen oder streichen. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### WARNUNG · TikTok bild · 2026-11-26 18:00 UTC · 183 Aufrufe
+### WARNUNG · TikTok bild · 2026-11-26 18:00 UTC · 184 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7712528044447042849
 - Text: «Gelb oder Dunkelblau: Welcher Kaffeebecher wäre deiner? Kaffeebecher aus Edelstahl, 300 ml, ohne Henkel, minimalistisches Design. Sechs Aus…»
 - (+ 2 Hinweise, siehe Hinweis-Liste)
@@ -1704,18 +1666,18 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
   → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
-### WARNUNG · Instagram video · 2026-12-13 20:08 UTC · n/a Aufrufe
-- Post: https://www.instagram.com/reel/Dg5mJSETff8/ · Zwilling: https://facebook.com/reel/1241660731758020
-- Text: «Wimpern 👀 «Wimpern mit Magnet-Technologie, wiederverwendbar» — Für einen natürlichen Look am Morgen ohne Extra-Produkte im Badezimmer. CHF…»
-- Produkt: Wimpern mit Magnet-Technologie, wiederverwendbar (ACTIVE, https://luxestyle.ch/products/wimpern-mit-magnet-technologie-wiederverwendba-646208, SKU CJ-1438095867159646208) — Zuordnung: Link im Text
-- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-13 19:09 UTC gepostet: https://www.instagram.com/reel/Dg5mJSETff8/  
+### WARNUNG · Instagram video · 2026-12-14 10:05 UTC · n/a Aufrufe
+- Post: https://www.instagram.com/reel/Dg7GGraqdom/ · Zwilling: https://facebook.com/reel/2025444848151465
+- Text: «Flüssig-Lippenstifte 👀 «6er Set matter Flüssig-Lippenstifte» — Dieses 6er Set matter Flüssig-Lippenstifte bietet eine Auswahl an hochpigme…»
+- Produkt: 6er Set matter Flüssig-Lippenstifte (ACTIVE, https://luxestyle.ch/products/6er-set-matter-flussig-lippenstifte-665153, SKU CJ-CJKH285858801AZ) — Zuordnung: Link im Text
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-14 09:10 UTC gepostet: https://www.instagram.com/reel/Dg7GGraqdom/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### WARNUNG · Facebook video · 2026-12-13 20:08 UTC · n/a Aufrufe
-- Post: https://facebook.com/reel/1241660731758020 · Zwilling: https://www.instagram.com/reel/Dg5mJSETff8/
-- Text: «Wimpern 👀 «Wimpern mit Magnet-Technologie, wiederverwendbar» — Für einen natürlichen Look am Morgen ohne Extra-Produkte im Badezimmer. CHF…»
-- Produkt: Wimpern mit Magnet-Technologie, wiederverwendbar (ACTIVE, https://luxestyle.ch/products/wimpern-mit-magnet-technologie-wiederverwendba-646208, SKU CJ-1438095867159646208) — Zuordnung: Link im Text
-- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-13 19:09 UTC gepostet: https://www.facebook.com/reel/1241660731758020/  
+### WARNUNG · Facebook video · 2026-12-14 10:05 UTC · n/a Aufrufe
+- Post: https://facebook.com/reel/2025444848151465 · Zwilling: https://www.instagram.com/reel/Dg7GGraqdom/
+- Text: «Flüssig-Lippenstifte 👀 «6er Set matter Flüssig-Lippenstifte» — Dieses 6er Set matter Flüssig-Lippenstifte bietet eine Auswahl an hochpigme…»
+- Produkt: 6er Set matter Flüssig-Lippenstifte (ACTIVE, https://luxestyle.ch/products/6er-set-matter-flussig-lippenstifte-665153, SKU CJ-CJKH285858801AZ) — Zuordnung: Link im Text
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-14 09:07 UTC gepostet: https://www.facebook.com/reel/2025444848151465/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
 ### WARNUNG · Instagram video · 2026-12-11 07:05 UTC · n/a Aufrufe
@@ -2318,25 +2280,6 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 - **WARNUNG FORMAT:** Bild 513×498 — Breite unter 1080  
   → Vorschlag: unscharf: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### WARNUNG · Pinterest bild · 2026-11-14 20:00 UTC · n/a Aufrufe
-- Post: https://www.pinterest.es/pin/1111333645585728818
-- Text: «bworld Rennrad mit Radfahrer: Gliedmassen und Kopf sind beweglich, für Kinder ab 4 Jahren. CHF 25.90, ab Schweizer Lager. Gratis Versand ab…»
-- (+ 1 Hinweis, siehe Hinweis-Liste)
-- **WARNUNG FORMAT:** Bild 424×484 — Breite unter 1080  
-  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
-
-### WARNUNG · Facebook bild · 2026-11-14 19:30 UTC · n/a Aufrufe
-- Post: https://facebook.com/122108214291350792/posts/1135077642457526
-- Text: «»
-- **WARNUNG TEXT:** Beitrag ohne Text  
-  → Vorschlag: Caption ergänzen. Weg: FB-API POST /{post-id} message=… [Q1]
-
-### WARNUNG · Instagram bild · 2026-11-14 19:30 UTC · n/a Aufrufe
-- Post: https://www.instagram.com/stories/luxestyle.ch/4030399378929278711
-- Text: «»
-- **WARNUNG TEXT:** Beitrag ohne Text  
-  → Vorschlag: Caption ergänzen. Weg: IG-App (API ändert keine Caption) [Q2]
-
 ### WARNUNG · Facebook bild · 2026-10-26 07:10 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/122102579637350792/posts/122148913683350792
 - Text: «Das Gebiss, das aus jedem Outfit einen Vampir macht 🧛 Graf-Dracula-Gebiss in Weiss, verkauft im Bündel zu 10 Stück – genug für die ganze G…»
@@ -2348,13 +2291,13 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 
 ## Hinweise (gesammelt)
 
-258 Hinweise in 206 Beiträgen — kein Handlungsdruck, aber Muster für die Motoren. Dazu 0 Beiträge mit generischen Reichweiten-Hashtags () — die Bild-Queue ersetzt sie seit 23.09. durch Sach-Tags; bestehende Posts deswegen nicht anfassen.
+255 Hinweise in 205 Beiträgen — kein Handlungsdruck, aber Muster für die Motoren. Dazu 0 Beiträge mit generischen Reichweiten-Hashtags () — die Bild-Queue ersetzt sie seit 23.09. durch Sach-Tags; bestehende Posts deswegen nicht anfassen.
 
 <details><summary>Liste</summary>
 
 | Plattform | Datum | Aufrufe | Klasse | Hinweis | Post |
 |---|---|---:|---|---|---|
-| TikTok | 2026-11-15 | 276 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «F 19.90 Schweiz: ab Schweizer Lager · Lieferdatum beim» | https://www.tiktok.com/@luxestyle.ch/video/7708352119962733856 |
+| TikTok | 2026-11-15 | 277 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «F 19.90 Schweiz: ab Schweizer Lager · Lieferdatum beim» | https://www.tiktok.com/@luxestyle.ch/video/7708352119962733856 |
 | TikTok | 2026-11-17 | 255 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/3) | https://www.tiktok.com/@luxestyle.ch/video/7709156775815056672 |
 | TikTok | 2026-11-17 | 255 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/3) | https://www.tiktok.com/@luxestyle.ch/video/7709156775815056672 |
 | TikTok | 2026-11-17 | 255 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 3/3) | https://www.tiktok.com/@luxestyle.ch/video/7709156775815056672 |
@@ -2377,27 +2320,25 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 | TikTok | 2026-11-18 | 225 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/3) | https://www.tiktok.com/@luxestyle.ch/video/7709559779290533152 |
 | TikTok | 2026-11-18 | 225 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/3) | https://www.tiktok.com/@luxestyle.ch/video/7709559779290533152 |
 | TikTok | 2026-11-18 | 225 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 3/3) | https://www.tiktok.com/@luxestyle.ch/video/7709559779290533152 |
-| TikTok | 2026-11-27 | 218 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/4) | https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457 |
-| TikTok | 2026-11-27 | 218 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/4) | https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457 |
-| TikTok | 2026-11-27 | 218 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 3/4) | https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457 |
-| TikTok | 2026-11-27 | 218 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 4/4) | https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457 |
+| TikTok | 2026-11-27 | 219 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/4) | https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457 |
+| TikTok | 2026-11-27 | 219 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/4) | https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457 |
+| TikTok | 2026-11-27 | 219 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 3/4) | https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457 |
+| TikTok | 2026-11-27 | 219 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 4/4) | https://www.tiktok.com/@luxestyle.ch/video/7712900274079239457 |
 | TikTok | 2026-11-28 | 198 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/4) | https://www.tiktok.com/@luxestyle.ch/video/7713270302779641127 |
 | TikTok | 2026-11-28 | 198 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/4) | https://www.tiktok.com/@luxestyle.ch/video/7713270302779641127 |
 | TikTok | 2026-11-28 | 198 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 3/4) | https://www.tiktok.com/@luxestyle.ch/video/7713270302779641127 |
 | TikTok | 2026-11-28 | 198 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 4/4) | https://www.tiktok.com/@luxestyle.ch/video/7713270302779641127 |
-| TikTok | 2026-11-29 | 194 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/4) | https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177 |
-| TikTok | 2026-11-29 | 194 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/4) | https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177 |
-| TikTok | 2026-11-29 | 194 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 3/4) | https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177 |
-| TikTok | 2026-11-29 | 194 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 4/4) | https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177 |
-| TikTok | 2026-11-26 | 183 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/2) | https://www.tiktok.com/@luxestyle.ch/video/7712528044447042849 |
-| TikTok | 2026-11-26 | 183 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/2) | https://www.tiktok.com/@luxestyle.ch/video/7712528044447042849 |
+| TikTok | 2026-11-29 | 195 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/4) | https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177 |
+| TikTok | 2026-11-29 | 195 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/4) | https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177 |
+| TikTok | 2026-11-29 | 195 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 3/4) | https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177 |
+| TikTok | 2026-11-29 | 195 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 4/4) | https://www.tiktok.com/@luxestyle.ch/video/7713641661846310177 |
+| TikTok | 2026-11-26 | 184 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/2) | https://www.tiktok.com/@luxestyle.ch/video/7712528044447042849 |
+| TikTok | 2026-11-26 | 184 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/2) | https://www.tiktok.com/@luxestyle.ch/video/7712528044447042849 |
 | Instagram | 2026-11-10 | 80 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «hren · CHF 26.90 Ab Schweizer Lager · Lieferdatum beim» | https://www.instagram.com/reel/Dfjwjw9Co7L/ |
 | Pinterest | 2026-11-15 | 55 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DfuYIc7gPGV/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645585762664/ |
 | Instagram | 2026-11-13 | 54 | FORMAT | Bild 720×831 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfrgKNZiF-m/ |
 | Instagram | 2026-11-13 | 54 | FORMAT | Bild 720×892 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfrgKNZiF-m/ |
 | Instagram | 2026-11-08 | 46 | FORMAT | Bild 910×903 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfefwCPCPMy/ |
-| Instagram | 2026-10-31 | 45 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfKl5_fiKxd/ |
-| Instagram | 2026-10-31 | 45 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfKl5_fiKxd/ |
 | Instagram | 2026-11-11 | 42 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfmWjVnDWbs/ |
 | Instagram | 2026-11-11 | 42 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfmWjVnDWbs/ |
 | Instagram | 2026-11-12 | 39 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/Dfpjy_liBHC/ |
@@ -2410,8 +2351,6 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 | Instagram | 2026-11-10 | 33 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «3451 · CHF 45.90 Ab Schweizer Lager · Lieferdatum beim» | https://www.instagram.com/p/DfkaAekDZzD/ |
 | Instagram | 2026-11-10 | 33 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfkaAekDZzD/ |
 | Instagram | 2026-11-07 | 32 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/Dfb7AZuCAtQ/ |
-| Instagram | 2026-11-01 | 28 | FORMAT | Bild 1000×1000 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfMhdfhCnTb/ |
-| Instagram | 2026-11-01 | 28 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfMhdfhCnTb/ |
 | Instagram | 2026-11-03 | 27 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfRwLoNjYvW/ |
 | Instagram | 2026-11-03 | 27 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfRwLoNjYvW/ |
 | Instagram | 2026-11-05 | 26 | FORMAT | Bild 958×926 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfW5ymJCil5/ |
@@ -2524,7 +2463,6 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 | Facebook | 2026-11-15 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://facebook.com/122108214291350792/posts/122153363619350792 |
 | Instagram | 2026-11-15 | n/a | FORMAT | Bild 750×750 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfwhWf3DeS1/ |
 | Instagram | 2026-11-15 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfwhWf3DeS1/ |
-| Pinterest | 2026-11-14 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «hren. CHF 25.90, ab Schweizer Lager. Gratis Versand ab» | https://www.pinterest.es/pin/1111333645585728818 |
 | Pinterest | 2026-11-16 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645585894050 |
 | Pinterest | 2026-11-17 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645585969787 |
 | Pinterest | 2026-11-18 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645586046686 |
@@ -2579,6 +2517,8 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 | Pinterest | 2026-12-09 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645587699644 |
 | Pinterest | 2026-12-11 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645587856648 |
 | Pinterest | 2026-12-13 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645588023540 |
+| Pinterest | 2026-12-13 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dg19vwhzElZ/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587985438/ |
+| Pinterest | 2026-12-13 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/Dg1y3ssEeth/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587984679/ |
 | Pinterest | 2026-12-12 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dg0IC2iwKrx/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587899750/ |
 | Pinterest | 2026-12-12 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgzC33Nvzhf/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587899482/ |
 | Pinterest | 2026-12-11 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dgwy7j_go7Q/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587822708/ |
@@ -2617,7 +2557,7 @@ Dazu: 99 Facebook-Beiträge ohne Direktlink (Liste unten) · 106 Beiträge mit P
 
 ## Facebook ohne Direktlink
 
-Auf Facebook ist ein Link in der Beschreibung klickbar; «Link in Bio» verschenkt dort den Klick. 99 Beiträge ohne `luxestyle.ch/products/…`. Vorschlag: künftige FB-Beiträge mit Produktlink (Poster), bestehende nur bei Beiträgen mit Reichweite nachtragen — Weg: FB-API POST /{post-id} message=… [Q1]
+Auf Facebook ist ein Link in der Beschreibung klickbar; «Link in Bio» verschenkt dort den Klick. 96 Beiträge ohne `luxestyle.ch/products/…`. Vorschlag: künftige FB-Beiträge mit Produktlink (Poster), bestehende nur bei Beiträgen mit Reichweite nachtragen — Weg: FB-API POST /{post-id} message=… [Q1]
 
 <details><summary>Liste</summary>
 
@@ -2678,10 +2618,7 @@ Auf Facebook ist ein Link in der Beschreibung klickbar; «Link in Bio» verschen
 - 2026-10-29 16:20 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149659741350792 · «Kapuzenrobe mit Gruselfaktor 💀 Kostüm «Screaming Souls» vo…» · App: Metricool
 - 2026-10-29 07:40 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149574103350792 · «Gänsehaut garantiert 👻 Gruselpuppe, 50 cm, weiss, von Widm…» · App: Metricool
 - 2026-10-26 07:10 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122148913683350792 · «Das Gebiss, das aus jedem Outfit einen Vampir macht 🧛 Graf…» · App: Metricool
-- 2026-11-14 11:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122153165379350792 · «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfah…»
-- 2026-11-14 19:30 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/1135077642457526 · «»
 - 2026-11-15 16:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122153422575350792 · «Wann kommt meine Bestellung? Ehrlich erklärt: so liefern wi…»
-- 2026-11-14 15:00 UTC · n/a Aufrufe · https://facebook.com/reel/2152756682106461 · «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in S…»
 - 2026-11-15 11:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122153363619350792 · «Die Wichtelrunde steht an und dir fehlt noch eine Idee? 🎁 …»
 - 2026-11-16 16:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122153622417350792 · «Weinrot, Dunkelgrün oder Kaffeefarbe: Welche Farbe passt an…»
 - 2026-11-17 17:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122153862027350792 · «Schwalbe oder Schmetterling? ☕ Die Retro-Keramiktasse mit T…»
@@ -2725,7 +2662,7 @@ Auf Facebook ist ein Link in der Beschreibung klickbar; «Link in Bio» verschen
 
 ## Nicht prüfbar
 
-- Preis ohne sichere Produktzuordnung (106): https://www.instagram.com/p/DgWoP7biIzA/ · https://www.instagram.com/p/DgVOH0LiMFj/ · https://www.instagram.com/p/DgSpF06DTWY/ · https://www.instagram.com/p/DgSdfKfiJra/ · https://www.instagram.com/p/DgQEsKDCokn/ · https://www.instagram.com/p/DgNf7UVCNjN/ · https://www.instagram.com/p/DgLCN9uCEQ2/ · https://www.instagram.com/p/DgIWW9DiPuy/ · https://www.instagram.com/p/DgH2wQqCM9D/ · https://www.instagram.com/p/DgFQ3QejYQi/ · https://www.instagram.com/p/DgDMUNDCrB5/ · https://www.instagram.com/p/DfzospyCESH/ · https://www.instagram.com/reel/DfuYIc7gPGV/ · https://www.instagram.com/p/Dfpjy_liBHC/ · https://www.instagram.com/p/Dfm3hybik4g/ · https://www.instagram.com/reel/DfmAeS9Afbe/ · https://www.instagram.com/p/DfkaAekDZzD/ · https://www.instagram.com/reel/Dfjwjw9Co7L/ · https://www.instagram.com/p/DfhM84LDRo7/ · https://www.instagram.com/p/DfU9OUFirl-/ · https://www.instagram.com/p/DfMhdfhCnTb/ · https://www.instagram.com/p/DfKl5_fiKxd/ · https://www.facebook.com/122102579637350792/posts/122156664609350792 · https://www.facebook.com/122102579637350792/posts/122156414337350792 · https://www.facebook.com/122102579637350792/posts/122156186031350792 …
+- Preis ohne sichere Produktzuordnung (101): https://www.instagram.com/p/DgWoP7biIzA/ · https://www.instagram.com/p/DgVOH0LiMFj/ · https://www.instagram.com/p/DgSpF06DTWY/ · https://www.instagram.com/p/DgSdfKfiJra/ · https://www.instagram.com/p/DgQEsKDCokn/ · https://www.instagram.com/p/DgNf7UVCNjN/ · https://www.instagram.com/p/DgLCN9uCEQ2/ · https://www.instagram.com/p/DgIWW9DiPuy/ · https://www.instagram.com/p/DgH2wQqCM9D/ · https://www.instagram.com/p/DgFQ3QejYQi/ · https://www.instagram.com/p/DgDMUNDCrB5/ · https://www.instagram.com/p/DfzospyCESH/ · https://www.instagram.com/reel/DfuYIc7gPGV/ · https://www.instagram.com/p/Dfpjy_liBHC/ · https://www.instagram.com/p/Dfm3hybik4g/ · https://www.instagram.com/reel/DfmAeS9Afbe/ · https://www.instagram.com/p/DfkaAekDZzD/ · https://www.instagram.com/reel/Dfjwjw9Co7L/ · https://www.instagram.com/p/DfhM84LDRo7/ · https://www.instagram.com/p/DfU9OUFirl-/ · https://www.facebook.com/122102579637350792/posts/122156664609350792 · https://www.facebook.com/122102579637350792/posts/122156414337350792 · https://www.facebook.com/122102579637350792/posts/122156186031350792 · https://www.facebook.com/122102579637350792/posts/122155926693350792 · https://www.facebook.com/122102579637350792/posts/122155692591350792 …
 - Medien nicht messbar (0): —
 - TikTok/YouTube: Format und Ton werden an der hochgeladenen Datei gemessen (Repo `social/reels/` bzw. Metricool-Medium), nicht an der Plattform-Fassung.
 
