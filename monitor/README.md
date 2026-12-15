@@ -91,10 +91,18 @@ und ein privater Test der Zustellung.
 - Bei Konflikten die Zuordnung und den vorhandenen Bericht prüfen. Ein
   Bericht ohne passenden Prüfstand darf nicht still überschrieben werden.
   Fehlt im alten Verlauf der Monat, entfällt der zeitliche Vergleich.
-  Ein Vergleich setzt dasselbe Firmenprofil und dieselben Anbieter voraus.
-- Ein Treffer zählt auch bei einem Teilausfall. Ein negatives Ergebnis
-  benötigt vollständige Antworten. Unbekannte Ergebnisse bleiben erneut
-  prüfbar und ersetzen den letzten bekannten Stand nicht.
+  Für den Vergleich müssen Profil, Anbieter und Prüfumfang übereinstimmen.
+  Bei erkennbar unvollständigen Messungen entfällt der Vergleich.
+- Nennt ein Anbieter die Firma und bricht die nächste Anfrage ab, bleibt
+  der Treffer erhalten. Der Bericht zeigt je Anbieter, wie viele Fragen
+  beantwortet wurden und in wie vielen Antworten die Firma vorkam.
+  Beim erneuten Start im selben Monat bleibt die Lücke sichtbar. Die
+  gespeicherte Messung erspart weitere Modellanfragen. Der Stripe-Modus
+  prüft die Berechtigung bei jedem Start erneut.
+- Ohne Treffer liefern nur vollständige Antworten aller angefragten
+  Anbieter ein negatives Ergebnis. Bei einer Lücke bleibt der Status
+  unbekannt und der letzte bekannte Stand erhalten. Ein erneuter Start
+  kann dann wieder kostenpflichtige Anfragen auslösen.
 - `live_check.py` nutzt je nach Einrichtung Perplexity, OpenAI oder Gemini
   mit höchstens fünf Fragen je Anbieter. Ohne diese Zugänge kann ein
   Anthropic-Schlüssel eine Stellvertreterprüfung ermöglichen. Ohne Zugänge

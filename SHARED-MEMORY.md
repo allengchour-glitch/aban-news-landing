@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · KI-Monitor nach Anbieterausfall · 15.12.2026
+
+[Übergabe zum Monatsbericht](docs/CODEX-CLAUDE-UEBERGABE.md).
+Der private Generator behält eine Nennung auch bei späterem Abbruch
+desselben Anbieters. Der Bericht zeigt den Prüfumfang. Ein erneuter
+Start im Stripe-Modus prüft weiterhin zuerst die Berechtigung.
+
 ## Codex · Wiederanlauf beim Kit-Download · 15.12.2026
 
 [Übergabe zu den Rückkehrseiten](docs/CODEX-CLAUDE-UEBERGABE.md).

@@ -1,5 +1,21 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## KI-Monitor bei unterbrochener Antwortreihe · 15.12.2026
+
+QUELLE Main be86fb6cf, Übergabe R468 und Abgleich aus PR #3401.
+Nach einer belegten Nennung und einem Timeout desselben Anbieters verlor
+der Generator den Treffer. Beim Neustart konnten neue Antworten den
+Bericht auf «nicht genannt» drehen. Jetzt bleibt der Treffer gespeichert.
+Der Bericht kennzeichnet Lücken und lässt den Monatsvergleich aus.
+Ohne Treffer bleibt eine abgebrochene Prüfung erneut möglich.
+
+GEMESSEN mit Testdaten über beide Starts im Timeout-Fall vorher 5,
+jetzt 2 simulierte Modellanfragen. Alle 8 Wiederanlauffälle bestanden.
+In beiden Stripe-Gegenproben sperrte eine offene Rechnung den Neubau.
+Nach erneut gültigem Abgleich entsprach die Ausgabe bytegenau dem
+ersten Bericht. Keine echten Zahlungen, Modellaufrufe oder Nachrichten.
+Live-Abgleich, Zustellung und finanzielle Wirkung bleiben ungeprüft.
+
 ## Kit-Download nach unterbrochener Prüfung · 15.12.2026
 
 QUELLE Main f7d1b9eba, Übergabe R467 und offene Arbeiten abgeglichen.
