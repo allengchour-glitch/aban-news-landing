@@ -25,7 +25,7 @@ const Replay=(()=>{
     pose(out,f);
     out.i=f.i;out.color=f.color;out.team=f.team;out.device=f.device;
     const seat=out.seat;
-    seat.display=f.seat.display;seat.tint=f.seat.tint;seat.tag=f.seat.tag;
+    seat.profile=f.seat.profile;seat.display=f.seat.display;seat.tint=f.seat.tint;seat.tag=f.seat.tag;
     if(f.action){
       out.action=out.move;
       out.action.pose=f.action.pose;out.action.rush=f.action.rush;
@@ -125,6 +125,15 @@ const Replay=(()=>{
     s.arcade=match.arcade;s.raid=match.raid;s.stage=match.stage;
     s.cameraX=match.cameraX;s.cameraY=match.cameraY;s.zoom=match.zoom;
     s.shake=match.shake;s.light=match.light;s.dark=match.dark;
+    s.options.localSeat=match.options.localSeat;s.options.online=match.options.online;
+    // Nur sichtbare Daten merken. Trefferverlauf und laufende Kernzeit bleiben in der Simulation.
+    if(match.rift){
+      const view=s.rift??={};
+      view.duel=match.rift.duel;
+      view.notice=match.rift.notice;
+      const core=match.rift.core;
+      view.core=core?Object.assign(view.core||{},core):null
+    }else s.rift=null;
     s.options.arc=match.options.arc;s.options.low=match.options.low;
     for(let i=0;i<match.wins.length;i++)s.wins[i]=match.wins[i];
     for(let i=0;i<match.units.length;i++){
