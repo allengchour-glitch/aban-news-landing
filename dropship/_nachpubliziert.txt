@@ -626,3 +626,13 @@ gid://shopify/Product/16801830338951	dreifach-body-shaping-gerat-mit-gel-61ebe5	
 gid://shopify/Product/16802884518279	elektrisches-schulterheizkissen-9af4d3	Elektrisches Schulterheizkissen
 gid://shopify/Product/16803000091015	elektrischer-pickel-und-porenreiniger-4ce976	Elektrischer Pickel- und Porenreiniger
 gid://shopify/Product/16803109503367	herrenarmband-aus-titanstahl-mit-totenkopf-198464	Herrenarmband aus Titanstahl mit Totenkopf
+gid://shopify/Product/16803251519879	elektrischer-porenreiniger-zur-mitesserentfern-9eb56c	Elektrischer Porenreiniger zur Mitesserentfernung
+gid://shopify/Product/16803743793543	ipl-haarentfernungsgerat-990-000-577e59	IPL Haarentfernungsgerät 990 000
+gid://shopify/Product/16803743826311	samtiges-hundehalsband-mit-zugseil-454144	Samtiges Hundehalsband mit Zugseil
+gid://shopify/Product/16803842326919	mikrostrom-beauty-instrument-06f605	Mikrostrom-Beauty-Instrument
+gid://shopify/Product/16803844718983	grosses-leder-umhangetaschli-20-l-997376	Grosses Leder-Umhängetäschli 20 L
+gid://shopify/Product/16803880927623	matte-perlmutt-lippenstift-set-782464	Matte Perlmutt Lippenstift Set
+gid://shopify/Product/16803880993159	portabler-nano-mist-sprayer-mini-handy-steamer-898240	Portabler Nano-Mist-Sprayer Mini Handy-Steamer
+gid://shopify/Product/16803924836743	fitbit-blaze-edelstahl-armband-23-mm-576704	Fitbit Blaze Edelstahl-Armband 23 mm
+gid://shopify/Product/16803924869511	aminosaure-reinigungskit-fur-tiefe-porenreinig-797568	Aminosäure-Reinigungskit für tiefe Porenreinigung
+gid://shopify/Product/16803985490311	cushion-foundation-mit-wasserfester-formel-666400	Cushion Foundation mit wasserfester Formel
