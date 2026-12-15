@@ -1,48 +1,48 @@
 {
- "datum": "2026-12-15",
- "runde": "Index-Runde 15",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 15)",
+ "datum": "2026-12-16",
+ "runde": "Index-Runde 16",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 16)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Quarzuhren",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=fCTLlj4ErEzQ_eS0-8__2A&utm_medium=link&utm_source=api"
+   "label": "1. Geschenkideen für Frauen (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Ci0HOddsGYdPcjiZ6vJG_A&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Mechanische Uhren",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=uhz159TULiL-W9PogS4k6g&utm_medium=link&utm_source=api"
+   "label": "2. Futter & Näpfe",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=9Z8SdxnYTbo1B_yddSBl9g&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Sportuhren",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=fi0P62Tg3zHBNuOujIJyjA&utm_medium=link&utm_source=api"
+   "label": "3. Beamer fürs Heimkino (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=6GWFksi-N-ww79tsfaNIZg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Digitaluhren",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=FSJro6PHFELZ8PjH7Gm6iw&utm_medium=link&utm_source=api"
+   "label": "4. Trinkflaschen & Thermobecher (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=1fZSMucdGWNQ7SJFO0_MIQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Taschenuhren",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=m33V9x15bwxYZKazJrdF3Q&utm_medium=link&utm_source=api"
+   "label": "5. Reise-Gadgets & Packliste (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=GEey3nDQcLNj7I2AwkAizQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Ratgeber Handstaubsauger",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=2sk77tWCBz0alFWmcXm5Fg&utm_medium=link&utm_source=api"
+   "label": "6. Haustier-Tech",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=soh0-bQo_vJfTbIS9FDqFw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "7. Geschenke unter CHF 100",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=s6Hyv94xz4WQKEE-6E_Tjg&utm_medium=link&utm_source=api"
+   "label": "7. Trinkflaschen & Thermo",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=aong5b1djjcZDxYbC3sFKg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "8. Kinderspielzeug",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Nd-KMjsnG1C0o1Puk5HNaw&utm_medium=link&utm_source=api"
+   "label": "8. Küchenhelfer & Gadgets",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=RYGoD-7mmTy8CeGehq_IDg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "9. Handtaschen & Umhängetaschen",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=b7oDZzS-Zw_WJcTfOAtA0A&utm_medium=link&utm_source=api"
+   "label": "9. Beleuchtung & Lampen",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=CzjkVU946m5Hof65cF0Q7w&utm_medium=link&utm_source=api"
   },
   {
-   "label": "10. Bauchtaschen & Gürteltaschen",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=HmiCDCGHradbhya1luuAWw&utm_medium=link&utm_source=api"
+   "label": "10. Nachhaltig & Wiederverwendbar",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=JNQxMwILL2wVih14IzJ0bQ&utm_medium=link&utm_source=api"
   }
  ]
 }
