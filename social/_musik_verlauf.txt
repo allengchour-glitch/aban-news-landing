@@ -742,3 +742,4 @@
 2026-12-14T12:47:10.148Z	luxe-epic-herbst.wav	35.36	kueche	cjreel-1623481952378564608	stimme:nein	anteil
 2026-12-14T18:39:45.623Z	luxe-epic-fantasy.wav	24.83	allgemein	cjreel-1379729612627644416	stimme:nein	anteil
 2026-12-14T20:39:40.491Z	luxe-epic-anime.wav	18.73	allgemein	cjreel-9EDB0502-FF7C-4805-8F70-532739DACF6B	stimme:nein	anteil
+2026-12-15T04:25:32.000Z	luxe-epic-hero.wav	21.87	home	bildreel-led-farbenmaske-mit-sieben-farben-872448	stimme:nein	anteil	quelle:bild
