@@ -863,13 +863,13 @@
   "pin-20261216T1340": {
    "basis_utc": "2026-12-16T13:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "rc=1: s bedruckte Hemd eine bequeme Wahl. Das Oberteil ist aus einer Chemiefaser…\n\n✗ Pin fehlgeschlagen: Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt",
    "letzter_versuch": "2026-12-15T21:45:14Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-15T21:45:14Z",
    "status": "reserviert",
    "termin_utc": "2026-12-16T13:40:00Z",
-   "versuche": 2
+   "versuche": 1
   },
   "pin-20261216T1610": {
    "basis_utc": "2026-12-16T16:10:00Z",
@@ -2601,6 +2601,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-15T21:45:14Z",
+ "stand": "2026-12-15T21:45:27Z",
  "version": 1
 }
