@@ -1020,3 +1020,5 @@ pid:15523951837569
 slug:freizeitshirt-mit-blumenprint-locker-geschnitt
 pid:15523939058049
 slug:hawaii-hemd-aus-eisseide-mit-blumenmuster
+pid:15523938533761
+slug:kurzarmhemd-mit-blumenmuster

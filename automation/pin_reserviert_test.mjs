@@ -125,7 +125,11 @@ function laufeRoh(poster, { csvText, nodes = knoten(), env = {}, ohnePatch = fal
     const koeder = {};
     if (!ohneKoeder) { const hook = path.join(d, 'koeder_hook.mjs'); fs.writeFileSync(hook, KOEDER_HOOK); koeder.NODE_OPTIONS = `--import=${pathToFileURL(hook).href}`; }
     const szenario = { hosts: [SHOP], routes: [{ name: 'kollektion', match: { method: 'POST', host: SHOP, pathRegex: 'graphql\\.json$', queryRegex: 'collectionByHandle' },
-      respond: { json: { data: { collectionByHandle: { products: { nodes } } } } } }] };
+      respond: { json: { data: { collectionByHandle: { products: { nodes } } } } } },
+      // 15.12.2026: der Poster prüft die Kaufbarkeit jetzt schon in der Auswahl (kaufbarJetzt) — alle Attrappen kosten 29.90, eine kaufbare Variante
+      { name: 'kaufbar', match: { method: 'POST', host: SHOP, pathRegex: 'graphql\\.json$', queryRegex: 'variants\\(first:50\\)' },
+        respond: { json: { data: { product: { priceRangeV2: { minVariantPrice: { amount: '29.90', currencyCode: 'CHF' }, maxVariantPrice: { amount: '29.90', currencyCode: 'CHF' } },
+          variants: { pageInfo: { hasNextPage: false }, nodes: [{ id: 'gid://shopify/ProductVariant/1', price: '29.90', availableForSale: true }] } } } } } }] };
     const r = fakeLauf({ dir: d, skript: path.join(d, 'automation', 'metricool_pinterest_pin.mjs'), szenario,
       env: { NUR_LISTE: '50', GRUENDE: '1', NUR_QUELLE: 'hype-jetzt', SHOPIFY_ADMIN_TOKEN: 'attrappe', QUEUE_CSV_STABIL_MS: '30', QUEUE_CSV_LESEN_MAX_MS: '600', ...koeder, ...env } });
     return { rc: r.status, handles: r.stdout.split('\n').map(s => s.trim()).filter(Boolean), out: r.stdout, err: r.stderr, aufrufe: r.aufrufe.length,
