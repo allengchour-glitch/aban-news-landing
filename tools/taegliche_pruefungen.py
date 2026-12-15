@@ -120,6 +120,7 @@ PRUEFUNGEN = [
     # 15.12.2026: sichtbarer deutscher Theme-Text ohne fr-Übersetzung (13 Lücken am 15.12. geschlossen), nur melden.
     ("FR-THEME-TEST", ["python3", "tools/fr_theme_luecken.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MENUE-UNTERKAT-TEST", ["python3", "automation/menue_unterkat_ordnen.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("BIO-REGAL-TEST", ["python3", "automation/bio_regal_sync.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FR-THEME", ["python3", "tools/fr_theme_luecken.py"], "wache", "fr_theme_luecken.py"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
