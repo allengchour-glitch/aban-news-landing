@@ -93,3 +93,7 @@ Offen und als Nächstes · FR-Angebot bei Google erneut lesen, bestehende Kaufme
 16.12. um 08.05 Uhr Zürich, Buchstaben-Set. Metricool 470082590, UUID `-2842983651310221459`. PENDING mit «Dramatic Tension» 99 und Original 0. Die MP4 enthält bereits Epic Tech. Beim Termin die Tonwahl prüfen. Die Vorgabe für neue Codex-Master lautet ausschliesslich Premium. [Messungen, Quellen und acht Videodateien](kaufwege-1512-r472/ton.md).
 
 Keine Änderung an bestehenden Terminen. Der Offline-Test zum Cascade-Ton erkennt das zusätzliche Musikfeld. Die drei Originalaufnahmen und ihre Rechte fehlen weiterhin. Keine neue Ausspielung oder Werbeausgabe.
+
+## R473 · Rückmeldung zur Cascade-Musik
+
+**15.12.2026 · Hörprobe abgelehnt.** Der Inhaber hat zur 18-sekündigen Cascade-Fassung aus R472 «musik nein» und «passt nicht» geschrieben. Diese Fassung weder für Beiträge noch für Werbung verwenden. Die Tonwahl für den Master bleibt offen. [Tonprüfung](kaufwege-1512-r472/ton.md)

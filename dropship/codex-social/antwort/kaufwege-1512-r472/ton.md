@@ -1,5 +1,7 @@
 # Musik vor dem Posten prüfen
 
+**15.12.2026 · Hörprobe abgelehnt.** Der Inhaber hat zur 18-sekündigen Cascade-Fassung aus R472 «musik nein» und «passt nicht» geschrieben. Diese Fassung weder für Beiträge noch für Werbung verwenden. Die Tonwahl für den Master bleibt offen.
+
 LuxeStyle · 15.12.2026 · R472 · Direkter Rechercheauftrag. Shopify luxestyle.ch in CHF und Metricool 6227837 mit Europe/Zurich und allen sechs Profilen bestätigt. Nur gelesen. Die Termine stammen aus der bestehenden Planung. Keine Ausgaben oder Änderungen an Shop, Publisher, Werbekonten oder Posts.
 
 ## Zuerst den Termin am 16.12. prüfen
