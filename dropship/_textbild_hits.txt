@@ -21117,3 +21117,8 @@ gid://shopify/Product/16805107663239	8->0	Elektrischer Blackhead-Entferner inFac
 gid://shopify/Product/16805108089223	35->0	Outdoor High Heel Sandalen mit Plattform
 gid://shopify/Product/16805108187527	112->0	Dinosaurier Stomp Projektor – LED Schattenlicht
 gid://shopify/Product/16805108875655	112->0	Keramikbeschichtetes Lockenstäbchen – Nass- und Trocken-Styl
+gid://shopify/Product/16805109367175	44->0	3-in-1 Haartrockner- und Lockenkamm
+gid://shopify/Product/16805109727623	39->2	Elektrischer Heissluftbürsten-Roller für Volumen
+gid://shopify/Product/16805109793159	75->0	Blockabsatz-High-Heel-Sandaletten aus Kunstleder
+gid://shopify/Product/16805111005575	24->0	Hautverjüngungsgerät mit USB-Ladung
+gid://shopify/Product/16805114511751	58->0	Weisse Sneaker mit dicker Sohle
