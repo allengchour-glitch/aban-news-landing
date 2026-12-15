@@ -1,5 +1,18 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Cache der früheren Monitorquellen · 15.12.2026
+
+QUELLE PR 3398, Cloudflare-Lauf 49436140504. GEMESSEN nach dem Upload
+HTTP 404 für die Generatorquelle in der neuen Version und mit Versionsparameter
+auf der Hauptdomain. Ohne Parameter kam weiter HTTP 200 mit dem alten,
+über die Prüfsumme identifizierten Quelltext. Das betrifft den Generator.
+Es gibt keinen Nachweis einer Veröffentlichung von Kundendaten.
+
+Die bestehende Cache-Bereinigung berücksichtigt nun auch die in Git erfassten
+Monitorquellen. GEMESSEN vor der Änderung fehlte der Generator in der Liste.
+Danach enthält die Liste die Quelle genau einmal und keine lokalen Berichte.
+Zeitplan, Konten und Einrichtung bleiben unverändert.
+
 ## Monitorberichte nach Abbruch wieder aufnehmen · 15.12.2026
 
 QUELLE Main 553fe610c, PR 3393, R466 und offene Arbeiten abgeglichen.

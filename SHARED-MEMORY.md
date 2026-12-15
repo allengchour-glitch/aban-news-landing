@@ -5,7 +5,9 @@
 [Übergabe zum Monatslauf](docs/CODEX-CLAUDE-UEBERGABE.md).
 Die Berichterstellung verwendet bei einem Wiederanlauf die bereits
 gespeicherte Monatsmessung. Der öffentliche Seitenbau lässt den
-Monitor-Ordner aus. Aboabgleich und Versand sind weiter offen.
+Monitor-Ordner aus. Nach PR 3398 blieb der frühere Generator im Cache.
+Die bestehende Bereinigung erfasst deshalb auch die Monitorquellen aus Git.
+Aboabgleich und Versand sind weiter offen.
 
 ## Codex · Vom Gratis-Check zum Workbook · 14.12.2026
 
