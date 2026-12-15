@@ -5050,3 +5050,6 @@
 16801135919495	Farbe:3:3	2026-12-15	taktische-helmhalterung-fur-den-dumper-b66e00
 16801438105991	stecker-eu	2026-12-15	elektrisches-haarentfernungsgerat-fur-zuhause-188032
 16801423982983	stecker-eu	2026-12-15	akkusage-mit-100-mm-sageblatt-d36999
+16805645549959	Farbe:4:4	2026-12-15	silicon-gesichtsreinigungsgerat-mit-ultraschal-b48ce4
+16805644632455	Gewicht:2:2	2026-12-15	sunsilk-feuchtigkeitscreme-fur-mischhaut-9b9376
+16805611471239	Modell:8:8	2026-12-15	karomuster-schal-aus-kaschmirimitat-288448

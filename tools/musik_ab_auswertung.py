@@ -7,7 +7,7 @@ social/_musik_verlauf.txt; der Poster (metricool_tiktok_post.mjs) gibt den Trend
 
 MESSGRÖSSE: Ø Sehdauer je Post (Metricool analytics/posts/tiktok, Feld averageTimeWatched, Sekunden) — Mittelwert über Posts je Gruppe.
 Gezählt werden TikTok-Posts, deren Reel NACH AB_START geplant wurde (posted_at in reels_seed.csv) und die ≥ 48 h alt sind.
-ERGEBNIS erst ab n ≥ 30 je Gruppe UND |Ø B − Ø A| ≥ 0,3 s; sonst «noch kein Ergebnis» bzw. «kein Unterschied ≥ 0,3 s».
+ERGEBNIS erst ab n ≥ 30 je Gruppe UND |Ø B − Ø A| ≥ 0,3 s UND 95 %-Spanne ohne 0 (15.12.); sonst «noch kein Ergebnis» bzw. «kein Unterschied ≥ 0,3 s».
 Zusätzlich: Einhaltung (B mit Trendton laut social/_tt_trend_verlauf.txt, A ohne) und Placebo Instagram (dort bekommt keine Gruppe
 einen Trendton → ein Unterschied dort zeigt Zufall/Schieflage der Zuteilung, nicht die Musik).
 
@@ -27,7 +27,9 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, os.path.join(REPO, "automation"))
 from musik_ab import ab_aus_feldern  # noqa: E402
 
-AB_START = "2026-12-15T21:00:00Z"   # Poster-Tor live (Reels, die vorher geplant wurden, bekamen alle denselben Ton)
+AB_START = os.environ.get("MUSIK_AB_START", "2026-12-15T21:00:00Z")   # Poster-Tor live; vorher geplante Reels bekamen fast alle denselben Ton
+# (MUSIK_AB_START nur für die Rauchprobe der Datenstrecke). VOR_START = Beginn der Vorperiode (gleiche Zuteilung, fast ohne Trendton).
+VOR_START = "2026-10-01T00:00:00Z"
 MIN_N = 30
 MIN_DIFF_S = 0.3
 MIN_ALTER_H = 48
@@ -58,7 +60,7 @@ def sd(xs):
     return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
 
 
-def auswerten(beob, min_n=MIN_N, min_diff=MIN_DIFF_S, jetzt_ms=None, start_ms=None, min_alter_h=MIN_ALTER_H):
+def auswerten(beob, min_n=MIN_N, min_diff=MIN_DIFF_S, jetzt_ms=None, start_ms=None, min_alter_h=MIN_ALTER_H, mit_spanne=True):
     """beob = [{gruppe:'A'|'B', sek:float, t_post:ms (Veröffentlichung), t_plan:ms (Planung)}] → Ergebnis-dict (reine Funktion)."""
     jetzt_ms = jetzt_ms if jetzt_ms is not None else dt.datetime.now(dt.timezone.utc).timestamp() * 1000
     start_ms = start_ms if start_ms is not None else _ms(AB_START)
@@ -80,10 +82,22 @@ def auswerten(beob, min_n=MIN_N, min_diff=MIN_DIFF_S, jetzt_ms=None, start_ms=No
         res["urteil"] = "kein Unterschied"
         res["grund"] = f"|Ø B − Ø A| = {abs(res['diff_B_minus_A']):.2f} s < {min_diff} s"
     else:
-        res["urteil"] = "B (Trendton) hält länger" if res["diff_B_minus_A"] > 0 else "A (eigene Musik) hält länger"
         se = math.sqrt((res["sd_A"] or 0) ** 2 / len(a) + (res["sd_B"] or 0) ** 2 / len(bb))
-        res["grund"] = f"Ø B − Ø A = {res['diff_B_minus_A']:+.2f} s (± {1.96 * se:.2f} s 95 %-Spanne, nur zur Info)"
+        res["spanne95"] = 1.96 * se
+        if mit_spanne and 1.96 * se >= abs(res["diff_B_minus_A"]):
+            # 15.12.2026 (Prüfer wf_30eddd9f-295): bei ±0,56 s Streuung meldet «≥ 0,3 s» allein falsche Treffer (schon die Vorperiode
+            # ohne Trendton lag darüber). Ein Urteil braucht zusätzlich eine 95 %-Spanne, die die 0 nicht enthält.
+            res["urteil"] = "kein sicherer Unterschied"
+            res["grund"] = f"Ø B − Ø A = {res['diff_B_minus_A']:+.2f} s, aber 95 %-Spanne ± {1.96 * se:.2f} s enthält 0"
+        else:
+            res["urteil"] = "B (Trendton) hält länger" if res["diff_B_minus_A"] > 0 else "A (eigene Musik) hält länger"
+            res["grund"] = f"Ø B − Ø A = {res['diff_B_minus_A']:+.2f} s (± {1.96 * se:.2f} s 95 %-Spanne)"
     return res
+
+
+def vorperiode(tt, start_ms, jetzt_ms=None):
+    """Posts der Vorperiode: geplant VOR dem Tor (AB_START), ab VOR_START — gleiche Zuteilung, (fast) ohne Trendton."""
+    return auswerten([b for b in tt if (b.get("t_plan") or 0) < start_ms], start_ms=_ms(VOR_START), jetzt_ms=jetzt_ms)
 
 
 # ------------------------------------------------------------------ Daten
@@ -155,7 +169,7 @@ def sammeln():
     rows = seed_lesen()
     plan = {r["id"]: _ms(r.get("posted_at") or "") for r in rows if r.get("id")}
     gruppen, trend, zu = gruppen_lesen(), trend_ids(), zuordnung(rows)
-    von = (dt.datetime.fromisoformat(AB_START.replace("Z", "+00:00")) - dt.timedelta(days=1)).strftime("%Y-%m-%d")
+    von = min(VOR_START, AB_START)[:10]   # Vorperiode mitlesen
     tt, ig = [], []
     for p in metricool("posts/tiktok", von):
         rid = zu.get(("tt", str(p.get("videoId") or "")))
@@ -181,7 +195,10 @@ def einhaltung(tt, start_ms):
 def bericht(als_json=False):
     tt, ig = sammeln()
     start = _ms(AB_START)
-    r = {"ab_start": AB_START, "tiktok": auswerten(tt), "einhaltung_tiktok": einhaltung(tt, start), "placebo_instagram": auswerten(ig)}
+    # Vorperiode: dieselbe Zuteilung VOR dem Tor (Trendton bei 4 von 55 B-Posts, gemessen 15.12.) = Zufallsabstand der Gruppen ohne Wirkung
+    vor = vorperiode(tt, start)
+    r = {"ab_start": AB_START, "tiktok": auswerten(tt), "einhaltung_tiktok": einhaltung(tt, start), "placebo_instagram": auswerten(ig),
+         "vorperiode_tiktok": vor}
     if als_json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
         return 0
@@ -192,6 +209,9 @@ def bericht(als_json=False):
     print(f"  Einhaltung: B mit Trendton {e['B_mit_Trend']}/{e['B_gesamt']} · A ohne Trendton {e['A_ohne_Trend']}/{e['A_gesamt']} · "
           f"TikTok-Posts ohne Reel-Zuordnung {e['ohne_Zuordnung']}")
     print(f"  Placebo Instagram (kein Trendton): A n={p['n_A']} Ø {f(p['mittel_A'])} · B n={p['n_B']} Ø {f(p['mittel_B'])} → {p['urteil']}")
+    v = r["vorperiode_tiktok"]
+    print(f"  Vorperiode TikTok (ab {VOR_START[:10]}, vor dem Tor, gleiche Zuteilung): A n={v['n_A']} Ø {f(v['mittel_A'])} · B n={v['n_B']} Ø {f(v['mittel_B'])}"
+          f" · B − A {f(v['diff_B_minus_A'])} = Abstand OHNE Trendton (zum Vergleich: Wirkung ≈ Abstand jetzt − Abstand Vorperiode)")
     return 0
 
 
@@ -217,7 +237,21 @@ def _faelle(fn):
     t("zu jung (< 48 h) zählt nicht", "noch kein Ergebnis", beob("A", 2.0, 30) + beob("B", 3.0, 30, post=J - 3600000))
     t("ohne Gruppe/kaputte Sehdauer zählt nicht", "noch kein Ergebnis",
       beob("A", 2.0, 30) + beob("B", 3.0, 29) + beob(None, 3.0, 5) + beob("B", 0, 3) + beob("B", None, 3))
+    # 15.12.: Streuung — +0,35 s bei Werten 1/3 (sd ≈ 1) und n = 30 → Spanne ± 0,51 s enthält 0
+    t("Streuung: +0,35 s ist nicht sicher", "kein sicherer Unterschied",
+      [{"gruppe": "A", "sek": 1.0 + 2 * (i % 2), "t_plan": T0, "t_post": T0 + 3600000} for i in range(30)]
+      + [{"gruppe": "B", "sek": 1.35 + 2 * (i % 2), "t_plan": T0, "t_post": T0 + 3600000} for i in range(30)])
     return abw
+
+
+def _vorperiode_faelle(fn):
+    """Vorperiode: nur Posts VOR dem Tor und ab VOR_START zählen."""
+    vs, tor = _ms(VOR_START), _ms("2026-12-15T21:00:00Z")
+    b = ([{"gruppe": "A", "sek": 2.0, "t_plan": vs + 86400000, "t_post": vs + 90000000} for _ in range(3)]
+         + [{"gruppe": "A", "sek": 9.0, "t_plan": tor + 3600000, "t_post": tor + 7200000} for _ in range(5)]     # nach dem Tor: zählt nicht
+         + [{"gruppe": "A", "sek": 9.0, "t_plan": vs - 86400000, "t_post": vs - 80000000} for _ in range(5)])   # vor VOR_START: zählt nicht
+    r = fn(b, tor, tor + 30 * 86400000)
+    return [] if (r["n_A"] == 3 and abs((r["mittel_A"] or 0) - 2.0) < 1e-9) else [f"Vorperiode: n_A={r['n_A']} Ø {r['mittel_A']} (soll 3 / 2.00)"]
 
 
 def _poster_verdrahtung(quelle):
@@ -230,6 +264,11 @@ def selbsttest():
     fehler = []
     abw = _faelle(auswerten)
     fehler += abw
+    fehler += _vorperiode_faelle(vorperiode)
+    for name, fn in {"Vorperiode ohne Torfilter": lambda tt, st, j: auswerten(tt, start_ms=_ms(VOR_START), jetzt_ms=j),
+                     "Vorperiode ohne VOR_START": lambda tt, st, j: auswerten([b for b in tt if (b.get("t_plan") or 0) < st], start_ms=0, jetzt_ms=j)}.items():
+        if not _vorperiode_faelle(fn):
+            fehler.append(f"Gegenprobe: Mutant «{name}» bleibt grün")
     # Gegenprobe: jeder Mutant der Regel muss mindestens einen Fall rot machen
     mutanten = {
         "n ≥ 29 statt 30": lambda b, **kw: auswerten(b, min_n=29, **kw),
@@ -238,6 +277,7 @@ def selbsttest():
         "ohne Altersfilter": lambda b, **kw: auswerten(b, min_alter_h=0, **kw),
         "ohne Startfilter": lambda b, **kw: auswerten(b, **{**kw, "start_ms": 0}),
         "Median statt Mittel": lambda b, **kw: _median_mutant(b, **kw),
+        "ohne 95 %-Spanne": lambda b, **kw: auswerten(b, mit_spanne=False, **kw),
     }
     rot = {}
     for name, fn in mutanten.items():
