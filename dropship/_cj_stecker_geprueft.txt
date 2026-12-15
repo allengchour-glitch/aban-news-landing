@@ -1311,3 +1311,16 @@
 16801424703879	kein-stecker-merkmal	2026-12-14	IPL-Gesichtsmaske mit Lichttherapie · 3 Stufen
 16801703920007	eu-variante-belegt	2026-12-14	Lockenstab für nasses und trockenes Haar
 16802626011527	kein-stecker-merkmal	2026-12-14	Facial Lifting Gerät IPL Ion
+16802884518279	mehrere-varianten	2026-12-15	Elektrisches Schulterheizkissen
+16803467919751	kein-stecker-merkmal	2026-12-15	Mini Nasenhaarschneider
+16803468738951	kein-stecker-merkmal	2026-12-15	Haarschneider M6 mit Rückladefunktion
+16803739173255	kein-stecker-merkmal	2026-12-15	IPL Akne Entferner mit blauem Licht
+16803743793543	mehrere-varianten	2026-12-15	IPL Haarentfernungsgerät 990 000
+16803836461447	mehrere-varianten	2026-12-15	IPL-Lifting-Firming-Cleanser 170 × 50,5 × 51 mm
+16804602151303	kein-stecker-merkmal	2026-12-15	Haarschneider mit Lade- und Netzbetrieb
+16804679778695	unklar-eu-vorhanden:EU/UK/US	2026-12-15	Multifunktionaler Lockenstab mit Ionen-Technologie
+16805108416903	eu-variante-belegt	2026-12-15	Lockenstab 45 W – Kabelgebunden
+16805109367175	mehrere-varianten	2026-12-15	3-in-1 Haartrockner- und Lockenkamm
+16805109727623	mehrere-varianten	2026-12-15	Elektrischer Heissluftbürsten-Roller für Volumen
+16805303157127	kein-stecker-merkmal	2026-12-15	IPL Massagegerät für die Augen
+15480482496897	kein-stecker-merkmal	2026-12-15	Mini 2-in-1 CarPlay-Adapter, USB, kabellos

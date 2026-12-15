@@ -1,6 +1,6 @@
 # Such-Boosts — Messung der Enter-Suche
 
-Stand: 2026-12-13 17:21 UTC
+Stand: 2026-12-15 16:52 UTC
 
 **SUCHSEITE: 10 Familien · 59 Produkte · 0 Begriffe unter 6/8**
 
@@ -10,10 +10,10 @@ Werkzeug `automation/such_boost.py --messen`, Regel `automation/data/such_boosts
 |---|---|---|---|
 | kostueme | kostüm | 8/8 | kostum-arabischer-scheich-fgss8904, kostum-romischer-soldat-fgssor7969, kostum-lowe-fgsspc1617 |
 | kostueme | kostüme | 8/8 | kostum-arabischer-scheich-fgss8904, kostume-katze-fgsspc1858, kostum-romischer-soldat-fgssor7969 |
-| geschenk-frau | geschenk für frau | 8/8 | kubanische-gliederkette-mit-strass-45-cm-629400, winterschlupfer-702976, skmei-fashion-damenuhr-843456 |
-| geschenk-frau | geschenk für sie | 8/8 | kubanische-gliederkette-mit-strass-45-cm-629400, winterschlupfer-702976, kuscheldecke-hasenfell-imitat-tie-dye-697984 |
-| geschenk-mann | geschenk für mann | 8/8 | exquisite-herren-quarzuhr-604500, multifunktionaler-chronograph-sport-quarzuhr-026688, lange-geldborse-mit-schnalle-aus-leder-203520 |
-| geschenk-mann | geschenk für ihn | 8/8 | exquisite-herren-quarzuhr-604500, multifunktionaler-chronograph-sport-quarzuhr-026688, lange-geldborse-mit-schnalle-aus-leder-203520 |
+| geschenk-frau | geschenk für frau | 8/8 | quarzuhr-fur-damen-mit-farbverlauf-a9cdbd, kubanische-gliederkette-mit-strass-45-cm-629400, winterschlupfer-702976 |
+| geschenk-frau | geschenk für sie | 8/8 | quarzuhr-fur-damen-mit-farbverlauf-a9cdbd, kubanische-gliederkette-mit-strass-45-cm-629400, winterschlupfer-702976 |
+| geschenk-mann | geschenk für mann | 8/8 | exquisite-herren-quarzuhr-604500, multifunktionaler-chronograph-sport-quarzuhr-026688, 3-in-1-wireless-ladestation-fur-apple-android-710200 |
+| geschenk-mann | geschenk für ihn | 8/8 | exquisite-herren-quarzuhr-604500, multifunktionaler-chronograph-sport-quarzuhr-026688, 3-in-1-wireless-ladestation-fur-apple-android-710200 |
 | wichteln | wichteln | 6/8 | schokoladen-ohrring-haarstecker-609700, titan-ohrringe-630200, weihnachtslichterkette-mit-roten-blumen-und-fr-664064 |
 | wichteln | wichtelgeschenk | 6/8 | schokoladen-ohrring-haarstecker-609700, titan-ohrringe-630200, weihnachtslichterkette-mit-roten-blumen-und-fr-664064 |
 | powerbank | powerbank | 7/7 | kabellose-powerbank-fur-apple-watch-d41211, aluminiumlegierung-powerbank-gehause-629800, wasserdichte-velo-lichter-mit-powerbank-ccdd43 |
@@ -23,7 +23,7 @@ Werkzeug `automation/such_boost.py --messen`, Regel `automation/data/such_boosts
 | tshirt-herren | tshirt männer | 3/3 | herren-freizeit-shirt-mit-digital-streifenmust-635400, herren-retro-jacquard-plaid-weitshirt-621100, kurzarm-freizeit-shirt-fur-herren-623100 |
 | tshirt-herren | t-shirt männer | 3/3 | herren-freizeit-shirt-mit-digital-streifenmust-635400, kurzarm-freizeit-shirt-fur-herren-623100, herren-retro-jacquard-plaid-weitshirt-621100 |
 | handwaermer | handwärmer | 8/8 | usb-handwarmer-mit-akku-und-temperaturstufen-608100, kuschelkissen-mit-handwarmer-funktion-9836bb, kuschelkissen-mit-handwarmer-und-decke-cadf14 |
-| handwaermer | handwaermer | 8/8 | kuschelkissen-mit-handwarmer-und-decke-cadf14, kuschelkissen-mit-handwarmer-funktion-9836bb, niedliches-plusch-lendenkissen-mit-handwarmer-12e549 |
+| handwaermer | handwaermer | 8/8 | kuschelkissen-mit-handwarmer-und-decke-cadf14, niedliches-plusch-lendenkissen-mit-handwarmer-12e549, winter-handwarmer-kissen-mit-cartoon-motiv-c420ff |
 | kerze | kerze | 2/2 | led-kerzen-weihnachtsdeko-618300, kugelformige-aromakerze-fur-festliche-dekorati-610300, handgemachtes-duftkerzen-set-274432 |
 | kerze | kerzen | 2/2 | led-kerzen-weihnachtsdeko-618300, kugelformige-aromakerze-fur-festliche-dekorati-610300, holzkerzenhalter-in-verschiedenen-grossen-1fe8ae |
 | pool | pool | 1/1 | aufblasbare-wasserliege-fur-pool-und-see-629800, rechteckiger-pool-fur-outdoor-wildnis-608700, schwimmring-mit-sonnenschutz-622700 |

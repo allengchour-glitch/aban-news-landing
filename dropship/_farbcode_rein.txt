@@ -86,3 +86,5 @@ gid://shopify/Product/16786748637575	Qiuguo37 · Qiuguo38 · Qiuguo39 · Qiuguo4
 gid://shopify/Product/16796980642183	HCB20213 · HCN40398	Edelstahl-Muschel-Stern-Armreif
 gid://shopify/Product/16801234452871	JRFTC601 · JRFTC602 · RQTC401	Nagellack-Puder-Set, 10 g
 gid://shopify/Product/16801466319239	JDBW2409016 · JDBW2409015 · JDBW2409014 · JDBW2409013	Armband mit Perlen-Schleife und Herzanhänger
+gid://shopify/Product/16800310722951	WOW002A · WOW002B	Make-up Geschenkbox mit 24 Produkten · 24 Stück
+gid://shopify/Product/16802877145479	JDB2308006 · JDB2308006S	Unregelmässiges Edelstahlarmband
