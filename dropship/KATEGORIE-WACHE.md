@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-14T18:02Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-14T21:43Z
 
-Aktive gescannt: 53 · ohne Kategorie: 53 · heute gesetzt: 27 (SCHARF, CAP 1500) · danach offen: 26 · Fehler: 0
+Aktive gescannt: 95 · ohne Kategorie: 95 · heute gesetzt: 69 (SCHARF, CAP 1500) · danach offen: 26 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- 13-mm-kupferarmband-mit-zirkon-einsatz-631104 · Schmuck → Apparel & Accessories > Jewelry
-- cycling-kopfbedeckung-ice-silk-602800 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- silberarmband-mit-perlen-4a91a8 · Schmuck → Apparel & Accessories > Jewelry
-- selbstgemachtes-silberschmuckarmband-141760 · Schmuck → Apparel & Accessories > Jewelry
-- lederner-armband-mit-natursteinen-8-mm-319680 · Schmuck → Apparel & Accessories > Jewelry
+- elektrische-multifunktions-gesichtsreinigungsb-337024 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- armband-aus-kupfer-legierung-mit-halbedelstein-670976 · Schmuck → Apparel & Accessories > Jewelry
+- mannerparfum-50-ml-amber-duft-612900 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
+- silikon-uhrarmband-fur-garmin-approach-s2-s4-235200 · Uhren → Apparel & Accessories > Jewelry > Watches
+- ultraschall-blackhead-entferner-f78c16 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
 
