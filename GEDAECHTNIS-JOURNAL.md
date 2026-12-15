@@ -46,7 +46,7 @@
 Mail vom 13.12. 21:47: Registrierung csv4you.com abgeschlossen, Nutzung grundsätzlich gratis, Tarif je Produktzahl, **14 Tage Premium ab Registrierung → bis ~27.12.2026**. Kein Import ohne Betreiber-Wort (Schmuckzone-Regel). Erinnerung 16.12. 09:17 UTC prüft die Lizenz/Freischaltung.
 
 ## 🔐 AK-ePortal registriert (15.12.2026 ~18:50 UTC)
-Betreiber hat das ePortal-Konto der Ausgleichskasse angelegt (Mail mit Portal-ID + temporärem Passwort; beides NICHT gespeichert). Firma im Formular = Nachname (Einzelfirma, nicht änderbar bei der Registrierung — normal). Die Erinnerung 05.01. braucht die ePortal-Frage damit nicht mehr; UID-Teil bleibt.
+Betreiber hat das ePortal-Konto der Ausgleichskasse angelegt (Mail mit Portal-ID + temporärem Passwort; beides NICHT gespeichert). Firma im Formular = Nachname (Einzelfirma, nicht änderbar bei der Registrierung — normal). Die Erinnerung 05.01. braucht die ePortal-Frage damit nicht mehr; UID-Teil bleibt. Login klappt (Screenshot 19:05 UTC): Arbeitgeber-Konto …097, 0 Aufgaben, keine Nachrichten. Erwartung: im Januar evtl. Aufgabe «Lohnmeldung» (0 Lohn, keine Angestellten) — dann Betreiber-Schritt mit Anleitung.
 
 ## ✅ «rechnung bezahlt und mail gesendet» (15.12.2026 ~18:38 UTC)
 AHV-Beitragsrechnung 2026 (CHF 556.50) vom Betreiber bezahlt. BFS-Mail (Ticket 982485, Anschlussbestätigung Selbständigerwerbender) GESENDET 18:37:44 UTC (Gmail gemessen). Erinnerung 22.01. (Zahlung) gelöscht; neu 05.01.2027 08:47 UTC `trig_015afDrYBX3mCPNcYzAE2hsA`: UID-Brief/uid.admin.ch + ePortal-Frage.
