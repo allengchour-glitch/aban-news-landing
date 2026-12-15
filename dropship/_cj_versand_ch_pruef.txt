@@ -20308,3 +20308,9 @@ boho-tapestry-1195df	1358AE99-6F75-4966-AE0C-1D46A3B70F22	16	9.78	ok	landeseite
 canvas-rucksack-39b2dc	62F80912-44AF-47D0-8523-03A7F43BCA66	16	15.19	ok	landeseite
 gemuese-scheibe-6e2cf8	0FF1D9E2-9904-4E87-B5FA-E2E72FF20580	16	13.06	ok	landeseite
 schuhe-fur-den-alltag-610400	2407030106091610700	16	15.43	ok	landeseite
+katzenstreumatte-366080	1681229487347863552	16	6.46	ok	landeseite
+makeup-brush-set-5-teilig-412224	1392399677546172416	16	6.33	ok	landeseite
+kinderkleidungs-set-53e06b	0791CA3B-75D4-4546-92CE-42B63940AAA7	16	10.09	ok	landeseite
+lockere-herrenoberteile-101312	1477635239332417536	16	10.24	ok	landeseite
+schutzhaube-fur-kinder-71880d	1CAC2CB3-6CCC-4C37-AFCE-BCA51D57BB32	16	6.33	ok	landeseite
+koreanischer-slim-anzug-973760	1433247337395916800	16	11.64	ok	landeseite

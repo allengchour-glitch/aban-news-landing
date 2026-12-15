@@ -1,3 +1,4 @@
 # Gesperrte Musikstücke — eines je Zeile, danach Tab + Datum + Grund. Gelesen von cj_video_reel_engine.mjs und reel/promo_montage.py.
 luxe-lounge-sax.wav	2026-09-26	Betreiber: «musik finde ich scheisse vom neuen post» (TikTok Küchenhelfer-Set 26.09. 10:38, Track per Hüllkurven-Korrelation 1.50 vs. nächster 0.45 bestimmt)
 luxe-dnb-drive.wav	2026-09-27	Betreiber: «nein das hört sich beschissen an, kannst du nicht andere töne, nimm instrumente wie top sounds» (GM-SoundFont klingt billig)
+luxe-orchestra.wav	2026-12-15	Sitzung (Messung): einziges GM-SoundFont-Stück im Einsatz, dunkelstes (−42 dB @8k, −64 dB @16k rel. Mitte) — dieselbe Klasse wie dnb-drive («nimm Instrumente wie Top-Sounds»); Hörprobe Betreiber offen

@@ -261,7 +261,10 @@ while true; do
   if { [ -n "${METRICOOL_USER_TOKEN:-}" ] || [ -s /tmp/metricool.env ]; } && faellig "$MARKE_TIKTOK" "$TIKTOK_ABSTAND"; then
     echo "$(date -u +%H:%M) TikTok-Post faellig (Metricool)"
     # 23.09.: DIREKTLINK_TEXT=1 — TikTok-Profil hat keinen Bio-Link (erst ab 1'000 Followern), «(Link in Bio)» war falsch.
-    DIREKTLINK_TEXT=1 $NODE automation/metricool_tiktok_post.mjs; RC=$?
+    # 15.12.2026 (Musik-Workflow wf_bdcd1a27-68b): Trendton (Commercial Music Library, lib/tt_trend.mjs) griff seit 19.10. nur 1×, weil TT_TREND=1
+    # nur der Vorlauf-Planer setzte. Jetzt auch hier, wenn dropship/_tt_trend_modus.txt mit «an» beginnt (Wache --musik-pruefen nimmt zurück).
+    TT_ENV=0; case "$(head -c 2 dropship/_tt_trend_modus.txt 2>/dev/null)" in an) TT_ENV=1;; esac
+    TT_TREND=$TT_ENV DIREKTLINK_TEXT=1 $NODE automation/metricool_tiktok_post.mjs; RC=$?
     # 26.09.2026: Exit 3 = Kandidat quittiert/uebersprungen (Preis veraltet, Produkt nicht kaufbar), KEIN Post → Marke bleibt
     # alt, der naechste Durchlauf versucht den naechsten Kandidaten. Vorher gab der Poster 0 zurueck und der Termin war 12 h weg.
     if [ "$RC" = 0 ]; then touch "$MARKE_TIKTOK"
@@ -276,7 +279,7 @@ while true; do
   if { [ -n "${METRICOOL_USER_TOKEN:-}" ] || [ -s /tmp/metricool.env ]; } && [ "$ZH_H" -ge 19 ] && [ "$ZH_H" -lt 21 ] \
      && [ ! -f "/tmp/_autopilot_tiktok_abend_$(TZ=Europe/Zurich date +%F)" ] && faellig "$MARKE_TIKTOK" 7200; then
     echo "$(date -u +%H:%M) TikTok-Abendpost faellig (Metricool, Ziel 21–23 Uhr)"
-    VORLAUF_MIN=$(( (21 - 10#$ZH_H) * 60 - 10#$(TZ=Europe/Zurich date +%M) + 5 )) FENSTER_H=2 DIREKTLINK_TEXT=1 $NODE automation/metricool_tiktok_post.mjs; RC=$?
+    VORLAUF_MIN=$(( (21 - 10#$ZH_H) * 60 - 10#$(TZ=Europe/Zurich date +%M) + 5 )) FENSTER_H=2 TT_TREND=$( case "$(head -c 2 dropship/_tt_trend_modus.txt 2>/dev/null)" in an) echo 1;; *) echo 0;; esac ) DIREKTLINK_TEXT=1 $NODE automation/metricool_tiktok_post.mjs; RC=$?
     if [ "$RC" = 0 ]; then touch "$MARKE_TIKTOK" "/tmp/_autopilot_tiktok_abend_$(TZ=Europe/Zurich date +%F)"
     elif [ "$RC" = 3 ]; then echo "$(date -u +%H:%M) TikTok-Abend: Kandidat uebersprungen — naechster Versuch im naechsten Durchlauf"
     else echo "$(date -u +%H:%M) TikTok-Abendpost fehlgeschlagen"; fi
