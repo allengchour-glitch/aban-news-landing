@@ -311,7 +311,7 @@ function setBotLevel(i,level){
   if(game){
     const f=game.units[i];
     f.level=f.seat.level=level;
-    f.think=level===0?.4:0;f.bot={};f.inputs={};f.queue={}
+    f.think=level===0 ? .78 : 0;f.bot={};f.inputs={};f.queue={}
   }
 }
 function showRules(){
@@ -424,14 +424,23 @@ function demoTechnique(n){
 }
 function assistOptions(){
   const key=useTouch()?'Kombo':escapeHTML(getKeys(seat(0).device)[5]);
-  return '<div class="assistBox">'+title('Steuerung')+options('assist',['Einfach','Klassisch'],prefs.simple?0:1)+
-    (prefs.simple?'<p><b>'+key+' halten</b> · Dein Held läuft zum nächsten Gegner und schlägt zu. Mit den Richtungstasten lenkst du selbst.</p>':
+  const touch=useTouch(),stick=touch&&prefs.simple&&prefs.joystick;
+  const modes=touch?['Joystick','Pfeile','Klassisch']:['Einfach','Klassisch'];
+  const mode=touch?(prefs.simple?(stick?0:1):2):(prefs.simple?0:1);
+  return '<div class="assistBox">'+title('Steuerung')+options('assist',modes,mode)+
+    (stick?'<p><b>Stick seitlich ziehen</b> zum Laufen, nach oben zum Springen. Halte rechts <b>Kombo</b>, um automatisch zum Gegner zu laufen und zuzuschlagen.</p>':
+      prefs.simple?'<p><b>'+key+' halten</b> · Dein Held läuft zum nächsten Gegner und schlägt zu. Mit den Richtungstasten lenkst du selbst.</p>':
       '<p>Du steuerst jede Bewegung selbst.'+(useTouch()?' Die zwölf Tasten geben dir direkten Zugriff auf beide Techniken, Dash und schwere Schläge.':'')+'</p>')+
     '</div>'
 }
 function touchGuide(){
   const list=prefs.simple?[
-    ['← →','Laufen'],['↑','Springen, erneut für Doppelsprung'],['Block','Zum Schützen gedrückt halten'],
+    ...(prefs.joystick?[
+      ['← →','Je weiter du ziehst, desto schneller läufst du.'],
+      ['↑','Springen. Zurück zur Mitte und erneut hoch für den Doppelsprung.'],
+      ['↓','Schneller fallen oder durch eine Plattform gleiten.']
+    ]:[['← →','Laufen'],['↑','Springen, erneut für Doppelsprung']]),
+    ['Block','Zum Schützen gedrückt halten'],
     ['Spezial','Wählt eine bereite Nah- oder Ferntechnik'],['Nova','Antippen, wenn die Taste blau leuchtet'],['Ult','Bei voller Energie antippen']
   ]:[['← → ↑ ↓','Laufen, springen und fallen'],['Hit','Für eine Kombo halten'],['Stark','Schwerer Schlag'],['Dash','Ausweichen'],['Block','Zum Schützen halten'],['S1 / S2','Technik 1 und 2'],['Nova','Nova-Angriff'],['Ult','Ultimate bei voller Energie']];
   return '<div class="touchGuide">'+list.map(([key,help])=>'<div><b>'+key+'</b><span>'+help+'</span></div>').join('')+'</div>'+
@@ -669,7 +678,7 @@ function clickAction(a,n,el){
           const bot=game.units[1];
           game.options.dummy=cfg.dummy;
           bot.level=bot.seat.level=seat(1).level;
-          bot.think=bot.level===0?.4:0;bot.bot={};bot.inputs={};bot.queue={}
+          bot.think=bot.level===0 ? .78 : 0;bot.bot={};bot.inputs={};bot.queue={}
         }
         refresh()
       }
@@ -679,7 +688,11 @@ function clickAction(a,n,el){
     case 'newArcade':buildLadder();renderMenu();showArcade();break;
     case 'controls':editKey=-1;controlsPanel(Math.min(4,seat(0).device));break;
     case 'assist':
-      prefs.simple=n===0;saveData('prefs',prefs);editKey=-1;
+      if(useTouch()){
+        prefs.simple=n!==2;
+        if(prefs.simple)prefs.joystick=n===0
+      }else prefs.simple=n===0;
+      saveData('prefs',prefs);editKey=-1;
       if(game){clearKeys();configureTouch()}
       if(currentModal==='roomPause')Room.showPause();
       else if(currentModal==='pause')pausePanel();

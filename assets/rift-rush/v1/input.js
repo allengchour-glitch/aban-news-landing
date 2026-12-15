@@ -5,7 +5,61 @@ const dt=1/120;
 const touchArea=$('#touch');
 const chords=new Map();
 let meters=[],specialKey='';
+// Der Stick behält einen Finger, auch wenn dieser über den Rand hinauszieht.
+// Der zweite Daumen bleibt unabhängig für die Kampftasten frei.
+const thumbstick=(()=>{
+  let pointer=null,base,knob,x0,y0,radius,side=0,speed=0,up=false,downward=false,jumpTap=false;
+  function reset(cancel=true){
+    if(base){
+      base.classList.remove('active');
+      knob.style.removeProperty('transform')
+    }
+    pointer=null;base=knob=null;
+    side=speed=0;up=downward=false;
+    if(cancel)jumpTap=false
+  }
+  function move(e){
+    if(pointer!==e.pointerId)return false;
+    const dx=(e.clientX-x0)/radius,dy=(e.clientY-y0)/radius;
+    const length=Math.hypot(dx,dy);
+    const x=dx/Math.max(1,length),y=dy/Math.max(1,length);
+    const scale=.56*radius/Math.max(.56,length);
+    knob.style.transform='translate3d('+dx*scale+'px,'+dy*scale+'px,0)';
+    // Getrennte Ein- und Ausschaltschwellen verhindern Richtungsflattern.
+    const horizontal=Math.abs(x);
+    side=horizontal>(side ? .15 : .23)?Math.sign(x):0;
+    speed=side?clamp(Math.round(horizontal*11),2,8):0;
+    const jump=y<-(up ? .30 : .53);
+    if(jump&&!up)jumpTap=true;
+    up=jump;
+    downward=y>(downward ? .30 : .53);
+    return true
+  }
+  function start(e){
+    if(pointer!==null)return;
+    const area=e.target.closest('.joyBase'),r=area.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    pointer=e.pointerId;base=area;knob=base.querySelector('.joyKnob');
+    x0=r.left+r.width/2;y0=r.top+r.height/2;radius=Math.min(r.width,r.height)/2;
+    base.classList.add('active');move(e)
+  }
+  function apply(state){
+    if(side&&!state.left&&!state.right){
+      state[side<0?'left':'right']=true;
+      if(speed<8)state.pace=speed
+    }
+    if(up||jumpTap)state.jump=true;
+    if(game.phase==='play')jumpTap=false;
+    if(downward&&!state.jump)state.down=true
+  }
+  function end(e){
+    if(pointer===e.pointerId)reset(e.type!=='pointerup')
+  }
+  return {start,move,end,reset,apply}
+})();
+window.addEventListener('resize',()=>thumbstick.reset());
 function clearKeys(){
+  thumbstick.reset();
   down.clear();pending.clear();touches.clear();taps.clear();chords.clear();specialKey='';
   touchArea.querySelectorAll('.held').forEach(el=>el.classList.remove('held'));
   if(game&&!game.options.online)for(const f of game.units){f.inputs={};f.queue={}}
@@ -42,6 +96,8 @@ function readInput(d){
     }else state[k]=!!pads[d-4]?.[padIndices[i]];
     if(localTouch&&taps.has(k))state[k]=true
   });
+  const pad=d>=4?pads[d-4]:null;
+  if(pad?.pace)state.pace=pad.pace;
   const f=game.options.online?game.units[game.options.localSeat]:game.units.find(u=>u.device===d);
   if(localTouch){
     let nova=taps.has('nova'),special=taps.has('special');
@@ -50,6 +106,7 @@ function readInput(d){
       else if(key==='special')special=true;
       else if(key)state[key]=true
     }
+    thumbstick.apply(state);
     if(nova)state.skill=state.range=true;
     if(prefs.simple&&f&&special&&!nova){
       // Eine Berührung bleibt bei einer Technik, auch wenn der Gegner
@@ -86,6 +143,9 @@ function pollPads(){
   pads=gamepads().map(p=>{
     if(!p)return null;
     const a=p.buttons.map(b=>b.pressed||b.value>.42);
+    // Das Steuerkreuz bleibt digital, der linke Stick dosiert das Lauftempo.
+    if(!a[14]&&!a[15]&&Math.abs(p.axes[0])>.39&&Math.abs(p.axes[0])<.94)
+      a.pace=clamp(Math.round(Math.abs(p.axes[0])*8),3,7);
     a[14]||=p.axes[0]<-.39;a[15]||=p.axes[0]>.39;a[13]||=p.axes[1]>.55;a[12]||=p.axes[1]<-.55;
     return a
   });
@@ -158,14 +218,17 @@ function pollPads(){
 function configureTouch(){
   const active=useTouch();
   game.options.touch=active;touchArea.hidden=!active;
-  meters=[];
+  meters=[];thumbstick.reset();
   if(active){
+    const stick=prefs.simple&&prefs.joystick;
+    touchArea.classList.toggle('joystick',stick);
     touchArea.classList.toggle('simple',prefs.simple);
-    const layout=prefs.simple?
+    const layout=stick?{guard:'Block',light:'Kombo',special:'Spezial',nova:'Nova',ult:'Ult'}:prefs.simple?
       {left:'←',right:'→',jump:'↑',guard:'Block',light:'Kombo',special:'Spezial',nova:'Nova',ult:'Ult'}:
       {left:'←',right:'→',down:'↓',jump:'↑',guard:'Block',dash:'Dash',light:'Hit',heavy:'Stark',skill:'S1',range:'S2',ult:'Ult',nova:'Nova'};
     const names={left:'Links',right:'Rechts',jump:'Springen',down:'Abwärts',ult:'Ultimate',light:prefs.simple?'Kombo halten':'Hit',special:'Spezial',skill:'Technik 1',range:'Technik 2'};
-    touchArea.innerHTML=Object.entries(layout).map(([k,v])=>'<button data-touch="'+k+'" aria-label="'+(names[k]||v)+'">'+v+'</button>').join('');
+    const pad=stick?'<div class="joyBase" id="joyBase" role="group" aria-label="Joystick · zum Laufen seitlich ziehen, zum Springen nach oben"><i></i><i></i><i></i><i></i><span class="joyKnob"></span></div>':'';
+    touchArea.innerHTML=pad+Object.entries(layout).map(([k,v])=>'<button data-touch="'+k+'" aria-label="'+(names[k]||v)+'">'+v+'</button>').join('');
     meters=(prefs.simple?['special','ult','nova']:['skill','range','ult','dash','nova']).map(key=>({key,el:touchArea.querySelector('[data-touch='+key+']')}));
     drawTouchMeters();
   }
@@ -193,9 +256,22 @@ function updateTouch(e){
 function lightTouch(){
   for(const b of touchArea.children)b.classList.toggle('held',[...touches.values()].includes(b.dataset.touch))
 }
-touchArea.onpointerdown=e=>{e.preventDefault();touchArea.setPointerCapture(e.pointerId);updateTouch(e)};
-touchArea.onpointermove=e=>{if(touches.has(e.pointerId))updateTouch(e)};
-touchArea.onpointerup=touchArea.onpointercancel=touchArea.onlostpointercapture=e=>{touches.delete(e.pointerId);lightTouch()};
+touchArea.onpointerdown=e=>{
+  e.preventDefault();
+  touchArea.setPointerCapture(e.pointerId);
+  if(e.target.closest('.joyBase'))thumbstick.start(e);
+  else updateTouch(e)
+};
+touchArea.onpointermove=e=>{
+  if(!thumbstick.move(e)&&touches.has(e.pointerId))updateTouch(e)
+};
+touchArea.onpointerup=touchArea.onpointercancel=touchArea.onlostpointercapture=e=>{
+  thumbstick.end(e);
+  if(touches.delete(e.pointerId))lightTouch()
+};
+// Öffnet sich die Pause unter einem noch aufgelegten Finger, darf das
+// Loslassen keinen zusätzlichen Klick auf einen Menüpunkt auslösen.
+touchArea.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 touchArea.oncontextmenu=e=>e.preventDefault();
 window.addEventListener('keydown',e=>{
   if(!e.repeat)AudioFX.unlock();
