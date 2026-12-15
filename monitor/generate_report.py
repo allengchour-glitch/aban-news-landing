@@ -89,12 +89,27 @@ CSS = ("body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-hei
        "li{margin:5px 0}code{background:#fef3c7;padding:1px 6px;border-radius:5px}")
 
 
+def unvollstaendig(engine):
+    return (bool(engine.get("fehler")) or type(engine.get("genannt")) is not bool
+            or ("geplant" in engine and engine["geplant"] != engine.get("geprueft")))
+
+
+def vergleichbar(alt, neu):
+    vorher, jetzt = alt.get("engines", []), neu.get("engines", [])
+    if alt.get("live") != neu.get("live") or any(unvollstaendig(e) for e in vorher + jetzt):
+        return False
+    # Ältere Messungen enthalten nur die Anzahl beantworteter Fragen.
+    return ([(e["engine"], e.get("geprueft")) for e in vorher]
+            == [(e["engine"], e.get("geprueft")) for e in jetzt])
+
+
 def render(abo, ym, ki, vorher):
     firma = abo.get("firma", "deine Firma")
     ps = prompts_for(abo.get("branche", ""), abo.get("ort", ""), abo.get("leistungen", []))
     genannt = ki.get("genannt") if isinstance(ki, dict) else None
     delta = ""
-    if type(genannt) is bool and isinstance(vorher, dict) and type(vorher.get("genannt")) is bool:
+    if (type(genannt) is bool and isinstance(vorher, dict) and type(vorher.get("genannt")) is bool
+            and not any(unvollstaendig(e) for e in ki.get("engines", []))):
         status = "genannt" if vorher["genannt"] else "nicht genannt"
         vergleich = "Unverändert" if vorher["genannt"] == genannt else "Geändert"
         delta = f'<p class="muted">{vergleich} gegenüber {esc(vorher.get("monat"))}. Damals {status}.</p>'
@@ -103,16 +118,22 @@ def render(abo, ym, ki, vorher):
         # Echte Live-Abfrage: pro Engine ein Ergebnis.
         rows = ""
         for e in ki.get("engines", []):
-            if e.get("fehler"):
-                rows += f'<li>{esc(e["engine"])}: <span class="muted">Anbieterprüfung fehlgeschlagen</span></li>'
-                continue
-            if e.get("genannt") is None:
-                rows += f'<li>{esc(e["engine"])}: <span class="muted">nicht vollständig geprüft</span></li>'
-                continue
-            cls = "ja" if e.get("genannt") else "nein"
-            lbl = "genannt" if e.get("genannt") else "nicht genannt"
-            rows += (f'<li><span class="flag {cls}">{lbl}</span> {esc(e["engine"])} '
-                     f'— {esc(str(e.get("treffer",0)))}/{esc(str(e.get("geprueft",0)))} Prompts</li>')
+            status = ""
+            if type(e.get("genannt")) is bool:
+                cls, lbl = ("ja", "genannt") if e["genannt"] else ("nein", "nicht genannt")
+                status = f'<span class="flag {cls}">{lbl}</span> '
+            details = ""
+            if e.get("geplant") == 0:
+                details = " — Keine Fragen für dieses Profil"
+            elif "geprueft" in e and "treffer" in e:
+                umfang = esc(str(e["geprueft"]))
+                if "geplant" in e:
+                    umfang += f' von {esc(str(e["geplant"]))}'
+                frage = "Frage" if e.get("geplant", e["geprueft"]) == 1 else "Fragen"
+                details = f' — {umfang} {frage} beantwortet, davon {esc(str(e["treffer"]))} mit Nennung'
+            if unvollstaendig(e):
+                details += ' <span class="muted">· Prüfung unvollständig</span>'
+            rows += f'<li>{status}{esc(e["engine"])}{details}</li>'
         head_cls = "ja" if genannt else "nein"
         head_lbl = "Du wirst in KI-Antworten genannt" if genannt else "Noch nicht in KI-Antworten genannt"
         if genannt is None:
@@ -277,10 +298,7 @@ def bauen(abos, datei, out, beispiel, stripe_modus=None):
             ki = None if beispiel else messen(abo, os.environ)
             if ki is not None and type(ki.get("genannt")) is bool:
                 alt = stand.get("messung", {})
-                if (stand.get("monat") and stand.get("profil") == profil
-                        and alt.get("live") == ki.get("live")
-                        and [e["engine"] for e in alt.get("engines", [])]
-                        == [e["engine"] for e in ki.get("engines", [])]):
+                if stand.get("monat") and stand.get("profil") == profil and vergleichbar(alt, ki):
                     vorher = {"monat": stand["monat"], "genannt": stand["genannt"]}
                 # Vor der HTML-Ausgabe sichern. Nach Abbruch lässt sich der Bericht
                 # aus der letzten Messung erneut bauen, ohne den Anbieter zu belasten.

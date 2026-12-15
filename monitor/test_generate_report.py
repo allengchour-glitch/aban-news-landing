@@ -242,6 +242,90 @@ class MonatslaufTest(unittest.TestCase):
             self.assertEqual(antwort.call_count, 3)
 
 
+class UnterbrochenePruefungTest(unittest.TestCase):
+    def setUp(self):
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+        self.abo = {"id": "demo", "firma": "Demo-Firma", "branche": "Werkstatt"}
+        (self.root / "abos.json").write_text(json.dumps([self.abo]))
+        self.verlauf = self.root / "verlauf.json"
+        self.log = stack.enter_context(redirect_stdout(io.StringIO()))
+        self.datum = stack.enter_context(patch.object(report, "date"))
+        self.anbieter = Mock()
+        stack.enter_context(patch.dict(report.os.environ, {"OPENAI_API_KEY": "demo"}, clear=True))
+        stack.enter_context(patch.object(report.live_check, "PROVIDERS", [("ChatGPT Demo", self.anbieter)]))
+
+    def starten(self, monat=11):
+        self.datum.today.return_value = date(2026, monat, 1)
+        report.main(["--datenordner", str(self.root)])
+        return (self.root / "ausgabe" / f"demo-2026{monat:02}.html").read_text()
+
+    def test_treffer_vor_timeout_uebersteht_neubau_ohne_neue_anfragen(self):
+        self.anbieter.side_effect = ["Demo-Firma Rohantwort", TimeoutError("Fehlerdetails")]
+        html = self.starten()
+        (self.root / "ausgabe" / "demo-202611.html").unlink()
+        self.assertEqual(self.starten(), html)
+        self.assertEqual(self.anbieter.call_count, 2)
+        stand = json.loads(self.verlauf.read_text())["demo"]
+        self.assertIs(stand["genannt"], True)
+        engine, = stand["messung"]["engines"]
+        self.assertIs(engine["genannt"], True)
+        self.assertIs(engine["fehler"], True)
+        self.assertIn("1 von 3 Fragen beantwortet, davon 1 mit Nennung", html)
+        self.assertIn("Prüfung unvollständig", html)
+        for text in (html, self.log.getvalue(), self.verlauf.read_text()):
+            self.assertNotIn("Fehlerdetails", text)
+            self.assertNotIn("Rohantwort", text)
+
+    def test_teilpruefung_ohne_treffer_bleibt_offen_und_erneut_pruefbar(self):
+        self.anbieter.side_effect = ["Demo-Firma"] * 3 + ["Andere", TimeoutError()] + ["Andere"] * 3
+        self.starten(10)
+        vorher = self.verlauf.read_bytes()
+        self.assertIn("Ergebnis unbekannt", self.starten())
+        self.assertEqual(self.verlauf.read_bytes(), vorher)
+        self.assertIn("Geändert gegenüber 2026-10", self.starten())
+        self.assertEqual(self.anbieter.call_count, 8)
+
+    def test_kein_monatsvergleich_mit_unvollstaendiger_reihe(self):
+        self.anbieter.side_effect = ["Andere"] * 3 + ["Demo-Firma", " "] + ["Andere"] * 3
+        self.starten(10)
+        html = self.starten()
+        self.assertIn("Prüfung unvollständig", html)
+        self.assertNotIn("gegenüber", html)
+        self.assertNotIn("gegenüber", self.starten(12))
+
+    def test_altbericht_ohne_fragenzahl_und_mit_anbieterausfall(self):
+        self.anbieter.side_effect = ["Demo-Firma"] * 3
+        self.starten()
+        stand = json.loads(self.verlauf.read_text())
+        engines = stand["demo"]["messung"]["engines"]
+        del engines[0]["geplant"]
+        engines.append({"engine": "Perplexity", "fehler": True})
+        stand["demo"]["vergleich"] = {"monat": "2026-10", "genannt": False}
+        self.verlauf.write_text(json.dumps(stand))
+        html = self.starten()
+        self.assertIn("3 Fragen beantwortet, davon 3 mit Nennung", html)
+        self.assertIn("Prüfung unvollständig", html)
+        self.assertNotIn("gegenüber", html)
+        self.assertEqual(self.anbieter.call_count, 3)
+
+    def test_weitere_anbieter_und_fuenf_fragen_grenze(self):
+        for abbruch in (TimeoutError(), None, " ", {}):
+            with self.subTest(abbruch=abbruch):
+                erster = Mock(side_effect=["Demo-Firma", "Andere", "Demo-Firma", abbruch])
+                zweiter = Mock(return_value="Andere")
+                with patch.object(report.live_check, "PROVIDERS", [("ChatGPT Demo", erster), ("Perplexity", zweiter)]):
+                    ki = report.live_check.run_live(self.abo, list("abcdef"),
+                                                    {"OPENAI_API_KEY": "demo", "PERPLEXITY_API_KEY": "demo"})
+                self.assertIs(ki["genannt"], True)
+                self.assertEqual([erster.call_count, zweiter.call_count], [4, 5])
+                self.assertIs(ki["engines"][1]["genannt"], False)
+                html = report.render(self.abo, "2026-11", ki, None)
+                self.assertIn("3 von 5 Fragen beantwortet, davon 2 mit Nennung", html)
+                self.assertEqual(html.count("Prüfung unvollständig"), 1)
+
+
 class LiveStatusTest(unittest.TestCase):
     def run_engines(self, answers, prompts=None):
         def provider(answer):

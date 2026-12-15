@@ -89,22 +89,19 @@ def run_live(input_data, prompts, env=None):
     firma = (input_data.get("firma") or "").strip()
     if not firma:
         return None
-    if not any(_has_key(name, env) for name, _ in PROVIDERS):
-        return None
-
+    fragen = prompts[:5]  # Höchstens fünf Anfragen je Anbieter.
     engines = []
-    genannt_irgendwo = False
     for name, fn in PROVIDERS:
         if not _has_key(name, env):
             continue
         treffer, geprueft = 0, 0
         beispiel = ""
-        for p in prompts[:5]:  # Kosten-Deckel: max 5 Prompts/Engine
+        fehler = False
+        for p in fragen:
             try:
                 ans = fn(p, env)
-            except Exception as e:
-                engines.append({"engine": name, "fehler": _safe(e)})
-                geprueft = -1
+            except Exception:
+                fehler = True
                 break
             if not isinstance(ans, str) or not ans.strip():
                 break
@@ -113,16 +110,22 @@ def run_live(input_data, prompts, env=None):
                 treffer += 1
                 if not beispiel:
                     beispiel = p
-        if geprueft >= 0:
-            g = True if treffer > 0 else False if geprueft > 0 and geprueft == len(prompts[:5]) else None
-            genannt_irgendwo = genannt_irgendwo or g
-            engines.append({"engine": name, "geprueft": geprueft, "treffer": treffer,
-                            "genannt": g, "beispiel_prompt": beispiel})
+        # Auch nach einem Abbruch belegt jede bisherige Nennung den Treffer.
+        # Für ein Nein müssen alle vorgesehenen Antworten vorliegen.
+        vollstaendig = 0 < geprueft == len(fragen)
+        engine = {"engine": name, "geplant": len(fragen), "geprueft": geprueft,
+                  "treffer": treffer, "genannt": bool(treffer) if treffer or vollstaendig else None,
+                  "beispiel_prompt": beispiel}
+        if fehler:
+            engine["fehler"] = True
+        engines.append(engine)
     if not engines:
         return None
-    # Ein Treffer ist belegt; ein negatives Gesamturteil braucht vollständige
-    # Antworten aller angefragten Anbieter. Ausfall/Leere bleibt unbekannt.
-    genannt = True if genannt_irgendwo else False if all(e.get("genannt") is False for e in engines) else None
+    genannt = None
+    if any(e["genannt"] is True for e in engines):
+        genannt = True
+    elif all(e["genannt"] is False for e in engines):
+        genannt = False
     return {"live": True, "genannt": genannt, "engines": engines}
 
 
@@ -130,8 +133,3 @@ def _has_key(name, env):
     return ((name.startswith("ChatGPT") and env.get("OPENAI_API_KEY"))
             or (name == "Perplexity" and env.get("PERPLEXITY_API_KEY"))
             or (name.startswith("Google") and env.get("GEMINI_API_KEY")))
-
-
-def _safe(e):
-    m = str(e)[:160]
-    return re.sub(r"(key|token)=[A-Za-z0-9_\-]+", r"\1=***", m, flags=re.I)
