@@ -13,7 +13,14 @@ const RoomLink=(()=>{
       ...server,urls:[].concat(server.urls).flatMap(url=>
         url.startsWith('turn:')&&!url.includes('?')?[url,url+'?transport=tcp']:[url])
     }));
-    return {...config,iceServers}
+    const extended={...config,iceServers};
+    // Einzelne WebKit-Versionen lehnen den Transportparameter beim Anlegen
+    // der Verbindung ab. Vor dem Beitritt prüfen, ohne Daten zu übertragen.
+    try{
+      const probe=new RTCPeerConnection(extended);
+      probe.close();
+      return extended
+    }catch{return config}
   }
   function connect(code,handlers){
     const hosting=code==='';
