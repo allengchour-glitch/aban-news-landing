@@ -172,7 +172,7 @@ window.addEventListener('keydown',e=>{
     }
     if(!e.isComposing&&e.key==='Enter'&&['nickname','roomCode'].includes(e.target.id)){
       e.preventDefault();
-      const action=e.target.id==='roomCode'?'roomJoin':currentModal==='manage'?'renameConfirm':'saveName';
+      const action=e.target.id==='roomCode'?'roomJoin':currentModal==='manage'?'renameConfirm':currentModal==='invite'?'inviteCreate':'saveName';
       modal.querySelector('[data-act='+action+']')?.click()
     }
     return

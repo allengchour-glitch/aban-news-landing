@@ -47,7 +47,7 @@ const Room=(()=>{
     const total=wins();
     panel('room','Alle gegen alle',
       '<div class="roomHeading"><div><small>Raumcode</small><b id="roomPin">'+code+'</b></div>'+
-      btn('roomQR','QR-Code',0,'mini')+btn('roomCopy','Link kopieren',0,'mini')+'</div>'+
+      btn('roomQR','QR-Code',0,'mini')+'</div>'+InviteQR.sharing(code)+
       '<p class="roomMessage" role="status">'+escapeHTML(message)+'</p>'+
       '<div class="roomCount">'+icon('user')+players.length+' / 4 · '+stages[rules.stage]+' · '+rules.hp+' HP · '+(rules.time?rules.time+' s':'∞')+'</div>'+
       '<div class="members">'+list+'</div>'+
@@ -80,8 +80,8 @@ const Room=(()=>{
     choosing=true;
     panel('roomQR','Raum teilen',
       '<div class="roomTicket"><canvas id="inviteQR" aria-label="Einladung zur Gruppe"></canvas>'+
-      '<div><small>Raumcode</small><b>'+code+'</b><p>Scanne den Code mit der Handykamera. Gib im Spiel deinen Namen ein und tippe auf Beitreten.</p>'+
-      btn('roomCopy','Link kopieren')+'<p class="roomMessage" role="status"></p></div></div>'+foot('Zurück zum Raum'));
+      '<div><small>Raumcode</small><b>'+code+'</b><p>Scanne den QR-Code. Wähle dein Profil oder erstelle eins und tritt dem Raum bei.</p>'+
+      InviteQR.sharing(code)+'</div></div>'+foot('Zurück zum Raum'));
     modal.classList.add('partyDialog');
     if(!InviteQR.draw($('#inviteQR'),code))$('#inviteQR').hidden=true
   }
@@ -102,7 +102,10 @@ const Room=(()=>{
     phase='';id=-1;players=[];choosing=false;renaming='';
     if(game?.options.online)leaveFight();
     if(!game){modal.close();currentModal=''}
-    if(reason)Party.open(invite,reason)
+    if(reason){
+      if(InviteQR.url(invite))Party.invitation(invite,Profiles.idOf(playerNames[0]),reason);
+      else Party.open('',reason)
+    }
   }
   function onLeave(k){
     seen.delete(k);
@@ -355,15 +358,7 @@ const Room=(()=>{
     if(phase!=='lobby')return;
     const p=mine();
     switch(a){
-      case 'roomCopy':{
-        const url=new URL(location.href);
-        url.hash='raum='+code;
-        const msg=modal.querySelector('.roomMessage');
-        const fallback=()=>{msg.textContent='Teile den Code '+code+' mit deinen Freunden.'};
-        if(!navigator.clipboard)fallback();
-        else navigator.clipboard.writeText(url.href).then(()=>{msg.textContent='Einladungslink kopiert.'},fallback);
-        break
-      }
+      case 'roomCopy':InviteQR.copy(code);break;
       case 'roomQR':qr();break;
       case 'roomBalance':
         choosing=true;
@@ -398,9 +393,12 @@ const Room=(()=>{
   }
   function invite(){
     const m=/^#raum=([a-z]{6})$/i.exec(location.hash);
-    if((!m&&location.hash!=='#online')||link||game)return;
-    history.replaceState(null,'',location.pathname+location.search);
-    Party.open(m?m[1].toUpperCase():'')
+    if(link||game)return;
+    if(m){Party.invitation(m[1].toUpperCase());return}
+    if(location.hash!=='#online'&&!/^#raum=/i.test(location.hash))return;
+    const invalid=location.hash!=='#online';
+    history.replaceState(history.state,'',location.pathname+location.search);
+    Party.open('',invalid?'Ungültiger Link. Bitte gib den Raumcode mit sechs Buchstaben ein.':'')
   }
   addEventListener('hashchange',invite);
   addEventListener('pagehide',()=>{if(link)shutdown()});
