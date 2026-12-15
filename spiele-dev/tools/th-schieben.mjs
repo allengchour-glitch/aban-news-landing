@@ -21,12 +21,12 @@ const SONDE = `function(was,arg){
     return +Math.hypot(x1-s.x,z1-s.z).toFixed(2);}
   function frei(x,z){return !imBau(x,z)&&!inSolid(x,z)&&!imWasser(x,z)&&!imHindernis(x,z);}
   /* ein Gegenstand der Art, dessen Anlauf (Westen) und Auslauf (Osten) auf 7 m frei sind, ausser ihm selbst */
-  function such(test,nr){var n=0;for(var i=0;i<PROP_LISTE.length;i++){var p=PROP_LISTE[i][2];if(!test(p))continue;var ok=true;
+  function such(test,nr){var n=0;for(var i=0;i<PROP_LISTE.length;i++){var p=PROP_LISTE[i][2];if(!p.w||!test(p))continue;var ok=true;   /* Instanzen (Wald) haben kein eigenes Objekt */
       for(var d=-7;d<=7&&ok;d+=0.5){if(Math.abs(d)<=p.hw+0.3)continue;if(!frei(p.x+d,p.z))ok=false;}
       for(var q=0;q<PROP_LISTE.length&&ok;q++){var o=PROP_LISTE[q][2];if(o!==p&&Math.abs(o.z-p.z)<3&&Math.abs(o.x-p.x)<9)ok=false;}
       if(ok&&n++===(nr||0))return p;}return null;}
   var T={schieb:function(p){return p.schieb&&!p.bruch;},bruch:function(p){return p.bruch&&!p.schieb;},beides:function(p){return p.schieb&&p.bruch;},
-         mast:function(p){return p.art==="mast"&&!p.schieb&&!p.bruch;},stamm:function(p){return p.art==="stamm";}};
+         mast:function(p){return p.art==="mast"&&!p.schieb&&!p.bruch;},stamm:function(p){return p.art==="stamm";}};   /* such() nimmt nur Einzelmodelle */
   function info(p){return p?{key:p.key,d:p.d,x:+p.x.toFixed(2),z:+p.z.toFixed(2),hw:+p.hw.toFixed(2),wx:+p.w.position.x.toFixed(2),wy:+p.w.position.y.toFixed(1),kaputt:!!p.w.userData._kaputt}:null;}
   if(was==="bauen"){propsBauen();var z={};Object.keys(T).forEach(function(k){z[k]=PROP_LISTE.filter(function(e){return T[k](e[2]);}).length;});return z;}
   if(was==="such"){return info(such(T[arg[0]],arg[1]));}

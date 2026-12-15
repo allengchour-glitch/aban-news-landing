@@ -4,27 +4,124 @@ let pads=[],oldPads=[],tick=0,lag=0,loopId=0;
 const dt=1/120;
 const touchArea=$('#touch');
 const chords=new Map();
-let meters=[];
+let meters=[],specialKey='';
+// Der Stick behält einen Finger, auch wenn dieser über den Rand hinauszieht.
+// Der zweite Daumen bleibt unabhängig für die Kampftasten frei.
+const thumbstick=(()=>{
+  let pointer=null,base,knob,x0,y0,radius,side=0,speed=0,up=false,downward=false,jumpTap=false;
+  function reset(cancel=true){
+    if(base){
+      base.classList.remove('active');
+      knob.style.removeProperty('transform')
+    }
+    pointer=null;base=knob=null;
+    side=speed=0;up=downward=false;
+    if(cancel)jumpTap=false
+  }
+  function move(e){
+    if(pointer!==e.pointerId)return false;
+    const dx=(e.clientX-x0)/radius,dy=(e.clientY-y0)/radius;
+    const length=Math.hypot(dx,dy);
+    const x=dx/Math.max(1,length),y=dy/Math.max(1,length);
+    const scale=.56*radius/Math.max(.56,length);
+    knob.style.transform='translate3d('+dx*scale+'px,'+dy*scale+'px,0)';
+    // Getrennte Ein- und Ausschaltschwellen verhindern Richtungsflattern.
+    const horizontal=Math.abs(x);
+    side=horizontal>(side ? .15 : .23)?Math.sign(x):0;
+    speed=side?clamp(Math.round(horizontal*11),2,8):0;
+    const jump=y<-(up ? .30 : .53);
+    if(jump&&!up)jumpTap=true;
+    up=jump;
+    downward=y>(downward ? .30 : .53);
+    return true
+  }
+  function start(e){
+    if(pointer!==null)return;
+    const area=e.target.closest('.joyBase'),r=area.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    pointer=e.pointerId;base=area;knob=base.querySelector('.joyKnob');
+    x0=r.left+r.width/2;y0=r.top+r.height/2;radius=Math.min(r.width,r.height)/2;
+    base.classList.add('active');move(e)
+  }
+  function apply(state){
+    if(side&&!state.left&&!state.right){
+      state[side<0?'left':'right']=true;
+      if(speed<8)state.pace=speed
+    }
+    if(up||jumpTap)state.jump=true;
+    if(game.phase==='play')jumpTap=false;
+    if(downward&&!state.jump)state.down=true
+  }
+  function end(e){
+    if(pointer===e.pointerId)reset(e.type!=='pointerup')
+  }
+  return {start,move,end,reset,apply}
+})();
+window.addEventListener('resize',()=>thumbstick.reset());
 function clearKeys(){
-  down.clear();pending.clear();touches.clear();taps.clear();chords.clear();
+  thumbstick.reset();
+  down.clear();pending.clear();touches.clear();taps.clear();chords.clear();specialKey='';
   touchArea.querySelectorAll('.held').forEach(el=>el.classList.remove('held'));
   if(game&&!game.options.online)for(const f of game.units){f.inputs={};f.queue={}}
 }
+// Die Hilfe erzeugt nur normale Eingaben. Online wird auch bei gemischten
+// Belegungen dieselbe Bitmaske wie bei der klassischen Steuerung übertragen.
+function followCombo(state,f){
+  if(!state.light||state.left||state.right||state.jump||state.down||state.dash||
+    state.heavy||state.skill||state.range||state.ult||state.guard||!f.hp)return;
+  const target=game.target(f);
+  if(!target)return;
+  const dx=target.x-f.x,dy=target.y-f.y;
+  const far=Math.abs(dx)>72+f.hero.reach;
+  if(far)state[dx<0?'left':'right']=true;
+  // Auf eine höhere Ebene springen oder eine Plattform verlassen.
+  if(dy<-80&&f.ground&&target.ground&&Math.abs(dx)<174)state.jump=true;
+  if(dy>80&&f.ground&&f.platform)state.down=true;
+  if(far||Math.abs(dy)>80)state.light=false
+}
+function chooseSpecial(f,guard){
+  if(guard||f.riposte)return 'skill';
+  const target=game.target(f);
+  const near=target&&Math.abs(target.x-f.x)<175+f.hero.reach;
+  if(!f.cd.skill&&(near||f.cd.range))return 'skill';
+  return f.cd.range&&f.cd.skill<f.cd.range?'skill':'range'
+}
 function readInput(d){
   const state={};
+  const localTouch=game.options.touch&&d===seat(0).device;
   actions.forEach((k,i)=>{
     if(d<4){
       const key=bindings[d][i];
       state[k]=down.has(key)||pending.has(key)
     }else state[k]=!!pads[d-4]?.[padIndices[i]];
-    if(d===seat(0).device&&game.options.touch&&(taps.has(k)||[...touches.values()].includes(k)))state[k]=true
+    if(localTouch&&taps.has(k))state[k]=true
   });
-  if(game.options.touch&&d===seat(0).device&&(taps.has('nova')||[...touches.values()].includes('nova'))){
-    state.skill=state.range=true;
+  const pad=d>=4?pads[d-4]:null;
+  if(pad?.pace)state.pace=pad.pace;
+  const f=game.options.online?game.units[game.options.localSeat]:game.units.find(u=>u.device===d);
+  if(localTouch){
+    let nova=taps.has('nova'),special=taps.has('special');
+    for(const key of touches.values()){
+      if(key==='nova')nova=true;
+      else if(key==='special')special=true;
+      else if(key)state[key]=true
+    }
+    thumbstick.apply(state);
+    if(nova)state.skill=state.range=true;
+    if(prefs.simple&&f&&special&&!nova){
+      // Eine Berührung bleibt bei einer Technik, auch wenn der Gegner
+      // die Distanz wechselt oder die Abklingzeit gerade begonnen hat.
+      if(!specialKey||taps.has('special'))specialKey=chooseSpecial(f,state.guard);
+      state[specialKey]=true;
+      if(state.light&&f.ground&&!state.guard)state.down=true;
+      chords.delete(d);
+      return state
+    }
+    specialKey=''
   }
+  if(prefs.simple&&f)followCombo(state,f);
   // Give two fingers a short overlap window. Release a tap immediately,
   // and never delay a guard, directional move, held beam or basic attack.
-  const f=game.options.online?game.units[game.options.localSeat]:game.units.find(u=>u.device===d);
   const solo=state.skill!==state.range;
   const previous=chords.get(d);
   if(!f||state.guard||state.down||f.riposte||f.cd.nova||!solo){
@@ -46,6 +143,9 @@ function pollPads(){
   pads=gamepads().map(p=>{
     if(!p)return null;
     const a=p.buttons.map(b=>b.pressed||b.value>.42);
+    // Das Steuerkreuz bleibt digital, der linke Stick dosiert das Lauftempo.
+    if(!a[14]&&!a[15]&&Math.abs(p.axes[0])>.39&&Math.abs(p.axes[0])<.94)
+      a.pace=clamp(Math.round(Math.abs(p.axes[0])*8),3,7);
     a[14]||=p.axes[0]<-.39;a[15]||=p.axes[0]>.39;a[13]||=p.axes[1]>.55;a[12]||=p.axes[1]<-.55;
     return a
   });
@@ -118,11 +218,18 @@ function pollPads(){
 function configureTouch(){
   const active=useTouch();
   game.options.touch=active;touchArea.hidden=!active;
-  meters=[];
+  meters=[];thumbstick.reset();
   if(active){
-    const layout={left:'←',right:'→',down:'↓',jump:'↑',guard:'Block',dash:'Dash',light:'Hit',heavy:'Stark',skill:'S1',range:'S2',ult:'Ult',nova:'Nova'};
-    touchArea.innerHTML=Object.entries(layout).map(([k,v])=>'<button data-touch="'+k+'">'+v+'</button>').join('');
-    meters=['skill','range','ult','dash','nova'].map(key=>({key,el:touchArea.querySelector('[data-touch='+key+']')}));
+    const stick=prefs.simple&&prefs.joystick;
+    touchArea.classList.toggle('joystick',stick);
+    touchArea.classList.toggle('simple',prefs.simple);
+    const layout=stick?{guard:'Block',light:'Kombo',special:'Spezial',nova:'Nova',ult:'Ult'}:prefs.simple?
+      {left:'←',right:'→',jump:'↑',guard:'Block',light:'Kombo',special:'Spezial',nova:'Nova',ult:'Ult'}:
+      {left:'←',right:'→',down:'↓',jump:'↑',guard:'Block',dash:'Dash',light:'Hit',heavy:'Stark',skill:'S1',range:'S2',ult:'Ult',nova:'Nova'};
+    const names={left:'Links',right:'Rechts',jump:'Springen',down:'Abwärts',ult:'Ultimate',light:prefs.simple?'Kombo halten':'Hit',special:'Spezial',skill:'Technik 1',range:'Technik 2'};
+    const pad=stick?'<div class="joyBase" id="joyBase" role="group" aria-label="Joystick · zum Laufen seitlich ziehen, zum Springen nach oben"><i></i><i></i><i></i><i></i><span class="joyKnob"></span></div>':'';
+    touchArea.innerHTML=pad+Object.entries(layout).map(([k,v])=>'<button data-touch="'+k+'" aria-label="'+(names[k]||v)+'">'+v+'</button>').join('');
+    meters=(prefs.simple?['special','ult','nova']:['skill','range','ult','dash','nova']).map(key=>({key,el:touchArea.querySelector('[data-touch='+key+']')}));
     drawTouchMeters();
   }
   BattleHUD.install(game);
@@ -131,7 +238,8 @@ function drawTouchMeters(){
   BattleHUD.tick(game);
   const f=game.units[game.options.localSeat??0];
   for(const m of meters){
-    const percent=m.key==='ult'?Math.floor(f.energy):Math.floor(100*(1-f.cd[m.key]/cooldowns[m.key]));
+    const key=m.key==='special'?chooseSpecial(f,false):m.key;
+    const percent=key==='ult'?Math.floor(f.energy):Math.floor(100*(1-f.cd[key]/cooldowns[key]));
     if(m.last===percent)continue;
     m.last=percent;
     m.el.style.setProperty('--charge',clamp(percent,0,100)+'%');
@@ -148,9 +256,22 @@ function updateTouch(e){
 function lightTouch(){
   for(const b of touchArea.children)b.classList.toggle('held',[...touches.values()].includes(b.dataset.touch))
 }
-touchArea.onpointerdown=e=>{e.preventDefault();touchArea.setPointerCapture(e.pointerId);updateTouch(e)};
-touchArea.onpointermove=e=>{if(touches.has(e.pointerId))updateTouch(e)};
-touchArea.onpointerup=touchArea.onpointercancel=touchArea.onlostpointercapture=e=>{touches.delete(e.pointerId);lightTouch()};
+touchArea.onpointerdown=e=>{
+  e.preventDefault();
+  touchArea.setPointerCapture(e.pointerId);
+  if(e.target.closest('.joyBase'))thumbstick.start(e);
+  else updateTouch(e)
+};
+touchArea.onpointermove=e=>{
+  if(!thumbstick.move(e)&&touches.has(e.pointerId))updateTouch(e)
+};
+touchArea.onpointerup=touchArea.onpointercancel=touchArea.onlostpointercapture=e=>{
+  thumbstick.end(e);
+  if(touches.delete(e.pointerId))lightTouch()
+};
+// Öffnet sich die Pause unter einem noch aufgelegten Finger, darf das
+// Loslassen keinen zusätzlichen Klick auf einen Menüpunkt auslösen.
+touchArea.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 touchArea.oncontextmenu=e=>e.preventDefault();
 window.addEventListener('keydown',e=>{
   if(!e.repeat)AudioFX.unlock();
@@ -172,7 +293,7 @@ window.addEventListener('keydown',e=>{
     }
     if(!e.isComposing&&e.key==='Enter'&&['nickname','roomCode'].includes(e.target.id)){
       e.preventDefault();
-      const action=e.target.id==='roomCode'?'roomJoin':currentModal==='manage'?'renameConfirm':'saveName';
+      const action=e.target.id==='roomCode'?'roomJoin':currentModal==='manage'?'renameConfirm':currentModal==='invite'?'inviteCreate':'saveName';
       modal.querySelector('[data-act='+action+']')?.click()
     }
     return

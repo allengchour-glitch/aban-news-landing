@@ -1,6 +1,15 @@
 // Fixed-step simulation. The browser, canvas and hardware input are kept out of this file.
 const FLOOR=622, WALL=41;
 const cooldowns={skill:2.35,range:2.75,dash:.57,nova:6};
+const coreDelay=1.1,coreDuration=8;
+// Bedenkzeit in Sekunden und Wahrscheinlichkeiten pro Entscheidung.
+// Alle Stufen verwenden dieselben Treffer, Lebenspunkte und Abklingzeiten.
+const botLevels=[
+  {delay:.255,pause:.14},
+  {delay:.31,pause:.23,ult:.17,nova:.03,close:.13,approach:.26,range:.16,dash:.12},
+  {delay:.125,pause:.08,ult:.58,nova:.123,close:.20,approach:.42,range:.34,dash:.22},
+  {delay:.082,pause:.02,ult:.58,nova:.157,close:.20,approach:.42,range:.43,dash:.22}
+];
 // Im Kampf zählen nur die Eingaben und der Startwert des Raums. Audio,
 // Partikel und andere lokale Effekte dürfen unabhängig Math.random nutzen.
 function matchRandom(seed){
@@ -52,6 +61,9 @@ class Fight{
     this.count=2.4;
     this.time=this.options.time||Infinity;
     this.elapsed=this.stop=this.shake=this.light=this.dark=0;
+    const four=this.options.tab===0&&this.options.mode===2&&this.roster.length===4;
+    this.rift=four&&(!this.options.online||this.options.rift===true)
+      ?{opened:0,next:4.5,core:null,duel:false,notice:null,hits:[[],[],[],[]]}:null;
     this.links=[null,null];this.attempts=new Set();this.ink=null;this.fractures=[];this.fx=[];this.shots=[];this.events=[];this.ghosts=[];this.callout=null;
     this.platforms=Stage.layout(this.stage);
     this.units=this.roster.map((seat,i)=>{
@@ -65,7 +77,7 @@ class Fight{
         hp:maxHP,red:maxHP,maxHP,awakened:false,energy:this.practice||this.turbo?100:boss?60:25,
         combo:0,chain:0,action:null,cd:{dash:0,skill:0,range:0,nova:0},guard:0,block:false,riposte:null,
         inv:0,flash:0,stun:0,frozen:0,armor:0,raidPhase:0,boost:0,step:0,stepTime:0,drop:0,coyote:0,
-        inputs:{},queue:{},bot:{},think:0,ghost:0,clones:0,death:0,quiet:0,
+        inputs:{},queue:{},bot:{},think:seat.device<0&&seat.level===0 ? .78 : 0,ghost:0,clones:0,death:0,quiet:0,
         rebound:null,bowling:null,bounceCD:0,lastHit:null,parry:0,guardLock:0,escape:0,pressure:0,chase:0
       }
     });
@@ -274,8 +286,88 @@ class Fight{
       g.action=null;g.stun=0;g.boost=0;g.frozen=0;g.pose='ko';g.block=false;
       g.vx=dir*520;g.vy=-440;g.ground=false;g.death=.001;
       f.seat.kos++;this.rumble(15,.11,.28);this.burst(x,y,'#fff',2);AudioFX.play('ko');
+      if(this.rift){
+        g.outAt=this.elapsed;
+        f.multi=this.elapsed-f.lastKO<=2?f.multi+1:1;
+        f.lastKO=this.elapsed;
+        this.rift.notice={kind:'ko',at:this.t,who:f.i,out:g.i,multi:f.multi}
+      }
+    }else if(this.rift&&!this.rift.duel&&!g.escape){
+      // Erst nach mehreren Treffern verschiedener Gegner aus der Zange befreien.
+      const hits=this.rift.hits[g.i];
+      while(hits.length&&this.t-hits[0].at>1.1)hits.shift();
+      hits.push({at:this.t,from:f.i});
+      if(hits.length>=3&&g.stun&&hits.some(h=>h.from!==f.i)){
+        hits.length=0;
+        g.stun=g.frozen=g.pressure=g.vx=g.vy=0;
+        g.rebound=g.bowling=null;
+        g.escape=9;g.inv=.48;g.pose='guard';
+        this.riftWave(g,true)
+      }
     }
     return true
+  }
+  riftWave(f,escape){
+    const radius=escape?235:175;
+    for(const g of this.units){
+      if(g===f||!g.hp||g.inv||g.armor||g.block||g.action?.super)continue;
+      const dx=g.x-f.x,dy=g.y-f.y;
+      if(dx*dx+dy*dy>radius*radius)continue;
+      // Die Welle schafft Platz, ohne Treffer, Schaden oder K. o. gutzuschreiben.
+      g.vx=(Math.sign(dx)||-g.dir)*(escape?890:660);
+      g.vy=-265;g.ground=false;g.stun=Math.max(g.stun,.21);
+      g.action=g.rebound=g.bowling=null;g.pose='hurt'
+    }
+    const c=escape?f.seat.tint||f.color:'#ffe331';
+    this.effect('riftWave',f.x,f.y-53,c,.53,{size:radius});
+    this.burst(f.x,f.y-53,c,1.18);
+    this.rumble(7,.04,.06);
+    if(!this.rift.notice||this.rift.notice.kind!=='ko'||this.t-this.rift.notice.at>.75)
+      this.rift.notice={kind:escape?'escape':'take',at:this.t,who:f.i};
+    AudioFX.play(escape?'breakout':'riftTake')
+  }
+  riftStep(dt,alive){
+    const r=this.rift;
+    if(r.duel)return;
+    if(alive===2){
+      r.core=null;r.duel=true;
+      const [a,b]=this.units.filter(f=>f.hp);
+      for(const f of [a,b]){
+        f.energy=100;
+        this.effect('sigil',f.x,f.y-52,f.color,.79,{size:112})
+      }
+      const multi=r.notice?.kind==='ko'?r.notice.multi:0;
+      r.notice={kind:'duel',at:this.t,who:a.x<b.x?a.i:b.i,other:a.x<b.x?b.i:a.i,multi};
+      this.rumble(9,.17,.08);AudioFX.play('showdown');
+      return
+    }
+    if(!r.core){
+      if(this.elapsed<r.next)return;
+      // Die erste Position liegt in der Mitte. Danach wechseln die Seiten.
+      const side=this.round%2?1:-1;
+      const x=r.opened===0?640:640+(r.opened%2?side:-side)*320;
+      r.opened++;
+      r.core={x,y:FLOOR-59,age:0};
+      AudioFX.play('riftOpen');
+      return
+    }
+    const core=r.core;
+    core.age+=dt;
+    if(core.age<coreDelay)return;
+    if(core.age>=coreDuration){r.core=null;r.next=this.elapsed+6;return}
+    // Erst alle Abstände vergleichen. Bei Gleichstand gewinnt kein Platz automatisch.
+    let closest=null,best=76*76+1;
+    for(const f of this.units){
+      if(!f.hp||f.stun||f.frozen)continue;
+      const dx=f.x-core.x,dy=f.y-59-core.y,d=dx*dx+dy*dy;
+      if(d<best){best=d;closest=f}
+      else if(d===best)closest=null
+    }
+    if(!closest)return;
+    r.core=null;r.next=this.elapsed+12;
+    closest.energy=100;
+    closest.cd.skill=closest.cd.range=closest.cd.nova=0;
+    this.riftWave(closest,false)
   }
   area(f,x,y,w,h,dmg,kx,ky,opts={}){
     for(const g of this.units){
@@ -285,33 +377,54 @@ class Fight{
   }
   ai(f,dt){
     if(this.practice&&this.options.dummy!==2)return {guard:this.options.dummy===1};
+    const lv=f.level??0,plan=botLevels[lv];
     f.think-=dt;
+    // Auf Leicht ist ein Schlag ein kurzer Tastendruck. Gedrückthalten
+    // würde bei der längeren Bedenkzeit eine ganze Kombo auslösen.
+    if(lv===0&&(f.bot.light||f.bot.heavy))f.bot={};
     if(f.think>0)return f.bot;
-    const lv=f.level, target=this.target(f);
+    const target=this.target(f);
     const a=f.bot={};
     if(!target)return a;
     const dx=target.x-f.x,dy=target.y-f.y,dist=Math.abs(dx),near=dist<83+f.hero.reach&&Math.abs(dy)<80;
     const rand=this.random;
-    f.think=(.8+rand()*.5)*[.32,.19,.125,.082][lv];
+    f.think=(.8+rand()*.5)*plan.delay;
+    if(lv===0){
+      // Erst den Abstand schließen, dann ein einzelner Nahkampftreffer.
+      // Spezialattacken und Kombos bleiben den höheren Stufen vorbehalten.
+      if(f.stun||f.action||rand()<plan.pause)return a;
+      if(!near){
+        if(dist>37)a[dx<0?'left':'right']=true;
+        if(dy>=80&&f.platform)a.down=true;
+        if(dy<=-80&&f.ground)a.jump=true;
+      }else if(f.ground&&!target.stun&&target.quiet>.72){
+        // Auch nach dem Treffer eines anderen Bots Zeit zum Reagieren lassen.
+        a[rand()<.09?'heavy':'light']=true;
+        // Die Pause gilt auch nach einem Fehlschlag oder einem Block.
+        f.think=1.37+rand()*.64
+      }
+      return a
+    }
+    if(lv===1&&(f.action||f.chain>.36))return a;
     if(f.action?.pose==='charge'&&f.action.t<(dist<425?.19:.3+lv*.08)){a.range=true;return a}
     if(f.stun>0){
       if(!f.escape&&f.pressure>=3&&rand()<.19*lv){a.guard=true;a.dash=true}
       return a
     }
     if(f.chase>0&&f.juggle?.hp&&rand()<lv*.3){a.jump=true;return a}
-    if(lv>=1&&this.raid&&!f.boss&&!f.cd.dash&&this.fx.some(e=>e.type==='danger'&&e.life<.46&&Math.abs(f.x-e.x)<110)&&rand()<.4*lv){
+    if(this.raid&&!f.boss&&!f.cd.dash&&this.fx.some(e=>e.type==='danger'&&e.life<.46&&Math.abs(f.x-e.x)<110)&&rand()<.4*lv){
       a[f.x>640?'left':'right']=true;a.dash=true;return a
     }
     if(lv===3&&near&&!f.cd.dash&&target.action?.melee&&rand()<.38){a.dash=true;return a}
-    if(lv&&f.guard<.7&&!f.action&&rand()<.14*lv&&((near&&target.action)||this.shots.some(s=>s.owner.team!==f.team&&Math.abs(s.x-f.x)<175&&Math.abs(s.y-f.y+50)<80))){
+    if(f.guard<.7&&!f.action&&rand()<.14*lv&&((near&&target.action)||this.shots.some(s=>s.owner.team!==f.team&&Math.abs(s.x-f.x)<175&&Math.abs(s.y-f.y+50)<80))){
       a.guard=true;if(!f.cd.nova&&rand()<lv*.23)a.skill=true;
       return a
     }
-    if(rand()<[.35,.14,.08,.02][lv])return a;
+    if(rand()<plan.pause)return a;
     const link=this.links[f.team];
     if(link&&link.ally!==f&&f.energy>=100){a.ult=true;return a}
-    if(f.energy>=100&&rand()<.58&&dist<({athena:335,akari:585,medusa:510}[f.hero.id]||670)){a.ult=true;return a}
-    if(!f.action&&!f.cd.nova&&dist<330&&Math.abs(dy)<116&&rand()<.055+lv*.034){
+    if(f.energy>=100&&rand()<plan.ult&&dist<({athena:335,akari:585,medusa:510}[f.hero.id]||670)){a.ult=true;return a}
+    if(!f.action&&!f.cd.nova&&dist<330&&Math.abs(dy)<116&&rand()<plan.nova){
       a.skill=a.range=true;return a
     }
     if(dy>90&&f.y<FLOOR-5)a.down=true;
@@ -326,13 +439,13 @@ class Fight{
     }
     if(!near&&dist>37)a[dx<0?'left':'right']=true;
     if(near){
-      if(!f.cd.skill&&rand()<.2)a.skill=true;
+      if(!f.cd.skill&&rand()<plan.close)a.skill=true;
       else if(rand()<.17+.012*lv)a.heavy=true;
       else a.light=true;
     }else if(Math.abs(dy)<85){
-      if(dist<(f.hero.id==='amaterasu'?171:320)&&!f.cd.skill&&rand()<.42)a.skill=true;
-      else if(!f.cd.range&&(f.hero.id!=='sora'||dist<170)&&rand()<.16+lv*.09)a.range=true;
-      else if(dist>255&&!f.cd.dash&&rand()<.22)a.dash=true;
+      if(dist<(f.hero.id==='amaterasu'?171:320)&&!f.cd.skill&&rand()<plan.approach)a.skill=true;
+      else if(!f.cd.range&&(f.hero.id!=='sora'||dist<170)&&rand()<plan.range)a.range=true;
+      else if(dist>255&&!f.cd.dash&&rand()<plan.dash)a.dash=true;
       else if(rand()<.025&&f.ground)a.jump=true;
     }
     if(f.ground&&(a.skill||a.range)&&rand()<.33)a.down=true;
@@ -505,7 +618,9 @@ class Fight{
     f.downHeld=a.down?(f.downHeld||0)+dt:0;
     if(f.downHeld>.105&&!a.skill&&!a.range&&f.platform&&f.ground){f.drop=.18;f.ground=false;f.y+=4}
     if(a.down&&!a.skill&&!a.range&&!f.ground)f.vy=Math.max(880,f.vy);
-    const speed=dir*424*f.hero.speed*(f.boost?1.23:1);
+    // Sticktempo wirkt nur auf die Laufbewegung. Digitale Tasten laufen
+    // mit vollem Tempo. Sprünge und Angriffe behalten ihre Stärke.
+    const speed=dir*424*f.hero.speed*(f.boost?1.23:1)*(a.pace?a.pace/8:1);
     f.vx+=(speed-f.vx)*Math.min(1,dt*(f.ground?22:11));
     f.pose=f.ground?Math.abs(f.vx)>58?'run':'idle':f.vy<0?'jump':'fall';
     if(enemy&&q.skill>0&&q.range>0&&!(q.ult>0&&f.energy>=100)){
@@ -1011,6 +1126,16 @@ class Fight{
     this.cameraX=clamp(this.cameraX+((x1+x2)/2-this.cameraX)*dt*6,w,1280-w);
     this.cameraY=clamp(this.cameraY+((y1+y2)/2-164-this.cameraY)*dt*6,h,720-h);
   }
+  standings(){
+    // Rundensiege zählen zuerst, dann die HP und zuletzt die Überlebenszeit.
+    const compare=(a,b)=>this.wins[b.team]-this.wins[a.team]||b.hp-a.hp||(b.outAt||0)-(a.outAt||0);
+    const sorted=this.units.slice().sort(compare);
+    let rank=1;
+    return sorted.map((f,i)=>{
+      if(i&&compare(sorted[i-1],f))rank=i+1;
+      return {rank,seat:f.seat}
+    })
+  }
   finishRound(){
     const points=[0,0,0,0];
     for(const f of this.units)points[f.team]+=f.hp;
@@ -1093,6 +1218,10 @@ class Fight{
     }
     this.advanceShots(dt);
     for(const f of this.units)if(typeof stepFighterPose==='function')stepFighterPose(f,this.t,dt);
-    if(!this.practice&&(this.time<=0||new Set(this.units.filter(f=>f.hp).map(f=>f.team)).size<=1))this.finishRound();
+    if(!this.practice){
+      const alive=new Set(this.units.filter(f=>f.hp).map(f=>f.team)).size;
+      if(this.time<=0||alive<=1)this.finishRound();
+      else if(this.rift)this.riftStep(dt,alive)
+    }
   }
 }
