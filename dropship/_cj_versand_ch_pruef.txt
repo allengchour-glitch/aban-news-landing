@@ -20238,3 +20238,35 @@ retro-business-bag-f592c8	30B56B4C-A419-4B67-8FB7-093DC340C367	11	34.99	ok	lande
 slim-fit-hemden-380160	1401498870936113152	16	7.62	ok	landeseite
 kopfhoerer-ohrschutz-c553c0	05B9B000-2A48-4562-9447-057C59989D58	7	6.19	ok	landeseite
 ion-kamm-508544	1463102694179868672	7	7.55	ok	landeseite
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+streifen-bluse-marbella-color-block-kurzarm	-	-	-	unklar keine CJ-SKU	landeseite
+spitzen-bluse-dentelle-v-ausschnitt-loose-fit	-	-	-	unklar keine CJ-SKU	landeseite
+strick-bluse-maglia-hollow-out-loose-langarm	-	-	-	unklar keine CJ-SKU	landeseite
+chiffon-set-solare-bluse-weite-hose	-	-	-	unklar keine CJ-SKU	landeseite
+baseball-cap-classic-rot-baumwolle	-	-	-	unklar keine CJ-SKU	landeseite
+edelstahl-armreif-couleur-verstellbar-gold	-	-	-	unklar keine CJ-SKU	landeseite
+titan-edelstahl-armband-noeud-knoten-anlauffrei-silber	-	-	-	unklar keine CJ-SKU	landeseite
+schmetterling-ohrhanger-papillon-kristall-grun	-	-	-	unklar keine CJ-SKU	landeseite
+ohrhanger-fleur-herz-mit-trockenblumen-gold	-	-	-	unklar keine CJ-SKU	landeseite
+statement-ohrstecker-etincelle-blute-kristall	-	-	-	unklar keine CJ-SKU	landeseite
+ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
+anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
+trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
+mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+universal-hundebett-628900	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+faltbares-drohnen-set-800723	4D90DC8A-CD35-4BF1-9325-CAA31E1DDC17	7	12.89	ok	landeseite
+muskel-sticker-953266	1C75C2AE-6012-427F-A3EE-B7700AA1C206	7	5.55	ok	landeseite
+handy-halter-008128	1361230553029939200	16	8.73	ok	landeseite
+hundeleine-4-5m-220544	1384384980741918720	16	11.61	ok	landeseite
+herren-sneaker-c5077d	08D7C5B8-E6E5-4079-9F47-F2BEB774BD25	16	15.43	ok	landeseite
+wein-dame-kurzarm-419584	1511592311694831616	16	5.85	ok	landeseite
+hitzebestandige-reinigungshandschuhe-f6a1e3	0A574CE9-FF71-44B4-AEAB-94782D9BEE54	16	8.17	ok	landeseite
+mehrfach-leuchte-897216	1460843315707645952	0	-	KEINE CH-Option → DRAFT	landeseite
+bartpflege-ol-472090	16971841-7665-4D8A-A0C0-05F0F5304889	3	8.22	ok	landeseite
+kinder-schuhe-aus-leder-143552	1395276006973116416	16	7.99	ok	landeseite
