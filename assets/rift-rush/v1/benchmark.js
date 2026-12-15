@@ -10,7 +10,7 @@ const Benchmark=(()=>{
     paused=false;tick=lag=0;
     game=new Fight({
       tab:0,mode:3,stage:4,rounds:1,hp:5000,time:0,power:1,speed:1,breakable:true,
-      low:prefs.low,blood:prefs.blood,numbers:prefs.numbers,smooth:prefs.smooth,chaos:prefs.chaos,
+      low:prefs.low,blood:prefs.blood,fractures:prefs.fractures,numbers:prefs.numbers,smooth:prefs.smooth,chaos:prefs.chaos,
       slots:[31,12,28,25].map((hero,i)=>({
         hero,level:3,device:-1,tag:'CPU '+(i+1),display:roster[hero].name,
         keys:getKeys(0),tint:slotColors[i>>1]

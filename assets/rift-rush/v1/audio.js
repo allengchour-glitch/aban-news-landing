@@ -2,7 +2,7 @@
 function musicURL(key){return '/audio/rift-rush/v1/'+key+'.mp3'}
 const AudioFX = (() => {
   let ctx,master,fx,music,noise,current,pending=0,serial=0
-  let mode='off',fxLevel=.68,musicLevel=.68,stage=0,selection=0,intensity=0
+  let mode='off',fxLevel=.68,musicLevel=0,stage=0,selection=0,intensity=0
   const tracks=Object.freeze(['Auto','Stormbreak','Overdrive','Crimson Eclipse','Dawn of Rivals','Hikari no Saki e'])
   const files=['','stormbreak','overdrive','eclipse','dawn','opening']
   const arenaSong=[5,2,3,2,5,3,3,1]
@@ -21,6 +21,8 @@ const AudioFX = (() => {
     }
   }
   const last = new Map()
+  const boneSounds = new Map()
+  let nextCrack = 0
   const clamp = v => Math.max(0, Math.min(1, Number(v) || 0))
   const hz = n => 440 * Math.pow(2, (n - 69) / 12)
   const now = () => ctx.currentTime
@@ -32,6 +34,56 @@ const AudioFX = (() => {
     g.gain.value = level
     g.connect(dest)
     return g
+  }
+
+  // Die kurzen Impulse beim Freischalten einmal zusammenmischen.
+  // Auch im Viererkampf braucht ein Bruch nur eine einzige Audioquelle.
+  function boneSound(name, grain) {
+    const rate = 24000
+    const finish = name === 'shatter', bounce = name === 'crunch'
+    const length = finish ? 350 : bounce ? 153 : 218
+    const buffer = ctx.createBuffer(1, length * 24, rate)
+    const samples = buffer.getChannelData(0)
+    // Kurzer harter Anriss, dann zwei unharmonische, absinkende Resonanzen.
+    function snap(ms, pitch, decay, gain, roughness = .57) {
+      const start = Math.round(ms * 24), frames = Math.round(decay * 24)
+      const fade = Math.exp(-7 / frames), step = 2 * Math.PI * pitch / rate
+      let phase = 0, env = 1, low = 0
+      for (let j = 0; j < frames && j+start < samples.length; j++) {
+        const n = grain[start+j]
+        low += (n-low)*.42
+        const grit = (n-low)*env + low*.65
+        phase += step*(.82 + .53*env*env)
+        const shell = Math.sin(phase) + Math.sin(phase*2.31)*env*.52
+        samples[start+j] += Math.min(1,j/10)*env*gain*(shell*.55 + grit*roughness)
+        env *= fade
+      }
+    }
+    if (finish) {
+      // Versetzte Bruchfolge, tiefer Nachschlag und auslaufende Splitter.
+      snap(0,1180,47,.58)
+      snap(12,435,103,.54)
+      snap(52,2050,32,.51,.96)
+      snap(77,820,95,.78,.85)
+      snap(85,187,265,.45,.23)
+      ;[96,109,131,160,198,251].forEach((ms,i)=>snap(ms,1690-i*197,41,.43/(1+i*.51),1))
+    } else if (bounce) {
+      // Enges, raues Knirschen beim Abprall.
+      snap(0,365,153,.53,.43)
+      ;[2,9,19,27,41,61,74].forEach((ms,i)=>snap(ms,1370-i*155,38,.47/(1+i*.22),1.12))
+    } else {
+      // Trockener Doppelknack mit einer klaren Pause vor dem zweiten Riss.
+      snap(0,1380,42,.63,.92)
+      snap(5,490,84,.46)
+      snap(19,2020,27,.34)
+      snap(48,905,62,.82,.85)
+      snap(54,267,164,.41,.25)
+      snap(68,1770,33,.39)
+      snap(94,748,40,.23,.97)
+    }
+    // Spitzen vor dem gemeinsamen Limiter weich abfangen.
+    for (let i=0; i<samples.length; i++) samples[i] = .69*Math.tanh(samples[i]*1.38)
+    return buffer
   }
 
   function unlock() {
@@ -54,6 +106,7 @@ const AudioFX = (() => {
       noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate)
       const data = noise.getChannelData(0)
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+      for (const name of ['fracture','crunch','shatter']) boneSounds.set(name,boneSound(name,data))
       document.addEventListener('visibilitychange', () => {
         glide(master, document.hidden ? 0 : .91)
         balance()
@@ -136,6 +189,20 @@ const AudioFX = (() => {
     if (suppressed) return
     if (!ctx || !fxLevel || document.hidden) return
     const t = now() + .004
+    const crack = boneSounds.get(name)
+    if (crack) {
+      // Gleichzeitig getroffene Gegner teilen sich den Ton. Ein K. o. hat Vorrang.
+      const finish = name === 'shatter'
+      if (finish ? t - (last.get(name) ?? -1) < .25 : t < nextCrack) return
+      nextCrack = t + (finish ? .18 : .08)
+      last.set(name,t)
+      const source = ctx.createBufferSource()
+      source.buffer = crack
+      source.playbackRate.value = .94 + Math.random()*.12
+      source.connect(fx)
+      source.start(t)
+      return
+    }
     const gap = name === 'hover' ? .075 : name === 'hit' ? .032 :
       name === 'crusher' ? .076 : name === 'rupture' ? .16 : name === 'overkill' ? .32 : .05
     if (last.has(name) && t - last.get(name) < gap) return

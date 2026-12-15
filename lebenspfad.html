@@ -152,16 +152,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 /* Besitz-Reihe unter der Spieler-Scorekarte */
 .pcard .items{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
 .pcard .items span{pointer-events:auto;cursor:pointer;font-size:18px;line-height:28px;min-width:28px;height:28px;text-align:center;background:rgba(255,255,255,.6);border:1px solid rgba(120,110,80,.28);border-radius:8px;box-shadow:0 1px 0 rgba(120,110,80,.15)}
-/* Charakter-Picker (Startscreen) */
-.charCard{background:#fffdf6;border-radius:14px;padding:8px 8px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(60,40,10,.15)}
-.charCard canvas{border-radius:14px;background:linear-gradient(180deg,#dff2ff,#f8f0dc)}
-.charCard .crow{display:flex;gap:5px;align-items:center;justify-content:center}
-.charCard .crow.wrap{flex-wrap:wrap;max-width:100%;row-gap:6px} /* Swatch-Reihe (10 Knoepfe) darf umbrechen — lief sonst aus der Karte/dem Screen */
-.charCard{max-width:min(240px,92vw)}
-.charCard button{border:2px solid #d8c8a0;background:#fffdf6;border-radius:14px;min-width:44px;min-height:44px;font-size:1.15rem;cursor:pointer;font-weight:900;color:#3a4252;padding:0 6px}
-.charCard button.on{border-color:#ff8c2a;box-shadow:0 0 10px rgba(255,150,40,.45);background:#fff6e2}
-.charCard .lbl{font-size:.72rem;font-weight:800;color:#6a7282;min-width:96px;text-align:center}
-.charCard .skin{min-width:34px!important;min-height:34px!important;border-radius:50%!important;padding:0!important}
+/* Figurenkarte und Figuren-Studio: Stile in css/lebenspfad.css */
 /* Pass B2: Gabelungs-Wahl, Quiz-Timer, Smiley-Fast-Chat */
 #card button.forkBtn{font-size:1.02rem;padding:16px 18px;min-height:60px;border-width:3px}
 #qTimer{height:10px;background:#f0e4c4;border-radius:8px;margin-top:12px;overflow:hidden}
@@ -187,7 +178,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 @media(prefers-reduced-motion:reduce){.album.play .polaroid{animation:none;opacity:1}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
-<link rel="stylesheet" href="/css/lebenspfad.css?v=124e3c83a8fe">
+<link rel="stylesheet" href="/css/lebenspfad.css?v=a4bd011d198b">
 </head>
 <body>
 <div id="lpvig"></div>
@@ -297,9 +288,11 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
       <div id="netStatus" style="flex-basis:100%;min-height:1.15em;font-size:.82rem;font-weight:700;color:#7a8a9a"></div>
     </div>
     <div id="netLobby" style="display:none;margin-top:8px">
-      <div>Raum-Code: <b id="netCodeShow" style="font-size:1.3rem;letter-spacing:4px;color:#e8722a"></b> <button id="netCopyBtn" style="border:1px solid #b8c8d8;background:#fff;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">📋 Kopieren</button> <button id="netShareBtn" style="border:1px solid #7db88a;background:#eaf9ee;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">📲 Link teilen</button> <button id="netWaBtn" style="border:1px solid #25c366;background:#e7f9ee;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">💬 WhatsApp</button></div>
+      <div>Raum-Code: <b id="netCodeShow" style="font-size:1.3rem;letter-spacing:4px;color:#e8722a"></b> <button id="netCopyBtn" style="border:1px solid #b8c8d8;background:#fff;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">📋 Kopieren</button> <button id="netShareBtn" style="border:1px solid #7db88a;background:#eaf9ee;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">📲 Link teilen</button> <button id="netQrBtn" type="button" aria-expanded="false" style="border:1px solid #b8c8d8;background:#fff;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">📱 QR-Code</button> <button id="netWaBtn" style="border:1px solid #25c366;background:#e7f9ee;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">💬 WhatsApp</button></div>
       <div id="netModeTag" style="font-size:.8rem;font-weight:800;color:#2a6ab0"></div>
-      <div id="netPlayers" style="margin:6px 0;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div>
+      <div id="netQrWrap" class="net-qr" style="display:none"><canvas id="netQr" width="10" height="10" role="img" aria-label="QR-Code zum Beitreten"></canvas><div>Mit der Handy-Kamera scannen: der Link öffnet diesen Raum.</div></div>
+      <div id="netPlayers" class="net-seats" aria-label="Plätze im Raum"></div>
+      <div class="net-rename"><button id="netRenameBtn" type="button" aria-expanded="false">✏️ Name ändern</button><span id="netRenameForm" hidden><input id="netRenameIn" maxlength="12" autocomplete="off" aria-label="Neuer Name"><button id="netRenameOk" type="button">Speichern</button></span></div>
       <div id="netCharWrap" style="margin:8px auto"></div>
       <button class="btn" id="netReadyBtn" style="display:none;font-size:.85rem;padding:8px 16px">✅ Ich bin bereit</button>
       <button class="btn" id="netStartBtn" style="display:none">🌐 Online-Spiel starten ▶</button>
@@ -359,7 +352,7 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 <script src="/js/lebenspfad/scenery.js?v=3451c0e2267c"></script>
 <script src="/js/lebenspfad/waterside.js?v=b9e001825ed7"></script>
 <script src="/js/lebenspfad/atmosphere.js?v=554f3af1f405"></script>
-<script src="/js/lebenspfad/character-art.js?v=31fb0c059ce5"></script>
+<script src="/js/lebenspfad/character-art.js?v=3c10a135efe5"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script>
@@ -1035,20 +1028,6 @@ var PANTS=[0x3a4a6a,0x7a4a30,0x2a6a4a,0x6a3a6a,0x2a2a34,0xb0603a,0xc03a6a,0x3a7a
 var CLOTHES=[0xff5d7d,0x5ea8ff,0x6acc5a,0xffd166,0xc98bff,0xff9a5c,0x2ec4b6,0xef476f,0x118ab2,0xe0e2ea,0x8a5acf,0x3a3a44,
   0xf25c54,0xffb703,0x06d6a0,0x4361ee,0xb5179e,0x7f5539,0x2b2d42,0xffc8dd]; // 👕 Kleider-/Oberteil-Farben (wechselbar, 20)
 var TOPS=["👕 Normal","🦺 Weste","🧥 Jacke","🎽 Streifen","👖 Latzhose","🧣 Schal","🧥 Hoodie","⚪ Punkte"]; // 👗 Kleidungs-Stile
-// 🎨 Kleiderfarben-WAHL: aufklappbares Farbfeld-Raster (statt blindem Durchklicken)
-function mkClothPicker(cfg,updFn,playerHex){
-  var row=document.createElement("div");row.style.cssText="display:none;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px;max-width:236px";
-  var dots=[];
-  function refresh(){for(var i=0;i<dots.length;i++){var on=(i===0)?(cfg.cloth==null||cfg.cloth<0):(cfg.cloth===i-1);
-    dots[i].style.outline=on?"3px solid #2a6ab0":"2px solid rgba(0,0,0,.15)";dots[i].style.transform=on?"scale(1.15)":"";}}
-  function dot(bg,title,val){var b=document.createElement("button");b.type="button";b.title=title;
-    b.style.cssText="width:26px;height:26px;min-width:26px;min-height:26px;border-radius:50%;border:none;cursor:pointer;padding:0;background:"+bg;
-    b.onclick=function(){cfg.cloth=val;updFn();refresh();if(typeof beep==="function")beep(580,.04,"triangle",.03);};
-    dots.push(b);row.appendChild(b);}
-  dot(playerHex,"Spielerfarbe (Auto)",-1);
-  for(var i=0;i<CLOTHES.length;i++)dot("#"+("00000"+CLOTHES[i].toString(16)).slice(-6),"Kleiderfarbe "+(i+1),i);
-  row.refresh=refresh;refresh();return row;
-}
 // ===== Charakter-System (Pass B1+B4): Frau/Mann + Accessoires + Haut/Haar/Hose, pro Spieler wählbar =====
 var CHARKEYS=["lp_char_rot","lp_char_blau","lp_char_gruen","lp_char_gold"];
 // style 0-3 wie früher (alte Saves gültig), 4+ neu. „Auto"-Haar = hair<0 (abgeleitet aus style/skin).
@@ -1161,7 +1140,8 @@ function loadChar(i){ // defensiv lesen: kaputte/fehlende Daten -> hübscher Def
   try{var c=sanCfg(JSON.parse(lsGet(CHARKEYS[i]||"")||""));if(c)return c;}catch(e){}
   /* Eigene anpassbare Figuren passen zum Spielbrett und wachsen sichtbar mit.
      Gespeicherte Looks und ausdrücklich gewählte Spezial-Figuren bleiben erhalten. */
-  return {g:i%2?"m":"f",style:i%4,skin:i%3,hair:-1,pants:i%PANTS.length,cloth:-1,top:i%3};}
+  return defaultChar(i);}
+function defaultChar(i){return {g:i%2?"m":"f",style:i%4,skin:i%3,hair:-1,pants:i%PANTS.length,cloth:-1,top:i%3};}
 function saveChar(i,c){if(CHARKEYS[i])lsSet(CHARKEYS[i],JSON.stringify(c));}
 function seededChar(seed,i){ // Online-Fallback: deterministischer Look aus dem Spiel-Seed (alle Clients gleich)
   var n=(((seed>>>0)+i*2654435761)>>>0);n^=n>>>15;n=(n*2246822519)>>>0;
@@ -1337,43 +1317,46 @@ function meetDoChosen(kind){var m=window._lpMeet,el=document.getElementById("mee
   if(NET.on&&(myTurn()||window._lpMeetReply)){netSend({t:"meetact",k:kind});window._lpMeetReply=false;}beep(660,.05,"triangle",.04);} // Partner sieht dieselbe Geste (auch die Erwiderung)
 function updEmotes(dt){ /* Limb-sicher: Gruppen-Bewegung fuer ALLE Figuren, Arm-Posen nur wenn Limbs da (Toon) */
   for(var i=0;i<pawns.length;i++){var pw=pawns[i],e=pw.userData.emote;if(!e)continue;
-    e.t+=dt;var L=pw.userData.limbs,baseY=pawnStand(i);
+    e.t+=dt;var L=pw.userData.limbs,baseY=pawnStand(i),E=(L&&L.le)?L:null;
+    var elb=function(a,b,z){if(E){E.le.rotation.x=a;E.re.rotation.x=b===undefined?a:b;E.le.rotation.z=0;E.re.rotation.z=z||0;}}; // Ellbogen der eigenen Figuren
     if(e.k==="jubel"){ // Arme hoch + Hüpfer
+      elb(-0.35);
       if(L){L.la.rotation.x=-2.6;L.ra.rotation.x=-2.6;
         L.la.rotation.z=0.3+Math.sin(e.t*14)*0.25;L.ra.rotation.z=-0.3-Math.sin(e.t*14)*0.25;}
       pw.position.y=baseY+(Math.abs(Math.sin(e.t*7))*0.5);
       if(e.t>1.3){pw.position.y=baseY+(0);if(L){L.la.rotation.z=0;L.ra.rotation.z=0;}pw.userData.emote=null;}}
     else if(e.k==="trauer"){ // hängen lassen
-      if(L){L.la.rotation.x=0.35;L.ra.rotation.x=0.35;}
+      if(L){L.la.rotation.x=0.35;L.ra.rotation.x=0.35;}elb(-0.08);
       pw.rotation.x=Math.min(0.28,e.t*0.6);
       if(e.t>1.4){pw.rotation.x=0;pw.userData.emote=null;}}
     else if(e.k==="wurf"){ // Wurf-Geste: Arm holt aus und schleudert
       if(L){var ph2=Math.min(1,e.t/0.7);
-        L.ra.rotation.x=ph2<0.5?(-0.5-ph2*3.4):(-2.2+(ph2-0.5)*5.2);}
+        L.ra.rotation.x=ph2<0.5?(-0.5-ph2*3.4):(-2.2+(ph2-0.5)*5.2);elb(-0.2,ph2<0.5?-1.5:-0.15);}
       if(e.t>0.9){if(L)L.ra.rotation.x=0;pw.userData.emote=null;}}
     else if(e.k==="wink"){ // rechter Arm winkt (Anime: freundliches Wiegen)
-      if(L){L.ra.rotation.x=-2.8;L.ra.rotation.z=-0.2+Math.sin(e.t*11)*0.5;}
+      if(E){L.ra.rotation.x=-2.3;L.ra.rotation.z=-0.45+Math.sin(e.t*11)*0.1;elb(-0.18,-0.7,Math.sin(e.t*11)*0.6);} // Unterarm winkt aus dem Ellbogen
+      else if(L){L.ra.rotation.x=-2.8;L.ra.rotation.z=-0.2+Math.sin(e.t*11)*0.5;}
       else pw.rotation.z=Math.sin(e.t*9)*0.12;
       if(e.t>1.1){if(L)L.ra.rotation.z=0;else pw.rotation.z=0;pw.userData.emote=null;}}
     else if(e.k==="highfive"){ // 🤝 rechter Arm hoch nach vorn + kleiner Sprung
-      if(L){L.ra.rotation.x=-2.9;L.ra.rotation.z=-0.35;}
+      if(L){L.ra.rotation.x=-2.9;L.ra.rotation.z=-0.35;}elb(-0.18,-0.3);
       pw.position.y=baseY+(e.t<0.9?Math.abs(Math.sin(e.t*7))*0.42:0);
       if(e.t>1.2){pw.position.y=baseY+(0);if(L){L.ra.rotation.x=0;L.ra.rotation.z=0;}pw.userData.emote=null;}}
     else if(e.k==="umarmung"){ // 🫂 Arme nach vorn/innen + zueinander lehnen (Kuscheln)
-      if(L){L.la.rotation.x=-1.25;L.ra.rotation.x=-1.25;L.la.rotation.z=0.55;L.ra.rotation.z=-0.55;}
+      if(L){L.la.rotation.x=-1.25;L.ra.rotation.x=-1.25;L.la.rotation.z=0.55;L.ra.rotation.z=-0.55;}elb(-1.0);
       pw.rotation.x=Math.sin(Math.min(Math.PI,e.t*1.7))*0.3;pw.position.y=baseY+(Math.abs(Math.sin(e.t*3.5))*0.1);
       if(e.t>2.0){pw.rotation.x=0;pw.position.y=baseY+(0);if(L){L.la.rotation.x=0;L.ra.rotation.x=0;L.la.rotation.z=0;L.ra.rotation.z=0;}pw.userData.emote=null;}}
     else if(e.k==="kuss"){ // 😘 kurz vorlehnen (Küsschen)
       pw.rotation.x=Math.sin(Math.min(Math.PI,e.t*2.4))*0.32;
-      if(L){L.la.rotation.x=-0.55;L.ra.rotation.x=-0.55;}
+      if(L){L.la.rotation.x=-0.55;L.ra.rotation.x=-0.55;}elb(-0.7);
       if(e.t>1.5){pw.rotation.x=0;if(L){L.la.rotation.x=0;L.ra.rotation.x=0;}pw.userData.emote=null;}}
     else if(e.k==="tanz"){ // 💃 wiegen + Arme raus
-      if(L){L.la.rotation.x=-1.7;L.ra.rotation.x=-1.7;L.la.rotation.z=0.45;L.ra.rotation.z=-0.45;}
+      if(L){L.la.rotation.x=-1.7;L.ra.rotation.x=-1.7;L.la.rotation.z=0.45;L.ra.rotation.z=-0.45;}elb(-0.8+Math.sin(e.t*8)*0.4,-0.8-Math.sin(e.t*8)*0.4);
       pw.rotation.z=Math.sin(e.t*8)*0.24;pw.position.y=baseY+(Math.abs(Math.sin(e.t*6))*0.2);
       if(e.t>2.3){pw.rotation.z=0;pw.position.y=baseY+(0);if(L){L.la.rotation.x=0;L.ra.rotation.x=0;L.la.rotation.z=0;L.ra.rotation.z=0;}pw.userData.emote=null;}}
     else if(e.k==="brautwalzer"){ // 💒 Hochzeitstanz: langsame Drehung + Wiegen + Herzchen-Spur
       pw.rotation.y+=dt*2.4;pw.rotation.z=Math.sin(e.t*4)*0.14;pw.position.y=baseY+(Math.abs(Math.sin(e.t*3))*0.16);
-      if(L){L.la.rotation.x=-1.4;L.ra.rotation.x=-1.4;}
+      if(L){L.la.rotation.x=-1.4;L.ra.rotation.x=-1.4;}elb(-0.9);
       if((e.hb|0)!==((e.t*2)|0)){e.hb=(e.t*2)|0;hearts(pw.position.x,pw.position.z);}
       if(e.t>3.6){pw.rotation.z=0;pw.position.y=baseY+(0);if(L){L.la.rotation.x=0;L.ra.rotation.x=0;}pw.userData.emote=null;}}}}
 function animLife(pw,dt,moving){ // Blinzeln + Kopf immer, unabhängig vom Emote
@@ -1417,14 +1400,60 @@ function meshyAnimOnce(pw,name){ /* Clip einmal spielen (z.B. attack als Jubel),
     if(pw.userData.gcur===a)meshyAnim(pw,"idle");};
   mx.addEventListener("finished",onF);
   return true;}
-function animWalk(pw,moving,dt){
+// 🚶 Menschlicher Bewegungsablauf der eigenen Figuren (rein optisch, kein Spielzustand):
+// Laufschritt mit Knie- und Ellbogenbeugung, Schultern drehen gegen die Hüfte, leichte Vorlage, Auf und Ab;
+// im Stand Atmen, Gewichtsverlagerung und locker angewinkelte Arme. dist = zurückgelegter Weg dieses Bildes.
+function lpTurnTo(a,b,k){var d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*k;}
+function animHuman(pw,moving,dt,dist,emoting){
+  var u=pw.userData,L=u.limbs,up=u.upper,h=u.headGroup,sc=pw.scale.y;
+  if(u.lifeSeed===undefined)u.lifeSeed=Math.random()*6.283;
+  u.lifeT=(u.lifeT||0)+dt;
+  var g=u.gait||0;g+=((moving?1:0)-g)*Math.min(1,dt*(moving?10:7));if(g<1e-6)g=0;u.gait=g;
+  if(moving){
+    // Tempo bestimmt Schrittlänge und Einsatz: langsames Mitgehen bis Sprint. Schrittfolge bleibt in menschlichem Bereich.
+    var speed=dt>0&&dist>0?dist/dt:5*sc,rT=Math.max(0.3,Math.min(1,speed/(6*sc)));
+    u.run=(u.run===undefined?rT:u.run+(rT-u.run)*Math.min(1,dt*6));
+    var adv=dist>0?dist*6.283/((1.6+2.6*u.run)*sc):dt*10;
+    u.walk+=dt>0?Math.max(1.5*6.283*dt,Math.min(2.7*6.283*dt,adv)):adv;u.idleT=0;
+  }else u.idleT=(u.idleT||0)+dt;
+  var r=u.run===undefined?0.6:u.run,w=u.walk,s=Math.sin(w),c=Math.cos(w),t=u.lifeT,br=Math.sin(t*1.7+u.lifeSeed);
+  var A=0.4+0.34*r,bias=0.06+0.14*r,kMin=0.14,kAmp=0.65+0.8*r;
+  function leg(ph){var si=Math.sin(ph),hip=-A*si-bias,kn=kMin+kAmp*Math.pow(Math.max(0,Math.cos(ph-0.45)),1.4);
+    var pitch=-0.3*si+0.28*Math.max(0,-si); // Fuss: vorn setzt die Ferse auf, hinten drücken die Zehen ab
+    return [g*hip,g*kn,g*Math.max(-0.5,Math.min(0.65,pitch-(hip+kn)))];}
+  function sole(P,y0,z0){var y=y0*Math.cos(P[2])-z0*Math.sin(P[2])-0.25,z=y0*Math.sin(P[2])+z0*Math.cos(P[2]);
+    var y2=y*Math.cos(P[1])-z*Math.sin(P[1])-0.19,z2=y*Math.sin(P[1])+z*Math.cos(P[1]);return y2*Math.cos(P[0])-z2*Math.sin(P[0]);}
+  var PL=leg(w),PR=leg(w+Math.PI);
+  L.ll.rotation.x=PL[0];L.lk.rotation.x=PL[1];if(L.lf)L.lf.rotation.x=PL[2];
+  L.rl.rotation.x=PR[0];L.rk.rotation.x=PR[1];if(L.rf)L.rf.rotation.x=PR[2];
+  // Körperhöhe aus der Beinstellung: der tiefste Sohlenpunkt steht auf dem Boden; beim Abdruck kurze Flugphase.
+  var low=Math.min(sole(PL,-0.1,-0.152),sole(PL,-0.1,0.292),sole(PR,-0.1,-0.152),sole(PR,-0.1,0.292));
+  u.bob=(Math.max(-0.54-low,-0.03*g)+g*0.035*r*s*s)*sc;
+  var ir=Math.max(0,Math.min(1,(u.idleT-0.4)/1.2)),idle=(1-g)*ir*ir*(3-2*ir); // Stand-Bewegung setzt weich ein
+  var sway=Math.sin(t*0.5+u.lifeSeed);
+  up.rotation.x=g*(0.05+0.15*r);
+  up.rotation.y=g*(-(0.1+0.1*r)*s)+idle*0.05*Math.sin(t*0.31+u.lifeSeed*2);
+  up.rotation.z=g*0.035*c+idle*0.035*sway;
+  up.scale.set(1+idle*0.008*br,1+idle*0.014*br,1+idle*0.012*br);
+  if(h){if(g>0.02)h.rotation.y=lpTurnTo(h.rotation.y,-up.rotation.y*0.8,g);h.rotation.z=-up.rotation.z*0.6+idle*0.02*Math.sin(t*0.37+u.lifeSeed);}
+  if(emoting)return;
+  var B=0.4+0.4*r,eb=0.5+0.85*r;
+  L.la.rotation.x=g*(B*s+0.1*r);L.ra.rotation.x=g*(-B*s+0.1*r);
+  L.la.rotation.z=(1-g)*(0.07+0.02*br)+g*0.12;L.ra.rotation.z=-L.la.rotation.z;
+  L.le.rotation.x=-(g*(eb-0.28*s)+(1-g)*(0.16+0.03*br));L.re.rotation.x=-(g*(eb+0.28*s)+(1-g)*(0.16-0.03*br));
+  L.le.rotation.z=0;L.re.rotation.z=0;
+}
+function animWalk(pw,moving,dt,dist){
   if(pw.userData.gmix)pw.userData.gmix.update(dt); // 🎌 Meshy-GLB-Animation
   if(pw.userData.gacts&&!pw.userData.emoteOnce)meshyAnim(pw,moving?"run":"idle"); /* rennen beim Ziehen, sonst idle */
   animLife(pw,dt,moving);
-  if(pw.userData.emote)return; // Emote hat Vorrang
-  var L=pw.userData.limbs;if(!L)return;
+  var L=pw.userData.limbs,human=!!(L&&L.lk&&pw.userData.upper);
+  if(pw.userData.emote){if(human)animHuman(pw,false,dt,0,true);return;} // Emote hat Vorrang: Beine/Oberkörper kommen zur Ruhe, Arme gehören dem Emote
+  if(!L)return;
   if(pw.userData.driving){ // 🚗 Fahr-Pose: Hände ans Lenkrad, Beine bleiben ruhig (versteckt)
-    L.la.rotation.x=-1.05;L.ra.rotation.x=-1.05;L.la.rotation.z=0.14;L.ra.rotation.z=-0.14;return;}
+    L.la.rotation.x=-1.05;L.ra.rotation.x=-1.05;L.la.rotation.z=0.14;L.ra.rotation.z=-0.14;
+    if(human){L.le.rotation.x=-0.55;L.re.rotation.x=-0.55;var upd=pw.userData.upper;upd.rotation.set(0,0,0);upd.scale.set(1,1,1);pw.userData.bob=0;}return;}
+  if(human){animHuman(pw,moving,dt,dist,false);return;}
   if(moving){pw.userData.walk+=dt*11;var sw=Math.sin(pw.userData.walk)*0.75;
     L.ll.rotation.x=sw;L.rl.rotation.x=-sw;L.la.rotation.x=-sw*0.8;L.ra.rotation.x=sw*0.8;}
   else{["ll","rl","la","ra"].forEach(function(k){L[k].rotation.x*=Math.max(0,1-dt*8);});
@@ -1603,15 +1632,19 @@ function updFam(dt){
   for(var i=0;i<pawns.length;i++){var pw=pawns[i];if(!pw||!pw.followers)continue;
     for(var j=0;j<pw.followers.length;j++){var f=pw.followers[j];
       var a=2.6+j*0.85,tx=pw.position.x+Math.cos(a)*(1.1+j*0.55),tz=pw.position.z+Math.sin(a)*(1.1+j*0.55);
+      var fx0=f.position.x,fz0=f.position.z;
       f.position.x+=(tx-f.position.x)*Math.min(1,dt*4.5);
       f.position.z+=(tz-f.position.z)*Math.min(1,dt*4.5);
-      var d=Math.hypot(tx-f.position.x,tz-f.position.z);
-      var bounce=d>0.3?Math.abs(Math.sin(performance.now()*0.012+j))*(f.userData.dog?0.22:0.35)
+      var d=Math.hypot(tx-f.position.x,tz-f.position.z),fStep=Math.hypot(f.position.x-fx0,f.position.z-fz0);
+      var bounce=f.userData.person?0:d>0.3?Math.abs(Math.sin(performance.now()*0.012+j))*(f.userData.dog?0.22:0.35)
         :(f.userData.dog?Math.max(0,Math.sin(performance.now()*0.006+j))*0.11:0); // 🐕 wartet -> fröhliches Wippen
       f.position.y=fieldSurfaceAt(f.position.x,f.position.z)+bounce;
       if(f.userData.tail){f.userData.tail.rotation.y=Math.sin(performance.now()*0.014)*0.7; // Schwanzwedeln (immer!)
         if(d>0.3)f.rotation.y=Math.atan2(tx-f.position.x,tz-f.position.z);else f.rotation.y+=dt*0.4;}
-      else{f.rotation.y+=dt;if(f.userData.person){var person=f.userData.person;animWalk(person,d>0.3,dt);person.position.y=.12*person.scale.y;}}}}}
+      else if(f.userData.person){var person=f.userData.person,fMove=d>0.3; // 🚶 Partner/Kind laufen mit und schauen in Laufrichtung, im Stand wie die Hauptfigur
+        f.rotation.y=lpTurnTo(f.rotation.y,fMove?Math.atan2(tx-f.position.x,tz-f.position.z):pw.rotation.y,Math.min(1,dt*(fMove?9:2.4)));
+        animWalk(person,fMove,dt,fStep/Math.max(0.01,f.scale.y));person.position.y=.12*person.scale.y+(person.userData.bob||0);}
+      else f.rotation.y+=dt;}}}
 // Aktiv-Marker: bobbing Pfeil über der Figur, die dran ist
 var turnArrow=(function(){var cv=document.createElement("canvas");cv.width=cv.height=128;var cx=cv.getContext("2d");
   cx.fillStyle="#fff";cx.beginPath();cx.moveTo(64,116);cx.lineTo(16,36);cx.lineTo(112,36);cx.closePath();cx.fill();
@@ -1914,33 +1947,36 @@ function updMove(dt){
   var to=fields[moveTo];
   var dist=Math.hypot(to.x-hopFrom.x,to.z-hopFrom.z),jump=dist>12; // ⏩ Zeitsprung: weit + hoch fliegen
   var drv=!!(pw.userData&&pw.userData.driving); // 🚗 Auto rollt geschmeidig statt zu hüpfen
+  var human=!!(pw.userData.characterArt&&pw.userData.upper)&&!drv&&!jump; // 🚶 eigene Figur läuft mit Schritten statt zu hüpfen
   hopT+=dt*(drv?2.5:2.1)*OPT.tempo*(jump?0.38:1);
   if(hopT>=1){
     p.tile=moveTo;moveQ--;hopT=0;moveTo=-1;
     hopFrom={x:fields[p.tile].x,z:fields[p.tile].z};
     if(drv)beep(120+Math.random()*30,.06,"sawtooth",.03); // Motor-Brummen
     else{beep(360+Math.random()*80,.04,"sine",.035); // weiches Tapsen
-      if(OPT.motion){pw.userData.squash=0.55;dustPuff(pw.position.x,pw.position.z);footprint(pw.position.x,pw.position.z);}} // Lande-Squash + Staub-Puff + Fussspur pro Feld
+      if(OPT.motion){if(!human){pw.userData.squash=0.55;dustPuff(pw.position.x,pw.position.z);}footprint(pw.position.x,pw.position.z);}} // Lande-Squash + Staub-Puff (nur Hüpfer) + Fussspur pro Feld
     if(p.tile===NFIELDS-1){moveQ=0;}
-    if(moveQ<=0){G.phase="landed";pw.userData.stretch=0;pw.userData.squash=1;beep(240,.05,"sine",.04);onLand();return;}
+    if(moveQ<=0){G.phase="landed";pw.userData.stretch=0;pw.userData.squash=human?0.1:1;beep(240,.05,"sine",.04);onLand();return;}
     moveTo=calcNext();if(moveTo<0||G.phase!=="moving")return; // Gabel: Wahl-Karte ist offen
-    to=fields[moveTo];dist=Math.hypot(to.x-hopFrom.x,to.z-hopFrom.z);jump=dist>12;
+    to=fields[moveTo];dist=Math.hypot(to.x-hopFrom.x,to.z-hopFrom.z);jump=dist>12;human=human&&!jump;
   }
   var k=hopT,x=hopFrom.x+(to.x-hopFrom.x)*k,z=hopFrom.z+(to.z-hopFrom.z)*k;
   var px=pw.position.x,pz=pw.position.z;
   var runFlat=(pw.userData.gacts&&!jump)?0.25:1; /* 🎬 Anime-Figur rennt bodennah — Run-Clip statt Hopser */
   var y=(drv&&!jump)?0.02+Math.sin(performance.now()*0.02)*0.02 // leichtes Wippen beim Fahren
+        :human?(pw.userData.bob||0) // Schritt-Auf-und-Ab aus dem Gang
         :Math.sin(k*Math.PI)*(OPT.motion?(jump?4.2:0.55*runFlat):0.2*runFlat); // Hüpf-Parabel (Zeitsprung: hoher Bogen)
   var base=fieldSurface(p.tile)*(1-k)+fieldSurface(moveTo)*k+pawnClearance(pw);
   pw.position.set(x,base+y,z);
-  pw.userData.stretch=(!drv&&OPT.motion)?Math.sin(k*Math.PI)*0.9*(pw.userData.gacts&&!jump?0.2:1):0; // Stretch im Flug (Anime: kaum)
+  pw.userData.stretch=(!drv&&OPT.motion&&!human)?Math.sin(k*Math.PI)*0.9*(pw.userData.gacts&&!jump?0.2:1):0; // Stretch im Flug (Anime: kaum)
   var o=pawnOffset(G.turn);pw.position.x+=o.x;pw.position.z+=o.z;
-  pw.rotation.y=Math.atan2(to.x-hopFrom.x,to.z-hopFrom.z); // in Laufrichtung schauen
+  var yawT=Math.atan2(to.x-hopFrom.x,to.z-hopFrom.z);pw.rotation.y=human?lpTurnTo(pw.rotation.y,yawT,Math.min(1,dt*10)):yawT; // in Laufrichtung schauen (Mensch dreht weich)
+  var stepD=Math.hypot(pw.position.x-px,pw.position.z-pz);
   if(drv&&pw.userData.wheels){ // Räder drehen ∝ zurückgelegter Distanz
     var dd=Math.hypot(pw.position.x-px,pw.position.z-pz);
     for(var wi=0;wi<pw.userData.wheels.length;wi++)pw.userData.wheels[wi].rotation.x+=dd/0.33;
     if(pw.userData.car)pw.userData.car.rotation.z=Math.sin(performance.now()*0.012)*0.02;}
-  animWalk(pw,true,dt);
+  animWalk(pw,true,dt,stepD);
 }
 function pawnOffset(i){var a=i/4*Math.PI*2;return {x:Math.cos(a)*0.55,y:0,z:Math.sin(a)*0.55};}
 function fieldSurface(tile){var f=fields[tile];return f&&f.disc?f.disc.position.y+.13:0;}
@@ -1971,7 +2007,7 @@ function onLand(){
   // 🎯 Landungs-Impact: Ring-Welle in Feld-Farbe + Feld-Icon hüpft + satter Squash + „plopp"
   var fcol=(f.disc&&f.disc.material)?f.disc.material.color.getHex():0xffffff;
   landRing(f.x,f.z,fcol,f.type==="m");hopFieldIcon(p.tile);
-  if(OPT.motion){var pw0=pawns[G.turn];if(pw0)pw0.userData.squash=0.75;}
+  if(OPT.motion){var pw0=pawns[G.turn];if(pw0&&!pw0.userData.upper)pw0.userData.squash=0.75;}
   beep(300,.09,"sine",.05);setTimeout(function(){beep(180,.07,"sine",.04);},40); // weicher „plopp"
   // 😮 Near-Miss-Drama: 1 Feld neben einem Meilenstein gelandet? kurzes „Fast!"-Feedback
   if(f.type!=="m"){var nb=fields[p.tile+1],pb=fields[p.tile-1];
@@ -2631,7 +2667,10 @@ function loop(now){
     // Felder pulsieren leicht; aktives Feld stärker
     for(var i=0;i<pawns.length;i++){if(G.phase!=="moving"||i!==G.turn){
       animWalk(pawns[i],false,dt);
-      if(!G.players[i].dead&&!pawns[i].userData.emote){pawns[i].position.y=pawnStand(i);pawns[i].rotation.y+=dt*(i===G.turn?0.6:0.15);}}}
+      if(!G.players[i].dead&&!pawns[i].userData.emote){pawns[i].position.y=pawnStand(i);
+        if(pawns[i].userData.upper){var pwS=pawns[i],yS=Math.atan2(camera.position.x-pwS.position.x,camera.position.z-pwS.position.z)+(i===G.turn?0:Math.sin(G.t*0.23+i*2.1)*0.5);
+          pwS.rotation.y=lpTurnTo(pwS.rotation.y,yS,Math.min(1,dt*2.4));} // 🚶 Mensch wendet sich ruhig dem Spieler zu statt sich zu drehen
+        else pawns[i].rotation.y+=dt*(i===G.turn?0.6:0.15);}}}
   }
   if(!running)updConfs(dt); // Finale-Konfetti auch nach Spielende animieren
   updateCamera(dt);
@@ -2644,7 +2683,7 @@ requestAnimationFrame(loop);
 var _pv=null;
 // Vorschau-Auflösung: CSS ist 110×124. Wir rendern DPR-bewusst + 2× übersampelt (scharf statt pixelig,
 // auch auf Retina/DPR-3-Handys). Buffer = CSS × min(dpr,2) × 2. Nur bei Klick gerendert -> günstig.
-var PV_CSS_W=110,PV_CSS_H=124,PV_SS=Math.min(window.devicePixelRatio||1,2)*2;
+var PV_CSS_W=110,PV_CSS_H=124,PV_SS=Math.min(window.devicePixelRatio||1,2)*2.5;
 var PV_W=Math.round(PV_CSS_W*PV_SS),PV_H=Math.round(PV_CSS_H*PV_SS);
 // ===================== Start =====================
 var selN=1; /* 🌐 Online-Koop = jeder wählt nur SEINEN 1 Charakter (User); mehr Spieler per Zahl-Auswahl bleibt möglich */
@@ -2657,11 +2696,6 @@ var selN=1; /* 🌐 Online-Koop = jeder wählt nur SEINEN 1 Charakter (User); me
   renderStartStats();
   if(loadGame())document.getElementById("contBtn").classList.remove("hide");
 })();
-function renderNames(){var nr=document.getElementById("nameRow");nr.innerHTML="";
-  for(var i=0;i<selN;i++){var inp=document.createElement("input");inp.type="text";inp.maxLength=12;inp.placeholder=PNAMES[i];inp.id="pn"+i;
-    inp.style.cssText="width:110px;padding:9px 10px;border-radius:14px;border:3px solid #"+("00000"+PCOLORS[i].toString(16)).slice(-6)+";background:#fffdf6;color:#2a3040;font-weight:800;text-align:center;font-size:16px"; // Schwarm-4: 16px wie #netName/#netCode — unter 16px zoomt iOS beim Fokus rein (und user-scalable=no lässt nicht mehr rauszoomen)
-    nr.appendChild(inp);}
-  renderCharUI();}
 // ===================== Charakter-Picker (Startscreen): 👩/👨 + 4 Styles + 3 Hauttöne =====================
 // Skinned-GLBs haben winzige Bindepose-Grenzen; nur die tatsächlich posierten Vertices einrahmen.
 // Ausschließlich beim Vorschauwechsel, keine Normalisierung oder Änderung der Spielfigur.
@@ -2675,7 +2709,10 @@ function pawnPreviewBounds(p){
 }
 function charPreview(cv,cfg,col){ // Mini-3D-Vorschau: über den HAUPT-Renderer in ein RenderTarget (mobil-robust, kein 2. WebGL-Kontext, kein drawImage)
   try{
-    cv.__gen=(cv.__gen||0)+1;var myGen=cv.__gen; // 🏷️ Generation: veraltete (langsamer ladende) Vorschauen dürfen nicht mehr zeichnen
+    // Drehwinkel je Canvas (cv.__rot). Gleicher Look -> dieselbe Figur wird nur gedreht, nicht neu gebaut.
+    var rot=(cv.__rot==null)?0.45:cv.__rot,pKey=JSON.stringify(cfg)+"|"+col,reuse=(cv.__pk===pKey&&cv.__p);
+    if(!reuse){cv.__gen=(cv.__gen||0)+1;cv.__pk=pKey;cv.__p=null;}
+    var myGen=cv.__gen; // 🏷️ Generation: veraltete (langsamer ladende) Vorschauen dürfen nicht mehr zeichnen
     if(!_pv){_pv={};
       _pv.rt=new THREE.WebGLRenderTarget(PV_W,PV_H,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
       _pv.rt.texture.encoding=renderer.outputEncoding;
@@ -2704,84 +2741,183 @@ function charPreview(cv,cfg,col){ // Mini-3D-Vorschau: über den HAUPT-Renderer 
       ctx.putImageData(img,0,0);
     }catch(e){}};
     var p;
+    if(reuse){p=cv.__p;p.rotation.y=rot;draw();return;}
     if(cfg&&cfg.meshy){ // Anime-Figur: SOFORT Toon als Platzhalter zeigen (nie leere Box), GLB ersetzt ihn beim Fertigladen
       var tc={};for(var tk in cfg)tc[tk]=cfg[tk];delete tc.meshy;
-      p=mkPawnMesh(col,tc,null);p.rotation.y=0.45;draw();
+      p=mkPawnMesh(col,tc,null);p.rotation.y=rot;cv.__p=p;draw();
       (function(){try{var c2d=cv.getContext("2d");c2d.font="bold "+(14*(PV_W/110))+"px sans-serif";c2d.textAlign="center";
         c2d.fillStyle="rgba(40,60,90,.75)";c2d.fillText("⏳ lädt …",PV_W/2,PV_H*0.13);}catch(e){}})();
       var mp=mkPawnMesh(col,cfg,function(){
         if(cv.__gen!==myGen){diag("🗑️ Vorschau verworfen (neu gerendert): "+(cfg.meshy||"?"));return;}
         diag("🖼️ Vorschau-Swap ok: "+(cfg.meshy||"?"));
-        p=mp;mp.rotation.y=0.45;draw();});
+        p=mp;cv.__p=mp;mp.rotation.y=(cv.__rot==null)?0.45:cv.__rot;draw();});
     }else{
-      p=mkPawnMesh(col,cfg,null);p.rotation.y=0.45;draw();
+      p=mkPawnMesh(col,cfg,null);p.rotation.y=rot;cv.__p=p;draw();
     }
   }catch(e){}}
-function renderCharUI(){
-  var cr=document.getElementById("charRow");if(!cr)return;cr.innerHTML="";
-  for(var i=0;i<selN;i++)(function(i){
-    var cfg=loadChar(i),hex="#"+("00000"+PCOLORS[i].toString(16)).slice(-6);
-    if(cfg.hair==null)cfg.hair=-1;if(cfg.pants==null)cfg.pants=i%PANTS.length; // neue Felder defensiv nachrüsten
-    var card=document.createElement("div");card.className="charCard";card.style.border="3px solid "+hex;
-    var cv=document.createElement("canvas");cv.width=PV_W;cv.height=PV_H;cv.style.cssText="width:110px;height:124px";
-    card.appendChild(cv);
-    var gf,gm,sl,hl,pl,cl,ml,hsB,ofB,tpB,dots=[];
-    function upd(){saveChar(i,cfg);charPreview(cv,cfg,PCOLORS[i]);
-      if(hsB)hsB.style.display=(cfg.g==="f")?"":"none";
-      if(ofB){ofB.style.display=(cfg.g==="f")?"":"none";ofB.textContent=["👗","👰","👖"][cfg.outfit||0];}
-      if(tpB)tpB.textContent=TOPS[cfg.top||0].split(" ")[0];
-      gf.className=cfg.g==="f"?"on":"";gm.className=cfg.g==="m"?"on":"";
-      sl.textContent=CHAR_STYLES[cfg.style].i+" "+CHAR_STYLES[cfg.style].n;
-      if(hl)hl.textContent=(cfg.hair<0)?"💇 Auto":"💇 Haar "+(cfg.hair+1);
-      if(hl)hl.style.background=(cfg.hair<0)?"":"#"+("00000"+HAIRS[cfg.hair].toString(16)).slice(-6);
-      if(hl)hl.style.color=(cfg.hair<0)?"":"#fff";
-      if(pl){pl.textContent="👖";pl.style.background="#"+("00000"+PANTS[cfg.pants].toString(16)).slice(-6);}
-      if(cl){cl.textContent="👕";cl.style.background=(cfg.cloth==null||cfg.cloth<0)?"":"#"+("00000"+CLOTHES[cfg.cloth].toString(16)).slice(-6);cl.style.color=(cfg.cloth>=0)?"#fff":"";}
-      if(cp&&cp.refresh)cp.refresh();
-      for(var d2=0;d2<dots.length;d2++)dots[d2].className="skin"+(cfg.skin===d2?" on":"");
-      if(ml)ml.textContent=cfg.meshy?(MESHY_CHARS[meshyIdx(cfg.meshy)].n):"🧍 Toon (anpassbar)";}
-    var r1=document.createElement("div");r1.className="crow"; // 👩 / 👨
-    gf=document.createElement("button");gf.textContent="👩";gf.title="Frau";gf.onclick=function(){cfg.g="f";upd();beep(620,.05,"triangle",.03);};
-    gm=document.createElement("button");gm.textContent="👨";gm.title="Mann";gm.onclick=function(){cfg.g="m";upd();beep(560,.05,"triangle",.03);};
-    r1.appendChild(gf);r1.appendChild(gm);card.appendChild(r1);
-    var r2=document.createElement("div");r2.className="crow"; // ◀ Style ▶ (Accessoire)
-    var bl=document.createElement("button");bl.textContent="◀";bl.title="Accessoire";bl.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.style=nextStyle(cfg.style,-1);upd();beep(500,.04,"triangle",.03);};
-    sl=document.createElement("div");sl.className="lbl";
-    var br=document.createElement("button");br.textContent="▶";br.title="Accessoire";br.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.style=nextStyle(cfg.style,1);upd();beep(520,.04,"triangle",.03);};
-    r2.appendChild(bl);r2.appendChild(sl);r2.appendChild(br);card.appendChild(r2);
-    var r2b=document.createElement("div");r2b.className="crow"; // ◀ Haarfarbe ▶ (Auto + HAIRS)
-    var hbl=document.createElement("button");hbl.textContent="◀";hbl.title="Haarfarbe";hbl.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.hair=nextHair(cfg.hair,-1);upd();beep(500,.04,"triangle",.03);};
-    hl=document.createElement("div");hl.className="lbl";hl.style.borderRadius="8px";hl.style.padding="0 4px";
-    var hbr=document.createElement("button");hbr.textContent="▶";hbr.title="Haarfarbe";hbr.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.hair=nextHair(cfg.hair,1);upd();beep(520,.04,"triangle",.03);};
-    r2b.appendChild(hbl);r2b.appendChild(hl);r2b.appendChild(hbr);card.appendChild(r2b);
-    var rMe=document.createElement("div");rMe.className="crow"; // 🎌 Meshy-Anime-Figur
-    var mel=document.createElement("button");mel.textContent="◀";mel.title="3D-Figur";mel.onclick=function(){cfg.meshy=nextMeshy(cfg.meshy,-1);upd();};
-    ml=document.createElement("div");ml.className="lbl";
-    var mer=document.createElement("button");mer.textContent="▶";mer.title="3D-Figur";mer.onclick=function(){cfg.meshy=nextMeshy(cfg.meshy,1);upd();};
-    rMe.appendChild(mel);rMe.appendChild(ml);rMe.appendChild(mer);card.appendChild(rMe);
-    var advT=document.createElement("button");advT.textContent="✨ Feinschliff (Haut, Kleidung …)"; // 👕 Toon-Details einklappen — Figur bleibt sichtbar
-    advT.style.cssText="border:1px dashed #cbb8e8;background:#fffdf6;color:#7a5aa0;border-radius:14px;padding:4px 10px;font-size:.72rem;font-weight:800;cursor:pointer;margin:2px auto 0";
-    var adv=document.createElement("div");adv.style.display="none";adv.style.width="100%";
-    advT.onclick=function(){adv.style.display=(adv.style.display==="none")?"":"none";beep(560,.04,"triangle",.03);};
-    card.appendChild(advT);card.appendChild(adv);
-    var r3=document.createElement("div");r3.className="crow wrap"; // Hautton-Punkte + Hosenfarbe (wrap: 10 Knoepfe brauchen 2 Zeilen)
-    for(var d=0;d<SKINTONES.length;d++)(function(d){var b=document.createElement("button");b.className="skin";
-      b.style.background="#"+("00000"+SKINTONES[d].toString(16)).slice(-6);b.title="Hautton "+(d+1);
-      b.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.skin=d;upd();beep(540,.04,"triangle",.03);};dots.push(b);r3.appendChild(b);})(d);
-    pl=document.createElement("button");pl.className="skin";pl.title="Hosen-/Rockfarbe wechseln";pl.style.width="auto";pl.style.padding="0 6px";
-    pl.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.pants=(cfg.pants+1)%PANTS.length;upd();beep(560,.04,"triangle",.03);};r3.appendChild(pl);
-    cl=document.createElement("button");cl.className="skin";cl.title="👕 Kleiderfarbe wählen";cl.style.width="auto";cl.style.padding="0 6px";
-    cl.onclick=function(){cp.style.display=(cp.style.display==="none")?"flex":"none";beep(560,.04,"triangle",.03);};r3.appendChild(cl);
-    hsB=document.createElement("button");hsB.className="skin";hsB.title="💇 Frisur wechseln";hsB.style.width="auto";hsB.style.padding="0 6px";hsB.textContent="💇";
-    hsB.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.hstyle=((cfg.hstyle|0)+1)%5;upd();beep(600,.04,"triangle",.03);};r3.appendChild(hsB);
-    ofB=document.createElement("button");ofB.className="skin";ofB.title="👗 Rock / Kleid / Hose";ofB.style.width="auto";ofB.style.padding="0 6px";
-    ofB.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.outfit=((cfg.outfit|0)+1)%3;upd();beep(620,.04,"triangle",.03);};r3.appendChild(ofB);
-    tpB=document.createElement("button");tpB.className="skin";tpB.title="🧥 Kleidungs-Stil (Weste/Jacke/Streifen/Latzhose/Schal/Hoodie/Punkte)";tpB.style.width="auto";tpB.style.padding="0 6px";
-    tpB.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.top=((cfg.top|0)+1)%TOPS.length;upd();beep(640,.04,"triangle",.03);};r3.appendChild(tpB);
-    adv.appendChild(r3);
-    var cp=mkClothPicker(cfg,upd,hex);adv.appendChild(cp); // 🎨 Kleiderfarben-Raster (auf/zu per 👕)
-    cr.appendChild(card);upd();
-  })(i);}
+// ===================== 🎨 Figuren-Studio (Startscreen + Online-Lobby) =====================
+// Eine Karte je Spieler (Porträt, Name, Kurzbeschreibung) und ein Dialog mit grosser Vorschau.
+// Jede Option ist beschriftet und direkt wählbar; nichts wird mehr blind durchgeklickt.
+var SKIN_NAMES=["Hell","Mittel","Braun","Sehr hell","Dunkelbraun"];
+var HAIR_NAMES=["Dunkelbraun","Braun","Blond","Schwarz","Rot","Weissblond","Rosa","Blau","Grau","Violett"];
+var HSTYLES=["Zöpfe","Pferdeschwanz","Lang","Bob","Dutt"];
+var OUTFITS=[["👗","Rock"],["👰","Kleid"],["👖","Hose"]];
+function hx(n){return "#"+("00000"+n.toString(16)).slice(-6);}
+function charSummary(cfg){
+  if(cfg.meshy&&meshyIdx(cfg.meshy)>=0)return MESHY_CHARS[meshyIdx(cfg.meshy)].n;
+  var st=CHAR_STYLES[cfg.style|0];
+  return (cfg.g==="f"?"Frau":"Mann")+" · "+((cfg.style|0)===9?"ohne Extra":st.n);}
+function randomLook(cfg){ // nur freigeschaltete Looks; reine Oberfläche, der Look wird als Ganzes gesynct
+  function r(n){return Math.floor(Math.random()*n);}
+  var st=[],hr=[],i;
+  for(i=0;i<CHAR_STYLES.length;i++)if(!styleLocked(i))st.push(i);
+  for(i=0;i<HAIRS.length;i++)if(!hairLocked(i))hr.push(i);
+  cfg.meshy=null;cfg.g=r(2)?"f":"m";cfg.style=st[r(st.length)];cfg.skin=r(SKINTONES.length);cfg.hair=hr[r(hr.length)];
+  cfg.pants=r(PANTS.length);cfg.cloth=r(CLOTHES.length);cfg.hstyle=r(HSTYLES.length);cfg.outfit=r(OUTFITS.length);cfg.top=r(TOPS.length);}
+function csEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function csBtn(cls,txt,label){var b=csEl("button",cls,txt);b.type="button";if(label){b.title=label;b.setAttribute("aria-label",label);}return b;}
+function closeCharStudio(){if(window._csClose)window._csClose();}
+function openCharStudio(o){
+  closeCharStudio();
+  var cfg=o.cfg,col=o.col,regs=[],secs=[],curTab=0;
+  var ov=csEl("div");ov.id="charStudio";
+  var dlg=csEl("div","cs-dialog");dlg.setAttribute("role","dialog");dlg.setAttribute("aria-modal","true");
+  dlg.setAttribute("aria-label","Figur anpassen: "+o.title);dlg.style.setProperty("--pc",o.hex);
+  // ---- Bühne: grosse Vorschau, drehen, Zufall, Standard
+  var stage=csEl("div","cs-stage");
+  stage.appendChild(csEl("div","cs-title",o.title));
+  var cv=csEl("canvas","cs-canvas");cv.width=PV_W;cv.height=PV_H;cv.__rot=0.45;cv.setAttribute("role","img");
+  stage.appendChild(cv);
+  var sum=csEl("div","cs-sum");stage.appendChild(sum);
+  var tools=csEl("div","cs-tools");
+  var rl=csBtn("cs-tool","↺","Figur nach links drehen"),rr=csBtn("cs-tool","↻","Figur nach rechts drehen");
+  var rnd=csBtn("cs-tool cs-wide","🎲 Zufall"),rst=csBtn("cs-tool cs-wide","Standard","Auf die Standardfigur zurücksetzen");
+  tools.appendChild(rl);tools.appendChild(rr);tools.appendChild(rnd);tools.appendChild(rst);stage.appendChild(tools);
+  stage.appendChild(csEl("div","cs-hint","Tipp: Figur mit dem Finger oder der Maus drehen."));
+  // ---- Auswahl: Reiter, Optionen, Fertig
+  var main=csEl("div","cs-main"),tabsEl=csEl("div","cs-tabs"),panel=csEl("div","cs-panel"),foot=csEl("div","cs-foot");
+  tabsEl.setAttribute("role","tablist");panel.setAttribute("role","tabpanel");panel.tabIndex=-1;
+  var done=csBtn("cs-done","Fertig");foot.appendChild(done);
+  main.appendChild(tabsEl);main.appendChild(panel);main.appendChild(foot);
+  dlg.appendChild(stage);dlg.appendChild(main);ov.appendChild(dlg);
+  function own(){return !cfg.meshy;}
+  function toOwn(){cfg.meshy=null;}
+  function draw(){charPreview(cv,cfg,col);}
+  function refresh(){
+    for(var i=0;i<regs.length;i++){var on=!!regs[i].on();regs[i].el.classList.toggle("on",on);regs[i].el.setAttribute("aria-pressed",on?"true":"false");}
+    for(var j=0;j<secs.length;j++)secs[j].el.hidden=!secs[j].vis();
+    var s=charSummary(cfg);sum.textContent=s;cv.setAttribute("aria-label","Vorschau: "+s);draw();}
+  function changed(){o.onChange();refresh();}
+  function sec(title,vis){var s=csEl("div","cs-sec");if(title)s.appendChild(csEl("h3",null,title));
+    var g=csEl("div","cs-grid");s.appendChild(g);secs.push({el:s,vis:vis||function(){return true;}});panel.appendChild(s);return g;}
+  function note(txt,vis,withBtn){var s=csEl("div","cs-sec cs-note");s.appendChild(csEl("p",null,txt));
+    if(withBtn){var b=csBtn("cs-opt","🧍 Eigene Figur verwenden");b.onclick=function(){toOwn();changed();beep(560,.04,"triangle",.03);};s.appendChild(b);}
+    secs.push({el:s,vis:vis});panel.appendChild(s);}
+  function opt(grid,d){var b=csBtn("cs-opt"+(d.sw!=null?" cs-sw":""));
+    if(d.sw!=null){b.style.setProperty("--sw",d.sw);b.title=d.label;b.setAttribute("aria-label",d.label);}
+    else{if(d.icon){var ic=csEl("span","cs-ic",d.icon);ic.setAttribute("aria-hidden","true");b.appendChild(ic);}
+      b.appendChild(csEl("span",null,d.label));if(d.sub)b.appendChild(csEl("small",null,d.sub));}
+    if(d.lock){b.disabled=true;b.classList.add("locked");var lt="nach "+d.lock+" Leben";
+      if(d.sw!=null){b.title=d.label+" (🔒 "+lt+")";b.setAttribute("aria-label",d.label+", gesperrt, "+lt);}
+      else b.appendChild(csEl("small",null,"🔒 "+lt));}
+    b.onclick=function(){d.pick();changed();beep(560,.04,"triangle",.03);};
+    regs.push({el:b,on:d.on});grid.appendChild(b);return b;}
+  var TABS=[["Figur",function(){
+      var g=sec("Figur wählen");
+      opt(g,{icon:"🧍",label:"Eigene Figur",sub:"frei anpassbar",on:own,pick:toOwn});
+      MESHY_CHARS.forEach(function(m){var sp=m.n.indexOf(" ");
+        opt(g,{icon:m.n.slice(0,sp),label:m.n.slice(sp+1),on:function(){return cfg.meshy===m.id;},pick:function(){cfg.meshy=m.id;}});});
+      var b=sec("Körper",own);
+      opt(b,{icon:"👩",label:"Frau",on:function(){return cfg.g==="f";},pick:function(){cfg.g="f";}});
+      opt(b,{icon:"👨",label:"Mann",on:function(){return cfg.g==="m";},pick:function(){cfg.g="m";}});
+      var s=sec("Hautton",own);
+      SKINTONES.forEach(function(c,i){opt(s,{sw:hx(c),label:"Hautton "+SKIN_NAMES[i],on:function(){return (cfg.skin|0)===i;},pick:function(){cfg.skin=i;}});});
+      note("Spezialfiguren haben ein festes Aussehen. Nur der Farbton der Kleidung lässt sich im Reiter «Kleidung» ändern.",function(){return !own();},false);
+    }],["Haare",function(){
+      note("Spezialfiguren haben feste Haare.",function(){return !own();},true);
+      var f=sec("Frisur",function(){return own()&&cfg.g==="f";});
+      HSTYLES.forEach(function(n,i){opt(f,{label:n,on:function(){return (cfg.hstyle|0)===i;},pick:function(){cfg.hstyle=i;}});});
+      note("Männliche Figuren tragen einen Kurzhaarschnitt. Die Farbe wählst du unten.",function(){return own()&&cfg.g==="m";},false);
+      var h=sec("Haarfarbe",own);
+      opt(h,{icon:"✨",label:"Passend zur Figur",on:function(){return cfg.hair==null||cfg.hair<0;},pick:function(){cfg.hair=-1;}});
+      HAIRS.forEach(function(c,i){opt(h,{sw:hx(c),label:"Haarfarbe "+HAIR_NAMES[i],lock:hairLocked(i),on:function(){return cfg.hair===i;},pick:function(){cfg.hair=i;}});});
+    }],["Kleidung",function(){
+      var t=sec("Oberteil",own);
+      TOPS.forEach(function(n,i){var sp=n.indexOf(" ");opt(t,{icon:n.slice(0,sp),label:n.slice(sp+1),on:function(){return (cfg.top|0)===i;},pick:function(){cfg.top=i;}});});
+      var c=sec("Farbe der Kleidung");
+      opt(c,{sw:o.hex,label:"Spielerfarbe",on:function(){return cfg.cloth==null||cfg.cloth<0;},pick:function(){cfg.cloth=-1;}});
+      CLOTHES.forEach(function(k,i){opt(c,{sw:hx(k),label:"Kleiderfarbe "+(i+1),on:function(){return cfg.cloth===i;},pick:function(){cfg.cloth=i;}});});
+      var u=sec("Unterteil",function(){return own()&&cfg.g==="f";});
+      OUTFITS.forEach(function(n,i){opt(u,{icon:n[0],label:n[1],on:function(){return (cfg.outfit|0)===i;},pick:function(){cfg.outfit=i;}});});
+      var p=sec("Farbe von Hose oder Rock",own);
+      PANTS.forEach(function(k,i){opt(p,{sw:hx(k),label:"Hosenfarbe "+(i+1),on:function(){return (cfg.pants|0)===i;},pick:function(){cfg.pants=i;}});});
+    }],["Extras",function(){
+      note("Spezialfiguren tragen keine Extras.",function(){return !own();},true);
+      var a=sec("Auf dem Kopf",own),order=[9];for(var i=0;i<9;i++)order.push(i);
+      order.forEach(function(i){var st=CHAR_STYLES[i];
+        opt(a,{icon:i===9?"":st.i,label:i===9?"Nichts":st.n,lock:styleLocked(i),on:function(){return (cfg.style|0)===i;},pick:function(){cfg.style=i;}});});
+      var fc=freischaltCount();
+      note(fc.got<fc.total?("Freigeschaltet: "+fc.got+" von "+fc.total+" Looks. Jedes zu Ende gespielte Leben schaltet weitere frei."):"Alle Looks sind freigeschaltet.",own,false);
+    }]];
+  var tabBtns=TABS.map(function(t,i){var b=csBtn("cs-tab",t[0]);b.setAttribute("role","tab");
+    b.onclick=function(){showTab(i);beep(520,.03,"triangle",.02);};tabsEl.appendChild(b);return b;});
+  function showTab(i){curTab=i;regs=[];secs=[];panel.innerHTML="";panel.scrollTop=0;
+    tabBtns.forEach(function(b,k){b.setAttribute("aria-selected",k===i?"true":"false");b.tabIndex=k===i?0:-1;});
+    panel.setAttribute("aria-label",TABS[i][0]);TABS[i][1]();refresh();}
+  tabsEl.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:(e.key==="ArrowLeft"?-1:0);if(!d)return;
+    e.preventDefault();var n=(curTab+d+TABS.length)%TABS.length;showTab(n);tabBtns[n].focus();});
+  // ---- Drehen: Knöpfe und Ziehen (ein Bild je Frame, Figur wird nicht neu gebaut)
+  var drag=null,raf=0;
+  function turn(d){cv.__rot+=d;draw();}
+  rl.onclick=function(){turn(-0.6);};rr.onclick=function(){turn(0.6);};
+  cv.addEventListener("pointerdown",function(e){drag={x:e.clientX,r:cv.__rot};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+  cv.addEventListener("pointermove",function(e){if(!drag)return;cv.__rot=drag.r+(e.clientX-drag.x)*0.012;
+    if(!raf)raf=requestAnimationFrame(function(){raf=0;draw();});});
+  ["pointerup","pointercancel"].forEach(function(t){cv.addEventListener(t,function(){drag=null;});});
+  rnd.onclick=function(){randomLook(cfg);changed();beep(660,.05,"triangle",.03);};
+  rst.onclick=function(){var d=defaultChar(o.slot),k;for(k in cfg)delete cfg[k];for(k in d)cfg[k]=d[k];changed();beep(480,.05,"triangle",.03);};
+  // ---- Schliessen, Tastatur, Fokus
+  function close(){window._csClose=null;if(raf)cancelAnimationFrame(raf);if(ov.parentNode)ov.parentNode.removeChild(ov);
+    if(o.from&&o.from.focus)try{o.from.focus();}catch(_){}}
+  window._csClose=close;done.onclick=function(){close();beep(700,.06,"triangle",.03);};
+  ov.addEventListener("pointerdown",function(e){if(e.target===ov)close();});
+  ov.addEventListener("keydown",function(e){e.stopPropagation();
+    if(e.key==="Escape"){e.preventDefault();close();return;}
+    if(e.key!=="Tab")return;
+    var all=dlg.querySelectorAll("button:not([disabled])"),f=[];
+    for(var i=0;i<all.length;i++)if(all[i].tabIndex>=0&&all[i].offsetParent!==null)f.push(all[i]);
+    if(!f.length)return;
+    if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}
+    else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}});
+  document.body.appendChild(ov);showTab(0);tabBtns[0].focus();
+}
+// Karte je Spieler: Porträt, optional Namensfeld, Kurzbeschreibung, «Figur anpassen» und Zufall.
+function lpCharCard(o){ // o:{slot,colIdx,label,input,onChange}
+  var cfg=loadChar(o.slot),col=PCOLORS[o.colIdx],hex=hx(col);
+  if(cfg.hair==null)cfg.hair=-1;if(cfg.pants==null)cfg.pants=o.colIdx%PANTS.length; // neue Felder defensiv nachrüsten
+  var card=csEl("div","charCard");card.style.setProperty("--pc",hex);
+  var cv=csEl("canvas","cc-portrait");cv.width=PV_W;cv.height=PV_H;cv.setAttribute("role","img");
+  var body=csEl("div","cc-body"),sum=csEl("div","cc-sum"),acts=csEl("div","cc-acts");
+  var ed=csBtn("cc-edit","✏️ Anpassen","Figur anpassen"),rnd=csBtn("cc-rnd","🎲","Zufällige Figur");
+  function show(){charPreview(cv,cfg,col);var s=charSummary(cfg);sum.textContent=s;cv.setAttribute("aria-label","Figur: "+s);}
+  function changed(){saveChar(o.slot,cfg);if(o.onChange)o.onChange(cfg);show();}
+  function edit(){openCharStudio({cfg:cfg,col:col,hex:hex,title:o.label,slot:o.slot,onChange:changed,from:ed});beep(600,.04,"triangle",.03);}
+  ed.onclick=edit;cv.onclick=edit;
+  rnd.onclick=function(){randomLook(cfg);changed();beep(660,.05,"triangle",.03);};
+  body.appendChild(csEl("div","cc-label",o.label));
+  if(o.input)body.appendChild(o.input);
+  body.appendChild(sum);acts.appendChild(ed);acts.appendChild(rnd);body.appendChild(acts);
+  card.appendChild(cv);card.appendChild(body);changed();return card;}
+function renderNames(){var nr=document.getElementById("nameRow"),old=[],inputs=[],k;
+  for(k=0;k<4;k++){var prev=document.getElementById("pn"+k);old[k]=prev?prev.value:"";} // getippte Namen bleiben beim Wechsel der Spielerzahl
+  nr.innerHTML="";
+  for(var i=0;i<selN;i++){var inp=document.createElement("input");inp.type="text";inp.maxLength=12;inp.id="pn"+i;inp.className="cc-name";
+    inp.placeholder=selN===1?"Dein Name":"Name ("+PNAMES[i]+")";inp.value=old[i]||"";inp.autocomplete="off";
+    inp.setAttribute("aria-label",selN===1?"Dein Name":"Name von Spieler "+(i+1));inputs.push(inp);}
+  renderCharUI(inputs);}
+function renderCharUI(inputs){
+  var cr=document.getElementById("charRow");if(!cr)return;closeCharStudio();cr.innerHTML="";cr.setAttribute("data-n",selN);
+  for(var i=0;i<selN;i++)cr.appendChild(lpCharCard({slot:i,colIdx:i,label:selN===1?"Deine Figur":"Spieler "+(i+1),input:inputs&&inputs[i]}));}
 
 // ===================== 🌐 Online-Koop (PeerJS, deterministischer Lockstep) =====================
 var NET={on:false,host:false,peer:null,conns:[],my:0,code:"",names:[],seed:1,q:[],cfgs:[],ready:[],ping:0,started:false,_hb:null,_tmo:null,_tries:0};
@@ -2868,6 +3004,7 @@ function netApply(m){
     netStatus("✅ Verbunden — du bist im Raum!","#2a7d46");
     return;} // Host teilt dem Gast seinen Spieler-Index mit
   if(m.t==="full"){netRoomFull();return;} // Raum ist voll (max. 4)
+  if(m.t==="kick"){if(!NET.host)netRoomFull("kick");return;} // Gastgeber hat diesen Platz in der Lobby entfernt
   if(m.t==="ready"){if(!NET.ready)NET.ready=[];NET.ready[m.i|0]=!!m.v;netPlayersUpd();return;} // Bereit-Status
   if(m.t==="pong"){NET._lastPong=performance.now();if(m.ts)NET.ping=Math.max(1,Math.round(performance.now()-m.ts));netConnInfo();return;} // Ping-Messung + Watchdog (Gast)
   if(m.t==="lobby"){NET.names=m.names;NET.ready=m.ready||[];if(m.vids)NET.vids=m.vids;netPlayersUpd();
@@ -2890,10 +3027,10 @@ function netApply(m){
   NET.q.push(m);}
 function netUnlockAfterWelcome(){ // Ready/Chat erst freigeben, wenn der Host uns einen Index gab
   var rb=document.getElementById("netReadyBtn");if(rb&&!NET.host)rb.disabled=false;}
-function netRoomFull(){ // Beitritt abgelehnt — Raum ist voll
+function netRoomFull(why){ // Beitritt abgelehnt — Raum ist voll (oder: vom Gastgeber entfernt)
   try{voiceStop();}catch(e){}try{if(NET.peer)NET.peer.destroy();}catch(e){}NET.peer=null;NET.conns=[];NET.on=false;NET.started=false;
   if(NET._hb)clearInterval(NET._hb);clearTimeout(NET._tmo);
-  netStatus("🚪 Raum ist voll (max. 4 Spieler) — frag nach einem neuen Code.","#e05a5a");
+  netStatus(why==="kick"?"🚪 Der Gastgeber hat dich aus dem Raum entfernt.":"🚪 Raum ist voll (max. 4 Spieler) — frag nach einem neuen Code.","#e05a5a");
   var jb=document.getElementById("netJoinBtn"),hb=document.getElementById("netHostBtn");
   if(jb){jb.disabled=false;jb.textContent="Beitreten";}if(hb){hb.disabled=false;hb.textContent="Raum erstellen";}
   var ns=document.getElementById("netSetup"),nl=document.getElementById("netLobby");
@@ -3046,67 +3183,17 @@ function closeMiniGame(){
   var cb=_miniDone;_miniDone=null;if(cb)cb();
 }
 function netRoomId(code){return "aban-lp-"+code.toLowerCase();}
-function renderNetChar(){ // 🎨 Charakter-Auswahl fuer Online-Spieler (mit 3D-Vorschau), Look wird live gesynct
-  var wrap=document.getElementById("netCharWrap");if(!wrap)return;wrap.innerHTML="";
-  var idx=NET.my>=0?NET.my:0,cfg=loadChar(0);
-  if(cfg.hair==null)cfg.hair=-1;if(cfg.pants==null)cfg.pants=idx%PANTS.length;
-  var hex="#"+("00000"+PCOLORS[idx].toString(16)).slice(-6);
-  var card=document.createElement("div");card.className="charCard";card.style.border="3px solid "+hex;card.style.maxWidth="210px";card.style.margin="0 auto";
-  var lbl=document.createElement("div");lbl.style.cssText="font-size:.76rem;font-weight:800;color:#2a6ab0;margin-bottom:3px";lbl.textContent="🎨 Dein Charakter";card.appendChild(lbl);
-  var cv=document.createElement("canvas");cv.width=PV_W;cv.height=PV_H;cv.style.cssText="width:104px;height:118px";card.appendChild(cv);
-  var gf,gm,sl,hl,ml,pl,cl,hsB,ofB,tpB,dots=[];
-  function sync(){saveChar(0,cfg);
+function renderNetChar(){ // 🎨 Figur für Online-Spieler: dieselbe Karte wie am Start, Look wird live gesynct
+  var wrap=document.getElementById("netCharWrap");if(!wrap)return;closeCharStudio();wrap.innerHTML="";
+  var idx=NET.my>=0?NET.my:0;
+  wrap.appendChild(lpCharCard({slot:0,colIdx:idx,label:"Deine Figur",onChange:function(cfg){
     if(NET.host){NET.cfgs[0]=cfg;netPlayersUpd();}
-    else if(NET.conns[0]&&NET.conns[0].open){try{NET.conns[0].send(JSON.stringify({t:"look",cfg:cfg}));}catch(e){}}}
-  function upd(){sync();charPreview(cv,cfg,PCOLORS[idx]);
-    gf.className=cfg.g==="f"?"on":"";gm.className=cfg.g==="m"?"on":"";
-    sl.textContent=CHAR_STYLES[cfg.style].i+" "+CHAR_STYLES[cfg.style].n;
-    if(hl){hl.textContent=(cfg.hair<0)?"💇 Auto":"💇 Haar "+(cfg.hair+1);hl.style.background=(cfg.hair<0)?"":"#"+("00000"+HAIRS[cfg.hair].toString(16)).slice(-6);hl.style.color=(cfg.hair<0)?"":"#fff";}
-    for(var d2=0;d2<dots.length;d2++)dots[d2].className="skin"+(cfg.skin===d2?" on":"");
-      if(pl){pl.textContent="👖";pl.style.background="#"+("00000"+PANTS[cfg.pants].toString(16)).slice(-6);}
-      if(cl){cl.textContent="👕";cl.style.background=(cfg.cloth==null||cfg.cloth<0)?"":"#"+("00000"+CLOTHES[cfg.cloth].toString(16)).slice(-6);cl.style.color=(cfg.cloth>=0)?"#fff":"";}
-      if(hsB)hsB.style.display=(cfg.g==="f")?"":"none";
-      if(ofB){ofB.style.display=(cfg.g==="f")?"":"none";ofB.textContent=["👗","👰","👖"][cfg.outfit||0];}
-      if(tpB)tpB.textContent=TOPS[cfg.top||0].split(" ")[0];
-      if(ml)ml.textContent=cfg.meshy?(MESHY_CHARS[meshyIdx(cfg.meshy)].n):"🧍 Toon (anpassbar)";}
-  var r1=document.createElement("div");r1.className="crow";
-  gf=document.createElement("button");gf.textContent="👩";gf.title="Frau";gf.onclick=function(){cfg.g="f";upd();beep(620,.05,"triangle",.03);};
-  gm=document.createElement("button");gm.textContent="👨";gm.title="Mann";gm.onclick=function(){cfg.g="m";upd();beep(560,.05,"triangle",.03);};
-  r1.appendChild(gf);r1.appendChild(gm);card.appendChild(r1);
-  var r2=document.createElement("div");r2.className="crow";
-  var bl=document.createElement("button");bl.textContent="◀";bl.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.style=nextStyle(cfg.style,-1);upd();};
-  sl=document.createElement("div");sl.className="lbl";
-  var br=document.createElement("button");br.textContent="▶";br.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.style=nextStyle(cfg.style,1);upd();};
-  r2.appendChild(bl);r2.appendChild(sl);r2.appendChild(br);card.appendChild(r2);
-  var r2b=document.createElement("div");r2b.className="crow";
-  var hbl=document.createElement("button");hbl.textContent="◀";hbl.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.hair=nextHair(cfg.hair,-1);upd();};
-  hl=document.createElement("div");hl.className="lbl";hl.style.borderRadius="8px";hl.style.padding="0 4px";
-  var hbr=document.createElement("button");hbr.textContent="▶";hbr.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.hair=nextHair(cfg.hair,1);upd();};
-  r2b.appendChild(hbl);r2b.appendChild(hl);r2b.appendChild(hbr);card.appendChild(r2b);
-    var rMe=document.createElement("div");rMe.className="crow"; // 🎌 Meshy-Anime-Figur
-    var mel=document.createElement("button");mel.textContent="◀";mel.title="3D-Figur";mel.onclick=function(){cfg.meshy=nextMeshy(cfg.meshy,-1);upd();};
-    ml=document.createElement("div");ml.className="lbl";
-    var mer=document.createElement("button");mer.textContent="▶";mer.title="3D-Figur";mer.onclick=function(){cfg.meshy=nextMeshy(cfg.meshy,1);upd();};
-    rMe.appendChild(mel);rMe.appendChild(ml);rMe.appendChild(mer);card.appendChild(rMe);
-  var r3=document.createElement("div");r3.className="crow wrap"; /* wrap: 10 Knoepfe brauchen 2 Zeilen */
-  for(var d=0;d<SKINTONES.length;d++)(function(d){var bd=document.createElement("button");bd.className="skin";bd.style.background="#"+("00000"+SKINTONES[d].toString(16)).slice(-6);bd.title="Hautton "+(d+1);bd.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.skin=d;upd();};dots.push(bd);r3.appendChild(bd);})(d);
-  pl=document.createElement("button");pl.className="skin";pl.title="Hosen-/Rockfarbe wechseln";pl.style.width="auto";pl.style.padding="0 6px";
-  pl.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.pants=((cfg.pants|0)+1)%PANTS.length;upd();beep(560,.04,"triangle",.03);};r3.appendChild(pl);
-  cl=document.createElement("button");cl.className="skin";cl.title="👕 Kleiderfarbe wählen";cl.style.width="auto";cl.style.padding="0 6px";
-  cl.onclick=function(){cp.style.display=(cp.style.display==="none")?"flex":"none";beep(560,.04,"triangle",.03);};r3.appendChild(cl);
-  hsB=document.createElement("button");hsB.className="skin";hsB.title="💇 Frisur wechseln";hsB.style.width="auto";hsB.style.padding="0 6px";hsB.textContent="💇";
-  hsB.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.hstyle=((cfg.hstyle|0)+1)%5;upd();beep(600,.04,"triangle",.03);};r3.appendChild(hsB);
-  ofB=document.createElement("button");ofB.className="skin";ofB.title="👗 Rock / Kleid / Hose";ofB.style.width="auto";ofB.style.padding="0 6px";
-  ofB.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.outfit=((cfg.outfit|0)+1)%3;upd();beep(620,.04,"triangle",.03);};r3.appendChild(ofB);
-  tpB=document.createElement("button");tpB.className="skin";tpB.title="🧥 Kleidungs-Stil (Weste/Jacke/Streifen/Latzhose/Schal/Hoodie/Punkte)";tpB.style.width="auto";tpB.style.padding="0 6px";
-  tpB.onclick=function(){if(cfg.meshy)cfg.meshy=null;cfg.top=((cfg.top|0)+1)%TOPS.length;upd();beep(640,.04,"triangle",.03);};r3.appendChild(tpB);
-  card.appendChild(r3);
-  var cp=mkClothPicker(cfg,upd,hex);card.appendChild(cp); // 🎨 Kleiderfarben-Raster (auf/zu per 👕)
-  wrap.appendChild(card);upd();
+    else if(NET.conns[0]&&NET.conns[0].open){try{NET.conns[0].send(JSON.stringify({t:"look",cfg:cfg}));}catch(e){}}}}));
 }
 function netLobbyShow(){document.getElementById("netSetup").style.display="none";
   document.getElementById("netLobby").style.display="block";
   document.getElementById("netCodeShow").textContent=(NET.code==="OFEN")?"🌍 offen":NET.code;
+  (function(){var qw=document.getElementById("netQrWrap"),qb=document.getElementById("netQrBtn");if(qw)qw.style.display="none";if(qb)qb.setAttribute("aria-expanded","false");})();
   if(NET._autoShare&&NET.host){NET._autoShare=false;setTimeout(netShareInvite,150); /* 🔗 Ein-Tipp-Einladen: Raum steht → Link sofort teilen */
     var wb2=document.getElementById("netWaBtn");if(wb2){wb2.style.cssText="border:0;background:linear-gradient(135deg,#25c366,#1fa855);color:#fff;border-radius:14px;padding:12px 22px;font-size:1.05rem;font-weight:800;cursor:pointer;display:block;margin:10px auto 0;box-shadow:0 4px 18px rgba(37,195,102,.45);animation:pulse 1.6s infinite";} /* 💬 WhatsApp-Knopf gross+pulsierend — falls das Share-Blatt blockt, ist der Weg offensichtlich */}
   (function(){var bb=document.getElementById("netBotBtn");
@@ -3137,16 +3224,52 @@ function netAllReady(){ // Host darf starten, wenn ≥2 Spieler und alle Gäste 
 function netPlayersUpd(){
   var box=document.getElementById("netPlayers");
   if(box){box.innerHTML="";
-    NET.names.forEach(function(nm,i){
-      var col="#"+("00000"+((typeof PCOLORS!=="undefined"&&PCOLORS[i])||0x888888).toString(16)).slice(-6);
-      var rdy=(i===0)?" 👑":((NET.ready&&NET.ready[i])?" ✅":" ⏳");
-      var chip=document.createElement("span");
-      chip.style.cssText="display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid "+col+";border-radius:14px;padding:3px 11px;font-size:.84rem;color:#2a3040;font-weight:800";
-      chip.textContent=lookEmoji(NET.cfgs&&NET.cfgs[i])+" "+String(nm).slice(0,12).replace(/[<>&]/g,"")+rdy;
-      box.appendChild(chip);});}
+    // Platzliste (Vorbild Rift Rush): vier feste Plätze, freie Plätze sichtbar, «Du», Status, Entfernen für den Gastgeber.
+    var mine=NET.host?0:NET.my,lobbyOpen=!NET.started&&!(G&&running);
+    for(var i=0;i<4;i++){(function(i){var nm=NET.names[i],row=document.createElement("div");
+      if(nm==null){row.className="net-seat is-free";row.textContent="Platz "+(i+1)+" frei";box.appendChild(row);return;}
+      var col="#"+("00000"+((typeof PCOLORS!=="undefined"&&PCOLORS[i])||0x888888).toString(16)).slice(-6),isBot=nm==="Robo 🤖";
+      row.className="net-seat";row.style.setProperty("--pc",col);
+      var em=document.createElement("span");em.textContent=lookEmoji(NET.cfgs&&NET.cfgs[i]);em.setAttribute("aria-hidden","true");
+      var nmEl=document.createElement("span");nmEl.className="net-seat-name";nmEl.textContent=String(nm).slice(0,12).replace(/[<>&]/g,"")+(i===mine?" · Du":"");
+      var bd=document.createElement("span");bd.className="net-seat-badge";bd.textContent=i===0?"👑 Gastgeber":isBot?"🤖 Mitspieler":((NET.ready&&NET.ready[i])?"✅ Bereit":"⏳ Wählt");
+      row.appendChild(em);row.appendChild(nmEl);row.appendChild(bd);
+      if(NET.host&&i>0&&!isBot&&lobbyOpen){var kb=document.createElement("button");kb.type="button";kb.className="net-seat-kick";kb.textContent="Entfernen";
+        kb.setAttribute("aria-label",String(nm).slice(0,12)+" aus dem Raum entfernen");kb.onclick=function(){netKick(i);};row.appendChild(kb);}
+      box.appendChild(row);})(i);}}
   if(NET.host)document.getElementById("netStartBtn").style.display=netAllReady()?"inline-block":"none";
   document.getElementById("netHint").textContent=NET.names.length>=2?(NET.host?(netAllReady()?"Alle bereit — du kannst starten!":"Warte, bis alle auf »bereit« tippen …"):"Warte, bis der Gastgeber startet …"):(NET.code==="OFEN"?"🌍 Offener Raum bereit — dein Freund tippt einfach denselben grünen Knopf »Sofort online spielen« (kein Code nötig)":"Warte auf Mitspieler … Code weitergeben!");
 }
+// 📱 QR-Einladung (Vorbild Rift Rush): Bibliothek erst beim ersten Öffnen laden; derselbe Link wie beim Teilen.
+function netInviteUrl(){return location.origin+location.pathname+((NET.code==="OFEN")?"?quick=1":("?raum="+(NET.code||"")));}
+function netQrDraw(){var cv=document.getElementById("netQr");if(!cv||typeof qrcode!=="function"||!NET.code)return false;
+  try{var qr=qrcode(0,"Q");qr.addData(netInviteUrl(),"Byte");qr.make();
+    var size=qr.getModuleCount(),margin=4,step=6;cv.width=cv.height=(size+2*margin)*step;var ctx=cv.getContext("2d");
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle="#000";
+    for(var r=0;r<size;r++)for(var c=0;c<size;c++)if(qr.isDark(r,c))ctx.fillRect((c+margin)*step,(r+margin)*step,step,step);
+    return true;}catch(e){return false;}}
+function netQrToggle(){var w=document.getElementById("netQrWrap"),b=document.getElementById("netQrBtn");if(!w)return;
+  if(w.style.display!=="none"){w.style.display="none";if(b)b.setAttribute("aria-expanded","false");return;}
+  var show=function(){if(netQrDraw()){w.style.display="block";if(b)b.setAttribute("aria-expanded","true");}
+    else{var h=document.getElementById("netHint");if(h)h.textContent="QR-Code konnte nicht erstellt werden. Bitte den Link teilen.";}};
+  if(typeof qrcode==="function"){show();return;}
+  var sc=document.createElement("script");sc.src="/js/vendor/qrcode-generator.js";sc.onload=show;sc.onerror=show;document.head.appendChild(sc);}
+// ✏️ Name ändern in der Lobby: der Gastgeber vergibt den endgültigen (eindeutigen) Namen. Nur vor dem Start; im Spiel steht der Name im Spielstand.
+function netCleanName(nm){return String(nm||"").replace(/[<>&]/g,"").trim().slice(0,12);}
+function netHostRename(idx,nm){if(!NET.host||idx==null||idx<0||idx>=NET.names.length||NET.started||(G&&running))return false;
+  nm=netCleanName(nm);if(!nm||nm==="Robo 🤖")return false;var old=NET.names[idx];if(old===nm)return false;
+  NET.names[idx]="";NET.names[idx]=netUniqueName(nm);
+  if(old!==NET.names[idx])chatAdd("System",old+" heisst jetzt "+NET.names[idx]);netPlayersUpd();return true;}
+function netRename(nm){nm=netCleanName(nm);if(!nm)return false;
+  var el=document.getElementById("netName");if(el)el.value=nm;
+  if(NET.host)return netHostRename(0,nm);
+  if(NET.my<0||!NET.conns[0]||!NET.conns[0].open)return false;
+  try{NET.conns[0].send(JSON.stringify({t:"rename",n:nm}));}catch(e){return false;}return true;}
+// 🚪 Gastgeber entfernt einen Platz, nur in der Lobby. Der close-Handler rückt die übrigen Plätze nach.
+function netKick(idx){if(!NET.host||idx<1||NET.started||(G&&running))return false;
+  var c=null;NET.conns.forEach(function(cc){if(cc._idx===idx)c=cc;});if(!c)return false;
+  try{c.send(JSON.stringify({t:"kick"}));}catch(e){}
+  setTimeout(function(){try{c.close();}catch(e){}},150);return true;}
 function netMyName(){var el=document.getElementById("netName");var n=(el&&el.value.trim())||"Spieler";return n.slice(0,12);}
 function netStartHeartbeat(){ // Gast pingt den Host alle 3s -> Ping-Anzeige + Tot-Erkennung (Pong-Watchdog)
   if(NET._hb)clearInterval(NET._hb);NET._lastPong=performance.now();
@@ -3296,6 +3419,7 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
       if(m.t==="resync"){netSyncTo(c);return;} // Gast hat Desync erkannt -> Snapshot nachliefern
       if(m.t==="ping"){try{c.send(JSON.stringify({t:"pong",ts:m.ts}));}catch(e){}return;} // gezielte Ping-Antwort
       if(m.t==="look"){if(c._idx!=null){NET.cfgs[c._idx]=sanCfg(m.cfg)||NET.cfgs[c._idx];netPlayersUpd();}return;} // Gast aendert Look -> uebernehmen + broadcasten
+      if(m.t==="rename"){netHostRename(c._idx,m.n);return;} // Gast ändert seinen Namen in der Lobby
       // 🛡️ Whitelist: Gäste dürfen nur Spiel-Nachrichten senden — Host-Kontrolltypen (full/welcome/init/sync/…) werden verworfen
       if(["roll","pick","chat","emo","ready","meetact","drop"].indexOf(m.t)<0)return;
       if(c._idx!=null)m.i=c._idx; // Identität serverseitig stempeln (Gast kann sich nicht als anderer ausgeben)
@@ -3479,6 +3603,13 @@ document.getElementById("netReadyBtn").onclick=function(){
   if(!NET.ready)NET.ready=[];
   var v=!NET.ready[NET.my];NET.ready[NET.my]=v;this.textContent=v?"⏳ Doch nicht bereit":"✅ Ich bin bereit";
   netPlayersUpd();netSend({t:"ready",i:NET.my,v:v});beep(v?720:480,.05,"triangle",.04);};
+(function(){var qb=document.getElementById("netQrBtn");if(qb)qb.onclick=netQrToggle;
+  var rb=document.getElementById("netRenameBtn"),rf=document.getElementById("netRenameForm"),ri=document.getElementById("netRenameIn"),ro=document.getElementById("netRenameOk");
+  if(!rb||!rf||!ri||!ro)return;
+  var close=function(){rf.hidden=true;rb.setAttribute("aria-expanded","false");};
+  rb.onclick=function(){if(!rf.hidden){close();return;}var mine=NET.host?0:NET.my;ri.value=String(NET.names[mine]||netMyName()).slice(0,12);rf.hidden=false;rb.setAttribute("aria-expanded","true");ri.focus();ri.select();};
+  var save=function(){if(netRename(ri.value))beep(720,.05,"triangle",.04);close();rb.focus();};
+  ro.onclick=save;ri.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save();}else if(e.key==="Escape"){e.preventDefault();close();rb.focus();}});})();
 (function(){var cb=document.getElementById("netCopyBtn");if(cb)cb.onclick=function(){
   var t=NET.code;try{if(navigator.clipboard)navigator.clipboard.writeText(t);}catch(e){}
   cb.textContent="✓ Kopiert";setTimeout(function(){cb.textContent="📋 Kopieren";},1400);};})();
@@ -3515,7 +3646,8 @@ function netShareWhatsApp(){ /* 💬 direkt WhatsApp öffnen mit vorformuliertem
     if(typeof Peer!=="undefined"&&document.getElementById("netJoinBtn")){clearInterval(iv);
       document.getElementById("netCode").value=code;
       var nb=document.getElementById("netBox");if(nb)nb.scrollIntoView({block:"center"});
-      document.getElementById("netJoinBtn").click();}
+      document.getElementById("netJoinBtn").click();
+      try{var u=new URL(location.href);u.searchParams.delete("raum");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}} // Neuladen tritt nicht ungewollt erneut bei
     else if(tries>40)clearInterval(iv);},250);})();
 // 🌍 STATISCHER Direkt-Koop-Link: /lebenspfad.html?quick=1 (oder ?coop=1) -> startet sofort 1-Tipp-Quick-Play,
 //    kein Hosten/Code nötig. Ein Link, beide tippen drauf, beide landen im selben offenen Raum.

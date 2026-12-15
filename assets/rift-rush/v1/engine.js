@@ -1,6 +1,14 @@
 // Fixed-step simulation. The browser, canvas and hardware input are kept out of this file.
 const FLOOR=622, WALL=41;
 const cooldowns={skill:2.35,range:2.75,dash:.57,nova:6};
+// Bedenkzeit in Sekunden und Wahrscheinlichkeiten pro Entscheidung.
+// Alle Stufen verwenden dieselben Treffer, Lebenspunkte und Abklingzeiten.
+const botLevels=[
+  {delay:.255,pause:.14},
+  {delay:.31,pause:.23,ult:.17,nova:.03,close:.13,approach:.26,range:.16,dash:.12},
+  {delay:.125,pause:.08,ult:.58,nova:.123,close:.20,approach:.42,range:.34,dash:.22},
+  {delay:.082,pause:.02,ult:.58,nova:.157,close:.20,approach:.42,range:.43,dash:.22}
+];
 // Im Kampf zählen nur die Eingaben und der Startwert des Raums. Audio,
 // Partikel und andere lokale Effekte dürfen unabhängig Math.random nutzen.
 function matchRandom(seed){
@@ -52,7 +60,7 @@ class Fight{
     this.count=2.4;
     this.time=this.options.time||Infinity;
     this.elapsed=this.stop=this.shake=this.light=this.dark=0;
-    this.links=[null,null];this.attempts=new Set();this.ink=null;this.fx=[];this.shots=[];this.events=[];this.ghosts=[];this.callout=null;
+    this.links=[null,null];this.attempts=new Set();this.ink=null;this.fractures=[];this.fx=[];this.shots=[];this.events=[];this.ghosts=[];this.callout=null;
     this.platforms=Stage.layout(this.stage);
     this.units=this.roster.map((seat,i)=>{
       const n=this.roster.length,x=this.raid?[160,320,480,1000][i]:([[],[],[325,955],[190,640,1090],[154,424,856,1126]])[n][i];
@@ -65,7 +73,7 @@ class Fight{
         hp:maxHP,red:maxHP,maxHP,awakened:false,energy:this.practice||this.turbo?100:boss?60:25,
         combo:0,chain:0,action:null,cd:{dash:0,skill:0,range:0,nova:0},guard:0,block:false,riposte:null,
         inv:0,flash:0,stun:0,frozen:0,armor:0,raidPhase:0,boost:0,step:0,stepTime:0,drop:0,coyote:0,
-        inputs:{},queue:{},bot:{},think:0,ghost:0,clones:0,death:0,quiet:0,
+        inputs:{},queue:{},bot:{},think:seat.device<0&&seat.level===0 ? .78 : 0,ghost:0,clones:0,death:0,quiet:0,
         rebound:null,bowling:null,bounceCD:0,lastHit:null,parry:0,guardLock:0,escape:0,pressure:0,chase:0
       }
     });
@@ -129,6 +137,42 @@ class Fight{
       }
     }
   }
+  // Rein lokale Trefferbilder. Weder die Zufallsfolge des Raums noch die
+  // Trefferpausen, Bewegungen oder Lebenspunkte hängen von dieser Option ab.
+  fracture(g,part,dir,kind,priority){
+    if(!this.options.blood||this.options.fractures===false)return;
+    const previous=this.fractures.findIndex(e=>e.i===g.i);
+    const ko=kind==='shatter';
+    if(previous>=0){
+      const old=this.fractures[previous];
+      if(!ko&&(old.ko||old.age<(kind==='crunch'?.12:priority>old.priority?.21:.49)))return;
+      this.fractures.splice(previous,1)
+    }
+    // Maximal eine Nahaufnahme zur selben Zeit. Die anderen Treffer bleiben
+    // am jeweiligen Kämpfer sichtbar, auch bei vier gleichzeitigen Novas.
+    const focus=this.fractures.find(e=>e.focus);
+    const show=!focus||priority>focus.priority||focus.age>.42;
+    if(focus&&show)focus.focus=false;
+    // Die freie Seite einmal beim Einschlag wählen. So bleibt die Tafel
+    // beim Hochwerfen und selbst bei einem Kamerawechsel an ihrem Platz.
+    let panelX=640,best=Infinity;
+    if(show)for(const x of [303,640,977]){
+      let cost=0;
+      for(const unit of this.units){
+        if(!unit.hp&&unit!==g)continue;
+        const dx=Math.abs(640+(unit.x-this.cameraX)*this.zoom-x);
+        const dy=Math.abs(360+(unit.y-58-this.cameraY)*this.zoom-270);
+        const gap=Math.max(0,1-dx/435);
+        cost+=gap*(unit===g?4:1)*(1+Math.max(0,2-dy/125))
+      }
+      if(cost<best){best=cost;panelX=x}
+    }
+    this.fractures.push({i:g.i,part,dir,ko,priority,focus:show,age:0,panelX,
+      size:(this.units.length>2?.84:1)*(ko?1.19:1),
+      duration:ko?.79:kind==='crunch'?.45:.55,
+      tint:g.seat.tint||g.color,seed:g.i*67+Math.floor(this.t*120)});
+    AudioFX.play(kind)
+  }
   hit(f,g,dmg,kx,ky,opts={}){
     if(g.hp<=0||g.inv>0||f.team===g.team)return false;
     const dir=opts.dir||Math.sign(g.x-f.x)||f.dir;
@@ -164,7 +208,12 @@ class Fight{
     const crush=this.options.chaos&&(ko||opts.crusher||hard&&(damage>=29||ultimate&&damage>=20||f.combo>=5&&f.chain>0));
     if(this.options.blood){
       InkFX.hit(this,f,g,damage,dir,hard,ultimate,ko);
-      if(crush)InkFX.crush(this,g,dir,ko)
+      if(crush)InkFX.crush(this,g,dir,ko);
+      if(ko||hard&&!g.armor&&!g.action?.super&&!opts.freeze){
+        const part=ko&&ultimate?'skull':opts.crusher||ultimate?'ribs':
+          ky>=700?'leg':opts.launch||ky<-620?'skull':kx>=450?'arm':'ribs';
+        this.fracture(g,part,dir,ko?'shatter':'fracture',ko?4:crush||ultimate?2:1)
+      }
     }
     if(crush){
       this.effect('recoil',g.x,g.y-49,f.color,ko?.79:.42,{dir,ko});
@@ -244,33 +293,54 @@ class Fight{
   }
   ai(f,dt){
     if(this.practice&&this.options.dummy!==2)return {guard:this.options.dummy===1};
+    const lv=f.level??0,plan=botLevels[lv];
     f.think-=dt;
+    // Auf Leicht ist ein Schlag ein kurzer Tastendruck. Gedrückthalten
+    // würde bei der längeren Bedenkzeit eine ganze Kombo auslösen.
+    if(lv===0&&(f.bot.light||f.bot.heavy))f.bot={};
     if(f.think>0)return f.bot;
-    const lv=f.level, target=this.target(f);
+    const target=this.target(f);
     const a=f.bot={};
     if(!target)return a;
     const dx=target.x-f.x,dy=target.y-f.y,dist=Math.abs(dx),near=dist<83+f.hero.reach&&Math.abs(dy)<80;
     const rand=this.random;
-    f.think=(.8+rand()*.5)*[.32,.19,.125,.082][lv];
+    f.think=(.8+rand()*.5)*plan.delay;
+    if(lv===0){
+      // Erst den Abstand schließen, dann ein einzelner Nahkampftreffer.
+      // Spezialattacken und Kombos bleiben den höheren Stufen vorbehalten.
+      if(f.stun||f.action||rand()<plan.pause)return a;
+      if(!near){
+        if(dist>37)a[dx<0?'left':'right']=true;
+        if(dy>=80&&f.platform)a.down=true;
+        if(dy<=-80&&f.ground)a.jump=true;
+      }else if(f.ground&&!target.stun&&target.quiet>.72){
+        // Auch nach dem Treffer eines anderen Bots Zeit zum Reagieren lassen.
+        a[rand()<.09?'heavy':'light']=true;
+        // Die Pause gilt auch nach einem Fehlschlag oder einem Block.
+        f.think=1.37+rand()*.64
+      }
+      return a
+    }
+    if(lv===1&&(f.action||f.chain>.36))return a;
     if(f.action?.pose==='charge'&&f.action.t<(dist<425?.19:.3+lv*.08)){a.range=true;return a}
     if(f.stun>0){
       if(!f.escape&&f.pressure>=3&&rand()<.19*lv){a.guard=true;a.dash=true}
       return a
     }
     if(f.chase>0&&f.juggle?.hp&&rand()<lv*.3){a.jump=true;return a}
-    if(lv>=1&&this.raid&&!f.boss&&!f.cd.dash&&this.fx.some(e=>e.type==='danger'&&e.life<.46&&Math.abs(f.x-e.x)<110)&&rand()<.4*lv){
+    if(this.raid&&!f.boss&&!f.cd.dash&&this.fx.some(e=>e.type==='danger'&&e.life<.46&&Math.abs(f.x-e.x)<110)&&rand()<.4*lv){
       a[f.x>640?'left':'right']=true;a.dash=true;return a
     }
     if(lv===3&&near&&!f.cd.dash&&target.action?.melee&&rand()<.38){a.dash=true;return a}
-    if(lv&&f.guard<.7&&!f.action&&rand()<.14*lv&&((near&&target.action)||this.shots.some(s=>s.owner.team!==f.team&&Math.abs(s.x-f.x)<175&&Math.abs(s.y-f.y+50)<80))){
+    if(f.guard<.7&&!f.action&&rand()<.14*lv&&((near&&target.action)||this.shots.some(s=>s.owner.team!==f.team&&Math.abs(s.x-f.x)<175&&Math.abs(s.y-f.y+50)<80))){
       a.guard=true;if(!f.cd.nova&&rand()<lv*.23)a.skill=true;
       return a
     }
-    if(rand()<[.35,.14,.08,.02][lv])return a;
+    if(rand()<plan.pause)return a;
     const link=this.links[f.team];
     if(link&&link.ally!==f&&f.energy>=100){a.ult=true;return a}
-    if(f.energy>=100&&rand()<.58&&dist<({athena:335,akari:585,medusa:510}[f.hero.id]||670)){a.ult=true;return a}
-    if(!f.action&&!f.cd.nova&&dist<330&&Math.abs(dy)<116&&rand()<.055+lv*.034){
+    if(f.energy>=100&&rand()<plan.ult&&dist<({athena:335,akari:585,medusa:510}[f.hero.id]||670)){a.ult=true;return a}
+    if(!f.action&&!f.cd.nova&&dist<330&&Math.abs(dy)<116&&rand()<plan.nova){
       a.skill=a.range=true;return a
     }
     if(dy>90&&f.y<FLOOR-5)a.down=true;
@@ -285,13 +355,13 @@ class Fight{
     }
     if(!near&&dist>37)a[dx<0?'left':'right']=true;
     if(near){
-      if(!f.cd.skill&&rand()<.2)a.skill=true;
+      if(!f.cd.skill&&rand()<plan.close)a.skill=true;
       else if(rand()<.17+.012*lv)a.heavy=true;
       else a.light=true;
     }else if(Math.abs(dy)<85){
-      if(dist<(f.hero.id==='amaterasu'?171:320)&&!f.cd.skill&&rand()<.42)a.skill=true;
-      else if(!f.cd.range&&(f.hero.id!=='sora'||dist<170)&&rand()<.16+lv*.09)a.range=true;
-      else if(dist>255&&!f.cd.dash&&rand()<.22)a.dash=true;
+      if(dist<(f.hero.id==='amaterasu'?171:320)&&!f.cd.skill&&rand()<plan.approach)a.skill=true;
+      else if(!f.cd.range&&(f.hero.id!=='sora'||dist<170)&&rand()<plan.range)a.range=true;
+      else if(dist>255&&!f.cd.dash&&rand()<plan.dash)a.dash=true;
       else if(rand()<.025&&f.ground)a.jump=true;
     }
     if(f.ground&&(a.skill||a.range)&&rand()<.33)a.down=true;
@@ -464,7 +534,9 @@ class Fight{
     f.downHeld=a.down?(f.downHeld||0)+dt:0;
     if(f.downHeld>.105&&!a.skill&&!a.range&&f.platform&&f.ground){f.drop=.18;f.ground=false;f.y+=4}
     if(a.down&&!a.skill&&!a.range&&!f.ground)f.vy=Math.max(880,f.vy);
-    const speed=dir*424*f.hero.speed*(f.boost?1.23:1);
+    // Sticktempo wirkt nur auf die Laufbewegung. Digitale Tasten laufen
+    // mit vollem Tempo. Sprünge und Angriffe behalten ihre Stärke.
+    const speed=dir*424*f.hero.speed*(f.boost?1.23:1)*(a.pace?a.pace/8:1);
     f.vx+=(speed-f.vx)*Math.min(1,dt*(f.ground?22:11));
     f.pose=f.ground?Math.abs(f.vx)>58?'run':'idle':f.vy<0?'jump':'fall';
     if(enemy&&q.skill>0&&q.range>0&&!(q.ult>0&&f.energy>=100)){
@@ -551,6 +623,7 @@ class Fight{
       this.effect('comic',f.x,f.y-110,'#56fff5',.55,{dir:d,text:'NOPE!'});
       this.rumble(4,.023);AudioFX.play('counter');return
     }
+    this.fracture(f,ground?'leg':'arm',d,'crunch',3);
     f.stun=.31;
     f.bowling={source,dir:d,until:this.t+.3};
     this.effect('comic',f.x,f.y-121,'#ffda26',.59,{dir:d,text:ground?'KRACH!':'BOING!'});
@@ -982,6 +1055,11 @@ class Fight{
   step(dt,read){
     if(this.phase==='done')return;
     if(this.phase==='play')for(const f of this.units)if(f.device>=0)this.collect(f,read(f.device),dt);
+    // Die Nahaufnahme läuft auch während des kurzen Trefferstopps.
+    for(let i=this.fractures.length-1;i>=0;i--){
+      const e=this.fractures[i];
+      if(!this.options.blood||this.options.fractures===false||(e.age+=dt)>=e.duration)this.fractures.splice(i,1)
+    }
     if(this.stop>0){this.stop-=dt;return}
     this.t+=dt;
     if(this.options.blood)InkFX.step(this,dt);

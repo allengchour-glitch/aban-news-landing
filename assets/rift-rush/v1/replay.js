@@ -3,7 +3,7 @@
 const Replay=(()=>{
   const count=420;
   const container=document.querySelector('#replay');
-  let frames=[],index=0,length=0,step=0,playing=false,speed=1,active=false,at=0,last=0,dialogBefore;
+  let frames=[],index=0,length=0,step=0,playing=false,speed=1,active=false,at=0,last=0;
   const pauseButton=document.querySelector('#battle [data-act="pause"]');
   // A rig is replaced as a whole by stepFighterPose, including its body array.
   // Hero definitions and move data are static. Other live combat objects never
@@ -14,7 +14,7 @@ const Replay=(()=>{
   function reset(){
     frames=[];effects=new WeakMap();length=index=step=at=last=0;
     fxView.length=0;inkView.parts=null;
-    container.hidden=true;pauseButton.hidden=false;active=false;dialogBefore=null;
+    container.hidden=true;pauseButton.hidden=false;active=false;
   }
   function pose(out,f){
     out.hero=f.hero;out.rig=f.rig;out.pose=f.pose;out.progress=f.progress;
@@ -119,7 +119,7 @@ const Replay=(()=>{
     // Game.step runs at 120Hz. Keep 7 seconds at 60Hz and include the last frame.
     if((step++&1)&&match.phase!=='done')return;
     const s=frames[index]??={wins:[],units:[],links:[],platforms:[],ghosts:[],shots:[],
-      effects:[],life:[],particles:{parts:[]},options:{touch:true},banner:{}};
+      effects:[],life:[],fractures:[],particles:{parts:[]},options:{touch:true},banner:{}};
     s.t=match.t;s.phase=match.phase;s.count=match.count;s.round=match.round;
     s.elapsed=match.elapsed;s.time=match.time;s.goal=match.goal;
     s.arcade=match.arcade;s.raid=match.raid;s.stage=match.stage;
@@ -160,6 +160,8 @@ const Replay=(()=>{
     }
     s.shots.length=match.shots.length;
     saveEffects(s,match.fx);
+    for(let i=0;i<match.fractures.length;i++)Object.assign(s.fractures[i]??={},match.fractures[i]);
+    s.fractures.length=match.fractures.length;
     s.hasInk=!!match.ink;
     if(match.ink)saveInk(s.particles,match.ink);
     index=(index+1)%count;length=Math.min(length+1,count);
@@ -167,6 +169,7 @@ const Replay=(()=>{
   function readFrame(){
     const frame=frames[(index-length+count+Math.min(length-1,Math.floor(at)))%count];
     frame.options.blood=frame.hasInk&&prefs.blood;
+    frame.options.fractures=prefs.fractures;
     const ink=frame.options.blood?loadInk(frame.particles):null;
     View.draw({...frame,ink,fx:loadEffects(frame)});
     $('#replayTime').textContent=((at/60).toFixed(1)+' s').replace('.',',');
@@ -175,7 +178,7 @@ const Replay=(()=>{
   function open(){
     if(active||!length)return;
     active=true;at=last=0;playing=true;speed=1;
-    dialogBefore=modal.innerHTML;modal.close();currentModal='replay';
+    modal.close();currentModal='replay';
     pauseButton.hidden=true;touchArea.hidden=true;container.hidden=false;
     container.innerHTML=`<div class="replayTag">Replay</div>
       <button data-act="playback" title="Pause / Wiedergabe">${icon('pause')}</button>
@@ -206,8 +209,8 @@ const Replay=(()=>{
   function close(){
     if(!active)return;
     active=false;container.hidden=true;pauseButton.hidden=false;
-    currentModal='result';modal.innerHTML=dialogBefore;modal.showModal();
-    modal.querySelector('[data-act=replay]').focus({preventScroll:true});dialogBefore=null;
+    result();
+    modal.querySelector('[data-act=replay]')?.focus({preventScroll:true});
   }
   return {reset,record,open,toggle,cycleSpeed,loop,close,get active(){return active},get length(){return length}}
 })();

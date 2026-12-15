@@ -34,7 +34,9 @@ const icons={
 const icon=(key)=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">'+icons[key]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
 const lobby=$('#lobby'), battle=$('#battle'), modal=$('#modal');
-const cpu=(hero,level=1)=>({hero,device:-1,level});
+const savedBots=loadData('botLevels',[]);
+const savedLevel=i=>Number.isInteger(savedBots?.[i])&&diffs[savedBots[i]]?savedBots[i]:0;
+const cpu=(hero,level=0)=>({hero,device:-1,level});
 const playerNames=Profiles.names;
 const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const playerName=i=>playerNames[i]||'Spieler '+(i+1);
@@ -44,7 +46,7 @@ const lastRules=loadData('duration',{});
 const cfg={tab:0,mode:0,stage:0,rounds:1,
   time:times.includes(lastRules.time)?lastRules.time:180,
   hp:hpValues.includes(lastRules.hp)?lastRules.hp:850,power:0,breakable:true,speed:1,
-  slots:[{hero:0,device:0,level:1},cpu(1),cpu(2),cpu(3)],dummy:0};
+  slots:[{hero:0,device:0,level:0},...[1,2,3].map(i=>cpu(i,savedLevel(i)))],dummy:0};
 let page=0,selected=0, tabKey=0, editKey=-1, toastTimer, arc=0, ladder=[], game=null, paused=false, currentModal='';
 for(const [i,name] of playerNames.entries()){
   const saved=Profiles.get(name);
@@ -152,7 +154,8 @@ function buildLadder(){
   ladder=Array.from({length:5},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
   arc=0;applyStage();
 }
-function applyStage(){cfg.stage=[0,5,1,6,7][arc];cfg.slots[1]=cpu(ladder[arc],[0,1,1,2,3][arc])}
+const arcadeLevels=()=>prefs.hardArcade?[0,1,1,2,3]:[0,0,1,1,2];
+function applyStage(){cfg.stage=[0,5,1,6,7][arc];cfg.slots[1]=cpu(ladder[arc],arcadeLevels()[arc])}
 // Rasterize the dry-brush VS emblem once, at 3× resolution.
 function inkLogo(){
   const canvas=$('#ink'),c=canvas.getContext('2d');
@@ -270,6 +273,11 @@ function panel(id,heading,content,wide=false,lock=false){
 function closePanel(){
   editKey=-1;
   if(currentModal==='result')return;
+  if(currentModal==='career'||currentModal==='ranking'){
+    const a=Career.back();
+    if(!a)return;
+    if(a!=='close'){clickAction(a,0);return}
+  }
   if(typeof Room!=='undefined'&&Room.active){Room.closePanel();return}
   if(Party.close())return;
   if(currentModal==='music'&&paused)AudioFX.scene('pause');
@@ -287,8 +295,27 @@ function showMode(){
 function showMaps(){
   panel('map','Arena wählen','<div class="maps">'+stages.map((name,i)=>`<button class="map" ${dataAct('chooseStage',i)} aria-pressed="${i===cfg.stage}"><img src="${stageImage(i).src}" alt=""><b>${name}</b></button>`).join('')+'</div>'+btn('chooseStage',icon('shuffle')+'Zufällige Arena',-1),true)
 }
+function botOptions(){
+  if(cfg.tab||game?.options.online)return '';
+  const bots=cfg.slots.slice(0,numPlayers()).filter(s=>s.device<0);
+  if(!bots.length)return '';
+  const level=bots.every(s=>s.level===bots[0].level)?bots[0].level:-1;
+  return title(bots.length===1?'Bot-Stärke':'Alle Bots'+(level<0?' · einzeln eingestellt':''))+
+    options('botGroup',diffs,level)
+}
+function setBotLevel(i,level){
+  const s=seat(i);
+  if(!s||s.device>=0||cfg.tab||game?.options.online||!diffs[level])return;
+  s.level=level;
+  saveData('botLevels',cfg.slots.map(s=>s.level));
+  if(game){
+    const f=game.units[i];
+    f.level=f.seat.level=level;
+    f.think=level===0 ? .78 : 0;f.bot={};f.inputs={};f.queue={}
+  }
+}
 function showRules(){
-  panel('rules','Kampfregeln',title('Erforderliche Siege')+options('rounds',['1 Sieg','2 Siege','3 Siege'],cfg.rounds-1)+
+  panel('rules','Kampfregeln',botOptions()+title('Erforderliche Siege')+options('rounds',['1 Sieg','2 Siege','3 Siege'],cfg.rounds-1)+
     title('Lebenspunkte pro Held<button type="button" class="marathon" data-act="marathon" title="5000 HP ohne Zeitlimit">'+icon('bolt')+'Marathon</button>')+options('hp',hpValues.map(h=>h+' HP'),hpValues.indexOf(cfg.hp))+
     title('Zeit pro Runde')+options('time',times.map(t=>t?t+' s':'∞'),times.indexOf(cfg.time))+
     title('Spieltempo')+options('speed',['75 %','100 %','115 %','130 %'],speeds.indexOf(cfg.speed))+
@@ -309,6 +336,7 @@ function playerPanel(i){
     (d===-1?title('Schwierigkeit')+options('level',diffs,seat(i).level):`
       <label for="nickname">Spielername</label>
       ${Party.field(i,playerNames[i])}
+      ${typeof CloudSave!=='undefined'&&CloudSave.available()?'<p class="saveHint">Beim Speichern und nach dem Kampf sichern wir dein Profil verschlüsselt auf dem Server.</p>':''}
       ${btn('profiles',icon('user')+'Profile wechseln',i)}
       <p>${useTouch()?i?'Weitere Spieler am selben Gerät brauchen ein Gamepad oder eine Tastatur. Für eigene Handys wählt „Online & Profile“.':'Du steuerst mit den Bildschirmtasten.':''}</p>
       ${title('Steuerung · Tastatur')}${options('device',[1,2,3,4].map(k=>'Set '+k),d)}
@@ -322,13 +350,15 @@ function dummyPanel(){
     '<p>Ohne Zeitlimit. Gesundheit und Ultimate laden sich automatisch auf. Im Pausenmenü kannst du die Positionen zurücksetzen.</p>'+foot())
 }
 function showArcade(){
-  panel('arcade','Arcade-Leiter','<p>Fünf Duelle mit steigender Schwierigkeit. Im letzten Kampf erwartet dich ein Boss mit mehr Leben. Du kannst verlorene Kämpfe wiederholen.</p>'+
-    ladder.map((h,i)=>`<div class="ladder ${i===arc?'now':''}"><img src="${img(h)}" alt=""><b>${i+1}. ${roster[h].name}</b><span>${stages[[0,5,1,6,7][i]]}</span>${i<arc?icon('check'):i===4?'Boss':diffs[[0,1,1,2][i]]}</div>`).join('')+
+  panel('arcade','Arcade-Leiter',options('arcadeStrength',['Entspannt','Fordernd'],prefs.hardArcade?1:0)+'<p>Fünf Duelle mit steigender Schwierigkeit. Im letzten Kampf erwartet dich ein Boss mit mehr Leben. Du kannst verlorene Kämpfe wiederholen.</p>'+
+    ladder.map((h,i)=>`<div class="ladder ${i===arc?'now':''}"><img src="${img(h)}" alt=""><b>${i+1}. ${roster[h].name}</b><span>${stages[[0,5,1,6,7][i]]}</span>${i<arc?icon('check'):i===4?'Boss':diffs[arcadeLevels()[i]]}</div>`).join('')+
     btn('newArcade',icon('shuffle')+'Neue Leiter')+foot())
 }
 const useTouch=()=>prefs.touch==='on'||prefs.touch==='auto'&&matchMedia('(pointer:coarse)').matches;
 const touchKeys=['←','→','↑','↓','Dash','Hit','Stark','S1','S2','Ult','Block'];
 function moveCommands(keys){
+  if(keys===touchKeys&&prefs.simple)return ['Spezial · nah','Spezial · fern','Kombo + Spezial · nah','Kombo + Spezial · fern',
+    'Luft · Spezial nah','Luft · Spezial fern','Ult','Nova','Block + Spezial'];
   return [keys[7],keys[8],keys[3]+' + '+keys[7],keys[3]+' + '+keys[8],'Luft · '+keys[7],'Luft · '+keys[8],keys[9],
     keys===touchKeys?'Nova':keys[7]+' + '+keys[8],keys[10]+' + '+keys[7]];
 }
@@ -346,7 +376,9 @@ function movesPanel(i){
     options('moves',cfg.slots.slice(0,numPlayers()).map((s,i)=>tag(i)+' · '+roster[s.hero].name),i)+
     '<div class="moveGrid"><div class="movelist">'+moves.map((m,j)=>`<button class="move" ${dataAct('preview',j)}><kbd>${commands[j]}</kbd><b>${m.name}</b></button>`).join('')+'</div>'+
     '<div class="demobox"><canvas id="demo" width="720" height="405" aria-label="Vorschau der Technik"></canvas><div id="demoInfo"></div></div></div>'+
-    '<p>Drücke beide Techniktasten für Nova. Für den Konter blockst du kurz vor einem Treffer und drückst Technik 1. Beide laden gemeinsam in sechs Sekunden nach. Im passiven Training kannst du den Konter direkt auslösen.</p>'+
+    (keys===touchKeys&&prefs.simple?
+      '<p>„Spezial“ wählt nach Abstand und Verfügbarkeit. Halte am Boden „Kombo“ für die zweite Variante. Blocke kurz vor einem Treffer und tippe für den Konter auf „Spezial“.</p>':
+    '<p>Drücke beide Techniktasten für Nova. Für den Konter blockst du kurz vor einem Treffer und drückst Technik 1. Beide laden gemeinsam in sechs Sekunden nach. Im passiven Training kannst du den Konter direkt auslösen.</p>')+
     (!game?btn('testMove',icon('target')+'Mit '+h.name+' trainieren',i,'primary'):foot('Zurück zur Pause')),true);
   modal.classList.add('movesModal');
   demoTechnique(previewMove)
@@ -390,10 +422,38 @@ function demoTechnique(n){
   }
   previewLoop=requestAnimationFrame(loop)
 }
-function controlsPanel(k=0){
+function assistOptions(){
+  const key=useTouch()?'Kombo':escapeHTML(getKeys(seat(0).device)[5]);
+  const touch=useTouch(),stick=touch&&prefs.simple&&prefs.joystick;
+  const modes=touch?['Joystick','Pfeile','Klassisch']:['Einfach','Klassisch'];
+  const mode=touch?(prefs.simple?(stick?0:1):2):(prefs.simple?0:1);
+  return '<div class="assistBox">'+title('Steuerung')+options('assist',modes,mode)+
+    (stick?'<p><b>Stick seitlich ziehen</b> zum Laufen, nach oben zum Springen. Halte rechts <b>Kombo</b>, um automatisch zum Gegner zu laufen und zuzuschlagen.</p>':
+      prefs.simple?'<p><b>'+key+' halten</b> · Dein Held läuft zum nächsten Gegner und schlägt zu. Mit den Richtungstasten lenkst du selbst.</p>':
+      '<p>Du steuerst jede Bewegung selbst.'+(useTouch()?' Die zwölf Tasten geben dir direkten Zugriff auf beide Techniken, Dash und schwere Schläge.':'')+'</p>')+
+    '</div>'
+}
+function touchGuide(){
+  const list=prefs.simple?[
+    ...(prefs.joystick?[
+      ['← →','Je weiter du ziehst, desto schneller läufst du.'],
+      ['↑','Springen. Zurück zur Mitte und erneut hoch für den Doppelsprung.'],
+      ['↓','Schneller fallen oder durch eine Plattform gleiten.']
+    ]:[['← →','Laufen'],['↑','Springen, erneut für Doppelsprung']]),
+    ['Block','Zum Schützen gedrückt halten'],
+    ['Spezial','Wählt eine bereite Nah- oder Ferntechnik'],['Nova','Antippen, wenn die Taste blau leuchtet'],['Ult','Bei voller Energie antippen']
+  ]:[['← → ↑ ↓','Laufen, springen und fallen'],['Hit','Für eine Kombo halten'],['Stark','Schwerer Schlag'],['Dash','Ausweichen'],['Block','Zum Schützen halten'],['S1 / S2','Technik 1 und 2'],['Nova','Nova-Angriff'],['Ult','Ultimate bei voller Energie']];
+  return '<div class="touchGuide">'+list.map(([key,help])=>'<div><b>'+key+'</b><span>'+help+'</span></div>').join('')+'</div>'+
+    (prefs.simple?'<p>Für einen Konter kurz vor dem Treffer blocken und <b>Spezial</b> antippen. Für die zweite Variante am Boden <b>Kombo</b> halten und <b>Spezial</b> antippen.</p>':'')
+}
+function controlsPanel(k=0,keyboard=false){
   tabKey=k;
   const keys=k===4?padLabels:bindings[k].map(keyLabel);
-  panel('controls','Steuerung',options('keys',['Set 1','Set 2','Set 3','Set 4','Gamepad'],k)+
+  if(useTouch()&&!keyboard){
+    panel('controls','Steuerung',assistOptions()+touchGuide()+btn('keys',icon('pad')+'Tastatur & Gamepad',k)+foot());
+    modal.classList.add('helperDialog');return
+  }
+  panel('controls','Steuerung',(useTouch()?btn('controls','Bildschirmtasten'):assistOptions())+options('keys',['Set 1','Set 2','Set 3','Set 4','Gamepad'],k)+
     '<p>'+(k===4?'Bewegen mit dem linken Stick. In der Auswahl mit A beitreten, mit ← und → die Figur wechseln. LB und RB wechseln den Spieler, LT und RT den Reiter. ↑ öffnet den Modus, ↓ die Arena, B das Spielerfeld. Y zeigt Techniken, X wählt zufällig. Start startet oder pausiert.':'Deutsche Tastatur. Klicke zum Ändern auf eine Taste. Im Menü wechseln 1–4 den Spieler, ← und → die Figur. M zeigt die Techniken, R wählt zufällig. Esc pausiert das Spiel.')+'</p>'+
     '<div class="keys">'+labels.map((s,i)=>`<div><span>${s}</span>${k===4?'<kbd>'+keys[i]+'</kbd>':btn('bind',editKey===i?'Taste …':keys[i],i,'binding '+(editKey===i?'armed':''))}</div>`).join('')+'</div>'+
     '<p class="extraMoves"><b>Nova</b> &nbsp; '+moveCommands(keys)[7]+' &nbsp; · &nbsp; <b>Konter bei Parade</b> &nbsp; '+moveCommands(keys)[8]+'</p>'+
@@ -414,7 +474,7 @@ function setBinding(code){
     bindings[tabKey][editKey]=code;saveData('keys',bindings);
     if(game)for(const s of game.roster)s.keys=getKeys(s.device);
   }
-  editKey=-1;controlsPanel(tabKey);
+  editKey=-1;controlsPanel(tabKey,true);
 }
 // One line per two bars. Read the playback clock to stay in sync across loops.
 function singAlong(){
@@ -453,7 +513,7 @@ function musicPanel(){
 function settingsPanel(){
   const slider=(key,label)=>`<label>${label}<output id="${key}Val">${prefs[key]} %</output><input type="range" min="0" max="100" data-volume="${key}" value="${prefs[key]}"></label>`;
   const toggle=(key,label)=>`<button class="toggle" data-act="pref" data-key="${key}" aria-pressed="${prefs[key]}">${label}<span></span></button>`;
-  panel('settings','Einstellungen',
+  panel('settings','Einstellungen',assistOptions()+
     slider('sfx','Soundeffekte')+slider('music','Musik')+
     btn('music',icon('play')+'Soundtrack · '+AudioFX.tracks[prefs.track])+
     title('Grafik')+options('graphics',['Auto · 120 FPS','Details','Leicht'],prefs.low?2:prefs.full?1:0)+
@@ -461,48 +521,99 @@ function settingsPanel(){
     (!game?btn('benchmark',icon('bolt')+'FPS-Test · 4 CPU · 10 s'):'')+
     toggle('fps','FPS anzeigen · F3')+toggle('smooth','Kurze Trefferpausen')+toggle('chaos','Chaos · Titanenfaust & Abpraller')+
     toggle('shake','Kamerawackeln')+toggle('numbers','Schadenszahlen')+toggle('blood','Blut & Körperteile')+
+    (prefs.blood?toggle('fractures','Knochenbrüche · Röntgen & Ton'):'')+
     title('Touch-Steuerung')+options('touch',['Automatisch','An','Aus'],['auto','on','off'].indexOf(prefs.touch))+
     (!game?btn('stats',icon('trophy')+'Statistik & Erfolge'):'')+foot())
 }
 function statsPanel(){
   const record=Profiles.get(playerNames[0])?.stats??stats;
   const goals=[['Erster Sieg',record.wins,1],['Combo-Meister',record.combo,10],['Parade-Profi',record.parries,10],['Volle Kraft',record.ults,20],['Legende',record.clears,1],['Meister der 36',record.heroes.length,36]];
-  panel('stats','Statistik & Erfolge','<p>Lokale Ergebnisse · '+escapeHTML(playerNames[0]||'Gerätebilanz')+'. Training zählt nicht.</p><div class="numbers">'+
+  panel('stats','Statistik & Erfolge',(playerNames[0]?Progress.bar(record):'')+'<p>Ergebnisse · '+escapeHTML(playerNames[0]||'Gerätebilanz')+'. Training zählt nicht.</p><div class="numbers">'+
     [['Kämpfe',record.played],['Siege',record.wins],['K. o.',record.kos],['Arcade',record.arcade+'/5']].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
+    (playerNames[0]?btn('statsSelf','Meine Kampfbilanz'):'')+btn('statsList',icon('trophy')+'Lokale Rangliste')+
     goals.map(([name,n,goal])=>`<div class="achievement ${n>=goal?'unlocked':''}">${icon('trophy')}<b>${name}</b><span>${n} / ${goal}</span></div>`).join('')+
     '<p>Schließe für „Legende“ alle fünf Arcade-Kämpfe ab. Gewinne für „Meister der 36“ mit allen Helden.</p>'+foot())
 }
 function pausePanel(){
-  panel('pause','Pause',btn('resume',icon('play')+'Weiterkämpfen',0,'primary')+btn('moves',icon('book')+'Moveset',0)+btn('controls',icon('pad')+'Steuerung')+
+  panel('pause','Pause',btn('resume',icon('play')+'Weiterkämpfen',0,'primary')+assistOptions()+botOptions()+btn('moves',icon('book')+'Moveset',0)+btn('controls',icon('pad')+'Tasten anzeigen')+
     (isTraining()?btn('dummy',icon('target')+'Trainingspartner'):'')+
     btn('settings',icon('settings')+'Einstellungen')+btn('restart',isTraining()?'Training zurücksetzen':'Kampf neu starten')+btn('leave','Zur Auswahl'));
 }
+// Genau eine Abrechnung pro abgeschlossenem Kampf. Wiederholung und
+// Profilansicht können den Ergebnisbildschirm danach beliebig oft öffnen.
+function settleMatch(me,cleared){
+  const id=Profiles.matchId(),time=Math.floor(Date.now()/1000);
+  const mode=game.options.online?'online':game.arcade?'arcade':game.raid?'raid':game.team?'team':'versus';
+  const results=[];
+  function award(record,f,personal){
+    const victory=game.winner===f.team,draw=game.winner<0;
+    record.played++;record.wins+=+victory;record.kos+=f.kos;record.combo=Math.max(record.combo,f.best);
+    record.ults+=f.ults;record.parries+=f.parries;record.clears+=+(cleared&&victory);
+    if(victory&&!record.heroes.includes(f.hero.id))record.heroes.push(f.hero.id);
+    if(game.arcade&&victory)record.arcade=Math.max(record.arcade,game.options.arc+1);
+    if(!personal)return;
+    record.losses+=+(!victory&&!draw);record.draws+=+draw;
+    if(!victory){record.lastBreak=time;record.streakStart=0}
+    else if(!record.streak)record.streakStart=time;
+    record.streak=victory?record.streak+1:0;
+    record.bestStreak=Math.max(record.streak,record.bestStreak);
+    record.damage+=f.damage;record.hits+=f.hits;
+    record.bestDamage=Math.max(record.bestDamage,f.damage);
+    record.rounds+=game.round;record.roundWins+=game.wins[f.team];
+    if(game.options.online){record.onlinePlayed++;record.onlineWins+=+victory}
+    const hero=f.hero.index;
+    record.byHero[hero][0]++;record.byHero[hero][1]+=+victory;
+    record.history.unshift({id,time,hero,stage:game.stage,mode,result:victory?'win':draw?'draw':'loss',
+      damage:f.damage,kos:f.kos,combo:f.best})
+  }
+  award(stats,game.roster[me],false);
+  saveData('stats',stats);
+  for(const f of game.roster){
+    if(f.device<0||!f.profileId||game.options.online&&f.i!==me)continue;
+    const was=Profiles.byId(f.profileId);
+    if(!was)continue;
+    const now=Profiles.recordId(f.profileId,f.hero.index,record=>award(record,f,true));
+    if(!now)continue;
+    results[f.i]={before:was.stats,after:now.stats};
+    if(typeof CloudSave!=='undefined')CloudSave.enable(now.name)
+  }
+  return results
+}
+function scoreCards(){
+  return '<div class="matchRecords">'+game.roster.map(f=>{
+    const row=game.results[f.i],p=row&&Profiles.byId(f.profileId);
+    if(!p)return '';
+    const level=Progress.rank(row.after),xp=level.xp-Progress.rank(row.before).xp;
+    const s=p.stats,quote=s.played?Math.round(s.wins*100/s.played):0;
+    const info=typeof CloudSave!=='undefined'&&CloudSave.available()?CloudSave.info(p.name):null;
+    const status=info?'<small data-cloud-status="'+f.profileId+'">'+escapeHTML(info.text)+'</small>':
+      '<small>'+(Profiles.persistent?'Auf diesem Gerät gespeichert':'Nur für diese Sitzung')+'</small>';
+    return '<button class="matchRecord" '+dataAct('matchStats',f.i)+'><img src="'+img(f.hero.index)+'" alt="">'+
+      '<span><b>'+escapeHTML(p.name)+'</b><strong>'+s.wins+(s.wins===1?' Sieg':' Siege')+' · '+quote+' %</strong>'+
+      '<small>Level '+level.level+' · +'+xp+' XP'+(s.streak>1?' · '+s.streak+' Siege in Folge':'')+'</small>'+status+'</span>'+icon('next')+'</button>'
+  }).join('')+'</div>'
+}
 function result(){
+  if(!game||game.practice||game.phase!=='done')return;
   const me=game.options.localSeat??0,s=game.roster[me];
   const won=game.winner===s.team,draw=game.winner<0;
   const champ=game.units.find(f=>f.team===game.winner);
   const next=game.arcade&&won&&arc<4,cleared=game.arcade&&won&&arc===4;
-  function award(record,f){
-    const victory=game.winner===f.team;
-    record.played++;record.wins+=+victory;record.kos+=f.kos;record.combo=Math.max(record.combo,f.best);
-    record.ults+=f.ults;record.parries+=f.parries;record.clears+=+cleared;
-    if(victory&&!record.heroes.includes(f.hero.id))record.heroes.push(f.hero.id);
-    if(game.arcade&&victory)record.arcade=Math.max(record.arcade,arc+1)
+  if(!game.results){
+    game.results=settleMatch(me,cleared);
+    AudioFX.scene('result');AudioFX.play(won?'win':'lose')
   }
-  award(stats,s);
-  for(const f of game.roster){
-    if(f.device<0||game.options.online&&f.i!==me)continue;
-    Profiles.record(f.profile,f.hero.index,record=>award(record,f))
-  }
-  saveData('stats',stats);
-  AudioFX.scene('result');AudioFX.play(won?'win':'lose');
+  const own=game.results[me];
   const line=draw?'Unentschieden':game.team?(won?'Team Blau':game.raid?'Der Boss':'Team Rot')+' gewinnt':escapeHTML(champ.seat.profile||champ.hero.name)+' gewinnt';
   panel('result',cleared?'Arcade geschafft!':line,
     (champ?`<div class="victor"><img src="${img(champ.hero.index)}" alt=""><b>${escapeHTML(game.team?line:champ.seat.display)}</b></div>`:'')+
-    '<div class="score"><small>Kämpfer</small><small>Siege</small><small>Schaden</small><small>Kombo</small><small>K. o.</small>'+
+    '<div class="score"><small>Kämpfer</small><small>Runden</small><small>Schaden</small><small>Kombo</small><small>K. o.</small>'+
     game.roster.map(f=>`<b style="color:${f.tint}">${escapeHTML(f.display)}</b><span>${game.wins[f.team]}</span><span>${f.damage}</span><span>${f.best}</span><span>${f.kos}</span>`).join('')+'</div>'+
-    (game.options.online?btn('roomReturn','Zurück in den Raum',0,'primary')+btn('roomExit','Raum verlassen'):
-    btn(next?'nextArcade':cleared?'againArcade':'restart',next?'Nächster Kampf':cleared?'Neue Arcade-Leiter':game.arcade?'Nochmal versuchen':'Revanche',0,'primary')+
+    (own?Progress.summary(own.before,own.after):'')+
+    (game.options.online?btn('roomReturn','Zurück in den Raum',0,'primary'):
+    btn(next?'nextArcade':cleared?'againArcade':'restart',next?'Nächster Kampf':cleared?'Neue Arcade-Leiter':game.arcade?'Nochmal versuchen':'Revanche',0,'primary'))+
+    title('Gesamtbilanz')+scoreCards()+
+    (game.options.online?btn('roomExit','Raum verlassen'):
     (Replay.length?btn('replay',icon('play')+'Letzte Sekunden ansehen'):'')+
     btn('leave','Zur Auswahl')),true,true)
 }
@@ -520,9 +631,14 @@ function assignDevice(d){
   renderMenu();playerPanel(selected)
 }
 function clickAction(a,n,el){
+  if(a.startsWith('career')&&Career.action(a,n,el))return;
   if(currentModal==='player'&&['controller','device','pad'].includes(a))Party.acceptLocal();
   const refresh=()=>{if(!game)renderMenu()};
   switch(a){
+    case 'matchStats':Career.show(Profiles.byId(game.roster[n].profileId),'toResult');break;
+    case 'toResult':result();break;
+    case 'statsList':Career.board('stats');break;
+    case 'statsSelf':Career.show(Profiles.get(playerNames[0]),'stats');break;
     case 'replay':Replay.open();break;
     case 'playback':Replay.toggle();break;
     case 'replaySpeed':Replay.cycleSpeed();break;
@@ -536,7 +652,14 @@ function clickAction(a,n,el){
       if(n)seat(selected).device=-1;
       else if(!human(selected))seat(selected).device=[selected,0,1,2,3].find(d=>!cfg.slots.some(s=>s.device===d));
       renderMenu();playerPanel(selected);break;
-    case 'level':seat(selected).level=n;renderMenu();closePanel();break;
+    case 'level':setBotLevel(selected,n);renderMenu();closePanel();break;
+    case 'botGroup':
+      for(let i=1;i<numPlayers();i++)if(!human(i))setBotLevel(i,n);
+      if(game)pausePanel();else{renderMenu();showRules()}
+      break;
+    case 'arcadeStrength':
+      prefs.hardArcade=!!n;saveData('prefs',prefs);
+      applyStage();renderMenu();showArcade();break;
     case 'device':case 'pad':assignDevice((a==='pad'?4:0)+n);break;
     case 'random':changeHero(pick(roster.filter(h=>h.index!==seat(selected).hero)).index);break;
     case 'mode':showMode();break;
@@ -551,7 +674,12 @@ function clickAction(a,n,el){
     case 'dummy':case 'botlevel':
       if(currentModal==='dummy'){
         if(a==='botlevel')seat(1).level=n;else cfg.dummy=n;
-        if(game){game.options.dummy=cfg.dummy;game.units[1].level=seat(1).level}
+        if(game){
+          const bot=game.units[1];
+          game.options.dummy=cfg.dummy;
+          bot.level=bot.seat.level=seat(1).level;
+          bot.think=bot.level===0 ? .78 : 0;bot.bot={};bot.inputs={};bot.queue={}
+        }
         refresh()
       }
       dummyPanel();break;
@@ -559,8 +687,20 @@ function clickAction(a,n,el){
     case 'arcade':showArcade();break;
     case 'newArcade':buildLadder();renderMenu();showArcade();break;
     case 'controls':editKey=-1;controlsPanel(Math.min(4,seat(0).device));break;
-    case 'keys':editKey=-1;controlsPanel(n);break;
-    case 'bind':editKey=n;controlsPanel(tabKey);break;
+    case 'assist':
+      if(useTouch()){
+        prefs.simple=n!==2;
+        if(prefs.simple)prefs.joystick=n===0
+      }else prefs.simple=n===0;
+      saveData('prefs',prefs);editKey=-1;
+      if(game){clearKeys();configureTouch()}
+      if(currentModal==='roomPause')Room.showPause();
+      else if(currentModal==='pause')pausePanel();
+      else if(currentModal==='settings')settingsPanel();
+      else controlsPanel(tabKey);
+      break;
+    case 'keys':editKey=-1;controlsPanel(n,true);break;
+    case 'bind':editKey=n;controlsPanel(tabKey,true);break;
     case 'laptop':{
       // Keep every binding unique, swapping any key already assigned elsewhere.
       const compact='ArrowLeft ArrowRight ArrowUp ArrowDown ShiftRight KeyM Comma KeyP BracketLeft BracketRight Period'.split(' ');
@@ -571,11 +711,11 @@ function clickAction(a,n,el){
       });
       editKey=-1;saveData('keys',bindings);
       if(game)for(const s of game.roster)s.keys=getKeys(s.device);
-      controlsPanel(1);break
+      controlsPanel(1,true);break
     }
     case 'defaults':bindings=defaults.map(r=>r.slice());saveData('keys',bindings);editKey=-1;
       if(game)for(const s of game.roster)s.keys=getKeys(s.device);
-      controlsPanel(tabKey);break;
+      controlsPanel(tabKey,true);break;
     case 'preview':demoTechnique(n);break;
     case 'moves':movesPanel(el.dataset.n==null?selected:n);break;
     case 'testMove':{
@@ -594,7 +734,9 @@ function clickAction(a,n,el){
       else if(a==='touch')prefs.touch=['auto','on','off'][n];else prefs[key]=!prefs[key];
       if(game){
         game.options.smooth=prefs.smooth;game.options.chaos=prefs.chaos;game.options.numbers=prefs.numbers;game.options.low=prefs.low;game.options.blood=prefs.blood;
+        game.options.fractures=prefs.fractures;
         if(!prefs.blood)game.ink=null;
+        if(!prefs.blood||!prefs.fractures)game.fractures.length=0;
         configureTouch()
       }
       saveData('prefs',prefs);settingsPanel();break
