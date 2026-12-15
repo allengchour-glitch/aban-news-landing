@@ -97,3 +97,9 @@ Keine Änderung an bestehenden Terminen. Der Offline-Test zum Cascade-Ton erkenn
 ## R473 · Rückmeldung zur Cascade-Musik
 
 **15.12.2026 · Hörprobe abgelehnt.** Der Inhaber hat zur 18-sekündigen Cascade-Fassung aus R472 «musik nein» und «passt nicht» geschrieben. Diese Fassung weder für Beiträge noch für Werbung verwenden. Die Tonwahl für den Master bleibt offen. [Tonprüfung](kaufwege-1512-r472/ton.md)
+
+## R475 · Cascade im Shop und im Schnitt
+
+Shopify 15431606829441. Modell 1 ist goldfarben, Modell 2 silberfarben. Beide kosten CHF 26.90. Titel, Beschreibungen und SEO auf Deutsch und Französisch korrigiert, vier französische Bildtexte ergänzt. Bei 390 × 844 in Chromium stimmten vier Direktlinks und die Modellwechsel in beide Richtungen je Sprache mit Foto, URL und Formular-ID überein. Keine Bestellung ausgelöst. Lokaler CSS-Test für Cascade spart bei 390 Pixeln Breite 303 Pixel Leerraum. Bei 390 × 1210 ist die Modellwahl damit direkt erreichbar. Theme unverändert. Zoom und Video noch prüfen. Zwei deutsche Bildtexte bei Modell 2 nennen noch Gold. Separates Ja für Tragefoto 77410490319239 und Paarfoto 77410490352007 angefragt. Vor einer Änderung aktuelle Zuordnung und danach FR-Übersetzungen gegenprüfen.
+
+18 Sekunden als Schnittprojekt mit drei Texteinblendungen und 44 Marken vorbereitet. Die Originale A, B und C sowie Schnitt- und Werberechte fehlen. R472 bleibt abgelehnt. Kein fertiger Film, kein neuer Termin und keine Werbeausgabe. [Prüfbeleg und Schnittdaten](kaufwege-1512-r475/cascade.md)
