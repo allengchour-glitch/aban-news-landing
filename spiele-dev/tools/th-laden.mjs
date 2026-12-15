@@ -22,6 +22,8 @@ const SONDE = `function(was,arg){
   if(was==="tp"){s.x=arg[0];s.z=arg[1];s.state="idle";s.path=[];s.mesh.position.set(s.x,0,s.z);followSim=s;return 1;}
   if(was==="geld"){geld=arg;geldLast=arg;return geld;}
   if(was==="kauf"){var gv=geld,lv=liebe,r=kaufen(arg,0);return {ok:r,kostet:gv-geld,liebe:liebe-lv,liebeVor:lv};}
+  if(was==="gesperrt"){geld=arg;geldLast=arg;var m9=document.getElementById("ladenMenue");if(m9)m9.remove();ladenMenue();
+    var o={};document.querySelectorAll("#ladenMenue button[data-ware]").forEach(function(b){o[b.dataset.ware]=b.disabled;});return o;}
   if(was==="laden"){var L=kmLaden({x:arg[0],z:arg[1]});return {name:L.name,innen:!!L.innen};}
   return {L:LADEN,geld:geld,inv:stats.inv||{},liebe:liebe,eink:stats.einkaeufe|0,
           knopf:getComputedStyle(document.getElementById("shopBtn")).display,
@@ -62,9 +64,9 @@ const bl = await tu('kauf', 'blumen')
 pruef('4  Blumen: 120 $ weg, Liebe steigt (oder steht schon auf 100)', bl.ok === true && bl.kostet === 120 && (bl.liebe > 0 || bl.liebeVor >= 100), JSON.stringify(bl))
 await tu('geld', 100)
 const arm = await tu('kauf', 'maske'); n = await tu()
-await page.evaluate(() => { const b = document.getElementById('shopBtn'); b.click(); if (!document.getElementById('ladenMenue')) b.click() })
 pruef('5  ohne Geld: kein Kauf, kein Vorrat, nichts abgebucht', arm.ok === false && arm.kostet === 0 && !n.inv.maske, JSON.stringify([arm, n.inv]))
-pruef('5  die teuren Waren sind im Menue gesperrt', await page.evaluate(() => { const b = document.querySelector('#ladenMenue button[data-ware="maske"]'); return !!b && b.disabled }))
+const sp = await tu('gesperrt', 100)   /* Geld setzen und Menue neu zeichnen in EINEM Schritt: dazwischen darf kein Lohn eingehen */
+pruef('5  mit 100 $: Snacks frei, Blumen, Dietrich und Maske gesperrt', sp.snack === false && sp.blumen === true && sp.dietrich === true && sp.maske === true, JSON.stringify(sp))
 const nah = await tu('laden', [L.x + 10, L.z]), fern = await tu('laden', [600, 100])
 pruef('6  Ueberfall nahe am Laden: Kasse im Innenraum', nah.innen === true, JSON.stringify(nah))
 pruef('6  weit weg: kein Innenraum, Ersatzort', fern.innen === false, JSON.stringify(fern))

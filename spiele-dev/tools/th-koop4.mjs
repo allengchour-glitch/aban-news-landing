@@ -167,16 +167,16 @@ await g2.waitForTimeout(1500); await wach()
 pruef('beim Absender steht sie nicht doppelt', (await lies(g2)).chat.split(wort).length - 1 === 1)
 
 console.log('\n6  Geld')
-const g0 = (await lies(host)).geld
 await tu(g1, 'geld', 77)
-for (const p of [host, g1, g2, g3]) {
-  const z = await bis(p, (s) => s.geld === g0 + 77, 120)
-  pruef(`${p._tag}: Geld ${g0 + 77}`, !!z, 'hat ' + (await lies(p)).geld)
-}
+await g1.waitForTimeout(2500); await wach()
+for (const p of [g1, g2, g3]) pruef(`${p._tag}: Kontostand wie beim Host`, await gleichGeld(p), JSON.stringify([(await lies(p)).geld, (await lies(host)).geld]))
 
 console.log('\n8  Koop-Einsaetze zu viert')
 const alle4 = [host, g1, g2, g3]
 const okZahl = (z) => z.km.z.filter((q) => q[2]).length
+/* ⚠️ Geld nie als absolute Zahl pruefen: nebenbei sammeln die Figuren Muenzen ein (gemessen: +34, +100 mitten
+   im Lauf). Geprueft wird der vom Einsatz GEBUCHTE Lohn (KM.lohn) und dass Gast und Host denselben Kontostand zeigen. */
+async function gleichGeld(p) { for (let i = 0; i < 60; i++) { const [a, b] = await Promise.all([lies(host), lies(p)]); if (a.geld === b.geld) return true; await p.waitForTimeout(700); await wach() } return false }
 /* a) Sammelrausch: ein GAST stoesst an, der Host rechnet */
 await tu(g1, 'km', 'sammeln')
 let k = await bis(host, (z) => z.km.an && z.km.id === 'sammeln', 100)
@@ -189,8 +189,8 @@ pruef('Figur 3 auf Kiste 1: genau eine Kiste zaehlt', !!z1, JSON.stringify((awai
 pruef('Gast 2 sieht 1 von 13', !!(await bis(g2, (z) => okZahl(z) === 1 && /1 \/ 13/.test(z.km.hud), 100)), (await lies(g2)).km.hud)
 for (let i = 1; i < 13; i++) { await tu(host, 'tp', [2, k.km.z[i][0], k.km.z[i][1]]); await bis(host, (z) => !z.km.an || okZahl(z) >= i + 1, 60) }
 const fertig = await bis(host, (z) => !z.km.an, 100)
-pruef('alle Kisten: Einsatz endet, Lohn 13 x 110 $', !!fertig && fertig.geld === geldVor + 1430, 'Geld ' + (await lies(host)).geld + ' statt ' + (geldVor + 1430))
-for (const p of [g1, g2, g3]) pruef(`${p._tag}: Einsatz aus, Geld gleich`, !!(await bis(p, (z) => !z.km.an && z.geld === geldVor + 1430 && z.km.sicht === 0, 100)), JSON.stringify([(await lies(p)).geld, (await lies(p)).km.an]))
+pruef('alle Kisten: Einsatz endet, Lohn 13 x 110 $', !!fertig && fertig.km.lohn === 1430 && fertig.geld >= geldVor + 1430, 'Lohn ' + (await lies(host)).km.lohn)
+for (const p of [g1, g2, g3]) pruef(`${p._tag}: Einsatz aus, Ziele weg, Geld wie beim Host`, !!(await bis(p, (z) => !z.km.an && z.km.sicht === 0, 100)) && await gleichGeld(p), JSON.stringify([(await lies(p)).geld, (await lies(host)).geld]))
 
 /* b) Auf Position: erst wenn ALLE stehen */
 await tu(host, 'km', 'platten')
@@ -228,8 +228,8 @@ if (k) {
   pruef('drei am Fluchtpunkt reichen nicht', (await lies(host)).km.an === true)
   await tu(host, 'tp', [3, fz[0], fz[1] + 1])
   const ende = await bis(host, (z) => !z.km.an, 80)
-  pruef('alle vier da: Beute ausgezahlt, Fahndung aufgehoben', !!ende && ende.geld === gu + ph2.km.beute && ende.wanted === 0, JSON.stringify(ende && [ende.geld - gu, ph2.km.beute, ende.wanted]))
-  pruef('Gast 1: gleiches Geld, Fahndung 0', !!(await bis(g1, (z) => z.geld === gu + ph2.km.beute && z.wanted === 0, 80)), JSON.stringify([(await lies(g1)).geld, (await lies(g1)).wanted]))
+  pruef('alle vier da: Beute ausgezahlt, Fahndung aufgehoben', !!ende && ende.km.lohn === ph2.km.beute && ende.geld >= gu + ph2.km.beute && ende.wanted === 0, JSON.stringify(ende && [ende.km.lohn, ph2.km.beute, ende.wanted]))
+  pruef('Gast 1: gleiches Geld, Fahndung 0', !!(await bis(g1, (z) => z.wanted === 0 && !z.km.an, 80)) && await gleichGeld(g1), JSON.stringify([(await lies(g1)).geld, (await lies(g1)).wanted]))
 }
 
 /* d) Staffellauf: niemand zweimal hintereinander */

@@ -693,7 +693,7 @@
       var sess = MP.join(k === 1 ? gameId : gameId + "~" + k, code); inner = sess;
       sess.onMessage(function (d) {
         if (inner !== sess) return;
-        if (d && d.t === "__platz") { drin(d.k | 0, d.max | 0); return; }
+        if (d && d.t === "__platz") { if (!ok) drin(k, d.max | 0); else if (d.max) outer.max = d.max | 0; return; }
         if (ok) outer._emit(d);
       });
       function st(s) {
@@ -705,8 +705,14 @@
           outer._setStatus("closed");
         } else if (s === "connected") {
           if (ok) outer._setStatus("connected");
-          /* Host ohne Mehrspieler-Schicht (alter Stand im Cache) schickt nie "__platz" */
-          else if (!alt) alt = setTimeout(function () { if (!ok && !zu && inner === sess && sess.status === "connected") drin(1, 2); }, 2500);
+          /* ⚠️ DEN PLATZ KENNT DER GAST SELBST: es ist der, auf dem die Verbindung zustande kam.
+             Die erste Fassung wartete 2,5 s auf "__platz" und nahm sonst Platz 1 an — auf einem
+             langsamen Geraet kam die Nachricht spaeter, und ein Gast auf Platz 3 hielt sich fuer
+             Platz 1 (gemessen im Vier-Seiten-Lauf: zwei Spieler steuerten dieselbe Figur).
+             Platz 2 und 3 gibt es nur bei einem Mehrspieler-Host, dort gilt k sofort. Nur auf
+             Platz 1 wird kurz gewartet, um einen alten Host ohne diese Schicht zu erkennen. */
+          else if (k > 1) drin(k, max);
+          else if (!alt) alt = setTimeout(function () { if (!ok && !zu && inner === sess && sess.status === "connected") drin(1, 2); }, 6000);
         } else if (s === "lost") { if (ok) outer._setStatus("lost"); }
       }
       sess.onStatus(st);

@@ -316,7 +316,7 @@ canvas{display:block}
 #emoteBar button{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:2px solid #e8b04a;background:rgba(255,253,246,.98);font-size:1.6rem;cursor:pointer;box-shadow:0 4px 12px rgba(60,40,10,.22);line-height:1}
 #emoteBar button:active{transform:scale(.9)}
 #hideBtn{position:fixed;right:134px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,200,80,.96);box-shadow:0 6px 18px rgba(120,80,20,.34);font-size:1.4rem;cursor:pointer;display:none}
-#kmBtn{position:fixed;right:258px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(58,154,208,.96);box-shadow:0 6px 18px rgba(20,60,100,.34);font-size:1.4rem;cursor:pointer;display:none}
+#kmBtn{position:fixed;right:72px;bottom:calc(184px + env(safe-area-inset-bottom));z-index:22;width:52px;height:52px;border-radius:50%;border:0;background:rgba(58,154,208,.96);box-shadow:0 6px 18px rgba(20,60,100,.34);font-size:1.4rem;cursor:pointer;display:none}
 #kmMenue,.km-dialog{position:fixed;inset:0;z-index:60;background:rgba(20,24,30,.55);display:flex;align-items:center;justify-content:center;padding:14px}
 #kmMenue .karte,.km-dialog .karte{background:#fffaf0;color:#2a2620;border-radius:18px;max-width:440px;width:100%;max-height:86vh;overflow:auto;padding:16px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 #kmMenue h2,.km-dialog h2{margin:0 0 4px;font-size:1.15rem}
@@ -17611,7 +17611,7 @@ function kmDef(id){for(var i=0;i<KM_DEFS.length;i++)if(KM_DEFS[i].id===id)return
 function kmSpieler(){var a=[0];if(MPs)for(var i=1;i<MAX_SP;i++)if(spielerDa(i)&&sims[i]&&!sims[i].weg)a.push(i);return a;}
 function kmPos(i){if(i===meinSi()&&(!MPs||mpHost))return spielerPos();var q=sims[i];return {x:q.x,z:q.z};}
 function kmMitte(){var a=kmSpieler(),x=0,z=0;a.forEach(function(i){var p=kmPos(i);x+=p.x;z+=p.z;});return {x:x/a.length,z:z/a.length};}
-function kmFrei(x,z){return x>WELT.x0+25&&x<WELT.x1-25&&z>WELT.z0+25&&z<WELT.z1-25&&!imBau(x,z)&&!inSolid(x,z)&&!(typeof imWasser==="function"&&imWasser(x,z));} /* imBau: auch das INNERE eines Gebaeudes zaehlt, inSolid kennt nur die Wand */
+function kmFrei(x,z){return x>WELT.x0+25&&x<WELT.x1-25&&z>WELT.z0+25&&z<WELT.z1-25&&!imBau(x,z)&&!inSolid(x,z)&&!imProp(x,z)&&!(typeof imWasser==="function"&&imWasser(x,z));} /* imBau: auch das INNERE eines Gebaeudes zaehlt, inSolid kennt nur die Wand */
 /* Ein begehbarer Punkt im Ring rmin..rmax um (mx,mz), mit Abstand zu schon vergebenen Zielen. */
 function kmPunkt(mx,mz,rmin,rmax,meid,abst){
   for(var v=0;v<120;v++){var w=Math.random()*6.283,r=rmin+Math.random()*(rmax-rmin)*(v<80?1:1.6),x=mx+Math.sin(w)*r,z=mz+Math.cos(w)*r;
@@ -17827,6 +17827,90 @@ function imVerkehrsAuto(x,z){
     var dz=z-v.mesh.position.z;if(dz>6||dz<-6)continue;
     if(Math.abs(dx*v._fx+dz*v._fz)<2.5&&Math.abs(-dx*v._fz+dz*v._fx)<1.1)return true;}
   return false;}
+/* 🧱 HINDERNISSE ZU FUSS (User: "nicht durch Wände oder Gegenstand laufen").
+   Bis hierher hielten die Aussenwaende grosser Gebaeude (WORLD_SOLIDS) und die Waende des
+   eigenen Hauses (edgeBlocked in steerMove). Durch alles andere lief man hindurch: Moebel,
+   Baeume, Laternen, Baenke, Buden. Zwei neue Quellen, beide aus dem, was wirklich in der Welt
+   steht (keine zweite Liste von Hand):
+     1. (Hauswaende gab es schon — per Gegenprobe gemessen, eine zweite Pruefung war doppelt.)
+     2. Moebel: der echte Kasten des Modells (Box3), 0,1 m eingezogen. Wandbilder,
+        Deckenlampen, Teppiche und alles Flache zaehlen nicht.
+     3. Stadt: jedes feste Modell aus `_gebaeude`. Baeume und Masten sperren nur den Stamm,
+        kleine Dinge ihren Kasten, gebaeudegrosse Modelle OHNE eigenen Kollider den ganzen
+        Kasten (das sind die Funde von th-mauern).
+   Regel gegen Einsperren: wer schon IN einem Kasten steht (hingesetzt, hineingestellt,
+   Modell kam spaeter), darf hinaus. Die Figur hat 0,25 m Koerperradius.
+   Grenzen: Bewohner, die das Spiel selbst fuehrt (Wegsuche), und Autos sind hiervon nicht erfasst. */
+var KOERPER=0.25,PROP_ZELLE=8,PROP_GRID={},PROP_N=-1,PROP_T=0,PROP_ZAHL=0;
+var PROP_DURCH=/rampe|treppe|steg|bruecke|teppich|platte|belag|markier|gleis|schiene|zebra|dach|pavillon|pergola|bogen|portal|arkade|eingang|blume|gras|schilf|rabatte|beet|busch|hecke|strauch|pflanz|landebahn|vorfahrt|anleger|landeplatz|hang|rodel|zelt|unterstand|tribuene|kaimauer|fahne|wimpel|girlande|seil|kabel|leine|spielturm|schaukel|klettergeruest|rutsche|wippe|kran|tor\b|grillplatz|eisbahn|dock|sandkasten|terrasse|auto|wagen|bus|lkw|limousine|kombi|sportwagen|lieferwagen|bagger|radlader|mischer|boot|schiff|gondel|zug|lok|tram|ente|schwan|katze|hund|reh|hase|heli|ballon|flugzeug|vogel|fisch|kuh|schaf|pferd|huhn/i;
+var PROP_STAMM=/baum|eiche|buche|ahorn|birke|fichte|tanne|pappel|weide|kastanie|linde|erle|ulme|kiefer|zypresse|palm|olive/i;
+var PROP_MAST=/laterne|mast|leuchte|ampel|schild|bake|pylon|schirm|kandelaber|stange|pfosten|wegweiser/i;
+var PROP_LISTE=[];
+function propsBauen(){
+  var G=window._gebaeude||[],bb=new THREE.Box3();PROP_GRID={};PROP_ZAHL=0;PROP_LISTE=[];
+  var halbX=GW*CS/2,halbZ=GH*CS/2;
+  for(var i=0;i<G.length;i++){var w=G[i];if(!w||!w.parent)continue;var ud=w.userData||{};
+    if(ud.nieAusblenden||ud._bewegt||w._bewegt)continue;
+    var d=ud.datei||"";if(!d||PROP_DURCH.test(d))continue;
+    /* ⚠️ DER KASTEN LIEGT IM MODELL, NICHT IN DER WELT. Ein achsparalleler Weltkasten
+       macht aus einem schraeg stehenden Zaun (2,9 x 0,2 m) ein 2,1 x 2,1 m grosses
+       Quadrat — gemessen an th4_zaun_holz, th21_bauzaun_modul und th39_leitplanke.
+       Darum wird das Modell einmal OHNE seine Drehung vermessen und die Drehung beim
+       Punkttest zurueckgerechnet. Neu gemessen wird nur, wenn sich das Objekt bewegt hat. */
+    var ry=w.rotation.y,pk=w.position.x.toFixed(2)+"|"+w.position.z.toFixed(2)+"|"+w.scale.x.toFixed(3),kb=ud._pb;
+    if(ud._pk!==pk||!kb){
+      var dreh=(w.parent===scene&&Math.abs(w.rotation.x)<1e-4&&Math.abs(w.rotation.z)<1e-4&&ry!==0);
+      if(dreh){w.rotation.y=0;w.updateMatrix();w.updateMatrixWorld(true);}
+      bb.setFromObject(w);
+      if(dreh){w.rotation.y=ry;w.updateMatrix();w.updateMatrixWorld(true);}
+      if(!isFinite(bb.min.x)||!isFinite(bb.max.z))continue;
+      kb=ud._pb=[(bb.min.x+bb.max.x)/2-w.position.x,(bb.min.z+bb.max.z)/2-w.position.z,(bb.max.x-bb.min.x)/2,(bb.max.z-bb.min.z)/2,bb.min.y,bb.max.y,dreh?1:0];ud._pk=pk;}
+    var r=kb[6]?ry:0,co=Math.cos(r),si=Math.sin(r);
+    var bx=kb[2]*2,bz=kb[3]*2,h=kb[5]-Math.max(0,kb[4]);
+    if(h<0.6||kb[4]>0.7)continue;                                 /* flach oder schwebend */
+    var mx=w.position.x+kb[0]*co+kb[1]*si,mz=w.position.z-kb[0]*si+kb[1]*co,hw,hd,art;
+    if(Math.abs(mx)<halbX&&Math.abs(mz)<halbZ)continue;             /* eigenes Grundstueck: dort gelten Waende und Moebel */
+    var sockel=/stuetze/i.test(d);   /* Seilbahnstuetze: schlanker Mast auf einem Betonsockel, der breite Kasten kommt vom Ausleger oben (Bild b_stuetze) */
+    if(sockel||PROP_STAMM.test(d)||PROP_MAST.test(d)){art=(PROP_MAST.test(d)||sockel)?"mast":"stamm";   /* Mast zuerst: in «Oberleitungsmast» steckt «erle» */
+      hw=hd=sockel?Math.min(bx,bz)*0.12:(art==="mast"?0.22:Math.min(0.45,Math.max(0.2,Math.min(bx,bz)*0.08)));
+      /* Stamm und Mast stehen am Ursprung des Modells, nicht in der Mitte von Krone oder Ausleger. */
+      if(Math.hypot(w.position.x-mx,w.position.z-mz)<Math.max(bx,bz)/2+0.5){mx=w.position.x;mz=w.position.z;}
+      co=1;si=0;}
+    else{if(Math.max(bx,bz)>26)continue;                            /* Gelaende, Hallen, Baender */
+      art=Math.min(bx,bz)>=4?"gross":"klein";
+      if(art==="gross"&&imBau(mx,mz))continue;                      /* Gebaeude mit eigenem Kollider (Tuer!) */
+      hw=Math.max(0.15,bx/2-0.12);hd=Math.max(0.15,bz/2-0.12);}
+    var p={x:mx,z:mz,hw:hw+KOERPER,hd:hd+KOERPER,c:co,s:si};PROP_ZAHL++;PROP_LISTE.push([d,art,p]);
+    var R=Math.hypot(p.hw,p.hd);
+    var g0=Math.floor((mx-R)/PROP_ZELLE),g1=Math.floor((mx+R)/PROP_ZELLE),h0=Math.floor((mz-R)/PROP_ZELLE),h1=Math.floor((mz+R)/PROP_ZELLE);
+    for(var gx=g0;gx<=g1;gx++)for(var gz=h0;gz<=h1;gz++){var k=gx+"_"+gz;(PROP_GRID[k]||(PROP_GRID[k]=[])).push(p);}}
+  PROP_N=G.length;}
+/* Die Welt waechst nach (GLB-Ladungen) und der Entwirrer rueckt Objekte noch einmal:
+   darum alle 6 s nachsehen und neu bauen, bis die Ladung steht; danach nur bei neuer Zahl. */
+var PROP_NACH=4;
+function propsTakt(dt){PROP_T-=dt;if(PROP_T>0)return;PROP_T=6;
+  var n=(window._gebaeude||[]).length,laed=(window._ladeOffen|0)>0;
+  if(laed)PROP_NACH=4;                       /* nach der letzten Ladung noch viermal: der Entwirrer rueckt spaet */
+  if(n!==PROP_N||laed||PROP_NACH>0){propsBauen();if(!laed)PROP_NACH--;}}
+function imProp(x,z){var b=PROP_GRID[Math.floor(x/PROP_ZELLE)+"_"+Math.floor(z/PROP_ZELLE)];if(!b)return false;
+  for(var i=0;i<b.length;i++){var p=b[i],dx=x-p.x,dz=z-p.z,lx=dx*p.c-dz*p.s,lz=dx*p.s+dz*p.c;if(lx>-p.hw&&lx<p.hw&&lz>-p.hd&&lz<p.hd)return true;}return false;}
+var MOEBEL_DURCH=/^boden|teppich|gemaelde|^bild|wandregal|wanduhr|spiegel|deckenlampe|dartscheibe|rosenbogen|^beet|teich|pool|^hund/;
+var _moebelBB=null;
+function moebelKasten(f){
+  var key=f.gx+","+f.gy+","+f.rot+","+(f.lv||1);
+  if(f._kbKey===key&&f._kb!==undefined)return f._kb;
+  f._kbKey=key;f._kb=null;
+  if(!f.mesh||!f.def||f.def.car||MOEBEL_DURCH.test(f.id))return null;
+  if(!_moebelBB)_moebelBB=new THREE.Box3();var bb=_moebelBB.setFromObject(f.mesh);
+  if(!isFinite(bb.min.x)||!isFinite(bb.max.z)){f._kbKey=null;return null;}      /* Modell noch nicht geladen: spaeter erneut */
+  if(bb.max.y-Math.max(0,bb.min.y)<0.35||bb.min.y>0.9)return null;             /* flach oder an der Wand/Decke */
+  var hw=(bb.max.x-bb.min.x)/2-0.1,hd=(bb.max.z-bb.min.z)/2-0.1;if(hw<0.12||hd<0.12)return null;
+  f._kb={x:(bb.min.x+bb.max.x)/2,z:(bb.min.z+bb.max.z)/2,hw:hw+KOERPER,hd:hd+KOERPER};return f._kb;}
+function imMoebel(x,z){
+  if(Math.abs(x)>GW*CS/2+1||Math.abs(z)>GH*CS/2+1)return false;
+  for(var i=0;i<furn.length;i++){var k=moebelKasten(furn[i]);if(k&&x>k.x-k.hw&&x<k.x+k.hw&&z>k.z-k.hd&&z<k.z+k.hd)return true;}
+  return false;}
+function imHindernis(x,z){return imProp(x,z)||imMoebel(x,z);}
 function steerMove(s9,sv,dt,sprint){
   var lx=-Math.sin(camA),lz=-Math.cos(camA),rx=-lz,rz=lx;
   var mx=(-sv.z)*lx+sv.x*rx,mz=(-sv.z)*lz+sv.x*rz;
@@ -17850,6 +17934,10 @@ function steerMove(s9,sv,dt,sprint){
   if(!_imAuto&&imVerkehrsAuto(nx,nz))nz=s9.z;
   if(inSolid(nx,s9.z)||imWasser(nx,s9.z))nx=s9.x;  /* 🧱 Gebaeude-Waende: pro Achse pruefen → Entlanggleiten bleibt moeglich; 🌊 Ufer ebenso */
   if(inSolid(s9.x,nz)||imWasser(s9.x,nz))nz=s9.z;
+  /* 🧱 Moebel und Stadtmoebel — je Achse, damit man an ihnen entlanggleitet (Hauswaende: siehe edgeBlocked oben). */
+  if(!imHindernis(s9.x,s9.z)){
+    if(nx!==s9.x&&imHindernis(nx,s9.z))nx=s9.x;
+    if(nz!==s9.z&&imHindernis(nx,nz))nz=s9.z;}
   s9.x=nx;s9.z=nz;s9.rot=Math.atan2(mx,mz);s9.walkT=(s9.walkT||0)+dt*9*(sprint?1.5:1);}
 // Folge-Kamera: beim aktiven Steuern schneller + leicht vorausschauend (fühlt sich flott an)
 /* 🌳 VERDECKER AUSBLENDEN. Gemessen (th-verdeckung, 4 Strassen x 300 Bilder): das Auto war
@@ -21070,7 +21158,7 @@ function loop(now){
     if(Math.abs(camRT-camR)>0.02){camR+=(camRT-camR)*Math.min(1,dt*8);
       if(Math.abs(camRT-camR)<=0.02)camR=camRT;updCam();}
     updEigenRing(dt);updFollow(dt);updVerdecker();updMinimap(dt);updLampPool(dt);updCoaster(dt,now);coasterBtnUpd();
-    updFahrt(dt);updSeilbahn(dt);fahrtBtnUpd();npcBtnUpd();updCoup(dt);coupBtnUpd();kmTakt(dt);tragBtnUpd();
+    updFahrt(dt);updSeilbahn(dt);fahrtBtnUpd();npcBtnUpd();updCoup(dt);coupBtnUpd();kmTakt(dt);propsTakt(dt);tragBtnUpd();
     stadtTakt(dt,now);missionTakt(dt);
     sims.forEach(function(s,si){updSim(s,si,dt,now);});
     for(var ki=0;ki<kinder.length;ki++)updKind(kinder[ki],dt,now);
