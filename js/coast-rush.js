@@ -192,7 +192,13 @@
       [1438, 1496, -0.92],
     ];
     if (i % 2)
-      points.push([320, 392, -1.25], [389, 474, 1.48], [496, 570, -1.53], [575, 681, 2.19], [672, 740, -1.19]);
+      points.push(
+        [320, 392, -1.25],
+        [389, 474, 1.48],
+        [496, 570, -1.53],
+        [575, 681, 2.19],
+        [672, 740, -1.19],
+      );
     const angle = new Float32Array(1501);
     for (const [a, b, turn] of points)
       for (let x = a + 1; x <= 1500; x++) angle[x] += sign * turn * ease((x - a) / (b - a));
@@ -376,7 +382,7 @@
       pause: false,
       c: Array.from({ length: size }, (_, i) => ({
         i,
-        d: -3 - floor(i / 2) * 4,
+        d: -3 - floor(i / 2) * 4.32,
         x: i % 2 ? 2 : -2,
         v: 0,
         u: 0,
@@ -394,6 +400,9 @@
         hitSide: 0,
         hitEnd: 0,
         hitPower: 0,
+        hitKind: 0,
+        hitSeq: 0,
+        hitDelta: 0,
         noseL: 0,
         noseR: 0,
         doorL: 0,
@@ -814,11 +823,23 @@
       c[key] = Math.min(100, (c[key] || 0) + amount);
     }
   }
-  function impact(c, speed, side = 0, end = 1) {
-    if (c.h || c.phase || c.j || c.w || c.impact || speed <= 3.8) return;
-    const loss = clip((speed * speed - 3.8 ** 2) * 0.124, 0, 38);
+  // Eine Leitplanke und ein anderer Wagen können im selben Schritt treffen.
+  // Nur der Gastgeber rechnet die Physik. Der kurze Kontaktspeicher ist lokal.
+  const contacts = new WeakMap();
+  function impact(c, speed, side = 0, end = 1, kind = 0, rival = 0) {
+    if (c.h || c.phase || c.j || c.w) return;
+    const threshold = kind === 2 ? 2.1 : 3.8;
+    const loss = clip((speed * speed - threshold ** 2) * 0.124, 0, 38);
     if (loss < 0.5) return;
-    dentPanel(c, min(100 - (c.damage || 0), loss), side, end);
+    const source = kind === 2 ? rival : kind === 1 ? 9 + side : 9;
+    let recent = contacts.get(c);
+    if (!recent) contacts.set(c, (recent = []));
+    if (c.impact && S.t - recent[source] < 0.32) return;
+    recent[source] = S.t;
+    dentPanel(c, loss, side, end);
+    c.hitKind = kind;
+    c.hitSeq = ((c.hitSeq || 0) % 9999) + 1;
+    c.hitDelta = min(150, speed);
     c.damage = min(100, (c.damage || 0) + loss);
     c.impact = 0.35;
     c.hitPower = min(1, speed / 17.5);
@@ -851,7 +872,9 @@
     const slope = long || gp ? (roadHeight(c.d + 1) - roadHeight(c.d - 1)) * 0.5 : 0;
     const gravel = abs(c.x) > shoulderEdge && !c.phase && !c.h;
     const grip = (1 - 0.16 * wear) * (gravel ? 0.71 : 1) * (1 - 0.52 * driftHeight(c));
-    const drag = 0.24 + 0.00086 * v * v + (gravel ? 0.89 : 0);
+    // Verzogenes Seitenblech erhöht den Luftwiderstand. Die Front
+    // beeinflusst das Einlenken und das Heck den Halt beim Lastwechsel.
+    const drag = 0.24 + (0.00086 + 0.0000028 * min(75, c.doorL + c.doorR)) * v * v + (gravel ? 0.89 : 0);
     const rolling = (0.65 + 0.026 * v) * (1 - pedal);
     const target = top * (1 - wear * (powered ? 0.045 : 0.125));
     const recovery = 1 - c.impact * 2.2 * c.hitPower;
@@ -924,6 +947,9 @@
   const inertia = 1.52,
     frontArm = 1.18,
     rearArm = 1.42;
+  function axleLoss(left, right, shift) {
+    return min(0.22, (left * (1 + shift) + right * (1 - shift)) * 0.0032);
+  }
   function sportTires(c, request, dt, grip, longitudinal, corner, drift) {
     const v = c.v,
       u = c.u;
@@ -942,8 +968,11 @@
     const slip = Math.atan2(u, speed) - c.yaw;
     const limit = (14.5 + min(6, v * v * 0.0026)) * grip;
     const load = clip((rearArm - (0.49 * longitudinal) / 9.81) / (frontArm + rearArm), 0.33, 0.74);
-    const front = limit * load,
-      rear = limit * (1 - load) * (drift ? 0.71 : 1);
+    // Das kurvenäußere Rad ist stärker belastet. Einseitige Schäden
+    // fallen deshalb je nach Kurvenrichtung unterschiedlich ins Gewicht.
+    const shift = 0.35 * clip(c.rack + corner / 22, -1, 1);
+    const front = limit * load * (1 - axleLoss(c.noseL, c.noseR, shift)),
+      rear = limit * (1 - load) * (1 - axleLoss(c.tailL, c.tailR, shift)) * (drift ? 0.71 : 1);
     // Die Fahrhilfe richtet die Räder relativ zum Straßenverlauf aus.
     // Die Radlast und der Schräglauf begrenzen die Kraft jeder Achse.
     const target = c.rack * min(0.46, 10.8 / speed) * (1 - 0.19 * high);
@@ -984,7 +1013,7 @@
     // Reibellipse. Was die Reifen für den Längskraftanteil aufbringen,
     // steht für die seitliche Führung nur noch teilweise zur Verfügung.
     const wear = c.damage * 0.01;
-    const surface = (1 - 0.3 * rough) * (1 - 0.16 * wear);
+    const surface = (1 - 0.3 * rough) * (1 - (S.sport ? 0.08 : 0.16) * wear);
     const used = clip(longitudinal / (15.8 * surface), -0.89, 0.72);
     const grip = surface * Math.sqrt(1 - used * used) * (1 - 0.52 * driftHeight(c));
     const outward = lateralG * (drift ? 1.02 : 1.29) * (1 - parts[2] * 0.035);
@@ -1045,9 +1074,9 @@
     const speed = c.v;
     // Die Front trifft zuerst, wenn die Lenkung zum Rand zeigt. Gleitreibung
     // bremst parallel zur Leitplanke, ein Streifer bleibt kontrollierbar.
-    const end = normal * (c.yaw || 0) < -0.07 ? -1 : 1;
+    const end = abs(c.yaw) < 0.06 ? 0 : Math.sign(normal * c.yaw);
     const force = min(1, approach / 16);
-    impact(c, approach, normal, approach > 6 ? end : 0);
+    impact(c, approach, normal, approach > 6 ? end : 0, 1);
     if (!c.h && !c.phase && !c.j && !c.w) {
       if (fresh && !c.damage) c.hitSide = normal;
       c.scrape = max(c.scrape || 0, min(1, speed / 30) * (0.26 + 0.74 * force));
@@ -1062,14 +1091,25 @@
     }
   }
 
+  // Der Trefferpunkt liegt in Straßenkoordinaten. Erst die Drehung
+  // ins lokale System ordnet ihn der richtigen Karosseriezone zu.
+  function bodyContact(c, other, hit, x, z, sa, ca) {
+    const across = x * ca - z * sa;
+    const along = x * sa + z * ca;
+    const side = abs(across) > 0.21 ? Math.sign(across) : 0;
+    const end = abs(along) > 1 ? Math.sign(along) : 0;
+    impact(c, hit, side, end, 2, other.i);
+  }
+
   // Zwei gleich schwere Karosserien mit abgerundeten Enden. Die kürzeste
   // Verbindung ihrer Längsachsen liefert Kontaktnormale und Hebelarme.
   function kartContact(a, b, dx, dt) {
-    if (abs(dx) > 3.7) return;
+    const half = 1.21,
+      radius = 0.94,
+      length = 2 * (half + radius);
+    if (abs(dx) > length) return;
     const dz = gap(b, a);
-    if (abs(dz) > 3.7 || dz * dz + dx * dx > 3.7 ** 2) return;
-    const half = 0.92,
-      radius = 0.91;
+    if (dz * dz + dx * dx > length * length) return;
     const ax = sin(a.yaw || 0),
       az = cos(a.yaw || 0);
     const bx = sin(b.yaw || 0),
@@ -1089,9 +1129,9 @@
       nx /= dist;
       nz /= dist;
     } else {
-      const length = Math.hypot(dx, dz);
-      nx = length ? dx / length : a.i < b.i ? -1 : 1;
-      nz = length ? dz / length : 0;
+      const offset = Math.hypot(dx, dz);
+      nx = offset ? dx / offset : a.i < b.i ? -1 : 1;
+      nz = offset ? dz / offset : 0;
     }
     const xA = sa * ax - radius * nx,
       zA = sa * az - radius * nz;
@@ -1116,13 +1156,19 @@
       const vmax = sky ? loopMax : 70;
       const side = nx * j + nz * friction,
         push = nz * j - nx * friction;
-      const scale = min(
-        1,
-        side > 0 ? min(19 - a.u, 19 + b.u) / side : side < 0 ? min(19 + a.u, 19 - b.u) / -side : 1,
-        push > 0 ? min(vmax - a.v, b.v) / push : push < 0 ? min(a.v, vmax - b.v) / -push : 1,
-      );
-      const fx = side * max(0, scale),
-        fz = push * max(0, scale);
+      // Eine gesättigte Querbewegung darf den Längsstoß nicht aufheben.
+      // Die Komponenten paarweise begrenzen und die verbleibende Arbeit
+      // einschließlich der Drehung gegen die Aufprallenergie prüfen.
+      let fx = clip(side, max(-19 - a.u, b.u - 19), min(19 - a.u, b.u + 19)),
+        fz = clip(push, max(-a.v, b.v - vmax), min(vmax - a.v, b.v));
+      if (fx !== side || fz !== push) {
+        const work = du * fx + dv * fz;
+        const cost =
+          2 * (fx * fx + fz * fz) + ((zA * fx - xA * fz) ** 2 + (zB * fx - xB * fz) ** 2) / inertia;
+        const scale = cost ? clip(((1 + bounce) * work) / cost, 0, 1) : 0;
+        fx *= scale;
+        fz *= scale;
+      }
       a.v += fz;
       b.v -= fz;
       a.u += fx;
@@ -1130,14 +1176,18 @@
       a.spin = clip(wa + (zA * fx - xA * fz) / inertia, -4, 4);
       b.spin = clip(wb - (zB * fx - xB * fz) / inertia, -4, 4);
       const hit = Math.hypot(fx, fz);
-      impact(a, hit, abs(xA) > 0.26 ? Math.sign(xA) : 0, abs(zA) > 0.68 ? Math.sign(zA) : 0);
-      impact(b, hit, abs(xB) > 0.26 ? Math.sign(xB) : 0, abs(zB) > 0.68 ? Math.sign(zB) : 0);
+      bodyContact(a, b, hit, xA, zA, ax, az);
+      bodyContact(b, a, hit, xB, zB, bx, bz);
       if (a.dash && a.dir * nx < -0.4) a.dash = 0;
       if (b.dash && b.dir * nx > 0.4) b.dash = 0;
     }
     // Kein Vorversetzen über Zeitmesspunkte und Ziellinien. Ist eine Seite
     // an der Leitplanke, übernimmt die andere den restlichen Ausgleich.
-    const spread = nx * min(0.14, (2 * radius - dist) * 0.68);
+    // Nach Ablauf von Schild oder Phantom können zwei exakt ausgerichtete
+    // Wagen ineinander stehen. Nur in diesem Fall seitlich entflechten.
+    const penetration = 2 * radius - dist;
+    const separation = penetration > 0.86 && abs(nx) < 0.01 ? Math.sign(dx) || (a.i < b.i ? -1 : 1) : nx;
+    const spread = separation * min(0.14, penetration * 0.68);
     const before = a.x;
     a.x = clip(a.x + spread * 0.5, -roadEdge, roadEdge);
     const moved = a.x - before;
@@ -1320,7 +1370,8 @@
     for (const c of S.c) {
       const m = slots[c.i],
         ai = c.i > 0 && (!peers[c.i] || !m || now() - m.t > 1);
-      if (ai) drive(c, bot(c), dt, true);
+      if (ai && crashTrial) drive(c, crashTrial.id === 1 && !c.hitSeq ? 1 : 0, dt, true, 0, 0, 0);
+      else if (ai) drive(c, bot(c), dt, true);
       else if (c.i) drive(c, m.k | m.edge, dt, false, m.axis, m.profile, m.gas, m.brake || 1);
       else drive(c, keys | edge, dt, !!bench, localAxis, profile, bench ? 1 : throttle, braking || 1);
       if (m) m.edge = 0;
@@ -1333,7 +1384,7 @@
         const dx = a.x - b.x;
         // Nur echte Positionswechsel auf derselben Route. Die Startaufstellung
         // und Überrundungen dürfen keine Serien auslösen.
-        if (abs(dx) < 4.55 && abs(dx) > 1.78 && a.d > 18 && b.d > 18 && abs(a.v - b.v) > 2) {
+        if (abs(dx) < 4.55 && abs(dx) > 1.88 && a.d > 18 && b.d > 18 && abs(a.v - b.v) > 2) {
           const lead = a.d - b.d,
             previous = lead - (a.v - b.v) * dt;
           if (previous < 0 && lead >= 0) stunt(a, 3);
@@ -1343,6 +1394,7 @@
         kartContact(a, b, dx, dt);
       }
     S.t += dt;
+    if (crashTrial) return endTrial();
     if (S.t >= S.end || S.c.every((c) => c.w)) {
       S.done = true;
       finishRecord();
@@ -3122,7 +3174,7 @@ uniform mat3 pose;
 uniform vec4 hub[5], spin[5], base[24], surface[24];
 uniform vec3 paint, leftDent, rightDent;
 out vec3 P, N;
-out vec3 rubberUV;
+out vec3 rubberUV, body;
 flat out vec4 tint, finish;
 // Koordinaten des 808 in Metern. Der Stoß knickt das getroffene Ende
 // vor dem Radkasten ein. Ein seitlicher Treffer drückt nur die Tür ein.
@@ -3136,15 +3188,21 @@ vec3 crush(vec3 p) {
   float sideX=side*p.x;
   float metal=1.-smoothstep(.78,1.05,p.z);
   if(end==0.){
-    float box=smoothstep(.5,1.,sideX)*(1.-smoothstep(.23,.91,abs(p.y+.07)));
-    float crease=1.-smoothstep(.0,.18,abs(p.z-.50-.13*p.y));
-    p.x-=side*dent*metal*box*(.074+.072*crease);
+    float box=smoothstep(.5,.92,sideX)*(1.-smoothstep(.27,.91,abs(p.y+.04)));
+    float crease=1.-smoothstep(.0,.21,abs(p.z-.50-.13*p.y));
+    p.x-=side*dent*metal*box*(.07+.145*crease);
+    p.z-=dent*metal*box*(.02+.04*crease);
   }else{
-    float buckling=dent*metal*smoothstep(1.54,2.10,depth);
-    float ridge=1.-smoothstep(.0,.19,abs(p.z-.52-.11*sideX));
-    p.y-=end*buckling*(.196+.013*ridge);
-    p.x-=clamp(p.x,-1.,1.)*buckling*.09;
-    p.z+=buckling*(.051-.104*smoothstep(.38,.84,p.z)+.019*ridge);
+    // Der Stoßfänger staucht sich vor dem Radhaus, die äußere
+    // Blechkante senkt sich. Das mittlere Kennzeichen bleibt lesbar.
+    float buckling=dent*metal*smoothstep(1.56,2.095,depth);
+    float shoulder=smoothstep(.21,.99,sideX);
+    float ridge=1.-smoothstep(0.,.28,abs(p.z-.49-.17*sideX));
+    p.y-=end*buckling*(.17+shoulder*(.096+.043*ridge));
+    p.x-=clamp(p.x,-1.,1.)*buckling*(.099+.056*ridge);
+    p.z+=buckling*(.015-.054*smoothstep(.34,.84,p.z)+shoulder*(.078-.224*ridge));
+    float pleat=1.-smoothstep(.04,.245,abs(depth-1.83));
+    p.z+=dent*pleat*metal*smoothstep(.6,.83,p.z)*(.079-.074*shoulder);
   }
   return p;
 }
@@ -3154,6 +3212,7 @@ void main() {
   if(tint.a==1.) tint.rgb=paint;
   vec3 p=position*.0001;
   vec3 n=normal;
+  body=part==0?p:vec3(0.);
   rubberUV=vec3(0.);
   if(part!=0){
     vec4 h=hub[part], a=spin[part];
@@ -3190,7 +3249,9 @@ void main() {
       `#version 300 es
 precision highp float;
 in vec3 P, N;
-in vec3 rubberUV;
+in vec3 rubberUV, body;
+uniform mat3 pose;
+uniform vec3 leftDent, rightDent;
 flat in vec4 tint, finish;
 uniform vec4 light;
 uniform vec2 coast;
@@ -3209,14 +3270,64 @@ vec3 lamp(vec3 n,vec3 l,vec3 f0,float a,float coat) {
   float clear=.012/sq(d+.012*nh*nh);
   return (f*ggx+coat*.048*clear)*nl/(12.566*(nl*nv+.085));
 }
+// Der Lack haftet an der ursprünglichen Oberfläche. Eine Falte
+// besteht aus eingezogenem Blech und einer aufgeworfenen Kante.
+float foldLine(vec2 p, vec2 axis, float width, float slope, inout vec2 tilt) {
+  float t=dot(p,axis)/width;
+  float d=max(0.,1.-t*t);
+  tilt-=axis*(slope*d*t);
+  return d*d;
+}
 void main(){
   vec3 n=normalize(N);
   if(dot(n,eye)<0.) n=-n;
+  float stress=0., scar=0., glint=0., socket=0., dent=0.;
+  if(any(greaterThan(leftDent+rightDent,vec3(0.)))){
+    float x=abs(body.x), y=abs(body.y), side=sign(body.x);
+    vec3 zone=body.x<0.?leftDent:rightDent;
+    bool door=y<1.;
+    float d=door?zone.y:(body.y>0.?zone.x:zone.z);
+    if(d>0. && (door?x>.7:y>1.55)){
+      float exposed=door?smoothstep(.7,.88,x):smoothstep(1.55,1.93,y);
+      // Über die Stoßfängerecke entlang der Seitenwand abwickeln.
+      vec2 q=door?vec2(body.y*.57,body.z-.505):
+        vec2(x-.75+.75*(2.18-y),body.z-(body.y>0.?.49:.64));
+      q.y+=.015*side;
+      float area=length(q*vec2(1.,1.34));
+      dent=d*exposed*(1.-smoothstep(.105,.55,area));
+      vec2 tilt=vec2(0.);
+      float fold=foldLine(q,vec2(.22*side,.98),.091,1.73,tilt);
+      fold+=.6*foldLine(q+vec2(.047,-.065),vec2(.69,-.72),.056,1.41,tilt);
+      fold+=.5*foldLine(q+vec2(-.073,.022),vec2(.90,.41),.037,1.18,tilt);
+      vec3 ripple=door?vec3(0.,tilt):vec3(tilt.x*side,0.,tilt.y);
+      n=normalize(n+pose*ripple*dent*.72);
+      stress=clamp(dent*fold,0.,1.);
+      socket=smoothstep(.22,.63,dent);
+      // Unregelmäßige Schrammen ohne laufendes Zufallsrauschen.
+      float chip=abs(fract(dot(q,vec2(-18.9,29.4)))-.5);
+      vec2 m=abs(fract(vec2(q.x+q.y*.52,q.y-.23*q.x)*vec2(15.9,21.8)+chip*.54+area*18.)-.5);
+      vec2 scratch=q+vec2(m.y-.25,m.x-.25)*(door?.01:.026);
+      float axis=door?scratch.y+.095*scratch.x:
+        scratch.y+(.105*side+.12)*scratch.x-.18*abs(scratch.x-.08);
+      float split=door?abs(scratch.y+.078+.136*scratch.x):
+        abs(scratch.y-.105+scratch.x*1.26-.49*abs(scratch.x-.04));
+      float second=axis-.047-(door?.024:.18)*q.x;
+      float cut=min(abs(axis),min(abs(second),split));
+      float lip=min(abs(axis+.011),min(abs(second+.006),abs(split-.009)));
+      float abrasion=smoothstep(.07,.46,dent-.24*area);
+      float grit=m.x+m.y+.47*chip;
+      scar=abrasion*max(.69*smoothstep(.67,1.03,grit),1.-smoothstep(.002,.019,cut));
+      glint=smoothstep(.13,.56,dent)*(1.-smoothstep(.002,.011,lip))*(.87-chip);
+      glint+=smoothstep(.19,.76,dent)*smoothstep(.77,1.07,grit)*(1.-smoothstep(.0,.048,cut));
+    }
+  }
   vec3 r=reflect(-eye,n);
   float nv=max(0., dot(n,eye));
   float edge=pow5(1.-nv);
   float metal=finish.x, rough=finish.y, coat=finish.z;
   vec3 albedo=tint.rgb;
+  rough=min(1.,rough+.23*stress);
+  coat*=1.-.76*stress;
   bool glass=tint.a==2.;
   if(tint.a==3.){
     float text=texture(lettering,rubberUV.xy).r;
@@ -3270,6 +3381,14 @@ void main(){
   if(P.y < -1.92){
     float z=P.z-.644-.077*abs(P.x);
     rgb+=vec3(.65,.001,.003)*(1.+light.z*1.8)*exp(-abs(z)*29.)*smoothstep(.07,.56,abs(P.x));
+  }
+  // Die zersplitterte Leuchte verliert nur am Einschlag ihr Licht.
+  if(dent>0.){
+    float lens=(finish.w>0.||tint.a>=5.)?1.:0.;
+    rgb*=1.-.985*socket*lens;
+    rgb*=(1.-.76*stress)*(1.-.4*dent);
+    rgb=mix(rgb,vec3(.007,.011,.02),scar);
+    rgb+=vec3(.93,1.07,1.21)*glint;
   }
   result=vec4(pow(1.-exp(-max(rgb,vec3(0.))*1.04),vec3(.45455)),1.);
 }`,
@@ -3365,7 +3484,7 @@ void main(){
       last = 0,
       finish;
     const linear = (x) => Math.pow(((x & 255) / 255 + 0.055) / 1.055, 2.4);
-    function draw(yaw, pitch, roll, steer, distance, paint, brake, clock, car) {
+    function draw(yaw, pitch, roll, steer, distance, paint, brake, clock, car, still = false) {
       if (disposed || gl.isContextLost()) return null;
       const sceneMap = street ? cityImage : $('bridge');
       if (!loaded && sceneMap.naturalWidth) {
@@ -3394,9 +3513,8 @@ void main(){
       matrix[7] = -sa * sr - ca * sp * cr;
       matrix[8] = cp * cr;
       gl.uniformMatrix3fv(pose, false, matrix);
-      const fold = (loss) => 1 - Math.exp(-0.047 * (loss || 0));
-      gl.uniform3f(leftDent, fold(car?.noseL), fold(car?.doorL), fold(car?.tailL));
-      gl.uniform3f(rightDent, fold(car?.noseR), fold(car?.doorR), fold(car?.tailR));
+      gl.uniform3f(leftDent, dentDepth(car?.noseL), dentDepth(car?.doorL), dentDepth(car?.tailL));
+      gl.uniform3f(rightDent, dentDepth(car?.noseR), dentDepth(car?.doorR), dentDepth(car?.tailR));
       for (let i = 1; i < 5; i++) {
         const angle = distance / parts[i].radius;
         wheels[i * 4] = Math.cos(angle);
@@ -3411,7 +3529,8 @@ void main(){
         const shade = gp ? reefFade(distance) : 0;
         gl.uniform2f(coast, (0.56 + 0.44 * sun) * (1 - 0.48 * shade), sun * (1 - 0.91 * shade));
       }
-      const speed = previous === undefined ? 0 : Math.abs(distance - previous) / Math.max(0.001, clock - last);
+      const speed =
+        still || previous === undefined ? 0 : Math.abs(distance - previous) / Math.max(0.001, clock - last);
       const phase = distance * (Math.PI / 18) + clock * 0.12;
       gl.uniform4f(
         light,
@@ -3420,8 +3539,11 @@ void main(){
         brake ? 1 : 0,
         1 / (1 + speed * 0.11),
       );
-      previous = distance;
-      last = clock;
+      // Beim Fahrzeugwechsel im Stand die Radunschärfe der Rennkamera nicht verändern.
+      if (!still) {
+        previous = distance;
+        last = clock;
+      }
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
       return canvas;
@@ -3429,12 +3551,29 @@ void main(){
     return { draw, dispose };
   }
 
+  function dentDepth(loss) {
+    return 1 - Math.exp(-0.047 * (loss || 0));
+  }
   // Die HTML-Einzeldatei bringt dasselbe Modell mit wie die Website.
   // Der 2D-Ersatz steht beim Laden und bei Kontextverlust sofort bereit.
   let driver = null,
     driverRequest = 0,
     driverSlow = false;
+  function loadDriverMesh() {
+    const file = $('gtMesh');
+    if (!file)
+      return fetch('/assets/coast-808.bin').then((request) => {
+        if (!request.ok) throw Error('GT-Modell fehlt');
+        return request.arrayBuffer();
+      });
+    const raw = atob(file.textContent.trim()),
+      bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i);
+    return bytes.buffer;
+  }
   function setupDriver() {
+    stillDriver?.dispose();
+    stillDriver = null;
     const mode = $('gfx').selectedIndex;
     const id = ++driverRequest;
     driverSlow = false;
@@ -3446,20 +3585,11 @@ void main(){
     const start = async () => {
       if (id !== driverRequest) return;
       try {
-        let mesh;
-        const file = $('gtMesh');
-        if (file) {
-          const raw = atob(file.textContent.trim()),
-            bytes = new Uint8Array(raw.length);
-          for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i);
-          mesh = bytes.buffer;
-        } else {
-          const request = await fetch('/assets/coast-808.bin');
-          if (!request.ok) return;
-          mesh = await request.arrayBuffer();
-        }
+        const data = loadDriverMesh();
+        const mesh = data instanceof ArrayBuffer ? data : await data;
         if (id !== driverRequest || driverSlow) return;
         driver = makeDriverGL(mesh, mode === 0);
+        if (driver && !inspection.hidden) drawInspection();
       } catch {
         driver = null;
       }
@@ -3524,14 +3654,17 @@ void main(){
     g.globalAlpha *= min(1, ca * 1.6);
     g.globalCompositeOperation = 'lighter';
     for (const j of [-1, 1]) {
-      const x = j * 0.76,
-        tailX = px(x, -2.182),
-        tailY = py(x, -2.182, 0.7);
+      const dent = render ? dentDepth(j < 0 ? c.tailL : c.tailR) : 0;
+      const x = j * (0.76 - 0.115 * dent),
+        tailX = px(x, -2.182 + 0.29 * dent),
+        tailY = py(x, -2.182 + 0.29 * dent, 0.7 - 0.13 * dent);
+      const alpha = g.globalAlpha;
+      if (dent) g.globalAlpha *= 1 - ease(dent * 1.6);
       if (effects && detail) {
         aura(brake ? '#ff1516ca' : '#ff13267a', tailX, tailY, k * 0.53, k * (brake ? 0.215 : 0.134));
         aura(brake ? '#ff2313be' : '#ff132949', tailX, tailY, k * 0.96, k * 0.021);
       }
-      if (brake) {
+      if (brake && dent < 0.29) {
         g.beginPath();
         for (const [r, z] of [
           [0, 0.616],
@@ -3544,9 +3677,11 @@ void main(){
         g.strokeStyle = '#ff7059';
         g.stroke();
       }
+      if (dent) g.globalAlpha = alpha;
       if (thrust && effects) {
-        const x = px(j * 0.72, -2.18),
-          y = py(j * 0.72, -2.18, 0.265);
+        const nozzle = j * (0.72 - 0.071 * dent);
+        const x = px(nozzle, -2.18 + 0.244 * dent),
+          y = py(nozzle, -2.18 + 0.244 * dent, 0.265 + 0.072 * dent);
         const power = 0.8 + 0.15 * sin(t * 62 + j) + 0.11 * cos(t * 33 + j);
         g.save();
         g.translate(x, y);
@@ -3572,8 +3707,9 @@ void main(){
       }
     }
     if (brake) {
-      const x = px(0, -2.114),
-        y = py(0, -2.114, 0.832);
+      const dent = render ? (dentDepth(c.tailL) + dentDepth(c.tailR)) * 0.5 : 0;
+      const x = px(0, -2.114 + 0.17 * dent),
+        y = py(0, -2.114 + 0.17 * dent, 0.832 - 0.036 * dent);
       rect('#ff2e20', x - k * 0.21 * ca, y - 0.011 * k, k * 0.42 * ca, k * 0.022);
       aura('#ff0b21c1', x, y, k * 0.39, k * 0.14);
     }
@@ -3589,10 +3725,143 @@ void main(){
     gtCar(c, index, own, t, size, true);
     g.restore();
   }
-  // Die Heckpartie folgt derselben Projektion wie Rückleuchten und Auspuff.
-  // Die Spuren bleiben beim Lenken auf dem Blech. Rauch und Funken folgen
-  // der Fahrtzeit, sodass sie in der Pause ebenfalls stehen bleiben.
-  function damageFX(c, yaw, t, size, own, carGT) {
+  // Die Ersatzgrafik und die Gegner verwenden drei lokal schattierte
+  // Blechformen. Lichtkante und Lackabrieb entstehen einmal je Form.
+  function panelTexture(end) {
+    const lamp = end < 0;
+    g.translate(66, 40);
+    glow(-4, 0, 62, '#00132cce', 0.56);
+    const fold = grad(-28, 52, '#07193100', '#06152663', '#11365486', '#dcfaff70', '#90d6ff00');
+    poly(fold, -63, -6, -43, -23, -10, -31, 12, -18, 44, -25, 60, -1, 42, 7, 29, 29, -11, 16, -41, 22);
+    poly('#071221a8', -62, -6, -19, -12, 15, 0, 43, -10, 21, 8, -13, 2);
+    poly('#e9fcffbf', -55, 16, -23, 4, -6, 7, 12, 5, -14, 13, -27, 9);
+    poly('#c4eaff9d', 13, 4, 46, -12, 59, -22, 43, -6);
+    poly('#030f2ab3', -41, 22, -13, 12, 21, 15, 41, 6, 21, 19);
+    if (lamp) {
+      // Gesplittertes Rücklicht mit einzelnen reflektierenden Bruchkanten.
+      poly(
+        '#120f1de3',
+        -43,
+        -14,
+        -23,
+        -22,
+        -11,
+        -18,
+        5,
+        -29,
+        16,
+        -20,
+        51,
+        -25,
+        45,
+        -13,
+        17,
+        -8,
+        6,
+        1,
+        -26,
+        -9,
+      );
+      poly('#8b111ddf', -29, -15, -9, -18, 2, -9, 15, -17, 36, -21, 5, -4);
+      poly('#ff8e78de', -40, -14, -9, -19, 2, -9, -12, -16);
+      poly('#ffe8d5df', 6, -25, 13, -18, 44, -24, 16, -15);
+      poly('#11172bdf', 24, -37, 15, -17, -12, 4, -3, -7, 11, -17);
+      poly('#faf8eeee', 15, -17, -12, 4, -2, -1);
+    }
+    for (let i = 0; i < 18; i++) {
+      const x = rand(73 + i) * 84 - 55,
+        y = (rand(i + 41) - 0.5) * 31 + (lamp ? 8 : 0),
+        w = 4 + 32 * rand(33 + i),
+        h = w * (lamp ? -0.39 : end ? 0.28 : -0.11);
+      poly('#071326cc', x, y, x + w * 0.42, y + h * 0.37 - 2, x + w, y + h, x + w * 0.56, y + h * 0.59 + 2);
+      poly(i % 3 ? '#f3f5fada' : '#94c8debf', x - 2, y + 2, x + w * 0.44, y + h * 0.36, x + w, y + h);
+    }
+  }
+  function panelScuff(end, loss, x, y, width, height, skew, visibility) {
+    if (!loss || visibility <= 0) return;
+    const depth = 1 - exp(-loss * 0.088);
+    const grow = 0.62 + 0.38 * depth;
+    g.save();
+    g.globalAlpha *= visibility * depth;
+    g.translate(x, y);
+    g.transform(width * grow, skew * grow, 0, height * grow, 0, 0);
+    layer('panel' + end, 132, 80, -1, -1, 2, 2, () => panelTexture(end));
+    g.restore();
+  }
+
+  // Gleichbleibender Startpunkt für den ganzen Stoß, auch wenn sich das
+  // Auto danach dreht. Ein Eintrag je Startplatz, keine Teilchensimulation.
+  const impacts = [];
+  function collisionBurst(c, t, sign, x, y, power, hit, rich, trail) {
+    const seed = (trail ? 310 : 43 * (c.hitSeq || 0)) + c.i * 71 + sign * 131;
+    const speed = clip(c.v / 47, 0, 1);
+    const opacity = g.globalAlpha;
+    const flash = power * (trail ? 0.56 : hit ** 3);
+    g.globalAlpha = opacity * flash;
+    aura('#ff6928f5', x, y, 74, 53);
+    aura('#fff9ddff', x, y, 34, 16);
+    if (rich) aura('#ffb14ea8', x, y, 108, 4);
+    const count = Math.ceil((rich ? (trail ? 19 : 27) : 8) * (0.24 + 0.76 * power));
+    for (let i = 0; i < count; i++) {
+      const n = seed + i * 11;
+      const age = trail ? mod(t * (3.4 + rand(n) * 2) + rand(n + 1), 1) : 1 - hit;
+      const shard = !trail && power > 0.46 && i % 3 === 1;
+      const life = shard ? 1 : 0.55 + rand(n + 2) * 0.45;
+      if (age >= life) continue;
+      const strength = 0.4 + power * 0.73;
+      const dx = sign * (trail ? 14 + rand(n + 3) * 74 : 48 + rand(n + 3) * 241) * strength;
+      const dy = trail ? 74 + speed * (105 + rand(n + 4) * 172) : (37 + 141 * rand(n + 4)) * speed;
+      // Fallhöhe und Rückprall in der Bildebene. Die Spur endet immer am
+      // Funken. Beim Aufsetzen wird sie auf den neuen Flugabschnitt gekürzt.
+      const lift = trail ? 41 * rand(n + 5) : (rand(n + 5) * 227 - 79) * strength;
+      const height = trail ? 20 : 44;
+      const gravity = 126;
+      const drop = Math.sqrt(lift * lift + 4 * gravity * height);
+      const bounce = (lift + drop) / (2 * gravity);
+      const h = max(0, age - bounce);
+      const v = h ? drop * 0.39 : lift;
+      const u = h || age;
+      const ground = y + height + dy * age;
+      const px = x + age * dx;
+      const py = ground - max(0, (h ? 0 : height) + u * (v - gravity * u));
+      const k = (0.95 + 1.9 * rand(n + 6)) * strength;
+      g.globalAlpha = opacity * min(1, (life - age) * 3.4) * (0.48 + 0.52 * power);
+      if (shard) {
+        g.globalAlpha *= min(1, age * 16);
+        const a = sign * age * (13 + rand(n + 7) * 15) + i;
+        const r = (5 + rand(n + 8) * 9) * strength;
+        const material =
+          i % 4 === 0
+            ? colors[c.i]
+            : i % 4 === 1 && c.hitEnd === -1 && c.hitKind === 2
+              ? '#ed3233'
+              : '#1c273b';
+        if (rich) oval('#0a122b6b', px, ground, r, 1.8);
+        g.save();
+        g.translate(px, py);
+        g.rotate(a);
+        g.scale(r, r * (0.18 + 0.82 * abs(sin(i + age * 17))));
+        poly(material, -1, -0.24, 0.5, -0.61, 1, 0.08, -0.34, 0.65);
+        poly('#020616ad', -1, -0.24, 1, 0.08, -0.34, 0.65);
+        poly('#f4f9ffed', -1, -0.24, 0.5, -0.61, 1, 0.08, 0.32, -0.31);
+        g.restore();
+      } else {
+        const tail = min(u, 0.073 + rand(n + 7) * 0.15);
+        const ty = py === ground ? py - tail * dy : py - tail * (dy - v + gravity * (2 * u - tail));
+        const tx = px - dx * tail;
+        // Senkrecht zur Flugrichtung aufspannen, auch bei waagrechten Funken.
+        const a = Math.atan2(py - ty, px - tx);
+        const ox = k * sin(a),
+          oy = k * cos(a);
+        poly(age / life > 0.58 ? '#ff6e26' : '#ffbe52', px - ox, py + oy, tx, ty, px + ox, py - oy);
+        if (rich && i % 2) aura('#ff7419be', px, py, 4 * k, 4 * k);
+        oval('#ffffde', px, py, k * 0.76);
+      }
+    }
+    g.globalAlpha = opacity;
+  }
+
+  function damageFX(c, yaw, t, size, own, carGT, still = false) {
     if (c.ghost || size < 13 || (!c.damage && !c.impact && !c.scrape) || abs(yaw) > 1.02) return;
     const wear = clip((c.damage || 0) / 100, 0, 1);
     const hit = clip((c.impact || 0) / 0.35, 0, 1);
@@ -3600,7 +3869,7 @@ void main(){
     const force = clip(c.hitPower ?? 0.55, 0, 1);
     const struck = Math.sign(c.hitSide || 0);
     const front = c.hitEnd === 1;
-    const gl = carGT && own && driver && !driverSlow && detail && live;
+    const gl = carGT && own && c.i === me && driver && !driverSlow && detail && live && size > 24;
     let angle = yaw;
     if (!gl) {
       const degrees = (abs(yaw) * 180) / PI;
@@ -3618,204 +3887,135 @@ void main(){
         ? clip(-motion.spring * 0.0023 + (c.j ? 0.065 * sin(-TAU * jumpFraction(c)) : 0), -0.095, 0.095)
         : 0;
     const length = carGT ? 342 : 173;
-    const left = carGT ? 118 : 49,
-      lamp = carGT ? -82 : -51;
     const alpha = clip((ca - 0.54) * 3, 0, 1);
+    // Das 3D-Modell besitzt eigene Dellen im Material. Die Bildansichten
+    // erhalten die Spuren separat je Blech, unabhängig vom letzten Treffer.
+    if (!gl && wear && size > 19) {
+      const sp = carGT ? sin(((9 - 4 * max(0, (abs(angle) - 0.49) / 1.08)) * PI) / 180) : 0.191;
+      g.save();
+      g.scale(scale, scale);
+      for (const side of [-1, 1]) {
+        const tail = side < 0 ? c.tailL : c.tailR,
+          door = side < 0 ? c.doorL : c.doorR,
+          nose = side < 0 ? c.noseL : c.noseR;
+        const x = side * (carGT ? 104 : 48);
+        panelScuff(
+          -1,
+          tail,
+          x * ca - length * sa,
+          (carGT ? -68 : -46) + x * sa * sp + (carGT ? 137 * sp : 14) * (ca - 1),
+          side * ca * (carGT ? 48 : 28),
+          carGT ? 35 : 19,
+          side * sa * sp * (carGT ? 48 : 28),
+          alpha,
+        );
+        const visible = ease((sa * side - 0.12) / 0.22);
+        if (!visible) continue;
+        if (carGT) {
+          const at = (d, z) => 157 * (-z + sp * (side * sa - (1.29 + d) * ca));
+          panelScuff(0, door, 154 * side * ca, at(0, 0.46), 111 * sa, 30, -111 * ca * sp, visible);
+          panelScuff(
+            1,
+            nose,
+            144 * side * ca + 193 * sa,
+            at(1.23, 0.676),
+            54 * sa,
+            10,
+            -36 * ca * sp,
+            visible,
+          );
+        } else {
+          panelScuff(0, door, 97 * side * ca, -67 + side * 16 * sa, 52 * sa, 7, 10 * ca, visible);
+          panelScuff(1, nose, 84 * side * ca + 86 * sa, -66 + side * 15 * sa, 32 * sa, 10, -6 * ca, visible);
+        }
+      }
+      g.restore();
+    }
+    if (still || !effects || (!hit && !scrape && wear <= 0.47)) return;
     g.save();
     g.globalAlpha *= alpha;
     g.translate(-length * sa * scale, scale * ((carGT ? 22 : 31) * (ca - 1) + length * pitch));
     g.transform(ca * scale, scale * ((carGT ? 0.156 : 0.191) * sa + lean), 0, scale, 0, 0);
-    if (wear && size > 21 && !front) {
-      g.save();
-      g.globalAlpha *= min(1, wear * 6);
-      g.scale(struck > 0 ? -1 : 1, 1);
-      g.translate(-left, lamp);
-      // Gekerbter Klarlack und helle Kanten am aufgerissenen Metall.
-      const marks = (k) => {
-        g.save();
-        g.scale(k, k);
-        poly('#040f28ce', -23, -31, -6, -21, 3, -10, 27, -2, 2, -6, -11, -18);
-        poly('#edfaffde', -24, -31, -11, -18, 2, -6, 20, -4, 2, -4, -12, -16);
-        poly('#12223cd9', -22, -20, -16, -18, -9, -11, 12, -2, -9, -7);
-        poly('#f7ffffe6', -21, -18, -9, -7, 6, -4, -9, -5);
-        poly('#021229cc', -11, -31, -1, -28, 15, -14, 6, -18);
-        g.restore();
-      };
-      marks(carGT ? 1 : 0.82);
-      if (!struck && wear > 0.3) {
-        g.save();
-        g.globalAlpha *= min(1, (wear - 0.3) * 5);
-        g.translate(2 * left - 6, carGT ? 12 : 4);
-        g.rotate(-0.24);
-        g.scale(-1, 1);
-        marks(carGT ? 0.95 : 0.77);
-        g.restore();
-      }
-      if (carGT && struck) {
-        // Die Knickfalte sitzt am äußeren Stoßfänger der getroffenen Seite.
-        g.save();
-        g.globalAlpha *= min(1, wear * 3);
-        poly('#030916ad', -41, 3, -24, 13, -33, 30, -4, 45, -31, 41, -37, 53);
-        poly('#eff8ffbd', -35, 8, -30, 22, -11, 26, -31, 25, -34, 35);
-        poly('#121b2cd9', -38, 32, -27, 34, -7, 48, -33, 40);
-        poly('#d1e3f4dc', -39, 35, -29, 40, -12, 43, -28, 43);
-        g.restore();
-      }
-      if (wear > 0.43 || force > 0.65) {
-        g.globalAlpha *= clip(max((wear - 0.43) * 4, force * 2.6 - 1.45), 0, 1);
-        if (carGT) poly('#141326bc', -27, -10, 22, 0, 10, 11, -19, 9);
-        else poly('#171a31ce', -23, -8, -5, -9, 23, -1, 12, 8, -17, 7);
-        poly('#0b1023', -11, -11, -3, -1, 5, 0, 11, 9, 4, 3, -5, 2);
-        poly('#fdf5d3bc', -3, 1, 6, 2, 11, 9, 5, 3);
-        if (effects && detail) {
-          const glint = 0.5 + 0.5 * sin(10 * t + c.i) * sin(6 * t);
-          aura('#ff563279', -11, 1, 19 * glint + 3, 4 + 4 * glint);
-        }
-      }
-      g.restore();
-    }
-    if (effects) {
-      const heat = ease((wear - 0.47) / 0.5);
+    const heat = ease((wear - 0.47) / 0.5);
+    if (heat) {
       const exhaust = carGT ? 111 : 32;
-      if (heat) {
-        const density = own && detail ? 12 : 5;
-        const opacity = g.globalAlpha;
-        const dark = heat > 0.43;
-        // Aus wenigen weichen Teilwolken entsteht ein wiederverwendbarer Rauchwirbel.
-        function plume() {
-          g.translate(72, 72);
-          for (let k = 0; k < 12; k++) {
-            const x = (rand(k + 1) - 0.5) * 56,
-              y = (rand(k + 7) - 0.5) * 54;
-            const radius = 23 + rand(k + 6) * 20;
-            glow(x, y, radius, dark ? '#101926cf' : '#d6ecff9c');
-            glow(x - 3, y - radius * 0.24, radius * 0.83, dark ? '#6572829f' : '#f1ffffb0');
-            if (!(k % 3)) glow(x - 10, y - radius * 0.42, radius * 0.55, dark ? '#c5d5ea8f' : '#ffffff84');
-          }
+      const density = own && detail && effects === 2 ? 12 : 4;
+      const opacity = g.globalAlpha;
+      const dark = heat > 0.43;
+      // Aus wenigen weichen Teilwolken entsteht ein wiederverwendbarer Rauchwirbel.
+      function plume() {
+        g.translate(72, 72);
+        for (let k = 0; k < 12; k++) {
+          const x = (rand(k + 1) - 0.5) * 56,
+            y = (rand(k + 7) - 0.5) * 54;
+          const radius = 23 + rand(k + 6) * 20;
+          glow(x, y, radius, dark ? '#101926cf' : '#d6ecff9c');
+          glow(x - 3, y - radius * 0.24, radius * 0.83, dark ? '#6572829f' : '#f1ffffb0');
+          if (!(k % 3)) glow(x - 10, y - radius * 0.42, radius * 0.55, dark ? '#c5d5ea8f' : '#ffffff84');
         }
-        const fast = clip(c.v / 42, 0, 1);
-        for (let i = 0; i < density; i++) {
-          const age = mod(t * 1.21 + i / density + c.i * 0.16, 1);
-          const side = struck || (i % 2 ? 1 : -1),
-            phase = i * 11.2 + t * 4.7;
-          const origin = front && carGT ? (270 * sa + side * 115) / ca : side * exhaust;
-          const x = origin + age * (side * (carGT ? 92 : 138) + sin(phase) * 24 - sa * 67);
-          const y =
-            (front && carGT ? -160 : -19) - age * (161 - fast * 41 + 31 * sin(i * 8)) + age * age * 26 * fast;
-          const r = (12 + age * 44) * (0.79 + 0.3 * heat);
-          g.globalAlpha =
-            opacity * (struck ? 0.65 : 1) * min(1, heat * 5) * (0.22 + 0.56 * heat) * sin(PI * age);
-          if (detail) {
-            g.save();
-            g.translate(x, y);
-            g.rotate(0.68 * sin(phase));
-            layer(
-              dark ? 'smoke-dark' : 'smoke-steam',
-              144,
-              144,
-              -r * 1.23,
-              -r * 1.18,
-              r * 2.46,
-              r * 2.36,
-              plume,
-            );
-            g.restore();
-          } else aura(dark ? '#10192bef' : '#d4e6ffcc', x, y, r * 1.29, r * 1.17);
-        }
-        g.globalAlpha = opacity;
+      }
+      const fast = clip(c.v / 42, 0, 1);
+      for (let i = 0; i < density; i++) {
+        const age = mod(t * 1.21 + i / density + c.i * 0.16, 1);
+        const side = i % 2 ? 1 : -1,
+          phase = i * 11.2 + t * 4.7;
+        const smokeFront = carGT && (side > 0 ? c.noseR > c.tailR : c.noseL > c.tailL);
+        const origin = smokeFront ? (270 * sa + side * 115) / ca : side * exhaust;
+        const x = origin + age * (side * (carGT ? 92 : 138) + sin(phase) * 24 - sa * 67);
+        const y =
+          (smokeFront ? -160 : -19) - age * (161 - fast * 41 + 31 * sin(i * 8)) + age * age * 26 * fast;
+        const r = (12 + age * 44) * (0.79 + 0.3 * heat);
+        g.globalAlpha = opacity * 0.86 * min(1, heat * 5) * (0.22 + 0.56 * heat) * sin(PI * age);
+        if (detail) {
+          g.save();
+          g.translate(x, y);
+          g.rotate(0.68 * sin(phase));
+          layer(
+            dark ? 'smoke-dark' : 'smoke-steam',
+            144,
+            144,
+            -r * 1.23,
+            -r * 1.18,
+            r * 2.46,
+            r * 2.36,
+            plume,
+          );
+          g.restore();
+        } else aura(dark ? '#10192bef' : '#d4e6ffcc', x, y, r * 1.29, r * 1.17);
       }
     }
     g.restore();
-    // Nur die zugewandte Tür ist sichtbar. Die Schrammen folgen der
-    // Perspektive der Seitenwand und verkürzen sich bei gerader Fahrt.
-    if (carGT && struck && wear && size > 25 && sa * struck > 0.11 && c.hitEnd !== -1) {
-      const k = 157 * scale,
-        depth = front ? 0.58 : 0;
-      g.save();
-      g.globalAlpha *= ease((sa * struck - 0.11) / 0.14) * min(1, wear * 5);
-      g.translate(
-        k * (struck * ca + depth * sa),
-        k * (-0.53 + 0.156 * (struck * sa - (1.29 + depth) * ca) - depth * pitch + struck * lean),
-      );
-      g.transform(k * sa * (front ? 0.52 : 1), -k * (0.156 * ca + pitch) * (front ? 0.52 : 1), 0, k, 0, 0);
-      poly('#172539bb', -0.81, 0, 0.41, -0.08, 0.77, -0.05, -0.12, 0.025, -0.42, 0.022);
-      poly('#deebf4de', -0.75, 0.01, 0.53, -0.058, 0.1, -0.007);
-      poly('#193345c9', -0.45, 0.075, 0.7, 0.015, 0.38, 0.047);
-      poly('#f6ebd6cf', -0.58, -0.055, 0.2, -0.125, -0.26, -0.079);
-      g.restore();
-    }
-    if (!effects || c.j || (!hit && !scrape) || (!own && !detail)) return;
+    if (c.j || (!hit && !scrape) || (!own && size < 22)) return;
 
-    // Ein Aufschlag schleudert Splitter seitwärts, die Wand zieht einen
-    // gleichmäßigen Funkenfächer nach hinten. Kein Zufall pro Einzelbild.
-    const heavy = own && detail && effects === 2;
-    const opacity = g.globalAlpha;
-    const speed = clip(c.v / 44, 0, 1);
-    g.save();
-    g.scale(scale, scale);
-    for (const sign of [-1, 1]) {
-      if (struck && struck !== sign) continue;
-      const flank = c.hitEnd === 0 || scrape > 0;
-      const depth = front ? 0.68 : flank ? -0.72 : -1;
-      const offset = carGT ? (flank ? 158 : front ? 151 : 113) : flank ? 138 : 76;
-      const x0 = length * sa * depth + sign * offset * ca;
-      const y0 = (front ? (carGT ? -145 : -99) : flank ? -59 : -36) + offset * sign * sa * 0.16;
-      const energy = max(hit * force, scrape * 0.66);
-      if (energy > 0.02) {
-        g.globalAlpha = opacity * energy;
-        aura('#ff6928e3', x0, y0, 61, 46);
-        aura('#fff7d5ff', x0, y0, 30, 14);
-        if (heavy) aura('#ffb14e98', x0, y0, 96, 4);
+    const rich = own && detail && effects === 2;
+    if (hit) {
+      let origin = impacts[c.i];
+      if (!origin || origin.id !== S.id || origin.seq !== c.hitSeq || hit > origin.hit) {
+        origin = impacts[c.i] = { id: S.id, seq: c.hitSeq, hit, sa, ca, scale, x: c.x };
       }
-      const blast = hit ? Math.ceil((heavy ? 22 : 8) * (0.15 + 0.85 * force)) : 0;
-      const trail = scrape ? Math.ceil((heavy ? 18 : 6) * scrape) : 0;
-      for (let i = 0; i < blast + trail; i++) {
-        const drag = i >= blast,
-          seed = (drag ? i - blast + 47 : i) + sign * 19 + c.i * 31;
-        const age = drag
-          ? mod(t * (3.7 + rand(seed) * 2) + rand(seed * 8), 1)
-          : (1 - hit) * (1 + rand(seed + 6) * 0.68);
-        if (age >= 1) continue;
-        const k = drag ? scrape : force;
-        const dx = sign * (drag ? 12 + rand(seed + 3) * 74 : 25 + rand(seed + 3) * 166) * (0.4 + k * 0.75);
-        const dy = drag ? 54 + speed * (95 + rand(seed + 4) * 110) : 16 + rand(seed + 4) * 122;
-        const lift = drag ? 12 : 18 + rand(seed + 8) * 76 * k;
-        const x = x0 + age * dx,
-          y = y0 + age * (dy - lift) + age * age * (lift + 37);
-        const tail = (0.08 + rand(seed + 9) * 0.15) * min(1, age * 9);
-        const w = (1.15 + rand(seed + 7) * 1.6) * (0.45 + 0.65 * k);
-        g.globalAlpha = opacity * min(1, (1 - age) * 3) * (0.38 + 0.62 * k);
-        if (!drag && force > 0.5 && i % 4 === 1) {
-          const a = age * 18 + i,
-            r = w * (2.1 + force);
-          poly(
-            i % 8 === 1 ? '#243146' : colors[c.i],
-            x,
-            y,
-            x + r * cos(a),
-            y + r * sin(a),
-            x - sign * r,
-            y + 4,
-          );
-          poly('#f2faffbe', x, y, x + r * cos(a), y + r * sin(a), x - 1, y + 1);
-        } else {
-          poly(
-            age > 0.58 ? '#ff7733' : '#ffcd76',
-            x - w,
-            y,
-            x - dx * tail,
-            y - (dy - lift + age * (lift + 37) * 2) * tail,
-            x + w,
-            y,
-          );
-          if (heavy && age < 0.81) {
-            aura('#ff771ccf', x, y, 5 * w, 5 * w);
-            oval('#ffffee', x, y, w * 0.72);
-          }
-        }
+      origin.hit = hit;
+      const flank = c.hitEnd === 0;
+      const depth = front ? 0.75 : flank ? -0.13 : -1;
+      const offset = carGT ? (flank || front ? 163 : struck ? 117 : 65) : flank || front ? 132 : 58;
+      const recoil = clip((origin.x - c.x) * 56, -115, 115);
+      for (const sign of [-1, 1]) {
+        if (struck && struck !== sign) continue;
+        const reach = (front || flank) && sign * origin.sa < 0 ? -0.79 : depth;
+        const x = (length * origin.sa * reach + sign * offset * origin.ca) * origin.scale + recoil;
+        const y =
+          ((front ? (carGT ? -133 : -92) : flank ? -71 : -55) + offset * sign * origin.sa * 0.16) *
+          origin.scale;
+        collisionBurst(c, t, sign, x, y, force, hit, rich, false);
       }
     }
-    g.restore();
+    if (scrape) {
+      // An einer Mitteltrennung reibt die innenliegende Fahrzeugseite.
+      const inside = c.path && abs(c.x) < (roadEdge + divider(c.d)) * 0.5;
+      const sign = inside ? -c.path : Math.sign(c.x) || struck || 1;
+      const x = (sign * (carGT ? 164 : 146) * ca - length * sa * 0.86) * scale;
+      const y = (-34 + sign * sa * 27) * scale;
+      collisionBurst(c, t, sign, x, y, scrape, 0, rich, true);
+    }
   }
 
   function roadSpray(c, t, size, own) {
@@ -3953,7 +4153,9 @@ void main(){
         if (degrees > 55 && j === 1) continue;
         const u = 128 * (j * 0.37 * cos(angle) - 2.06 * sin(angle));
         const v =
-          240 + 128 * (0.906 * cos(pitch) + sin(pitch) * (j * 0.37 * sin(angle) + 2.06 * cos(angle))) - ground;
+          240 +
+          128 * (0.906 * cos(pitch) + sin(pitch) * (j * 0.37 * sin(angle) + 2.06 * cos(angle))) -
+          ground;
         const len = (hot ? 208 : 125) + (effects ? 18 * sin(t * 31 + j) : 0);
         g.save();
         g.translate(u, v);
@@ -4105,7 +4307,7 @@ void main(){
         rebound: 0,
         velocity: c.v,
         sideSpeed: c.u,
-        impact: c.impact,
+        hitSeq: c.hitSeq,
         pitch: 0,
         speedLens: 0,
         trail: Array.from({ length: 8 }, () => []),
@@ -4121,11 +4323,12 @@ void main(){
     const turbo = !c.z && (c.hyper ? 4 : c.comet ? 3 : c.duck ? 2 : c.b || c.surge ? 1 : 0);
     const stock = (c.e ? 1 : 0) + (c.reserve ? 1 : 0);
     if (S.t > 0 && !c.w) {
-      if (c.impact > m.impact + 0.07) feedback(c.hitPower, Math.round(65 + 145 * c.hitPower));
+      const hit = c.impact && c.hitSeq !== m.hitSeq;
+      if (hit) feedback(c.hitPower, Math.round(65 + 145 * c.hitPower));
       else if (m.j > 0 && !c.j) feedback(m.bigJump ? 0.52 : 0.31, 90);
       if (m.j > 0 && !c.j) m.land = 0.44;
       if (c.j > m.j + 0.35) m.leap = 0.41;
-      if (c.z > m.z + 0.3 || c.impact > (m.impact || 0) + 0.07) m.hit = 0.44;
+      if (c.z > m.z + 0.3 || hit) m.hit = 0.44;
       if (turbo > m.hasBoost) m.kick = 0.47;
       if (c.cool > 2.28 && m.cool < 1) m.dash = 0.42;
       if (stock > m.stock && S.t > 1) {
@@ -4187,7 +4390,7 @@ void main(){
     m.t = S.t;
     m.j = c.j;
     m.z = c.z;
-    m.impact = c.impact;
+    m.hitSeq = c.hitSeq;
     m.stock = stock;
     m.rank = rank;
     m.cool = c.cool;
@@ -4395,7 +4598,15 @@ void main(){
         const px = x + dx - c.u * 4 * p,
           py = -7 + (90 + seed * 126) * p - 158 * rand(n * 9) * sin(p * PI);
         const width = (1 - p) * 4 + 0.7;
-        poly(n % 4 ? hue : '#fffadb', px, py, px + width, py - 2, px + dx * 0.23 + j * 9, py + 16 + seed * 22);
+        poly(
+          n % 4 ? hue : '#fffadb',
+          px,
+          py,
+          px + width,
+          py - 2,
+          px + dx * 0.23 + j * 9,
+          py + 16 + seed * 22,
+        );
         if (!n && wild) star(x, -11, 22 + 8 * sin(t * 16), 'white');
       }
     }
@@ -4500,7 +4711,8 @@ void main(){
         y = 272 + vy * r;
       if (x < -34 || x > W + 34 || y < -15 || y > 750) continue;
       const len = (0.025 + seed * 0.17) * (0.42 + 0.95 * k) * power;
-      const tint = c.duck && !c.z ? rainbow[i % 6] : i % 5 ? (c.hyper && j === 1 ? '#ff91ff' : color) : '#fff';
+      const tint =
+        c.duck && !c.z ? rainbow[i % 6] : i % 5 ? (c.hyper && j === 1 ? '#ff91ff' : color) : '#fff';
       g.globalAlpha = power * (0.23 + 0.64 * seed) * sin(k * PI);
       poly(tint, x, y, x + vx * len, y + vy * len, x + vx * len, y + vy * len + (0.9 + seed * 3.7) * power);
       if (wild && !(i % 7)) star(x, y, (3 + seed * 6) * power, i % 3 ? tint : 'white');
@@ -5342,7 +5554,11 @@ void main(){
       g.rotate(spin);
       g.scale(size / 100, size / 100);
       oval('#080e2d99', 0, -4, 185, 19);
-      if (!(carGT ? gt : fennec).naturalWidth && effects && (c.b || c.comet || c.duck || c.pulse || c.surge)) {
+      if (
+        !(carGT ? gt : fennec).naturalWidth &&
+        effects &&
+        (c.b || c.comet || c.duck || c.pulse || c.surge)
+      ) {
         const tail = 360 + 40 * sin(t * 52 + c.i);
         poly('#0094ff99', -114, -12, -tail * 1.4, -45, -120, -94);
         poly('#4bfaff', -133, -31, -tail, -56, -110, -82);
@@ -6345,7 +6561,10 @@ void main(){
       );
     for (const j of [-1, 1]) {
       g.save();
-      g.translate(W * (0.5 + j * 0.33 + drift + 0.09 * sin(tick * 0.45 + j)), 211 + 34 * sin(tick * 0.53 + j));
+      g.translate(
+        W * (0.5 + j * 0.33 + drift + 0.09 * sin(tick * 0.45 + j)),
+        211 + 34 * sin(tick * 0.53 + j),
+      );
       g.scale(-j * size * min(1, W / 650), size * min(1, W / 650));
       layer('reefSnapper', 320, 128, -154, -64, 304, 121, reefShoal);
       g.restore();
@@ -6932,7 +7151,8 @@ void main(){
       g.scale(side, 1);
       const x = side === 1 ? -1.49 : -4.51;
       layer('motorwaySign' + side, 300, 300, x, -6, 6, 6, () => freewaySign(side === 1));
-      if (size > 9 && detail) for (const offset of [-0.13, 2.98]) glow(offset * side, -2.72, 1.1, '#bddfff35');
+      if (size > 9 && detail)
+        for (const offset of [-0.13, 2.98]) glow(offset * side, -2.72, 1.1, '#bddfff35');
     } else {
       const tint = a ? '#ffb063' : '#85dfff';
       layer('cityMast' + a, 360, 552, -6, -13.5, 9, 13.8, () => freewayLamp(a));
@@ -7639,7 +7859,13 @@ void main(){
           for (let i = 0; i < 10; i++) {
             const w = 14 + 9 * sin(i * 3.4 + side);
             const y = 11 + i * 8 + 2.5 * sin(i * 8 + index);
-            rect(side ? '#ffd96e91' : '#ff788c99', x + 5 * sin(i * 9.1 + index) - w / 2, y, w, 2.1 - i * 0.14);
+            rect(
+              side ? '#ffd96e91' : '#ff788c99',
+              x + 5 * sin(i * 9.1 + index) - w / 2,
+              y,
+              w,
+              2.1 - i * 0.14,
+            );
           }
         }
         g.restore();
@@ -8004,9 +8230,11 @@ void main(){
       const index = p.n / 9,
         d = p.n * 2,
         part = long ? mod(floor(d / 2000), 4) : 0;
-      if ((sky && partAt(d) > 315 && partAt(d) < 748) || (gp && partAt(d) >= 895 && partAt(d) < 1205)) continue;
+      if ((sky && partAt(d) > 315 && partAt(d) < 748) || (gp && partAt(d) >= 895 && partAt(d) < 1205))
+        continue;
       const seed = 17 * index + 3;
-      if (rand(seed) < (part === 2 ? 0.52 : 0.19) || rand(seed + 7) >= [0.55, 0.42, 0.28, 0.48][part]) continue;
+      if (rand(seed) < (part === 2 ? 0.52 : 0.19) || rand(seed + 7) >= [0.55, 0.42, 0.28, 0.48][part])
+        continue;
       const size = 0.78 + 0.31 * rand(seed + 2),
         s = p.s * size;
       const x = p.x + 13.45 * p.s;
@@ -8391,7 +8619,8 @@ void main(){
       const base =
         height(d) +
         (sky && live
-          ? ((follow.j ? (airtime(follow) > 1 ? flyingHeight(follow) : 0) : launchHeight(d)) * 0.55 * F) / 1000
+          ? ((follow.j ? (airtime(follow) > 1 ? flyingHeight(follow) : 0) : launchHeight(d)) * 0.55 * F) /
+            1000
           : 0);
       if (!chase && live && sky && sLoop < -105 && sLoop > -240) loopView(d, follow, cam, t, F, pose, true);
       let X = 0,
@@ -8764,7 +8993,10 @@ void main(){
     if (small) g.scale(0.74, 0.74);
     slab(0, 0, 167, 61);
     slab(0, 0, 75, 61, cream);
-    if (official.length === 1) {
+    if (crashTrial) {
+      label('TEST', 38, 38, 21, '#101833', 'center', false);
+      label(crashTrial.id + 1 + ' / 5', 114, 40, 23, '#eeeeff', 'center', false);
+    } else if (official.length === 1) {
       label('ZEIT', 38, 39, 22, '#101833', 'center', false);
       label('FAHREN', 114, 39, 20, '#eeeeff', 'center', false);
     } else {
@@ -8773,9 +9005,11 @@ void main(){
     }
     slab(0, 65, 158, 30);
     label(
-      long
-        ? (max(0, car.d) / 1000).toFixed(2) + ' / 24 KM'
-        : 'RUNDE ' + clip(1 + floor(car.d / L), 1, 3) + '/3',
+      crashTrial
+        ? exercise.value
+        : long
+          ? (max(0, car.d) / 1000).toFixed(2) + ' / 24 KM'
+          : 'RUNDE ' + clip(1 + floor(car.d / L), 1, 3) + '/3',
       77,
       86,
       16,
@@ -8809,18 +9043,24 @@ void main(){
       const below = delta !== null ? 147 : 115;
       g.translate(small ? 10 : 16, small ? 166 : below);
       if (small) g.scale(0.76, 0.76);
-      slab(0, 0, 158, 33, ink, 7);
-      label(fixed ? 'SERVICE' : 'SCHADEN', 14, 19, 14, tint, 'left', false);
-      label(Math.ceil(car.damage) + ' %', 141, 19, 15, '#fff', 'right', false);
-      rect('#43526b', 13, 23, 129, 4);
-      rect(tint, 13, 23, 1.29 * car.damage, 4);
+      slab(0, 0, 176, 41, ink, 7);
+      panelMap(g, car, 21, 20.5, 0.76);
+      const caption = fixed
+        ? 'SERVICE'
+        : car.impact
+          ? ['TREFFER', 'PLANKE', 'KONTAKT'][car.hitKind]
+          : 'SCHADEN';
+      label(caption, 38, 22, 14, tint, 'left', false);
+      label(Math.ceil(car.damage) + ' %', 161, 22, 15, '#fff', 'right', false);
+      rect('#43526b', 38, 28, 123, 4);
+      rect(tint, 38, 28, 1.23 * car.damage, 4);
       g.restore();
     }
     if (motion.pass > 0 && !car.w) {
       g.save();
       g.globalAlpha = clip(motion.pass * 4, 0, 1);
       const x = small ? 12 : 18,
-        y = (small ? 170 : delta !== null ? 154 : 120) + (car.damage || car.service ? (small ? 28 : 35) : 0);
+        y = (small ? 170 : delta !== null ? 154 : 120) + (car.damage || car.service ? (small ? 34 : 42) : 0);
       const k = small ? 0.82 : 1;
       g.translate(x - 35 * max(0, motion.pass - 1) * 10, y);
       g.scale(k, k);
@@ -9022,7 +9262,7 @@ void main(){
         ? (official.length === 1 ? 'ZIEL' : 'ZIEL · PLATZ ' + pos) + '   ' + formatTime(car.w)
         : S.t < 0
           ? Math.ceil(-S.t)
-          : S.t < 0.75
+          : !crashTrial && S.t < 0.75
             ? 'LOS!'
             : advice
               ? advice
@@ -9132,7 +9372,7 @@ void main(){
     jitter = 0,
     spacing = 1 / 15;
   const fields =
-    'd x v u axis surge b h j r f e k w z s split last path pro flash roll reserve used usedAt comet hyper phase magnet wave grace vortex vd vx dash cool dir chain chainTime chainMove duck quacks rings apex pulse halo slide hop tier flare damage impact service rack yaw spin hitSide hitEnd hitPower scrape noseL noseR doorL doorR tailL tailR'.split(
+    'd x v u axis surge b h j r f e k w z s split last path pro flash roll reserve used usedAt comet hyper phase magnet wave grace vortex vd vx dash cool dir chain chainTime chainMove duck quacks rings apex pulse halo slide hop tier flare damage impact service rack yaw spin hitSide hitEnd hitPower scrape noseL noseR doorL doorR tailL tailR hitKind hitSeq hitDelta'.split(
       ' ',
     );
   // Für laufende Rennen ganzzahlige Millimeterwerte übertragen. Die Lobby nutzt vollständige Daten.
@@ -9163,7 +9403,283 @@ void main(){
     put('msg', t);
     $('menu').scrollTop = 0;
   }
+  // Die Übung läuft im normalen Rennen mit definierten Anfahrten.
+  // Es gibt dafür weder einen Karriereeintrag noch eine Zeitmessung.
+  const exercise = $('crashCase');
+  let crashTrial = null;
+  function crashStart() {
+    if (peer || bench || (live && !crashTrial)) return;
+    const id = exercise.selectedIndex;
+    crashTrial = { id, until: 3.35, over: false };
+    fresh(5, undefined, id === 4 ? 3 : id === 3 ? 1 : 2);
+    S.drivers = nameGrid(S.c.length);
+    S.t = -1.5;
+    beginRecord(false);
+    ride = null;
+    activeParts = zeroParts;
+    const [a, b, c] = S.c;
+    for (const q of S.c) Object.assign(q, { d: 256, x: 0, v: 34, e: 0 });
+    if (id === 0 || id === 4) {
+      Object.assign(a, { x: id ? 0 : 0.63, v: 59, comet: 1.4 });
+      Object.assign(b, { d: 297, v: 16 });
+      if (c) Object.assign(c, { d: 323, v: 6 });
+    } else if (id === 1) {
+      Object.assign(a, { x: -5, u: 17 });
+      Object.assign(b, { x: 6, u: -17, d: 255.2 });
+    } else if (id === 2) {
+      Object.assign(a, { d: 302, v: 18 });
+      Object.assign(b, { x: -0.64, v: 60, comet: 1.6 });
+    } else {
+      Object.assign(a, { x: S.sport ? 5.9 : 10.5, v: 48, u: 17, yaw: 0.39 });
+    }
+    screen(true);
+  }
+  function endTrial() {
+    if (S.c[0].hitSeq) crashTrial.until = min(crashTrial.until, S.t + (crashTrial.id === 4 ? 1.78 : 1.25));
+    if (S.t < crashTrial.until) return;
+    crashTrial.over = S.pause = true;
+    reset();
+    pauseLabel();
+  }
+
+  const inspection = $('inspection'),
+    inspector = $('inspectDriver'),
+    model = $('inspectModel'),
+    compare = $('inspectCompare'),
+    zoneList = $('inspectZones'),
+    panelNames = ['Vorne links', 'Vorne rechts', 'Tür links', 'Tür rechts', 'Heck links', 'Heck rechts'],
+    panelViews = [-2.55, 2.55, -1.4, 1.4, -0.59, 0.59];
+  const zoneColor = (v) => (v >= 24 ? '#ff796d' : v >= 10 ? '#ffb563' : v > 0 ? '#ffe689' : '#6be4d9');
+  let inspectionYaw = 0,
+    cleanView = false,
+    inspectDrag,
+    rotateFrame = 0,
+    stillDriver;
+  // Der kleine Wagen in der Anzeige und die Ansicht ohne WebGL verwenden
+  // dieselben sechs Lackflächen. Fahrtrichtung ist oben.
+  const zoneShapes = [
+    'M.75 -22 Q10 -22 10 -16 L10 -8 1 -10Z',
+    'M1 -8 L10 -6 10 9 1 10Z',
+    'M1 12 L10 11 10 19 Q10 22 6 22 L1 22Z',
+    'M-7 -7 Q0 -10 7 -7 L5 -2 H-5 Z M-5 6 H5 L7 10 Q0 12 -7 10Z',
+  ].map((path) => new Path2D(path));
+  function panelMap(ctx, c, x, y, scale, clean = false) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    for (let i = 0; i < 6; i++) {
+      ctx.save();
+      if (!(i % 2)) ctx.scale(-1, 1);
+      ctx.fillStyle = zoneColor(clean ? 0 : c[panels[i]]);
+      ctx.fill(zoneShapes[i >> 1]);
+      ctx.restore();
+    }
+    ctx.fillStyle = '#0a1930d9';
+    ctx.fill(zoneShapes[3]);
+    ctx.restore();
+  }
+  function inspectSprite(ctx, car) {
+    const ready = (carGT ? gt : fennec).naturalWidth;
+    panelMap(ctx, car, ready ? 808 : 480, 228, ready ? 7.5 : 9, cleanView);
+    if (!ready) return;
+    // Im Sparmodus die tatsächliche Lackierung und die Schrammen aus
+    // dem Rennen neben der Draufsicht zeigen. Kein zweiter WebGL-Kontext.
+    const previous = g;
+    const angle = Math.sign(inspectionYaw) * (abs(inspectionYaw) > 1 ? 0.838 : 0.49);
+    const stationary = { i: car.i, k: 0 };
+    g = ctx;
+    ctx.save();
+    try {
+      ctx.translate(358, 380);
+      const scale = carGT ? 0.98 : 1.29;
+      ctx.scale(scale, scale);
+      oval('#010d258a', 0, -5, carGT ? 302 : 176, 28);
+      fennecKart(stationary, angle, false, 0, 84, false);
+      if (!cleanView) damageFX(car, angle, 0, 84, false, carGT, true);
+    } finally {
+      ctx.restore();
+      g = previous;
+    }
+  }
+  function drawInspection() {
+    if (inspection.hidden) return;
+    const car = S.c[+inspector.value];
+    const ctx = model.getContext('2d');
+    ctx.clearRect(0, 0, 960, 458);
+    let image = null;
+    const renderer = driver || stillDriver;
+    if (carGT && renderer && $('gfx').selectedIndex !== 1) {
+      try {
+        image = renderer.draw(
+          inspectionYaw, 0, 0, 0, car.d, colors[car.i], false, 0, cleanView ? null : car, true,
+        );
+      } catch {}
+    }
+    if (image) {
+      const half = 230 + 230 * abs(sin(inspectionYaw));
+      ctx.save();
+      ctx.translate(480, 369);
+      ctx.scale(half, 53);
+      const shade = ctx.createRadialGradient(0, 0, 0.1, 0, 0, 1.1);
+      shade.addColorStop(0, '#000613f5');
+      shade.addColorStop(1, '#020b1a00');
+      ctx.fillStyle = shade;
+      ctx.fillRect(-1.1, -1.1, 2.2, 2.2);
+      ctx.restore();
+      ctx.drawImage(image, 0, -57);
+    } else {
+      inspectSprite(ctx, car);
+    }
+    model.tabIndex = image ? 0 : -1;
+    model.setAttribute(
+      'aria-label',
+      image ? 'Auto drehen mit Ziehen oder Pfeiltasten' : 'Schadenszonen von oben',
+    );
+    put('inspectHint', image ? 'Ziehen zum Drehen · 360°' : 'Draufsicht · Front oben');
+    compare.hidden = !car.damage;
+    compare.setAttribute('aria-pressed', String(cleanView));
+    put('inspectCompare', cleanView ? 'Mit Schaden' : 'Intakt ansehen');
+  }
+  function turnInspection(angle) {
+    inspectionYaw = angle;
+    if (!rotateFrame)
+      rotateFrame = requestAnimationFrame(() => {
+        rotateFrame = 0;
+        drawInspection();
+      });
+  }
+  function selectPanel(i) {
+    const car = S.c[+inspector.value],
+      value = car[panels[i]];
+    cleanView = false;
+    for (const [j, b] of Array.from(zoneList.children).entries())
+      b.setAttribute('aria-pressed', String(i === j));
+    const note =
+      i < 2
+        ? 'Weniger Halt beim Einlenken.'
+        : i < 4
+          ? 'Mehr Luftwiderstand.'
+          : 'Das Heck bricht leichter aus.';
+    put(
+      'inspectNote',
+      value
+        ? panelNames[i] +
+            ' · ' +
+            (value < 10 ? 'Leichte Delle' : value < 24 ? 'Eingedrückt' : 'Stark verformt') +
+            '. ' +
+            (S.sport || i === 2 || i === 3 ? note : 'Weniger Haftung.')
+        : panelNames[i] + ' · Intakt.',
+    );
+    inspectionYaw = panelViews[i];
+    drawInspection();
+  }
+  function selectBody() {
+    const c = S.c[+inspector.value];
+    const cause = [
+      'Hindernis',
+      'Leitplanke',
+      c.hitEnd === 1 ? 'Fronttreffer' : c.hitEnd === -1 ? 'Hecktreffer' : 'Seitentreffer',
+    ][c.hitKind];
+    put(
+      'inspectHit',
+      c.hitSeq
+        ? cause + ' · Δv\u00a0' + Math.round(c.hitDelta * 3.6) + '\u00a0km/h'
+        : c.damage
+          ? 'Karosserieschaden'
+          : 'Kein Schaden',
+    );
+    put('inspectLoss', Math.ceil(c.damage) + ' %');
+    let worst = 4;
+    for (const [i, b] of Array.from(zoneList.children).entries()) {
+      const v = c[panels[i]],
+        tint = zoneColor(v);
+      if (v > c[panels[worst]]) worst = i;
+      b.style.setProperty('--ink', tint);
+      b.style.setProperty('--panel', tint + (v ? '30' : '0e'));
+      b.textContent = panelNames[i];
+      b.title = panelNames[i] + ' · ' + (v ? Math.ceil(v) + ' Schadenspunkte' : 'intakt');
+      b.setAttribute('aria-label', b.title);
+    }
+    selectPanel(worst);
+  }
+  function checkBody() {
+    const show = live && S.pause && !bench && (!!crashTrial || S.c.some((c) => c.damage));
+    if (show === !inspection.hidden) return;
+    inspection.hidden = !show;
+    $('race').classList.toggle('inspecting', !!show);
+    inspectDrag = null;
+    if (!show) return;
+    inspection.scrollTop = 0;
+    put(
+      'inspectTitle',
+      crashTrial ? 'CRASHTEST  /  ' + exercise.value.toUpperCase() : 'PAUSE  /  SCHADENSANALYSE',
+    );
+    $('inspectResume').hidden = !!me || !!crashTrial?.over;
+    $('inspectRetry').hidden = $('inspectNext').hidden = !crashTrial;
+    put('inspectExit', peer ? 'Raum verlassen' : 'Hauptmenü');
+    inspector.replaceChildren(
+      ...S.c.map(
+        (c, i) =>
+          new Option(
+            i === me ? 'Dein Wagen' : (S.drivers?.[i] || 'Bot ' + i) + ' · ' + Math.ceil(c.damage) + ' %',
+            String(i),
+          ),
+      ),
+    );
+    inspector.value = String(me);
+    inspector.disabled = S.c.length === 1;
+    selectBody();
+    // Auch bei automatischer Grafik ohne GPU reicht für die Pause ein
+    // einzelnes Standbild. Ein schwaches Gerät muss es nicht laufend zeichnen.
+    if (!driver && !stillDriver && carGT && $('gfx').selectedIndex === 0) {
+      Promise.resolve()
+        .then(loadDriverMesh)
+        .then((data) => {
+          if (inspection.hidden || driver || stillDriver) return;
+          stillDriver = makeDriverGL(data, false);
+          drawInspection();
+        })
+        .catch(() => {});
+    }
+  }
+  for (const i of panels.keys()) {
+    const zone = document.createElement('button');
+    zone.type = 'button';
+    zone.onclick = () => selectPanel(i);
+    zoneList.append(zone);
+  }
+  model.onpointerdown = (e) => {
+    if (model.tabIndex < 0) return;
+    model.setPointerCapture(e.pointerId);
+    inspectDrag = { id: e.pointerId, x: e.clientX, yaw: inspectionYaw };
+  };
+  model.onpointermove = (e) => {
+    if (inspectDrag?.id === e.pointerId)
+      turnInspection(inspectDrag.yaw + ((e.clientX - inspectDrag.x) * TAU) / model.clientWidth);
+  };
+  model.onlostpointercapture = () => (inspectDrag = null);
+  model.onkeydown = (e) => {
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+      e.preventDefault();
+      turnInspection(inspectionYaw + (e.code === 'ArrowLeft' ? -0.14 : 0.14));
+    }
+  };
+  compare.onclick = () => {
+    cleanView = !cleanView;
+    drawInspection();
+  };
+  inspector.onchange = selectBody;
+  $('inspectResume').onclick = () => $('pause').click();
+  $('inspectExit').onclick = () => exit();
+  $('inspectRetry').onclick = $('crashStart').onclick = crashStart;
+  $('inspectNext').onclick = () => {
+    exercise.selectedIndex = (exercise.selectedIndex + 1) % exercise.options.length;
+    crashStart();
+  };
+
   function pauseLabel() {
+    checkBody();
+    $('pause').hidden = !!me || !!crashTrial?.over;
     $('pause').setAttribute('aria-pressed', String(!!S.pause));
     $('pause').setAttribute('aria-label', S.pause ? 'Weiterfahren' : 'Pause');
   }
@@ -9336,7 +9852,9 @@ void main(){
   // Eingabe simulieren. Auch kurze Lenkimpulse erreichen einen festen Tick.
   function advancePhysics(t) {
     const h = 1 / 120;
-    clock += clip(t - physicsStamp, 0, 0.15);
+    // Im Crashtest bleibt der Aufprall kurz in Zeitlupe sichtbar.
+    const slowMotion = crashTrial && effects && S.c[0].impact > 0;
+    clock += clip(t - physicsStamp, 0, 0.15) * (slowMotion ? 0.34 : 1);
     physicsStamp = max(physicsStamp, t);
     while (clock + 1e-10 >= h && live && !S.pause) {
       clock = max(0, clock - h);
@@ -9415,7 +9933,9 @@ void main(){
       $('padStatus').classList.toggle('connected', !!device);
       put(
         'padStatus',
-        device ? 'Gamepad verbunden · Bereit zum Fahren' : 'Drücke eine Taste am verbundenen Standard-Gamepad.',
+        device
+          ? 'Gamepad verbunden · Bereit zum Fahren'
+          : 'Drücke eine Taste am verbundenen Standard-Gamepad.',
       );
     }
     if (!device && !pad.mask && !pad.axis && !pad.gas && !pad.brake && !pad.locked) {
@@ -9544,6 +10064,7 @@ void main(){
   }
   function exit(t) {
     checkpoint();
+    crashTrial = null;
     ride = null;
     activeParts = zeroParts;
     beginRecord(false);
@@ -10024,7 +10545,14 @@ void main(){
   function receive(v) {
     if (v?.full) return exit('Raum voll oder Rennen läuft schon.');
     const count = v?.s?.c?.length;
-    if (!Array.isArray(v?.s?.c) || count < 2 || count > 8 || !Number.isInteger(v.i) || v.i < 1 || v.i >= count)
+    if (
+      !Array.isArray(v?.s?.c) ||
+      count < 2 ||
+      count > 8 ||
+      !Number.isInteger(v.i) ||
+      v.i < 1 ||
+      v.i >= count
+    )
       return;
     const q = decode(v.s);
     if (
@@ -10050,7 +10578,8 @@ void main(){
       return;
     const validItem = (x) => Number.isInteger(x) && x >= 0 && x < extras.length;
     if (!validItem(q.starter) || !q.starter) return;
-    if (q.paints && (!Array.isArray(q.paints) || q.paints.length !== 8 || !q.paints.every(validPaint))) return;
+    if (q.paints && (!Array.isArray(q.paints) || q.paints.length !== 8 || !q.paints.every(validPaint)))
+      return;
     if (!Array.isArray(q.p) || q.p.length !== count || !q.p.every(Number.isFinite)) return;
     if (
       v.list &&
@@ -10125,7 +10654,8 @@ void main(){
     }
     if (q.t < S.t) return;
     const cars = S.c;
-    if (q.pause !== S.pause) reset();
+    const pauseChange = q.pause !== S.pause;
+    if (pauseChange) reset();
     S = { ...q, c: cars };
     const prev = history3[history3.length - 1];
     if (!prev || q.pause || prev.pause || q.t <= 0 || q.t - prev.t > 0.5) {
@@ -10139,6 +10669,7 @@ void main(){
       spacing += 0.12 * (clip(diff, 0.03, 0.12) - spacing);
       jitter += 0.15 * (min(0.15, abs(diff - interval)) - jitter);
     }
+    if (pauseChange) pauseLabel();
     target = q;
     history3.push(q);
     if (history3.length > 9) history3.shift();
@@ -10246,7 +10777,8 @@ void main(){
       usePaint();
       c.on('data', (v) => {
         const i = peers.indexOf(c);
-        if (i < 1 || peers[i] !== c || v?.id !== S.id || !Number.isInteger(v.k) || v.k < 0 || v.k > 63) return;
+        if (i < 1 || peers[i] !== c || v?.id !== S.id || !Number.isInteger(v.k) || v.k < 0 || v.k > 63)
+          return;
         if (
           !!(v.k & 4) !== !!v.brake ||
           !Number.isInteger(v.gas) ||
@@ -10327,7 +10859,7 @@ void main(){
           document.head.append(e);
         });
       if (id !== gen) return;
-      const rid = 'aban-island-v4-' + room,
+      const rid = 'aban-impact-v4-' + room,
         opt = { secure: true };
       const p = (peer = host ? new Peer(rid, opt) : new Peer(opt));
       p.on('error', (e) => {
@@ -10502,6 +11034,8 @@ void main(){
   }
   if (!location.hash && includedRoom) acceptInvite('#raum=' + includedRoom);
   $('pause').onclick = () => {
+    if (me || !live) return;
+    if (crashTrial?.over) return exit();
     physicsStamp = now();
     S.pause = !S.pause;
     if (S.pause) checkpoint();
@@ -10530,6 +11064,7 @@ void main(){
   window.onkeydown = window.onkeyup = (e) => {
     if (!live || bench || (e.type === 'keydown' && (e.altKey || e.metaKey || e.ctrlKey))) return;
     const down = e.type === 'keydown';
+    if (!inspection.hidden && inspection.contains(e.target) && e.code !== 'Escape') return;
     if (
       !$('deck').hidden &&
       $('deck').contains(e.target) &&
@@ -10838,7 +11373,11 @@ void main(){
         at,
         0.028,
       );
-      rasp.level.setTargetAtTime((0.014 + 0.005 * load + boost * 0.009 - braking * 0.005) * torque, at, 0.043);
+      rasp.level.setTargetAtTime(
+        (0.014 + 0.005 * load + boost * 0.009 - braking * 0.005) * torque,
+        at,
+        0.043,
+      );
       wind.frequency.setTargetAtTime(280 + 11 * v + flying * 265 + boost * 890 + 430 * lift, at, 0.092);
       air.setTargetAtTime((0.022 * v) / 70 + 0.019 * flying + 0.012 * boost + 0.008 * lift, at, 0.071);
     };
@@ -11075,7 +11614,11 @@ void main(){
     lastMix = at;
     const running = live && !bench && !document.hidden && !S.pause && sound;
     syncMusic();
-    mixer.gain.setTargetAtTime(sound && !document.hidden && !bench && !(live && S.pause) ? 0.86 : 0, at, 0.008);
+    mixer.gain.setTargetAtTime(
+      sound && !document.hidden && !bench && !(live && S.pause) ? 0.86 : 0,
+      at,
+      0.008,
+    );
     fxBus.gain.setTargetAtTime(radio.motor * 0.01, at, 0.023);
     gain.gain.setTargetAtTime(running && !c.w ? radio.motor * 0.01 : 0, at, 0.038);
     if (running) motor(c, at);
@@ -11168,7 +11711,8 @@ void main(){
       closeDeck();
     }
   });
-  for (const id of ['solo', 'go', 'resume', 'pause', 'host']) $(id).addEventListener('click', openAudio, true);
+  for (const id of ['solo', 'go', 'resume', 'pause', 'host', 'crashStart'])
+    $(id).addEventListener('click', openAudio, true);
   $('entry').addEventListener('submit', openAudio, true);
   document.addEventListener('visibilitychange', () => soundFrame(true));
   radioControls();
@@ -11229,42 +11773,118 @@ void main(){
   };
   let extraBus = null;
   const heard = { kart: null };
-  // Kurze, gefilterte Geräuschimpulse für Blech, Splitter und Nachschlag.
-  let crunch;
-  function crashAudio(c) {
-    if (!crunch) {
-      crunch = audio.createBuffer(1, Math.ceil(audio.sampleRate * 0.39), audio.sampleRate);
-      const signal = crunch.getChannelData(0);
-      let seed = 151;
-      for (let i = 0; i < signal.length; i++) {
-        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-        signal[i] = seed / 2147483648 - 1;
+  // Einmalig aus kurzen Schwingungen und Rauschstößen aufgebaut.
+  // 0 Hindernis, 1 Leitplanke, 2 Karosserie, 3 Schleifen an der Planke.
+  const impactBuffers = [];
+  let nextBuffer = 0;
+  function contactBuffer(kind) {
+    if (impactBuffers[kind]) return impactBuffers[kind];
+    const rub = kind === 3,
+      rail = kind === 1,
+      body = kind === 2,
+      rate = 20000;
+    const sample = audio.createBuffer(1, rub ? rate : rate / 2, rate);
+    const data = sample.getChannelData(0);
+    let seed = 151 + kind;
+    function random() {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    // Gedämpfte Resonanz mit unregelmäßigen Stößen des Blechs.
+    function strike(at, hz, decay, level, grain) {
+      const start = floor(at * rate),
+        end = min(data.length, start + floor(4 * decay * rate));
+      const fade = exp(-1 / (rate * decay)),
+        angle = (TAU * hz) / rate,
+        step = 2 * cos(angle);
+      let previous = -sin(angle),
+        wave = 0,
+        noise = (random() * 4294967296) | 0,
+        low = 0;
+      for (let i = start; i < end; i++) {
+        noise = (Math.imul(1664525, noise) + 1013904223) | 0;
+        low += 0.21 * (noise / 2147483648 - low);
+        data[i] += level * (wave + grain * low);
+        const next = step * wave - previous;
+        previous = wave;
+        wave = next;
+        level *= fade;
       }
     }
-    const power = c.hitPower || 0.3;
-    for (const [delay, hz, len, level] of [
-      [0, 310, 0.24, 0.68],
-      [0.003, 3100, 0.071, 0.23],
-      [0.049, 1250, 0.21, 0.18],
-    ]) {
-      const src = audio.createBufferSource(),
-        band = audio.createBiquadFilter(),
-        vol = audio.createGain();
-      src.buffer = crunch;
-      const start = audio.currentTime + delay;
-      band.type = 'bandpass';
-      band.Q.value = 0.84;
-      band.frequency.setValueAtTime(hz, start);
-      band.frequency.exponentialRampToValueAtTime(hz * 0.29, start + len);
-      vol.gain.setValueAtTime(0, start);
-      vol.gain.linearRampToValueAtTime(level * power, start + 0.003);
-      vol.gain.exponentialRampToValueAtTime(0.0001, start + len);
-      src.connect(band);
-      band.connect(vol);
-      vol.connect(fxBus);
-      src.start(start, delay);
-      src.stop(start + len);
+    if (!rub) {
+      // Tiefes Nachgeben der Knautschzone, kurzer Riss, zweiter Anschlag.
+      strike(0, body ? 72 : 101, 0.059, 0.68, 0.95);
+      strike(0, rail ? 571 : 287, 0.033, 0.43, 1.9);
+      strike(0.002, 1934, 0.009, 0.29, 2.6);
+      strike(body ? 0.038 : 0.022, body ? 49 : 82, 0.067, body ? 0.48 : 0.27, 1.4);
+      if (rail) strike(0.011, 1184, 0.087, 0.17, 0.6);
     }
+    // Beim Rammen knittert das Blech in mehreren kurzen Schüben.
+    const count = rub ? 89 : body ? 29 : 13;
+    for (let i = 0; i < count; i++) {
+      const t = random();
+      const at = rub ? t : 0.006 + 0.31 * t * t;
+      const level = (0.045 + 0.116 * random()) * (rub ? 1 : 1 - t * 0.84);
+      strike(at, (body ? 190 : 490) + 3210 * random() ** 2, 0.004 + 0.015 * random(), level, 3.5);
+    }
+    let peak = 0.001;
+    for (let i = 0; i < data.length; i++) {
+      if (i < 12) data[i] *= i / 12;
+      if (i >= data.length - 100) data[i] *= (data.length - 1 - i) / 100;
+      if (abs(data[i]) > peak) peak = abs(data[i]);
+    }
+    for (let i = 0; i < data.length; i++) data[i] /= peak;
+    return (impactBuffers[kind] = sample);
+  }
+  function contactVoice(kind, side) {
+    const source = audio.createBufferSource(),
+      volume = audio.createGain(),
+      stereo = audio.createStereoPanner?.();
+    source.buffer = contactBuffer(kind);
+    volume.gain.value = 0;
+    source.connect(volume);
+    if (stereo) {
+      stereo.pan.value = side * 0.52;
+      volume.connect(stereo);
+      stereo.connect(fxBus);
+    } else volume.connect(fxBus);
+    return { source, level: volume.gain, pan: stereo?.pan };
+  }
+  function crashAudio(c) {
+    if (!radio.motor) return;
+    const at = audio.currentTime,
+      power = clip(c.hitPower || 0.3, 0, 1);
+    // Mehrfachtreffer werden kurz abgesenkt, damit sich die Spitzen nicht zu stark addieren.
+    const spacing = at - (driving.lastHit ?? -1);
+    const scale = clip(0.35 + spacing * 7, 0.35, 1);
+    driving.lastHit = at;
+    const { source, level } = contactVoice(c.hitKind || 0, c.hitSide || 0);
+    source.playbackRate.value = 1.21 - power * 0.26 + ((c.hitSeq || 0) % 5) * 0.024;
+    level.setValueAtTime((0.065 + 0.43 * power) * scale, at);
+    if (power < 0.58) level.setTargetAtTime(0, at + 0.028, 0.017 + power * 0.045);
+    source.start(at);
+  }
+  let grinding = null;
+  function scrapeAudio(c) {
+    const rub = c && radio.motor && !c.j && !c.h && !c.phase && c.scrape;
+    if (!rub && !grinding) return;
+    const at = audio.currentTime;
+    if (!rub) {
+      grinding.level.setTargetAtTime(0, at, 0.01);
+      grinding.source.stop(at + 0.065);
+      grinding = null;
+      return;
+    }
+    const side = Math.sign(c.x);
+    if (!grinding) {
+      grinding = contactVoice(3, side);
+      grinding.source.loop = true;
+      grinding.source.start(at);
+    } else if (at - grinding.changed < 0.022) return;
+    grinding.changed = at;
+    grinding.level.setTargetAtTime(0.23 * Math.sqrt(min(1, rub)), at, 0.018);
+    grinding.source.playbackRate.setTargetAtTime(0.58 + min(0.84, c.v * 0.014), at, 0.045);
+    grinding.pan?.setTargetAtTime(side * 0.52, at, 0.02);
   }
   function chime(id) {
     if (!extraBus) {
@@ -11312,7 +11932,8 @@ void main(){
       } else if ((c.e && !heard.e) || (c.reserve && !heard.reserve)) {
         chime('pickup');
       }
-      if (c.z > 0 && (!heard.z || c.z > heard.z + 0.2)) chime('hit');
+      const collision = c.impact && c.hitSeq !== heard.hitSeq;
+      if (!collision && c.z > 0 && (!heard.z || c.z > heard.z + 0.2)) chime('hit');
     }
     heard.kart = c;
     heard.time = S.t;
@@ -11320,6 +11941,7 @@ void main(){
     heard.reserve = c.reserve;
     heard.usedAt = c.usedAt;
     heard.z = c.z;
+    heard.hitSeq = c.hitSeq;
   }
   // Kurze Akzente auf derselben Lautstärkespur wie die Extras.
   Object.assign(extraChords, {
@@ -11331,11 +11953,6 @@ void main(){
     skid: [
       [0, 685, 340, 0.14, 0.028, 'triangle'],
       [0.035, 750, 453, 0.12, 0.016],
-    ],
-    bodyHit: [
-      [0, 137, 39, 0.19, 0.088, 'triangle'],
-      [0.009, 244, 58, 0.083, 0.021, 'square'],
-      [0.034, 94, 31, 0.21, 0.085, 'triangle'],
     ],
     maxDrift: [
       [0, 587, 659, 0.09, 0.027, 'triangle'],
@@ -11430,6 +12047,7 @@ void main(){
   document.addEventListener('visibilitychange', () => {
     driving.kart = heard.kart = null;
     if (document.hidden) {
+      scrapeAudio(null);
       extraSounds();
       gain?.gain.setTargetAtTime(0, audio.currentTime, 0.008);
     }
@@ -11439,9 +12057,13 @@ void main(){
       d = driving,
       nowMs = Date.now();
     if (!raceAudioReady()) {
+      scrapeAudio(null);
       d.kart = null;
       return;
     }
+    // Beim ersten Countdown pro Bild höchstens einen Klang vorbereiten.
+    if (live && S.t < 0 && radio.motor && nextBuffer < 4) contactBuffer(nextBuffer++);
+    scrapeAudio(live && S.t >= 0 && !c.w ? c : null);
     // Das letzte Online-Paket darf beim Wechsel zur Wertung die Karts ersetzen.
     const same =
       d.kart &&
@@ -11458,10 +12080,8 @@ void main(){
         if (Math.floor(d.time) < Math.floor(S.t)) chime('count');
       } else {
         let cue;
-        if (c.impact > (d.impact || 0) + 0.07) {
-          crashAudio(c);
-          cue = 'bodyHit';
-        } else if (c.quacks > d.quacks) cue = 'quack';
+        if (c.impact && c.hitSeq !== d.hitSeq) crashAudio(c);
+        if (c.quacks > d.quacks) cue = 'quack';
         else if (sky && c.apex > d.apex) cue = 'loopBell';
         else if (sky && c.rings > d.rings) cue = 'skyRing';
         else if (sky && c.j > 1.25 && c.j > d.jump + 0.3) cue = 'skiRush';
@@ -11487,7 +12107,7 @@ void main(){
     d.wall = nowMs;
     d.w = c.w;
     d.jump = c.j;
-    d.impact = c.impact;
+    d.hitSeq = c.hitSeq;
     d.quacks = c.quacks;
     d.rings = c.rings;
     d.apex = c.apex;
@@ -11796,7 +12416,8 @@ void main(){
       oval('#03091a', 320, 268, 179, 26);
       g.translate(320, 268);
       g.scale(0.943, 0.943);
-      if (!fennecKart({ i: 0, v: 0 }, 0.91, true, 0, 100)) machine({ i: 0, d: 0, v: 0 }, 0.17, 0.23, 2, 0, 100);
+      if (!fennecKart({ i: 0, v: 0 }, 0.91, true, 0, 100))
+        machine({ i: 0, d: 0, v: 0 }, 0.17, 0.23, 2, 0, 100);
     } finally {
       g.restore();
       g = old;
@@ -12003,6 +12624,10 @@ void main(){
       abs(c.spin) <= 4 &&
       [-1, 0, 1].includes(c.hitSide) &&
       [-1, 0, 1].includes(c.hitEnd) &&
+      integer(c.hitKind, 2) &&
+      integer(c.hitSeq, 9999) &&
+      c.hitDelta >= 0 &&
+      c.hitDelta <= 150 &&
       c.hitPower >= 0 &&
       c.hitPower <= 1 &&
       c.scrape >= 0 &&
@@ -12069,6 +12694,9 @@ void main(){
           'hitSide',
           'hitEnd',
           'hitPower',
+          'hitKind',
+          'hitSeq',
+          'hitDelta',
           'scrape',
         ])
           c[key] ??= 0;
@@ -12120,7 +12748,9 @@ void main(){
         id: 0,
         a: s.a,
         sport: s.sport === true,
-        drivers: validGrid(s.drivers, s.c.length) ? [s.drivers[0], ...Array(s.c.length - 1).fill(null)] : null,
+        drivers: validGrid(s.drivers, s.c.length)
+          ? [s.drivers[0], ...Array(s.c.length - 1).fill(null)]
+          : null,
         m: s.m,
         starter: s.starter,
         t: s.t,
@@ -12144,7 +12774,11 @@ void main(){
       'resume',
       s.done
         ? 'Pokal fortsetzen · ' + names[s.a + 1]
-        : 'Fortsetzen · ' + names[s.a] + ' · ' + (max(0, s.c[0].d) / 1000).toFixed(1).replace('.', ',') + ' km',
+        : 'Fortsetzen · ' +
+            names[s.a] +
+            ' · ' +
+            (max(0, s.c[0].d) / 1000).toFixed(1).replace('.', ',') +
+            ' km',
     );
   }
   function checkpoint() {
@@ -12334,7 +12968,7 @@ void main(){
             if ((i & 31) === 31 && now() > until) break;
           }
         }
-        if (live && !bench && !peer && S.t >= saveAt) checkpoint();
+        if (live && !bench && !crashTrial && !peer && S.t >= saveAt) checkpoint();
         if (live && peer && t - sent > 0.06) broadcast();
       }
     }
