@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 468,
-  "updatedAt": "2026-12-15T13:09:59Z",
+  "revision": 469,
+  "updatedAt": "2026-12-15T18:14:36Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92426,5 +92426,190 @@
       "CJ-EU"
     ],
     "next": "Lieferfarbe und Bilder belegen. DE-Entwurf auf Freigabe prüfen. Keine doppelte Ausspielung oder Berichtsabfrage."
+  },
+  "addendum469": {
+    "run": "R469",
+    "date": "2026-12-15",
+    "updatedAt": "2026-12-15T18:14:36Z",
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/ea04ac62d2f97c31ac765deffdab0aeb10a9d845/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md",
+    "shop": "94368563585",
+    "brandId": 6227837,
+    "KAUFZIEL_20261212": {
+      "status": "ERREICHT",
+      "stopChecking": true,
+      "evidence": "addendum467.KAUFZIEL_20261212",
+      "checkedAgain": false
+    },
+    "LX1059": "UNFULFILLED, kein Versandbeleg. Fortura letzte Antwort 10.12. und Bestellbeleg unverändert. Nur lesend weiter.",
+    "LX1061": "FULFILLED. CJPacket zuletzt Rückkehr ins Ausgangsdepot Shanghai am 14.12. 16.39.05. Kein ETA.",
+    "mail": "18.41 Zürich neue CJ-Meldung ohne belegten Bezug. Keine neue UID-Antwort oder Fotofreigabe für CJYD1999610.",
+    "LUXE_AUTONOM_1212": {
+      "through": "2026-12-22T23:59:59+01:00",
+      "check": "63 verschiedene UUIDs 08.–22.12., ab 19 Uhr leer, Folgefenster bis 29.12. ebenfalls leer.",
+      "publishedToday": [
+        [
+          "tiktok",
+          "468675630",
+          "6298238203865941979"
+        ],
+        [
+          "instagram",
+          "469038074",
+          "7703875913209039061"
+        ],
+        [
+          "tiktok",
+          "468956929",
+          "-6206483509623635958"
+        ],
+        [
+          "instagram",
+          "469052652",
+          "2854696302502300887"
+        ],
+        [
+          "facebook",
+          "469052663",
+          "-8234784975471030409"
+        ],
+        [
+          "pinterest",
+          "469751416",
+          "-1217941202846268708"
+        ],
+        [
+          "tiktok",
+          "469633468",
+          "9097969483089593823"
+        ]
+      ],
+      "open": "Threads, YouTube 15.–22.12. TikTok, Instagram, Facebook und Pinterest 16.–22.12. Keine künftigen aktiven Termine. Keine sichtbaren Entwürfe, laufenden Sendungen oder Fehler.",
+      "calendarEvidence": "kaufwege-1512-r469/kalender.md",
+      "writes": 0,
+      "ledger": "Dauerhaftes Masterregister unbekannt, keine Initialisierung.",
+      "pinPrice": "Pin 469751416, CHF 21.90 nur S. Beige auf dem Bild, Weiss S beim Aufruf. Preisentwurf mit ab CHF für Mischpreise, 52+70 lokale Tests und gezielte Shopify-Leseprobe bestanden. Kein Rollout."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-15",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1, Detail am Verbindungsring",
+      "comparison": "11.12. Adapter 5,575 s von 10 s, 1 Speicherung. Uhr 2,565 s von 8 s, 0 Speicherungen. Keine Impressionsrate.",
+      "oneChange": "Nur Einstieg «Siehst du den Ring?»",
+      "review": "Frühestens 19.12. und erst mindestens 72 h nach bestätigter Auslieferung im regulären Tagesabruf.",
+      "state": "Entwurf, nicht gestartet",
+      "masterId": "luxe_cascade_creolen_20261122",
+      "mp4": null,
+      "qa": "R469 Drehhilfe für Ausschnitt A, 33 Fälle bestanden. A/B/C und Rechte fehlen. Kein Freigabeexport."
+    },
+    "SEO-KAUFWEG": {
+      "bio": "https://luxestyle.ch/collections/aus-tiktok-und-instagram",
+      "targetCountBefore": 0,
+      "targetCountAfter": 1,
+      "collection": "756379189639",
+      "countBefore": 57,
+      "countAfter": 58,
+      "reorderJob": "gid://shopify/Job/c8fe56cc-c684-4358-89ad-702558fdbcf4",
+      "products": [
+        {
+          "id": "16800911589767",
+          "url": "https://luxestyle.ch/products/multifunktionales-elektrisches-kopfmassagegera-623900",
+          "fr": "https://luxestyle.ch/fr/products/multifunktionales-elektrisches-kopfmassagegera-623900",
+          "frAdded": 14,
+          "variantsCHF": [
+            [
+              "68540024127879",
+              "16.90"
+            ],
+            [
+              "68542185406855",
+              "16.90"
+            ]
+          ]
+        },
+        {
+          "id": "16615807713671",
+          "url": "https://luxestyle.ch/products/langarmshirt-mit-totenkopf-print-616900",
+          "fr": "https://luxestyle.ch/fr/products/langarmshirt-mit-totenkopf-print-616900",
+          "frAdded": 21,
+          "variantsCHF": [
+            [
+              "67668232110471",
+              "21.90"
+            ],
+            [
+              "67668232143239",
+              "22.90"
+            ],
+            [
+              "67668232176007",
+              "22.90"
+            ],
+            [
+              "67668232208775",
+              "22.90"
+            ],
+            [
+              "67668232241543",
+              "21.90"
+            ],
+            [
+              "67668232274311",
+              "22.90"
+            ],
+            [
+              "67668232307079",
+              "22.90"
+            ],
+            [
+              "67668232339847",
+              "22.90"
+            ],
+            [
+              "67668232372615",
+              "21.90"
+            ],
+            [
+              "67668232405383",
+              "22.90"
+            ],
+            [
+              "67668232438151",
+              "22.90"
+            ],
+            [
+              "67668232470919",
+              "22.90"
+            ]
+          ]
+        },
+        {
+          "id": "15525493178753",
+          "url": "https://luxestyle.ch/products/luftreiniger-fur-den-haushalt-09a8c1",
+          "fr": "https://luxestyle.ch/fr/products/luftreiniger-fur-den-haushalt-09a8c1",
+          "frAdded": 11,
+          "variantsCHF": [
+            [
+              "56225601388929",
+              "32.90"
+            ]
+          ]
+        }
+      ],
+      "checked": "22 mobile Wege, 4 Bio-Weiterleitungen, 23 Bildtexte über alle Farben. In 14 Ansichten allgemeines Vorschaubild abweichend. TikTok-Profilziel unbestätigt. Keine DE-Änderung.",
+      "seoLuft": {
+        "id": "1016232018311",
+        "url": "https://luxestyle.ch/blogs/ratgeber/luftreiniger-test-worauf-du-beim-kauf-achten-solltest",
+        "linksBefore": 5,
+        "linksAfter": 5,
+        "householdAnchor": 1,
+        "matchedVariants": [
+          "56225601388929"
+        ],
+        "status": "Ratgeber DE/FR deutsch und unverändert. Ein Haushaltsziel genauer geprüft, FR-Produkt jetzt übersetzt. Titelbild und unbelegter Testsieg im Artikel bleiben offen."
+      }
+    },
+    "MERCHANT-CH": "R467 übernommen. Google-Übernahme der drei FR-Korrekturen unbekannt. Je URL CH 08.–14.12. gegen 16.–22.12. frühestens 23.12. mit vollständigen Daten. Keine Einreichung für noindex.",
+    "dailyReads": "R467 einschliesslich FOTOTASSE-CH, CJ-EU, Metricool-Kennzahlen, Hypd, Klaviyo, DNS und Ads übernommen. Keine Wiederholung.",
+    "next": "Versandnachweise und CJ-Hinweis getrennt prüfen. Vor weiterer Verwendung des Shirts Preisabstand neu belegen. Cascade erst mit Originalen und Rechten. Bisherige Freigaben und offene Entwürfe erhalten."
   }
 }

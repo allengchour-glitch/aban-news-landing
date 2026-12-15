@@ -5324,3 +5324,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Versand und Mail | #1059 und #1061 mit Shopify, Fortura, CJPacket und Gmail abgeglichen. UID-Verlauf und Sprüher geprüft. | Kein Versandnachweis für #1059. #1061 zuletzt Rückkehr ins Depot Shanghai. Keine neue BFS-Antwort oder neue Bildrechte gefunden. Keine Nachricht gesendet. |
 
 [LUXESTYLE_R468_NACHMITTAG_20261215]
+
+### 19.14 Uhr Zürich · R469 · Abend
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| LUXE_AUTONOM_1212 | [Sechs Kanalidentitäten und 63 UUIDs geprüft](https://github.com/allengchour-glitch/aban-news-landing/blob/ea04ac62d2f97c31ac765deffdab0aeb10a9d845/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261215.md). Planer bis Ende 22.12., Teilfenster, Historie und Folgeplanung bis 29.12. abgeglichen. | Seit R468 Pinterest 469751416 und TikTok 469633468 PUBLISHED. Heute sieben bestehende Auslieferungen. YouTube und Threads heute offen, 16.–22.12. alle sechs. Kein eigener Post oder Termin. |
+| SEO-KAUFWEG | Kopfmassagegerät 16800911589767 auf Platz 1 im Regal ergänzt, 57 auf 58. Für dieses Gerät und Shirt 16615807713671 insgesamt 35 FR-Felder ergänzt. | Ein fehlendes Regalziel behoben. Alle vier Kurzlinks und vorherige Reihenfolge bestätigt. TikTok-Profil ohne belegtes Linkziel. Shirt in S CHF 21.90, M bis XL CHF 22.90. Pin zeigt Beige, allgemeines Ziel öffnet Weiss. |
+| SEO-LUFT und MERCHANT-CH | Ein Haushaltsgerät unter fünf Produktzielen im Ratgeber geprüft. Elf weitere FR-Felder für [Variante 56225601388929](https://luxestyle.ch/fr/products/luftreiniger-fur-den-haushalt-09a8c1?variant=56225601388929) ergänzt. | CHF 32.90, Artikel unverändert. Über alle drei Produkte 46 FR-Werte bestätigt, 22 mobile Ansichten und 15 Varianten geprüft. Geteilte Vorschau in 14 Ansichten abweichend. Google-Übernahme unbekannt. |
+| SOCIAL_WACHSTUM_1212 | Cascade-Drehhilfe mit 33 Fällen geprüft. Lokaler Pinterest-Preisentwurf mit 52 Preis- und 70 Reservierungsprüfungen und neuer Shopify-Leseprobe getestet. | Kein Rollout. Cascade A/B/C, Rechte und Master fehlen. Nur Einstieg aus R467 vorgesehen. Tagesberichte und abgeschlossenes Kaufziel aus R467 übernommen. |
+| Versand und Mail | #1059, #1061, Lieferantenbelege und BFS-Thread gelesen. | #1059 ohne Versandbeleg. #1061 zuletzt zurück im Depot Shanghai. CJ-Hinweis 18.41 Uhr ohne sichere Zuordnung. Keine neue BFS-Antwort oder Bildfreigabe. Keine Kontaktaufnahme. |
+
+[LUXESTYLE_R469_ABEND_20261215]
