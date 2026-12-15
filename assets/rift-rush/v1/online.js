@@ -146,7 +146,7 @@ const Room=(()=>{
           refresh()
         }else{
           seen.set(0,performance.now());
-          send({t:'hello',level:level(),total:wins(),name:playerNames[0],hero:seat(0).hero});
+          send({t:'hello',analog:true,level:level(),total:wins(),name:playerNames[0],hero:seat(0).hero});
           waiting('Platz wird reserviert …')
         }
         watch=setInterval(heartbeat,1000)
@@ -166,7 +166,7 @@ const Room=(()=>{
       const p=players.find(u=>u.id===k);
       if(phase==='lobby'){
         if(m.t==='hello'&&!p&&players.length<4&&validPerson({id:k,hero:m.hero,name:m.name})){
-          players.push({id:k,hero:m.hero,name:Profiles.clean(m.name),ready:false,level:safeLevel(m.level),total:safeWins(m.total),wins:0});
+          players.push({id:k,analog:m.analog===true,hero:m.hero,name:Profiles.clean(m.name),ready:false,level:safeLevel(m.level),total:safeWins(m.total),wins:0});
           message='';announce()
         }else if(p&&m.t==='level'&&(safeLevel(m.level)!==p.level||safeWins(m.total)!==p.total)){
           p.level=safeLevel(m.level);p.total=safeWins(m.total);announce()
@@ -181,7 +181,7 @@ const Room=(()=>{
         if(m.t==='keys'&&!paused&&validMask(m.keys)){
           const i=players.indexOf(p);
           // Ein sehr kurzer Tap darf nicht zwischen zwei Bildern verschwinden.
-          edges[i]|=m.keys&~held[i];held[i]=m.keys;lastInput[i]=performance.now()
+          edges[i]|=m.keys&~held[i]&buttonMask;held[i]=m.keys;lastInput[i]=performance.now()
         }else if(m.t==='pause')pause();
         else if(m.t==='desync')abortMatch()
       }
@@ -201,7 +201,7 @@ const Room=(()=>{
       refresh()
     }else if(m.t==='start'&&phase==='lobby'&&mine()?.ready&&players.length>1&&
       Number.isSafeInteger(m.epoch)&&m.epoch>epoch&&Number.isInteger(m.seed)){
-      epoch=m.epoch;begin(m.seed)
+      epoch=m.epoch;begin(m.seed,m.analog===true)
     }else if(phase==='match'&&m.epoch===epoch){
       if(m.t==='frame')receiveFrame(m);
       if(m.t==='paused')setPaused(true);
@@ -224,10 +224,14 @@ const Room=(()=>{
     if(!host()||phase!=='lobby'||players.length<2||!players.every(p=>p.ready))return;
     const seed=crypto.getRandomValues(new Uint32Array(1))[0];
     epoch++;message='';
-    send({t:'start',epoch,seed});
-    begin(seed)
+    // Ältere Spielseiten verstehen nur die elf Tasten. Bei gemischten
+    // Versionen bleiben die Richtungen für die ganze Runde digital.
+    const analog=players.every(p=>p.id===0||p.analog);
+    send({t:'start',epoch,seed,analog});
+    begin(seed,analog)
   }
-  function begin(seed){
+  function begin(seed,analog){
+    usePace=analog;
     phase='match';choosing=false;nextLobby=null;
     me=players.findIndex(p=>p.id===id);
     resetInputs();frameNo=0;buffer=[];received=0;
@@ -242,10 +246,19 @@ const Room=(()=>{
     battle.style.setProperty('--who',slotColors[me])
   }
   // Pro Schritt eine Bitmaske je Platz. Wiederholte Tasten brauchen kein zweites Ereignis.
-  const validMask=x=>Number.isInteger(x)&&x>=0&&x<(1<<actions.length);
+  // Drei weitere Bits kodieren die Laufgeschwindigkeit in Achteln.
+  // Null entspricht dem normalen Tempo der digitalen Richtungstasten.
+  let usePace=false;
+  const buttonMask=(1<<actions.length)-1;
+  const validMask=x=>Number.isInteger(x)&&x>=0&&x<(1<<(actions.length+(usePace?3:0)));
   const masks=new Map();
   function decode(mask){
-    if(!masks.has(mask))masks.set(mask,Object.fromEntries(actions.map((a,i)=>[a,!!(mask&(1<<i))])));
+    if(!masks.has(mask)){
+      const input=Object.fromEntries(actions.map((a,i)=>[a,!!(mask&(1<<i))]));
+      const pace=mask>>actions.length;
+      if(pace)input.pace=pace;
+      masks.set(mask,input)
+    }
     return masks.get(mask)
   }
   let frameNo=0,received=0,buffer=[],previous=-1,sent=0;
@@ -259,6 +272,7 @@ const Room=(()=>{
     let mask=0;
     for(let i=0;i<actions.length;i++)if(keys[actions[i]])mask|=1<<i;
     if(game.phase==='play'){pending.clear();taps.clear()}
+    if(usePace&&keys.pace)mask|=keys.pace<<actions.length;
     return mask
   }
   function step(row){

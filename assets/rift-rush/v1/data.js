@@ -138,5 +138,5 @@ function keyLabel(code){
 const loadData=(id,def)=>{try{return JSON.parse(localStorage.getItem('rift.'+id))??def}catch{return def}};
 const saveData=(id,val)=>{try{localStorage.setItem('rift.'+id,JSON.stringify(val))}catch{}};
 let bindings=loadData('keys',defaults.map(row=>row.slice()));
-const prefs={sfx:64,music:68,fps:true,smooth:true,full:false,chaos:true,track:0,mute:false,shake:true,low:false,touch:'auto',simple:true,numbers:true,blood:true,fractures:true,...loadData('prefs',{})};
+const prefs={sfx:64,music:68,fps:true,smooth:true,full:false,chaos:true,track:0,mute:false,shake:true,low:false,touch:'auto',simple:true,joystick:true,numbers:true,blood:true,fractures:true,...loadData('prefs',{})};
 const stats={played:0,wins:0,kos:0,combo:0,arcade:0,clears:0,ults:0,parries:0,heroes:[],...loadData('stats',{})};
