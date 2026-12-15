@@ -3165,3 +3165,38 @@ input[type='text'],
     height: 40px;
   }
 }
+
+#menu #phonePanel #powers.nitro {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+#menu #phonePanel #powers.nitro button:nth-child(n + 8) {
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 0.025em;
+  font-style: italic;
+  grid-template-rows: 26px 14px;
+  align-content: center;
+  gap: 1px;
+}
+#menu #phonePanel #powers.nitro button:last-child {
+  grid-column: span 2;
+  font-size: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+#menu #phonePanel #powers button[hidden] {
+  display: none;
+}
+@media (orientation: landscape) and (max-height: 390px) {
+  #menu #phonePanel #powers.nitro button {
+    min-height: 44px;
+  }
+  #menu #phonePanel #loadout {
+    padding-top: 0;
+    margin: 5px 0;
+    border: 0;
+  }
+}
