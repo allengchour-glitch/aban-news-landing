@@ -21341,3 +21341,8 @@ digitales-olgemalde-zum-ausmalen-606720	1423333972695453696	3	9.61	ok	landeseite
 digitales-olgemalde-nach-zahlen-265088	1422982453437534208	3	9.61	ok	landeseite
 anti-spionage-detektor-505536	1374923407778516992	7	7.01	ok	landeseite
 nackenmassagegerat-mit-warmefunktion-70c23c	28A668B8-07EE-4739-8A71-14CF7B0B3452	7	8.28	ok	landeseite
+hd-vr-brille-mit-headset-einstellbar-ef8287	2611170718061608300	16	16.16	ok	landeseite
+usb-handwarmer-warm-treasure-e4ef6a	7E3F3903-0C57-49EA-AAB3-AD7A26F5B7C9	0	-	KEINE CH-Option → DRAFT	landeseite
+elektronisches-zeitschloss-mit-countdown-timer-c2bd3a	6A33CC87-2CE5-467D-8EB9-E11C65062442	7	5.59	ok	landeseite
+3-in-1-blu-ray-ladestation-fur-wii-u-controlle-7eae6f	67108154-FC94-47EC-BCC0-6D98A5AC32AE	16	9.78	ok	landeseite
+augenmassagegerat-gegen-augenringe-tranensacke-92edb3	EC541471-07BD-4744-B1EC-4DE9B01DD6A1	7	10.15	ok	landeseite
