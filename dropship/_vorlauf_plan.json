@@ -1,5 +1,5 @@
 {
- "abgleich_sperre": "2026-12-16T19:49:14Z 11 von 40 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
+ "abgleich_sperre": "2026-12-16T20:05:29Z 12 von 40 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
  "pruefer_sperre": "2026-12-16T19:34:11Z 11 von 40 Slots beanstandet (> max(3, 10 %)) → NICHTS gelöscht; prüfen mit --pruefen (DRY), dann VORLAUF_MASSE_OK=1",
  "pruefer_stand": "2026-12-16T19:34:11Z",
  "slots": {
@@ -1701,12 +1701,12 @@
    "basis_utc": "2026-12-17T11:15:00Z",
    "format": "reel_igfb",
    "grund": "Vorrat leer (19:49 UTC)",
-   "letzter_versuch": "2026-12-16T19:49:34Z",
+   "letzter_versuch": "2026-12-16T20:05:49Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:49:34Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T20:05:49Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261217T1915": {
    "basis_utc": "2026-12-17T19:15:00Z",
@@ -2612,10 +2612,10 @@
   "tiktok-20261220T0705": {
    "basis_utc": "2026-12-20T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (19:49 UTC)",
-   "letzter_versuch": "2026-12-16T19:49:16Z",
+   "grund": "Vorrat leer (20:05 UTC)",
+   "letzter_versuch": "2026-12-16T20:05:30Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:49:16Z",
+   "reserviert_um": "2026-12-16T20:05:30Z",
    "status": "offen",
    "termin_utc": "2026-12-20T07:05:00Z",
    "versuche": 0
@@ -2949,10 +2949,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (19:49 UTC)",
-   "letzter_versuch": "2026-12-16T19:49:25Z",
+   "grund": "Vorrat leer (20:05 UTC)",
+   "letzter_versuch": "2026-12-16T20:05:40Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:49:25Z",
+   "reserviert_um": "2026-12-16T20:05:40Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -3062,6 +3062,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T19:50:17Z",
+ "stand": "2026-12-16T20:05:49Z",
  "version": 1
 }

@@ -21425,3 +21425,7 @@ damen-slip-on-loafer-606500	2608060923361607700	16	11.90	ok	landeseite
 herrenschuhe-mit-flachsohle-635200	2608061322271635800	16	16.09	ok	landeseite
 herren-leder-sneaker-608500	2608061209081609200	16	16.76	ok	landeseite
 bequeme-sneaker-608500	2608061128091609200	16	13.69	ok	landeseite
+herren-stiefel-608900	2608061405001609800	16	13.43	ok	landeseite
+eleganter-stahl-armband-623100	2608061314231623900	16	4.52	ok	landeseite
+bernsteinfriedensknopf-armband-627200	2608060950061627800	16	5.47	ok	landeseite
+bernstein-armband-im-freiform-609000	2608060929391609800	16	4.71	ok	landeseite
