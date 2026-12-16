@@ -4,7 +4,7 @@
 Ersatzkatalog und Suchmaschinenliste dürfen nicht vom regulären Shop abweichen. Der bestehende
 Stripe-Katalogworkflow ruft dieses Werkzeug nach dem Abgleich auf; es selbst liest nur lokale Dateien.
 
-    python3 tools/shop_jsonld.py            # schreibt shop.html und beide Sprach-Ersatzkataloge (idempotent)
+    python3 tools/shop_jsonld.py            # aktualisiert beide Shopseiten und die externen Kataloge
     python3 tools/shop_jsonld.py --pruefen  # Exit 1, wenn eine der Anzeigen veraltet ist
 """
 import json
@@ -98,10 +98,28 @@ def en_angebote_schreiben(html: str, produkte: list) -> str:
     return html[:b.start(2)] + payload + html[b.end(2):]
 
 
-def ersatzkatalog(produkte: list, quelle="data/shop-products.json", variable="ABAN_SHOP") -> str:
-    daten = json.dumps(produkte, ensure_ascii=False, indent=2)
+def katalogdaten(produkte: list, kompakt=False) -> str:
+    # Auch ein Produkttext mit </script> darf den Datenblock nicht beenden.
+    daten = (json.dumps(produkte, ensure_ascii=False, separators=(",", ":")) if kompakt
+             else json.dumps(produkte, ensure_ascii=False, indent=2))
     for zeichen in ("<", ">", "&", "\u2028", "\u2029"):
         daten = daten.replace(zeichen, "\\u" + format(ord(zeichen), "04x"))
+    return daten
+
+
+def einbetten(html: str, produkte: list, variable: str) -> str:
+    """Die erste Kartenansicht und der Linkabgleich brauchen keine weitere Anfrage."""
+    block = r'<script id="shop-katalog">.*?</script>'
+    if len(re.findall(block, html, re.S)) != 1:
+        raise ValueError("Genau ein eingebetteter Shop-Katalog erwartet")
+    if re.search(r'<script\b[^>]*\bsrc\s*=\s*["\']?/js/shop-config(?:-en)?\.js\b', html, re.I):
+        raise ValueError("Shop-Katalog darf die Kartenanzeige nicht durch einen Skriptabruf blockieren")
+    skript = f'<script id="shop-katalog">window.{variable} = {katalogdaten(produkte, kompakt=True)};</script>'
+    return re.sub(block, lambda _: skript, html, flags=re.S)
+
+
+def ersatzkatalog(produkte: list, quelle="data/shop-products.json", variable="ABAN_SHOP") -> str:
+    daten = katalogdaten(produkte)
     return (f"// Automatisch aus {quelle} erzeugt; nicht von Hand pflegen.\n"
             "// Ohne Konto- oder Preisänderung: Ersatzanzeige für einen fehlgeschlagenen Produktabruf.\n"
             "// Aktualisieren: python3 tools/shop_jsonld.py\nwindow." + variable + " = " + daten + ";\n")
@@ -110,11 +128,12 @@ def ersatzkatalog(produkte: list, quelle="data/shop-products.json", variable="AB
 def main() -> int:
     html = SHOP.read_text(encoding="utf-8")
     produkte = json.loads(DATEN.read_text(encoding="utf-8"))
-    neu = neu_schreiben(html, produkte)
+    neu = einbetten(neu_schreiben(html, produkte), produkte, "ABAN_SHOP")
     ersatz = ersatzkatalog(produkte)
     en_produkte = json.loads(EN_DATEN.read_text(encoding="utf-8"))
     en_ersatz = ersatzkatalog(en_produkte, "data/shop-products-en.json", "ABAN_SHOP_EN")
     en_neu = en_angebote_schreiben(EN_SHOP.read_text(encoding="utf-8"), en_produkte)
+    en_neu = einbetten(en_neu, en_produkte, "ABAN_SHOP_EN")
     dateien = [(SHOP, neu), (EN_SHOP, en_neu), (FALLBACK, ersatz), (EN_FALLBACK, en_ersatz)]
     veraltet = [pfad for pfad, text in dateien
                 if not pfad.exists() or pfad.read_text(encoding="utf-8") != text]

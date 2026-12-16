@@ -1,5 +1,21 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kaufkarten bei gestörtem Abruf · 16.12.2026
+
+QUELLE Main fa127d799, Übergabe R476 und die öffentlichen Seiten
+`/shop` und `/en/shop`. Beide warteten auf ein externes Katalogskript.
+GEMESSEN im lokalen Chromium-Test mit absichtlich hängendem Skript
+erschien vorher kein Kaufbutton. Ein Ausfall im Betrieb ist nicht belegt.
+
+`tools/shop_jsonld.py` bettet die vorhandenen Kataloge in beide Seiten
+ein. Beim Nachladen prüft der Shop die Zuordnung der Kaufziele weiter.
+Verschiebt sich ein sichtbarer, fokussierter Link aus dem Bild, folgt
+ihm die Ansicht nur bei unverändertem Ziel im selben Produkt.
+
+GEMESSEN im Browser vorher 84 von 132 Fällen bestanden, danach alle 132.
+Auch bei blockierten Folgeabrufen waren alle 32 deutschen und 20 englischen
+Kaufziele erreichbar. Keine echte Zahlung oder Lieferung geprüft.
+
 ## KI-Monitor vor der Übergabe einzeln prüfen · 16.12.2026
 
 QUELLE Main fc188d883, PR #3409 und Übergabe R476. GEMESSEN mit
