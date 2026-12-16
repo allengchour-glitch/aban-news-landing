@@ -21074,3 +21074,14 @@ seidentuch-set-616600	2604071311201617000	16	4.92	ok	landeseite
 chiffon-schleifenstrau-615600	2604030349511616000	16	4.58	ok	landeseite
 velvet-schleifband-629200	2507050707421629600	16	11.80	ok	landeseite
 dekoband-titanblatt-doppelseitig-satin-625800	2505020650551626000	16	9.29	ok	landeseite
+e500-bluetooth-fitness-armband-606800	2604220834361607400	6	7.59	ok	landeseite
+retro-sandalen-mit-webmuster-und-blockabsatz-616000	2608050124401616800	16	9.47	ok	landeseite
+sandaletten-mit-knochelriemen-und-blockabsatz-620600	2608040929501621300	16	9.78	ok	landeseite
+keil-sneaker-mit-runder-und-offener-zehenparti-611300	2608040922551612000	16	10.09	ok	landeseite
+lackleder-sandalen-mit-blockabsatz-612700	2608040917011613500	16	12.23	ok	landeseite
+chunky-heel-sandalen-mit-offener-spitze-620800	2608040941211621500	16	12.10	ok	landeseite
+rosegoldene-chunky-heel-sandalen-fur-damen-602600	2608040938061603400	16	12.10	ok	landeseite
+warme-plateau-schneestiefel-fur-damen-616600	2608050134051617300	16	15.40	ok	landeseite
+herren-freizeit-lederschuhe-atmungsaktiv-616800	2608041106261617500	16	13.43	ok	landeseite
+trendige-casual-low-top-sneakers-fur-herren-614100	2608040854461614900	16	18.40	ok	landeseite
+herren-loafer-mit-metallschnalle-und-quaste-634100	2608040837491634800	16	12.36	ok	landeseite
