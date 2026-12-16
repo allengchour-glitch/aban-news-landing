@@ -2172,6 +2172,25 @@ function updRauch(dt){if((++_rauchFrame&1))return;var pp=rauchGeo.attributes.pos
       kr.position.set((c-1)*0.4,2.1+c*0.6,(c%2-0.5)*0.35);kr.castShadow=true;b.add(kr);}
     b.scale.setScalar(k||1);b.rotation.y=Math.random()*6.283;b.position.set(x,0,z);scene.add(b);return b;}
   window._baum2=baum2;   /* der Quartier-Generator liegt in einem anderen Scope */
+  /* 🌳 Alleebaeume aller Viertel als DREI instanzierte Netze (Stamm, Krone, Baumscheibe). Jedes Viertel haengt
+     seine Orte an `_alleeOrte` und ruft neu auf: die alten Netze fallen weg, die neuen tragen alle Orte.
+     Groesse und Farbe haengen nur am Ort (Koop: auf jedem Geraet gleich). */
+  window._alleeBauen=function(){var L=window._alleeOrte||[];
+    (window._alleeNetze||[]).forEach(function(m){if(m.parent)m.parent.remove(m);m.geometry.dispose();});window._alleeNetze=[];
+    if(!L.length)return;
+    var M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),S=new THREE.Vector3(),C=new THREE.Color(),YA=new THREE.Vector3(0,1,0);
+    function netz(geo,mat,n,datei,schatten){var m=new THREE.InstancedMesh(geo,mat,n);m.castShadow=!!schatten;m.receiveShadow=!schatten;
+      m.userData.nieAusblenden=1;m.userData.datei=datei;m.frustumCulled=false;scene.add(m);if(stadtSicht)stadtSicht.add(m);window._alleeNetze.push(m);return m;}
+    var st=netz(new THREE.CylinderGeometry(0.15,0.24,3.2,6),_standardMat({color:0x5b4633,roughness:1,flatShading:true,envMapIntensity:0.15}),L.length,"allee_linde_stamm(prozedural)",true);
+    var kr=netz(new THREE.IcosahedronGeometry(1.75,1).scale(1,1.12,1),_standardMat({color:0xffffff,roughness:1,flatShading:true,envMapIntensity:0.15}),L.length,"allee_linde_krone(prozedural)",true);
+    var nS=L.filter(function(q){return q[3];}).length,sc=nS?netz(new THREE.CylinderGeometry(0.95,0.95,0.03,10),_standardMat({color:0x4a3f33,roughness:1,envMapIntensity:0.1}),nS,"allee_scheibe(prozedural)",false):null,si=0;
+    for(var k=0;k<L.length;k++){var q=L[k],h=Math.abs(q[2]),g9=0.88+(h%7)*0.045;
+      Q.setFromAxisAngle(YA,(h*0.7)%6.283);S.set(g9,g9,g9);
+      P.set(q[0],1.6*g9,q[1]);st.setMatrixAt(k,M4.compose(P,Q,S));
+      P.set(q[0],4.45*g9,q[1]);kr.setMatrixAt(k,M4.compose(P,Q,S));
+      C.setHSL(0.27+(h%5)*0.008,0.40+(h%3)*0.04,0.25+(h%4)*0.025);kr.setColorAt(k,C);
+      if(q[3]&&sc){S.set(1,1,1);P.set(q[0],0.02,q[1]);sc.setMatrixAt(si++,M4.compose(P,Q,S));}}
+    [st,kr,sc].forEach(function(m){if(m){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}});};
   /* Runde 102: Randbaeume der Viertel, die im fertigen Bau oder Kollider stehen, wieder wegnehmen.
      Kasten je Bau um 0,3 m eingezogen — ein Baum, der an der Hauswand steht, bleibt.
      ⚠️ Auch die STREUBAEUME (streu() → baum2, per Math.random gesetzt) laufen mit: probe-wasda -65 245 -15 290
@@ -7393,7 +7412,7 @@ setTimeout(function baueGebaeude(){
        nachrechnen, WARUM der Solver hier gelandet ist (`spiele-dev/tools/th-viertel.mjs`).
        Der Wunschort ist dabei die wichtigste Zahl — die tatsaechliche Position verraet
        nicht, ob 0 m oder 120 m ausgewichen wurde. */
-    var g={name:cfg.name,x:VX,z:VZ,w:VW,d:VD,bauten:[],laengs:laengs,cfg:cfg,wx:cfg.x,wz:cfg.z};VIERTEL.push(g);
+    var g={name:cfg.name,x:VX,z:VZ,w:VW,d:VD,bauten:[],laengs:laengs,cfg:cfg,wx:cfg.x,wz:cfg.z,_wege:[]};VIERTEL.push(g);
     if(window._gpsNachziehen)window._gpsNachziehen();   /* Navigationsraster mitziehen */
     /* 1) Grundflaeche
        ⚠️ DIE TEXTUR WAR DA UND TROTZDEM NICHT ZU SEHEN. `betMat()` liefert eine
@@ -7835,7 +7854,31 @@ setTimeout(function baueGebaeude(){
         kacheln(betMat(0xcfc8b8,0.92),laengs?2.2:wl,laengs?wl:2.2,5));
       weg.rotation.x=-Math.PI/2;
       weg.position.set(laengs?bx:VX+seite*(TO+wl/2),0.004,laengs?VZ+seite*(TO+wl/2):bz);
-      weg.receiveShadow=true;scene.add(weg);});
+      weg.receiveShadow=true;scene.add(weg);g._wege.push([seite,laengs?bx:bz]);
+      /* 🏡 PARZELLE (User: "bestehende quartiere ordnen und ergaenzen"). Im Lageplan stand jedes Haus auf einer
+         kahlen Platte, dahinter bis zum Rand nichts. In einer Stadt gehoert zu jedem Haus ein Grundstueck: vorn das
+         Haus an der Strasse, dahinter Garten oder Hof. `hof:"garten"` legt Rasen mit Hecke an drei Seiten an (die
+         Hecke sperrt), `hof:"parkplatz"` einen Asphalthof mit eingezeichneten Stellplaetzen. Nur auf Wunsch je
+         Viertel: in manchen stehen dort von Hand gesetzte Dinge (Technikpark, Zoo). */
+      if(cfg.hof){var qH=laengs?VD:VW,rb=sb9+halb9+1.2,re=qH/2-6.5,dp=re-rb,al=vor+Math.min(cfg.luecke===undefined?14:cfg.luecke,4)-0.6;
+        if(dp>=6){var oc=seite*(rb+re)/2,la=laengs?bx:bz,hx=laengs?la:VX+oc,hz=laengs?VZ+oc:la,pw=laengs?al:dp,pd=laengs?dp:al,hm;
+          if(cfg.hof==="parkplatz"){var nB=Math.max(2,Math.floor(al/2.7)),cv=document.createElement("canvas");cv.width=nB*32;cv.height=128;var cx=cv.getContext("2d");
+            cx.fillStyle="#3d4046";cx.fillRect(0,0,cv.width,128);cx.fillStyle="#e6e4da";
+            for(var pb=0;pb<=nB;pb++){var px=Math.min(cv.width-2,pb*32);cx.fillRect(px,0,2,44);cx.fillRect(px,84,2,44);}
+            var tx9=new THREE.CanvasTexture(cv);if(!laengs){tx9.center.set(0.5,0.5);tx9.rotation=Math.PI/2;}
+            hm=_standardMat({map:tx9,roughness:0.95,envMapIntensity:0.12});}
+          else{hm=_standardMat({color:0x9fbf7a,roughness:0.95,envMapIntensity:0.18});
+            if(typeof grasTex!=="undefined"){var gt=grasTex.clone();gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(Math.max(1,Math.round(pw/7)),Math.max(1,Math.round(pd/7)));gt.needsUpdate=true;hm.map=gt;}
+            else hm.color.setHex(0x6ea055);}
+          var hp=new THREE.Mesh(new THREE.PlaneGeometry(pw,pd),hm);hp.rotation.x=-Math.PI/2;hp.position.set(hx,-0.007,hz);hp.receiveShadow=true;scene.add(hp);
+          (g._hoefe=g._hoefe||[]).push({x:hx,z:hz,w:pw,d:pd,art:cfg.hof});
+          if(cfg.hof==="garten"){var hkM=window._heckeM||(window._heckeM=_standardMat({color:0x3f7a40,roughness:0.95,flatShading:true,envMapIntensity:0.15}));
+            /* hinten durchgehend, an den Seiten bleibt vorn 1,6 m offen (Durchgang vom Haus in den Garten) */
+            [[0,seite*(dp/2),al,0.55],[-al/2,seite*0.8,0.55,dp-1.6],[al/2,seite*0.8,0.55,dp-1.6]].forEach(function(h9){
+              var kx=laengs?hx+h9[0]:hx+h9[1],kz=laengs?hz+h9[1]:hz+h9[0],kw=laengs?h9[2]:h9[3],kd=laengs?h9[3]:h9[2];
+              var hk=new THREE.Mesh(new THREE.BoxGeometry(kw,1.0,kd),hkM);hk.position.set(kx,0.5,kz);hk.castShadow=true;scene.add(hk);addSolid(kx,kz,kw,kd,null);});
+            if(window._baum2){var gb=window._baum2(hx+(laengs?al*0.22:seite*dp*0.18),hz+(laengs?seite*dp*0.18:al*0.22),0.95);if(gb)(window._randBaeume=window._randBaeume||[]).push(gb);}}}}
+      });
     /* 5) Moeblierung: Laternen entlang der Strasse, Baeume am Rand, Baenke */
     var nL=Math.max(2,Math.floor(laenge/24));
     for(var l=0;l<=nL;l++){
@@ -7852,6 +7895,23 @@ setTimeout(function baueGebaeude(){
         var ko=new THREE.Mesh(new THREE.SphereGeometry(0.24,9,7),window._lampKopf||stdMat(0xffe9c0,0.3));
         ko.position.y=5.7;kg.add(ko);
         kg.position.set(lx,0,lz);scene.add(kg);});}
+    /* 🌳 ALLEE (User: "schaue wie ein stadt aufgebaut wird und mach es nach … bestehende quartiere ordnen und
+       ergaenzen"). Im Lageplan (th-karte) war jede Viertelstrasse ein nacktes Band: Laternen alle 24 m, Baeume nur
+       am aeusseren Rand der Platte. Eine Stadtstrasse hat Strassenbaeume: in der Laternenflucht, zwischen je zwei
+       Laternen, auf beiden Seiten. Ausgelassen wird, wo etwas anderes hingehoert: Einmuendung, Zebrastreifen,
+       Querweg eines Nachbarn, Zugangsweg eines Hauses. Auf Platz und Kies liegt eine Baumscheibe darunter.
+       Die Baeume sind Instanzen mit Namen (Kollision am Stamm, th-platz sieht sie); `allee:false` laesst sie aus. */
+    if(cfg.allee!==false){var sA9=laenge/nL,nT9=sA9>=20?2:1;
+      for(var l9=0;l9<nL;l9++)for(var t9=1;t9<=nT9;t9++){
+        var ao=-laenge/2+(l9+t9/(nT9+1))*sA9,aw=(laengs?VX:VZ)+ao;
+        [-1,1].forEach(function(sg9){
+          if(J9.some(function(j,ji){return Math.abs(aw-j)<TRIM+2.6&&J9S[ji]===sg9;}))return;
+          if(_zebV.some(function(zb){return aw>zb[0]-2.2&&aw<zb[1]+2.2;}))return;
+          if((cfg.freiQuer||[]).some(function(q){return Math.abs(aw-q)<(cfg.freiBreite===undefined?13:cfg.freiBreite)+1.5;}))return;
+          if(g._wege.some(function(w9){return w9[0]===sg9&&Math.abs(w9[1]-aw)<2.6;}))return;
+          var o9=sg9*(TO+1.6),ax9=VX+(laengs?ao:o9),az9=VZ+(laengs?o9:ao);
+          (window._alleeOrte=window._alleeOrte||[]).push([ax9,az9,Math.round(ax9*3+az9*7),cfg.boden!=="rasen"]);});}
+      if(window._alleeBauen)window._alleeBauen();}
     /* ⚠️ RUNDE 102 — DIE RANDBAEUME STANDEN BEI ZEHN VON ELF VIERTELN NICHT AM RAND.
        Quer zur Strasse stand hier `VW/2 - 4`. VW ist die Ausdehnung in x (die Bodenplatte ist
        PlaneGeometry(VW,VD) — w in x, d in z, gleich wie das Viertel liegt). Bei einem Viertel
@@ -8304,7 +8364,7 @@ setTimeout(function baueGebaeude(){
        ist 96 m BREIT (x 202…298), seine Strasse liegt nur in der Mitte. Bei 380 lag das Ostende dann im
        Fuss der Kuppe (456|-67). Jetzt x 370 / w 100 (320…420): 22 m hinter dem Gewerbe, vor der Kuppe
        (bei z -95 beginnt ihr Fuss erst bei x 410); sechs Bauten statt acht. */
-    viertel({name:"Neustadt",x:370,z:-140,w:100,d:90,achse:"x",boden:"platz",
+    viertel({name:"Neustadt",x:370,z:-140,w:100,d:90,achse:"x",boden:"platz",hof:"parkplatz",
       anschluss:[250.5,-140],anschlussT:true,abstand:8,luecke:6,rand:8,   /* anschlussT: Gegenstueck zu Gewerbe.nachbarn */
       bauten:[{file:"th10_rathaus.glb",        h:12,w:20.3,d:17.9},
               {file:"th10_bibliothek.glb",     h:10,w:22.4,d:17.9},
@@ -8336,7 +8396,7 @@ setTimeout(function baueGebaeude(){
     /* 🏰 BURGDORF — Burg, Fachwerk, Schmiede, Saegewerk, Stall, Scheune, Windmuehle, Turm auf Kies.
        Anschluss: vom Westende der Zoo-Strasse (-285|-250, tatsaechliche Lage) 140 m nach Norden; der
        Zoo traegt dafuer nachbarn. Frei gemessen: x -460…-140, z -460…-330 (Berg -378|-244 endet bei -319). */
-    viertel({name:"Burgdorf",x:-300,z:-390,w:150,d:90,achse:"x",boden:"kies",
+    viertel({name:"Burgdorf",x:-300,z:-390,w:150,d:90,achse:"x",boden:"kies",hof:"garten",
       anschluss:[-285,-250],anschlussT:true,freiQuer:[-285],abstand:6,luecke:7,rand:12,   /* anschlussT: Gegenstueck zu Zoo.nachbarn */   /* freiQuer: der Turm stand sonst in der T-Einmuendung */
       bauten:[{file:"building_castle.glb",   h:22, w:21.6,d:23.5},
               {file:"bd_barn.glb",           h:7,  w:9,   d:9.6},
@@ -18340,7 +18400,7 @@ function unterholzRetten(){var n=0,M=new THREE.Matrix4(),v=new THREE.Vector3(),q
       var b=PROP_GRID[gx+"_"+gz];if(!b)continue;
       for(var i=0;i<b.length;i++){var p=b[i];if(p.inst)continue;var dx=x-p.x,dz=z-p.z,lx=dx*p.c-dz*p.s,lz=dx*p.s+dz*p.c;if(Math.abs(lx)<p.hw+r-KOERPER&&Math.abs(lz)<p.hd+r-KOERPER)return true;}}
     return false;}
-  scene.traverse(function(o){if(!o.isInstancedMesh)return;var d=(o.userData&&o.userData.datei)||"";if(!/^wald_(fels|busch|farn|stumpf|blume)/.test(d))return;
+  scene.traverse(function(o){if(!o.isInstancedMesh)return;var d=(o.userData&&o.userData.datei)||"";if(!/^(wald_(fels|busch|farn|stumpf|blume)|allee_)/.test(d))return;
     var fels=d.indexOf("fels")>=0,geaendert=false;
     for(var i=0;i<o.count;i++){o.getMatrixAt(i,M);M.decompose(v,q,sc);if(sc.x<1e-4)continue;
       var r=fels?Math.max(sc.x,sc.z)*0.8:0.45;
