@@ -20912,3 +20912,6 @@ ohrclips-mit-bunten-zirkonia-steinen-604800	2608040627391605500	16	4.42	ok	lande
 digitale-sportuhr-635000	2608040432401636000	7	6.19	ok	landeseite
 spaghettitrager-kleid-mit-polka-dots-611400	2608040936211613200	16	6.64	ok	landeseite
 figurflatterndes-sommerkleid-630100	2608040932061630800	16	9.29	ok	landeseite
+armelloses-casual-kleid-mit-3d-print-629800	2608040749061620500	16	8.92	ok	landeseite
+weisses-neckholder-minikleid-mit-rippstruktur-615800	2608040529231616500	16	7.99	ok	landeseite
+damen-bluse-mit-puffarmeln-und-schleife-636300	2608040519471637000	16	7.99	ok	landeseite

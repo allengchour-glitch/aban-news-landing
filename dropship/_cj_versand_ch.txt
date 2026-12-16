@@ -3146,3 +3146,6 @@ gid://shopify/Product/16767244665223	ok	Flüssig-Eyeliner mit Filzstift-Spitze
 gid://shopify/Product/16768258670983	ok	Flüssig-Concealer für makellose Haut
 gid://shopify/Product/16769263862151	ok	Autowindschutzscheiben-Enteiserspray · 100 ml
 gid://shopify/Product/16769272480135	ok	Magnetische Handyhalterung fürs Auto · klappbar
+gid://shopify/Product/16769342996871	ok	Magnetische Kreuzschlitz-Bitsatz 7-tlg. PH2 · 7 Stück
+gid://shopify/Product/16769391591815	ok	Flüssig-Eyeliner mit wasserfester Formel
+gid://shopify/Product/16775384007047	ok	Magnetisches Handgelenkband für Werkzeuge
