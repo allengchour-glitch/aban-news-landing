@@ -1059,3 +1059,6 @@ slug:portabler-waschrasierer-usb-2-w-ipx6-938ff4
 slug:bildreel-nackenmassagegerat-0f594c
 pid:16805970575751
 slug:nackenmassagegerat-0f594c
+slug:bildreel-herren-crossbody-tasche-aus-rindsleder-schwarz
+pid:16806364184967
+slug:herren-crossbody-tasche-aus-rindsleder-schwarz

@@ -657,3 +657,4 @@ gid://shopify/Product/16804597203335	Schwarz
 gid://shopify/Product/16804613194119	Schwarz
 gid://shopify/Product/16804614111623	Grau
 gid://shopify/Product/16805111202183	Schwarz
+gid://shopify/Product/16806364184967	Schwarz
