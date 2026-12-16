@@ -20369,3 +20369,30 @@ anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
 trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
 mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+universal-hundebett-628900	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+camping-schlafmatte-ee1645	1905B2D7-0F19-4998-AA06-ADB83321C411	16	15.14	ok	landeseite
+beruhigendes-kuscheltier-608200	2407020647451608600	7	10.64	ok	landeseite
+elektrischer-bleistiftspitzer-f553c1	1A8AFA38-C520-4123-B295-0CFB8979D5F2	7	8.28	ok	landeseite
+abflusskorb-8d977d	1C0B7585-93D6-4BBA-9D65-2337555E2946	16	14.37	ok	landeseite
+kinderprinzessinnenkleid-b59237	1415136744357105664	16	7.43	ok	landeseite
+4-in-1-ladestation-dc09c9	0631C181-8A04-4DAC-A417-B63464998A06	7	15.69	ok	landeseite
+widerstandsband-e9f034	0F739AC1-4B2C-4837-A485-F8957FF4BACD	16	4.60	ok	landeseite
+streetwear-hosen-842432	1591649963325534208	16	10.09	ok	landeseite
+hautrejuvenation-387584	1446753610275885056	7	6.81	ok	landeseite
+gaming-headset-891072	1439470352244805632	7	7.01	ok	landeseite
+luftbefeuchter-leuchtturm-a81558	0ECF0201-445F-436B-AD1C-A15624EED134	16	8.92	ok	landeseite
+kabellose-bluetooth-maus-9dce18	032E151C-0074-4880-95E6-19441970BDF5	7	8.10	ok	landeseite
+korean-style-top-832704	1388018653341028352	16	9.29	ok	landeseite
+doppelkopf-hundeleine-48016d	73BA2CB0-328D-4B94-BDF3-0992B6B4E081	7	13.85	ok	landeseite
+kinder-t-shirt-mit-streifen-4557a0	46C332CB-50F3-47C9-80D7-5000797BB19B	16	5.85	ok	landeseite
+ente-wandkunst-362496	1600020741624442880	16	6.35	ok	landeseite
+yoga-kleidung-845440	1372156137092288512	16	7.28	ok	landeseite
+herzanhanger-mit-kristall-402304	1372068894151413760	16	9.92	ok	landeseite
+mattenreiniger-842048	1748529448556699648	7	21.94	ok	landeseite
+kristall-fishtail-halskette-8caceb	1614183347759099904	16	4.71	ok	landeseite
+kinder-moskitonetz-zelt-54a34e	77E7C748-6E96-40A3-A83B-53585CB0B504	16	11.88	ok	landeseite

@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-16T10:53Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-16T11:47Z
 
-Aktive gescannt: 25 · ohne Kategorie: 25 · heute gesetzt: 6 (SCHARF, CAP 3000) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 44 · ohne Kategorie: 44 · heute gesetzt: 25 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- avocado-grun-perlenblatt-brosche-613504 · Schmuck → Apparel & Accessories > Jewelry
-- freizeithemd-mit-blumenmuster-604500 · Herrenmode → Apparel & Accessories > Clothing
-- herren-hemd-mit-3d-druck-609500 · Herrenmode → Apparel & Accessories > Clothing
-- zweiteiliger-anzug-fur-herren-612900 · Herrenmode → Apparel & Accessories > Clothing
-- karomuster-herrenhemd-aus-baumwolle-mit-kurzen-624400 · Herrenmode → Apparel & Accessories > Clothing
+- leichte-herrenjacke-628000 · Herrenmode → Apparel & Accessories > Clothing
+- herren-freizeithemd-aus-polyester-mit-stehkrag-603400 · Herrenmode → Apparel & Accessories > Clothing
+- herrenhemd-langarm-605000 · Herrenmode → Apparel & Accessories > Clothing
+- freizeithemd-im-cargo-stil-fur-herren-608300 · Herrenmode → Apparel & Accessories > Clothing
+- jacquard-freizeithemd-mit-langen-armeln-603700 · Herrenmode → Apparel & Accessories > Clothing
 
