@@ -20422,3 +20422,17 @@ cowboy-reitstiefel-610300	2608030518011612300	16	14.75	ok	landeseite
 flatternde-damen-slipper-605800	2608030422451606700	16	10.70	ok	landeseite
 franzosische-pumps-634900	2608030840541635600	16	12.10	ok	landeseite
 weiche-slipper-630400	2608030539251631000	16	14.09	ok	landeseite
+hohe-sneaker-611500	2608030402481612300	16	18.66	ok	landeseite
+schlangenmuster-mules-616000	2608030311301616800	16	12.10	ok	landeseite
+franzosische-woven-schuhe-638600	2608030305111639400	16	12.10	ok	landeseite
+glitzer-sandalen-606700	2608030712491607500	16	11.76	ok	landeseite
+handgewebte-mules-614900	2608030709201615600	16	10.55	ok	landeseite
+suede-pumps-603100	2608030402301603800	16	12.10	ok	landeseite
+leder-slip-on-schuhe-610800	2608030340531611600	16	14.75	ok	landeseite
+leichtlaufende-sneaker-626900	2608030319501627700	16	12.89	ok	landeseite
+farbwechsel-controller-630100	2604110801521630400	16	5.89	ok	landeseite
+abalone-muschelanhanger-613200	2608030617261613900	16	4.71	ok	landeseite
+roter-schmuckarmband-638400	2608030211511630500	16	4.71	ok	landeseite
+antiker-3-reihen-armreif-612500	2608020659271613100	7	6.28	ok	landeseite
+geburtsteinsring-608100	2608010856541608700	16	4.50	ok	landeseite
+rucken-schmuckkette-615800	2608030312091616500	16	7.62	ok	landeseite
