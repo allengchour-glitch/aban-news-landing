@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-17 · 🍔 **Handy-Menü schlank: Horizon rendert die Kopfleiste nach dem Laden ohnehin per Section-Rendering-API neu (hydrate, `section.index` leer → `eager_loading`); 3. Menü-Ebene (91 Listen/547 Links) nur noch in diesem Render, Erst-Render «Alles in «X» ansehen» → −170 KB und −456 Links HTML je Seite, Menü nach Hydrierung identisch.** `dropship/MENUE-SCHLANK-1712.md`
 - 2026-12-16 · 🚁 **Drohne/Akkupack: `cj_order_engine` wählt nur Vorzugslinien (Sensitive Z → YunExpress Sensitive → YT/Yun), Sperrliste `_versand_sperre_drohne.txt` (equick/Ordinary); keine erlaubte → nicht anlegen, CJ-Mail `drohne_linie_vorab`. Regel `versand_risiko.py` (auch Ampel).** `dropship/CJ-DROHNEN-LINIE-1712.md`
 - 2026-12-16 · 🧠 **Groq-Gratis leer: `text_ki_ausweich.py` (Gemini gratis flash-lite, Deckel 400/Tag → Kimi nur mit Guard → sauber aussetzen, Ampel TEXT-KI-AUSWEICH); Gemini nie als Zweitblick neben Gemini-Prüfer. `GEMINI_API_KEY_TEXT` gab für 2.5-flash 404 → Importer jetzt `gemini-flash-latest`. kategorie_ki, Titelwache («Extra data»-Fix), Variantennamen.** `dropship/TEXT-KI-AUSWEICH-1712.md`
 - 2026-12-16 · 🇫🇷 **Veraltete FR: 298 gemessen (nicht 93), 62 von Hand neu (Seiten, Artikel, Richtlinie, Top-57-Kollektionen), Rest 236 + 115 Produkte; FR-VERSANDPREIS übersah «CHF 7.»/«CHF 7,» (Lookahead) → geschärft, 0 Stellen.** `dropship/FR-OUTDATED-1612.md`
@@ -480,7 +481,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🛒 **Handy-Kaufleiste: Knopf zeigt «In den Warenkorb»/«Ajouter au panier» statt nur Symbol (Horizon versteckt Text <750 px für alle; `LX-KNOPFTEXT-1612`, nur CSS). Mega-Menü FR war schon 07.12. erledigt.** `dropship/THEME-KLEIN-1612.md`
 - 2026-12-16 · 🚁 **Linienname ≠ Spediteur: «CJPacket Sensitive» geht nach CH wie «EQ Sensitive» über equick (EQKPT) — LX1066/LX1064 (Drohnen) Rücklauf-Risiko HOCH wie LX1061; Ticket-Text `dropship/LX1066-VERSAND-1612.md`, Ampel-Regel `drohne_equick_warnung`. Kategorie-Rest 34→0 (Sammeltypen ohne Titelregel + Groq leer seit 14.12.; «Drohnen-Zubehör» in TABELLE).**
 - 2026-12-16 · 🔎 **Rizinus SEO-Titel mit Preis + Ratgeber-FAQ (über Nacht/Dauer); Wächter `seo_preis_wache.py` (Preis im SEO = Variantenpreis).** `dropship/HYPD-MESSUNG-1612.md`
-- 2026-12-16 · 📅 **Metricool-Lücken: TikTok-Planbeleg war Fehlalarm (kein `tiktokData.autoPublish`), Threads nicht mehr erwartet, ERSETZE-PUT gibt neue Id → `ersatz_adoptieren()`; Video-Slots in 48 h vor TikTok in 6 T, Karussell-Bauer probiert nach Fehlbau weiter. FB/YouTube warten auf Reel-Nachschub.** `dropship/METRICOOL-LUECKEN-1612.md`
 
 
 

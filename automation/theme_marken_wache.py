@@ -102,6 +102,9 @@ MARKEN = [
     # 16.12.2026 Warenkorb-Ergänzung (4 von 7 Kassenabbrüchen knapp unter CHF 50): Render-Zeile in cart-summary (Schublade + Seite) + Snippet; Quelle automation/warenkorb_ergaenzung_snippet.liquid
     ("snippets/cart-summary.liquid", "LX-WK-ERGAENZUNG-1612", "Reihe «Für CHF X mehr gratis liefern» unter dem Versandhinweis (Schublade + Warenkorbseite) — automation/warenkorb_ergaenzung_1612.py (SCHARF=1 setzt sie wieder, --zurueck nimmt sie raus)"),
     ("snippets/lx-warenkorb-ergaenzung.liquid", "collections['warenkorb-ergaenzung']", "Snippet der Warenkorb-Ergänzung liest die MANUAL-Kollektion warenkorb-ergaenzung — automation/warenkorb_ergaenzung_1612.py"),
+    # 17.12.2026 Menü schlank (dropship/MENUE-SCHLANK-1712.md): Handy-Schublade rendert die 3. Ebene erst in der Hydrierung (eager_loading) — automation/menue_schlank_1712.py, Rückweg SCHARF=1 … --zurueck
+    ("snippets/header-drawer.liquid", "LX-MENUE-SCHLANK-1712", "Handy-Menü: 3. Ebene erst im Hydrierungs-Render, Erst-Render «Alles in … ansehen» (−170 KB, −456 Links je Seite)"),
+    ("snippets/header-drawer.liquid", "{%- endfor -%}{%- endif -%}", "Handy-Menü schlank: Schalter lx_me3_schlank umschliesst die 3.-Ebene-Schleife"),
     # 16.12.2026 Startseite schlank (HYPD-Hebel 5, dropship/STARTSEITE-SCHLANK-1612.md): alt-Texte statt alt="" (138 von 158 Bildern ohne alt) — automation/startseite_alt_1612.py, Rückweg SCHARF=1 … --zurueck
     ("sections/luxe-edit-home.liquid", "LX-STARTSEITE-SCHLANK-1612", "Startseiten-Bilder mit alt-Text (Produkttitel/Kachelname), Marke oben in der Section"),
     ("sections/luxe-edit-home.liquid", "alt: lx_trend.title }}", "Trends-Reihe (Hero-Pins + wechselnde Karten): alt = Produkttitel"),
