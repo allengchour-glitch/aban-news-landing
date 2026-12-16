@@ -15690,6 +15690,9 @@ void main() {
     if (c.open) add();
     else c.on('open', add);
   }
+  function randomToken() {
+    return Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(16).padStart(8, '0')).join('');
+  }
   async function raceNetwork() {
     const iceServers = [{ urls: 'stun:stun.l.google.com:19302' }];
     const config = { iceServers, sdpSemantics: 'unified-plan' };
@@ -15704,9 +15707,7 @@ void main() {
         false,
         ['sign'],
       );
-      const nonce = crypto.getRandomValues(new Uint32Array(2));
-      const suffix = Array.from(nonce, (v) => v.toString(16).padStart(8, '0')).join('');
-      const username = floor(Date.now() / 1000) + 21600 + ':' + suffix;
+      const username = floor(Date.now() / 1000) + 21600 + ':' + randomToken().slice(0, 16);
       const mac = await crypto.subtle.sign('HMAC', key, enc.encode(username));
       const credential = btoa(String.fromCharCode(...new Uint8Array(mac)));
       const relay = 'staticauth.openrelay.metered.ca';
@@ -15792,7 +15793,6 @@ void main() {
     }
     if (id !== gen) return;
     const rid = 'aban-nitro-v4-' + room;
-    const token = () => Array.from({ length: 4 }, () => rand().toString(16).padStart(8, '0')).join('');
     const networkError = 'Raumvermittlung nicht erreichbar. Prüfe dein Netz und versuche es erneut.';
     const channelError =
       'Keine Verbindung zum Gastgeber. Lasst das Spiel offen und probiert WLAN statt Mobilfunk oder umgekehrt.';
@@ -15803,13 +15803,13 @@ void main() {
       let p;
       try {
         // Eine eigene Gast-ID erspart eine zusätzliche Anfrage und trennt die beiden Versuche.
-        p = peer = new Peer(host ? rid : 'coast-guest-' + token(), opt);
+        p = peer = new Peer(host ? rid : 'coast-guest-' + randomToken(), opt);
       } catch {
         return stop(loadError);
       }
       watchSignal(p, id);
       const current = () => id === gen && p === peer;
-      function retry(reason) {
+      function retry(reason, delay = 750) {
         if (!current()) return;
         if (host || second || roomReady) return stop(reason);
         // Erst die alten Rückrufe entwerten. destroy() kann sofort close auslösen.
@@ -15819,11 +15819,13 @@ void main() {
         clearTimeout(waiting);
         p.destroy();
         say('Verbindung stockt. Zweiter Versuch für Raum ' + room + ' …');
-        waiting = setTimeout(() => start(true), 750);
+        waiting = setTimeout(() => start(true), delay);
       }
       function deadline(ms, reason) {
         clearTimeout(waiting);
-        waiting = setTimeout(() => retry(reason), ms);
+        waiting = setTimeout(() => {
+          if (!roomReady) retry(reason);
+        }, ms);
       }
       deadline(8000, networkError);
       p.on('error', (e) => {
@@ -15845,6 +15847,8 @@ void main() {
             ? 'Der Raum ist noch offen. Wechsle zum ursprünglichen Spiel-Tab oder versuche es gleich noch einmal.'
             : 'Dieser Raumcode ist belegt. Erstelle einen neuen Raum.',
         };
+        // Beim Wechsel von WhatsApp zurück ins Spiel meldet sich der Gastgeber neu an.
+        if (e.type === 'peer-unavailable') return retry(msg[e.type], 2500);
         stop(msg[e.type] || 'Online-Fehler · ' + e.type);
       });
       if (host) p.on('connection', (c) => attach(c, id));
@@ -15861,7 +15865,7 @@ void main() {
         if (link) return;
         say((second ? 'Zweiter Versuch · ' : '') + 'Verbinde mit Raum ' + room + ' …');
         deadline(second ? 12000 : 8500, channelError);
-        let key = tickets[rid] || token();
+        let key = tickets[rid] || randomToken();
         try {
           key = sessionStorage.getItem(rid) || key;
           sessionStorage.setItem(rid, key);
