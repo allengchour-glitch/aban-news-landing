@@ -21047,3 +21047,10 @@ leuchtende-kinder-sneaker-617000	2606252359591617800	7	14.97	ok	landeseite
 automatische-lockenstange-600000	2607201031221601100	7	13.21	ok	landeseite
 gamepad-mit-doppel-vibration-600900	2606250839591601500	16	9.68	ok	landeseite
 damen-schuhe-aus-leder-604000	2604270220241604500	16	13.16	ok	landeseite
+reinigungs-kit-610600	2508270136211611000	16	5.12	ok	landeseite
+metall-upgrade-fuer-rc-autos-629400	2508260721151629600	16	4.40	ok	landeseite
+beheizbare-wimpernzange-mit-digitaldisplay-615600	2508220757381615800	7	6.28	ok	landeseite
+offroad-fahrzeug-stossstangenhalterung-614400	2508150912401614700	16	7.43	ok	landeseite
+mikrofon-erweiterungshalterung-fur-selfie-stic-621000	2508140849261621200	16	4.60	ok	landeseite
+kondensatormikrofon-v8s-mit-stimmwandler-602800	2508140109481603000	7	25.36	ok	landeseite
+winkelokular-fur-leica-vermessungsinstrumente-612600	2508130608541612900	16	7.43	ok	landeseite
