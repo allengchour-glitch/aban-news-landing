@@ -356,3 +356,22 @@
 2026-12-08	Karo/Plaid	gid://shopify/Product/15518473388417	Karo Tote Alltag Schultertasche Herren
 2026-12-08	Taillenkette	gid://shopify/Product/15448077468033	Mehrlagige bunte Perlen-Choker-Körperkette
 2026-12-08	Hotel-Kissen	gid://shopify/Product/15520400212353	Hotel-Kissen Feder-Samt-Optik, waschbar
+2026-12-16	Springseil mit Zähler	gid://shopify/Product/16617742958983	Springseil mit Doppellager
+2026-12-16	Ewige Rose	gid://shopify/Product/16778308157831	Ewige Samtrose in Geschenkbox mit Laterne
+2026-12-16	Kunstfell-Jacke/Mantel	gid://shopify/Product/16652032278919	Kurzer Mantel aus Kunstfell mit Peter-Pan-Kragen
+2026-12-16	Wide-Leg-Jeans	gid://shopify/Product/15448617058689	Weisse Wide-Leg Jeans aus Lyocell-Faser
+2026-12-16	Perlen-Ohrringe	gid://shopify/Product/15449117294977	Geometrisch-barocke Perlenohrstecker für Frauen
+2026-12-16	Gestreifter Pullover	gid://shopify/Product/16604863299975	Haustierpullover mit Kapuze und Streifen
+2026-12-16	Beauty-Gerät	gid://shopify/Product/16805645123975	IPL-Gerät für Hautverjüngung – 280 Stück LED-Maske
+2026-12-16	Drehbares Gewürzregal	gid://shopify/Product/16799705235847	Gewürzregal drehbar für Küchenschrank · 15 cm
+2026-12-16	Schlaf-Stützkissen	gid://shopify/Product/16784932241799	Stillkissen mit Gürtel und Stützkissen
+2026-12-16	Ordnung & Aesthetic	gid://shopify/Product/16750871675271	Geweckter Aufbewahrungskorb aus Baumwolle
+2026-12-16	Shapewear	gid://shopify/Product/15448538644865	Figurformender Jeans-Jumpsuit mit hohem Bund
+2026-12-16	Haustier-Fellpflege	gid://shopify/Product/16804337549703	6 Tierhaar-Bürsten-Set
+2026-12-16	Smoothie-Mixer	gid://shopify/Product/16766353899911	Tragbarer Mixer · 300 ml
+2026-12-16	Karaoke-Mikrofon	gid://shopify/Product/15454196859265	Bluetooth-Lautsprecher mit 2 Mikrofonen für Outdoor-Karaoke
+2026-12-16	Ringlicht	gid://shopify/Product/15522109784449	Webcam mit Full HD & LED-Ringlicht
+2026-12-16	Futterautomat	gid://shopify/Product/16782684225927	Automatische Futtermaschine für Hunde 1,8 L
+2026-12-16	Haustier-Spielzeug smart	gid://shopify/Product/15500968296833	Smartes Katzen-Spielzeug mit Sound
+2026-12-16	Mini-Staubsauger	gid://shopify/Product/16800052937095	Mini-Tischstaubsauger · 17,5 × 6,7 cm
+2026-12-16	Taillenkette	gid://shopify/Product/16793715409287	Goldfarbene Hüftkette · Kunststoff · 91 cm

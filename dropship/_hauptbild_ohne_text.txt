@@ -67840,3 +67840,4 @@ gid://shopify/Product/16806485295495	schon-sauber	0
 gid://shopify/Product/16806485229959	schon-sauber	0
 gid://shopify/Product/16806484935047	schon-sauber	0
 gid://shopify/Product/16806484476295	schon-sauber	0
+gid://shopify/Product/16806788891015	umgestellt	12	gid://shopify/MediaImage/78656233046407	gid://shopify/MediaImage/78656233701767

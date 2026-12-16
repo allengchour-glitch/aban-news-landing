@@ -42,6 +42,12 @@
 
 
 
+
+## 2026-12-16 🔥 Hype-Reihe Dezember aufgefrischt
+- Neue Themen in `automation/hype_kuratieren.py`: «Springseil mit Zähler», «Ewige Rose» (QUELLE 16.12., alte = QUELLE_0812); Kanarien 7/7, Selbsttest 54/54.
+- VORSCHLAG=1 → 33 Kandidaten, Bogen angesehen; 6 mit schwachem Bild (Infografik/«1pc»/Tierkleid/EMS-Gerät) → Tag `hype-bild-schwach`.
+- Scharf: 19 neu in `hype-jetzt`, Reihe 73 Produkte, jüngste zuerst, Ablauf 21 Tage.
+
 ## 2026-12-16 · 🇩🇪🇦🇹 DE/AT-Verkauf: Betreiber «evt nächstes Jahr»
 Geschätzte Fixkosten DE+AT 2026: ohne Elektronik ≈ EUR 2'000–5'000/Jahr, mit Elektronik/Akkus ≈ EUR 3'000–8'000 (IOSS-Vermittler, Fiskalvertreter AT, PPWR-Bevollmächtigter je Land + LUCID, GPSR-Verantwortlicher, EAR/EAG/BattG, Rechtstexte), dazu EUR 3 Zoll je Artikel (seit 01.07.2026), PDDP-Pflicht DE seit 01.11.2026. Quellen: handelsverband.swiss, post.ch (MWST-/IOSS-/Zollreform-Seiten). Entscheid: vorerst nur CH+LI; frühestens 2027, Einstieg dann Mode/Schmuck ohne Elektronik, nur DE.
 
