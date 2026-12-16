@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🖼️ **Hauptbild ≠ Produkt: 301 Top-Seiten gesichtet, 29 Treffer (Rückseite/Detail/Overlay/Masse), 27 umsortiert, 2× `hauptbild-pruefen`; Wache HAUPTBILD-SICHT, Urteil braucht Sitzung.** `dropship/HAUPTBILD-1612.md`
 - 2026-12-16 · 💱 **Preis-Benchmark (Merchant «price competitiveness», alle Seiten, 468 Angebote): 343 über 1,25×, nur 8 Varianten senkbar (Benchmark×1,1, Boden = max(EK+8, Verlustschutz), Wertleiter), 339 nicht konkurrenzfähig (Boden > Benchmark, fast nur Fortura) nur gemeldet; 294 Fortura liegen mit der Paketpauschale 16.22 ab 01.04.2027 unter dem Boden.** `dropship/PREIS-BENCHMARK-1612.md`
 - 2026-12-16 · 🧩 **Teil als Gerät: Titel behauptet Gerät, CJ-Name/-Packliste ein Teil (Tiger-Power-Flugsteuerung, FPV-Rahmen «Rack * 1» für 116.90 → DRAFT). Regel `data/teil_als_geraet_regel.json` (47 Kanarien) in allen 3 CJ-Importern + Wächter `teil_als_geraet.py --wache` in taegliche_pruefungen; 995 von 1'404 ab CHF 30 geprüft, 1 echt.** `dropship/TEIL-ALS-GERAET-1612.md`
 - 2026-12-16 · 🎬 **Reel-Tor «Loop-Naht» mass den Hook-Text mit (46 pids gesperrt) → Naht im Band ohne Textkästen + Überblendungs-Rettung; Jury vor ready im Motor; Fremdmarken-Tor `reel/fremdmarke.py` (julystar); Einstiegsbild A/B 7→8/20. 11 Reels, 2 TikTok-Einträge ersetzt.** `dropship/REEL-EINSTIEG-1612.md`
