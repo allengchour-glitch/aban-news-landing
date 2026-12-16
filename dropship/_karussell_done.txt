@@ -47,3 +47,4 @@
 2026-12-14T08:05:19.648Z	metricool:467244840	hotel-kissen-feder-samt-optik-waschbar-27846d
 2026-12-15T08:13:46.727Z	metricool:469038074	3-in-1-wireless-ladestation-fur-apple-gerate-41bae0
 2026-12-15T20:06:10.815Z	metricool:470085722	vibrations-heizkissen-fur-buro-und-zuhause-176960
+2026-12-16T18:39:32.315Z	metricool:471644562	futterball-wurfmaschine-fur-hunde-8afbdb
