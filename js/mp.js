@@ -246,7 +246,8 @@
               try { conn.send(JSON.stringify({ t: "__lobby",
                 n: (S.info && S.info.n) || "Host",
                 p: (S.info && S.info.p) || 1,
-                voll: !!(main && main.open) })); } catch (e) {}
+                // Die Suche fragt Platz 1 ab. Weitere Gäste können auf anderen Plätzen sitzen.
+                voll: S.info && S.info.max > 2 ? S.info.p >= S.info.max : !!(main && main.open) })); } catch (e) {}
             }
           });
           setTimeout(function () { try { conn.close(); } catch (e) {} }, 12000);
@@ -473,9 +474,7 @@
        indem jeder Code kurz angewaehlt wird. Kommt eine Verbindung zustande, sitzt
        dort ein Host und wartet; die Probe fragt „__lobby?" und bekommt Name und
        Spielerzahl zurueck, dann trennt sie sofort wieder.
-       Belegte 2er-Raeume nehmen die Probe gar nicht erst an — sie tauchen also
-       korrekterweise nicht in der Liste auf.
-       Das Spiel MUSS auf „__lobby?" antworten, sonst bleibt sein Raum unsichtbar. */
+       Die Probe belegt keinen Platz. Die Verbindungsschicht meldet auch volle Räume. */
     PUBLIC: ["PUBA", "PUBB", "PUBC", "PUBD", "PUBE", "PUBF"],
     suche: function (gameId, opt) {
       /* ⚠️ EIN einziger Peer fuer ALLE Proben. Die erste Fassung oeffnete pro Code
@@ -620,28 +619,35 @@
   /* ===== MEHRSPIELER (bis `max` Spieler, Stern um den Host) =================
      Die beiden Engines koennen genau EINE Gegenstelle. Statt sie umzubauen, haelt der
      Host je Gast eine eigene 1:1-Sitzung ("Platz"): Platz 1 ist der normale Raum
-     (gameId, Code), Platz k>1 liegt unter gameId+"~k" mit demselben Code. Ein Gast
+     (gameId, Code), Platz k>1 liegt unter gameId+"-slot"+k mit demselben Code. Ein Gast
      probiert die Plaetze der Reihe nach; ein belegter Platz antwortet "__voll".
      Fuer das Spiel sieht es aus wie EINE Sitzung:
        - jede empfangene Nachricht traegt `_von` = Platznummer des Absenders (1..max-1),
        - send/sendFast gehen an alle, sendAn(k,o) an einen, sendAusser(k,o) an die anderen,
        - {t:"__da",_von:k} / {t:"__weg",_von:k} melden Kommen und Gehen.
      Verlaesst ein Gast den Raum, wird sein Platz neu geoeffnet (Nachruecken moeglich). */
+  // PeerJS erlaubt in IDs nur Buchstaben, Ziffern und bestimmte Trennzeichen.
+  function slotGameId(gameId, k) { return k === 1 ? gameId : gameId + "-slot" + k; }
   window.MP.mehrHost = function (basis, gameId, max) {
     max = Math.max(2, Math.min(8, max || 4));
     var outer = mkSession("host", basis.code), slots = [], zu = false, _info = null, bereit = false, da = {}, pause = {};
     outer.multi = true; outer.max = max;
     try {
-      Object.defineProperty(outer, "info", { get: function () { return _info; }, set: function (v) { _info = v; for (var i = 1; i < max; i++) if (slots[i]) slots[i].info = v; } });
+      Object.defineProperty(outer, "info", {
+        get: function () { return _info; },
+        set: function (v) {
+          _info = v && Object.assign({}, v, { max: max });
+          for (var i = 1; i < max; i++) if (slots[i]) slots[i].info = _info;
+        }
+      });
       Object.defineProperty(outer, "_peer", { get: function () { return slots[1] && slots[1]._peer; } });
     } catch (e) {}
-    function gid(k) { return k === 1 ? gameId : gameId + "~" + k; }
     function offen(k) { return !!(slots[k] && da[k] && slots[k].status === "connected"); }
     function lage() { if (zu || !bereit) return; var n = 0; for (var i = 1; i < max; i++) if (offen(i)) n++; outer._setStatus(n ? "connected" : "waiting"); }
     function neuAuf(k) {
       if (zu) return;
       pause[k] = Math.min(10000, (pause[k] || 600) * 1.6);
-      setTimeout(function () { if (!zu && !slots[k]) haenge(k, MP._hostFixed(gid(k), outer.code)); }, pause[k]);
+      setTimeout(function () { if (!zu && !slots[k]) haenge(k, MP._hostFixed(slotGameId(gameId, k), outer.code)); }, pause[k]);
     }
     function haenge(k, sess) {
       slots[k] = sess; sess.info = _info;
@@ -652,7 +658,7 @@
           outer._serverNr = sess._serverNr; outer._serverAnzahl = sess._serverAnzahl;
           if (s === "waiting" || s === "connected") {
             bereit = true; outer.code = sess.code;
-            for (var i = 2; i < max; i++) if (!slots[i]) haenge(i, MP._hostFixed(gid(i), outer.code));
+            for (var i = 2; i < max; i++) if (!slots[i]) haenge(i, MP._hostFixed(slotGameId(gameId, i), outer.code));
           } else if (s === "closed") { zu = true; outer._setStatus("closed"); return; }
           else { outer._setStatus(s); return; }
         }
@@ -690,7 +696,7 @@
     try { Object.defineProperty(outer, "_peer", { get: function () { return inner && inner._peer; } }); } catch (e) {}
     function drin(platz, mx) { ok = true; if (alt) { clearTimeout(alt); alt = null; } outer.platz = platz; if (mx) outer.max = mx; outer._setStatus("connected"); outer._res(outer); }
     function versuch() {
-      var sess = MP.join(k === 1 ? gameId : gameId + "~" + k, code); inner = sess;
+      var sess = MP.join(slotGameId(gameId, k), code); inner = sess;
       sess.onMessage(function (d) {
         if (inner !== sess) return;
         if (d && d.t === "__platz") { if (!ok) drin(k, d.max | 0); else if (d.max) outer.max = d.max | 0; return; }
@@ -698,21 +704,20 @@
       });
       function st(s) {
         if (inner !== sess || zu) return;
+        if (s !== "connected" && alt) { clearTimeout(alt); alt = null; }
         if (s === "closed") {
           if (!ok && sess._voll && k < max - 1) { k++; versuch(); return; }
           outer.ready.catch(function () {});
-          sess.ready.then(function () { outer._rej(new Error("Verbindung beendet")); }, function (e) { outer._rej(sess._voll ? new Error("Der Raum ist voll (" + max + " Spieler).") : e); });
+          if (sess._voll) outer._rej(new Error("Der Raum ist voll (" + max + " Spieler)."));
+          else sess.ready.then(function () { outer._rej(new Error("Verbindung beendet")); }, outer._rej);
           outer._setStatus("closed");
         } else if (s === "connected") {
           if (ok) outer._setStatus("connected");
-          /* ⚠️ DEN PLATZ KENNT DER GAST SELBST: es ist der, auf dem die Verbindung zustande kam.
-             Die erste Fassung wartete 2,5 s auf "__platz" und nahm sonst Platz 1 an — auf einem
-             langsamen Geraet kam die Nachricht spaeter, und ein Gast auf Platz 3 hielt sich fuer
-             Platz 1 (gemessen im Vier-Seiten-Lauf: zwei Spieler steuerten dieselbe Figur).
-             Platz 2 und 3 gibt es nur bei einem Mehrspieler-Host, dort gilt k sofort. Nur auf
-             Platz 1 wird kurz gewartet, um einen alten Host ohne diese Schicht zu erkennen. */
-          else if (k > 1) drin(k, max);
-          else if (!alt) alt = setTimeout(function () { if (!ok && !zu && inner === sess && sess.status === "connected") drin(1, 2); }, 6000);
+          /* PeerJS öffnet auch bei belegten Plätzen den Kanal, um "__voll" zu senden.
+             Erst "__platz" bestätigt die Aufnahme. Lokal werden belegte Plätze schon
+             vor dem Öffnen abgewiesen. Nur Platz 1 kann ein alter Zweier-Host sein. */
+          else if (k > 1 && FORCE_LOCAL) drin(k, max);
+          else if (k === 1 && !alt) alt = setTimeout(function () { if (!ok && !zu && inner === sess && sess.status === "connected") drin(1, 2); }, 6000);
         } else if (s === "lost") { if (ok) outer._setStatus("lost"); }
       }
       sess.onStatus(st);
