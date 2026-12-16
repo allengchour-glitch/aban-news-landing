@@ -3127,3 +3127,6 @@ gid://shopify/Product/15506413683073	ok	Faltbarer Magnet-Kartenhalter mit Ständ
 gid://shopify/Product/15506666226049	ok	Kupfer Armband Unisex geflochten mit Magneten
 gid://shopify/Product/16609705460103	ok	Magnetischer Verlängerungsstab 90 mm aus Chrom-Vanadium-Stahl
 gid://shopify/Product/16609705787783	ok	Schweiss-Erdungsklemme mit Magnet, Scheibe 36 mm
+gid://shopify/Product/16612776247687	ok	Kühlschrankmagnet mit Musikfunktion
+gid://shopify/Product/16615278018951	ok	Stahlarmband mit Magnetverschluss – 8-Zeichen-Symbol
+gid://shopify/Product/16615819575687	ok	Magnetische Bauklötze – 2 Stück
