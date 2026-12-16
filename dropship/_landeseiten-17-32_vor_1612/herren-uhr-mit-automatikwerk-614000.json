@@ -1,0 +1,67 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15454601576833",
+  "handle": "herren-uhr-mit-automatikwerk-614000",
+  "title": "Herren-Uhr mit Automatikwerk",
+  "productType": "Uhren",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Die Herrenuhr mit Automatikwerk überzeugt durch ihr minimalistisches Design und zuverlässige Technik. Sie ist in den Ausführungen Goldweiss, Goldschwarz, Goldblau und Weiss erhältlich und wasserdicht bis 30 Meter. Das Gehäuse und das Armband bestehen aus rostfreiem Stahl, das Glas ist aus gehärtetem Mineralglas. Das Uhrwerk ist ein präzises Automatikwerk, das ohne Batterie betrieben wird.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ausführungen: Goldweiss, Goldschwarz, Goldblau, Weiss</li>\n<li>30-Meter-Wasserdicht</li>\n<li>Mineralglas</li>\n<li>Stahlgehäuse und -armband</li>\n<li>Automatikwerk ohne Batterie</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Herren-Uhr mit Automatikwerk | LuxeStyle CH",
+   "description": "Herren-Uhr mit Automatikwerk bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17887894602113",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58642450940295",
+      "name": "Goldweiss"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58642450973063",
+      "name": "Goldschwarz"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58642451005831",
+      "name": "Goldblau"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58642451038599",
+      "name": "Weiss"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67814863143303",
+     "title": "Goldweiss",
+     "sku": "CJJX245380501AZ",
+     "price": "43.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863176071",
+     "title": "Goldschwarz",
+     "sku": "CJJX245380502BY",
+     "price": "43.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863208839",
+     "title": "Goldblau",
+     "sku": "CJJX245380503CX",
+     "price": "43.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863241607",
+     "title": "Weiss",
+     "sku": "CJJX245380504DW",
+     "price": "43.90"
+    }
+   ]
+  }
+ },
+ "fr": {}
+}

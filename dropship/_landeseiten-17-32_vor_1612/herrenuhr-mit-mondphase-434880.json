@@ -1,0 +1,93 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15493716509057",
+  "handle": "herrenuhr-mit-mondphase-434880",
+  "title": "Herrenuhr mit Mondphase",
+  "productType": "Uhren",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><!-- ls-text-v2 --><p>Die Herrenuhr mit Mondphase zeigt neben der Uhrzeit auch einen Kalender und die Mondphase an. Angezeigt wird mit Zeigern, im Inneren arbeitet ein Quarzwerk. Dazu kommt eine Leuchtfunktion, damit du die Uhr auch im Dunkeln ablesen kannst.</p><h4>Aufbau und Masse</h4><p>Das runde Zifferblatt hat einen Durchmesser von 43 mm, die Dicke beträgt 11 mm. Das Gehäuse besteht aus Zinklegierung, über dem Zifferblatt liegt mineralverstärktes Glas. Das Armband ist aus Echtleder und wird mit einer Dornschliesse aus Edelstahl geschlossen.</p><p>Der Wasserschutz ist mit 30 Meter angegeben. Der Stil der Uhr ist Business.</p><h4>Farben</h4><p>Zur Wahl stehen vier Ausführungen: Roségold / Weiss, Roségold / Blau, Roségold / Schwarz und Silberweiss.</p><!-- /ls-text-v2 -->\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 43 mm</li>\n<li>\n<strong>Dicke:</strong> 11 mm</li>\n<li>\n<strong>Gehäusematerial:</strong> Zinklegierung</li>\n<li>\n<strong>Armbandmaterial:</strong> Leder</li>\n<li>\n<strong>Schliessenmaterial:</strong> Edelstahl</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Anzeige:</strong> Analog (Zeiger)</li>\n<li>\n<strong>Zifferblattform:</strong> rund</li>\n<li>\n<strong>Wasserdichtigkeit:</strong> 30 m (nur spritzwassergeschützt, nicht zum Schwimmen)</li>\n<li>\n<strong>Stil:</strong> Business</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Uhr</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Herrenuhr mit Mondphase | LuxeStyle CH",
+   "description": "Herrenuhr mit Mondphase bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17937784734081",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58597741396359",
+      "name": "Roségold / Weiss"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58597741429127",
+      "name": "Roségold / Blau"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58597741461895",
+      "name": "Roségold / Schwarz"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58597741494663",
+      "name": "Silberweiss"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67790365688199",
+     "title": "Roségold / Weiss",
+     "sku": "CJJX164298101AZ",
+     "price": "26.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790365720967",
+     "title": "Roségold / Blau",
+     "sku": "CJJX164298102BY",
+     "price": "25.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790365753735",
+     "title": "Roségold / Schwarz",
+     "sku": "CJJX164298103CX",
+     "price": "25.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790365786503",
+     "title": "Silberweiss",
+     "sku": "CJJX164298104DW",
+     "price": "25.90"
+    }
+   ]
+  }
+ },
+ "fr": {
+  "title": {
+   "key": "title",
+   "value": "Montre à quartz pour homme avec cadran lunaire",
+   "outdated": false
+  },
+  "body_html": {
+   "key": "body_html",
+   "value": "<p>Un motif de lune apparaît dans la partie basse du cadran. La montre à aiguilles est équipée d’un mouvement à quartz et d’un bracelet à boucle.</p><h3>Comparer les quatre versions</h3><p>Le boîtier couleur or rose est proposé avec un cadran blanc, bleu ou noir. La version argentée associe un cadran blanc à un bracelet noir. La première couleur de chaque option désigne le boîtier, la seconde le cadran.</p><p>Le cadran mesure 43 mm de diamètre. L’épaisseur indiquée est de 11 mm.</p><p><a href=\"/fr/collections/premium-schmuck\">Bijoux premium</a></p>",
+   "outdated": false
+  },
+  "product_type": {
+   "key": "product_type",
+   "value": "Montres",
+   "outdated": false
+  },
+  "meta_title": {
+   "key": "meta_title",
+   "value": "Montre pour homme à cadran lunaire de 43 mm | LuxeStyle",
+   "outdated": false
+  },
+  "meta_description": {
+   "key": "meta_description",
+   "value": "Comparez les quatre combinaisons du boîtier et du cadran. Les photos montrent le motif lunaire, les aiguilles et la couleur du bracelet.",
+   "outdated": false
+  }
+ }
+}

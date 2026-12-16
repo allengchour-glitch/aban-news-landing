@@ -1,0 +1,57 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15510921773441",
+  "handle": "herren-quarzuhr-mit-chronograph-und-kalender-712256",
+  "title": "Herren Quarzuhr mit Chronograph und Kalender",
+  "productType": "Uhren",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Diese robuste Herren Quarzuhr ist der ideale Begleiter für Sport, Freizeit und Outdoor-Abenteuer. Mit ihrem maskulinen Design und praktischen Funktionen ist sie sowohl stilvoll als auch funktional. Das präzise Quarzuhrwerk sorgt für eine zuverlässige Zeitanzeige, während die Wasserdichtigkeit von 30 Metern Spritzwasser und kurzem Eintauchen standhält.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leuchtzeiger für gute Ablesbarkeit im Dunkeln</li>\n<li>Integrierte Chronograph-Funktion zur Zeitmessung</li>\n<li>Praktische Kalenderanzeige</li>\n<li>Gehäusedurchmesser von 47mm und Gehäusedicke von 14mm</li>\n<li>Komfortables Silikonarmband mit Dornschliesse aus Edelstahl</li>\n<li>Robustes Gehäuse aus Legierung</li>\n<li>Gewicht von 110g</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 47 mm</li>\n<li>\n<strong>Armbandbreite:</strong> 26 mm</li>\n<li>\n<strong>Armbandlänge:</strong> 225 mm</li>\n<li>\n<strong>Gehäusematerial:</strong> Metall-Legierung</li>\n<li>\n<strong>Armbandmaterial:</strong> Silikon</li>\n<li>\n<strong>Schliessenmaterial:</strong> Edelstahl</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Anzeige:</strong> Analog (Zeiger)</li>\n<li>\n<strong>Zifferblattform:</strong> rund</li>\n<li>\n<strong>Wasserdichtigkeit:</strong> 30 m (nur spritzwassergeschützt, nicht zum Schwimmen)</li>\n<li>\n<strong>Gewicht:</strong> ca. 110 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Herren Quarzuhr mit Chronograph und Kalender | LuxeStyle CH",
+   "description": "Herren Quarzuhr mit Chronograph und Kalender – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17958439715201",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58625777697159",
+      "name": "Grau"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58625777729927",
+      "name": "Silber"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58625777762695",
+      "name": "Blau"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67802037191047",
+     "title": "Grau",
+     "sku": "CJSY121929801AZ",
+     "price": "35.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802037223815",
+     "title": "Silber",
+     "sku": "CJSY121929802BY",
+     "price": "35.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802037256583",
+     "title": "Blau",
+     "sku": "CJSY121929803CX",
+     "price": "35.90"
+    }
+   ]
+  }
+ },
+ "fr": {}
+}

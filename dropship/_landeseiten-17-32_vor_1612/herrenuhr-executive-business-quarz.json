@@ -1,0 +1,108 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15412945191297",
+  "handle": "herrenuhr-executive-business-quarz",
+  "title": "Herrenuhr «Executive» – Business Quarz",
+  "productType": "Uhren",
+  "status": "ACTIVE",
+  "descriptionHtml": "<p class=\"ls-liefer\" data-tier=\"direkt\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Lieferzeit</strong> Schweiz: <strong>10–20 Werktage</strong> <span style=\"opacity:.7;\">· Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein</span></p>\n<p><strong>Zeitlos am Handgelenk.</strong> Diese Herrenuhr vereint klares Design mit Alltagstauglichkeit – ein Akzent, der zu Business wie Casual passt.</p>\n<ul>\n<li>⌚ Zuverlässiges Quarzwerk</li>\n<li>🎨 Mehrere Farb- &amp; Band-Varianten</li>\n<li>🎁 Edle Geschenkidee für ihn</li>\n</ul>\n<p>🇨🇭 Schweizer Shop · 30 Tage Rückgabe · sichere Bezahlung</p> <div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 49.5 mm</li>\n<li>\n<strong>Dicke:</strong> 9 mm</li>\n<li>\n<strong>Armbandbreite:</strong> 22 mm</li>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Anzeige:</strong> Analog (Zeiger)</li>\n<li>\n<strong>Wasserdicht:</strong> nein</li>\n<li>\n<strong>Gewicht:</strong> ca. 100 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Uhr</li>\n<li>\n<strong>Versand:</strong> 🇨🇭 Schweiz · Lieferung 10–20 Werktage</li>\n<li>\n<strong>Farbe:</strong> Schwarz, Blau, Silberschwarz, Blau-Weiss, Gold, Braun</li>\n</ul>\n</div>\n<!--gdetails--><!--xsell--><p>👉 Passt dazu: <a href=\"/collections/premium-schmuck\">💎 Premium Schmuck</a> · <a href=\"/collections/sub-ringe\">💍 Ringe</a></p>\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/herrenuhr-kaufen-ratgeber-schweiz\">Herrenuhr kaufen – worauf achten? Der ehrliche Ratgeber</a>\n</div>",
+  "seo": {
+   "title": "Herrenuhr «Executive» – Business Quarz | LuxeStyle CH",
+   "description": "Herrenuhr «Executive» – Business Quarz bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17838031733121",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/11804050456961",
+      "name": "Schwarz"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/11804050489729",
+      "name": "Blau"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/11804050522497",
+      "name": "Silberschwarz"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/11804050555265",
+      "name": "Blau-Weiss"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/11804050588033",
+      "name": "Gold"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/11804050620801",
+      "name": "Braun"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/55747980984705",
+     "title": "Schwarz",
+     "sku": "CJSY291459601AZ",
+     "price": "39.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981017473",
+     "title": "Blau",
+     "sku": "CJSY291459602BY",
+     "price": "39.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981050241",
+     "title": "Silberschwarz",
+     "sku": "CJSY291459603CX",
+     "price": "39.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981083009",
+     "title": "Blau-Weiss",
+     "sku": "CJSY291459604DW",
+     "price": "39.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981115777",
+     "title": "Gold",
+     "sku": "CJSY291459605EV",
+     "price": "39.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981148545",
+     "title": "Braun",
+     "sku": "CJSY291459606FU",
+     "price": "39.90"
+    }
+   ]
+  }
+ },
+ "fr": {
+  "title": {
+   "key": "title",
+   "value": "Montre homme « Executive » – quartz business",
+   "outdated": false
+  },
+  "product_type": {
+   "key": "product_type",
+   "value": "Montres",
+   "outdated": false
+  },
+  "meta_description": {
+   "key": "meta_description",
+   "value": "Montre homme « Executive » – quartz business, dans la boutique en ligne suisse LuxeStyle. Livraison 10–20 jours ouvrables, 30 jours pour retourner.",
+   "outdated": true
+  },
+  "body_html": {
+   "key": "body_html",
+   "value": "<p class=\"ls-liefer\" data-tier=\"china\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Délai de livraison</strong> Suisse : <strong>10–20 jours ouvrables</strong> <span style=\"opacity:.7;\">· Expédition directe depuis l'entrepôt du fournisseur · Livraison uniquement en Suisse</span></p>\n<p><strong>Intemporelle au poignet.</strong> Cette montre pour homme allie un design épuré à un usage quotidien – un accent qui convient aussi bien au bureau qu'au casual.</p>\n<ul>\n<li>⌚ Mouvement à quartz fiable</li>\n<li>🎨 Plusieurs coloris &amp; bracelets</li>\n<li>🎁 Belle idée cadeau pour lui</li>\n</ul>\n<p>🇨🇭 Expédition via le réseau LuxeStyle · 30 jours pour retourner · paiement sécurisé</p> <div class=\"ls-produktdetails\">\n<h4>Détails du produit</h4>\n<ul>\n<li>\n<strong>Expédition :</strong> 🇨🇭 Suisse · livraison 10–20 jours ouvrables</li>\n<li>\n<strong>Couleur :</strong> Noir, Bleu, Argent-noir, Bleu-blanc, Or, Brun</li>\n</ul>\n</div>\n<!--gdetails--><!--xsell--><p>👉 À assortir : <a href=\"/fr/collections/premium-schmuck\">💎 Bijoux premium</a> · <a href=\"/fr/collections/sub-ringe\">💍 Bagues</a></p>",
+   "outdated": true
+  }
+ }
+}

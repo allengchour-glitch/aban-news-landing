@@ -1,0 +1,57 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15509364179329",
+  "handle": "herren-quarz-armbanduhr-quadratisch-996672",
+  "title": "Herren Quarz-Armbanduhr, quadratisch",
+  "productType": "Uhren",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Diese schlichte und stilvolle Herren-Armbanduhr ist ein vielseitiges Accessoire für den modernen Mann. Das quadratische Gehäuse aus Edelstahl verleiht der Uhr eine zeitgemässe Ästhetik, während das Lederarmband für angenehmen Tragekomfort sorgt. Angetrieben von einem präzisen Quarzwerk, ist diese Uhr ein zuverlässiger Begleiter für den Alltag und besondere Anlässe. Die Spiral-Krone ermöglicht eine einfache Einstellung der Uhrzeit. Ein zeitloses Design, das zu jedem Outfit passt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gehäuse aus robustem Edelstahl</li>\n<li>Komfortables Lederarmband</li>\n<li>Präzises Quarz-Uhrwerk</li>\n<li>Einfache Zeiteinstellung dank Spiral-Krone</li>\n<li>Gehäusedurchmesser: 43.5 mm</li>\n<li>Gehäusedicke: 15.5 mm</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 43.5 mm</li>\n<li>\n<strong>Dicke:</strong> 15.5 mm</li>\n<li>\n<strong>Material:</strong> Metall, Glas</li>\n<li>\n<strong>Gewicht:</strong> ca. 87 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Uhr</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Herren Quarz-Armbanduhr, quadratisch | LuxeStyle CH",
+   "description": "Herren Quarz-Armbanduhr, quadratisch – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17956580065665",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58642347590023",
+      "name": "Blau"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58642347622791",
+      "name": "Weiss"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58642347655559",
+      "name": "Schwarz"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67814756319623",
+     "title": "Blau",
+     "sku": "CJSY137362701AZ",
+     "price": "33.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814756352391",
+     "title": "Weiss",
+     "sku": "CJSY137362702BY",
+     "price": "33.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814756385159",
+     "title": "Schwarz",
+     "sku": "CJSY137362703CX",
+     "price": "33.90"
+    }
+   ]
+  }
+ },
+ "fr": {}
+}

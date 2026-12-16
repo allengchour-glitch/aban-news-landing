@@ -1,0 +1,179 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15524878287233",
+  "handle": "herren-sneaker-mit-8-cm-plateausohle-610100",
+  "title": "Herren Sneaker mit versteckter Erhöhung 8 cm",
+  "productType": "Herrenschuhe",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-text-v2 --><p>Dieser Herren-Sneaker ist ein niedrig geschnittener Schuh mit einer versteckten Erhöhung von 8 cm, die als Einlage im Inneren sitzt. Die Erhöhung ist von aussen nicht zu sehen, der Schuh wirkt wie ein gewöhnlicher Freizeitschuh mit Schnürung vorne.</p><h4>Material und Aufbau</h4><p>Das Obermaterial ist echtes Leder, das Innenfutter besteht aus Mesh. Die Sohle ist aus Gummi gefertigt, der Absatz flach, und die Erhöhung entsteht durch die Einlage im Schuh. Der Einstieg ist flach geschnitten, der Stil ist der eines Board-Schuhs. Zu den Gestaltungselementen zählen Ziernähte und farblich abgesetzte Details.</p><h4>Farbe und Grösse wählen</h4><p>Du kannst zwischen Weiss und Schwarz wählen, beide Ausführungen haben die Erhöhung von 8 cm. Die Grössen reichen von 37 bis 43. Im Lieferumfang ist ein Paar Sportschuhe enthalten.</p><ul>\n<li>Erhöhung: 8 cm, versteckt im Inneren</li>\n<li>Obermaterial: echtes Leder, Futter aus Mesh</li>\n<li>Sohle: Gummi</li>\n<li>Verschluss: Schnürung vorne</li>\n</ul><p>Ein Schuh für alle, die unauffällig ein paar Zentimeter gewinnen möchten.</p><!-- /ls-text-v2 -->\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Leder</li>\n<li>\n<strong>Gewicht:</strong> ca. 780 g – 900 g (je nach Variante)</li>\n<li>\n<strong>Masse:</strong> 37,38,39,40,41,42,43</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-fakten-v1 --><div class=\"ls-fakten\" style=\"margin:16px 0;\">\n<h4>Technische Daten</h4>\n<table style=\"border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;\">\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Muster</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Streifen</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Futter</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Mesh</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Passform</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Low Top</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Sohle</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Gummi</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Stil</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Board-Schuhe</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Verschluss</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Schnürung vorne</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Zielgruppe</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Herren</td>\n</tr>\n</table>\n<h4>Lieferumfang</h4>\n<ul><li>1 Paar Sportschuhe</li></ul>\n<p style=\"font-size:12px;opacity:.7;margin-top:10px;\">Angaben aus dem Datenblatt des Lieferanten. Kleine Abweichungen bei Mass und Farbe sind möglich.</p>\n</div><!-- /ls-fakten-v1 --><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/fur-ihn\">Für Ihn</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Herren Sneaker mit versteckter Erhöhung 8 cm | LuxeStyle CH",
+   "description": "Dieser Sneaker ist ein bequemer Alltagsschuh für dich. Versteckte Erhöhung 8 cm innen."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17975142449537",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12539828896129",
+      "name": "Weiss erhöht 8 cm"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12539828928897",
+      "name": "Schwarz erhöht 8 cm"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductOption/17975142482305",
+    "name": "Grösse",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12539828961665",
+      "name": "37"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12539828994433",
+      "name": "38"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12539829027201",
+      "name": "39"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12539829059969",
+      "name": "40"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12539829092737",
+      "name": "41"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12539829125505",
+      "name": "42"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12539829158273",
+      "name": "43"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/56222448058753",
+     "title": "Weiss erhöht 8 cm / 37",
+     "sku": "CJ-CJYD215582301AZ",
+     "price": "47.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448091521",
+     "title": "Weiss erhöht 8 cm / 38",
+     "sku": "CJ-CJYD215582302BY",
+     "price": "48.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448124289",
+     "title": "Weiss erhöht 8 cm / 39",
+     "sku": "CJ-CJYD215582303CX",
+     "price": "48.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448157057",
+     "title": "Weiss erhöht 8 cm / 40",
+     "sku": "CJ-CJYD215582304DW",
+     "price": "49.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448189825",
+     "title": "Weiss erhöht 8 cm / 41",
+     "sku": "CJ-CJYD215582305EV",
+     "price": "49.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448222593",
+     "title": "Weiss erhöht 8 cm / 42",
+     "sku": "CJ-CJYD215582306FU",
+     "price": "49.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448255361",
+     "title": "Weiss erhöht 8 cm / 43",
+     "sku": "CJ-CJYD215582307GT",
+     "price": "50.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448288129",
+     "title": "Schwarz erhöht 8 cm / 37",
+     "sku": "CJ-CJYD215582308HS",
+     "price": "47.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448320897",
+     "title": "Schwarz erhöht 8 cm / 38",
+     "sku": "CJ-CJYD215582309IR",
+     "price": "48.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448353665",
+     "title": "Schwarz erhöht 8 cm / 39",
+     "sku": "CJ-CJYD215582310JQ",
+     "price": "48.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448386433",
+     "title": "Schwarz erhöht 8 cm / 40",
+     "sku": "CJ-CJYD215582311KP",
+     "price": "49.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448419201",
+     "title": "Schwarz erhöht 8 cm / 41",
+     "sku": "CJ-CJYD215582312LO",
+     "price": "49.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448451969",
+     "title": "Schwarz erhöht 8 cm / 42",
+     "sku": "CJ-CJYD215582313MN",
+     "price": "49.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56222448484737",
+     "title": "Schwarz erhöht 8 cm / 43",
+     "sku": "CJ-CJYD215582314NM",
+     "price": "50.90"
+    }
+   ]
+  }
+ },
+ "fr": {
+  "title": {
+   "key": "title",
+   "value": "Baskets pour hommes avec semelle plateforme de 8 cm",
+   "outdated": true
+  },
+  "body_html": {
+   "key": "body_html",
+   "value": "<p>Cette basket est une chaussure de tous les jours confortable pour vous. Elle a une semelle plateforme de 8 cm de haut et est fabriquée en cuir véritable. La doublure intérieure est en tissu mesh. La semelle est en caoutchouc et fixée par un procédé de viscose. La chaussure est disponible en blanc et a un talon plat.</p><h3>Ce qui le distingue</h3><ul>\n<li>Semelle plateforme de 8 cm</li>\n<li>Tige en cuir véritable</li>\n<li>Doublure intérieure en mesh</li>\n<li>Semelle en caoutchouc avec procédé de viscose</li>\n<li>Avec laçage à l'avant</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Détails du produit</h4>\n<ul>\n<li>\n<strong>Matériau :</strong> Cuir</li>\n<li>\n<strong>Poids :</strong> env. 780 g – 900 g (selon la variante)</li>\n<li>\n<strong>Tailles :</strong> 37,38,39,40,41,42,43</li>\n<li>\n<strong>Hauteur du talon :</strong> plat</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Achetez sans souci :</strong> ✅ Informations vérifiées · 🚚 Livraison 10–20 jours ouvrables · 🔄 30 jours de retour · 🇨🇭 Boutique suisse · 💳 TWINT, Carte &amp; Klarna.</div>",
+   "outdated": true
+  },
+  "product_type": {
+   "key": "product_type",
+   "value": "Chaussures pour hommes",
+   "outdated": false
+  },
+  "meta_title": {
+   "key": "meta_title",
+   "value": "Baskets pour hommes avec semelle plateforme de 8 cm | LuxeStyle CH",
+   "outdated": true
+  },
+  "meta_description": {
+   "key": "meta_description",
+   "value": "Cette basket est une chaussure de tous les jours confortable pour vous. Semelle plateforme de 8 cm.",
+   "outdated": true
+  }
+ }
+}

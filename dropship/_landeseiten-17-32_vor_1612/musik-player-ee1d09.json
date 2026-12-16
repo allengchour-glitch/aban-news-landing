@@ -1,0 +1,57 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15499897012609",
+  "handle": "musik-player-ee1d09",
+  "title": "Musik-Player",
+  "productType": "Gadget",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Der Musik-Player unterstützt Bluetooth 4.2 und bietet ein mattes, nicht rutschendes Design. Er kann bis zu 32 GB an Speicherplatz enthalten und unterstützt Musik, Radio, Aufnahmen, Videos, E-Books und eine integrierte Stoppuhr.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Vielfältige Wiedergabemöglichkeiten</li>\n<li>Unterstützung für MP3-Musikformat und AMV-Videformat</li>\n<li>Automatische Wiederaufnahme bei Unterbrechungen</li>\n<li>Wechselbarkeit zwischen 13 Sprachen</li>\n<li>Einbau einer 250 mAh-Polymer-Lithium-Batterie mit einer Spielzeit von etwa 6-8 Stunden</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Musik-Player | LuxeStyle CH",
+   "description": "Musik-Player – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17945076826497",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58741000634759",
+      "name": "Schwarz"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58741000667527",
+      "name": "Silber"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58741000700295",
+      "name": "Blau"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67870834917767",
+     "title": "Schwarz",
+     "sku": "CJXFZNZN01075-Black-5 keys",
+     "price": "21.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870834950535",
+     "title": "Silber",
+     "sku": "CJXFZNZN01075-Silver-5 keys",
+     "price": "21.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870834983303",
+     "title": "Blau",
+     "sku": "CJXFZNZN01075-Blue-5 keys",
+     "price": "21.90"
+    }
+   ]
+  }
+ },
+ "fr": {}
+}

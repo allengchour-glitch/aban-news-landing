@@ -1,0 +1,57 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15522117452161",
+  "handle": "edle-quarzuhr-aus-edelstahl-eca88d",
+  "title": "Edle Quarzuhr aus Edelstahl",
+  "productType": "Uhren",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Diese modische Quarzuhr ist ein echter Blickfang an jedem Handgelenk. Das robuste Gehäuse aus hochwertiger Legierung und das präzise Multifunktions-Quarzwerk garantieren Zuverlässigkeit und Langlebigkeit. Dank des verstellbaren Edelstahlarmbands mit Dornschliesse bietet die Uhr einen angenehmen Tragekomfort und passt sich flexibel an verschiedene Handgelenke an. Das zeitlose Design mit sechs Zeigern macht sie zum idealen Accessoire für jeden Anlass, sei es im Büro oder in der Freizeit. Die Vakuumbeschichtung sorgt zudem für eine ansprechende Optik und erhöhte Widerstandsfähigkeit.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gehäusebreite: 52 mm</li>\n<li>Gehäusematerial: Legierung</li>\n<li>Gehäusedicke: 11 mm</li>\n<li>Armbandmaterial: Edelstahl</li>\n<li>Armbandbreite: 22 mm</li>\n<li>Vakuumbeschichtung</li>\n<li>Multifunktionales Quarzwerk</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusebreite:</strong> 52 mm</li>\n<li>\n<strong>Armbandbreite:</strong> 22 mm</li>\n<li>\n<strong>Armbandlänge:</strong> 140-230 mm</li>\n<li>\n<strong>Gehäusematerial:</strong> Metall-Legierung</li>\n<li>\n<strong>Armbandmaterial:</strong> Edelstahl</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Gewicht:</strong> ca. 85 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Quarzuhr</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Edle Quarzuhr aus Edelstahl | LuxeStyle CH",
+   "description": "Diese modische Quarzuhr ist ein echter Blickfang an jedem Handgelenk. Gehäusebreite: 52 mm."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17971482427777",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58625418461575",
+      "name": "Goldrot"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58625418494343",
+      "name": "Goldblau"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58625418527111",
+      "name": "Schwarz Muschelschwarz"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67801818562951",
+     "title": "Goldrot",
+     "sku": "CJZBNSSY02865-Between gold red",
+     "price": "34.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801818595719",
+     "title": "Goldblau",
+     "sku": "CJZBNSSY02865-Golden Blue",
+     "price": "34.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801818628487",
+     "title": "Schwarz Muschelschwarz",
+     "sku": "CJZBNSSY02865-Black shell black",
+     "price": "34.90"
+    }
+   ]
+  }
+ },
+ "fr": {}
+}

@@ -5,7 +5,7 @@
 //   node automation/cj_specs_test.mjs          → Quelle ./cj_specs.mjs
 //   SPECS=/pfad/zur/kopie.mjs node automation/cj_specs_test.mjs
 const M = await import(process.env.SPECS ? 'file://' + process.env.SPECS : './cj_specs.mjs');
-const { specZeilen, uhrZeilen, lieferumfang, wasserTiefe, istUhr, normMass, datenblattPaare, produktdetails, extractSpecs, blockZeilen, upgradeErlaubt, zusammenfuehren, blockHtml } = M;
+const { specZeilen, uhrZeilen, lieferumfang, wasserTiefe, istUhr, normMass, datenblattPaare, produktdetails, extractSpecs, blockZeilen, upgradeErlaubt, zusammenfuehren, blockHtml, quarzBatterie } = M;
 let fehler = 0; const ok = (c, m) => { if (!c) { fehler++; console.log('  ✗', m); } else console.log('  ✓', m); };
 const J = r => r.map(x => (x ? x.join(': ') : String(x))).join(' · ');
 const hat = (rows, k) => rows.find(([a]) => a === k)?.[1];
@@ -27,6 +27,13 @@ ok(hat(a, 'Lieferumfang') === '1 × Quarzuhr', 'Packliste «Quartz watch *1» (W
 ok(!a.some(([k]) => k === 'Anzeige' || k === 'Uhrglas'), '«Display type number» (kein Doppelpunkt) und «Mirror. …» (Punkt) ergeben keine Zeile — nichts geraten');
 ok(a.findIndex(([k]) => k === 'Gehäusedurchmesser') < a.findIndex(([k]) => k === 'Gewicht') && a[a.length - 1][0] === 'Lieferumfang', 'Reihenfolge: Durchmesser vor Gewicht, Lieferumfang zuletzt');
 ok(produktdetails(A, 'x').includes('<li><strong>Gehäusedurchmesser:</strong> 53 mm</li>'), 'produktdetails() schreibt die Zeile im Theme-Format <li><strong>K:</strong> V</li>');
+// 16.12.2026 (Landeseiten 17–32): analoge Quarzuhr → «Batterie», nicht «Batterie/Akku» (verspricht sonst ein Ladekabel)
+ok(hat(a, 'Stromversorgung') === 'Batterie', 'analoge Quarzuhr mit BATTERY-Merkmal → «Stromversorgung: Batterie»: ' + hat(a, 'Stromversorgung'));
+const aMech = specZeilen({ ...A, productNameEn: "Men's Simple Dial Watch", description: A.description.replace('Movement type: Quartz', 'Movement type: Automatic').replace('Quartz watch *1', 'Watch *1') }, 'Herrenuhr mit Zifferblatt');
+ok(hat(aMech, 'Uhrwerk') === 'Automatik' && !aMech.some(([k]) => k === 'Stromversorgung'), 'Uhrwerk Automatik → keine Stromzeile: ' + J(aMech));
+const aSmart = specZeilen({ ...A, description: A.description.replace('Display type number', 'Display type: digital') }, 'Quarzuhr');
+ok(hat(aSmart, 'Stromversorgung') !== 'Batterie', 'Anzeige digital → Stromzeile bleibt unverändert: ' + hat(aSmart, 'Stromversorgung'));
+ok(quarzBatterie('Quarzuhr USB rechargeable', 'Quarz') === false && quarzBatterie('Herrenuhr Quarz', 'Quarz') === true && quarzBatterie('Uhr', null) === false, 'quarzBatterie: USB/Akku-Hinweis nein, Quarz ja, unbekanntes Werk nein');
 
 // --- Fixture B: elektronische Uhr (leuchtende-doppel-display-armbanduhr-f2b837, gekürzt)
 const B = { categoryName: 'Consumer Electronics / Smart Electronics / Smart Watches', productNameEn: 'Double display luminous electronic watch', materialNameEn: '["Metal"]', productWeight: '100.00', productProEn: '["BATTERY"]',

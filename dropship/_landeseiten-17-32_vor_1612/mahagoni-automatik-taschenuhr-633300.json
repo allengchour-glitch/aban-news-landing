@@ -1,0 +1,57 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15448904106369",
+  "handle": "mahagoni-automatik-taschenuhr-633300",
+  "title": "Mahagoni Automatik Taschenuhr",
+  "productType": "Uhren",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Diese elegante Taschenuhr im chinesischen Stil ist ein zeitloses Accessoire für jeden Anlass. Sie ist in drei ansprechenden Farbvarianten erhältlich: Kupfer mit weissem Zifferblatt, Kupfer mit schwarzem Zifferblatt und Gold mit Kaffeefarbenem Zifferblatt. Mit einer Gehäusedicke von 12 mm ist sie angenehm zu tragen und passt perfekt in jede Tasche. Das mechanische Uhrwerk mit Automatikaufzug sorgt für präzise Zeitmessung, ohne dass eine Batterie benötigt wird. Ein stilvolles und zuverlässiges Schmuckstück, das Tradition und Moderne vereint.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in Kupfer mit weissem Zifferblatt, Kupfer mit schwarzem Zifferblatt oder Gold mit Kaffeefarbenem Zifferblatt</li>\n<li>Gehäusedicke von 12 mm</li>\n<li>Universell passend</li>\n<li>Mechanisches Uhrwerk mit Automatikaufzug</li>\n<li>Im chinesischen Stil gehalten</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Dicke:</strong> 12 mm</li>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 80 g</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Mahagoni Automatik Taschenuhr | LuxeStyle CH",
+   "description": "Mahagoni Automatik Taschenuhr bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17880426119553",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58642473058695",
+      "name": "Kupfer Weiss Oberfläche"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58642473091463",
+      "name": "Kupfer Schwarz Oberfläche"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58642473124231",
+      "name": "Gold Kaffee Nudeln"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67814885687687",
+     "title": "Kupfer Weiss Oberfläche",
+     "sku": "CJYD278821401AZ",
+     "price": "43.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814885720455",
+     "title": "Kupfer Schwarz Oberfläche",
+     "sku": "CJYD278821402BY",
+     "price": "43.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814885753223",
+     "title": "Gold Kaffee Nudeln",
+     "sku": "CJYD278821403CX",
+     "price": "43.90"
+    }
+   ]
+  }
+ },
+ "fr": {}
+}

@@ -1,0 +1,87 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15452682944897",
+  "handle": "m22-fernbedienung-mit-45-zoll-bildschirm-und-b-608100",
+  "title": "M22 Drohne mit 6K-Kamera, bürstenlosem Motor und Fernbedienung mit 4.5-Zoll-Bildschirm",
+  "productType": "Gadget",
+  "status": "ACTIVE",
+  "descriptionHtml": "<p>Die M22-Fernbedienung mit 45-Zoll-Bildschirm und bürstenlosem UAV ist ein technisches Highlight für Jung und Alt. Sie eignet sich perfekt für Luftaufnahmen und bietet eine Vielzahl von Versionen an 4K und 6K mit oder ohne Bildschirm. Der bürstenlose Motor sorgt für hohe Effizienz und Langlebigkeit.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Verfügbar in 4K- und 6K-Versionen mit Fernbedienung mit oder ohne Bildschirm</li>\n<li>Bürstenmotor für optimale Leistung und Langlebigkeit</li>\n<li>Optische Flow-Hoverfunktion für stabile Flugbewegungen</li>\n<li>Intelligente Hinderniserkennung für sicheren Flug</li>\n<li>HD-Aufnahmen für beeindruckende Luftaufnahmen</li>\n<li>Masse unter 30 cm für einfache Handhabung</li>\n<li>Enthält Fernbedienung, Ladecable, Ersatzrotoren und Zubehör</li>\n<li>Material: Kunststoff, geeignet für Jugendliche und Erwachsene ab 15 Jahren</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 570 g – 610 g (je nach Variante)</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p><!--lx-drohnen-hinweis--><div class=\"lx-drohnen-hinweis\" style=\"margin:18px 0;padding:14px 16px;border:1px solid #ddd;border-radius:8px;font-size:0.95em\">\n<p><strong>Vor dem Kauf: Drohnen in der Schweiz</strong></p>\n<ul>\n<li>\n<strong>Registrierung:</strong> Wer in der Schweiz eine Drohne fliegt, registriert sich als Betreiber beim BAZL (<a href=\"https://www.dlis.bazl.admin.ch/\" rel=\"noopener\" target=\"_blank\">dlis.bazl.admin.ch</a>). Das gilt für Drohnen über 250 g und für Drohnen mit Kamera.</li>\n<li>\n<strong>Versicherung:</strong> Ab 250 g ist eine Haftpflichtversicherung mit mindestens CHF 1 Mio. Deckung Pflicht. Viele private Haftpflichtversicherungen schliessen Drohnen ein. Frag vor dem ersten Flug bei deiner Versicherung nach.</li>\n<li>\n<strong>Alter:</strong> Achte auf die Altersangabe des Modells. Drohnen mit Kamera sind meist nicht für kleine Kinder gedacht.</li>\n<li>\n<strong>Lieferzeit:</strong> 10 bis 20 Werktage. Eine Lieferung bis zu einem bestimmten Datum, auch vor Weihnachten, können wir nicht garantieren.</li>\n</ul>\n</div>",
+  "seo": {
+   "title": "M22-Fernbedienung mit 45-Zoll-Bildschirm und bürstenlosem…",
+   "description": "M22-Fernbedienung mit 45-Zoll-Bildschirm und bürstenlosem UAV bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt…"
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17885091627393",
+    "name": "Ausführung",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/12314164494721",
+      "name": "4K · normale Fernbedienung ohne Bildschirm · 1 Akku"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12314164527489",
+      "name": "4K · normale Fernbedienung ohne Bildschirm · 2 Akkus"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12314164560257",
+      "name": "4K · normale Fernbedienung ohne Bildschirm · 3 Akkus"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12314164593025",
+      "name": "6K · Fernbedienung mit 4.5-Zoll-Bildschirm · 1 Akku"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12314164625793",
+      "name": "6K · Fernbedienung mit 4.5-Zoll-Bildschirm · 2 Akkus"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/12314164658561",
+      "name": "6K · Fernbedienung mit 4.5-Zoll-Bildschirm · 3 Akkus"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/56066199421313",
+     "title": "4K · normale Fernbedienung ohne Bildschirm · 1 Akku",
+     "sku": "CJ-CJYD240105401AZ",
+     "price": "54.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56066199454081",
+     "title": "4K · normale Fernbedienung ohne Bildschirm · 2 Akkus",
+     "sku": "CJ-CJYD240105402BY",
+     "price": "55.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56066199486849",
+     "title": "4K · normale Fernbedienung ohne Bildschirm · 3 Akkus",
+     "sku": "CJ-CJYD240105403CX",
+     "price": "57.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56066199519617",
+     "title": "6K · Fernbedienung mit 4.5-Zoll-Bildschirm · 1 Akku",
+     "sku": "CJ-CJYD240105404DW",
+     "price": "89.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56066199552385",
+     "title": "6K · Fernbedienung mit 4.5-Zoll-Bildschirm · 2 Akkus",
+     "sku": "CJ-CJYD240105405EV",
+     "price": "96.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56066199585153",
+     "title": "6K · Fernbedienung mit 4.5-Zoll-Bildschirm · 3 Akkus",
+     "sku": "CJ-CJYD240105406FU",
+     "price": "104.90"
+    }
+   ]
+  }
+ },
+ "fr": {}
+}

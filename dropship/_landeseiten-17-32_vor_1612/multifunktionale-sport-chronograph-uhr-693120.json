@@ -1,0 +1,47 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/15510920757633",
+  "handle": "multifunktionale-sport-chronograph-uhr-693120",
+  "title": "Multifunktionale Sport-Chronograph Uhr",
+  "productType": "Uhren",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Diese robuste Multifunktionsuhr vereint sportliche Eleganz mit militärischer Präzision. Ausgestattet mit einem Chronographen und Kalender, ist sie der ideale Begleiter für aktive Männer. Das präzise Quarzwerk sorgt für zuverlässige Zeitmessung, während das mineralverstärkte Glas das Zifferblatt optimal schützt. Mit einem Gehäusedurchmesser von 53 mm und einer Dicke von 12.5 mm macht diese Uhr an jedem Handgelenk eine gute Figur. Die Dornschliesse sorgt für sicheren Halt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Quarzuhrwerk mit Chronograph und Kalenderfunktion</li>\n<li>Robustes Gehäuse mit 53 mm Durchmesser</li>\n<li>Mineralverstärktes Glas für hohe Kratzfestigkeit</li>\n<li>Erhältlich mit schwarzem Lederarmband oder Stahlarmband</li>\n<li>Praktische Dornschliesse für sicheren Halt</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 53 mm</li>\n<li>\n<strong>Dicke:</strong> 12.5 mm</li>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Uhrglas:</strong> Mineralglas (gehärtet)</li>\n<li>\n<strong>Gewicht:</strong> ca. 75 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Quarzuhr</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Multifunktionale Sport-Chronograph Uhr | LuxeStyle CH",
+   "description": "Multifunktionale Sport-Chronograph Uhr – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/17958438699393",
+    "name": "Farbe",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58625765540231",
+      "name": "Schwarz"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58625765572999",
+      "name": "Silber"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67802026606983",
+     "title": "Schwarz",
+     "sku": "CJSY121967301AZ",
+     "price": "34.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802026639751",
+     "title": "Silber",
+     "sku": "CJSY121967302BY",
+     "price": "34.90"
+    }
+   ]
+  }
+ },
+ "fr": {}
+}

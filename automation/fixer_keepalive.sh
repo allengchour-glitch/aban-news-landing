@@ -2868,6 +2868,18 @@ fi
       echo "$(date -u +%H:%M) ratgeber-rueckverweis gestartet"
     fi
   fi
+  # UHR-STROMZEILE, einmal täglich (16.12.2026, Landeseiten 17–32): «Stromversorgung: Batterie/Akku» bei analogen
+  # Quarzuhren → «Batterie», bei Automatik/mechanisch → Zeile weg (489 + 4 aktive am 16.12.; Quelle cj_specs.mjs behoben).
+  # Deckel 150 je Tag (je Produkt ~3 Shopify-Aufrufe mit Eimer-Etikette), Sicherung dropship/_uhr_strom_vor_1612.jsonl.
+  US=/tmp/uhr_stromzeile.log
+  if [ -f "$REPO/automation/uhr_stromzeile.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$US" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ]; then
+      touch "$US"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_uhr_stromzeile.lock; flock -n 9 || exit 0; SCHARF=1 exec timeout 14400 python3 automation/uhr_stromzeile.py --schreiben --deckel 150" >> "$US" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) uhr-stromzeile gestartet"
+    fi
+  fi
   # TOTE RABATTCODES, einmal täglich: abgelaufene Aktionscodes überleben in zeitlosen
   # Ratgeber-Texten weiter. Am 20.08.2026 bewarben SECHS veröffentlichte Seiten Codes, die
   # seit Juni tot waren (PAPA25, LAUNCH30, GENTLEMAN30, PARENTBUNDLE) — darunter drei

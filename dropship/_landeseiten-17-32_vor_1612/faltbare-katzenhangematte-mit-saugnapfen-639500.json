@@ -1,0 +1,163 @@
+{
+ "produkt": {
+  "id": "gid://shopify/Product/16610153759111",
+  "handle": "faltbare-katzenhangematte-mit-saugnapfen-639500",
+  "title": "Faltbare Katzenhängematte mit Saugnäpfen",
+  "productType": "Haustierbedarf",
+  "status": "ACTIVE",
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Für eine gemütliche Ruhezone für deine Katze befestigst du diese Hängematte einfach an einem Fenster. Die Liegefläche ist 43 × 30 cm gross. Sie ist aus Stoff gefertigt und für den ganzjährigen Gebrauch geeignet. Die Hängematte ist atmungsaktiv und wärmespeichernd.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Befestigung ohne Bohren</li>\n<li>Einfach faltbar</li>\n<li>Mit starken Saugnäpfen</li>\n<li>Für alle Jahreszeiten</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Stoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 1 kg – 1.1 kg (je nach Variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+  "seo": {
+   "title": "Faltbare Katzenhängematte mit Saugnäpfen | LuxeStyle CH",
+   "description": "Für eine gemütliche Ruhezone für deine Katze befestigst du diese Hängematte einfach an einem Fenster. Einfach faltbar."
+  },
+  "options": [
+   {
+    "id": "gid://shopify/ProductOption/19561476850055",
+    "name": "Grösse",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58800022880647",
+      "name": "S"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58800022913415",
+      "name": "M"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductOption/19649446904199",
+    "name": "Ausführung",
+    "optionValues": [
+     {
+      "id": "gid://shopify/ProductOptionValue/58800022946183",
+      "name": "Hellblau Basis"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58800022978951",
+      "name": "Hellblau Katzenpfote"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58800023011719",
+      "name": "Hellblau Samt"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58800023044487",
+      "name": "Milchgelb Basis"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58800023077255",
+      "name": "Milchgelb Katzenpfote"
+     },
+     {
+      "id": "gid://shopify/ProductOptionValue/58800023110023",
+      "name": "Milchgelb Flausch"
+     }
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67948229788039",
+     "title": "S / Hellblau Basis",
+     "sku": "CJYD321170701AZ",
+     "price": "34.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948229820807",
+     "title": "S / Hellblau Katzenpfote",
+     "sku": "CJYD321170702BY",
+     "price": "35.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948229853575",
+     "title": "S / Hellblau Samt",
+     "sku": "CJYD321170703CX",
+     "price": "35.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948229886343",
+     "title": "S / Milchgelb Basis",
+     "sku": "CJYD321170704DW",
+     "price": "34.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948229919111",
+     "title": "S / Milchgelb Katzenpfote",
+     "sku": "CJYD321170705EV",
+     "price": "35.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948229951879",
+     "title": "S / Milchgelb Flausch",
+     "sku": "CJYD321170706FU",
+     "price": "35.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948229984647",
+     "title": "M / Hellblau Basis",
+     "sku": "CJYD321170707GT",
+     "price": "36.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948230017415",
+     "title": "M / Hellblau Katzenpfote",
+     "sku": "CJYD321170708HS",
+     "price": "37.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948230050183",
+     "title": "M / Hellblau Samt",
+     "sku": "CJYD321170709IR",
+     "price": "36.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948230082951",
+     "title": "M / Milchgelb Basis",
+     "sku": "CJYD321170710JQ",
+     "price": "42.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948230115719",
+     "title": "M / Milchgelb Katzenpfote",
+     "sku": "CJYD321170711KP",
+     "price": "37.90"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948230148487",
+     "title": "M / Milchgelb Flausch",
+     "sku": "CJYD321170712LO",
+     "price": "41.90"
+    }
+   ]
+  }
+ },
+ "fr": {
+  "title": {
+   "key": "title",
+   "value": "Hamac pour chat pliable avec ventouses",
+   "outdated": false
+  },
+  "body_html": {
+   "key": "body_html",
+   "value": "<!-- ls-var-v1 --><p>Pour offrir un espace de repos confortable à votre chat, fixez simplement ce hamac à une fenêtre. La surface de couchage mesure 43 × 30 cm. Il est fabriqué en tissu et convient à une utilisation toute l'année. Le hamac est respirant et retient la chaleur.</p><h3>Caractéristiques principales</h3><ul>\n<li>Fixation sans perçage</li>\n<li>Facilement pliable</li>\n<li>Avec des ventouses puissantes</li>\n<li>Pour toutes les saisons</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Détails du produit</h4>\n<ul>\n<li>\n<strong>Matière:</strong> Tissu</li>\n<li>\n<strong>Poids:</strong> env. 1 kg – 1.1 kg (selon la variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Achats en toute sérénité :</strong> ✅ Informations vérifiées · 🚚 Livraison 10–20 jours ouvrés · 🔄 30 jours de retour · 🇨🇭 Boutique suisse · 💳 TWINT, carte &amp; Klarna.</div>",
+   "outdated": false
+  },
+  "product_type": {
+   "key": "product_type",
+   "value": "Accessoires pour animaux de compagnie",
+   "outdated": false
+  },
+  "meta_title": {
+   "key": "meta_title",
+   "value": "Hamac pour chat pliable avec ventouses | LuxeStyle CH",
+   "outdated": false
+  },
+  "meta_description": {
+   "key": "meta_description",
+   "value": "Pour offrir un coin de repos confortable à votre chat, fixez simplement ce hamac à une fenêtre. Facilement pliable.",
+   "outdated": false
+  }
+ }
+}
