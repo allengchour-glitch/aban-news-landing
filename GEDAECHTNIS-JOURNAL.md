@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 20:05 · 📦 LX1066 bei CJ angelegt (F8 8K, CJPacket Sensitive)
+Betreiber «lege es an»: Punkte reichten noch (62). Von Hand über cj_order_engine-Funktionen (vor_anlage frei → createOrderV2 einmal=True): SD2612162000260652000, Ware $144.50 + CJPacket Sensitive $24.45 = $168.95, bewusst NICHT «CJPacket EQ Sensitive» (M22-Rückläufer). Wartet auf Zahlung durch den Betreiber. Erinnerung 00:15 gelöscht.
+
 ## 2026-12-16 19:56 · ✅ #1066 bezahlt (Lukas, F8 8K, Ersatz für #1061)
 Entwurf #D6 → Bestellung #1066 PAID CHF 65.87 (Rabatttitel auf «Anrechnung #1061 + Gutschein LUKAS10 + Sonderpreis» geändert, LUKAS10 danach deaktiviert). Engine-DRY: legt wegen «Verlust» (bewusst EK-Preis) nicht an und hätte «CJPacket EQ Sensitive» gewählt = die Linie, die die M22 zurückschickte. → Anlage von Hand nach Punkte-Reset (Erinnerung trig_01TWezAzbFYjkDzMK9cfjJcD 17.12. 00:15 UTC) mit CJPacket/YunExpress Sensitive. Lehre: Engine braucht Linien-Sperre für Drohnen (EQ Sensitive) + Freigabe-Schalter für bewusste Nullmarge.
 
