@@ -21641,3 +21641,14 @@ dopamine-buchstaben-halskette-fur-damen-618200	2608060332401618800	16	4.48	ok	la
 kapuzen-pullover-mit-langen-armeln-taschen-625800	2608080059011626500	16	10.09	ok	landeseite
 kapuzen-sweatshirt-mit-leopardenmuster-600500	2608080016441601600	16	12.36	ok	landeseite
 herren-leder-schuhe-635400	2608080416501636100	16	13.43	ok	landeseite
+bequeme-herrenschuhe-633100	2608070955271634200	16	16.09	ok	landeseite
+herren-flip-flops-606100	2608080447001606900	16	12.07	ok	landeseite
+herren-hausschuhe-604400	2606290704481605100	16	11.96	ok	landeseite
+ozean-pendant-choker-604800	2608070852031605500	16	4.89	ok	landeseite
+vergoldetes-paperclip-armband-aus-edelstahl-603900	2608070241361604600	16	4.40	ok	landeseite
+dopamine-buchstaben-halskette-620700	2608060140441621400	16	4.48	ok	landeseite
+weisses-unterkleid-fur-kimono-yukata-610000	2608080003511610700	16	8.35	ok	landeseite
+tailliertes-blumenkleid-mit-puffarmeln-639100	2608071444381639700	16	9.29	ok	landeseite
+katzenkratzer-636100	2604140202061636500	16	20.97	ok	landeseite
+maus-spielzeug-mit-beleuchtung-fur-katzen-621800	2604030832471622200	7	5.92	ok	landeseite
+interaktives-zerrspielzeug-fur-hunde-603500	2603260719561603900	16	6.33	ok	landeseite
