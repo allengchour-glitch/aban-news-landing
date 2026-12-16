@@ -24,35 +24,32 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **DUBLETTE** · 5 gemeinsame Bilder (5 bzw. 5 insgesamt, 100%)
   - 15430491668865 · 2026-06-14 · CHF 34.90 · CJLY293241101AZ · Damen Kleid «Aria» · Cut-out, einfarbig
   - 15509372240257 · 2026-08-22 · CHF 25.90 · CJ-CJLY293241101AZ · Etuikleid mit hohem Bund und Cut-Outs
+- **DUBLETTE** · 6 gemeinsame Bilder (6 bzw. 6 insgesamt, 100%)
+  - 15448836276609 · 2026-07-04 · CHF 22.90 · CJ-2005570463020249089 · Planet Diamond Star Fake Nails
+  - 15449134104961 · 2026-07-05 · CHF 26.90 · CJ-2049382114122821633 · 24er Set «Planet Diamond Star» Press-On Nägel
 - **DUBLETTE** · 4 gemeinsame Bilder (7 bzw. 4 insgesamt, 100%)
-  - 15449070240129 · 2026-07-05 · CHF 31.90 · CJYD275024501AZ · Reisetasche mit Nass- und Trockenfach
+  - 15449070240129 · 2026-07-05 · CHF 32.90 · CJYD275024501AZ · Reisetasche mit Nass- und Trockenfach
   - 15453776052609 · 2026-07-11 · CHF 32.90 · CJ-CJYD275024501AZ · Fitness-Tasche für unterwegs
 - **DUBLETTE** · 5 gemeinsame Bilder (7 bzw. 5 insgesamt, 100%)
   - 15449070731649 · 2026-07-05 · CHF 27.90 · CJYD273051601AZ · Magnetisches Schnellverschluss Holster für Herren
-  - 15453776576897 · 2026-07-11 · CHF 24.90 · CJ-CJYD273051601AZ · Männer-Tasche mit Schnellverschluss
+  - 15453776576897 · 2026-07-11 · CHF 27.90 · CJ-CJYD273051601AZ · Männer-Tasche mit Schnellverschluss
 - **DUBLETTE** · 4 gemeinsame Bilder (4 bzw. 4 insgesamt, 100%)
   - 15449469485441 · 2026-07-06 · CHF 49.90 · CJ-1388690499426193408 · Game Joystick mit Rocker
   - 15496385331585 · 2026-08-13 · CHF 49.90 · CJ-1388685376935301120 · 7-in-1 Arcade Stick für diverse Konsolen
-- **DUBLETTE** · 5 gemeinsame Bilder (5 bzw. 5 insgesamt, 100%)
-  - 15463671005569 · 2026-07-20 · CHF 24.90 · CJ-CJMB108818901AZ · Ultraschall-Hautschaufel Reinigungsgerät
-  - 15523907633537 · 2026-09-03 · CHF 30.90 · CJMB108818901AZ · Ultraschall-Hautschaufel für die Gesichtsreinigung
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (2 bzw. 2 insgesamt, 100%)
   - 15470022099329 · 2026-07-23 · CHF 28.90 · fortura-33034 · Fahne Schweiz
   - 15470036091265 · 2026-07-23 · CHF 23.90 · fortura-21137 · Flagge Schweiz 90x90 cm
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 4 insgesamt, 100%)
   - 15479484416385 · 2026-07-31 · CHF 17.90 · CJYD237348901AZ · Handbemalte Press-on-Nägel mit 3D-Blumen
   - 15500410814849 · 2026-08-15 · CHF 17.90 · CJYD231723501AZ · Rose-Design-Nagel
-- **DUBLETTE** · 3 gemeinsame Bilder (3 bzw. 3 insgesamt, 100%)
-  - 15480488493441 · 2026-07-31 · CHF 15.90 · CJ-CJYD203748401AZ · Press-on-Nägel mit Kamelien und Farbverlauf
-  - 15497429713281 · 2026-08-14 · CHF 15.90 · CJYD237118101AZ · Grüne Full Diamond Camellia Gradient Chain Nägel
 - **DUBLETTE** · 10 gemeinsame Bilder (11 bzw. 10 insgesamt, 100%)
   - 15480631067009 · 2026-07-31 · CHF 30.90 · CJ-CJYD297856901AZ · Modische Mules mit Blockabsatz
-  - 15481775718785 · 2026-08-01 · CHF 28.90 · CJ-CJYD298004001AZ · Chunky-Heel Sandalette mit Farbblock
+  - 15481775718785 · 2026-08-01 · CHF 30.90 · CJ-CJYD298004001AZ · Chunky-Heel Sandalette mit Farbblock
 - **DUBLETTE** · 6 gemeinsame Bilder (6 bzw. 6 insgesamt, 100%)
   - 15496120205697 · 2026-08-12 · CHF 23.90 · CJ-CJYD285034901AZ · Damen Peep-Toe Sandalen mit Lochmuster
   - 15496120238465 · 2026-08-12 · CHF 21.90 · CJ-CJYD285032801AZ · Hohe Sandalen mit Ausschnitt
 - **DUBLETTE** · 5 gemeinsame Bilder (5 bzw. 6 insgesamt, 100%)
-  - 15496382120321 · 2026-08-13 · CHF 20.90 · CJJJJFKD00990-PE20045E-50X30 · Marokkanisches Kissen für Sofa und Wohnbereich
+  - 15496382120321 · 2026-08-13 · CHF 21.90 · CJJJJFKD00990-PE20045E-50X30 · Marokkanisches Kissen für Sofa und Wohnbereich
   - 15497422242177 · 2026-08-14 · CHF 20.90 · CJJJJFKD00608-Square A-45x45cm · Gepolsterter Kissenbezug aus Baumwollleinen
 - **DUBLETTE** · 6 gemeinsame Bilder (6 bzw. 6 insgesamt, 100%)
   - 15499947901313 · 2026-08-15 · CHF 30.90 · CJ-CJTZ296545001AZ · Sportliche Minirock
@@ -64,7 +61,7 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15500897616257 · 2026-08-16 · CHF 15.90 · CJGX125854701AZ · Marine-Halsband
   - 15500900532609 · 2026-08-16 · CHF 15.90 · CJGX118510201AZ · Marine Hundehalsband
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 4 insgesamt, 100%)
-  - 15500905349505 · 2026-08-16 · CHF 20.90 · CJ-CJWJXDNY00391-Pink-26 · Gefütterte Prinzessinnen-Winterschuhe für Kinder
+  - 15500905349505 · 2026-08-16 · CHF 24.90 · CJ-CJWJXDNY00391-Pink-26 · Gefütterte Prinzessinnen-Winterschuhe für Kinder
   - 15512291213697 · 2026-08-25 · CHF 26.90 · CJ-CJWJXDNY00750-Black-29 · Mädchen Plüsch-Winterstiefel
 - **DUBLETTE** · 9 gemeinsame Bilder (9 bzw. 9 insgesamt, 100%)
   - 15500959318401 · 2026-08-16 · CHF 21.90 · CJ-CJDS276571901AZ · Langes Poloshirt
@@ -79,7 +76,7 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15502066155905 · 2026-08-17 · CHF 20.90 · CJ-CJDS274241401AZ · Herren Hemd mit Vier-Wege-Stretch und Polka-Dots
   - 15509388132737 · 2026-08-22 · CHF 26.90 · CJ-CJDS245989601AZ · Gepunktetes Hemd im Colour-Blocking-Design
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 4 insgesamt, 100%)
-  - 15504111698305 · 2026-08-19 · CHF 22.90 · CJ-1390857177736024064 · Wasserhahn-Schutz für Babys
+  - 15504111698305 · 2026-08-19 · CHF 23.90 · CJ-1390857177736024064 · Wasserhahn-Schutz für Babys
   - 15523993387393 · 2026-09-03 · CHF 29.90 · CJ-1390856350652829696 · Eckenschutz für Wasserhahn
 - **DUBLETTE** · 4 gemeinsame Bilder (4 bzw. 4 insgesamt, 100%)
   - 15506327568769 · 2026-08-20 · CHF 18.90 · CJGY151783501AZ · Halsband mit Schleife und Metallschnalle
@@ -111,6 +108,9 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **DUBLETTE** · 5 gemeinsame Bilder (5 bzw. 5 insgesamt, 100%)
   - 16649283731847 · 2026-10-17 · CHF 27.90 · CJNS112467601AZ · Rucksack Männer Alltagskunststoff
   - 16649283961223 · 2026-10-17 · CHF 41.90 · CJNS112466701AZ · Grosser Rucksack für Studenten
+- **DUBLETTE** · 7 gemeinsame Bilder (13 bzw. 7 insgesamt, 100%)
+  - 16791915823495 · 2026-12-11 · CHF 30.90 · CJ-CJDS240383601AZ · Langes Leinenhemd mit UV-Schutz
+  - 16806497780103 · 2026-12-16 · CHF 28.90 · CJ-CJDS243815801AZ · Leinenhemd für Herren mit langem Arm
 - **DUBLETTE** · 14 gemeinsame Bilder (15 bzw. 15 insgesamt, 93%)
   - 15422823465345 · 2026-06-08 · CHF 22.90 · 9365183_1320 · Keramik-Tasse – Selbst gestalten
   - 15427282633089 · 2026-06-11 · CHF 22.90 · 9000001_1320 · Tasse bedrucken & selbst gestalten · dein Foto
@@ -130,9 +130,6 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15503955919233 · 2026-08-19 · CHF 60.90 · CJXFZNKC00243-black · DODO DEER Holz-Kalenderuhr
   - 15525501108609 · 2026-09-05 · CHF 37.90 · CJZBNSSY02014-Black · Ebenholz-Holzuhr mit Kalenderfunktion
 - **DUBLETTE** · 5 gemeinsame Bilder (6 bzw. 6 insgesamt, 83%)
-  - 15448836276609 · 2026-07-04 · CHF 22.90 · CJ-2005570463020249089 · Planet Diamond Star Fake Nails
-  - 15449134104961 · 2026-07-05 · CHF 26.90 · CJ-2049382114122821633 · 24er Set «Planet Diamond Star» Press-On Nägel
-- **DUBLETTE** · 5 gemeinsame Bilder (6 bzw. 6 insgesamt, 83%)
   - 15516162916737 · 2026-08-26 · CHF 49.90 · CJ-2503131329481608600 · Business Rucksack Gross – Oxford Stoff
   - 15516163539329 · 2026-08-26 · CHF 52.90 · CJ-2503130419071620100 · Multifunktionaler Business Rucksack für Herren
 - **DUBLETTE** · 5 gemeinsame Bilder (9 bzw. 6 insgesamt, 83%)
@@ -145,14 +142,14 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15449070109057 · 2026-07-05 · CHF 41.90 · CJYD275526901AZ · Handgewobene Schultertasche im lässigen Design
   - 15453775724929 · 2026-07-11 · CHF 41.90 · CJ-CJYD275526901AZ · Elegante Umhängetasche
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
-  - 15497709519233 · 2026-08-14 · CHF 20.90 · CJ-1396774748372996096 · Digitales Malset: Sternzeichen-Landschaft
+  - 15497709519233 · 2026-08-14 · CHF 21.90 · CJ-1396774748372996096 · Digitales Malset: Sternzeichen-Landschaft
   - 16606735270279 · 2026-10-04 · CHF 24.90 · CJ-808F5B99-84B8-4F42-BC33-3C63639F3B79 · Malen nach Zahlen Landschaftsbild ohne Rahmen
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15500982878593 · 2026-08-16 · CHF 17.90 · CJ-AAFBDBCD-2813-4DE9-A0C8-505C7D73B4CC · Laufendes Pferd Diamond Painting
   - 15502045577601 · 2026-08-17 · CHF 25.90 · CJJJYSZS00909-40X50 No Frame · Malen nach Zahlen: Kater
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 7 insgesamt, 80%)
   - 15500982878593 · 2026-08-16 · CHF 17.90 · CJ-AAFBDBCD-2813-4DE9-A0C8-505C7D73B4CC · Laufendes Pferd Diamond Painting
-  - 15502047445377 · 2026-08-17 · CHF 17.90 · CJJJYSZS00899-40x50 without inner frame · Malen nach Zahlen: Landschaft 4
+  - 15502047445377 · 2026-08-17 · CHF 22.90 · CJJJYSZS00899-40x50 without inner frame · Malen nach Zahlen: Landschaft 4
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15500982878593 · 2026-08-16 · CHF 17.90 · CJ-AAFBDBCD-2813-4DE9-A0C8-505C7D73B4CC · Laufendes Pferd Diamond Painting
   - 15502605681025 · 2026-08-17 · CHF 16.90 · CJ-09C57A13-02D9-4A7E-A146-4E1F6EC4CE86 · DIY Digital Malset "Pferd" (rahmenlos)
@@ -161,19 +158,25 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15501882458497 · 2026-08-17 · CHF 25.90 · CJJJYSZS00911-40X50 No Frame · Wasserboot
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 7 insgesamt, 80%)
   - 15502045577601 · 2026-08-17 · CHF 25.90 · CJJJYSZS00909-40X50 No Frame · Malen nach Zahlen: Kater
-  - 15502047445377 · 2026-08-17 · CHF 17.90 · CJJJYSZS00899-40x50 without inner frame · Malen nach Zahlen: Landschaft 4
+  - 15502047445377 · 2026-08-17 · CHF 22.90 · CJJJYSZS00899-40x50 without inner frame · Malen nach Zahlen: Landschaft 4
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15502045577601 · 2026-08-17 · CHF 25.90 · CJJJYSZS00909-40X50 No Frame · Malen nach Zahlen: Kater
   - 15502605681025 · 2026-08-17 · CHF 16.90 · CJ-09C57A13-02D9-4A7E-A146-4E1F6EC4CE86 · DIY Digital Malset "Pferd" (rahmenlos)
 - **DUBLETTE** · 4 gemeinsame Bilder (7 bzw. 5 insgesamt, 80%)
-  - 15502047445377 · 2026-08-17 · CHF 17.90 · CJJJYSZS00899-40x50 without inner frame · Malen nach Zahlen: Landschaft 4
+  - 15502047445377 · 2026-08-17 · CHF 22.90 · CJJJYSZS00899-40x50 without inner frame · Malen nach Zahlen: Landschaft 4
   - 15502605681025 · 2026-08-17 · CHF 16.90 · CJ-09C57A13-02D9-4A7E-A146-4E1F6EC4CE86 · DIY Digital Malset "Pferd" (rahmenlos)
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15454058152321 · 2026-07-12 · CHF 20.90 · CJ-1397507123809751040 · Weisser Weihnachten mit Engel - Malen nach Zahlen
   - 15454058250625 · 2026-07-12 · CHF 20.90 · CJ-1397505371513425920 · Water Lambo DIY-Zahlen-Mal-Set
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15463671005569 · 2026-07-20 · CHF 24.90 · CJ-CJMB108818901AZ · Ultraschall-Hautschaufel Reinigungsgerät
+  - 15523907633537 · 2026-09-03 · CHF 30.90 · CJMB108818901AZ · Ultraschall-Hautschaufel für die Gesichtsreinigung
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15490725347713 · 2026-08-07 · CHF 19.90 · CJSZ124111401AZ · Malen nach Zahlen – drei Kreuze
+  - 15501383696769 · 2026-08-16 · CHF 22.90 · CJSZ124110901AZ · Malen nach Zahlen – Vintage-Paar
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 6 insgesamt, 80%)
   - 15495120486785 · 2026-08-12 · CHF 26.90 · CJZS127283201AZ · DIY Diamond Painting Set – Quadratische Steine
-  - 15495120585089 · 2026-08-12 · CHF 22.90 · CJ-1433316211676024832 · DIY Diamond Painting: Vier Bilder in Serie
+  - 15495120585089 · 2026-08-12 · CHF 24.90 · CJ-1433316211676024832 · DIY Diamond Painting: Vier Bilder in Serie
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 6 insgesamt, 80%)
   - 15496403157377 · 2026-08-13 · CHF 23.90 · CJZS121298401AZ · Malen nach Zahlen – Stadt am Wasser
   - 15506881511809 · 2026-08-20 · CHF 22.90 · CJZS114589701AZ · Malen nach Zahlen – Tiere, Blumen & Landschaft
@@ -196,41 +199,134 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15497431843201 · 2026-08-14 · CHF 23.90 · CJZS115677801AZ · Baby Eule – Malen nach Zahlen
   - 15497432105345 · 2026-08-14 · CHF 20.90 · CJZS115671601AZ · DIY Malen nach Zahlen "Herbstliches Weisswedelhirsch"
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
-  - 15500899582337 · 2026-08-16 · CHF 18.90 · CJ-1420328904811483136 · Sichtbares Hundehalsband
+  - 15500899582337 · 2026-08-16 · CHF 19.90 · CJ-1420328904811483136 · Sichtbares Hundehalsband
   - 15500936053121 · 2026-08-16 · CHF 17.90 · CJ-1395675522746421248 · Leuchthalsband für Hunde, wiederaufladbar
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
-  - 15501060997505 · 2026-08-16 · CHF 27.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
-  - 15508421968257 · 2026-08-21 · CHF 25.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+  - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
-  - 15508422066561 · 2026-08-21 · CHF 25.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
+  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
-  - 15501061128577 · 2026-08-16 · CHF 27.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
-  - 15508421837185 · 2026-08-21 · CHF 25.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+  - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
+  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
+  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
+  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
   - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
+  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
+  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
 - **DUBLETTE** · 4 gemeinsame Bilder (6 bzw. 5 insgesamt, 80%)
   - 15501095829889 · 2026-08-16 · CHF 24.90 · CJJJYSZS01260-40x50cm-No frame · Bilderbuchbaum
   - 15506283921793 · 2026-08-20 · CHF 19.90 · CJSD114434001AZ · Yellow Mountain – Malen nach Zahlen
 - **DUBLETTE** · 4 gemeinsame Bilder (6 bzw. 5 insgesamt, 80%)
-  - 15501882261889 · 2026-08-17 · CHF 27.90 · CJJJYSZS00982-Frame-40x50 · Malen nach Zahlen - Boote
+  - 15501882261889 · 2026-08-17 · CHF 28.90 · CJJJYSZS00982-Frame-40x50 · Malen nach Zahlen - Boote
   - 15502046527873 · 2026-08-17 · CHF 28.90 · CJJJYSZS00907-With Frame · Malen nach Zahlen – Papagei
 - **DUBLETTE** · 4 gemeinsame Bilder (6 bzw. 5 insgesamt, 80%)
-  - 15501882261889 · 2026-08-17 · CHF 27.90 · CJJJYSZS00982-Frame-40x50 · Malen nach Zahlen - Boote
+  - 15501882261889 · 2026-08-17 · CHF 28.90 · CJJJYSZS00982-Frame-40x50 · Malen nach Zahlen - Boote
   - 15502476738945 · 2026-08-17 · CHF 17.90 · CJ-6B158176-99BC-4462-B242-8F086D46D56B · Malen nach Zahlen – DIY-Set mit Acrylfarben
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 6 insgesamt, 80%)
   - 15502046527873 · 2026-08-17 · CHF 28.90 · CJJJYSZS00907-With Frame · Malen nach Zahlen – Papagei
-  - 15502048428417 · 2026-08-17 · CHF 27.90 · CJJJYSZS00879-With Frame · Malen nach Zahlen – Winterlandschaft
+  - 15502048428417 · 2026-08-17 · CHF 28.90 · CJJJYSZS00879-With Frame · Malen nach Zahlen – Winterlandschaft
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15502046527873 · 2026-08-17 · CHF 28.90 · CJJJYSZS00907-With Frame · Malen nach Zahlen – Papagei
   - 15502476738945 · 2026-08-17 · CHF 17.90 · CJ-6B158176-99BC-4462-B242-8F086D46D56B · Malen nach Zahlen – DIY-Set mit Acrylfarben
 - **DUBLETTE** · 4 gemeinsame Bilder (6 bzw. 5 insgesamt, 80%)
-  - 15502048428417 · 2026-08-17 · CHF 27.90 · CJJJYSZS00879-With Frame · Malen nach Zahlen – Winterlandschaft
+  - 15502048428417 · 2026-08-17 · CHF 28.90 · CJJJYSZS00879-With Frame · Malen nach Zahlen – Winterlandschaft
   - 15502476738945 · 2026-08-17 · CHF 17.90 · CJ-6B158176-99BC-4462-B242-8F086D46D56B · Malen nach Zahlen – DIY-Set mit Acrylfarben
-- **DUBLETTE** · 4 gemeinsame Bilder (9 bzw. 5 insgesamt, 80%)
-  - 15501865550209 · 2026-08-17 · CHF 33.90 · CJ-1402453587325489152 · Elektrische Pinselreiniger
-  - 15501865681281 · 2026-08-17 · CHF 24.90 · CJ-1400740131811495936 · Reinigungstank für Make-up-Bürsten
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15510926786945 · 2026-08-24 · CHF 46.90 · CJJM124624401AZ · Smartes EMS-Muskelstimulationsgerät für Zuhause
   - 16612712284551 · 2026-10-09 · CHF 52.90 · CJJM106695001AZ · Bauch-Trainingsgürtel mit Silikonbändern
@@ -241,17 +337,17 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15453776052609 · 2026-07-11 · CHF 32.90 · CJ-CJYD275024501AZ · Fitness-Tasche für unterwegs
   - 16604211380615 · 2026-10-02 · CHF 32.90 · CJYD321649801AZ · Tragebeutel mit Nass/Trocken-Trennung, wasserdicht
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 4 insgesamt, 75%)
-  - 15450113212801 · 2026-07-06 · CHF 22.90 · CJ-1603367644080648192 · Leinwandbild «Weg der Wahrheit und des Lebens»
-  - 15450113769857 · 2026-07-06 · CHF 22.90 · CJ-1600338643208646656 · Leinwandbild "Künstlerische Individualität"
+  - 15450113212801 · 2026-07-06 · CHF 25.90 · CJ-1603367644080648192 · Leinwandbild «Weg der Wahrheit und des Lebens»
+  - 15450113769857 · 2026-07-06 · CHF 26.90 · CJ-1600338643208646656 · Leinwandbild "Künstlerische Individualität"
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 4 insgesamt, 75%)
-  - 15450113212801 · 2026-07-06 · CHF 22.90 · CJ-1603367644080648192 · Leinwandbild «Weg der Wahrheit und des Lebens»
+  - 15450113212801 · 2026-07-06 · CHF 25.90 · CJ-1603367644080648192 · Leinwandbild «Weg der Wahrheit und des Lebens»
   - 15450114032001 · 2026-07-06 · CHF 21.90 · CJ-1600337364898033664 · Marseille Panorama Leinwandbild
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
-  - 15450113769857 · 2026-07-06 · CHF 22.90 · CJ-1600338643208646656 · Leinwandbild "Künstlerische Individualität"
+  - 15450113769857 · 2026-07-06 · CHF 26.90 · CJ-1600338643208646656 · Leinwandbild "Künstlerische Individualität"
   - 15450114032001 · 2026-07-06 · CHF 21.90 · CJ-1600337364898033664 · Marseille Panorama Leinwandbild
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
-  - 15495141753217 · 2026-08-12 · CHF 17.90 · CJ-67C2C780-8203-4FA8-92CB-48D471E33746 · Kreuzstich-Set "Handgemachtes Geschenk"
-  - 15501883277697 · 2026-08-17 · CHF 19.90 · CJ-E2764BD5-ABD0-4859-B1C5-92A5CD594738 · Neues Kreuzstichen Material für das Wohnzimmer
+  - 15495141753217 · 2026-08-12 · CHF 18.90 · CJ-67C2C780-8203-4FA8-92CB-48D471E33746 · Kreuzstich-Set "Handgemachtes Geschenk"
+  - 15501883277697 · 2026-08-17 · CHF 20.90 · CJ-E2764BD5-ABD0-4859-B1C5-92A5CD594738 · Neues Kreuzstichen Material für das Wohnzimmer
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
   - 15496251113857 · 2026-08-12 · CHF 19.90 · CJZS123374301AZ · DIY Malen nach Zahlen Set «Lost My Heart»
   - 15496251212161 · 2026-08-12 · CHF 19.90 · CJZS123373701AZ · Malen nach Zahlen: Kleiner klarer Bach
@@ -261,32 +357,65 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
   - 15496510636417 · 2026-08-13 · CHF 19.90 · CJZS117839101AZ · DIY Malset 'Schneemannfamilie'
   - 15496580694401 · 2026-08-13 · CHF 19.90 · CJZS117826701AZ · Malset "Gefallener Blumenkorb" nach Zahlen
+- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
+  - 15496510636417 · 2026-08-13 · CHF 19.90 · CJZS117839101AZ · DIY Malset 'Schneemannfamilie'
+  - 15496580891009 · 2026-08-13 · CHF 19.90 · CJZS117826201AZ · Farsight – Digitales Malset
+- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
+  - 15496580694401 · 2026-08-13 · CHF 19.90 · CJZS117826701AZ · Malset "Gefallener Blumenkorb" nach Zahlen
+  - 15496580891009 · 2026-08-13 · CHF 19.90 · CJZS117826201AZ · Farsight – Digitales Malset
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 4 insgesamt, 75%)
-  - 15501879083393 · 2026-08-17 · CHF 16.90 · CJ-B9ABBA56-0A84-4A6E-AB92-543032A9D054 · Wohnzimmer-Quadrat-Stickerei
+  - 15501879083393 · 2026-08-17 · CHF 17.90 · CJ-B9ABBA56-0A84-4A6E-AB92-543032A9D054 · Wohnzimmer-Quadrat-Stickerei
   - 15501883081089 · 2026-08-17 · CHF 20.90 · CJ-13DC3749-61CB-4CE7-801C-665C0B4C07DF · Kreuzstich-Set für den Wohnbereich
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
   - 15502063272321 · 2026-08-17 · CHF 36.90 · CJ-7D775B77-4899-44DB-9F61-3B062EA4950B · XXXL Diamond Painting «Wölfe»
-  - 15502064353665 · 2026-08-17 · CHF 19.90 · CJ-A547373D-4C37-4017-8419-715C093A569D · XXL Diamond Painting – Die Pfauen
+  - 15502064353665 · 2026-08-17 · CHF 23.90 · CJ-A547373D-4C37-4017-8419-715C093A569D · XXL Diamond Painting – Die Pfauen
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
   - 15502063272321 · 2026-08-17 · CHF 36.90 · CJ-7D775B77-4899-44DB-9F61-3B062EA4950B · XXXL Diamond Painting «Wölfe»
   - 15502064812417 · 2026-08-17 · CHF 36.90 · CJ-C4E4F372-E253-4600-AAF7-6484B1A56D65 · XXXL Diamond Painting «Buddha»
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 4 insgesamt, 75%)
-  - 15502064353665 · 2026-08-17 · CHF 19.90 · CJ-A547373D-4C37-4017-8419-715C093A569D · XXL Diamond Painting – Die Pfauen
+  - 15502064353665 · 2026-08-17 · CHF 23.90 · CJ-A547373D-4C37-4017-8419-715C093A569D · XXL Diamond Painting – Die Pfauen
   - 15502064812417 · 2026-08-17 · CHF 36.90 · CJ-C4E4F372-E253-4600-AAF7-6484B1A56D65 · XXXL Diamond Painting «Buddha»
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 4 insgesamt, 75%)
   - 15510928261505 · 2026-08-24 · CHF 39.90 · CJY 104734501AZ · Leckmatte für Hunde & Katzen
   - 15524858331521 · 2026-09-04 · CHF 39.90 · CJJJCWGY03963-Green · Doppelseitige Schleckmatte für Hunde und Katzen
 - **Bildfamilie — von Hand ansehen** · 9 gemeinsame Bilder (13 bzw. 13 insgesamt, 69%)
-  - 15502064943489 · 2026-08-17 · CHF 19.90 · CJ-CJDS186315101AZ · Bügelfreies Stretch-Hemd für Herren
+  - 15502064943489 · 2026-08-17 · CHF 20.90 · CJ-CJDS186315101AZ · Bügelfreies Stretch-Hemd für Herren
   - 15504198631809 · 2026-08-19 · CHF 19.90 · CJ-CJDS261997601AZ · Elastisches Herrenhemd – bügelfrei & knitterarm
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (8 bzw. 3 insgesamt, 67%)
   - 15448647958913 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447410001 · Vier Jahreszeiten Yoga-Hose mit Print
+  - 15448648089985 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447640001 · Vier Jahreszeiten Yoga-Pants mit Print
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (8 bzw. 3 insgesamt, 67%)
+  - 15448647958913 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447410001 · Vier Jahreszeiten Yoga-Hose mit Print
+  - 15448648352129 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447480001 · Vier Jahreszeiten Yoga-Pants mit Print · Modell 5
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (8 bzw. 3 insgesamt, 67%)
+  - 15448647958913 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447410001 · Vier Jahreszeiten Yoga-Hose mit Print
   - 15448648450433 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447500001 · Vier Jahreszeiten Yoga-Hose mit Print · Modell 3
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 6 insgesamt, 67%)
+  - 15448648089985 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447640001 · Vier Jahreszeiten Yoga-Pants mit Print
+  - 15448648155521 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447370001 · Vier Jahreszeiten Yoga-Pants mit Print · Modell 3
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 3 insgesamt, 67%)
+  - 15448648089985 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447640001 · Vier Jahreszeiten Yoga-Pants mit Print
+  - 15448648352129 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447480001 · Vier Jahreszeiten Yoga-Pants mit Print · Modell 5
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 3 insgesamt, 67%)
+  - 15448648089985 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447640001 · Vier Jahreszeiten Yoga-Pants mit Print
+  - 15448648450433 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447500001 · Vier Jahreszeiten Yoga-Hose mit Print · Modell 3
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 7 insgesamt, 67%)
+  - 15448648089985 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447640001 · Vier Jahreszeiten Yoga-Pants mit Print
+  - 15448648712577 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447600001 · Vier Jahreszeiten Yoga-Hose mit Print · Modell 5
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (6 bzw. 3 insgesamt, 67%)
   - 15448648155521 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447370001 · Vier Jahreszeiten Yoga-Pants mit Print · Modell 3
   - 15448648352129 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447480001 · Vier Jahreszeiten Yoga-Pants mit Print · Modell 5
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (6 bzw. 3 insgesamt, 67%)
+  - 15448648155521 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447370001 · Vier Jahreszeiten Yoga-Pants mit Print · Modell 3
+  - 15448648450433 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447500001 · Vier Jahreszeiten Yoga-Hose mit Print · Modell 3
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 3 insgesamt, 67%)
+  - 15448648352129 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447480001 · Vier Jahreszeiten Yoga-Pants mit Print · Modell 5
+  - 15448648450433 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447500001 · Vier Jahreszeiten Yoga-Hose mit Print · Modell 3
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 7 insgesamt, 67%)
   - 15448648352129 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447480001 · Vier Jahreszeiten Yoga-Pants mit Print · Modell 5
+  - 15448648712577 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447600001 · Vier Jahreszeiten Yoga-Hose mit Print · Modell 5
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 7 insgesamt, 67%)
+  - 15448648450433 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447500001 · Vier Jahreszeiten Yoga-Hose mit Print · Modell 3
   - 15448648712577 · 2026-07-04 · CHF 21.90 · CJ-CJJS29447600001 · Vier Jahreszeiten Yoga-Hose mit Print · Modell 5
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (6 bzw. 6 insgesamt, 67%)
   - 15449468699009 · 2026-07-06 · CHF 69.90 · CJ-2052592808441843714 · Doppel-Schüssel für Hund und Katze
@@ -296,16 +425,16 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15500926157185 · 2026-08-16 · CHF 39.90 · CJJJYSZS01719-Grey-40x50cm Frame · Malen nach Zahlen – Katze
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (6 bzw. 6 insgesamt, 67%)
   - 15496405123457 · 2026-08-13 · CHF 20.90 · CJZS121293901AZ · DIY Digital Painting: Moderne Landschaft
-  - 15500926255489 · 2026-08-16 · CHF 18.90 · CJJJYSZS01718-Yellow-40x50cm no frame · Malen nach Zahlen Landschaft mit Rahmen
+  - 15500926255489 · 2026-08-16 · CHF 19.90 · CJJJYSZS01718-Yellow-40x50cm no frame · Malen nach Zahlen Landschaft mit Rahmen
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (6 bzw. 6 insgesamt, 67%)
   - 15500926157185 · 2026-08-16 · CHF 39.90 · CJJJYSZS01719-Grey-40x50cm Frame · Malen nach Zahlen – Katze
-  - 15500926255489 · 2026-08-16 · CHF 18.90 · CJJJYSZS01718-Yellow-40x50cm no frame · Malen nach Zahlen Landschaft mit Rahmen
+  - 15500926255489 · 2026-08-16 · CHF 19.90 · CJJJYSZS01718-Yellow-40x50cm no frame · Malen nach Zahlen Landschaft mit Rahmen
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (6 bzw. 6 insgesamt, 67%)
   - 15499781702017 · 2026-08-15 · CHF 25.90 · CJMR225657001AZ · Schwarzes Kopfstützenkissen
   - 15502587625857 · 2026-08-17 · CHF 26.90 · CJZT179618701AZ · Black Eight Billiards Plüschkissen
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (6 bzw. 6 insgesamt, 67%)
-  - 15501882261889 · 2026-08-17 · CHF 27.90 · CJJJYSZS00982-Frame-40x50 · Malen nach Zahlen - Boote
-  - 15502048428417 · 2026-08-17 · CHF 27.90 · CJJJYSZS00879-With Frame · Malen nach Zahlen – Winterlandschaft
+  - 15501882261889 · 2026-08-17 · CHF 28.90 · CJJJYSZS00982-Frame-40x50 · Malen nach Zahlen - Boote
+  - 15502048428417 · 2026-08-17 · CHF 28.90 · CJJJYSZS00879-With Frame · Malen nach Zahlen – Winterlandschaft
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (8 bzw. 6 insgesamt, 67%)
   - 15506535154049 · 2026-08-20 · CHF 22.90 · CJ-CJNY143792001AZ · Mädchen Prinzessinnen Pailletten Tanzschuhe
   - 15524879597953 · 2026-09-04 · CHF 26.90 · CJ-CJNY143793001AZ · Mädchen Prinzessin Pailletten Tanzschuhe
@@ -314,7 +443,7 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15520398967169 · 2026-08-30 · CHF 46.90 · CJSY114460901AZ · Holzarmbanduhr mit Quarzwerk
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (8 bzw. 6 insgesamt, 67%)
   - 16766344528263 · 2026-12-06 · CHF 22.90 · CJXFLPJY00805-Black · Gaming-Maus mit Lüfter · 6 Tasten · 1,5 m Kabel
-  - 16769694302599 · 2026-12-08 · CHF 16.90 · CJCC119696601AZ · Gaming-Maus mit Kabel und Lüfter
+  - 16769694302599 · 2026-12-08 · CHF 20.90 · CJCC119696601AZ · Gaming-Maus mit Kabel und Lüfter
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (9 bzw. 5 insgesamt, 60%)
   - 15454003462529 · 2026-07-12 · CHF 25.90 · CJHB162449402BY · Malen nach Zahlen – Bergsee
   - 15506284609921 · 2026-08-20 · CHF 16.90 · CJ-1397380197384327168 · DIY Leinwandbild: Rote Rose als Digital Painting
@@ -333,9 +462,6 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
   - 15506284609921 · 2026-08-20 · CHF 16.90 · CJ-1397380197384327168 · DIY Leinwandbild: Rote Rose als Digital Painting
   - 16606820565383 · 2026-10-04 · CHF 24.90 · CJJZGJSD02065-No inner frame · Malen nach Zahlen Landschaft 40×50 cm
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15490725347713 · 2026-08-07 · CHF 19.90 · CJSZ124111401AZ · Malen nach Zahlen – drei Kreuze
-  - 15501383696769 · 2026-08-16 · CHF 22.90 · CJSZ124110901AZ · Malen nach Zahlen – Vintage-Paar
 - **Bildfamilie — von Hand ansehen** · 9 gemeinsame Bilder (15 bzw. 15 insgesamt, 60%)
   - 15492034691457 · 2026-08-09 · CHF 15.90 · CJ-2608060329101620200 · Buchstaben-Halskette
   - 15492034756993 · 2026-08-09 · CHF 15.90 · CJ-2608060322181632800 · Kugelkettchen Halskette
@@ -347,7 +473,7 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15497441608065 · 2026-08-14 · CHF 19.90 · CJ-1399187902361112576 · DIY Malen nach Zahlen Set – Herbstmotiv
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
   - 15494984434049 · 2026-08-11 · CHF 19.90 · CJ-1397414771954946048 · Tribal Dance - Malen nach Zahlen
-  - 15508421640577 · 2026-08-21 · CHF 25.90 · CJJJYSZS01442-40x50cm-Frame · Malen nach Zahlen – Abstrakte Frauen
+  - 15508421640577 · 2026-08-21 · CHF 28.90 · CJJJYSZS01442-40x50cm-Frame · Malen nach Zahlen – Abstrakte Frauen
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 6 insgesamt, 60%)
   - 15496403779969 · 2026-08-13 · CHF 23.90 · CJZS121296901AZ · New York City Nacht Digital Painting
   - 15496405123457 · 2026-08-13 · CHF 20.90 · CJZS121293901AZ · DIY Digital Painting: Moderne Landschaft
@@ -356,51 +482,36 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15500926157185 · 2026-08-16 · CHF 39.90 · CJJJYSZS01719-Grey-40x50cm Frame · Malen nach Zahlen – Katze
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 6 insgesamt, 60%)
   - 15496403779969 · 2026-08-13 · CHF 23.90 · CJZS121296901AZ · New York City Nacht Digital Painting
-  - 15500926255489 · 2026-08-16 · CHF 18.90 · CJJJYSZS01718-Yellow-40x50cm no frame · Malen nach Zahlen Landschaft mit Rahmen
+  - 15500926255489 · 2026-08-16 · CHF 19.90 · CJJJYSZS01718-Yellow-40x50cm no frame · Malen nach Zahlen Landschaft mit Rahmen
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501060997505 · 2026-08-16 · CHF 27.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
-  - 15501061128577 · 2026-08-16 · CHF 27.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501060997505 · 2026-08-16 · CHF 27.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
-  - 15508421837185 · 2026-08-21 · CHF 25.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
   - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
+- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
+  - 15501061128577 · 2026-08-16 · CHF 28.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
   - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501061063041 · 2026-08-16 · CHF 25.90 · CJJJYSZS01433-40x50cm-No frame · Malen nach Zahlen: Johann Sebastian Bach
-  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501061128577 · 2026-08-16 · CHF 27.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
-  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501061128577 · 2026-08-16 · CHF 27.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
   - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501061128577 · 2026-08-16 · CHF 27.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
+  - 15508421738881 · 2026-08-21 · CHF 28.90 · CJJJYSZS01441-40x50cm-Frame · Malen nach Zahlen – Hundefamilie
+- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
   - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501061128577 · 2026-08-16 · CHF 27.90 · CJJJYSZS01432-40x50cm-Frame · Panda im Schaukelstuhl
-  - 15508421968257 · 2026-08-21 · CHF 25.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
+  - 15508421837185 · 2026-08-21 · CHF 28.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
-  - 15508421837185 · 2026-08-21 · CHF 25.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
+  - 15508421968257 · 2026-08-21 · CHF 28.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501061226881 · 2026-08-16 · CHF 24.90 · CJJJYSZS01431-40x50cm-No frame · Malen nach Zahlen – Herbstbrücke
-  - 15508422066561 · 2026-08-21 · CHF 25.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15501382123905 · 2026-08-16 · CHF 24.90 · CJJJYSZS01435-40x50cm-No frame · Herbstlandschaft
-  - 15508421837185 · 2026-08-21 · CHF 25.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
-  - 15508421837185 · 2026-08-21 · CHF 25.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15508421804417 · 2026-08-21 · CHF 25.90 · CJJJYSZS01440-40x50cm-No frame · Malen nach Zahlen: Millenniumseule
-  - 15508422066561 · 2026-08-21 · CHF 25.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
-- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 5 insgesamt, 60%)
-  - 15508421837185 · 2026-08-21 · CHF 25.90 · CJJJYSZS01438-40x50cm-Frame · Malen nach Zahlen: Löwenmotiv 40x50cm
-  - 15508421968257 · 2026-08-21 · CHF 25.90 · CJJJYSZS01437-40x50cm-Frame · Malen nach Zahlen: Amsterdam bei Nacht
+  - 15501060997505 · 2026-08-16 · CHF 28.90 · CJJJYSZS01434-40x50cm-Frame · Malen nach Zahlen – Brechende Welle
+  - 15508422066561 · 2026-08-21 · CHF 28.90 · CJJJYSZS01436-40x50cm-Frame · Malen nach Zahlen – Rote Blumen
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 6 insgesamt, 60%)
-  - 15506272420225 · 2026-08-20 · CHF 24.90 · CJNS103272301AZ · Leichte Yoga-Tasche mit grossem Fassungsvermögen
+  - 15506272420225 · 2026-08-20 · CHF 25.90 · CJNS103272301AZ · Leichte Yoga-Tasche mit grossem Fassungsvermögen
   - 15508672545153 · 2026-08-21 · CHF 26.90 · CJBHNSNS19236-Brown · Wasserdichte PU-Reisetasche
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (5 bzw. 6 insgesamt, 60%)
   - 15516218950017 · 2026-08-26 · CHF 76.90 · CJ-2412130250431625900 · Vakuum-Kompressionsrucksack – schlichtes Design
@@ -409,7 +520,7 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15518808244609 · 2026-08-28 · CHF 32.90 · CJYP244009801AZ · True Wireless In-Ear Bluetooth Headset
   - 15518808539521 · 2026-08-28 · CHF 32.90 · CJYP243970401AZ · Kabellose In-Ear Kopfhörer mit Geräuschunterdrückung
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (7 bzw. 8 insgesamt, 57%)
-  - 15449070240129 · 2026-07-05 · CHF 31.90 · CJYD275024501AZ · Reisetasche mit Nass- und Trockenfach
+  - 15449070240129 · 2026-07-05 · CHF 32.90 · CJYD275024501AZ · Reisetasche mit Nass- und Trockenfach
   - 16604211380615 · 2026-10-02 · CHF 32.90 · CJYD321649801AZ · Tragebeutel mit Nass/Trocken-Trennung, wasserdicht
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (5 bzw. 4 insgesamt, 50%)
   - 15422935007617 · 2026-06-08 · CHF 39.90 · CJLX292557401AZ · Zirkonia-Kette «Stella» · Kleeblatt-Anhänger, Silber-Optik
@@ -419,12 +530,21 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15450252837249 · 2026-07-07 · CHF 17.90 · CJ-B54763F5-ECB2-4D92-8EA3-3F4B581EF019 · 2-Tasten Auto-Schlüssel
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (6 bzw. 7 insgesamt, 50%)
   - 15454107566465 · 2026-07-12 · CHF 39.90 · CJYDQCZX00627-Green · Einfacher Feldfahrer-Helm
-  - 15495026049409 · 2026-08-11 · CHF 27.90 · CJYDQCZX00499-Sand color · Leichter taktischer Helm
-- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (5 bzw. 4 insgesamt, 50%)
-  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting
+  - 15495026049409 · 2026-08-11 · CHF 29.90 · CJYDQCZX00499-Sand color · Leichter taktischer Helm
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 4 insgesamt, 50%)
+  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting · Modell 2
+  - 15495119765889 · 2026-08-12 · CHF 25.90 · CJZS127544701AZ · Diamond Painting: Kreuzstich-Set
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 4 insgesamt, 50%)
+  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting · Modell 2
   - 15495119995265 · 2026-08-12 · CHF 26.90 · CJZS127511601AZ · DIY 5D Diamond Painting Schlafzimmer Deko
-- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (5 bzw. 4 insgesamt, 50%)
-  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 4 insgesamt, 50%)
+  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting · Modell 2
+  - 15495120257409 · 2026-08-12 · CHF 26.90 · CJZS127511001AZ · DIY Diamond Painting Set «Schlafzimmer-Deko»
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 4 insgesamt, 50%)
+  - 15495119765889 · 2026-08-12 · CHF 25.90 · CJZS127544701AZ · Diamond Painting: Kreuzstich-Set
+  - 15495119995265 · 2026-08-12 · CHF 26.90 · CJZS127511601AZ · DIY 5D Diamond Painting Schlafzimmer Deko
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 4 insgesamt, 50%)
+  - 15495119765889 · 2026-08-12 · CHF 25.90 · CJZS127544701AZ · Diamond Painting: Kreuzstich-Set
   - 15495120257409 · 2026-08-12 · CHF 26.90 · CJZS127511001AZ · DIY Diamond Painting Set «Schlafzimmer-Deko»
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 4 insgesamt, 50%)
   - 15495119995265 · 2026-08-12 · CHF 26.90 · CJZS127511601AZ · DIY 5D Diamond Painting Schlafzimmer Deko
@@ -438,3 +558,6 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 8 insgesamt, 50%)
   - 15523185459585 · 2026-09-02 · CHF 52.90 · CJ-1400287571547918336 · Fitnessstange für vielseitiges Training
   - 16612741808519 · 2026-10-09 · CHF 87.90 · CJJM106215101AZ · Fitness-Stange 96 cm
+- **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (6 bzw. 6 insgesamt, 50%)
+  - 16747670241671 · 2026-11-30 · CHF 28.90 · CJ-CJNS102948201AZ · Leder-Casual-Schuhe für Herren
+  - 16778180297095 · 2026-12-10 · CHF 32.90 · CJ-CJNS119544601AZ · Laufschuhe Herren 48 aus Mikrofaserleder
