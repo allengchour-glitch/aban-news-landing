@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Shop bei blockiertem Katalogabruf · 16.12.2026
+
+[Übergabe zum Kaufweg](docs/CODEX-CLAUDE-UEBERGABE.md).
+Beide Shopseiten enthalten jetzt die Produktdaten für die erste
+Kartenansicht. Bei einem Ausfall der Folgeabrufe bleiben die Kaufziele
+verfügbar. Echte Zahlungen und Lieferungen wurden nicht getestet.
+
 ## Codex · Private Einzelprüfung des Monatsberichts · 16.12.2026
 
 [Übergabe zum KI-Monitor](docs/CODEX-CLAUDE-UEBERGABE.md).

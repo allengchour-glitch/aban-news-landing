@@ -430,5 +430,58 @@ for (const [liste, fehler] of [[[], null], [null, null], [[null, 1, {}], null], 
   pruefe(kaufziele(h.ende).join() === intakt.buy, 'EN Konflikt mit fremdsprachiger Zuordnung wird erkannt');
 }
 
+// Die echte Seite muss alle vorhandenen Ziele schon vor der JSON-Antwort zeigen.
+for (const [name, code, variable, produkte] of [
+  ['shop', shopQuelle, 'ABAN_SHOP', [beispiel, zwei]],
+  ['en/shop', englisch, 'ABAN_SHOP_EN', [enA, enB]],
+]) {
+  const html = seite(name);
+  const katalog = /<script id="shop-katalog">([\s\S]*?)<\/script>/.exec(html);
+  pruefe(katalog && katalog.index < html.indexOf(code) && !html.includes('src="/js/shop-config'),
+    name + ' lädt den Katalog vor dem Client ohne Skriptabruf');
+  if (katalog) {
+    const grid = { contains: () => false };
+    let aufrufe = 0;
+    const ctx = vm.createContext({
+      window: {}, location: { hash: '' },
+      document: { getElementById: id => id === 'shop' ? grid : null },
+      fetch: () => { aufrufe++; return new Promise(() => {}); },
+    });
+    vm.runInContext(katalog[1], ctx);
+    vm.runInContext(code, ctx);
+    const ziele = ctx.window[variable].map(p => p.buy).filter(Boolean);
+    const sofort = kaufziele(grid.innerHTML).filter(h => h.startsWith('https://buy.stripe.com/'));
+    pruefe(ziele.length && sofort.join() === ziele.join() && aufrufe === 1,
+      name + ' zeigt alle Kaufziele bei hängendem Abruf');
+  }
+
+  // Bei neuer Sortierung nur dann mitgehen, wenn ein sichtbarer Link aus dem Bild rutscht.
+  for (const [vor, nach, spruenge] of [[100, 920, 1], [100, 420, 0], [-200, 980, 0]]) {
+    const id = 'kit-' + produkte[0].slug;
+    let renders = 0, fokus = 0, bewegung = 0;
+    const anker = {
+      tagName: 'A', getAttribute: () => produkte[0].buy, closest: () => ({ id }),
+      getBoundingClientRect: () => ({ top: vor, bottom: vor + 40, height: 40 }),
+    };
+    const neu = {
+      ...anker, getBoundingClientRect: () => ({ top: nach, bottom: nach + 40, height: 40 }),
+      focus: option => { if (option.preventScroll) fokus++; },
+      scrollIntoView: () => { bewegung++; },
+    };
+    const grid = { contains: a => renders === 1 && a === anker, set innerHTML(_) { renders++; } };
+    vm.runInNewContext(code, {
+      window: { [variable]: produkte, innerHeight: 568 }, location: { hash: '' },
+      document: {
+        activeElement: anker,
+        getElementById: key => key === 'shop' ? grid : key === id ? { querySelectorAll: () => [neu] } : null,
+      },
+      fetch: async () => ({ ok: true, json: async () => [produkte[1], produkte[0]] }),
+    });
+    await weiter();
+    pruefe(renders === 2 && fokus === 1 && bewegung === spruenge,
+      name + ' Fokus und Leseposition nach Umsortierung von ' + vor + ' auf ' + nach);
+  }
+}
+
 console.log(`${anzahl - fehler} ok, ${fehler} Fehler`);
 process.exitCode = fehler ? 1 : 0;
