@@ -47,6 +47,14 @@
 
 
 
+
+## 2026-12-16 · 🔍 Prüfer pcgaming-typen: bestanden, Filter öffentlich sauber
+- Frische Admin-Messung /collections/pc-gaming: 141 aktiv; Typen Gaming-Zubehör 55 · Elektronik 49 · Mauspad 36 · Selbst gestalten 1; 12 Kategorien, kein Büro/Gadget/Wohnen/Haushalt/Home & Garden/Cables mehr.
+- Ledger `_pcgaming_typen_1612.tsv` 57/57 per nodes(ids:) nachgelesen = Soll (Typ + Kategorie). Stichprobe «RGB-Headset» = Kopfhörerständer laut Titel/Text → Kategorie Headphone Stands stimmt.
+- Kanarien Gaming 14/14, Kostüm 16/16; Trockenlauf `produkttyp_vereinheitlichen.py` findet 0 offene Gaming-Fremdtypen. kategorie_wache füllt nur leere Kategorien → kein Rückdreher.
+- WebFetch (Seitenende, offset 100000): Produkttyp-Filter nur Elektronik / Gaming-Zubehör / Mauspad / Selbst gestalten; Kategorie-Filter ohne «Kabel»/«Heim & Garten». Der offene Punkt des Bauers (Cache) ist damit erledigt.
+- Rest bewusst: 25 Swiss-Mauspads (POD) in Kategorie «Electronics» = Editor/POD, nicht angefasst.
+
 ## 2026-12-16 🎮 PC-Gaming-Filter: Produkttypen und Kategorien gerade (automation/pcgaming_typen_1612.py)
 - **Gemessen:** /collections/pc-gaming hat 141 aktive Produkte. Typen: Elektronik 49 · Mauspad 26 · Gaming-Zubehör 25 · **Büro & Home Office 20 · Gadget 18 · Wohnen & Deko 1 · Haushalt & Wohnen 1**. Kategorien: 5× «Cables» (Gaming-Mäuse/-Tastaturen), Headsets nur «Electronics», NS21-Gamepad «Home & Garden». Ursache: CJ-Gruppenstempel beim Import («Büro», «Gadget»).
 - **Ziel-Typ:** «Gaming-Zubehör» (384 aktive, der übliche Typ; «Gaming & Zubehör» und «Elektronik & Technik» gibt es nicht). Reine Mauspads ohne Gaming-Wort bekommen «Mauspad». «Elektronik» bleibt: elektronik-gadgets hängt an TYPE=Elektronik.
