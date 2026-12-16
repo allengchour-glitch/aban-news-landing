@@ -5101,3 +5101,4 @@ gid://shopify/Product/16801403175303	Farbe	1
 gid://shopify/Product/16801433616775	Farbe	24
 gid://shopify/Product/16801440498055	Farbe	10
 gid://shopify/Product/16801467466119	Menge	2
+gid://shopify/Product/16737941881223	Grösse	2
