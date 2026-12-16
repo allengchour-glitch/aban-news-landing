@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🧠 **Groq-Gratis leer: `text_ki_ausweich.py` (Gemini gratis flash-lite, Deckel 400/Tag → Kimi nur mit Guard → sauber aussetzen, Ampel TEXT-KI-AUSWEICH); Gemini nie als Zweitblick neben Gemini-Prüfer. `GEMINI_API_KEY_TEXT` gab für 2.5-flash 404 → Importer jetzt `gemini-flash-latest`. kategorie_ki, Titelwache («Extra data»-Fix), Variantennamen.** `dropship/TEXT-KI-AUSWEICH-1712.md`
 - 2026-12-16 · 🇫🇷 **Veraltete FR: 298 gemessen (nicht 93), 62 von Hand neu (Seiten, Artikel, Richtlinie, Top-57-Kollektionen), Rest 236 + 115 Produkte; FR-VERSANDPREIS übersah «CHF 7.»/«CHF 7,» (Lookahead) → geschärft, 0 Stellen.** `dropship/FR-OUTDATED-1612.md`
 - 2026-12-16 · 🏠 **Startseite (HYPD-Hebel 5): 138 von 158 Bildern ohne alt → 2 (nur JS-Vorlagen), onpage 84,5→87,5; Lazy/LCP stimmten schon, Reihen haben 4–8 sichtbare Karten (nichts gekürzt). HTML-Masse liegt NICHT in der Section (25 %), sondern in der Handy-Menü-Schublade (394 KB, 708 Links, jede Seite) = nächster Hebel. Marke `LX-STARTSEITE-SCHLANK-1612`.** `dropship/STARTSEITE-SCHLANK-1612.md`
 - 2026-12-16 · ⌚ **Uhren-Seiten (7 mit Shopping-Klicks, 0 Warenkörbe): Einleitung = was + 2 belegte Gründe + 10–20 Werktage China + Rückgabe, Faktenblock direkt darunter, Wassersatz aus `uhren_wasser_beleg`, Unbelegtes raus (Gangreserve 40 h, Faltschliesse, Kratzfestigkeit), Box/Kette auf Bildern ≠ Packliste benannt, Alt-Texte je Ausführung, FR Executive neu. Nachmessung ab 23.12.** `dropship/UHREN-SEITEN-1612.md`
@@ -480,7 +481,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🔎 **Rizinus SEO-Titel mit Preis + Ratgeber-FAQ (über Nacht/Dauer); Wächter `seo_preis_wache.py` (Preis im SEO = Variantenpreis).** `dropship/HYPD-MESSUNG-1612.md`
 - 2026-12-16 · 📅 **Metricool-Lücken: TikTok-Planbeleg war Fehlalarm (kein `tiktokData.autoPublish`), Threads nicht mehr erwartet, ERSETZE-PUT gibt neue Id → `ersatz_adoptieren()`; Video-Slots in 48 h vor TikTok in 6 T, Karussell-Bauer probiert nach Fehlbau weiter. FB/YouTube warten auf Reel-Nachschub.** `dropship/METRICOOL-LUECKEN-1612.md`
 - 2026-12-16 · 🤖 **Ohne Betreiber: `cj_nachfrage_queue.py` baut CJ-Support-Mails (unversandt ≥5 T, Drohne/equick; Ledger 1 je Auftrag/Grund je 5 T, max 5/Tag); Zahlungswache druckt «⚠️ CJ-MAIL FÄLLIG» → Sitzung sendet per Zoho ALS info@ und `--quittieren`. Fehlalarme 4.9/Tarif-Befund/Hetzner weg; Klickliste 3 Einmal-Karten.** `dropship/OHNE-BETREIBER-1612.md`
-- 2026-12-16 · 🔌 **Elektronik-Specs: `cj_specs.elektroZeilen()` liest Akku/Flugzeit/Reichweite/Bluetooth/Auflösung/IP/Anschluss (Pflicht-Einheit, «Herstellerangabe», Drohne im Lieferumfang); 149 Seiten über Konto 2, Top 50 mit Block 25 → 48, FR nur übersetzbare Zeilen. Lauf 2: +58; Gewicht aus productWeight nur ohne Klasse/Textwiderspruch (`gewichtBelegt`), 11 bereinigt.** `dropship/ELEKTRONIK-SPECS-1612.md`
 
 
 

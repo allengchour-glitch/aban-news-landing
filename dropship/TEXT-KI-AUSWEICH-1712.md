@@ -1,4 +1,4 @@
-# Text-KI-Ausweichweg bei leerem Groq (17.12.2026)
+# Text-KI-Ausweichweg bei leerem Groq (16.12.2026, Datei «1712»)
 
 ## Anlass (gemessen 16.12.2026)
 - Groq-Gratis-Kontingent (200'000 Tokens je Modell und Organisation) ist seit ~14.12. oft schon morgens leer: `/tmp/groq_leer_1..3` tragen am 16.12. Marken von 04:33, 10:35, 16:44, 20:07, 20:29, 20:53 und 21:32 UTC (gpt-oss-120b und qwen3.8-27b, beide Organisationen).
