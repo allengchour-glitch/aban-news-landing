@@ -1,0 +1,10 @@
+# Linien, die der Bestellmotor für Drohnen/Lithium-Akkupacks NIE wählt (automation/versand_risiko.py, 17.12.2026).
+# Exakter Linienname (Gross/Klein egal) oder «wort: X» = jede Linie, die das Wort X enthält.
+# Grund: diese Linien laufen nach CH über equick (EQKPT…); equick weist Drohnen ab (LX1061 zurück nach Shanghai, 14.12.2026).
+# «Ordinary»-Linien sind für Ware ohne Akku. Eine Zeile löschen = Linie wieder erlaubt (nur mit Beleg, z. B. CJ-Bestätigung).
+CJPacket Sensitive
+CJPacket EQ Sensitive
+CJPacket Ordinary VIP
+Ordinary VIP
+wort: EQ
+wort: Ordinary

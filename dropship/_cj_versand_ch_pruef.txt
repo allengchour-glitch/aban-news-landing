@@ -21628,3 +21628,16 @@ ultrasonischer-luftbefeuchter-860544	1391652664596631552	7	34.52	ok	landeseite
 ultraschall-porenreiniger-mit-nano-spray-563264	1390194373358129152	7	10.90	ok	landeseite
 aroma-diffuser-raucherbox-tierwelt-857792	1381623003321864192	16	11.64	ok	landeseite
 kompakter-tragbarer-luftreiniger-614912	1379362093131763712	7	9.37	ok	landeseite
+handheld-mini-ventilator-600000	2608080908321600700	7	9.19	ok	landeseite
+kabelloser-auto-staubsauger-628400	2603220312481628800	6	14.99	ok	landeseite
+sunnylife-mini-5-pro-propeller-klemme-610000	2608080125171610800	16	4.83	ok	landeseite
+ac-dc-strom-phasenmessgerat-mit-klemme-609700	2608070803221600700	16	6.80	ok	landeseite
+zirkon-schleifen-halskette-617700	2608080659191618300	16	4.40	ok	landeseite
+elegante-quasten-halskette-aus-mattem-silber-636700	2608070927021637700	16	4.60	ok	landeseite
+geometrische-quadrat-pailletten-halskette-606600	2608060916221607500	16	4.71	ok	landeseite
+diy-retro-halskette-mit-buchstabe-diamant-639600	2608060835421630400	16	4.50	ok	landeseite
+retro-totenkopf-gasmasken-anhanger-622500	2608060603281623600	16	4.50	ok	landeseite
+dopamine-buchstaben-halskette-fur-damen-618200	2608060332401618800	16	4.48	ok	landeseite
+kapuzen-pullover-mit-langen-armeln-taschen-625800	2608080059011626500	16	10.09	ok	landeseite
+kapuzen-sweatshirt-mit-leopardenmuster-600500	2608080016441601600	16	12.36	ok	landeseite
+herren-leder-schuhe-635400	2608080416501636100	16	13.43	ok	landeseite
