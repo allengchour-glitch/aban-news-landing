@@ -102,6 +102,33 @@ export function gewichtText(g, spanneErlaubt = true){
   const w=Number(s)||0; if(w<=0||w>50000) return null;
   return `ca. ${fmtG(w)}`;
 }
+// 16.12.2026 (Elektronik-Specs Lauf 2, Prüfbefund YG300/X2000): productWeight ist bei CJ manchmal eine GEWICHTSKLASSE
+// («Empty weight: 0-1.5kg» → productWeight 1500 bei einer Drohne mit Abfluggewicht 0–250 g) oder widerspricht dem eigenen
+// Fliesstext («weight just 300g» bei productWeight 100). Dann keine Gewicht-Zeile — welcher Wert stimmt, weiss von hier niemand.
+// Regeln: (1) Steht in einer Gewichtszeile eine Spanne ab 0 («0-250g», «0–1.5 kg»), ist das eine Klasse → keine Zeile.
+// (2) Nennt der Text ein Produktgewicht (Zeile mit weigh/Gewicht/wiegt, ohne Verpackung/Brutto/Last/Tragkraft/max) und liegt
+// productWeight (bzw. die Spanne) nicht innerhalb ±25 % eines genannten Werts → keine Zeile. Ohne Gewicht im Text bleibt alles wie bisher.
+const GW_ZAHL=/(\d+(?:[.,]\d+)?(?:\s*\/\s*\d+(?:[.,]\d+)?)*)\s*(?:[-–~]\s*(\d+(?:[.,]\d+)?)\s*)?\(?\s*(kg|g|gramm|grams?)\b/gi;   // «0.2 (KG)» zählt mit
+const GW_ZEILE=/weigh|gewicht|wiegt/i;
+const GW_FREMD=/pack|packag|gross|brutto|verpack|load|bearing|capacity|tragkraft|belast|max|batter|akku|chime|remote|fernbedien/i;   // Bauteil-Gewichte (Akku, Gong, Fernbedienung) sind nicht das Produktgewicht
+export function gewichtBelegt(d){
+  const pw=String(d?.productWeight??'').trim();
+  const pm=pw.match(/^(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?$/); if(!pm) return true;
+  const lo=Number(pm[1]), hi=Number(pm[2]||pm[1]);
+  const zeilen=textZeilen(d?.description).flatMap(z=>z.split(/(?<=[.;])\s+/)).filter(z=>GW_ZEILE.test(z));
+  const werte=[];
+  for(const z of zeilen){
+    if(GW_FREMD.test(z)) continue;                            // Verpackung/Last zählt nicht als Produktgewicht
+    for(const m of z.matchAll(GW_ZAHL)){
+      const f=/^k/i.test(m[3])?1000:1, liste=m[1].split('/').map(x=>Number(x.trim().replace(',','.'))*f);
+      const b=m[2]!=null?Number(m[2].replace(',','.'))*f:null;
+      if(b!=null && liste[0]===0) return false;              // Klasse «0-1.5kg»
+      werte.push(b!=null?[liste[0],b]:[Math.min(...liste),Math.max(...liste)]);   // «25/36/36g» = Variantenliste
+    }
+  }
+  if(!werte.length) return true;
+  return werte.some(([a,b])=>lo>=a*0.75 && hi<=b*1.25);
+}
 // Textmerkmale aus «Product information»-Zeilen: nur Schluessel UND Werte, die die Tabelle kennt —
 // nichts Englisches, nichts Geratenes. Unbekannter Wert → Zeile faellt weg.
 const TEXTKEYS={ 'sleeve length':['Ärmellänge',{'long sleeve':'Langarm','short sleeve':'Kurzarm','sleeveless':'Ärmellos','three quarter sleeve':'¾-Arm','3/4 sleeve':'¾-Arm','half sleeve':'Halbarm'}],
@@ -562,7 +589,7 @@ export function specZeilen(d, titel, shopVarianten){
   if(mats.length && !materialWiderspruch(titel, mats)) rows.push(['Material', mats.join(', ')]);
   const specs=extractSpecs(d?.description);
   const gw=gewichtText(d?.productWeight, alleCjVarianten(d?.variants, shopVarianten));
-  if(gw && !specs.some(([k])=>k==='Gewicht')) rows.push(['Gewicht', gw]);
+  if(gw && !specs.some(([k])=>k==='Gewicht') && gewichtBelegt(d)) rows.push(['Gewicht', gw]);
   for(const r of specs) rows.push(r);
   for(const r of textMerkmale(d?.description)) if(!rows.some(([k])=>k===r[0])) rows.push(r);
   // 27.11.2026: BATTERY ist bei CJ ein VERSANDmerkmal («enthält Batterie») — keine Stromzeile, wenn der Text das ausdrücklich

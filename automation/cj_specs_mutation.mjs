@@ -11,6 +11,13 @@ import { fileURLToPath } from 'node:url';
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const QUELLE = fs.readFileSync(path.join(HIER, 'cj_specs.mjs'), 'utf8');
 const MUTATIONEN = [
+  ['Gewicht: Einheit in Klammern «(KG)» wird übersehen', "\\(?\\s*(kg|g|gramm|grams?)\\b/gi;", "(kg|g|gramm|grams?)\\b/gi;"],
+  ['Gewicht: Bauteil-Gewichte (Akku) zählen mit', "|max|batter|akku|chime|remote|fernbedien/i;", "|max/i;"],
+  ['Gewicht: Abgleich mit dem Fliesstext fehlt', "&& gewichtBelegt(d)) rows.push(['Gewicht', gw]);", ") rows.push(['Gewicht', gw]);"],
+  ['Gewicht: Gewichtsklasse «0-…» wird nicht erkannt', "if(b!=null && liste[0]===0) return false;", ";"],
+  ['Gewicht: Verpackungszeilen zählen mit', "if(GW_FREMD.test(z)) continue;", ";"],
+  ['Gewicht: Toleranz ±25 % fehlt', "lo>=a*0.75 && hi<=b*1.25", "lo>=a && hi<=b"],
+  ['Gewicht: Variantenliste «25/36g» nur letzter Wert', "werte.push(b!=null?[liste[0],b]:[Math.min(...liste),Math.max(...liste)]);", "werte.push(b!=null?[liste[0],b]:[liste[liste.length-1],liste[liste.length-1]]);"],
   ['Kopfkategorie «Jewelry & Watches» zählt als Uhr', "if(teile.length>1) return /watch/i.test(teile.slice(1).join(' '));", "if(teile.length>1) return /watch/i.test(teile.join(' '));"],
   ['Produktname entscheidet auch MIT Kategorie', "return !teile.length && /\\bwatch(?:es)?\\b/i.test(String(d?.productNameEn||''));", "return /\\bwatch(?:es)?\\b/i.test(String(d?.productNameEn||''));"],
   ['Spannen-Prüfung der Masse fehlt', "||mm.some(x=>x<lo||x>hi)", ""],

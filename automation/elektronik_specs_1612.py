@@ -138,7 +138,10 @@ def liste_schreiben(n, tage=30):
     liste = [p for p in katalog() if str(p.get("sku") or "").upper().startswith("CJ")]
     bes = besucht_map(tage)
     a = sorted([p for p in liste if p["handle"] in bes and len(block_zeilen(p.get("descriptionHtml"))) <= 5], key=lambda p: -bes[p["handle"]][0])
-    b = [p for p in liste if p["handle"] not in bes and len(block_zeilen(p.get("descriptionHtml"))) <= 3]
+    # 16.12.2026 Lauf 2: im Rest zuerst Produkte OHNE Block (Lauf 2: ohne Block 56 von 57 geschrieben; mit 1–3 Zeilen nur 1 von 93 erweitert,
+    # 85 «nichts Neues»), dann dünne Blöcke — gleiche CJ-Aufrufe, mehr Ertrag.
+    b = sorted([p for p in liste if p["handle"] not in bes and len(block_zeilen(p.get("descriptionHtml"))) <= 3],
+               key=lambda p: len(block_zeilen(p.get("descriptionHtml"))) > 0)
     zeilen = [f"{p['handle']}\tbesucht-{bes[p['handle']][0]}" for p in a] + [f"{p['handle']}\trest" for p in b]
     zeilen = zeilen[:n]
     tmp = LISTE + ".tmp"

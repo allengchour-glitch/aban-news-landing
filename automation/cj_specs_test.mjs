@@ -215,4 +215,17 @@ ok(hat(elektroZeilen({ description: '<p>Battery Life: 0–4 hours</p>' }), 'Lauf
 ok(hat(elektroZeilen({ description: '<p>Remote distance: 12 (m)</p>' }), 'Reichweite') === '12 m (Herstellerangabe)', '«12 (m)» → «12 m»');
 ok(lieferumfang('<p>Packing list:<br>Remote control * 1 storage bag * 1 manual * 1</p>', { drohne: true }) === null, 'Drohne: Packliste ohne Drohne → keine Zeile');
 ok(!elektroZeilen({ categoryName: 'Jewelry & Watches > Mens Watches > Quartz Watches', description: '<p>Waterproof level: IP68</p>' }).some(([k]) => k === 'Schutzklasse'), 'bei Uhren keine Schutzklasse-Zeile (Uhren-Wasserregel gilt)');
+// --- 16.12.2026 Lauf 2: Gewicht nur, wenn productWeight dem Fliesstext nicht widerspricht und keine Gewichtsklasse ist (Prüfbefund YG300/X2000).
+const gwk = (pw, desc) => hat(specZeilen({ productNameEn: 'x', productWeight: pw, description: desc }, 'Gerät'), 'Gewicht');
+ok(gwk('1500.00', '<p>Total take-off weight: 0-250g (not included)<br>Empty weight: 0-1.5kg (inclusive)</p>') === undefined, 'X2000: Gewichtsklasse «0-250g»/«0-1.5kg» → keine Gewicht-Zeile');
+ok(gwk('100.00', '<p>1. Lightweight Design: mini Size and weight just 300g also with Pretty cute appearance.</p>') === undefined, 'YG300: Text «weight just 300g» widerspricht productWeight 100 → keine Gewicht-Zeile');
+ok(gwk('300.00', '<p>Lightweight Design: weight just 300g.</p>') === 'ca. 300 g', 'Text und productWeight stimmen überein → Zeile bleibt');
+ok(gwk('120.00', '<p>The device weighs about 110 g.</p>') === 'ca. 120 g', 'kleine Abweichung (110 g Text, 120 g CJ) liegt in ±25 % → Zeile bleibt');
+ok(gwk('130.00', '<p>Product weight: 0.2 (KG)</p>') === undefined, 'Übersetzer: «Product weight: 0.2 (KG)» (Einheit in Klammern) widerspricht productWeight 130');
+ok(gwk('800.00', '<p>Body battery weight (single battery/double (g): 133g/168g</p>') === 'ca. 800 g', 'Akkugewicht ist ein Bauteil, kein Widerspruch zum Produktgewicht');
+ok(gwk('125.00', '<p>Color: black<br>Size: 10cm</p>') === 'ca. 125 g', 'kein Gewicht im Text → Zeile wie bisher');
+ok(gwk('204.00', '<p>Bare metal weighs 204g<br>Package weight: 293g</p>') === 'ca. 204 g', 'Verpackungsgewicht zählt nicht als Widerspruch');
+ok(gwk('330.00', '<p>Bare metal weighs 204g<br>Package weight: 293g</p>') === undefined, 'Produktgewicht 204 g vs productWeight 330 → keine Zeile (Verpackung bleibt aussen vor)');
+ok(hat(specZeilen({ productNameEn: 'x', productWeight: '25.00-36.00', description: '<p>Product weighs about 25/36/36g depending on model.</p>', variants: [{ variantSku: 'A' }, { variantSku: 'B' }] }, 'Gerät', [{ inventoryItem: { sku: 'CJ-A' } }, { inventoryItem: { sku: 'CJ-B' } }]), 'Gewicht') === 'ca. 25 g – 36 g (je nach Variante)', 'Variantenliste «25/36/36g» deckt die Spanne 25–36 g');
+ok(gwk('500.00', '<p>Max load weight: 0-150kg<br>The unit weighs 500g.</p>') === 'ca. 500 g', 'Last-Spanne «0-150kg» ist keine Gewichtsklasse des Produkts');
 console.log(fehler ? `\n${fehler} FEHLER` : '\nalle Faelle bestanden'); process.exit(fehler ? 1 : 0);

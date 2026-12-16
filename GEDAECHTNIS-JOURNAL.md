@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~21:30 UTC · 🔌 Elektronik-Specs Lauf 2 + Gewichtsregel
+- **Gewicht:** Lauf 2 hätte die zwei von der Prüfung entfernten Zeilen (YG300 «ca. 100 g» gegen Text «300g», X2000 «ca. 1.5 kg» = Klasse «0-1.5kg») wieder angehängt. Neu `cj_specs.gewichtBelegt()`: keine Gewicht-Zeile aus `productWeight` bei Gewichtsklasse (Spanne ab 0) oder wenn der CJ-Text ein Produktgewicht nennt, das nicht ±25 % passt; Verpackung/Last/Akku/Gong/Fernbedienung zählen nicht. 11 Kanarien, Mutationsprobe 60/60. Bestand: 11 Produkte bereinigt (`gewicht_widerspruch_1612.py`, Sicherung `_gewicht_widerspruch_vor_1612.jsonl`).
+- **Lauf:** 201 geprüft, 58 geschrieben (57 neue Blöcke), +198 Zeilen; mit Block 2'317 → 2'374. Top 50 unverändert (48 mit Block; die 49 gleichen Seiten 167 → 167 Zeilen, CJ hat nichts Neues).
+- **Lehre:** Dünne Blöcke (1–3 Zeilen) bringen fast nie Neues (1 von 93), Produkte ohne Block fast immer (56 von 57). `--liste` stellt sie jetzt vorne an. Vor einem Upgrade-Lauf prüfen, ob von Hand entfernte Zeilen zurückkämen. Der Upgrade-Weg kennt keine Löschungen. → `dropship/ELEKTRONIK-SPECS-1612.md` «Lauf 2»
+
 ## 2026-12-16 ~21:00 UTC · 🛒 Handy-Kaufleiste mit Knopftext (Folgeaufgaben 5 + 13)
 - **Ursache:** nicht der lange Titel — Horizon versteckt unter 750 px die Knopf-Beschriftung für jedes Produkt (1×1 px clip, Knopf 52 px quadratisch). Neu `LX-KNOPFTEXT-1612` (nur CSS, `automation/knopftext_1612.py`): «In den Warenkorb»/«Ajouter au panier», Titel gekürzt, «Auswählen» bleibt. Gemessen Kristall-Set 390 px 52×52 Symbol → 149×52 Text (Leiste 68 px), Rizinus-Leiste 92 → 74 px; live bestätigt. Punkt 13 (Mega-Menü FR) war schon am 07.12. erledigt, nur nachgemessen. Bericht `dropship/THEME-KLEIN-1612.md`.
 - **Lehre:** «Rizinus /fr/» leitet auf DE um — ein FR-Test dort prüft Deutsch. Den Kaufleisten-Zustand vor dem Schreiben per eingespritztem CSS im echten Browser testen (deterministisch, unabhängig vom Edge-Cache).

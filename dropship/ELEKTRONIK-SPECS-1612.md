@@ -69,3 +69,45 @@ Beispiele: Die GPS-Drohne (5 Sitzungen) hatte 0 Zeilen und hat jetzt 10, darunte
   - Varianten-Eigenschaften (`variantKey`, etwa «4K Dual power Version») sind keine strukturierten Daten und wurden bewusst nicht ausgewertet.
 - 4 Upgrades wurden abgelehnt, weil eine alte Zeile eines anderen Schreibers anders lautete, zum Beispiel M22 «Stromversorgung». Sie sind unangetastet geblieben.
 - Alte, unsaubere Zeilen in bestehenden Blöcken bleiben stehen («Bildschirmgrösse: 1.28», «7.4v 1800 mAh»). Der Upgrade-Weg löscht nie.
+
+## Lauf 2 (16.12.2026, ~21:00 UTC)
+
+### Gewichtsregel geschärft (Prüfbefund YG300 / X2000)
+Die Prüfung von Lauf 1 hatte zwei widersprüchliche Zeilen «Gewicht: ca. …» von Hand entfernt. Gegenprobe vor Lauf 2: Der Lauf hätte beide **wieder angehängt** (YG300 «ca. 100 g», X2000 «ca. 1.5 kg»), weil `productWeight` ungeprüft übernommen wurde.
+- YG300: CJ-Text «weight just 300g», `productWeight` 100.
+- X2000: CJ-Text «Total take-off weight: 0-250g», «Empty weight: 0-1.5kg» = Gewichts**klasse**; `productWeight` 1500 ist deren Obergrenze.
+
+Neue Regel `cj_specs.gewichtBelegt()` (gilt für Importer und Bestandslauf): keine Gewicht-Zeile aus `productWeight`, wenn
+1. eine Gewichtszeile des CJ-Texts eine Spanne ab 0 nennt («0-250g», «0–1.5 kg»), oder
+2. der CJ-Text ein Produktgewicht nennt (weigh/Gewicht/wiegt; auch «0.2 (KG)», Variantenlisten «25/36/36g») und `productWeight` nicht innerhalb ±25 % davon liegt.
+Verpackungs-, Brutto-, Last- und Bauteilgewichte (Akku, Gong, Fernbedienung) zählen nicht. Ohne Gewicht im Text bleibt alles wie bisher.
+Im CJ-Zwischenspeicher (≈ 640 Produkte) verwirft die Regel 64 Gewichte; Stichprobe aller 64 von Hand gelesen, keine Fehlauslösung mehr (Akku-/Gong-Gewichte waren es zuerst, jetzt ausgenommen).
+Kanarien in `cj_specs_test.mjs` (11 Fälle), Mutationsprobe 60 von 60 (7 neue Mutationen).
+
+Bestand bereinigt (`automation/gewicht_widerspruch_1612.py`, Liste `dropship/_gewicht_widerspruch_1612.json`): **11 Produkte** mit einer Gewicht-Zeile aus einem jetzt verworfenen `productWeight` (z. B. Übersetzer 130 g gegen «0.2 kg», Lautsprecher 1.3 kg gegen «0.79 kg», Quadcopter 2.1 kg gegen Gewichtsklasse). Zeile entfernt, Sicherung `dropship/_gewicht_widerspruch_vor_1612.jsonl`, zurückgelesen 11/11. Keiner hatte eine FR-Übersetzung. Geprüft sind nur Produkte, deren CJ-Daten im Zwischenspeicher liegen.
+
+### Lauf
+Liste `--liste 200` (50 besuchte zuerst, dann Rest), Konto 2, Zwischenspeicher wie Lauf 1; Bericht/Sicherung an dieselben Dateien angehängt (Zeilen ab 150).
+
+| | vor Lauf 2 | nach Lauf 2 |
+|---|---|---|
+| aktive Elektronik-Produkte | 5'720 | 5'720 |
+| mit Faktenblock | 2'317 | 2'374 |
+| Zeilen gesamt | 7'120 | 7'308 (+188: +198 geschrieben, −11 Gewicht, +1 Katalog-Drift) |
+| Top 50: mit Block | 48 | 48 |
+| Top 50: Zeilen gesamt | 176 | 170 |
+
+Top 50: Die 49 gleich gebliebenen Seiten haben vorher und nachher 167 Zeilen. Sie waren alle schon in Lauf 1 dran, CJ hat für sie nichts Neues. Der Rückgang kommt aus dem Wechsel auf Rang 50 (gleiche Sitzungszahl): Eine Kinder-Drohne mit 9 Zeilen fiel raus, die 8K-Drohne kam rein. Sie hatte 0 Zeilen und hat jetzt 3 (einzeln nachgezogen).
+
+Ergebnis: 201 geprüft, **58 geschrieben** (57 neue Blöcke, 1 erweitert), 198 Zeilen dazu, kein FR.
+- Besuchte 50: 48 «nichts Neues», 2 abgelehnt (fremde Zeile würde sich ändern).
+- Rest ohne Block: 56 von 57 geschrieben.
+- Rest mit 1–3 Zeilen: 1 von 93 erweitert, 85 «nichts Neues», 5 bei CJ «Product not found» (nicht angefasst), 2 abgelehnt.
+- YG300 und X2000: «nichts Neues», das Gewicht kam nicht zurück.
+
+**Folge für die Liste:** `--liste` stellt im Rest jetzt die Produkte **ohne** Block vor die dünnen Blöcke. Dünne Blöcke liefern fast nie Neues, kosten aber denselben CJ-Aufruf.
+
+Offen:
+- Rund 3'350 aktive Elektronik-Produkte ohne Block.
+- Gewichts-Widersprüche ausserhalb des Zwischenspeichers sind noch nicht gesucht. Ein Tageslauf mit der neuen Regel fände sie beim nächsten CJ-Abruf je Produkt.
+- Es läuft noch kein Tagesjob.
