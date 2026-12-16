@@ -1,302 +1,86 @@
 {
- "stand": "2026-12-16T11:28Z",
+ "stand": "2026-12-16T23:08Z",
  "auswahl": [
   {
    "nr": 1,
-   "thema": "Springseil mit Zähler",
-   "id": "gid://shopify/Product/16617742958983",
-   "handle": "springseil-mit-doppellager-262644",
-   "titel": "Springseil mit Doppellager",
-   "preis": 26.9,
-   "bilder": 14
-  },
-  {
-   "nr": 2,
-   "thema": "Ewige Rose",
-   "id": "gid://shopify/Product/16778308157831",
-   "handle": "ewige-samtrose-in-geschenkbox-mit-laterne-266688",
-   "titel": "Ewige Samtrose in Geschenkbox mit Laterne",
-   "preis": 23.9,
-   "bilder": 5
-  },
-  {
-   "nr": 3,
-   "thema": "Strick-Beanie",
-   "id": "gid://shopify/Product/16775625998727",
-   "handle": "strickmutze-mit-schal-fur-herbst-397056",
-   "titel": "Strickmütze mit Schal für Herbst",
-   "preis": 24.9,
-   "bilder": 6
-  },
-  {
-   "nr": 4,
-   "thema": "Kunstfell-Jacke/Mantel",
-   "id": "gid://shopify/Product/16652032278919",
-   "handle": "kurzer-mantel-aus-kunstfell-mit-peter-pan-krag-621300",
-   "titel": "Kurzer Mantel aus Kunstfell mit Peter-Pan-Kragen",
-   "preis": 50.9,
-   "bilder": 6
-  },
-  {
-   "nr": 5,
-   "thema": "Wide-Leg-Jeans",
-   "id": "gid://shopify/Product/15448617058689",
-   "handle": "weisse-wide-leg-jeans-aus-lyocell-faser-638500",
-   "titel": "Weisse Wide-Leg Jeans aus Lyocell-Faser",
-   "preis": 55.9,
-   "bilder": 5
-  },
-  {
-   "nr": 6,
-   "thema": "Perlen-Ohrringe",
-   "id": "gid://shopify/Product/15448901288321",
-   "handle": "ohrstecker-emaille-blume-mit-strass-perle-084802",
-   "titel": "Ohrstecker Emaille-Blume mit Strass & Perle",
-   "preis": 32.9,
-   "bilder": 5
-  },
-  {
-   "nr": 7,
-   "thema": "Gestreifter Pullover",
-   "id": "gid://shopify/Product/15522484846977",
-   "handle": "lassiger-gestreifter-strickpullover-mit-langen-635400",
-   "titel": "Lässiger, gestreifter Strickpullover mit langen Ärmeln",
-   "preis": 27.9,
+   "thema": "Pailletten-Outfit Silvester",
+   "id": "gid://shopify/Product/15503625453953",
+   "handle": "armelloses-tailliertes-mini-kleid-mit-paillett-625600",
+   "titel": "Ärmelloses, tailliertes Mini-Kleid mit Pailletten",
+   "preis": 25.9,
    "bilder": 7
   },
   {
-   "nr": 8,
-   "thema": "Beauty-Gerät",
-   "id": "gid://shopify/Product/16802870952327",
-   "handle": "elektrische-multifunktions-gesichtsreinigungsb-337024",
-   "titel": "Elektrische Multifunktions-Gesichtsreinigungsbürste",
-   "preis": 24.9,
-   "bilder": 16
-  },
-  {
-   "nr": 9,
-   "thema": "Drehbares Gewürzregal",
-   "id": "gid://shopify/Product/16799705235847",
-   "handle": "gewurzregal-drehbar-fur-kuchenschrank-15-cm-902af7",
-   "titel": "Gewürzregal drehbar für Küchenschrank · 15 cm",
-   "preis": 34.9,
-   "bilder": 6
-  },
-  {
-   "nr": 10,
-   "thema": "Schleckmatte Haustier",
-   "id": "gid://shopify/Product/15496379203969",
-   "handle": "schleckmatte-fur-hunde-und-katzen-619600",
-   "titel": "Schleckmatte für Hunde und Katzen",
-   "preis": 24.9,
-   "bilder": 6
-  },
-  {
-   "nr": 11,
-   "thema": "Schlaf-Stützkissen",
-   "id": "gid://shopify/Product/16766360650119",
-   "handle": "u-formiges-schwangerschaftskissen-taillenstutz-204416",
-   "titel": "U-förmiges Schwangerschaftskissen – Taillenstütze",
-   "preis": 27.9,
-   "bilder": 24
-  },
-  {
-   "nr": 12,
-   "thema": "Mini-Beamer",
-   "id": "gid://shopify/Product/16612780114311",
-   "handle": "usb-mini-projektor-nachtlicht-600500",
-   "titel": "USB Mini Projektor Nachtlicht",
-   "preis": 22.9,
-   "bilder": 5
-  },
-  {
-   "nr": 13,
-   "thema": "Hygiene-Gadget",
-   "id": "gid://shopify/Product/15493873369473",
-   "handle": "automatischer-seifenspender-mit-sensor-619400",
-   "titel": "Automatischer Seifenspender mit Sensor",
-   "preis": 23.9,
-   "bilder": 8
-  },
-  {
-   "nr": 14,
-   "thema": "Ordnung & Aesthetic",
-   "id": "gid://shopify/Product/16805111103879",
-   "handle": "schreibtisch-organizer-mit-schubladen-612700",
-   "titel": "Schreibtisch-Organizer mit Schubladen",
-   "preis": 44.9,
-   "bilder": 20
-  },
-  {
-   "nr": 15,
-   "thema": "Shapewear",
-   "id": "gid://shopify/Product/15448525996417",
-   "handle": "atmungsaktiver-taillenformer-mit-bauchkontroll-615700",
-   "titel": "Atmungsaktiver Taillenformer mit Bauchkontrolle",
+   "nr": 2,
+   "thema": "Pailletten-Outfit Silvester",
+   "id": "gid://shopify/Product/15449095700865",
+   "handle": "elegantes-paillettenkleid-mit-laternenarmeln-605800",
+   "titel": "Elegantes Paillettenkleid mit Laternenärmeln",
    "preis": 21.9,
    "bilder": 5
   },
   {
-   "nr": 16,
-   "thema": "Ladestation 3-in-1",
-   "id": "gid://shopify/Product/15499700142465",
-   "handle": "magnetische-3-in-1-ladestation-613200",
-   "titel": "Magnetische 3-in-1-Ladestation",
-   "preis": 81.9,
-   "bilder": 7
+   "nr": 3,
+   "thema": "Fitness-Tracker",
+   "id": "gid://shopify/Product/15504139354497",
+   "handle": "imilab-w12-smartwatch-fitness-tracker-047744",
+   "titel": "IMILAB W12 Smartwatch – Fitness Tracker",
+   "preis": 54.9,
+   "bilder": 15
   },
   {
-   "nr": 17,
-   "thema": "Lifting-Tape",
-   "id": "gid://shopify/Product/16800037437831",
-   "handle": "gesichtsstraffungsgerat-mit-ems-licht-warme-3d57e1",
-   "titel": "Gesichtsstraffungsgerät mit EMS, Licht & Wärme",
-   "preis": 36.9,
-   "bilder": 8
-  },
-  {
-   "nr": 18,
-   "thema": "Haarglätter & Styler",
-   "id": "gid://shopify/Product/15500912001409",
-   "handle": "wasserwellen-lockenstab-fur-nasse-und-trockene-507072",
-   "titel": "Wasserwellen-Lockenstab für nasse und trockene Haare",
-   "preis": 27.9,
-   "bilder": 16
-  },
-  {
-   "nr": 19,
-   "thema": "Kerzenwärmer & Duft",
-   "id": "gid://shopify/Product/15508399128961",
-   "handle": "usb-aroma-diffuser-mit-7-led-farben-1b3dcc",
-   "titel": "USB Aroma Diffuser mit 7 LED Farben",
-   "preis": 24.9,
-   "bilder": 16
-  },
-  {
-   "nr": 20,
-   "thema": "Haustier-Fellpflege",
-   "id": "gid://shopify/Product/16804337549703",
-   "handle": "6-tierhaar-bursten-set-124aba",
-   "titel": "6 Tierhaar-Bürsten-Set",
-   "preis": 37.9,
-   "bilder": 5
-  },
-  {
-   "nr": 21,
-   "thema": "Smoothie-Mixer",
-   "id": "gid://shopify/Product/16766353899911",
-   "handle": "tragbarer-mixer-300-ml-621376",
-   "titel": "Tragbarer Mixer · 300 ml",
-   "preis": 30.9,
-   "bilder": 9
-  },
-  {
-   "nr": 22,
-   "thema": "Faszienrolle",
-   "id": "gid://shopify/Product/16801256604039",
-   "handle": "elektrische-vibrations-faszienrolle-usb-4d4843",
-   "titel": "Elektrische Vibrations-Faszienrolle USB",
-   "preis": 95.9,
-   "bilder": 13
-  },
-  {
-   "nr": 23,
-   "thema": "Karaoke-Mikrofon",
-   "id": "gid://shopify/Product/15454196859265",
-   "handle": "bluetooth-lautsprecher-mit-2-mikrofonen-fur-ou-627200",
-   "titel": "Bluetooth-Lautsprecher mit 2 Mikrofonen für Outdoor-Karaoke",
-   "preis": 42.9,
-   "bilder": 8
-  },
-  {
-   "nr": 24,
-   "thema": "Ringlicht",
-   "id": "gid://shopify/Product/15522109784449",
-   "handle": "webcam-mit-full-hd-led-ringlicht-108608",
-   "titel": "Webcam mit Full HD & LED-Ringlicht",
-   "preis": 24.9,
-   "bilder": 5
-  },
-  {
-   "nr": 25,
-   "thema": "Futterautomat",
-   "id": "gid://shopify/Product/16781669138823",
-   "handle": "automatischer-futternapf-fur-haustiere-625344",
-   "titel": "Automatischer Futternapf für Haustiere",
-   "preis": 26.9,
-   "bilder": 16
-  },
-  {
-   "nr": 26,
-   "thema": "Haustier-Spielzeug smart",
-   "id": "gid://shopify/Product/15495215088001",
-   "handle": "futterball-labyrinth-mit-soundeffekt-876864",
-   "titel": "Futterball Labyrinth mit Soundeffekt",
-   "preis": 37.9,
-   "bilder": 10
-  },
-  {
-   "nr": 27,
-   "thema": "Sternenhimmel-Projektor",
-   "id": "gid://shopify/Product/16778002334087",
-   "handle": "sternenhimmel-projektionslampe-usb-150-mm-633300",
-   "titel": "Sternenhimmel-Projektionslampe USB · 150 mm",
-   "preis": 26.9,
-   "bilder": 7
-  },
-  {
-   "nr": 28,
-   "thema": "Mini-Staubsauger",
-   "id": "gid://shopify/Product/16800052937095",
-   "handle": "mini-tischstaubsauger-17-5-6-7-cm-c321e0",
-   "titel": "Mini-Tischstaubsauger · 17,5 × 6,7 cm",
-   "preis": 28.9,
-   "bilder": 19
-  },
-  {
-   "nr": 29,
-   "thema": "Nackenmassagegerät",
-   "id": "gid://shopify/Product/15450855047553",
-   "handle": "kabelloses-nacken-und-schultermassagegerat-mit-604900",
-   "titel": "Kabelloses Nacken- und Schultermassagegerät mit Wärme",
-   "preis": 37.9,
-   "bilder": 20
-  },
-  {
-   "nr": 30,
-   "thema": "Kuscheldecke",
-   "id": "gid://shopify/Product/15478586245505",
-   "handle": "kuscheldecke-rot-schwarz-kariert-613800",
-   "titel": "Kuscheldecke Rot-Schwarz Kariert",
-   "preis": 34.9,
+   "nr": 4,
+   "thema": "Lichtwecker",
+   "id": "gid://shopify/Product/16603356397959",
+   "handle": "sonnenaufgangs-wecker-mit-bluetooth-so-611800",
+   "titel": "Sonnenaufgangs-Wecker mit Bluetooth-Sound",
+   "preis": 51.9,
    "bilder": 6
   },
   {
-   "nr": 31,
-   "thema": "Karo/Plaid",
-   "id": "gid://shopify/Product/16611920019847",
-   "handle": "tierkleid-mit-britischem-karomuster-587264",
-   "titel": "Tierkleid mit britischem Karomuster",
-   "preis": 27.9,
-   "bilder": 11
+   "nr": 5,
+   "thema": "Lichtwecker",
+   "id": "gid://shopify/Product/16743985414535",
+   "handle": "lichtwecker-mit-farbwechsel-und-schlafmonitor-623000",
+   "titel": "Lichtwecker mit Farbwechsel und Schlafmonitor",
+   "preis": 56.9,
+   "bilder": 6
   },
   {
-   "nr": 32,
-   "thema": "Taillenkette",
-   "id": "gid://shopify/Product/16793715409287",
-   "handle": "goldfarbene-huftkette-kunststoff-91-cm-201472",
-   "titel": "Goldfarbene Hüftkette · Kunststoff · 91 cm",
-   "preis": 23.9,
-   "bilder": 7
+   "nr": 6,
+   "thema": "Satin-Kissenbezug",
+   "id": "gid://shopify/Product/15493835850113",
+   "handle": "seidenkissenbezug-25-momme-48x74cm-619400",
+   "titel": "Seidenkissenbezug, 25 Momme, 48x74cm",
+   "preis": 24.9,
+   "bilder": 23
   },
   {
-   "nr": 33,
-   "thema": "Hotel-Kissen",
-   "id": "gid://shopify/Product/15508452180353",
-   "handle": "5-sterne-hotel-daunenkissen-mit-gansedaunen-863616",
-   "titel": "5-Sterne Hotel Daunenkissen mit Gänsedaunen",
-   "preis": 42.9,
-   "bilder": 7
+   "nr": 7,
+   "thema": "Satin-Kissenbezug",
+   "id": "gid://shopify/Product/15524779491713",
+   "handle": "seiden-kissenbezug-einseitig-unifarben-614400",
+   "titel": "Seiden-Kissenbezug, einseitig, unifarben",
+   "preis": 31.9,
+   "bilder": 21
+  },
+  {
+   "nr": 8,
+   "thema": "Planer & Journal",
+   "id": "gid://shopify/Product/15500912951681",
+   "handle": "wochenplan-notizbuch-890944",
+   "titel": "Wochenplan Notizbuch",
+   "preis": 24.9,
+   "bilder": 9
+  },
+  {
+   "nr": 9,
+   "thema": "Planer & Journal",
+   "id": "gid://shopify/Product/16617967649159",
+   "handle": "tagesplaner-notizbuch-cherry-red-627700",
+   "titel": "Tagesplaner-Notizbuch Cherry Red",
+   "preis": 24.9,
+   "bilder": 6
   }
  ]
 }
