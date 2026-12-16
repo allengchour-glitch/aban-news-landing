@@ -771,3 +771,4 @@
 2026-12-16T19:09:25.788Z	luxe-epic-anime.wav	17.33	gadget	cjreel-CJSJSJSJ00900-White-10W	stimme:nein	anteil		ab:B
 2026-12-16T19:16:59.881Z	luxe-epic-winter.wav	19.32	home	cjreel-CJXFBXYS00035-5w-Black	stimme:nein	anteil		ab:B
 2026-12-16T19:55:39.318Z	luxe-epic-spielerisch.wav	21.52	haustier	cjreel-CJMY122872101AZ	stimme:nein	anteil		ab:A
+2026-12-16T20:33:36.590Z	luxe-epic-fantasy.wav	39.18	allgemein	cjreel-CJLS292390601AZ	stimme:nein	anteil		ab:A
