@@ -1,4 +1,4 @@
-# Feinkategorie (automatisch, 2026-12-15 21:43 UTC)
+# Feinkategorie (automatisch, 2026-12-16 00:19 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
@@ -7,28 +7,18 @@ Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 | gleich | 41088 |
 | shopify-feiner | 18252 |
 | anderer-zweig | 1769 |
-| rueckfall-grob | 1284 |
+| rueckfall-grob | 1304 |
 | kein-google | 1089 |
-| verfeinern | 37 |
 | kreuz | 30 |
+| schon-im-ledger | 30 |
 | titelprobe-nein | 24 |
 | ohne-kategorie | 21 |
-| schon-im-ledger | 13 |
 | keine-zuordnung | 1 |
-| **geschrieben** | 37 (Fehler 0) |
+| verfeinern | 0 |
+| **geschrieben** | 0 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
-- 16 → Handbags, Wallets & Cases > Handbags
-- 9 → Exercise & Fitness
-- 3 → Toys > Building Toys
-- 2 → Duffel Bags
-- 2 → Outdoor Recreation > Cycling > Bicycle Accessories
-- 1 → Messenger Bags
-- 1 → Suitcases
-- 1 → Exercise & Fitness > Ab Wheels & Rollers
-- 1 → Backpacks
-- 1 → Fanny Packs
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
