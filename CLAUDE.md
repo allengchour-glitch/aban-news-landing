@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🚁 **`cj_sku_import.mjs` nur aus dem Repo-Wurzelverzeichnis starten: aus `automation/` ignoriert er `_text_vorgaben.json` (Groq-Text, Typ «Schmuck») und schreibt das Ledger nach `automation/dropship/`. CJ hat keine Teile für unsere Kamera-Drohnen; nur 3 FPV-Teile angelegt.** `dropship/DROHNEN-ERSATZTEILE-1612.md`
 - 2026-12-16 · 🔌 **Elektronik-Specs: `cj_specs.elektroZeilen()` liest Akku/Flugzeit/Reichweite/Bluetooth/Auflösung/IP/Anschluss (Pflicht-Einheit, «Herstellerangabe», Drohne im Lieferumfang); 149 Seiten über Konto 2, Top 50 mit Block 25 → 48, FR nur übersetzbare Zeilen.** `dropship/ELEKTRONIK-SPECS-1612.md`
 - 2026-12-16 · 🎄 **Vor Weihnachten: Kollektion `geschenke-ab-schweizer-lager` (632 CH-Lager, ohne Kostüme), weihnachten-2026 oben Geschenkkarte + CH-Lager, Produktseiten-Link «Am schnellsten» dorthin; KEIN «vor Weihnachten da»-Abzeichen (Datum AUS, #1059 unerfüllt). Rückbau ab 25.12. `--zurueck`.** `dropship/VOR-WEIHNACHTEN-1612.md`
 - 2026-12-16 · 🎬 **Video-Nachschub: Ausfall-Ledger stimmte (30/30), aber `_reel_tor_abgelehnt` sperrte 59 Produkte nach EINER Render-Prüfung → sperrt erst beim 2. Fehlschlag (Kandidaten 0→28). Sommerware Okt–Feb raus (`lib/sommerware.mjs`+`sommerware.py`, 50 Kanarien), 11 Sommer-Pins per ERSETZE_ID am selben Termin ersetzt.** `dropship/VIDEO-NACHSCHUB-1612.md`

@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 · 🚁 Drohnen-Ersatzteile (Betreiber «ersatzteile in shop … nicht von mir»)
+CJ führt für unsere Kamera-Drohnen (8K F8/F10, M22, K900 MAX, YT150, E99/E58 …) keine Ersatzteile; Akku «Drone Battery» hat CN→CH keine Linie (und Einzel-Akkus sind ohnehin gesperrt).
+Angelegt nur drei 5-Zoll-FPV-Teile (Propeller 16.90, Propellerschutz 16.90, Rahmen 39.90/45.90) mit echten CJ-Varianten in der bestehenden Kollektion `drohnen-zubehoer-fpv`; Absatz auf der Tiger-Power-FPV-Seite.
+**Falle:** `cj_sku_import.mjs` aus `automation/` gestartet liest `_text_vorgaben.json` nicht (Pfad relativ zum cwd) → Groq-Text, Typ «Schmuck», Ledger in `automation/dropship/`. Immer aus dem Repo-Wurzelverzeichnis starten. Bericht `dropship/DROHNEN-ERSATZTEILE-1612.md`.
+
 ## 2026-12-16 20:05 · 📦 M22 (#1061) – Plan B
 Betreiber: «dann schicke zu mir m22 fals nicht zurückerstattet». Erinnerung trig_01C5kuvxtD8TVbYdPoaMNvtC (17.12. 16:30 UTC) angepasst: lehnt CJ die Erstattung ab, Neuversand der M22 an den Betreiber verlangen (Linie, die Drohnen nach CH nimmt, nicht EQ Sensitive), Versandkosten nur vorlegen.
 
