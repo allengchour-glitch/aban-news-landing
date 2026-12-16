@@ -1,8 +1,4 @@
 {
- "LX1039": {
-  "status": "DELIVERED",
-  "tracking": "EQKPT8613316360YQ"
- },
  "LX1040": {
   "status": "DELIVERED",
   "tracking": "EQKPT8613348575YQ"
@@ -68,7 +64,7 @@
   "tracking": "EQKPT8613695487YQ"
  },
  "LX1056": {
-  "status": "UNSHIPPED",
+  "status": "SHIPPED",
   "tracking": "EQKPT8613703290YQ"
  },
  "LX1057": {
@@ -98,6 +94,10 @@
  "LX1064": {
   "status": "UNSHIPPED",
   "tracking": "EQKPT8613814988YQ"
+ },
+ "LX1065": {
+  "status": "UNSHIPPED",
+  "tracking": "EQKPT8613815615YQ"
  },
  "#1024": {
   "status": "MANUELL_MISTER_DTF_BESTELLT",
