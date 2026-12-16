@@ -21601,3 +21601,17 @@ patchwork-bluse-mit-blumenmuster-615500	2608061311161616700	16	7.43	ok	landeseit
 digitale-kaffeewaage-mit-timer-631200	2604030905291631600	7	10.83	ok	landeseite
 qihuang-matcha-set-retro-ofenwechsel-626400	2608070917581627000	16	16.09	ok	landeseite
 romische-plattform-sandalen-601000	2608080326141601700	16	14.75	ok	landeseite
+damen-wedgesandalen-628100	2608071134381628900	16	12.50	ok	landeseite
+western-boots-mit-metallschnalle-602000	2608080527471602600	16	13.82	ok	landeseite
+gefutterte-winterstiefel-fur-damen-632800	2608080217551634100	16	11.31	ok	landeseite
+keilabsatz-peep-toe-pumps-fur-damen-620200	2608070147211620800	16	12.89	ok	landeseite
+spitze-flats-mit-strass-und-metallic-print-608500	2608071056011609200	16	12.07	ok	landeseite
+glitzer-sneaker-mit-chunky-heel-627900	2603250536481628400	16	11.46	ok	landeseite
+versatile-trendy-sneakers-606800	2608071258501607500	16	16.09	ok	landeseite
+grosser-outdoor-rucksack-630800	2607081207091631400	16	22.35	ok	landeseite
+modal-baumwollschal-fur-damen-mit-passendem-tu-618900	2608080430571619600	16	6.72	ok	landeseite
+kissenbezug-mit-quasten-beige-schwarz-628600	2604011000551629000	16	10.24	ok	landeseite
+plusch-teppich-fur-wohnzimmer-und-schlafzimmer-621200	2603200712141621700	1	22.42	ok	landeseite
+retro-sofa-kissenbezug-614800	2603180828541615200	16	10.85	ok	landeseite
+vintage-halsband-fur-haustiere-mit-messing-637000	2607240547321637700	16	5.38	ok	landeseite
+nagellack-kleber-634600	2608080652421635400	3	6.77	ok	landeseite
