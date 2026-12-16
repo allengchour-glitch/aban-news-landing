@@ -1,0 +1,192 @@
+{
+ "gesichert": "2026-12-16T17:01:16Z",
+ "quelle": "Shopify Admin API, live gelesen",
+ "hinweis": "Preise je Variante vor dem Senken (neu_preisfehler_varianten); Rückweg: SCHARF=1 python3 automation/preisfehler_varianten.py --zurueck",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15497457533313",
+   "handle": "faltbarer-mini-spiegel-mit-kamm-629400",
+   "titel": "Faltbarer Mini-Spiegel mit Kamm",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "mengenrabatt-a",
+    "neu",
+    "neuheit",
+    "sort-makeuptools"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/56099955638657",
+     "sku": "CJYD213454101AZ",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 6.03,
+     "gramm": 30.0,
+     "werte": "1 Zufallsmuster"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67659861131655",
+     "sku": "CJYD213454102BY",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 6.51,
+     "gramm": 60.0,
+     "werte": "2 Zufallsmuster"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67659861164423",
+     "sku": "CJYD213454103CX",
+     "preis": 26.9,
+     "streich": null,
+     "ek": 6.84,
+     "gramm": 60.0,
+     "werte": "3 Zufallsmuster"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67659861197191",
+     "sku": "CJYD213454104DW",
+     "preis": 16.9,
+     "streich": null,
+     "ek": 8.04,
+     "gramm": 130.0,
+     "werte": "5 Zufallsmuster"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16652425363847",
+   "handle": "herbst-und-winterpullover-fur-hunde-604000",
+   "titel": "Herbst- und Winterpullover für Hunde",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-hunde",
+    "katze",
+    "neuheit",
+    "pet",
+    "pullover",
+    "sort-haustier",
+    "sort-hunde",
+    "sort-tier-kleidung",
+    "sort-tier-pullover",
+    "winter-kaelte"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67738747470215",
+     "sku": "CJYD217417601AZ",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 8.63,
+     "gramm": 180.0,
+     "werte": "XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67767090839943",
+     "sku": "CJYD217417602BY",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.95,
+     "gramm": 190.0,
+     "werte": "S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67767090872711",
+     "sku": "CJYD217417603CX",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 9.27,
+     "gramm": 200.0,
+     "werte": "M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67767090905479",
+     "sku": "CJYD217417604DW",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.59,
+     "gramm": 210.0,
+     "werte": "L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67767090938247",
+     "sku": "CJYD217417605EV",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 9.99,
+     "gramm": 220.0,
+     "werte": "XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67767090971015",
+     "sku": "CJYD217417606FU",
+     "preis": 30.9,
+     "streich": null,
+     "ek": 10.7,
+     "gramm": 230.0,
+     "werte": "XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67767091003783",
+     "sku": "CJYD217417607GT",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 14.77,
+     "gramm": 240.0,
+     "werte": "Anpassbar"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16617703539079",
+   "handle": "elektrische-nagelfrase-4ecc29",
+   "titel": "Elektrische Nagelfräse",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "beauty",
+    "cj-real",
+    "neu",
+    "neuheit"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67676018901383",
+     "sku": "CJJZGJSD00540-White green",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.79,
+     "gramm": 150.0,
+     "werte": "Weissgrün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679803015559",
+     "sku": "CJJZGJSD00540-3pc",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 19.47,
+     "gramm": 450.0,
+     "werte": "3 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679803048327",
+     "sku": "CJJZGJSD00540-2pc",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 14.11,
+     "gramm": 300.0,
+     "werte": "2 Stück"
+    }
+   ]
+  }
+ ]
+}

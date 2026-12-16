@@ -21132,3 +21132,5 @@ himalaya-bergkristall-perlenarmband-621000	2608050817091621900	16	5.02	ok	landes
 punk-fang-ring-set-622300	2608050751521623300	16	4.71	ok	landeseite
 eleganter-zirkonring-mit-vier-krappenfassung-635700	2608050600371636400	16	4.47	ok	landeseite
 herrenring-mit-flammen-totem-und-gold-finish-622600	2608050541401624500	16	4.50	ok	landeseite
+kupferring-mit-geburtsstein-fur-damen-615500	2608050257481616500	16	4.36	ok	landeseite
+geschlossene-sandalen-633700	2608050831281634500	16	13.43	ok	landeseite
