@@ -50,7 +50,9 @@ WebFetch auf der Executive-Uhr (Block vorhanden): Die Tabelle «Spezifikationen 
 ## 6. Vorher / Nachher
 
 - Vorher (16.12. ~17:10 UTC): 7 T Top 40: **18 von 40** ohne Block. 30 T Top 300: **132 von 300** ohne Block, 126 offen.
-- Nachher: siehe Nachtrag unten. Nachmessen mit `python3 automation/besucht_specs_vorn.py --messen --tage 7 --top 40`.
+- Nachher (16.12. 17:47 UTC, 21 Minuten nach dem Start): **1 von 126 geschrieben und zurückgelesen**, nämlich Rang 1 «Herren-Uhr mit Automatikwerk». Der Block ist live und hat 4 Zeilen: Armband Edelstahl, Material Metall, 30 m nur spritzwassergeschützt, ca. 160 g. Ledger: `gesetzt-4`. CJ liefert für diese Uhr KEINEN Gehäusedurchmesser.
+- Der Takt teilt sich mit dem normalen Nachtrag (1 Aufruf je 150 s). Darum schafft der Lauf nur etwa 1 Produkt in 10–20 Minuten. Die übrigen 125 erledigen der laufende HANDLES-Lauf und der normale Nachtrag nach seinem nächsten Start; beide lesen vor dem Schreiben live.
+- Nachmessen am 17.12.: `python3 automation/besucht_specs_vorn.py --messen --tage 7 --top 40` (vorher 18 von 40) und `--tage 30 --top 300` (vorher 132 von 300).
 
 ## 7. Offene Punkte
 
