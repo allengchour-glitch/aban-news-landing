@@ -52,6 +52,17 @@ canvas{display:block}
 .overlay p{color:#3a4a5f;max-width:430px;margin:.5rem 0;font-size:1rem;line-height:1.55}
 .tag{font-size:.8rem;letter-spacing:3px;color:#5a7a9a;text-transform:uppercase;margin-bottom:6px}
 .btn{margin-top:12px;border:0;cursor:pointer;font-weight:800;font-size:1.1rem;padding:14px 34px;min-height:48px;border-radius:14px;color:#fff;background:var(--bern);box-shadow:0 10px 30px rgba(36,28,18,.28)}
+.profil-wahl{display:block;width:100%;margin-top:10px;padding:10px 14px;border:1px solid #d9dccd;border-radius:12px;background:#fff;color:#33413a;font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
+.profil-wahl span{float:right;color:#7a857c;font-size:.82rem}.profil-wahl:hover,.profil-wahl:focus-visible{border-color:#2d5147;outline:none;box-shadow:0 0 0 3px rgba(45,81,71,.15)}
+#profilDlg{position:fixed;inset:0;z-index:100000;background:rgba(24,32,28,.55);display:flex;align-items:center;justify-content:center;padding:16px}#profilDlg[hidden]{display:none}
+.profil-karte{background:#fbfaf4;color:#26322c;border-radius:18px;padding:22px;width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.profil-karte h2{margin:0 0 4px;font-size:1.3rem}.profil-hinweis{margin:0 0 14px;font-size:.86rem;color:#5d6a61}
+.profil-zeile{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border:1px solid #e3e5d8;border-radius:12px;margin-bottom:8px;background:#fff}
+.profil-zeile.aktiv{border-color:#2d5147;background:#f1f6ef}.profil-wer{display:flex;flex-direction:column;min-width:0}.profil-wer b{font-size:1rem;overflow-wrap:anywhere}.profil-wer span{font-size:.8rem;color:#6a766d}
+.profil-knoepfe{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.profil-knoepfe .btn{margin:0;font-size:.82rem;padding:7px 12px;min-height:36px}.profil-marke{font-size:.78rem;font-weight:700;color:#2d5147;padding:0 4px}
+.profil-knoepfe .profil-weg{color:#a23b2e;border-color:#e3c3bd}
+.profil-neu{margin-top:14px}.profil-neu label{display:block;font-size:.84rem;font-weight:650;margin-bottom:6px}.profil-neu>div{display:flex;gap:8px}.profil-neu input{flex:1;min-width:0;padding:10px 12px;border:1px solid #cfd3c4;border-radius:10px;font:inherit}
+.profil-neu .btn{margin:0;font-size:.9rem;padding:10px 16px}#profilMeldung{min-height:1.2em;margin:8px 0;font-size:.84rem;color:#a23b2e}#profilZu{margin:4px 0 0;width:100%}
 .btn.ghost{background:rgba(255,255,255,.7);color:#4a5a7a;border:2px solid #b8cee0;box-shadow:none;font-size:1rem;padding:12px 24px}
 .small{font-size:.85rem;color:#6a8aa8;margin-top:14px}.small a{color:#4a7ab0}
 #hud{position:fixed;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10;gap:8px;flex-wrap:wrap}
@@ -629,6 +640,17 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 </div>
 <div id="romKiss"><div style="font-size:3rem">💞</div><div id="romTxt">Max &amp; Mia turteln …</div><div style="font-size:.85rem;opacity:.7;margin-top:8px">(diskrete Ausblende — wie im Original)</div></div>
 
+<div id="profilDlg" hidden role="dialog" aria-modal="true" aria-labelledby="profilTitel">
+ <div class="profil-karte">
+  <h2 id="profilTitel">Profile</h2>
+  <p class="profil-hinweis">Jedes Profil hat seinen eigenen Spielstand. Alles bleibt auf diesem Gerät, ohne Konto und ohne Passwort.</p>
+  <div id="profilListe"></div>
+  <div class="profil-neu"><label for="profilNeuName">Neues Profil</label>
+   <div><input type="text" id="profilNeuName" placeholder="Name" maxlength="14" autocomplete="off"><button class="btn" id="profilNeuBtn" type="button">Anlegen</button></div></div>
+  <div id="profilMeldung" role="status" aria-live="polite"></div>
+  <button class="btn ghost" id="profilZu" type="button">Schliessen</button>
+ </div>
+</div>
 <div class="overlay" id="start">
  <div class="start-shell">
   <section class="start-hero" aria-labelledby="startTitel">
@@ -645,6 +667,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
    <h2>Mach es zu deinem.</h2>
    <p class="start-sub">Dein nächstes Kapitel beginnt hier.</p>
    <button class="btn" id="soloBtn"><span id="soloLabel">Mein Spiel starten</span> <span aria-hidden="true">→</span></button>
+   <button class="profil-wahl" id="profilBtn" type="button" aria-haspopup="dialog">👤 Profil: <b id="profilName">Spieler 1</b> <span>wechseln oder neu</span></button>
    <div id="ladeAnzeige" role="status" aria-live="polite">
     <div id="ladeBalken"><div id="ladeFuell"></div></div>
     <div id="ladeText">Deine Umgebung wird vorbereitet …</div>
@@ -717,6 +740,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/mp.js?v=koop4"></script>
+<script src="/js/traumhaus-profil.js?v=1"></script>
 <link rel="stylesheet" href="/js/traumhaus-stadt.css?v=3">
 <script src="/js/traumhaus-stadt.js?v=5"></script>
 <script src="/js/traumhaus-stadtbild.js?v=1"></script>
@@ -21107,7 +21131,8 @@ try{var vorhandenerStand=JSON.parse(localStorage.getItem(SAVE)||"null");
    Spiel (MPs=null bei running), schrieb der 6-s-Autosave den KOOP-Stand in den
    SOLO-Slot und zerstoerte den Solo-Spielstand. Slot wird jetzt beim Start
    eingefroren (window._saveSlot in startGame). */
-function saveGame(){if(MPs&&!mpHost)return;try{var _s=snapshot();_s.zt=Date.now();localStorage.setItem(window._saveSlot||(MPs?"th_save_coop":SAVE),JSON.stringify(_s));}catch(e){}} /* Runde 103: zt = wann zuletzt gespielt, fuer "Willkommen zurueck" */ /* 🩹 Schwarm-P1: Host sichert Koop-Haus unter eigenem Slot — vorher zerstörte EIN Reload alles */
+function saveGame(){if(window._profilWechsel)return;   /* nach einem Profilwechsel laedt die Seite neu: der alte Stand im Speicher darf nicht ins neue Profil */
+  if(MPs&&!mpHost)return;try{var _s=snapshot();_s.zt=Date.now();localStorage.setItem(window._saveSlot||(MPs?"th_save_coop":SAVE),JSON.stringify(_s));}catch(e){}} /* Runde 103: zt = wann zuletzt gespielt, fuer "Willkommen zurueck" */ /* 🩹 Schwarm-P1: Host sichert Koop-Haus unter eigenem Slot — vorher zerstörte EIN Reload alles */
 function startGame(){
   /* ⚠️ Wer schneller ist als die 9-Sekunden-Marke, startet in eine unaufgewaermte
      Welt — genau in das Ruckeln, das _aufwaermen() verhindern soll. Darum hier
