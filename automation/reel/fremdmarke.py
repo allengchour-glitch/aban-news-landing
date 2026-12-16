@@ -93,12 +93,15 @@ def ocr_text(pfade):
 
 
 PROMPT = """Du prüfst Standbilder aus einem Werbe-Reel des Schweizer Shops LuxeStyle (Bild 1 bis {n}, zeitlich geordnet).
-Liste JEDEN sichtbaren fremden Markennamen, Firmennamen, Logo-Schriftzug, Wasserzeichen oder Social-Media-Handle — auf dem
-Produkt selbst, auf der Verpackung, auf Etiketten oder im Hintergrund, auch klein, schräg oder in Schreibschrift.
+Finde jeden sichtbaren Schriftzug auf dem Produkt, der Verpackung, Etiketten oder im Hintergrund — auch klein, schräg oder in
+Schreibschrift — und ordne ihn ein:
+  "marke" = Marken-/Firmenname oder Logo-Schriftzug (Eigenname eines Herstellers/Shops, z. B. «julystar», «MISS RÔSE», «Xiaomi»),
+  "handle" = Social-Media-Handle/URL, "wasserzeichen" = eingeblendetes Wasserzeichen,
+  "text" = sonstiger Text (Beschreibung wie «LIP LINER», Deko-Spruch, Zahlen, Grössen).
 NICHT melden: unsere Einblendungen (Schriftzug «LUXESTYLE», deutscher Titel in grauen Kästen, CHF-Preis, «Link in Bio»,
-«luxestyle.ch»), reine Produktbeschreibungen ohne Markencharakter (z. B. «LIP LINER», «INSTANT PEEL-OFF», «Made in China»,
-Grössen-/Mengenangaben).
-Antworte NUR mit JSON: {{"marken": [{{"text": "<genau wie gelesen>", "bild": <nr>}}], "fremdpreis": <true|false>}}"""
+«luxestyle.ch», «Klarna & TWINT»).
+Antworte NUR mit JSON: {{"funde": [{{"text": "<genau wie gelesen>", "art": "marke|handle|wasserzeichen|text", "bild": <nr>}}],
+"fremdpreis": <true wenn ein Preis in fremder Währung ($, €, ¥, 元) zu sehen ist>}}"""
 
 
 def _schluessel():
@@ -143,10 +146,13 @@ def pruefen(quelle):
         v, fehler = vision(pf)
         if v is None and not liste_tr:
             return dict(ok=None, grund=fehler, ocr=liste_tr)
-        namen = [m.get('text', '') if isinstance(m, dict) else str(m) for m in ((v or {}).get('marken') or [])]
+        funde = (v or {}).get('funde') or (v or {}).get('marken') or []
+        namen = [m.get('text', '') for m in funde if isinstance(m, dict) and m.get('art', 'marke') in ('marke', 'handle', 'wasserzeichen')]
+        texte = [m.get('text', '') for m in funde if isinstance(m, dict) and m.get('art') == 'text']
         marken = marken_filtern(namen + liste_tr)
         fp = bool((v or {}).get('fremdpreis'))
-        return dict(ok=not marken and not fp, marken=marken, fremdpreis=fp, ocr=liste_tr, vision=v, bilder=len(pf))
+        marken += [t for t in marken_filtern(texte) if treffer_liste(t)]          # Listenwort, vom Modell nur als «Text» gemeldet
+        return dict(ok=not marken and not fp, marken=marken, fremdpreis=fp, ocr=liste_tr, sonstiger_text=texte[:8], vision=v, bilder=len(pf))
 
 
 def selbsttest():

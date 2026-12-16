@@ -51,6 +51,10 @@ export function frWert(k, v) {
   if (!woerter.every(w => FR_OK.test(w.replace(/\.$/, '')))) return null;
   return s;
 }
+const FR_GRUPPE = { 'matériau': 'matière', 'matériaux': 'matière', 'matière': 'matière', 'taille': 'dimensions', 'mesures': 'dimensions', 'dimensions': 'dimensions',
+  'contenu': 'contenu', 'contenu du colis': 'contenu', 'contenu de la livraison': 'contenu', 'livré avec': 'contenu', 'source d\'alimentation': 'alimentation', 'alimentation': 'alimentation',
+  'batterie': 'batterie', 'capacité de la batterie': 'batterie', 'poids': 'poids', 'poids net': 'poids' };
+export function frGruppe(k) { const x = String(k).toLowerCase().trim(); return FR_GRUPPE[x] || x; }
 export function frZeile([k, v]) { const kf = KEY_FR[k]; if (!kf) return null; const vf = frWert(k, v); return vf == null ? null : [kf, vf]; }
 export function frLi([k, v]) { return `<li><strong>${k} :</strong> ${String(v).replace(/</g, '&lt;')}</li>`; }
 export function frBlockHtml(rows) { return `<div class="ls-produktdetails"><!--ls-feed-details--><h4>Détails du produit</h4><ul>${rows.map(frLi).join('')}</ul></div>`; }
@@ -60,8 +64,9 @@ export function frNachziehen(frHtml, alleZeilen, neueZeilen) {
   const s = String(frHtml || ''); if (!s) return null;
   const m = s.match(/<div class="ls-produktdetails">[\s\S]*?<\/div>/);
   if (m) {
-    const da = new Set([...m[0].matchAll(/<strong>([^<]*?)\s*:?\s*<\/strong>/g)].map(x => x[1].trim().replace(/\s*:$/, '')));
-    const add = neueZeilen.map(frZeile).filter(Boolean).filter(([k]) => !da.has(k));
+    // 16.12.2026: ältere FR-Blöcke nennen dieselbe Sache anders («Matériau» statt «Matière», gemessen am Regenschirm mit Handy-Halterung) → Gruppen vergleichen.
+    const da = new Set([...m[0].matchAll(/<strong>([^<]*?)\s*:?\s*<\/strong>/g)].map(x => frGruppe(x[1].trim().replace(/\s*:$/, ''))));
+    const add = neueZeilen.map(frZeile).filter(Boolean).filter(([k]) => !da.has(frGruppe(k)));
     if (!add.length) return null;
     const i = m[0].lastIndexOf('</ul>'); if (i < 0) return null;
     const neuBlock = m[0].slice(0, i) + add.map(frLi).join('') + m[0].slice(i);

@@ -180,3 +180,4 @@ CJLY145737901AZ	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 8.33 > 1,3 x Referenz 
 CJYDQTJM00539-150	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 11.74 > 1,3 x Referenz 7.72
 CJWJWJYZ00887-337A252pc	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 16.34 > 1,3 x Referenz 10.04
 CJKH288803101AZ	2026-12-16	FREMDMARKE: julystar (Stift + Packung, Sichtprüfung + fremdmarke.py Kanarie)
+CJWJYEYE01268-Climbing	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 4.88 > 1,3 x Referenz 3.08

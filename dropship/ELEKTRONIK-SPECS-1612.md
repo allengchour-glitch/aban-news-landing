@@ -1,0 +1,71 @@
+# Elektronik-Spezifikationen (16.12.2026)
+
+Betreiber 16.12.: «spezifikationen zu wenig bei elektronik».
+
+## Messung vorher (Bulk-Export 16.12., `automation/elektronik_specs_1612.py --messen`)
+Als Elektronik gilt: Tag `elektronik`, eine Shopify-Kategorie unter «Electronics» oder ein Elektronik-Tag (drohne, kopfhoerer, lautsprecher, ladegeraet, powerbank, kamera, smartwatch, beamer usw.).
+
+| | vorher | nachher |
+|---|---|---|
+| aktive Elektronik-Produkte | 5'718 | 5'718 |
+| mit Faktenblock | 2'198 | 2'314 |
+| Median Zeilen (Produkte mit Block) | 3 | 3 |
+| Zeilen gesamt | 6'696 | 7'113 (+417) |
+| **Top 50 nach Sitzungen (30 T): mit Block** | **25** | **48** |
+| Top 50: Zeilen im Schnitt | 1.4 | 3.6 |
+| Top 50: höchstens 3 Zeilen | 44 | 28 |
+| Top 50: 5 Zeilen und mehr | 2 | 13 |
+
+Lauf: 200 Produkte geprüft (54 besuchte Elektronik-Seiten mit höchstens 5 Zeilen zuerst, dann Elektronik ohne Block), 149 geschrieben (113 neue Blöcke, 36 erweiterte), 408 Zeilen dazu. 3 FR-Seiten nachgezogen, die anderen 146 haben keine FR-Übersetzung des Texts. 2 Produkte hat CJ ausgelistet (1602002), sie wurden nach der bestehenden Regel auf Entwurf gesetzt (Tag `cj-entfernt`). CJ-Abfragen liefen über Konto 2: 1 Aufruf je Produkt, mit Zwischenspeicher, rund 200 Aufrufe für `product/query`.
+
+Beispiele: Die GPS-Drohne (5 Sitzungen) hatte 0 Zeilen und hat jetzt 10, darunter Akku 7.4 V/1500 mAh, Flugzeit 18–22 Min., Reichweite 1000 m und Ladezeit 120 Min. Der Mini-Projektor YG300 hatte 1 Zeile und hat jetzt 6. Neu steht dort die **native Auflösung 320 × 240**: Der Titel nennt «1080P», das ist aber nur die unterstützte Eingabe. Der MP3-Player hatte 3 Zeilen und hat jetzt 5 (Bluetooth 4.2, Akku 250 mAh). Die Kinder-Kameradrohne hatte 0 Zeilen und hat jetzt 9.
+
+## Ursache
+1. `extractSpecs` kannte nur rund 20 Schlüssel. Es las nur Schlüssel ohne Klammer und Komma. «Remote control distance (no interference, no obstruction): 1000 meters» fiel deshalb weg.
+2. Ein Wert kam nur durch, wenn jedes Wort darin eine Einheit war. «about 120 minutes», «folded 12.8*10*5.5cm» und «21 days or more» fielen deshalb weg.
+3. Für Akku, Flugzeit, Reichweite, Flughöhe, Bluetooth, WLAN, Auflösung, Schutzklasse (IP), Anschluss, Projektor-Daten und Speicher gab es gar keinen Schlüssel.
+4. Bei Packlisten:
+   - Zwischen «Packing list:» und «Camera*1» stehen bei CJ oft Leerzeilen. Die Folgezeile wurde dann nicht gefunden.
+   - Eine erste, ungezählte Inhaltszeile («Package Contents: Camera, accessories») brach die Suche ab.
+   - Elektronik-Gegenstände wie Drohne, Fernbedienung und Ladecase fehlten im Wörterbuch.
+5. Der Bestandslauf arbeitete nur Produkte **ohne** Block ab. Dünne Blöcke mit Material, Gewicht und «Batterie/Akku» wurden nie erweitert.
+
+## Neue Regel (`automation/cj_specs.mjs`, gilt auch für alle Importer)
+- `elektroZeilen()`: Felder Akku, Akku der Fernbedienung, Kapazität, Akkutyp, Ladezeit, Laufzeit, Flugzeit, Wiedergabezeit, Standby, Reichweite, Flughöhe, Bluetooth, WLAN, Auflösung (nativ/unterstützt/Kamera/Video), Leistung, Eingang, Ausgang, Spannung, Schutzklasse, Anschluss, Bildschirm, LCD-Panel, Projektionsgrösse/-technik, Lampen-Lebensdauer, Helligkeit, Treiber, Frequenzbereich, Speicherkarte, Speicher, Masse (gefaltet/aufgeklappt).
+- Für jedes Feld gilt eine **Pflicht-Einheit** und eine **Plausibilitätsspanne**. Ein unbekanntes Wort im Wert verwirft die Zeile. Nichts wird geraten.
+- **Kein Werbeversprechen ohne Beleg:**
+  - Flugzeit, Reichweite und Flughöhe tragen «(Herstellerangabe)». Die Reichweite trägt «ohne Hindernisse», wenn CJ das in der Klammer sagt.
+  - Eine Flugzeit gibt es nur bei Drohnen.
+  - Eine Flughöhe über 120 m wird nicht angezeigt, weil sie in der Schweiz nicht erlaubt ist.
+  - Schutzklasse gibt es nur als IPX-Code und nie bei Uhren, für die die Uhren-Wasserregel gilt.
+- Freitext nur in zwei eindeutigen Fällen: eine einzige Bluetooth-Version und eine einzige mAh-Zahl im Satz mit «battery».
+- Lieferumfang:
+  - Packlisten werden auch ohne Trennzeichen gelesen («Remote control * 1 storage bag * 1 …»).
+  - Bei Drohnen muss die Drohne selbst in der Liste stehen. Ändern die Varianten die Akku-Zahl, gibt es keine Zeile.
+  - Mindestens ein Gegenstand muss im Kopf des Titels stehen. Beim «Regenschirm mit Handy-Halterung» nennt CJ nur «Bracket * 1», deshalb gibt es dort keine Zeile.
+- `extractSpecs`: Eine Zahl ohne Einheit fällt weg (zum Beispiel «Bildschirmgrösse: 1.28», «Akku-Kapazität: 25+250», «Fassungsvermögen: 50»).
+- FR (`automation/lib/specs_fr.mjs`): Nur Seiten, die eine FR-Übersetzung des Texts haben, werden nachgezogen.
+  - Neue Zeilen werden nur übersetzt angehängt, wenn Schlüssel und jedes Wort bekannt sind.
+  - Synonyme gelten als gleich («Matériau» = «Matière»). Am 16.12. hat eine Doppelzeile beim Regenschirm diese Regel nötig gemacht; die Zeile wurde zurückgebaut.
+  - Registriert wird mit dem Digest des neuen DE-Texts. Danach wird zurückgelesen und `outdated` muss false sein.
+
+## Werkzeuge
+- Messen: `python3 automation/elektronik_specs_1612.py --lesen && python3 automation/elektronik_specs_1612.py --messen [--json datei]`
+- Liste erzeugen: `python3 automation/elektronik_specs_1612.py --liste 200` schreibt `dropship/_cj_specs_elektronik.txt` (besuchte Seiten zuerst).
+- Lauf (Deckel 200, Konto 2):
+  `CJ_KONTO=2 CJ_CACHE=<ordner> UPGRADE=1 LISTE=dropship/_cj_specs_elektronik.txt LIMIT=200 BESUCHT=0 VORN=0 BERICHT=dropship/_elektronik_specs_1612.jsonl SICHERUNG=dropship/_elektronik_specs_vor_1612.jsonl node automation/cj_specs_backfill.mjs`
+  (zuerst mit `DRY=1`).
+- Tests:
+  - `node automation/cj_specs_test.mjs` (alle grün)
+  - `node automation/cj_specs_mutation.mjs` (53 von 53 erkannt)
+  - `node automation/specs_fr_test.mjs` (alle grün)
+  - `node automation/textpolitur_test.mjs` (grün)
+- Sicherung: `dropship/_elektronik_specs_vor_1612.jsonl` enthält DE und FR vor dem Schreiben. Bericht je Produkt: `dropship/_elektronik_specs_1612.jsonl`.
+
+## Offen
+- Rest: Rund 3'400 aktive Elektronik-Produkte ohne Block und rund 1'650 mit höchstens 3 Zeilen. Jeder weitere Lauf erzeugt mit `--liste 200` eine neue Liste; Konto 2 erlaubt 1'000 `product/query` pro Tag. Es läuft noch kein Tagesjob.
+- Bei 39 von 200 Produkten gab es nichts Neues. CJ führt für sie keine weiteren belegten Daten.
+  - Häufig stehen die Daten nur auf Datenblatt-**Bildern**, zum Beispiel bei Kopfhörern und Ladegeräten. Vision/OCR wurde nicht gebaut.
+  - Varianten-Eigenschaften (`variantKey`, etwa «4K Dual power Version») sind keine strukturierten Daten und wurden bewusst nicht ausgewertet.
+- 4 Upgrades wurden abgelehnt, weil eine alte Zeile eines anderen Schreibers anders lautete, zum Beispiel M22 «Stromversorgung». Sie sind unangetastet geblieben.
+- Alte, unsaubere Zeilen in bestehenden Blöcken bleiben stehen («Bildschirmgrösse: 1.28», «7.4v 1800 mAh»). Der Upgrade-Weg löscht nie.

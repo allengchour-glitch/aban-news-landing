@@ -6,6 +6,16 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 19:56 · ✅ #1066 bezahlt (Lukas, F8 8K, Ersatz für #1061)
+Entwurf #D6 → Bestellung #1066 PAID CHF 65.87 (Rabatttitel auf «Anrechnung #1061 + Gutschein LUKAS10 + Sonderpreis» geändert, LUKAS10 danach deaktiviert). Engine-DRY: legt wegen «Verlust» (bewusst EK-Preis) nicht an und hätte «CJPacket EQ Sensitive» gewählt = die Linie, die die M22 zurückschickte. → Anlage von Hand nach Punkte-Reset (Erinnerung trig_01TWezAzbFYjkDzMK9cfjJcD 17.12. 00:15 UTC) mit CJPacket/YunExpress Sensitive. Lehre: Engine braucht Linien-Sperre für Drohnen (EQ Sensitive) + Freigabe-Schalter für bewusste Nullmarge.
+
+## 🔌 Elektronik-Spezifikationen zu dünn (2026-12-16)
+Betreiber: «spezifikationen zu wenig bei elektronik». GEMESSEN (`automation/elektronik_specs_1612.py`): 5'718 aktive Elektronik-Produkte, nur 2'198 mit Faktenblock, Median 3 Zeilen; Top 50 nach Sitzungen (30 T): 25 ohne Block, Schnitt 1.4 Zeilen.
+URSACHE: `extractSpecs` kannte ~20 Schlüssel, keine Klammer/Komma im Schlüssel («Remote control distance (no interference, no obstruction)»), Werte nur aus Einheitenwörtern («about 120 minutes» fiel weg); Akku/Flugzeit/Reichweite/Bluetooth/Auflösung/IP/Anschluss hatten gar keinen Schlüssel; Packliste nach Leerzeilen nicht gefunden, erste ungezählte Inhaltszeile brach ab; der Bestandslauf erweiterte dünne Blöcke nie.
+REGEL: `cj_specs.elektroZeilen()` (Pflicht-Einheit + Spanne je Feld, unbekanntes Wort → Zeile weg; Flugzeit/Reichweite/Flughöhe mit «Herstellerangabe», Flugzeit nur Drohnen, Flughöhe ≤ 120 m; Lieferumfang: Drohne muss drin sein, Akku-Zahl je Variante → keine Zeile, ein Gegenstand muss im Titelkopf stehen). `extractSpecs`: Zahl ohne Einheit fällt weg. FR: `lib/specs_fr.mjs` hängt nur übersetzbare neue Zeilen an, Synonyme («Matériau» = «Matière») gelten als gleich — Doppelzeile beim Regenschirm am 16.12. zurückgebaut.
+LAUF (Konto 2, Deckel 200, `cj_specs_backfill.mjs` mit `CJ_KONTO=2 CJ_CACHE LISTE UPGRADE=1 BERICHT SICHERUNG`): 149 geschrieben (113 neu, 36 erweitert), +408 Zeilen, 3 FR nachgezogen; Top 50: mit Block 25 → 48, Schnitt 1.4 → 3.6 Zeilen. Projektor YG300 zeigt jetzt «Native Auflösung: 320 × 240» statt nur «1080P» im Titel.
+Tests: `cj_specs_test.mjs` grün, `cj_specs_mutation.mjs` 53/53, `specs_fr_test.mjs` grün. Bericht `dropship/ELEKTRONIK-SPECS-1612.md`. Offen: ~3'400 ohne Block (kein Tagesjob), Datenblatt-Bilder (OCR) nicht gebaut.
+
 
 
 
@@ -24423,3 +24433,6 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 - 2026-12-16 · 🧐 **Prüfer Uhren-Wasser: 102 Texte hatten zerbrochene Sätze nach dem Ausschneiden («Die Uhr somit …», Stichpunkt «Design») + 4 übersehene Aussagen («im Wasser», «Wassersport») → Regel `satz_kaputt` (Py+JS), aus Sicherungen neu geschrieben, Nachscan 0/0.** `GEDAECHTNIS-JOURNAL.md` 16.12. 🧐
 - 2026-12-16 · ⌚ **Uhren-Wasseraussagen nur mit Datenblatt-Wert: 546 Uhren gesäubert (175 Titel ohne «wasserdicht», ≤3 ATM = «nicht zum Schwimmen», ohne Wert = «kein Prüfwert»), Regel `data/uhren_wasser_regel.json` in Importer (`wasserSicher`) + cj_specs; 625 warten auf CJ, Tageslauf 150/Tag.** `automation/uhren_wasser_beleg.py`
+
+## 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (🎁, aus CLAUDE.md verschoben am 16.12.2026 für die Elektronik-Specs-Zeile, Index über 70 KB)
+- 2026-12-16 · 🎁 **Warenkorb unter CHF 50 zeigt jetzt «Für CHF X mehr gratis liefern» mit 3 Kleinartikeln + Schnell-Hinzufügen (Schublade + Seite, DE/FR); Quelle MANUAL-Kollektion `warenkorb-ergaenzung`, Snippet nach dem bewachten Gratisversand-Block, Marke LX-WK-ERGAENZUNG-1612.** `automation/warenkorb_ergaenzung_1612.py`

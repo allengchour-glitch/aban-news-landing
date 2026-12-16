@@ -6882,3 +6882,4 @@ ps4-gamepad-rucken-erweiterungstaste-120512	gesetzt-5
 kabelloser-bluetooth-gamecontroller-mit-licht-839360	gesetzt-4
 kabelloses-bluetooth-gamepad-mit-vibration-222528	gesetzt-5
 gamepad-mit-somatosensorik-und-burst-funktion-710080	gesetzt-2
+microneedling-gerat-dg04-mit-zwei-akkus-622300	gesetzt-3

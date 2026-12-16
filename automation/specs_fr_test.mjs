@@ -11,6 +11,8 @@ const FR = '<p>Texte</p><div class="ls-produktdetails">\n<!--ls-feed-details--><
 const n = frNachziehen(FR, [['Material', 'Kunststoff'], ['Native Auflösung', '320 × 240'], ['Material2', 'x']], [['Native Auflösung', '320 × 240'], ['Leder', 'Leder']]);
 ok(n && n.neu === 1 && n.html.includes('<li><strong>Résolution native :</strong> 320 × 240</li></ul>') && n.html.includes('<strong>Matière :</strong> Plastique'), 'vorhandener FR-Block: nur übersetzbare NEUE Zeilen vor </ul> angehängt');
 ok(frNachziehen(FR, [], [['Material', 'Kunststoff']]) === null, 'Zeile schon im FR-Block → nichts zu tun');
+const FR2 = '<div class="ls-produktdetails">\n<h4>Détails du produit</h4>\n<ul>\n<li>\n<strong>Matériau :</strong> plastique, métal</li>\n<li>\n<strong>Dimensions :</strong> 28cm</li>\n</ul>\n</div>';
+ok(frNachziehen(FR2, [], [['Material', 'Kunststoff, Metall'], ['Masse', '28cm']]) === null, 'FR-Block mit «Matériau» = «Matière» → keine Doppelzeile (Regenschirm 16.12.)');
 const ohne = '<p>Texte</p><div style="background:#f7faf7">x</div>';
 const n2 = frNachziehen(ohne, [['Gewicht', 'ca. 60 g'], ['Bluetooth', '4.2']], [['Bluetooth', '4.2']]);
 ok(n2 && n2.html.indexOf('Détails du produit') < n2.html.indexOf('background:#f7faf7') && n2.neu === 2, 'kein FR-Block: ganzer Block vor dem Vertrauenskasten');

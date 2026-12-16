@@ -917,6 +917,32 @@ for (const k of reihe) {
       if (tor.rc === 4) { fs.appendFileSync(TOR_ABGELEHNT, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\t${tor.gruende.join(' · ')}\n`); quelleMerken('meisterwerk-4'); }
       continue;
     }
+    // 16.12.2026: Fremdmarken-Tor (automation/reel/fremdmarke.py) — «julystar» auf dem Lipliner-Reel CJKH288803101AZ las weder die OCR
+    // von schnitt.py noch die Jury (4 Standbilder, Herstellername erlaubt). Exit 5 = Marke im Bild → dauerhaft ins Tor-Ledger (Quelle),
+    // Exit 2 = kein Urteil → weiter (die Jury am Poster bleibt Tor).
+    { const fm = spawnSync('python3', ['automation/reel/fremdmarke.py', out], { encoding: 'utf8', timeout: 300000 });
+      const fz = (fm.stdout || '').trim().split('\n').pop() || '';
+      if (fm.status === 5) {
+        let mk = ''; try { mk = (JSON.parse(fz).marken || []).join(', '); } catch {}
+        console.log(`   ⛔ Fremdmarke im Bild: ${mk} → nicht in die Queue`);
+        fs.appendFileSync(TOR_ABGELEHNT, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\tFREMDMARKE: ${mk.slice(0, 80)}\n`); quelleMerken('fremdmarke');
+        continue;
+      }
+      console.log(`   Fremdmarken-Tor: ${fm.status === 0 ? 'sauber' : `kein Urteil (Exit ${fm.status}) — Jury entscheidet`}`); }
+    // 16.12.2026: Gemini-Jury VOR «ready» (wie die Bild-Reels, bild_reel_auswahl.py): bisher urteilte sie erst am Poster — neue Reels standen
+    // «ready» in der Queue, wurden von social_vorlauf verplant und fielen dann zu 5 von 8 durch (VIDEO-NACHSCHUB-1612.md). Gleiche Caption wie
+    // in der Queue (Cache-Treffer am Poster). Exit 4 = durchgefallen → Tor-Ledger (endgültig, wie Bild-Reels); Exit 2 = kein Urteil → nächster Lauf.
+    if (process.env.JURY_IM_MOTOR !== '0') {
+      const jr = spawnSync('python3', ['automation/gemini_jury.py', out, '--caption', cap, '--typ', 'reel'], { encoding: 'utf8', timeout: 600000 });
+      let jv = {}; try { jv = JSON.parse((jr.stdout || '').trim().split('\n').pop() || '{}'); } catch {}
+      if (jr.status === 4) {
+        console.log(`   ⛔ Jury ${jv.schnitt ?? '?'}: ${String(jv.gruende || '').slice(0, 140)} → nicht in die Queue`);
+        fs.appendFileSync(TOR_ABGELEHNT, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\tJURY ${jv.schnitt ?? '?'}: ${String(jv.gruende || '').replace(/\s+/g, ' ').slice(0, 120)}\n`); quelleMerken('jury');
+        continue;
+      }
+      if (jr.status !== 0) { console.log(`   Jury ohne Urteil (Exit ${jr.status}) → nächster Lauf, kein Ledger`); continue; }
+      console.log(`   Jury ✓ ${jv.schnitt} (erstes Bild ${jv.noten?.erstes_bild ?? '?'})`);
+    }
     const datei = `reel_${k.pid}.mp4`;
     // 01.10.2026 Grow-Plan (300 GB, Video-Upload wieder offen — gemessen: stagedUploads VIDEO ohne userErrors, Test-Reel
     // READY, cdn.shopify.com antwortet 206 video/mp4): Ablage ZUERST im Shopify-CDN. Das Repo (681 MB in social/reels/)
