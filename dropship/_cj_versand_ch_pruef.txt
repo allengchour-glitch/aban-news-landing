@@ -21384,3 +21384,8 @@ leichter-wanderrucksack-mit-grossem-volumen-613800	2512090558111614000	16	15.03	
 nagelbad-pulver-set-769856	1621406300053712896	0	-	KEINE CH-Option → DRAFT	landeseite
 nagelverlangerungs-gel-kit-15ml-022592	1609467362170908672	3	6.32	ok	landeseite
 einfarbiger-uv-led-nagellack-777152	1569225731174051840	3	5.52	ok	landeseite
+nagellack-set-base-matt-glanz-225536	1451786027470557184	3	6.91	ok	landeseite
+manikure-3d-spray-paint-gel-12-farben-set-627712	1425634117810262016	3	13.34	ok	landeseite
+edelstahl-besteck-set-615800	2604050533211616200	1	43.83	ok	landeseite
+titanium-antihaft-bratpfanne-fur-zuhause-621000	2602050549081621400	11	51.90	ok	landeseite
+reisebecher-fur-sie-473ml-oder-591ml-610200	2607010242451611100	16	8.73	ok	landeseite
