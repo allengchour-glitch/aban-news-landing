@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~21:00 UTC · 🛒 Handy-Kaufleiste mit Knopftext (Folgeaufgaben 5 + 13)
+- **Ursache:** nicht der lange Titel — Horizon versteckt unter 750 px die Knopf-Beschriftung für jedes Produkt (1×1 px clip, Knopf 52 px quadratisch). Neu `LX-KNOPFTEXT-1612` (nur CSS, `automation/knopftext_1612.py`): «In den Warenkorb»/«Ajouter au panier», Titel gekürzt, «Auswählen» bleibt. Gemessen Kristall-Set 390 px 52×52 Symbol → 149×52 Text (Leiste 68 px), Rizinus-Leiste 92 → 74 px; live bestätigt. Punkt 13 (Mega-Menü FR) war schon am 07.12. erledigt, nur nachgemessen. Bericht `dropship/THEME-KLEIN-1612.md`.
+- **Lehre:** «Rizinus /fr/» leitet auf DE um — ein FR-Test dort prüft Deutsch. Den Kaufleisten-Zustand vor dem Schreiben per eingespritztem CSS im echten Browser testen (deterministisch, unabhängig vom Edge-Cache).
+
 ## 2026-12-16 ~20:45 UTC · 🔍 Prüfer Hautpflege-Masken + CJ-Queue
 Masken: 9 live bestätigt; Altfehler `velo`→Velours und Kompositum `latexmask` in `MASKE_NICHT_HAUT` behoben (Kanarien), Rhinestone-Maske Typ/beauty nachgezogen. Queue: 49 sauber, «new year photo backdrop» (Silvester) gestrichen → 48 offen. Details: Abschnitt «Prüfung» in dropship/HAUTPFLEGE-MASKEN-1612.md und dropship/CJ-QUEUE-1612.md.
 
