@@ -113,6 +113,33 @@ def unversandt_warnung(stati, h):
     return ""
 
 
+# 16.12.2026 (LX1061 → LX1066): CJ vergibt für «CJPacket Sensitive», «CJPacket EQ Sensitive» und «Ordinary VIP» nach CH dieselbe Sendung
+# beim Spediteur equick (Nummer «EQKPT…», trackingProvider equick_Standard; GEMESSEN 16.12. an LX1056–LX1066, nur «YT»-Linien gehen an
+# Yunexpress). LX1061 (M22-Drohne, EQ Sensitive) kam am 14.12. in Shanghai als verbotener Artikel zurück («Returned to Original depot»),
+# CJ wollte danach «CJPacket Sensitive Z» mit Aufpreis. Eine Drohne/ein Akkupack mit EQKPT-Nummer ist deshalb ein Rücklauf-Risiko, auch wenn
+# freightCalculate die Linie anbietet. Nur Hinweis, nichts wird blockiert; quittiert wird je LX in dropship/_drohne_equick_quittiert.txt
+# (eine LX-Nummer je Zeile, z. B. nach bestätigtem Linienwechsel im CJ-Ticket).
+import re as _re
+DROHNE_AKKU = _re.compile(r"drohne|quadcopter|quadrocopter|\bfpv\b|powerbank|ersatz-?akku|akku-?pack|lipo", _re.I)
+EQ_QUITTUNG = os.path.join(REPO, "dropship", "_drohne_equick_quittiert.txt")
+
+
+def drohne_equick_warnung(texte, eintraege, quittiert=()):
+    """texte = Titel/Variantentitel der Positionen; eintraege = {lx: watch-Eintrag}. → Warnzusatz oder ''."""
+    if not any(DROHNE_AKKU.search(t or "") for t in texte):
+        return ""
+    lx = [k for k, e in eintraege.items() if str(e.get("tracking") or "").upper().startswith("EQK")
+          and e.get("status") in ("CREATED", "IN_CART", "UNPAID", "UNSHIPPED", "SHIPPED") and k not in quittiert]
+    return f" ⚠️ Drohne/Akku über equick ({', '.join(lx)}): Rücklauf-Risiko → CJ-Ticket: Linie wechseln (vgl. LX1061)" if lx else ""
+
+
+def _eq_quittiert(pfad=None):
+    try:
+        return {z.strip().split()[0] for z in open(pfad or EQ_QUITTUNG, encoding="utf-8") if z.strip() and not z.startswith("#")}
+    except OSError:
+        return set()
+
+
 # 03.12.2026 (Routine «Bestand-vor-Zahlung», Spähtrupp kasse/signale): Wartet ein CJ-Auftrag auf Zahlung, soll der Betreiber VOR dem Bezahlen sehen,
 # ob CJ die Menge überhaupt hat — sonst zahlt er für Ware, die CJ nicht liefern kann (Lehre #1006/#1009: «aktiv» ≠ lagernd). NUR LESEN:
 # 1 Detail-Abfrage (shopping/order/getOrderDetail → productList[{vid, quantity}]) + 1 Bestands-Abfrage je Position
@@ -491,6 +518,22 @@ def selbsttest():
     with contextlib.redirect_stdout(leer_aus):
         _bestellungen(holen=lambda: ([], ""), watch={}, jetzt=jetzt)
     faelle += [(leer_aus.getvalue().strip(), "BESTELLUNGEN: 0 offen")]
+    # 16.12.2026: Drohne/Akku über equick (LX1061 kam aus Shanghai zurück)
+    _eq = {"tracking": "EQKPT8613821026YQ", "status": "UNSHIPPED"}
+    faelle += [(drohne_equick_warnung(["8K Drohne für Profi-Aufnahmen F8 · 8K · Gimbal"], {"LX1066": _eq}).startswith(" ⚠️ Drohne/Akku über equick (LX1066)"), True),
+               (drohne_equick_warnung(["M22 Drohne mit 6K-Kamera"], {"LX1061": {"tracking": "EQKPT1", "status": "SHIPPED"}}) != "", True),
+               (drohne_equick_warnung(["Powerbank 20000 mAh"], {"LX1": _eq}) != "", True),
+               (drohne_equick_warnung(["8K Drohne"], {"LX1066": {"tracking": "YT2634900701478860", "status": "UNSHIPPED"}}), ""),   # Yunexpress
+               (drohne_equick_warnung(["8K Drohne"], {"LX1066": {"tracking": "EQKPT1", "status": "DELIVERED"}}), ""),               # angekommen
+               (drohne_equick_warnung(["Kinder-Telefonuhr mit vielen Sprachen"], {"LX1062": _eq}), ""),                             # Uhr ≠ Drohne
+               (drohne_equick_warnung(["LED Wasserwellen Projektionsleuchte"], {"LX1065": _eq}), ""),
+               (drohne_equick_warnung(["8K Drohne"], {"LX1066": _eq}, {"LX1066"}), ""),                                           # quittiert
+               (drohne_equick_warnung(["8K Drohne"], {}), "")]                                                                   # noch kein Auftrag
+    ebuf = io.StringIO()
+    with contextlib.redirect_stdout(ebuf):
+        _o66 = _o(90066, 3, [CJS]); _o66["lineItems"]["nodes"][0].update({"title": "8K Drohne", "variantTitle": "F8"})
+        _bestellungen(holen=lambda: ([_o66], ""), watch={"LX90066": _eq}, jetzt=jetzt)
+    faelle += [("Drohne/Akku über equick (LX90066)" in ebuf.getvalue(), True)]
     ok = all(a == b for a, b in faelle)
     for i, (a, b) in enumerate(faelle):
         print(f"  {'OK  ' if a == b else 'FEHL'} Fall {i + 1}: {a}")
@@ -513,7 +556,7 @@ def _orders_holen(token_pfad="/tmp/cj_shop_token.txt", oeffnen=None):
          'sortKey:CREATED_AT,reverse:true){nodes{name createdAt displayFulfillmentStatus '
          'totalPriceSet{shopMoney{amount}} '
          'refunds(first:3){id totalRefundedSet{shopMoney{amount}} transactions(first:5){nodes{kind status amountSet{shopMoney{amount}}}}} '
-         'lineItems(first:20){nodes{title sku}}}}}')
+         'lineItems(first:20){nodes{title variantTitle sku}}}}}')
     req = urllib.request.Request(f"https://{SHOP}/admin/api/2026-01/graphql.json",
         data=json.dumps({"query": q}).encode(),
         headers={"X-Shopify-Access-Token": tok, "Content-Type": "application/json"})
@@ -603,6 +646,10 @@ def _bestellungen(holen=None, watch=None, jetzt=None):
             if not lx and ohne_skus and "cj" not in fam:
                 st += f", kein Bestellweg für {', '.join(ohne_skus)[:80]}"
             warn = warn or unversandt_warnung([watch[k].get("status") for k in lx], h)
+            texte = [f"{li.get('title') or ''} {li.get('variantTitle') or ''}" for li in o["lineItems"]["nodes"]]
+            eqw = drohne_equick_warnung(texte, {k: watch[k] for k in lx}, _eq_quittiert())
+            if eqw:
+                warn = (warn + eqw) if warn else eqw
             # 19.10.2026 (Betreiber «1024 check? mail? wo ist es»): von Hand bestellte Ware (Mister DTF, A-Post ohne Sendungsnummer)
             # hat keinen Abgleich — ohne diese Frist stand #1024 acht Tage ohne ⚠️ da. Zusage 3–5 Arbeitstage + A-Post ≈ 8 Tage.
             if not warn and h > 240 and any(str(watch[k].get("status", "")).startswith("MANUELL") for k in lx):
