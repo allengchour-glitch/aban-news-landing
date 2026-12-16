@@ -1283,10 +1283,10 @@
 #ohne-treffer 2026-12-14 search:hanging closet organizer
 #done search:foldable wardrobe storage box
 # 2026-12-16 queue_auffuellen.py: 49 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
-search:snow sled for kids
-search:snowboard gloves waterproof
-search:ski boot carry bag
-search:ski carrier strap
+#ohne-treffer 2026-12-16 search:snow sled for kids
+#done search:snowboard gloves waterproof
+#ohne-treffer 2026-12-16 search:ski boot carry bag
+#ohne-treffer 2026-12-16 search:ski carrier strap
 search:ski pass holder lanyard
 search:snowball maker clip
 search:balaclava ski mask fleece

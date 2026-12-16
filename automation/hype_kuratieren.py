@@ -160,9 +160,12 @@ THEMEN = {
         r'Kerzenw[äa]rmer|Candle[- ]?Warmer|Aroma[- ]?Diffus|Duftdiffus|Duftlampe|'
         r'Aromatherapie[- ]?(?:Diffusor|Lampe)|[ÖO]l[- ]?Diffusor', re.I),
     # ⚠️ «Bürste» allein trifft Haarbürsten, «Trimmer» trifft Bartschneider → Tier-Anker Pflicht.
+    # ⚠️ 17.12. (Prüfung): «6 Tierhaar-Bürsten-Set» = Gesichtsbürsten MIT Tierhaar-Borsten
+    # (productType Hautpflege) landete hier → Kosmetik-Wörter ausgeschlossen.
     "Haustier-Fellpflege": re.compile(
+        r'^(?!.*(?:Gesicht|Make[- ]?up|Kosmetik|Pinsel|Puder|Schmink|Rasier|Bart|B[üu]rsten[- ]?Set)).*(?:'
         r'(?:Haustier|Hunde|Katzen|Tierhaar|Fell)[- ]?(?:b[üu]rste|k[äa]mm|Trimmer|'
-        r'Schermaschine|Pflegehandschuh)|Fellpflege|Entfilzungs', re.I),
+        r'Schermaschine|Pflegehandschuh)|Fellpflege|Entfilzungs)', re.I),
     # ⚠️ «Sealer» allein trifft Fugen-/Lacksiegel → Beutel/Folie als Anker.
     "Beutelverschliesser": re.compile(
         r'Beutelverschlie|Beutelversiegel|Folienschwei[sß]|Bag[- ]?Sealer|'
@@ -213,8 +216,9 @@ THEMEN = {
     # ⚠️ «Roller» allein trifft Ice Roller, Jade Roller, Farbroller und Tretroller →
     # Fussel/Tierhaar als Pflicht-Anker.
     "Tierhaar-Fusselrolle": re.compile(
+        r'^(?!.*(?:Gesicht|Make[- ]?up|Kosmetik|Pinsel|Puder|Schmink|Rasier|Bart|B[üu]rsten[- ]?Set)).*(?:'
         r'Fusselrolle|Fusselb[üu]rste|Tierhaarentferner|Tierhaar[- ]?(?:Rolle|B[üu]rste)|'
-        r'Pet[- ]?Hair[- ]?Remover', re.I),
+        r'Pet[- ]?Hair[- ]?Remover)', re.I),
     "Futterautomat": re.compile(
         r'Futterautomat|Futterspender|Automatischer?[- ]?(?:Futter|Napf)|'
         r'Wasserspender[- ]?(?:f[üu]r )?(?:Katze|Hund|Haustier)', re.I),
@@ -772,7 +776,10 @@ def selbsttest_themen():
     """19.10.2026: Kanarien für die neuen/verengten Muster (deutsche Komposita: «Hundekuscheldecke», «Powerbank für Heizwesten», «Auto-Heizkissen»…) und
     für den Stecker-Beleg. Ohne Netz."""
     fehler = []
-    faelle = [("Hygiene-Gadget", "Babyflaschen Sterilisator – kompakt & USB-betrieben", False), ("Hygiene-Gadget", "UV Sterilisator Box für Handy", True),
+    faelle = [("Haustier-Fellpflege", "6 Tierhaar-Bürsten-Set", False), ("Haustier-Fellpflege", "Make-up-Pinsel aus Tierhaar-Bürste", False),
+              ("Tierhaar-Fusselrolle", "Gesichts-Tierhaarbürste", False), ("Haustier-Fellpflege", "Katzenbürste mit Knopf zur Selbstreinigung", True),
+              ("Tierhaar-Fusselrolle", "Tierhaar-Fusselrolle für Sofa", True),
+              ("Hygiene-Gadget", "Babyflaschen Sterilisator – kompakt & USB-betrieben", False), ("Hygiene-Gadget", "UV Sterilisator Box für Handy", True),
               ("Wärme & Kuschel", "Auto-Heizkissen mit 12V Stromversorgung", False), ("Wärme & Kuschel", "Heizkissen für den Nacken", True),
               ("Wärme & Kuschel", "Automatische Heizdecke", True), ("Smoothie-Mixer", "Elektrischer Stabmixer mit Mixbecher", False),
               ("Smoothie-Mixer", "Smoothie Maker tragbar", True), ("Nackenmassagegerät", "Intelligentes Nacken- und Schultermassagegerät", True),
