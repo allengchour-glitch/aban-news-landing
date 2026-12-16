@@ -21477,3 +21477,6 @@ haustierbett-jurte-ganzjahrig-fur-hunde-katzen-622500	2608071057211623200	16	10.
 kuhlweste-mit-reflektorstreifen-633900	2608070930181634500	0	-	KEINE CH-Option → DRAFT	landeseite
 multifunktionaler-manueller-slicer-605000	2608070907491606200	11	39.65	ok	landeseite
 moderne-minimalistische-wandleuchte-622600	2608070835251623200	16	14.84	ok	landeseite
+druckerhohender-duschkopf-mit-filtration-607200	2608070652241608100	16	11.61	ok	landeseite
+reise-kompressionsbeutel-set-6-teilig-610700	2608070628241611300	16	13.18	ok	landeseite
+faltbarer-waschekorb-aus-oxford-stoff-602600	2608070620031603500	11	34.14	ok	landeseite
