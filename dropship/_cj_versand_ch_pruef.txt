@@ -21652,3 +21652,14 @@ tailliertes-blumenkleid-mit-puffarmeln-639100	2608071444381639700	16	9.29	ok	lan
 katzenkratzer-636100	2604140202061636500	16	20.97	ok	landeseite
 maus-spielzeug-mit-beleuchtung-fur-katzen-621800	2604030832471622200	7	5.92	ok	landeseite
 interaktives-zerrspielzeug-fur-hunde-603500	2603260719561603900	16	6.33	ok	landeseite
+matt-lippenstift-set-635600	2608070110141636300	3	7.29	ok	landeseite
+feuchtigkeitsdichtes-4-fach-gewurz-set-mit-lof-604400	2608080719011605400	16	9.29	ok	landeseite
+wand-gewurzregal-mit-schubladen-639400	2608080711321630500	16	10.22	ok	landeseite
+schaum-sprueher-615300	2607141121301615900	7	12.09	ok	landeseite
+romantische-nachtwasche-601300	2608070300031602000	16	10.85	ok	landeseite
+asymmetrisches-midi-kleid-622200	2608061252231622900	16	10.39	ok	landeseite
+schlanke-maxi-kleid-623200	2608061042561623800	16	7.43	ok	landeseite
+lockenkleid-mit-unregelma-igem-saum-635200	2608061015551636000	16	8.54	ok	landeseite
+neckholder-bodycon-minikleid-mit-offener-rucke-618000	2608060743211618700	16	10.55	ok	landeseite
+elegantes-satin-abendkleid-mit-meerjungfrauen-622900	2608060635541623600	16	11.61	ok	landeseite
+tailliertes-langarm-kleid-mit-reverskragen-607100	2608060526021608200	16	12.50	ok	landeseite
