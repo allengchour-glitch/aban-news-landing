@@ -2360,6 +2360,16 @@ def main(argv=None):
             raise ValueError('--out fehlt')
         text = dict(titel1=a.titel, titel2=a.titel2, preis=a.preis, hook=hook) if (a.titel or a.preis or hook) else None
         pr = render(P_, a.out, text=text, crf=a.crf, arbeitsordner=ao)
+        # 16.12.2026: scheitert NUR die Loop-Naht eines «natuerlichen» Loops, einmal mit der 0,4-s-Ueberblendung aufs erste Bild neu
+        # rendern (Regel 11: «sonst 0,4-s-Ueberblendung»). GEMESSEN 16.12. Motor-Lauf 19:55–20:13: 5 von 7 Render-Ausfaellen waren
+        # «Loop-Naht» — der Schnitt selbst war in Ordnung, nur Ende und Anfang passten nicht zusammen. Das Tor bleibt gleich streng.
+        if (not pr['ok'] and pr['verstoesse'] and all(v.startswith('Loop-Naht') for v in pr['verstoesse'])
+                and (P_.get('loop') or {}).get('art') != 'ueberblendung' and os.environ.get('SCHNITT_NAHT_RETTEN', '1') != '0'):
+            alt_naht = pr['verstoesse'][0]
+            P_['loop'] = dict(art='ueberblendung', dauer=0.4, grund='Loop-Naht-Rettung: ' + alt_naht)
+            P_['entscheidungen'].append(dict(schritt='loop', entscheidung='0,4-s-Ueberblendung aufs erste Bild (zweiter Render)',
+                                             grund=f'{alt_naht} — natuerlicher Loop passt nicht, Regel 11 erlaubt die Ueberblendung'))
+            pr = render(P_, a.out, text=text, crf=a.crf, arbeitsordner=ao)
         pr['cjk_ocr'] = bool(A['ocr'].get('chi_sim'))
         logp = a.log or (os.path.join(ao, os.path.basename(a.out) + '.schnitt.json') if ao else a.out + '.schnitt.json')
         json.dump(dict(analyse={k: v for k, v in A.items() if k != 'profil'}, plan=P_, pruefung=pr), open(logp, 'w'),
