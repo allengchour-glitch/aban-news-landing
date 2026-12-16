@@ -21679,3 +21679,6 @@ zahncreme-619700	2608080705171610400	3	7.75	ok	landeseite
 holz-reparaturpaste-626700	2608080656271629600	3	7.47	ok	landeseite
 elektrischer-rasierer-fur-gesicht-korper-604200	2608080630391605200	7	6.46	ok	landeseite
 doppelseitiges-klebeband-extra-stark-603400	2608080624041604200	16	6.72	ok	landeseite
+solar-uberwachungskamera-v360pro-outdoor-nacht-600700	2608080621321602700	7	30.96	ok	landeseite
+business-automatikschirm-mit-holzgriff-603700	2608080613411604800	16	14.09	ok	landeseite
+gepolsterter-velo-sattel-fur-hohen-komfort-600500	2608080558441601400	16	25.60	ok	landeseite
