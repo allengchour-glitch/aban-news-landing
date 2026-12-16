@@ -15,6 +15,9 @@ Gründe:
   unshipped_5d   bezahlter CJ-Auftrag (UNSHIPPED) seit ≥ 120 h ohne Versand  (= bestell_ampel.unversandt_warnung)
   drohne_equick  Drohne/Akkupack mit equick-Nummer (EQKPT…), noch nicht quittiert (= bestell_ampel.drohne_equick_warnung,
                  Text wie dropship/LX1066-VERSAND-1612.md; Quittung nach Linienwechsel: dropship/_drohne_equick_quittiert.txt)
+  drohne_linie_vorab  16.12.2026: Bestellmotor fand für eine Drohne/ein Akkupack KEINE drohnentaugliche Linie und legte den Auftrag
+                 nicht an (cj_order_engine + versand_risiko, Vorab-Datei dropship/_cj_drohne_vorab.jsonl). Mail fragt CJ VOR der Anlage
+                 nach einer Linie; fällt weg, sobald LX<nr> bei CJ steht (Watch) oder der Eintrag älter als VORAB_TAGE ist.
 
 Keine Personendaten: nur LX-/SD-/Sendungsnummern und Produktart. Kein Geld: einen Aufpreis bestätigt nur der Betreiber.
 
@@ -34,6 +37,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bestell_ampel as BA  # noqa: E402  (gleiche Regeln wie die Ampel, keine Kopie)
+import versand_risiko as VR  # noqa: E402  (16.12.2026: Vorab-Fälle des Bestellmotors)
 
 REPO = BA.REPO
 GESENDET = os.path.join(REPO, "dropship", "_cj_mail_gesendet.tsv")
@@ -41,7 +45,8 @@ QUEUE = os.path.join(REPO, "dropship", "_cj_mail_queue.jsonl")
 AN = "support@cjdropshipping.com"
 SPERRTAGE = 5
 TAGESDECKEL = 5
-GRUENDE = ("unshipped_5d", "drohne_equick")
+GRUENDE = ("unshipped_5d", "drohne_equick", "drohne_linie_vorab")
+VORAB_TAGE = 14
 EQ_STATI = ("CREATED", "IN_CART", "UNPAID", "UNSHIPPED")   # SHIPPED = schon unterwegs → keine Linienwechsel-Bitte mehr
 
 
@@ -76,6 +81,24 @@ def faelle(nodes, watch, jetzt, quittiert=(), sd_von=None):
                     ware = next((t.strip() for t in texte if BA.DROHNE_AKKU.search(t)), "")[:60]
                     aus.append(dict(basis, grund="drohne_equick", ware=ware))
         except Exception:  # noqa: BLE001  — ein kaputter Eintrag darf die anderen nicht verdecken
+            continue
+    return aus
+
+
+def faelle_vorab(eintraege, watch, jetzt, tage=VORAB_TAGE):
+    """Vorab-Einträge des Bestellmotors → Fälle «drohne_linie_vorab». Weg, sobald LX bei CJ steht oder der Eintrag zu alt ist."""
+    aus = []
+    for e in eintraege or []:
+        try:
+            lx = str(e["lx"])
+            if any(k.startswith(lx) for k in watch or {}):
+                continue
+            h = (jetzt - _ts(e["erstellt"])).total_seconds() / 3600
+            if h > tage * 24:
+                continue
+            aus.append({"lx": lx, "nr": lx[2:], "h": round(h, 1), "tracking": "", "sd": "", "ware": (e.get("ware") or "")[:60],
+                        "angebot": list(e.get("angebot") or [])[:12], "grund": "drohne_linie_vorab"})
+        except Exception:  # noqa: BLE001
             continue
     return aus
 
@@ -117,7 +140,20 @@ def text(f):
     """→ (betreff, body). Englisch, höflich, nur Auftrags-/Sendungsnummern."""
     ref = f"{f['sd']} / {f['lx']}" if f.get("sd") else f["lx"]
     tr = f" (tracking {f['tracking']})" if f.get("tracking") else ""
-    if f["grund"] == "unshipped_5d":
+    if f["grund"] == "drohne_linie_vorab":
+        ware = f" ({f['ware']})" if f.get("ware") else ""
+        angebot = "; ".join(f.get("angebot") or []) or "-"
+        betreff = f"Which line accepts this drone to Switzerland? – before we place order {f['lx']}"
+        body = (f"Hello CJ team,\n\n"
+                f"We want to place order {f['lx']}{ware} to Switzerland. The item is a drone / contains lithium batteries.\n\n"
+                f"The freight calculator offers us only these lines: {angebot}.\n"
+                f"CJPacket Sensitive and CJPacket EQ Sensitive go to Switzerland via equick, which rejected our drone order "
+                f"SD2612091920100643700 (LX1061) as a prohibited item; it was returned to the Shanghai depot on 14.12. "
+                f"In ticket T202612160913055881 you suggested \"CJPacket Sensitive Z\".\n\n"
+                f"Please tell us which line accepts this item to Switzerland (e.g. CJPacket Sensitive Z or YunExpress Sensitive) "
+                f"and the shipping price, so we can place the order on that line. We have not placed the order yet.\n\n"
+                f"Thank you!\nLuxeStyle CH")
+    elif f["grund"] == "unshipped_5d":
         tage = int(f["h"] // 24)
         betreff = f"Order {ref} paid over {tage} days ago, still not shipped – please check"
         body = (f"Hello CJ team,\n\n"
@@ -146,7 +182,8 @@ def zeile(due, sperr):
         if sperr:
             z += " · gefragt/gesperrt: " + ", ".join(f"{s['lx']} {s['grund']} ({s.get('letzte', '')})" for s in sperr[:6])
         return z
-    teile = ", ".join(f"{f['lx']} ({'unversandt ' + str(int(f['h'] // 24)) + ' T' if f['grund'] == 'unshipped_5d' else 'Drohne/Akku über equick'})"
+    art = {"drohne_equick": "Drohne/Akku über equick", "drohne_linie_vorab": "Drohne: keine sichere Linie, nicht angelegt"}
+    teile = ", ".join(f"{f['lx']} ({'unversandt ' + str(int(f['h'] // 24)) + ' T' if f['grund'] == 'unshipped_5d' else art[f['grund']]})"
                       for f in due)
     return (f"⚠️ CJ-MAIL FÄLLIG: {teile} → senden an {AN} (Sitzung, Zoho ALS info@, Thread vorher lesen). "
             f"Text: python3 automation/cj_nachfrage_queue.py --text <LX> <grund>; danach --quittieren <LX> <grund> zoho <Message-ID>")
@@ -169,7 +206,7 @@ def lauf(trocken=False, holen=None, watch=None, jetzt=None):
     if nodes is None:
         return f"CJ-MAIL: unklar ({grund})", []
     watch = BA._watch_lesen() if watch is None else watch
-    fs = faelle(nodes, watch, jetzt, BA._eq_quittiert())
+    fs = faelle(nodes, watch, jetzt, BA._eq_quittiert()) + faelle_vorab(VR.vorab_lesen(), watch, jetzt)
     due, sperr = faellig(fs, gesendet_lesen(), jetzt)
     if not trocken:
         tmp = QUEUE + ".tmp"
@@ -270,6 +307,21 @@ def selbsttest():
     ok("lauf trocken liefert Zeile", z.startswith(("⚠️ CJ-MAIL", "CJ-MAIL")))
     z, _ = lauf(trocken=True, holen=lambda: (None, "kein Token"), watch=watch, jetzt=jetzt)
     ok("Ausfall → unklar, nie «nichts fällig»", z == "CJ-MAIL: unklar (kein Token)")
+    # 16.12.2026: Vorab-Fall «drohne_linie_vorab» (Bestellmotor fand keine drohnentaugliche Linie)
+    pv = os.path.join(d, "vorab.jsonl")
+    VR.vorab_merken("LX1080", "M22 Drohne", VR.NUR_ORD_EQ, pfad=pv, jetzt=jetzt - dt.timedelta(hours=1))
+    VR.vorab_merken("LX1071", "F8 Drohne", VR.F8[:2], pfad=pv, jetzt=jetzt - dt.timedelta(days=15))
+    VR.vorab_merken("LX1066", "F8 Drohne", VR.F8[:2], pfad=pv, jetzt=jetzt - dt.timedelta(hours=2))
+    fv = faelle_vorab(VR.vorab_lesen(pv), watch, jetzt)
+    ok("Vorab: frischer Fall fällig, alter (15 T) und schon angelegter (LX1066 im Watch) nicht", [f["lx"] for f in fv] == ["LX1080"])
+    b, t = text(fv[0])
+    ok("Vorab-Text: LX, Angebot, LX1061, «not placed», keine @", "LX1080" in b and "CJPacket EQ Ordinary" in t and "LX1061" in t
+       and "not placed the order yet" in t and "@" not in t)
+    dv, _ = faellig(fv, [{"datum": "2026-12-16T22:40Z", "lx": "LX1080", "grund": "drohne_linie_vorab", "weg": "zoho", "notiz": ""}], jetzt)
+    ok("Vorab: nach Quittung 5 T gesperrt (Ledger wie dort)", dv == [])
+    ok("Vorab: Zeile nennt «keine sichere Linie»", "keine sichere Linie" in zeile(fv, []))
+    quittieren("LX1080", "drohne_linie_vorab", "zoho", "msg-2", pfad=p, jetzt=jetzt)
+    ok("Vorab: quittieren nimmt den neuen Grund an", gesendet_lesen(p)[-1]["grund"] == "drohne_linie_vorab")
     print("SELBSTTEST", "OK" if not fehler else f"FEHLER ({len(fehler)}: {fehler})")
     return 1 if fehler else 0
 

@@ -42,6 +42,7 @@ import os as _os_takt, sys as _sys_takt
 _sys_takt.path.insert(0, _os_takt.path.join(_os_takt.environ.get('REPO', '/home/user/aban-news-landing'), 'automation'))
 from cj_takt import takt  # 21.09.: reservierte Startzeiten gegen CJs 1/s-Drossel
 import cj_sku  # 20.10.2026: EINE Quelle für «ist das eine CJ-SKU?» (siehe dort)
+import versand_risiko  # 16.12.2026: Drohne/Li-Akkupack nie über equick (LX1061 zurück nach Shanghai) — gleiche Regel wie bestell_ampel
 # 07.10.2026 (Betreiber «bei bestellung sofort alles erledigen und mir den paylink schicken»): jede Bestellung, die
 # den Betreiber braucht (bezahlen ODER Fehler), geht sofort als Handy-Nachricht raus (ntfy, einmal je Schlüssel).
 try:
@@ -541,6 +542,7 @@ def fracht(produkte, land="CH"):
     return opts
 
 
+DROHNE_VORAB = "dropship/_cj_drohne_vorab.jsonl"   # 16.12.2026: Vorab-Fälle für cj_nachfrage_queue (relativ zum Arbeitsordner wie LEDGER)
 FRACHT_KONTEXT = {}   # 27.11.: setzt der Aufrufer (lx), damit das Protokoll die Bestellung kennt
 
 
@@ -797,7 +799,25 @@ def main(host=None):
             melde(f"{o['name']}-versand", f"⚠️ Bestellung {o['name']}: kein CJ-Versand nach {LAENDER[land][0]}", f"CJ bietet für diese Ware keine Versandoption nach {LAENDER[land][0]} — Kunde informieren oder erstatten.")
             continue
         vk = float(o["totalPriceSet"]["shopMoney"]["amount"])
-        wahl, hinweise = waehle_versand(opts, ware_usd, vk)
+        texte = [f"{li.get('title') or ''} {li.get('variantTitle') or ''}" for li in items]
+        if versand_risiko.ist_drohne_akku(texte):
+            # 16.12.2026 (LX1061/LX1064/LX1066): «CJPacket (EQ) Sensitive»/«Ordinary VIP» = equick, equick weist Drohnen ab. Nur Vorzugslinien
+            # (Z → YunExpress Sensitive → YT/Yun) ohne Sperrliste dropship/_versand_sperre_drohne.txt; keine erlaubte → NICHT anlegen, CJ-Mail vorab.
+            wahl, dh = versand_risiko.waehle_drohne(opts)
+            if wahl is None:
+                ware = next((t.strip() for t in texte if versand_risiko.DROHNE_AKKU.search(t)), "")
+                print(f"  {o['name']}: ⚠️ DROHNE: keine drohnentaugliche Linie → CJ-Mail (angeboten: "
+                      f"{', '.join(str(x.get('logisticName')) for x in opts)}) — nicht angelegt", flush=True)
+                if not DRY:
+                    versand_risiko.vorab_merken(f"LX{nr}", ware, opts, pfad=DROHNE_VORAB)
+                    melde(f"{o['name']}-drohne-linie", f"⚠️ Bestellung {o['name']}: Drohne, keine sichere Linie",
+                          "CJ bietet nach CH nur Linien über equick (weist Drohnen ab, vgl. LX1061). Auftrag NICHT angelegt; "
+                          "die CJ-Mail «drohne_linie_vorab» liegt in der Queue (cj_nachfrage_queue.py).", mit_link=False)
+                continue
+            _, hinweise = waehle_versand([wahl], ware_usd, vk)      # Verlust-/Laufzeit-Hinweise wie bisher, nur für die gewählte Linie
+            hinweise = dh + hinweise
+        else:
+            wahl, hinweise = waehle_versand(opts, ware_usd, vk)
         gesamt = ware_usd + wahl["logisticPrice"]
         marge = vk - gesamt * USD_CHF
         flag = ("  ⚠️ " + " · ".join(hinweise)) if hinweise else ""
@@ -943,7 +963,7 @@ def selbsttest():
     Antwort von createOrderV2 → angelegt ja/nein, Ledger-Zeile, Text im Log, Push (Titel-Teil, mit Zahllink ja/nein)."""
     import tempfile, io, contextlib
     g = globals()
-    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen", "server_lebt")}
+    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen", "server_lebt", "DROHNE_VORAB")}
     jetzt = dt.datetime.now(dt.timezone.utc)
     SV, CL = "ubuntu-4gb-nbg1-1", "vm"
     EIGEN = {"orderNum": "LX9001", "cjOrderId": "SDTESTLX9001", "orderId": "SDTESTLX9001", "orderStatus": "UNPAID"}
@@ -1023,6 +1043,22 @@ def selbsttest():
          "anderer Rechner war schneller", None, "CJ-1234567890123", None, False, STDF, False, {}, False),
         ("Server LEBT: 1 min alte Bestellung → die Cloud wartet weiter (wie bisher)", CL, 1, [], None, None, OK200, False, None,
          "Cloud wartet 45 min", None, "CJ-1234567890123", None, False, STDF, False, {}, True),
+        # 16.12.2026 (LX1061/LX1064/LX1066): Drohne/Akkupack nie über equick — Optionen GEMESSEN (versand_risiko.M22/F8/KLEIN)
+        ("Drohne M22: nur Vorzugslinie → YunExpress Sensitive statt EQ Sensitive 14.65", SV, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD",
+         "+ YunExpress Sensitive $16.47", ZAHL, "CJ-1234567890123", None, False, versand_risiko.M22, False, {}, True,
+         "M22 Drohne mit 4K- oder 6K-Kamera und bürstenlosem Motor"),
+        ("Drohne F8: YunExpress Sensitive 26.04 (nicht CJPacket Sensitive 24.45)", SV, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD",
+         "+ YunExpress Sensitive $26.04", ZAHL, "CJ-1234567890123", None, False, versand_risiko.F8, False, {}, True,
+         "8K Drohne für Profi-Aufnahmen F8"),
+        ("Drohne, nur equick/Ordinary angeboten → NICHT angelegt, CJ-Mail vorab, Push ohne Link", SV, 1, [], None, None, OK200, False, None,
+         "DROHNE: keine drohnentaugliche Linie → CJ-Mail", ("Drohne, keine sichere Linie", False), "CJ-1234567890123", None, False,
+         versand_risiko.NUR_ORD_EQ, False, {}, True, "M22 Drohne", True),
+        ("Kinderuhr (keine Risikoklasse): billigste Linie wie bisher (CJPacket YT Ordinary 7.86)", SV, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD",
+         "+ CJPacket YT Ordinary $7.86", ZAHL, "CJ-1234567890123", None, False, versand_risiko.KLEIN, False, {}, True,
+         "Kinder-Telefonuhr mit vielen Sprachen"),
+        ("Powerbank: YunExpress Sensitive 9.03 statt YT Ordinary 7.86", SV, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD",
+         "+ YunExpress Sensitive $9.03", ZAHL, "CJ-1234567890123", None, False, versand_risiko.KLEIN, False, {}, True,
+         "Powerbank 20000 mAh"),
     ]
     fehler = selbsttest_cj_einmal() + selbsttest_punkte()
     # 06.12.2026 (Rang 5): jede Bedingung von ohne_bestellweg() einzeln — die Bestellfälle unten fangen nur Körbe OHNE CJ-Position, die CJ-Bedingung braucht diesen Direktaufruf
@@ -1164,6 +1200,8 @@ def selbsttest():
             fall_wiederholt = fall[15] if len(fall) > 15 else False
             fall_li = fall[16] if len(fall) > 16 else {}                      # 06.12.2026 (Rang 5): zusätzliche Positionsfelder (requiresShipping, isGiftCard)
             fall_server_lebt = fall[17] if len(fall) > 17 else True           # 08.12.2026: Vorgabe «Server lebt» → die Cloud wartet wie in allen älteren Fällen
+            fall_titel = fall[18] if len(fall) > 18 else "T"                   # 16.12.2026: Titel der Position (Drohnen-Linie)
+            fall_vorab = fall[19] if len(fall) > 19 else False               # 16.12.2026: Vorab-Fall für die CJ-Mail erwartet
             fall_skus = list(fall_sku) if isinstance(fall_sku, (list, tuple)) else [fall_sku]   # … und Körbe mit mehreren Positionen
             vorrang_aufrufe = []
             lesungen, angelegt, pushes = [liste1, liste2, liste3], [], []
@@ -1190,15 +1228,16 @@ def selbsttest():
             bestellung = {"name": "#9001", "createdAt": created, "totalPriceSet": {"shopMoney": {"amount": "40.00"}},
                           "shippingAddress": {"name": "Test", "address1": "Weg 1", "city": "Bern", "zip": "3000",
                                               "countryCodeV2": "CH", "phone": "+41 79 000 00 00"},
-                          "customer": {}, "lineItems": {"nodes": [dict({"title": "T", "quantity": 1, "sku": sk, "variantTitle": None}, **fall_li)
+                          "customer": {}, "lineItems": {"nodes": [dict({"title": fall_titel, "quantity": 1, "sku": sk, "variantTitle": None}, **fall_li)
                                                                    for sk in fall_skus]}}
             ledger = tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt"); ledger.close()
+            vorab_pfad = ledger.name + ".vorab.jsonl"
             g.update(cj=fake_cj, offene_bestellungen=lambda: [bestellung], token_pruefen=lambda: True,
                      vid_fuer=lambda sku, vt, _v=fall_vid: _v,
                      fracht=lambda p, land="CH", _f=fall_fracht: _f,
                      vorrang_und_wiederholen=lambda: vorrang_aufrufe.append(1) or True,
                      server_lebt=lambda _l=fall_server_lebt: _l,
-                     LEDGER=ledger.name, DRY=False,
+                     LEDGER=ledger.name, DRY=False, DROHNE_VORAB=vorab_pfad,
                      _push=lambda schl, titel, text, klick=None, **kw: pushes.append((titel, text, klick)))
             log = io.StringIO()
             if fall_wiederholt:
@@ -1212,6 +1251,9 @@ def selbsttest():
             os.environ.pop("CJ_VORRANG_WIEDERHOLT", None)
             zeilen = open(ledger.name).read().splitlines()
             os.unlink(ledger.name)
+            vorab_da = os.path.exists(vorab_pfad)
+            if vorab_da:
+                os.unlink(vorab_pfad)
             ist_ledger = None if not zeilen else zeilen[0].split("\t")[1]
             if soll_push is None:
                 push_ok = not pushes
@@ -1220,7 +1262,8 @@ def selbsttest():
                            and (soll_push[1] or "nicht" in pushes[0][1].lower() or "nichts" in pushes[0][0].lower()))
             ok = ((bool(angelegt) == soll_an) and len(angelegt) <= 1 and len(zeilen) <= 1
                   and (ist_ledger is None if soll_ledger is None else (ist_ledger or "").startswith(soll_ledger))
-                  and soll_text in log.getvalue() and push_ok and len(vorrang_aufrufe) == (1 if fall_vorrang else 0))
+                  and soll_text in log.getvalue() and push_ok and len(vorrang_aufrufe) == (1 if fall_vorrang else 0)
+                  and vorab_da == fall_vorab)
             fehler += not ok
             print(f"  {'OK  ' if ok else 'FEHL'} {name}: angelegt={angelegt or '—'} Ledger={zeilen or '—'} "
                   f"Push={[(p[0], 'Link' if p[2] else 'ohne Link') for p in pushes] or '—'}")

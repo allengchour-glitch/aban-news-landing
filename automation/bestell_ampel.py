@@ -120,7 +120,7 @@ def unversandt_warnung(stati, h):
 # freightCalculate die Linie anbietet. Nur Hinweis, nichts wird blockiert; quittiert wird je LX in dropship/_drohne_equick_quittiert.txt
 # (eine LX-Nummer je Zeile, z. B. nach bestätigtem Linienwechsel im CJ-Ticket).
 import re as _re
-DROHNE_AKKU = _re.compile(r"drohne|quadcopter|quadrocopter|\bfpv\b|powerbank|ersatz-?akku|akku-?pack|\blipo\b(?!-?laser)", _re.I)   # 16.12. Prüfer: «lipo» traf Lipolyse/Lipo-Laser/Lipobalm
+from versand_risiko import DROHNE_AKKU   # 16.12.2026: EINE Regel mit dem Bestellmotor (cj_order_engine wählt für diese Klasse keine equick-Linie)
 EQ_QUITTUNG = os.path.join(REPO, "dropship", "_drohne_equick_quittiert.txt")
 
 
