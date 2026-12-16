@@ -119,9 +119,9 @@ def text(f):
     tr = f" (tracking {f['tracking']})" if f.get("tracking") else ""
     if f["grund"] == "unshipped_5d":
         tage = int(f["h"] // 24)
-        betreff = f"Order {ref} paid {tage} days ago, still not shipped – please check"
+        betreff = f"Order {ref} paid over {tage} days ago, still not shipped – please check"
         body = (f"Hello CJ team,\n\n"
-                f"Our order {ref}{tr} to Switzerland was paid {tage} days ago and is still shown as unshipped.\n\n"
+                f"Our order {ref}{tr} to Switzerland was paid more than {tage} days ago and is still shown as unshipped.\n\n"
                 f"Could you please check the status and tell us the expected dispatch date? If an item is out of stock "
                 f"or cannot be shipped to Switzerland on this line, please let us know right away so we can inform our customer.\n\n"
                 f"Thank you!\nLuxeStyle CH")
@@ -135,7 +135,7 @@ def text(f):
                 f"you then moved it to \"CJPacket Sensitive Z\".\n\n"
                 f"Please switch this order to a line that accepts drones / lithium batteries to Switzerland (e.g. CJPacket "
                 f"Sensitive Z or YunExpress Sensitive) and confirm the new line and tracking number before dispatch. If there is "
-                f"a price difference, please tell us the amount first; we will confirm it.\n\n"
+                f"a price difference, please tell us the amount first; we will reply before you charge anything.\n\n"
                 f"Thank you!\nLuxeStyle CH")
     return betreff, body
 

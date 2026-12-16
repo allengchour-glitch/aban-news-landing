@@ -36,3 +36,8 @@ CJ-Aufträge bezahlen (Auto-Pay nur ab USD 2000 Guthaben), Aufpreis bei Linienwe
 - Bestellmotor: Drohnen gar nicht erst auf equick legen. Bewusst offen, weil der Linienname den Spediteur nicht verrät (siehe LX1066-Bericht). Die Mail-Automatik fängt es nach dem Anlegen ab.
 - `kategorie_ki.py` bricht bei leerem Groq ab. Ein Ersatz-Prüfer würde die Unabhängigkeit der zwei Prüfer brechen, das braucht einen eigenen Entwurf.
 - Judge.me-Altbestand ausblenden: Trockenlauf steht aus.
+
+## Prüfung (unabhängiger Prüfer, 16.12. ~22:15 UTC)
+- Bestanden. Selbsttests grün: cj_nachfrage_queue, ask_wache 36/36, ch_lager_profil 17, bestell_ampel, test_hetzner_ruhe_ampel, test_ampel_delta 237/237. items.json gültig, Klickliste baut (11 Punkte).
+- Kanarien gegen Live-Daten (bestell_ampel): LX1062 fällig, LX1065/LX1063 nicht, LX1064/LX1066 als Portal-Ticket gesperrt. Ledger-Probe mit Wegwerf-Datei: 1. Lauf 3 fällig → quittiert → 2. Lauf «nichts fällig», Queue leer.
+- Korrigiert: Mailtext «paid 5 days ago» → «more than 5 days ago» (Shopify zeigt 6 T); Drohnen-Text «we will confirm it» → «we will reply before you charge anything» (keine Zahlungszusage). Kein Zahlungs-API-Aufruf, keine Personendaten, nichts gesendet.
