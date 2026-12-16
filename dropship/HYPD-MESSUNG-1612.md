@@ -33,3 +33,27 @@ Nichts geschrieben, keine Change-Drafts. Frische Berichte wurden nicht neu gemes
 5. **Startseite: TTFB 2,0 s und Ranking-Verlust (Pos. 8,1 → 14,6).** Beleg: GSC −6 Klicks, Laborwert TTFB 1,99 s (Produktseite 0,70 s), 1,47 MB HTML, 921 interne Links, 37 H2-Reihen. Autonom: **ja, mit Live-Datei + Sicherung**. Umsetzung: Reihen unterhalb des ersten Bildschirms kürzen (37 Abschnitte → ~15), Bilder ohne `alt` ergänzen, blockierende Skripte prüfen; danach `lp_audit_instant` nachmessen. Echter PageSpeed-Wert bleibt offen (braucht eigenen API-Schlüssel).
 
 Nebenbefund: Kollektionen mit 100–240 Impr. stehen alle auf Pos. 40–76 — kein Snippet-Hebel; Wirkung des laufenden Kollektionstext-Versuchs 21.12./28.12. abwarten.
+
+## Umgesetzt (16.12.2026 ~21:15–21:35 UTC, Bauer)
+Sicherung vorher: `dropship/_hypd_fix_vor_1612.jsonl` (Produkt-SEO + FR, Artikel komplett inkl. FR-Übersetzung). Alles zurückgelesen.
+
+**Hebel 1 — Rizinusöl-Wickel (Produkt `gid://shopify/Product/16592643817863`):**
+- SEO-Titel: «Rizinusöl-Wickel Set für Bauch & Nacken kaufen | LuxeStyle» → **«Rizinusöl-Wickel kaufen · Bauch, Nacken, Set ab CHF 16.90»** (57 Z.).
+- Meta: «…mit Knöpfen, Klett oder Gummiband, auch als Set. Versand in der Schweiz ab CHF 4.90, gratis ab CHF 50.» → **«Wiederverwendbarer Rizinusöl-Wickel aus Stoff: Bauchwickel ab CHF 16.90, Set Bauch + Nacken CHF 22.90. Knöpfe, Klett oder Gummiband, 4 Farben. Versand CH ab CHF 4.90.»**
+- FR meta_title/meta_description nachgezogen («… set dès CHF 16.90», «… Livraison en Suisse dès CHF 4.90»).
+
+**Hebel 1 — Ratgeber `rizinusoel-wickel-anwendung-anleitung` (Article 1002487841153):** Der Meta-Titel versprach «über Nacht, Dauer», der Text beantwortete beides nicht.
+- 2 neue FAQ (DE, sichtbar + FAQPage-JSON-LD, jetzt 6 Fragen): «Wie lange und wie oft …?» (20–45 Min., keine feste Regel) und «Kann man den Wickel über Nacht tragen?» (Unterlage, gut schliessen, Hauttest, bei Reizung abnehmen). Kein Heilversprechen.
+- Produktkarte oben: «Wiederverwendbar und waschbar, mit Knöpfen oder Klett» (waschbar ist durch CJ nicht belegt) → «Wiederverwendbar, mit Knöpfen, Klett oder Gummiband. Bauchwickel ab CHF 16.90, Set Bauch + Nacken CHF 22.90».
+- «Im Doppelpack (z. B. Bauch + Nacken) 5 % günstiger» war falsch (das Set ist EIN Artikel) → «Ab 2 Stück 5 % Rabatt, ab 3 Stück 10 % (auch gemischt, im Warenkorb abgezogen)» (= aktive automatische Rabatte, Sammlung mengenrabatt-ab-2-stueck).
+- Veralteter Satz «Die Ausführungen in Khaki sind als … mit Knöpfen erhältlich» → «Es gibt sie in Khaki, Weiss, Rosa und Schwarz: als Bauchwickel, Nackenwickel oder Set».
+- FR-Artikeltext NICHT angefasst (Shopify führt ihn als veraltet; FR-Seite des Ratgebers ist kein Suchtreffer).
+- IndexNow: beide URLs gemeldet (HTTP 200).
+
+**Regel/Wächter:** `automation/seo_preis_wache.py` (--pruefen / --selbsttest) prüft, dass jeder «CHF x» in SEO-Titel/Meta (DE+FR) ein aktueller Variantenpreis ist und «ab/dès» = kleinster Preis; Produktliste `dropship/_seo_preis_produkte.txt`. In `tools/taegliche_pruefungen.py` als SEO-PREIS + SEO-PREIS-TEST. Erster Lauf: 1 Produkt, 0 Befunde.
+
+**Hebel 3 Ads / Change-Drafts:** Kein neuer Draft. Gemessen in HYPD: beide Google-Ads-Kampagnen sind bereits PAUSED (Uhren-Test 1205 seit 13.12., Draft ns798v0…, Betreiber «ja pausieren»; Weihnachtspyjamas pausiert), und die Ausschlussliste «Uhren Ausschluesse 1612» (95 Phrasen, Draft ns78nqpd…) wurde heute 18:23 UTC angewendet. Der vorgeschlagene Pause-Draft ist damit erledigt; ein weiterer Draft auf pausierten Kampagnen hätte keine Wirkung.
+
+**Nicht umgesetzt (bewusst):** Hebel 2 GA4-Pixel = Betreiber-Klick (Shopify → Einstellungen → Kundenereignisse: einen der Pixel 402751879/403079559 löschen). Hebel 4 Fortura-Preise = nur gemeldet (EK-Boden-Trockenlauf offen). Hebel 5 Startseite = Theme parallel in Arbeit (Theme-Knopf-Workflow), nicht angefasst.
+
+**Nachmessung:** 30.12.2026 GSC (28 T) für `/products/rizinusol-wickel-wiederverwendbar-bauch-nacken` und den Ratgeber — Basis: Produkt 51 Klicks/977 Impr./CTR 5,2 %; Abfrage «rizinusöl wickel» CTR 1,0 % Pos. 8,8; Ratgeber CTR 1,7 % Pos. 10.
