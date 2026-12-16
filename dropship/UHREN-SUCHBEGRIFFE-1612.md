@@ -4,7 +4,7 @@ Anlass: 8 Uhren-Seiten mit bezahltem Verkehr ohne Warenkorb (`VERKAUFSKLASSE-161
 
 ## Ergebnis
 
-- **Google «Uhren-Test 1205» (24606001564), 02.–16.12.:** 9'293 Impressionen, 97 Klicks, **CHF 45.51**, 0 Käufe (Google). Stand 16.12.: Kampagne **PAUSIERT** (nicht von diesem Lauf).
+- **Google «Uhren-Test 1205» (24606001564), 02.–16.12.:** 9'293 Impressionen, 97 Klicks, **CHF 45.51**, 0 Käufe (Google). Stand 16.12.: Kampagne **PAUSIERT** seit 13.12. 21:07 UTC (Betreiber «ja Uhren stoppen», HYPD-Entwurf `ns798v0f…`, applied).
 - Sichtbar sind nur Suchbegriffe mit genug Volumen: 57 Klicks / CHF 26.34 (500 Begriffe gelesen, alle mit Klick dabei). 40 Klicks / CHF 19.17 verschweigt Google.
 - **Verschwendet (gemessen, sichtbarer Teil): CHF 22.22 in 48 Klicks = 84 % der sichtbaren Kosten.** Nur **9 Klicks / CHF 4.12** gingen an passende Suchen (Herrenuhr, Armbanduhr, Automatik, Chronograph).
 - Die Kampagne verkauft im Wesentlichen an Leute, die eine bestimmte Marke suchen (Swatch, Casio, Parkside/Lidl, Fossil …). Das erklärt die Seiten ohne Warenkorb besser als der Preis.
@@ -95,7 +95,7 @@ Regeln: Marke = fremde Marke oder Händler (wir führen keine Marken); Info/Repa
 
 ## Entwurf (nichts angewendet)
 
-- **Google: HYPD-Entwurf `ns78nqpdbjp14jrrp5g047639s8m70h5`** (Status validated, 97 Schritte, 0 Warnungen): neue Ausschlussliste «Uhren Ausschluesse 1612» mit **95 Phrasen**, nur an «Uhren-Test 1205» gehängt. Bewusst NICHT drin: «antik/alte» (die Mahagoni-Taschenuhr passt dazu), «günstig/billig», englische Suchen.
+- **Google: HYPD-Entwurf `ns78nqpdbjp14jrrp5g047639s8m70h5`** (Status validated, 97 Schritte, 0 Warnungen): neue Ausschlussliste «Uhren Ausschluesse 1612» mit **95 Phrasen**, nur an «Uhren-Test 1205» gehängt. ⚠️ Die Begründung im Entwurf nennt CHF 22.67 / Damen-Kinder CHF 1.00: dort ist «ferrari uhr für kinder» (0.45) doppelt gezählt; richtig sind **CHF 22.22** (Prüfer 16.12., GAQL-Summen 9'293/97/45.51 bestätigt). Bewusst NICHT drin: «antik/alte» (die Mahagoni-Taschenuhr passt dazu), «günstig/billig», englische Suchen.
 - **Microsoft: kein Entwurf möglich** (Konto in HYPD nicht ausgewählt). Dieselbe Liste liegt bereit in `dropship/google-ads-0512/ausschluesse_1612.json`. Die Kampagne hat seit 07.12. schon 117 Ausschluss-Phrasen (u. a. Rolex, Casio, Swatch, Reparatur, Batterie).
 - Ausschlüsse: swatch, casio, parkside, lidl, curren, holzkern, calvin klein, aldi, fossil, migros, interdiscount, bulova, predator, kelton, bering, lige, adidas, wenger, richelieu, coop, armani, festina, diesel, trendhim, geneva, lotus, swiss military, police, john sterling, charles delon, tissot, amazon, cadola, daniel hechter, delorean, bellevue, boccia, auriol, dhgate, alfa romeo, corvette, rolex, omega, seiko, citizen, garmin, manor, tag heuer, victorinox, mondaine, michael kors, guess, tommy hilfiger, hugo boss, daniel wellington, g-shock, ice watch, naviforce, temu, aliexpress, galaxus, reparatur, batterie, batteriewechsel, gebraucht, occasion, replica, replicas, remontoir, rubis, vente en ligne, reloj, relojes, relogio, relogios, satovi, hodinky, saat, orologio, orologi, horloge, ceas, ceasuri, kinder, kinderuhr, kids, enfant, jungen, jungs, mädchen, damen, damenuhr, damenuhren, femme, umhängeuhr
 
