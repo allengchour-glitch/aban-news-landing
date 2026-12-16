@@ -44,6 +44,12 @@
 
 
 
+
+## 2026-12-16 🛒 Galaxus + Lieferanten geprüft (dropship/GALAXUS-LIEFERANTEN-1612.md)
+- Galaxus offiziell: CH-Firmen brauchen HANDELSREGISTER-Eintrag (fehlt → harter Blocker); MWST rechnet Galaxus selbst (Plattformbesteuerung, +8.1 % für Kundin), keine MWST-Nummer nötig; Import im eigenen Namen + Händler als Absender (Ziff. 3.4/9.4) + GTIN Pflicht → CJ-Direktversand faktisch ausgeschlossen; nur Fortura-Lagerware denkbar; Haftpflicht CHF 3 Mio., CH-Retourenadresse. Gebühren 7–20 % je Typ.
+- Lieferanten: Shopcom AG (CH, Feed, neutraler Lieferschein; Antrag 05.08. + Nachfrage 29.11. unbeantwortet → Betreiber ruft an), Bonsana AG (CH-Lager, keine Mindestmenge; Gmail-Entwurf an sales@ fertig 16.12.), dropXL (EU-Lager, EUR 30/Mt, KYC/DDP vorher schriftlich klären).
+- Offen beim Betreiber: HR-Eintrag ja/nein (Voraussetzung Galaxus); Bonsana-Entwurf senden.
+
 ## 2026-12-16 💰 Verkaufs-Hebel-Lauf + UID überall
 - Workflow wf_75be125b-adb (4 Späher + 2 Prüfer, nur lesen): 29 Befunde, 25 halten. ChatGPT-Korb-Rate fällt vor Weihnachten (10 % → 3 %), weil Direktversand erst im Januar ankommt. Rohdaten: /tmp/claude-0/.../tasks/wlct2nryd.output
 - Umgesetzt: (a) UID CHE-177.461.187 auf Seiten impressum/agb/agb-luxestyle/warum-luxestyle + Policies CONTACT/PRIVACY/TOS (+FR «IDE») — Sicherung /tmp/uid_*_vor_1612.json (Personendaten, nicht ins Repo); (b) Weiterleitung /products/personalisierte-sternzeichen-halskette-610600 → personalisierte-ketten (die übrigen 7 DRAFT-Pfade hatten schon eine); (c) 71 Spielsachen/Plüsch ab CH-Lager mit Tag weihnachten + geschenkwelt-kinder + weihnachten-chlager-1612 (Liste dropship/_weihnachten_chlager_1612.json) — nach 24.12. «weihnachten» wieder entfernen.

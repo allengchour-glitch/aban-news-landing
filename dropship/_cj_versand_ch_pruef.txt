@@ -20518,3 +20518,12 @@ midi-kleid-mit-v-ausschnitt-und-blumenmuster-619700	2608030204251610700	16	10.32
 elegante-morgenrobe-aus-eisseide-618600	2608030139361619500	-	-	unklar 0  rest=None	landeseite
 elegantes-strickkleid-mit-spitze-und-neckholde-610200	2608020805511610800	16	10.70	ok	landeseite
 off-shoulder-mesh-tragerloses-maxikleid-620100	2608020537321620800	16	11.00	ok	landeseite
+figurbetontes-a-linien-kleid-im-ethno-stil-624500	2608020308341625200	16	9.29	ok	landeseite
+langes-a-linien-kleid-mit-rundhals-und-print-620000	2608020254431620800	16	13.06	ok	landeseite
+herren-stretch-langarmshirt-schnelltrocknend-623500	2608030553141624200	16	12.07	ok	landeseite
+mittelalterliches-performance-hemd-fur-herren-606900	2607310301381607500	16	9.10	ok	landeseite
+herren-langarmhemd-aus-oxford-baumwolle-616400	2607300843591617200	16	8.54	ok	landeseite
+herren-bademantel-aus-baumwolle-fur-herbst-win-600000	2608020511141600600	16	10.09	ok	landeseite
+retro-mantel-mit-reissverschluss-und-hahnentri-636800	2608010321321637500	16	12.36	ok	landeseite
+leichte-kapuzenjacke-fur-herren-611400	2608010320561612000	16	10.71	ok	landeseite
+eleganter-langarm-blazer-mit-anzugkragen-607700	2607311008421608400	16	12.89	ok	landeseite
