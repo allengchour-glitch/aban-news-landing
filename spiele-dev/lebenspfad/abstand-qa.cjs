@@ -1,7 +1,7 @@
 /* Abstand halten: Figuren, Begleiter, Autos und feste Dekoration durchdringen sich nicht.
    Prüft (1) Standbilder mit 4 Figuren, Familien und Autos, (2) fremde Geometrie im Standraum jedes Feldes
    und im Laufweg zwischen den Feldern, (3) die Münze über den Meilensteinen, (4) echte Züge mit vier
-   Spielenden: kleinster Abstand in jedem Bild. Standbilder nutzen die Test-Hilfen __lp.family/__lp.state;
+   Spielenden: kleinster Abstand in jedem Bild, (5) Wahrzeichen der Felder und neue Gesten. Standbilder nutzen die Test-Hilfen __lp.family/__lp.state;
    Teil 4 bedient nur die Knöpfe.  LP_BASE, LP_OUT, LP_CHROME, LP_TURNS */
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
@@ -21,7 +21,7 @@ const TOL=0.02,TURNS=+(process.env.LP_TURNS||10);
     await p.locator('#startBtn').click();await p.waitForFunction(()=>__lp.state()&&__lp.world().pawns.length>0);await p.waitForTimeout(2500);
     return {ctx,p};
   }
-  const clearance=p=>p.evaluate(()=>{const B=__lp.bodies();let min=9,pair='';for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const c=Math.hypot(B[i].x-B[j].x,B[i].z-B[j].z)-B[i].r-B[j].r;if(c<min){min=c;pair=B[i].id+'/'+B[j].id;}}return {n:B.length,min:+min.toFixed(3),pair};});
+  const clearance=p=>p.evaluate(()=>{const A=__lp.bodies(),B=A.filter(b=>!b.fest).concat(A.filter(b=>b.fest)),nb=A.filter(b=>!b.fest).length;let min=9,pair='';for(let i=0;i<nb;i++)for(let j=i+1;j<B.length;j++){const c=Math.hypot(B[i].x-B[j].x,B[i].z-B[j].z)-B[i].r-B[j].r;if(c<min){min=c;pair=B[i].id+'/'+B[j].id;}}return {n:nb,fest:B.length-nb,min:+min.toFixed(3),pair};});
   try{
     // ---------- 1) Standbilder ----------
     let {ctx,p}=await start(4,false);
@@ -101,12 +101,56 @@ const TOL=0.02,TURNS=+(process.env.LP_TURNS||10);
       const hk2=Object.keys(gd.hit);ok(hk2.length===0,'grössere Bodendinge stehen nicht in anderer Geometrie',hk2.slice(0,10).map(k=>k+'×'+gd.hit[k]).join('; ')+(hk2.length>10?' … '+hk2.length:''));
       res.bodendetails={stats:gd.stats,minField:gd.minField,minLane:gd.minLane,treffer:gd.hit};
     }else ok(false,'Bodendetails vorhanden','window._lpGroundDetail fehlt');
+    // ---------- 2c) Wahrzeichen der Felder: neben dem Weg, nicht in anderer Geometrie ----------
+    const fd=await p.evaluate(()=>{
+      const D=window._lpFieldDetail;if(!D)return null;const W=__lp.world(),T=THREE,F=W.fields;
+      const seg=(px,pz,a,b)=>{const dx=b.x-a.x,dz=b.z-a.z;let t=((px-a.x)*dx+(pz-a.z)*dz)/(dx*dx+dz*dz||1);t=Math.max(0,Math.min(1,t));return Math.hypot(px-a.x-dx*t,pz-a.z-dz*t);};
+      const lanes=[];for(let i=0;i<F.length;i++){const f=F[i];const add=j=>{if(F[j]&&Math.hypot(F[j].x-f.x,F[j].z-f.z)<12)lanes.push([f,F[j]]);};if(f.nxt!==undefined)add(f.nxt);else if(i<143)add(i+1);if(f.fork)add(f.fork.b);}
+      let minLane=9,minDisc=9,minOwn=9,minPair=9;const P=D.placements;
+      P.forEach((q,a)=>{lanes.forEach(l=>{minLane=Math.min(minLane,seg(q.x,q.z,l[0],l[1])-q.r);});
+        F.forEach((f,i)=>{const rr=f.disc.geometry.parameters.radiusTop,d=Math.hypot(q.x-f.x,q.z-f.z)-q.r-rr;if(d<minDisc)minDisc=d;if(i===q.field)minOwn=Math.min(minOwn,Math.hypot(q.x-f.x,q.z-f.z));});
+        for(let b=a+1;b<P.length;b++)minPair=Math.min(minPair,Math.hypot(q.x-P[b].x,q.z-P[b].z)-q.r-P[b].r);});
+      W.scene.updateMatrixWorld(true);const own=o=>{for(let q=o;q;q=q.parent)if(/LPFieldDetail/.test(q.name||''))return true;return false;};
+      const cell=4,grid=new Map();P.forEach((q,i)=>{const k=Math.floor(q.x/cell)+','+Math.floor(q.z/cell);(grid.get(k)||grid.set(k,[]).get(k)).push(i);});
+      const hit={},v=new T.Vector3(),m=new T.Matrix4();let verts=0;
+      function test(o,mat,label){const pos=o.geometry.attributes.position;if(!pos)return;for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(mat);verts++;const gx=Math.floor(v.x/cell),gz=Math.floor(v.z/cell);
+        for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const L=grid.get((gx+a)+','+(gz+c));if(!L)continue;for(const qi of L){const q=P[qi],dx=v.x-q.x,dz=v.z-q.z;if(dx*dx+dz*dz>q.r*q.r)continue;
+          if(v.y<q.y+0.14||v.y>q.y+q.h)continue;hit['Feld '+q.field+' ('+q.type+')|'+label]=(hit['Feld '+q.field+' ('+q.type+')|'+label]||0)+1;}}}}
+      W.scene.traverse(o=>{if(!o.isMesh||!o.geometry||own(o)||W.pawns.some(pw=>{for(let q=o;q;q=q.parent)if(q===pw)return true;return false;}))return;for(let q=o;q;q=q.parent)if(!q.visible)return;
+        let nm=o.name||'';for(let q=o.parent;q&&!nm;q=q.parent)nm=q.name||'';nm=(nm||o.geometry.type).replace(/:-?\d+,-?\d+$/,'');if(/terrain|Terrain/.test(nm))return;
+        const big=o.geometry.boundingSphere&&o.geometry.boundingSphere.radius>60&&!o.isInstancedMesh;if(big&&/Plane|lp-terrain/.test(nm+o.geometry.type))return;
+        if(o.isInstancedMesh){for(let k=0;k<o.count;k++){o.getMatrixAt(k,m);m.premultiply(o.matrixWorld);test(o,m,nm);}}else test(o,o.matrixWorld,nm);});
+      const types={};P.forEach(q=>{types[q.type]=(types[q.type]||0)+1;});
+      return {stats:D.stats,laneClear:D.laneClear,n:P.length,types,minLane:+minLane.toFixed(2),minDisc:+minDisc.toFixed(2),minOwn:+minOwn.toFixed(2),minPair:+minPair.toFixed(2),hit,verts};});
+    if(fd){
+      ok(fd.n>=120&&Object.keys(fd.types).length>=10&&fd.stats.stones>3000,'Felddetails vorhanden',fd.n+' Wahrzeichen in '+Object.keys(fd.types).length+' Arten, '+fd.stats.stones+' Pflastersteine');
+      ok(fd.minLane>=1.4,'Wahrzeichen lassen den Laufweg frei (auch für Autos)','kleinster Abstand Rand zu Wegmitte '+fd.minLane);
+      ok(fd.minDisc>=0.1&&fd.minPair>=0,'Wahrzeichen stehen neben den Deckeln und nicht ineinander','Deckelrand '+fd.minDisc+' · untereinander '+fd.minPair);
+      const hk3=Object.keys(fd.hit);ok(hk3.length===0,'Wahrzeichen stehen nicht in anderer Geometrie',hk3.slice(0,10).map(k=>k+'×'+fd.hit[k]).join('; ')+(hk3.length>10?' … '+hk3.length:''));
+      res.felddetails={stats:fd.stats,arten:fd.types,minLane:fd.minLane,minDisc:fd.minDisc,minPair:fd.minPair,treffer:fd.hit};
+    }else ok(false,'Felddetails vorhanden','window._lpFieldDetail fehlt');
+    await ctx.close();
+    // ---------- 5) Gesten: jede neue Geste startet, bewegt die Figur und stellt alles zurück ----------
+    ({ctx,p}=await start(1,true));await p.evaluate(()=>__lp.chapter(3));await p.waitForTimeout(1500);
+    const ruhe=await p.evaluate(()=>__lp.face(0)),gest={};
+    for(const k of ['denken','staunen','stolz','pirouette','klatschen','seufzen','faust','strecken','uhr','umschauen','huepfer']){
+      await p.waitForFunction(()=>!__lp.face(0).emote,null,{timeout:9000}).catch(()=>{});
+      const st=await p.evaluate(k=>__lp.emote(0,k,0.5),k);await p.waitForTimeout(350);const mid=await p.evaluate(()=>__lp.face(0));
+      await p.evaluate(()=>{const u=__lp.world().pawns[0].userData;if(u.emote)u.emote.hold=undefined,u.emote.t=9;});await p.waitForTimeout(450);const end=await p.evaluate(()=>__lp.face(0));
+      const moved=Math.abs(mid.armL)+Math.abs(mid.armR)+Math.abs(mid.eyeMood-1)+Math.abs(mid.headNod)+Math.abs(mid.y-mid.stand)>0.05;
+      const back=!end.emote&&end.eyeMood===1&&Math.abs(end.armL)<0.01&&Math.abs(end.armR)<0.01&&Math.abs(end.rotX)<0.01&&Math.abs(end.rotZ)<0.01&&Math.abs(end.y-end.stand)<0.02;
+      gest[k]={start:st===k,moved,back};}
+    const gk=Object.keys(gest).filter(k=>!(gest[k].start&&gest[k].moved&&gest[k].back));
+    ok(gk.length===0,'elf neue Gesten starten, bewegen die Figur und stellen sie zurück',gk.map(k=>k+':'+JSON.stringify(gest[k])).join(' '));
+    const fxn=await p.evaluate(async()=>{const a=__lp.statFx(0,'+3 💰'),b=__lp.aura(0);await new Promise(s=>setTimeout(s,3500));return {plus:a,aura:b-a,rest:__lp.particles()};});
+    ok(fxn.plus>=8&&fxn.aura>=20&&fxn.rest===0,'Werte-Wirbel und Funkenspirale entstehen und räumen sich wieder auf',JSON.stringify(fxn));
+    res.gesten=gest;
     await ctx.close();
     // ---------- 4) echte Züge mit vier Spielenden ----------
     ({ctx,p}=await start(4,true));
     await p.evaluate(()=>{__lp.family(0,1,1,1,0);__lp.family(2,1,2,0,0);
       window.__abst={min:9,pair:'',n:0,moving:0,worst:[]};(function loop(){const B=__lp.bodies(),g=__lp.state();if(g&&B.length){window.__abst.n++;if(g.phase==='moving')window.__abst.moving++;
-        for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const c=Math.hypot(B[i].x-B[j].x,B[i].z-B[j].z)-B[i].r-B[j].r;if(c<window.__abst.min){window.__abst.min=c;window.__abst.pair=B[i].id+'/'+B[j].id+' '+g.phase;}}}requestAnimationFrame(loop);})();});
+        for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i].fest&&B[j].fest)continue;const c=Math.hypot(B[i].x-B[j].x,B[i].z-B[j].z)-B[i].r-B[j].r;if(c<window.__abst.min){window.__abst.min=c;window.__abst.pair=B[i].id+'/'+B[j].id+' '+g.phase;}}}requestAnimationFrame(loop);})();});
     let turns=0,lastKey='',lastWheel='',lastCard='';const dl=Date.now()+420000;let shot=false;
     while(Date.now()<dl&&turns<TURNS){
       const s=await p.evaluate(()=>{const g=__lp.state(),roll=document.getElementById('rollBtn'),rad=document.getElementById('rad');return {phase:g.phase,round:g.round,turn:g.turn,roll:!roll.disabled&&!roll.classList.contains('hide'),rad:!!rad&&getComputedStyle(rad).display!=='none',card:document.getElementById('card').classList.contains('on'),seq:window._cardSeq,title:document.getElementById('cTitle').textContent,end:!document.getElementById('endO').classList.contains('hide'),tiles:g.players.map(x=>x.tile)};});
