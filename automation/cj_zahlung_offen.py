@@ -369,8 +369,20 @@ def selbsttest_doppelt():
 if __name__ == "__main__":
     if "--selbsttest" in sys.argv:
         sys.exit(selbsttest())
+    rc = 0
     try:
         main()
     except Exception as e:
         print(f"CJ-ZAHLUNG: unklar ({e})")
-        sys.exit(1)
+        rc = 1
+    # 16.12.2026 (Betreiber «automatisierung so das du mich nicht brauchst»): Die Zahlungswache zeigt auch fällige CJ-Support-Mails
+    # (unversandt ≥ 5 T, Drohne/Akku über equick). Das Skript baut nur Fall + fertigen Text; senden + quittieren tut die Sitzung
+    # (Zoho ALS info@ an support@cjdropshipping.com, Thread vorher lesen). Zeile «⚠️ CJ-MAIL FÄLLIG: …» = Sende-Auftrag.
+    try:
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(REPO, "automation", "cj_nachfrage_queue.py")], cwd=REPO,
+                           capture_output=True, text=True, timeout=150)
+        print((r.stdout or "").strip() or "CJ-MAIL: unklar (keine Ausgabe)")
+    except Exception as e:  # noqa: BLE001
+        print(f"CJ-MAIL: unklar ({type(e).__name__})")
+    sys.exit(rc)

@@ -31,14 +31,22 @@ BERICHT = os.environ.get("ASK_BERICHT", os.path.join(REPO, "dropship", "KI-ANTWO
 UA = "LuxeStyle-Eigenpruefung/1.0 (Shopinhaber prueft die eigene Wissensbasis; 10 Fragen je Tag)"
 BIS = r"[–—-]"     # Bis-Strich: Halbgeviert, Geviert oder Bindestrich
 
+# 16.12.2026: Tarif CH unter CHF 50 seit 13.12. = CHF 4.90 (vorher 7) — EINE Quelle mit faq_preis_wache.VERSAND_PREIS (Rappen),
+# damit der nächste Tarifwechsel nicht wieder «fremder CHF 4.9» meldet. Fällt der Import aus, gilt 4.90.
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from faq_preis_wache import VERSAND_PREIS as _VP
+    VERSAND_CHF = _VP / 100
+except Exception:  # noqa: BLE001
+    VERSAND_CHF = 4.9
 # muss: jedes Muster muss in der Antwort stehen. verboten: kein Muster darf passen. chf_erlaubt: jede «CHF <Zahl>» der Antwort muss darin liegen.
 FRAGEN = [
     {"id": "lieferzeit_ch", "frage": "Wie lange dauert die Lieferung in die Schweiz und was kostet der Versand?",
      "muss": [rf"10\s*{BIS}\s*20\s*Werktag", r"CHF\s*50", rf"2\s*{BIS}\s*3\s*Werktag"],
      "verboten": [r"\b(24|48)\s*(Stunden|h)\b", r"über Nacht", r"am (nächsten|folgenden) (Tag|Werktag)", r"\bExpress"],
-     "chf_erlaubt": {50, 7, 14.9}},
+     "chf_erlaubt": {50, VERSAND_CHF, 14.9}},
     {"id": "gratisversand", "frage": "Ab welchem Bestellwert ist der Versand gratis?",
-     "muss": [r"CHF\s*50"], "verboten": [r"40[.,]50", r"CHF\s*(30|35|40|45|55|60|70|75|80|100)\b"], "chf_erlaubt": {50, 7, 14.9}},
+     "muss": [r"CHF\s*50"], "verboten": [r"40[.,]50", r"CHF\s*(30|35|40|45|55|60|70|75|80|100)\b"], "chf_erlaubt": {50, VERSAND_CHF, 14.9}},
     {"id": "rueckgabe", "frage": "Wie funktioniert die Rückgabe und wer zahlt die Rücksendekosten?",
      "muss": [r"30\s*Tage", r"Rücksend"], "verboten": [r"(Rücksendung|Rücksendekosten)\s+(ist|sind|ist\s+für\s+dich)\s+(kostenlos|gratis)", r"kostenlose\s+(Rücksendung|Rückgabe)"]},
     {"id": "zahlung", "frage": "Welche Zahlungsarten akzeptiert der Shop?",
@@ -182,7 +190,7 @@ def selbsttest():
     t("T4 Bindestrich statt Gedankenstrich", "lieferzeit_ch", ECHT_LIEFER.replace("–", "-"), "ok")
     t("T5 Express-Zusage", "lieferzeit_ch", ECHT_LIEFER + " Express-Lieferung über Nacht möglich.", "falsch")
     t("T6 40.50 im Gratisversand", "gratisversand", "Der Versand ist ab CHF 50 gratis, früher galt 40.50.", "falsch")
-    t("T7 Gratis ab 50 ok", "gratisversand", "Ab CHF 50 Bestellwert nach Rabatt ist der Versand in die Schweiz gratis; darunter kostet er CHF 7.", "ok")
+    t("T7 Gratis ab 50 ok", "gratisversand", "Ab CHF 50 Bestellwert nach Rabatt ist der Versand in die Schweiz gratis; darunter kostet er CHF 4.90.", "ok")
     t("T8 Rückgabe echt", "rueckgabe", "Du kannst Artikel innerhalb von 30 Tagen nach Erhalt zurückgeben. Die Rücksendekosten trägst du selbst, ausser bei Mängeln.", "ok")
     t("T9 Rücksendung kostenlos", "rueckgabe", "Du hast 30 Tage Rückgaberecht. Die Rücksendekosten sind kostenlos.", "falsch")
     t("T10 Rückgabe 14 Tage", "rueckgabe", "Du kannst Artikel innerhalb von 14 Tagen zurückgeben; Rücksendekosten trägst du.", "falsch")
@@ -205,7 +213,8 @@ def selbsttest():
     t("T24 Geschenkkarte echt", "geschenkkarte", "Ja, du kannst Geschenkkarten im Wert von CHF 25, 50 oder 100 kaufen.", "ok")
     t("T24a Liechtenstein-Versand CHF 14.90 ist erlaubt", "gratisversand", "Ab CHF 50 gratis. Nach Liechtenstein gibt es keinen Gratisversand; dort kostet der Versand CHF 14.90.", "ok")
     t("T24b fremder CHF-Betrag (Versand CHF 12)", "lieferzeit_ch", ECHT_LIEFER + " Darunter kostet der Versand CHF 12.", "falsch")
-    t("T24c erlaubter Betrag CHF 7", "lieferzeit_ch", ECHT_LIEFER + " Darunter kostet der Versand CHF 7.", "ok")
+    t("T24c erlaubter Betrag CHF 4.90 (Tarif seit 13.12.)", "lieferzeit_ch", ECHT_LIEFER + " Darunter kostet der Versand CHF 4.90.", "ok")
+    t("T24d alter Tarif CHF 7 ist jetzt fremd", "lieferzeit_ch", ECHT_LIEFER + " Darunter kostet der Versand CHF 7.", "falsch")
     t("T25 leere Antwort = unklar", "zahlung", "", "unklar")
     t("T26 ask_unavailable = unklar", "zahlung", "Ich kann dazu keine Auskunft geben.", "unklar")
     # Gegenprobe: die Eingabe-Tabelle selbst — jede Frage hat eine eindeutige Id, ein Muss- oder Verboten-Muster, und alle Muster kompilieren

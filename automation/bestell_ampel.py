@@ -133,6 +133,34 @@ def drohne_equick_warnung(texte, eintraege, quittiert=()):
     return f" ⚠️ Drohne/Akku über equick ({', '.join(lx)}): Rücklauf-Risiko → CJ-Ticket: Linie wechseln (vgl. LX1061)" if lx else ""
 
 
+CJ_MAIL_LEDGER = os.path.join(REPO, "dropship", "_cj_mail_gesendet.tsv")
+
+
+def cj_mail_stand(warn, lx, pfad=None, jetzt=None, tage=5):
+    """16.12.2026 (Betreiber «automatisierung so das du mich nicht brauchst»): cj_nachfrage_queue.py baut die CJ-Mail, die Sitzung sendet
+    und quittiert in dropship/_cj_mail_gesendet.tsv. Steht dort ein Eintrag der letzten `tage` Tage, sagt die Ampel «CJ gefragt am …»
+    statt «→ CJ fragen» — sonst bleibt der Text unverändert. Wirft nie."""
+    if not warn or not lx:
+        return warn
+    try:
+        jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
+        neu = {}
+        for z in open(pfad or CJ_MAIL_LEDGER, encoding="utf-8"):
+            t = z.rstrip("\n").split("\t")
+            if z.startswith("#") or len(t) < 3 or t[1] not in lx:
+                continue
+            d = dt.datetime.fromisoformat(t[0].replace("Z", "+00:00"))
+            if (jetzt - d).total_seconds() < tage * 86400:
+                neu[t[2]] = max(neu.get(t[2], d), d)
+        if "unshipped_5d" in neu:
+            warn = warn.replace("→ CJ fragen (Ticket/Agentin)", f"→ CJ gefragt {neu['unshipped_5d']:%d.%m.}, Antwort abwarten")
+        if "drohne_equick" in neu:
+            warn = warn.replace("→ CJ-Ticket: Linie wechseln", f"→ CJ-Ticket {neu['drohne_equick']:%d.%m.} gesendet, Linienwechsel abwarten")
+    except (OSError, ValueError):
+        pass
+    return warn
+
+
 def _eq_quittiert(pfad=None):
     try:
         return {z.strip().split()[0] for z in open(pfad or EQ_QUITTUNG, encoding="utf-8") if z.strip() and not z.startswith("#")}
@@ -653,6 +681,7 @@ def _bestellungen(holen=None, watch=None, jetzt=None):
             eqw = drohne_equick_warnung(texte, {k: watch[k] for k in lx}, _eq_quittiert())
             if eqw:
                 warn = (warn + eqw) if warn else eqw
+            warn = cj_mail_stand(warn, lx)   # 16.12.: schon bei CJ nachgefragt? → kein «CJ fragen» mehr für den Betreiber
             # 19.10.2026 (Betreiber «1024 check? mail? wo ist es»): von Hand bestellte Ware (Mister DTF, A-Post ohne Sendungsnummer)
             # hat keinen Abgleich — ohne diese Frist stand #1024 acht Tage ohne ⚠️ da. Zusage 3–5 Arbeitstage + A-Post ≈ 8 Tage.
             if not warn and h > 240 and any(str(watch[k].get("status", "")).startswith("MANUELL") for k in lx):

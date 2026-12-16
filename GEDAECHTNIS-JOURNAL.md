@@ -14,6 +14,9 @@
 - **Lehre:** «1,47 MB HTML» heisst nicht «zu viele Karten». Section = 352 KB (25 %), Kopfleiste 598 KB (Handy-Schublade 394 KB/708 Links + Mega-Menü 162 KB/812 Links), <head> 293 KB (Web-Pixel-Lader 107 KB). Reihen haben 4–8 Karten, alle sichtbar → nicht gekürzt. Nächster Hebel = Menü-Schublade nachladen (global, eigener Auftrag), dann db-Zeit (1,3–1,6 s) mit Theme Inspector.
 - Wächter: theme_marken_wache +4 Marken (79/0). Bericht + Rückweg: dropship/STARTSEITE-SCHLANK-1612.md.
 
+## 2026-12-16 ~22:40 UTC · 🤖 Ohne Betreiber: CJ-Nachfrage-Mails, Fehlalarme weg, Klickliste auf 3 Einmal-Karten
+`automation/cj_nachfrage_queue.py` baut fällige CJ-Support-Mails (unversandt ≥ 5 T, Drohne/Akku über equick) mit fertigem englischem Text. Das Ledger `dropship/_cj_mail_gesendet.tsv` lässt höchstens 1 Mail je Auftrag und Grund je 5 T zu, höchstens 5 am Tag. Die Zahlungswache druckt «⚠️ CJ-MAIL FÄLLIG», die Sitzung sendet über Zoho ALS info@ und quittiert. ask_wache liest den Tarif 4.90 aus faq_preis_wache. Der Tarif-Befund in ch_lager_/druck_profil war ein Fehlalarm, gemessen mit der Korb-Matrix 8/8. Hetzner-Alarme schweigen, solange die Karte bot_still ruht (1× je Woche ℹ️). Klickliste: 3 Einmal-Karten, Index-Karte weg. Betreiber-Punkte 21 → 12, wiederkehrend 10 → 4. **Lehre:** Ein Prüf-Befund, der nur «anders als General» meldet, braucht die Kassenprobe als Schiedsrichter, sonst stoppt er nach jedem Tarifwechsel das Zuordnen. Bericht `dropship/OHNE-BETREIBER-1612.md`.
+
 ## 2026-12-16 ~22:10 UTC · 🎫 CJ-Ticket Drohnen-Linie (LX1066 + LX1064) gesendet
 Betreiber «gemacht» auf den Ticket-Text aus dropship/LX1066-VERSAND-1612.md (Bitte um drohnentaugliche Linie statt equick). Antwort/Aufpreis im CJ-Ticket; nach Linienwechsel LX-Nummer in dropship/_drohne_equick_quittiert.txt eintragen (stellt die Ampel-Warnung ab). Prüfung in der Erinnerung 17.12. 16:30.
 

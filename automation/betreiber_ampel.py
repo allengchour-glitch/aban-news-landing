@@ -2072,12 +2072,54 @@ def _alle_pruefungen():
     return pruefungen          # die Tupel-Zuweisung bleibt wörtlich im Quelltext: test_groq_kontingent_ampel.py und test_eimer_probe.py lesen sie per Regex
 
 
+# 16.12.2026 (Betreiber «automatisierung so das du mich nicht brauchst»): Der Betreiber hat die Karte «bot_still» (Hetzner-Agent) auf der
+# Klickliste in die Gruppe «Ruhen» gelegt — er will den Server derzeit nicht. Trotzdem schrien BOT STILL, SERVER-PLATTE und Hetzner-Wächter
+# jede Stunde in «BRAUCHT DICH». Solange die Karte ruht: diese drei Posten fallen weg, höchstens EINMAL je 7 Tage erscheint eine ℹ️-Zeile.
+# Nimmt der Betreiber die Karte aus «Ruhen» (oder fehlt items.json), gilt wieder der volle Alarm.
+HETZNER_POSTEN = ("bot_puls", "server_platte_netz", "server_waechter")
+HETZNER_RUHE_STAND = os.path.join(REPO, "dropship", "_ampel_hetzner_ruhe.json")
+
+
+def hetzner_ruht(items_pfad=None):
+    try:
+        d = json.load(open(items_pfad or os.path.join(REPO, "dropship", "betreiber-seite", "items.json"), encoding="utf-8"))
+        return any(str(g.get("titel", "")).startswith("Ruhen") and any(i.get("id") == "bot_still" for i in g.get("items", []))
+                   for g in d.get("gruppen", []))
+    except Exception:  # noqa: BLE001  — unklar = voller Alarm
+        return False
+
+
+def hetzner_ruhe(posten, ruht=None, jetzt=None, stand_pfad=None):
+    """posten → posten ohne Hetzner-Alarme, solange die Karte ruht; alle 7 Tage einmal eine ℹ️-Sammelzeile (Zeitpunkt im Stand)."""
+    ruht = hetzner_ruht() if ruht is None else ruht
+    weg = [t for n, t in posten if n in HETZNER_POSTEN]
+    if not ruht or not weg:
+        return posten
+    rest = [(n, t) for n, t in posten if n not in HETZNER_POSTEN]
+    jetzt = time.time() if jetzt is None else jetzt
+    pfad = stand_pfad or HETZNER_RUHE_STAND
+    try:
+        zuletzt = float(json.load(open(pfad)).get("gezeigt", 0))
+    except Exception:  # noqa: BLE001
+        zuletzt = 0.0
+    if jetzt - zuletzt >= 7 * 86400:
+        rest.append(("hetzner_ruhe", f"ℹ️ Hetzner ruht (Karte «Ruhen»): {len(weg)} Server-Meldungen still, wöchentliche Erinnerung — "
+                                     "wieder voll melden: Karte bot_still aus «Ruhen» nehmen"))
+        try:
+            with open(pfad, "w") as fh:
+                json.dump({"gezeigt": jetzt, "stand": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(jetzt))}, fh)
+        except OSError:
+            pass
+    return rest
+
+
 def _ampel_sammeln(pruefungen=None):
     """[(Prüfungsname, Text), …] — alle Prüfungen laufen, leere Antworten entfallen. Das ist der unveränderte Teil von main() (Token-Regel inklusive);
     der Name ist der Funktionsname der Prüfung (Schlüssel für Zustand und Klassifikation)."""
     ohne_token = not os.path.exists(TOKPFAD)
     # Pruefungen, die den Shop-Token brauchen, laufen ohne ihn nicht — alle anderen schon (26.09.).
     MIT_TOKEN = (liechtenstein_gesperrt, klingen_pingpong, grow_zaehler, drafts_ohne_quittung, datei_speicher_voll, video_deckel, alter_lieferblock)
+    echt = pruefungen is None          # 16.12.: Hetzner-Ruhe nur im echten Lauf (Tests speisen eigene Prüfungen mit denselben Namen ein)
     if pruefungen is None:
         pruefungen = _alle_pruefungen()
     posten = [("zugang_weg", zugang_weg())]
@@ -2089,6 +2131,8 @@ def _ampel_sammeln(pruefungen=None):
         except Exception as e:           # eine kaputte Pruefung darf die Ampel nicht zum Schweigen bringen
             posten.append((f.__name__, f"{f.__name__}: unklar ({type(e).__name__})"))
     posten = [(n, t if isinstance(t, str) else str(t)) for n, t in posten if t]
+    if echt:
+        posten = hetzner_ruhe(posten)
     rest = offene_punkte()
     if rest:
         posten.append(("offene_punkte", f"{rest} Punkte in COWORK-AUFTRAEGE.md"))

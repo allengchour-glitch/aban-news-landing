@@ -156,6 +156,13 @@ def tarife_pruefen(chl, gen):
             if name not in c:
                 bef.append(f"{land}/{name}: fehlt im Profil (gleiche Namen addieren sich, fremde nicht sicher)")
                 continue
+            # 16.12.2026: Seit dem 4.90-Tarif (13.12.) trägt General «Standard» CH die Bedingung 0–49.99; das Profil hat «Standard» 0.00
+            # OHNE Bedingung. GEMESSEN 16.12. (--test, draftOrderCalculate): Korb-Matrix 8/8 wie General oder günstiger. Ein 0.00-Tarif ohne
+            # Bedingung ist immer verfügbar und addiert 0 — er kann keinen Korb verteuern. Erlaubt NUR, wenn General keine Untergrenze > 0 hat
+            # (sonst böte das Profil z. B. «Kostenloser Versand» auch kleinen Mischkörben an — Selbsttest «Bedingung fehlt» bleibt rot).
+            if (all(not e["bed"] and e["preise"] and all(p == 0 for p in e["preise"]) for e in c[name])
+                    and not any(b[1].startswith("GREATER") and b[2] > 0 for e in eintraege for b in e["bed"])):
+                continue
             if sorted(tuple(map(tuple, e["bed"])) for e in eintraege) != sorted(tuple(map(tuple, e["bed"])) for e in c[name]):
                 bef.append(f"{land}/{name}: Bedingungen {[e['bed'] for e in c[name]]} ≠ General {[e['bed'] for e in eintraege]}")
     return bef
@@ -550,6 +557,9 @@ def selbsttest(leise=False):
     fremd = json.loads(json.dumps(gut)); fremd["CH"]["Blitz"] = fremd["CH"].pop("Standard")
     bedingung = json.loads(json.dumps(gut)); bedingung["CH"]["Kostenloser Versand"][0]["bed"] = []
     ohne_li = {"CH": gut["CH"]}
+    # 16.12.: General «Standard» 4.90 nur bis 49.99 (Tarif seit 13.12.), Profil «Standard» 0.00 ohne Bedingung = ok (Korb-Matrix 8/8 gemessen)
+    gen490 = json.loads(json.dumps(gen)); gen490["CH"]["Standard"] = [{"preise": [4.9], "bed": [("TOTAL_PRICE", "GREATER_THAN_OR_EQUAL_TO", 0.0), ("TOTAL_PRICE", "LESS_THAN_OR_EQUAL_TO", 49.99)]}]
+    std_ab10 = json.loads(json.dumps(gen490)); std_ab10["CH"]["Standard"][0]["bed"][0] = ("TOTAL_PRICE", "GREATER_THAN_OR_EQUAL_TO", 10.0)
     p = [{"id": "gid://shopify/Product/5", "tags": ["fortura", "ch-lager"], "aktiv": True, "google": False},
          {"id": "gid://shopify/Product/3", "tags": ["CH-Lager"], "aktiv": True, "google": True},
          {"id": "gid://shopify/Product/9", "tags": ["ch-lager"], "aktiv": True, "google": True},
@@ -566,6 +576,9 @@ def selbsttest(leise=False):
         ("Tarif 7.00", lambda: len(tarife_pruefen(teuer, gen)), 1),
         ("fremder Name", lambda: len(tarife_pruefen(fremd, gen)) >= 2, True),
         ("Bedingung fehlt", lambda: len(tarife_pruefen(bedingung, gen)), 1),
+        ("General Standard bis 49.99, Profil 0.00 ohne Bedingung", lambda: tarife_pruefen(gut, gen490), []),
+        ("General Standard mit Untergrenze 10 → Befund", lambda: len(tarife_pruefen(gut, std_ab10)), 1),
+        ("Profil Standard 7.00 ohne Bedingung bleibt Befund", lambda: len(tarife_pruefen(teuer, gen490)) >= 1, True),
         ("LI fehlt", lambda: len(tarife_pruefen(ohne_li, gen)), 1),
         ("Stufe 1", lambda: sorted(soll_menge(p, 1, 1)), ["gid://shopify/Product/5"]),
         ("Stufe 2 (kleinste ID)", lambda: sorted(soll_menge(p, 2, 1)), ["gid://shopify/Product/3", "gid://shopify/Product/5"]),
