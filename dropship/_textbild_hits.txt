@@ -21211,3 +21211,14 @@ gid://shopify/Product/16807230046599	14->0	Männlicher Business-Rucksack mit gro
 gid://shopify/Product/16807268680071	104->0	Leichter Rucksack mit reflektierendem Innenfutter
 gid://shopify/Product/16807269302663	44->0	Porzellan-Vase mit Landschaftsmotiv
 gid://shopify/Product/16807299613063	40->0	Holz-Memory-Karte für Kinder
+gid://shopify/Product/16807299252615	8->0	KIDUS 80 Beech Holzbausteine
+gid://shopify/Product/16807371768199	39->1	Bunte Holzblöcke für Babys – 250 Stück
+gid://shopify/Product/16807375274375	9->0	Kleine Partikelbausteine aus ABS
+gid://shopify/Product/16807392444807	8->0	Plüschkissen mit Panda-Form zum Handwärmen
+gid://shopify/Product/16807394017671	61->2	Kissenbezug Leinen
+gid://shopify/Product/16807394541959	36->0	Rundes Plüschkissen in Kugelform, Durchmesser 30 cm
+gid://shopify/Product/16807394967943	54->3	Samtkissenbezug mit Karomuster 45 x 45 cm
+gid://shopify/Product/16807511687559	43->1	Künstlicher Kaschmir-Schal Retro High Sense
+gid://shopify/Product/16807688798599	139->0	Buntes Baumwoll- und Leinen-Baby-Set
+gid://shopify/Product/16807689060743	20->0	Strampler mit Stickerei-Blumenprint, ärmellos
+gid://shopify/Product/16807689585031	8->0	Baby-Strampler Triangel mit Weihnachtsbrief

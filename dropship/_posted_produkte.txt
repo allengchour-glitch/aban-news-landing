@@ -1092,3 +1092,11 @@ pid:16766353899911
 slug:tragbarer-mixer-300-ml
 pid:15506275172737
 slug:edelstahl-antihaft-bratpfanne
+pid:16776634040711
+slug:bausteine-auto-mit-8er-grundplatte
+pid:15504177136001
+slug:keramik-gewurztopf-im-nordic-style
+pid:16776627487111
+slug:sportwagen-bausatz-aus-kunststoffbausteinen
+pid:15430345425281
+slug:echtleder-henkeltasche-milano-weiches-rindsleder
