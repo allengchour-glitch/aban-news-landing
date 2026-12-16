@@ -21003,3 +21003,14 @@ outdoor-survival-bohrer-set-632500	2607130144121633300	16	9.11	ok	landeseite
 outdoor-trinkblase-618900	2607170058411619600	16	6.62	ok	landeseite
 tier-toilette-aus-edelstahl-601500	2608031007421602100	1	100.19	ok	landeseite
 britische-schnurschuhe-mit-blockabsatz-614100	2508290950541614300	16	21.57	ok	landeseite
+sportliche-damen-sneaker-aus-weichem-pu-leder-604100	2508211322131604300	16	10.32	ok	landeseite
+freizeit-sneaker-mit-flacher-sohle-612700	2508211307131612900	16	12.07	ok	landeseite
+bequemer-sneaker-mit-dicker-sohle-619500	2508211301461619700	16	12.07	ok	landeseite
+wasserdichte-freizeit-sneaker-fur-damen-622200	2508211253021622400	16	12.07	ok	landeseite
+quadratische-outdoor-sportuhr-609600	2607161243451600600	7	5.57	ok	landeseite
+polyesterkleid-633700	2608040552151638300	16	10.09	ok	landeseite
+plissierter-stufenrock-mit-breiten-tragern-611100	2607310131431611700	16	9.29	ok	landeseite
+midikleid-mit-rundhals-und-print-639800	2607310127381630500	16	11.92	ok	landeseite
+kapuzen-langarmshirt-mit-blumenmuster-fur-dame-624000	2608040651141624700	16	11.11	ok	landeseite
+retro-camouflage-zip-hoodie-fur-teenager-624400	2608040602311625200	16	9.29	ok	landeseite
+waffelstrick-hoodie-mit-v-ausschnitt-605000	2608030905201606100	16	9.63	ok	landeseite

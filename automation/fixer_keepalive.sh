@@ -2868,6 +2868,18 @@ fi
       echo "$(date -u +%H:%M) ratgeber-rueckverweis gestartet"
     fi
   fi
+  # LANDING-KOLLEKTIONEN, einmal täglich (16.12.2026): ChatGPT-/Google-Landeseiten (Familien-Looks, Weihnachts-Looks, Geschenke bis CHF 30,
+  # Kochutensilien-Sets, personalisierte Armbänder) — Einleitung «ab CHF/Versand/Lieferzeit» nachziehen (Preis wandert, Weihnachtssatz nur bis 24.12.),
+  # Familien-Look ohne Erwachsene+Kinder-Grössen und Top 12 melden. Nur der markierte Block wird geschrieben (FIX=1).
+  LK=/tmp/kollektion_landing.log
+  if [ -f "$REPO/automation/kollektion_landing_1612.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$LK" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ]; then
+      touch "$LK"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_kollektion_landing.lock; flock -n 9 || exit 0; FIX=1 exec timeout 900 python3 automation/kollektion_landing_1612.py --wache" >> "$LK" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) kollektion-landing gestartet"
+    fi
+  fi
   # UHR-STROMZEILE, einmal täglich (16.12.2026, Landeseiten 17–32): «Stromversorgung: Batterie/Akku» bei analogen
   # Quarzuhren → «Batterie», bei Automatik/mechanisch → Zeile weg (489 + 4 aktive am 16.12.; Quelle cj_specs.mjs behoben).
   # Deckel 150 je Tag (je Produkt ~3 Shopify-Aufrufe mit Eimer-Etikette), Sicherung dropship/_uhr_strom_vor_1612.jsonl.

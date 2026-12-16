@@ -1,0 +1,180 @@
+{
+ "zeit": "2026-12-16T15:49:31Z",
+ "intro": [
+  {
+   "h": "kinder-familien-looks",
+   "id": "gid://shopify/Collection/755407913351",
+   "de_alt": "<p>Passende Outfits für Eltern und Kinder: Pyjamas, Hausanzüge, Pullover, T-Shirts und Sets im Partnerlook. Dazu viele Weihnachts-Looks.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/babykleidung\">Babykleidung &amp; Kindermode</a></p><!-- /ls-verwandt -->",
+   "fr_alt": null
+  },
+  {
+   "h": "kinder-familie-weihnachten",
+   "id": "gid://shopify/Collection/755407978887",
+   "de_alt": "<p>Weihnachts-Looks aus unserer Auswahl «Familien-Looks» für Kinder.</p>",
+   "fr_alt": null
+  },
+  {
+   "h": "🎁-geschenke-bis-chf-30",
+   "id": "gid://shopify/Collection/754049941895",
+   "de_alt": "<p>Was schenkt man jemandem, der die Kaffeepause liebt? Die <a href=\"/products/keramiktasse-mit-schmetterlingsmuster-632400?variant=67681398522247\">helle Tasse mit Schmetterlingsmotiv</a> ist eine Idee. Soll es lieber Schmuck sein, schau dir das <a href=\"/products/geflochtenes-lederarmband-mit-edelstahl-628500?variant=67789671170439\">goldfarbene, geflochtene Armband in 19 cm</a> an. Beide Links öffnen die beschriebene Ausführung.</p><p>Wenn du die Farbe oder Grösse wechselst, prüfe den Preis der gewählten Variante. Den voraussichtlichen Liefertermin findest du beim Artikel.</p><p>Suchst du für einen bestimmten Anlass? Entdecke <a href=\"/collections/kleine-geschenke-mitbringsel\">Wichtelgeschenke und Mitbringsel</a> oder stöbere bei den Geschenken <a href=\"/collections/geschenke-fuer-sie\">für sie</a>, <a href=\"/collections/geschenke-fuer-ihn\">für ihn</a> und <a href=\"/collections/geschenke-fuer-kinder\">für Kinder</a>.</p><!--gd2-->\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/premium-geschenke\">Geschenke &amp; Weihnachten</a></p><!-- /ls-verwandt -->",
+   "fr_alt": "<p>Qu’offrir à quelqu’un qui aime sa pause café ? La <a href=\"/fr/products/keramiktasse-mit-schmetterlingsmuster-632400?variant=67681398522247\">tasse claire à motif de papillons</a> est une idée. Si vous préférez un bijou, regardez le <a href=\"/fr/products/geflochtenes-lederarmband-mit-edelstahl-628500?variant=67789671170439\">bracelet tressé doré de 19 cm</a>. Les deux liens ouvrent le modèle décrit.</p><p>Si vous changez de couleur ou de taille, vérifiez le prix de la variante choisie. La date de livraison prévue figure sur l’article.</p><p>Vous cherchez pour une occasion précise ? Découvrez les <a href=\"/fr/collections/kleine-geschenke-mitbringsel\">cadeaux de Secret Santa et petits cadeaux d’invité</a> ou parcourez les cadeaux <a href=\"/fr/collections/geschenke-fuer-sie\">pour elle</a>, <a href=\"/fr/collections/geschenke-fuer-ihn\">pour lui</a> et <a href=\"/fr/collections/geschenke-fuer-kinder\">pour les enfants</a>.</p><!--gd2-->\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Vue d’ensemble : <a href=\"/fr/collections/premium-geschenke\">Cadeaux &amp; Noël</a></p><!-- /ls-verwandt -->"
+  }
+ ],
+ "tags": [
+  {
+   "h": "kinder-familien-looks",
+   "id": "gid://shopify/Product/16655713829255",
+   "handle": "familien-pack-aus-rotem-baumwoll-remo-fur-elte-601100",
+   "title": "Familienpaket aus rotem Baumwoll-Remo für Eltern und Kind",
+   "grund": "nur-kinder",
+   "tags": [
+    "sort-kinder-familien-looks"
+   ]
+  },
+  {
+   "h": "kinder-familien-looks",
+   "id": "gid://shopify/Product/15447966908801",
+   "handle": "weihnachts-pyjama-fur-mutter-tochter-611100",
+   "title": "Weihnachts-Pyjama für Mutter & Tochter",
+   "grund": "nur-kinder",
+   "tags": [
+    "sort-kinder-familien-looks"
+   ]
+  },
+  {
+   "h": "kinder-familien-looks",
+   "id": "gid://shopify/Product/15447960846721",
+   "handle": "eltern-kind-baumwoll-set-fur-herbst-633600",
+   "title": "Eltern-Kind Baumwoll-Set für Herbst",
+   "grund": "nur-erwachsene",
+   "tags": [
+    "sort-kinder-familien-looks"
+   ]
+  },
+  {
+   "h": "kinder-familien-looks",
+   "id": "gid://shopify/Product/15447954981249",
+   "handle": "loose-fit-t-shirt-fur-paare-familie-617100",
+   "title": "Loose-fit T-Shirt für Paare & Familie",
+   "grund": "nur-erwachsene",
+   "tags": [
+    "sort-kinder-familien-looks"
+   ]
+  },
+  {
+   "h": "kinder-familie-weihnachten",
+   "id": "gid://shopify/Product/15447966908801",
+   "handle": "weihnachts-pyjama-fur-mutter-tochter-611100",
+   "title": "Weihnachts-Pyjama für Mutter & Tochter",
+   "grund": "nur-kinder",
+   "tags": [
+    "sort-kinder-familie-weihnachten"
+   ]
+  },
+  {
+   "h": "personalisierte-armbaender",
+   "id": "gid://shopify/Product/15497443836289",
+   "handle": "obsidian-pi-xiu-armband-mit-sutra-gravur-636600",
+   "title": "Obsidian Pi Xiu Armband mit Sutra-Gravur",
+   "grund": "nicht-personalisierbar",
+   "tags": [
+    "sort-personalisierte-armbaender"
+   ]
+  }
+ ],
+ "reihe": [
+  {
+   "h": "kochutensilien-sets",
+   "id": "gid://shopify/Collection/756163117447",
+   "alt": [
+    "gid://shopify/Product/15508411351425",
+    "gid://shopify/Product/15509904982401",
+    "gid://shopify/Product/15508464533889",
+    "gid://shopify/Product/15508464894337",
+    "gid://shopify/Product/16656662724999",
+    "gid://shopify/Product/16617714909575",
+    "gid://shopify/Product/16610177352071",
+    "gid://shopify/Product/16609995391367",
+    "gid://shopify/Product/16609982546311",
+    "gid://shopify/Product/16609956430215",
+    "gid://shopify/Product/16609933459847",
+    "gid://shopify/Product/16604876341639",
+    "gid://shopify/Product/16604874932615",
+    "gid://shopify/Product/15525498454401",
+    "gid://shopify/Product/15524927603073",
+    "gid://shopify/Product/15524777394561",
+    "gid://shopify/Product/15523186672001",
+    "gid://shopify/Product/15523139355009",
+    "gid://shopify/Product/15521216627073",
+    "gid://shopify/Product/15520396673409",
+    "gid://shopify/Product/15518194434433",
+    "gid://shopify/Product/15518194303361",
+    "gid://shopify/Product/15517577019777",
+    "gid://shopify/Product/15516216918401",
+    "gid://shopify/Product/15516112126337",
+    "gid://shopify/Product/15509905604993",
+    "gid://shopify/Product/15509796815233",
+    "gid://shopify/Product/15509715386753",
+    "gid://shopify/Product/15509403238785",
+    "gid://shopify/Product/15509382332801",
+    "gid://shopify/Product/15509380628865",
+    "gid://shopify/Product/15509345599873",
+    "gid://shopify/Product/15509339505025",
+    "gid://shopify/Product/15508466041217",
+    "gid://shopify/Product/15508465746305",
+    "gid://shopify/Product/15508421312897",
+    "gid://shopify/Product/15508409647489",
+    "gid://shopify/Product/15508351058305",
+    "gid://shopify/Product/15508350075265",
+    "gid://shopify/Product/15507836567937",
+    "gid://shopify/Product/15506665931137",
+    "gid://shopify/Product/15506568610177",
+    "gid://shopify/Product/15505838375297",
+    "gid://shopify/Product/15504178053505",
+    "gid://shopify/Product/15504098394497",
+    "gid://shopify/Product/15504097706369",
+    "gid://shopify/Product/15504091349377",
+    "gid://shopify/Product/15503126299009",
+    "gid://shopify/Product/15500926058881",
+    "gid://shopify/Product/15500911968641",
+    "gid://shopify/Product/15500900204929",
+    "gid://shopify/Product/15500351963521",
+    "gid://shopify/Product/15500071305601",
+    "gid://shopify/Product/15497455239553",
+    "gid://shopify/Product/15497440133505",
+    "gid://shopify/Product/15497439871361",
+    "gid://shopify/Product/15497435906433",
+    "gid://shopify/Product/15497435775361",
+    "gid://shopify/Product/15496581448065",
+    "gid://shopify/Product/15496529346945",
+    "gid://shopify/Product/15496404074881",
+    "gid://shopify/Product/15496361476481",
+    "gid://shopify/Product/15496077279617",
+    "gid://shopify/Product/15495212564865",
+    "gid://shopify/Product/15495194575233",
+    "gid://shopify/Product/15495131431297",
+    "gid://shopify/Product/15495130087809",
+    "gid://shopify/Product/15495122092417",
+    "gid://shopify/Product/15493928255873",
+    "gid://shopify/Product/15493927666049",
+    "gid://shopify/Product/15493874057601",
+    "gid://shopify/Product/15493871894913",
+    "gid://shopify/Product/15493859312001",
+    "gid://shopify/Product/15493849121153",
+    "gid://shopify/Product/15493848826241",
+    "gid://shopify/Product/15493837357441",
+    "gid://shopify/Product/15493809013121",
+    "gid://shopify/Product/15493808980353",
+    "gid://shopify/Product/15485536633217",
+    "gid://shopify/Product/15463465976193",
+    "gid://shopify/Product/15459938107777",
+    "gid://shopify/Product/15454002217345",
+    "gid://shopify/Product/15453899030913",
+    "gid://shopify/Product/15452598763905",
+    "gid://shopify/Product/15450853310849",
+    "gid://shopify/Product/15448846467457",
+    "gid://shopify/Product/15447942594945"
+   ]
+  }
+ ]
+}

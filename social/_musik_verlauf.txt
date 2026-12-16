@@ -757,3 +757,5 @@
 2026-12-16T14:06:20.940Z	luxe-epic-warm.wav	7.93	home	cjreel-1763130451440447488	stimme:nein	anteil		ab:B
 2026-12-16T14:29:43.595Z	luxe-epic-spielerisch.wav	31.04	allgemein	cjreel-1411575698786750464	stimme:nein	anteil		ab:B
 2026-12-16T14:46:05.241Z	luxe-epic-fantasy.wav	15.18	kinder	cjreel-1436972490697084928	stimme:nein	anteil		ab:B
+2026-12-16T15:49:00.000Z	luxe-epic-winter.wav	28.84	kueche	bildreel-gewurzregal-drehbar-fur-kuchenschrank-15-cm-902af7	stimme:nein	fehler	quelle:bild	ab:B
+2026-12-16T15:51:08.000Z	luxe-epic-elegant.wav	49.08	home	bildreel-stillkissen-mit-gurtel-und-stutzkissen-749376	stimme:nein	anteil	quelle:bild	ab:A
