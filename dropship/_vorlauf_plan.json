@@ -1431,12 +1431,13 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
+   "grund": "Vorrat leer (19:01 UTC)",
    "letzter_versuch": "2026-12-16T19:00:39Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-16T19:00:39Z",
-   "status": "reserviert",
+   "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
@@ -3034,6 +3035,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T19:00:39Z",
+ "stand": "2026-12-16T19:01:09Z",
  "version": 1
 }
