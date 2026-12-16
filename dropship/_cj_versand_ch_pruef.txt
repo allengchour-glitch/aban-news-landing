@@ -20663,3 +20663,37 @@ lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been r
 lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+universal-armlehnenpolster-fur-mittelkonsole-630900	2603230226381631300	16	13.00	ok	landeseite
+bequeme-sandalen-fur-sommerkleider-630400	2608030647471631100	16	10.55	ok	landeseite
+blumenanhanger-mit-farbigen-edelsteinen-637000	2607310533391637800	16	4.50	ok	landeseite
+elegante-morgenrobe-aus-eisseide-618600	2608030139361619500	16	6.80	ok	landeseite
+fingerprint-usb-stick-644352	1378914829821153280	16	5.47	ok	landeseite
+rechteckige-tontopf-629000	2608020529321629700	9	104.77	ok	landeseite
+massivholz-display-regal-im-stufen-stil-629200	2608020524141629800	16	10.95	ok	landeseite
+japanische-bodenmatte-minimalistisch-rund-624400	2608020211001625200	16	29.20	ok	landeseite
+faltbares-anti-muckennetz-fur-babys-kleinkinde-616200	2608011257171616900	1	583.51	ok	landeseite
+neigbare-baby-schlafunterlage-mit-tiermotiven-615100	2608011239021615800	0	-	KEINE CH-Option → DRAFT	landeseite
+duvet-cover-plaid-baumwolle-634500	2608011136011635100	16	6.01	ok	landeseite
+android-tv-box-mit-wi-fi-und-hdmi-601500	2608010952341603000	7	11.37	ok	landeseite
+buchbinde-lineal-set-aus-holz-15-teilig-622200	2608010905231622900	16	6.88	ok	landeseite
+elegantes-a-linie-kleid-611600	2608010221121612400	16	10.17	ok	landeseite
+elegantes-armelloses-slim-fit-maxi-kleid-mit-s-630100	2607310522211631100	16	11.61	ok	landeseite
+fischtail-kleid-im-hourglass-stil-605600	2607310511061606300	16	10.85	ok	landeseite
+elegantes-satin-kleid-schulterfrei-606000	2607310457121606700	16	10.55	ok	landeseite
+spitzenbesetztes-tragerkleid-618300	2607310452171618900	16	9.29	ok	landeseite
+midikleid-mit-wellenmuster-601500	2607310332361602100	16	8.35	ok	landeseite
+elegantes-spitzen-camisole-set-623500	2607310327471624300	16	9.53	ok	landeseite
+elegantes-maxikleid-mit-ausgestellten-armeln-629900	2607310319291620600	16	7.43	ok	landeseite
+elegantes-maxikleid-mit-glockenarmeln-619600	2607310314141610200	16	9.63	ok	landeseite
+elegantes-sommerkleid-mit-prinzessinnenarmeln-635200	2607310313111636000	16	9.10	ok	landeseite
+elegantes-midi-kleid-mit-spitze-624500	2607310229141625100	16	11.61	ok	landeseite
+sassy-distressed-hoodie-625300	2607150845541626000	16	11.61	ok	landeseite
+diamantmuster-cardigan-601900	2607171247131602600	16	10.09	ok	landeseite
+leinen-weste-fur-herren-631600	2607170247171632200	16	8.35	ok	landeseite
+karoplatz-polo-604500	2607170239471605200	16	9.78	ok	landeseite
+smart-casual-herren-base-layer-shirt-637500	2607170213301638200	16	9.29	ok	landeseite
+herren-brustbeutel-605500	2603301257281606000	16	10.09	ok	landeseite
+lockenstab-mit-mehrheitsheizstufe-608800	2608030936281609600	16	15.70	ok	landeseite
+mini-blumenvase-614200	2608040130401614900	11	48.39	ok	landeseite
+barcelona-kuhlschrankmagnet-601000	2608031349041601600	7	5.19	ok	landeseite
+sesselhusse-jacquard-stretch-636600	2608031139551637300	16	10.85	ok	landeseite
