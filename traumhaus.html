@@ -4296,7 +4296,9 @@ if(THREE.GLTFLoader){["lp_tree.glb"].forEach(function(){
     /* ⚠️ th-ueber (Bild s2): der dritte Riese stand auf (-60|88) — erst im Wohnblock (Krone durchs Flachdach), nach
        dessen Abriss in Schulbank und Basketballkorb des Pausenhofs. Jetzt (-93|74): Rasen suedlich der Turnhalle,
        naechster Kasten 8,8 m entfernt (gemessen mit _freiPlatz, imBau, Fahrbahn und allen Hindernis-Kaesten). */
-    [[-100,-77],[94,-80],[-93,74],[60,88]].forEach(function(p,i){ // weg von den Kreuzungen — Erdteller-Riesen dominierten die Ecken
+    /* Der zweite Riese stand auf (94|-80) im Kasten 97|-84 (20 x 12 m): Stamm im Gebaeude, Krone durchs Hallendach
+       (Bild r2). Jetzt (124|-110) am Waldrand, naechster Stamm 12 m entfernt. */
+    [[-100,-77],[124,-110],[-93,74],[60,88]].forEach(function(p,i){ // weg von den Kreuzungen — Erdteller-Riesen dominierten die Ecken
       var t=g.scene.clone(true);var box=new THREE.Box3().setFromObject(t),sz=new THREE.Vector3();box.getSize(sz);
       var k=(7+i%2*2)/(sz.y||1);t.scale.setScalar(k);
       var b2=new THREE.Box3().setFromObject(t);t.position.set(p[0],-b2.min.y-0.02,p[1]);
