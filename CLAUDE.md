@@ -483,11 +483,8 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-15 · **Schmuck im Hochformat** · Je Foto fokussieren. Bei Cascade schneidet die Mitte Modell 1 bereits bei 2:3 an. Suche „Cascade“ im Vault.
 - 2026-12-15 · 🤝 **Von Codex gelernt (20 Lehren Social/Video/Ads, `dropship/CODEX-LEHREN-SOCIAL-1512.md`); «Link in Bio»-Regal folgt jetzt automatisch den Posts (`bio_regal_sync.py`, stündlich); Codex-Aufträge `docs/CODEX-CLAUDE-ABSPRACHE-1512.md`. Geschenkkarte in Anlass-Kollektionen immer zuerst.**
 - 2026-12-15 · 🎭 **«gesichtsmaske» im Importer-Mapper machte Staub-/Sport-/Kostümmasken zu Hautpflege (30 im Bestand). Ausnahme `cat_tags.istMaskeNichtHaut` + Kanarien, Bestand 30 → 0, Tageswache HAUTPFLEGE-MASKEN; Suchindex hinkt nach Schreiben ~1 min — Rücklesen per `product(id:)`.** `dropship/HAUTPFLEGE-MASKEN-1512.md`
-- 2026-12-13 · 💍 **Lieferant GALLAY/schmuckzone.de registriert: CH nur Modeschmuck (kein Gold/Silber), Warenpost EUR 6.60 bis EUR 30, Vorkasse je Bestellung, keine Rücknahme Modeschmuck; Zugang nur in der Zoho-Mail. Kein Import ohne Betreiber-Wort.** `dropship/LIEFERANT-SCHMUCKZONE-1312.md`
-- 2026-12-13 · 🎯 **0 Käufe in Google Ads: In der Shopify-App «Google & YouTube» war «Direktkauf abgeschlossen» keinem Ziel zugeordnet (Ziel «–»). Betreiber setzt Ziel «Kauf»; Nachprüfung 14.12. 12:00 UTC.**
 
 
-- 2026-12-09 · 📣 **google ads pimp (Kipptag): Pyjama-Kampagne 24403263741 PAUSIERT (7 T: 35 Klicks, CHF 17.37, 0 Käufe); Uhren-Test 1205 läuft (CHF 5.66, Deckel 70, Pause von Hand 19.12.). Daten `dropship/google-ads-0512/`, Tore `dropship/tore/google-ads-besucher-0512.md`.** `GEDAECHTNIS-JOURNAL.md` 09.12. 📣
 
 
 
