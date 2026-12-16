@@ -643,3 +643,6 @@ gid://shopify/Product/16804050698631	silikon-uhrenarmband-mit-magnetverschluss-3
 gid://shopify/Product/16804514726279	uhrenarmband-aus-metall-mit-harz-22-mm-190976	Uhrenarmband aus Metall mit Harz 22 mm
 gid://shopify/Product/16804597891463	echtes-lederarmband-fur-smartwatch-slub-leder-133376	Echtes Lederarmband für Smartwatch – Slub-Leder
 gid://shopify/Product/16804598284679	hundeleine-mit-passender-weste-und-halsband-625400	Hundeleine mit passender Weste und Halsband
+gid://shopify/Product/16806364250503	gestreiftes-slim-fit-langarmshirt-fur-herren-616100	Gestreiftes Slim-Fit Langarmshirt für Herren
+gid://shopify/Product/16806369034631	kaffeetasse-mit-pragung-397376	Kaffeetasse mit Prägung
+gid://shopify/Product/16806499844487	hawaiianisches-hemd-mit-blumenmuster-602100	Hawaiianisches Hemd mit Blumenmuster

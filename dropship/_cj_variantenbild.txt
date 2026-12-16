@@ -11158,3 +11158,7 @@ gid://shopify/Product/15499155702145	zugeordnet	18	Herren Canvas Sneaker für Al
 gid://shopify/Product/15499158552961	zugeordnet	24	Freizeit-Loafer mit flacher Sohle
 gid://shopify/Product/15499158913409	zugeordnet	32	Leichter Freizeit-Sneaker mit Dämpfung
 gid://shopify/Product/15499159306625	zugeordnet	44	Geschlossene Zehen Casual Strandschuhe für Herren
+gid://shopify/Product/16797944447367	zugeordnet	36	Kinder-Schlafanzug-Set aus Milksilk
+gid://shopify/Product/16798070866311	zugeordnet	64	Kinderschuhe mit Strass und Cartoon-Motiv
+gid://shopify/Product/16798129324423	zugeordnet	12	Baby-Winteroverall mit Kapuze, wattiert
+gid://shopify/Product/16799590646151	zugeordnet	40	Zweiteiliges Abaya-Set mit langer Rock, schwarz
