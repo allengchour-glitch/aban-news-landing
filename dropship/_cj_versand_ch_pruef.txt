@@ -21450,3 +21450,8 @@ herren-cropped-sheer-shirt-600100	2608070617301600900	16	5.85	ok	landeseite
 herren-t-shirt-aus-seide-lyocell-627400	2607190214311628400	16	8.08	ok	landeseite
 kuhlende-warnweste-fur-arbeitsschutz-614800	2608070855211615500	16	7.80	ok	landeseite
 lederimitat-weste-mit-stehkragen-628100	2608070611441629100	16	11.96	ok	landeseite
+herren-fleece-cardigan-mit-kapuze-616600	2608070534341617200	16	16.76	ok	landeseite
+herren-langarmshirt-casual-outdoor-635600	2608070749101636400	16	9.63	ok	landeseite
+herren-heavy-cotton-pullover-fur-den-herbst-624100	2607240316251624700	16	7.43	ok	landeseite
+bestickte-woll-sweatshirt-jacke-mit-reissversc-621500	2604091034491621900	16	10.09	ok	landeseite
+herren-langarmshirt-loose-fit-outdoor-613800	2604061345461614200	16	9.29	ok	landeseite
