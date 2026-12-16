@@ -320,3 +320,4 @@
 2026-12-16T15:03:20Z	up48min	DAUERZUSTAND	min1991	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-16T15:26:24Z	up3min	NEUSTART-STOSS	min302	med412	max433	von2000	Etikette arbeitet (Boden)	4Skripte	cj_fulfill_runner,cj_video_reel_engine,fortura_image_backfill,website_hygiene_runner	aufseher
 2026-12-16T15:47:05Z	up24min	anlaufend	min1918	med1999	max1999	von2000	frei	4Skripte	cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
+2026-12-16T16:08:01Z	up45min	DAUERZUSTAND	min1698	med1723	max1891	von2000	frei	4Skripte	bild_werbetext_rueckholer,cj_fulfill_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
