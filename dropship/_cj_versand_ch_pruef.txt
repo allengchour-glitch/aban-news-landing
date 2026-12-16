@@ -21337,3 +21337,5 @@ velo-schweissfanger-fur-rollentrainer-624300	2608060332191624900	16	5.47	ok	land
 smarte-uhr-mit-datums-und-temperaturanzeige-633700	2608060322351635500	7	7.88	ok	landeseite
 diamant-malerei-5d-016960	1433996325510320128	16	9.02	ok	landeseite
 digitales-olbild-110720	1423334513932636160	3	9.61	ok	landeseite
+digitales-olgemalde-zum-ausmalen-606720	1423333972695453696	3	9.61	ok	landeseite
+digitales-olgemalde-nach-zahlen-265088	1422982453437534208	3	9.61	ok	landeseite
