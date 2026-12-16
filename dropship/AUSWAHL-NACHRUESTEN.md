@@ -1,12 +1,11 @@
-# Auswahl nachrüsten — scharf 2026-12-16 19:19 UTC
+# Auswahl nachrüsten — scharf 2026-12-16 20:25 UTC
 
-umgebaut: 0 · MANUELL: 609 · Fehler: 0
+umgebaut: 2 · MANUELL: 608 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - Japanische Laterne – wasserfest & sonnenbeständig (`japanische-laterne-wasserfest-sonnenbestandig-628600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Aufbewahrungskorb aus Baumwollseil mit Löwenmuster (`aufbewahrungskorb-aus-baumwollseil-mit-lowenmu-620100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Weihnachtslichtvorhang mit gemalten Motiven (`weihnachtslichtvorhang-mit-gemalten-motiven-602600`): Stecker-Teil nicht in jedem Schlüssel genau einmal
 - Künstlicher Kaschmir-Schal Retro High Sense (`kunstlicher-kaschmir-schal-retro-high-sense-609600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Holzbausteine Mathe-Domino mit Tiermotiven (`holzbausteine-mathe-domino-mit-tiermotiven-d3a60e`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Holzbaustein-Set – 3D-Puzzle Extra Large (`holzbaustein-set-3d-puzzle-extra-large-ddb3e5`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge

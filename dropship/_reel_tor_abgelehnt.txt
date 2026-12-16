@@ -188,3 +188,4 @@ CJYD185547302BY	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 4.63 > 1,3 x Referenz 
 CJYDQTJM00085-Black	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 5.78 > 1,3 x Referenz 2.72
 CJDK179211701AZ	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 6.57 > 1,3 x Referenz 4.91
 1383289965718409216	2026-12-16	JURY 5.5: Das Video wirkt durch das Smartphone-Interface mit chines Schriftzeichen billig und unprofessionell. Die Bildqualität is
+1693815781408120832	2026-12-16	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.2 < 2.5) — Hook-Regel <= 1,3 s verletzt
