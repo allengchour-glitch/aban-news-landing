@@ -6773,3 +6773,5 @@ gaming-headset-610800	upgrade-3-4
 kabellose-kopfhorer-airbeat-bluetooth-tws-600300	upgrade-3-6
 kabellose-kopfhorer-soundpods-bluetooth-tws-617900	upgrade-3-5
 kabellose-kopfhorer-flowpods-bluetooth-tws-637500	upgrade-3-5
+smartwatch-pulsefit-fitness-anrufe-611100	gesetzt-3
+woll-armband-karo-passend-fuer-apple-watch	gesetzt-1

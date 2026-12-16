@@ -21396,3 +21396,9 @@ satin-jacquard-langarmhemd-mit-stehkragen-613000	2608070825311613800	16	9.29	ok	
 lip-glaze-605500	2608070157191607300	3	5.42	ok	landeseite
 retro-kupferarmband-614300	2608070829321615700	7	6.77	ok	landeseite
 perlenarmband-mit-zodiaksteinen-610700	2608070229001611400	16	4.92	ok	landeseite
+kompass-armband-632900	2608061258201633500	16	4.50	ok	landeseite
+stahlkette-kubanisch-639000	2608061246201639700	16	4.50	ok	landeseite
+initialanhanger-603600	2608070936091604800	16	4.50	ok	landeseite
+casual-halskette-612200	2608070121531612800	16	4.58	ok	landeseite
+asymmetrische-statement-ohrringe-mit-zirkonia-630400	2608051303131631100	16	4.50	ok	landeseite
+netz-organizer-fur-badespielzeug-628700	2608070146591629300	16	7.99	ok	landeseite

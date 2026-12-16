@@ -350,3 +350,10 @@ gid://shopify/Product/15496847819137	2026-12-15	Gaming
 gid://shopify/Product/16804042244487	2026-12-15	Haustierwelt
 gid://shopify/Product/16800046317959	2026-12-15	Kinder & Baby
 gid://shopify/Product/16805109858695	2026-12-15	Spielzeug & Plüsch
+gid://shopify/Product/16801265320327	2026-12-16	Damen-Mode
+gid://shopify/Product/16807438352775	2026-12-16	Schuhe
+gid://shopify/Product/16805639291271	2026-12-16	Beauty & Pflege
+gid://shopify/Product/16807217824135	2026-12-16	Wohnen & Dekoration
+gid://shopify/Product/16807272415623	2026-12-16	Küche & Kochen
+gid://shopify/Product/16807269237127	2026-12-16	Kinder & Baby
+gid://shopify/Product/16807489372551	2026-12-16	Spielzeug & Plüsch
