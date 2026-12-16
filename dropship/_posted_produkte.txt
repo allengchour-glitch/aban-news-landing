@@ -1030,3 +1030,13 @@ pid:15522645803393
 slug:loose-fit-langarmshirt-mit-digitaldruck
 pid:15522167816577
 slug:kariertes-oversize-hemd-im-retro-look
+pid:15510312714625
+slug:leinenhemd-mit-blumenmuster-fur-herren
+pid:15510307045761
+slug:langarmhemd-fur-herren-mit-blumenmuster
+pid:15510298689921
+slug:tropisches-hawaii-hemd-fur-herren
+pid:15510298624385
+slug:strand-kurzarmhemd-fur-herren-mit-blumenmuster
+pid:15509285962113
+slug:locker-geschnittenes-langarmhemd-mit-retro-pla

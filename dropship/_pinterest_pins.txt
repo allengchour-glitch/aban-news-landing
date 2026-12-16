@@ -95,3 +95,8 @@
 2026-12-15T22:31:42.431Z	besticktes-denim-hemd-fur-damen-618100	Sommerkleider & Damenmode 2026	metricool:470278370	streetwear-grafik	bild=roh
 2026-12-15T22:32:08.774Z	loose-fit-langarmshirt-mit-digitaldruck-634000	Sommerkleider & Damenmode 2026	metricool:470278834	streetwear-grafik	bild=roh
 2026-12-15T22:32:59.464Z	kariertes-oversize-hemd-im-retro-look-608300	Sommerkleider & Damenmode 2026	metricool:470279700	streetwear-grafik	bild=roh
+2026-12-15T22:34:17.214Z	leinenhemd-mit-blumenmuster-fur-herren-608300	Herrenmode Schweiz	metricool:470281034	streetwear-grafik	bild=roh
+2026-12-15T22:34:45.079Z	langarmhemd-fur-herren-mit-blumenmuster-615700	Herrenmode Schweiz	metricool:470281568	streetwear-grafik	bild=roh
+2026-12-15T22:35:13.358Z	tropisches-hawaii-hemd-fur-herren-607200	Herrenmode Schweiz	metricool:470282065	streetwear-grafik	bild=roh
+2026-12-15T22:35:42.826Z	strand-kurzarmhemd-fur-herren-mit-blumenmuster-617200	Herrenmode Schweiz	metricool:470282603	streetwear-grafik	bild=roh
+2026-12-15T22:36:10.812Z	locker-geschnittenes-langarmhemd-mit-retro-pla-605500	Herrenmode Schweiz	metricool:470283099	streetwear-grafik	bild=roh

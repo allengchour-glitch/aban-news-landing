@@ -1173,68 +1173,103 @@
   "pin-20261220T1840": {
    "basis_utc": "2026-12-20T18:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "leinenhemd-mit-blumenmuster-fur-herren",
+    "pid:15510312714625"
+   ],
    "letzter_versuch": "2026-12-15T22:33:06Z",
-   "mc_ids": [],
+   "mc_ids": [
+    470281034
+   ],
    "reserviert_um": "2026-12-15T22:33:06Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-20T18:40:00Z",
    "versuche": 1
   },
   "pin-20261220T2050": {
    "basis_utc": "2026-12-20T20:50:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:57:20Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:57:20Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "langarmhemd-fur-herren-mit-blumenmuster",
+    "pid:15510307045761"
+   ],
+   "letzter_versuch": "2026-12-15T22:34:23Z",
+   "mc_ids": [
+    470281568
+   ],
+   "reserviert_um": "2026-12-15T22:34:23Z",
+   "status": "geplant",
    "termin_utc": "2026-12-20T20:50:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "pin-20261221T1340": {
    "basis_utc": "2026-12-21T13:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:50:06Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:50:06Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:15510298689921",
+    "tropisches-hawaii-hemd-fur-herren"
+   ],
+   "letzter_versuch": "2026-12-15T22:34:51Z",
+   "mc_ids": [
+    470282065
+   ],
+   "reserviert_um": "2026-12-15T22:34:51Z",
+   "status": "geplant",
    "termin_utc": "2026-12-21T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261221T1610": {
    "basis_utc": "2026-12-21T16:10:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T21:50:22Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T21:50:22Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:15510298624385",
+    "strand-kurzarmhemd-fur-herren-mit-blumenmuster"
+   ],
+   "letzter_versuch": "2026-12-15T22:35:21Z",
+   "mc_ids": [
+    470282603
+   ],
+   "reserviert_um": "2026-12-15T22:35:21Z",
+   "status": "geplant",
    "termin_utc": "2026-12-21T16:10:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "pin-20261221T1840": {
    "basis_utc": "2026-12-21T18:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T20:42:11Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T20:42:11Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "locker-geschnittenes-langarmhemd-mit-retro-pla",
+    "pid:15509285962113"
+   ],
+   "letzter_versuch": "2026-12-15T22:35:49Z",
+   "mc_ids": [
+    470283099
+   ],
+   "reserviert_um": "2026-12-15T22:35:49Z",
+   "status": "geplant",
    "termin_utc": "2026-12-21T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261221T2050": {
    "basis_utc": "2026-12-21T20:50:00Z",
    "format": "pin",
    "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T20:42:25Z",
+   "letzter_versuch": "2026-12-15T22:36:17Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-15T20:42:25Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-15T22:36:17Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-21T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261222T1340": {
    "basis_utc": "2026-12-22T13:40:00Z",
@@ -2713,6 +2748,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-15T22:33:06Z",
+ "stand": "2026-12-15T22:36:17Z",
  "version": 1
 }
