@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 15:58 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 17:02 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-13` · gemessen 712 · **140 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 109, teilweise: 20, keine: 11; Preisspanne > 2×: 34) · 1 CJ-Variante: 572 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-13` · gemessen 710 · **138 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 106, teilweise: 21, keine: 11; Preisspanne > 2×: 34) · 1 CJ-Variante: 572 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -44,6 +44,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Karomuster Hundepullover (`karomuster-hundepullover-993088`) | 18 | 18 | 2.15–3.89 | 16.90 | Love-XS, Love-S, Love-M, Love-L |
 | Hundepullover mit Streifen (`hundepullover-mit-streifen-693760`) | 18 | 18 | 7.86–11.21 | 27.90 | Khaki-XS, Khaki-S, Khaki-M, Khaki-L |
 | Dekoratives Kissen aus Baumwolle und Leinen (`dekoratives-kissen-aus-baumwolle-und-leinen-015872`) | 17 | 17 | 18.7–25.1 | 42.90 | A square pillow-50x50cm, A lumbar pillow-35x50cm, B square pillow-45x45cm, B square pillow-50x50cm |
+| Künstlicher Kaschmir-Schal Retro High Sense (`kunstlicher-kaschmir-schal-retro-high-sense-609600`) | 16 | 12 | 3.94–4.53 | 16.90 | Bird National Style Light Pink-No Specifications, Camellia Black Rice-No Specifications, Camellia Redmi-No Specifications, Camellia Gray Rice-No Specifications |
 | Lidschattenpalette mit sechs Farben (`lidschattenpalette-mit-sechs-farben-629300`) | 14 | 13 | 6.08–12.5 | 24.90 | Eyeshadow 01 White Rabbit, Eyeshadow 02 Nocturne, Eye Shadow 03 Red Strawberry, Lip Balm B01 Gray Rabbit |
 | Baumwoll-Pullover für Hunde – rot/grün (`baumwoll-pullover-fur-hunde-rot-grun-655104`) | 14 | 14 | 3.42–3.42 | 16.90 | Red-XS, Red-S, Red-M, Red-L |
 | Kinder-Fitnessrahmen aus Buchenholz (`kinder-fitnessrahmen-aus-buchenholz-5825f1`) | 14 | 14 | 12.0–12.0 | 54.90 | M, F, K, B |
@@ -89,7 +90,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nagellack-Set mit 6 Farben 15 ml · 6 Stück (`nagellack-set-mit-6-farben-15-ml-6-stuck-612160`) | 6 | 6 | 8.52–8.52 | 22.90 | RHTC6 15, RHTC6 16, RHTC6 17, RHTC6 18 |
 | Elektrische Nagellackmaschine Set (`elektrische-nagellackmaschine-set-543296`) | 6 | 6 | 12.31–14.2 | 24.90 | Baby model sky blue-USB, Baby style turquoise-USB, Battery model rose red-USB, Battery type purple-USB |
 | Geflochtener Rundkissen aus Baby-Fleece (`geflochtener-rundkissen-aus-baby-fleece-722880`) | 6 | 6 | 17.52–17.52 | 32.90 | Fox Style-Diameter 35cm Height 12cm, Penguin Style-Diameter 35cm Height 12cm, Panda Style-Diameter 35cm Height 12cm, Kaola Style-Diameter 35cm Height 12cm |
-| Bedruckter Wandteppich – 100 % Polyester (`bedruckter-wandteppich-100-polyester-705384`) | 6 | 6 | 2.73–4.89 | 18.90 | Blue-150x230cm, Black-150x100cm, Black-150x130cm, Black-150x230cm |
 | Holzbaustein-Set – 3D-Puzzle Extra Large (`holzbaustein-set-3d-puzzle-extra-large-ddb3e5`) | 6 | 1 | 6.62–10.41 | 26.90 | Titanic, Pavilion, Eiffel Tower, Tower of Paris |
 | Duftkerzen aus Sojawachs · 4er-Set (`duftkerzen-aus-sojawachs-4er-set-906368`) | 5 | 5 | 5.36–5.36 | 26.90 | A, B, C, D |
 | Atmungsaktiver Sitzkissen aus Icesilk (`atmungsaktiver-sitzkissen-aus-icesilk-602900`) | 5 | 5 | 4.71–4.71 | 17.90 | Classic Black, Caramel Mocha, Mickey Color, Cayenne Brown |
@@ -120,7 +120,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Bauklötze – Antike Burgturm-Set mit über 800 Teilen (`bauklotze-antike-burgturm-set-mit-uber-800-tei-002432`) | 4 | 4 | 3.92–7.91 | 24.90 | LZ8216 City Gate, LZ8217 Tower, LZ8218 Ancient building, LZ8219 Corner Building |
 | Holz-Puzzle Kugellabyrinth – 4 Module (`holz-puzzle-kugellabyrinth-4-module-260288`) | 4 | 4 | 35.6–35.6 | 61.90 | Lg501 hub-255X235X185CM, Lg502 base-255X235X185CM, Lg503 ladder-255X235X185CM, Lg504 fortress-255X235X185CM |
 | Bären-Kuschelkissen zum Schlafen (`baren-kuschelkissen-zum-schlafen-54f8c5`) | 4 | 0 | 2.49–2.49 | 16.90 | Bear, Panda, Rabbit, Lion |
-| Wasserdichter Duschvorhang (`wasserdichter-duschvorhang-ee56da`) | 4 | 4 | 5.29–5.29 | 20.90 | 2style-180x180cm, 4style-180x180cm, 1style-180x180cm, 3style-180x180cm |
 | Elektrische Nagelfräse mit 6 Schleifköpfen (`elektrische-nagelfrase-mit-6-schleifkopfen-173248`) | 3 | 3 | 24.78–24.78 | 52.90 | Black-US, Pink-US, White-US |
 | Klapbarer Laptop-Ständer aus Aluminium (`klapbarer-laptop-stander-aus-aluminium-baa243`) | 3 | 1 | 10.56–31.68 | 58.90 | Silver-Q3 sets, Silver-Q1 set, Silver-Q2 sets |
 | Lidschattenpalette mit neun Farben (`lidschattenpalette-mit-neun-farben-033792`) | 3 | 3 | 2.61–2.61 | 16.90 | Shiba Inu Plate, Bichon Falcon, Cat plate |
@@ -131,7 +130,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Elastische Wundverschlussbänder · 2 Stück (`elastische-wundverschlussbander-2-stuck-179066`) | 3 | 3 | 3.62–14.33 | 23.90 | One box of four pieces, 6x19cm, Band Aid |
 | Kleine Partikelbausteine aus ABS (`kleine-partikelbausteine-aus-abs-c3f3d5`) | 3 | 0 | 6.64–16.36 | 56.90 | Taj Mahal, Louvre, Church |
 | Plüschkissen mit Panda-Form zum Handwärmen (`pluschkissen-mit-panda-form-zum-handwarmen-fd7e72`) | 3 | 3 | 2.51–2.51 | 17.90 | Panda, White bear, Brown bear |
-| Badespielzeug-Set mit Rhabarber-Enten (`badespielzeug-set-mit-rhabarber-enten-860352`) | 3 | 3 | 2.59–2.59 | 16.90 | Blue, Yellow, Purple |
 | Elektrischer Reise-Wasserkocher, 500 W, 1 l (`elektrischer-reise-wasserkocher-500-w-1-l-702528`) | 2 | 2 | 27.08–33.74 | 65.90 | Black-1L-220VUS, Black stew-1L-220VUS |
 | Puzzle-Bauspielzeug aus Kunststoff (`puzzle-bauspielzeug-aus-kunststoff-d3acf6`) | 2 | 2 | 4.11–6.11 | 31.90 | Secret Bookstore, 3326 89 capsules |
 | Elektrischer Mitesserentferner mit Aufladung (`elektrischer-mitesserentferner-mit-aufladung-567552`) | 2 | 2 | 5.62–5.62 | 16.90 | Black-USB, A Black-USB |
