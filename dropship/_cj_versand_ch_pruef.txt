@@ -21085,3 +21085,5 @@ warme-plateau-schneestiefel-fur-damen-616600	2608050134051617300	16	15.40	ok	lan
 herren-freizeit-lederschuhe-atmungsaktiv-616800	2608041106261617500	16	13.43	ok	landeseite
 trendige-casual-low-top-sneakers-fur-herren-614100	2608040854461614900	16	18.40	ok	landeseite
 herren-loafer-mit-metallschnalle-und-quaste-634100	2608040837491634800	16	12.36	ok	landeseite
+herren-slip-on-casual-schuhe-aus-leder-638800	2607171257221639400	16	23.67	ok	landeseite
+britische-chelsea-boots-aus-leder-fur-herren-628500	2604171059201629100	16	13.69	ok	landeseite

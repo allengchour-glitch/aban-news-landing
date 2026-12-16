@@ -41,6 +41,15 @@ Kandidaten kommen aus EINEM Bulk-Export (`preis_ausreisser_wache.export`, Cache 
 auf dem LIVE gelesenen Stand. Im ALLE-Modus gilt zusätzlich KLAR_FAKTOR (2): nur Varianten mit Preis > 2 × Sollpreis werden gesenkt — die Grauzone
 3× EK bis 2× Sollpreis (Preisleitern, Grössen) bleibt dem Betreiber/der Sitzung. Bremsen: mehr als MAX_KANDIDATEN (600) Kandidaten = Export
 verdächtig → PAUSE ohne Schreiben; CAP Produkte je Lauf; Klassen-Ausnahmen `AUSNAHME_TITEL` (aus der Sichtung der Trefferliste 13.12.).
+
+16.12.2026 (Folgeaufgabe 20, «zuerst die klaren Fälle ≥ 5×, Zubehör-Regel verfeinern»):
+  * TAGESDECKEL (40) zählt die Produkte des UTC-Tages im Ledger über ALLE Läufe (Tageskette + Handlauf teilen sich die 40); schwerste Fälle zuerst
+    (höchstes × EK statt alphabetisch). MIN_FAKTOR=5 senkt nur Varianten ab 5× EK.
+  * Mengen-/Grössenvarianten (Optionswert mit Zahl + ml/g/cm/Stück/Pack/Set/er oder Grösse XS–XXL, ohne Zubehörwort) fallen NICHT mehr unter die
+    Teile-Regel (Kühlschrank-Box: 7 Dosen 35–1000 ml für 47.90 bei EK ~5–6 waren als «Teile» ausgenommen). Dafür Leiter je Einheit (`leiter_pruefen`):
+    grössere Menge mit EK < 80 % der kleineren, oder neuer Preis unter einer kleineren fairen/gesenkten Variante → zurück, melden.
+  * EK unplausibel (CJ < 5.00 = unter dem Fracht-Boden, sonst < 3.00) → melden statt senken. Preisleitern der 6 am 06.12. gesenkten Produkte gesperrt.
+  * HAND_AUSNAHME: Handsichtung der ≥ 5×-Fälle (Lockvogel-Waren unter fremdem Titel, Sperrgut-nah).
 """
 import json
 import math
@@ -460,6 +469,9 @@ def schreibe_bericht_md(plan, pfad=None, kandidaten=None, scharf=False):
          "- **Einzelteile unter Set-/System-Titel** («3-teiliger Set», «Call-System»): Auto-Kissenbezug (Schaltknaufabdeckung als «Set ab 19.90»), Call-System-Lampe (Anruftaste).",
          "- **Editor/POD** (Tag printful…/sg-…/wunschdesign oder Titel «Selbst gestalten»): T-Shirt und Hoodie standen OHNE die alten POD-Tags in der Liste.",
          "- **Grauzone** (über 3× EK, aber ≤ 2× Sollpreis): Preisleitern/Mengen — nicht automatisch.",
+         "- **16.12.: Mengen-/Grössenvarianten** (ml/g/cm/Stück/Pack/Grösse im Optionswert) sind keine Teile mehr; dafür **Mengenleiter je Einheit** "
+         "(grössere Menge mit EK < 80 % der kleineren oder neuer Preis unter einer kleineren fairen Variante → melden). **EK unplausibel** (CJ < 5.00, sonst < 3.00) → melden. "
+         "**Preisleitern der 6 Produkte vom 06.12.** gesperrt. **Handsichtung**: Etikettenrollen, Kissenbezug unter Sofa-Bezug, Trinkflaschen unter Rucksack, 1 Blatt Transferpapier, Kraftgerät 36–90 kg.",
          "- Bewusst NICHT ausgenommen: Grössenleitern (Kissenbezüge, Sofadecken, Wandbilder) und Mengenstufen (Abstandsklebeband 5–20 Stück) — jede Variante trägt ihren eigenen EK, der Sollpreis folgt ihm.", "",
          "## Ausgenommen (nach Grund, Anzahl Produkte)", ""]
     for g, hs in sorted(aus.items(), key=lambda x: -len(x[1])):
