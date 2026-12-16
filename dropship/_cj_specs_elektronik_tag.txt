@@ -1,6 +1,6 @@
 # Elektronik ohne/mit dünnem Faktenblock — Erzeuger automation/elektronik_specs_1612.py (besuchte zuerst)
-musik-player-ee1d09	besucht-6
-m22-fernbedienung-mit-45-zoll-bildschirm-und-b-608100	besucht-5
-wasserdichter-smartphone-halter-fur-badezimmer-648600	besucht-4
-faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4	besucht-4
-fitness-smart-armband-mit-schrittzahler-und-le-623600	besucht-3
+wanduhr-aus-massivholz-mit-pendel-085760	rest
+schutzhulle-fur-game-konsolen-608200	rest
+nes-mini-bluetooth-receiver-325376	rest
+ps4vr-mini-ladestation-fur-zwei-controller-347072	rest
+stossstangen-reparatur-set-402240	rest
