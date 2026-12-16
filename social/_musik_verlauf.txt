@@ -756,3 +756,4 @@
 2026-12-16T12:28:06.000Z	luxe-adventure-uplift.wav	33.28	allgemein	bildreel-mini-tischstaubsauger-17-5-6-7-cm-c321e0	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-16T14:06:20.940Z	luxe-epic-warm.wav	7.93	home	cjreel-1763130451440447488	stimme:nein	anteil		ab:B
 2026-12-16T14:29:43.595Z	luxe-epic-spielerisch.wav	31.04	allgemein	cjreel-1411575698786750464	stimme:nein	anteil		ab:B
+2026-12-16T14:46:05.241Z	luxe-epic-fantasy.wav	15.18	kinder	cjreel-1436972490697084928	stimme:nein	anteil		ab:B

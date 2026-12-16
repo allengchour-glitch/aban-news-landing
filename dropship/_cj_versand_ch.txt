@@ -3061,3 +3061,6 @@ gid://shopify/Product/15496378515841	ok	Kupfer Armreif gedreht mit Magneten
 gid://shopify/Product/15496379007361	ok	Kupfer Armreif Vintage-Stil, offen, magnetisch
 gid://shopify/Product/15496379269505	ok	Magnetisches Kupferarmband, verstellbar
 gid://shopify/Product/15497378726273	ok	Feuchtigkeitsspray für geschmeidiges Haar
+gid://shopify/Product/15497460842881	ok	Feuchtigkeitsspendende Flüssig-Foundation
+gid://shopify/Product/15499303453057	ok	Fuss Spray beruhigend
+gid://shopify/Product/15499807555969	ok	3-in-1 Magnetisches Kabelloses Ladegerät
