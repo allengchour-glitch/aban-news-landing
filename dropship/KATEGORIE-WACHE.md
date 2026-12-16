@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-16T04:25Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-16T07:45Z
 
-Aktive gescannt: 70 · ohne Kategorie: 70 · heute gesetzt: 51 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 103 · ohne Kategorie: 103 · heute gesetzt: 84 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- massageinstrument-ultrakurz-fe0de8 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- mushroom-nachtlicht-mit-farbwechsel-621952 · Beleuchtung → Home & Garden > Lighting
-- augenthermalmassagegerat-37008e · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- kristallkugel-mit-galaxie-design-899648 · Beleuchtung → Home & Garden > Lighting
-- zahnaccessoire-grills-gold-rose-gold-black-sil-12ebf4 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- rustikaler-resin-pferdefigur-im-westernstil-618900 · Basteln & DIY → Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts
+- kurzarm-overall-mit-spitzenmuster-fur-madchen-014848 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- kleinere-quader-tasche-mit-dreidimensionalem-f-614976 · Taschen → Luggage & Bags
+- langer-casual-hoodie-mit-kapuze-und-knopfen-613400 · Herrenmode → Apparel & Accessories > Clothing
+- bullet-vakuumflasche-aus-edelstahl-350-ml-246272 · Elektronik → Electronics
 
