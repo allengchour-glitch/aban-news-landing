@@ -17,3 +17,8 @@
 - csv4you-Konto vom Betreiber angelegt (Test bis 27.12., dann Free — egal, Dateien werden direkt geladen).
 - Zugang csv4you: per «Passwort vergessen» an info@luxestyle.ch selbst setzen (Zoho), nur in /tmp halten.
 - Einziger Betreiber-Schritt, der bleibt: Vorkasse-Überweisung je GALLAY-Bestellung (Push).
+
+## Bestellung 468471 (13.12.2026, vom Betreiber)
+- Artikel s1004 «GALLAY CSV-Daten inkl. Bildlizenz» EUR 60.00, Vorkasse (Überweisung, Bankdaten in der Bestätigungsmail, Zoho «Ihre Shop-Bestellung 468471»).
+- Die Bestätigungsmail rechnet **Versand EUR 0.00, Gesamt EUR 60.00**. Die EUR 24 «DHL Paket» im Shop-Warenkorb (Screenshot des Betreibers 16.12.) erscheinen in der Auftragsbestätigung nicht — für eine Datenlizenz wird nichts verschickt.
+- Stand 16.12.: keine weitere GALLAY-Mail (keine Zahlungs- oder Lieferbestätigung). Nach Zahlungseingang kommen die CSV-Daten; Import erst auf Betreiber-Wort (Regel oben).
