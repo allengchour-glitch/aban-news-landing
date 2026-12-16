@@ -33,6 +33,7 @@ Zahlen und Angaben: nur Zahlen, Einheiten und technische Angaben, die in Name od
 Keine Auswahl behaupten: schreibe NICHT «erhältlich in verschiedenen Farben/Grössen», «reicht von … bis …», «wähle zwischen …» — auch dann nicht, wenn die Features mehrere Grössen nennen. Welche Ausführung verkauft wird, zeigt der Shop selbst; nenne höchstens EINE Grössenangabe, wenn sie in den Features steht.
 Keine Wirkversprechen: nichts «fördert Wachstum», «heilt», «gegen Falten/Pigmentflecken» — nur, was das Produkt IST und TUT (pflegt, reinigt, schützt).
 Keine Aussagen zu Körperstruktur, Haltung, Schlaf oder Beschwerden: NIE «korrigiert die Wirbelsäule/Haltung», «richtet die Wirbelsäule aus», «wirkt Fehlhaltungen/Fehlstellungen/Kyphose entgegen», «lindert/mindert Beschwerden oder Verspannungen», «fördert gesunden Schlaf oder gesunde Entwicklung», «Physiotherapie», «Hilfsmittel», «Traktion» — erlaubt sind «stützt den Nacken bequem», «unterstützt eine aufrechte Haltung im Alltag», «angenehmes Liegegefühl».
+Bei Uhren KEINE Aussagen zum Wasserschutz in Titel oder Text: nicht «wasserdicht», «wasserfest», «zum Schwimmen», «Taucheruhr», keine Meterzahl oder ATM — das steht mit dem Wert aus dem Datenblatt im Faktenblock.
 Keine Klima- oder CO2-Aussagen: NIE «klimaneutral», «klimafreundlich», «spart CO2», «CO2-Fussabdruck», «emissionsfrei» — dafür gibt es keinen Beleg (Art. 3 Abs. 1 lit. x UWG).
 Keine medizinischen Messwerte bei Uhren, Armbändern und Ringen: NIE «Blutdruck», «EKG», «Blutzucker», «Glukose», «Elektrokardiogramm» — ein optischer Sensor am Handgelenk kann das nicht, und wer sich als Diabetikerin darauf verlässt, riskiert eine Unterzuckerung. Erlaubt sind Herzfrequenz, Blutsauerstoff/SpO2, Schritte, Schlaf und Hauttemperatur (nie «Körpertemperatur»).
 VERBOTEN sind diese Wörter und Wendungen: ${VERBOTEN.join(', ')}.
@@ -271,6 +272,55 @@ export function klimaSaeubern(html) {
   if (kSaetze(kKlar(neu)).some(kIst)) neu = kText(neu);
   return neu.replace(/<(ul|ol)\b[^>]*>\s*<\/\1>/gi, '');
 }
+// ⌚ 16.12.2026 — WASSERAUSSAGEN BEI UHREN (Folgeaufgabe #114). CJ schreibt «Waterproof» in fast jeden Uhren-Produktnamen, Groq macht daraus
+// «Wasserdichte Quarzuhr», «Wasserdicht für den Alltag», «hält kurzem Untertauchen stand» — GEMESSEN 16.12.: 1'184 von 2'225 aktiven Uhren,
+// 536 davon ohne jeden Wert. Eine Wasseraussage gilt nur mit dem Wert aus dem CJ-Datenblatt, und den schreibt der Faktenblock (cj_specs.mjs,
+// Zeile «Wasserdichtigkeit: 30 m (nur spritzwassergeschützt, nicht zum Schwimmen)»). Darum nimmt der Importer bei UHREN jede Wasseraussage
+// aus Titel und Freitext (Attribut weg, sonst Satz/Stichpunkt weg; Zwischentitel ohne Wasser-Teil). EINE Regeldatei mit dem Bestandslauf
+// automation/uhren_wasser_beleg.py: automation/data/uhren_wasser_regel.json.
+const WASSER = JSON.parse(fs.readFileSync(new URL('./data/uhren_wasser_regel.json', import.meta.url), 'utf8'));
+const W_UHR = new RegExp(WASSER.uhr, 'i');
+const W_ANSPRUCH = new RegExp(WASSER.anspruch, 'gi');
+const W_VERNEINT = new RegExp(WASSER.verneint, 'gi');
+const W_KEIN = new RegExp(WASSER.kein_anspruch, 'gi');
+const W_ATTR = new RegExp(WASSER.attribut_weg, 'gi');
+const W_TITEL = WASSER.titel_weg.map(([a, b]) => [new RegExp(a, 'gi'), b.replace(/\\(\d)/g, '$$$1')]);
+export const wasserAnspruch = (t) => { const s = kKlar(t).replace(W_VERNEINT, ' ').replace(W_KEIN, ' '); W_ANSPRUCH.lastIndex = 0; return W_ANSPRUCH.test(s); };
+export function wasserTitel(t) {
+  if (!wasserAnspruch(t) || /tauch/i.test(t)) return t;
+  let n = String(t);
+  for (const [rx, b] of W_TITEL) n = n.replace(rx, b);
+  n = n.replace(/\s{2,}/g, ' ').replace(/\s+([,·])/g, '$1').replace(/([,·–&])\s*([,·–&])+/g, '$1').replace(/^[\s,·–&-]+|[\s,·–&-]+$/g, '').trim();
+  if (n && n[0] !== n[0].toUpperCase()) n = n[0].toUpperCase() + n.slice(1);
+  return (wasserAnspruch(n) || n.length < 8 || /\b(mit|für|und|aus|im|in)$/i.test(n)) ? t : n;
+}
+function wSatz(s) {
+  if (!wasserAnspruch(s)) return s;
+  const n = s.replace(W_ATTR, '');
+  return (n !== s && !wasserAnspruch(n)) ? n : '';
+}
+export function wasserSicher(o) {
+  if (!o || !W_UHR.test(`${o.title || ''}`)) return o;
+  if (o.title) o.title = wasserTitel(o.title);
+  if (!o.html) return o;
+  let h = String(o.html);
+  h = h.replace(/<li[^>]*>([\s\S]*?)<\/li>\s*/gi, (m, i) => (wasserAnspruch(i) ? '' : m));
+  h = h.replace(/(<h[2-5][^>]*>)([\s\S]*?)(<\/h[2-5]>)/gi, (m, a, i, z) => {
+    if (!/wasser|tauch|schwimm/i.test(kKlar(i))) return m;
+    const rest = kKlar(i).split(/,\s*|\s+und\s+/).filter(x => x.trim() && !/wasser|tauch|schwimm/i.test(x));
+    if (!rest.length || /,\s*aber\b/i.test(i)) return '';
+    const neu = rest.length === 1 ? rest[0] : rest.slice(0, -1).join(', ') + ' und ' + rest[rest.length - 1];
+    return a + neu[0].toUpperCase() + neu.slice(1) + z;
+  });
+  h = h.replace(/(<p[^>]*>)([\s\S]*?)(<\/p>)/gi, (m, a, i, z) => {
+    if (!wasserAnspruch(i) || /<(a|img|ul|div|table)\b/i.test(i)) return m;
+    const neu = i.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ«"„0-9])/).map(wSatz).filter(x => x.trim()).join(' ').trim();
+    return kKlar(neu) ? a + neu + z : '';
+  });
+  h = h.replace(/(<h[34][^>]*>[^<]*<\/h[34]>\s*)?<ul[^>]*>\s*<\/ul>/gi, '');
+  if (kKlar(h).length >= 80) o.html = h;
+  return o;
+}
 export function klimaSicher(o) {
   if (o && o.html) o.html = klimaSaeubern(o.html);
   return o;
@@ -330,6 +380,7 @@ export function versprechenSicher(o) {
 }
 export function textPolieren(o) {
   o = klimaSicher(o);   // 08.10.2026: alle drei CJ-Importer rufen textPolieren — EIN Einhängepunkt
+  o = wasserSicher(o);   // 16.12.2026: Uhren ohne Wasseraussage im Freitext (Beleg = Faktenblock aus dem Datenblatt)
   o = versprechenSicher(o);   // 08.10.2026: Liefer-/Eigenversprechen (CJ = nie Schweizer Lager)
   if (!o || !o.html) return o;
   let h = o.html.replace(/<p>([\s\S]*?)<\/p>/gi, (m, inner) => {

@@ -93,7 +93,8 @@ ok(/^30 m \(nur spritzwassergeschützt/.test(wasserTiefe('30M')) && /^30 m \(nur
 ok(wasserTiefe('50M') === '50 m (Herstellerangabe)', 'über 30 m nur die Herstellerangabe, keine Deutung');
 ok(wasserTiefe('0M') === null && wasserTiefe('999M') === null && wasserTiefe('waterproof') === null && wasserTiefe('') === null, 'Unsinn → null');
 const w = specZeilen({ ...A, description: '<p>Waterproof: Yes<br>Dial diameter: 40mm</p>' }, 'Uhr');
-ok(hat(w, 'Wasserdicht') === 'ja', '«Wasserdicht: ja» bleibt, wenn keine Tiefe genannt ist (nur die Tiefe verdrängt es)');
+ok(hat(w, 'Wasserdicht') === 'spritzwassergeschützt im Alltag (kein Prüfwert angegeben)', '«Waterproof: Yes» ohne Tiefe → ehrliche Formulierung statt «ja» (16.12., #114): ' + hat(w, 'Wasserdicht'));
+ok(upgradeErlaubt([['Wasserdicht', 'ja']], [['Wasserdicht', 'spritzwassergeschützt im Alltag (kein Prüfwert angegeben)'], ['Uhrwerk', 'Quarz']]).ok, 'Upgrade: alter Block «Wasserdicht: ja» darf der ehrlichen Formulierung weichen');
 const w2 = specZeilen({ ...A, description: '<p>Water resistance: Not waterproof<br>Dial diameter: 40mm</p>' }, 'Uhr');
 ok(hat(w2, 'Wasserdicht') === 'nein', '«Water resistance: Not waterproof» → «Wasserdicht: nein»');
 

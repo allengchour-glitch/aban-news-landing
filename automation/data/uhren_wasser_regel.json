@@ -1,0 +1,77 @@
+{
+  "_zweck": "Wasseraussagen bei Uhren (16.12.2026, Folgeaufgabe #114). EINE Regel für den Bestandslauf automation/uhren_wasser_beleg.py (Python) und den Importer cj_copy_prompt.mjs wasserSicher (JS). Alle Muster sind Regex ohne Flags; beide Seiten verwenden sie case-insensitiv. Grundsatz: eine Wasseraussage gilt nur mit dem Wert aus dem CJ-Datenblatt; ≤3 ATM = spritzwassergeschützt, nicht zum Schwimmen; Schwimmen erst ab 10 ATM.",
+  "uhr": "uhr|watch|chrono",
+  "anspruch": "wasser[\\s-]?(dicht|fest|abweisend|resistent|widerstand|geschützt|schutz|tauglich|taug\\b|test)\\w*|wasseruhr|spritzwasser\\w*|schwimm\\w*|(\\b(unter|ein)?tauch(en|t|tauglich\\w*|gänge?)\\b)|taucheruhr\\w*|tauchuhr\\w*|water[\\s-]?(proof|resist)\\w*|\\b\\d{1,3}\\s?(atm|bar)\\b",
+  "verneint": "(nicht|kein\\w*|ohne)\\s+([\\wäöü-]+\\s+){0,4}?(wasser[\\s-]?(dicht|fest|schutz)\\w*|schwimm\\w*|tauch\\w*|duschen)|wasser[\\s-]?dicht\\w*\\s*:\\s*nein|vor dem (händewaschen|duschen|schwimmen)[^.]*\\bab(legen)?\\b",
+  "kein_anspruch": "taucher(uhr)?[\\s-]?(stil|look|optik|design|lünette)\\w*|im taucher[\\s-]?stil",
+  "attribut_weg": "\\bwasser[\\s-]?(dicht|fest|abweisend|resistent)(e|er|es|en|em)\\b,?\\s+",
+  "titel_weg": [
+    [
+      "^wasser(dicht|fest)\\w*\\s+(.+?)\\s+\\d{1,3}\\s?(m|meter)$",
+      "\\2"
+    ],
+    [
+      "\\s*(,|–|-|·|&|und|mit)?\\s*\\d{1,3}\\s?-?\\s?(m|meter|atm|bar)\\b[\\s-]*(wasser[\\w-]*)",
+      ""
+    ],
+    [
+      "\\s*(,|–|-|·|&|und|mit)?\\s*wasser[\\w-]*\\s+(bis\\s+)?\\d{1,3}\\s?(m|meter|atm|bar)\\b",
+      ""
+    ],
+    [
+      "\\s*\\bmit\\s+wasser(dichtigkeit|festigkeit|schutz)\\b",
+      ""
+    ],
+    [
+      "(?<=[\\wäöü])-wasser(dicht|fest|resistent)(e|er|es|en|em)?\\s+(?=[\\wäöü])",
+      "-"
+    ],
+    [
+      "\\bwasser(dicht|fest|resistent|abweisend)(e|er|es|en|em)?-(?=[\\wäöü])",
+      ""
+    ],
+    [
+      "\\bwasser(dicht|fest)\\w*\\s*(&|\\bund\\b)\\s+",
+      ""
+    ],
+    [
+      "\\s*(,|–|·|&|\\bund\\b)?\\s*\\bwasser(dicht|fest|resistent|abweisend|widerstandsfähig)(e|er|es|en|em)?\\b(?!-)",
+      ""
+    ],
+    [
+      "\\bwasseruhr\\b",
+      "Uhr"
+    ]
+  ],
+  "_fr": "Nur für vorhandene FR-Übersetzungen (selten). Gleiche Logik wie DE.",
+  "anspruch_fr": "étanch\\w*|résistan\\w* à l'eau|imperméab\\w*|natation|nager|plongée|plonger|water[\\s-]?(proof|resist)\\w*|\\b\\d{1,3}\\s?(atm|bar)\\b",
+  "verneint_fr": "(pas|ni|sans)\\s+([\\wéèàêç'-]+\\s+){0,4}?(étanch\\w*|natation|nager|plongée|douche)",
+  "kanarien_kein_anspruch": [
+    "Wasserflasche aus Edelstahl",
+    "LED-Lampe mit Wasserwelle",
+    "Tourbillon «Water Ghost» Automatikuhr",
+    "Vintage Wassertröpfchen Armbanduhr",
+    "Lünette im Taucher-Stil",
+    "Die Uhr ist nicht wasserdicht.",
+    "Wasserdicht: nein",
+    "Nicht zum Schwimmen oder Duschen geeignet.",
+    "Leg sie vor dem Händewaschen, Duschen oder Schwimmen ab.",
+    "Wasserwaage mit Magnet",
+    "Gehäuse aus Edelstahl, 42 mm",
+    "Gehäuse in Taucheruhr-Optik"
+  ],
+  "kanarien_anspruch": [
+    "Wasserdichte Quarzuhr für Herren",
+    "Die Uhr ist bis 30 Meter wasserdicht.",
+    "Ideal zum Schwimmen",
+    "3 ATM",
+    "spritzwassergeschützt",
+    "Waterproof design",
+    "Wasserfest für den Alltag",
+    "hält kurzem Untertauchen stand",
+    "Taucheruhr aus Edelstahl",
+    "Herren-Wasseruhr",
+    "30 m Wassertest"
+  ],
+  "_ersatz": "Ersatz-Text im Python-Stil (\\\\2); der JS-Leser macht daraus $2."
+}

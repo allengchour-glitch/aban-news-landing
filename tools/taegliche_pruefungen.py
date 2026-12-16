@@ -125,6 +125,9 @@ PRUEFUNGEN = [
     ("FR-VERSANDPREIS-TEST", ["python3", "tools/fr_versandpreis_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FR-VERSANDPREIS", ["python3", "tools/fr_versandpreis_wache.py"], "wache", "fr_versandpreis_wache.py"),
     ("FR-THEME", ["python3", "tools/fr_theme_luecken.py"], "wache", "fr_theme_luecken.py"),
+    # 16.12.2026 (#114): Wasseraussagen bei Uhren nur mit Datenblatt-Wert — Bestandslauf + Importer-Regel teilen data/uhren_wasser_regel.json
+    ("UHREN-WASSER-TEST", ["python3", "automation/uhren_wasser_beleg.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("UHREN-WASSER-IMPORT-TEST", [NODE, "automation/uhren_wasser_import_test.mjs"], "exit", "_test.mjs"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

@@ -2799,6 +2799,23 @@ fi
       echo "$(date -u +%H:%M) editor-rückgabe + gender-titel (täglich)"
     fi
   fi
+  # ⌚ 16.12.2026 (#114) UHREN-WASSER: Wasseraussagen bei Uhren nur mit Wert aus dem CJ-Datenblatt (Faktenblock oder product/query,
+  # Cache dropship/_uhren_wasser_cj.json). Täglich: eigener Bulk der aktiven Uhren, bis 150 CJ-Abfragen (cj_takt), schreibt nur sauber
+  # planbare Produkte (Sicherung dropship/_uhren_wasser_vor_1612/, Rücklesen), Rest im Bericht dropship/UHREN-WASSER-1612.md.
+  # Der Importer (cj_copy_prompt.mjs wasserSicher, gleiche Regeldatei) lässt neue Uhren gar nicht erst mit Wasseraussage herein.
+  UWB=/tmp/uhren_wasser_beleg.log
+  if [ -f "$REPO/automation/uhren_wasser_beleg.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$UWB" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$UWB"; then
+      touch "$UWB"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_uhren_wasser.lock; flock -n 9 || exit 0; \
+          echo \"START \$(date -u +%FT%TZ) (Aufseher)\"; \
+          timeout 600 python3 automation/uhren_wasser_beleg.py --selbsttest \
+            && CJ=1 SCHARF=1 timeout 3600 python3 automation/uhren_wasser_beleg.py --lauf --max-cj 150 --deckel 300 2>&1 | tail -8; \
+          echo \"FERTIG \$(date -u +%FT%TZ)\"" >> "$UWB" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) uhren-wasser (täglich)"
+    fi
+  fi
   # 13.10.2026 (Betreiber «4 entscheide du sauber»): keine «Sicherheitsschuhe/Schutzschuhe» ohne Prüfnorm EN ISO 20345 (PSA) —
   # 91 umbenannt + PSA-Hinweis. Täglich: neue Importe gleich behandeln (Voll-Export, Kanarien vorher). Bericht dropship/PSA-SCHUHE-2026-10-13.md.
   PSW=/tmp/psa_schuhe_wache.log

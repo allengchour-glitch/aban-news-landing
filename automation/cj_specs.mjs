@@ -295,6 +295,14 @@ export function uhrZeilen(desc, titel, mats=[]){
   const ORDER=['Gehäusedurchmesser','Gehäusebreite','Dicke','Armbandbreite','Armbandlänge','Gehäusematerial','Armbandmaterial','Schliessenmaterial','Uhrglas','Uhrwerk','Anzeige','Zifferblattform','Wasserdichtigkeit','Für'];
   return rows.sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
 }
+export const UHR_WASSER_JA='spritzwassergeschützt im Alltag (kein Prüfwert angegeben)';
+// 16.12.2026: Analoge Quarzuhr ohne Hinweis auf Akku-Technik? (gleiche Wörter wie AKKU_HINWEIS in automation/uhr_stromzeile.py)
+const AKKU_HINWEIS=/\b(?:smart\w*|solar\w*|\w*aufladbar\w*|usb|lade\w*|lädt|aufladen|bluetooth|digital\w*|led|fitness\w*|schrittz\w*|herzfrequenz\w*|elektronisch\w*|kinetic|rechargeable|charging|electronic|step\w*|heart\s*rate)\b/i;
+export function quarzBatterie(text, werk, zeilen=[]){
+  if(zeilen.some(([k,v])=>k==='Anzeige'&&/digital/i.test(v))) return false;
+  if(!(werk==='Quarz' || (!werk && /quarz|quartz/i.test(text)))) return false;
+  return !AKKU_HINWEIS.test(text);
+}
 const UHR_REIHE=['Gehäusedurchmesser','Gehäusebreite','Dicke','Armbandbreite','Armbandlänge','Gehäusematerial','Armbandmaterial','Schliessenmaterial','Material','Uhrglas','Uhrwerk','Anzeige','Zifferblattform',
   'Wasserdichtigkeit','Wasserdicht','Gewicht','Masse','Stil','Für','Stromversorgung','Lieferumfang'];
 
@@ -329,6 +337,16 @@ export function specZeilen(d, titel, shopVarianten){
     if(uhr.some(([k])=>k==='Wasserdichtigkeit')) out=out.filter(([k,v])=>!(k==='Wasserdicht'&&v==='ja'));
     // Sagt CJ im selben Datenblatt «Waterproof: No» UND «30M», steht der Widerspruch nicht in unserer Tabelle: keine positive Wasseraussage.
     if(out.some(([k,v])=>k==='Wasserdicht'&&v==='nein')) out=out.filter(([k])=>k!=='Wasserdichtigkeit');
+    // 16.12.2026 (#114): «Waterproof: Yes» ohne Tiefe ist kein Prüfwert — bei Uhren heisst «wasserdicht» für Kundinnen «zum Schwimmen».
+    // Dieselbe Formulierung schreibt der Bestandslauf automation/uhren_wasser_beleg.py (JA_BLOCK).
+    out=out.map(([k,v])=>(k==='Wasserdicht'&&v==='ja') ? [k, UHR_WASSER_JA] : [k,v]);
+    // 16.12.2026 (Landeseiten 17–32, automation/uhr_stromzeile.py = dieselbe Regel für den Bestand): «Batterie/Akku» bei einer
+    // analogen Quarzuhr verspricht ein Ladekabel, das es nicht gibt → «Batterie»; Automatik/Mechanisch → keine Stromzeile.
+    const werk=(out.find(([k])=>k==='Uhrwerk')||[])[1];
+    if(out.some(([k,v])=>k==='Stromversorgung'&&v==='Batterie/Akku')){
+      if(werk==='Automatik'||werk==='Mechanisch') out=out.filter(([k])=>k!=='Stromversorgung');
+      else if(quarzBatterie(`${titel||''} ${txt}`, werk, out)) out=out.map(([k,v])=>k==='Stromversorgung'?[k,'Batterie']:[k,v]);
+    }
     const MASSLABEL=new Set(['Dicke','Masse','Gehäusedurchmesser','Gehäusebreite','Armbandbreite','Armbandlänge']);
     const rang=k=>{ const i=UHR_REIHE.indexOf(k); return i<0 ? UHR_REIHE.indexOf('Masse')+0.5 : i; };
     return out.map(([k,v])=>[k, MASSLABEL.has(k)?normMass(v):v]).sort((a,b)=>rang(a[0])-rang(b[0]));
@@ -353,6 +371,7 @@ export function upgradeErlaubt(alt, neu){
     if(gleich) continue;
     if(k==='Material' && neuKeys.has('Gehäusematerial')) continue;
     if(k==='Wasserdicht' && nv(v)==='ja' && neuKeys.has('Wasserdichtigkeit')) continue;
+    if(k==='Wasserdicht' && nv(v)==='ja' && neu.some(([nk,nvv])=>nk==='Wasserdicht' && nvv===UHR_WASSER_JA)) continue;   // 16.12.: ehrliche Formulierung ersetzt «ja»
     return { ok:false, grund:`Zeile «${k}» würde sich ändern oder fehlen — nicht angefasst` };
   }
   const altKeys=new Set(alt.map(([k])=>k));
