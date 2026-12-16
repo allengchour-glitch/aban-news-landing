@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T00:19:26Z",
+ "stand": "2026-12-16T15:20:26Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,83 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
-   "u": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-15T23:48:41Z",
-   "s": "The insurance giant says it's still investigating the scope and impact of the incident but insists that it doesn't expect a material financial impact.",
-   "sprache": "en"
-  },
-  {
-   "t": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
-   "u": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-15T23:35:00Z",
-   "s": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
-   "sprache": "en"
-  },
-  {
-   "t": "Apple: iOS 27.3 mit neuen Funktionen und eingeschränkter KI",
-   "u": "https://www.golem.de/news/apple-ios-27-3-mit-neuen-funktionen-und-eingeschraenkter-ki-2612-216423.html",
-   "q": "Golem",
-   "d": "2026-12-15T18:18:02Z",
-   "s": "Apple erneuert Safari, Health und den Standby-Modus. Bei Siri AI und den Audio-Funktionen bleibt die EU außen vor. (iOS, Apple)",
+   "t": "Bosgame M5 im Test: Potenter Mini-PC für lokale KI mit 128 GB RAM für 3000 Euro",
+   "u": "https://www.heise.de/bestenlisten/testbericht/bosgame-m5-im-test-potenter-mini-pc-fuer-lokale-ki-mit-128-gb-ram-fuer-3000-euro/m4szpdc?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-16T15:00:00Z",
+   "s": "Ryzen AI Max+ 395, 128 GB RAM und eine starke Radeon-iGPU: Der Workstation-Mini-PC Bosgame M5 bringt große KI-Modelle lokal auf den Schreibtisch.",
    "sprache": "de"
   },
   {
-   "t": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-   "u": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-   "q": "Hugging Face",
-   "d": "2026-12-15T18:00:53Z",
-   "s": "",
+   "t": "KI-Desaster: Prepper rüsten sich für Ausfälle",
+   "u": "https://www.heise.de/news/KI-Desaster-Prepper-ruesten-sich-fuer-Ausfaelle-11560059.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-16T14:57:00Z",
+   "s": "Die Sorge vor KI-Schäden und Cyberangriffen auf kritische Infrastrukturen treibt Behörden und Tech-Prepper um. Londons KI-Minister rät zum Backup-Bankkonto.",
+   "sprache": "de"
+  },
+  {
+   "t": "Finnlands Präsident warnt vor einer KI-Katastrophe: Das ist übertrieben – aber nützlich",
+   "u": "https://t3n.de/news/finnlands-praesident-warnt-vor-einer-ki-katastrophe-das-ist-uebertrieben-aber-nuetzlich-1778944/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-16T14:15:39Z",
+   "s": "Jetzt sagt es sogar der nüchterne finnische Präsident Alexander Stubb: Innerhalb der nächsten sechs Monate werden wir eine KI-Katastrophe erleben. weiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "The Download: The internet’s bot takeover and introducing AI @ Work",
+   "u": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-16T14:10:00Z",
+   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Bots have taken over the internet. The data confirms it. The i…",
    "sprache": "en"
   },
   {
-   "t": "The judgement bubble",
-   "u": "https://openai.com/index/the-judgement-bubble",
-   "q": "OpenAI",
-   "d": "2026-12-15T18:00:00Z",
-   "s": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+   "t": "Adobe will let Photoshop and Lightroom users turn off generative AI",
+   "u": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-16T14:00:00Z",
+   "s": "Adobe's new setting will turn off features like Generative Fill. The move follows complaints from photographers over AI editing tools and concerns about the authenticity of their images.",
    "sprache": "en"
   },
   {
-   "t": "Dynamic Weird Machine Programming",
-   "u": "https://openai.com/index/dynamic-weird-machine-programming",
-   "q": "OpenAI",
-   "d": "2026-12-15T18:00:00Z",
-   "s": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+   "t": "Modernizing enterprise infrastructure for AI",
+   "u": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-16T13:30:00Z",
+   "s": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders ar…",
    "sprache": "en"
   },
   {
-   "t": "A more helpful creative agent in Google Flow",
-   "u": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-   "q": "Google AI",
-   "d": "2026-12-15T18:00:00Z",
-   "s": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
-   "sprache": "en"
+   "t": "Princeton-Experiment: 16 KI-Modelle sollen in erfundene Universen erkunden",
+   "u": "https://t3n.de/news/princeton-experiment-16-ki-modelle-sollen-in-erfundene-universen-erkunden-1778891/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-16T13:20:29Z",
+   "s": "Forschende an der US‑Universität Princeton haben große Sprachmodelle in simulierten Welten nach eigenen physikalischen Gesetzen suchen lassen. Nur wenige Modelle kamen damit zurecht.weiterlesen auf t3…",
+   "sprache": "de"
   },
   {
-   "t": "How Gemini 4 is helping scientists accelerate their research",
-   "u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-   "q": "Google AI",
-   "d": "2026-12-15T17:30:00Z",
-   "s": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
-   "sprache": "en"
-  },
-  {
-   "t": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-   "u": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-   "q": "Hugging Face",
-   "d": "2026-12-15T15:47:52Z",
-   "s": "",
-   "sprache": "en"
-  },
-  {
-   "t": "KI im US-Verteidigungsministerium: IT-Chefin des Pentagon hält Anthropic-Aktien",
-   "u": "https://www.golem.de/news/ki-im-us-verteidigungsministerium-it-chefin-des-pentagon-haelt-anthropic-aktien-2612-216415.html",
+   "t": "(g+) Karriere in der Softwareentwicklung: Wie man noch Seniorentwickler wird, wenn KI die ...",
+   "u": "https://www.golem.de/news/karriere-in-der-softwareentwicklung-wie-man-noch-seniorentwickler-wird-wenn-ki-die-juniorarbeit-uebernimmt-2612-216417.html",
    "q": "Golem",
-   "d": "2026-12-15T15:42:01Z",
-   "s": "Zuvor half Kirsten Davies, Anthropic im Pentagon zu verbieten. Die Aktien sollen verkauft werden, falls sie als Cyberdirektorin der USA bestätigt wird. (KI, Politik)",
+   "d": "2026-12-16T12:30:02Z",
+   "s": "70 Prozent weniger Einstiegsstellen in der Softwareentwicklung: Wir rechnen vor, was es kostet, Juniors auszubilden und Seniors später einzukaufen. Eine Analyse von Benedikt Matthes (KI, Server)",
+   "sprache": "de"
+  },
+  {
+   "t": "KI-Rechenzentren: So gravierend könnten die Folgen des Bau-Booms werden",
+   "u": "https://netzpolitik.org/2026/ki-rechenzentren-so-gravierend-koennten-die-folgen-des-bau-booms-werden/",
+   "q": "netzpolitik.org",
+   "d": "2026-12-16T11:53:32Z",
+   "s": "Rechenzentrum im Bau im Gewerbegebiet Aschheim-Dornach bei München. – Alle Rechte vorbehalten: IMAGO / Sven SimonMehr Strom als ganz Spanien, eine Vervielfachung der Treibhausgas-Emissionen und an vie…",
+   "sprache": "de"
+  },
+  {
+   "t": "KI-gestützte Cyberangriffe: GPT-6 Cyber macht unterschätzte Sicherheitslücken deutlich gefährlicher",
+   "u": "https://www.golem.de/news/ki-gestuetzte-cyberangriffe-gpt-6-cyber-macht-unterschaetzte-sicherheitsluecken-deutlich-gefaehrlicher-2612-216440.html",
+   "q": "Golem",
+   "d": "2026-12-16T09:19:02Z",
+   "s": "Das KI-Modell wertet den aktuellen Zustand des angegriffenen Programms aus und verändert dynamisch seine Vorgehensweise. (KI, Sicherheitslücke)",
    "sprache": "de"
   }
  ]
