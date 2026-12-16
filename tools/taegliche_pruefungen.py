@@ -131,6 +131,10 @@ PRUEFUNGEN = [
     # 16.12.2026 (#114): Wasseraussagen bei Uhren nur mit Datenblatt-Wert — Bestandslauf + Importer-Regel teilen data/uhren_wasser_regel.json
     ("UHREN-WASSER-TEST", ["python3", "automation/uhren_wasser_beleg.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UHREN-WASSER-IMPORT-TEST", [NODE, "automation/uhren_wasser_import_test.mjs"], "exit", "_test.mjs"),
+    # 16.12.2026 Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne», dropship/TEIL-ALS-GERAET-1612.md): Kanarien JS=PY (hermetisch) und Wächter über NEUE aktive
+    # CJ-Produkte der letzten 48 h (Signal Gewicht + CJ-Englischname; CJ nur Zusatzkonto 2, Deckel 120 Aufrufe, liest nur). Exit 2 = ⚠️ Treffer.
+    ("TEIL-ALS-GERAET-TEST", [NODE, "automation/teil_als_geraet_gleichlauf_test.mjs"], "exit", "_test.mjs"),
+    ("TEIL-ALS-GERAET", ["python3", "automation/teil_als_geraet.py", "--wache"], "wache", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

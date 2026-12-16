@@ -104,11 +104,11 @@
    "grund": "RC-Fahrzeug mit Fernbedienung >= 80 g; Ersatzteil < 50 g"
   }
  },
- "zubehoer_de": "(akku|batterie|ersatz|zubehör|zubehoer|hülle|huelle|tasche|etui|halter|ständer|staender|stativ|kabel|ladegerät|ladegeraet|ladestation|ladeschale|propeller|rotor|armband|uhrenarmband|\\bband\\b|bänder|baender|folie|schutzglas|panzerglas|abdeckung|cover|\\bcase\\b|fernbedienung|adapter|objektiv|linse|filter|modul|platine|motor|rahmen|aufkleber|sticker|skin|koffer|polster|aufsatz|aufsätze|düse|duese|bürste|buerste|beutel|kappe|schale|gehäuse|gehaeuse|landegestell|schutz|leinwand|lampe|birne|kissen|regal|sleeve|\\bbag\\b|pouch|blade|paddle|riemen|schlaufe|strap|rucksack|backpack|monitor|brille|chip|sensor|leuchte|sd-karte|speicherkarte|motherboard|mainboard|teil\\b|teile\\b|upgrade|kühler|kuehler|ssd|halterung|spielzeug-attrappe|attrappe|dekor|aschenbecher|ring\\b|kette\\b|anhänger|anhaenger|ohrring|tasse|lampenschirm|poster|bild\\b)",
+ "zubehoer_de": "(akku|batterie|ersatz|zubehör|zubehoer|hülle|huelle|tasche|etui|halter|ständer|staender|stativ|kabel|ladegerät|ladegeraet|ladestation|ladeschale|propeller|rotor|armband|uhrenarmband|\\bband\\b|bänder|baender|folie|schutzglas|panzerglas|abdeckung|cover|\\bcase\\b|fernbedienung|adapter|objektiv|linse|filter|modul|platine|motor|rahmen|aufkleber|sticker|skin|koffer|polster|aufsatz|aufsätze|düse|duese|bürste|buerste|beutel|kappe|schale|gehäuse|gehaeuse|landegestell|schutz|leinwand|lampe|birne|kissen|gestell|aufbewahrung|organizer|ablage|regal|sleeve|\\bbag\\b|pouch|blade|paddle|riemen|schlaufe|strap|rucksack|backpack|monitor|brille|chip|sensor|leuchte|sd-karte|speicherkarte|motherboard|mainboard|teil\\b|teile\\b|upgrade|kühler|kuehler|ssd|halterung|spielzeug-attrappe|attrappe|dekor|aschenbecher|ring\\b|kette\\b|anhänger|anhaenger|ohrring|tasse|lampenschirm|poster|bild\\b)",
  "fuer_vor": "\\b(für|fuer|for|zu|zum|zur|kompatibel mit|passend für|passend zu|in form (?:eines|einer|von)|im stil (?:eines|einer))\\s+(?:\\S+\\s+){0,3}\\S*$",
  "teil_en": "flight\\s*control(?:ler)?s?|\\bf[47]\\s*(?:mini\\s*)?(?:fc|flight)|\\besc\\b|\\bmotors?\\b|frame\\s*kit|\\bframes?\\b|\\bpcb\\b|\\bboards?\\b|mainboard|motherboard|\\bmodules?\\b|replacements?|spare\\s*parts?|\\bparts?\\b|accessor(?:y|ies)|\\bcases?\\b|\\bcovers?\\b|\\bshells?\\b|\\bstickers?\\b|\\b(?:sticker|vinyl|decal|protective)\\s+skins?\\b|\\bdecals?\\b|\\blens(?:es)?\\b|\\bblades?\\b|\\bpropellers?\\b|\\bprops\\b|\\bchargers?\\b|charging\\s+(?:dock|base|cable|station|stand)|\\bcables?\\b|\\badapters?\\b|\\bmounts?\\b|\\bholders?\\b|\\bbags?\\b|\\bbackpack\\b|storage\\s+box|\\bprotect(?:ive|or)\\b|\\bfilm\\b|\\bbatter(?:y|ies)\\b|ear\\s*(?:pads?|cushions?|tips?)|\\bfilters?\\b|\\bbrush(?:es)?\\b|\\bnozzles?\\b|\\bbracket\\b|\\bsleeve\\b|\\bpouch\\b|\\bstraps?\\b|\\bwatch\\s*bands?\\b|\\bwristbands?\\b|\\bscreen\\s+protector\\b|\\bantenna\\b|\\bgimbal\\b|\\bgps\\s+(?:module|chip)\\b|\\breceiver\\b|\\btransmitter\\b|\\bvtx\\b|\\bstands?\\b|\\bracks?\\b",
  "mit_kontext": "\\b(with|w/|including|includes|include|incl|comes\\s+with|plus|and|&|\\+|built[- ]in|extra|spare)\\s+(?:\\S+\\s+){0,3}$|\\b\\d+\\s*(?:pcs?|x|×)?\\s+(?:[a-z]+\\s+)?$",
- "nicht_teil_en": "charging\\s+case|carrying\\s+case|brushless\\s+motors?|dual[- ]?lens|wide[- ]angle\\s+lens|hd\\s+lens|lens\\s+camera|camera\\s+module|esc\\s+camera|long\\s+battery|low\\s+power\\s+battery|battery\\s+life|large\\s+battery|rechargeable\\s+battery|battery\\s+powered|metal\\s+frame|aluminum\\s+frame|alloy\\s+frame|protective\\s+(?:frame|cover)\\s+(?:design|structure)|built[- ]in\\s+battery|four[- ]axis|remote\\s+control\\s+(?:plane|aircraft|drone|car|toy|vehicle|helicopter)|stand[- ]?by|standing|kick\\s*stand|built[- ]in\\s+stand|with\\s+stand|no\\s+accessor(?:y|ies)|game\\s+console|eye\\s+bags|dark\\s+circles|(?:\\d+|two|three|four|five|six|seven|eight)[- ]?blades?\\b|wall\\s+mount|hot\\s+air\\s+brush|neck\\s+protector",
+ "nicht_teil_en": "charging\\s+case|carrying\\s+case|brushless\\s+motors?|dual[- ]?lens|wide[- ]angle\\s+lens|hd\\s+lens|lens\\s+camera|camera\\s+module|esc\\s+camera|long\\s+battery|low\\s+power\\s+battery|battery\\s+life|large\\s+battery|rechargeable\\s+battery|battery\\s+powered|metal\\s+frame|aluminum\\s+frame|alloy\\s+frame|protective\\s+(?:frame|cover)\\s+(?:design|structure)|built[- ]in\\s+battery|four[- ]axis|remote\\s+control\\s+(?:plane|aircraft|drone|car|toy|vehicle|helicopter)|stand[- ]?by|standing|kick\\s*stand|built[- ]in\\s+stand|with\\s+stand|no\\s+accessor(?:y|ies)|game\\s+console|eye\\s+bags|dark\\s+circles|(?:\\d+|two|three|four|five|six|seven|eight)[- ]?blades?\\b|wall\\s+mount|hot\\s+air\\s+brush|neck\\s+protector|dryer\\s+nozzle|ultra[- ]narrow\\s+frame",
  "kopf_woerter": 3,
  "kat_teil": "accessor(?:y|ies)\\s*&\\s*parts|replacement\\s*parts|spare\\s*parts|\\bparts\\b",
  "kanarien": [
@@ -462,6 +462,30 @@
    "Shavers",
    79,
    "",
+   ""
+  ],
+  [
+   "Lockenstab-Aufbewahrungsgestell",
+   "Curling Iron Set Storage Rack",
+   "Storage",
+   1250,
+   "",
+   ""
+  ],
+  [
+   "Ionen-Haartrockner mit Diffusor, 2200W",
+   "Professional Hair Dryer Nozzle Low Noise 2200w Ionic Blow Dryer",
+   "Hair Dryers",
+   659,
+   "",
+   ""
+  ],
+  [
+   "Haartrockner 2200W",
+   "Hair Dryer Nozzle Diffuser Replacement",
+   "Accessories & Parts",
+   50,
+   "stark",
    ""
   ]
  ],
