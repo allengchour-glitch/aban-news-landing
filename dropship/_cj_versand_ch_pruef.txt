@@ -21675,3 +21675,7 @@ herren-jacquard-rollkragenpullover-627300	2608071343411628600	16	11.16	ok	landes
 auge-massager-607800	2608070722541606700	7	10.27	ok	landeseite
 tragbarer-flaschenwarmer-mit-heiz-und-warmhalt-623700	2608070311481624400	7	12.09	ok	landeseite
 badezimmer-set-613800	2608060843501614400	16	9.69	ok	landeseite
+zahncreme-619700	2608080705171610400	3	7.75	ok	landeseite
+holz-reparaturpaste-626700	2608080656271629600	3	7.47	ok	landeseite
+elektrischer-rasierer-fur-gesicht-korper-604200	2608080630391605200	7	6.46	ok	landeseite
+doppelseitiges-klebeband-extra-stark-603400	2608080624041604200	16	6.72	ok	landeseite
