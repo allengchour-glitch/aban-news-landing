@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 20:30 · 💸 8K-Drohne: Marge auf ~CHF 100 gesenkt (Betreiber «130 marge ist viel mache 100»)
+Alle 5 Ausführungen auf EK (unitCost) + 100, Endung .90: F10 4K/2 Kam 190.90→186.90, F10 6K 202.90→194.90, F10 4K/1 Kam 190.90→178.90, F8 6K 248.90→228.90, F8 8K 279.90→250.90. Sicherung dropship/_drohne8k_preise_vor_1612.json. Keine andere Drohne hatte >100 Marge (geprüft, Titelsuche drohne/drone). Zahlungsgebühren nicht abgezogen.
+
 ## 2026-12-16 20:05 · 📦 LX1066 bei CJ angelegt (F8 8K, CJPacket Sensitive)
 Betreiber «lege es an»: Punkte reichten noch (62). Von Hand über cj_order_engine-Funktionen (vor_anlage frei → createOrderV2 einmal=True): SD2612162000260652000, Ware $144.50 + CJPacket Sensitive $24.45 = $168.95, bewusst NICHT «CJPacket EQ Sensitive» (M22-Rückläufer). Wartet auf Zahlung durch den Betreiber. Erinnerung 00:15 gelöscht.
 
