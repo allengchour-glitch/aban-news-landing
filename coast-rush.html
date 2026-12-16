@@ -13,8 +13,10 @@
   <meta name="theme-color" content="#071632">
   <link rel="canonical" href="https://abannews.com/coast-rush.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Coast Rush 4 · Komm mit auf die Strecke!">
+  <meta property="og:description" content="Öffne deine Einladung auf dem Handy. Wähle einen Spitznamen und fahre online mit bis zu acht Spielern.">
   <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=blitz11">
-  <link rel="stylesheet" href="/css/coast-rush.css?v=blitz11">
+  <link rel="stylesheet" href="/css/coast-rush.css?v=team12">
 </head>
 <body>
 <canvas id="view">Für das Rennen braucht dein Browser Canvas.</canvas>
@@ -24,10 +26,26 @@
 <img id="gtHero" loading="eager" decoding="async" fetchpriority="high" src="/assets/coast-hero.webp" alt="" hidden>
 <img id="streetGT" loading="eager" decoding="async" src="/assets/coast-gt.webp" alt="" hidden>
 <img id="skyline" loading="eager" decoding="async" src="/assets/coast-skyline.webp" alt="" hidden>
+<svg class="helmetArt" aria-hidden="true" width="0" height="0">
+  <defs>
+    <linearGradient id="visorGlass" x1="0" y1="0" x2=".18" y2="1">
+      <stop stop-color="#99f6ff"/><stop offset=".32" stop-color="#4269a8"/><stop offset=".5" stop-color="#121f48"/><stop offset="1" stop-color="#050d20"/>
+    </linearGradient>
+    <symbol id="pilotHelmet" viewBox="0 0 80 72">
+      <path fill="currentColor" stroke="#08152e" stroke-width="3" d="M6 43C4 17 17 6 38 5c22-1 34 15 35 33l3 19-22 10-39-6Z"/>
+      <path fill="#07122f" opacity=".4" d="M7 34q11 19 32 20l35-6 1 9-21 9-38-6Z"/>
+      <path fill="#fff" d="m11 22 18-4 13-11 10 2-12 11-28 6Zm1 27 20 7 12 7-16-2-12-4Z"/>
+      <path fill="url(#visorGlass)" stroke="#09152c" stroke-width="3.5" stroke-linejoin="round" d="M26 28q14-5 43-4l4 16-22 7-16-4Z"/>
+      <path fill="#eefaff" opacity=".72" d="m42 28 7-1 9 13-7 2Zm12-1h3l8 11-4 1Z"/>
+      <circle cx="23" cy="37" r="8" fill="#0c1e3e"/><circle cx="23" cy="37" r="4" fill="currentColor"/>
+      <path stroke="#08152e" stroke-width="3" d="m54 55 16-5m-14 10 15-5"/>
+    </symbol>
+  </defs>
+</svg>
 <main id="menu">
   <header id="phoneBanner">
     <div class="phoneBar">
-      <button type="button" id="quickPilot" aria-label="Fahrerprofil"><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m2 16 1-6a9 9 0 0 1 18 3v6H7l-5-3Z"/><path d="M4 9h11l-4 6H3m12 1h3"/></svg><span id="phoneName">Fahrer</span><b id="grade">LV 1</b></button>
+      <button type="button" id="quickPilot" aria-label="Fahrerprofil"><svg aria-hidden="true" class="picon helmet" viewBox="0 0 80 72"><use href="#pilotHelmet"/></svg><span id="phoneName">Fahrer</span><b id="grade">LV 1</b></button>
       <button type="button" id="chaosSwitch" aria-pressed="true" aria-label="Chaosmodus"><canvas id="quacker" width="144" height="144" aria-hidden="true"></canvas><span>Chaos</span><i aria-hidden="true"></i></button>
       <button type="button" id="phoneFull" aria-label="Vollbild" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="picon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
     </div>
@@ -93,22 +111,40 @@
     </div>
     </div>
     <div id="phoneOnline" hidden>
-    <p>Bis zu 8 Fahrer. Jeder spielt auf seinem eigenen Handy.</p>
-    <button type="button" id="onlineTrack"></button>
-    <button type="button" id="host">Online-Raum erstellen</button>
-    <form id="entry">
-      <input type="text" id="code" enterkeyhint="go" placeholder="Raumcode" maxlength="6" aria-label="Sechsstelliger Raumcode" autocapitalize="characters" spellcheck="false" autocomplete="off">
-      <button type="submit" id="join">Beitreten</button>
-    </form>
-    <p id="invited" hidden>Einladung erkannt. Mit „Beitreten“ verbindest du dich mit der Gruppe. Dabei können Mitspieler deine IP-Adresse sehen.</p>
-    <p class="note">Alle brauchen diese Spielversion und Internet. Beim Spielen können andere Fahrer deine IP-Adresse sehen.</p>
+      <div id="invited" hidden>
+        <strong>Raum <b id="invitedCode"></b></strong>
+        <button type="button" id="otherRoom">Anderer Raum</button>
+      </div>
+      <div id="onlineIdentity"></div>
+      <button type="button" id="editOnline" hidden></button>
+      <div id="hostOptions">
+        <button type="button" id="onlineTrack"></button>
+        <button type="button" id="host">Online-Raum erstellen</button>
+        <p>Teile danach den Link per WhatsApp. Bis zu 8 Fahrer können mit ihrem Handy mitspielen.</p>
+      </div>
+      <form id="entry">
+        <input type="text" id="code" enterkeyhint="go" placeholder="Raumcode" maxlength="6" aria-label="Sechsstelliger Raumcode" autocapitalize="characters" spellcheck="false" autocomplete="off">
+        <button type="submit" id="join">Beitreten</button>
+      </form>
+      <p class="note">Online sehen andere deinen Spitznamen und können deine IP-Adresse sehen.</p>
     </div>
     <div id="phonePilot" hidden>
-    <label for="driverName">Dein Fahrername</label>
-    <div class="identity">
-      <input id="driverName" type="text" enterkeyhint="done" placeholder="Fahrername" maxlength="14" aria-label="Fahrername, bis zu 14 Zeichen" autocomplete="off" spellcheck="false">
+      <form id="pilotForm">
+        <div id="pilotEditor">
+          <div class="pilotCard">
+            <svg aria-hidden="true" class="helmet" viewBox="0 0 80 72"><use href="#pilotHelmet"/></svg>
+            <div>
+              <label for="driverName">Dein Spitzname</label>
+              <input id="driverName" type="text" enterkeyhint="done" placeholder="z. B. Luna" maxlength="14" aria-label="Fahrername, bis zu 14 Zeichen" autocomplete="off" spellcheck="false" autocapitalize="words">
+            </div>
+          </div>
+          <div id="helmetChoices" role="group" aria-label="Helmfarbe"></div>
+          <p id="profileHint" role="status"></p>
+        </div>
+        <button type="submit" id="saveProfile">Profil erstellen</button>
+      </form>
+      <div id="pilotStats" aria-label="Deine Karriere"></div>
       <button type="button" id="rankToggle" aria-controls="recordsPanel" aria-expanded="false">Rangliste</button>
-    </div>
     <section id="recordsPanel" aria-label="Gespeicherte Bestzeiten" hidden>
       <h2>Deine Top 10</h2>
       <p id="careerLine"></p>
@@ -200,7 +236,7 @@
       <p>Halte in der Kurve Drift und lass für einen Turbo los. Tippe beim Sprung noch einmal in der Luft. In der Mitte des Sprungs bekommst du den stärksten Schub.</p>
       <p>Lenke links und bremse rechts. Tippe auf dein Extra, um es einzusetzen, oder auf die Reserve, um die beiden zu tauschen.</p>
       <p>Der Gastgeber wählt das Start-Extra für alle. Phantom schützt vor Schaden und gibt beim knappen Überholen Turbo. Die Wagen bleiben auch mit Schild oder Phantom fest. Ein Schild oder ein gut getimter Sprung schützt vor Wirbel und Welle. An Gabelungen gibt dir Türkis einen Schild und Violett führt zur Rampe.</p>
-      <p>Teile den Raumcode über WhatsApp. Alle öffnen dieselbe Handy-Version und geben unter „Online“ den Code ein. Lass als Gastgeber das Spiel im Vordergrund.</p>
+      <p>Erstelle unter „Online“ einen Raum. Tippe auf „Per WhatsApp einladen“ und kehre danach ins Spiel zurück. Wer den Link öffnet, kann direkt ein Profil anlegen und beitreten. Alternativ lässt sich der Code unter „Online“ eingeben.</p>
     </details>
     <details id="settings">
       <summary>Effekte, Grafik und Bestfahrt</summary>
@@ -277,9 +313,9 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>
       </button>
       <div class="sharing">
-        <a id="whatsapp" href="#invite" target="_blank" rel="noopener noreferrer" aria-label="Über WhatsApp einladen">
+        <a id="whatsapp" href="#invite" target="_blank" rel="noopener noreferrer" aria-label="Per WhatsApp einladen">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 18a9 9 0 1 1 3 2l-5 1z"/><path d="M8 10q1 5 7 6l2-2-3-1-1 1q-2-1-3-3l1-1-1-3-2 2z"/></svg>
-          WhatsApp
+          Per WhatsApp einladen
         </a>
         <button type="button" id="copyLink">Link kopieren</button>
       </div>
@@ -391,6 +427,6 @@
   <input type="range" id="motorLevel" min="0" max="100" value="73">
   <div class="deckFoot"><span id="radioStatus" role="status"></span><button type="button" id="muteDeck">Ton ausschalten</button></div>
 </section>
-<script src="/js/coast-rush.js?v=blitz11"></script>
+<script src="/js/coast-rush.js?v=team12"></script>
 </body>
 </html>
