@@ -2366,10 +2366,10 @@
   "tiktok-20261217T1905": {
    "basis_utc": "2026-12-17T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (09:18 UTC)",
-   "letzter_versuch": "2026-12-16T09:18:03Z",
+   "grund": "Vorrat leer (09:32 UTC)",
+   "letzter_versuch": "2026-12-16T09:31:55Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T09:18:03Z",
+   "reserviert_um": "2026-12-16T09:31:55Z",
    "status": "offen",
    "termin_utc": "2026-12-17T19:05:00Z",
    "versuche": 0
@@ -2731,12 +2731,12 @@
    "basis_utc": "2026-12-16T15:05:00Z",
    "format": "youtube",
    "grund": "Vorrat leer (09:18 UTC)",
-   "letzter_versuch": "2026-12-16T09:18:12Z",
+   "letzter_versuch": "2026-12-16T09:32:03Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T09:18:12Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T09:32:03Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-16T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
@@ -2843,6 +2843,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T09:19:07Z",
+ "stand": "2026-12-16T09:32:03Z",
  "version": 1
 }

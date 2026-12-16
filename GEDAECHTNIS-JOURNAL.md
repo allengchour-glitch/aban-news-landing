@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 09:13 · 🎫 CJ: Versand-Nachzahlung LX1061 (Ticket automatisch, läuft 36 h)
+Gmail 09:12/09:13 UTC: «Price Adjustment» + automatisch erzeugtes Ticket «Make Up Shipping Price Difference (Shipping Method Modification)» für SD2612091920100643700 = LX1061 (Lukas, M22, SHIPPED 13.12., bezahlt USD 74.02). CJ hat die Versandlinie gewechselt (Drohne mit Akku → Sensitiv-Linie, vgl. LX1064: CJPacket EQ Sensitive) und will die Differenz; Betrag nur im Portal sichtbar. Betreiber-Schritt: Portal → Tickets → Betrag prüfen und zahlen (36 h, bis ~17.12. 21:00 UTC). Lehre: Bei Drohnen/Akkus wählt die Engine seit LX1064 bereits die Sensitiv-Linie, daher keine Nachzahlung mehr erwartet.
+
 ## 2026-12-16 09:30 · 💍 Schmuckzone-Lizenz noch NICHT freigeschaltet
 Erinnerung trig_016f5UKucb49uCyLCx7WeTkV: Zoho info@ hat seit 13.12. keine Mail von gallay/schmuckzone/csv4you (nur Registrierung + Bestellbestätigung 468471). csv4you-Login per Skript klappt (Zugang /tmp/csv4you_env.sh), Datenquelle 1 weiter leer, kein GALLAY-Datenpool. Kein Import. Betreiber gefragt, ob die Vorkasse-Überweisung (EUR 60 netto, Bestellung 468471) raus ist bzw. ob GALLAY nachgefragt werden soll.
 
