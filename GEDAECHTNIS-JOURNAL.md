@@ -49,6 +49,22 @@
 
 
 
+## 2026-12-16 🧐 Prüfer Uhren-Wasser (#114): 102 von 546 Uhrentexten hatten zerbrochenes Deutsch — repariert, Regel «satz_kaputt»
+Stichprobe 10 + Vollscan aller 547 Sicherungen gegen live: Das Ausschneiden von «ist wasserdicht und …» liess Sätze ohne Verb zurück
+(«Die Uhr somit der ideale Begleiter», «Sie daher perfekt», «Die Uhr ist bis 30 m verfügt über …», «Die Uhr ist täglich kann …»),
+Stichpunkt-Stummel («Design» ×31, «Gehäuse» ×21, «Robustes, Design», «Leichtes und Design»), SEO-Texte auf «… Design.»/«… Gehäuse.»,
+Titel «Sport-und Freizeituhr» (Ergänzungsstrich verschluckt) — und 4 Wasseraussagen blieben stehen, weil die Erkennung sie nicht kannte
+(«kann dauerhaft im Wasser getragen werden», «unter Wasser geeignet», «leichte Wassersportarten», «schützt vor Feuchtigkeit»).
+**Regel:** `data/uhren_wasser_regel.json` `satz_kaputt` (Python `kaputt()`, JS `wKaputt`): ein BEARBEITETER Satz, der so ein Muster trifft
+oder unter 3 Wörtern bleibt, fällt ganz; Stichpunkte fallen bei Stummel-Nomen. `anspruch` + «im/unter Wasser», «Wassersport», «vor Feuchtigkeit/Nässe/Regen»,
+`verneint` + «nicht unter Wasser». Titel-Strich `(?<=\w)- ` lässt «- und/oder/bis» stehen. Selbsttest + Import-Test mit Kanarien, Mutationen 7/7.
+**Reparatur:** aus den Original-Sicherungen neu geplant (Zustand aus der TSV des Bauers), nur wo live = Bauer-Stand (Prüfsumme): 102 geschrieben,
+444 gleich, 1 übersprungen; Vor-Reparatur-Stand `dropship/_uhren_wasser_pruefer_vor_1612/produkte/`, `nachher_pruefsumme` in den Sicherungen
+nachgeführt (damit `--zurueck` weiter greift). Nachscan: 0 Wasseraussagen, 0 zerbrochene Sätze (Rest = Zwischentitel «Farben»/«Glas», gewollt).
+WebFetch automatische-armbanduhr-aus-leder-613900: neuer Satz live, «Sie somit …» weg.
+**Lehre:** Satz-Chirurgie per Regex braucht ein Grammatik-Tor NACH dem Schnitt (Subjekt ohne Verb, «ist» + Rest einer Mengenangabe, Stummel) —
+der Selbsttest prüfte nur, dass die Aussage weg ist, nicht, dass der Rest noch ein Satz ist.
+
 ## 2026-12-16 ⌚ Uhren-Wasseraussagen nur mit Datenblatt-Wert: 546 Uhren gesäubert, Regel + Importer + Tageslauf (automation/uhren_wasser_beleg.py, Folgeaufgabe #114)
 
 **Gemessen (Bulk 16.12., 2'225 aktive Produkte mit Tag `uhren`):** 1'184 mit positiver Wasseraussage in Titel/Text/SEO («Wasserdichte Quarzuhr», «Wasserdicht für den Alltag», «perfekt fürs Schwimmen», «hält kurzem Untertauchen stand»), 536 davon ohne jeden Wert. Quelle: Groq-Texte der CJ-Importer — CJ schreibt «Waterproof» in fast jeden Uhren-Produktnamen. Metafelder: nur `global.title_tag/description_tag` (= SEO, mitbehandelt) und Judge.me (App-Daten, folgt selbst).

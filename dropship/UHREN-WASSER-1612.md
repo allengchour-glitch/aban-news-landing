@@ -42,3 +42,6 @@ Werkzeug `automation/uhren_wasser_beleg.py`, Regel `automation/data/uhren_wasser
 - `smartes-fitness-armband-mit-blutsauerstoffmess-133824` Smartes Fitness Armband mit Blutsauerstoffmessung
 - `smart-armband-rund-mit-bluetooth-anruffunktion-605632` Smart-Armband Rund mit Bluetooth-Anruffunktion
 - `business-calendar-luminous-wasserfestes-quarza-615500` Business Calendar Luminous Wasserfestes Quarzarmband
+
+## Prüfer 16.12.
+102 Produkte nachrepariert (zerbrochene Sätze/Stichpunkt-Stummel, 4 übersehene Aussagen); Regel `satz_kaputt` in `automation/data/uhren_wasser_regel.json`. Vor-Reparatur-Stand: `dropship/_uhren_wasser_pruefer_vor_1612/`.

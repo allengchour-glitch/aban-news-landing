@@ -105,8 +105,9 @@
   "_satz_kaputt": "Prüfer 16.12.: Wo ein Satz/Stichpunkt nach dem Ausschneiden der Wasseraussage zu einem dieser Muster wird («Die Uhr somit ideal», «ist bis 30 m verfügt», «Robustes, Design», Stichpunkt «Design»), fällt er ganz. Gilt nur für bearbeitete Sätze; dazu Sätze unter 3 Wörtern.",
   "satz_kaputt": [
     "\\b(ist|sind)\\s+(täglich|bis(\\s+zu)?\\s+\\d|\\d{1,3}\\s?(m|meter|atm|bar)\\b|ipx?\\d)",
-    "^\\s*(sie|er|es|(die|diese|das|der|dieses)\\s+[\\wäöüß-]+)\\s+(somit|daher|deshalb|also|damit|dadurch|im|ideal|perfekt|bestens|optimal)\\b",
+    "^\\s*(sie|er|es|(die|diese|das|der|dieses)\\s+[\\wäöüß-]+)\\s+(somit|daher|deshalb|also|damit|dadurch|im|in|ideal|perfekt|bestens|optimal)\\b",
     "(,|\\bund)\\s+(design|gehäuse|konstruktion|schutz|technik|bauweise|glas|alltag)\\s*[.!]?\\s*$",
-    "^\\s*(design|gehäuse|konstruktion|schutz|technik|bauweise|glas|material|farbe|farben)\\s*[.!]?\\s*$"
+    "^\\s*(design|gehäuse|konstruktion|schutz|technik|bauweise|glas|material|farbe|farben)\\s*[.!]?\\s*$",
+    "^\\s*(der|die|das)\\s+[\\wäöüß-]+\\s+(der|die|das|ein|eine)\\s+"
   ]
 }

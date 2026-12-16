@@ -661,6 +661,8 @@ def selbsttest():
                         "Die Uhr ist bis 30 m wasserdicht und verfügt über eine Leuchtfunktion.",
                         "Sie ist IP68 wasserdicht und somit bestens für den Alltag geeignet.",
                         "Die Uhr kann dauerhaft im Wasser getragen werden.",
+                        "Die Uhr ist wasserdicht und in verschiedenen Farbvarianten erhältlich.",
+                        "Das wasserdichte Gehäuse das Zifferblatt wird durch ein Saphirglas geschützt.",
                         "Diese modische Uhr hat ein wasserdichtes Design.".replace("hat ein ", "").replace("Diese modische Uhr ", "") ):
         ok(satz_saeubern(kaputt_satz) == "", f"zerbrochen → Satz fällt: {kaputt_satz}")
     ok(satz_saeubern("Die Uhr ist wasserdicht und verfügt über eine Leuchtfunktion.") == "Die Uhr verfügt über eine Leuchtfunktion.", "ist wasserdicht und verfügt → bleibt sauber")
