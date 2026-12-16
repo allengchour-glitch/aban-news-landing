@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~23:55 UTC · 🇫🇷 Veraltete FR-Übersetzungen: 62 von Hand neu, Wächter CHF 7 geschärft
+
+Gemessen 298 veraltete FR (293 Kollektionen, 2 Seiten, 2 Artikel, 1 Richtlinie; + 115 Produkte), nicht «~93». Von Hand übertragen und per translationsRegister (Digest aus translatableContent) geschrieben: faq, ueber-uns, Weihnachts- und Rizinus-Artikel (FAQ 4→6 + JSON-LD), Versandrichtlinie, 57 Kollektionen nach Besuchen; 62/62 outdated=false zurückgelesen → 236 offen. Viele FR-Fassungen nannten noch «CHF 7», «1–2 jours», gestrichene Absätze. **Lehre:** `fr_versandpreis_wache.py` übersah «CHF 7.» und «CHF 7,» am Satzende (Lookahead schloss «.» und «,» aus) — eine Wache mit Lookahead gegen Dezimalstellen muss «.\d» ausschliessen, nicht «.». Prüfung je Ressource: DE-Wortrest, Tag-Zahl = DE, keine Du-Form, CHF 7 auch im JSON-LD. Bericht `dropship/FR-OUTDATED-1612.md`, Werkzeug `automation/fr_outdated_1612.py` (`--messen`, `--zurueck`).
+
 ## 2026-12-16 ~22:05 UTC · 🏠 Startseite schlank (HYPD-Hebel 5): alt-Texte gesetzt, HTML-Masse liegt im Menü
 
 - Vorher (curl frisch + HYPD lp_audit_instant mobil): 1'411'462 B HTML, 158 <img>, 138 ohne alt, onpage 84,53, failed `no_image_alt`. Lazy (154) und LCP (Hero-Karte 1 eager + fetchpriority high) waren schon richtig.
@@ -24563,3 +24567,8 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: 1 Einzeile(n) vom 16.12.2026, aus CLAUDE.md verschoben 16.12.2026 ~22:05 UTC (Platz für die 🏠-Zeile «Startseite schlank», Index > 70 KB; Verschiebe-Liste: + 🛒 16.12.)
 
 - 2026-12-16 · 🛒 **Merchant-Sperren: 35 Overlay-Produkte im Merchant, nur 19 in product.feedback; 54 von 126 Sperren betreffen Varianten, die es nicht mehr gibt. Klasse aus Merchant (`merchant_overlay_tausch.py`, Stand per HYPD), 10 Variantenbilder gesichtet und zugeschnitten (19/51 Angebote), Nachmessung 19.12.** `dropship/MERCHANT-SPERREN-1612.md`
+
+## 📚 Index-Archiv: 2 Einzeilen vom 16.12.2026 (🎄 «Vor Weihnachten», 🎬 «Video-Nachschub»), aus CLAUDE.md verschoben 16.12.2026 ~23:55 UTC (Platz für die 🇫🇷-Zeile «Veraltete FR», Index > 70 KB; Verschiebe-Liste: + 🎄 🎬 16.12.)
+
+- 2026-12-16 · 🎄 **Vor Weihnachten: Kollektion `geschenke-ab-schweizer-lager` (632 CH-Lager, ohne Kostüme), weihnachten-2026 oben Geschenkkarte + CH-Lager, Produktseiten-Link «Am schnellsten» dorthin; KEIN «vor Weihnachten da»-Abzeichen (Datum AUS, #1059 unerfüllt). Rückbau ab 25.12. `--zurueck`.** `dropship/VOR-WEIHNACHTEN-1612.md`
+- 2026-12-16 · 🎬 **Video-Nachschub: Ausfall-Ledger stimmte (30/30), aber `_reel_tor_abgelehnt` sperrte 59 Produkte nach EINER Render-Prüfung → sperrt erst beim 2. Fehlschlag (Kandidaten 0→28). Sommerware Okt–Feb raus (`lib/sommerware.mjs`+`sommerware.py`, 50 Kanarien), 11 Sommer-Pins per ERSETZE_ID am selben Termin ersetzt.** `dropship/VIDEO-NACHSCHUB-1612.md`

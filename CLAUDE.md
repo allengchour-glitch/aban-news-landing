@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🇫🇷 **Veraltete FR: 298 gemessen (nicht 93), 62 von Hand neu (Seiten, Artikel, Richtlinie, Top-57-Kollektionen), Rest 236 + 115 Produkte; FR-VERSANDPREIS übersah «CHF 7.»/«CHF 7,» (Lookahead) → geschärft, 0 Stellen.** `dropship/FR-OUTDATED-1612.md`
 - 2026-12-16 · 🏠 **Startseite (HYPD-Hebel 5): 138 von 158 Bildern ohne alt → 2 (nur JS-Vorlagen), onpage 84,5→87,5; Lazy/LCP stimmten schon, Reihen haben 4–8 sichtbare Karten (nichts gekürzt). HTML-Masse liegt NICHT in der Section (25 %), sondern in der Handy-Menü-Schublade (394 KB, 708 Links, jede Seite) = nächster Hebel. Marke `LX-STARTSEITE-SCHLANK-1612`.** `dropship/STARTSEITE-SCHLANK-1612.md`
 - 2026-12-16 · ⌚ **Uhren-Seiten (7 mit Shopping-Klicks, 0 Warenkörbe): Einleitung = was + 2 belegte Gründe + 10–20 Werktage China + Rückgabe, Faktenblock direkt darunter, Wassersatz aus `uhren_wasser_beleg`, Unbelegtes raus (Gangreserve 40 h, Faltschliesse, Kratzfestigkeit), Box/Kette auf Bildern ≠ Packliste benannt, Alt-Texte je Ausführung, FR Executive neu. Nachmessung ab 23.12.** `dropship/UHREN-SEITEN-1612.md`
 - 2026-12-16 · 🖼️ **Hauptbild ≠ Produkt: 301 Top-Seiten gesichtet, 29 Treffer (Rückseite/Detail/Overlay/Masse), 27 umsortiert, 2× `hauptbild-pruefen`; Wache HAUPTBILD-SICHT, Urteil braucht Sitzung.** `dropship/HAUPTBILD-1612.md`
@@ -480,8 +481,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 📅 **Metricool-Lücken: TikTok-Planbeleg war Fehlalarm (kein `tiktokData.autoPublish`), Threads nicht mehr erwartet, ERSETZE-PUT gibt neue Id → `ersatz_adoptieren()`; Video-Slots in 48 h vor TikTok in 6 T, Karussell-Bauer probiert nach Fehlbau weiter. FB/YouTube warten auf Reel-Nachschub.** `dropship/METRICOOL-LUECKEN-1612.md`
 - 2026-12-16 · 🤖 **Ohne Betreiber: `cj_nachfrage_queue.py` baut CJ-Support-Mails (unversandt ≥5 T, Drohne/equick; Ledger 1 je Auftrag/Grund je 5 T, max 5/Tag); Zahlungswache druckt «⚠️ CJ-MAIL FÄLLIG» → Sitzung sendet per Zoho ALS info@ und `--quittieren`. Fehlalarme 4.9/Tarif-Befund/Hetzner weg; Klickliste 3 Einmal-Karten.** `dropship/OHNE-BETREIBER-1612.md`
 - 2026-12-16 · 🔌 **Elektronik-Specs: `cj_specs.elektroZeilen()` liest Akku/Flugzeit/Reichweite/Bluetooth/Auflösung/IP/Anschluss (Pflicht-Einheit, «Herstellerangabe», Drohne im Lieferumfang); 149 Seiten über Konto 2, Top 50 mit Block 25 → 48, FR nur übersetzbare Zeilen. Lauf 2: +58; Gewicht aus productWeight nur ohne Klasse/Textwiderspruch (`gewichtBelegt`), 11 bereinigt.** `dropship/ELEKTRONIK-SPECS-1612.md`
-- 2026-12-16 · 🎄 **Vor Weihnachten: Kollektion `geschenke-ab-schweizer-lager` (632 CH-Lager, ohne Kostüme), weihnachten-2026 oben Geschenkkarte + CH-Lager, Produktseiten-Link «Am schnellsten» dorthin; KEIN «vor Weihnachten da»-Abzeichen (Datum AUS, #1059 unerfüllt). Rückbau ab 25.12. `--zurueck`.** `dropship/VOR-WEIHNACHTEN-1612.md`
-- 2026-12-16 · 🎬 **Video-Nachschub: Ausfall-Ledger stimmte (30/30), aber `_reel_tor_abgelehnt` sperrte 59 Produkte nach EINER Render-Prüfung → sperrt erst beim 2. Fehlschlag (Kandidaten 0→28). Sommerware Okt–Feb raus (`lib/sommerware.mjs`+`sommerware.py`, 50 Kanarien), 11 Sommer-Pins per ERSETZE_ID am selben Termin ersetzt.** `dropship/VIDEO-NACHSCHUB-1612.md`
 
 
 

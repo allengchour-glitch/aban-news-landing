@@ -14,7 +14,7 @@ import os
 import re
 import sys
 
-ALT = re.compile(r"CHF\s*7(?:[.,]00|[.,]-)?(?![\d.,–\-])|(?<![\d.,])7(?:[.,]00)?\s*CHF")
+ALT = re.compile(r"CHF\s*7(?:[.,]00|[.,]-)?(?![\d–\-])(?![.,]\d)|(?<![\d.,])7(?:[.,]00)?\s*CHF")   # 16.12.: auch «CHF 7.»/«CHF 7,» am Satzende (übersah 7 Stellen)
 TYPEN = ["COLLECTION", "PAGE", "ARTICLE", "SHOP_POLICY"]
 
 
@@ -24,7 +24,7 @@ def treffer(text):
 
 def selbsttest():
     f = []
-    ja = ["la livraison coûte CHF 7 et", "Suisse : CHF 7.00 · GRATUIT", "coûte <strong>CHF 7.00</strong>", "7.00 CHF", "CHF 7.-"]
+    ja = ["la livraison coûte CHF 7 et", "Suisse : CHF 7.00 · GRATUIT", "coûte <strong>CHF 7.00</strong>", "7.00 CHF", "CHF 7.-", "en dessous CHF 7. Délai", "Livraison CHF 7, gratuite"]
     nein = ["frais de retour (CHF 7–15)", "Vous (CHF 7-15)", "CHF 4.90", "CHF 17.90", "CHF 70", "CHF 7.90", "CHF 27"]
     for t in ja:
         if not treffer(t):
