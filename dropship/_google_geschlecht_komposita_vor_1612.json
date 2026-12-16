@@ -1,0 +1,98 @@
+{
+ "stand": "2026-12-16",
+ "feld": "mm-google-shopping.gender",
+ "n": 15,
+ "grund": "Prüfer: Männer-/Frauen-Komposita",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15452709454209",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Frauenleder Cortez Schuhe mit atmungsaktivem Mesh"
+  },
+  {
+   "id": "gid://shopify/Product/15452709683585",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Frauensneaker mit Air-Cushion-Dämpfung"
+  },
+  {
+   "id": "gid://shopify/Product/15453894902145",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männertasche für Laptop und Sport"
+  },
+  {
+   "id": "gid://shopify/Product/15453996941697",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männerarmbanduhr wasserdicht"
+  },
+  {
+   "id": "gid://shopify/Product/15453997302145",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männerarmbanduhr mit grünen Zirkon-Einlagen"
+  },
+  {
+   "id": "gid://shopify/Product/15523222782337",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Multifunktions-Smartwatch für Frauengesundheit"
+  },
+  {
+   "id": "gid://shopify/Product/16646866403719",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männerhandtasche für Reisen – PU-Leder, schwarz/braun"
+  },
+  {
+   "id": "gid://shopify/Product/16648968274311",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männerrucksack mit Reissverschluss, Soft Handle"
+  },
+  {
+   "id": "gid://shopify/Product/16754745934215",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männermechanische Uhr wasserdicht 30 m"
+  },
+  {
+   "id": "gid://shopify/Product/16764238070151",
+   "gender_vorher": "female",
+   "soll": "male",
+   "titel": "Männerarmband aus vergoldetem Metall"
+  },
+  {
+   "id": "gid://shopify/Product/16765537223047",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männermechanische Uhr 43 mm"
+  },
+  {
+   "id": "gid://shopify/Product/16767328780679",
+   "gender_vorher": "female",
+   "soll": "male",
+   "titel": "Männerarmband 3 Reihen Drahtkette Gold/Silber"
+  },
+  {
+   "id": "gid://shopify/Product/16801766244743",
+   "gender_vorher": "female",
+   "soll": "male",
+   "titel": "Titanium-Steel Männerarmband Lace Totem"
+  },
+  {
+   "id": "gid://shopify/Product/15458649670017",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männerholzuhren aus Bambus und Rindsleder"
+  },
+  {
+   "id": "gid://shopify/Product/15458754593153",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Holzarmbanduhr im sportlichen Männerstil"
+  }
+ ]
+}

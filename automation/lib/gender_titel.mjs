@@ -8,8 +8,8 @@
 // Kanarien: lib/gender_titel_faelle.json (Python und JS müssen dieselbe Antwort geben: python3 automation/gender_aus_titel.py --selbsttest).
 const AUS = /herrenlos/gi;                                     // «herrenlos» = ohne Besitzer
 const UNI = /\bunisex\b/i;
-const HER = /\bherren|\bm(?:ä|ae)nner(?![a-zäöüß])/i;           // Wortanfang: «Schneemänner» zählt nicht
-const DAM = /\bdamen|\bfrauen(?![a-zäöüß])/i;
+const HER = /\bherren|\bm(?:ä|ae)nner/i;           // Wortanfang: «Schneemänner» zählt nicht, «Männerarmband» schon (16.12. Prüfer)
+const DAM = /\bdamen|\bfrauen/i;
 const FAMILIE = /eltern|familie|partnerlook|pärchen|puppe|anzug|weihnachtsbaum/i;   // Weihnachtsbaum-«Rock» = Baumdecke
 const KLEID = /kleid(?:chen)?(?![a-zäöüß])/i;                    // «Kleidung», «Kleider(bügel)» zählen nicht
 const ROCK_WEG = /(?:ba|schutz|geh|morgen|haus|schotten|schlaf|punk|hard|glam|baum|hawaii|bast)rock(?![a-zäöüß])|rock\s*(?:['’&]|n(?![a-zäöüß])|and\b|roll|biker|band|star|musik|music|stil|style)/gi;

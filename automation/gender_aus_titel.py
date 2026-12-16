@@ -184,8 +184,8 @@ def live_suche(suche):
 
 
 # ── 16.12.2026: Mode-Klasse (Zwilling von lib/gender_titel.mjs) ──────────────────────────────────────────────
-M_HER = re.compile(r'\bherren|\bm(?:ä|ae)nner(?![a-zäöüß])', re.I)
-M_DAM = re.compile(r'\bdamen|\bfrauen(?![a-zäöüß])', re.I)
+M_HER = re.compile(r'\bherren|\bm(?:ä|ae)nner', re.I)   # 16.12. Prüfer: Komposita «Männerarmband» zählen (\b hält «Schneemänner» draussen)
+M_DAM = re.compile(r'\bdamen|\bfrauen', re.I)   # «Frauensneaker» zählt
 M_FAMILIE = re.compile(r'eltern|familie|partnerlook|pärchen|puppe|anzug|weihnachtsbaum', re.I)
 M_KLEID = re.compile(r'kleid(?:chen)?(?![a-zäöüß])', re.I)
 M_ROCK_WEG = re.compile(r"(?:ba|schutz|geh|morgen|haus|schotten|schlaf|punk|hard|glam|baum|hawaii|bast)rock(?![a-zäöüß])|"

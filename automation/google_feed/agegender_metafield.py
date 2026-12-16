@@ -55,7 +55,11 @@ def ist_kinderware(tags,title):
     if KIND_FALSCHFREUND.search(title): return False
     return bool(KIND.search(title)) or bool(KIND_TAG & {x.lower() for x in tags})
 
+import sys as _sys; _sys.path.insert(0,'/home/user/aban-news-landing/automation')
+from gender_aus_titel import geschlecht_mode   # 16.12.2026 Prüfer: Titelregel zuerst (Männer-/Frauen-Komposita, Kleid/Rock/BH)
 def gender_of(tags,title):
+    g=geschlecht_mode(title)
+    if g: return g
     s=' '.join(tags).lower()+' '+title.lower()
     if any(w in s for w in ('herren','männer','manner','mens',' herr')): 
         if any(w in s for w in ('damen','frauen','women')): return 'unisex'
