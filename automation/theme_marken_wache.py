@@ -98,6 +98,10 @@ MARKEN = [
     ("assets/sticky-add-to-cart.js", "#lxBereitZeigen(an) {", "zweiter Tipp: die Methode des Zustands «bereit» selbst, nicht nur der Kommentar — ohne sie zeigt der Knopf die Ausführung nicht"),
     ("assets/sticky-add-to-cart.js", "this.#lxBereitSeit < 700) return;", "zweiter Tipp: die Tipp-Logik (Doppeltipp-Sperre 0,7 s) — ohne diese Zeile springt die Leiste bei jedem Tipp wieder zur Auswahl und legt nie ein"),
     ("assets/sticky-add-to-cart.js", "lx-kaufleiste-zweiter-tipp-0712", "zweiter Tipp: der Stil-Block des Zustands «bereit» (id des style-Elements) — ohne ihn bleibt der Knopf bei «Auswählen»/Symbol"),
+    # 16.12.2026 Warenkorb-Ergänzung (4 von 7 Kassenabbrüchen knapp unter CHF 50): Render-Zeile in cart-summary (Schublade + Seite) + Snippet; Quelle automation/warenkorb_ergaenzung_snippet.liquid
+    ("snippets/cart-summary.liquid", "LX-WK-ERGAENZUNG-1612", "Reihe «Für CHF X mehr gratis liefern» unter dem Versandhinweis (Schublade + Warenkorbseite) — automation/warenkorb_ergaenzung_1612.py (SCHARF=1 setzt sie wieder, --zurueck nimmt sie raus)"),
+    ("snippets/lx-warenkorb-ergaenzung.liquid", "collections['warenkorb-ergaenzung']", "Snippet der Warenkorb-Ergänzung liest die MANUAL-Kollektion warenkorb-ergaenzung — automation/warenkorb_ergaenzung_1612.py"),
+    ("snippets/lx-warenkorb-ergaenzung.liquid", "new m.CartAddEvent(", "Schnell-Hinzufügen der Warenkorb-Ergänzung meldet sich beim Theme (Schublade/Seite rendern neu) — ohne fällt es aufs Formular zurück"),
 ]
 
 
