@@ -21564,3 +21564,10 @@ damen-a-linien-midikleid-mit-blumenmuster-613000	2608061021531613600	16	9.29	ok	
 damen-ruckenfreies-satin-maxikleid-619400	2608060924271610000	16	10.55	ok	landeseite
 tragerloses-a-linien-kleid-mit-print-612700	2608060903151613300	16	8.35	ok	landeseite
 damen-bluse-aus-baumwoll-leinen-mix-609100	2608071122281609800	16	7.43	ok	landeseite
+elegante-vielseitige-bluse-mit-schleife-611100	2608071100041611700	16	6.64	ok	landeseite
+lassige-bluse-mit-schottenkaro-601300	2608070944151603500	16	9.29	ok	landeseite
+satin-halstuch-armellose-weste-fur-herren-601900	2608070629531602700	16	5.61	ok	landeseite
+besticktes-langarmshirt-mit-spitzenbesatz-626400	2608070523121627100	16	7.43	ok	landeseite
+gestreifter-strickpullover-fur-herren-609500	2608070942471600900	16	10.09	ok	landeseite
+retro-bomberjacke-fur-herren-603600	2608080104421604200	16	10.85	ok	landeseite
+armellose-strickweste-fur-herren-610200	2607241306491610900	16	10.09	ok	landeseite
