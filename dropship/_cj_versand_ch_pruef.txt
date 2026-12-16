@@ -21274,3 +21274,9 @@ atmungsaktive-freizeitschuhe-601700	2607120750261602300	16	11.16	ok	landeseite
 hohe-lederstiefel-620400	2603230227281620800	16	21.30	ok	landeseite
 tauchmaske-mit-trockenschlauch-603100	2608050613281604000	5	11.10	ok	landeseite
 schmetterlingskissen-614100	2608060703131614700	16	26.56	ok	landeseite
+gestreiftes-kissenbezug-604800	2608050903341605600	16	7.43	ok	landeseite
+lederhalsband-fur-kleine-bis-mittelgrosse-hund-623000	2607220740471623700	16	5.32	ok	landeseite
+winter-schuhe-610900	2608060525251611500	16	11.31	ok	landeseite
+hohe-flip-flops-615400	2608060340521616100	16	11.80	ok	landeseite
+sexy-stiletto-sandalen-mit-spitzer-zehe-636800	2608060059391637500	16	10.85	ok	landeseite
+faltbare-high-heels-aus-schafsleder-607200	2608050936171608500	16	13.43	ok	landeseite

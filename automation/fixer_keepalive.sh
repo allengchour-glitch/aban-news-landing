@@ -2680,7 +2680,9 @@ fi
   #     Menge = ceil((4 - ready) / 0,55), höchstens 4 Sets je Lauf (Preis ist ins Bild gebrannt: nicht auf Vorrat über Tage bauen); Quelle wechselt
   #     hype-jetzt / herbst-favoriten wie oben; flock gegen einen gleichzeitigen Lauf des Bauers.
   IGV=/tmp/ig_karussell_vorrat.log
-  if [ -f "$REPO/automation/tiktok_karussell.py" ] && [ "$(date -u +%Y%m%d)" -le 20261130 ]; then
+  # 16.12.2026 (Social-Gesundheit): das Tor «bis 30.11.» liess den ganzen Vorrats-Block mit der Herbst-Aktion auslaufen — seit 01.12. kein
+  # Nachschub bei < 4 ready (6 Karussell-Slots bis 22.12. leer). Der Block gilt jetzt immer; nur der Herbst-Wechsel unten bleibt datiert.
+  if [ -f "$REPO/automation/tiktok_karussell.py" ]; then
     IGV_ALTER=$(( $(date +%s) - $(stat -c %Y "$IGV" 2>/dev/null || echo 0) ))
     TTK_ALTER=$(( $(date +%s) - $(stat -c %Y "$TTK" 2>/dev/null || echo 0) ))
     if [ "$IGV_ALTER" -gt 21600 ] && [ "$TTK_ALTER" -gt 1800 ]; then
@@ -2693,7 +2695,7 @@ fi
             echo "START $(date -u +%FT%TZ) IG-Vorrat: $0 ready → $n Sets"
             i=0
             while [ "$i" -lt "$n" ]; do
-              if [ $(( i % 2 )) = 1 ]; then FORMAT=ig MODUS=produkt ANZAHL=1 QUELLE=herbst-favoriten KICKER="Herbst-Favorit" python3 automation/tiktok_karussell.py
+              if [ $(( i % 2 )) = 1 ] && [ "$(date -u +%Y%m%d)" -le 20261130 ]; then FORMAT=ig MODUS=produkt ANZAHL=1 QUELLE=herbst-favoriten KICKER="Herbst-Favorit" python3 automation/tiktok_karussell.py
               else FORMAT=ig MODUS=produkt ANZAHL=1 python3 automation/tiktok_karussell.py; fi
               i=$(( i + 1 ))
             done

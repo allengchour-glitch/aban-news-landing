@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 · 🧾 Kassen-Abbruch: Trichter, Rückhol-Mails, Versandsatz im Warenkorb
+30 T Menschen CH/LI: 1'367 Sitzungen → 77 Warenkorb (5,6 %) → 45 Kasse (58 %) → 16 Kauf (36 %); Handy Kasse→Kauf 30 %, Desktop 62 %. 14 abgebrochene Kassen, 9 echt (≈ CHF 553, alle mit Mail, 7 mit CH-Adresse, 4 davon ≥ CHF 50 = Abbruch bei Zahlung/Lieferdatum 4.–18. Jan). Klaviyo XEGbTB live, Bot-Filter seit 15.12. korrekt (nicht erneut angefasst). Handy-Kaufweg ohne kaputten Schritt; einziger eindeutiger Fehler: Warenkorb sagte «Gratis-Versand gesichert»/«CHF 4.90» UND «Versand wird beim Checkout berechnet» → 6 Locale-Schlüssel DE+FR auf «Preise in CHF.» (`automation/warenkorb_versandsatz_1612.py`, Sicherung `theme_backup/locales__*.vor-versandsatz-1612`, nachher per Kaufweg bestätigt). Lehre: Horizon-Standardsätze widersprechen eigenen Versandzeilen — nach jeder eigenen Versand-/Gratiszeile die Locale-Sätze im selben Block mitprüfen. Betreiber: Shopify-eigene Abbruch-Mail prüfen (Doppelversand). `dropship/KASSE-ABBRUCH-1612.md`
+
 ## 2026-12-16 · 🎁 Gutschein LUKAS10 (Entschuldigung #1061)
 Betreiber «ja gutschein anlegen»: Rabattcode LUKAS10, CHF 10 auf alles, nur Kunde #1061, 1× nutzbar, bis 31.03.2027, kombinierbar nur mit Versandrabatt (DiscountCodeNode 2463734792583, ACTIVE, zurückgelesen). WhatsApp-Text mit Code dem Betreiber gegeben.
 
@@ -24365,3 +24368,6 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 - 2026-12-13 · 💍 **Lieferant GALLAY/schmuckzone.de registriert: CH nur Modeschmuck (kein Gold/Silber), Warenpost EUR 6.60 bis EUR 30, Vorkasse je Bestellung, keine Rücknahme Modeschmuck; Zugang nur in der Zoho-Mail. Kein Import ohne Betreiber-Wort.** `dropship/LIEFERANT-SCHMUCKZONE-1312.md`
 - 2026-12-13 · 🎯 **0 Käufe in Google Ads: In der Shopify-App «Google & YouTube» war «Direktkauf abgeschlossen» keinem Ziel zugeordnet (Ziel «–»). Betreiber setzt Ziel «Kauf»; Nachprüfung 14.12. 12:00 UTC.**
 - 2026-12-09 · 📣 **google ads pimp (Kipptag): Pyjama-Kampagne 24403263741 PAUSIERT (7 T: 35 Klicks, CHF 17.37, 0 Käufe); Uhren-Test 1205 läuft (CHF 5.66, Deckel 70, Pause von Hand 19.12.). Daten `dropship/google-ads-0512/`, Tore `dropship/tore/google-ads-besucher-0512.md`.** `GEDAECHTNIS-JOURNAL.md` 09.12. 📣
+
+### Verschoben aus CLAUDE.md am 16.12.2026 (Kassen-Abbruch-Zeile, Grösse)
+- 2026-12-15 · 🎭 **«gesichtsmaske» im Importer-Mapper machte Staub-/Sport-/Kostümmasken zu Hautpflege (30 im Bestand). Ausnahme `cat_tags.istMaskeNichtHaut` + Kanarien, Bestand 30 → 0, Tageswache HAUTPFLEGE-MASKEN; Suchindex hinkt nach Schreiben ~1 min — Rücklesen per `product(id:)`.** `dropship/HAUTPFLEGE-MASKEN-1512.md`

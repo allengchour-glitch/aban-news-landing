@@ -161,6 +161,19 @@ CLAIM = re.compile(
 SPERR_TAGS = {"bild-zu-klein", "medizinprodukt-pruefen", "18plus", "raucher",
               "waffengesetz-verboten", "waffe-pruefen", "nicht-bewerben", "nicht-live-moebel-sperrig",
               "niedrig-bewertet-nicht-bewerben", "nur-onlineshop", "duplikat-auto-draft"}
+# 16.12.2026 (Social-Gesundheit): der Poster ig_karussell_post.mjs sperrt zusätzlich nach automation/lib/kanal_sperren.mjs (SPERR_MUSTER)
+# und JEDE Rückhol-Markierung («rueckhol-0907»). Der Bauer kannte beides nicht → 5 «ready»-Sets, die der Poster nie nimmt, verstopften den Vorrat
+# (Vorrat-Tor sah ≥ 4 ready, baute nichts nach; 6 Karussell-Slots bis 22.12. leer). Gleiches Muster hier = Bauer und Poster urteilen gleich.
+SPERR_MUSTER = re.compile(r"nicht-(?:[a-z]+-)?bewerben|google-policy-flag|nicht-live|18plus|adult|gmc-adult|compliance-pruefen|"
+                          r"verdeckte-ueberwachung|medizinprodukt|social-pause|raucher-rueckhol|-raus-|geprueft-gesperrt|marge-verlust|"
+                          r"verlust-auto|us-netzteil|nicht-versendbar|rueckhol", re.I)
+
+
+def social_gesperrt(tags):
+    """True, wenn ein Tag das Produkt aus Social heraushält (wie Poster: kanal_sperren.mjs + /rueckhol/i)."""
+    return any(SPERR_MUSTER.search(str(t)) for t in (tags or []))
+
+
 MIN_KANTE = 700        # unter 700 px sieht ein 1080er Slide ausgefranst aus
 # 24.09.2026: Die Kuerbis-Suessigkeitenschale hat 12 Dateien = 6 Motive; drei Motive (Kerzen-Szene, Unterseite, Massfoto)
 # gibt es NUR als 600x600 — sie fielen raus, das Karussell hatte 4 statt 7 Slides. Bilder ab MIN_KANTE_NOTFALL fuellen
@@ -279,6 +292,8 @@ def geeignet(p, mindest_bilder):
         return False
     if SPERR_TAGS & set(t.lower() for t in (p.get("tags") or [])):
         return False
+    if social_gesperrt(p.get("tags")):
+        return False
     if CLAIM.search(p.get("title") or ""):
         return False
     if TOPISCH.search(p.get("title") or ""):
@@ -294,6 +309,30 @@ def geeignet(p, mindest_bilder):
                 if min(((m or {}).get("image") or {}).get("width") or 0,
                        ((m or {}).get("image") or {}).get("height") or 0) >= MIN_KANTE)
     return gross >= 1 and len(bilder(p)) >= mindest_bilder
+
+
+def produkt_schluessel(handle):
+    """Python-Zwilling von post_guard.produktKey('', handle) für Shopify-Handles (ohne Caption-Namen)."""
+    h = str(handle or "")
+    m = re.search(r"(\d{12,})\s*$", h)
+    if m:
+        return "pid:" + m.group(1)
+    slug = re.sub(r"^(?:ki|kimi|img|clip|post|auto|fresh\d*|meta-auto)-", "", h.lower())
+    slug = re.sub(r"-\d{4}-\d{2}-\d{2}$", "", slug)
+    slug = re.sub(r"-\d{6,}$", "", slug)
+    slug = re.sub(r"[^a-z0-9-]", "", slug)
+    return "slug:" + slug if len(slug) >= 6 else ""
+
+
+def gemeinsam_gepostet(pfad=None):
+    """16.12.2026 (Social-Gesundheit): Schlüssel aus dem GEMEINSAMEN Produkt-Ledger aller Poster (dropship/_posted_produkte.txt), das
+    ig_karussell_post.mjs über post_guard.produktGepostet prüft. Der Bauer las nur sein eigenes Ledger + die Reel-Queue → am 16.12. waren
+    2 von 2 frisch gebauten Sets schon als Bild-Reel beworben (Poster: posted-dup-produkt, Render umsonst)."""
+    pfad = pfad or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dropship", "_posted_produkte.txt")
+    try:
+        return {z.strip() for z in open(pfad, encoding="utf-8") if z.strip()}
+    except OSError:
+        return set()
 
 
 def schon_verwendet():
@@ -784,7 +823,8 @@ def main():
         return
     benutzt = schon_verwendet()
     mind = 3 if MODUS == "produkt" else 1
-    frei = [p for p in prod if geeignet(p, mind) and p["handle"] not in benutzt]
+    gemeinsam = gemeinsam_gepostet()
+    frei = [p for p in prod if geeignet(p, mind) and p["handle"] not in benutzt and produkt_schluessel(p["handle"]) not in gemeinsam]
     print(f"{len(prod)} in «{QUELLE}» | geeignet und noch nie beworben: {len(frei)}")
     if MAX_PREIS:
         frei = [p for p in frei if preisbereich(p)[1] <= Decimal(str(MAX_PREIS))]

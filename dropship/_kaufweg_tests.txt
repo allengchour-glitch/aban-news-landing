@@ -49,3 +49,4 @@ start_utc	produkt	ergebnis	ordner
 2026-12-07T22:22:36.394Z	(erste Karte)	ok	/tmp/kaufweg_kasse
 2026-12-16T18:27:25.681Z	microneedling-gerat-dg04-mit-zwei-akkus-622300	ok	/tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/kw
 2026-12-16T18:28:22.642Z	weihnachts-pyjama-fur-die-ganze-familie-600900	ok	/tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/kw2
+2026-12-16T18:32:52.211Z	weihnachts-pyjama-fur-die-ganze-familie-600900	ok	/tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/kw3

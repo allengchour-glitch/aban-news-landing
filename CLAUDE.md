@@ -467,6 +467,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
 - 2026-12-16 · ⌚ **Uhren ohne Warenkorb sind nicht zu teuer: 8 Uhren (≥3 S/14 T) geprüft, 0 Senkungen. Automatik 43.90 gegen Markt 63.87, Chronograph 35.90 gegen 39.77. Merchant hat für No-Name-Uhren keinen Benchmark; `shopping_top_products` liefert bei unklaren Begriffen eine allgemeine Liste. Werkzeug `uhren_preisvergleich.py` (Trockenlauf, noch kein Cron).** `dropship/UHREN-PREISVERGLEICH-1612.md`
+- 2026-12-16 · 🧾 **Kasse→Kauf 36 % (Handy 30 %), 9 echte Abbrüche/30 T, Klaviyo-Rückhol-Mail läuft; Warenkorb-Widerspruch «Versand wird beim Checkout berechnet» neben konkreter Versandzeile entfernt (DE+FR).** `dropship/KASSE-ABBRUCH-1612.md`
 - 2026-12-16 · 🔎 **Besuchte Produktseiten ohne Faktenblock: 18 der Top 40 (7 T), 132 von 300 (30 T); Rang 1 der Woche (Automatik-Uhr, 15 Sitzungen, 0 Warenkörbe) stand auf Zeile 1'708 der eingefrorenen Uhren-Liste. Regel `besucht_specs_vorn.py` (täglich → `_cj_specs_besucht.txt`, wird vom Nachtrag vor `_cj_specs_vorn.txt` gelesen).** `dropship/VERKAUFSKLASSE-1612B.md`
 - 2026-12-16 · 🧐 **Landeseiten 3 (Rang 17–32, 9 Uhren): Lederarmband-statt-Stahl, Edelstahl-Gehäuse widerlegt, «Kaffee Nudeln», M22 «6K für alle»/«45-Zoll», Sneaker 8→6–8 cm + Grössentabelle, MP3 «32 GB enthalten». Klasse «Batterie/Akku» bei Quarzuhren: 489+4 aktive, Regel `uhr_stromzeile.py` + cj_specs-Quelle, täglich Deckel 150.** `automation/landeseiten17_32_1612.py`
 - 2026-12-16 · 🧭 **Kollektions-Landeseiten 1–12 (ChatGPT/Google): Familien-Looks nur mit Erwachsenen- UND Kindergrössen (5 Tags weg, Regel über Optionswerte), Einleitung «ab CHF/4.90/10–20 Werktage» DE+FR auf 3 Seiten mit Tages-Nachzug, Kochutensilien Top 12 = Sets.** `automation/kollektion_landing_1612.py`
@@ -482,7 +483,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-15 · **Kaufmessung** · App und eigenes Pixel getrennt lesen. v1 hat das richtige Ads-Ziel. Echter Empfang bleibt offen. Journal und R471.
 - 2026-12-15 · **Schmuck im Hochformat** · Je Foto fokussieren. Bei Cascade schneidet die Mitte Modell 1 bereits bei 2:3 an. Suche „Cascade“ im Vault.
 - 2026-12-15 · 🤝 **Von Codex gelernt (20 Lehren Social/Video/Ads, `dropship/CODEX-LEHREN-SOCIAL-1512.md`); «Link in Bio»-Regal folgt jetzt automatisch den Posts (`bio_regal_sync.py`, stündlich); Codex-Aufträge `docs/CODEX-CLAUDE-ABSPRACHE-1512.md`. Geschenkkarte in Anlass-Kollektionen immer zuerst.**
-- 2026-12-15 · 🎭 **«gesichtsmaske» im Importer-Mapper machte Staub-/Sport-/Kostümmasken zu Hautpflege (30 im Bestand). Ausnahme `cat_tags.istMaskeNichtHaut` + Kanarien, Bestand 30 → 0, Tageswache HAUTPFLEGE-MASKEN; Suchindex hinkt nach Schreiben ~1 min — Rücklesen per `product(id:)`.** `dropship/HAUTPFLEGE-MASKEN-1512.md`
 
 
 
