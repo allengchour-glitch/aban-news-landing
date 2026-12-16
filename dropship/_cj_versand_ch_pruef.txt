@@ -20557,3 +20557,13 @@ drachen-bucherstutze-dragon-flame-613600	2608030319321614900	7	12.30	ok	landesei
 faltbarer-outdoor-stuhl-aus-aluminiumlegierung-608400	2608030256481609400	11	55.43	ok	landeseite
 warmendes-nacken-und-schulterkissen-608300	2608030236421609400	0	-	KEINE CH-Option → DRAFT	landeseite
 4g-ptz-uberwachungskamera-mit-solarpanel-614600	2608030129021617000	7	15.93	ok	landeseite
+schwimmring-mit-sonnenschutz-622700	2608020903521623400	16	14.76	ok	landeseite
+yixing-bonsai-schale-rechteckig-627700	2608020840251628400	11	55.43	ok	landeseite
+usb-stick-fur-apple-iphones-190016	1438002153598881792	16	5.10	ok	landeseite
+usb-stick-sandwich-cookie-681216	1394167694932185088	16	5.12	ok	landeseite
+usb-stick-schildkrote-204608	1393860605756182528	16	6.01	ok	landeseite
+usb-stick-aus-naturholz-4-gb-64-gb-985856	1393489742271746048	16	4.92	ok	landeseite
+soondisk-3-in-1-usb-stick-fur-android-076800	1391306357491240960	16	5.10	ok	landeseite
+usb-2-0-hub-mit-micro-usb-stromversorgung-0-5m-853248	1387612794697945088	16	5.32	ok	landeseite
+baseus-metal-shimmer-type-c-6-in-1-docking-sta-582208	1386566076741062656	0	-	KEINE CH-Option → DRAFT	landeseite
+hdmi-video-capture-card-4k-091072	1386244059047268352	16	6.96	ok	landeseite

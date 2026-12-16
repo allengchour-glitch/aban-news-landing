@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-15 16:07 UTC
+# Füllmenge fehlt — Stand 2026-12-16 12:14 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 176 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 178 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -25,7 +25,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Kameliensqualan Gesichtsöl](https://luxestyle.ch/products/kameliensqualan-gesichtsol-206978) | — | nichts lesbar |  |
 | [Natürliches Agarwood-Ätherisches Öl](https://luxestyle.ch/products/naturliches-agarwood-atherisches-ol-381634) | — | nichts lesbar |  |
 | [Glanz-Haaröl für geschmeidiges Haar](https://luxestyle.ch/products/glanz-haarol-fur-geschmeidiges-haar-624300) | — | nichts lesbar |  |
-| [Nano-Ionen Gesichts- und Augenspray](https://luxestyle.ch/products/nano-ionen-gesichts-und-augenspray-309697) | — | nichts lesbar |  |
 | [Tisch-Luftreiniger gegen Gerüche und Rauch](https://luxestyle.ch/products/tisch-luftreiniger-gegen-geruche-und-rauch-614400) | — | nichts lesbar |  |
 | [Heiss-Kalt Gesichtsreiniger für Zuhause & Reise](https://luxestyle.ch/products/heiss-kalt-gesichtsreiniger-fur-zuhause-reise-039745) | — | nichts lesbar |  |
 | [Ultraschall-Hautreiniger gegen Mitesser](https://luxestyle.ch/products/ultraschall-hautreiniger-gegen-mitesser-645000) | — | nichts lesbar |  |
@@ -176,9 +175,12 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Vitamin C Creme & Feuchtigkeit](https://luxestyle.ch/products/vitamin-c-creme-feuchtigkeit-399872) | — | nichts lesbar |  |
 | [Ginseng-Pearl-Creme](https://luxestyle.ch/products/ginseng-pearl-creme-724879) | — | nichts lesbar |  |
 | [Feuchtigkeitscreme Concealer & Foundation Set](https://luxestyle.ch/products/feuchtigkeitscreme-concealer-foundation-set-601600) | — | nichts lesbar |  |
-| [Ultraschall-Gesichtsreiniger für Poren](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-fur-poren-a58714) | — | nichts lesbar |  |
 | [Gesichtsreiniger mit Aufhellung und Pickelkontrolle](https://luxestyle.ch/products/gesichtsreiniger-mit-aufhellung-und-pickelkont-370368) | — | nichts lesbar |  |
-| [Aufhellende Cremes für das Gesicht](https://luxestyle.ch/products/aufhellende-cremes-fur-das-gesicht-8e0e2e) | — | nichts lesbar |  |
 | [Elektrischer Gesichtsreiniger mit Massagefunktion](https://luxestyle.ch/products/elektrischer-gesichtsreiniger-mit-massagefunkt-129344) | — | nichts lesbar |  |
 | [Vibrationsreiniger für die Gesichtspflege](https://luxestyle.ch/products/vibrationsreiniger-fur-die-gesichtspflege-cd97a7) | — | nichts lesbar |  |
 | [Wasserfeste, langlebige Augenbrauencreme](https://luxestyle.ch/products/wasserfeste-langlebige-augenbrauencreme-19236e) | — | nichts lesbar |  |
+| [Traubenkernöl für Gesichtspflege](https://luxestyle.ch/products/traubenkernol-fur-gesichtspflege-cc411f) | — | nichts lesbar |  |
+| [Gesichtsöl-Aufsaug-Blätter 100 Stück](https://luxestyle.ch/products/gesichtsol-aufsaug-blatter-100-stuck-692544) | — | nichts lesbar |  |
+| [Sunsilk Feuchtigkeitscreme für Mischhaut](https://luxestyle.ch/products/sunsilk-feuchtigkeitscreme-fur-mischhaut-9b9376) | — | nichts lesbar |  |
+| [Elektrischer Silikon-Gesichtsreiniger in Pink](https://luxestyle.ch/products/elektrischer-silikon-gesichtsreiniger-in-pink-145536) | — | nichts lesbar |  |
+| [Polypeptid-Creme für das Gesicht](https://luxestyle.ch/products/polypeptid-creme-fur-das-gesicht-558336) | — | nichts lesbar |  |

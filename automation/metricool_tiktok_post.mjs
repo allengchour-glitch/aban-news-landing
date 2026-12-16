@@ -26,7 +26,7 @@ import { trendTrack, trendMerken, videoDauer } from './lib/tt_trend.mjs';   // 1
 import { verlaufLesen, musikSortieren } from './lib/musik_sortiert.mjs';   // 18.10.2026: kein Stueck zweimal hintereinander
 import { gruppeAusVerlauf } from './lib/musik_ab.mjs';   // 15.12.2026: Musik-A/B — Trendton nur fuer Gruppe B
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
-import { stand as bildNetzeStand, bildReelErlaubt, gesperrteZaehlen, istBildReel, zielNetze, ersatzEntscheid, ersatzMerken, zuerichTag, NETZ_GRUPPE } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (A/B-Regel 2 je Kanal, fail-closed); 16.12.: Facebook getrennt + Ersatz-Regel
+import { stand as bildNetzeStand, bildReelErlaubt, gesperrteZaehlen, istBildReel, zielNetze, ersatzEntscheid, ersatzMerken, ersatzHeute, ERSATZ_MAX_TAG, zuerichTag, NETZ_GRUPPE } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (A/B-Regel 2 je Kanal, fail-closed); 16.12.: Facebook getrennt + Ersatz-Regel
 const _socialPause = pauseSchluessel();
 import { schreiben as queueSchreiben, schnappschuss as queueSchnappschuss, lesen as queueLesen } from './lib/queue_csv.mjs';
 import { lock as postLock, seen as postSeen, mark as postMark, preisVeraltet, produktMerkenReel, nachVorrang, montageErst, montagePruefen, montageQuelle, juryPruefen, juryVorrang, modelSperre } from './post_guard.mjs';
@@ -422,6 +422,9 @@ const release = postLock(20);
     const z = frisch.slice(1).find(r => r[idx.id] === get(cand, 'id'));
     vergeben = postSeen(get(cand, 'video_url')) || (z && z[idx.status] !== 'ready');
   } catch (e) { console.error('   Frisch-Prüfung nicht möglich (' + String(e.message || e).slice(0, 80) + ') → weiter wie bisher'); }
+  // 16.12.2026 (Prüfung): Ersatz-Kappe nach dem Lock FRISCH zählen — ein zweiter Poster desselben Netzes (Autopilot + Vorlauf) könnte den Tages-Ersatz
+  // zwischen Entscheid und Lock schon verbraucht haben. Dann nichts planen (Exit 3), statt die Kappe 1/Tag zu überschreiten.
+  for (const n of ersatzNetze) if (ersatzHeute(n, _pubTag) >= ERSATZ_MAX_TAG) { console.log(`   Ersatz ${n} ${_pubTag} inzwischen verbraucht (anderer Poster).`); vergeben = true; }
   if (vergeben) { console.log(`Kandidat ${get(cand, 'id')} ist inzwischen vergeben (anderer Poster) → nichts geplant, Exit 3.`); release(); process.exit(3); }
 }
 cand[idx.status] = 'posting'; cand[idx.posted_at] = new Date().toISOString(); writeLedger();   // Claim VOR dem Post
