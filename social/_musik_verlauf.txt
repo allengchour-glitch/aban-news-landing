@@ -780,3 +780,4 @@
 2026-12-16T20:56:55.943Z	luxe-epic-hybrid.wav	41.37	fitness	cjreel-CJYDQTJM00085-Black	stimme:nein	anteil		ab:B
 2026-12-16T21:02:14.821Z	luxe-epic-sport.wav	44.9	gadget	cjreel-CJCF110963101AZ	stimme:nein	anteil		ab:A
 2026-12-16T21:03:52.995Z	luxe-epic-warm.wav	37.9	haustier	cjreel-CJMY179795801AZ	stimme:nein	anteil		ab:A
+2026-12-16T21:06:33.721Z	luxe-epic-anime.wav	2.02	haustier	cjreel-CJMY170695801AZ	stimme:nein	anteil		ab:A
