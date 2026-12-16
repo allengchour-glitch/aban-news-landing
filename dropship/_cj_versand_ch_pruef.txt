@@ -21134,3 +21134,5 @@ eleganter-zirkonring-mit-vier-krappenfassung-635700	2608050600371636400	16	4.47	
 herrenring-mit-flammen-totem-und-gold-finish-622600	2608050541401624500	16	4.50	ok	landeseite
 kupferring-mit-geburtsstein-fur-damen-615500	2608050257481616500	16	4.36	ok	landeseite
 geschlossene-sandalen-633700	2608050831281634500	16	13.43	ok	landeseite
+dicksohlige-sandalen-602700	2608050818081605100	16	9.47	ok	landeseite
+hohe-sandalen-mit-riemen-612900	2608050717441613500	16	12.16	ok	landeseite
