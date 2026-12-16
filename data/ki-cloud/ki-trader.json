@@ -836,6 +836,30 @@
     "btc": 47585.7734375,
     "eth": 1469.527587890625
    }
+  },
+  {
+   "stand": "2026-12-14",
+   "zeit": "2026-12-16T00:30:20+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 904,
+   "kosten_usd": 0.024772,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.05,
+    "begruendung": "Der Abwärtstrend ist intakt: 30 Tage -28,7 %, Kurs 28 % unter dem 50-Tage-Schnitt, und heute -4 % aus der Spanne 46'900–47'600 nach unten. Ein Test des Crash-Tiefs bei 43'018 ist naheliegend. Dagegen sprechen ein Short: Angst&Gier steht bei 5, der MVRV bei 0,90 liegt unter 1, die Kapitulation ist also weit fortgeschritten. Das Funding ist neutral. Ich reduziere den Rest-Long von 0,10 auf 0,05. Unter 43'000 würde ich auf flach gehen.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.0,
+    "begruendung": "ETH fiel heute um 5,9 % und ist damit schwächer als BTC. Der Kurs liegt 25 % unter dem 50-Tage-Schnitt und nahe dem Tief von 1'328. Bewertung (MVRV 0,74) und leicht negatives Funding sind zwar kontraär positiv, aber es gibt kein Umkehrsignal. Ich stelle den Mini-Long von 0,05 glatt. Eine Short-Position ist mir bei extremer Angst zu riskant.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Die Lage ist kapitulationsnah: Der Trend zeigt klar nach unten, die Stimmung ist extrem negativ. Ich halte das Engagement minimal und warte, ob die Crash-Tiefs (BTC 43'018, ETH 1'328) halten, bevor ich wieder aufbaue.",
+   "kurse": {
+    "btc": 45696.640625,
+    "eth": 1383.436767578125
+   }
   }
  ]
 }
