@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-16 00:34 UTC
+# Google behalten — Stand 2026-12-16 20:36 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**211 Produkte sollen das Tag tragen** (Google-Besuch 211, Anlass 0) · neu 0 · weg 1 · nicht getaggt wegen Hausregel/Status 33 · Rückkehr offen (nicht auf Google, im Manifest): 18 · geschrieben
+**211 Produkte sollen das Tag tragen** (Google-Besuch 211, Anlass 0) · neu 0 · weg 0 · nicht getaggt wegen Hausregel/Status 34 · Rückkehr offen (nicht auf Google, im Manifest): 18 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -13,6 +13,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `fajas-colombianas-postpartum-shapewear-889346`: nicht aktiv
 - `faltbares-36w-solarpanel-fur-outdoor-626600`: nicht aktiv
 - `fitness-smart-armband-mit-schrittzahler-und-le-623600`: Hausregel: Tag «auto-entwurf-0926»
+- `hemd-chesslete-fgsshb2898`: Hausregel: Tag «kostuem-ch-front»
 - `holiday-roaming-eau-de-parfum-blumig-fruchtig-977793`: nicht aktiv
 - `kinder-elektro-gabelstapler-fga41606`: nicht aktiv
 - `kostum-hosenanzug-fgss3865`: Hausregel: Tag «kostuem»

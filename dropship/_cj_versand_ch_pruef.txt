@@ -21466,3 +21466,14 @@ hundegeschirr-und-leine-615900	2608070909001616600	16	7.43	ok	landeseite
 fire-maple-g2-leichtes-wander-kochset-bc-606000	2608050535561606600	16	8.92	ok	landeseite
 rolling-ball-spielzeug-fur-hunde-katzen-625700	2607220001391626400	7	7.19	ok	landeseite
 faltbarer-doppel-napf-fur-unterwegs-609500	2608060547081600200	16	7.39	ok	landeseite
+doppelwandige-edelstahl-thermosflasche-622900	2608070958371623600	16	11.92	ok	landeseite
+niedliche-faultier-keramiktasse-624500	2607240137491625100	16	13.43	ok	landeseite
+hitzebestandiges-borosilikatglas-mit-henkel-607500	2607161240341608800	16	9.29	ok	landeseite
+fixierspray-fur-naturlichen-glow-623400	2607230903301624600	3	7.67	ok	landeseite
+seidig-zarte-hals-und-dekolletecreme-627300	2608070403221628000	3	7.03	ok	landeseite
+elektrischer-hand-reiniger-614300	2608050957051615200	16	8.73	ok	landeseite
+picknickgrill-fur-outdoor-abenteuer-618800	2608071133061619300	1	378.48	ok	landeseite
+haustierbett-jurte-ganzjahrig-fur-hunde-katzen-622500	2608071057211623200	16	10.09	ok	landeseite
+kuhlweste-mit-reflektorstreifen-633900	2608070930181634500	0	-	KEINE CH-Option → DRAFT	landeseite
+multifunktionaler-manueller-slicer-605000	2608070907491606200	11	39.65	ok	landeseite
+moderne-minimalistische-wandleuchte-622600	2608070835251623200	16	14.84	ok	landeseite
