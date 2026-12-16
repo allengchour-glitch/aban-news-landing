@@ -49,6 +49,12 @@
 
 
 
+## 2026-12-16 🔍 Uhren-Suchbegriffe: 84 % der sichtbaren Kosten des Google-Uhren-Tests gingen an Markensuchen und Fremdes
+- **Gemessen (HYPD GAQL search_term_view, 02.–16.12.):** «Uhren-Test 1205» 97 Klicks, CHF 45.51, 0 Käufe; sichtbar 57 Klicks / CHF 26.34 (Google verschweigt den Rest). Davon CHF 22.22 (48 Klicks) an Marken (Swatch, Casio, Parkside/Lidl, Fossil …, CHF 18.23), Sprachen ohne Shopseite, Info/Ersatzteil, Damen/Kinder; passend nur 9 Klicks / CHF 4.12. Shopify 14 T: Uhren über google/cpc 77 Sitzungen, 3 Warenkörbe, 0 Käufe; bing/cpc 18/0/0. Kampagne stand bei der Messung schon auf PAUSIERT.
+- **Getan:** HYPD-Entwurf `ns78nqpdbjp14jrrp5g047639s8m70h5` (validated, NICHT angewendet): Liste «Uhren Ausschluesse 1612», 95 Phrasen, nur an 24606001564. Bericht `dropship/UHREN-SUCHBEGRIFFE-1612.md`, Rohdaten `dropship/google-ads-0512/suchbegriffe_1612.json`, Liste `ausschluesse_1612.json`.
+- **Microsoft blockiert:** HYPD sieht G107RP8C als «verbunden, nicht ausgewählt»; Opus-Testzeit abgelaufen (billing); Adspirer ohne Microsoft. Betreiber wählt das Konto unter app.hypd.ai/sources aus.
+- **Lehre:** Bei Shopping-Tests ohne Warenkorb ZUERST die Suchbegriffe lesen, dann den Preis prüfen. No-Name-Ware zieht über Shopping vor allem Markensucher an; die Ausschlussliste gehört vor den Start, nicht nach 14 Tagen.
+
 ## 2026-12-16 ⌚ Uhren-Preisvergleich: Die besuchten Uhren ohne Warenkorb sind NICHT zu teuer (0 Senkungen)
 - 8 Uhren mit ≥3 Sitzungen und 0 Warenkörben in 14 T (Mensch, CH/LI). Merchant «price competitiveness» liefert für keine davon einen Benchmark: No-Name wird nicht zugeordnet, alle 750 Zeilen gelesen.
 - Google Shopping CH: Die Automatik-Uhr kostet 43.90, der Median vergleichbarer Uhren liegt bei 63.87 (Faktor 0.69). Der Chronograph kostet 35.90 bei einem Median von 39.77 (Faktor 0.90). Selbst gegen das günstigste vergleichbare Angebot (36.03 × 1.25 = 45.04) liegt keine Uhr über der Schwelle.
