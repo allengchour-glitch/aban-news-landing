@@ -20495,3 +20495,26 @@ faltbarer-picknick-und-einkaufshelfer-610600	2607301250561611500	16	14.48	ok	lan
 ovaler-eiskubel-aus-zinnblech-616600	2607190300021617300	16	21.90	ok	landeseite
 trinkblase-fur-outdoor-aktivitaten-626400	2607171114241627000	16	7.99	ok	landeseite
 kuhl-und-picknicktasche-10l-615100	2607170956361615700	7	8.83	ok	landeseite
+salatschleuder-mit-gemuseschneider-601300	2608030717511602000	11	34.29	ok	landeseite
+kuchen-olfleckenreiniger-619800	2607310717401610500	0	-	KEINE CH-Option → DRAFT	landeseite
+velvet-duschkabinen-vorhang-626700	2607301026091628100	16	15.70	ok	landeseite
+leder-aufbewahrungsbox-625800	2608030900111626500	16	10.09	ok	landeseite
+kinder-sneakers-mit-klettverschluss-613900	2604160509281614500	16	9.78	ok	landeseite
+kinder-halbsandalen-mit-klettverschluss-636600	2604090601441637000	16	10.55	ok	landeseite
+atmungsaktive-sandalen-fur-kinder-im-korean-st-622800	2604080602331623200	16	11.76	ok	landeseite
+magnetische-handyhalterung-fur-sport-golf-626900	2607180732201627700	7	5.95	ok	landeseite
+universal-armlehnenpolster-fur-mittelkonsole-630900	-	-	-	unklar pid 0 	landeseite
+bequeme-sandalen-fur-sommerkleider-630400	-	-	-	unklar sku 0 	landeseite
+vintage-schnurschuhe-fur-herren-604800	2608031258011605500	16	18.66	ok	landeseite
+halskette-aus-titanstahl-mit-muschel-anhanger-604100	2608020711221604800	16	4.79	ok	landeseite
+vielseitige-zirkon-halskette-fur-damen-600700	2608020153331601300	16	4.50	ok	landeseite
+blumenanhanger-mit-farbigen-edelsteinen-637000	-	-	-	unklar sku 0 	landeseite
+elegantes-tailliertes-midi-kleid-mit-kurzen-ar-611800	2608030416071612500	16	8.17	ok	landeseite
+armelloses-midi-kleid-mit-patchwork-design-636500	2608030405391637200	16	8.35	ok	landeseite
+langes-kleid-mit-schlitz-und-cut-out-613600	2608030319131614200	16	11.46	ok	landeseite
+gemutliches-nachthemd-mit-dreiviertelarmeln-639100	2608030230101631100	16	10.24	ok	landeseite
+elegantes-hochgeschlossenes-plissee-kleid-601100	2608030212411602000	16	11.61	ok	landeseite
+midi-kleid-mit-v-ausschnitt-und-blumenmuster-619700	2608030204251610700	16	10.32	ok	landeseite
+elegante-morgenrobe-aus-eisseide-618600	2608030139361619500	-	-	unklar 0  rest=None	landeseite
+elegantes-strickkleid-mit-spitze-und-neckholde-610200	2608020805511610800	16	10.70	ok	landeseite
+off-shoulder-mesh-tragerloses-maxikleid-620100	2608020537321620800	16	11.00	ok	landeseite
