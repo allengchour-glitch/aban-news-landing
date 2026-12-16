@@ -96,3 +96,24 @@ Kein Umbenennen: ein FPV-Rahmen ohne Grössen-/Kompatibilitätsangabe ist für E
 - 15495394263425 38.9 60.0 | Keramik-Haarglätter für Pony und kurze Haare | Straight Clip Ceramic Not To Hurt Hair Bangs Pull Plate Stra | gewicht:60<100
 - 15449481412993 34.9 628.0 | Rasierer mit LCD-Display und 2-in-1-Klinge | Large Capacity Lithium Battery LCD Display Two-In-One Stainl | cj-teil:battery/blade
 - 15451915747713 31.9 660.0 | 2-in-1 Haarglätter & Lockenstab mit Ionen-Tec | New 2 In 1 Hair Straightener Hot Comb Negative Ion Curling T | cj-teil:brush
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~21:30 UTC) — BESTANDEN
+- **Live (Admin-API):** 15453742989697 «FPV-Maschine mit Spider-Stand» = DRAFT, Tags `falsch-beschrieben-teil` + `kompatibilitaet-unklar`, Titel unverändert;
+  Hauptbild gesichtet = nackter Carbon-Rahmen ohne Elektronik → Draft korrekt. 15481842729345 Tiger Power = DRAFT (unverändert). Sicherung
+  `dropship/_falsch_beschrieben_vor_1612.jsonl` vorhanden (ACTIVE-Stand, Tags, Beschreibung). Nur 2 gedraftete Produkte → Stichprobe = alle; kein Fehl-Draft.
+- **Nicht angefasste Kandidaten mit Signal:** alle 20 der Verdachtsliste per Kontaktbogen + CJ-Packliste gesichtet = echte Geräte (Packlisten
+  «Watch *1», «Hair straightener x1», «Massager x1pc», «Projection lamp+remote» …). Dazu 15 Cache-Produkte mit Teilwort vorne im CJ-Namen
+  (3D-Drucker-Teile, Ladegeräte, Abwurfmodul, Uhrenarmband …): Titel nennen das Teil ehrlich — bis auf einen:
+  - **15433464250753** «Faltbarer Joystick mit Display-Fernbedienung» (CHF 18.90–19.90) = ein Paar Steuerknüppel für DJI-Fernsteuerungen
+    (Bild + Text «Im Lieferumfang ist ein Paar»), der Titel las sich wie eine Fernbedienung → **umbenannt** in «Steuerknüppel für
+    DJI-Fernsteuerung · 2 Stück» (Titel + SEO-Titel/-Text), zurückgelesen, ACTIVE belassen. Sicherung `dropship/_teil_als_geraet_pruefer_vor_1612.jsonl`.
+    Lücke der Regel: «Fernbedienung» ist keine der 17 Geräteklassen (Titel ohne Klasse → kein Signal).
+- **Nebenbefund (andere Klasse, nicht angefasst):** 15451915747713 «2-in-1 Haarglätter & Lockenstab» (CHF 31.90) zeigt auf BEIDEN Bildern
+  eine Kosmetik-Collage (Herz-Seife, Lippenstift, grüner Maskenstift), kein Glätteisen → Bildtausch oder Draft in einer Bild-Runde.
+  15453792502145 Haustier-Kamera: Hauptbild = Geschirr ohne sichtbare Kamera (Varianten-Bild), Produkt selbst echt.
+- **Regel/Importer:** Python-Kanarien 47/47, JS 47/47, Gleichlauf 0 Abweichungen, `cj_sku_import.mjs --selbsttest` grün (Exit 0).
+  Falsch-Positive geprüft: «Drohne inkl. Ersatzpropeller», «Kamera mit Hülle», «Uhr mit Ersatzarmband», «Kopfhörer mit Ladecase»,
+  «Mini-Beamer mit Stativ», «FPV Drohne mit Akku» → nicht stark (nicht gesperrt); «Smartwatch mit 2 Armbändern» → nur Verdacht (Log).
+  Echte Fälle (Flugsteuerung 5 g, Linse, Armband-Packliste, Rack-Packliste) → stark.
+- **Wächter:** `teil_als_geraet.py --wache` = ok, 62 Gerätetitel/48 h, 0 stark, 1 Verdacht (Massagegerät 20 g), Exit 0, 0 CJ-Aufrufe (Cache);
+  `taegliche_pruefungen.py --selbsttest` OK (203).
