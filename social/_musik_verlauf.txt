@@ -761,3 +761,4 @@
 2026-12-16T15:51:08.000Z	luxe-epic-elegant.wav	49.08	home	bildreel-stillkissen-mit-gurtel-und-stutzkissen-749376	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-16T15:52:37.000Z	luxe-epic-herbst.wav	8.36	allgemein	bildreel-geweckter-aufbewahrungskorb-aus-baumwolle-631200	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-16T15:53:32.000Z	luxe-epic-trailer.wav	31.05	mode	bildreel-kurzer-mantel-aus-kunstfell-mit-peter-pan-krag-621300	stimme:nein	fehler	quelle:bild	ab:A
+2026-12-16T18:46:10.363Z	luxe-epic-hero.wav	33.41	schmuck	cjreel-CJZN107200001AZ	stimme:nein	anteil		ab:A

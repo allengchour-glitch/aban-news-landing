@@ -21297,3 +21297,5 @@ trendige-crossbody-bag-fur-herren-626000	2603311002131626400	16	10.85	ok	landese
 mascara-und-augenbrauen-tonung-606600	2608040918381607500	3	5.65	ok	landeseite
 heiz-wimpernzange-610100	2412230909071610500	7	5.47	ok	landeseite
 makeup-bursten-set-608500	2411100638291608700	16	6.12	ok	landeseite
+dj-pult-dekoration-627600	2608060920431628400	16	7.84	ok	landeseite
+wasser-ventil-timer-607600	2608060720111600400	7	13.02	ok	landeseite
