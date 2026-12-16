@@ -126,6 +126,8 @@ def main(a):
     scharf = os.environ.get("SCHARF") == "1"
     if "--zurueck" in a:
         s = json.load(open(SICH))
+        if not scharf:  # Prüfer 16.12.: früher setzte schon der Trockenlauf die Tags zurück
+            print("TROCKENLAUF --zurueck:", {h: len(k["entfernt"]) for h, k in s["koll"].items()}, "Tags würden wieder gesetzt (SCHARF=1)"); return 0
         for k in s["koll"].values():
             for e in k["entfernt"]:
                 gql(M_TA, {"id": e["id"], "t": e["tags"]})
