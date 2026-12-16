@@ -21682,3 +21682,58 @@ doppelseitiges-klebeband-extra-stark-603400	2608080624041604200	16	6.72	ok	lande
 solar-uberwachungskamera-v360pro-outdoor-nacht-600700	2608080621321602700	7	30.96	ok	landeseite
 business-automatikschirm-mit-holzgriff-603700	2608080613411604800	16	14.09	ok	landeseite
 gepolsterter-velo-sattel-fur-hohen-komfort-600500	2608080558441601400	16	25.60	ok	landeseite
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+streifen-bluse-marbella-color-block-kurzarm	-	-	-	unklar keine CJ-SKU	landeseite
+spitzen-bluse-dentelle-v-ausschnitt-loose-fit	-	-	-	unklar keine CJ-SKU	landeseite
+strick-bluse-maglia-hollow-out-loose-langarm	-	-	-	unklar keine CJ-SKU	landeseite
+chiffon-set-solare-bluse-weite-hose	-	-	-	unklar keine CJ-SKU	landeseite
+baseball-cap-classic-rot-baumwolle	-	-	-	unklar keine CJ-SKU	landeseite
+edelstahl-armreif-couleur-verstellbar-gold	-	-	-	unklar keine CJ-SKU	landeseite
+titan-edelstahl-armband-noeud-knoten-anlauffrei-silber	-	-	-	unklar keine CJ-SKU	landeseite
+schmetterling-ohrhanger-papillon-kristall-grun	-	-	-	unklar keine CJ-SKU	landeseite
+ohrhanger-fleur-herz-mit-trockenblumen-gold	-	-	-	unklar keine CJ-SKU	landeseite
+statement-ohrstecker-etincelle-blute-kristall	-	-	-	unklar keine CJ-SKU	landeseite
+ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
+anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
+trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
+mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+universal-hundebett-628900	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+magnetische-schwebe-zahnburste-mit-nachtlicht-615700	2608080459171616300	6	12.92	ok	landeseite
+aquarell-skizzenbuch-aus-holzschliff-a4-629400	2608080435561620200	16	11.61	ok	landeseite
+durchluftete-sportschuhe-626200	2608070729471626800	16	14.50	ok	landeseite
+trend-sneaker-630600	2605080344191631200	16	14.31	ok	landeseite
+grosser-hundetransport-604100	2608080622461605300	16	11.64	ok	landeseite
+katzenhalsband-mit-gps-612000	2607110150221613400	7	5.73	ok	landeseite
+tierortungshalsband-626400	2604240800181626900	7	5.73	ok	landeseite
+leuchtender-halsband-606300	2604020043021606700	7	6.46	ok	landeseite
+hundegeschirr-636500	2603220925271636900	16	7.10	ok	landeseite
+kurznagel-art-921216	1782007761971195904	0	-	KEINE CH-Option → DRAFT	landeseite
+french-black-armour-wearable-nails-317504	1779699022211592192	16	5.47	ok	landeseite
+pure-color-uv-gel-nagelsticker-333824	1777578398576025600	0	-	KEINE CH-Option → DRAFT	landeseite
+diy-nagelsticker-set-lemon-609152	1770356495922769920	16	5.85	ok	landeseite
+handgemachte-nagelsticker-navy-blue-short-310912	1766355335905808384	3	5.33	ok	landeseite
+abnehmbare-kristall-cat-eye-nagel-250944	1765949501702942720	3	5.88	ok	landeseite
+wiederverwendbare-nagel-patches-497472	1764914281750994944	0	-	KEINE CH-Option → DRAFT	landeseite
+nagel-patches-379136	1764909445605236736	0	-	KEINE CH-Option → DRAFT	landeseite
+lustige-3d-ugly-doll-sausage-mouth-nagel-044160	1764843781997735936	0	-	KEINE CH-Option → DRAFT	landeseite
+ballett-nagel-einfarbig-matt-oder-glanzend-526592	1764532265603829760	16	6.90	ok	landeseite
+leichte-mesh-walking-schuhe-fur-damen-601800	2608070757481603000	16	11.61	ok	landeseite
+unisex-badeschuhe-mit-klettverschluss-607900	2608061315561608600	16	13.27	ok	landeseite
+herz-halskette-mit-buchstaben-aus-edelstahl-600100	2608070158371600800	16	4.40	ok	landeseite
+diy-dezember-geburtsstein-halskette-601700	2608061250501602600	16	4.50	ok	landeseite
+halskette-mit-zylinderformigem-anhanger-und-zi-619000	2608060933301619800	16	4.50	ok	landeseite
+vintage-ohrringe-mit-smaragd-tropfen-615800	2608071040351616600	16	4.71	ok	landeseite
+boho-ohrringe-mit-amethyst-anhanger-607000	2608070217011607600	16	4.40	ok	landeseite
+bunte-zirkon-ohrstecker-mit-naturperlen-600500	2608061349241601200	16	4.55	ok	landeseite
+v-neck-leinen-imitat-bluse-mit-print-und-binde-632000	2608040853451634500	16	6.96	ok	landeseite
+off-shoulder-sweatshirt-mit-leopardenmuster-602800	2608070646131603500	16	7.28	ok	landeseite
+damen-pullover-mit-rundhals-und-uberschnittene-614800	2608060153011615600	16	9.63	ok	landeseite
+pullover-hoodie-mit-laternenarmeln-602700	2607220652211603700	16	9.29	ok	landeseite
+hoodie-mit-stehkragen-halbem-reissverschluss-624800	2607220626131625500	16	11.64	ok	landeseite
