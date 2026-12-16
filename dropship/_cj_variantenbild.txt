@@ -11034,3 +11034,4 @@ gid://shopify/Product/15497472999809	bild-urls-tot
 gid://shopify/Product/15497474572673	zugeordnet	78	Britische Herrenschuhe im Übergrössen-Stil
 gid://shopify/Product/15497474769281	zugeordnet	6	Outdoor Sports Board Schuhe
 gid://shopify/Product/15497475064193	zugeordnet	48	Herren Slipper aus Wildleder
+gid://shopify/Product/15497475129729	zugeordnet	24	PU-Leder Arbeitsschuhe mit Zehenschutz

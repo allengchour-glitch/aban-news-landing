@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 · 🛸 Entwurfsbestellung #D4: M22 6K, 3 Akkus, für den Kollegen des Drohnen-Käufers
+Betreiber «lege an ich bezahl mit 3 akku»: `draftOrderCreate` #D4 (DraftOrder 1894308708743) auf die eigene Kunden-ID des Betreibers (Standardadresse), Variante «6K · Fernbedienung mit 4.5-Zoll-Bildschirm · 3 Akkus», CHF 104.90, Gratis-Versand, Tags `eigenbestellung`, `betreiber-fuer-kollege`. Der Betreiber zahlt über den Rechnungslink; danach legt der Bestellautomat den CJ-Auftrag an (CJ zahlt er wie immer selbst). Der Kollege zahlt ihm am 02.02.2027.
+
 ## 2026-12-16 04:30 · 🎞️ Vorlauf nach dem Pin-Fix: Engpass ist der Reel-Vorrat, kein Fehler
 Nach dem Pin-Fix (15.12.) plant der Vorlauf 24 → 30 Slots (Pins 26, TikTok 3, Karussell 1); offen bleiben Reel IG/FB 14, YouTube 14, TikTok 18. Grund: `reels_seed.csv` hat nur 1 `ready` — der Reel-Motor baut ~12 je Tag (35 seit 13.12.), davon ~⅓ Jury-/Preis-Skip, und der Live-Autopilot verbraucht den Rest im Takt (13 TikToks, 4 IG, 4 YT seit 13.12.). Sieben Tage Video-Vorlauf (~49 Reels) sind mit diesem Nachschub nicht füllbar; die Metricool-Planer-Wache meldet darum «Folgetage ohne Planbeleg» — erwartet, kein neuer Fehler. Posten läuft im Takt. Kein Eingriff (Kadenz/Erzeugung nur auf Betreiber-Wort).
 
