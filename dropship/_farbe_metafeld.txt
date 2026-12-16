@@ -659,3 +659,5 @@ gid://shopify/Product/16804614111623	Grau
 gid://shopify/Product/16805111202183	Schwarz
 gid://shopify/Product/16806364184967	Schwarz
 gid://shopify/Product/16806694224263	Weiss
+gid://shopify/Product/16806776373639	Grün
+gid://shopify/Product/16807017251207	Weiss
