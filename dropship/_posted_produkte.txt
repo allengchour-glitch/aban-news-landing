@@ -1134,3 +1134,12 @@ slug:erhohter-futternapf-fur-katzen-mit-transparent
 slug:cjreel-cjls292390601az
 pid:15448108433793
 slug:nahtloser-body-mit-bauch-und-po-kontrolle
+name:aufblasbarerboxstandboxsack
+pid:15450833191297
+slug:aufblasbarer-box-standboxsack-d8ac96
+name:hängemattemitmoskitonetzpopup
+pid:15450837975425
+slug:hangematte-mit-moskitonetz-pop-up
+name:fitnesswiderstandsbandsetmitgriffen
+pid:15450830995841
+slug:fitness-widerstandsband-set-mit-griffen-4bbe0f
