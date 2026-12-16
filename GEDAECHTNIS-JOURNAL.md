@@ -7,6 +7,13 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~22:05 UTC · 🏠 Startseite schlank (HYPD-Hebel 5): alt-Texte gesetzt, HTML-Masse liegt im Menü
+
+- Vorher (curl frisch + HYPD lp_audit_instant mobil): 1'411'462 B HTML, 158 <img>, 138 ohne alt, onpage 84,53, failed `no_image_alt`. Lazy (154) und LCP (Hero-Karte 1 eager + fetchpriority high) waren schon richtig.
+- `automation/startseite_alt_1612.py` (SCHARF, Anker exakt n-mal, Sicherung theme_backup/*.vor-schlank-1612, Rücklesen ok): alt = Produkttitel bzw. Kachelname (Übersetzung) in sections/luxe-edit-home.liquid, snippets/lx-edit-karte.liquid, sections/luxe-home-reviews.liquid. Nachher: 2 ohne alt (nur JS-Vorlagen im Text), onpage 87,46, `no_image_alt` weg; WebFetch bestätigt.
+- **Lehre:** «1,47 MB HTML» heisst nicht «zu viele Karten». Section = 352 KB (25 %), Kopfleiste 598 KB (Handy-Schublade 394 KB/708 Links + Mega-Menü 162 KB/812 Links), <head> 293 KB (Web-Pixel-Lader 107 KB). Reihen haben 4–8 Karten, alle sichtbar → nicht gekürzt. Nächster Hebel = Menü-Schublade nachladen (global, eigener Auftrag), dann db-Zeit (1,3–1,6 s) mit Theme Inspector.
+- Wächter: theme_marken_wache +4 Marken (79/0). Bericht + Rückweg: dropship/STARTSEITE-SCHLANK-1612.md.
+
 ## 2026-12-16 ~22:10 UTC · 🎫 CJ-Ticket Drohnen-Linie (LX1066 + LX1064) gesendet
 Betreiber «gemacht» auf den Ticket-Text aus dropship/LX1066-VERSAND-1612.md (Bitte um drohnentaugliche Linie statt equick). Antwort/Aufpreis im CJ-Ticket; nach Linienwechsel LX-Nummer in dropship/_drohne_equick_quittiert.txt eintragen (stellt die Ampel-Warnung ab). Prüfung in der Erinnerung 17.12. 16:30.
 
@@ -24549,3 +24556,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (📣 «Karussell-Bauer / Poster-Sperren»), aus CLAUDE.md verschoben 16.12.2026 ~23:30 UTC (Platz für die ⌚-Zeile «Uhren-Seiten», Index > 70 KB; Verschiebe-Liste: + 📣 16.12.)
 
 - 2026-12-16 · 📣 **Karussell-Bauer kannte die Poster-Sperren nicht (rueckhol-Tag, gemeinsames Produkt-Ledger) → 5 tote «ready»-Sets verstopften den Vorrat, Vorrats-Block war auf «bis 30.11.» datiert. Jetzt gleiches Muster + Gleichlauf-Test `test_karussell_sperre.py`; Video-Vorrat (reels_seed 0 ready) bleibt der Engpass.** `dropship/SOCIAL-GESUNDHEIT-1612.md`
+
+## 📚 Index-Archiv: 1 Einzeile(n) vom 16.12.2026, aus CLAUDE.md verschoben 16.12.2026 ~22:05 UTC (Platz für die 🏠-Zeile «Startseite schlank», Index > 70 KB; Verschiebe-Liste: + 🛒 16.12.)
+
+- 2026-12-16 · 🛒 **Merchant-Sperren: 35 Overlay-Produkte im Merchant, nur 19 in product.feedback; 54 von 126 Sperren betreffen Varianten, die es nicht mehr gibt. Klasse aus Merchant (`merchant_overlay_tausch.py`, Stand per HYPD), 10 Variantenbilder gesichtet und zugeschnitten (19/51 Angebote), Nachmessung 19.12.** `dropship/MERCHANT-SPERREN-1612.md`

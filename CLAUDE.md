@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🏠 **Startseite (HYPD-Hebel 5): 138 von 158 Bildern ohne alt → 2 (nur JS-Vorlagen), onpage 84,5→87,5; Lazy/LCP stimmten schon, Reihen haben 4–8 sichtbare Karten (nichts gekürzt). HTML-Masse liegt NICHT in der Section (25 %), sondern in der Handy-Menü-Schublade (394 KB, 708 Links, jede Seite) = nächster Hebel. Marke `LX-STARTSEITE-SCHLANK-1612`.** `dropship/STARTSEITE-SCHLANK-1612.md`
 - 2026-12-16 · ⌚ **Uhren-Seiten (7 mit Shopping-Klicks, 0 Warenkörbe): Einleitung = was + 2 belegte Gründe + 10–20 Werktage China + Rückgabe, Faktenblock direkt darunter, Wassersatz aus `uhren_wasser_beleg`, Unbelegtes raus (Gangreserve 40 h, Faltschliesse, Kratzfestigkeit), Box/Kette auf Bildern ≠ Packliste benannt, Alt-Texte je Ausführung, FR Executive neu. Nachmessung ab 23.12.** `dropship/UHREN-SEITEN-1612.md`
 - 2026-12-16 · 🖼️ **Hauptbild ≠ Produkt: 301 Top-Seiten gesichtet, 29 Treffer (Rückseite/Detail/Overlay/Masse), 27 umsortiert, 2× `hauptbild-pruefen`; Wache HAUPTBILD-SICHT, Urteil braucht Sitzung.** `dropship/HAUPTBILD-1612.md`
 - 2026-12-16 · 💱 **Preis-Benchmark (Merchant «price competitiveness», alle Seiten, 468 Angebote): 343 über 1,25×, nur 8 Varianten senkbar (Benchmark×1,1, Boden = max(EK+8, Verlustschutz), Wertleiter), 339 nicht konkurrenzfähig (Boden > Benchmark, fast nur Fortura) nur gemeldet; 294 Fortura liegen mit der Paketpauschale 16.22 ab 01.04.2027 unter dem Boden.** `dropship/PREIS-BENCHMARK-1612.md`
@@ -480,7 +481,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🔌 **Elektronik-Specs: `cj_specs.elektroZeilen()` liest Akku/Flugzeit/Reichweite/Bluetooth/Auflösung/IP/Anschluss (Pflicht-Einheit, «Herstellerangabe», Drohne im Lieferumfang); 149 Seiten über Konto 2, Top 50 mit Block 25 → 48, FR nur übersetzbare Zeilen. Lauf 2: +58; Gewicht aus productWeight nur ohne Klasse/Textwiderspruch (`gewichtBelegt`), 11 bereinigt.** `dropship/ELEKTRONIK-SPECS-1612.md`
 - 2026-12-16 · 🎄 **Vor Weihnachten: Kollektion `geschenke-ab-schweizer-lager` (632 CH-Lager, ohne Kostüme), weihnachten-2026 oben Geschenkkarte + CH-Lager, Produktseiten-Link «Am schnellsten» dorthin; KEIN «vor Weihnachten da»-Abzeichen (Datum AUS, #1059 unerfüllt). Rückbau ab 25.12. `--zurueck`.** `dropship/VOR-WEIHNACHTEN-1612.md`
 - 2026-12-16 · 🎬 **Video-Nachschub: Ausfall-Ledger stimmte (30/30), aber `_reel_tor_abgelehnt` sperrte 59 Produkte nach EINER Render-Prüfung → sperrt erst beim 2. Fehlschlag (Kandidaten 0→28). Sommerware Okt–Feb raus (`lib/sommerware.mjs`+`sommerware.py`, 50 Kanarien), 11 Sommer-Pins per ERSETZE_ID am selben Termin ersetzt.** `dropship/VIDEO-NACHSCHUB-1612.md`
-- 2026-12-16 · 🛒 **Merchant-Sperren: 35 Overlay-Produkte im Merchant, nur 19 in product.feedback; 54 von 126 Sperren betreffen Varianten, die es nicht mehr gibt. Klasse aus Merchant (`merchant_overlay_tausch.py`, Stand per HYPD), 10 Variantenbilder gesichtet und zugeschnitten (19/51 Angebote), Nachmessung 19.12.** `dropship/MERCHANT-SPERREN-1612.md`
 
 
 

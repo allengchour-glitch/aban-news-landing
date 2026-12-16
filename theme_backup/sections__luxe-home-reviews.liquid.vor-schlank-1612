@@ -1,0 +1,84 @@
+{{ 'luxe-home-reviews.css' | asset_url | stylesheet_tag }}
+{% liquid
+  assign review_entries = 'notizbuch-fur-gewichtsverfolgung-639400|16603787985287|032a010b-65cd-4ee5-b0db-16099aba202a,drehwinkelmesser-fur-fahrzeuge-360-messung-846016|16606125097351|c546cc49-4cce-43f5-a315-80e873cf8857,2-in-1-10w-kabelloses-ladegerat-6db4cc|16613767381383|2a31f8b7-1969-4d20-aecb-5ff64126a44e' | split: ','
+  assign shown_reviews = 0
+%}
+{% capture review_cards %}
+  {% for entry in review_entries %}
+    {% liquid
+      assign fields = entry | split: '|'
+      assign review_product = all_products[fields[0]]
+      assign review_product_id = review_product.id | append: ''
+      assign review_data = review_product.metafields.judgeme.review_widget_data.value
+      assign review_data_id = review_data.product_external_id | append: ''
+      assign review_blocked = false
+      assign review_tags = review_product.tags | join: '|' | downcase
+      assign review_stops = 'nicht-bewerben,18plus,adult,compliance-pruefen,social-pause,rueckhol,-raus-,marge-verlust,medizinprodukt,nicht-versendbar,nicht-live,geprueft-gesperrt,verlust-auto,verdeckte-ueberwachung,waffe-pruefen' | split: ','
+      for stop in review_stops
+        if review_tags contains stop
+          assign review_blocked = true
+        endif
+      endfor
+      for tag in review_product.tags
+        assign lower_tag = tag | downcase
+        if lower_tag contains 'nicht-' and lower_tag contains 'bewerben'
+          assign review_blocked = true
+        endif
+      endfor
+    %}
+    {% if review_product_id == fields[1] and review_data_id == review_product_id and review_product.featured_image and review_product.available and review_product.tags.size > 0 and review_blocked == false %}
+      {% for review in review_data.reviews %}
+        {% if review.uuid == fields[2] and review.body != blank %}
+          {% liquid
+            assign rating_raw = review.rating | append: ''
+            assign rating_number = review.rating | plus: 0
+            assign rating_back = rating_number | append: ''
+          %}
+          {% if rating_raw == rating_back and rating_number >= 1 and rating_number <= 5 %}
+            {% assign shown_reviews = shown_reviews | plus: 1 %}
+            <article class="lx-testimonial" role="listitem" data-review-product-id="{{ review_product.id }}" data-review-uuid="{{ review.uuid | escape }}" data-review-rating="{{ rating_number }}">
+              <div class="lx-testimonial-rating"><span class="lx-review-stars" style="--lx-score:{{ rating_number | times: 20 }}%" role="img" aria-label="{{ rating_number }} {{ 'luxe_home.customer_reviews.out_of' | t }}">★★★★★</span><span>{{ rating_number }} {{ 'luxe_home.customer_reviews.out_of' | t }}</span></div>
+              <blockquote><p>{{ review.body | escape }}</p></blockquote>
+              <a class="lx-testimonial-product" href="{{ review_product.url }}">
+                {{ review_product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '120, 180, 240, 400', sizes: '120px', alt: '' }}
+                <span>{{ review_product.title | escape }}</span>
+                <span class="lx-testimonial-link">{{ 'luxe_home.customer_reviews.product_link' | t }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
+              </a>
+            </article>
+            {% break %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if shown_reviews > 0 %}
+  {% liquid
+    assign aggregate_rating_raw = shop.metafields.judgeme.all_reviews_rating | append: '' | strip
+    assign aggregate_count_raw = shop.metafields.judgeme.all_reviews_count | append: '' | strip
+    assign aggregate_rating = aggregate_rating_raw | plus: 0
+    assign aggregate_count = aggregate_count_raw | plus: 0
+    assign aggregate_count_integer = aggregate_count | floor
+    assign aggregate_rating_back = aggregate_rating | append: ''
+    assign aggregate_count_back = aggregate_count | append: ''
+  %}
+  <section class="lx-reviews-showcase" id="lx-customer-reviews" aria-labelledby="lx-review-title-{{ section.id }}">
+    <header class="lx-reviews-heading">
+      <p class="lx-reviews-eyebrow">{{ 'luxe_home.customer_reviews.eyebrow' | t }}</p>
+      <h2 id="lx-review-title-{{ section.id }}">{{ 'luxe_home.customer_reviews.heading' | t }}</h2>
+      {% if aggregate_rating_raw != blank and aggregate_count_raw != blank and aggregate_rating_raw == aggregate_rating_back and aggregate_count_raw == aggregate_count_back and aggregate_rating > 0 and aggregate_rating <= 5 and aggregate_count > 0 and aggregate_count == aggregate_count_integer %}
+        {% liquid
+          assign count_thousands = aggregate_count | divided_by: 1000
+          assign count_rest = aggregate_count | modulo: 1000 | prepend: '00' | slice: -3, 3
+        %}
+        <p class="lx-reviews-summary" data-review-summary data-rating="{{ aggregate_rating }}" data-count="{{ aggregate_count }}"><span class="lx-review-stars" style="--lx-score:{{ aggregate_rating | times: 20 }}%" role="img" aria-label="{{ aggregate_rating }} {{ 'luxe_home.customer_reviews.out_of' | t }}">★★★★★</span><span>{{ aggregate_rating }} {{ 'luxe_home.customer_reviews.out_of' | t }} · {% if aggregate_count >= 1000 and aggregate_count < 1000000 %}{{ count_thousands }}’{{ count_rest }}{% else %}{{ aggregate_count }}{% endif %} {{ 'luxe_home.customer_reviews.reviews' | t }}</span></p>
+      {% endif %}
+      <p class="lx-reviews-disclosure">{{ 'luxe_home.customer_reviews.disclosure' | t }}</p>
+      <p class="lx-reviews-hint">{{ 'luxe_home.customer_reviews.swipe' | t }}</p>
+    </header>
+    <div class="lx-testimonial-grid" role="list" tabindex="0" aria-label="{{ 'luxe_home.customer_reviews.list_label' | t | escape }}">{{ review_cards }}</div>
+  </section>
+{% endif %}
+{% schema %}
+{"name":"LuxeStyle Bewertungen","settings":[],"presets":[{"name":"LuxeStyle Bewertungen"}]}
+{% endschema %}
