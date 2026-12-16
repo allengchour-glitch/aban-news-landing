@@ -1,117 +1,117 @@
-# Auswahl nachrüsten — scharf 2026-12-14 00:37 UTC
+# Auswahl nachrüsten — scharf 2026-12-16 11:39 UTC
 
-umgebaut: 0 · MANUELL: 841 · Fehler: 0
+umgebaut: 6 · MANUELL: 1362 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Wasserbeständige Kopfhörer mit 10m Reichweite (`wasserbestandige-kopfhorer-mit-10m-reichweite-620300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Panda-Umarmung kleine LED-Nachtlampe (`panda-umarmung-kleine-led-nachtlampe-619400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Farbiger Nagellack (`farbiger-nagellack-089280`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Press-on-Nägel in XS (`press-on-nagel-in-xs-620700`): Titel nennt nur «XS» (Grösse: ['XS', 'S', 'M', 'L']) → Titel prüfen (Mensch)
+- Elektrische Nagellackmaschine Set (`elektrische-nagellackmaschine-set-543296`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Puppen-Spielset für Kinder ab 6 Jahren (`puppen-spielset-fur-kinder-ab-6-jahren-065920`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nagellack-Set mit 6 Farben 15 ml · 6 Stück (`nagellack-set-mit-6-farben-15-ml-6-stuck-612160`): Titel verspricht «Set mit 6», CJ führt 6 Einzelvarianten → Titel prüfen (Mensch)
+- LOZ Bauklötze Mini – 400-800 Teile, verschiedene Motive (`loz-bauklotze-mini-400-800-teile-verschiedene-104576`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Automatischer Hundeball mit TPU-Hülle (`automatischer-hundeball-mit-tpu-hulle-375040`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Zusammenklappbarer Silikon-Siebkorb mit Ablaufbasis – 4-Teilig (`zusammenklappbarer-silikon-siebkorb-mit-ablauf-603800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Laser-Haarentfernungsgerät (`laser-haarentfernungsgerat-7afb2c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- IPL-1 PRO Haarentfernungsgerät (`ipl-1-pro-haarentfernungsgerat-780f15`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Laserrasierer für Damen – 20 × 15 × 5 cm (`laserrasierer-fur-damen-20-15-5-cm-131392`): hat inzwischen mehrere Varianten
+- LED Wandlampe für Schlafzimmer und Garten (`led-wandlampe-fur-schlafzimmer-und-garten-279424`): hat inzwischen mehrere Varianten
+- Nordische Acryl-Wandlampe (`nordische-acryl-wandlampe-871dec`): hat inzwischen mehrere Varianten
+- Wandleselampe – 5730-LED (`wandleselampe-5730-led-432ef6`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Wasserwellen-Flammen-Nachtlicht mit Projektion (`wasserwellen-flammen-nachtlicht-mit-projektion-249792`): hat inzwischen mehrere Varianten
+- Moderne Stehlampe mit Stoffschirm (`moderne-stehlampe-mit-stoffschirm-428544`): hat inzwischen mehrere Varianten
+- LED-Lichttherapie-Maske für das Gesicht (`led-lichttherapie-maske-fur-das-gesicht-391ca7`): hat inzwischen mehrere Varianten
+- Nordische Retro Pilzdeko-Lampe (`nordische-retro-pilzdeko-lampe-011008`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kristallkugel mit Galaxie-Design (`kristallkugel-mit-galaxie-design-899648`): hat inzwischen mehrere Varianten
+- Herren Handtasche aus Echtleder (`herren-handtasche-aus-echtleder-603300`): hat inzwischen mehrere Varianten
+- Crossbody Bag Camouflage Nylon (`crossbody-bag-camouflage-nylon-949632`): hat inzwischen mehrere Varianten
+- Elastische Wundverschlussbänder · 2 Stück (`elastische-wundverschlussbander-2-stuck-179066`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- LED Bildschirmhängeleuchte TB-30S, 500 mm (`led-bildschirmhangeleuchte-tb-30s-500-mm-854080`): hat inzwischen mehrere Varianten
+- LED Kristallflurlampe 3 W + 6 W (`led-kristallflurlampe-3-w-6-w-3803c7`): hat inzwischen mehrere Varianten
+- Silikonenachtlicht für Kinderzimmer (`silikonenachtlicht-fur-kinderzimmer-689216`): hat inzwischen mehrere Varianten
+- Grosser Suppentopf mit Holzdeckel (`grosser-suppentopf-mit-holzdeckel-618600`): hat inzwischen mehrere Varianten
+- Micro-Current-Gesichts-Lift-Instrument (`micro-current-gesichts-lift-instrument-320896`): hat inzwischen mehrere Varianten
+- Feuchtigkeitsmaske mit Blaubeere (`feuchtigkeitsmaske-mit-blaubeere-785344`): hat inzwischen mehrere Varianten
+- Vulkanische Lava-Bodenlampe (`vulkanische-lava-bodenlampe-179520`): hat inzwischen mehrere Varianten
+- Kupfer-Wandlampe mit Nachtlicht (`kupfer-wandlampe-mit-nachtlicht-607400`): hat inzwischen mehrere Varianten
+- Gesichts-Cupping-Set mit Silikonball (`gesichts-cupping-set-mit-silikonball-d7700f`): hat inzwischen mehrere Varianten
+- Gesichtsreinigungsbürste mit Elektro-Rotation (`gesichtsreinigungsburste-mit-elektro-rotation-559424`): hat inzwischen mehrere Varianten
+- Gesichtsöl-Aufsaug-Blätter 100 Stück (`gesichtsol-aufsaug-blatter-100-stuck-692544`): hat inzwischen mehrere Varianten
+- Elektrischer Heizschal mit Temperaturregelung (`elektrischer-heizschal-mit-temperaturregelung-615300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Vielseitiger Wärmeschal 190 × 70 cm (`vielseitiger-warmeschal-190-70-cm-610880`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Seiden-ähnlicher Schal 110 × 110 cm (`seiden-ahnlicher-schal-110-110-cm-627520`): hat inzwischen mehrere Varianten
+- Monochrome Kaschmir-Schal mit Knoten (`monochrome-kaschmir-schal-mit-knoten-a66df8`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Winter-Schal aus Kunstkaschmir – Khaki, Grün, Braun, Blau, Gelb (`winter-schal-aus-kunstkaschmir-khaki-grun-brau-182016`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Fellkragen-Flossenschal aus Polyester (`fellkragen-flossenschal-aus-polyester-341376`): hat inzwischen mehrere Varianten
+- Elektrischer Shaker Becher 175 x 68 mm (`elektrischer-shaker-becher-175-x-68-mm-917312`): hat inzwischen mehrere Varianten
+- Küchengardine Baumwolle und Leinen mit Fransen (`kuchengardine-baumwolle-und-leinen-mit-fransen-813440`): hat inzwischen mehrere Varianten
+- Kaffeebecher aus Steinzeug (`kaffeebecher-aus-steinzeug-39cb80`): hat inzwischen mehrere Varianten
+- Samt-Kissen mit Fransen · 40–55 cm (`samt-kissen-mit-fransen-40-55-cm-841152`): hat inzwischen mehrere Varianten
+- Glasteekanne mit Bambusgriff im japanischen Stil (`glasteekanne-mit-bambusgriff-im-japanischen-st-b86f0f`): hat inzwischen mehrere Varianten
+- Boho Kissenbezug aus Baumwolle · 45 x 45 cm (`boho-kissenbezug-aus-baumwolle-45-x-45-cm-006400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Keramiktasse mit Goldverzierung (`keramiktasse-mit-goldverzierung-28d956`): hat inzwischen mehrere Varianten
+- Nordisches Sofa-Kissen 45 × 45 cm (`nordisches-sofa-kissen-45-45-cm-412864`): hat inzwischen mehrere Varianten
+- Gasdetektor für brennbare Gase (`gasdetektor-fur-brennbare-gase-605900`): hat inzwischen mehrere Varianten
+- Butterroller aus 304er Legierung (`butterroller-aus-304er-legierung-623100`): hat inzwischen mehrere Varianten
+- Kissen aus Plüsch – 45 × 45 cm (`kissen-aus-plusch-45-45-cm-887360`): hat inzwischen mehrere Varianten
+- Löffel-Gabel-Set für Babys ab 6 Monaten (`loffel-gabel-set-fur-babys-ab-6-monaten-605200`): hat inzwischen mehrere Varianten
+- U-förmiges Massagekissen für Gesicht (`u-formiges-massagekissen-fur-gesicht-873344`): hat inzwischen mehrere Varianten
+- Halloween-Style Umhängetasche aus PVC (`halloween-style-umhangetasche-aus-pvc-102656`): hat inzwischen mehrere Varianten
+- LED-Photonen Gesichts- und Halsmaske 8 Farben (`led-photonen-gesichts-und-halsmaske-8-farben-622800`): hat inzwischen mehrere Varianten
+- Schreibtisch-Organizer mit Schubladen (`schreibtisch-organizer-mit-schubladen-612700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Echtes Lederarmband für Smartwatch – Slub-Leder (`echtes-lederarmband-fur-smartwatch-slub-leder-133376`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Uhrenarmband aus Metall mit Harz 22 mm (`uhrenarmband-aus-metall-mit-harz-22-mm-190976`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Uhrenarmband mit Kohlefaser-Optik (`uhrenarmband-mit-kohlefaser-optik-856256`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Silicon-Uhrarmband für Männer (`silicon-uhrarmband-fur-manner-516096`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Gesichtsreiniger mit Aufhellung und Pickelkontrolle (`gesichtsreiniger-mit-aufhellung-und-pickelkont-370368`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Herren Leder Umhängetasche (`herren-leder-umhangetasche-619900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Silikon-Uhrenarmband mit Magnetverschluss (`silikon-uhrenarmband-mit-magnetverschluss-377088`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Samtiges Hundehalsband mit Zugseil (`samtiges-hundehalsband-mit-zugseil-454144`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Projektor HY300 Pro Plus (`projektor-hy300-pro-plus-624700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Taktisches Outdoor-Training-Reflektierendes Hundeharnisch (`taktisches-outdoor-training-reflektierendes-hu-312000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Velvet Hundehalsband mit Zugseil (`velvet-hundehalsband-mit-zugseil-212608`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 4-in-1 elektrische Rasier- und Epilator-Maschine (`4-in-1-elektrische-rasier-und-epilator-maschin-2b36de`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Reflektierender Hundeharnisch mit Stossdämpfung (`reflektierender-hundeharnisch-mit-stossdampfun-267328`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Soft-Leather-Harnisch für kleine Hunde (`soft-leather-harnisch-fur-kleine-hunde-511360`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Silikonreinigungsgerät mit Vibration (`silikonreinigungsgerat-mit-vibration-dacf6b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mole Spot Entferner Pen (`mole-spot-entferner-pen-73f54a`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 13 mm Kupferarmband mit Zirkon-Einsatz (`13-mm-kupferarmband-mit-zirkon-einsatz-631104`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Spot-Entfernungspenner mit 5-Stufen-Regelung (`spot-entfernungspenner-mit-5-stufen-regelung-f039ba`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schmuckarmband mit Perlenkette für iWatch (`schmuckarmband-mit-perlenkette-fur-iwatch-601152`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Amethyst-Herzarmband für Freundschaft (`amethyst-herzarmband-fur-freundschaft-675968`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Handgefertigtes Holzarmband – Ethnischer Stil (`handgefertigtes-holzarmband-ethnischer-stil-d5a7dc`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Dreifach-Body-Shaping-Gerät mit Gel (`dreifach-body-shaping-gerat-mit-gel-61ebe5`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Lidschattenpalette mit sechs Farben (`lidschattenpalette-mit-sechs-farben-629300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mini-Beamer HY300 PRO mit Android 14 (`mini-beamer-hy300-pro-mit-android-14-616500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Buchhülle aus Baumwolle · 1 Stück (`buchhulle-aus-baumwolle-1-stuck-631400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Handyhülle mit Schafleder-Optik, magnetisch (`handyhulle-mit-schafleder-optik-magnetisch-604500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Stativ-Selfiestick mit Doppel-Licht & Bluetooth (`stativ-selfiestick-mit-doppel-licht-bluetooth-038592`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Notizbuch Student Set – 93x170 mm (`notizbuch-student-set-93x170-mm-841178`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Wasserabweisender Kapuzenpullover mit Fellkragen (`wasserabweisender-kapuzenpullover-mit-fellkrag-604500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kombi-Stiftehalter für den Schreibtisch (`kombi-stiftehalter-fur-den-schreibtisch-842880`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Boxhandschuhe · Taekwondo-Handschutz (`boxhandschuhe-taekwondo-handschutz-36ab86`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schreibwarenkoffer 20x12,5x8,2 cm (`schreibwarenkoffer-20x12-5x8-2-cm-680a4f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- UV/LED-Nagellampe mit Display · 45 W · 15 Lampen (`uv-led-nagellampe-mit-display-45-w-15-lampen-64d04d`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nagelschmuck-Set Gold und Silber · Mondform (`nagelschmuck-set-gold-und-silber-mondform-914752`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Bluetooth BBQ Thermometer – wasserdichte Fleischsonde (`bluetooth-bbq-thermometer-wasserdichte-fleisch-619400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Flexibler faltbarer Stand – Halter für Telefon Tablet Laptop (`flexibler-faltbarer-stand-halter-fur-telefon-t-614700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Magnetisches Bluetooth-Tastatur-Set für iPad (`magnetisches-bluetooth-tastatur-set-fur-ipad-648100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Nachttischlampe Mädchen Traum Mond Sternenhimmel (`nachttischlampe-madchen-traum-mond-sternenhimm-897600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- 3D Delfin Nachtlicht mit LED und kabellosem Laden (`3d-delfin-nachtlicht-mit-led-und-kabellosem-la-663720`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - 3D gedruckte Mondlampe – Galaxy Mondlicht (`3d-gedruckte-mondlampe-galaxy-mondlicht-bcaf6b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Delfin Nachtlicht mit Farbwechsel (`delfin-nachtlicht-mit-farbwechsel-171648`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Doppelseitiger Kaschmir-Schal 180x65 cm (`doppelseitiger-kaschmir-schal-180x65-cm-794240`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Künstliche Wimpern mit magnetischem Eyeliner-Set (`kunstliche-wimpern-mit-magnetischem-eyeliner-s-2a5885`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- 11-teiliges Silikon-Gesichtspad-Set für Haut & Nacken (`11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Atmungsaktiver Sitzkissen aus Icesilk (`atmungsaktiver-sitzkissen-aus-icesilk-602900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Handgerät zur Hochfrequenz-Elektrotherapie (`handgerat-zur-hochfrequenz-elektrotherapie-fdc117`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schlichte Damenuhr mit Mesh-Armband (`schlichte-damenuhr-mit-mesh-armband-46f20c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Multifunktionale Herren-Quarzuhr aus Metall (`multifunktionale-herren-quarzuhr-aus-metall-783488`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Quadratische Herrenuhr mit Business-Quarzuhrwerk (`quadratische-herrenuhr-mit-business-quarzuhrwe-614100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Quadratische Herrenuhr mit Strass (`quadratische-herrenuhr-mit-strass-636300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Herren Vintage Quadrat Kalender wasserdichte Leuchtuhr (`herren-vintage-quadrat-kalender-wasserdichte-l-609152`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Armbanduhr Männer Quarz Multifunktion Minimalismus (`armbanduhr-manner-quarz-multifunktion-minimali-405440`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Lichttherapie-Gesichtsmaske für Hautpflege (`lichttherapie-gesichtsmaske-fur-hautpflege-672000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Interaktive elektrische Maus für Katzen (`interaktive-elektrische-maus-fur-katzen-646900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Titaniumstahl-Gold-Glanzarmband mit Zirkon (`titaniumstahl-gold-glanzarmband-mit-zirkon-230656`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Magnetischer Eyeliner mit künstlichen Wimpern & Pinzette (`magnetischer-eyeliner-mit-kunstlichen-wimpern-d66669`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kapsel-Lippenstift-Set in Veloursoptik (`kapsel-lippenstift-set-in-veloursoptik-273664`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Goldplattiertes Armband mit Steinen (`goldplattiertes-armband-mit-steinen-182400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Quadratisches Mikro-Intarsien-Zirkonium-Schnallenarmband (`quadratisches-mikro-intarsien-zirkonium-schnal-779904`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Concealer – langanhaltende Feuchtigkeitskontrolle (`concealer-langanhaltende-feuchtigkeitskontroll-623700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Interaktives Haustierspielzeug für Hunde und Katzen (`interaktives-haustierspielzeug-fur-hunde-und-k-615600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Doppelfalten-Sticker Unsichtbare Natürliche Spitze (`doppelfalten-sticker-unsichtbare-naturliche-sp-614800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Leichte flüssige Basiscreme 30 ml (`leichte-flussige-basiscreme-30-ml-600500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Punk-Style Lederarmband mit Naturstein (`punk-style-lederarmband-mit-naturstein-430272`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Eiskissenbezug 48 x 74 cm (`eiskissenbezug-48-x-74-cm-622100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kuscheliges Bettkissen BZ22904 (`kuscheliges-bettkissen-bz22904-005952`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Nackenkissen mit Memory-Foam (`nackenkissen-mit-memory-foam-520064`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Sitzkissen aus Plüsch mit Leopardenmuster (`sitzkissen-aus-plusch-mit-leopardenmuster-625200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Sofabezug im Karomuster (`sofabezug-im-karomuster-639000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Augenbrauen- und Wimperncreme-Set (`augenbrauen-und-wimperncreme-set-604100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kissenbezug mit Cartoon-Design aus Baumwolle (`kissenbezug-mit-cartoon-design-aus-baumwolle-618500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Langanhaltendes atmungsaktives Concealer-Puder 10 g (`langanhaltendes-atmungsaktives-concealer-puder-617300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Werkzeug – Schraubenschlüssel mit poliertem Chrom (`werkzeug-schraubenschlussel-mit-poliertem-chro-650e87`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- 3D Stereo Light Luxusplüschteppich (`3d-stereo-light-luxuspluschteppich-607900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Flüssigfoundation – 30 g (`flussigfoundation-30-g-626000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Aroma-Öl-Set mit 6 Düften (`aroma-ol-set-mit-6-duften-4eb745`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Staubsauger-Roboter mit 350 ml Staubbehälter (`staubsauger-roboter-mit-350-ml-staubbehalter-f9bc9e`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Mehrstöckige Obstschale (`mehrstockige-obstschale-624500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Flüssiges Rouge im Airless-Spray, 5,7 ml (`flussiges-rouge-im-airless-spray-5-7-ml-628500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kissenhülle mit Schneeflocken-Stickerei (`kissenhulle-mit-schneeflocken-stickerei-617200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Grillgabel aus Metall für Würstchen (`grillgabel-aus-metall-fur-wurstchen-520704`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Uhren-Tablett mit Nussbaumfurnier · 6 Fächer (`uhren-tablett-mit-nussbaumfurnier-6-facher-620300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Abdeckstift mit Farbwechsel-Effekt (`abdeckstift-mit-farbwechsel-effekt-605700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- WC-Rohrreiniger mit Druckluft · 1 Stück (`wc-rohrreiniger-mit-druckluft-1-stuck-040000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Keilkissen-Set mit Memory-Foam, 53 x 40 x 30 cm (`keilkissen-set-mit-memory-foam-53-x-40-x-30-cm-667600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Fünfzahnige Schnellverschlusspinzette – 9,5 mm (`funfzahnige-schnellverschlusspinzette-9-5-mm-210304`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Lidschatten-Palette · 9,5 g (`lidschatten-palette-9-5-g-630528`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Fischgrät-Sofabezug aus Chenille, einfarbig (`fischgrat-sofabezug-aus-chenille-einfarbig-624400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Baumwoll-Kissenbezug 48 × 74 cm (`baumwoll-kissenbezug-48-74-cm-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Computer-Gehäusekabel mit RGB-Unterstützung (`computer-gehausekabel-mit-rgb-unterstutzung-de449c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Hautflecken-Entfernungsstift mit 3 Leistungsstufen (`hautflecken-entfernungsstift-mit-3-leistungsst-b75dd7`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Flüssiger Rouge-Stift mit Glitzer-Effekt (`flussiger-rouge-stift-mit-glitzer-effekt-623100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Flüssige Foundation, natürlicher Teint (`flussige-foundation-naturlicher-teint-625900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Haushaltsschere aus Edelstahl, 115/93 mm (`haushaltsschere-aus-edelstahl-115-93-mm-364256`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Gesichtsreinigungsgerät · 3 Stufen (`gesichtsreinigungsgerat-3-stufen-4fe5c1`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Tattoo-Abdeckcreme wasserfest · 103 ml (`tattoo-abdeckcreme-wasserfest-103-ml-620400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Vakuum-Aufbewahrungsbehälter 1400 ml, stapelbar (`vakuum-aufbewahrungsbehalter-1400-ml-stapelbar-9d669c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- LED-Gesichtsmaske für die Gesichtspflege (`led-gesichtsmaske-fur-die-gesichtspflege-068736`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Keramikvase im skandinavischen Stil (`keramikvase-im-skandinavischen-stil-c46a2e`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Wimpern mit Magnet-Technologie, wiederverwendbar (`wimpern-mit-magnet-technologie-wiederverwendba-646208`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Make-up-Grundierung · 20 g (`make-up-grundierung-20-g-628800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Keramikbecher mit Deckel und Henkel · 401–500 ml (`keramikbecher-mit-deckel-und-henkel-401-500-ml-939520`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Astronauten-Figur aus Harz (`astronauten-figur-aus-harz-479744`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Feuchtigkeitsspendende Foundation (`feuchtigkeitsspendende-foundation-617200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Wandmontierter Zahnbürstenhalter mit Zahnpastaspender (`wandmontierter-zahnburstenhalter-mit-zahnpasta-581632`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Baby-Nackenkissen U-Form · PP-Baumwolle (`baby-nackenkissen-u-form-pp-baumwolle-288832`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Bunte Holzstapel-Schüssel (`bunte-holzstapel-schussel-f22c78`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elektrischer Mitesserentferner mit Aufladung (`elektrischer-mitesserentferner-mit-aufladung-567552`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Ultraschall-Peeling-Gerät für die Gesichtsreinigung (`ultraschall-peeling-gerat-fur-die-gesichtsrein-5a63bf`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Mini-Spieluhr Nähmaschine Retro (`mini-spieluhr-nahmaschine-retro-a44beb`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Puzzle-Bauspielzeug aus Kunststoff (`puzzle-bauspielzeug-aus-kunststoff-d3acf6`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Holz-Bausteine zum Selberbauen (`holz-bausteine-zum-selberbauen-c1507f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Magnetische Wimpern mit Eyeliner-Set (`magnetische-wimpern-mit-eyeliner-set-514624`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Camping-Umkleidezelt mit UV-Schutz · 120 cm (`camping-umkleidezelt-mit-uv-schutz-120-cm-c1910b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- EMS-Fitness-Stimulator für Muskeltraining (`ems-fitness-stimulator-fur-muskeltraining-1dd662`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Leder-Portemonnaie mit Schlangenmuster, 3-fach (`leder-portemonnaie-mit-schlangenmuster-3-fach-3859c1`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Peel-off-Lipliner mit langem Halt (`peel-off-lipliner-mit-langem-halt-601600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Fixierpuder · mattierend · 9 g (`fixierpuder-mattierend-9-g-279040`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- LED-Sternenhimmel-Projektor (`led-sternenhimmel-projektor-631a5d`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Fahrrad-Rücklicht mit Bremserkennung und Laser-Projektion (`fahrrad-rucklicht-mit-bremserkennung-und-laser-640900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Damen-Portemonnaie mit Reissverschluss · 2-fach (`damen-portemonnaie-mit-reissverschluss-2-fach-208768`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Lidschattenpalette mit neun Farben (`lidschattenpalette-mit-neun-farben-033792`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Smartwatch mit Bluetooth-Anruf & Schlafmonitoring (`smartwatch-mit-bluetooth-anruf-schlafmonitorin-336768`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Lange Clutch aus Leder mit Blumenmuster (`lange-clutch-aus-leder-mit-blumenmuster-912576`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Make-up-Set · 5-teilig (`make-up-set-5-teilig-623900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Fitness-Armband mit Herzfrequenz & Schlafüberwachung (`fitness-armband-mit-herzfrequenz-schlafuberwac-128704`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kabelgebundene USB-Tastatur mit Beleuchtung (`kabelgebundene-usb-tastatur-mit-beleuchtung-5a57e2`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Uhrenarmband aus Silikon (`uhrenarmband-aus-silikon-429440`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Schulbedarf-Box für die Mittelstufe (`schulbedarf-box-fur-die-mittelstufe-609984`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Smartwatch mit Touchscreen und Astronauten-Zifferblatt (`smartwatch-mit-touchscreen-und-astronauten-zif-970112`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Feuerzeug mit Zigarettenetui (`feuerzeug-mit-zigarettenetui-2b77c1`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Klapbarer Laptop-Ständer aus Aluminium (`klapbarer-laptop-stander-aus-aluminium-baa243`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Wandbild mit 3D-Sandstein-Relief · 40 x 80 cm (`wandbild-mit-3d-sandstein-relief-40-x-80-cm-623400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Wasserdichter Rucksack aus Canvas, 20–35 l (`wasserdichter-rucksack-aus-canvas-20-35-l-0f47b3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Faltbare Abtropfgarnitur aus Kunststoff (`faltbare-abtropfgarnitur-aus-kunststoff-7f09bf`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schürze ohne Ärmel aus Baumwolle – einfarbig (`schurze-ohne-armel-aus-baumwolle-einfarbig-4aa9ea`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Vielseitiger Gemüseschneider mit 7 Klingen (`vielseitiger-gemuseschneider-mit-7-klingen-828800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Gemüse- und Obstschneider mit verstellbarer Scheibengrösse (`gemuse-und-obstschneider-mit-verstellbarer-sch-604000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Strickpullover für kleine und mittlere Hunde – Rot (`strickpullover-fur-kleine-und-mittlere-hunde-r-523648`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kochlöffel-Set aus Teakholz (`kochloffel-set-aus-teakholz-290688`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schmuckbox aus Blutsandholz mit Schiebedeckel (`schmuckbox-aus-blutsandholz-mit-schiebedeckel-627900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kuschelige Leinwand-Setzbeutel für Stricknadeln (`kuschelige-leinwand-setzbeutel-fur-stricknadel-650900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Gewürzregal für Küchen – ohne Bohren (`gewurzregal-fur-kuchen-ohne-bohren-674100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Leder-Hundegeschirr Brust- und Rücken (`leder-hundegeschirr-brust-und-rucken-581376`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elektrischer Reise-Wasserkocher, 500 W, 1 l (`elektrischer-reise-wasserkocher-500-w-1-l-702528`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kristall-Bienenbrosche im Antik-Look (`kristall-bienenbrosche-im-antik-look-618300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -143,7 +143,6 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Tischleuchte mit Metallsockel und Fernbedienung (`tischleuchte-mit-metallsockel-und-fernbedienun-637824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Handgefertigtes geflochtenes Steinarmband (`handgefertigtes-geflochtenes-steinarmband-342336`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Velvet Stretch Sofa Einzelplatz-Sitzkissen-Deckel (`velvet-stretch-sofa-einzelplatz-sitzkissen-dec-620600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Häschen Kissen 40 cm (`haschen-kissen-40-cm-21f138`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Strickpullover für Haustier – Blau (`strickpullover-fur-haustier-blau-140224`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Autositzbezug aus Frottee, wasser- und schweissfest (`autositzbezug-aus-frottee-wasser-und-schweissf-601500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Chenille Sofabettbezug in nordischem Stil (`chenille-sofabettbezug-in-nordischem-stil-626100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -256,131 +255,171 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Mini-Chopper elektrisch – Kunststoff, modern (`mini-chopper-elektrisch-kunststoff-modern-296960`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Thermostatischer Milchmixer in Glas (`thermostatischer-milchmixer-in-glas-225216`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Ausziehbare Küchenarmatur aus gebürstetem Kupfer (`ausziehbare-kuchenarmatur-aus-geburstetem-kupf-440896`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Titanstahl-Ankerarmband Vintage, 2-Lagen Leder (`titanstahl-ankerarmband-vintage-2-lagen-leder-55eb83`): hat inzwischen mehrere Varianten
+- Nagelknipser mit Doppel-Federklemme (`nagelknipser-mit-doppel-federklemme-7e4066`): hat inzwischen mehrere Varianten
+- Kinder Hand- und Fussabdruck-Rahmen (`kinder-hand-und-fussabdruck-rahmen-742912`): hat inzwischen mehrere Varianten
+- Feuchtigkeitsspendende Lotion – 2-teiliger Set (`feuchtigkeitsspendende-lotion-2-teiliger-set-478976`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Heisskompressen-Gerät zur Mitesser-Entfernung (`heisskompressen-gerat-zur-mitesser-entfernung-811840`): hat inzwischen mehrere Varianten
+- Elektrischer Make-up-Pinselreiniger mit Trocknung (`elektrischer-make-up-pinselreiniger-mit-trockn-207936`): hat inzwischen mehrere Varianten
+- Kleine Pilz-Wandlampe Retro-Design (`kleine-pilz-wandlampe-retro-design-428992`): hat inzwischen mehrere Varianten
 - Sternenhimmel-Projektor · 29 cm (`sternenhimmel-projektor-29-cm-ef9320`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Netzwerk-Überwachungskamera mit Nachtsicht · 1080p (`netzwerk-uberwachungskamera-mit-nachtsicht-108-8f239f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Küchenmaschine zum Mixen und Entsaften, 150 W (`kuchenmaschine-zum-mixen-und-entsaften-150-w-43069e`): EU-Stecker teurer (21.17 vs. 14.93) — Preis/EK müssten mit → Mensch
+- Sportuhr mit elektronischem Werk, schwarz (`sportuhr-mit-elektronischem-werk-schwarz-7af41a`): hat inzwischen mehrere Varianten
+- 10 Hunde-Aufkleber, reflektierend, 11 × 7 cm · 10 Stück (`10-hunde-aufkleber-reflektierend-11-7-cm-10-st-545ae2`): hat inzwischen mehrere Varianten
+- Etiketten-Aufkleber zum Beschriften, 100 Stück (`etiketten-aufkleber-zum-beschriften-100-stuck-618688`): hat inzwischen mehrere Varianten
 - Mini-Waffeleisen für Bubble Waffles (`mini-waffeleisen-fur-bubble-waffles-094912`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Filzmalerei-Set mit Stickrahmen, Blumenmotiv, 20 x 20 cm (`filzmalerei-set-mit-stickrahmen-blumenmotiv-20-603400`): Titel verspricht «20 x», CJ führt 14 Einzelvarianten → Titel prüfen (Mensch)
 - Stickset für Kinder und Anfänger · 20 cm (`stickset-fur-kinder-und-anfanger-20-cm-610500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Blumenkissen aus Plüsch, 30 cm (`blumenkissen-aus-plusch-30-cm-240896`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Rückspiegel-Regenschutzfolie · 2 Stück (`ruckspiegel-regenschutzfolie-2-stuck-206c83`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Rückspiegel-Regenschutzfolie · 2 Stück (`ruckspiegel-regenschutzfolie-2-stuck-206c83`): hat inzwischen mehrere Varianten
+- Sitzkissen mit Rückenteil, Plüsch, 55 x 40 x 40 cm (`sitzkissen-mit-ruckenteil-plusch-55-x-40-x-40-3eaef6`): hat inzwischen mehrere Varianten
+- Wandteppich mit Quasten · 90 × 130 cm (`wandteppich-mit-quasten-90-130-cm-611000`): hat inzwischen mehrere Varianten
 - Hundegeschirr mit Leine, verstellbar (`hundegeschirr-mit-leine-verstellbar-840128`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Heissluftfritteuse mit Touchscreen · 4,5 l (`heissluftfritteuse-mit-touchscreen-4-5-l-353024`): hat inzwischen mehrere Varianten
 - Hundehalsband mit Leucht-Flügel-Projektion (`hundehalsband-mit-leucht-flugel-projektion-617400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kristall-Feuerzeughalter mit Diamantmuster (`kristall-feuerzeughalter-mit-diamantmuster-608201`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Gewichtssack für Krafttraining · 10 kg (`gewichtssack-fur-krafttraining-10-kg-841344`): hat inzwischen mehrere Varianten
+- Kristall-Feuerzeughalter mit Diamantmuster (`kristall-feuerzeughalter-mit-diamantmuster-608201`): hat inzwischen mehrere Varianten
 - Fahrrad-Rücklicht mit Bremsinduktion (`fahrrad-rucklicht-mit-bremsinduktion-634900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Industrielle Acryl-Tischlampe mit Druckschalter (`industrielle-acryl-tischlampe-mit-druckschalte-623800`): hat inzwischen mehrere Varianten
 - Stillkissen in U-Form (`stillkissen-in-u-form-205120`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Heissbügeleisen für Hautmodell 100–220 °C (`heissbugeleisen-fur-hautmodell-100-220-c-617000`): hat inzwischen mehrere Varianten
 - Gesichtspflegegerät mit Mikrostrom (`gesichtspflegegerat-mit-mikrostrom-6fafd3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Tischset aus Leinen-Mischgewebe, 30 x 45 cm (`tischset-aus-leinen-mischgewebe-30-x-45-cm-648700`): hat inzwischen mehrere Varianten
+- Drohne mit FPV-Bildübertragung und Fernsteuerung (`drohne-mit-fpv-bildubertragung-und-fernsteueru-619000`): nicht mehr aktiv
 - Herren-Armbanduhr, 44 mm, wasserdicht 30 m (`herren-armbanduhr-44-mm-wasserdicht-30-m-036672`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Lippenstift-Set Color Matte, 6 Stück (`lippenstift-set-color-matte-6-stuck-070400`): hat inzwischen mehrere Varianten
+- Sportuhr mit Stahlarmband, Chronograph (`sportuhr-mit-stahlarmband-chronograph-2ef137`): hat inzwischen mehrere Varianten
+- Ring 2 Karat Gold/Platin/rosa Gold (`ring-2-karat-gold-platin-rosa-gold-507712`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Ring aus 925er Silber mit Herz-Gravur (`ring-aus-925er-silber-mit-herz-gravur-c48ecb`): nicht mehr aktiv
 - Bettwäsche-Set aus Mink-Velours, Herbst/Winter (`bettwasche-set-aus-mink-velours-herbst-winter-604100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Make-up-Pinselset mit Tasche, 17-teilig (`make-up-pinselset-mit-tasche-17-teilig-619700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Make-up-Pinselset mit Tasche, 17-teilig (`make-up-pinselset-mit-tasche-17-teilig-619700`): hat inzwischen mehrere Varianten
 - Press-on-Nägel lila Glitzer, handgefertigt (`press-on-nagel-lila-glitzer-handgefertigt-472576`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- 3D-Holzpuzzle mit Spieluhr · 165 Teile (`3d-holzpuzzle-mit-spieluhr-165-teile-b7dc86`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 3D-Holzpuzzle mit Spieluhr · 165 Teile (`3d-holzpuzzle-mit-spieluhr-165-teile-b7dc86`): hat inzwischen mehrere Varianten
+- Nagelpflege-Set 18-teilig (`nagelpflege-set-18-teilig-363776`): hat inzwischen mehrere Varianten
+- Geflochtenes Schnellladekabel 1-3 m (`geflochtenes-schnellladekabel-1-3-m-676800`): hat inzwischen mehrere Varianten
+- Umhängetasche aus Leder · 30 x 23 x 7 cm (`umhangetasche-aus-leder-30-x-23-x-7-cm-699e3b`): hat inzwischen mehrere Varianten
 - Umhängetasche für Reisen · Polyester · unter 20 l (`umhangetasche-fur-reisen-polyester-unter-20-l-023b74`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Press-on-Nägel extra lang nude glänzend · 24 Stück (`press-on-nagel-extra-lang-nude-glanzend-24-stu-a0e466`): hat inzwischen mehrere Varianten
+- Tire-Reparatur-Set 8-Stück für Auto und Motorrad · 8 Stück (`tire-reparatur-set-8-stuck-fur-auto-und-motorr-f9bc66`): hat inzwischen mehrere Varianten
+- Nagelpflegeset · 7-teilig (`nagelpflegeset-7-teilig-fedad1`): hat inzwischen mehrere Varianten
+- Gesichtshaarentferner mit Feder (`gesichtshaarentferner-mit-feder-234112`): hat inzwischen mehrere Varianten
 - Klebe-BH-Einlagen mit Push-up-Effekt (`klebe-bh-einlagen-mit-push-up-effekt-623900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Filmscanner für 35-mm-Filme mit 2,4-Zoll-Display (`filmscanner-fur-35-mm-filme-mit-2-4-zoll-displ-1d9803`): Stecker-Teil nicht in jedem Schlüssel genau einmal
 - Liegestützbrett 3-in-1 für Brust- und Rumpftraining (`liegestutzbrett-3-in-1-fur-brust-und-rumpftrai-666700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Hitzebeständiges Silikon-Spateln-Set, 5-teilig (`hitzebestandiges-silikon-spateln-set-5-teilig-626600`): hat inzwischen mehrere Varianten
 - Flanell-Decke mit Bärenmotiv (`flanell-decke-mit-barenmotiv-632700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Faux-Fellkragen-Jacke mit 3D-Muster (`faux-fellkragen-jacke-mit-3d-muster-606600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kerzenhalter aus Glas · 6 Stück (`kerzenhalter-aus-glas-6-stuck-665100`): hat inzwischen mehrere Varianten
 - Acryl-Holz-Schreibtisch-Aufbewahrungsschrank (`acryl-holz-schreibtisch-aufbewahrungsschrank-607616`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Sommer-Polsterweste für Hunde (`sommer-polsterweste-fur-hunde-016640`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Sommer-Polsterweste für Hunde (`sommer-polsterweste-fur-hunde-016640`): hat inzwischen mehrere Varianten
+- Kleines Foto-Equipment (`kleines-foto-equipment-890afd`): nicht mehr aktiv
+- CmaaDu 4-Farben Highlighter-Lidschatten-Rouge (`cmaadu-4-farben-highlighter-lidschatten-rouge-665280`): hat inzwischen mehrere Varianten
 - Nylon-Gummi-Uhrenarmband mit Butterfly-Scharnier (`nylon-gummi-uhrenarmband-mit-butterfly-scharni-621400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Portemonnaie aus Kaltblutleder – burgundy (`portemonnaie-aus-kaltblutleder-burgundy-295652`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Steampunk Damen Long Wallet (`steampunk-damen-long-wallet-b5cbb0`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Slim Kunstleder Geldbörse mit AirTag-Fach und RFID-Schutz (`slim-leder-geldborse-mit-airtag-fach-und-rfid-157056`): nicht mehr aktiv
+- HDMI-Wireless-Screen-Adapter · 5G (`hdmi-wireless-screen-adapter-5g-c7016d`): hat inzwischen mehrere Varianten
 - Kinder-Maltafel zum Abwischen mit 12 Stiften (`kinder-maltafel-zum-abwischen-mit-12-stiften-972032`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Holzbuchstaben-Pendellampe mit LED (`holzbuchstaben-pendellampe-mit-led-791616`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Federmäppchen mit Tiermotiv, 1 Fach (`federmappchen-mit-tiermotiv-1-fach-600200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kalligraphie-Übungsheft für Kinder, 4 Hefte (`kalligraphie-ubungsheft-fur-kinder-4-hefte-799360`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Geschenkpapier Weihnachten wasserdicht · 5 Designs (`geschenkpapier-weihnachten-wasserdicht-5-desig-7d37c8`): hat inzwischen mehrere Varianten
+- Maniküre-Set, 15-teilig, schwarzer Edelstahl (`manikure-set-15-teilig-schwarzer-edelstahl-53fbfb`): hat inzwischen mehrere Varianten
 - Magnetisches Wireless-Ladegerät für Smartwatch (`magnetisches-wireless-ladegerat-fur-smartwatch-31a79c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Outdoor-Rucksack mit Camouflage-Muster · 72 cm (`outdoor-rucksack-mit-camouflage-muster-72-cm-144576`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Outdoor-Rucksack mit Camouflage-Muster · 72 cm (`outdoor-rucksack-mit-camouflage-muster-72-cm-144576`): hat inzwischen mehrere Varianten
+- Faltbarer Outdoor-Rucksack · 50 l (`faltbarer-outdoor-rucksack-50-l-4b2ee5`): hat inzwischen mehrere Varianten
 - Tarnmuster-Rucksack 20–35 l · Oxford-Gewebe (`tarnmuster-rucksack-20-35-l-oxford-gewebe-940864`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elektrischer Mini-Entsafter · USB-magnetisch · 350 ml (`elektrischer-mini-entsafter-usb-magnetisch-350-800256`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Umhängetasche Nylon wasserdicht · 31 x 16 x 5 cm (`umhangetasche-nylon-wasserdicht-31-x-16-x-5-cm-355e82`): hat inzwischen mehrere Varianten
 - Anglertasche aus Nylon, tarnfarben (`anglertasche-aus-nylon-tarnfarben-287488`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Rennauto-Bausatz mit kleinen Bausteinen (`rennauto-bausatz-mit-kleinen-bausteinen-938688`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hund Sweater aus Baumwolle für kleine Hunde (`hund-sweater-aus-baumwolle-fur-kleine-hunde-9001cf`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Katzenpullover für Britisch Kurzhaar · S–XXL (`katzenpullover-fur-britisch-kurzhaar-s-xxl-323584`): Titel nennt nur «XL» (Grösse: ['XS', 'S', 'M', 'L']) → Titel prüfen (Mensch)
 - Hunderegenmantel mit Beinabdeckung, wasserdicht (`hunderegenmantel-mit-beinabdeckung-wasserdicht-610900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Bären-Schlüsselanhänger mit Strass · 13 cm (`baren-schlusselanhanger-mit-strass-13-cm-403840`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Selbstschutz-Set mit Spray & Alarm (`selbstschutz-set-mit-spray-alarm-981120`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Selbstschutz-Set mit Spray & Alarm (`selbstschutz-set-mit-spray-alarm-981120`): hat inzwischen mehrere Varianten
 - LED-Sternenhimmel-Projektor mit Musiksteuerung (`led-sternenhimmel-projektor-mit-musiksteuerung-1a5f2a`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Futterautomat für Katzen & Hunde · 6 L (`futterautomat-fur-katzen-hunde-6-l-473664`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schlüsselanhänger aus Kunstleder, 10er-Set (`schlusselanhanger-aus-kunstleder-10er-set-617800`): Titel verspricht «10er-Set», CJ führt 52 Einzelvarianten → Titel prüfen (Mensch)
+- Katzen-Trinkbrunnen mit Umwälzung (`katzen-trinkbrunnen-mit-umwalzung-551680`): hat inzwischen mehrere Varianten
 - Schlüsselanhänger mit Perlen und Anhänger (`schlusselanhanger-mit-perlen-und-anhanger-925440`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Smartwatch mit Touchscreen, Edelstahlarmband (`smartwatch-mit-touchscreen-edelstahlarmband-386944`): hat inzwischen mehrere Varianten
+- Smartwatch OKMAT MK16 mit Fitnessfunktionen (`smartwatch-okmat-mk16-mit-fitnessfunktionen-5cdbce`): hat inzwischen mehrere Varianten
+- Smartwatch mit Bluetooth-Anruf & Nachrichten (`smartwatch-mit-bluetooth-anruf-nachrichten-925376`): hat inzwischen mehrere Varianten
+- Smartwatch mit 1,3″ Display und Schrittzähler (`smartwatch-mit-1-3-display-und-schrittzahler-872192`): hat inzwischen mehrere Varianten
 - Plüsch-Hundespielzeug mit Knisterpapier (`plusch-hundespielzeug-mit-knisterpapier-634600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Brosche Weizenähre, gold oder silber (`brosche-weizenahre-gold-oder-silber-621800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Halloween-Zaubertrank-Set mit Nebel und Licht (`halloween-zaubertrank-set-mit-nebel-und-licht-621300`): nicht mehr aktiv
 - Dekobild Katze, Aluminiumrahmen, 30–50 cm (`dekobild-katze-aluminiumrahmen-30-50-cm-613100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Wanddeko mit künstlichen Blumen (`wanddeko-mit-kunstlichen-blumen-b01395`): hat inzwischen mehrere Varianten
+- Silikon-Küchenhelfer-Set, 10-teilig, schwarz (`silikon-kuchenhelfer-set-10-teilig-schwarz-608900`): hat inzwischen mehrere Varianten
+- Quarzuhr für Herren mit Kalender und 24h-Anzeige (`quarzuhr-fur-herren-mit-kalender-und-24h-anzei-788b50`): hat inzwischen mehrere Varianten
 - Yogamatte mit TPE und Positionslinien · 183 cm (`yogamatte-mit-tpe-und-positionslinien-183-cm-0442e2`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Verstellbare Hantel mit Metallgewichten (`verstellbare-hantel-mit-metallgewichten-323328`): hat inzwischen mehrere Varianten
+- Quarzuhr mit Lederarmband, 30 m wasserdicht (`quarzuhr-mit-lederarmband-30-m-wasserdicht-458304`): hat inzwischen mehrere Varianten
 - Kissenhülle mit Stickerei · 45 x 45 cm (`kissenhulle-mit-stickerei-45-x-45-cm-407552`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Fransenarmband mit römischen Ziffern (`fransenarmband-mit-romischen-ziffern-819de7`): hat inzwischen mehrere Varianten
+- Lederarmband für Herren (`lederarmband-fur-herren-b6a00b`): hat inzwischen mehrere Varianten
+- 3D-vergoldetes Pixiu-Armband mit Kristall (`3d-vergoldetes-pixiu-armband-mit-kristall-52878e`): hat inzwischen mehrere Varianten
 - Seitliches Schwangerschaftskissen mit Blattmuster (`seitliches-schwangerschaftskissen-mit-blattmus-135232`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Charms Armband 925er Sterlingsilber (`charms-armband-925er-sterlingsilber-195520`): nicht mehr aktiv
+- Armband mit blauen Kristallperlen · 8 mm (`armband-mit-blauen-kristallperlen-8-mm-5cd76d`): hat inzwischen mehrere Varianten
 - Digitale Küchenwaage · 10 kg (`digitale-kuchenwaage-10-kg-b024a1`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Armband mit Kristall und Perle (`armband-mit-kristall-und-perle-925760`): hat inzwischen mehrere Varianten
+- Aluminium-Tabakmühle 4-teilig 50 mm (`aluminium-tabakmuhle-4-teilig-50-mm-820672`): hat inzwischen mehrere Varianten
 - Holz-Feuerzeug für Kerosin · 53 x 50 x 20 mm (`holz-feuerzeug-fur-kerosin-53-x-50-x-20-mm-642816`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Multifunktions-Klapphammer für Outdoor (`multifunktions-klapphammer-fur-outdoor-951552`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elektrische Gesichtsreinigungsbürste Silikon (`elektrische-gesichtsreinigungsburste-silikon-fec1ba`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Augenmassagegerät mit Ionen & Vibration (`augenmassagegerat-mit-ionen-vibration-91c688`): hat inzwischen mehrere Varianten
+- Auto-Aufkleber Dreiecke Matt · 200 x 60 cm (`auto-aufkleber-dreiecke-matt-200-x-60-cm-456146`): hat inzwischen mehrere Varianten
+- EMS-Augenmassagegerät mit LED-Licht und Wärmefunktion (`ems-augenmassagegerat-mit-led-licht-und-warmef-ed5fe6`): nicht mehr aktiv
+- Messengerbag im Ethno-Stil, Canvas (`messengerbag-im-ethno-stil-canvas-f384ef`): hat inzwischen mehrere Varianten
 - 4-in-1 Flüssig-Foundation 30 g (`4-in-1-flussig-foundation-30-g-621900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kurze Damenbrieftasche mit Reissverschluss (`kurze-damenbrieftasche-mit-reissverschluss-a9f034`): hat inzwischen mehrere Varianten
+- Weibliches Lederportemonnaie First Layer Rindsleder (`weibliches-lederportemonnaie-first-layer-rinds-977984`): hat inzwischen mehrere Varianten
+- Floral-Spitze Patchwork Kleid mit hoher Taille (`floral-spitze-patchwork-kleid-mit-hoher-taille-674400`): hat inzwischen mehrere Varianten
 - Mini tragbare Nachfüllflasche für Parfüm (`mini-tragbare-nachfullflasche-fur-parfum-672800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Künstlicher Weihnachtsgrün-Strauss mit Erdspiess (`kunstlicher-weihnachtsgrun-strauss-mit-erdspie-615600`): hat inzwischen mehrere Varianten
 - DIY-Set für Seidenblumen-Brosche Orchidee (`diy-set-fur-seidenblumen-brosche-orchidee-642600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Damentasche aus PU-Leder · 30 × 21 × 13 cm (`damentasche-aus-pu-leder-30-21-13-cm-611400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Edelstahlkette und -armband mit Herzverschluss (`edelstahlkette-und-armband-mit-herzverschluss-673600`): hat inzwischen mehrere Varianten
+- Damentasche aus PU-Leder · 30 × 21 × 13 cm (`damentasche-aus-pu-leder-30-21-13-cm-611400`): hat inzwischen mehrere Varianten
 - Kartenetui mit Silikonperlen-Armband und Anhänger (`kartenetui-mit-silikonperlen-armband-und-anhan-509760`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Damen-Portemonnaie aus Baumwolle und Leinen (`damen-portemonnaie-aus-baumwolle-und-leinen-800064`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Analoger Wecker mit Timer, mechanisch (`analoger-wecker-mit-timer-mechanisch-618500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Stifthalter mit Hundemotiv · 21,5 x 8,5 x 9 cm (`stifthalter-mit-hundemotiv-21-5-x-8-5-x-9-cm-8c9ad6`): hat inzwischen mehrere Varianten
 - Türmatte mit geometrischem Muster (`turmatte-mit-geometrischem-muster-227264`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Weihnachtsbaumdecke aus Vliesstoff 40 x 25 cm (`weihnachtsbaumdecke-aus-vliesstoff-40-x-25-cm-862464`): hat inzwischen mehrere Varianten
-- Christbaumkugel 6 cm, handbemalt (`christbaumkugel-6-cm-handbemalt-2fdfd7`): hat inzwischen mehrere Varianten
-- Küchenhacker aus 4116 Molybdän-Vanadium-Stahl (`kuchenhacker-aus-4116-molybdan-vanadium-stahl-694036`): hat inzwischen mehrere Varianten
+- Käsereibe aus Edelstahl (`kasereibe-aus-edelstahl-b24991`): nicht mehr aktiv
+- Faltbarer transparenter Schuhregal aus Plastik (`faltbarer-transparenter-schuhregal-aus-plastik-607700`): nicht mehr aktiv
+- Herren-Armbanduhr mit Quarzwerk, wasserdicht (`herren-armbanduhr-mit-quarzwerk-wasserdicht-997440`): hat inzwischen mehrere Varianten
+- Paar-Ring aus 925er Silber mit Zirkonia (`paar-ring-aus-925er-silber-mit-zirkonia-2e80bf`): nicht mehr aktiv
+- Paar-Ringe Dream Planet aus 925er Silber (`paar-ringe-dream-planet-aus-925er-silber-907840`): nicht mehr aktiv
 - Tree of Life Charmsarmband aus Kunststoff (`tree-of-life-charmsarmband-aus-kunststoff-2359f3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Pflanzenbindemaschine für Garten (`pflanzenbindemaschine-fur-garten-eb1d09`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Outdoor-Wasserfilter mit Ultrafiltration (`outdoor-wasserfilter-mit-ultrafiltration-31583b`): hat inzwischen mehrere Varianten
-- Hochfrequenz-Stab für Gesichtspflege · 22 cm (`hochfrequenz-stab-fur-gesichtspflege-22-cm-cfd6fb`): hat inzwischen mehrere Varianten
-- Lockenstab mit Glättfunktion · 35 W (`lockenstab-mit-glattfunktion-35-w-630800`): hat inzwischen mehrere Varianten
-- Plüsch-Weihnachtsbaumdecke · 78 cm (`plusch-weihnachtsbaumdecke-78-cm-628300`): hat inzwischen mehrere Varianten
-- Ultraschall-Gesichtsgerät mit Wärme- und Kühlfunktion (`ultraschall-gesichtsgerat-mit-warme-und-kuhlfu-cfc571`): hat inzwischen mehrere Varianten
-- Folierwerkzeug-Set für Auto-Wrapping, 21-teilig (`folierwerkzeug-set-fur-auto-wrapping-21-teilig-256128`): hat inzwischen mehrere Varianten
-- Reflektierende Auto-Türaufkleber 10-teilig gross (`reflektierende-auto-turaufkleber-10-teilig-gro-095616`): hat inzwischen mehrere Varianten
-- Aluminium-Business-Card-Holder Mini-Suitcase (`aluminium-business-card-holder-mini-suitcase-a54563`): hat inzwischen mehrere Varianten
+- Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`): hat inzwischen mehrere Varianten
 - Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Gelbes Quietschspielzeug zum Kauen für kleine Hunde (`gelbes-quietschspielzeug-zum-kauen-fur-kleine-637900`): hat inzwischen mehrere Varianten
+- Elektrischer Zaunverstärker mit Doppelanzeige (`elektrischer-zaunverstarker-mit-doppelanzeige-100736`): nicht mehr aktiv
 - Kissenbezug 50 × 50 cm grau (`kissenbezug-50-50-cm-grau-849280`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kissenbezug aus Baumwolle, Quadrat 48 × 48 cm (`kissenbezug-aus-baumwolle-quadrat-48-48-cm-984768`): nicht mehr aktiv
-- Verdunkelungsvorhang – 1-Panel (`verdunkelungsvorhang-1-panel-7e8ac6`): hat inzwischen mehrere Varianten
 - Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schulterstützkissen für schwangere Frauen (`schulterstutzkissen-fur-schwangere-frauen-487232`): hat inzwischen mehrere Varianten
-- Sportuhr mit Chronograph und wasserdichtem Edelstahlarmband (`sportuhr-mit-chronograph-und-wasserdichtem-ede-547d55`): hat inzwischen mehrere Varianten
-- Sportliche Chronographen-Uhr mit Luminanz (`sportliche-chronographen-uhr-mit-luminanz-c1708d`): hat inzwischen mehrere Varianten
-- Männliche wasserdichte Doppelkalender-Quarz-Uhr (`mannliche-wasserdichte-doppelkalender-quarz-uh-265088`): hat inzwischen mehrere Varianten
-- CURREN Herren Militärsport-Uhr 45mm (`curren-herren-militarsport-uhr-45mm-79f448`): hat inzwischen mehrere Varianten
-- Männermechanische Uhr 43 mm (`mannermechanische-uhr-43-mm-131584`): hat inzwischen mehrere Varianten
-- Sport-Armtasche mit elastischem Gurt (`sport-armtasche-mit-elastischem-gurt-140480`): hat inzwischen mehrere Varianten
-- LED Mondkugel-Lampe, 4-Farben, IP42 (`led-mondkugel-lampe-4-farben-ip42-9695f3`): hat inzwischen mehrere Varianten
-- Massivholz-Eckregal 40 × 20 × 20 cm (`massivholz-eckregal-40-20-20-cm-638900`): hat inzwischen mehrere Varianten
-- Plüsch-Kauspielzeug mit Quietscher und Tennisbällen (`plusch-kauspielzeug-mit-quietscher-und-tennisb-605900`): hat inzwischen mehrere Varianten
-- Twist Warm Mütze-Schal-Handschuh-Set aus Baumwolle (`twist-warm-mutze-schal-handschuh-set-aus-baumw-783296`): hat inzwischen mehrere Varianten
 - 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Make-up-Pinsel-Set mit 12 Stücken · 12 Stück (`make-up-pinsel-set-mit-12-stucken-12-stuck-309056`): hat inzwischen mehrere Varianten
 - Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Winter-Haustierbett mit langem Fell (`winter-haustierbett-mit-langem-fell-604200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Gehwagen mit Sitz und Handbremse (`gehwagen-mit-sitz-und-handbremse-678800`): nicht mehr aktiv
-- 6WD RC Kletter-Truck 28 cm – Hochgeschwindigkeits Monster (`6wd-rc-kletter-truck-28-cm-hochgeschwindigkeit-663000`): hat inzwischen mehrere Varianten
-- Mini Schultertasche mit Dinosaurier-Design (`mini-schultertasche-mit-dinosaurier-design-77de1c`): hat inzwischen mehrere Varianten
-- Weibliches Lederportemonnaie mit grosser Kapazität (`weibliches-lederportemonnaie-mit-grosser-kapaz-685248`): hat inzwischen mehrere Varianten
-- Rhomboidiger Mini-Make-up-Beutel (`rhomboidiger-mini-make-up-beutel-914624`): hat inzwischen mehrere Varianten
-- Vintage Leder Umhängetasche (`vintage-leder-umhangetasche-2a50b0`): hat inzwischen mehrere Varianten
-- Damen Geldbörse aus PU-Leder (`damen-geldborse-aus-pu-leder-afeabc`): hat inzwischen mehrere Varianten
-- Abendtasche mit Streifen, Doppelgriff, Hart, Rot (`abendtasche-mit-streifen-doppelgriff-hart-rot-f6f2cb`): hat inzwischen mehrere Varianten
-- Weihnachtsstrickpullover für H, rot-grün, XS–XXL (`weihnachtsstrickpullover-fur-h-rot-grun-xs-xxl-435520`): hat inzwischen mehrere Varianten
 - Cardigan mit Reissverschluss – Street-Fashion-Look (`cardigan-mit-reissverschluss-street-fashion-lo-617601`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`): hat inzwischen mehrere Varianten
-- Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`): hat inzwischen mehrere Varianten
 - Schal aus künstlicher Kaschmir – 70×200 cm (`schal-aus-kunstlicher-kaschmir-70-200-cm-602100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`): hat inzwischen mehrere Varianten
 - Hundekühlweste für Sommer (`hundekuhlweste-fur-sommer-559872`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`): hat inzwischen mehrere Varianten
 - Holz-Uhr mit Quarzwerk – 40,5 mm Zifferblatt (`holz-uhr-mit-quarzwerk-40-5-mm-zifferblatt-687808`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Flüssige Foundation – Porzellan bis Mocha (`flussige-foundation-porzellan-bis-mocha-4dd6fb`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Multifunktionale elektronische Uhr mit Feuerzeug (`multifunktionale-elektronische-uhr-mit-feuerze-427136`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Vertikaler Uhrenbeweger aus Holz (`vertikaler-uhrenbeweger-aus-holz-617600`): nicht mehr aktiv
 - Portabler Baby-Organizer mit mehreren Fächern (`portabler-baby-organizer-mit-mehreren-fachern-627000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Suede-Leder Schlüsselhülle für Porsche (`suede-leder-schlusselhulle-fur-porsche-612300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Schutzhülle iPad Pro 10.5/10.9 mit Stiftfach (`schutzhulle-ipad-pro-10-5-10-9-mit-stiftfach-7a84ad`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Gaming-Maus mit Metallgehäuse, 1600 DPI (`gaming-maus-mit-metallgehause-1600-dpi-918080`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Faltbarer Taschenrechner mit Schreibfeld (`faltbarer-taschenrechner-mit-schreibfeld-187264`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Panzerglas Schutzfolie für iPhone · 4er-Pack (`temperglast-schutzfolie-562240`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sporttasche für Fitness und Basketball (`sporttasche-fur-fitness-und-basketball-13907b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Rucksack 35 + 5 L, reissfestes Nylon (`rucksack-35-5-l-reissfestes-nylon-978432`): hat inzwischen mehrere Varianten
 - Weihnachtspullover mit Knochenstreifen für Hunde (`weihnachtspullover-mit-knochenstreifen-fur-hun-325760`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - LED-Neon-Wandlicht mit USB-Anschluss (`led-neon-wandlicht-mit-usb-anschluss-cec70f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Bauklötze – Blumen-Set mit Schmutzschutz (`bauklotze-blumen-set-mit-schmutzschutz-513408`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -394,9 +433,51 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Erhöhtes, wasserabweisendes Hundebett M (`erhohtes-wasserabweisendes-hundebett-m-635900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Joystick-Aufsatz für PS5-Controller (`joystick-aufsatz-fur-ps5-controller-624300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sonnenuntergangs-Projektion Lampenlicht für Kinderzimmer (`sonnenuntergangs-projektion-lampenlicht-fur-ki-138752`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): nicht mehr aktiv
+- Personalisierte Buchstabenlampe aus Holz (`personalisierte-buchstabenlampe-aus-holz-097984`): hat inzwischen mehrere Varianten
 - Kleine Kristallkugel Nachtlampe 6 cm (`kleine-kristallkugel-nachtlampe-6-cm-623100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nordische Tischlampe mit Dimmfunktion und Bluetooth-Lautsprecher (`nordische-tischlampe-mit-dimmfunktion-und-blue-657216`): hat inzwischen mehrere Varianten
+- Silikon-Häschen-Nachtlicht mit Farbwechsel (`silikon-haschen-nachtlicht-mit-farbwechsel-779136`): hat inzwischen mehrere Varianten
+- Induktionsnachtlicht LED, Plexiglas, Druckknopf (`induktionsnachtlicht-led-plexiglas-druckknopf-edbd08`): hat inzwischen mehrere Varianten
+- Häsli-Nachtlicht mit LED-Beleuchtung (`hasli-nachtlicht-mit-led-beleuchtung-2c6a5d`): hat inzwischen mehrere Varianten
+- Umhängetasche (`umhangetasche-3d5230`): hat inzwischen mehrere Varianten
+- Mondförmige Nachttischlampe mit warmem Licht (`mondformige-nachttischlampe-mit-warmem-licht-953984`): hat inzwischen mehrere Varianten
+- Anti-Diebstahl-Rucksack mit USB-Aufladung (`anti-diebstahl-rucksack-mit-usb-aufladung-a6dc12`): nicht mehr aktiv
+- Nachtlicht mit Bewegungssensor und Magnetmontage (`nachtlicht-mit-bewegungssensor-und-magnetmonta-409600`): hat inzwischen mehrere Varianten
+- Kabelloser 10W Ladeblock mit Tischlampe (`kabelloser-10w-ladeblock-mit-tischlampe-27d109`): hat inzwischen mehrere Varianten
+- Flugzeug-Nachtlicht mit Touch (`flugzeug-nachtlicht-mit-touch-2dd6c2`): hat inzwischen mehrere Varianten
+- Unterspülen-Organizer aus Eisen – Ausziehbarer Aufbewahrungskorb (`unterspulen-organizer-aus-eisen-ausziehbarer-a-612400`): hat inzwischen mehrere Varianten
+- Mond-Nachtlicht mit LED und Metallschirm (`mond-nachtlicht-mit-led-und-metallschirm-26ac5c`): hat inzwischen mehrere Varianten
+- Nachttisch-Nachtlicht, Silikon, 0,45 W (`nachttisch-nachtlicht-silikon-0-45-w-ec76ad`): hat inzwischen mehrere Varianten
+- Modernes Nachtlicht mit Knopf- und Fernbedienung (`modernes-nachtlicht-mit-knopf-und-fernbedienun-504448`): hat inzwischen mehrere Varianten
+- Nachtlicht mit Bluetooth-Lautsprecher und 10 W Wireless-Ladestation (`nachtlicht-mit-bluetooth-lautsprecher-und-10-w-229120`): hat inzwischen mehrere Varianten
+- LED Spinnenweben-Licht für Halloween (`led-spinnenweben-licht-fur-halloween-900480`): nicht mehr aktiv
+- Schwangerschaftskissen mit Lendenstütze (`schwangerschaftskissen-mit-lendenstutze-626700`): hat inzwischen mehrere Varianten
+- 3D-Illusions-LED-Lampe Knot 2 (`3d-illusions-led-lampe-knot-2-bb91f1`): hat inzwischen mehrere Varianten
+- Luftdichter Aufbewahrungsbehälter 1-2 L, Kunststoff (`luftdichter-aufbewahrungsbehalter-1-2-l-kunsts-623400`): hat inzwischen mehrere Varianten
+- Holz-Kommoden-Kosmetikschrank mit zwei Schubladen (`holz-kommoden-kosmetikschrank-mit-zwei-schubla-603800`): hat inzwischen mehrere Varianten
+- Atmosphärische Nachtlampe mit USB-Stromversorgung (`atmospharische-nachtlampe-mit-usb-stromversorg-112128`): hat inzwischen mehrere Varianten
+- Himmelspunkte Nachtlicht für Kinder (`himmelspunkte-nachtlicht-fur-kinder-a5558e`): hat inzwischen mehrere Varianten
 - 3D-Rotierendes Nachtlicht in Herzform (`3d-rotierendes-nachtlicht-in-herzform-921472`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- LED-Wasserkandelausleuchtung mit Glitzerwechsel (`led-wasserkandelausleuchtung-mit-glitzerwechse-788032`): hat inzwischen mehrere Varianten
+- 5-in-1 Gemüseschneider aus Edelstahl (`5-in-1-gemuseschneider-aus-edelstahl-72230f`): hat inzwischen mehrere Varianten
+- Kissen 45×45 cm, weiss (`kissen-45-45-cm-weiss-205632`): hat inzwischen mehrere Varianten
+- Kissenbezug 45 × 45 cm (`kissenbezug-45-45-cm-b83062`): nicht mehr aktiv
+- Gel-Kissen mit Memory-Schaum und Gel 50 × 30 × 10 cm (`gel-kissen-mit-memory-schaum-und-gel-50-30-10-aa6879`): hat inzwischen mehrere Varianten
 - Rückenstützkissen für Bett und Sofa (`ruckenstutzkissen-fur-bett-und-sofa-810624`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Memory Kissen mit Wellenform (`memory-kissen-mit-wellenform-4066a6`): hat inzwischen mehrere Varianten
+- Mond-Nachtlicht mit LED und Fernbedienung (`mond-nachtlicht-mit-led-und-fernbedienung-7dee75`): hat inzwischen mehrere Varianten
+- Minimalistisches quadratisches Wohnkissen (`minimalistisches-quadratisches-wohnkissen-619776`): hat inzwischen mehrere Varianten
+- Rattan-Fünf-Sterne-LED-Licht (`rattan-funf-sterne-led-licht-599b76`): hat inzwischen mehrere Varianten
+- Faltbare Aufbewahrungssitzbank für Sofa und Schuhe (`faltbare-aufbewahrungssitzbank-fur-sofa-und-sc-624300`): hat inzwischen mehrere Varianten
+- Feuerwerk-Glühbirnen (`feuerwerk-gluhbirnen-a7bdfc`): hat inzwischen mehrere Varianten
+- Holz-Handlampe für den Nachttisch (`holz-handlampe-fur-den-nachttisch-519232`): hat inzwischen mehrere Varianten
+- Schultertasche Anti-Diebstahl wasserdicht mit USB (`schultertasche-anti-diebstahl-wasserdicht-mit-6afed3`): hat inzwischen mehrere Varianten
+- Wandaufbewahrungsbox für Gewürze – japanischer Stil (`wandaufbewahrungsbox-fur-gewurze-japanischer-s-622800`): hat inzwischen mehrere Varianten
+- Neon-Nachtlicht mit Touch-Steuerung (`neon-nachtlicht-mit-touch-steuerung-278912`): hat inzwischen mehrere Varianten
+- Wandlampe aus Harz mit LED-Sockel (`wandlampe-aus-harz-mit-led-sockel-34ffc2`): hat inzwischen mehrere Varianten
+- Umhängetasche aus Canvas klein 20×7×23 cm (`umhangetasche-aus-canvas-klein-20-7-23-cm-433fa8`): hat inzwischen mehrere Varianten
+- Nachttischlampe modern 30×12×7 cm (`nachttischlampe-modern-30-12-7-cm-22c355`): hat inzwischen mehrere Varianten
 - EMS-RF-Gesichtspflegegerät (`ems-rf-gesichtspflegegerat-3060a7`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Geister-Silikon Nachttischlampe mit Touch-Bedienung (`geister-silikon-nachttischlampe-mit-touch-bedi-603800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - LED Modellierlicht Stern Mond Apfel Weihnachtsdeko (`led-modellierlicht-stern-mond-apfel-weihnachts-281216`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -420,7 +501,7 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Alcantara-Schlüsselhülle BMW Blade 3D (`alcantara-schlusselhulle-bmw-blade-3d-619200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Mini-Malbuch mit 48.000 Farboptionen (`mini-malbuch-mit-48-000-farboptionen-615900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Floral Lederkartenbeutel (`floral-lederkartenbeutel-616000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kinder-Rucksack mit Cartoon-Design, grosse Kapazität (`kinder-rucksack-mit-cartoon-design-grosse-kapa-612700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kinder-Rucksack mit Cartoon-Design, grosse Kapazität (`kinder-rucksack-mit-cartoon-design-grosse-kapa-612700`): hat inzwischen mehrere Varianten
 - Auto Luftpumpe mit Notstarter 100W (`auto-luftpumpe-mit-notstarter-100w-606100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Auto-Luftpumpe mit Stromversorgung (`auto-luftpumpe-mit-stromversorgung-605600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Neon-Licht mit Hundemotiv – 40x32 cm (`neon-licht-mit-hundemotiv-40x32-cm-618000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -432,9 +513,9 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Taillengürtel Shapewear mit Reissverschluss (`taillengurtel-shapewear-mit-reissverschluss-604300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Wollschal Dreieck – Winter (`wollschal-dreieck-winter-611000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weisser Woll- und Kaschmir-Schal mit Pompons (`weisser-woll-und-kaschmir-schal-mit-pompons-600800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- 3D Holzpuzzle Blumen-Modellbausatz (`3d-holzpuzzle-blumen-modellbausatz-638500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Umhängetasche für Laptop (`umhangetasche-fur-laptop-620200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Aufbewahrungskorb aus Baumwollseil mit Löwenmuster (`aufbewahrungskorb-aus-baumwollseil-mit-lowenmu-620100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Personalisierte bestickte Geschenktasche 50×70 cm (`personalisierte-bestickte-geschenktasche-50-70-614600`): nicht mehr aktiv
 - Musikalische Taschenuhr – individuell (`musikalische-taschenuhr-individuell-609100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - 3D-Kugel-Puzzle Weihnachtsanhänger – 60 Teile (`3d-kugel-puzzle-weihnachtsanhanger-60-teile-604800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Smart Lamp mit RGB- und Warmlicht (`smart-lamp-mit-rgb-und-warmlicht-614600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -529,7 +610,7 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Fiona Fang: Selbstklebende Nagel-Patches · Press-on-Nägel (`fiona-fang-selbstklebende-nagel-patches-475072`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Auslaufsicheres Hundehalsband – 8 Grössen (`auslaufsicheres-hundehalsband-8-grossen-112640`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Lustiges Hunde-Kopfkissen (`lustiges-hunde-kopfkissen-074432`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kabelloser Mini Food Processor (`kabelloser-mini-food-processor-a67010`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kabelloser Mini Food Processor (`kabelloser-mini-food-processor-a67010`): hat inzwischen mehrere Varianten
 - Feuchtigkeitsspendende Body Lotion (`feuchtigkeitsspendende-body-lotion-622300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Tutu Samt-Bettwäsche, 4-teilig (`tutu-samt-bettwasche-4-teilig-878528`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Nacken- und Schultermassagekissen (`nacken-und-schultermassagekissen-176640`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -537,11 +618,11 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Titanstahl-Adlerring mit Edelstein (`titanstahl-adlerring-mit-edelstein-639800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Rundes Rattan-Hängesesselkissen (`rundes-rattan-hangesesselkissen-606800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - GPS-Halsband für Katzen mit Cartoon-Muster (`gps-halsband-fur-katzen-mit-cartoon-muster-619500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Lidschatten-Palette "Blue Petals" (`lidschatten-palette-blue-petals-483264`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Lidschatten-Palette "Blue Petals" (`lidschatten-palette-blue-petals-483264`): hat inzwischen mehrere Varianten
 - Kartenhalter aus Carbonfaser (`kartenhalter-aus-carbonfaser-600100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Trendige Velo-Schultertasche für Sport & Freizeit (`trendige-velo-schultertasche-fur-sport-freizei-959488`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Portabler HD-Heimprojektor (`portabler-hd-heimprojektor-203584`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Eau de Parfum «Rosenduft» (`the-odour-of-roses-eau-de-parfum-630848`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Eau de Parfum «Rosenduft» (`the-odour-of-roses-eau-de-parfum-630848`): nicht mehr aktiv
 - Wasserdichter Bürostuhlbezug (`wasserdichter-burostuhlbezug-8364e3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Armband Drache Pi Xiu Leopard-Muster (`armband-drache-pi-xiu-leopard-muster-615200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Velours-Decken für Baby (`velours-decken-fur-baby-602700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -567,9 +648,9 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - French Manicure zum Aufkleben · Press-on-Nägel (`french-manicure-zum-aufkleben-174400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Neigbare Baby-Schlafunterlage mit Tiermotiven (`neigbare-baby-schlafunterlage-mit-tiermotiven-615100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Baby-Kopfkissen mit Hirsekissen (`baby-kopfkissen-mit-hirsekissen-635000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Magnetische Wireless Powerbank (`magnetische-wireless-powerbank-601800`): nicht mehr aktiv
 - Lenkradbezug aus Leder (`lenkradbezug-aus-leder-602800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Augenbrauen- & Wimpernstempel für natürlichen Look (`augenbrauen-wimpernstempel-fur-naturlichen-loo-639300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Duftkerze im Aluminiumgehäuse (`duftkerze-im-aluminiumgehause-601100`): nicht mehr aktiv
 - Kissenbezug im französischen Stil mit Rüschen (`kissenbezug-im-franzosischen-stil-mit-ruschen-637600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Haarpflege-Spray (`haarpflege-spray-607400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Windspiel Kolibri für Garten & Balkon (`windspiel-kolibri-fur-garten-balkon-630300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -584,7 +665,7 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Reflektierendes Brustgeschirr (`reflektierendes-brustgeschirr-637300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Falsche Wimpern mit Schwalbenschwanz-Enden (`falsche-wimpern-mit-schwalbenschwanz-enden-609600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Ausziehbares Staufach für Mittelkonsole (`ausziehbares-staufach-fur-mittelkonsole-634700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Dekokissen mit Pflanzenmuster (`dekokissen-mit-pflanzenmuster-648960`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Dekokissen mit Pflanzenmuster (`dekokissen-mit-pflanzenmuster-648960`): hat inzwischen mehrere Varianten
 - Baukasten für Kinder: Kleine Partikel (`baukasten-fur-kinder-kleine-partikel-619500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Halsband- und Leinen-Set aus geflochtener Baumwolle (`halsband-und-leinen-set-aus-geflochtener-baumw-847808`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Camouflage-Tasche (`camouflage-tasche-130432`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -598,9 +679,10 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Samtkissen mit geometrischem Loop-Muster (`samtkissen-mit-geometrischem-loop-muster-356672`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Armband mit Zirkonia-Edelsteinen (`armband-mit-zirkonia-edelsteinen-610800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Handgemachte Cat's Eye Shell Nägel (`handgemachte-cat-s-eye-shell-nagel-628000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Hundehalsband mit Gravur und Zugfunktion (`hundehalsband-mit-gravur-und-zugfunktion-063168`): nicht mehr aktiv
 - Plüsch-Sitzkissen für den Winter (`plusch-sitzkissen-fur-den-winter-731008`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kreativer Stabfeuerzeug mit Spray-Funktion (`kreativer-stabfeuerzeug-mit-spray-funktion-581632`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kreativer Stabfeuerzeug mit Spray-Funktion (`kreativer-stabfeuerzeug-mit-spray-funktion-581632`): nicht mehr aktiv
 - Strawberry-Milch-Nagel-Tipps (`strawberry-milch-nagel-tipps-611100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Festlicher Tischläufer im New Chinese-Stil (`festlicher-tischlaufer-im-new-chinese-stil-619200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Cute Kissenkissen (`cute-kissenkissen-606400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -610,238 +692,677 @@ umgebaut: 0 · MANUELL: 841 · Fehler: 0
 - Stretch Sofa-Decke (`stretch-sofa-decke-607000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sofa-Überzug einfarbig (`sofa-uberzug-einfarbig-608000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Chinesisches Sofa-Kissen (`chinesisches-sofa-kissen-609400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kabelloses Ladegerät fürs Smartphone (`kabelloses-ladegerat-furs-smartphone-4925ac`): hat inzwischen mehrere Varianten
-- Automatische Herrenuhr mit Lederarmband (`automatische-herrenuhr-mit-lederarmband-894208`): hat inzwischen mehrere Varianten
-- 8er-Set Make-up Pinsel mit Strass-Besatz (`8er-set-make-up-pinsel-mit-strass-besatz-614336`): hat inzwischen mehrere Varianten
-- Augenbrauen- und Eyelinerstift, automatisch (`augenbrauen-und-eyelinerstift-automatisch-013120`): hat inzwischen mehrere Varianten
-- Fashion Sports Silikon-Armbanduhr (`fashion-sports-silikon-armbanduhr-641088`): hat inzwischen mehrere Varianten
-- Herren Quarzuhr mit Mondphase und Leuchtzeigern (`herren-quarzuhr-mit-mondphase-und-leuchtzeiger-763840`): hat inzwischen mehrere Varianten
-- Coole magnetische Herrenuhr (`coole-magnetische-herrenuhr-854784`): hat inzwischen mehrere Varianten
-- Hip-Hop Quarzuhr mit Strass-Besatz für Herren (`hip-hop-quarzuhr-mit-strass-besatz-fur-herren-340416`): hat inzwischen mehrere Varianten
-- Digitale Quarzuhr aus Edelstahl (`digitale-quarzuhr-aus-edelstahl-782016`): hat inzwischen mehrere Varianten
-- Ovale Bilderrahmen aus Kunstharz (`ovale-bilderrahmen-aus-kunstharz-d31917`): hat inzwischen mehrere Varianten
-- Layered Beaded Multi-Wrap Armband (`layered-beaded-multi-wrap-armband-635000`): hat inzwischen mehrere Varianten
-- Faltbarer Outdoor-Abfalleimer mit Deckel (`faltbarer-outdoor-abfalleimer-mit-deckel-612000`): hat inzwischen mehrere Varianten
-- Kapsel-Füllbrett mit 400 Löchern (`kapsel-fullbrett-mit-400-lochern-627100`): hat inzwischen mehrere Varianten
-- Kinder-Sicherheitsschere mit Tiermotiv (`kinder-sicherheitsschere-mit-tiermotiv-601900`): hat inzwischen mehrere Varianten
-- Mini Drohne mit Fernsteuerung (`mini-drohne-mit-fernsteuerung-961cd1`): hat inzwischen mehrere Varianten
-- Japanische Porzellan-Schale für Nudeln & Reis (`japanische-porzellan-schale-fur-nudeln-reis-418688`): hat inzwischen mehrere Varianten
-- Ferngesteuerte Mini-Drohne mit LED-Licht (`ferngesteuerte-mini-drohne-mit-led-licht-c29170`): hat inzwischen mehrere Varianten
-- Möbel-Staubschutzhülle (`mobel-staubschutzhulle-d3332e`): hat inzwischen mehrere Varianten
-- Halsband mit Blumen-Fliege für Katzen (`halsband-mit-blumen-fliege-fur-katzen-655744`): hat inzwischen mehrere Varianten
-- Hübsche Katzen-Fliege mit Glöckchen (`hubsche-katzen-fliege-mit-glockchen-171136`): hat inzwischen mehrere Varianten
-- Plaid Polarfleece-Sofabezug (`plaid-polarfleece-sofabezug-4d015c`): hat inzwischen mehrere Varianten
-- Halsventilator mit Heiz- und Kühlfunktion (`halsventilator-mit-heiz-und-kuhlfunktion-632600`): hat inzwischen mehrere Varianten
-- Quadratische Herrenuhr mit Silikonarmband (`quadratische-herrenuhr-mit-silikonarmband-679296`): hat inzwischen mehrere Varianten
-- Sportliche Quarzuhr für Herren (`sportliche-quarzuhr-fur-herren-132864`): hat inzwischen mehrere Varianten
-- Herrenuhr mit bunten Kristallen (`herrenuhr-mit-bunten-kristallen-902016`): hat inzwischen mehrere Varianten
-- Gestreifter Ring im Instagram-Stil (`gestreifter-ring-im-instagram-stil-602700`): hat inzwischen mehrere Varianten
-- Vergoldeter Ring im Minimal-Design (`vergoldeter-ring-im-minimal-design-632800`): hat inzwischen mehrere Varianten
-- Reise Kompressionsbeutel 6er-Set (`reise-kompressionsbeutel-6er-set-627200`): hat inzwischen mehrere Varianten
-- Wasserdichtes Reise-Kompressionsbeutel-Set (`wasserdichtes-reise-kompressionsbeutel-set-601400`): hat inzwischen mehrere Varianten
-- Multifunktionales 12-teiliges Augenpinsel-Set (`multifunktionales-12-teiliges-augenpinsel-set-279680`): hat inzwischen mehrere Varianten
-- Faltbarer Oxford Stoff Wäschekorb (`faltbarer-oxford-stoff-waschekorb-631400`): hat inzwischen mehrere Varianten
-- 11-teiliges Make-up Pinselset mit Bambusgriff (`11-teiliges-make-up-pinselset-mit-bambusgriff-503040`): hat inzwischen mehrere Varianten
-- Niedliche 2D-Stil Umhängetasche für Kleinkinder (`niedliche-2d-stil-umhangetasche-fur-kleinkinde-619000`): hat inzwischen mehrere Varianten
-- Hexagon Wandregal-Set aus Schmiedeeisen (`hexagon-wandregal-set-aus-schmiedeeisen-628200`): hat inzwischen mehrere Varianten
-- Aufklebe-Nägel in Nude mit Cat-Eye-Effekt (`hand-worn-nail-nude-ice-through-cat-s-eye-610100`): hat inzwischen mehrere Varianten
-- Halsband mit Farbball-Anhänger für Haustiere (`halsband-mit-farbball-anhanger-fur-haustiere-814272`): hat inzwischen mehrere Varianten
-- Wasserdichte Motorrad-Tanktasche (`wasserdichte-motorrad-tanktasche-019136`): hat inzwischen mehrere Varianten
-- Katzen-Königsumhang mit Spitzenkragen (`katzen-konigsumhang-mit-spitzenkragen-294208`): hat inzwischen mehrere Varianten
-- Halsband und Leine Set Matcha Grün Samt (`halsband-und-leine-set-matcha-grun-samt-486848`): hat inzwischen mehrere Varianten
-- Halsband aus Baumwolle mit Metallschnalle (`halsband-aus-baumwolle-mit-metallschnalle-168576`): hat inzwischen mehrere Varianten
-- Business-Rucksack für Studenten (20-35L) (`business-rucksack-fur-studenten-20-35l-544384`): hat inzwischen mehrere Varianten
-- Auftau- und Frischhalteplatte (`auftau-und-frischhalteplatte-783872`): hat inzwischen mehrere Varianten
-- Nordisches Mandala Wandtuch (`nordisches-mandala-wandtuch-39bf1e`): hat inzwischen mehrere Varianten
-- Tongqu Kung Fu Teeset mit Purpursand-Ornament (`tongqu-kung-fu-teeset-mit-purpursand-ornament-594240`): hat inzwischen mehrere Varianten
-- Futter- und Wassernapf für Katzen, Glas (`futter-und-wassernapf-fur-katzen-glas-480896`): hat inzwischen mehrere Varianten
-- Schnelle Auftauplatte mit Silikonring (`schnelle-auftauplatte-mit-silikonring-000192`): hat inzwischen mehrere Varianten
-- Gestreifter Kissenbezug Schwarz-Weiss (`gestreifter-kissenbezug-schwarz-weiss-727360`): hat inzwischen mehrere Varianten
-- Chubby Flower Keramikteller (`chubby-flower-keramikteller-899712`): hat inzwischen mehrere Varianten
-- Quarz-Uhr aus Edelstahllegierung (`quarz-uhr-aus-edelstahllegierung-040320`): hat inzwischen mehrere Varianten
-- Damen-Armbanduhr mit Strass-Akzenten (`damen-armbanduhr-mit-strass-akzenten-097408`): hat inzwischen mehrere Varianten
-- Retro-Armbanduhr für Damen (`retro-armbanduhr-fur-damen-092608`): hat inzwischen mehrere Varianten
-- Hohle wasserdichte Quarzuhr für Herren (`hohle-wasserdichte-quarzuhr-fur-herren-048256`): hat inzwischen mehrere Varianten
-- Auto-Nothammer für Fenster (`auto-nothammer-fur-fenster-627300`): hat inzwischen mehrere Varianten
-- Backform-Set aus Silikon (`backform-set-aus-silikon-377856`): hat inzwischen mehrere Varianten
-- Pestizid-Entferner für Obst und Gemüse (`pestizid-entferner-fur-obst-und-gemuse-068992`): hat inzwischen mehrere Varianten
-- Runde Korean BBQ Platte aus Maifan-Stein (`runde-korean-bbq-platte-aus-maifan-stein-230720`): hat inzwischen mehrere Varianten
-- Universal Ölfiltertopf für Induktionsherde (`universal-olfiltertopf-fur-induktionsherde-235456`): hat inzwischen mehrere Varianten
-- Keramik-Teller mit Holzgriff (`keramik-teller-mit-holzgriff-120704`): hat inzwischen mehrere Varianten
-- LED Display Rucksack «Dynamic Duffel Bag» (`led-display-rucksack-dynamic-duffel-bag-857792`): hat inzwischen mehrere Varianten
-- Essstäbchen-Set aus Legierung, hitzebeständig · 10-teilig (`essstabchen-set-aus-legierung-hitzebestandig-263168`): hat inzwischen mehrere Varianten
-- Portables, schnelles, kabelloses Ladegerät (`portables-schnelles-kabelloses-ladegerat-4012be`): hat inzwischen mehrere Varianten
-- Kinder-Kopfkissen aus Naturlatex und Baumwolle (`kinder-kopfkissen-aus-naturlatex-und-baumwolle-9e92a9`): hat inzwischen mehrere Varianten
-- Hub USB-C Kartenleser (`hub-usb-c-kartenleser-7bbb27`): hat inzwischen mehrere Varianten
-- Stoff-Tatami-Futon – verschiedene Grössen (`stoff-tatami-futon-verschiedene-grossen-f62bca`): hat inzwischen mehrere Varianten
-- Rosenquarz- und Jade-Roller mit 3D-Metall (`rosenquarz-und-jade-roller-mit-3d-metall-609500`): hat inzwischen mehrere Varianten
-- Wasserdichte Velo-Hardcase-Tasche (`wasserdichte-velo-hardcase-tasche-636500`): hat inzwischen mehrere Varianten
-- Rhinestone-Uhrenarmband für Apple Watch (`rhinestone-uhrenarmband-fur-apple-watch-091904`): hat inzwischen mehrere Varianten
-- Herren Quarzuhr mit Kalenderfunktion (`herren-quarzuhr-mit-kalenderfunktion-709504`): hat inzwischen mehrere Varianten
-- 2-in-1 Wimpern- & Augenbrauen-Set (`2-in-1-wimpern-augenbrauen-set-627300`): hat inzwischen mehrere Varianten
-- Wasserdichte Herren-Quarzuhr aus Edelstahl (`wasserdichte-herren-quarzuhr-aus-edelstahl-765696`): hat inzwischen mehrere Varianten
-- Quadratische Damenuhr mit 18K Vergoldung (`quadratische-damenuhr-mit-18k-vergoldung-225856`): hat inzwischen mehrere Varianten
-- Outdoor-Reisetasche für Jungs mit viel Stauraum (`outdoor-reisetasche-fur-jungs-mit-viel-staurau-097152`): hat inzwischen mehrere Varianten
-- Geflochtenes Lederarmband aus Mikrofaser (`geflochtenes-lederarmband-aus-mikrofaser-612900`): hat inzwischen mehrere Varianten
-- Herrenarmband aus Edelstahl, doppelt geflochten (`herrenarmband-aus-edelstahl-doppelt-geflochten-603900`): hat inzwischen mehrere Varianten
-- Personalisiertes Armband mit 12 Geburtsblumen (`personalisiertes-armband-mit-12-geburtsblumen-620900`): nicht mehr aktiv
-- Quadratischer Bodenablauf aus Edelstahl (`quadratischer-bodenablauf-aus-edelstahl-626600`): hat inzwischen mehrere Varianten
-- Hundehalsband im Brit-Stil mit Karomuster (`hundehalsband-im-brit-stil-mit-karomuster-705984`): hat inzwischen mehrere Varianten
-- Quadrocopter mit HD-Kamera für Kinder (`quadrocopter-mit-hd-kamera-fur-kinder-743488`): hat inzwischen mehrere Varianten
-- LED-Halsband für Haustiere, wasserdicht (`led-halsband-fur-haustiere-wasserdicht-879616`): hat inzwischen mehrere Varianten
-- Airtag Schutzhülle für Haustierhalsband (`airtag-schutzhulle-fur-haustierhalsband-302144`): hat inzwischen mehrere Varianten
-- Halsband und Leine für Haustiere – gestreift (`halsband-und-leine-fur-haustiere-gestreift-062208`): hat inzwischen mehrere Varianten
-- Katzenhalsband mit Fliege (`katzenhalsband-mit-fliege-745152`): hat inzwischen mehrere Varianten
-- Niedliches Bären-Geschirrset aus Keramik (`niedliches-baren-geschirrset-aus-keramik-393152`): hat inzwischen mehrere Varianten
-- 3-stöckiges Gewürzregal aus Metall (`3-stockiges-gewurzregal-aus-metall-761472`): nicht mehr aktiv
-- Wasserdichter Reise-Rucksack für Herren (`wasserdichter-reise-rucksack-fur-herren-422272`): hat inzwischen mehrere Varianten
-- Beissfester Spielball zur Zahnreinigung (`beissfester-spielball-zur-zahnreinigung-601408`): hat inzwischen mehrere Varianten
-- Grosse, robuste Reisetasche aus Oxford-Stoff (`grosse-robuste-reisetasche-aus-oxford-stoff-882624`): hat inzwischen mehrere Varianten
-- Business Rucksack Herren – wasserdicht, gross (`business-rucksack-herren-wasserdicht-gross-073600`): hat inzwischen mehrere Varianten
-- Eleganter PU-Rucksack für Damen (`eleganter-pu-rucksack-fur-damen-324544`): hat inzwischen mehrere Varianten
-- Keramik Wasserset „Simple Living Room“ (`keramik-wasserset-simple-living-room-495552`): nicht mehr aktiv
-- Keramik-Schale "Planet" (`keramik-schale-planet-128704`): hat inzwischen mehrere Varianten
-- LED Wasserhahn mit 360° Rotation und Temperaturkontrolle (`led-wasserhahn-mit-360-rotation-und-temperatur-160896`): hat inzwischen mehrere Varianten
-- Malen nach Zahlen – Kirschblüten-Allee (`diy-digital-olgemalde-nach-zahlen-465024`): hat inzwischen mehrere Varianten
-- Wäschekorb und Aufbewahrungsregal, 2-stufig (`waschekorb-und-aufbewahrungsregal-2-stufig-621700`): hat inzwischen mehrere Varianten
-- Baby Krabbelmatte „Blatt“ (`baby-krabbelmatte-blatt-5164d0`): hat inzwischen mehrere Varianten
-- Retro Kissenbezug aus Baumwolle (`retro-kissenbezug-aus-baumwolle-ce9c9d`): hat inzwischen mehrere Varianten
-- Squat Fuss-Pad für Kniebeugen (`squat-fuss-pad-fur-kniebeugen-617000`): hat inzwischen mehrere Varianten
-- Faltbare, feuerfeste Aufbewahrungsbox (`faltbare-feuerfeste-aufbewahrungsbox-613500`): hat inzwischen mehrere Varianten
-- Roran Leine aus hochwertigem PU-Leder (`roran-leine-aus-hochwertigem-pu-leder-603000`): hat inzwischen mehrere Varianten
-- Fashion Waffle Katzengeschirr mit Leine (`fashion-waffle-katzengeschirr-mit-leine-622700`): hat inzwischen mehrere Varianten
-- Tischtennisbelag T11 Anorganischer Carbon (`tischtennisbelag-t11-anorganischer-carbon-600800`): hat inzwischen mehrere Varianten
-- Reflektierende Outdoor-Hundeleine mit Elastik (`reflektierende-outdoor-hundeleine-mit-elastik-613800`): hat inzwischen mehrere Varianten
-- Silikon Massage-Gurt für Bauchformung (`silikon-massage-gurt-fur-bauchformung-613200`): hat inzwischen mehrere Varianten
-- Anti-Biss Halskrause für Hunde und Katzen (`anti-biss-halskrause-fur-hunde-und-katzen-032576`): hat inzwischen mehrere Varianten
-- Katzenhalsband Schal – Festliche Pompons & Glocke (`katzenhalsband-schal-festliche-pompons-glocke-726592`): hat inzwischen mehrere Varianten
-- Automatischer Lockenstab aus Metall (`automatischer-lockenstab-aus-metall-4bb229`): hat inzwischen mehrere Varianten
-- Mikrowellen-Wärmflasche (`mikrowellen-warmflasche-22b9d9`): hat inzwischen mehrere Varianten
-- Regenmantel für kleine bis mittelgrosse Hunde (`regenmantel-fur-kleine-bis-mittelgrosse-hunde-729216`): hat inzwischen mehrere Varianten
-- Doppelsprüh-Luftbefeuchter (`doppelspruh-luftbefeuchter-5dda1b`): hat inzwischen mehrere Varianten
-- Ferngesteuerter Modellhelikopter (`ferngesteuerter-modellhelikopter-139712`): hat inzwischen mehrere Varianten
-- RC Amphibienfahrzeug für Meer, Land & Luft (`rc-amphibienfahrzeug-fur-meer-land-luft-059072`): hat inzwischen mehrere Varianten
-- RC High-Speed Jeep im Massstab 1:16 (`rc-high-speed-jeep-im-massstab-1-16-382272`): hat inzwischen mehrere Varianten
-- Multifunktions-Chronograph Sportuhr (`multifunktions-chronograph-sportuhr-708672`): hat inzwischen mehrere Varianten
-- F22 Elektro-Schaumstoff-Stuntflieger (`f22-elektro-schaumstoff-stuntflieger-094848`): hat inzwischen mehrere Varianten
-- Quarz-Uhr mit transparentem Gehäuseboden (`quarz-uhr-mit-transparentem-gehauseboden-423680`): hat inzwischen mehrere Varianten
-- Wasserfester Eyelash Seal für präzise Linien (`wasserfester-eyelash-seal-fur-prazise-linien-603500`): hat inzwischen mehrere Varianten
-- 12er Set Make-up Pinsel (`12er-set-make-up-pinsel-239424`): hat inzwischen mehrere Varianten
-- Tigerauge-Armband Natur Gelb (`tigerauge-armband-natur-gelb-600100`): hat inzwischen mehrere Varianten
-- Lederarmband mit Axt-Anhänger aus Edelstahl (`lederarmband-mit-axt-anhanger-aus-edelstahl-639200`): hat inzwischen mehrere Varianten
-- Vintage Titanstahl Armreif mit Strasssteinen (`vintage-titanstahl-armreif-mit-strasssteinen-628100`): hat inzwischen mehrere Varianten
-- Multifunktionale Retro Umhängetasche (`multifunktionale-retro-umhangetasche-095296`): hat inzwischen mehrere Varianten
-- Wäschenetz für Kappen und Mützen (`waschenetz-fur-kappen-und-mutzen-619000`): hat inzwischen mehrere Varianten
-- Folien- und Frischhaltefolien-Dispenser (`folien-und-frischhaltefolien-dispenser-410048`): hat inzwischen mehrere Varianten
-- Wasserdichtes Ortungsgerät-Halsband (`wasserdichtes-ortungsgerat-halsband-973184`): hat inzwischen mehrere Varianten
-- Halskette für Haustiere (`halskette-fur-haustiere-347328`): hat inzwischen mehrere Varianten
-- Leichter, kompakter Reisekoffer (`leichter-kompakter-reisekoffer-618400`): hat inzwischen mehrere Varianten
-- Wasserdichtes LED-Hundehalsband, rund (`wasserdichtes-led-hundehalsband-rund-208576`): hat inzwischen mehrere Varianten
-- Anti-Verlust Hunde Halsband (`anti-verlust-hunde-halsband-112128`): hat inzwischen mehrere Varianten
-- Business Rucksack mit USB-Ladeanschluss (`business-rucksack-mit-usb-ladeanschluss-681408`): hat inzwischen mehrere Varianten
-- Schlichter Laptop-Rucksack (`schlichter-laptop-rucksack-871232`): hat inzwischen mehrere Varianten
-- AirTag-Halsband für Hunde (`airtag-halsband-fur-hunde-186176`): hat inzwischen mehrere Varianten
-- Unisex Canvas Rucksack für Freizeit & Alltag (`unisex-canvas-rucksack-fur-freizeit-alltag-676672`): hat inzwischen mehrere Varianten
-- Faltbarer, superweicher Halsring für Haustiere (`faltbarer-superweicher-halsring-fur-haustiere-077824`): hat inzwischen mehrere Varianten
-- USB Rucksack für Outdoor & Sport (`usb-rucksack-fur-outdoor-sport-846656`): hat inzwischen mehrere Varianten
-- Leuchtendes Hunde-Halsband aus Silikon (`leuchtendes-hunde-halsband-aus-silikon-951936`): hat inzwischen mehrere Varianten
-- Freizeitrucksack für Laptop bis 14 Zoll (`freizeitrucksack-fur-laptop-bis-14-zoll-266304`): hat inzwischen mehrere Varianten
-- Wurf- und Kauball für Hunde (`wurf-und-kauball-fur-hunde-234816`): hat inzwischen mehrere Varianten
-- Ultraschall Aroma Diffuser mit Nachtlicht (`ultraschall-aroma-diffuser-mit-nachtlicht-d6c36d`): kein EU-Stecker bei CJ
-- Beissfester Gummi-Trainingsball für Hunde (`beissfester-gummi-trainingsball-fur-hunde-898752`): hat inzwischen mehrere Varianten
-- M18 True Wireless In-Ear Headset (`m18-true-wireless-in-ear-headset-eed095`): hat inzwischen mehrere Varianten
-- Sonnenhut für Hunde und Katzen (`sonnenhut-fur-hunde-und-katzen-085632`): hat inzwischen mehrere Varianten
-- Katzenhalskette mit Perlen (`katzenhalskette-mit-perlen-962496`): hat inzwischen mehrere Varianten
-- Verstellbares Trainingshalsband für Hunde (`verstellbares-trainingshalsband-fur-hunde-180736`): hat inzwischen mehrere Varianten
 - Hundehalsband Reflektierend & Weich (`hundehalsband-reflektierend-weich-571200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- LED Leuchtanhänger für Hunde (`led-leuchtanhanger-fur-hunde-711040`): hat inzwischen mehrere Varianten
-- Klimmzugband-Set für zuhause und draussen (`klimmzugband-set-fur-zuhause-und-draussen-600400`): hat inzwischen mehrere Varianten
 - RC-Flugzeug mit Kamera für Kinder (`rc-flugzeug-mit-kamera-fur-kinder-604900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Halsband aus Tauchschaum, reflektierend (`halsband-aus-tauchschaum-reflektierend-285120`): hat inzwischen mehrere Varianten
-- Wasserdichtes Leuchthalsband für Haustiere (`wasserdichtes-leuchthalsband-fur-haustiere-623808`): hat inzwischen mehrere Varianten
-- Halsband Cartoon-Farben für Hunde (`halsband-cartoon-farben-fur-hunde-378752`): hat inzwischen mehrere Varianten
-- Anti-Leck Halskrause für Katzen (`anti-leck-halskrause-fur-katzen-422208`): hat inzwischen mehrere Varianten
-- Halsband mit Spitze und Schleife für Katzen (`halsband-mit-spitze-und-schleife-fur-katzen-356352`): hat inzwischen mehrere Varianten
-- Bären-Kopfkissen aus Baumwolle (`baren-kopfkissen-aus-baumwolle-284800`): hat inzwischen mehrere Varianten
-- Velo Rücklicht «Breathing» (`velo-rucklicht-breathing-5ce5e3`): hat inzwischen mehrere Varianten
-- Ladestation für PS4-Gamecontroller (`ladestation-fur-ps4-gamecontroller-116234`): hat inzwischen mehrere Varianten
-- Blauer Elch Kissenbezug aus Baumwolle und Leinen (`blauer-elch-kissenbezug-aus-baumwolle-und-lein-242a8c`): hat inzwischen mehrere Varianten
-- Multifunktionaler Lockenstab mit Keramikbeschichtung (`multifunktionaler-lockenstab-mit-keramikbeschi-f1a472`): hat inzwischen mehrere Varianten
-- Multifunktions- Quarzuhr mit Leuchtzeigern (`multifunktions-quarzuhr-mit-leuchtzeigern-084800`): hat inzwischen mehrere Varianten
-- Edle Quarzuhr für Sie & Ihn (`edle-quarzuhr-fur-sie-ihn-956672`): hat inzwischen mehrere Varianten
-- Retro Canvas-Rucksack für Herren (`retro-canvas-rucksack-fur-herren-977792`): hat inzwischen mehrere Varianten
-- Augenmassagegerät mit Wärmefunktion (`augenmassagegerat-mit-warmefunktion-628400`): hat inzwischen mehrere Varianten
-- Friseur Rucksack für Haarwerkzeuge (`friseur-rucksack-fur-haarwerkzeuge-053248`): hat inzwischen mehrere Varianten
-- Nail Art Pinsel mit Glitzergriff (`nail-art-pinsel-mit-glitzergriff-445888`): hat inzwischen mehrere Varianten
-- 7-teiliges transparentes Make-up Pinselset (`7-teiliges-transparentes-make-up-pinselset-857856`): hat inzwischen mehrere Varianten
-- Handbemalte abnehmbare Nägel «Black Peach Heart» (`handbemalte-abnehmbare-nagel-black-peach-heart-616800`): hat inzwischen mehrere Varianten
-- Handbemalte 3D-Press-on-Nägel «Cute» (`handbemalte-3d-nagelsticker-cute-604800`): hat inzwischen mehrere Varianten
-- Leopard French Style Long Wear Armor (`leopard-french-style-long-wear-armor-626300`): nicht mehr aktiv
-- Bunte 3D-Blumen & Schmetterlinge zum Aufkleben · Press-on-Nägel (`bunte-3d-blumen-schmetterlinge-zum-aufkleben-622200`): hat inzwischen mehrere Varianten
-- Ovale, handgemachte French-Blumen Nägel (`ovale-handgemachte-french-blumen-nagel-629800`): hat inzwischen mehrere Varianten
-- Leder-Leine für mittelgrosse bis grosse Hunde (`leder-leine-fur-mittelgrosse-bis-grosse-hunde-602800`): hat inzwischen mehrere Varianten
-- Taktisches Outdoor-Hundehalsband für Arbeitshunde (`taktisches-outdoor-hundehalsband-fur-arbeitshu-640960`): hat inzwischen mehrere Varianten
-- Reflektierendes Hunde-Halsband mit Schnellverschluss (`reflektierendes-hunde-halsband-mit-schnellvers-687424`): hat inzwischen mehrere Varianten
-- Halsband mit Schleife und Tiermuster (`halsband-mit-schleife-und-tiermuster-565632`): hat inzwischen mehrere Varianten
-- Halsband-Set mit Schleife für Haustiere (`halsband-set-mit-schleife-fur-haustiere-419520`): hat inzwischen mehrere Varianten
-- Halsband aus echtem Rindsleder für Welpen (`halsband-aus-echtem-rindsleder-fur-welpen-405056`): hat inzwischen mehrere Varianten
-- Samtiges Haustierhalsband mit Leine (`samtiges-haustierhalsband-mit-leine-423808`): KI-Übersetzung fehlt/abgelehnt: ['Dog pen dog rope1', 'Dog Circle Dog Rope Bow1', 'Dog pen dog rope2', 'Dog Circle Dog Rope Bow2']
-- Halsband aus echtem Rindsleder für Hunde (`halsband-aus-echtem-rindsleder-fur-hunde-691456`): hat inzwischen mehrere Varianten
-- Red Feet Leckerli-Ball für Hunde (`red-feet-leckerli-ball-fur-hunde-374912`): hat inzwischen mehrere Varianten
-- Faltbarer Schnüffelball für Hunde (`faltbarer-schnuffelball-fur-hunde-039936`): hat inzwischen mehrere Varianten
-- Sisal Flying Fish Kratzbaum für Katzen (`sisal-flying-fish-kratzbaum-fur-katzen-270336`): hat inzwischen mehrere Varianten
-- Lustige Katzenbox Fünfstern (`lustige-katzenbox-funfstern-216704`): hat inzwischen mehrere Varianten
-- Multifunktionales Bauchmuskelrad mit Rebound (`multifunktionales-bauchmuskelrad-mit-rebound-628100`): hat inzwischen mehrere Varianten
-- Nordisch-marokkanischer Kissenbezug mit Quasten (`nordisch-marokkanischer-kissenbezug-mit-quaste-cf4e3b`): hat inzwischen mehrere Varianten
-- Kubanische Gliederkette (`kubanische-gliederkette-616500`): hat inzwischen mehrere Varianten
-- Holz-Serviertablett für Snacks & Früchte (`holz-serviertablett-fur-snacks-fruchte-626000`): hat inzwischen mehrere Varianten
-- Samt Schmuckbox mit grosser Kapazität (`samt-schmuckbox-mit-grosser-kapazitat-630700`): hat inzwischen mehrere Varianten
-- Grosser Fotorucksack für Profis (`grosser-fotorucksack-fur-profis-052288`): hat inzwischen mehrere Varianten
-- Kamera Rucksack Professional (`kamera-rucksack-professional-467840`): hat inzwischen mehrere Varianten
-- Multifunktionaler Rucksack mit USB-Anschluss (`multifunktionaler-rucksack-mit-usb-anschluss-572800`): hat inzwischen mehrere Varianten
-- Ultraschall Aroma Diffusor (`ultraschall-aroma-diffusor-b6ed24`): hat inzwischen mehrere Varianten
-- Elektrischer Milchschäumer für kalten und warmen Milchschaum (`elektrischer-milchschaumer-fur-kalten-und-warm-446784`): hat inzwischen mehrere Varianten
-- Automatischer Make-up Pinsel für unterwegs (`automatischer-make-up-pinsel-fur-unterwegs-393408`): hat inzwischen mehrere Varianten
-- Halsband aus reinem Rindsleder (`halsband-aus-reinem-rindsleder-395520`): hat inzwischen mehrere Varianten
-- Halskette für Hunde im Hip-Hop-Stil (`halskette-fur-hunde-im-hip-hop-stil-609856`): hat inzwischen mehrere Varianten
 - Hundehalsband mit Metallschnalle (`hundehalsband-mit-metallschnalle-237824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Hunde Anti-Kollisionsring für Halsbänder (`hunde-anti-kollisionsring-fur-halsbander-172992`): hat inzwischen mehrere Varianten
-- Halsband mit Gravur für Hunde und Katzen (`halsband-mit-gravur-fur-hunde-und-katzen-056064`): nicht mehr aktiv
-- Halsband für Hunde mit Schleife (`halsband-fur-hunde-mit-schleife-636096`): hat inzwischen mehrere Varianten
-- Halsband mit Schleife im Britischen Weihnachts-Stil (`halsband-mit-schleife-im-britischen-weihnachts-507648`): hat inzwischen mehrere Varianten
-- LED-Hundehalsband Fashion (`led-hundehalsband-fashion-843008`): hat inzwischen mehrere Varianten
-- Outdoor-Halsband für mittelgrosse bis grosse Hunde (`outdoor-halsband-fur-mittelgrosse-bis-grosse-h-323136`): hat inzwischen mehrere Varianten
-- USB Leuchthalsband für Hunde (`usb-leuchthalsband-fur-hunde-465280`): hat inzwischen mehrere Varianten
-- Leuchtendes LED-Halsband für Haustiere (`leuchtendes-led-halsband-fur-haustiere-804416`): hat inzwischen mehrere Varianten
-- Halloween-Deko: Realistische Kunststoffkette (`halloween-deko-realistische-kunststoffkette-658880`): nicht mehr aktiv
-- Hundehalsband mit AirTag-Hülle (`hundehalsband-mit-airtag-hulle-193920`): hat inzwischen mehrere Varianten
-- Futter- und Wasserspender 2-in-1 (`futter-und-wasserspender-2-in-1-610700`): hat inzwischen mehrere Varianten
-- Futter- und Wasserspender 3.8l (`futter-und-wasserspender-3-8l-612000`): hat inzwischen mehrere Varianten
-- Keramik-Doppelnapf für Katzen mit Neigung (`keramik-doppelnapf-fur-katzen-mit-neigung-620800`): hat inzwischen mehrere Varianten
-- Sofa-Kissenbezug für Wohn- und Teeraum (`sofa-kissenbezug-fur-wohn-und-teeraum-718848`): hat inzwischen mehrere Varianten
-- Blumen Katzennapf aus Keramik (`blumen-katzennapf-aus-keramik-616100`): hat inzwischen mehrere Varianten
-- Faltbarer Reise-Napf für Hunde & Katzen (`faltbarer-reise-napf-fur-hunde-katzen-611700`): hat inzwischen mehrere Varianten
-- Xlite100 Intelligentes Velo-Rücklicht (`xlite100-intelligentes-velo-rucklicht-40565d`): hat inzwischen mehrere Varianten
-- PS5 Controller Ladestation mit LED (`ps5-controller-ladestation-mit-led-294f06`): hat inzwischen mehrere Varianten
-- Vokalisierender Spielball für Katzen (`vokalisierender-spielball-fur-katzen-950848`): hat inzwischen mehrere Varianten
-- Robustes Quietsch-Rugby für Hunde (`robustes-quietsch-rugby-fur-hunde-601792`): hat inzwischen mehrere Varianten
-- Wiederaufladbares, selbsterwärmendes Haustierspielzeug (`wiederaufladbares-selbsterwarmendes-haustiersp-311424`): hat inzwischen mehrere Varianten
-- Mini-Elektrotopf für Hotpot & Nudeln (`mini-elektrotopf-fur-hotpot-nudeln-968448`): hat inzwischen mehrere Varianten
-- Sportliche Quarzuhr mit Kautschukarmband (`sportliche-quarzuhr-mit-kautschukarmband-609700`): hat inzwischen mehrere Varianten
-- Luxuriöse Damenuhr mit Strasssteinen (`luxuriose-damenuhr-mit-strasssteinen-601800`): hat inzwischen mehrere Varianten
-- Herzli-Waffeleisen für de schnälle Zmorge (`herzli-waffeleisen-fur-de-schnalle-zmorge-556736`): hat inzwischen mehrere Varianten
-- Multifunktions-Herrenuhr mit Saphirglas (`multifunktions-herrenuhr-mit-saphirglas-623900`): hat inzwischen mehrere Varianten
-- Keramik-Rührschüssel mit Blumenmuster (`keramik-ruhrschussel-mit-blumenmuster-659200`): hat inzwischen mehrere Varianten
-- Multifunktionale Herren- Quarzuhr mit Silikonband (`multifunktionale-herren-quarzuhr-mit-silikonba-604700`): hat inzwischen mehrere Varianten
-- Silikon Eiswürfelform mit Presse (`silikon-eiswurfelform-mit-presse-190656`): hat inzwischen mehrere Varianten
-- Multifunktionale Quarz-Herrenuhr, eckig (`multifunktionale-quarz-herrenuhr-eckig-615800`): hat inzwischen mehrere Varianten
-- Multifunktionaler Wasserkocher für 1 Person (`multifunktionaler-wasserkocher-fur-1-person-653376`): hat inzwischen mehrere Varianten
-- Paris Courtyard Schmuck-Organizer (`paris-courtyard-schmuck-organizer-623700`): hat inzwischen mehrere Varianten
-- Mori Style Blumenring mit Zirkonia (`mori-style-blumenring-mit-zirkonia-639300`): hat inzwischen mehrere Varianten
-- Süsses Armband mit Süsswasserperlen (`susses-armband-mit-susswasserperlen-620300`): hat inzwischen mehrere Varianten
-- Kuscheldecke mit Motiv (`kuscheldecke-mit-motiv-af545c`): hat inzwischen mehrere Varianten
-- Geflochtenes Armband aus Titanstahl (`geflochtenes-armband-aus-titanstahl-627000`): hat inzwischen mehrere Varianten
-- Fauler Handy-Halter 203B (`fauler-handy-halter-203b-057216`): nicht mehr aktiv
-- Kabelloser Keramik Mini-Lockenstab (`kabelloser-keramik-mini-lockenstab-067840`): hat inzwischen mehrere Varianten
-- Schultertasche aus gewaschenem Kunstleder (`schultertasche-aus-gewaschenem-kunstleder-284608`): hat inzwischen mehrere Varianten
 - Sturmfeuerzeug mit Power-Display und Puncher (`sturmfeuerzeug-mit-power-display-und-puncher-605700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Grosser Outdoor-Rucksack (56-75L) (`grosser-outdoor-rucksack-56-75l-113088`): hat inzwischen mehrere Varianten
+- Canvas Rucksack mit USB-Anschluss (`canvas-rucksack-mit-usb-anschluss-960832`): hat inzwischen mehrere Varianten
+- Edelstahl-Beckenarmatur für Warm- und Kaltwasser (`edelstahl-beckenarmatur-fur-warm-und-kaltwasse-621600`): hat inzwischen mehrere Varianten
+- Assault Tactics Rucksack 25L (`assault-tactics-rucksack-25l-326976`): hat inzwischen mehrere Varianten
+- USB Lade-Rucksack – Stylisch & Smart (`usb-lade-rucksack-stylisch-smart-665088`): hat inzwischen mehrere Varianten
+- Taktische Hip-Hop-Brusttasche im Hong Kong Style (`taktische-hip-hop-brusttasche-im-hong-kong-sty-925440`): hat inzwischen mehrere Varianten
+- Hollow Aroma Diffuser Ultraschall-Luftbefeuchter (`hollow-aroma-diffuser-ultraschall-luftbefeucht-649024`): hat inzwischen mehrere Varianten
+- Retro Dark Star Hunderucksack (`retro-dark-star-hunderucksack-014400`): hat inzwischen mehrere Varianten
+- Induktions-Ladegerät mit Tassenwärmer (`induktions-ladegerat-mit-tassenwarmer-885056`): hat inzwischen mehrere Varianten
+- Dinosaurier Rucksack für Damen und Herren (`dinosaurier-rucksack-fur-damen-und-herren-204736`): hat inzwischen mehrere Varianten
+- Zungenreiniger aus Edelstahl (`zungenreiniger-aus-edelstahl-614200`): hat inzwischen mehrere Varianten
+- 8-teiliges Dino-Geschirrset für Kinder (`8-teiliges-dino-geschirrset-fur-kinder-789248`): Typ-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Knieschoner Sport-Stützbandage (`knieschoner-sport-stutzbandage-631900`): hat inzwischen mehrere Varianten
+- Mini Drohne mit Musterrotation & Headless Modus (`mini-drohne-mit-musterrotation-headless-modus-f9e702`): hat inzwischen mehrere Varianten
+- LED Gesichts- und Halsmaske mit Rotlicht (`led-gesichts-und-halsmaske-mit-rotlicht-634900`): hat inzwischen mehrere Varianten
+- Keramik-Essteller mit Doppelraster (`keramik-essteller-mit-doppelraster-994048`): hat inzwischen mehrere Varianten
+- Grosser Freizeit-Rucksack mit Reissverschluss (`grosser-freizeit-rucksack-mit-reissverschluss-711872`): hat inzwischen mehrere Varianten
+- Mascara – Lang anhaltend & Schwung (`mascara-lang-anhaltend-schwung-622800`): hat inzwischen mehrere Varianten
+- Rucksack mit grossem Volumen und Schultergurt (`rucksack-mit-grossem-volumen-und-schultergurt-216768`): hat inzwischen mehrere Varianten
+- Grosser faltbarer Rucksack (`grosser-faltbarer-rucksack-549568`): hat inzwischen mehrere Varianten
+- Dark Goth Wind Metall-Nagelsticker (`dark-goth-wind-metall-nagelsticker-938560`): hat inzwischen mehrere Varianten
+- French Style Lily Fluid Ice Flower Manicure · Press-on-Nägel (`french-style-lily-fluid-ice-flower-manicure-617600`): hat inzwischen mehrere Varianten
+- Sweet Cool Pearl Edge French Manicure (`sweet-cool-pearl-edge-french-manicure-614900`): nicht mehr aktiv
+- HAILANG Muschel-Press-on-Nägel für den Sommer (`hailang-muschel-nagelsticker-fur-den-sommer-612000`): hat inzwischen mehrere Varianten
+- 3D-Qualle Sommer Marine Stil Nägel (`3d-qualle-sommer-marine-stil-nagel-623800`): hat inzwischen mehrere Varianten
+- Hunde-Brustgeschirr mit Leine (`hunde-brustgeschirr-mit-leine-627900`): hat inzwischen mehrere Varianten
+- Halskrause zum Schutz vor Lecken und Kratzen (`halskrause-zum-schutz-vor-lecken-und-kratzen-900352`): hat inzwischen mehrere Varianten
+- GB Warnlicht Haustier Anti-Verlust Halsband (`gb-warnlicht-haustier-anti-verlust-halsband-867520`): hat inzwischen mehrere Varianten
+- Halsband für kleine bis mittelgrosse Hunde (`halsband-fur-kleine-bis-mittelgrosse-hunde-306624`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Hundehalsband mit USB-Ladefunktion (`hundehalsband-mit-usb-ladefunktion-079232`): hat inzwischen mehrere Varianten
+- Halskette für Haustiere mit Kunstperlen (`halskette-fur-haustiere-mit-kunstperlen-730688`): hat inzwischen mehrere Varianten
+- Tragbare Flöten-Transportbox (`tragbare-floten-transportbox-603200`): hat inzwischen mehrere Varianten
+- Grosser hängender Reise-Organizer (`grosser-hangender-reise-organizer-635300`): hat inzwischen mehrere Varianten
+- Katzenhalsband – Leckschutz nach Sterilisation (`katzenhalsband-leckschutz-nach-sterilisation-614016`): hat inzwischen mehrere Varianten
+- LED Leuchthalsband für Hunde, wasserdicht (`led-leuchthalsband-fur-hunde-wasserdicht-890048`): hat inzwischen mehrere Varianten
+- Weihnachts-Set für Katzen (`weihnachts-set-fur-katzen-628800`): hat inzwischen mehrere Varianten
+- U-Tube Rückrahmen-Rücklicht (`u-tube-ruckrahmen-rucklicht-2f9fe8`): hat inzwischen mehrere Varianten
+- Verstellbares Katzenhalsband mit Halstuch (`verstellbares-katzenhalsband-mit-halstuch-616800`): hat inzwischen mehrere Varianten
+- Multifunktionales Schwangerschaftskissen (`multifunktionales-schwangerschaftskissen-325312`): hat inzwischen mehrere Varianten
+- USB-Fahrradlampe für Nachtfahrten (`usb-fahrradlampe-fur-nachtfahrten-1aa5bf`): hat inzwischen mehrere Varianten
+- Semi-kontrolliertes P-Kettenhalsband aus Rindsleder (`semi-kontrolliertes-p-kettenhalsband-aus-rinds-628700`): hat inzwischen mehrere Varianten
+- Anti-Kratz- und Leckschutz für Katzen (`anti-kratz-und-leckschutz-fur-katzen-623800`): hat inzwischen mehrere Varianten
+- Nordisches Baumwoll-Bettwäsche-Set (`nordisches-baumwoll-bettwasche-set-191dc6`): hat inzwischen mehrere Varianten
+- Hundehalsband (`hundehalsband-627200`): hat inzwischen mehrere Varianten
+- Picnic-Decke (`picnic-decke-3435e6`): hat inzwischen mehrere Varianten
+- Schlafkissen Nackenschutz (`schlafkissen-nackenschutz-601900`): hat inzwischen mehrere Varianten
+- Leuchtendes Haustierhalsband mit LED-Ring (`leuchtendes-haustierhalsband-mit-led-ring-608800`): hat inzwischen mehrere Varianten
+- Verstellbares Anti-Verlust Hundehalsband (`verstellbares-anti-verlust-hundehalsband-609500`): hat inzwischen mehrere Varianten
+- Elastischer Anti-Rutsch Sofaüberzug aus Plüsch (`elastischer-anti-rutsch-sofauberzug-aus-plusch-1c1e14`): nicht mehr aktiv
+- Hunde-Blindenring, verstellbar (`hunde-blindenring-verstellbar-603200`): hat inzwischen mehrere Varianten
+- Hundehalsband P-Kette für Spaziergänge (`hundehalsband-p-kette-fur-spaziergange-625900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Halsband & Leine Set: Gelb mit Polka Dots (`halsband-leine-set-gelb-mit-polka-dots-623600`): hat inzwischen mehrere Varianten
+- Federglöckchen Tumbler – Katzenspielzeug (`federglockchen-tumbler-katzenspielzeug-003584`): hat inzwischen mehrere Varianten
+- Kreative Magnet-Schwebeuhr (`kreative-magnet-schwebeuhr-627500`): hat inzwischen mehrere Varianten
+- Multifunktionale Herrenuhr mit Leuchtzifferblatt (`multifunktionale-herrenuhr-mit-leuchtzifferbla-607400`): hat inzwischen mehrere Varianten
+- Herren- Quarzuhr mit Stahlarmband (`herren-quarzuhr-mit-stahlarmband-605800`): hat inzwischen mehrere Varianten
+- Quarz-Armbanduhr mit Stahlband (`quarz-armbanduhr-mit-stahlband-613300`): hat inzwischen mehrere Varianten
+- LED Intelligenz-Spielball für Haustiere (`led-intelligenz-spielball-fur-haustiere-283264`): hat inzwischen mehrere Varianten
+- Erdbeer-Futterball für Hunde und Katzen (`erdbeer-futterball-fur-hunde-und-katzen-516160`): hat inzwischen mehrere Varianten
+- Herren Quarzuhr, eckig, Edelstahlarmband (`herren-quarzuhr-eckig-edelstahlarmband-628200`): hat inzwischen mehrere Varianten
+- USB-Rollball für Katzen (wiederaufladbar) (`usb-rollball-fur-katzen-wiederaufladbar-191424`): hat inzwischen mehrere Varianten
+- Simple Scale Bear Student's Watch (`simple-scale-bear-student-s-watch-611700`): hat inzwischen mehrere Varianten
+- Interaktives Haustierspielzeug für Hund & Katze (`interaktives-haustierspielzeug-fur-hund-katze-086656`): hat inzwischen mehrere Varianten
+- Durian-Kauspielzeug mit Soundeffekt (`durian-kauspielzeug-mit-soundeffekt-483520`): hat inzwischen mehrere Varianten
+- Personalisierter Woven Ring (`personalisierter-woven-ring-619600`): nicht mehr aktiv
+- USB N64 Controller für PC (`usb-n64-controller-fur-pc-803840`): hat inzwischen mehrere Varianten
+- Geburtsstein-Ring im Wassertropfen-Design (`geburtsstein-ring-im-wassertropfen-design-605800`): Variante-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Retro Keramik-Teller aus Steingut (`retro-keramik-teller-aus-steingut-868992`): hat inzwischen mehrere Varianten
+- Armband mit Zirkonia-Einlagen (`armband-mit-zirkonia-einlagen-629400`): hat inzwischen mehrere Varianten
+- Türkis Armband mit feiner Kette (`turkis-armband-mit-feiner-kette-615400`): hat inzwischen mehrere Varianten
+- Japanische Keramikschale mit hohem Fuss (`japanische-keramikschale-mit-hohem-fuss-815552`): hat inzwischen mehrere Varianten
+- Rhombus Armband mit Zirkonia (`rhombus-armband-mit-zirkonia-621900`): hat inzwischen mehrere Varianten
+- Vibrations-Controller für NGC (`vibrations-controller-fur-ngc-021568`): hat inzwischen mehrere Varianten
+- Keramik-Teller im Western-Stil, mattiert (`keramik-teller-im-western-stil-mattiert-313280`): hat inzwischen mehrere Varianten
+- Lederarmband mit Kette aus Edelstahl für Herren (`lederarmband-mit-kette-aus-edelstahl-fur-herre-620400`): hat inzwischen mehrere Varianten
+- Intelligentes 4-Schacht-Ladegerät für AAA/AA-Akkus (`intelligentes-4-schacht-ladegerat-fur-aaa-aa-a-168064`): hat inzwischen mehrere Varianten
+- Multifunktionales Knochen-Sofakissen (`multifunktionales-knochen-sofakissen-605200`): hat inzwischen mehrere Varianten
+- Taktischer Rucksack (`taktischer-rucksack-930944`): hat inzwischen mehrere Varianten
+- Veneer Brust- und Schuhbeutel (`veneer-brust-und-schuhbeutel-693568`): hat inzwischen mehrere Varianten
+- 30W Multi-Funktions Netzteil mit USB (`30w-multi-funktions-netzteil-mit-usb-161024`): hat inzwischen mehrere Varianten
+- Glitzer-Schmetterling Rucksack für Damen (`glitzer-schmetterling-rucksack-fur-damen-348608`): hat inzwischen mehrere Varianten
+- Kissenbezug quadratisch (`kissenbezug-quadratisch-7a7cdd`): hat inzwischen mehrere Varianten
+- Street Trend Hip-Hop Brusttasche (`street-trend-hip-hop-brusttasche-846016`): hat inzwischen mehrere Varianten
+- Stossstangen Reparatur-Set (`stossstangen-reparatur-set-402240`): SKU ist nicht mehr CJ-<pid> ('CJCD110623402BY') — schon umgestellt?
+- Teleskop-Zauberstab für Seidenschal-Tricks (`teleskop-zauberstab-fur-seidenschal-tricks-618700`): hat inzwischen mehrere Varianten
+- Soft- und Hartdraht-Parallelverbinder (`soft-und-hartdraht-parallelverbinder-625400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Automatischer Lockenstab mit LCD-Temperaturanzeige (`automatischer-lockenstab-mit-lcd-temperaturanz-829376`): hat inzwischen mehrere Varianten
+- Automatischer Lockenstab mit Keramik-Rollaufsatz (`automatischer-lockenstab-mit-keramik-rollaufsa-ccefe7`): hat inzwischen mehrere Varianten
+- SIXI Schmuckbox aus Nussbaumholz für Uhren und Ringe (`sixi-schmuckbox-aus-nussbaumholz-fur-uhren-und-621100`): hat inzwischen mehrere Varianten
+- Muschelförmiges Schmuckkästchen aus Samt (`muschelformiges-schmuckkastchen-aus-samt-628301`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Keramik-Schmucktablett in Wolkenform (`keramik-schmucktablett-in-wolkenform-615000`): hat inzwischen mehrere Varianten
+- Mehrstufiges Weinregal aus Holz (`mehrstufiges-weinregal-aus-holz-614500`): hat inzwischen mehrere Varianten
+- Wanduhr aus Massivholz mit Pendel (`wanduhr-aus-massivholz-mit-pendel-085760`): hat inzwischen mehrere Varianten
+- 5 Make-up Pinsel mit Metallgriff (`5-make-up-pinsel-mit-metallgriff-274624`): hat inzwischen mehrere Varianten
+- 22-teiliges Lidschattenpinsel-Set (`22-teiliges-lidschattenpinsel-set-410944`): hat inzwischen mehrere Varianten
+- 8-teiliges Make-up Pinselset mit Aufbewahrungsbox (`8-teiliges-make-up-pinselset-mit-aufbewahrungs-622300`): hat inzwischen mehrere Varianten
+- Elektrischer Make-up-Puff für makellose Foundation (`elektrischer-make-up-puff-fur-makellose-founda-612200`): hat inzwischen mehrere Varianten
+- Infrarot Halsband mit Fernbedienung für Katzen (`infrarot-halsband-mit-fernbedienung-fur-katzen-626100`): hat inzwischen mehrere Varianten
+- Halsband mit abnehmbarer Schleife für Hunde (`halsband-mit-abnehmbarer-schleife-fur-hunde-621800`): nicht mehr aktiv
+- V8 Mini RC Drohne mit HD-Kamera (`v8-mini-rc-drohne-mit-hd-kamera-ddac0e`): hat inzwischen mehrere Varianten
+- Halsband mit Gravur und Schleife (`halsband-mit-gravur-und-schleife-617300`): nicht mehr aktiv
+- Luxuriöses Lederhalsband für Katzen (`luxurioses-lederhalsband-fur-katzen-601900`): hat inzwischen mehrere Varianten
+- Faltbarer HD-Mini-Quadrocopter für Luftaufnahmen (`faltbarer-hd-mini-quadrocopter-fur-luftaufnahm-8a67d2`): hat inzwischen mehrere Varianten
+- GPS-Halsband für Haustiere (`gps-halsband-fur-haustiere-628200`): hat inzwischen mehrere Varianten
+- Geprägtes Lederhalsband mit weichem Futter (`gepragtes-lederhalsband-mit-weichem-futter-604900`): hat inzwischen mehrere Varianten
+- 3A Common Style Add Resin Jelly Glue Wear Armor · Press-on-Nägel (`3a-common-style-add-resin-jelly-glue-wear-armo-627800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Plüsch-Haifisch-Spielzeug für Haustiere (`plusch-haifisch-spielzeug-fur-haustiere-2c7785`): hat inzwischen mehrere Varianten
+- Handgemachte Herz-Nägel mit Strasssteinen (`handgemachte-herz-nagel-mit-strasssteinen-618800`): hat inzwischen mehrere Varianten
+- Elektrisches Nagelfräser-Set (`elektrisches-nagelfraser-set-628000`): hat inzwischen mehrere Varianten
+- Faltbare TPE Yoga Matte, rutschfest (`faltbare-tpe-yoga-matte-rutschfest-622400`): hat inzwischen mehrere Varianten
+- 3-in-1 Wireless Charger für Handy, Watch, Headset (`3-in-1-wireless-charger-fur-handy-watch-headse-516992`): hat inzwischen mehrere Varianten
+- Tischtennis Kantenband 25m (Nylonfaser) (`tischtennis-kantenband-25m-nylonfaser-618800`): hat inzwischen mehrere Varianten
+- 4-in-1 Wireless Charger für iPhone & Zubehör (`4-in-1-wireless-charger-fur-iphone-zubehor-311616`): nicht mehr aktiv
+- Kuschelschaaf aus Baby-Schafwolle (`kuschelschaaf-aus-baby-schafwolle-8d6541`): hat inzwischen mehrere Varianten
+- Kabelloses 3-in-1 Ladegerät für Smartphone, Watch, Earbuds (`kabelloses-3-in-1-ladegerat-fur-smartphone-wat-416896`): hat inzwischen mehrere Varianten
+- Runder Wireless Charger mit Spiegel und Ladeanzeige (`runder-wireless-charger-mit-spiegel-und-ladean-514944`): hat inzwischen mehrere Varianten
+- Aufblasbare Outdoor-Isomatte für Zwei (`aufblasbare-outdoor-isomatte-fur-zwei-565bac`): hat inzwischen mehrere Varianten
+- Magnetische kabellose 15W Power Bank 10000mAh (`magnetische-kabellose-15w-power-bank-10000mah-478016`): nicht mehr aktiv
+- Marokkanisches Kissen für Sofa und Wohnbereich (`marokkanisches-kissen-fur-sofa-und-wohnbereich-6701a4`): hat inzwischen mehrere Varianten
+- Multifunktionales Bluetooth KFZ-Ladegerät (`multifunktionales-bluetooth-kfz-ladegerat-610176`): hat inzwischen mehrere Varianten
+- Diatomit Badematte schnelltrocknend & rutschfest (`diatomit-badematte-schnelltrocknend-rutschfest-d1e878`): hat inzwischen mehrere Varianten
+- Magnetisches Desktop Wireless Ladegerät (`magnetisches-desktop-wireless-ladegerat-502336`): hat inzwischen mehrere Varianten
+- Sofaüberzug aus Seersucker-Stoff (`sofauberzug-aus-seersucker-stoff-f01e6a`): nicht mehr aktiv
+- Hundehalsband mit Legierungsschnalle (`hundehalsband-mit-legierungsschnalle-622100`): hat inzwischen mehrere Varianten
+- Lederhalsband mit Schleife und Leine (`lederhalsband-mit-schleife-und-leine-604500`): hat inzwischen mehrere Varianten
+- Jacquard-Kissenhülle mit chinesischer Stickerei (`jacquard-kissenhulle-mit-chinesischer-stickere-2883a4`): hat inzwischen mehrere Varianten
+- Hundehalsband, PVC, verschiedene Farben (`hundehalsband-pvc-verschiedene-farben-621500`): hat inzwischen mehrere Varianten
+- Niedliches Tier-Kissen für Büro & Zuhause (`niedliches-tier-kissen-fur-buro-zuhause-152192`): hat inzwischen mehrere Varianten
+- Schnüffelteppich 'Gemüsefeld' für Haustiere (`schnuffelteppich-gemusefeld-fur-haustiere-543744`): hat inzwischen mehrere Varianten
+- Quarz-Armbanduhr mit Silikon-Zifferblatt (`quarz-armbanduhr-mit-silikon-zifferblatt-615200`): hat inzwischen mehrere Varianten
+- Quarz-Herrenuhr mit Kalender und Lederarmband (`quarz-herrenuhr-mit-kalender-und-lederarmband-601000`): hat inzwischen mehrere Varianten
+- Oktogonale Herrenuhr mit grossem Zifferblatt (`oktogonale-herrenuhr-mit-grossem-zifferblatt-616900`): hat inzwischen mehrere Varianten
+- Herren Quarzuhr mit Armband-Set (`herren-quarzuhr-mit-armband-set-610600`): hat inzwischen mehrere Varianten
+- Herren-Multifunktionsuhr mit Kalender (`herren-multifunktionsuhr-mit-kalender-626400`): hat inzwischen mehrere Varianten
+- Keramik Suppenschale mit Emaille-Glasur (`keramik-suppenschale-mit-emaille-glasur-626200`): hat inzwischen mehrere Varianten
+- Hängender Anti-Nassbart Trinknapf (`hangender-anti-nassbart-trinknapf-601500`): hat inzwischen mehrere Varianten
+- Futterball mit Saugnapf zur Zahnreinigung (`futterball-mit-saugnapf-zur-zahnreinigung-636288`): hat inzwischen mehrere Varianten
+- Schmuckbox aus PU-Leder mit abgerundeten Ecken (`schmuckbox-aus-pu-leder-mit-abgerundeten-ecken-606200`): hat inzwischen mehrere Varianten
+- Schnüffelball für Hunde und Katzen (`schnuffelball-fur-hunde-und-katzen-181696`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Interaktives Spielzeug (`interaktives-spielzeug-049344`): hat inzwischen mehrere Varianten
+- Medaillen- und Münz-Sammelbox aus Nussbaum (`medaillen-und-munz-sammelbox-aus-nussbaum-623400`): hat inzwischen mehrere Varianten
+- Chic Armband mit Zirkon-Schnalle (`chic-armband-mit-zirkon-schnalle-630600`): hat inzwischen mehrere Varianten
+- Zinnober-Armband «Dreifache Harmonie & Sechs Harmonien» (`zinnober-armband-dreifache-harmonie-sechs-harm-630400`): hat inzwischen mehrere Varianten
+- Wasserdichter Rucksack für Herren (`wasserdichter-rucksack-fur-herren-353344`): hat inzwischen mehrere Varianten
+- Mini Roboter Staubsauger für Tastatur & Tisch (`mini-roboter-staubsauger-fur-tastatur-tisch-092288`): hat inzwischen mehrere Varianten
+- Bambus Räucherstäbchenhalter Allegro (`bambus-raucherstabchenhalter-allegro-605900`): hat inzwischen mehrere Varianten
+- Eichhörnchen Baby Esslern-Set aus Silikon (`eichhornchen-baby-esslern-set-aus-silikon-557504`): hat inzwischen mehrere Varianten
+- Mini Greifautomat für Zuhause (`mini-greifautomat-fur-zuhause-421824`): hat inzwischen mehrere Varianten
+- Tragbarer Haustier-Rucksack (`tragbarer-haustier-rucksack-541760`): hat inzwischen mehrere Varianten
+- Jingdezhen Reisschale mit Goldrand, 4.5 Zoll (`jingdezhen-reisschale-mit-goldrand-4-5-zoll-555136`): hat inzwischen mehrere Varianten
+- Multifunktionaler Laptop-Rucksack (`multifunktionaler-laptop-rucksack-996352`): hat inzwischen mehrere Varianten
+- Uhr aus Massivholz mit leisem Uhrwerk (`uhr-aus-massivholz-mit-leisem-uhrwerk-426688`): hat inzwischen mehrere Varianten
+- Smart Übersetzer mit Foto- und Offline-Funktion (`smart-ubersetzer-mit-foto-und-offline-funktion-220096`): hat inzwischen mehrere Varianten
+- Antihaft-Spiegeleipfanne mit 4 Mulden (`antihaft-spiegeleipfanne-mit-4-mulden-047040`): hat inzwischen mehrere Varianten
+- USB Lade-Rucksack mit Tragegriff (`usb-lade-rucksack-mit-tragegriff-664512`): hat inzwischen mehrere Varianten
+- Baby-Teller-Set Hummer aus Silikon (`baby-teller-set-hummer-aus-silikon-756032`): hat inzwischen mehrere Varianten
+- Leichter Kinderrucksack für die Schule (`leichter-kinderrucksack-fur-die-schule-638016`): hat inzwischen mehrere Varianten
+- Ebony Edelstahl-Schneidebrett, doppelseitig (`ebony-edelstahl-schneidebrett-doppelseitig-891520`): hat inzwischen mehrere Varianten
+- Plüsch Kissenbezug für Sofa und Wohnzimmer (`plusch-kissenbezug-fur-sofa-und-wohnzimmer-624700`): hat inzwischen mehrere Varianten
+- Samt-Kissenbezug mit Stickerei und Quasten (`samt-kissenbezug-mit-stickerei-und-quasten-609300`): hat inzwischen mehrere Varianten
+- Retro Canvas Rucksack mit grossem Fassungsvermögen (`retro-canvas-rucksack-mit-grossem-fassungsverm-839296`): hat inzwischen mehrere Varianten
+- 11 cm PVC-Figur (Rot oder Schwarz) (`11-cm-pvc-figur-rot-oder-schwarz-352960`): hat inzwischen mehrere Varianten
+- Retro Aktentasche aus Rindsleder (`retro-aktentasche-aus-rindsleder-705408`): hat inzwischen mehrere Varianten
+- USB Lade-Rucksack für Business & Freizeit (`usb-lade-rucksack-fur-business-freizeit-834112`): hat inzwischen mehrere Varianten
+- Sitzsack-Hülle für Erwachsene (`sitzsack-hulle-fur-erwachsene-ac28e2`): hat inzwischen mehrere Varianten
+- MiG-35 Kampfjet-Modellanhänger (`mig-35-kampfjet-modellanhanger-416192`): hat inzwischen mehrere Varianten
+- Beruhigendes Halsband für Katzen und Hunde (`beruhigendes-halsband-fur-katzen-und-hunde-619300`): hat inzwischen mehrere Varianten
+- Bluetooth Wireless Game Controller (`bluetooth-wireless-game-controller-823936`): hat inzwischen mehrere Varianten
+- USB Gamepad mit Vibration für PS4/PS5/Xbox (`usb-gamepad-mit-vibration-fur-ps4-ps5-xbox-563328`): hat inzwischen mehrere Varianten
+- Kabelloses Bluetooth Gamepad mit Makro & Gyroskop (`kabelloses-bluetooth-gamepad-mit-makro-gyrosko-458944`): hat inzwischen mehrere Varianten
+- Aufblasbarer Schutzkragen für Hunde (`aufblasbarer-schutzkragen-fur-hunde-607400`): hat inzwischen mehrere Varianten
+- Switch Mini Bluetooth Gamepad (`switch-mini-bluetooth-gamepad-520896`): hat inzwischen mehrere Varianten
+- Kabelloser Bluetooth-Gamepad mit Vibration (`kabelloser-bluetooth-gamepad-mit-vibration-942720`): hat inzwischen mehrere Varianten
+- LED-Hundegeschirr mit Display (`led-hundegeschirr-mit-display-624700`): hat inzwischen mehrere Varianten
+- GameSir X2 Type-C Bluetooth Gamepad (`gamesir-x2-type-c-bluetooth-gamepad-134272`): hat inzwischen mehrere Varianten
+- Sisal-Kratzbaum mit Liegemulde (`sisal-kratzbaum-mit-liegemulde-866688`): nicht mehr aktiv
+- Beissfestes Plüsch-Dinosaurier-Hundespielzeug mit Sound (`beissfestes-plusch-dinosaurier-hundespielzeug-625792`): hat inzwischen mehrere Varianten
+- Intelligentes, automatisches Katzenspielzeug (`intelligentes-automatisches-katzenspielzeug-353536`): hat inzwischen mehrere Varianten
+- Infrarot Dampf-Glätteisen (`infrarot-dampf-glatteisen-bfa686`): hat inzwischen mehrere Varianten
+- Winddichtes Fahrrad-Gesichtstuch (`winddichtes-fahrrad-gesichtstuch-c8b95a`): hat inzwischen mehrere Varianten
+- Kissenhülle Baumwolle gestreift mit Quasten (`kissenhulle-baumwolle-gestreift-mit-quasten-41f423`): hat inzwischen mehrere Varianten
+- Teddy-Samt Kissen mit Stickerei und Quasten (`teddy-samt-kissen-mit-stickerei-und-quasten-9211a9`): hat inzwischen mehrere Varianten
+- Kissenhülle mit Quasten im Boho-Stil (`kissenhulle-mit-quasten-im-boho-stil-335168`): hat inzwischen mehrere Varianten
+- Pinsel-Set für Einsteiger · 6-teilig (`pinsel-set-fur-einsteiger-615200`): hat inzwischen mehrere Varianten
+- Multifunktionales Pilates Fitness Board (`multifunktionales-pilates-fitness-board-615300`): hat inzwischen mehrere Varianten
+- Marokkanisches Fransenkissen mit Zierquasten (`marokkanisches-fransenkissen-mit-zierquasten-774976`): hat inzwischen mehrere Varianten
+- Geknoteter Baumwoll-Kissenbezug (`geknoteter-baumwoll-kissenbezug-836224`): hat inzwischen mehrere Varianten
+- Velo-Rücklicht für Mountain- & Rennvelos (`velo-rucklicht-fur-mountain-rennvelos-602000`): hat inzwischen mehrere Varianten
+- Luminous Mirror & Pinselset (14-teilig) (`luminous-mirror-pinselset-14-teilig-603400`): hat inzwischen mehrere Varianten
+- Patella-Schutzband für Sportler (`patella-schutzband-fur-sportler-609800`): hat inzwischen mehrere Varianten
+- Kniegelenk-Entlastungshilfe für Sport & Fitness (`kniegelenk-entlastungshilfe-fur-sport-fitness-605800`): hat inzwischen mehrere Varianten
+- Wasserfester Augenbrauenstift – 4 Farben (`wasserfester-augenbrauenstift-4-farben-621000`): hat inzwischen mehrere Varianten
+- Plüsch-Bodenmatte «Lazy Mat» (`plusch-bodenmatte-lazy-mat-738368`): hat inzwischen mehrere Varianten
+- Runder Teppich für Stuhl und Boden (`runder-teppich-fur-stuhl-und-boden-382272`): hat inzwischen mehrere Varianten
+- Gewichtheben Kniebeugen Taillenstütze (`gewichtheben-kniebeugen-taillenstutze-645000`): hat inzwischen mehrere Varianten
+- Cahill Lidschatten-Palette – Dunkel & Matt (`cahill-lidschatten-palette-dunkel-matt-604200`): hat inzwischen mehrere Varianten
+- Bauchroller mit automatischem Rückzug (`bauchroller-mit-automatischem-ruckzug-603000`): hat inzwischen mehrere Varianten
+- Aufblasbares Outdoor-Doppelkissen (`aufblasbares-outdoor-doppelkissen-105664`): hat inzwischen mehrere Varianten
+- Rücken-Trainingsband für Frauen (`rucken-trainingsband-fur-frauen-606100`): hat inzwischen mehrere Varianten
+- Klimmzug-Griffhaken für mehr Power (`klimmzug-griffhaken-fur-mehr-power-651600`): hat inzwischen mehrere Varianten
+- Rundes Futonkissen für Meditation & Wohnen (`rundes-futonkissen-fur-meditation-wohnen-795712`): hat inzwischen mehrere Varianten
+- 4-in-1 Multifunktionaler Beauty-Pinsel (`4-in-1-multifunktionaler-beauty-pinsel-c709c3`): hat inzwischen mehrere Varianten
+- Khaki Kissenbezug mit Rüschen & Stickerei (`khaki-kissenbezug-mit-ruschen-stickerei-205120`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Multifunktionale, rutschfeste Spielzeug-Aufbewahrungsmatte (`multifunktionale-rutschfeste-spielzeug-aufbewa-612928`): hat inzwischen mehrere Varianten
+- Handgetufteter Kissenbezug mit Quasten (`handgetufteter-kissenbezug-mit-quasten-539904`): hat inzwischen mehrere Varianten
+- Herren Schulter-Laptop-Rucksack (`herren-schulter-laptop-rucksack-619008`): hat inzwischen mehrere Varianten
+- USB Lade-Rucksack für Damen und Herren (`usb-lade-rucksack-fur-damen-und-herren-512384`): hat inzwischen mehrere Varianten
+- 5-teiliges Make-up Pinselset „Small Waist“ (`5-teiliges-make-up-pinselset-small-waist-b4bd55`): hat inzwischen mehrere Varianten
+- Gürteltasche aus Leder für Herren (`gurteltasche-aus-leder-fur-herren-074688`): hat inzwischen mehrere Varianten
+- Atmungsaktiver Haustier-Rucksack für unterwegs (`atmungsaktiver-haustier-rucksack-fur-unterwegs-529792`): hat inzwischen mehrere Varianten
+- Oktopus-Kuschelkissen, 45 cm (`oktopus-kuschelkissen-45-cm-777664`): hat inzwischen mehrere Varianten
+- Sofaüberwurf mit Chaise Longue, Grau (`sofauberwurf-mit-chaise-longue-grau-105024`): hat inzwischen mehrere Varianten
+- Solar-Laderegler für Strassenlampen (`solar-laderegler-fur-strassenlampen-789376`): hat inzwischen mehrere Varianten
+- Doppelhaken für Perücken (`doppelhaken-fur-perucken-615900`): hat inzwischen mehrere Varianten
+- Kreuzbit-Schraubendreher-Set mit starkem Magnet (`kreuzbit-schraubendreher-set-mit-starkem-magne-611300`): hat inzwischen mehrere Varianten
+- Tragbares Gummiseil für Wassersport (`tragbares-gummiseil-fur-wassersport-626900`): hat inzwischen mehrere Varianten
+- Zeltleine-Spanner aus Aluminiumlegierung (`zeltleine-spanner-aus-aluminiumlegierung-625200`): hat inzwischen mehrere Varianten
+- Samtiges Hundehalsband-Set mit Leine und Schleife (`samtiges-hundehalsband-set-mit-leine-und-schle-621500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mesh Strandtasche mit Reissverschluss (`mesh-strandtasche-mit-reissverschluss-634900`): hat inzwischen mehrere Varianten
+- Halsband und Leine für Hunde (`halsband-und-leine-fur-hunde-624200`): hat inzwischen mehrere Varianten
+- Hundehalsband gravierbar aus Sofaleder (`hundehalsband-gravierbar-aus-sofaleder-611600`): nicht mehr aktiv
+- Nordic Cold Pattern Glas-Dekanter Diamant-Design (`nordic-cold-pattern-glas-dekanter-diamant-desi-699008`): hat inzwischen mehrere Varianten
+- Keramik-Schere für Babynahrung unterwegs (`keramik-schere-fur-babynahrung-unterwegs-904320`): hat inzwischen mehrere Varianten
+- Niedliches Halstuch für Haustiere im Schottenmuster (`niedliches-halstuch-fur-haustiere-im-schottenm-610800`): hat inzwischen mehrere Varianten
+- Keramik Suppenschale mit Doppelgriff (`keramik-suppenschale-mit-doppelgriff-370624`): hat inzwischen mehrere Varianten
+- Halsband für Hunde und Katzen (`halsband-fur-hunde-und-katzen-611400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Halsband und Leine Set für Hunde (`halsband-und-leine-set-fur-hunde-612900`): hat inzwischen mehrere Varianten
+- Keramik Pfeffer- und Gewürzmühle (`keramik-pfeffer-und-gewurzmuhle-844928`): hat inzwischen mehrere Varianten
+- Teddy-Kragen (`teddy-kragen-621000`): hat inzwischen mehrere Varianten
+- Urne für Tierasche – Kiefernholz mit Kreuz (`urne-fur-tierasche-kiefernholz-mit-kreuz-625900`): hat inzwischen mehrere Varianten
+- Urne für Tierasche mit Pfotenabdruck (`urne-fur-tierasche-mit-pfotenabdruck-635800`): hat inzwischen mehrere Varianten
+- Staub- und feuchtigkeitsdichte Kleidersäcke (`staub-und-feuchtigkeitsdichte-kleidersacke-634300`): hat inzwischen mehrere Varianten
+- Dampfdüse für Kaffeemaschine (`dampfduse-fur-kaffeemaschine-513280`): hat inzwischen mehrere Varianten
+- Kupfer Teekessel 1.7L (`kupfer-teekessel-1-7l-230336`): hat inzwischen mehrere Varianten
+- Schmuckkästchen für Ringe, Ketten, Ohrringe (`schmuckkastchen-fur-ringe-ketten-ohrringe-630400`): hat inzwischen mehrere Varianten
+- Stifte- und Pinselhalter Schmetterling (`stifte-und-pinselhalter-schmetterling-612100`): hat inzwischen mehrere Varianten
+- Kabellose elektrische Spülbürste (`kabellose-elektrische-spulburste-515904`): hat inzwischen mehrere Varianten
+- LED Leuchthalsband für Hunde, 7 Farben (`led-leuchthalsband-fur-hunde-7-farben-617100`): hat inzwischen mehrere Varianten
+- Schlüsselbrett aus Massivholz (`schlusselbrett-aus-massivholz-612700`): hat inzwischen mehrere Varianten
+- Elektrische Lunchbox aus Edelstahl (`elektrische-lunchbox-aus-edelstahl-628480`): SKU ist nicht mehr CJ-<pid> ('CJYD197182303CX') — schon umgestellt?
+- Hakenleiste für Schranktüren und Wände (`hakenleiste-fur-schrankturen-und-wande-634900`): hat inzwischen mehrere Varianten
+- Grosser Rucksack für Studium und Freizeit (`grosser-rucksack-fur-studium-und-freizeit-459456`): hat inzwischen mehrere Varianten
+- Beissfester Quietschball für Hunde (`beissfester-quietschball-fur-hunde-638912`): hat inzwischen mehrere Varianten
+- Crossbody-Schultertasche für Herren (`crossbody-schultertasche-fur-herren-907840`): hat inzwischen mehrere Varianten
+- Intelligente ölfreie Heissluftfritteuse 6L (`intelligente-olfreie-heissluftfritteuse-6l-063552`): nicht mehr aktiv
+- Leuchtendes Nylon-Hundehalsband für die Nacht (`leuchtendes-nylon-hundehalsband-fur-die-nacht-611200`): hat inzwischen mehrere Varianten
+- Pheromon Halsband für Haustiere, 3er-Pack (`pheromon-halsband-fur-haustiere-3er-pack-633200`): hat inzwischen mehrere Varianten
+- Monster-Hundespielzeug mit Sound (`monster-hundespielzeug-mit-sound-29b2da`): hat inzwischen mehrere Varianten
+- Fellball Deko-Kissen für Sofa (`fellball-deko-kissen-fur-sofa-807872`): hat inzwischen mehrere Varianten
+- Kleiner Teppich (`kleiner-teppich-444864`): hat inzwischen mehrere Varianten
+- Boho Kissenhülle aus Baumwolle (`boho-kissenhulle-aus-baumwolle-606720`): hat inzwischen mehrere Varianten
+- Flow Kissen mit Quasten, gestreift (`flow-kissen-mit-quasten-gestreift-764480`): hat inzwischen mehrere Varianten
+- Sofa-Überwurf aus Mischgewebe (`sofa-uberwurf-aus-mischgewebe-873664`): hat inzwischen mehrere Varianten
+- Kissenbezug American Retro, geometrisch (`kissenbezug-american-retro-geometrisch-576704`): hat inzwischen mehrere Varianten
+- Silikon-Topfuntersetzer für den Haushalt (`silikon-topfuntersetzer-fur-den-haushalt-261568`): hat inzwischen mehrere Varianten
+- Simulation Katzenrucksack-Puppe (`simulation-katzenrucksack-puppe-221248`): hat inzwischen mehrere Varianten
+- Katzen Kratzbaum mit Emoji-Design (`katzen-kratzbaum-mit-emoji-design-309696`): hat inzwischen mehrere Varianten
+- Bestickter Kissenbezug mit Fransen (`bestickter-kissenbezug-mit-fransen-478464`): hat inzwischen mehrere Varianten
+- Sofa- und Sesselbezug (`sofa-und-sesselbezug-477632`): hat inzwischen mehrere Varianten
+- Plüsch Beissspielzeug für Katzen und Hunde (`plusch-beissspielzeug-fur-katzen-und-hunde-521536`): hat inzwischen mehrere Varianten
+- Boho-Kissenbezug mit Füllung (`boho-kissenbezug-mit-fullung-758592`): hat inzwischen mehrere Varianten
+- RC-Rennboot "Speed Water" (`rc-rennboot-speed-water-013376`): hat inzwischen mehrere Varianten
+- Bohemian National Zierkissen (`bohemian-national-zierkissen-741568`): hat inzwischen mehrere Varianten
+- Mini-Drohne mit 4K Kamera und langer Flugzeit (`mini-drohne-mit-4k-kamera-und-langer-flugzeit-611392`): hat inzwischen mehrere Varianten
+- Mini RC Helikopter für Kinder (`mini-rc-helikopter-fur-kinder-103168`): hat inzwischen mehrere Varianten
+- Marokkanisches Kissen mit Quasten (`marokkanisches-kissen-mit-quasten-890688`): hat inzwischen mehrere Varianten
+- Baumwoll-Leinen Kissen, Lendenkissen (`baumwoll-leinen-kissen-lendenkissen-463424`): hat inzwischen mehrere Varianten
+- Gesteppter Kissenbezug aus Spitze (`gesteppter-kissenbezug-aus-spitze-317952`): hat inzwischen mehrere Varianten
+- Leuchtende UFO-Drohne für Kinder (`leuchtende-ufo-drohne-fur-kinder-844608`): nicht mehr aktiv
+- Jacquard Kissenbezug – Hotel-Stil (`jacquard-kissenbezug-hotel-stil-874112`): hat inzwischen mehrere Varianten
+- RC-Gleitflugzeug für Kinder (`rc-gleitflugzeug-fur-kinder-196096`): hat inzwischen mehrere Varianten
+- Luxuriöses Kissen mit Blumenmuster (`luxurioses-kissen-mit-blumenmuster-023168`): hat inzwischen mehrere Varianten
+- Fliegende Vogel-Drohne (`fliegende-vogel-drohne-de4165`): hat inzwischen mehrere Varianten
+- Kissenbezug aus Kunstseide (`kissenbezug-aus-kunstseide-248576`): hat inzwischen mehrere Varianten
+- Dekorativer Kissenbezug aus Samt (`dekorativer-kissenbezug-aus-samt-937280`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- RC Dinosaurier mit Musik, Tanz & Sprayfunktion (`rc-dinosaurier-mit-musik-tanz-sprayfunktion-d6af30`): hat inzwischen mehrere Varianten
+- Schaumstoff Drohne mit LED und Fernsteuerung (`schaumstoff-drohne-mit-led-und-fernsteuerung-605500`): hat inzwischen mehrere Varianten
+- FPV Racing Flower Flying Paddle Blade (`fpv-racing-flower-flying-paddle-blade-620200`): hat inzwischen mehrere Varianten
+- Interaktives Anti-Schling-Spielzeug für Hunde (`interaktives-anti-schling-spielzeug-fur-hunde-b5228d`): hat inzwischen mehrere Varianten
+- Elastischer Sofabezug mit Blumenmuster (`elastischer-sofabezug-mit-blumenmuster-015552`): hat inzwischen mehrere Varianten
+- Kissenhülle «Landhaus Blumen & Vögel» (`kissenhulle-landhaus-blumen-vogel-118912`): hat inzwischen mehrere Varianten
+- Gepolstertes Stroh-Sitzkissen für Erker (`gepolstertes-stroh-sitzkissen-fur-erker-399232`): hat inzwischen mehrere Varianten
+- Tischdecke mit Muster für Couch- und Esstisch (`tischdecke-mit-muster-fur-couch-und-esstisch-340416`): hat inzwischen mehrere Varianten
+- Magnetisches 3-in-1 Wireless Ladegerät für Apple (`magnetisches-3-in-1-wireless-ladegerat-fur-app-919552`): hat inzwischen mehrere Varianten
+- Wasserdichte Leucht-Quarzuhr für Herren (`wasserdichte-leucht-quarzuhr-fur-herren-616400`): hat inzwischen mehrere Varianten
+- Mori Style Rucksack mit grossem Fassungsvermögen (`mori-style-rucksack-mit-grossem-fassungsvermog-183552`): hat inzwischen mehrere Varianten
+- Herren-Armbanduhr im Casual-Look (`herren-armbanduhr-im-casual-look-622000`): hat inzwischen mehrere Varianten
+- Rindsleder-Rucksack für Herren im Retro-Stil (`rindsleder-rucksack-fur-herren-im-retro-stil-174016`): hat inzwischen mehrere Varianten
+- Multifunktionale, wasserdichte Quarzuhr (`multifunktionale-wasserdichte-quarzuhr-619600`): hat inzwischen mehrere Varianten
+- Quarz-Armbanduhr für Sie & Ihn mit Strass (`quarz-armbanduhr-fur-sie-ihn-mit-strass-623800`): hat inzwischen mehrere Varianten
+- Ovale Quarzuhr mit Lederarmband (`ovale-quarzuhr-mit-lederarmband-617300`): hat inzwischen mehrere Varianten
+- PU Leder Rucksack für Herren (`pu-leder-rucksack-fur-herren-293184`): hat inzwischen mehrere Varianten
+- Wasserdichte Leuchtende Herrenuhr (`wasserdichte-leuchtende-herrenuhr-607100`): hat inzwischen mehrere Varianten
+- Business Notebook Rucksack (`business-notebook-rucksack-850176`): hat inzwischen mehrere Varianten
+- Kabelloses Desktop-Ladegerät für Smartphones (`kabelloses-desktop-ladegerat-fur-smartphones-245312`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 8-in-1 Stylingkamm & Anti-Warp Lockenwickler (`8-in-1-stylingkamm-anti-warp-lockenwickler-967936`): hat inzwischen mehrere Varianten
+- Magnetisches 3-in-1 Lade- und Datenkabel (`magnetisches-3-in-1-lade-und-datenkabel-017408`): hat inzwischen mehrere Varianten
+- Outdoor Freizeit Kletterrucksack (`outdoor-freizeit-kletterrucksack-745344`): hat inzwischen mehrere Varianten
+- Mini USB Lockenstab & Glätteisen (`mini-usb-lockenstab-glatteisen-311232`): hat inzwischen mehrere Varianten
+- Digitales 3-Port USB-Ladegerät mit Display (`digitales-3-port-usb-ladegerat-mit-display-057920`): hat inzwischen mehrere Varianten
+- Multifunktionaler Desktop-Ständer mit Wireless Charging (`multifunktionaler-desktop-stander-mit-wireless-932992`): hat inzwischen mehrere Varianten
+- Hip-Hop Quarzuhr mit römischen Ziffern (`hip-hop-quarzuhr-mit-romischen-ziffern-628600`): hat inzwischen mehrere Varianten
+- 3-in-1 magnetisches Wireless-Ladegerät mit Nachtlicht (`3-in-1-magnetisches-wireless-ladegerat-mit-nac-925632`): hat inzwischen mehrere Varianten
+- Herrenuhr mit Kalender (`herrenuhr-mit-kalender-601800`): hat inzwischen mehrere Varianten
+- Faltbares 4-in-1 Wireless-Ladegerät, 18W (`faltbares-4-in-1-wireless-ladegerat-18w-635136`): hat inzwischen mehrere Varianten
+- Kabelloser 2-in-1 Anion Haarglätter (`kabelloser-2-in-1-anion-haarglatter-297856`): hat inzwischen mehrere Varianten
+- Herren Quarzuhr mit Datum, Edelstahl (`herren-quarzuhr-mit-datum-edelstahl-621700`): hat inzwischen mehrere Varianten
+- Mini Akku-Haarglätter (`mini-akku-haarglatter-967936`): hat inzwischen mehrere Varianten
+- Kreuzstich-Stickgarn-Set (`kreuzstich-stickgarn-set-11a759`): hat inzwischen mehrere Varianten
+- Quarz-Herrenuhr mit Doppeldarstellung und Edelstahlarmband (`quarz-herrenuhr-mit-doppeldarstellung-und-edel-626200`): hat inzwischen mehrere Varianten
+- Cartoon Stoffbild Stickset (`cartoon-stoffbild-stickset-9bd335`): hat inzwischen mehrere Varianten
+- Horizontaler Ring mit Gravur (`horizontaler-ring-mit-gravur-638200`): nicht mehr aktiv
+- Malen nach Zahlen – Landschaft, Tier oder Blume (`digitales-olgemalde-landschaft-tier-oder-blume-223040`): hat inzwischen mehrere Varianten
+- Unendlicher Geburtsstein-Ring mit Namen (`unendlicher-geburtsstein-ring-mit-namen-624600`): nicht mehr aktiv
+- Retro Ring mit Geburtssteinen (`retro-ring-mit-geburtssteinen-605600`): hat inzwischen mehrere Varianten
+- Muttertags-Ring mit Rohstein (`muttertags-ring-mit-rohstein-621600`): Variante-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Herz-Armband aus Edelstahl (`herz-armband-aus-edelstahl-617600`): hat inzwischen mehrere Varianten
+- LED Silikon Photon Gesichtsmaske (`led-silikon-photon-gesichtsmaske-623400`): hat inzwischen mehrere Varianten
+- Blossom Damenuhr – Wasserdicht mit Blumenmuster (`blossom-damenuhr-wasserdicht-mit-blumenmuster-631500`): hat inzwischen mehrere Varianten
+- Vintage Schlangenknochen-Armband mit Strass (`vintage-schlangenknochen-armband-mit-strass-605800`): hat inzwischen mehrere Varianten
+- Grafikkarten-Halterung L-Typ (`grafikkarten-halterung-l-typ-613400`): hat inzwischen mehrere Varianten
+- Massage Gun Deep Vibration (`massage-gun-deep-vibration-521216`): hat inzwischen mehrere Varianten
+- Silikon-Eiswürfelbox mit Deckel (`silikon-eiswurfelbox-mit-deckel-137216`): hat inzwischen mehrere Varianten
+- Picknick-Kochset für 4-5 Personen (`picknick-kochset-fur-4-5-personen-650240`): hat inzwischen mehrere Varianten
+- Maniküre Staubabsauger für den Schreibtisch (`manikure-staubabsauger-fur-den-schreibtisch-609900`): hat inzwischen mehrere Varianten
+- Tiger Eye Leopard Print Kunstnägel (`tiger-eye-leopard-print-kunstnagel-615600`): hat inzwischen mehrere Varianten
+- Gel-Nagelverlängerungs-Set (`gel-nagelverlangerungs-set-c9b287`): hat inzwischen mehrere Varianten
+- Japanische Messenger Bag für Herren (`japanische-messenger-bag-fur-herren-738048`): hat inzwischen mehrere Varianten
+- Canvas Schultertasche "All-match" mit grosser Kapazität (`canvas-schultertasche-all-match-mit-grosser-ka-644608`): nicht mehr aktiv
+- Hohl-Spielball für Hunde & Katzen (`hohl-spielball-fur-hunde-katzen-123328`): hat inzwischen mehrere Varianten
+- Kratzbaum mit Sisal und Spielball (`kratzbaum-mit-sisal-und-spielball-214016`): nicht mehr aktiv
+- Lade-Kit für GPD Handhelds · Ladegerät + Datenkabel (`lade-kit-fuer-gpd-handhelds-753152`): hat inzwischen mehrere Varianten
+- Interaktiver Spielball für Haustiere mit Fernbedienung (`interaktiver-spielball-fur-haustiere-mit-fernb-268032`): KI-Übersetzung fehlt/abgelehnt: ['Self Hi', 'Remote Control']
+- Tierisches Stickkissen aus Baumwoll-Canvas (`tierisches-stickkissen-aus-baumwoll-canvas-612700`): hat inzwischen mehrere Varianten
+- Minimalistisches Kissen mit Katzen-Stickerei (`minimalistisches-kissen-mit-katzen-stickerei-611000`): hat inzwischen mehrere Varianten
+- Elastischer Sofabezug für alle Jahreszeiten (`elastischer-sofabezug-fur-alle-jahreszeiten-953536`): hat inzwischen mehrere Varianten
+- Kaffeebohnen-Vorratsdose (`kaffeebohnen-vorratsdose-661120`): hat inzwischen mehrere Varianten
+- Ultraschall-Reiniger für Früchte & Gemüse (`ultraschall-reiniger-fur-fruchte-gemuse-199296`): hat inzwischen mehrere Varianten
+- Anti-Kick-Decke mit Ärmeln (`anti-kick-decke-mit-armeln-558976`): hat inzwischen mehrere Varianten
+- Nordische Strickdecke mit Quasten (`nordische-strickdecke-mit-quasten-002112`): hat inzwischen mehrere Varianten
+- Kissenbezug mit Quasten und Tufting (`kissenbezug-mit-quasten-und-tufting-427520`): hat inzwischen mehrere Varianten
+- Boho Kissenhülle mit Quasten (`boho-kissenhulle-mit-quasten-371904`): hat inzwischen mehrere Varianten
+- Quarz-Business-Uhr mit 3 kleinen Zeigern (`quarz-business-uhr-mit-3-kleinen-zeigern-627200`): hat inzwischen mehrere Varianten
+- Multifunktionale Herren-Quarzuhr, leuchtend (`multifunktionale-herren-quarzuhr-leuchtend-624100`): hat inzwischen mehrere Varianten
+- Geburtsstein-Ring mit verschiedenen Formen (`geburtsstein-ring-mit-verschiedenen-formen-612100`): hat inzwischen mehrere Varianten
+- Geburtsstein-Blumenring für Mütter (`geburtsstein-blumenring-fur-mutter-625500`): Variante-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Profi-UAV mit HD-Kamera (`profi-uav-mit-hd-kamera-bb5c4a`): hat inzwischen mehrere Varianten
+- Geburtsstein-Armband – Geometrischer Würfel (`geburtsstein-armband-geometrischer-wurfel-613200`): nicht mehr aktiv
+- Kopfbedeckung für Outdoor-Aktivitäten · 27 × 32 cm (`shadow-warrior-headgear-3babaa`): hat inzwischen mehrere Varianten
+- Granitbohrer mit Sechskantschaft (`granitbohrer-mit-sechskantschaft-604800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mini Handventilator mit Sprühbefeuchtung & Powerbank (`mini-handventilator-mit-spruhbefeuchtung-power-470016`): hat inzwischen mehrere Varianten
+- Sofa-Kissenbezug mit Weihnachts-Digitaldruck (`sofa-kissenbezug-mit-weihnachts-digitaldruck-888832`): hat inzwischen mehrere Varianten
+- Futterautomat mit Kamera für Katzen, 6L (`futterautomat-mit-kamera-fur-katzen-6l-619900`): hat inzwischen mehrere Varianten
+- Erhöhter, verstellbarer Futternapf für Hunde (`erhohter-verstellbarer-futternapf-fur-hunde-603200`): KI-Übersetzung fehlt/abgelehnt: ['Double Stainless Steel', 'Slow Food']
+- Herren Chronograph Sportuhr mit PU-Armband (`herren-chronograph-sportuhr-mit-pu-armband-613100`): hat inzwischen mehrere Varianten
+- Elektrischer Multifunktions-Zerkleinerer (`elektrischer-multifunktions-zerkleinerer-747008`): hat inzwischen mehrere Varianten
+- Antihaft-Hotpot mit Trennwand für Gas- und Induktion (`antihaft-hotpot-mit-trennwand-fur-gas-und-indu-623300`): Typ-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Antihaft Silikon Küchenhelfer Set (`antihaft-silikon-kuchenhelfer-set-602100`): hat inzwischen mehrere Varianten
+- Armband aus Edelstahl, verschiedene Farben (`armband-aus-edelstahl-verschiedene-farben-635100`): KI-Übersetzung fehlt/abgelehnt: ['A style', 'B style', 'C style', 'D style']
+- Multifunktionales 3-teiliges Edelstahl-Schüssel-Set (`multifunktionales-3-teiliges-edelstahl-schusse-618600`): hat inzwischen mehrere Varianten
+- Kupfer Wasserhahn, Gold-Optik (`kupfer-wasserhahn-gold-optik-621600`): hat inzwischen mehrere Varianten
+- Plüsch-Rucksack mit Hasenohren für Kinder (`plusch-rucksack-mit-hasenohren-fur-kinder-201408`): hat inzwischen mehrere Varianten
+- Duschkopfhalterung, verstellbar (`duschkopfhalterung-verstellbar-611900`): hat inzwischen mehrere Varianten
+- Elektrischer Drehteller für Produktpräsentationen (`elektrischer-drehteller-fur-produktprasentatio-090496`): hat inzwischen mehrere Varianten
+- Outdoor Taktik 5-teiliges Hundegeschirr-Set (`outdoor-taktik-5-teiliges-hundegeschirr-set-626700`): hat inzwischen mehrere Varianten
+- Verstellbares Katzen-Geschirr mit Leine (`verstellbares-katzen-geschirr-mit-leine-602300`): hat inzwischen mehrere Varianten
+- Add Water Luftbefeuchter 3L mit Aroma-Funktion (`add-water-luftbefeuchter-3l-mit-aroma-funktion-845056`): kein EU-Stecker bei CJ
+- Samt Kissenhülle mit Geometrischem Muster (`samt-kissenhulle-mit-geometrischem-muster-832704`): hat inzwischen mehrere Varianten
+- Herren-Armbanduhr im sportlichen Design (`herren-armbanduhr-im-sportlichen-design-612400`): hat inzwischen mehrere Varianten
+- Ultraflache Herrenuhr wasserdicht, leuchtend (`ultraflache-herrenuhr-wasserdicht-leuchtend-625900`): nicht mehr aktiv
+- Multifunktionaler Outdoor-Rucksack (`multifunktionaler-outdoor-rucksack-799296`): hat inzwischen mehrere Varianten
+- Regenbogen Zirkonia Ring aus Edelstahl (`regenbogen-zirkonia-ring-aus-edelstahl-600000`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Laptop-Tasche für Herren (`laptop-tasche-fur-herren-121536`): hat inzwischen mehrere Varianten
+- 67W GaN 3-Port Schnellladegerät (`67w-gan-3-port-schnellladegerat-779968`): hat inzwischen mehrere Varianten
+- Zerrspielzeug aus Baumwollseil (`zerrspielzeug-aus-baumwollseil-602000`): hat inzwischen mehrere Varianten
+- Oxford Rucksack für Sport und Freizeit (`oxford-rucksack-fur-sport-und-freizeit-229248`): hat inzwischen mehrere Varianten
+- Multifunktionale Kamera-Umhängetasche (`multifunktionale-kamera-umhangetasche-950400`): hat inzwischen mehrere Varianten
+- Vintage Canvas Rucksack für Alltag & Reise (`vintage-canvas-rucksack-fur-alltag-reise-094272`): hat inzwischen mehrere Varianten
+- Zahnpflege-Spielball für Hunde (`zahnpflege-spielball-fur-hunde-601200`): hat inzwischen mehrere Varianten
+- Interaktives Latex-Molarspielzeug (`interaktives-latex-molarspielzeug-850720`): hat inzwischen mehrere Varianten
+- GaN 30W Ladegerät mit Dual Port (`gan-30w-ladegerat-mit-dual-port-880896`): hat inzwischen mehrere Varianten
+- Hipster Mini Crossbody Bag (`hipster-mini-crossbody-bag-296448`): hat inzwischen mehrere Varianten
+- Interaktive Katzenmaus mit Ladefunktion (`interaktive-katzenmaus-mit-ladefunktion-620500`): hat inzwischen mehrere Varianten
+- Elektrische Spielzeugmaus für Katzen (`elektrische-spielzeugmaus-fur-katzen-628200`): hat inzwischen mehrere Varianten
+- Handgemachter Federfächer «Zhuge Liang» (`handgemachter-federfacher-zhuge-liang-617400`): hat inzwischen mehrere Varianten
+- Elektrische Grillplatte und Hot Pot (`elektrische-grillplatte-und-hot-pot-624300`): hat inzwischen mehrere Varianten
+- Nordischer Kissenbezug aus Baumwoll-Leinen (`nordischer-kissenbezug-aus-baumwoll-leinen-647936`): KI-Übersetzung fehlt/abgelehnt: ['Light Blue', 'Grey Green', 'Hemp Color', 'Graphite Grey']
+- Tragbarer Hüftventilator für Sommerhitze (`tragbarer-huftventilator-fur-sommerhitze-627000`): hat inzwischen mehrere Varianten
+- Vier Jahreszeiten Kissenbezug Baumwoll-Leinen (`vier-jahreszeiten-kissenbezug-baumwoll-leinen-939008`): nicht mehr aktiv
+- Leinen Kissenbezug fürs Sofa (`leinen-kissenbezug-furs-sofa-993344`): hat inzwischen mehrere Varianten
+- 7KW AC Ladestation für E-Fahrzeuge (GBT) (`7kw-ac-ladestation-fur-e-fahrzeuge-gbt-602500`): nicht mehr aktiv
+- Elastischer Sofabezug «Four Seasons» (`elastischer-sofabezug-four-seasons-374272`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Polster für Stühle (`polster-fur-stuhle-845632`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Herrenuhr Stahl Leder (`herrenuhr-stahl-leder-620000`): hat inzwischen mehrere Varianten
+- Olevs Quarzuhr für Damen (`olevs-quarzuhr-fur-damen-629500`): hat inzwischen mehrere Varianten
+- Ultraflache Quarzuhr, rechteckig (`ultraflache-quarzuhr-rechteckig-619000`): hat inzwischen mehrere Varianten
+- Mechanische Herrenuhr – Business & Freizeit (`mechanische-herrenuhr-business-freizeit-625400`): hat inzwischen mehrere Varianten
+- Quarz-Herrenuhr mit Farbverlauf & Kristallen (`quarz-herrenuhr-mit-farbverlauf-kristallen-610500`): hat inzwischen mehrere Varianten
+- Wasserdichte Luxus-Armbanduhr mit grossem Zifferblatt (`wasserdichte-luxus-armbanduhr-mit-grossem-ziff-618200`): hat inzwischen mehrere Varianten
+- Magnetische Aufhängungsuhr (`magnetische-aufhangungsuhr-628400`): hat inzwischen mehrere Varianten
+- Multifunktions- Quarzuhr für Herren mit Edelstahlarmband (`multifunktions-quarzuhr-fur-herren-mit-edelsta-628700`): hat inzwischen mehrere Varianten
+- Herren Business-Armbanduhr, Leder, Leuchtzeiger (`herren-business-armbanduhr-leder-leuchtzeiger-617900`): hat inzwischen mehrere Varianten
+- Hip Hop Quarzuhr mit bunten Kristallen (`hip-hop-quarzuhr-mit-bunten-kristallen-607200`): hat inzwischen mehrere Varianten
+- Hollow Belt Casual Herrenuhr (`hollow-belt-casual-herrenuhr-617100`): hat inzwischen mehrere Varianten
+- Handy- & Tablet-Ladegerät (`handy-tablet-ladegerat-616100`): hat inzwischen mehrere Varianten
+- Edelstahl Armband mit bunten Zirkonia (`edelstahl-armband-mit-bunten-zirkonia-617700`): hat inzwischen mehrere Varianten
+- Leichter Strick-Kimono für Damen (`leichter-strick-kimono-fur-damen-615100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Vielseitiger Damenring mit Zirkonia (`vielseitiger-damenring-mit-zirkonia-622100`): hat inzwischen mehrere Varianten
+- Faltbare Outdoor-Box mit Holzdeckel (`faltbare-outdoor-box-mit-holzdeckel-624800`): hat inzwischen mehrere Varianten
+- Ultraleichte, wasserdichte Picknickdecke (`ultraleichte-wasserdichte-picknickdecke-637300`): hat inzwischen mehrere Varianten
+- Magisches Katzenkratzbrett mit Orgel-Design (`magisches-katzenkratzbrett-mit-orgel-design-709120`): hat inzwischen mehrere Varianten
+- Transparenter Organizer für Schubladen (`transparenter-organizer-fur-schubladen-635800`): hat inzwischen mehrere Varianten
+- Rollender Messerschärfer mit Diamantbeschichtung (`rollender-messerscharfer-mit-diamantbeschichtu-627600`): CJ-Antwort ungültig (code 1602002: Product has been removed from shelves, pid:24090203410116276)
+- Schutzmatte für Küchen- und Badschränke (`schutzmatte-fur-kuchen-und-badschranke-607000`): hat inzwischen mehrere Varianten
+- Weihnachtsschmuck für Katzen (`weihnachtsschmuck-fur-katzen-795072`): hat inzwischen mehrere Varianten
+- Metall-Ablage für Spülbecken (`metall-ablage-fur-spulbecken-611500`): hat inzwischen mehrere Varianten
+- Antlers Katzenbett aus Massivholz (`antlers-katzenbett-aus-massivholz-612000`): hat inzwischen mehrere Varianten
+- Antibakterielles Schneidebrett aus Titan und Ebenholz (`antibakterielles-schneidebrett-aus-titan-und-e-629800`): hat inzwischen mehrere Varianten
+- Keramik Seifenspender mit Pumpfunktion (`keramik-seifenspender-mit-pumpfunktion-617000`): hat inzwischen mehrere Varianten
+- Messbecher- & Löffel-Set mit Skala · 13-teilig (`messbecher-loffel-set-mit-skala-605500`): hat inzwischen mehrere Varianten
+- Wasserdichter Outdoor Rucksack für Herren (`wasserdichter-outdoor-rucksack-fur-herren-238272`): hat inzwischen mehrere Varianten
+- Kinderrucksack Superleicht (`kinderrucksack-superleicht-330048`): hat inzwischen mehrere Varianten
+- Trolley Rucksack Ultraleicht – Grosses Volumen (`trolley-rucksack-ultraleicht-grosses-volumen-195776`): hat inzwischen mehrere Varianten
+- Business Commute Rucksack 3er-Set (`business-commute-rucksack-3er-set-063808`): hat inzwischen mehrere Varianten
+- Wasserdichte Anti-Rutsch Hundeschuhe · 4 Stück (`wasserdichte-anti-rutsch-hundeschuhe-620900`): hat inzwischen mehrere Varianten
+- Vocal Rugby Haustierspielzeug aus Naturkautschuk (`vocal-rugby-haustierspielzeug-aus-naturkautsch-068928`): hat inzwischen mehrere Varianten
+- Elektrischer Spielball für Haustiere (`elektrischer-spielball-fur-haustiere-607600`): hat inzwischen mehrere Varianten
+- Motorrad Rucksack – Hartschale (`motorrad-rucksack-hartschale-619400`): hat inzwischen mehrere Varianten
+- Retro Canvas Businesstasche für Herren (`retro-canvas-businesstasche-fur-herren-617700`): hat inzwischen mehrere Varianten
+- Hunde-Futterball, bissfest (`hunde-futterball-bissfest-611200`): hat inzwischen mehrere Varianten
+- Sitzkissen Daisy aus Baumwoll-Leinen (`sitzkissen-daisy-aus-baumwoll-leinen-143744`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Bein- und Kniekissen mit Kühlfunktion (`bein-und-kniekissen-mit-kuhlfunktion-605200`): hat inzwischen mehrere Varianten
+- Ionen-Haarglättungsbürste (`ionen-haarglattungsburste-6be8ed`): kein EU-Stecker bei CJ
+- Induktions-Marienkäfer für Kinder (`induktions-marienkafer-fur-kinder-9b50af`): hat inzwischen mehrere Varianten
+- Chenille Fussmatte – saugstark & rutschfest (`chenille-fussmatte-saugstark-rutschfest-628600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Hundebett für alle Jahreszeiten (`hundebett-fur-alle-jahreszeiten-025408`): hat inzwischen mehrere Varianten
+- Kindergeschirr-Set aus Silikon, 11-teilig (`kindergeschirr-set-aus-silikon-11-teilig-622900`): hat inzwischen mehrere Varianten
+- Silikon Küchenhelfer Set mit Holzgriff, 12-teilig (`silikon-kuchenhelfer-set-mit-holzgriff-12-teil-621900`): hat inzwischen mehrere Varianten
+- Dekokissen für Sofa und Bett (`dekokissen-fur-sofa-und-bett-618600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Outdoor Rucksack für Velo und Wandern (`outdoor-rucksack-fur-velo-und-wandern-619900`): hat inzwischen mehrere Varianten
+- Memory Foam Stuhlkissen für langes Sitzen (`memory-foam-stuhlkissen-fur-langes-sitzen-943680`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 3D Stereoskopischer Rucksack für Kinder (`3d-stereoskopischer-rucksack-fur-kinder-607400`): hat inzwischen mehrere Varianten
+- Samtkissen für Sofa, Stuhl oder Boden (`samtkissen-fur-sofa-stuhl-oder-boden-824512`): hat inzwischen mehrere Varianten
+- Schulrucksack für Alltag und Reisen (`schulrucksack-fur-alltag-und-reisen-628300`): hat inzwischen mehrere Varianten
+- Kinder Pyjama-Set aus Flanell (`kinder-pyjama-set-aus-flanell-87c149`): hat inzwischen mehrere Varianten
+- Mini Corn Lockenstab für mehr Volumen (`mini-corn-lockenstab-fur-mehr-volumen-011264`): hat inzwischen mehrere Varianten
+- Mini Glättbürste mit USB-Ladefunktion (`mini-glattburste-mit-usb-ladefunktion-385728`): hat inzwischen mehrere Varianten
+- Lederarmband mit Herz-Design für Smartwatches (`lederarmband-mit-herz-design-fur-smartwatches-261184`): hat inzwischen mehrere Varianten
+- Lederarmband mit Dreiecksverschluss für Smartwatches (`lederarmband-mit-dreiecksverschluss-fur-smartw-698496`): hat inzwischen mehrere Varianten
+- Atmungsaktive Denim-Leine für Hunde (`atmungsaktive-denim-leine-fur-hunde-609100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Rustikales Kissen für stilvolles Wohnen (`rustikales-kissen-fur-stilvolles-wohnen-617000`): hat inzwischen mehrere Varianten
+- Rundes Nackenkissen aus Memory Foam (`rundes-nackenkissen-aus-memory-foam-620500`): hat inzwischen mehrere Varianten
+- New Nordic Kissenhülle mit Stickerei (`new-nordic-kissenhulle-mit-stickerei-531776`): hat inzwischen mehrere Varianten
+- New Nordic Kissenbezug mit Quasten (`new-nordic-kissenbezug-mit-quasten-299648`): hat inzwischen mehrere Varianten
+- Esszimmerstuhlhusse – Niedriger Rücken, Stretch (`esszimmerstuhlhusse-niedriger-rucken-stretch-823040`): hat inzwischen mehrere Varianten
+- Justice Kissenbezug mit Streifenmuster (`justice-kissenbezug-mit-streifenmuster-014592`): hat inzwischen mehrere Varianten
+- Bärendecke aus Musselin für Kinder (`barendecke-aus-musselin-fur-kinder-848832`): hat inzwischen mehrere Varianten
+- Halbfinger-Fitnesshandschuhe für Krafttraining (`halbfinger-fitnesshandschuhe-fur-krafttraining-659600`): hat inzwischen mehrere Varianten
+- Retro Sonnenbrille für Damen und Herren (`retro-sonnenbrille-fur-damen-und-herren-613700`): hat inzwischen mehrere Varianten
+- Personalisierbarer Schal mit Sutra-Text (`personalisierbarer-schal-mit-sutra-text-602600`): nicht mehr aktiv
+- Farbiger Acetat-Haarkamm mit Luftkissen (`farbiger-acetat-haarkamm-mit-luftkissen-626800`): hat inzwischen mehrere Varianten
+- Business-Rucksack mit grosser Kapazität (`business-rucksack-mit-grosser-kapazitat-633700`): hat inzwischen mehrere Varianten
+- Leinenhemd im China-Stil für Herren (`leinenhemd-im-china-stil-fur-herren-620100`): hat inzwischen mehrere Varianten
+- Retro-Digitaluhr mit Multifunktionsanzeige (`retro-digitaluhr-mit-multifunktionsanzeige-606400`): hat inzwischen mehrere Varianten
+- Hip-Hop Uhren-, Armband- & Halsketten-Set (`hip-hop-uhren-armband-halsketten-set-619600`): hat inzwischen mehrere Varianten
+- Universal Smart Ring Fernbedienung (`universal-smart-ring-fernbedienung-616500`): hat inzwischen mehrere Varianten
+- In-Ear Gaming Headset, kabelgebunden, USB-C, Noise Cancelling (`gaming-headset-610800`): hat inzwischen mehrere Varianten
+- Mechanische Tastatur mit 104 Tasten, USB-C, Blue Switches (`mechanische-tastatur-617400`): hat inzwischen mehrere Varianten
+- USB Nagelfräser Übertragungsgerät (`usb-nagelfraser-ubertragungsgerat-927104`): hat inzwischen mehrere Varianten
+- Milchweisses Nagelverlängerungsgel zum Modellieren (`milchweisses-nagelverlangerungsgel-zum-modelli-085888`): hat inzwischen mehrere Varianten
+- Künstliche Nägel «Pure Hand Drawing» (`kunstliche-nagel-pure-hand-drawing-613300`): KI-Übersetzung fehlt/abgelehnt: ['Long T', 'Long Tip', 'New T']
+- Weisse Nagel-Tips mit Strass, fertig designt (`weisse-nagel-tips-mit-strass-fertig-designt-605000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Handgemalte Nägel mit Eiseffekt (`handgemalte-nagel-mit-eiseffekt-612500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- UV-Nagelgel Sommerfarben 15ml (`uv-nagelgel-sommerfarben-15ml-890688`): hat inzwischen mehrere Varianten
+- Porzellanweiss Nageldesign-Blatt (`porzellanweiss-nageldesign-blatt-702400`): nicht mehr aktiv
+- Nagelclipper für Senioren – 5,7 cm & 8 cm (`nagelclipper-fur-senioren-5-7-cm-8-cm-138112`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Keramik-Nagelpolierer zum Abschleifen (`keramik-nagelpolierer-zum-abschleifen-361088`): hat inzwischen mehrere Varianten
+- Französische Nagel-Patches zum Aufkleben (`franzosische-nagel-patches-zum-aufkleben-628800`): hat inzwischen mehrere Varianten
+- Glitzernder Wintergel Nagellack 7,5 ml (`glitzernder-wintergel-nagellack-7-5-ml-691264`): hat inzwischen mehrere Varianten
+- All-in-One Nagellack‑ und Entferner‑Maschine (`all-in-one-nagellack-und-entferner-maschine-563968`): hat inzwischen mehrere Varianten
+- 12 Stück Weihnachts-Nagelaufkleber Cartoon-Design · 12 Stück (`12-stuck-weihnachts-nagelaufkleber-cartoon-des-190336`): hat inzwischen mehrere Varianten
+- Nagelverlängerung Gel Kit 15 ml – Soak‑Off UV (`nagelverlangerung-gel-kit-15-ml-soak-off-uv-429312`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nagellackkleber Glitz Cat's Eye Broken Diamond (`nagellackkleber-glitz-cat-s-eye-broken-diamond-358080`): hat inzwischen mehrere Varianten
+- Acryl-Puder für Nagelverlängerung – Nude & Kristall (`acryl-puder-fur-nagelverlangerung-nude-kristal-783552`): hat inzwischen mehrere Varianten
+- Nagellack-Set für Maniküre – Gel Extension Kit (`nagellack-set-fur-manikure-gel-extension-kit-266048`): hat inzwischen mehrere Varianten
+- Elektrisches Nagelpflege-Set (`elektrisches-nagelpflege-set-904960`): hat inzwischen mehrere Varianten
+- Nagellack-Starter-Set für zuhause (`nagellack-starter-set-fur-zuhause-565568`): hat inzwischen mehrere Varianten
+- Nagel Primer & Versiegelungs-Set (`nagel-primer-versiegelungs-set-362752`): hat inzwischen mehrere Varianten
+- Intelligenter 3D Nageldrucker für präzise Designs (`intelligenter-3d-nageldrucker-fur-prazise-desi-267648`): hat inzwischen mehrere Varianten
+- Handgemachte «Black Butterfly» Kunstnägel, kurz (`handgemachte-black-butterfly-kunstnagel-kurz-589504`): hat inzwischen mehrere Varianten
+- Abnehmbare Kunstnägel mit UV-Schutz (`abnehmbare-kunstnagel-mit-uv-schutz-521664`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Transparente Nagelverlängerung, 100 Stück · 100 Stück (`transparente-nagelverlangerung-100-stuck-100-s-858f5b`): hat inzwischen mehrere Varianten
+- Milk Tea Crystal Stone Cat Eye Nagellack (`milk-tea-crystal-stone-cat-eye-nagellack-481728`): hat inzwischen mehrere Varianten
+- Gebackene Nagelsticker «Soft Armor» (`gebackene-nagelsticker-soft-armor-173568`): nicht mehr aktiv
+- Nagel-Trockner mit Display und Powerbank (`nagel-trockner-mit-display-und-powerbank-720640`): hat inzwischen mehrere Varianten
+- Blush UV Semi-Cured Gel-Nagelsticker (`blush-uv-semi-cured-gel-nagelsticker-213312`): Option Modell mit 76 Werten — keine überschaubare Auswahl
+- Nagel Phototherapiegerät (`nagel-phototherapiegerat-937216`): hat inzwischen mehrere Varianten
+- Maniküre AB Diamond 3-teiliges Set (`manikure-ab-diamond-3-teiliges-set-517952`): hat inzwischen mehrere Varianten
+- High Power UV/LED Nagellampe, 268W (`high-power-uv-led-nagellampe-268w-686464`): hat inzwischen mehrere Varianten
+- Hot Girl Sternenhimmel-Nagelpatches (`hot-girl-sternenhimmel-nagelpatches-953856`): nicht mehr aktiv
+- Elektrische Nagelfeile & Polierer (`elektrische-nagelfeile-polierer-078464`): hat inzwischen mehrere Varianten
+- Buchi-Glitzer Katzenaugen-Nägel zum Aufkleben (`buchi-glitzer-katzenaugen-nagel-zum-aufkleben-383232`): hat inzwischen mehrere Varianten
+- Wear Armor Nagel-Patch Set (`wear-armor-nagel-patch-set-928064`): nicht mehr aktiv
+- Maniküre Übungshand aus Silikon (`manikure-ubungshand-aus-silikon-791488`): hat inzwischen mehrere Varianten
+- Caramel Cat's Eye Schneeflocken-Nägel (`caramel-cat-s-eye-schneeflocken-nagel-119104`): hat inzwischen mehrere Varianten
+- Handgemachte Strass-Nagelsticker (`handgemachte-strass-nagelsticker-929984`): hat inzwischen mehrere Varianten
+- Cat's Eye Press-on Nägel Kurz (`cat-s-eye-press-on-nagel-kurz-435648`): hat inzwischen mehrere Varianten
+- Wiederverwendbare Kunstnägel, handgemacht (`wiederverwendbare-kunstnagel-handgemacht-511936`): hat inzwischen mehrere Varianten
+- Warme Herbst-/Winter-Nagel-Patches mit Strass (`warme-herbst-winter-nagel-patches-mit-strass-092224`): hat inzwischen mehrere Varianten
+- Abnehmbare Kunstnägel Pure Desire Wind (`abnehmbare-kunstnagel-pure-desire-wind-631808`): hat inzwischen mehrere Varianten
+- UV Nagellack Kombi-Set (`uv-nagellack-kombi-set-088128`): hat inzwischen mehrere Varianten
+- Sequin Nagellack Gel-Kit mit Lichthärtungsgerät (`sequin-nagellack-gel-kit-mit-lichthartungsgera-658688`): hat inzwischen mehrere Varianten
+- Elektrischer Nagelknipser & -polierer (`elektrischer-nagelknipser-polierer-220160`): hat inzwischen mehrere Varianten
+- Dipping-Pulver für Nagelverlängerung, 200 g (`nail-enhancement-dipping-powder-260736`): hat inzwischen mehrere Varianten
+- Elektrischer Nagelpolierer – tragbar (`elektrischer-nagelpolierer-tragbar-096576`): hat inzwischen mehrere Varianten
+- Maniküre-Staubabsauger im japanischen Stil (`manikure-staubabsauger-im-japanischen-stil-887424`): hat inzwischen mehrere Varianten
+- Kissen mit Schwertblatt-Nagelblumen-Muster (`kissen-mit-schwertblatt-nagelblumen-muster-901760`): hat inzwischen mehrere Varianten
+- Tragbares elektrisches Nagelpflegegerät (`tragbares-elektrisches-nagelpflegegerat-152320`): hat inzwischen mehrere Varianten
+- Maniküre- & Pediküre-Set mit Farblicht (`manikure-pedikure-set-mit-farblicht-247104`): hat inzwischen mehrere Varianten
+- Opal-Look Press-on Nägel mit Herzmuster (`opal-look-press-on-nagel-mit-herzmuster-783552`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Peach Blush Beige Nagel-Set (`peach-blush-beige-nagel-set-065088`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Douji Wear Armor Turmalin Feenkrone K9 Edelstein Aurora Maniküre (`douji-wear-armor-turmalin-feenkrone-k9-edelste-534272`): nicht mehr aktiv
+- Black Rose Kelly Lace Cat Eye Kunstnägel (`black-rose-kelly-lace-cat-eye-kunstnagel-358528`): nicht mehr aktiv
+- French Advanced Rose Wear Armor Nagel-Tips (`french-advanced-rose-wear-armor-nagel-tips-831552`): nicht mehr aktiv
+- Bucheriti Cat's Eye Press-on Nägel (`bucheriti-cat-s-eye-press-on-nagel-867712`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Camellia Serie – Abnehmbare Nagelsticker (`camellia-serie-abnehmbare-nagelsticker-390848`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Handgemachte Fake Nails – langanhaltende Maniküre (`handgemachte-fake-nails-langanhaltende-manikur-669184`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Türgarderobe mit Haken – Nagel-frei (`turgarderobe-mit-haken-nagel-frei-611500`): hat inzwischen mehrere Varianten
+- Weihnachts-Maniküre im Cat's Eye-Stil (`weihnachts-manikure-im-cat-s-eye-stil-620800`): nicht mehr aktiv
+- Elegante, handgemachte Nägel zum Aufkleben (`elegante-handgemachte-nagel-zum-aufkleben-618600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Künstliche Nägel mit Sternenmuster (`kunstliche-nagel-mit-sternenmuster-614500`): hat inzwischen mehrere Varianten
+- Amber Blooming Gradient Nagelsticker (`amber-blooming-gradient-nagelsticker-625100`): hat inzwischen mehrere Varianten
+- Dark Punk Hot Girl Persönlichkeit Nägel (`dark-punk-hot-girl-personlichkeit-nagel-621100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Dunkle Spinnennetz-Nägel zum Aufkleben (`dunkle-spinnennetz-nagel-zum-aufkleben-604200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Minimalistisches & langanhaltendes Nagellack-Set (`minimalistisches-langanhaltendes-nagellack-set-609000`): hat inzwischen mehrere Varianten
+- Starry Sky Cat Eye Maniküre (`starry-sky-cat-eye-manikure-621100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Miao Jiang Gu Du Luxus-Nagelset (`miao-jiang-gu-du-luxus-nagelset-615400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Handgemachte Cat Eye Nägel im Grünton (`handgemachte-cat-eye-nagel-im-grunton-619800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Handgemachte Cat Eye Nägel für Herbst/Winter (`handgemachte-cat-eye-nagel-fur-herbst-winter-624100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Barocke Perlen-Nägel zum Aufkleben (`barocke-perlen-nagel-zum-aufkleben-616300`): Ausführung-Auswahl, aber Variantenbilder nicht unterscheidbar
+- French Cat Eye Press-on Nägel (`french-cat-eye-press-on-nagel-609900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Lucky Paper Drunk Fan Nagelsticker (`lucky-paper-drunk-fan-nagelsticker-614200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Devil Wing Künstliche Nägel (`devil-wing-kunstliche-nagel-617400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nagel-Ornamente: 20er-Set 3mm (`nagel-ornamente-20er-set-3mm-619100`): hat inzwischen mehrere Varianten
+- Double Love Kette – Exquisite Nägel zum Aufkleben (`double-love-kette-exquisite-nagel-zum-aufklebe-424320`): hat inzwischen mehrere Varianten
+- Hochzeits-Nagel-Set (`hochzeits-nagel-set-132352`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Herbst/Winter Press-on Nägel (`herbst-winter-press-on-nagel-859520`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 6-in-1 Verlängerungsgel für Nägel, 15ml (`6-in-1-verlangerungsgel-fur-nagel-15ml-607500`): hat inzwischen mehrere Varianten
+- Verstärkender Nagelkleber für Maniküre (`verstarkender-nagelkleber-fur-manikure-628500`): hat inzwischen mehrere Varianten
+- Ovale Nägel mit Hahnentrittmuster (`ovale-nagel-mit-hahnentrittmuster-849920`): hat inzwischen mehrere Varianten
+- Regenbogen-Patchwork-Diamant-Nagelsticker (`regenbogen-patchwork-diamant-nagelsticker-977728`): hat inzwischen mehrere Varianten
+- Porcelain White Box Nagellack Ultra-dünn Matt (`porcelain-white-box-nagellack-ultra-dunn-matt-893824`): hat inzwischen mehrere Varianten
+- USB Nagel Piercing Gerät (`usb-nagel-piercing-gerat-627000`): hat inzwischen mehrere Varianten
+- Fantasy Diamond Luxus-Press-on Nägel (`fantasy-diamond-luxus-press-on-nagel-613700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Dunkle Spitze & Blutiger Schmetterling Nägel (`dunkle-spitze-blutiger-schmetterling-nagel-622000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Late Night Scorpion Sub-culture Armor Nägel (`late-night-scorpion-sub-culture-armor-nagel-609800`): nicht mehr aktiv
+- Nageldruck-Werkzeuge (`nageldruck-werkzeuge-46d113`): hat inzwischen mehrere Varianten
+- Cat Eye Nagellack (`cat-eye-nagellack-753609`): hat inzwischen mehrere Varianten
+- Elektrische Nagelfräse 45000 U/Min (`elektrische-nagelfrase-45000-u-min-604400`): hat inzwischen mehrere Varianten
+- Weihnachts-Press-On Nägel zum Ablösen (`weihnachts-press-on-nagel-zum-ablosen-623900`): hat inzwischen mehrere Varianten
+- Macaron Achsenkern für Maniküre mit Schleifring (`macaron-achsenkern-fur-manikure-mit-schleifrin-627700`): hat inzwischen mehrere Varianten
+- Semi-Cured Gel-Nagelsticker (`semi-cured-gel-nagelsticker-615600`): hat inzwischen mehrere Varianten
+- Regenbogen-Katzenauge-Nagellack (`regenbogen-katzenauge-nagellack-620200`): hat inzwischen mehrere Varianten
+- Nagel-Piercing-Set (`nagel-piercing-set-622300`): hat inzwischen mehrere Varianten
+- Nagel-Schmucksteine «Super Flash» Mix-Set (`nagel-schmucksteine-super-flash-mix-set-482560`): hat inzwischen mehrere Varianten
+- Opal-Look Press-on Nägel, lang (24 Stk.) (`opal-look-press-on-nagel-lang-24-stk-780032`): hat inzwischen mehrere Varianten
+- AS New Solid Color Nagellack-Gel (`as-new-solid-color-nagellack-gel-402624`): hat inzwischen mehrere Varianten
+- 96W High Power UV/LED Nagellampe (`96w-high-power-uv-led-nagellampe-629800`): hat inzwischen mehrere Varianten
+- Kabellose UV/LED Nagellampe 108W (`kabellose-uv-led-nagellampe-108w-612600`): hat inzwischen mehrere Varianten
+- Farbvielfalt Smoothie Phototherapie Gel Nagellack (`farbvielfalt-smoothie-phototherapie-gel-nagell-093632`): hat inzwischen mehrere Varianten
+- UV-Phototherapie Gel-Nagellack Set (`uv-phototherapie-gel-nagellack-set-872000`): hat inzwischen mehrere Varianten
+- Silikon-Nagellackhalter für Flaschen (`silikon-nagellackhalter-fur-flaschen-626000`): hat inzwischen mehrere Varianten
+- Nagelstickers (`nagelstickers-614100`): hat inzwischen mehrere Varianten
+- 21-Gitter-Box mit Nageldiamanten (`21-gitter-box-mit-nageldiamanten-360448`): hat inzwischen mehrere Varianten
+- UV-Nagellack «Twelve Constellation» (`uv-nagellack-twelve-constellation-868672`): hat inzwischen mehrere Varianten
+- UV/LED Nagellampe mit Akku (`uv-led-nagellampe-mit-akku-606800`): hat inzwischen mehrere Varianten
+- Maniküre- und Pediküre-Set (`manikure-und-pedikure-set-772224`): hat inzwischen mehrere Varianten
+- Japanische Nagelsticker (`japanische-nagelsticker-696576`): hat inzwischen mehrere Varianten
+- Blumen-Nagel-Sticker · 10 Stück (`blumen-nagel-sticker-002112`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nagelglätter (`nagelglatter-600200`): hat inzwischen mehrere Varianten
+- Nagelstift mit Butterfly-Muster (`nagelstift-mit-butterfly-muster-617000`): nicht mehr aktiv
+- LED Nagellampe (`led-nagellampe-601700`): hat inzwischen mehrere Varianten
+- Nagel-Haftset (`nagel-haftset-210880`): hat inzwischen mehrere Varianten
+- Anti-Spritz Nagelknipser-Set aus Edelstahl (`anti-spritz-nagelknipser-set-aus-edelstahl-606000`): hat inzwischen mehrere Varianten
+- Rotes Cat's Eye Nagelset zum Aufkleben (`rotes-cat-s-eye-nagelset-zum-aufkleben-612300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nagelpflege-Set für Maniküre (`nagelpflege-set-fur-manikure-608600`): hat inzwischen mehrere Varianten
+- Farbwechsel UV Nagellack im Candy-Farbverlauf (`farbwechsel-uv-nagellack-im-candy-farbverlauf-605300`): hat inzwischen mehrere Varianten
+- French Cherry Manicure Press-On Nägel (`french-cherry-manicure-press-on-nagel-622000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- UV/LED Nagellampe S10 für schnelles Trocknen (`uv-led-nagellampe-s10-fur-schnelles-trocknen-617000`): hat inzwischen mehrere Varianten
+- Nagel-Patches (`nagel-patches-601600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Wear Armor Cat's Eye Nagel-Set (`wear-armor-cat-s-eye-nagel-set-160768`): nicht mehr aktiv
+- Handgemachte abnehmbare Mandel-Nagelsticker (`handgemachte-abnehmbare-mandel-nagelsticker-765696`): hat inzwischen mehrere Varianten
+- Handgemachte Herz-Nagelsticker (`handgemachte-herz-nagelsticker-733440`): hat inzwischen mehrere Varianten
+- 30-teiliges Nagelpflege-Set aus Edelstahl (`30-teiliges-nagelpflege-set-aus-edelstahl-605000`): hat inzwischen mehrere Varianten
+- Maniküre Aufbewahrungsbox (`manikure-aufbewahrungsbox-605000`): hat inzwischen mehrere Varianten
+- LED Nagellampe «Crescent» (`led-nagellampe-crescent-613700`): hat inzwischen mehrere Varianten
+- MSHARE Poly Gel für Nagelverlängerung (`mshare-poly-gel-fur-nagelverlangerung-7a5f6f`): hat inzwischen mehrere Varianten
+- Doppelkopf-Schraubenlose Nägel (`doppelkopf-schraubenlose-nagel-601700`): hat inzwischen mehrere Varianten
+- Acrylpulver für Nageldesign, 20 Farben (`acrylpulver-fur-nageldesign-20-farben-611800`): hat inzwischen mehrere Varianten
+- Ail Beauty Nagelfräser Akku-Betrieb (`ail-beauty-nagelfraser-akku-betrieb-625200`): hat inzwischen mehrere Varianten
+- Profi-Gel für Nageldesign – Grosse Flasche (`profi-gel-fur-nageldesign-grosse-flasche-606000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 6 Farben Solid Color Gel Nagellack-Set (`6-farben-solid-color-gel-nagellack-set-c28ab3`): Titel verspricht «6 Farben», CJ führt 12 Einzelvarianten → Titel prüfen (Mensch)
+- UV Nagellack Gel – Aushärtender Farbkleber (`uv-nagellack-gel-aushartender-farbkleber-4fb466`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Doppellagiger Nagellack Organizer (`doppellagiger-nagellack-organizer-610000`): hat inzwischen mehrere Varianten
+- Nagellack-Schleifring-Lager (`nagellack-schleifring-lager-622100`): hat inzwischen mehrere Varianten
+- Nagelfeile aus Glas für Glanz (`nagelfeile-aus-glas-fur-glanz-623100`): hat inzwischen mehrere Varianten
+- PolyGel Nagelverlängerungs-Kit (`polygel-nagelverlangerungs-kit-caefd5`): hat inzwischen mehrere Varianten
+- Mobray Quick-Dry Polygel für Nägel (`mobray-quick-dry-polygel-fur-nagel-60ae5a`): hat inzwischen mehrere Varianten
+- Nagelverlängerungs-Set mit Kristallgel (`nagelverlangerungs-set-mit-kristallgel-918272`): hat inzwischen mehrere Varianten
+- UV Nagellack Gel – Helles Platin (`uv-nagellack-gel-helles-platin-157632`): hat inzwischen mehrere Varianten
+- Glitzer Reflektierender UV/LED Gel Nagellack (`glitzer-reflektierender-uv-led-gel-nagellack-039488`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 60 Farben Nagelkleber Set – Ablösbar (`60-farben-nagelkleber-set-ablosbar-515840`): hat inzwischen mehrere Varianten
+- Fengshanei Aufbaugel für Nagelverlängerungen, klar (`fengshanei-aufbaugel-fur-nagelverlangerungen-k-582592`): hat inzwischen mehrere Varianten
+- Manicure Gel-Set für Nagelverlängerung (`manicure-gel-set-fur-nagelverlangerung-885184`): hat inzwischen mehrere Varianten
+- DIY Nagelbild-Set zur Entspannung (`diy-nagelbild-set-zur-entspannung-575552`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 30-teiliges Nagelpflege-Set für Zuhause (`30-teiliges-nagelpflege-set-fur-zuhause-607000`): hat inzwischen mehrere Varianten
+- Nagelklebestift-Set (`nagelklebestift-set-635800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Fruchtige Nagelsticker & Deko-Accessoires (`fruchtige-nagelsticker-deko-accessoires-609a3f`): hat inzwischen mehrere Varianten
+- 12 Sternzeichen Nagel-Deko Set (10 Stk.) (`12-sternzeichen-nagel-deko-set-10-stk-631700`): hat inzwischen mehrere Varianten
+- Painless Crystal Gel Nagelverlängerungs-Set (`painless-crystal-gel-nagelverlangerungs-set-ad32b5`): hat inzwischen mehrere Varianten
+- Französische Nagel (`franzosische-nagel-4ec80c`): hat inzwischen mehrere Varianten
+- Nude Cat's Eye Nägel (`nude-cat-s-eye-nagel-616900`): hat inzwischen mehrere Varianten
+- Handgemachte Nägel «White Moonlight Flashing» (`handgemachte-nagel-white-moonlight-flashing-627100`): hat inzwischen mehrere Varianten
+- Ballett Nägel – einfarbig, matt oder glänzend (`ballett-nagel-einfarbig-matt-oder-glanzend-526592`): hat inzwischen mehrere Varianten
+- Abnehmbare Kristall-Cat-Eye-Nägel (`abnehmbare-kristall-cat-eye-nagel-250944`): hat inzwischen mehrere Varianten
+- Handgemachte Nagelsticker Navy Blue Short (`handgemachte-nagelsticker-navy-blue-short-310912`): hat inzwischen mehrere Varianten
+- Pure Color UV Gel-Nagelsticker (`pure-color-uv-gel-nagelsticker-333824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Aufklebe-Nägel im French-Design, schwarz (`french-black-armour-wearable-nails-317504`): hat inzwischen mehrere Varianten
+- Nagelarmor (`nagelarmor-565632`): nicht mehr aktiv
+- Einfarbiger UV/LED Nagellack (`einfarbiger-uv-led-nagellack-777152`): hat inzwischen mehrere Varianten
+- Nagelverlängerungs-Gel-Kit, 15ml (`nagelverlangerungs-gel-kit-15ml-022592`): hat inzwischen mehrere Varianten
+- Xinghai Wear Armor Nagelsticker (`xinghai-wear-armor-nagelsticker-687040`): nicht mehr aktiv
+- Farbwechselnder UV-Nagellack (`farbwechselnder-uv-nagellack-933696`): hat inzwischen mehrere Varianten
+- 12 Farben Pailletten Nagelverlängerungs-Set (`12-farben-pailletten-nagelverlangerungs-set-606912`): hat inzwischen mehrere Varianten
+- Multifunktionales Aufbau-Gel für Nägel (`multifunktionales-aufbau-gel-fur-nagel-259136`): hat inzwischen mehrere Varianten
+- Cowherd UV-Glitzer Nagellack (`cowherd-uv-glitzer-nagellack-586112`): hat inzwischen mehrere Varianten
+- Fluoreszierender UV Nagellack (`fluoreszierender-uv-nagellack-755392`): hat inzwischen mehrere Varianten
+- Farbgel Nagellack Schwarz Weiss Rot Glitzer Matt (`farbgel-nagellack-schwarz-weiss-rot-glitzer-ma-868480`): hat inzwischen mehrere Varianten
+- Maniküre-Set «Wizard Of Oz Cartoon Rabbit» (`manikure-set-wizard-of-oz-cartoon-rabbit-604800`): hat inzwischen mehrere Varianten
+- Silver Ice Flower Cat Eye Nägel (`silver-ice-flower-cat-eye-nagel-604300`): hat inzwischen mehrere Varianten
+- Cat-Eye Whitening Effekt Vintage Nagel-Tips (`cat-eye-whitening-effekt-vintage-nagel-tips-634700`): hat inzwischen mehrere Varianten
+- Handgemachte, abnehmbare Kunstnägel (Kurz) (`handgemachte-abnehmbare-kunstnagel-kurz-981056`): nicht mehr aktiv
+- "Lost Paradise" Nagel-Set im Dark Personality Stil (`lost-paradise-nagel-set-im-dark-personality-st-610700`): nicht mehr aktiv
+- Maniküre Diamant-Schmuckset, 24 Fächer (`manikure-diamant-schmuckset-24-facher-616900`): hat inzwischen mehrere Varianten
+- Nagel-Set "Thigh Coarse Hair Bow" (`nagel-set-thigh-coarse-hair-bow-258880`): nicht mehr aktiv
+- Nagelspray-Pistole mit Strass-Kugel (`nagelspray-pistole-mit-strass-kugel-319616`): hat inzwischen mehrere Varianten
+- UV Cat's Eye Seiden-Press-on-Nägel (`uv-cat-s-eye-seiden-press-on-nagel-914112`): hat inzwischen mehrere Varianten
+- Rosafarbene Diamant-Kunstnägel (`rosafarbene-diamant-kunstnagel-340288`): nicht mehr aktiv
+- Press-on-Nägel kurz · Herbst/Winter (`hand-worn-nail-patch-short-autumn-and-winter-616600`): hat inzwischen mehrere Varianten
+- Silber-Schwarz Super Cool Nagelsticker (`silber-schwarz-super-cool-nagelsticker-610700`): nicht mehr aktiv
+- LED Nagel Lampe für Gel Nägel (`led-nagel-lampe-fur-gel-nagel-8cf31e`): hat inzwischen mehrere Varianten
+- Transparente, kühle handgemachte Nägel (`transparente-kuhle-handgemachte-nagel-635400`): hat inzwischen mehrere Varianten
+- Kabelloses Nagel-Lichttherapiegerät (`kabelloses-nagel-lichttherapiegerat-08ee9c`): SKU ist nicht mehr CJ-<pid> ('CJBJZJZJ00640-EU') — schon umgestellt?
+- Multifunktionales Nagelverlängerungsgel 15ml (`multifunktionales-nagelverlangerungsgel-15ml-617600`): hat inzwischen mehrere Varianten
+- Fastextending Gel für Nagelverlängerungen (`fastextending-gel-fur-nagelverlangerungen-609901`): hat inzwischen mehrere Varianten
+- Multifunktionaler Nageldustpinsel (`multifunktionaler-nageldustpinsel-608100`): hat inzwischen mehrere Varianten
+- UV Nagellampe (`uv-nagellampe-bf9155`): hat inzwischen mehrere Varianten
+- Intelligente Nagellampe (`intelligente-nagellampe-6bd0cb`): hat inzwischen mehrere Varianten
+- Nagelöl Gel Set (`nagelol-gel-set-207808`): hat inzwischen mehrere Varianten
+- Nageldesign Kleber (`nageldesign-kleber-013312`): hat inzwischen mehrere Varianten
+- Nagelsticker UV-Gel (`nagelsticker-uv-gel-406336`): nicht mehr aktiv
+- Gel-Nagelsticker (`gel-nagelsticker-784448`): hat inzwischen mehrere Varianten
+- Nageltrockner 120W (`nageltrockner-120w-9ebd7d`): SKU ist nicht mehr CJ-<pid> ('CJBJZJZJ00538-White-EU') — schon umgestellt?
+- Schnelltrockner für Nagelgel (`schnelltrockner-fur-nagelgel-fc8911`): hat inzwischen mehrere Varianten
+- Nagel-Phototherapie-Gerät (`nagel-phototherapie-gerat-032610`): SKU ist nicht mehr CJ-<pid> ('CJBJZJZJ00665-White-EU') — schon umgestellt?
+- Nagelart Blumen Motiv (`nagelart-blumen-motiv-609600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nagelsticker mit Katzenaugen-Effekt (`nagelsticker-mit-katzenaugen-effekt-615700`): hat inzwischen mehrere Varianten
+- Kurz Nagel-Tips Weiss (`kurz-nagel-tips-weiss-600100`): hat inzwischen mehrere Varianten
+- Handgemalte Cherry-Nägel (`handgemalte-cherry-nagel-604600`): hat inzwischen mehrere Varianten
+- Französische Nagelsticker (`franzosische-nagelsticker-613900`): hat inzwischen mehrere Varianten
