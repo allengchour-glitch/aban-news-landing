@@ -11124,3 +11124,6 @@ gid://shopify/Product/15499047698817	zugeordnet	18	Zebra-Sandalen
 gid://shopify/Product/15499048124801	zugeordnet	41	Flipflop Sandalen
 gid://shopify/Product/15499048812929	zugeordnet	45	Strukturierte Sandalen mit dicker Sohle
 gid://shopify/Product/15499049468289	zugeordnet	18	Bohemian Chunky Heel Sandalen für Damen
+gid://shopify/Product/15499049927041	zugeordnet	40	Slingback Sandalen mit spitzem Zeh und niedrigem Absatz
+gid://shopify/Product/15499050746241	zugeordnet	24	High Heels mit Elastikband
+gid://shopify/Product/15499051204993	zugeordnet	16	Bequeme Mesh-Slippers für Damen

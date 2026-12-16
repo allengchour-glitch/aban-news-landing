@@ -5093,3 +5093,5 @@
 16806368477575	Farbe:2:2	2026-12-16	grosses-schmuck-aufbewahrungs-bag-aus-oxford-s-634100
 16806368444807	Farbe:3:3	2026-12-16	wasserdichte-nylon-gymtasche-mit-grossem-fassu-675700
 16806364184967	Farbe:2:2	2026-12-16	herren-crossbody-tasche-aus-rindsleder-schwarz-526016
+16806360842631	Farbe:3:3	2026-12-16	sporttasche-schultercrossbody-8f5fb4
+16806290817415	Farbe:2:2	2026-12-16	elektrischer-rolladen-schalter-mit-wlan-941568

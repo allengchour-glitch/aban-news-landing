@@ -6,14 +6,14 @@
 
 ## Zahlen
 
-- Produkte gesehen: **12'057**
-- Optionen mit englischen Werten (Kandidaten): 475
+- Produkte gesehen: **13'241**
+- Optionen mit englischen Werten (Kandidaten): 516
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'200
+- Werte mit unbekanntem Wort (unverändert): 1'288
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 18
-- übersprungen «kleidungsstueck-im-wert»: 10
+- übersprungen «kollision-nach-uebersetzung»: 19
+- übersprungen «kleidungsstueck-im-wert»: 11
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -47,6 +47,7 @@
 - `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
 - `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
 - `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -79,5 +80,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 38, `⟨satzbau:nomen-nomen⟩` 31, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `chain` 18, `line` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `one` 17, `four` 16, `tea` 16, `cherry` 15, `tc` 15, `water` 14, `carbon` 14, `elegant` 13, `blossom` 12, `sunflower` 12, `ball` 11, `powder` 11, `⟨satzbau:nomen-vor-farbe⟩` 10, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `of` 10, `perforated` 10, `shell` 10, `ding` 10, `hot` 9, `insert` 9, `deep` 9, `cocoa` 9, `the` 9, `milk` 8, `full` 8, `waist` 8, `degrees` 8, `rope` 8, `stone` 8, `sport` 8, `button` 8, `basic` 8, `light` 7, `night` 7, `lotus` 7, `back` 7, `fiber` 7, `filter` 7, `suit` 7, `universal` 7, `data` 7, `wardrobe` 7, `modelle` 6, `snake` 6
+`⟨satzbau:adjektiv-vor-nomen⟩` 39, `⟨satzbau:nomen-nomen⟩` 36, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `chain` 18, `line` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `one` 17, `carbon` 17, `four` 16, `tea` 16, `pin` 15, `cherry` 15, `elegant` 15, `tc` 15, `water` 15, `powder` 14, `rain` 14, `of` 13, `cup` 13, `blossom` 12, `the` 12, `sunflower` 12, `ball` 11, `⟨satzbau:nomen-vor-farbe⟩` 10, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `ding` 10, `milk` 9, `hot` 9, `insert` 9, `deep` 9, `lotus` 9, `cocoa` 9, `full` 8, `waist` 8, `degrees` 8, `rope` 8, `stone` 8, `sport` 8, `button` 8, `basic` 8, `light` 7, `fog` 7, `night` 7, `ice` 7, `back` 7, `fiber` 7, `filter` 7, `suit` 7
 

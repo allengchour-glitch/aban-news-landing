@@ -3047,3 +3047,5 @@ gid://shopify/Product/15449079284097	ok	Magnetischer Fliegenvorhang für Camper 
 gid://shopify/Product/15449133613441	ok	Magnetische Kunstwimpern
 gid://shopify/Product/15449427280257	nicht-versendbar	Magnetische LED-Wandlampe mit Bewegungssensor
 gid://shopify/Product/15449459917185	ok	Doppelseitiges Flüssig-Augen-Schatten-Set
+gid://shopify/Product/15449460375937	ok	8-farbige Flüssig-Augen-Schatten
+gid://shopify/Product/15452694249857	nicht-versendbar	Ingwer ÖL für die Haut
