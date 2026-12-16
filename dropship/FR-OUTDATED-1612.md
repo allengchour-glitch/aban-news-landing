@@ -73,3 +73,9 @@ WebFetch /fr/collections/haarstyling-geraete zeigt den neuen Text («Appareils d
 
 ### Offen (58 Kollektionen, alle ohne Sitzungen in 90 T) + 115 Produkte
 Rang 57–117 der Messliste ohne die 4 Meta-Fälle, u. a. gaming, hautpflege-skincare, sub-beleuchtung, sub-deko, sub-taschen, erste-august, handy-zubehoer, herren-hosen, damen-hosen, uhren, herren-uhren, rucksaecke, kuechenhelfer, sneaker-sportschuhe, elektronik-laden, haustier-hunde, adventskalender, lederarmbaender … Gleiche Methode: `quelle/bNN.py` → `bauen.py` → Trockenlauf → `--live`.
+
+## Prüfung Lauf 2 (unabhängig, 17.12.2026) — BESTANDEN
+- `--messen`: 58 veraltete FR-Ressourcen (alle COLLECTION), wie gemeldet.
+- 10 zufällige Titel aus batch10_titel.json (yoga-pilates-zubehoer, freizeit-sportrucksaecke, velo-lauf-trinkrucksaecke, herren-jacken-leder, damen-hosen-jogging, damen-kleider-traeger, velo-velo, uhrenarmbaender-smartwatch, schreibtischlampen, herren-jacken-outdoor): Französisch korrekt, Inhalt = DE, outdated=false.
+- 12 zufällige Texte aus batch11–16 (spielzeug-ch-lager, kuche-kochen, beauty-haar, neu, vegan, schmuck-sets, home-family, sub-ohrringe, jumpsuits-overalls, jeans-denim, herren-schuhe, bestseller-unter-50; je meta + body): vous-Form, Inhalt = DE, CHF 4.90 unter CHF 50 (schmuck-sets), kein CHF 7, keine erfundenen Angaben, alle Schlüssel outdated=false.
+- Nebenbefund behoben: DE-Titel `damen-handschuhe-strick-fleece` «Strickschuhe & Fleecehandschuhe» → «Strickhandschuhe & Fleecehandschuhe» (SEO-Titel sagte schon «Strick- & Fleecehandschuhe»); FR-Titel «Gants en maille & en polaire» mit neuem Digest neu registriert, outdated=false. Ledger-Zeile `key: title_de` (alt/neu) in `_fr_outdated_1612.jsonl`.
