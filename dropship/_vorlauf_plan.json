@@ -1331,13 +1331,13 @@
   "pin-20261222T1840": {
    "basis_utc": "2026-12-22T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (18:07 UTC)",
+   "grund": "Vorrat leer (18:23 UTC)",
    "letzter_versuch": "2026-12-16T18:23:26Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-16T18:23:26Z",
-   "status": "reserviert",
+   "status": "offen",
    "termin_utc": "2026-12-22T18:40:00Z",
-   "versuche": 2
+   "versuche": 1
   },
   "pin-20261222T2050": {
    "basis_utc": "2026-12-22T20:50:00Z",
@@ -2942,6 +2942,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T18:23:26Z",
+ "stand": "2026-12-16T18:23:52Z",
  "version": 1
 }
