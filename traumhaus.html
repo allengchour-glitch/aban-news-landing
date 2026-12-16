@@ -4928,11 +4928,11 @@ if(window._nachtLampenSpaet){dorfFenster.push.apply(dorfFenster,window._nachtLam
     g.position.set(x,0,z);g.rotation.y=rotY;scene.add(g);addSolidRot(x,z,w+0.5,d+0.5,rotY,null); /* 🧱 Dorfhaus solide */
     (window._immo=window._immo||[]).push({x:x,z:z,grp:g,preis:1800+(seed%5)*600,h:h});}
   // ---- Geschlossene Stadtzeile: Reihenhaeuser mit gemeinsamer Bauflucht (Stadt statt Streusiedlung)
-  function stadtzeile(xs,z,n,rotY){
+  function stadtzeile(xs,z,n,rotY,k0){k0=k0||0;   /* k0: Startnummer, damit ein Anbau anders aussieht als das erste Haus der Zeile */
     var ZF=[0xe6dcc8,0xd8cfc0,0xe8ded0,0xcfd8dc,0xe4d2bc,0xdcd8cc],
         ZD=[0x8a5a48,0x5a6a78,0x7a5a5a,0x6a6a58,0x8a6a4a];
     var g=new THREE.Group(),bx=0;
-    for(var k=0;k<n;k++){
+    for(var k=k0;k<k0+n;k++){
       var bw=5.2+((k*7)%3)*0.9,et=2+((k*5)%3),hh=et*2.5+0.5,dep=7.2;
       var wm=stdMat(ZF[(k*3)%ZF.length],0.86,true);wm.map=putzTex(bw/2.2,hh/2.2);   /* einzeln */
       wm.bumpMap=putzBump(bw/2.2,hh/2.2);wm.bumpScale=0.022;(window._wandMats=window._wandMats||[]).push(wm);
@@ -4992,6 +4992,9 @@ if(window._nachtLampenSpaet){dorfFenster.push.apply(dorfFenster,window._nachtLam
   /* 📏 23.5 -> 31: die Zeilen standen fast auf dem Trottoir (User-Screenshot).
      Jetzt ~7 m Vorgarten-Streifen zwischen Gehwegkante und Bauflucht. */
   stadtzeile(-64,-SZ-31,3,0);stadtzeile(42,-SZ-31,3,0);
+  /* Zeilenenden: hier standen zwei Backsteinhaeuschen aus einem Mittelalter-Paket (bd_house_a/b, 5,5 m,
+     mintgruenes Vordach) direkt an der hellen Putz-Zeile. Jetzt je ein Haus im Stil der Zeile. */
+  stadtzeile(-69.2,-SZ-31,1,0,9);
   stadtzeile(-52,SZ+31,3,Math.PI); // Sued-Ost bleibt frei: dort ist der Marktplatz
   // Haeuserzeilen: hinter Nord-/Suedstrasse + entlang der Querstrassen
   var seed=1;
@@ -10638,8 +10641,7 @@ setTimeout(function baueGebaeude(){
      stand die Front 1,9 m darin (th-pruef), und genau deshalb hatte der Korridor-Schieber das Haus in
      manchen Laeufen auf 74,4 gesetzt. Front jetzt auf z 69,4. */
   bau("bd_inn.glb",8.0,-28.4,0,74,Math.PI,false,function(w){w.userData.fest=1;},true);
-  bau("bd_house_a.glb",5.5,68,0,-67,0,false);             // Nordzeile Ost-Ende (neben der Stadtzeile)
-  bau("bd_house_b.glb",5.5,-72,0,-67,0,false);            // Nordzeile West-Ende (neben der Stadtzeile)
+  /* bd_house_a (68|-67) und bd_house_b (-72|-67) entfernt: passten nicht zur Stadtzeile, siehe stadtzeile(…,k0). */
   /* 🌬️ Die Muehle stand zwischen Ringstrasse und Hochhaeusern — sie gehoert aufs Feld
      (User: „windmuehle weit weg aufs feld, wie in richtiger landschaft"). Jetzt am
      Rand des Bauernhof-Viertels, mit Blick ueber die Aecker. */
@@ -12302,7 +12304,10 @@ setTimeout(function baueGebaeude(){
         schildTafel(w9,[z9[2]],{muster:/FwAnzeig/,beiY:z9[0],gross:96,
           grund:"#12140f",schrift:"#f2c14e",randFarbe:"#3a3f2f",leuchtet:true});});});
     fest("th43_luftstation.glb",1.80,89.5,-76.9,0);
-    fest("th43_waschbox.glb",3.93,66.5,-75.5,0);
+    /* 🚿 Waschbox gestrichen (16.12.2026, th-hausliste NAH): sie stand bei (66,5|-75,5) mit x 63,8…69,2 /
+       z -79,1…-72,1 zur Haelfte IN der Kirche (64|-79, Front z -73,6) und verdeckte deren Tuer. Zwischen
+       Kirche (bis x 67,5) und Quer-O-Band (ab x 70) bleiben 2,5 m, noerdlich liegt der Kanal: kein freier
+       Stand in der Naehe der Tankstelle gefunden. Wieder aufstellen nur an einem gemessenen freien Platz. */
   })();
   /* ── 🏫 Charge 42: Schulhaus, Turnhalle und Pausenhof-Ausstattung ────────────
      Das prozedurale Kastenhaus oben ist raus. `th42_schule` hat seine Schauseite
