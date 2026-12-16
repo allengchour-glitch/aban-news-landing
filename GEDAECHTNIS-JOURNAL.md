@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 19:30 · 🔁 Tausch-Drohne für #1061 (Lukas)
+Suche über CJ-Zusatzkonto 2 (/tmp/cj_konten_token.json, 50k Punkte, Hauptkonto leer): GPS-Drohnen mit Hindernissensor/Bildschirm liegen nur im US-Lager oder haben keine CH-Linie (freightCalculate leer). Einzige passende mit CH-Linie: unsere «GPS-Drohne mit 4K HD Kamera und bürstenlosem Motor» (CJWR1008550, CJPacket Sensitive ~USD 9). Varianten «Modell A/B/C» umbenannt in «1/2/3 Akkus» (Bild geprüft; Option «Ausführung»). Preisleiter A 135.90 (EK 72.92) über C 126.90 (EK 102.81) → Tageskette. Entwurfsbestellung #D5 (3 Akkus, Rabatt 85.51 = 75.51 aus #1061 + LUKAS10, Versand 0, Zahllink invoiceUrl) = CHF 41.39; LUKAS10 deaktiviert (im Entwurf verrechnet). Kein Hindernissensor, kein Bildschirm (Handy-App). Risiko: Akku-Linie kann wie M22 zurückkommen.
+
 ## 2026-12-16 19:00 · ↩️ LX1061: Storno per CJ-Dispute statt Neuversand
 Kunde #1061 will eine andere Drohne. Betreiber «ja» → disputeConfirmInfo zeigte Grund 6 «Product Returned», maxAmount USD 74.02 → Dispute per API angelegt (Skript dropship/cj-ticket-3011/cj_order_dispute_1061.py --create 6, success). Falle: messageText max. 500 Zeichen (Fehler 1600300). Gmail-Entwurf mit Neuversand gelöscht, Erinnerung 17.12. 16:30 auf Dispute + neue Drohne umgeschrieben, Bestellnotiz ergänzt. Offen: welche Drohne (Betreiber).
 

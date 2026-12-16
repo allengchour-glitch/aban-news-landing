@@ -434,6 +434,6 @@ try {
   try { produktMerkenReel('', '', kandidat.id, kandidat.handle); } catch (e) { console.error('⚠️ Produkt-Ledger nicht geschrieben (Pin ist geplant):', String(e.message || e).slice(0, 120)); }
   fs.appendFileSync(LEDGER, `${new Date().toISOString()}\t${kandidat.handle}\t${board.name}\tmetricool:${pid}${ERSETZE ? ' ersetzt:' + ERSETZE.id : ''}\t${kandidat.quelle}\t${fassung.art === '2:3-Fassung' ? 'bild=2:3' : 'bild=roh'}\n`);
   if (ERSETZE) console.log(`♻️ ersetzt Metricool-Post ${ERSETZE.id} (Termin ${ERSETZE.zeit} bleibt)`);
-  console.log(`✅ Pin geplant (${dateTime} ${TZ}) auf «${board.name}», Metricool-Post ${pid || '?'}, ${fassung.art}`);
+  console.log(`✅ Pin geplant (${ERSETZE ? ERSETZE.zeit : dateTime} ${TZ}) auf «${board.name}», Metricool-Post ${pid || '?'}, ${fassung.art}`);
 } catch (e) { console.error('✗ Pin fehlgeschlagen:', String(e.message || e)); process.exitCode = 1; }
 finally { release(); }

@@ -116,3 +116,7 @@
 2026-12-16T18:55:03.442Z	whiskyglas-mit-doppelwand-180-ml-1d0406	Küche & Genuss	metricool:471669622 ersetzt:470278834	geschenke-unter-50-franken	bild=roh
 2026-12-16T18:55:25.257Z	totenkopf-tasse-doppelwandig-400-ml-f2fa66	Küche & Genuss	metricool:471670251 ersetzt:470276175	geschenke-unter-50-franken	bild=roh
 2026-12-16T18:55:40.521Z	karomuster-schal-602300	Geschenkideen Schweiz	metricool:471670679 ersetzt:470282603	geschenke-unter-50-franken	bild=roh
+2026-12-16T18:59:06.951Z	freizeit-shirt-aus-polyester-mit-print-603600	Herrenmode Schweiz	metricool:471676147	streetwear-grafik	bild=roh
+2026-12-16T18:59:37.914Z	retro-streetwear-hemdjacke-fur-herren-613700	Herrenmode Schweiz	metricool:471676854	streetwear-grafik	bild=roh
+2026-12-16T19:00:07.325Z	freizeit-hemd-mit-bambus-streifen-und-digitald-621700	Herrenmode Schweiz	metricool:471677488	streetwear-grafik	bild=roh
+2026-12-16T19:00:33.469Z	herrenhemd-mit-rosenstickerei-und-jacquardmust-637000	Herrenmode Schweiz	metricool:471678080	streetwear-grafik	bild=roh

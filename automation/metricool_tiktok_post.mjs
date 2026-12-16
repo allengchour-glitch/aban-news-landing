@@ -434,8 +434,13 @@ try {
   if (!n.ok) throw new Error(`normalize ${n.status}: ${nt.slice(0, 200)}`);
   let norm = ''; try { const j = JSON.parse(nt); norm = j.data?.url || j.url || (typeof j.data === 'string' ? j.data : '') || (typeof j === 'string' ? j : ''); } catch { norm = nt.trim().replace(/^"|"$/g, ''); }
   if (!norm) throw new Error('normalize: keine URL in der Antwort: ' + nt.slice(0, 120));
+  // 16.12.2026 (Saisonfilter): ERSETZE_ID/ERSETZE_UUID/ERSETZE_ZEIT = einen schon geplanten Post (Sommerware im Dezember) am selben Termin mit
+  // diesem Reel ÜBERSCHREIBEN (PUT, nicht löschen); alle Wachen davor (Jury, Produkt aktiv, Preis, Ledger) gelten unverändert. Nur NETZ tiktok/youtube.
+  const ERS = process.env.ERSETZE_ID && NETZ !== 'instagram' ? { id: process.env.ERSETZE_ID, uuid: process.env.ERSETZE_UUID || '', zeit: process.env.ERSETZE_ZEIT || '' } : null;
+  if (ERS && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(ERS.zeit)) throw new Error('ERSETZE_ZEIT fehlt/unlesbar');
   const planen = async body => {
-    const r = await fetch(`${BASE}/v2/scheduler/posts?userId=${USER}&blogId=${BLOG}`, { method: 'POST',
+    if (ERS) { body.publicationDate.dateTime = ERS.zeit; body.id = Number(ERS.id); if (ERS.uuid) body.uuid = ERS.uuid; console.log(`♻️ ersetzt Metricool-Post ${ERS.id} (Termin ${ERS.zeit} bleibt)`); }
+    const r = await fetch(`${BASE}/v2/scheduler/posts${ERS ? '/' + ERS.id : ''}?userId=${USER}&blogId=${BLOG}`, { method: ERS ? 'PUT' : 'POST',
       headers: { 'X-Mc-Auth': TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const rt = await r.text();
     if (!r.ok) throw new Error(`schedule ${r.status}: ${rt.slice(0, 300)}`);
