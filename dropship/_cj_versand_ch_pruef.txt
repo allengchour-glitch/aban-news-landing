@@ -21315,3 +21315,6 @@ leichtes-tencel-kleid-630400	2608060853481631000	16	10.85	ok	landeseite
 franzosisches-nachthemd-aus-baumwolle-mit-spit-635100	2608060822431635900	16	11.92	ok	landeseite
 figurbetontes-flounce-tragerkleid-638900	2608060803281639600	16	8.35	ok	landeseite
 geblumtes-baumwollhemd-mit-stickerei-618500	2608060859561619100	16	7.43	ok	landeseite
+casual-jacke-mit-kirschbluten-print-618500	2608060311131619300	16	8.17	ok	landeseite
+kapuzenpullover-mit-kordelzug-und-reissverschl-629600	2607220648031620300	16	10.09	ok	landeseite
+kapuzenpullover-mit-blumenmuster-und-langen-ar-635500	2607210835261636100	16	11.16	ok	landeseite

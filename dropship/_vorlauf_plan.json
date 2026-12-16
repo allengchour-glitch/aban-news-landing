@@ -1,4 +1,5 @@
 {
+ "abgleich_sperre": "2026-12-16T18:56:29Z 11 von 32 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
  "pruefer_stand": "2026-12-16T17:20:36Z",
  "slots": {
   "bild-20261019T0745": {
@@ -1390,6 +1391,14 @@
    "termin_utc": "2026-12-23T16:10:00Z",
    "versuche": 0
   },
+  "pin-20261223T1840": {
+   "basis_utc": "2026-12-23T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-23T18:40:00Z",
+   "versuche": 0
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -2381,18 +2390,21 @@
   "tiktok-20261217T0705": {
    "basis_utc": "2026-12-17T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (18:39 UTC)",
-   "handle": "nackenmassagegerat-0f594c",
+   "grund": "",
+   "handle": "langanhaltender-peel-off-lipliner-909377",
    "handles": [
-    "nackenmassagegerat-0f594c",
-    "pid:16805970575751"
+    "langanhaltender-peel-off-lipliner",
+    "langanhaltender-peel-off-lipliner-909377",
+    "pid:15448805540225"
    ],
-   "letzter_versuch": "2026-12-16T18:38:57Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-16T18:38:57Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-16T18:56:31Z",
+   "mc_ids": [
+    471673175
+   ],
+   "reserviert_um": "2026-12-16T18:56:31Z",
+   "status": "geplant",
    "termin_utc": "2026-12-17T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261217T1205": {
    "basis_utc": "2026-12-17T12:05:00Z",
@@ -2473,7 +2485,7 @@
   "tiktok-20261218T1905": {
    "basis_utc": "2026-12-18T19:05:00Z",
    "format": "tiktok",
-   "grund": "verschwunden [471392820]",
+   "grund": "adoptiert vor erneutem Versuch",
    "handle": "stillkissen-mit-gurtel-und-stutzkissen-749376",
    "handles": [
     "pid:16784932241799",
@@ -2481,9 +2493,11 @@
     "stillkissen-mit-gurtel-und-stutzkissen-749376"
    ],
    "letzter_versuch": "2026-12-16T15:56:30Z",
-   "mc_ids": [],
+   "mc_ids": [
+    471642660
+   ],
    "reserviert_um": "2026-12-16T15:56:30Z",
-   "status": "offen",
+   "status": "geplant",
    "termin_utc": "2026-12-18T19:05:00Z",
    "versuche": 1
   },
@@ -2510,12 +2524,12 @@
    "basis_utc": "2026-12-19T12:05:00Z",
    "format": "tiktok",
    "grund": "Vorrat leer (17:19 UTC)",
-   "letzter_versuch": "2026-12-16T17:19:20Z",
+   "letzter_versuch": "2026-12-16T18:57:17Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:19:20Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T18:57:17Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-19T12:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261219T1905": {
    "basis_utc": "2026-12-19T19:05:00Z",
@@ -2967,6 +2981,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T18:41:12Z",
+ "stand": "2026-12-16T18:57:17Z",
  "version": 1
 }

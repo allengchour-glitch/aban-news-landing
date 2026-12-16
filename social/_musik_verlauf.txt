@@ -764,3 +764,4 @@
 2026-12-16T18:46:10.363Z	luxe-epic-hero.wav	33.41	schmuck	cjreel-CJZN107200001AZ	stimme:nein	anteil		ab:A
 2026-12-16T18:54:04.625Z	luxe-epic-tech.wav	43.2	allgemein	cjreel-CJKH288803101AZ	stimme:nein	anteil		ab:B
 2026-12-16T18:55:45.611Z	luxe-epic-hybrid.wav	32	allgemein	cjreel-CJYD178193701AZ	stimme:nein	anteil		ab:A
+2026-12-16T18:57:20.224Z	luxe-epic-glamour.wav	0.07	mode	cjreel-CJWL293265701AZ	stimme:nein	anteil		ab:B
