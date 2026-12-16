@@ -21183,3 +21183,13 @@ stainless-steel-choker-612600	2608040912401613300	16	4.42	ok	landeseite
 sommerbluse-605200	2608050738291606000	16	6.80	ok	landeseite
 bluse-mit-ruffles-623900	2608050533221624600	16	9.38	ok	landeseite
 vielseitiger-langarm-pullover-fur-damen-636400	2608041237091637200	16	11.76	ok	landeseite
+kuscheliger-strickpullover-im-korean-style-614400	2608040249371615100	16	9.63	ok	landeseite
+luftiger-strandpullover-mit-lochmuster-613100	2608030736481613900	16	7.28	ok	landeseite
+mid-length-loose-fit-damen-pullover-614400	2608030358241615100	16	9.29	ok	landeseite
+retro-half-zip-pullover-mit-fischgratmuster-612200	2608030330401612900	16	11.46	ok	landeseite
+strick-cardigan-mit-schleife-637700	2608030248311632600	16	10.85	ok	landeseite
+retro-denim-strick-cardigan-616400	2608010320461617500	16	12.50	ok	landeseite
+slim-fit-strickpullover-fur-damen-609700	2608010309461600300	16	7.43	ok	landeseite
+bestickter-grobstrick-pullover-635000	2607310753491635600	16	10.24	ok	landeseite
+locker-sitzender-rundhals-pullover-639100	2604240822521639900	16	12.36	ok	landeseite
+herren-strickpullover-loose-fit-verdickt-603000	2604120254251603400	16	12.10	ok	landeseite

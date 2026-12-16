@@ -383,12 +383,12 @@
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
    "grund": "Vorrat leer (17:19 UTC)",
-   "letzter_versuch": "2026-12-16T17:19:46Z",
+   "letzter_versuch": "2026-12-16T17:36:08Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:19:46Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T17:36:08Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-17T20:15:00Z",
-   "versuche": 2
+   "versuche": 3
   },
   "karussell-20261218T2015": {
    "basis_utc": "2026-12-18T20:15:00Z",
@@ -1612,10 +1612,10 @@
   "reel_igfb-20261216T1915": {
    "basis_utc": "2026-12-16T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (17:19 UTC)",
-   "letzter_versuch": "2026-12-16T17:19:37Z",
+   "grund": "Vorrat leer (17:36 UTC)",
+   "letzter_versuch": "2026-12-16T17:35:59Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:19:37Z",
+   "reserviert_um": "2026-12-16T17:35:59Z",
    "status": "offen",
    "termin_utc": "2026-12-16T19:15:00Z",
    "versuche": 0
@@ -2338,15 +2338,15 @@
   "tiktok-20261216T1905": {
    "basis_utc": "2026-12-16T19:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (portabler-waschrasierer-usb-2-w-ipx6-938ff4): Text 22.90 ≠ live 25.90–25.90",
+   "grund": "Vorrat leer (17:35 UTC)",
    "handle": "portabler-waschrasierer-usb-2-w-ipx6-938ff4",
    "handles": [
     "pid:16805962383751",
     "portabler-waschrasierer-usb-2-w-ipx6-938ff4"
    ],
-   "letzter_versuch": "2026-12-16T04:23:28Z",
+   "letzter_versuch": "2026-12-16T17:35:42Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T04:23:28Z",
+   "reserviert_um": "2026-12-16T17:35:42Z",
    "status": "offen",
    "termin_utc": "2026-12-16T19:05:00Z",
    "versuche": 0
@@ -2829,10 +2829,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (17:19 UTC)",
-   "letzter_versuch": "2026-12-16T17:19:28Z",
+   "grund": "Vorrat leer (17:35 UTC)",
+   "letzter_versuch": "2026-12-16T17:35:50Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:19:28Z",
+   "reserviert_um": "2026-12-16T17:35:50Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -2942,6 +2942,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T17:20:37Z",
+ "stand": "2026-12-16T17:36:08Z",
  "version": 1
 }
