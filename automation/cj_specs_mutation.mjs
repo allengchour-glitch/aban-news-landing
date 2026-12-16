@@ -63,6 +63,7 @@ const MUTATIONEN = [
   ['Elektronik: Kapazität ohne mAh (Becher 500 ml)', "if(art==='kap'&&!mah.length&&!/\\bWh\\b/.test(s)) continue;", ""],
   ['Elektronik: doppelte Akkuzeile (Akku + Akku-Kapazität)', "const gleich=(a,b)=>a===b || (GRUPPE[a]", "const gleich=(a,b)=>a===b || (false&&GRUPPE[a]"],
   ['Lieferumfang: Titelabgleich fehlt', "&& packPasst(pack[1], titel)) rows.push(pack);", ") rows.push(pack);"],
+  ['extractSpecs: Einheit-Pflicht fehlt', "if(EINHEIT_PFLICHT[MAP[key]] && !EINHEIT_PFLICHT[MAP[key]].test(val)) continue;", ""],
   ['Elektronik: Schlüssel mit Klammer/Komma nicht gelesen', "(?:[（(]([^)）]{1,70})[)）])?", ""],
 ];
 

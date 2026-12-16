@@ -54,6 +54,9 @@ export function nurMass(v){
   const woerter=String(v).replace(/[\d.,:;()\[\]×*\/–\-~≤≥<>%°"'′″+±]/g,' ').split(/\s+/).filter(w=>w.length>=2);
   return woerter.every(w=>MASS_WORT_OK.test(w.replace(/\.$/,'')));
 }
+const EINHEIT_PFLICHT={ 'Akku-Kapazität':/mAh|\bWh\b/i, 'Bildschirmgrösse':/Zoll|\b(?:cm|mm)\b/i, 'Fassungsvermögen':/\b(?:ml|cl|l|mAh|Wh|g|kg|Stk\.)(?=\s|$|[,;)])/i,
+  'Leistung':/\d\s*W\b|\dW\b/, 'Spannung':/\dV|\d\s*V\b/, 'Eingang':/\d\s*[VAW]|\d[VAW]/, 'Ausgang':/\d\s*[VAW]|\d[VAW]/, 'Ladezeit':/\b(?:h|Min\.)(?=\s|$|[,;)])/, 'Laufzeit':/\b(?:h|Min\.)(?=\s|$|[,;)])/,
+  'Kabellänge':/\b(?:m|cm|mm)\b/ };
 // Liest «Size: 20*30cm»-Zeilen aus der CJ-Beschreibung. Nur Werte mit Ziffer, max 4 Zeilen.
 export function extractSpecs(desc){
   const t=String(desc||'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<\/(p|li|div|tr)>/gi,'\n').replace(/<[^>]+>/g,' ');
@@ -75,6 +78,9 @@ export function extractSpecs(desc){
     if(!nurMass(val)) continue;      // 14.09.: «Regular style (50cm < length ≤ 65cm)», «US Size 5, US Size 6» — Englisch in der deutschen Tabelle
     if(/color|colour/i.test(key)) continue;
     if(/[一-鿿]/.test(val)) continue;      // chinesische Zeichen: nicht in die Tabelle
+    // 16.12.2026 (Elektronik-Specs): Zahl ohne Einheit («Bildschirmgrösse: 1.28», «Akku-Kapazität: 25+250», «Fassungsvermögen: 50») sagt nichts → Zeile weg.
+    val=val.replace(/(\d)\s*mah\b/gi,'$1 mAh');
+    if(EINHEIT_PFLICHT[MAP[key]] && !EINHEIT_PFLICHT[MAP[key]].test(val)) continue;
     seen.add(MAP[key]); rows.push([MAP[key], val]);
     if(rows.length>=4) break;
   }
@@ -405,6 +411,7 @@ export function elWert(v){
   let s=String(v).replace(/&nbsp;/gi,' ').replace(/\s+/g,' ').trim();
   s=s.replace(/\bmilliamp(?:ere)?s?\s*hours?\b/gi,'mAh').replace(/\bdays?\b/gi,'Tage').replace(/\bor more\b/gi,'oder mehr').replace(/\bor above\b/gi,'oder mehr')
      .replace(/\bup to\b/gi,'bis zu').replace(/\blumens?\b/gi,'lm').replace(/\bmins?\b/gi,'minutes').replace(/\bhrs?\b/gi,'hours').replace(/\bmeter\b/gi,'meters');
+  s=s.replace(/\(\s*(m|cm|mm|km|h|min|s|w|v)\s*\)/gi,'$1');   // «12 (m)» → «12 m»
   s=einheiten(s);
   s=s.replace(/(\d)\s*(?=(?:mAh|Wh|kWh|mA|V|W|A|h|Min\.|km|m|cm|mm|Zoll|Tage|GHz|kHz|Hz|lm|dB|kg|g|GB|MB|TB|s)\b)/gi,'$1 ')
      .replace(/\b(mah)\b/gi,'mAh').replace(/\b(wh)\b/gi,'Wh').replace(/\b(ghz)\b/gi,'GHz').replace(/\b(khz)\b/gi,'kHz').replace(/\b(hz)\b/gi,'Hz').replace(/(\d )v\b/g,'$1V').replace(/(\d )w\b/g,'$1W').replace(/(\d )a\b/g,'$1A')
@@ -414,7 +421,7 @@ export function elWert(v){
 function elOk(s){ const w=s.replace(/[\d.,:;()\[\]×*\/–\-~≤≥<>%°"'′″+±]/g,' ').split(/\s+/).filter(x=>x.length>=1&&!/^\d/.test(x)); return w.every(x=>EL_WORT_OK.test(x.replace(/\.$/,''))); }
 const zahlen=s=>[...String(s).matchAll(/(\d+(?:\.\d+)?)/g)].map(m=>Number(m[1]));
 function zeitWert(v){
-  const s=elWert(v).replace(/\bMin\.(?=\s|$)/g,'Min.');
+  const s=elWert(v).replace(/^0\s*–\s*(?=\d)/,'bis ');   // «0-4 hours» = bis 4 h (eine Spanne ab 0 liest sich wie ein Fehler)
   if(!/\b(?:h|Min\.|Tage|s)(?=\s|$|[,;)])/.test(s)||!elOk(s)) return null;
   return s;
 }

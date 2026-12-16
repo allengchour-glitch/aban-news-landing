@@ -49,6 +49,11 @@
 
 
 
+## 2026-12-16 🎄 Vor Weihnachten: CH-Lager-Ware sichtbar, ohne Versprechen (dropship/VOR-WEIHNACHTEN-1612.md)
+- Gemessen: 1'434 kaufbare CH-Lager-Produkte (802 Kostüme, 489 Spielzeug); weihnachten-2026 Top 24 = 20× Direktversand Asien, Geschenkkarte Platz 5; spielzeug-vor-weihnachten versprach «bis etwa 17. Dezember … vor Weihnachten da» (Regel Tag ch-lager, 2 Artikel ausserhalb Profil); 0 Einstiege 7 T. Kasse: Korb nur CH-Lager = 0.00 Versand.
+- Gemacht (`automation/vor_weihnachten_chlager_1612.py`, Sicherung `dropship/_vor_weihnachten_chlager_vor_1612.json`): neue Smart-Kollektion `geschenke-ab-schweizer-lager` (632 kaufbar, Profil + Typ ≠ Kostüme + Bestand > 0, Weihnachtsware zuerst); spielzeug-vor-weihnachten auf Profil-Regel + Titel/Text ohne Datum; weihnachten-2026 oben Geschenkkarte + 74 CH-Lager; Produktseiten-Link «Am schnellsten …» (3 Vorlagen) → neue Kollektion, verschwindet weiter Mo 21.12. 12:00.
+- LEHRE: Kein «vor Weihnachten da»-Abzeichen, solange die Anlass-Wache das Datum AUS hat (Fortura frei:false, #1059 seit 08.12. unerfüllt) — die Kasse zeigt 2–3 WT, die Lieferkette belegt es nicht. Rückbau ab 25.12. `--zurueck` (keine Erinnerung angelegt).
+
 ## 2026-12-16 · 🚁 Lukas (#1061): F8 8K Gimbal gewählt → Entwurf #D6
 Betreiber schickte Option «F8 8K mit Gimbal». Entwurfsbestellung #D6 (Variante 67870828790151, EK 151.38 − 75.51 − 10 = CHF 65.87, Versand 0, Zahllink) angelegt; alter Entwurf #D5 gelöscht. LUKAS10 ist im Entwurf verrechnet (Code selbst noch aktiv bis 31.03. – nach Zahlung deaktivieren, sonst doppelt). CJ: CJWR147349305EV, YunExpress Sensitive ~USD 26 nach CH. Nach Zahlung: CJ-Auftrag anlegen (nicht bezahlen).
 

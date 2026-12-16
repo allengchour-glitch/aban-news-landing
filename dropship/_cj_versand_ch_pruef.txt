@@ -21389,3 +21389,5 @@ manikure-3d-spray-paint-gel-12-farben-set-627712	1425634117810262016	3	13.34	ok	
 edelstahl-besteck-set-615800	2604050533211616200	1	43.83	ok	landeseite
 titanium-antihaft-bratpfanne-fur-zuhause-621000	2602050549081621400	11	51.90	ok	landeseite
 reisebecher-fur-sie-473ml-oder-591ml-610200	2607010242451611100	16	8.73	ok	landeseite
+faltbares-fluggerat-cd7f54	1932A1E0-7351-4918-9256-3C51FF5AB137	7	12.89	ok	landeseite
+faltbarer-quadrocopter-mit-synchronarm-3dc8b4	1669FCFC-6DF0-40D5-8907-9C63DEF22502	7	9.37	ok	landeseite

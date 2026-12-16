@@ -1025,8 +1025,58 @@ def _hook_zeilen(hook):
     return len(ov.wrap(d, hook, ov.font(ov.F_BOLD, 58), 880, 2))
 
 
+def _einstieg_waehlen(quelle, alle, best, produkt, L, k=6, vision_n=4):
+    """Kurzliste verschiedener Hook-Stellen -> Bildnote am Bild t+0,04 s -> (optional) Vision-Wahl unter den 4 Besten."""
+    try:
+        import einstieg as ein
+    except ImportError:
+        sys.path.insert(0, HIER); import einstieg as ein
+    kurz = []
+    for c in sorted(alle, key=lambda c: -c[0]):
+        if c[0] < best[0] - 4.0 or len(kurz) >= k:
+            break
+        if any(c[1]['id'] == d[1]['id'] and abs(c[2] - d[2]) < 0.8 for d in kurz):
+            continue
+        kurz.append(c)
+    if len(kurz) < 2:
+        return best
+    bild = {}
+    for c in kurz:
+        try:
+            fr = bilder(quelle, kurz=360, start=c[2] + 0.04, dauer=0.12)
+            if len(fr):
+                bild[id(c)] = fr[0]
+        except Exception:
+            pass
+    kurz = [c for c in kurz if id(c) in bild]
+    if len(kurz) < 2:
+        return best
+    mm = {id(c): ein.merkmale(bild[id(c)]) for c in kurz}
+    smax = max(m['schaerfe'] for m in mm.values())
+    bew = []
+    for c in kurz:
+        n_, g_ = ein.note(mm[id(c)], smax)
+        bew.append([c[0] + n_, c, n_, g_])
+    bew.sort(key=lambda x: -x[0])
+    vw, vinfo = None, 'nicht gefragt'
+    top = bew[:vision_n]
+    if len(top) > 1:
+        vw, vinfo = ein.vision_wahl([ein.jpg(bild[id(x[1])]) for x in top], produkt)
+        if vw is not None:
+            top[vw][0] += 3.0
+            bew.sort(key=lambda x: -x[0])
+    sieger = bew[0]
+    L('einstieg', f"Bild 0 bei Quelle {sieger[1][2]:.2f} s (Einstellung {sieger[1][1]['id']})",
+      f"Bildnote {sieger[2]:+.1f} ({', '.join(sieger[3]) or 'unauffaellig'}); bisher bester Hook {best[2]:.2f} s; "
+      f"Vision: {('Bild ' + str(vw + 1) + ' — ' + str((vinfo or {}).get('grund', ''))[:120]) if vw is not None else vinfo}",
+      kandidaten=[dict(t=_r(x[1][2]), einstellung=x[1][1]['id'], hook=_r(x[1][0], 2), bild=x[2], gruende=x[3],
+                       hell=_r(mm[id(x[1])]['hell'], 1), haut=_r(mm[id(x[1])]['haut'], 3), produkt=_r(mm[id(x[1])]['produkt'], 3))
+                  for x in bew])
+    return sieger[1]
+
+
 def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None, cache_ordner=None, sperren=(),
-         hook_ab=None):
+         hook_ab=None, produkt=None):
     """Schnittliste + Entscheidungslog. A = analyse(...). Wirft Ungeeignet, wenn kein sauberes Reel moeglich ist,
     MusikFehler bei unbrauchbarer Musik.
     sperren = [(a, b), …] Quellsekunden, die nach Sichtpruefung nicht verwendet werden duerfen (z. B. chinesische
@@ -1296,6 +1346,7 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
     L0 = k_first * P
     verd = np.asarray(A.get('sprung_verdacht', []), float)
     best = None
+    alle_hook = []
     for e in sauber:
         s15 = mot[int(e['start'] / dtp):max(int(e['start'] / dtp) + 1, int(e['ende'] / dtp))]
         med_e = float(np.median(s15)) if len(s15) else 0.0
@@ -1332,8 +1383,15 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
                 sc -= 2.5                                 # Intro-Zone der Quelle (falls nicht ganz gesperrt)
             if best is None or sc > best[0]:
                 best = (sc, e, t, m1, vor)
+            if not auf_sprung:
+                alle_hook.append((sc, e, t, m1, vor))
     if best is None:
         raise Ungeeignet('keine Einstellung lang genug fuer den Hook' + (f' ab {hook_ab} s' if hook_ab is not None else ''))
+    # ---- Einstiegsbild (16.12.2026, automation/reel/einstieg.py): das erste Bild selbst ansehen — Jury-Durchfaller 7 T:
+    # «erstes Bild/unklarer Ausschnitt» 13/26, «unscharf/dunkel/Silhouette» 18/26. Nur unter Kandidaten <= 4 Punkte hinter
+    # dem Besten (Bewegungs-, Uebergangs- und Sprungregeln bleiben massgeblich). SCHNITT_EINSTIEG=alt = bisheriges Verhalten.
+    if hook_ab is None and os.environ.get('SCHNITT_EINSTIEG', 'neu') != 'alt' and len(alle_hook) > 1:
+        best = _einstieg_waehlen(quelle, alle_hook, best, produkt, L)
     if hook_ab is not None:
         L('sichtpruefung', f'Hook ab {hook_ab:.2f} s vorgegeben', 'Aufrufer (--hook-ab) nach Sichtpruefung: Anwendung statt '
           'staerkster Bewegung')
@@ -2285,7 +2343,7 @@ def main(argv=None):
             print(f'Hinweis: Hook {len(hook)} Zeichen > 24 (Regel: <= 24 Zeichen / 5 Woerter)', file=sys.stderr)
         sp = [tuple(float(v) for v in x.split('-')) for x in a.sperren.split(',') if x.strip()]
         P_ = plan(A, a.musik, ziel_s=a.ziel, einstieg=a.einstieg, zone=a.zone, hook_text=hook or None, sperren=sp,
-                  hook_ab=a.hook_ab, cache_ordner=ao)
+                  hook_ab=a.hook_ab, cache_ordner=ao, produkt=' '.join(x for x in (a.titel, a.titel2) if x) or None)
         if not A['ocr'].get('chi_sim'):
             P_['entscheidungen'].append(dict(schritt='fremdtext', entscheidung='CJK-OCR aus', grund=(
                 'kein chi_sim (SCHNITT_TESSDATA / --tessdata-holen): chinesischer Text wird nur ueber die Kanten-Heuristik '

@@ -1,0 +1,11 @@
+# Fremdmarken für Reels (automation/reel/fremdmarke.py) — eine je Zeile, klein; Kommentar nach #.
+# Anlass 16.12.2026: «julystar» auf dem Lipliner-Reel cjreel-CJKH288803101AZ (Stift + Packung, OCR las es nicht, Jury liess es durch).
+julystar      # Lipliner CJKH288803101AZ, 16.12.2026
+miss rose     # Lidschatten-Reel 11.10.2026 (schnitt_motor.mjs Kopf)
+dropshipper   # Wasserzeichen 13.10.2026
+cjdropshipping
+temu
+aliexpress
+shein
+taobao
+alibaba

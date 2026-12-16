@@ -209,6 +209,10 @@ ok(dup.filter(([k]) => /^Akku/.test(k)).length === 1, 'Akku-Kapazität aus extra
 const SCHIRM = { categoryName: 'Phones > Holders', productNameEn: 'Phone Holder Umbrella Clip Outdoor Umbrella Phone Mount', description: '<p>Umbrella bone material: steel<br>Size: 28cm<br>Packing list:<br>Bracket * 1</p>' };
 ok(!specZeilen(SCHIRM, 'Regenschirm mit Handy-Halterung').some(([k]) => k === 'Lieferumfang'), 'Packliste «Bracket * 1» passt nicht zum Titelkopf «Regenschirm» → keine Lieferumfang-Zeile');
 ok(hat(specZeilen({ ...SCHIRM, description: '<p>Packing list:<br>Umbrella * 1</p>' }, 'Regenschirm mit Handy-Halterung'), 'Lieferumfang') === undefined, '(Umbrella unbekannt im Wörterbuch → ohnehin keine Zeile)');
+const ohneEinh = extractSpecs('Screen size: 1.28<br>Battery capacity: 25+250<br>Capacity: 50<br>Power: 12W<br>Battery capacity: 200mah');
+ok(JSON.stringify(ohneEinh) === JSON.stringify([['Leistung', '12W'], ['Akku-Kapazität', '200 mAh']]), 'extractSpecs: Zahl ohne Einheit fällt weg, «200mah» → «200 mAh»: ' + JSON.stringify(ohneEinh));
+ok(hat(elektroZeilen({ description: '<p>Battery Life: 0–4 hours</p>' }), 'Laufzeit') === 'bis 4 h', '«0–4 hours» → «bis 4 h»');
+ok(hat(elektroZeilen({ description: '<p>Remote distance: 12 (m)</p>' }), 'Reichweite') === '12 m (Herstellerangabe)', '«12 (m)» → «12 m»');
 ok(lieferumfang('<p>Packing list:<br>Remote control * 1 storage bag * 1 manual * 1</p>', { drohne: true }) === null, 'Drohne: Packliste ohne Drohne → keine Zeile');
 ok(!elektroZeilen({ categoryName: 'Jewelry & Watches > Mens Watches > Quartz Watches', description: '<p>Waterproof level: IP68</p>' }).some(([k]) => k === 'Schutzklasse'), 'bei Uhren keine Schutzklasse-Zeile (Uhren-Wasserregel gilt)');
 console.log(fehler ? `\n${fehler} FEHLER` : '\nalle Faelle bestanden'); process.exit(fehler ? 1 : 0);
