@@ -20743,3 +20743,5 @@ modische-loafer-fur-herren-618500	2607030540121619100	16	14.09	ok	landeseite
 freizeit-slipper-aus-canvas-fur-herren-621000	2606280508551621700	16	12.10	ok	landeseite
 extra-grosse-slip-on-freizeitschuhe-fur-herren-628800	2606270649531629600	16	17.69	ok	landeseite
 atmungsaktive-freizeit-sneaker-fur-herren-625300	2606251001421626500	16	13.43	ok	landeseite
+barfuss-flyknit-sneaker-fur-herren-626000	2606250756511626600	16	11.00	ok	landeseite
+outdoor-und-wasserschuhe-fur-herren-601300	2606250756231601900	16	14.75	ok	landeseite
