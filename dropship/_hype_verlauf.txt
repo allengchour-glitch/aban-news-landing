@@ -375,3 +375,8 @@
 2026-12-16	Haustier-Spielzeug smart	gid://shopify/Product/15500968296833	Smartes Katzen-Spielzeug mit Sound
 2026-12-16	Mini-Staubsauger	gid://shopify/Product/16800052937095	Mini-Tischstaubsauger · 17,5 × 6,7 cm
 2026-12-16	Taillenkette	gid://shopify/Product/16793715409287	Goldfarbene Hüftkette · Kunststoff · 91 cm
+2026-12-16	Pailletten-Outfit Silvester	gid://shopify/Product/15503625453953	Ärmelloses, tailliertes Mini-Kleid mit Pailletten
+2026-12-16	Fitness-Tracker	gid://shopify/Product/15443496927617	Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte
+2026-12-16	Lichtwecker	gid://shopify/Product/16603356397959	Sonnenaufgangs-Wecker mit Bluetooth-Sound
+2026-12-16	Satin-Kissenbezug	gid://shopify/Product/15493835850113	Seidenkissenbezug, 25 Momme, 48x74cm
+2026-12-16	Planer & Journal	gid://shopify/Product/15500912951681	Wochenplan Notizbuch

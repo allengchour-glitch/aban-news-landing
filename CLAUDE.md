@@ -60,16 +60,9 @@ das Skript laufen lassen. Aufbau:
 - **Selbstabräumend:** jedes Produkt trägt `hype-seit-JJJJ-MM-TT`; nach `HYPE_TAGE` (21) nimmt der
   nächste Lauf `hype-jetzt` wieder weg. Ware bleibt im Shop. `fixer_keepalive.sh` startet den Lauf
   einmal täglich — das hält die Reihe frisch, aber **aktuell** hält sie nur die Recherche.
-- **Stand 18.09.2026** (⚠️ hier stand bis heute «12.08.» — die Datei selbst war am 13.09. und
-  03.09. aktualisiert worden. **Die massgebliche Angabe ist `QUELLE` in `hype_kuratieren.py`,
-  nicht diese Zeile**; wer nur hier nachsieht, hält eine frische Recherche für fünf Wochen alt).
-  Themen aktuell: Beauty-Gerät, Mini-Beamer, Ordnung/aesthetic, Shapewear, 3-in-1-Ladestation,
-  Blush-Balm, Lifting-Tape, Paar-Hoodies, Kerzenwärmer, Haustier-Spielzeug, Hygiene-Gadget (18.09.),
-  **Sternenhimmel-Projektor, Hunde-Trinkflasche, Mini-Staubsauger (neu 23.09., am Bestand gemessen; Kanarienvögel:
-  «Quarzuhr mit Sternenhimmel-Ziffer», «Hundeleine mit Trinkflasche» bleiben draussen)**. Reihe: 41 Produkte (18 neu am 23.09.).
-  **ABGELEHNT trotz Trendlisten:** Wellness-/Magnet-Armband = Heilversprechen (dieselbe Klasse
-  wie die 1'667 aus den Werbekanälen ausgeschlossenen); Supplements/Olivenöl = Lebensmittel;
-  Snail-Essence/Seren = topische Kosmetik (Betreiber-Entscheid 30.08.).
+- **Stand 16.12.2026 spät** (massgeblich bleibt `QUELLE` im Skript): Silvester/Neujahr — NEU Pailletten-Outfit, Fitness-Tracker, Satin-Kissenbezug, Lichtwecker, Planer;
+  RAUS Hals-Ventilator, Retro-Goggles; Reihe 87. Nur neue Themen aufnehmen: `NUR_THEMEN="A,B"` (sonst +1 je Thema pro Lauf). `dropship/HYPE-1712.md`.
+  **ABGELEHNT trotz Trendlisten:** Magnet-Armband (Heilversprechen), Supplements, topische Kosmetik (30.08.), Lebensmittelkontakt (Bento, Thermobecher).
 - ⚠️ Fallen aus dem ersten Lauf: **`IPL` ohne `\b` steckt in «L-IPL-iner»** (ein Lipliner wurde als
   Beauty-Gerät gewählt); ein «Intim-Pflegeserum» wäre auf der Startseite gelandet → `NICHT_STARTSEITE`.
   Bedingungen für die Reihe: ≥2 Bilder, ab CHF 19, im Google-Kanal, kein Kostüm/Spielzeug/Partydeko.
@@ -466,6 +459,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🔥 **Hype-Reihe Silvester/Neujahr: +Pailletten-Outfit, Fitness-Tracker, Satin-Kissenbezug, Lichtwecker, Planer; −Hals-Ventilator, Retro-Goggles; Haustierpullover raus. Zweiter Volllauf am Tag = +1 je Thema → `NUR_THEMEN`.** `dropship/HYPE-1712.md`
 - 2026-12-17 · 🍔 **Handy-Menü schlank: Horizon rendert die Kopfleiste nach dem Laden ohnehin per Section-Rendering-API neu (hydrate, `section.index` leer → `eager_loading`); 3. Menü-Ebene (91 Listen/547 Links) nur noch in diesem Render, Erst-Render «Alles in «X» ansehen» → −170 KB und −456 Links HTML je Seite, Menü nach Hydrierung identisch.** `dropship/MENUE-SCHLANK-1712.md`
 - 2026-12-16 · 🚁 **Drohne/Akkupack: `cj_order_engine` wählt nur Vorzugslinien (Sensitive Z → YunExpress Sensitive → YT/Yun), Sperrliste `_versand_sperre_drohne.txt` (equick/Ordinary); keine erlaubte → nicht anlegen, CJ-Mail `drohne_linie_vorab`. Regel `versand_risiko.py` (auch Ampel).** `dropship/CJ-DROHNEN-LINIE-1712.md`
 - 2026-12-16 · 🧠 **Groq-Gratis leer: `text_ki_ausweich.py` (Gemini gratis flash-lite, Deckel 400/Tag → Kimi nur mit Guard → sauber aussetzen, Ampel TEXT-KI-AUSWEICH); Gemini nie als Zweitblick neben Gemini-Prüfer. `GEMINI_API_KEY_TEXT` gab für 2.5-flash 404 → Importer jetzt `gemini-flash-latest`. kategorie_ki, Titelwache («Extra data»-Fix), Variantennamen.** `dropship/TEXT-KI-AUSWEICH-1712.md`
