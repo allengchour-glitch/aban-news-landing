@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 · 🎆 Startseite: Reihe «Silvester-Party» live (Platz 2 nach Weihnachten)
+Pool `startseite-pool-silvester` (MANUAL, 20 Artikel aus der Silvester-Auswahl, gegen die Startseiten-Sperrliste geprüft, nur Online Store) + Theme (`dropship/silvester-1612/theme.py`, abgeleitet von streetwear-0412): lx_edit_groups `silvester|silvester-neujahr|silvester` nach christmas, Texte luxe_home.extra.silvester_{eyebrow,heading,intro} in de/fr/en («31. Dezember · Silvester-Party · aus dem Lager in der Schweiz, in 2–3 Werktagen»). Sicherungen theme_backup/*.vor-silvester-1612, Rücklesen 4/4 gleich, Kundensicht (Firecrawl maxAge 0): Reihe mit 4 Karten sichtbar. Rückweg: `ZURUECK=1 LIVE=1 python3 dropship/silvester-1612/theme.py`. Nach dem 01.01. wieder ausbauen (Reihe zeigt sonst Altes).
+
 ## 2026-12-16 09:13 · 🎫 CJ: Versand-Nachzahlung LX1061 (Ticket automatisch, läuft 36 h)
 Gmail 09:12/09:13 UTC: «Price Adjustment» + automatisch erzeugtes Ticket «Make Up Shipping Price Difference (Shipping Method Modification)» für SD2612091920100643700 = LX1061 (Lukas, M22, SHIPPED 13.12., bezahlt USD 74.02). CJ hat die Versandlinie gewechselt (Drohne mit Akku → Sensitiv-Linie, vgl. LX1064: CJPacket EQ Sensitive) und will die Differenz; Betrag nur im Portal sichtbar. Betreiber-Schritt: Portal → Tickets → Betrag prüfen und zahlen (36 h, bis ~17.12. 21:00 UTC). Lehre: Bei Drohnen/Akkus wählt die Engine seit LX1064 bereits die Sensitiv-Linie, daher keine Nachzahlung mehr erwartet.
 

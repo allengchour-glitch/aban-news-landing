@@ -1,0 +1,18 @@
+{
+ "sections/luxe-edit-home.liquid": {
+  "alt": "12f97c929fdf7e8c",
+  "neu": "8390267ed3bde47e"
+ },
+ "locales/de.json": {
+  "alt": "57f5464e3f4d07ca",
+  "neu": "98d98ce35365cb80"
+ },
+ "locales/fr.json": {
+  "alt": "a5c885d371933181",
+  "neu": "72c18052898bf0fc"
+ },
+ "locales/en.default.json": {
+  "alt": "1d9c40d9f009e4ca",
+  "neu": "3bd379ec3bb5ec4b"
+ }
+}
