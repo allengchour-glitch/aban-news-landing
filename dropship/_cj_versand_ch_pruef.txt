@@ -21372,3 +21372,15 @@ samtkleid-mit-langen-armeln-und-schlitz-614000	2608060533531614700	16	11.31	ok	l
 elegante-v-neck-bluse-mit-spitze-und-lochstick-617500	2608060951191618100	16	7.43	ok	landeseite
 denim-hemd-mit-kordelzug-fur-damen-610800	2608060854121611600	16	6.46	ok	landeseite
 armelloser-colorblock-strickpullover-603500	2608060805251604200	16	8.26	ok	landeseite
+halb-knopf-pullover-mit-patchwork-karo-630100	2608060627171630800	16	11.95	ok	landeseite
+legerer-cardigan-fur-fruhling-herbst-616000	2608030844211616700	16	7.43	ok	landeseite
+v-ausschnitt-bluse-mit-langen-armeln-627600	2608030749091628701	16	7.28	ok	landeseite
+karoschuh-aus-leinwand-179200	1670319877019676672	16	9.78	ok	landeseite
+lauflernschuhe-weiss-340480	1654695351355449344	16	14.75	ok	landeseite
+madchen-halbschuhe-mit-weicher-sohle-810752	1650076466228502528	16	7.99	ok	landeseite
+wasserdichte-outdoor-tasche-616300	2512101128561616500	16	17.95	ok	landeseite
+outdoor-rucksack-40l-621400	2512100905471621800	16	22.22	ok	landeseite
+leichter-wanderrucksack-mit-grossem-volumen-613800	2512090558111614000	16	15.03	ok	landeseite
+nagelbad-pulver-set-769856	1621406300053712896	0	-	KEINE CH-Option → DRAFT	landeseite
+nagelverlangerungs-gel-kit-15ml-022592	1609467362170908672	3	6.32	ok	landeseite
+einfarbiger-uv-led-nagellack-777152	1569225731174051840	3	5.52	ok	landeseite
