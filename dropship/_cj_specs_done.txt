@@ -6885,3 +6885,7 @@ gamepad-mit-somatosensorik-und-burst-funktion-710080	gesetzt-2
 microneedling-gerat-dg04-mit-zwei-akkus-622300	gesetzt-3
 pfeffermuhle-313280	gesetzt-2
 polygel-nagelverlangerungs-kit-caefd5	gesetzt-2
+polygel-set-mit-3-farben-und-dual-tips-5bb219	gesetzt-1
+portabler-eiskaffee-zubereiter-aus-glas-c351b7	gesetzt-4
+songbao-mini-aquarium-sauerstoffpumpe-310272	hat-liste
+spiral-notizbuch-selbst-gestalten	keine-cj-sku
