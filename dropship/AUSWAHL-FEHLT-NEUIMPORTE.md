@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 14:53 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 15:58 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-13` · gemessen 704 · **140 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 109, teilweise: 18, keine: 13; Preisspanne > 2×: 33) · 1 CJ-Variante: 564 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-13` · gemessen 712 · **140 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 109, teilweise: 20, keine: 11; Preisspanne > 2×: 34) · 1 CJ-Variante: 572 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -13,6 +13,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Strickpullover für Haustier – Blau (`strickpullover-fur-haustier-blau-140224`) | 66 | 66 | 2.7–5.15 | 16.90 | Blue Excluding bags-S, Blue Excluding bags-M, Blue Excluding bags-L, Blue Excluding bags-XL |
 | Kissenhülle Beige, Kaffee, Dunkelgrau – Cotton Velvet (`kissenhulle-beige-kaffee-dunkelgrau-cotton-vel-618200`) | 64 | 64 | 3.51–16.32 | 72.90 | Beige-180x90cm, Beige-180x130cm, Beige-180x150cm, Beige-180x180cm |
 | Uhrenarmband aus Metall mit Harz 22 mm (`uhrenarmband-aus-metall-mit-harz-22-mm-190976`) | 60 | 60 | 6.2–6.2 | 18.90 | SilverA-38mm, SilverA-40mm, SilverA-42mm, SilverA-44mm |
+| Duschvorhang aus Polyestergewebe (`duschvorhang-aus-polyestergewebe-653760`) | 60 | 60 | 15.47–45.22 | 66.90 | White Small Flower Edge-240CM Wide X183CM High, Pink Small Lace-240CM Wide X183CM High, Purple Small Lace-240CM Wide X183CM High, Coffee Big Lace-240CM Wide X183CM High |
 | Taktisches Outdoor-Training-Reflektierendes Hundeharnisch (`taktisches-outdoor-training-reflektierendes-hu-312000`) | 57 | 57 | 2.94–13.44 | 36.90 | Black-S, Black-M, Black-L, Black-XL |
 | Reflektierender Hundeharnisch mit Stossdämpfung (`reflektierender-hundeharnisch-mit-stossdampfun-267328`) | 50 | 50 | 4.5–5.12 | 24.90 | Blue With Rope-XS, Blue With Rope-S, Blue With Rope-M, Blue With Rope-L |
 | Samtiges Hundehalsband mit Zugseil (`samtiges-hundehalsband-mit-zugseil-454144`) | 50 | 50 | 2.7–7.15 | 22.90 | Dog pen dog rope1-XS, Dog pen dog rope1-S, Dog pen dog rope1-M, Dog pen dog rope1-L |
@@ -30,6 +31,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Tragbarer Projektor (`tragbarer-projektor-d98986`) | 32 | 0 | 36.63–59.46 | 99.90 | Black-Android-US, Black-AI Android-UK, White-Basic class-AU, Black-AI Android-US |
 | Monochrome Kaschmir-Schal mit Knoten (`monochrome-kaschmir-schal-mit-knoten-a66df8`) | 32 | 18 | 3.37–3.37 | 16.90 | Orange1style-210x70cm, Turmeric-210x70cm, Khaki-210x70cm, Light purple-210x70cm |
 | Soft-Leather-Harnisch für kleine Hunde (`soft-leather-harnisch-fur-kleine-hunde-511360`) | 31 | 31 | 10.86–25.3 | 40.90 | Harnessdeer brown-S, Harnessdeer brown-M, Harnessdeer brown-L, Chest HarnessCrystal Pink-S |
+| Weihnachtsbaum-Bauklötze – Blindbox (`weihnachtsbaum-bauklotze-blindbox-621100`) | 30 | 15 | 5.04–13.76 | 44.90 | ST26-32.5x5x22.5, ST29-32.5x5x22.5, ST27-32.5x5x22.5, Christmas Train-32.5x5x22.5 |
 | Massagepistole mit 4 Aufsätzen (`massagepistole-mit-4-aufsatzen-e7b240`) | 28 | 9 | 29.04–68.0 | 126.90 | Lemon yellow-Button-Box, EU-A2 lucid-EVA box, US-Black-EVA box, US-Carbon fiber-EVA box |
 | Schmuckarmband mit Perlenkette für iWatch (`schmuckarmband-mit-perlenkette-fur-iwatch-601152`) | 27 | 27 | 7.32–7.32 | 19.90 | Pearl Telescopic Chain-Iwatch 845mm, Pearl Telescopic Chain-Iwatch 841mm, Pearl Telescopic Chain-Iwatch Ultra49mm, Pearl Telescopic Chain-Iwatch 745mm |
 | Hundegeschirr-Set mit Leine und Halsband (`hundegeschirr-set-mit-leine-und-halsband-634800`) | 25 | 25 | 3.68–16.49 | 31.90 | Collar-XS, Collar-S, Collar-M, Collar-L |
@@ -42,7 +44,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Karomuster Hundepullover (`karomuster-hundepullover-993088`) | 18 | 18 | 2.15–3.89 | 16.90 | Love-XS, Love-S, Love-M, Love-L |
 | Hundepullover mit Streifen (`hundepullover-mit-streifen-693760`) | 18 | 18 | 7.86–11.21 | 27.90 | Khaki-XS, Khaki-S, Khaki-M, Khaki-L |
 | Dekoratives Kissen aus Baumwolle und Leinen (`dekoratives-kissen-aus-baumwolle-und-leinen-015872`) | 17 | 17 | 18.7–25.1 | 42.90 | A square pillow-50x50cm, A lumbar pillow-35x50cm, B square pillow-45x45cm, B square pillow-50x50cm |
-| Buchen-Musikbox mit Reliefpavillon (`buchen-musikbox-mit-reliefpavillon-52e083`) | 15 | 15 | 12.78–12.78 | 29.90 | Style 3, Style 2, Style 5, Style 8 |
 | Lidschattenpalette mit sechs Farben (`lidschattenpalette-mit-sechs-farben-629300`) | 14 | 13 | 6.08–12.5 | 24.90 | Eyeshadow 01 White Rabbit, Eyeshadow 02 Nocturne, Eye Shadow 03 Red Strawberry, Lip Balm B01 Gray Rabbit |
 | Baumwoll-Pullover für Hunde – rot/grün (`baumwoll-pullover-fur-hunde-rot-grun-655104`) | 14 | 14 | 3.42–3.42 | 16.90 | Red-XS, Red-S, Red-M, Red-L |
 | Kinder-Fitnessrahmen aus Buchenholz (`kinder-fitnessrahmen-aus-buchenholz-5825f1`) | 14 | 14 | 12.0–12.0 | 54.90 | M, F, K, B |
@@ -72,6 +73,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Lithium-Akkuladegerät mit 2 Steckplätzen (`lithium-akkuladegerat-mit-2-steckplatzen-5db703`) | 8 | 0 | 13.46–15.16 | 34.90 | M12 18C-EU, M18-EU, M12 18C-AC, M12 18C-US |
 | Stadtbausatz Weltstädte – 400-800 Teile (`stadtbausatz-weltstadte-400-800-teile-ec05c8`) | 8 | 8 | 5.95–11.27 | 78.90 | 21027 Berlin, Chicago, 20051 Tokyo, 21026 Venice |
 | DIY Holzhaus Bausatz mit LED-Lichtern (`diy-holzhaus-bausatz-mit-led-lichtern-caa1dd`) | 8 | 8 | 16.25–43.28 | 75.90 | Emilys Flower Shop, Kas music living room, Miller s Garden, Simon s Coffee Shop |
+| Holzbausteine Mathe-Domino mit Tiermotiven (`holzbausteine-mathe-domino-mit-tiermotiven-d3a60e`) | 8 | 8 | 2.28–2.93 | 25.90 | Style1, Style2, Style3, Style4 |
 | Schulbedarf-Box für die Mittelstufe (`schulbedarf-box-fur-die-mittelstufe-609984`) | 7 | 7 | 3.27–5.03 | 16.90 | Baysalt, Latte, Taro, Earl Cream |
 | Tattoo-Abdeckcreme wasserfest · 103 ml (`tattoo-abdeckcreme-wasserfest-103-ml-620400`) | 7 | 7 | 6.15–6.15 | 18.90 | BRONZERADIANCE set, DEEPRADIANCE  set, FAIRRADIANCE  set, GOLDENRADIANCE set |
 | Kaffeeerwärmer mit Glasplatte (`kaffeeerwarmer-mit-glasplatte-197376`) | 7 | 7 | 4.04–4.37 | 16.90 | 110V US version-US, Army Green-220V US, Brown black-220V US, Creamy white-220V US |
@@ -87,6 +89,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nagellack-Set mit 6 Farben 15 ml · 6 Stück (`nagellack-set-mit-6-farben-15-ml-6-stuck-612160`) | 6 | 6 | 8.52–8.52 | 22.90 | RHTC6 15, RHTC6 16, RHTC6 17, RHTC6 18 |
 | Elektrische Nagellackmaschine Set (`elektrische-nagellackmaschine-set-543296`) | 6 | 6 | 12.31–14.2 | 24.90 | Baby model sky blue-USB, Baby style turquoise-USB, Battery model rose red-USB, Battery type purple-USB |
 | Geflochtener Rundkissen aus Baby-Fleece (`geflochtener-rundkissen-aus-baby-fleece-722880`) | 6 | 6 | 17.52–17.52 | 32.90 | Fox Style-Diameter 35cm Height 12cm, Penguin Style-Diameter 35cm Height 12cm, Panda Style-Diameter 35cm Height 12cm, Kaola Style-Diameter 35cm Height 12cm |
+| Bedruckter Wandteppich – 100 % Polyester (`bedruckter-wandteppich-100-polyester-705384`) | 6 | 6 | 2.73–4.89 | 18.90 | Blue-150x230cm, Black-150x100cm, Black-150x130cm, Black-150x230cm |
+| Holzbaustein-Set – 3D-Puzzle Extra Large (`holzbaustein-set-3d-puzzle-extra-large-ddb3e5`) | 6 | 1 | 6.62–10.41 | 26.90 | Titanic, Pavilion, Eiffel Tower, Tower of Paris |
 | Duftkerzen aus Sojawachs · 4er-Set (`duftkerzen-aus-sojawachs-4er-set-906368`) | 5 | 5 | 5.36–5.36 | 26.90 | A, B, C, D |
 | Atmungsaktiver Sitzkissen aus Icesilk (`atmungsaktiver-sitzkissen-aus-icesilk-602900`) | 5 | 5 | 4.71–4.71 | 17.90 | Classic Black, Caramel Mocha, Mickey Color, Cayenne Brown |
 | UV/LED-Nagellampe mit Display · 45 W · 15 Lampen (`uv-led-nagellampe-mit-display-45-w-15-lampen-64d04d`) | 5 | 1 | 5.43–8.52 | 29.90 | US SUN X5plus, Pink US, A, Pink EU |
@@ -113,11 +117,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Steingut-Kaffeetasse (`steingut-kaffeetasse-81db15`) | 4 | 1 | 19.35–58.06 | 122.90 | Whole set, Yellow, White, Black |
 | Kühlhalsband für den Sommer (`kuhlhalsband-fur-den-sommer-750464`) | 4 | 4 | 4.08–4.47 | 16.90 | Pink, Blue, Purple, Matching ice pack |
 | Kinder-Bauklötze-Spielzeug aus ABS-Kunststoff (`kinder-bauklotze-spielzeug-aus-abs-kunststoff-1fc21d`) | 4 | 1 | 3.1–3.1 | 16.90 | KY1000 4, KY1000 1, KY1000 2, KY1000 3 |
-| Magnetische Bausteine – Grosses Puzzle (`magnetische-bausteine-grosses-puzzle-341696`) | 4 | 4 | 24.64–58.9 | 88.90 | 1  style, 2  style, 3  style, 4  style |
 | Bauklötze – Antike Burgturm-Set mit über 800 Teilen (`bauklotze-antike-burgturm-set-mit-uber-800-tei-002432`) | 4 | 4 | 3.92–7.91 | 24.90 | LZ8216 City Gate, LZ8217 Tower, LZ8218 Ancient building, LZ8219 Corner Building |
 | Holz-Puzzle Kugellabyrinth – 4 Module (`holz-puzzle-kugellabyrinth-4-module-260288`) | 4 | 4 | 35.6–35.6 | 61.90 | Lg501 hub-255X235X185CM, Lg502 base-255X235X185CM, Lg503 ladder-255X235X185CM, Lg504 fortress-255X235X185CM |
 | Bären-Kuschelkissen zum Schlafen (`baren-kuschelkissen-zum-schlafen-54f8c5`) | 4 | 0 | 2.49–2.49 | 16.90 | Bear, Panda, Rabbit, Lion |
-| Kissenbezug Leinen (`kissenbezug-leinen-414016`) | 4 | 4 | 3.55–4.17 | 16.90 | A Type Pillowcase-45x45cm, B Type Pillowcase-45x45cm, C Type Pillowcase-45x45cm, D Style Pillowcase-32x52cm |
+| Wasserdichter Duschvorhang (`wasserdichter-duschvorhang-ee56da`) | 4 | 4 | 5.29–5.29 | 20.90 | 2style-180x180cm, 4style-180x180cm, 1style-180x180cm, 3style-180x180cm |
 | Elektrische Nagelfräse mit 6 Schleifköpfen (`elektrische-nagelfrase-mit-6-schleifkopfen-173248`) | 3 | 3 | 24.78–24.78 | 52.90 | Black-US, Pink-US, White-US |
 | Klapbarer Laptop-Ständer aus Aluminium (`klapbarer-laptop-stander-aus-aluminium-baa243`) | 3 | 1 | 10.56–31.68 | 58.90 | Silver-Q3 sets, Silver-Q1 set, Silver-Q2 sets |
 | Lidschattenpalette mit neun Farben (`lidschattenpalette-mit-neun-farben-033792`) | 3 | 3 | 2.61–2.61 | 16.90 | Shiba Inu Plate, Bichon Falcon, Cat plate |
@@ -126,11 +129,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 4-in-1 elektrische Rasier- und Epilator-Maschine (`4-in-1-elektrische-rasier-und-epilator-maschin-2b36de`) | 3 | 1 | 13.97–14.48 | 37.90 | Black, White, Km 296 |
 | Uhrenarmband mit Kohlefaser-Optik (`uhrenarmband-mit-kohlefaser-optik-856256`) | 3 | 3 | 6.89–6.89 | 19.90 | Black-Apple 22MM, Black-Samsung 22MM, Black-Huawei 22MM |
 | Elastische Wundverschlussbänder · 2 Stück (`elastische-wundverschlussbander-2-stuck-179066`) | 3 | 3 | 3.62–14.33 | 23.90 | One box of four pieces, 6x19cm, Band Aid |
-| Silikon-Beissring im Dinosaurier-Design (`silikon-beissring-im-dinosaurier-design-5ccc75`) | 3 | 0 | 2.53–2.53 | 16.90 | Pink, Grey, Yellow |
-| Nordische Deko-Figur (`nordische-deko-figur-81cced`) | 3 | 0 | 12.25–15.51 | 24.90 | A, C, B |
 | Kleine Partikelbausteine aus ABS (`kleine-partikelbausteine-aus-abs-c3f3d5`) | 3 | 0 | 6.64–16.36 | 56.90 | Taj Mahal, Louvre, Church |
 | Plüschkissen mit Panda-Form zum Handwärmen (`pluschkissen-mit-panda-form-zum-handwarmen-fd7e72`) | 3 | 3 | 2.51–2.51 | 17.90 | Panda, White bear, Brown bear |
-| Rundes Plüschkissen in Kugelform, Durchmesser 30 cm (`rundes-pluschkissen-in-kugelform-durchmesser-3-993600`) | 3 | 3 | 6.14–6.14 | 29.90 | White-30cm, Yellow-30cm, Green-30cm |
+| Badespielzeug-Set mit Rhabarber-Enten (`badespielzeug-set-mit-rhabarber-enten-860352`) | 3 | 3 | 2.59–2.59 | 16.90 | Blue, Yellow, Purple |
 | Elektrischer Reise-Wasserkocher, 500 W, 1 l (`elektrischer-reise-wasserkocher-500-w-1-l-702528`) | 2 | 2 | 27.08–33.74 | 65.90 | Black-1L-220VUS, Black stew-1L-220VUS |
 | Puzzle-Bauspielzeug aus Kunststoff (`puzzle-bauspielzeug-aus-kunststoff-d3acf6`) | 2 | 2 | 4.11–6.11 | 31.90 | Secret Bookstore, 3326 89 capsules |
 | Elektrischer Mitesserentferner mit Aufladung (`elektrischer-mitesserentferner-mit-aufladung-567552`) | 2 | 2 | 5.62–5.62 | 16.90 | Black-USB, A Black-USB |
@@ -145,4 +146,3 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Bausteinspielzeug – 400–800 ABS-Teile (`bausteinspielzeug-400-800-abs-teile-aa7b51`) | 2 | 1 | 3.69–4.97 | 23.90 | C010Style, C007Style |
 | Klemmbausteine Fahrzeug-Modell (`klemmbausteine-fahrzeug-modell-098368`) | 2 | 2 | 8.99–10.97 | 23.90 | Uros module 372pcs, Subaru WRX Sti |
 | KIDUS 80 Beech Holzbausteine (`kidus-80-beech-holzbausteine-e44eef`) | 2 | 2 | 8.69–10.55 | 63.90 | Type2, 100blocks original |
-| Bauklötzchen-Auto Modell (`bauklotzchen-auto-modell-421760`) | 2 | 2 | 6.1–6.1 | 20.90 | Black, Yellow |
