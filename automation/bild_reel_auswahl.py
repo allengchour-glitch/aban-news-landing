@@ -558,6 +558,13 @@ def vorpruefen(p, sp, led, heute):
         return "Heilwort im Titel"
     if LIZENZ_FIGUR.search(p["title"]):
         return "Lizenzfigur im Titel"
+    try:   # 16.12.2026: Okt–Feb keine Sommerware (sommerware.py = Zwilling von lib/sommerware.mjs)
+        from sommerware import ist_sommerware
+        g = ist_sommerware(p["title"], p.get("descriptionHtml") or p.get("description") or "")
+    except Exception:
+        g = ""
+    if g:
+        return f"Sommerware ausser Saison ({g})"
     if MODEL_MEDIEN.search(h) or any(MODEL_MEDIEN.search(u) for u in alle_bilder):
         return "Model-Material (nur mit Markierung)"
     if h in final:

@@ -39,7 +39,8 @@ import { publishAt } from './lib/publish_at.mjs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';   // ocrJetzt() — ohne diesen Import lief der OCR-Aufruf still in den catch (23.09. gemessen)
 import { lock as postLock, seen as postSeen, mark as postMark, juryPruefen, modelSperre, produktGepostet, produktMerkenReel, produktKey } from './post_guard.mjs';
-import { lesen as queueLesen } from './lib/queue_csv.mjs';   // 08.12.2026 (C2): Reel-Queue nur LESEN, mit der Vollständigkeitsprüfung der Poster (halb geschriebene Datei → Fehler statt Lücke)
+import { lesen as queueLesen } from './lib/queue_csv.mjs';
+import { istSommerware } from './lib/sommerware.mjs';   // 16.12.2026: Okt–Feb keine Sommerware (Hawaii-/Eisseide-/Kurzarmhemden im Dezember-Planer)   // 08.12.2026 (C2): Reel-Queue nur LESEN, mit der Vollständigkeitsprüfung der Poster (halb geschriebene Datei → Fehler statt Lücke)
 
 const NUR_LISTE = parseInt(process.env.NUR_LISTE || '0', 10);
 const DRY = process.env.DRY === '1' || NUR_LISTE > 0;
@@ -299,7 +300,7 @@ function pinTagGrund(p, quelle) {
 }
 
 // Nach der Normalisierung unter dem bestehenden Lock. Keine Freigabe aus der alten Kandidatenliste.
-async function pinPlanen(k, body) {
+async function pinPlanen(k, body, ziel = '') {
   const d = await gql(`query($id:ID!,$pub:ID!){ product(id:$id){ id handle title tags status onlineStoreUrl
     priceRangeV2{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount currencyCode } }
     variants(first:50){ pageInfo{ hasNextPage } nodes{ id price availableForSale } }
@@ -311,7 +312,7 @@ async function pinPlanen(k, body) {
   const grund = pinTagGrund(p, k.quelle);
   if (grund) throw new Error('Pin gestoppt, ' + grund);
   if (!pinPreisBestaetigt(k.pinPreis, p)) throw new Error('Pin gestoppt, Preis geändert oder Kaufbarkeit nicht bestätigt');
-  return mc('/v2/scheduler/posts', { method: 'POST', body: JSON.stringify(body) });
+  return ziel ? mc(ziel, { method: 'PUT', body: JSON.stringify(body) }) : mc('/v2/scheduler/posts', { method: 'POST', body: JSON.stringify(body) });
 }
 
 const kandidaten = [], abgelehnt = new Map();
@@ -331,6 +332,7 @@ for (const quelle of QUELLEN) {
       : tagGrund ? tagGrund : istKostuemTitel(p.title) ? 'Kostüm im Titel'
       : pinGeldImText(p.title) ? 'Preisangabe im Titel' : HEIL.test(p.title) ? 'Heilwort im Titel'
       : LIZENZ_FIGUR.test(p.title) ? 'Lizenzfigur im Titel'
+      : istSommerware(p.title, text(p.descriptionHtml)) ? `Sommerware ausser Saison (${istSommerware(p.title, text(p.descriptionHtml))})`
       : gepinnt.has(p.handle) ? 'schon gepinnt' : karussellHandles.has(p.handle) ? 'schon als Karussell beworben' : postSeen(bild.url) ? 'Bild schon gepostet'
       : (produktGepostet('', p.handle) || produktGepostet('', 'x-' + String(p.id).split('/').pop())) ? 'Ware schon in einem anderen Kanal beworben (Produkt-Ledger)'   // Hausregel «gleiches Produkt nie zweimal, auch nicht plattformübergreifend» (Prüfung 19.10.: drei Waren liefen als Reel UND als Pin)
       : (bild.width && Math.min(bild.width, bild.height || bild.width) < 600) ? 'Bild zu klein'
@@ -410,6 +412,10 @@ console.log(`Pin: ${titel}\n  Quelle: ${kandidat.quelle} · Board: ${board ? boa
 if (DRY) { console.log('[DRY] würde jetzt pinnen.'); process.exit(0); }
 if (!board) { console.error('⛔ Kein Pinterest-Board lesbar'); process.exit(1); }
 
+// 16.12.2026 ERSETZEN statt neu (Saisonfilter): ERSETZE_ID + ERSETZE_UUID + ERSETZE_ZEIT («JJJJ-MM-TTTHH:MM:SS», Zürich) = einen schon
+// geplanten Pin (z. B. Sommerware im Dezember) an DEMSELBEN Termin mit diesem Kandidaten überschreiben (PUT, nicht löschen). Alle Wachen gelten wie beim Neu-Pin.
+const ERSETZE = process.env.ERSETZE_ID ? { id: process.env.ERSETZE_ID, uuid: process.env.ERSETZE_UUID || '', zeit: process.env.ERSETZE_ZEIT || '' } : null;
+if (ERSETZE && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(ERSETZE.zeit)) { console.error('⛔ ERSETZE_ZEIT fehlt/unlesbar'); process.exit(1); }
 const wann = publishAt(VORLAUF * 60000);
 const f = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(wann).filter(p => p.type !== 'literal').map(p => [p.type, p.value]));
 const dateTime = `${f.year}-${f.month}-${f.day}T${f.hour === '24' ? '00' : f.hour}:${f.minute}:${f.second}`;
@@ -421,11 +427,13 @@ try {
   const body = { publicationDate: { dateTime, timezone: TZ }, text: mitModel, providers: [{ network: 'pinterest' }], media: [norm],
     autoPublish: true, draft: false, shortener: false,
     pinterestData: { boardId: board.id, pinTitle: titel, pinLink: link, pinNewFormat: true } };
-  const r = await pinPlanen(kandidat, body);
+  if (ERSETZE) { body.publicationDate.dateTime = ERSETZE.zeit; body.id = Number(ERSETZE.id); if (ERSETZE.uuid) body.uuid = ERSETZE.uuid; }
+  const r = ERSETZE ? await pinPlanen(kandidat, body, `/v2/scheduler/posts/${ERSETZE.id}`) : await pinPlanen(kandidat, body);
   const pid = String(r?.data?.id || r?.id || '');
   postMark(kandidat.bild.url);
   try { produktMerkenReel('', '', kandidat.id, kandidat.handle); } catch (e) { console.error('⚠️ Produkt-Ledger nicht geschrieben (Pin ist geplant):', String(e.message || e).slice(0, 120)); }
-  fs.appendFileSync(LEDGER, `${new Date().toISOString()}\t${kandidat.handle}\t${board.name}\tmetricool:${pid}\t${kandidat.quelle}\t${fassung.art === '2:3-Fassung' ? 'bild=2:3' : 'bild=roh'}\n`);
+  fs.appendFileSync(LEDGER, `${new Date().toISOString()}\t${kandidat.handle}\t${board.name}\tmetricool:${pid}${ERSETZE ? ' ersetzt:' + ERSETZE.id : ''}\t${kandidat.quelle}\t${fassung.art === '2:3-Fassung' ? 'bild=2:3' : 'bild=roh'}\n`);
+  if (ERSETZE) console.log(`♻️ ersetzt Metricool-Post ${ERSETZE.id} (Termin ${ERSETZE.zeit} bleibt)`);
   console.log(`✅ Pin geplant (${dateTime} ${TZ}) auf «${board.name}», Metricool-Post ${pid || '?'}, ${fassung.art}`);
 } catch (e) { console.error('✗ Pin fehlgeschlagen:', String(e.message || e)); process.exitCode = 1; }
 finally { release(); }

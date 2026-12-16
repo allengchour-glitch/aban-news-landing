@@ -32,6 +32,7 @@ import { hashtagText } from './lib/hashtags.mjs';
 import { seen as postSeen, produktGepostet, preisAnzeige } from './post_guard.mjs';
 import { reelBauen } from './reel/schnitt_motor.mjs';
 import { PRAEP, kurzTitel, zeilen } from './lib/reel_titel.mjs';
+import { istSommerware } from './lib/sommerware.mjs';
 
 const SHOP = process.env.SHOPIFY_SHOP || 'au3j0y-hq.myshopify.com';
 const BATCH = parseInt(process.env.BATCH || '3', 10);
@@ -169,8 +170,9 @@ const HEIL = /schmerz|heil|migräne|krampfader|fettverbrenn|abnehmen|cellulite|a
 // (GEMESSEN unter den 24 freien Shopify-Videos: 2 Tier-Urnen, 1 Haftcreme für Zahnprothesen). Wortgrenze bei «Urne»,
 // sonst träfe es «Turnen»/«Turnschuh». Gilt für alle Quellen (Index, Scan, Shopify).
 const VETO_REEL = /\burnen?\b|tierasche|prothes/i;
+// 16.12.2026: Okt–Feb keine Sommerware (lib/sommerware.mjs; «Kühlhalsband für den Sommer» stand am 16.12. im TikTok-Planer). Nur Titel — sperrGrund kennt keine Beschreibung.
 const sperrGrund = (tags, title) => (tags || []).map(t => String(t).toLowerCase()).some(t => SPERR.has(t) || /-nicht-bewerben$/.test(t)) ? 'sperr-tag'
-  : HEIL.test(title || '') ? 'heilwort-im-titel' : VETO_REEL.test(title || '') ? 'veto-titel' : '';
+  : HEIL.test(title || '') ? 'heilwort-im-titel' : VETO_REEL.test(title || '') ? 'veto-titel' : istSommerware(title || '') ? 'sommerware-ausser-saison' : '';
 
 
 const TOK = (process.env.SHOPIFY_ADMIN_TOKEN || (fs.existsSync('/tmp/cj_shop_token.txt') ? fs.readFileSync('/tmp/cj_shop_token.txt', 'utf8') : '')).trim();

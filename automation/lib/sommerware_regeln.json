@@ -1,0 +1,15 @@
+{
+ "_zweck": "Sommerware Okt–Feb nicht bewerben (16.12.2026, Video-Nachschub). EINE Regel für lib/sommerware.mjs und sommerware.py. Muster: JS-RegExp-Quelltext, Flag i; Python übersetzt nur \\b und (?<!…) gleich. Fälle: lib/sommerware_faelle.json (aus echten Shop-Titeln 16.12.).",
+ "monate": [
+  10,
+  11,
+  12,
+  1,
+  2
+ ],
+ "titel": "sommer\\w*|hawaii\\w*|\\bstrand\\w*|badeanz[uü]g\\w*|\\bbikini\\w*|tankini|badehose|badeshorts|beach-?shorts|board-?shorts|eisseide\\w*|ice[- ]?silk|kurzarm\\w*|kurzärm\\w*|short-?sleeve|kühl(?:halsband|kragen|tuch|weste|matte|decke|kissen|tasche|box)\\w*|kühlende\\w*|nackenventilator|ventilator\\w*|\\bsandalen?\\b|zehensteg|flip-?flops?|sonnenhut\\w*|strohhut\\w*|planschbecken|wasserliege|luftmatratze|schwimmring|schwimmflügel|wasserpistole",
+ "titel_ausnahme": "wandteppich|wandbehang|konsole|controller|gaming|\\bpc\\b|laptop|stiletto|high-?heel|sandalette",
+ "winter": "winter\\w*|weihnacht\\w*|advent\\w*|herbst\\w*|\\bski(?:\\b|-|anzug|jacke|hose|brille|handschuh)|schnee\\w*|thermo\\w*|fleece|gefüttert|jede jahreszeit|ganzjährig\\w*|das ganze jahr",
+ "beschreibung": "sommer\\w*|hawaii\\w*|\\bstrand\\w*|kurzärmlig\\w*|kurzarm\\w*|kurze[nr]? ärmel|eisseide\\w*|wärmere[n]? tage|warme[n]? tage|heisse[n]? tage|hitze\\b|badesaison",
+ "beschreibung_zeichen": 400
+}

@@ -167,3 +167,6 @@ F726BDBE-70A8-4C80-8962-6BF8DEA4E618	2026-12-14	schnitt 4: PRUEFUNG: Loop-Naht 1
 A317CC92-A955-4F15-95E7-8E9059A8CDAB	2026-12-15	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 8 lateinische Woerter (hote, hotel, nina, sell, ship, sour))
 1383289965718409216	2026-12-16	schnitt 4: PRUEFUNG: Schnittversatz [0, 3, 0, 0, 0, 0, 0, 0, 0, 0] (Soll -1..1)
 1693815781408120832	2026-12-16	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 1.9 < 2.5) — Hook-Regel <= 1,3 s verletzt
+CJJM291876501AZ	2026-12-16	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, 2, 0, 0, 0, 0] (Soll -1..1)
+CJCF110963101AZ	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 36.86 > 1,3 x Referenz 25.08
+CJLS292390601AZ	2026-12-16	schnitt 4: PRUEFUNG: Loop-Naht 8.73 > 1,3 x Referenz 5.75

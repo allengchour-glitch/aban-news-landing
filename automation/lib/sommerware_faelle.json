@@ -1,0 +1,285 @@
+{
+ "_zweck": "Kanarien aus echten Shop-Titeln (Admin-Suche 16.12.2026) und den 23 Pin-Texten im Metricool-Planer 16.12. — [Titel, Beschreibung, Sommerware?]",
+ "faelle": [
+  [
+   "Herren Hemd aus Eisseide mit Blumenmuster",
+   "",
+   true
+  ],
+  [
+   "Hawaii Hemd aus Eisseide mit Blumenmuster",
+   "",
+   true
+  ],
+  [
+   "Tropisches Hawaii-Hemd für Herren",
+   "",
+   true
+  ],
+  [
+   "Strand-Kurzarmhemd für Herren mit Blumenmuster",
+   "",
+   true
+  ],
+  [
+   "Kurzarmhemd aus Baumwolle mit Stickerei",
+   "",
+   true
+  ],
+  [
+   "Kurzarmhemd mit Blumenmuster",
+   "",
+   true
+  ],
+  [
+   "Kühlhalsband für den Sommer",
+   "",
+   true
+  ],
+  [
+   "Kühlmatte für Hunde & Katzen – Ice-Silk, selbstkühlend (waschbar)",
+   "",
+   true
+  ],
+  [
+   "Zweiteiliger Freizeit-Badeanzug für Damen",
+   "",
+   true
+  ],
+  [
+   "Damen Bikini «Maui» · Neckholder, Floral",
+   "",
+   true
+  ],
+  [
+   "Herren Beach-Shorts «Coral» · Reissverschluss-Tasche",
+   "",
+   true
+  ],
+  [
+   "Plateau-Sandalen · Damen, Retro-Style mit Komfort-Sohle",
+   "",
+   true
+  ],
+  [
+   "Minimalistische Wildleder-Flip-Flops",
+   "",
+   true
+  ],
+  [
+   "Sonnenhut «Riviera» – UV-Schutz, breite Krempe",
+   "",
+   true
+  ],
+  [
+   "Mikrofaser Strandtuch",
+   "",
+   true
+  ],
+  [
+   "Kleiner tragbarer Ventilator",
+   "",
+   true
+  ],
+  [
+   "Elegantes Sommerkleid A-Linie – Hemdkragen, fliessend (Damen, 3 Farben)",
+   "",
+   true
+  ],
+  [
+   "Herren Hemd mit Leopardenmuster",
+   "Dieses Hemd mit Leopardenmuster ist ein Oberteil für deine Freizeit. Es ist aus Polyesterfaser gefertigt und hat kurze Ärmel.",
+   true
+  ],
+  [
+   "Baumwollhemd mit Blumenmuster",
+   "Dieses Hemd aus reiner Baumwolle ist eine bequeme Wahl für wärmere Tage. Es hat einen Reverskragen und eine Knopfleiste.",
+   true
+  ],
+  [
+   "Leinenhemd mit Blumenmuster für Herren",
+   "Luftig und leicht durch den Sommer – mit diesem kurzärmligen Hemd aus einem hochwertigen Hanf-Viskose-Mix.",
+   true
+  ],
+  [
+   "Freizeitshirt mit Blumenprint, locker geschnitten",
+   "Ein lockeres Kurzarmshirt mit Blumenprint, für den Alltag.",
+   true
+  ],
+  [
+   "Loose-Fit Langarmshirt mit Digitaldruck",
+   "Dieses Langarmshirt im Streetstyle ist ein vielseitiges Kleidungsstück für Frühling und Sommer.",
+   true
+  ],
+  [
+   "Bunte Steppjacke mit abstraktem Muster",
+   "Für kühle Herbstabende bietet dieser Mantel ein modernes 3D-Muster und einen langen Schnitt.",
+   false
+  ],
+  [
+   "Polyesterjacke mit Blumenmuster für Damen",
+   "Für den Alltag im Herbst bietet diese Jacke einen lockeren Sitz und schützt vor kühlem Wind.",
+   false
+  ],
+  [
+   "Langarmhemd für Herren mit Blumenmuster",
+   "Dieses Langarmhemd für Herren ist ein vielseitiges Kleidungsstück für jede Jahreszeit.",
+   false
+  ],
+  [
+   "Herren Biker-Jacke im Retro-Look",
+   "Diese Jacke im Retro-Look ist für junge Männer geeignet, die einen lässigen Stil bevorzugen.",
+   false
+  ],
+  [
+   "Jeansjacke mit Totenkopf-Stickerei",
+   "Die schwarze Jeansjacke im Hip-Hop-Stil ist ein Must-have für den Herbst.",
+   false
+  ],
+  [
+   "Retro Sonnenhut für Herbst und Winter",
+   "",
+   false
+  ],
+  [
+   "Wandteppich Strandtuch Geometrie",
+   "",
+   false
+  ],
+  [
+   "Strandtuch-Wandteppich",
+   "",
+   false
+  ],
+  [
+   "Handheld-Konsole mit Ventilator und 2,8-Zoll-Display",
+   "",
+   false
+  ],
+  [
+   "X3 Game Controller mit Kühlfunktion",
+   "",
+   false
+  ],
+  [
+   "Handy-Kühler mit Gamepad-Griff",
+   "",
+   false
+  ],
+  [
+   "PS5 Slim Lüfter für optimale Kühlung",
+   "",
+   false
+  ],
+  [
+   "Kabelloses Ladepad mit Kühlfunktion",
+   "",
+   false
+  ],
+  [
+   "HD Digital Camcorder mit Flip-Screen",
+   "",
+   false
+  ],
+  [
+   "Hohe Stiletto-Sandalen",
+   "",
+   false
+  ],
+  [
+   "Stiletto-Sandalette «Gala» · Violett, Knöchelriemen",
+   "",
+   false
+  ],
+  [
+   "Schwimmendes Zahnreinigungs-Kauspielzeug",
+   "",
+   false
+  ],
+  [
+   "Kinder Schwimmbrille wasserdicht, HD & Antifog",
+   "",
+   false
+  ],
+  [
+   "Herren Leinenhemd Langarm",
+   "",
+   false
+  ],
+  [
+   "Kühlschrank-Organizer mit Deckel",
+   "",
+   false
+  ],
+  [
+   "Kühlakku-Brotdose für Kinder",
+   "",
+   false
+  ],
+  [
+   "Skinny Jeans mit hoher Taille",
+   "",
+   false
+  ],
+  [
+   "Projektions-Nachtlicht USB Sternenhimmellampe",
+   "",
+   false
+  ],
+  [
+   "Vibrations-Heizkissen für Büro und Zuhause",
+   "",
+   false
+  ],
+  [
+   "Herren Crossbody Tasche aus Rindsleder – Schwarz/Avocado",
+   "",
+   false
+  ],
+  [
+   "Kinderwagen-Organizer mit Dinosaurier-Motiv",
+   "",
+   false
+  ],
+  [
+   "Weihnachtspullover mit Rentier",
+   "",
+   false
+  ],
+  [
+   "Strandkorb-Deko für Weihnachten",
+   "",
+   false
+  ]
+ ],
+ "monate": [
+  [
+   "2026-12-16T12:00:00Z",
+   true
+  ],
+  [
+   "2027-01-15T12:00:00Z",
+   true
+  ],
+  [
+   "2027-02-28T12:00:00Z",
+   true
+  ],
+  [
+   "2027-03-01T12:00:00Z",
+   false
+  ],
+  [
+   "2026-09-30T12:00:00Z",
+   false
+  ],
+  [
+   "2026-10-01T12:00:00Z",
+   true
+  ],
+  [
+   "2026-09-30T22:30:00Z",
+   true
+  ]
+ ]
+}

@@ -1086,3 +1086,7 @@ slug:geweckter-aufbewahrungskorb-aus-baumwolle
 slug:futterball-wurfmaschine-fur-hunde-8afbdb
 slug:projektions-nachtlicht-usb-sternenhimmellampe
 slug:atmungsaktiver-bauch-und-taillenformer-nach-de
+pid:16776766914951
+slug:3d-stadion-puzzle-fussball-ed68ed
+pid:16766353899911
+slug:tragbarer-mixer-300-ml
