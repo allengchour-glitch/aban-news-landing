@@ -3056,3 +3056,8 @@ gid://shopify/Product/15485599416705	ok	Mini-Walkie-Talkie-Set für Kinder (2 St
 gid://shopify/Product/15493085004161	ok	Navigationshalterung mit Vakuum-Saugnapf und Magnet
 gid://shopify/Product/15495319978369	ok	Magnetisches 3-in-1 Lade- und Datenkabel
 gid://shopify/Product/15496378089857	ok	Magnetisches, offenes Armband
+gid://shopify/Product/16807211565447	ok	Lithium-Akkuladegerät mit 2 Steckplätzen
+gid://shopify/Product/15496378515841	ok	Kupfer Armreif gedreht mit Magneten
+gid://shopify/Product/15496379007361	ok	Kupfer Armreif Vintage-Stil, offen, magnetisch
+gid://shopify/Product/15496379269505	ok	Magnetisches Kupferarmband, verstellbar
+gid://shopify/Product/15497378726273	ok	Feuchtigkeitsspray für geschmeidiges Haar

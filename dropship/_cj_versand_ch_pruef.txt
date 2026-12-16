@@ -20829,3 +20829,15 @@ kniehohe-reitstiefel-mit-samtfutter-616000	2608040315581616600	16	14.75	ok	lande
 chunky-heel-high-heels-mit-spitzer-zehe-609800	2608040345181600600	16	12.76	ok	landeseite
 spitze-slip-on-pumps-mit-chunky-absatz-634700	2608040341431635600	16	12.76	ok	landeseite
 peep-toe-sandalen-mit-blockabsatz-und-schleife-605800	2608040323051606500	16	12.76	ok	landeseite
+stiletto-pumps-mit-riemchen-und-spitzer-zehe-610800	2608040316141611500	16	12.89	ok	landeseite
+armband-goldener-sonnenstein-orange-rot-634200	2608040515421635500	16	4.50	ok	landeseite
+muschelhalskette-aus-keramik-fur-damen-603900	2608040257141604600	16	4.96	ok	landeseite
+halskette-mit-wurfel-anhanger-603100	2608040225471604200	16	4.81	ok	landeseite
+raven-rose-ohrringe-suss-kantig-626900	2608040212531628300	16	4.44	ok	landeseite
+3d-retro-muster-a-linien-kleid-fur-damen-618400	2608040647321619100	16	8.35	ok	landeseite
+mini-kleid-mit-stehkragen-und-cut-out-620300	2608040640041621100	16	7.28	ok	landeseite
+elegantes-freizeitkleid-mit-a-linie-600700	2608040538301601400	16	9.47	ok	landeseite
+spitzenkleid-mit-v-ausschnitt-ruckenausschnitt-605500	2608040536211606100	16	8.35	ok	landeseite
+vintage-polka-dot-tube-top-kleid-608000	2608040522091608700	16	11.76	ok	landeseite
+kurzes-neckholder-kleid-aus-satin-mix-604900	2608040404021605500	16	6.96	ok	landeseite
+elegantes-tullkleid-mit-blumenprint-605600	2608040350301606400	16	9.29	ok	landeseite
