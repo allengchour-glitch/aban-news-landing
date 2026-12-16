@@ -2951,3 +2951,6 @@ gid://shopify/Product/15459989782913	ok	Lippenpflege-Öl-Set
 gid://shopify/Product/15485479715201	ok	Magnetisches Selfie-Licht für Smartphones
 gid://shopify/Product/15493717000577	nicht-versendbar	Magnetische Bausteine für kreatives Spielen
 gid://shopify/Product/15496325693825	nicht-versendbar	Astaxanthin Flüssig-Ampullen Lösung
+gid://shopify/Product/15496325890433	ok	Aromatherapie-Öl-Set für Männer
+gid://shopify/Product/15496381989249	ok	Magnetisches Desktop Wireless Ladegerät
+gid://shopify/Product/15497431646593	ok	Ätherisches Öl-Set: Orange, Minze, Eukalyptus
