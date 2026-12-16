@@ -1,10 +1,25 @@
 {
- "stand": "14.12.2026 ~19:40 UTC",
+ "stand": "16.12.2026 ~11:40 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
    "hinweis": "Heute: Uhren-Werbung stoppen, Preis-Untergrenze entscheiden.",
    "items": [
+    {
+     "id": "uid_ueberall",
+     "titel": "UID in Meta, TikTok, Pinterest eintragen (heute Abend)",
+     "dauer": "15 Min.",
+     "art": "klick",
+     "warum": "Die UID CHE-177.461.187 ist da (BFS-Brief 16.12.). Im Shop-Impressum und bei Google steht sie schon. Verifizierte Firmenkonten wirken seriöser und lösen Werbe-Sperren (Meta: «Identitätsprüfung ausstehend»).",
+     "schritte": [
+      "Meta: business.facebook.com → Einstellungen → Unternehmensinfo → Unternehmensdetails bearbeiten → Steuer-ID/Unternehmensnummer = UID; danach Sicherheitscenter → Unternehmen verifizieren (Schweiz, UID-Brief hochladen).",
+      "TikTok: business.tiktok.com → Business Center → Einstellungen → Unternehmensinfo/Verifizierung → Land Schweiz → Registrierungsnummer = UID, UID-Brief hochladen.",
+      "Pinterest: Einstellungen → Kontoverwaltung/Unternehmensinformationen → Steuer-ID = UID (sonst Anzeigen → Abrechnung → Steuerinformationen).",
+      "Optional: Google Merchant Center → Unternehmensinformationen; Shopify → Einstellungen → Shop-Details → Steuer-ID."
+     ],
+     "einfuegen": "CHE-177.461.187",
+     "danach": "Die Sitzung prüft beim nächsten Meta-/TikTok-Lesen, ob die Verifizierung durch ist."
+    },
     {
      "id": "google_kauf_messung",
      "titel": "Google Ads: Käufe messen lassen",
