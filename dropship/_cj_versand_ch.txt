@@ -3023,3 +3023,22 @@ gid://shopify/Product/15493837455745	ok	Magnetischer Kaffeepulver-Verteiler
 gid://shopify/Product/15494856114561	ok	Kupferarmband mit Zirkon und Magneten
 gid://shopify/Product/15494893470081	ok	Magnetarmband mit Kupfer-Kordel-Design
 gid://shopify/Product/15497423323521	ok	Ersatz-Vorheizrohr für Öl-/Gas-Kocher
+gid://shopify/Product/15500438274433	ok	Magnetischer Wireless-Lader
+gid://shopify/Product/15500947095937	ok	Fixierspray für langanhaltendes Make-up
+gid://shopify/Product/15502527103361	ok	Kabelloses magnetisches Ladegerät für Auto & Schreibtisch
+gid://shopify/Product/15506109890945	ok	Kupfer-Magnetarmband mit Retro-Adler
+gid://shopify/Product/15506291786113	ok	Kupferarmband mit doppelreihigen Magnetkugeln
+gid://shopify/Product/16612790632839	ok	Milan Magnetisches Armband aus Edelstahl
+gid://shopify/Product/16615213040007	ok	Armband mit Duftspray-Funktion
+gid://shopify/Product/16617703932295	ok	Magnetischer Handy-Kühler mit Digitalanzeige
+gid://shopify/Product/16656658268551	ok	Magnetische Bausteine 20-Teilig
+gid://shopify/Product/16742370869639	ok	Nachtlicht mit Bewegungssensor und Magnetmontage
+gid://shopify/Product/16767246598535	ok	Flüssiger Lidschatten – 10-teiliger Set
+gid://shopify/Product/16769287192967	nicht-versendbar	Auto-Duftspray 240 ml
+gid://shopify/Product/16800035733895	ok	Flüssiger Eyeliner-Stift, wasserfest
+gid://shopify/Product/16800082755975	ok	Flüssiges Rouge im Airless-Spray, 5,7 ml
+gid://shopify/Product/16800315900295	ok	Quanten-Magnet-Wünstelern
+gid://shopify/Product/16804028612999	ok	Eyelash-Wachstumsflüssigkeit 3 ml
+gid://shopify/Product/15446274834817	ok	Magnetischer Brillenhalter für Sonnenblende
+gid://shopify/Product/15447579754881	ok	Kupfer Magnetarmband für Damen
+gid://shopify/Product/15447580770689	ok	Kupfer-Magnetarmband mit Arabeskenmuster
