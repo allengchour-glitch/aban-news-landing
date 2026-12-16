@@ -2162,6 +2162,8 @@ timeout 120 /opt/node22/bin/node automation/groq_text_schluessel_test.mjs
 timeout 60 /opt/node22/bin/node automation/zahlen_wache_test.mjs
 timeout 90 /opt/node22/bin/node automation/groq_schluessel_status.mjs --selbsttest
 timeout 60 python3 automation/kimi_text_ampel.py --selbsttest
+timeout 60 python3 automation/text_ki_ausweich.py --test
+timeout 120 python3 automation/test_text_ki_ausweich_aufrufer.py
 timeout 60 python3 automation/queue_auffuellen.py --selbsttest
 timeout 60 python3 automation/fr_uebersetzen.py --selbsttest
 GROQ_RESERVE_SCHLUESSEL=7 GROQ_MODELL_BILD=x timeout 60 python3 automation/fr_uebersetzen.py --selbsttest

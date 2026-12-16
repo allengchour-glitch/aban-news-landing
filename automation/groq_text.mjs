@@ -418,7 +418,11 @@ const GEMINI_KEY = (process.env.GEMINI_API_KEY || '').trim();
 // kontingentFrei() sagt «frei», solange dieser Anbieter eingerichtet und nicht gesperrt ist — sonst legte ein leeres Groq die Importer still, obwohl Texte möglich wären.
 // Bewusst OHNE Nachbesserung (zweite Anfrage je Produkt): jede Anfrage der Gratis-Stufe zählt.
 const GEMINI_FREI_KEY = (process.env.GEMINI_API_KEY_TEXT || '').trim();
-const GEMINI_FREI_MODELL = (process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash').trim();
+// 17.12.2026 GEMESSEN (16.12. 21:50 UTC, GET /v1beta/models + Probe): der Gratis-Schlüssel bekommt für gemini-2.5-flash und -2.5-flash-lite HTTP 404
+// «no longer available to new users» → diese Stufe war seit Einrichtung TOT (Merker /tmp/gemini_frei_leer.json, je 2 h), die Runner standen auf «PAUSE: Text-KI».
+// gemini-flash-latest (= gemini-3.8-flash) antwortet mit thinkingBudget 0 (Produkt-JSON in 2,2 s); gemini-flash-lite-latest lehnt thinkingBudget 0 mit 400 ab und
+// gehört dem Python-Ausweichweg (text_ki_ausweich.py) — Google zählt das Gratis-Kontingent je Modell, so leeren die Importer es den Wächtern nicht.
+const GEMINI_FREI_MODELL = (process.env.GEMINI_TEXT_MODEL || 'gemini-flash-latest').trim();
 const GEMINI_FREI_DATEI = process.env.GEMINI_FREI_DATEI || '/tmp/gemini_frei_leer.json';
 let geminiFreiBis = 0;
 function geminiFreiMerken(sek) {

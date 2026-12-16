@@ -702,6 +702,48 @@ def _groq(modell, text):
     raise RuntimeError("Groq ohne Antwort — " + letzter)
 
 
+def _pruefer_mit_ausweich(uebersetzer_modelle, n_paare):
+    """17.12.2026 (Groq-Gratis oft leer, text_ki_ausweich.py): Prüfer = Groq qwen wie bisher; ist qwen auf Schlüssel 1 leer
+    gemerkt (/tmp/groq_leer_1) oder scheitert er am Kontingent → Ausweichweg. Gemini gratis NUR, wenn der Übersetzer nicht
+    Gemini war (sonst prüfte dieselbe Familie ihre eigene Übersetzung); Kimi nur mit Guard (je Paar ein Urteil mit ok=bool)."""
+    import text_ki_ausweich as tka
+    ohne_gemini = any(str(m or "").startswith("gemini") for m in uebersetzer_modelle)
+    guard = lambda o: isinstance(o.get("urteile"), list) and len(o["urteile"]) == n_paare and all(
+        isinstance(x, dict) and isinstance(x.get("ok"), bool) for x in o["urteile"])
+
+    def frage(t):
+        global LETZTER_PRUEFER
+        try:
+            import zweitmodell
+            if zweitmodell.groq_leer(1, [PRUEFER_MODELL]):
+                raise zweitmodell.TagesKontingentLeer(f"Groq {PRUEFER_MODELL} auf Schlüssel 1 leer gemerkt")
+            out = _groq(PRUEFER_MODELL, t)
+            LETZTER_PRUEFER = PRUEFER_MODELL
+            return out
+        except Exception as e:  # noqa: BLE001 — nach_primaer reicht echte Programmfehler weiter
+            out = tka.nach_primaer(t, e, wer="variantenwert_pruefer", ohne_gemini=ohne_gemini, kimi_guard=guard)
+            LETZTER_PRUEFER = tka.LETZTES_MODELL
+            return out
+    return frage
+
+
+LETZTER_PRUEFER = ""
+
+
+def _uebersetzer_mit_ausweich(t):
+    """Übersetzer = zweitmodell.chat_json (ChatGPT → Groq gpt-oss-120b) wie bisher; am Kontingent gescheitert → Gemini gratis
+    (der Prüfer ist dann qwen oder Kimi, nie Gemini — siehe _pruefer_mit_ausweich). Kein Kimi: die Übersetzung ist eine
+    mehrfeldige Liste (Kimi-Regel 25.07.)."""
+    import zweitmodell
+    import text_ki_ausweich as tka
+    try:
+        return zweitmodell.chat_json(t)
+    except Exception as e:  # noqa: BLE001
+        out = tka.nach_primaer(t, e, wer="variantenwert_uebersetzer", ohne_gemini=False)
+        zweitmodell.LETZTES_MODELL = tka.LETZTES_MODELL
+        return out
+
+
 def zweitpruefung(titel, paare, frage=None):
     """paare = [(original, deutsch), …] → None (alle gut) | Grund. Anderes Modell, nur Urteil, keine eigene Übersetzung."""
     frage = frage or (lambda t: _groq(PRUEFER_MODELL, t))
@@ -755,6 +797,8 @@ def uebersetze_ki(titel, dims, frage=None, pruefer=None):
     paare = [(o, w) for i, _, werte, g, _m in ergebnisse if g is None for o, w in zip(dims[i], werte)]
     zweit = None
     if paare:
+        if pruefer is None:
+            pruefer = _pruefer_mit_ausweich([m for i, _, werte, g, m in ergebnisse if g is None], len(paare))
         try:
             zweit = zweitpruefung(titel, paare, pruefer)
         except Exception as e:
@@ -764,7 +808,7 @@ def uebersetze_ki(titel, dims, frage=None, pruefer=None):
             if grund is None and zweit:
                 grund = zweit                                 # das Produkt als Ganzes fällt (Werte hängen zusammen)
             fh.write(json.dumps({"v": KI_VERSION, "original": dims[i], "name": name, "werte": werte, "ok": grund is None,
-                                 "grund": grund, "titel": titel, "modell": wer, "pruefer": PRUEFER_MODELL},
+                                 "grund": grund, "titel": titel, "modell": wer, "pruefer": LETZTER_PRUEFER or PRUEFER_MODELL},
                                 ensure_ascii=False) + "\n")
             out[i] = (name, werte) if grund is None else None
     return out
@@ -773,7 +817,7 @@ def uebersetze_ki(titel, dims, frage=None, pruefer=None):
 def _uebersetzen(titel, dims, offen, frage=None):
     """Ein Übersetzer-Aufruf für die offenen Listen → [(i, name, werte, grund_harte_prüfung, modell), …]."""
     if frage is None:
-        from zweitmodell import chat_json as frage           # noqa: E402  (OpenAI → Groq gpt-oss-120b)
+        frage = _uebersetzer_mit_ausweich                   # OpenAI → Groq gpt-oss-120b → Gemini gratis (17.12.)
     text = ("Du übersetzt Lieferanten-Variantennamen (Englisch, oft holprig aus dem Chinesischen) in kurze deutsche "
             "Auswahlwerte für einen Schweizer Onlineshop (Schweizer Schreibweise: ss statt ß).\n"
             f"Produkt: «{titel}»\n"

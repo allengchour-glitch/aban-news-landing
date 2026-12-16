@@ -104,7 +104,7 @@ console.log(JSON.stringify({ r, gem: calls.gem.length, datei: fs.existsSync(proc
 const r = await m.textErzeugen('x');
 console.log(JSON.stringify({ modell: r && r._modell, ds: calls.ds, gem: gemKurz(), frei: m.kontingentFrei(), tpd: fs.existsSync(process.env.GROQ_TPD_DATEI) }));`);
   const o = t.out || {};
-  pruefe('Groq leer: Gemini gratis liefert (Vorgabemodell, Gratis-Schlüssel), DeepSeek und bezahltes Gemini unberührt', [o.modell, o.ds, o.gem], ['gemini-gratis', 0, ['gemini-2.5-flash:FREI']]);
+  pruefe('Groq leer: Gemini gratis liefert (Vorgabemodell, Gratis-Schlüssel), DeepSeek und bezahltes Gemini unberührt', [o.modell, o.ds, o.gem], ['gemini-gratis', 0, ['gemini-flash-latest:FREI']]);
   pruefe('Groq leer + Gratis-Gemini: kontingentFrei() frei (trotz Groq-Merker)', [o.tpd, o.frei], [true, true]);
   pruefe('Gratis-Gemini: Schlüssel nie in der Ausgabe', t.geheim, false);
 }

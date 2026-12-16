@@ -798,6 +798,8 @@ fi
 [ -f "$REPO_AUTO/cj_lager_alter_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/cj_lager_alter_wache.py" --zeile 2>/dev/null || echo "CJ-BESTANDSALTER: unklar (Zeile nicht lesbar)"; }
 # 06.12.2026: KIMI-TEXT — bezahlte letzte Reserve der Textkette (groq_text.mjs: Groq → Gemini gratis → DeepSeek → Kimi k2.6 → Gemini bezahlt): Tagesstand gegen den Deckel (KIMI_TAG_MAX_USD, Vorgabe 1.00), Boden (KIMI_MIN_GUTHABEN_USD, Vorgabe 8), ⚠️ bei gesperrtem Schlüssel/Guthaben.
 [ -f "$REPO_AUTO/kimi_text_ampel.py" ] && { timeout 20 python3 "$REPO_AUTO/kimi_text_ampel.py" --zeile 2>/dev/null || echo "KIMI-TEXT: unklar (Zeile nicht lesbar)"; }
+# 17.12.2026: TEXT-KI-AUSWEICH — Python-Ausweichweg bei leerem Groq (text_ki_ausweich.py): Gemini gratis n/Deckel, getragene Aufrufe, ausgesetzte Läufe (⚠️ wenn nur ausgesetzt).
+[ -f "$REPO_AUTO/text_ki_ausweich.py" ] && { timeout 20 python3 "$REPO_AUTO/text_ki_ausweich.py" --ampel 2>/dev/null || echo "TEXT-KI-AUSWEICH: unklar (Zeile nicht lesbar)"; }
 # 06.12.2026: CJ-QUEUE — offene Suchaufträge in automation/cj_search_queue.txt; leer = die Runner fallen auf den blinden Kategorie-Fill zurück (Auffüllen: automation/queue_auffuellen.py, Workflow «cj-queue»).
 [ -f "$REPO_AUTO/queue_auffuellen.py" ] && { timeout 20 python3 "$REPO_AUTO/queue_auffuellen.py" --zeile 2>/dev/null || echo "CJ-QUEUE: unklar (Zeile nicht lesbar)"; }
 # 06.12.2026: GROQ-SCHLÜSSEL — wie viele Groq-KONTEN stecken hinter den Schlüsseln? Ein Limit gilt je Konto, nicht je Schlüssel (gemessen: fünf Schlüssel = zwei Konten); nur Schlüssel aus ANDEREN Konten bringen Kontingent.

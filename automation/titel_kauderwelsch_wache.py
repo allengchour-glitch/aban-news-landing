@@ -168,7 +168,9 @@ def gemini(text):
                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
             j = json.load(urllib.request.urlopen(r, timeout=120))
             ERSTPRUEFER = "gemini-2.5-flash"
-            return json.loads(re.search(r"\{.*\}", j["candidates"][0]["content"]["parts"][0]["text"], re.S).group(0))
+            # 17.12.2026: erstes JSON-Objekt statt gierigem Regex — Gemini hängte am 16.12. dreimal ein zweites Objekt an
+            # («JSONDecodeError: Extra data», PAUSE 06:24/08:04/14:05 UTC), obwohl die Antwort brauchbar war.
+            return _json_erstes(j["candidates"][0]["content"]["parts"][0]["text"])
         except urllib.error.HTTPError as e:
             koerper = e.read().decode("utf-8", "replace")
             letzter = f"HTTP {e.code}: {koerper[:150]}"
@@ -182,10 +184,33 @@ def gemini(text):
     raise RuntimeError("Gemini ohne Antwort — " + letzter)
 
 
-def gpt(text):
-    """Zweitprüfer (ChatGPT, bei leerem Guthaben Groq) — 02.10.2026, siehe zweitmodell.py."""
+def _json_erstes(txt):
+    """Erstes vollständiges JSON-Objekt (raw_decode ab der ersten «{»); ein angehängtes zweites Objekt stört nicht."""
+    i = (txt or "").find("{")
+    if i < 0:
+        raise ValueError("kein JSON in der Antwort")
+    return json.JSONDecoder().raw_decode(txt[i:])[0]
+
+
+def gpt(text, kimi_guard=None):
+    """Zweitprüfer (ChatGPT, bei leerem Guthaben Groq) — 02.10.2026, siehe zweitmodell.py.
+
+    17.12.2026 (Groq-Gratis oft leer, text_ki_ausweich.py): scheitert der Weg am Kontingent, fragt der Ausweichweg —
+    Gemini gratis NUR, wenn der Erstprüfer dieses Laufs NICHT Gemini war (ERSTPRUEFER = Groq-Modell) UND das bezahlte Gemini
+    leer gemerkt ist (sonst könnte der Erstprüfer im nächsten Aufruf wieder Gemini sein → dieselbe Familie prüfte sich selbst).
+    Kimi nur mit kimi_guard (kurze JSON-Antwort, Prüffunktion des Aufrufers). Sonst text_ki_ausweich.KiAussetzen (RuntimeError):
+    die Aufrufer behandeln das wie bisher als «kein Prüfer-Kontingent» und quittieren nichts."""
     import zweitmodell
-    return zweitmodell.chat_json(text)
+    try:
+        return zweitmodell.chat_json(text)
+    except Exception as e:  # noqa: BLE001 — nach_primaer reicht echte Programmfehler unverändert weiter
+        import text_ki_ausweich as tka
+        erst_gemini = (ERSTPRUEFER or "gemini").lower().startswith("gemini")
+        ohne_gemini = erst_gemini or not zweitmodell.gemini_leer()
+        wer = os.path.basename(sys.argv[0] or "titel_kauderwelsch_wache.py").replace(".py", "")
+        out = tka.nach_primaer(text, e, wer=wer, ohne_gemini=ohne_gemini, kimi_guard=kimi_guard)
+        zweitmodell.LETZTES_MODELL = tka.LETZTES_MODELL
+        return out
 
 
 def norm(w):
@@ -211,7 +236,8 @@ def bestaetigt(modell, titel, falsch, korrektur, ware=""):
         return False
     if any(norm(w) and norm(w) in norm(korrektur) for w in falsch):
         return False                                   # das falsche Wort steht noch drin
-    a = (gemini if modell == "gemini" else gpt)(BESTAETIGEN % (titel, ", ".join(sorted(falsch)), korrektur, ware or "—"))
+    frage = BESTAETIGEN % (titel, ", ".join(sorted(falsch)), korrektur, ware or "—")
+    a = gemini(frage) if modell == "gemini" else gpt(frage, kimi_guard=lambda x: isinstance(x.get("ok"), bool))
     return bool(a.get("ok")) is True
 
 
@@ -390,7 +416,7 @@ def pruefen(titel, waren=None):
                   if norm(x) and norm(x) in norm(t)}
             if not gf:
                 continue
-            o = gpt(PROMPT + zeile(1, t, wblock[i]))
+            o = gpt(PROMPT + zeile(1, t, wblock[i]), kimi_guard=lambda x: isinstance(x.get("titel"), list))
             oe = (o.get("titel") or [{}])[0] if o.get("titel") else {}
             of = {norm(x) for w in (oe.get("falsch") or []) for x in str(w).split() if norm(x)}
             gemeinsam = gf & of

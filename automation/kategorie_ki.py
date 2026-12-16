@@ -29,6 +29,9 @@ REGEL (eng, Zweitprüfer-Prinzip wie google_fein_ki.py):
   * DRY (Standard) fragt die Modelle und druckt die Wahl, schreibt KEIN Ledger (sonst sperrte der Trockenlauf den
     scharfen Lauf 30 Tage); SCHARF=1 schreibt Kategorie + Ledger dropship/_kategorie_ki.tsv (datum, handle, typ, titel,
     erst, zweit, ergebnis). MAX begrenzt (Standard 60).
+  * 17.12.2026 (Groq-Gratis ab 14.12. oft leer, am 16.12. drei ABBRUCH-Läufe): Zweitprüfer hat einen Ausweichweg
+    (text_ki_ausweich.py): Gemini gratis nur, wenn der Erstprüfer des Blocks kein Gemini war; Kimi nur mit wahl_guard();
+    sonst «AUSSETZEN» (kein Ledger, Ampelzeile TEXT-KI-AUSWEICH). Zwei Gemini-Urteile zählen NIE als Einigkeit.
   Täglich im Aufseher NACH kategorie_wache (Regeln zuerst), damit die Ampel «KATEGORIE» nicht auf Dauerständen steht.
 """
 import datetime as dt, html, json, os, re, sys
@@ -39,6 +42,7 @@ import kategorie_wache as kw
 from kaufwille_zeile import gql
 import titel_kauderwelsch_wache as tk
 import zweitmodell
+import text_ki_ausweich
 
 REPO = os.path.dirname(HIER)
 LEDGER = os.path.join(REPO, "dropship", "_kategorie_ki.tsv")
@@ -129,6 +133,24 @@ def offene():
         cur = pg["pageInfo"]["endCursor"]
 
 
+def wahl_guard(n_produkte, n_pfade):
+    """17.12.2026: Prüffunktion für eine Kimi-Antwort (text_ki_ausweich, Kimi nur mit Guard): JEDES Produkt 1..n hat genau
+    eine ganze Zahl 0..n_pfade, keine fremden Schlüssel. Sonst wird die Antwort verworfen (nicht geraten)."""
+    def g(o):
+        w = (o or {}).get("wahl")
+        if not isinstance(w, dict) or set(w) != {str(j + 1) for j in range(n_produkte)}:
+            return False
+        zahl = lambda v: int(v) if (isinstance(v, int) and not isinstance(v, bool)) or (isinstance(v, str) and v.strip().isdigit()) else -1
+        return all(0 <= zahl(v) <= n_pfade for v in w.values())
+    return g
+
+
+def zweitpruefer(kand, block):
+    """Zweitprüfer = titel_kauderwelsch_wache.gpt (ChatGPT → Groq gpt-oss → Ausweichweg text_ki_ausweich). Kimi nur mit Guard;
+    Gemini gratis nur, wenn der Erstprüfer dieses Blocks NICHT Gemini war (gpt() entscheidet anhand tk.ERSTPRUEFER)."""
+    return lambda text: tk.gpt(text, kimi_guard=wahl_guard(len(block), len(kand)))
+
+
 def fragen(fn, kand, block):
     liste = "\n".join(f"{i + 1}. {name}" for i, (_, name) in enumerate(kand))
     produkte = "\n".join(f"{j + 1}. «{p['titel']}» — {p['text'] or '(keine Beschreibung)'}" for j, p in enumerate(block))
@@ -166,7 +188,10 @@ def main():
             block = offen[i:i + 15]
             try:
                 a = fragen(tk.gemini, kand, block); erst = tk.ERSTPRUEFER
-                b = fragen(tk.gpt, kand, block); zweit = zweitmodell.LETZTES_MODELL or "chatgpt"
+                b = fragen(zweitpruefer(kand, block), kand, block); zweit = zweitmodell.LETZTES_MODELL or "chatgpt"
+            except text_ki_ausweich.KiAussetzen as e:              # 17.12.: Ausweichweg erschöpft → sauber aussetzen (Ampel zählt)
+                print(f"  AUSSETZEN: kein unabhängiger Zweitprüfer frei ({str(e)[:220]}) — Rest ({len(offen) - i}) beim nächsten Lauf")
+                break
             except Exception as e:                                  # Kontingent leer / Modelle ohne Antwort → kein Raten
                 print(f"  ABBRUCH: Prüfer ohne Antwort ({type(e).__name__}: {str(e)[:160]}) — Rest ({len(offen) - i}) morgen")
                 break
