@@ -1010,6 +1010,7 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967130DW | 85.90 | 36.90 | 28.58 | 3.01 |
 | verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967133GT | 85.90 | 36.90 | 28.58 | 3.01 |
 
+<!-- HANDABSCHNITTE: alles ab hier überlebt den Trockenlauf -->
 ## Vorher/Nachher Folgeaufgabe 20 (16.12.2026, Handlauf nach der Tageskette)
 
 - **Vorher** (Export 13:51 UTC, vor dem Tageslauf): ≥ 5× EK und > 2× Sollpreis: **57 Produkte / 253 Varianten** (≥ 10×: 10 / 44); Gesamt > 3× EK und > 2× Soll: 200 / 1'442.
@@ -1018,3 +1019,54 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 - **Heute nichts mehr geschrieben**: Tagesdeckel 40 durch die Tageskette erreicht (`TAGESDECKEL` zählt jetzt das Ledger über alle Läufe). Der nächste Lauf nimmt die schwersten Fälle zuerst — die ≥ 5×-Fälle passen in einen Tag.
 - Regel-Änderung: Kühlschrank-Box (7 Dosen 35–1000 ml, 47.90 bei EK 5.11–6.29) und 18 weitere Mengen-/Grössenvarianten (Abstandsklebeband 1–4 Stück 154.90, Etikettenrollen, Fiberkabel 1 m) sind keine «Teile» mehr; 5 Produkte per Handsichtung zurückgestellt; Mengenleiter nimmt 8 Produkte zurück.
 - Handsichtung 15 Fälle ≥ 5×: EK durchwegs plausibel (5.11–34.73, keiner unter dem CJ-Fracht-Boden 5.00); senken ok: Abstandsklebeband, Windseil-Licht, Kühlschrank-Box, Fiberkabel, Kabelhalter, Stofftaschentuchhalter, Regenkette, Holz-Bausatz, Gewindebohrer, Katzenring; zurückgestellt: Etikettendrucker (Rollen), Sofa-Bezug (Kissenbezug), Laufwasser-Rucksack (Flaschen), Transferpapier (1 Blatt), Brust-Trainingsgerät (Fracht).
+
+## Leiter-Reparatur 16.12.2026 16:54 UTC (Prüfer-Befunde zum Lauf 14:01)
+
+Der Lauf 14:01 (alter Code) senkte nur Varianten über 2× Sollpreis — daneben blieben faire/Grauzone-Varianten mit KLEINEREM Einkaufspreis teurer als
+die gesenkten grösseren (Sofa-Bezug 70×70 42.90 neben 70×120 27.90; USB 64 GB 43.90 neben 128 GB 28.90; Laptopständer 1 Stück 48.90 neben 2 Stück 35.90;
+Napf S 34.90 neben M 23.90; Fiberkabel 1 m 57.90 neben 5 m 21.90). Dazu: Etikettendrucker «ab 30.90» war eine Etikettenpackung, Einzelbohrer M3–M10
+standen als «Teile» auf 60.90 über dem 6er-Set 26.90.
+
+**Neue Regeln im Werkzeug** (Selbsttest 630 → 652, Mutationsprobe: jede Regel ausgebaut = Kanarie rot):
+- **Wertleiter** (`wertleiter()`): Achse = EK. Nach den Senkungen darf keine nicht gesenkte (faire oder Grauzone-)Variante teurer sein als eine gesenkte
+  Variante mit mindestens gleichem EK. Ziel = eine .90-Stufe unter der billigsten Variante mit EK ≥ 5 % höher (bei fast gleichem EK höchstens gleich teuer),
+  nie unter max(EK + 8, eigener Sollpreis). Kein Platz → die Senkung der höherwertigen Variante wird zurückgehalten (nur so tief, dass die Leiter hält).
+  Strukturelle Ausnahmen (Teile, Zubehör, Sperrgut, POD, Handsichtung, gesperrte 6, EK unplausibel) bleiben unberührt. Mengenleiter (b) hält die grosse
+  Variante nicht mehr zurück, wenn die kleinere fair ist und den kleineren EK hat — dann senkt die Wertleiter die kleine mit.
+- **Etikettendrucker** (`ETIKETTEN_HAND`, HAND_AUSNAHME-Kommentar im Code): Etiketten werden ohne Drucker verkauft → alle Etiketten-Varianten auf EINEN Preis
+  = tiefster Drucker + 1.00 (heute 38.90 + 1.00 = **39.90**). Einzige Stelle, an der das Werkzeug ANHEBEN darf («40x60mm 5Stück» 30.90 → 39.90);
+  «1Rolle 50x30mm», «40x60mm 1Stück», «50x30 Meter Grün» 124.90 → 39.90. Tiefster Preis des Produkts = Drucker «1Stil» 38.90.
+- **Gewindebohrer** (`TEILE_IST_WARE`, gezielt je Handle): Einzelbohrer M3–M10 sind Ware → Sollpreis 16.90 (< 6er-Set 26.90). Keine allgemeine Regel
+  «Einzelstück im Set-Titel ist Ware»: genau diese Form hat das Auto-Kissenbezug-Set (Schaltknaufabdeckung als «Set ab 19.90»).
+- **Reparaturmodus** `LEITER_REPARATUR=1 [SCHARF=1] [REPARATUR_TAG=JJJJ-MM-TT]`: Anker = heute live gesenkte Varianten (Live-Preis = Ledger-Neupreis),
+  schreibt nur Wertleiter-/Hand-Fälle, eigener Deckel 15 Produkte (`REPARATUR_CAP`), zählt nicht gegen den Tagesdeckel (dieselben Produkte), schwerste zuerst (CHF).
+
+**Geschrieben 16:54 UTC: 15 Produkte / 123 Varianten, 123/123 zurückgelesen.** Sicherung `dropship/preisfehler-sicherung/vorher-leiter-20261216T165426Z.json`,
+Ledger-Grund «Reparatur · …», Rückweg `SCHARF=1 NUR_HANDLE=… python3 automation/preisfehler_varianten.py --zurueck`.
+
+| Produkt | Varianten | vorher → nachher (Spanne der geschriebenen) |
+|---|---|---|
+| etikettendrucker-mini-3c80f3 | 4 | 30.90–124.90 → 39.90–39.90 |
+| fahrradtasche-fur-gepacktrager-420992 | 2 | 57.90–111.90 → 47.90–48.90 |
+| gewindebohrersatz-e9182d | 6 | 60.90–60.90 → 16.90–16.90 |
+| einfaches-singlemode-fiberoptik-kabel-c29f85 | 3 | 45.90–57.90 → 16.90–16.90 |
+| crossbody-tasche-aus-vollschicht-leder-621200 | 13 | 43.90–73.90 → 32.90–35.90 |
+| elektrischer-flaschenoffner-mit-usb-ladung-541568 | 1 | 45.90–45.90 → 23.90–23.90 |
+| cordyloy-sofa-kissenbezug-70x70-cm-622800 | 8 | 42.90–44.90 → 23.90–24.90 |
+| fahrradhelm-fur-herren-360576 | 11 | 29.90–42.90 → 21.90–22.90 |
+| faltbarer-laptopstander-aus-aluminium-d3c443 | 2 | 48.90–48.90 → 29.90–29.90 |
+| gestreifter-flanell-kissenbezug-162752 | 29 | 29.90–38.90 → 17.90–20.90 |
+| dreifach-usb-adapter-aus-aluminium-alloy-ab3b7d | 12 | 28.90–43.90 → 25.90–27.90 |
+| elegante-zirkon-halskettenanhanger-601700 | 2 | 21.90–31.90 → 16.90–16.90 |
+| freizeit-halsband-mit-bandana-fur-haustiere-600700 | 18 | 24.90–31.90 → 16.90–16.90 |
+| glitzerndes-strass-geschirr-fur-haustiere-913216 | 8 | 25.90–30.90 → 16.90–16.90 |
+| edelstahl-napf-fur-hunde-katzen-743168 | 4 | 34.90–34.90 → 22.90–22.90 |
+
+Leitern nachher (Auszug): USB 16/32/64/128 GB = 25.90/26.90/27.90/28.90 · Laptopständer 1 Stück 29.90 < 2 Stück 30.90/35.90 · Sofa 70×70 23.90 < 70×90 24.90
+< 80×80 25.90 < 70×120 27.90 · Flanell 45×45 Bezug 17.90 < 50×50 Bezug 18.90 < 60×60 Bezug 19.90 < 45×45 Kissen 20.90 < 2er 21.90 < 50×50 Kissen 22.90 ·
+Napf S 22.90 < M 23.90 · Fahrradhelm Einzelhelm Schwarz 21.90 < Paket 22.90 < Farbhelme 23.90+ (Paket hat den kleineren EK als die Farbhelme: 14.38 vs 15.32) ·
+Crossbody 32.90–35.90 unter den Krokodil-Modellen 36.90–44.90 · Fiber 1 m 16.90 = 2 m 16.90 < 3 m 17.90 < 5 m 21.90 · Gewindebohrer M3–M10 16.90 < Set 25.90/26.90.
+
+**Offen (Deckel 15 erreicht):** Faltbarer Mini-Spiegel (2/3 Zufallsmuster 22.90/26.90 über 5er 16.90), Hundepullover (XS–XXL 22.90–30.90 über «Anpassbar» 22.90),
+Nagelfräse (Weissgrün 23.90 über 2 Stück 22.90) — 9 Varianten; Nachlauf `LEITER_REPARATUR=1 REPARATUR_TAG=2026-12-16 SCHARF=1`.
+Trockenlauf ALLE nach der Änderung: 135 Produkte / 1'285 Varianten zu senken, davon 283 Wertleiter-Mitsenkungen in 44 Produkten, 0 Zurückhaltungen.

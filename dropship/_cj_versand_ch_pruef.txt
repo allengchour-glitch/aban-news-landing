@@ -21121,3 +21121,5 @@ edler-buchstabenarmband-617300	2608011227431619300	16	4.50	ok	landeseite
 blumen-schmuckarmband-615400	2607211033241616100	16	4.60	ok	landeseite
 emerald-schmuckarmband-629500	2607211022181621200	16	4.40	ok	landeseite
 edelstahl-armband-615500	2607211000541616100	16	5.12	ok	landeseite
+naturstein-evil-eye-armband-geflochten-614500	2607201337401615300	16	4.44	ok	landeseite
+geburtsstein-klassenring-mit-zirkonia-600600	2608050628431601200	16	4.50	ok	landeseite

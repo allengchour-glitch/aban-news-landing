@@ -49,6 +49,13 @@
 
 
 
+## 2026-12-16 🪜 Preisleitern nach dem Lauf 14:01: Wertleiter über den EK, Etikettendrucker, Gewindebohrer (Folgeaufgabe 20)
+
+- **Befund (Prüfer):** Senken nur der klaren Fälle (> 2× Sollpreis) kehrte Leitern um — faire/Grauzone-Varianten mit kleinerem EK blieben teurer als gesenkte grössere (Sofa 70×70 42.90 / 70×120 27.90, USB 64 GB 43.90 / 128 GB 28.90, Napf S 34.90 / M 23.90). Etikettendrucker «ab 30.90» = Etikettenpackung; Einzelbohrer M3–M10 als «Teile» 60.90 über dem 6er-Set 26.90.
+- **Regel:** `wertleiter()` — der EK ist die Achse für «grösser/höherwertig»; keine freie Variante darf teurer sein als eine gesenkte mit ≥ EK (eine .90-Stufe darunter, nie unter max(EK+8, Sollpreis), sonst Senkung zurückhalten). Mengenleiter (b) hält die grosse nicht mehr zurück, wenn die kleine fair ist und den kleineren EK hat. `ETIKETTEN_HAND` (einzige Anhebe-Stelle: Etiketten = tiefster Drucker + 1.00), `TEILE_IST_WARE` (nur Gewindebohrersatz; allgemein wäre es das Auto-Kissenbezug-Set). Selbsttest 630 → 652 (Köder aus den echten Fällen + Zufalls-Eigenschaftstest, 5 Mutationen rot).
+- **Geschrieben** (`LEITER_REPARATUR=1`, eigener Deckel 15): 15 Produkte / 123 Varianten, 123/123 zurückgelesen; Etikettendrucker tiefster Preis = Drucker 38.90, Etiketten 39.90. Offen: Spiegel, Hundepullover, Nagelfräse (9 Varianten, Nachlauf mit `REPARATUR_TAG=2026-12-16`).
+- **Lehre:** Wer nur die Ausreisser senkt, baut Leitern um — nach jeder Senkung je Produkt die Leiter über den EK prüfen und die Nachbarn mitnehmen. Bericht `dropship/PREISFEHLER-1312.md` (Abschnitt «Leiter-Reparatur»).
+
 ## 2026-12-16 💸 Preisfehler ≥ 5× (Folgeaufgabe 20): Mengenvarianten sind keine Teile, Tagesdeckel über alle Läufe, schwerste Fälle zuerst
 
 - **Messung:** Export 13:51 UTC ≥ 5× EK und > 2× Sollpreis **57 Produkte / 253 Varianten** (≥ 10×: 10/44). Die Tageskette (`versprechen_kette.sh`, 14:01 UTC) senkte 40 Produkte / 311 Varianten — **alphabetisch**, also auch 3,5×-Fälle vor 8×-Fällen. Rücklesen 16:4x UTC: 311/311 auf dem geschriebenen Preis. Frischer Export 16:3x UTC mit neuen Regeln: **≥ 5× noch 30 Produkte / 108 Varianten** (≥ 10×: nur Abstandsklebeband 1–4 Stück à 154.90), gesamt 130/977.

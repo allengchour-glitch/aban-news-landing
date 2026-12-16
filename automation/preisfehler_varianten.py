@@ -50,6 +50,13 @@ verdächtig → PAUSE ohne Schreiben; CAP Produkte je Lauf; Klassen-Ausnahmen `A
     grössere Menge mit EK < 80 % der kleineren, oder neuer Preis unter einer kleineren fairen/gesenkten Variante → zurück, melden.
   * EK unplausibel (CJ < 5.00 = unter dem Fracht-Boden, sonst < 3.00) → melden statt senken. Preisleitern der 6 am 06.12. gesenkten Produkte gesperrt.
   * HAND_AUSNAHME: Handsichtung der ≥ 5×-Fälle (Lockvogel-Waren unter fremdem Titel, Sperrgut-nah).
+
+16.12.2026 abends (Prüfer-Befunde zum Lauf 14:01, Bericht-Abschnitt «Leiter-Reparatur»):
+  * WERTLEITER (`wertleiter`): nach den Senkungen darf keine nicht gesenkte Variante (fair oder Grauzone) teurer sein als eine gesenkte mit mindestens
+    gleichem EK → mitsenken auf eine .90-Stufe darunter (fast gleicher EK: höchstens gleich teuer), nie unter max(EK + 8, Sollpreis); sonst Senkung zurückhalten.
+  * ETIKETTEN_HAND: Etikettendrucker — Etiketten einheitlich = tiefster Drucker + 1.00 (EINZIGE Stelle mit «anheben»). TEILE_IST_WARE: Gewindebohrersatz.
+  * LEITER_REPARATUR=1 [SCHARF=1] [REPARATUR_TAG=…]: repariert umgekehrte Leitern der an einem Tag gesenkten Produkte (Anker = Live-Preis = Ledger-Neupreis),
+    schreibt nur Wertleiter-/Hand-Fälle, Deckel REPARATUR_CAP (15), zählt nicht gegen den TAGESDECKEL (dieselben Produkte).
 """
 import json
 import math
@@ -116,12 +123,32 @@ PREISLEITER_GESPERRT = {"3-karat-moissanit-ring-mit-diamantfassung-606500", "abs
 # Handsichtung der ≥ 5×-Fälle (16.12.2026): Varianten, die eine ANDERE Ware unter dem Produkttitel sind — gesenkt würde der Titel «ab CHF 16.90»
 # zeigen (Lockvogel, Regel der Teile-Klasse), oder die Fracht ist nicht belastbar. Nur im ALLE-Modus; Entscheid Betreiber/Sitzung von Hand.
 HAND_AUSNAHME = {
-    "etikettendrucker-mini-3c80f3": "Etikettenrollen unter dem Drucker-Titel (Lockvogel «Drucker ab 16.90»)",
+    # etikettendrucker-mini-3c80f3: seit 16.12. abends NICHT mehr hier, sondern in ETIKETTEN_HAND (Einheitspreis der Etiketten knapp über dem Drucker)
     "sofa-bezug-mit-textur-muster-600500": "Kissenbezug/Hockerbezug unter dem Sofa-Bezug-Titel (Lockvogel)",
     "laufwasser-rucksack-mit-reflektoren-dd36a3": "Trinkflaschen/Beutel unter dem Rucksack-Titel (Lockvogel)",
     "transferpapier-a4-dunkel-und-hell-d1ed4d": "1 Blatt als «ab»-Preis eines Papier-Sets — Stückelung von Hand entscheiden",
     "pectoral-trainingsgerat-36-kg-bis-90-kg-802176": "Kraftgerät 36–90 kg: Fracht/Gewicht (970 g) nicht belastbar, Sperrgut-nah",
 }
+# HAND_AUSNAHME (16.12.2026 abends, Prüfer-Befund 2): Der Lauf 14:01 (alter Code) senkte beim Etikettendrucker die Drucker UND «40x60mm 5Stück»
+# (30.90) — damit war eine Etikettenpackung der tiefste Preis des Produkts («Drucker ab 30.90»), während «1Rolle 50x30mm», «40x60mm 1Stück» und
+# «50x30 Meter Grün» bei EK 7.72–8.32 auf 124.90 (16×) stehen blieben. Die Etiketten werden OHNE Drucker verkauft (Verbrauchsmaterial; Gewicht 60–350 g
+# neben 425–1'850 g der Drucker). Entscheid: ALLE Etiketten-Varianten auf EINEN Preis = tiefster Druckerpreis + eine .90-Stufe (nie unter EK + 8 /
+# Sollpreis der Variante). Das ist die EINZIGE Stelle, an der das Werkzeug einen Preis ANHEBEN darf (Auftrag 16.12.: «ausnahmsweise anheben»);
+# Entfernen/Ausblenden ist nicht erlaubt. Die Etiketten bleiben aus der Wertleiter heraus (sonst würden sie unter die Drucker gezogen).
+ETIKETTEN_HAND = {"etikettendrucker-mini-3c80f3": "Etiketten (ohne Drucker) einheitlich knapp über dem tiefsten Druckerpreis"}
+ETIKETT_WERT = re.compile(r"\d+\s*x\s*\d+|roll", re.I)    # «1Rolle 50x30mm», «40x60mm 5Stück», «50x30 Meter Grün»
+ETIKETT_MAX_G = 400                                         # «Weiss 3Rollen 50x30mm» (775 g, EK 54) ist Drucker + Rollen, keine Etikettenpackung
+# Gezielte Ausnahme von der Teile-Regel (16.12.2026, Befund 3): Im «Gewindebohrersatz» sind die Einzelbohrer M3–M10 (70–120 g, EK 6.86–8.41) eigene
+# WARE, kein Zubehör — als «Teile» blieben sie auf 60.90 und damit teurer als das 6er-Set (26.90). Als allgemeine Regel («Einzelstück im Set-Titel ist
+# Ware») wäre sie nicht kollateralfrei: genau diese Form hat das Auto-Kissenbezug-Set (Schaltknaufabdeckung als «Set ab 19.90») — darum je Handle.
+TEILE_IST_WARE = {"gewindebohrersatz-e9182d": "Einzelbohrer M3–M10 sind eigenständige Ware, kein Zubehör"}
+# WERTLEITER (16.12.2026 abends, Befund 1): Nach den Senkungen darf keine NICHT gesenkte Variante (fair ≤ 3× EK oder Grauzone) teurer sein als eine
+# gesenkte Variante mit MINDESTENS gleichem EK. Der EK ist die Achse für «grösser/höherwertig» (Grösse, Menge, Speicher, Stückzahl, Modell): Sofa-Bezug
+# 70×70 (EK 13.34) 42.90 neben 70×120 (EK 19.57) 27.90, USB 64 GB 43.90 neben 128 GB 28.90, Laptopständer 1 Stück 48.90 neben 2 Stück 35.90.
+# Ziel = eine .90-Stufe unter der billigsten höherwertigen Variante (EK ≥ WERT_MARGE darüber), bei fast gleichem EK höchstens gleich teuer; nie unter
+# max(EK + 8, eigener Sollpreis). Geht das nicht, wird die Senkung der höherwertigen Variante zurückgehalten (nur so tief, dass die Leiter hält).
+WERT_MARGE = float(os.environ.get("WERT_MARGE", "0.05"))
+SCHREIBEN = ("senken", "anheben")          # «anheben» entsteht nur in ETIKETTEN_HAND
 MIN_FAKTOR = float(os.environ.get("MIN_FAKTOR", "0"))   # ALLE-Modus: nur Varianten ab MIN_FAKTOR × EK senken (16.12.: «zuerst ≥ 5×»); 0 = aus
 TAGESDECKEL = int(os.environ.get("TAGESDECKEL", "40"))  # höchstens so viele Produkte je UTC-Tag über ALLE Läufe (Ledger gezählt)
 
@@ -150,7 +177,7 @@ def ek_unplausibel(ek, sku):
     return ek < (EK_MIN_CJ if str(sku or "").upper().startswith("CJ") else EK_MIN)
 
 
-def leiter_pruefen(prod, out):
+def leiter_pruefen(prod, out, wert=False):
     """Preisvergleich JE EINHEIT nach dem Plan, innerhalb einer Mengenklasse (Stück/ml/g/mm). Eine gesenkte Variante mit MEHR Menge wird zurückgenommen
     (ausgenommen, melden), wenn (a) ihr EK unter 80 % des EK einer Variante mit WENIGER Menge liegt (grössere Packung billiger im Einkauf = EK
     verdächtig), oder (b) ihr neuer Preis unter dem Preis einer kleineren Variante landet, die gesenkt wird oder FAIR bepreist bleibt (≤ 3× EK, «ok»)
@@ -179,6 +206,10 @@ def leiter_pruefen(prod, out):
                         break
                     if e2["aktion"] not in ("senken", "ok"):
                         continue
+                    # 16.12. abends: kleinere FAIRE Variante mit kleinerem EK → nicht die grosse zurückhalten, sondern die kleine per Wertleiter
+                    # mitsenken (USB 64 GB 43.90 / 128 GB → 28.90; Laptopständer 1 Stück 48.90 / 2 Stück → 35.90). Bleibt: grössere Menge mit KLEINEREM EK.
+                    if wert and e2["aktion"] == "ok" and e2.get("ek") and e["ek"] >= e2["ek"] - 1e-9:
+                        continue
                     p2 = e2["neu"] if e2["aktion"] == "senken" else e2["alt"]
                     if e["neu"] < p2 - 0.005:
                         e.update(aktion="ausgenommen", neu=None,
@@ -187,6 +218,102 @@ def leiter_pruefen(prod, out):
                         break
         if not geaendert:
             return out
+
+def unter_neunzig(p):
+    """Höchster .90-Preis STRIKT unter p (eine .90-Stufe tiefer: 23.90 → 22.90, 24.50 → 23.90)."""
+    return _runde2(math.floor(p - 0.90 - 1e-9) + 0.90)
+
+
+def boden_variante(e):
+    """Tiefster erlaubter Preis einer Variante: max(EK + 8 auf .90, eigener Sollpreis)."""
+    return max(ziel_plus(e["ek"]), sollpreis_aus_ek(e["ek"], e.get("gramm")))
+
+
+def _preis_jetzt(e):
+    return e["neu"] if e["aktion"] in SCHREIBEN else e["alt"]
+
+
+def _wert_kandidat(e):
+    """Nicht gesenkte Variante, die die Wertleiter mitsenken darf: fair (ok) oder nur wegen der Preisschwelle ausgenommen (Grauzone, MIN_FAKTOR).
+    Strukturelle Ausnahmen (Teile, Zubehör, Sperrgut, POD, Handsichtung, gesperrt, EK unplausibel, Streichpreis, Mengenleiter) bleiben unberührt."""
+    if e.get("hand") or not e.get("ek") or e["ek"] <= 0:
+        return False
+    if e["aktion"] == "ok" or e.get("wl"):
+        return True
+    return e["aktion"] == "ausgenommen" and str(e.get("grund") or "").startswith(("Grauzone", "unter "))
+
+
+def wertleiter(prod, out, referenzen=(), marge=None, melden=None):
+    """Wertleiter über den EK (Regel oben bei WERT_MARGE). Anker = gesenkte Varianten (aktion «senken», nicht Hand-Regel) und `referenzen`
+    (Reparaturmodus: heute schon live gesenkte Varianten zu ihrem jetzigen Preis). Ein Kandidat a, der teurer ist als ein Anker b mit EK_b ≥ EK_a,
+    wird mitgesenkt (aktion «senken», wl=True) — Kaskade bis stabil, höchster EK zuerst. Kein Platz über dem Boden: die Senkung von b wird
+    zurückgehalten (b.neu = Boden_a + 1.00, sonst ausgenommen); ist b schon live (Referenz), kommt der Fall in `melden`."""
+    marge = WERT_MARGE if marge is None else marge
+    werte = {v["id"]: v.get("werte") for v in prod["varianten"]}
+    refs = set(referenzen)
+    melden = [] if melden is None else melden
+
+    def anker(b):
+        return b.get("ek") and ((b["aktion"] == "senken" and not b.get("hand")) or b["id"] in refs)
+
+    for _ in range(200):
+        geaendert = False
+        for a in sorted(out, key=lambda e: -(e.get("ek") or 0)):
+            if not _wert_kandidat(a) or a["id"] in refs:
+                continue
+            pa = _preis_jetzt(a)
+            hoeher = [b for b in out if b is not a and anker(b) and b["ek"] >= a["ek"] - 1e-9 and _preis_jetzt(b) < pa - 0.005]
+            if not hoeher:
+                continue
+            klar_hoeher = [b for b in hoeher if b["ek"] >= a["ek"] * (1 + marge) - 1e-9]
+            boden = boden_variante(a)
+            if klar_hoeher:
+                b0 = min(klar_hoeher, key=_preis_jetzt)
+                if boden > _preis_jetzt(b0) + 0.005:          # kein Platz: Senkung von b0 zurückhalten (b0 knapp über dem Boden von a)
+                    if b0["id"] in refs:
+                        melden.append(f"{werte.get(a['id'])} ({pa:.2f}, Boden {boden:.2f}) über live gesenkter {werte.get(b0['id'])} {_preis_jetzt(b0):.2f} — nicht lösbar ohne Anheben")
+                        refs.discard(b0["id"])               # nicht erneut prüfen
+                    else:
+                        hoch = _runde2(boden + 1.0)
+                        if hoch < b0["alt"] - 0.005:
+                            b0.update(neu=hoch, grund=b0["grund"] + f" · Wertleiter: Senkung zurückgehalten auf {hoch:.2f} (über {werte.get(a['id'])}, Boden {boden:.2f})")
+                        else:
+                            b0.update(aktion="ausgenommen", neu=None, grund=f"Wertleiter: Senkung zurückgehalten (läge unter {werte.get(a['id'])}, Boden {boden:.2f})")
+                    geaendert = True
+                    continue
+            # Ziel: unter ALLEN freien Varianten mit mindestens gleichem EK (auch unberührte faire, die billiger sind als der Anker) —
+            # eine .90-Stufe darunter bei klar höherem EK, höchstens gleich teuer bei fast gleichem EK; nie unter den eigenen Boden
+            caps = [(unter_neunzig(_preis_jetzt(b)) if b["ek"] >= a["ek"] * (1 + marge) - 1e-9 else _preis_jetzt(b), b) for b in out
+                    if b is not a and b.get("ek") and b["ek"] >= a["ek"] - 1e-9 and (anker(b) or _wert_kandidat(b))]
+            ziel, b0 = min(caps, key=lambda x: x[0])
+            neu = max(ziel, boden)
+            if neu < pa - 0.005:
+                a.update(aktion="senken", neu=neu, wl=True,
+                         grund=f"Wertleiter: über {werte.get(b0['id'])} ({_preis_jetzt(b0):.2f}, EK {b0['ek']:.2f}) → {neu:.2f} (Boden {boden:.2f})")
+                geaendert = True
+        if not geaendert:
+            return out
+    return out
+
+
+def etiketten_regel(prod, out):
+    """ETIKETTEN_HAND: alle Etiketten-Varianten auf EINEN Preis = tiefster Druckerpreis + 1.00 (je Variante nie unter ihren Boden). Darf anheben."""
+    etik = [e for e in out if e.get("hand")]
+    drucker = [_preis_jetzt(e) for e in out if not e.get("hand") and e.get("ek")]
+    if not etik or not drucker:
+        for e in etik:
+            e.update(aktion="ausgenommen", neu=None, grund="HAND Etiketten: kein Drucker zum Vergleich — von Hand")
+        return out
+    ziel = _runde2(min(drucker) + 1.0)
+    for e in etik:
+        z = max(ziel, boden_variante(e))
+        if abs(z - e["alt"]) < 0.005:
+            e.update(aktion="ok", neu=None, grund=f"HAND Etiketten: Einheitspreis {z:.2f} (tiefster Drucker {min(drucker):.2f})")
+        else:
+            e.update(aktion="senken" if z < e["alt"] else "anheben", neu=z,
+                     grund=f"HAND Etiketten: Einheitspreis {z:.2f} = tiefster Drucker {min(drucker):.2f} + 1.00 (Ausnahme: Anheben erlaubt)")
+    return out
+
 
 LEDGER = os.path.join(REPO, "dropship", "_preisfehler_varianten.tsv")
 VORHER = os.environ.get("VORHER", os.path.join(REPO, "dropship", "alle-aufgaben-0612", "neu_preisfehler_varianten", "vorher.json"))
@@ -280,9 +407,13 @@ def gewicht_gramm(w):
 
 
 def bewerte(prod, schwelle=None, sperrgut_g=None, sperrgut_titel=None, teile=True, nur_senken=True, auch_ausgenommene=None, klar=0.0, ausnahme_titel=None,
-            zubehoer_werte=None, pod_titel=None, mengen_regel=True, leiter=True, min_faktor=None):
+            zubehoer_werte=None, pod_titel=None, mengen_regel=True, leiter=True, min_faktor=None, wert=True, referenzen=(), nur_leiter=False,
+            teile_ist_ware=None, etiketten=True, melden=None):
     """prod = {handle, titel, status, tags[], varianten[{id, sku, preis, streich, ek, gramm}]} → Liste je Variante
-    {id, sku, aktion: senken|ok|ausgenommen, grund, alt, neu, ek, verhaeltnis}. Parameter sind nur für die Mutationsprobe offen."""
+    {id, sku, aktion: senken|anheben|ok|ausgenommen, grund, alt, neu, ek, verhaeltnis}. Parameter sind nur für die Mutationsprobe offen —
+    ausser `referenzen` (Reparaturmodus: schon live gesenkte Varianten = Anker der Wertleiter) und `nur_leiter` (Reparatur: reguläre Senkungen
+    werden NICHT geschrieben, nur Wertleiter/Hand-Regeln; der Tageslauf macht den Rest)."""
+    teile_ist_ware = TEILE_IST_WARE if teile_ist_ware is None else teile_ist_ware
     schwelle = SCHWELLE if schwelle is None else schwelle
     sperrgut_g = SPERRGUT_G if sperrgut_g is None else sperrgut_g
     sperrgut_titel = SPERRGUT_TITEL if sperrgut_titel is None else sperrgut_titel
@@ -320,7 +451,7 @@ def bewerte(prod, schwelle=None, sperrgut_g=None, sperrgut_titel=None, teile=Tru
             if ek_unplausibel(ek, v.get("sku")):
                 e.update(aktion="ausgenommen", grund=f"EK unplausibel ({ek:.2f} unter {EK_MIN_CJ if str(v.get('sku') or '').upper().startswith('CJ') else EK_MIN:.2f}) — melden, nicht senken"); continue
             if (teile and max_g and v.get("gramm") and v["gramm"] < TEILE_GEWICHT * max_g and ek < TEILE_EK * max_ek
-                    and not (mengen_regel and ist_mengenvariante(v.get("werte"), zubehoer_werte))):
+                    and not (mengen_regel and ist_mengenvariante(v.get("werte"), zubehoer_werte)) and prod.get("handle") not in teile_ist_ware):
                 e.update(aktion="ausgenommen", grund="Teile-/Zubehör-Verdacht (Gewicht und EK weit unter der Hauptvariante)"); continue
             if ausnahme_titel.search(prod.get("titel") or ""):
                 e.update(aktion="ausgenommen", grund="Klassen-Ausnahme (Titel, Sichtung 13.12.)"); continue
@@ -335,7 +466,22 @@ def bewerte(prod, schwelle=None, sperrgut_g=None, sperrgut_titel=None, teile=Tru
         if klar and mf and preis < mf * ek - 1e-9:
             e.update(aktion="ausgenommen", grund=f"unter {mf:g}× EK — erst nach den klaren Fällen (MIN_FAKTOR)"); continue
         e.update(aktion="senken", neu=soll, grund=f"{e['verhaeltnis']}× EK → Sollpreis {soll:.2f}")
-    return leiter_pruefen(prod, out) if leiter else out
+    if leiter:
+        out = leiter_pruefen(prod, out, wert=wert and not auch)
+    hand_etik = bool(etiketten and klar and prod.get("handle") in ETIKETTEN_HAND and not auch)
+    if hand_etik:   # Etiketten vor der Wertleiter markieren (bleiben draussen), Preis danach aus dem tiefsten Drucker
+        for e in out:
+            if ETIKETT_WERT.search(e.get("werte") or "") and (e.get("gramm") or 0) <= ETIKETT_MAX_G and e.get("ek") and prod.get("status") == "ACTIVE":
+                e.update(hand=True, aktion="ausgenommen", neu=None, grund="HAND Etiketten")
+    if nur_leiter:   # Reparatur: reguläre Senkungen ausser der gezielten Teile-Ausnahme nicht schreiben (Tageslauf) — als «ok» bleiben sie Kandidaten
+        for e in out:
+            if e["aktion"] == "senken" and not e.get("hand") and prod.get("handle") not in teile_ist_ware:
+                e.update(aktion="ok", neu=None, grund="regulär senkbar — Tageslauf, nicht Reparatur")
+    if wert and not auch:
+        out = wertleiter(prod, out, referenzen=referenzen, melden=melden)
+    if hand_etik:
+        out = etiketten_regel(prod, out)
+    return out
 
 
 # ---------------------------------------------------------------- Shopify
@@ -420,7 +566,7 @@ def pruefe_zurueckgelesen(vorher, nachher, entsch):
     nach = {v["id"]: v for v in nachher["varianten"]}
     if set(vor) != set(nach):
         fehler.append("Variantenmenge geändert")
-    soll = {e["id"]: e["neu"] for e in entsch if e["aktion"] == "senken"}
+    soll = {e["id"]: e["neu"] for e in entsch if e["aktion"] in SCHREIBEN}
     for vid, v in vor.items():
         n = nach.get(vid)
         if not n:
@@ -447,11 +593,14 @@ def kandidaten_aus_export(prod, schwelle=None, klar=None, toleranz=0.0):
     return sorted(out)
 
 
+HAND_MARKE = "<!-- HANDABSCHNITTE: alles ab hier überlebt den Trockenlauf -->"
+
+
 def schreibe_bericht_md(plan, pfad=None, kandidaten=None, scharf=False):
     """Trefferliste als Markdown (Handle, alt, neu, EK je Variante) + Ausnahmen nach Grund. Keine Kundendaten, keine Secrets."""
     pfad = pfad or BERICHT_MD
     jetzt = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    senk = [(p, e) for p, ents in plan for e in ents if e["aktion"] == "senken"]
+    senk = [(p, e) for p, ents in plan for e in ents if e["aktion"] in SCHREIBEN]
     aus = {}
     for p, ents in plan:
         for e in ents:
@@ -482,8 +631,14 @@ def schreibe_bericht_md(plan, pfad=None, kandidaten=None, scharf=False):
     for p, e in sorted(senk, key=lambda x: -(x[1]["verhaeltnis"] or 0)):
         z.append(f"| {p['handle']} | {p['titel'][:50].replace('|', '/')} | {str(e['sku'])[-24:]} | {e['alt']:.2f} | {e['neu']:.2f} | {e['ek']:.2f} | {e['verhaeltnis']} |")
     os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    # Handabschnitte (Vorher/Nachher, Reparaturen) ab der Marke überleben jeden Trockenlauf (16.12.: die Tageskette überschrieb sonst den Bericht)
+    rest = ""
+    if os.path.exists(pfad):
+        alt = open(pfad, encoding="utf-8").read()
+        if HAND_MARKE in alt:
+            rest = alt[alt.index(HAND_MARKE):]
     with open(pfad, "w", encoding="utf-8") as f:
-        f.write("\n".join(z) + "\n")
+        f.write("\n".join(z) + "\n" + ("\n" + rest if rest else ""))
     return len(senk)
 
 
@@ -498,16 +653,17 @@ def lauf(handles, klar=0.0, cap=None, kandidaten=None):
             continue
         produkte.append(p)
         plan.append((p, bewerte(p, klar=klar)))
-    summe = {"senken": 0, "ausgenommen": 0, "ok": 0}
+    summe = {"senken": 0, "anheben": 0, "ausgenommen": 0, "ok": 0}
     for p, ents in plan:
-        z = {"senken": 0, "ausgenommen": 0, "ok": 0}
+        z = {"senken": 0, "anheben": 0, "ausgenommen": 0, "ok": 0}
         for e in ents:
             z[e["aktion"]] += 1
             summe[e["aktion"]] += 1
         print(f"== {p['titel'][:58]} | {p['status']} | {len(ents)} Varianten: senken {z['senken']} · ausgenommen {z['ausgenommen']} · ok {z['ok']}", flush=True)
         for e in ents:
-            if e["aktion"] == "senken":
-                print(f"     ↓ {str(e['sku'])[-22:]:>22}  {e['alt']:8.2f} → {e['neu']:8.2f}  (EK {e['ek']:.2f}, {e['verhaeltnis']}×)", flush=True)
+            if e["aktion"] in SCHREIBEN:
+                print(f"     {'↓' if e['aktion'] == 'senken' else '↑'} {str(e['sku'])[-22:]:>22}  {e['alt']:8.2f} → {e['neu']:8.2f}  (EK {e['ek']:.2f}, {e['verhaeltnis']}×)"
+                      + ("  [Wertleiter]" if e.get("wl") else "") + ("  [HAND]" if e.get("hand") else ""), flush=True)
         gruende = {}
         for e in ents:
             if e["aktion"] == "ausgenommen":
@@ -524,7 +680,7 @@ def lauf(handles, klar=0.0, cap=None, kandidaten=None):
         schreibe_bericht_md(plan, kandidaten=kandidaten, scharf=SCHARF)
         print(f"  Bericht: {os.path.relpath(BERICHT_MD, REPO)}", flush=True)
     if not SCHARF:
-        n_prod = sum(1 for _, ents in plan if any(e["aktion"] == "senken" for e in ents))
+        n_prod = sum(1 for _, ents in plan if any(e["aktion"] in SCHREIBEN for e in ents))
         print(f"PREISFEHLER (TROCKEN): {len(plan)} Produkte · {n_prod} Produkte / {summe['senken']} Varianten zu senken · {summe['ausgenommen']} ausgenommen · {summe['ok']} in Ordnung", flush=True)
         return 0
     if cap is not None:   # ALLE-Modus: höchstens CAP Produkte je Lauf, eigene Sicherung je Lauf (nie überschrieben)
@@ -535,8 +691,8 @@ def lauf(handles, klar=0.0, cap=None, kandidaten=None):
         if cap <= 0:
             print(f"PREISFEHLER (SCHARF): TAGESDECKEL erreicht ({heute} Produkte heute, Deckel {TAGESDECKEL}) — nichts geschrieben", flush=True)
             return 0
-        mit = [(p, ents) for p, ents in plan if any(e["aktion"] == "senken" for e in ents)]
-        mit.sort(key=lambda x: -max(e["verhaeltnis"] or 0 for e in x[1] if e["aktion"] == "senken"))
+        mit = [(p, ents) for p, ents in plan if any(e["aktion"] in SCHREIBEN for e in ents)]
+        mit.sort(key=lambda x: -max(e["verhaeltnis"] or 0 for e in x[1] if e["aktion"] in SCHREIBEN))
         mit = mit[:cap]
         plan = mit
         pfad = os.path.join(SICHERUNG_DIR, "vorher-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ".json")
@@ -548,7 +704,7 @@ def lauf(handles, klar=0.0, cap=None, kandidaten=None):
         print(f"  Sicherung geschrieben: {os.path.relpath(VORHER, REPO)}", flush=True)
     gesenkt = 0
     for p, ents in plan:
-        todo = [e for e in ents if e["aktion"] == "senken"]
+        todo = [e for e in ents if e["aktion"] in SCHREIBEN]
         if not todo:
             continue
         try:
@@ -607,6 +763,96 @@ def zurueck():
     return 0
 
 
+REPARATUR_CAP = int(os.environ.get("REPARATUR_CAP", "15"))   # eigener Deckel der Leiter-Reparatur (zählt NICHT gegen TAGESDECKEL: dieselben Produkte)
+
+
+def heute_gesenkt(tag=None, pfad=None):
+    """{handle: {variant_id: (alt, neu)}} der Ledger-Zeilen des UTC-Tages (späteste Zeile je Variante gilt)."""
+    pfad = pfad or LEDGER
+    tag = tag or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    out = {}
+    if not os.path.exists(pfad):
+        return out
+    for z in open(pfad, encoding="utf-8"):
+        t = z.rstrip("\n").split("\t")
+        if len(t) >= 8 and t[0].startswith(tag):
+            out.setdefault(t[2], {})[t[3]] = (float(t[5]), float(t[6]))
+    return out
+
+
+def plan_reparatur(p, gesenkt):
+    """Reine Funktion: Live-Produkt + heute gesenkte Varianten → Entscheidungen. Anker = Varianten, deren Live-Preis noch dem Ledger-Neupreis
+    entspricht; geschrieben werden NUR Wertleiter-Mitsenkungen, die Etiketten-Hand-Regel und die gezielte Teile-Ausnahme (TEILE_IST_WARE)."""
+    preis = {v["id"]: v["preis"] for v in p["varianten"]}
+    refs = {vid for vid, (_, neu) in gesenkt.items() if vid in preis and abs(preis[vid] - neu) < 0.005}
+    melden = []
+    ents = bewerte(p, klar=KLAR_FAKTOR, referenzen=refs, nur_leiter=True, melden=melden)
+    return ents, melden
+
+
+def reparatur():
+    """LEITER_REPARATUR=1: findet unter den heute (REPARATUR_TAG) gesenkten Produkten die umgekehrten Leitern und schreibt die Mitsenkungen
+    (höchstens REPARATUR_CAP Produkte, schwerste zuerst). Trocken ohne SCHARF=1. Sicherung je Lauf, Rücklesen, Ledger (Grund «Wertleiter»/«HAND»)."""
+    tag = os.environ.get("REPARATUR_TAG") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    je = heute_gesenkt(tag)
+    gql = _gql()
+    plan = []
+    for h in sorted(je):
+        if h in PREISLEITER_GESPERRT:
+            print(f"  · {h}: gesperrt (06.12.) — übersprungen", flush=True)
+            continue
+        p = lies(h, gql)
+        if not p:
+            print(f"  ✗ {h}: nicht lesbar", flush=True)
+            continue
+        ents, melden = plan_reparatur(p, je[h])
+        todo = [e for e in ents if e["aktion"] in SCHREIBEN]
+        for m in melden:
+            print(f"  ⚠ {h}: {m}", flush=True)
+        if todo:
+            plan.append((p, ents, todo))
+    plan.sort(key=lambda x: -max(abs(e["alt"] - e["neu"]) for e in x[2]))   # schwerste zuerst: grösster Fehlbetrag in CHF je Variante
+    print(f"LEITER-REPARATUR {tag}: {len(je)} Produkte im Ledger · {len(plan)} mit Mitsenkungen ({sum(len(t) for _, _, t in plan)} Varianten) · Deckel {REPARATUR_CAP}", flush=True)
+    werte = {}
+    for p, ents, todo in plan:
+        werte.update({v["id"]: v.get("werte") for v in p["varianten"]})
+        print(f"== {p['handle']} | {p['titel'][:50]}", flush=True)
+        for e in todo:
+            print(f"     {'↓' if e['aktion'] == 'senken' else '↑'} {str(werte.get(e['id']))[:38]:38} {e['alt']:8.2f} → {e['neu']:8.2f}  EK {e['ek']:.2f} · {e['grund'][:110]}", flush=True)
+    plan = plan[:REPARATUR_CAP]
+    if not SCHARF:
+        print(f"LEITER-REPARATUR (TROCKEN): {len(plan)} Produkte würden geschrieben — SCHARF=1 schreibt", flush=True)
+        return 0
+    if not plan:
+        print("LEITER-REPARATUR (SCHARF): nichts zu tun", flush=True)
+        return 0
+    pfad = os.path.join(SICHERUNG_DIR, "vorher-leiter-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ".json")
+    if not sichere([p for p, _, _ in plan], pfad):
+        print(f"LEITER-REPARATUR: ABBRUCH — Sicherung {pfad} existiert schon", flush=True)
+        return 2
+    print(f"  Sicherung geschrieben: {os.path.relpath(pfad, REPO)} ({len(plan)} Produkte)", flush=True)
+    n = 0
+    for p, ents, todo in plan:
+        try:
+            setze_preise(p["id"], [(e["id"], e["neu"]) for e in todo], gql)
+            nach = lies(p["handle"], gql)
+            fehler = pruefe_zurueckgelesen(p, nach, ents)
+            if fehler:
+                print(f"  ✗ {p['handle']}: Rücklesen weicht ab → Preise zurück: {fehler[:3]}", flush=True)
+                setze_preise(p["id"], [(e["id"], e["alt"]) for e in todo], gql)
+                return 2
+            zeit = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for e in todo:
+                ledger(zeit, p["id"], p["handle"], e["id"], e["sku"], f"{e['alt']:.2f}", f"{e['neu']:.2f}", f"{e['ek']:.2f}", "Reparatur · " + e["grund"])
+            n += len(todo)
+            print(f"  ✓ {p['handle']}: {len(todo)} Preise geschrieben und zurückgelesen", flush=True)
+        except Exception as ex:
+            print(f"  ✗ {p['handle']}: {str(ex)[:200]} — Abbruch", flush=True)
+            return 2
+    print(f"LEITER-REPARATUR (SCHARF): {n} Varianten in {len(plan)} Produkten geschrieben, zurückgelesen", flush=True)
+    return 0
+
+
 # ---------------------------------------------------------------- Selbsttest
 def _node_gegenprobe(paare):
     """Ruft cj_preis.mjs selbst auf: {kosten, chf} je (usd, gramm). None, wenn Node fehlt."""
@@ -657,7 +903,7 @@ def selbsttest():
             (200.0, ek, 500, 250.0),         # v3: Streichpreis → ausgenommen
             (200.0, None, 500, None),        # v4: kein EK → ausgenommen
             (300.0, ek, 12000, None)]        # v5: 12 kg → Sperrgut
-    r = {e["id"]: e for e in bewerte(prod(varianten=base))}
+    r = {e["id"]: e for e in bewerte(prod(varianten=base), wert=False)}   # Schwellen-Köder isoliert (gleicher EK → die Wertleiter würde v1/v2 mitsenken)
     pruefe(r["v0"]["aktion"] == "senken", f"3.01× muss gesenkt werden, ist {r['v0']['aktion']}")
     pruefe(r["v1"]["aktion"] == "ok" and r["v2"]["aktion"] == "ok", "2.99× und genau 3.00× dürfen nicht angefasst werden")
     pruefe(r["v3"]["aktion"] == "ausgenommen" and "Streich" in r["v3"]["grund"], "Streichpreis-Variante muss ausgenommen sein")
@@ -687,10 +933,10 @@ def selbsttest():
                    f"Sollpreis {s} bei EK {ekk}/{g} g unter Boden/EK+8 oder nicht .90")
     # 3) Mutationsprobe: jede ausgebaute Schutzbedingung MUSS einen Köder kippen
     p = prod(titel="Kettensäge", varianten=base + ks)
-    ist = [(e["id"], e["aktion"]) for e in bewerte(p)]
+    ist = [(e["id"], e["aktion"]) for e in bewerte(p, wert=False)]
     for name, kw in [("schwelle=0", dict(schwelle=0.0)), ("schwelle=10", dict(schwelle=10.0)), ("sperrgut aus", dict(sperrgut_g=1e9, sperrgut_titel=re.compile("(?!)"))),
                      ("teile aus", dict(teile=False)), ("auch_ausgenommene", dict(auch_ausgenommene=True))]:
-        pruefe([(e["id"], e["aktion"]) for e in bewerte(p, **kw)] != ist, f"Mutation «{name}» ändert nichts — die Bedingung wird nicht geprüft")
+        pruefe([(e["id"], e["aktion"]) for e in bewerte(p, wert=False, **kw)] != ist, f"Mutation «{name}» ändert nichts — die Bedingung wird nicht geprüft")
     ug = bewerte(prod(titel="Billig", varianten=[(10.0, 5.0, 100, None)]), nur_senken=False, schwelle=1.0)[0]
     og = bewerte(prod(titel="Billig", varianten=[(10.0, 5.0, 100, None)]), nur_senken=True, schwelle=1.0)[0]
     pruefe(ug["aktion"] == "senken" and og["aktion"] == "ok", "nur_senken: ohne den Schutz würde ein Preis UNTER dem Sollpreis angehoben, mit ihm nicht")
@@ -774,7 +1020,10 @@ def selbsttest():
     pruefe(r[1]["aktion"] == "ausgenommen" and "kippen" in r[1]["grund"], f"Leiter (b) gegen faire 2 Stück 29.90 muss greifen: {r[1]}")
     lg = pw("Testlampe", [("2 Stück", 39.9, 12.0, 200), ("4 Stück", 99.9, 14.0, 400)])         # kleinere Variante Grauzone → zählt nicht
     r = [e for e in bewerte(lg, klar=2.0)]
-    pruefe(r[0]["aktion"] == "ausgenommen" and r[1]["aktion"] == "senken", f"Grauzone-Nachbar darf die Senkung nicht blockieren: {[x['aktion'] for x in r]}")
+    pruefe(r[1]["aktion"] == "senken" and r[0]["aktion"] == "senken" and r[0].get("wl") and r[0]["neu"] < r[1]["neu"],
+           f"Grauzone-Nachbar blockiert die Senkung nicht, wird aber per Wertleiter mitgesenkt (2 Stück < 4 Stück): {[(x['aktion'], x['neu']) for x in r]}")
+    r = [e for e in bewerte(lg, klar=2.0, wert=False)]
+    pruefe(r[0]["aktion"] == "ausgenommen" and r[1]["aktion"] == "senken", f"ohne Wertleiter: Grauzone bleibt, 4 Stück gesenkt: {[x['aktion'] for x in r]}")
     tp = pw("Transferpapier A4", [("Rot / Q1 Stück", 98.9, 5.52, 100), ("Rot / Q10 Stück", 102.9, 20.02, 820), ("Rot / Q40 Stück", 113.9, 68.77, 3220)])
     r = [e for e in bewerte(tp, klar=2.0)]
     pruefe(r[0]["aktion"] == "senken" and r[1]["aktion"] == "senken" and r[1]["neu"] >= r[0]["neu"], f"Transferpapier Q1/Q10 sind Mengen (kein Teil), Leiter hält: {[(x['aktion'], x['neu']) for x in r]}")
@@ -791,11 +1040,98 @@ def selbsttest():
     pruefe(bewerte(ring6, klar=2.0)[0]["aktion"] == "ausgenommen", "Preisleiter 06.12. (Moissanit) im ALLE-Modus gesperrt")
     pruefe(bewerte(ring6)[0]["aktion"] == "senken", "Handle-Modus (06.12.) unverändert")
     eti = pw("Etikettendrucker Mini", [("1Rolle 50x30mm", 124.9, 7.72, 60)]); eti["handle"] = "etikettendrucker-mini-3c80f3"
-    pruefe(bewerte(eti, klar=2.0)[0]["aktion"] == "ausgenommen" and "Handsichtung" in bewerte(eti, klar=2.0)[0]["grund"], "Handsichtung: Etikettenrolle bleibt")
+    pruefe(bewerte(eti, klar=2.0)[0]["aktion"] == "ausgenommen" and "kein Drucker" in bewerte(eti, klar=2.0)[0]["grund"], "Etikettenrolle ohne Drucker im Produkt: von Hand")
     # MIN_FAKTOR: 4× EK unter min_faktor 5 → ausgenommen, 6× → senken
     mf = pw("Testlampe", [("A", 40.0, 10.0, 200), ("B", 60.0, 10.0, 200)])
-    pruefe([e["aktion"] for e in bewerte(mf, klar=2.0, min_faktor=5.0)] == ["ausgenommen", "senken"], "MIN_FAKTOR 5: 4× bleibt, 6× wird gesenkt")
-    pruefe([e["aktion"] for e in bewerte(mf, klar=2.0, min_faktor=0.0)] == ["senken", "senken"], "MIN_FAKTOR 0: beide senken (Gegenprobe)")
+    pruefe([e["aktion"] for e in bewerte(mf, klar=2.0, min_faktor=5.0, wert=False)] == ["ausgenommen", "senken"], "MIN_FAKTOR 5: 4× bleibt, 6× wird gesenkt")
+    pruefe([e["aktion"] for e in bewerte(mf, klar=2.0, min_faktor=0.0, wert=False)] == ["senken", "senken"], "MIN_FAKTOR 0: beide senken (Gegenprobe)")
+    r = bewerte(mf, klar=2.0, min_faktor=5.0)
+    pruefe(r[0]["aktion"] == "senken" and r[0].get("wl") and abs(r[0]["neu"] - r[1]["neu"]) < 0.005, f"MIN_FAKTOR-Variante mit gleichem EK zieht die Wertleiter auf denselben Preis: {[(x['aktion'], x['neu']) for x in r]}")
+    # 7) Wertleiter + Hand-Regeln (16.12.2026 abends, Prüfer-Befunde 1–3): Köder aus den ECHTEN Fällen des Laufs 14:01
+    def preise(prod_x, ents):
+        w = {v["id"]: v["werte"] for v in prod_x["varianten"]}
+        return {w[e["id"]]: _preis_jetzt(e) for e in ents}
+    sofa = pw("Cordyloy Sofa-Kissenbezug 70x70 cm", [("70×70 cm", 42.9, 13.34, 387), ("70×90 cm", 44.9, 15.24, 492), ("70×120 cm", 65.9, 19.57, 650), ("80×80 cm", 67.9, 17.30, 500)])
+    r = preise(sofa, bewerte(sofa, klar=2.0))
+    pruefe(r["70×70 cm"] < r["70×90 cm"] < r["80×80 cm"] < r["70×120 cm"] and r["70×120 cm"] == 27.90 and r["70×70 cm"] >= 21.90,
+           f"Sofa-Bezug: Leiter nach EK monoton (70×70 < 70×90 < 80×80 < 70×120 = 27.90), Boden gehalten: {r}")
+    pruefe(preise(sofa, bewerte(sofa, klar=2.0, wert=False))["70×70 cm"] == 42.9, "Mutation «Wertleiter aus»: Sofa 70×70 bleibt 42.90 über 70×120 27.90 (Kanarie)")
+    usb = pw("Dreifach-USB-Adapter", [("Weiss / 16 g", 28.9, 10.61, 35), ("Weiss / 32 g", 31.9, 11.53, 48), ("Weiss / 64 g", 43.9, 14.13, 61), ("Weiss / 128 g", 73.9, 20.38, 74)])
+    r = preise(usb, bewerte(usb, klar=2.0))
+    pruefe([r[k] for k in ("Weiss / 16 g", "Weiss / 32 g", "Weiss / 64 g", "Weiss / 128 g")] == [25.90, 26.90, 27.90, 28.90], f"USB 16/32/64/128: 25.90/26.90/27.90/28.90 erwartet: {r}")
+    lap = pw("Faltbarer Laptopständer", [("Schwarz / 1 Stück", 48.9, 16.5, 270), ("Schwarz / 2 Stück", 83.9, 26.94, 530)])
+    r = preise(lap, bewerte(lap, klar=2.0))
+    pruefe(r["Schwarz / 1 Stück"] < r["Schwarz / 2 Stück"] == 35.90, f"Laptopständer: 1 Stück unter 2 Stück (35.90): {r}")
+    kis = pw("Gestreifter Flanell-Kissenbezug", [("45×45 cm Kissenbezug / 1 Stück", 29.9, 8.5, 170), ("50×50 cm Kissen / 1 Stück", 46.9, 14.28, 420)])
+    r = preise(kis, bewerte(kis, klar=2.0))
+    pruefe(r["45×45 cm Kissenbezug / 1 Stück"] == 21.90 and r["50×50 cm Kissen / 1 Stück"] == 22.90, f"Kissenbezug 45×45 unter Kissen 50×50: {r}")
+    napf = pw("Edelstahl-Napf", [("Gelb / S", 34.9, 13.31, 422), ("Gelb / M", 48.9, 15.33, 472)])
+    r = preise(napf, bewerte(napf, klar=2.0))
+    pruefe(r["Gelb / S"] == 22.90 and r["Gelb / M"] == 23.90, f"Napf S unter M: {r}")
+    helm = pw("Fahrradhelm für Herren", [("Schwarz", 29.9, 11.76, 290), ("Paket · Schwarz", 42.9, 14.38, 370), ("Blau-Gelb", 61.9, 15.32, 290)])
+    r = preise(helm, bewerte(helm, klar=2.0))
+    pruefe(r["Schwarz"] < r["Paket · Schwarz"] < r["Blau-Gelb"] == 23.90 and r["Schwarz"] >= 19.90, f"Fahrradhelm: Einzelhelm < Paket < Blau-Gelb (Kaskade nach EK): {r}")
+    pul = pw("Herbst- und Winterpullover für Hunde", [("XXL", 30.9, 10.70, 230), ("Anpassbar", 61.9, 14.77, 240)])
+    r = preise(pul, bewerte(pul, klar=2.0))
+    pruefe(r["XXL"] == 21.90 and r["Anpassbar"] == 22.90, f"Hundepullover XXL unter «Anpassbar»: {r}")
+    cb = pw("Crossbody-Tasche aus Vollschicht-Leder", [("9000 Schwarz", 63.9, 23.43, 450), ("7585 Schwarz", 92.9, 29.24, 450)])
+    r = preise(cb, bewerte(cb, klar=2.0))
+    pruefe(r["9000 Schwarz"] == 36.90 and r["7585 Schwarz"] == 37.90, f"Crossbody 9000 unter 7585: {r}")
+    # Fiberkabel: 1 m (EK 6.44) darf nicht über 2 m/5 m stehen
+    fib = pw("Einfaches Singlemode-Fiberoptik-Kabel", [("Schwarz / 1 m", 57.9, 6.44, 150), ("Schwarz / 2 m", 52.9, 8.02, 250), ("Schwarz / 5 m", 58.9, 12.98, 550), ("Schwarz / 20 m", 91.9, 38.58, 2100)])
+    r = preise(fib, bewerte(fib, klar=2.0))
+    pruefe(r["Schwarz / 1 m"] <= r["Schwarz / 2 m"] <= r["Schwarz / 5 m"] and r["Schwarz / 1 m"] == 16.90, f"Fiberkabel-Leiter 1 m ≤ 2 m ≤ 5 m: {r}")
+    # Reparaturmodus: Anker = heute live gesenkte Varianten (Preis = Ledger-Neupreis), reguläre Senkungen werden NICHT geschrieben
+    sofa_live = pw("Cordyloy Sofa-Kissenbezug 70x70 cm", [("70×70 cm", 42.9, 13.34, 387), ("70×120 cm", 27.9, 19.57, 650), ("80×80 cm", 25.9, 17.30, 500), ("90×90 cm", 99.9, 20.0, 600)])
+    ents, mld = plan_reparatur(sofa_live, {"v1": (65.9, 27.9), "v2": (67.9, 25.9)})
+    r = {e["werte"]: e for e in ents}
+    pruefe(r["70×70 cm"]["aktion"] == "senken" and r["70×70 cm"]["neu"] == 24.90 and r["90×90 cm"]["aktion"] == "ok",
+           f"Reparatur: 70×70 unter 80×80 (24.90), reguläre Senkung 90×90 nur im Tageslauf: {[(k, e['aktion'], e['neu']) for k, e in r.items()]}")
+    ents, _ = plan_reparatur(sofa_live, {"v1": (65.9, 31.9), "v2": (67.9, 29.9)})   # Live-Preis ≠ Ledger → kein Anker → nichts schreiben
+    pruefe(not any(e["aktion"] in SCHREIBEN for e in ents), "Reparatur: Variante, deren Live-Preis nicht dem Ledger entspricht, ist kein Anker")
+    # D) Gewindebohrer: Einzelbohrer im Set-Produkt sind Ware (gezielte Ausnahme), Einzelbohrer < 6er-Set
+    gew = pw("Gewindebohrersatz", [("M3", 60.9, 6.86, 70), ("M10", 60.9, 8.41, 120), ("6er Set", 60.9, 18.19, 470), ("Silber 6 Stk. 3 Sets", 71.9, 49.07, 1392)])
+    gew["handle"] = "gewindebohrersatz-e9182d"
+    r = preise(gew, bewerte(gew, klar=2.0))
+    pruefe(r["M3"] == 16.90 and r["M10"] == 16.90 and r["6er Set"] == 26.90, f"Gewindebohrer: M3/M10 16.90 < 6er-Set 26.90: {r}")
+    pruefe(bewerte(gew, klar=2.0, teile_ist_ware={})[0]["aktion"] == "ausgenommen", "Mutation «TEILE_IST_WARE leer»: M3 wieder Teil (Kanarie)")
+    gew["handle"] = "anderes-set"
+    pruefe(bewerte(gew, klar=2.0)[0]["aktion"] == "ausgenommen", "Teile-Ausnahme gilt NUR für den Gewindebohrersatz (kein Kollateral)")
+    # C) Etikettendrucker: tiefster Preis ist ein Drucker; Etiketten einheitlich = tiefster Drucker + 1.00 (anheben nur hier)
+    eti2 = pw("Etikettendrucker Mini", [("1Stil", 124.9, 30.73, 770), ("11Stil", 160.9, 65.24, 1056), ("1Rolle 50x30mm", 124.9, 7.72, 60),
+                                         ("40x60mm 5Stück", 30.9, 22.54, 350), ("50x30 Meter Grün", 124.9, 8.32, 60), ("Weiss 3Rollen 50x30mm", 153.9, 54.39, 775)])
+    eti2["handle"] = "etikettendrucker-mini-3c80f3"
+    ents = bewerte(eti2, klar=2.0)
+    r = preise(eti2, ents)
+    pruefe(min(r.values()) == r["1Stil"] == 38.90 and r["1Rolle 50x30mm"] == r["40x60mm 5Stück"] == r["50x30 Meter Grün"] == 39.90,
+           f"Etikettendrucker: Drucker 38.90 tiefster Preis, Etiketten einheitlich 39.90: {r}")
+    pruefe(ents[3]["aktion"] == "anheben" and r["Weiss 3Rollen 50x30mm"] == 153.9, f"5Stück wird angehoben (Ausnahme), «Weiss 3Rollen» (775 g) ist Drucker+Rollen: {ents[3]['aktion']}")
+    r = preise(eti2, bewerte(eti2, klar=2.0, etiketten=False))
+    pruefe(min(r, key=r.get) != "1Stil", f"Mutation «Etiketten-Regel aus»: eine Etikette wird wieder der tiefste Preis (Kanarie): {r}")
+    eti2["handle"] = "anderer-drucker"
+    pruefe(not any(e["aktion"] == "anheben" for e in bewerte(eti2, klar=2.0)), "Anheben gibt es NUR im Etikettendrucker (ETIKETTEN_HAND)")
+    # Eigenschaft (Zufallsprodukte, fester Seed): nach bewerte() hält die Wertleiter (EK_b ≥ 1.05·EK_a ⇒ Preis_b ≥ Preis_a) unter allen
+    # nicht strukturell ausgenommenen Varianten, kein geschriebener Preis unter dem Boden, nie angehoben, nie höher als vorher
+    import random
+    rnd = random.Random(1612)
+    verstoss = []
+    for i in range(400):
+        vs = []
+        for j in range(rnd.randint(2, 7)):
+            ekx = round(rnd.uniform(5.5, 80), 2)
+            vs.append((f"V{j}", round(ekx * rnd.choice([1.3, 2.0, 2.9, 3.5, 5.0, 9.0]), 1) + 0.0, ekx, rnd.choice([None, 60, 250, 900, 2500])))
+        px = pw("Zufallslampe", vs)
+        ents = bewerte(px, klar=2.0)
+        frei = [e for e in ents if e["aktion"] in ("senken", "ok") or str(e.get("grund") or "").startswith(("Grauzone", "unter "))]
+        for e in ents:
+            if e["aktion"] in SCHREIBEN and (e["aktion"] == "anheben" or e["neu"] < boden_variante(e) - 0.005 or e["neu"] > e["alt"] + 0.005):
+                verstoss.append(f"#{i} {e['werte']}: {e['alt']}→{e['neu']} Boden {boden_variante(e)}")
+        for a in frei:
+            for b in frei:
+                if (b["ek"] >= a["ek"] * (1 + WERT_MARGE) and _preis_jetzt(b) < _preis_jetzt(a) - 0.005 and (a["aktion"] == "senken" or b["aktion"] == "senken")
+                        and abs(_preis_jetzt(a) - boden_variante(a)) > 0.005):   # a schon auf dem eigenen Boden: tiefer geht nicht (b war vorher zu billig)
+                    verstoss.append(f"#{i} {a['werte']} {_preis_jetzt(a)} (EK {a['ek']}) über {b['werte']} {_preis_jetzt(b)} (EK {b['ek']})")
+    pruefe(not verstoss, f"Eigenschaft Wertleiter/Boden verletzt ({len(verstoss)}): {verstoss[:3]}")
     # Tagesdeckel zählt Produkte je UTC-Tag aus dem Ledger
     import tempfile
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".tsv") as tf:
@@ -816,6 +1152,11 @@ def main():
         sys.exit(0 if selbsttest() else 1)
     if "--zurueck" in sys.argv:
         sys.exit(zurueck())
+    if os.environ.get("LEITER_REPARATUR") == "1":
+        if not selbsttest():
+            print("ABBRUCH: Selbsttest rot")
+            sys.exit(2)
+        sys.exit(reparatur())
     if not selbsttest():
         print("ABBRUCH: Selbsttest rot — kein Lauf mit totem Messgerät")
         sys.exit(2)
