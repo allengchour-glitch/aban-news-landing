@@ -48,6 +48,15 @@
 
 
 
+## 2026-12-16 🎞️ Bild-Reel-Vorrat: Deckel nach gemessenem Bedarf (automation/bild_reel_auswahl.py, reel_vorrat_wache.py)
+- Gemessen ~15 UTC: reels_seed.csv 0 ready, CJ-Video-Quelle 0 Kandidaten, Bild-Deckel 5/5 schon 12:28 UTC voll, 24 h gepostet 12 (TikTok 8). Der Deckel (3..5) lag unter dem Verbrauch.
+- Bedarf (Takt + Netz-Stand 16.12.): TikTok 4 + IG/FB-Slot 2 (Facebook regulär) + YouTube-Ersatz 1 = 7/Tag; der IG-Ersatz reitet im IG/FB-Slot mit (dieselbe Zeile), kein Extra-Reel.
+- Neu: `tagesbedarf(aus, takt, ersatz)` zählt Ersatz-Slots; MAX_TAG = Bedarf + PUFFER 2 (3..10) = 9; RENDER_TAG = aufrunden(9 / RENDER_QUOTE 0.65) = 14 (Ledger Dez. 40/57 = 70 %, seit Okt. 71/111 = 64 %). Vorrats-Tor bleibt bei MAX_TAG → Vorrat baut sich bis 9 (> 1 Tag) auf. Runner BILD_MAX 2 → 3 je Lauf (~5 Läufe/Tag gemessen). Tore (Jury, Meisterwerk, Kontaktbogen, Bildprüfung) unverändert.
+- Wache: REEL-VORRAT trägt «Bild-Vorrat n < Tagesbedarf 7 ⚠️» (bild_tagesbedarf, fail-closed None ohne Stand).
+- Die 7 «pending» (id 4–10) waren Juni-Platzhalter ohne video_url (Sommer-Captions, WELCOME10, Commit 559a63139f vom 03.06.) → `archived-ohnevideo`, kein Fehler im Bauer.
+- Lauf 15:5x UTC: 5 Renders, 4 ready + 1 Jury-nein (Hüftkette: falsches Produkt). Sichtprüfung 2 Frames je Reel: Text lesbar, Preise = Admin-Live (34.90 ab/52.90/69.90/50.90 ab). **Mantel zeigte Chanel-«CC» auf den Stiefeln — Jury und Tor liessen es durch → `fremdlogo-skip`.** Lehre: Marken-Logos auf Mode-Lifestylebildern fängt weder fremdtext noch Jury; Sichtprüfung bleibt nötig. ready 0 → 3 postbar.
+- Azure-Stimme: Schlüssel antwortet 401 → kein Voiceover im Lauf (Hausregel eingehalten); stimme_fuer() wählt trotzdem eine Stimme, sobald der Schlüssel wieder gilt — Widerspruch zur Hausregel «kein Voiceover» (15.12.) offen.
+
 ## 2026-12-16 🧭 Kollektions-Landeseiten 1–12 aus ChatGPT/Google (automation/kollektion_landing_1612.py)
 - Gemessen (ShopifyQL, Menschen CH+LI, 30 T): grösste Seite weihnachtspyjama-familie 46 Sitz./3 Körbe/0 Käufe (Google); Rest 4–8 Sitzungen, meist chatgpt.com. Bericht `dropship/KOLLEKTION-LANDING-1612.md`.
 - **Klasse Familien-Look:** Artikel, die nur Kinder- ODER nur Erwachsenengrössen verkaufen, standen auf «Familien-Looks» (Strampler 3–12 M als «Familienpaket für Eltern und Kind» auf Platz 1). Regel `familien_fehlt()` über die Optionswerte (Erwachsene UND Kinder nötig; «unklar» = kein Eingriff; «3M» ist kein M). 5 Tags weg.
