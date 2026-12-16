@@ -1,5 +1,5 @@
 {
- "abgleich_sperre": "2026-12-16T19:33:55Z 11 von 40 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
+ "abgleich_sperre": "2026-12-16T19:49:14Z 11 von 40 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
  "pruefer_sperre": "2026-12-16T19:34:11Z 11 von 40 Slots beanstandet (> max(3, 10 %)) → NICHTS gelöscht; prüfen mit --pruefen (DRY), dann VORLAUF_MASSE_OK=1",
  "pruefer_stand": "2026-12-16T19:34:11Z",
  "slots": {
@@ -435,10 +435,10 @@
   "karussell-20261220T2015": {
    "basis_utc": "2026-12-20T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (19:33 UTC)",
-   "letzter_versuch": "2026-12-16T19:33:22Z",
+   "grund": "Vorrat leer (19:49 UTC)",
+   "letzter_versuch": "2026-12-16T19:49:43Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:33:22Z",
+   "reserviert_um": "2026-12-16T19:49:43Z",
    "status": "offen",
    "termin_utc": "2026-12-20T20:15:00Z",
    "versuche": 0
@@ -1432,10 +1432,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (19:33 UTC)",
-   "letzter_versuch": "2026-12-16T19:33:31Z",
+   "grund": "Vorrat leer (19:50 UTC)",
+   "letzter_versuch": "2026-12-16T19:49:52Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:33:31Z",
+   "reserviert_um": "2026-12-16T19:49:52Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1700,10 +1700,10 @@
   "reel_igfb-20261217T1115": {
    "basis_utc": "2026-12-17T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (19:33 UTC)",
-   "letzter_versuch": "2026-12-16T19:33:12Z",
+   "grund": "Vorrat leer (19:49 UTC)",
+   "letzter_versuch": "2026-12-16T19:49:34Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:33:12Z",
+   "reserviert_um": "2026-12-16T19:49:34Z",
    "status": "offen",
    "termin_utc": "2026-12-17T11:15:00Z",
    "versuche": 0
@@ -2612,10 +2612,10 @@
   "tiktok-20261220T0705": {
    "basis_utc": "2026-12-20T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (19:33 UTC)",
-   "letzter_versuch": "2026-12-16T19:32:54Z",
+   "grund": "Vorrat leer (19:49 UTC)",
+   "letzter_versuch": "2026-12-16T19:49:16Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:32:54Z",
+   "reserviert_um": "2026-12-16T19:49:16Z",
    "status": "offen",
    "termin_utc": "2026-12-20T07:05:00Z",
    "versuche": 0
@@ -2949,10 +2949,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (19:33 UTC)",
-   "letzter_versuch": "2026-12-16T19:33:03Z",
+   "grund": "Vorrat leer (19:49 UTC)",
+   "letzter_versuch": "2026-12-16T19:49:25Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:33:03Z",
+   "reserviert_um": "2026-12-16T19:49:25Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -3062,6 +3062,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T19:34:11Z",
+ "stand": "2026-12-16T19:50:17Z",
  "version": 1
 }
