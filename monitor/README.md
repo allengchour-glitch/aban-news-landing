@@ -74,13 +74,46 @@ bezahlten Checkout, dasselbe Produkt zum Monatspreis von 9 EUR und ein
 aktives, unpausiertes Abo mit bezahlter Rechnung für die laufende Periode.
 Bei Gutschriften nach Zahlung, mehrdeutigen Positionen, einem Lesefehler
 oder einer Drosselung stoppt der Lauf. Nach Klärung denselben Befehl
-wiederholen. Jede Ausführung prüft alle Zuordnungen erneut. Die Messung
+wiederholen. Die Modi `pruefen` und `berichte` prüfen alle Zuordnungen erneut. Die Messung
 gilt weiterhin je Kalendermonat und Firmenprofil mit derselben Abo-ID.
 
 Der Abgleich importiert keine neuen Abos und erkennt Rückerstattungen und
 Zahlungsstreitfälle nicht vollständig. Für den laufenden Betrieb fehlen
 der Nachweis am echten Konto, signierte Zahlungs- und Aboereignisse
 und ein privater Test der Zustellung.
+
+## Einen Monatsbericht zur privaten Prüfung bereitstellen
+
+Im Arbeitsordner `ausgabe/` können ältere Berichte, Entwürfe und Dateien
+entfernter Abos liegen. Für die Übergabe eine einzelne lokale `id` aus
+der aktuellen Aboliste wählen. Nur eine neutrale interne Kennung verwenden.
+Die Kennung steht beim Aufruf in der Befehlszeile.
+
+```bash
+# Aus monitor/ mit der lokalen ID des Auftrags ausführen.
+python3 -B generate_report.py --datenordner "$HOME/privat/monitor-stripe" --stripe uebergabe --auftrag beispiel-kanzlei
+```
+
+Der Aufruf prüft Monat, Firmenprofil und Abo-Zuordnung. Die HTML-Datei
+muss bytegenau zum Bericht aus der gespeicherten Messung passen. Der
+Generator prüft die lokalen Zuordnungen auf Eindeutigkeit und fragt für
+den gewählten Auftrag Checkout und Abo erneut lesend bei Stripe ab.
+Er ruft kein Modell auf und ändert weder Verlauf noch Originalbericht.
+
+Nur bei Erfolg gibt er den relativen Pfad zu einer einzelnen Prüfkopie
+unter `uebergabe-…/bericht-YYYYMM.html` im privaten Datenordner aus.
+Jeder erfolgreiche Aufruf erzeugt einen eigenen Ordner. Ausschliesslich
+die im aktuellen Lauf ausgewiesene Kopie prüfen. Frühere Kopien bleiben
+erhalten und belegen keine aktuelle Berechtigung. Die Datei enthält
+Firmenangaben. Sie bleibt privat. Umfang, Lücken, Empfänger und
+geschützten Zustellweg vor einer getrennten Freigabe kontrollieren.
+Der Befehl verschickt nichts und erzeugt keinen öffentlichen Link.
+
+Bei fehlender oder abweichender Datei zuerst die Zuordnung klären.
+Mit `--stripe berichte` lässt sich der Bericht aus einer passenden
+Monatsmessung wiederherstellen. Bei fehlenden Messungen können dabei
+Kosten entstehen, auch für andere Aufträge der Liste. Anschliessend
+die Einzelübergabe erneut ausführen.
 
 ## Was beim nächsten Start passiert
 
