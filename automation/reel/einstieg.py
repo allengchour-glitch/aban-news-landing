@@ -67,7 +67,7 @@ def note(m, schaerfe_max):
     else:
         p += 1.5 * min(rel, 1.0)
     p += min(m['farbe'] / 60.0, 1.0)
-    if 0.03 <= m['haut'] <= 0.45:
+    if 0.03 <= m['haut'] <= 0.45 and rel >= 0.6:          # Hand nur als Pluspunkt, wenn das Bild scharf ist (Jury 16.12.: «verwischte Hand im Vordergrund»)
         p += 1.5; g.append('Hände/Anwendung')
     elif m['haut'] > 0.6:
         p -= 0.5; g.append('fast nur Haut')

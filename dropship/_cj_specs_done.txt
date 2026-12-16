@@ -6884,3 +6884,4 @@ kabelloses-bluetooth-gamepad-mit-vibration-222528	gesetzt-5
 gamepad-mit-somatosensorik-und-burst-funktion-710080	gesetzt-2
 microneedling-gerat-dg04-mit-zwei-akkus-622300	gesetzt-3
 pfeffermuhle-313280	gesetzt-2
+polygel-nagelverlangerungs-kit-caefd5	gesetzt-2

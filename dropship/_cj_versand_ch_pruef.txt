@@ -21429,3 +21429,10 @@ herren-stiefel-608900	2608061405001609800	16	13.43	ok	landeseite
 eleganter-stahl-armband-623100	2608061314231623900	16	4.52	ok	landeseite
 bernsteinfriedensknopf-armband-627200	2608060950061627800	16	5.47	ok	landeseite
 bernstein-armband-im-freiform-609000	2608060929391609800	16	4.71	ok	landeseite
+mandala-armband-606900	2608060611171607800	16	4.71	ok	landeseite
+gruner-quarz-armband-624000	2608060347521624600	16	4.71	ok	landeseite
+stahlarmband-mit-tiermotiv-636300	2608051149251636800	16	5.08	ok	landeseite
+rechteckiger-zirkonring-608900	2608061023371609600	16	4.36	ok	landeseite
+farbenfroher-geburtsteinschmuck-ring-605900	2608060806221606800	16	4.50	ok	landeseite
+vier-stein-ring-618600	2608060750311619200	16	4.50	ok	landeseite
+retro-mesh-kleid-mit-leo-print-und-schlitz-603000	2608070649241603700	16	9.63	ok	landeseite

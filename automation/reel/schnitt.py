@@ -1025,7 +1025,7 @@ def _hook_zeilen(hook):
     return len(ov.wrap(d, hook, ov.font(ov.F_BOLD, 58), 880, 2))
 
 
-def _einstieg_waehlen(quelle, alle, best, produkt, L, k=6, vision_n=4):
+def _einstieg_waehlen(quelle, alle, best, produkt, L, k=6, vision_n=4, vor_min=None):
     """Kurzliste verschiedener Hook-Stellen -> Bildnote am Bild t+0,04 s -> (optional) Vision-Wahl unter den 4 Besten."""
     try:
         import einstieg as ein
@@ -1035,6 +1035,10 @@ def _einstieg_waehlen(quelle, alle, best, produkt, L, k=6, vision_n=4):
     for c in sorted(alle, key=lambda c: -c[0]):
         if c[0] < best[0] - 4.0 or len(kurz) >= k:
             break
+        # Loop-Naht: hatte der bisher beste Hook Material davor (nahtloses Ende), muss der Ersatz es auch haben —
+        # GEMESSEN 16.12. (A/B Lauf 1): ohne diese Bedingung scheiterten 2 von 9 neuen Renders an der Loop-Naht, alt 0.
+        if vor_min is not None and best[4] >= vor_min and c[4] < vor_min:
+            continue
         if any(c[1]['id'] == d[1]['id'] and abs(c[2] - d[2]) < 0.8 for d in kurz):
             continue
         kurz.append(c)
@@ -1391,7 +1395,7 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
     # «erstes Bild/unklarer Ausschnitt» 13/26, «unscharf/dunkel/Silhouette» 18/26. Nur unter Kandidaten <= 4 Punkte hinter
     # dem Besten (Bewegungs-, Uebergangs- und Sprungregeln bleiben massgeblich). SCHNITT_EINSTIEG=alt = bisheriges Verhalten.
     if hook_ab is None and os.environ.get('SCHNITT_EINSTIEG', 'neu') != 'alt' and len(alle_hook) > 1:
-        best = _einstieg_waehlen(quelle, alle_hook, best, produkt, L)
+        best = _einstieg_waehlen(quelle, alle_hook, best, produkt, L, vor_min=k_min * P)
     if hook_ab is not None:
         L('sichtpruefung', f'Hook ab {hook_ab:.2f} s vorgegeben', 'Aufrufer (--hook-ab) nach Sichtpruefung: Anwendung statt '
           'staerkster Bewegung')
