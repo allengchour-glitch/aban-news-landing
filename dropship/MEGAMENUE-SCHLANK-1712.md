@@ -40,3 +40,13 @@ Live-Theme «LuxeStyle – Startseite 21.11.2026» (`gid://shopify/OnlineStoreTh
 ## Offen / nächste Stufe
 - 86 inline `icon-caret`-SVGs in der Schublade (Vor/Zurück-Pfeile) — gleiches Muster möglich, kleinere Ersparnis (~20 KB), Pfeil wird per CSS gedreht → vor dem Umbau die Regeln prüfen.
 - Überlauf «Mehr» bei 1280 px: frühes Hover dort nicht nachgezogen (Horizon rechnet dort mit der Listenhöhe); Fenster < 1,2 s.
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~23:55 UTC)
+- **Diff Live-Theme 214565814663 gegen `theme_backup/*.vor-megamenue-schlank-1712`:** Geändert ist nur das Gewollte. mega-menu-list hat den Kopf-Block plus `if lx_mm_schlank` um die 3. Ebene, _header-menu das Höhen-Skript, header-drawer 2× `.lx-plus` statt Inline-SVG plus 4 CSS-Zeilen. `--pruefen` ist ok.
+- **Erst-HTML Startseite (curl):** 1'163'600 B, 836 `<a>`, 91 Rückfall-Links. Deckt sich mit dem Bericht.
+- **1280 px DE/FR (Playwright):** Nach der Hydrierung gibt es 0 Rückfall-Links. Hover Damen/Femmes, Herren, Uhren sowie Geschenke/Cadeaux zeigt die volle 3. Ebene; Damen hat 68 Links bis «Capes & Ponchos».
+  - Bei 900 px Fensterhöhe kappt Horizon das Panel auf Fensterhöhe minus etwa 269 px (631 statt 682 px). Der Rest ist im Inneren scrollbar (`.menu-list__submenu-inner` overflow auto). Das ist Horizons eigene Grenze und hängt nicht an dieser Änderung: Ab 1000 px Fensterhöhe ist alles sichtbar.
+- **3. Ebene:** 6/6 Links liefern HTTP 200 (damen-kleider-mini, -ruesche, damen-jacken-trench, damen-sturmhauben-gesichtsmasken, fr/…-satin, fr/…-blazer).
+- **390 px DE/FR:** Die Schublade hat 708 Links und 91 `.lx-plus` (13,6 px). «Kleider nach Länge & Schnitt» bzw. «Robes par longueur & coupe» öffnet sich, das Plus wird zum Minus, und alle 10 Einträge sind sichtbar. scrollWidth 390, keine Seitenfehler.
+- **Konsole:** nur die bekannten shop.app-Meldungen (CSP frame-ancestors, 2× 403).
+- **Urteil: bestanden, kein Rückweg nötig.**
