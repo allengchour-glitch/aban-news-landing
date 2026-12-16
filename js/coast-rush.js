@@ -13311,7 +13311,7 @@ void main() {
 
   function phoneStatus() {
     put('grade', 'LV ' + rankAt(career.xp));
-    put('phoneName', driverName.value.trim() || 'Fahrer');
+    put('phoneName', racerName || 'Neues Profil');
     put('raceClass', $('handling').value === 'sport' ? 'Sport' : 'Kart');
     const route = $('mode').selectedOptions[0].textContent;
     put(
@@ -13328,13 +13328,17 @@ void main() {
     if (!menu || live) return;
     const pages = {
       race: 'Rennen',
-      online: 'Online',
-      pilot: 'Fahrer',
+      online: $('invited').hidden ? 'Online' : 'Einladung',
+      pilot: racerName ? 'Fahrerprofil' : 'Neues Profil',
       garage: 'Garage',
       setup: 'Setup',
       power: 'Start-Extra',
     };
+    if (name !== menu.dataset.page) {
+      returnOnline = name === 'pilot' && menu.dataset.page === 'online';
+    }
     menu.dataset.page = name;
+    showDriver(name);
     $('phoneRace').hidden = name !== 'race';
     $('phoneOnline').hidden = name !== 'online';
     $('phonePilot').hidden = name !== 'pilot';
@@ -13427,7 +13431,6 @@ void main() {
     $('phoneExit').onclick = () => $('out').click();
     $('powers').addEventListener('click', phoneStatus);
     bots.addEventListener('change', phoneStatus);
-    driverName.addEventListener('change', phoneStatus);
     $('mode').addEventListener('change', phoneStatus);
     $('handling').addEventListener('change', phoneStatus);
     const full = $('phoneFull');
@@ -13481,7 +13484,7 @@ void main() {
       !matchMedia('(any-pointer:coarse)').matches;
     $('menu').classList.toggle('noTouch', noTouch);
     $('touchNotice').hidden = !noTouch;
-    phonePage($('invited').hidden ? 'race' : 'online');
+    phonePage('race');
   }
 
   function paint() {
@@ -14750,6 +14753,8 @@ void main() {
     cupNext = null;
     roomBoard = [];
     me = 0;
+    const retry = !!(t && room);
+    if (!retry && room && !$('invited').hidden) dismissInvite();
     room = '';
     if (p) p.destroy();
     usePaint();
@@ -14759,8 +14764,7 @@ void main() {
     screen(false);
     $('home').hidden = false;
     $('room').hidden = true;
-    phonePage('race');
-    select();
+    phonePage(retry ? 'online' : 'race');
     if (t) say(t);
   }
   // Der Name ist ein Anzeigename. Nur der Gastgeber kennt die Schlüssel
@@ -14791,7 +14795,7 @@ void main() {
       nickname(value) === value
     );
   }
-  function pilot(index = 0, value = driverName.value) {
+  function pilot(index = 0, value = racerName) {
     const label = nickname(value);
     return validPilot(label) ? label : 'Fahrer ' + (index + 1);
   }
@@ -14812,19 +14816,147 @@ void main() {
       Array.isArray(v) && v.length === n && v.every((name, i) => (name === null && i > 0) || validPilot(name))
     );
   }
-  function commitName() {
-    driverName.value = validPilot(nickname(driverName.value)) ? nickname(driverName.value) : '';
-    writeLocal(pilotKey, driverName.value);
+  // Name und Helm gehören zur bestehenden Karriere dieses Browsers.
+  const helmetKey = 'coast4-helmet',
+    helmets = [
+      ['Lagune', '#45f5e1'],
+      ['Sonne', '#ffc635'],
+      ['Koralle', '#ff596a'],
+      ['Orchidee', '#bc93ff'],
+      ['Limette', '#a1ed50'],
+    ];
+  const validHelmet = (id) => Number.isInteger(id) && id >= 0 && id < helmets.length;
+  let racerName = '',
+    helmet = 0,
+    pickedHelmet = 0,
+    returnOnline = false;
+
+  function chooseHelmet(id) {
+    pickedHelmet = id;
+    $('pilotEditor').style.setProperty('--helmet', helmets[id][1]);
+    for (const [i, btn] of Array.from($('helmetChoices').children).entries())
+      btn.setAttribute('aria-pressed', String(i === id));
+  }
+  function profileHint() {
+    driverName.removeAttribute('aria-invalid');
+    const online = $('menu').dataset.page === 'online';
+    const creating = online && !racerName && driverName.value.trim();
+    put(
+      'profileHint',
+      !storageOK
+        ? 'Speichern gesperrt. Dein Profil gilt nur für diese Sitzung.'
+        : online
+          ? creating
+            ? 'Dein Profil wird in diesem Browser gespeichert.'
+            : 'Ohne Namen fährst du als Gast.'
+          : 'Dieser Browser speichert dein Profil und deinen Fortschritt.',
+    );
+    put('saveProfile', racerName ? 'Änderungen speichern' : 'Profil erstellen');
+    put(
+      'join',
+      $('invited').hidden
+        ? 'Beitreten'
+        : racerName
+          ? 'Als ' + racerName + ' beitreten'
+          : creating
+            ? 'Profil erstellen & beitreten'
+            : 'Als Gast beitreten',
+    );
+  }
+  function showDriver(page) {
+    const online = page === 'online';
+    if (!online && page !== 'pilot') return;
+    const inline = online && !racerName;
+    const editor = $('pilotEditor');
+    // Auch beim Einfügen eines Links und beim Raumwechsel den Entwurf behalten.
+    const keepDraft = !racerName && editor.parentElement === $('onlineIdentity');
+    if (inline) $('onlineIdentity').append(editor);
+    else $('pilotForm').prepend(editor);
+    $('editOnline').hidden = !racerName;
+    put('editOnline', racerName + '  ·  Profil bearbeiten');
+    if (!keepDraft) {
+      driverName.value = racerName;
+      chooseHelmet(helmet);
+    }
+    profileHint();
+    if (online) return;
+    const stats = $('pilotStats');
+    stats.replaceChildren();
+    for (const [label, value] of [
+      ['Level', rankAt(career.xp)],
+      ['Rennen', career.races],
+      ['Siege', career.wins],
+      ['Pokale', career.cups],
+    ]) {
+      const cell = document.createElement('span'),
+        score = document.createElement('b');
+      score.textContent = value;
+      cell.append(score, label);
+      stats.append(cell);
+    }
+  }
+  function storeDriver(name, color) {
+    racerName = name;
+    helmet = color;
+    writeLocal(pilotKey, name);
+    writeLocal(helmetKey, color);
+    $('quickPilot').style.setProperty('--helmet', helmets[color][1]);
     phoneStatus();
   }
+  function saveDriver(online) {
+    if (online && racerName) return true;
+    if (online && !driverName.value.trim()) {
+      helmet = pickedHelmet;
+      $('quickPilot').style.setProperty('--helmet', helmets[helmet][1]);
+      return true;
+    }
+    const raw = driverName.value.trim().normalize('NFC').replace(/ +/g, ' ');
+    if (!validPilot(raw)) {
+      driverName.setAttribute('aria-invalid', 'true');
+      put(
+        'profileHint',
+        'Wähle einen Spitznamen mit Buchstaben oder Zahlen. Auch Leerzeichen, Punkt, _ und - sind erlaubt.',
+      );
+      driverName.focus();
+      return false;
+    }
+    driverName.blur();
+    storeDriver(raw, pickedHelmet);
+    return true;
+  }
   function configureDrivers() {
-    driverName.value = nickname(readLocal(pilotKey));
-    driverName.addEventListener('input', () => writeLocal(pilotKey, nickname(driverName.value)));
-    driverName.addEventListener('blur', commitName);
+    const stored = nickname(readLocal(pilotKey)),
+      color = readLocal(helmetKey);
+    racerName = validPilot(stored) ? stored : '';
+    helmet = validHelmet(color) ? color : 0;
+    $('quickPilot').style.setProperty('--helmet', helmets[helmet][1]);
+    for (const [i, [name, shade]] of helmets.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Helmfarbe ' + name);
+      button.style.setProperty('--shade', shade);
+      button.onclick = () => {
+        chooseHelmet(i);
+        profileHint();
+      };
+      $('helmetChoices').append(button);
+    }
+    driverName.addEventListener('input', profileHint);
     driverName.onkeydown = (event) => {
-      if (event.key === 'Enter') {
+      if (event.key === 'Enter' && !event.isComposing && !driverName.form) {
         event.preventDefault();
         driverName.blur();
+      }
+    };
+    $('editOnline').onclick = () => phonePage('pilot');
+    $('pilotForm').onsubmit = (event) => {
+      event.preventDefault();
+      if (!saveDriver(false)) return;
+      if (returnOnline) phonePage('online');
+      else {
+        showDriver('pilot');
+        put('pageTitle', 'Fahrerprofil');
+        if (storageOK) put('profileHint', 'Profil gespeichert. Du fährst als ' + racerName + '.');
       }
     };
     onlineBots.replaceChildren(...Array.from(bots.options, (o) => o.cloneNode(true)));
@@ -15037,12 +15169,12 @@ void main() {
     }
   }
 
-  function broadcast(list) {
+  function broadcast(list, teamHelmets) {
     if (!peer) return;
     const s = list ? S : encode();
     peers.forEach((c, i) => {
       if (c?.open && (list || S.pause || S.t <= 0 || (c.dataChannel?.bufferedAmount || 0) < 8000))
-        c.send({ s, i, list, board: list ? roomBoard : undefined });
+        c.send({ s, i, list, teamHelmets, board: list ? roomBoard : undefined });
     });
     sent = now();
   }
@@ -15056,7 +15188,7 @@ void main() {
       String(ms % 1000).padStart(3, '0')
     );
   }
-  function lobby(list) {
+  function lobby(list, teamHelmets) {
     if (peer && !me && !list) {
       if (live && S.done) scoreRoom();
       else if (!live) raceGrid();
@@ -15082,6 +15214,8 @@ void main() {
     const solo = !peer,
       trial = solo && S.c.length === 1;
     showGrid(online);
+    // Helme nur im Raum übertragen, ohne zusätzliche Daten in den Rennbildern.
+    if (!list) teamHelmets = online.map((_, i) => (i ? slots[i]?.helmet || 0 : helmet));
     const winner = S.c[me];
     const rank = order();
     if (final) rank.sort((a, b) => S.p[b.i] - S.p[a.i]);
@@ -15115,6 +15249,11 @@ void main() {
           ' · ' +
           (i === me ? 'Du' : online[i] ? 'Online' : 'Bot') +
           (S.done ? ' · ' + (c.w ? c.w.toFixed(3) + ' s' : 'DNF') + (cup ? ' · ' + S.p[i] + ' P' : '') : '');
+      if (online[i] && validHelmet(teamHelmets?.[i])) {
+        const badge = $('quickPilot').querySelector('.helmet').cloneNode(true);
+        badge.style.setProperty('--helmet', helmets[teamHelmets[i]][1]);
+        row.prepend(badge);
+      }
       $('table').append(row);
     }
     say(
@@ -15130,7 +15269,7 @@ void main() {
         (!S.done ? ' · Start mit ' + extras[S.starter] : '') +
         (me ? ' · Host startet' : ''),
     );
-    if (!list) broadcast(online);
+    if (!list) broadcast(online, teamHelmets);
     if (!storageOK && lastPrize) $('reward').textContent += '\nSpeicher gesperrt · In der Garage sichern.';
     if (S.done && !peer && report) $('msg').textContent += ' · ' + report;
     if (!S.chaos && S.done && S.c[me].w)
@@ -15333,7 +15472,7 @@ void main() {
       usePaint();
       target = null;
       track();
-      lobby(v.list);
+      lobby(v.list, Array.isArray(v.teamHelmets) ? v.teamHelmets : null);
       return;
     }
     if (!live || q.id !== S.id) {
@@ -15471,6 +15610,7 @@ void main() {
         gas: 0,
         brake: 0,
         name: nickname(c.metadata.name),
+        helmet: validHelmet(c.metadata.helmet) ? c.metadata.helmet : 0,
         paint: paintId,
       });
       if (!S.paints) S.paints = eight((i) => (i ? 0 : career.paint));
@@ -15527,18 +15667,21 @@ void main() {
     else c.on('open', add);
   }
   async function connect(host) {
+    if (peer || live || $('home').hidden) return;
+    if (!host && !validCode.test(codeField.value.trim().toUpperCase()))
+      return say('Bitte sechs Zeichen eingeben.');
+    if (!saveDriver(true)) return;
+    driverName.blur();
     const rand = () => crypto.getRandomValues(new Uint32Array(1))[0];
     room = host
       ? Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rand() % 32]).join('')
       : $('code').value.trim().toUpperCase();
     $('code').blur();
-    if (!validCode.test(room)) return say('Bitte sechs Zeichen eingeben.');
     const id = ++gen,
       stop = (t) => {
         if (id === gen) exit(t);
       };
     select();
-    commitName();
     season.clear();
     cupNext = null;
     roomBoard = [];
@@ -15546,7 +15689,6 @@ void main() {
     $('home').hidden = true;
     $('room').hidden = false;
     $('go').hidden = $('invite').hidden = $('podium').hidden = true;
-    inviteHint(false);
     $('seriesBoard').hidden = $('roomSettings').hidden = true;
     $('reward').hidden = $('toGarage').hidden = true;
     $('table').replaceChildren();
@@ -15595,7 +15737,7 @@ void main() {
         } catch {}
         tickets[rid] = key;
         const c = (link = p.connect(rid, {
-          metadata: { key, paint: career.paint, name: nickname(driverName.value) },
+          metadata: { key, paint: career.paint, name: racerName, helmet },
           serialization: 'json',
           reliable: true,
         }));
@@ -15629,30 +15771,23 @@ void main() {
   const hosted =
     /^https?:$/.test(location.protocol) && !/^(localhost|127(?:\.\d+){3}|\[::1\])$/.test(location.hostname);
   function invitationURL() {
-    return location.origin + location.pathname + '#raum=' + room;
+    // Eine lokale Datei oder Vorschau wäre auf dem Handy eines Freundes unerreichbar.
+    return 'https://abannews.com/coast-rush#raum=' + room;
   }
   function showInvitation() {
     $('invite').hidden = !room;
     if (!room) return;
     put('roomCode', room);
     $('copy').setAttribute('aria-label', 'Raumcode ' + room + ' kopieren');
-    const note = hosted
-      ? 'Öffne den Link und tippe auf „Beitreten“.'
-      : 'Öffne die Handy-Version und gib unter Online diesen Code ein.';
     const text = [
       '🏁 Coast Rush 4 · ' + (S.m === 1 ? 'Pokal' : names[S.a]),
-      'Fährst du mit? Raumcode ' + room,
-      note,
-      ...(hosted ? [invitationURL()] : []),
+      'Fährst du mit? Öffne den Link auf deinem Handy und tritt bei.',
+      invitationURL(),
+      'Raumcode ' + room,
     ].join('\n');
     $('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     $('manualCopy').hidden = true;
-    put(
-      'shareStatus',
-      hosted
-        ? 'Nur mit Freunden teilen. Kehre nach dem Teilen ins Spiel zurück.'
-        : 'Teile die Einladungsdatei als Dokument. Bei Freunden mit der Handy-Version genügt der Code.',
-    );
+    put('shareStatus', 'Teile den Link nur mit Freunden. Kehre danach ins Spiel zurück.');
   }
   async function copyInvite(asLink) {
     const value = asLink ? invitationURL() : room,
@@ -15672,19 +15807,43 @@ void main() {
       put('shareStatus', 'Text ist markiert. Wähle „Kopieren“.');
     }
   }
-  function inviteHint(show) {
-    $('invited').hidden = !show;
-    $('entry').classList.toggle('active', show);
+  function dismissInvite() {
+    if (/^#raum=/i.test(location.hash)) {
+      try {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      } catch {}
+    }
+    $('invited').hidden = true;
+    $('hostOptions').hidden = codeField.hidden = false;
+    $('entry').classList.remove('active');
+    codeField.value = '';
+    put('invitedCode', '');
   }
+  $('otherRoom').onclick = () => {
+    dismissInvite();
+    say('');
+    phonePage('online');
+  };
   function acceptInvite(hash) {
     if (live || peer || $('home').hidden) return;
     const code = hash.match(/^#raum=([A-Z2-9]{6})$/i)?.[1];
-    if (!code) return;
+    if (!code) {
+      if (!$('invited').hidden) $('otherRoom').click();
+      if (/^#raum=/i.test(hash)) {
+        phonePage('online');
+        say('Der Link ist unvollständig. Gib den sechsstelligen Raumcode ein.');
+      }
+      return;
+    }
+    codeField.blur();
     codeField.value = code.toUpperCase();
-    if ($('menu').dataset.page) phonePage('online');
-    inviteHint(true);
+    put('invitedCode', codeField.value);
+    $('invited').hidden = false;
+    $('hostOptions').hidden = codeField.hidden = true;
+    $('entry').classList.add('active');
+    say('');
+    phonePage('online');
   }
-  codeField.addEventListener('input', () => inviteHint(false));
   codeField.addEventListener('paste', (event) => {
     const text = event.clipboardData?.getData('text')?.trim() || '';
     const code = text.match(/(?:#raum=|\bRaumcode\s+)([A-Z2-9]{6})(?=\s|$)/i)?.[1] || text;
@@ -15698,8 +15857,7 @@ void main() {
   });
   window.addEventListener('hashchange', () => acceptInvite(location.hash));
   $('copy').onclick = () => copyInvite(false);
-  if (!hosted) $('copyLink').hidden = true;
-  $('copyLink').onclick = () => copyInvite(hosted);
+  $('copyLink').onclick = () => copyInvite(true);
   // Die Dateiversion enthält eine leere HTML-Vorlage. Keine Sitzungsdaten,
   // Spielstände oder Wiederbeitrittsschlüssel aus dem laufenden Raum kopieren.
   const fileSource = $('fileSource');
@@ -15735,7 +15893,6 @@ void main() {
       put('shareStatus', 'Teile die HTML-Datei als Dokument. Der Code ist beim Öffnen eingetragen.');
     };
   }
-  if (!location.hash && includedRoom) acceptInvite('#raum=' + includedRoom);
   $('pause').onclick = () => {
     if (me || !live) return;
     if (crashTrial?.over) return exit();
@@ -17171,7 +17328,7 @@ void main() {
     return true;
   }
 
-  // Profil und Rennen bleiben auf diesem Gerät. Über das Netzwerk geht nur die Lacknummer.
+  // Karriere und Spielstand bleiben auf dem Gerät. Im Raum sind Name, Helm und Lack sichtbar.
   const profileKey = 'coast4-career-v1',
     raceKey = 'coast4-save-v1';
   const factoryColors = colors.slice();
@@ -17788,7 +17945,8 @@ void main() {
       ghosts: [],
       sportBests: [],
       sportGhosts: [],
-      nickname: nickname(driverName.value),
+      nickname: racerName,
+      helmet,
       times: raceTimes(),
     };
     for (let i = 0; i < names.length; i++) {
@@ -17865,8 +18023,8 @@ void main() {
     const { p, save, data } = pendingBackup;
     career = p;
     if (data.nickname !== undefined) {
-      driverName.value = nickname(data.nickname);
-      commitName();
+      const name = nickname(data.nickname);
+      storeDriver(validPilot(name) ? name : '', validHelmet(data.helmet) ? data.helmet : 0);
     }
     if (data.times !== undefined) writeLocal(boardKey, data.times);
     if (!$('recordsPanel').hidden) renderRecords();
@@ -17938,9 +18096,9 @@ void main() {
   }
   fennec.addEventListener('load', paintPreview);
   setupDriver();
-  acceptInvite(location.hash);
   configureDrivers();
   select();
   setupPhone();
+  acceptInvite(location.hash || (includedRoom ? '#raum=' + includedRoom : ''));
   frame();
 })();

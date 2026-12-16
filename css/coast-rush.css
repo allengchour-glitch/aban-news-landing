@@ -767,9 +767,6 @@ footer button {
   margin: 6px 0;
   line-height: 1.4;
 }
-#entry.active #code {
-  border: 2px solid #60ee9d;
-}
 #entry.active #join {
   color: #071632;
   background: #60ee9d;
@@ -1501,7 +1498,6 @@ main:has(#home.tuning) .links {
   background: #71ffbc;
   color: #031e23;
 }
-.identity,
 .filters,
 #onlinePick {
   display: grid;
@@ -1619,18 +1615,9 @@ main:has(#home.tuning) .links {
     padding: 9px 6px;
   }
 }
-.identity > * {
-  margin: 4px 0;
-  height: 46px;
-}
 @media (max-height: 430px) {
   #skyInfo {
     display: none;
-  }
-  .identity > * {
-    margin: 3px 0;
-    height: 39px;
-    padding-block: 6px;
   }
 }
 @media (max-height: 335px) {
@@ -2751,8 +2738,7 @@ input[type='text'],
   scroll-margin-block: 8px;
 }
 #menu.typing #phoneOnline > p,
-#menu.typing #onlineTrack,
-#menu.typing #host {
+#menu.typing:has(#code:focus) #hostOptions {
   display: none;
 }
 #menu[data-page='garage'] #garage .cash:after {
@@ -3199,4 +3185,231 @@ input[type='text'],
     margin: 5px 0;
     border: 0;
   }
+}
+
+/* Fahrerprofil und Einladung */
+.helmetArt {
+  position: absolute;
+  pointer-events: none;
+}
+.helmet {
+  color: var(--helmet, #45f5e1);
+}
+#quickPilot .helmet {
+  width: 31px;
+  height: 29px;
+}
+#table .helmet {
+  display: inline-block;
+  width: 26px;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+#pilotForm {
+  display: block;
+}
+#pilotEditor {
+  border: 1px solid #779bcb57;
+  border-radius: 16px;
+  padding: 12px 13px 8px;
+  background: radial-gradient(ellipse at 5% 0, #28547a85, transparent 67%),
+    repeating-linear-gradient(-45deg, #ffffff03 0 2px, transparent 2px 8px), #142845;
+}
+.pilotCard {
+  display: grid;
+  grid-template-columns: clamp(62px, 18%, 96px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.pilotCard .helmet {
+  width: 100%;
+  transform: rotate(-6deg);
+  filter: drop-shadow(1px 5px 6px #020e26a8);
+}
+.pilotCard label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 850;
+  color: #cff8ff;
+}
+#pilotEditor #driverName {
+  background: #081730;
+  margin: 5px 0 0;
+  padding: 8px 10px;
+}
+#pilotEditor #driverName[aria-invalid='true'] {
+  outline: 2px solid #ff9d79;
+}
+#helmetChoices,
+#pilotStats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#helmetChoices {
+  margin-top: 6px;
+}
+#helmetChoices button {
+  flex: 1;
+  padding: 0;
+  background: transparent;
+  margin: 0;
+}
+#helmetChoices button::before {
+  content: '';
+  color: #081932;
+  font-size: 16px;
+  font-weight: 1000;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: var(--shade);
+  box-shadow: inset 0 -3px 2px #08152d30;
+}
+#helmetChoices button[aria-pressed='true']::before {
+  content: '✓';
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+#menu #profileHint,
+#menu #hostOptions p,
+#menu #phoneOnline .note {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #ccdcf3;
+  margin: 4px 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+#menu #profileHint {
+  color: #adedf7;
+}
+#menu #pilotEditor:has([aria-invalid='true']) #profileHint {
+  color: #ffcfaf;
+}
+#pilotStats {
+  margin: 12px 0;
+}
+#pilotStats span {
+  flex: 1;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #c2d6ed;
+}
+#pilotStats span + span {
+  border-left: 1px solid #83b4cf4a;
+}
+#pilotStats b {
+  display: block;
+  font-size: 20px;
+  color: white;
+  font-style: italic;
+}
+#pilotStats span:first-child b {
+  color: var(--mint);
+}
+#saveProfile,
+#entry.active #join {
+  font-weight: 900;
+  font-size: 16px;
+  margin: 9px 0 0;
+  color: #06172a;
+  background: linear-gradient(110deg, #70fcdc 0%, #3ce1ee 100%);
+}
+#entry.active #join {
+  margin: 0;
+  background: linear-gradient(110deg, #85f3b0, #44efcc);
+}
+#editOnline {
+  color: #def6ff;
+  background: #233c60;
+}
+#menu #invited {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 9px;
+  padding: 0 6px 0 12px;
+  background: #143145;
+  border-radius: 10px;
+}
+#invited strong {
+  font-size: 13px;
+}
+#invitedCode {
+  font: 900 18px ui-monospace, monospace;
+  color: #9affc2;
+  letter-spacing: .06em;
+}
+#invited #otherRoom {
+  color: #c4ddeb;
+  background: transparent;
+  width: auto;
+  margin: 0;
+  font-size: 12px;
+  padding: 0 6px;
+}
+#menu:has(#invited:not([hidden]))[data-page='online'] :is(#chaosSwitch, #raceClass) {
+  display: none;
+}
+#hostOptions {
+  margin-top: 8px;
+}
+#invite .sharing {
+  grid-template-columns: 1.7fr 1fr;
+}
+#invite #whatsapp {
+  line-height: 1.1;
+  text-align: center;
+  padding: 7px;
+}
+#whatsapp svg {
+  flex: none;
+}
+#menu.typing :is(.pheading, #pilotStats, #pilotForm ~ button, #hostOptions p) {
+  display: none;
+}
+#menu.typing #hostOptions #onlineTrack {
+  display: none;
+}
+@media (orientation: portrait) and (max-height: 710px) {
+  #menu[data-page='pilot']:not(.typing):not(:has(#home[hidden])),
+  #menu[data-page='online']:not(.typing):not(:has(#home[hidden])) {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 74%) calc(var(--dock) + var(--bot));
+  }
+}
+@media (orientation: landscape) and (max-height: 470px) {
+  #menu[data-page='online'] .pheading {
+    display: none;
+  }
+  #menu #invited {
+    margin-bottom: 6px;
+  }
+  #menu #phoneOnline .note {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  #pilotEditor {
+    padding: 6px 12px;
+  }
+  #helmetChoices {
+    margin-top: 1px;
+  }
+}
+
+@media (max-height: 420px) {
+  #menu.typing #helmetChoices {
+    display: none;
+  }
+}
+#menu #msg:empty {
+  display: none;
 }
