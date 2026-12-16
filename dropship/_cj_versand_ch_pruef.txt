@@ -21286,3 +21286,5 @@ leinen-t-shirt-624600	2607221046051625200	16	7.22	ok	landeseite
 kariertes-langarmhemd-im-loose-fit-621400	2607201101311623400	16	6.80	ok	landeseite
 herren-ubergangsjacke-mit-reissverschluss-622500	2608051430191623300	16	9.63	ok	landeseite
 herren-kapuzen-cardigan-fleece-gefuttert-618300	2607230323211619100	16	14.09	ok	landeseite
+parfum-mit-grunem-duft-im-eulen-design-624000	2608060851171624600	3	12.74	ok	landeseite
+herren-leder-slipper-617100	2608060832151618700	16	15.70	ok	landeseite

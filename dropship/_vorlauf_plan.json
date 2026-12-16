@@ -399,20 +399,29 @@
   "karussell-20261218T2015": {
    "basis_utc": "2026-12-18T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "projektions-nachtlicht-usb-sternenhimmellampe"
+   ],
    "letzter_versuch": "2026-12-16T18:39:43Z",
-   "mc_ids": [],
+   "mc_ids": [
+    471645129
+   ],
    "reserviert_um": "2026-12-16T18:39:43Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-18T20:15:00Z",
    "versuche": 1
   },
   "karussell-20261219T2015": {
    "basis_utc": "2026-12-19T20:15:00Z",
    "format": "karussell",
+   "letzter_versuch": "2026-12-16T18:40:17Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-16T18:40:17Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-19T20:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "karussell-20261220T2015": {
    "basis_utc": "2026-12-20T20:15:00Z",
@@ -2948,6 +2957,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T18:39:43Z",
+ "stand": "2026-12-16T18:40:17Z",
  "version": 1
 }
