@@ -21366,3 +21366,7 @@ titan-stahl-ohrringe-geometrische-muster-617400	2608050630091618200	16	4.44	ok	l
 armelloses-midikleid-mit-hemdkragen-637900	2608070215291638700	16	9.63	ok	landeseite
 elegantes-feen-kleid-aus-baumwolle-611500	2608061312391612200	16	10.09	ok	landeseite
 yoga-body-613200	2608070223131613900	16	9.29	ok	landeseite
+blaues-streifenkleid-625400	2608060745011626200	16	9.29	ok	landeseite
+enger-figurbetoner-kleid-636900	2608060552181637500	16	10.85	ok	landeseite
+samtkleid-mit-langen-armeln-und-schlitz-614000	2608060533531614700	16	11.31	ok	landeseite
+elegante-v-neck-bluse-mit-spitze-und-lochstick-617500	2608060951191618100	16	7.43	ok	landeseite

@@ -3208,3 +3208,6 @@ gid://shopify/Product/15453922001281	ok	Herzförmiges Magnetarmband Edelstahl
 gid://shopify/Product/15455730631041	ok	DIY Acryl-Magnete für Kühlschrank
 gid://shopify/Product/15458466726273	ok	Magnet-Lidstriche
 gid://shopify/Product/15460665459073	ok	Handlicher Spray-Ventilator
+gid://shopify/Product/16807783170439	ok	K900 MAX Drohne mit Bildschirm-Fernbedienung und Hinderniserkennung · 3 Akkus
+gid://shopify/Product/16807783104903	ok	Triple-Camera RC-Drohne YT150 mit Hinderniserkennung
+gid://shopify/Product/16807790576007	ok	Alkalien-Batterie-Ladegerät 4-Schlitz, 1,5 V

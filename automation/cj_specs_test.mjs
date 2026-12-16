@@ -5,7 +5,7 @@
 //   node automation/cj_specs_test.mjs          → Quelle ./cj_specs.mjs
 //   SPECS=/pfad/zur/kopie.mjs node automation/cj_specs_test.mjs
 const M = await import(process.env.SPECS ? 'file://' + process.env.SPECS : './cj_specs.mjs');
-const { specZeilen, uhrZeilen, lieferumfang, wasserTiefe, istUhr, normMass, datenblattPaare, produktdetails, extractSpecs, blockZeilen, upgradeErlaubt, zusammenfuehren, blockHtml, quarzBatterie } = M;
+const { specZeilen, uhrZeilen, lieferumfang, wasserTiefe, istUhr, normMass, datenblattPaare, produktdetails, extractSpecs, blockZeilen, upgradeErlaubt, zusammenfuehren, blockHtml, quarzBatterie, elektroZeilen } = M;
 let fehler = 0; const ok = (c, m) => { if (!c) { fehler++; console.log('  ✗', m); } else console.log('  ✓', m); };
 const J = r => r.map(x => (x ? x.join(': ') : String(x))).join(' · ');
 const hat = (rows, k) => rows.find(([a]) => a === k)?.[1];
@@ -150,4 +150,65 @@ ok(blockHtml([['A', 'x<y']]) === '<div class="ls-produktdetails"><!--ls-feed-det
 const wX = specZeilen({ ...A, description: '<p>Waterproof: No<br>Waterproof performance: 30M<br>Dial diameter: 40mm</p>' }, 'Uhr');
 ok(hat(wX, 'Wasserdicht') === 'nein' && !wX.some(([k]) => k === 'Wasserdichtigkeit'), 'Widerspruch in CJ («Waterproof: No» + «30M»): keine positive Wasseraussage in unserer Tabelle: ' + J(wX));
 
+
+// --- 16.12.2026 Elektronik-Datenblatt (Betreiber «spezifikationen zu wenig bei elektronik»). Echte CJ-Texte, gelesen 16.12. über product/query (Konto 2), gekürzt.
+console.log('Elektronik (echte CJ-Texte):');
+const GPS = { categoryName: 'Consumer Electronics > Camera & Photo > Camera Drones', productNameEn: 'Brushless GPS Remote Control Drone Aerial Photography 4K HD', materialNameEn: '["Plastic"]', productWeight: '210.00-250.00', productProEn: '["BATTERY"]',
+  variants: [{ variantKey: 'A', variantNameEn: 'Brushless GPS Remote Control Drone Aerial Photography 4K HD A' }],
+  description: '<p><b>Material information:</b><br/>&nbsp; &nbsp;Product color: technology gray<br/>Remote control time: 18-22 minutes<br/>Charging time: about 120 minutes<br/>Drone battery: 7.4V 1500mAh<br/>Remote control battery: 3.7V 350mAh<br/>Remote control distance (no interference, no obstruction): 1000 meters<br/>Remote control altitude (no interference, no obstruction): 120 meters (limited flight altitude)<br/><b>Packing list:</b><br/>&nbsp; &nbsp;Aerial drone*1<br/><b>Size Information:</b><br/>&nbsp; &nbsp;Product size: folded 12.8*10*5.5cm</p>' };
+const g = specZeilen(GPS, 'GPS-Drohne mit 4K HD Kamera und bürstenlosem Motor');
+ok(hat(g, 'Flugzeit') === '18–22 Min. (Herstellerangabe)', 'Drohne: «Remote control time: 18-22 minutes» → Flugzeit mit «Herstellerangabe»: ' + hat(g, 'Flugzeit'));
+ok(hat(g, 'Akku') === '7.4 V, 1500 mAh', '«Drone battery: 7.4V 1500mAh» → «7.4 V, 1500 mAh»: ' + hat(g, 'Akku'));
+ok(hat(g, 'Akku Fernbedienung') === '3.7 V, 350 mAh', 'Akku der Fernbedienung getrennt: ' + hat(g, 'Akku Fernbedienung'));
+ok(hat(g, 'Reichweite') === '1000 m (ohne Hindernisse, Herstellerangabe)', 'Schlüssel mit Klammer und Komma → Reichweite: ' + hat(g, 'Reichweite'));
+ok(hat(g, 'Ladezeit') === 'ca. 120 Min.', '«about 120 minutes» → «ca. 120 Min.»: ' + hat(g, 'Ladezeit'));
+ok(hat(g, 'Flughöhe') === '120 m (Herstellerangabe)', 'Flughöhe ≤ 120 m, Zusatz in Klammer weg: ' + hat(g, 'Flughöhe'));
+ok(hat(g, 'Masse (gefaltet)') === '12.8 × 10 × 5.5 cm', '«folded 12.8*10*5.5cm» → «Masse (gefaltet)»: ' + hat(g, 'Masse (gefaltet)'));
+ok(hat(g, 'Lieferumfang') === '1 × Drohne', 'Packliste «Aerial drone*1» (Wert in der Folgezeile): ' + hat(g, 'Lieferumfang'));
+ok(!g.some(([k]) => k === 'Farbe' || /color/i.test(k)), 'keine Farbzeile aus «Product color: technology gray»');
+const gHoch = specZeilen({ ...GPS, description: GPS.description.replace('120 meters (limited', '500 meters (limited') }, 'Drohne');
+ok(!gHoch.some(([k]) => k === 'Flughöhe'), 'Flughöhe über 120 m (in der Schweiz nicht erlaubt) → keine Zeile');
+const gNichtDrohne = elektroZeilen({ categoryName: 'Toys > RC Cars', productNameEn: 'RC Car', description: '<p>Remote control time: 18-22 minutes<br>Flight time: 10 minutes</p>' }, 'Ferngesteuertes Auto');
+ok(!gNichtDrohne.some(([k]) => k === 'Flugzeit'), '«Remote control time»/«Flight time» ohne Drohne → keine Flugzeit: ' + J(gNichtDrohne));
+const gOhneEinheit = elektroZeilen({ ...GPS, description: '<p>Remote control distance: 1000<br>Charging time: about 2<br>Drone battery: large</p>' }, 'Drohne');
+ok(gOhneEinheit.length === 0, 'ohne Einheit (1000 / about 2 / large) → keine Zeile: ' + J(gOhneEinheit));
+
+const M22 = { categoryName: 'Consumer Electronics > Camera & Photo > Camera Drones', productNameEn: 'M22 Remote Control With 45 Inch Screen Brushless UAV', materialNameEn: '["Plastic"]', productProEn: '["BATTERY"]',
+  variants: [{ variantKey: '4K Single Electric Version' }, { variantKey: '4K Dual power Version' }],
+  description: '<p>Product information:<br>Size: less than 30cm<br>Packing list:<br>Remote control * 1 storage bag * 1 screwdriver * 1 battery * 1 spare fan blade * 4 charging cable * 1 manual * 2</p>' };
+const m22 = specZeilen(M22, 'M22 Drohne');
+ok(!m22.some(([k]) => k === 'Lieferumfang'), 'M22: Packliste ohne die Drohne selbst → keine Lieferumfang-Zeile: ' + J(m22));
+ok(lieferumfang('<p>Packing list:<br>Drone * 1 remote control * 1 battery * 1 manual * 2</p>', { drohne: true }).join(': ') === 'Lieferumfang: 1 × Drohne, 1 × Fernbedienung, 1 × Akku, 2 × Anleitung', 'Packliste ohne Trennzeichen («Name * n Name * n») wird zerlegt');
+ok(lieferumfang('<p>Packing list:<br>Drone * 1 remote control * 1 battery * 1</p>', { drohne: true, akkuVariiert: true }) === null, 'Akku-Zahl je Variante verschieden → keine Lieferumfang-Zeile');
+ok(lieferumfang('<p>Packing list:<br>Remote control * 1 battery * 1</p>', {}) === null, '«battery» ausserhalb von Drohnen ist mehrdeutig → keine Zeile');
+
+const MP3 = { categoryName: 'Consumer Electronics / Smart Electronics / Smart Home Appliances', productNameEn: 'Portable media player', materialNameEn: '["","plastic"]', productWeight: '60.0', productProEn: '["BATTERY"]',
+  description: '<p>Features:<br>1. Support Bluetooth 4.2 function.<br>3. Support 32G memory card<br>7. Built-in 250 mAh polymer lithium battery, which can play continuously for about 6-8 hours.</p>' };
+const mp3 = specZeilen(MP3, 'MP3-Player mit Bluetooth');
+ok(hat(mp3, 'Bluetooth') === '4.2' && hat(mp3, 'Akku') === '250 mAh', 'Freitext: Bluetooth-Version und EINE Akku-Kapazität im Akku-Satz: ' + J(mp3));
+ok(!elektroZeilen({ description: '<p>Built-in 250 mAh battery. Remote battery 300 mAh.</p>' }).some(([k]) => k === 'Akku'), 'zwei verschiedene mAh-Werte im Freitext → keine Akkuzeile');
+
+const PROJ = { categoryName: 'Consumer Electronics / Home Audio & Video / Projectors', productNameEn: 'Mini Projector Support 1080P YG300', materialNameEn: '["Plastic"]', productWeight: '100.00',
+  description: '<p>Product information:<br>OSD main chip: MSTAR/V53RUU<br>Product certification: CE, FCC, ROSH<br>Projection system: LCD + LED<br>Original resolution: 320X240<br>Use environment: dark room<br>Light source life: 30000 hours<br>LCD screen size: 2.0 inches</p>' };
+const pr = specZeilen(PROJ, 'Mini-Projektor YG300');
+ok(hat(pr, 'Native Auflösung') === '320 × 240', 'Beamer: «Original resolution: 320X240» → «Native Auflösung: 320 × 240» (nicht die beworbenen 1080P): ' + hat(pr, 'Native Auflösung'));
+ok(hat(pr, 'Projektionstechnik') === 'LCD + LED' && hat(pr, 'Lampen-Lebensdauer') === '30000 h' && hat(pr, 'LCD-Panel') === '2.0 Zoll', 'Projektionstechnik, Lampen-Lebensdauer, LCD-Panel: ' + J(pr));
+ok(!pr.some(([k]) => /chip|Zertifi|Umgebung/i.test(k)), 'unbekannte Schlüssel (Chip, Zertifikat, Umgebung) → keine Zeile');
+
+const CAM = { categoryName: 'Consumer Electronics > Camera & Photo > Action Cameras', productNameEn: '4K HD Waterproof Action Camera', materialNameEn: '["Plastic","Others"]', productWeight: '400.00',
+  description: '<p>Product information:<br/>Package Contents: Camera, accessories, packaging<br/>Product Dimensions: 59*41*28mm<br/></p> \n<b>Packing list: </b> \n<br/>Camera*1 \n<br/> \n \n<b>Product Image:</b></p>' };
+const cam = specZeilen(CAM, 'Action-Kamera');
+ok(hat(cam, 'Masse') === '59 × 41 × 28 mm' && hat(cam, 'Lieferumfang') === '1 × Kamera', '«Product Dimensions» → Masse; ungezählte Inhaltszeile übersprungen, Packliste nach Leerzeilen gelesen: ' + J(cam));
+const EL2 = elektroZeilen({ description: '<p>Waterproof level: IPX7<br>Charging interface: Type-C<br>Bluetooth version: V5.3<br>Battery capacity: 10000mAh<br>Output: 5V/2A<br>Power: 10W<br>Wifi: 2.4G/5G<br>Resolution: 1920*1080<br>Charging port: magic plug</p>' }, 'Gadget');
+ok(hat(EL2, 'Schutzklasse') === 'IPX7' && hat(EL2, 'Anschluss') === 'USB-C' && hat(EL2, 'Bluetooth') === '5.3' && hat(EL2, 'Akku') === '10000 mAh', 'Schutzklasse, Anschluss, Bluetooth, Akku: ' + J(EL2));
+ok(hat(EL2, 'Ausgang') === '5 V/2 A' && hat(EL2, 'Leistung') === '10 W' && hat(EL2, 'WLAN') === '2,4 + 5 GHz' && hat(EL2, 'Auflösung') === '1920 × 1080', 'Ausgang, Leistung, WLAN, Auflösung: ' + J(EL2));
+ok(elektroZeilen({ description: '<p>Charging port: magic plug<br>Resolution: very high<br>Bluetooth: yes<br>Capacity: 500ml<br>Waterproof level: life waterproof</p>' }).length === 0, 'unbekannte Werte (magic plug, very high, yes, 500ml, life waterproof) → keine Zeile');
+ok(elektroZeilen({ description: '<p>Battery capacity: 1500<br>Charging time: 2 hours fast charge<br>Capacity: 3.7V</p>' }).length === 0, 'Zahl ohne Einheit, Zusatzwort («fast charge»), Kapazität ohne mAh/Wh → keine Zeile');
+const dup = specZeilen({ productNameEn: 'Kids phone watch', description: '<p>Battery capacity: 400mAh<br>Built-in 400 mAh lithium battery.</p>' }, 'Kinder-Telefonuhr');
+ok(dup.filter(([k]) => /^Akku/.test(k)).length === 1, 'Akku-Kapazität aus extractSpecs und Akku aus dem Datenblatt → nur EINE Akkuzeile: ' + J(dup));
+const SCHIRM = { categoryName: 'Phones > Holders', productNameEn: 'Phone Holder Umbrella Clip Outdoor Umbrella Phone Mount', description: '<p>Umbrella bone material: steel<br>Size: 28cm<br>Packing list:<br>Bracket * 1</p>' };
+ok(!specZeilen(SCHIRM, 'Regenschirm mit Handy-Halterung').some(([k]) => k === 'Lieferumfang'), 'Packliste «Bracket * 1» passt nicht zum Titelkopf «Regenschirm» → keine Lieferumfang-Zeile');
+ok(hat(specZeilen({ ...SCHIRM, description: '<p>Packing list:<br>Umbrella * 1</p>' }, 'Regenschirm mit Handy-Halterung'), 'Lieferumfang') === undefined, '(Umbrella unbekannt im Wörterbuch → ohnehin keine Zeile)');
+ok(lieferumfang('<p>Packing list:<br>Remote control * 1 storage bag * 1 manual * 1</p>', { drohne: true }) === null, 'Drohne: Packliste ohne Drohne → keine Zeile');
+ok(!elektroZeilen({ categoryName: 'Jewelry & Watches > Mens Watches > Quartz Watches', description: '<p>Waterproof level: IP68</p>' }).some(([k]) => k === 'Schutzklasse'), 'bei Uhren keine Schutzklasse-Zeile (Uhren-Wasserregel gilt)');
 console.log(fehler ? `\n${fehler} FEHLER` : '\nalle Faelle bestanden'); process.exit(fehler ? 1 : 0);

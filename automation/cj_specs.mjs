@@ -333,6 +333,17 @@ export function uhrZeilen(desc, titel, mats=[]){
 // Anschluss hatten gar keinen Schlüssel. Regeln wie überall: NUR belegte Werte aus der CJ-Beschreibung, je Feld eine Pflicht-Einheit und eine
 // Plausibilitätsspanne, unbekannte Wörter → Zeile weg (fail-closed). Reichweite/Flugzeit/Flughöhe tragen «Herstellerangabe» (kein Werbeversprechen).
 // ============================================================================================================
+// 16.12.2026: CJ-Packlisten nennen manchmal nur das Zubehör («Bracket * 1» beim «Regenschirm mit Handy-Halterung», dessen Farbvarianten
+// «umbrella+clip holder» heissen). Mindestens EIN Gegenstand der Liste muss im Kopf des Titels stehen (vor «mit/für/und/–/,/(»), sonst keine Zeile.
+// Ohne Titel (Aufruf ohne Kontext) bleibt die Zeile. Teilwort ab 4 Buchstaben zählt («Fitnessarmband» ↔ «Fitness-Smart-Armband»).
+export function packPasst(wert, titel){
+  const t=String(titel||'').toLowerCase(); if(!t.trim()) return true;
+  const kopf=t.split(/\s+(?:mit|für|und|inkl\.?|aus|in)\s+|\s+[–-]\s+|[,(·|:]/)[0];
+  return String(wert).split(/\s*,\s*/).some(x=>{ const w=x.replace(/^\d+ × /,'').toLowerCase();
+    if(kopf.includes(w)) return true;
+    for(let i=1;i<=w.length-4;i++) if(kopf.includes(w.slice(i))) return true;
+    return false; });
+}
 export function istDrohne(d, titel=''){
   return /drone|quadcopter|\buav\b|rc helicopter|aircraft/i.test(String(d?.categoryName||'')+' '+String(d?.productNameEn||'')) || /drohne|quadrocopter|quadcopter/i.test(String(titel||''));
 }
@@ -432,7 +443,7 @@ function auflWert(v){
 function teileDict(v, dict){
   const teile=String(v).toLowerCase().replace(/&nbsp;/g,' ').split(/\s*(?:,|;|\/|\+|&|\band\b|\bor\b)\s*/).map(x=>x.trim().replace(/\s*(?:interface|port|charging port)$/,'').trim()).filter(Boolean);
   if(!teile.length) return null;
-  const de=teile.map(t=>dict[t]); if(de.some(x=>!x)) return null;
+  const de=teile.map(t=>dict[t]); if(de.some(x=>x==null)) return null;
   return [...new Set(de)].join(', ');
 }
 export function elektroZeilen(d, titel=''){
@@ -555,11 +566,14 @@ export function specZeilen(d, titel, shopVarianten){
   if(liste(d?.productProEn).includes('BATTERY') && !stromWiderspruch && !rows.some(([k])=>k==='Stromversorgung')) rows.push(['Stromversorgung','Batterie/Akku']);
   // 16.12.2026: Elektronik-Datenblatt (alle Produkte; jede Zeile braucht ihre Einheit) — vor Packliste, siehe elektroZeilen.
   const el=elektroZeilen(d, titel);
-  for(const r of el) if(!rows.some(([k])=>k===r[0] || (k==='Masse' && /^Masse \(/.test(r[0])))) rows.push(r);
+  // Gleiche Sache unter zwei Etiketten («Akku-Kapazität: 400mAh» aus extractSpecs + «Akku: 400 mAh» aus dem Datenblatt) → nur die erste Zeile.
+  const GRUPPE={ 'Akku':'akku', 'Akku-Kapazität':'akku', 'Masse':'masse', 'Masse (gefaltet)':'masse', 'Masse (aufgeklappt)':'masse', 'Leistung':'watt', 'Spannung':'volt', 'Eingang':'ein' };
+  const gleich=(a,b)=>a===b || (GRUPPE[a] && GRUPPE[a]===GRUPPE[b] && !(GRUPPE[a]==='masse' && a!=='Masse' && b!=='Masse'));
+  for(const r of el) if(!rows.some(([k])=>gleich(k,r[0]))) rows.push(r);
   // 05.12.2026: Packliste (alle Produkte) und Uhren-Datenblatt (nur Uhren) — fail-closed, siehe oben.
   const akkuVariiert=(d?.variants||[]).some(v=>/\b(?:dual|double|two|three|2|3)[- ]?(?:electric|power|batter|akku)|(?:dual|double|three|triple|multi)[- ](?:electric|power|batter)|\b\d\s*batter/i.test(String(v?.variantKey||'')+' '+String(v?.variantNameEn||'')));
   const pack=lieferumfang(d?.description, { drohne: istDrohne(d, titel), akkuVariiert });
-  if(pack && !rows.some(([k])=>k===pack[0])) rows.push(pack);
+  if(pack && !rows.some(([k])=>k===pack[0]) && packPasst(pack[1], titel)) rows.push(pack);
   if(el.length && !istUhr(d)){
     const rang=k=>{ const i=EL_REIHE.indexOf(k); return i<0 ? EL_REIHE.indexOf('Stromversorgung')-0.5 : i; };
     return rows.map((r,i)=>[r,i]).sort((a,b)=>rang(a[0][0])-rang(b[0][0])||a[1]-b[1]).map(x=>x[0]);

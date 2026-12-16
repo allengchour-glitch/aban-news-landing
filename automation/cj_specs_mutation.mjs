@@ -43,7 +43,27 @@ const MUTATIONEN = [
   ['Zusammenführen: verdrängte Zeilen bleiben doppelt', "return [...neu, ...alt.filter(([k,v])=>!neuKeys.has(k)&&!ersetzt(k,v))];", "return [...neu, ...alt.filter(([k])=>!neuKeys.has(k))];"],
   ['Zusammenführen: «Wasserdicht: nein» wird mitverdrängt', "(k==='Wasserdicht'&&String(v).toLowerCase().replace(/\\s+/g,'')==='ja'&&neuKeys.has('Wasserdichtigkeit'))", "(k==='Wasserdicht'&&neuKeys.has('Wasserdichtigkeit'))"],
   ['blockHtml: «<» wird nicht maskiert', "String(v).replace(/</g,'&lt;')", "String(v)"],
-  ['Packliste: Folgezeile wird nicht gelesen', "if(!v && i+1<z.length && z[i+1] && !KEY.test(z[i+1])){ v=z[i+1]; i++; }", ""],
+  ['Packliste: Folgezeile wird nicht gelesen', "if(!v){ let j=i+1; while(j<z.length && j<=i+3 && !z[j]) j++; if(j<z.length && z[j] && !KEY.test(z[j])){ v=z[j]; i=j; } }", ""],
+  // 16.12.2026 Elektronik-Datenblatt
+  ['Elektronik: Leerzeilen vor der Packliste nicht übersprungen', "while(j<z.length && j<=i+3 && !z[j]) j++; if(j<z.length && z[j] && !KEY.test(z[j]))", "if(j<z.length && z[j] && !KEY.test(z[j]))"],
+  ['Elektronik: Flugzeit auch ohne Drohne', "if(art==='zeit-drohne'&&!drohne) continue;\n      if(label==='Flugzeit'&&!drohne) continue;", ""],
+  ['Elektronik: Flugzeit ohne «Herstellerangabe»', "label==='Flugzeit' ? `${t} (Herstellerangabe)` : t", "t"],
+  ['Elektronik: Reichweite ohne «Herstellerangabe»', "add(label, `${s} (${/interfer|obstruct|obstacle|open|unobstructed|barrier/i.test(klammer)?'ohne Hindernisse, ':''}Herstellerangabe)`);", "add(label, s);"],
+  ['Elektronik: Flughöhe über 120 m erlaubt', "h.some(x=>x<=0||x>120)", "h.some(x=>x<=0)"],
+  ['Elektronik: Akku ohne Einheit', "if(!/\\b(?:mAh|Wh|V)\\b/.test(s)||", "if("],
+  ['Elektronik: Zeitwert ohne Einheit', "if(!/\\b(?:h|Min\\.|Tage|s)(?=\\s|$|[,;)])/.test(s)||!elOk(s)) return null;", "if(!elOk(s)) return null;"],
+  ['Elektronik: Wortprüfung fehlt', "return w.every(x=>EL_WORT_OK.test(x.replace(/\\.$/,'')));", "return true;"],
+  ['Elektronik: Anschluss-Wörterbuch lässt Unbekanntes durch', "const de=teile.map(t=>dict[t]); if(de.some(x=>x==null)) return null;", "const de=teile.map(t=>dict[t]||t);"],
+  ['Elektronik: Auflösung rät', "else return null;\n  }\n  return out.length", "else out.push(t);\n  }\n  return out.length"],
+  ['Elektronik: Freitext-Akku bei zwei mAh-Werten', "if(alle.length===1&&satz.length>=1", "if(satz.length>=1"],
+  ['Elektronik: Packliste ohne Drohne bei Drohnen', "if(drohne && !out.some(x=>/× Drohne$/.test(x))) return null;", ""],
+  ['Elektronik: Akku-Zahl je Variante ignoriert', "if(drohne && ctx.akkuVariiert && out.some(x=>/× (?:Akku|Lithium-Akku)$/.test(x))) return null;", ""],
+  ['Elektronik: «battery» auch ohne Drohne', "de=PACK_DE[key] || (drohne ? PACK_DROHNE[key] : null)", "de=PACK_DE[key] || PACK_DROHNE[key]"],
+  ['Elektronik: Schutzklasse auch bei Uhren', "if(uhr) continue;\n      const m=v.trim().match(/^(?:waterproof", "const m=v.trim().match(/^(?:waterproof"],
+  ['Elektronik: Kapazität ohne mAh (Becher 500 ml)', "if(art==='kap'&&!mah.length&&!/\\bWh\\b/.test(s)) continue;", ""],
+  ['Elektronik: doppelte Akkuzeile (Akku + Akku-Kapazität)', "const gleich=(a,b)=>a===b || (GRUPPE[a]", "const gleich=(a,b)=>a===b || (false&&GRUPPE[a]"],
+  ['Lieferumfang: Titelabgleich fehlt', "&& packPasst(pack[1], titel)) rows.push(pack);", ") rows.push(pack);"],
+  ['Elektronik: Schlüssel mit Klammer/Komma nicht gelesen', "(?:[（(]([^)）]{1,70})[)）])?", ""],
 ];
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cj_specs_mut_'));
