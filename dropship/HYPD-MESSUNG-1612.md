@@ -57,3 +57,11 @@ Sicherung vorher: `dropship/_hypd_fix_vor_1612.jsonl` (Produkt-SEO + FR, Artikel
 **Nicht umgesetzt (bewusst):** Hebel 2 GA4-Pixel = Betreiber-Klick (Shopify → Einstellungen → Kundenereignisse: einen der Pixel 402751879/403079559 löschen). Hebel 4 Fortura-Preise = nur gemeldet (EK-Boden-Trockenlauf offen). Hebel 5 Startseite = Theme parallel in Arbeit (Theme-Knopf-Workflow), nicht angefasst.
 
 **Nachmessung:** 30.12.2026 GSC (28 T) für `/products/rizinusol-wickel-wiederverwendbar-bauch-nacken` und den Ratgeber — Basis: Produkt 51 Klicks/977 Impr./CTR 5,2 %; Abfrage «rizinusöl wickel» CTR 1,0 % Pos. 8,8; Ratgeber CTR 1,7 % Pos. 10.
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~22:00 UTC)
+- **HYPD-Stichproben stimmen:** GSC 16.11.–13.12. Produktseite 51 Klicks / 977 Impr. (Pos 8,0), «rizinusöl wickel» 381 Impr. Pos 8,8 CTR 1,0 %, Ratgeber 482 Impr. Pos 10,0 CTR 1,7 %. Google Ads 7198263241: Uhren-Pause (13.12.) und Ausschlussliste (16.12. 18:23) applied mit Betreiber-Zustimmung; kein neuer Draft offen, keine Budget-Erhöhung.
+- **Ratgeber ok:** 2 neue FAQ sichtbar + FAQPage-JSON gültig, kein Heilversprechen («ein Ritual, kein Heilmittel»); Rabattsatz deckt sich mit den aktiven Automatik-Rabatten (ab 2 Stück 5 %, ab 3 Stück 10 %, Produkt trägt `mengenrabatt-a`).
+- **Behoben:** SEO-Texte des Rizinus-Wickels waren zu lang (Meta DE 166, FR 185 Zeichen) und der Titel las sich als «Set ab CHF 16.90» (Set kostet 22.90). Neu (Sicherung `dropship/_hypd_pruefung_vor_1612.jsonl`, zurückgelesen):
+  - DE Titel «Rizinusöl-Wickel kaufen · Bauch & Nacken ab CHF 16.90» (53), Meta 157 Zeichen («Bauch oder Nacken ab CHF 16.90, Set CHF 22.90 …»).
+  - FR Titel «Enveloppement huile de ricin · ventre & cou dès CHF 16.90» (57), Meta 156 Zeichen.
+- **Regel:** `automation/seo_preis_wache.py` prüft jetzt auch die Länge (Titel ≤ 65, Meta ≤ 160); Selbsttest + Lauf: 0 Befunde.

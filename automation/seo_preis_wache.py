@@ -3,7 +3,7 @@
 
 ANLASS: HYPD-Messung 16.12. — der Rizinusöl-Wickel (Pos. 8, CTR 1 % auf «rizinusöl wickel») bekam einen SEO-Titel
 mit Preis («… Set ab CHF 16.90»). Ein Preis im Suchergebnis veraltet still, sobald jemand den Variantenpreis ändert
-(Repricer, Aktion). Diese Wache prüft jedes Produkt in `dropship/_seo_preis_produkte.txt`: jeder «CHF xx.xx» in
+(Repricer, Aktion). Diese Wache prüft (dazu Länge: Titel ≤65, Meta ≤160) jedes Produkt in `dropship/_seo_preis_produkte.txt`: jeder «CHF xx.xx» in
 seo.title / seo.description (DE) und meta_title / meta_description (FR) muss einem aktuellen Variantenpreis
 entsprechen; «ab CHF x» muss der kleinste Preis sein.
 
@@ -24,6 +24,10 @@ def befunde(texte, preise):
         return ["keine Variantenpreise"]
     mini = min(preise)
     for name, t in texte.items():
+        # Länge (Prüfer 16.12.: Bauer-Meta hatte 166/185 Zeichen, Google schneidet ab)
+        grenze = 65 if name.endswith("title") else 160
+        if t and len(t) > grenze:
+            out.append(f"{name}: {len(t)} Zeichen > {grenze}")
         for m in PREIS.finditer(t or ""):
             wert = float(m.group(2))
             # Versand-/Schwellenwerte sind keine Produktpreise
@@ -45,6 +49,8 @@ def selbsttest():
     assert befunde({"d": "Set CHF 21.90."}, p)
     assert befunde({"fr": "set dès CHF 16.90"}, p) == []
     assert befunde({"fr": "Livraison en Suisse dès CHF 4.90."}, p) == []
+    assert befunde({"seo.description": "x" * 161}, p)
+    assert befunde({"seo.title": "x" * 66}, p)
     print("SEO-PREIS-TEST: ok")
 
 
