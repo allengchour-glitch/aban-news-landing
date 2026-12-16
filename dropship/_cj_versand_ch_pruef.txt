@@ -21096,3 +21096,5 @@ doppelstein-ring-vergoldet-600400	2608041037241601000	16	4.40	ok	landeseite
 verstellbarer-ring-mit-schimmerndem-zirkonia-615100	2608040920531615800	16	4.47	ok	landeseite
 bohemian-stil-wellenring-618000	2608040915101619000	16	4.36	ok	landeseite
 tailliertes-maxikleid-mit-print-615900	2608050102341616500	16	9.29	ok	landeseite
+midi-strickkleid-mit-stehkragen-und-langen-arm-602100	2608041321191603000	16	11.64	ok	landeseite
+off-shoulder-gestreiftes-kurzarmkleid-615800	2608041245531616500	16	11.64	ok	landeseite

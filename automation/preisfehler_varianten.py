@@ -460,10 +460,12 @@ def schreibe_bericht_md(plan, pfad=None, kandidaten=None, scharf=False):
     z = [f"# Preisfehler-Varianten — Gesamtbestand ({jetzt})", "",
          f"Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, {'SCHARF' if scharf else 'Trockenlauf'}). Regel: Preis > {SCHWELLE:g}× EK UND > "
          f"{KLAR_FAKTOR:g}× Sollpreis (Formel cj_preis.mjs, nie unter EK + {MIN_GEWINN:g}); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.", "",
-         f"**{len(kandidaten or [])} Kandidaten · {len(plan)} live gelesen · {len({p['handle'] for p, _ in senk})} Produkte / {len(senk)} Varianten zu senken.**", "",
+         f"**{len(kandidaten or [])} Kandidaten · {len(plan)} live gelesen · {len({p['handle'] for p, _ in senk})} Produkte / {len(senk)} Varianten zu senken"
+         f" — davon ≥ 5× EK: {len({p['handle'] for p, e in senk if (e['verhaeltnis'] or 0) >= 5})} Produkte / {sum(1 for _, e in senk if (e['verhaeltnis'] or 0) >= 5)} Varianten"
+         f" · heute schon gesenkt: {heute_geschrieben()} Produkte (Tagesdeckel {TAGESDECKEL}).**", "",
          "## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)", "",
          "- **Sperrgut** (Hantel/Dumbbell/Kettlebell/Fotorahmen im Titel oder > 10 kg): Frachtformel nicht belastbar — unverändert seit 06.12.",
-         "- **Teile/Zubehör nach Gewicht** (< 10 % Gewicht UND < 20 % EK der Hauptvariante): Kettensäge-Kette, Kühlschrank-Box-Einsätze.",
+         "- **Teile/Zubehör nach Gewicht** (< 10 % Gewicht UND < 20 % EK der Hauptvariante): Kettensäge-Kette (seit 16.12. nicht mehr für Mengen-/Grössenwerte: Kühlschrank-Box 35–1000 ml wird gesenkt).",
          "- **Zubehör im Optionswert** (EK < 50 % der teuersten Variante UND Wort wie Ersatzfilter/Schlauch/Kabel/Uhrenarmband/Folie/Schwimmmatte): "
          "Chivo-Smartwatch (USB-Kabel, Armband), Reinigungsdusche (Filter, Schlauch), Babybadewanne (Schwimmmatte), Schuhüberzugsspender (Folie), Wasserautomat/Trinkwasserfilter (Ersatzfilter).",
          "- **Einzelteile unter Set-/System-Titel** («3-teiliger Set», «Call-System»): Auto-Kissenbezug (Schaltknaufabdeckung als «Set ab 19.90»), Call-System-Lampe (Anruftaste).",

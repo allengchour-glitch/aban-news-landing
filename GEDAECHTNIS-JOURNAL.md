@@ -49,6 +49,16 @@
 
 
 
+## 2026-12-16 💸 Preisfehler ≥ 5× (Folgeaufgabe 20): Mengenvarianten sind keine Teile, Tagesdeckel über alle Läufe, schwerste Fälle zuerst
+
+- **Messung:** Export 13:51 UTC ≥ 5× EK und > 2× Sollpreis **57 Produkte / 253 Varianten** (≥ 10×: 10/44). Die Tageskette (`versprechen_kette.sh`, 14:01 UTC) senkte 40 Produkte / 311 Varianten — **alphabetisch**, also auch 3,5×-Fälle vor 8×-Fällen. Rücklesen 16:4x UTC: 311/311 auf dem geschriebenen Preis. Frischer Export 16:3x UTC mit neuen Regeln: **≥ 5× noch 30 Produkte / 108 Varianten** (≥ 10×: nur Abstandsklebeband 1–4 Stück à 154.90), gesamt 130/977.
+- **Heute NICHT mehr geschrieben:** der Tagesdeckel 40 war durch die Kette erreicht. Das Werkzeug zählt den Deckel jetzt selbst aus dem Ledger über ALLE Läufe des UTC-Tages (`TAGESDECKEL`, `heute_geschrieben()`); vorher hätte ein Handlauf weitere 40 geschrieben. Scharfer Aufruf 16:4x → «TAGESDECKEL erreicht — nichts geschrieben», Ledger 669 → 669.
+- **Regel-Fehler gefunden:** die Teile-Regel (Gewicht < 10 % UND EK < 20 % der Hauptvariante) nahm **Mengen-/Grössenvarianten** aus — Kühlschrank-Box 7 Dosen 35–1000 ml für 47.90 bei EK 5.11–6.29, Abstandsklebeband 1–4 Stück für 154.90. Jetzt: Optionswert mit Menge/Grösse (ml/g/cm/Stück/Pack/Set/er, XS–XXL; auch «Q1 Stück» — `\b` vor der Zahl verfehlte das) und ohne Zubehörwort → keine Teile-Regel, dafür **Leiter je Einheit**: grössere Menge mit EK < 80 % der kleineren oder neuer Preis unter einer kleineren fairen/gesenkten Variante → zurück, melden. Erster Entwurf verglich auch mit Grauzone-Nachbarn und nahm 52 berechtigte Senkungen zurück (Knieschoner, Epoxykleber) — die kleine Variante war zu teuer, nicht der EK der grossen falsch.
+- **Weitere Tore:** EK unplausibel (CJ < 5.00 = unter dem Fracht-Boden, sonst < 3.00) → melden statt senken (heute 0 Fälle); Preisleitern der 6 Produkte vom 06.12. im ALLE-Modus gesperrt; `MIN_FAKTOR=5` für reine ≥ 5×-Läufe; Sortierung nach × EK vor dem CAP. Selbsttest 592 → 630 (Kühlschrank-Box, Kettensäge-Kette bleibt Teil, Ersatzfilter-Menge bleibt Zubehör, Leiter a/b, Grauzone-Nachbar, Transferpapier, EK 0.85/CJ 4.20, Moissanit gesperrt, MIN_FAKTOR, Tagesdeckel-Zähler, je mit Mutationsprobe).
+- **Handsichtung 15 Fälle ≥ 5×:** EK plausibel in allen (5.11–34.73). Zurückgestellt (`HAND_AUSNAHME`): Etikettendrucker (Etikettenrollen = «Drucker ab 16.90»), Sofa-Bezug (Kissenbezug 45×45), Laufwasser-Rucksack (Flaschen/Beutel), Transferpapier (1 Blatt als ab-Preis), Brust-Trainingsgerät 36–90 kg (Fracht nicht belastbar).
+- **Lehre:** Ein Deckel, der nur im aufrufenden Skript steht, ist kein Tagesdeckel — er gehört ins Werkzeug und zählt das Ledger. Und «Teil» heisst «andere Ware», nicht «kleiner und billiger»: Gewicht/EK allein verwechselt Dosengrössen mit Ersatzteilen.
+- Bericht `dropship/PREISFEHLER-1312.md` (Abschnitt «Vorher/Nachher Folgeaufgabe 20»), Werkzeug `automation/preisfehler_varianten.py`.
+
 ## 2026-12-16 🧐 Prüfer Uhren-Wasser (#114): 102 von 546 Uhrentexten hatten zerbrochenes Deutsch — repariert, Regel «satz_kaputt»
 Stichprobe 10 + Vollscan aller 547 Sicherungen gegen live: Das Ausschneiden von «ist wasserdicht und …» liess Sätze ohne Verb zurück
 («Die Uhr somit der ideale Begleiter», «Sie daher perfekt», «Die Uhr ist bis 30 m verfügt über …», «Die Uhr ist täglich kann …»),

@@ -35,8 +35,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Farbkombinationen…»
 - `15481800262017` · Bluetooth-Maske mit integrierten Kopfhörern
   - «…Erhältlich in verschiedenen Farben…»
-- `15481817727361` · Handgemachte, abnehmbare Kunstnägel (Kurz)
-  - «…Erhältlich in verschiedenen Grössen…»
 - `15485579755905` · French Manicure zum Aufkleben · Press-on-Nägel
   - «…in verschiedenen Grössen…»
 - `15491408298369` · Gestreiftes Baumwoll-Bettwäsche-Set
@@ -133,8 +131,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in drei Grössen…»
 - `15509392982401` · Tutu Samt-Bettwäsche, 4-teilig
   - «…Erhältlich in verschiedenen Farbkombinationen…»
-- `15509401207169` · Kabelloser Mini Food Processor
-  - «…in zwei Grössen…»
 - `15509748187521` · Kirschenlöffel-Set für Backzutaten
   - «…Grössen: 15 ml,…»
 - `15509906424193` · Lustiges Hunde-Kopfkissen
@@ -205,9 +201,7 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in 6 Farben…»
 - `16800010731911` · Strickpullover für Haustier – Blau
   - «…Grössen: Rückenlänge und Brustumfang XS 20‑28 cm, S 25‑34 cm,…»
-- `16800030359943` · Nagelsequenzen 12 Farben · 12 Dosen
-  - «…Grössen: 1, 2 und 3 mm Auch für Gesicht, Körper und …»
-- `16800051233159` · Jade-Gesichtsmaske, 2 Grössen
-  - «…Verfügbare Grössen:…»
-- `16800243253639` · Häschen Kissen 40 cm
-  - «…Farben: Rosa, Weiss, Grau,…»
+- `16801126384007` · Boxhandschuhe · Taekwondo-Handschutz
+  - «…in fünf Grössen…»
+- `16801296318855` · Terrarium für Reptilien aus Acryl
+  - «…in zwei Grössen…»

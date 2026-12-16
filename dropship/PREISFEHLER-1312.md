@@ -1,4 +1,4 @@
-# Preisfehler-Varianten — Gesamtbestand (2026-12-16 16:39 UTC)
+# Preisfehler-Varianten — Gesamtbestand (2026-12-16 16:40 UTC)
 
 Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Preis > 3× EK UND > 2× Sollpreis (Formel cj_preis.mjs, nie unter EK + 8); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.
 
@@ -7,7 +7,7 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 ## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)
 
 - **Sperrgut** (Hantel/Dumbbell/Kettlebell/Fotorahmen im Titel oder > 10 kg): Frachtformel nicht belastbar — unverändert seit 06.12.
-- **Teile/Zubehör nach Gewicht** (< 10 % Gewicht UND < 20 % EK der Hauptvariante): Kettensäge-Kette, Kühlschrank-Box-Einsätze.
+- **Teile/Zubehör nach Gewicht** (< 10 % Gewicht UND < 20 % EK der Hauptvariante): Kettensäge-Kette (seit 16.12. nicht mehr für Mengen-/Grössenwerte: Kühlschrank-Box 35–1000 ml wird gesenkt).
 - **Zubehör im Optionswert** (EK < 50 % der teuersten Variante UND Wort wie Ersatzfilter/Schlauch/Kabel/Uhrenarmband/Folie/Schwimmmatte): Chivo-Smartwatch (USB-Kabel, Armband), Reinigungsdusche (Filter, Schlauch), Babybadewanne (Schwimmmatte), Schuhüberzugsspender (Folie), Wasserautomat/Trinkwasserfilter (Ersatzfilter).
 - **Einzelteile unter Set-/System-Titel** («3-teiliger Set», «Call-System»): Auto-Kissenbezug (Schaltknaufabdeckung als «Set ab 19.90»), Call-System-Lampe (Anruftaste).
 - **Editor/POD** (Tag printful…/sg-…/wunschdesign oder Titel «Selbst gestalten»): T-Shirt und Hoodie standen OHNE die alten POD-Tags in der Liste.
@@ -1009,3 +1009,12 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967127AZ | 85.90 | 36.90 | 28.58 | 3.01 |
 | verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967130DW | 85.90 | 36.90 | 28.58 | 3.01 |
 | verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967133GT | 85.90 | 36.90 | 28.58 | 3.01 |
+
+## Vorher/Nachher Folgeaufgabe 20 (16.12.2026, Handlauf nach der Tageskette)
+
+- **Vorher** (Export 13:51 UTC, vor dem Tageslauf): ≥ 5× EK und > 2× Sollpreis: **57 Produkte / 253 Varianten** (≥ 10×: 10 / 44); Gesamt > 3× EK und > 2× Soll: 200 / 1'442.
+- **Tageskette 14:01 UTC** (alter Code, alphabetisch): 40 Produkte / 311 Varianten gesenkt — zurückgelesen 16:4x UTC: 311/311 auf dem geschriebenen Preis.
+- **Nachher** (frischer Export 16:3x UTC, neue Regeln): ≥ 5× zu senken **30 Produkte / 108 Varianten** (≥ 10×: 1 / 4 — Abstandsklebeband 1–4 Stück à 154.90); Gesamt 130 / 977.
+- **Heute nichts mehr geschrieben**: Tagesdeckel 40 durch die Tageskette erreicht (`TAGESDECKEL` zählt jetzt das Ledger über alle Läufe). Der nächste Lauf nimmt die schwersten Fälle zuerst — die ≥ 5×-Fälle passen in einen Tag.
+- Regel-Änderung: Kühlschrank-Box (7 Dosen 35–1000 ml, 47.90 bei EK 5.11–6.29) und 18 weitere Mengen-/Grössenvarianten (Abstandsklebeband 1–4 Stück 154.90, Etikettenrollen, Fiberkabel 1 m) sind keine «Teile» mehr; 5 Produkte per Handsichtung zurückgestellt; Mengenleiter nimmt 8 Produkte zurück.
+- Handsichtung 15 Fälle ≥ 5×: EK durchwegs plausibel (5.11–34.73, keiner unter dem CJ-Fracht-Boden 5.00); senken ok: Abstandsklebeband, Windseil-Licht, Kühlschrank-Box, Fiberkabel, Kabelhalter, Stofftaschentuchhalter, Regenkette, Holz-Bausatz, Gewindebohrer, Katzenring; zurückgestellt: Etikettendrucker (Rollen), Sofa-Bezug (Kissenbezug), Laufwasser-Rucksack (Flaschen), Transferpapier (1 Blatt), Brust-Trainingsgerät (Fracht).
