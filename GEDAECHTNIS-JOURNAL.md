@@ -7,6 +7,14 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~22:00 UTC · 💱 Preis-Benchmark (HYPD-Hebel 4): fast nichts senkbar, Fortura-Boden 2027 ist das eigentliche Problem
+
+- Merchant «price competitiveness» (Konto 5797470070) hat 4 Seiten à 250 (DE 440 + FR 310+); offerId = `shopify_ZZ_<produkt>_<variante>`. Seite 4 sind FR-Zeilen, fast alle Dubletten der DE-Angebote. Gespeichert: `dropship/_preis_benchmark_merchant_1612.json` (468 Angebote).
+- 343 über 1,25 × Benchmark. Senkbar nach Regel (EK da, Boden ≤ Benchmark, ≥ 5 %, ACTIVE): nur 2 Angebote + 6 Geschwister-Varianten (Wertleiter, gleicher EK, sonst 20 CHF Unterschied für dieselbe Ware). Gesenkt 8, Rücklesen 8/8, Sicherung `_preis_benchmark_vor_1612.jsonl`, Rückweg `preis_benchmark.py --zurueck --scharf`.
+- 339 «nicht konkurrenzfähig»: Boden > Benchmark (bworld 8.90 Benchmark gegen Boden 31.90). Nur gemeldet, Kanal gehört dem GMC-Schaufenster.
+- Boden MUSS auch `preis_verlustschutz.boden` (15 % Code-Reserve) enthalten, sonst hebt der Verlustschutz am Folgetag wieder an. Fortura-EK enthält DPD 9.50 × 1.081; mit Pauschale 16.22 ab 01.04.2027 (+7.26) liegen 294 Fortura-Varianten HEUTE unter dem Boden, 44 schon ohne Zuschlag (strengerer Boden EK + 8). Nicht angehoben (Auftrag nur senken) — vor April entscheiden.
+- Wächter: `taegliche_pruefungen` PREIS-BENCHMARK (`--pruefen`, gesenkte Varianten ≥ Boden) + Selbsttest 14 Fälle.
+
 ## 2026-12-16 ~21:40 UTC · 📅 Metricool-Lücken: drei Fehlalarme, ein echter Engpass
 - **Fehlalarme:** (1) Planer-Wache verlangte `tiktokData.autoPublish` — Metricool setzt es nie, 21 TikToks ohne Feld wurden veröffentlicht → TikTok zählt mit dem Post-Flag. (2) Threads ohne Format seit Bild-Beiträge aus → nicht mehr erwartet. (3) `ERSETZE_ID` (PUT) gibt eine NEUE Metricool-Id → 13 Slots «fehlten», Prüfer- und Abgleich-Schutz sperrten; `ersatz_adoptieren()` übernimmt die neue Id bei eindeutigem Termin+Netz.
 - **Echter Engpass:** Video-Vorrat 0; `FORMAT_RANG` gab jedes Reel an TikTok in 6 Tagen statt an YouTube/IG/FB morgen → Slots in 48 h haben jetzt Vorrang. Karussell-Bauer brach bei einem Fehlbau ab (4× dasselbe Produkt, 0 Sets) → probiert weiter; 3 Sets gebaut und 20.–22.12. geplant.
@@ -24521,3 +24529,9 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 - 2026-12-16 · 🧭 **Kollektions-Landeseiten 1–12 (ChatGPT/Google): Familien-Looks nur mit Erwachsenen- UND Kindergrössen (5 Tags weg, Regel über Optionswerte), Einleitung «ab CHF/4.90/10–20 Werktage» DE+FR auf 3 Seiten mit Tages-Nachzug, Kochutensilien Top 12 = Sets.** `automation/kollektion_landing_1612.py`
 - 2026-12-16 · 🇨🇭 **«ß» in Auswahlwerten: 448 aktive Produkte (728 Werte) auf ss, Rest 0; `variantennamen_korrigieren.py` macht jetzt ß→ss in jedem Wert (Tageslauf fängt Neuware), CJ-Importer `ssCH()` in den Optionswerten. Titel/Texte waren schon 0.**
 - 2026-12-16 · 🧐 **Landeseiten 1 (8 Produktseiten): Drohne versprach 4K-Dual für alle, LED «aufladbar» widerlegt + Sets benannt, Strumpfhose Grössentabelle, Blush «sechs»→5, Rizinus «Baumwolle» weg; Klasse «ß» in Optionswerten 448 Produkte offen.** `automation/seiten1_produktpruefung_1612.py`
+
+## 📚 Index-Archiv: 3 Einzeilen vom 16.12.2026 (⌚ 🧾 🔎), aus CLAUDE.md verschoben 16.12.2026 ~22:00 UTC (Platz für die 💱-Zeile, Index > 70 KB; Verschiebe-Liste: + ⌚ 🧾 🔎 16.12.)
+
+- 2026-12-16 · ⌚ **Uhren ohne Warenkorb sind nicht zu teuer: 8 Uhren (≥3 S/14 T) geprüft, 0 Senkungen. Automatik 43.90 gegen Markt 63.87, Chronograph 35.90 gegen 39.77. Merchant hat für No-Name-Uhren keinen Benchmark; `shopping_top_products` liefert bei unklaren Begriffen eine allgemeine Liste. Werkzeug `uhren_preisvergleich.py` (Trockenlauf, noch kein Cron).** `dropship/UHREN-PREISVERGLEICH-1612.md`
+- 2026-12-16 · 🧾 **Kasse→Kauf 36 % (Handy 30 %), 9 echte Abbrüche/30 T, Klaviyo-Rückhol-Mail läuft; Warenkorb-Widerspruch «Versand wird beim Checkout berechnet» neben konkreter Versandzeile entfernt (DE+FR).** `dropship/KASSE-ABBRUCH-1612.md`
+- 2026-12-16 · 🔎 **Besuchte Produktseiten ohne Faktenblock: 18 der Top 40 (7 T), 132 von 300 (30 T); Rang 1 der Woche (Automatik-Uhr, 15 Sitzungen, 0 Warenkörbe) stand auf Zeile 1'708 der eingefrorenen Uhren-Liste. Regel `besucht_specs_vorn.py` (täglich → `_cj_specs_besucht.txt`, wird vom Nachtrag vor `_cj_specs_vorn.txt` gelesen).** `dropship/VERKAUFSKLASSE-1612B.md`
