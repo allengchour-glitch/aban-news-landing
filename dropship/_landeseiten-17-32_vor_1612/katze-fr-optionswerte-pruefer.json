@@ -1,0 +1,104 @@
+[
+ {
+  "id": "gid://shopify/ProductOptionValue/58800022946183",
+  "de": [
+   {
+    "key": "name",
+    "value": "Hellblau schlicht",
+    "digest": "0cca0ca0fec229f8131b15db1ab0e0626d1fb7d250e4c2667611781e6780d38d"
+   }
+  ],
+  "fr": [
+   {
+    "key": "name",
+    "value": "Base bleu clair",
+    "outdated": true
+   }
+  ]
+ },
+ {
+  "id": "gid://shopify/ProductOptionValue/58800022978951",
+  "de": [
+   {
+    "key": "name",
+    "value": "Hellblau mit Pfoten",
+    "digest": "0cb248c644798c1a11c20ed1678fc0f8ddab7220e2cd16fd04dcd155a354e164"
+   }
+  ],
+  "fr": [
+   {
+    "key": "name",
+    "value": "Patte de chat bleu clair",
+    "outdated": true
+   }
+  ]
+ },
+ {
+  "id": "gid://shopify/ProductOptionValue/58800023011719",
+  "de": [
+   {
+    "key": "name",
+    "value": "Hellblau mit Bommeln",
+    "digest": "acb25eeeff61387d6ed2fd7330ca8671b0e3a8412e68d1d9363e1a26915df094"
+   }
+  ],
+  "fr": [
+   {
+    "key": "name",
+    "value": "Velours bleu clair",
+    "outdated": true
+   }
+  ]
+ },
+ {
+  "id": "gid://shopify/ProductOptionValue/58800023044487",
+  "de": [
+   {
+    "key": "name",
+    "value": "Milchgelb schlicht",
+    "digest": "e9b6ac7dcd84d9b0a4e2449ffcaf99d69616ed651e12f6227983936b4ab47fa2"
+   }
+  ],
+  "fr": [
+   {
+    "key": "name",
+    "value": "Jaune lait base",
+    "outdated": true
+   }
+  ]
+ },
+ {
+  "id": "gid://shopify/ProductOptionValue/58800023077255",
+  "de": [
+   {
+    "key": "name",
+    "value": "Milchgelb mit Pfoten",
+    "digest": "a430ea03efb7ddae68006cd8ff3ea645e84a2a3bec77d708b1f2b85b672b0fbe"
+   }
+  ],
+  "fr": [
+   {
+    "key": "name",
+    "value": "Patte de chat jaune lait",
+    "outdated": true
+   }
+  ]
+ },
+ {
+  "id": "gid://shopify/ProductOptionValue/58800023110023",
+  "de": [
+   {
+    "key": "name",
+    "value": "Milchgelb mit Bommeln",
+    "digest": "93832bca39be68b7f2d8b5357df0121d3350281bab613039b3fc1f8bcbdf9653"
+   }
+  ],
+  "fr": [
+   {
+    "key": "name",
+    "value": "Moelleux jaune lait",
+    "outdated": true
+   }
+  ]
+ }
+]

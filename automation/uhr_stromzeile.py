@@ -76,8 +76,10 @@ def entscheid(titel, typ, body):
     if werk in ("Automatik", "Mechanisch"):
         return "mech", f"uhrwerk={werk}"
     if werk == "Quarz" or (not werk and QUARZ.search(text)):
-        if not werk and MECH.search(titel or "") and not QUARZ.search(titel or ""):
-            return None, "unklar-titel-mechanisch"
+        # Prüfer 16.12.: ohne Uhrwerk-Zeile entscheidet nicht der Titel allein — «Herren Sport Quarz Uhr» mit «Das mechanische
+        # Uhrwerk …» im Text ist ein Widerspruch, kein Beleg für Quarz (Ratgeber-Link «Chronograph oder Automatik?» zählt nicht).
+        if not werk and MECH.search(text.split("Passend dazu im Ratgeber")[0]):
+            return None, "unklar-mechanisch-im-text"
         if AKKU_HINWEIS.search(text):
             return None, "akku-hinweis:" + AKKU_HINWEIS.search(text).group(0).lower()
         return "quarz", f"uhrwerk={werk or 'Text: Quarz'}"
@@ -276,6 +278,11 @@ def selbsttest():
     ok("«Leuchtzeiger» ist kein LED-Hinweis", entscheid("Quarzuhr", "Uhren", quarz.replace("Quarzuhr.", "Leuchtzeiger, Kalender."))[0], "quarz")
     ok("Akku-Wort der Zeile selbst zählt nicht", entscheid("Quarzuhr", "Uhren", quarz)[1], "uhrwerk=Quarz")
     ok("Titel Automatik, Text Quarz, ohne Uhrwerk → unklar", entscheid("Automatik-Look Uhr", "Uhren", ohne)[0], None)
+    widersp = "<p>Das mechanische Uhrwerk sorgt für Präzision.</p><ul>" + li("Stromversorgung", "Batterie/Akku") + "</ul>"
+    ok("Titel Quarz, Text mechanisch, ohne Uhrwerk → unklar", entscheid("Herren Sport Quarz Uhr", "Uhren", widersp)[0], None)
+    ok("Titel mechanisch + Quarz → unklar", entscheid("Mechanische Herren-Uhr mit Kalenderquarz", "Uhren", ohne)[0], None)
+    rat = ohne.replace("</ul>", "</ul><p>📖 Passend dazu im Ratgeber: Chronograph oder Automatik? Uhrwerke verstehen</p>")
+    ok("Ratgeber-Link «Automatik» zählt nicht", entscheid("Sportliche Herren-Quarzuhr mit Chronograph", "Uhren", rat)[0], "quarz")
     fr = "<ul><li>\n<strong>Alimentation :</strong> Batterie/accumulateur</li>\n<li>\n<strong>Poids :</strong> env. 80 g</li></ul>"
     ok("FR Quarz → Pile", "Pile</li>" in neu_fr(fr, "quarz"), True)
     ok("FR mech → Zeile weg", ("Alimentation" in neu_fr(fr, "mech"), "Poids" in neu_fr(fr, "mech")), (False, True))
