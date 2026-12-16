@@ -2366,10 +2366,10 @@
   "tiktok-20261217T1905": {
    "basis_utc": "2026-12-17T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (09:39 UTC)",
-   "letzter_versuch": "2026-12-16T09:39:24Z",
+   "grund": "Vorrat leer (09:50 UTC)",
+   "letzter_versuch": "2026-12-16T09:50:49Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T09:39:24Z",
+   "reserviert_um": "2026-12-16T09:50:49Z",
    "status": "offen",
    "termin_utc": "2026-12-17T19:05:00Z",
    "versuche": 0
@@ -2843,6 +2843,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T09:40:23Z",
+ "stand": "2026-12-16T09:50:56Z",
  "version": 1
 }
