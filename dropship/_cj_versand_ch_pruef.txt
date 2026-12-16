@@ -21288,3 +21288,6 @@ herren-ubergangsjacke-mit-reissverschluss-622500	2608051430191623300	16	9.63	ok	
 herren-kapuzen-cardigan-fleece-gefuttert-618300	2607230323211619100	16	14.09	ok	landeseite
 parfum-mit-grunem-duft-im-eulen-design-624000	2608060851171624600	3	12.74	ok	landeseite
 herren-leder-slipper-617100	2608060832151618700	16	15.70	ok	landeseite
+leder-loafer-617000	2608060832091617700	16	20.64	ok	landeseite
+outdoor-casual-sandalen-fur-herren-636400	2607030350521637200	16	12.76	ok	landeseite
+business-slipper-aus-leder-mit-spitzer-zehenpa-625500	2608060822461626100	16	14.75	ok	landeseite
