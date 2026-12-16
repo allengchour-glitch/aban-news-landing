@@ -1,5 +1,5 @@
 {
- "abgleich_sperre": "2026-12-16T20:54:00Z 13 von 38 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
+ "abgleich_sperre": "2026-12-16T21:11:28Z 13 von 43 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
  "pruefer_sperre": "2026-12-16T19:34:11Z 11 von 40 Slots beanstandet (> max(3, 10 %)) → NICHTS gelöscht; prüfen mit --pruefen (DRY), dann VORLAUF_MASSE_OK=1",
  "pruefer_stand": "2026-12-16T19:34:11Z",
  "slots": {
@@ -435,10 +435,10 @@
   "karussell-20261220T2015": {
    "basis_utc": "2026-12-20T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (20:56 UTC)",
-   "letzter_versuch": "2026-12-16T20:55:53Z",
+   "grund": "Vorrat leer (21:13 UTC)",
+   "letzter_versuch": "2026-12-16T21:12:55Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T20:55:53Z",
+   "reserviert_um": "2026-12-16T21:12:55Z",
    "status": "offen",
    "termin_utc": "2026-12-20T20:15:00Z",
    "versuche": 0
@@ -1440,10 +1440,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (20:56 UTC)",
-   "letzter_versuch": "2026-12-16T20:56:02Z",
+   "grund": "Vorrat leer (21:13 UTC)",
+   "letzter_versuch": "2026-12-16T21:13:04Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T20:56:02Z",
+   "reserviert_um": "2026-12-16T21:13:04Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1716,10 +1716,10 @@
   "reel_igfb-20261217T1115": {
    "basis_utc": "2026-12-17T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (20:55 UTC)",
-   "letzter_versuch": "2026-12-16T20:55:45Z",
+   "grund": "Vorrat leer (21:12 UTC)",
+   "letzter_versuch": "2026-12-16T21:12:47Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T20:55:45Z",
+   "reserviert_um": "2026-12-16T21:12:47Z",
    "status": "offen",
    "termin_utc": "2026-12-17T11:15:00Z",
    "versuche": 0
@@ -2719,42 +2719,85 @@
   "tiktok-20261221T1905": {
    "basis_utc": "2026-12-21T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (20:55 UTC)",
-   "letzter_versuch": "2026-12-16T20:55:26Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-16T20:55:26Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "verstellbarer-fussball-trainingsgurt-9af5a9",
+   "handles": [
+    "pid:15450854195585",
+    "verstellbarer-fussball-trainingsgurt-9af5a9"
+   ],
+   "letzter_versuch": "2026-12-16T21:11:30Z",
+   "mc_ids": [
+    471855421
+   ],
+   "reserviert_um": "2026-12-16T21:11:30Z",
+   "status": "geplant",
    "termin_utc": "2026-12-21T19:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261222T0705": {
    "basis_utc": "2026-12-22T07:05:00Z",
    "format": "tiktok",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "mini-zerkleinerer-elektrisch-usb-ladefunktion-231232",
+   "handles": [
+    "mini-zerkleinerer-elektrisch-usb-ladefunktion",
+    "mini-zerkleinerer-elektrisch-usb-ladefunktion-231232",
+    "pid:15450830602625"
+   ],
+   "letzter_versuch": "2026-12-16T21:11:49Z",
+   "mc_ids": [
+    471855663
+   ],
+   "reserviert_um": "2026-12-16T21:11:49Z",
+   "status": "geplant",
    "termin_utc": "2026-12-22T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261222T1205": {
    "basis_utc": "2026-12-22T12:05:00Z",
    "format": "tiktok",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264",
+   "handles": [
+    "3-in-1-pet-flasche-mit-wasser-futter-mullbeute",
+    "3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264",
+    "pid:15449425445249"
+   ],
+   "letzter_versuch": "2026-12-16T21:12:03Z",
+   "mc_ids": [
+    471855852
+   ],
+   "reserviert_um": "2026-12-16T21:12:03Z",
+   "status": "geplant",
    "termin_utc": "2026-12-22T12:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261222T1905": {
    "basis_utc": "2026-12-22T19:05:00Z",
    "format": "tiktok",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "katzen-und-hundeburste-mit-massagefunktion-546624",
+   "handles": [
+    "katzen-und-hundeburste-mit-massagefunktion",
+    "katzen-und-hundeburste-mit-massagefunktion-546624",
+    "pid:15450828767617"
+   ],
+   "letzter_versuch": "2026-12-16T21:12:16Z",
+   "mc_ids": [
+    471856059
+   ],
+   "reserviert_um": "2026-12-16T21:12:16Z",
+   "status": "geplant",
    "termin_utc": "2026-12-22T19:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261223T0705": {
    "basis_utc": "2026-12-23T07:05:00Z",
    "format": "tiktok",
+   "grund": "Vorrat leer (21:12 UTC)",
+   "letzter_versuch": "2026-12-16T21:12:30Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-16T21:12:30Z",
    "status": "offen",
    "termin_utc": "2026-12-23T07:05:00Z",
    "versuche": 0
@@ -3016,10 +3059,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (20:55 UTC)",
-   "letzter_versuch": "2026-12-16T20:55:35Z",
+   "grund": "Vorrat leer (21:12 UTC)",
+   "letzter_versuch": "2026-12-16T21:12:39Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T20:55:35Z",
+   "reserviert_um": "2026-12-16T21:12:39Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -3129,6 +3172,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T20:56:25Z",
+ "stand": "2026-12-16T21:13:27Z",
  "version": 1
 }
