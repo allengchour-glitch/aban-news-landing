@@ -2962,3 +2962,6 @@ gid://shopify/Product/16766339711367	ok	Bartpflege-Set mit ätherischen Ölen
 gid://shopify/Product/16786702238087	ok	Outdoor-Flaschentasche mit Magnetverschluss
 gid://shopify/Product/16797000499591	ok	Magnetarmband aus Titanstahl
 gid://shopify/Product/15429975343489	ok	Partner-Halskette «Soulmate» · magnetischer Herz-Anhänger (2 Hälften)
+gid://shopify/Product/15447867163009	ok	Magnetisches kabelloses Desktop-Ladegerät mit Ständer
+gid://shopify/Product/15449133220225	ok	Quantum-Style Soft Magnetic False Eyelashes
+gid://shopify/Product/15449447072129	ok	Magnetische Fliegengittertür, bohrungsfrei & hundegerecht

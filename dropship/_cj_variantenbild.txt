@@ -10969,3 +10969,5 @@ gid://shopify/Product/15493058822529	zugeordnet	12	Herren Loose-Fit Jeans
 gid://shopify/Product/15493058888065	zugeordnet	42	Herren Bootcut Jeans mit schmalem Schnitt
 gid://shopify/Product/15493058986369	zugeordnet	10	Vintage Loose-Fit Jeans für Herren
 gid://shopify/Product/15493060231553	zugeordnet	72	Rollkragenpullover mit langen Ärmeln
+gid://shopify/Product/15493060460929	zugeordnet	48	Gestreifte Kapuzen-Strickjacke für Damen
+gid://shopify/Product/15493060690305	zugeordnet	24	Gestreifter Kapuzenpullover aus Strick
