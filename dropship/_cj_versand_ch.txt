@@ -3176,3 +3176,6 @@ gid://shopify/Product/16801396523399	ok	Flüssig-Eyeliner, 4 g
 gid://shopify/Product/16803839246727	ok	Magnetisches Eyeliner-Set mit Pinzette
 gid://shopify/Product/16804050698631	ok	Silikon-Uhrenarmband mit Magnetverschluss
 gid://shopify/Product/16805104910727	ok	Eukalyptus-Öl 10 g
+gid://shopify/Product/15433464381825	ok	Hall Magnetic Rocker für PS4/PS5/Switch/Xbox Gamepads
+gid://shopify/Product/15445800354177	ok	4-in-1 Magnetischer Make-up Pinsel
+gid://shopify/Product/15445800386945	ok	Magnetisches Lidschattenpinsel-Set
