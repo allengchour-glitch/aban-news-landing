@@ -170,7 +170,7 @@ def plaene(pb, ps):
                 {"bild": 3, "d": 2.2, "zoom": (1.0, 1.03)},
                 {"bild": 9, "d": 1.8, "zeile": "Ohne Folie, ohne Handtuch"},
                 {"bild": 4, "d": 1.8, "zeile": "Wiederverwendbar · 4 Farben"},
-                {"bild": 2, "d": 2.0, "zoom": (1.0, 1.03), "zeile": "Knöpfe · Klett · Gummiband"},
+                {"bild": 2, "d": 2.0, "zoom": (1.0, 1.03)},  # Prüfer 17.12.: Faktenzeile lag über den Beschriftungen der Grafik (die nennt Knöpfe/Klett/Gummiband selbst)
             ],
             "karte_bild": 0, "karte_preise": [("Bauchwickel ab", pb), ("Set Bauch + Nacken", ps)], "karte_haupt": 0,
         },

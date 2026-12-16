@@ -33,3 +33,16 @@ Katalog-Freisteller: Weiss → Creme (#F3ECE4), Lifestyle-Fotos auf unscharfem G
 python3 social/werbung/rizinus-1712/bauen.py DIR social/werbung/rizinus-1712 --preis-bauch 16.90 --preis-set 22.90
 ```
 Vor einer Anzeige: Preise erneut gegen Shopify prüfen (eingebrannt sind 16.90 / 22.90).
+
+## Prüfung (unabhängiger Prüfer, 17.12.2026)
+Bilder bei 0,05/0,5/1,0/1,4/3/5,5/8/10/10,5/12,5 s aus beiden MP4 gezogen und angesehen.
+- **Format:** beide 14,0 s, 1080×1920, 30 fps, H.264 + AAC Stereo. ✅
+- **Erste 1,5 s:** A = angelegter Bauchwickel (Nahaufnahme/Kundin) + Hook; B = Kundin mit Wickel, dann Set-Teile + Hook mit Preis. ✅
+- **Preise:** live aus Shopify nachgelesen (16.12. ~23:20 UTC): Bauch/Nacken 16.90 (Knöpfe 17.90), Set 22.90, 4 Farben (Khaki, Rosa, Weiss, Schwarz) — stimmt mit allen eingebrannten Angaben. ✅
+- **Text:** Schweizer ss («schliessen», «Weiss»), kein ß, keine Tippfehler; keine Heil-/Medizinaussage (nur Folie/Handtuch, wiederverwendbar, Verschlüsse, Farben, Set). ✅
+- **Fremdmarke:** `fremdmarke.py` nach dem Neurender auf beide: ok, 0 Marken, kein Fremdpreis. ✅
+- **Ton:** nur Musik aus `automation/music/` (luxe-premium, luxe-epic-glamour — beide nicht in `_gesperrt.txt`), kein Voiceover. ✅
+- **Behoben:** In A lag die Faktenzeile «Knöpfe · Klett · Gummiband» (ab ~9,6 s) über den Beschriftungen der eigenen Info-Grafik («Nackenwickel / Set / Schwarz nur mit Klett») — Zeile entfernt (die Grafik nennt die Verschlüsse selbst), A neu gerendert (14,0 s, −14,3 LUFS, TP −2,7) und Kontaktbogen A neu erstellt.
+- Hinweis, kein Fehler: In B liegt «Auch in Schwarz, Rosa, Weiss» als dunkler Kasten auf dem schwarzen Wickel — lesbar (weisse Schrift).
+
+**Urteil: bestanden.**
