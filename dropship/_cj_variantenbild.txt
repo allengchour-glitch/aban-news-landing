@@ -10968,3 +10968,4 @@ gid://shopify/Product/15493058658689	zugeordnet	12	Loose Fit Straight-Leg Denim-
 gid://shopify/Product/15493058822529	zugeordnet	12	Herren Loose-Fit Jeans
 gid://shopify/Product/15493058888065	zugeordnet	42	Herren Bootcut Jeans mit schmalem Schnitt
 gid://shopify/Product/15493058986369	zugeordnet	10	Vintage Loose-Fit Jeans für Herren
+gid://shopify/Product/15493060231553	zugeordnet	72	Rollkragenpullover mit langen Ärmeln

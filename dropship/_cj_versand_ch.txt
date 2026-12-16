@@ -2954,3 +2954,11 @@ gid://shopify/Product/15496325693825	nicht-versendbar	Astaxanthin Flüssig-Ampul
 gid://shopify/Product/15496325890433	ok	Aromatherapie-Öl-Set für Männer
 gid://shopify/Product/15496381989249	ok	Magnetisches Desktop Wireless Ladegerät
 gid://shopify/Product/15497431646593	ok	Ätherisches Öl-Set: Orange, Minze, Eukalyptus
+gid://shopify/Product/15503007187329	ok	Klimaanlagen Öl- und Farbstoff-Injektor 30ml
+gid://shopify/Product/15509383872897	ok	Magnetisches Armband mit Fächern
+gid://shopify/Product/15510333227393	ok	Magnetischer Teleskop-Picker mit oder ohne Licht
+gid://shopify/Product/16606907564423	ok	Anti-Diebstahlschnalle mit Magnetverschluss
+gid://shopify/Product/16766339711367	ok	Bartpflege-Set mit ätherischen Ölen
+gid://shopify/Product/16786702238087	ok	Outdoor-Flaschentasche mit Magnetverschluss
+gid://shopify/Product/16797000499591	ok	Magnetarmband aus Titanstahl
+gid://shopify/Product/15429975343489	ok	Partner-Halskette «Soulmate» · magnetischer Herz-Anhänger (2 Hälften)
