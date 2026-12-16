@@ -1,18 +1,36 @@
-# Auswahl nachrüsten — scharf 2026-12-16 12:48 UTC
+# Auswahl nachrüsten — scharf 2026-12-16 13:54 UTC
 
-umgebaut: 10 · MANUELL: 579 · Fehler: 0
+umgebaut: 16 · MANUELL: 596 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Faltbarer Spiegel mit 2x-5x Vergrösserung (`faltbarer-spiegel-mit-2x-5x-vergrosserung-701184`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Kühlhalsband für den Sommer (`kuhlhalsband-fur-den-sommer-750464`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Refrigerator Deodorizer – Ozon-Sterilisation (`refrigerator-deodorizer-ozon-sterilisation-120832`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Retro Glasvase mit Streifen (`retro-glasvase-mit-streifen-103040`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kinderwagen-Organizer mit Dinosaurier-Motiv (`kinderwagen-organizer-mit-dinosaurier-motiv-084928`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Klemmbausteine Fahrzeug-Modell (`klemmbausteine-fahrzeug-modell-098368`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Rucksack 50 L Nylon wasserdicht (`rucksack-50-l-nylon-wasserdicht-632900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Stadtbausatz Weltstädte – 400-800 Teile (`stadtbausatz-weltstadte-400-800-teile-ec05c8`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Durchsichtiges Glas-Aufbewahrungsglas (`durchsichtiges-glas-aufbewahrungsglas-f69654`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Bausteinspielzeug – 400–800 ABS-Teile (`bausteinspielzeug-400-800-abs-teile-aa7b51`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Steingut-Kaffeetasse (`steingut-kaffeetasse-81db15`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Edelstahl-Fruchtschale mit Holzfuss (`edelstahl-fruchtschale-mit-holzfuss-630300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Taktischer Mini-Daypack 12 Liter (`taktischer-mini-daypack-12-liter-666300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Teppich im Marokkanischen Design (`teppich-im-marokkanischen-design-547776`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Dekoratives Kissen aus Baumwolle und Leinen (`dekoratives-kissen-aus-baumwolle-und-leinen-015872`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kissen mit Lederoptik im europäischen Stil (`kissen-mit-lederoptik-im-europaischen-stil-18e0f9`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Lithium-Akkuladegerät mit 2 Steckplätzen (`lithium-akkuladegerat-mit-2-steckplatzen-5db703`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Geflochtener Rundkissen aus Baby-Fleece (`geflochtener-rundkissen-aus-baby-fleece-722880`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Plüschkaterpillarschlafkissen (`pluschkaterpillarschlafkissen-538095`): nicht mehr aktiv
+- U-Form Memory-Schaumkissen (`u-form-memory-schaumkissen-447488`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Einzelnes Feder-Velvet-Kissen (`einzelnes-feder-velvet-kissen-311360`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hundepullover mit Streifen (`hundepullover-mit-streifen-693760`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hunde-Hoodie mit Fleece (`hunde-hoodie-mit-fleece-6c9823`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hundepullover mit Kapuze (`hundepullover-mit-kapuze-459072`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Klopfspiel mit Hamster aus Holz (`klopfspiel-mit-hamster-aus-holz-b90e4b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Karomuster Hundepullover (`karomuster-hundepullover-993088`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Baumwoll-Pullover für Hunde – rot/grün (`baumwoll-pullover-fur-hunde-rot-grun-655104`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Bauklötze Princess Villa – über 800 Stück (`bauklotze-princess-villa-uber-800-stuck-c33387`): Titel verspricht «800 Stück», CJ führt 5 Einzelvarianten → Titel prüfen (Mensch)
 - Bausteine aus Holz – 22,5 × 20 × 6,5 cm (`bausteine-aus-holz-22-5-20-6-5-cm-b9c091`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Farbiger Nagellack (`farbiger-nagellack-089280`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elektrische Nagellackmaschine Set (`elektrische-nagellackmaschine-set-543296`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -482,8 +500,7 @@ umgebaut: 10 · MANUELL: 579 · Fehler: 0
 - Gestreiftes Baumwoll-Bettwäsche-Set (`gestreiftes-baumwoll-bettwasche-set-617200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Natürliche, dichte Kunstwimpern (`naturliche-dichte-kunstwimpern-620900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - French Manicure zum Aufkleben · Press-on-Nägel (`french-manicure-zum-aufkleben-174400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Neigbare Baby-Schlafunterlage mit Tiermotiven (`neigbare-baby-schlafunterlage-mit-tiermotiven-615100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Baby-Kopfkissen mit Hirsekissen (`baby-kopfkissen-mit-hirsekissen-635000`): nicht mehr aktiv
+- Neigbare Baby-Schlafunterlage mit Tiermotiven (`neigbare-baby-schlafunterlage-mit-tiermotiven-615100`): nicht mehr aktiv
 - Lenkradbezug aus Leder (`lenkradbezug-aus-leder-602800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Augenbrauen- & Wimpernstempel für natürlichen Look (`augenbrauen-wimpernstempel-fur-naturlichen-loo-639300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kissenbezug im französischen Stil mit Rüschen (`kissenbezug-im-franzosischen-stil-mit-ruschen-637600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
