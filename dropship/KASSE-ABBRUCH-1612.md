@@ -10,7 +10,7 @@ Nur Menschen (`human_or_bot_session = 'human'`), Land Schweiz + Liechtenstein, S
 | Kasse erreicht | 45 | 58 % |
 | Kauf | 16 | 36 % |
 
-- Handy 1'086 → 61 → 37 → 11 (Kasse→Kauf **30 %**); Desktop 270 → 16 → 8 → 5 (**62 %**).
+- Handy 1'086 → 61 → 37 → 11 (Kasse→Kauf **30 %**); Desktop 270 → 16 → 8 → 5 (**62,5 %**).
 - Quelle direct 926 → 11 Käufe, search 382 → 4, social 7 → 0.
 - Wochen: 16.11. 3 · 23.11. 1 · 30.11. 3 · 07.12. 7 · 14.12. (3 Tage) 2 Käufe.
 
@@ -42,3 +42,8 @@ Produktseite, Warenkorb und Kasse nennen dasselbe Lieferfenster (4.–18. Jan) u
 ## 7. Nur der Betreiber
 - Shopify Admin → Marketing → Automatisierungen: prüfen, ob «Abgebrochener Checkout» von Shopify zusätzlich zu Klaviyo aktiv ist; wenn ja, ausschalten (sonst 2 Mails je Abbruch).
 - Nachmessung: 30.12. Kasse→Kauf Handy (Basis 30 %) und get_flow_report XEGbTB (Ziel Bounces 0, ≥ 1 Klick).
+
+## 8. Prüfer 16.12.
+- Trichter per ShopifyQL nachgerechnet: 1'369 → 77 → 45 → 16 (2 Sitzungen mehr seit der Messung), Handy 1'087 → 61 → 37 → 11, Desktop 271 → 16 → 8 → 5, Tablet 11 → 0. Quoten bestätigt (Desktop genau 62,5 %).
+- Live-Theme 214565814663: Diff Sicherung ↔ live = genau 6 Schlüssel je Sprache, sonst nichts; JSON gültig; `--pruefen` 0/0. Gerendert wird der Zweig `*_without_discounts*`, weil `show_add_discount_code` im Theme auf Standard `true` steht (settings_schema). Wird das Rabattfeld je ausgeschaltet, zeigt der Warenkorb wieder «Rabatte und Versand werden beim Checkout berechnet» (nicht geändert).
+- Öffentlich per WebFetch nicht prüfbar (leerer Warenkorb zeigt keine Summe); Wahrheit = Admin-API.
