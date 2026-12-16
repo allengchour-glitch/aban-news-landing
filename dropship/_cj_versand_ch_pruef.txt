@@ -21299,3 +21299,5 @@ heiz-wimpernzange-610100	2412230909071610500	7	5.47	ok	landeseite
 makeup-bursten-set-608500	2411100638291608700	16	6.12	ok	landeseite
 dj-pult-dekoration-627600	2608060920431628400	16	7.84	ok	landeseite
 wasser-ventil-timer-607600	2608060720111600400	7	13.02	ok	landeseite
+holzbausteine-637100	2608060916531637700	16	20.91	ok	landeseite
+babyflaschenburste-7-in-1-612100	2608060245301612800	16	7.43	ok	landeseite
