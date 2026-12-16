@@ -3767,7 +3767,7 @@ strasse.rotation.x=-Math.PI/2;strasse.position.set(0,-0.003,GH*CS/2+12);strasse.
     for(var i=0;i<=128;i+=32){c.beginPath();c.moveTo(i,0);c.lineTo(i,128);c.stroke();c.beginPath();c.moveTo(0,i);c.lineTo(128,i);c.stroke();}
     for(var s=0;s<400;s++){var v=(Math.random()*20)|0;c.fillStyle="rgba("+(150+v)+","+(146+v)+","+(136+v)+",0.05)";c.fillRect(Math.random()*128,Math.random()*128,2,2);}
     return new THREE.CanvasTexture(cv);}
-  var SZ9=GH*CS/2,tMat=stdMat(0xd4d1c8,0.9,true),tMatV=stdMat(0xd4d1c8,0.9,true);  /* einzeln */
+  var SZ9=GH*CS/2,tMat=stdMat(0xa8a49a,0.9,true),tMatV=stdMat(0xa8a49a,0.9,true);  /* einzeln; 0xd4d1c8 war in der Sonne fast weiss (Bild alt_tag_strasse) */
   (function(){var s1=_walkTex();s1.wrapS=s1.wrapT=THREE.RepeatWrapping;s1.repeat.set(Math.round(RL/4),1);tMat.map=s1;tMat.needsUpdate=true;
     var s2=_walkTex();s2.wrapS=s2.wrapT=THREE.RepeatWrapping;s2.repeat.set(1,Math.round(RL/4));tMatV.map=s2;tMatV.needsUpdate=true;})();
   function tr(w,d,x,z,h){var t=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),w>d?tMat:tMatV);
@@ -4379,7 +4379,7 @@ function _stadtPflasterMat(){
   }
   var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;
   t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-  _stadtSteinM=_standardMat({map:t,color:0xe0dfd5,roughness:0.96});
+  _stadtSteinM=_standardMat({map:t,color:0xb4b2a6,roughness:0.96});   /* 0xe0dfd5 war in der Mittagssonne fast weiss (Bild alt_tag_strasse, th-boden) */
   return _stadtSteinM;
 }
 function _stadtBoden(w,d,x,z,y){
