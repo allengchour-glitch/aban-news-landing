@@ -107,3 +107,4 @@
 2026-12-16T00:25:31.616Z	jeansjacke-mit-totenkopf-stickerei-607400	Herrenmode Schweiz	metricool:470390979	streetwear-grafik	bild=roh
 2026-12-16T18:50:54.928Z	3d-stadion-puzzle-fussball-ed68ed	Geschenkideen Schweiz	metricool:471662285 ersetzt:470273244	geschenke-unter-50-franken	bild=roh
 2026-12-16T18:51:48.166Z	tragbarer-mixer-300-ml-621376	Wohnen & Deko	metricool:471663987 ersetzt:470273748	hype-jetzt	bild=roh
+2026-12-16T18:52:13.509Z	edelstahl-antihaft-bratpfanne-421504	Küche & Genuss	metricool:471664899 ersetzt:470274224	bestseller	bild=roh

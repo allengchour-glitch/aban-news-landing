@@ -1090,3 +1090,5 @@ pid:16776766914951
 slug:3d-stadion-puzzle-fussball-ed68ed
 pid:16766353899911
 slug:tragbarer-mixer-300-ml
+pid:15506275172737
+slug:edelstahl-antihaft-bratpfanne
