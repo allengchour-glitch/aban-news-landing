@@ -37,7 +37,8 @@ export function catKey(s){
   // 13.10.2026 (Prüfer R3): «Hitzebeständige Reinigungshandschuhe» fiel unten über «handschuh» in 'mode' → TikTok/YouTube wählen
   // beim Posten #fashionschweiz #outfit (metricool_tiktok_post.mjs ruft hashtagSet(«Name») neu auf). Spül-/Ofen-/Putzhandschuhe = Küche.
   if (/küche|kueche|mixer|kaffee|\btee\b|matcha|entsafter|grill|messbecher|\btopf|pfanne|gemüse|gemuese|nudel|schäler|reibe|kochtopf|backform|brotdose|besteck|kocher|schneidebrett|geschirr|(?:reinigungs|spül|putz|ofen|küchen)handschuh/.test(s)) return 'kueche';
-  if (/baby|kleinkind|kinder|spielzeug|puzzle|baustein|plüsch/.test(s)) return 'kinder';
+  // 16.12.2026 (Prüfer Social): «Stillkissen mit Gürtel» fiel über «gürtel» in 'accessoire' → #accessoires #ootd. Still-/Schwangerschaftsware = Familie.
+  if (/baby|kleinkind|kinder|spielzeug|puzzle|baustein|plüsch|\bstill(?:kissen|-?bh|top|tuch|einlage|pad)|schwanger|umstands/.test(s)) return 'kinder';
   if (/herren|männer|menswear|\bmen\b/.test(s)) return 'herren';
   if (/sneaker|slides|sandal|(?<!hand)schuh|stiefel|\bboots?\b|loafer|pumps/.test(s)) return 'schuhe';
   if (/kette|ohrring|armreif|armband|\bring\b|schmuck|halskette|anhänger|moissanite|zirkonia/.test(s)) return 'schmuck';
