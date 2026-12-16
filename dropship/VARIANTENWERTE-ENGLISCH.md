@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-16 08:26 UTC, Stand 2026-12-16 10:43 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-16 08:26 UTC, Stand 2026-12-16 10:50 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **57'008**
-- Optionen mit englischen Werten (Kandidaten): 1'554
+- Produkte gesehen: **58'204**
+- Optionen mit englischen Werten (Kandidaten): 1'623
 - Optionen übersetzt: **1** · Werte übersetzt: **2**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'568
+- Werte mit unbekanntem Wort (unverändert): 4'880
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 49
+- übersprungen «kleidungsstueck-im-wert»: 51
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -39,6 +39,8 @@
 - `16759006396807` [Farbe] **Baumwoll-Overall für Jungen – kurz, dünn** — oberteil, overall: Suit Romper Bib | Suit Striped Romper Overalls | Suit Striped Shirt Overalls
 - `16763103150471` [Farbe] **Baby-Strampler mit Wickelknopf** — hose, pullover: Light Beige Sweater | Light Beige Hose | Grau Sweater | Grau Trousers | Khaki Hoodie | Khaki Hose
 - `16763403993479` [Farbe] **Babykleid mit grosser Schleife aus Baumwolle** — kleid, overall: Big Bowknot Dress | Big Bowknot Romper
+- `16765106160007` [Farbe] **Kleid und Anzug in blau-weissem Karomuster für Babys** — rock · Titel nennt Set: Baby Girl Skirt | Noble suit
+- `16765781279111` [Farbe] **Baumwoll-Gazekleid für Neugeborene** — overall: Gauze Bear Beige Free Hat | Gauze Bear Weiss Free Hat | Pink Gauze Bear Hat | Cherry Jumpsuit With Hat | Love Gauze Sling One Piece Hat | Grün Flower Gauze Hat
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -102,5 +104,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 124, `inner` 95, `light` 84, `french` 84, `core` 75, `elegant` 74, `size` 70, `high` 68, `opp` 66, `one` 66, `cherry` 56, `of` 56, `four` 49, `carbon` 48, `⟨satzbau:nomen-vor-farbe⟩` 47, `powder` 47, `color` 46, `bear` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `shell` 43, `star` 42, `lotus` 42, `chain` 38, `avocado` 38, `basic` 38, `full` 35, `old` 35, `×` 33, `to` 33, `space` 33, `tc` 31, `three` 30, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `li` 30, `two` 29, `diamond` 28, `bicolor` 28, `about` 28, `blossom` 27, `royal` 27, `water` 27, `tea` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `cool` 23, `⟨satzbau:material-vor-farbe⟩` 23, `eyelashes` 23, `rabbit` 22, `sky` 22, `crown` 22, `milk` 21, `love` 21, `inside` 21, `no` 20, `the` 20
+`⟨satzbau:adjektiv-vor-nomen⟩` 128, `inner` 95, `high` 92, `light` 87, `french` 84, `core` 81, `elegant` 74, `size` 72, `opp` 66, `one` 66, `cherry` 56, `of` 56, `×` 54, `powder` 52, `four` 50, `color` 48, `carbon` 48, `⟨satzbau:nomen-vor-farbe⟩` 47, `⟨satzbau:nomen-nomen⟩` 46, `bear` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 44, `shell` 43, `star` 42, `avocado` 39, `chain` 38, `basic` 38, `full` 35, `old` 35, `dark` 34, `to` 33, `space` 33, `tc` 31, `⟨satzbau:material-vor-farbe⟩` 30, `three` 30, `end` 30, `sky` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `li` 30, `two` 29, `diamond` 28, `bicolor` 28, `about` 28, `blossom` 27, `royal` 27, `water` 27, `tea` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `high5cm` 24, `cool` 23, `eyelashes` 23, `rabbit` 22, `2er` 22, `crown` 22, `milk` 21, `no` 21
 

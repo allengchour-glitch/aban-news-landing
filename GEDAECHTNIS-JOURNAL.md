@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 10:45 · 🆔 UID ist da (BFS, Ticket 982485)
+BFS schickte den UID-Brief als PDF (Gmail, Thread «AW: AW: Ticket#982485», Anhang = UID-Brief; Nummer steht NUR dort, nicht im Repo). Damit möglich: UID im Impressum/LEGAL_NOTICE (Rechtstext → Betreiber-Ja), Pinterest-Steuerfeld, TikTok-Verifizierung. Erinnerung 05.01. (trig_015afDrYBX3mCPNcYzAE2hsA, UID-Suche) ist damit teilweise erledigt. Betreiber gefragt: Impressum ergänzen?
+
 ## 2026-12-16 · 🎆 Startseite: Reihe «Silvester-Party» live (Platz 2 nach Weihnachten)
 Pool `startseite-pool-silvester` (MANUAL, 20 Artikel aus der Silvester-Auswahl, gegen die Startseiten-Sperrliste geprüft, nur Online Store) + Theme (`dropship/silvester-1612/theme.py`, abgeleitet von streetwear-0412): lx_edit_groups `silvester|silvester-neujahr|silvester` nach christmas, Texte luxe_home.extra.silvester_{eyebrow,heading,intro} in de/fr/en («31. Dezember · Silvester-Party · aus dem Lager in der Schweiz, in 2–3 Werktagen»). Sicherungen theme_backup/*.vor-silvester-1612, Rücklesen 4/4 gleich, Kundensicht (Firecrawl maxAge 0): Reihe mit 4 Karten sichtbar. Rückweg: `ZURUECK=1 LIVE=1 python3 dropship/silvester-1612/theme.py`. Nach dem 01.01. wieder ausbauen (Reihe zeigt sonst Altes).
 
