@@ -2882,6 +2882,17 @@ fi
       echo "$(date -u +%H:%M) kollektion-landing gestartet"
     fi
   fi
+  # KOLL-SEO-1712, einmal täglich (17.12.2026, dropship/KOLL-SEO-1712.md): 4 Kollektionen auf Google-Seite 2/3 tragen «ab CHF x»
+  # in Einleitung + SEO-Meta. Der Preis wandert → FIX=1 zieht nur den markierten Block <!--lx-koll-seo-1712--> und Titel/Meta nach.
+  KS=/tmp/koll_seo_1712.log
+  if [ -f "$REPO/automation/koll_seo_1712.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$KS" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ]; then
+      touch "$KS"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_koll_seo_1712.lock; flock -n 9 || exit 0; FIX=1 exec timeout 600 python3 automation/koll_seo_1712.py --wache" >> "$KS" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) koll-seo-1712 gestartet"
+    fi
+  fi
   # UHR-STROMZEILE, einmal täglich (16.12.2026, Landeseiten 17–32): «Stromversorgung: Batterie/Akku» bei analogen
   # Quarzuhren → «Batterie», bei Automatik/mechanisch → Zeile weg (489 + 4 aktive am 16.12.; Quelle cj_specs.mjs behoben).
   # Deckel 150 je Tag (je Produkt ~3 Shopify-Aufrufe mit Eimer-Etikette), Sicherung dropship/_uhr_strom_vor_1612.jsonl.
