@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             automation/ki_helfer_waechter.py
@@ -51,7 +51,7 @@ jobs:
           python3 automation/ki_helfer_waechter_test.py
           python3 automation/ki_helfer_workflows_test.py
       - name: Zustand laden
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .waechter-zustand
           key: ki-helfer-waechter-${{ github.run_id }}
@@ -66,7 +66,7 @@ jobs:
           python3 automation/ki_helfer_waechter.py
       - name: Zustand speichern
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .waechter-zustand
           key: ki-helfer-waechter-${{ github.run_id }}
