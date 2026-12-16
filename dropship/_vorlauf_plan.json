@@ -1,5 +1,5 @@
 {
- "abgleich_sperre": "2026-12-16T19:16:11Z 11 von 39 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
+ "abgleich_sperre": "2026-12-16T19:32:21Z 11 von 39 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
  "pruefer_stand": "2026-12-16T17:20:36Z",
  "slots": {
   "bild-20261019T0745": {
@@ -2594,12 +2594,12 @@
    "basis_utc": "2026-12-19T19:05:00Z",
    "format": "tiktok",
    "grund": "Vorrat leer (19:16 UTC)",
-   "letzter_versuch": "2026-12-16T19:16:13Z",
+   "letzter_versuch": "2026-12-16T19:32:23Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T19:16:13Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T19:32:23Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-19T19:05:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "tiktok-20261220T0705": {
    "basis_utc": "2026-12-20T07:05:00Z",
@@ -3051,6 +3051,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T19:17:14Z",
+ "stand": "2026-12-16T19:32:23Z",
  "version": 1
 }

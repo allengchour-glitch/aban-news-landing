@@ -21370,3 +21370,5 @@ blaues-streifenkleid-625400	2608060745011626200	16	9.29	ok	landeseite
 enger-figurbetoner-kleid-636900	2608060552181637500	16	10.85	ok	landeseite
 samtkleid-mit-langen-armeln-und-schlitz-614000	2608060533531614700	16	11.31	ok	landeseite
 elegante-v-neck-bluse-mit-spitze-und-lochstick-617500	2608060951191618100	16	7.43	ok	landeseite
+denim-hemd-mit-kordelzug-fur-damen-610800	2608060854121611600	16	6.46	ok	landeseite
+armelloser-colorblock-strickpullover-603500	2608060805251604200	16	8.26	ok	landeseite

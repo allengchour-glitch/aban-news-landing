@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 · 🚁 Lukas (#1061): F8 8K Gimbal gewählt → Entwurf #D6
+Betreiber schickte Option «F8 8K mit Gimbal». Entwurfsbestellung #D6 (Variante 67870828790151, EK 151.38 − 75.51 − 10 = CHF 65.87, Versand 0, Zahllink) angelegt; alter Entwurf #D5 gelöscht. LUKAS10 ist im Entwurf verrechnet (Code selbst noch aktiv bis 31.03. – nach Zahlung deaktivieren, sonst doppelt). CJ: CJWR147349305EV, YunExpress Sensitive ~USD 26 nach CH. Nach Zahlung: CJ-Auftrag anlegen (nicht bezahlen).
+
 ## 2026-12-16 20:30 · 🎬 Video-Nachschub + Saisonfilter (Bericht `dropship/VIDEO-NACHSCHUB-1612.md`)
 - **Das CJ-Ausfall-Ledger war nicht der Fehler** (Stichprobe 30: 30/30 bestätigt — Index füllt sich aus `cj_niche_done.txt` = ALLE geprüften pids, nicht der Shop).
   Die echte Sperre: `_reel_tor_abgelehnt.txt` sperrte 59 Produkte nach EINER Render-Prüfung (Loop-Naht/erster Schnitt/Versatz) für immer. Regel jetzt:
