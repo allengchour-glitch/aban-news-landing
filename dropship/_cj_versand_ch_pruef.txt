@@ -20591,3 +20591,13 @@ kapuzenpullover-mit-fleecefutter-607600	2607310315461608400	16	11.46	ok	landesei
 herren-loose-fit-v-neck-pullover-630200	2608020246191630800	16	11.16	ok	landeseite
 strukturierter-mock-neck-pullover-fur-herren-602800	2607160140491603500	16	9.29	ok	landeseite
 taktische-outdoor-arbeitshose-fur-herren-632300	2608010330561633100	16	11.00	ok	landeseite
+unisex-langarmshirt-aus-baumwolle-601700	2607310644171602600	16	9.29	ok	landeseite
+retro-poloshirt-fur-herren-611600	2607310546391612300	16	13.03	ok	landeseite
+herren-sport-rad-einteiler-612300	2607150720171612900	16	6.96	ok	landeseite
+herrenweste-625200	2608020326391626200	16	9.29	ok	landeseite
+gestreiftes-kurzarm-t-shirt-fur-herren-617300	2607070102351618100	16	7.12	ok	landeseite
+gestreiftes-kurzarm-polohemd-fur-herren-638800	2607020251301639600	16	9.29	ok	landeseite
+designer-stil-kurzarm-t-shirt-fur-herren-618500	2606210935381619100	16	10.09	ok	landeseite
+gestreiftes-kurzarm-polohemd-mit-half-zip-627800	2606200952151628500	16	8.35	ok	landeseite
+kurzarm-strick-t-shirt-fur-herren-mit-mock-nec-600500	2608030929531601200	16	7.99	ok	landeseite
+anzug-mit-eisseide-t-shirt-629000	2608030925251629900	16	7.99	ok	landeseite

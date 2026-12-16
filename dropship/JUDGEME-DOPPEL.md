@@ -1,4 +1,4 @@
-# Judge.me — doppelt importierte Bewertungen · Stand 2026-12-15T12:00:50Z
+# Judge.me — doppelt importierte Bewertungen · Stand 2026-12-16T12:10:37Z
 
 Gelesen: 14558 Bewertungen, davon 12873 veröffentlicht. **Unvollständig:** 5★ 2454 nicht lesbar (API-Seitendeckel)
 
