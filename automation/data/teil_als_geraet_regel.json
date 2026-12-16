@@ -44,7 +44,7 @@
    "grund": "Smartwatch >= 25 g; Armband, Huelle, Folie < 15 g"
   },
   "konsole": {
-   "de": "spielkonsole|konsole|handheld",
+   "de": "spielkonsole|konsole|retro-handheld|handheld-konsole",
    "en": "console|handheld|game player",
    "min_g": 80,
    "grund": "Retro-Handheld >= 100 g; Schale/Tasten < 80 g"
@@ -104,11 +104,11 @@
    "grund": "RC-Fahrzeug mit Fernbedienung >= 80 g; Ersatzteil < 50 g"
   }
  },
- "zubehoer_de": "(akku|batterie|ersatz|zubehör|zubehoer|hülle|huelle|tasche|etui|halter|ständer|staender|stativ|kabel|ladegerät|ladegeraet|ladestation|ladeschale|propeller|rotor|armband|uhrenarmband|\\bband\\b|bänder|baender|folie|schutzglas|panzerglas|abdeckung|cover|\\bcase\\b|fernbedienung|adapter|objektiv|linse|filter|modul|platine|motor|rahmen|aufkleber|sticker|skin|koffer|polster|aufsatz|aufsätze|düse|duese|bürste|buerste|beutel|kappe|schale|gehäuse|gehaeuse|landegestell|schutz|leinwand|lampe|birne|kissen|riemen|schlaufe|strap|rucksack|monitor|brille|chip|sensor|leuchte|sd-karte|speicherkarte|motherboard|mainboard|teil\\b|teile\\b|upgrade|kühler|kuehler|ssd|halterung|spielzeug-attrappe|attrappe|dekor|aschenbecher|ring\\b|kette\\b|anhänger|anhaenger|ohrring|tasse|lampenschirm|poster|bild\\b)",
- "fuer_vor": "\\b(für|fuer|for|zu|zum|zur|kompatibel mit|passend für|passend zu)\\s+(\\S+\\s+){0,3}$",
- "teil_en": "flight\\s*control(?:ler)?s?|\\bf[47]\\s*(?:mini\\s*)?(?:fc|flight)|\\bfc\\b|\\besc\\b|\\bmotors?\\b|frame\\s*kit|\\bframes?\\b|\\bpcb\\b|\\bboards?\\b|mainboard|motherboard|\\bmodules?\\b|replacements?|spare\\s*parts?|\\bparts?\\b|accessor(?:y|ies)|\\bcases?\\b|\\bcovers?\\b|\\bshells?\\b|\\bstickers?\\b|\\bskins?\\b|\\bdecals?\\b|\\blens(?:es)?\\b|\\bblades?\\b|\\bpropellers?\\b|\\bprops\\b|\\bchargers?\\b|charging\\s+(?:dock|base|cable|station|stand)|\\bcables?\\b|\\badapters?\\b|\\bmounts?\\b|\\bholders?\\b|\\bbags?\\b|\\bbackpack\\b|storage\\s+box|\\bprotect(?:ive|or)\\b|\\bfilm\\b|\\bbatter(?:y|ies)\\b|ear\\s*(?:pads?|cushions?|tips?)|\\bfilters?\\b|\\bbrush(?:es)?\\b|\\bnozzles?\\b|\\bbracket\\b|\\bsleeve\\b|\\bpouch\\b|\\bstraps?\\b|\\bwatch\\s*bands?\\b|\\bwristbands?\\b|\\bscreen\\s+protector\\b|\\bantenna\\b|\\bgimbal\\b|\\bgps\\s+(?:module|chip)\\b|\\breceiver\\b|\\btransmitter\\b|\\bvtx\\b",
- "mit_kontext": "\\b(with|w/|including|includes|include|incl|comes\\s+with|plus|and|&|\\+|built[- ]in|extra|spare)\\s+(?:\\S+\\s+){0,3}$",
- "nicht_teil_en": "charging\\s+case|carrying\\s+case|brushless\\s+motors?|dual\\s+lens|wide[- ]angle\\s+lens|hd\\s+lens|lens\\s+camera|camera\\s+module|esc\\s+camera|long\\s+battery|battery\\s+life|large\\s+battery|rechargeable\\s+battery|battery\\s+powered|metal\\s+frame|aluminum\\s+frame|alloy\\s+frame|protective\\s+(?:frame|cover)\\s+(?:design|structure)|built[- ]in\\s+battery|four[- ]axis|remote\\s+control\\s+(?:plane|aircraft|drone|car|toy|vehicle|helicopter)",
+ "zubehoer_de": "(akku|batterie|ersatz|zubehör|zubehoer|hülle|huelle|tasche|etui|halter|ständer|staender|stativ|kabel|ladegerät|ladegeraet|ladestation|ladeschale|propeller|rotor|armband|uhrenarmband|\\bband\\b|bänder|baender|folie|schutzglas|panzerglas|abdeckung|cover|\\bcase\\b|fernbedienung|adapter|objektiv|linse|filter|modul|platine|motor|rahmen|aufkleber|sticker|skin|koffer|polster|aufsatz|aufsätze|düse|duese|bürste|buerste|beutel|kappe|schale|gehäuse|gehaeuse|landegestell|schutz|leinwand|lampe|birne|kissen|regal|sleeve|\\bbag\\b|pouch|blade|paddle|riemen|schlaufe|strap|rucksack|backpack|monitor|brille|chip|sensor|leuchte|sd-karte|speicherkarte|motherboard|mainboard|teil\\b|teile\\b|upgrade|kühler|kuehler|ssd|halterung|spielzeug-attrappe|attrappe|dekor|aschenbecher|ring\\b|kette\\b|anhänger|anhaenger|ohrring|tasse|lampenschirm|poster|bild\\b)",
+ "fuer_vor": "\\b(für|fuer|for|zu|zum|zur|kompatibel mit|passend für|passend zu|in form (?:eines|einer|von)|im stil (?:eines|einer))\\s+(?:\\S+\\s+){0,3}\\S*$",
+ "teil_en": "flight\\s*control(?:ler)?s?|\\bf[47]\\s*(?:mini\\s*)?(?:fc|flight)|\\besc\\b|\\bmotors?\\b|frame\\s*kit|\\bframes?\\b|\\bpcb\\b|\\bboards?\\b|mainboard|motherboard|\\bmodules?\\b|replacements?|spare\\s*parts?|\\bparts?\\b|accessor(?:y|ies)|\\bcases?\\b|\\bcovers?\\b|\\bshells?\\b|\\bstickers?\\b|\\b(?:sticker|vinyl|decal|protective)\\s+skins?\\b|\\bdecals?\\b|\\blens(?:es)?\\b|\\bblades?\\b|\\bpropellers?\\b|\\bprops\\b|\\bchargers?\\b|charging\\s+(?:dock|base|cable|station|stand)|\\bcables?\\b|\\badapters?\\b|\\bmounts?\\b|\\bholders?\\b|\\bbags?\\b|\\bbackpack\\b|storage\\s+box|\\bprotect(?:ive|or)\\b|\\bfilm\\b|\\bbatter(?:y|ies)\\b|ear\\s*(?:pads?|cushions?|tips?)|\\bfilters?\\b|\\bbrush(?:es)?\\b|\\bnozzles?\\b|\\bbracket\\b|\\bsleeve\\b|\\bpouch\\b|\\bstraps?\\b|\\bwatch\\s*bands?\\b|\\bwristbands?\\b|\\bscreen\\s+protector\\b|\\bantenna\\b|\\bgimbal\\b|\\bgps\\s+(?:module|chip)\\b|\\breceiver\\b|\\btransmitter\\b|\\bvtx\\b|\\bstands?\\b|\\bracks?\\b",
+ "mit_kontext": "\\b(with|w/|including|includes|include|incl|comes\\s+with|plus|and|&|\\+|built[- ]in|extra|spare)\\s+(?:\\S+\\s+){0,3}$|\\b\\d+\\s*(?:pcs?|x|×)?\\s+(?:[a-z]+\\s+)?$",
+ "nicht_teil_en": "charging\\s+case|carrying\\s+case|brushless\\s+motors?|dual[- ]?lens|wide[- ]angle\\s+lens|hd\\s+lens|lens\\s+camera|camera\\s+module|esc\\s+camera|long\\s+battery|low\\s+power\\s+battery|battery\\s+life|large\\s+battery|rechargeable\\s+battery|battery\\s+powered|metal\\s+frame|aluminum\\s+frame|alloy\\s+frame|protective\\s+(?:frame|cover)\\s+(?:design|structure)|built[- ]in\\s+battery|four[- ]axis|remote\\s+control\\s+(?:plane|aircraft|drone|car|toy|vehicle|helicopter)|stand[- ]?by|standing|kick\\s*stand|built[- ]in\\s+stand|with\\s+stand|no\\s+accessor(?:y|ies)|game\\s+console|eye\\s+bags|dark\\s+circles|(?:\\d+|two|three|four|five|six|seven|eight)[- ]?blades?\\b|wall\\s+mount|hot\\s+air\\s+brush|neck\\s+protector",
  "kopf_woerter": 3,
  "kat_teil": "accessor(?:y|ies)\\s*&\\s*parts|replacement\\s*parts|spare\\s*parts|\\bparts\\b",
  "kanarien": [
@@ -117,20 +117,23 @@
    "Flight Controller Tiger Power FPV Racing Drone BMI270 Wind-Defying 5-Inch Race Quadcoppter",
    "Consumer Electronics > Accessories & Parts > Home Electronic Accessories",
    30,
-   "stark"
+   "stark",
+   ""
   ],
   [
    "Tiger Power FPV Racing Drohne",
    "",
    "",
    5.1,
-   "verdacht"
+   "verdacht",
+   ""
   ],
   [
    "Ladestation für Smartwatch",
    "Smart Watch Charging Dock Magnetic",
    "Accessories & Parts",
    20,
+   "",
    ""
   ],
   [
@@ -138,6 +141,7 @@
    "Silicone Strap For Smart Watch",
    "",
    12,
+   "",
    ""
   ],
   [
@@ -145,6 +149,7 @@
    "RC Drone with camera Foldable Quadcopter",
    "Camera & Photo > Camera Drones",
    450,
+   "",
    ""
   ],
   [
@@ -152,6 +157,7 @@
    "Folding Drone With Spare Propellers And Battery",
    "Camera Drones",
    400,
+   "",
    ""
   ],
   [
@@ -159,6 +165,7 @@
    "Mini Drone Brushless Motor Dual Lens Obstacle Avoidance",
    "Camera Drones",
    300,
+   "",
    ""
   ],
   [
@@ -166,6 +173,7 @@
    "Wireless Earbuds Bluetooth 5.3 Charging Case LED Display",
    "Earphones",
    45,
+   "",
    ""
   ],
   [
@@ -173,34 +181,39 @@
    "Projector Lens Replacement Glass",
    "Accessories & Parts",
    40,
-   "stark"
+   "stark",
+   ""
   ],
   [
    "Smartwatch AMOLED",
    "Smart Watch Case Protective Cover",
    "",
    10,
-   "stark"
+   "stark",
+   ""
   ],
   [
    "4K Drohne mit GPS",
    "Drone Propeller Guard Protective Frame",
    "",
    200,
-   "stark"
+   "stark",
+   ""
   ],
   [
    "4K Drohne mit GPS",
    "GPS Folding Quadcopter 4K",
    "Camera Drones",
    20,
-   "verdacht"
+   "verdacht",
+   ""
   ],
   [
    "Smartwatch für Damen",
    "Women Smart Watch Heart Rate",
    "",
    60,
+   "",
    ""
   ],
   [
@@ -208,6 +221,7 @@
    "Drone Propeller",
    "Accessories & Parts",
    5,
+   "",
    ""
   ],
   [
@@ -215,6 +229,7 @@
    "Camera Showcase Display",
    "",
    300,
+   "",
    ""
   ],
   [
@@ -222,6 +237,7 @@
    "Sports Headphones Headband Wireless",
    "",
    150,
+   "",
    ""
   ],
   [
@@ -229,6 +245,7 @@
    "Unmanned Aerial Vehicle Waterproof Backpack",
    "",
    680,
+   "",
    ""
   ],
   [
@@ -236,6 +253,7 @@
    "5G Image Transmission ESC Camera With Long Battery Life",
    "Camera Drones",
    725,
+   "",
    ""
   ],
   [
@@ -243,8 +261,214 @@
    "Speaker Grill Cover Replacement",
    "Accessories & Parts",
    15,
-   "stark"
+   "stark",
+   ""
+  ],
+  [
+   "FPV-Maschine mit Spider-Stand",
+   "FPV Crossing Machine Flower Spider Stand",
+   "Camera Drones",
+   200,
+   "stark",
+   "Product information: Color: DC rack 3D printing parts Packing list: Rack * 1 Product Image:"
+  ],
+  [
+   "Faltbare 4K-Drohne",
+   "Folding Drone 4K",
+   "Camera Drones",
+   400,
+   "",
+   "Packing list: Drone*1 Remote control*1 Battery*1 USB cable*1 Propeller*4"
+  ],
+  [
+   "Mini-Beamer",
+   "Mini Projector Portable",
+   "Projectors",
+   40,
+   "verdacht",
+   "Packing list: Projector*1 Power adapter*1"
+  ],
+  [
+   "Smart-Projektor mit Ständer",
+   "Smart Projector Built-in Stand Android",
+   "Projectors",
+   900,
+   "",
+   ""
+  ],
+  [
+   "X52 Wide Angle HD Kamera Drohne",
+   "X52 Wide Angle HD Camera Drone",
+   "RC Helicopters",
+   800,
+   "",
+   "Product configuration: USB charging cable*1, screwdriver*1, lithium battery*1, manual*1, landing gear*2 Packing list: USB charging cable*1, screwdriver*1, lithium battery*1"
+  ],
+  [
+   "Smartwatch mit Kamera",
+   "Smart Watch Phone Card",
+   "Smart Watches",
+   154,
+   "",
+   "Packing list: Machine Packaging charger manual Product Image:"
+  ],
+  [
+   "Elektrischer Rasierer mit 6 Klingen und USB-Ladung",
+   "Electric Shaver 6 Blades USB Rechargeable",
+   "Shavers",
+   180,
+   "",
+   ""
+  ],
+  [
+   "LED-Photonen-Massagegerät für Gesicht",
+   "LED Photon Skin Massager Face Neck",
+   "Massager",
+   150,
+   "",
+   ""
+  ],
+  [
+   "Elektrischer Milchaufschäumer Handheld 5-Kopf",
+   "Electric Milk Frother Handheld Battery",
+   "Kitchen",
+   120,
+   "",
+   ""
+  ],
+  [
+   "FPV Racing Drohne 2.4G",
+   "2.4G Flight Controller F4 for FPV Racing Drone",
+   "Accessories & Parts",
+   8,
+   "stark",
+   ""
+  ],
+  [
+   "Wasserdichter Reisesack mit Laptopfach",
+   "Waterproof travel backpack sports computer bag",
+   "Backpacks",
+   1155,
+   "",
+   ""
+  ],
+  [
+   "Magnetische Federstahlplatte für 3D-Drucker",
+   "Printer Accessories Black PEI Hot Bed Magnetic Steel Film",
+   "Accessories & Parts",
+   1100,
+   "",
+   ""
+  ],
+  [
+   "Astronaut Sternenlicht Bluetooth Lautsprecher",
+   "Astronaut Starlight LED Luminous Bluetooth Speaker Accessories",
+   "Accessories & Parts",
+   1122,
+   "verdacht",
+   ""
+  ],
+  [
+   "8-Bit-Mini-FC-TV-Konsole in Rot-Weiss",
+   "Mini FC game console",
+   "Video Games",
+   675,
+   "",
+   ""
+  ],
+  [
+   "DIY-Resin-Nachtlicht mit Bluetooth-Lautsprecher",
+   "No Accessories 2 In 1 DIY Audio Crystal Light And Bluetooth Speaker",
+   "",
+   647,
+   "",
+   ""
+  ],
+  [
+   "Drohne mit Ersatzakku",
+   "Propeller Guard For Mini Drone",
+   "",
+   300,
+   "stark",
+   ""
+  ],
+  [
+   "Smartwatch mit Kamera",
+   "Smart Watch Phone Card",
+   "",
+   154,
+   "",
+   "Packing list: Machine charger Product Image:"
+  ],
+  [
+   "Smartwatch AMOLED 1.96 Zoll",
+   "AMOLED Smart Watch 1.96 Inch",
+   "Smart Watches",
+   40,
+   "stark",
+   "Packing list: Watch strap*1 Product Image:"
+  ],
+  [
+   "3-in-1 Laptop Sleeve mit Wireless Charger",
+   "Applicable To Three-in-one Wireless Charger Laptop Sleeve",
+   "Accessories & Parts",
+   620,
+   "",
+   ""
+  ],
+  [
+   "SLR Kamera- und Laptop-Rucksack",
+   "SLR camera bag laptop bag",
+   "Camera Bags",
+   320,
+   "",
+   ""
+  ],
+  [
+   "Grosses Laptop-Backpack",
+   "Large capacity computer bag",
+   "Backpacks",
+   1100,
+   "",
+   ""
+  ],
+  [
+   "Oszillierender Clip-Ventilator, 2 Stufen",
+   "8.66In Oscillating Clip On Fan 2 Speeds Quiet Clamp Fan With 90 Degree Oscillating Desktop Wall Mount For Home Office",
+   "Fans",
+   1150,
+   "",
+   ""
+  ],
+  [
+   "Dekoschale in Form eines Ventilators",
+   "Fan-shaped Decorative Tray",
+   "",
+   500,
+   "",
+   ""
+  ],
+  [
+   "Augenmassagegerät mit Wärmetherapie",
+   "Eye Massager With Heat Therapy For Eye Bags And Dark Circles",
+   "Massager",
+   49,
+   "verdacht",
+   ""
+  ],
+  [
+   "Elektrischer Rasierer mit 6 Klingen",
+   "Six-blade Electric Shaver, Bald Hair Clipper",
+   "Shavers",
+   79,
+   "",
+   ""
   ]
  ],
- "mit_kontext_de": "\\b(mit|inkl|inklusive|samt|und|plus|\\+|&)\\s+(?:\\S+\\s+){0,3}$"
+ "mit_kontext_de": "\\b(mit|inkl|inklusive|samt|plus|\\+)\\s+(?:\\S+\\s+){0,3}\\S*$",
+ "packliste": "packing\\s*list\\s*[:：]?\\s*(.{0,160})",
+ "_packliste": "CJ-Beschreibung «Packing list: Rack * 1» — der Lieferumfang sagt, was im Paket ist. Nennt er ein Teilwort und KEIN Gerätewort der Klasse, ist es stark (FPV-Rahmen 15453742989697: Name «FPV Crossing Machine Flower Spider Stand», Packliste «Rack * 1»).",
+ "geraet_generisch_en": "\\b(machine|host|main\\s*(?:unit|engine|body)|device|toy|product|whole\\s+set|complete)\\b",
+ "kompositum_ende": "(?:e|en|n|s|er|es)?(?![a-zäöüß]|-\\s)",
+ "_kompositum_ende": "Das Gerätewort muss das ENDE eines Wortes sein (Mini-Beamer, Sternenprojektor): «Laptopfach», «Kameratasche», «Druckerpapier» behaupten kein Gerät."
 }

@@ -77,6 +77,7 @@ TABELLE = {
     # Sonstiges
     "Basteln & DIY": "ae-2-1", "Musikinstrumente": "ae-2-8", "Spielzeug & Spiele": "tg-5", "Spielzeug": "tg-5",
     "Auto-Zubehör": "vp-1", "Büro": "os", "Baby": "bt", "Partydeko": "ae-3-2",
+    "Drohnen-Zubehör": "tg-5-17",   # 16.12.2026: drohnen_zubehoer_1612.py vergibt den Typ (FPV-Propeller/-Rahmen) — Remote Control Toy Accessories; vorher unbekannt = ohne Kategorie
     # Nachtrag 23.09. nach dem ersten Vollscan (4'181 unbekannt): IDs per taxonomy.categories(search:) gemessen.
     "Kostüme & Verkleidung": "aa-3-3", "Werkzeug & Heimwerken": "ha-15", "Wellness & Aromatherapie": "hg-3-39-5",   # 07.10.: Diffuser; Befeuchter/Duftöl zieht aroma_kategorie.py nach
     "Gaming-Zubehör": "el-18",

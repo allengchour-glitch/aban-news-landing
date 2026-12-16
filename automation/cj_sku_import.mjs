@@ -430,7 +430,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // 🧩 Teil als Gerät (16.12.2026, automation/teil_als_geraet.mjs): behauptet der deutsche Titel ein Gerät
   // («Drohne»), der CJ-Name aber ein Teil («Flight Controller … Drone»), wird NICHT angelegt — sonst bekommt
   // die Kundin für CHF 113.90 eine Platine. Ledger-Eintrag, damit der Fall nicht täglich wiederkommt.
-  { const tg = teilAlsGeraet(title, d.productNameEn || '', d.categoryName || '', Number(d.productWeight) || null);
+  { const tg = teilAlsGeraet(title, d.productNameEn || '', d.categoryName || '', Number(d.productWeight) || null, d.description || '');
     if (tg.stufe === 'stark') { console.log('  ⛔ skip(teil-als-geraet)', tg.klasse, tg.grund, '|', title.slice(0, 40), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
     if (tg.stufe === 'verdacht') console.log('  ⚠️ teil-als-geraet verdacht', tg.klasse, tg.grund, '|', title.slice(0, 40)); }
   // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).

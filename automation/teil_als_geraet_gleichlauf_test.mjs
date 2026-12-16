@@ -1,7 +1,7 @@
 // teil_als_geraet_gleichlauf_test.mjs — Importer (teil_als_geraet.mjs) und Wächter (teil_als_geraet.py)
 // entscheiden gleich (16.12.2026). NUR LESEN.
 //   node automation/teil_als_geraet_gleichlauf_test.mjs                    Kanarien JS + Probe gegen Python
-//   PROBE=<datei.json> node automation/teil_als_geraet_gleichlauf_test.mjs  zusätzlich [[titel,en,kat,gramm],…]
+//   PROBE=<datei.json> node automation/teil_als_geraet_gleichlauf_test.mjs  zusätzlich [[titel,en,kat,gramm,beschreibung],…]
 // Exit 0 nur bei 0 falschen Kanarien UND 0 Abweichungen js≠py (Stufe UND Grund).
 import { teilAlsGeraet, KANARIEN, kanarienFehler } from './teil_als_geraet.mjs';
 import { execFileSync } from 'node:child_process';
@@ -10,9 +10,9 @@ import os from 'node:os';
 import path from 'node:path';
 
 const f = kanarienFehler();
-for (const k of f) console.log(`  ✗ Kanarie «${k[0]}» / «${k[1]}» soll «${k[4]}», JS sagt «${teilAlsGeraet(...k.slice(0, 4)).stufe}»`);
+for (const k of f) console.log(`  ✗ Kanarie «${k[0]}» / «${k[1]}» soll «${k[4]}», JS sagt «${teilAlsGeraet(k[0], k[1], k[2], k[3], k[5]).stufe}»`);
 console.log(`JS-Kanarien ${KANARIEN.length - f.length}/${KANARIEN.length}`);
-const proben = KANARIEN.map(k => k.slice(0, 4));
+const proben = KANARIEN.map(k => [k[0], k[1], k[2], k[3], k[5]]);
 if (process.env.PROBE && fs.existsSync(process.env.PROBE)) proben.push(...JSON.parse(fs.readFileSync(process.env.PROBE, 'utf8')));
 const tmp = path.join(os.tmpdir(), `teil_gleichlauf_${process.pid}.json`);
 fs.writeFileSync(tmp, JSON.stringify(proben));

@@ -57,6 +57,10 @@ export function nurMass(v){
 const EINHEIT_PFLICHT={ 'Akku-Kapazität':/mAh|\bWh\b/i, 'Bildschirmgrösse':/Zoll|\b(?:cm|mm)\b/i, 'Fassungsvermögen':/\b(?:ml|cl|l|mAh|Wh|g|kg|Stk\.)(?=\s|$|[,;)])/i,
   'Leistung':/\d\s*W\b|\dW\b/, 'Spannung':/\dV|\d\s*V\b/, 'Eingang':/\d\s*[VAW]|\d[VAW]/, 'Ausgang':/\d\s*[VAW]|\d[VAW]/, 'Ladezeit':/\b(?:h|Min\.)(?=\s|$|[,;)])/, 'Laufzeit':/\b(?:h|Min\.)(?=\s|$|[,;)])/,
   'Kabellänge':/\b(?:m|cm|mm)\b/ };
+// 16.12.2026 (Prüfung Elektronik-Specs Lauf 2): «Masse: 17.5 × 13.5 × 6.5» (Switch-Gamepad) stand ohne Einheit im Block — cm oder mm weiss niemand → Zeile weg.
+// Längenmasse brauchen cm/mm/m/Zoll oder ein Zollzeichen; «23CM»/«80MM» (Grossschreibung von CJ) werden vorher zu «23cm»/«80mm».
+const LAENGE_PFLICHT=/(?:\d|\s|^)(?:cm|mm|m)(?=$|[^A-Za-z])|Zoll|["″”‘’]/;
+for(const k of ['Masse','Verpackungsmasse','Durchmesser','Länge','Breite','Höhe','Dicke']) EINHEIT_PFLICHT[k]=LAENGE_PFLICHT;
 // Liest «Size: 20*30cm»-Zeilen aus der CJ-Beschreibung. Nur Werte mit Ziffer, max 4 Zeilen.
 export function extractSpecs(desc){
   const t=String(desc||'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<\/(p|li|div|tr)>/gi,'\n').replace(/<[^>]+>/g,' ');
@@ -73,7 +77,7 @@ export function extractSpecs(desc){
     // Prüfung 19.10. (cj_specs F1): «*» war immer ein Malzeichen (wie vor dem Umbau); das «x» nur nach Ziffer/Einheit/Klammer und vor einer Ziffer — «40cmx30cm» und
     // «30cm x 20cm» bleiben Masse, «2XL»/«XL» (x vor Buchstaben) bleiben unberührt.
     val=val.replace(/\s*\*\s*/g,' × ').replace(/(?<=\d|cm|mm|m|"|\))\s*[x×]\s*(?=\d)/gi,' × ');
-    val=einheiten(val);
+    val=einheiten(val).replace(/(\d)\s*(CM|MM|M)(?![A-Za-z])/g,(_,d,e)=>d+e.toLowerCase());
     if(!/\d/.test(val)) continue;
     if(!nurMass(val)) continue;      // 14.09.: «Regular style (50cm < length ≤ 65cm)», «US Size 5, US Size 6» — Englisch in der deutschen Tabelle
     if(/color|colour/i.test(key)) continue;

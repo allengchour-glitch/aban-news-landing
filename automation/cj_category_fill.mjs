@@ -46,6 +46,7 @@ import { schusswaffenHeikel } from './schusswaffen_zubehoer.mjs';   // 14.10.202
 // war korrekt exportiert und gegen 8'629 Titel geprüft; nur der Import wurde vergessen.
 import { echoVomLieferanten } from './titel_sprache.mjs';
 import { technikWache } from './technik_plausibel.mjs';
+import { teilAlsGeraet } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne»)
 import { produktdetails } from './cj_specs.mjs';
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei, textKiDa } from './groq_text.mjs';
@@ -828,6 +829,10 @@ for(const [cat,label] of grp.cats){
      console.log(`  📵 nur 2G/3G — in der Schweiz ohne Netz, uebersprungen: ${title.slice(0,60)}`);
      fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); continue;
    }
+   // 🧩 16.12.2026 Teil als Gerät (automation/teil_als_geraet.mjs): Titel behauptet ein Gerät, CJ-Name/Packliste ein Teil → nicht anlegen.
+   { const tg=teilAlsGeraet(title, d.productNameEn||p.productNameEn||'', d.categoryName||p.categoryName||'', Number(d.productWeight||p.productWeight)||null, d.description||'');
+     if(tg.stufe==='stark'){ console.log('  ⛔ skip(teil-als-geraet)', tg.klasse, tg.grund, '|', title.slice(0,40)); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); continue; }
+     if(tg.stufe==='verdacht') console.log('  ⚠️ teil-als-geraet verdacht', tg.klasse, tg.grund, '|', title.slice(0,40)); }
    { const tw=technikWache(title, g.html||'');
      if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
      if(tw.grund) console.log('  technik-korrigiert', tw.grund);

@@ -39,6 +39,19 @@ Alle 5 Ausführungen auf EK (unitCost) + 100, Endung .90: F10 4K/2 Kam 190.90→
 ## 2026-12-16 20:05 · 📦 LX1066 bei CJ angelegt (F8 8K, CJPacket Sensitive)
 Betreiber «lege es an»: Punkte reichten noch (62). Von Hand über cj_order_engine-Funktionen (vor_anlage frei → createOrderV2 einmal=True): SD2612162000260652000, Ware $144.50 + CJPacket Sensitive $24.45 = $168.95, bewusst NICHT «CJPacket EQ Sensitive» (M22-Rückläufer). Wartet auf Zahlung durch den Betreiber. Erinnerung 00:15 gelöscht.
 
+## 2026-12-16 21:20 · 🎬 Reel-Einstieg: Naht-Messfehler, Fremdmarken-Tor, Jury vor «ready»
+Jury 7 T (Video-Reels): 37/63 = 59 %; Gründe: unscharf/dunkel 18, erstes Bild/Ausschnitt 13, Fremdtext/Marke 8 (von 26).
+LEHRE 1: Der grösste Reel-Killer war ein MESSFEHLER, nicht die Quelle — «Loop-Naht» mass im Fenster y 500–1150 den Hook-Kasten mit
+(Bild 0 Hook, letztes Bild CTA = «Naht»). 5/7 Render-Ausfälle, 46 pids nur deshalb gesperrt. Jetzt Naht im Videoband, Textkästen
+maskiert, Überblendungs-Rettung (Regel 11); Gegenprobe echte Naht 37,2 → durchgefallen. Danach 0 Naht-Ausfälle, 11 Reels in 3 Läufen.
+LEHRE 2: Einstiegsbild per Bildnote + 1 Vision-Wahl (`reel/einstieg.py`): A/B 20 Paare alt 7 → neu 8 bestanden, erstes_bild 6,00 → 6,35 —
+klein, nicht gesichert. Erst Tor-Messfehler suchen, dann am Bild schrauben.
+LEHRE 3: Herstellernamen auf der Ware lässt die Jury ausdrücklich durch («julystar», 8,0) und OCR liest Schreibschrift nicht → eigenes
+Tor `reel/fremdmarke.py` (Vision, nur Art «marke/handle/wasserzeichen»), Kanarie julystar erkannt, «cotoon» im Lauf gefangen.
+LEHRE 4: `social_vorlauf` verplant jedes ready-Reel sofort (7 Tage) → «ready» bleibt 0, obwohl 11 neue Reels da sind; Vorrat am Planer messen.
+Planer: 471673175 (Lipliner/julystar) → Futternapf, 471255986 (Kühlhalsband) → Nahtloser Body; uuid+Termin gleich, zurückgelesen.
+Bericht `dropship/REEL-EINSTIEG-1612.md`.
+
 ## 2026-12-16 19:56 · ✅ #1066 bezahlt (Lukas, F8 8K, Ersatz für #1061)
 Entwurf #D6 → Bestellung #1066 PAID CHF 65.87 (Rabatttitel auf «Anrechnung #1061 + Gutschein LUKAS10 + Sonderpreis» geändert, LUKAS10 danach deaktiviert). Engine-DRY: legt wegen «Verlust» (bewusst EK-Preis) nicht an und hätte «CJPacket EQ Sensitive» gewählt = die Linie, die die M22 zurückschickte. → Anlage von Hand nach Punkte-Reset (Erinnerung trig_01TWezAzbFYjkDzMK9cfjJcD 17.12. 00:15 UTC) mit CJPacket/YunExpress Sensitive. Lehre: Engine braucht Linien-Sperre für Drohnen (EQ Sensitive) + Freigabe-Schalter für bewusste Nullmarge.
 

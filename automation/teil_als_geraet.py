@@ -12,8 +12,10 @@ REGEL (EINE Quelle: automation/data/teil_als_geraet_regel.json, JS-Zwilling teil
   2. Signal b — CJ-Englischname trägt ein Teilwort (flight controller, motor, frame, PCB, case, lens,
      propeller, charger …), nicht nach «with/including/spare/and» und nicht in einer Merkmalsfloskel
      («brushless motor», «charging case», «dual lens», «battery life»).
+  2b. Packliste der CJ-Beschreibung («Packing list: Rack * 1») nennt ein Teilwort und kein Gerätewort → stark.
        stark   = Teilwort in den ersten 3 Wörtern, direkt nach dem Gerätewort («Drone Propeller»)
-                 oder vor «for» — ODER Teilwort irgendwo + (Signal a ODER CJ-Kategorie «… Parts»).
+                 — ODER Teilwort irgendwo + Signal a. (CJ-Kategorie «Accessories & Parts» allein
+                 ist zu laut: CJ hängt «Accessories» an echte Geräte an — Astronaut-Lautsprecher 1.1 kg.)
   3. Signal a — Gewicht (Shopify-Variante oder CJ productWeight) > 0 und unter dem Klassen-Mindestgewicht.
        verdacht = nur a, oder nur ein schwaches b.
 Rückgabe teil_als_geraet(titel, en, kat, gramm) → {'stufe': 'stark'|'verdacht'|'', 'klasse', 'grund'}.
@@ -37,6 +39,9 @@ MIT = re.compile(R['mit_kontext'], re.I)
 NICHT = re.compile(R['nicht_teil_en'], re.I)
 KAT = re.compile(R['kat_teil'], re.I)
 KOPF = int(R.get('kopf_woerter', 3))
+ENDE = re.compile(R['kompositum_ende'], re.I)
+PACK = re.compile(R['packliste'], re.I | re.S)
+GENERISCH = re.compile(R['geraet_generisch_en'], re.I)
 
 
 def geraete_klasse(titel):
@@ -47,6 +52,8 @@ def geraete_klasse(titel):
             return None          # Titel sagt selbst Zubehör/Teil
     for k, (de, _en, _g) in KL.items():
         for m in de.finditer(t):
+            if not ENDE.match(t, m.end()):
+                continue         # «Laptopfach», «Kameratasche»: Gerätewort ist nur Wortanfang
             if FUER.search(t[max(0, m.start() - 40):m.start()]):
                 continue         # «… für Drohnen» = Zubehör
             return k
@@ -71,15 +78,40 @@ def teil_treffer(en, klasse):
             continue
         nach = s[m.end():m.end() + 6]
         direkt_nach_geraet = bool(gen and re.search(r'(?:' + gen.pattern + r')\s*$', vor.strip(), re.I))
-        kopf = m.start() < kopf_ende or direkt_nach_geraet or bool(re.match(r'\s+for\b', nach))
+        kopf = m.start() < kopf_ende or direkt_nach_geraet
+        if m.group(0).strip().startswith('accessor') and m.start() >= kopf_ende:
+            kopf = False         # «… Bluetooth Speaker Accessories» am Namensende = CJ-Katalograuschen (1.1-kg-Lautsprecher)
         raus.append((m.group(0).strip(), kopf))
     return raus
 
 
-def teil_als_geraet(titel, en='', kat='', gramm=None):
+def packliste_teil(beschreibung, klasse):
+    """Teilwort aus der CJ-Packliste, wenn sie KEIN Gerätewort der Klasse nennt, sonst ''."""
+    t = re.sub(r'<[^>]+>', ' ', beschreibung or '')
+    t = re.sub(r'\s+', ' ', t)
+    m = PACK.search(t)
+    if not m:
+        return ''
+    liste = re.split(r'product\s+image|\bnote\b', m.group(1), flags=re.I)[0].lower()
+    if KL[klasse][1].search(liste) or GENERISCH.search(liste):
+        return ''
+    # NUR eine einzige Position zählt («Rack * 1»): CJ-Packlisten nennen oft nur das Zubehör und lassen das Gerät
+    # weg («USB cable, screwdriver, battery, manual» bei einer echten 800-g-Drohne, gemessen 16.12.).
+    teile = [x for x in re.split(r'[,+;/，]|\band\b|\*\s*\d+\s*\w*|\b[x×]\s*\d+\s*\w*|\b\d+\s*[x×*]', liste) if re.search(r'[a-z]{3}', x)]
+    if len(teile) != 1 or len(teile[0].split()) > 3:
+        return ''
+    s = NICHT.sub(' ', teile[0])
+    w = TEIL.search(s)
+    return w.group(0).strip() if w else ''
+
+
+def teil_als_geraet(titel, en='', kat='', gramm=None, beschreibung=''):
     k = geraete_klasse(titel)
     if not k:
         return {'stufe': '', 'klasse': None, 'grund': ''}
+    pk = packliste_teil(beschreibung, k) if beschreibung else ''
+    if pk:
+        return {'stufe': 'stark', 'klasse': k, 'grund': 'packliste:' + pk}
     min_g = KL[k][2]
     klein = gramm is not None and 0 < float(gramm) < min_g
     tt = teil_treffer(en, k) if en else []
@@ -88,7 +120,7 @@ def teil_als_geraet(titel, en='', kat='', gramm=None):
     if tt: gr.append('cj-teil:' + '/'.join(w for w, _ in tt[:3]))
     if klein: gr.append(f'gewicht:{gramm:g}<{min_g}')
     if kat_teil and tt: gr.append('kat-teil')
-    if any(kp for _, kp in tt) or (tt and (klein or kat_teil)):
+    if any(kp for _, kp in tt) or (tt and klein):
         return {'stufe': 'stark', 'klasse': k, 'grund': ' '.join(gr)}
     if klein or tt:
         return {'stufe': 'verdacht', 'klasse': k, 'grund': ' '.join(gr)}
@@ -97,8 +129,8 @@ def teil_als_geraet(titel, en='', kat='', gramm=None):
 
 def kanarien_fehler():
     f = []
-    for t, en, kat, g, soll in R['kanarien']:
-        ist = teil_als_geraet(t, en, kat, g)['stufe']
+    for t, en, kat, g, soll, besch in R['kanarien']:
+        ist = teil_als_geraet(t, en, kat, g, besch)['stufe']
         if ist != soll:
             f.append((t, en, soll, ist))
     return f
@@ -200,7 +232,7 @@ def wache(stunden=48):
             cjg = 0
         if cjg and (g is None or cjg < g): g = cjg
         geprueft += 1
-        u = teil_als_geraet(p['title'], x.get('productNameEn') or '', x.get('categoryName') or '', g)
+        u = teil_als_geraet(p['title'], x.get('productNameEn') or '', x.get('categoryName') or '', g, x.get('description') or '')
         zeile = f"{p['id'].split('/')[-1]} «{p['title'][:50]}» {u['grund']}"
         if u['stufe'] == 'stark': stark.append(zeile)
         elif u['stufe'] == 'verdacht': verd.append(zeile)

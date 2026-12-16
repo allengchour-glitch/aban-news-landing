@@ -122,7 +122,9 @@ def belegte_termine(posts, jetzt):
             # IG und TikTok haben ein eigenes Pflichtflag. Andere Netze können
             # es auslassen, ein explizites Nein zählt auf jedem Netz.
             daten = p.get(n + "Data", {})
-            if isinstance(daten, dict) and daten.get("autoPublish", n not in ("instagram", "tiktok")) is True:
+            # 16.12.2026 (gemessen): TikTok-Einträge tragen in tiktokData KEIN autoPublish und wurden trotzdem veröffentlicht
+            # (21 PUBLISHED 13.–16.12., alle ohne das Feld) → bei TikTok zählt das Post-Flag; nur Instagram braucht das eigene Flag.
+            if isinstance(daten, dict) and daten.get("autoPublish", n != "instagram") is True:
                 aktiv.add(n)
         if aktiv:
             # Eine geänderte numerische ID bei gleicher UUID ist kein neuer Beitrag.
@@ -135,6 +137,17 @@ def belegte_termine(posts, jetzt):
                 continue
             bisher[ident] = (termin_utc, aktiv)
             yield t.date(), aktiv
+
+
+def erwartete_kanaele():
+    """16.12.2026: Threads bekommt nur den Zwilling der Einzelbild-Beiträge (social-autopost-meta.mjs). Sind Bild-Beiträge per
+    dropship/_social_formate_aus.txt aus (Betreiber 01.12.), liefert KEIN Format Threads → kein Planbeleg zu erwarten, kein Dauer-⚠️."""
+    try:
+        import social_formate as _sf
+        bild_aus = _sf.format_aus("bild")
+    except Exception:
+        bild_aus = False
+    return tuple(k for k in KANAELE if not (k == "threads" and bild_aus))
 
 
 def folgetage(heute):
@@ -198,10 +211,11 @@ def bewerten(posts, jetzt):
                 e.pop("_t", None); e.pop("_k", None)
     if _mw:
         b.update(_mw.musik_befunde(posts, termin, _mw.bekannte_ids() or None))
-    fehlen = {netz: folgetage(jetzt) for netz in KANAELE}
+    fehlen = {netz: folgetage(jetzt) for netz in erwartete_kanaele()}
     for tag, aktiv in belegte_termine(posts, jetzt):
         for netz in aktiv:
-            fehlen[netz].discard(tag)
+            if netz in fehlen:
+                fehlen[netz].discard(tag)
     b["OHNE_BELEG"] = [{"netz": n, "tage": ", ".join(map(str, sorted(tage))), "anzahl": len(tage)}
                        for n, tage in fehlen.items() if tage]
     return b

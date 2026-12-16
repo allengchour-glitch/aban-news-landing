@@ -498,10 +498,49 @@ def adoptierbare(plan, s, planer, seit_utc):
     return gefunden
 
 
+def ersatz_adoptieren(plan, planer, jetzt_utc):
+    """16.12.2026 (gemessen): Ersetzen eines geplanten Eintrags (ERSETZE_ID in metricool_pinterest_pin.mjs / metricool_tiktok_post.mjs, PUT) gibt bei
+    Metricool eine NEUE numerische Id (uuid und Termin bleiben). Der Plan kannte nur die alte Id → 13 Slots «fehlen im Planer», Abgleich- UND
+    Prüfer-Schutz sperrten alles. Regel: fehlt eine Id eines geplanten Zukunfts-Slots und liegt GENAU so viele unbekannte Einträge (kein Entwurf,
+    Auto-Versand an) ±60 s um den Termin auf den Netzen des Formats, gehört der Ersatz zum Slot (gleicher Termin = derselbe Slot). Mehrdeutig → nichts."""
+    ids = {p.get("id") for p in planer}
+    bekannt = {i for x in plan["slots"].values() for i in x["mc_ids"]}
+    regeln = REGELN_CACHE()
+    vergeben, n_adopt = set(), 0
+    for name, s in plan["slots"].items():
+        if s["status"] != "geplant" or von_iso(s["termin_utc"]) <= jetzt_utc:
+            continue
+        fehlt = [i for i in s["mc_ids"] if i not in ids]
+        if not fehlt:
+            continue
+        fmt_netze = set(regeln["formate"].get(s["format"], {}).get("netze", [])) | zwilling_netze(s["format"])
+        kand = []
+        for p in planer:
+            te, n = eintrag_utc(p), set(W.netze(p))
+            if p.get("id") in bekannt or p.get("id") in vergeben or te is None or not n or not n <= fmt_netze:
+                continue
+            if p.get("draft") or p.get("autoPublish") is False:
+                continue
+            if abs((te - von_iso(s["termin_utc"])).total_seconds()) <= 60:
+                kand.append(p)
+        if len(kand) != len(fehlt):
+            continue
+        neu = [p["id"] for p in kand]
+        s["mc_ids"] = [i for i in s["mc_ids"] if i in ids] + neu
+        s["grund"] = f"Ersatz adoptiert {fehlt}→{neu}"
+        vergeben |= set(neu)
+        n_adopt += 1
+        print(f"♻️ {name}: Ersatz-Eintrag adoptiert {fehlt} → {neu}")
+        log(name, "ersatz-adoptiert", f"{fehlt}->{neu}")
+    return n_adopt
+
+
 def abgleichen(plan, planer, jetzt_utc):
     """Plan gegen den Planer: verschwundene Einträge → Slot wieder offen; halb abgestürzte «reserviert» adoptieren oder freigeben.
     Massen-Schutz (Prüfung 18.10.): ein leerer oder halber Planer-Abruf (HTTP 200) würde sonst alle Slots auf «verschwunden» setzen, die Zwillinge
     löschen und alles ein zweites Mal planen. Fehlen mehr als max(3, 10 %) der zukünftigen Slots auf einmal, passiert NICHTS (Meldung im Plan)."""
+    if planer:
+        ersatz_adoptieren(plan, planer, jetzt_utc)
     ids = {p.get("id"): p for p in planer}
     zukunft = [n for n, x in plan["slots"].items() if x["status"] == "geplant" and von_iso(x["termin_utc"]) > jetzt_utc]
     fehlend = [n for n in zukunft if any(i not in ids for i in plan["slots"][n]["mc_ids"])]
@@ -1338,6 +1377,17 @@ def selbsttest():
     plan3 = {"slots": {"tiktok-y": {"format": "tiktok", "termin_utc": "2099-01-01T08:00:00Z", "status": "reserviert", "reserviert_um": "2098-12-31T10:50:00Z", "mc_ids": []}}}
     abgleichen(plan3, [ein], datetime(2098, 12, 31, 12, 30, tzinfo=UTC))
     ok(plan3["slots"]["tiktok-y"]["status"] == "geplant" and plan3["slots"]["tiktok-y"]["mc_ids"] == [4711], f"reservierter Slot nicht adoptiert: {plan3['slots']['tiktok-y']}")
+    # 16b. 16.12.2026: Ersatz per PUT (neue Id, gleicher Termin) wird adoptiert; zwei Kandidaten am selben Termin = mehrdeutig → nichts
+    _e1 = dict(ein, id=5001, providers=[{"network": "pinterest"}], pinterestData={"boardId": "x"})
+    plan4 = {"slots": {"pin-z": {"format": "pin", "termin_utc": "2099-01-01T08:00:00Z", "status": "geplant", "mc_ids": [4000]}}}
+    ersatz_adoptieren(plan4, [_e1], datetime(2098, 12, 31, 12, 30, tzinfo=UTC))
+    ok(plan4["slots"]["pin-z"]["mc_ids"] == [5001], f"Ersatz nicht adoptiert: {plan4['slots']['pin-z']}")
+    plan5 = {"slots": {"pin-z": {"format": "pin", "termin_utc": "2099-01-01T08:00:00Z", "status": "geplant", "mc_ids": [4000]}}}
+    ersatz_adoptieren(plan5, [_e1, dict(_e1, id=5002)], datetime(2098, 12, 31, 12, 30, tzinfo=UTC))
+    ok(plan5["slots"]["pin-z"]["mc_ids"] == [4000], f"mehrdeutiger Ersatz adoptiert: {plan5['slots']['pin-z']}")
+    plan6 = {"slots": {"pin-z": {"format": "pin", "termin_utc": "2099-01-01T08:00:00Z", "status": "geplant", "mc_ids": [4000]}}}
+    ersatz_adoptieren(plan6, [dict(_e1, providers=[{"network": "tiktok"}])], datetime(2098, 12, 31, 12, 30, tzinfo=UTC))
+    ok(plan6["slots"]["pin-z"]["mc_ids"] == [4000], "Eintrag eines fremden Netzes darf nicht als Ersatz gelten")
     # 17. Shop nicht lesbar → Prüfer meldet «blind» (kein Löschen, aber sichtbar)
     global storefront
     alt_sf = storefront

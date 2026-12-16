@@ -19,6 +19,9 @@ const MIT = new RegExp(R.mit_kontext, 'i');
 const NICHT = new RegExp(R.nicht_teil_en, 'gi');
 const KAT = new RegExp(R.kat_teil, 'i');
 const KOPF = R.kopf_woerter || 3;
+const ENDE = new RegExp('^' + R.kompositum_ende, 'i');
+const PACK = new RegExp(R.packliste, 'is');
+const GENERISCH = new RegExp(R.geraet_generisch_en, 'i');
 export const KANARIEN = R.kanarien;
 
 export function geraeteKlasse(titel) {
@@ -29,6 +32,7 @@ export function geraeteKlasse(titel) {
   for (const [k, de] of KL) {
     const g = new RegExp(de.source, 'gi');
     for (const m of t.matchAll(g)) {
+      if (!ENDE.test(t.slice(m.index + m[0].length))) continue;   // «Laptopfach»: Gerätewort nur Wortanfang
       if (FUER.test(t.slice(Math.max(0, m.index - 40), m.index))) continue;
       return k;
     }
@@ -49,16 +53,34 @@ export function teilTreffer(en, klasse) {
     if (MIT.test(vor)) continue;
     const nach = s.slice(m.index + m[0].length, m.index + m[0].length + 6);
     const direkt = !!(gen && new RegExp('(?:' + gen.source + ')\\s*$', 'i').test(vor.trim()));
-    const kopf = m.index < kopfEnde || direkt || /^\s+for\b/.test(nach);
+    let kopf = m.index < kopfEnde || direkt;   // («mount for home» am Namensende ist Merkmal, kein Teil — «for»-Regel 16.12. gestrichen)
+    if (m[0].trim().startsWith('accessor') && m.index >= kopfEnde) kopf = false;   // CJ-Katalograuschen am Namensende
     raus.push([m[0].trim(), kopf]);
   }
   return raus;
 }
 
 const fmt = g => String(Number(g)).replace(/\.0+$/, '');
-export function teilAlsGeraet(titel, en = '', kat = '', gramm = null) {
+export function packlisteTeil(beschreibung, klasse) {
+  const t = String(beschreibung || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const m = t.match(PACK);
+  if (!m) return '';
+  const liste = m[1].split(/product\s+image|\bnote\b/i)[0].toLowerCase();
+  const kl = KL.find(x => x[0] === klasse);
+  if ((kl && kl[2].test(liste)) || GENERISCH.test(liste)) return '';
+  // NUR eine einzige Position zählt («Rack * 1») — siehe Python-Zwilling.
+  const teile = liste.split(/[,+;/，]|\band\b|\*\s*\d+\s*\w*|\b[x×]\s*\d+\s*\w*|\b\d+\s*[x×*]/).filter(x => x && /[a-z]{3}/.test(x));
+  if (teile.length !== 1 || teile[0].trim().split(/\s+/).length > 3) return '';
+  const s = teile[0].replace(NICHT, ' ');
+  const w = s.match(new RegExp(TEIL.source, 'i'));
+  return w ? w[0].trim() : '';
+}
+
+export function teilAlsGeraet(titel, en = '', kat = '', gramm = null, beschreibung = '') {
   const k = geraeteKlasse(titel);
   if (!k) return { stufe: '', klasse: null, grund: '' };
+  const pk = beschreibung ? packlisteTeil(beschreibung, k) : '';
+  if (pk) return { stufe: 'stark', klasse: k, grund: 'packliste:' + pk };
   const minG = KL.find(x => x[0] === k)[3];
   const klein = gramm !== null && gramm !== undefined && Number(gramm) > 0 && Number(gramm) < minG;
   const tt = en ? teilTreffer(en, k) : [];
@@ -67,11 +89,11 @@ export function teilAlsGeraet(titel, en = '', kat = '', gramm = null) {
   if (tt.length) gr.push('cj-teil:' + tt.slice(0, 3).map(x => x[0]).join('/'));
   if (klein) gr.push(`gewicht:${fmt(gramm)}<${minG}`);
   if (katTeil && tt.length) gr.push('kat-teil');
-  if (tt.some(x => x[1]) || (tt.length && (klein || katTeil))) return { stufe: 'stark', klasse: k, grund: gr.join(' ') };
+  if (tt.some(x => x[1]) || (tt.length && klein)) return { stufe: 'stark', klasse: k, grund: gr.join(' ') };
   if (klein || tt.length) return { stufe: 'verdacht', klasse: k, grund: gr.join(' ') };
   return { stufe: '', klasse: k, grund: '' };
 }
 
 export function kanarienFehler() {
-  return KANARIEN.filter(([t, en, kat, g, soll]) => teilAlsGeraet(t, en, kat, g).stufe !== soll);
+  return KANARIEN.filter(([t, en, kat, g, soll, besch]) => teilAlsGeraet(t, en, kat, g, besch).stufe !== soll);
 }
