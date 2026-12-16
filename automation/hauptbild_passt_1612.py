@@ -13,7 +13,12 @@ ABLAUF (die Vision-Beurteilung macht die SITZUNG mit dem Read-Werkzeug auf die K
   python3 automation/hauptbild_passt_1612.py --anwenden PLAN.json                # Trockenlauf
   SCHARF=1 python3 automation/hauptbild_passt_1612.py --anwenden PLAN.json       # schreibt, liest zurück
   SCHARF=1 python3 automation/hauptbild_passt_1612.py --zurueck                  # Reihenfolge/Status/Tags aus der Sicherung zurück
+  python3 automation/hauptbild_passt_1612.py --quittieren                       # nach der Sichtung: (Produkt, Erstbild) → dropship/_hauptbild_passt_gesichtet.tsv
+  python3 automation/hauptbild_passt_1612.py --wache                            # Zeile «HAUPTBILD-SICHT: n von 300 … ungesichtet» (nur lesen)
+  python3 automation/hauptbild_passt_1612.py --sammeln --nur-offen              # nächste Sichtung: nur neue/geänderte Top-Seiten
   python3 automation/hauptbild_passt_1612.py --selbsttest
+WAS AUTOMATISCH GEHT: Sammeln, Bögen, Wächter-Zeile, Anwenden eines Plans. WAS NICHT: das Urteil «passt/passt nicht» — das braucht eine Sitzung,
+die die Bögen ansieht (kein Bildmodell im Skript; titel_bild_wache.py mit Gemini ist eine andere Klasse: Titel falsch, nicht Bild falsch).
 
 PLAN.json = [{"id": "...", "aktion": "vorn"|"draft"|"pruefen", "typ": "anderes|collage|detail|overlay|tabelle", "ziel_media": "gid://…" (nur vorn), "grund": "…"}]
   vorn    → productReorderMedia: das gesichtete gute Bild an Position 1 (fail-closed: Erstbild noch dasselbe wie beim Sammeln, Ziel READY, Kante ≥ 500 px)
@@ -37,10 +42,13 @@ KAND = os.path.join(HB_DIR, "kandidaten.json")
 SICHERUNG = os.path.join(REPO, "dropship", "_hauptbild_fix_vor_1612.jsonl")
 QUITTUNG = os.path.join(REPO, "dropship", "_textbild_geprueft.txt")
 LEDGER = os.path.join(REPO, "dropship", "_hauptbild_passt_geprueft.tsv")
+GESICHTET = os.path.join(REPO, "dropship", "_hauptbild_passt_gesichtet.tsv")
 LAND = "session_country IN ('Switzerland', 'Liechtenstein')"
 MIN_KANTE = 500
 # drei gesichtete GUTE Hauptbilder (16.12., Bogen 1): dürfen nie markiert werden
-KANARIEN = {}  # wird nach der Sichtung gefüllt: {"Produkt-ID": "Titel"}
+KANARIEN = {"15454601576833": "Herren-Uhr mit Automatikwerk",
+            "15510967910785": "Quarz-Edelstahl-Uhr mit Kalenderfunktion",
+            "15427282633089": "Tasse bedrucken & selbst gestalten · dein Foto"}
 
 
 def handle_aus_pfad(pfad):
@@ -228,6 +236,13 @@ def anwenden(pfad, scharf):
         k = kand[e["id"]]
         if p["status"] != "ACTIVE":
             print(f'überspringen {e["id"]}: Status {p["status"]}'); continue
+        if e["aktion"] == "vorn":
+            try:
+                from bildtausch_sperre import ist_gesperrt
+                if ist_gesperrt(handle=k["handle"], gid=p["id"]):
+                    print(f'überspringen {e["id"]}: Google-Bildtausch-Sperre'); continue
+            except ImportError:
+                pass
         erst = (p.get("featuredMedia") or {}).get("id")
         if erst != k["erst"]:
             print(f'überspringen {e["id"]}: Erstbild seit dem Sammeln geändert'); continue
@@ -283,6 +298,41 @@ def zurueck():
         print("zurück", z["id"], z["aktion"])
 
 
+def gesichtet():
+    if not os.path.exists(GESICHTET):
+        return set()
+    return {tuple(l.split("\t")[:2]) for l in open(GESICHTET, encoding="utf-8") if l.strip() and not l.startswith("#")}
+
+
+def quittieren():
+    """nach der Sichtung: alle Kandidaten (Produkt, aktuelles Erstbild) als gesichtet vermerken."""
+    alt = gesichtet()
+    neu = 0
+    with open(GESICHTET, "a", encoding="utf-8") as f:
+        for a in json.load(open(KAND)):
+            p = live(a["id"])
+            erst = (p.get("featuredMedia") or {}).get("id") or ""
+            if (a["id"], erst) not in alt:
+                f.write(f'{a["id"]}\t{erst}\t{time.strftime("%Y-%m-%d")}\n'); neu += 1
+    print(f"{neu} Produkte als gesichtet quittiert → {GESICHTET}")
+
+
+def offen_filtern(kand, ges):
+    """rein: Kandidaten, deren (ID, Erstbild) noch nicht gesichtet ist."""
+    return [a for a in kand if (a["id"], a.get("erst") or "") not in ges]
+
+
+def wache(tage, top):
+    """Zeile für den Tagesbericht: wie viele der meistbesuchten Produktseiten zeigen ein noch ungesichtetes Hauptbild?"""
+    global KAND
+    KAND = os.path.join(HB_DIR, "wache.json")
+    sammeln(tage, top)
+    offen = offen_filtern(json.load(open(KAND)), gesichtet())
+    zeichen = "⚠️ " if len(offen) >= 10 else ""
+    print(f"{zeichen}HAUPTBILD-SICHT: {len(offen)} von {top} meistbesuchten Produktseiten ({tage} T) mit ungesichtetem Hauptbild"
+          + (" → Sitzung: --sammeln --nur-offen, --boegen, Read" if offen else " ✓"))
+
+
 def selbsttest():
     ok = True
 
@@ -306,6 +356,7 @@ def selbsttest():
     for kid in KANARIEN:
         t(f"Kanarie {kid} abgelehnt", any("Kanarienvogel" in x for x in plan_pruefen([{"id": kid, "aktion": "pruefen"}], {kid: {"erst": "", "bilder": []}})), True)
     t("Kanarien gesetzt (3)", len(KANARIEN), 3)
+    t("offen_filtern", [x["id"] for x in offen_filtern([{"id": "1", "erst": "a"}, {"id": "2", "erst": "b"}], {("1", "a"), ("2", "x")})], ["2"])
     print("SELBSTTEST", "OK" if ok else "FEHLER")
     return ok
 
@@ -318,6 +369,16 @@ if __name__ == "__main__":
         tage = int(a[a.index("--tage") + 1]) if "--tage" in a else 30
         top = int(a[a.index("--top") + 1]) if "--top" in a else 300
         sammeln(tage, top)
+        if "--nur-offen" in a:
+            k = offen_filtern(json.load(open(KAND)), gesichtet())
+            for n, x in enumerate(k, 1):
+                x["nr"] = n
+            json.dump(k, open(KAND, "w"), ensure_ascii=False, indent=1)
+            print(f"davon ungesichtet: {len(k)}")
+    elif a[0] == "--quittieren":
+        quittieren()
+    elif a[0] == "--wache":
+        wache(30, 300)
     elif a[0] == "--boegen":
         boegen()
     elif a[0] == "--galerie":

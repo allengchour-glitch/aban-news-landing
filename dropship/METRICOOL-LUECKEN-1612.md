@@ -51,3 +51,6 @@ Ausgeführt: `SCHARF=1 --pruefen` (nur Adoption, 0 Löschungen — nach Sichtung
   zurück; die nächsten Reels gehen dank 48-h-Vorrang zuerst an YouTube 17.12. 07:20 und IG/FB 17.12. 12:15 (Bild-Reel: FB normal, YT/IG nur Ersatz ≤ 1/Tag).
 - TikTok 23.12. und Karussell 23.12. offen (Vorrat).
 - Threads nur auf Betreiber-Wort (Video-Zwilling = neues Format).
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~22:30 UTC)
+**Bestanden.** `getScheduledPosts` 17.–19.12. (Europe/Zurich) selbst gelesen: 24 Einträge — Pinterest 12 Pins, TikTok 9 Videos (mp4), Instagram 3 Karussells (5–8 Bilder, Futterball 17.12., Nachtlicht 18.12., Bauchformer 19.12.). Facebook, YouTube, IG-Reel, Threads 0 (deckt sich mit dem Bericht, Ursache Video-Vorrat). **Kein Einzelbild-Beitrag, keine Bild-Story** → nichts gelöscht. 24 verschiedene Produkte, keins doppelt im Fenster; Pins je genau einmal in `_pinterest_pins.txt`, Video-Basenames je einmal in `_posted_media.txt`. Alle 24 Produkte ACTIVE (Shopify, gelesen).

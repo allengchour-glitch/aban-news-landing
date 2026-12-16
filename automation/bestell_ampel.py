@@ -120,7 +120,7 @@ def unversandt_warnung(stati, h):
 # freightCalculate die Linie anbietet. Nur Hinweis, nichts wird blockiert; quittiert wird je LX in dropship/_drohne_equick_quittiert.txt
 # (eine LX-Nummer je Zeile, z. B. nach bestätigtem Linienwechsel im CJ-Ticket).
 import re as _re
-DROHNE_AKKU = _re.compile(r"drohne|quadcopter|quadrocopter|\bfpv\b|powerbank|ersatz-?akku|akku-?pack|lipo", _re.I)
+DROHNE_AKKU = _re.compile(r"drohne|quadcopter|quadrocopter|\bfpv\b|powerbank|ersatz-?akku|akku-?pack|\blipo\b(?!-?laser)", _re.I)   # 16.12. Prüfer: «lipo» traf Lipolyse/Lipo-Laser/Lipobalm
 EQ_QUITTUNG = os.path.join(REPO, "dropship", "_drohne_equick_quittiert.txt")
 
 
@@ -527,6 +527,9 @@ def selbsttest():
                (drohne_equick_warnung(["8K Drohne"], {"LX1066": {"tracking": "EQKPT1", "status": "DELIVERED"}}), ""),               # angekommen
                (drohne_equick_warnung(["Kinder-Telefonuhr mit vielen Sprachen"], {"LX1062": _eq}), ""),                             # Uhr ≠ Drohne
                (drohne_equick_warnung(["LED Wasserwellen Projektionsleuchte"], {"LX1065": _eq}), ""),
+               (drohne_equick_warnung(["Lipo-Laser Bauchgurt Lipolyse"], {"LX1": _eq}), ""),                                      # Prüfer 16.12.: Beauty ≠ LiPo
+               (drohne_equick_warnung(["Lipobalm Pflege"], {"LX1": _eq}), ""),
+               (drohne_equick_warnung(["LiPo Akku 3S 2200mAh"], {"LX1": _eq}) != "", True),
                (drohne_equick_warnung(["8K Drohne"], {"LX1066": _eq}, {"LX1066"}), ""),                                           # quittiert
                (drohne_equick_warnung(["8K Drohne"], {}), "")]                                                                   # noch kein Auftrag
     ebuf = io.StringIO()

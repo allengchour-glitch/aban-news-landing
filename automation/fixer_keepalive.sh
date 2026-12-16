@@ -4359,6 +4359,18 @@ JSON
       echo "$(date -u +%H:%M) besucht_specs_vorn gestartet"
     fi
   fi
+  # HAUPTBILD-SICHT (16.12.2026, Klasse «Hauptbild passt nicht»): zählt täglich, wie viele der 300 meistbesuchten Produktseiten (30 T)
+  # ein Hauptbild zeigen, das noch keine Sitzung gesichtet hat (dropship/_hauptbild_passt_gesichtet.tsv). Nur lesen; das Urteil braucht
+  # eine Sitzung (Kontaktbögen + Read), Anleitung im Kopf von automation/hauptbild_passt_1612.py. Zeile steht in /tmp/hauptbild_sicht.log.
+  HBS=/tmp/hauptbild_sicht.log
+  if [ -f "$REPO/automation/hauptbild_passt_1612.py" ]; then
+    HBS_ALTER=$(( $(date +%s) - $(stat -c %Y "$HBS" 2>/dev/null || echo 0) ))
+    if [ "$HBS_ALTER" -gt 72000 ]; then
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_hauptbild_sicht.lock; flock -n 9 || exit 0; exec > \"$HBS\" 2>&1; \
+           HB_DIR=/tmp/hauptbild_sicht timeout 900 python3 automation/hauptbild_passt_1612.py --wache < /dev/null" 9>&- & )
+      echo "$(date -u +%H:%M) hauptbild_sicht gestartet"
+    fi
+  fi
   SB=/tmp/cj_specs_backfill.log
   if [ -f "$REPO/automation/cj_specs_backfill.mjs" ] && [ -f "$REPO/dropship/_cj_specs_prio.txt" ]; then
     SB_ALTER=$(( $(date +%s) - $(stat -c %Y "$SB" 2>/dev/null || echo 0) ))
