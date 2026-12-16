@@ -49,6 +49,12 @@
 
 
 
+## 2026-12-16 19:30 · 🛒 Merchant-Sperren: Merchant sperrt 35 Overlay-Produkte, product.feedback kennt 19; 54 von 126 Sperren sind alte Varianten
+- **GEMESSEN (HYPD, nur lesen):** 126 gesperrte Angebote Free Listings CH. Seite nicht verfügbar 51 (48 Produkte, alle DRAFT und aus dem Google-Kanal), Overlay 58 (35 Produkte), Gutschein-Pflichtattribut 5, Tabak 6, Bild zu klein 2, Tiere 2, Babyartikel 2. **54 der 126 Angebote gehören zu Varianten, die es im Shop nicht mehr gibt** (CJ legt Varianten neu an, Google behält das alte Angebot bis zum Ablauf). Ein Merchant-Fehler beweist also keinen Shop-Fehler: zuerst prüfen, ob die Variante noch lebt.
+- **Lücke:** Alle Overlay-Werkzeuge lasen nur `_google_feedback_stand.json` (product.feedback) und sahen damit 16 der 35 gesperrten Produkte nie. Neu: `automation/merchant_overlay_tausch.py` (Stand aus HYPD → `dropship/_merchant_sperren_stand.json`, Plan → `_merchant_overlay_plan.json`), `google_overlay_sichtung.py boegen` liest die «variantenbild»-Fälle mit, `bildtausch_sperre` kennt `tausch-m`.
+- **GETAN:** 10 Variantenbilder an 7 Produkten gesichtet, zugeschnitten oder übermalt, zurückgelesen 10/10 READY. Damit sind 19 von 51 lebenden Overlay-Angeboten sauber. OCR-Ersatz für das Hauptbild: 0 von 4 bestanden die Sichtung (Infografik «4G net», Collage, Doppelbild) → SCHARF nur mit FREIGABE.
+- **OFFEN:** 18 Variantenbild-Produkte mit Masslinien oder Infografik; Nachmessung 19.12. mit HYPD. Bericht `dropship/MERCHANT-SPERREN-1612.md`.
+
 ## 2026-12-16 · 🧾 Kassen-Abbruch: Trichter, Rückhol-Mails, Versandsatz im Warenkorb
 30 T Menschen CH/LI: 1'367 Sitzungen → 77 Warenkorb (5,6 %) → 45 Kasse (58 %) → 16 Kauf (36 %); Handy Kasse→Kauf 30 %, Desktop 62 %. 14 abgebrochene Kassen, 9 echt (≈ CHF 553, alle mit Mail, 7 mit CH-Adresse, 4 davon ≥ CHF 50 = Abbruch bei Zahlung/Lieferdatum 4.–18. Jan). Klaviyo XEGbTB live, Bot-Filter seit 15.12. korrekt (nicht erneut angefasst). Handy-Kaufweg ohne kaputten Schritt; einziger eindeutiger Fehler: Warenkorb sagte «Gratis-Versand gesichert»/«CHF 4.90» UND «Versand wird beim Checkout berechnet» → 6 Locale-Schlüssel DE+FR auf «Preise in CHF.» (`automation/warenkorb_versandsatz_1612.py`, Sicherung `theme_backup/locales__*.vor-versandsatz-1612`, nachher per Kaufweg bestätigt). Lehre: Horizon-Standardsätze widersprechen eigenen Versandzeilen — nach jeder eigenen Versand-/Gratiszeile die Locale-Sätze im selben Block mitprüfen. Betreiber: Shopify-eigene Abbruch-Mail prüfen (Doppelversand). `dropship/KASSE-ABBRUCH-1612.md`
 
@@ -24379,3 +24385,8 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 ### Verschoben aus CLAUDE.md am 16.12.2026 (Kassen-Abbruch-Zeile, Grösse)
 - 2026-12-15 · 🎭 **«gesichtsmaske» im Importer-Mapper machte Staub-/Sport-/Kostümmasken zu Hautpflege (30 im Bestand). Ausnahme `cat_tags.istMaskeNichtHaut` + Kanarien, Bestand 30 → 0, Tageswache HAUTPFLEGE-MASKEN; Suchindex hinkt nach Schreiben ~1 min — Rücklesen per `product(id:)`.** `dropship/HAUTPFLEGE-MASKEN-1512.md`
+
+### Verschoben aus CLAUDE.md am 16.12.2026 (Merchant-Sperren-Zeile, Grösse)
+- 2026-12-15 · 🤝 **Von Codex gelernt (20 Lehren Social/Video/Ads, `dropship/CODEX-LEHREN-SOCIAL-1512.md`); «Link in Bio»-Regal folgt jetzt automatisch den Posts (`bio_regal_sync.py`, stündlich); Codex-Aufträge `docs/CODEX-CLAUDE-ABSPRACHE-1512.md`. Geschenkkarte in Anlass-Kollektionen immer zuerst.**
+- 2026-12-15 · **Kaufmessung** · App und eigenes Pixel getrennt lesen. v1 hat das richtige Ads-Ziel. Echter Empfang bleibt offen. Journal und R471.
+- 2026-12-15 · **Schmuck im Hochformat** · Je Foto fokussieren. Bei Cascade schneidet die Mitte Modell 1 bereits bei 2:3 an. Suche „Cascade“ im Vault.

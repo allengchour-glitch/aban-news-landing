@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🛒 **Merchant-Sperren: 35 Overlay-Produkte im Merchant, nur 19 in product.feedback; 54 von 126 Sperren betreffen Varianten, die es nicht mehr gibt. Klasse aus Merchant (`merchant_overlay_tausch.py`, Stand per HYPD), 10 Variantenbilder gesichtet und zugeschnitten (19/51 Angebote), Nachmessung 19.12.** `dropship/MERCHANT-SPERREN-1612.md`
 - 2026-12-16 · 📣 **Karussell-Bauer kannte die Poster-Sperren nicht (rueckhol-Tag, gemeinsames Produkt-Ledger) → 5 tote «ready»-Sets verstopften den Vorrat, Vorrats-Block war auf «bis 30.11.» datiert. Jetzt gleiches Muster + Gleichlauf-Test `test_karussell_sperre.py`; Video-Vorrat (reels_seed 0 ready) bleibt der Engpass.** `dropship/SOCIAL-GESUNDHEIT-1612.md`
 - 2026-12-16 · ⌚ **Uhren ohne Warenkorb sind nicht zu teuer: 8 Uhren (≥3 S/14 T) geprüft, 0 Senkungen. Automatik 43.90 gegen Markt 63.87, Chronograph 35.90 gegen 39.77. Merchant hat für No-Name-Uhren keinen Benchmark; `shopping_top_products` liefert bei unklaren Begriffen eine allgemeine Liste. Werkzeug `uhren_preisvergleich.py` (Trockenlauf, noch kein Cron).** `dropship/UHREN-PREISVERGLEICH-1612.md`
 - 2026-12-16 · 🧾 **Kasse→Kauf 36 % (Handy 30 %), 9 echte Abbrüche/30 T, Klaviyo-Rückhol-Mail läuft; Warenkorb-Widerspruch «Versand wird beim Checkout berechnet» neben konkreter Versandzeile entfernt (DE+FR).** `dropship/KASSE-ABBRUCH-1612.md`
@@ -481,9 +482,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🧐 **Prüfer Uhren-Wasser: 102 Texte hatten zerbrochene Sätze nach dem Ausschneiden («Die Uhr somit …», Stichpunkt «Design») + 4 übersehene Aussagen («im Wasser», «Wassersport») → Regel `satz_kaputt` (Py+JS), aus Sicherungen neu geschrieben, Nachscan 0/0.** `GEDAECHTNIS-JOURNAL.md` 16.12. 🧐
 - 2026-12-16 · ⌚ **Uhren-Wasseraussagen nur mit Datenblatt-Wert: 546 Uhren gesäubert (175 Titel ohne «wasserdicht», ≤3 ATM = «nicht zum Schwimmen», ohne Wert = «kein Prüfwert»), Regel `data/uhren_wasser_regel.json` in Importer (`wasserSicher`) + cj_specs; 625 warten auf CJ, Tageslauf 150/Tag.** `automation/uhren_wasser_beleg.py`
 - 2026-12-16 · 🖨️ **Druck-Lieferzeit im Produkttext folgt dem Versandprofil: 7–14 nur im Profil «Druck auf Bestellung», sonst 10–20 (Regel `automation/druck_lieferzeit_regel.py` in allen vier Schreibern); aktiv «7–14» 472 → 47, Wächter «KOPFBLOCK=KASSE» in versand_transit_wache.** `dropship/DRUCK-LIEFERZEIT-1612.md`
-- 2026-12-15 · **Kaufmessung** · App und eigenes Pixel getrennt lesen. v1 hat das richtige Ads-Ziel. Echter Empfang bleibt offen. Journal und R471.
-- 2026-12-15 · **Schmuck im Hochformat** · Je Foto fokussieren. Bei Cascade schneidet die Mitte Modell 1 bereits bei 2:3 an. Suche „Cascade“ im Vault.
-- 2026-12-15 · 🤝 **Von Codex gelernt (20 Lehren Social/Video/Ads, `dropship/CODEX-LEHREN-SOCIAL-1512.md`); «Link in Bio»-Regal folgt jetzt automatisch den Posts (`bio_regal_sync.py`, stündlich); Codex-Aufträge `docs/CODEX-CLAUDE-ABSPRACHE-1512.md`. Geschenkkarte in Anlass-Kollektionen immer zuerst.**
 
 
 

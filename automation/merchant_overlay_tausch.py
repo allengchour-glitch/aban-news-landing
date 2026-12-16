@@ -15,7 +15,7 @@ VERFAHREN je Produkt mit Overlay-Sperre (Free Listings, CH):
   0. Nur ACTIVE, im Google-Kanal, ohne Tag google-gesperrt-*, nicht in bildtausch_sperre (bewusst gesetzter Tausch) → sonst «skip».
   1. Gesperrtes Bild = Variantenbild der gesperrten Variante, sonst Hauptbild (so baut die App image_link; additionalImageLinks
      sind bei uns leer — gemessen am Angebot Grillabdeckung 16.12.).
-  1b. Gibt es KEINE der gesperrten Varianten mehr im Shop → «veraltet» (GEMESSEN 16.12.: 7 der 35 Overlay-Produkte, dazu alle
+  1b. Gibt es KEINE der gesperrten Varianten mehr im Shop → «veraltet» (GEMESSEN 16.12.: 54 von 126 gesperrten Angeboten, darunter 7 Overlay-Angebote; dazu alle
      image_too_small/live_animals/local_requirements/Gutschein-Angebote; Google lässt sie auslaufen) — nichts zu tun.
   2. Trägt eine gesperrte Variante ein EIGENES Bild → «variantenbild» (Fall für google_overlay_sichtung.py, Sitzungssichtung).
      Umsortieren wirkt dort nicht (Tor 14.10. in google_bild_tausch.py).
