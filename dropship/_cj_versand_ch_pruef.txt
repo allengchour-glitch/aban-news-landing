@@ -21339,3 +21339,5 @@ diamant-malerei-5d-016960	1433996325510320128	16	9.02	ok	landeseite
 digitales-olbild-110720	1423334513932636160	3	9.61	ok	landeseite
 digitales-olgemalde-zum-ausmalen-606720	1423333972695453696	3	9.61	ok	landeseite
 digitales-olgemalde-nach-zahlen-265088	1422982453437534208	3	9.61	ok	landeseite
+anti-spionage-detektor-505536	1374923407778516992	7	7.01	ok	landeseite
+nackenmassagegerat-mit-warmefunktion-70c23c	28A668B8-07EE-4739-8A71-14CF7B0B3452	7	8.28	ok	landeseite
