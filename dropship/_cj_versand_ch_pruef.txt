@@ -21098,3 +21098,6 @@ bohemian-stil-wellenring-618000	2608040915101619000	16	4.36	ok	landeseite
 tailliertes-maxikleid-mit-print-615900	2608050102341616500	16	9.29	ok	landeseite
 midi-strickkleid-mit-stehkragen-und-langen-arm-602100	2608041321191603000	16	11.64	ok	landeseite
 off-shoulder-gestreiftes-kurzarmkleid-615800	2608041245531616500	16	11.64	ok	landeseite
+elegantes-damenkleid-mit-geometrischem-muster-604700	2608041129101605300	16	9.29	ok	landeseite
+bohemian-kleid-mit-v-ausschnitt-613600	2608041119471614500	16	10.55	ok	landeseite
+chiffon-maxi-abendkleid-mit-one-shoulder-desig-611500	2608040759391612100	16	11.00	ok	landeseite
