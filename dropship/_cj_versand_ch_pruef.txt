@@ -21312,3 +21312,6 @@ schnelltrocknendes-kleid-612300	2608060540331613000	16	8.73	ok	landeseite
 western-denim-suede-quasten-slim-fit-langarmkl-626300	2608060536011627000	16	10.55	ok	landeseite
 blumenkleid-mit-elastischer-taille-610100	2608061016491610600	16	9.29	ok	landeseite
 leichtes-tencel-kleid-630400	2608060853481631000	16	10.85	ok	landeseite
+franzosisches-nachthemd-aus-baumwolle-mit-spit-635100	2608060822431635900	16	11.92	ok	landeseite
+figurbetontes-flounce-tragerkleid-638900	2608060803281639600	16	8.35	ok	landeseite
+geblumtes-baumwollhemd-mit-stickerei-618500	2608060859561619100	16	7.43	ok	landeseite

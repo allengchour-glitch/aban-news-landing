@@ -1100,3 +1100,11 @@ pid:16776627487111
 slug:sportwagen-bausatz-aus-kunststoffbausteinen
 pid:15430345425281
 slug:echtleder-henkeltasche-milano-weiches-rindsleder
+pid:16776557068679
+slug:weihnachtsdeko-heissluftballon-fur-decke-40-90
+pid:16776240824711
+slug:whiskyglas-mit-doppelwand-180-ml-1d0406
+pid:16775749730695
+slug:totenkopf-tasse-doppelwandig-400-ml-f2fa66
+pid:16775624556935
+slug:karomuster-schal
