@@ -36,3 +36,23 @@ Live gegengelesen (Konto 2, 2 Aufrufe): M22 6K/3 Akkus nach CH heute YunExpress 
 ## Offen
 - Ob CJ «YunExpress Sensitive» für Drohnen nach CH wirklich annimmt, ist noch nicht belegt (LX1063 YT = andere Ware). Kommt eine YunExpress-Drohne zurück, die Zeile `YunExpress Sensitive` in die Sperrliste schreiben. Dann bleibt nur Z und die CJ-Mail.
 - LX1064/LX1066 sind schon angelegt (equick). Dafür gilt weiter die Ampel-Warnung und das Ticket vom 16.12.
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~23:00 UTC)
+**Ergebnis: bestanden nach einer Korrektur.**
+
+- **Befund, behoben:** Der Test war zu breit. «Drohnen-Tragetasche», «Kameratasche für Drohne», «Drohnenpropeller», «Drohnen-Landeplatz», «Drohnen-Display-Ständer», «Powerbank-Tasche» und «Schutzhülle für … Powerbank» zählten als Drohne bzw. Akkupack. Im Katalog-Export (`/tmp/export.jsonl`) waren das 14 von 131 Treffern. Eine solche Bestellung wäre ohne Not über die teurere Linie gegangen oder gar nicht angelegt worden.
+  - Neu: `versand_risiko.ist_text()` / `ist_zubehoer_ohne_akku()`. Zubehör zählt nur dann nicht, wenn es der Kopf des Titels ist, also bei einem Kompositum hinter dem Risikowort, bei «<Zubehör> für … Drohne» oder wenn der Titel auf das Zubehör endet und kein «mit/inkl./und» davorsteht. Zudem darf der Titel kein Akku-Wort tragen (akku/batterie/LiPo/mAh). Fehlt diese Bedingung, gilt fail-closed.
+  - So bleiben «Drohne mit Tragetasche», «Mini-Drohne im Koffer-Design», «Ersatzakku für Drohne» und «Drohnen-Akku-Ladegerät» in der Klasse.
+  - Dazu deckt die Klasse jetzt auch «Drone» (englisch, «Mini-Drone mit Gestensensorik» fehlte bisher) und «Ersatz Akku» bzw. «Akku Pack» mit Leerzeichen ab.
+- **Aufrufstellen:** Bestellmotor (Warenname), `bestell_ampel.drohne_equick_warnung` und `cj_nachfrage_queue` (equick-Fälle) prüfen jetzt über `ist_text`. Vorher riefen sie direkt `DROHNE_AKKU.search` auf, dort hätte die Korrektur also nicht gewirkt.
+- **Kanarien:** 27 Katalogtitel (`TITEL_FAELLE`) und 2 Rang-Fälle (YunExpress Sensitive schlägt eine billigere andere YT-Linie, eine YT-Linie allein wird gewählt).
+- **Mutationsprobe:**
+  - Zubehör-Ausnahme aus → 14 Fehler.
+  - Rang 3→2 für YT/Yun → 1 Fehler. Vorher überlebte diese Mutation.
+  - Mehrpreis-Schwelle 99 → 1 Fehler.
+  - Sperrliste leer → rot (Gegenprobe des Bauers).
+- **Selbsttests:** versand_risiko, cj_order_engine, cj_nachfrage_queue, bestell_ampel und cj_zahlung_offen sind alle OK.
+  - Die Ampel warnt live weiter für LX1064 und LX1066, beide sind echte Drohnen.
+- **Engine-Kopie der Zahlungswache:** `cj_order_engine.py` und `versand_risiko.py` liegen neu in `scratchpad/engine/` und in `scratchpad/engine/repo/automation/` (cmp gleich, vorher = HEAD). Der Selbsttest dort ist OK.
+- **Trockenlauf** `DRY=1 lauf_alle.py`: 6 offen, alle schon angelegt bzw. Fortura. Kein Auftrag, keine Vorab-Datei, das Ledger der Kopie ist unverändert.
+- **Offen bleibt:** «FPV Racing … Paddle Blade» (englischer Propeller) zählt weiter zur Klasse. Das ist fail-closed und unschädlich.

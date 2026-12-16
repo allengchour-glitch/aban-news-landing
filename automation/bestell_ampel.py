@@ -120,13 +120,13 @@ def unversandt_warnung(stati, h):
 # freightCalculate die Linie anbietet. Nur Hinweis, nichts wird blockiert; quittiert wird je LX in dropship/_drohne_equick_quittiert.txt
 # (eine LX-Nummer je Zeile, z. B. nach bestätigtem Linienwechsel im CJ-Ticket).
 import re as _re
-from versand_risiko import DROHNE_AKKU   # 16.12.2026: EINE Regel mit dem Bestellmotor (cj_order_engine wählt für diese Klasse keine equick-Linie)
+from versand_risiko import DROHNE_AKKU, ist_text as drohne_text   # 16.12.2026: EINE Regel mit dem Bestellmotor (cj_order_engine wählt für diese Klasse keine equick-Linie)
 EQ_QUITTUNG = os.path.join(REPO, "dropship", "_drohne_equick_quittiert.txt")
 
 
 def drohne_equick_warnung(texte, eintraege, quittiert=()):
     """texte = Titel/Variantentitel der Positionen; eintraege = {lx: watch-Eintrag}. → Warnzusatz oder ''."""
-    if not any(DROHNE_AKKU.search(t or "") for t in texte):
+    if not any(drohne_text(t) for t in texte):   # Zubehör ohne Akku (Drohnen-Tasche) zählt nicht
         return ""
     lx = [k for k, e in eintraege.items() if str(e.get("tracking") or "").upper().startswith("EQK")
           and e.get("status") in ("CREATED", "IN_CART", "UNPAID", "UNSHIPPED", "SHIPPED") and k not in quittiert]

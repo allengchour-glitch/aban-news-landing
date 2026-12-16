@@ -21,7 +21,17 @@ import os
 import re
 
 # Gemeinsamer Test (vorher nur in bestell_ampel.py). «lipo» ohne Wortgrenze traf Lipolyse/Lipo-Laser/Lipobalm (Prüfer 16.12.).
-DROHNE_AKKU = re.compile(r"drohne|quadcopter|quadrocopter|\bfpv\b|\buav\b|powerbank|power bank|ersatz-?akku|akku-?pack|\blipo\b(?!-?laser)", re.I)
+DROHNE_AKKU = re.compile(r"drohne|\bdrones?\b|quadcopter|quadrocopter|\bfpv\b|\buav\b|powerbank|power bank|ersatz[- ]?akku|akku[- ]?pack|\blipo\b(?!-?laser)", re.I)
+# Prüfer 16.12.: Zubehör OHNE Akku («Drohnen-Tragetasche», «Kameratasche für Drohne», «Drohnenpropeller», «Powerbank-Tasche») ist keine
+# Drohne. Gilt nur, wenn der Titel kein Akku-Wort trägt (Ersatzakku/Ladegerät mit Akku/LiPo bleiben in der Klasse = fail-closed) und das
+# Zubehör der KOPF ist: Kompositum hinter dem Risikowort, «<Zubehör> für … Drohne» oder Titelende auf Zubehör ohne «mit/inkl./und» davor.
+_RISIKO_WORT = r"(?:drohnen?|drones?|quadc?r?o?copter|fpv|uav|powerbank|power ?bank)"
+_ZUB = r"(?:tasche|taschen|koffer|rucksack|case|bag|hülle|huelle|propeller|propellerschutz|schutzring|landeplatz|landepad|halterung|ständer|staender|aufkleber|sticker|abdeckung|blades?)"
+_AKKU_WORT = re.compile(r"akku|batterie|\blipo\b|\d\s*mah\b", re.I)
+_ZUB_KOMPOSITUM = re.compile(r"(?<![a-zäöü])" + _RISIKO_WORT + r"-?[\wäöü-]*?" + _ZUB + r"(?![a-zäöü])", re.I)
+_ZUB_FUER = re.compile(r"^(?P<links>.*?)\s(?:für|fuer|for)\s(?P<rechts>.*)$", re.I)
+_ZUB_ENDE = re.compile(r"[\wäöü-]*" + _ZUB + r"\W*$", re.I)
+_MIT = re.compile(r"\b(?:mit|inkl|inklusive|und|plus|with)\b|[+&]", re.I)
 
 _HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ.get("REPO") or os.path.dirname(_HIER)
@@ -35,9 +45,30 @@ YUN_YT = re.compile(r"\byun|\byt\b", re.I)                                    # 
 MEHRPREIS_MAX_USD = 6.0
 
 
+def ist_zubehoer_ohne_akku(t):
+    """True = Titel nennt die Drohne/Powerbank nur als Ziel eines Zubehörs ohne Akku (Tasche, Propeller, Ständer …)."""
+    t = t or ""
+    if _AKKU_WORT.search(t):
+        return False
+    if _ZUB_KOMPOSITUM.search(t):
+        return True
+    m = _ZUB_FUER.match(t)
+    if m and re.search(_ZUB, m.group("links"), re.I) and not DROHNE_AKKU.search(m.group("links")) and DROHNE_AKKU.search(m.group("rechts")):
+        return True
+    r = DROHNE_AKKU.search(t)
+    if r and _ZUB_ENDE.search(t[r.end():]) and not _MIT.search(t[r.end():]):
+        return True
+    return False
+
+
+def ist_text(t):
+    """EIN Positionstext (Titel + Variante) → Drohne/Akkupack? Zubehör ohne Akku zählt nicht."""
+    return bool(DROHNE_AKKU.search(t or "")) and not ist_zubehoer_ohne_akku(t)
+
+
 def ist_drohne_akku(texte):
     """texte = Titel/Variantentitel der Positionen → True, wenn mindestens eine Position eine Drohne oder ein Akkupack ist."""
-    return any(DROHNE_AKKU.search(t or "") for t in texte or [])
+    return any(ist_text(t) for t in texte or [])
 
 
 def _n(s):
@@ -164,9 +195,27 @@ def kanarien(sperre):
          wahl(_o([("CJPacket Liquid Line", 16.75, "5-10"), ("PostNL", 21.11, "15-45"), ("CJPacket Postal", 21.99, "12-50")])) is None),
         ("Mehrpreis > USD 6 → Hinweis, Wahl bleibt", (lambda w: w[0] and w[0]["logisticName"] == "YunExpress Sensitive" and w[1] and "Marge prüfen" in w[1][0])(
             waehle_drohne(_o([("CJPacket EQ Sensitive", 10.0, "6-10"), ("YunExpress Sensitive", 16.5, "8-17")]), sperre))),
+        ("Rang: YunExpress Sensitive vor billigerer anderer YT-Linie",
+         wahl(_o([("YunExpress Sensitive", 16.47, "8-17"), ("CJPacket YT Sensitive", 12.0, "8-15")])) == "YunExpress Sensitive"),
+        ("nur andere YT-Linie (Rang 3) → diese", wahl(_o([("CJPacket YT Sensitive", 12.0, "8-15"), ("CJPacket Sensitive", 9.0, "5-10")])) == "CJPacket YT Sensitive"),
         ("Lipo-Laser/Lipobalm keine Drohne", not ist_drohne_akku(["Lipo-Laser Bauchgurt Lipolyse", "Lipobalm Pflege"])),
         ("LiPo Akku 3S ja, UAV ja", ist_drohne_akku(["LiPo Akku 3S 2200mAh"]) and ist_drohne_akku(["Fernbedienung bürstenloses UAV"])),
     ]
+
+
+# Prüfer 16.12.: Titel aus dem Katalog-Export (gemessen). True = Risikoklasse, False = Zubehör ohne Akku / keine Drohne.
+TITEL_FAELLE = [
+    ("Drohne mit 3 Akkus", True), ("Ersatzakku für Drohne", True), ("Ersatz Akku für M22 Drohne", True), ("Akku-Pack 2000mAh", True),
+    ("Mini-Drone mit Gestensensorik", True), ("Mini-Drohne im Koffer-Design", True), ("Mini Quadrocopter mit Schutzring", True),
+    ("Drohne mit Tragetasche", True), ("Drohnen-Akku-Ladegerät mit USB-Adapter", True), ("Dual-Channel LiPo-Balancer-Ladegerät", True),
+    ("30W LED-Taschenlampe mit Zoom und Powerbank", True), ("Powerbank mit Kabel", True), ("M22 Drohne 6K · 3 Akkus", True),
+    ("Drohnen-Tragetasche", False), ("Drohnen-Aufbewahrungstasche aus Oxford-Stoff", False), ("Wasserdichter Drohnen-Rucksack", False),
+    ("Drohnenpropeller", False), ("Universal Drohnen-Landeplatz", False), ("Drohnen-Display-Ständer", False),
+    ("Roboterarm-Drohnen-Halterung", False), ("Wasserdichte Kameratasche für Drohne & Laptop", False),
+    ("Fotorucksack wasserdicht für SLR/Drohne", False), ("Propellerschutzring-Set für DJI FPV", False),
+    ("Umhängetasche für Drohne und Zubehör", False), ("Kompakte Powerbank-Tasche in Schwarz", False),
+    ("Schutzhülle für Anker 165W Powerbank", False), ("2S Drone Blue Schulter-Messenger Bag", False),
+]
 
 
 def selbsttest():
@@ -187,6 +236,8 @@ def selbsttest():
     ok("«wort: EQ» trifft nicht «Sequoia»-artige Teilwörter", not gesperrt("CJPacket Sequence", ["wort: EQ"]))
     for name, bed in kanarien(echt):
         ok("Kanarie: " + name, bed)
+    for t, soll in TITEL_FAELLE:
+        ok(f"Titel {'Klasse' if soll else 'kein Risiko'}: {t}", ist_text(t) is soll)
     # Gegenprobe: leere Sperrliste → mindestens eine Kanarie kippt (sonst prüft der Test die Sperrliste nicht)
     gekippt = [n for n, b in kanarien([]) if not b]
     ok(f"Gegenprobe Sperrliste leer → rot ({len(gekippt)} Kanarien kippen: {gekippt[:2]})", bool(gekippt))

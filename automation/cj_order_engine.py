@@ -805,7 +805,7 @@ def main(host=None):
             # (Z → YunExpress Sensitive → YT/Yun) ohne Sperrliste dropship/_versand_sperre_drohne.txt; keine erlaubte → NICHT anlegen, CJ-Mail vorab.
             wahl, dh = versand_risiko.waehle_drohne(opts)
             if wahl is None:
-                ware = next((t.strip() for t in texte if versand_risiko.DROHNE_AKKU.search(t)), "")
+                ware = next((t.strip() for t in texte if versand_risiko.ist_text(t)), "")
                 print(f"  {o['name']}: ⚠️ DROHNE: keine drohnentaugliche Linie → CJ-Mail (angeboten: "
                       f"{', '.join(str(x.get('logisticName')) for x in opts)}) — nicht angelegt", flush=True)
                 if not DRY:

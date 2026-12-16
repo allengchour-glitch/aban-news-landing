@@ -70,7 +70,7 @@ def faelle(nodes, watch, jetzt, quittiert=(), sd_von=None):
                 continue
             lx = [k for k in watch if k.startswith(f"LX{nr}")]
             texte = [f"{li.get('title') or ''} {li.get('variantTitle') or ''}" for li in lis]
-            drohne = any(BA.DROHNE_AKKU.search(t) for t in texte)
+            drohne = any(VR.ist_text(t) for t in texte)
             for k in lx:
                 e = watch[k] or {}
                 st, tr = e.get("status"), str(e.get("tracking") or "")
@@ -78,7 +78,7 @@ def faelle(nodes, watch, jetzt, quittiert=(), sd_von=None):
                 if BA.unversandt_warnung([st], h):
                     aus.append(dict(basis, grund="unshipped_5d", ware=""))
                 if drohne and tr.upper().startswith("EQK") and st in EQ_STATI and k not in quittiert:
-                    ware = next((t.strip() for t in texte if BA.DROHNE_AKKU.search(t)), "")[:60]
+                    ware = next((t.strip() for t in texte if VR.ist_text(t)), "")[:60]
                     aus.append(dict(basis, grund="drohne_equick", ware=ware))
         except Exception:  # noqa: BLE001  — ein kaputter Eintrag darf die anderen nicht verdecken
             continue
