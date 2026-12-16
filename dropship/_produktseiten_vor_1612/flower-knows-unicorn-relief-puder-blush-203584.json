@@ -1,0 +1,242 @@
+{
+ "id": "gid://shopify/Product/15508202586497",
+ "handle": "flower-knows-unicorn-relief-puder-blush-203584",
+ "title": "Flower Knows Unicorn Relief Puder-Blush",
+ "status": "ACTIVE",
+ "vendor": "LuxeStyle",
+ "productType": "Make-up",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "gb-google",
+  "google-behalten",
+  "kosmetik",
+  "makeup",
+  "mengenrabatt-a",
+  "rueckhol-0907",
+  "sort-puder-fixierspray",
+  "sort-rouge-bronzer-highlighter",
+  "sort-teint-make-up",
+  "varianten-nachgezogen-1025"
+ ],
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der Flower Knows Unicorn Relief Puder-Blush ist ein vielseitiges Produkt, das deinem Teint mehr Frische und Farbe verleiht. Mit seiner feinen Textur lässt sich der Blush mühelos auftragen und verblenden, für ein natürliches und strahlendes Finish. Erhältlich in sechs bezaubernden Farbtönen, von zarten Perlmutt-Nuancen bis hin zu lebhaften Pfirsich- und Rosatönen, passt er sich jedem Hautton an und sorgt für einen gesunden Glow. Die kompakte Grösse von 72x60x21mm macht ihn zum idealen Begleiter für unterwegs.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Verbessert den Teint sichtbar</li>\n\n<li>Kompakte Grösse: 72x60x21mm</li>\n<li>Einfache Anwendung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "onlineStoreUrl": "https://luxestyle.ch/products/flower-knows-unicorn-relief-puder-blush-203584",
+ "seo": {
+  "title": "Flower Knows Unicorn Puder-Blush kaufen Schweiz | LuxeStyle",
+  "description": "Flower Knows Unicorn Relief Puder-Blush in der Schweiz bestellen. Versand ab CHF 4.90, gratis ab CHF 50, Zahlung mit TWINT oder Klarna."
+ },
+ "options": [
+  {
+   "name": "Farbe",
+   "values": [
+    "Schneefrostperle",
+    "Kirschblütenallee",
+    "Honigsüßtee",
+    "Halbreifpfirsich",
+    "Froströse"
+   ]
+  }
+ ],
+ "media": {
+  "nodes": [
+   {
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0f267446-14fc-4107-bc32-06cfe68c6cbf.jpg?v=1787272510",
+     "altText": "Flower Knows Unicorn Relief Puder-Blush – Bild 2 | LuxeStyle",
+     "width": 800,
+     "height": 800
+    }
+   },
+   {
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/097585fc-4e46-436d-bc0a-ee059b898564.jpg?v=1787272509",
+     "altText": "Flower Knows Unicorn Relief Puder-Blush | LuxeStyle",
+     "width": 1500,
+     "height": 1500
+    }
+   },
+   {
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ba7a1c72-f3d3-4ab8-a51b-23253b079e39.jpg?v=1787272510",
+     "altText": "Flower Knows Unicorn Relief Puder-Blush – Bild 3 | LuxeStyle",
+     "width": 800,
+     "height": 800
+    }
+   },
+   {
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b2f0f4a1-c35a-40d8-aa42-cc6d2e2440de.jpg?v=1787272511",
+     "altText": "Flower Knows Unicorn Relief Puder-Blush – Bild 4 | LuxeStyle",
+     "width": 800,
+     "height": 800
+    }
+   },
+   {
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d9144fda-082d-4fe7-be7d-f830fda1fab3.jpg?v=1787272511",
+     "altText": "Flower Knows Unicorn Relief Puder-Blush – Bild 5 | LuxeStyle",
+     "width": 800,
+     "height": 800
+    }
+   },
+   {
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5d905055-0751-489c-a494-bfff0fa56049.jpg?v=1787272511",
+     "altText": "Flower Knows Unicorn Relief Puder-Blush – Bild 6 | LuxeStyle",
+     "width": 800,
+     "height": 800
+    }
+   },
+   {
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f3687e97-f7ae-411f-848b-10ef23421cb4.jpg?v=1787272510",
+     "altText": "Flower Knows Unicorn Relief Puder-Blush – Bild 7 | LuxeStyle",
+     "width": 800,
+     "height": 800
+    }
+   }
+  ]
+ },
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/67948425806215",
+    "title": "Schneefrostperle",
+    "sku": "CJCZ166564701AZ",
+    "price": "35.90",
+    "compareAtPrice": null,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schneefrostperle"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948425838983",
+    "title": "Kirschblütenallee",
+    "sku": "CJCZ166564703CX",
+    "price": "35.90",
+    "compareAtPrice": null,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Kirschblütenallee"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948425871751",
+    "title": "Honigsüßtee",
+    "sku": "CJCZ166564704DW",
+    "price": "35.90",
+    "compareAtPrice": null,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Honigsüßtee"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948425904519",
+    "title": "Halbreifpfirsich",
+    "sku": "CJCZ166564705EV",
+    "price": "35.90",
+    "compareAtPrice": null,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Halbreifpfirsich"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948425937287",
+    "title": "Froströse",
+    "sku": "CJCZ166564706FU",
+    "price": "35.90",
+    "compareAtPrice": null,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Froströse"
+     }
+    ]
+   }
+  ]
+ },
+ "metafields": {
+  "nodes": [
+   {
+    "namespace": "mm-google-shopping",
+    "key": "gender",
+    "value": "unisex"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "age_group",
+    "value": "adult"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "condition",
+    "value": "new"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_product",
+    "value": "true"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "google_product_category",
+    "value": "Health & Beauty > Personal Care > Cosmetics > Makeup > Face Makeup > Blushes & Bronzers"
+   },
+   {
+    "namespace": "global",
+    "key": "title_tag",
+    "value": "Flower Knows Unicorn Puder-Blush kaufen Schweiz | LuxeStyle"
+   },
+   {
+    "namespace": "global",
+    "key": "description_tag",
+    "value": "Flower Knows Unicorn Relief Puder-Blush in der Schweiz bestellen. Versand ab CHF 4.90, gratis ab CHF 50, Zahlung mit TWINT oder Klarna."
+   },
+   {
+    "namespace": "judgeme",
+    "key": "badge",
+    "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> Keine Bewertungen </span> </div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "widget",
+    "value": "<div></div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "review_widget_data",
+    "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Flower Knows Unicorn Relief Puder-Blush\",\"product_external_id\":15508202586497,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0f267446-14fc-4107-bc32-06cfe68c6cbf.jpg?v=1787272510\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-09-07T17:52:55Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+   },
+   {
+    "namespace": "shopify",
+    "key": "color-pattern",
+    "value": "[\"gid://shopify/Metaobject/1940736901511\"]"
+   }
+  ]
+ },
+ "translations": []
+}

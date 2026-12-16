@@ -1065,3 +1065,6 @@ slug:herren-crossbody-tasche-aus-rindsleder-schwarz
 slug:bildreel-mini-tischstaubsauger-17-5-6-7-cm-c321e0
 pid:16800052937095
 slug:mini-tischstaubsauger-17-5-6-7-cm-c321e0
+name:uformmemoryschaumkissen
+pid:16807205863815
+slug:u-form-memory-schaumkissen
