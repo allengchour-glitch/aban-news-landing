@@ -3084,10 +3084,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (21:44 UTC)",
-   "letzter_versuch": "2026-12-16T21:44:39Z",
+   "grund": "Vorrat leer (22:01 UTC)",
+   "letzter_versuch": "2026-12-16T22:01:02Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T21:44:39Z",
+   "reserviert_um": "2026-12-16T22:01:02Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -3197,6 +3197,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T21:45:58Z",
+ "stand": "2026-12-16T22:01:09Z",
  "version": 1
 }

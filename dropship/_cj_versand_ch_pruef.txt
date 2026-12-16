@@ -21584,3 +21584,10 @@ gold-verzierte-kette-632200	2608071121321634200	16	4.50	ok	landeseite
 silberne-perlenkette-609200	2608070847461609900	16	4.55	ok	landeseite
 geburtsstein-armband-617000	2608070232041617600	16	4.40	ok	landeseite
 edler-armband-611700	2608061205101612300	16	4.50	ok	landeseite
+geburtsstein-ring-set-616200	2608070155311617300	16	4.50	ok	landeseite
+doppelring-mit-verbindung-614900	2608060716281615500	16	4.50	ok	landeseite
+schmetterlingsring-617600	2608060150121618300	16	4.66	ok	landeseite
+kupfer-zirkon-ring-615800	2608051335441616600	16	4.50	ok	landeseite
+pferdeauge-ring-619000	2608051328261619700	16	4.50	ok	landeseite
+minimalistischer-schmuck-set-606000	2608070922481600300	16	4.60	ok	landeseite
+midikleid-mit-blumenmuster-im-porzellan-stil-603000	2608071513221603700	16	9.29	ok	landeseite
