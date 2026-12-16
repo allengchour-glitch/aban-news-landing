@@ -15690,6 +15690,46 @@ void main() {
     if (c.open) add();
     else c.on('open', add);
   }
+  async function raceNetwork() {
+    const iceServers = [{ urls: 'stun:stun.l.google.com:19302' }];
+    const config = { iceServers, sdpSemantics: 'unified-plan' };
+    try {
+      // Öffentlicher Dienst und Beispielschlüssel aus www.metered.ca/tools/openrelay/ (Static Auth).
+      // Das zeitlich begrenzte TURN-Ticket enthält weder Raumcode noch Fahrerdaten.
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        'raw',
+        enc.encode('openrelayprojectsecret'),
+        { name: 'HMAC', hash: 'SHA-1' },
+        false,
+        ['sign'],
+      );
+      const nonce = crypto.getRandomValues(new Uint32Array(2));
+      const suffix = Array.from(nonce, (v) => v.toString(16).padStart(8, '0')).join('');
+      const username = floor(Date.now() / 1000) + 21600 + ':' + suffix;
+      const mac = await crypto.subtle.sign('HMAC', key, enc.encode(username));
+      const credential = btoa(String.fromCharCode(...new Uint8Array(mac)));
+      const relay = 'staticauth.openrelay.metered.ca';
+      const urls = [
+        'turn:' + relay + ':80',
+        'turn:' + relay + ':443',
+        'turns:' + relay + ':443',
+        'turn:' + relay + ':443?transport=tcp',
+      ];
+      const server = { urls, username, credential };
+      try {
+        new RTCPeerConnection({ iceServers: [server] }).close();
+      } catch {
+        // Einige WebKit-Versionen lehnen die TCP-Abfrage ab. UDP und TLS bleiben möglich.
+        urls.pop();
+        new RTCPeerConnection({ iceServers: [server] }).close();
+      }
+      iceServers.push(server);
+    } catch {
+      // Ohne WebCrypto oder TURN bleibt die Direktverbindung verfügbar.
+    }
+    return { secure: true, config };
+  }
   async function connect(host, recovery = null) {
     if (peer || live || $('home').hidden) return;
     if (!recovery && !host && !validCode.test(codeField.value.trim().toUpperCase()))
@@ -15731,8 +15771,10 @@ void main() {
     $('seriesBoard').hidden = $('roomSettings').hidden = true;
     $('reward').hidden = $('toGarage').hidden = true;
     $('table').replaceChildren();
-    say(recovery ? 'Zurück in Raum ' + room + ' …' : 'Verbinde …');
-    waiting = setTimeout(() => stop('Zeitüberschreitung. Code und Netzwerk prüfen.'), 20000);
+    say(recovery ? 'Zurück in Raum ' + room + ' …' : 'Online-Spiel wird geladen …');
+    const loadError = 'Online-Spiel konnte nicht geladen werden. Lade die Seite neu.';
+    waiting = setTimeout(() => stop(loadError), 10000);
+    let opt;
     try {
       if (!window.Peer)
         await new Promise((ok, no) => {
@@ -15743,16 +15785,58 @@ void main() {
           document.head.append(e);
         });
       if (id !== gen) return;
-      const rid = 'aban-nitro-v4-' + room,
-        opt = { secure: true };
-      const p = (peer = host ? new Peer(rid, opt) : new Peer(opt));
+      if (!window.RTCPeerConnection) return stop('Für Online-Rennen braucht dein Browser WebRTC.');
+      opt = await raceNetwork();
+    } catch {
+      return stop(loadError);
+    }
+    if (id !== gen) return;
+    const rid = 'aban-nitro-v4-' + room;
+    const token = () => Array.from({ length: 4 }, () => rand().toString(16).padStart(8, '0')).join('');
+    const networkError = 'Raumvermittlung nicht erreichbar. Prüfe dein Netz und versuche es erneut.';
+    const channelError =
+      'Keine Verbindung zum Gastgeber. Lasst das Spiel offen und probiert WLAN statt Mobilfunk oder umgekehrt.';
+    function start(second) {
+      if (id !== gen) return;
+      clearTimeout(waiting);
+      say(second ? 'Zweiter Versuch für Raum ' + room + ' …' : 'Verbinde mit der Raumvermittlung …');
+      let p;
+      try {
+        // Eine eigene Gast-ID erspart eine zusätzliche Anfrage und trennt die beiden Versuche.
+        p = peer = new Peer(host ? rid : 'coast-guest-' + token(), opt);
+      } catch {
+        return stop(loadError);
+      }
       watchSignal(p, id);
+      const current = () => id === gen && p === peer;
+      function retry(reason) {
+        if (!current()) return;
+        if (host || second || roomReady) return stop(reason);
+        // Erst die alten Rückrufe entwerten. destroy() kann sofort close auslösen.
+        peer = link = null;
+        stopReconnect?.();
+        stopReconnect = null;
+        clearTimeout(waiting);
+        p.destroy();
+        say('Verbindung stockt. Zweiter Versuch für Raum ' + room + ' …');
+        waiting = setTimeout(() => start(true), 750);
+      }
+      function deadline(ms, reason) {
+        clearTimeout(waiting);
+        waiting = setTimeout(() => retry(reason), ms);
+      }
+      deadline(8000, networkError);
       p.on('error', (e) => {
-        if (id !== gen) return;
+        if (!current()) return;
         // EXPIRE betrifft nur einen einzelnen Gast. Der Raum bleibt offen.
         if (host && (e.type === 'peer-unavailable' || e.type === 'webrtc')) return;
-        if (roomReady && ['network', 'socket-error', 'socket-closed', 'server-error', 'unavailable-id'].includes(e.type))
-          return;
+        if (roomReady && e.type === 'unavailable-id') return;
+        if (['network', 'socket-error', 'socket-closed', 'server-error'].includes(e.type)) {
+          // Ein kurzer Abbruch der Vermittlung darf laufende Datenkanäle nicht schließen.
+          if (roomReady) return;
+          return retry(networkError);
+        }
+        if (e.type === 'webrtc') return retry(channelError);
         const msg = {
           'peer-unavailable': recovery?.race
             ? 'Der Gastgeber muss den Raum zuerst fortsetzen. Versuche es danach erneut.'
@@ -15760,14 +15844,12 @@ void main() {
           'unavailable-id': recovery
             ? 'Der Raum ist noch offen. Wechsle zum ursprünglichen Spiel-Tab oder versuche es gleich noch einmal.'
             : 'Dieser Raumcode ist belegt. Erstelle einen neuen Raum.',
-          network: 'Verbindung unterbrochen. Prüfe dein Netz und versuche es erneut.',
-          webrtc: 'Keine direkte Verbindung möglich. Versuche es in einem anderen Netz.',
         };
         stop(msg[e.type] || 'Online-Fehler · ' + e.type);
       });
       if (host) p.on('connection', (c) => attach(c, id));
       p.on('open', () => {
-        if (id !== gen) return;
+        if (!current()) return;
         if (host) {
           clearTimeout(waiting);
           if (roomReady) return;
@@ -15777,33 +15859,47 @@ void main() {
           return;
         }
         if (link) return;
-        let key =
-          tickets[rid] || Array.from({ length: 4 }, () => rand().toString(16).padStart(8, '0')).join('');
+        say((second ? 'Zweiter Versuch · ' : '') + 'Verbinde mit Raum ' + room + ' …');
+        deadline(second ? 12000 : 8500, channelError);
+        let key = tickets[rid] || token();
         try {
           key = sessionStorage.getItem(rid) || key;
           sessionStorage.setItem(rid, key);
         } catch {}
         tickets[rid] = key;
-        const c = (link = p.connect(rid, {
-          metadata: { key, paint: career.paint, name: racerName, helmet },
-          serialization: 'json',
-          reliable: true,
-        }));
+        try {
+          link = p.connect(rid, {
+            metadata: { key, paint: career.paint, name: racerName, helmet },
+            serialization: 'json',
+            reliable: true,
+          });
+        } catch {
+          return retry(channelError);
+        }
+        const c = link;
+        if (!c) return retry(channelError);
         c.on('data', (v) => {
-          if (id === gen) receive(v);
+          if (current()) receive(v);
         });
-        const lost = () =>
+        const lost = () => {
+          if (!current()) return;
+          if (!roomReady) return retry(channelError);
           stop(
             live
               ? 'Verbindung unterbrochen. Sobald der Gastgeber wieder da ist, tippe auf „Online fortsetzen“.'
               : 'Verbindung unterbrochen. Warte kurz, bis der Gastgeber wieder da ist.',
           );
+        };
         for (const e of ['close', 'error']) c.on(e, lost);
-        c.on('open', () => watchConnection(c, lost));
+        c.on('open', () => {
+          if (!current() || roomReady) return;
+          say('Verbunden. Warte auf die Fahrerliste …');
+          deadline(5500, 'Keine aktuellen Renndaten. Ladet beide die Seite neu und erstellt einen neuen Raum.');
+        });
+        watchConnection(c, lost);
       });
-    } catch {
-      stop('Online-Modul nicht geladen. Solo ist verfügbar.');
     }
+    start(false);
   }
   $('mode').onchange = select;
   $('solo').onclick = () => {
