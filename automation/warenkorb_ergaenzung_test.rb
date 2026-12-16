@@ -49,9 +49,10 @@ h = run(korb([pos(99, 3000), pos(98, 5000, ship: false)]))
 ok('Ware 30 + Karte 50: Rest 20.00', h.include?('CHF 20.00'))
 h = run(korb([pos(99, 2700, tags: ['mengenrabatt-a']), pos(97, 2160, tags: ['mengenrabatt-a'])], total: 4374, sub: 4860))
 ok('Mengenrabatt: Rest = max(55.56−48.60, ⌈(50−43.74)·10/9⌉) = 6.96', h.include?('CHF 6.96'))
+ok('Mischkorb MR 30 + normal 25 = 55.00 (Hinweis: gratis): keine Reihe', !run(korb([pos(99, 3000, tags: ['mengenrabatt-a']), pos(97, 2500)], total: 5500, sub: 5500)).include?('lx-wke__item'))
 h = run(korb([pos(99, 4880)]), loc: 'fr')
 ok('FR: Kopf + Knopf + /fr/cart/add', h.include?('Livraison gratuite pour <strong>CHF 1.20</strong> de plus') && h.include?('Ajouter') && h.include?('action="/fr/cart/add"') && !h.include?('Hinzufügen'))
 ok('Bild-Bedingung: Artikel 4 (1 Bild) und 5 (ausverkauft) nie', [2000, 3300, 4880].none? { |t| (ids(run(korb([pos(99, t)]))) & [4, 5]).any? })
-n = 15
+n = 16
 puts F.empty? ? "OK #{n}/#{n}" : "FEHLER: #{F.join(' | ')}"
 exit(F.empty? ? 0 : 1)

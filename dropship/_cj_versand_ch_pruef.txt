@@ -20697,3 +20697,5 @@ lockenstab-mit-mehrheitsheizstufe-608800	2608030936281609600	16	15.70	ok	landese
 mini-blumenvase-614200	2608040130401614900	11	48.39	ok	landeseite
 barcelona-kuhlschrankmagnet-601000	2608031349041601600	7	5.19	ok	landeseite
 sesselhusse-jacquard-stretch-636600	2608031139551637300	16	10.85	ok	landeseite
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+streifen-bluse-marbella-color-block-kurzarm	-	-	-	unklar keine CJ-SKU	landeseite

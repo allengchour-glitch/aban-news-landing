@@ -17,6 +17,9 @@
     {%- assign lx_wke_rest = cart.total_price | minus: lx_wke_dig -%}{%- assign lx_wke_rest = 5000 | minus: lx_wke_rest -%}
   {%- elsif lx_wke_chl -%}
     {%- assign lx_wke_rest = 0 -%}
+  {%- elsif cart.total_price >= 5000 -%}
+    {%- comment -%} Prüfer 16.12.: wie der Hinweis darüber — ab 50 nach Rabatt gratis, auch im gemischten Mengenrabatt-Korb (sonst «Für CHF 0.56 mehr» neben «Gratisversand inklusive»). {%- endcomment -%}
+    {%- assign lx_wke_rest = 0 -%}
   {%- elsif lx_wke_mr -%}
     {%- assign lx_wke_rest = 5556 | minus: cart.items_subtotal_price -%}
     {%- assign lx_wke_rest2 = 5000 | minus: cart.total_price | times: 10 | plus: 8 | divided_by: 9 -%}
