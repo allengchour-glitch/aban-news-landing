@@ -21420,3 +21420,5 @@ herren-xxl-outdoor-sandalen-623100	2503080540351623300	16	9.78	ok	landeseite
 herren-outdoor-sandalen-ubergrossen-629000	2503080533041629200	16	16.09	ok	landeseite
 bluetooth-lautsprecher-tasche-616100	2608070022221616900	7	6.70	ok	landeseite
 multi-kartenhalter-aus-metall-636300	2608070737081637500	16	6.17	ok	landeseite
+weichsohlige-sandalen-637900	2604090248381638200	16	10.24	ok	landeseite
+damen-slip-on-loafer-606500	2608060923361607700	16	11.90	ok	landeseite
