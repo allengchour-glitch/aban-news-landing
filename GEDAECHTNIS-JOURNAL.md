@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 ~23:35 UTC · 🧭 Desktop-Mega-Menü schlank + Plus-Symbole ohne Inline-SVG
+Nächste Stufe nach der Handy-Schublade. `automation/megamenue_schlank_1712.py` (Marke LX-MEGAMENUE-SCHLANK-1712): `mega-menu-list.liquid` rendert die 3. Ebene nur im Hydrierungs-Render (`section.index` leer), im Erst-Render Spaltenkopf + «Alle ansehen →»/«Tout voir →»; `header-drawer.liquid` 91 Plus-SVGs → `.lx-plus` (zwei `<i>`, base.css dreht sie wie die Pfade); `_header-menu.liquid` Skript zieht die Panelhöhe nach. Gemessen: Mega-Menü 161'910 → 102'853 B, 812 → 356 Links; je Seite −84 KB, `<a>` −456 (Startseite 1'246'476 → 1'162'666); HYPD br 177,7 → 168,4 KB. Browser 1280/390 px DE+FR: Menüs nach Hydrierung identisch (834/708 Links), 9×9 Links HTTP 200, keine neuen Konsolenfehler.
+**Lehre:** Horizons `header-menu.js` misst die Panelhöhe beim Hover und setzt den Clip (`--full-open-header-height`) nur dann; sein Beobachter für nachgeladene Inhalte läuft 500 ms und setzt nur `--submenu-height`. Wer den Inhalt eines Panels nach dem Hover wachsen lässt, muss beide Grössen nachziehen — erster Test zeigte ein bei 589 px abgeschnittenes Menü. Und: `<use>`-Symbole taugen nicht für Icons, die per CSS-Klasse animiert werden (Pfade im Schatten-Baum). `dropship/MEGAMENUE-SCHLANK-1712.md`
+
 ## 2026-12-16 ~23:15 UTC · 🔥 Hype-Reihe Silvester/Neujahr: 5 neue Themen, Haustierpullover raus
 Recherche (CJ Dez.-Liste, benable 2027-Reset, printway Jan. 2027, Forbes Vorsätze) → am Export gemessen: Pailletten-Outfit 44/7, Fitness-Tracker 18/11, Satin-Kissenbezug 32/18, Lichtwecker 2/2, Planer 6/2 (aktiv/brauchbar) NEU; Hals-Ventilator, Retro-Goggles RAUS; Thermobecher (Lebensmittelkontakt), Mütze-Schal-Set 3/1, Handyständer 7/0, Beschriftungsgerät 4/0 nicht. Kontaktbogen: IMILAB-Smartwatch (englische Infografik) und Planer mit «2025»-Cover → `hype-bild-schwach`. Scharf mit NUR_THEMEN: 5 neu, Reihe 83 → 87.
 **Lehre:** (1) Ein zweiter Volllauf am selben Tag nimmt je Thema NOCHMALS ein Produkt (PRO_THEMA zählt pro Lauf, nicht pro Reihe) → neue Themen nur mit `NUR_THEMEN`. (2) Komposita-Falle erneut: «Haustierpullover … Streifen» (Gestreifter Pullover) und «Tierkleid … Karomuster» (Karo) — Tier-Ausschluss muss «Haustier» UND «\bTier» nennen; «Planer» ist auch der Dickenhobel. (3) Ein Jahreszahl-Cover («2025») ist für eine Neujahrsreihe ein Bildfehler, den keine Kennzahl sieht. `dropship/HYPE-1712.md`
@@ -24607,3 +24611,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: 1 Einzeile(n) vom 16.12.2026 (📅), aus CLAUDE.md verschoben 17.12.2026 ~22:45 UTC (Platz für die 🍔-Zeile «Handy-Menü schlank», Index > 70 KB; Verschiebe-Liste: + 📅 16.12.)
 
 - 2026-12-16 · 📅 **Metricool-Lücken: TikTok-Planbeleg war Fehlalarm (kein `tiktokData.autoPublish`), Threads nicht mehr erwartet, ERSETZE-PUT gibt neue Id → `ersatz_adoptieren()`; Video-Slots in 48 h vor TikTok in 6 T, Karussell-Bauer probiert nach Fehlbau weiter. FB/YouTube warten auf Reel-Nachschub.** `dropship/METRICOOL-LUECKEN-1612.md`
+
+## 📚 Index-Archiv: 1 Einzeile vom 16.12.2026 (🔎 «Rizinus SEO-Titel»), aus CLAUDE.md verschoben 17.12.2026 ~23:35 UTC (Platz für die 🧭-Zeile «Mega-Menü schlank», Index > 70 KB; Verschiebe-Liste: + 🔎 16.12.)
+
+- 2026-12-16 · 🔎 **Rizinus SEO-Titel mit Preis + Ratgeber-FAQ (über Nacht/Dauer); Wächter `seo_preis_wache.py` (Preis im SEO = Variantenpreis).** `dropship/HYPD-MESSUNG-1612.md`

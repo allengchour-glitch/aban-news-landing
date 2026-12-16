@@ -104,6 +104,11 @@ MARKEN = [
     ("snippets/lx-warenkorb-ergaenzung.liquid", "collections['warenkorb-ergaenzung']", "Snippet der Warenkorb-Ergänzung liest die MANUAL-Kollektion warenkorb-ergaenzung — automation/warenkorb_ergaenzung_1612.py"),
     # 17.12.2026 Menü schlank (dropship/MENUE-SCHLANK-1712.md): Handy-Schublade rendert die 3. Ebene erst in der Hydrierung (eager_loading) — automation/menue_schlank_1712.py, Rückweg SCHARF=1 … --zurueck
     ("snippets/header-drawer.liquid", "LX-MENUE-SCHLANK-1712", "Handy-Menü: 3. Ebene erst im Hydrierungs-Render, Erst-Render «Alles in … ansehen» (−170 KB, −456 Links je Seite)"),
+    # 17.12.2026 Mega-Menü schlank (dropship/MEGAMENUE-SCHLANK-1712.md): 3. Ebene des Desktop-Mega-Menüs erst in der Hydrierung + Plus-Symbole ohne Inline-SVG — automation/megamenue_schlank_1712.py, Rückweg SCHARF=1 … --zurueck
+    ("snippets/mega-menu-list.liquid", "LX-MEGAMENUE-SCHLANK-1712", "Mega-Menü: 3. Ebene erst im Hydrierungs-Render, Erst-Render Spaltenkopf + «Alle ansehen»"),
+    ("snippets/mega-menu-list.liquid", "{%- endfor -%}{%- endif -%}", "Mega-Menü: Schalter lx_mm_schlank schliesst sauber"),
+    ("blocks/_header-menu.liquid", "LX-MEGAMENUE-SCHLANK-1712", "Mega-Menü: Höhe nach der Hydrierung nachziehen (sonst 3. Ebene abgeschnitten bei frühem Hover)"),
+    ("snippets/header-drawer.liquid", "LX-MEGAMENUE-SCHLANK-1712", "Handy-Schublade: Plus/Minus als CSS-Striche (.lx-plus) statt 91 Inline-SVGs"),
     ("snippets/header-drawer.liquid", "{%- endfor -%}{%- endif -%}", "Handy-Menü schlank: Schalter lx_me3_schlank umschliesst die 3.-Ebene-Schleife"),
     # 16.12.2026 Startseite schlank (HYPD-Hebel 5, dropship/STARTSEITE-SCHLANK-1612.md): alt-Texte statt alt="" (138 von 158 Bildern ohne alt) — automation/startseite_alt_1612.py, Rückweg SCHARF=1 … --zurueck
     ("sections/luxe-edit-home.liquid", "LX-STARTSEITE-SCHLANK-1612", "Startseiten-Bilder mit alt-Text (Produkttitel/Kachelname), Marke oben in der Section"),
