@@ -197,7 +197,8 @@ export function datenblattPaare(desc){
   for(let i=0;i<z.length;i++){
     const m=z[i].match(KEY); if(!m) continue;
     const k=norm(m[1]); let v=m[2].trim();
-    if(!v && i+1<z.length && z[i+1] && !KEY.test(z[i+1])){ v=z[i+1]; i++; }
+    // 16.12.2026: zwischen «<b>Packing list:</b>» und «Camera*1» stehen bei CJ oft Leerzeilen (Zeilenumbruch im HTML) — die nächste NICHT leere Zeile zählt.
+    if(!v){ let j=i+1; while(j<z.length && j<=i+3 && !z[j]) j++; if(j<z.length && z[j] && !KEY.test(z[j])){ v=z[j]; i=j; } }
     if(v) out.push([k,v]);
   }
   return out;
@@ -250,21 +251,49 @@ export function wasserTiefe(v){
 const PACK_DE={ watch:'Uhr', 'quartz watch':'Quarzuhr', 'mechanical watch':'Mechanische Uhr', 'automatic watch':'Automatikuhr', 'smart watch':'Smartwatch', smartwatch:'Smartwatch',
   wristwatch:'Armbanduhr', 'wrist watch':'Armbanduhr', bracelet:'Armband', necklace:'Halskette', ring:'Ring', 'watch box':'Uhrenbox', 'gift box':'Geschenkbox', box:'Box',
   'watch strap':'Uhrenarmband', strap:'Armband', 'instruction manual':'Anleitung', 'operation manual':'Anleitung', 'user manual':'Anleitung', manual:'Anleitung',
-  'charging cable':'Ladekabel', 'usb cable':'USB-Kabel', charger:'Ladegerät' };
+  'charging cable':'Ladekabel', 'usb cable':'USB-Kabel', charger:'Ladegerät',
+  // 16.12.2026 (Elektronik, Betreiber «spezifikationen zu wenig bei elektronik»): Gegenstände aus echten CJ-Packlisten von Drohnen, Kameras, Audio, Ladegeräten.
+  'aerial drone':'Drohne', drone:'Drohne', quadcopter:'Drohne', uav:'Drohne', aircraft:'Drohne', 'remote control':'Fernbedienung', remote:'Fernbedienung',
+  'remote controller':'Fernbedienung', screwdriver:'Schraubendreher', 'storage bag':'Aufbewahrungstasche', 'storage box':'Aufbewahrungsbox', 'data cable':'Datenkabel',
+  'usb charging cable':'USB-Ladekabel', 'type-c cable':'USB-C-Kabel', 'type c cable':'USB-C-Kabel', 'power adapter':'Netzteil', 'charging case':'Ladecase',
+  'charging box':'Ladecase', 'charging compartment':'Ladecase', earphones:'Ohrhörer', earphone:'Ohrhörer', earbuds:'Ohrhörer', headphones:'Kopfhörer', headset:'Headset',
+  speaker:'Lautsprecher', projector:'Projektor', camera:'Kamera', 'action camera':'Action-Kamera', 'waterproof case':'wasserdichtes Gehäuse', 'waterproof shell':'wasserdichtes Gehäuse',
+  bracket:'Halterung', tripod:'Stativ', 'lens cloth':'Reinigungstuch', 'cleaning cloth':'Reinigungstuch', lanyard:'Trageband', 'power bank':'Powerbank', powerbank:'Powerbank',
+  'wireless charger':'kabelloses Ladegerät', mouse:'Maus', keyboard:'Tastatur', 'usb receiver':'USB-Empfänger', receiver:'Empfänger', gamepad:'Controller', controller:'Controller',
+  'smart bracelet':'Fitnessarmband', 'mp3 player':'MP3-Player', 'vr glasses':'VR-Brille', 'color box':'Verpackungsbox', 'packing box':'Verpackungsbox',
+  'lithium battery':'Lithium-Akku', 'rechargeable battery':'Akku' };
+// Nur im Drohnen-Zusammenhang eindeutig («battery» einer Fernbedienung kann eine AAA-Batterie sein, «fan blade» gehört sonst zu einem Ventilator).
+const PACK_DROHNE={ battery:'Akku', batteries:'Akku', 'drone battery':'Akku', propeller:'Ersatzpropeller', propellers:'Ersatzpropeller', 'spare propeller':'Ersatzpropeller',
+  'spare propellers':'Ersatzpropeller', 'fan blade':'Ersatzpropeller', 'spare fan blade':'Ersatzpropeller', 'spare fan blades':'Ersatzpropeller', 'spare blades':'Ersatzpropeller', blade:'Ersatzpropeller', blades:'Ersatzpropeller' };
 // «Watch*1», «Quartz watch x1», «1X Quartz watch», «1* Bracelet / 1* Necklace» → «1 × Uhr». Ein unbekanntes Wort → KEINE Zeile (nie die halbe Packliste).
-export function lieferumfang(desc){
+export function lieferumfang(desc, ctx={}){
+  const drohne=!!ctx.drohne;
   for(const [k,v] of datenblattPaare(desc)){
     if(!/^(?:packing list|packaging list|package list|package contents?|package includes?|packing includes?|packing contents?)$/.test(k)) continue;
-    const teile=v.split(/\s*(?:[,;+\/]|\band\b)\s*/i).filter(Boolean); if(!teile.length||teile.length>6) return null;
-    const out=[];
-    for(const t of teile){
-      let n, nom, m=t.match(/^(\d{1,2})\s*[*x×]\s*(.+)$/i);
-      if(m){ n=Number(m[1]); nom=m[2]; }
-      else { m=t.match(/^(.+?)\s*[*x×]\s*(\d{1,2})\s*(?:pcs?|pieces?|stk\.?)?$/i); if(!m) return null; nom=m[1]; n=Number(m[2]); }
-      const de=PACK_DE[norm(nom)]; if(!de||n<1) return null;
-      out.push(`${n} × ${de}`);
-    }
-    return ['Lieferumfang', out.join(', ')];
+    let teile=v.split(/\s*(?:[,;+\/]|\band\b)\s*/i).filter(Boolean);
+    // 16.12.2026: CJ schreibt Packlisten auch ohne Trennzeichen («Remote control * 1 storage bag * 1 screwdriver * 1 …», M22-Drohne).
+    // Nur wenn die GANZE Zeile aus «Name * Zahl»-Paaren besteht, wird sie zerlegt — sonst bleibt es bei der alten Regel (keine Zeile).
+    if(teile.length===1 && /^(?:\s*[A-Za-z][A-Za-z \-]*?\s*[*x×]\s*\d{1,2}\s*(?:pcs?|pieces?)?\s*){2,}$/i.test(teile[0]))
+      teile=[...teile[0].matchAll(/([A-Za-z][A-Za-z \-]*?)\s*[*x×]\s*(\d{1,2})\s*(?:pcs?|pieces?)?(?=\s|$)/gi)].map(m=>`${m[1].trim()}*${m[2]}`);
+    // 16.12.2026: Steht vor der Packliste eine zweite, ungezählte Inhaltszeile («Package Contents: Camera, accessories, packaging» der Action-Kamera),
+    // gab die Funktion beim ersten Treffer auf. Jetzt: jede Inhaltszeile einzeln prüfen, die erste vollständig lesbare gilt (eine unlesbare bleibt verworfen).
+    const zeile=(()=>{
+      if(!teile.length||teile.length>8) return null;
+      const out=[];
+      for(const t of teile){
+        let n, nom, m=t.match(/^(\d{1,2})\s*[*x×]\s*(.+)$/i);
+        if(m){ n=Number(m[1]); nom=m[2]; }
+        else { m=t.match(/^(.+?)\s*[*x×]\s*(\d{1,2})\s*(?:pcs?|pieces?|stk\.?)?$/i); if(!m) return null; nom=m[1]; n=Number(m[2]); }
+        const key=norm(nom), de=PACK_DE[key] || (drohne ? PACK_DROHNE[key] : null); if(!de||n<1) return null;
+        out.push(`${n} × ${de}`);
+      }
+      // Drohnen: eine Packliste ohne die Drohne selbst (M22: nur Fernbedienung, Akku, Propeller …) liesse glauben, es komme keine Drohne;
+      // und wenn die Varianten die Akku-Zahl ändern («dual-electric», «two batteries»), stimmt «1 × Akku» nur für eine Variante → keine Zeile.
+      if(drohne && !out.some(x=>/× Drohne$/.test(x))) return null;
+      if(drohne && ctx.akkuVariiert && out.some(x=>/× (?:Akku|Lithium-Akku)$/.test(x))) return null;
+      return ['Lieferumfang', out.join(', ')];
+    })();
+    if(zeile) return zeile;
   }
   return null;
 }
@@ -295,6 +324,206 @@ export function uhrZeilen(desc, titel, mats=[]){
   const ORDER=['Gehäusedurchmesser','Gehäusebreite','Dicke','Armbandbreite','Armbandlänge','Gehäusematerial','Armbandmaterial','Schliessenmaterial','Uhrglas','Uhrwerk','Anzeige','Zifferblattform','Wasserdichtigkeit','Für'];
   return rows.sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
 }
+// ============================================================================================================
+// 16.12.2026 — Elektronik-Datenblatt (Betreiber «spezifikationen zu wenig bei elektronik»).
+// GEMESSEN (automation/elektronik_specs_1612.py): 5'718 aktive Elektronik-Produkte, nur 2'198 mit Faktenblock, Median 3 Zeilen
+// (Material, Gewicht, «Stromversorgung: Batterie/Akku»). URSACHE: extractSpecs kennt 20 Schlüssel, nimmt nur Schlüssel ohne Klammer/Komma
+// («Remote control distance (no interference, no obstruction): 1000 meters» fiel durch) und nur Werte, deren Wörter Einheiten sind
+// («about 120 minutes», «folded 12.8*10*5.5cm», «21 days or more»); Akku, Flugzeit, Reichweite, Bluetooth, Auflösung, Schutzklasse,
+// Anschluss hatten gar keinen Schlüssel. Regeln wie überall: NUR belegte Werte aus der CJ-Beschreibung, je Feld eine Pflicht-Einheit und eine
+// Plausibilitätsspanne, unbekannte Wörter → Zeile weg (fail-closed). Reichweite/Flugzeit/Flughöhe tragen «Herstellerangabe» (kein Werbeversprechen).
+// ============================================================================================================
+export function istDrohne(d, titel=''){
+  return /drone|quadcopter|\buav\b|rc helicopter|aircraft/i.test(String(d?.categoryName||'')+' '+String(d?.productNameEn||'')) || /drohne|quadrocopter|quadcopter/i.test(String(titel||''));
+}
+// Schlüssel (klein, ohne Klammer) → [Etikett, Art]. Art bestimmt Pflicht-Einheit und Normalisierung.
+const EL_KEYS={
+  'battery':['Akku','akku'], 'battery capacity':['Akku','akku'], 'battery specification':['Akku','akku'], 'battery specifications':['Akku','akku'], 'built-in battery':['Akku','akku'],
+  'drone battery':['Akku','akku'], 'aircraft battery':['Akku','akku'], 'body battery':['Akku','akku'], 'lithium battery capacity':['Akku','akku'], 'battery voltage':['Akku','akku'],
+  'remote control battery':['Akku Fernbedienung','akku'], 'remote controller battery':['Akku Fernbedienung','akku'],
+  'capacity':['Kapazität','kap'], 'rated capacity':['Kapazität','kap'], 'battery type':['Akkutyp','akkutyp'],
+  'charging time':['Ladezeit','zeit'], 'charge time':['Ladezeit','zeit'], 'full charge time':['Ladezeit','zeit'], 'charging duration':['Ladezeit','zeit'],
+  'flight time':['Flugzeit','zeit'], 'flying time':['Flugzeit','zeit'], 'flight duration':['Flugzeit','zeit'], 'single flight time':['Flugzeit','zeit'],
+  'remote control time':['Flugzeit','zeit-drohne'], 'endurance':['Laufzeit','zeit'], 'battery life':['Laufzeit','zeit'], 'usage time':['Laufzeit','zeit'], 'use time':['Laufzeit','zeit'],
+  'working time':['Laufzeit','zeit'], 'work time':['Laufzeit','zeit'], 'continuous working time':['Laufzeit','zeit'], 'battery endurance':['Laufzeit','zeit'],
+  'playback time':['Wiedergabezeit','zeit'], 'play time':['Wiedergabezeit','zeit'], 'playing time':['Wiedergabezeit','zeit'], 'music time':['Wiedergabezeit','zeit'], 'music playback time':['Wiedergabezeit','zeit'],
+  'talk time':['Gesprächszeit','zeit'], 'call time':['Gesprächszeit','zeit'], 'standby time':['Standby-Zeit','zeit'], 'standby':['Standby-Zeit','zeit'],
+  'remote control distance':['Reichweite','weite'], 'control distance':['Reichweite','weite'], 'remote distance':['Reichweite','weite'], 'transmission distance':['Reichweite','weite'],
+  'transmission range':['Reichweite','weite'], 'wireless distance':['Reichweite','weite'], 'bluetooth distance':['Reichweite','weite'], 'effective distance':['Reichweite','weite'],
+  'remote control range':['Reichweite','weite'], 'image transmission distance':['Bildübertragung','weite'],
+  'remote control altitude':['Flughöhe','hoehe'], 'flight altitude':['Flughöhe','hoehe'], 'flight height':['Flughöhe','hoehe'], 'flying height':['Flughöhe','hoehe'],
+  'bluetooth version':['Bluetooth','bt'], 'bluetooth':['Bluetooth','bt'], 'bt version':['Bluetooth','bt'], 'version':['Bluetooth','bt-nur-version'],
+  'wifi':['WLAN','wifi'], 'wi-fi':['WLAN','wifi'], 'wifi frequency':['WLAN','wifi'],
+  'resolution':['Auflösung','aufl'], 'display resolution':['Auflösung','aufl'], 'screen resolution':['Auflösung','aufl'], 'physical resolution':['Native Auflösung','aufl'],
+  'original resolution':['Native Auflösung','aufl'], 'native resolution':['Native Auflösung','aufl'], 'standard resolution':['Native Auflösung','aufl'],
+  'supported resolution':['Unterstützte Auflösung','aufl'], 'maximum supported resolution':['Unterstützte Auflösung','aufl'], 'max resolution':['Unterstützte Auflösung','aufl'],
+  'video resolution':['Video-Auflösung','aufl'], 'camera resolution':['Kamera-Auflösung','aufl'], 'camera pixels':['Kamera-Auflösung','aufl'], 'pixels':['Kamera-Auflösung','aufl'],
+  'pixel':['Kamera-Auflösung','aufl'], 'photo resolution':['Foto-Auflösung','aufl'], 'camera':['Kamera-Auflösung','aufl'],
+  'power':['Leistung','watt'], 'rated power':['Leistung','watt'], 'output power':['Leistung','watt'], 'max power':['Leistung','watt'], 'maximum power':['Leistung','watt'],
+  'power consumption':['Leistungsaufnahme','watt'], 'speaker power':['Leistung','watt'], 'horn power':['Leistung','watt'], 'wattage':['Leistung','watt'],
+  'input':['Eingang','elek'], 'input voltage':['Eingang','elek'], 'charging input':['Eingang','elek'], 'rated input':['Eingang','elek'],
+  'output':['Ausgang','elek'], 'output voltage':['Ausgang','elek'], 'rated output':['Ausgang','elek'], 'voltage':['Spannung','elek'], 'rated voltage':['Spannung','elek'],
+  'working voltage':['Spannung','elek'], 'operating voltage':['Spannung','elek'], 'charging voltage':['Ladespannung','elek'],
+  'waterproof grade':['Schutzklasse','ip'], 'waterproof level':['Schutzklasse','ip'], 'waterproof rating':['Schutzklasse','ip'], 'protection level':['Schutzklasse','ip'],
+  'protection grade':['Schutzklasse','ip'], 'ip rating':['Schutzklasse','ip'], 'ip grade':['Schutzklasse','ip'], 'ip level':['Schutzklasse','ip'], 'waterproof':['Schutzklasse','ip-nur-code'],
+  'charging interface':['Anschluss','port'], 'charging port':['Anschluss','port'], 'interface':['Anschluss','port'], 'interface type':['Anschluss','port'], 'port':['Anschluss','port'],
+  'charging method':['Laden','port'], 'charging mode':['Laden','port'], 'connection':['Verbindung','port'], 'connection method':['Verbindung','port'], 'connection type':['Verbindung','port'],
+  'screen size':['Bildschirmgrösse','zoll'], 'display size':['Bildschirmgrösse','zoll'], 'lcd screen size':['Bildschirmgrösse','zoll'],
+  'projection size':['Projektionsgrösse','zoll'], 'projection screen size':['Projektionsgrösse','zoll'], 'projection screen':['Projektionsgrösse','zoll'],
+  'light source life':['Lampen-Lebensdauer','stunden'], 'lamp life':['Lampen-Lebensdauer','stunden'], 'led life':['Lampen-Lebensdauer','stunden'],
+  'brightness':['Helligkeit','lumen'], 'luminous flux':['Helligkeit','lumen'], 'projection system':['Projektionstechnik','projtech'], 'display technology':['Projektionstechnik','projtech'],
+  'speaker unit':['Treibergrösse','mm'], 'horn size':['Treibergrösse','mm'], 'driver unit':['Treibergrösse','mm'], 'speaker size':['Treibergrösse','mm'], 'horn diameter':['Treibergrösse','mm'],
+  'frequency response':['Frequenzbereich','hz'], 'memory card':['Speicherkarte','karte'], 'tf card':['Speicherkarte','karte'], 'support memory card':['Speicherkarte','karte'], 'expansion card':['Speicherkarte','karte'],
+  'storage capacity':['Speicher','speicher'], 'memory':['Speicher','speicher'], 'storage':['Speicher','speicher'],
+  'product dimensions':['Masse','masse'], 'product size':['Masse','masse'], 'dimensions':['Masse','masse'], 'size':['Masse','masse'], 'body size':['Masse','masse'], 'item size':['Masse','masse'],
+  'unfolded size':['Masse (aufgeklappt)','masse'], 'folded size':['Masse (gefaltet)','masse'], 'expanded size':['Masse (aufgeklappt)','masse'],
+};
+// Schlüssel: «Wort (Klammer): Wert» — Komma in der Klammer erlaubt (datenblattPaare lässt solche Zeilen fallen).
+export function elektroPaare(desc){
+  const out=[]; const z=textZeilen(desc);
+  for(let i=0;i<z.length;i++){
+    const m=z[i].replace(/^\d{1,2}[.)]\s*/,'').match(/^([A-Za-z][A-Za-z0-9 \-\/&'.]{0,40}?)\s*(?:[（(]([^)）]{1,70})[)）])?\s*[:：]\s*(.*)$/);
+    if(!m) continue;
+    let v=m[3].trim(); if(!v){ let j=i+1; while(j<z.length && j<=i+3 && !z[j]) j++; if(j<z.length && z[j] && !/[:：]/.test(z[j])){ v=z[j]; i=j; } }
+    if(v) out.push([norm(m[1]).replace(/\.$/,''), (m[2]||'').toLowerCase().trim(), v]);
+  }
+  return out;
+}
+const EL_WORT_OK=/^(?:cm|mm|m|km|g|kg|ml|l|w|v|a|ma|mah|ah|wh|kwh|h|min|s|zoll|ca|hz|khz|ghz|db|lm|gb|mb|tb|tage|bis|zu|oder|mehr|und|dc|ac|max|je|nach|variante)$/i;
+export function elWert(v){
+  let s=String(v).replace(/&nbsp;/gi,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/\bmilliamp(?:ere)?s?\s*hours?\b/gi,'mAh').replace(/\bdays?\b/gi,'Tage').replace(/\bor more\b/gi,'oder mehr').replace(/\bor above\b/gi,'oder mehr')
+     .replace(/\bup to\b/gi,'bis zu').replace(/\blumens?\b/gi,'lm').replace(/\bmins?\b/gi,'minutes').replace(/\bhrs?\b/gi,'hours').replace(/\bmeter\b/gi,'meters');
+  s=einheiten(s);
+  s=s.replace(/(\d)\s*(?=(?:mAh|Wh|kWh|mA|V|W|A|h|Min\.|km|m|cm|mm|Zoll|Tage|GHz|kHz|Hz|lm|dB|kg|g|GB|MB|TB|s)\b)/gi,'$1 ')
+     .replace(/\b(mah)\b/gi,'mAh').replace(/\b(wh)\b/gi,'Wh').replace(/\b(ghz)\b/gi,'GHz').replace(/\b(khz)\b/gi,'kHz').replace(/\b(hz)\b/gi,'Hz').replace(/(\d )v\b/g,'$1V').replace(/(\d )w\b/g,'$1W').replace(/(\d )a\b/g,'$1A')
+     .replace(/(\d)\s*[-~]\s*(\d)/g,'$1–$2').replace(/\s*\*\s*/g,' × ').replace(/(?<=\d)\s*[x×]\s*(?=\d)/gi,' × ').replace(/\s+/g,' ').trim();
+  return s;
+}
+function elOk(s){ const w=s.replace(/[\d.,:;()\[\]×*\/–\-~≤≥<>%°"'′″+±]/g,' ').split(/\s+/).filter(x=>x.length>=1&&!/^\d/.test(x)); return w.every(x=>EL_WORT_OK.test(x.replace(/\.$/,''))); }
+const zahlen=s=>[...String(s).matchAll(/(\d+(?:\.\d+)?)/g)].map(m=>Number(m[1]));
+function zeitWert(v){
+  const s=elWert(v).replace(/\bMin\.(?=\s|$)/g,'Min.');
+  if(!/\b(?:h|Min\.|Tage|s)(?=\s|$|[,;)])/.test(s)||!elOk(s)) return null;
+  return s;
+}
+const AKKUTYP={ 'lithium battery':'Lithium-Akku', 'lithium-ion battery':'Lithium-Ionen-Akku', 'lithium ion battery':'Lithium-Ionen-Akku', 'li-ion':'Lithium-Ionen-Akku', 'li-ion battery':'Lithium-Ionen-Akku',
+  'polymer lithium battery':'Lithium-Polymer-Akku', 'lithium polymer battery':'Lithium-Polymer-Akku', 'li-polymer':'Lithium-Polymer-Akku', 'lipo':'Lithium-Polymer-Akku', 'polymer battery':'Lithium-Polymer-Akku',
+  'ni-mh':'NiMH-Akku', 'aaa battery':'AAA-Batterien', 'aa battery':'AA-Batterien', 'button battery':'Knopfzelle', 'built-in lithium battery':'eingebauter Lithium-Akku', '18650':'18650-Akku', '18650 lithium battery':'18650-Akku' };
+const PORT={ 'type-c':'USB-C', 'type c':'USB-C', 'typec':'USB-C', 'usb-c':'USB-C', 'usb c':'USB-C', 'usb type-c':'USB-C', 'usb type c':'USB-C', 'micro usb':'Micro-USB', 'micro-usb':'Micro-USB',
+  'android':'Micro-USB', 'usb':'USB', 'usb charging':'USB', 'usb charge':'USB', 'lightning':'Lightning', '3.5mm':'3,5-mm-Klinke', '3.5 mm':'3,5-mm-Klinke', 'aux':'3,5-mm-Klinke', 'wireless charging':'kabelloses Laden',
+  'magnetic charging':'magnetisches Laden', 'magnetic':'magnetisch', 'bluetooth':'Bluetooth', 'wired':'Kabel', 'wireless':'kabellos', '2.4g':'2,4-GHz-Funk', '2.4ghz':'2,4-GHz-Funk', '2.4g wireless':'2,4-GHz-Funk',
+  'hdmi':'HDMI', 'tf card':'TF-Karte', 'dc':'DC-Buchse', 'solar':'Solar', 'solar charging':'Solar' };
+const PROJTECH={ 'lcd':'LCD', 'lcd + led':'LCD + LED', 'lcd+led':'LCD + LED', 'led':'LED', 'dlp':'DLP', 'lcos':'LCoS', 'led+lcd':'LCD + LED' };
+function auflWert(v){
+  const teile=String(v).split(/\s*[,;\/]\s*|\s+(?:and|or)\s+/i).filter(Boolean), out=[];
+  for(const t0 of teile){
+    const t=t0.trim().replace(/^(?:about|approx\.?|max\.?|up to)\s*/i,'');
+    let m;
+    if((m=t.match(/^(\d{3,4})\s*[x×*]\s*(\d{3,4})(?:\s*(?:p|pixels?))?$/i))) out.push(`${m[1]} × ${m[2]}`);
+    else if((m=t.match(/^(\d{3,4})\s*p$/i))) out.push(`${m[1]}p`);
+    else if((m=t.match(/^(\d{1,2})\s*k(?:\s*(?:hd|uhd))?$/i))&&[2,4,5,6,8].includes(Number(m[1]))) out.push(`${m[1]}K`);
+    else if((m=t.match(/^(\d{1,3}(?:\.\d)?)\s*(?:mp|megapixels?|million pixels?|w pixels?)$/i))) out.push(/w pixel/i.test(t)?`${Number(m[1])/100} MP`:`${m[1]} MP`);
+    else if(/^(?:full\s*hd|fhd)$/i.test(t)) out.push('Full HD');
+    else return null;
+  }
+  return out.length ? [...new Set(out)].join(', ') : null;
+}
+function teileDict(v, dict){
+  const teile=String(v).toLowerCase().replace(/&nbsp;/g,' ').split(/\s*(?:,|;|\/|\+|&|\band\b|\bor\b)\s*/).map(x=>x.trim().replace(/\s*(?:interface|port|charging port)$/,'').trim()).filter(Boolean);
+  if(!teile.length) return null;
+  const de=teile.map(t=>dict[t]); if(de.some(x=>!x)) return null;
+  return [...new Set(de)].join(', ');
+}
+export function elektroZeilen(d, titel=''){
+  const desc=d?.description, drohne=istDrohne(d,titel), uhr=istUhr(d);
+  const rows=[], seen=new Set(); const add=(k,v)=>{ if(v&&!seen.has(k)){ seen.add(k); rows.push([k,v]); } };
+  for(const [k,klammer,v0] of elektroPaare(desc)){
+    const def=EL_KEYS[k]; if(!def) continue;
+    let [label,art]=def; const v=String(v0).replace(/&nbsp;/gi,' ').trim();
+    if(/[一-鿿]/.test(v)) continue;
+    const s=elWert(v), z=zahlen(s);
+    if(art==='akku'||art==='kap'){
+      if(!/\b(?:mAh|Wh|V)\b/.test(s)||!elOk(s.replace(/\bLi(?:thium)?\b/gi,''))) continue;
+      const mah=[...s.matchAll(/(\d+(?:\.\d+)?) mAh/g)].map(m=>Number(m[1]));
+      if(mah.some(x=>x<20||x>60000)) continue;
+      if(art==='kap'&&!mah.length&&!/\bWh\b/.test(s)) continue;          // «Capacity: 500 ml» eines Bechers ist keine Akkuzeile
+      add(art==='kap'?'Akku-Kapazität':label, s.replace(/(\d) (V|W|A) (\d)/g,'$1 $2, $3'));
+    } else if(art==='akkutyp'){ add(label, AKKUTYP[norm(v)]);
+    } else if(art==='zeit'||art==='zeit-drohne'){
+      if(art==='zeit-drohne'&&!drohne) continue;
+      if(label==='Flugzeit'&&!drohne) continue;
+      const t=zeitWert(v); if(!t) continue;
+      if(label==='Ladezeit'&&!(z.length&&Math.max(...z)<=(/Min\./.test(t)?1440:48))) continue;
+      add(label, label==='Flugzeit' ? `${t} (Herstellerangabe)` : t);
+    } else if(art==='weite'){
+      if(!/\b(?:m|km)\b/.test(s)||!elOk(s)) continue;
+      const meter=z.map(x=>/\bkm\b/.test(s)?x*1000:x); if(!meter.length||meter.some(x=>x<=0||x>20000)) continue;
+      add(label, `${s} (${/interfer|obstruct|obstacle|open|unobstructed|barrier/i.test(klammer)?'ohne Hindernisse, ':''}Herstellerangabe)`);
+    } else if(art==='hoehe'){
+      if(!drohne||!/\bm\b/.test(s)||!elOk(s.replace(/\(.*\)/,''))) continue;
+      const h=zahlen(s.replace(/\(.*\)/,'')); if(!h.length||h.some(x=>x<=0||x>120)) continue;   // CH: über 120 m nicht erlaubt — keine solche Werbung
+      add(label, `${s.replace(/\s*\(.*\)/,'')} (Herstellerangabe)`);
+    } else if(art==='bt'||art==='bt-nur-version'){
+      if(art==='bt-nur-version'&&!/bluetooth/i.test(k+v)) continue;
+      const m=v.match(/^(?:bluetooth\s*)?v?\s*(\d\.\d)\s*(?:version)?$/i)||(k!=='version'?v.match(/^(?:bluetooth\s*)?(\d\.\d)\b/i):null); if(!m) continue;
+      const n=Number(m[1]); if(n<1||n>6) continue;
+      add('Bluetooth', m[1]);
+    } else if(art==='wifi'){
+      const w=String(v).toLowerCase().replace(/\s+/g,''); const ok={'2.4g':'2,4 GHz','2.4ghz':'2,4 GHz','5g':'5 GHz','5ghz':'5 GHz','2.4g/5g':'2,4 + 5 GHz','2.4g+5g':'2,4 + 5 GHz','2.4ghz/5ghz':'2,4 + 5 GHz','dualband':'2,4 + 5 GHz'}[w];
+      add(label, ok);
+    } else if(art==='aufl'){
+      if(label==='Kamera-Auflösung'&&k==='camera'&&!/\d/.test(v)) continue;
+      let lab=label;
+      if(lab==='Auflösung'&&/projector|beamer|projektor/i.test(String(d?.categoryName||'')+' '+titel)) lab='Auflösung (laut Lieferant)';
+      add(lab, auflWert(v));
+    } else if(art==='watt'){
+      if(!/\bW\b/.test(s)||!elOk(s)) continue; if(z.some(x=>x>5000)) continue; add(label, s);
+    } else if(art==='elek'){
+      const s2=s.replace(/\bType[- ]?C\b/gi,'').replace(/\bUSB\b/gi,'').trim();
+      if(!/\b(?:V|A|W)\b/.test(s2)||!elOk(s2)) continue; add(label, s.replace(/\bType[- ]?C\b/gi,'USB-C'));
+    } else if(art==='ip'||art==='ip-nur-code'){
+      if(uhr) continue;
+      const m=v.trim().match(/^(?:waterproof\s*)?(?:grade\s*|level\s*|rating\s*)?(IP[X\d]\d)(?:\s*(?:waterproof|level|grade|rating))?$/i); if(!m) continue;
+      add('Schutzklasse', m[1].toUpperCase());
+    } else if(art==='port'){ add(label, teileDict(v, PORT));
+    } else if(art==='zoll'){ if(k==='lcd screen size'&&/projector|beamer|projektor/i.test(String(d?.categoryName||'')+' '+titel)) label='LCD-Panel';
+      if(!/\bZoll\b/.test(s)||!elOk(s)) continue; if(z.some(x=>x<=0||x>400)) continue; add(label, s);
+    } else if(art==='stunden'){ if(!/\bh\b/.test(s)||!elOk(s)) continue; add(label, s);
+    } else if(art==='lumen'){ if(!/\blm\b/.test(s)||!elOk(s)) continue; add(label, s);
+    } else if(art==='projtech'){ add(label, PROJTECH[norm(v).replace(/\s*\+\s*/,' + ')]||PROJTECH[norm(v).replace(/\s+/g,'')]);
+    } else if(art==='mm'){ if(!/\b(?:mm|cm)\b/.test(s)||!elOk(s)) continue; add(label, s);
+    } else if(art==='hz'){ if(!/\b(?:Hz|kHz)\b/.test(s)||!elOk(s)) continue; add(label, s);
+    } else if(art==='karte'){
+      const m=v.match(/^(?:supports?\s*)?(?:up to\s*|max\.?\s*|maximum\s*)?(\d{1,4})\s*G(?:B)?\b(?:\s*(?:tf|micro\s*sd|sd)?\s*(?:card)?)?\s*(?:\(not included\)|not included)?$/i); if(!m) continue;
+      add(label, `max. ${m[1]} GB${/not included/i.test(v)?' (nicht enthalten)':''}`);
+    } else if(art==='speicher'){
+      const m=v.match(/^(\d{1,4})\s*(GB|G|MB|M|TB)$/i); if(!m) continue; add(label, `${m[1]} ${m[2].toUpperCase().replace(/^G$/,'GB').replace(/^M$/,'MB')}`);
+    } else if(art==='masse'){
+      let lab=label, w=v.trim();
+      const fm=w.match(/^(folded|unfolded|expanded|folding|deployed)\s*(?:size|state)?\s*[:：]?\s*(.+)$/i);
+      if(fm){ lab=/^(folded|folding)$/i.test(fm[1])?'Masse (gefaltet)':'Masse (aufgeklappt)'; w=fm[2]; }
+      const sm=elWert(w); if(!/\b(?:cm|mm)\b/.test(sm)||!elOk(sm)||!/×/.test(sm)) continue;
+      add(lab, sm);
+    }
+  }
+  // Freitext (nummerierte «Features»-Sätze): nur zwei eindeutige Muster — Bluetooth-Version und EINE Akku-Kapazität im Satz mit «battery».
+  const txt=textZeilen(desc).join('\n');
+  if(!seen.has('Bluetooth')){
+    const bt=[...new Set([...txt.matchAll(/\bbluetooth\s*(?:v|version\s*)?(\d\.\d)\b/gi)].map(m=>m[1]))];
+    if(bt.length===1&&Number(bt[0])>=1&&Number(bt[0])<=6) add('Bluetooth', bt[0]);
+  }
+  if(!seen.has('Akku')&&!seen.has('Akku-Kapazität')){
+    const alle=[...new Set([...txt.matchAll(/(\d{2,5})\s*mAh/gi)].map(m=>m[1]))];
+    const satz=[...txt.matchAll(/[^.\n]*\b(\d{2,5})\s*mAh[^.\n]*/gi)].filter(m=>/batter/i.test(m[0])&&!/remote|controller|fernbed/i.test(m[0]));
+    if(alle.length===1&&satz.length>=1&&Number(alle[0])>=20&&Number(alle[0])<=60000) add('Akku', `${alle[0]} mAh`);
+  }
+  return rows;
+}
+export const EL_REIHE=['Material','Masse','Masse (gefaltet)','Masse (aufgeklappt)','Gewicht','Bildschirmgrösse','LCD-Panel','Projektionsgrösse','Native Auflösung','Auflösung','Auflösung (laut Lieferant)',
+  'Unterstützte Auflösung','Kamera-Auflösung','Video-Auflösung','Foto-Auflösung','Projektionstechnik','Helligkeit','Lampen-Lebensdauer','Treibergrösse','Frequenzbereich','Leistung','Leistungsaufnahme',
+  'Akku','Akku-Kapazität','Akkutyp','Akku Fernbedienung','Ladezeit','Laufzeit','Flugzeit','Wiedergabezeit','Gesprächszeit','Standby-Zeit','Reichweite','Bildübertragung','Flughöhe',
+  'Bluetooth','WLAN','Verbindung','Anschluss','Laden','Eingang','Ausgang','Spannung','Ladespannung','Schutzklasse','Speicherkarte','Speicher','Stromversorgung','Lieferumfang'];
 export const UHR_WASSER_JA='spritzwassergeschützt im Alltag (kein Prüfwert angegeben)';
 // 16.12.2026: Analoge Quarzuhr ohne Hinweis auf Akku-Technik? (gleiche Wörter wie AKKU_HINWEIS in automation/uhr_stromzeile.py)
 const AKKU_HINWEIS=/\b(?:smart\w*|solar\w*|\w*aufladbar\w*|usb|lade\w*|lädt|aufladen|bluetooth|digital\w*|led|fitness\w*|schrittz\w*|herzfrequenz\w*|elektronisch\w*|kinetic|rechargeable|charging|electronic|step\w*|heart\s*rate)\b/i;
@@ -324,9 +553,17 @@ export function specZeilen(d, titel, shopVarianten){
   const stromWiderspruch=/without batter|no batter|ohne (akku|batterie)|batter(y|ies) (is |are )?not included/i.test(stromTxt)
     || (/\b(uhr|watch)/i.test(stromTxt) && /\b(automatic|mechanical|automatik|mechanisch|self-winding)/i.test(stromTxt));
   if(liste(d?.productProEn).includes('BATTERY') && !stromWiderspruch && !rows.some(([k])=>k==='Stromversorgung')) rows.push(['Stromversorgung','Batterie/Akku']);
+  // 16.12.2026: Elektronik-Datenblatt (alle Produkte; jede Zeile braucht ihre Einheit) — vor Packliste, siehe elektroZeilen.
+  const el=elektroZeilen(d, titel);
+  for(const r of el) if(!rows.some(([k])=>k===r[0] || (k==='Masse' && /^Masse \(/.test(r[0])))) rows.push(r);
   // 05.12.2026: Packliste (alle Produkte) und Uhren-Datenblatt (nur Uhren) — fail-closed, siehe oben.
-  const pack=lieferumfang(d?.description);
+  const akkuVariiert=(d?.variants||[]).some(v=>/\b(?:dual|double|two|three|2|3)[- ]?(?:electric|power|batter|akku)|(?:dual|double|three|triple|multi)[- ](?:electric|power|batter)|\b\d\s*batter/i.test(String(v?.variantKey||'')+' '+String(v?.variantNameEn||'')));
+  const pack=lieferumfang(d?.description, { drohne: istDrohne(d, titel), akkuVariiert });
   if(pack && !rows.some(([k])=>k===pack[0])) rows.push(pack);
+  if(el.length && !istUhr(d)){
+    const rang=k=>{ const i=EL_REIHE.indexOf(k); return i<0 ? EL_REIHE.indexOf('Stromversorgung')-0.5 : i; };
+    return rows.map((r,i)=>[r,i]).sort((a,b)=>rang(a[0][0])-rang(b[0][0])||a[1]-b[1]).map(x=>x[0]);
+  }
   if(istUhr(d)){
     const uhr=uhrZeilen(d?.description, titel, mats);
     for(const r of uhr) if(!rows.some(([k])=>k===r[0])) rows.push(r);

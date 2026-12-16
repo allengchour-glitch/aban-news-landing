@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-16T18:26Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-16T19:26Z
 
-Aktive gescannt: 25 · ohne Kategorie: 25 · heute gesetzt: 6 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 24 · ohne Kategorie: 24 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- baby-set-rundhals-tops-und-hose-739520 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-body-mit-weihnachtsmutze-einteiliger-stra-685568 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- buntes-baumwoll-und-leinen-baby-set-392cd5 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- strampler-mit-stickerei-blumenprint-armellos-513152 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- baby-strampler-triangel-mit-weihnachtsbrief-892992 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- triple-camera-rc-drohne-yt150-mit-hinderniserk-207426 · Trend-Produkt → Electronics
+- quadcopter-mit-optischem-flow-und-hinderniserk-635200 · Trend-Produkt → Electronics
+- alkalien-batterie-ladegerat-4-schlitz-1-5-v-633900 · Elektronik → Electronics
+- plaid-weihnachtsbaum-umhang-aus-imitationslein-4f4908 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- weihnachtslichtvorhang-mit-gemalten-motiven-602600 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
 
