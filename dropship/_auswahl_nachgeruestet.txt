@@ -5123,3 +5123,7 @@
 16806946767239	Typ:2:2	2026-12-16	rennwagen-bausatz-455-teile-539264
 16806944833927	Grösse:5:5	2026-12-16	warmender-bichon-hiromi-teddy-pullover-584256
 16806941950343	Farbe:2+Grösse:5:10	2026-12-16	polka-dot-hund-katze-lotusblatt-rockpullover-192320
+16807275168135	Farbe:2:2	2026-12-16	flache-sport-trinkflasche-aus-kunststoff-40f796
+16807271793031	Farbe:4:4	2026-12-16	kinderspielzeug-spulbecken-mit-wasserkreislauf-127168
+16807270252935	Farbe:2:2	2026-12-16	obstkorb-aus-edelstahl-637120
+16807269925255	Farbe:3:3	2026-12-16	deko-figur-familie-fur-schrank-tisch-499072

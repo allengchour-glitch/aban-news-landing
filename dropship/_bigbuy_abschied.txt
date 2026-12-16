@@ -338,3 +338,5 @@ gid://shopify/Product/16803831480711	Ultraschall-Gesichtsreiniger für Poren
 gid://shopify/Product/16804141236615	Kosmetikstift zur Fleckenentfernung
 gid://shopify/Product/16804508828039	Aufhellende Cremes für das Gesicht
 gid://shopify/Product/16805303157127	IPL Massagegerät für die Augen
+gid://shopify/Product/15523953115521	Rutschfester Futternapf für Haustiere
+gid://shopify/Product/16807206322567	Plüschkaterpillarschlafkissen
