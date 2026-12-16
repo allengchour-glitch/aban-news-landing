@@ -21618,3 +21618,13 @@ nagellack-kleber-634600	2608080652421635400	3	6.77	ok	landeseite
 farbiger-gel-nagellackstift-fur-einfache-manik-610600	2608070854491611200	3	6.77	ok	landeseite
 herrenschuhe-im-britischen-stil-602000	2608080328431602600	16	14.75	ok	landeseite
 magnetarmband-aus-reinem-rotkupfer-632300	2608080748061633100	7	5.08	ok	landeseite
+hip-hop-armband-und-ring-set-im-cuban-link-sti-600400	2608071038191601000	16	5.02	ok	landeseite
+elegantes-armelloses-etuikleid-fur-damen-611700	2608080812551612600	16	13.03	ok	landeseite
+elegantes-schwarzes-spitzenkleid-mit-v-ausschn-606500	2608080802421607100	16	11.64	ok	landeseite
+strandkleid-mit-kapuze-623200	2608080208431623900	16	8.54	ok	landeseite
+automatischer-haarlockenwickler-621700	2608070927431622400	7	14.65	ok	landeseite
+luftbefeuchter-036096	1391954040996368384	7	24.16	ok	landeseite
+ultrasonischer-luftbefeuchter-860544	1391652664596631552	7	34.52	ok	landeseite
+ultraschall-porenreiniger-mit-nano-spray-563264	1390194373358129152	7	10.90	ok	landeseite
+aroma-diffuser-raucherbox-tierwelt-857792	1381623003321864192	16	11.64	ok	landeseite
+kompakter-tragbarer-luftreiniger-614912	1379362093131763712	7	9.37	ok	landeseite
