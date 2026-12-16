@@ -382,10 +382,10 @@
   "karussell-20261217T2015": {
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (18:07 UTC)",
-   "letzter_versuch": "2026-12-16T18:07:09Z",
+   "grund": "Vorrat leer (18:23 UTC)",
+   "letzter_versuch": "2026-12-16T18:23:14Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T18:07:09Z",
+   "reserviert_um": "2026-12-16T18:23:14Z",
    "status": "offen",
    "termin_utc": "2026-12-17T20:15:00Z",
    "versuche": 2
@@ -1332,12 +1332,12 @@
    "basis_utc": "2026-12-22T18:40:00Z",
    "format": "pin",
    "grund": "Vorrat leer (18:07 UTC)",
-   "letzter_versuch": "2026-12-16T18:07:22Z",
+   "letzter_versuch": "2026-12-16T18:23:26Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T18:07:22Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T18:23:26Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-22T18:40:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "pin-20261222T2050": {
    "basis_utc": "2026-12-22T20:50:00Z",
@@ -1612,10 +1612,10 @@
   "reel_igfb-20261216T1915": {
    "basis_utc": "2026-12-16T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (18:07 UTC)",
-   "letzter_versuch": "2026-12-16T18:07:01Z",
+   "grund": "Vorrat leer (18:23 UTC)",
+   "letzter_versuch": "2026-12-16T18:23:05Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T18:07:01Z",
+   "reserviert_um": "2026-12-16T18:23:05Z",
    "status": "offen",
    "termin_utc": "2026-12-16T19:15:00Z",
    "versuche": 0
@@ -2338,15 +2338,15 @@
   "tiktok-20261216T1905": {
    "basis_utc": "2026-12-16T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (18:06 UTC)",
+   "grund": "Vorrat leer (18:22 UTC)",
    "handle": "portabler-waschrasierer-usb-2-w-ipx6-938ff4",
    "handles": [
     "pid:16805962383751",
     "portabler-waschrasierer-usb-2-w-ipx6-938ff4"
    ],
-   "letzter_versuch": "2026-12-16T18:06:43Z",
+   "letzter_versuch": "2026-12-16T18:22:48Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T18:06:43Z",
+   "reserviert_um": "2026-12-16T18:22:48Z",
    "status": "offen",
    "termin_utc": "2026-12-16T19:05:00Z",
    "versuche": 0
@@ -2829,10 +2829,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (18:06 UTC)",
-   "letzter_versuch": "2026-12-16T18:06:52Z",
+   "grund": "Vorrat leer (18:23 UTC)",
+   "letzter_versuch": "2026-12-16T18:22:57Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T18:06:52Z",
+   "reserviert_um": "2026-12-16T18:22:57Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -2942,6 +2942,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T18:07:44Z",
+ "stand": "2026-12-16T18:23:26Z",
  "version": 1
 }

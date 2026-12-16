@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 18:40 · 🚫 Google-Uhren: 95 Ausschlüsse angewendet (Betreiber «ja freigeben»)
+HYPD-Entwurf ns78nqpdbjp14jrrp5g047639s8m70h5 approved+applied (97/97): Liste «Uhren Ausschluesse 1612» (sharedSet 12393012541, 95 Phrasen: Marken, Händler, Fremdsprachen, Reparatur/Batterie/Gebraucht, Kinder/Damen) an Kampagne 24606001564 «Uhren-Test 1205» (weiter PAUSIERT seit 13.12.). Microsoft G107RP8C ohne Liste (Konto in HYPD nicht ausgewählt). Bericht dropship/UHREN-SUCHBEGRIFFE-1612.md.
+
 ## 2026-12-16 🔍 Uhren-Suchbegriffe: 84 % der sichtbaren Kosten des Google-Uhren-Tests gingen an Markensuchen und Fremdes
 - **Gemessen (HYPD GAQL search_term_view, 02.–16.12.):** «Uhren-Test 1205» 97 Klicks, CHF 45.51, 0 Käufe; sichtbar 57 Klicks / CHF 26.34 (Google verschweigt den Rest). Davon CHF 22.22 (48 Klicks) an Marken (Swatch, Casio, Parkside/Lidl, Fossil …, CHF 18.23), Sprachen ohne Shopseite, Info/Ersatzteil, Damen/Kinder; passend nur 9 Klicks / CHF 4.12. Shopify 14 T: Uhren über google/cpc 77 Sitzungen, 3 Warenkörbe, 0 Käufe; bing/cpc 18/0/0. Kampagne stand bei der Messung schon auf PAUSIERT.
 - **Getan:** HYPD-Entwurf `ns78nqpdbjp14jrrp5g047639s8m70h5` (validated, NICHT angewendet): Liste «Uhren Ausschluesse 1612», 95 Phrasen, nur an 24606001564. Bericht `dropship/UHREN-SUCHBEGRIFFE-1612.md`, Rohdaten `dropship/google-ads-0512/suchbegriffe_1612.json`, Liste `ausschluesse_1612.json`.
