@@ -28,3 +28,33 @@ Drohnenseite ergänzt: «Tiger Power FPV Racing Drohne» (15481842729345, CJ-Nam
 `cj_sku_import.mjs` liest `dropship/_text_vorgaben.json` und schreibt `dropship/cj_niche_done.txt` RELATIV zum Arbeitsverzeichnis. Aus `automation/` gestartet
 wird die Sitzungs-Vorgabe ignoriert (Groq schrieb «Für den sicheren Umgang mit Propellern in Spielzeugen», Typ «Schmuck», Tags damen/schmuck) und das Ledger landet in
 `automation/dropship/`. Immer aus dem Repo-Wurzelverzeichnis starten: `node automation/cj_sku_import.mjs`. Hier nachträglich behoben (Texte/Tags/Typ neu, Ledger-Zeilen ins richtige Ledger).
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~21:00 UTC)
+
+**Ergebnis: bestanden mit zwei Korrekturen.** Gemessen über Admin-API und CJ (nur Konto 2, ~5 Aufrufe).
+
+**Live ok (alle 3 Teile):** ACTIVE, 6 Publikationen, Typ «Drohnen-Zubehör», Bilder HTTP 200 und passend zum Titel.
+- Varianten-SKUs = echte CJ-Varianten-SKUs (CJYD2351394xx, CJYD2876962xx, CJYD2314147xx), unitCost gesetzt, Preis > EK.
+- Rahmen: CJ USD 28.03 / 33.00 + Fracht, EK 31.46 / 36.25 → Marge rund CHF 8–10.
+- Keine Lieferanten-Leaks in Titel/Text. SEO- und Google-Felder gesetzt.
+- Kollektion `drohnen-zubehoer-fpv`: 50 Produkte, die 3 neuen vorne, 7 Publikationen.
+- Keine Dubletten: SKU- und Titelsuche finden jedes Teil genau einmal. «Propellerschutzring-Set für DJI FPV» ist ein anderes Teil.
+- Kompatibilitätsangaben decken sich mit CJ: Propeller R36 5,1×3,6×3, Welle 5 mm, PC, 4,1 g; Schutzring 5 Zoll, 4 Stück; Rahmen 5 Zoll DC.
+
+**Korrigiert:**
+1. **Schutzring, Variante «Schwarz»:** Das CJ-Variantenbild zeigte ROTE Ringe mit der Aufschrift «Black».
+   - Die Variante zeigt jetzt das Bild mit schwarzem, rotem und grünem Ring.
+   - Das irreführende Bild ist aus der Galerie gelöscht (5 statt 6 Bilder).
+2. **«Tiger Power FPV Racing Drohne» (15481842729345) ist KEINE Drohne.**
+   - Bilder und CJ-Name zeigen eine T-Motor-F7-Mini-Flugsteuerung (Platine, 5,1 g, MPU6000/BMI270).
+   - Verkauft wurde sie für CHF 113.90 als «Quadcopter … inklusive Akku, sofort einsatzbereit».
+   - Der Fehler bestand schon vorher. Der Ersatzteil-Absatz hätte ihn aber verstärkt.
+   - Massnahme: Beschreibung auf die Sicherung zurückgesetzt (Absatz `lx-ersatzteile-1612` entfernt). Produkt auf **DRAFT** gesetzt, Tags `kompatibilitaet-unklar` und `falsch-beschrieben-flugsteuerung`.
+   - Damit verweist im Shop keine Drohnenseite mehr auf die 3 Teile. Sie bleiben als FPV-Zubehör in der Kollektion.
+
+Sicherung der Prüfer-Änderungen: `dropship/_drohnen_ersatzteile_pruefung_vor_1612.jsonl`.
+
+**Hinweise (nicht geändert):**
+- Der Propeller heisst bei CJ «HQProp 5136R36», ein Bild trägt ein fremdes Logo. Der Titel nennt keine Marke. Fälschungsrisiko wie beim abgelehnten iFlight-Motor, nur kleiner (Kunststoffteil, USD 2.11).
+- Auf den Bildern stehen englische Aufschriften («R36 (5.1X3.6X3)», «5inch DC frame+3D print parts»).
+- Rahmen-Material: CJ sagt «Metal», die Bilder zeigen Carbon. Der Text sagt das offen.
