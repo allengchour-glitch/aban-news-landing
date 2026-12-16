@@ -776,3 +776,4 @@
 2026-12-16T20:42:00.430Z	luxe-epic-trailer.wav	7.42	allgemein	cjreel-CJLY145737901AZ	stimme:nein	anteil		ab:A
 2026-12-16T20:48:16.701Z	luxe-epic-hero.wav	7.83	fitness	cjreel-CJYDQTJM00539-150	stimme:nein	anteil		ab:A
 2026-12-16T20:49:56.338Z	luxe-epic-tech.wav	17.54	allgemein	cjreel-CJWJYEYE01268-Climbing	stimme:nein	anteil		ab:B
+2026-12-16T20:52:17.521Z	luxe-adventure-uplift.wav	22.18	kinder	cjreel-CJWJWJYZ00887-337A252pc	stimme:nein	anteil		ab:A
