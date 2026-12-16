@@ -16,7 +16,7 @@ Quelle: HYPD `merchant_center_list_disapproved_products`, Konto 5797470070, 214 
 
 Shopify `product.feedback` (google_feedback_wache 16.12. 08:53): 29 Free-Listings-Blocker, davon 19 Overlay. **Merchant sperrt 35 Overlay-Produkte, product.feedback kennt 19.** Alle Overlay-Werkzeuge lasen nur product.feedback und sahen die übrigen 16 nie.
 
-Neu gemessen: **37 der 126 gesperrten Angebote gehören zu Varianten, die es im Shop nicht mehr gibt** (CJ legt Varianten neu an; das alte Angebot bleibt bei Google bis zum Ablaufdatum). Das sind alle Angebote zu «Bild zu klein», Tieren, Babyartikeln und dem Gutschein. Am Shop gibt es dafür nichts zu reparieren.
+Neu gemessen: **54 der 126 gesperrten Angebote gehören zu Varianten, die es im Shop nicht mehr gibt** (CJ legt Varianten neu an; das alte Angebot bleibt bei Google bis zum Ablaufdatum). Das sind alle Angebote zu «Bild zu klein», Tieren, Babyartikeln und dem Gutschein. Am Shop gibt es dafür nichts zu reparieren.
 
 ## Gewählte Klasse: Werbe-Overlay (35 Produkte)
 
@@ -51,5 +51,5 @@ Vorher → nachher (Shop): 51 lebende gesperrte Overlay-Angebote. **19 davon zei
 ## Offen
 
 - 18 Variantenbild-Produkte mit Masslinien oder Infografik über dem Artikel: Grillabdeckung, Organizer, Napf, Rollleine (Blister), Katzengeschirr (Aufnäher), Wandlampe «SWITCH», Schreibtischlampe «*2», Notizbuch, Kaffeebecher, Küchenregal ×2, PET-Box, Lötkolben, Badregal, Nagel-Set, Gewürzregal, Gesichtspads, Radtasche, dazu Futterautomat Bild 3 (Handy und WLAN-Symbol). Sie brauchen ein anderes Bild derselben Ausführung oder neue Lieferantenbilder: Sitzungssichtung über `google_overlay_sichtung.py boegen`.
-- 48 DRAFT-Produkte mit «Seite nicht verfügbar» und 37 alte Angebote: Merchant räumt sie selbst ab. Wenn sie am 19.12. noch da sind, liegt der Fall bei der App «Google & YouTube», nicht beim Shop.
+- 48 DRAFT-Produkte mit «Seite nicht verfügbar» und 54 alte Angebote: Merchant räumt sie selbst ab. Wenn sie am 19.12. noch da sind, liegt der Fall bei der App «Google & YouTube», nicht beim Shop.
 - Angebotsdaten im Merchant zeigen noch Versand CHF 7.00 (Grillabdeckung, letzte Aktualisierung 09.12.). Seit 13.12. gilt 4.90. Die Übernahme erfolgt mit der nächsten Synchronisierung. Am 19.12. mitprüfen.
