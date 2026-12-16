@@ -18400,11 +18400,19 @@ function unterholzRetten(){var n=0,M=new THREE.Matrix4(),v=new THREE.Vector3(),q
       var b=PROP_GRID[gx+"_"+gz];if(!b)continue;
       for(var i=0;i<b.length;i++){var p=b[i];if(p.inst)continue;var dx=x-p.x,dz=z-p.z,lx=dx*p.c-dz*p.s,lz=dx*p.s+dz*p.c;if(Math.abs(lx)<p.hw+r-KOERPER&&Math.abs(lz)<p.hd+r-KOERPER)return true;}}
     return false;}
+  /* Ein Viertel kennt beim Bauen nur seine eigene Einmuendung: wo die Zufahrt eines spaeter gebauten Nachbarn seine
+     Baumreihe kreuzt, stand ein Alleebaum auf dem Asphalt (th-platz: 77,4|238,6). Darum hier, wenn alle Strassen liegen. */
+  var _S9=window._viertelSolver;
+  function aufStrasse(x,z){if(_S9&&_S9.fahrbahn&&_S9.fahrbahn(x-1,x+1,z-1,z+1))return true;
+    if(typeof STADT!=="undefined"&&STADT&&STADT.plan)for(var i=0;i<STADT.plan.roads.length;i++){var r=STADT.plan.roads[i],dx=r.b[0]-r.a[0],dz=r.b[1]-r.a[1],l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-r.a[0])*dx+(z-r.a[1])*dz)/l2));
+      if(Math.hypot(x-(r.a[0]+dx*t),z-(r.a[1]+dz*t))<r.w/2+0.4)return true;}
+    return false;}
   scene.traverse(function(o){if(!o.isInstancedMesh)return;var d=(o.userData&&o.userData.datei)||"";if(!/^(wald_(fels|busch|farn|stumpf|blume)|allee_)/.test(d))return;
     var fels=d.indexOf("fels")>=0,geaendert=false;
     for(var i=0;i<o.count;i++){o.getMatrixAt(i,M);M.decompose(v,q,sc);if(sc.x<1e-4)continue;
-      var r=fels?Math.max(sc.x,sc.z)*0.8:0.45;
-      if(imBau(v.x,v.z)||imDing(v.x,v.z,r)){v.y=-40;o.setMatrixAt(i,M.compose(v,q,NULL));geaendert=true;n++;}}
+      /* mit Luft: ein Stamm oder Brocken, der ein Nachbarding beruehrt, klemmt die Figur dazwischen ein (th-hindernis «aus der Mitte heraus») */
+      var r=fels?Math.max(sc.x,sc.z)*0.8+0.45:(d.indexOf("allee_")===0?1.1:0.45);
+      if(imBau(v.x,v.z)||imDing(v.x,v.z,r)||aufStrasse(v.x,v.z)){v.y=-40;o.setMatrixAt(i,M.compose(v,q,NULL));geaendert=true;n++;}}
     if(geaendert)o.instanceMatrix.needsUpdate=true;});
   window._unterholzGeraeumt=(window._unterholzGeraeumt||0)+n;return n;}
 function imProp(x,z){var b=PROP_GRID[Math.floor(x/PROP_ZELLE)+"_"+Math.floor(z/PROP_ZELLE)];if(!b)return false;
