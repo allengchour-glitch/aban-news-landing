@@ -125,3 +125,57 @@ Offen:
   - 3 neue Testfälle, 2 neue Mutationen: Mutationsprobe **62/62**.
   - cj_specs_test, specs_fr_test und textpolitur_test grün.
 - **Offen (nicht angefasst):** Im Katalog-Export (/tmp/elektronik_katalog.jsonl, 5'101 Masszeilen) stehen noch 1'355 Masszeilen ohne erkennbare Einheit und 287 in Grossschreibung. Darunter sind auch fremde Klassen: Schuhgrössen- und Ringgrössenlisten als «Masse», «nicht eindeutig …», Zoll als ‘’. Das ist ein eigener Bestandslauf mit Dry-Run.
+
+## Tagesjob (seit 16.12.2026 ~21:45 UTC)
+Ab jetzt arbeitet ein Tageslauf den Rest ab, statt dass jemand von Hand Listen baut.
+
+- **Werkzeug:** `automation/elektronik_specs_tag.py`
+- **Wer startet ihn:** der Aufseher (`automation/fixer_keepalive.sh`, Block «ELEKTRONIK-FAKTENBLOCK», direkt vor «TOTE RABATTCODES»).
+  - Er stösst ihn nur zwischen 02:00 und 03:59 UTC an, höchstens alle 10 Minuten, mit `SCHARF=1` und `timeout 3500`.
+  - Log: `/tmp/elektronik_specs_tag.log` (wird mit `>>` angehängt).
+  - Den neuen Block liest der Aufseher nach seinem Neustart. Diesen Neustart löst `engine_keepalive.sh` von selbst aus, sobald sich die Prüfsumme von `fixer_keepalive.sh` geändert hat («AUFSEHER laeuft mit alter Fassung → Neustart»).
+- **Zeitfenster:** nach dem CJ-Punkte-Reset (00:00 UTC) und nach dem Vorrang-Fenster (00:00–01:30 UTC).
+- **Deckel:** 250 Produkte pro UTC-Tag. Gezählt wird im Ledger `dropship/_elektronik_specs_tag_ledger.tsv`. Bricht ein Lauf ab, macht der nächste Start im Fenster mit dem Rest weiter.
+- **Schutz:**
+  - Schloss: `/tmp/lock_elektronik_specs_tag.lock`.
+  - Tagesmarke: `dropship/_elektronik_specs_tag.json`. Steht dort für heute «fertig», endet der Start in Sekunden.
+  - Vor jedem Lauf laufen die Tests `cj_specs_test.mjs`, `specs_fr_test.mjs` und die Selbsttests von `elektronik_specs_1612.py` und `elektronik_specs_tag.py`. Ist einer rot, gibt es keinen Lauf (Exit 2).
+- **Wachhund:**
+  - Für den Nachtrag gilt eine Frist von höchstens 50 Minuten, für den ganzen Lauf 55 Minuten.
+  - Steht die Schlusszeile «geprüft N · gesetzt …» im Log und der Node-Prozess endet nicht binnen 30 s, wird er beendet. Das ist die Antwort auf den Hänger nach der Schlusszeile am 16.12.
+  - Bei SIGTERM durch den Aufseher-`timeout` wird auch der Node-Prozess beendet.
+- **Liste:** `dropship/_cj_specs_elektronik_tag.txt`, erzeugt von `elektronik_specs_1612.liste_schreiben` (Reihenfolge: besuchte Seiten, dann ohne Block, dann dünne Blöcke).
+  - Handles, die der Ledger in den letzten 45 Tagen schon führt, kommen nicht auf die Liste.
+  - Der Ledger startet mit den 256 Handles aus Lauf 1 und Lauf 2 (Datum 16.12.), damit die ausgeschöpften Seiten keinen CJ-Aufruf mehr kosten.
+- **Quittung:** Jede Ergebniszeile des Nachtrags geht sofort in den Ledger: neu, erweitert, keine Fakten, abgelehnt, keine CJ-SKU, CJ entfernt, fremde Liste, nicht gefunden oder CJ «not found».
+  - Nicht quittiert werden «unklar» wegen Drosselung, «⛔ nicht geschrieben» und «Block live geändert». Diese Produkte kommen am nächsten Tag wieder dran.
+- **CJ:**
+  - Konto 2 mit mindestens 1,2 s Abstand. Ein 429 wird im Nachtrag abgewartet.
+  - Zwischenspeicher: `/tmp/elektronik_specs_cjcache`.
+  - Ein voller Tagesdeckel braucht etwa 250 `product/query`. Konto 2 erlaubt 1'000 pro Tag und wird auch von anderen Läufen genutzt.
+- **Katalog:** Ist `/tmp/elektronik_katalog.jsonl` älter als 20 h, wird er per Bulk-Export neu gelesen. Klappt das nicht, gibt es keinen Lauf (Exit 3).
+- **Dateien:**
+  - Bericht: `dropship/_elektronik_specs_tag.jsonl`
+  - Sicherung vor dem Schreiben: `dropship/_elektronik_specs_tag_vor.jsonl` (DE und FR)
+  - Verlauf: `dropship/_elektronik_specs_tag_verlauf.tsv` (eine Zeile je Lauf)
+- **Ampel:** Der Eintrag «ELEKTRONIK-SPECS-TAG» in `tools/taegliche_pruefungen.py` ruft `--fortschritt` auf.
+  - Er zeigt «ohne Block ≈ N von M», den letzten Lauf und «Tempo: Ø n neue Blöcke je Lauftag · Rest ≈ k Tage».
+  - «⚠️ TEMPO» erscheint, wenn mehr als 2 Tage kein Lauf war oder 3 Läufe und mehr ohne neuen Block blieben.
+- **Exit-Codes:**
+
+| Code | Bedeutung |
+|---|---|
+| 0 | ok oder nichts zu tun |
+| 2 | Tests rot |
+| 3 | Katalog nicht lesbar |
+| 4 | Token fehlt |
+| 5 | Nachtrag abgebrochen |
+| 6 | Liste leer trotz offenem Rest |
+
+- **Trockenlauf** (16.12. 21:31 UTC, `--jetzt --deckel 5`, ohne `SCHARF`):
+  - Tests grün, Katalog 0,3 h alt.
+  - Liste: 5 Produkte. 4'841 Kandidaten, davon 256 ausgeschlossen; die 51 besuchten Seiten sind alle schon versucht.
+  - Ergebnis: «[DRY] geprüft 5 · gesetzt 5». Ohne Block vorher: 3'346.
+- **Erster echter Lauf:** 17.12.2026 zwischen 02:00 und 02:10 UTC. Rechnerisch bleiben dann noch etwa 14 Lauftage für den Rest, bei rund 240 neuen Blöcken am Tag.
+- **Nicht gebaut:** Die Ausdehnung von `gewicht_widerspruch_1612.py` auf den Rest. Sie bräuchte CJ-Daten ausserhalb des Zwischenspeichers. Bei Produkten **ohne** Block greift die neue Gewichtsregel im Tageslauf ohnehin. Alte Gewicht-Zeilen in bestehenden Blöcken bleiben, weil der Upgrade-Weg nie löscht.
+- **Rückweg:** Block im Aufseher löschen. Der Ledger und die Sicherung bleiben erhalten.

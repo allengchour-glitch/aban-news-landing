@@ -44,6 +44,9 @@ PRUEFUNGEN = [
     ("PUPPEN-KINDERKANAL", ["python3", "automation/kinder_erwachsenenpuppen_0612.py", "--pruefen"], "puppen", "--pruefen"),
     ("PREISSPANNE-FILTER", [NODE, "automation/cj_preis_spanne_test.mjs"], "exit", "_test.mjs"),
     ("UHREN-DATENBLATT", ["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "info", "--fortschritt"),
+    # 16.12.2026 Elektronik-Faktenblock-Tagesjob (automation/elektronik_specs_tag.py, Aufseher 02:00–04:00 UTC, Deckel 250): Kennzahl «ohne Block ≈ N» + Tempo aus
+    # dropship/_elektronik_specs_tag_verlauf.tsv (nur lesen); «⚠️ TEMPO», wenn > 2 Tage kein Lauf oder 3+ Läufe ohne neuen Block.
+    ("ELEKTRONIK-SPECS-TAG", ["python3", "automation/elektronik_specs_tag.py", "--fortschritt"], "info", "--fortschritt"),
     # DRY ist der Standard des Werkzeugs; es schreibt nur Ledgerzeilen. Ein Treffer bleibt ⚠️, bis er gesichtet und per SCHARF/von Hand erledigt ist.
     ("WEARABLE-BILDER", ["python3", "automation/bild_heilversprechen.py"], "heil", "bild_heilversprechen.py"),
     # 07.12.2026: Druck-Lieferzeit in Rechtstexten und Seiten («7–14 oder 10–20 Werktage», Betreiber «ja Rechtstexte») und der französische Mega-Menü-Satz (Marke LX-FR-MEGAMENUE-0712) — nur lesen.
