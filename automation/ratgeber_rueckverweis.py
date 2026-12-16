@@ -55,8 +55,8 @@ _DAME = re.compile(r"(?<![a-zäöü])(damen|frauen|mutter|muttertag|mama|ladies)
 # Kinder- und Tierware getrennt: Kinderware passt in jeden Sachratgeber (Kinder-Drohne im
 # Drohnen-Ratgeber), nur nicht in einen ausdruecklich erwachsenen (Jumpsuits Damen, Vatertag).
 # Tierware passt nur, wo der Ratgeber selbst von Tieren handelt.
-_KIND = re.compile(r"(?<![a-zäöü])(baby|babys|kinder\w*|kleinkind\w*|neugeboren\w*)", re.I)
-_TIER = re.compile(r"(?<![a-zäöü])(hunde(?!rt)\w*|hund(?![a-zäöü])|katzen(?!motiv|ohr|auge|design|print|look)\w*|katze(?![a-zäöü])|haustier\w*)", re.I)
+_KIND = re.compile(r"(?<![a-zäöü])(baby|babys|kinder(?!leicht)\w*|kleinkind\w*|neugeboren\w*)", re.I)
+_TIER = re.compile(r"(?<![a-zäöü])(hunde(?!rt|motiv|muster|form)\w*|hund(?![a-zäöü])|katzen(?!motiv|muster|form|klaue|ohr|auge|design|print|look)\w*|katze(?![a-zäöü])|haustier\w*)", re.I)
 _TIER_ARTIKEL = re.compile(r"(hund|katze|haustier|tier|welpe|vierbeiner|kratzbaum|trinkbrunnen)", re.I)
 _KIND_ARTIKEL = re.compile(r"(baby|kind|familie|eltern|schul|spielzeug|pluesch|plüsch|kuscheltier|weihnacht|advent)", re.I)
 _ERWACHSEN = re.compile(r"(herren|damen|maenner|männer|manner|vater|vatertag|frauen|mutter|muttertag|partner|hochzeit)", re.I)
@@ -157,6 +157,13 @@ def selbsttest():
     pruef("Kanarie: Damen-Portemonnaie in Frauen-Geschenken", k("geschenke-fuer-frauen-2026-schweiz", "", "Damen Portemonnaie aus Echtleder mit vielen Kartenfächern"), False)
     pruef("Kanarie: Weihnachtsgeschenke auf Jungen-Uhr (Geschenk erlaubt Kinderware)", k("weihnachtsgeschenke-2026-schweiz-ideen", "", "Kinder-Smartwatch"), False)
     pruef("Kanarie: Kindle-Hülle (kein Kinder-Wort)", k("tastaturen-test-fuer-deine-beduerfnisse", "", "Kindle Hülle mit Tastatur"), False)
+    # Pruefer 16.12.: Motiv-/Muster-/Form-Woerter und «kinderleicht» sind keine Tier-/Kinderware
+    pruef("Kanarie: Hausschuhe mit Hundemotiv in Damen-Ratgeber", k("geschenke-fuer-frauen-2026-schweiz", "", "Weiche Plüsch-Hausschuhe mit Hundemotiv, rutschfest"), False)
+    pruef("Kanarie: Schal mit Hundemuster", k("schals-damen-winter-ratgeber", "", "Jacquard-Schal mit Hundemuster, 180×65 cm"), False)
+    pruef("Kanarie: Stoff mit Katzenmuster", k("naehen-lernen-ratgeber", "", "Dicker Baumwollstoff mit süssem Katzenmuster"), False)
+    pruef("Kanarie: Flaschenoeffner in Katzenklauenform", k("geschenke-fuer-kaffeeliebhaber", "", "Handbottle-Öffner in Katzenklauenform"), False)
+    pruef("Kanarie: Kinderleichtes Sneaker im Damen-Schuh-Ratgeber", k("sneaker-damen-ratgeber", "", "Kinderleichtes Sneaker mit weicher Sohle"), False)
+    pruef("Gegenprobe: Hundenapf bleibt Tierware", k("geschenke-fuer-frauen-2026-schweiz", "", "Anti-Rutsch Slow-Feeder Napf für Hunde"), True)
     # Block-Entfernung: nur der genannte Block, Rest unberuehrt
     def blk(a):
         return ('\n<div style="border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;">\n'
