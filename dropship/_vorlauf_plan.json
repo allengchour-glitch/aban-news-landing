@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-16T15:07:16Z",
+ "pruefer_stand": "2026-12-16T17:20:36Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -382,10 +382,10 @@
   "karussell-20261217T2015": {
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (17:03 UTC)",
-   "letzter_versuch": "2026-12-16T17:03:35Z",
+   "grund": "Vorrat leer (17:19 UTC)",
+   "letzter_versuch": "2026-12-16T17:19:46Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:03:35Z",
+   "reserviert_um": "2026-12-16T17:19:46Z",
    "status": "offen",
    "termin_utc": "2026-12-17T20:15:00Z",
    "versuche": 2
@@ -1331,10 +1331,10 @@
   "pin-20261222T1840": {
    "basis_utc": "2026-12-22T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (17:04 UTC)",
-   "letzter_versuch": "2026-12-16T17:03:47Z",
+   "grund": "Vorrat leer (17:20 UTC)",
+   "letzter_versuch": "2026-12-16T17:19:58Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:03:47Z",
+   "reserviert_um": "2026-12-16T17:19:58Z",
    "status": "offen",
    "termin_utc": "2026-12-22T18:40:00Z",
    "versuche": 1
@@ -1612,10 +1612,10 @@
   "reel_igfb-20261216T1915": {
    "basis_utc": "2026-12-16T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (17:03 UTC)",
-   "letzter_versuch": "2026-12-16T17:03:26Z",
+   "grund": "Vorrat leer (17:19 UTC)",
+   "letzter_versuch": "2026-12-16T17:19:37Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:03:26Z",
+   "reserviert_um": "2026-12-16T17:19:37Z",
    "status": "offen",
    "termin_utc": "2026-12-16T19:15:00Z",
    "versuche": 0
@@ -2338,38 +2338,34 @@
   "tiktok-20261216T1905": {
    "basis_utc": "2026-12-16T19:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (portabler-waschrasierer-usb-2-w-ipx6-938ff4): Text 22.90 ≠ live 25.90–25.90",
    "handle": "portabler-waschrasierer-usb-2-w-ipx6-938ff4",
    "handles": [
     "pid:16805962383751",
     "portabler-waschrasierer-usb-2-w-ipx6-938ff4"
    ],
    "letzter_versuch": "2026-12-16T04:23:28Z",
-   "mc_ids": [
-    470569176
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-16T04:23:28Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-16T19:05:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "tiktok-20261217T0705": {
    "basis_utc": "2026-12-17T07:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (nackenmassagegerat-0f594c): Text 18.90 ≠ live 22.90–22.90",
    "handle": "nackenmassagegerat-0f594c",
    "handles": [
     "nackenmassagegerat-0f594c",
     "pid:16805970575751"
    ],
    "letzter_versuch": "2026-12-16T05:55:34Z",
-   "mc_ids": [
-    470629396
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-16T05:55:34Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-17T07:05:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "tiktok-20261217T1205": {
    "basis_utc": "2026-12-17T12:05:00Z",
@@ -2488,10 +2484,10 @@
   "tiktok-20261219T1205": {
    "basis_utc": "2026-12-19T12:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (17:03 UTC)",
-   "letzter_versuch": "2026-12-16T17:03:07Z",
+   "grund": "Vorrat leer (17:19 UTC)",
+   "letzter_versuch": "2026-12-16T17:19:20Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:03:07Z",
+   "reserviert_um": "2026-12-16T17:19:20Z",
    "status": "offen",
    "termin_utc": "2026-12-19T12:05:00Z",
    "versuche": 0
@@ -2833,10 +2829,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (17:03 UTC)",
-   "letzter_versuch": "2026-12-16T17:03:17Z",
+   "grund": "Vorrat leer (17:19 UTC)",
+   "letzter_versuch": "2026-12-16T17:19:28Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T17:03:17Z",
+   "reserviert_um": "2026-12-16T17:19:28Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -2946,6 +2942,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T17:04:10Z",
+ "stand": "2026-12-16T17:20:37Z",
  "version": 1
 }
