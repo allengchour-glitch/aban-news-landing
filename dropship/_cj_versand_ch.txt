@@ -3180,3 +3180,4 @@ gid://shopify/Product/15433464381825	ok	Hall Magnetic Rocker für PS4/PS5/Switch
 gid://shopify/Product/15445800354177	ok	4-in-1 Magnetischer Make-up Pinsel
 gid://shopify/Product/15445800386945	ok	Magnetisches Lidschattenpinsel-Set
 gid://shopify/Product/15447581098369	ok	Magnetisches Kupferarmband mit Drachen-Phönix-Motiv
+gid://shopify/Product/15447581327745	ok	Kupferarmband mit Magnetverschluss

@@ -20942,3 +20942,4 @@ memory-foam-sitzkissen-fur-hufte-po-608900	2608040706351609700	16	12.36	ok	lande
 doppeldreh-sneaker-922816	1649695813855088640	16	26.32	ok	landeseite
 einfache-mesh-sneaker-056448	1648253761539805184	16	11.00	ok	landeseite
 casual-low-top-schuhe-013504	1645311249544122368	16	14.75	ok	landeseite
+damen-strick-sneaker-mit-keilabsatz-519744	1645310002736926720	16	14.75	ok	landeseite
