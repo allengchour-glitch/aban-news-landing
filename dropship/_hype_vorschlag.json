@@ -1,86 +1,14 @@
 {
- "stand": "2026-12-16T23:08Z",
+ "stand": "2026-12-16T23:09Z",
  "auswahl": [
   {
    "nr": 1,
-   "thema": "Pailletten-Outfit Silvester",
-   "id": "gid://shopify/Product/15503625453953",
-   "handle": "armelloses-tailliertes-mini-kleid-mit-paillett-625600",
-   "titel": "Ärmelloses, tailliertes Mini-Kleid mit Pailletten",
-   "preis": 25.9,
-   "bilder": 7
-  },
-  {
-   "nr": 2,
-   "thema": "Pailletten-Outfit Silvester",
-   "id": "gid://shopify/Product/15449095700865",
-   "handle": "elegantes-paillettenkleid-mit-laternenarmeln-605800",
-   "titel": "Elegantes Paillettenkleid mit Laternenärmeln",
-   "preis": 21.9,
-   "bilder": 5
-  },
-  {
-   "nr": 3,
    "thema": "Fitness-Tracker",
-   "id": "gid://shopify/Product/15504139354497",
-   "handle": "imilab-w12-smartwatch-fitness-tracker-047744",
-   "titel": "IMILAB W12 Smartwatch – Fitness Tracker",
-   "preis": 54.9,
-   "bilder": 15
-  },
-  {
-   "nr": 4,
-   "thema": "Lichtwecker",
-   "id": "gid://shopify/Product/16603356397959",
-   "handle": "sonnenaufgangs-wecker-mit-bluetooth-so-611800",
-   "titel": "Sonnenaufgangs-Wecker mit Bluetooth-Sound",
-   "preis": 51.9,
-   "bilder": 6
-  },
-  {
-   "nr": 5,
-   "thema": "Lichtwecker",
-   "id": "gid://shopify/Product/16743985414535",
-   "handle": "lichtwecker-mit-farbwechsel-und-schlafmonitor-623000",
-   "titel": "Lichtwecker mit Farbwechsel und Schlafmonitor",
-   "preis": 56.9,
-   "bilder": 6
-  },
-  {
-   "nr": 6,
-   "thema": "Satin-Kissenbezug",
-   "id": "gid://shopify/Product/15493835850113",
-   "handle": "seidenkissenbezug-25-momme-48x74cm-619400",
-   "titel": "Seidenkissenbezug, 25 Momme, 48x74cm",
-   "preis": 24.9,
-   "bilder": 23
-  },
-  {
-   "nr": 7,
-   "thema": "Satin-Kissenbezug",
-   "id": "gid://shopify/Product/15524779491713",
-   "handle": "seiden-kissenbezug-einseitig-unifarben-614400",
-   "titel": "Seiden-Kissenbezug, einseitig, unifarben",
-   "preis": 31.9,
-   "bilder": 21
-  },
-  {
-   "nr": 8,
-   "thema": "Planer & Journal",
-   "id": "gid://shopify/Product/15500912951681",
-   "handle": "wochenplan-notizbuch-890944",
-   "titel": "Wochenplan Notizbuch",
-   "preis": 24.9,
-   "bilder": 9
-  },
-  {
-   "nr": 9,
-   "thema": "Planer & Journal",
-   "id": "gid://shopify/Product/16617967649159",
-   "handle": "tagesplaner-notizbuch-cherry-red-627700",
-   "titel": "Tagesplaner-Notizbuch Cherry Red",
-   "preis": 24.9,
-   "bilder": 6
+   "id": "gid://shopify/Product/15443496927617",
+   "handle": "fitness-tracker-activeband-herzfrequenz-schrit-635800",
+   "titel": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte",
+   "preis": 35.9,
+   "bilder": 13
   }
  ]
 }
