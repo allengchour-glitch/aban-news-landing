@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 17:30 · ✅ CJ-Tickets: LX1061 Aufpreis zugestimmt, LX1056/1058 versandt
+Betreiber hat im CJ-Ticket T202612160913055881 der Zusatzgebühr USD 4.32 (Wechsel auf CJPacket Sensitive Z, Grund: «Drohnen verbotene Gegenstände» beim ursprünglichen Spediteur) zugestimmt. Neue Sendungsnummer folgt → Erinnerung trig_01C5kuvxtD8TVbYdPoaMNvtC 17.12. 16:30 UTC; Kundenmail (ohne Storno) als Entwurf in Gmail, Bestellnotiz #1061 gesetzt. Ticket T202612131732483771: LX1058 SHIPPED 14.12., LX1056 SHIPPED 16.12. 09:02 (API), Shopify beide FULFILLED mit Tracking. Lehre: Bei Drohnen nimmt CJ erst «EQ Sensitive», der Spediteur weist zurück, CJ verlangt danach «Sensitive Z» mit Aufpreis → künftig Drohnen direkt mit der teuersten Sensitiv-Linie bestellen oder Drohnen-Marge um ~USD 5 Fracht-Puffer ergänzen.
+
 ## 2026-12-16 17:20 · 📦↩️ LX1061 (Drohne #1061) in China zurückgegangen
 Betreiber: Kunde rief an, Mail «zurückgeschickt». CJ-Tracking EQKPT8613733586YQ (CJPacket EQ Sensitive): «Returned to Original depot» SHANGHAI 14.12. 16:39, Status «Unsuccessful Delivery»; CJ-Auftrag zeigt weiter SHIPPED. Danach (16.12. 09:12) CJ «Price Adjustment» + Ticket «Make Up Shipping Price Difference (Shipping Method Modification)», läuft 36 h bis ~17.12. 21:00 UTC → CJ will auf eine andere Linie umstellen und neu versenden; ohne Zahlung bleibt das Paket liegen. Betreiber-Schritt: CJ-Portal → Tickets → Differenz zahlen. Kundenentwurf (Antwort im Thread vom 13.12.: Neuversand, neue Nummer folgt, vor Weihnachten knapp, Storno+volle Erstattung auf Wunsch) liegt in Gmail-Entwürfe, nicht gesendet. Lehre: «SHIPPED» + Tracking heisst nicht unterwegs — Drohnen-/Akkusendungen können im Abgangslager zurückkommen; paket_waechter sollte «Returned to Original depot» als ⚠️ melden.
 
