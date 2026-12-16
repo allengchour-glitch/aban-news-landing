@@ -1,26 +1,24 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-15T11:46Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-16T08:53Z
 
-Gescannt: 63446 aktive Produkte in 254 Seiten (vollständig), 2501 s. Meldungen nur für Shopping Ads (ignoriert): 7362.
+Gescannt: 63763 aktive Produkte in 256 Seiten (vollständig), 1252 s. Meldungen nur für Shopping Ads (ignoriert): 7536.
 
-Rückmeldungs-Abdeckung (21.10.2026): 55844 von 63446 aktiven Produkten (88.0 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 626 / 1445, jüngste Rückmeldung 2026-12-15T11:10:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 55986 von 63763 aktiven Produkten (87.8 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 524 / 1661, jüngste Rückmeldung 2026-12-16T08:18:21Z.
 
-## Free-Listings-Blocker: 28
+## Free-Listings-Blocker: 29
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 18 | 0 | – |
-| Image processing or experiencing delays | 2 | 0 | – |
+| Promotional overlay on image | 19 | 0 | – |
+| Image processing or experiencing delays | 4 | 0 | – |
 | Image not processed | 2 | 0 | – |
 | Tobacco products & related equipment | 1 | 0 | – |
-| Adult-oriented content | 1 | 0 | 1 |
-| Inappropriate title | 1 | 0 | 1 |
-| Restricted adult content | 1 | 0 | 1 |
+| Image too small | 1 | 0 | – |
 | Unable to show image | 1 | 0 | – |
-| Item pending processing | 1 | 0 | – |
+| Adult-oriented content | 1 | 0 | 1 |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 28
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 27
 
-- Image under review: 27
+- Image under review: 26
 - Title under review: 1
 
 Verweildauer (dropship/_google_pruefung_seit.json): 3 länger als 14 Tage, ältestes seit 2026-11-23.
@@ -39,25 +37,24 @@ Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 290
+- Inappropriate image: 294
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 88
+- Personalized advertising: personal hardships: 89
 - Personalized advertising: legal restrictions: 11
 - Personalized advertising: Identity and belief: 4
-- Personalized advertising: Sexual interests: 1
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 64
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 3
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 61
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 5
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (18)
+### Promotional overlay on image (19)
 
 - intelligente-usb-heizhandschuhe-fur-den-winter-636200
 - wiederaufladbare-led-gesichtsmaske-309696
@@ -68,7 +65,6 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - pilates-stange-mit-widerstandsbandern-dd3223
 - wandlampe-mit-drehschlussel-613248
 - wasserfester-freizeitrucksack-695ec9
-- agenda-buch-mit-englischem-inhalt-643456
 - teekanne-mit-magnetfilter-und-holzgriff-612900
 - 2-in-1-olspender-mit-silikon-pinsel-550-ml-656960
 - magnetischer-selbstruhrender-kaffeebecher-667264
@@ -77,11 +73,15 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - pet-aufbewahrungsbox-mit-deckel-047552
 - heizende-massagekissen-fur-knie-und-schulter-165824
 - wandregal-fur-bad-mit-handtuchstange-und-haken-266048
+- nagel-aufbaukleber-mit-gel-textur-15-ml-860864
+- 11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3
 
-### Image processing or experiencing delays (2)
+### Image processing or experiencing delays (4)
 
 - leopard-print-sandalen-mit-grippsohle-696704
 - alphabet-babysuit-617300
+- einfarbiges-longsleeve-t-shirt-fur-herren-602100
+- langarm-polo-fur-herren-in-polyestermaterial-628000
 
 ### Tobacco products & related equipment (1)
 
@@ -92,27 +92,19 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - schultertasche-mit-retro-look-d9a8df
 - shopper-mit-print-und-reissverschlussfach-609500
 
-### Adult-oriented content (1)
+### Image too small (1)
 
-- penispumpe-mit-vakuumpumpe-und-expander-029824
-
-### Inappropriate title (1)
-
-- penispumpe-mit-vakuumpumpe-und-expander-029824
-
-### Restricted adult content (1)
-
-- penispumpe-mit-vakuumpumpe-und-expander-029824
+- taillen-rucken-massagegerat-mit-warme-aff085
 
 ### Unable to show image (1)
 
-- samt-umhangetasche-20-16-7-cm-939dad
+- herrenuhren-mit-quarzwerk-und-kalender-222592
 
-### Item pending processing (1)
+### Adult-oriented content (1)
 
-- 15-wasserdichte-lippenglosses-dec03e
+- elektrisches-vakuum-cupping-massagegerat-fur-k-600600
 
-### wartet: Image under review (27) — die ältesten zuerst
+### wartet: Image under review (26) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
@@ -121,7 +113,6 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - messengerbag-im-ethno-stil-canvas-f384ef (seit 2026-12-09)
 - 12-teiliges-lidschatten-eyeliner-pinselset-701184 (seit 2026-12-10)
 - 8-teiliges-make-up-pinselset-mit-aufbewahrung-459584 (seit 2026-12-10)
-- buro-shelf-629300 (seit 2026-12-10)
 - dinosaurier-rucksack-fur-kinder-mit-wirbelsaul-586624 (seit 2026-12-10)
 - doppelschirm-fur-zwei-personen-76-cm-4bd1aa (seit 2026-12-10)
 - dreilagiges-magnetarmband-aus-rotkupfer-634400 (seit 2026-12-10)
@@ -144,5 +135,5 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 
 ### wartet: Title under review (1) — die ältesten zuerst
 
-- gps-hundehalsband-mit-locator-479680 (seit 2026-12-12)
+- bambus-leserahmen-mit-hohlboden-7efc03 (seit 2026-12-16)
 

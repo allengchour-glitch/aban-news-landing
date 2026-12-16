@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-16 08:26 UTC, Stand 2026-12-16 08:50 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-16 08:26 UTC, Stand 2026-12-16 08:53 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **13'241**
-- Optionen mit englischen Werten (Kandidaten): 516
+- Produkte gesehen: **19'835**
+- Optionen mit englischen Werten (Kandidaten): 737
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'288
+- Werte mit unbekanntem Wort (unverändert): 2'259
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 19
-- übersprungen «kleidungsstueck-im-wert»: 11
+- übersprungen «kollision-nach-uebersetzung»: 22
+- übersprungen «kleidungsstueck-im-wert»: 13
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -48,6 +48,9 @@
 - `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
 - `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
 - `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
+- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
+- `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
+- `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -80,5 +83,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 39, `⟨satzbau:nomen-nomen⟩` 36, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `chain` 18, `line` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `one` 17, `carbon` 17, `four` 16, `tea` 16, `pin` 15, `cherry` 15, `elegant` 15, `tc` 15, `water` 15, `powder` 14, `rain` 14, `of` 13, `cup` 13, `blossom` 12, `the` 12, `sunflower` 12, `ball` 11, `⟨satzbau:nomen-vor-farbe⟩` 10, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `ding` 10, `milk` 9, `hot` 9, `insert` 9, `deep` 9, `lotus` 9, `cocoa` 9, `full` 8, `waist` 8, `degrees` 8, `rope` 8, `stone` 8, `sport` 8, `button` 8, `basic` 8, `light` 7, `fog` 7, `night` 7, `ice` 7, `back` 7, `fiber` 7, `filter` 7, `suit` 7
+`french` 84, `⟨satzbau:adjektiv-vor-nomen⟩` 78, `light` 53, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `⟨satzbau:nomen-nomen⟩` 36, `chain` 36, `cherry` 35, `elegant` 35, `space` 33, `tc` 31, `high` 31, `powder` 29, `bicolor` 28, `gel` 26, `stickers` 26, `four` 25, `happy` 25, `opp` 24, `you` 24, `tea` 23, `end` 23, `eyelashes` 23, `of` 21, `carbon` 21, `one` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `full` 18, `blossom` 18, `line` 18, `lotus` 18, `sky` 18, `basic` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `waist` 16, `love` 16, `the` 16, `water` 16, `rain` 16, `pin` 15, `diamond` 15, `rabbit` 13, `milk` 13, `starlight` 13, `deep` 13, `ice` 13, `card` 13, `ink` 13, `cup` 13, `⟨satzbau:nomen-vor-farbe⟩` 12, `snake` 12, `ball` 12, `dragon` 12, `dark` 12
 

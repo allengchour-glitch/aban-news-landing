@@ -3049,3 +3049,10 @@ gid://shopify/Product/15449427280257	nicht-versendbar	Magnetische LED-Wandlampe 
 gid://shopify/Product/15449459917185	ok	Doppelseitiges Flüssig-Augen-Schatten-Set
 gid://shopify/Product/15449460375937	ok	8-farbige Flüssig-Augen-Schatten
 gid://shopify/Product/15452694249857	nicht-versendbar	Ingwer ÖL für die Haut
+gid://shopify/Product/15453777035649	ok	Magnetisches Armband Mesh
+gid://shopify/Product/15479809868161	ok	Magnetisches USB-C auf MagSafe 3 Ladekabel
+gid://shopify/Product/15483934376321	ok	Magnetischer Seitenhalter für Monitor & Handy · Aluminium
+gid://shopify/Product/15485599416705	ok	Mini-Walkie-Talkie-Set für Kinder (2 Stück)
+gid://shopify/Product/15493085004161	ok	Navigationshalterung mit Vakuum-Saugnapf und Magnet
+gid://shopify/Product/15495319978369	ok	Magnetisches 3-in-1 Lade- und Datenkabel
+gid://shopify/Product/15496378089857	ok	Magnetisches, offenes Armband

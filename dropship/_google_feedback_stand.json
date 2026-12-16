@@ -1,22 +1,20 @@
 {
- "stand": "2026-12-15T11:46Z",
- "gescannt": 63446,
- "seiten": 254,
+ "stand": "2026-12-16T08:53Z",
+ "gescannt": 63763,
+ "seiten": 256,
  "vollstaendig": true,
- "blocker": 28,
+ "blocker": 29,
  "klassen": {
-  "Promotional overlay on image": 18,
-  "Image processing or experiencing delays": 2,
+  "Promotional overlay on image": 19,
+  "Image processing or experiencing delays": 4,
   "Image not processed": 2,
   "Tobacco products & related equipment": 1,
-  "Adult-oriented content": 1,
-  "Inappropriate title": 1,
-  "Restricted adult content": 1,
+  "Image too small": 1,
   "Unable to show image": 1,
-  "Item pending processing": 1
+  "Adult-oriented content": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 7362,
+ "anzeigen_meldungen": 7536,
  "handles": {
   "Promotional overlay on image": [
    "intelligente-usb-heizhandschuhe-fur-den-winter-636200",
@@ -28,7 +26,6 @@
    "pilates-stange-mit-widerstandsbandern-dd3223",
    "wandlampe-mit-drehschlussel-613248",
    "wasserfester-freizeitrucksack-695ec9",
-   "agenda-buch-mit-englischem-inhalt-643456",
    "teekanne-mit-magnetfilter-und-holzgriff-612900",
    "2-in-1-olspender-mit-silikon-pinsel-550-ml-656960",
    "magnetischer-selbstruhrender-kaffeebecher-667264",
@@ -36,11 +33,15 @@
    "kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232",
    "pet-aufbewahrungsbox-mit-deckel-047552",
    "heizende-massagekissen-fur-knie-und-schulter-165824",
-   "wandregal-fur-bad-mit-handtuchstange-und-haken-266048"
+   "wandregal-fur-bad-mit-handtuchstange-und-haken-266048",
+   "nagel-aufbaukleber-mit-gel-textur-15-ml-860864",
+   "11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3"
   ],
   "Image processing or experiencing delays": [
    "leopard-print-sandalen-mit-grippsohle-696704",
-   "alphabet-babysuit-617300"
+   "alphabet-babysuit-617300",
+   "einfarbiges-longsleeve-t-shirt-fur-herren-602100",
+   "langarm-polo-fur-herren-in-polyestermaterial-628000"
   ],
   "Tobacco products & related equipment": [
    "intelligente-tragbare-kaffeetasse-081792"
@@ -49,40 +50,31 @@
    "schultertasche-mit-retro-look-d9a8df",
    "shopper-mit-print-und-reissverschlussfach-609500"
   ],
-  "Adult-oriented content": [
-   "penispumpe-mit-vakuumpumpe-und-expander-029824"
-  ],
-  "Inappropriate title": [
-   "penispumpe-mit-vakuumpumpe-und-expander-029824"
-  ],
-  "Restricted adult content": [
-   "penispumpe-mit-vakuumpumpe-und-expander-029824"
+  "Image too small": [
+   "taillen-rucken-massagegerat-mit-warme-aff085"
   ],
   "Unable to show image": [
-   "samt-umhangetasche-20-16-7-cm-939dad"
+   "herrenuhren-mit-quarzwerk-und-kalender-222592"
   ],
-  "Item pending processing": [
-   "15-wasserdichte-lippenglosses-dec03e"
+  "Adult-oriented content": [
+   "elektrisches-vakuum-cupping-massagegerat-fur-k-600600"
   ]
  },
  "andere_apps": {
-  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 64,
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 3
+  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 61,
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 5
  },
  "nur_ausland": {
   "Alcoholic beverages [LI]": 4,
   "Missing shipping info in some countries [LI]": 1
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 88,
+  "Personalized advertising: personal hardships": 89,
   "Personalized advertising: legal restrictions": 11,
-  "Personalized advertising: Identity and belief": 4,
-  "Personalized advertising: Sexual interests": 1
+  "Personalized advertising: Identity and belief": 4
  },
  "ziel_leer": {
-  "Adult-oriented content": 1,
-  "Inappropriate title": 1,
-  "Restricted adult content": 1
+  "Adult-oriented content": 1
  },
  "lieferlaender": [
   "CH",
@@ -152,7 +144,6 @@
    "schwangerschafts-stutzkissen-fur-die-seite-3fe34c",
    "kuhlende-warmende-augenmasken-mutze-611000",
    "tattoo-pen-set-mit-motor-und-zubehor-564352",
-   "bettkissen-fur-schwangerschaft-und-lendenwirbe-624400",
    "schwangerschaftskissen-fur-seitenlage-613100",
    "smart-armband-zur-sportuberwachung-414528",
    "nackenkissen-mit-massagefunktion-627200",
@@ -182,8 +173,10 @@
    "stillkissen-in-u-form-205120",
    "seitenschlaferkissen-mit-baumwollfullung-30x57-656000",
    "schwangerschaftskissen-u-form-mit-bezug-467776",
+   "smartwatch-mit-amoled-nfc-blut-sauerstoff-971008",
    "umstandspyjama-mit-blumenmuster-3-teilig-818432",
-   "inkontinenzunterwasche-fur-senioren-grosse-s-9a2f29"
+   "akne-entferner-mit-mikro-kristall-suction-99ae14",
+   "lasergerat-zur-entfernung-von-muttermalen-und-051072"
   ],
   "Personalized advertising: legal restrictions": [
    "thermohose-mit-knieschutz-618600",
@@ -197,13 +190,10 @@
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
    "elastisches-seidenhemd-fur-herren-langarmlig-619500",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300"
-  ],
-  "Personalized advertising: Sexual interests": [
-   "penispumpe-mit-vakuumpumpe-und-expander-029824"
   ]
  },
  "wartet": {
-  "Image under review": 27,
+  "Image under review": 26,
   "Title under review": 1
  },
  "handles_wartet": {
@@ -218,7 +208,6 @@
    "lederrucksack-crazy-horse-im-retro-stil-959488",
    "japanische-porzellan-schale-fur-nudeln-reis-418688",
    "titanium-schlange-armreif-620500",
-   "buro-shelf-629300",
    "7er-set-kompressions-reisetaschen-616400",
    "rosen-beeren-baumwoll-twillstoff-840192",
    "transparente-pe-zipper-kleidersacke-50-stk-612400",
@@ -237,11 +226,11 @@
    "massagengurt-mit-vibration-und-warme-d8f40e"
   ],
   "Title under review": [
-   "gps-hundehalsband-mit-locator-479680"
+   "bambus-leserahmen-mit-hohlboden-7efc03"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 290
+  "Inappropriate image": 294
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -266,8 +255,6 @@
    "gedruckter-baumwoll-leinen-schal-fur-herbst-wi-626100",
    "vielseitiger-dreiecksschal-mit-bindebandern-616400",
    "ice-silk-gesichtsmaske-mit-uv-schutz-622000",
-   "uv-schutz-gesichtsmaske-mit-ohrenschlaufen-606900",
-   "unisex-wind-und-staubschutz-gesichtsmaske-401536",
    "lolita-stirnband-mit-hexenhut-und-rosen-636900",
    "spitzen-neckholder-top-mit-integrierten-pads-632800",
    "strick-top-mit-eckigem-ausschnitt-und-volantsa-603500",
@@ -295,7 +282,6 @@
    "stahlflasche-sport-damen-500-ml-631500",
    "vulkan-flammen-aroma-diffusor-luftbefeuchter-860288",
    "erhohter-futternapf-fur-katzen-mit-transparent-253504",
-   "einpersonen-schlafpad-638600",
    "arm-strength-trainer-627900",
    "farbenfroher-luftbefeuchter-mit-mikroatomisier-549504",
    "taktischer-rucksack-mit-tarnmuster-630700",
@@ -306,7 +292,6 @@
    "taille-rucksack-set-627500",
    "leder-taille-bag-601700",
    "ultrasonische-portabler-zahnersatzreiniger-624400",
-   "camping-rucksack-camouflage-639200",
    "hund-katze-langsam-futter-silikon-mat-629600",
    "kratzfester-katzen-turm-627300",
    "wasserdichter-multifunktionaler-trekking-rucks-625900",
@@ -531,22 +516,30 @@
    "weihnachtselfen-kleid-fur-damen-629300",
    "ruckfluss-raucherofel-schnecke-sandelholz-613504",
    "multifunktionales-outdoor-uberlebenskit-20-5-c-639400",
+   "taktischer-rucksack-mit-tarnmuster-36-55-l-607600",
    "herzvase-aus-kunstharz-14-10-19-5-cm-251776",
-   "penispumpe-mit-vakuumpumpe-und-expander-029824",
+   "hochdruck-schaumtank-spritzpistole-mit-verstel-601900",
    "gewichtsgurtel-fur-klimmzuge-und-dip-training-671424",
-   "vitamin-c-creme-feuchtigkeit-399872"
+   "kaffeebereiter-mit-filter-und-tragetasche-d67829",
+   "double-spray-luftbefeuchter-093440",
+   "anti-cellulite-massagegerat-fc2d56",
+   "color-light-beauty-instrument-champagne-gold-433967",
+   "einfacher-premium-leder-umhangetasche-fur-herr-947840",
+   "halloween-style-umhangetasche-aus-pvc-102656",
+   "gesichtsmaske-mit-v-form-korrektur-f9ae38",
+   "grosses-retro-leder-travelbag-fur-herren-124992"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 63446,
-  "leer": 55844,
-  "leer_prozent": 88.0,
-  "frisch_24h": 626,
-  "frisch_72h": 1445,
-  "juengste": "2026-12-15T11:10:18Z"
+  "gescannt": 63763,
+  "leer": 55986,
+  "leer_prozent": 87.8,
+  "frisch_24h": 524,
+  "frisch_72h": 1661,
+  "juengste": "2026-12-16T08:18:21Z"
  },
- "dauer_s": 2501,
- "wartet_summe": 28,
+ "dauer_s": 1252,
+ "wartet_summe": 27,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 3,
  "wartet_aeltestes": "2026-11-23"
