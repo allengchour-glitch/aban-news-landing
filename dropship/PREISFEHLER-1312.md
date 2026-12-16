@@ -1,8 +1,8 @@
-# Preisfehler-Varianten — Gesamtbestand (2026-12-16 16:34 UTC)
+# Preisfehler-Varianten — Gesamtbestand (2026-12-16 16:39 UTC)
 
 Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Preis > 3× EK UND > 2× Sollpreis (Formel cj_preis.mjs, nie unter EK + 8); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.
 
-**163 Kandidaten · 163 live gelesen · 135 Produkte / 997 Varianten zu senken.**
+**163 Kandidaten · 163 live gelesen · 130 Produkte / 977 Varianten zu senken — davon ≥ 5× EK: 30 Produkte / 108 Varianten · heute schon gesenkt: 40 Produkte (Tagesdeckel 40).**
 
 ## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)
 
@@ -12,6 +12,7 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 - **Einzelteile unter Set-/System-Titel** («3-teiliger Set», «Call-System»): Auto-Kissenbezug (Schaltknaufabdeckung als «Set ab 19.90»), Call-System-Lampe (Anruftaste).
 - **Editor/POD** (Tag printful…/sg-…/wunschdesign oder Titel «Selbst gestalten»): T-Shirt und Hoodie standen OHNE die alten POD-Tags in der Liste.
 - **Grauzone** (über 3× EK, aber ≤ 2× Sollpreis): Preisleitern/Mengen — nicht automatisch.
+- **16.12.: Mengen-/Grössenvarianten** (ml/g/cm/Stück/Pack/Grösse im Optionswert) sind keine Teile mehr; dafür **Mengenleiter je Einheit** (grössere Menge mit EK < 80 % der kleineren oder neuer Preis unter einer kleineren fairen Variante → melden). **EK unplausibel** (CJ < 5.00, sonst < 3.00) → melden. **Preisleitern der 6 Produkte vom 06.12.** gesperrt. **Handsichtung**: Etikettenrollen, Kissenbezug unter Sofa-Bezug, Trinkflaschen unter Rucksack, 1 Blatt Transferpapier, Kraftgerät 36–90 kg.
 - Bewusst NICHT ausgenommen: Grössenleitern (Kissenbezüge, Sofadecken, Wandbilder) und Mengenstufen (Abstandsklebeband 5–20 Stück) — jede Variante trägt ihren eigenen EK, der Sollpreis folgt ihm.
 
 ## Ausgenommen (nach Grund, Anzahl Produkte)
@@ -19,10 +20,11 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 - Grauzone: 35 — hunde-und-katzen-geschirr-mit-leine-bb0eeb, hunde-und-katzenhalskrause-21151e, hundehalsband-fur-mittlere-und-grosse-hunde-b1582e, kabelhalter-fur-den-schreibtisch-769a50, katzen-brustgeschirr-mit-leine-fc53f6, keramik-vase-set-3-stuck-glasiert-624100, keramische-doppelschussel-fur-katze-kleinen-h-388096, knieschoner-mit-langen-riemen-884992, kugel-anhanger-form-fur-diy-schmuck-04fe4f, led-solar-lichterkette-xl-8-leuchtmodi-wetterfest-fur-garten-balkon, magnetischer-teleskop-picker-mit-oder-ohne-lic-418368, mattierende-porenfrei-grundierung-volldeckend-521281 …
 - Teile-/Zubehör-Verdacht (Gewicht und EK weit unter der Hauptvariante): 9 — automatischer-trinkbrunnen-fur-katze-2-8-l-2c31fc, babysitz-toilettenstuhl-3e78df, besteck-set-aus-edelstahl-western-stil-317696, business-rucksack-fur-reisen-freizeit-759872, gewindebohrersatz-e9182d, keramik-geschirr-set-handbemalt-605400, maitreya-buddha-statue-auf-goldkrote-618500, manuelle-kartoffelschneidemaschine-611700, trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400
 - Sperrgut (Hantel/Kettlebell/Fotorahmen oder > 10 kg): 7 — fotorahmen-aus-massivholz-fur-6-familienportra-612800, gusseiserne-kettlebell-4-24-kg-866816, hantelset-mit-gummibeschichtung-054272, hexagonaler-gummieinsatz-dumbbell-12-5-kg-39a41a, holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400, ovaler-fotorahmen-fur-die-wand-622100, verstellbare-zement-hantel-mit-gummibeschichtu-285440
-- Mengenleiter würde kippen (je Einheit): 7 — knieschoner-mit-langen-riemen-884992, kuchenhelfer-set-teakholz-600600, laufwasser-rucksack-mit-reflektoren-dd36a3, magnetbausteine-mit-farbfenstern-046400, ohrkorrektur-sticker-611201, trockenblumenstrauss-fur-dekoration-614700, uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
 - Zubehör/Ersatzteil im Optionswert (EK unter 50 % der Hauptvariante): 6 — automatischer-schuhuberzugsspender-065033, chivo-kw10pro-smartwatch-fur-damen-ea75ea, faltbare-babybadewanne-mit-temperaturanzeige-458112, reinigungsdusche-mit-aminosaure-filter-600300, smart-wasserautomat-fur-hund-katze-8-l-605500, trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400
-- Mengenleiter: 3 — keramische-doppelschussel-fur-katze-kleinen-h-388096, laufwasser-rucksack-mit-reflektoren-dd36a3, uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
+- Mengenleiter würde kippen (je Einheit): 6 — knieschoner-mit-langen-riemen-884992, kuchenhelfer-set-teakholz-600600, magnetbausteine-mit-farbfenstern-046400, ohrkorrektur-sticker-611201, trockenblumenstrauss-fur-dekoration-614700, uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
+- Handsichtung 16.12.: 5 — etikettendrucker-mini-3c80f3, laufwasser-rucksack-mit-reflektoren-dd36a3, pectoral-trainingsgerat-36-kg-bis-90-kg-802176, sofa-bezug-mit-textur-muster-600500, transferpapier-a4-dunkel-und-hell-d1ed4d
 - Klassen-Ausnahme (Titel, Sichtung 13.12.): 2 — call-system-tischlampe-mit-usb-ladefunktion-612000, kissenbezug-aus-baumwolle-fur-auto-3-teiliger-425152
+- Mengenleiter: 2 — keramische-doppelschussel-fur-katze-kleinen-h-388096, uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
 - Editor/POD: 2 — klassisches-unisex-t-shirt-selbst-gestalten, unisex-hoodie-selbst-gestalten
 - Preisleiter 06.12. gesenkt: 1 — kettensage-mit-lithiumbatterie-57947d
 
@@ -32,15 +34,8 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 |---|---|---|---|---|---|---|
 | abstandsklebeband-2-m-e97e96 | Abstandsklebeband 2 m | CJJZGJSD00617-1pc | 154.90 | 16.90 | 6.21 | 24.94 |
 | abstandsklebeband-2-m-e97e96 | Abstandsklebeband 2 m | CJJZGJSD00617-2pcs | 154.90 | 16.90 | 8.37 | 18.51 |
-| transferpapier-a4-dunkel-und-hell-d1ed4d | Transferpapier A4 – dunkel und hell | JZGJSD00804-Red-A4-Q1pcs | 98.90 | 16.90 | 5.52 | 17.92 |
-| transferpapier-a4-dunkel-und-hell-d1ed4d | Transferpapier A4 – dunkel und hell | ZGJSD00804-Blue-A4-Q1pcs | 99.90 | 16.90 | 5.73 | 17.43 |
-| etikettendrucker-mini-3c80f3 | Etikettendrucker Mini | ZGJSD00777-1roll 50x30mm | 124.90 | 16.90 | 7.72 | 16.18 |
-| etikettendrucker-mini-3c80f3 | Etikettendrucker Mini | JJZGJSD00777-40x60mm 1pc | 124.90 | 16.90 | 7.72 | 16.18 |
-| etikettendrucker-mini-3c80f3 | Etikettendrucker Mini | 00777-50x30 meters green | 124.90 | 16.90 | 8.32 | 15.01 |
 | abstandsklebeband-2-m-e97e96 | Abstandsklebeband 2 m | CJJZGJSD00617-3pcs | 154.90 | 18.90 | 10.69 | 14.49 |
 | abstandsklebeband-2-m-e97e96 | Abstandsklebeband 2 m | CJJZGJSD00617-4pcs | 154.90 | 20.90 | 12.88 | 12.03 |
-| sofa-bezug-mit-textur-muster-600500 | Sofa-Bezug mit Textur-Muster | CJYD328045308HS | 84.90 | 16.90 | 7.93 | 10.71 |
-| sofa-bezug-mit-textur-muster-600500 | Sofa-Bezug mit Textur-Muster | CJYD328045316PK | 84.90 | 16.90 | 7.93 | 10.71 |
 | windseil-licht-10-2-1-5-cm-626700 | Windseil-Licht 10×2×1,5 cm | CJJT292375102BY | 97.90 | 18.90 | 9.92 | 9.87 |
 | kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925409IR | 47.90 | 16.90 | 5.11 | 9.37 |
 | einfaches-singlemode-fiberoptik-kabel-c29f85 | Einfaches Singlemode-Fiberoptik-Kabel | CJJZGJSD00787-Black-1m | 57.90 | 16.90 | 6.44 | 8.99 |
@@ -57,14 +52,10 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | stofftaschentuchhalter-626000 | Stofftaschentuchhalter | CJYD299690703CX | 85.90 | 19.90 | 10.91 | 7.87 |
 | einfaches-singlemode-fiberoptik-kabel-c29f85 | Einfaches Singlemode-Fiberoptik-Kabel | CJJZGJSD00787-SC-1m | 49.90 | 16.90 | 6.36 | 7.85 |
 | kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925403CX | 47.90 | 16.90 | 6.29 | 7.62 |
-| laufwasser-rucksack-mit-reflektoren-dd36a3 | Laufwasser-Rucksack mit Reflektoren | SNS08102-Dark blue 350ML | 69.90 | 17.90 | 9.62 | 7.27 |
 | einfaches-singlemode-fiberoptik-kabel-c29f85 | Einfaches Singlemode-Fiberoptik-Kabel | CJJZGJSD00787-White-1m | 45.90 | 16.90 | 6.32 | 7.26 |
 | regenkette-aus-kupfer-aluminium-legierung-605800 | Regenkette aus Kupfer-Aluminium-Legierung | CJYD282790822VE | 168.90 | 31.90 | 23.28 | 7.26 |
-| laufwasser-rucksack-mit-reflektoren-dd36a3 | Laufwasser-Rucksack mit Reflektoren | SNS08102-Dark blue 600ML | 69.90 | 18.90 | 9.94 | 7.03 |
 | holz-bausatz-zum-selberbauen-529600 | Holz-Bausatz zum Selberbauen | CJJM132790502BY | 63.90 | 17.90 | 9.38 | 6.81 |
 | schaftgewindebohrer-cee3fd | Schaftgewindebohrer | 0578-6pcs blue short bag | 47.90 | 16.90 | 7.05 | 6.79 |
-| laufwasser-rucksack-mit-reflektoren-dd36a3 | Laufwasser-Rucksack mit Reflektoren | CJBHNSNS08102-Blue 1.5L | 68.90 | 18.90 | 10.26 | 6.72 |
-| laufwasser-rucksack-mit-reflektoren-dd36a3 | Laufwasser-Rucksack mit Reflektoren | CJBHNSNS08102-Blue 2L | 69.90 | 18.90 | 10.60 | 6.59 |
 | verstellbarer-retro-katzenring-fur-damen-608600 | Verstellbarer Retro Katzenring für Damen | CJLX293394802BY | 43.90 | 16.90 | 6.66 | 6.59 |
 | hufeisen-strassring-638900 | Hufeisen-Strassring | CJLX300086208HS | 40.90 | 16.90 | 6.24 | 6.55 |
 | hufeisen-strassring-638900 | Hufeisen-Strassring | CJLX300086209IR | 40.90 | 16.90 | 6.24 | 6.55 |
@@ -102,12 +93,9 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268054BY | 110.90 | 28.90 | 20.41 | 5.43 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268070RI | 110.90 | 28.90 | 20.41 | 5.43 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268086HS | 110.90 | 28.90 | 20.41 | 5.43 |
-| pectoral-trainingsgerat-36-kg-bis-90-kg-802176 | Brust-Trainingsgerät – 36 kg bis 90 kg | CJJM106703101AZ | 187.90 | 43.90 | 34.73 | 5.41 |
 | polierscheibe-aus-feiner-wolle-348736 | Polierscheibe aus feiner Wolle | CJSD103003505EV | 34.90 | 16.90 | 6.47 | 5.39 |
 | led-dekoleuchte-fur-hof-und-garten-602900 | LED-Dekoleuchte für Hof und Garten | CJHD292924504DW | 58.90 | 19.90 | 10.97 | 5.37 |
 | led-dekoleuchte-fur-hof-und-garten-602900 | LED-Dekoleuchte für Hof und Garten | CJHD292924506FU | 58.90 | 19.90 | 10.97 | 5.37 |
-| sofa-bezug-mit-textur-muster-600500 | Sofa-Bezug mit Textur-Muster | CJYD328045307GT | 84.90 | 24.90 | 15.92 | 5.33 |
-| sofa-bezug-mit-textur-muster-600500 | Sofa-Bezug mit Textur-Muster | CJYD328045315OL | 84.90 | 24.90 | 15.92 | 5.33 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268005EV | 99.90 | 27.90 | 18.98 | 5.26 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268021UF | 99.90 | 27.90 | 18.98 | 5.26 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268037KP | 99.90 | 27.90 | 18.98 | 5.26 |
@@ -117,8 +105,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | holz-bausatz-zum-selberbauen-529600 | Holz-Bausatz zum Selberbauen | CJJM132790504DW | 66.90 | 20.90 | 12.84 | 5.21 |
 | kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916210JQ | 63.90 | 20.90 | 12.30 | 5.2 |
 | jade-rollerset-fur-gesicht-15e51f | Jade-Rollerset für Gesicht | D00689-Roller-With board | 55.90 | 18.90 | 10.79 | 5.18 |
-| pectoral-trainingsgerat-36-kg-bis-90-kg-802176 | Brust-Trainingsgerät – 36 kg bis 90 kg | CJJM106703102BY | 189.90 | 45.90 | 36.95 | 5.14 |
-| transferpapier-a4-dunkel-und-hell-d1ed4d | Transferpapier A4 – dunkel und hell | ZGJSD00804-Red-A4-Q10pcs | 102.90 | 28.90 | 20.02 | 5.14 |
 | led-dekoleuchte-fur-hof-und-garten-602900 | LED-Dekoleuchte für Hof und Garten | CJHD292924505EV | 59.90 | 19.90 | 11.73 | 5.11 |
 | led-dekoleuchte-fur-hof-und-garten-602900 | LED-Dekoleuchte für Hof und Garten | CJHD292924507GT | 59.90 | 19.90 | 11.73 | 5.11 |
 | verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375237KP | 34.90 | 16.90 | 6.86 | 5.09 |
@@ -143,7 +129,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | CJJJCWMY01029-White-Bowl | 56.90 | 19.90 | 11.31 | 5.03 |
 | keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | CWMY01029-Light red-Bowl | 56.90 | 19.90 | 11.31 | 5.03 |
 | ohrringe-mit-katzenaugenstein-und-turkis-optik-615100 | Ohrringe mit Katzenaugenstein und Türkis-Optik | CJ-2607030533321615100 | 34.90 | 16.90 | 6.94 | 5.03 |
-| pectoral-trainingsgerat-36-kg-bis-90-kg-802176 | Brust-Trainingsgerät – 36 kg bis 90 kg | CJJM106703103CX | 191.90 | 47.90 | 38.25 | 5.02 |
 | hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209502BY | 34.90 | 16.90 | 6.96 | 5.01 |
 | hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209508HS | 34.90 | 16.90 | 6.96 | 5.01 |
 | hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209514NM | 34.90 | 16.90 | 6.96 | 5.01 |
@@ -205,7 +190,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268051YB | 71.90 | 23.90 | 15.01 | 4.79 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268067OL | 71.90 | 23.90 | 15.01 | 4.79 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268083EV | 71.90 | 23.90 | 15.01 | 4.79 |
-| pectoral-trainingsgerat-36-kg-bis-90-kg-802176 | Brust-Trainingsgerät – 36 kg bis 90 kg | CJJM106703104DW | 192.90 | 50.90 | 40.36 | 4.78 |
 | weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047001AZ | 62.90 | 21.90 | 13.16 | 4.78 |
 | weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047004DW | 62.90 | 21.90 | 13.16 | 4.78 |
 | katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362603CX | 35.90 | 16.90 | 7.52 | 4.77 |
@@ -242,7 +226,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209517QJ | 35.90 | 16.90 | 7.58 | 4.74 |
 | hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209523WD | 35.90 | 16.90 | 7.58 | 4.74 |
 | hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209529CX | 35.90 | 16.90 | 7.58 | 4.74 |
-| transferpapier-a4-dunkel-und-hell-d1ed4d | Transferpapier A4 – dunkel und hell | GJSD00804-Blue-A4-Q10pcs | 104.90 | 30.90 | 22.13 | 4.74 |
 | verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375238LO | 35.90 | 16.90 | 7.59 | 4.73 |
 | verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375242PK | 35.90 | 16.90 | 7.59 | 4.73 |
 | hunde-und-katzen-geschirr-im-prinzessinnen-sti-605100 | Hunde- und Katzen-Geschirr im Prinzessinnen-Stil | CJYD230557006FU | 34.90 | 16.90 | 7.40 | 4.72 |
@@ -298,7 +281,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164008HS | 35.90 | 16.90 | 7.84 | 4.58 |
 | reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164014NM | 35.90 | 16.90 | 7.84 | 4.58 |
 | interaktives-katzenspielzeug-mit-fernbedienung-503744 | Interaktives Katzenspielzeug mit Fernbedienung | CJ-CJMY187079006FU | 48.90 | 18.90 | 10.73 | 4.56 |
-| pectoral-trainingsgerat-36-kg-bis-90-kg-802176 | Brust-Trainingsgerät – 36 kg bis 90 kg | CJJM106703116PK | 187.90 | 51.90 | 41.18 | 4.56 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268010JQ | 107.90 | 31.90 | 23.68 | 4.56 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268013MN | 149.90 | 40.90 | 32.87 | 4.56 |
 | weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268026ZA | 107.90 | 31.90 | 23.68 | 4.56 |

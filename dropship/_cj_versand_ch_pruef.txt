@@ -21091,3 +21091,8 @@ herren-casual-lederschuhe-mit-weicher-sohle-609900	2604080644191600300	16	15.30	
 herren-slip-on-lederschuhe-617900	2604020141421618300	16	18.66	ok	landeseite
 strukturierte-herren-business-schuhe-621000	2603280204561621300	16	17.56	ok	landeseite
 vielseitige-freizeit-lederschuhe-fur-herren-623800	2603150533191624100	16	22.61	ok	landeseite
+business-freizeitschuhe-aus-leder-im-brit-stil-618000	2603030540151618400	16	18.66	ok	landeseite
+doppelstein-ring-vergoldet-600400	2608041037241601000	16	4.40	ok	landeseite
+verstellbarer-ring-mit-schimmerndem-zirkonia-615100	2608040920531615800	16	4.47	ok	landeseite
+bohemian-stil-wellenring-618000	2608040915101619000	16	4.36	ok	landeseite
+tailliertes-maxikleid-mit-print-615900	2608050102341616500	16	9.29	ok	landeseite
