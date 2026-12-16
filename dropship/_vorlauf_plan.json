@@ -382,10 +382,10 @@
   "karussell-20261217T2015": {
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (10:34 UTC)",
-   "letzter_versuch": "2026-12-16T10:34:01Z",
+   "grund": "Vorrat leer (10:51 UTC)",
+   "letzter_versuch": "2026-12-16T10:50:48Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T10:34:01Z",
+   "reserviert_um": "2026-12-16T10:50:48Z",
    "status": "offen",
    "termin_utc": "2026-12-17T20:15:00Z",
    "versuche": 0
@@ -1331,10 +1331,10 @@
   "pin-20261222T1840": {
    "basis_utc": "2026-12-22T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (10:34 UTC)",
-   "letzter_versuch": "2026-12-16T10:34:13Z",
+   "grund": "Vorrat leer (10:51 UTC)",
+   "letzter_versuch": "2026-12-16T10:51:03Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T10:34:13Z",
+   "reserviert_um": "2026-12-16T10:51:03Z",
    "status": "offen",
    "termin_utc": "2026-12-22T18:40:00Z",
    "versuche": 1
@@ -1596,7 +1596,10 @@
   "reel_igfb-20261216T1915": {
    "basis_utc": "2026-12-16T19:15:00Z",
    "format": "reel_igfb",
+   "grund": "Vorrat leer (10:50 UTC)",
+   "letzter_versuch": "2026-12-16T10:50:38Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-16T10:50:38Z",
    "status": "offen",
    "termin_utc": "2026-12-16T19:15:00Z",
    "versuche": 0
@@ -2366,13 +2369,13 @@
   "tiktok-20261217T1905": {
    "basis_utc": "2026-12-17T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (10:33 UTC)",
+   "grund": "Vorrat leer (10:50 UTC)",
    "letzter_versuch": "2026-12-16T10:50:22Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-16T10:50:22Z",
-   "status": "reserviert",
+   "status": "offen",
    "termin_utc": "2026-12-17T19:05:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "tiktok-20261218T0705": {
    "basis_utc": "2026-12-18T07:05:00Z",
@@ -2730,10 +2733,10 @@
   "youtube-20261216T1505": {
    "basis_utc": "2026-12-16T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (10:33 UTC)",
-   "letzter_versuch": "2026-12-16T10:33:44Z",
+   "grund": "Vorrat leer (10:50 UTC)",
+   "letzter_versuch": "2026-12-16T10:50:31Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T10:33:44Z",
+   "reserviert_um": "2026-12-16T10:50:31Z",
    "status": "offen",
    "termin_utc": "2026-12-16T15:05:00Z",
    "versuche": 0
@@ -2843,6 +2846,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T10:50:22Z",
+ "stand": "2026-12-16T10:51:27Z",
  "version": 1
 }

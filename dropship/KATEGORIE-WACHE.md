@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-16T08:47Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-16T10:50Z
 
-Aktive gescannt: 44 · ohne Kategorie: 44 · heute gesetzt: 25 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 66 · ohne Kategorie: 66 · heute gesetzt: 47 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- puzzle-bauklotze-400-800-stuck-789888 · Spielzeug & Spiele → Toys & Games > Toys
-- wasserabweisender-camouflage-rucksack-618400 · Taschen → Luggage & Bags
-- transparenter-acryl-fotorahmen-6-zoll-609200 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- herren-crewneck-langarm-shirt-628000 · Herrenmode → Apparel & Accessories > Clothing
-- bauklotze-fur-wahrzeichen-kompatibel-mit-lego-366493 · Spass-Elektronik → Toys & Games > Toys > Building Toys
+- vintage-weinflaschen-brosche-aus-legierung-a81bc0 · Schmuck → Apparel & Accessories > Jewelry
+- schneeflocken-brosche-aus-kupfer-988352 · Schmuck → Apparel & Accessories > Jewelry
+- kurzarm-herrenhemd-aus-baumwolle-und-leinen-625200 · Herrenmode → Apparel & Accessories > Clothing
+- kurzarm-hemd-mit-kuba-kragen-619500 · Herrenmode → Apparel & Accessories > Clothing
+- leinenhemd-fur-herren-mit-langem-arm-600500 · Herrenmode → Apparel & Accessories > Clothing
 
