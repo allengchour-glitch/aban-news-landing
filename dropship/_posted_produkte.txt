@@ -1044,3 +1044,7 @@ pid:15509285568897
 slug:herren-hemd-mit-stickerei-und-karomuster
 pid:15509233336705
 slug:kurzarmhemd-gelb-kariert-mit-stickerei
+pid:15508469481857
+slug:kariertes-denim-hemd-im-vintage-stil
+pid:15506816434561
+slug:herren-kunstlederjacke-im-motorrad-stil

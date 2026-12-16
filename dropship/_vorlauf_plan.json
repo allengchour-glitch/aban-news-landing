@@ -1277,35 +1277,49 @@
   "pin-20261221T2050": {
    "basis_utc": "2026-12-21T20:50:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "kariertes-denim-hemd-im-vintage-stil",
+    "pid:15508469481857"
+   ],
    "letzter_versuch": "2026-12-16T00:23:24Z",
-   "mc_ids": [],
+   "mc_ids": [
+    470389605
+   ],
    "reserviert_um": "2026-12-16T00:23:24Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-21T20:50:00Z",
    "versuche": 2
   },
   "pin-20261222T1340": {
    "basis_utc": "2026-12-22T13:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T20:42:38Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-15T20:42:38Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "herren-kunstlederjacke-im-motorrad-stil",
+    "pid:15506816434561"
+   ],
+   "letzter_versuch": "2026-12-16T00:24:18Z",
+   "mc_ids": [
+    470390313
+   ],
+   "reserviert_um": "2026-12-16T00:24:18Z",
+   "status": "geplant",
    "termin_utc": "2026-12-22T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261222T1610": {
    "basis_utc": "2026-12-22T16:10:00Z",
    "format": "pin",
    "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T20:42:52Z",
+   "letzter_versuch": "2026-12-16T00:24:58Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-15T20:42:52Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T00:24:58Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-22T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261222T1840": {
    "basis_utc": "2026-12-22T18:40:00Z",
@@ -2762,6 +2776,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T00:23:24Z",
+ "stand": "2026-12-16T00:24:58Z",
  "version": 1
 }

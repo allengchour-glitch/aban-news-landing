@@ -102,3 +102,5 @@
 2026-12-15T22:36:10.812Z	locker-geschnittenes-langarmhemd-mit-retro-pla-605500	Herrenmode Schweiz	metricool:470283099	streetwear-grafik	bild=roh
 2026-12-16T00:22:01.643Z	herren-hemd-mit-stickerei-und-karomuster-605800	Herrenmode Schweiz	metricool:470387570	streetwear-grafik	bild=roh
 2026-12-16T00:23:00.881Z	kurzarmhemd-gelb-kariert-mit-stickerei-628100	Herrenmode Schweiz	metricool:470388531	streetwear-grafik	bild=roh
+2026-12-16T00:24:10.451Z	kariertes-denim-hemd-im-vintage-stil-620800	Sommerkleider & Damenmode 2026	metricool:470389605	streetwear-grafik	bild=roh
+2026-12-16T00:24:51.494Z	herren-kunstlederjacke-im-motorrad-stil-633400	Herrenmode Schweiz	metricool:470390313	streetwear-grafik	bild=roh
