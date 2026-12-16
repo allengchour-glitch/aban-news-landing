@@ -21423,3 +21423,5 @@ multi-kartenhalter-aus-metall-636300	2608070737081637500	16	6.17	ok	landeseite
 weichsohlige-sandalen-637900	2604090248381638200	16	10.24	ok	landeseite
 damen-slip-on-loafer-606500	2608060923361607700	16	11.90	ok	landeseite
 herrenschuhe-mit-flachsohle-635200	2608061322271635800	16	16.09	ok	landeseite
+herren-leder-sneaker-608500	2608061209081609200	16	16.76	ok	landeseite
+bequeme-sneaker-608500	2608061128091609200	16	13.69	ok	landeseite

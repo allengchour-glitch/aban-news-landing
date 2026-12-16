@@ -1,0 +1,52 @@
+[
+ {
+  "id": "gid://shopify/ProductVariant/67870828659079",
+  "title": "F10 · 4K · 2 Kameras · Dual-GPS · 3000 m",
+  "price": "190.90",
+  "inventoryItem": {
+   "unitCost": {
+    "amount": "86.93"
+   }
+  }
+ },
+ {
+  "id": "gid://shopify/ProductVariant/67870828691847",
+  "title": "F10 · 6K · 2 Kameras · Dual-GPS · 3000 m",
+  "price": "202.90",
+  "inventoryItem": {
+   "unitCost": {
+    "amount": "94.93"
+   }
+  }
+ },
+ {
+  "id": "gid://shopify/ProductVariant/67870828724615",
+  "title": "F10 · 4K · 1 Kamera · GPS · 2000 m",
+  "price": "190.90",
+  "inventoryItem": {
+   "unitCost": {
+    "amount": "78.93"
+   }
+  }
+ },
+ {
+  "id": "gid://shopify/ProductVariant/67870828757383",
+  "title": "F8 · 6K · Gimbal · Dual-GPS · bürstenlos · 5000 m",
+  "price": "248.90",
+  "inventoryItem": {
+   "unitCost": {
+    "amount": "128.88"
+   }
+  }
+ },
+ {
+  "id": "gid://shopify/ProductVariant/67870828790151",
+  "title": "F8 · 8K · Gimbal · Dual-GPS · bürstenlos · 5000 m",
+  "price": "279.90",
+  "inventoryItem": {
+   "unitCost": {
+    "amount": "151.38"
+   }
+  }
+ }
+]
