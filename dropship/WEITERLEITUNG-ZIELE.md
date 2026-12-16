@@ -1,10 +1,10 @@
-# Weiterleitungen ins Leere — Stand 2026-12-14 16:23 UTC (FIX, Lauf 2026-12-14T1618)
+# Weiterleitungen ins Leere — Stand 2026-12-16 16:41 UTC (FIX, Lauf 2026-12-16T1640)
 
 Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Regel und Anlass: Kopf des Skripts.
 
-- Weiterleitungen gesamt: 2015
-- Ziel lebt: 1979 · zwei Sprünge (Kette): 0 · ins Leere: 2 (2 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
-- Dieser Lauf: gedreht 0 · angelegt 0 · offen 2 · Fehler 0
+- Weiterleitungen gesamt: 2024
+- Ziel lebt: 1987 · zwei Sprünge (Kette): 0 · ins Leere: 3 (3 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
+- Dieser Lauf: gedreht 1 · angelegt 1 · offen 2 · Fehler 0
 - Set → Einzelteil (gemeldet, nicht gedreht): 14 bestehende · 0 verworfene Zwillinge
 
 ## Offen (Mensch entscheidet)
@@ -13,6 +13,14 @@ Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Reg
 |---|---:|---|
 | /products/kostum-hexe-magie-fgssck4194 | 1 | kein eindeutiges Ziel |
 | /products/y2hdmax-retro-gaming-konsole-3b78d0 | 1 | kein eindeutiges Ziel |
+
+## Neu angelegt (totes Ziel → Ersatz)
+
+- /products/multifunktions-gemueseschneider-682752 → /products/multifunktions-gemuseschneider-601900 (Zwilling 1.00)
+
+## Gedreht
+
+- /products/multifunktions-edelstahl-gemuseschneider-682752 : /products/multifunktions-gemueseschneider-682752 → /products/multifunktions-gemuseschneider-601900 (Zwilling 1.00)
 
 ## Set/Stück/«mit X» fehlt im Ziel — melden, nicht drehen (automation/bestandteil_regel.py)
 

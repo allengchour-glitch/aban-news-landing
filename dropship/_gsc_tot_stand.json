@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-13T14:37Z",
- "gsc_alter_tage": 5,
- "kandidaten": 0,
- "gesetzt": 0,
- "offen": 0,
- "impr_woche_offen": 0,
- "klicks_offen": 0,
+ "stand": "2026-12-16T16:41Z",
+ "gsc_alter_tage": 1,
+ "kandidaten": 8,
+ "gesetzt": 1,
+ "offen": 7,
+ "impr_woche_offen": 13,
+ "klicks_offen": 4,
  "fix": true
 }
