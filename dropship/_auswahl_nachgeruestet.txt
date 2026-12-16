@@ -5151,3 +5151,4 @@
 16807395787143	Modell:4:4	2026-12-16	wasserdichter-duschvorhang-ee56da
 16807900119431	Grösse:4:4	2026-12-16	roter-pug-body-aus-wolle-411904
 16807899169159	Grösse:5:5	2026-12-16	spring-summer-ice-silk-thin-sweater-fur-hunde-974400
+16807954940295	Farbe:2+Menge:2:4	2026-12-16	gesichtsmaske-fur-gesichtslifting-weiss-87037e

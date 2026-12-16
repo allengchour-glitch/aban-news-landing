@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 20:15 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 21:23 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-13` · gemessen 716 · **141 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 109, teilweise: 21, keine: 11; Preisspanne > 2×: 34) · 1 CJ-Variante: 575 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-13` · gemessen 720 · **144 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 109, teilweise: 23, keine: 12; Preisspanne > 2×: 36) · 1 CJ-Variante: 576 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -55,6 +55,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Edelstahl-Fruchtschale mit Holzfuss (`edelstahl-fruchtschale-mit-holzfuss-630300`) | 12 | 12 | 2.37–7.66 | 21.90 | Round-11cm, Round-15cm, Round-19cm, Snow Gold Circle-11cm |
 | Samtkissenbezug mit Karomuster 45 x 45 cm (`samtkissenbezug-mit-karomuster-45-x-45-cm-64b4e9`) | 12 | 0 | 2.7–2.7 | 16.90 | Water blue-45X45cm, Orange-45X45cm, Wine red-45X45cm, Dark blue-45X45cm |
 | Weihnachtslichtvorhang mit gemalten Motiven (`weihnachtslichtvorhang-mit-gemalten-motiven-602600`) | 12 | 12 | 3.66–3.99 | 17.90 | Warm White-EU With Hook, Warm White-US With Hook, Warm White-EU, Warm White-US |
+| Elektrischer Augenbrauen- und Eyeliner-Reparaturstick (`elektrischer-augenbrauen-und-eyeliner-reparatu-9ed2af`) | 12 | 12 | 5.7–6.3 | 16.90 | Rose Gold USB+Black, Rose Gold USB+Red brown, Rose Gold USB+Gray, Rose Gold USB+Brown |
 | Boxhandschuhe · Taekwondo-Handschutz (`boxhandschuhe-taekwondo-handschutz-36ab86`) | 11 | 11 | 6.48–6.48 | 16.90 | White-XL-Gloves, White-M-Gloves, White-L-Foot protection, White-2XL-Foot protection |
 | LOZ Bauklötze Mini – 400-800 Teile, verschiedene Motive (`loz-bauklotze-mini-400-800-teile-verschiedene-104576`) | 11 | 11 | 5.08–5.08 | 16.90 | as shown-A, as shown-B, as shown-C, as shown-D |
 | Rucksack 50 L Nylon wasserdicht (`rucksack-50-l-nylon-wasserdicht-632900`) | 11 | 11 | 46.02–46.02 | 87.90 | Army Green-50 L, Black-50 L, Advanced Orange-50 L, Dark Green-50 L |
@@ -67,6 +68,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Flüssiger Rouge-Stift mit Glitzer-Effekt (`flussiger-rouge-stift-mit-glitzer-effekt-623100`) | 9 | 9 | 3.18–3.18 | 16.90 | A02 Blush, S01 Repair, S02 Repair, 01 Highlight |
 | Herren Leder Umhängetasche (`herren-leder-umhangetasche-619900`) | 9 | 9 | 11.28–17.25 | 35.90 | Deep Coffee, Oil Coffee, Coffee, Light Coffee |
 | Puppen-Spielset für Kinder ab 6 Jahren (`puppen-spielset-fur-kinder-ab-6-jahren-065920`) | 9 | 9 | 4.9–20.65 | 43.90 | Bedroom, Kitchen, Baby room, Bathroom |
+| Multifunktionaler Laser zur Haarentfernung (`multifunktionaler-laser-zur-haarentfernung-4e292d`) | 9 | 0 | 39.18–132.25 | 207.90 | 3pcs-UK, Grey-EU, 2pcs-US, 2pcs-EU |
 | Notizbuch Student Set – 93x170 mm (`notizbuch-student-set-93x170-mm-841178`) | 8 | 8 | 2.7–4.31 | 18.90 | Pink B, Set C, Pink D, Set B |
 | Handgefertigtes Holzarmband – Ethnischer Stil (`handgefertigtes-holzarmband-ethnischer-stil-d5a7dc`) | 8 | 8 | 2.66–6.77 | 21.90 | Black-12MM, Black set-13mm, Wood-50mm, Black set-15mm |
 | 13 mm Kupferarmband mit Zirkon-Einsatz (`13-mm-kupferarmband-mit-zirkon-einsatz-631104`) | 8 | 8 | 7.5–9.89 | 21.90 | 18cm Gold, 18cm Silver, 20cm Gold, 20cm Silver |
@@ -102,7 +104,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Bauklötze Princess Villa – über 800 Stück (`bauklotze-princess-villa-uber-800-stuck-c33387`) | 5 | 5 | 7.01–20.29 | 60.90 | 3style, 4style, 5style, 2style |
 | Taktischer Mini-Daypack 12 Liter (`taktischer-mini-daypack-12-liter-666300`) | 5 | 5 | 7.81–7.81 | 24.90 | Black-12 Liters, Wolf Brown-12 Liters, ACU Digital-12 Liters, Black Scorpion Camouflage-12 Liters |
 | Plüsch-Sitzkissen mit Landschafts-Motiv (`plusch-sitzkissen-mit-landschafts-motiv-198157`) | 5 | 5 | 4.24–4.37 | 28.90 | Cactus, Dinosaur, Two ha, Carrot |
-| Spring & Summer Ice Silk Thin Sweater für Hunde (`spring-summer-ice-silk-thin-sweater-fur-hunde-974400`) | 5 | 5 | 5.55–5.55 | 16.90 | Pink-S, Pink-M, Pink-L, Pink-XL |
 | Press-on-Nägel Brautdesign · 10 Stück inkl. Zubehör (`press-on-nagel-brautdesign-10-stuck-inkl-zubeh-992320`) | 4 | 4 | 4.32–4.32 | 16.90 | Blue-XS, Blue-S, Blue-M, Blue-L |
 | Press-on-Nägel Erdbeere · 10 Stück (`press-on-nagel-erdbeere-10-stuck-717824`) | 4 | 4 | 7.41–7.41 | 16.90 | Short ladder XS, Short ladder S, Short ladder M, Short ladder L |
 | Nagelschmuck-Set Gold und Silber · Mondform (`nagelschmuck-set-gold-und-silber-mondform-914752`) | 4 | 0 | 2.19–2.19 | 16.90 | Gold-100PCS, Silver-100PCS, Champagne gold-100PCS, K gold-100PCS |
@@ -122,7 +123,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Bauklötze – Antike Burgturm-Set mit über 800 Teilen (`bauklotze-antike-burgturm-set-mit-uber-800-tei-002432`) | 4 | 4 | 3.92–7.91 | 24.90 | LZ8216 City Gate, LZ8217 Tower, LZ8218 Ancient building, LZ8219 Corner Building |
 | Holz-Puzzle Kugellabyrinth – 4 Module (`holz-puzzle-kugellabyrinth-4-module-260288`) | 4 | 4 | 35.6–35.6 | 61.90 | Lg501 hub-255X235X185CM, Lg502 base-255X235X185CM, Lg503 ladder-255X235X185CM, Lg504 fortress-255X235X185CM |
 | Bären-Kuschelkissen zum Schlafen (`baren-kuschelkissen-zum-schlafen-54f8c5`) | 4 | 0 | 2.49–2.49 | 16.90 | Bear, Panda, Rabbit, Lion |
-| Roter Pug-Body aus Wolle (`roter-pug-body-aus-wolle-411904`) | 4 | 4 | 4.9–4.9 | 16.90 | Red-S, Red-M, Red-L, Red-XL |
+| Gesichtsmaske für Gesichtslifting – weiss (`gesichtsmaske-fur-gesichtslifting-weiss-87037e`) | 4 | 2 | 3.04–6.07 | 16.90 | Pink-1pc, Rose pink-2pc, Rose pink-1pc, Pink-2pc |
 | Elektrische Nagelfräse mit 6 Schleifköpfen (`elektrische-nagelfrase-mit-6-schleifkopfen-173248`) | 3 | 3 | 24.78–24.78 | 52.90 | Black-US, Pink-US, White-US |
 | Klapbarer Laptop-Ständer aus Aluminium (`klapbarer-laptop-stander-aus-aluminium-baa243`) | 3 | 1 | 10.56–31.68 | 58.90 | Silver-Q3 sets, Silver-Q1 set, Silver-Q2 sets |
 | Lidschattenpalette mit neun Farben (`lidschattenpalette-mit-neun-farben-033792`) | 3 | 3 | 2.61–2.61 | 16.90 | Shiba Inu Plate, Bichon Falcon, Cat plate |
@@ -147,3 +148,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Bausteinspielzeug – 400–800 ABS-Teile (`bausteinspielzeug-400-800-abs-teile-aa7b51`) | 2 | 1 | 3.69–4.97 | 23.90 | C010Style, C007Style |
 | Klemmbausteine Fahrzeug-Modell (`klemmbausteine-fahrzeug-modell-098368`) | 2 | 2 | 8.99–10.97 | 23.90 | Uros module 372pcs, Subaru WRX Sti |
 | KIDUS 80 Beech Holzbausteine (`kidus-80-beech-holzbausteine-e44eef`) | 2 | 2 | 8.69–10.55 | 63.90 | Type2, 100blocks original |
+| Doppelkinnmassagegerät für Hals (`doppelkinnmassagegerat-fur-hals-045568`) | 2 | 2 | 7.58–15.93 | 35.90 | A-USB, 2PC A-USB |
+| USB Haarschneider 65 W (`usb-haarschneider-65-w-02f623`) | 2 | 1 | 11.92–12.1 | 37.90 | Black new-USB, Black-USB |

@@ -852,7 +852,12 @@ def main():
         return
 
     gebaut = 0
-    for _ in range(ANZAHL):
+    # 16.12.2026 (gemessen, /tmp/ig_karussell_vorrat.log 20:02): Der Vorrats-Block ruft 4× ANZAHL=1 — jeder Aufruf nahm dasselbe erste Produkt
+    # (alle Bilder 2–6 = gleiches Motiv → < 3 Slides → None) und hörte auf: 0 Sets bei 14 geeigneten Kandidaten. Ein Fehlbau verbraucht jetzt
+    # keinen ANZAHL-Platz mehr; höchstens ANZAHL + 8 Versuche je Lauf.
+    versuche = 0
+    while gebaut < ANZAHL and versuche < ANZAHL + 8:
+        versuche += 1
         if MODUS == "top":
             r = bau_top(frei)
             if not r:

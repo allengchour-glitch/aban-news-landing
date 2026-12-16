@@ -31,3 +31,11 @@ Rizinus /fr/ leitet auf die deutsche Seite um (darum dort DE-Text). Bilder: `dro
 Schon erledigt am 07.12. (`automation/theme_satz_fr_0712.py`, Marke `LX-FR-MEGAMENUE-0712`). Gemessen 16.12.: Live-Datei `snippets/mega-menu-list.liquid` Zeile 15 hat den Zweig
 `request.locale.iso_code == 'fr'` → «Tout voir dans « X »» (md5 4d0926bd…); WebFetch https://luxestyle.ch/fr/ (Besuchersicht): «Tout voir dans» 11× in den ersten 100k Zeichen, «ansehen» 0×. Keine Änderung nötig.
 Rückweg (falls je nötig): `SCHARF=1 python3 automation/theme_satz_fr_0712.py --zurueck`.
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~21:40 UTC)
+**Ergebnis: bestanden.**
+- Live-Datei `sections/product-information.liquid` (Theme 214565814663, MAIN) über die Admin-API zurückgelesen: 25'754 Zeichen, md5 cb2b3367…, gleich der API-Prüfsumme, geändert 20:55:04 UTC. Der Diff gegen die Sicherung `theme_backup/…vor-knopftext-1612` (md5 ebde0dfe…) zeigt nur den Block LX-KNOPFTEXT-1612 (Zeilen 485–499).
+  - Der Block liegt innerhalb `{% stylesheet %}`…`{% endstylesheet %}`. Klammern sind ausgeglichen (11/11), der Block enthält keine Liquid-Tags.
+  - Er greift nur bei `data-variant-available='true'` ohne `data-lx-waehlen`. Das Attribut setzt Zeile 126.
+- Mega-Menü FR: `snippets/mega-menu-list.liquid` ist unverändert seit 07.12. (md5 4d0926bd…). WebFetch auf https://luxestyle.ch/fr/ findet «Tout voir dans « Femmes » →» usw. und 0× «ansehen».
+- Besuchersicht der Kaufleiste: WebFetch liefert nur Text ohne CSS-Wirkung. Der Knopftext ist dort nicht prüfbar, das ist kein Fehler; massgeblich ist die Admin-Datei.

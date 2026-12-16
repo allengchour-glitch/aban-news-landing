@@ -88,9 +88,17 @@ MODI = ("--selbsttest", "--liste", "--zeile", "--pruefen", "--notbremse", "--pla
 OPTIONEN = {"--max-min": "ganze Zahl", "--format": "Formatliste, z. B. tiktok,pin", "--max-slots": "ganze Zahl"}
 
 
-def offene_sortieren(paare, plan):
-    """[(termin, name)] → zuerst die wertvollsten Reel-Formate, innerhalb eines Formats nach Termin. Übrige Formate konkurrieren nicht um Reels."""
-    return sorted(paare, key=lambda x: (FORMAT_RANG.get(plan["slots"][x[1]]["format"], 3), x[0]))
+NAH_H = 48   # 16.12.2026: Slots in den nächsten 48 h vor allen späteren (s. offene_sortieren)
+
+
+def offene_sortieren(paare, plan, jetzt_utc=None):
+    """[(termin, name)] → zuerst die wertvollsten Reel-Formate, innerhalb eines Formats nach Termin. Übrige Formate konkurrieren nicht um Reels.
+    16.12.2026 (gemessen): Mit knappem Video-Vorrat ging JEDES neue Reel an TikTok (Rang 0) — auch an einen TikTok-Slot in 6 Tagen —, während
+    YouTube/Instagram/Facebook in den nächsten 48 h 0 Planbelege hatten (Planer 17.–23.12.: TikTok 18 geplant, YouTube 0, IG-Reel 0).
+    Mit `jetzt_utc`: Slots bis NAH_H Stunden voraus kommen vor allen späteren; innerhalb der beiden Fenster gilt der Kanalwert wie bisher."""
+    def fenster(t):
+        return 0 if jetzt_utc is not None and t <= jetzt_utc + timedelta(hours=NAH_H) else 1
+    return sorted(paare, key=lambda x: (fenster(x[0]), FORMAT_RANG.get(plan["slots"][x[1]]["format"], 3), x[0]))
 
 
 def leerlauf_zaehlt(tail):
@@ -654,7 +662,7 @@ def plan_lauf(max_min=35, nur=None, max_slots=10**9):
     offene = offene_sortieren([(von_iso(s["termin_utc"]), n) for n, s in plan["slots"].items()
                                if s["status"] in ("offen", "fehler", "leer") and von_iso(s["termin_utc"]) > jetzt() + timedelta(minutes=regeln["mindest_vorlauf_min"])
                                and (not nur or s["format"] in nur)
-                               and not SF.planer_format_aus(s["format"])], plan)   # 01.12.2026: schon offene Slots abgeschalteter Formate werden nicht mehr bedient
+                               and not SF.planer_format_aus(s["format"])], plan, jetzt())   # 01.12.2026: schon offene Slots abgeschalteter Formate werden nicht mehr bedient
     tag_zaehler = {}
     for p in planer:
         te = eintrag_utc(p)
@@ -1314,6 +1322,10 @@ def selbsttest():
     plan_t = {"slots": {"ig": {"format": "reel_igfb"}, "tt": {"format": "tiktok"}, "yt": {"format": "youtube"}, "bild": {"format": "bild"}, "tt2": {"format": "tiktok"}}}
     reihe = [n for _, n in offene_sortieren([(t0_, "ig"), (t0_, "bild"), (t1_, "tt2"), (t1_, "yt"), (t0_ + timedelta(hours=1), "tt")], plan_t)]
     ok(reihe == ["tt", "tt2", "yt", "ig", "bild"], f"Reihenfolge nach Kanalwert: {reihe}")
+    # 16.12.2026: mit jetzt → YouTube/IG in 48 h vor TikTok in 6 Tagen
+    plan_n = {"slots": {"tt_spaet": {"format": "tiktok"}, "yt_bald": {"format": "youtube"}, "ig_bald": {"format": "reel_igfb"}}}
+    reihe_n = [n for _, n in offene_sortieren([(t0_ + timedelta(days=6), "tt_spaet"), (t1_, "ig_bald"), (t0_, "yt_bald")], plan_n, t0_ - timedelta(hours=2))]
+    ok(reihe_n == ["yt_bald", "ig_bald", "tt_spaet"], f"48-h-Fenster vor Kanalwert: {reihe_n}")
     # 19.10. VORLAUF-1: leerer Karussell-Slot wird erneut versucht, sobald ein ready-Set da ist
     _t = tempfile.mkdtemp()
     try:

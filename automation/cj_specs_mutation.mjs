@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const QUELLE = fs.readFileSync(path.join(HIER, 'cj_specs.mjs'), 'utf8');
 const MUTATIONEN = [
+  ['Längenmasse ohne Einheit bleiben stehen (Prüfung 16.12.)', "for(const k of ['Masse','Verpackungsmasse','Durchmesser','Länge','Breite','Höhe','Dicke']) EINHEIT_PFLICHT[k]=LAENGE_PFLICHT;", ""],
+  ['«23CM» bleibt gross (Prüfung 16.12.)', ".replace(/(\\d)\\s*(CM|MM|M)(?![A-Za-z])/g,(_,d,e)=>d+e.toLowerCase())", ""],
   ['Gewicht: Einheit in Klammern «(KG)» wird übersehen', "\\(?\\s*(kg|g|gramm|grams?)\\b/gi;", "(kg|g|gramm|grams?)\\b/gi;"],
   ['Gewicht: Bauteil-Gewichte (Akku) zählen mit', "|max|batter|akku|chime|remote|fernbedien/i;", "|max/i;"],
   ['Gewicht: Abgleich mit dem Fliesstext fehlt', "&& gewichtBelegt(d)) rows.push(['Gewicht', gw]);", ") rows.push(['Gewicht', gw]);"],

@@ -111,3 +111,17 @@ Offen:
 - Rund 3'350 aktive Elektronik-Produkte ohne Block.
 - Gewichts-Widersprüche ausserhalb des Zwischenspeichers sind noch nicht gesucht. Ein Tageslauf mit der neuen Regel fände sie beim nächsten CJ-Abruf je Produkt.
 - Es läuft noch kein Tagesjob.
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~21:40 UTC)
+**Ergebnis: bestanden. Zwei Formfehler im Bestand gefunden und behoben.**
+- Stichprobe: 10 zufällige Seiten aus Lauf 2 (Seed 1612). Jede neue Zeile gegen den CJ-Zwischenspeicher gelesen: Schallzahnbürste, USB-Ladegerät, Airsoda, 5-Kopf-Rasierer, Mini-Ladegerät, Schutzschalter TORD4, Switch-Gamepad, Arcade-Stick, USB-Gamepad und Dino-Nachtlicht.
+  - Kein Wert ist erfunden. Gewichte stimmen auf ±1 % mit `productWeight` (z. B. 3'380 → «ca. 3.4 kg», 1'465 → «ca. 1.5 kg»). Akku 500 mAh, Ladezeit 2–3 h, 5 V und Bluetooth 4.0 stehen wörtlich bei CJ.
+  - Nichts widerspricht Titel oder Fliesstext.
+  - Ausserhalb des Blocks ist der Text unverändert (Diff gegen `_elektronik_specs_vor_1612.jsonl`: reine Einfügung).
+  - Keine der 10 Seiten hat eine FR-Übersetzung des Texts, also kann auch keine veraltet sein.
+- **Befund 1:** Switch-Gamepad «Masse: 17.5 × 13.5 × 6.5» stand ohne Einheit; CJ nennt auch keine. Die Zeile ist entfernt.
+- **Befund 2:** Airsoda «23CM» / «239 × 129 × 446MM» kamen in Grossschreibung von CJ. Gleiche Klasse unter allen 207 Seiten von Lauf 1+2: **10 Produkte, 11 Zeilen**. Behoben mit `automation/masse_einheit_fix_1612.py` (Einheit klein, einheitslose Zeile weg). Sicherung `dropship/_masse_einheit_vor_1612.jsonl` (10), zurückgelesen 10/10, kein FR betroffen. Besucherseite KY606D zeigt per WebFetch schon «30 × 30 × 10cm».
+- **Quelle behoben:** `cj_specs.extractSpecs` schreibt CM/MM jetzt klein. Masse, Verpackungsmasse, Durchmesser, Länge, Breite, Höhe und Dicke brauchen eine Einheit (cm/mm/m/Zoll oder Zollzeichen), sonst entfällt die Zeile.
+  - 3 neue Testfälle, 2 neue Mutationen: Mutationsprobe **62/62**.
+  - cj_specs_test, specs_fr_test und textpolitur_test grün.
+- **Offen (nicht angefasst):** Im Katalog-Export (/tmp/elektronik_katalog.jsonl, 5'101 Masszeilen) stehen noch 1'355 Masszeilen ohne erkennbare Einheit und 287 in Grossschreibung. Darunter sind auch fremde Klassen: Schuhgrössen- und Ringgrössenlisten als «Masse», «nicht eindeutig …», Zoll als ‘’. Das ist ein eigener Bestandslauf mit Dry-Run.

@@ -228,4 +228,8 @@ ok(gwk('204.00', '<p>Bare metal weighs 204g<br>Package weight: 293g</p>') === 'c
 ok(gwk('330.00', '<p>Bare metal weighs 204g<br>Package weight: 293g</p>') === undefined, 'Produktgewicht 204 g vs productWeight 330 → keine Zeile (Verpackung bleibt aussen vor)');
 ok(hat(specZeilen({ productNameEn: 'x', productWeight: '25.00-36.00', description: '<p>Product weighs about 25/36/36g depending on model.</p>', variants: [{ variantSku: 'A' }, { variantSku: 'B' }] }, 'Gerät', [{ inventoryItem: { sku: 'CJ-A' } }, { inventoryItem: { sku: 'CJ-B' } }]), 'Gewicht') === 'ca. 25 g – 36 g (je nach Variante)', 'Variantenliste «25/36/36g» deckt die Spanne 25–36 g');
 ok(gwk('500.00', '<p>Max load weight: 0-150kg<br>The unit weighs 500g.</p>') === 'ca. 500 g', 'Last-Spanne «0-150kg» ist keine Gewichtsklasse des Produkts');
+// --- 16.12.2026 Prüfung Lauf 2: Längenmasse ohne Einheit fallen weg, Grossschreibung CM/MM wird klein.
+ok(JSON.stringify(extractSpecs('Product size: 17.5*13.5*6.5<br>Weight: 235g')) === JSON.stringify([['Gewicht', '235g']]), 'Switch-Gamepad: «Product size: 17.5*13.5*6.5» ohne Einheit → keine Masse-Zeile');
+ok(JSON.stringify(extractSpecs('Diameter: 23CM<br>Product size: 239*129*446MM')) === JSON.stringify([['Durchmesser', '23cm'], ['Masse', '239 × 129 × 446mm']]), 'Airsoda: «23CM»/«446MM» → «23cm»/«446mm»');
+ok(JSON.stringify(extractSpecs('Size: 20*30 cm<br>Length: 11.81"')) === JSON.stringify([['Masse', '20 × 30 cm'], ['Länge', '11.81"']]), 'Einheit mit Leerzeichen und Zollzeichen bleiben erlaubt');
 console.log(fehler ? `\n${fehler} FEHLER` : '\nalle Faelle bestanden'); process.exit(fehler ? 1 : 0);
