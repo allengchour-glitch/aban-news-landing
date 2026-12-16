@@ -20847,3 +20847,11 @@ elegantes-freizeitkleid-mit-puffarmeln-607400	2608040253501608100	16	10.09	ok	la
 satin-maxikleid-mit-neckholder-und-ruckenaussc-617500	2608040236111618300	16	11.64	ok	landeseite
 ruschenbluse-mit-3d-effekt-629800	2608040507571622400	16	7.28	ok	landeseite
 grosses-multi-fach-storage-612100	2608040253011612700	16	11.85	ok	landeseite
+herren-clutch-bag-business-casual-607400	2608040258301609600	7	10.64	ok	landeseite
+kissenbezug-aus-gewaschener-baumwolle-602300	2608040251051603200	16	7.43	ok	landeseite
+winterjacke-fur-haustiere-mit-kapuze-665408	1741059294000328704	16	5.74	ok	landeseite
+reflektierende-haustierkleidung-eaf7e1	03DDB652-42FF-41BD-BE35-B076E2B2DC3A	16	5.66	ok	landeseite
+winter-baumwollmantel-fur-hunde-50936a	0E19E0F8-7354-456E-B530-6B904F554FF2	16	5.79	ok	landeseite
+hundepullover-fur-welpen-und-kleine-hunde-44c6ba	0C370353-E945-4A95-A28A-8064C0712EFF	16	8.08	ok	landeseite
+warme-winterjacke-fur-hunde-c0bd14	4B1CDFED-A2BE-4E06-BA3F-CD2935AEF601	16	6.64	ok	landeseite
+reflektierender-hunde-regenmantel-a32a1a	04060264-BAAE-4D76-B343-11F31F2B7744	16	11.71	ok	landeseite

@@ -3068,3 +3068,12 @@ gid://shopify/Product/15502485815681	ok	Flüssiger Lidschatten mit blauen Paille
 gid://shopify/Product/15504793731457	ok	Magnetische Handyhalterung mit kabellosem Ladegeraet
 gid://shopify/Product/15506110185857	ok	Magnetisches Kupferarmband mit Zirkonia
 gid://shopify/Product/15506162712961	ok	Minimalistisches Kupferarmband mit Magnetverschluss
+gid://shopify/Product/15506280284545	ok	Magnetische Handy-Tasche für Trinkflaschen
+gid://shopify/Product/15506291261825	ok	Kupfer-Armreif mit Herz & Magnetverschluss
+gid://shopify/Product/15506668585345	ok	Magnetisches Kupferarmband mit Herz-Design
+gid://shopify/Product/16612104929671	ok	Anti-Magnetischer Mini-Card-Holder
+gid://shopify/Product/16615813808519	ok	Kühlschrankmagnet Bösewicht mit Kleeblatt
+gid://shopify/Product/16655498674567	nicht-versendbar	Flüssige Foundation mit Concealer und Öl-Kontrolle
+gid://shopify/Product/16655511650695	ok	Magnetische Erdungszwinge für Schweissgeräte
+gid://shopify/Product/16750775566727	ok	Grosses Cartoon-Notizbuch mit Magnetverschluss
+gid://shopify/Product/16751198208391	ok	Acryl-Nagelset mit Pulver, Flüssigkeit und Becher

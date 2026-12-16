@@ -382,10 +382,10 @@
   "karussell-20261217T2015": {
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (14:33 UTC)",
-   "letzter_versuch": "2026-12-16T14:33:45Z",
+   "grund": "Vorrat leer (14:50 UTC)",
+   "letzter_versuch": "2026-12-16T14:50:14Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:33:45Z",
+   "reserviert_um": "2026-12-16T14:50:14Z",
    "status": "offen",
    "termin_utc": "2026-12-17T20:15:00Z",
    "versuche": 1
@@ -1332,12 +1332,12 @@
    "basis_utc": "2026-12-22T18:40:00Z",
    "format": "pin",
    "grund": "Vorrat leer (14:34 UTC)",
-   "letzter_versuch": "2026-12-16T14:33:57Z",
+   "letzter_versuch": "2026-12-16T14:50:26Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:33:57Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T14:50:26Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-22T18:40:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "pin-20261222T2050": {
    "basis_utc": "2026-12-22T20:50:00Z",
@@ -1604,10 +1604,10 @@
   "reel_igfb-20261216T1915": {
    "basis_utc": "2026-12-16T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (14:33 UTC)",
-   "letzter_versuch": "2026-12-16T14:33:36Z",
+   "grund": "Vorrat leer (14:50 UTC)",
+   "letzter_versuch": "2026-12-16T14:50:05Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:33:36Z",
+   "reserviert_um": "2026-12-16T14:50:05Z",
    "status": "offen",
    "termin_utc": "2026-12-16T19:15:00Z",
    "versuche": 0
@@ -2404,18 +2404,30 @@
   "tiktok-20261218T0705": {
    "basis_utc": "2026-12-18T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (14:33 UTC)",
-   "letzter_versuch": "2026-12-16T14:33:19Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:33:19Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "kinderwagen-organizer-mit-dinosaurier-motiv-084928",
+   "handles": [
+    "kinderwagen-organizer-mit-dinosaurier-motiv",
+    "kinderwagen-organizer-mit-dinosaurier-motiv-084928",
+    "pid:1436972490697084928",
+    "pid:16807270744455"
+   ],
+   "letzter_versuch": "2026-12-16T14:49:24Z",
+   "mc_ids": [
+    471280631
+   ],
+   "reserviert_um": "2026-12-16T14:49:24Z",
+   "status": "geplant",
    "termin_utc": "2026-12-18T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261218T1205": {
    "basis_utc": "2026-12-18T12:05:00Z",
    "format": "tiktok",
+   "grund": "Vorrat leer (14:49 UTC)",
+   "letzter_versuch": "2026-12-16T14:49:48Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-16T14:49:48Z",
    "status": "offen",
    "termin_utc": "2026-12-18T12:05:00Z",
    "versuche": 0
@@ -2781,10 +2793,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (14:33 UTC)",
-   "letzter_versuch": "2026-12-16T14:33:28Z",
+   "grund": "Vorrat leer (14:50 UTC)",
+   "letzter_versuch": "2026-12-16T14:49:57Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:33:28Z",
+   "reserviert_um": "2026-12-16T14:49:57Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -2886,6 +2898,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T14:34:20Z",
+ "stand": "2026-12-16T14:50:26Z",
  "version": 1
 }
