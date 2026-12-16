@@ -75,7 +75,17 @@ def stand_laden(pfad=STAND):
     return s, alter, je
 
 
-def plan(p, gesperrte_vids, tauglich, gesperrt_tausch=False):
+def bereinigte_medien(pfad=os.path.join(REPO, "dropship/_google_variantenbild_overlay.tsv")):
+    """Neue (bereinigte) Variantenbilder aus dem Sichtungs-Ledger: hängt eine gesperrte Variante schon daran, wartet sie nur
+    auf Merchant (1–3 T). Ohne das las der Plan die am 16.12. bereinigten Fälle erneut als «variantenbild» (Prüfer 16.12.)."""
+    try:
+        return {z[5] for z in (l.rstrip("\n").split("\t") for l in open(pfad, encoding="utf-8"))
+                if len(z) > 5 and z[3] in ("zuschneiden", "tauschen", "ersetzen") and z[5]}
+    except OSError:
+        return set()
+
+
+def plan(p, gesperrte_vids, tauglich, gesperrt_tausch=False, bereinigt=frozenset()):
     """→ (art, gesperrtes_media, ersatz_media, notiz). tauglich(media_id) → bool (OCR), nur für Galeriebilder gerufen."""
     if p["status"] != "ACTIVE":
         return "skip", "", "", "nicht ACTIVE"
@@ -100,6 +110,10 @@ def plan(p, gesperrte_vids, tauglich, gesperrt_tausch=False):
         if vm:
             an_var[vm[0]["id"]] = an_var.get(vm[0]["id"], []) + [v["id"].split("/")[-1]]
     eigene = [v for v in p["variants"]["nodes"] if v["id"].split("/")[-1] in gesperrte_vids and v["media"]["nodes"]]
+    offen = [v for v in eigene if v["media"]["nodes"][0]["id"] not in bereinigt]
+    if eigene and not offen and all(v["media"]["nodes"] for v in p["variants"]["nodes"] if v["id"].split("/")[-1] in gesperrte_vids):
+        return "erledigt", "", "", "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant"
+    eigene = offen or eigene
     art, alt = "tausch", haupt
     if eigene:
         alt = eigene[0]["media"]["nodes"][0]["id"]
@@ -177,6 +191,7 @@ def lauf():
             return 2
         frei = {l.strip() for l in open(f) if l.strip() and not l.startswith("#")}
     gesperrt = bs.gesperrte_handles()
+    bereinigt = bereinigte_medien()
     zaehl, getauscht, ergebnisse, plan_aus = {}, 0, [], {}
     for pid, vids in sorted(je.items()):
         p = gql(Q, {"id": f"gid://shopify/Product/{pid}", "g": GOOGLE})["product"]
@@ -191,7 +206,7 @@ def lauf():
                 return bool(raw) and bp.hauptbild_tauglich(raw)
             except Exception:
                 return False
-        art, alt, neu, notiz = plan(p, vids, tauglich, p["handle"] in gesperrt)
+        art, alt, neu, notiz = plan(p, vids, tauglich, p["handle"] in gesperrt, bereinigt)
         zaehl[art] = zaehl.get(art, 0) + 1
         zeile = f"{art:13} {p['handle'][:55]:55} {notiz}"
         if art in ("tausch", "tausch-v"):
@@ -270,6 +285,10 @@ def selbsttest():
                                                                    {"id": "gid://shopify/ProductVariant/2", "media": {"nodes": [{"id": "m1"}]}}]), {"1"}, ja)[0], "variantenbild"),
         ("fremdes Variantenbild nie Ersatz", plan(P(var=[{"id": "gid://shopify/ProductVariant/1", "media": {"nodes": []}},
                                                          {"id": "gid://shopify/ProductVariant/2", "media": {"nodes": [{"id": "m1"}]}}]), {"1"}, ja)[2], "m2"),
+        ("bereinigtes Variantenbild → erledigt", plan(P(var=[{"id": "gid://shopify/ProductVariant/1", "media": {"nodes": [{"id": "m1"}]}},
+                                                            {"id": "gid://shopify/ProductVariant/2", "media": {"nodes": [{"id": "m2"}]}}]), {"1"}, ja, False, {"m1"})[0], "erledigt"),
+        ("teils bereinigt → offene Variante", plan(P(var=[{"id": "gid://shopify/ProductVariant/1", "media": {"nodes": [{"id": "m1"}]}},
+                                                         {"id": "gid://shopify/ProductVariant/2", "media": {"nodes": [{"id": "m2"}]}}]), {"1", "2"}, ja, False, {"m1"})[:2], ("variantenbild", "m2")),
     ]
     f = 0
     for n, ist, soll in faelle:

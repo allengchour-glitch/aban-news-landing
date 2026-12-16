@@ -21291,3 +21291,5 @@ herren-leder-slipper-617100	2608060832151618700	16	15.70	ok	landeseite
 leder-loafer-617000	2608060832091617700	16	20.64	ok	landeseite
 outdoor-casual-sandalen-fur-herren-636400	2607030350521637200	16	12.76	ok	landeseite
 business-slipper-aus-leder-mit-spitzer-zehenpa-625500	2608060822461626100	16	14.75	ok	landeseite
+nylon-rucksack-fur-business-und-alltag-623100	2607221018301623700	16	15.16	ok	landeseite
+vielseitige-leichte-umhangetasche-fur-pendler-607500	2607010123171608000	16	10.39	ok	landeseite

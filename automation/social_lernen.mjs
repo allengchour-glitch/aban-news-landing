@@ -457,6 +457,18 @@ const quelle = gruppe(C, c => c.quelle);
 const quelleJeKanal = {};
 for (const o of reif.filter(o => o.quelle && JETZT - o.t >= 48 * 3600000)) { const k = `${o.kanal} ${o.quelle}`; (quelleJeKanal[k] ||= []).push(o); }
 for (const [k, l] of Object.entries(quelleJeKanal)) quelleJeKanal[k] = { n: l.length, median_score: rund(median(l.map(o => o.score)), 1), median_views: rund(median(l.map(o => o.views)), 1) };
+// 16.12.2026 (Video-Nachschub): ZEITGLEICHER Vergleich je Kanal — nur Posts ab dem ersten Bild-Reel dieses Kanals (beide Quellen).
+// GEMESSEN 16.12.: die Video-Reels stammen grossteils aus Sep/Okt (andere Reichweite), die Bild-Reels aus Okt–Dez; der Rohvergleich oben
+// mischt also Zeit und Format. Die zeitbereinigte Gesamtsicht «quelle» zeigte Bild 0.85 vs Video 1.09 (−22 %), roh YouTube 59 vs 182 (−68 %).
+// bild_reel_auswahl.netze_aus() nimmt diesen Block, sobald beide Seiten ≥ 10 Posts haben, sonst den Rohblock.
+const quelleJeKanalZeitgleich = {};
+{
+  const erstBild = {};
+  for (const o of reif) if (o.quelle === 'bild' && JETZT - o.t >= 48 * 3600000) erstBild[o.kanal] = Math.min(erstBild[o.kanal] ?? Infinity, o.t);
+  const g = {};
+  for (const o of reif.filter(o => o.quelle && JETZT - o.t >= 48 * 3600000 && erstBild[o.kanal] != null && o.t >= erstBild[o.kanal])) (g[`${o.kanal} ${o.quelle}`] ||= []).push(o);
+  for (const [k, l] of Object.entries(g)) quelleJeKanalZeitgleich[k] = { n: l.length, median_score: rund(median(l.map(o => o.score)), 1), median_views: rund(median(l.map(o => o.views)), 1), ab: new Date(erstBild[k.split(' ')[0]]).toISOString().slice(0, 10) };
+}
 const zeitfenster = gruppe(reif, o => `${o.kanal} ${block(o.t)}`);
 // Rauschkanal: seine Zeilen bleiben sichtbar, sind aber nie «belastbar» (Pinterest 08.12.: 8 von 8 Zeilen waren es, Median-Score 2–3)
 for (const [k, v] of Object.entries(zeitfenster)) {
@@ -509,7 +521,7 @@ const ergebnis = {
   inhalte: C.length, posts: reif.length,
   musik_verlauf: { zeilen: verlaufZeilen, verknuepfte_inhalte: musikVerknuepft },
   quellen_fehler: quellen.fehler,
-  hooks, hooks_detail: hooksDetail, themen, zeitfenster, formate: formatTabelle, musik, stimme, hashtags, quelle, quelle_je_kanal: quelleJeKanal,
+  hooks, hooks_detail: hooksDetail, themen, zeitfenster, formate: formatTabelle, musik, stimme, hashtags, quelle, quelle_je_kanal: quelleJeKanal, quelle_je_kanal_zeitgleich: quelleJeKanalZeitgleich,
   halt: { quelle: 'Metricool analytics/posts/tiktok (averageTimeWatched; ersatzweise totalTimeWatched/viewCount ≈ +6 % im Mittel, nur wenn das Hauptfeld im ganzen Lauf fehlt; fullVideoWatchedRate, duration), reels/instagram (averageWatchTime, reelsSkipRate), reels/facebook (postVideoAvgTimeWatchedSeconds), posts/youtube (averageViewDuration)',
     lernwert: 'TikTok: Sehdauer (Sekunden mit Dezimalen) im Verhältnis zum Median der TikTok-Posts gleicher Art; Instagram/Facebook/YouTube: Score wie bisher, Sehdauer nur hier ausgewiesen',
     je_kanal: haltJeKanal },
@@ -566,6 +578,7 @@ console.log(`Belastbare Hooks für den Reel-Motor: ${Object.keys(hooks).length ?
 console.log(`Zeitfenster belastbar: ${kurz(Object.fromEntries(Object.entries(zeitfenster).filter(([, v]) => v.belastbar)), 8) || '—'}`);
 { const igR = reif.filter(o => o.kanal === 'instagram' && o.format === 'reel'); console.log(`IG-Reels mit Reel-ID: ${igR.filter(o => o.reelId).length}/${igR.length} (${adressenNachtrag} Adressen aus ${POST_ADRESSEN})`); }
 console.log(`Musik: ${verlaufZeilen ? `${musikVerknuepft} verknüpft · ${kurz(musik, 6)}` : 'Verlauf fehlt'}`);
+console.log(`Quelle zeitgleich (ab erstem Bild-Reel je Kanal): ${Object.entries(quelleJeKanalZeitgleich).sort().map(([k, v]) => `${k} n=${v.n} Median ${v.median_score}`).join(' · ') || '—'}`);
 console.log(`Quelle (A/B): ${kurz(quelle, 4) || '—'} · je Kanal ≥ 48 h: ${Object.entries(quelleJeKanal).sort().map(([k, v]) => `${k} n=${v.n} Median ${v.median_score}`).join(' · ') || '—'}`);
 if (alt?.themen) console.log(`Vorher (v1) Themen: ${Object.entries(alt.themen).map(([k, v]) => `${k} ${typeof v === 'number' ? v : v.gewicht}`).join(' · ')}`);
 if (quellen.fehler.length) console.log('Lücken:', quellen.fehler.join(' · '));
