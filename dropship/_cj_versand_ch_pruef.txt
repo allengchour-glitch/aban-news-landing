@@ -20727,3 +20727,4 @@ ps5-controller-ladestation-fur-zwei-gamepads-140480	1550023028699049984	6	7.95	o
 kleine-bluetooth-griffshelle-073856	1516341151803125760	7	8.57	ok	landeseite
 plug-play-gamepad-fur-nintendo-switch-214976	1506460852323627008	7	11.57	ok	landeseite
 damen-flyknit-peep-toe-sandalen-mit-dicker-soh-636900	2608030948191637600	16	9.78	ok	landeseite
+bequeme-leder-schuhe-mit-eckiger-spitze-600700	2608031130011601500	16	12.07	ok	landeseite
