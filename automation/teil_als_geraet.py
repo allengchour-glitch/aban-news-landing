@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""teil_als_geraet.py — Teil/Ersatzteil/Zubehör als komplettes Gerät beschrieben (16.12.2026).
+
+ANLASS: «Tiger Power FPV Racing Drohne» (15481842729345) stand für CHF 113.90 als komplette Drohne
+«inklusive Akku, sofort einsatzbereit» im Shop; die CJ-Ware ist eine T-Motor F7 Mini Flugsteuerung
+(Platine, 5.1 g, CJ-Name «Flight Controller Tiger Power FPV Racing Drone …»). Ein Käufer hätte eine
+Platine bekommen. Die Groq-Übersetzung nahm die Gerätewörter aus dem CJ-Namen und liess das Teilwort weg.
+
+REGEL (EINE Quelle: automation/data/teil_als_geraet_regel.json, JS-Zwilling teil_als_geraet.mjs):
+  1. Der deutsche Titel BEHAUPTET ein Gerät: Klassenwort (Drohne, Beamer, Kamera …) nicht nach «für/zu»
+     und kein Zubehörwort im Titel (Zubehörwörter nach «mit/inkl./und» zählen nicht: «Drohne mit Ersatzakku»).
+  2. Signal b — CJ-Englischname trägt ein Teilwort (flight controller, motor, frame, PCB, case, lens,
+     propeller, charger …), nicht nach «with/including/spare/and» und nicht in einer Merkmalsfloskel
+     («brushless motor», «charging case», «dual lens», «battery life»).
+       stark   = Teilwort in den ersten 3 Wörtern, direkt nach dem Gerätewort («Drone Propeller»)
+                 oder vor «for» — ODER Teilwort irgendwo + (Signal a ODER CJ-Kategorie «… Parts»).
+  3. Signal a — Gewicht (Shopify-Variante oder CJ productWeight) > 0 und unter dem Klassen-Mindestgewicht.
+       verdacht = nur a, oder nur ein schwaches b.
+Rückgabe teil_als_geraet(titel, en, kat, gramm) → {'stufe': 'stark'|'verdacht'|'', 'klasse', 'grund'}.
+
+AUFRUF
+  python3 automation/teil_als_geraet.py --selbsttest          Kanarien (Exit 1 bei Abweichung)
+  python3 automation/teil_als_geraet.py --wache [--stunden 48] Neue aktive CJ-Produkte (createdAt) mit
+        Signal a+b prüfen; CJ-Name aus Caches, sonst CJ-API Zusatzkonto 2 (Deckel 120 Aufrufe/Lauf).
+        Exit 0 = still, Exit 2 = ⚠️ Treffer (Zeile «TEIL-ALS-GERÄT: …»), Exit 3 = Messung unmöglich.
+"""
+import json, os, re, sys, time, urllib.request, urllib.error, urllib.parse
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+R = json.load(open(os.path.join(HIER, 'data', 'teil_als_geraet_regel.json'), encoding='utf-8'))
+KL = {k: (re.compile(v['de'], re.I), re.compile(v['en'], re.I), v['min_g']) for k, v in R['klassen'].items()}
+ZUB = re.compile(R['zubehoer_de'], re.I)
+FUER = re.compile(R['fuer_vor'], re.I)
+MIT_DE = re.compile(R['mit_kontext_de'], re.I)
+TEIL = re.compile(R['teil_en'], re.I)
+MIT = re.compile(R['mit_kontext'], re.I)
+NICHT = re.compile(R['nicht_teil_en'], re.I)
+KAT = re.compile(R['kat_teil'], re.I)
+KOPF = int(R.get('kopf_woerter', 3))
+
+
+def geraete_klasse(titel):
+    """Klasse, die der Titel als Gerät behauptet, sonst None."""
+    t = (titel or '').lower()
+    for m in ZUB.finditer(t):
+        if not MIT_DE.search(t[max(0, m.start() - 40):m.start()]):
+            return None          # Titel sagt selbst Zubehör/Teil
+    for k, (de, _en, _g) in KL.items():
+        for m in de.finditer(t):
+            if FUER.search(t[max(0, m.start() - 40):m.start()]):
+                continue         # «… für Drohnen» = Zubehör
+            return k
+    return None
+
+
+def teil_treffer(en, klasse):
+    """Liste (wort, kopf:bool) der Teilwörter im CJ-Namen nach Abzug von Merkmal-/mit-Kontext."""
+    s = ' ' + re.sub(r'\s+', ' ', (en or '').lower()) + ' '
+    s = NICHT.sub(lambda m: ' ' * len(m.group(0)), s)   # Positionen erhalten
+    gen = KL[klasse][1] if klasse in KL else None
+    raus = []
+    kopf_ende = 0
+    woerter = [m for m in re.finditer(r'\S+', s)]
+    if len(woerter) >= KOPF:
+        kopf_ende = woerter[KOPF - 1].end()
+    else:
+        kopf_ende = len(s)
+    for m in TEIL.finditer(s):
+        vor = s[max(0, m.start() - 40):m.start()]
+        if MIT.search(vor):
+            continue
+        nach = s[m.end():m.end() + 6]
+        direkt_nach_geraet = bool(gen and re.search(r'(?:' + gen.pattern + r')\s*$', vor.strip(), re.I))
+        kopf = m.start() < kopf_ende or direkt_nach_geraet or bool(re.match(r'\s+for\b', nach))
+        raus.append((m.group(0).strip(), kopf))
+    return raus
+
+
+def teil_als_geraet(titel, en='', kat='', gramm=None):
+    k = geraete_klasse(titel)
+    if not k:
+        return {'stufe': '', 'klasse': None, 'grund': ''}
+    min_g = KL[k][2]
+    klein = gramm is not None and 0 < float(gramm) < min_g
+    tt = teil_treffer(en, k) if en else []
+    kat_teil = bool(KAT.search(kat or ''))
+    gr = []
+    if tt: gr.append('cj-teil:' + '/'.join(w for w, _ in tt[:3]))
+    if klein: gr.append(f'gewicht:{gramm:g}<{min_g}')
+    if kat_teil and tt: gr.append('kat-teil')
+    if any(kp for _, kp in tt) or (tt and (klein or kat_teil)):
+        return {'stufe': 'stark', 'klasse': k, 'grund': ' '.join(gr)}
+    if klein or tt:
+        return {'stufe': 'verdacht', 'klasse': k, 'grund': ' '.join(gr)}
+    return {'stufe': '', 'klasse': k, 'grund': ''}
+
+
+def kanarien_fehler():
+    f = []
+    for t, en, kat, g, soll in R['kanarien']:
+        ist = teil_als_geraet(t, en, kat, g)['stufe']
+        if ist != soll:
+            f.append((t, en, soll, ist))
+    return f
+
+
+# ---------- Wächter ----------
+CACHE_DIRS = ['/tmp/cj_details_cache', os.environ.get('TEIL_CJ_CACHE', '/tmp/teil_als_geraet_cjcache')]
+DECKEL = int(os.environ.get('TEIL_CJ_DECKEL', '120'))
+_cj = {'n': 0, 't': 0.0}
+
+
+def _cj_detail(pid=None, sku=None):
+    key = ('CJ-' + pid) if pid else ('SKU-' + sku)
+    for d in CACHE_DIRS:
+        f = os.path.join(d, key + '.json')
+        if os.path.exists(f):
+            try:
+                return json.load(open(f))
+            except Exception:
+                pass
+    if _cj['n'] >= DECKEL:
+        return None
+    try:
+        tok = json.load(open('/tmp/cj_konten_token.json'))['2']['accessToken']   # NUR Zusatzkonto 2
+    except Exception:
+        return None
+    for _ in range(4):
+        w = 1.25 - (time.time() - _cj['t'])
+        if w > 0: time.sleep(w)
+        _cj['t'] = time.time(); _cj['n'] += 1
+        q = f'pid={pid}' if pid else 'productSku=' + urllib.parse.quote(sku)
+        try:
+            r = urllib.request.Request('https://developers.cjdropshipping.com/api2.0/v1/product/query?' + q,
+                                       headers={'CJ-Access-Token': tok})
+            d = json.load(urllib.request.urlopen(r, timeout=40))
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(10); continue
+            return None
+        except Exception:
+            return None
+        if d.get('code') == 200:
+            os.makedirs(CACHE_DIRS[-1], exist_ok=True)
+            json.dump(d, open(os.path.join(CACHE_DIRS[-1], key + '.json'), 'w'))
+        return d
+    return None
+
+
+def basis_sku(s):
+    s = re.sub(r'^CJ-', '', s or '')
+    m = re.match(r'^(CJ[A-Z]{2,4}\d{7})\d{2}[A-Z]{2}$', s)
+    if m: return m.group(1)
+    m = re.match(r'^(CJ[A-Z0-9]+?\d{4,6})-', s)
+    return m.group(1) if m else None
+
+
+def pid_aus_sku(skus):
+    for s in skus:
+        m = re.match(r'^CJ-(\d{15,22}|[0-9A-F]{8}-[0-9A-F-]{27})$', s or '')
+        if m: return m.group(1), None
+    for s in skus:
+        b = basis_sku(s)
+        if b: return None, b
+    return None, None
+
+
+def wache(stunden=48):
+    sys.path.insert(0, HIER)
+    from kaufwille_zeile import gql
+    seit = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - stunden * 3600))
+    Q = '''query($c:String,$q:String){products(first:100,after:$c,query:$q){pageInfo{hasNextPage endCursor}
+      nodes{id title createdAt variants(first:5){nodes{sku inventoryItem{measurement{weight{value unit}}}}}}}}'''
+    cur, prod = None, []
+    try:
+        while True:
+            d = gql(Q, {'c': cur, 'q': f'status:active created_at:>{seit}'})['products']
+            prod += d['nodes']
+            if not d['pageInfo']['hasNextPage']: break
+            cur = d['pageInfo']['endCursor']
+    except Exception as e:
+        print(f'TEIL-ALS-GERÄT: unklar — Shopify {e}'[:160]); return 3
+    stark, verd, geprueft = [], [], 0
+    for p in prod:
+        k = geraete_klasse(p['title'])
+        if not k: continue
+        skus = [v['sku'] or '' for v in p['variants']['nodes']]
+        if not any(s.startswith('CJ') for s in skus): continue
+        ws = []
+        for v in p['variants']['nodes']:
+            w = ((v.get('inventoryItem') or {}).get('measurement') or {}).get('weight') or {}
+            if w.get('value'): ws.append(w['value'] * {'GRAMS': 1, 'KILOGRAMS': 1000, 'OUNCES': 28.35, 'POUNDS': 453.6}.get(w.get('unit'), 1))
+        pid, b = pid_aus_sku(skus)
+        d = _cj_detail(pid=pid) if pid else (_cj_detail(sku=b) if b else None)
+        x = (d or {}).get('data') or {}
+        g = max(ws) if ws else None
+        try:
+            cjg = float(x.get('productWeight') or 0)
+        except Exception:
+            cjg = 0
+        if cjg and (g is None or cjg < g): g = cjg
+        geprueft += 1
+        u = teil_als_geraet(p['title'], x.get('productNameEn') or '', x.get('categoryName') or '', g)
+        zeile = f"{p['id'].split('/')[-1]} «{p['title'][:50]}» {u['grund']}"
+        if u['stufe'] == 'stark': stark.append(zeile)
+        elif u['stufe'] == 'verdacht': verd.append(zeile)
+    if stark:
+        print(f"TEIL-ALS-GERÄT: ⚠️ {len(stark)} neue CJ-Geräte sind laut CJ ein Teil ({stunden} h, {geprueft} geprüft, CJ {_cj['n']} Aufrufe)")
+        for z in stark[:10]: print('  ', z)
+        for z in verd[:5]: print('   verdacht', z)
+        return 2
+    print(f"TEIL-ALS-GERÄT: ok — {geprueft} neue Geräte-Titel ({stunden} h), 0 stark, {len(verd)} Verdacht, CJ {_cj['n']} Aufrufe")
+    for z in verd[:5]: print('   verdacht', z)
+    return 0
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if '--selbsttest' in a:
+        f = kanarien_fehler()
+        for t, en, soll, ist in f: print(f'  ✗ «{t}» / «{en}» soll «{soll}», ist «{ist}»')
+        print(f"Kanarien {len(R['kanarien']) - len(f)}/{len(R['kanarien'])}")
+        sys.exit(1 if f else 0)
+    if '--wache' in a:
+        h = int(a[a.index('--stunden') + 1]) if '--stunden' in a else 48
+        sys.exit(wache(h))
+    print(__doc__)

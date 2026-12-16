@@ -1,0 +1,250 @@
+{
+ "_zweck": "Teil/Ersatzteil/Zubehoer/Huelle/Modul als komplettes Geraet beschrieben (16.12.2026, Anlass Tiger Power FPV Racing Drohne 15481842729345: CHF 113.90 «Drohne inkl. Akku», CJ-Ware = T-Motor F7 Mini Flugsteuerung 5.1 g). EINE Quelle fuer automation/teil_als_geraet.mjs (Importer) und automation/teil_als_geraet.py (Waechter). Bericht dropship/TEIL-ALS-GERAET-1612.md.",
+ "klassen": {
+  "drohne": {
+   "de": "drohne|quadrocopter|quadcopter|\\bfpv\\b",
+   "en": "drone|quadcopter|uav|aircraft|four[- ]axis|plane|quadrocopter",
+   "min_g": 50,
+   "grund": "kleinste Spielzeug-Minidrohne mit Akku und Fernbedienung wiegt verpackt > 100 g; eine Flugsteuerung 5 g, Propeller 2-10 g"
+  },
+  "beamer": {
+   "de": "beamer|projektor",
+   "en": "projector|beamer",
+   "min_g": 100,
+   "grund": "Mini-Beamer/Sternenprojektor >= 150 g; Linse, Platine, Lampe < 100 g"
+  },
+  "staubsauger": {
+   "de": "staubsauger|saugroboter|akkusauger",
+   "en": "vacuum|cleaner",
+   "min_g": 150,
+   "grund": "Hand-Staubsauger >= 250 g; Duese, Filter, Buerste < 150 g"
+  },
+  "lautsprecher": {
+   "de": "lautsprecher|soundbar|boombox",
+   "en": "speaker|soundbar|boombox",
+   "min_g": 30,
+   "grund": "kleinster Bluetooth-Lautsprecher >= 50 g; Treiber/Gitter/Huelle < 30 g"
+  },
+  "kamera": {
+   "de": "kamera|\\bcam\\b|webcam|dashcam|actioncam",
+   "en": "camera|\\bcam\\b|webcam|dashcam|camcorder",
+   "min_g": 20,
+   "grund": "Mini-Kamera mit Akku >= 20 g; Objektiv/Modul/Platine darunter"
+  },
+  "kopfhoerer": {
+   "de": "kopfhörer|kopfhoerer|headset|ohrhörer|ohrhoerer|earbuds|in-ear",
+   "en": "headphones?|headset|earbuds?|earphones?",
+   "min_g": 15,
+   "grund": "True-Wireless mit Ladeetui >= 30 g; Ohrpolster/Tips < 15 g"
+  },
+  "smartwatch": {
+   "de": "smartwatch|fitnessuhr|fitness-tracker|fitnesstracker|smart-uhr",
+   "en": "smart\\s*watch|smartwatch|fitness tracker|smart bracelet",
+   "min_g": 15,
+   "grund": "Smartwatch >= 25 g; Armband, Huelle, Folie < 15 g"
+  },
+  "konsole": {
+   "de": "spielkonsole|konsole|handheld",
+   "en": "console|handheld|game player",
+   "min_g": 80,
+   "grund": "Retro-Handheld >= 100 g; Schale/Tasten < 80 g"
+  },
+  "drucker": {
+   "de": "drucker",
+   "en": "printer",
+   "min_g": 150,
+   "grund": "Mini-Thermodrucker >= 180 g; Rolle/Papier/Platine < 150 g"
+  },
+  "tablet": {
+   "de": "tablet\\b|laptop|notebook",
+   "en": "tablet|laptop|notebook",
+   "min_g": 150,
+   "grund": "Tablet >= 250 g; Huelle/Folie < 150 g"
+  },
+  "ventilator": {
+   "de": "ventilator",
+   "en": "\\bfan\\b",
+   "min_g": 60,
+   "grund": "Hand-/Halsventilator >= 80 g; Fluegel < 60 g"
+  },
+  "haartrockner": {
+   "de": "haartrockner|föhn|foehn|glätteisen|glaetteisen|lockenstab|haarglätter|haarglaetter",
+   "en": "hair\\s*dryer|straightener|curling",
+   "min_g": 100,
+   "grund": "Foehn/Glaetteisen >= 150 g; Aufsatz/Duese < 100 g"
+  },
+  "rasierer": {
+   "de": "rasierer|haarschneider|trimmer",
+   "en": "shaver|razor|trimmer|clipper",
+   "min_g": 40,
+   "grund": "Trimmer >= 60 g; Scherkopf/Klinge < 40 g"
+  },
+  "massage": {
+   "de": "massagepistole|massagegerät|massagegeraet",
+   "en": "massager|massage gun",
+   "min_g": 50,
+   "grund": "Massagegeraet >= 80 g; Aufsatz < 50 g"
+  },
+  "powerbank": {
+   "de": "powerbank",
+   "en": "power\\s*bank",
+   "min_g": 60,
+   "grund": "Powerbank >= 100 g; Huelle/Kabel < 60 g"
+  },
+  "funkgeraet": {
+   "de": "funkgerät|funkgeraet|walkie",
+   "en": "walkie|radio|transceiver",
+   "min_g": 60,
+   "grund": "Funkgeraet >= 100 g; Antenne/Clip < 60 g"
+  },
+  "auto_rc": {
+   "de": "ferngesteuert|rc-auto|\\brc\\b",
+   "en": "\\brc\\b|remote control",
+   "min_g": 50,
+   "grund": "RC-Fahrzeug mit Fernbedienung >= 80 g; Ersatzteil < 50 g"
+  }
+ },
+ "zubehoer_de": "(akku|batterie|ersatz|zubehör|zubehoer|hülle|huelle|tasche|etui|halter|ständer|staender|stativ|kabel|ladegerät|ladegeraet|ladestation|ladeschale|propeller|rotor|armband|uhrenarmband|\\bband\\b|bänder|baender|folie|schutzglas|panzerglas|abdeckung|cover|\\bcase\\b|fernbedienung|adapter|objektiv|linse|filter|modul|platine|motor|rahmen|aufkleber|sticker|skin|koffer|polster|aufsatz|aufsätze|düse|duese|bürste|buerste|beutel|kappe|schale|gehäuse|gehaeuse|landegestell|schutz|leinwand|lampe|birne|kissen|riemen|schlaufe|strap|rucksack|monitor|brille|chip|sensor|leuchte|sd-karte|speicherkarte|motherboard|mainboard|teil\\b|teile\\b|upgrade|kühler|kuehler|ssd|halterung|spielzeug-attrappe|attrappe|dekor|aschenbecher|ring\\b|kette\\b|anhänger|anhaenger|ohrring|tasse|lampenschirm|poster|bild\\b)",
+ "fuer_vor": "\\b(für|fuer|for|zu|zum|zur|kompatibel mit|passend für|passend zu)\\s+(\\S+\\s+){0,3}$",
+ "teil_en": "flight\\s*control(?:ler)?s?|\\bf[47]\\s*(?:mini\\s*)?(?:fc|flight)|\\bfc\\b|\\besc\\b|\\bmotors?\\b|frame\\s*kit|\\bframes?\\b|\\bpcb\\b|\\bboards?\\b|mainboard|motherboard|\\bmodules?\\b|replacements?|spare\\s*parts?|\\bparts?\\b|accessor(?:y|ies)|\\bcases?\\b|\\bcovers?\\b|\\bshells?\\b|\\bstickers?\\b|\\bskins?\\b|\\bdecals?\\b|\\blens(?:es)?\\b|\\bblades?\\b|\\bpropellers?\\b|\\bprops\\b|\\bchargers?\\b|charging\\s+(?:dock|base|cable|station|stand)|\\bcables?\\b|\\badapters?\\b|\\bmounts?\\b|\\bholders?\\b|\\bbags?\\b|\\bbackpack\\b|storage\\s+box|\\bprotect(?:ive|or)\\b|\\bfilm\\b|\\bbatter(?:y|ies)\\b|ear\\s*(?:pads?|cushions?|tips?)|\\bfilters?\\b|\\bbrush(?:es)?\\b|\\bnozzles?\\b|\\bbracket\\b|\\bsleeve\\b|\\bpouch\\b|\\bstraps?\\b|\\bwatch\\s*bands?\\b|\\bwristbands?\\b|\\bscreen\\s+protector\\b|\\bantenna\\b|\\bgimbal\\b|\\bgps\\s+(?:module|chip)\\b|\\breceiver\\b|\\btransmitter\\b|\\bvtx\\b",
+ "mit_kontext": "\\b(with|w/|including|includes|include|incl|comes\\s+with|plus|and|&|\\+|built[- ]in|extra|spare)\\s+(?:\\S+\\s+){0,3}$",
+ "nicht_teil_en": "charging\\s+case|carrying\\s+case|brushless\\s+motors?|dual\\s+lens|wide[- ]angle\\s+lens|hd\\s+lens|lens\\s+camera|camera\\s+module|esc\\s+camera|long\\s+battery|battery\\s+life|large\\s+battery|rechargeable\\s+battery|battery\\s+powered|metal\\s+frame|aluminum\\s+frame|alloy\\s+frame|protective\\s+(?:frame|cover)\\s+(?:design|structure)|built[- ]in\\s+battery|four[- ]axis|remote\\s+control\\s+(?:plane|aircraft|drone|car|toy|vehicle|helicopter)",
+ "kopf_woerter": 3,
+ "kat_teil": "accessor(?:y|ies)\\s*&\\s*parts|replacement\\s*parts|spare\\s*parts|\\bparts\\b",
+ "kanarien": [
+  [
+   "Tiger Power FPV Racing Drohne",
+   "Flight Controller Tiger Power FPV Racing Drone BMI270 Wind-Defying 5-Inch Race Quadcoppter",
+   "Consumer Electronics > Accessories & Parts > Home Electronic Accessories",
+   30,
+   "stark"
+  ],
+  [
+   "Tiger Power FPV Racing Drohne",
+   "",
+   "",
+   5.1,
+   "verdacht"
+  ],
+  [
+   "Ladestation für Smartwatch",
+   "Smart Watch Charging Dock Magnetic",
+   "Accessories & Parts",
+   20,
+   ""
+  ],
+  [
+   "Smartwatch-Armband aus Silikon",
+   "Silicone Strap For Smart Watch",
+   "",
+   12,
+   ""
+  ],
+  [
+   "Drohne mit 4K-Kamera",
+   "RC Drone with camera Foldable Quadcopter",
+   "Camera & Photo > Camera Drones",
+   450,
+   ""
+  ],
+  [
+   "Faltbare Drohne mit Ersatzpropellern",
+   "Folding Drone With Spare Propellers And Battery",
+   "Camera Drones",
+   400,
+   ""
+  ],
+  [
+   "Mini-Drohne mit Dual-Kamera",
+   "Mini Drone Brushless Motor Dual Lens Obstacle Avoidance",
+   "Camera Drones",
+   300,
+   ""
+  ],
+  [
+   "Bluetooth-Kopfhörer mit Ladeetui",
+   "Wireless Earbuds Bluetooth 5.3 Charging Case LED Display",
+   "Earphones",
+   45,
+   ""
+  ],
+  [
+   "Mini-Beamer Full HD",
+   "Projector Lens Replacement Glass",
+   "Accessories & Parts",
+   40,
+   "stark"
+  ],
+  [
+   "Smartwatch AMOLED",
+   "Smart Watch Case Protective Cover",
+   "",
+   10,
+   "stark"
+  ],
+  [
+   "4K Drohne mit GPS",
+   "Drone Propeller Guard Protective Frame",
+   "",
+   200,
+   "stark"
+  ],
+  [
+   "4K Drohne mit GPS",
+   "GPS Folding Quadcopter 4K",
+   "Camera Drones",
+   20,
+   "verdacht"
+  ],
+  [
+   "Smartwatch für Damen",
+   "Women Smart Watch Heart Rate",
+   "",
+   60,
+   ""
+  ],
+  [
+   "Propeller für Drohne",
+   "Drone Propeller",
+   "Accessories & Parts",
+   5,
+   ""
+  ],
+  [
+   "Showcase-Kamera",
+   "Camera Showcase Display",
+   "",
+   300,
+   ""
+  ],
+  [
+   "Sport-Kopfhörer mit Headband",
+   "Sports Headphones Headband Wireless",
+   "",
+   150,
+   ""
+  ],
+  [
+   "Wasserdichter Drohnen-Rucksack",
+   "Unmanned Aerial Vehicle Waterproof Backpack",
+   "",
+   680,
+   ""
+  ],
+  [
+   "GW168 5G FPV-Drohne mit HD-Kamera",
+   "5G Image Transmission ESC Camera With Long Battery Life",
+   "Camera Drones",
+   725,
+   ""
+  ],
+  [
+   "Lautsprecher mit Bluetooth",
+   "Speaker Grill Cover Replacement",
+   "Accessories & Parts",
+   15,
+   "stark"
+  ]
+ ],
+ "mit_kontext_de": "\\b(mit|inkl|inklusive|samt|und|plus|\\+|&)\\s+(?:\\S+\\s+){0,3}$"
+}

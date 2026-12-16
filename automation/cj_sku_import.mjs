@@ -16,6 +16,7 @@ import { produktSaeubern } from './marken_filter.mjs';
 import { markeAlsWare } from './marke_als_ware.mjs';   // 10.10.2026: Fremdmarke als Ware («Harrods Keramik-Tasse», «iPhone 12» = Smartwatch)
 import { echoVomLieferanten } from './titel_sprache.mjs';
 import { technikWache } from './technik_plausibel.mjs';
+import { teilAlsGeraet, kanarienFehler as tagKanarienFehler } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne»)
 import { produktdetails } from './cj_specs.mjs';
 import { googleKategorie } from './google_kategorie.mjs';
 import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt «Trend-Produkt»
@@ -280,7 +281,10 @@ if (process.argv.includes('--selbsttest')) {
   const swz = swzKanarienFehler();   // 14.10.2026: Schusswaffen-Zubehör-Regel (rot = Queue bleibt zu)
   for (const k of swz) console.log(`  ✗ Schusswaffen-Kanarie: ${k[0]} (Soll ${k[5]})`);
   console.log(`SCHUSSWAFFEN-SELBSTTEST: ${swz.length ? 'ROT' : 'grün'}`);
-  process.exit(a && b && !swz.length ? 0 : 1);
+  const tag = tagKanarienFehler();   // 16.12.2026: Teil-als-Gerät-Regel
+  for (const k of tag) console.log(`  ✗ Teil-als-Gerät-Kanarie: ${k[0]} / ${k[1]} (Soll ${k[4]})`);
+  console.log(`TEIL-ALS-GERÄT-SELBSTTEST: ${tag.length ? 'ROT' : 'grün'}`);
+  process.exit(a && b && !swz.length && !tag.length ? 0 : 1);
 }
 if (process.argv.includes('--stand')) {
   // Eine Zeile für den Aufseher: heutige Suchaufträge, verworfene Fremdware, #ohne-treffer (aus der Queue-Datei).
@@ -423,6 +427,12 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // Multipack aus wie ein Einzelstück (Regel vom 26.07.2026). Eine Quelle:
   // automation/stueckzahl.mjs.
   let title = titelMitMenge(g.title.replace(/ß/g,'ss').replace(/ẞ/g,'SS'), d.productNameEn, 70);
+  // 🧩 Teil als Gerät (16.12.2026, automation/teil_als_geraet.mjs): behauptet der deutsche Titel ein Gerät
+  // («Drohne»), der CJ-Name aber ein Teil («Flight Controller … Drone»), wird NICHT angelegt — sonst bekommt
+  // die Kundin für CHF 113.90 eine Platine. Ledger-Eintrag, damit der Fall nicht täglich wiederkommt.
+  { const tg = teilAlsGeraet(title, d.productNameEn || '', d.categoryName || '', Number(d.productWeight) || null);
+    if (tg.stufe === 'stark') { console.log('  ⛔ skip(teil-als-geraet)', tg.klasse, tg.grund, '|', title.slice(0, 40), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
+    if (tg.stufe === 'verdacht') console.log('  ⚠️ teil-als-geraet verdacht', tg.klasse, tg.grund, '|', title.slice(0, 40)); }
   // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
   { const tw=technikWache(title, g.html||'');
     if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

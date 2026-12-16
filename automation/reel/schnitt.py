@@ -2115,7 +2115,7 @@ def render(P_, out, text=None, arbeitsordner=None, crf=23, preset='medium'):
                  '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', out]
         t0 = time.time(); _run(args); t_render = time.time() - t0
         tp_verlauf = _tp_nachregeln(out, mix, D, tmp)
-        pr = pruefen(out, P_)
+        pr = pruefen(out, P_, text_boxen=[b for v in (ebenen or {}).get('textboxen', {}).values() for b in v] or None)
         pr['ton_nachregelung'] = tp_verlauf
         pr['zeit_s'] = dict(render=_r(t_render, 1), gesamt=_r(time.time() - t00, 1))
         if ebenen:
@@ -2138,7 +2138,7 @@ def lautheit(p):
         return None, None
 
 
-def schnitt_versatz(p, grenzen, y0=500, y1=1150):
+def schnitt_versatz(p, grenzen, y0=500, y1=1150, text_boxen=None):
     """Misst im Ergebnis, wo der Bildsprung je Soll-Grenze liegt (Frames; 0 = exakt) und wie STARK er ist.
     staerke = Bildwechsel am Schnitt / Median der Bildwechsel +-15 Bilder (Schnitte ausgenommen). GEMESSEN 23.09.:
     sichtbare Schnitte der 5 Proben 3,1-290, der unsichtbare Scheinschnitt p1 Bild 271 1,9 (scdet 3,3) -> Schwelle 2,5.
@@ -2175,6 +2175,17 @@ def schnitt_versatz(p, grenzen, y0=500, y1=1150):
         loc = float(np.median(d[idx])) if idx else (float(np.median(innen)) if len(innen) else 0.0)
         staerke.append(_r(pk / max(loc, 0.3), 1))
     naht = float(np.abs(g[-1] - g[0]).mean()) if len(g) > 1 else None
+    if text_boxen and len(g) > 1:
+        # 16.12.2026: Text-Ebenen (Hook am Anfang, CTA am Ende) aus der Naht ausnehmen — sie wechseln gewollt, die Naht misst das Bild
+        m = np.ones(g.shape[1:], bool); f = 96 / 1080
+        for b in text_boxen:
+            bx0, by0, bx1, by1 = b[:4]
+            ya, yb = int((by0 - 45 - y0) * f), int(np.ceil((by1 + 45 - y0) * f))
+            xa, xb = 0, 96                                    # Kasten-Hintergrund reicht ueber die Schrift hinaus (Info/CTA: volle Breite)
+            if yb > 0 and ya < m.shape[0]:
+                m[max(0, ya):min(m.shape[0], yb), max(0, xa):min(96, xb)] = False
+        if m.mean() > 0.3:
+            naht = float(np.abs(g[-1] - g[0])[m].mean())
     # Referenz fuer die Naht: Bildwechsel UM die Naht (letzte 10 Bilder des Endes, erste 10 des Hooks, Schnittbilder
     # +-1 ausgenommen), 90. Perzentil. Global taugt nicht: blinkende LEDs machen auch benachbarte Quellbilder
     # verschieden (GEMESSEN p4: Naht 16,2 bei Quell-Nachbarn 15,9 = in Ordnung), waehrend Tempo-Stuecke und Handkamera
@@ -2186,7 +2197,7 @@ def schnitt_versatz(p, grenzen, y0=500, y1=1150):
                 naht_referenz=_r(float(np.percentile(lokal, 90)), 2) if len(lokal) else None, dauer=_r(i['dauer'], 3))
 
 
-def pruefen(out, P_):
+def pruefen(out, P_, text_boxen=None):
     """Messung am fertigen Reel + Tor. ok=False, wenn eine Pflichtpruefung scheitert (main(): Datei weg, Exit 4).
     Technik-/Code-Pruefung 23.09.: vorher mass pruefen() nur und main() meldete immer ok — ein abgeschnittenes 7,8-s-Reel
     ohne CTA (frames 234/345, Versatz None) und ein Reel mit -0,63 dBTP gingen mit Exit 0 durch."""
@@ -2194,13 +2205,13 @@ def pruefen(out, P_):
     e = subprocess.run([FF, '-hide_banner', '-i', out], capture_output=True, text=True).stderr
     pix = re.search(r'Video: (\w+).*?, (\w+)\(', e)
     I_, tp = lautheit(out)
-    sv = schnitt_versatz(out, P_['schnitt_frames'])
+    sv = schnitt_versatz(out, P_['schnitt_frames'], text_boxen=text_boxen)
     # 16.12.2026: Loop-Naht im Band-Modus NUR im Videoband messen. Das Messfenster y 500-1150 schnitt den Hook-Kasten (bis ~y 530)
     # an: Bild 0 traegt den Hook, das letzte Bild nicht → die Naht mass den TEXTWECHSEL. GEMESSEN 16.12. (Intimreiniger, Band y 570):
     # erstes und letztes Bild im Band identisch, trotzdem Naht 4,74 > max(1,3 x 2,93, 4,0). Schnittversatz bleibt im alten Fenster.
     bd = P_.get('band') or {}
     if bd.get('h') and bd.get('y') is not None and 200 <= bd['h'] < 1800:
-        sb = schnitt_versatz(out, P_['schnitt_frames'], y0=int(bd['y']) + 4, y1=int(bd['y'] + bd['h']) - 4)
+        sb = schnitt_versatz(out, P_['schnitt_frames'], y0=int(bd['y']) + 4, y1=int(bd['y'] + bd['h']) - 4, text_boxen=text_boxen)
         sv = dict(sv, naht_mad=sb['naht_mad'], naht_referenz=sb['naht_referenz'])
     ok_v = [v for v in sv['versatz'] if v is not None]
     fps_soll = int(P_.get('fps') or FPS)
