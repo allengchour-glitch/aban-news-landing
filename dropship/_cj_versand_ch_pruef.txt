@@ -20866,3 +20866,8 @@ keramik-salatschale-mit-zwei-griffen-610400	2603250918221610900	16	14.22	ok	land
 kontur-blush-fur-strahlende-frische-607600	2608040323041608300	3	5.88	ok	landeseite
 rosen-feuchtigkeitsserum-fur-das-gesicht-627700	2604100957181628100	1	17.67	ok	landeseite
 reise-kleidersack-faltbar-wasserdicht-605900	2607160152021606500	16	6.80	ok	landeseite
+kuhl-tragtasche-fur-picknick-und-alltag-8l-630400	2607150836131631100	16	7.09	ok	landeseite
+mini-glattungsburste-fur-unterwegs-616600	2608040635291617400	7	8.28	ok	landeseite
+solar-klemmlampe-626300	2608040633051627100	7	9.01	ok	landeseite
+mitesser-pflegeset-mit-doppelgriff-627200	2608040524511627900	16	6.09	ok	landeseite
+butyl-dichtungsband-fur-dach-und-aussenbereich-608800	2608040506561609400	16	14.02	ok	landeseite

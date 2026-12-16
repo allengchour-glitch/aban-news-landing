@@ -3091,3 +3091,9 @@ gid://shopify/Product/15445799338369	ok	Dazzling Star Glitter Spray
 gid://shopify/Product/15447580344705	ok	Retro Totem Magnet Armband aus Kupfer
 gid://shopify/Product/15447581917569	ok	Dreilagiges Magnetarmband aus Rotkupfer
 gid://shopify/Product/15448838242689	ok	Magnetischer Flaschenöffner 3-in-1 Multi-Tool
+gid://shopify/Product/15448930550145	ok	Temporäres Haarfarbspray 30ml
+gid://shopify/Product/15450840531329	ok	Magnetische Handyhalterung fürs Auto (Lüftung)
+gid://shopify/Product/15451886649729	ok	Anti-Knabber Spray für Haustiere
+gid://shopify/Product/15453776904577	ok	Silikon-Magnetarmband
+gid://shopify/Product/15453779034497	ok	Magnetische Kühlschrank-Marker
+gid://shopify/Product/15455301501313	ok	Nano Feuchtigkeitsspray portabel
