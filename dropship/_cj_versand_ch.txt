@@ -2937,3 +2937,17 @@ gid://shopify/Product/16604935291271	ok	TLM Flüssig-Blush mit Farbwechsel
 gid://shopify/Product/16608566083975	ok	Magnetischer Schweisshalter
 gid://shopify/Product/16739509797255	ok	Mini-Wallet Anti-Magnetisch Mehrfarbig
 gid://shopify/Product/16762220675463	ok	Bartpflege-Set mit Öl, Balsam und Zubehör
+gid://shopify/Product/16806291964295	ok	Elektrischer Akku-Schraubendreher
+gid://shopify/Product/16805833998727	ok	Akku-Tischlampe kabellos
+gid://shopify/Product/16806444073351	ok	Batterie-Organizer mit 72 Fächern
+gid://shopify/Product/16806384370055	ok	Magnetischer Aufhänger 6 kg Tragkraft
+gid://shopify/Product/16765167239559	ok	Magnetischer faltbarer kabelloser Ladegerät 15 W
+gid://shopify/Product/16775627604359	ok	Haarpflege-Set mit Ingwer-Shampoo und Spray
+gid://shopify/Product/16776589836679	ok	Schlüsselanhänger Paar Magnetisch
+gid://shopify/Product/16801462256007	ok	Magnetmaske für die Gesichtspflege
+gid://shopify/Product/15448961253761	nicht-versendbar	Magnetische Steckdosenleisten-Halterung
+gid://shopify/Product/15450259358081	ok	Luxus Auto Parfüm Spray
+gid://shopify/Product/15459989782913	ok	Lippenpflege-Öl-Set
+gid://shopify/Product/15485479715201	ok	Magnetisches Selfie-Licht für Smartphones
+gid://shopify/Product/15493717000577	nicht-versendbar	Magnetische Bausteine für kreatives Spielen
+gid://shopify/Product/15496325693825	nicht-versendbar	Astaxanthin Flüssig-Ampullen Lösung
