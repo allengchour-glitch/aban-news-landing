@@ -49,6 +49,14 @@
 
 
 
+## 2026-12-16 🔎 Verkaufsklasse 16.12.b: Besuchte Produktseiten bekommen den Faktenblock zuerst (Rang 1 der Woche stand auf Zeile 1'708)
+- **Messung** (ShopifyQL 7 T, Mensch, CH/LI, landing_page_path): Unter den Top-20-Produktseiten ohne Warenkorb sind 8 Uhren mit 49 von 71 Sitzungen. Rang 1 ist die «Herren-Uhr mit Automatikwerk» mit 15 Sitzungen und 0 Warenkörben, **ohne Faktenblock** (kein Gehäusedurchmesser). Bei den 40 meistbesuchten Produktseiten fehlt der Block bei 18 (50 von 136 Sitzungen), bei den 300 Seiten mit Besuch in 30 T bei 132.
+- **Ursache:** `cj_specs_backfill.mjs` nimmt zuerst `_cj_specs_vorn.txt` (1'711 Uhren, eingefroren seit 06.12., die jüngsten zuerst), dann `_cj_specs_prio.txt` (Stand 02.09., 44'884 Zeilen «bestand»). Aktueller Besuch hob kein Produkt nach vorn. **Eine Vorrang-Liste ohne Erneuerung ist ein Zeugnis ihres Datums.**
+- **Regel:** `automation/besucht_specs_vorn.py` schreibt täglich (`fixer_keepalive.sh`, Datei älter als 20 h) `dropship/_cj_specs_besucht.txt`: Landeseiten aus 30 T, aktiv, ohne Liste, nicht quittiert, nach Sitzungen sortiert. Der Nachtrag liest die Datei VOR der Uhren-Liste. Abschalten mit `BESUCHT=0`.
+- **Falle:** Eine Einzelabfrage `productByIdentifier`/`productByHandle` dauerte im geteilten Shop-Eimer ~9 s → Abfragen zu je 20 Handles (`products(query:"handle:a OR handle:b")`).
+- **Falle 2:** Faktenblock-Läufe teilen EINE Uhr (1 CJ-Aufruf je 150 s, `cj_takt` SPECS_ANTEIL). Ein zweiter HANDLES-Lauf macht nichts schneller, er bekommt nur einen Teil der Plätze. Ein Trockenlauf mit 4 Produkten brauchte 8 Minuten.
+- **Bestand:** 126 offen, gesichert in `dropship/_besucht_specs_vor_1612.jsonl`. Der Trockenlauf an der Automatik-Uhr ergab 4 Zeilen (Armband Edelstahl, Metall, 30 m nur Spritzwasser, ca. 160 g). **CJ liefert für diese Uhr keinen Durchmesser**, ein Block macht also nicht jede Lücke zu. Scharfer Lauf `/tmp/besucht_specs_scharf.log`. Bericht `dropship/VERKAUFSKLASSE-1612B.md`.
+
 ## 2026-12-16 17:30 · ✅ CJ-Tickets: LX1061 Aufpreis zugestimmt, LX1056/1058 versandt
 Betreiber hat im CJ-Ticket T202612160913055881 der Zusatzgebühr USD 4.32 (Wechsel auf CJPacket Sensitive Z, Grund: «Drohnen verbotene Gegenstände» beim ursprünglichen Spediteur) zugestimmt. Neue Sendungsnummer folgt → Erinnerung trig_01C5kuvxtD8TVbYdPoaMNvtC 17.12. 16:30 UTC; Kundenmail (ohne Storno) als Entwurf in Gmail, Bestellnotiz #1061 gesetzt. Ticket T202612131732483771: LX1058 SHIPPED 14.12., LX1056 SHIPPED 16.12. 09:02 (API), Shopify beide FULFILLED mit Tracking. Lehre: Bei Drohnen nimmt CJ erst «EQ Sensitive», der Spediteur weist zurück, CJ verlangt danach «Sensitive Z» mit Aufpreis → künftig Drohnen direkt mit der teuersten Sensitiv-Linie bestellen oder Drohnen-Marge um ~USD 5 Fracht-Puffer ergänzen.
 

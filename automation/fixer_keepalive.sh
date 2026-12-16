@@ -4330,6 +4330,17 @@ JSON
   # Produktdetails-Block aus CJ-Daten dort nach, wo Menschen ankommen (dropship/_cj_specs_prio.txt,
   # ShopifyQL-Landeseiten). Kostet CJ-Punkte (~20 je Produkt) → einmal taeglich, LIMIT 30, bis
   # die Schlusszeile «FERTIG:» im Log steht. Log-Alter statt Prozess (Lauf dauert Minuten).
+  # 16.12.2026 (Verkaufsklasse 16.12.b): Landeseiten der letzten 30 T ohne Faktenblock VOR die Uhren-Vorrang-Liste (dropship/_cj_specs_besucht.txt),
+  # einmal täglich (Datei-Alter 20 h). Rang 1 der Woche (Herren-Uhr mit Automatikwerk, 15 Sitzungen) stand dort auf Zeile 1'708.
+  BSV=/tmp/besucht_specs_vorn.log
+  if [ -f "$REPO/automation/besucht_specs_vorn.py" ]; then
+    BSV_ALTER=$(( $(date +%s) - $(stat -c %Y "$REPO/dropship/_cj_specs_besucht.txt" 2>/dev/null || echo 0) ))
+    if [ "$BSV_ALTER" -gt 72000 ]; then
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_besucht_specs_vorn.lock; flock -n 9 || exit 0; exec > \"$BSV\" 2>&1; \
+           timeout 1500 python3 automation/besucht_specs_vorn.py --schreiben --tage 30 < /dev/null" 9>&- & )
+      echo "$(date -u +%H:%M) besucht_specs_vorn gestartet"
+    fi
+  fi
   SB=/tmp/cj_specs_backfill.log
   if [ -f "$REPO/automation/cj_specs_backfill.mjs" ] && [ -f "$REPO/dropship/_cj_specs_prio.txt" ]; then
     SB_ALTER=$(( $(date +%s) - $(stat -c %Y "$SB" 2>/dev/null || echo 0) ))
@@ -4337,7 +4348,7 @@ JSON
     # Sobald der Lauf einmal «FERTIG» schrieb, war das Tor fuer immer zu: 249 neue Prio-Eintraege
     # der Politur (besuchte Seiten) haetten nie einen Faktenblock bekommen. Die Frage ist nicht
     # «stand da mal FERTIG», sondern «gibt es Prio-Handles ohne Quittung» (prio minus done).
-    SB_OFFEN=$(comm -23 <(cut -f1 "$REPO/dropship/_cj_specs_prio.txt" | sort -u) <(cut -f1 "$REPO/dropship/_cj_specs_done.txt" 2>/dev/null | sort -u) | wc -l)
+    SB_OFFEN=$(comm -23 <(cat "$REPO/dropship/_cj_specs_prio.txt" "$REPO/dropship/_cj_specs_besucht.txt" 2>/dev/null | grep -v '^#' | cut -f1 | sort -u) <(cut -f1 "$REPO/dropship/_cj_specs_done.txt" 2>/dev/null | sort -u) | wc -l)
     # 05.12.2026: 12-Stunden-Tor → 25 Min. Der Lauf kommt jetzt über den SPECS-ANTEIL (cj_takt.mjs) auch hinter dem Kosten-Vorrang voran, stirbt aber am stündlichen
     # Container-Neustart; mit 12 h Tor startete er pro Tag höchstens zweimal und kam nie weit (Ledger seit 30.11. unverändert). `flock -n` verhindert Doppelläufe.
     if [ "$SB_OFFEN" -gt 0 ] && [ "$SB_ALTER" -gt 1500 ]; then

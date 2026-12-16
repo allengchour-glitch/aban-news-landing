@@ -24,6 +24,10 @@ const LEDGER = 'dropship/_cj_specs_done.txt';
 // kommen VOR der Prio-Liste dran — gleiche Slots (SPECS_ANTEIL_S unverändert), gleiche Punkte. VORN=0 schaltet es ab (alte Reihenfolge).
 const VORN = 'dropship/_cj_specs_vorn.txt';
 const VORN_AN = process.env.VORN !== '0';
+// 16.12.2026 (Verkaufsklasse 16.12.b): dropship/_cj_specs_besucht.txt (Erzeuger automation/besucht_specs_vorn.py, täglich) = Produkt-Landeseiten der letzten 30 T ohne
+// Block, nach Sitzungen — kommen VOR der Uhren-Vorrang-Liste (Rang 1 der Woche stand dort auf Zeile 1'708). BESUCHT=0 schaltet es ab.
+const BESUCHT = 'dropship/_cj_specs_besucht.txt';
+const BESUCHT_AN = process.env.BESUCHT !== '0';
 const DRY = process.env.DRY === '1';
 const LIMIT = parseInt(process.env.LIMIT || process.env.CAP || '40', 10);
 // 05.12.2026 (Betreiber «cj details in unseren shop auch gleich oder besser»): HANDLES=a,b,c arbeitet genau diese Produkte ab (am Ledger und an der Prio-Liste
@@ -108,7 +112,8 @@ async function main() {
   if (!TOK || !CJT) { console.log('PAUSE (Token fehlt)'); return; }
   if (!fs.existsSync(PRIO)) { console.log('FERTIG: keine Prioritätsliste'); return; }
   const done = new Set(fs.existsSync(LEDGER) ? fs.readFileSync(LEDGER, 'utf8').split('\n').map(l => l.split('\t')[0]).filter(Boolean) : []);
-  const vornText = VORN_AN && fs.existsSync(VORN) ? fs.readFileSync(VORN, 'utf8') : '';
+  const besuchtText = BESUCHT_AN && fs.existsSync(BESUCHT) ? fs.readFileSync(BESUCHT, 'utf8') : '';
+  const vornText = (besuchtText ? besuchtText + '\n' : '') + (VORN_AN && fs.existsSync(VORN) ? fs.readFileSync(VORN, 'utf8') : '');
   const offen = reihenfolge({ vornText, prioText: fs.readFileSync(PRIO, 'utf8'), done });
   if (vornText && !HANDLES.length) console.log(`Reihenfolge: ${vornOffen(vornText, done)} Handles aus ${VORN} zuerst, danach die Prio-Liste (${offen.length} offen gesamt)`);
   // 13.10.2026 Werbetest A: beworbene Produkte bis Testende nicht schreiben (dropship/_werbetest_sperre.txt). KEINE Quittung —
