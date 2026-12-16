@@ -61,6 +61,8 @@ jobs:
 
       - name: KI-Helfer-Stichprobe, Prüfregeln offline testen
         run: node automation/ki_helfer_stichprobe_test.mjs
+      - name: Traumhaus-Profile pruefen (Speicherstand je Profil)
+        run: node spiele-dev/tools/th-profil.test.mjs
 
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py

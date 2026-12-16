@@ -80807,3 +80807,670 @@ u-formiges-sageblatt-aus-karbonstahl-658432 · 2026-12-15T16:18:06.460Z · UEBER
 diamant-mosaik-schlusselanhanger-adler-muster-863873 · 2026-12-15T16:18:08.098Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
 diy-diamantmalerei-schlusselanhanger-absatzmus-241218 · 2026-12-15T16:18:09.656Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
 36l-outdoor-rucksack-327042 · 2026-12-15T16:18:11.188Z · UEBERSPRUNGEN · CJ ohne Daten (code 1602002)
+einhandtasche-mit-leder-grosse-kapazitat-021696 · 2026-12-16T09:40:43.928Z · GESCHRIEBEN · 2 Varianten
+winter-schal-aus-kunstkaschmir-khaki-grun-brau-182016 · 2026-12-16T09:40:44.052Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"SY38639 Khaki"},{"option":"Farbe","wer
+wasserdichte-brusttasche-aus-nylon-641280 · 2026-12-16T09:40:45.720Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kleinere-quader-tasche-mit-dreidimensionalem-f-614976 · 2026-12-16T09:40:47.446Z · GESCHRIEBEN · 2 Varianten
+portabler-baumwoll-babyschlafsack-620801 · 2026-12-16T09:40:49.037Z · GESCHRIEBEN · 8 Varianten
+monochrome-kaschmir-schal-mit-knoten-a66df8 · 2026-12-16T09:40:50.798Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: doppelte Kombination «Purple / 210x70cm»
+fellkragen-flossenschal-aus-polyester-341376 · 2026-12-16T09:40:51.387Z · GESCHRIEBEN · 10 Varianten
+holzquarz-uhr-mit-zeiger-178943 · 2026-12-16T09:40:51.473Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"B02 1"},{"option":"Farbe","wert":"B02 
+elektrischer-heizschal-mit-temperaturregelung-615300 · 2026-12-16T09:40:52.197Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"140":{"linien":0,"urteil":"nicht_lieferbar"},"220":{"linien":0,"urte
+vintage-handtasche-aus-rindsleder-307968 · 2026-12-16T09:40:52.340Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+messenger-tasche-fur-outdoor-gym-620400 · 2026-12-16T09:40:53.761Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+soft-kunstleder-crossbody-tasche-grosse-kapazitat-802880 · 2026-12-16T09:40:53.977Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+faltbare-stofftasche-fur-campingwagen-616700 · 2026-12-16T09:41:00.804Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Beige L"},{"option":"Farbe","wert":"Gr
+herren-handtasche-aus-echtleder-603300 · 2026-12-16T09:41:01.286Z · GESCHRIEBEN · 3 Varianten
+halloween-style-umhangetasche-aus-pvc-102656 · 2026-12-16T09:41:01.348Z · GESCHRIEBEN · 5 Varianten
+vielseitiger-warmeschal-190-70-cm-610880 · 2026-12-16T09:41:03.161Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"30 Beige"},{"option":"Farbe","wert":"1
+grosses-retro-leder-travelbag-fur-herren-124992 · 2026-12-16T09:41:04.112Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+liegestutzbrett-3-in-1-fur-brust-und-rumpftrai-666700 · 2026-12-16T09:41:07.836Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Basic Style"},{"option":"Ausführu
+retro-crazy-horse-leder-herren-crossbody-tasch-502016 · 2026-12-16T09:41:07.972Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+seiden-ahnlicher-schal-110-110-cm-627520 · 2026-12-16T09:41:08.175Z · GESCHRIEBEN · 12 Varianten
+stretchbare-ankel-boot-socken-907328 · 2026-12-16T09:41:09.122Z · GESCHRIEBEN · 16 Varianten
+fahrrad-rucklicht-mit-bremsinduktion-634900 · 2026-12-16T09:41:09.611Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Basic Style"},{"option":"Farbe","wert"
+manner-business-casual-ledermessenger-tasche-749504 · 2026-12-16T09:41:09.813Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+umhangetasche-fur-reisen-polyester-unter-20-l-023b74 · 2026-12-16T09:41:11.219Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+stillkissen-in-u-form-205120 · 2026-12-16T09:41:17.342Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Jade color"},{"option":"Farbe","wert":
+manner-armbanduhr-mit-leuchtfunktion-618900 · 2026-12-16T09:41:17.775Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"T820F Gold"},{"option":"Farbe","wert":
+portemonnaie-aus-kaltblutleder-burgundy-295652 · 2026-12-16T09:41:18.645Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Mei Zi"}]
+faux-fellkragen-jacke-mit-3d-muster-606600 · 2026-12-16T09:41:18.961Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (49 > 40) — später, wenn das Tageskontingent reicht
+wasserdichte-quarzuhr-aus-stahl-f38db3 · 2026-12-16T09:41:20.093Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Gold Bule"},{"option":"Farbe","wert":"
+crossbody-bag-camouflage-nylon-949632 · 2026-12-16T09:41:21.362Z · GESCHRIEBEN · 5 Varianten
+steampunk-damen-long-wallet-b5cbb0 · 2026-12-16T09:41:23.255Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"FWT008BN"},{"option":"Farbe","wert":"F
+yogamatte-mit-tpe-und-positionslinien-183-cm-0442e2 · 2026-12-16T09:41:25.699Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+mechanische-holz-uhr-mit-lumen-und-chronograph-eb7374 · 2026-12-16T09:41:26.837Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"D27 1"},{"option":"Farbe","wert":"D27 
+taekwondo-kick-pad-fur-training-und-sparring-600400 · 2026-12-16T09:41:27.134Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Camouflage Gold"},{"option":"Farbe","w
+u-formiges-schwangerschaftskissen-679488 · 2026-12-16T09:41:27.331Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Mauve Jade"}]
+mechanische-uhr-mit-kalenderfunktion-609100 · 2026-12-16T09:41:28.193Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"T867H White"},{"option":"Farbe","wert"
+eleganter-edelstahlring-fur-herren-631700 · 2026-12-16T09:41:33.726Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"18K Gold"},{"option":"Farbe","wert":"P
+kartenetui-mit-silikonperlen-armband-und-anhan-509760 · 2026-12-16T09:41:35.975Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"1 Peach Pink Love"},{"option":"Farbe",
+bobobird-quarzuhr-fur-herren-leuchtzeiger-8cc874 · 2026-12-16T09:41:38.018Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"GT015 2A"},{"option":"Farbe","wert":"G
+wollschal-in-grautonen-100-210-cm-602800 · 2026-12-16T09:41:38.354Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+damen-portemonnaie-aus-baumwolle-und-leinen-800064 · 2026-12-16T09:41:41.224Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"PG50018 Dream Blue"},{"option":"Farbe"
+herren-armbanduhr-44-mm-wasserdicht-30-m-036672 · 2026-12-16T09:41:41.424Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Silver Shell Black Face0161"},{"optio
+ring-2-karat-gold-platin-rosa-gold-507712 · 2026-12-16T09:41:47.627Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"2carats gold"},{"option":"Farbe","wert
+sportliche-umhangetasche-mit-usb-ladeanschluss-371648 · 2026-12-16T09:41:48.917Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Wolf Brown"},{"option":"Farbe","wert":
+modal-kapuzen-schal-fur-damen-637500 · 2026-12-16T09:41:53.923Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"04 Bordeaux Red"},{"option":"Farbe","w
+anglertasche-aus-nylon-tarnfarben-287488 · 2026-12-16T09:41:55.980Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Wolf brown"},{"option":"Farbe","wert":
+seidenschal-mit-digitalem-print-leichte-luftig-637900 · 2026-12-16T09:42:01.286Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Golden Tulip"},{"option":"Farbe","wert
+armreif-mit-geometrischen-zirkonia-akzenten-637100 · 2026-12-16T09:42:02.955Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Z454 Gold"},{"option":"Farbe","wert":"
+armband-mit-schmetterling-aus-edelstahl-628800 · 2026-12-16T09:42:03.576Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"B275 Steel Color"},{"option":"Farbe","
+waxed-canvas-schultertasche-123136 · 2026-12-16T09:42:06.516Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"S8 Army Green"},{"option":"Farbe","wer
+seitliches-schwangerschaftskissen-mit-blattmus-135232 · 2026-12-16T09:42:10.259Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Blue elk"},{"option":"Farbe","wert":"P
+lederarmband-mit-titan-stahl-akzenten-fur-herr-606200 · 2026-12-16T09:42:10.413Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"PG979 Steel Lion's Head"},{"option":"F
+retro-paraiba-ring-mit-aquamarin-cz-524802 · 2026-12-16T09:42:11.284Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Paraiba Ring"},{"option":"Farbe","wert
+video-telefonuhr-mit-dual-kamera-552832 · 2026-12-16T09:42:17.376Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"64G black"},{"option":"Farbe","wert":"
+a58plus-smartwatch-620400 · 2026-12-16T09:42:18.275Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"A58PLUS Black"},{"option":"Ausfüh
+magnetarmband-aus-rotem-kupfer-fur-damen-627200 · 2026-12-16T09:42:19.875Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"CB012"},{"option":"Farbe","wert":"CB01
+vergoldetes-zirkonia-tennis-armband-610200 · 2026-12-16T09:42:24.189Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Gold A"}]
+kopfbedeckung-aus-mercerisiertem-baumwollgarn-611800 · 2026-12-16T09:42:29.627Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"2 Dark Gray"},{"option":"Farbe","wert"
+paar-uhr-mit-kalenderfunktion-637100 · 2026-12-16T09:42:37.454Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Blue X White X Blue"},{"option":"Farbe
+chiffon-schal-mit-strasssteinen-und-perlen-610300 · 2026-12-16T09:42:46.249Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"C1 Skin Red"},{"option":"Farbe","wert"
+outdoor-t-shirt-a3776a · 2026-12-16T09:43:03.409Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black camo"},{"option":"Farbe","wert":
+massage-twisting-disk-fur-fitness-und-gewichts-253056 · 2026-12-16T09:43:26.671Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Gray smart"},{"option":"Farbe","wert":
+holz-bowling-spiel-spass-mit-holzklotzen-14d00b · 2026-12-16T09:43:29.140Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kran-set-aus-abs-bausteinen-2684a4 · 2026-12-16T09:43:29.215Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+planet-serie-bausteine-800-teile-set-8fd255 · 2026-12-16T09:43:30.650Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mohnblumen-brosche-aus-harz-antikem-kupfer-10-417920 · 2026-12-16T09:43:31.177Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+klemmbausteine-set-621dfb · 2026-12-16T09:43:32.168Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+baukasten-meerjungfrau-unterwasserpalast-916992 · 2026-12-16T09:43:32.738Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+rennsportauto-baoma-m3-m10241-bausteinspielzeu-260608 · 2026-12-16T09:43:33.745Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+bausteine-militar-figuren-72b545 · 2026-12-16T09:43:35.258Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+emerald-zircon-brosche-geometrisches-design-129024 · 2026-12-16T09:43:35.699Z · GESCHRIEBEN · 2 Varianten
+wasserabweisender-camouflage-rucksack-618400 · 2026-12-16T09:43:36.808Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+bauklotze-fur-wahrzeichen-kompatibel-mit-lego-366493 · 2026-12-16T09:43:37.603Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kleine-baustein-puzzle-471-teile-621952 · 2026-12-16T09:43:37.725Z · GESCHRIEBEN · 2 Varianten
+kaffeetasse-mit-pragung-397376 · 2026-12-16T09:43:39.299Z · GESCHRIEBEN · 4 Varianten
+schmetterlingsbrosche-mit-zirkonia-744896 · 2026-12-16T09:43:41.055Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+elektrisches-vakuum-cupping-massagegerat-fur-k-600600 · 2026-12-16T09:43:41.642Z · GESCHRIEBEN · 7 Varianten
+puzzle-bauklotze-400-800-stuck-789888 · 2026-12-16T09:43:42.843Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kleine-bausteine-aus-abs-selbstverriegelnd-e56ebd · 2026-12-16T09:43:43.261Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gebogene-holzbausteine-fea5fd · 2026-12-16T09:43:44.399Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+bristle-bausteine-puzzle-set-117312 · 2026-12-16T09:43:44.851Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+ford-wild-horse-boss-302-bauklotze-296-stuck-188416 · 2026-12-16T09:43:46.003Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+ford-mustang-boss-bauklotze-348096 · 2026-12-16T09:43:46.511Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kristallkugel-mit-galaxie-design-899648 · 2026-12-16T09:43:47.230Z · GESCHRIEBEN · 8 Varianten
+bauklotze-set-200-400-teile-a89752 · 2026-12-16T09:43:47.412Z · GESCHRIEBEN · 2 Varianten
+kuchenset-aus-edelstahl-mit-rosenholzgriffen-623300 · 2026-12-16T09:43:48.653Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+elektrisches-mitesser-messgerat-0bca04 · 2026-12-16T09:43:48.861Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+holz-digitaluhr-mit-perlen-a97ec0 · 2026-12-16T09:43:48.974Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+augenpflegegerat-gegen-tranensacke-f6ec18 · 2026-12-16T09:43:50.398Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mimi-enten-pluschtier-mit-hyaluronsaure-9f3ed0 · 2026-12-16T09:43:53.606Z · GESCHRIEBEN · 23 Varianten
+kinderbaustein-auto-modell-spielzeug-989824 · 2026-12-16T09:43:55.230Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+granular-bausteine-kleine-kunststoffpartikel-892398 · 2026-12-16T09:43:56.784Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+wassernapf-fur-reptilien-mit-automatischer-tra-615104 · 2026-12-16T09:43:58.010Z · GESCHRIEBEN · 3 Varianten
+batterie-organizer-mit-72-fachern-624200 · 2026-12-16T09:43:59.990Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+bluetooth-lautsprecher-mit-nachtlicht-und-weck-409216 · 2026-12-16T09:44:01.593Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+magnetischer-aufhanger-6-kg-tragkraft-609100 · 2026-12-16T09:44:03.729Z · GESCHRIEBEN · 9 Varianten
+holzbausteine-set-108-stuck-434496 · 2026-12-16T09:44:04.735Z · GESCHRIEBEN · 6 Varianten
+efferveszenz-maskenblatt-91d0c4 · 2026-12-16T09:44:05.251Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+schneeflocken-brosche-aus-kupfer-988352 · 2026-12-16T09:44:05.334Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+usb-nachtlicht-3d-auto-fe4025 · 2026-12-16T09:44:06.451Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+traubenkernol-fur-gesichtspflege-cc411f · 2026-12-16T09:44:07.078Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+wiederaufladbare-dampf-augenmaske-mit-warme-308608 · 2026-12-16T09:44:07.966Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+qingdian-augencreme-20-ml-16f759 · 2026-12-16T09:44:09.575Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+ddr4-arbeitsspeicher-8-gb-fur-desktop-computer-165760 · 2026-12-16T09:44:09.610Z · GESCHRIEBEN · 3 Varianten
+ipl-gerat-fur-hautverjungung-280-stuck-led-mas-554752 · 2026-12-16T09:44:10.313Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+tragbare-mehrzweck-stiftbox-aus-kunststoff-622800 · 2026-12-16T09:44:11.582Z · GESCHRIEBEN · 10 Varianten
+wiederaufladbare-nachttischlampe-586240 · 2026-12-16T09:44:13.310Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gesichtsreinigungsburste-mit-elektro-rotation-559424 · 2026-12-16T09:44:13.985Z · GESCHRIEBEN · 2 Varianten
+vintage-weinflaschen-brosche-aus-legierung-a81bc0 · 2026-12-16T09:44:14.877Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gesichtspflegeset-mit-grapefruit-4-teile-504256 · 2026-12-16T09:44:15.692Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+goldener-gesichts-massage-stab-223ba2 · 2026-12-16T09:44:16.384Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gesichtspflege-reinigungsschwamm-mit-kurkuma-k-613900 · 2026-12-16T09:44:17.928Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+miniatur-diamant-teil-baukasten-2100-stuck-d0720e · 2026-12-16T09:44:21.717Z · GESCHRIEBEN · 3 Varianten
+automatischer-hundeball-mit-tpu-hulle-375040 · 2026-12-16T09:44:21.943Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Cyclone ball"}]
+adventskalender-blindbox-mit-cartoon-stern-616300 · 2026-12-16T09:44:23.282Z · GESCHRIEBEN · 8 Varianten
+kolibri-futterstelle-mit-heizfunktion-074432 · 2026-12-16T09:44:24.969Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+nylon-reisebag-mit-20-35-l-volumen-627900 · 2026-12-16T09:44:29.545Z · GESCHRIEBEN · 7 Varianten
+elektrischer-milchaufschaumer-handheld-5-kopf-654500 · 2026-12-16T09:44:32.396Z · GESCHRIEBEN · 3 Varianten
+zylindrische-aufbewahrungsbox-mit-astronauten-616200 · 2026-12-16T09:44:32.610Z · GESCHRIEBEN · 12 Varianten
+elektrische-salzmuhle-aus-edelstahl-639400 · 2026-12-16T09:44:34.454Z · GESCHRIEBEN · 4 Varianten
+usb-c-notebook-hub-dockingstation-0e1518 · 2026-12-16T09:44:39.053Z · GESCHRIEBEN · 3 Varianten
+tragbarer-sterilisator-10141b · 2026-12-16T09:44:40.517Z · GESCHRIEBEN · 2 Varianten
+weihnachts-diamond-painting-30-40-cm-616600 · 2026-12-16T09:44:41.288Z · GESCHRIEBEN · 2 Varianten
+nordisches-sofa-kissen-45-45-cm-412864 · 2026-12-16T09:44:42.417Z · GESCHRIEBEN · 12 Varianten
+manuelle-rasierburste-a77061 · 2026-12-16T09:44:45.870Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kaffeeerwarmer-mit-glasplatte-197376 · 2026-12-16T09:44:47.389Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: übrige Variante nennt den Euro-Stecker nicht ausdrücklich («Green-USB»)
+beiger-kissenbezug-aus-baumwoll-leinen-851904 · 2026-12-16T09:44:49.016Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+rustikaler-resin-pferdefigur-im-westernstil-618900 · 2026-12-16T09:44:49.880Z · GESCHRIEBEN · 3 Varianten
+crossbody-rucksack-manner-38x15x8-cm-wasserfes-595264 · 2026-12-16T09:44:50.644Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+naturholzblatt-wanddeko-617900 · 2026-12-16T09:44:51.170Z · GESCHRIEBEN · 6 Varianten
+kunstlicher-weihnachtskranz-mit-led-45-cm-rot-296000 · 2026-12-16T09:44:51.486Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kleines-glasspielhaus-1c39eb · 2026-12-16T09:44:52.280Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+rucksack-fur-angeln-33x26x45-cm-639700 · 2026-12-16T09:44:52.868Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+keramik-kussende-fische-ornament-mit-vase-612800 · 2026-12-16T09:44:53.024Z · GESCHRIEBEN · 4 Varianten
+halsmaske-mit-astragalus-0f8465 · 2026-12-16T09:44:54.390Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+bilderrahmen-40x50-cm-22-stuck-637500 · 2026-12-16T09:44:54.438Z · GESCHRIEBEN · 14 Varianten
+militarische-flugzeugtrager-police-bauklotze-dc0d1f · 2026-12-16T09:44:55.266Z · FEHLER · Schreiben: GraphQL: [{"message":"Throttled","extensions":{"code":"THROTTLED","documentation":"https:
+multifunktions-haarentfernungsgerat-fur-damen-64a5ed · 2026-12-16T09:44:56.039Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+blumenbrosche-aus-sterlingsilber-64-mm-ecd420 · 2026-12-16T09:44:56.834Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+salzstein-nachtlicht-mit-aroma-diffuser-496704 · 2026-12-16T09:44:58.359Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+glasteekanne-mit-bambusgriff-im-japanischen-st-b86f0f · 2026-12-16T09:44:59.987Z · GESCHRIEBEN · 2 Varianten
+butterroller-aus-304er-legierung-623100 · 2026-12-16T09:45:01.611Z · GESCHRIEBEN · 5 Varianten
+xiangsi-holz-magnetischer-messerhalter-4-seiti-653900 · 2026-12-16T09:45:01.810Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+boho-kissenbezug-aus-baumwolle-45-x-45-cm-006400 · 2026-12-16T09:45:01.828Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Bend 30 X50cm"},{"option":"Farbe","wer
+dead-sea-salz-gesichts-und-korperpeeling-d7347d · 2026-12-16T09:45:03.207Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gesichts-massageboard-b71f73 · 2026-12-16T09:45:03.648Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kissen-aus-plusch-45-45-cm-887360 · 2026-12-16T09:45:04.727Z · GESCHRIEBEN · 4 Varianten
+centella-asiatica-hautaufhellende-maske-55-ml-604700 · 2026-12-16T09:45:04.781Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+indian-god-mud-reinigungsmaske-pulver-3afaba · 2026-12-16T09:45:05.236Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+elektrischer-shaker-becher-175-x-68-mm-917312 · 2026-12-16T09:45:05.629Z · GESCHRIEBEN · 6 Varianten
+nackenmassagegerat-0f594c · 2026-12-16T09:45:06.382Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+fleckenentfernungsstift-miniatur-lasergerat-521984 · 2026-12-16T09:45:06.506Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kosmetik-aufbewahrungsbox-aus-kunststoff-629400 · 2026-12-16T09:45:06.902Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kleine-abs-bauklotze-fur-jugendliche-aed1f7 · 2026-12-16T09:45:08.221Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+aufladbare-led-taschenlampe-aus-aluminium-2f8cd8 · 2026-12-16T09:45:08.815Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+elektrischer-akku-schraubendreher-210816 · 2026-12-16T09:45:10.864Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gesichtsol-aufsaug-blatter-100-stuck-692544 · 2026-12-16T09:45:13.008Z · GESCHRIEBEN · 6 Varianten
+acne-essence-30-ml-200896 · 2026-12-16T09:45:14.689Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+nordische-acryl-wandlampe-871dec · 2026-12-16T09:45:15.348Z · GESCHRIEBEN · 7 Varianten
+kaffeebecher-aus-steinzeug-39cb80 · 2026-12-16T09:45:16.258Z · GESCHRIEBEN · 2 Varianten
+laser-haarentfernungsgerat-7afb2c · 2026-12-16T09:45:17.412Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: übrige Variante nennt den Euro-Stecker nicht ausdrücklich («White»)
+usb-3-0-netzwerk-hub-mit-gigabit-anschluss-093568 · 2026-12-16T09:45:18.363Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+rechen-bauklotze-mit-karten-69b514 · 2026-12-16T09:45:19.324Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+collagen-augenmasken-10-paare-180544 · 2026-12-16T09:45:19.915Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+loffel-gabel-set-fur-babys-ab-6-monaten-605200 · 2026-12-16T09:45:20.747Z · GESCHRIEBEN · 4 Varianten
+u-formiges-massagekissen-fur-gesicht-873344 · 2026-12-16T09:45:21.028Z · GESCHRIEBEN · 4 Varianten
+beauty-instrument-fur-gesichtslifting-und-haut-413248 · 2026-12-16T09:45:21.470Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gesichtsmaske-zur-konturformung-724800 · 2026-12-16T09:45:21.708Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+led-photon-gesichtsmaske-3-5-mm-dunn-331904 · 2026-12-16T09:45:22.611Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+pink-mud-maske-60-g-1a6350 · 2026-12-16T09:45:23.002Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+concealer-sonnenschutz-50-ml-770112 · 2026-12-16T09:45:23.248Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+acne-set-kombination-cremes-essenzen-648256 · 2026-12-16T09:45:23.677Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mushroom-nachtlicht-mit-farbwechsel-621952 · 2026-12-16T09:45:24.134Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+espressokocher-aus-aluminium-ea0281 · 2026-12-16T09:45:24.269Z · GESCHRIEBEN · 4 Varianten
+silky-makeup-gel-vor-milchgel-1ea15d · 2026-12-16T09:45:24.535Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mizon-schnecken-ampullen-reparatur-regeneratio-da6b72 · 2026-12-16T09:45:25.418Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+graffiti-malerei-fur-wohnzimmer-und-schlafzimm-054144 · 2026-12-16T09:45:27.001Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (54 > 40) — später, wenn das Tageskontingent reicht
+kuchengardine-baumwolle-und-leinen-mit-fransen-813440 · 2026-12-16T09:45:27.933Z · GESCHRIEBEN · 10 Varianten
+resin-gartenfigur-zwerg-mit-kletterseil-630200 · 2026-12-16T09:45:29.567Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+zahnaccessoire-grills-gold-rose-gold-black-sil-12ebf4 · 2026-12-16T09:45:29.579Z · GESCHRIEBEN · 4 Varianten
+kamerastativ-aus-aluminium-5b42cd · 2026-12-16T09:45:31.180Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+hyaluronsaure-augencreme-50-g-206400 · 2026-12-16T09:45:31.449Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+silikonenachtlicht-fur-kinderzimmer-689216 · 2026-12-16T09:45:32.230Z · GESCHRIEBEN · 2 Varianten
+zusammenklappbarer-silikon-siebkorb-mit-ablauf-603800 · 2026-12-16T09:45:32.333Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"GreenXBlueXRed Boxed"}]
+manueller-naseninhalator-fur-babys-60035a · 2026-12-16T09:45:33.989Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+wandleselampe-5730-led-432ef6 · 2026-12-16T09:45:37.055Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"1920 5"},{"option":"Farbe","wert":"192
+dynamische-reflexion-keramik-kaffeetasse-621700 · 2026-12-16T09:45:37.765Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Upgraded Majin"},{"option":"Farbe","we
+augenthermalmassagegerat-37008e · 2026-12-16T09:45:38.617Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+reflektierendes-brustgeschirr-637300 · 2026-12-16T09:45:39.476Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (72 > 40) — später, wenn das Tageskontingent reicht
+nordische-retro-pilzdeko-lampe-011008 · 2026-12-16T09:45:39.816Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"220V EU"},{"option":"Ausführung",
+verlangerbarer-ruckenrasierer-b327d9 · 2026-12-16T09:45:41.431Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+bullet-vakuumflasche-aus-edelstahl-350-ml-246272 · 2026-12-16T09:45:41.500Z · GESCHRIEBEN · 6 Varianten
+gasdetektor-fur-brennbare-gase-605900 · 2026-12-16T09:45:42.461Z · GESCHRIEBEN · 4 Varianten
+led-wandlampe-fur-schlafzimmer-und-garten-279424 · 2026-12-16T09:45:42.713Z · GESCHRIEBEN · 24 Varianten
+weihnachtsdeko-hangende-socken-mit-schneeflock-968640 · 2026-12-16T09:45:43.087Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+silberner-harajuku-check-topf-backpack-46-17-5-452288 · 2026-12-16T09:45:44.085Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+led-kristallflurlampe-3-w-6-w-3803c7 · 2026-12-16T09:45:46.953Z · GESCHRIEBEN · 4 Varianten
+3d-masken-stativ-aus-umweltfreundlichem-kunsts-440a59 · 2026-12-16T09:45:48.093Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"X2 1"},{"option":"Farbe","wert":"X2 3"
+handgerat-fur-lendenwirbel-massage-4eca34 · 2026-12-16T09:45:48.599Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+led-bildschirmhangeleuchte-tb-30s-500-mm-854080 · 2026-12-16T09:45:48.816Z · GESCHRIEBEN · 3 Varianten
+keramiktasse-mit-goldverzierung-28d956 · 2026-12-16T09:45:51.664Z · GESCHRIEBEN · 2 Varianten
+led-hautmaske-mit-drei-farben-072256 · 2026-12-16T09:45:53.396Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+laserrasierer-fur-damen-20-15-5-cm-131392 · 2026-12-16T09:45:55.398Z · GESCHRIEBEN · 3 Varianten
+feuchtigkeitsmaske-mit-blaubeere-785344 · 2026-12-16T09:45:56.348Z · GESCHRIEBEN · 2 Varianten
+lippenstift-set-mit-10-farben-8690a0 · 2026-12-16T09:45:57.026Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+geometrisches-kissen-schwarz-weiss-620100 · 2026-12-16T09:45:59.002Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Brushed microfiber pillow inse"},
+led-photonen-gesichts-und-halsmaske-8-farben-622800 · 2026-12-16T09:45:59.571Z · GESCHRIEBEN · 3 Varianten
+led-lichttherapie-maske-fur-das-gesicht-391ca7 · 2026-12-16T09:46:04.018Z · GESCHRIEBEN · 7 Varianten
+wasserwellen-flammen-nachtlicht-mit-projektion-249792 · 2026-12-16T09:46:05.999Z · GESCHRIEBEN · 2 Varianten
+samt-kissen-mit-fransen-40-55-cm-841152 · 2026-12-16T09:46:07.039Z · GESCHRIEBEN · 7 Varianten
+multifunktionaler-schneeknauf-mit-allen-schlus-ca0491 · 2026-12-16T09:46:07.321Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Gold bagged"},{"option":"Farbe","wert"
+ins-blue-planet-kissen-bestickt-602400 · 2026-12-16T09:46:08.384Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Blue Planet 45x45cm"},{"option":"Farbe
+elastische-wundverschlussbander-2-stuck-179066 · 2026-12-16T09:46:10.182Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"One box of four pieces"},{"option":"Fa
+24-in-1-universelles-diagonalzange-619800 · 2026-12-16T09:46:13.303Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+lederarmband-mit-kette-fur-apple-watch-605696 · 2026-12-16T09:46:15.531Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (44 > 40) — später, wenn das Tageskontingent reicht
+metall-tabakspitze-mit-griff-617500 · 2026-12-16T09:46:16.684Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+faltbares-ipl-laser-haarentfernungsgerat-237824 · 2026-12-16T09:46:16.751Z · GESCHRIEBEN · 4 Varianten
+boxhandschuhe-8-oz-pu-leder-46ae2f · 2026-12-16T09:46:17.700Z · GESCHRIEBEN · 12 Varianten
+nachtlicht-mit-bluetooth-und-farbwechsel-0b4bab · 2026-12-16T09:46:18.396Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+metall-ethernet-kabelhalter-666240 · 2026-12-16T09:46:18.699Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+elektrischer-mini-entsafter-usb-magnetisch-350-800256 · 2026-12-16T09:46:19.075Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Magnetic White"},{"option":"Farbe","we
+augenbrauenrasierer-mit-zubehor-e99e13 · 2026-12-16T09:46:20.307Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mini-chopper-elektrisch-kunststoff-modern-296960 · 2026-12-16T09:46:24.228Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Generation 800 MA"},{"option":"Farbe",
+holz-puzzleuhr-e4de48 · 2026-12-16T09:46:24.994Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+turmatte-mit-geometrischem-muster-227264 · 2026-12-16T09:46:26.440Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+silikonarmband-fur-apple-watch-6-locher-862464 · 2026-12-16T09:46:26.540Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (84 > 40) — später, wenn das Tageskontingent reicht
+orientalischer-robenstoff-aus-dubai-616000 · 2026-12-16T09:46:28.034Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (80 > 40) — später, wenn das Tageskontingent reicht
+elektrischer-silikon-gesichtsreiniger-in-pink-145536 · 2026-12-16T09:46:28.048Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kupfer-wandlampe-mit-nachtlicht-607400 · 2026-12-16T09:46:31.766Z · GESCHRIEBEN · 4 Varianten
+gesichts-cupping-set-mit-silikonball-d7700f · 2026-12-16T09:46:32.065Z · GESCHRIEBEN · 6 Varianten
+portabler-waschrasierer-usb-2-w-ipx6-938ff4 · 2026-12-16T09:46:33.680Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+samt-kordstoff-3d-mehrfarbig-897536 · 2026-12-16T09:46:37.015Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Six 3D1s"},{"option":"Farbe","wert":"S
+business-leisure-computer-rucksack-36-55-l-was-602400 · 2026-12-16T09:46:38.002Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"J001 Beige"},{"option":"Farbe","wert":
+nordisch-minimalistisches-kissenbezug-set-601600 · 2026-12-16T09:46:38.210Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"MZ 1963A"},{"option":"Farbe","wert":"M
+leinwandbild-tigerkopf-schwarz-weiss-044288 · 2026-12-16T09:46:38.689Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (48 > 40) — später, wenn das Tageskontingent reicht
+diamant-band-fur-apple-watch-edelstahl-495040 · 2026-12-16T09:46:41.353Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (64 > 40) — später, wenn das Tageskontingent reicht
+moderne-stehlampe-mit-stoffschirm-428544 · 2026-12-16T09:46:43.685Z · GESCHRIEBEN · 2 Varianten
+grosser-suppentopf-mit-holzdeckel-618600 · 2026-12-16T09:46:44.101Z · GESCHRIEBEN · 4 Varianten
+tiefsee-mineral-maske-20-stuck-9204fa · 2026-12-16T09:46:45.788Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+hss-lochoffner-schnellbohrer-fur-metall-und-ku-12a7d4 · 2026-12-16T09:46:46.784Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"4341 material"},{"option":"Farbe","wer
+ipl-1-pro-haarentfernungsgerat-780f15 · 2026-12-16T09:46:50.117Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Matte white"},{"option":"Farbe","wert"
+intelligenter-pruf-stift-mit-linien-erkennung-323e74 · 2026-12-16T09:46:51.869Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Menge","wert":"Q2pcs"},{"option":"Menge","wert":"Q1pc
+freizeitrucksack-wasserdicht-628600 · 2026-12-16T09:46:54.218Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"1001 Amber Brown"},{"option":"Farbe","
+gesichtspflegegerat-mit-mikro-strom-vibration-a845e8 · 2026-12-16T09:46:54.406Z · GESCHRIEBEN · 2 Varianten
+3d-stickerei-starter-set-fur-kreative-627600 · 2026-12-16T09:46:54.619Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Brave Knight"},{"option":"Farbe","wert
+diy-olmalerei-set-digitale-blumen-114944 · 2026-12-16T09:46:55.853Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (69 > 40) — später, wenn das Tageskontingent reicht
+ultraschall-schaufelgerat-wiederaufladbar-aec70c · 2026-12-16T09:46:56.018Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+corn-fleece-tatami-kissen-c3c548 · 2026-12-16T09:46:57.405Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Size» gleich
+vulkanische-lava-bodenlampe-179520 · 2026-12-16T09:47:00.147Z · GESCHRIEBEN · 6 Varianten
+nordlichter-projektionslampe-mit-16-farben-und-586944 · 2026-12-16T09:47:01.759Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+holz-riesenrad-mit-transparenter-abdeckung-a8cdab · 2026-12-16T09:47:03.311Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+landliches-sofa-kissen-052160 · 2026-12-16T09:47:10.456Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"C 1 Matcha"},{"option":"Farbe","wert":
+kabelloser-mini-food-processor-a67010 · 2026-12-16T09:47:10.727Z · GESCHRIEBEN · 22 Varianten
+multifunktionales-babykissen-zum-sitzenlernen-625200 · 2026-12-16T09:47:11.126Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Rhine Fish Set"},{"option":"Farbe","we
+wolken-nachtlicht-spiegel-schloss-bausteine-628500 · 2026-12-16T09:47:11.331Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Takasaki 3006"},{"option":"Farbe","wer
+badehandtuch-fur-zuhause-634000 · 2026-12-16T09:47:11.576Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Ge Bai"},{"option":"Farbe","wert":"Cof
+micro-current-gesichts-lift-instrument-320896 · 2026-12-16T09:47:11.852Z · GESCHRIEBEN · 2 Varianten
+ammoniakfreie-haarfarbe-fur-grauabdeckung-902016 · 2026-12-16T09:47:12.389Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (56 > 40) — später, wenn das Tageskontingent reicht
+quickfit-silikonarmband-fur-garmin-fenix-934400 · 2026-12-16T09:47:13.209Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (48 > 40) — später, wenn das Tageskontingent reicht
+wasserzirkulations-ornament-076160 · 2026-12-16T09:47:13.607Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: übrige Variante nennt den Euro-Stecker nicht ausdrücklich («ZP Lotus-No Power»)
+kissenhulle-aus-baumwoll-leinen-mix-im-nordic-422848 · 2026-12-16T09:47:13.934Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (44 > 40) — später, wenn das Tageskontingent reicht
+wasserdichter-burostuhlbezug-8364e3 · 2026-12-16T09:47:15.517Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (51 > 40) — später, wenn das Tageskontingent reicht
+stylische-wasserflasche-fur-den-sommer-631900 · 2026-12-16T09:47:20.798Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Pink Holiday"},{"option":"Farbe","wert
+gerades-fraserkutter-mit-schaft-8-mm-e87ea5 · 2026-12-16T09:47:21.596Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"8x3 4x25"},{"option":"Modell","wert":
+tyrannosaurus-spielzeug-b87f49 · 2026-12-16T09:47:22.665Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Brachiosaurus"},{"option":"Modell","w
+zierkissen-im-vintage-stil-601000 · 2026-12-16T09:47:25.709Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Cobb Impression A"},{"option":"Farbe",
+kreuzhalterung-fur-optische-achsen-doppelloch-82cdc7 · 2026-12-16T09:47:27.411Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (43 > 40) — später, wenn das Tageskontingent reicht
+taktischer-wanderrucksack-mit-wasserbehalter-0e3564 · 2026-12-16T09:47:31.075Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"CP"},{"option":"Farbe","wert":"Desert 
+dekokissen-mit-pflanzenmuster-648960 · 2026-12-16T09:47:31.478Z · GESCHRIEBEN · 13 Varianten
+reiserucksack-fur-damen-und-herren-914560 · 2026-12-16T09:47:31.721Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black Large"},{"option":"Farbe","wert"
+kissenmatte-aus-baumwolle-40-60-cm-639700 · 2026-12-16T09:47:32.355Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Return Frame Beige"},{"option":"Farbe"
+3d-puzzle-eule-627200 · 2026-12-16T09:47:33.173Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (57 > 40) — später, wenn das Tageskontingent reicht
+stahlschnalle-fur-hunde-d47be3 · 2026-12-16T09:47:34.740Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (96 > 40) — später, wenn das Tageskontingent reicht
+hundehalsband-mit-leucht-flugel-projektion-617400 · 2026-12-16T09:47:35.401Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Butterfly"},{"option":"Farbe","wert":"
+tragbarer-usb-ladeventilator-faltbar-mini-629760 · 2026-12-16T09:47:39.505Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Cant shake head"},{"option":"Farbe","w
+keramik-futternapf-mit-halskrause-174272 · 2026-12-16T09:47:41.116Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Bear"},{"option":"Farbe","wert":"Wide 
+bettwasche-set-aus-mink-velours-herbst-winter-604100 · 2026-12-16T09:47:41.203Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (57 > 40) — später, wenn das Tageskontingent reicht
+regenbogen-turm-holz-musik-set-891904 · 2026-12-16T09:47:42.182Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Log small"},{"option":"Modell","wert"
+kissenbezug-aus-baumwolle-garngefarbt-603300 · 2026-12-16T09:47:42.720Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (54 > 40) — später, wenn das Tageskontingent reicht
+cute-kissenkissen-606400 · 2026-12-16T09:47:43.279Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"LDS 35X50cm"},{"option":"Farbe","wert"
+tischlaufer-baumwolle-leinen-modern-minimalist-631100 · 2026-12-16T09:47:43.876Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (70 > 40) — später, wenn das Tageskontingent reicht
+rennwagen-bausatz-mit-kleinen-bausteinen-788352 · 2026-12-16T09:47:45.402Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (51 > 40) — später, wenn das Tageskontingent reicht
+grosses-hundegurtzeug-17452a · 2026-12-16T09:47:46.964Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (56 > 40) — später, wenn das Tageskontingent reicht
+oxford-bergsteigerrucksack-30l-658176 · 2026-12-16T09:47:48.641Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"ArmyGreen"},{"option":"Farbe","wert":"
+filzmalerei-set-mit-stickrahmen-blumenmotiv-20-603400 · 2026-12-16T09:47:52.105Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Style248"},{"option":"Farbe","wert":"S
+make-up-burste-620800 · 2026-12-16T09:47:53.504Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"7 Diamonds"},{"option":"Farbe","wert":
+puder-augenpinsel-set-mit-aufbewahrung-820800 · 2026-12-16T09:47:53.683Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Girl Pink"},{"option":"Modell","wert"
+ruckspiegel-regenschutzfolie-2-stuck-206c83 · 2026-12-16T09:47:54.482Z · GESCHRIEBEN · 4 Varianten
+make-up-palette-mit-67-farben-610900 · 2026-12-16T09:47:55.122Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"U201 A"},{"option":"Farbe","wert":"U20
+kissenbezug-kurzhaar-plusch-823168 · 2026-12-16T09:47:55.345Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (73 > 40) — später, wenn das Tageskontingent reicht
+airbus-a380-modellflugzeug-aus-metall-079940 · 2026-12-16T09:48:00.897Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"B747 QATAR"},{"option":"Farbe","wert":
+hunde-leine-im-internet-celebrity-stil-619500 · 2026-12-16T09:48:03.278Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Bronze 1.5 M"},{"option":"Farbe","wert
+holzoptik-diffusor-3d6200 · 2026-12-16T09:48:05.303Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Deep wood grain"},{"option":"Farbe","w
+acryl-holz-schreibtisch-aufbewahrungsschrank-607616 · 2026-12-16T09:48:05.549Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Set Rack Drawer Not Included"},{"optio
+kuschelige-lammwoll-decke-mit-umschlagmotiv-329920 · 2026-12-16T09:48:05.973Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+gewindeschneid-set-handgewindebohrer-20-teilig-929024 · 2026-12-16T09:48:06.713Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"20pcs silver type tap set"},{"option":
+weltkarte-diamond-painting-set-927936 · 2026-12-16T09:48:07.573Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (96 > 40) — später, wenn das Tageskontingent reicht
+kissen-und-kissenbezug-set-542400 · 2026-12-16T09:48:09.210Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Grey C"},{"option":"Farbe","wert":"Ora
+smart-pet-spielball-usb-ladefunktion-e3c949 · 2026-12-16T09:48:09.615Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+leinen-kissenhulle-mit-oder-ohne-fullung-643264 · 2026-12-16T09:48:10.924Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (96 > 40) — später, wenn das Tageskontingent reicht
+magnetisches-wireless-ladegerat-fur-smartwatch-31a79c · 2026-12-16T09:48:12.944Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Type C"},{"option":"Modell","wert":"U
+hundegeschirr-mit-leine-verstellbar-840128 · 2026-12-16T09:48:13.043Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Blue1"},{"option":"Farbe","wert":"Pink
+katzenpullover-fur-britisch-kurzhaar-s-xxl-323584 · 2026-12-16T09:48:14.588Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (84 > 40) — später, wenn das Tageskontingent reicht
+schlusselanhanger-aus-kunstleder-10er-set-617800 · 2026-12-16T09:48:16.233Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (52 > 40) — später, wenn das Tageskontingent reicht
+thermostatischer-milchmixer-in-glas-225216 · 2026-12-16T09:48:17.244Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Ordinary"},{"option":"Modell","wert":
+mini-baustein-blume-zum-selberbauen-620500 · 2026-12-16T09:48:19.730Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"WL6021 Pepsi"},{"option":"Farbe","wert
+samtkissen-mit-geometrischem-loop-muster-356672 · 2026-12-16T09:48:20.682Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"MZ JHCX"},{"option":"Farbe","wert":"MZ
+ausziehbare-kuchenarmatur-aus-geburstetem-kupf-440896 · 2026-12-16T09:48:23.899Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Pull type with chassis"},{"option":"M
+goldenes-pluschkissen-mit-quasten-067776 · 2026-12-16T09:48:24.966Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"A Khaki"},{"option":"Farbe","wert":"A 
+butter-balm-feuchtigkeitscreme-617600 · 2026-12-16T09:48:25.838Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Tobacco Vanille"},{"option":"Ausf
+beruhigendes-halsband-fur-katzen-252480 · 2026-12-16T09:48:28.266Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+4-in-1-messerscharfer-schwarz-ca325b · 2026-12-16T09:48:29.201Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Yellow green"},{"option":"Ausführ
+stickset-fur-kinder-und-anfanger-20-cm-610500 · 2026-12-16T09:48:31.340Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Balloon Elephant"},{"option":"Farbe","
+sternenhimmel-projektor-29-cm-ef9320 · 2026-12-16T09:48:33.002Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"New Talent does not rotate"}]
+chenille-kissen-mit-quasten-d92dff · 2026-12-16T09:48:38.267Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Yellow 1"},{"option":"Farbe","wert":"B
+3d-holzpuzzle-mit-spieluhr-165-teile-b7dc86 · 2026-12-16T09:48:39.586Z · GESCHRIEBEN · 6 Varianten
+parfum-ol-middle-east-dubai-615900 · 2026-12-16T09:48:39.962Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Reverse Paris"},{"option":"Farbe","wer
+led-neon-wandlicht-mit-usb-anschluss-cec70f · 2026-12-16T09:48:42.138Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"M"},{"option":"Modell","wert":"H"},{"
+make-up-pinselset-mit-tasche-17-teilig-619700 · 2026-12-16T09:48:42.449Z · GESCHRIEBEN · 2 Varianten
+kinder-maltafel-zum-abwischen-mit-12-stiften-972032 · 2026-12-16T09:48:44.099Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (41 > 40) — später, wenn das Tageskontingent reicht
+kuchenmaschine-zum-mixen-und-entsaften-150-w-43069e · 2026-12-16T09:48:44.373Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: Einkaufspreis +42 % (21.17 gegen 14.93 USD)
+press-on-nagel-lila-glitzer-handgefertigt-472576 · 2026-12-16T09:48:44.435Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Long T"},{"option":"Farbe","wert":"Sho
+netzwerk-uberwachungskamera-mit-nachtsicht-108-8f239f · 2026-12-16T09:48:44.585Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Cloud Ant EU"},{"option":"Modell","we
+blumenkissen-aus-plusch-30-cm-240896 · 2026-12-16T09:48:46.198Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (44 > 40) — später, wenn das Tageskontingent reicht
+klebe-bh-einlagen-mit-push-up-effekt-623900 · 2026-12-16T09:48:47.723Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (60 > 40) — später, wenn das Tageskontingent reicht
+wasserfester-elastischer-schonbezug-fur-relaxs-905664 · 2026-12-16T09:48:47.790Z · GESCHRIEBEN · 7 Varianten
+dekobild-katze-aluminiumrahmen-30-50-cm-613100 · 2026-12-16T09:48:49.547Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (48 > 40) — später, wenn das Tageskontingent reicht
+fingernagel-schutz-im-ethno-stil-138880 · 2026-12-16T09:48:51.151Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"12cm Ten"},{"option":"Modell","wert":
+federmappchen-mit-tiermotiv-1-fach-600200 · 2026-12-16T09:48:53.275Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Spaceman"},{"option":"Farbe","wert":"S
+gesichtspflegegerat-mit-mikrostrom-6fafd3 · 2026-12-16T09:48:54.036Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Pink B"},{"option":"Farbe","wert":"Whi
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben · 2026-12-16T09:48:55.341Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Deep wood grain"},{"option":"Farbe","w
+kalligraphie-ubungsheft-fur-kinder-4-hefte-799360 · 2026-12-16T09:48:55.685Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"4Books A"},{"option":"Farbe","wert":"C
+holzbuchstaben-pendellampe-mit-led-791616 · 2026-12-16T09:48:57.366Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (52 > 40) — später, wenn das Tageskontingent reicht
+brosche-weizenahre-gold-oder-silber-621800 · 2026-12-16T09:48:57.389Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"H02341 Gold"},{"option":"Farbe","wert"
+hund-sweater-aus-baumwolle-fur-kleine-hunde-9001cf · 2026-12-16T09:48:59.519Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+schraubendreher-mit-kreuzschlitz-45-stahl-8145d7 · 2026-12-16T09:49:03.306Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"+word"},{"option":"Modell","wert":"_w
+bauklotze-blumen-set-mit-schmutzschutz-513408 · 2026-12-16T09:49:08.653Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Style 18497"},{"option":"Farbe","wert"
+mini-waffeleisen-fur-bubble-waffles-094912 · 2026-12-16T09:49:10.746Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Love money"}]
+camellia-serie-abnehmbare-nagelsticker-390848 · 2026-12-16T09:49:11.186Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (72 > 40) — später, wenn das Tageskontingent reicht
+nylon-gummi-uhrenarmband-mit-butterfly-scharni-621400 · 2026-12-16T09:49:12.334Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (72 > 40) — später, wenn das Tageskontingent reicht
+outdoor-rucksack-mit-camouflage-muster-72-cm-144576 · 2026-12-16T09:49:12.915Z · GESCHRIEBEN · 12 Varianten
+flanell-decke-mit-barenmotiv-632700 · 2026-12-16T09:49:13.858Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (44 > 40) — später, wenn das Tageskontingent reicht
+rennauto-bausatz-mit-kleinen-bausteinen-938688 · 2026-12-16T09:49:20.594Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"M1001"},{"option":"Modell","wert":"M1
+hunderegenmantel-mit-beinabdeckung-wasserdicht-610900 · 2026-12-16T09:49:22.284Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (56 > 40) — später, wenn das Tageskontingent reicht
+kristall-feuerzeughalter-mit-diamantmuster-608201 · 2026-12-16T09:49:22.642Z · GESCHRIEBEN · 10 Varianten
+baby-und-kinderkissen-mit-trennwand-610800 · 2026-12-16T09:49:22.683Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Planet Astronaut Pillowcase"},{"optio
+nagelart-blumen-motiv-609600 · 2026-12-16T09:49:24.366Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (56 > 40) — später, wenn das Tageskontingent reicht
+tarnmuster-rucksack-20-35-l-oxford-gewebe-940864 · 2026-12-16T09:49:26.480Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Camouflage"},{"option":"Farbe","wert":
+schlusselanhanger-mit-perlen-und-anhanger-925440 · 2026-12-16T09:49:31.193Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"K68230 Leopard Print"},{"option":"Farb
+filmscanner-fur-35-mm-filme-mit-2-4-zoll-displ-1d9803 · 2026-12-16T09:49:32.610Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"AU 32G"},{"option":"Modell","wert":"E
+elektrische-gesichtsreinigungsburste-silikon-fec1ba · 2026-12-16T09:49:36.151Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Upgrade light blue"},{"option":"Farbe"
+universal-armlehnenpolster-fur-mittelkonsole-630900 · 2026-12-16T09:49:39.131Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Cayenne"},{"option":"Modell","wert":"G
+led-sternenhimmel-projektor-mit-musiksteuerung-1a5f2a · 2026-12-16T09:49:39.455Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black APP"},{"option":"Farbe","wert":"
+4-in-1-flussig-foundation-30-g-621900 · 2026-12-16T09:49:42.688Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"New 30g"},{"option":"Ausführung",
+baren-schlusselanhanger-mit-strass-13-cm-403840 · 2026-12-16T09:49:43.992Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+geometrische-anstecknadel-fur-anzug-913216 · 2026-12-16T09:49:45.824Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Round purple"},{"option":"Farbe","wert
+sommer-polsterweste-fur-hunde-016640 · 2026-12-16T09:49:46.955Z · GESCHRIEBEN · 6 Varianten
+analoger-wecker-mit-timer-mechanisch-618500 · 2026-12-16T09:49:50.642Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Green Cute Dragon"},{"option":"Farbe",
+digitale-kuchenwaage-10-kg-b024a1 · 2026-12-16T09:49:51.083Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"10kg1g"},{"option":"Modell","wert":"5
+kissenbezug-50-50-cm-grau-849280 · 2026-12-16T09:49:52.259Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (50 > 40) — später, wenn das Tageskontingent reicht
+hals-und-dekollete-pflegeol-mit-pflanzenextrak-223488 · 2026-12-16T09:49:54.312Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Lemon Grass"},{"option":"Ausführu
+elektrische-heiztasse-mit-316er-edelstahl-line-626200 · 2026-12-16T09:49:58.535Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"MD BW01B Gray"},{"option":"Farbe","wer
+selbstschutz-set-mit-spray-alarm-981120 · 2026-12-16T09:49:58.608Z · GESCHRIEBEN · 2 Varianten
+magnetisches-silikon-armband-fur-smartwatches-604700 · 2026-12-16T09:50:00.173Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (84 > 40) — später, wenn das Tageskontingent reicht
+diy-set-fur-seidenblumen-brosche-orchidee-642600 · 2026-12-16T09:50:00.698Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"A1Beige"},{"option":"Farbe","wert":"A2
+geschenkverpackung-aus-hartpapier-606400 · 2026-12-16T09:50:00.760Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"1 Brushed Silver"},{"option":"Farbe","
+3d-kugel-puzzle-weihnachtsanhanger-60-teile-604800 · 2026-12-16T09:50:04.075Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Football 3D Puzzle"},{"option":"Model
+drahtloses-kragenclip-mikrofon-h65-628000 · 2026-12-16T09:50:06.932Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Android Apple Universal"},{"optio
+futterautomat-fur-katzen-hunde-6-l-473664 · 2026-12-16T09:50:10.446Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"White set1"},{"option":"Farbe","wert":
+samt-schmuckaufbewahrungsbox-634400 · 2026-12-16T09:50:10.626Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"J402 G80"},{"option":"Modell","wert":
+pflanzenbindemaschine-fur-garten-eb1d09 · 2026-12-16T09:50:12.224Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Set"},{"option":"Modell","wert":"Blue
+dji-mavic-filterset-54f2b9 · 2026-12-16T09:50:12.235Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Slim ND4"},{"option":"Farbe","wert":"S
+geraffter-kissenbezug-aus-baumwolle-573888 · 2026-12-16T09:50:13.016Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Denim Blue"},{"option":"Farbe","wert":
+plusch-hundespielzeug-mit-knisterpapier-634600 · 2026-12-16T09:50:18.256Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Lala The Big Lobster"},{"option":"Mod
+audi-wireless-charger-fur-a3-a4l-a5-a6-a7-450048 · 2026-12-16T09:50:18.676Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"1418Audi A7A6L"},{"option":"Modell","
+hintergrundtuch-fur-diy-projekte-4e3fc9 · 2026-12-16T09:50:21.252Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"LS KK19"},{"option":"Farbe","wert":"LS
+kupfer-wasserhahn-ausziehbar-fur-kuche-und-bad-567104 · 2026-12-16T09:50:21.566Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Antique 1"},{"option":"Ausführung
+power-bank-mit-schnellladung-integriertem-kabe-601500 · 2026-12-16T09:50:23.260Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"10000 MA"},{"option":"Ausführung"
+reiseplakat-florenz-615000 · 2026-12-16T09:50:24.948Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (84 > 40) — später, wenn das Tageskontingent reicht
+hochdruck-schaumkanone-750ml-283136 · 2026-12-16T09:50:26.000Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"14quick plug"},{"option":"Farbe","wert
+latex-kauspielzeug-dackel-form-mit-quietscher-628900 · 2026-12-16T09:50:26.230Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Hotdog Sausage"},{"option":"Farbe","we
+automatische-hunde-und-katzenleine-625800 · 2026-12-16T09:50:27.911Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (48 > 40) — später, wenn das Tageskontingent reicht
+kissenhulle-mit-stickerei-45-x-45-cm-407552 · 2026-12-16T09:50:33.845Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Orange Heart Orange"},{"option":"Farbe
+soft-und-hartdraht-parallelverbinder-625400 · 2026-12-16T09:50:34.411Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"LT412 Blue"},{"option":"Ausführun
+smartes-roll-und-zahnspielzeug-fur-haustiere-621400 · 2026-12-16T09:50:36.131Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"T04 Spinning Top Ball Blue"},{"option"
+perforierter-gripp-steuerungshulle-636700 · 2026-12-16T09:50:37.935Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Type O Black"},{"option":"Farbe","wert
+stahl-stempelplatte-fur-nageldesign-320f91 · 2026-12-16T09:50:37.981Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"BPL 026"},{"option":"Modell","wert":"
+ombre-handmade-wearable-nails-629200 · 2026-12-16T09:50:48.978Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"23mm set"},{"option":"Ausführung"
+edler-isolierter-becher-aus-edelstahl-621800 · 2026-12-16T09:50:49.145Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Huang Nings Musings"},{"option":"Mode
+480s-klebstoff-fur-autoreifen-und-mehr-7b67a6 · 2026-12-16T09:50:50.288Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Black 20g"},{"option":"Modell","wert"
+silikon-schutzhulle-fur-airtag-haustierhalsban-163584 · 2026-12-16T09:50:50.804Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (45 > 40) — später, wenn das Tageskontingent reicht
+granitbohrer-mit-sechskantschaft-604800 · 2026-12-16T09:50:53.936Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Grinding Head 10mm"},{"option":"A
+ganzkorper-sonnencreme-spf50-mit-lichtschutz-624700 · 2026-12-16T09:50:55.583Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"L Standard 20g"},{"option":"Ausfü
+elastischer-jacquard-clubsofa-bezug-949440 · 2026-12-16T09:50:55.799Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"01 Beige"},{"option":"Farbe","wert":"0
+signalgenerator-fur-reine-sinuswellen-304512 · 2026-12-16T09:50:58.929Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Standard Sinusoidal FM"},{"option
+kissenbezug-tropical-rainforest-f4e1b5 · 2026-12-16T09:51:02.728Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Q5405 green"},{"option":"Farbe","wert"
+3-teiliges-lenkrad-set-aus-wolle-998835 · 2026-12-16T09:51:04.992Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+nylon-armband-617800 · 2026-12-16T09:51:05.997Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Charge2"},{"option":"Ausführung",
+reflektierendes-hundehalsband-mit-traktionsrie-622100 · 2026-12-16T09:51:07.851Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Yellow QS076"},{"option":"Farbe","wert
+gemusterter-kissenbezug-aus-flanell-004416 · 2026-12-16T09:51:12.136Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"A"},{"option":"Modell","wert":"B"},{"
+holiday-limited-lippen-glanz-set-610000 · 2026-12-16T09:51:12.840Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Taotu orange"},{"option":"Farbe","wert
+mini-tragbare-nachfullflasche-fur-parfum-672800 · 2026-12-16T09:51:17.311Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Blue 5ml"},{"option":"Farbe","wert":"B
+dickes-ubergrosses-badetuch-aus-baumwolle-620400 · 2026-12-16T09:51:18.807Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"0583 Blue"},{"option":"Farbe","wert":"
+kuhler-sommer-seidenkissenbezug-626700 · 2026-12-16T09:51:19.800Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Sea Salt Blue"},{"option":"Farbe","wer
+kissenhulle-retro-chinesische-tuschemalerei-399360 · 2026-12-16T09:51:21.475Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (41 > 40) — später, wenn das Tageskontingent reicht
+wasser-und-windfester-klettmantel-fur-hunde-614900 · 2026-12-16T09:51:21.767Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"DZ307 Blue"},{"option":"Farbe","wert":
+4g-ptz-uberwachungskamera-mit-solarpanel-614600 · 2026-12-16T09:51:22.072Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"4G EU"},{"option":"Ausführung","w
+halsband-fur-grosse-hunde-0d1948 · 2026-12-16T09:51:23.061Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (81 > 40) — später, wenn das Tageskontingent reicht
+automatischer-futtermacher-fur-haustiere-612500 · 2026-12-16T09:51:29.197Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"White Stainless Steel Bowl"},{"option"
+lidschatten-palette-blue-petals-483264 · 2026-12-16T09:51:29.652Z · GESCHRIEBEN · 4 Varianten
+moc-103233-gt40-mk1-rennwagen-bausatz-586048 · 2026-12-16T09:51:31.588Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"GT40 Mk1"},{"option":"Ausführung"
+silicone-armband-610200 · 2026-12-16T09:51:33.194Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (45 > 40) — später, wenn das Tageskontingent reicht
+samt-hundehalsband-mit-leine-und-schleife-614700 · 2026-12-16T09:51:34.821Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (72 > 40) — später, wenn das Tageskontingent reicht
+schutzhulle-fur-airpods-1-2-und-airpods-3-43eabf · 2026-12-16T09:51:35.886Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Airpods 1 2"},{"option":"Modell","wer
+japanische-laterne-wasserfest-sonnenbestandig-628600 · 2026-12-16T09:51:41.409Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Bird Beige"},{"option":"Modell","wert
+keramik-blumentopf-fur-pflanzen-606500 · 2026-12-16T09:51:41.571Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Blue Hanging White"},{"option":"Farbe"
+diy-stickset-vibrato-decompress-411904 · 2026-12-16T09:51:42.489Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Flowers"},{"option":"Farbe","wert":"Cu
+plusch-kissenbezug-fur-sofa-f7950b · 2026-12-16T09:51:44.209Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (87 > 40) — später, wenn das Tageskontingent reicht
+luftbefeuchter-furs-auto-mit-aromatherapie-878400 · 2026-12-16T09:51:45.799Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Metal Black"},{"option":"Farbe","wert"
+nordische-streifenkissen-039552 · 2026-12-16T09:51:47.359Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Mia Triangle"},{"option":"Farbe","wert
+nagelklebestift-set-635800 · 2026-12-16T09:51:54.103Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"1 Set"},{"option":"Ausführung","w
+usb-spielball-fur-katzen-5bc930 · 2026-12-16T09:51:56.120Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Ball blue"},{"option":"Farbe","wert":"
+grobes-strickkissen-aus-wolle-25c50a · 2026-12-16T09:51:56.640Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Leather Pink"},{"option":"Farbe","wert
+silikon-armband-fur-apple-watch-damen-879744 · 2026-12-16T09:51:58.280Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (48 > 40) — später, wenn das Tageskontingent reicht
+weihnachtskugel-aus-plastik-24-6-cm-626300 · 2026-12-16T09:52:00.182Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"New MJXK Wine Red Dark Green"},{"optio
+schutzhulle-fur-ipad-9-7-752c92 · 2026-12-16T09:52:02.823Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"New iPad 2018"},{"option":"Modell","w
+xbox-elite-2-tasten-set-069056 · 2026-12-16T09:52:05.336Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"16PCs Silver"},{"option":"Farbe","wert
+besticktes-kissen-aus-baumwolle-und-leinen-592512 · 2026-12-16T09:52:05.936Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"LS00088 1"},{"option":"Farbe","wert":"
+bestickte-make-up-tasche-mit-buchstaben-621900 · 2026-12-16T09:52:07.025Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (78 > 40) — später, wenn das Tageskontingent reicht
+alaunstein-rasurpflege-blutstillend-porenverfe-606500 · 2026-12-16T09:52:08.732Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Aloe Vera"},{"option":"Modell","wert"
+air-mouse-bluetooth-trackpad-948992 · 2026-12-16T09:52:12.639Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Shan Jian"},{"option":"Modell","wert"
+flussige-foundation-porzellan-bis-mocha-4dd6fb · 2026-12-16T09:52:13.396Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"110 Truffle"},{"option":"Modell","wer
+crimpzange-set-fur-kabelschuhe-mit-kabelschnei-360064 · 2026-12-16T09:52:13.678Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Crimping pliers"},{"option":"Farbe","w
+smart-home-gateway-wandschalter-404096 · 2026-12-16T09:52:15.071Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: übrige Variante nennt den Euro-Stecker nicht ausdrücklich («White-USB»)
+lip-mud-macaron-reverse-lip-mud-air-milk-mist-139840 · 2026-12-16T09:52:15.372Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"NEW101 Good Apricot"},{"option":"Farbe
+edelstahl-spatel-und-schopfloffel-set-812608 · 2026-12-16T09:52:15.547Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Symphony"},{"option":"Farbe","wert":"S
+android-4k-smart-full-hd-3d-projektor-497280 · 2026-12-16T09:52:17.470Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: übrige Variante nennt den Euro-Stecker nicht ausdrücklich («White-EU-1080p»)
+1080p-cloud-ip-kamera-fe08dc · 2026-12-16T09:52:19.726Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"1080P 64G"},{"option":"Modell","wert"
+atmungsaktiver-vierjahres-sitzkissen-aus-nappa-618300 · 2026-12-16T09:52:22.892Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Chestnut Brown"},{"option":"Farbe","we
+led-lichterkette-icicle-3-5-m-96-lampen-559040 · 2026-12-16T09:52:24.277Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Warm light"},{"option":"Farbe","wert":
+smarter-bluetooth-bewasserungs-timer-017856 · 2026-12-16T09:52:26.755Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Bluetooth EU"},{"option":"Modell","we
+kabelloses-auto-ladegerat-fur-mobiltelefone-840000 · 2026-12-16T09:52:28.201Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Tiguan L"},{"option":"Modell","wert":
+hd-wlan-tragbarer-handy-projektor-073216 · 2026-12-16T09:52:28.462Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Basic Edition"},{"option":"Farbe","wer
+38-mm-muster-transfer-band-polyester-10-100-st-271232 · 2026-12-16T09:52:29.375Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"G 18831 1075"},{"option":"Farbe","wert
+temperglast-schutzfolie-562240 · 2026-12-16T09:52:29.825Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (70 > 40) — später, wenn das Tageskontingent reicht
+boho-jacquard-kissenbezug-45-45-cm-632500 · 2026-12-16T09:52:32.471Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Brick Red Flowers"},{"option":"Farbe",
+drahtloser-beamer-232256 · 2026-12-16T09:52:38.695Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"2G Plus 16g"},{"option":"Ausführu
+gepolstertes-baumwoll-leinen-kissen-81994f · 2026-12-16T09:52:40.131Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"PE20064E 1"},{"option":"Modell","wert
+tiger-sofakissen-914240 · 2026-12-16T09:52:40.701Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Tiger 45x45cm"},{"option":"Farbe","wer
+brow-pencil-spinning-round-3-in-1-augenbrauens-fbc5e3 · 2026-12-16T09:52:45.065Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"BlackBrown"},{"option":"Modell","wert
+militarfahrzeug-bausteine-fur-kinder-623100 · 2026-12-16T09:52:47.018Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"66098"},{"option":"Farbe","wert":"6609
+verstellbarer-hundenapf-mit-hebefunktion-609100 · 2026-12-16T09:52:47.973Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Stainless Steel"},{"option":"Modell",
+katzchen-sicherheitsnest-480640 · 2026-12-16T09:52:54.903Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Upgrade grey suit"},{"option":"Farbe",
+klassisches-windspiel-aus-holz-und-metall-603700 · 2026-12-16T09:52:56.022Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"6M1301 Wood Color With Hook"},{"o
+zehnfarben-lidschattenpalette-matt-und-glitzer-669696 · 2026-12-16T09:52:56.467Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"BD 111 Iron Sheet Reservation"},{"opti
+hundehalsband-cuban-chain-edelstahl-616000 · 2026-12-16T09:52:58.378Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"14mm gold"},{"option":"Farbe","wert":"
+antihaft-bratpfanne-mit-holzgriff-624800 · 2026-12-16T09:53:03.135Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"30cm Earless"},{"option":"Farbe","wert
+pizzateller-aus-schwarznuss-7f9db1 · 2026-12-16T09:53:05.710Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"B 36x17x2cm"},{"option":"Modell","wer
+9mm-super-slim-lockenstab-fur-ringellockchen-593152 · 2026-12-16T09:53:09.173Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Round EU"},{"option":"Ausführung"
+ruckenstutzkissen-aus-memory-schaum-627000 · 2026-12-16T09:53:12.310Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"All Cotton Black Gray"},{"option":"Far
+9l-taktischer-mini-rucksack-618800 · 2026-12-16T09:53:13.547Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black Camouflage"},{"option":"Farbe","
+3d-holzpuzzle-blumen-modellbausatz-638500 · 2026-12-16T09:53:14.015Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Dreamy Rose JM001"},{"option":"Au
+astronaut-phone-case-298816 · 2026-12-16T09:53:15.637Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (96 > 40) — später, wenn das Tageskontingent reicht
+21-gitter-nagelschmuck-box-mit-glassteinen-018880 · 2026-12-16T09:53:20.241Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Round Drill"},{"option":"Ausführu
+studenten-nachtlicht-aus-metall-602600 · 2026-12-16T09:53:20.679Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"1200 MA"},{"option":"Ausführung",
+handbemalte-schmetterlings-nagel-611800 · 2026-12-16T09:53:20.739Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"G138 XS"},{"option":"Farbe","wert":"G1
+kubanische-edelstahl-hundeleine-602600 · 2026-12-16T09:53:21.009Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"10mm Steel Color"},{"option":"Farbe","
+falsche-wimpern-mit-schwalbenschwanz-enden-609600 · 2026-12-16T09:53:22.329Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (96 > 40) — später, wenn das Tageskontingent reicht
+automatischer-haarlockenwickler-621700 · 2026-12-16T09:53:23.462Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"338 Pink"},{"option":"Modell","wert":
+aufklebbare-handbemalte-kristallnagel-614600 · 2026-12-16T09:53:23.885Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (48 > 40) — später, wenn das Tageskontingent reicht
+oxford-rucksack-wasserdicht-45l-842240 · 2026-12-16T09:53:25.437Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black PC"},{"option":"Farbe","wert":"K
+keramik-armband-081088 · 2026-12-16T09:53:25.437Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (56 > 40) — später, wenn das Tageskontingent reicht
+schulrucksack-mit-sicherheitsfunktion-826304 · 2026-12-16T09:53:29.132Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black X"},{"option":"Farbe","wert":"Si
+bogenwinkel-hole-positioner-aus-legierung-e9778b · 2026-12-16T09:53:30.480Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Ht2017097 single"},{"option":"Modell"
+retroflag-superpi-case-box-mit-kabel-controlle-729202 · 2026-12-16T09:53:32.433Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: übrige Variante nennt den Euro-Stecker nicht ausdrücklich («J European version»)
+nylon-uhrenarmband-in-kontrastfarben-fur-apple-watch-519616 · 2026-12-16T09:53:34.095Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black And Red"},{"option":"Farbe","wer
+portable-haarkrausler-612000 · 2026-12-16T09:53:34.224Z · GESCHRIEBEN · 4 Varianten
+sternenklare-zirkon-armband-fur-redmi-watch-633200 · 2026-12-16T09:53:34.463Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Starry Blue"},{"option":"Farbe","wert"
+vierer-deckenbezug-set-160x210-cm-613000 · 2026-12-16T09:53:37.495Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Adorable grayish"},{"option":"Modell"
+baufahrzeug-bausteine-4-modelle-611600 · 2026-12-16T09:53:40.840Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"8305 Bulldozer"},{"option":"Farbe","we
+miniatur-diamant-partikel-hauschen-puzzle-616256 · 2026-12-16T09:53:41.201Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Sweetheart handmade"},{"option":"Mode
+geflochtenes-solo-loop-armband-fur-apple-watch-101312 · 2026-12-16T09:53:42.831Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (96 > 40) — später, wenn das Tageskontingent reicht
+weihnachtspullover-mit-knochenstreifen-fur-hun-325760 · 2026-12-16T09:53:44.440Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (74 > 40) — später, wenn das Tageskontingent reicht
+farbwechselnder-lippenbalsam-mit-feuchtigkeit-617900 · 2026-12-16T09:53:45.017Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"C01 Moonlight"},{"option":"Modell","w
+feuchtigkeitsspendende-korperbutter-613300 · 2026-12-16T09:53:46.185Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Tobacco Vanille"},{"option":"Ausf
+hundeleine-fur-mittelgrosse-bis-grosse-hunde-630208 · 2026-12-16T09:53:47.340Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Summer Screen of Flames"},{"option":"F
+reflektierendes-nylon-hundehalsband-620800 · 2026-12-16T09:53:48.405Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (44 > 40) — später, wenn das Tageskontingent reicht
+outdoor-fishing-rucksack-aus-oxford-614900 · 2026-12-16T09:53:54.308Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"0.85 M Black"},{"option":"Farbe","wert
+katzen-und-hundereisenschussel-mit-schragen-of-310528 · 2026-12-16T09:53:57.339Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"White 1"},{"option":"Farbe","wert":"Bl
+8-teiliges-dino-geschirrset-fur-kinder-789248 · 2026-12-16T09:53:57.667Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (90 > 40) — später, wenn das Tageskontingent reicht
+thermobehalter-fur-speisen-615600 · 2026-12-16T09:53:58.552Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"450ML White"},{"option":"Farbe","wert"
+bluetooth-kopfhorer-etui-aus-nussholz-623400 · 2026-12-16T09:53:58.701Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Walnut"},{"option":"Farbe","wert":"Ros
+ice-cream-macaroni-tastenkappe-260480 · 2026-12-16T09:53:58.705Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Ice cream cup"},{"option":"Farbe","wer
+belodi-partikel-kinder-bauklotze-445696 · 2026-12-16T09:53:59.096Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Beilidi 16248 Barbarian"},{"option":"F
+kabelloses-ansteckmikrofon-mit-bluetooth-rausc-880320 · 2026-12-16T09:54:05.451Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Style1"},{"option":"Farbe","wert":"Sty
+3d-drucker-motherboard-skr-v1-4-d72290 · 2026-12-16T09:54:07.877Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"SKR V1.4"},{"option":"Farbe","wert":"S
+kuchen-roller-169408 · 2026-12-16T09:54:08.455Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"White Roller Storm Chopper"},{"option"
+keramik-vorratsdose-fur-gewurze-736000 · 2026-12-16T09:54:09.435Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Chiba 670ml"},{"option":"Farbe","wert"
+aquarium-reinigungspumpe-619600 · 2026-12-16T09:54:10.499Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"High Configuration 36W"},{"option
+porsche-911gt3-rs-rennwagen-bausteine-154304 · 2026-12-16T09:54:11.732Z · GESCHRIEBEN · 2 Varianten
+canvas-rucksack-fur-reisen-und-laptop-796096 · 2026-12-16T09:54:13.996Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+city-street-view-bausteine-cafe-restaurant-ode-817472 · 2026-12-16T09:54:17.881Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"MK20113 Cafe"},{"option":"Farbe","wert
+rennwagen-baukasten-600200 · 2026-12-16T09:54:18.540Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"PB8824 Santana"},{"option":"Farbe","we
+automatischer-futterspender-5l-622900 · 2026-12-16T09:54:18.714Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"5L Button"},{"option":"Farbe","wert":"
+hangender-weihnachtsbaum-style-dekorationsstab-615100 · 2026-12-16T09:54:18.770Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"L2 5"},{"option":"Farbe","wert":"L2 6"
+erhohter-verstellbarer-futternapf-fur-hunde-603200 · 2026-12-16T09:54:19.297Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Double Stainless Steel"},{"option
+oxford-polyester-rucksack-outdoor-camping-334720 · 2026-12-16T09:54:27.988Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"ACU"},{"option":"Farbe","wert":"CP"},{
+faltbare-reisetasche-aus-canvas-193152 · 2026-12-16T09:54:28.504Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Khaki Set"}]
+schlupfhulle-aus-mulberry-seide-602100 · 2026-12-16T09:54:30.022Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Midnight Blue"},{"option":"Farbe","wer
+sicherheitshelm-mit-integrierter-brille-5610b3 · 2026-12-16T09:54:32.311Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+26-stuck-cake-box-set-farbige-dekoration-26-st-638700 · 2026-12-16T09:54:33.673Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"B2 1 Pink"},{"option":"Farbe","wert":"
+linearfuhrungsschiene-mgn-serie-452a97 · 2026-12-16T09:54:34.386Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"MGN12C 200mm"},{"option":"Modell","we
+geregelte-stromversorgung-30v5a-632100 · 2026-12-16T09:54:34.804Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"30V5A CN"},{"option":"Modell","wert":
+katzen-und-hundeschussel-aus-keramik-f9a377 · 2026-12-16T09:54:35.748Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Green B"},{"option":"Farbe","wert":"Gr
+externes-festplatten-lesegerat-608900 · 2026-12-16T09:54:36.540Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: übrige Variante nennt den Euro-Stecker nicht ausdrücklich («K108U»)
+intelligenter-ring-mit-edelstein-606100 · 2026-12-16T09:54:39.272Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Silver 8"},{"option":"Farbe","wert":"S
+multifunktionaler-freihand-reinigungshelfer-607500 · 2026-12-16T09:54:44.496Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"75cm Basic Model"},{"option":"Farbe","
+5-in-1-tragbares-solarlaufwerk-mit-radio-63ab0e · 2026-12-16T09:54:47.671Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Orange NOAA"},{"option":"Farbe","wert"
+marmor-seifenspender-nordischer-stil-637900 · 2026-12-16T09:54:47.916Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Circular"},{"option":"Modell","wert":
+warm-sensation-gesichtsreinigungsburste-623500 · 2026-12-16T09:54:48.979Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"5135 Green"},{"option":"Farbe","wert":
+automatisches-4-in-1-schnellladekabel-fur-unte-369664 · 2026-12-16T09:54:50.904Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"120W Apple Huawei TYPEC"},{"option":"
+rutschfester-futternapf-fur-haustiere-ec8b79 · 2026-12-16T09:54:50.930Z · GESCHRIEBEN · 24 Varianten
+android-reifendruck-kontrollsystem-796288 · 2026-12-16T09:54:55.194Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Ultimate Edition"},{"option":"Farbe","
+weihnachtsbaum-kit-zum-aufhangen-dcf595 · 2026-12-16T09:54:57.991Z · GESCHRIEBEN · 2 Varianten
+bunte-hunde-und-katzenlampen-aus-kunstharz-639900 · 2026-12-16T09:54:58.665Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Pug Dog"},{"option":"Farbe","wert":"Da
+multifunktionaler-outdoor-camouflage-rucksack-611600 · 2026-12-16T09:55:05.182Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"ACU Digital"},{"option":"Farbe","wert"
+usb-rucksack-mit-integrierter-usb-anschlusse-627fc2 · 2026-12-16T09:55:08.064Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"One Piece"},{"option":"Modell","wert"
+keramik-napf-fur-hund-katze-gross-300-ml-253120 · 2026-12-16T09:55:08.455Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Garfi"},{"option":"Farbe","wert":"Oran
+goldene-halsband-halsicherung-3b47ad · 2026-12-16T09:55:09.417Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"32mm gold"},{"option":"Farbe","wert":"
+magnetischer-telefonhalter-610000 · 2026-12-16T09:55:13.363Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Bean Purple"},{"option":"Farbe","wert"
+velours-decken-fur-baby-602700 · 2026-12-16T09:55:18.268Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Paris Tour"},{"option":"Farbe","wert":
+acryl-handtuchhalter-229952 · 2026-12-16T09:55:19.629Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Style1"},{"option":"Farbe","wert":"Sty
+universal-connection-protokoll-kommunikations-266368 · 2026-12-16T09:55:21.123Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"GT100"},{"option":"Ausführung","w
+lenkradhulle-aus-kunstleder-613800 · 2026-12-16T09:55:21.625Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"A2302 Tiffany Blue"},{"option":"Farbe"
+yg220-projektor-1080p-4fbc50 · 2026-12-16T09:55:22.707Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+traditioneller-unbeschichteter-eisenwok-611900 · 2026-12-16T09:55:23.049Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"30cm Vertical Cover Style"},{"option":
+hd-wasserdichter-endoskop-mit-bildschirm-b72685 · 2026-12-16T09:55:24.271Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"10M\tDual lens"},{"option":"Modell","
+magnetisches-kuhlschrankregal-mit-stufen-626900 · 2026-12-16T09:55:33.345Z · GESCHRIEBEN · 2 Varianten
+baby-entspannungs-kissen-612900 · 2026-12-16T09:55:33.568Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Star Travel"},{"option":"Farbe","wert"
+nachtsicht-hd-netzwerk-heimkamera-40c9ae · 2026-12-16T09:55:34.986Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Card 32G"},{"option":"Ausführung"
+vielseitiges-hufeisen-stuhlkissen-949120 · 2026-12-16T09:55:36.508Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+bauklotze-set-400-800-teile-aus-abs-kunststoff-d62de9 · 2026-12-16T09:55:41.764Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Police car"},{"option":"Farbe","wert":
+lenkradbezug-aus-nappaleder-616100 · 2026-12-16T09:55:42.484Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"A FORTESLA"},{"option":"Farbe","wert":
+mode-puzzle-bausteine-fur-kinder-244928 · 2026-12-16T09:55:43.770Z · GESCHRIEBEN · 8 Varianten
+grosser-reisebeutel-523904 · 2026-12-16T09:55:44.429Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Military color"},{"option":"Farbe","we
+gaming-maus-mit-metallgehause-1600-dpi-918080 · 2026-12-16T09:55:48.718Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Cracked plate"},{"option":"Farbe","wer
+elastisches-nylon-armband-mit-schnalle-610500 · 2026-12-16T09:55:54.051Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"BlackBlack Connector"},{"option":"Farb
+leselampe-mit-augen-schutz-und-farb-wechsel-5d8171 · 2026-12-16T09:55:57.697Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black monochrome warm light"},{"option
+keramik-essteller-im-nordischen-stil-612800 · 2026-12-16T09:55:58.931Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"E673 1 P 08182 75"},{"option":"Farbe",
+wanderausflugsrucksack-aus-wasserdichtem-nylon-b8f88b · 2026-12-16T09:56:00.756Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Mei Hong"},{"option":"Farbe","wert":"N
+40-liter-taktik-rucksack-in-tarnmuster-d021b8 · 2026-12-16T09:56:02.059Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"ACU Digital"},{"option":"Farbe","wert"
+joystick-aufsatz-fur-ps5-controller-624300 · 2026-12-16T09:56:02.403Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: doppelte Kombination «TMR joystick»
+led-modellierlicht-stern-mond-apfel-weihnachts-281216 · 2026-12-16T09:56:03.667Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Apple"},{"option":"Ausführung","w
+grosse-bausteine-fur-kinder-393536 · 2026-12-16T09:56:06.740Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Ling Xiangting"},{"option":"Modell","
+transparente-bauklotze-fur-kinder-489856 · 2026-12-16T09:56:09.842Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Rounded corners 15pcs"},{"option":"Far
+rucksack-mit-20-35-l-kapazitat-1ba34e · 2026-12-16T09:56:09.882Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Geometric"},{"option":"Menge","wert":"
+intelligenter-auto-duftverteiler-632200 · 2026-12-16T09:56:13.347Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (64 > 40) — später, wenn das Tageskontingent reicht
+bedruckter-leinenstoff-fur-vielseitige-diy-pro-883200 · 2026-12-16T09:56:14.071Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Vintage large orchid"},{"option":"Farb
+schwieriges-puzzle-spielzeug-fur-jungen-271040 · 2026-12-16T09:56:16.039Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Flamma Orange"},{"option":"Farbe","wer
+schnellladegerat-618500 · 2026-12-16T09:56:20.030Z · GESCHRIEBEN · 9 Varianten
+rundes-haustierbett-mit-belegung-637900 · 2026-12-16T09:56:20.415Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Donut Dark Gray"},{"option":"Farbe","w
+kleine-kristallkugel-nachtlampe-6-cm-623100 · 2026-12-16T09:56:26.211Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Rose 6CM"},{"option":"Farbe","wert":"C
+ac-dc-strom-phasenmessgerat-mit-klemme-609700 · 2026-12-16T09:56:27.752Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"ETCR007AD 50A"},{"option":"Ausfüh
+verstellbarer-kinderschreibtisch-fur-zu-hause-611300 · 2026-12-16T09:56:29.328Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"180 Space"},{"option":"Farbe","wert":"
+batterieladegerat-und-reparaturgerat-furs-auto-606800 · 2026-12-16T09:56:29.374Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: verworfene Variante «3AUS-American Standard-Lead Ac» unterscheidet sich nicht nur im Stecker von «3AEU-European Standard-Lead Ac»
+camouflage-multifunktions-rucksack-aus-wasserd-7fd64b · 2026-12-16T09:56:29.541Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Jungle digital"},{"option":"Farbe","we
+hose-style-wandlampe-mit-minimalistischem-led-636200 · 2026-12-16T09:56:29.690Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"8001 3W"},{"option":"Modell","wert":"
+futon-bodenkissen-40-40-10-cm-606600 · 2026-12-16T09:56:29.855Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Danxia Orange"},{"option":"Farbe","wer
+android-hd-netzwerk-player-set-top-box-392960 · 2026-12-16T09:56:35.953Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"2GB 16GB EU"},{"option":"Farbe","wert"
+geister-silikon-nachttischlampe-mit-touch-bedi-603800 · 2026-12-16T09:56:37.084Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Set 1"}]
+leichtes-imitations-leinen-bambusgewebe-75-g-m-628300 · 2026-12-16T09:56:40.123Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"No 1 Beige"},{"option":"Farbe","wert":
+leuchtendes-hundehalsband-mit-solar-und-usb-la-11a8af · 2026-12-16T09:56:41.901Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (41 > 40) — später, wenn das Tageskontingent reicht
+zughundeseil-fur-kleine-und-mittlere-hunde-608600 · 2026-12-16T09:56:42.603Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Rice dumplings"},{"option":"Modell","
+sporttasche-fur-fitness-und-basketball-13907b · 2026-12-16T09:56:43.725Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"T9 Upgraded Black and White"},{"option
+plusch-sofakissen-fur-herbst-winter-619300 · 2026-12-16T09:56:45.461Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (64 > 40) — später, wenn das Tageskontingent reicht
+kuchen-geschirrschrank-mit-auszugregal-611700 · 2026-12-16T09:56:47.541Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Off white"},{"option":"Farbe","wert":"
+led-neonlicht-mit-pilz-muster-609300 · 2026-12-16T09:56:50.135Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Z9 33x31cm"},{"option":"Ausführun
+stahlflasche-sport-damen-500-ml-631500 · 2026-12-16T09:56:50.904Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"French Riviera"},{"option":"Modell","
+smart-ladegerat-mit-lcd-display-124672 · 2026-12-16T09:56:52.306Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Leistung","wert":"Lii500S adapter"},{"option":"Leistu
+kissenbezug-aus-pu-olwachsleder-065984 · 2026-12-16T09:56:54.126Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (90 > 40) — später, wenn das Tageskontingent reicht
+durchsichtige-schubladenbox-613200 · 2026-12-16T09:56:59.106Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"JL M02 B"},{"option":"Farbe","wert":"3
+waben-bratpfanne-aus-edelstahl-doppelseitig-615000 · 2026-12-16T09:57:00.826Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Frying Pan 28cm"},{"option":"Ausf
+magnetische-levitation-sternenhimmel-lampe-14-635100 · 2026-12-16T09:57:04.915Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Galaxy Ball"},{"option":"Farbe","wert"
+3-d-lernpuzzle-aus-holz-fur-zahlen-buchstaben-3fb1e7 · 2026-12-16T09:57:06.809Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Ocean blue"},{"option":"Farbe","wert":
+tulpen-rose-puzzle-bausteine-612700 · 2026-12-16T09:57:07.365Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Baka 33801"},{"option":"Farbe","wert":
+leder-leinen-und-halsband-set-fur-hunde-168064 · 2026-12-16T09:57:09.540Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Set A"},{"option":"Modell","wert":"Se
+hd-4k-uberwachungskamera-mit-tf-speicherkarte-592640 · 2026-12-16T09:57:14.440Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"16GB"},{"option":"Farbe","wert":"32GB 
+titanium-kochgeschirr-set-fur-outdoor-601900 · 2026-12-16T09:57:14.775Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Ti2034C 500ml 900ml"},{"option":"Mode
+hundehalsband-leuchtend-4be4f7 · 2026-12-16T09:57:14.962Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Set B"},{"option":"Modell","wert":"Se
+rollregal-fur-spielzeug-und-schulranzen-632000 · 2026-12-16T09:57:15.073Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Basic Style"},{"option":"Modell","wer
+lenkradbezug-aus-leder-602800 · 2026-12-16T09:57:16.056Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (56 > 40) — später, wenn das Tageskontingent reicht
+haarpflege-spray-607400 · 2026-12-16T09:57:22.763Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Untitled"},{"option":"Modell","wert":
+elektronisches-schrankschloss-aus-abs-metall-432640 · 2026-12-16T09:57:26.631Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"L20 Without Lock"},{"option":"Aus
+diamond-painting-werkzeug-set-mit-metallspitze-847104 · 2026-12-16T09:57:28.912Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Starry sky purple"},{"option":"Farbe",
+kinder-rucksack-mit-cartoon-design-grosse-kapa-612700 · 2026-12-16T09:57:29.350Z · GESCHRIEBEN · 8 Varianten
+handgemachtes-kissen-aus-wolle-im-landhausstil-8ba369 · 2026-12-16T09:57:29.774Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"BZ 60"},{"option":"Farbe","wert":"BZ 6
+magnetische-teleskop-halterung-mit-airbag-607300 · 2026-12-16T09:57:34.937Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Chinese Red"},{"option":"Farbe","wert"
+lenkradschutz-aus-leder-elastisch-sportlich-623300 · 2026-12-16T09:57:37.651Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Black And Blue"},{"option":"Farbe","we
+floral-lederkartenbeutel-616000 · 2026-12-16T09:57:38.148Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"1 Light Pink"},{"option":"Farbe","wert
+smart-sicherheitskamera-463104 · 2026-12-16T09:57:40.259Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Graffiti 2MP"},{"option":"Ausführ
+faltbarer-mini-ventilator-753c2c · 2026-12-16T09:57:40.515Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"2000Ma"},{"option":"Modell","wert":"1
+armlehnenhulle-aus-leder-carbonfaser-26591d · 2026-12-16T09:57:44.836Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"2rd CX5"},{"option":"Farbe","wert":"17
+serum-fuer-ein-ebenmaessigeres-hautbild-50-ml-622900 · 2026-12-16T09:57:49.393Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"50mltranexamic Acid"},{"option":"
+kinder-elektronik-keyboard-635700 · 2026-12-16T09:57:53.834Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"375 Orange"},{"option":"Farbe","wert":
+ruckenstutzkissen-aus-pu-leder-756969 · 2026-12-16T09:57:56.503Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"02 Pink gold"},{"option":"Farbe","wert
+petal-form-nachtlicht-drei-farbig-dimmbar-615700 · 2026-12-16T09:57:57.067Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"CN"},{"option":"Ausführung","wert
+antihaft-hotpot-mit-trennwand-fur-gas-und-indu-623300 · 2026-12-16T09:57:57.296Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Deep Soup Pot 20cm"},{"option":"Farbe"
+jedi-survival-chicken-tarn-bergrucksack-4a4cb8 · 2026-12-16T09:57:57.828Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Jungle"},{"option":"Farbe","wert":"Cit
+neon-wandleuchte-moon-cloud-605600 · 2026-12-16T09:57:59.113Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Moon Cloud 43.5X30cm"},{"option":"Farb
+m24-micro-mini-led-projektor-572992 · 2026-12-16T09:58:03.821Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Gold set"},{"option":"Farbe","wert":"W
+hd-digital-camcorder-mit-flip-screen-610600 · 2026-12-16T09:58:04.312Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Standard 4K"},{"option":"Modell","wer
+kamera-bausteine-mit-ewiger-blume-deko-614700 · 2026-12-16T09:58:07.563Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Huayu Polaroid"},{"option":"Modell","
+abnehmbare-kunstnagel-fur-schwangere-801536 · 2026-12-16T09:58:09.087Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"2423Kindergarten XS"},{"option":"Mode
+smartes-led-hundegeschirr-mit-app-steuerung-548928 · 2026-12-16T09:58:11.692Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"S 30x40cm"},{"option":"Ausführung
+wandlampe-mit-kabellosem-laden-627700 · 2026-12-16T09:58:13.093Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Imitation Wood Grain"},{"option":"Ausf
+bmw-x5-x6-kabelloses-ladegerat-143616 · 2026-12-16T09:58:14.389Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"14 18 BMW X5 X6 USB"},{"option":"Farbe
+katzenrucksack-mit-32l-kapazitat-604500 · 2026-12-16T09:58:15.827Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Beige Radio"},{"option":"Farbe","wert"
+silikonarmband-fur-apple-watch-013376 · 2026-12-16T09:58:16.029Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (42 > 40) — später, wenn das Tageskontingent reicht
+ultra-hd-smart-projector-615600 · 2026-12-16T09:58:17.678Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: Einkaufspreis +29 % (149.07 gegen 115.67 USD)
+herren-rucksack-mit-sprachsteuerung-c863a4 · 2026-12-16T09:58:17.780Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Musicman antitheft"},{"option":"Model
+lederhalsband-mit-schwarzen-nieten-fur-hunde-70738f · 2026-12-16T09:58:19.751Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (52 > 40) — später, wenn das Tageskontingent reicht
+katzen-t-shirt-mit-krawatte-und-kopfbedeckung-426624 · 2026-12-16T09:58:20.182Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Kira Yoshikage"},{"option":"Farbe","we
+halsband-leine-set-green-peacock-b5daa8 · 2026-12-16T09:58:23.517Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Size» gleich
+lidschattenpalette-mit-8-farben-918784 · 2026-12-16T09:58:25.772Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"Nutcracker"},{"option":"Modell","wert
+g40-gold-led-edison-gluhbirne-1w-611300 · 2026-12-16T09:58:28.675Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Leistung","wert":"1W E14 220V"},{"option":"Leistung",
+alcantara-schlusselhulle-bmw-blade-3d-619200 · 2026-12-16T09:58:31.174Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"A2938 Dark Gray Leather"},{"option":"F
+suede-leder-schlusselhulle-fur-porsche-612300 · 2026-12-16T09:58:33.164Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"A2156 Tundra Green"},{"option":"Farbe"
+ergonomische-vertikal-gaming-maus-738432 · 2026-12-16T09:58:34.872Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Magic color version"},{"option":"Farbe
+auto-luftpumpe-mit-notstarter-100w-606100 · 2026-12-16T09:58:38.209Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Ordinary Clip"},{"option":"Ausfüh
+aufladbare-tischlampe-im-band-design-3-farb-to-626200 · 2026-12-16T09:58:44.735Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"1200 MA"},{"option":"Ausführung",
+nagelclipper-fur-senioren-5-7-cm-8-cm-138112 · 2026-12-16T09:58:47.078Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «style» gleich
+faltbarer-taschenrechner-mit-schreibfeld-187264 · 2026-12-16T09:58:47.236Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Chinese"},{"option":"Ausführung",
+rucksack-man-4240f8 · 2026-12-16T09:58:53.718Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"ACU Digital"},{"option":"Farbe","wert"
+krokodil-kunstleder-gold-und-silber-781504 · 2026-12-16T09:58:57.849Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Clap gold"},{"option":"Farbe","wert":"
+perforierter-lenkradbezug-aus-nappaleder-638200 · 2026-12-16T09:59:05.500Z · GESCHRIEBEN · 14 Varianten
+elektrische-lunchbox-mit-heizfunktion-607100 · 2026-12-16T09:59:05.623Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Beige"},{"option":"Ausführung","w
+ionen-dampfgerat-fur-zuhause-a9ea46 · 2026-12-16T09:59:07.393Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Violet"},{"option":"Farbe","wert":"Pin
+tragbarer-heimkino-projektor-631000 · 2026-12-16T09:59:13.145Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"B21 Android"},{"option":"Modell","wer
+kissenbezug-samtoptik-hase-avocado-220928 · 2026-12-16T09:59:14.147Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Rabbit fur big green love"},{"option":
+donut-nackenkissen-fur-reisen-578048 · 2026-12-16T09:59:16.430Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Purple S"},{"option":"Farbe","wert":"R
+barstuhllampe-mit-weinflaschenlicht-usb-ladefu-998272 · 2026-12-16T09:59:18.106Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (60 > 40) — später, wenn das Tageskontingent reicht
+schutzfolie-aus-gehartetem-glas-fur-iphone-618100 · 2026-12-16T09:59:21.243Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Third generation HD"},{"option":"Farbe
+sofa-kissenbezug-aus-wildlederimitat-127680 · 2026-12-16T09:59:29.631Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"121 Lotus Root Pink"},{"option":"Farbe
+romantische-atmosphare-olmalerei-653056 · 2026-12-16T09:59:35.073Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"FS 004 01"},{"option":"Farbe","wert":"
+wireless-1080p-kamera-923776 · 2026-12-16T09:59:36.571Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"A12 Ankai"},{"option":"Ausführung
+modernes-resin-armband-fur-apple-watch-614400 · 2026-12-16T09:59:38.303Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (42 > 40) — später, wenn das Tageskontingent reicht
+wandlampe-streifenbeleuchtung-120-cm-sand-schw-628000 · 2026-12-16T09:59:44.302Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Three Colors"},{"option":"Ausführ
+weiche-magnetische-wimpern-dicht-haltbar-und-w-602500 · 2026-12-16T09:59:45.356Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"Prague"},{"option":"Ausführung","
+kabellose-kamera-mit-fernuberwachung-7467d3 · 2026-12-16T09:59:50.015Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"1080p 200W yoosee"},{"option":"Modell
+lenkradbezug-aus-kunstleder-633600 · 2026-12-16T09:59:52.122Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Noble Black"},{"option":"Farbe","wert"
+kissen-mit-philodendron-muster-in-grun-330752 · 2026-12-16T10:00:03.296Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Monstera Deliciosa"},{"option":"Farbe"
+retro-nachtlicht-mit-kerzenlicht-design-603600 · 2026-12-16T10:00:11.316Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Globe Style"},{"option":"Farbe","wert"
+halbfleece-decke-mit-schaf-muster-618100 · 2026-12-16T10:00:29.475Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Floating Flower"},{"option":"Farbe","w
+neon-licht-mit-hundemotiv-40x32-cm-618000 · 2026-12-16T10:00:40.599Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"40x32cm"},{"option":"Ausführung",
+leder-halsband-mit-brustgurt-fur-grosse-hunde-812369 · 2026-12-16T10:00:42.349Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (80 > 40) — später, wenn das Tageskontingent reicht
+smartwatch-armband-aus-harz-006016 · 2026-12-16T10:00:43.858Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (95 > 40) — später, wenn das Tageskontingent reicht
+fliegende-tier-magnet-stoffpuppe-621500 · 2026-12-16T10:00:57.901Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Shiba Inu"},{"option":"Farbe","wert":"
+beauty-gesichtsreinigungsgerat-cc4176 · 2026-12-16T10:01:04.618Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Pink luxury"},{"option":"Farbe","wert"
+kletterrucksack-100l-b54f36 · 2026-12-16T10:01:14.862Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"80L Black"},{"option":"Farbe","wert":"
+aromatherapie-ol-fur-luftbefeuchter-5-ml-8d65e3 · 2026-12-16T10:01:20.585Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Hilton Hotel"},{"option":"Farbe","wert
+ventilator-mit-farblicht-akku-620800 · 2026-12-16T10:01:34.348Z · GESCHRIEBEN · 6 Varianten
+abisolierzange-und-elektroschere-7-zoll-603200 · 2026-12-16T10:01:42.797Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Ausführung","wert":"7 In 1"},{"option":"Ausführung","
+wildleder-kissenbezug-c55f4a · 2026-12-16T10:01:57.428Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Shrimp meal"},{"option":"Farbe","wert"
+armband-fur-smartwatch-geflochten-schmal-853376 · 2026-12-16T10:01:59.191Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (44 > 40) — später, wenn das Tageskontingent reicht
+lidschatten-palette-all-in-one-356096 · 2026-12-16T10:02:06.156Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Milk tea pink brown"},{"option":"Farbe
+japanische-windspiel-tischlampe-638700 · 2026-12-16T10:02:15.997Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"A High Style 15CM"},{"option":"Farbe",
+akku-rasentrimmer-faltbar-2-akkus-618900 · 2026-12-16T10:02:17.792Z · UEBERSPRUNGEN · zurückgestellt: SKU mehrdeutig: übrige Variante nennt den Euro-Stecker nicht ausdrücklich («D Yellow Foldable Style-EU-5 Sections An»)

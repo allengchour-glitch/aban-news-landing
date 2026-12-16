@@ -21,210 +21,210 @@
   "stand": "2026-12-16",
   "maerkte": {
    "S&P 500": {
-    "datum": "2026-12-15",
-    "kurs": 6893.4599609375,
+    "datum": "2026-12-16",
+    "kurs": 6926.39013671875,
     "ki": 0.306,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.2404,
+    "vol_jahr": 0.2338,
     "warum": {
      "top_experten": [
       [
-       "Monatswechsel",
-       0.092
+       "Bollinger 20/2",
+       0.09
       ],
       [
-       "Bollinger 20/2",
-       0.089
+       "Monatswechsel",
+       0.09
       ],
       [
        "RSI 14 30/70",
-       0.081
+       0.083
       ]
      ],
-     "p_steigt": 0.623,
+     "p_steigt": 0.634,
      "bremse": false
     }
    },
    "SMI": {
-    "datum": "2026-12-14",
-    "kurs": 14834.259765625,
+    "datum": "2026-12-16",
+    "kurs": 14598.990234375,
     "ki": 0.6617,
     "trend200": 1.0,
     "halten": 1.0,
-    "vol_jahr": 0.1151,
+    "vol_jahr": 0.1174,
     "warum": {
      "top_experten": [
       [
-       "Halten",
-       0.102
+       "RSI 14 30/70",
+       0.101
       ],
       [
-       "RSI 14 30/70",
-       0.092
+       "Halten",
+       0.096
       ],
       [
        "KI-Logit",
-       0.085
+       0.079
       ]
      ],
-     "p_steigt": 0.527,
+     "p_steigt": 0.537,
      "bremse": false
     }
    },
    "Nestlé": {
-    "datum": "2026-12-14",
-    "kurs": 87.37000274658203,
+    "datum": "2026-12-16",
+    "kurs": 86.31999969482422,
     "ki": 0.1843,
     "trend200": 1.0,
     "halten": 1.0,
-    "vol_jahr": 0.1518,
+    "vol_jahr": 0.1557,
     "warum": {
      "top_experten": [
       [
        "Halten",
-       0.113
+       0.104
       ],
       [
        "Stochastik 14",
-       0.094
+       0.098
       ],
       [
        "Ruhige Phasen",
-       0.091
+       0.084
       ]
      ],
-     "p_steigt": 0.407,
+     "p_steigt": 0.413,
      "bremse": true
     }
    },
    "Bitcoin": {
     "datum": "2026-12-16",
-    "kurs": 44392.78125,
+    "kurs": 43050.16015625,
     "ki": 0.0201,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.7021,
+    "vol_jahr": 0.6908,
     "warum": {
      "top_experten": [
       [
        "Swing",
-       0.271
+       0.219
       ],
       [
        "Mean Reversion",
-       0.161
+       0.173
       ],
       [
        "Ruhige Phasen",
-       0.152
+       0.163
       ]
      ],
-     "p_steigt": 0.452,
+     "p_steigt": 0.422,
      "bremse": false
     }
    },
    "EUR/CHF": {
     "datum": "2026-12-16",
-    "kurs": 0.9338200092315674,
+    "kurs": 0.9328200221061707,
     "ki": 0.2307,
     "trend200": 1.0,
     "halten": 1.0,
-    "vol_jahr": 0.0423,
+    "vol_jahr": 0.0413,
     "warum": {
      "top_experten": [
       [
        "RSI 14 30/70",
-       0.073
+       0.072
       ],
       [
        "Saison: Sell in May",
-       0.066
+       0.065
       ],
       [
        "Halten",
        0.063
       ]
      ],
-     "p_steigt": 0.582,
+     "p_steigt": 0.587,
      "bremse": true
     }
    },
    "Gold": {
     "datum": "2026-12-16",
-    "kurs": 3708.0,
+    "kurs": 3650.60009765625,
     "ki": 0.1539,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.2628,
+    "vol_jahr": 0.2745,
     "warum": {
      "top_experten": [
       [
        "EMA 12/26",
-       0.144
+       0.147
       ],
       [
        "Monatswechsel",
-       0.136
+       0.138
       ],
       [
        "Trendfolge",
-       0.083
+       0.084
       ]
      ],
-     "p_steigt": 0.518,
+     "p_steigt": 0.554,
      "bremse": false
     }
    },
    "Silber": {
     "datum": "2026-12-16",
-    "kurs": 42.595001220703125,
+    "kurs": 42.06999969482422,
     "ki": 0.086,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.5048,
+    "vol_jahr": 0.5016,
     "warum": {
      "top_experten": [
       [
        "Ausbruch (Turtle)",
-       0.33
+       0.329
       ],
       [
        "Trendfolge",
-       0.122
+       0.123
       ],
       [
        "Swing",
-       0.113
+       0.122
       ]
      ],
-     "p_steigt": 0.372,
+     "p_steigt": 0.406,
      "bremse": false
     }
    },
    "Öl (WTI)": {
     "datum": "2026-12-16",
-    "kurs": 75.88999938964844,
+    "kurs": 77.94999694824219,
     "ki": 0.1477,
     "trend200": 0.0,
     "halten": 1.0,
-    "vol_jahr": 0.426,
+    "vol_jahr": 0.4223,
     "warum": {
      "top_experten": [
       [
        "RSI 14 30/70",
-       0.269
+       0.244
+      ],
+      [
+       "Halten",
+       0.099
       ],
       [
        "Ausbruch (Turtle)",
-       0.106
-      ],
-      [
-       "EMA 12/26",
-       0.093
+       0.096
       ]
      ],
-     "p_steigt": 0.483,
+     "p_steigt": 0.526,
      "bremse": true
     }
    }

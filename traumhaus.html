@@ -52,6 +52,17 @@ canvas{display:block}
 .overlay p{color:#3a4a5f;max-width:430px;margin:.5rem 0;font-size:1rem;line-height:1.55}
 .tag{font-size:.8rem;letter-spacing:3px;color:#5a7a9a;text-transform:uppercase;margin-bottom:6px}
 .btn{margin-top:12px;border:0;cursor:pointer;font-weight:800;font-size:1.1rem;padding:14px 34px;min-height:48px;border-radius:14px;color:#fff;background:var(--bern);box-shadow:0 10px 30px rgba(36,28,18,.28)}
+.profil-wahl{display:block;width:100%;margin-top:10px;padding:10px 14px;border:1px solid #d9dccd;border-radius:12px;background:#fff;color:#33413a;font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
+.profil-wahl span{float:right;color:#7a857c;font-size:.82rem}.profil-wahl:hover,.profil-wahl:focus-visible{border-color:#2d5147;outline:none;box-shadow:0 0 0 3px rgba(45,81,71,.15)}
+#profilDlg{position:fixed;inset:0;z-index:100000;background:rgba(24,32,28,.55);display:flex;align-items:center;justify-content:center;padding:16px}#profilDlg[hidden]{display:none}
+.profil-karte{background:#fbfaf4;color:#26322c;border-radius:18px;padding:22px;width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.profil-karte h2{margin:0 0 4px;font-size:1.3rem}.profil-hinweis{margin:0 0 14px;font-size:.86rem;color:#5d6a61}
+.profil-zeile{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border:1px solid #e3e5d8;border-radius:12px;margin-bottom:8px;background:#fff}
+.profil-zeile.aktiv{border-color:#2d5147;background:#f1f6ef}.profil-wer{display:flex;flex-direction:column;min-width:0}.profil-wer b{font-size:1rem;overflow-wrap:anywhere}.profil-wer span{font-size:.8rem;color:#6a766d}
+.profil-knoepfe{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.profil-knoepfe .btn{margin:0;font-size:.82rem;padding:7px 12px;min-height:36px}.profil-marke{font-size:.78rem;font-weight:700;color:#2d5147;padding:0 4px}
+.profil-knoepfe .profil-weg{color:#a23b2e;border-color:#e3c3bd}
+.profil-neu{margin-top:14px}.profil-neu label{display:block;font-size:.84rem;font-weight:650;margin-bottom:6px}.profil-neu>div{display:flex;gap:8px}.profil-neu input{flex:1;min-width:0;padding:10px 12px;border:1px solid #cfd3c4;border-radius:10px;font:inherit}
+.profil-neu .btn{margin:0;font-size:.9rem;padding:10px 16px}#profilMeldung{min-height:1.2em;margin:8px 0;font-size:.84rem;color:#a23b2e}#profilZu{margin:4px 0 0;width:100%}
 .btn.ghost{background:rgba(255,255,255,.7);color:#4a5a7a;border:2px solid #b8cee0;box-shadow:none;font-size:1rem;padding:12px 24px}
 .small{font-size:.85rem;color:#6a8aa8;margin-top:14px}.small a{color:#4a7ab0}
 #hud{position:fixed;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10;gap:8px;flex-wrap:wrap}
@@ -629,6 +640,17 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 </div>
 <div id="romKiss"><div style="font-size:3rem">💞</div><div id="romTxt">Max &amp; Mia turteln …</div><div style="font-size:.85rem;opacity:.7;margin-top:8px">(diskrete Ausblende — wie im Original)</div></div>
 
+<div id="profilDlg" hidden role="dialog" aria-modal="true" aria-labelledby="profilTitel">
+ <div class="profil-karte">
+  <h2 id="profilTitel">Profile</h2>
+  <p class="profil-hinweis">Jedes Profil hat seinen eigenen Spielstand. Alles bleibt auf diesem Gerät, ohne Konto und ohne Passwort.</p>
+  <div id="profilListe"></div>
+  <div class="profil-neu"><label for="profilNeuName">Neues Profil</label>
+   <div><input type="text" id="profilNeuName" placeholder="Name" maxlength="14" autocomplete="off"><button class="btn" id="profilNeuBtn" type="button">Anlegen</button></div></div>
+  <div id="profilMeldung" role="status" aria-live="polite"></div>
+  <button class="btn ghost" id="profilZu" type="button">Schliessen</button>
+ </div>
+</div>
 <div class="overlay" id="start">
  <div class="start-shell">
   <section class="start-hero" aria-labelledby="startTitel">
@@ -638,18 +660,19 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
    <div class="start-house" aria-hidden="true">
     <svg viewBox="0 0 440 220" fill="none"><ellipse cx="224" cy="192" rx="186" ry="20" fill="#adc0a3"/><path d="M83 182L218 211L363 164L228 139Z" fill="#75936d"/><path d="M127 106L232 132V190L127 163Z" fill="#f8ead3"/><path d="M232 132L319 96V155L232 190Z" fill="#d1c2a8"/><path d="M110 111L178 40L247 123L232 139Z" fill="#2d5147"/><path d="M178 40L267 26L332 98L247 123Z" fill="#42695a"/><path d="M147 112L176 119V144L147 137Z" fill="#b1ccbf"/><path d="M160 115V140M147 124L176 131" stroke="#fff9eb" stroke-width="3"/><path d="M195 142L218 148V186L195 180Z" fill="#b77c4d"/><path d="M253 139L277 129V151L253 161ZM287 124L309 115V137L287 146Z" fill="#89aaa0"/><path d="M261 173L277 180L251 201L234 197Z" fill="#e9d7b6"/><path d="M85 164V119M349 165V106" stroke="#6b6847" stroke-width="6"/><circle cx="85" cy="104" r="25" fill="#5c8057"/><circle cx="349" cy="91" r="28" fill="#6f8e5b"/><circle cx="70" cy="116" r="18" fill="#70975f"/><circle cx="365" cy="104" r="20" fill="#567c51"/><path d="M284 49V22L296 20V62" fill="#c0a58b"/></svg>
    </div>
-   <div class="start-features"><span>Bauen &amp; einrichten</span><span>Leben &amp; entdecken</span><span>Allein oder zu zweit</span></div>
+   <div class="start-features"><span>Bauen &amp; einrichten</span><span>Leben &amp; entdecken</span><span>Allein oder online bis zu viert</span></div>
   </section>
   <section class="start-play" aria-label="Spiel starten">
    <div class="start-eyebrow">TRAUMHAUS</div>
    <h2>Mach es zu deinem.</h2>
    <p class="start-sub">Dein nächstes Kapitel beginnt hier.</p>
    <button class="btn" id="soloBtn"><span id="soloLabel">Mein Spiel starten</span> <span aria-hidden="true">→</span></button>
+   <button class="profil-wahl" id="profilBtn" type="button" aria-haspopup="dialog">👤 Profil: <b id="profilName">Spieler 1</b> <span>wechseln oder neu</span></button>
    <div id="ladeAnzeige" role="status" aria-live="polite">
     <div id="ladeBalken"><div id="ladeFuell"></div></div>
     <div id="ladeText">Deine Umgebung wird vorbereitet …</div>
    </div>
-   <details class="start-details" id="koopAuswahl"><summary>Zusammen spielen <span>Online-Koop · 2 Spieler</span></summary>
+   <details class="start-details" id="koopAuswahl"><summary>Zusammen spielen <span>Online-Koop · 2–4 Spieler</span></summary>
     <div id="netSetup" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">
       <input type="text" id="mpName" placeholder="Dein Name" maxlength="12" style="width:120px">
       <button class="btn ghost" id="hostBtn" style="margin-top:0">Raum erstellen</button>
@@ -716,7 +739,8 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/mp.js?v=koop4"></script>
+<script src="/js/traumhaus-profil.js?v=1"></script>
 <link rel="stylesheet" href="/js/traumhaus-stadt.css?v=3">
 <script src="/js/traumhaus-stadt.js?v=5"></script>
 <script src="/js/traumhaus-stadtbild.js?v=1"></script>
@@ -2172,6 +2196,25 @@ function updRauch(dt){if((++_rauchFrame&1))return;var pp=rauchGeo.attributes.pos
       kr.position.set((c-1)*0.4,2.1+c*0.6,(c%2-0.5)*0.35);kr.castShadow=true;b.add(kr);}
     b.scale.setScalar(k||1);b.rotation.y=Math.random()*6.283;b.position.set(x,0,z);scene.add(b);return b;}
   window._baum2=baum2;   /* der Quartier-Generator liegt in einem anderen Scope */
+  /* 🌳 Alleebaeume aller Viertel als DREI instanzierte Netze (Stamm, Krone, Baumscheibe). Jedes Viertel haengt
+     seine Orte an `_alleeOrte` und ruft neu auf: die alten Netze fallen weg, die neuen tragen alle Orte.
+     Groesse und Farbe haengen nur am Ort (Koop: auf jedem Geraet gleich). */
+  window._alleeBauen=function(){var L=window._alleeOrte||[];
+    (window._alleeNetze||[]).forEach(function(m){if(m.parent)m.parent.remove(m);m.geometry.dispose();});window._alleeNetze=[];
+    if(!L.length)return;
+    var M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),S=new THREE.Vector3(),C=new THREE.Color(),YA=new THREE.Vector3(0,1,0);
+    function netz(geo,mat,n,datei,schatten){var m=new THREE.InstancedMesh(geo,mat,n);m.castShadow=!!schatten;m.receiveShadow=!schatten;
+      m.userData.nieAusblenden=1;m.userData.datei=datei;m.frustumCulled=false;scene.add(m);if(stadtSicht)stadtSicht.add(m);window._alleeNetze.push(m);return m;}
+    var st=netz(new THREE.CylinderGeometry(0.15,0.24,3.2,6),_standardMat({color:0x5b4633,roughness:1,flatShading:true,envMapIntensity:0.15}),L.length,"allee_linde_stamm(prozedural)",true);
+    var kr=netz(new THREE.IcosahedronGeometry(1.75,1).scale(1,1.12,1),_standardMat({color:0xffffff,roughness:1,flatShading:true,envMapIntensity:0.15}),L.length,"allee_linde_krone(prozedural)",true);
+    var nS=L.filter(function(q){return q[3];}).length,sc=nS?netz(new THREE.CylinderGeometry(0.95,0.95,0.03,10),_standardMat({color:0x4a3f33,roughness:1,envMapIntensity:0.1}),nS,"allee_scheibe(prozedural)",false):null,si=0;
+    for(var k=0;k<L.length;k++){var q=L[k],h=Math.abs(q[2]),g9=0.88+(h%7)*0.045;
+      Q.setFromAxisAngle(YA,(h*0.7)%6.283);S.set(g9,g9,g9);
+      P.set(q[0],1.6*g9,q[1]);st.setMatrixAt(k,M4.compose(P,Q,S));
+      P.set(q[0],4.45*g9,q[1]);kr.setMatrixAt(k,M4.compose(P,Q,S));
+      C.setHSL(0.27+(h%5)*0.008,0.40+(h%3)*0.04,0.25+(h%4)*0.025);kr.setColorAt(k,C);
+      if(q[3]&&sc){S.set(1,1,1);P.set(q[0],0.02,q[1]);sc.setMatrixAt(si++,M4.compose(P,Q,S));}}
+    [st,kr,sc].forEach(function(m){if(m){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}});};
   /* Runde 102: Randbaeume der Viertel, die im fertigen Bau oder Kollider stehen, wieder wegnehmen.
      Kasten je Bau um 0,3 m eingezogen — ein Baum, der an der Hauswand steht, bleibt.
      ⚠️ Auch die STREUBAEUME (streu() → baum2, per Math.random gesetzt) laufen mit: probe-wasda -65 245 -15 290
@@ -7393,7 +7436,7 @@ setTimeout(function baueGebaeude(){
        nachrechnen, WARUM der Solver hier gelandet ist (`spiele-dev/tools/th-viertel.mjs`).
        Der Wunschort ist dabei die wichtigste Zahl — die tatsaechliche Position verraet
        nicht, ob 0 m oder 120 m ausgewichen wurde. */
-    var g={name:cfg.name,x:VX,z:VZ,w:VW,d:VD,bauten:[],laengs:laengs,cfg:cfg,wx:cfg.x,wz:cfg.z};VIERTEL.push(g);
+    var g={name:cfg.name,x:VX,z:VZ,w:VW,d:VD,bauten:[],laengs:laengs,cfg:cfg,wx:cfg.x,wz:cfg.z,_wege:[]};VIERTEL.push(g);
     if(window._gpsNachziehen)window._gpsNachziehen();   /* Navigationsraster mitziehen */
     /* 1) Grundflaeche
        ⚠️ DIE TEXTUR WAR DA UND TROTZDEM NICHT ZU SEHEN. `betMat()` liefert eine
@@ -7835,7 +7878,36 @@ setTimeout(function baueGebaeude(){
         kacheln(betMat(0xcfc8b8,0.92),laengs?2.2:wl,laengs?wl:2.2,5));
       weg.rotation.x=-Math.PI/2;
       weg.position.set(laengs?bx:VX+seite*(TO+wl/2),0.004,laengs?VZ+seite*(TO+wl/2):bz);
-      weg.receiveShadow=true;scene.add(weg);});
+      weg.receiveShadow=true;scene.add(weg);g._wege.push([seite,laengs?bx:bz]);
+      /* 🏡 PARZELLE (User: "bestehende quartiere ordnen und ergaenzen"). Im Lageplan stand jedes Haus auf einer
+         kahlen Platte, dahinter bis zum Rand nichts. In einer Stadt gehoert zu jedem Haus ein Grundstueck: vorn das
+         Haus an der Strasse, dahinter Garten oder Hof. `hof:"garten"` legt Rasen mit Hecke an drei Seiten an (die
+         Hecke sperrt), `hof:"parkplatz"` einen Asphalthof mit eingezeichneten Stellplaetzen. Nur auf Wunsch je
+         Viertel: in manchen stehen dort von Hand gesetzte Dinge (Technikpark, Zoo). */
+      if(cfg.hof){var qH=laengs?VD:VW,rb=sb9+halb9+1.2,re=qH/2-6.5,dp=re-rb,al=vor+Math.min(cfg.luecke===undefined?14:cfg.luecke,4)-0.6;
+        var oc=seite*(rb+re)/2,la=laengs?bx:bz,hx=laengs?la:VX+oc,hz=laengs?VZ+oc:la,pw=laengs?al:dp,pd=laengs?dp:al,hm;
+        /* ⛰️ Kein Garten im Hang: in Sonnmatt reicht der Huegelfuss im Sueden bis an drei Grundstuecke (Lageplan s_plan:
+           Hecke und Rasen liefen in den Fels). Wo das Gelaende an einer Ecke oder in der Mitte ansteigt, bleibt die Wiese. */
+        var bH9=window._bergHoehe,hang9=false;
+        if(bH9&&dp>=6)[[0,0],[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1]].forEach(function(c9){if(bH9(hx+c9[0]*pw/2,hz+c9[1]*pd/2)>0.25)hang9=true;});
+        if(dp>=6&&!hang9){
+          if(cfg.hof==="parkplatz"){var nB=Math.max(2,Math.floor(al/2.7)),cv=document.createElement("canvas");cv.width=nB*32;cv.height=128;var cx=cv.getContext("2d");
+            cx.fillStyle="#3d4046";cx.fillRect(0,0,cv.width,128);cx.fillStyle="#e6e4da";
+            for(var pb=0;pb<=nB;pb++){var px=Math.min(cv.width-2,pb*32);cx.fillRect(px,0,2,44);cx.fillRect(px,84,2,44);}
+            var tx9=new THREE.CanvasTexture(cv);if(!laengs){tx9.center.set(0.5,0.5);tx9.rotation=Math.PI/2;}
+            hm=_standardMat({map:tx9,roughness:0.95,envMapIntensity:0.12});}
+          else{hm=_standardMat({color:0x9fbf7a,roughness:0.95,envMapIntensity:0.18});
+            if(typeof grasTex!=="undefined"){var gt=grasTex.clone();gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(Math.max(1,Math.round(pw/7)),Math.max(1,Math.round(pd/7)));gt.needsUpdate=true;hm.map=gt;}
+            else hm.color.setHex(0x6ea055);}
+          var hp=new THREE.Mesh(new THREE.PlaneGeometry(pw,pd),hm);hp.rotation.x=-Math.PI/2;hp.position.set(hx,-0.007,hz);hp.receiveShadow=true;scene.add(hp);
+          (g._hoefe=g._hoefe||[]).push({x:hx,z:hz,w:pw,d:pd,art:cfg.hof});
+          if(cfg.hof==="garten"){var hkM=window._heckeM||(window._heckeM=_standardMat({color:0x3f7a40,roughness:0.95,flatShading:true,envMapIntensity:0.15}));
+            /* hinten durchgehend, an den Seiten bleibt vorn 1,6 m offen (Durchgang vom Haus in den Garten) */
+            [[0,seite*(dp/2),al,0.55],[-al/2,seite*0.8,0.55,dp-1.6],[al/2,seite*0.8,0.55,dp-1.6]].forEach(function(h9){
+              var kx=laengs?hx+h9[0]:hx+h9[1],kz=laengs?hz+h9[1]:hz+h9[0],kw=laengs?h9[2]:h9[3],kd=laengs?h9[3]:h9[2];
+              var hk=new THREE.Mesh(new THREE.BoxGeometry(kw,1.0,kd),hkM);hk.position.set(kx,0.5,kz);hk.castShadow=true;scene.add(hk);addSolid(kx,kz,kw,kd,null);});
+            if(window._baum2){var gb=window._baum2(hx+(laengs?al*0.22:seite*dp*0.18),hz+(laengs?seite*dp*0.18:al*0.22),0.95);if(gb)(window._randBaeume=window._randBaeume||[]).push(gb);}}}}
+      });
     /* 5) Moeblierung: Laternen entlang der Strasse, Baeume am Rand, Baenke */
     var nL=Math.max(2,Math.floor(laenge/24));
     for(var l=0;l<=nL;l++){
@@ -7852,6 +7924,23 @@ setTimeout(function baueGebaeude(){
         var ko=new THREE.Mesh(new THREE.SphereGeometry(0.24,9,7),window._lampKopf||stdMat(0xffe9c0,0.3));
         ko.position.y=5.7;kg.add(ko);
         kg.position.set(lx,0,lz);scene.add(kg);});}
+    /* 🌳 ALLEE (User: "schaue wie ein stadt aufgebaut wird und mach es nach … bestehende quartiere ordnen und
+       ergaenzen"). Im Lageplan (th-karte) war jede Viertelstrasse ein nacktes Band: Laternen alle 24 m, Baeume nur
+       am aeusseren Rand der Platte. Eine Stadtstrasse hat Strassenbaeume: in der Laternenflucht, zwischen je zwei
+       Laternen, auf beiden Seiten. Ausgelassen wird, wo etwas anderes hingehoert: Einmuendung, Zebrastreifen,
+       Querweg eines Nachbarn, Zugangsweg eines Hauses. Auf Platz und Kies liegt eine Baumscheibe darunter.
+       Die Baeume sind Instanzen mit Namen (Kollision am Stamm, th-platz sieht sie); `allee:false` laesst sie aus. */
+    if(cfg.allee!==false){var sA9=laenge/nL,nT9=sA9>=20?2:1;
+      for(var l9=0;l9<nL;l9++)for(var t9=1;t9<=nT9;t9++){
+        var ao=-laenge/2+(l9+t9/(nT9+1))*sA9,aw=(laengs?VX:VZ)+ao;
+        [-1,1].forEach(function(sg9){
+          if(J9.some(function(j,ji){return Math.abs(aw-j)<TRIM+2.6&&J9S[ji]===sg9;}))return;
+          if(_zebV.some(function(zb){return aw>zb[0]-2.2&&aw<zb[1]+2.2;}))return;
+          if((cfg.freiQuer||[]).some(function(q){return Math.abs(aw-q)<(cfg.freiBreite===undefined?13:cfg.freiBreite)+1.5;}))return;
+          if(g._wege.some(function(w9){return w9[0]===sg9&&Math.abs(w9[1]-aw)<2.6;}))return;
+          var o9=sg9*(TO+1.6),ax9=VX+(laengs?ao:o9),az9=VZ+(laengs?o9:ao);
+          (window._alleeOrte=window._alleeOrte||[]).push([ax9,az9,Math.round(ax9*3+az9*7),cfg.boden!=="rasen"]);});}
+      if(window._alleeBauen)window._alleeBauen();}
     /* ⚠️ RUNDE 102 — DIE RANDBAEUME STANDEN BEI ZEHN VON ELF VIERTELN NICHT AM RAND.
        Quer zur Strasse stand hier `VW/2 - 4`. VW ist die Ausdehnung in x (die Bodenplatte ist
        PlaneGeometry(VW,VD) — w in x, d in z, gleich wie das Viertel liegt). Bei einem Viertel
@@ -7905,7 +7994,7 @@ setTimeout(function baueGebaeude(){
        ist, `viertelPasst()` die Landstrasse und die sechs Zubringer beizubringen — das
        verschiebt aber auch den Bauernhof, dessen Aecker, Zaeune, Traktor und Heuballen
        auf festen Koordinaten liegen. Das ist eine eigene Runde wert. */
-    var _go = viertel({name:"Gewerbe Rietli",x:172,z:0,w:96,d:180,achse:"z",boden:"platz",
+    var _go = viertel({name:"Gewerbe Rietli",x:172,z:0,w:96,d:180,achse:"z",boden:"platz",hof:"parkplatz",
       freiQuer:[-160,-140],nachbarn:[[-140,1]],   /* Runde 95: Einmuendung der Neustadt (Osten) bei z -140;
          -160 nur fuer die Randbaeume: der Ost-Randbaum (294|-160) stand auf dem Flughafen-Vorfeld, das seit
          Runde 92 die Nordost-Ecke dieser Platte (x 267…298, z -168…-153) ueberdeckt. Die Bauzeile aendert
@@ -8036,7 +8125,7 @@ setTimeout(function baueGebaeude(){
        hier und wird von beiden Vierteln benutzt: der Sportpark haelt sie frei, der
        Freizeitpark setzt seinen Anschluss darauf. Wer die Zahl aendert, aendert beides. */
     var FP_KREUZ_X=0;
-    viertel({name:"Sportpark Sued",x:0,z:236,w:220,d:84,achse:"x",boden:"rasen",
+    viertel({name:"Sportpark Sued",x:0,z:236,w:220,d:84,achse:"x",boden:"rasen",hof:"parkplatz",
       freiQuer:[FP_KREUZ_X],freiBreite:20,
       /* 🐛 anschluss war [0,146] — die SEEMITTE. Der Verbinder endete als Asphalt-
          zunge samt Mittelstreifen und Laterne mitten im Wasser (User: „wasser?").
@@ -8125,7 +8214,7 @@ setTimeout(function baueGebaeude(){
        57 gueltige Plaetze; der stadtnaechste ist (160|220) mit r = 272, direkt neben dem
        Sportpark. Dessen Strasse laeuft auf der Mittelachse bei z = 236, das Ostende bei
        x = 90 — daher der kurze Anschluss dorthin statt quer ueber Land. */
-    viertel({name:"Chilbiplatz",x:160,z:220,w:150,d:90,achse:"x",boden:"platz",
+    viertel({name:"Chilbiplatz",x:160,z:220,w:150,d:90,achse:"x",boden:"platz",hof:"parkplatz",
       anschluss:[80,236],abstand:12,luecke:12,rand:14,
       bauten:[{file:"th12_bowlingbahn.glb",h:6, w:32.7,d:25.8},
               {file:"th12_casino.glb",     h:8, w:27.6,d:26.0},
@@ -8304,7 +8393,7 @@ setTimeout(function baueGebaeude(){
        ist 96 m BREIT (x 202…298), seine Strasse liegt nur in der Mitte. Bei 380 lag das Ostende dann im
        Fuss der Kuppe (456|-67). Jetzt x 370 / w 100 (320…420): 22 m hinter dem Gewerbe, vor der Kuppe
        (bei z -95 beginnt ihr Fuss erst bei x 410); sechs Bauten statt acht. */
-    viertel({name:"Neustadt",x:370,z:-140,w:100,d:90,achse:"x",boden:"platz",
+    viertel({name:"Neustadt",x:370,z:-140,w:100,d:90,achse:"x",boden:"platz",hof:"parkplatz",
       anschluss:[250.5,-140],anschlussT:true,abstand:8,luecke:6,rand:8,   /* anschlussT: Gegenstueck zu Gewerbe.nachbarn */
       bauten:[{file:"th10_rathaus.glb",        h:12,w:20.3,d:17.9},
               {file:"th10_bibliothek.glb",     h:10,w:22.4,d:17.9},
@@ -8333,10 +8422,27 @@ setTimeout(function baueGebaeude(){
       fest9("nf_generator.glb",3,tx+36-14.6,0,tz-12-10.75,0);        /* Ursprung bei +14,6/+10,75 → Box-Mitte (tx+36|tz-12) */
       bau("nf_drone.glb",4,tx+20,5,tz+30,0,false,function(w){w.userData.fest=1;w.userData.nieAusblenden=true;w._bewegt=true;},true);
     })();}
+    /* 🏡 SONNMATT — das erste WOHNQUARTIER (User: "bestehende quartiere ordnen und ergaenzen, dann neues quartier").
+       Bisher gab es ausserhalb des Rings nur Zweckviertel (Gewerbe, Sport, Zoo, Flughafen …); gewohnt wurde nur in den
+       Zeilen am Ring. Sonnmatt ist nach den Regeln gebaut, die Runde 1 dem Baukasten gegeben hat: Wohnstrasse mit
+       Allee, Haeuser mit der Schauseite an der Strasse, hinter jedem Haus ein Garten mit Hecke, am Eingang das
+       Quartiercafe. Lage: gerade Verlaengerung der Neustadt-Strasse nach Osten (ihr Ostende liegt bei x 420);
+       die Platte endet bei z -100, zwei Meter vor dem Huegel im Suedosten (Lageplan k_neustadt).
+       Acht Bauten statt vierzehn: jedes Modell hat 10 000 bis 26 000 Dreiecke, und alle stehen zugleich im Bild. */
+    viertel({name:"Sonnmatt",x:485,z:-140,w:110,d:80,achse:"x",boden:"rasen",hof:"garten",
+      anschluss:[420,-140],anschlussGerade:true,abstand:6,luecke:7,rand:9,
+      bauten:[{file:"th37_cafe.glb",           h:6.74,w:9.7, d:10.2},
+              {file:"th7_reihenhaus_modul.glb",h:6.4, w:6.0, d:8.0},
+              {file:"th7_reihenhaus_modul.glb",h:6.4, w:6.0, d:8.0},
+              {file:"th47_villa_giebel.glb",   h:9.0, w:7.5, d:7.4},
+              {file:"th7_reihenhaus_modul.glb",h:6.4, w:6.0, d:8.0},
+              {file:"th7_reihenhaus_modul.glb",h:6.4, w:6.0, d:8.0},
+              {file:"th7_reihenhaus_modul.glb",h:6.4, w:6.0, d:8.0},
+              {file:"th7_reihenhaus_modul.glb",h:6.4, w:6.0, d:8.0}]});
     /* 🏰 BURGDORF — Burg, Fachwerk, Schmiede, Saegewerk, Stall, Scheune, Windmuehle, Turm auf Kies.
        Anschluss: vom Westende der Zoo-Strasse (-285|-250, tatsaechliche Lage) 140 m nach Norden; der
        Zoo traegt dafuer nachbarn. Frei gemessen: x -460…-140, z -460…-330 (Berg -378|-244 endet bei -319). */
-    viertel({name:"Burgdorf",x:-300,z:-390,w:150,d:90,achse:"x",boden:"kies",
+    viertel({name:"Burgdorf",x:-300,z:-390,w:150,d:90,achse:"x",boden:"kies",hof:"garten",
       anschluss:[-285,-250],anschlussT:true,freiQuer:[-285],abstand:6,luecke:7,rand:12,   /* anschlussT: Gegenstueck zu Zoo.nachbarn */   /* freiQuer: der Turm stand sonst in der T-Einmuendung */
       bauten:[{file:"building_castle.glb",   h:22, w:21.6,d:23.5},
               {file:"bd_barn.glb",           h:7,  w:9,   d:9.6},
@@ -18340,11 +18446,19 @@ function unterholzRetten(){var n=0,M=new THREE.Matrix4(),v=new THREE.Vector3(),q
       var b=PROP_GRID[gx+"_"+gz];if(!b)continue;
       for(var i=0;i<b.length;i++){var p=b[i];if(p.inst)continue;var dx=x-p.x,dz=z-p.z,lx=dx*p.c-dz*p.s,lz=dx*p.s+dz*p.c;if(Math.abs(lx)<p.hw+r-KOERPER&&Math.abs(lz)<p.hd+r-KOERPER)return true;}}
     return false;}
-  scene.traverse(function(o){if(!o.isInstancedMesh)return;var d=(o.userData&&o.userData.datei)||"";if(!/^wald_(fels|busch|farn|stumpf|blume)/.test(d))return;
+  /* Ein Viertel kennt beim Bauen nur seine eigene Einmuendung: wo die Zufahrt eines spaeter gebauten Nachbarn seine
+     Baumreihe kreuzt, stand ein Alleebaum auf dem Asphalt (th-platz: 77,4|238,6). Darum hier, wenn alle Strassen liegen. */
+  var _S9=window._viertelSolver;
+  function aufStrasse(x,z){if(_S9&&_S9.fahrbahn&&_S9.fahrbahn(x-1,x+1,z-1,z+1))return true;
+    if(typeof STADT!=="undefined"&&STADT&&STADT.plan)for(var i=0;i<STADT.plan.roads.length;i++){var r=STADT.plan.roads[i],dx=r.b[0]-r.a[0],dz=r.b[1]-r.a[1],l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-r.a[0])*dx+(z-r.a[1])*dz)/l2));
+      if(Math.hypot(x-(r.a[0]+dx*t),z-(r.a[1]+dz*t))<r.w/2+0.4)return true;}
+    return false;}
+  scene.traverse(function(o){if(!o.isInstancedMesh)return;var d=(o.userData&&o.userData.datei)||"";if(!/^(wald_(fels|busch|farn|stumpf|blume)|allee_)/.test(d))return;
     var fels=d.indexOf("fels")>=0,geaendert=false;
     for(var i=0;i<o.count;i++){o.getMatrixAt(i,M);M.decompose(v,q,sc);if(sc.x<1e-4)continue;
-      var r=fels?Math.max(sc.x,sc.z)*0.8:0.45;
-      if(imBau(v.x,v.z)||imDing(v.x,v.z,r)){v.y=-40;o.setMatrixAt(i,M.compose(v,q,NULL));geaendert=true;n++;}}
+      /* mit Luft: ein Stamm oder Brocken, der ein Nachbarding beruehrt, klemmt die Figur dazwischen ein (th-hindernis «aus der Mitte heraus») */
+      var r=fels?Math.max(sc.x,sc.z)*0.8+0.45:(d.indexOf("allee_")===0?1.1:0.45);
+      if(imBau(v.x,v.z)||imDing(v.x,v.z,r)||aufStrasse(v.x,v.z)){v.y=-40;o.setMatrixAt(i,M.compose(v,q,NULL));geaendert=true;n++;}}
     if(geaendert)o.instanceMatrix.needsUpdate=true;});
   window._unterholzGeraeumt=(window._unterholzGeraeumt||0)+n;return n;}
 function imProp(x,z){var b=PROP_GRID[Math.floor(x/PROP_ZELLE)+"_"+Math.floor(z/PROP_ZELLE)];if(!b)return false;
@@ -21017,7 +21131,8 @@ try{var vorhandenerStand=JSON.parse(localStorage.getItem(SAVE)||"null");
    Spiel (MPs=null bei running), schrieb der 6-s-Autosave den KOOP-Stand in den
    SOLO-Slot und zerstoerte den Solo-Spielstand. Slot wird jetzt beim Start
    eingefroren (window._saveSlot in startGame). */
-function saveGame(){if(MPs&&!mpHost)return;try{var _s=snapshot();_s.zt=Date.now();localStorage.setItem(window._saveSlot||(MPs?"th_save_coop":SAVE),JSON.stringify(_s));}catch(e){}} /* Runde 103: zt = wann zuletzt gespielt, fuer "Willkommen zurueck" */ /* 🩹 Schwarm-P1: Host sichert Koop-Haus unter eigenem Slot — vorher zerstörte EIN Reload alles */
+function saveGame(){if(window._profilWechsel)return;   /* nach einem Profilwechsel laedt die Seite neu: der alte Stand im Speicher darf nicht ins neue Profil */
+  if(MPs&&!mpHost)return;try{var _s=snapshot();_s.zt=Date.now();localStorage.setItem(window._saveSlot||(MPs?"th_save_coop":SAVE),JSON.stringify(_s));}catch(e){}} /* Runde 103: zt = wann zuletzt gespielt, fuer "Willkommen zurueck" */ /* 🩹 Schwarm-P1: Host sichert Koop-Haus unter eigenem Slot — vorher zerstörte EIN Reload alles */
 function startGame(){
   /* ⚠️ Wer schneller ist als die 9-Sekunden-Marke, startet in eine unaufgewaermte
      Welt — genau in das Ruckeln, das _aufwaermen() verhindern soll. Darum hier
@@ -21183,7 +21298,7 @@ document.getElementById("sucheBtn").onclick=function(){
       gefunden.map(function(r,i){
         return "<button class='btn ghost' data-i='"+i+"'"+(r.voll?" disabled":"")+
                " style='display:block;width:100%;margin:0 0 6px;font-size:.92rem;padding:9px 14px;text-align:left"+(r.voll?";opacity:.45":"")+"'>"+
-               "🎮 "+String(r.name).replace(/[<>&]/g,"")+" · Raum "+r.code+" · "+r.spieler+"/2"+(r.voll?" (voll)":"")+"</button>";}).join("");
+               "🎮 "+String(r.name).replace(/[<>&]/g,"")+" · Raum "+r.code+" · "+r.spieler+"/"+MAX_SP+(r.voll?" (voll)":"")+"</button>";}).join("");
     Array.prototype.forEach.call(box.querySelectorAll("button[data-i]"),function(b){
       b.onclick=function(){var r=gefunden[+b.getAttribute("data-i")];if(!r.voll)beitreten(r.code);};});}
   MP.suche("traumhaus",{fund:function(r){gefunden.push(r);zeichne();},

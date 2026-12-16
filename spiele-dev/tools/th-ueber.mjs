@@ -8,7 +8,8 @@
  *   P  Paar: der Fuss des einen steckt mehr als 0,25 m im Fuss des anderen
  *   F  Fahrbahn: ein festes Ding (kein Baum, keine Lampe: die prueft th-platz) steht mit der Mitte auf der Fahrbahn
  *   W  Wand: ein kleines festes Ding steckt mehr als 0,6 m im Grundriss eines Gebaeudes ohne Tor
- * Rueckgabe 1, sobald P, F oder W einen Treffer hat. --alle druckt jede Stelle.
+ *   H  Hof im Hang: ein Garten oder Parkhof eines Viertels liegt in ansteigendem Gelaende (ueber 0,4 m)
+ * Rueckgabe 1, sobald P, F, W oder H einen Treffer hat. --alle druckt jede Stelle.
  */
 import { mitSonden, spielOeffnen, aufraeumen } from './th-lib.mjs'
 const args = process.argv.slice(2), alle = args.includes('--alle')
@@ -45,6 +46,11 @@ const SONDE = `function(){
       /* der Kasten gehoert einem Ding oder einer Gruppe (Brunnen, Marktstand-Reihe, Containerstapel): in seiner Mitte steht eines */
       var eigen=L.some(function(o){return Math.hypot(o.x-S.x,o.z-S.z)<0.8;});if(eigen)break;
       if(!S.door&&S.hw<=15&&S.hd<=15&&d>=0.6)R.W.push(nm(p)+" ("+d.toFixed(1)+" m tief im Kasten um "+S.x.toFixed(0)+"|"+S.z.toFixed(0)+")");break;}}});
+  /* H  Hof im Hang: Gaerten und Parkhoefe der Viertel (g._hoefe) duerfen nicht in ansteigendem Gelaende liegen */
+  R.H=[];R.hoefe=0;var bH=window._bergHoehe;
+  ((window._viertelSolver&&window._viertelSolver.VIERTEL)||[]).forEach(function(g){(g._hoefe||[]).forEach(function(h){R.hoefe++;if(!bH)return;var m=0;
+    for(var i=-2;i<=2;i++)for(var j=-2;j<=2;j++){var y=bH(h.x+i*h.w/4,h.z+j*h.d/4);if(y>m)m=y;}
+    if(m>0.4)R.H.push(g.name+": "+h.art+" @"+h.x.toFixed(0)+"|"+h.z.toFixed(0)+" ("+m.toFixed(1)+" m Gelaende)");});});
   R.geraeumt=window._unterholzGeraeumt|0;R.gerettet=window._gruenGerettet|0;return R;}`
 mitSonden(datei, { ueber: SONDE }, TMP)
 const { browser, page, jsFehler } = await spielOeffnen(TMP, { warten: 60000, viewport: { width: 480, height: 300 }, screen: { width: 1280, height: 900 } })
@@ -57,7 +63,8 @@ console.log(`feste Dinge mit Kasten: ${R.zahl} · Unterholz geraeumt: ${R.geraeu
 console.log(`P  Fuss in Fuss (> 0,25 m): ${R.P.length}`); R.P.slice(0, n).forEach((p) => console.log(`   ${p.t} m  ${p.a}  <->  ${p.b}`))
 console.log(`F  auf der Fahrbahn: ${R.F.length}`); R.F.slice(0, n).forEach((s) => console.log('   ' + s))
 console.log(`W  in einer Hauswand: ${R.W.length}`); R.W.slice(0, n).forEach((s) => console.log('   ' + s))
+console.log(`H  Hof im Hang (von ${R.hoefe} Gaerten und Parkhoefen): ${R.H.length}`); R.H.slice(0, n).forEach((s) => console.log('   ' + s))
 console.log(`JS-Fehler: ${jsFehler.length}`)
-const rot = R.P.length + R.F.length + R.W.length
+const rot = R.P.length + R.F.length + R.W.length + R.H.length
 console.log(rot ? `ROT: ${rot} Befunde` : 'GRUEN: nichts steht ineinander')
 process.exit(rot ? 1 : 0)
