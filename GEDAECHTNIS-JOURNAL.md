@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 17:20 · 📦↩️ LX1061 (Drohne #1061) in China zurückgegangen
+Betreiber: Kunde rief an, Mail «zurückgeschickt». CJ-Tracking EQKPT8613733586YQ (CJPacket EQ Sensitive): «Returned to Original depot» SHANGHAI 14.12. 16:39, Status «Unsuccessful Delivery»; CJ-Auftrag zeigt weiter SHIPPED. Danach (16.12. 09:12) CJ «Price Adjustment» + Ticket «Make Up Shipping Price Difference (Shipping Method Modification)», läuft 36 h bis ~17.12. 21:00 UTC → CJ will auf eine andere Linie umstellen und neu versenden; ohne Zahlung bleibt das Paket liegen. Betreiber-Schritt: CJ-Portal → Tickets → Differenz zahlen. Kundenentwurf (Antwort im Thread vom 13.12.: Neuversand, neue Nummer folgt, vor Weihnachten knapp, Storno+volle Erstattung auf Wunsch) liegt in Gmail-Entwürfe, nicht gesendet. Lehre: «SHIPPED» + Tracking heisst nicht unterwegs — Drohnen-/Akkusendungen können im Abgangslager zurückkommen; paket_waechter sollte «Returned to Original depot» als ⚠️ melden.
+
 ## 2026-12-16 🪜 Preisleitern nach dem Lauf 14:01: Wertleiter über den EK, Etikettendrucker, Gewindebohrer (Folgeaufgabe 20)
 
 - **Befund (Prüfer):** Senken nur der klaren Fälle (> 2× Sollpreis) kehrte Leitern um — faire/Grauzone-Varianten mit kleinerem EK blieben teurer als gesenkte grössere (Sofa 70×70 42.90 / 70×120 27.90, USB 64 GB 43.90 / 128 GB 28.90, Napf S 34.90 / M 23.90). Etikettendrucker «ab 30.90» = Etikettenpackung; Einzelbohrer M3–M10 als «Teile» 60.90 über dem 6er-Set 26.90.

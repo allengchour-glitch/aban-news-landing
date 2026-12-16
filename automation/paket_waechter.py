@@ -141,6 +141,11 @@ def befunde(eintrag, heute):
     out = []
     if not (eintrag.get("geprueft") or eintrag.get("quelle")):
         return out                      # nie gemessen → «unklar», kein Befund (30.11.: 11 Altsendungen waren sonst Fehlalarm «FRIST»)
+    # 16.12.2026 (#1061, GEMESSEN): CJ-Status «Unsuccessful Delivery», letzte Station «Returned to Original depot» SHANGHAI — Paket kam im
+    # Abgangslager zurück (Akku-Linie), CJ-Auftrag zeigt weiter SHIPPED. Der Kunde erfuhr es vor uns. Darum eigener Befund RUECKLAUF.
+    _rl = f"{eintrag.get('status') or ''} {eintrag.get('letzter_text') or ''}".lower()
+    if any(w in _rl for w in ("returned", "unsuccessful", "return to sender", "zurück an absender", "retour")):
+        out.append("RUECKLAUF")
     best = zeit_aus(eintrag.get("bestellt"))
     if best and werktage(best.date(), heute.date()) > FRIST_WT:
         out.append("FRIST")
@@ -362,6 +367,7 @@ def selbsttest():
     h = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
     gl("zugestellt → nichts", befunde({"zugestellt": True, "letzte_zeit": "2026-10-01T00:00Z", "bestellt": "2026-09-01T00:00:00Z"}, h), [])
     gl("erstattet → nichts", befunde({"erstattet": True, "geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-01T00:00Z", "bestellt": "2026-10-01T00:00:00Z"}, h), [])
+    gl("Rücklauf #1061", befunde({"geprueft": "2026-12-16T00:00Z", "status": "Unsuccessful Delivery", "letzter_text": "Returned to Original depot", "letzte_zeit": "2026-12-14T16:39Z", "bestellt": "2026-12-09T19:13:00Z"}, h), ["RUECKLAUF"])
     gl("Stillstand 8 T", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-22T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
     gl("frisch → nichts", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-28T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), [])
     gl("Frist > 21 WT", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-29T00:00Z", "bestellt": "2026-10-20T00:00:00Z"}, h), ["FRIST"])
