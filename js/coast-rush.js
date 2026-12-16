@@ -13339,6 +13339,7 @@ void main() {
     }
     menu.dataset.page = name;
     showDriver(name);
+    offerRoom(name);
     $('phoneRace').hidden = name !== 'race';
     $('phoneOnline').hidden = name !== 'online';
     $('phonePilot').hidden = name !== 'pilot';
@@ -14425,7 +14426,7 @@ void main() {
   };
   inspector.onchange = selectBody;
   $('inspectResume').onclick = () => $('pause').click();
-  $('inspectExit').onclick = () => (showroom ? closeGallery() : exit());
+  $('inspectExit').onclick = () => (showroom ? closeGallery() : requestExit());
   $('inspectRetry').onclick = $('crashStart').onclick = crashStart;
   $('inspectNext').onclick = () => {
     exercise.selectedIndex = (exercise.selectedIndex + 1) % exercise.options.length;
@@ -14435,6 +14436,7 @@ void main() {
   function pauseLabel() {
     checkBody();
     phonePauseUI();
+    showWaiting();
     $('pause').hidden = !!me || !!crashTrial?.over;
     $('pause').setAttribute('aria-pressed', String(!!S.pause));
     $('pause').setAttribute('aria-label', S.pause ? 'Weiterfahren' : 'Pause');
@@ -14644,6 +14646,8 @@ void main() {
     if (pressed & 3) edge &= ~3;
     edge |= pressed & 63;
     if (live && link?.open && (link.dataChannel?.bufferedAmount || 0) < 2000) {
+      // Bei einer längeren Rückfrage übernimmt wie bei einer Unterbrechung der Bot.
+      if (leaveDialog.open) return;
       // Stufenlose Lenkung begrenzen, aber Tastendruck und Loslassen sofort senden.
       if (
         !edge &&
@@ -14672,15 +14676,21 @@ void main() {
     }
   }
   function screen(on) {
+    if (!on && leaveDialog.open) leaveDialog.close();
     if (on) {
       $('garage').open = false;
       awardFX = null;
-      if (me) beginRide();
+      if (me) {
+        beginRide();
+        if (roomSave?.room === room && !roomSave.host && roomSave.race === S.id)
+          ride.id = roomSave.id;
+      }
     }
     closeDeck(false);
     preview = false;
     live = on;
     if (on) {
+      if (peer) checkpointOnline();
       if (orbitFailed) setupDriver();
       motion.id = -1;
       motion.pass = motion.celebration = 0;
@@ -14739,6 +14749,7 @@ void main() {
   }
   function exit(t) {
     checkpoint();
+    roomReady = false;
     crashTrial = null;
     ride = null;
     activeParts = zeroParts;
@@ -15193,6 +15204,7 @@ void main() {
       if (live && S.done) scoreRoom();
       else if (!live) raceGrid();
     }
+    if (peer && S.done) finishOnline();
     if (live && S.done) {
       saveTimes();
       finishRide();
@@ -15465,6 +15477,7 @@ void main() {
     const interval = now() - stamp;
     clearTimeout(waiting);
     me = v.i;
+    roomReady = true;
     stamp = now();
     if (v.list) {
       roomBoard = v.board;
@@ -15588,7 +15601,7 @@ void main() {
   function attach(c, id) {
     function add() {
       const key = c.metadata?.key;
-      if (id !== gen || typeof key !== 'string' || !/^[a-f0-9]{32}$/.test(key)) return c.close();
+      if (id !== gen || !validTicket(key)) return c.close();
       let i = slots.findIndex((m) => m?.key === key && (!m.until || now() < m.until));
       if (i < 1 && !live) i = eight((n) => n).find((n) => n && !peers[n]);
       if (!i || i < 1) {
@@ -15654,28 +15667,33 @@ void main() {
         const i = peers.indexOf(c);
         if (i < 1 || id !== gen || peers[i] !== c) return;
         peers[i] = null;
-        m.until = now() + 90;
-        if (!live) lobby();
+        m.until = now() + seatSeconds;
+        if (live) showWaiting();
+        else lobby();
       }
       c.on('close', drop);
       c.on('error', drop);
       watchConnection(c, drop);
-      if (live) broadcast();
-      else lobby();
+      if (live) {
+        showWaiting();
+        broadcast();
+      } else lobby();
     }
     if (c.open) add();
     else c.on('open', add);
   }
-  async function connect(host) {
+  async function connect(host, recovery = null) {
     if (peer || live || $('home').hidden) return;
-    if (!host && !validCode.test(codeField.value.trim().toUpperCase()))
+    if (!recovery && !host && !validCode.test(codeField.value.trim().toUpperCase()))
       return say('Bitte sechs Zeichen eingeben.');
-    if (!saveDriver(true)) return;
+    if (!recovery && !saveDriver(true)) return;
     driverName.blur();
     const rand = () => crypto.getRandomValues(new Uint32Array(1))[0];
-    room = host
-      ? Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rand() % 32]).join('')
-      : $('code').value.trim().toUpperCase();
+    room = recovery
+      ? recovery.room
+      : host
+        ? Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rand() % 32]).join('')
+        : codeField.value.trim().toUpperCase();
     $('code').blur();
     const id = ++gen,
       stop = (t) => {
@@ -15692,7 +15710,7 @@ void main() {
     $('seriesBoard').hidden = $('roomSettings').hidden = true;
     $('reward').hidden = $('toGarage').hidden = true;
     $('table').replaceChildren();
-    say('Verbinde …');
+    say(recovery ? 'Zurück in Raum ' + room + ' …' : 'Verbinde …');
     waiting = setTimeout(() => stop('Zeitüberschreitung. Code und Netzwerk prüfen.'), 20000);
     try {
       if (!window.Peer)
@@ -15710,8 +15728,12 @@ void main() {
       p.on('error', (e) => {
         if (host && e.type === 'webrtc') return;
         const msg = {
-          'peer-unavailable': 'Raum nicht gefunden. Prüfe den Code und ob der Gastgeber noch online ist.',
-          'unavailable-id': 'Dieser Raumcode ist belegt. Erstelle einen neuen Raum.',
+          'peer-unavailable': recovery
+            ? 'Der Gastgeber muss den Raum zuerst fortsetzen. Versuche es danach erneut.'
+            : 'Raum nicht gefunden. Prüfe den Code und ob der Gastgeber noch online ist.',
+          'unavailable-id': recovery
+            ? 'Der Raum ist noch belegt. Versuche es in ein paar Sekunden erneut.'
+            : 'Dieser Raumcode ist belegt. Erstelle einen neuen Raum.',
           network: 'Verbindung unterbrochen. Prüfe dein Netz und versuche es erneut.',
           webrtc: 'Keine direkte Verbindung möglich. Versuche es in einem anderen Netz.',
         };
@@ -15725,7 +15747,10 @@ void main() {
         if (id !== gen) return;
         if (host) {
           clearTimeout(waiting);
-          if (!live) lobby();
+          if (roomReady) return;
+          roomReady = true;
+          if (recovery) restoreHost(recovery);
+          else lobby();
           return;
         }
         if (link) return;
@@ -15744,7 +15769,12 @@ void main() {
         c.on('data', (v) => {
           if (id === gen) receive(v);
         });
-        const lost = () => stop('Verbindung beendet. Im selben Tab erneut beitreten.');
+        const lost = () =>
+          stop(
+            live
+              ? 'Verbindung unterbrochen. Sobald der Gastgeber wieder da ist, tippe auf „Online fortsetzen“.'
+              : 'Verbindung beendet. Im selben Tab erneut beitreten.',
+          );
         for (const e of ['close', 'error']) c.on(e, lost);
         c.on('open', () => watchConnection(c, lost));
       });
@@ -15763,7 +15793,7 @@ void main() {
     connect(false);
   };
   $('go').onclick = start;
-  $('leave').onclick = $('out').onclick = () => (bench ? finishBench(false) : exit());
+  $('leave').onclick = $('out').onclick = requestExit;
   // Der Code im Fragment bleibt beim Seitenaufruf im Browser. Erst der
   // ausdrückliche Beitritt baut die Verbindung mit dem Gastgeber auf.
   const codeField = $('code');
@@ -17728,7 +17758,7 @@ void main() {
       c.j <= (c.flight || 1.64) + 0.001
     );
   }
-  function checkedSave(value, account) {
+  function checkedSave(value, account, online = false) {
     const s = value?.state;
     if (
       !s ||
@@ -17740,7 +17770,7 @@ void main() {
       !integer(s.starter, 9) ||
       !s.starter ||
       !Number.isFinite(s.t) ||
-      s.t < 0 ||
+      s.t < (online ? -3 : 0) ||
       s.t > 1801 ||
       !Number.isFinite(s.end) ||
       s.end < 0 ||
@@ -17871,6 +17901,196 @@ void main() {
       },
     };
   }
+  // Nur der Gastgeber sichert die Physik. Gäste behalten ihren Platz über
+  // den bestehenden Schlüssel im selben Tab. Beides bleibt aus der Exportdatei.
+  const roomKey = 'coast4-online-v1',
+    seatSeconds = 300,
+    validTicket = (key) => typeof key === 'string' && /^[a-f0-9]{32}$/.test(key);
+  let roomSave = null,
+    keptInTab = true,
+    roomReady = false;
+  function checkedRoom(data) {
+    if (
+      !data ||
+      typeof data.room !== 'string' ||
+      !validCode.test(data.room) ||
+      !uid(data.id) ||
+      !integer(data.race) ||
+      !integer(data.track, 5)
+    )
+      return null;
+    if (data.host === false) {
+      const rid = 'aban-nitro-v4-' + data.room;
+      return validTicket(tickets[rid] || sessionStorage.getItem(rid)) ? data : null;
+    }
+    const s = data.state;
+    if (
+      data.host !== true ||
+      !s ||
+      s.done ||
+      s.a !== data.track ||
+      s.id !== data.race ||
+      !integer(s.cap, 7) ||
+      !Array.isArray(s.c) ||
+      !validGrid(s.drivers, s.c.length) ||
+      !Array.isArray(s.paints) ||
+      s.paints.length !== 8 ||
+      !s.paints.every(validPaint) ||
+      !Array.isArray(data.seats) ||
+      data.seats.length !== s.c.length ||
+      !data.seats.every((seat, i) =>
+        i && s.drivers[i]
+          ? seat && validTicket(seat.key) && validHelmet(seat.helmet)
+          : seat === null,
+      ) ||
+      !Array.isArray(data.scores) ||
+      !data.scores.every(
+        (entry) =>
+          Array.isArray(entry) &&
+          (entry[0] === 'host' || validTicket(entry[0])) &&
+          validPilot(entry[1]?.name) &&
+          integer(entry[1].score) &&
+          integer(entry[1].rounds) &&
+          integer(entry[1].wins),
+      )
+    )
+      return null;
+    const copy = checkedSave(
+      { id: data.id, state: s, parts: zeroParts, recording: null },
+      career,
+      true,
+    );
+    if (!copy) return null;
+    const state = { ...copy.state, id: s.id, drivers: s.drivers, cap: s.cap, paints: s.paints, pause: true };
+    return { ...data, state };
+  }
+  function readRoom() {
+    try {
+      return checkedRoom(JSON.parse(sessionStorage.getItem(roomKey)));
+    } catch {
+      return null;
+    }
+  }
+  function checkpointOnline() {
+    if (!roomReady || !live || !peer || !ride || S.done || !room) return;
+    roomSave = { host: !me, room, id: ride.id, race: S.id, track: S.a };
+    if (!me) {
+      roomSave.state = S;
+      roomSave.seats = S.c.map((c, i) =>
+        i && slots[i] ? { key: slots[i].key, helmet: slots[i].helmet } : null,
+      );
+      roomSave.scores = Array.from(season);
+    }
+    saveAt = S.t + 2;
+    try {
+      sessionStorage.setItem(roomKey, JSON.stringify(roomSave));
+      keptInTab = true;
+    } catch {
+      keptInTab = false;
+    }
+  }
+  function finishOnline() {
+    if (roomSave?.room !== room) return;
+    roomSave = null;
+    try {
+      sessionStorage.removeItem(roomKey);
+    } catch {}
+    $('resumeOnline').hidden = true;
+  }
+  function offerRoom(page) {
+    const button = $('resumeOnline');
+    button.hidden =
+      !roomSave ||
+      (page !== 'race' && page !== 'online') ||
+      (!$('invited').hidden && codeField.value !== roomSave.room);
+    $('phoneOnline').classList.toggle('returning', !button.hidden && !$('invited').hidden);
+    if (button.hidden) return;
+    const s = roomSave;
+    const label = s.host
+      ? 'Gastgeber · ' + (max(0, s.state.c[0].d) / 1000).toFixed(1).replace('.', ',') + ' km'
+      : 'Zurück ins Rennen';
+    put('savedRoom', s.room + ' · ' + names[s.track] + ' · ' + label);
+  }
+  function showWaiting() {
+    if (!live || !peer || me || !S.pause) return;
+    const total = S.drivers.filter(Boolean).length;
+    const count = peers.filter((c) => c?.open).length + 1;
+    const status = 'Raum ' + room + ' · ' + count + '/' + total + ' online' +
+      (keptInTab ? '' : ' · Speicher gesperrt');
+    put('pauseTrack', status);
+    if (!inspection.hidden) put('inspectTitle', status);
+  }
+  function restoreHost(data) {
+    S = data.state;
+    seq = max(seq, S.id);
+    mode = S.m;
+    $('mode').selectedIndex = mode;
+    $('handling').value = S.sport ? 'sport' : 'kart';
+    setupSteering();
+    onlineBots.value = String(S.cap);
+    if (S.c.length > 1 && !!S.chaos !== chaosEnabled) $('chaosSwitch').click();
+    loadout(S.starter);
+    season = new Map(data.scores);
+    slots = data.seats.map((seat, i) =>
+      seat
+        ? {
+            key: seat.key,
+            name: S.drivers[i],
+            paint: S.paints[i],
+            helmet: seat.helmet,
+            until: now() + seatSeconds,
+          }
+        : null,
+    );
+    peers = [];
+    track();
+    usePaint();
+    beginRecord(false);
+    activeParts = zeroParts;
+    ride = { id: data.id };
+    lastPrize = '';
+    screen(true);
+  }
+  $('resumeOnline').onclick = () => {
+    if (!roomSave || peer || live) return;
+    const data = checkedRoom(roomSave);
+    if (!data) {
+      say('Dieser Online-Spielstand ist nicht mehr verfügbar.');
+      return;
+    }
+    connect(data.host, data);
+  };
+
+  // Ein falscher Tipp darf weder den Raum schließen noch eine Fahrt beenden.
+  const leaveDialog = $('leaveDialog');
+  function requestExit() {
+    if (bench) return finishBench(false);
+    if (!roomReady) return exit();
+    if (leaveDialog.open) return;
+    reset();
+    if (live && link) input();
+    checkpointOnline();
+    const host = !me;
+    put('leaveRoom', 'RAUM ' + room);
+    put('leaveTitle', host ? 'Raum schließen?' : 'Raum verlassen?');
+    const hint = live
+      ? host
+        ? 'Alle werden getrennt. Öffne zuerst „Online fortsetzen“, damit deine Freunde wieder einsteigen können.'
+        : 'Ein Bot fährt weiter. Du kannst im laufenden Rennen fünf Minuten lang im selben Tab zurückkehren.'
+      : host
+        ? 'Damit schließt du den Raum für alle Fahrer.'
+        : 'Du verlässt den gemeinsamen Raum.';
+    put('leaveHint', hint + (live && !keptInTab ? ' Speicher gesperrt. Diese Seite nicht neu laden.' : ''));
+    put('confirmLeave', host ? (live ? 'Speichern und schließen' : 'Raum schließen') : 'Raum verlassen');
+    if (leaveDialog.showModal) leaveDialog.showModal();
+    else if (window.confirm(hint)) exit();
+  }
+  $('stayOnline').onclick = () => leaveDialog.close();
+  $('confirmLeave').onclick = () => {
+    leaveDialog.close();
+    exit();
+  };
+
   function resumeButton() {
     $('resume').hidden = $('saveHint').hidden = !saved;
     if (!saved) return;
@@ -17887,7 +18107,8 @@ void main() {
     );
   }
   function checkpoint() {
-    if (!live || !ride || peer || bench || S.t < 0 || S.done) return;
+    if (peer) return checkpointOnline();
+    if (!live || !ride || bench || S.t < 0 || S.done) return;
     const snapshot = { id: ride.id, state: S, recording, delta, parts: activeParts };
     saved = structuredClone(snapshot);
     saveAt = S.t + 6;
@@ -17935,7 +18156,6 @@ void main() {
     screen(true);
   }
   $('resume').onclick = resumeRace;
-  window.addEventListener('pagehide', checkpoint);
   function createBackup() {
     const data = {
       format: 'CoastRush4-v1',
@@ -18074,7 +18294,7 @@ void main() {
             if ((i & 31) === 31 && now() > until) break;
           }
         }
-        if (live && !bench && !crashTrial && !peer && S.t >= saveAt) checkpoint();
+        if (live && !bench && !crashTrial && S.t >= saveAt) checkpoint();
         if (live && peer && t - sent > 0.06) broadcast();
       }
     }
@@ -18097,6 +18317,7 @@ void main() {
   fennec.addEventListener('load', paintPreview);
   setupDriver();
   configureDrivers();
+  roomSave = readRoom();
   select();
   setupPhone();
   acceptInvite(location.hash || (includedRoom ? '#raum=' + includedRoom : ''));

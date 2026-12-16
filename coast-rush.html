@@ -16,7 +16,7 @@
   <meta property="og:title" content="Coast Rush 4 · Komm mit auf die Strecke!">
   <meta property="og:description" content="Öffne deine Einladung auf dem Handy. Wähle einen Spitznamen und fahre online mit bis zu acht Spielern.">
   <meta property="og:image" content="https://abannews.com/assets/coast-rush.webp?v=blitz11">
-  <link rel="stylesheet" href="/css/coast-rush.css?v=team12">
+  <link rel="stylesheet" href="/css/coast-rush.css?v=pit13">
 </head>
 <body>
 <canvas id="view">Für das Rennen braucht dein Browser Canvas.</canvas>
@@ -59,6 +59,10 @@
     </div>
     <p id="msg" role="status"></p>
     <section id="home">
+    <button type="button" id="resumeOnline" hidden>
+      <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 14a11 11 0 1 1 2 10M6 6v8h8"/><path d="m15 13 6 4-6 4Z"/></svg>
+      <span>Online fortsetzen<strong id="savedRoom"></strong></span>
+    </button>
     <div id="phoneRace">
     <button type="button" id="resume" hidden></button>
     <p id="saveHint" hidden>Ein neues Solorennen ersetzt die gespeicherte Fahrt nach dem Countdown.</p>
@@ -237,6 +241,7 @@
       <p>Lenke links und bremse rechts. Tippe auf dein Extra, um es einzusetzen, oder auf die Reserve, um die beiden zu tauschen.</p>
       <p>Der Gastgeber wählt das Start-Extra für alle. Phantom schützt vor Schaden und gibt beim knappen Überholen Turbo. Die Wagen bleiben auch mit Schild oder Phantom fest. Ein Schild oder ein gut getimter Sprung schützt vor Wirbel und Welle. An Gabelungen gibt dir Türkis einen Schild und Violett führt zur Rampe.</p>
       <p>Erstelle unter „Online“ einen Raum. Tippe auf „Per WhatsApp einladen“ und kehre danach ins Spiel zurück. Wer den Link öffnet, kann direkt ein Profil anlegen und beitreten. Alternativ lässt sich der Code unter „Online“ eingeben.</p>
+      <p><b>Online fortsetzen</b> · Lass den Spiel-Tab offen. Nach einem Neuladen tippt der Gastgeber zuerst auf „Online fortsetzen“. Das Rennen wartet in der Pause, bis die anderen wieder da sind und der Gastgeber weiterfährt. Als Gast kannst du im selben Tab zurückkehren. Während du weg bist, fährt ein Bot deinen Wagen. Dein Platz bleibt im laufenden Rennen fünf Minuten reserviert.</p>
     </details>
     <details id="settings">
       <summary>Effekte, Grafik und Bestfahrt</summary>
@@ -427,6 +432,13 @@
   <input type="range" id="motorLevel" min="0" max="100" value="73">
   <div class="deckFoot"><span id="radioStatus" role="status"></span><button type="button" id="muteDeck">Ton ausschalten</button></div>
 </section>
-<script src="/js/coast-rush.js?v=team12"></script>
+<dialog id="leaveDialog" aria-labelledby="leaveTitle" aria-describedby="leaveHint">
+  <small id="leaveRoom"></small>
+  <h2 id="leaveTitle">Raum verlassen?</h2>
+  <p id="leaveHint"></p>
+  <button type="button" id="stayOnline" autofocus>Im Spiel bleiben</button>
+  <button type="button" id="confirmLeave">Raum verlassen</button>
+</dialog>
+<script src="/js/coast-rush.js?v=pit13"></script>
 </body>
 </html>
