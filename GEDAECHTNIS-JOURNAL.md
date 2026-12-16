@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~21:40 UTC · 📅 Metricool-Lücken: drei Fehlalarme, ein echter Engpass
+- **Fehlalarme:** (1) Planer-Wache verlangte `tiktokData.autoPublish` — Metricool setzt es nie, 21 TikToks ohne Feld wurden veröffentlicht → TikTok zählt mit dem Post-Flag. (2) Threads ohne Format seit Bild-Beiträge aus → nicht mehr erwartet. (3) `ERSETZE_ID` (PUT) gibt eine NEUE Metricool-Id → 13 Slots «fehlten», Prüfer- und Abgleich-Schutz sperrten; `ersatz_adoptieren()` übernimmt die neue Id bei eindeutigem Termin+Netz.
+- **Echter Engpass:** Video-Vorrat 0; `FORMAT_RANG` gab jedes Reel an TikTok in 6 Tagen statt an YouTube/IG/FB morgen → Slots in 48 h haben jetzt Vorrang. Karussell-Bauer brach bei einem Fehlbau ab (4× dasselbe Produkt, 0 Sets) → probiert weiter; 3 Sets gebaut und 20.–22.12. geplant.
+- **Lehre:** Wer einen Planer-Eintrag ersetzt, ändert dessen Id — jeder Plan, der Ids führt, braucht eine Adoption nach Termin+Netz. Bericht `dropship/METRICOOL-LUECKEN-1612.md`.
+
 ## 2026-12-16 ~21:45 UTC · 🔌 Elektronik-Faktenblock als Tagesjob
 - **Getan:** `automation/elektronik_specs_tag.py` (Aufseher-Block «ELEKTRONIK-FAKTENBLOCK», 02:00–04:00 UTC, Deckel 250/Tag, CJ-Konto 2, Tests rot = kein Lauf, Schloss + Tagesmarke + Ledger, Wachhund 30 s nach der Schlusszeile gegen den Hänger vom 16.12.). Ampel «ELEKTRONIK-SPECS-TAG» in `tools/taegliche_pruefungen.py`. Trockenlauf grün; erster echter Lauf 17.12. ~02:00 UTC. → `dropship/ELEKTRONIK-SPECS-1612.md` «Tagesjob»
 - **Lehre:** Ein Listen-Lauf über `LISTE=` geht am Ledger von `cj_specs_backfill.mjs` vorbei. Ohne eigenes «schon versucht»-Ledger kostet jeder Tag dieselben ausgeschöpften Seiten erneut CJ-Aufrufe; im Trockenlauf waren das alle 51 besuchten Seiten. Darum quittiert der Tagesjob jede Ergebniszeile sofort und sperrt sie für 45 Tage. Der Aufseher braucht keinen Neustart von Hand: `engine_keepalive.sh` ersetzt ihn bei geänderter Prüfsumme von selbst.
