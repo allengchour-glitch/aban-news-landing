@@ -1396,17 +1396,24 @@ rasen.rotation.x=-Math.PI/2;rasen.position.y=-0.05;rasen.receiveShadow=true;scen
 (function bodenVariation(){
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
   var BLOT=[[52,84,36],[92,120,48],[40,66,28],[150,148,88],[112,92,60],[70,104,42]];
-  function blotchTex(n,aMax){var cv=document.createElement("canvas");cv.width=cv.height=512;var c=cv.getContext("2d");
-    for(var i=0;i<n;i++){var x=rnd()*512,y=rnd()*512,r=30+rnd()*85,t=BLOT[(rnd()*BLOT.length)|0];
+  /* 🌿 Eigene Palette fuer die Wiese am Grundstueck: die gemischte BLOT-Palette enthaelt
+     Stroh und Erde. 46 Flecken ueberlagern sich dort zu einem grauen Schleier — die
+     Wiese kam als Mint heraus statt als Gruen. Hier nur Gruentoene, hell bis dunkel. */
+  var BLOT_WIESE=[[24,78,18],[52,116,26],[18,60,14],[78,126,30],[34,92,22],[60,104,20]];
+  function blotchTex(n,aMax,pal){pal=pal||BLOT;var cv=document.createElement("canvas");cv.width=cv.height=512;var c=cv.getContext("2d");
+    for(var i=0;i<n;i++){var x=rnd()*512,y=rnd()*512,r=30+rnd()*85,t=pal[(rnd()*pal.length)|0];
       var g=c.createRadialGradient(x,y,2,x,y,r);var a=(0.12+rnd()*aMax);
       g.addColorStop(0,"rgba("+t[0]+","+t[1]+","+t[2]+","+a.toFixed(2)+")");
       g.addColorStop(1,"rgba("+t[0]+","+t[1]+","+t[2]+",0)");
       c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.283);c.fill();}
-    return new THREE.CanvasTexture(cv);}
+    /* Farben im Canvas sind sRGB. Ohne diese Angabe liest three.js sie als linear und
+       hellt sie beim Ausgeben auf: aus Gruen wurde ein blassgrauer Schleier ueber der
+       ganzen Wiese (gemessen: schwarzer Rasen kam mit 104|117|114 heraus). */
+    var tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;return tx;}
   function overlay(w,h,y,tex){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
     _standardMat({map:tex,transparent:true,roughness:1,depthWrite:false}));
     m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m;}
-  overlay(GW*CS+60,GH*CS+60,-0.035,blotchTex(46,0.3)); // nahe Wiese — traegt jetzt die grossflaechige Variation
+  overlay(GW*CS+60,GH*CS+60,-0.035,blotchTex(46,0.3,BLOT_WIESE)); // nahe Wiese — traegt jetzt die grossflaechige Variation
   /* 🌱 MAEHSTREIFEN auf dem Baugrundstueck. Es ist die groesste zusammenhaengende
      Flaeche der Karte und das Erste, was man beim Start sieht — und es war ein
      einziges gleichmaessiges Gruen. Streifen wie nach dem Rasenmaeher geben ihm
@@ -3523,7 +3530,11 @@ function updRauch(dt){if((++_rauchFrame&1))return;var pp=rauchGeo.attributes.pos
 })();
 // ---- Wetter & Jahreszeiten ----
 var wetter="sonne";
-var SAISON=[["Frühling",0xb8e0a0,"i-blossom"],["Sommer",0xaecf7d,"i-sun"],["Herbst",0xe8c088,"i-leaf"],["Winter",0xdfe8f2,"i-snow"]]; // gruener Tint gegen Stroh-Look
+/* 🌿 Umgebung (Dez. 2026): Fruehling und Sommer satter. Gemessen im Bild (Sonne, 10:30):
+   das Grundstueck kam mit 0xb8e0a0 als graues Mint (151|181|149) heraus, der Park daneben
+   als Gruen (155|191|123). Die Kachel wird linear gelesen und sRGB ausgegeben, darum
+   braucht der Tint deutlich weniger Rot und Blau, als man am Hexwert erwartet. */
+var SAISON=[["Frühling",0x7fc45c,"i-blossom"],["Sommer",0x86b84e,"i-sun"],["Herbst",0xe8c088,"i-leaf"],["Winter",0xdfe8f2,"i-snow"]]; // gruener Tint gegen Stroh-Look
 function calcSaison(){return Math.floor((tag-1)/5)%4;}
 /* ❄️ Der Winter faerbte bisher nur den Rasen um. Jetzt haengt auch der Wintermarkt
    daran (Aufbau weiter unten, `_winterTeile`) — er steht nur in Saison 3 und ist die
@@ -4370,7 +4381,7 @@ if(THREE.GLTFLoader){["lp_tree.glb"].forEach(function(){
     g9.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
     g9.computeVertexNormals();return g9;})(),
       tuftMat=_standardMat({roughness:1,metalness:0,envMapIntensity:0.2,side:THREE.DoubleSide});
-  var NT=430,tuft=new THREE.InstancedMesh(tuftGeo,tuftMat,NT);tuft.receiveShadow=true;tuft.castShadow=false;
+  var NT=900,tuft=new THREE.InstancedMesh(tuftGeo,tuftMat,NT);tuft.receiveShadow=true;tuft.castShadow=false;
   var ti=0,c=new THREE.Color();
   for(var g=0;g<NT*3&&ti<NT;g++){
     var x=(Math.random()*2-1)*LX,z=(Math.random()*2-1)*LZ;
@@ -4389,10 +4400,10 @@ if(THREE.GLTFLoader){["lp_tree.glb"].forEach(function(){
   var flGeo=new THREE.SphereGeometry(0.11,6,5),
       flMat=_standardMat({roughness:0.7,metalness:0,transparent:true,opacity:1});
   window._flMat=flMat; // nachts ausfaden (sonst Rausch-Sprenkel im Dunkeln)
-  var NF=85,fl=new THREE.InstancedMesh(flGeo,flMat,NF);
+  var NF=260,fl=new THREE.InstancedMesh(flGeo,flMat,NF);
   var FCOL=[0xffd94a,0xff7ab0,0xb98cff,0xff5a4a,0xffe08a,0xffffff,0xffd94a,0xff7ab0,0xffb347,0xe86aa0]; // Weiss nur 1/10
   var fi=0;
-  var FC=[];for(var cz9=0;cz9<12;cz9++)FC.push([(Math.random()*2-1)*LX,(Math.random()*2-1)*LZ]);
+  var FC=[];for(var cz9=0;cz9<30;cz9++)FC.push([(Math.random()*2-1)*LX,(Math.random()*2-1)*LZ]);
   function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)*2;}
   for(var g2=0;g2<NF*4&&fi<NF;g2++){
     var C9=FC[(Math.random()*FC.length)|0];
