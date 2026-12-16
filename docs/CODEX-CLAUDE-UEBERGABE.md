@@ -1,5 +1,23 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## KI-Monitor vor der Übergabe einzeln prüfen · 16.12.2026
+
+QUELLE Main fc188d883, PR #3409 und Übergabe R476. GEMESSEN mit
+Testdaten blieb nach einem Auftragswechsel die alte Datei neben der
+neuen liegen. Nach einem Schreibabbruch enthielt der Verlauf bereits die
+Messung, während die Datei noch ein Entwurf war.
+
+Der [private Aufruf](../monitor/README.md) mit `--stripe uebergabe` und
+`--auftrag` gleicht die gewählte Datei mit dem aktuellen Monatsbericht
+ab. Er kontrolliert die Eindeutigkeit der lokalen Zuordnungen und liest
+nur für den gewählten Auftrag Checkout und Abo erneut. Die Prüfkopie
+entsteht in einem eigenen Ordner. Frühere Kopien bleiben erhalten.
+Kein Versand und keine Modellanfrage bei der Übergabe.
+
+GEMESSEN mit simulierten Daten 18 Übergabefälle bestanden. Mit dem
+Stripe-SDK ergaben 14 weitere Fälle eine gültige Kopie und 13 Sperren.
+Echte Kontozuordnung, Zustellung und finanzielle Wirkung bleiben offen.
+
 ## KI-Monitor bei unterbrochener Antwortreihe · 15.12.2026
 
 QUELLE Main be86fb6cf, Übergabe R468 und Abgleich aus PR #3401.

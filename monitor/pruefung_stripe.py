@@ -1,5 +1,6 @@
 """Offline-Gegenproben im normalen Monitorlauf. Keine Stripe-Zugangsdaten nötig."""
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
+from datetime import date
 from io import StringIO
 import json
 from pathlib import Path
@@ -188,3 +189,127 @@ class StripeAbgleichTest(unittest.TestCase):
             self.starten()
         self.live.assert_called_once()
         self.suche.assert_called_once()
+
+    def uebergabe(self, auftrag="intern"):
+        report.main(self.args + ["--stripe", "uebergabe", "--auftrag", auftrag])
+
+    def test_uebergabe_nur_fuer_den_gewaehlten_auftrag(self):
+        zweite = dict(self.abo, id="zweite", stripe_abo="sub_Zwei", firma="Anderer Betrieb")
+        self.datei.write_text(json.dumps([self.abo, zweite]))
+        sessions, vertrag = antworten(zweite, stripe.monitor_link())
+        erste = self.suche.return_value.to_dict.return_value
+        self.suche.return_value.to_dict.side_effect = [erste, sessions, sessions]
+        self.abruf.return_value.to_dict.side_effect = [self.vertrag, vertrag, vertrag]
+        self.live.return_value = dict(live=False, genannt=False, einschaetzung="Test")
+        self.starten()
+        quelle, = (self.root / "ausgabe").glob("zweite-*.html")
+        (quelle.parent / "alt.html").write_text("Veralteter Bericht")
+        vorher = (self.root / "verlauf.json").read_bytes()
+        self.uebergabe("zweite")
+        ordner, = self.root.glob("uebergabe-*")
+        kopie, = ordner.iterdir()
+        self.assertEqual(kopie.name, quelle.name.replace("zweite-", "bericht-"))
+        self.assertEqual(kopie.read_bytes(), quelle.read_bytes())
+        self.assertIn("Anderer Betrieb", kopie.read_text())
+        self.assertNotIn("Testbetrieb", kopie.read_text())
+        self.assertEqual((self.root / "verlauf.json").read_bytes(), vorher)
+        self.assertEqual(ordner.stat().st_mode & 0o077, 0)
+        self.assertEqual(kopie.stat().st_mode & 0o077, 0)
+        self.assertEqual(self.live.call_count, 2)
+        self.assertEqual([a.args[0] for a in self.abruf.call_args_list], ["sub_Muster", "sub_Zwei", "sub_Zwei"])
+        self.assertIn(ordner.name, self.log.getvalue())
+        for privat in (zweite["stripe_abo"], zweite["email"], "cus_Demo", "in_Demo"):
+            self.assertNotIn(privat, self.log.getvalue() + kopie.read_text())
+
+    def test_uebergabe_gesperrt_bei_abgelaufenem_abgleich_oder_lesefehler(self):
+        self.starten()
+        self.uebergabe()
+        ordner, = self.root.glob("uebergabe-*")
+        with patch.dict(self.rechnung, {"status": "open"}), self.assertRaises(SystemExit):
+            self.uebergabe()
+        self.suche.side_effect = RuntimeError("429 Privat")
+        with self.assertRaises(SystemExit):
+            self.uebergabe()
+        self.assertEqual(list(self.root.glob("uebergabe-*")), [ordner])
+        self.assertEqual(self.suche.call_count, 4)
+        self.assertNotIn("429 Privat", self.log.getvalue())
+        self.live.assert_called_once()
+
+    def test_entwurf_nach_schreibabbruch_erst_nach_wiederaufbau_uebergeben(self):
+        self.live.return_value = None
+        self.starten()
+        with self.assertRaises(SystemExit):
+            self.uebergabe()
+        self.live.return_value = dict(live=False, genannt=True)
+        schreiben = report.atomar
+
+        def abbruch(ziel, text):
+            if ziel.suffix == ".html":
+                raise OSError("Test")
+            schreiben(ziel, text)
+
+        with patch.object(report, "atomar", side_effect=abbruch), self.assertRaises(SystemExit):
+            self.starten()
+        with self.assertRaises(SystemExit):
+            self.uebergabe()
+        self.assertFalse(list(self.root.glob("uebergabe-*")))
+        self.starten()
+        self.uebergabe()
+        self.assertEqual(len(list(self.root.glob("uebergabe-*/*.html"))), 1)
+        self.assertEqual(self.live.call_count, 2)
+
+    def test_uebergabe_lehnt_fremde_fehlende_und_verknuepfte_dateien_ab(self):
+        self.starten()
+        html, = (self.root / "ausgabe").glob("*.html")
+        original = self.root / "original.html"
+        html.rename(original)
+        with self.assertRaises(SystemExit):
+            self.uebergabe()
+        html.write_text("Anderer Bericht")
+        with self.assertRaises(SystemExit):
+            self.uebergabe()
+        html.unlink()
+        html.symlink_to(original)
+        with self.assertRaises(SystemExit):
+            self.uebergabe()
+        self.assertFalse(list(self.root.glob("uebergabe-*")))
+        self.live.assert_called_once()
+
+    def test_uebergabe_nur_mit_passendem_auftrag_und_monat(self):
+        with patch.object(report, "date") as datum:
+            datum.today.return_value = date(2026, 11, 30)
+            self.starten()
+            for falsch in (["--stripe", "uebergabe"], ["--auftrag", "intern"],
+                           ["--stripe", "berichte", "--auftrag", "intern"],
+                           ["--stripe", "uebergabe", "--auftrag", "fremd"]):
+                with self.subTest(falsch=falsch), self.assertRaises(SystemExit):
+                    report.main(self.args + falsch)
+            datum.today.return_value = date(2026, 12, 1)
+            with self.assertRaises(SystemExit):
+                self.uebergabe()
+        self.assertFalse(list(self.root.glob("uebergabe-*")))
+        self.live.assert_called_once()
+
+    def test_uebergabe_schreibfehler_hinterlaesst_keine_teilkopie(self):
+        self.starten()
+        with patch.object(report, "atomar", side_effect=OSError("Test")), self.assertRaises(SystemExit):
+            self.uebergabe()
+        self.assertFalse(list(self.root.glob("uebergabe-*")))
+        self.uebergabe()
+        self.assertEqual(len(list(self.root.glob("uebergabe-*/*.html"))), 1)
+        self.live.assert_called_once()
+
+    def test_uebergabe_mehrdeutige_auswahl_stoppt_vor_stripe(self):
+        self.starten()
+        self.leser.reset_mock()
+        for extra in (["--auftrag", "andere"], ["--datenordner", str(self.root)], ["--stripe", "berichte"]):
+            with self.subTest(extra=extra), self.assertRaises(SystemExit):
+                report.main(self.args + extra + ["--stripe", "uebergabe", "--auftrag", "intern"])
+        self.leser.assert_not_called()
+        self.datei.write_text(json.dumps([self.abo, dict(self.abo, id="doppelt")]))
+        self.suche.reset_mock()
+        with self.assertRaises(SystemExit):
+            self.uebergabe()
+        self.suche.assert_not_called()
+        self.assertFalse(list(self.root.glob("uebergabe-*")))
+        self.live.assert_called_once()

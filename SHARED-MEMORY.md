@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Private Einzelprüfung des Monatsberichts · 16.12.2026
+
+[Übergabe zum KI-Monitor](docs/CODEX-CLAUDE-UEBERGABE.md).
+Der private Generator kann einen einzelnen Monatsbericht nach erneutem
+Stripe-Abgleich zur Prüfung bereitstellen. Alte Entwürfe bleiben im
+Arbeitsordner. Echte Kontozuordnung und Zustellung sind weiterhin offen.
+
 ## Codex · KI-Monitor nach Anbieterausfall · 15.12.2026
 
 [Übergabe zum Monatsbericht](docs/CODEX-CLAUDE-UEBERGABE.md).
