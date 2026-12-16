@@ -21101,3 +21101,13 @@ off-shoulder-gestreiftes-kurzarmkleid-615800	2608041245531616500	16	11.64	ok	lan
 elegantes-damenkleid-mit-geometrischem-muster-604700	2608041129101605300	16	9.29	ok	landeseite
 bohemian-kleid-mit-v-ausschnitt-613600	2608041119471614500	16	10.55	ok	landeseite
 chiffon-maxi-abendkleid-mit-one-shoulder-desig-611500	2608040759391612100	16	11.00	ok	landeseite
+cardigan-shirt-618600	2608041344421619300	16	9.29	ok	landeseite
+corduroy-freizeitbluse-fur-damen-631400	2608041343011632000	16	9.29	ok	landeseite
+romantische-chiffon-bluse-mit-spitze-635500	2607311137101636100	16	7.43	ok	landeseite
+spitzenbluse-mit-lochstickerei-617600	2607310522041619800	16	7.84	ok	landeseite
+retro-polka-dot-langarmshirt-mit-stehkragen-613000	2607310157481613700	16	7.12	ok	landeseite
+loose-fit-daunen-kapuzenweste-fur-herren-610200	2608040808121610800	16	14.50	ok	landeseite
+herren-hoodie-mit-stehkragen-und-reissverschlu-604600	2608050221261605200	16	9.94	ok	landeseite
+luftiges-kurzarm-stricktop-fur-herren-600400	2608050203541601100	16	8.35	ok	landeseite
+business-laptop-rucksack-wasserdicht-635100	2608040924361635900	16	24.30	ok	landeseite
+wasserdichter-gaming-rucksack-fur-freizeit-610700	2608040922081611300	16	22.96	ok	landeseite
