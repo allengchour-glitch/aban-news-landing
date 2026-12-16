@@ -2401,14 +2401,14 @@ input[type='text'],
 }
 #menu:not([data-page='race']),
 #menu:has(#home[hidden]),
-#menu:has(#resume:not([hidden])) {
+#menu:has(:is(#resume, #resumeOnline):not([hidden])) {
   grid-template-rows: minmax(0, 1fr) minmax(0, 64%) calc(var(--dock) + var(--bot));
 }
 #menu:not([data-page='race']) #phoneBanner small,
 #menu:not([data-page='race']) #phoneBanner h1,
 #menu:has(#home[hidden]) #phoneBanner h1,
 #menu:has(#home[hidden]) #phoneBanner small,
-#menu:has(#resume:not([hidden])) #phoneBanner :is(h1, small) {
+#menu:has(:is(#resume, #resumeOnline):not([hidden])) #phoneBanner :is(h1, small) {
   display: none;
 }
 #menu:has(#home[hidden]) #phoneDock,
@@ -2487,7 +2487,7 @@ input[type='text'],
   #menu,
   #menu:has(#home[hidden]),
   #menu:not([data-page='race']),
-  #menu:has(#resume:not([hidden])) {
+  #menu:has(:is(#resume, #resumeOnline):not([hidden])) {
     --dock: clamp(54px, 15dvh, 66px);
     --gap: clamp(6px, 2dvh, 11px);
     grid-template-columns: minmax(0, 1fr) minmax(0, calc(49% + var(--right)));
@@ -2533,7 +2533,7 @@ input[type='text'],
     grid-template-columns: 0 1fr;
     grid-template-rows: minmax(0, 1fr);
   }
-  #menu[data-page='race']:not(:has(#resume:not([hidden]))) #phonePanel {
+  #menu[data-page='race']:not(:has(:is(#resume, #resumeOnline):not([hidden]))) #phonePanel {
     display: flex;
     flex-direction: column;
   }
@@ -2555,7 +2555,7 @@ input[type='text'],
     font-size: 14px;
   }
   #menu:not([data-page='race']) #phoneBanner h1,
-  #menu:has(#resume:not([hidden])) #phoneBanner h1,
+  #menu:has(:is(#resume, #resumeOnline):not([hidden])) #phoneBanner h1,
   #menu:has(#home[hidden]) #phoneBanner h1 {
     display: block;
   }
@@ -3411,5 +3411,85 @@ input[type='text'],
   }
 }
 #menu #msg:empty {
+  display: none;
+}
+
+/* Den Online-Spielstand auch neben einer laufenden Solofahrt anbieten. */
+#menu #resumeOnline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  color: #041b2c;
+  background: linear-gradient(110deg, #88f6be, #65e6ff);
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1.2;
+}
+#resumeOnline svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#resumeOnline svg path + path {
+  fill: currentColor;
+}
+#savedRoom {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+#menu.typing #resumeOnline {
+  display: none;
+}
+#leaveDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 365px);
+  max-height: 92dvh;
+  overflow: auto;
+  color: white;
+  border-radius: 21px;
+  border: 1px solid #57d6ef80;
+  background: linear-gradient(145deg, #173656, #07152e 82%);
+  box-shadow: 0 14px 65px #0008;
+  padding: clamp(14px, 3.5dvh, 24px);
+  text-align: center;
+}
+#leaveDialog::backdrop {
+  background: #030d24b8;
+  backdrop-filter: blur(5px);
+}
+#leaveDialog h2 {
+  font-weight: 950;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  margin: 7px 0;
+}
+#leaveDialog p {
+  color: #d4e5ff;
+  margin-bottom: 15px;
+}
+#leaveDialog button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+}
+#stayOnline {
+  background: #ffcf43;
+  color: #081631;
+  font-weight: 900;
+}
+/* Bei derselben Einladung gibt es genau einen Weg zurück ins Rennen. */
+#phoneOnline.returning :is(#entry, #editOnline, #onlineIdentity) {
   display: none;
 }
