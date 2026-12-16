@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 22:41 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 23:39 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 174 · **107 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 20, keine: 3; Preisspanne > 2×: 15) · 1 CJ-Variante: 66 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 173 · **106 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 19, keine: 3; Preisspanne > 2×: 15) · 1 CJ-Variante: 66 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -48,7 +48,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kissenbezug aus Plüsch · 35 x 55 cm (`kissenbezug-aus-plusch-35-x-55-cm-629248`) | 35 | 26 | 5.56–6.08 | 17.90 | Carbon Grey-35x55cm Throw Pillow Cover, Carbon Grey-45x45cm Throw Pillow Cover, Carbon Grey-50x50cm Throw Pillow Cover, Cloud Grey-35x55cm Throw Pillow Cover |
 | Rundes Rattan-Hängesesselkissen (`rundes-rattan-hangesesselkissen-606800`) | 32 | 32 | 8.09–11.41 | 39.90 | Dark Brown Round Pad-120cm, Dark Brown Round Pad-105cm, Rainbow Purple Round Pad-120cm, Rainbow Purple Round Pad-105cm |
 | Schmuckarmband mit Perlenkette für iWatch (`schmuckarmband-mit-perlenkette-fur-iwatch-601152`) | 27 | 27 | 7.32–7.32 | 19.90 | Pearl Telescopic Chain-Iwatch 845mm, Pearl Telescopic Chain-Iwatch 841mm, Pearl Telescopic Chain-Iwatch Ultra49mm, Pearl Telescopic Chain-Iwatch 745mm |
-| Pure Color UV Gel-Nagelsticker (`pure-color-uv-gel-nagelsticker-333824`) | 23 | 19 | 2.69–2.69 | 15.90 | BSS0195-Paper Box Packaging, BSS0196-Paper Box Packaging, BSS0197-Paper Box Packaging, BSS0198-Paper Box Packaging |
 | Transparente Bauklötze für Kinder (`transparente-bauklotze-fur-kinder-489856`) | 22 | 19 | 11.58–47.2 | 31.90 | Rounded corners 15pcs, Square corner 25pcs, Round and square 25pcs, Rounded corner light 25pcs |
 | Augenbrauen- & Wimpernstempel für natürlichen Look (`augenbrauen-wimpernstempel-fur-naturlichen-loo-639300`) | 20 | 20 | 7.69–7.69 | 15.90 | Eyebrow-Color Ink Classic Black-Standard eyebrow, Eyebrow-Color Ink Classic Black-Natural eyebrows, Eyebrow-Color Ink Classic Black-Shooting Star Eyebrows, Eyebrow-Color Ink Classic Black-Xiao Omei |
 | Haarkurllinie (`haarkurllinie-612300`) | 20 | 20 | 8.13–8.13 | 27.90 | Pink 20mm-US, Pink 22mm-US, Pink 25mm-US, Pink 28mm-US |

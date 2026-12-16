@@ -21761,3 +21761,4 @@ retro-loose-straight-leg-jeans-fur-herren-638400	2608081601171639200	16	11.64	ok
 keramikbecher-603500	2608070927491605400	16	9.56	ok	landeseite
 herzformige-schmuckbox-620600	2608082340191621200	7	6.64	ok	landeseite
 reise-schmuckbox-mit-reissverschluss-622500	2608081502071623200	16	5.55	ok	landeseite
+front-trunk-aufbewahrungsbeutel-610200	2608040937371611100	16	24.59	ok	landeseite
