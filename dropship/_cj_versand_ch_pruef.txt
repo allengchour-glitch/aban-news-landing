@@ -21663,3 +21663,15 @@ lockenkleid-mit-unregelma-igem-saum-635200	2608061015551636000	16	8.54	ok	landes
 neckholder-bodycon-minikleid-mit-offener-rucke-618000	2608060743211618700	16	10.55	ok	landeseite
 elegantes-satin-abendkleid-mit-meerjungfrauen-622900	2608060635541623600	16	11.61	ok	landeseite
 tailliertes-langarm-kleid-mit-reverskragen-607100	2608060526021608200	16	12.50	ok	landeseite
+spitzenverziertes-shirt-mit-rundhals-605800	2608061006431606400	16	7.43	ok	landeseite
+elegante-jacquard-strickbluse-fur-damen-600200	2608050906241601100	16	6.40	ok	landeseite
+damen-langarm-bluse-mit-schleife-624300	2608050514361625400	16	7.80	ok	landeseite
+retro-letter-print-strickjacke-mit-kapuze-616700	2608060520461617400	16	9.29	ok	landeseite
+herren-kurzarmhemd-fur-strand-und-freizeit-600200	2608072357481600800	16	8.35	ok	landeseite
+retro-jacke-im-american-style-lockerer-schnitt-619900	2608080714351610500	16	10.85	ok	landeseite
+warmes-herren-sweatshirt-mit-rundhals-622800	2608080339031624000	16	9.94	ok	landeseite
+herren-langarmshirt-mit-farbblock-henley-630100	2608080853141630800	16	8.35	ok	landeseite
+herren-jacquard-rollkragenpullover-627300	2608071343411628600	16	11.16	ok	landeseite
+auge-massager-607800	2608070722541606700	7	10.27	ok	landeseite
+tragbarer-flaschenwarmer-mit-heiz-und-warmhalt-623700	2608070311481624400	7	12.09	ok	landeseite
+badezimmer-set-613800	2608060843501614400	16	9.69	ok	landeseite

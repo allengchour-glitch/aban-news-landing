@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 21:23 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 22:41 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-13` · gemessen 720 · **144 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 109, teilweise: 23, keine: 12; Preisspanne > 2×: 36) · 1 CJ-Variante: 576 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-13` · gemessen 719 · **143 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 109, teilweise: 22, keine: 12; Preisspanne > 2×: 36) · 1 CJ-Variante: 576 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -123,7 +123,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Bauklötze – Antike Burgturm-Set mit über 800 Teilen (`bauklotze-antike-burgturm-set-mit-uber-800-tei-002432`) | 4 | 4 | 3.92–7.91 | 24.90 | LZ8216 City Gate, LZ8217 Tower, LZ8218 Ancient building, LZ8219 Corner Building |
 | Holz-Puzzle Kugellabyrinth – 4 Module (`holz-puzzle-kugellabyrinth-4-module-260288`) | 4 | 4 | 35.6–35.6 | 61.90 | Lg501 hub-255X235X185CM, Lg502 base-255X235X185CM, Lg503 ladder-255X235X185CM, Lg504 fortress-255X235X185CM |
 | Bären-Kuschelkissen zum Schlafen (`baren-kuschelkissen-zum-schlafen-54f8c5`) | 4 | 0 | 2.49–2.49 | 16.90 | Bear, Panda, Rabbit, Lion |
-| Gesichtsmaske für Gesichtslifting – weiss (`gesichtsmaske-fur-gesichtslifting-weiss-87037e`) | 4 | 2 | 3.04–6.07 | 16.90 | Pink-1pc, Rose pink-2pc, Rose pink-1pc, Pink-2pc |
 | Elektrische Nagelfräse mit 6 Schleifköpfen (`elektrische-nagelfrase-mit-6-schleifkopfen-173248`) | 3 | 3 | 24.78–24.78 | 52.90 | Black-US, Pink-US, White-US |
 | Klapbarer Laptop-Ständer aus Aluminium (`klapbarer-laptop-stander-aus-aluminium-baa243`) | 3 | 1 | 10.56–31.68 | 58.90 | Silver-Q3 sets, Silver-Q1 set, Silver-Q2 sets |
 | Lidschattenpalette mit neun Farben (`lidschattenpalette-mit-neun-farben-033792`) | 3 | 3 | 2.61–2.61 | 16.90 | Shiba Inu Plate, Bichon Falcon, Cat plate |
