@@ -81,3 +81,4 @@ trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung:
 # 15.12. 18:40 UTC: trig_01Fhr9LUoToFCzbSW6HYmAXt GELÖSCHT (AHV-Rechnung bezahlt, Betreiber); neu trig_015afDrYBX3mCPNcYzAE2hsA | 2027-01-05T08:47:00Z | UID-Brief + ePortal AK prüfen, einmalig, diese Sitzung
 # 15.12. 23:15 UTC: trig_011ECXMe59RakPNdsz6nxVKK | 2026-12-29T09:20:00Z | Musik-A/B auswerten + Klaviyo XEGbTB Bot-Bounces/Klicks nachmessen
 # 2027-01-02T09:13:00Z	trig_01MwLKgMvouQwu57iqQ47kUp	Silvester-Reihe Startseite ausbauen (ZURUECK=1 LIVE=1 python3 dropship/silvester-1612/theme.py)
+trig_01M1eqqLvB5b7UNC5zTRTHey	einmal	2026-12-16T16:58:00Z	Weiter bis Verkauf (Schleife ~75 min)	luxestyle-erinnerungen-sicherung-t11
