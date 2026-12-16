@@ -2905,7 +2905,8 @@ fi
     if [ "$ESX_STD" = "02" ] || [ "$ESX_STD" = "03" ]; then
       if [ $(( $(date +%s) - $(stat -c %Y "$ESX" 2>/dev/null || echo 0) )) -gt 600 ]; then
         touch "$ESX"
-        ( cd "$REPO" && setsid bash -c "SCHARF=1 exec timeout 3500 python3 automation/elektronik_specs_tag.py" >> "$ESX" 2>&1 < /dev/null & )
+        # Prüfer 16.12.: 9>&- — sonst erbt der bis zu 1 h laufende Job die Aufseher-Sperre (fd 9) und blockiert einen Aufseher-Neustart.
+        ( cd "$REPO" && setsid bash -c "SCHARF=1 exec timeout 3500 python3 automation/elektronik_specs_tag.py" >> "$ESX" 2>&1 < /dev/null 9>&- & )
         echo "$(date -u +%H:%M) elektronik-specs-tag gestartet"
       fi
     fi

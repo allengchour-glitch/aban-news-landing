@@ -179,3 +179,12 @@ Ab jetzt arbeitet ein Tageslauf den Rest ab, statt dass jemand von Hand Listen b
 - **Erster echter Lauf:** 17.12.2026 zwischen 02:00 und 02:10 UTC. Rechnerisch bleiben dann noch etwa 14 Lauftage für den Rest, bei rund 240 neuen Blöcken am Tag.
 - **Nicht gebaut:** Die Ausdehnung von `gewicht_widerspruch_1612.py` auf den Rest. Sie bräuchte CJ-Daten ausserhalb des Zwischenspeichers. Bei Produkten **ohne** Block greift die neue Gewichtsregel im Tageslauf ohnehin. Alte Gewicht-Zeilen in bestehenden Blöcken bleiben, weil der Upgrade-Weg nie löscht.
 - **Rückweg:** Block im Aufseher löschen. Der Ledger und die Sicherung bleiben erhalten.
+
+## Prüfung Tagesjob (unabhängiger Prüfer, 16.12.2026 ~21:50 UTC) — bestanden mit 1 Korrektur
+- Trockenlauf selbst (`--jetzt --deckel 3`, ohne SCHARF): Tests grün, Katalog 0,5 h, Liste 3 (256 gesperrt), 3× [DRY] gesetzt, Exit 0, kein Ledger-/Markenschreiben.
+- Schloss: zweiter Start während Lauf → «läuft schon (Schloss belegt)», Exit 0. Ohne `--jetzt` um 21 UTC → «ausserhalb des Fensters», Exit 0.
+- SIGTERM (`timeout 5` mitten im Nachtrag): «SIGTERM — Nachtrag beendet», Node-Kind weg, kein verwaister Prozess.
+- Tests-Tor, Gegenprobe auf KOPIE (Symlink-Baum im Scratchpad, `cj_specs_test.mjs` absichtlich rot): Trockenlauf und `SCHARF=1 --deckel 300` → «⚠️ TESTS ROT — kein Lauf», Exit 2, nichts geschrieben.
+- ⚠️ **Korrigiert:** Der Startblock in `fixer_keepalive.sh` hatte kein `9>&-` → der bis zu 1 h laufende Job hätte die Aufseher-Sperre (fd 9) geerbt und einen Aufseher-Neustart blockiert (Hausregel 13.08.). `9>&-` ergänzt, Gegenprobe: Kind sieht fd 9 nicht mehr. Sicherung im Prüfer-Scratchpad.
+- Startkette: laufender Aufseher (seit 20:01) hat die ALTE Fassung (Prüfsumme weicht ab); er wird von der Keepalive-Routine `trig_01Uy3z…` (nächster Lauf 17.12. 00:11 UTC, vor dem Fenster) ersetzt — der Aufseher-eigene Keepalive läuft mit `OHNE_AUFSEHER=1` und ersetzt ihn NICHT. Feuert die Routine nicht, läuft der erste Tagesjob erst nach dem nächsten Aufseher-Neustart.
+- Nebenbefund: ein SCHARF-Handstart am 16.12. hätte wegen der 256 vorbefüllten Ledger-Zeilen (Datum 16.12.) sofort «Tagesdeckel erreicht» gemeldet und die Marke «fertig» geschrieben — für den 17.12. folgenlos; die beim Prüfen so entstandene Marke wurde wieder gelöscht.
