@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-16T07:45Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-16T08:47Z
 
-Aktive gescannt: 103 · ohne Kategorie: 103 · heute gesetzt: 84 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 44 · ohne Kategorie: 44 · heute gesetzt: 25 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- rustikaler-resin-pferdefigur-im-westernstil-618900 · Basteln & DIY → Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts
-- kurzarm-overall-mit-spitzenmuster-fur-madchen-014848 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- kleinere-quader-tasche-mit-dreidimensionalem-f-614976 · Taschen → Luggage & Bags
-- langer-casual-hoodie-mit-kapuze-und-knopfen-613400 · Herrenmode → Apparel & Accessories > Clothing
-- bullet-vakuumflasche-aus-edelstahl-350-ml-246272 · Elektronik → Electronics
+- puzzle-bauklotze-400-800-stuck-789888 · Spielzeug & Spiele → Toys & Games > Toys
+- wasserabweisender-camouflage-rucksack-618400 · Taschen → Luggage & Bags
+- transparenter-acryl-fotorahmen-6-zoll-609200 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- herren-crewneck-langarm-shirt-628000 · Herrenmode → Apparel & Accessories > Clothing
+- bauklotze-fur-wahrzeichen-kompatibel-mit-lego-366493 · Spass-Elektronik → Toys & Games > Toys > Building Toys
 
