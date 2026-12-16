@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 📣 **Karussell-Bauer kannte die Poster-Sperren nicht (rueckhol-Tag, gemeinsames Produkt-Ledger) → 5 tote «ready»-Sets verstopften den Vorrat, Vorrats-Block war auf «bis 30.11.» datiert. Jetzt gleiches Muster + Gleichlauf-Test `test_karussell_sperre.py`; Video-Vorrat (reels_seed 0 ready) bleibt der Engpass.** `dropship/SOCIAL-GESUNDHEIT-1612.md`
 - 2026-12-16 · ⌚ **Uhren ohne Warenkorb sind nicht zu teuer: 8 Uhren (≥3 S/14 T) geprüft, 0 Senkungen. Automatik 43.90 gegen Markt 63.87, Chronograph 35.90 gegen 39.77. Merchant hat für No-Name-Uhren keinen Benchmark; `shopping_top_products` liefert bei unklaren Begriffen eine allgemeine Liste. Werkzeug `uhren_preisvergleich.py` (Trockenlauf, noch kein Cron).** `dropship/UHREN-PREISVERGLEICH-1612.md`
 - 2026-12-16 · 🧾 **Kasse→Kauf 36 % (Handy 30 %), 9 echte Abbrüche/30 T, Klaviyo-Rückhol-Mail läuft; Warenkorb-Widerspruch «Versand wird beim Checkout berechnet» neben konkreter Versandzeile entfernt (DE+FR).** `dropship/KASSE-ABBRUCH-1612.md`
 - 2026-12-16 · 🔎 **Besuchte Produktseiten ohne Faktenblock: 18 der Top 40 (7 T), 132 von 300 (30 T); Rang 1 der Woche (Automatik-Uhr, 15 Sitzungen, 0 Warenkörbe) stand auf Zeile 1'708 der eingefrorenen Uhren-Liste. Regel `besucht_specs_vorn.py` (täglich → `_cj_specs_besucht.txt`, wird vom Nachtrag vor `_cj_specs_vorn.txt` gelesen).** `dropship/VERKAUFSKLASSE-1612B.md`

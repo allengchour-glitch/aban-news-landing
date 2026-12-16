@@ -52,6 +52,14 @@
 ## 2026-12-16 · 🧾 Kassen-Abbruch: Trichter, Rückhol-Mails, Versandsatz im Warenkorb
 30 T Menschen CH/LI: 1'367 Sitzungen → 77 Warenkorb (5,6 %) → 45 Kasse (58 %) → 16 Kauf (36 %); Handy Kasse→Kauf 30 %, Desktop 62 %. 14 abgebrochene Kassen, 9 echt (≈ CHF 553, alle mit Mail, 7 mit CH-Adresse, 4 davon ≥ CHF 50 = Abbruch bei Zahlung/Lieferdatum 4.–18. Jan). Klaviyo XEGbTB live, Bot-Filter seit 15.12. korrekt (nicht erneut angefasst). Handy-Kaufweg ohne kaputten Schritt; einziger eindeutiger Fehler: Warenkorb sagte «Gratis-Versand gesichert»/«CHF 4.90» UND «Versand wird beim Checkout berechnet» → 6 Locale-Schlüssel DE+FR auf «Preise in CHF.» (`automation/warenkorb_versandsatz_1612.py`, Sicherung `theme_backup/locales__*.vor-versandsatz-1612`, nachher per Kaufweg bestätigt). Lehre: Horizon-Standardsätze widersprechen eigenen Versandzeilen — nach jeder eigenen Versand-/Gratiszeile die Locale-Sätze im selben Block mitprüfen. Betreiber: Shopify-eigene Abbruch-Mail prüfen (Doppelversand). `dropship/KASSE-ABBRUCH-1612.md`
 
+## 2026-12-16 19:10 · 📣 Social-Gesundheit: Karussell-Bauer urteilte anders als der Poster
+72 h: IG 7, FB 5, TikTok 11, YouTube 5, Pinterest 3, Threads 0; 0 Fehlschläge; 7 T geplant: TikTok 6, IG 1, Pinterest 24, YouTube/FB 0.
+Video-Vorrat leer (reels_seed 0 ready). Karussell-Slots leer, weil 5 «ready»-Sets am Poster-Sperrtag `rueckhol-0907` scheiterten und das
+Vorrat-Tor sie mitzählte; Vorrats-Block war zudem auf «bis 30.11.» datiert. Regel: **Bauer prüft dieselben Sperren wie der Poster**
+(`tiktok_karussell.SPERR_MUSTER` = kanal_sperren.mjs + rueckhol, gemeinsames Ledger `_posted_produkte.txt` per `produkt_schluessel`),
+Gleichlauf-Test `automation/test_karussell_sperre.py`. Datierte Saison-Tore nie um ganze Blöcke legen, nur um die Saison-Variante.
+Bericht `dropship/SOCIAL-GESUNDHEIT-1612.md`.
+
 ## 2026-12-16 · 🎁 Gutschein LUKAS10 (Entschuldigung #1061)
 Betreiber «ja gutschein anlegen»: Rabattcode LUKAS10, CHF 10 auf alles, nur Kunde #1061, 1× nutzbar, bis 31.03.2027, kombinierbar nur mit Versandrabatt (DiscountCodeNode 2463734792583, ACTIVE, zurückgelesen). WhatsApp-Text mit Code dem Betreiber gegeben.
 
