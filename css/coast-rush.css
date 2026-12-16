@@ -2401,14 +2401,14 @@ input[type='text'],
 }
 #menu:not([data-page='race']),
 #menu:has(#home[hidden]),
-#menu:has(:is(#resume, #resumeOnline):not([hidden])) {
+#menu:has(:is(#resume, #resumeOnline, #lobbyReturn):not([hidden])) {
   grid-template-rows: minmax(0, 1fr) minmax(0, 64%) calc(var(--dock) + var(--bot));
 }
 #menu:not([data-page='race']) #phoneBanner small,
 #menu:not([data-page='race']) #phoneBanner h1,
 #menu:has(#home[hidden]) #phoneBanner h1,
 #menu:has(#home[hidden]) #phoneBanner small,
-#menu:has(:is(#resume, #resumeOnline):not([hidden])) #phoneBanner :is(h1, small) {
+#menu:has(:is(#resume, #resumeOnline, #lobbyReturn):not([hidden])) #phoneBanner :is(h1, small) {
   display: none;
 }
 #menu:has(#home[hidden]) #phoneDock,
@@ -2487,7 +2487,7 @@ input[type='text'],
   #menu,
   #menu:has(#home[hidden]),
   #menu:not([data-page='race']),
-  #menu:has(:is(#resume, #resumeOnline):not([hidden])) {
+  #menu:has(:is(#resume, #resumeOnline, #lobbyReturn):not([hidden])) {
     --dock: clamp(54px, 15dvh, 66px);
     --gap: clamp(6px, 2dvh, 11px);
     grid-template-columns: minmax(0, 1fr) minmax(0, calc(49% + var(--right)));
@@ -2533,7 +2533,7 @@ input[type='text'],
     grid-template-columns: 0 1fr;
     grid-template-rows: minmax(0, 1fr);
   }
-  #menu[data-page='race']:not(:has(:is(#resume, #resumeOnline):not([hidden]))) #phonePanel {
+  #menu[data-page='race']:not(:has(:is(#resume, #resumeOnline, #lobbyReturn):not([hidden]))) #phonePanel {
     display: flex;
     flex-direction: column;
   }
@@ -2555,7 +2555,7 @@ input[type='text'],
     font-size: 14px;
   }
   #menu:not([data-page='race']) #phoneBanner h1,
-  #menu:has(:is(#resume, #resumeOnline):not([hidden])) #phoneBanner h1,
+  #menu:has(:is(#resume, #resumeOnline, #lobbyReturn):not([hidden])) #phoneBanner h1,
   #menu:has(#home[hidden]) #phoneBanner h1 {
     display: block;
   }
@@ -3491,5 +3491,34 @@ input[type='text'],
 }
 /* Bei derselben Einladung gibt es genau einen Weg zurück ins Rennen. */
 #phoneOnline.returning :is(#entry, #editOnline, #onlineIdentity) {
+  display: none;
+}
+
+#lobbyReturn {
+  margin: 0 0 10px;
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid #69fbe96e;
+  background: linear-gradient(115deg, #103849, #172b48);
+}
+#lobbyRole {
+  color: var(--mint);
+  font-size: 17px;
+  font-weight: 900;
+}
+#lobbyAdvice {
+  color: #ddeaf9;
+  font-weight: 550;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 6px 0 10px;
+}
+#lobbyReturn button {
+  color: #051c30;
+  background: linear-gradient(105deg, #80f7be, #56e3ed);
+  font-weight: 900;
+  margin: 0;
+}
+#menu.typing #lobbyReturn {
   display: none;
 }
