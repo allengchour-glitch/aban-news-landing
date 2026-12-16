@@ -21280,3 +21280,5 @@ winter-schuhe-610900	2608060525251611500	16	11.31	ok	landeseite
 hohe-flip-flops-615400	2608060340521616100	16	11.80	ok	landeseite
 sexy-stiletto-sandalen-mit-spitzer-zehe-636800	2608060059391637500	16	10.85	ok	landeseite
 faltbare-high-heels-aus-schafsleder-607200	2608050936171608500	16	13.43	ok	landeseite
+casual-hemdenjacke-616000	2608060301231616600	16	11.64	ok	landeseite
+herren-kurzarmhemd-mit-print-601000	2608051144591601800	16	8.35	ok	landeseite
