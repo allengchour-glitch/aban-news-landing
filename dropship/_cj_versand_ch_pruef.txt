@@ -20554,3 +20554,6 @@ led-lichtervorhang-santa-claus-637700	2608030629481639000	16	10.56	ok	landeseite
 elektrische-haarglattburste-608000	2608030554421609600	7	12.46	ok	landeseite
 gurtablage-aus-massivholz-627000	2604060151511627400	16	10.09	ok	landeseite
 drachen-bucherstutze-dragon-flame-613600	2608030319321614900	7	12.30	ok	landeseite
+faltbarer-outdoor-stuhl-aus-aluminiumlegierung-608400	2608030256481609400	11	55.43	ok	landeseite
+warmendes-nacken-und-schulterkissen-608300	2608030236421609400	0	-	KEINE CH-Option → DRAFT	landeseite
+4g-ptz-uberwachungskamera-mit-solarpanel-614600	2608030129021617000	7	15.93	ok	landeseite
