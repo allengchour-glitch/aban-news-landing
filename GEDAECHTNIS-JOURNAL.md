@@ -43,6 +43,14 @@
 
 
 
+
+## 2026-12-16 💰 Verkaufs-Hebel-Lauf + UID überall
+- Workflow wf_75be125b-adb (4 Späher + 2 Prüfer, nur lesen): 29 Befunde, 25 halten. ChatGPT-Korb-Rate fällt vor Weihnachten (10 % → 3 %), weil Direktversand erst im Januar ankommt. Rohdaten: /tmp/claude-0/.../tasks/wlct2nryd.output
+- Umgesetzt: (a) UID CHE-177.461.187 auf Seiten impressum/agb/agb-luxestyle/warum-luxestyle + Policies CONTACT/PRIVACY/TOS (+FR «IDE») — Sicherung /tmp/uid_*_vor_1612.json (Personendaten, nicht ins Repo); (b) Weiterleitung /products/personalisierte-sternzeichen-halskette-610600 → personalisierte-ketten (die übrigen 7 DRAFT-Pfade hatten schon eine); (c) 71 Spielsachen/Plüsch ab CH-Lager mit Tag weihnachten + geschenkwelt-kinder + weihnachten-chlager-1612 (Liste dropship/_weihnachten_chlager_1612.json) — nach 24.12. «weihnachten» wieder entfernen.
+- Anlass-Wache sagt «auch Schweizer Lager zu spät» (Zusage frei:false, Fortura #1059 seit 8 T nur «bestellt») → Geschenkkarte oben, KEIN Lieferversprechen vor Weihnachten. Richtig so.
+- Theme-Fixes (Liefertext «nach Weihnachten (Do, 24. Dez.)», leeres «Normaler Preis», Druckware-Masstabelle) laufen in wf_a22eb9df-a91.
+- Nicht gemacht (Betreiber/Neustart): Google-Ads-Ausschlussliste (Kampagnen pausiert), Klaviyo-Abbruchflow XEGbTB überarbeiten, Kollektionspflege pc-gaming/herren-umhaengetaschen.
+
 ## 2026-12-16 🔥 Hype-Reihe Dezember aufgefrischt
 - Neue Themen in `automation/hype_kuratieren.py`: «Springseil mit Zähler», «Ewige Rose» (QUELLE 16.12., alte = QUELLE_0812); Kanarien 7/7, Selbsttest 54/54.
 - VORSCHLAG=1 → 33 Kandidaten, Bogen angesehen; 6 mit schwachem Bild (Infografik/«1pc»/Tierkleid/EMS-Gerät) → Tag `hype-bild-schwach`.

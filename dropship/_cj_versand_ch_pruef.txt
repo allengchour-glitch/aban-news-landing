@@ -20421,3 +20421,4 @@ strand-sandalen-608900	2608020824271609600	16	8.35	ok	landeseite
 cowboy-reitstiefel-610300	2608030518011612300	16	14.75	ok	landeseite
 flatternde-damen-slipper-605800	2608030422451606700	16	10.70	ok	landeseite
 franzosische-pumps-634900	2608030840541635600	16	12.10	ok	landeseite
+weiche-slipper-630400	2608030539251631000	16	14.09	ok	landeseite
