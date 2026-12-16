@@ -21579,3 +21579,8 @@ retro-straight-leg-freizeithose-fur-herren-629000	2608061317381629700	16	10.09	o
 edgy-cool-denim-hose-fur-herren-636000	2608061251461636700	16	10.09	ok	landeseite
 retro-jeans-625400	2608061237281626300	16	11.61	ok	landeseite
 retro-bootcut-jeans-fur-herren-605300	2608061232011606400	16	11.64	ok	landeseite
+gehhilfe-fur-haustiere-633800	2607110453151634501	16	9.29	ok	landeseite
+gold-verzierte-kette-632200	2608071121321634200	16	4.50	ok	landeseite
+silberne-perlenkette-609200	2608070847461609900	16	4.55	ok	landeseite
+geburtsstein-armband-617000	2608070232041617600	16	4.40	ok	landeseite
+edler-armband-611700	2608061205101612300	16	4.50	ok	landeseite
