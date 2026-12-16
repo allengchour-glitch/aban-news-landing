@@ -382,11 +382,11 @@
   "karussell-20261217T2015": {
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (12:06 UTC)",
+   "grund": "reserviert ohne Planer-Eintrag freigegeben",
    "letzter_versuch": "2026-12-16T12:22:29Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-16T12:22:29Z",
-   "status": "reserviert",
+   "status": "offen",
    "termin_utc": "2026-12-17T20:15:00Z",
    "versuche": 1
   },
@@ -1597,12 +1597,12 @@
    "basis_utc": "2026-12-16T19:15:00Z",
    "format": "reel_igfb",
    "grund": "Vorrat leer (12:22 UTC)",
-   "letzter_versuch": "2026-12-16T12:22:21Z",
+   "letzter_versuch": "2026-12-16T12:26:27Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T12:22:21Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T12:26:27Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-16T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261217T1115": {
    "basis_utc": "2026-12-17T11:15:00Z",
@@ -2377,10 +2377,10 @@
   "tiktok-20261217T1905": {
    "basis_utc": "2026-12-17T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (12:22 UTC)",
-   "letzter_versuch": "2026-12-16T12:22:04Z",
+   "grund": "Vorrat leer (12:26 UTC)",
+   "letzter_versuch": "2026-12-16T12:26:09Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T12:22:04Z",
+   "reserviert_um": "2026-12-16T12:26:09Z",
    "status": "offen",
    "termin_utc": "2026-12-17T19:05:00Z",
    "versuche": 0
@@ -2749,10 +2749,10 @@
   "youtube-20261216T1505": {
    "basis_utc": "2026-12-16T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (12:22 UTC)",
-   "letzter_versuch": "2026-12-16T12:22:12Z",
+   "grund": "Vorrat leer (12:26 UTC)",
+   "letzter_versuch": "2026-12-16T12:26:18Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T12:22:12Z",
+   "reserviert_um": "2026-12-16T12:26:18Z",
    "status": "offen",
    "termin_utc": "2026-12-16T15:05:00Z",
    "versuche": 0
@@ -2862,6 +2862,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T12:22:29Z",
+ "stand": "2026-12-16T12:26:27Z",
  "version": 1
 }
