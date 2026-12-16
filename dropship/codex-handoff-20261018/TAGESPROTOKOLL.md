@@ -5348,3 +5348,22 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Handy · R476 | CSS-Entwurf für kleine Displays verfeinert und Prüfbericht gespeichert. | In DE und FR bei 320 × 568 alle vier Bildtasten erreichbar. Live-Theme unverändert. Echte Geräte und Videowiedergabe offen. |
 
 [LUXESTYLE_R469_ABEND_20261215]
+
+## 16.12.2026
+
+### 08.30 Uhr Zürich · R477 · Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| [Identität und Tagesstand](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261216.md) | Shop 94368563585 und Marke 6227837 einschliesslich sechs Kanalidentitäten und Zürich geprüft. R476 und Kaufziel gelesen. | Übereinstimmung. KAUFZIEL_20261212 seit R467 beendet. Keine erneute Kaufabfrage. |
+| [Bio-Regal](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/kaufweg.md) | Heizkissen 15506299748737 hinzugefügt und auf Platz vier gesetzt. DE und FR über /ig und /tt geprüft. | Live. 73 auf 74 Produkte. Alle vier heutigen Artikel auffindbar. Klickbarkeit auf den Profilen bleibt offen. |
+| SEO-KAUFWEG | FR am Heizkissen und am Jacquard-Kissen 15447620288897 ergänzt. Öffentliche Mobilprobe ohne Absenden. | 15 + 25 neue Werte bestätigt. 24/24 Variantenaufrufe korrekt im Formular, 22 abweichende Vorschaubilder. DE-Auswahl zur Freigabe. |
+| [Metricool](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/plan.md) | Planung bis Ende 23.12. und Teilfenster mit Historie verglichen. | TikTok 470082590 aus bestehendem Ablauf veröffentlicht. 31 PENDING, davon 26 Pins, vier TikToks und ein Instagram-Karussell. Kein Fehler oder Doppelpost gefunden. Keine eigene Ausspielung. |
+| [SOCIAL_WACHSTUM_1212](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/social.md) | 9.–15.12. nach Kanal und Format gelesen. [Cascade](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/film.md) mit Originalbild, Schnitt und sechs Texten fortgeführt. | Nur «Was hält den Tropfen?» testen. Vergleich 72,35 % frühe Abbrüche bei sechs Reels. Originale und Rechte fehlen. Keine MP4. |
+| [MERCHANT-CH](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/google.md) | CH-Suche 7.–13.12. mit Vorwoche und kostenlose Einträge separat geprüft. | 54/7’837 Klicks/Impressionen nach 59/6’112. Rosa zugelassen, noch deutscher Text. Jacquard unbekannt wegen INVALID_ARGUMENT. Keine Feed-Änderung. |
+| [Klaviyo und DNS](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/klaviyo.md) | W7XTVD ermittelt, Flow-Bericht und Hard Bounces geprüft. Vier DNS-Einträge gegengeprüft. | Welcome 2/2, Checkout 2/4 zugestellt. Zwei dauerhafte Zustellfehler. Warenkorb ohne Berichtszeile. Domain aktiv, vier Einträge bestätigt. |
+| [FOTOTASSE-CH](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/tasse.md) und CJ-EU | Vier Tassenwege und zwölf Kataloglinks geprüft. Für DE nur Rosa 67879964246407 betrachtet. | Tassenprobe bestanden. Kosten, Messung und Budgetdeckel offen. CJ-Lesezugriff fehlt. Keine Werbung gestartet, keine Lagerzusage. |
+| [LX1059, LX1061 und Rückmeldungen](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/versand.md) | Fortura mit Shopify abgeglichen. Separat CJPacket für #1061, CJ-Ticket und BFS geprüft. | #1059 Versand offen. #1061 letzter Scan 14.12. zurück im Depot Shanghai. Ticket ohne Zuordnung. Keine neue UID-Antwort gefunden. |
+| Nächster Schritt | Auslieferung der fälligen UUIDs und Eingang der Originale prüfen. | Bei unverändertem Material Kaufweg weiterbearbeiten. Erneute Tagesberichte heute vermeiden. |
+
+[LUXESTYLE_R477_MORGEN_20261216]

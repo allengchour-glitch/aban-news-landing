@@ -1,3 +1,11 @@
+# R477 · 16.12.2026 morgens · [Belege](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261216.md)
+
+**Live.** Das Instagram-Heizkissen für 21.15 Uhr steht im Bio-Regal auf Platz vier. Die bisherige Reihenfolge blieb erhalten. Die erste Seite enthält alle vier heutigen TikTok- und Instagram-Produkte. 15 neue FR-Angaben am Heizkissen und 25 am Jacquard-Kissen. Alle zwölf Varianten in beiden Sprachen öffentlich mit Bild, Preis und Formular-ID bestätigt. Die acht deutschen Jacquard-Bezeichnungen und «Muster und Lieferumfang» bleiben bis zur Bestätigung ein [Vorschlag](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/kaufweg.md). Die Sperre rueckhol-0907 bleibt bestehen. Die Linkvorschau weicht bei 22 von 24 Aufrufen ab. Kein Theme-Eingriff.
+
+**Versand.** #1059 weiterhin ohne Versandbeleg von Fortura. Bei #1061 meldet CJPacket Rückkehr ins Depot Shanghai. Das offene CJ-Ticket lässt sich noch keiner Bestellung zuordnen. Keine automatische Nachbestellung. KAUFZIEL_20261212 bleibt seit R467 abgeschlossen.
+
+**Weiter.** Fällige IDs aus dem [Kalender](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/plan.md) gezielt prüfen. Am 16.12. sind die Tagesabrufe einschliesslich Fototasse und CJ-EU erfolgt. Für den einzigen [Cascade-Entwurf](https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/film.md) fehlen A, B, C und Rechte. Beim Instagram-Test bleibt die Einstiegsfrage die einzige Änderung. Frühestens am 20.12. und 72 Stunden nach Auslieferung bewerten. Bis dahin neue belegte Hürden im Kaufweg bearbeiten. Der Google-Status der Übersetzungen ist separat zu prüfen.
+
 # R476 · Cascade · 15.12.2026
 
 Die beiden deutschen Bildtexte für Cascade Modell 2 nennen jetzt «silberfarben». Shopify und öffentliche Galerie bestätigt. FR unverändert und aktuell. Alle vier Variantenlinks geprüft, je CHF 26.90. Die Rückfrage aus R475 ist erledigt.

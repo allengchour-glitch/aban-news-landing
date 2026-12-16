@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 476,
-  "updatedAt": "2026-12-15T22:26:36Z",
+  "revision": 477,
+  "updatedAt": "2026-12-16T07:30:52Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92773,5 +92773,125 @@
     "localDraft": "Der lokale Entwurf hält bei 320 × 568 in DE und FR alle vier Galerietasten über dem Cookie-Hinweis. Das vollständige Foto ist dort 252 statt 320 Pixel hoch. Zoom und Videovorschau geprüft. Vor einer Übernahme auf echten Geräten und mit Videowiedergabe prüfen. Kein Theme geändert.",
     "themeChanged": false,
     "workPackageSHA256": "a802221da4c50c57b7294dc879ef1c957238212cf227a2430c0881bc4d30b87a"
+  },
+  "addendum477": {
+    "run": "R477",
+    "date": "2026-12-16",
+    "updatedAt": "2026-12-16T07:30:52Z",
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261216.md",
+    "shop": "94368563585",
+    "brandId": "6227837",
+    "KAUFZIEL_20261212": {
+      "taskId": "KAUFZIEL_20261212",
+      "status": "ERREICHT",
+      "active": false,
+      "source": "R467",
+      "newOrdersQuery": false
+    },
+    "LX1059": {
+      "status": "OPEN",
+      "shopify": "UNFULFILLED",
+      "dispatchProof": null,
+      "followUp": "Fortura separat nachlesen. Keine Nachbestellung."
+    },
+    "LX1061": "Shopify FULFILLED. Letzter CJPacket-Scan 14.12. zurück ins Depot Shanghai. CJ-Ticket ohne eindeutige Zuordnung.",
+    "LUXE_AUTONOM_1212": {
+      "untilLocal": "2026-12-23T23:59:59+01:00",
+      "checkedAtLocal": "2026-12-16T08:15:00+01:00",
+      "existing": [
+        {
+          "id": "470082590",
+          "uuid": "-2842983651310221459",
+          "channel": "tiktok",
+          "state": "PUBLISHED",
+          "platformId": "7719794509567118625"
+        }
+      ],
+      "pending": {
+        "pinterest": 26,
+        "tiktok": 4,
+        "instagram": 1
+      },
+      "separateAutopublish": {
+        "tiktok": null,
+        "pinterest": null,
+        "instagram": true
+      },
+      "gapsThrough23Dec": {
+        "youtube": 16,
+        "facebook": 16,
+        "threads": 16,
+        "instagram": 17,
+        "tiktok": 18,
+        "pinterest": 23
+      },
+      "schedule": "https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/plan.md",
+      "newSocialWrites": false,
+      "masterId": "luxe_cascade_creolen_20261122",
+      "variantId": "67870931517831",
+      "production": "A, B, C und Rechte fehlen. Keine freigegebene MP4.",
+      "storyboard": "https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/film.md"
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-16",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1, Ring zwischen Kugel und Tropfen",
+      "comparison": "6 Reels 09.–12.12., Median 72,35 % frühe Abbrüche, 29,63 % relative Sehdauer. Adapter 46,8 % frühe Abbrüche. Kein Motivnachweis.",
+      "oneChange": "Nur die Einstiegsfrage von «Siehst du den Ring?» zu «Was hält den Tropfen?» ändern.",
+      "review": "Frühestens 20.12.2026 und mindestens 72 h nach bestätigter Auslieferung. Bei dünnen Daten offenlassen.",
+      "status": "DRAFT"
+    },
+    "SEO-KAUFWEG": {
+      "collectionId": "756379189639",
+      "before": 73,
+      "after": 74,
+      "matchingBefore": 3,
+      "matchingAfter": 4,
+      "orderPreserved": true,
+      "addedPosition4": "15506299748737",
+      "frAdded": {
+        "15506299748737": 15,
+        "15447620288897": 25
+      },
+      "mobileFormMatches": 24,
+      "ogImageDifferences": 22,
+      "dePending": "15447620288897 · Muster und Lieferumfang mit acht Bezeichnungen",
+      "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/7cb39fbcffb6d455291c8337b019ba1b9d340119/dropship/codex-social/antwort/kaufwege-1612-r477/kaufweg.md"
+    },
+    "MERCHANT-CH": {
+      "offer": "shopify_ZZ_15506299748737_67879964246407",
+      "freeListingsCH": "APPROVED",
+      "french": false,
+      "sourceUpdated": "2026-12-09",
+      "jacquard": "UNKNOWN · INVALID_ARGUMENT",
+      "gscCH": "07.–13.12. 54/7837 (0,69 %) nach 59/6112 (0,97 %).",
+      "next": "09.–15. und 17.–23.12. je URL bei vollständigen Daten getrennt prüfen."
+    },
+    "FOTOTASSE-CH": {
+      "checked": "2026-12-16",
+      "paths": 4,
+      "formsPassed": 4,
+      "liveCart": false,
+      "approvedForAds": false,
+      "missing": "Printful-Kosten CH, dynamische CHF-Kaufmessung und fixes Gesamtlimit"
+    },
+    "CJ-EU": "DE 67879964246407 unbekannt. Kein CJ-Lesezugang.",
+    "dailyReads": [
+      "Metricool",
+      "Klaviyo",
+      "Google Ads",
+      "Search Console CH",
+      "Merchant CH",
+      "Fototasse",
+      "CJ-EU"
+    ],
+    "klaviyo": {
+      "placedOrderMetric": "W7XTVD",
+      "report": "30ca5ce5-f014-494e-997c-a0c7ac7fbc83",
+      "checkoutHardBounces": 2,
+      "cartReport": null
+    },
+    "dns": "Vier Einträge bestätigt, Versanddomain aktiv. Keine Änderung.",
+    "next": "Fällige UUIDs und Versandbelege abgleichen. Originale und Rechte für Cascade prüfen, sonst SEO-Kaufweg. Keine erneuten Tagesberichte."
   }
 }
