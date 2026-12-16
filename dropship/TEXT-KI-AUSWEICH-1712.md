@@ -43,3 +43,9 @@
 - `groq_text.mjs`: `GEMINI_TEXT_MODEL=gemini-2.5-flash` setzen (oder Zeile zurück).
 - Ausweichweg abschalten: `TEXT_KI_GEMINI_TAG_MAX=0` (Gemini aus) — Kimi bleibt ohnehin nur mit Guard; Aufrufer fallen dann sofort auf «aussetzen».
 - Git: Commit «Text-KI-Ausweichweg» zurücknehmen.
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~22:35 UTC) — BESTANDEN
+- Eigene Simulation (Mock, ohne Netz, eigene Zähler-/Sperrdateien): Groq-429 im Übersetzer → Gemini gratis (2×), dritter Aufruf bei Deckel 2 → KiAussetzen ohne weiteren Gemini-Aufruf; Prüfer-Konflikt (Übersetzer Gemini, qwen leer, Kimi am Boden) → Aussetzen ohne Gemini/Kimi; gleicher Fall mit Kimi offen → Kimi mit Guard; `titel_kauderwelsch_wache.gpt` mit Erstprüfer Gemini → Aussetzen; KeyError wird durchgereicht. 7/7.
+- Echtlauf trocken `variantenwert_ki.py` (MAX=4, TEXT_KI_GEMINI_TAG_MAX=2, eigener Zähler; OpenAI und Groq real leer): 2× «gemini-frei» getragen, 4. Produkt «KI-PAUSE» am Deckel, echter Zähler /tmp unberührt. Zweitprüfer wurde nicht erreicht, weil beide Gemini-Übersetzungen an der harten Prüfung scheiterten (Ledger-Grund «Wert ungültig», wird später neu gefragt).
+- Kosmetik: In `_auswahl_uebersetzt.jsonl` steht bei solchen Einträgen `pruefer: qwen/qwen3.8-27b`, obwohl kein Prüfer gefragt wurde (Vorgabewert), harmlos.
+- Selbsttests: `--test` 23/23, Aufrufer 16/16, groq_text_gemini 57 grün.

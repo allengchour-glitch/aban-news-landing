@@ -41,3 +41,10 @@ Belege: Wortzählung in den aktiven Titeln (Blumen: midi 40, maxi 38, mini 19, A
 
 ## Nachmessung
 **06.01.2027**: dieselbe GSC-Abfrage (28 T) für die 4 geänderten Seiten: Impressionen, Position, Klicks, CTR je Hauptbegriff gegen die Tabelle oben. Nur Vorher/Nachher, kein Versuch (Saison: Pyjama/Jacken fallen nach Weihnachten, Rucksäcke/Kleider nicht).
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~22:40 UTC) — BESTANDEN
+- Live gegen Sicherung `_koll_seo_vor_1712.jsonl`: alle 4 Kollektionen geändert nur in SEO-Titel, SEO-Meta und Text; Text = Altwert minus gemeldetem Kopf-Absatz (damen-kleider-blumen, rucksaecke) bzw. ohne den Namens-/Gravur-Satz (personalisierte-ketten) plus Block `lx-koll-seo-1712` vorn — Rest normiert identisch. Sortierung unverändert (BEST_SELLING / MANUAL / BEST_SELLING / MANUAL), Regeln unverändert.
+- «ab CHF» = günstigstes aktives, sichtbares Produkt: 16.90 (298 aktiv) / 17.90 (214) / 15.90 (14) / 16.90 (2457) — stimmt. Versand CHF 4.90, gratis ab CHF 50 nach Rabatt, 10–20 Werktage Direktversand — korrekt. Keine Superlative, kein ß, `--selbsttest` grün, `--wache` 4/4 ok.
+- Aussagen an aktiven Titeln belegt (Midi 40, Maxi 38, Mini 19, A-Linie 34, Puffärmel 13, ärmellos 17; Tennis 1, Badminton 2, Schuh-/Nassfach 5, College 11, Canvas 15; Business 388, Laptop 221, Reise 343, Outdoor 391, Schul 109, Leder 300; alle 14 Ketten Buchstaben, 5 mit Buchstaben-Auswahl, 7 fest).
+- Keine der 4 im Zufallsversuch 1207 (`behandelt`/`kontrolle`); «rucksaecke» kommt dort nur als Teil anderer Handles vor.
+- Kleiner Hinweis, kein Fehler: `--wache` mit FIX überschreibt auch einen fremd geänderten SEO-Titel, solange der eigene Block steht.
