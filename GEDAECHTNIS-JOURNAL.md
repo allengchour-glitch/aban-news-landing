@@ -6,6 +6,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 20:05 · 📦 M22 (#1061) – Plan B
+Betreiber: «dann schicke zu mir m22 fals nicht zurückerstattet». Erinnerung trig_01C5kuvxtD8TVbYdPoaMNvtC (17.12. 16:30 UTC) angepasst: lehnt CJ die Erstattung ab, Neuversand der M22 an den Betreiber verlangen (Linie, die Drohnen nach CH nimmt, nicht EQ Sensitive), Versandkosten nur vorlegen.
+
 ## 2026-12-16 20:30 · 💸 8K-Drohne: Marge auf ~CHF 100 gesenkt (Betreiber «130 marge ist viel mache 100»)
 Alle 5 Ausführungen auf EK (unitCost) + 100, Endung .90: F10 4K/2 Kam 190.90→186.90, F10 6K 202.90→194.90, F10 4K/1 Kam 190.90→178.90, F8 6K 248.90→228.90, F8 8K 279.90→250.90. Sicherung dropship/_drohne8k_preise_vor_1612.json. Keine andere Drohne hatte >100 Marge (geprüft, Titelsuche drohne/drone). Zahlungsgebühren nicht abgezogen.
 
