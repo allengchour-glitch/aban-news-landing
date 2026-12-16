@@ -7,6 +7,12 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 20:50 · 🎭 Hautpflege-Masken Nachtrag: die Wache sah 0, es waren 9 (Folgeaufgabe 9)
+- **Gemessen:** 1'022 aktive mit Tag `hautpflege`; alle 136 Masken-/Schutz-Titel gelesen, unklare mit Bild. 9 Nicht-Pflege-Produkte: 3 Sturmhauben (Ski-Kinderset, Cycling, wind-/wasserfest), Helmvisier, Gesichtsschild («Gesichtsmaske mit Rand»), Strass-Netzmaske, VR-Polster Quest 3 («All-in-one Ersatzmaske», Text behauptet Hautpflege), Latex-Kopfmaske (stand in arbeitsschutz-masken + neu-eingetroffen), Latex-Maske (nur beauty).
+- **Lehre:** Die Wache vom 15.12. filterte auf /mask/ im Titel → «Gesichtsschutz-Set»/«Sturmhaube»/«Visier» fielen durch; die Nein-Kanarien prüften `catTags(...).includes('hautpflege')` und waren trivial wahr (ohne «gesichtsmaske» vergibt der Mapper den Tag gar nicht). Kanarien müssen die Regel DIREKT prüfen; eine Wache darf nicht enger filtern als die Klasse.
+- **Getan:** `MASKE_NICHT_HAUT` + gesichtsschutz (nicht vor Creme/Lotion/Fluid/Spray/Stick/Gel), gesichtsschild, visier, mundschutz, diamant/strass/party-mask, latex, grusel, vr, quest; 24 direkte Kanarien (Mutation 9 FEHLER); Handliste +5; Wache-Filter breiter + Sicherung `dropship/_hautpflege_masken_vor_1612.jsonl`; SCHARF 9 → 0 (zurückgelesen); Typ/Titel per `automation/hautpflege_masken_typ_1612.py` (8/8), Latex-Kopfmaske + adult-nicht-bewerben; Tagesprüfung CAT-TAGS-TEST. Bericht `dropship/HAUTPFLEGE-MASKEN-1612.md` (mit Zahlen zur Zusammenlegung: 1'015 von 1'016 tragen auch beauty).
+- **PageSpeed (Folgeaufgabe 1):** 20:26 UTC weiter HTTP 429 «Queries per day» (geteiltes Projekt), HYPD-Lighthouse 2× Zeitüberschreitung → kein Wert, braucht eigenen API-Schlüssel.
+
 ## 2026-12-16 · 🚁 Drohnen-Ersatzteile (Betreiber «ersatzteile in shop … nicht von mir»)
 CJ führt für unsere Kamera-Drohnen (8K F8/F10, M22, K900 MAX, YT150, E99/E58 …) keine Ersatzteile; Akku «Drone Battery» hat CN→CH keine Linie (und Einzel-Akkus sind ohnehin gesperrt).
 Angelegt nur drei 5-Zoll-FPV-Teile (Propeller 16.90, Propellerschutz 16.90, Rahmen 39.90/45.90) mit echten CJ-Varianten in der bestehenden Kollektion `drohnen-zubehoer-fpv`; Absatz auf der Tiger-Power-FPV-Seite.
@@ -24454,3 +24460,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 ## 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (🧹 «ChatGPT-Landeseiten gesäubert»), aus CLAUDE.md verschoben 16.12.2026 (Index über 70 KB; Verschiebe-Liste: + 🧹 16.12.)
 - 2026-12-16 · 🧹 **ChatGPT-Landeseiten gesäubert: pc-gaming aktiv 149→141 (Konsolen-Docks/CPU-Lüfter: Tag `pc-gaming` weg), herren-umhaengetaschen 726→676 (Rucksäcke, Damen, Tier: `sort-herren-umhaengetaschen*` weg); Top 12 kaufbar. Beide SMART, kein Automat schreibt die Tags.** `automation/landeseiten_saeubern_1612.py`
+
+## 📚 Index-Archiv: Einzeilen vom 16.12.2026 (🚻 «Google-Geschlecht Mode», 🔗 «Fremde Ratgeber-Rückverweise»), aus CLAUDE.md verschoben 16.12.2026 ~20:55 UTC (Platz für die 🎭-Zeile, Index > 70 KB; Verschiebe-Liste: + 🚻 🔗 16.12.)
+- 2026-12-16 · 🔗 **Fremde Ratgeber-Rückverweise: 112 von 858 Blöcken «Passend dazu im Ratgeber» entfernt (Wortfallen Wickel/Kleider/Lampe/Schnalle/Caps, Geschlecht, Kinder/Tier); Sperrliste `dropship/_ratgeber_rueckverweis_sperre.txt` + `themen_konflikt()` + täglicher Bestandswächter (`ratgeber_rueckverweis.py` WACHE=1). Reise-Gadgets passt (Adapter/Rucksack/Sonnenbrille), nur das T-Shirt war fremd.**
+- 2026-12-16 · 🚻 **Google-Geschlecht Mode: 334 aktive gegen den Titel korrigiert (Männer/Frauen auf unisex, Kleid/Rock/BH → female); Regel `lib/gender_titel.mjs` im Importer, Tageswächter `gender_aus_titel.py --pruefen` per Bulk (Titelsuche findet nur Wortanfänge).** Kanarien `lib/gender_titel_faelle.json`

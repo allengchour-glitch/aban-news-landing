@@ -118,6 +118,8 @@ PRUEFUNGEN = [
     ("PIN-DOPPEL", [NODE, "automation/pin_doppel_zaehlen.mjs", "--pruefen", "--nach", "2026-12-08T08:10:00Z"], "wache", "--pruefen"),
     # 15.12.2026: Schutz-/Sport-/Kostümmasken nicht in Hautpflege (Regel cat_tags.istMaskeNichtHaut + dropship/hautpflege_masken_extra.txt); nur melden, Heilung von Hand: SCHARF=1 node automation/hautpflege_masken_wache.mjs.
     ("HAUTPFLEGE-MASKEN", [NODE, "automation/hautpflege_masken_wache.mjs"], "wache", "hautpflege_masken_wache.mjs"),
+    # 16.12.2026: Kanarien des Importer-Mappers (u. a. Masken: «Hyaluron Tuchmaske»/«LED Gesichtsmaske» bleiben, «FFP2 Atemschutzmaske»/«Halloween Gruselmaske» raus); Exit 1 = Regel kaputt.
+    ("CAT-TAGS-TEST", [NODE, "automation/cat_tags.mjs", "--test"], "exit", "--test"),
     # 15.12.2026: sichtbarer deutscher Theme-Text ohne fr-Übersetzung (13 Lücken am 15.12. geschlossen), nur melden.
     ("FR-THEME-TEST", ["python3", "tools/fr_theme_luecken.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MENUE-UNTERKAT-TEST", ["python3", "automation/menue_unterkat_ordnen.py", "--selbsttest"], "exit", "--selbsttest"),

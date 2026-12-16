@@ -99,7 +99,8 @@ export const BELEUCHTUNG_NEIN = new RegExp([
 
 /** Normalisiert wie catTags (klein, Umlaute ohne Punkte: ä→a, ü→u). */
 // Masken, die keine Hautpflege sind (Schutz, Sport, Kälte, Verkleidung). Läuft auf normTitel (ohne Umlaute).
-export const MASKE_NICHT_HAUT = /atemschutz|staub|\bffp[123]\b|\bkn95\b|\bn95\b|aktivkohle|schutzfilter|schutzmaske|vollgesichtsmaske|gasmaske|trainingsmaske|sauerstoffbarriere|hohentraining|sportmaske|airsoft|paintball|stahlgitter|skimaske|sturmhaube|balaclava|fahrrad|velo|radfahren|ohrenschlaufe|ohrhaken|baumwollmaske|kostum|cosplay|halloween|horror|zombie|totenkopf|\bskull\b|clown|\blatex maske|tiermaske|steampunk|fasnacht|karneval|maskerade|venezian|dia de los|glitzernde gesichtsmaske/;
+export const MASKE_NICHT_HAUT = /atemschutz|staub|\bffp[123]\b|\bkn95\b|\bn95\b|aktivkohle|schutzfilter|schutzmaske|vollgesichtsmaske|gasmaske|trainingsmaske|sauerstoffbarriere|hohentraining|sportmaske|airsoft|paintball|stahlgitter|skimaske|sturmhaube|balaclava|fahrrad|velo|radfahren|ohrenschlaufe|ohrhaken|baumwollmaske|kostum|cosplay|halloween|horror|zombie|totenkopf|\bskull\b|clown|\blatex maske|tiermaske|steampunk|fasnacht|karneval|maskerade|venezian|dia de los|glitzernde gesichtsmaske|gesichtsschutz(?! ?(?:creme|lotion|fluid|spray|stick|gel))|gesichtsschild|visier|mundschutz|diamant.?mask|strass.?mask|\blatex\b|grusel|party.?mask|\bvr\b|\bquest [23]\b/;
+// 16.12.2026 erweitert (Ski-Gesichtsschutz/Balaclava, Strass-/Diamant-Partymaske, Gesichtsschild, Latex-Kopfmaske, VR-Polster); Bericht dropship/HAUTPFLEGE-MASKEN-1612.md
 export function istMaskeNichtHaut(text) { return MASKE_NICHT_HAUT.test(normTitel(text)); }
 export function normTitel(text) {
   return ' ' + (text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + ' ';
@@ -292,6 +293,15 @@ if (process.argv[1] && process.argv[1].endsWith('cat_tags.mjs') && process.argv.
   pruefe('maske', ['Staubdichte Gesichtsmaske Schwarz', 'Gesichtsmaske mit Schutzfilter', 'Gesichtsmaske Totenkopf Clown',
     'Gesichtsmaske Dìa de los', 'Steampunk Gesichtsmaske', 'Glitzernde Gesichtsmaske', 'Fleece-Gesichtsmaske für Radfahren',
     'Wärme-Fahrrad-Gesichtsschutzmaske'], false, hatHaut);
+  // 16.12.2026: Regel direkt prüfen (catTags vergibt 'hautpflege' nur bei «gesichtsmaske» u. ä. — sonst wären die Nein-Fälle trivial).
+  for (const t of ['Hyaluron Tuchmaske', 'LED Gesichtsmaske', 'Seidene Schlafmaske doppelseitig', 'Kollagen Augenmaske', 'Gesichtsschutzcreme SPF 50',
+    'Gesichtsschutz Creme LSF 30', 'Wiederaufladbare LED-Gesichtsmaske', 'Nasenmaske gegen Mitesser', 'Jade-Gesichtsmaske mit Massage-Effekt',
+    'Pore Clear Black Mud Film Clean Maske', 'Totes Meer Schlamm Masken 4er-Pack', 'Silikon-Gesichtsmaske mit LED-Licht'])
+    if (istMaskeNichtHaut(t)) { fehler++; console.log(`FALSCH maske (Pflege wäre raus): ${t}`); }
+  for (const t of ['FFP2 Atemschutzmaske', 'Halloween Gruselmaske', 'Kinder Ski-Gesichtsschutz-Set', 'Farbiges Diamant-Mask', 'Strass-Maske für die Party',
+    'Transparentes Gesichtsschild', 'Gesichtsvisier mit Stirnband', 'Latex Kopfmaske lila', 'VR Gesichtspolster Ersatzmaske für Quest 3', 'Mundschutz Baumwolle',
+    'Karneval Augenmaske venezianisch', 'Partymaske Gold'])
+    if (!istMaskeNichtHaut(t)) { fehler++; console.log(`FALSCH maske (Schutz/Kostüm bliebe drin): ${t}`); }
   if (catTags('Staubdichte Gesichtsmaske Schwarz').includes('beauty')) { fehler++; console.log('FALSCH maske: beauty bleibt bei Staubmaske'); }
   // Nebenwirkungsprobe: die übrigen Regeln bleiben unverändert (Stichprobe)
   const ring = catTags('Silberner Damenring mit Zirkonia');

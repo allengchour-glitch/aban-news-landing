@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🎭 **Hautpflege-Masken Nachtrag: Wache sah 0, es waren 9 (Sturmhauben, Visier, Gesichtsschild, Strass-Maske, VR-Polster, Latex-Kopfmaske) → 0. Wache filterte nur /mask/, Nein-Kanarien waren trivial wahr → Kanarien prüfen `istMaskeNichtHaut` direkt, Tagesprüfung CAT-TAGS-TEST.** `dropship/HAUTPFLEGE-MASKEN-1612.md`
 - 2026-12-16 · 🚁 **`cj_sku_import.mjs` nur aus dem Repo-Wurzelverzeichnis starten: aus `automation/` ignoriert er `_text_vorgaben.json` (Groq-Text, Typ «Schmuck») und schreibt das Ledger nach `automation/dropship/`. CJ hat keine Teile für unsere Kamera-Drohnen; nur 3 FPV-Teile angelegt.** `dropship/DROHNEN-ERSATZTEILE-1612.md`
 - 2026-12-16 · 🔌 **Elektronik-Specs: `cj_specs.elektroZeilen()` liest Akku/Flugzeit/Reichweite/Bluetooth/Auflösung/IP/Anschluss (Pflicht-Einheit, «Herstellerangabe», Drohne im Lieferumfang); 149 Seiten über Konto 2, Top 50 mit Block 25 → 48, FR nur übersetzbare Zeilen.** `dropship/ELEKTRONIK-SPECS-1612.md`
 - 2026-12-16 · 🎄 **Vor Weihnachten: Kollektion `geschenke-ab-schweizer-lager` (632 CH-Lager, ohne Kostüme), weihnachten-2026 oben Geschenkkarte + CH-Lager, Produktseiten-Link «Am schnellsten» dorthin; KEIN «vor Weihnachten da»-Abzeichen (Datum AUS, #1059 unerfüllt). Rückbau ab 25.12. `--zurueck`.** `dropship/VOR-WEIHNACHTEN-1612.md`
@@ -479,8 +480,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🧭 **Kollektions-Landeseiten 1–12 (ChatGPT/Google): Familien-Looks nur mit Erwachsenen- UND Kindergrössen (5 Tags weg, Regel über Optionswerte), Einleitung «ab CHF/4.90/10–20 Werktage» DE+FR auf 3 Seiten mit Tages-Nachzug, Kochutensilien Top 12 = Sets.** `automation/kollektion_landing_1612.py`
 - 2026-12-16 · 🇨🇭 **«ß» in Auswahlwerten: 448 aktive Produkte (728 Werte) auf ss, Rest 0; `variantennamen_korrigieren.py` macht jetzt ß→ss in jedem Wert (Tageslauf fängt Neuware), CJ-Importer `ssCH()` in den Optionswerten. Titel/Texte waren schon 0.**
 - 2026-12-16 · 🧐 **Landeseiten 1 (8 Produktseiten): Drohne versprach 4K-Dual für alle, LED «aufladbar» widerlegt + Sets benannt, Strumpfhose Grössentabelle, Blush «sechs»→5, Rizinus «Baumwolle» weg; Klasse «ß» in Optionswerten 448 Produkte offen.** `automation/seiten1_produktpruefung_1612.py`
-- 2026-12-16 · 🔗 **Fremde Ratgeber-Rückverweise: 112 von 858 Blöcken «Passend dazu im Ratgeber» entfernt (Wortfallen Wickel/Kleider/Lampe/Schnalle/Caps, Geschlecht, Kinder/Tier); Sperrliste `dropship/_ratgeber_rueckverweis_sperre.txt` + `themen_konflikt()` + täglicher Bestandswächter (`ratgeber_rueckverweis.py` WACHE=1). Reise-Gadgets passt (Adapter/Rucksack/Sonnenbrille), nur das T-Shirt war fremd.**
-- 2026-12-16 · 🚻 **Google-Geschlecht Mode: 334 aktive gegen den Titel korrigiert (Männer/Frauen auf unisex, Kleid/Rock/BH → female); Regel `lib/gender_titel.mjs` im Importer, Tageswächter `gender_aus_titel.py --pruefen` per Bulk (Titelsuche findet nur Wortanfänge).** Kanarien `lib/gender_titel_faelle.json`
 
 
 

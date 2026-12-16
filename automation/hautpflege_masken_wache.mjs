@@ -49,9 +49,13 @@ try {
 
 // 15.12. abends: auch Tag «beauty» und Typ «Hautpflege» zählen (Kollektionen beauty-pflege/hautpflege-tools ziehen danach).
 // Tags heilt SCHARF=1; ein falscher Typ wird nur gemeldet («Typ!») — Typ ändern = Kollektionswechsel, von Hand mit Bericht.
-const falsch = alle.filter(p => /mask/i.test(p.title) && istFalsch(p.title) && (p.tags.some(t => ['hautpflege','beauty','Hautpflege'].includes(t)) || p.productType === 'Hautpflege'));
+// 16.12.2026: auch Titel ohne «Maske» (Kinder Ski-Gesichtsschutz-Set stand drin) — Filter breiter, Urteil bleibt istFalsch().
+const falsch = alle.filter(p => /mask|schutz|schild|visier|balaclava|sturmhaube/i.test(p.title) && istFalsch(p.title) && (p.tags.some(t => ['hautpflege','beauty','Hautpflege'].includes(t)) || p.productType === 'Hautpflege'));
 for (const p of falsch) console.log(`  ${p.handle} | ${p.title}${p.productType === 'Hautpflege' ? ' | Typ!' : ''}`);
 if (process.env.SCHARF === '1' && falsch.length) {
+  // 16.12.2026: Sicherung VOR dem Schreiben (volle Tags + Typ je Produkt), Rückweg = Tags aus dieser Datei wieder setzen.
+  const VOR = process.env.VOR || `${REPO}dropship/_hautpflege_masken_vor_${new Date().toISOString().slice(8,10)}${new Date().toISOString().slice(5,7)}.jsonl`;
+  for (const p of falsch.slice(0, DECKEL)) appendFileSync(VOR, JSON.stringify({ ts: new Date().toISOString(), id: p.id, handle: p.handle, title: p.title, productType: p.productType, tags: p.tags }) + '\n');
   let n = 0;
   for (const p of falsch.slice(0, DECKEL)) {
     const weg = p.tags.filter(t => ['hautpflege', 'beauty', 'Hautpflege'].includes(t));
