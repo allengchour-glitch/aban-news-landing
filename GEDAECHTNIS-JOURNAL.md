@@ -49,6 +49,16 @@
 
 
 
+## 2026-12-16 20:30 · 🎬 Video-Nachschub + Saisonfilter (Bericht `dropship/VIDEO-NACHSCHUB-1612.md`)
+- **Das CJ-Ausfall-Ledger war nicht der Fehler** (Stichprobe 30: 30/30 bestätigt — Index füllt sich aus `cj_niche_done.txt` = ALLE geprüften pids, nicht der Shop).
+  Die echte Sperre: `_reel_tor_abgelehnt.txt` sperrte 59 Produkte nach EINER Render-Prüfung (Loop-Naht/erster Schnitt/Versatz) für immer. Regel jetzt:
+  Render-Prüfung sperrt erst beim 2. Fehlschlag. Wirkung: Kandidaten 0 → 28 je Lauf. Lehre: «Quelle ungeeignet» und «dieser Render misslang» sind zwei Klassen.
+- **A/B Bild- vs Video-Reels zeitgleich gemessen** (`quelle_je_kanal_zeitgleich` in social_lernen): YouTube 59/193, IG 19,2/127,5 → Sperre bleibt; Rohvergleich war eher milder.
+- **Sommerware Okt–Feb raus**: `lib/sommerware.mjs` + `sommerware.py` (eine Regel-JSON, 50 Kanarien aus echten Titeln; Fallen: «Kühlfunktion» bei Controllern,
+  «Ventilator» an Konsolen, «Strandtuch-Wandteppich», «Flip-Screen», «Schwimmendes Kauspielzeug», «Sonnenhut für Herbst und Winter»). In Pin-Poster, Reel-Motor, Bild-Reel-Auswahl.
+- **Ersetzen statt löschen**: `ERSETZE_ID/_UUID/_ZEIT` in Pin- und TikTok-Poster = PUT auf denselben Planer-Eintrag (id wechselt, uuid + Termin bleiben). 11 Sommer-Pins ersetzt.
+- Offen: Vorrat 0 ready (neue Reels gehen sofort in Vorlauf-Slots, Jury lehnt 5/8 ab); TikTok «Kühlhalsband» 17.12. 20:05 noch nicht ersetzt.
+
 ## 2026-12-16 20:00 · 🚁 Drohnen-Auswahl für Lukas (#1061), Betreiber «will kein gewinn»
 Über CJ-Zusatzkonto 2 zwei neue Drohnen importiert (cj_sku_import ITEMS=pid:…, CJ_TOKEN=Konto 2): YT150 Triple-Kamera 360°-Hinderniserkennung (CHF 67.90, EK 54.23, ~20 Min, 1 Akku) und Quadcopter optischer Flow + 4-Wege-Hinderniserkennung · 3 Akkus (CHF 74.90, EK 60.33; Import hatte nur SKU=pid → Variante unklar → SKU auf CJYD366637206FU Schwarz 3 Akkus gesetzt, Titel/Text angepasst). Falle: Importer legt bei Mehrvarianten-pid nur 1 Variante mit SKU «CJ-<pid>» an → Bestell-Engine muss Variante raten. Betreiber: Lukas zum Einkaufspreis. Entwurf #D5 (GPS 3 Akkus) auf CHF 17.30 gesenkt (102.81 − 75.51 − 10). Keine GPS-Drohne mit Hindernissensor + CH-Linie bei CJ gefunden.
 
@@ -24399,3 +24409,6 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 - 2026-12-15 · 🤝 **Von Codex gelernt (20 Lehren Social/Video/Ads, `dropship/CODEX-LEHREN-SOCIAL-1512.md`); «Link in Bio»-Regal folgt jetzt automatisch den Posts (`bio_regal_sync.py`, stündlich); Codex-Aufträge `docs/CODEX-CLAUDE-ABSPRACHE-1512.md`. Geschenkkarte in Anlass-Kollektionen immer zuerst.**
 - 2026-12-15 · **Kaufmessung** · App und eigenes Pixel getrennt lesen. v1 hat das richtige Ads-Ziel. Echter Empfang bleibt offen. Journal und R471.
 - 2026-12-15 · **Schmuck im Hochformat** · Je Foto fokussieren. Bei Cascade schneidet die Mitte Modell 1 bereits bei 2:3 an. Suche „Cascade“ im Vault.
+
+## 📚 Index-Archiv: Einzeile vom 16.12.2026 (🖨️ «Druck-Lieferzeit»), aus CLAUDE.md verschoben 16.12.2026 ~20:30 UTC (Platz für die 🎬-Zeile, Index > 70 KB)
+- 2026-12-16 · 🖨️ **Druck-Lieferzeit im Produkttext folgt dem Versandprofil: 7–14 nur im Profil «Druck auf Bestellung», sonst 10–20 (Regel `automation/druck_lieferzeit_regel.py` in allen vier Schreibern); aktiv «7–14» 472 → 47, Wächter «KOPFBLOCK=KASSE» in versand_transit_wache.** `dropship/DRUCK-LIEFERZEIT-1612.md`
