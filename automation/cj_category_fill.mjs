@@ -61,7 +61,8 @@ const DRY=process.env.DRY==='1', CAP=parseInt(process.env.CAP||'40',10);
   if(!ki && process.env.OHNE_KI_OK!=='1'){ console.log('⛔ KEINE TEXT-KI (GROQ_API_KEY*/GEMINI/DEEPSEEK fehlen) — kein Import, keine CJ-Punkte verbraucht'); process.exit(0); } }
 const LEDGER='dropship/cj_niche_done.txt';
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
-import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
+import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
+import { genderAusTitel } from './lib/gender_titel.mjs';   // 16.12.2026: Google-Geschlecht aus dem Titel (Python-Zwilling gender_aus_titel.geschlecht_mode)   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // ⚠️ 05.10.2026 — DREI LOKALE KOPIEN ENTFERNT (chf, gewicht, kosten), siebte Wiederholung der Geschwister-Lehre.
 // Diese Datei rechnete bis heute mit ihrer EIGENEN Preis- und Kostenformel aus dem August:
@@ -1015,10 +1016,13 @@ for(const [cat,label] of grp.cats){
    // «herrenlos» heisst OHNE BESITZER und ist kein Herrenartikel; steht «Damen» UND «Herren» im
    // Titel, ist der Artikel unisex. Der Substring 'mens' wird bewusst NICHT gesucht — er steckt
    // in «Da-MENS-onnenbrille» (dieselbe Falle wie «IPL» in «L-IPL-iner»).
+   // 16.12.2026: Titelregel jetzt aus lib/gender_titel.mjs (Männer/Frauen, Kleid/Rock/BH → female; Kanarien
+   // lib/gender_titel_faelle.json). Befund: 334 aktive Mode-Produkte meldeten unisex/leer/falsch gegen den Titel.
    { const gt=(g.title||'').replace(/herrenlos/ig,' ');
      const gH=/herren/i.test(gt), gD=/damen/i.test(gt);
-     const gender=(gH&&gD)||/\bunisex\b/i.test(gt) ? 'unisex'
-                : gH ? 'male' : gD ? 'female'
+     const gT=genderAusTitel(g.title);
+     const gender=gT ? gT
+                : (gH&&gD) ? 'unisex'
                 : grp.tags.includes('herren')?'male':grp.tags.includes('damen')?'female':'unisex';
      // ⚠️ age_group las bis 20.08.2026 `grp.tags` — die STATISCHEN Gruppen-Vorgaben — statt
      // `tagsFinal`, also das, was am Produkt wirklich landet. Folge: jedes Produkt der Gruppe

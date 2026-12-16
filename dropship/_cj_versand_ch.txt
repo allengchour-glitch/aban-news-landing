@@ -3122,3 +3122,8 @@ gid://shopify/Product/15502529266049	ok	Flüssige Bein-Foundation – Weizenfarb
 gid://shopify/Product/15503113290113	ok	Air Cushion Crystal Record Öl-Kontroll Make-up
 gid://shopify/Product/15503113585025	ok	High Gloss Spray Glitter für Körperkonturen
 gid://shopify/Product/15504074342785	ok	Aromatherapie-Öl für Luftbefeuchter, 5 ml
+gid://shopify/Product/15504105701761	ok	Wasserdichtes Magnet-Armband im Milan-Stil
+gid://shopify/Product/15506413683073	ok	Faltbarer Magnet-Kartenhalter mit Ständer
+gid://shopify/Product/15506666226049	ok	Kupfer Armband Unisex geflochten mit Magneten
+gid://shopify/Product/16609705460103	ok	Magnetischer Verlängerungsstab 90 mm aus Chrom-Vanadium-Stahl
+gid://shopify/Product/16609705787783	ok	Schweiss-Erdungsklemme mit Magnet, Scheibe 36 mm

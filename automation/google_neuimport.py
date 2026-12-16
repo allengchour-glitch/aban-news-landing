@@ -51,6 +51,14 @@ def gql(q, v=None):
 
 
 def geschlecht(titel):
+    # 16.12.2026: zuerst die gemeinsame Mode-Regel (Männer/Frauen, Kleid/Rock/BH; Kanarien lib/gender_titel_faelle.json)
+    try:
+        from gender_aus_titel import geschlecht_mode
+        g = geschlecht_mode(titel)
+        if g:
+            return g
+    except Exception:  # noqa: BLE001
+        pass
     t = titel.lower()
     w = bool(re.search(r"\b(damen|frauen|frau|ladies|women)\b", t))
     m = bool(re.search(r"\b(herren|männer|maenner|mann|men)\b", t))
