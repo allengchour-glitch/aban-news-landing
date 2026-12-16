@@ -41,3 +41,4 @@ gid://shopify/Product/15501848084865	draft-medizinprodukt	Atmungsübungsgerät
 gid://shopify/Product/16800899826055	draft-medizinprodukt	Bluetooth-Knochenleitung-Hörgerät Schwarz
 gid://shopify/Product/16801245528455	draft-medizinprodukt	Fetaler Herzfrequenzmesser mit Doppler-Sensor
 gid://shopify/Product/16803474669959	draft-medizinprodukt	Digitaler Fetalldoppler mit Dual-Display
+gid://shopify/Product/16805962219911	draft-medizinprodukt	Manueller Naseninhalator für Babys
