@@ -2894,6 +2894,22 @@ fi
       echo "$(date -u +%H:%M) uhr-stromzeile gestartet"
     fi
   fi
+  # ELEKTRONIK-FAKTENBLOCK, Tagesjob (16.12.2026, Betreiber «spezifikationen zu wenig bei elektronik»): automation/elektronik_specs_tag.py
+  # trägt bei aktiver Elektronik ohne Block den CJ-Faktenblock nach — Deckel 250/Tag, CJ-Konto 2, Fenster 02:00–04:00 UTC (nach dem Punkte-Reset
+  # 00:00 und dem Vorrang-Fenster 00:00–01:30). Tests rot = kein Lauf; Schloss, Tagesmarke und Ledger stecken im Skript (ein Start ausserhalb des
+  # Fensters oder nach «fertig» endet in Sekunden). Hier nur: im Fenster höchstens alle 10 Min. anstossen. Bericht dropship/ELEKTRONIK-SPECS-1612.md.
+  # ⚠️ Bash liest diese Schleife aus dem Speicher — der Block wirkt erst nach einem Neustart des Aufsehers. Rückweg: Block löschen.
+  ESX=/tmp/elektronik_specs_tag.log
+  if [ -f "$REPO/automation/elektronik_specs_tag.py" ]; then
+    ESX_STD=$(date -u +%H)
+    if [ "$ESX_STD" = "02" ] || [ "$ESX_STD" = "03" ]; then
+      if [ $(( $(date +%s) - $(stat -c %Y "$ESX" 2>/dev/null || echo 0) )) -gt 600 ]; then
+        touch "$ESX"
+        ( cd "$REPO" && setsid bash -c "SCHARF=1 exec timeout 3500 python3 automation/elektronik_specs_tag.py" >> "$ESX" 2>&1 < /dev/null & )
+        echo "$(date -u +%H:%M) elektronik-specs-tag gestartet"
+      fi
+    fi
+  fi
   # TOTE RABATTCODES, einmal täglich: abgelaufene Aktionscodes überleben in zeitlosen
   # Ratgeber-Texten weiter. Am 20.08.2026 bewarben SECHS veröffentlichte Seiten Codes, die
   # seit Juni tot waren (PAPA25, LAUNCH30, GENTLEMAN30, PARENTBUNDLE) — darunter drei

@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~21:35 UTC · 🔎 HYPD-Hebel Rizinus: SEO-Titel mit Preis, Ratgeber beantwortet jetzt sein Meta-Versprechen
+- Produkt-SEO (DE+FR) auf «Rizinusöl-Wickel kaufen · Bauch, Nacken, Set ab CHF 16.90»; Ratgeber: Meta versprach «über Nacht, Dauer», Text hatte beides nicht → 2 FAQ + JSON-LD; Karte «waschbar» (unbelegt) und «Doppelpack 5 %» (Set = 1 Artikel, falsch) korrigiert. Sicherung `dropship/_hypd_fix_vor_1612.jsonl`, Bericht `dropship/HYPD-MESSUNG-1612.md` §Umgesetzt.
+- **Lehre:** Preise in SEO-Texten veralten still → Wächter `automation/seo_preis_wache.py` (Liste `dropship/_seo_preis_produkte.txt`, täglich über taegliche_pruefungen). Ein Meta-Titel, der Fragen nennt, muss im Text beantwortet werden.
+- Ads: kein neuer Draft — Uhren-Test ist seit 13.12. pausiert, Ausschlussliste heute angewendet; vor jedem Pause-Vorschlag `google_ads_list_changes` lesen. Nachmessung GSC 30.12.
+
 ## 2026-12-16 ~22:30 UTC · 🧩 Teil als Gerät beschrieben (Anlass Tiger-Power-Flugsteuerung als «Drohne»)
 - **Klasse:** Die Text-KI macht aus «Flight Controller Tiger Power FPV Racing Drone» eine «FPV Racing Drohne inkl. Akku» — Gerätewörter bleiben, das Teilwort fällt weg. Zweiter echter Fall: «FPV-Maschine mit Spider-Stand» CHF 116.90 = nackter Carbon-Rahmen (CJ-Packliste «Rack * 1»), Text versprach FPV-Funktion → DRAFT + `falsch-beschrieben-teil`, `kompatibilitaet-unklar` (Sicherung `dropship/_falsch_beschrieben_vor_1612.jsonl`).
 - **Messung:** 2'114 aktive CJ-Titel behaupten ein Gerät; 995 der 1'404 ab CHF 30 mit CJ-Name/Beschreibung geprüft (Konto 2, ≈ 1'405 Aufrufe), 1 stark = 1 echt, 20 Verdacht = 0 echt. Die Klasse ist selten, aber teuer (eine Platine/ein Rahmen zum Gerätepreis).

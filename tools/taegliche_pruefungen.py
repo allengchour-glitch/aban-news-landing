@@ -107,6 +107,9 @@ PRUEFUNGEN = [
     ("SOCIAL-LERNEN-HALT-MUTATION", [NODE, "automation/social_lernen_halt_test.mjs", "--mutationen"], "exit", "_test.mjs"),
     ("SOCIAL-LERNEN-HALT-WACHE-TEST", ["python3", "automation/social_lernen_halt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-PUNKTE-TEST", ["python3", "automation/test_cj_punkte_anteil.py"], "exit", "test_cj_punkte_anteil.py"),
+    # 16.12.2026 HYPD: Preise in SEO-Titel/Meta (Liste dropship/_seo_preis_produkte.txt) = aktuelle Variantenpreise
+    ("SEO-PREIS", ["python3", "automation/seo_preis_wache.py", "--pruefen"], "exit", "--pruefen"),
+    ("SEO-PREIS-TEST", ["python3", "automation/seo_preis_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
     # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
     ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),

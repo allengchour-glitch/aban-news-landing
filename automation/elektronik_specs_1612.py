@@ -133,9 +133,11 @@ def messen(tage, json_out=None):
     return 0
 
 
-def liste_schreiben(n, tage=30):
-    """Besuchte Elektronik-Seiten mit ≤ 5 Zeilen zuerst (nach Sitzungen), dann Rest mit ≤ 3 Zeilen; nur CJ-SKU."""
-    liste = [p for p in katalog() if str(p.get("sku") or "").upper().startswith("CJ")]
+def liste_schreiben(n, tage=30, ausschluss=None, datei=None):
+    """Besuchte Elektronik-Seiten mit ≤ 5 Zeilen zuerst (nach Sitzungen), dann Rest mit ≤ 3 Zeilen; nur CJ-SKU.
+    ausschluss = Menge von Handles, die nicht auf die Liste kommen (Tagesjob elektronik_specs_tag.py: schon versucht); datei = Zielpfad (Standard LISTE)."""
+    ausschluss = ausschluss or set()
+    liste = [p for p in katalog() if str(p.get("sku") or "").upper().startswith("CJ") and p["handle"] not in ausschluss]
     bes = besucht_map(tage)
     a = sorted([p for p in liste if p["handle"] in bes and len(block_zeilen(p.get("descriptionHtml"))) <= 5], key=lambda p: -bes[p["handle"]][0])
     # 16.12.2026 Lauf 2: im Rest zuerst Produkte OHNE Block (Lauf 2: ohne Block 56 von 57 geschrieben; mit 1–3 Zeilen nur 1 von 93 erweitert,
@@ -144,11 +146,12 @@ def liste_schreiben(n, tage=30):
                key=lambda p: len(block_zeilen(p.get("descriptionHtml"))) > 0)
     zeilen = [f"{p['handle']}\tbesucht-{bes[p['handle']][0]}" for p in a] + [f"{p['handle']}\trest" for p in b]
     zeilen = zeilen[:n]
-    tmp = LISTE + ".tmp"
+    ziel = datei or LISTE
+    tmp = ziel + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write("# Elektronik ohne/mit dünnem Faktenblock — Erzeuger automation/elektronik_specs_1612.py (besuchte zuerst)\n" + "\n".join(zeilen) + "\n")
-    os.replace(tmp, LISTE)
-    print(f"geschrieben {LISTE}: {len(zeilen)} (besucht {len(a)}, Rest {len(b)})")
+    os.replace(tmp, ziel)
+    print(f"geschrieben {ziel}: {len(zeilen)} (besucht {len(a)}, Rest {len(b)}, ausgeschlossen {len(ausschluss)})")
     return 0
 
 
