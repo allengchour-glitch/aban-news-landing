@@ -46,6 +46,13 @@
 
 
 
+
+## 2026-12-16 🚚 CH-Lager-Zuordnung stand seit 13.12. still (Versand 4.90) — behoben
+- Beim Wechsel auf CHF 4.90 bekam «Standard» im General profile die Bedingung 0–49.99; das Profil «CH-Lager» (0.00) nicht. `ch_lager_profil.tarife_pruefen` meldet ungleiche Bedingungen → Regel «Ein Befund → KEIN Zuordnen»: neue Lager-Ware landete seit 13.12. nicht mehr im Gratis-Profil.
+- Fix: CH-Lager «Standard» (MethodDefinition 1539826778503) Bedingungen ≥0 / ≤49.99 ergänzt (deliveryProfileUpdate, Sicherung dropship/_chlager_standard_vor_1612.json); Korb-Matrix (draftOrderCalculate) 8/8, `warenkorb_gratisversand.py --pruefen` ✓ (Konstante VERSAND 7.0 → 4.9, Text «4.90»; Selbsttest 56/56), `ch_lager_profil.py` Testsoll 7.0 → 4.9 (Selbsttest 14).
+- Lehre: Wer einen Tarif im General profile ändert, ändert die gleichnamige Methode in JEDEM Zusatzprofil mit (Bedingungen gleich), sonst blockiert der Zuordner still. Prüfung danach: `python3 automation/ch_lager_profil.py --test`.
+- Dazu heute (Workflow wf_8458955e-c07): pc-gaming −8 / herren-umhaengetaschen −50 Fremdartikel (automation/landeseiten_saeubern_1612.py, --zurueck); Warenkorb-Reihe «Für CHF X mehr gratis liefern» (Kollektion warenkorb-ergaenzung, 20 Artikel CHF 14.90–19.90, snippets/lx-warenkorb-ergaenzung.liquid).
+
 ## 2026-12-16 🔍 Prüfer: Landeseiten-Säuberung pc-gaming + herren-umhaengetaschen unabhängig nachgemessen
 - Frische Messung: pc-gaming 291 Mitglieder / 141 aktiv, herren-umhaengetaschen 680 / 676 aktiv; Sicherung `dropship/_landeseiten_saeubern_vor_1612.json` vorhanden (8 + 50 Einträge, alte Reihenfolge 299/730). Top 12 beider Seiten: aktiv, lieferbar, ≥2 Bilder. Öffentlich (WebFetch) «141 Artikel» und «676 Artikel», Platz 1 stimmt.
 - Kein Füller: Tags `pc-gaming`/`sort-herren-umhaengetaschen*` schreibt kein Automat (auch nicht auf origin/main); `pc_gaming_regel_0312.py` ist ein Einmal-Skript. Nur die 6 erwarteten Smart-Kollektionen (von 1'707) hängen an diesen Tags → keine Nebenwirkung auf andere Kollektionen.

@@ -516,7 +516,7 @@ def test():
         print(f"⚠️ Testartikel fehlen: K<28 {k_klein} C<18 {c_klein} C30–45 {c_gross}")
         return 1
     print(f"Testartikel: K {k_klein[1]} · K≥50 {k_gross and k_gross[1]} · C {c_klein[1]} · C {c_gross[1]}")
-    faelle = [("K allein (<45)", [k_klein[0]], "CH", 0.0), ("C allein (<45)", [c_klein[0]], "CH", 7.0),
+    faelle = [("K allein (<45)", [k_klein[0]], "CH", 0.0), ("C allein (<45)", [c_klein[0]], "CH", 4.9),
               ("K + C klein (<45)", [k_klein[0], c_klein[0]], "CH", None),
               ("K + C gross", [k_klein[0], c_gross[0]], "CH", None),
               ("K allein LI", [k_klein[0]], "LI", 0.0), ("C allein LI", [c_klein[0]], "LI", 14.9),
@@ -529,7 +529,7 @@ def test():
         if sub is None:
             print(f"  ✗ {name}: {rates}"); fehler += 1; continue
         if soll is None:                     # Mischkorb CH: wie ein reiner General-Korb gleicher Summe
-            soll = 0.0 if sub >= GRATIS_AB_CH else 7.0
+            soll = 0.0 if sub >= GRATIS_AB_CH else 4.9
         billig = rates[0][0] if rates else None
         ok = billig == soll
         fehler += not ok

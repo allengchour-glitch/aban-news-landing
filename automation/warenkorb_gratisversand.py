@@ -59,7 +59,7 @@ from ch_lager_profil import GRATIS_AB_CH  # noqa: E402  (eine Quelle für die Ta
 from warenkorb_einig import TARIF as TARIF_RP, VERSPRECHEN as VERSPRECHEN_RP, TEXT_SCHWELLE, chf  # noqa: E402
 SCHWELLE_TECHNIK = GRATIS_AB_CH   # aktive Nullrate «Kostenloser Versand» (deliveryProfiles; 50.00 seit 22.10.2026)
 SCHWELLE_VERSPRECHEN = 50.0  # Seiten, Policies, /cart, zusagen_abgleich.py («ab CHF 50 nach Rabatt»)
-VERSAND = 7.0
+VERSAND = 4.9   # 16.12.2026: Tarif seit 13.12. CHF 4.90 (vorher 7.0); Text zweistellig «4.90»
 ANKER = """    <div class="cart-totals__item cart-totals__tax-note cart-primary-typography">
       {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
     </div>
@@ -106,7 +106,7 @@ _VORLAGE = """    {%- comment -%} LUX-GRATISVERSAND-HINWEIS (06.10.2026, automat
 """
 BLOCK = (_VORLAGE.replace("@TARIF@", str(TARIF_RP)).replace("@VERSPRECHEN@", str(VERSPRECHEN_RP))
          .replace("@TARIF_CHF@", chf(TARIF_RP)).replace("@TARIF_2@", f"{TARIF_RP / 100:.2f}").replace("@VERSPRECHEN_CHF@", f"{VERSPRECHEN_RP / 100:.2f}")
-         .replace("@VERSAND_CHF@", f"{VERSAND:g}").replace("@TEXT@", TEXT_SCHWELLE))
+         .replace("@VERSAND_CHF@", f"{VERSAND:.2f}").replace("@TEXT@", TEXT_SCHWELLE))
 BLOCK_ENDE = "    {%- endunless -%}\n"
 HINWEIS_DIV = 'class="cart-totals__item lux-gratisversand'   # das sichtbare Element des Hinweises (in jeder Fassung seit 06.10.2026)
 _KOMMENTAR = re.compile(r"\{%-?\s*comment\s*-?%\}.*?\{%-?\s*endcomment\s*-?%\}", re.S)
@@ -316,7 +316,7 @@ def pruefen():
         if abw:   # nur melden: der Aufseher repariert allein «Hinweis fehlt»
             befunde.append(f"Hinweis-Text im Live-Snippet ≠ Soll ({abw})")
     if std != VERSAND:
-        befunde.append(f"Standardversand CH {std} ≠ {VERSAND} (Hinweis nennt CHF 7)")
+        befunde.append(f"Standardversand CH {std} ≠ {VERSAND} (Hinweis nennt CHF {VERSAND:.2f})")
     if gratis is None:
         befunde.append("keine aktive Gratis-Rate CH — Hinweis verspricht Gratisversand")
     elif not (gratis <= SCHWELLE_TECHNIK <= SCHWELLE_VERSPRECHEN):
@@ -399,7 +399,7 @@ def selbsttest():
     pruefe(soll_befunde(BLOCK) == [], f"Soll-Block: {soll_befunde(BLOCK)}")
     for stueck in ("cart.total_price >= 5000 -%}", "lux_gv_rest = 5556 | minus: cart.items_subtotal_price",
                    "lux_gv_rest2 = 5000 | minus: cart.total_price", "bis zum Gratisversand (ab CHF 50 nach Rabatt)</span>",
-                   "Versand in der Schweiz CHF 7 ·"):
+                   "Versand in der Schweiz CHF 4.90 ·"):
         pruefe(stueck in BLOCK, f"BLOCK ohne «{stueck}»")
     pruefe(not re.search(r"\b(4500|4050)\b", "\n".join(kern(BLOCK))), "BLOCK trägt alte Zahl 4500/4050")
     # 2b) französische Hülle (fr_warenkorb_0312.py): kern() blendet sie aus, eine echte Abweichung bleibt sichtbar
