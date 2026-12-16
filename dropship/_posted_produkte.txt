@@ -1143,3 +1143,9 @@ slug:hangematte-mit-moskitonetz-pop-up
 name:fitnesswiderstandsbandsetmitgriffen
 pid:15450830995841
 slug:fitness-widerstandsband-set-mit-griffen-4bbe0f
+name:kletternderweihnachtsmann
+pid:15483933131137
+slug:kletternder-weihnachtsmann-9186dd
+name:kreativesschraubpuzzlesetfürkinder
+pid:15450856718721
+slug:kreatives-schraubpuzzle-set-fur-kinder-c800b9
