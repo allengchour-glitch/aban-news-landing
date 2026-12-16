@@ -21293,3 +21293,7 @@ outdoor-casual-sandalen-fur-herren-636400	2607030350521637200	16	12.76	ok	landes
 business-slipper-aus-leder-mit-spitzer-zehenpa-625500	2608060822461626100	16	14.75	ok	landeseite
 nylon-rucksack-fur-business-und-alltag-623100	2607221018301623700	16	15.16	ok	landeseite
 vielseitige-leichte-umhangetasche-fur-pendler-607500	2607010123171608000	16	10.39	ok	landeseite
+trendige-crossbody-bag-fur-herren-626000	2603311002131626400	16	10.85	ok	landeseite
+mascara-und-augenbrauen-tonung-606600	2608040918381607500	3	5.65	ok	landeseite
+heiz-wimpernzange-610100	2412230909071610500	7	5.47	ok	landeseite
+makeup-bursten-set-608500	2411100638291608700	16	6.12	ok	landeseite

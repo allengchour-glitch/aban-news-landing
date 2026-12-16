@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 19:00 · ↩️ LX1061: Storno per CJ-Dispute statt Neuversand
+Kunde #1061 will eine andere Drohne. Betreiber «ja» → disputeConfirmInfo zeigte Grund 6 «Product Returned», maxAmount USD 74.02 → Dispute per API angelegt (Skript dropship/cj-ticket-3011/cj_order_dispute_1061.py --create 6, success). Falle: messageText max. 500 Zeichen (Fehler 1600300). Gmail-Entwurf mit Neuversand gelöscht, Erinnerung 17.12. 16:30 auf Dispute + neue Drohne umgeschrieben, Bestellnotiz ergänzt. Offen: welche Drohne (Betreiber).
+
 ## 2026-12-16 19:30 · 🛒 Merchant-Sperren: Merchant sperrt 35 Overlay-Produkte, product.feedback kennt 19; 54 von 126 Sperren sind alte Varianten
 - **GEMESSEN (HYPD, nur lesen):** 126 gesperrte Angebote Free Listings CH. Seite nicht verfügbar 51 (48 Produkte, alle DRAFT und aus dem Google-Kanal), Overlay 58 (35 Produkte), Gutschein-Pflichtattribut 5, Tabak 6, Bild zu klein 2, Tiere 2, Babyartikel 2. **54 der 126 Angebote gehören zu Varianten, die es im Shop nicht mehr gibt** (CJ legt Varianten neu an, Google behält das alte Angebot bis zum Ablauf). Ein Merchant-Fehler beweist also keinen Shop-Fehler: zuerst prüfen, ob die Variante noch lebt.
 - **Lücke:** Alle Overlay-Werkzeuge lasen nur `_google_feedback_stand.json` (product.feedback) und sahen damit 16 der 35 gesperrten Produkte nie. Neu: `automation/merchant_overlay_tausch.py` (Stand aus HYPD → `dropship/_merchant_sperren_stand.json`, Plan → `_merchant_overlay_plan.json`), `google_overlay_sichtung.py boegen` liest die «variantenbild»-Fälle mit, `bildtausch_sperre` kennt `tausch-m`.

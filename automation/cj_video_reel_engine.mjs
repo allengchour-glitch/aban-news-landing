@@ -532,7 +532,18 @@ if (process.env.NEU_RENDERN === '1') {
 const gebaut = new Set(fs.existsSync(LEDGER) ? fs.readFileSync(LEDGER, 'utf8').split('\n').map(s => s.trim()).filter(Boolean) : []);
 const ersteSpalte = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').map(s => s.split('\t')[0].trim()).filter(Boolean) : [];
 const keinVideo = new Set(ersteSpalte(KEINVIDEO));
-const torAbgelehnt = new Set(ersteSpalte(TOR_ABGELEHNT));
+// 16.12.2026 (Video-Nachschub): «schnitt 4: PRUEFUNG …» (Loop-Naht, erster Schnitt unsichtbar, Schnittversatz) misst den RENDER, nicht die
+// Quelle — ein zweiter Versuch nimmt ein anderes Musik-Fenster (musikWahl: am längsten unbenutzt) und damit andere Schnittpunkte.
+// GEMESSEN 16.12.: 59 von 169 Sperren waren solche Render-Prüfungen, alle nach EINEM Versuch dauerhaft gesperrt. Jetzt sperrt eine
+// Render-Prüfung erst beim ZWEITEN Fehlschlag; Quellen-Urteile (schnitt 3 UNGEEIGNET, Tor STILL/HOOK/DAUER/BILDPREIS) sperren wie bisher sofort.
+const torRenderPruefung = z => /\tschnitt 4: PRUEFUNG:/.test(z);
+const torAbgelehnt = (() => {
+  const zeilen = fs.existsSync(TOR_ABGELEHNT) ? fs.readFileSync(TOR_ABGELEHNT, 'utf8').split('\n').filter(z => z.trim()) : [];
+  const render = new Map(), hart = new Set();
+  for (const z of zeilen) { const p = z.split('\t')[0].trim(); if (!p) continue; if (torRenderPruefung(z)) render.set(p, (render.get(p) || 0) + 1); else hart.add(p); }
+  for (const [p, n] of render) if (n >= 2) hart.add(p);
+  return hart;
+})();
 // 29.09.2026: vorher /^cjreel-(\d+)/ — UUID-pids (9BDA360E-…, 56A53647-…) galten nie als «in der Queue» und wurden vom
 // Nachtrag erneut angehängt (5 IDs doppelt, gemessen 29.09.). Jede ID bis zum ersten Komma zählt.
 const inCsv = new Set((fs.readFileSync(CSV, 'utf8').match(/^cjreel-[^,\n]+/gm) || []).map(s => s.replace('cjreel-', '')));
