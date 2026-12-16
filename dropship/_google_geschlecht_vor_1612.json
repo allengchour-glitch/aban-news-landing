@@ -1,0 +1,2011 @@
+{
+ "stand": "2026-12-16",
+ "feld": "mm-google-shopping.gender",
+ "n": 334,
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15448875630977",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Smartes Sportarmband mit Herzfrequenzmessung · schlankes Damen-D"
+  },
+  {
+   "id": "gid://shopify/Product/15448877203841",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Smartwatch mit Herzfrequenzmessung · Damen, Armband-Design"
+  },
+  {
+   "id": "gid://shopify/Product/15449431081345",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Satin-Partykleid, rückenfrei, V-Ausschnitt, Mini"
+  },
+  {
+   "id": "gid://shopify/Product/15450829062529",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Gestreiftes Langarm-Top & Trägerrock-Set"
+  },
+  {
+   "id": "gid://shopify/Product/15450830766465",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Leoparden-Volantkleid für den Sommer"
+  },
+  {
+   "id": "gid://shopify/Product/15450848690561",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Fashion Tube Dress – Sommerliches Neckholder-Kleid"
+  },
+  {
+   "id": "gid://shopify/Product/15450849018241",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Pailletten Maxi-Kleid mit langen Ärmeln"
+  },
+  {
+   "id": "gid://shopify/Product/15450849378689",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Madrid Vintage Chiffon Kleid"
+  },
+  {
+   "id": "gid://shopify/Product/15450850951553",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Tutu-Kleid für Mädchen – Langarm mit Spitze"
+  },
+  {
+   "id": "gid://shopify/Product/15450851377537",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Boho Halter Minikleid mit Rüschen und A-Linie"
+  },
+  {
+   "id": "gid://shopify/Product/15450853376385",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Midikleid mit Polo-Kragen und A-Linie"
+  },
+  {
+   "id": "gid://shopify/Product/15450853704065",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Shapewear Kleid Jumpsuit mit Brustpolster"
+  },
+  {
+   "id": "gid://shopify/Product/15450858127745",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Elegantes Neckholder-Maxikleid mit Schlitz"
+  },
+  {
+   "id": "gid://shopify/Product/15453540811137",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Leopard-Print-Kleid"
+  },
+  {
+   "id": "gid://shopify/Product/15453570695553",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Punktiertes Spitzen-Top und Maxi-Rock"
+  },
+  {
+   "id": "gid://shopify/Product/15453610410369",
+   "gender_vorher": "male",
+   "soll": "female",
+   "titel": "Schlanke Denim-Kleid"
+  },
+  {
+   "id": "gid://shopify/Product/15453775266177",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Arbeitsschuhe, robust & isoliert"
+  },
+  {
+   "id": "gid://shopify/Product/15453776347521",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Arbeitsschuhe"
+  },
+  {
+   "id": "gid://shopify/Product/15454004019585",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Schultertasche aus Echtleder"
+  },
+  {
+   "id": "gid://shopify/Product/15454035607937",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Multifunktionsuhr"
+  },
+  {
+   "id": "gid://shopify/Product/15454035837313",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Frauen Plateau-Casual-Sneaker"
+  },
+  {
+   "id": "gid://shopify/Product/15454039245185",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Echtleder-Umhängetasche grosser Fassungsvermögen"
+  },
+  {
+   "id": "gid://shopify/Product/15454039835009",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Leder Crossbody Bag"
+  },
+  {
+   "id": "gid://shopify/Product/15454057595265",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Business Armbanduhr Multifunktion"
+  },
+  {
+   "id": "gid://shopify/Product/15454057824641",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Business Uhr"
+  },
+  {
+   "id": "gid://shopify/Product/15454058086785",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Mehrzweck-Armbanduhr"
+  },
+  {
+   "id": "gid://shopify/Product/15454058185089",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Uhren Multifunktional Wasserdicht"
+  },
+  {
+   "id": "gid://shopify/Product/15454058611073",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Armbanduhr Edelstahl"
+  },
+  {
+   "id": "gid://shopify/Product/15454066475393",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Sportuhr fuer Maenner"
+  },
+  {
+   "id": "gid://shopify/Product/15454066606465",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Armbanduhr mit 6 Zeigern"
+  },
+  {
+   "id": "gid://shopify/Product/15454067884417",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Eckuhr mit Quarzwerk und Stahlband"
+  },
+  {
+   "id": "gid://shopify/Product/15454118314369",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Leder-Geldbörse"
+  },
+  {
+   "id": "gid://shopify/Product/15454118510977",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Carbon-Faser Muster Leder-Männer-Geldbörse"
+  },
+  {
+   "id": "gid://shopify/Product/15454119002497",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Geldbörse mit Tri-Fold-Design"
+  },
+  {
+   "id": "gid://shopify/Product/15454161174913",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Frauen-Leder-Casual-Sneaker Weiss"
+  },
+  {
+   "id": "gid://shopify/Product/15454180114817",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Sportuhr mit Lichtsensor"
+  },
+  {
+   "id": "gid://shopify/Product/15454200660353",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Wasserdichter Business-Männer-Armband"
+  },
+  {
+   "id": "gid://shopify/Product/15454200955265",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Multifunktionsuhr Edelstahl"
+  },
+  {
+   "id": "gid://shopify/Product/15454272029057",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Rucksack für den Arbeitsweg"
+  },
+  {
+   "id": "gid://shopify/Product/15454303682945",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Armbanduhr mit Nachtlicht"
+  },
+  {
+   "id": "gid://shopify/Product/15454303879553",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Armbanduhr mit Leuchtfunktion"
+  },
+  {
+   "id": "gid://shopify/Product/15454334189953",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Frauen-Mode-Casual-Plateau-Sandalen mit Aussparung"
+  },
+  {
+   "id": "gid://shopify/Product/15454334484865",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Schuhe aus Veloursleder"
+  },
+  {
+   "id": "gid://shopify/Product/15454470111617",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Armbanduhr Gold"
+  },
+  {
+   "id": "gid://shopify/Product/15454500290945",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Stahlband Uhr"
+  },
+  {
+   "id": "gid://shopify/Product/15455224922497",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Schultertasche aus Leder"
+  },
+  {
+   "id": "gid://shopify/Product/15499901206913",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Unternehmensrucksack"
+  },
+  {
+   "id": "gid://shopify/Product/15499954258305",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Sporttasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15500193005953",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Stahlarmbanduhr für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15500282298753",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Stilvolle Frauen-Tasche"
+  },
+  {
+   "id": "gid://shopify/Product/15500285739393",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Ledertasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15500342526337",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Reise-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15500343345537",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Leinensack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15500438372737",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Quarzuhr mit Kalender, Wochenanzeige und grossem Zifferbl"
+  },
+  {
+   "id": "gid://shopify/Product/15500676137345",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Business-Herrenuhr mit braunem Lederarmband"
+  },
+  {
+   "id": "gid://shopify/Product/15500680036737",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Multifunktions-Lumineszenz-Wasserdichte Quarz-Uhr"
+  },
+  {
+   "id": "gid://shopify/Product/15500926484865",
+   "gender_vorher": "female",
+   "soll": "male",
+   "titel": "Geflochtenes Lederarmband für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15500998672769",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Reisetasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15500999983489",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Flache Herrentasche aus Kunstleder"
+  },
+  {
+   "id": "gid://shopify/Product/15501022134657",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Nylon-Tasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15501022331265",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Simpel Uhr für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15501033275777",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Kalender-Uhr für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15501923778945",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-ABS-Hard-Shell-Rucksack"
+  },
+  {
+   "id": "gid://shopify/Product/15501944750465",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Trend-Tasche"
+  },
+  {
+   "id": "gid://shopify/Product/15501945176449",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Tasche"
+  },
+  {
+   "id": "gid://shopify/Product/15502184513921",
+   "gender_vorher": "female",
+   "soll": "male",
+   "titel": "Handgewobenes Doppelstrang-Lederarmband für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15502969667969",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Daddy-Shoe Damen-Sneaker · Chunky-Freizeitschuh aus Mikrofaser"
+  },
+  {
+   "id": "gid://shopify/Product/15507734561153",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Fanny Pack für Männer – Hüft-, Brust- oder Umhängetasche"
+  },
+  {
+   "id": "gid://shopify/Product/15508420362625",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Lässige Umhängetasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15508479213953",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Umhängetasche für Herren aus Nylon"
+  },
+  {
+   "id": "gid://shopify/Product/15511053402497",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Holzuhr – wasserdicht, 44,5 mm, Schwarz/Braun/Blau/Grün"
+  },
+  {
+   "id": "gid://shopify/Product/15512258642305",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Freizeit-Reiserucksack für Männer (36-55L)"
+  },
+  {
+   "id": "gid://shopify/Product/15512319918465",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Smartwatch für Frauen mit Bluetooth & Herzfrequenz"
+  },
+  {
+   "id": "gid://shopify/Product/15519900205441",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kleiner Fashion Outdoor Rucksack für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/15521810973057",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Quarz-Uhr 30 m wasserdicht"
+  },
+  {
+   "id": "gid://shopify/Product/15523817750913",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Schwarze Ledertasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15523817980289",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Handtasche für Männer – grosse Kapazität"
+  },
+  {
+   "id": "gid://shopify/Product/15523862806913",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Business-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15523863265665",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Schwarzer Lederrucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15524257431937",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Wasserdichte Sportuhr 17 mm"
+  },
+  {
+   "id": "gid://shopify/Product/15525141610881",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Frauen-Uhr mit Kalender, Wasserdicht"
+  },
+  {
+   "id": "gid://shopify/Product/16603304952199",
+   "gender_vorher": null,
+   "soll": "male",
+   "titel": "Herren-Lederschuhe mit Krokomuster und Metallschnallen"
+  },
+  {
+   "id": "gid://shopify/Product/16603304984967",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Jeanskleid mit langen Ärmeln in Dunkelblau"
+  },
+  {
+   "id": "gid://shopify/Product/16603319665031",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Damengürtel mit silbernen Glitzersteinen"
+  },
+  {
+   "id": "gid://shopify/Product/16603319992711",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Bauchgurt nach der Geburt für Damen"
+  },
+  {
+   "id": "gid://shopify/Product/16603320222087",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Latex-Taillenformer für Damen"
+  },
+  {
+   "id": "gid://shopify/Product/16603524399495",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kinder-Top mit Häkelkragen und Rock"
+  },
+  {
+   "id": "gid://shopify/Product/16603758199175",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren Daunenweste in Übergrösse für Herbst und Winter"
+  },
+  {
+   "id": "gid://shopify/Product/16603765801351",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Mädchen-Strampler mit Tüllrock und Schleife"
+  },
+  {
+   "id": "gid://shopify/Product/16603904147847",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Lange Damen-Geldbörse aus Echtleder"
+  },
+  {
+   "id": "gid://shopify/Product/16603904573831",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Lange Damen-Geldbörse aus echtem Leder mit Überschlag"
+  },
+  {
+   "id": "gid://shopify/Product/16604014739847",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Lange Damen-Geldbörse aus Vollnarbenleder"
+  },
+  {
+   "id": "gid://shopify/Product/16604379447687",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Skelett-Uhr aus Holz für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16604380201351",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herrenuhr mit Lederarmband und Quarzwerk"
+  },
+  {
+   "id": "gid://shopify/Product/16604821094791",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Sommer-Set: Crop-Top und Faltenrock, Schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/16604823683463",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Maxirock mit Fischschwanz-Saum, Braun"
+  },
+  {
+   "id": "gid://shopify/Product/16606017421703",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Bomberjacke mit 3D-Motocross-Druck"
+  },
+  {
+   "id": "gid://shopify/Product/16606017782151",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Strickjacke mit Reissverschluss, grau"
+  },
+  {
+   "id": "gid://shopify/Product/16606017814919",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Dünne Outdoor-Jacke für Herren, rot/grau"
+  },
+  {
+   "id": "gid://shopify/Product/16607239111047",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Quarzuhr mit Holzarmband"
+  },
+  {
+   "id": "gid://shopify/Product/16607257690503",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Gürteltasche für Herren"
+  },
+  {
+   "id": "gid://shopify/Product/16607606538631",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Retro-Langbörse für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16608446349703",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Cord-Rucksack für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16611679666567",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Wasserdichter Multifunktionsrucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16612449190279",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Holz-Uhr Männer R12/R13 43,7 mm"
+  },
+  {
+   "id": "gid://shopify/Product/16612773101959",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Sonnenschutz-Schal für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16613403656583",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Skelett-Uhr mit mechanischem Zeiger"
+  },
+  {
+   "id": "gid://shopify/Product/16614837780871",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Schwarzer Leder-Backpack für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16614857048455",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Sportreise-Aufbewahrungstasche für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16614949388679",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rucksack Retro Männer aus Rindsleder"
+  },
+  {
+   "id": "gid://shopify/Product/16615190954375",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Lederrucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16615191511431",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Wasserdichter Laptop-Rucksack"
+  },
+  {
+   "id": "gid://shopify/Product/16615682474375",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Wasserdichte Automatik-Uhr 43 mm"
+  },
+  {
+   "id": "gid://shopify/Product/16615796867463",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby Mädchen Cartoon-Reissverschluss-Kleid"
+  },
+  {
+   "id": "gid://shopify/Product/16615806402951",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Mädchen A-Linien-Rock mit Blumenmuster"
+  },
+  {
+   "id": "gid://shopify/Product/16615806435719",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleid-Set aus Baumwolle, 0-3 Monate"
+  },
+  {
+   "id": "gid://shopify/Product/16616489156999",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Leder Crossbody-Tasche – Schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/16617639215495",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rucksack Männer USB-Ladecomputer Tasche"
+  },
+  {
+   "id": "gid://shopify/Product/16617639379335",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Lederrucksack – 30x12x42 cm"
+  },
+  {
+   "id": "gid://shopify/Product/16617640034695",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Schultertasche PU Leder 10\""
+  },
+  {
+   "id": "gid://shopify/Product/16618012148103",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Damen-Kuhleder Anti-Diebstahl-Longwallet"
+  },
+  {
+   "id": "gid://shopify/Product/16618013589895",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Damen-Lederportemonnaie mit Doppelkordel"
+  },
+  {
+   "id": "gid://shopify/Product/16638003020167",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Shoulderbag mit USB-Ladefunktion 10\""
+  },
+  {
+   "id": "gid://shopify/Product/16639200297351",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Canvas Schultertasche Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16639200985479",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Canvas-Schultertasche, mittelgross"
+  },
+  {
+   "id": "gid://shopify/Product/16639333171591",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "PU Schultertasche Männer, quadratisch, mit Deckel"
+  },
+  {
+   "id": "gid://shopify/Product/16639486820743",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Grosser Canvas-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16639643550087",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Outdoor-Taktikrucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16639648661895",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "USB-Lade-Rucksack Anti-Diebstahl für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16639956648327",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Muzee 2018 Männer-Bauchtasche"
+  },
+  {
+   "id": "gid://shopify/Product/16640408912263",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Reisetasche Crossbody, grosse Kapazität"
+  },
+  {
+   "id": "gid://shopify/Product/16641113162119",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Canvas-Satchel mit Computerfach"
+  },
+  {
+   "id": "gid://shopify/Product/16641116373383",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Leder-Rucksack – Mittelgross, schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/16641195606407",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "PU-Leder-Reiserucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16641490420103",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Canvas-Backpack"
+  },
+  {
+   "id": "gid://shopify/Product/16641493631367",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Grosser Rucksack für Männer – Retro-Travel"
+  },
+  {
+   "id": "gid://shopify/Product/16641500316039",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Grosser Canvas-Reisrucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16641877180807",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Crossbody-Tasche für Männer – 27×17×5 cm"
+  },
+  {
+   "id": "gid://shopify/Product/16641878688135",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Leder Crossbody Messenger Tasche"
+  },
+  {
+   "id": "gid://shopify/Product/16642115568007",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Wasserdichter Laptop-Rucksack 20-35L für Herren"
+  },
+  {
+   "id": "gid://shopify/Product/16643485139335",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Taktische Outdoor-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16643486515591",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Taktischer Outdoor-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16644172382599",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rindsleder-Flip Schultertasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16644173988231",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Crossbody-Tasche Männer leichtes Radfahren"
+  },
+  {
+   "id": "gid://shopify/Product/16644177461639",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Leichte grosse Umhängetasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16644536140167",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Brusttasche aus Oxford-Stoff, schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/16644639064455",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Retro-Leder-Crossbody"
+  },
+  {
+   "id": "gid://shopify/Product/16644767777159",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Retro-Kunstleder-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16644908646791",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Rucksack für Geschäftsreisen – wasserdicht"
+  },
+  {
+   "id": "gid://shopify/Product/16645058527623",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Grosses Business-Reiserucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16645061476743",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Retro Canvas Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16645561713031",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Crossbody Schultertasche – Fashion Personality"
+  },
+  {
+   "id": "gid://shopify/Product/16645730992519",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Travel One Shoulder Brusttasche"
+  },
+  {
+   "id": "gid://shopify/Product/16645731287431",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Rucksack für Business & Reisen"
+  },
+  {
+   "id": "gid://shopify/Product/16645732860295",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Rucksack Freizeit 20-35L"
+  },
+  {
+   "id": "gid://shopify/Product/16645892243847",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Backpack Fashion Travel Männer Lederrucksack"
+  },
+  {
+   "id": "gid://shopify/Product/16646092652935",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Rucksack Oxford-Stoff Schultertasche"
+  },
+  {
+   "id": "gid://shopify/Product/16646215434631",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rucksack Männer Grosses Fassungsvermögen Reise"
+  },
+  {
+   "id": "gid://shopify/Product/16646364856711",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Rucksack Advanced Sense Business Large Capacity"
+  },
+  {
+   "id": "gid://shopify/Product/16646484689287",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Grosser Rucksack mit Kontrastfarben für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16646487867783",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Leder-Rucksack mit 20-35L Kapazität"
+  },
+  {
+   "id": "gid://shopify/Product/16646737658247",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Wasserdichter Rucksack 20-35L für Herren"
+  },
+  {
+   "id": "gid://shopify/Product/16646864109959",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Crossbody-Tasche ein-Arm"
+  },
+  {
+   "id": "gid://shopify/Product/16646865617287",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rindsleder-Crossbody Tasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16646865977735",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Reisebeutel grosse Kapazität"
+  },
+  {
+   "id": "gid://shopify/Product/16647029686663",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rucksack Männer 56-75l mit Anti-Diebstahl und Nass-Trockenscheid"
+  },
+  {
+   "id": "gid://shopify/Product/16647032635783",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Schulter-Messenger-Tasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16647191495047",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Schwarzer Rucksack für Männer – Grosses Transportbackpack"
+  },
+  {
+   "id": "gid://shopify/Product/16647193133447",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Retro-Canvas-Rucksack für Männer – schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/16647193198983",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Mechanischer Schulterrucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16647193297287",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Business-Reise-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16647274267015",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Crossbody Rucksack Plaid"
+  },
+  {
+   "id": "gid://shopify/Product/16647276134791",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Computerrucksack – Schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/16647641629063",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Computer-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16647897710983",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Brusttasche aus Leder"
+  },
+  {
+   "id": "gid://shopify/Product/16647898333575",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Brusttasche aus Kuhleder"
+  },
+  {
+   "id": "gid://shopify/Product/16647900627335",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Reisetasche Tragbarer Rucksack"
+  },
+  {
+   "id": "gid://shopify/Product/16647939883399",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Brusttasche Outdoor, ovale Form, Oxford"
+  },
+  {
+   "id": "gid://shopify/Product/16648134361479",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Retro-PU-Leder-Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16648260485511",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Multifunktionaler Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16648334672263",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Leder Männer Mobiltelefon-Tasche"
+  },
+  {
+   "id": "gid://shopify/Product/16648682668423",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Portabler Männer-Messenger-Rucksack"
+  },
+  {
+   "id": "gid://shopify/Product/16648683651463",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rindsleder-Leder Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16648684634503",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rindsleder-Männer Einarmiger Diagonalrucksack"
+  },
+  {
+   "id": "gid://shopify/Product/16648686305671",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Rucksack aus Kuhleder – grosse Kapazität"
+  },
+  {
+   "id": "gid://shopify/Product/16648826290567",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Wasserdichte Multifunktionstasche"
+  },
+  {
+   "id": "gid://shopify/Product/16648836088199",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Backpack mit wasserfestem Brustbeutel"
+  },
+  {
+   "id": "gid://shopify/Product/16648898773383",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Business Messenger Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16649090007431",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Schulter-Messenger mit Reissverschluss"
+  },
+  {
+   "id": "gid://shopify/Product/16649283731847",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Rucksack Männer Alltagskunststoff"
+  },
+  {
+   "id": "gid://shopify/Product/16649319154055",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Damen-PU-Rucksack mit Webmuster"
+  },
+  {
+   "id": "gid://shopify/Product/16650218865031",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Herren-Lederrucksack aus Rinderhaut"
+  },
+  {
+   "id": "gid://shopify/Product/16651904844167",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kurzkapuzenrock mit Pailletten"
+  },
+  {
+   "id": "gid://shopify/Product/16651937579399",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Schulter Crossbody Tasche"
+  },
+  {
+   "id": "gid://shopify/Product/16652706021767",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Retro-Style Quarz-Uhr für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16652706349447",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Sportliche Quarz-Uhr für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16652706611591",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Uhr mit quadratischem Zifferblatt, 28×35 mm"
+  },
+  {
+   "id": "gid://shopify/Product/16652709888391",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Quarz-Uhr mit quadratischem Zifferblatt"
+  },
+  {
+   "id": "gid://shopify/Product/16655498641799",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Grosses Tote Crossbody für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16656658923911",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Crossbody Tasche aus Echtleder"
+  },
+  {
+   "id": "gid://shopify/Product/16690384765319",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Choker-Halskette Damen Voll Kristall-Strass Schmuck für Hochzeit"
+  },
+  {
+   "id": "gid://shopify/Product/16700385657223",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Lockige Damenperücke mit Pony"
+  },
+  {
+   "id": "gid://shopify/Product/16700386640263",
+   "gender_vorher": null,
+   "soll": "male",
+   "titel": "Herren Halskette mit Eisen-Nagelkreuz-Anhänger aus Edelstahl, Go"
+  },
+  {
+   "id": "gid://shopify/Product/16732211118471",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Knotted Waist Cord für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16732289630599",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Set: Strickmantel & -Rock mit Blumen"
+  },
+  {
+   "id": "gid://shopify/Product/16738185347463",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Daunenjacke für Damen – Kurz, Warm, Mit Taschen"
+  },
+  {
+   "id": "gid://shopify/Product/16739506225543",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Tasche RFID Anti-Diebstahl Ultra-dünn"
+  },
+  {
+   "id": "gid://shopify/Product/16743139279239",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Rucksack aus Mikrofasern"
+  },
+  {
+   "id": "gid://shopify/Product/16744966586759",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Student-Duffel Tasche für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16745168306567",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Einfarbiger Kaschmirschal für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16745247048071",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Overall mit blauem Karomuster und Überrock"
+  },
+  {
+   "id": "gid://shopify/Product/16745948938631",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Dreiteiliges Baby-Mädchen-Set mit Rüschenkleid und Haarschmuck"
+  },
+  {
+   "id": "gid://shopify/Product/16746582344071",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kinder-Set Bluse & Rock, lila, 90-130 cm"
+  },
+  {
+   "id": "gid://shopify/Product/16747020059015",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kinder-Set: T-Shirt & Rock mit Katzenmuster"
+  },
+  {
+   "id": "gid://shopify/Product/16747048665479",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleidchen mit Kürbis-Aufdruck, langärmlig"
+  },
+  {
+   "id": "gid://shopify/Product/16747062067591",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Fotokleid aus Wolle und Baumwolle"
+  },
+  {
+   "id": "gid://shopify/Product/16747224007047",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Set mit Kleid, Strampler und Accessoires"
+  },
+  {
+   "id": "gid://shopify/Product/16748918309255",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kinder Tutu-Rock in Rosa"
+  },
+  {
+   "id": "gid://shopify/Product/16750387921287",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Langes Prinzessinnenkleid aus Polyester"
+  },
+  {
+   "id": "gid://shopify/Product/16750766457223",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Outfit-Set mit Rock und Kopfband · 2 Stück"
+  },
+  {
+   "id": "gid://shopify/Product/16751174812039",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Sommerkleid mit Schleifen-Überwurf für Babys"
+  },
+  {
+   "id": "gid://shopify/Product/16751505244551",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby Strickkleid mit langen Ärmeln"
+  },
+  {
+   "id": "gid://shopify/Product/16751704539527",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Fotografierock für Neugeborene mit Haarband"
+  },
+  {
+   "id": "gid://shopify/Product/16751717581191",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleid-Set Dreiteilig aus reiner Baumwolle"
+  },
+  {
+   "id": "gid://shopify/Product/16751751299463",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kurzärmliges Blusenkleid-Set für Mädchen"
+  },
+  {
+   "id": "gid://shopify/Product/16751940305287",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleid aus 100 % Baumwolle"
+  },
+  {
+   "id": "gid://shopify/Product/16752143073671",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Sportuhr für Männer – 40,5 mm Quarz mit 30 m Wassertest"
+  },
+  {
+   "id": "gid://shopify/Product/16752416686471",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Princess Kleid mit Netzstoff und Regenbogen-Print"
+  },
+  {
+   "id": "gid://shopify/Product/16752459514247",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babysweater-Set mit ausgestelltem Rock"
+  },
+  {
+   "id": "gid://shopify/Product/16752585802119",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby Mädchen Kleid mit Blumenmuster, lange Ärmel"
+  },
+  {
+   "id": "gid://shopify/Product/16752592650631",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Prinzessinnenkleid für Mädchen"
+  },
+  {
+   "id": "gid://shopify/Product/16752641409415",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Flatterkleidchen mit Schmetterlingsärmeln"
+  },
+  {
+   "id": "gid://shopify/Product/16753892000135",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleidchen mit Tiermotiv und Reissverschluss"
+  },
+  {
+   "id": "gid://shopify/Product/16754739478919",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Quarz-Uhr mit Edelstahlarmband"
+  },
+  {
+   "id": "gid://shopify/Product/16754863636871",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleid aus 100 % Baumwolle, lange Ärmel"
+  },
+  {
+   "id": "gid://shopify/Product/16755113755015",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Mädchenrock aus Baumwolle, hellblau"
+  },
+  {
+   "id": "gid://shopify/Product/16757244035463",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleidchen mit Rentier-Motiv (Langarm)"
+  },
+  {
+   "id": "gid://shopify/Product/16758931030407",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Schwarzes Prinzessinnenkleid für Mädchen 6-24 Monate"
+  },
+  {
+   "id": "gid://shopify/Product/16758940959111",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Geburtstagskleid für Mädchen, 1-jährig"
+  },
+  {
+   "id": "gid://shopify/Product/16759007904135",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleid mit langen Ärmeln aus Baumwolle"
+  },
+  {
+   "id": "gid://shopify/Product/16759018652039",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleid Set aus weicher Baumwolle, einfarbig rot"
+  },
+  {
+   "id": "gid://shopify/Product/16760306925959",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kleidungsset mit kariertem Rock und Top"
+  },
+  {
+   "id": "gid://shopify/Product/16760416633223",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Set mit Langarm-Body und Blumenkleid"
+  },
+  {
+   "id": "gid://shopify/Product/16761564922247",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleidchen mit Tiermotiv aus Baumwolle"
+  },
+  {
+   "id": "gid://shopify/Product/16762462798215",
+   "gender_vorher": null,
+   "soll": "male",
+   "titel": "Männer-Fleece-Halbbereiz-Strick mit Rollkragen"
+  },
+  {
+   "id": "gid://shopify/Product/16762719469959",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Split Kunstleder Langportemonnaie für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16762723303815",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Frauen-Portemonnaie mit Katzenmotiv"
+  },
+  {
+   "id": "gid://shopify/Product/16763123564935",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "A-Linien-Kleid mit Tiermuster für Kinder"
+  },
+  {
+   "id": "gid://shopify/Product/16763132313991",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleid mit Dinosaurierstreifen, langärmlig"
+  },
+  {
+   "id": "gid://shopify/Product/16763403993479",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Babykleid mit grosser Schleife aus Baumwolle"
+  },
+  {
+   "id": "gid://shopify/Product/16763678884231",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Neugeborenen-Kleid 100 Tage"
+  },
+  {
+   "id": "gid://shopify/Product/16763679670663",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Umhang mit Rock-Umwickelung (rosa/hellgrün)"
+  },
+  {
+   "id": "gid://shopify/Product/16763856748935",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Corduroy Rock-Set für Mädchen, gestreift"
+  },
+  {
+   "id": "gid://shopify/Product/16764234563975",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Bären-Kleid-Set aus Baumwolle"
+  },
+  {
+   "id": "gid://shopify/Product/16764312748423",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kleid mit Sternenprint und Träger"
+  },
+  {
+   "id": "gid://shopify/Product/16765769023879",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Kleid mit langen Ärmeln – Baumwolle, 52–66 cm"
+  },
+  {
+   "id": "gid://shopify/Product/16765781279111",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baumwoll-Gazekleid für Neugeborene"
+  },
+  {
+   "id": "gid://shopify/Product/16765840294279",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Grüner Dinosaurier-Kleid mit Schuhabdeckung"
+  },
+  {
+   "id": "gid://shopify/Product/16765841244551",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kinderlangarm-Jumpsuit mit Denim-Hosenrock"
+  },
+  {
+   "id": "gid://shopify/Product/16765980967303",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Sommerkleid mit Blumenprint und Rüschen"
+  },
+  {
+   "id": "gid://shopify/Product/16767192662407",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Floral-Spitze Patchwork Kleid mit hoher Taille"
+  },
+  {
+   "id": "gid://shopify/Product/16767619105159",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kinder Sommer-Rock mit Klammern"
+  },
+  {
+   "id": "gid://shopify/Product/16767619400071",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Chiffon-Kleid mit Kurzarm für Mädchen"
+  },
+  {
+   "id": "gid://shopify/Product/16768292553095",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Automatik-Armbanduhr mit Spiralkrone"
+  },
+  {
+   "id": "gid://shopify/Product/16768712704391",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kurzärmliges Mädchen-Kleid mit Rüschen und Jeansrock"
+  },
+  {
+   "id": "gid://shopify/Product/16769093173639",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Smartwatch Männer Herzfrequenz Schlaf Tracker"
+  },
+  {
+   "id": "gid://shopify/Product/16769098121607",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Paillettenkleid mit Fransen"
+  },
+  {
+   "id": "gid://shopify/Product/16769098613127",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Etuikleid mit Pailletten und Trägern"
+  },
+  {
+   "id": "gid://shopify/Product/16769098973575",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kurzes Neckholder-Paillettenkleid mit Spitze"
+  },
+  {
+   "id": "gid://shopify/Product/16769136787847",
+   "gender_vorher": null,
+   "soll": "male",
+   "titel": "Warme Herrensocken mit Fleece-Futter"
+  },
+  {
+   "id": "gid://shopify/Product/16769311768967",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Klebe-BH-Einlagen mit Push-up-Effekt"
+  },
+  {
+   "id": "gid://shopify/Product/16770826273159",
+   "gender_vorher": "female",
+   "soll": "male",
+   "titel": "Hip-Hop-Stil Schmuckarmband für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16772059824519",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Frauen-Backpack mit Schulter- und Handtaschenoption"
+  },
+  {
+   "id": "gid://shopify/Product/16775791214983",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Baby-Set mit Kleid und Jacke"
+  },
+  {
+   "id": "gid://shopify/Product/16776756691335",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Rucksack aus Vollschale Kuhleder mit Krokodillmuster"
+  },
+  {
+   "id": "gid://shopify/Product/16778179314055",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Smartwatch GPS Fitness für Android Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16778488578439",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Armbanduhr mit Quarzwerk, rund 40,5 mm"
+  },
+  {
+   "id": "gid://shopify/Product/16782165410183",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Armbanduhr 42 mm, 30 m wasserdicht, Stahlarmband"
+  },
+  {
+   "id": "gid://shopify/Product/16788099760519",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Reiserucksack Grosses Fassungsvermögen"
+  },
+  {
+   "id": "gid://shopify/Product/16788099793287",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Leichter reflektierender Rucksack für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16790638428551",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Messenger mit grosser Kapazität"
+  },
+  {
+   "id": "gid://shopify/Product/16797919314311",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Herbst-Winter-Strickpullover mit Tartanrock"
+  },
+  {
+   "id": "gid://shopify/Product/16798978343303",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Smartwatch mit Bluetooth-Anruffunktion für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/16800405619079",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Armbanduhr Männer Quarz Multifunktion Minimalismus"
+  },
+  {
+   "id": "gid://shopify/Product/16800718717319",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Strickkleid für Mädchen · Baumwolle"
+  },
+  {
+   "id": "gid://shopify/Product/16801121501575",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "V-Ausschnitt Mini-Bodycon Kleid mit Rückenöffnung"
+  },
+  {
+   "id": "gid://shopify/Product/16801171145095",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Bodycon Rock-Set mit tiefem V-Ausschnitt"
+  },
+  {
+   "id": "gid://shopify/Product/16801766179207",
+   "gender_vorher": "female",
+   "soll": "male",
+   "titel": "Titaniumstahl-Tai-Chi-Armband für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16803921330567",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Crossbody Tasche Männer Sport 27x18x7 cm"
+  },
+  {
+   "id": "gid://shopify/Product/16804138254727",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Business Rucksack 20-35 L"
+  },
+  {
+   "id": "gid://shopify/Product/16804342530439",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Vintage Leder Männer Brusttasche"
+  },
+  {
+   "id": "gid://shopify/Product/16804347642247",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Silicon-Uhrarmband für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/16806265520519",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Herbst-Winter Mädchen Longsleeve Corduroy Rock Set"
+  },
+  {
+   "id": "gid://shopify/Product/16806275973511",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Crossbody-Rucksack Männer, 38x15x8 cm, wasserfest"
+  },
+  {
+   "id": "gid://shopify/Product/16806285279623",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Sommerkleid für Baby-Mädchen ohne Ärmel, kariert"
+  },
+  {
+   "id": "gid://shopify/Product/16806286295431",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Business Casual Ledermessenger Tasche"
+  },
+  {
+   "id": "gid://shopify/Product/15455675744641",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Vintage-Holzarmbanduhr für junge Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15455758877057",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Holzuhren für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15455796035969",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Leder Crossbody Rucksack"
+  },
+  {
+   "id": "gid://shopify/Product/15455796429185",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Sportgürtelbag aus Rindleder"
+  },
+  {
+   "id": "gid://shopify/Product/15455796953473",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Brusttasche aus Echtleder"
+  },
+  {
+   "id": "gid://shopify/Product/15455797084545",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Multifunktionale Männer-Gürteltasche im Street-Style"
+  },
+  {
+   "id": "gid://shopify/Product/15455797346689",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Brusttasche Outdoor"
+  },
+  {
+   "id": "gid://shopify/Product/15456004473217",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Geldbörse aus Leder und Metall"
+  },
+  {
+   "id": "gid://shopify/Product/15456157892993",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Schlichte Baumwolsshorts für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/15458466693505",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Frauen Sommermütze"
+  },
+  {
+   "id": "gid://shopify/Product/15458467119489",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Langes Off-Shoulder-Kleid, schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/15458674016641",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Geldbörse PU-Twill"
+  },
+  {
+   "id": "gid://shopify/Product/15458674213249",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer-Geldbörse mit mehreren Fächern"
+  },
+  {
+   "id": "gid://shopify/Product/15458674540929",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Männer Leder-Geldbörse mit Anti-Diebstahl-Funktion"
+  },
+  {
+   "id": "gid://shopify/Product/15469785350529",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Kostüm Charleston Kleid silber"
+  },
+  {
+   "id": "gid://shopify/Product/15469940343169",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kostüm Batgirl Kleid & Umhang"
+  },
+  {
+   "id": "gid://shopify/Product/15469942866305",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kostüm Hexe Kleid und Hut"
+  },
+  {
+   "id": "gid://shopify/Product/15469943292289",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Rock und Foulard"
+  },
+  {
+   "id": "gid://shopify/Product/15469943325057",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kostüm Polizistin Kleid"
+  },
+  {
+   "id": "gid://shopify/Product/15469945356673",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kostüm Kleid Charleston"
+  },
+  {
+   "id": "gid://shopify/Product/15469951254913",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Tutu Rock blau-türkis-grün"
+  },
+  {
+   "id": "gid://shopify/Product/15469963444609",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Festival Netz Kleid schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/15469963575681",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Sommer Festival Tüll Rock kurz"
+  },
+  {
+   "id": "gid://shopify/Product/15469964624257",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Rock mit Pailletten rosa"
+  },
+  {
+   "id": "gid://shopify/Product/15469966164353",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Rock mit Pailletten weiss"
+  },
+  {
+   "id": "gid://shopify/Product/15469966590337",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kostüm Wednesday Kleid"
+  },
+  {
+   "id": "gid://shopify/Product/15469968982401",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kostüm Prinzessin blau · Damen"
+  },
+  {
+   "id": "gid://shopify/Product/15469972029825",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Steampunk Reifrock weinrot"
+  },
+  {
+   "id": "gid://shopify/Product/15469972554113",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Steampunk Rock braun"
+  },
+  {
+   "id": "gid://shopify/Product/15469972619649",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kostüm Bären Kleid"
+  },
+  {
+   "id": "gid://shopify/Product/15469973635457",
+   "gender_vorher": null,
+   "soll": "male",
+   "titel": "Kostüm Braut für Männer"
+  },
+  {
+   "id": "gid://shopify/Product/15469975208321",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Steampunk Reifrock schwarz"
+  },
+  {
+   "id": "gid://shopify/Product/15469975699841",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Kostüm Hai · Damen-Kleid mit Kapuze"
+  },
+  {
+   "id": "gid://shopify/Product/15469976387969",
+   "gender_vorher": null,
+   "soll": "female",
+   "titel": "Rock Meerjungfrau"
+  },
+  {
+   "id": "gid://shopify/Product/15479400595841",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "Schlüsseletui für Frauen"
+  },
+  {
+   "id": "gid://shopify/Product/15483933458817",
+   "gender_vorher": null,
+   "soll": "male",
+   "titel": "Laufshirt fur Maenner"
+  },
+  {
+   "id": "gid://shopify/Product/15493830181249",
+   "gender_vorher": "unisex",
+   "soll": "male",
+   "titel": "Smartwatch mit Herzfrequenzmessung · Herren"
+  },
+  {
+   "id": "gid://shopify/Product/15494643745153",
+   "gender_vorher": "unisex",
+   "soll": "female",
+   "titel": "XXL Badetuch-Kleid mit Prinzessinnen-Hut"
+  }
+ ]
+}

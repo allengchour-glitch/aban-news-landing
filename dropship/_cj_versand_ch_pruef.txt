@@ -20871,3 +20871,24 @@ mini-glattungsburste-fur-unterwegs-616600	2608040635291617400	7	8.28	ok	landesei
 solar-klemmlampe-626300	2608040633051627100	7	9.01	ok	landeseite
 mitesser-pflegeset-mit-doppelgriff-627200	2608040524511627900	16	6.09	ok	landeseite
 butyl-dichtungsband-fur-dach-und-aussenbereich-608800	2608040506561609400	16	14.02	ok	landeseite
+nahrendes-perucken-spray-616500	2608040340121617400	3	6.26	ok	landeseite
+edelstahl-haltegriff-rutschfest-50-cm-602600	2608040301001603300	16	10.70	ok	landeseite
+gua-sha-hot-cold-gesichts-schlankheits-pflegeg-613700	2608040342491614700	7	8.10	ok	landeseite
+katzenauge-nagelsticker-615800	2406070823191616100	0	-	KEINE CH-Option → DRAFT	landeseite
+lila-nagelsticker-947520	1798907031395639296	0	-	KEINE CH-Option → DRAFT	landeseite
+nude-fishtail-pearl-nagelsticker-095168	1798902847740981248	0	-	KEINE CH-Option → DRAFT	landeseite
+barocke-beauty-kamee-nagelsticker-793984	1791659339334291456	0	-	KEINE CH-Option → DRAFT	landeseite
+maillard-color-blooming-nagel-tips-794176	1790313417375485952	16	4.37	ok	landeseite
+manikure-set-family-portrait-gem-box-205504	1787064285336702976	0	-	KEINE CH-Option → DRAFT	landeseite
+abnehmbare-blumen-fingernagel-fur-damen-087168	1785918008649584640	16	5.12	ok	landeseite
+french-manicure-zum-aufkleben-174400	1783045347598671872	0	-	KEINE CH-Option → DRAFT	landeseite
+handgemachte-herbst-winter-manikure-zum-aufkle-618176	1783044406069698560	0	-	KEINE CH-Option → DRAFT	landeseite
+regenbogen-cat-eye-press-on-nagel-243072	1764980336510906368	0	-	KEINE CH-Option → DRAFT	landeseite
+reisbehalter-10kg-399104	1385495057162964992	16	34.14	ok	landeseite
+blauer-sportwagen-641984	1385107592409387008	16	18.66	ok	landeseite
+gesten-ferngesteuertes-deformationsauto-936320	1383626701916999680	7	30.09	ok	landeseite
+mini-walkie-talkie-set-fur-kinder-2-stuck-837440	1381557715670798336	16	8.35	ok	landeseite
+huangbo-rc-drift-car-4wd-ferngesteuertes-auto-381120	1377853279047913472	7	20.85	ok	landeseite
+verstellbares-nylon-hundehalsband-868736	1376479151900463104	16	7.25	ok	landeseite
+tanzende-und-singende-ente-fur-babys-934464	1377103309906776064	16	13.49	ok	landeseite
+multifunktionale-wasserdichte-hundeleine-232832	1376399358857187328	16	6.80	ok	landeseite

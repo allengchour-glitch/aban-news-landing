@@ -317,3 +317,4 @@
 2026-12-16T14:00:27Z	up23min	anlaufend	min1811	med1881	max1999	von2000	frei	6Skripte	ch_lager_profil,cj_category_fill,cj_fulfill_runner,cj_verfuegbarkeit,cj_video_reel_engine,website_hygiene_runner	aufseher
 2026-12-16T14:23:04Z	up8min	NEUSTART-STOSS	min20	med138	max162	von2000	TIEF	4Skripte	cj_fulfill_runner,cj_video_reel_engine,textbild_fix,website_hygiene_runner	aufseher
 2026-12-16T14:43:34Z	up28min	anlaufend	min695	med802	max816	von2000	Etikette arbeitet (Boden)	4Skripte	cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
+2026-12-16T15:03:20Z	up48min	DAUERZUSTAND	min1991	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
