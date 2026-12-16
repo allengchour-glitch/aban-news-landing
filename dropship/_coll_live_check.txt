@@ -1769,3 +1769,5 @@ mechanische-uhren	ok	42	Mechanische Uhren
 taschenuhren	ok	42	Taschenuhren
 digitaluhren	ok	42	Digitaluhren
 sportuhren	ok	42	Sportuhren
+startseite-pool-silvester	ok	26	Startseite Pool Silvester
+warenkorb-ergaenzung	ok	26	Warenkorb-Ergänzung
