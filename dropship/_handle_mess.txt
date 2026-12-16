@@ -283,3 +283,4 @@ gid://shopify/Product/16781662028167	smart-bracelet-mit-herzfrequenz-blutdruck-u
 gid://shopify/Product/16778442244487	herren-worker-boots-aus-leder-290112	herren-worker-boots-aus-kunstleder-290112	301
 gid://shopify/Product/16779134009735	herren-schlupfschuhe-aus-leder-851904	herren-schlupfschuhe-aus-kunstleder-851904	301
 gid://shopify/Product/16800045072775	herren-lederjacke-mit-futter-626100	herren-kunstlederjacke-mit-futter-626100	301
+gid://shopify/Product/16803983294855	soft-leder-crossbody-tasche-grosse-kapazitat-802880	soft-kunstleder-crossbody-tasche-grosse-kapazitat-802880	301

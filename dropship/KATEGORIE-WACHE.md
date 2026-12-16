@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-15T21:52Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-16T04:25Z
 
-Aktive gescannt: 41 · ohne Kategorie: 41 · heute gesetzt: 22 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 70 · ohne Kategorie: 70 · heute gesetzt: 51 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- gesichts-cupping-set-mit-silikonball-d7700f · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- kupfer-wandlampe-mit-nachtlicht-607400 · Beleuchtung → Home & Garden > Lighting
-- mizon-schnecken-ampullen-reparatur-regeneratio-da6b72 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- vulkanische-lava-bodenlampe-179520 · Beleuchtung → Home & Garden > Lighting
-- feuchtigkeitsmaske-mit-blaubeere-785344 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- massageinstrument-ultrakurz-fe0de8 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- mushroom-nachtlicht-mit-farbwechsel-621952 · Beleuchtung → Home & Garden > Lighting
+- augenthermalmassagegerat-37008e · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- kristallkugel-mit-galaxie-design-899648 · Beleuchtung → Home & Garden > Lighting
+- zahnaccessoire-grills-gold-rose-gold-black-sil-12ebf4 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
 

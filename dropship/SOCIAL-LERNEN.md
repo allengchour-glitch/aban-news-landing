@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-12-15 21:42 UTC
+# Social-Lernen — Stand 2026-12-16 04:20 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pinterest 488 · Facebook-Reels 115 · YouTube 113 → **679 Inhalte** (pinterest zählt nicht, siehe «Rauschkanal» unten); 3 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pinterest 488 · Facebook-Reels 115 · YouTube 113 → **679 Inhalte** (pinterest zählt nicht, siehe «Rauschkanal» unten); 10 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -14,7 +14,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 | haustier | 63 | 1.23 | 1.04 | ja |
 | beauty | 27 | 1.17 | 1.00 | ja |
 | allgemein | 195 | 1.14 | 1.09 | ja |
-| kinder | 28 | 1.11 | 0.99 | ja |
+| kinder | 28 | 1.10 | 0.99 | ja |
 | kueche | 41 | 0.99 | 0.98 | ja |
 | home | 137 | 0.95 | 0.95 | ja |
 | mode | 87 | 0.85 | 0.83 | ja |
@@ -47,8 +47,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | facebook 21–24 | 11 | 1.65 | 1.46 | ja |
-| facebook 09–12 | 29 | 1.34 | 1.00 | ja |
 | instagram 12–15 | 35 | 1.34 | 1.22 | ja |
+| facebook 09–12 | 29 | 1.33 | 1.00 | ja |
 | facebook 18–21 | 37 | 1.29 | 1.44 | ja |
 | youtube 18–21 | 11 | 1.24 | 1.03 | ja |
 | youtube 09–12 | 21 | 1.22 | 0.92 | ja |
@@ -67,7 +67,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 | tiktok 21–24 | 25 | 0.95 | 0.98 | ja |
 | instagram 09–12 | 49 | 0.94 | 0.94 | ja |
 | facebook 06–09 | 11 | 0.93 | 0.83 | ja |
-| facebook 15–18 | 10 | 0.91 | 0.57 | ja |
+| facebook 15–18 | 10 | 0.90 | 0.57 | ja |
 | instagram 21–24 | 39 | 0.90 | 0.95 | ja |
 | tiktok 09–12 | 40 | 0.89 | 0.88 | ja |
 | instagram 06–09 | 34 | 0.88 | 0.90 | ja |
@@ -79,7 +79,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| #techschweiz | 34 | 2.12 | 2.18 | ja |
+| #techschweiz | 34 | 2.11 | 2.18 | ja |
 | #technik | 34 | 1.99 | 1.63 | ja |
 | #gadgets | 37 | 1.88 | 1.50 | ja |
 | #küchengadget | 4 | 1.38 | 1.76 | ja |
@@ -99,7 +99,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 | #beauty | 10 | 1.25 | 1.01 | ja |
 | #shoppingschweiz | 109 | 1.25 | 1.04 | ja |
 | #swissstyle | 164 | 1.21 | 1.03 | ja |
-| #kochenmitliebe | 8 | 1.21 | 1.27 | ja |
+| #kochenmitliebe | 8 | 1.20 | 1.27 | ja |
 | #katze | 7 | 1.20 | 1.14 | ja |
 | #küchenhelfer | 16 | 1.20 | 1.28 | ja |
 | #homedecor | 47 | 1.20 | 1.05 | ja |
@@ -167,7 +167,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 | haustier | 63 | 1.23 | 1.04 | ja |
 | beauty | 27 | 1.17 | 1.00 | ja |
 | allgemein | 195 | 1.14 | 1.09 | ja |
-| kinder | 28 | 1.11 | 0.99 | ja |
+| kinder | 28 | 1.10 | 0.99 | ja |
 | kueche | 41 | 0.99 | 0.98 | ja |
 | home | 137 | 0.95 | 0.95 | ja |
 | mode | 87 | 0.85 | 0.83 | ja |
@@ -180,23 +180,23 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 |---|---:|---:|---:|---|
 | pinterest 21–24 | 39 | 1.76 | 2.70 | vorläufig |
 | facebook 21–24 | 11 | 1.65 | 1.46 | ja |
-| pinterest 03–06 | 139 | 1.51 | 1.25 | vorläufig |
-| facebook 09–12 | 29 | 1.34 | 1.00 | ja |
+| pinterest 03–06 | 139 | 1.47 | 1.25 | vorläufig |
 | instagram 12–15 | 35 | 1.34 | 1.22 | ja |
+| facebook 09–12 | 29 | 1.33 | 1.00 | ja |
 | facebook 18–21 | 37 | 1.29 | 1.44 | ja |
 | pinterest 09–12 | 7 | 1.25 | 1.33 | vorläufig |
 | youtube 18–21 | 11 | 1.24 | 1.03 | ja |
 | youtube 09–12 | 21 | 1.22 | 0.92 | ja |
-| pinterest 18–21 | 54 | 1.18 | 0.86 | vorläufig |
+| pinterest 18–21 | 54 | 1.16 | 0.83 | vorläufig |
 | youtube 15–18 | 40 | 1.16 | 1.29 | ja |
 | facebook 12–15 | 11 | 1.14 | 1.54 | ja |
-| pinterest 15–18 | 20 | 1.13 | 1.00 | vorläufig |
 | tiktok 06–09 | 29 | 1.13 | 1.03 | ja |
+| pinterest 15–18 | 20 | 1.12 | 1.00 | vorläufig |
 | tiktok 00–03 | 1 | 1.11 | 1.53 | vorläufig |
 | youtube 03–06 | 4 | 1.08 | 1.44 | ja |
 | instagram 15–18 | 45 | 1.05 | 0.95 | ja |
 | youtube 06–09 | 16 | 1.04 | 0.79 | ja |
-| pinterest 06–09 | 198 | 1.04 | 1.00 | vorläufig |
+| pinterest 06–09 | 198 | 1.04 | 0.89 | vorläufig |
 | instagram 18–21 | 58 | 1.03 | 1.03 | ja |
 | instagram 00–03 | 19 | 1.02 | 1.09 | ja |
 | tiktok 18–21 | 69 | 1.02 | 0.99 | ja |
@@ -204,10 +204,10 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 | tiktok 12–15 | 23 | 0.97 | 1.03 | ja |
 | instagram 03–06 | 21 | 0.96 | 0.93 | ja |
 | tiktok 21–24 | 25 | 0.95 | 0.98 | ja |
-| pinterest 12–15 | 18 | 0.95 | 0.83 | vorläufig |
 | instagram 09–12 | 49 | 0.94 | 0.94 | ja |
+| pinterest 12–15 | 18 | 0.93 | 0.83 | vorläufig |
 | facebook 06–09 | 11 | 0.93 | 0.83 | ja |
-| facebook 15–18 | 10 | 0.91 | 0.57 | ja |
+| facebook 15–18 | 10 | 0.90 | 0.57 | ja |
 | instagram 21–24 | 39 | 0.90 | 0.95 | ja |
 | pinterest 00–03 | 13 | 0.90 | 0.78 | vorläufig |
 | tiktok 09–12 | 40 | 0.89 | 0.88 | ja |
@@ -239,7 +239,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 
 ### Musik und Stimme
 
-194 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (751 Verlaufszeilen).
+194 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (753 Verlaufszeilen).
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
@@ -288,8 +288,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 300 · TikTok 191 · Pi
 
 | Kanal Format | n | Median-Score |
 |---|---:|---:|
-| instagram reel | 112 | 38.9 |
 | instagram karussell | 70 | 11 (unter 20: nur Hinweis) |
+| instagram reel | 112 | 38.9 |
 | instagram bild | 118 | 15.2 (unter 20: nur Hinweis) |
 | tiktok reel | 191 | 265 |
 | facebook reel | 115 | 18 (unter 20: nur Hinweis) |
@@ -304,8 +304,8 @@ Zahlen: letzte 90 Tage, Posts ab 24 h Alter, Quelle Metricool. TikTok verteilt j
 | Kanal | Posts mit Sehdauer / mit genug Aufrufen | Median Sehdauer (s) | p10–p90 (s) | Spanne Sehdauer | Spanne Aufrufe | Variationskoeff. Sehdauer | Variationskoeff. Aufrufe | ρ Sehdauer↔Aufrufe |
 |---|---|---:|---|---:|---:|---:|---:|---:|
 | tiktok | 191 / 186 (ab 100 Aufrufe) | 1.87 | 1.21–3.63 | 1.292 | 0.273 | 0.694 | 5.259 | 0.244 |
-| instagram | 59 / 31 (ab 30 Aufrufe) | 2.92 | 1.88–3.95 | 0.709 | 1.176 | 0.307 | 0.477 | 0.326 |
-| facebook | 105 / 49 (ab 30 Aufrufe) | 2.46 | 1.63–3.41 | 0.723 | 1.074 | 0.305 | 0.468 | -0.025 |
+| instagram | 59 / 30 (ab 30 Aufrufe) | 2.94 | 1.87–3.96 | 0.709 | 1.174 | 0.308 | 0.486 | 0.321 |
+| facebook | 105 / 49 (ab 30 Aufrufe) | 2.46 | 1.63–3.41 | 0.723 | 1.074 | 0.305 | 0.468 | -0.023 |
 | youtube | 107 / 99 (ab 30 Aufrufe) | 2.37 | 1.52–3.68 | 0.908 | 3.41 | 0.421 | 1.119 | 0.697 |
 
 Spanne = (p90 − p10) / Median, unempfindlich gegen einzelne Ausreisser (Variationskoeffizient: Population). Aufrufe sind auf TikTok flach, die Sehdauer streut; auf Instagram verteilt die Plattform nach Halten, dort sind beide Spannen gross.
