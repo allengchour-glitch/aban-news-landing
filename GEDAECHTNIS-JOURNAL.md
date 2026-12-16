@@ -7,6 +7,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~22:20 UTC · ⛔ CJ Auto-Pay: Betreiber «nein»
+Frage «CJ-Bestellungen per Auto Pay aus aufgeladenem CJ-Guthaben (ab ~USD 2000)?» → Betreiber «nein, weiter verbessern». Bezahlen bleibt Betreiber-Klick (Zahlungswache meldet). Nicht erneut vorschlagen.
+
 ## 2026-12-16 ~23:55 UTC · 🇫🇷 Veraltete FR-Übersetzungen: 62 von Hand neu, Wächter CHF 7 geschärft
 
 Gemessen 298 veraltete FR (293 Kollektionen, 2 Seiten, 2 Artikel, 1 Richtlinie; + 115 Produkte), nicht «~93». Von Hand übertragen und per translationsRegister (Digest aus translatableContent) geschrieben: faq, ueber-uns, Weihnachts- und Rizinus-Artikel (FAQ 4→6 + JSON-LD), Versandrichtlinie, 57 Kollektionen nach Besuchen; 62/62 outdated=false zurückgelesen → 236 offen. Viele FR-Fassungen nannten noch «CHF 7», «1–2 jours», gestrichene Absätze. **Lehre:** `fr_versandpreis_wache.py` übersah «CHF 7.» und «CHF 7,» am Satzende (Lookahead schloss «.» und «,» aus) — eine Wache mit Lookahead gegen Dezimalstellen muss «.\d» ausschliessen, nicht «.». Prüfung je Ressource: DE-Wortrest, Tag-Zahl = DE, keine Du-Form, CHF 7 auch im JSON-LD. Bericht `dropship/FR-OUTDATED-1612.md`, Werkzeug `automation/fr_outdated_1612.py` (`--messen`, `--zurueck`).
