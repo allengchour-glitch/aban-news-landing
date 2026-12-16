@@ -20570,3 +20570,6 @@ hdmi-video-capture-card-4k-091072	1386244059047268352	16	6.96	ok	landeseite
 fingerprint-usb-stick-644352	1378914829821153280	-	-	unklar 0  rest=None	landeseite
 geblumtes-chiffonkleid-mit-taillenschnurung-600200	2608020153591600900	16	10.85	ok	landeseite
 madchen-faux-zweiteiler-langarm-kleid-608400	2608011054551609000	16	6.64	ok	landeseite
+tailliertes-midikleid-mit-blumenpragung-611200	2608010844091612000	16	10.39	ok	landeseite
+elegantes-color-block-midi-kleid-fur-damen-610100	2608010809341612700	16	8.45	ok	landeseite
+weiss-blaues-streifenkleid-616400	2608010806081617300	16	11.31	ok	landeseite
