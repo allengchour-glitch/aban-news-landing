@@ -1613,12 +1613,12 @@
    "basis_utc": "2026-12-16T19:15:00Z",
    "format": "reel_igfb",
    "grund": "Vorrat leer (18:23 UTC)",
-   "letzter_versuch": "2026-12-16T18:23:05Z",
+   "letzter_versuch": "2026-12-16T18:39:14Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T18:23:05Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-16T18:39:14Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-16T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261217T1115": {
    "basis_utc": "2026-12-17T11:15:00Z",
@@ -2354,15 +2354,15 @@
   "tiktok-20261217T0705": {
    "basis_utc": "2026-12-17T07:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (nackenmassagegerat-0f594c): Text 18.90 ≠ live 22.90–22.90",
+   "grund": "Vorrat leer (18:39 UTC)",
    "handle": "nackenmassagegerat-0f594c",
    "handles": [
     "nackenmassagegerat-0f594c",
     "pid:16805970575751"
    ],
-   "letzter_versuch": "2026-12-16T05:55:34Z",
+   "letzter_versuch": "2026-12-16T18:38:57Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T05:55:34Z",
+   "reserviert_um": "2026-12-16T18:38:57Z",
    "status": "offen",
    "termin_utc": "2026-12-17T07:05:00Z",
    "versuche": 0
@@ -2446,7 +2446,7 @@
   "tiktok-20261218T1905": {
    "basis_utc": "2026-12-18T19:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "verschwunden [471392820]",
    "handle": "stillkissen-mit-gurtel-und-stutzkissen-749376",
    "handles": [
     "pid:16784932241799",
@@ -2454,11 +2454,9 @@
     "stillkissen-mit-gurtel-und-stutzkissen-749376"
    ],
    "letzter_versuch": "2026-12-16T15:56:30Z",
-   "mc_ids": [
-    471392820
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-16T15:56:30Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-18T19:05:00Z",
    "versuche": 1
   },
@@ -2829,10 +2827,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (18:23 UTC)",
-   "letzter_versuch": "2026-12-16T18:22:57Z",
+   "grund": "Vorrat leer (18:39 UTC)",
+   "letzter_versuch": "2026-12-16T18:39:05Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T18:22:57Z",
+   "reserviert_um": "2026-12-16T18:39:05Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -2942,6 +2940,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T18:23:52Z",
+ "stand": "2026-12-16T18:39:14Z",
  "version": 1
 }

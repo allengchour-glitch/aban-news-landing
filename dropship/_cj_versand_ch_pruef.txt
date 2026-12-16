@@ -21283,3 +21283,6 @@ faltbare-high-heels-aus-schafsleder-607200	2608050936171608500	16	13.43	ok	lande
 casual-hemdenjacke-616000	2608060301231616600	16	11.64	ok	landeseite
 herren-kurzarmhemd-mit-print-601000	2608051144591601800	16	8.35	ok	landeseite
 leinen-t-shirt-624600	2607221046051625200	16	7.22	ok	landeseite
+kariertes-langarmhemd-im-loose-fit-621400	2607201101311623400	16	6.80	ok	landeseite
+herren-ubergangsjacke-mit-reissverschluss-622500	2608051430191623300	16	9.63	ok	landeseite
+herren-kapuzen-cardigan-fleece-gefuttert-618300	2607230323211619100	16	14.09	ok	landeseite

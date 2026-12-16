@@ -222,6 +222,13 @@ def cmd_boegen(handles):
     if not handles:
         stand = json.load(open(os.path.join(REPO, "dropship", "_google_feedback_stand.json")))
         handles = stand["handles"].get("Promotional overlay on image") or []
+        # 16.12.2026: Merchant sperrt fast doppelt so viele wie product.feedback meldet (35 statt 19) → auch die
+        # «variantenbild»-Fälle aus dem Merchant-Plan (automation/merchant_overlay_tausch.py schreibt ihn).
+        try:
+            mp = json.load(open(os.path.join(REPO, "dropship", "_merchant_overlay_plan.json")))["plan"]
+            handles = list(dict.fromkeys(handles + [h for h, e in mp.items() if e.get("art") == "variantenbild"]))
+        except (OSError, ValueError, KeyError):
+            pass
     os.makedirs(os.path.join(ARBEIT, "boegen"), exist_ok=True)
     try:
         font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)

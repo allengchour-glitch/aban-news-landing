@@ -27,6 +27,9 @@ VERFAHREN je Produkt mit Overlay-Sperre (Free Listings, CH):
      meisten der 25 «variantenbild»-Fälle) → Plan «tausch-v»: Galeriebild nach vorn UND an jeder Variante altes Bild abhängen,
      Ersatz anhängen (productVariantDetachMedia/AppendMedia). Nichts gelöscht. Rückweg: Varianten von Hand zurückhängen
      (Ledger Spalte 4 = altes Bild) + --rueckweg.
+     ⚠️ GEMESSEN 16.12. (erster Lauf): OCR hält Infografiken für «sauber» — Smartwatch-Ersatz trug «4G net IP67 waterproofing»,
+     Schraubenschlüssel-Ersatz war eine Szenen-Collage, LED-Maske ein Doppel des Hauptbilds. 0 von 4 OCR-Kandidaten bestanden die
+     Sichtung. Deshalb tauscht SCHARF nie ohne FREIGABE.
   4. Trockenlauf schreibt je Plan einen Prüfbogen «gesperrt | Ersatz» nach BOEGEN; SCHARF tauscht NUR Handles aus FREIGABE
      (Datei, eine Zeile je gesichtetem Handle) — angewendet wird, was angesehen wurde. Deckel DECKEL (Standard 200).
   5. Ledger dropship/_google_bild_tausch.tsv, Art «tausch-m» (sperrt andere Umsortierer, bildtausch_sperre.GETAUSCHT);
@@ -44,6 +47,7 @@ REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 
 STAND = os.path.join(REPO, "dropship/_merchant_sperren_stand.json")
+PLAN = os.path.join(REPO, "dropship/_merchant_overlay_plan.json")   # handle → art; google_overlay_sichtung.py boegen liest «variantenbild»
 LEDGER = os.path.join(REPO, "dropship/_google_bild_tausch.tsv")
 IDS = os.path.join(REPO, "dropship/_google_bild_tausch_ids.tsv")
 GOOGLE = "gid://shopify/Publication/302872297857"
@@ -173,7 +177,7 @@ def lauf():
             return 2
         frei = {l.strip() for l in open(f) if l.strip() and not l.startswith("#")}
     gesperrt = bs.gesperrte_handles()
-    zaehl, getauscht, ergebnisse = {}, 0, []
+    zaehl, getauscht, ergebnisse, plan_aus = {}, 0, [], {}
     for pid, vids in sorted(je.items()):
         p = gql(Q, {"id": f"gid://shopify/Product/{pid}", "g": GOOGLE})["product"]
         if not p:
@@ -223,7 +227,10 @@ def lauf():
                 else:
                     zeile += f" · FEHLER {fe} rückgelesen={ok}"
         ergebnisse.append(zeile)
+        plan_aus[p["handle"]] = {"art": art, "notiz": notiz, "gesperrt_media": alt}
         print(zeile, flush=True)
+    json.dump({"stand": s["stand"], "lauf": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "plan": plan_aus},
+              open(PLAN, "w"), ensure_ascii=False, indent=0)
     print(f"MERCHANT-OVERLAY: {sum(zaehl.values())} Produkte · " + " · ".join(f"{k} {v}" for k, v in sorted(zaehl.items()))
           + (f" · getauscht {getauscht}" if SCHARF else " · Trockenlauf") + f" · Stand {s['stand']}")
     return 0
