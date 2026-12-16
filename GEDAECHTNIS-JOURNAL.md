@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 · 🆔 UID überall eingetragen (Betreiber «ja eintragen … und überall»)
+Impressum LEGAL_NOTICE DE: Zeile «Unternehmens-Identifikationsnummer (UID)» unter «Handelsregister: Nicht eingetragen» (Sicherung `dropship/_impressum_vor_uid_1612.json`); FR-Übersetzung «Numéro d'identification des entreprises (IDE)» (Sicherung `_impressum_fr_vor_uid_1612.json`), live geprüft (Firecrawl maxAge 0). Organization-JSON-LD: `taxID` (google_org_richtlinien.py, Konstante UID; Selbsttest 22/22, SCHARF geschrieben + zurückgelesen). Nebenfund behoben: `warenkorb_gratisversand.tarif()` fand den Standardtarif seit 13.12. nicht mehr (Bedingung 0–49.99) → GOOGLE-ORG-Wache meldete «Standardversand None»; jetzt zählt auch eine Bedingung mit Untergrenze 0 (Selbsttest 55/55, Wache ✓). Offen nur Betreiber: Pinterest-Steuerfeld, TikTok-Unternehmensverifizierung.
+
 ## 2026-12-16 10:45 · 🆔 UID ist da (BFS, Ticket 982485)
 BFS schickte den UID-Brief als PDF (Gmail, Thread «AW: AW: Ticket#982485», Anhang = UID-Brief; Nummer steht NUR dort, nicht im Repo). Damit möglich: UID im Impressum/LEGAL_NOTICE (Rechtstext → Betreiber-Ja), Pinterest-Steuerfeld, TikTok-Verifizierung. Erinnerung 05.01. (trig_015afDrYBX3mCPNcYzAE2hsA, UID-Suche) ist damit teilweise erledigt. Betreiber gefragt: Impressum ergänzen?
 

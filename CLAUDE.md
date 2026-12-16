@@ -84,7 +84,7 @@ externen IDs, 6 Eigenbestellungen EINER Kunden-ID, 1 abgelaufen; die alte «5» 
 (Warenkorb-Abbrecher: CHF 630 in 11 Checkouts entdeckt → native Shopify-Automation aktivieren!),
 Sortiment (CJ-EU-Lager + Editor), Vertrauen (⚠️ gemessen 22.09.: **keine UID, kein HR-Eintrag** — Shop-Policy
 LEGAL_NOTICE «Handelsregister: Nicht eingetragen (Umsatz < CHF 100'000)», Impressum ohne UID, Betreiber 14.09. «hat
-keine» → TikTok-Zefix-Verifizierung und Pinterest-Steuerfeld derzeit NICHT machbar (⚠️ 07.12.: die UID kommt gratis per Brief nach der Ausgleichskasse — Betreiber, BFS —, erst dann Pinterest-Feld); die frühere Zeile «HR pendent →
+keine» → TikTok-Zefix-Verifizierung und Pinterest-Steuerfeld derzeit NICHT machbar (✅ 16.12.2026: UID vom BFS erhalten, steht im Impressum DE/FR und als taxID im Organization-Markup; Pinterest-Steuerfeld/TikTok-Verifizierung = Betreiber-Klick); die frühere Zeile «HR pendent →
 Zefix-PDF/CHE-Nr.» war ein Plan ohne Grundlage).
 
 ## 🤖 Autonom-Auftrag (Dauerauftrag des Users)

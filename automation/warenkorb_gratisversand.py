@@ -230,7 +230,7 @@ def tarif():
                           if c["field"] == "TOTAL_PRICE" and c["operator"] == "GREATER_THAN_OR_EQUAL_TO"]
                     if preis == 0 and ab:
                         gratis.append(min(ab))
-                    elif preis > 0 and not ab:
+                    elif preis > 0 and (not ab or min(ab) == 0):   # 16.12.: seit 13.12. trägt «Standard» die Bedingung 0 ≤ Summe ≤ 49.99 — vorher fand tarif() nichts (std None, Fehlalarm GOOGLE-ORG)
                         std = preis
     return std, (min(gratis) if gratis else None)
 

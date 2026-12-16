@@ -52,6 +52,8 @@ LAENDER = ["CH", "LI"]
 # curl mit HTTP 200 geprüft hat bzw. die in diesem Repo als unsere geführt sind; Threads fehlt bewusst (Handle ungeprüft, threads.net → threads.com).
 SAME_AS = ["https://www.facebook.com/1049840534888592", "https://www.instagram.com/luxestyle.ch/", "https://www.tiktok.com/@luxestyle.ch",
            "https://www.pinterest.com/luxestyleCH/", "https://www.youtube.com/@luxestyle_ch"]
+# 16.12.2026: UID vom BFS (Brief 16.12., Betreiber «ja eintragen … überall»); steht auch im Impressum (LEGAL_NOTICE DE/FR).
+UID = "CHE-177.461.187"
 
 
 def markup():
@@ -86,7 +88,7 @@ def markup():
              "shippingRate": {"@type": "MonetaryAmount", "value": LI_VERSAND_CHF, "currency": "CHF"}},
         ],
     }
-    teil = json.dumps({"hasMerchantReturnPolicy": rueckgabe, "hasShippingService": [versand, versand_li], "sameAs": SAME_AS}, ensure_ascii=False)
+    teil = json.dumps({"hasMerchantReturnPolicy": rueckgabe, "hasShippingService": [versand, versand_li], "sameAs": SAME_AS, "taxID": UID}, ensure_ascii=False)
     return teil[1:-1]   # ohne äussere Klammern → wird als weitere Felder ins Organization-Objekt gesetzt
 
 
