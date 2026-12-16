@@ -1,0 +1,113 @@
+# Ratgeber-Rueckverweis-Sperrliste (16.12.2026, handgeprueft): Paar produkt-handle|artikel-handle  # Grund
+# Wird von automation/ratgeber_rueckverweis.py nie gesetzt und im Bestand (WACHE=1) entfernt.
+# Die Ratgeber verlinken einige dieser Produkte selbst noch - das ist eine eigene Klasse (Link-Fueller-Wortsuche).
+winter-geschenkset-fur-kinder-654100|10-wellness-geschenke-unter-chf-50-2026  # Kinder-Geschenkset in Erwachsenen-Geschenkratgeber
+ufo-kristall-salzlampe-900a8e|akupressurmatte-anwendung-wirkung  # Salzlampe in Akupressur-Ratgeber
+seidenstrumpf-schlafsack-extra-lang-blickdicht-603800|baby-schlaft-nicht-7-tipps-die-wirklich-helfen  # kein Babyartikel (Damenstrumpf / Camping-Schlafsack)
+warmer-leichter-schlafsack-fur-jedes-abenteuer-635800|baby-schlaft-nicht-7-tipps-die-wirklich-helfen  # kein Babyartikel (Damenstrumpf / Camping-Schlafsack)
+nagel-phototherapie-lampe-90w-mit-timer-190400|beleuchtung-lampen-2026-ratgeber  # Nagellampe in Lampen-Ratgeber
+uv-lampe-sun-19s-fur-schnelles-nageldesign-620100|beleuchtung-lampen-2026-ratgeber  # Nagellampe in Lampen-Ratgeber
+picknick-matte-xxl-faltbar-wasserdicht-isoliert-camping-strand|bluetooth-speaker-wasserdicht-outdoor-guide  # Outdoor-Ware ohne Lautsprecher-Bezug
+reise-tasche-wasserdicht-xl|bluetooth-speaker-wasserdicht-outdoor-guide  # Outdoor-Ware ohne Lautsprecher-Bezug
+rugged-smartwatch-x5-5-atm-wasserdicht-gps-bluetooth-calling|bluetooth-speaker-wasserdicht-outdoor-guide  # Outdoor-Ware ohne Lautsprecher-Bezug
+tragbare-15l-kuhlbox-fur-camping-outdoor-619900|bluetooth-speaker-wasserdicht-outdoor-guide  # Outdoor-Ware ohne Lautsprecher-Bezug
+gaming-controller-staubschutzhulle-mit-stick-c-667648|caps-sommerhuete-2026-sonnenschutz-stil  # Controller-Huelle wegen «Caps»
+ps5-controller-silikon-schutzhulle-mit-stick-c-175168|caps-sommerhuete-2026-sonnenschutz-stil  # Controller-Huelle wegen «Caps»
+3-in-1-laptop-sleeve-mit-wireless-charger-654900|echtleder-accessoires-pflegen-anleitung  # kein Echtleder-Artikel, Artikel verlinkt nicht mehr
+elastischer-herren-gurtel-mit-automatikschlies-611300|echtleder-accessoires-pflegen-anleitung  # kein Echtleder-Artikel, Artikel verlinkt nicht mehr
+diy-nagel-accessoires-set-625200|erste-august-schweiz-edition-looks-deko-2026  # Nagel-/Ohrschmuck ohne 1.-August-Bezug
+ohr-accessoires-aus-edelstahl-18mm-629800|erste-august-schweiz-edition-looks-deko-2026  # Nagel-/Ohrschmuck ohne 1.-August-Bezug
+edle-thermosflasche-aus-edelstahl-616400|fitness-ohne-gym-5-effektive-ubungen-fur-zuhause-2026  # Thermosflasche/Badetuch themenfremd
+ersatz-fernbedienung-fur-panasonic-projektoren-115712|galaxy-projektor-sternenhimmel-lampen-test  # Ersatz-Fernbedienung in Sternenhimmel-Projektor-Test
+wolldecke-mit-hahnentrittmuster-und-quasten-334336|geschenke-fuer-kaffeeliebhaber  # Wolldecke in Kaffee-Geschenken
+mary-jane-ballerinas-mit-doppelter-schnalle-406209|gurtel-guide-breite-material-schnalle-richtig-wahlen  # Schnalle-Wortfalle (Uhrband, Ballerinas, Hundeleine)
+mehrzweck-hundeleine-mit-frosch-schnalle-636500|gurtel-guide-breite-material-schnalle-richtig-wahlen  # Schnalle-Wortfalle (Uhrband, Ballerinas, Hundeleine)
+uhrband-set-mit-6-wort-schnalle-613500|gurtel-guide-breite-material-schnalle-richtig-wahlen  # Schnalle-Wortfalle (Uhrband, Ballerinas, Hundeleine)
+boho-jeansjacke-dentelle-denim-mit-spitzen-panel|herren-basics-die-wichtigsten-kleidungsstucke-im-schrank  # Damenware in Herren-Basics
+damen-ledergurtel-fur-jeans-und-hosen-636800|herren-basics-die-wichtigsten-kleidungsstucke-im-schrank  # Damenware in Herren-Basics
+denim-tasche-jeans-color-block-herringbone|herren-basics-die-wichtigsten-kleidungsstucke-im-schrank  # Damenware in Herren-Basics
+jeans-shorts-cristal-strass-besatz-mid-rise-stretch|herren-basics-die-wichtigsten-kleidungsstucke-im-schrank  # Damenware in Herren-Basics
+elastischer-herren-gurtel-mit-automatikschlies-611300|herrenuhr-kaufen-ratgeber-schweiz  # Guertel/Manschettenknoepfe in Herrenuhr-Ratgeber
+manschettenknopfe-aus-edelstahl-mit-alphabet-607917|herrenuhr-kaufen-ratgeber-schweiz  # Guertel/Manschettenknoepfe in Herrenuhr-Ratgeber
+kerzenform-lampenstander-8a0cb3|himalaya-salzlampe-wirkung-mythen  # Lampen-Wortfalle in Salzlampen-Ratgeber, Artikel verlinkt nicht mehr
+lampenfassungs-splitter-e27-2-bis-6-fach-f31974|himalaya-salzlampe-wirkung-mythen  # Lampen-Wortfalle in Salzlampen-Ratgeber, Artikel verlinkt nicht mehr
+uberwachungskamera-mit-lampenkopf-600800|himalaya-salzlampe-wirkung-mythen  # Lampen-Wortfalle in Salzlampen-Ratgeber, Artikel verlinkt nicht mehr
+x19-uv-led-nagellampe-72-lampen-601300|himalaya-salzlampe-wirkung-mythen  # Lampen-Wortfalle in Salzlampen-Ratgeber, Artikel verlinkt nicht mehr
+edle-thermosflasche-aus-edelstahl-616400|home-office-5-lifehacks-gegen-augenschmerzen-amp-kopfweh  # Thermosflasche/Badetuch themenfremd
+thermo-fleece-hoodie-fur-herren-camouflage-610000|hoodies-kaufen-damen-guide  # Herrenware in Damen-Hoodie-Ratgeber
+2er-pack-unzerstorbares-zeitungs-hundespielzeu-295298|hund-im-dunkeln-so-bleibt-dein-vierbeiner-sicher-komplettguide  # Hundespielzeug/Napf ohne Bezug zu Sicherheit im Dunkeln
+anti-rutsch-slow-feeder-napf-fur-hunde-610600|hund-im-dunkeln-so-bleibt-dein-vierbeiner-sicher-komplettguide  # Hundespielzeug/Napf ohne Bezug zu Sicherheit im Dunkeln
+cartoon-plusch-hundespielzeug-mit-quietscher-951938|hund-im-dunkeln-so-bleibt-dein-vierbeiner-sicher-komplettguide  # Hundespielzeug/Napf ohne Bezug zu Sicherheit im Dunkeln
+quietschendes-zahnreinigungs-hundespielzeug-065857|hund-im-dunkeln-so-bleibt-dein-vierbeiner-sicher-komplettguide  # Hundespielzeug/Napf ohne Bezug zu Sicherheit im Dunkeln
+weihnachts-hundespielzeug-set-mit-sound-6-teil-613500|hund-im-dunkeln-so-bleibt-dein-vierbeiner-sicher-komplettguide  # Hundespielzeug/Napf ohne Bezug zu Sicherheit im Dunkeln
+baby-einteiler-mit-barenmotiv-zweiteilig-624300|jumpsuits-damen-kaufen-guide  # Baby-/Hunde-Overall in Damen-Jumpsuit-Ratgeber
+baby-jumpsuit-mit-leopardenmuster-610500|jumpsuits-damen-kaufen-guide  # Baby-/Hunde-Overall in Damen-Jumpsuit-Ratgeber
+baby-overall-mit-blumenmuster-608900|jumpsuits-damen-kaufen-guide  # Baby-/Hunde-Overall in Damen-Jumpsuit-Ratgeber
+baby-waffel-overall-aus-baumwolle-617400|jumpsuits-damen-kaufen-guide  # Baby-/Hunde-Overall in Damen-Jumpsuit-Ratgeber
+hunde-jumpsuit-atmungsaktiv-633000|jumpsuits-damen-kaufen-guide  # Baby-/Hunde-Overall in Damen-Jumpsuit-Ratgeber
+atmungsaktive-rutschfeste-wanderschuhe-fur-her-607400|kindersachen-kaufen-ratgeber-aktive-familien  # Erwachsenen-Schuhe in Kindersachen-Ratgeber
+bequeme-und-atmungsaktive-sicherheitsschuhe-627000|kindersachen-kaufen-ratgeber-aktive-familien  # Erwachsenen-Schuhe in Kindersachen-Ratgeber
+outdoor-wanderschuhe-fur-damen-und-herren-618500|kindersachen-kaufen-ratgeber-aktive-familien  # Erwachsenen-Schuhe in Kindersachen-Ratgeber
+wasserdichte-freizeit-wanderschuhe-mit-fleecef-610800|kindersachen-kaufen-ratgeber-aktive-familien  # Erwachsenen-Schuhe in Kindersachen-Ratgeber
+magnetische-wimpern-mit-integrierter-zange-603300|knipex-profi-zangen-welche-brauchst-du-wirklich  # Wimpern/Kupierzange wegen «Zange»
+zange-fur-schwanzkupierung-blutlos-630500|knipex-profi-zangen-welche-brauchst-du-wirklich  # Wimpern/Kupierzange wegen «Zange»
+mobiles-munddusche-gadget-4f1035|kuechenhelfer-2026-gadgets-haushalt  # UV-Box/Munddusche wegen «Gadget»
+uv-desinfektionsbox-fur-gadgets-textilien-a8f01e|kuechenhelfer-2026-gadgets-haushalt  # UV-Box/Munddusche wegen «Gadget»
+lavendel-purple-sportschuhe-467328|lavendel-wellness-champion-schweiz  # Lavendel-FARBE statt Lavendel-Pflanze
+lavendelfarbenes-langarm-top-mit-spitze-639000|lavendel-wellness-champion-schweiz  # Lavendel-FARBE statt Lavendel-Pflanze
+winter-geschenkset-fur-kinder-654100|manner-geschenke-unter-50-chf-7-ideen-die-wirklich-ankommen  # Kinder-Geschenkset in Erwachsenen-Geschenkratgeber
+nackenkissen-fur-wimpern-und-brauenbehandlunge-605600|nackenverspannung-loesen-zuhause  # Kosmetik-Liegekissen in Nackenverspannungs-Ratgeber
+armband-equestrian-collection-mit-blauer-resin-602500|pla-petg-oder-resin-das-richtige-filament-finden  # Resin-Schmuck/Deko in 3D-Druck-Filament-Ratgeber
+resin-dekoration-611300|pla-petg-oder-resin-das-richtige-filament-finden  # Resin-Schmuck/Deko in 3D-Druck-Filament-Ratgeber
+smart-slim-resin-armband-fur-apple-watch-933824|pla-petg-oder-resin-das-richtige-filament-finden  # Resin-Schmuck/Deko in 3D-Druck-Filament-Ratgeber
+wandlampe-resin-minimalistisches-design-629000|pla-petg-oder-resin-das-richtige-filament-finden  # Resin-Schmuck/Deko in 3D-Druck-Filament-Ratgeber
+shirt-zum-selbstgestalten|reise-gadgets-2026-7-must-haves-fur-jeden-trip  # T-Shirt in Reise-Gadgets (16.12. von Hand entfernt)
+7-chakra-wickelarmband-harmony-naturstein|rizinusoel-wickel-anwendung-anleitung  # Wickel-Wortfalle (Wickelkleid/-rock/-bluse/-armband)
+leichte-wickelbluse-mit-kurzen-armeln-609600|rizinusoel-wickel-anwendung-anleitung  # Wickel-Wortfalle (Wickelkleid/-rock/-bluse/-armband)
+polka-dot-wickel-rock-dolce-high-waist-asymmetrisch|rizinusoel-wickel-anwendung-anleitung  # Wickel-Wortfalle (Wickelkleid/-rock/-bluse/-armband)
+wickelkleid-mit-taillierung-und-plissees-601500|rizinusoel-wickel-anwendung-anleitung  # Wickel-Wortfalle (Wickelkleid/-rock/-bluse/-armband)
+a-linien-kurzrock-mit-puffarmel-und-ruschenran-616200|roecke-fuer-maenner-guide  # Damenroecke in «Roecke fuer Maenner»
+caramelfarbener-doppeltreihiger-blazer-rock-617600|roecke-fuer-maenner-guide  # Damenroecke in «Roecke fuer Maenner»
+eleganter-mid-rise-midi-rock-in-schwarz-617800|roecke-fuer-maenner-guide  # Damenroecke in «Roecke fuer Maenner»
+highwaist-a-linien-rock-mittellang-612600|roecke-fuer-maenner-guide  # Damenroecke in «Roecke fuer Maenner»
+navy-blauer-drapierter-maxi-rock-618900|roecke-fuer-maenner-guide  # Damenroecke in «Roecke fuer Maenner»
+rollregal-fur-spielzeug-und-schulranzen-632000|rucksack-kaufen-2026-ratgeber  # Rollregal in Rucksack-Ratgeber
+gebogene-uhrenarmband-federstege-aus-edelstahl-606600|saphirglas-vs-mineralglas-uhrenkauf-guide  # Uhrenarmband/Ladestation ohne Glas-Bezug
+gelenkte-3-in-1-ladestation-fur-smartphone-uhr-612100|saphirglas-vs-mineralglas-uhrenkauf-guide  # Uhrenarmband/Ladestation ohne Glas-Bezug
+hip-hop-uhren-armband-halsketten-set-619600|saphirglas-vs-mineralglas-uhrenkauf-guide  # Uhrenarmband/Ladestation ohne Glas-Bezug
+love-bracelet-uhrenarmband-mit-perlenkette-750848|saphirglas-vs-mineralglas-uhrenkauf-guide  # Uhrenarmband/Ladestation ohne Glas-Bezug
+uhrenarmband-aus-edelstahl-dreireihig-501312|saphirglas-vs-mineralglas-uhrenkauf-guide  # Uhrenarmband/Ladestation ohne Glas-Bezug
+halskette-coquille-muschel-anhanger-mit-tassel|schweiz-design-selbst-gestalten-tasse-shirt-tasche  # Halskette in Selbst-gestalten-Ratgeber
+maulbeerseiden-gesichtsmaske-fur-damen-609500|self-care-routine-aufbauen-guide-anfaenger  # Stoff-Gesichtsmasken in Self-Care (Hautpflege-Maske gemeint)
+nahtlose-gesichtsmaske-aus-nylon-614500|self-care-routine-aufbauen-guide-anfaenger  # Stoff-Gesichtsmasken in Self-Care (Hautpflege-Maske gemeint)
+samtige-gesichtsmaske-atmungsaktiv-schutzend-649900|self-care-routine-aufbauen-guide-anfaenger  # Stoff-Gesichtsmasken in Self-Care (Hautpflege-Maske gemeint)
+sonnenschutz-gesichtsmaske-mit-krempe-617900|self-care-routine-aufbauen-guide-anfaenger  # Stoff-Gesichtsmasken in Self-Care (Hautpflege-Maske gemeint)
+premium-bambus-aroma-diffuser-300ml|silk-pillowcase-bringt-sie-wirklich-was-dermatologen-test-2026  # Aroma-Diffuser in Seidenkissen-Ratgeber
+4er-set-stapelbare-kleider-organizer-362946|sommerkleider-2026-welche-schnitte-stehen-dir  # Kleider-Wortfalle (Aufbewahrung/Stoff statt Kleid)
+grosse-kleidersack-reisetasche-622300|sommerkleider-2026-welche-schnitte-stehen-dir  # Kleider-Wortfalle (Aufbewahrung/Stoff statt Kleid)
+vakuumbeutel-set-mit-pumpe-fur-kleider-und-gep-870594|sommerkleider-2026-welche-schnitte-stehen-dir  # Kleider-Wortfalle (Aufbewahrung/Stoff statt Kleid)
+verstellbarer-kleiderstander-auf-rollen-716993|sommerkleider-2026-welche-schnitte-stehen-dir  # Kleider-Wortfalle (Aufbewahrung/Stoff statt Kleid)
+leopardenmuster-stoff-fur-diy-kleider-415360|sommerkleider-trends-2026-die-schonsten-looks-fur-die-schweiz  # Kleider-Wortfalle (Aufbewahrung/Stoff statt Kleid)
+herren-trainingsschuhe-forza-gym-weightlifting|sommerschuhe-2026-sandalen-sneaker-espadrilles-im-trend  # Herren-Gymschuh in Damen-Sommerschuh-Ratgeber
+rgb-usb-kondensator-mikrofon-mit-stimmungslich-685696|stimmungslicht-led-deko-gemutliches-zuhause-2026  # Mikrofon in Stimmungslicht-Ratgeber
+herren-langarmshirt-stehkragen-610800|t-shirts-kaufen-damen-ratgeber  # Herren-Langarmshirts in Damen-T-Shirt-Ratgeber
+herren-v-ausschnitt-langarmshirt-619200|t-shirts-kaufen-damen-ratgeber  # Herren-Langarmshirts in Damen-T-Shirt-Ratgeber
+langarmshirt-mit-reverskragen-625500|t-shirts-kaufen-damen-ratgeber  # Herren-Langarmshirts in Damen-T-Shirt-Ratgeber
+outdoor-t-shirt-a3776a|t-shirts-kaufen-damen-ratgeber  # Herren-Langarmshirts in Damen-T-Shirt-Ratgeber
+stehkragen-langarmshirt-mit-streifen-613300|t-shirts-kaufen-damen-ratgeber  # Herren-Langarmshirts in Damen-T-Shirt-Ratgeber
+e-scooter-lithium-akku-ladegerat-605700|technik-und-umwelt-berufsmaturitaet-ratgeber  # Technik-Ware in Berufsmaturitaets-Ratgeber
+gps-telefonuhr-mit-videoanruf-650688|technik-und-umwelt-berufsmaturitaet-ratgeber  # Technik-Ware in Berufsmaturitaets-Ratgeber
+h39t-smartwatch-fur-kinder-mit-temperaturfunkt-441088|technik-und-umwelt-berufsmaturitaet-ratgeber  # Technik-Ware in Berufsmaturitaets-Ratgeber
+lederarmband-fur-apple-watch-015232|technik-und-umwelt-berufsmaturitaet-ratgeber  # Technik-Ware in Berufsmaturitaets-Ratgeber
+outdoor-bluetooth-karaoke-lautsprecher-600000|technik-und-umwelt-berufsmaturitaet-ratgeber  # Technik-Ware in Berufsmaturitaets-Ratgeber
+extra-dickes-baumwoll-badetuch-saugstark-613700|thermosflasche-edelstahl-vorteile-vergleich  # Thermosflasche/Badetuch themenfremd
+winter-geschenkset-fur-kinder-654100|vatertag-2026-die-perfekten-geschenke  # Kinder-Geschenkset in Erwachsenen-Geschenkratgeber
+bartpflege-3-teiliges-set-fur-manner-3-stuck-607700|weihnachtsmann-bart-kaufen-ratgeber  # Bartpflege in Weihnachtsmann-Bart(Kostuem)-Ratgeber
+bartpflege-set-fur-den-mann-719296|weihnachtsmann-bart-kaufen-ratgeber  # Bartpflege in Weihnachtsmann-Bart(Kostuem)-Ratgeber
+bartpflege-set-mit-doppelseitigem-kamm-roller-629400|weihnachtsmann-bart-kaufen-ratgeber  # Bartpflege in Weihnachtsmann-Bart(Kostuem)-Ratgeber
+multifunktionaler-trimmer-fur-haar-bart-5ab11f|weihnachtsmann-bart-kaufen-ratgeber  # Bartpflege in Weihnachtsmann-Bart(Kostuem)-Ratgeber
+21-teiliges-bremsen-werkzeugset-fur-autorepara-91d804|werkzeug-grundausstattung-was-jeder-haushalt-heimwerker-braucht  # Auto-/Nagelwerkzeug in Haushalts-Werkzeug-Ratgeber
+mercedes-benz-kettentrieb-werkzeugset-561344|werkzeug-grundausstattung-was-jeder-haushalt-heimwerker-braucht  # Auto-/Nagelwerkzeug in Haushalts-Werkzeug-Ratgeber
+nagel-werkzeugset-mit-15-stiften-983744|werkzeug-grundausstattung-was-jeder-haushalt-heimwerker-braucht  # Auto-/Nagelwerkzeug in Haushalts-Werkzeug-Ratgeber
+smartwatch-pro-1-78-amoled-herzfrequenz-fitness-tracker-bluetooth|wireless-charger-3in1-ratgeber  # Smartwatch in Wireless-Charger-Ratgeber
+hunde-pullover-mit-kurbis-muster-624100|wohn-ideen-herbst-2026  # Hunde-Pullover in Herbst-Wohnideen
