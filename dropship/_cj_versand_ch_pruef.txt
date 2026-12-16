@@ -20991,3 +20991,15 @@ lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been r
 lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+tasseled-crewneck-strickpullover-628900	2604081021341629200	16	11.00	ok	landeseite
+motorrad-beintasche-fur-outdoor-und-sport-291264	1587001601724788736	16	11.16	ok	landeseite
+herren-umhangetasche-aus-gewachstem-rindsleder-182528	1586960854032068608	16	12.50	ok	landeseite
+brusttasche-fur-outdoor-velo-touren-152768	1586559616153038848	16	10.09	ok	landeseite
+vintage-bauchtasche-aus-rindsleder-fur-herren-969216	1584455661356855296	16	6.01	ok	landeseite
+hufttasche-fur-hundetraining-und-outdoor-401920	1577959099545956352	16	10.55	ok	landeseite
+kompakte-3l-kamera-hufttasche-575232	1567500770713546752	7	15.29	ok	landeseite
+magnesiumbeutel-fur-kletterer-037696	1564815284958146560	16	5.77	ok	landeseite
+outdoor-survival-bohrer-set-632500	2607130144121633300	16	9.11	ok	landeseite
+outdoor-trinkblase-618900	2607170058411619600	16	6.62	ok	landeseite
+tier-toilette-aus-edelstahl-601500	2608031007421602100	1	100.19	ok	landeseite
+britische-schnurschuhe-mit-blockabsatz-614100	2508290950541614300	16	21.57	ok	landeseite
