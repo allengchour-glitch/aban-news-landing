@@ -1,0 +1,162 @@
+[
+ {
+  "id": "gid://shopify/Product/15506281464193",
+  "handle": "kosmetiktasche-mit-herz-und-karomuster-629200",
+  "title": "Kosmetiktasche mit Herz- und Karomuster",
+  "price": 14.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c020a7aa-0104-47f2-bfa8-4c10c2ee08aa.jpg?v=1787201457"
+ },
+ {
+  "id": "gid://shopify/Product/15450140574081",
+  "handle": "dekorative-schmetterling-schlusselanhanger-469442",
+  "title": "Dekorative Schmetterling-Schlüsselanhänger",
+  "price": 15.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/63f2837a-4860-4a5b-b34c-ebc76c5d2864.jpg?v=1783371962"
+ },
+ {
+  "id": "gid://shopify/Product/15455518130561",
+  "handle": "handyhalter-fur-unterwegs-611100",
+  "title": "Handyhalter für unterwegs",
+  "price": 15.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c045cac8-1db6-456d-ac51-afa19b6955ba.jpg?v=1784049005"
+ },
+ {
+  "id": "gid://shopify/Product/15453120856449",
+  "handle": "teleskop-handyhalter-621122",
+  "title": "Teleskop-Handyhalter",
+  "price": 15.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cd705634-712a-43c2-bf65-5cc511a23f4f.jpg?v=1783695262"
+ },
+ {
+  "id": "gid://shopify/Product/15503128560001",
+  "handle": "vogel-luftbefeuchter-nachtlicht-732992",
+  "title": "Vogel Luftbefeuchter & Nachtlicht",
+  "price": 15.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ae1da324-d29d-41be-9150-dc9d46c7c4dd.jpg?v=1787024497"
+ },
+ {
+  "id": "gid://shopify/Product/16767411683719",
+  "handle": "schlusselanhanger-mit-perlen-und-anhanger-925440",
+  "title": "Schlüsselanhänger mit Perlen und Anhänger",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/95f5030b-5118-4ece-a7c9-cdb45226988f.jpg?v=1796611589"
+ },
+ {
+  "id": "gid://shopify/Product/16767430066567",
+  "handle": "baren-schlusselanhanger-mit-strass-13-cm-403840",
+  "title": "Bären-Schlüsselanhänger mit Strass · 13 cm",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/53c68a21-8335-4632-be62-c7994c8ea77d.jpg?v=1796612205"
+ },
+ {
+  "id": "gid://shopify/Product/16767173099911",
+  "handle": "vintage-blumenkorb-ohrstecker-637500",
+  "title": "Vintage Blumenkorb-Ohrstecker",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/133b5a0a-f7be-4262-9580-5599e334a36b.jpg?v=1796603116"
+ },
+ {
+  "id": "gid://shopify/Product/16769349943687",
+  "handle": "ohrstecker-vergoldet-mit-tigerauge-und-zirkoni-624100",
+  "title": "Ohrstecker vergoldet mit Tigerauge und Zirkonia",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9e2e34cb-d911-454e-b01d-90851d4106ba.jpg?v=1796696027"
+ },
+ {
+  "id": "gid://shopify/Product/16769099465095",
+  "handle": "achat-halskette-mit-sechseckigem-anhanger-644400",
+  "title": "Achat-Halskette mit sechseckigem Anhänger",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/77cd8870-44de-407e-af3d-4c788b728afc.jpg?v=1796689356"
+ },
+ {
+  "id": "gid://shopify/Product/16769370456455",
+  "handle": "lavendel-amethyst-armband-mit-stern-932288",
+  "title": "Lavendel-Amethyst-Armband mit Stern",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c1f6352c-8d29-43bd-9b3e-9a4f18a41c39.jpg?v=1796696674"
+ },
+ {
+  "id": "gid://shopify/Product/16804048961927",
+  "handle": "lippenbalsam-pink-ripple-gilding-3-5-g-569152",
+  "title": "Lippenbalsam Pink Ripple Gilding 3,5 g",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a72bf84a-1373-4ea1-bd01-fb380c120b12_trans.jpg?v=1797321884"
+ },
+ {
+  "id": "gid://shopify/Product/16799829852551",
+  "handle": "kameliens-brosche-mit-perlen-und-zirkonia-710528",
+  "title": "Kameliens-Brosche mit Perlen und Zirkonia",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1742806963688968192.jpg?v=1797149595"
+ },
+ {
+  "id": "gid://shopify/Product/16769272480135",
+  "handle": "magnetische-handyhalterung-furs-auto-klappbar-649300",
+  "title": "Magnetische Handyhalterung fürs Auto · klappbar",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/872047ae-4bd3-4ad1-b2d7-aa672d92d8de.jpg?v=1796692147"
+ },
+ {
+  "id": "gid://shopify/Product/16767389204871",
+  "handle": "hundespielzeug-karotte-aus-gummi-mit-plusch-637400",
+  "title": "Hundespielzeug Karotte aus Gummi mit Plüsch",
+  "price": 16.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1ac0556e-2bea-4e2d-83b6-f2b4a24f1f11_trans.jpg?v=1796610964"
+ },
+ {
+  "id": "gid://shopify/Product/16782678622599",
+  "handle": "katzenspielzeug-avocado-mit-futterdispenser-885376",
+  "title": "Katzenspielzeug Avocado mit Futterdispenser",
+  "price": 17.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c899e5a9-1e13-4a9a-b8d4-885103778d5e.jpg?v=1796934126"
+ },
+ {
+  "id": "gid://shopify/Product/16805830132103",
+  "handle": "mushroom-nachtlicht-mit-farbwechsel-621952",
+  "title": "Mushroom-Nachtlicht mit Farbwechsel",
+  "price": 17.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d8fb22e9-538d-4750-bad5-b49a39a910b2.jpg?v=1797373460"
+ },
+ {
+  "id": "gid://shopify/Product/16767341461895",
+  "handle": "armband-mit-muschelblume-und-jade-tropfen-7caca6",
+  "title": "Armband mit Muschelblume und Jade-Tropfen",
+  "price": 17.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/51321706160760.jpg?v=1796609865"
+ },
+ {
+  "id": "gid://shopify/Product/15447933878657",
+  "handle": "4er-set-socken-mit-fruchtemotiven-638300",
+  "title": "4er-Set Socken mit Früchtemotiven",
+  "price": 19.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5ec1a609-e961-4e71-836c-95c187404ec7.jpg?v=1783116241"
+ },
+ {
+  "id": "gid://shopify/Product/16744384627079",
+  "handle": "silikon-weihnachtsbaum-nachtlicht-usb-611600",
+  "title": "Silikon-Weihnachtsbaum Nachtlicht USB",
+  "price": 19.9,
+  "ok": true,
+  "img": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2609859c-96cb-4dfa-b05b-5f4974fa693e_trans.jpg?v=1795897320"
+ }
+]

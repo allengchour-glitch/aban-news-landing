@@ -1,6 +1,6 @@
 # Such-Boosts — Messung der Enter-Suche
 
-Stand: 2026-12-15 16:52 UTC
+Stand: 2026-12-16 13:41 UTC
 
 **SUCHSEITE: 10 Familien · 59 Produkte · 0 Begriffe unter 6/8**
 
@@ -10,10 +10,10 @@ Werkzeug `automation/such_boost.py --messen`, Regel `automation/data/such_boosts
 |---|---|---|---|
 | kostueme | kostüm | 8/8 | kostum-arabischer-scheich-fgss8904, kostum-romischer-soldat-fgssor7969, kostum-lowe-fgsspc1617 |
 | kostueme | kostüme | 8/8 | kostum-arabischer-scheich-fgss8904, kostume-katze-fgsspc1858, kostum-romischer-soldat-fgssor7969 |
-| geschenk-frau | geschenk für frau | 8/8 | quarzuhr-fur-damen-mit-farbverlauf-a9cdbd, kubanische-gliederkette-mit-strass-45-cm-629400, winterschlupfer-702976 |
-| geschenk-frau | geschenk für sie | 8/8 | quarzuhr-fur-damen-mit-farbverlauf-a9cdbd, kubanische-gliederkette-mit-strass-45-cm-629400, winterschlupfer-702976 |
-| geschenk-mann | geschenk für mann | 8/8 | exquisite-herren-quarzuhr-604500, multifunktionaler-chronograph-sport-quarzuhr-026688, 3-in-1-wireless-ladestation-fur-apple-android-710200 |
-| geschenk-mann | geschenk für ihn | 8/8 | exquisite-herren-quarzuhr-604500, multifunktionaler-chronograph-sport-quarzuhr-026688, 3-in-1-wireless-ladestation-fur-apple-android-710200 |
+| geschenk-frau | geschenk für frau | 8/8 | chinesische-emaille-blumen-ohrringe-mit-perle-800001, kubanische-gliederkette-mit-strass-45-cm-629400, winterschlupfer-702976 |
+| geschenk-frau | geschenk für sie | 8/8 | chinesische-emaille-blumen-ohrringe-mit-perle-800001, kubanische-gliederkette-mit-strass-45-cm-629400, winterschlupfer-702976 |
+| geschenk-mann | geschenk für mann | 8/8 | exquisite-herren-quarzuhr-604500, multifunktionaler-chronograph-sport-quarzuhr-026688, lange-geldborse-mit-schnalle-aus-leder-203520 |
+| geschenk-mann | geschenk für ihn | 8/8 | exquisite-herren-quarzuhr-604500, multifunktionaler-chronograph-sport-quarzuhr-026688, lange-geldborse-mit-schnalle-aus-leder-203520 |
 | wichteln | wichteln | 6/8 | schokoladen-ohrring-haarstecker-609700, titan-ohrringe-630200, weihnachtslichterkette-mit-roten-blumen-und-fr-664064 |
 | wichteln | wichtelgeschenk | 6/8 | schokoladen-ohrring-haarstecker-609700, titan-ohrringe-630200, weihnachtslichterkette-mit-roten-blumen-und-fr-664064 |
 | powerbank | powerbank | 7/7 | kabellose-powerbank-fur-apple-watch-d41211, aluminiumlegierung-powerbank-gehause-629800, wasserdichte-velo-lichter-mit-powerbank-ccdd43 |
