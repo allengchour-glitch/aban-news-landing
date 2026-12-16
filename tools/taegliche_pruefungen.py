@@ -58,6 +58,7 @@ PRUEFUNGEN = [
     # Die zwei hermetischen Tests dazu: Regeln des Wächters und die Millimeter-Regel des Normierers (automation/groessenwert_normieren.py, läuft täglich im Aufseher).
     ("ELEKTRONIK-FILTER-TEST", ["python3", "tools/elektronik_filter_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("GROESSENWERT-TEST", ["python3", "automation/groessenwert_normieren.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("SOMMERWARE-TEST", ["python3", "automation/sommerware.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 Google-Urteile → Sperr-Tags (automation/google_urteil_tags.py; im Aufseher alle 6 h oder bei neuem Wache-Stand mit SCHARF=1): der hermetische Selbsttest — Attrappen, kein Netz,
     # schreibt nichts (alle Dateipfade des Werkzeugs sind abgeschirmt); Tabelle, fail-closed-Tore, Live-Prüfung des Urteils, Gedächtnis, Idempotenz, Rückweg, Kopplung an den Durchsetzer und
     # die Wache, Aufseher-Block (Auslöser), Mutationsprobe. Bei Erfolg druckt er «SELBSTTEST OK (…)», bei Misserfolg Exit 1.
