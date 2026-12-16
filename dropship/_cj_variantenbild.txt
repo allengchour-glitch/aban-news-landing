@@ -11105,3 +11105,22 @@ gid://shopify/Product/15498677125505	zugeordnet	8	Luftiges V-Neck Shirt aus Baum
 gid://shopify/Product/15498677649793	zugeordnet	45	Elegante Langarmbluse für Büro und Alltag
 gid://shopify/Product/15498780868993	zugeordnet	18	Elegantes Mini-Plisseekleid im French-Style
 gid://shopify/Product/15498781557121	zugeordnet	5	Pleated Dress
+gid://shopify/Product/15498782310785	zugeordnet	16	Süsses Rüschenkleid
+gid://shopify/Product/15498782736769	zugeordnet	8	Eleganter Jumpsuit mit Quasten und Einzelsleeve
+gid://shopify/Product/15498783228289	zugeordnet	30	Neckholder Maxi-Kleid mit Rückenausschnitt
+gid://shopify/Product/15498783654273	zugeordnet	6	Elegantes Denim-Kleid für den Sommer
+gid://shopify/Product/15498942808449	zugeordnet	13	Spitze Leder-Sandalen mit Kreuzriemen
+gid://shopify/Product/15498943234433	zugeordnet	16	Peep Toe Sandalen aus Rindsleder
+gid://shopify/Product/15498943660417	zugeordnet	24	Französische Retro Sandalen mit geschlossener Zehe
+gid://shopify/Product/15498944250241	zugeordnet	19	Quadratische Zehen-Sandalen aus weichem Leder
+gid://shopify/Product/15498944676225	zugeordnet	30	Sandalen mit spitzer Zehenpartie und Blockabsatz
+gid://shopify/Product/15498945167745	zugeordnet	20	Superweiche Lammleder Sandalen
+gid://shopify/Product/15498945560961	zugeordnet	12	Quadratische Zehen-Sandalen für Damen
+gid://shopify/Product/15498945954177	zugeordnet	18	Retro Chunky Sandalen mit Schnalle
+gid://shopify/Product/15498946445697	zugeordnet	14	Chunky Sandalen mit Schnalle
+gid://shopify/Product/15498946904449	zugeordnet	91	Boho-Sandalen mit Strass und Elastikband
+gid://shopify/Product/15498947363201	zugeordnet	21	Keile-Sandalen mit Farbakzenten
+gid://shopify/Product/15499047698817	zugeordnet	18	Zebra-Sandalen
+gid://shopify/Product/15499048124801	zugeordnet	41	Flipflop Sandalen
+gid://shopify/Product/15499048812929	zugeordnet	45	Strukturierte Sandalen mit dicker Sohle
+gid://shopify/Product/15499049468289	zugeordnet	18	Bohemian Chunky Heel Sandalen für Damen

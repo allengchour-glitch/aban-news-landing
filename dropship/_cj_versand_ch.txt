@@ -3042,3 +3042,8 @@ gid://shopify/Product/16804028612999	ok	Eyelash-Wachstumsflüssigkeit 3 ml
 gid://shopify/Product/15446274834817	ok	Magnetischer Brillenhalter für Sonnenblende
 gid://shopify/Product/15447579754881	ok	Kupfer Magnetarmband für Damen
 gid://shopify/Product/15447580770689	ok	Kupfer-Magnetarmband mit Arabeskenmuster
+gid://shopify/Product/15447909007745	ok	Jakehoe Brillen-Reinigungsspray mit Anti-Beschlag-Effekt
+gid://shopify/Product/15449079284097	ok	Magnetischer Fliegenvorhang für Camper & Wohnwagen
+gid://shopify/Product/15449133613441	ok	Magnetische Kunstwimpern
+gid://shopify/Product/15449427280257	nicht-versendbar	Magnetische LED-Wandlampe mit Bewegungssensor
+gid://shopify/Product/15449459917185	ok	Doppelseitiges Flüssig-Augen-Schatten-Set

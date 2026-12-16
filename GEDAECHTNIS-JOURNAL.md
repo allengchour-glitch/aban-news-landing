@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 · 🎆 Silvester-Kollektion war leer und unsichtbar — gefüllt und veröffentlicht
+`silvester-neujahr` (Regel Tag silvester/neujahr/glamour) hatte 0 Produkte und war NUR in Inbox/Headless publiziert, nicht im Onlineshop (Saison-Wache meldete «Aufbau seit 10.12. fällig»). Gefüllt mit 37 Artikeln aus dem Schweizer Lager (`profil-ch-lager`, Bestand ≥ 3: Glitzer-/Pailletten-Mode, Partyhüte, 11 Partybrillen, Konfetti, Ballons gold/silber/schwarz/weiss/bunt, Girlanden, Knicklichter, Kronleuchter-Deko) per `tagsAdd silvester` (Liste `dropship/_silvester_tag_1612.json`; Kostüme, Esswaren, Ballon-Zubehör und Bestand < 3 ausgelassen). Publiziert: Online Store, Shop, FB/IG, Google, Pinterest. Beschreibung ehrlich: Lager Schweiz 2–3 Werktage, «bis etwa 24.12. bestellen» (Sicherung `dropship/_silvester_koll_vor_1612.json`). Zurückgelesen: 37 Produkte, 8 Publikationen. Saison-Wache: kollektion erledigt. Offen dort: klaviyo, metricool, banner. Lehre: eine Saison-Kollektion ist erst fertig, wenn sie (1) Ware hat, die rechtzeitig ankommt, und (2) im Online Store publiziert ist — beides lesen, nicht annehmen.
+
 ## 2026-12-16 · 🛸 Entwurfsbestellung #D4: M22 6K, 3 Akkus, für den Kollegen des Drohnen-Käufers
 Betreiber «lege an ich bezahl mit 3 akku»: `draftOrderCreate` #D4 (DraftOrder 1894308708743) auf die eigene Kunden-ID des Betreibers (Standardadresse), Variante «6K · Fernbedienung mit 4.5-Zoll-Bildschirm · 3 Akkus», CHF 104.90, Gratis-Versand, Tags `eigenbestellung`, `betreiber-fuer-kollege`. Der Betreiber zahlt über den Rechnungslink; danach legt der Bestellautomat den CJ-Auftrag an (CJ zahlt er wie immer selbst). Der Kollege zahlt ihm am 02.02.2027.
 
