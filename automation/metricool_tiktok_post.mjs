@@ -26,7 +26,7 @@ import { trendTrack, trendMerken, videoDauer } from './lib/tt_trend.mjs';   // 1
 import { verlaufLesen, musikSortieren } from './lib/musik_sortiert.mjs';   // 18.10.2026: kein Stueck zweimal hintereinander
 import { gruppeAusVerlauf } from './lib/musik_ab.mjs';   // 15.12.2026: Musik-A/B — Trendton nur fuer Gruppe B
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
-import { stand as bildNetzeStand, bildReelErlaubt, gesperrteZaehlen } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (A/B-Regel 2 je Kanal, fail-closed)
+import { stand as bildNetzeStand, bildReelErlaubt, gesperrteZaehlen, istBildReel, zielNetze, ersatzEntscheid, ersatzMerken, zuerichTag, NETZ_GRUPPE } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (A/B-Regel 2 je Kanal, fail-closed); 16.12.: Facebook getrennt + Ersatz-Regel
 const _socialPause = pauseSchluessel();
 import { schreiben as queueSchreiben, schnappschuss as queueSchnappschuss, lesen as queueLesen } from './lib/queue_csv.mjs';
 import { lock as postLock, seen as postSeen, mark as postMark, preisVeraltet, produktMerkenReel, nachVorrang, montageErst, montagePruefen, montageQuelle, juryPruefen, juryVorrang, modelSperre } from './post_guard.mjs';
@@ -120,7 +120,9 @@ const get = (r, k) => (r[idx[k]] || '').trim();
 // Zeilen, die aelter als 2 h geplant und noch nicht veroeffentlicht sind, werden als «offen» gemeldet.
 if (process.env.PRUEFEN === '1') {
   if (!TOKEN) { console.log('PRUEFEN: kein Token → No-op.'); process.exit(0); }
-  const offen = rows.slice(1).filter(r => get(r, 'status') === POSTED && /^metricool:\d+$/.test(get(r, 'post_url')));
+  // 16.12.2026: NETZ=instagram prüft auch Bild-Reels, die NUR auf Facebook geplant wurden (status posted-facebook, Bild-Reel-Regel Facebook getrennt).
+  const _pruefStatus = NETZ === 'instagram' ? [POSTED, 'posted-facebook'] : [POSTED];
+  const offen = rows.slice(1).filter(r => _pruefStatus.includes(get(r, 'status')) && /^metricool:\d+$/.test(get(r, 'post_url')));
   if (!offen.length) { console.log(`PRUEFEN: keine ungeprueften ${NETZ}-Posts.`); process.exit(0); }
   const tag = d => d.toISOString().slice(0, 10);
   const von = new Date(Date.now() - 4 * 86400000), bis = new Date(Date.now() + 2 * 86400000);
@@ -134,9 +136,10 @@ if (process.env.PRUEFEN === '1') {
     const mid = get(row, 'post_url').split(':')[1];
     const p = byId.get(mid);
     if (!p) { console.log(`   ${get(row, 'id')}: Metricool-Post ${mid} nicht im Planer-Fenster → offen`); wartet++; continue; }
-    const prov = (p.providers || []).find(x => x.network === NETZ) || {};
+    const _pn = get(row, 'status') === 'posted-facebook' ? 'facebook' : NETZ;
+    const prov = (p.providers || []).find(x => x.network === _pn) || {};
     const st = String(prov.status || p.status || '').toUpperCase();
-    if (st === 'PUBLISHED' && prov.publicUrl) { row[idx.post_url] = `metricool:${mid} ${NETZ}:${prov.publicUrl}`; ok++; console.log(`   ✅ ${get(row, 'id')} veroeffentlicht: ${prov.publicUrl}`); }
+    if (st === 'PUBLISHED' && prov.publicUrl) { row[idx.post_url] = `metricool:${mid} ${_pn}:${prov.publicUrl}`; ok++; console.log(`   ✅ ${get(row, 'id')} veroeffentlicht: ${prov.publicUrl}`); }
     else if (/ERROR|FAIL|REJECT|CANCEL/.test(st)) { row[idx.status] = FEHLER; row[idx.post_url] = `metricool-fehler:${mid} ${st} ${String(prov.detailedStatus || prov.error || '').slice(0, 120)}`; fehler++; console.log(`   ⚠️ ${get(row, 'id')} FEHLER: ${st} ${prov.detailedStatus || ''}`); }
     else {
       // 24.09.: «ueberfaellig» misst ab dem GEPLANTEN Sendetermin (publicationDate aus dem Planer), nicht ab der Planung —
@@ -159,12 +162,22 @@ if (process.env.PRUEFEN === '1') {
 // 03.12.2026: Bild-Reels (bildreel-…) nur auf Kanälen, auf denen die A/B-Regel 2 sie noch zulässt (Stand aus automation/bild_reel_auswahl.py stand(), Datei
 // dropship/_bild_reel_netze_aus.json; Stand fehlt/älter 48 h/Lernstand fehlt = fail-closed: Bild-Reels auf keinem Netz). CJ-Video-Reels (cjreel-…) unberührt.
 const _bildNetze = bildNetzeStand();
-const passt = r => get(r, 'status') === 'ready' && get(r, 'video_url') && !postSeen(get(r, 'video_url')) && !/stumm/i.test(get(r, 'video_url'))
-  && bildReelErlaubt(get(r, 'id'), NETZ, _bildNetze)
+const _basis = r => get(r, 'status') === 'ready' && get(r, 'video_url') && !postSeen(get(r, 'video_url')) && !/stumm/i.test(get(r, 'video_url'))
   && !socialPause({ id: get(r, 'id'), caption: get(r, 'caption') }, _socialPause);   // 13.10. Anlass-Sperre (TikTok/YouTube/IG über Metricool)
-{
-  const _bn = gesperrteZaehlen(rows.slice(1).filter(r => get(r, 'status') === 'ready'), r => get(r, 'id'), NETZ, _bildNetze);
-  if (_bn) console.log(`   Bild-Reel-Filter: ${_bn} Bild-Reel(s) auf ${NETZ} nicht erlaubt (${_bildNetze.ok ? 'A/B-Regel 2' : _bildNetze.grund}) — bleiben ready für andere Netze`);
+// 16.12.2026 (Bild-Reel-Regel, lib/bild_reel_netze.mjs): NETZ=instagram bedient zwei Kanäle (Instagram + Facebook), die jetzt GETRENNT bewertet werden —
+// ein Bild-Reel darf «nur Facebook» geplant werden, wenn Instagram gesperrt ist. ERSATZ: liegt KEIN Video-Reel im Vorrat, darf auf einem gesperrten Kanal
+// höchstens 1 Bild-Reel je Veröffentlichungstag (Zürich) den Slot füllen (nur Kanäle mit Bild-Median ≥ 0,3 × Video, Liste `ersatz` im Stand).
+const _videoVorrat = rows.slice(1).filter(r => _basis(r) && !istBildReel(get(r, 'id'))).length;
+const _pubTag = zuerichTag((() => { const t = Date.parse((process.env.PUBLISH_AT || '').trim()); return isFinite(t) ? t : Date.now() + VORLAUF * 60000; })());
+const _ersatzFrei = new Set();
+for (const n of NETZ_GRUPPE[NETZ] || [NETZ]) {
+  const e = ersatzEntscheid({ netz: n, st: _bildNetze, videoVorrat: _videoVorrat, tag: _pubTag });
+  if (e.ok) { _ersatzFrei.add(n); console.log(`   Ersatz frei — ${e.grund}`); }
+}
+const passt = r => _basis(r) && zielNetze(get(r, 'id'), NETZ, _bildNetze, _ersatzFrei).length > 0;
+for (const n of NETZ_GRUPPE[NETZ] || [NETZ]) {
+  const _bn = gesperrteZaehlen(rows.slice(1).filter(r => get(r, 'status') === 'ready'), r => get(r, 'id'), n, _bildNetze);
+  if (_bn) console.log(`   Bild-Reel-Filter: ${_bn} Bild-Reel(s) auf ${n} nicht erlaubt (${_bildNetze.ok ? 'A/B-Regel 2' : _bildNetze.grund})${_ersatzFrei.has(n) ? ' — Ersatz heute frei' : ''} — bleiben ready für andere Netze`);
 }
 const _alle = rows.slice(1).filter(passt);
 const _reihe = montageErst(nachVorrang([..._alle.filter(r => /raw\.githubusercontent/.test(get(r, 'video_url'))), ..._alle.filter(r => !/raw\.githubusercontent/.test(get(r, 'video_url')) && /^cjreel-/.test(get(r, 'id'))), ..._alle.filter(r => !/raw\.githubusercontent/.test(get(r, 'video_url')) && !/^cjreel-/.test(get(r, 'id')))], r => get(r, 'caption')), r => get(r, 'id'));   // 25.09. Saison-Vorrang (Herbst) zuerst
@@ -301,6 +314,12 @@ if (/^montage-/.test(get(cand, 'id') || '')) {   // 28.09.2026: Sammelvideo — 
   }
   console.log(`  Gemini-Jury: ${j.info}`); }
 const id = get(cand, 'id'), url = get(cand, 'video_url'), tags = get(cand, 'hashtags');
+// 16.12.2026: Zielkanäle dieses Reels (Bild-Reel: nur erlaubte Kanäle + freie Ersatz-Kanäle; Video-Reel: alle Kanäle der Gruppe)
+const ziele = zielNetze(id, NETZ, _bildNetze, _ersatzFrei);
+const ersatzNetze = istBildReel(id) ? ziele.filter(n => !bildReelErlaubt(id, n, _bildNetze)) : [];
+if (NETZ === 'instagram' && ziele.length < 2) console.log(`  Bild-Reel-Regel: nur ${ziele.join(' + ')} (${(NETZ_GRUPPE.instagram).filter(n => !ziele.includes(n)).join(' + ')} gesperrt, A/B-Regel 2)`);
+for (const n of ersatzNetze) console.log(`  Ersatz: kein Video im Vorrat → Bild-Reel auf ${n} (${_pubTag}, Kappe 1/Tag)`);
+const POSTED_ZIEL = NETZ === 'instagram' && !ziele.includes('instagram') ? 'posted-facebook' : POSTED;
 // ── 18.10.2026 Betreiber «tiktok trends musik»: TikTok-Beitraege bekommen einen Titel aus TikToks Commercial Music Library
 //  (Metricool tiktokData.music), der eingebrannte eigene Ton wird mit originalVolume 0 stumm gestellt. Standard AUS (TT_TREND=1),
 //  bis ein begleiteter Pilot belegt hat, dass TikTok den Titel uebernimmt (Seite: music.original=false). Jeder Fehler → wie bisher.
@@ -386,9 +405,10 @@ function bauBody(media, nur) {
 if (DRY) {
   console.log(`  Direktlink: Text ${DL_TEXT ? 'AN' : 'aus'} · Sticker ${DL_STICKER ? 'AN' : 'aus'} · SmartLink ${SMARTLINK_ID || 'aus'} · Produkt-URL ${linkUtm || '(keine: Reel ohne Produkt-ID)'}`);
   if (NETZ === 'instagram') {
-    console.log(`[DRY] Instagram-Body:\n${JSON.stringify(bauBody('(normalisiert)', 'instagram'), null, 1)}`);
-    console.log(`[DRY] Facebook-Body:\n${JSON.stringify(bauBody('(normalisiert)', 'facebook'), null, 1)}`);
-  } else console.log(`[DRY] Body (media wird im echten Lauf ueber Metricool normalisiert, hier Platzhalter; NICHTS geplant):\n${JSON.stringify(bauBody(`(normalisiert aus ${url})`), null, 1)}`);
+    console.log(`[DRY] Ziele: ${ziele.join(' + ')}${ersatzNetze.length ? ` (Ersatz: ${ersatzNetze.join(', ')})` : ''} → Status ${POSTED_ZIEL}`);
+    if (ziele.includes('instagram')) console.log(`[DRY] Instagram-Body:\n${JSON.stringify(bauBody('(normalisiert)', 'instagram'), null, 1)}`);
+    if (ziele.includes('facebook')) console.log(`[DRY] Facebook-Body:\n${JSON.stringify(bauBody('(normalisiert)', 'facebook'), null, 1)}`);
+  } else console.log(`[DRY] Ziele: ${ziele.join(' + ')}${ersatzNetze.length ? ` (Ersatz: ${ersatzNetze.join(', ')})` : ''}\n[DRY] Body (media wird im echten Lauf ueber Metricool normalisiert, hier Platzhalter; NICHTS geplant):\n${JSON.stringify(bauBody(`(normalisiert aus ${url})`), null, 1)}`);
   process.exit(0);
 }
 
@@ -419,10 +439,16 @@ try {
     try { const j = JSON.parse(rt); return String(j.data?.id || j.id || ''); } catch { return ''; }
   };
   let pid = '';
-  if (NETZ === 'instagram') {
+  if (NETZ === 'instagram' && !ziele.includes('instagram')) {
+    // 16.12.2026: Bild-Reel nur auf Facebook (Instagram gesperrt, A/B-Regel 2; Facebook Bild-Median 90 gegen Video 16.5)
+    pid = await planen(bauBody(norm, 'facebook'));                  // scheitert es, ist nichts raus (Claim zurück)
+    console.log(`   facebook: nur Facebook geplant ${pid || '?'} (Instagram für Bild-Reels gesperrt)`);
+  } else if (NETZ === 'instagram') {
     pid = await planen(bauBody(norm, 'instagram'));                 // IG zuerst: scheitert es, ist nichts raus (Claim zurück)
-    try { const fid = await planen(bauBody(norm, 'facebook')); if (fid) pid += ` fb:${fid}`; console.log(`   facebook: eigener Text (Link klickbar + Folge-Zeile) geplant ${fid || '?'}`); }
-    catch (fe) { console.error(`   ⚠️ Facebook-Reel nicht geplant (IG ist raus): ${String(fe.message || fe).slice(0, 200)}`); }
+    if (ziele.includes('facebook')) {
+      try { const fid = await planen(bauBody(norm, 'facebook')); if (fid) pid += ` fb:${fid}`; console.log(`   facebook: eigener Text (Link klickbar + Folge-Zeile) geplant ${fid || '?'}`); }
+      catch (fe) { console.error(`   ⚠️ Facebook-Reel nicht geplant (IG ist raus): ${String(fe.message || fe).slice(0, 200)}`); }
+    } else console.log('   facebook: Bild-Reel dort gesperrt (A/B-Regel 2) → nur Instagram');
   } else {
     // Lehnt Metricool die Musik ab (400 «tiktokData.music…»), EIN zweiter Versuch ohne — der Beitrag geht wie bisher raus.
     pid = await planen(bauBody(norm)).catch(async e => {
@@ -432,13 +458,14 @@ try {
     });
   }
   postMark(url);                                                   // Ledger SOFORT (plattformuebergreifend)
-  cand[idx.status] = POSTED; cand[idx.posted_at] = new Date().toISOString(); cand[idx.post_url] = pid ? `metricool:${pid}` : 'metricool'; writeLedger();
+  cand[idx.status] = POSTED_ZIEL; cand[idx.posted_at] = new Date().toISOString(); cand[idx.post_url] = pid ? `metricool:${pid}` : 'metricool'; writeLedger();
+  for (const n of ersatzNetze) { try { ersatzMerken(n, id, _pubTag); } catch (e) { console.error('⚠️ Ersatz-Protokoll nicht geschrieben:', String(e.message || e).slice(0, 120)); } }
   // 13.10.2026 (Prüfer R2): WARE merken wie die Bild-Poster — NACH writeLedger und in eigenem try/catch (13.10. abends,
   // Prüfer «Empfohlen» 1): sonst setzte der äussere catch die schon geplante Zeile auf «ready» zurück (Exit 1, Kadenz doppelt).
   try { produktMerkenReel(get(cand, 'caption'), id, pa.gid, pa.handle); }
   catch (e) { console.error('⚠️ produktMerkenReel fehlgeschlagen (Post ist geplant, Ledger steht):', String(e.message || e).slice(0, 200)); }
   try { trendMerken(trend, pid); } catch (e) { console.error('⚠️ trendMerken fehlgeschlagen (Post ist geplant):', String(e.message || e).slice(0, 160)); }
-  console.log(`✅ auf ${NETZ} geplant (${dateTime} ${TZ}), Metricool-Post ${pid || '?'} · Ledger aktualisiert → ${id} ${POSTED}`);
+  console.log(`✅ auf ${ziele.join(' + ')} geplant (${dateTime} ${TZ}), Metricool-Post ${pid || '?'} · Ledger aktualisiert → ${id} ${POSTED_ZIEL}${ersatzNetze.length ? ` · Ersatz: kein Video im Vorrat (${ersatzNetze.join(', ')})` : ''}`);
 } catch (e) {
   cand[idx.status] = 'ready'; cand[idx.posted_at] = ''; writeLedger();   // Claim zurueck: nichts ist raus
   console.error('✗ Metricool-Post fehlgeschlagen:', String(e.message || e));

@@ -1,6 +1,12 @@
 {
- "zeit": "2026-12-16T11:17:34Z",
+ "zeit": "2026-12-16T12:12:15Z",
  "lernen_gelesen": true,
+ "kanaele": [
+  "tiktok",
+  "youtube",
+  "instagram",
+  "facebook"
+ ],
  "aus": [
   "instagram",
   "youtube"
@@ -9,5 +15,11 @@
   "youtube": "Bild-Median 59 < 0.7 × Video-Median 178.5 (n 15/72)",
   "instagram": "Bild-Median 19.2 < 0.7 × Video-Median 53 (n 10/83)"
  },
- "regel": "Bild-Median < 0.7 × Video-Median je Kanal, je ≥ 10 Posts (social/_lernen.json quelle_je_kanal)"
+ "regel": "Bild-Median < 0.7 × Video-Median je Kanal, je ≥ 10 Posts (social/_lernen.json quelle_je_kanal)",
+ "ersatz": [
+  "youtube",
+  "instagram"
+ ],
+ "ersatz_faktor": 0.3,
+ "ersatz_regel": "gesperrter Kanal, kein Video-Reel im Vorrat, Bild-Median ≥ 0.3 × Video-Median → höchstens 1 Bild-Reel je Kanal und Tag"
 }

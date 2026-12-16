@@ -71,7 +71,11 @@ def netze_aus(pfad=NETZE_AUS, jetzt=None):
         return set(KANAELE), f"Netz-Stand älter als {MAX_STAND_ALTER_H} h"
     if not d.get("lernen_gelesen"):
         return set(KANAELE), "Lernstand nicht gelesen"
-    return {k for k in d.get("aus", []) if k in KANAELE}, ""
+    aus = {k for k in d.get("aus", []) if k in KANAELE}
+    # 16.12.2026: Facebook eigener Schlüssel — der Takt «instagram» (IG+FB-Slot) nimmt Bild-Reels, solange Facebook sie darf (Poster plant dann «nur Facebook»).
+    if "instagram" in aus and "facebook" in (d.get("kanaele") or []) and "facebook" not in (d.get("aus") or []):
+        aus.discard("instagram")
+    return aus, ""
 
 
 def zaehlen(zeilen, jetzt, gepostet=frozenset()):
@@ -94,7 +98,7 @@ def zaehlen(zeilen, jetzt, gepostet=frozenset()):
             except ValueError:
                 continue
             if 0 <= (jetzt - t).total_seconds() <= 24 * 3600:
-                kanal = "tiktok" if "tiktok" in st else "youtube" if "youtube" in st else "instagram" if ("instagram" in st or "ig-fb" in st or st == "posted") else None
+                kanal = "tiktok" if "tiktok" in st else "youtube" if "youtube" in st else "instagram" if ("instagram" in st or "facebook" in st or "ig-fb" in st or st == "posted") else None
                 if kanal:
                     z["gepostet"][kanal] += 1
     return z
@@ -190,6 +194,10 @@ def test():
         p = os.path.join(d, "n.json")
         json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": True, "aus": ["instagram"]}, open(p, "w"))
         gleich("frischer Stand", netze_aus(p, jetzt)[0], {"instagram"})
+        json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": True, "kanaele": ["tiktok", "youtube", "instagram", "facebook"], "aus": ["instagram", "youtube"]}, open(p, "w"))
+        gleich("16.12.: Instagram aus, Facebook getrennt erlaubt → IG/FB-Slot nimmt Bild-Reels", netze_aus(p, jetzt)[0], {"youtube"})
+        json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": True, "kanaele": ["tiktok", "youtube", "instagram", "facebook"], "aus": ["instagram", "facebook"]}, open(p, "w"))
+        gleich("16.12.: Instagram UND Facebook aus → IG/FB-Slot gesperrt", netze_aus(p, jetzt)[0], {"instagram"})
         json.dump({"zeit": "2026-12-01T11:00:00Z", "lernen_gelesen": True, "aus": ["instagram"]}, open(p, "w"))
         gleich("Stand 49 h alt → alle gesperrt", netze_aus(p, jetzt)[0], set(KANAELE))
         json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": False, "aus": []}, open(p, "w"))

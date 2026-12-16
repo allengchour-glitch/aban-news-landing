@@ -87,6 +87,11 @@ TEXT_GRENZE = int(os.environ.get("TEXT_GRENZE", "2"))
 ENDGUELTIG = {"ready", "tor", "jury", "ungeeignet"}
 JURY_MIN_N, JURY_MIN_QUOTE = 10, 0.40
 AB_MIN_N, AB_FAKTOR = 10, 0.7
+# 16.12.2026 ERSATZ-SCHWELLE (Auftrag «Bild-Reels Facebook getrennt + Ersatz»): ist ein Kanal nach Regel 2 gesperrt und liegt KEIN Video-Reel im Vorrat
+# (CJ-Video-Engine 0 Kandidaten, reels_seed.csv 0 ready Video, 70 Bild-Reels fertig), darf höchstens 1 Bild-Reel je Kanal und Tag den Slot füllen —
+# aber nur, wenn der Bild-Median mindestens ERSATZ_FAKTOR × Video-Median erreicht. Ein leerer Slot bringt 0 Aufrufe; GEMESSEN 16.12.: YouTube 59/178.5 = 0.33,
+# Instagram 19.2/53 = 0.36 → beide Ersatz-fähig. Kappe und Protokoll: automation/lib/bild_reel_netze.mjs (ERSATZ_MAX_TAG, dropship/_bild_reel_ersatz.tsv).
+ERSATZ_FAKTOR = 0.3
 KOLLEKTIONEN = ["hype-jetzt", "bestseller", "neu-eingetroffen"]
 FETCH_MAX = int(os.environ.get("FETCH_MAX", "600"))     # höchstens so viele Produkte je Lauf bei Shopify nachschlagen
 
@@ -282,13 +287,15 @@ def tageszahlen(zeilen, tag):
     return sum(1 for z in heute if z[2] == "ready"), sum(1 for z in heute if z[2] not in ("ungeeignet", "set-einzelteil"))
 
 
-KANAELE = ("tiktok", "youtube", "instagram")
+# 16.12.2026: «facebook» eigener Schlüssel (vorher «instagram» = Instagram UND Facebook). GEMESSEN social/_lernen.json: facebook Bild n=11 Median 90 gegen
+# Video n=86 Median 16.5 (Bild 5× besser), instagram Bild 19.2 gegen Video 53 → Facebook wurde mitgesperrt, obwohl Bild-Reels dort am besten laufen.
+KANAELE = ("tiktok", "youtube", "instagram", "facebook")
 NETZE_AUS_DATEI = os.path.join(REPO, "dropship", "_bild_reel_netze_aus.json")
 
 
 def netze_aus(lernen=None):
     """{kanal: Grund} der Kanäle, auf denen Bild-Reels NICHT mehr gepostet werden: Regel 2 je Plattform (Bild-Median < 0,7 × Video-Median, je ≥ 10 Posts).
-    «instagram» heisst Instagram UND Facebook (ein Poster plant beide zusammen)."""
+    Seit 16.12.2026 hat Facebook einen eigenen Schlüssel «facebook» (Daten getrennt in quelle_je_kanal; der Poster plant IG und FB als zwei Posts)."""
     q = (lernen or {}).get("quelle_je_kanal") or {}
     aus = {}
     for kanal in KANAELE:
@@ -298,12 +305,26 @@ def netze_aus(lernen=None):
     return aus
 
 
+def ersatz_netze(lernen=None, aus=None):
+    """16.12.2026: gesperrte Kanäle, auf denen ein Bild-Reel als ERSATZ laufen darf, wenn kein Video im Vorrat ist: Bild-Median ≥ ERSATZ_FAKTOR × Video-Median."""
+    q = (lernen or {}).get("quelle_je_kanal") or {}
+    aus = netze_aus(lernen) if aus is None else aus
+    erg = []
+    for kanal in KANAELE:
+        b, v = q.get(f"{kanal} bild") or {}, q.get(f"{kanal} video") or {}
+        if kanal in aus and v.get("median_score", 0) > 0 and b.get("median_score", 0) >= ERSATZ_FAKTOR * v["median_score"]:
+            erg.append(kanal)
+    return erg
+
+
 def netze_aus_schreiben(lernen, pfad=None):
     """Schreibt den Stand für die Poster (automation/lib/bild_reel_netze.mjs liest ihn): welche Netze keine Bild-Reels bekommen.
     `lernen_gelesen` false (social/_lernen.json fehlt/kaputt) → die Poster nehmen Bild-Reels auf KEINEM Netz (fail-closed)."""
     aus = netze_aus(lernen)
-    daten = {"zeit": jetzt().strftime("%Y-%m-%dT%H:%M:%SZ"), "lernen_gelesen": bool(lernen), "aus": sorted(aus), "gruende": aus,
-             "regel": f"Bild-Median < {AB_FAKTOR} × Video-Median je Kanal, je ≥ {AB_MIN_N} Posts (social/_lernen.json quelle_je_kanal)"}
+    daten = {"zeit": jetzt().strftime("%Y-%m-%dT%H:%M:%SZ"), "lernen_gelesen": bool(lernen), "kanaele": list(KANAELE), "aus": sorted(aus), "gruende": aus,
+             "regel": f"Bild-Median < {AB_FAKTOR} × Video-Median je Kanal, je ≥ {AB_MIN_N} Posts (social/_lernen.json quelle_je_kanal)",
+             "ersatz": ersatz_netze(lernen, aus), "ersatz_faktor": ERSATZ_FAKTOR,
+             "ersatz_regel": f"gesperrter Kanal, kein Video-Reel im Vorrat, Bild-Median ≥ {ERSATZ_FAKTOR} × Video-Median → höchstens 1 Bild-Reel je Kanal und Tag"}
     pfad = pfad or NETZE_AUS_DATEI
     tmp = pfad + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
@@ -324,7 +345,8 @@ def _takt(takt=None):
 def tagesbedarf(aus=(), takt=None):
     """Posts je Tag auf den Kanälen, die Bild-Reels bekommen dürfen = Summe aufrunden(24 / Takt); gesperrte Kanäle (netze_aus) zählen nicht.
     Der Takt kommt aus social_autopilot.sh (autopilot_takt.py): TikTok 4 + YouTube 3 (+ IG/FB 2, solange dort erlaubt)."""
-    return sum(math.ceil(24 / h) for k, h in _takt(takt).items() if k not in aus)
+    # 16.12.2026: der Takt «instagram» ist der IG+FB-Slot — er braucht Bild-Reels, solange Instagram ODER Facebook sie nehmen darf.
+    return sum(math.ceil(24 / h) for k, h in _takt(takt).items() if not (k in aus and (k != "instagram" or "facebook" in aus)))
 
 
 def _ziffern(v):
@@ -904,7 +926,8 @@ def stand(ausgabe=True):
         if q:
             print("  A/B (Median-Score, Posts ≥ 48 h): " + " · ".join(f"{k} n={v.get('n')} {v.get('median_score')}" for k, v in sorted(q.items())))
         print("  Bild-Reels NICHT auf: " + (", ".join(f"{k} ({g})" for k, g in na["gruende"].items()) if na["gruende"] else "—")
-              + " · erlaubt auf: " + (", ".join(k for k in KANAELE if k not in na["aus"]) or "keinem Kanal"))
+              + " · erlaubt auf: " + (", ".join(k for k in KANAELE if k not in na["aus"]) or "keinem Kanal")
+              + " · Ersatz bei leerem Video-Vorrat (≤ 1/Tag, Bild ≥ " + f"{ERSATZ_FAKTOR} × Video): " + (", ".join(na.get("ersatz") or []) or "—"))
     return led, r, n, ab
 
 
@@ -1054,11 +1077,25 @@ def selbsttest():
     # 3b. Tagesdeckel nach Bedarf (03.12.2026)
     T = {"instagram": 12, "tiktok": 6, "youtube": 8}
     pr("Bedarf alle Kanäle: 2 + 4 + 3 = 9", tagesbedarf((), T) == 9)
-    pr("Bedarf ohne Instagram: 4 + 3 = 7", tagesbedarf(("instagram",), T) == 7)
-    pr("Bedarf nur YouTube: 3", tagesbedarf(("instagram", "tiktok"), T) == 3)
-    pr("Deckel ohne Instagram: 7 begrenzt auf 5 ready / 8 Renders", deckel(("instagram",), {}, T) == (5, 8))
-    pr("Deckel nur YouTube erlaubt: 3 (Untergrenze)", deckel(("instagram", "tiktok"), {}, T) == (3, 8))
-    pr("Deckel ohne erlaubten Kanal: Untergrenze 3", deckel(("instagram", "tiktok", "youtube"), {}, T) == (3, 8))
+    pr("Bedarf ohne Instagram UND Facebook: 4 + 3 = 7", tagesbedarf(("instagram", "facebook"), T) == 7)
+    pr("16.12.: Bedarf ohne Instagram, Facebook erlaubt: IG/FB-Slot zählt (2 + 4 + 3 = 9)", tagesbedarf(("instagram",), T) == 9)
+    pr("Bedarf nur YouTube: 3", tagesbedarf(("instagram", "facebook", "tiktok"), T) == 3)
+    pr("Deckel ohne Instagram/Facebook: 7 begrenzt auf 5 ready / 8 Renders", deckel(("instagram", "facebook"), {}, T) == (5, 8))
+    pr("Deckel nur YouTube erlaubt: 3 (Untergrenze)", deckel(("instagram", "facebook", "tiktok"), {}, T) == (3, 8))
+    pr("Deckel ohne erlaubten Kanal: Untergrenze 3", deckel(("instagram", "facebook", "tiktok", "youtube"), {}, T) == (3, 8))
+    # 16.12.2026: Facebook getrennt + Ersatz-Schwelle — Messung 16.12. (social/_lernen.json quelle_je_kanal)
+    l16 = {"quelle_je_kanal": {"facebook bild": {"n": 11, "median_score": 90}, "facebook video": {"n": 84, "median_score": 16.5},
+                               "instagram bild": {"n": 10, "median_score": 19.2}, "instagram video": {"n": 81, "median_score": 53},
+                               "tiktok bild": {"n": 30, "median_score": 230}, "tiktok video": {"n": 107, "median_score": 276},
+                               "youtube bild": {"n": 15, "median_score": 59}, "youtube video": {"n": 72, "median_score": 178.5}}}
+    pr("16.12.: Instagram + YouTube aus, Facebook (90 ≥ 0,7 × 16.5) und TikTok erlaubt", sorted(netze_aus(l16)) == ["instagram", "youtube"])
+    pr("16.12.: Ersatz-fähig YouTube (59 ≥ 0,3 × 178.5) und Instagram (19.2 ≥ 0,3 × 53)", ersatz_netze(l16) == ["youtube", "instagram"])
+    l16b = json.loads(json.dumps(l16)); l16b["quelle_je_kanal"]["youtube bild"]["median_score"] = 50
+    pr("Ersatz NICHT unter 0,3 × Video (YouTube 50 < 53.55)", ersatz_netze(l16b) == ["instagram"])
+    pr("Ersatz nur für gesperrte Kanäle (TikTok/Facebook erlaubt → nie in der Liste)", not {"tiktok", "facebook"} & set(ersatz_netze(l16)))
+    _d16 = netze_aus_schreiben(l16, _t)
+    pr("Stand-Datei 16.12.: kanaele mit facebook, ersatz [youtube, instagram], Faktor 0.3",
+       "facebook" in _d16["kanaele"] and _d16["ersatz"] == ["youtube", "instagram"] and _d16["ersatz_faktor"] == ERSATZ_FAKTOR == 0.3)
     pr("FAIL-CLOSED: Netz-Stand unbekannt (aus=None) → Untergrenze 3, nie das Maximum", deckel(None, {}, T) == (3, 8))
     pr("ENV gewinnt (MAX_TAG=2, RENDER_TAG=4)", deckel((), {"MAX_TAG": "2", "RENDER_TAG": "4"}, T) == (2, 4))
     pr("ENV MAX_TAG=0 bleibt 0 (Stopp)", deckel((), {"MAX_TAG": "0"}, T) == (0, 8))

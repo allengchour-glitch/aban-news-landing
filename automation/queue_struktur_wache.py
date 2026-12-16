@@ -124,7 +124,7 @@ STATUS_KANARIEN = (
     "posted", "skip", "markierung-fehlt", "promo-veraltet", "skipped-nonjpg", "scheduled", "text-pruefen",
     "ig-fehler", "tiktok-fehler", "youtube-fehler", "instagram-fehler",
     "posted-ig-fb", "posted-ig", "posted-tiktok", "posted-youtube", "posted-instagram", "posted-dup-skip", "posted-dup-caption",
-    "posted-dup-produkt", "posted-dup-live",
+    "posted-facebook", "posted-dup-produkt", "posted-dup-live",
     "jury-skip", "saison-skip", "dup-produkt-skip", "dup-zeile-skip", "dup-skip", "dup-reel-owner-skip", "dead-url-skip", "bad-caption-skip",
     "produkt-weg-skip", "produkt-draft-skip", "preis-veraltet-skip", "preis-irrefuehrend-skip", "montage-preis-skip", "meisterwerk-tor-skip",
     "bildtext-skip", "text-im-bild-skip", "format-skip", "fremdmaterial-skip", "fremdtext-skip",

@@ -13,7 +13,7 @@
  */
 import fs from 'node:fs';
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
-import { stand as bildNetzeStand, bildReelErlaubt } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (Instagram + Facebook zusammen = «instagram»)
+import { stand as bildNetzeStand, bildReelErlaubt } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (16.12.: «instagram» = nur Instagram; dieser Graph-Poster plant IG+FB zusammen und fragt nur «instagram» = strenger; Meta-Token seit 05.10. weg, Weg = Metricool)
 const _socialPause = pauseSchluessel();
 import { schreiben as queueSchreiben, schnappschuss as queueSchnappschuss, lesen as queueLesen } from './lib/queue_csv.mjs';
 import { preisVeraltet, produktMerkenReel, markierungFehlt, lock as postLock, seen as postSeen, mark as postMark, fbSeitenIdentitaet, familieKuerzlich, familieMerken, nachVorrang, montageErst, montagePruefen, montageQuelle, juryPruefen, juryVorrang, igUserTags } from './post_guard.mjs';
