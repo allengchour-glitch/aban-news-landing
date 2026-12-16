@@ -7,6 +7,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~22:22 UTC · 🇫🇷 Veraltete FR-Kollektionen Lauf 2: 236 → 58
+178 Kollektionen von Hand (118 Nur-Titel, davon 6 korrigiert; 60 Text/Meta nach Besuchen), outdated=false 178/178, Link-Ziele FR = DE 60/60. **Lehre:** veraltete FR-Texte sind nicht nur alt, sie behaupten Falsches — erfundene Marken (sub-ringe: Panarea/Breil/Folli Follie), «1–2 jours ouvrables» ab CH-Lager (3×), «charge maximale sur chaque page» (kratzbaeume, DE sagt das Gegenteil), ganz anderes Sortiment (waerme-komfort: Luftreiniger/Hanteln). Nur 33 von 118 Text-Fällen hatten in 90 T überhaupt eine Sitzung (max. 2) — Rangfolge nach Besuchen trennt hier kaum; die 58 Reste haben 0. Quellen `dropship/fr-outdated-1612/quelle/b11..b16.py`, Bericht `dropship/FR-OUTDATED-1612.md` §Lauf 2.
+
 ## 2026-12-16 ~22:20 UTC · ⛔ CJ Auto-Pay: Betreiber «nein»
 Frage «CJ-Bestellungen per Auto Pay aus aufgeladenem CJ-Guthaben (ab ~USD 2000)?» → Betreiber «nein, weiter verbessern». Bezahlen bleibt Betreiber-Klick (Zahlungswache meldet). Nicht erneut vorschlagen.
 

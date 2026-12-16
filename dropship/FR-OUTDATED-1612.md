@@ -46,3 +46,30 @@ Weiter so: Messung `--messen`, Texte als `batchN.json`, Trockenlauf, `--live`. S
 - Sprache: sauberes Französisch, durchgehend «vous», kein tu/toi; Inhalt deckt die deutsche Fassung ab (Absätze, FAQ, Meta). Preise: CHF 50 Gratisgrenze «après réduction», CHF 4.90, 10–20 jours ouvrables (CH) / 15–45 (LI) wie DE; kein «CHF 7» (2 Treffer einer groben Suche waren CHF 75 / 75.90).
 - WebFetch /fr/collections/viral-hits: neuer FR-Einleitungstext, kein «CHF 7».
 - Nebenbefund (ausserhalb dieser Aufgabe, nicht geändert): Im FR-Menü stehen deutsche Uhren-Unterpunkte («Quarzuhren», «Mechanische Uhren», «Sportuhren», «Digitaluhren», «Taschenuhren») — fehlende, nicht veraltete Menü-Übersetzungen.
+
+## Lauf 2 (16.12.2026, ~22:20 UTC) — 178 weitere Kollektionen
+**Ergebnis:** veraltete FR (ohne Produkte) **236 → 58** (`--messen`: COLLECTION 58, alles andere 0). 178 Ressourcen geschrieben, `outdated=false` zurückgelesen 178/178, 0 abgelehnt. FR-VERSANDPREIS weiter 0. Selbsttest 15/15.
+- **Alle 118 Nur-Titel-Fälle** (`batch10_titel.json`): FR-Titel gegen DE geprüft; 112 inhaltlich richtig und nur neu registriert, 6 korrigiert: herren-jeans «Jeans» → «Jeans pour homme», tier-pullover-hoodies «… pour animaux», tier-maentel-winter «Manteaux d’hiver & vestes chaudes pour chiens», herren-businessschuhe «derbies» → «chaussures basses», aroma-diffuser-flamme-licht «Avec effet flamme ou lumière LED».
+- **60 Text/Meta-Fälle** (`batch11`–`batch16`, Quellen in `fr-outdated-1612/quelle/b11..b16.py`): Rang 1–56 nach Sitzungen (Mensch, Landeseite Kollektion, 90 T, DE+FR zusammengezählt; nur 33 hatten überhaupt Sitzungen, max. 2) + die 4 reinen Meta-Fälle (sub-wander-arbeitsschuhe, licht-led-strip, tierspielzeug, glamour-glitzer).
+- Zusätzlich zu den Prüfungen des Werkzeugs: Link-Liste FR = DE (gleiche Ziele, gleiche Reihenfolge, nur /fr/-Präfix) 60/60.
+
+### Was falsch war (Beispiele)
+- **sub-ringe**: FR erfand Marken (« Panarea et Breil », « Folli Follie », Set « Eternità » in Silber 925) — DE nennt keine; jetzt wie DE.
+- **waerme-komfort**: FR handelte von Luftreinigern und Hanteln, DE von Heizkissen/Handwärmern → neu.
+- **spielzeug-ch-lager, suesses-esswaren, beauty-haar**: FR versprach «livraison en 1–2 jours ouvrables» (DE: Lieferdatum beim Artikel) → entfernt.
+- **eu-lager-schnell**: Titel «Stock UE — délai plus court» und «arrivent plus vite que l’expédition directe depuis l’Asie» (DE längst neutral) → «Entrepôt UE», ohne Tempoversprechen.
+- **kratzbaeume**: FR «la charge maximale figure sur chaque page produit» — DE sagt das Gegenteil (fast kein Hersteller nennt sie) → korrigiert, 6-Fragen-FAQ ergänzt.
+- **FAQ-/Ratgeber-Blöcke fehlten in FR** bei damen-blusen, schmuck-sets, haarstyling-geraete, herrenuhren-schmuck, shorts-bermudas, hundebetten, trinkbrunnen-katzen, streetwear-grafik, damen-schuhe/herren-schuhe/beauty-haar («Trouver vite»-Listen) — übertragen, inkl. CHF 4.90 unter CHF 50.
+- **top-5-start, bestseller-shop, hochzeitsgeschenke, unter-chf-25, geschenke-unter-100-franken, geschenke-fuer-ihn/-sie**: FR beschrieb ein altes Sortiment (Jade-Roller, Saphirglas-Uhr, Paar-Uhren …) → wie DE.
+- **sub-ohrringe, sub-ringe, premium-schmuck, herren-pullover, waeschekoerbe**: Übersichts-Link zeigte auf die falsche Elternseite → wie DE.
+- Mehrere FR-Texte mit «Marques premium», «Qualité vérifiée · Livraison rapide» (DE gestrichen) → entfernt.
+- Nebenbefund (nicht geändert): DE-Titel `damen-handschuhe-strick-fleece` heisst «Strickschuhe & Fleecehandschuhe» (gemeint Strickhandschuhe); FR «Gants en maille & en polaire» ist richtig.
+
+### Besuchersicht
+WebFetch /fr/collections/haarstyling-geraete zeigt den neuen Text («Appareils de coiffage pour la maison : sèche-cheveux, brosses soufflantes et brosses lissantes.»; vorher «Lisseurs et fers à lisser …»). /fr/collections/kratzbaeume: neue Einleitung sichtbar; der FAQ-Teil liegt jenseits des von WebFetch gelesenen Ausschnitts (Admin-Rücklesen = Wahrheit).
+
+### Sicherung / Rückweg
+178 neue Zeilen (Feld `"lauf": 2`) an `dropship/_fr_outdated_vor_1612.jsonl` angehängt (jetzt 240), Ledger `dropship/_fr_outdated_1612.jsonl`. `--zurueck` spielt alle Zeilen der Sicherung zurück (Lauf 1 + 2).
+
+### Offen (58 Kollektionen, alle ohne Sitzungen in 90 T) + 115 Produkte
+Rang 57–117 der Messliste ohne die 4 Meta-Fälle, u. a. gaming, hautpflege-skincare, sub-beleuchtung, sub-deko, sub-taschen, erste-august, handy-zubehoer, herren-hosen, damen-hosen, uhren, herren-uhren, rucksaecke, kuechenhelfer, sneaker-sportschuhe, elektronik-laden, haustier-hunde, adventskalender, lederarmbaender … Gleiche Methode: `quelle/bNN.py` → `bauen.py` → Trockenlauf → `--live`.
