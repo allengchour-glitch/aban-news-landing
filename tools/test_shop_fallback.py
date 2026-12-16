@@ -17,7 +17,8 @@ class Ersatzkatalog(unittest.TestCase):
         root=Path(self.tmp.name)
         self.paths={'SHOP':root/'shop.html','DATEN':root/'produkte.json','FALLBACK':root/'shop-config.js','EN_DATEN':root/'produkte-en.json','EN_FALLBACK':root/'shop-config-en.js','EN_SHOP':root/'shop-en.html'}
         self.products=[{'slug':'demo-kit','title':'Demo','desc':'Text </script> & Hilfe','price':'CHF 12','buy':'https://example.invalid/demo','bundle':True}]
-        self.paths['SHOP'].write_text('<script type="application/ld+json">{"@type":"ItemList"}</script>')
+        self.paths['SHOP'].write_text('<script type="application/ld+json">{"@type":"ItemList"}</script>'
+                                      '<script id="shop-katalog"></script>')
         self.paths['DATEN'].write_text(json.dumps(self.products))
         self.paths['FALLBACK'].write_text('window.ABAN_SHOP = [];')
         self.en_products=[{'slug':'demo-en','title':'English demo','desc':'Own contents','price':'USD 19','buy':'https://example.invalid/en'}]
@@ -40,13 +41,56 @@ class Ersatzkatalog(unittest.TestCase):
         return json.loads(result.stdout)
     def en_html(self,tree=None):
         body=json.dumps(self.en_itemlist if tree is None else tree,ensure_ascii=False).replace('<','\\u003c')
-        return '<!doctype html><title>Unchanged English title</title><script type="application/ld+json">'+body+'</script><main>Unchanged visible page</main>'
+        return ('<!doctype html><title>Unchanged English title</title><script type="application/ld+json">'+body+
+                '</script><script id="shop-katalog"></script><main>Unchanged visible page</main>')
     def en_tree(self,html=None):
         text=self.paths['EN_SHOP'].read_text() if html is None else html
         return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S).group(1))
     def test_alle_felder_und_sprungziel_werden_erhalten(self):
         self.assertEqual(self.run_cli(),0);self.assertEqual(self.fallback(),self.products)
         self.assertIn('\\u003c',self.paths['FALLBACK'].read_text())
+
+    def test_shop_hat_eigenen_katalog_auch_ohne_externe_skripte(self):
+        self.en_products[0]['desc'] = 'Grüsse </script><script> & \u2028 Ende'
+        self.paths['EN_DATEN'].write_text(json.dumps(self.en_products))
+        self.assertEqual(self.run_cli(), 0)
+        for key, variable, produkte in [('SHOP', 'ABAN_SHOP', self.products),
+                                        ('EN_SHOP', 'ABAN_SHOP_EN', self.en_products)]:
+            with self.subTest(key=key):
+                html = self.paths[key].read_text()
+                code, = re.findall(r'<script id="shop-katalog">(.*?)</script>', html, re.S)
+                self.assertNotIn('<', code)
+                self.assertNotIn('\u2028', code)
+                aufruf = ("const vm=require('vm'),ctx={window:{}};"
+                          "vm.runInNewContext(require('fs').readFileSync(0,'utf8'),ctx);"
+                          "console.log(JSON.stringify(ctx.window));")
+                result = subprocess.run(['node', '-e', aufruf], input=code, check=True,
+                                        capture_output=True, text=True)
+                self.assertEqual(json.loads(result.stdout), {variable: produkte})
+        self.assertEqual(self.run_cli(True), 0)
+
+    def test_nur_eingebetteter_katalog_veraltet(self):
+        self.run_cli()
+        for key in ('SHOP', 'EN_SHOP'):
+            with self.subTest(key=key):
+                alt = self.paths[key].read_text()
+                defekt = re.sub(r'<script id="shop-katalog">.*?</script>',
+                                '<script id="shop-katalog">[]</script>', alt, flags=re.S)
+                self.paths[key].write_text(defekt)
+                self.assertEqual(self.run_cli(True), 1)
+                self.assertEqual(self.paths[key].read_text(), defekt)
+                self.assertEqual(self.run_cli(), 0)
+                self.assertEqual(self.paths[key].read_text(), alt)
+
+    def test_unsichere_einbindung_stoppt_vor_dem_schreiben(self):
+        block = '<script id="shop-katalog"></script>'
+        for ersatz in ('', block * 2, '<script src="/js/shop-config-en.js"></script>' + block):
+            with self.subTest(ersatz=ersatz):
+                self.paths['EN_SHOP'].write_text(self.en_html().replace(block, ersatz))
+                vorher = {k: p.read_bytes() for k, p in self.paths.items()}
+                with self.assertRaises(ValueError):
+                    self.run_cli()
+                self.assertEqual(vorher, {k: p.read_bytes() for k, p in self.paths.items()})
     def test_nur_veralteter_fallback_wird_erkannt(self):
         self.run_cli();self.assertEqual(self.run_cli(True),0)
         self.paths['FALLBACK'].write_text('window.ABAN_SHOP = [];')
