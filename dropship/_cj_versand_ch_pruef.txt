@@ -20396,3 +20396,28 @@ herzanhanger-mit-kristall-402304	1372068894151413760	16	9.92	ok	landeseite
 mattenreiniger-842048	1748529448556699648	7	21.94	ok	landeseite
 kristall-fishtail-halskette-8caceb	1614183347759099904	16	4.71	ok	landeseite
 kinder-moskitonetz-zelt-54a34e	77E7C748-6E96-40A3-A83B-53585CB0B504	16	11.88	ok	landeseite
+edelstahl-armband-890944	1380780752664399872	16	4.71	ok	landeseite
+mini-bibel-anhanger-3eb3f0	1761277824159195136	16	5.72	ok	landeseite
+wasserdichter-outdoor-solar-61e96c	3E4BF059-4A23-4A2C-86EB-EB4F4B0EA0E3	16	13.74	ok	landeseite
+retro-baseball-cap-252736	1418746946608304128	16	5.74	ok	landeseite
+plusch-pantoffeln-626000	2408290810101626200	16	8.73	ok	landeseite
+drahtloses-tastatur-maus-set-015184	0EAC951C-6455-40D5-8833-F175CE6C026C	16	13.49	ok	landeseite
+drahtloser-ladegerat-605800	2604011324021606200	7	9.55	ok	landeseite
+schnellladegerat-fur-auto-607000	2603210505171607600	16	5.23	ok	landeseite
+smartband-mit-musiksteuerung-632500	2607190603551633600	7	6.64	ok	landeseite
+smartwatch-mit-sauerstoffmessung-604900	2604010657271605400	7	7.30	ok	landeseite
+wasserdichter-sportuhr-608100	2604010738431608500	7	6.97	ok	landeseite
+knochenleitungs-kopfhoerer-614500	2608030241161615600	7	5.88	ok	landeseite
+kabellose-sportkopfhorer-603900	2607180540231604600	6	5.77	ok	landeseite
+magnetischer-alu-handyhalter-615500	2607060344081616400	7	9.01	ok	landeseite
+laptop-kuhler-606700	2606020548041607400	16	13.16	ok	landeseite
+magnetischer-phone-halter-626700	2605280557531627200	7	6.23	ok	landeseite
+magnetischer-halter-628000	2605240156231628601	7	6.64	ok	landeseite
+doppelseitiger-saugglocken-halter-625100	2605210705011626000	0	-	KEINE CH-Option → DRAFT	landeseite
+kunstnagel-sticker-601300	2608020757251602100	0	-	KEINE CH-Option → DRAFT	landeseite
+smart-roboter-hund-573504	1385533992933134336	7	27.44	ok	landeseite
+stiletto-mules-608900	2608030945181609600	16	13.43	ok	landeseite
+strand-sandalen-608900	2608020824271609600	16	8.35	ok	landeseite
+cowboy-reitstiefel-610300	2608030518011612300	16	14.75	ok	landeseite
+flatternde-damen-slipper-605800	2608030422451606700	16	10.70	ok	landeseite
+franzosische-pumps-634900	2608030840541635600	16	12.10	ok	landeseite

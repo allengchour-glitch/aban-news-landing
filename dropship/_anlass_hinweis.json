@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T12:18Z",
+ "stand": "2026-12-16T11:52Z",
  "scharf": true,
  "hinweise": [
   {
@@ -11,8 +11,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager",
-   "link_text": "Spielzeug ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -24,8 +24,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/blitzversand-highlights",
-   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -50,8 +50,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager",
-   "link_text": "Spielzeug ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -63,8 +63,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/blitzversand-highlights",
-   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -76,8 +76,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/blitzversand-highlights",
-   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -89,8 +89,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/blitzversand-highlights",
-   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -102,8 +102,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/blitzversand-highlights",
-   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -115,8 +115,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/blitzversand-highlights",
-   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -128,8 +128,8 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/blitzversand-highlights",
-   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -160,14 +160,14 @@
   }
  ],
  "metafeld_aktuell": true,
- "metafeld_updated": "2026-12-05T16:15:45Z",
+ "metafeld_updated": "2026-12-16T11:52:17Z",
  "block_im_theme": true,
  "befunde": [],
  "zubehoer": {
   "gesetzt": 0,
   "entfernt": 0,
-  "soll": 352,
-  "ist_vorher": 352
+  "soll": 351,
+  "ist_vorher": 351
  },
  "fanartikel_front": {
   "gefunden": 0,
