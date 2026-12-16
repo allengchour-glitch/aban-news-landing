@@ -1,8 +1,8 @@
-# Netzstecker je Variante — Stand 2026-12-15
+# Netzstecker je Variante — Stand 2026-12-16
 
 Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). Klasse: aktive Produkte mit ≥ 2 Varianten, von denen mindestens eine einen fremden Stecker (US/UK/AU/CN/JP …) traegt.
 
-- Produkte in der Klasse: **88** · Urteile: {'ok-gesperrt': 87, 'reiseadapter-ausgenommen': 1}
+- Produkte in der Klasse: **87** · Urteile: {'ok-gesperrt': 86, 'reiseadapter-ausgenommen': 1}
 - in diesem Lauf gesperrt: **0** Varianten · gedraftet: **0** · Fehler: 0
 - Varianten OHNE Steckerkennung werden nie angefasst (welche Version CJ schickt, ist nicht belegt).
 - Rueckweg je Produkt: `python3 automation/cj_stecker_pruefen.py --rueckweg <pid>` (Ledger `dropship/_cj_stecker_varianten.tsv`).
@@ -20,7 +20,6 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `15497434366337` Ladestation für PS4-Gamecontroller | ok-gesperrt | 1 | UK:1,US:1 | 0 |
 | `15497440231809` Thermostatisches Schmelzgerät mit Alutopf | ok-gesperrt | 1 | CN:1,UK:1 | 1 |
 | `15497464414593` LED Photonengerät zur Hautverjüngung | ok-gesperrt | 1 | CN:1 | 0 |
-| `15497590768001` Kabellose HD-Überwachungskamera | ok-gesperrt | 1 | AU:1,UK:1,US:1 | 0 |
 | `15499594334593` Dreifach-Ladestation für Handy und Armband | ok-gesperrt | 2 | US:2 | 2 |
 | `15499595186561` 3-Port Ladestation mit LED-Lampe | ok-gesperrt | 1 | AU:1 | 0 |
 | `15499699585409` Nanodampfer | ok-gesperrt | 1 | CN:1 | 0 |
@@ -31,9 +30,9 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `15506242601345` Elektrischer Lockenstab mit Rotation | ok-gesperrt | 3 | CN:3 | 0 |
 | `15508396736897` Bluetooth Beistelltisch mit Wireless Charging | ok-gesperrt | 3 | UK:3,US:3 | 0 |
 | `15509364998529` Kabelloser Lade-Bluetooth-Lautsprecher mit LED-Wec | ok-gesperrt | 1 | AU:1,UK:1,US:1 | 0 |
-| `15517576495489` Elektrischer Essenswärmer und Reiskocher | ok-gesperrt | 8 | CN:8,UK:8,US:8 | 0 |
 | `15448930976129` 2-in-1 Haartrockner & Glätteisen | ok-gesperrt | 1 | US:1 | 0 |
 | `15448936743297` 7-Farben LED Lichttherapie Maske | ok-gesperrt | 1 | AU:1,CN:1 | 0 |
+| `15517576495489` Elektrischer Essenswärmer und Reiskocher | ok-gesperrt | 8 | CN:8,UK:8,US:8 | 0 |
 | `15522128757121` Smarter Schuhtrockner mit Desinfektion | ok-gesperrt | 2 | CN:2 | 0 |
 | `15522211561857` 3D Holographischer LED-Projektor | ok-gesperrt | 1 | CN:1,UK:1,US:1 | 0 |
 | `15523905241473` 6L Mini-Kühlschrank für Getränke | ok-gesperrt | 6 | AU:6,CN:6 | 9 |
