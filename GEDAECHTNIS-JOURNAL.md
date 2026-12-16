@@ -24420,3 +24420,4 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 ## 📚 Index-Archiv: Einzeile vom 16.12.2026 (🖨️ «Druck-Lieferzeit»), aus CLAUDE.md verschoben 16.12.2026 ~20:30 UTC (Platz für die 🎬-Zeile, Index > 70 KB)
 - 2026-12-16 · 🖨️ **Druck-Lieferzeit im Produkttext folgt dem Versandprofil: 7–14 nur im Profil «Druck auf Bestellung», sonst 10–20 (Regel `automation/druck_lieferzeit_regel.py` in allen vier Schreibern); aktiv «7–14» 472 → 47, Wächter «KOPFBLOCK=KASSE» in versand_transit_wache.** `dropship/DRUCK-LIEFERZEIT-1612.md`
+
