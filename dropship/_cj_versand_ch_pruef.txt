@@ -20567,3 +20567,6 @@ soondisk-3-in-1-usb-stick-fur-android-076800	1391306357491240960	16	5.10	ok	land
 usb-2-0-hub-mit-micro-usb-stromversorgung-0-5m-853248	1387612794697945088	16	5.32	ok	landeseite
 baseus-metal-shimmer-type-c-6-in-1-docking-sta-582208	1386566076741062656	0	-	KEINE CH-Option → DRAFT	landeseite
 hdmi-video-capture-card-4k-091072	1386244059047268352	16	6.96	ok	landeseite
+fingerprint-usb-stick-644352	1378914829821153280	-	-	unklar 0  rest=None	landeseite
+geblumtes-chiffonkleid-mit-taillenschnurung-600200	2608020153591600900	16	10.85	ok	landeseite
+madchen-faux-zweiteiler-langarm-kleid-608400	2608011054551609000	16	6.64	ok	landeseite

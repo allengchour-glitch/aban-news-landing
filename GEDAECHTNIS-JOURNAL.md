@@ -45,6 +45,11 @@
 
 
 
+
+## 2026-12-16 📣 Reichweite: Bild-Reels auf Facebook getrennt + Ersatz bei leerem Video-Vorrat (wf_503e08a1-9ab, Commits 2c8704804b, 5944223f7b)
+- Gemessen: FB Bild-Reel Median 90 vs FB Video 16.5; IG/FB liefen als EIN Schlüssel → FB mitgesperrt. Jetzt eigener Kanal «facebook» (lib/bild_reel_netze.mjs, Status posted-facebook), Ersatz-Regel ERSATZ_FAKTOR 0.3: Bild-Reel füllt YouTube/Instagram-Slot nur bei 0 Video im Vorrat, max 1/Kanal/Tag (Log dropship/_bild_reel_ersatz.tsv). Trockenlauf 3 Tage: 6 → 15 von 18 Slots.
+- Korrektur: «70 Bild-Reels bereit» war falsch (Bauer-Protokoll gesamt); reels_seed hat 0 ready → Bauer-Tageslimit 4→5. Engpass bleibt Video-Nachschub (CJ-Videos erschöpft).
+
 ## 2026-12-16 🛒 Galaxus + Lieferanten geprüft (dropship/GALAXUS-LIEFERANTEN-1612.md)
 - Galaxus offiziell: CH-Firmen brauchen HANDELSREGISTER-Eintrag (fehlt → harter Blocker); MWST rechnet Galaxus selbst (Plattformbesteuerung, +8.1 % für Kundin), keine MWST-Nummer nötig; Import im eigenen Namen + Händler als Absender (Ziff. 3.4/9.4) + GTIN Pflicht → CJ-Direktversand faktisch ausgeschlossen; nur Fortura-Lagerware denkbar; Haftpflicht CHF 3 Mio., CH-Retourenadresse. Gebühren 7–20 % je Typ.
 - Lieferanten: Shopcom AG (CH, Feed, neutraler Lieferschein; Antrag 05.08. + Nachfrage 29.11. unbeantwortet → Betreiber ruft an), Bonsana AG (CH-Lager, keine Mindestmenge; Gmail-Entwurf an sales@ fertig 16.12.), dropXL (EU-Lager, EUR 30/Mt, KYC/DDP vorher schriftlich klären).
