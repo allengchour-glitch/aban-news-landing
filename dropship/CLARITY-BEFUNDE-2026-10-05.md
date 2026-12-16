@@ -35,7 +35,7 @@ LCP 1'124 ms (Hauptbild, `fetchpriority=high`, nicht lazy), DOMContentLoaded 1'6
 entpackt 1'067 KB), 143 Skripte, 7'928 DOM-Knoten, CLS 0,011, keine Überbreite. Kristall-Set: LCP 1'580 ms, Laden 6'257 ms, 2'156 KB. Das ist
 ein Laborwert ohne Handy-Prozessor und ohne Mobilnetz, **kein Ersatz** für den 8,5-s-Wert aus Clarity. Weitere Messwege sind heute zu:
 PageSpeed-API antwortet 429 («Queries per day», geteiltes Kontingent), OpenSEO hat 1 Credit und sein Lighthouse-Lauf vom 13.10. lieferte für
-keine Seite Werte (Timeouts). **Nachmessen ab 08:00 UTC (00:00 Pacific):** ⏳ (16.12.2026 20:26 UTC: weiter HTTP 429 «Queries per day» für das geteilte Projekt, auch für die Startseite; HYPD-Lighthouse Zeitüberschreitung — braucht eigenen API-Schlüssel)
+keine Seite Werte (Timeouts). **Nachmessen ab 08:00 UTC (00:00 Pacific):** ⏳ (16.12.2026 20:26 UTC: weiter HTTP 429 «Queries per day» für das geteilte Projekt, auch für die Startseite; HYPD-Lighthouse Zeitüberschreitung — braucht eigenen API-Schlüssel) · 16.12. 21:30 UTC: HYPD-Lighthouse wieder 3× Zeitüberschreitung; Laborersatz `lp_audit_instant` mobil Startseite LCP 2,73 s, TTFB 1,99 s, TTI 4,27 s (`dropship/HYPD-MESSUNG-1612.md`)
 
 ```
 curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fluxestyle.ch%2Fproducts%2Faugenmassagegerat-mit-warme-musik-bluetooth-faltbar-gegen-mude-augen&strategy=mobile&category=performance" | python3 -c "import sys,json; d=json.load(sys.stdin)['lighthouseResult']; a=d['audits']; print('Score', d['categories']['performance']['score'], '· LCP', a['largest-contentful-paint']['displayValue'], '· TBT', a['total-blocking-time']['displayValue'], '· SI', a['speed-index']['displayValue'])"
