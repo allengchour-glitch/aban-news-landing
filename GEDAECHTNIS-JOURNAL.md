@@ -7,6 +7,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-16 ~20:45 UTC · 🔍 Prüfer Hautpflege-Masken + CJ-Queue
+Masken: 9 live bestätigt; Altfehler `velo`→Velours und Kompositum `latexmask` in `MASKE_NICHT_HAUT` behoben (Kanarien), Rhinestone-Maske Typ/beauty nachgezogen. Queue: 49 sauber, «new year photo backdrop» (Silvester) gestrichen → 48 offen. Details: Abschnitt «Prüfung» in dropship/HAUTPFLEGE-MASKEN-1612.md und dropship/CJ-QUEUE-1612.md.
+
 ## 2026-12-16 20:50 · 🎭 Hautpflege-Masken Nachtrag: die Wache sah 0, es waren 9 (Folgeaufgabe 9)
 - **Gemessen:** 1'022 aktive mit Tag `hautpflege`; alle 136 Masken-/Schutz-Titel gelesen, unklare mit Bild. 9 Nicht-Pflege-Produkte: 3 Sturmhauben (Ski-Kinderset, Cycling, wind-/wasserfest), Helmvisier, Gesichtsschild («Gesichtsmaske mit Rand»), Strass-Netzmaske, VR-Polster Quest 3 («All-in-one Ersatzmaske», Text behauptet Hautpflege), Latex-Kopfmaske (stand in arbeitsschutz-masken + neu-eingetroffen), Latex-Maske (nur beauty).
 - **Lehre:** Die Wache vom 15.12. filterte auf /mask/ im Titel → «Gesichtsschutz-Set»/«Sturmhaube»/«Visier» fielen durch; die Nein-Kanarien prüften `catTags(...).includes('hautpflege')` und waren trivial wahr (ohne «gesichtsmaske» vergibt der Mapper den Tag gar nicht). Kanarien müssen die Regel DIREKT prüfen; eine Wache darf nicht enger filtern als die Klasse.

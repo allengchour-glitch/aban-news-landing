@@ -542,7 +542,10 @@ const torRenderPruefung = z => /\tschnitt 4: PRUEFUNG:/.test(z);
 const torAbgelehnt = (() => {
   const zeilen = fs.existsSync(TOR_ABGELEHNT) ? fs.readFileSync(TOR_ABGELEHNT, 'utf8').split('\n').filter(z => z.trim()) : [];
   const render = new Map(), hart = new Set();
-  for (const z of zeilen) { const p = z.split('\t')[0].trim(); if (!p) continue; if (torRenderPruefung(z)) render.set(p, (render.get(p) || 0) + 1); else hart.add(p); }
+  // 16.12.2026: «Loop-Naht»-Urteile bis einschliesslich 16.12. zählen nicht — das Messfenster schnitt den Hook-Kasten an und mass den
+  // Textwechsel statt der Naht (schnitt.py pruefen, jetzt im Videoband gemessen). 46 pids waren NUR deshalb gesperrt.
+  const nahtMessfehler = z => /Loop-Naht/.test(z) && !/(FREMDMARKE|JURY|UNGEEIGNET|STILL|HOOK|DAUER|BILDPREIS)/.test(z) && (z.split('\t')[1] || '').trim() <= '2026-12-16';
+  for (const z of zeilen) { const p = z.split('\t')[0].trim(); if (!p) continue; if (nahtMessfehler(z)) continue; if (torRenderPruefung(z)) render.set(p, (render.get(p) || 0) + 1); else hart.add(p); }
   for (const [p, n] of render) if (n >= 2) hart.add(p);
   return hart;
 })();

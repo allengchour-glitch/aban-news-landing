@@ -44,3 +44,12 @@ Offen: Latex-Kopfmaske ist eher Erotik-Klasse (`18plus`-Entscheid wie bei den Pu
 - Geräteartige Titel (LED/Gerät/IPL/EMS/Massage/Roller/Licht/USB …, grobe Zählung): 405 von 1'016.
 - Vorschlag: `hautpflege-tools` auf einen eigenen Tag `hautpflege-geraet` umstellen (Regel aus Gerätewörtern im Importer + Bestandslauf mit Kanarien),
   oder als Weiterleitung auf `hautpflege-skincare`. Braucht vorher: Menü-/Link-Verweise auf `hautpflege-tools` zählen, GSC-Klicks der Seite.
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~20:45 UTC)
+- **PageSpeed:** kein Wert, in CLARITY-BEFUNDE (Zeile 2) und FOLGEAUFGABEN (Punkt 1) ehrlich als ⏳ mit Grund (429) vermerkt — bestanden als «offen dokumentiert», nicht als «erledigt».
+- **Live nachgelesen, alle 9 aus der Sicherung:** ACTIVE, `hautpflege` und `beauty` weg, Typ korrekt (5 Sport & Outdoor, 2 Accessoires, 1 Elektronik, 1 Damenmode). Bildkontrolle Diamant-Mask (Strass-Netzmaske) und 3D Latex-Kopfmaske (Latex-Haube): beide richtig raus. Keine echte Pflegemaske unter den 9.
+- **Aktive *maske*-Titel ohne `hautpflege` (57):** LED-/Photon-Masken stehen ohne den Tag, waren aber NICHT in der Sicherung = vorher schon so, nicht durch diesen Lauf entfernt.
+- **Eigene Kanarien gegen `MASKE_NICHT_HAUT`:** 2 Altfehler gefunden und behoben: `velo` traf «**Velo**urs Augenmaske» → `\bvelo(?!urs)`; «Latexmaske Pferdekopf» (Kompositum) blieb drin → `latexmask` ergänzt; je 1 Kanarie neu, Test grün. Offen (bewusst nicht geändert): `aktivkohle` würde eine «Peel-off Maske mit Aktivkohle» rauswerfen — im Katalog gibt es keine (nur Sport-/Filtermasken), darum belassen.
+- **Nachzügler:** «Rhinestone Maske für besondere Anlässe» (gleiche Klasse wie Diamant-Mask) trug Typ «Hautpflege» + `beauty` → Typ Accessoires, `beauty` entfernt (Sicherung angehängt an `_hautpflege_masken_vor_1612.jsonl`, zurückgelesen), Titel in `hautpflege_masken_extra.txt`.
+- **Wächter:** `node automation/hautpflege_masken_wache.mjs` → 0 falsch, Exit 0; `node automation/cat_tags.mjs --test` → OK, Exit 0.
+- **Nebenbefund für den Betreiber/später:** Die Beschreibungen von Diamant-Mask («für die Hautpflege konzipiert») und 3D Latex-Kopfmaske («für deine Hautpflege», «Beauty-Rituale») sind falsch (Groq-Text); die Latex-Haube gehört eher in die 18plus-Klasse. Nicht angefasst.

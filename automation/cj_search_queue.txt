@@ -1309,7 +1309,7 @@ search:tambourine handheld
 search:flower crown headband
 search:funny party sunglasses
 search:kazoo party set
-search:new year photo backdrop
+#gestrichen-pruefer 2026-12-16 (Silvester, nach 31.12. wertlos) search:new year photo backdrop
 search:gold party crown tiara
 search:party streamers serpentine
 search:party horn noise makers
