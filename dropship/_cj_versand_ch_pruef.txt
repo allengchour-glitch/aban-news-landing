@@ -21520,3 +21520,5 @@ bedrucktes-baumwollkleid-mittellang-locker-633600	2608070602151634100	16	9.29	ok
 fairy-floral-sommerkleid-616300	2608070312421616900	16	10.85	ok	landeseite
 elegantes-vintage-kleid-im-franzosischen-stil-601200	2608070154101603200	16	9.29	ok	landeseite
 tragerloses-plisseekleid-mit-schlitz-610900	2608070136101611500	16	11.76	ok	landeseite
+herren-kurzarmhemd-mit-aushohlungen-639300	2607240848481630100	16	7.43	ok	landeseite
+herren-shirt-mit-abstraktem-muster-605500	2607180400281606100	16	6.17	ok	landeseite
