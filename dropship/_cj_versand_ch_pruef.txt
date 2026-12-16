@@ -21260,3 +21260,5 @@ outdoor-fleecejacke-fur-herren-605400	2608051307561606400	16	9.29	ok	landeseite
 herren-kapuzen-mantel-dick-wattiert-634600	2608051302301635500	16	11.13	ok	landeseite
 ohrhoererschutz-mit-sternenmuster-621600	2608050857281622400	16	5.61	ok	landeseite
 kompakter-entfeuchter-608500	2608060515081609700	3	46.59	ok	landeseite
+led-anzeige-633800	2608060302501634400	7	18.48	ok	landeseite
+plusch-kaninchen-kopf-603300	2608060120201604000	16	9.88	ok	landeseite
