@@ -21042,3 +21042,5 @@ beige-langarm-top-628600	2608030524031629200	16	9.29	ok	landeseite
 luxus-oberteil-aus-seide-622500	2608020714011623200	16	7.43	ok	landeseite
 chiffon-bluse-mit-print-fur-grosse-grossen-613700	2607311202481614600	16	7.25	ok	landeseite
 franzosisches-oberteil-fur-den-fruhling-614800	2607311145261615700	16	7.43	ok	landeseite
+besticktes-langarmshirt-fur-damen-615400	2607311120531616100	16	9.29	ok	landeseite
+leuchtende-kinder-sneaker-617000	2606252359591617800	7	14.97	ok	landeseite

@@ -1,10 +1,10 @@
-# Uhren: Wasseraussagen nur mit Datenblatt-Wert (16.12.2026 15:46 UTC)
+# Uhren: Wasseraussagen nur mit Datenblatt-Wert (16.12.2026 16:14 UTC)
 
 Werkzeug `automation/uhren_wasser_beleg.py`, Regel `automation/data/uhren_wasser_regel.json`.
 
-- geschrieben (Plan): 447
+- geschrieben (Plan): 532
 - offen (von Hand): 2
-- wartet auf CJ-Abfrage: 725
+- wartet auf CJ-Abfrage: 625
 - Produkte mit Tag uhren, aber ohne Uhr im Titel (nicht angefasst): 28
 
 ## Offen
