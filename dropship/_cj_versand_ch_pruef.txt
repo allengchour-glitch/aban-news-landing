@@ -21441,3 +21441,5 @@ gestreiftes-patchwork-hemdkleid-mit-schlitz-600900	2608070556201601700	16	10.24	
 franzosisches-spitzenkleid-603900	2608070445351604900	16	9.29	ok	landeseite
 kurzarmkleid-mit-schnurung-und-print-613600	2608070222511614200	16	10.09	ok	landeseite
 elegantes-neckholder-kleid-606700	2608070220481608500	16	9.29	ok	landeseite
+armelloses-casual-kleid-im-ethno-stil-617300	2608070131081617900	16	9.29	ok	landeseite
+unisex-waffelpique-shirt-mit-hunde-print-639000	2608070526031639700	16	8.54	ok	landeseite
