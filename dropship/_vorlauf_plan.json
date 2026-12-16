@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-15T19:54:01Z",
+ "pruefer_stand": "2026-12-16T00:28:05Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -1313,21 +1313,28 @@
   "pin-20261222T1610": {
    "basis_utc": "2026-12-22T16:10:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "jeansjacke-mit-totenkopf-stickerei",
+    "pid:15504293036417"
+   ],
    "letzter_versuch": "2026-12-16T00:24:58Z",
-   "mc_ids": [],
+   "mc_ids": [
+    470390979
+   ],
    "reserviert_um": "2026-12-16T00:24:58Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-22T16:10:00Z",
    "versuche": 1
   },
   "pin-20261222T1840": {
    "basis_utc": "2026-12-22T18:40:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-15T20:43:04Z",
+   "grund": "Vorrat leer (00:27 UTC)",
+   "letzter_versuch": "2026-12-16T00:25:38Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-15T20:43:04Z",
+   "reserviert_um": "2026-12-16T00:25:38Z",
    "status": "offen",
    "termin_utc": "2026-12-22T18:40:00Z",
    "versuche": 0
@@ -2776,6 +2783,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T00:24:58Z",
+ "stand": "2026-12-16T00:28:05Z",
  "version": 1
 }

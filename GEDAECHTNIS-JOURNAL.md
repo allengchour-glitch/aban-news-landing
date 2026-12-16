@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 · 🔌 Folgeaufgabe 36 gemessen: keine Elektronik-Waisen
+394 neue aktive `elektronik`-Produkte seit 09.12.; 165 stehen in keinem der 93 Kinder des Elektronik-Teilbaums (`dropship/elektronik-hub-0812/a_unterbaum.json`), aber alle in mindestens einer der 758 Menü-Kollektionen (`a_hauptmenue.json`) — meist Uhren/Armbänder mit Tag `elektronik`, die über die Uhren-Kollektionen erreichbar sind. Hub aktiv 3'507 (Listenabfrage `collection_id:` + `status:active`; 08.12. 3'423) ≈ +10/Tag. Kein Eingriff; die Filtergrenzen-Wache (ℹ️ 4'000) bleibt der Wächter. Lehre: «nicht im Teilbaum» ist nicht «verwaist» — erst gegen das ganze Menü zählen, bevor man kategorisiert.
+
 ## 2026-12-15 · 📌 Vorlauf verbrannte seine Zeit am selben Pin
 Vorlauf füllte nach dem rollenden Fenster nur 2 von 83 Slots. `_vorlauf_log.tsv`: 122 Pin-Versuche (19:53–21:57 UTC) wählten jedes Mal dasselbe Hemd und scheiterten an «Preis geändert oder Kaufbarkeit nicht bestätigt» (günstigste Variante ausverkauft / >50 Varianten). Die Prüfung stand nur in `pinPlanen` direkt vor dem Planen, die Kandidatenwahl kannte sie nicht → derselbe Kandidat bei jedem Lauf, ~13 s je Versuch, das 38-min-Budget war weg, bevor Reel/YouTube drankamen. Fix `metricool_pinterest_pin.mjs`: `kaufbarJetzt()` (dieselbe `pinPreisBestaetigt`-Prüfung) VOR OCR/Jury in der Auswahl; Trockenlauf überspringt 3 nicht kaufbare Waren und wählt einen gültigen Cardigan. Lehre: eine Prüfung, die nur am Ende scheitert, muss auch in die Auswahl, sonst wird der Fehlschlag zur Schleife.
 

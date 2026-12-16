@@ -1048,3 +1048,5 @@ pid:15508469481857
 slug:kariertes-denim-hemd-im-vintage-stil
 pid:15506816434561
 slug:herren-kunstlederjacke-im-motorrad-stil
+pid:15504293036417
+slug:jeansjacke-mit-totenkopf-stickerei

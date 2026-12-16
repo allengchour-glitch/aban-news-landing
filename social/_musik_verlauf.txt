@@ -749,3 +749,5 @@
 2026-12-15T18:42:03.000Z	luxe-epic-tech.wav	7.86	allgemein	bildreel-buchstaben-formen-set-fur-epoxidharz-142106	stimme:nein	anteil	quelle:bild
 2026-12-15T19:26:29.742Z	luxe-epic-hybrid.wav	22.62	allgemein	cjreel-321BF732-72FD-4921-B291-7AEBAFB86F0F	stimme:nein	anteil
 2026-12-15T20:19:38.331Z	luxe-epic-winter.wav	7.66	mode	cjreel-1723221132863610880	stimme:nein	anteil
+2026-12-16T00:25:06.000Z	luxe-epic-hero.wav	42.64	beauty	bildreel-lippenstift-set-mit-10-farben-8690a0	stimme:nein	anteil	quelle:bild	ab:A
+2026-12-16T00:27:51.000Z	luxe-epic-sport.wav	58.08	gadget	bildreel-portabler-waschrasierer-usb-2-w-ipx6-938ff4	stimme:nein	anteil	quelle:bild	ab:A
