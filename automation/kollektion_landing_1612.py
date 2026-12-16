@@ -95,14 +95,26 @@ def mit_intro(body, block):
 
 # ---------- Klasse 2: Familien-Look braucht Erwachsene UND Kinder ----------
 ERW = re.compile(r"mama|papa|mutter|vater|herren|damen|erwachsen|eltern|aunties|\b(mom|dad|men|women)\b|\b(x{0,3}s|m|l|x{1,4}l|\d?xl)\b", re.I)
-KIND = re.compile(r"kind|baby|junge|mädchen|maedchen|jungen|strampler|\b\d{1,2}\s*(m|j|y|t|jahre)\b|\b\d{1,2}\s*[-/–]\s*\d{1,2}\s*[mtjy]\b|"
-                  r"\b(80|90|100|110|120|130|140|150)\b", re.I)
+ERW_WORT = re.compile(r"mama|papa|mutter|vater|herren|damen|erwachsen|eltern|\b(mom|dad|men|women)\b", re.I)
+# Prüfer 16.12.: Kindergrösse schlägt das Wort «Mama» — «Mama's-6/12M»/«Aunties-2/3T» sind Babygrössen (Aufdruck-Varianten), kein Erwachsenen-Teil
+KIND_GR = re.compile(r"baby|strampler|\b\d{1,2}\s*(m|j|y|t|jahre)\b|\b\d{1,2}\s*[-/–]\s*\d{1,2}\s*[mtjy]\b|\b(80|90|100|110|120|130|140|150)(\s*cm)?\b", re.I)
+KIND_WORT = re.compile(r"kind|junge|mädchen|maedchen|jungen", re.I)
+KIND = re.compile(KIND_GR.pattern + "|" + KIND_WORT.pattern, re.I)
+
+
+def seite(w):
+    """Rein: 'k' (Kindergrösse), 'e' (Erwachsene) oder '' je Optionswert. Kindergrösse zuerst, dann Kinderwort ohne Elternwort, dann Erwachsene."""
+    if KIND_GR.search(w):
+        return "k"
+    if KIND_WORT.search(w) and not ERW_WORT.search(w):
+        return "k"
+    return "e" if ERW.search(w) else ""
 
 
 def familien_fehlt(werte):
-    """Rein: '' wenn Erwachsene UND Kinder wählbar, sonst 'nur-kinder' / 'nur-erwachsene'."""
-    s = " | ".join(werte)
-    e, k = bool(ERW.search(s)), bool(KIND.search(s))
+    """Rein: '' wenn Erwachsene UND Kinder wählbar, sonst 'nur-kinder' / 'nur-erwachsene' / 'unklar' (je Optionswert beurteilt)."""
+    s = {seite(w) for w in werte}
+    e, k = "e" in s, "k" in s
     return "" if (e and k) else ("nur-kinder" if k else ("nur-erwachsene" if e else "unklar"))
 
 
@@ -272,7 +284,12 @@ def selbsttest():
     g("mama+kinder2Y", familien_fehlt(["Mama M", "Kinder 2Y"]), "")
     g("cheongsam", familien_fehlt(["Herren Oberteil", "Damen Shirt", "Jungen 90", "Jungen 120"]), "")
     g("herren+kinder2T", familien_fehlt(["Herren M", "Wie abgebildet A · Kinder 2T"]), "")
-    g("aunties", familien_fehlt(["Aunties-6/12M", "Aunties-2/3T", "Mama L"]), "")
+    g("aunties+mama L", familien_fehlt(["Aunties-6/12M", "Aunties-2/3T", "Mama L"]), "")
+    # Prüfer 16.12. (Leoparden-Look, live): «Mama's-…/Aunties-…» sind nur Babygrössen 6M–4T
+    g("leopard nur baby", familien_fehlt(["Aunties-6/12M", "Aunties-3/4T", "Mama's-6/12M", "Mama's-3/4T"]), "nur-kinder")
+    g("eltern-kind-text + kind 110", familien_fehlt(["Rosa, Eltern Kind, Mutter M", "Rosa, Eltern Kind, Kind 110"]), "")
+    g("110cm", familien_fehlt(["S", "110cm"]), "")
+    g("kinder S", familien_fehlt(["Kinder S", "Kinder M"]), "nur-kinder")
     g("3M ist kein M", bool(ERW.search("Kind 3M")), False)
     g("nur Farbe = unklar (kein Eingriff)", familien_fehlt(["Rot", "Blau"]), "unklar")
     # Personalisiert

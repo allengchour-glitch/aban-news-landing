@@ -63,6 +63,7 @@
 - Azure-Stimme: Schlüssel antwortet 401 → kein Voiceover im Lauf (Hausregel eingehalten); stimme_fuer() wählt trotzdem eine Stimme, sobald der Schlüssel wieder gilt — Widerspruch zur Hausregel «kein Voiceover» (15.12.) offen.
 
 ## 2026-12-16 🧭 Kollektions-Landeseiten 1–12 aus ChatGPT/Google (automation/kollektion_landing_1612.py)
+- **Prüfer 16.12.:** Familien-Regel je Optionswert (Kindergrösse schlägt «Mama»): Leoparden-Look mit nur Babygrössen 6M–4T stand auf Platz 7 der Familien-Looks → Tag weg; Kanarienvogel mit erfundenem «Mama L» ersetzt. Rest nachgemessen und bestätigt (`dropship/KOLLEKTION-LANDING-1612.md` § Prüfer).
 - Gemessen (ShopifyQL, Menschen CH+LI, 30 T): grösste Seite weihnachtspyjama-familie 46 Sitz./3 Körbe/0 Käufe (Google); Rest 4–8 Sitzungen, meist chatgpt.com. Bericht `dropship/KOLLEKTION-LANDING-1612.md`.
 - **Klasse Familien-Look:** Artikel, die nur Kinder- ODER nur Erwachsenengrössen verkaufen, standen auf «Familien-Looks» (Strampler 3–12 M als «Familienpaket für Eltern und Kind» auf Platz 1). Regel `familien_fehlt()` über die Optionswerte (Erwachsene UND Kinder nötig; «unklar» = kein Eingriff; «3M» ist kein M). 5 Tags weg.
 - **Einleitungen:** 3 Seiten ohne Preis/Versand/Lieferzeit → markierter Block vorn (DE+FR, Rest unberührt); Tageslauf FIX=1 zieht «ab CHF» und den Weihnachtssatz (nur bis 24.12.) nach. Zwei Kollektionen hatten gar keine FR-Beschreibung → FR jetzt mit übersetztem Rest.
