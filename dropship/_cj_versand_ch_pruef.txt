@@ -21215,3 +21215,4 @@ minikleid-mit-v-ausschnitt-blumenmuster-616000	2608050944221616600	16	8.92	ok	la
 elegantes-zweiteiliges-damenkleid-mit-bindeban-607000	2608050821361607700	16	11.54	ok	landeseite
 gerafftes-stufenkleid-mit-volants-626000	2608050523351626700	16	7.28	ok	landeseite
 armelloses-midikleid-mit-eckigem-ausschnitt-610100	2608060209311610700	16	8.54	ok	landeseite
+mehrlagiges-camisole-kleid-mit-v-ausschnitt-625200	2608060144161626000	16	9.38	ok	landeseite
