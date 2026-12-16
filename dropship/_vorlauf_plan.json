@@ -382,10 +382,10 @@
   "karussell-20261217T2015": {
    "basis_utc": "2026-12-17T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (14:17 UTC)",
-   "letzter_versuch": "2026-12-16T14:17:10Z",
+   "grund": "Vorrat leer (14:33 UTC)",
+   "letzter_versuch": "2026-12-16T14:33:45Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:17:10Z",
+   "reserviert_um": "2026-12-16T14:33:45Z",
    "status": "offen",
    "termin_utc": "2026-12-17T20:15:00Z",
    "versuche": 1
@@ -1331,10 +1331,10 @@
   "pin-20261222T1840": {
    "basis_utc": "2026-12-22T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (14:17 UTC)",
-   "letzter_versuch": "2026-12-16T14:17:22Z",
+   "grund": "Vorrat leer (14:34 UTC)",
+   "letzter_versuch": "2026-12-16T14:33:57Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:17:22Z",
+   "reserviert_um": "2026-12-16T14:33:57Z",
    "status": "offen",
    "termin_utc": "2026-12-22T18:40:00Z",
    "versuche": 1
@@ -1604,10 +1604,10 @@
   "reel_igfb-20261216T1915": {
    "basis_utc": "2026-12-16T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (14:17 UTC)",
-   "letzter_versuch": "2026-12-16T14:17:01Z",
+   "grund": "Vorrat leer (14:33 UTC)",
+   "letzter_versuch": "2026-12-16T14:33:36Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:17:01Z",
+   "reserviert_um": "2026-12-16T14:33:36Z",
    "status": "offen",
    "termin_utc": "2026-12-16T19:15:00Z",
    "versuche": 0
@@ -2385,18 +2385,29 @@
   "tiktok-20261217T1905": {
    "basis_utc": "2026-12-17T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (14:16 UTC)",
-   "letzter_versuch": "2026-12-16T14:16:44Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:16:44Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "kuhlhalsband-fur-den-sommer-750464",
+   "handles": [
+    "kuhlhalsband-fur-den-sommer",
+    "kuhlhalsband-fur-den-sommer-750464",
+    "pid:16807274545543"
+   ],
+   "letzter_versuch": "2026-12-16T14:32:49Z",
+   "mc_ids": [
+    471255986
+   ],
+   "reserviert_um": "2026-12-16T14:32:49Z",
+   "status": "geplant",
    "termin_utc": "2026-12-17T19:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261218T0705": {
    "basis_utc": "2026-12-18T07:05:00Z",
    "format": "tiktok",
+   "grund": "Vorrat leer (14:33 UTC)",
+   "letzter_versuch": "2026-12-16T14:33:19Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-16T14:33:19Z",
    "status": "offen",
    "termin_utc": "2026-12-18T07:05:00Z",
    "versuche": 0
@@ -2770,10 +2781,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (14:17 UTC)",
-   "letzter_versuch": "2026-12-16T14:16:53Z",
+   "grund": "Vorrat leer (14:33 UTC)",
+   "letzter_versuch": "2026-12-16T14:33:28Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-16T14:16:53Z",
+   "reserviert_um": "2026-12-16T14:33:28Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -2875,6 +2886,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T14:17:46Z",
+ "stand": "2026-12-16T14:34:20Z",
  "version": 1
 }

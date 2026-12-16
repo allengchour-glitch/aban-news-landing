@@ -1068,3 +1068,6 @@ slug:mini-tischstaubsauger-17-5-6-7-cm-c321e0
 name:uformmemoryschaumkissen
 pid:16807205863815
 slug:u-form-memory-schaumkissen
+name:kühlhalsbandfürdensommer
+pid:16807274545543
+slug:kuhlhalsband-fur-den-sommer
