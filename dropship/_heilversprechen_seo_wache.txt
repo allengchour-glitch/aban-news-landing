@@ -60,3 +60,4 @@
 2026-12-13	gid://shopify/Product/16800437600647	title+description	handgerat-zur-hochfrequenz-elektrotherapie-fdc117
 2026-12-15	gid://shopify/Product/16803468214663	title+description	akne-entferner-mit-mikro-kristall-suction-99ae14
 2026-12-15	gid://shopify/Product/16803743465863	title+description	inkontinenzunterwasche-fur-senioren-grosse-s-9a2f29
+2026-12-16	gid://shopify/Product/16805469356423	title+description	efferveszenz-maskenblatt-91d0c4
