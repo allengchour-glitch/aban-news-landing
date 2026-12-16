@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-16T10:50Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-16T10:53Z
 
-Aktive gescannt: 66 · ohne Kategorie: 66 · heute gesetzt: 47 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 25 · ohne Kategorie: 25 · heute gesetzt: 6 (SCHARF, CAP 3000) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- vintage-weinflaschen-brosche-aus-legierung-a81bc0 · Schmuck → Apparel & Accessories > Jewelry
-- schneeflocken-brosche-aus-kupfer-988352 · Schmuck → Apparel & Accessories > Jewelry
-- kurzarm-herrenhemd-aus-baumwolle-und-leinen-625200 · Herrenmode → Apparel & Accessories > Clothing
-- kurzarm-hemd-mit-kuba-kragen-619500 · Herrenmode → Apparel & Accessories > Clothing
-- leinenhemd-fur-herren-mit-langem-arm-600500 · Herrenmode → Apparel & Accessories > Clothing
+- avocado-grun-perlenblatt-brosche-613504 · Schmuck → Apparel & Accessories > Jewelry
+- freizeithemd-mit-blumenmuster-604500 · Herrenmode → Apparel & Accessories > Clothing
+- herren-hemd-mit-3d-druck-609500 · Herrenmode → Apparel & Accessories > Clothing
+- zweiteiliger-anzug-fur-herren-612900 · Herrenmode → Apparel & Accessories > Clothing
+- karomuster-herrenhemd-aus-baumwolle-mit-kurzen-624400 · Herrenmode → Apparel & Accessories > Clothing
 
