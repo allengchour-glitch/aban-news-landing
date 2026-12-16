@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fehlübersetzte Varianten-Auswahlnamen korrigieren (13.12.2026).
+"""Fehlübersetzte Varianten-Auswahlnamen korrigieren (13.12.2026; seit 16.12. zusätzlich ß→ss in jedem Wert).
 
 Regeln: JSON-Liste [{"wort","ersatz","produkttyp_regex"}] — nur GEPRÜFTE Regeln (Workflow + Prüfer).
 Kandidaten: TSV «Wert, Optionsname, Produkttyp, Titel, Handle» (aus einem Options-Export).
@@ -30,6 +30,9 @@ def neu(wert, typ, R):
     for muster, ersatz, typ_re in R:
         if typ_re.search(typ or ""):
             t = muster.sub(ersatz, t)
+    # 16.12.2026: Schweizer Rechtschreibung kennt kein «ß» — in JEDEM Wort ss (Weißgold, Süßwasser, Größe).
+    # Gemessen: 448 aktive Produkte, 223 verschiedene ß-Wörter, keine Marke darunter.
+    t = t.replace("ẞ", "SS").replace("ß", "ss")
     t = re.sub(r"\s{2,}", " ", t).strip(" ,·-/")
     return t or wert
 
@@ -41,7 +44,10 @@ def selbsttest():
          neu("Schwarz Kleber", "Nageldesign", R) == "Schwarz Kleber",        # Typ-Schranke
          neu("Klebergrau", "Uhren", R) == "Klebergrau",                      # Wortgrenze
          neu("Weiß", "Mode", R) == "Weiss",
-         neu("Weißgold", "Mode", R) == "Weißgold"]
+         neu("Weißgold", "Mode", R) == "Weissgold",                          # ß→ss auch im Kompositum
+         neu("Süßwasserperle Größe L", "Schmuck", R) == "Süsswasserperle Grösse L",
+         neu("GROẞ", "Mode", R) == "GROSS",
+         neu("Schwarz", "Mode", R) == "Schwarz"]
     print("Selbsttest", sum(f), "/", len(f))
     sys.exit(0 if all(f) else 1)
 

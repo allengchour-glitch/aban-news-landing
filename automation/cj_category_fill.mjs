@@ -168,6 +168,8 @@ function parseVar(v){const k=(v.variantKey||'').trim();const i=k.lastIndexOf('-'
    else color=k;}
  else if(isSize(k))size=deSize(k);else color=k||null;
  return {color:color?deColor(color):null,size:size||null,extra:extra||null,price:v.variantSellPrice||v.variantSellPrice===0?v.variantSellPrice:v.sellPrice,sku:v.variantSku||'',img:(v.variantImage||'').trim(),weight:versandGewicht(v.variantWeight, v.packingWeight)};}
+// 16.12.2026: Schweizer Shop — Auswahlwerte ohne «ß» (448 Bestandsprodukte hatten «Weiß», «Größe» …; Wächter variantennamen_korrigieren.py).
+const ssCH=x=>x==null?x:String(x).replace(/ß/g,'ss').replace(/ẞ/g,'SS');
 function buildFashion(d){
  const vs=(d.variants||[]).map(parseVar).filter(v=>v.color||v.size); if(!vs.length)return null;
  const colors=[...new Set(vs.map(v=>v.color).filter(Boolean))];
@@ -205,18 +207,18 @@ const nurFarbe=zaehlOpt&&eff.every(c=>/colou?r/i.test(c));
  const fam=useC&&FAMSET_OK&&cName0==='Farbe'?familienWerte(colors.map(c=>cMap0?(cMap0.get(c)||c):c),d.productNameEn||'','Farbe'):null;
  const cName=fam?fam.name:cName0;
  const cMap=fam?new Map(colors.map((c,i)=>[c,fam.werte[i]])):cMap0;
- const cVal=c=>cMap?(cMap.get(c)||c):c;
+ const cVal=c=>ssCH(cMap?(cMap.get(c)||c):c);
  // Dreiteilige variantKeys («Beige-L-Vest», «Blue-M-Thin») tragen hinten eine echte Wahl.
  // Ohne eigene Option würden «…-Thin» und «…-Thick» beim Dedup zu EINER Variante verschmelzen —
  // die Kundin verlöre die Wahl, statt sie besser zu sehen (14.08.2026).
- const extras=[...new Set(vs.map(v=>v.extra).filter(Boolean))];
+ const extras=[...new Set(vs.map(v=>ssCH(v.extra)).filter(Boolean))];
  const useE=extras.length>1&&useC&&useS;              // Shopify erlaubt höchstens 3 Optionen
  const eName=cName.startsWith('Ausführung')?'Variante':'Ausführung';
- const opts=[]; if(useC)opts.push({name:cName,values:colors.map(cVal)}); if(useS)opts.push({name:'Grösse',values:sizes});
+ const opts=[]; if(useC)opts.push({name:cName,values:[...new Set(colors.map(cVal))]}); if(useS)opts.push({name:'Grösse',values:sizes});
  if(useE)opts.push({name:eName,values:extras});
  if(!opts.length)return null;
  const seen=new Set(),variants=[],bilder={};
- for(const v of vs){const ov=[]; if(useC)ov.push({optionName:cName,name:cVal(v.color||colors[0])}); if(useS)ov.push({optionName:'Grösse',name:v.size||sizes[0]}); if(useE)ov.push({optionName:eName,name:v.extra||extras[0]});
+ for(const v of vs){const ov=[]; if(useC)ov.push({optionName:cName,name:cVal(v.color||colors[0])}); if(useS)ov.push({optionName:'Grösse',name:v.size||sizes[0]}); if(useE)ov.push({optionName:eName,name:ssCH(v.extra)||extras[0]});
   const key=ov.map(x=>x.name).join('|'); if(seen.has(key))continue; seen.add(key);
   // ⚠️ FARBE GEHÖRT AN DIE VARIANTE, sobald es mehr als eine gibt (14.08.2026).
   // Das Produkt-Metafeld `color` liegt auf PRODUKTebene; im Google-Feed ist aber jede

@@ -3088,3 +3088,6 @@ gid://shopify/Product/16800315933063	ok	Magnetischer Eyeliner mit künstlichen W
 gid://shopify/Product/16801407402375	ok	Magnetische 3D-Wimpern · handgemacht
 gid://shopify/Product/16804348428679	ok	Flüssige Foundation – natürliche Farbe
 gid://shopify/Product/15445799338369	ok	Dazzling Star Glitter Spray
+gid://shopify/Product/15447580344705	ok	Retro Totem Magnet Armband aus Kupfer
+gid://shopify/Product/15447581917569	ok	Dreilagiges Magnetarmband aus Rotkupfer
+gid://shopify/Product/15448838242689	ok	Magnetischer Flaschenöffner 3-in-1 Multi-Tool

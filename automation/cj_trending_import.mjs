@@ -89,6 +89,8 @@ function parseVar(v){const k=(v.variantKey||'').trim();const i=k.lastIndexOf('-'
  if(i>0){const a=k.slice(0,i).trim(),b=k.slice(i+1).trim();if(isSize(b)){color=a;size=b.toUpperCase();}else color=k;}
  else if(isSize(k))size=k.toUpperCase();else color=k||null;
  return {color:color?deColor(color):null,size:size||null,price:v.variantSellPrice||v.variantSellPrice===0?v.variantSellPrice:v.sellPrice,sku:v.variantSku||'',weight:versandGewicht(v.variantWeight, v.packingWeight)};}
+// 16.12.2026: Schweizer Shop — Auswahlwerte ohne «ß» (448 Bestandsprodukte hatten «Weiß», «Größe» …; Wächter variantennamen_korrigieren.py).
+const ssCH=x=>x==null?x:String(x).replace(/ß/g,'ss').replace(/ẞ/g,'SS');
 function buildFashion(d){
  const vs=(d.variants||[]).map(parseVar).filter(v=>v.color||v.size); if(!vs.length)return null;
  const colors=[...new Set(vs.map(v=>v.color).filter(Boolean))];
@@ -106,8 +108,8 @@ function buildFashion(d){
  const fam=useC&&FAMSET_OK?familienWerte(colors.map(c=>sMap1?(sMap1.get(c)||c):c),d.productNameEn||'','Farbe'):null;
  const sMap=fam?new Map(colors.map((c,i)=>[c,fam.werte[i]])):sMap1;
  const cName=fam?fam.name:'Farbe';
- const cVal=c=>sMap?(sMap.get(c)||c):c;
- const opts=[]; if(useC)opts.push({name:cName,values:colors.map(cVal)}); if(useS)opts.push({name:'Grösse',values:sizes});
+ const cVal=c=>ssCH(sMap?(sMap.get(c)||c):c);
+ const opts=[]; if(useC)opts.push({name:cName,values:[...new Set(colors.map(cVal))]}); if(useS)opts.push({name:'Grösse',values:sizes});
  if(!opts.length)return null;
  const seen=new Set(),variants=[];
  for(const v of vs){const ov=[]; if(useC)ov.push({optionName:cName,name:cVal(v.color||colors[0])}); if(useS)ov.push({optionName:'Grösse',name:v.size||sizes[0]});
