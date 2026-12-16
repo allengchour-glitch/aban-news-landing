@@ -21193,3 +21193,15 @@ slim-fit-strickpullover-fur-damen-609700	2608010309461600300	16	7.43	ok	landesei
 bestickter-grobstrick-pullover-635000	2607310753491635600	16	10.24	ok	landeseite
 locker-sitzender-rundhals-pullover-639100	2604240822521639900	16	12.36	ok	landeseite
 herren-strickpullover-loose-fit-verdickt-603000	2604120254251603400	16	12.10	ok	landeseite
+kariertes-hemd-612400	2607180409241613000	16	5.89	ok	landeseite
+kurzarm-pullover-610200	2607130701391610800	16	8.08	ok	landeseite
+herren-business-hemd-616900	2607130354211617800	16	13.03	ok	landeseite
+freizeit-hemd-mit-katzenmuster-fur-herren-624800	2607080625001625700	16	7.43	ok	landeseite
+schnelltrocknendes-kurzarm-sportshirt-fur-herr-625900	2607161214491626800	16	7.43	ok	landeseite
+smartwatch-4g-602300	2608050920011603100	6	7.01	ok	landeseite
+automatischer-handy-klicker-fur-diverse-anwend-108672	1664111403193606144	16	5.39	ok	landeseite
+g21-gaming-trigger-fur-smartphones-831296	1625823977962745856	16	5.39	ok	landeseite
+wandhaken-fur-game-controller-210880	1619601370674376704	3	5.42	ok	landeseite
+silikon-rocker-kappen-fur-ps5-ps4-controller-530240	1619262478666444800	16	4.92	ok	landeseite
+bequeme-casual-schuhe-618100	2608051219071619700	16	14.37	ok	landeseite
+damen-sandalen-635100	2608050855431635800	16	11.00	ok	landeseite
