@@ -1114,3 +1114,6 @@ slug:damen-armbanduhr-mit-lederarmband
 name:langanhaltenderpeelofflipliner
 pid:15448805540225
 slug:langanhaltender-peel-off-lipliner
+slug:cjreel-cjyd178193701az
+pid:15450828669313
+slug:faltbare-reise-duffelbag-mit-grossem-volumen
