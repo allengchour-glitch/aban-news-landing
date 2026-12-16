@@ -48,6 +48,11 @@
 
 
 
+
+## 2026-12-16 🎙️ Stimme in Bild-Reels — geklärt, nichts geändert
+- Prüfer meldete: `bild_reel_auswahl.stimme_fuer()` (Vorgabe STIMME_ANTEIL 0.5) würde mit gültigem Azure-Schlüssel wieder eine Stimme wählen. Gelesen: `reel_engine_runner.sh` Z.120 — Betreiber 23.09. «stimme maximal» hat die Juni-Hausregel «ohne Voiceover» für Azure-Stimmen abgelöst; Azure antwortet seit 13.12. mit 401 → alle Reels ohne Stimme. Bewusst so gelassen; die Zeile «kein Voiceover» in CLAUDE.md (15.12.) widerspricht dem — bei Wiederinbetriebnahme des Azure-Schlüssels erst Betreiber fragen.
+- Reel-Vorrat (wf_54ed3027-077): Deckel 9 ready/14 Renders je Tag (Bedarf 7), 7 tote «pending» archiviert, Ampel ⚠️ bei Vorrat < Tagesbedarf; Mantel-Reel mit Chanel-CC-Logo auf `fremdlogo-skip` (Jury erkennt Fremdlogos nicht — offen).
+
 ## 2026-12-16 🎞️ Bild-Reel-Vorrat: Deckel nach gemessenem Bedarf (automation/bild_reel_auswahl.py, reel_vorrat_wache.py)
 - Gemessen ~15 UTC: reels_seed.csv 0 ready, CJ-Video-Quelle 0 Kandidaten, Bild-Deckel 5/5 schon 12:28 UTC voll, 24 h gepostet 12 (TikTok 8). Der Deckel (3..5) lag unter dem Verbrauch.
 - Bedarf (Takt + Netz-Stand 16.12.): TikTok 4 + IG/FB-Slot 2 (Facebook regulär) + YouTube-Ersatz 1 = 7/Tag; der IG-Ersatz reitet im IG/FB-Slot mit (dieselbe Zeile), kein Extra-Reel.
