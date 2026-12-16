@@ -136,6 +136,51 @@ def kostuem_fremd_kanarien():
     print(f"KANARIEN Kostüm-Fremdware {len(KOSTUEM_FREMD_KANARIEN) - fehler}/{len(KOSTUEM_FREMD_KANARIEN)}")
     return fehler == 0
 
+# 16.12.2026 (Auftrag pcgaming-typen): Gaming-Ware mit Gruppenstempel-Typ. GEMESSEN 16.12.: die Filter von /collections/pc-gaming
+# zeigten «Büro & Home Office» (20), «Gadget» (18), «Wohnen & Deko», «Haushalt & Wohnen» bei Gaming-Mäusen/-Tastaturen/-Headsets;
+# shopweit ~50 aktive dieser Klasse (CJ-Gruppen «Büro»/«Gadget» stempeln beim Import). Regel eng: Gaming-Wort im Titel UND
+# Shopify-Kategorie in einem Gaming-/Eingabegeräte-Zweig (oder nur «Electronics») → «Gaming-Zubehör» (384 aktive, der übliche Typ).
+# «controller»/«rgb» allein zählen NICHT (LED-Controller, RGB-Streifen, Drohnen-Flugcontroller). Gleiche Kollektions-Sperre.
+GAMING_WORT = re.compile(r"gaming|\bgamer|e-?sports?\b|gamepad", re.I)
+GAMING_FREMD = ("Büro & Home Office", "Büro", "Gadget", "Wohnen & Deko", "Haushalt & Wohnen")
+GAMING_KAT = ("el-7-9-12", "el-7-8-8", "el-18", "el-19", "el-2-2-7", "el-2-2-8", "el-2-1-2")
+
+
+def gaming_fremd_ziel(titel, kat):
+    k = (kat or "").split("/")[-1]
+    if not GAMING_WORT.search(titel or ""):
+        return None
+    if k == "el" or any(k == g or k.startswith(g + "-") for g in GAMING_KAT):
+        return "Gaming-Zubehör"
+    return None
+
+
+GAMING_KANARIEN = [   # (Titel, Kategorie, Soll) — echte Titel vom 16.12.
+    ("Gaming-Maus mit Kabel und Lüfter", "el", "Gaming-Zubehör"),
+    ("Kabellose Drei-Modi-Maus für Büro und E-Sport", "el", "Gaming-Zubehör"),
+    ("Lichter Gaming-Tischunterlage", "el-7-8-8", "Gaming-Zubehör"),
+    ("Wii Gamepad mit Motion Plus", "el-7-9-12-5-3", "Gaming-Zubehör"),
+    ("Kabelloses Bluetooth Headset für Gaming & Anrufe", "el-2-2-7-2", "Gaming-Zubehör"),
+    ("Gaming-Konsole Silikonhülle", "el-19", "Gaming-Zubehör"),
+    ("Smarter Vorhang-Controller", "hg", None), ("Wi-Fi LED-Steuerung für RGB-LEDs", "hg-14", None),
+    ("Wasserdichter RGB LED-Streifen, 12V", "hg-13-8", None), ("Bluetooth Lenkrad-Controller", "vp-1-3", None),
+    ("Flugcontroller F7 für Drohnen", "tg-5-17", None), ("Kork-Mauspad 210×260 mm", "el-7-8-8", None),
+    ("Ergonomische kabelgebundene Maus mit RGB", "el-7-9-12-11", None),
+    ("RGB Flammen Aroma Diffusor 130ml", "hg-3-39", None),
+]
+
+
+def gaming_kanarien():
+    f = 0
+    for t, k, soll in GAMING_KANARIEN:
+        ist = gaming_fremd_ziel(t, k)
+        f += ist != soll
+        if ist != soll:
+            print(f"  ✗ {t} ({k}) → {ist}, soll {soll}")
+    print(f"KANARIEN Gaming-Fremdtyp {len(GAMING_KANARIEN) - f}/{len(GAMING_KANARIEN)}")
+    return f == 0
+
+
 # 04.10.2026 (Verbesserungsrunde «kategorie-typ»): nach dem ersten Lauf blieben 84 Kleider + 35 Schuhe als «Trend-Gadget»,
 # weil kein Geschlechtswort im Titel stand. Gemessen an den 119 Titeln: Warenwörter, die im Shop nur EIN Geschlecht
 # tragen (Kleid, Rock, Bluse, Bikini, BH, Shapewear, Pumps, High Heels, Stiletto, Sandalette → Damen; Hemd → Herren,
@@ -302,9 +347,11 @@ def main():
     if "--zurueck" in sys.argv:
         return zurueck()
     if "--kanarien" in sys.argv:
-        return 0 if kostuem_fremd_kanarien() else 1
+        return 0 if (kostuem_fremd_kanarien() & gaming_kanarien()) else 1
     if not kostuem_fremd_kanarien():
         print("ABBRUCH: Kanarien Kostüm-Fremdware rot"); return 1
+    if not gaming_kanarien():
+        print("ABBRUCH: Kanarien Gaming-Fremdtyp rot"); return 1
     print(f"START {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}{'' if SCHARF else ' · TROCKEN'} · LAUF={LAUF}", flush=True)
     regeln = typ_regeln()
     print(f"  {len(regeln)} Kollektionen mit TYPE-Regel")
@@ -384,6 +431,25 @@ def main():
         if led:
             led.write(f"{dt.date.today()}\t{p['id']}\t{KOSTUEM_TYP}\t{neu}\t{dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}\t{LAUF}\n")
     print("  Fremdware im Kostümtyp →", dict(sorted(kz.items(), key=lambda x: -x[1])))
+    # Gaming-Ware mit Gruppenstempel-Typ (16.12.2026)
+    gz = {}
+    for alt in GAMING_FREMD:
+        for p in produkte(alt, nur_aktiv=True):
+            if POD.search(" ".join(p["tags"])):
+                continue
+            neu = gaming_fremd_ziel(p["title"], (p.get("category") or {}).get("id"))
+            if not neu:
+                continue
+            g = sperrgrund(alt, neu, regeln, pid=p["id"])
+            if g:
+                gz["gesperrt"] = gz.get("gesperrt", 0) + 1
+                print(f"  ✗ {p['title'][:50]} → {neu}: {g}")
+                continue
+            gz[f"{alt} → {neu}"] = gz.get(f"{alt} → {neu}", 0) + 1
+            paare.append((p["id"], neu))
+            if led:
+                led.write(f"{dt.date.today()}\t{p['id']}\t{alt}\t{neu}\t{dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}\t{LAUF}\n")
+    print("  Gaming-Fremdtyp →", dict(sorted(gz.items(), key=lambda x: -x[1])))
     if led:
         led.flush()
     ok = schreiben(paare) if SCHARF else 0

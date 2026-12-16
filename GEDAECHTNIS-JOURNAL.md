@@ -47,6 +47,13 @@
 
 
 
+## 2026-12-16 🔍 Prüfer zu «Landeseiten 1» (unabhängig, frisch gemessen)
+- **Admin frisch** (alle 8, updatedAt = Bauer-Zeit 14:32–14:33 UTC, Tasse 12:43): kein Rückdreher durch Automatik; Preise je SKU unverändert (Strumpfhose: Sicherung hielt nur 60 von 79 Varianten — die 60 stimmen, Sicherung ist unvollständig); FR nicht «outdated» bei den 7 geänderten.
+- **Belege gegen CJ product/query nachgeprüft:** Rizinus productWeight 27–150 g, Material «Cloth» ✓; Blush 5 Varianten (CJ-Text nennt 6), 72×60×21 mm, «Powder cake ×1» ✓; Strumpfhose Grössentabelle inkl. 300 g gross 60–100 kg, «waist height 7cm» ✓; LED: Variantenbilder «Plug-in touch» (quadratisch) und «Charging Touch» (Holzsockel), Set 9–11 = gleiches Bild (Sternenprojektor + Leuchte, «2pcs») ✓ — CJ-Fliesstext sagt widersprüchlich «rechargeable [Square]», Variantenname/Bild gewinnen; Halter: CJ-Bilder zeigen geschlossene Box mit Klarsichtfront, «360° splash-proof» ✓, Last 3 kg ✓; Drohne Lieferumfang = Packing list ✓.
+- **Selbst behoben:** Drohne «Gewicht laut Lieferant 340–691 g …, **also über 250 g**» war ein Schluss ohne Beleg — 340–691 g ist das CJ-Versand-/Produktgewicht (Gross weight 381 g «complete handbag»), ein Faltkopter 12.5×8.1×5.3 cm wiegt allein sehr wahrscheinlich weniger. Jetzt «(Versandangabe; das Fluggewicht der Drohne allein nennt der Lieferant nicht, siehe Hinweis unten)». Sicherung `dropship/_produktseiten_vor_1612/faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4.pruefer.json`, zurückgelesen, Konstante im Bauer-Skript nachgezogen.
+- **WebFetch (.json, anderer Ausgang):** Drohne Titel/8 Varianten/«Versandangabe» ✓, Blush 5 neue Namen/«fünf» ✓, LED 18 Variantennamen/Stromversorgung ✓, Strumpfhose Tabelle/Bundbreite/kein «Stk.» ✓, Halter Farben/«nicht unter» ✓, Shirt ohne Reise-Gadgets, Editor-Block da ✓, Rizinus 27–150 g, kein «Baumwolle» ✓.
+- **Offen (nicht geändert):** Tasse FR body_html + meta_description «outdated» (älter, nicht vom Bauer); Halter-Titel sagt noch «Wasserdichter» bei Text «nur Spritzwasser, nicht untertauchen» (Titel/SEO-Entscheid); Blush ohne FR.
+
 ## 2026-12-16 🧐 Landeseiten 1: 8 meistbesuchte Produktseiten wie eine kritische Kundin geprüft (automation/seiten1_produktpruefung_1612.py)
 - Quelle: CJ product/query (variantSku) + Variantenbilder (Kontaktbogen). Sicherungen `dropship/_produktseiten_vor_1612/<handle>.json`, alles per Admin-API zurückgelesen, FR-Übersetzungen nachgeführt (outdated=0), POD-Editor-QA 0 Befunde. WebFetch: Drohnen-SEO-Titel live neu; Fliesstext wird vom Seitenlimit abgeschnitten (nicht beweisbar per WebFetch).
 - Rizinus-Wickel (51 Sitzungen): SEO-Text versprach «aus Baumwolle … waschbar» (CJ: nur «Cloth») → «aus Stoff»; Gewicht = Produktgewicht 27–150 g statt Packgewicht (DE+FR).

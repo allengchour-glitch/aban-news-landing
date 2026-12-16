@@ -207,7 +207,7 @@ DROHNE_TEXT = ('<!-- ls-var-v1 --><p>Dieser faltbare Quadrocopter nimmt Fotos un
     '<li>Drei Geschwindigkeitsstufen</li>\n<li>4K-Dual auch mit 2 oder 3 Akkus erhältlich</li>\n</ul>\n'
     '<div class="ls-produktdetails">\n<h4>Produktdetails</h4>\n<ul>\n<li><strong>Material:</strong> Kunststoff</li>\n'
     '<li><strong>Akku:</strong> 3.7 V, 1800 mAh, modular</li>\n'
-    '<li><strong>Gewicht laut Lieferant:</strong> 340–691 g je nach Ausführung, also über 250 g (siehe Hinweis unten)</li>\n'
+    '<li><strong>Gewicht laut Lieferant:</strong> 340–691 g je nach Ausführung (Versandangabe; das Fluggewicht der Drohne allein nennt der Lieferant nicht, siehe Hinweis unten)</li>\n'
     '<li><strong>Lieferumfang:</strong> Drohne, Fernsteuerung, Akku (bei «2 Akkus»/«3 Akkus» entsprechend mehr), '
     'Ersatzpropeller, USB-Kabel, Schraubendreher, Anleitung</li>\n</ul>\n</div>\n')
 
