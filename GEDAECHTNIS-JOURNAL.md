@@ -49,6 +49,12 @@
 
 
 
+## 2026-12-16 ⌚ Uhren-Preisvergleich: Die besuchten Uhren ohne Warenkorb sind NICHT zu teuer (0 Senkungen)
+- 8 Uhren mit ≥3 Sitzungen und 0 Warenkörben in 14 T (Mensch, CH/LI). Merchant «price competitiveness» liefert für keine davon einen Benchmark: No-Name wird nicht zugeordnet, alle 750 Zeilen gelesen.
+- Google Shopping CH: Die Automatik-Uhr kostet 43.90, der Median vergleichbarer Uhren liegt bei 63.87 (Faktor 0.69). Der Chronograph kostet 35.90 bei einem Median von 39.77 (Faktor 0.90). Selbst gegen das günstigste vergleichbare Angebot (36.03 × 1.25 = 45.04) liegt keine Uhr über der Schwelle.
+- Falle: Bei unspezifischen Begriffen (Taschenuhr, Mondphase, rechteckig) liefert HYPD `shopping_top_products` immer dieselbe allgemeine Liste. Daraus darf kein Benchmark entstehen. Parallele Aufrufe laufen nach 60 s in einen Timeout, darum einzeln abfragen.
+- Werkzeug `automation/uhren_preisvergleich.py` (Trockenlauf als Standard, `--selbsttest` mit Boden-Kanarie, noch kein Cron). Bericht `dropship/UHREN-PREISVERGLEICH-1612.md`.
+
 ## 2026-12-16 🔎 Verkaufsklasse 16.12.b: Besuchte Produktseiten bekommen den Faktenblock zuerst (Rang 1 der Woche stand auf Zeile 1'708)
 - **Messung** (ShopifyQL 7 T, Mensch, CH/LI, landing_page_path): Unter den Top-20-Produktseiten ohne Warenkorb sind 8 Uhren mit 49 von 71 Sitzungen. Rang 1 ist die «Herren-Uhr mit Automatikwerk» mit 15 Sitzungen und 0 Warenkörben, **ohne Faktenblock** (kein Gehäusedurchmesser). Bei den 40 meistbesuchten Produktseiten fehlt der Block bei 18 (50 von 136 Sitzungen), bei den 300 Seiten mit Besuch in 30 T bei 132.
 - **Ursache:** `cj_specs_backfill.mjs` nimmt zuerst `_cj_specs_vorn.txt` (1'711 Uhren, eingefroren seit 06.12., die jüngsten zuerst), dann `_cj_specs_prio.txt` (Stand 02.09., 44'884 Zeilen «bestand»). Aktueller Besuch hob kein Produkt nach vorn. **Eine Vorrang-Liste ohne Erneuerung ist ein Zeugnis ihres Datums.**

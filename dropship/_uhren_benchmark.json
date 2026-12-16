@@ -1,0 +1,5 @@
+{
+ "_hinweis": "Benchmark je Handle für automation/uhren_preisvergleich.py. benchmark_chf = Median vergleichbarer No-Name-Angebote (Google Shopping CH, HYPD shopping_top_products), je Produkt nur der tiefste Preis. Merchant-Center price competitiveness (Konto 5797470070, 750 Zeilen, 16.12.) hat für KEINE der 8 Uhren einen Benchmark. Neu holen, wenn 'stand' älter als 30 T.",
+ "herren-uhr-mit-automatikwerk-614000": {"benchmark_chf": 63.87, "stand": "2026-12-16", "quelle": "Google Shopping CH «Automatikuhr Herren mechanisch Skelett» ≤120, ohne Marke Axton", "vergleich": "12 No-Name-Automatik-Skelettuhren 43.40–107.30 (Forsining 56.85/62.49, T-Winner 48.49, Steampunk 43.40/65.25, Gold-Skelett 80.23, DIFFUL 92.37)"},
+ "herren-quarzuhr-mit-chronograph-und-kalender-712256": {"benchmark_chf": 39.77, "stand": "2026-12-16", "quelle": "Google Shopping CH «Herren Quarzuhr Chronograph Edelstahl Kalender» ≤100", "vergleich": "BENYAR Chronograph Quarz 36.03, Raitown Edelstahl Kalender 39.77, Affute Edelstahl Datum 42.39"}
+}
