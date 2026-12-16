@@ -3022,3 +3022,4 @@ gid://shopify/Product/15493085200769	ok	Magnetische Universalhalterung für Velo
 gid://shopify/Product/15493837455745	ok	Magnetischer Kaffeepulver-Verteiler
 gid://shopify/Product/15494856114561	ok	Kupferarmband mit Zirkon und Magneten
 gid://shopify/Product/15494893470081	ok	Magnetarmband mit Kupfer-Kordel-Design
+gid://shopify/Product/15497423323521	ok	Ersatz-Vorheizrohr für Öl-/Gas-Kocher
