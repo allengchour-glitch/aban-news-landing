@@ -21463,3 +21463,6 @@ halsband-mit-zugseil-fur-kleine-bis-mittelgros-603300	2607221257061604100	16	5.1
 minimalistisches-haustierhalsband-aus-zinklegi-619300	2607220735031610200	16	5.28	ok	landeseite
 hundegeschirr-mit-leine-fur-mittelgrosse-bis-g-621200	2607230351571621800	16	5.82	ok	landeseite
 hundegeschirr-und-leine-615900	2608070909001616600	16	7.43	ok	landeseite
+fire-maple-g2-leichtes-wander-kochset-bc-606000	2608050535561606600	16	8.92	ok	landeseite
+rolling-ball-spielzeug-fur-hunde-katzen-625700	2607220001391626400	7	7.19	ok	landeseite
+faltbarer-doppel-napf-fur-unterwegs-609500	2608060547081600200	16	7.39	ok	landeseite

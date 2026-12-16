@@ -1131,3 +1131,6 @@ slug:bluetooth-saulenlautsprecher-mit-led-licht-26a744
 slug:cjreel-cjmy122872101az
 pid:15450848526721
 slug:erhohter-futternapf-fur-katzen-mit-transparent
+slug:cjreel-cjls292390601az
+pid:15448108433793
+slug:nahtloser-body-mit-bauch-und-po-kontrolle
