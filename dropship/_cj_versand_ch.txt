@@ -3169,3 +3169,5 @@ gid://shopify/Product/16800236568967	ok	Flüssigfoundation – 30 g
 gid://shopify/Product/16800267010439	ok	Leichte flüssige Basiscreme 30 ml
 gid://shopify/Product/16800310460807	ok	Feinporiges Finish-Puder – Öl-Kontrolle & Fixierung
 gid://shopify/Product/16801252540807	ok	Handyhülle mit Schafleder-Optik, magnetisch
+gid://shopify/Product/16801255489927	ok	Nagel-Öl-Gel Jelly Ice Rainbow Puff · 15 ml
+gid://shopify/Product/16801272267143	ok	Magnetisches Minenfeld-Brettspiel

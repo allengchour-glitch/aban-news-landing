@@ -20933,3 +20933,4 @@ badezimmerregal-628600	2608040946041629300	3	16.05	ok	landeseite
 waschesack-fur-schuhe-und-kleidung-607600	2607171217271608400	16	10.47	ok	landeseite
 dichtungsstreifen-fur-fenster-und-turen-637100	2608041117121637900	16	6.92	ok	landeseite
 minimalistisches-armatur-aus-massivkupfer-624200	2608041105201625200	16	17.02	ok	landeseite
+tierisches-serviertablett-aus-holz-617400	2608040839291618200	16	6.95	ok	landeseite
