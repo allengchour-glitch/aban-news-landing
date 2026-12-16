@@ -646,3 +646,6 @@ gid://shopify/Product/16804598284679	hundeleine-mit-passender-weste-und-halsband
 gid://shopify/Product/16806364250503	gestreiftes-slim-fit-langarmshirt-fur-herren-616100	Gestreiftes Slim-Fit Langarmshirt für Herren
 gid://shopify/Product/16806369034631	kaffeetasse-mit-pragung-397376	Kaffeetasse mit Prägung
 gid://shopify/Product/16806499844487	hawaiianisches-hemd-mit-blumenmuster-602100	Hawaiianisches Hemd mit Blumenmuster
+gid://shopify/Product/16806597230983	herren-hemd-mit-ethno-muster-in-ubergrosse-609900	Herren Hemd mit Ethno-Muster in Übergrösse
+gid://shopify/Product/16807232864647	edelstahl-fruchtschale-mit-holzfuss-630300	Edelstahl-Fruchtschale mit Holzfuss
+gid://shopify/Product/16807233356167	steingut-kaffeetasse-81db15	Steingut-Kaffeetasse
