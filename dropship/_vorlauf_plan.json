@@ -1,7 +1,5 @@
 {
- "abgleich_sperre": "2026-12-16T21:11:28Z 13 von 43 geplanten Slots fehlen im Planer → Abgleich übersprungen (Planer-Abruf unvollständig? Betreiber räumte auf? dann VORLAUF_MASSE_OK=1)",
- "pruefer_sperre": "2026-12-16T19:34:11Z 11 von 40 Slots beanstandet (> max(3, 10 %)) → NICHTS gelöscht; prüfen mit --pruefen (DRY), dann VORLAUF_MASSE_OK=1",
- "pruefer_stand": "2026-12-16T19:34:11Z",
+ "pruefer_stand": "2026-12-16T21:18:36Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -1008,7 +1006,7 @@
   "pin-20261217T1840": {
    "basis_utc": "2026-12-17T18:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470273244]→[471662285]",
    "handle": "",
    "handles": [
     "herren-hemd-aus-eisseide-mit-blumenmuster",
@@ -1016,7 +1014,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:27:00Z",
    "mc_ids": [
-    470273244
+    471662285
    ],
    "reserviert_um": "2026-12-15T22:27:00Z",
    "status": "geplant",
@@ -1026,7 +1024,7 @@
   "pin-20261217T2050": {
    "basis_utc": "2026-12-17T20:50:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470273748]→[471663987]",
    "handle": "",
    "handles": [
     "herren-hemd-mit-leopardenmuster",
@@ -1034,7 +1032,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:27:36Z",
    "mc_ids": [
-    470273748
+    471663987
    ],
    "reserviert_um": "2026-12-15T22:27:36Z",
    "status": "geplant",
@@ -1044,7 +1042,7 @@
   "pin-20261218T1340": {
    "basis_utc": "2026-12-18T13:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470274224]→[471664899]",
    "handle": "",
    "handles": [
     "baumwollhemd-mit-blumenmuster",
@@ -1052,7 +1050,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:27:56Z",
    "mc_ids": [
-    470274224
+    471664899
    ],
    "reserviert_um": "2026-12-15T22:27:56Z",
    "status": "geplant",
@@ -1062,7 +1060,7 @@
   "pin-20261218T1610": {
    "basis_utc": "2026-12-18T16:10:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470274661]→[471665849]",
    "handle": "",
    "handles": [
     "kurzarmhemd-aus-baumwolle-mit-stickerei",
@@ -1070,7 +1068,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:28:20Z",
    "mc_ids": [
-    470274661
+    471665849
    ],
    "reserviert_um": "2026-12-15T22:28:20Z",
    "status": "geplant",
@@ -1098,7 +1096,7 @@
   "pin-20261218T2050": {
    "basis_utc": "2026-12-18T20:50:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470276175]→[471670251]",
    "handle": "",
    "handles": [
     "freizeitshirt-mit-blumenprint-locker-geschnitt",
@@ -1106,7 +1104,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:29:34Z",
    "mc_ids": [
-    470276175
+    471670251
    ],
    "reserviert_um": "2026-12-15T22:29:34Z",
    "status": "geplant",
@@ -1116,7 +1114,7 @@
   "pin-20261219T1340": {
    "basis_utc": "2026-12-19T13:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470276789]→[471666523]",
    "handle": "",
    "handles": [
     "hawaii-hemd-aus-eisseide-mit-blumenmuster",
@@ -1124,7 +1122,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:29:59Z",
    "mc_ids": [
-    470276789
+    471666523
    ],
    "reserviert_um": "2026-12-15T22:29:59Z",
    "status": "geplant",
@@ -1134,7 +1132,7 @@
   "pin-20261219T1610": {
    "basis_utc": "2026-12-19T16:10:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470277420]→[471667242]",
    "handle": "",
    "handles": [
     "kurzarmhemd-mit-blumenmuster",
@@ -1142,7 +1140,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:30:25Z",
    "mc_ids": [
-    470277420
+    471667242
    ],
    "reserviert_um": "2026-12-15T22:30:25Z",
    "status": "geplant",
@@ -1188,7 +1186,7 @@
   "pin-20261220T1340": {
    "basis_utc": "2026-12-20T13:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470278834]→[471669622]",
    "handle": "",
    "handles": [
     "loose-fit-langarmshirt-mit-digitaldruck",
@@ -1196,7 +1194,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:31:48Z",
    "mc_ids": [
-    470278834
+    471669622
    ],
    "reserviert_um": "2026-12-15T22:31:48Z",
    "status": "geplant",
@@ -1224,7 +1222,7 @@
   "pin-20261220T1840": {
    "basis_utc": "2026-12-20T18:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470281034]→[471667769]",
    "handle": "",
    "handles": [
     "leinenhemd-mit-blumenmuster-fur-herren",
@@ -1232,7 +1230,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:33:06Z",
    "mc_ids": [
-    470281034
+    471667769
    ],
    "reserviert_um": "2026-12-15T22:33:06Z",
    "status": "geplant",
@@ -1260,7 +1258,7 @@
   "pin-20261221T1340": {
    "basis_utc": "2026-12-21T13:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470282065]→[471668778]",
    "handle": "",
    "handles": [
     "pid:15510298689921",
@@ -1268,7 +1266,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:34:51Z",
    "mc_ids": [
-    470282065
+    471668778
    ],
    "reserviert_um": "2026-12-15T22:34:51Z",
    "status": "geplant",
@@ -1278,7 +1276,7 @@
   "pin-20261221T1610": {
    "basis_utc": "2026-12-21T16:10:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "Ersatz adoptiert [470282603]→[471670679]",
    "handle": "",
    "handles": [
     "pid:15510298624385",
@@ -1286,7 +1284,7 @@
    ],
    "letzter_versuch": "2026-12-15T22:35:21Z",
    "mc_ids": [
-    470282603
+    471670679
    ],
    "reserviert_um": "2026-12-15T22:35:21Z",
    "status": "geplant",
@@ -2458,7 +2456,7 @@
   "tiktok-20261217T0705": {
    "basis_utc": "2026-12-17T07:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "Ersatz adoptiert [471673175]→[471757451]",
    "handle": "langanhaltender-peel-off-lipliner-909377",
    "handles": [
     "langanhaltender-peel-off-lipliner",
@@ -2467,7 +2465,7 @@
    ],
    "letzter_versuch": "2026-12-16T18:56:31Z",
    "mc_ids": [
-    471673175
+    471757451
    ],
    "reserviert_um": "2026-12-16T18:56:31Z",
    "status": "geplant",
@@ -2496,7 +2494,7 @@
   "tiktok-20261217T1905": {
    "basis_utc": "2026-12-17T19:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "Ersatz adoptiert [471255986]→[471807512]",
    "handle": "kuhlhalsband-fur-den-sommer-750464",
    "handles": [
     "kuhlhalsband-fur-den-sommer",
@@ -2505,7 +2503,7 @@
    ],
    "letzter_versuch": "2026-12-16T14:32:49Z",
    "mc_ids": [
-    471255986
+    471807512
    ],
    "reserviert_um": "2026-12-16T14:32:49Z",
    "status": "geplant",
@@ -3172,6 +3170,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-16T21:13:27Z",
+ "stand": "2026-12-16T21:18:36Z",
  "version": 1
 }
