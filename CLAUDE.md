@@ -481,8 +481,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🚻 **Google-Geschlecht Mode: 334 aktive gegen den Titel korrigiert (Männer/Frauen auf unisex, Kleid/Rock/BH → female); Regel `lib/gender_titel.mjs` im Importer, Tageswächter `gender_aus_titel.py --pruefen` per Bulk (Titelsuche findet nur Wortanfänge).** Kanarien `lib/gender_titel_faelle.json`
 - 2026-12-16 · 🧹 **ChatGPT-Landeseiten gesäubert: pc-gaming aktiv 149→141 (Konsolen-Docks/CPU-Lüfter: Tag `pc-gaming` weg), herren-umhaengetaschen 726→676 (Rucksäcke, Damen, Tier: `sort-herren-umhaengetaschen*` weg); Top 12 kaufbar. Beide SMART, kein Automat schreibt die Tags.** `automation/landeseiten_saeubern_1612.py`
 - 2026-12-16 · 🎁 **Warenkorb unter CHF 50 zeigt jetzt «Für CHF X mehr gratis liefern» mit 3 Kleinartikeln + Schnell-Hinzufügen (Schublade + Seite, DE/FR); Quelle MANUAL-Kollektion `warenkorb-ergaenzung`, Snippet nach dem bewachten Gratisversand-Block, Marke LX-WK-ERGAENZUNG-1612.** `automation/warenkorb_ergaenzung_1612.py`
-- 2026-12-16 · 🧐 **Prüfer Uhren-Wasser: 102 Texte hatten zerbrochene Sätze nach dem Ausschneiden («Die Uhr somit …», Stichpunkt «Design») + 4 übersehene Aussagen («im Wasser», «Wassersport») → Regel `satz_kaputt` (Py+JS), aus Sicherungen neu geschrieben, Nachscan 0/0.** `GEDAECHTNIS-JOURNAL.md` 16.12. 🧐
-- 2026-12-16 · ⌚ **Uhren-Wasseraussagen nur mit Datenblatt-Wert: 546 Uhren gesäubert (175 Titel ohne «wasserdicht», ≤3 ATM = «nicht zum Schwimmen», ohne Wert = «kein Prüfwert»), Regel `data/uhren_wasser_regel.json` in Importer (`wasserSicher`) + cj_specs; 625 warten auf CJ, Tageslauf 150/Tag.** `automation/uhren_wasser_beleg.py`
 
 
 

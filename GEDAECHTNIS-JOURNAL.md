@@ -24421,3 +24421,5 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 16.12.2026 (🖨️ «Druck-Lieferzeit»), aus CLAUDE.md verschoben 16.12.2026 ~20:30 UTC (Platz für die 🎬-Zeile, Index > 70 KB)
 - 2026-12-16 · 🖨️ **Druck-Lieferzeit im Produkttext folgt dem Versandprofil: 7–14 nur im Profil «Druck auf Bestellung», sonst 10–20 (Regel `automation/druck_lieferzeit_regel.py` in allen vier Schreibern); aktiv «7–14» 472 → 47, Wächter «KOPFBLOCK=KASSE» in versand_transit_wache.** `dropship/DRUCK-LIEFERZEIT-1612.md`
 
+- 2026-12-16 · 🧐 **Prüfer Uhren-Wasser: 102 Texte hatten zerbrochene Sätze nach dem Ausschneiden («Die Uhr somit …», Stichpunkt «Design») + 4 übersehene Aussagen («im Wasser», «Wassersport») → Regel `satz_kaputt` (Py+JS), aus Sicherungen neu geschrieben, Nachscan 0/0.** `GEDAECHTNIS-JOURNAL.md` 16.12. 🧐
+- 2026-12-16 · ⌚ **Uhren-Wasseraussagen nur mit Datenblatt-Wert: 546 Uhren gesäubert (175 Titel ohne «wasserdicht», ≤3 ATM = «nicht zum Schwimmen», ohne Wert = «kein Prüfwert»), Regel `data/uhren_wasser_regel.json` in Importer (`wasserSicher`) + cj_specs; 625 warten auf CJ, Tageslauf 150/Tag.** `automation/uhren_wasser_beleg.py`
