@@ -46,6 +46,14 @@
 
 
 
+## 2026-12-16 🧹 ChatGPT-Landeseiten pc-gaming + herren-umhaengetaschen gesäubert (automation/landeseiten_saeubern_1612.py)
+- **Wer füllt?** Beide sind SMART (Sortierung MANUAL heisst nur «Handsortierung»): pc-gaming = 16 enge Titelregeln + Tag `pc-gaming`; herren-umhaengetaschen = Tag `sort-herren-umhaengetaschen` (+4 Unterkollektionen `…-crossbody/-schultertaschen/-leder/-nylon-canvas`). Kein Automat schreibt diese Tags (grep automation/, sort_tags_regeln.json, cat_tags.mjs) → Entfernen bleibt. Die Fremdware in pc-gaming kam vom Tag aus pc_gaming_regel_0312 (BEHALTEN-Liste).
+- **pc-gaming:** aktiv 149 → 141; raus 8 (6 PS5-/Xbox-/Handheld-Ladestationen/Lichtbasen, CPU-Lüfter, ARGB-Gehäusestreifen), nur Tag `pc-gaming` entfernt. Top 12: Maus/Headset/Mikrofon/Tastatur/Mauspad, ≥2 Bilder, lieferbar, CHF 14–90, max 3 je Rubrik.
+- **herren-umhaengetaschen:** aktiv 726 → 676; raus 50 (37 Rucksäcke inkl. «Crossbody-Rucksack», 11 eindeutige Damen-Titel: Kette, Lack, Samt, «Nuit», Pendlerinnen …, Tier-Tragetasche, Beintasche); alle `sort-herren-umhaengetaschen*`-Tags entfernt. Top 12 = Herren-Titel, ≥2 Bilder, CHF 24–120, Vielfalt Leder/Canvas/Stoff.
+- Kanarien im Selbsttest: «PS4» bleibt (nur PS5 raus), «Damen und Herren», «Hüft» ≠ Hunde, «Kettenschloss», «Samtweich». Rücklesen 0 Rest (Index hinkt ~1 min: erster Rücklese-Durchgang sah noch 13), Top 12 exakt. WebFetch: pc-gaming «141 Artikel», 1. Glowing Gaming Maus; Taschen 1. Herren Retro Crazy Horse.
+- **Offen (nicht angefasst):** Filter zeigen weiter Produkttyp «Büro & Home Office»/«Wohnen & Deko»/«Haushalt & Wohnen» und Kategorie «Heim & Garten» — das sind ECHTE Gaming-Artikel mit falschem Typ/Kategorie (NS21-Gamepad = Home & Garden); Typen schreiben produkttyp_vereinheitlichen/buero_korb_typ → eigene Klasse. Damen-Tag `sort-damen-umhaengetaschen` steht an 425 der Herren-Taschen (Mehrfach-Zuordnung, gewollt?).
+- Sicherung `dropship/_landeseiten_saeubern_vor_1612.json` (Tags + alte Reihenfolge), Rückweg `SCHARF=1 … --zurueck`.
+
 ## 2026-12-16 🖨️ Druck-Lieferzeit im Produkttext folgt jetzt der Kasse (Folgeaufgabe 19, dropship/DRUCK-LIEFERZEIT-1612.md)
 - **Gemessen:** 472 aktive Druck-Produkte trugen im Kopfblock (ls-liefer, data-tier pod) und im Metafeld custom.lieferzeit «7–14 Werktage»; nur 47 liegen im Profil «Druck auf Bestellung» (luxe.druck_profil_ids), 425 im General profile, wo Kasse und Lieferbox 10–20 rechnen. (Die alte Zahl 501 zählte Entwürfe mit.)
 - **Ursache:** vier Schreiber kannten nur den Tag-Bezugsweg «pod» = 7–14; `versandaussagen_wahrheit.py` schreibt alle 3 Tage JEDEN Kopfblock live neu und hätte jede Einzelkorrektur zurückgeholt.
