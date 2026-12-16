@@ -165,3 +165,4 @@ F726BDBE-70A8-4C80-8962-6BF8DEA4E618	2026-12-14	schnitt 4: PRUEFUNG: Loop-Naht 1
 1760125925909336064	2026-12-14	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 11 lateinische Woerter (align, bracelet, circle, halfa, here, keyhole))
 1409438231606464512	2026-12-14	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Fremdpreis ($4))
 A317CC92-A955-4F15-95E7-8E9059A8CDAB	2026-12-15	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 8 lateinische Woerter (hote, hotel, nina, sell, ship, sour))
+1383289965718409216	2026-12-16	schnitt 4: PRUEFUNG: Schnittversatz [0, 3, 0, 0, 0, 0, 0, 0, 0, 0] (Soll -1..1)
