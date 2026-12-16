@@ -21220,3 +21220,4 @@ off-shoulder-a-linien-minikleid-612300	2608051356561612900	16	10.09	ok	landeseit
 geblumtes-v-ausschnitt-volant-kleid-mit-raffun-637800	2608051315231638400	16	7.80	ok	landeseite
 elegantes-langes-hemdblusenkleid-mit-ausgestel-620400	2608051007511621000	16	11.55	ok	landeseite
 kariertes-hemd-fur-damen-herbst-winter-606400	2608050915091607400	16	13.03	ok	landeseite
+off-shoulder-langarmshirt-mit-print-601600	2607310355041602600	16	6.96	ok	landeseite
