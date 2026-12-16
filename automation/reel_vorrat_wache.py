@@ -143,14 +143,33 @@ def bild_deckel_heute(pfad=LEDGER, jetzt=None):
         return None
 
 
-def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None, index_h=None):
+def bild_tagesbedarf(pfad=NETZE_AUS, jetzt=None, takt=None):
+    """16.12.2026: Bild-Reels, die die Poster je Tag verbrauchen (bild_reel_auswahl.tagesbedarf inkl. Ersatz-Slots, Netz-Stand wie die Poster). None = Stand
+    unbrauchbar (fail-closed: dann nehmen die Poster keine Bild-Reels, ein Bild-Bedarf existiert nicht)."""
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        d = json.load(open(pfad, encoding="utf-8"))
+        t = datetime.datetime.fromisoformat(str(d.get("zeit", "")).replace("Z", "+00:00"))
+    except Exception:
+        return None
+    if (jetzt - t).total_seconds() > MAX_STAND_ALTER_H * 3600 or not d.get("lernen_gelesen"):
+        return None
+    try:
+        return _bra.tagesbedarf(tuple(d.get("aus") or ()), takt, tuple(d.get("ersatz") or ()))
+    except Exception:
+        return None
+
+
+def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None, index_h=None, bild_bedarf=None):
     soll24 = sum(bedarf(24, takt).values())
     ist24 = sum(z["gepostet"].values())
     cj = z["cj"] + z["sonst"]
     fehl, bed = luecke(cj, z["bild"], aus, stunden, takt)
     zu_wenig = ist24 < MIN_ANTEIL * soll24
     index_alt = index_h is not None and index_h > INDEX_MAX_H
-    warn = fehl > 0 or zu_wenig or index_alt
+    # 16.12.2026 (Auftrag «Bild-Reel-Vorrat»): Vorrat an Bild-Reels muss ≥ 1 Tagesbedarf sein — die 12-h-Lücke allein meldete erst, wenn es schon brannte.
+    bild_knapp = bild_bedarf is not None and z["bild"] < bild_bedarf
+    warn = fehl > 0 or zu_wenig or index_alt or bild_knapp
     haken = not warn and ist24 >= soll24        # 08.12.2026: Haken nur bei erreichtem Soll UND ohne Warnung (eine ⚠️-Zeile trägt nie einen Haken)
     je_kanal = " · ".join(f"{k} {v}" for k, v in z["gepostet"].items())
     teile = [f"ready {cj + z['bild']} postbar (cj {cj} · bild {z['bild']})" + (f" + {z['tot']} Zombie(s), Medium schon gepostet" if z["tot"] else ""),
@@ -160,6 +179,8 @@ def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None, index_h=None)
         teile.append("Bild-Reels nicht auf " + "/".join(sorted(aus)) + (f" ({grund})" if grund else ""))
     if "instagram" in aus and cj < bedarf(stunden, takt)["instagram"]:
         teile.append("IG/FB hängt allein an CJ-Video-Reels (Quelle leer) → Betreiber: Bild-Reels auch auf Facebook/Instagram?")
+    if bild_bedarf is not None:
+        teile.append(f"Bild-Vorrat {z['bild']} " + (f"< Tagesbedarf {bild_bedarf} ⚠️" if bild_knapp else f"≥ Tagesbedarf {bild_bedarf}"))
     if deckel:
         teile.append(f"Bild-Deckel heute {deckel[0]} ready/{deckel[1]} Renders")
     if index_alt:
@@ -270,6 +291,19 @@ def test():
            (si.startswith("⚠️"), "Index-Stand älter als 48 h ⚠️ (111 h" in si, "✓" in si), (True, True, False))
     gleich("Index 47 h → still (Zeile wie ohne Index)", zeile(z9, {"instagram"}, "", takt=T, index_h=47), s9)
     gleich("Index unbekannt (None) → keine Index-Zeile", "Index-Stand" in zeile(z9, {"instagram"}, "", takt=T), False)
+    # --- 16.12.2026 (Auftrag «Bild-Reel-Vorrat»): Bild-Vorrat gegen Tagesbedarf --------------------------------------------------------------
+    sb = zeile(z9, {"instagram"}, "", takt=T, bild_bedarf=7)
+    gleich("Bild-Vorrat unter Tagesbedarf → ⚠️ + «< Tagesbedarf 7 ⚠️», kein Haken",
+           (sb.startswith("⚠️"), f"Bild-Vorrat {z9['bild']} < Tagesbedarf 7 ⚠️" in sb, "✓" in sb), (True, True, False))
+    gleich("Bild-Vorrat ≥ Tagesbedarf → keine Bild-Warnung", "< Tagesbedarf" in zeile(dict(z9, bild=7), {"instagram"}, "", takt=T, bild_bedarf=7), False)
+    gleich("Bild-Bedarf unbekannt (None) → Zeile wie bisher", zeile(z9, {"instagram"}, "", takt=T, bild_bedarf=None), s9)
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "n.json")
+        json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": True, "kanaele": ["tiktok", "youtube", "instagram", "facebook"],
+                   "aus": ["instagram", "youtube"], "ersatz": ["youtube", "instagram"]}, open(p, "w"))
+        gleich("Lage 16.12.: Bild-Tagesbedarf = TikTok 4 + IG/FB 2 + YouTube-Ersatz 1 = 7", bild_tagesbedarf(p, jetzt, T), 7)
+        json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": False, "aus": []}, open(p, "w"))
+        gleich("ohne Lernstand → None (fail-closed, kein Bild-Bedarf)", bild_tagesbedarf(p, jetzt, T), None)
     print("TEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"BESTANDEN ({n[0]} Prüfungen)"))
     return 1 if f else 0
 
@@ -288,7 +322,8 @@ def main(argv):
         gepostet = {l.strip().lower() for l in open(POSTED, encoding="utf-8") if l.strip()}
     except OSError:
         gepostet = frozenset()
-    print(zeile(zaehlen(zeilen, jetzt, gepostet), aus, grund, bild_deckel_heute(jetzt=jetzt), index_h=index_alter_h(jetzt=jetzt)))
+    print(zeile(zaehlen(zeilen, jetzt, gepostet), aus, grund, bild_deckel_heute(jetzt=jetzt), index_h=index_alter_h(jetzt=jetzt),
+                bild_bedarf=bild_tagesbedarf(jetzt=jetzt)))
     return 0
 
 

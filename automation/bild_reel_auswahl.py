@@ -32,6 +32,7 @@ A/B-TEST (Gutachten R2, Schritte 4–6):
     SEIT 03.12.2026 NACH BEDARF: MAX_TAG = Posts je Tag der Kanäle, die Bild-Reels bekommen dürfen (24 / Takt aus social_autopilot.sh, gesperrte Netze ohne),
     begrenzt auf 3..5, RENDER_TAG = 8; ENV gewinnt; ohne gelesenen Lernstand FAIL-CLOSED auf die Untergrenze 3 (wie die Poster). Anlass (GEMESSEN 03.12. 12:00 UTC): ready 3, in 24 h 4 Posts statt 9 nach Takt, CJ-Video-Quelle 0 Kandidaten,
     Deckel schon um 06:30 UTC erreicht — der im Kopf geplante Schritt «nach dem Test MAX_TAG/RENDER_TAG hochsetzen» war nie getan (Test seit 14.10. vorbei).
+    SEIT 16.12.2026: MAX_TAG = Bedarf INKL. Ersatz-Slots + PUFFER 2, begrenzt 3..10; RENDER_TAG = aufrunden(MAX_TAG / 0.65) ≤ 16 (Begründung bei DECKEL_MAX unten).
     Vorrats-Tor: liegen ≥ MAX_TAG POSTBARE Bild-Reels in der Queue (ready und Medium nicht im Posted-Ledger), wird nicht weiter gebaut (Poster stehen still → kein Haufen).
     Jury-Schutz: nach dem ersten «kein-urteil» endet der Lauf (Gemini 402, Groq-Gratiskontingent leer: weitere Renders wären Ausschuss).
   - Dauer 7–10 Tage ab 14.10.2026: je Plattform (TikTok, YouTube, IG) 10 Bild- gegen 10 Video-Reels. Das Merkmal quelle:bild|video
@@ -58,7 +59,7 @@ Aufrufe:
   python3 automation/bild_reel_auswahl.py --stand                           # Tageszähler, Jury-Quote, Abbruch-Prüfung
   python3 automation/bild_reel_auswahl.py --selbsttest                      # Kanarien ohne Netz
 Exit: 0 ok (auch «Deckel erreicht» / «nichts zu tun»), 1 Fehler, 5 Abbruchregel greift.
-ENV: MAX_TAG (Vorgabe nach Bedarf, 3..5) · RENDER_TAG (Vorgabe 8) · STIMME_ANTEIL (Runner: 0.5 mit Azure-Schlüssel, sonst 0; ohne ENV gilt dieselbe Regel)
+ENV: MAX_TAG (Vorgabe nach Bedarf + Puffer 2, 3..10, seit 16.12.2026) · RENDER_TAG (Vorgabe aufrunden(MAX_TAG / 0.65), höchstens 16) · STIMME_ANTEIL (Runner: 0.5 mit Azure-Schlüssel, sonst 0; ohne ENV gilt dieselbe Regel)
 """
 import argparse, csv, fcntl, json, math, os, re, socket, subprocess, sys, time
 from datetime import datetime, timezone
@@ -78,6 +79,17 @@ LERNEN = os.path.join(REPO, "social", "_lernen.json")
 BILD_REEL = os.path.join(HIER, "reel", "bild_reel.py")
 # Tagesdeckel: seit 03.12.2026 NACH BEDARF (deckel() weiter unten), vorher fest 3 ready / 6 Renders. Die ENV-Variablen MAX_TAG/RENDER_TAG gewinnen wie bisher.
 DECKEL_MIN, DECKEL_MAX, RENDER_MAX = 3, 5, 8
+# 16.12.2026 DECKEL NACH GEMESSENEM BEDARF (Auftrag «Bild-Reel-Vorrat»): GEMESSEN 16.12. ~15 UTC reels_seed.csv 0 ready, CJ-Video-Quelle 0 Kandidaten,
+# Deckel 5/5 schon um 12:28 UTC voll, 24 h gepostet 12 (TikTok 8) — der Deckel 5 lag UNTER dem Verbrauch. Bedarf nach Takt (social_autopilot.sh) mit Netz-Stand
+# 16.12.: TikTok 4 + IG/FB-Slot 2 (Facebook regulär) + YouTube-Ersatz 1 (IG-Ersatz reitet im IG/FB-Slot mit, kein Extra-Reel) = 7/Tag.
+# MAX_TAG = Bedarf + PUFFER, damit sich ein Vorrat ≥ 1 Tag aufbaut (ready-Zeilen fallen nachträglich aus: preis-veraltet, produkt-nicht-aktiv).
+# Renders: GEMESSEN Ledger Dezember ready 40 von 57 Renders (70 %), seit Oktober 71/111 (64 %) → RENDER_QUOTE 0.65, RENDER_TAG = aufrunden(MAX_TAG / 0.65).
+# Rechenzeit: 1 Render ≈ 60–100 s (Ledger), 14 Renders ≈ 25 min/Tag, verteilt auf die Runner-Läufe (BILD_MAX je Lauf). Das Qualitätstor (Jury, Meisterwerk-Tor,
+# Kontaktbogen, Bild-Vorprüfung) bleibt unverändert; idempotent über das Ledger (jedes Produkt wird nach dem Bau sofort gemerkt).
+DECKEL_MAX, RENDER_MAX = 10, 16
+PUFFER = 2
+RENDER_QUOTE = 0.65
+ERSATZ_MAX_TAG = 1    # wie automation/lib/bild_reel_netze.mjs ERSATZ_MAX_TAG
 TAKT_RUECKFALL = {"instagram": 12, "tiktok": 6, "youtube": 8}   # nur wenn autopilot_takt fehlt (Stand 03.12.2026)
 MIN_PREIS = 14.90
 MIN_BILDER = 3
@@ -342,26 +354,36 @@ def _takt(takt=None):
         return TAKT_RUECKFALL
 
 
-def tagesbedarf(aus=(), takt=None):
-    """Posts je Tag auf den Kanälen, die Bild-Reels bekommen dürfen = Summe aufrunden(24 / Takt); gesperrte Kanäle (netze_aus) zählen nicht.
-    Der Takt kommt aus social_autopilot.sh (autopilot_takt.py): TikTok 4 + YouTube 3 (+ IG/FB 2, solange dort erlaubt)."""
+def _slot(kanal):
+    """Kanal → Takt-Schlüssel (social_autopilot.sh): Instagram und Facebook teilen den Slot «instagram» (ein Poster, eine Zeile, zwei Netze)."""
+    return "instagram" if kanal in ("instagram", "facebook") else kanal
+
+
+def tagesbedarf(aus=(), takt=None, ersatz=()):
+    """Bild-Reels, die die Poster je Tag VERBRAUCHEN = Summe aufrunden(24 / Takt) der Slots, die Bild-Reels regulär nehmen; gesperrte Kanäle (netze_aus) zählen nicht.
+    Der Takt kommt aus social_autopilot.sh (autopilot_takt.py): TikTok 4 + YouTube 3 (+ IG/FB 2, solange dort erlaubt).
+    16.12.2026: dazu je Ersatz-Kanal (ersatz_netze) höchstens ERSATZ_MAX_TAG — aber nur, wenn sein Slot nicht schon regulär zählt (der IG-Ersatz reitet im
+    IG/FB-Slot mit, solange Facebook regulär nimmt: dieselbe Zeile, kein zweites Reel)."""
+    t = _takt(takt)
     # 16.12.2026: der Takt «instagram» ist der IG+FB-Slot — er braucht Bild-Reels, solange Instagram ODER Facebook sie nehmen darf.
-    return sum(math.ceil(24 / h) for k, h in _takt(takt).items() if not (k in aus and (k != "instagram" or "facebook" in aus)))
+    regulaer = {k for k in t if not (k in aus and (k != "instagram" or "facebook" in aus))}
+    ersatz_slots = {_slot(k) for k in ersatz if k in aus} - regulaer
+    return sum(math.ceil(24 / t[k]) for k in regulaer) + sum(min(ERSATZ_MAX_TAG, math.ceil(24 / t[k])) for k in ersatz_slots if k in t)
 
 
 def _ziffern(v):
     return re.fullmatch(r"[0-9]+", str(v if v is not None else "")) is not None
 
 
-def deckel(aus=(), env=None, takt=None):
-    """(MAX_TAG, RENDER_TAG). ENV MAX_TAG/RENDER_TAG gewinnt (nur ASCII-Ziffern, 0 = Stopp); sonst nach Bedarf: MAX_TAG = tagesbedarf, begrenzt auf
-    DECKEL_MIN..DECKEL_MAX, RENDER_TAG = RENDER_MAX. `aus=None` heisst «Netz-Stand unbekannt» und ist FAIL-CLOSED wie bei den Postern
+def deckel(aus=(), env=None, takt=None, ersatz=()):
+    """(MAX_TAG, RENDER_TAG). ENV MAX_TAG/RENDER_TAG gewinnt (nur ASCII-Ziffern, 0 = Stopp); sonst nach Bedarf: MAX_TAG = tagesbedarf + PUFFER (16.12.2026), begrenzt auf
+    DECKEL_MIN..DECKEL_MAX, RENDER_TAG = aufrunden(MAX_TAG / RENDER_QUOTE), höchstens RENDER_MAX. `aus=None` heisst «Netz-Stand unbekannt» und ist FAIL-CLOSED wie bei den Postern
     (lib/bild_reel_netze.mjs): alle Kanäle gesperrt → Untergrenze, nie das Maximum (sonst baut der Bauer Ware, die kein Poster nimmt)."""
     env = os.environ if env is None else env
     if aus is None:
-        aus = KANAELE
-    mx = int(env["MAX_TAG"]) if _ziffern(env.get("MAX_TAG")) else max(DECKEL_MIN, min(DECKEL_MAX, tagesbedarf(aus, takt)))
-    rd = int(env["RENDER_TAG"]) if _ziffern(env.get("RENDER_TAG")) else RENDER_MAX
+        aus, ersatz = KANAELE, ()      # fail-closed: auch kein Ersatz (die Poster nehmen dann gar keine Bild-Reels)
+    mx = int(env["MAX_TAG"]) if _ziffern(env.get("MAX_TAG")) else max(DECKEL_MIN, min(DECKEL_MAX, tagesbedarf(aus, takt, ersatz) + PUFFER))
+    rd = int(env["RENDER_TAG"]) if _ziffern(env.get("RENDER_TAG")) else min(RENDER_MAX, math.ceil(mx / RENDER_QUOTE))
     return mx, rd
 
 
@@ -916,11 +938,11 @@ def stand(ausgabe=True):
         print(f"WARNUNG: Netz-Stand nicht geschrieben ({e}) — die Poster nehmen Bild-Reels dann auf keinem Netz", file=sys.stderr)
     # 03.12.2026: Deckel folgt dem Bedarf der erlaubten Kanäle (ENV gewinnt). FAIL-CLOSED: ohne gelesenen Lernstand (oder bei OSError oben) nehmen die Poster
     # Bild-Reels auf KEINEM Netz — dann gilt die Untergrenze, nicht das Maximum.
-    MAX_TAG, RENDER_TAG = deckel(na["aus"] if na.get("lernen_gelesen") else None)
+    MAX_TAG, RENDER_TAG = deckel(na["aus"] if na.get("lernen_gelesen") else None, ersatz=na.get("ersatz") or ())
     ja = sum(1 for z in led if z[2] == "ready")
     nein = sum(1 for z in led if z[2] == "jury")
     if ausgabe:
-        print(f"BILD-REELS heute {heute}: {r}/{MAX_TAG} ready, {n}/{RENDER_TAG} Renders (Bedarf erlaubter Kanäle {tagesbedarf(na['aus'])}/Tag) · gesamt ready {ja}, Jury nein {nein}"
+        print(f"BILD-REELS heute {heute}: {r}/{MAX_TAG} ready, {n}/{RENDER_TAG} Renders (Bedarf {tagesbedarf(na['aus'], ersatz=na.get('ersatz') or ()) if na.get('lernen_gelesen') else 0}/Tag inkl. Ersatz, + Puffer {PUFFER}) · gesamt ready {ja}, Jury nein {nein}"
               f"{f' (Quote {ja / (ja + nein):.0%})' if ja + nein else ''} · {ab or 'keine Abbruchregel greift'}")
         q = lj.get("quelle_je_kanal") or {}
         if q:
@@ -1080,9 +1102,17 @@ def selbsttest():
     pr("Bedarf ohne Instagram UND Facebook: 4 + 3 = 7", tagesbedarf(("instagram", "facebook"), T) == 7)
     pr("16.12.: Bedarf ohne Instagram, Facebook erlaubt: IG/FB-Slot zählt (2 + 4 + 3 = 9)", tagesbedarf(("instagram",), T) == 9)
     pr("Bedarf nur YouTube: 3", tagesbedarf(("instagram", "facebook", "tiktok"), T) == 3)
-    pr("Deckel ohne Instagram/Facebook: 7 begrenzt auf 5 ready / 8 Renders", deckel(("instagram", "facebook"), {}, T) == (5, 8))
-    pr("Deckel nur YouTube erlaubt: 3 (Untergrenze)", deckel(("instagram", "facebook", "tiktok"), {}, T) == (3, 8))
-    pr("Deckel ohne erlaubten Kanal: Untergrenze 3", deckel(("instagram", "facebook", "tiktok", "youtube"), {}, T) == (3, 8))
+    pr("16.12.: Deckel ohne Instagram/Facebook: 7 + Puffer 2 = 9 ready / aufrunden(9 / 0.65) = 14 Renders", deckel(("instagram", "facebook"), {}, T) == (9, 14))
+    pr("16.12.: Deckel nur YouTube erlaubt: 3 + 2 = 5 / 8", deckel(("instagram", "facebook", "tiktok"), {}, T) == (5, 8))
+    pr("Deckel ohne erlaubten Kanal: Untergrenze 3 / 5", deckel(("instagram", "facebook", "tiktok", "youtube"), {}, T) == (3, 5))
+    pr("16.12.: Deckel alle Kanäle: 9 + 2 = 11 → Obergrenze 10 / 16", deckel((), {}, T) == (10, 16))
+    # 16.12.2026: Ersatz zählt zum Bedarf — Lage 16.12. (aus instagram+youtube, Facebook regulär, Ersatz youtube+instagram)
+    pr("16.12.: Bedarf Lage 16.12. = TikTok 4 + IG/FB 2 + YouTube-Ersatz 1 = 7 (IG-Ersatz reitet im IG/FB-Slot mit)",
+       tagesbedarf(("instagram", "youtube"), T, ("youtube", "instagram")) == 7)
+    pr("16.12.: Deckel Lage 16.12. = 7 + 2 = 9 ready / 14 Renders", deckel(("instagram", "youtube"), {}, T, ("youtube", "instagram")) == (9, 14))
+    pr("16.12.: Ersatz für nicht gesperrten Kanal zählt nicht doppelt", tagesbedarf(("youtube",), T, ("tiktok",)) == 6)
+    pr("16.12.: IG UND FB aus, IG-Ersatz → IG/FB-Slot +1 (nicht +2)", tagesbedarf(("instagram", "facebook"), T, ("instagram",)) == 8)
+    pr("16.12.: FAIL-CLOSED mit Ersatz-Liste → trotzdem Untergrenze (kein Ersatz ohne Stand)", deckel(None, {}, T, ("youtube", "instagram")) == (3, 5))
     # 16.12.2026: Facebook getrennt + Ersatz-Schwelle — Messung 16.12. (social/_lernen.json quelle_je_kanal)
     l16 = {"quelle_je_kanal": {"facebook bild": {"n": 11, "median_score": 90}, "facebook video": {"n": 84, "median_score": 16.5},
                                "instagram bild": {"n": 10, "median_score": 19.2}, "instagram video": {"n": 81, "median_score": 53},
@@ -1096,21 +1126,21 @@ def selbsttest():
     _d16 = netze_aus_schreiben(l16, _t)
     pr("Stand-Datei 16.12.: kanaele mit facebook, ersatz [youtube, instagram], Faktor 0.3",
        "facebook" in _d16["kanaele"] and _d16["ersatz"] == ["youtube", "instagram"] and _d16["ersatz_faktor"] == ERSATZ_FAKTOR == 0.3)
-    pr("FAIL-CLOSED: Netz-Stand unbekannt (aus=None) → Untergrenze 3, nie das Maximum", deckel(None, {}, T) == (3, 8))
+    pr("FAIL-CLOSED: Netz-Stand unbekannt (aus=None) → Untergrenze 3, nie das Maximum", deckel(None, {}, T) == (3, 5))
     pr("ENV gewinnt (MAX_TAG=2, RENDER_TAG=4)", deckel((), {"MAX_TAG": "2", "RENDER_TAG": "4"}, T) == (2, 4))
-    pr("ENV MAX_TAG=0 bleibt 0 (Stopp)", deckel((), {"MAX_TAG": "0"}, T) == (0, 8))
-    pr("ENV Unsinn / leer / «²» wird ignoriert, kein Absturz", deckel(("instagram",), {"MAX_TAG": "x", "RENDER_TAG": ""}, T) == (5, 8)
-       and deckel(("instagram",), {"MAX_TAG": "\u00b2"}, T) == (5, 8))
-    pr("Deckel nie über der Obergrenze 8 Renders (Kopf: «höchstens 8 Renders/Tag»)", deckel((), {}, T)[1] <= 8)
+    pr("ENV MAX_TAG=0 bleibt 0 (Stopp)", deckel((), {"MAX_TAG": "0"}, T) == (0, 0))
+    pr("ENV Unsinn / leer / «²» wird ignoriert, kein Absturz", deckel(("instagram",), {"MAX_TAG": "x", "RENDER_TAG": ""}, T) == (10, 16)
+       and deckel(("instagram",), {"MAX_TAG": "\u00b2"}, T) == (10, 16))
+    pr("Deckel nie über der Obergrenze 16 Renders (16.12.2026)", deckel((), {}, T)[1] <= 16)
     _modul = globals()["autopilot_takt"]
     class _Kaputt:
         @staticmethod
         def takt_stunden():
             raise OSError("weg")
     globals()["autopilot_takt"] = _Kaputt
-    kaputt_ok = deckel(("instagram",), {}) == (5, 8)
+    kaputt_ok = deckel(("instagram",), {}) == (10, 16)
     globals()["autopilot_takt"] = None
-    fehlt_ok = deckel(("instagram",), {}) == (5, 8)
+    fehlt_ok = deckel(("instagram",), {}) == (10, 16)
     globals()["autopilot_takt"] = _modul
     pr("Takt-Quelle kaputt oder Modul fehlt → Rückfalltabelle, kein Absturz", kaputt_ok and fehlt_ok)
     # Postbarer Vorrat: ready UND Medium noch nicht im Posted-Ledger (Zombie-Fall 03.12.: cjreel seit 58 Tagen «ready», Medium längst gepostet)

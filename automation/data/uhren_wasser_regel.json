@@ -73,5 +73,28 @@
     "Herren-Wasseruhr",
     "30 m Wassertest"
   ],
-  "_ersatz": "Ersatz-Text im Python-Stil (\\\\2); der JS-Leser macht daraus $2."
+  "_ersatz": "Ersatz-Text im Python-Stil (\\\\2); der JS-Leser macht daraus $2.",
+  "satz_weg": [
+    [
+      "\\b(ist|sind)\\s+(zudem\\s+|auch\\s+)?wasser(dicht|fest|resistent|abweisend)\\s+und\\s+",
+      ""
+    ],
+    [
+      "\\s+und\\s+wasser(dicht|fest|resistent|abweisend)\\b(?!\\s*(bis|zu|von|\\d))",
+      ""
+    ],
+    [
+      "\\bwasser(dicht|fest|resistent|abweisend)\\s+und\\s+(?=[a-zäöü])",
+      ""
+    ],
+    [
+      "^\\s*wasser(dicht|fest|resistent|abweisend)\\w*\\s*(und|&|,)\\s+",
+      ""
+    ],
+    [
+      "\\s*(,|und|&)\\s*wasser(dicht|fest|resistent|abweisend)\\w*\\s*$",
+      ""
+    ]
+  ],
+  "_satz_weg": "Reihenfolge: Attribut weg (attribut_weg), dann diese Muster; bleibt eine Aussage, fällt der Satz bzw. Stichpunkt."
 }

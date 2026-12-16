@@ -45,6 +45,7 @@ VERNEINT = re.compile(REGEL["verneint"], re.I)
 KEIN = re.compile(REGEL["kein_anspruch"], re.I)
 ATTR_WEG = re.compile(REGEL["attribut_weg"], re.I)
 TITEL_WEG = [(re.compile(a, re.I), b) for a, b in REGEL["titel_weg"]]
+SATZ_WEG = [(re.compile(a, re.I), b) for a, b in REGEL["satz_weg"]]
 ANSPRUCH_FR = re.compile(REGEL["anspruch_fr"], re.I)
 VERNEINT_FR = re.compile(REGEL["verneint_fr"], re.I)
 
@@ -243,8 +244,13 @@ def satz_saeubern(s, fr=False):
         return s
     if not fr:
         n = ATTR_WEG.sub("", s)
-        if n != s and not anspruch(klartext(n)):
-            return n[0].upper() + n[1:] if n and n[0].islower() and s[:1].isupper() else n
+        for rx, neu in SATZ_WEG:
+            if not anspruch(klartext(n)):
+                break
+            n = rx.sub(neu, n)
+        n = n.strip()
+        if n != s.strip() and klartext(n) and not anspruch(klartext(n)):
+            return n[0].upper() + n[1:] if n and n[0].islower() and s.strip()[:1].isupper() else n
     return ""
 
 
@@ -267,7 +273,13 @@ def html_neu(h, zustand, fr=False, erzwingen=False):
     vorher = h
 
     def li(m):
-        return "" if anspruch(klartext(m.group(1)), fr) else m.group(0)
+        if not anspruch(klartext(m.group(1)), fr):
+            return m.group(0)
+        if not fr and not re.search(r"<", m.group(1)):
+            n = satz_saeubern(m.group(1).strip())
+            if n and len(klartext(n)) >= 4:
+                return m.group(0).replace(m.group(1), n[0].upper() + n[1:])
+        return ""
     h = re.sub(r"<li[^>]*>(.*?)</li>\s*", li, h, flags=re.S)
     h = re.sub(r"(<h[34][^>]*>[^<]*</h[34]>\s*)?<ul[^>]*>\s*</ul>", "", h)
 
@@ -682,6 +694,12 @@ def selbsttest():
     ok(not r and "keinen Wasserschutz" in nn and "Leicht und wasserdicht" not in nn, "nichts belegt → Satz weg, ehrlicher Satz")
     hx = '<p>Ohne Wasser.</p><p>Diese Uhr ist nicht wasserdicht.</p>'
     ok(html_neu(hx, {"art": "keine"})[0] == hx, "verneinte Aussage bleibt unberührt")
+    for a_, b_ in [("Sie ist wasserdicht und verfügt über Leuchtzeiger.", "Sie verfügt über Leuchtzeiger."),
+                   ("Das Gehäuse ist robust und wasserdicht, während das Mineralglas schützt.", "Das Gehäuse ist robust, während das Mineralglas schützt."),
+                   ("Die Uhr ist bis 30 Meter wasserdicht.", ""), ("Dank ihrer Wasserdichtigkeit ist sie perfekt fürs Schwimmen geeignet.", "")]:
+        ok(satz_saeubern(a_) == b_, f"Satz «{a_}» → «{satz_saeubern(a_)}»")
+    nl, _, _ = html_neu("<ul><li>Wasserdicht und leuchtende Zeigeranzeige</li><li>Quarzwerk, wasserdicht</li><li>Wasserdicht bis 30 m</li></ul>", {"art": "keine"})
+    ok("<li>Leuchtende Zeigeranzeige</li>" in nl and "<li>Quarzwerk</li>" in nl and "30 m" not in nl, f"Stichpunkte: {nl}")
     hk = ('<h4>Glas, Krone und Wasserschutz</h4><p>Mineralglas. Beim Wasserschutz sind 30 m angegeben.</p><h4>Schutz gegen Wasser, aber kein Tauchgerät</h4>'
           '<p>Die Uhr ist bis 30 M wasserresistent.</p><h4>Leuchten und Wasser</h4><p>Leuchtzeiger.</p>')
     nk, _, r = html_neu(hk, {"art": "wert", "m": 30})
@@ -711,6 +729,7 @@ def mutationen():
         ("t = KEIN.sub(\" \", t)", "t = t"),
         ("werte = [w for w in werte if 10 <= w <= 300]", "werte = [w for w in werte if 0 <= w]"),
         ("        n = ATTR_WEG.sub(\"\", s)", "        n = s"),
+        ("        for rx, neu in SATZ_WEG:", "        for rx, neu in []:"),
     ]
     tot = 0
     for a, b in proben:

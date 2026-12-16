@@ -284,6 +284,7 @@ const W_ANSPRUCH = new RegExp(WASSER.anspruch, 'gi');
 const W_VERNEINT = new RegExp(WASSER.verneint, 'gi');
 const W_KEIN = new RegExp(WASSER.kein_anspruch, 'gi');
 const W_ATTR = new RegExp(WASSER.attribut_weg, 'gi');
+const W_SATZ = WASSER.satz_weg.map(([a, b]) => [new RegExp(a, 'i'), b]);
 const W_TITEL = WASSER.titel_weg.map(([a, b]) => [new RegExp(a, 'gi'), b.replace(/\\(\d)/g, '$$$1')]);
 export const wasserAnspruch = (t) => { const s = kKlar(t).replace(W_VERNEINT, ' ').replace(W_KEIN, ' '); W_ANSPRUCH.lastIndex = 0; return W_ANSPRUCH.test(s); };
 export function wasserTitel(t) {
@@ -296,15 +297,22 @@ export function wasserTitel(t) {
 }
 function wSatz(s) {
   if (!wasserAnspruch(s)) return s;
-  const n = s.replace(W_ATTR, '');
-  return (n !== s && !wasserAnspruch(n)) ? n : '';
+  let n = s.replace(W_ATTR, '');
+  for (const [rx, b] of W_SATZ) { if (!wasserAnspruch(n)) break; n = n.replace(rx, b); }
+  n = n.trim();
+  if (n === s.trim() || !kKlar(n) || wasserAnspruch(n)) return '';
+  return (/^[a-zäöü]/.test(n) && /^[A-ZÄÖÜ]/.test(s.trim())) ? n[0].toUpperCase() + n.slice(1) : n;
 }
 export function wasserSicher(o) {
   if (!o || !W_UHR.test(`${o.title || ''}`)) return o;
   if (o.title) o.title = wasserTitel(o.title);
   if (!o.html) return o;
   let h = String(o.html);
-  h = h.replace(/<li[^>]*>([\s\S]*?)<\/li>\s*/gi, (m, i) => (wasserAnspruch(i) ? '' : m));
+  h = h.replace(/<li[^>]*>([\s\S]*?)<\/li>\s*/gi, (m, i) => {
+    if (!wasserAnspruch(i)) return m;
+    const n = /</.test(i) ? '' : wSatz(i.trim());
+    return n && kKlar(n).length >= 4 ? m.replace(i, n[0].toUpperCase() + n.slice(1)) : '';
+  });
   h = h.replace(/(<h[2-5][^>]*>)([\s\S]*?)(<\/h[2-5]>)/gi, (m, a, i, z) => {
     if (!/wasser|tauch|schwimm/i.test(kKlar(i))) return m;
     const rest = kKlar(i).split(/,\s*|\s+und\s+/).filter(x => x.trim() && !/wasser|tauch|schwimm/i.test(x));

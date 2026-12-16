@@ -133,7 +133,7 @@ while true; do
   # 23.09.: LAUTHEIT_2PASS=1 — der einstufige Weg schrieb AAC 96 kHz Mono (loudnorm gibt 192 kHz aus); zweistufig = -14 LUFS, 48 kHz Stereo.
   # 13.12.2026: Bild-Reels ZUERST (0 CJ-Aufrufe). Vorher kamen sie nach dem CJ-Motor, der bei ~stündlichen Container-Neustarts
   # nie fertig wurde → 0 Bild-Reels, 0 Posts in 24 h (reel_vorrat_wache: ready 0, TikTok erlaubt, Deckel 0/4).
-  timeout 2400 python3 automation/bild_reel_auswahl.py --scharf --max "${BILD_MAX:-2}" 9>&- || true
+  timeout 2400 python3 automation/bild_reel_auswahl.py --scharf --max "${BILD_MAX:-3}" 9>&- || true   # 16.12.2026: 3 je Lauf (Deckel 9/Tag, ~5 Läufe/Tag gemessen)
   # 13.12.2026 (Auftrag «reelindex»): Index VOR den CJ-Motor — nur wenn älter als INDEX_MAX_H (48 h) und nicht im Vorrang-Fenster.
   _alter=$(index_alter_h dropship/_cj_video_index.json)
   _fenster=0; { source automation/cj_vorrang_fenster.sh && cj_vorrang_zeit; } 2>/dev/null && _fenster=1

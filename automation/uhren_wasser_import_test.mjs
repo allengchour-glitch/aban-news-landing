@@ -20,6 +20,8 @@ ok(!wasserAnspruch(o.html), 'Freitext ohne Aussage: ' + o.html);
 ok(o.html.includes('Die Uhr leuchtet im Dunkeln.') && o.html.includes('<li>Leuchtzeiger</li>') && o.html.includes('<h4>Glas</h4>'), 'Rest bleibt: ' + o.html);
 const fl = wasserSicher({ title: 'Wasserflasche aus Edelstahl', html: '<p>Wasserdicht verschliessbar, 750 ml.</p>' });
 ok(fl.html.includes('Wasserdicht'), 'keine Uhr → unverändert');
+const li = wasserSicher({ title: 'Herrenuhr Quarz', html: '<p>Sie ist wasserdicht und verfügt über Leuchtzeiger aus Metall, dazu ein Gehäuse aus Edelstahl mit 42 mm Durchmesser.</p><ul><li>Wasserdicht und leuchtende Zeigeranzeige</li><li>Quarzwerk, wasserdicht</li></ul>' });
+ok(li.html.includes('<p>Sie verfügt über Leuchtzeiger') && li.html.includes('<li>Leuchtende Zeigeranzeige</li>') && li.html.includes('<li>Quarzwerk</li>'), 'Satz-/Stichpunkt-Chirurgie wie Python: ' + li.html);
 const tp = textPolieren({ title: 'Wasserfeste Damenuhr mit Lederarmband', html: '<p>Für den Alltag im Büro zeigt diese Quarzuhr die Zeit klar an und ist dabei angenehm leicht am Handgelenk zu tragen. Sie ist wasserfest. Das Armband ist aus PU-Leder und 20 mm breit, die Schliesse aus Edelstahl.</p><ul><li>Quarzwerk</li><li>Wasserfest</li><li>Leuchtzeiger</li></ul>' });
 ok(tp.title === 'Damenuhr mit Lederarmband' && !wasserAnspruch(tp.html), 'textPolieren hängt wasserSicher ein');
 ok(copyPrompt({ nameEn: 'x', feats: 'y', kat: 'z' }).includes('Bei Uhren KEINE Aussagen zum Wasserschutz'), 'Prompt-Regel');
