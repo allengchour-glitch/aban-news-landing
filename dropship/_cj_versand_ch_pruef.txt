@@ -21054,3 +21054,14 @@ offroad-fahrzeug-stossstangenhalterung-614400	2508150912401614700	16	7.43	ok	lan
 mikrofon-erweiterungshalterung-fur-selfie-stic-621000	2508140849261621200	16	4.60	ok	landeseite
 kondensatormikrofon-v8s-mit-stimmwandler-602800	2508140109481603000	7	25.36	ok	landeseite
 winkelokular-fur-leica-vermessungsinstrumente-612600	2508130608541612900	16	7.43	ok	landeseite
+samt-top-mit-kapuze-und-kordelzug-602200	2608030206511603100	16	9.63	ok	landeseite
+retro-sweatshirt-mit-streifen-und-stickerei-634000	2607200135341634400	16	13.03	ok	landeseite
+loose-fit-langarm-top-mit-tunnelzug-600400	2607180814301601000	16	9.63	ok	landeseite
+kapuzenpullover-mit-kordelzug-und-knopfen-608500	2607160129091609800	16	10.55	ok	landeseite
+kapuzenpullover-strickpullover-624600	2607140736221625400	16	11.48	ok	landeseite
+waffelstrick-v-ausschnitt-langarm-sweatshirt-628800	2607091325221629600	16	11.31	ok	landeseite
+midilanger-jupe-mit-kordelzug-620700	2608040625121621400	16	11.64	ok	landeseite
+sommerlicher-a-linien-jupe-mit-tupfenmuster-636600	2608030850391637300	16	7.80	ok	landeseite
+high-waist-cordrock-aus-feincord-602900	2608030532111603600	16	9.94	ok	landeseite
+dunner-high-waist-midi-rock-aus-eisseide-628400	2608030518471629300	16	9.29	ok	landeseite
+eleganter-fishtail-rock-im-retro-stil-617100	2608010822061617800	16	11.64	ok	landeseite
