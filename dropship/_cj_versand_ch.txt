@@ -2985,3 +2985,39 @@ gid://shopify/Product/15503284175233	ok	Magnetische Toast-Aufbewahrungsbox für 
 gid://shopify/Product/15510331752833	ok	Multifunktionaler Elektromagnetischer Induktionstester
 gid://shopify/Product/16606124376455	ok	Styling-Spray Flasche 20×9,5 cm
 gid://shopify/Product/16607079334279	ok	NdFeB Magnet 14x2 mm – Hochmagnetische Stärke
+gid://shopify/Product/16608156287367	ok	Antimagnetische dreifach faltbare Damen-Kartentasche
+gid://shopify/Product/16612740628871	ok	Magnetische Edelstahl-Futternapf mit Nackenstütze
+gid://shopify/Product/16612741874055	ok	Magnetischer Haltungskorrektor für Rücken
+gid://shopify/Product/16612791550343	ok	Smartwatch-Armband aus Silikon mit Magnetverschluss
+gid://shopify/Product/16654367293831	ok	Magnetische Wimpern ohne Kleber
+gid://shopify/Product/16656662561159	ok	Leder-Geldklammer mit Magnet
+gid://shopify/Product/16767469355399	ok	Magnetisches Wireless-Ladegerät für Smartwatch
+gid://shopify/Product/16776590328199	ok	Tee-Glas mit Magnetfilter und Lederhülle
+gid://shopify/Product/16790730703239	ok	Matte Flüssig-Lippenstifte im Geschenkset · 6 Stück
+gid://shopify/Product/16800047530375	ok	Wimpern mit Magnet-Technologie, wiederverwendbar
+gid://shopify/Product/16804505059719	ok	Haarspray-Set für dünne Haare – 25 g pro Farbe
+gid://shopify/Product/16804679713159	ok	Magnetisches Gesichts-Massage-Set mit 3 Aufsätzen
+gid://shopify/Product/15447580082561	ok	Magnetarmband aus Rotkupfer
+gid://shopify/Product/15447866507649	ok	Tragbares magnetisches Wireless-Ladegerät mit Kabel
+gid://shopify/Product/15448828838273	ok	Haarmaske & Batana-Öl Pflegeset
+gid://shopify/Product/15448983175553	ok	Kabelloser Tür- und Fenster-Magnetsensor
+gid://shopify/Product/15449027641729	ok	Magnetischer Türvorhang – Mücken- & Insektenschutz
+gid://shopify/Product/15449078923649	ok	Magnetischer Türvorhang, schwarz
+gid://shopify/Product/15449078989185	ok	Magnetischer Türvorhang mit Insektenschutz
+gid://shopify/Product/15449079349633	ok	Magnetischer Türvorhang – Insektenschutz ohne Bohren
+gid://shopify/Product/15449079382401	ok	Magnetischer Insektenschutz-Türvorhang
+gid://shopify/Product/15449079644545	ok	Magnetischer Fliegengittervorhang für Türen
+gid://shopify/Product/15449079677313	ok	Magnetischer Türvorhang, atmungsaktiv, braun
+gid://shopify/Product/15449079775617	ok	Magnetischer Fliegenvorhang – Weiss gestreift
+gid://shopify/Product/15449079841153	ok	Magnetischer Fliegengitter-Vorhang mit Streifen
+gid://shopify/Product/15449479152001	ok	Magnetische Fliegengitter-Tür
+gid://shopify/Product/15449489310081	ok	Magnetische Wimpern Set
+gid://shopify/Product/15450848723329	ok	2-in-1 Öl-Sprühflasche für Küche & BBQ
+gid://shopify/Product/15451639939457	ok	JAKEHOE Lüfter-Reinigungsspray
+gid://shopify/Product/15453771301249	ok	Doppel-Tier Spray-Humidifier
+gid://shopify/Product/15465983476097	ok	Kupferarmband für Herren mit Magnetverschluss
+gid://shopify/Product/15479419765121	ok	Kabelloses Lavalier-Mikrofon mit Magnetclip
+gid://shopify/Product/15481260048769	ok	Magnetisches Smartwatch-Ladegerät mit Trageschlaufe
+gid://shopify/Product/15493085200769	ok	Magnetische Universalhalterung für Velo-Handy
+gid://shopify/Product/15493837455745	ok	Magnetischer Kaffeepulver-Verteiler
+gid://shopify/Product/15494856114561	ok	Kupferarmband mit Zirkon und Magneten

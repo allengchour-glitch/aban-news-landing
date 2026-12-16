@@ -1,31 +1,44 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-16 08:26 UTC, Stand 2026-12-16 08:32 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-16 08:26 UTC, Stand 2026-12-16 08:36 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'807**
-- Optionen mit englischen Werten (Kandidaten): 29
+- Produkte gesehen: **4'251**
+- Optionen mit englischen Werten (Kandidaten): 143
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 143
+- Werte mit unbekanntem Wort (unverändert): 359
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 1
+- übersprungen «kollision-nach-uebersetzung»: 11
+- übersprungen «kleidungsstueck-im-wert»: 5
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
 > Zwei verschiedene Kleidungsstücke in EINER Option, oder ein Kleidungsstück, das nicht zum Titel passt. Beispiel Jeansjacke: «Blue Coat» / «Blue Pants» — die zweite «Farbe» ist eine Hose. Entscheid am Bild und Preis: Option umbenennen (z. B. «Artikel»: Jacke/Hose) oder Variante entfernen.
 
 - `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** · 1 Sitzungen/30 T — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
+- `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-100 | coat-110 | coat-120 | coat-130 | coat-140 | coat-150 | coat-Female S
+- `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
+- `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
 > Die Übersetzung ergäbe zwei gleichlautende Werte (meist «Blue» neben «Blau»). Zusammenlegen ist Sache von `farbwert_dubletten.py` bzw. eines Menschen.
 
-_keine_
-
+- `15447596302721` [Farbe] glanzendes-mini-kleid-mit-raffung-634500: Marineblaublau → Marineblau
+- `15447598268801` [Farbe] damen-kleid-mit-puffarmeln-und-taillengurtel-613900: Marineblaublau → Marineblau
+- `15447603413377` [Farbe] leinenhemd-kurzarm-loose-fit-fur-herren-613900: Marineblaublau → Marineblau
+- `15447603806593` [Farbe] casual-loose-fit-t-shirt-mit-zwei-taschen-628400: Marineblaublau → Marineblau
+- `15447603937665` [Farbe] herren-jacquard-polo-shirt-mit-reissverschluss-614101: Marineblaublau → Marineblau
+- `15447604658561` [Farbe] polo-shirt-kurzarm-slim-fit-pique-baumwolle-615000: Marineblaublau → Marineblau
+- `15447605510529` [Farbe] leinenhemd-langarmlig-fur-herren-624700: Marineblaublau → Marineblau
+- `15447606198657` [Farbe] jacquard-polo-shirt-mit-reverskragen-602400: Marineblaublau → Marineblau
+- `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
+- `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
+- `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -58,5 +71,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `⟨satzbau:praeposition⟩` 12, `modelle` 6, `snake` 6, `size` 6, `tea` 5, `zipper` 4, `pocket` 4, `bright` 4, `drei` 3, `elektrisch` 3, `bead` 3, `elephant` 3, `pure` 3, `hut` 3, `light` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `jane` 2, `eyre` 2, `fan` 2, `xiaoge` 2, `hammered` 2, `lagen` 2, `ball` 2, `base` 2, `breathing` 2, `pin` 2, `rimmed` 2, `horse` 2, `milk` 2, `bag` 2, `makeup` 2, `pinseltasche` 2, `diamant` 1, `star` 1, `schwimmmatte` 1, `four` 1, `paare` 1, `magic` 1, `color` 1, `mirror` 1, `electric` 1, `zippered` 1, `zwei` 1, `rabbit` 1, `including` 1, `balloon` 1, `car` 1, `background` 1, `bear` 1, `extended` 1, `packaginggray` 1, `kaki` 1, `obsidian` 1, `state` 1, `nail` 1, `tip` 1
+`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `⟨satzbau:praeposition⟩` 12, `tea` 11, `hat` 10, `insert` 9, `⟨satzbau:adjektiv-vor-nomen⟩` 8, `degrees` 8, `rope` 8, `hot` 7, `modelle` 6, `snake` 6, `size` 6, `waist` 6, `bright` 5, `milk` 5, `cherry` 5, `one` 5, `blossom` 5, `soft` 5, `zipper` 4, `pocket` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `ice` 4, `drei` 3, `light` 3, `elektrisch` 3, `bead` 3, `elephant` 3, `background` 3, `pure` 3, `hut` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `smoke` 3, `brushed` 3, `×` 3, `roman` 3, `rod` 3, `fog` 3, `deep` 3, `c6color` 3, `skin` 3, `haqing` 3, `melting` 3, `stk.` 2
 
