@@ -1,22 +1,13 @@
-# Titelprobe-Fein — Stand 2026-12-15 20:57 UTC
+# Titelprobe-Fein — Stand 2026-12-16 21:01 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 14 · gesetzt 14 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
 
-- 6 → Necklaces
-- 1 → Body Jewelry
-- 1 → Rings
-- 1 → Anklets
-- 1 → Jumpsuits & Rompers
-- 1 → Shirts & Tops
-- 1 → Belts
-- 1 → Jewelry Sets
-- 1 → Watches
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
 - Velours-Kolbenrock mit V-Ausschnitt
 
-## Ohne Treffer — bleibt grob (62)
+## Ohne Treffer — bleibt grob (61)
 
 - Ear-Cuffs «Papillon» – blauer Schmetterling  [G: Earrings]
 - Damen- und Kind-Freizeitanzug mit Print  [G: Activewear]
@@ -67,7 +58,6 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 14 · ges
 - RGB-Stehlampe mit Fernbedienung und Musikmodus  [G: Necklaces]
 - Eisen-Mond-Pendelleuchte  [G: Necklaces]
 - Paillettenkleid mit Fransen  [G: Necklaces]
-- Ladeband für Armbanduhr – 20 cm  [G: Bracelets]
 - Leder-Armmanschette mit Lebensbaum  [G: Bracelets]
 - Leidermansband mit gebundenem Design  [G: Bracelets]
 - Kupfer-Platin-Band mit Wind-Venom Design  [G: Bracelets]

@@ -21511,3 +21511,9 @@ quarzuhr-mit-silikonarmband-im-comic-stil-624300	2608061226011625100	7	5.77	ok	l
 chiffonkleid-mit-v-ausschnitt-taillenbetonung-613700	2608070947581614400	16	9.29	ok	landeseite
 spitzenkleid-mit-stickereien-in-a-linie-615900	2608070850591616900	16	9.40	ok	landeseite
 armelloses-minikleid-mit-rundhals-und-spaghett-602000	2608070736241604200	16	7.12	ok	landeseite
+damen-kleid-mit-puffarmeln-und-taillierung-621700	2608070722431622400	16	10.39	ok	landeseite
+tailliertes-a-linien-blumenkleid-mit-schlitz-628800	2608070629021629500	16	9.29	ok	landeseite
+damen-neckholder-badekleid-mit-blumenmuster-616900	2608070624381617500	16	7.43	ok	landeseite
+elegantes-armelloses-midi-kleid-aus-baumwolle-619600	2608070618511610200	16	8.49	ok	landeseite
+elegantes-bodycon-tragerkleid-603800	2608070616151604600	16	6.80	ok	landeseite
+bedrucktes-baumwollkleid-mittellang-locker-633600	2608070602151634100	16	9.29	ok	landeseite
