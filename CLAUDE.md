@@ -466,6 +466,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🔌 **Elektronik-Specs: `cj_specs.elektroZeilen()` liest Akku/Flugzeit/Reichweite/Bluetooth/Auflösung/IP/Anschluss (Pflicht-Einheit, «Herstellerangabe», Drohne im Lieferumfang); 149 Seiten über Konto 2, Top 50 mit Block 25 → 48, FR nur übersetzbare Zeilen.** `dropship/ELEKTRONIK-SPECS-1612.md`
 - 2026-12-16 · 🎄 **Vor Weihnachten: Kollektion `geschenke-ab-schweizer-lager` (632 CH-Lager, ohne Kostüme), weihnachten-2026 oben Geschenkkarte + CH-Lager, Produktseiten-Link «Am schnellsten» dorthin; KEIN «vor Weihnachten da»-Abzeichen (Datum AUS, #1059 unerfüllt). Rückbau ab 25.12. `--zurueck`.** `dropship/VOR-WEIHNACHTEN-1612.md`
 - 2026-12-16 · 🎬 **Video-Nachschub: Ausfall-Ledger stimmte (30/30), aber `_reel_tor_abgelehnt` sperrte 59 Produkte nach EINER Render-Prüfung → sperrt erst beim 2. Fehlschlag (Kandidaten 0→28). Sommerware Okt–Feb raus (`lib/sommerware.mjs`+`sommerware.py`, 50 Kanarien), 11 Sommer-Pins per ERSETZE_ID am selben Termin ersetzt.** `dropship/VIDEO-NACHSCHUB-1612.md`
 - 2026-12-16 · 🛒 **Merchant-Sperren: 35 Overlay-Produkte im Merchant, nur 19 in product.feedback; 54 von 126 Sperren betreffen Varianten, die es nicht mehr gibt. Klasse aus Merchant (`merchant_overlay_tausch.py`, Stand per HYPD), 10 Variantenbilder gesichtet und zugeschnitten (19/51 Angebote), Nachmessung 19.12.** `dropship/MERCHANT-SPERREN-1612.md`
@@ -480,7 +481,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🔗 **Fremde Ratgeber-Rückverweise: 112 von 858 Blöcken «Passend dazu im Ratgeber» entfernt (Wortfallen Wickel/Kleider/Lampe/Schnalle/Caps, Geschlecht, Kinder/Tier); Sperrliste `dropship/_ratgeber_rueckverweis_sperre.txt` + `themen_konflikt()` + täglicher Bestandswächter (`ratgeber_rueckverweis.py` WACHE=1). Reise-Gadgets passt (Adapter/Rucksack/Sonnenbrille), nur das T-Shirt war fremd.**
 - 2026-12-16 · 🚻 **Google-Geschlecht Mode: 334 aktive gegen den Titel korrigiert (Männer/Frauen auf unisex, Kleid/Rock/BH → female); Regel `lib/gender_titel.mjs` im Importer, Tageswächter `gender_aus_titel.py --pruefen` per Bulk (Titelsuche findet nur Wortanfänge).** Kanarien `lib/gender_titel_faelle.json`
 - 2026-12-16 · 🧹 **ChatGPT-Landeseiten gesäubert: pc-gaming aktiv 149→141 (Konsolen-Docks/CPU-Lüfter: Tag `pc-gaming` weg), herren-umhaengetaschen 726→676 (Rucksäcke, Damen, Tier: `sort-herren-umhaengetaschen*` weg); Top 12 kaufbar. Beide SMART, kein Automat schreibt die Tags.** `automation/landeseiten_saeubern_1612.py`
-- 2026-12-16 · 🎁 **Warenkorb unter CHF 50 zeigt jetzt «Für CHF X mehr gratis liefern» mit 3 Kleinartikeln + Schnell-Hinzufügen (Schublade + Seite, DE/FR); Quelle MANUAL-Kollektion `warenkorb-ergaenzung`, Snippet nach dem bewachten Gratisversand-Block, Marke LX-WK-ERGAENZUNG-1612.** `automation/warenkorb_ergaenzung_1612.py`
 
 
 
