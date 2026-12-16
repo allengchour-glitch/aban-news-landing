@@ -1,0 +1,710 @@
+{
+ "gid://shopify/Collection/687539487105": {
+  "handle": "silvester-neujahr",
+  "werte": {
+   "title": "Nouvel An & Saint-Sylvestre"
+  }
+ },
+ "gid://shopify/Collection/755132203399": {
+  "handle": "herren-jeans",
+  "werte": {
+   "title": "Jeans pour homme"
+  }
+ },
+ "gid://shopify/Collection/755392283015": {
+  "handle": "tisch-nachttischlampen",
+  "werte": {
+   "title": "Lampes de table & lampadaires"
+  }
+ },
+ "gid://shopify/Collection/755392381319": {
+  "handle": "deckenleuchten",
+  "werte": {
+   "title": "Plafonniers & suspensions"
+  }
+ },
+ "gid://shopify/Collection/755392741767": {
+  "handle": "fahrrad-auto-werkzeug",
+  "werte": {
+   "title": "Outils pour vélo & voiture"
+  }
+ },
+ "gid://shopify/Collection/755393397127": {
+  "handle": "arbeitsschuhe",
+  "werte": {
+   "title": "Chaussures de travail & de sécurité"
+  }
+ },
+ "gid://shopify/Collection/755393626503": {
+  "handle": "schreibtischlampen",
+  "werte": {
+   "title": "Lampes de bureau & de lecture"
+  }
+ },
+ "gid://shopify/Collection/755402801543": {
+  "handle": "damen-kleider-cocktail",
+  "werte": {
+   "title": "Robes de cocktail & de soirée"
+  }
+ },
+ "gid://shopify/Collection/755402834311": {
+  "handle": "damen-kleider-business",
+  "werte": {
+   "title": "Robes business & fourreau"
+  }
+ },
+ "gid://shopify/Collection/755402965383": {
+  "handle": "damen-kleider-strick",
+  "werte": {
+   "title": "Robes en maille & d'hiver"
+  }
+ },
+ "gid://shopify/Collection/755402998151": {
+  "handle": "damen-kleider-freizeit",
+  "werte": {
+   "title": "Robes décontractées & robes chemisiers"
+  }
+ },
+ "gid://shopify/Collection/755403555207": {
+  "handle": "damen-sets-sport",
+  "werte": {
+   "title": "Ensembles d'entraînement & de sweats à capuche"
+  }
+ },
+ "gid://shopify/Collection/755403587975": {
+  "handle": "damen-sets-sommer",
+  "werte": {
+   "title": "Ensembles d'été & décontractés"
+  }
+ },
+ "gid://shopify/Collection/755403653511": {
+  "handle": "damen-jacken-winter",
+  "werte": {
+   "title": "Vestes d'hiver & doudounes"
+  }
+ },
+ "gid://shopify/Collection/755403948423": {
+  "handle": "damen-jeans-slim",
+  "werte": {
+   "title": "Jeans slim & stretch"
+  }
+ },
+ "gid://shopify/Collection/755403981191": {
+  "handle": "damen-jeans-flare",
+  "werte": {
+   "title": "Jeans bootcut & évasés"
+  }
+ },
+ "gid://shopify/Collection/755404079495": {
+  "handle": "damen-hosen-stoff",
+  "werte": {
+   "title": "Pantalons en tissu & business"
+  }
+ },
+ "gid://shopify/Collection/755404112263": {
+  "handle": "damen-hosen-jogging",
+  "werte": {
+   "title": "Pantalons de jogging & décontractés"
+  }
+ },
+ "gid://shopify/Collection/755404145031": {
+  "handle": "damen-hosen-capri",
+  "werte": {
+   "title": "Pantacourts & pantalons cropped"
+  }
+ },
+ "gid://shopify/Collection/755404439943": {
+  "handle": "damen-hoodies-fleece",
+  "werte": {
+   "title": "Sweats à capuche en polaire & en peluche"
+  }
+ },
+ "gid://shopify/Collection/755404767623": {
+  "handle": "damen-pullover-grob",
+  "werte": {
+   "title": "Pulls en grosse maille & à torsades"
+  }
+ },
+ "gid://shopify/Collection/755405422983": {
+  "handle": "damen-tops-neckholder",
+  "werte": {
+   "title": "Tops dos nu & bandeaux"
+  }
+ },
+ "gid://shopify/Collection/755406733703": {
+  "handle": "herren-jacken-leder",
+  "werte": {
+   "title": "Vestes en cuir & similicuir"
+  }
+ },
+ "gid://shopify/Collection/755406766471": {
+  "handle": "herren-jacken-baseball-bomber",
+  "werte": {
+   "title": "Bombers & vestes de baseball"
+  }
+ },
+ "gid://shopify/Collection/755406832007": {
+  "handle": "herren-jacken-winter",
+  "werte": {
+   "title": "Vestes d'hiver & doudounes"
+  }
+ },
+ "gid://shopify/Collection/755406864775": {
+  "handle": "herren-jacken-outdoor",
+  "werte": {
+   "title": "Vestes outdoor & coupe-vent"
+  }
+ },
+ "gid://shopify/Collection/755407389063": {
+  "handle": "herren-hosen-arbeit",
+  "werte": {
+   "title": "Pantalons de travail & workwear"
+  }
+ },
+ "gid://shopify/Collection/755407454599": {
+  "handle": "herren-hosen-stoff-chino",
+  "werte": {
+   "title": "Chinos & pantalons en tissu"
+  }
+ },
+ "gid://shopify/Collection/755410600327": {
+  "handle": "damen-sandalen-sport-outdoor",
+  "werte": {
+   "title": "Sandales de sport & outdoor"
+  }
+ },
+ "gid://shopify/Collection/755410731399": {
+  "handle": "damen-sportschuhe",
+  "werte": {
+   "title": "Chaussures de sport, de course & de danse"
+  }
+ },
+ "gid://shopify/Collection/755410796935": {
+  "handle": "damen-sportschuhe-training-fitness",
+  "werte": {
+   "title": "Chaussures d'entraînement & de fitness"
+  }
+ },
+ "gid://shopify/Collection/755410862471": {
+  "handle": "damen-sneaker-plateau-chunky",
+  "werte": {
+   "title": "Baskets à plateforme & chunky"
+  }
+ },
+ "gid://shopify/Collection/755411288455": {
+  "handle": "damen-freizeitschuhe",
+  "werte": {
+   "title": "Chaussures décontractées & de tous les jours"
+  }
+ },
+ "gid://shopify/Collection/755411321223": {
+  "handle": "damen-reisetaschen",
+  "werte": {
+   "title": "Sacs de voyage & de sport"
+  }
+ },
+ "gid://shopify/Collection/755411419527": {
+  "handle": "damen-umhaengetaschen",
+  "werte": {
+   "title": "Sacs bandoulière & sacs portés épaule"
+  }
+ },
+ "gid://shopify/Collection/755411550599": {
+  "handle": "damen-umhaengetaschen-nylon-canvas",
+  "werte": {
+   "title": "Sacs en nylon & en toile"
+  }
+ },
+ "gid://shopify/Collection/755412238727": {
+  "handle": "damen-handschuhe-strick-fleece",
+  "werte": {
+   "title": "Gants en maille & en polaire"
+  }
+ },
+ "gid://shopify/Collection/755412271495": {
+  "handle": "damen-handschuhe-sport-outdoor",
+  "werte": {
+   "title": "Gants de ski, de vélo & outdoor"
+  }
+ },
+ "gid://shopify/Collection/755412631943": {
+  "handle": "herren-sandalen-badeschuhe",
+  "werte": {
+   "title": "Chaussures de bain & d'eau"
+  }
+ },
+ "gid://shopify/Collection/755412697479": {
+  "handle": "herren-sportschuhe",
+  "werte": {
+   "title": "Chaussures de sport, de course & de danse"
+  }
+ },
+ "gid://shopify/Collection/755412763015": {
+  "handle": "herren-sportschuhe-training-fitness",
+  "werte": {
+   "title": "Chaussures d'entraînement & de fitness"
+  }
+ },
+ "gid://shopify/Collection/755412795783": {
+  "handle": "herren-sportschuhe-kampfsport-ballsport",
+  "werte": {
+   "title": "Chaussures de combat & de sports de balle"
+  }
+ },
+ "gid://shopify/Collection/755412959623": {
+  "handle": "herren-sneaker-plateau-chunky",
+  "werte": {
+   "title": "Baskets à plateforme & chunky"
+  }
+ },
+ "gid://shopify/Collection/755412992391": {
+  "handle": "herren-sneaker-canvas-stoff",
+  "werte": {
+   "title": "Chaussures en toile & en tissu"
+  }
+ },
+ "gid://shopify/Collection/755413123463": {
+  "handle": "herren-businessschuhe",
+  "werte": {
+   "title": "Chaussures business & chaussures basses"
+  }
+ },
+ "gid://shopify/Collection/755413287303": {
+  "handle": "herren-brusttaschen",
+  "werte": {
+   "title": "Sacs de poitrine & sacs banane"
+  }
+ },
+ "gid://shopify/Collection/755413320071": {
+  "handle": "herren-reisetaschen",
+  "werte": {
+   "title": "Sacs de voyage & de sport"
+  }
+ },
+ "gid://shopify/Collection/755413647751": {
+  "handle": "herren-umhaengetaschen-nylon-canvas",
+  "werte": {
+   "title": "Sacs en nylon & en toile"
+  }
+ },
+ "gid://shopify/Collection/755414073735": {
+  "handle": "herren-handschuhe-sport-outdoor",
+  "werte": {
+   "title": "Gants de ski, de vélo & outdoor"
+  }
+ },
+ "gid://shopify/Collection/755414139271": {
+  "handle": "kinder-lauflernschuhe",
+  "werte": {
+   "title": "Chaussons bébé & premiers pas"
+  }
+ },
+ "gid://shopify/Collection/755414335879": {
+  "handle": "kinder-freizeitschuhe",
+  "werte": {
+   "title": "Chaussures décontractées & d'école"
+  }
+ },
+ "gid://shopify/Collection/755666518407": {
+  "handle": "edelstein-geburtsstein-ringe",
+  "werte": {
+   "title": "Bagues en pierres précieuses & pierres de naissance"
+  }
+ },
+ "gid://shopify/Collection/755666944391": {
+  "handle": "zirkonia-strass-ohrringe",
+  "werte": {
+   "title": "Boucles d'oreilles en zircone & strass"
+  }
+ },
+ "gid://shopify/Collection/755667861895": {
+  "handle": "herrenringe",
+  "werte": {
+   "title": "Bagues pour hommes & unisexes"
+  }
+ },
+ "gid://shopify/Collection/755668451719": {
+  "handle": "blumen-schmetterlingsschmuck-ohrringe",
+  "werte": {
+   "title": "Boucles d'oreilles fleurs & papillons"
+  }
+ },
+ "gid://shopify/Collection/755668484487": {
+  "handle": "blumen-schmetterlingsschmuck-armbaender",
+  "werte": {
+   "title": "Bracelets fleurs & papillons"
+  }
+ },
+ "gid://shopify/Collection/755668713863": {
+  "handle": "boho-ethno-schmuck",
+  "werte": {
+   "title": "Bijoux bohèmes, ethniques & vikings"
+  }
+ },
+ "gid://shopify/Collection/755668746631": {
+  "handle": "korea-frankreich-oldmoney-schmuck",
+  "werte": {
+   "title": "Bijoux style Corée, France & Old Money"
+  }
+ },
+ "gid://shopify/Collection/755684934023": {
+  "handle": "schul-studentenrucksaecke",
+  "werte": {
+   "title": "Sacs à dos d'école & d'étudiant"
+  }
+ },
+ "gid://shopify/Collection/755684966791": {
+  "handle": "schul-studenten",
+  "werte": {
+   "title": "Sacs à dos d'étudiant & d'université"
+  }
+ },
+ "gid://shopify/Collection/755684999559": {
+  "handle": "wander-outdoor-rucksaecke",
+  "werte": {
+   "title": "Sacs à dos de randonnée & outdoor"
+  }
+ },
+ "gid://shopify/Collection/755685032327": {
+  "handle": "wander-klettern",
+  "werte": {
+   "title": "Sacs à dos d'escalade & d'alpinisme"
+  }
+ },
+ "gid://shopify/Collection/755685196167": {
+  "handle": "reise-canvas",
+  "werte": {
+   "title": "Sacs à dos de voyage en toile & rétro"
+  }
+ },
+ "gid://shopify/Collection/755685294471": {
+  "handle": "velo-lauf-trinkrucksaecke",
+  "werte": {
+   "title": "Sacs à dos de vélo, de course & d'hydratation"
+  }
+ },
+ "gid://shopify/Collection/755685327239": {
+  "handle": "velo-velo",
+  "werte": {
+   "title": "Sacs à dos de vélo"
+  }
+ },
+ "gid://shopify/Collection/755685360007": {
+  "handle": "velo-lauf",
+  "werte": {
+   "title": "Sacs à dos de course & de trail"
+  }
+ },
+ "gid://shopify/Collection/755685425543": {
+  "handle": "freizeit-sportrucksaecke",
+  "werte": {
+   "title": "Sacs à dos loisirs, mode & sport"
+  }
+ },
+ "gid://shopify/Collection/755685491079": {
+  "handle": "freizeit-mode",
+  "werte": {
+   "title": "Sacs à dos mode & style"
+  }
+ },
+ "gid://shopify/Collection/755685523847": {
+  "handle": "freizeit-alltag",
+  "werte": {
+   "title": "Sacs à dos du quotidien & urbains"
+  }
+ },
+ "gid://shopify/Collection/755685654919": {
+  "handle": "kinder-wickelrucksaecke",
+  "werte": {
+   "title": "Sacs à dos enfants & sacs à langer"
+  }
+ },
+ "gid://shopify/Collection/755685851527": {
+  "handle": "takt-militaer",
+  "werte": {
+   "title": "Sacs à dos militaires & de combat"
+  }
+ },
+ "gid://shopify/Collection/755685884295": {
+  "handle": "foto-drohnen-rucksaecke",
+  "werte": {
+   "title": "Sacs à dos photo & drone"
+  }
+ },
+ "gid://shopify/Collection/755685949831": {
+  "handle": "leder-kunstleder-rucksaecke",
+  "werte": {
+   "title": "Sacs à dos en cuir & similicuir"
+  }
+ },
+ "gid://shopify/Collection/755686080903": {
+  "handle": "leder-retro",
+  "werte": {
+   "title": "Sacs à dos en cuir rétro & vintage"
+  }
+ },
+ "gid://shopify/Collection/755686179207": {
+  "handle": "canvas-vintage-rucksaecke",
+  "werte": {
+   "title": "Sacs à dos en toile, rétro & vintage"
+  }
+ },
+ "gid://shopify/Collection/755686244743": {
+  "handle": "canvas-retro",
+  "werte": {
+   "title": "Sacs à dos rétro & vintage"
+  }
+ },
+ "gid://shopify/Collection/756133921159": {
+  "handle": "drohnen-mini-faltbar",
+  "werte": {
+   "title": "Mini-drones & drones pliables"
+  }
+ },
+ "gid://shopify/Collection/756134740359": {
+  "handle": "uhrenarmbaender-smartwatch",
+  "werte": {
+   "title": "Bracelets de montre & de montre connectée"
+  }
+ },
+ "gid://shopify/Collection/756134805895": {
+  "handle": "armbaender-leder",
+  "werte": {
+   "title": "Bracelets en cuir"
+  }
+ },
+ "gid://shopify/Collection/756135068039": {
+  "handle": "akku-ladegeraete",
+  "werte": {
+   "title": "Chargeurs d'accumulateurs & de piles"
+  }
+ },
+ "gid://shopify/Collection/756135920007": {
+  "handle": "garten-aussenleuchten",
+  "werte": {
+   "title": "Éclairage de jardin & d'extérieur"
+  }
+ },
+ "gid://shopify/Collection/756137034119": {
+  "handle": "auto-organizer-ruecksitz",
+  "werte": {
+   "title": "Organiseurs de siège arrière & d'interstice de siège"
+  }
+ },
+ "gid://shopify/Collection/756137591175": {
+  "handle": "auto-reparatur-karosseriewerkzeug",
+  "werte": {
+   "title": "Outils de carrosserie, de moteur & spéciaux"
+  }
+ },
+ "gid://shopify/Collection/756137886087": {
+  "handle": "e-scooter-e-bike-zubehoer",
+  "werte": {
+   "title": "Accessoires de trottinette & de vélo électrique"
+  }
+ },
+ "gid://shopify/Collection/756138246535": {
+  "handle": "bausteine-fahrzeug-bausaetze",
+  "werte": {
+   "title": "Kits de véhicules & militaires"
+  }
+ },
+ "gid://shopify/Collection/756139032967": {
+  "handle": "spiele-karten-geschick",
+  "werte": {
+   "title": "Jeux de société, de cartes & d'adresse"
+  }
+ },
+ "gid://shopify/Collection/756139262343": {
+  "handle": "kinderwagen-kindersitz-zubehoer",
+  "werte": {
+   "title": "Accessoires de poussette & de siège enfant"
+  }
+ },
+ "gid://shopify/Collection/756153057671": {
+  "handle": "trainings-fitnessschuhe",
+  "werte": {
+   "title": "Chaussures de fitness & d'entraînement"
+  }
+ },
+ "gid://shopify/Collection/756153221511": {
+  "handle": "ballsportschuhe",
+  "werte": {
+   "title": "Chaussures de football, de basketball & de golf"
+  }
+ },
+ "gid://shopify/Collection/756153254279": {
+  "handle": "hallen-kampfsportschuhe",
+  "werte": {
+   "title": "Chaussures de salle & de sports de combat"
+  }
+ },
+ "gid://shopify/Collection/756153385351": {
+  "handle": "wasser-aquaschuhe",
+  "werte": {
+   "title": "Chaussures d'eau & aquatiques"
+  }
+ },
+ "gid://shopify/Collection/756154040711": {
+  "handle": "handarbeitssets-sticken-haekeln",
+  "werte": {
+   "title": "Kits de broderie, de crochet & de couture"
+  }
+ },
+ "gid://shopify/Collection/756154597767": {
+  "handle": "bauchtrainer-liegestuetz-klimmzug",
+  "werte": {
+   "title": "Appareils pour abdos, pompes & tractions"
+  }
+ },
+ "gid://shopify/Collection/756154859911": {
+  "handle": "yoga-pilates-zubehoer",
+  "werte": {
+   "title": "Accessoires de yoga & de pilates"
+  }
+ },
+ "gid://shopify/Collection/756155220359": {
+  "handle": "wander-kletter-survival",
+  "werte": {
+   "title": "Bâtons de marche, équipement d'escalade & de survie"
+  }
+ },
+ "gid://shopify/Collection/756155613575": {
+  "handle": "velotaschen-heck-gepaecktraeger",
+  "werte": {
+   "title": "Sacoches arrière & de porte-bagages"
+  }
+ },
+ "gid://shopify/Collection/756157841799": {
+  "handle": "manikuere-sets",
+  "werte": {
+   "title": "Sets de manucure & de pédicure"
+  }
+ },
+ "gid://shopify/Collection/756158431623": {
+  "handle": "mikrostrom-lifting-geraete",
+  "werte": {
+   "title": "Appareils à microcourant, EMS & ultrasons"
+  }
+ },
+ "gid://shopify/Collection/756160266631": {
+  "handle": "tier-halsband-leine-sets",
+  "werte": {
+   "title": "Sets collier, harnais & laisse"
+  }
+ },
+ "gid://shopify/Collection/756161216903": {
+  "handle": "tier-pullover-hoodies",
+  "werte": {
+   "title": "Pulls & sweats à capuche pour animaux"
+  }
+ },
+ "gid://shopify/Collection/756161315207": {
+  "handle": "tier-maentel-winter",
+  "werte": {
+   "title": "Manteaux d'hiver & vestes chaudes pour chiens"
+  }
+ },
+ "gid://shopify/Collection/756161642887": {
+  "handle": "tier-pflege",
+  "werte": {
+   "title": "Soins du pelage, des griffes & des dents"
+  }
+ },
+ "gid://shopify/Collection/756162429319": {
+  "handle": "pfannen-woks-omelett",
+  "werte": {
+   "title": "Poêles à omelette & à crêpes"
+  }
+ },
+ "gid://shopify/Collection/756164428167": {
+  "handle": "bar-weinzubehoer",
+  "werte": {
+   "title": "Accessoires de bar & de vin"
+  }
+ },
+ "gid://shopify/Collection/756164493703": {
+  "handle": "bar-wein-cocktail",
+  "werte": {
+   "title": "Accessoires de cocktail & de bar"
+  }
+ },
+ "gid://shopify/Collection/756165312903": {
+  "handle": "desinfektion-reinigungsgeraete",
+  "werte": {
+   "title": "Appareils de désinfection & de nettoyage"
+  }
+ },
+ "gid://shopify/Collection/756166328711": {
+  "handle": "decken-kuscheldecken",
+  "werte": {
+   "title": "Couvertures douces & en peluche"
+  }
+ },
+ "gid://shopify/Collection/756166361479": {
+  "handle": "decken-strickdecken",
+  "werte": {
+   "title": "Couvertures en maille & en laine"
+  }
+ },
+ "gid://shopify/Collection/756166394247": {
+  "handle": "decken-sommerdecken",
+  "werte": {
+   "title": "Couvertures d'été & rafraîchissantes"
+  }
+ },
+ "gid://shopify/Collection/756167246215": {
+  "handle": "aroma-diffuser-flamme-licht",
+  "werte": {
+   "title": "Avec effet flamme ou lumière LED"
+  }
+ },
+ "gid://shopify/Collection/756167377287": {
+  "handle": "luftbefeuchter-mini-usb",
+  "werte": {
+   "title": "Mini-humidificateurs & humidificateurs USB"
+  }
+ },
+ "gid://shopify/Collection/756167475591": {
+  "handle": "ventilatoren-hand-mini",
+  "werte": {
+   "title": "Ventilateurs à main & mini-ventilateurs"
+  }
+ },
+ "gid://shopify/Collection/756167508359": {
+  "handle": "ventilatoren-tisch-usb",
+  "werte": {
+   "title": "Ventilateurs de table & USB"
+  }
+ },
+ "gid://shopify/Collection/756203815303": {
+  "handle": "damen-kleider-traeger",
+  "werte": {
+   "title": "Robes à bretelles & dos nu"
+  }
+ },
+ "gid://shopify/Collection/756203848071": {
+  "handle": "damen-kleider-jeans",
+  "werte": {
+   "title": "Robes en jean & denim"
+  }
+ },
+ "gid://shopify/Collection/756204011911": {
+  "handle": "damen-kleider-ruesche",
+  "werte": {
+   "title": "Robes à volants & manches bouffantes"
+  }
+ },
+ "gid://shopify/Collection/756204175751": {
+  "handle": "damen-jacken-stepp",
+  "werte": {
+   "title": "Vestes matelassées & doudounes"
+  }
+ },
+ "gid://shopify/Collection/756204208519": {
+  "handle": "damen-jacken-uebergang",
+  "werte": {
+   "title": "Vestes de mi-saison & bombers"
+  }
+ }
+}
