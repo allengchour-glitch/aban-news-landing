@@ -1,0 +1,2116 @@
+{
+"stand": "2026-12-16T18:28Z",
+"quelle": "HYPD merchant_center_list_disapproved_products 5797470070 (vollständig, nextPageToken leer)",
+"zeilen": 214,
+"angebote": [
+{
+"pid": "15448821498241",
+"vid": "55877775458689",
+"titel": "Wiederaufladbare LED-Gesichtsmaske | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15448959910273",
+"vid": "67658579116423",
+"titel": "Grillabdeckung aus Oxford-Gewebe | LuxeStyle CH 132×66×109 cm",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15454180770177",
+"vid": "56066845933953",
+"titel": "Tassen für heissen Tee | LuxeStyle CH Farbton 12",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15493619253633",
+"vid": "56077503824257",
+"titel": "Personalisierte Quarz-Armbanduhr | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15495048495489",
+"vid": "67874470068615",
+"titel": "Kabellose 5-in-1 Ladestation mit Wecker | LuxeStyle CH Weiss / Geeignet für Apple Watch",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15495048495489",
+"vid": "67874470101383",
+"titel": "Kabellose 5-in-1 Ladestation mit Wecker | LuxeStyle CH Weiss / Geeignet für Huawei Watch",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15500069994881",
+"vid": "56106662297985",
+"titel": "Elektrischer Edelstahl-Pulverisierer 750g | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15500972753281",
+"vid": "67653249368455",
+"titel": "Ausziehbarer Organizer für Küchenutensilien | LuxeStyle CH Mittel",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503086846337",
+"vid": "56122986234241",
+"titel": "Deckenventilator-Lampe für Wohn- und Schlafzimmer | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503086846337",
+"vid": "67948026102151",
+"titel": "Deckenventilator-Lampe für Wohn- und Schlafzimmer | LuxeStyle CH Schwarz",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15504173760897",
+"vid": "56131213820289",
+"titel": "Smarter 5L Reiskocher mit grossem Fassungsvermögen | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15504188473729",
+"vid": "68536415617415",
+"titel": "Futterautomat mit Kamera für Hunde und Katzen | LuxeStyle CH Weiss 4L / Schwarzer transparenter Behälter",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15504188473729",
+"vid": "68536415650183",
+"titel": "Futterautomat mit Kamera für Hunde und Katzen | LuxeStyle CH Weiss 6L / Schwarzer transparenter Behälter",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15504188473729",
+"vid": "68536415748487",
+"titel": "Futterautomat mit Kamera für Hunde und Katzen | LuxeStyle CH Schwarz 4L / 5G Nachtsicht-Version",
+"sprachen": [
+"de"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15504188473729",
+"vid": "68536415814023",
+"titel": "Futterautomat mit Kamera für Hunde und Katzen | LuxeStyle CH Schwarz 6L / 5G Nachtsicht-Version",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15504188473729",
+"vid": "68536415846791",
+"titel": "Futterautomat mit Kamera für Hunde und Katzen | LuxeStyle CH Weiss 4L / 2.4G Video-Version",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15504188473729",
+"vid": "68536415912327",
+"titel": "Futterautomat mit Kamera für Hunde und Katzen | LuxeStyle CH Weiss 6L / 2.4G Video-Version",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15509284225409",
+"vid": "67948279234951",
+"titel": "Keramik Doppelnapf für Katze & kleinen Hund – Grau/Weiss | LuxeStyle Grün / Keramik-Doppelnapf",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15509394751873",
+"vid": "67879971127687",
+"titel": "Reflektierende Hunde-Rollleine | LuxeStyle CH Grün / 3M",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15509394751873",
+"vid": "67879971258759",
+"titel": "Reflektierende Hunde-Rollleine | LuxeStyle CH Grün / 5M",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15509394751873",
+"vid": "67879971291527",
+"titel": "Reflektierende Hunde-Rollleine | LuxeStyle CH Grün / 8M",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15512309989761",
+"vid": "67948302434695",
+"titel": "Taktisches Katzengeschirr mit Leine | LuxeStyle CH Camouflage Stickerei Set",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15518577099137",
+"vid": "68164994630023",
+"titel": "Zweifarbiges Kalbsleder-Armband für Uhren | LuxeStyle CH Braun / 42/44 mm",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15518577099137",
+"vid": "68164994793863",
+"titel": "Zweifarbiges Kalbsleder-Armband für Uhren | LuxeStyle CH Weinrot Weiss / 42/44 mm",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15518577099137",
+"vid": "68164994859399",
+"titel": "Zweifarbiges Kalbsleder-Armband für Uhren | LuxeStyle CH Weinrot Weiss / 38/40 mm",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15518577099137",
+"vid": "68164994924935",
+"titel": "Zweifarbiges Kalbsleder-Armband für Uhren | LuxeStyle CH Braun / 38/40 mm",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15519830147457",
+"vid": "67875126739335",
+"titel": "Business Travel Rucksack mit Laptopfach | LuxeStyle CH Armeegrün",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15521255784833",
+"vid": "67879886913927",
+"titel": "Antihaft-Milchtopf aus Maifan-Stein | LuxeStyle CH Rosa",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15522141831553",
+"vid": "68278527033735",
+"titel": "Satin-Kissenbezug, diverse Farben | LuxeStyle CH Weiss · 20x26inches · 1PC",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15522141831553",
+"vid": "68278527164807",
+"titel": "Satin-Kissenbezug, diverse Farben | LuxeStyle CH Kaffeebraun · 20x29inches · 1PC",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15522141831553",
+"vid": "68278527328647",
+"titel": "Satin-Kissenbezug, diverse Farben | LuxeStyle CH Weiss · 20x29inches · 1PC",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15522141831553",
+"vid": "68278527426951",
+"titel": "Satin-Kissenbezug, diverse Farben | LuxeStyle CH Weiss · 20X36inches · 1PC",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15522141831553",
+"vid": "68278527525255",
+"titel": "Satin-Kissenbezug, diverse Farben | LuxeStyle CH Kaffeebraun · 20 X36inches · 1pc",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15522141831553",
+"vid": "68278527623559",
+"titel": "Satin-Kissenbezug, diverse Farben | LuxeStyle CH Kaffeebraun · 20x26inches · 1PC",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15525189550465",
+"vid": "56224100712833",
+"titel": "Feinabgleichende und Aufhellende Foundation | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15525497897345",
+"vid": "67790429880711",
+"titel": "Schubladen-Organizer für Küche und Haushalt | LuxeStyle CH 3 Stufen",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16612199727495",
+"vid": "67651359375751",
+"titel": "Gepersonalisiertes Lederportemonnaie mittellang | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16617713303943",
+"vid": "68193790067079",
+"titel": "Modernes Wandbild für Wohnzimmer | LuxeStyle CH Typ A",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16732289237383",
+"vid": "68301176308103",
+"titel": "Thermo-Isolierhülle für Babyflasche | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"local_requirements_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16740820386183",
+"vid": "68330990240135",
+"titel": "Holz Monitorständer mit 2-stufigem Organizer 100 cm | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16740977901959",
+"vid": "68331702288775",
+"titel": "Lederbearbeitungs-Set für Schneiden und Trimmen | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16742123995527",
+"vid": "68337239785863",
+"titel": "Kissenbezug 45 × 45 cm | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16742376538503",
+"vid": "68338113479047",
+"titel": "LuxeStyle-Gutschein CHF 10.00",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"item_missing_required_attribute": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16742376538503",
+"vid": "68338113511815",
+"titel": "LuxeStyle-Gutschein CHF 25.00",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"item_missing_required_attribute": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16742376538503",
+"vid": "68338113544583",
+"titel": "LuxeStyle-Gutschein CHF 50.00",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"item_missing_required_attribute": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16742376538503",
+"vid": "68338113577351",
+"titel": "LuxeStyle-Gutschein CHF 100.00",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"item_missing_required_attribute": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16742376538503",
+"vid": "68338113610119",
+"titel": "LuxeStyle-Gutschein CHF 200.00",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"price_mismatch": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_missing_required_attribute": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16743242072455",
+"vid": "68341856534919",
+"titel": "LED Ambient Light für Mittelkonsole – 3 m | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16743242563975",
+"vid": "68341857419655",
+"titel": "Nachtlicht mit Bewegungsmelder – 3000K/6000K | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16744852914567",
+"vid": "68359152566663",
+"titel": "Wandlampe mit Drehschlüssel | LuxeStyle CH Goldschalter / Warmweiss",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16744852914567",
+"vid": "68359152599431",
+"titel": "Wandlampe mit Drehschlüssel | LuxeStyle CH Goldschalter / Kaltweiss",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16744852914567",
+"vid": "68359152632199",
+"titel": "Wandlampe mit Drehschlüssel | LuxeStyle CH Goldschalter / Neutrallicht",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16747657724295",
+"vid": "68462293549447",
+"titel": "LED-Schreibtischlampe mit Sensor | LuxeStyle CH 2 Stk. Kaffee",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16749906526599",
+"vid": "68414709793159",
+"titel": "Gebets- und Dankbarkeits-Notizbuch | LuxeStyle CH Gebetsjournal / 1 Stück",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16764014494087",
+"vid": "68416517013895",
+"titel": "Gehwagen mit Sitz und Handbremse | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"personal_hardships_policy_violation": [
+"DISPLAY_ADS"
+]
+}
+},
+{
+"pid": "16767377998215",
+"vid": "68462239154567",
+"titel": "Magnetischer Selbstrührender Kaffeebecher | LuxeStyle CH Macaron Milchweiss",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16769468989831",
+"vid": "68437677113735",
+"titel": "Küchenregal mit Stäbchenbehälter, 3 oder 4 Etagen | LuxeStyle CH Modell 3",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16769468989831",
+"vid": "68437677146503",
+"titel": "Küchenregal mit Stäbchenbehälter, 3 oder 4 Etagen | LuxeStyle CH Modell 4",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16769581318535",
+"vid": "68436908441991",
+"titel": "Samt-Kugelkissen 30 x 30 cm | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16769687552391",
+"vid": "68438112731527",
+"titel": "PET-Aufbewahrungsbox mit Deckel | LuxeStyle CH Grau / L",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16770789900679",
+"vid": "68440239964551",
+"titel": "Nagelknipser mit Doppel-Federklemme | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16771696394631",
+"vid": "68443750990215",
+"titel": "Personalisierte Holz Aufbewahrungs-Displaybox | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16772982571399",
+"vid": "68451105046919",
+"titel": "Makeup Set mit Concealer, Lippenstift und mehr | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16774413910407",
+"vid": "68460101796231",
+"titel": "Tabakpfeife mit Windschutzfunktion | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"tobacco_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16775376732551",
+"vid": "68462132298119",
+"titel": "Elektrischer Lötkolben mit Thermostat | LuxeStyle CH Schwarz",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16775529693575",
+"vid": "68462170014087",
+"titel": "Elektrischer Schraubenschlüssel mit 90 N·m Drehmoment | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16775641727367",
+"vid": "68462459552135",
+"titel": "Drohne mit Dual-Kameras und 3 Akkus | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16775745470855",
+"vid": "68462698267015",
+"titel": "Kissenbezug marokkanisch geometrisch 45 × 45 cm | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16775790854535",
+"vid": "68462774976903",
+"titel": "Küchen-Schneidebretter-Set, 4-teilig, rutschfest | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16776093991303",
+"vid": "68463411790215",
+"titel": "Edelstahl-Bratpfanne mit Deckel 20 cm | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16776221917575",
+"vid": "68464167584135",
+"titel": "Antihaft-Pfanne 32 cm, Van-Gogh-grün, Glasdeckel | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16776539046279",
+"vid": "68465305813383",
+"titel": "Edelstahl-Küchenorganizer Wandhaken | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16778007904647",
+"vid": "68478670209415",
+"titel": "Haifisch-Plüschkissen · 50 cm | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16778313990535",
+"vid": "68479695978887",
+"titel": "Halloween-Kürbis-Tasse aus Porzellan, 350 ml | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16778340368775",
+"vid": "68479804014983",
+"titel": "Faltbare isolierende Speisehaube | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16778356031879",
+"vid": "68479904416135",
+"titel": "4G-Smartwatch für Kinder · 1,4′′ Display | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16778376118663",
+"vid": "68479956582791",
+"titel": "Ovaler Morganit-Ring, 925 Silber, rosé | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16778377494919",
+"vid": "68479961104775",
+"titel": "Automatischer Futterspender · 1 Stück | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16778380312967",
+"vid": "68480239403399",
+"titel": "Wandregal für Bad mit Handtuchstange und Haken | LuxeStyle CH Dreieckiges Regal im ersten",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16778380542343",
+"vid": "68479970738567",
+"titel": "Offener Damenring Kreuz Silber 925 | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16784574939527",
+"vid": "68498516476295",
+"titel": "Outdoor Sports Smartwatch mit Dreipositionierung | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16786634473863",
+"vid": "68513486438791",
+"titel": "Nagel-Aufbaukleber mit Gel-Textur · 15 ml | LuxeStyle CH Set 2",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16786634965383",
+"vid": "68504245010823",
+"titel": "Gaming-Mauspad mit kabelloser Ladefunktion | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16788132692359",
+"vid": "68506814644615",
+"titel": "Luftkissen-Foundation 15 ml | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16788315210119",
+"vid": "68507077902727",
+"titel": "Lidschatten-Palette mit 12 Make-up-Pinseln | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16788387922311",
+"vid": "68507163328903",
+"titel": "LED-Projektor mit Bluetooth-Lautsprecher | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16788899856775",
+"vid": "68509201531271",
+"titel": "Runde Keramikplatte für die Küche | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16789061403015",
+"vid": "68509442703751",
+"titel": "Schmuckkästchen mit Schminkspiegel, 2 kg | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16791364403591",
+"vid": "68530635440519",
+"titel": "Edelstahl-Kaffee-Filter mit Deckel | LuxeStyle CH 2 Kapseln 1 Tamper",
+"sprachen": [
+"de"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16793750110599",
+"vid": "68521399943559",
+"titel": "Ring aus Wolframstahl mit Opal und Abalonmuschel | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_too_small": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16798288740743",
+"vid": "68530795970951",
+"titel": "Rechteckiges Kissen aus Polyester, 10–15 cm hoch | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16799705235847",
+"vid": "68536437965191",
+"titel": "Gewürzregal drehbar für Küchenschrank · 15 cm | LuxeStyle CH Weiss",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16799705268615",
+"vid": "68535830643079",
+"titel": "Adventskalender aus Holz · 37 × 32 cm | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16800036651399",
+"vid": "68543494979975",
+"titel": "Leder-Portemonnaie mit Schlangenmuster, 3-fach | LuxeStyle CH Grün1",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16800052871559",
+"vid": "68536988926343",
+"titel": "USB-C-Dockingstation für MacBook Pro · 8-in-1 | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16800447168903",
+"vid": "68558703034759",
+"titel": "11-teiliges Silikon-Gesichtspad-Set für Haut & Nacken | LuxeStyle CH 2 Stk.",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16800447168903",
+"vid": "68558703067527",
+"titel": "11-teiliges Silikon-Gesichtspad-Set für Haut & Nacken | LuxeStyle CH 3 Stk.",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16800447168903",
+"vid": "68558703100295",
+"titel": "11-teiliges Silikon-Gesichtspad-Set für Haut & Nacken | LuxeStyle CH 4 Stk.",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16800447168903",
+"vid": "68558703133063",
+"titel": "11-teiliges Silikon-Gesichtspad-Set für Haut & Nacken | LuxeStyle CH Ein Set",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16800693977479",
+"vid": "68538786611591",
+"titel": "3D Delfin Nachtlicht mit LED und kabellosem Laden | LuxeStyle CH",
+"sprachen": [
+"de"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16800965198215",
+"vid": "68542184325511",
+"titel": "Radtasche für Lenker mit Handyfach | LuxeStyle CH 6.0 Zoll",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16801178747271",
+"vid": "68542028448135",
+"titel": "Elektrischer Nagelschleifer für Kinder | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16803474669959",
+"vid": "68551115997575",
+"titel": "Digitaler Fetalldoppler mit Dual-Display | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"personal_hardships_policy_violation": [
+"DISPLAY_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16803743596935",
+"vid": "68552557199751",
+"titel": "Taillen-Rücken-Massagegerät mit Wärme | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_too_small": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16807299285383",
+"vid": "68567668261255",
+"titel": "Kinder-Fitnessrahmen aus Buchenholz | LuxeStyle CH",
+"sprachen": [
+"de",
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15493075403137",
+"vid": "56074252943745",
+"titel": "Magnetische Handyhalterung mit Ladefunktion | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"tobacco_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15500917637505",
+"vid": "56110720614785",
+"titel": "Panini- und Barbecue-Grill | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503086846337",
+"vid": "67948026069383",
+"titel": "Deckenventilator-Lampe für Wohn- und Schlafzimmer | LuxeStyle CH Weiss",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503087010177",
+"vid": "56122986398081",
+"titel": "Deckenventilator mit Licht, 42 Zoll | LuxeStyle CH Kupfer",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503087010177",
+"vid": "67670534324615",
+"titel": "Deckenventilator mit Licht, 42 Zoll | LuxeStyle CH Silber",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+],
+"item_limit_reached_ads_css": [
+"DISPLAY_ADS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503090450817",
+"vid": "67879873675655",
+"titel": "Intelligente, tragbare Kaffeetasse | LuxeStyle CH Blau",
+"sprachen": [
+"fr"
+],
+"codes": {
+"tobacco_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503090450817",
+"vid": "67879873708423",
+"titel": "Intelligente, tragbare Kaffeetasse | LuxeStyle CH Orange",
+"sprachen": [
+"fr"
+],
+"codes": {
+"tobacco_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503090450817",
+"vid": "67879873741191",
+"titel": "Intelligente, tragbare Kaffeetasse | LuxeStyle CH Weiss",
+"sprachen": [
+"fr"
+],
+"codes": {
+"tobacco_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15503090450817",
+"vid": "67879873773959",
+"titel": "Intelligente, tragbare Kaffeetasse | LuxeStyle CH Grau",
+"sprachen": [
+"fr"
+],
+"codes": {
+"tobacco_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15508397392257",
+"vid": "56150515089793",
+"titel": "Brustmuskel-Trainingsgerät für Zuhause | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15509903442305",
+"vid": "67870800085383",
+"titel": "Faltbarer Outdoor Camping Grill | LuxeStyle CH L",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15517554606465",
+"vid": "56181674279297",
+"titel": "Titan Schneidebrett, antibakteriell & schimmelresistent | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15522166571393",
+"vid": "56204006457729",
+"titel": "Truelove Brustgeschirr für grosse Hunde | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "15524861673857",
+"vid": "56222366040449",
+"titel": "Multifunktions-Hundeleine mit Puffer | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"live_animals_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16742370935175",
+"vid": "68338109186439",
+"titel": "Anti-Diebstahl-Rucksack mit USB-Aufladung | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16774187811207",
+"vid": "68458654531975",
+"titel": "Leichter Poren-Versteck-Primer 32 ml | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16776395719047",
+"vid": "68464778674567",
+"titel": "Pineapple Egg Gold 24-Stück-Tischgeschirr-Set | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16777634251143",
+"vid": "68475639136647",
+"titel": "Hundespielzeug mit Geräusch – rockgelbes Huhn | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"live_animals_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16791364403591",
+"vid": "68530635538823",
+"titel": "Edelstahl-Kaffee-Filter mit Deckel | LuxeStyle CH 3 Kapseln 1 Tamper",
+"sprachen": [
+"fr"
+],
+"codes": {
+"image_unwanted_overlays": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16797798662535",
+"vid": "68529882235271",
+"titel": "Personalisierte Tiermuster-Flanelldecke | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"landing_page_error": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+},
+{
+"pid": "16803312501127",
+"vid": "68550611370375",
+"titel": "Baby-Formkissen gegen Kopffehler | LuxeStyle CH",
+"sprachen": [
+"fr"
+],
+"codes": {
+"local_requirements_policy_violation": [
+"DISPLAY_ADS",
+"FREE_LISTINGS",
+"SHOPPING_ADS"
+]
+}
+}
+]
+}

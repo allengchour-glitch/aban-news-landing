@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 · 🎁 Gutschein LUKAS10 (Entschuldigung #1061)
+Betreiber «ja gutschein anlegen»: Rabattcode LUKAS10, CHF 10 auf alles, nur Kunde #1061, 1× nutzbar, bis 31.03.2027, kombinierbar nur mit Versandrabatt (DiscountCodeNode 2463734792583, ACTIVE, zurückgelesen). WhatsApp-Text mit Code dem Betreiber gegeben.
+
 ## 2026-12-16 18:40 · 🚫 Google-Uhren: 95 Ausschlüsse angewendet (Betreiber «ja freigeben»)
 HYPD-Entwurf ns78nqpdbjp14jrrp5g047639s8m70h5 approved+applied (97/97): Liste «Uhren Ausschluesse 1612» (sharedSet 12393012541, 95 Phrasen: Marken, Händler, Fremdsprachen, Reparatur/Batterie/Gebraucht, Kinder/Damen) an Kampagne 24606001564 «Uhren-Test 1205» (weiter PAUSIERT seit 13.12.). Microsoft G107RP8C ohne Liste (Konto in HYPD nicht ausgewählt). Bericht dropship/UHREN-SUCHBEGRIFFE-1612.md.
 

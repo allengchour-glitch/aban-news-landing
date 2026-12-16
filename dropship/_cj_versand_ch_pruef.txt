@@ -21262,3 +21262,8 @@ ohrhoererschutz-mit-sternenmuster-621600	2608050857281622400	16	5.61	ok	landesei
 kompakter-entfeuchter-608500	2608060515081609700	3	46.59	ok	landeseite
 led-anzeige-633800	2608060302501634400	7	18.48	ok	landeseite
 plusch-kaninchen-kopf-603300	2608060120201604000	16	9.88	ok	landeseite
+laufschuhe-mit-hoehe-952128	1638836018914799616	16	16.09	ok	landeseite
+outdoor-schuhe-041792	1638796364962344960	16	10.55	ok	landeseite
+graffiti-sneaker-510272	1637267150534619136	16	13.43	ok	landeseite
+leichtes-laufschuh-modell-187648	1635836136167845888	16	13.16	ok	landeseite
+wasserdichte-martin-stiefel-600768	1627617957411041280	16	14.75	ok	landeseite
