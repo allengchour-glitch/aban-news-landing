@@ -468,6 +468,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-16 · 🧐 **Landeseiten 1 (8 Produktseiten): Drohne versprach 4K-Dual für alle, LED «aufladbar» widerlegt + Sets benannt, Strumpfhose Grössentabelle, Blush «sechs»→5, Rizinus «Baumwolle» weg; Klasse «ß» in Optionswerten 448 Produkte offen.** `automation/seiten1_produktpruefung_1612.py`
 - 2026-12-16 · 🧹 **ChatGPT-Landeseiten gesäubert: pc-gaming aktiv 149→141 (Konsolen-Docks/CPU-Lüfter: Tag `pc-gaming` weg), herren-umhaengetaschen 726→676 (Rucksäcke, Damen, Tier: `sort-herren-umhaengetaschen*` weg); Top 12 kaufbar. Beide SMART, kein Automat schreibt die Tags.** `automation/landeseiten_saeubern_1612.py`
 - 2026-12-16 · 🎁 **Warenkorb unter CHF 50 zeigt jetzt «Für CHF X mehr gratis liefern» mit 3 Kleinartikeln + Schnell-Hinzufügen (Schublade + Seite, DE/FR); Quelle MANUAL-Kollektion `warenkorb-ergaenzung`, Snippet nach dem bewachten Gratisversand-Block, Marke LX-WK-ERGAENZUNG-1612.** `automation/warenkorb_ergaenzung_1612.py`
 - 2026-12-16 · 🖨️ **Druck-Lieferzeit im Produkttext folgt dem Versandprofil: 7–14 nur im Profil «Druck auf Bestellung», sonst 10–20 (Regel `automation/druck_lieferzeit_regel.py` in allen vier Schreibern); aktiv «7–14» 472 → 47, Wächter «KOPFBLOCK=KASSE» in versand_transit_wache.** `dropship/DRUCK-LIEFERZEIT-1612.md`

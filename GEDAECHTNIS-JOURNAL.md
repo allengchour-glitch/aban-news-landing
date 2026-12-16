@@ -47,6 +47,28 @@
 
 
 
+## 2026-12-16 🧐 Landeseiten 1: 8 meistbesuchte Produktseiten wie eine kritische Kundin geprüft (automation/seiten1_produktpruefung_1612.py)
+- Quelle: CJ product/query (variantSku) + Variantenbilder (Kontaktbogen). Sicherungen `dropship/_produktseiten_vor_1612/<handle>.json`, alles per Admin-API zurückgelesen, FR-Übersetzungen nachgeführt (outdated=0), POD-Editor-QA 0 Befunde. WebFetch: Drohnen-SEO-Titel live neu; Fliesstext wird vom Seitenlimit abgeschnitten (nicht beweisbar per WebFetch).
+- Rizinus-Wickel (51 Sitzungen): SEO-Text versprach «aus Baumwolle … waschbar» (CJ: nur «Cloth») → «aus Stoff»; Gewicht = Produktgewicht 27–150 g statt Packgewicht (DE+FR).
+- Blush: «sechs Farbtöne» bei 5 Varianten; «passt sich jedem Hautton an», «verbessert sichtbar» weg; Variantennamen «Froströse/Honigsüßtee/Schneefrostperle» → Frostrose, Honigtee, Schneeperle, Kirschblüte, Halbreifer Pfirsich.
+- Thermo-Strumpfhose: echte Grössentabelle (300 g gross 60–100 kg fehlte), «3 Stk.»-Hinweis passte nicht zur Option «Menge», «Höhe 7 cm» = Bundbreite, Google-gender unisex → female (DE+FR).
+- Drohne: Titel/Text versprachen «4K Dual-Kamera» für alle Varianten, 720p/4K haben keine → Titel «Faltbarer Quadrocopter mit Kamera · 720p, 4K oder 4K-Dual», Varianten «Schwarz · 4K-Dual-Kamera · 2 Akkus», Lieferumfang, Gewicht >250 g.
+- LED-Wasserwellen: «quadratisch = aufladbar» widerlegt (Variantenbild «Plug-in», nur Holzsockel «Charging») + «Stromversorgung: Batterie/Akku» → USB-Kabel; «3 W-Set 1-1 Stück» … «Set 11» nach Bildern benannt (Krone/Quadratisch + Kristallkugel Mond/Galaxie/Saturn/Sonnensystem, Set 9–11 + Sternenprojektor; 9–11 haben dasselbe Bild, Unterschied unbekannt) DE+FR.
+- Handy-Halter Bad: «zuverlässig … ohne sich Sorgen» → Spritzwasser, nicht untertauchen (wie FR), «Creme / Gelb» → Cremegelb. T-Shirt POD: gender female → unisex, fremder Ratgeber-Link «Reise-Gadgets» weg. Tasse: nichts zu tun.
+- **KLASSEN (nur gemessen, nicht massenhaft geändert):** (1) 448 von 63'838 Produkten im Export haben «ß» in Optionswerten (Weiß, Süßwasser …) → Werkzeug `variantennamen_korrigieren.py` + Regeln vorhanden, Lauf offen. (2) 13 aktive Produkte tragen den Ratgeber-Link «Reise-Gadgets 2026» (Elektronik 4, Organizer 4, Taschen 3, T-Shirt 1, Sonnenbrille 1) — beim T-Shirt sicher falsch, Rest ungeprüft. (3) Google-gender steht oft pauschal «unisex» (auch Damen-Strumpfhose) — nicht gezählt.
+- Lehre: CJ-Beschreibungstext und Variantenbild widersprechen sich (LED «rechargeable square» vs. Bild «Plug-in touch») → Variantenbild ist die variantengenaue Quelle.
+
+## 2026-12-16 🧐 ChatGPT-Landeseiten 2: 8 Produktseiten wie eine kritische Kundin geprüft (automation/produktseiten2_1612.py)
+- Quelle: CJ product/query + Grössentabellen-BILDER in der CJ-Beschreibung (von Hand gelesen) + Herstellerbild Tasche. Sicherungen `dropship/_produktseiten_vor_1612/<handle>.json`, zurückgelesen, 2 Seiten per WebFetch live bestätigt.
+- Haltungsgurt 614700: Heilversprechen weg («gesunde Körperhaltung», «Ausrichtung der Wirbelsäule»), «kein Medizinprodukt», Tabelle Taillenumfang S 65–80 … XL 110–120 (Rückenteil 28 cm). Bilder tragen englischen Text («Straightening posture … temperament») — nicht behebbar ohne neue Bilder.
+- Umhängetasche 179072: Übersetzungsrest «Eine Messenger Bag ist im Lieferumfang enthalten» (= CJ «Packing list: Messenger Bags*1») weg; Masse 38 × 30 × 9 cm (Herstellerbild), Trageweise, Rückentasche.
+- Langmantel 602100 (Bilder = wattierter Steppmantel; CJ sagt «Stand-collar», Bild zeigt Kapuze → Kapuze NICHT erwähnt): Komma-Liste → Satz, Masstabelle Brustumfang/Länge S–XXL.
+- Bademantel 632900: Handle sagt «pyjama-set» (CJ-Name «Pajama Set», Packliste COAT*1, Bilder = Bademantel) → Titel bleibt Bademantel, Handle NICHT geändert (Redirect-Risiko). Text verwies auf eine Masstabelle, die es nicht gab → Tabelle (Brust flach); Rohliste «Funktionen: Lässig, Schlafen …» weg.
+- Epoxy-Set be1690: Inhalt laut Lieferantenbild, «Epoxidharz und Härter nicht enthalten», «Orgonite, Pendel» weg; SEO-Beschreibung neu. Strickmantel 600600: Grammatik + Masstabelle S–L + SEO-Beschreibung.
+- POD Samsung-Hülle / Hoodie: geprüft, nichts zu tun (S20–S26 stimmt mit 23 Modellen, Grössentabellen-Links vorhanden). Keine FR-Übersetzung auf den 6 geänderten Seiten.
+- **KLASSE «ca. 1.4 kg – 1.4 kg (je nach Variante)»:** `cj_specs.gewichtText` rundete beide Enden einer CJ-Spanne gleich (1370–1450 g). Quelle behoben (gleiche Enden = ein Wert); Bestand 64 Seiten im Voll-Export → `--klasse` ersetzt sie (Ergebnis in Zeile darunter).
+- Lehre: Masstabellen-Bilder hängen oft als ERSTES `_trans.jpeg` in der CJ-Beschreibung; `masstabelle_schreiben.block_html` lässt sich direkt für Einzelfälle nutzen (die tägliche Wache fasst nur Einträge aus `_masstabellen.json` an).
+
 ## 2026-12-16 🚚 CH-Lager-Zuordnung stand seit 13.12. still (Versand 4.90) — behoben
 - Beim Wechsel auf CHF 4.90 bekam «Standard» im General profile die Bedingung 0–49.99; das Profil «CH-Lager» (0.00) nicht. `ch_lager_profil.tarife_pruefen` meldet ungleiche Bedingungen → Regel «Ein Befund → KEIN Zuordnen»: neue Lager-Ware landete seit 13.12. nicht mehr im Gratis-Profil.
 - Fix: CH-Lager «Standard» (MethodDefinition 1539826778503) Bedingungen ≥0 / ≤49.99 ergänzt (deliveryProfileUpdate, Sicherung dropship/_chlager_standard_vor_1612.json); Korb-Matrix (draftOrderCalculate) 8/8, `warenkorb_gratisversand.py --pruefen` ✓ (Konstante VERSAND 7.0 → 4.9, Text «4.90»; Selbsttest 56/56), `ch_lager_profil.py` Testsoll 7.0 → 4.9 (Selbsttest 14).

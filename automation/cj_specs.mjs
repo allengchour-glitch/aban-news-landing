@@ -89,6 +89,8 @@ export function gewichtText(g, spanneErlaubt = true){
   if(m){
     const a=Number(m[1]), b=Number(m[2]);
     if(!spanneErlaubt || a<=0 || b>50000 || b<=a) return null;
+    // 16.12.2026: 1370–1450 g rundet beidseitig auf «1.4 kg» → «ca. 1.4 kg – 1.4 kg» stand auf 64 Seiten. Gleiche Enden = ein Wert.
+    if(fmtG(a)===fmtG(b)) return `ca. ${fmtG(a)}`;
     return `ca. ${fmtG(a)} – ${fmtG(b)} (je nach Variante)`;
   }
   const w=Number(s)||0; if(w<=0||w>50000) return null;
