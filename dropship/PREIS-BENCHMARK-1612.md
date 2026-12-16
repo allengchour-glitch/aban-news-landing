@@ -384,3 +384,12 @@ Quelle: Merchant Center «price competitiveness» (HYPD, Konto 5797470070), alle
 |---|---|---|---|---|---|
 | Whac-a-mole Holzspielzeug für Katzen / LuxeStyle CH | 69.90 | — | — | 44.94 | Variante gibt es nicht mehr |
 | Industrieller Abseil- und Rettungsschutz / LuxeStyle CH | 250.90 | — | — | 180.22 | Variante gibt es nicht mehr |
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~22:00 UTC)
+
+**Bestanden.** Es gibt nur 8 gesenkte Varianten (nicht 15) — alle 8 geprüft:
+- **Live gelesen** (Preis, unitCost, Gewicht, Tags): 8× Preis = Ledger-Wert (49.90 / 152.90), Rundung .90, kein compareAtPrice gesetzt.
+- **Boden selbst nachgerechnet** mit `preisfehler_varianten.boden_variante` und `preis_verlustschutz.boden` (EK enthält die Fracht): Katzenspielzeug EK 32.22 → Boden 40.90 ≤ 49.90; Kopfhörer EK 93.16/92.25 → Boden 123.90/122.90 ≤ 152.90. Schlimmster Fall 15 % Code: 42.42 − 32.22 bzw. 129.97 − 93.16 bleibt positiv. Kein Mengenrabatt-Tag an den 2 Produkten.
+- **Benchmark gegen HYPD** (`merchant_center_get_price_competitiveness`, Konto 5797470070, neu abgefragt): Kopfhörer 138.598 → 138.60 ✅, Katzenspielzeug 44.937 → 44.94 ✅; Merchant zeigt bereits die neuen Preise.
+- `--selbsttest` grün, `--pruefen` «8 gesenkte Varianten, 0 unter Boden», `--zurueck` (Trockenlauf) «8 Varianten in 2 Produkten».
+- Anmerkung: Kopfhörer haben Gewicht 0 g in Shopify; der Boden kommt hier ohnehin aus EK + 8 und liegt weit unter dem Preis. Katzenspielzeug «8 Löcher» (EK 37.52, 70.90) blieb wie gemeldet stehen (Boden 46.90 > Benchmark).

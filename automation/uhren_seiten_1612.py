@@ -9,7 +9,7 @@ Faltschliesse, «hohe Kratzfestigkeit», «garantieren Langlebigkeit»). Wassers
 Aufruf:
   python3 automation/uhren_seiten_1612.py            # Trockenlauf: zeigt neue Texte und Alt-Texte
   python3 automation/uhren_seiten_1612.py --scharf   # Sicherung dropship/_uhren_seiten_vor_1612.jsonl, schreiben, zurücklesen
-  python3 automation/uhren_seiten_1612.py --zurueck  # Beschreibung, Alt-Texte und FR aus der Sicherung zurück
+  python3 automation/uhren_seiten_1612.py --zurueck [--scharf]  # ohne --scharf nur Vorschau; Beschreibung, Alt-Texte und FR aus der Sicherung zurück
 Preise, Titel, Varianten, Bilder-Reihenfolge und Google-Kanal bleiben unberührt.
 """
 import json, os, re, sys, time
@@ -338,12 +338,16 @@ def zuruecklesen():
     return ok
 
 
-def zurueck():
+def zurueck(scharf=False):
+    """Trockenlauf ohne --scharf (Prüfer 16.12.: vorher schrieb --zurueck sofort, ohne Vorschau)."""
     zeilen = [json.loads(z) for z in open(SICHERUNG)]
     erste = {}
     for z in zeilen:
         erste.setdefault(z["handle"], z)
     for h, z in erste.items():
+        if not scharf:
+            print(f"Trockenlauf zurück: {h} · Beschreibung {len(z['descriptionHtml'])} Zeichen · {len(z['alts'])} Alt-Texte · FR {'ja' if 'body_html' in z['fr'] else 'nein'}")
+            continue
         gql("""mutation($i:ProductUpdateInput!){productUpdate(product:$i){userErrors{message}}}""", {"i": {"id": z["id"], "descriptionHtml": z["descriptionHtml"]}})
         gql("""mutation($f:[FileUpdateInput!]!){fileUpdate(files:$f){userErrors{message}}}""",
             {"f": [{"id": k, "alt": v or ""} for k, v in z["alts"].items()]})
@@ -357,7 +361,7 @@ def zurueck():
 
 if __name__ == "__main__":
     if "--zurueck" in sys.argv:
-        zurueck(); sys.exit(0)
+        zurueck("--scharf" in sys.argv); sys.exit(0)
     if "--pruefen" in sys.argv:
         sys.exit(0 if zuruecklesen() else 1)
     eintraege = plan()

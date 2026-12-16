@@ -49,4 +49,13 @@ Ein FR-Text existiert nur bei «Executive». Die anderen 6 Seiten haben keine ge
 
 ## Rückweg
 
-`python3 automation/uhren_seiten_1612.py --zurueck` stellt Beschreibung, Alt-Texte und FR aus der ersten Sicherungszeile je Produkt wieder her.
+`python3 automation/uhren_seiten_1612.py --zurueck --scharf` stellt (ohne `--scharf` nur Vorschau) Beschreibung, Alt-Texte und FR aus der ersten Sicherungszeile je Produkt wieder her.
+
+## Prüfung (unabhängiger Prüfer, 16.12.2026 ~22:00 UTC)
+
+**Bestanden.** Alle 7 Seiten live über die Admin-API gelesen und gegen ein frisch abgefragtes CJ-Datenblatt (Konto 2, `product/query`) gehalten:
+- **Wasser:** 614000 und 712256 «Waterproof performance: 30m/30M» → 3 ATM, spritzwassergeschützt ✅. Executive «Water resistance: Not waterproof» → «nicht wasserdicht» ✅. 996672, 693120, eca88d, 633300: CJ nennt nichts → «nennt keinen Wasserschutz» ✅. Keine erfundene Wasseraussage.
+- **Werte:** Durchmesser, Dicke, Armbandbreite/-länge, Materialien (Leder/Edelstahl/Silikon/Legierung), Uhrglas, Leuchtzeiger, Chronograph, Packliste stimmen mit CJ. Bildbasierte Angaben (Datumsfenster, Wochentag, Glasboden, Ausführungsfarben) sind als solche nachvollziehbar; nichts widerspricht dem Datenblatt.
+- **Lieferzeit** ehrlich (10–20 Werktage, Lager China; Executive: Lieferkasten darüber). **Sprache:** kein ß, keine Floskeln. **FR Executive:** body_html `outdated=false`, CH+LI, Wassersatz FR ✅. `--pruefen` 7/7 ✅.
+- **Behoben:** `--zurueck` schrieb sofort ohne Vorschau (Hausregel Dry-Run) → jetzt Trockenlauf, Schreiben nur mit `--zurueck --scharf`. Trockenlauf geprüft: 7 Produkte, 55 Alt-Texte, FR nur Executive.
+- **Nur gemeldet (nicht geändert):** FR `meta_description` von Executive steht auf `outdated=true` (SEO wurde nicht angefasst, Altlast). DE-Block Executive «Versand: 🇨🇭 Schweiz» nennt LI nicht, die Kopfzeile und FR tun es. Titel «Edle Quarzuhr aus Edelstahl» (eca88d): Gehäuse laut CJ Legierung, nur das Armband ist Edelstahl — Titel hängt am Merchant, Text sagt es richtig.
