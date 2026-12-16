@@ -43,3 +43,9 @@ Skript `automation/startseite_alt_1612.py` (Anker müssen exakt n-mal stehen, so
 
 ## Nachmessung
 GSC-Position der Startseite (Basis 28 T bis 13.12.: Pos. 14,6, 25 Klicks/98 Impr.) frühestens 30.12.2026 zusammen mit der Rizinus-Nachmessung.
+
+## Prüfung (unabhängig, 16.12.2026 ~22:10 UTC) — BESTANDEN
+- Live-Theme 214565814663 «LuxeStyle – Startseite 21.11.2026» (MAIN) gegen die drei Sicherungen `*.vor-schlank-1612` gediffed: nur Marken-Kommentar + alt-Änderungen (luxe-edit-home 13 Zeilen, lx-edit-karte 1, luxe-home-reviews 1). Liquid-Blockzahl (if/for/unless/case + end*) vorher = nachher; neue Variablen (`lx_world_alt`, `lx_discover_alt`, `lx_spotlight_product`) sind im Gültigkeitsbereich definiert; rohe `<img>` nutzen `| escape`.
+- `templates/index.json`: 2 Sektionen (`luxe_home`, `luxe_reviews`), unverändert; `home_hero_products` 3× in der Section, Hero-Bilder `loading: 'eager'` + `fetchpriority: 'high'` (nicht lazy).
+- curl frisch: 1'416'141 B, 158 `<img>`, 2 ohne alt (beide JS-Vorlagen), 154 lazy, das fetchpriority-Bild nicht lazy; 25 Bild-URLs stichprobenweise abgerufen: 25× HTTP 200.
+- HYPD lp_audit_instant mobil 22:10 UTC: onpage_score 90,39, `no_image_alt` nicht mehr in failed_checks, broken_resources/broken_links false (LCP 2,72 s, TTFB 1,73 s = Laborrauschen). «closing tag mismatch» unverändert vorhanden (Altlast, s. Vorschlag 4).

@@ -40,3 +40,9 @@ Besuchersicht: WebFetch /fr/collections/halloween zeigt den neuen Text («Délic
 118 nur Titel (FR meist inhaltlich korrekt, nur DE-Titel umformuliert — schnell), 118 mit Text/Meta. Nächste nach Besuchen:
 sub-yoga-fitness · damen-blusen · geschenke-fuer-ihn · haarstyling-geraete · leder-kunstleder-rucksaecke · sub-ohrringe · handarbeitssets-sticken-haekeln · waerme-komfort · herren-jacken-winter · boho-ethno-schmuck · schmuck-sets · schuhe · damen-schuhe · herren-schuhe · herrenuhren-schmuck · babykleidung · herren-jacken · jumpsuits-overalls · jeans-denim · herren-pullover · sub-ringe · baby-kinder-sets · spielzeug-ch-lager · damen-umhaengetaschen · kuechenhelfer …
 Weiter so: Messung `--messen`, Texte als `batchN.json`, Trockenlauf, `--live`. Shopify markiert jede künftige DE-Änderung wieder als veraltet → Messzeile könnte täglich in `tools/taegliche_pruefungen.py` (noch nicht verdrahtet).
+
+## Prüfung (unabhängig, 16.12.2026 ~22:15 UTC) — BESTANDEN
+- 10 zufällige Ressourcen (Seed 1612; 16 Felder: 9 Kollektionen + Artikel Rizinusöl-Wickel) live per `translatableResource` gelesen: 16/16 Wert = Batch-Datei (mit /fr/-Linkpräfix), 16/16 `outdated=false`, HTML-Tagzahl DE = FR in allen Feldern.
+- Sprache: sauberes Französisch, durchgehend «vous», kein tu/toi; Inhalt deckt die deutsche Fassung ab (Absätze, FAQ, Meta). Preise: CHF 50 Gratisgrenze «après réduction», CHF 4.90, 10–20 jours ouvrables (CH) / 15–45 (LI) wie DE; kein «CHF 7» (2 Treffer einer groben Suche waren CHF 75 / 75.90).
+- WebFetch /fr/collections/viral-hits: neuer FR-Einleitungstext, kein «CHF 7».
+- Nebenbefund (ausserhalb dieser Aufgabe, nicht geändert): Im FR-Menü stehen deutsche Uhren-Unterpunkte («Quarzuhren», «Mechanische Uhren», «Sportuhren», «Digitaluhren», «Taschenuhren») — fehlende, nicht veraltete Menü-Übersetzungen.
