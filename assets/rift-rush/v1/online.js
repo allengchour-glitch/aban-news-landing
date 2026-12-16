@@ -410,6 +410,8 @@ const Room=(()=>{
   }
   function closePanel(){
     if(choosing){choosing=false;refresh();return}
+    // Den offenen Raum nur über die Schaltfläche verlassen.
+    if(phase==='lobby'&&currentModal==='room')return;
     if(phase==='connecting'||phase==='lobby')shutdown();
     else if(host()&&paused)action('roomResume')
   }
