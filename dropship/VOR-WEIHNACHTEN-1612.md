@@ -41,3 +41,8 @@ Sicherung: `dropship/_vor_weihnachten_chlager_vor_1612.json` (Titel, Text, Regel
 - Ab **Fr 25.12.**: `SCHARF=1 python3 automation/vor_weihnachten_chlager_1612.py --zurueck` (Theme-Link, Titel/Text/Regel, alte Reihenfolge weihnachten-2026, neue Kollektion unpubliziert).
   Oder die Kollektion behalten und nur Titel/Text saisonfrei machen. Bestehende Erinnerung 25.12. für spielzeug-vor-weihnachten (trig_01NuTcsnLxFgnFV7wykyhLaP) bleibt.
 - Nachmessen 7 T: Einstiege/Körbe auf geschenke-ab-schweizer-lager und Körbe mit profil-ch-lager-Ware.
+
+## Prüfer 16.12. (Nachtrag)
+- Live geprüft: 635/635 Produkte in `geschenke-ab-schweizer-lager` haben Versandprofil «CH-Lager» (alle Varianten, Voll-Scan), 0 Kostüme, 0 CONTINUE, 1 nicht kaufbar. Stichprobe 10/10 CH-Lager mit Bestand.
+- Produktseiten-Link: nur wenn das Kassen-Fenster (1 + 1–2 Werktage, 12-Uhr-Schluss) bis 24.12. reicht und Ware nicht profil-ch-lager; Wortlaut «Am schnellsten … das genaue Lieferdatum zeigt die Kasse». ✓
+- **Behoben:** SEO-Titel/-Beschreibung von `spielzeug-vor-weihnachten` versprachen noch «kommt vor Weihnachten» / «rechtzeitig unter dem Baum» (Google-Snippet) → «Spielzeug ab Schweizer Lager – schnell geliefert | LuxeStyle», Beschreibung mit «Lieferdatum zeigt dir die Kasse». Sicherung `dropship/_spielzeug_seo_vor_pruefer_1612.json` (nicht im `--zurueck` des Skripts).
