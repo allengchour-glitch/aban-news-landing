@@ -21591,3 +21591,13 @@ kupfer-zirkon-ring-615800	2608051335441616600	16	4.50	ok	landeseite
 pferdeauge-ring-619000	2608051328261619700	16	4.50	ok	landeseite
 minimalistischer-schmuck-set-606000	2608070922481600300	16	4.60	ok	landeseite
 midikleid-mit-blumenmuster-im-porzellan-stil-603000	2608071513221603700	16	9.29	ok	landeseite
+elegantes-vintage-blumenstickerei-v-neck-kleid-633900	2608071037161634500	16	10.24	ok	landeseite
+tragerloses-bodycon-kleid-mit-3d-blumen-614600	2608071018101615200	16	9.29	ok	landeseite
+figurbetonendes-langes-kleid-mit-hoher-taille-627100	2608070840261627700	16	13.81	ok	landeseite
+elegantes-off-shoulder-etuikleid-mit-spitzen-d-600700	2608070832591601400	16	9.29	ok	landeseite
+langarm-hemd-aus-baumwoll-leinen-mix-636800	2608080226071637600	16	7.28	ok	landeseite
+ruschenbluse-mit-laternenarmeln-604600	2608070236381605300	16	7.62	ok	landeseite
+patchwork-bluse-mit-blumenmuster-615500	2608061311161616700	16	7.43	ok	landeseite
+digitale-kaffeewaage-mit-timer-631200	2604030905291631600	7	10.83	ok	landeseite
+qihuang-matcha-set-retro-ofenwechsel-626400	2608070917581627000	16	16.09	ok	landeseite
+romische-plattform-sandalen-601000	2608080326141601700	16	14.75	ok	landeseite

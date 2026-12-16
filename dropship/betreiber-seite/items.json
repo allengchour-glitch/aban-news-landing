@@ -1,78 +1,69 @@
 {
- "stand": "16.12.2026 ~11:40 UTC",
+ "stand": "16.12.2026 ~22:30 UTC",
  "gruppen": [
   {
-   "titel": "Jetzt",
-   "hinweis": "Heute: Uhren-Werbung stoppen, Preis-Untergrenze entscheiden.",
+   "titel": "Einmal einstellen, dann nie wieder",
+   "hinweis": "Drei Klicks, danach läuft es ohne dich. Alles andere macht die Sitzung.",
    "items": [
-    {
-     "id": "uid_ueberall",
-     "titel": "UID in Meta, TikTok, Pinterest eintragen (heute Abend)",
-     "dauer": "15 Min.",
-     "art": "klick",
-     "warum": "Die UID CHE-177.461.187 ist da (BFS-Brief 16.12.). Im Shop-Impressum und bei Google steht sie schon. Verifizierte Firmenkonten wirken seriöser und lösen Werbe-Sperren (Meta: «Identitätsprüfung ausstehend»).",
-     "schritte": [
-      "Meta: business.facebook.com → Einstellungen → Unternehmensinfo → Unternehmensdetails bearbeiten → Steuer-ID/Unternehmensnummer = UID; danach Sicherheitscenter → Unternehmen verifizieren (Schweiz, UID-Brief hochladen).",
-      "TikTok: business.tiktok.com → Business Center → Einstellungen → Unternehmensinfo/Verifizierung → Land Schweiz → Registrierungsnummer = UID, UID-Brief hochladen.",
-      "Pinterest: Einstellungen → Kontoverwaltung/Unternehmensinformationen → Steuer-ID = UID (sonst Anzeigen → Abrechnung → Steuerinformationen).",
-      "Optional: Google Merchant Center → Unternehmensinformationen; Shopify → Einstellungen → Shop-Details → Steuer-ID."
-     ],
-     "einfuegen": "CHE-177.461.187",
-     "danach": "Die Sitzung prüft beim nächsten Meta-/TikTok-Lesen, ob die Verifizierung durch ist."
-    },
     {
      "id": "google_kauf_messung",
      "titel": "Google Ads: Käufe messen lassen",
      "dauer": "5 Min.",
      "art": "klick",
-     "warum": "Google zählt 0 Käufe, Shopify 14 in 30 Tagen. Ohne Kaufmessung kann Google nicht lernen, welche Klicks kaufen.",
+     "warum": "Google zählt 0 Käufe, Shopify 14 in 30 Tagen. Ohne Kaufmessung kann Google nicht lernen, welche Klicks kaufen. Einmal einschalten, dann misst es von selbst.",
      "schritte": [
       "Shopify-Admin → Apps → «Google & YouTube» → Einstellungen → Conversion-Tracking → «Verbinden/Aktivieren» (nur diesen einen Weg)."
      ],
      "danach": "Die Sitzung prüft in Google Ads, ob die Aktion «Kauf» Daten bekommt."
     },
     {
-     "id": "index_heute",
-     "dynamisch": "index",
-     "titel": "Google-Index: Seiten beantragen (heute)",
-     "dauer": "10 Min.",
+     "id": "uid_meta_einmal",
+     "titel": "UID + Meta-Identität in einem Gang",
+     "dauer": "15 Min.",
      "art": "klick",
-     "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Liste erneuert die Sitzung auf Zuruf; die Haken beginnen jeden Tag neu.",
+     "warum": "Einmal eintragen, dann nie wieder: Meta blockiert die Anzeige wegen «Identitätsprüfung ausstehend»; die UID CHE-177.461.187 (BFS-Brief 16.12.) löst das und verifiziert TikTok und Pinterest gleich mit.",
      "schritte": [
-      "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
-      "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
+      "Meta: business.facebook.com → Einstellungen → Unternehmensinfo → Steuer-ID = UID → Sicherheitscenter → Unternehmen verifizieren (Schweiz, UID-Brief hochladen). Fragt Meta nach deiner Person: «Dich selbst verifizieren» mit Ausweisfoto.",
+      "TikTok: business.tiktok.com → Business Center → Einstellungen → Verifizierung → Schweiz → Registrierungsnummer = UID, UID-Brief hochladen.",
+      "Pinterest: Einstellungen → Unternehmensinformationen → Steuer-ID = UID."
      ],
-     "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
-    }
-   ]
-  },
-  {
-   "titel": "Danach (zusammen etwa 13 Minuten)",
-   "hinweis": "Einer nach dem anderen.",
-   "items": [
-    {
-     "id": "werbebudget_freigeben",
-     "titel": "Werbebudget: erst nach der Kauf-Messung",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "Erst aufladen, wenn Google Käufe zählt (heute 0 bei Google, 14 in Shopify): sonst kann keine Kampagne lernen und ich kann nicht stoppen, was nichts bringt. Plan: dropship/WERBEBUDGET-PLAN-1312.md (Tranche 1 = CHF 150 / 14 Tage).",
-     "schritte": [
-      "Plan lesen und mir den Betrag nennen (zum Beispiel «150 ok» oder eine andere Zahl).",
-      "In Google Ads und Microsoft Ads ein Zahlungsmittel hinterlegt lassen oder aufladen (nur du kannst Zahlungen eingeben)."
-     ],
-     "einfuege": [],
-     "danach": "Ich setze Budgets und Stopp-Regeln in den Kampagnen, messe täglich über Shopify und pausiere bei CHF 30 ohne Warenkorb."
+     "danach": "Die Sitzung prüft Meta/TikTok selbst und legt die Uhren-Anzeige an, sobald Meta «verifiziert» zeigt.",
+     "einfuege": [
+      {
+       "label": "UID",
+       "text": "CHE-177.461.187"
+      }
+     ]
     },
     {
      "id": "tiktok_bio_link",
      "titel": "TikTok: Shop-Link ins Profil",
      "dauer": "1 Min.",
      "art": "klick",
-     "warum": "Im TikTok-Profil fehlt der Link zum Shop; Social bringt deshalb 0 Warenkörbe.",
+     "warum": "Im TikTok-Profil fehlt der Link zum Shop; Social bringt deshalb 0 Warenkörbe. Einmal setzen, bleibt.",
      "schritte": [
       "TikTok-App → Profil → Profil bearbeiten → Website: luxestyle.ch/tt → Speichern."
      ],
      "danach": "Die Sitzung prüft das Profil."
+    }
+   ]
+  },
+  {
+   "titel": "Später: Klicks, wenn du Zeit hast",
+   "hinweis": "Geld oder Kontozugang. Nichts davon eilt.",
+   "items": [
+    {
+     "id": "werbebudget_freigeben",
+     "titel": "Werbebudget: erst nach der Kauf-Messung",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Geld = dein Entscheid. Erst nach der Kauf-Messung (oben) sinnvoll.",
+     "schritte": [
+      "Plan lesen und mir den Betrag nennen (zum Beispiel «150 ok» oder eine andere Zahl).",
+      "In Google Ads und Microsoft Ads ein Zahlungsmittel hinterlegt lassen oder aufladen (nur du kannst Zahlungen eingeben)."
+     ],
+     "einfuege": [],
+     "danach": "Ich setze Budgets und Stopp-Regeln in den Kampagnen, messe täglich über Shopify und pausiere bei CHF 30 ohne Warenkorb."
     },
     {
      "id": "microsoft_freigeben",
@@ -86,65 +77,6 @@
      ],
      "einfuege": [],
      "danach": "Ich lese Ausgaben/Klicks des Uhren-Tests und pausiere ihn selbst bei CHF 30 ohne Warenkorb."
-    },
-    {
-     "id": "meta_identitaet",
-     "titel": "Meta: Identität bestätigen (blockiert die Anzeige)",
-     "dauer": "10 Min.",
-     "art": "klick",
-     "warum": "Die Facebook-Seite ist freigegeben (10.12.). Meta blockiert das Anlegen der Anzeige aber noch wegen «Identitätsprüfung ausstehend». Ein Versuch gemacht, nicht wiederholt. Entweder prüft Meta noch, oder die Einreichung kam nicht an: bitte den Status ansehen und mir einen Screenshot schicken. **Nicht «Organisation» wählen** (verlangt Firmenpapiere), sondern «Dich selbst verifizieren» mit Ausweisfoto.",
-     "schritte": [
-      "Meta Business Suite oder Ads Manager öffnen (am Computer, Brave: Desktop-Website). Banner «Identität bestätigen» oder Einstellungen > Sicherheit.",
-      "Status ansehen. Steht «in Prüfung»: nur Screenshot schicken. Steht «Aktion nötig»: «Dich selbst verifizieren» > Schweiz > Ausweis > scharfes Foto > Senden.",
-      "Screenshot vom Status in den Chat schicken."
-     ],
-     "einfuege": [],
-     "danach": "Sobald Meta «verifiziert» zeigt, lege ich die Uhren-Anzeige pausiert an (Nutzlast fertig), lese sie zurück und schalte sie ein."
-    },
-    {
-     "id": "tiktok_neukonto_vertrag",
-     "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
-     "warum": "Seit Wochen «Vertrag offen», Guthaben 0. Nur nötig, wenn TikTok-Werbung wieder starten soll.",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "schritte": [
-      "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
-      "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
-      "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
-      "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
-      "Ohne Startwunsch: nichts tun."
-     ],
-     "einfuege": [],
-     "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
-    }
-   ]
-  },
-  {
-   "titel": "Später: Klicks, wenn du Zeit hast",
-   "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
-   "items": [
-    {
-     "id": "fortura_probe",
-     "titel": "Fortura: eine Probebestellung (Mo 14. bis Mi 16.12.)",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "Wie lange Fortura von der Bestellung bis zur Haustür braucht, habe ich erst einmal gesehen (#1031: Datei 27.10., Lieferschein 30.10., geliefert 03.11.). Mit einer Bestellung von dir messe ich alle Schritte (Datei bei Fortura, Lieferschein, Sendungsnummer, Zustellung) und sage dir vor Weihnachten, bis wann Kundinnen noch bestellen können. Die Ware kommt zu dir: CHF 25.90, Versand gratis. **Erst ab Montag 14.12.**, vorher bitte nichts bestellen.",
-     "schritte": [
-      "Am Handy im Browser den ersten Link unten öffnen (kopieren und in die Adresszeile einfügen). Steht dort «ausverkauft», nimm den zweiten Link.",
-      "In den Warenkorb, zur Kasse. **Deine eigene Adresse** eintragen, genau wie sie ist; hat Strasse oder Ort einen Umlaut (ä, ö, ü), ist es der bessere Test. Bezahlen wie jede Kundin (TWINT oder Karte).",
-      "Im Chat «Probebestellung gemacht» schreiben. Mehr ist nicht zu tun."
-     ],
-     "einfuege": [
-      {
-       "label": "Link 1: Plüsch Hummel 17 cm (CHF 25.90)",
-       "text": "https://luxestyle.ch/products/plusch-hummel-17-cm-fga17761"
-      },
-      {
-       "label": "Link 2, falls Link 1 ausverkauft ist: Fischerhut Plüsch Leopard (CHF 23.90)",
-       "text": "https://luxestyle.ch/products/fischerhut-aus-plusch-leopard-fgabo44766"
-      }
-     ],
-     "danach": "Ich sehe die Bestellung beim nächsten Lauf, prüfe die Datei bei Fortura, den Lieferschein und die Zustellung und melde das Ergebnis in einer Zeile. Die Bestellung zählt nicht als Kundin."
     },
     {
      "id": "microsoft_begruendung",
@@ -169,6 +101,51 @@
        "url": "https://ads.microsoft.com/"
       }
      ]
+    },
+    {
+     "id": "tiktok_neukonto_vertrag",
+     "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
+     "warum": "Nur wenn TikTok-Werbung wieder starten soll (Vertrag/Zahlung = Geld).",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
+      "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
+      "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
+      "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
+      "Ohne Startwunsch: nichts tun."
+     ],
+     "einfuege": [],
+     "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
+    },
+    {
+     "id": "fortura_probe",
+     "titel": "Fortura: eine Probebestellung (Mo 14. bis Mi 16.12.)",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Wie lange Fortura von der Bestellung bis zur Haustür braucht, habe ich erst einmal gesehen (#1031: Datei 27.10., Lieferschein 30.10., geliefert 03.11.). Mit einer Bestellung von dir messe ich alle Schritte (Datei bei Fortura, Lieferschein, Sendungsnummer, Zustellung) und sage dir vor Weihnachten, bis wann Kundinnen noch bestellen können. Die Ware kommt zu dir: CHF 25.90, Versand gratis. **Erst ab Montag 14.12.**, vorher bitte nichts bestellen.",
+     "schritte": [
+      "Am Handy im Browser den ersten Link unten öffnen (kopieren und in die Adresszeile einfügen). Steht dort «ausverkauft», nimm den zweiten Link.",
+      "In den Warenkorb, zur Kasse. **Deine eigene Adresse** eintragen, genau wie sie ist; hat Strasse oder Ort einen Umlaut (ä, ö, ü), ist es der bessere Test. Bezahlen wie jede Kundin (TWINT oder Karte).",
+      "Im Chat «Probebestellung gemacht» schreiben. Mehr ist nicht zu tun."
+     ],
+     "einfuege": [
+      {
+       "label": "Link 1: Plüsch Hummel 17 cm (CHF 25.90)",
+       "text": "https://luxestyle.ch/products/plusch-hummel-17-cm-fga17761"
+      },
+      {
+       "label": "Link 2, falls Link 1 ausverkauft ist: Fischerhut Plüsch Leopard (CHF 23.90)",
+       "text": "https://luxestyle.ch/products/fischerhut-aus-plusch-leopard-fgabo44766"
+      }
+     ],
+     "danach": "Ich sehe die Bestellung beim nächsten Lauf, prüfe die Datei bei Fortura, den Lieferschein und die Zustellung und melde das Ergebnis in einer Zeile. Die Bestellung zählt nicht als Kundin."
+    },
+    {
+     "id": "cj_zahlen_bleibt",
+     "titel": "CJ-Aufträge bezahlen (bleibt bei dir)",
+     "art": "info",
+     "warum": "CJ nimmt Guthaben erst ab USD 2000; Auto-Pay zieht nur aus diesem Guthaben. Darum zahlst du jede Bestellung per Zahllink (kommt als Push). Aufpreise bei Linienwechsel bestätigst nur du. CJ-Nachfragen (unversandt ≥ 5 T, Drohne über equick) schickt die Sitzung jetzt selbst."
     }
    ]
   },
