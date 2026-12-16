@@ -1,3 +1,11 @@
+# Netzstecker unklar — Stand 2026-12-16
+
+CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
+
+- `16805970084231` IPL-1 PRO Haarentfernungsgerät — CJ AU/EU/UK/US · unsere SKU `CJ-7A1EC28A-9DC1-4A57-8BD5-A71D1F780F15` · EU-SKU `CJBJPFST01282-Nordic powder-EU`
+- `16807211565447` Lithium-Akkuladegerät mit 2 Steckplätzen — CJ AU/EU/UK/US · unsere SKU `CJ-70935543-0AC1-478F-8A2B-FBCBED5DB703` · EU-SKU `CJXFLPJY00512-M18-EU`
+
+---
 # Netzstecker unklar — Stand 2026-12-15
 
 CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
@@ -114,6 +122,7 @@ Ledger `dropship/_cj_stecker_eu_varianten.txt`):
 Preise: heutiger Preis für alle Varianten bis 15 % über der günstigsten EU-Variante, teurere proportional
 (auf .90), nie darunter. Lager wie zuvor (CJ-Ware, keine Bestandsführung). Bilder je Farbe kommen nach dem
 Grow-Plan (~21.10., Dateispeicher). Jede Variante wurde nach dem Schreiben am Objekt zurückgelesen.
+
 
 
 

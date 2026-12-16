@@ -1324,3 +1324,10 @@
 16805109727623	mehrere-varianten	2026-12-15	Elektrischer Heissluftbürsten-Roller für Volumen
 16805303157127	kein-stecker-merkmal	2026-12-15	IPL Massagegerät für die Augen
 15480482496897	kein-stecker-merkmal	2026-12-15	Mini 2-in-1 CarPlay-Adapter, USB, kabellos
+16805645123975	kein-stecker-merkmal	2026-12-16	IPL-Gerät für Hautverjüngung – 280 Stück LED-Maske
+16805832425863	mehrere-varianten	2026-12-16	Moderne Stehlampe mit Stoffschirm
+16805962940807	mehrere-varianten	2026-12-16	Elektrische Schallzahnbürste mit induktiver Ladestation
+16805970084231	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-16	IPL-1 PRO Haarentfernungsgerät
+16805970542983	mehrere-varianten	2026-12-16	Faltbares IPL-Laser-Haarentfernungsgerät
+16806288851335	mehrere-varianten	2026-12-16	4-Port USB Ladegerät
+16807211565447	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-16	Lithium-Akkuladegerät mit 2 Steckplätzen

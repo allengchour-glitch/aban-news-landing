@@ -21111,3 +21111,13 @@ herren-hoodie-mit-stehkragen-und-reissverschlu-604600	2608050221261605200	16	9.9
 luftiges-kurzarm-stricktop-fur-herren-600400	2608050203541601100	16	8.35	ok	landeseite
 business-laptop-rucksack-wasserdicht-635100	2608040924361635900	16	24.30	ok	landeseite
 wasserdichter-gaming-rucksack-fur-freizeit-610700	2608040922081611300	16	22.96	ok	landeseite
+led-deckenleuchte-635200	2608050541531635900	1	34.79	ok	landeseite
+diy-tier-kurbis-nahset-626800	2608050509321627900	16	8.35	ok	landeseite
+getrankehalter-fur-kinder-609600	2608050309151600200	16	6.80	ok	landeseite
+hohler-schmuckarmband-609200	2608050313471600400	16	4.58	ok	landeseite
+einfacher-frauenknochel-schmuck-638300	2608040923361639000	16	4.40	ok	landeseite
+obsidian-kristall-armband-624400	2608050752461625400	16	4.71	ok	landeseite
+edler-buchstabenarmband-617300	2608011227431619300	16	4.50	ok	landeseite
+blumen-schmuckarmband-615400	2607211033241616100	16	4.60	ok	landeseite
+emerald-schmuckarmband-629500	2607211022181621200	16	4.40	ok	landeseite
+edelstahl-armband-615500	2607211000541616100	16	5.12	ok	landeseite
