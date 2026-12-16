@@ -49,6 +49,9 @@
 
 
 
+## 2026-12-16 20:00 · 🚁 Drohnen-Auswahl für Lukas (#1061), Betreiber «will kein gewinn»
+Über CJ-Zusatzkonto 2 zwei neue Drohnen importiert (cj_sku_import ITEMS=pid:…, CJ_TOKEN=Konto 2): YT150 Triple-Kamera 360°-Hinderniserkennung (CHF 67.90, EK 54.23, ~20 Min, 1 Akku) und Quadcopter optischer Flow + 4-Wege-Hinderniserkennung · 3 Akkus (CHF 74.90, EK 60.33; Import hatte nur SKU=pid → Variante unklar → SKU auf CJYD366637206FU Schwarz 3 Akkus gesetzt, Titel/Text angepasst). Falle: Importer legt bei Mehrvarianten-pid nur 1 Variante mit SKU «CJ-<pid>» an → Bestell-Engine muss Variante raten. Betreiber: Lukas zum Einkaufspreis. Entwurf #D5 (GPS 3 Akkus) auf CHF 17.30 gesenkt (102.81 − 75.51 − 10). Keine GPS-Drohne mit Hindernissensor + CH-Linie bei CJ gefunden.
+
 ## 2026-12-16 19:30 · 🔁 Tausch-Drohne für #1061 (Lukas)
 Suche über CJ-Zusatzkonto 2 (/tmp/cj_konten_token.json, 50k Punkte, Hauptkonto leer): GPS-Drohnen mit Hindernissensor/Bildschirm liegen nur im US-Lager oder haben keine CH-Linie (freightCalculate leer). Einzige passende mit CH-Linie: unsere «GPS-Drohne mit 4K HD Kamera und bürstenlosem Motor» (CJWR1008550, CJPacket Sensitive ~USD 9). Varianten «Modell A/B/C» umbenannt in «1/2/3 Akkus» (Bild geprüft; Option «Ausführung»). Preisleiter A 135.90 (EK 72.92) über C 126.90 (EK 102.81) → Tageskette. Entwurfsbestellung #D5 (3 Akkus, Rabatt 85.51 = 75.51 aus #1061 + LUKAS10, Versand 0, Zahllink invoiceUrl) = CHF 41.39; LUKAS10 deaktiviert (im Entwurf verrechnet). Kein Hindernissensor, kein Bildschirm (Handy-App). Risiko: Akku-Linie kann wie M22 zurückkommen.
 
