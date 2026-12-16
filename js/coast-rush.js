@@ -13339,6 +13339,7 @@ void main() {
     }
     menu.dataset.page = name;
     showDriver(name);
+    offerLobby(name);
     offerRoom(name);
     $('phoneRace').hidden = name !== 'race';
     $('phoneOnline').hidden = name !== 'online';
@@ -14690,7 +14691,10 @@ void main() {
     preview = false;
     live = on;
     if (on) {
-      if (peer) checkpointOnline();
+      if (peer) {
+        checkpointOnline();
+        forgetLobby();
+      }
       if (orbitFailed) setupDriver();
       motion.id = -1;
       motion.pass = motion.celebration = 0;
@@ -14749,6 +14753,9 @@ void main() {
   }
   function exit(t) {
     checkpoint();
+    stopReconnect?.();
+    stopReconnect = null;
+    if (!t && roomReady) forgetLobby();
     roomReady = false;
     crashTrial = null;
     ride = null;
@@ -15217,6 +15224,7 @@ void main() {
     $('home').hidden = true;
     $('room').hidden = false;
     $('phonePanel').scrollTop = 0;
+    rememberLobby();
     showInvitation();
     $('go').hidden = !!me;
     const cup = S.m === 1,
@@ -15686,6 +15694,11 @@ void main() {
     if (peer || live || $('home').hidden) return;
     if (!recovery && !host && !validCode.test(codeField.value.trim().toUpperCase()))
       return say('Bitte sechs Zeichen eingeben.');
+    const code = codeField.value.trim().toUpperCase();
+    if (!host && !recovery && (ownLobby(code) || (roomSave?.host && roomSave.room === code))) {
+      acceptInvite('#raum=' + code);
+      return;
+    }
     if (!recovery && !saveDriver(true)) return;
     driverName.blur();
     const rand = () => crypto.getRandomValues(new Uint32Array(1))[0];
@@ -15693,12 +15706,20 @@ void main() {
       ? recovery.room
       : host
         ? Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rand() % 32]).join('')
-        : codeField.value.trim().toUpperCase();
+        : code;
     $('code').blur();
     const id = ++gen,
       stop = (t) => {
         if (id === gen) exit(t);
       };
+    if (host && recovery && !recovery.state) {
+      $('mode').selectedIndex = recovery.mode;
+      $('handling').value = recovery.sport ? 'sport' : 'kart';
+      setupSteering();
+      onlineBots.value = String(recovery.bots);
+      if (chaosEnabled !== recovery.chaos) $('chaosSwitch').click();
+      loadout(recovery.starter);
+    }
     select();
     season.clear();
     cupNext = null;
@@ -15725,22 +15746,24 @@ void main() {
       const rid = 'aban-nitro-v4-' + room,
         opt = { secure: true };
       const p = (peer = host ? new Peer(rid, opt) : new Peer(opt));
+      watchSignal(p, id);
       p.on('error', (e) => {
-        if (host && e.type === 'webrtc') return;
+        if (id !== gen) return;
+        // EXPIRE betrifft nur einen einzelnen Gast. Der Raum bleibt offen.
+        if (host && (e.type === 'peer-unavailable' || e.type === 'webrtc')) return;
+        if (roomReady && ['network', 'socket-error', 'socket-closed', 'server-error', 'unavailable-id'].includes(e.type))
+          return;
         const msg = {
-          'peer-unavailable': recovery
+          'peer-unavailable': recovery?.race
             ? 'Der Gastgeber muss den Raum zuerst fortsetzen. Versuche es danach erneut.'
-            : 'Raum nicht gefunden. Prüfe den Code und ob der Gastgeber noch online ist.',
+            : 'Gastgeber nicht erreichbar. Bitte ihn, zu Coast Rush zurückzukehren, und versuche es erneut.',
           'unavailable-id': recovery
-            ? 'Der Raum ist noch belegt. Versuche es in ein paar Sekunden erneut.'
+            ? 'Der Raum ist noch offen. Wechsle zum ursprünglichen Spiel-Tab oder versuche es gleich noch einmal.'
             : 'Dieser Raumcode ist belegt. Erstelle einen neuen Raum.',
           network: 'Verbindung unterbrochen. Prüfe dein Netz und versuche es erneut.',
           webrtc: 'Keine direkte Verbindung möglich. Versuche es in einem anderen Netz.',
         };
         stop(msg[e.type] || 'Online-Fehler · ' + e.type);
-      });
-      p.on('disconnected', () => {
-        if (id === gen && !p.destroyed && !p.open) p.reconnect();
       });
       if (host) p.on('connection', (c) => attach(c, id));
       p.on('open', () => {
@@ -15749,7 +15772,7 @@ void main() {
           clearTimeout(waiting);
           if (roomReady) return;
           roomReady = true;
-          if (recovery) restoreHost(recovery);
+          if (recovery?.state) restoreHost(recovery);
           else lobby();
           return;
         }
@@ -15773,7 +15796,7 @@ void main() {
           stop(
             live
               ? 'Verbindung unterbrochen. Sobald der Gastgeber wieder da ist, tippe auf „Online fortsetzen“.'
-              : 'Verbindung beendet. Im selben Tab erneut beitreten.',
+              : 'Verbindung unterbrochen. Warte kurz, bis der Gastgeber wieder da ist.',
           );
         for (const e of ['close', 'error']) c.on(e, lost);
         c.on('open', () => watchConnection(c, lost));
@@ -15788,6 +15811,10 @@ void main() {
     start();
   };
   $('host').onclick = () => connect(true);
+  // Beim Schließen der Handy-Tastatur springt sonst die Taste vor dem Klick weg.
+  $('join').addEventListener('pointerdown', (e) => {
+    if (document.activeElement === codeField) e.preventDefault();
+  });
   $('entry').onsubmit = (e) => {
     e.preventDefault();
     connect(false);
@@ -15800,6 +15827,135 @@ void main() {
   const validCode = /^[A-Z2-9]{6}$/;
   const hosted =
     /^https?:$/.test(location.protocol) && !/^(localhost|127(?:\.\d+){3}|\[::1\])$/.test(location.hostname);
+  // Der Warteraum existiert vor dem Rennspielstand. Ein neuer WhatsApp-Tab
+  // erkennt nur den eigenen Raumcode und die Einstellungen, keine Gastschlüssel.
+  const lobbyKey = 'coast4-lobby-v1';
+  let tabLobby = null;
+  function readLobby(shared = false) {
+    try {
+      const info = JSON.parse((shared ? localStorage : sessionStorage).getItem(lobbyKey));
+      if (
+        !info || typeof info.room !== 'string' || !validCode.test(info.room) ||
+        typeof info.host !== 'boolean' || (shared && !info.host) ||
+        !Number.isFinite(info.time) || info.time > Date.now() || Date.now() - info.time > 30 * 60 * 1000 ||
+        !integer(info.mode, 6) || !integer(info.bots, 7) ||
+        !integer(info.starter, 9) || !info.starter ||
+        typeof info.sport !== 'boolean' || typeof info.chaos !== 'boolean'
+      ) return null;
+      return info;
+    } catch {
+      return null;
+    }
+  }
+  function rememberLobby() {
+    if (!roomReady || !peer || !room || live || S.done) return;
+    tabLobby = {
+      room, host: !me, time: Date.now(), mode: S.m, sport: S.sport,
+      bots: S.cap, starter: S.starter, chaos: chaosEnabled,
+    };
+    const data = JSON.stringify(tabLobby);
+    try {
+      sessionStorage.setItem(lobbyKey, data);
+    } catch {}
+    if (!me) {
+      try {
+        localStorage.setItem(lobbyKey, data);
+      } catch {}
+    }
+  }
+  function forgetLobby() {
+    if (tabLobby?.room !== room) return;
+    const owner = tabLobby.host;
+    tabLobby = null;
+    try {
+      sessionStorage.removeItem(lobbyKey);
+      if (owner && readLobby(true)?.room === room) localStorage.removeItem(lobbyKey);
+    } catch {}
+  }
+  function ownLobby(code) {
+    if (tabLobby?.host && tabLobby.room === code) return tabLobby;
+    const shared = readLobby(true);
+    return shared?.room === code ? shared : null;
+  }
+  function offerLobby(page) {
+    const invitation = !$('invited').hidden;
+    const previous = tabLobby || (!roomSave && readLobby(true));
+    const code = invitation ? codeField.value : previous?.room;
+    const info = code && (code === previous?.room ? previous : ownLobby(code));
+    const show = info && roomSave?.room !== code && (page === 'race' || page === 'online');
+    $('lobbyReturn').hidden = !show;
+    if (!show) return;
+    $('restoreLobby').hidden = !info.host;
+    $('returnGuest').hidden = info.host;
+    put('lobbyRole', (info.host ? 'Dein Warteraum' : 'Zurück in Raum') + ' · ' + code);
+    put(
+      'lobbyAdvice',
+      info.host
+        ? 'Du bist Gastgeber. Wechsle zum offenen Spiel-Tab. Ist er weg, öffne hier denselben Raum.'
+        : 'Sobald der Gastgeber zurück im Spiel ist, kannst du mit demselben Code wieder beitreten.',
+    );
+    $('restoreLobby').onclick = () => {
+      const own = ownLobby(info.room);
+      if (own) connect(true, own);
+      else {
+        offerLobby(page);
+        offerRoom(page);
+        say('Dieser Warteraum ist nicht mehr gespeichert.');
+      }
+    };
+    $('returnGuest').onclick = () => connect(false, info);
+  }
+  function returnFromShare() {
+    const code = location.hash.match(/^#raum=([A-Z2-9]{6})$/i)?.[1]?.toUpperCase();
+    if (
+      !tabLobby?.host || (location.hash && code !== tabLobby.room) ||
+      roomSave?.room === tabLobby.room || $('menu').classList.contains('noTouch')
+    ) return;
+    // Nur im wiederhergestellten Gastgeber-Tab automatisch verbinden.
+    const entry = performance.getEntriesByType('navigation')[0];
+    if (entry?.type === 'reload' || entry?.type === 'back_forward' || document.wasDiscarded)
+      connect(true, tabLobby);
+  }
+
+  // Die Vermittlung kann beim App-Wechsel aussetzen, obwohl die direkten
+  // Verbindungen zu den Mitspielern noch bestehen. Dieselbe Peer-ID behalten.
+  let stopReconnect;
+  function watchSignal(p, id) {
+    let retry, delay = 450;
+    const current = () => id === gen && p === peer && !p.destroyed;
+    function wake() {
+      clearTimeout(retry);
+      if (!current() || !p.disconnected || document.hidden || navigator.onLine === false) return;
+      try {
+        p.reconnect();
+      } catch {
+        schedule();
+      }
+    }
+    function schedule() {
+      if (!current()) return;
+      clearTimeout(retry);
+      if (roomReady && !live) put('shareStatus', 'Verbindung zum Raum wird erneuert. Der Code bleibt gleich.');
+      retry = setTimeout(wake, delay);
+      delay = min(8000, delay * 2);
+    }
+    p.on('disconnected', schedule);
+    p.on('open', () => {
+      clearTimeout(retry);
+      delay = 450;
+      if (current() && roomReady && !live) put('shareStatus', 'Wieder verbunden. Dein Link bleibt gültig.');
+    });
+    window.addEventListener('online', wake);
+    window.addEventListener('pageshow', wake);
+    document.addEventListener('visibilitychange', wake);
+    stopReconnect = () => {
+      clearTimeout(retry);
+      window.removeEventListener('online', wake);
+      window.removeEventListener('pageshow', wake);
+      document.removeEventListener('visibilitychange', wake);
+    };
+  }
+
   function invitationURL() {
     // Eine lokale Datei oder Vorschau wäre auf dem Handy eines Freundes unerreichbar.
     return 'https://abannews.com/coast-rush#raum=' + room;
@@ -15817,7 +15973,10 @@ void main() {
     ].join('\n');
     $('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     $('manualCopy').hidden = true;
-    put('shareStatus', 'Teile den Link nur mit Freunden. Kehre danach ins Spiel zurück.');
+    put('shareStatus', me
+      ? 'Teile den Link nur mit Freunden. Kehre danach ins Spiel zurück.'
+      : 'Nach WhatsApp über die App-Übersicht zurück ins Spiel. Der Link ist für deine Freunde.',
+    );
   }
   async function copyInvite(asLink) {
     const value = asLink ? invitationURL() : room,
@@ -15886,6 +16045,7 @@ void main() {
     }
   });
   window.addEventListener('hashchange', () => acceptInvite(location.hash));
+  $('whatsapp').addEventListener('click', rememberLobby);
   $('copy').onclick = () => copyInvite(false);
   $('copyLink').onclick = () => copyInvite(true);
   // Die Dateiversion enthält eine leere HTML-Vorlage. Keine Sitzungsdaten,
@@ -15939,7 +16099,10 @@ void main() {
     input();
   };
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) checkpoint();
+    if (document.hidden) {
+      rememberLobby();
+      checkpoint();
+    }
     if (!document.hidden && link) stamp = now();
     if (document.hidden && live && me) {
       reset();
@@ -18003,7 +18166,10 @@ void main() {
       !roomSave ||
       (page !== 'race' && page !== 'online') ||
       (!$('invited').hidden && codeField.value !== roomSave.room);
-    $('phoneOnline').classList.toggle('returning', !button.hidden && !$('invited').hidden);
+    $('phoneOnline').classList.toggle(
+      'returning',
+      (!button.hidden || !$('lobbyReturn').hidden) && !$('invited').hidden,
+    );
     if (button.hidden) return;
     const s = roomSave;
     const label = s.host
@@ -18318,8 +18484,10 @@ void main() {
   setupDriver();
   configureDrivers();
   roomSave = readRoom();
+  tabLobby = readLobby();
   select();
   setupPhone();
   acceptInvite(location.hash || (includedRoom ? '#raum=' + includedRoom : ''));
+  returnFromShare();
   frame();
 })();
