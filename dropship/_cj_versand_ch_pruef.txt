@@ -21210,3 +21210,8 @@ halskette-zylinder-zauberstab-gold-geburstet-621400	2608041233361622100	16	4.60	
 tennis-halskette-mit-zirkonia-einlagen-626800	2608040945281627600	16	5.42	ok	landeseite
 samtkleid-mit-glockenarmeln-und-stickerei-626600	2608051349431627200	16	11.61	ok	landeseite
 retro-ombre-freizeitkleid-609900	2608051322231600500	16	11.64	ok	landeseite
+strukturiertes-tragerkleid-aus-baumwolle-634500	2608050959371635200	16	8.28	ok	landeseite
+minikleid-mit-v-ausschnitt-blumenmuster-616000	2608050944221616600	16	8.92	ok	landeseite
+elegantes-zweiteiliges-damenkleid-mit-bindeban-607000	2608050821361607700	16	11.54	ok	landeseite
+gerafftes-stufenkleid-mit-volants-626000	2608050523351626700	16	7.28	ok	landeseite
+armelloses-midikleid-mit-eckigem-ausschnitt-610100	2608060209311610700	16	8.54	ok	landeseite
