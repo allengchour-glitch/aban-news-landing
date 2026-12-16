@@ -20846,3 +20846,4 @@ off-shoulder-bodycon-minikleid-601500	2608040258421602300	16	7.23	ok	landeseite
 elegantes-freizeitkleid-mit-puffarmeln-607400	2608040253501608100	16	10.09	ok	landeseite
 satin-maxikleid-mit-neckholder-und-ruckenaussc-617500	2608040236111618300	16	11.64	ok	landeseite
 ruschenbluse-mit-3d-effekt-629800	2608040507571622400	16	7.28	ok	landeseite
+grosses-multi-fach-storage-612100	2608040253011612700	16	11.85	ok	landeseite

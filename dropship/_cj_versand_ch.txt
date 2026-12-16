@@ -3067,3 +3067,4 @@ gid://shopify/Product/15499807555969	ok	3-in-1 Magnetisches Kabelloses Ladegerä
 gid://shopify/Product/15502485815681	ok	Flüssiger Lidschatten mit blauen Pailletten
 gid://shopify/Product/15504793731457	ok	Magnetische Handyhalterung mit kabellosem Ladegeraet
 gid://shopify/Product/15506110185857	ok	Magnetisches Kupferarmband mit Zirkonia
+gid://shopify/Product/15506162712961	ok	Minimalistisches Kupferarmband mit Magnetverschluss
