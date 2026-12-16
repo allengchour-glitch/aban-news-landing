@@ -113,6 +113,8 @@ PRUEFUNGEN = [
     # 16.12.2026 HYPD: Preise in SEO-Titel/Meta (Liste dropship/_seo_preis_produkte.txt) = aktuelle Variantenpreise
     ("SEO-PREIS", ["python3", "automation/seo_preis_wache.py", "--pruefen"], "exit", "--pruefen"),
     ("SEO-PREIS-TEST", ["python3", "automation/seo_preis_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("PREIS-BENCHMARK", ["python3", "automation/preis_benchmark.py", "--pruefen"], "exit", "--pruefen"),
+    ("PREIS-BENCHMARK-TEST", ["python3", "automation/preis_benchmark.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
     # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
     ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),

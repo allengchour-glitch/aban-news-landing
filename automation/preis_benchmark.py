@@ -271,7 +271,16 @@ def bericht(bms, ueber, plan, geschrieben=None):
               f"{'ok' if all(x[2] for x in geschrieben) else 'FEHLER bei ' + str(sum(1 for x in geschrieben if not x[2]))}. "
               f"Sicherung `dropship/_preis_benchmark_vor_1612.jsonl`, Ledger `dropship/_preis_benchmark.tsv`, Rückweg "
               f"`python3 automation/preis_benchmark.py --zurueck --scharf`.", ""]
-    L += ["## Senken (Trockenlauf-Tabelle)", "", "| Produkt | Fortura | Preis | EK | Boden | Benchmark | Ziel | Senkung |", "|---|---|---|---|---|---|---|---|"]
+    if os.path.exists(LEDGER):
+        z = [l.rstrip("\n").split("\t") for l in open(LEDGER, encoding="utf-8") if l.strip()]
+        sen_l = [(float(f[4]), float(f[5])) for f in z]
+        L += [f"## Bereits gesenkt (Ledger `_preis_benchmark.tsv`): {len(z)} Varianten, Summe CHF {sum(a - b for a, b in sen_l):.2f}, "
+              f"Durchschnitt {sum((a - b) / a for a, b in sen_l) / max(1, len(sen_l)):.1%}", "",
+              "| Zeit | Produkt | Variante | alt | neu | EK | Boden | Benchmark | Rücklesen |", "|---|---|---|---|---|---|---|---|---|"]
+        for f in z:
+            L.append(f"| {f[0]} | {f[2]} | {f[3].rsplit('/', 1)[-1]} | {f[4]} | {f[5]} | {f[6]} | {f[7]} | {f[8]} | {f[10]} |")
+        L.append("")
+    L += ["## Senken (Trockenlauf-Tabelle, noch offen)", "", "| Produkt | Fortura | Preis | EK | Boden | Benchmark | Ziel | Senkung |", "|---|---|---|---|---|---|---|---|"]
     for e in sen:
         L.append(f"| [{e['titel'][:60].replace('|', '/')}](https://luxestyle.ch/products/{e['handle']}) | {'ja' if e['fortura'] else ''} | {e['preis']:.2f} | "
                  f"{e['ek']:.2f} | {e['boden']:.2f} | {e['bm']:.2f} | {e['ziel']:.2f} | {(e['preis'] - e['ziel']) / e['preis']:.0%} |")

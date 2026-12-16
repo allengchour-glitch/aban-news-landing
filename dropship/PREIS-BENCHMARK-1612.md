@@ -1,28 +1,33 @@
 # Preis-Benchmark 16.12.2026 (Hebel 4)
 
-Quelle: Merchant Center «price competitiveness» (HYPD, Konto 5797470070), alle 4 Seiten, 468 Angebote mit Benchmark. Werkzeug `automation/preis_benchmark.py`. Stand 2026-12-16T21:39:33Z.
+Quelle: Merchant Center «price competitiveness» (HYPD, Konto 5797470070), alle 4 Seiten, 468 Angebote mit Benchmark. Werkzeug `automation/preis_benchmark.py`. Stand 2026-12-16T21:39:49Z.
 
 - Über 1.25× Benchmark (Merchant-Preis): **343** Angebote.
-- Plan je Variante (live gelesen): aus 2, melden 339, ok 2, senken 6.
-- Senkbar (EK da, Boden ≤ Benchmark, Senkung ≥ 5%): **6**, Deckel 150; Summe der Senkungen (bis Deckel) CHF 129.00, Durchschnitt 15.2%.
+- Plan je Variante (live gelesen): aus 2, melden 339, ok 2.
+- Senkbar (EK da, Boden ≤ Benchmark, Senkung ≥ 5%): **0**, Deckel 150; Summe der Senkungen (bis Deckel) CHF 0.00, Durchschnitt 0.0%.
 - Gründe ohne Senkung: nicht konkurrenzfähig 339; ok 2; Variante gibt es nicht mehr 2.
 - Davon schon HEUTE unter dem Boden (Preis < Boden, Fortura mit Pauschale 2027): 296 Varianten, davon Fortura 294 — nicht angehoben (Auftrag: nur senken); ohne den Zuschlag 2027 (Stand heute, Messung 16.12.) liegen noch 44 Fortura + 2 CJ (Deerma, Abseilschutz) unter dem strengeren Boden EK + 8.
 - Nicht konkurrenzfähig, aber Preis > Boden (Annäherung an den Markt möglich, nur gemeldet): 35.
 - Boden = max(EK + 8 / Formel, Verlustschutz 15 %), Mengenrabatt-Ware / 0.9; Fortura-EK + 7.26 (Pauschale 16.22 ab 01.04.2027).
 - Kanal-Sichtbarkeit (Google) bleibt beim GMC-Schaufenster; «nicht konkurrenzfähig» ist nur gemeldet.
 
-**Scharf 2026-12-16T21:39:33Z:** 6 Varianten geschrieben, Rücklesen ok. Sicherung `dropship/_preis_benchmark_vor_1612.jsonl`, Ledger `dropship/_preis_benchmark.tsv`, Rückweg `python3 automation/preis_benchmark.py --zurueck --scharf`.
+## Bereits gesenkt (Ledger `_preis_benchmark.tsv`): 8 Varianten, Summe CHF 172.00, Durchschnitt 16.6%
 
-## Senken (Trockenlauf-Tabelle)
+| Zeit | Produkt | Variante | alt | neu | EK | Boden | Benchmark | Rücklesen |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16T21:38:39Z | whac-a-mole-holzspielzeug-fur-katzen-944896 | 67948226838919 | 69.90 | 49.90 | 32.22 | 40.90 | 44.94 | ok |
+| 2026-12-16T21:38:39Z | kabellose-knochenschall-sport-kopfhorer-623600 | 68462263959943 | 175.90 | 152.90 | 93.16 | 123.90 | 138.60 | ok |
+| 2026-12-16T21:39:33Z | whac-a-mole-holzspielzeug-fur-katzen-944896 | 67948226806151 | 69.90 | 49.90 | 32.22 | 40.90 | 44.94 | ok |
+| 2026-12-16T21:39:33Z | kabellose-knochenschall-sport-kopfhorer-623600 | 68462263828871 | 175.90 | 152.90 | 93.16 | 123.90 | 138.60 | ok |
+| 2026-12-16T21:39:33Z | kabellose-knochenschall-sport-kopfhorer-623600 | 68462263894407 | 175.90 | 152.90 | 93.16 | 123.90 | 138.60 | ok |
+| 2026-12-16T21:39:33Z | kabellose-knochenschall-sport-kopfhorer-623600 | 68462263796103 | 173.90 | 152.90 | 92.25 | 122.90 | 138.60 | ok |
+| 2026-12-16T21:39:33Z | kabellose-knochenschall-sport-kopfhorer-623600 | 68462263861639 | 173.90 | 152.90 | 92.25 | 122.90 | 138.60 | ok |
+| 2026-12-16T21:39:33Z | kabellose-knochenschall-sport-kopfhorer-623600 | 68462263927175 | 173.90 | 152.90 | 92.25 | 122.90 | 138.60 | ok |
+
+## Senken (Trockenlauf-Tabelle, noch offen)
 
 | Produkt | Fortura | Preis | EK | Boden | Benchmark | Ziel | Senkung |
 |---|---|---|---|---|---|---|---|
-| [Whac-a-mole Holzspielzeug für Katzen (Wertleiter)](https://luxestyle.ch/products/whac-a-mole-holzspielzeug-fur-katzen-944896) |  | 69.90 | 32.22 | 40.90 | 44.94 | 49.90 | 29% |
-| [Kabellose Knochenschall Sport-Kopfhörer (Wertleiter)](https://luxestyle.ch/products/kabellose-knochenschall-sport-kopfhorer-623600) |  | 175.90 | 93.16 | 123.90 | 138.60 | 152.90 | 13% |
-| [Kabellose Knochenschall Sport-Kopfhörer (Wertleiter)](https://luxestyle.ch/products/kabellose-knochenschall-sport-kopfhorer-623600) |  | 175.90 | 93.16 | 123.90 | 138.60 | 152.90 | 13% |
-| [Kabellose Knochenschall Sport-Kopfhörer (Wertleiter)](https://luxestyle.ch/products/kabellose-knochenschall-sport-kopfhorer-623600) |  | 173.90 | 92.25 | 122.90 | 138.60 | 152.90 | 12% |
-| [Kabellose Knochenschall Sport-Kopfhörer (Wertleiter)](https://luxestyle.ch/products/kabellose-knochenschall-sport-kopfhorer-623600) |  | 173.90 | 92.25 | 122.90 | 138.60 | 152.90 | 12% |
-| [Kabellose Knochenschall Sport-Kopfhörer (Wertleiter)](https://luxestyle.ch/products/kabellose-knochenschall-sport-kopfhorer-623600) |  | 173.90 | 92.25 | 122.90 | 138.60 | 152.90 | 12% |
 
 ## Nicht konkurrenzfähig (Boden > Benchmark) — nur gemeldet (339)
 
