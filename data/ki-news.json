@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T20:44:45Z",
+ "stand": "2026-12-16T00:19:26Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,84 +18,84 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Perplexity raises at $35 billion valuation with participation from Nvidia",
-   "u": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+   "t": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+   "u": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
    "q": "TechCrunch AI",
-   "d": "2026-12-14T20:41:52Z",
-   "s": "Perplexity's pivot to enterprise AI is working.",
+   "d": "2026-12-15T23:48:41Z",
+   "s": "The insurance giant says it's still investigating the scope and impact of the incident but insists that it doesn't expect a material financial impact.",
    "sprache": "en"
   },
   {
-   "t": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-   "u": "https://openai.com/index/norad-tracks-santa-2026",
-   "q": "OpenAI",
-   "d": "2026-12-14T20:00:00Z",
-   "s": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
-   "sprache": "en"
-  },
-  {
-   "t": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
-   "u": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+   "t": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
+   "u": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
    "q": "TechCrunch AI",
-   "d": "2026-12-14T19:38:11Z",
-   "s": "Skydive allows you to control your computer by speaking to OpenAI's models directly.",
+   "d": "2026-12-15T23:35:00Z",
+   "s": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
    "sprache": "en"
   },
   {
-   "t": "iOS 27.3: Diese Neuerungen gibt es jetzt für iPhone & Co.",
-   "u": "https://www.heise.de/news/iOS-27-3-Release-Das-ist-neu-auf-iPhones-Macs-und-iPads-11560493.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-14T18:19:00Z",
-   "s": "Mit den Updates liefert Apple neue Funktionen – auch umstrittene. Im Zentrum stehen das iPhone Duo und KI, in Deutschland fehlt manches davon.",
+   "t": "Apple: iOS 27.3 mit neuen Funktionen und eingeschränkter KI",
+   "u": "https://www.golem.de/news/apple-ios-27-3-mit-neuen-funktionen-und-eingeschraenkter-ki-2612-216423.html",
+   "q": "Golem",
+   "d": "2026-12-15T18:18:02Z",
+   "s": "Apple erneuert Safari, Health und den Standby-Modus. Bei Siri AI und den Audio-Funktionen bleibt die EU außen vor. (iOS, Apple)",
    "sprache": "de"
   },
   {
-   "t": "The AI clone economy",
-   "u": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-14T18:07:49Z",
-   "s": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Bria…",
+   "t": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+   "u": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+   "q": "Hugging Face",
+   "d": "2026-12-15T18:00:53Z",
+   "s": "",
    "sprache": "en"
   },
   {
-   "t": "Meet Skydive",
-   "u": "https://openai.com/index/meet-skydive",
+   "t": "The judgement bubble",
+   "u": "https://openai.com/index/the-judgement-bubble",
    "q": "OpenAI",
-   "d": "2026-12-14T18:00:00Z",
-   "s": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+   "d": "2026-12-15T18:00:00Z",
+   "s": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
    "sprache": "en"
   },
   {
-   "t": "heise+ | Expertentalk: Lokale KI einrichten",
-   "u": "https://www.heise.de/ratgeber/Expertentalk-Lokale-KI-einrichten-11553325.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
-   "q": "heise",
-   "d": "2026-12-14T18:00:00Z",
-   "s": "KI lokal auf dem eigenen Rechner einrichten: Im Live-Expertentalk am Mittwoch, 16. Dezember 2026, beantworten wir ab 17.30 Uhr Ihre Fragen. Schalten Sie ein!",
-   "sprache": "de"
-  },
-  {
-   "t": "(g+) KI und IT-Sicherheit: Der wahre Preis der jüngsten Cyberpanik",
-   "u": "https://www.golem.de/news/ki-und-it-sicherheit-der-wahre-preis-der-juengsten-cyberpanik-2612-216366.html",
-   "q": "Golem",
-   "d": "2026-12-14T17:00:02Z",
-   "s": "Zwischen Alarmismus und Verharmlosung: Die Financial Times erklärt, was uns das Jahr-2000-Problem für die KI-Ära lehrt. Von Richard Waters (KI, Bruce Schneier)",
-   "sprache": "de"
-  },
-  {
-   "t": "KI-Agenten: Warum Lob bei KI bessere Ergebnisse bringen kann",
-   "u": "https://www.golem.de/news/ki-agenten-warum-lob-bei-ki-bessere-ergebnisse-bringen-kann-2612-216354.html",
-   "q": "Golem",
-   "d": "2026-12-14T14:21:02Z",
-   "s": "Ermutigende Prompts könnten KI-Agenten bei komplexen Aufgaben zu besseren Ergebnissen und mehr Ausdauer verhelfen. (LLM, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "The Download: AI clones of doctors and not-quite-breakthroughs",
-   "u": "https://www.technologyreview.com/2026/12/14/1152778/the-download-the-download-ai-doctor-clones-not-quite-breakthroughs/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-14T13:10:00Z",
-   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Doctors are getting paid $500 an hour to create AI clones of t…",
+   "t": "Dynamic Weird Machine Programming",
+   "u": "https://openai.com/index/dynamic-weird-machine-programming",
+   "q": "OpenAI",
+   "d": "2026-12-15T18:00:00Z",
+   "s": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
    "sprache": "en"
+  },
+  {
+   "t": "A more helpful creative agent in Google Flow",
+   "u": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+   "q": "Google AI",
+   "d": "2026-12-15T18:00:00Z",
+   "s": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
+   "sprache": "en"
+  },
+  {
+   "t": "How Gemini 4 is helping scientists accelerate their research",
+   "u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+   "q": "Google AI",
+   "d": "2026-12-15T17:30:00Z",
+   "s": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+   "sprache": "en"
+  },
+  {
+   "t": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+   "u": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+   "q": "Hugging Face",
+   "d": "2026-12-15T15:47:52Z",
+   "s": "",
+   "sprache": "en"
+  },
+  {
+   "t": "KI im US-Verteidigungsministerium: IT-Chefin des Pentagon hält Anthropic-Aktien",
+   "u": "https://www.golem.de/news/ki-im-us-verteidigungsministerium-it-chefin-des-pentagon-haelt-anthropic-aktien-2612-216415.html",
+   "q": "Golem",
+   "d": "2026-12-15T15:42:01Z",
+   "s": "Zuvor half Kirsten Davies, Anthropic im Pentagon zu verbieten. Die Aktien sollen verkauft werden, falls sie als Cyberdirektorin der USA bestätigt wird. (KI, Politik)",
+   "sprache": "de"
   }
  ]
 }
