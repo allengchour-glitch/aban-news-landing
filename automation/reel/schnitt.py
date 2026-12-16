@@ -2091,8 +2091,11 @@ def render(P_, out, text=None, arbeitsordner=None, crf=23, preset='medium'):
         last = 'v0'
         nb_ = int(round(0.4 * fps))
         if P_['loop'].get('art') == 'ueberblendung' and N > fps:
-            fc.append(f"[v0]split[va][vb];[vb]trim=end_frame=1,loop=loop={nb_ - 1}:size=1:start=0,setpts=N/{fps}/TB,fps={fps}[kopfbild];"
-                      f"[va][kopfbild]xfade=transition=fade:duration=0.4:offset={(N - nb_) / fps:.4f},fps={fps}[vl]")
+            # 16.12.2026: Blende endet 2 Bilder VOR dem Schluss (vorher genau am Schluss: letztes Bild nur ~90 % Kopfbild → Naht-Rest,
+            # GEMESSEN 6,67 → 5,02 statt ≈ 0). Die letzten 2 Bilder sind damit exakt das erste Bild (nahtloser Loop).
+            fc.append(f"[v0]split[va][vb];[vb]trim=end_frame=1,loop=loop={nb_ + 1}:size=1:start=0,setpts=N/{fps}/TB,fps={fps}[kopfbild];"
+                      f"[va][kopfbild]xfade=transition=fade:duration=0.4:offset={(N - nb_ - 2) / fps:.4f},fps={fps},"
+                      f"trim=end_frame={N}[vl]")
             last = 'vl'
         if ebenen:
             T_ = P_['text']
@@ -2192,6 +2195,13 @@ def pruefen(out, P_):
     pix = re.search(r'Video: (\w+).*?, (\w+)\(', e)
     I_, tp = lautheit(out)
     sv = schnitt_versatz(out, P_['schnitt_frames'])
+    # 16.12.2026: Loop-Naht im Band-Modus NUR im Videoband messen. Das Messfenster y 500-1150 schnitt den Hook-Kasten (bis ~y 530)
+    # an: Bild 0 traegt den Hook, das letzte Bild nicht → die Naht mass den TEXTWECHSEL. GEMESSEN 16.12. (Intimreiniger, Band y 570):
+    # erstes und letztes Bild im Band identisch, trotzdem Naht 4,74 > max(1,3 x 2,93, 4,0). Schnittversatz bleibt im alten Fenster.
+    bd = P_.get('band') or {}
+    if bd.get('h') and bd.get('y') is not None and 200 <= bd['h'] < 1800:
+        sb = schnitt_versatz(out, P_['schnitt_frames'], y0=int(bd['y']) + 4, y1=int(bd['y'] + bd['h']) - 4)
+        sv = dict(sv, naht_mad=sb['naht_mad'], naht_referenz=sb['naht_referenz'])
     ok_v = [v for v in sv['versatz'] if v is not None]
     fps_soll = int(P_.get('fps') or FPS)
     pr = dict(w=i['w'], h=i['h'], fps=_r(i['fps'], 3), fps_soll=fps_soll, dauer=_r(i['dauer'], 3), frames=sv['frames'],

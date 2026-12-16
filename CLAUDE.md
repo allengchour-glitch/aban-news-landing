@@ -480,7 +480,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🧐 **Landeseiten 1 (8 Produktseiten): Drohne versprach 4K-Dual für alle, LED «aufladbar» widerlegt + Sets benannt, Strumpfhose Grössentabelle, Blush «sechs»→5, Rizinus «Baumwolle» weg; Klasse «ß» in Optionswerten 448 Produkte offen.** `automation/seiten1_produktpruefung_1612.py`
 - 2026-12-16 · 🔗 **Fremde Ratgeber-Rückverweise: 112 von 858 Blöcken «Passend dazu im Ratgeber» entfernt (Wortfallen Wickel/Kleider/Lampe/Schnalle/Caps, Geschlecht, Kinder/Tier); Sperrliste `dropship/_ratgeber_rueckverweis_sperre.txt` + `themen_konflikt()` + täglicher Bestandswächter (`ratgeber_rueckverweis.py` WACHE=1). Reise-Gadgets passt (Adapter/Rucksack/Sonnenbrille), nur das T-Shirt war fremd.**
 - 2026-12-16 · 🚻 **Google-Geschlecht Mode: 334 aktive gegen den Titel korrigiert (Männer/Frauen auf unisex, Kleid/Rock/BH → female); Regel `lib/gender_titel.mjs` im Importer, Tageswächter `gender_aus_titel.py --pruefen` per Bulk (Titelsuche findet nur Wortanfänge).** Kanarien `lib/gender_titel_faelle.json`
-- 2026-12-16 · 🧹 **ChatGPT-Landeseiten gesäubert: pc-gaming aktiv 149→141 (Konsolen-Docks/CPU-Lüfter: Tag `pc-gaming` weg), herren-umhaengetaschen 726→676 (Rucksäcke, Damen, Tier: `sort-herren-umhaengetaschen*` weg); Top 12 kaufbar. Beide SMART, kein Automat schreibt die Tags.** `automation/landeseiten_saeubern_1612.py`
 
 
 

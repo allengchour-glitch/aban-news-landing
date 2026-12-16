@@ -2,6 +2,7 @@
 
 > Ausgelagert aus `CLAUDE.md` am 14.09.2026, weil die Datei 970 KB gross war («prompt zu lang»).
 > **Neue Lehren kommen HIERHER** (oben anfügen, Abschnitt `## <Emoji> Titel (JJJJ-MM-TT)`), und
+- 2026-12-16 · 🔎 **CJ-Queue leer (0 offen/898 erledigt) → 49 neue Suchbegriffe (Ski/Winter 10, Valentinstag 10, Fasnacht ohne Kostüm 6, Winter-Lücken 7, Vorsätze/Trend 9, Party 5, Drohne 2); Silvester-Fristen gestrichen (Lieferzeit 10–20 T). Lücken gemessen: Schlitten/Snowboard/Thermoskanne je 1 aktiv.** `dropship/CJ-QUEUE-1612.md`
 - 2026-12-12 · 📬 **Google Merchant-Support (Ticket 8-1489000042896): Kontingent-Erhöhung auf 180'000 Shopping-Anzeigen CH ABGELEHNT (zu wenig Klicks/Kampagnen-Traffic); bleibt 150'000 (Ads) / 350'000 kostenlose Einträge (genutzt ~165'500). Neuer Antrag erst nach beständigem Shopping-Traffic (Formular support.google.com/merchants/contact/additional_items). Schaufenster-Budget 78'000 liegt im Limit — nichts zu tun.**
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
@@ -24445,3 +24446,6 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 ## 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (🎁, aus CLAUDE.md verschoben am 16.12.2026 für die Elektronik-Specs-Zeile, Index über 70 KB)
 - 2026-12-16 · 🎁 **Warenkorb unter CHF 50 zeigt jetzt «Für CHF X mehr gratis liefern» mit 3 Kleinartikeln + Schnell-Hinzufügen (Schublade + Seite, DE/FR); Quelle MANUAL-Kollektion `warenkorb-ergaenzung`, Snippet nach dem bewachten Gratisversand-Block, Marke LX-WK-ERGAENZUNG-1612.** `automation/warenkorb_ergaenzung_1612.py`
+
+## 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (🧹 «ChatGPT-Landeseiten gesäubert»), aus CLAUDE.md verschoben 16.12.2026 (Index über 70 KB; Verschiebe-Liste: + 🧹 16.12.)
+- 2026-12-16 · 🧹 **ChatGPT-Landeseiten gesäubert: pc-gaming aktiv 149→141 (Konsolen-Docks/CPU-Lüfter: Tag `pc-gaming` weg), herren-umhaengetaschen 726→676 (Rucksäcke, Damen, Tier: `sort-herren-umhaengetaschen*` weg); Top 12 kaufbar. Beide SMART, kein Automat schreibt die Tags.** `automation/landeseiten_saeubern_1612.py`

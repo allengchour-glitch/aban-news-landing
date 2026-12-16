@@ -1282,3 +1282,53 @@
 #done search:ceramic flower vase
 #ohne-treffer 2026-12-14 search:hanging closet organizer
 #done search:foldable wardrobe storage box
+# 2026-12-16 queue_auffuellen.py: 49 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
+search:snow sled for kids
+search:snowboard gloves waterproof
+search:ski boot carry bag
+search:ski carrier strap
+search:ski pass holder lanyard
+search:snowball maker clip
+search:balaclava ski mask fleece
+search:trapper hat faux fur
+search:kids ski gloves waterproof
+search:snow boots kids
+search:led rose glass dome
+search:projection necklace i love you
+search:couple puzzle keychain
+search:love letter jar
+search:heart shaped pillow
+search:date night card game
+search:heart shaped scented candle
+search:couple heart lock keychain
+search:heart shaped mirror
+search:love coupon book
+search:colorful paper confetti bulk
+search:handheld cow bell
+search:tambourine handheld
+search:flower crown headband
+search:funny party sunglasses
+search:kazoo party set
+search:new year photo backdrop
+search:gold party crown tiara
+search:party streamers serpentine
+search:party horn noise makers
+search:sequin table runner gold
+search:stainless steel thermos flask
+search:vacuum food flask kids
+search:door draft stopper
+search:bed socks fluffy
+search:collapsible snow shovel car
+search:heated lunch box electric
+search:fleece lined tights women
+search:jump rope with counter
+search:pull up bar doorway
+search:massage ball set
+search:yoga mat carry bag
+search:habit tracker journal
+search:automatic folding travel umbrella
+search:collapsible led lantern
+search:diary notebook with lock
+search:2027 planner agenda
+search:drone carrying case
+search:drone landing pad foldable

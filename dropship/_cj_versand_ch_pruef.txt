@@ -21443,3 +21443,10 @@ kurzarmkleid-mit-schnurung-und-print-613600	2608070222511614200	16	10.09	ok	land
 elegantes-neckholder-kleid-606700	2608070220481608500	16	9.29	ok	landeseite
 armelloses-casual-kleid-im-ethno-stil-617300	2608070131081617900	16	9.29	ok	landeseite
 unisex-waffelpique-shirt-mit-hunde-print-639000	2608070526031639700	16	8.54	ok	landeseite
+damen-bedrucktes-jeanshemd-mit-langen-armeln-620700	2608061322441621300	16	8.17	ok	landeseite
+bestickte-vintage-bluse-fur-damen-614300	2608061300471614900	16	7.43	ok	landeseite
+elegante-langarmbluse-mit-schmeichelhaftem-sch-630400	2608060952311631000	16	7.43	ok	landeseite
+herren-cropped-sheer-shirt-600100	2608070617301600900	16	5.85	ok	landeseite
+herren-t-shirt-aus-seide-lyocell-627400	2607190214311628400	16	8.08	ok	landeseite
+kuhlende-warnweste-fur-arbeitsschutz-614800	2608070855211615500	16	7.80	ok	landeseite
+lederimitat-weste-mit-stehkragen-628100	2608070611441629100	16	11.96	ok	landeseite
