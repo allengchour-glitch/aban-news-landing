@@ -21517,3 +21517,6 @@ damen-neckholder-badekleid-mit-blumenmuster-616900	2608070624381617500	16	7.43	o
 elegantes-armelloses-midi-kleid-aus-baumwolle-619600	2608070618511610200	16	8.49	ok	landeseite
 elegantes-bodycon-tragerkleid-603800	2608070616151604600	16	6.80	ok	landeseite
 bedrucktes-baumwollkleid-mittellang-locker-633600	2608070602151634100	16	9.29	ok	landeseite
+fairy-floral-sommerkleid-616300	2608070312421616900	16	10.85	ok	landeseite
+elegantes-vintage-kleid-im-franzosischen-stil-601200	2608070154101603200	16	9.29	ok	landeseite
+tragerloses-plisseekleid-mit-schlitz-610900	2608070136101611500	16	11.76	ok	landeseite
