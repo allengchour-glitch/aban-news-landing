@@ -80,6 +80,13 @@
 - **KLASSEN (nur gemessen, nicht massenhaft geändert):** (1) 448 von 63'838 Produkten im Export haben «ß» in Optionswerten (Weiß, Süßwasser …) → Werkzeug `variantennamen_korrigieren.py` + Regeln vorhanden, Lauf offen. (2) 13 aktive Produkte tragen den Ratgeber-Link «Reise-Gadgets 2026» (Elektronik 4, Organizer 4, Taschen 3, T-Shirt 1, Sonnenbrille 1) — beim T-Shirt sicher falsch, Rest ungeprüft. (3) Google-gender steht oft pauschal «unisex» (auch Damen-Strumpfhose) — nicht gezählt.
 - Lehre: CJ-Beschreibungstext und Variantenbild widersprechen sich (LED «rechargeable square» vs. Bild «Plug-in touch») → Variantenbild ist die variantengenaue Quelle.
 
+## 2026-12-16 🔍 Prüfer Landeseiten 2: Arbeit des Bauers unabhängig nachgemessen
+- Frisch gemessen (Admin + WebFetch): alle 6 geänderten Seiten live = Admin. Diff gegen `dropship/_produktseiten_vor_1612/` nur in den genannten Stellen.
+- Jede neue Zahl gegen die Quelle gelesen (CJ `product/query` über Zusatzkonto 2 + Bilder in CJ-Beschreibung/Shop): Gurt S–XL Taille 65–120 / Rücken 28 ✓; Tasche 38×30×9 (Shop-Bild 8) ✓; Langmantel Brust/Länge S–XXL ✓; Bademantel Länge/Brust(flach)/Schulter/Ärmel S–XL + Gürtel 180 ✓; Strickmantel S–L ✓ (CJ-Tabelle «Weight 1.3kg»); Epoxy-Inhalt (je 5 Löffel/Stäbchen/Pipetten, 25+25 Ösen, Handbohrer, Beutel, 12 Glitzer) ✓.
+- Klasse «ca. X kg – X kg»: 64 Ziele im Export, 63 exakt = Sicherung mit nur diesem Ersatz, 1 (Langmantel) aus der Einzelrunde, 0 Reste, 0 FR-Treffer; Quellfix in `cj_specs.mjs` ist committet. Andere Doppel-Formen (cm/mm/g ohne Zusatz) im Export: 0.
+- Selbst behoben: Bademantel-Text nannte «Rosa mit weissem Leomuster», die wählbare Variante heisst «Pink Muster» → Text jetzt «Pink Muster» (rosa mit weissem Leomuster), Variante unverändert. Sicherung `…632900.pruefer.json`, zurückgelesen.
+- Offen (nicht belegt/kein Textfix): Strickmantel «Steppfutter» — Bilder zeigen gesteppte Kapuze + Taschen, kein durchgehendes Futter (CJ-Titel sagt «Quilted Lining»); Langmantel: CJ «Stehkragen», Bilder Kapuze mit Fell; Bademantel-Handle «pyjama-set».
+
 ## 2026-12-16 🧐 ChatGPT-Landeseiten 2: 8 Produktseiten wie eine kritische Kundin geprüft (automation/produktseiten2_1612.py)
 - Quelle: CJ product/query + Grössentabellen-BILDER in der CJ-Beschreibung (von Hand gelesen) + Herstellerbild Tasche. Sicherungen `dropship/_produktseiten_vor_1612/<handle>.json`, zurückgelesen, 2 Seiten per WebFetch live bestätigt.
 - Haltungsgurt 614700: Heilversprechen weg («gesunde Körperhaltung», «Ausrichtung der Wirbelsäule»), «kein Medizinprodukt», Tabelle Taillenumfang S 65–80 … XL 110–120 (Rückenteil 28 cm). Bilder tragen englischen Text («Straightening posture … temperament») — nicht behebbar ohne neue Bilder.
