@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 04:30 · 🎞️ Vorlauf nach dem Pin-Fix: Engpass ist der Reel-Vorrat, kein Fehler
+Nach dem Pin-Fix (15.12.) plant der Vorlauf 24 → 30 Slots (Pins 26, TikTok 3, Karussell 1); offen bleiben Reel IG/FB 14, YouTube 14, TikTok 18. Grund: `reels_seed.csv` hat nur 1 `ready` — der Reel-Motor baut ~12 je Tag (35 seit 13.12.), davon ~⅓ Jury-/Preis-Skip, und der Live-Autopilot verbraucht den Rest im Takt (13 TikToks, 4 IG, 4 YT seit 13.12.). Sieben Tage Video-Vorlauf (~49 Reels) sind mit diesem Nachschub nicht füllbar; die Metricool-Planer-Wache meldet darum «Folgetage ohne Planbeleg» — erwartet, kein neuer Fehler. Posten läuft im Takt. Kein Eingriff (Kadenz/Erzeugung nur auf Betreiber-Wort).
+
 ## 2026-12-16 · 🔌 Folgeaufgabe 36 gemessen: keine Elektronik-Waisen
 394 neue aktive `elektronik`-Produkte seit 09.12.; 165 stehen in keinem der 93 Kinder des Elektronik-Teilbaums (`dropship/elektronik-hub-0812/a_unterbaum.json`), aber alle in mindestens einer der 758 Menü-Kollektionen (`a_hauptmenue.json`) — meist Uhren/Armbänder mit Tag `elektronik`, die über die Uhren-Kollektionen erreichbar sind. Hub aktiv 3'507 (Listenabfrage `collection_id:` + `status:active`; 08.12. 3'423) ≈ +10/Tag. Kein Eingriff; die Filtergrenzen-Wache (ℹ️ 4'000) bleibt der Wächter. Lehre: «nicht im Teilbaum» ist nicht «verwaist» — erst gegen das ganze Menü zählen, bevor man kategorisiert.
 
