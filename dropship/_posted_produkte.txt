@@ -1062,3 +1062,6 @@ slug:nackenmassagegerat-0f594c
 slug:bildreel-herren-crossbody-tasche-aus-rindsleder-schwarz
 pid:16806364184967
 slug:herren-crossbody-tasche-aus-rindsleder-schwarz
+slug:bildreel-mini-tischstaubsauger-17-5-6-7-cm-c321e0
+pid:16800052937095
+slug:mini-tischstaubsauger-17-5-6-7-cm-c321e0

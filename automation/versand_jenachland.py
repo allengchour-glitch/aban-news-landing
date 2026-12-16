@@ -52,6 +52,8 @@ STIL = ('background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;'
 # Die Zuordnung folgt der bereits appliziertem Form (tier=pod / tier=direkt im Bestand),
 # damit im Shop EINE Formulierung steht und nicht eine fünfte Variante entsteht.
 STUFE = {
+    # Druck-Stufen: die Zeit hier ist nur ein Platzhalter — neuer_block() nimmt 7–14 (Druck-Profil) bzw. 10–20 (sonst)
+    # je Produkt aus druck_lieferzeit_regel.py (16.12.2026).
     'eu-druck': ('7–14 Werktage',  'Druck auf Bestellung · Versand nur in die Schweiz und nach Liechtenstein'),
     'pod':      ('7–14 Werktage',  'Druck auf Bestellung · Versand nur in die Schweiz und nach Liechtenstein'),
     'china':    ('10–20 Werktage', 'Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein'),
@@ -107,8 +109,25 @@ def gql(q, v=None):
 
 BLOCK = re.compile(r'<p class="ls-liefer"[^>]*data-tier="([^"]*)"[^>]*>.*?</p>', re.S)
 
-def neuer_block(tier):
+# ⚠️ 16.12.2026 (Folgeaufgabe 19): «7–14» gilt nur im Versandprofil «Druck auf Bestellung» (Shop-Metafeld
+# luxe.druck_profil_ids); die Kasse rechnet alle übrigen Druck-Produkte 10–20. Die Spanne der Druck-Stufen kommt deshalb
+# je Produkt aus automation/druck_lieferzeit_regel.py (gleiche Regel in versandaussagen_wahrheit.py, delivery_block.mjs).
+DRUCK_STUFEN = ('eu-druck', 'pod')
+try:
+    from druck_lieferzeit_regel import profil_ids as _druck_ids, pod_spanne as _pod_spanne
+except ImportError:  # pragma: no cover
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from druck_lieferzeit_regel import profil_ids as _druck_ids, pod_spanne as _pod_spanne
+
+
+def neuer_block(tier, pid=None):
+    """None = Druck-Mitgliedschaft unbekannt (Block nicht anfassen)."""
     zeit, zusatz = STUFE[tier]
+    if tier in DRUCK_STUFEN:
+        sp = _pod_spanne(pid, _druck_ids()) if pid else None
+        if sp is None:
+            return None
+        zeit = f'{sp} Werktage'
     return (f'<p class="ls-liefer" data-tier="{tier}" style="{STIL}">'
             f'📦 <strong>Lieferzeit</strong> Schweiz: <strong>{zeit}</strong> '
             f'<span style="opacity:.7;">· {zusatz}</span></p>')
@@ -233,8 +252,12 @@ def main():
             if tier not in STUFE:
                 ungeklaert += 1
                 return m.group(0)                      # unbekannte Stufe NIE raten
+            nb = neuer_block(tier, pid)
+            if nb is None:
+                ungeklaert += 1
+                return m.group(0)                      # Druck-Profil unlesbar → nicht raten
             ersetzt += 1
-            return neuer_block(tier)
+            return nb
 
         neu = BLOCK.sub(tausche, alt)
         if ungeklaert: unklar += 1

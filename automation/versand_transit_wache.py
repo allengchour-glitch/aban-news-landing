@@ -413,6 +413,87 @@ def selbsttest_seite_kasse(pfad_produkt, pfad_korb):
     return fehler == 0
 
 
+# 16.12.2026 (Folgeaufgabe 19, dropship/DRUCK-LIEFERZEIT-1612.md): KOPFBLOCK gegen KASSE für Druck-Ware. Der Kopfblock
+# <p class="ls-liefer" data-tier="pod"> im Produkttext (zugleich JSON-LD-description) nannte bei 425 von 472 aktiven Druck-
+# Produkten «7–14 Werktage», die Kasse rechnet aber nur im Profil «Druck auf Bestellung» 7–14, sonst 10–20. Diese Prüfung
+# hängt «· ⚠️ KOPFBLOCK≠KASSE n» an die letzte Zeile (der Aufseher liest nur sie, fixer_keepalive.sh `tail -1`).
+# Die Reparatur macht versandaussagen_wahrheit.py (alle 3 Tage live, Regel automation/druck_lieferzeit_regel.py).
+KB_RE = re.compile(r'<p class="ls-liefer"[^>]*data-tier="(?:pod|eu-druck)"[^>]*>.*?</p>', re.S)
+KB_SPANNE = re.compile(r'(\d{1,2})\s*[–-]\s*(\d{1,2})\s*Werktage')
+
+
+def kopfblock_befunde(ids, produkte):
+    """produkte: [(pid, descriptionHtml)]. ids: Menge der Profil-IDs (None = unlesbar → ein Befund «unklar»).
+    Gibt (geprüft, [Befund]) zurück; ein Befund = Kopfblock-Spanne ≠ Kassen-Spanne (7–14 Profil / 10–20 sonst)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from druck_lieferzeit_regel import pod_spanne
+    if ids is None:
+        return 0, ["Druck-Profil (luxe.druck_profil_ids) unlesbar"]
+    gepr, bef = 0, []
+    for pid, h in produkte:
+        m = KB_RE.search(h or "")
+        if not m:
+            continue
+        gepr += 1
+        z = KB_SPANNE.search(re.sub(r"<[^>]+>", " ", m.group(0)))
+        ist = f"{z.group(1)}–{z.group(2)}" if z else "?"
+        soll = pod_spanne(pid, ids)
+        if ist != soll:
+            bef.append(f"{str(pid).rsplit('/', 1)[-1]} Kopfblock {ist} · Kasse {soll}")
+    return gepr, bef
+
+
+def kopfblock_live():
+    """Liest die Druck-Produkte (Suche «Druck auf Bestellung», aktiv) und gibt den Zusatz für die letzte Zeile zurück."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from druck_lieferzeit_regel import profil_ids
+        ids = profil_ids()
+        prod, nach = [], None
+        while True:
+            d = gql('query($n:String){products(first:100,after:$n,query:"status:active AND \\"Druck auf Bestellung\\""){'
+                    'pageInfo{hasNextPage endCursor} nodes{id descriptionHtml}}}', {"n": nach}, ver="2026-01")["products"]
+            prod += [(x["id"], x["descriptionHtml"]) for x in d["nodes"]]
+            if not d["pageInfo"]["hasNextPage"]:
+                break
+            nach = d["pageInfo"]["endCursor"]
+        gepr, bef = kopfblock_befunde(ids, prod)
+        if bef:
+            return f" · ⚠️ KOPFBLOCK≠KASSE {len(bef)} von {gepr} Druck-Produkten: " + " | ".join(bef[:3])
+        return f" · KOPFBLOCK=KASSE {gepr} Druck-Produkte ({len(ids)} im Druck-Profil 7–14, Rest 10–20)"
+    except Exception as e:  # noqa: BLE001
+        return f" · ⚠️ KOPFBLOCK≠KASSE unklar ({type(e).__name__}: {str(e)[:60]})"
+
+
+def selbsttest_kopfblock():
+    """Offline (16.12.2026): Kanarienvögel für die KOPFBLOCK-Prüfung."""
+    blk = lambda sp: (f'<p class="ls-liefer" data-tier="pod" style="x">📦 <strong>Lieferzeit</strong> Schweiz: '
+                      f'<strong>{sp} Werktage</strong> <span>· Druck auf Bestellung</span></p><p>Rest</p>')
+    ids = {"111"}
+    f = []
+    g, b = kopfblock_befunde(ids, [("gid://shopify/Product/111", blk("7–14")), ("gid://shopify/Product/222", blk("10–20"))])
+    if (g, b) != (2, []):
+        f.append(f"korrekt muss still sein: {g} {b}")
+    g, b = kopfblock_befunde(ids, [("gid://shopify/Product/222", blk("7–14"))])
+    if len(b) != 1 or "Kopfblock 7–14 · Kasse 10–20" not in b[0]:
+        f.append(f"General-Druck mit 7–14 muss melden: {b}")
+    g, b = kopfblock_befunde(ids, [("gid://shopify/Product/111", blk("10–20"))])
+    if len(b) != 1 or "Kasse 7–14" not in b[0]:
+        f.append(f"Profilprodukt mit 10–20 muss melden: {b}")
+    g, b = kopfblock_befunde(ids, [("gid://shopify/Product/333", "<p>kein Block</p>"),
+                                   ("gid://shopify/Product/444", blk("10–20").replace('data-tier="pod"', 'data-tier="china"'))])
+    if (g, b) != (0, []):
+        f.append(f"ohne Druck-Kopfblock nichts prüfen: {g} {b}")
+    g, b = kopfblock_befunde(None, [("gid://shopify/Product/111", blk("7–14"))])
+    if not b or "unlesbar" not in b[0]:
+        f.append("unlesbares Profil muss melden")
+    g, b = kopfblock_befunde(ids, [("gid://shopify/Product/222", blk("7-14"))])
+    if len(b) != 1:
+        f.append("Bindestrich-Schreibweise 7-14 muss auch erkannt werden")
+    print("SELBSTTEST KOPFBLOCK:", "OK (6 Fälle)" if not f else "FEHLER " + " | ".join(f))
+    return not f
+
+
 def main():
     try:
         liste = profile_liste()
@@ -494,6 +575,9 @@ def main():
     else:
         print(f"VERSAND-LIEFERZEIT: {ok} Tarife mit ehrlicher Lieferzeit (Bearbeitung {bearb} T + Transit = Zusage)"
               + (f" · gesetzt {gesetzt}" if gesetzt else ""))
+    kb = kopfblock_live()
+    if "⚠️" in kb:
+        rc = 1
     # 13.10.2026: Seitenfenster vs. Kassenfenster je Tier (Klasse 11 der Kauf-Strecke) — eigene Zeile, eigene Ampel
     try:
         if gesetzt:
@@ -502,13 +586,13 @@ def main():
         ruht = sorted({z["tier"] for z in zeilen if z.get("ruht")})
         zaehl = [z for z in zeilen if not z.get("ruht")]
         if sk:
-            print(f"⚠️ SEITE≠KASSE: {len(sk)} von {len(zaehl)} Fenstern weichen ab: " + " | ".join(sk[:6]))
+            print(f"⚠️ SEITE≠KASSE: {len(sk)} von {len(zaehl)} Fenstern weichen ab: " + " | ".join(sk[:6]) + kb)
             rc = 1
         else:
-            print(f"SEITE=KASSE: {len(zaehl)} Lieferfenster (Seite/Korb je Tier, mit/ohne Zeichen) gleich wie die Kasse"
-                  + (f" · {', '.join(ruht)} ruht (keine aktive Ware)" if ruht else ""))
+            print(("⚠️ " if "⚠️" in kb else "") + f"SEITE=KASSE: {len(zaehl)} Lieferfenster (Seite/Korb je Tier, mit/ohne Zeichen) gleich wie die Kasse"
+                  + (f" · {', '.join(ruht)} ruht (keine aktive Ware)" if ruht else "") + kb)
     except Exception as e:  # noqa: BLE001
-        print(f"⚠️ SEITE≠KASSE: unklar ({type(e).__name__}: {str(e)[:100]})")
+        print(f"⚠️ SEITE≠KASSE: unklar ({type(e).__name__}: {str(e)[:100]})" + kb)
         rc = 1
     return rc
 
@@ -543,6 +627,8 @@ def selbsttest_ruhend():
 
 
 if __name__ == "__main__":
+    if "--selbsttest-kopfblock" in sys.argv:      # offline, kein Shopify-Zugriff (16.12.2026)
+        sys.exit(0 if selbsttest_kopfblock() else 1)
     if "--selbsttest-ruhend" in sys.argv:         # offline, kein Shopify-Zugriff
         sys.exit(0 if selbsttest_ruhend() else 1)
     if "--selbsttest-stufen" in sys.argv:         # offline, kein Shopify-Zugriff

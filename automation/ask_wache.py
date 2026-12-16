@@ -11,7 +11,7 @@ eine Richtlinie ändert sich, ein Fakt wird gelöscht —, sagt ChatGPT morgen e
 Antworten schreibt ein Modell), sondern: steht die richtige Zahl drin, und fehlt jede falsche Zusage?
 
 STAND 03.12.2026 (gemessen, alle 10 Antworten richtig): Lieferung CH 10–20 Werktage, ab Schweizer Lager meist 2–3 Werktage, Personalisiertes
-7–14; gratis ab CHF 50 nach Rabatten; Rückgabe 30 Tage, Rücksendekosten trägt die Kundin; TWINT/Klarna/PayPal/Karte/Apple Pay/Google Pay;
+7–14 oder 10–20 je nach Druck-Profil (Selbsttest-Beispiel ECHT_LIEFER seit 16.12. so); gratis ab CHF 50 nach Rabatten; Rückgabe 30 Tage, Rücksendekosten trägt die Kundin; TWINT/Klarna/PayPal/Karte/Apple Pay/Google Pay;
 Liefergebiet nur CH + LI (LI 15–45 Tage, CHF 14.90); Sitz Belp.
 
   python3 automation/ask_wache.py              # fragen, Stand dropship/_ask_stand.json + Bericht dropship/KI-ANTWORTEN.md schreiben
@@ -174,7 +174,7 @@ def selbsttest():
     def t(name, f, antwort, soll):
         st, g = bewerte(F[f], antwort)
         Z.append((name, st == soll, f"{st} {g}"))
-    ECHT_LIEFER = ("Für Lieferungen innerhalb der Schweiz dauert der Versand je nach Artikel:\n- Ab Schweizer Lager: meist 2–3 Werktage\n- Personalisierte Artikel: 7–14 Werktage "
+    ECHT_LIEFER = ("Für Lieferungen innerhalb der Schweiz dauert der Versand je nach Artikel:\n- Ab Schweizer Lager: meist 2–3 Werktage\n- Personalisierte Artikel: 7–14 oder 10–20 Werktage je nach Druckpartner "
                    "inklusive Produktion\n- Direktversand vom Lieferanten: 10–20 Werktage\n\nAb CHF 50 Bestellwert nach Abzug von Rabatten ist der Standardversand kostenlos.")
     t("T1 echte Lieferantwort", "lieferzeit_ch", ECHT_LIEFER, "ok")
     t("T2 nur 7–14 statt 10–20", "lieferzeit_ch", ECHT_LIEFER.replace("10–20", "7–14"), "falsch")

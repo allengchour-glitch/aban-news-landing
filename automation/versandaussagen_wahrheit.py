@@ -88,6 +88,8 @@ PHASE = os.environ.get("PHASE", "alle")
 EXPORT = os.environ.get("EXPORT", "/tmp/export.jsonl")
 LEDGER = "dropship/_versandaussagen_wahrheit.txt"
 LIMIT = int(os.environ.get("LIMIT", "0"))  # 0 = alle; >0 nur fuer den Probelauf
+# 16.12.2026: Suchfilter fuer den Live-Modus (z. B. PRODUKT_Q='status:active AND "Druck auf Bestellung"'), Standard = alle aktiven.
+PRODUKT_Q = os.environ.get("PRODUKT_Q", "status:active")
 
 # ---------------------------------------------------------------- Wahrheit
 # ⚠️ DIE ZAHLEN SIND NICHT VON MIR. Sie stehen bereits als entschiedene Wahrheit im Shop —
@@ -117,6 +119,32 @@ POD_TAGS = {"printful_personalized_product", "prodigi_personalized_product", "se
 CH_TAGS = {"ch-lager", "fortura", "schweiz-versand"}
 
 
+# ⚠️ 16.12.2026 (Folgeaufgabe 19, dropship/DRUCK-LIEFERZEIT-1612.md): SPANNE['pod'] = 7–14 galt pauschal, die Kasse rechnet
+# 7–14 aber nur für die Produkte im Versandprofil «Druck auf Bestellung» (Shop-Metafeld luxe.druck_profil_ids); alle anderen
+# Druck-Produkte (gemessen 425 von 472 aktiven) laufen im General profile mit 10–20. Die Spanne der Druck-Ware kommt deshalb
+# je PRODUKT aus automation/druck_lieferzeit_regel.py (dieselbe Regel in versand_jenachland.py und delivery_block.mjs).
+# Ist das Feld nicht lesbar, wird ein Druck-Produkt NICHT angefasst (None) — dieser Lauf schrieb sonst alle 3 Tage 7–14 zurück.
+try:
+    from druck_lieferzeit_regel import profil_ids as _druck_ids, pod_spanne as _pod_spanne
+except ImportError:  # pragma: no cover — Aufruf aus einem anderen Verzeichnis
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from druck_lieferzeit_regel import profil_ids as _druck_ids, pod_spanne as _pod_spanne
+
+
+try:
+    from eimer_etikette import nachlauf as _nachlauf
+except ImportError:  # pragma: no cover
+    def _nachlauf(d):
+        return 0
+
+
+def spanne_fuer(pid, w):
+    """Werktage-Spanne für Produkt pid im Bezugsweg w; None = Druck-Mitgliedschaft unbekannt (nicht anfassen)."""
+    if w == "pod":
+        return _pod_spanne(pid, _druck_ids())
+    return SPANNE[w]
+
+
 def weg(tags):
     T = {str(t).lower() for t in (tags or [])}
     if T & CH_TAGS:
@@ -139,6 +167,7 @@ def gql(query, variables=None, versuche=5):
             )
             with urllib.request.urlopen(rq, timeout=60) as r:
                 d = json.loads(r.read())
+            _nachlauf(d)                     # 16.12.2026: Eimer-Etikette (8 Arbeiter schreiben parallel)
             if d.get("errors"):
                 msg = json.dumps(d["errors"])
                 if "THROTTLED" in msg or "Throttled" in msg:
@@ -159,9 +188,10 @@ STIL = ('style="background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;'
         'padding:10px 14px;font-size:13px;margin:0 0 14px;"')
 
 
-def kopfblock(w):
+def kopfblock(w, s=None):
+    s = s or SPANNE[w]
     return (f'<p class="ls-liefer" data-tier="{w}" {STIL}>📦 <strong>Lieferzeit</strong> '
-            f'Schweiz: <strong>{SPANNE[w]} Werktage</strong> '
+            f'Schweiz: <strong>{s} Werktage</strong> '
             # ✅ 10.10.2026: «und nach Liechtenstein» WIEDER drin — Betreiber hat LI am 09.10. freigegeben
             # (Markt «Switzerland» = [CH, LI], Testkorb LI 1 Option). Ohne diese Zeile setzte jeder Lauf den
             # Kasten auf «nur Schweiz» zurück (umschreiben() ersetzt jeden vorhandenen Kasten). Wächter:
@@ -177,8 +207,8 @@ def kopfblock(w):
             f'Schweiz und nach Liechtenstein</span></p>\n')
 
 
-def regeln(w):
-    s = SPANNE[w]
+def regeln(w, s=None):
+    s = s or SPANNE[w]
     r = []
     # 1) Trustzeile der CJ-Importer (27'276x)
     r.append((re.compile(r'🚚 Lieferung ca\.\s*10\s*[–-]\s*20\s*Tage'),
@@ -244,6 +274,11 @@ def regeln(w):
     r.append((re.compile(r'(<small>Versand(?: aus Belp)?\s*·\s*)\d{1,2}\s*[–-]\s*\d{1,2}'
                          r'(\s*Werktage\s*·\s*Tracking inklusive</small>)'),
               lambda m, _s=s: f'{m.group(1)}{_s}{m.group(2)}'))
+    # 13) Partner-Druckware (16.12.2026): «🇨🇭 Auf Bestellung gedruckt [&amp; versendet] · Lieferung Schweiz 7–14 Werktage»
+    #     (8 Tassen-/Shirt-Sets) — die Spanne folgt wie der Kopfblock dem Druck-Profil (s).
+    r.append((re.compile(r'(Auf Bestellung gedruckt(?:\s*(?:&amp;|&)\s*versendet)?\s*·\s*Lieferung Schweiz )'
+                         r'\d{1,2}\s*[–-]\s*\d{1,2}(\s*Werktage)'),
+              lambda m, _s=s: f'{m.group(1)}{_s}{m.group(2)}'))
     # 9) «🚚 EU-Lager – Lieferung ca. 3–7 Tage»
     r.append((re.compile(r'🚚 EU-Lager\s*–\s*Lieferung ca\.\s*\d{1,2}\s*[–-]\s*\d{1,2}\s*Tage'),
               f'🚚 Lieferung {SPANNE["eu"]} Werktage'))
@@ -262,7 +297,7 @@ def regeln(w):
 ABSATZ_USA = re.compile(r'<p\b[^>]*>(?:(?!</p>).)*?</p>', re.S)
 
 
-def absatz_tauschen(h, w):
+def absatz_tauschen(h, w, s=None):
     n = 0
     out = []
     letzte = 0
@@ -276,30 +311,30 @@ def absatz_tauschen(h, w):
         if not re.search(r'(?:🇪🇺|🇺🇸)|CH\s*/\s*EU', roh):
             continue
         out.append(h[letzte:m.start()])
-        out.append(f'<p>📦 <strong>Lieferzeit Schweiz:</strong> {SPANNE[w]} Werktage</p>')
+        out.append(f'<p>📦 <strong>Lieferzeit Schweiz:</strong> {s or SPANNE[w]} Werktage</p>')
         letzte = m.end()
         n += 1
     out.append(h[letzte:])
     return "".join(out), n
 
 
-def umschreiben(h, w):
-    """Gibt (neuer_text, anzahl_treffer) zurueck."""
+def umschreiben(h, w, s=None):
+    """Gibt (neuer_text, anzahl_treffer) zurueck. s = Spanne je Produkt (Druck-Ware: spanne_fuer)."""
     n = 0
     block = BLOCK_RE.search(h)
     if block:
         rest = BLOCK_RE.sub("", h[block.end():])
-        h = h[:block.start()] + kopfblock(w).rstrip("\n") + rest
+        h = h[:block.start()] + kopfblock(w, s).rstrip("\n") + rest
         n += 1
     # ERST die punktgenauen Textregeln — sie ersetzen nur die Lieferaussage und lassen
     # richtige Nachbarinformation («Gratis-Versand ab CHF 50 · 30 Tage Rückgabe») stehen.
     # DANN erst der Absatz-Tausch als Auffangnetz fuer die Bausteine, die mit <strong>/<span>
     # durchsetzt sind. Diese Reihenfolge ist wichtig: umgekehrt haette der Absatz-Tausch bei
     # 2 Produkten die Gratis-Versand- und Rückgabe-Zusage im selben Absatz mitgerissen.
-    for pat, rep in regeln(w):
+    for pat, rep in regeln(w, s):
         h, k = pat.subn(rep, h)
         n += k
-    h, k = absatz_tauschen(h, w)
+    h, k = absatz_tauschen(h, w, s)
     n += k
     return h, n
 
@@ -328,12 +363,12 @@ def produkte():
     """
     todo = []
     if os.environ.get("QUELLE") == "live":
-        Q = """query($after:String){ products(first:100, after:$after, query:"status:active"){
+        Q = """query($after:String,$q:String){ products(first:100, after:$after, query:$q){
                  pageInfo{ hasNextPage endCursor }
                  nodes{ id title tags descriptionHtml } } }"""
         after = None
         while True:
-            d = gql(Q, {"after": after})
+            d = gql(Q, {"after": after, "q": PRODUKT_Q})
             if d is None:
                 sys.stderr.write("Seite nicht lesbar — Abbruch statt stiller Luecke.\n")
                 break
@@ -341,7 +376,10 @@ def produkte():
             for p in conn["nodes"]:
                 h = p.get("descriptionHtml") or ""
                 w = weg(p.get("tags"))
-                neu_h, n = umschreiben(h, w)
+                s = spanne_fuer(p["id"], w)
+                if s is None:
+                    continue                 # Druck-Mitgliedschaft unbekannt → nicht anfassen
+                neu_h, n = umschreiben(h, w, s)
                 if n and neu_h != h:
                     todo.append((p["id"], p.get("title", ""), w, n, neu_h, h))
             if not conn["pageInfo"]["hasNextPage"]:
@@ -354,7 +392,10 @@ def produkte():
             continue
         h = d.get("descriptionHtml") or ""
         w = weg(d.get("tags"))
-        neu_h, n = umschreiben(h, w)
+        s = spanne_fuer(d["id"], w)
+        if s is None:
+            continue
+        neu_h, n = umschreiben(h, w, s)
         if n and neu_h != h:
             todo.append((d["id"], d.get("title", ""), w, n, neu_h, h))
     return todo
@@ -367,7 +408,8 @@ def main():
         from collections import Counter
         c = Counter(t[2] for t in todo)
         for k, v in c.most_common():
-            print(f"   {v:>6}  {k:<7} → {SPANNE[k]} Werktage ({WEGNAME[k]})")
+            print(f"   {v:>6}  {k:<7} → "
+                  f"{'7–14 im Druck-Profil / 10–20 sonst' if k == 'pod' else SPANNE[k] + ' Werktage'} ({WEGNAME[k]})")
         rest = [t for t in todo if REST_RE.search(t[4])]
         print(f"Nach der Umschreibung noch EU/USA-Lieferzusage: {len(rest)}")
         for t in rest[:10]:
@@ -383,7 +425,7 @@ def main():
                 if w in gezeigt and len(gezeigt) >= 4:
                     continue
                 gezeigt.add(w)
-                for pat, _ in [(BLOCK_RE, 0)] + [(p, 0) for p, _ in regeln(w)]:
+                for pat, _ in [(BLOCK_RE, 0)] + [(p, 0) for p, _ in regeln(w, spanne_fuer(pid, w))]:
                     ma = pat.search(alt)
                     if ma:
                         print(f"\n[{w}] {tit[:55]}")
@@ -443,7 +485,12 @@ def schreiben(todo):
             return
         jetzt = ((f.get("product") or {}).get("descriptionHtml")) or ""
         if jetzt != alt_html:
-            neu_html, n2 = umschreiben(jetzt, w)
+            s = spanne_fuer(pid, w)
+            if s is None:
+                with sperre:
+                    zaehler["fehler"] += 1
+                return
+            neu_html, n2 = umschreiben(jetzt, w, s)
             if not n2 or neu_html == jetzt:
                 with sperre:                 # inzwischen von anderer Hand repariert
                     zaehler["uebersprungen"] = zaehler.get("uebersprungen", 0) + 1
@@ -488,7 +535,7 @@ def schreiben(todo):
 # keines angelegt — sonst faende sich der naechste Reiniger vor 31'398 frisch angefassten
 # Produkten und wuesste nicht, warum.
 def metafeld():
-    Q = """query($after:String){ products(first:100, after:$after, query:"status:active"){
+    Q = """query($after:String,$q:String){ products(first:100, after:$after, query:$q){
              pageInfo{ hasNextPage endCursor }
              nodes{ id title tags metafield(namespace:"custom",key:"lieferzeit"){ value } } } }"""
     MS = ("mutation($mf:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$mf){ "
@@ -508,7 +555,7 @@ def metafeld():
         geschrieben += len(st)
 
     while True:
-        d = gql(Q, {"after": after})
+        d = gql(Q, {"after": after, "q": PRODUKT_Q})
         if d is None:
             sys.stderr.write("Seite konnte nicht gelesen werden — Abbruch statt Luecke.\n")
             break
@@ -518,16 +565,30 @@ def metafeld():
             mf = p.get("metafield")
             if not mf or not mf.get("value"):
                 continue
-            if '"ch_eu"' not in mf["value"] and '"us"' not in mf["value"]:
-                continue                  # schon neue Form
-            alt_form += 1
             w = weg(p.get("tags"))
-            wert = json.dumps({"ch": SPANNE[w], "tier": w, "weg": WEGNAME[w]},
+            if '"ch_eu"' not in mf["value"] and '"us"' not in mf["value"]:
+                # 16.12.2026: neue Form, aber Druck-Spanne gegen das Profil prüfen (7–14 nur im Druck-Profil)
+                if w != "pod":
+                    continue
+                try:
+                    alt_wert = json.loads(mf["value"])
+                except ValueError:
+                    continue
+                s = spanne_fuer(p["id"], w)
+                if s is None or not isinstance(alt_wert, dict) or alt_wert.get("tier") != "pod" or alt_wert.get("ch") == s:
+                    continue
+            s = spanne_fuer(p["id"], w)
+            if s is None:
+                continue
+            alt_form += 1
+            wert = json.dumps({"ch": s, "tier": w, "weg": WEGNAME[w]},
                               ensure_ascii=False)
             if DRY:
                 if alt_form <= 5:
                     print("DRY", p["title"][:45], mf["value"], "→", wert)
                 continue
+            if LIMIT and alt_form > LIMIT:
+                continue                  # Deckel (LIMIT) wie im Produkt-Lauf
             stapel.append({"ownerId": p["id"], "namespace": "custom", "key": "lieferzeit",
                            "type": "json", "value": wert})
             if len(stapel) == 25:
@@ -538,7 +599,7 @@ def metafeld():
         after = conn["pageInfo"]["endCursor"]
     stapel_schreiben(stapel)
     print(f"Metafeld: {gelesen} aktive Produkte gelesen, {alt_form} trugen die alte "
-          f"EU/USA-Form, {geschrieben} umgestellt, {fehler} offen geblieben.")
+          f"EU/USA-Form oder eine Druck-Spanne gegen das Profil, {geschrieben} umgestellt, {fehler} offen geblieben.")
 
 
 
@@ -587,14 +648,15 @@ SEITEN = {
         ('🇨🇭 Blitzversand-Artikel kommen in 1–3 Werktagen aus dem Schweizer Lager, '
          'EU-Lager-Artikel in 3–7 Tagen, international versendete Artikel in 7–14 Tagen.',
          '🇨🇭 Blitzversand-Artikel kommen ab Schweizer Lager meist in 2–3 Werktagen, '
-         'Druck-auf-Bestellung-Artikel in 7–14 Werktagen und Ware '
+         'Druck-auf-Bestellung-Artikel je nach Druckpartner in 7–14 oder 10–20 Werktagen und Ware '
          'im Direktversand ab Lieferantenlager in 10–20 Werktagen; das genaue Datum steht beim '
          'Artikel und in der Kasse.'),
         ('Lieferzeit je nach Produkt in der Regel ca. 10–20 Werktage '
          '(personalisierte/Print-on-Demand- und Übersee-Artikel ca. 7–14 Werktage).',
          'Lieferzeit je nach Bezugsweg: ab Schweizer Lager meist 2–3 Werktage, '
-         'bei Druck auf Bestellung 7–14 Werktage, im Direktversand ab Lieferantenlager '
-         '10–20 Werktage; das genaue Datum steht beim Artikel und in der Kasse.')],
+         'bei Druck auf Bestellung je nach Druckpartner 7–14 oder 10–20 Werktage, im Direktversand ab '
+         'Lieferantenlager 10–20 Werktage; das genaue Datum steht beim Artikel und in der Kasse.')],
+    # ⚠️ 16.12.2026: faq auf den E6-Wortlaut (06.12., druck_lieferzeit_0612.py) — vorher loggte jeder Lauf «Vorlage 0x statt 1x».
     698006208897: [(  # schweizer-vs-deutsche-marken — bewarb Lieferung nach Deutschland
         '<li>🇩🇪 Versand auch nach DE (8-14 Tage)</li>',
         '<li>🇨🇭 Versand in die ganze Schweiz</li>')],

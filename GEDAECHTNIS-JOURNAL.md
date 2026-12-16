@@ -46,6 +46,14 @@
 
 
 
+## 2026-12-16 🖨️ Druck-Lieferzeit im Produkttext folgt jetzt der Kasse (Folgeaufgabe 19, dropship/DRUCK-LIEFERZEIT-1612.md)
+- **Gemessen:** 472 aktive Druck-Produkte trugen im Kopfblock (ls-liefer, data-tier pod) und im Metafeld custom.lieferzeit «7–14 Werktage»; nur 47 liegen im Profil «Druck auf Bestellung» (luxe.druck_profil_ids), 425 im General profile, wo Kasse und Lieferbox 10–20 rechnen. (Die alte Zahl 501 zählte Entwürfe mit.)
+- **Ursache:** vier Schreiber kannten nur den Tag-Bezugsweg «pod» = 7–14; `versandaussagen_wahrheit.py` schreibt alle 3 Tage JEDEN Kopfblock live neu und hätte jede Einzelkorrektur zurückgeholt.
+- **Regel:** `automation/druck_lieferzeit_regel.py` — Profil entscheidet (7–14 / 10–20), Feld unlesbar → nichts anfassen; eingebaut in versandaussagen_wahrheit (Kopfblock, Textregeln, neue Regel 13 «Auf Bestellung gedruckt · Lieferung Schweiz», Metafeld), versand_jenachland, delivery_block.mjs, zusagen_abgleich (Seitenersatz = E6-Wortlaut). FAQ-Vorlage SEITEN[697899516289] und ask_wache ECHT_LIEFER angeglichen.
+- **Lauf:** Trockenlauf 425 (0 Nebenänderungen), Sicherung, scharf LIMIT=600 → 425 Texte + 423 Metafelder, Stichprobe 10/10, Suche aktiv «7–14 Werktage» 472 → 47.
+- **Wächter:** `versand_transit_wache.py` hängt «KOPFBLOCK=KASSE n» / «⚠️ KOPFBLOCK≠KASSE» an die letzte Zeile (Aufseher liest nur `tail -1`), Selbsttest `--selbsttest-kopfblock` 6/6.
+- **LEHRE:** Eine Lieferzusage im Text muss aus derselben Quelle kommen wie die Kasse (hier das Versandprofil), nicht aus einem Tag — sonst widerspricht sie der Kasse, sobald die Profil-Zuordnung (täglich, druck_profil.py) vom Tag abweicht. Und: vor dem Ändern eines Textes immer den Schreiber suchen, der ihn periodisch NEU schreibt.
+
 ## 2026-12-16 📣 Reichweite: Bild-Reels auf Facebook getrennt + Ersatz bei leerem Video-Vorrat (wf_503e08a1-9ab, Commits 2c8704804b, 5944223f7b)
 - Gemessen: FB Bild-Reel Median 90 vs FB Video 16.5; IG/FB liefen als EIN Schlüssel → FB mitgesperrt. Jetzt eigener Kanal «facebook» (lib/bild_reel_netze.mjs, Status posted-facebook), Ersatz-Regel ERSATZ_FAKTOR 0.3: Bild-Reel füllt YouTube/Instagram-Slot nur bei 0 Video im Vorrat, max 1/Kanal/Tag (Log dropship/_bild_reel_ersatz.tsv). Trockenlauf 3 Tage: 6 → 15 von 18 Slots.
 - Korrektur: «70 Bild-Reels bereit» war falsch (Bauer-Protokoll gesamt); reels_seed hat 0 ready → Bauer-Tageslimit 4→5. Engpass bleibt Video-Nachschub (CJ-Videos erschöpft).

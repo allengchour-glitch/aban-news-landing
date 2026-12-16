@@ -5,7 +5,7 @@ an die Richtlinien angleichen (04./05.10.2026, Betreiber «fix 12 h lang alles»
 WAHRHEIT = die shopPolicies (Rückgabe, Versand, AGB), gemessen 05.10.2026 01:25 UTC:
   Rückgabe   30 Tage freiwillig, unbenutzt/originalverpackt, Rücksendung zahlt die Kundin (bei Mangel wir),
              Erstattung innert 14 Tagen nach Eingang, Ausnahmen Hygiene/personalisiert, Mangel innert 7 Tagen melden.
-  Versand    nur Schweiz, gratis ab CHF 50 (sonst CHF 7.00), CH-Lager meist 2–3 WT · Druck 7–14 ·
+  Versand    nur Schweiz, gratis ab CHF 50 (sonst CHF 7.00), CH-Lager meist 2–3 WT · Druck 7–14 (Druck-Profil) bzw. 10–20 ·
              (13.10.2026 VERB-M1: vorher «CH-Lager 1–2 · EU-Lager 2–7»; Kasse = P1D + Transit 1–2, eu-lager-Ware rechnet 10–20)
              Direktversand 10–20 WT, Richtwerte (keine garantierten Termine).
   Zahlung    Visa, Mastercard, American Express, TWINT, PayPal, Klarna, Apple Pay, Google Pay.
@@ -124,12 +124,14 @@ SEITEN = {
    ("Antwort innerhalb 24h", SERVICE_DE)]},
  'versand-lieferung': {'body': [
    ("<li>📦 <strong>Bestell- / Print-on-Demand- &amp; Übersee-Artikel:</strong> 10-20 Werktage</li>",
-    "<li>🖨️ <strong>Druck auf Bestellung (Selbst gestalten):</strong> 7–14 Werktage</li>\n<li>📦 <strong>Direktversand ab Lieferantenlager:</strong> 10–20 Werktage</li>"),
+    # 16.12.2026 (Folgeaufgabe 19): Ersatz = E6-Wortlaut (06.12.) — 7–14 gilt nur im Druck-Profil, sonst 10–20; sonst schriebe
+    # diese Regel die enge Frist zurück, falls der Alttext je wieder auftaucht.
+    "<li>🖨️ <strong>Druck auf Bestellung (Selbst gestalten):</strong> 7–14 oder 10–20 Werktage, je nach Druckpartner; das genaue Datum steht beim Artikel</li>\n<li>📦 <strong>Direktversand ab Lieferantenlager:</strong> 10–20 Werktage</li>"),
    ("Angegeben sind Maximum-Zeiten inklusive Bearbeitung und Transit. Tatsächliche Zeiten sind oft kürzer.",
     "Richtwerte inklusive Bearbeitung und Transit, keine garantierten Zustelltermine — im Einzelfall (Zoll, Feiertage, hohe Nachfrage) kann es länger dauern; dann melden wir uns per E-Mail.")]},
  'tracking': {'body': [
    ("<strong>7–14 Werktage</strong>, einzelne Artikel aus Übersee 20–30 Werktage — steht am Produkt</li>",
-    "<strong>7–14 Werktage</strong></li>")]},
+    "<strong>7–14 oder 10–20 Werktage</strong> (je nach Druckpartner)\n</li>")]},
  'designs-galerie': {'body': [
    ("🇨🇭 In der Schweiz gedruckt · ab CHF 8", "🇨🇭 Schweizer Shop · in Europa gedruckt · ab CHF 8")]},
  'ueber-uns': {'body': [("keine Lügen, Länder-spezifisch", "keine Lügen, je Artikel")]},
@@ -174,7 +176,7 @@ SEITEN = {
    ("Ja. Sie haben 30 Tage Rückgaberecht.", "Ja. Du hast 30 Tage Rückgaberecht."),
    # 05.10.: pauschal «7–14 Werktage» — die verlinkte Kollektion trägt keine Liefer-Stufe, Richtlinie: je Artikel 2–3 (seit 13.10., vorher 1–2) / 7–14 / 10–20
    ("Wir liefern in der Regel innerhalb von 7–14 Werktagen in die ganze Schweiz.",
-    "Wir liefern in die ganze Schweiz. Die Lieferzeit hängt vom Artikel ab: meist 2–3 Werktage ab Schweizer Lager, 7–14 Werktage bei Druck auf Bestellung, 10–20 Werktage im Direktversand ab Lieferantenlager — die Angabe steht auf jeder Produktseite."),
+    "Wir liefern in die ganze Schweiz. Die Lieferzeit hängt vom Artikel ab: meist 2–3 Werktage ab Schweizer Lager, 7–14 oder 10–20 Werktage (je nach Druckpartner) bei Druck auf Bestellung, 10–20 Werktage im Direktversand ab Lieferantenlager — die Angabe steht auf jeder Produktseite."),
    ("Lieferung in der Regel 7–14 Werktage · Gratis Versand ab CHF 50",
     "Lieferzeit je Artikel 2–3 bis 10–20 Werktage (steht auf jeder Produktseite) · Gratis Versand ab CHF 50")]},
  'herren-mode-fuer-ihn': {'body': [
