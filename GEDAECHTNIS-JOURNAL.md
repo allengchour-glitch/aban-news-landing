@@ -66,7 +66,7 @@
 - Bademantel 632900: Handle sagt «pyjama-set» (CJ-Name «Pajama Set», Packliste COAT*1, Bilder = Bademantel) → Titel bleibt Bademantel, Handle NICHT geändert (Redirect-Risiko). Text verwies auf eine Masstabelle, die es nicht gab → Tabelle (Brust flach); Rohliste «Funktionen: Lässig, Schlafen …» weg.
 - Epoxy-Set be1690: Inhalt laut Lieferantenbild, «Epoxidharz und Härter nicht enthalten», «Orgonite, Pendel» weg; SEO-Beschreibung neu. Strickmantel 600600: Grammatik + Masstabelle S–L + SEO-Beschreibung.
 - POD Samsung-Hülle / Hoodie: geprüft, nichts zu tun (S20–S26 stimmt mit 23 Modellen, Grössentabellen-Links vorhanden). Keine FR-Übersetzung auf den 6 geänderten Seiten.
-- **KLASSE «ca. 1.4 kg – 1.4 kg (je nach Variante)»:** `cj_specs.gewichtText` rundete beide Enden einer CJ-Spanne gleich (1370–1450 g). Quelle behoben (gleiche Enden = ein Wert); Bestand 64 Seiten im Voll-Export → `--klasse` ersetzt sie (Ergebnis in Zeile darunter).
+- **KLASSE «ca. 1.4 kg – 1.4 kg (je nach Variante)»:** `cj_specs.gewichtText` rundete beide Enden einer CJ-Spanne gleich (1370–1450 g). Quelle behoben (gleiche Enden = ein Wert); Bestand 64 Seiten im Voll-Export → `--klasse` 63/64 ersetzt und zurückgelesen (die 64. = Langmantel, schon in der Einzelrunde behoben); FR-Texte ohne Doppelung.
 - Lehre: Masstabellen-Bilder hängen oft als ERSTES `_trans.jpeg` in der CJ-Beschreibung; `masstabelle_schreiben.block_html` lässt sich direkt für Einzelfälle nutzen (die tägliche Wache fasst nur Einträge aus `_masstabellen.json` an).
 
 ## 2026-12-16 🚚 CH-Lager-Zuordnung stand seit 13.12. still (Versand 4.90) — behoben
