@@ -1,29 +1,9 @@
 {
- "stand": "2026-12-15T11:59Z",
- "links_alt": 1535,
+ "stand": "2026-12-16T08:31Z",
+ "links_alt": 1533,
  "links_neu": 1533,
- "rueckgang": 2,
- "neu": [
-  "digitaluhren",
-  "mechanische-uhren",
-  "quarzuhren",
-  "schneidebretter",
-  "spielzeug-vor-weihnachten",
-  "sportuhren",
-  "taschenuhren",
-  "wandregale"
- ],
- "weg": [
-  "akkus-18650-lithium",
-  "handtuchhalter-badregale",
-  "powerbanks-gross",
-  "powerbanks-magnetisch",
-  "powerbanks-mini",
-  "powerbanks-mit-kabel",
-  "powerbanks-solar",
-  "regale-wandregale-wand",
-  "rizinusoel",
-  "schneidebretter-bretter"
- ],
+ "rueckgang": 0,
+ "neu": [],
+ "weg": [],
  "geschrieben": true
 }

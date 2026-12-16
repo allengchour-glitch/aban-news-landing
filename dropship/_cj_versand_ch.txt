@@ -2965,3 +2965,23 @@ gid://shopify/Product/15429975343489	ok	Partner-Halskette «Soulmate» · magnet
 gid://shopify/Product/15447867163009	ok	Magnetisches kabelloses Desktop-Ladegerät mit Ständer
 gid://shopify/Product/15449133220225	ok	Quantum-Style Soft Magnetic False Eyelashes
 gid://shopify/Product/15449447072129	ok	Magnetische Fliegengittertür, bohrungsfrei & hundegerecht
+gid://shopify/Product/15450856653185	ok	Magnetische Handyhalterung fürs Auto
+gid://shopify/Product/15453768810881	nicht-versendbar	Magnetische Sportbrille für Helm
+gid://shopify/Product/15454002413953	ok	Magnetischer Handyhalter mit Geldbörse
+gid://shopify/Product/15479468032385	ok	Magnetischer Smartphone-Kühler mit Eis-Funktion
+gid://shopify/Product/15480339923329	ok	Magnetischer Handy-Ständer aus Aluminium
+gid://shopify/Product/15484294398337	ok	Magnetischer Alu-Handyhalter
+gid://shopify/Product/15484627026305	ok	Magnetischer Smartphone-Griff für Filmer
+gid://shopify/Product/15491602416001	ok	Magnetarmband aus reinem Rotkupfer
+gid://shopify/Product/15492101013889	ok	Digitaler Neigungsmesser mit Magnetfuss
+gid://shopify/Product/15493084938625	ok	Magnetische Auto-Handyhalterung mit Navigation
+gid://shopify/Product/15495118717313	ok	Kühlschrankmagnet Celadon-Serie: Hahnenkopf-Topf
+gid://shopify/Product/15496394703233	ok	Parfüm-Öl Middle East Dubai
+gid://shopify/Product/15499103338881	ok	Magnetisches kabelloses Ladegerät
+gid://shopify/Product/15500913049985	nicht-versendbar	Kreativer Stabfeuerzeug mit Spray-Funktion
+gid://shopify/Product/15502661616001	ok	Magnetischer Futter- und Wassernapf für Haustiere
+gid://shopify/Product/15503163883905	nicht-versendbar	Eau de Parfum «Rosenduft»
+gid://shopify/Product/15503284175233	ok	Magnetische Toast-Aufbewahrungsbox für den Kühlschrank
+gid://shopify/Product/15510331752833	ok	Multifunktionaler Elektromagnetischer Induktionstester
+gid://shopify/Product/16606124376455	ok	Styling-Spray Flasche 20×9,5 cm
+gid://shopify/Product/16607079334279	ok	NdFeB Magnet 14x2 mm – Hochmagnetische Stärke
