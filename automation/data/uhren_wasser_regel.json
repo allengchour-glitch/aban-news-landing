@@ -1,8 +1,8 @@
 {
   "_zweck": "Wasseraussagen bei Uhren (16.12.2026, Folgeaufgabe #114). EINE Regel für den Bestandslauf automation/uhren_wasser_beleg.py (Python) und den Importer cj_copy_prompt.mjs wasserSicher (JS). Alle Muster sind Regex ohne Flags; beide Seiten verwenden sie case-insensitiv. Grundsatz: eine Wasseraussage gilt nur mit dem Wert aus dem CJ-Datenblatt; ≤3 ATM = spritzwassergeschützt, nicht zum Schwimmen; Schwimmen erst ab 10 ATM.",
   "uhr": "uhr|watch|chrono",
-  "anspruch": "wasser[\\s-]?(dicht|fest|abweisend|resistent|widerstand|geschützt|schutz|tauglich|taug\\b|test)\\w*|wasseruhr|spritzwasser\\w*|schwimm\\w*|(\\b(unter|ein)?tauch(en|t|tauglich\\w*|gänge?)\\b)|taucheruhr\\w*|tauchuhr\\w*|water[\\s-]?(proof|resist)\\w*|\\b\\d{1,3}\\s?(atm|bar)\\b",
-  "verneint": "(nicht|kein\\w*|ohne)\\s+([\\wäöü-]+\\s+){0,4}?(wasser[\\s-]?(dicht|fest|schutz)\\w*|schwimm\\w*|tauch\\w*|duschen)|wasser[\\s-]?dicht\\w*\\s*:\\s*nein|vor dem (händewaschen|duschen|schwimmen)[^.]*\\bab(legen)?\\b",
+  "anspruch": "wasser[\\s-]?(dicht|fest|abweisend|resistent|widerstand|geschützt|schutz|tauglich|taug\\b|test)\\w*|wasseruhr|spritzwasser\\w*|schwimm\\w*|(\\b(unter|ein)?tauch(en|t|tauglich\\w*|gänge?)\\b)|taucheruhr\\w*|tauchuhr\\w*|water[\\s-]?(proof|resist)\\w*|\\b\\d{1,3}\\s?(atm|bar)\\b|\\b(im|unter|ins)\\s+wasser\\b|wassersport\\w*|\\b(vor|gegen)\\s+(feuchtigkeit|nässe|regen)\\b|feuchtigkeitsschutz|regen(fest|dicht)\\w*",
+  "verneint": "(nicht|kein\\w*|ohne)\\s+([\\wäöü-]+\\s+){0,4}?(wasser[\\s-]?(dicht|fest|schutz)\\w*|schwimm\\w*|tauch\\w*|duschen|(im|unter|ins)\\s+wasser)|wasser[\\s-]?dicht\\w*\\s*:\\s*nein|vor dem (händewaschen|duschen|schwimmen)[^.]*\\bab(legen)?\\b",
   "kein_anspruch": "taucher(uhr)?[\\s-]?(stil|look|optik|design|lünette)\\w*|im taucher[\\s-]?stil",
   "attribut_weg": "\\bwasser[\\s-]?(dicht|fest|abweisend|resistent)(e|er|es|en|em)\\b,?\\s+",
   "titel_weg": [
@@ -58,7 +58,8 @@
     "Leg sie vor dem Händewaschen, Duschen oder Schwimmen ab.",
     "Wasserwaage mit Magnet",
     "Gehäuse aus Edelstahl, 42 mm",
-    "Gehäuse in Taucheruhr-Optik"
+    "Gehäuse in Taucheruhr-Optik",
+    "Nicht unter Wasser tragen."
   ],
   "kanarien_anspruch": [
     "Wasserdichte Quarzuhr für Herren",
@@ -71,7 +72,11 @@
     "hält kurzem Untertauchen stand",
     "Taucheruhr aus Edelstahl",
     "Herren-Wasseruhr",
-    "30 m Wassertest"
+    "30 m Wassertest",
+    "Die Uhr kann dauerhaft im Wasser getragen werden.",
+    "Sie ist somit auch für Aktivitäten unter Wasser geeignet.",
+    "Für den Alltag und leichte Wassersportarten hält diese Quarzuhr mit.",
+    "Das Gehäuse schützt vor Feuchtigkeit."
   ],
   "_ersatz": "Ersatz-Text im Python-Stil (\\\\2); der JS-Leser macht daraus $2.",
   "satz_weg": [
@@ -96,5 +101,12 @@
       ""
     ]
   ],
-  "_satz_weg": "Reihenfolge: Attribut weg (attribut_weg), dann diese Muster; bleibt eine Aussage, fällt der Satz bzw. Stichpunkt."
+  "_satz_weg": "Reihenfolge: Attribut weg (attribut_weg), dann diese Muster; bleibt eine Aussage, fällt der Satz bzw. Stichpunkt.",
+  "_satz_kaputt": "Prüfer 16.12.: Wo ein Satz/Stichpunkt nach dem Ausschneiden der Wasseraussage zu einem dieser Muster wird («Die Uhr somit ideal», «ist bis 30 m verfügt», «Robustes, Design», Stichpunkt «Design»), fällt er ganz. Gilt nur für bearbeitete Sätze; dazu Sätze unter 3 Wörtern.",
+  "satz_kaputt": [
+    "\\b(ist|sind)\\s+(täglich|bis(\\s+zu)?\\s+\\d|\\d{1,3}\\s?(m|meter|atm|bar)\\b|ipx?\\d)",
+    "^\\s*(sie|er|es|(die|diese|das|der|dieses)\\s+[\\wäöüß-]+)\\s+(somit|daher|deshalb|also|damit|dadurch|im|ideal|perfekt|bestens|optimal)\\b",
+    "(,|\\bund)\\s+(design|gehäuse|konstruktion|schutz|technik|bauweise|glas|alltag)\\s*[.!]?\\s*$",
+    "^\\s*(design|gehäuse|konstruktion|schutz|technik|bauweise|glas|material|farbe|farben)\\s*[.!]?\\s*$"
+  ]
 }

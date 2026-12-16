@@ -285,6 +285,9 @@ const W_VERNEINT = new RegExp(WASSER.verneint, 'gi');
 const W_KEIN = new RegExp(WASSER.kein_anspruch, 'gi');
 const W_ATTR = new RegExp(WASSER.attribut_weg, 'gi');
 const W_SATZ = WASSER.satz_weg.map(([a, b]) => [new RegExp(a, 'i'), b]);
+const W_KAPUTT = (WASSER.satz_kaputt || []).map((a) => new RegExp(a, 'i'));
+// Prüfer 16.12.: bearbeiteter Satz zerbrochen («Die Uhr somit ideal», «ist bis 30 m verfügt», Stichpunkt «Design»)? → fällt ganz
+const wKaputt = (n, min = 3) => { const t = kKlar(n); return t.split(/\s+/).filter(Boolean).length < min || W_KAPUTT.some((rx) => rx.test(t)); };
 const W_TITEL = WASSER.titel_weg.map(([a, b]) => [new RegExp(a, 'gi'), b.replace(/\\(\d)/g, '$$$1')]);
 export const wasserAnspruch = (t) => { const s = kKlar(t).replace(W_VERNEINT, ' ').replace(W_KEIN, ' '); W_ANSPRUCH.lastIndex = 0; return W_ANSPRUCH.test(s); };
 export function wasserTitel(t) {
@@ -295,12 +298,12 @@ export function wasserTitel(t) {
   if (n && n[0] !== n[0].toUpperCase()) n = n[0].toUpperCase() + n.slice(1);
   return (wasserAnspruch(n) || n.length < 8 || /\b(mit|für|und|aus|im|in)$/i.test(n)) ? t : n;
 }
-function wSatz(s) {
+function wSatz(s, min = 3) {
   if (!wasserAnspruch(s)) return s;
   let n = s.replace(W_ATTR, '');
   for (const [rx, b] of W_SATZ) { if (!wasserAnspruch(n)) break; n = n.replace(rx, b); }
   n = n.trim();
-  if (n === s.trim() || !kKlar(n) || wasserAnspruch(n)) return '';
+  if (n === s.trim() || !kKlar(n) || wasserAnspruch(n) || wKaputt(n, min)) return '';
   return (/^[a-zäöü]/.test(n) && /^[A-ZÄÖÜ]/.test(s.trim())) ? n[0].toUpperCase() + n.slice(1) : n;
 }
 export function wasserSicher(o) {
@@ -310,7 +313,7 @@ export function wasserSicher(o) {
   let h = String(o.html);
   h = h.replace(/<li[^>]*>([\s\S]*?)<\/li>\s*/gi, (m, i) => {
     if (!wasserAnspruch(i)) return m;
-    const n = /</.test(i) ? '' : wSatz(i.trim());
+    const n = /</.test(i) ? '' : wSatz(i.trim(), 1);
     return n && kKlar(n).length >= 4 ? m.replace(i, n[0].toUpperCase() + n.slice(1)) : '';
   });
   h = h.replace(/(<h[2-5][^>]*>)([\s\S]*?)(<\/h[2-5]>)/gi, (m, a, i, z) => {
@@ -322,7 +325,7 @@ export function wasserSicher(o) {
   });
   h = h.replace(/(<p[^>]*>)([\s\S]*?)(<\/p>)/gi, (m, a, i, z) => {
     if (!wasserAnspruch(i) || /<(a|img|ul|div|table)\b/i.test(i)) return m;
-    const neu = i.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ«"„0-9])/).map(wSatz).filter(x => x.trim()).join(' ').trim();
+    const neu = i.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ«"„0-9])/).map((x) => wSatz(x)).filter(x => x.trim()).join(' ').trim();
     return kKlar(neu) ? a + neu + z : '';
   });
   h = h.replace(/(<h[34][^>]*>[^<]*<\/h[34]>\s*)?<ul[^>]*>\s*<\/ul>/gi, '');

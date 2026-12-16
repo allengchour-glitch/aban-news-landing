@@ -25,5 +25,9 @@ ok(li.html.includes('<p>Sie verfügt über Leuchtzeiger') && li.html.includes('<
 const tp = textPolieren({ title: 'Wasserfeste Damenuhr mit Lederarmband', html: '<p>Für den Alltag im Büro zeigt diese Quarzuhr die Zeit klar an und ist dabei angenehm leicht am Handgelenk zu tragen. Sie ist wasserfest. Das Armband ist aus PU-Leder und 20 mm breit, die Schliesse aus Edelstahl.</p><ul><li>Quarzwerk</li><li>Wasserfest</li><li>Leuchtzeiger</li></ul>' });
 ok(tp.title === 'Damenuhr mit Lederarmband' && !wasserAnspruch(tp.html), 'textPolieren hängt wasserSicher ein');
 ok(copyPrompt({ nameEn: 'x', feats: 'y', kat: 'z' }).includes('Bei Uhren KEINE Aussagen zum Wasserschutz'), 'Prompt-Regel');
+// Prüfer 16.12.: zerbrochene Sätze/Stichpunkte fallen ganz (Funde aus dem ersten SCHARF-Lauf des Bestands)
+const kp = wasserSicher({ title: 'Herren Quarzuhr', html: '<p>Diese Quarzuhr zeigt die Zeit klar an und ist leicht am Handgelenk zu tragen. Die Uhr ist wasserdicht und somit der ideale Begleiter für jeden Tag. Die Uhr ist bis 30 m wasserdicht und verfügt über eine Leuchtfunktion. Das Gehäuse ist aus Edelstahl gefertigt.</p><ul><li>Wasserdichtes Design</li><li>Robustes, wasserdichtes Design</li><li>Wasserdichtes Design für den Alltag</li><li>Leuchtzeiger</li></ul>' });
+ok(!/Die Uhr somit|ist bis 30 m verfügt|<li>Design<\/li>|Robustes, Design/.test(kp.html) && kp.html.includes('<li>Design für den Alltag</li>') && kp.html.includes('Das Gehäuse ist aus Edelstahl'), 'Zerbrochenes fällt: ' + kp.html);
+ok(wasserAnspruch('Die Uhr kann dauerhaft im Wasser getragen werden.') && !wasserAnspruch('Nicht unter Wasser tragen.'), 'im/unter Wasser');
 console.log(`uhren_wasser_import_test: ${f ? f + ' FEHLER' : 'OK'}`);
 process.exit(f ? 1 : 0);

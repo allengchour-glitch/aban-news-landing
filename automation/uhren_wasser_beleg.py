@@ -48,6 +48,13 @@ TITEL_WEG = [(re.compile(a, re.I), b) for a, b in REGEL["titel_weg"]]
 SATZ_WEG = [(re.compile(a, re.I), b) for a, b in REGEL["satz_weg"]]
 ANSPRUCH_FR = re.compile(REGEL["anspruch_fr"], re.I)
 VERNEINT_FR = re.compile(REGEL["verneint_fr"], re.I)
+KAPUTT = [re.compile(a, re.I) for a in REGEL.get("satz_kaputt", [])]
+
+
+def kaputt(n, min_woerter=3):
+    """Prüfer 16.12.: bearbeiteter Satz grammatisch zerbrochen («Die Uhr somit ideal», «ist bis 30 m verfügt», «Robustes, Design»)?"""
+    t = klartext(n)
+    return len(t.split()) < min_woerter or any(rx.search(t) for rx in KAPUTT)
 
 MARKE = "<!-- lx-wasser-1612 -->"
 MARKE_ALT = "<!-- ls-wasser-0612 -->"
@@ -224,7 +231,7 @@ def titel_neu(t):
     n = re.sub(r"([,·–&])\s*([,·–&])+", r"\1", n)
     n = re.sub(r"^[\s,·–&-]+|[\s,·–&-]+$", "", n)
     n = re.sub(r"\(\s*\)", "", n).strip()
-    n = re.sub(r"(?<=\w)- (?=\w)", "-", n)
+    n = re.sub(r"(?<=\w)- (?!(und|oder|bzw|bis)\b)(?=\w)", "-", n)
     if n and n[0].islower():
         n = n[0].upper() + n[1:]
     if anspruch(n) or len(n) < 8 or not UHR.search(n) and UHR.search(t):
@@ -238,7 +245,7 @@ def _saetze(inner):
     return re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ«\"„0-9])", inner)
 
 
-def satz_saeubern(s, fr=False):
+def satz_saeubern(s, fr=False, min_woerter=3):
     """Satz ohne Aussage oder '' (Satz fällt). Erst Attribut weg, sonst ganzer Satz."""
     if not anspruch(klartext(s), fr):
         return s
@@ -249,7 +256,7 @@ def satz_saeubern(s, fr=False):
                 break
             n = rx.sub(neu, n)
         n = n.strip()
-        if n != s.strip() and klartext(n) and not anspruch(klartext(n)):
+        if n != s.strip() and klartext(n) and not anspruch(klartext(n)) and not kaputt(n, min_woerter):
             return n[0].upper() + n[1:] if n and n[0].islower() and s.strip()[:1].isupper() else n
     return ""
 
@@ -276,7 +283,7 @@ def html_neu(h, zustand, fr=False, erzwingen=False):
         if not anspruch(klartext(m.group(1)), fr):
             return m.group(0)
         if not fr and not re.search(r"<", m.group(1)):
-            n = satz_saeubern(m.group(1).strip())
+            n = satz_saeubern(m.group(1).strip(), min_woerter=1)
             if n and len(klartext(n)) >= 4:
                 return m.group(0).replace(m.group(1), n[0].upper() + n[1:])
         return ""
@@ -647,6 +654,19 @@ def selbsttest():
     ok(cj_wasser({"description": "Waterproof grade: IP68"})["art"] == "ip", "IP68")
     ok(cj_wasser({"description": "Dial diameter: 40mm<br>Strap length: 24cm"})["art"] == "keine", "40mm/24cm sind keine Wassertiefe")
     ok(cj_wasser({"description": "Waterproof: 100M"})["m"] == 100, "100M")
+    # Prüfer 16.12.: zerbrochene Sätze nach dem Ausschneiden fallen ganz (Funde aus dem ersten SCHARF-Lauf)
+    for kaputt_satz in ("Die Uhr ist wasserdicht und somit der ideale Begleiter für jeden Tag.",
+                        "Sie ist wasserdicht und daher perfekt für den täglichen Gebrauch.",
+                        "Die Uhr ist täglich wasserdicht und kann beim Händewaschen getragen werden.",
+                        "Die Uhr ist bis 30 m wasserdicht und verfügt über eine Leuchtfunktion.",
+                        "Sie ist IP68 wasserdicht und somit bestens für den Alltag geeignet.",
+                        "Die Uhr kann dauerhaft im Wasser getragen werden.",
+                        "Diese modische Uhr hat ein wasserdichtes Design.".replace("hat ein ", "").replace("Diese modische Uhr ", "") ):
+        ok(satz_saeubern(kaputt_satz) == "", f"zerbrochen → Satz fällt: {kaputt_satz}")
+    ok(satz_saeubern("Die Uhr ist wasserdicht und verfügt über eine Leuchtfunktion.") == "Die Uhr verfügt über eine Leuchtfunktion.", "ist wasserdicht und verfügt → bleibt sauber")
+    h_li = html_neu("<ul><li>Wasserdichtes Design</li><li>Robustes, wasserdichtes Design</li><li>Wasserdichtes Design für den Alltag</li></ul>", {"art": "ja"})[0]
+    ok("<li>Design</li>" not in h_li and "Robustes, Design" not in h_li and "Design für den Alltag" in h_li, "Stichpunkt-Stummel fallen")
+    ok(titel_neu("Wasserdichte Sport- und Freizeituhr mit Mesh-Armband") == "Sport- und Freizeituhr mit Mesh-Armband", "Ergänzungsstrich bleibt")
     # Sätze
     ok("nicht zum Schwimmen" in satz_de({"art": "wert", "m": 30}) and "3 ATM (30 m)" in satz_de({"art": "wert", "m": 30}), "Satz 30 m")
     ok("zum Schwimmen geeignet" in satz_de({"art": "wert", "m": 100}), "Satz 100 m")
