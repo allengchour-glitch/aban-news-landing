@@ -21267,3 +21267,10 @@ outdoor-schuhe-041792	1638796364962344960	16	10.55	ok	landeseite
 graffiti-sneaker-510272	1637267150534619136	16	13.43	ok	landeseite
 leichtes-laufschuh-modell-187648	1635836136167845888	16	13.16	ok	landeseite
 wasserdichte-martin-stiefel-600768	1627617957411041280	16	14.75	ok	landeseite
+gestreifte-sneaker-635400	2608060603461636200	16	9.78	ok	landeseite
+sommer-sneaker-628200	2608050506401629200	16	17.42	ok	landeseite
+chinesische-stoffschuhe-600000	2607200648301603300	16	11.31	ok	landeseite
+atmungsaktive-freizeitschuhe-601700	2607120750261602300	16	11.16	ok	landeseite
+hohe-lederstiefel-620400	2603230227281620800	16	21.30	ok	landeseite
+tauchmaske-mit-trockenschlauch-603100	2608050613281604000	5	11.10	ok	landeseite
+schmetterlingskissen-614100	2608060703131614700	16	26.56	ok	landeseite
