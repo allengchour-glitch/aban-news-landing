@@ -42,6 +42,9 @@
 
 
 
+## 2026-12-16 09:30 · 💍 Schmuckzone-Lizenz noch NICHT freigeschaltet
+Erinnerung trig_016f5UKucb49uCyLCx7WeTkV: Zoho info@ hat seit 13.12. keine Mail von gallay/schmuckzone/csv4you (nur Registrierung + Bestellbestätigung 468471). csv4you-Login per Skript klappt (Zugang /tmp/csv4you_env.sh), Datenquelle 1 weiter leer, kein GALLAY-Datenpool. Kein Import. Betreiber gefragt, ob die Vorkasse-Überweisung (EUR 60 netto, Bestellung 468471) raus ist bzw. ob GALLAY nachgefragt werden soll.
+
 ## 2026-12-16 · 🎆 Silvester-Kollektion war leer und unsichtbar — gefüllt und veröffentlicht
 `silvester-neujahr` (Regel Tag silvester/neujahr/glamour) hatte 0 Produkte und war NUR in Inbox/Headless publiziert, nicht im Onlineshop (Saison-Wache meldete «Aufbau seit 10.12. fällig»). Gefüllt mit 37 Artikeln aus dem Schweizer Lager (`profil-ch-lager`, Bestand ≥ 3: Glitzer-/Pailletten-Mode, Partyhüte, 11 Partybrillen, Konfetti, Ballons gold/silber/schwarz/weiss/bunt, Girlanden, Knicklichter, Kronleuchter-Deko) per `tagsAdd silvester` (Liste `dropship/_silvester_tag_1612.json`; Kostüme, Esswaren, Ballon-Zubehör und Bestand < 3 ausgelassen). Publiziert: Online Store, Shop, FB/IG, Google, Pinterest. Beschreibung ehrlich: Lager Schweiz 2–3 Werktage, «bis etwa 24.12. bestellen» (Sicherung `dropship/_silvester_koll_vor_1612.json`). Zurückgelesen: 37 Produkte, 8 Publikationen. Saison-Wache: kollektion erledigt. Offen dort: klaviyo, metricool, banner. Lehre: eine Saison-Kollektion ist erst fertig, wenn sie (1) Ware hat, die rechtzeitig ankommt, und (2) im Online Store publiziert ist — beides lesen, nicht annehmen.
 
