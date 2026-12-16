@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 18:13 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 19:14 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-13` · gemessen 710 · **138 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 106, teilweise: 21, keine: 11; Preisspanne > 2×: 34) · 1 CJ-Variante: 572 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-13` · gemessen 714 · **139 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 107, teilweise: 21, keine: 11; Preisspanne > 2×: 34) · 1 CJ-Variante: 575 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -54,6 +54,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kissen mit Lederoptik im europäischen Stil (`kissen-mit-lederoptik-im-europaischen-stil-18e0f9`) | 12 | 0 | 4.5–9.38 | 35.90 | Blue-60x60cm, Pink-45x45cm Pillow, Pink-60x60cm, Blue-45x45cm Pillow |
 | Edelstahl-Fruchtschale mit Holzfuss (`edelstahl-fruchtschale-mit-holzfuss-630300`) | 12 | 12 | 2.37–7.66 | 21.90 | Round-11cm, Round-15cm, Round-19cm, Snow Gold Circle-11cm |
 | Samtkissenbezug mit Karomuster 45 x 45 cm (`samtkissenbezug-mit-karomuster-45-x-45-cm-64b4e9`) | 12 | 0 | 2.7–2.7 | 16.90 | Water blue-45X45cm, Orange-45X45cm, Wine red-45X45cm, Dark blue-45X45cm |
+| Weihnachtslichtvorhang mit gemalten Motiven (`weihnachtslichtvorhang-mit-gemalten-motiven-602600`) | 12 | 12 | 3.66–3.99 | 17.90 | Warm White-EU With Hook, Warm White-US With Hook, Warm White-EU, Warm White-US |
 | Boxhandschuhe · Taekwondo-Handschutz (`boxhandschuhe-taekwondo-handschutz-36ab86`) | 11 | 11 | 6.48–6.48 | 16.90 | White-XL-Gloves, White-M-Gloves, White-L-Foot protection, White-2XL-Foot protection |
 | LOZ Bauklötze Mini – 400-800 Teile, verschiedene Motive (`loz-bauklotze-mini-400-800-teile-verschiedene-104576`) | 11 | 11 | 5.08–5.08 | 16.90 | as shown-A, as shown-B, as shown-C, as shown-D |
 | Rucksack 50 L Nylon wasserdicht (`rucksack-50-l-nylon-wasserdicht-632900`) | 11 | 11 | 46.02–46.02 | 87.90 | Army Green-50 L, Black-50 L, Advanced Orange-50 L, Dark Green-50 L |

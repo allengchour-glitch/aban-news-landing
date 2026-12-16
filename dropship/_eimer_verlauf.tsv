@@ -328,3 +328,4 @@
 2026-12-16T18:09:49Z	up3min	NEUSTART-STOSS	min1989	med1989	max1999	von2000	frei	3Skripte	cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
 2026-12-16T18:32:03Z	up25min	anlaufend	min1892	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-16T18:52:44Z	up46min	DAUERZUSTAND	min1638	med1951	max1999	von2000	frei	4Skripte	cj_fulfill_runner,cj_video_reel_engine,textbild_fix,website_hygiene_runner	aufseher
+2026-12-16T19:13:28Z	up67min	DAUERZUSTAND	min1982	med1999	max1999	von2000	frei	4Skripte	auswahl_nachruesten,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher

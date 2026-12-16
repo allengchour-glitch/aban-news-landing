@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 18:12 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-16 19:13 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 170 · **105 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 20, keine: 3; Preisspanne > 2×: 15) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 174 · **107 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 20, keine: 3; Preisspanne > 2×: 15) · 1 CJ-Variante: 66 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -57,6 +57,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Autositzbezug aus Frottee, wasser- und schweissfest (`autositzbezug-aus-frottee-wasser-und-schweissf-601500`) | 17 | 15 | 4.3–8.33 | 36.90 | Black three seater-3 Seater, Gray Three seater-3 Seater, Pink Three seater-3 Seater, Royal Blue Three seater-3 Seater |
 | Kinder-Buchweizenkissen aus Baumwolle (`kinder-buchweizenkissen-aus-baumwolle-605000`) | 16 | 12 | 2.09–2.82 | 21.90 | Red Squinting Bear-Pillowcase, Red Squinting Bear-Pillowcase Buckwheat Hull, Green Squinting Bear-Pillowcase, Green Squinting Bear-Pillowcase Buckwheat Hull |
 | Handgemachtes Press-on Nägel Set (`handgemachtes-press-on-nagel-set-610100`) | 16 | 16 | 2.57–2.57 | 16.90 | Short Square-XS, Short Square-S, Short Square-M, Short Square-L |
+| Baumwoll-Pullover für Hunde – rot/grün (`baumwoll-pullover-fur-hunde-rot-grun-655104`) | 14 | 14 | 3.42–3.42 | 16.90 | Red-XS, Red-S, Red-M, Red-L |
 | Dynamische Reflexion Keramik-Kaffeetasse (`dynamische-reflexion-keramik-kaffeetasse-621700`) | 12 | 12 | 6.47–6.47 | 24.90 | Upgraded Majin-240ml, Upgraded Version Of Ma Yin-240ml, Upgraded Butterfly Gold-240ml, Upgraded Butterfly Silver-240ml |
 | Keramik-Futternapf für Haustiere (`keramik-futternapf-fur-haustiere-602200`) | 12 | 12 | 4.39–4.39 | 27.90 | A Pink, A Beige, A Sky Blue, B Pink |
 | Herbst/Winter Press-on Nägel (`herbst-winter-press-on-nagel-859520`) | 12 | 12 | 2.55–2.55 | 15.90 | XS-Long Ladder Ruby, XS-Short Ladder Ruby, XS-Super Short Ladder Ruby, S-Long Ladder Ruby |
@@ -95,6 +96,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Neun Farben Augen-Malpalette mit Glitzer (`neun-farben-augen-malpalette-mit-glitzer-731328`) | 5 | 5 | 2.46–2.46 | 16.90 | P102 Toffee, P103 Chocolate, P107 Peach Disk, P108 Purple Taro New Color |
 | Sportuhr mit Herzfrequenz& Sauerstoff (`sportuhr-mit-herzfrequenz-sauerstoff-878784`) | 5 | 5 | 34.04–34.04 | 45.90 | Black, Red, Silver brown, A black |
 | Kerosene-Lichtschalter mit Messing-Pulverkuchen (`kerosene-lichtschalter-mit-messing-pulverkuche-880384`) | 5 | 5 | 13.19–13.19 | 22.90 | Raw copper powder powder, Blue Ice Powder, Business Black Powder, Vermilion powder powder |
+| Taktischer Mini-Daypack 12 Liter (`taktischer-mini-daypack-12-liter-666300`) | 5 | 5 | 7.81–7.81 | 24.90 | Black-12 Liters, Wolf Brown-12 Liters, ACU Digital-12 Liters, Black Scorpion Camouflage-12 Liters |
 | Digitaler Kalenderwecker mit Medikamenten-Erinnerung (`digitaler-kalenderwecker-mit-medikamenten-erin-609900`) | 4 | 4 | 15.28–15.28 | 26.90 | US-White, EU-White, JP-White, AU-White |
 | Panda Tee-Set Geschenkbox (`panda-tee-set-geschenkbox-619300`) | 4 | 4 | 7.96–7.96 | 24.90 | Panda Teacup Sandalwood, Panda Tea Cup Agarwood, Panda Teacup Laoshan, Panda Teacup Water Sink |
 | Waben-Bratpfanne aus Edelstahl, doppelseitig (`waben-bratpfanne-aus-edelstahl-doppelseitig-615000`) | 4 | 4 | 36.15–54.39 | 137.90 | Frying Pan 28cm, Wok 30cm, Wok 32cm, Wok 34cm |
