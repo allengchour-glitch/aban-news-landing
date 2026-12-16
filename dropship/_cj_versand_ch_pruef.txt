@@ -21216,3 +21216,7 @@ elegantes-zweiteiliges-damenkleid-mit-bindeban-607000	2608050821361607700	16	11.
 gerafftes-stufenkleid-mit-volants-626000	2608050523351626700	16	7.28	ok	landeseite
 armelloses-midikleid-mit-eckigem-ausschnitt-610100	2608060209311610700	16	8.54	ok	landeseite
 mehrlagiges-camisole-kleid-mit-v-ausschnitt-625200	2608060144161626000	16	9.38	ok	landeseite
+off-shoulder-a-linien-minikleid-612300	2608051356561612900	16	10.09	ok	landeseite
+geblumtes-v-ausschnitt-volant-kleid-mit-raffun-637800	2608051315231638400	16	7.80	ok	landeseite
+elegantes-langes-hemdblusenkleid-mit-ausgestel-620400	2608051007511621000	16	11.55	ok	landeseite
+kariertes-hemd-fur-damen-herbst-winter-606400	2608050915091607400	16	13.03	ok	landeseite
