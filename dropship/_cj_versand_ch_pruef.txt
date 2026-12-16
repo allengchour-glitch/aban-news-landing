@@ -20436,3 +20436,4 @@ roter-schmuckarmband-638400	2608030211511630500	16	4.71	ok	landeseite
 antiker-3-reihen-armreif-612500	2608020659271613100	7	6.28	ok	landeseite
 geburtsteinsring-608100	2608010856541608700	16	4.50	ok	landeseite
 rucken-schmuckkette-615800	2608030312091616500	16	7.62	ok	landeseite
+huftkettchen-aus-metall-614700	2608030222461615600	16	5.61	ok	landeseite
