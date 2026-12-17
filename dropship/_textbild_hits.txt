@@ -21290,3 +21290,4 @@ gid://shopify/Product/16809413968263	9->0	Baby- und Kleinkinderschuhe aus Mikrof
 gid://shopify/Product/16809414295943	26->1	Gliederarmband aus Titanstahl in Gold
 gid://shopify/Product/16809416360327	31->1	Baby-Lauflernschuhe aus Lackleder
 gid://shopify/Product/16809416589703	34->2	Kupferarmband mit Kreuz und Magneten
+gid://shopify/Product/16809421013383	35->1	Kinder-Rollenschuhe mit Leuchtfunktion

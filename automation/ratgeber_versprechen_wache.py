@@ -712,7 +712,7 @@ SET_TITEL = re.compile(r"\bset\b|bundle|\bkit\b|\d+\s?er[\s-]|\d+[\s-]?(?:teilig
 RABATT_RE = re.compile(r"(?<![\d–-])(\d{1,2})\s?%\s*(?:Rabatt|rabais|de réduction|Nachlass)|(?:Rabatt|rabais|réduction)\s+(?:von\s+|de\s+)?(\d{1,2})\s?%(?!\s*[–-]\s*\d)", re.I)
 LI_GRATIS = re.compile(r"gratis|kostenlos|versandkostenfrei|gratuit|offert", re.I)
 LI_NEIN = re.compile(r"\bkein|\bohne\b|pas de|\bsans\b|nicht", re.I)
-LI_TEILGRENZE = re.compile(r"(?<!\d)[.!?](?!\d)|[·;\n]")     # Teilsatz-Grenze; «CHF 14.90» trennt nicht
+LI_TEILGRENZE = re.compile(r"[.!?](?=\s|$)|(?<!\d)[.!?](?!\d)|[·;\n]")     # Teilsatz-Grenze; «CHF 14.90» trennt nicht, «CHF 4.90. Nach» schon
 LI_PREIS = re.compile(r"Liechtenstein[^.<]{0,60}?CHF\s?(\d{1,3}[.,]\d{2})", re.I)
 
 
@@ -1469,6 +1469,9 @@ def selbsttest():
     gleich("LI Gratisversand → Befund", [x[0]["art"] for x in bewerte("<p>Gratisversand in die Schweiz und nach Liechtenstein ab CHF 50.</p>", infos_d, codes, "de", J)[0]], ["li"])
     gleich("LI getrennter Teilsatz ok", bewerte("<p>Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · Lieferung in die Schweiz und nach Liechtenstein.</p>",
                                                 infos_d, codes, "de", J)[0], [])
+    gleich("LI Satzende nach Preis trennt (echter Fall Kollektion weihnachten-2026)", bewerte(
+        "<p>Ab CHF 50 Bestellwert nach Abzug von Rabatten ist der Standardversand in die Schweiz gratis, darunter kostet er CHF 4.90. "
+        "Nach Liechtenstein kostet der Versand CHF 14.90.</p>", infos_d, codes, "de", J)[0], [])
     gleich("LI «ohne Gratisversand» ok", bewerte("<p>Nach Liechtenstein kostet der Versand pauschal CHF 14.90 (ohne Gratisversand).</p>", infos_d, codes, "de", J)[0], [])
     h = "<p>Nach Liechtenstein kostet der Versand pauschal CHF 12.90.</p>"
     gleich("LI Versandpreis → 14.90", anwenden(h, bewerte(h, infos_d, codes, "de", J)[2]), "<p>Nach Liechtenstein kostet der Versand pauschal CHF 14.90.</p>")
@@ -1554,7 +1557,8 @@ def selbsttest():
             ("E aktive Prozente egal", 'if n in aktive_pct:\n                continue', 'if False:\n                continue'),
             ("LI Gratis aus", 'befunde.append((f, "Liechtenstein mit Gratisversand"))', 'continue'),
             ("LI Verneinung egal", 'if LI_GRATIS.search(teil) and not LI_NEIN.search(teil) and', 'if LI_GRATIS.search(teil) and'),
-            ("LI Teilsatz egal", 'LI_TEILGRENZE = re.compile(r"(?<!\\d)[.!?](?!\\d)|[·;\\n]")', 'LI_TEILGRENZE = re.compile(r"(?<!\\d)[.!?](?!\\d)|[;\\n]")'),
+            ("LI Teilsatz egal", 'LI_TEILGRENZE = re.compile(r"[.!?](?=\\s|$)|(?<!\\d)[.!?](?!\\d)|[·;\\n]")', 'LI_TEILGRENZE = re.compile(r"(?<!\\d)[.!?](?!\\d)|[;\\n]")'),
+            ("LI Satzende nach Zahl", 'LI_TEILGRENZE = re.compile(r"[.!?](?=\\s|$)|', 'LI_TEILGRENZE = re.compile(r"'),
             ("LI Preis egal", 'if abs(wert - LI_VERSAND) < 0.005 or abs(wert - SCHWELLE) < 0.005', 'if True'),
             ("LI Lieferzeit-Ausnahme aus", 'LI_LIEFERZEIT = (15, 45)', 'LI_LIEFERZEIT = (0, 0)'),
             ("Nur-melden in dok_bewerten aus", 'if RP.nur_melden(d) and ae:', 'if False:'),

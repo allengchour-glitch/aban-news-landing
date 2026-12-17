@@ -29,7 +29,9 @@ Ablauf je Produkt-Handle:
 
 Optionale Eingabe dropship/ads-studio/<handle>/einstellungen.json:
   {"thema": "hell"|"dunkel", "bilder_aus": [0,1], "freisteller": [6], "held": 5, "callout_bild": 5, "lifestyle": [4],
-   "farbbilder": {"Khaki": 29}, "retusche": {"0": [[x0,y0,x1,y1], …]}, "marken_verboten": ["dianpai"]}
+   "farbbilder": {"Khaki": 29}, "retusche": {"0": [[x0,y0,x1,y1], …]}, "marken_verboten": ["dianpai"],
+   "callout_punkte": [[fx,fy], …]}
+  callout_punkte = Zielpunkt je Callout (Anteil der Freisteller-Breite/-Höhe), sonst fester Randpunkt auf 22/52/80 % Höhe.
   retusche = Ellipsen (Koordinaten im Originalbild), die per OpenCV-Inpaint verschwinden (Herstellername auf dem Zifferblatt).
 
 Nichts wird gepostet oder in ein Werbekonto geladen. Das Werkzeug schreibt nur in den Ausgabeordner.
@@ -594,12 +596,18 @@ def v_callouts(fmt, th, k, b):
     reihen = [0.22, 0.52, 0.80]
     seiten = ["links", "rechts", "links"]
     for j, (txt, rf, seite) in enumerate(zip(pts, reihen, seiten)):
-        ry = int(alpha.shape[0] * rf)
-        zeile = np.where(alpha[max(0, ry - 3):ry + 3].max(axis=0) > 128)[0]
-        if not len(zeile):
-            continue
-        ax = px0 + (zeile[0] + 14 if seite == "links" else zeile[-1] - 14)
-        ay = py0 + ry
+        punkte = b.get("callout_punkte") or []
+        if j < len(punkte) and punkte[j]:
+            # feste Zielpunkte je Merkmal (Anteil der Freisteller-Box) – sonst zeigt «Datum» auf die Lünette
+            fx, fy = punkte[j]
+            ax, ay = px0 + int(alpha.shape[1] * fx), py0 + int(alpha.shape[0] * fy)
+        else:
+            ry = int(alpha.shape[0] * rf)
+            zeile = np.where(alpha[max(0, ry - 3):ry + 3].max(axis=0) > 128)[0]
+            if not len(zeile):
+                continue
+            ax = px0 + (zeile[0] + 14 if seite == "links" else zeile[-1] - 14)
+            ay = py0 + ry
         zl = label_zeilen(txt)
         lh = int(f.size * 1.12)
         th_l = len(zl) * lh + 28
@@ -1231,6 +1239,7 @@ def lauf(handle, ohne_ki=False, ohne_video=False, wunsch=None, nur_render=False,
            "lifestyle": Image.open(mat["lifestyle"][0]["pfad"]).convert("RGB") if mat["lifestyle"] else None,
            "farbbilder": [(n, freisteller_bild(m)) for n, m in mat["farbbilder"]],
            "punkte": texte["punkte"][:4], "callouts": texte["callouts"][:3],
+           "callout_punkte": einst.get("callout_punkte"),
            "vergleich": {"statt_titel": vg["statt_titel"], "mit_titel": vg["mit_titel"], "statt": vg["statt"][:3], "mit": vg["mit"][:3]}}
     eintraege = []
     for v in vorlagen:

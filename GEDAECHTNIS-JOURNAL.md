@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 10:30 UTC · ✅ #1061 erledigt — Ersatz ist #1066; 🤖 Holo AI: nicht kaufen
+- Betreiber: «lukas hat gestern gekauft». #1066 (8K Drohne, 16.12. 19:56) gleicher Kunde, Rabatt «Anrechnung #1061 + Gutschein LUKAS10 + Sonderpreis» → #1061 ist verrechnet, keine Erstattung. **Lehre: vor einer Erstattungsfrage die neuen Bestellungen DESSELBEN Kunden (customer.id) und deren Rabattcodes lesen.** Notiz #1061 korrigiert.
+- Holo AI (wf_29a0140f-fa9, `dropship/HOLO-AI-1712.md`): Methode = Shop-URL → Brand-DNA → Vorlagen aus Meta-Werbebibliothek → Prompt-Varianten → Bild. Nachbau `automation/ads/anzeigen_studio.py` (Freisteller + PIL-Layouts L1/L2/L4/L6/Katalog, 1:1/4:5/9:16, Fakten-Tor, Kurzvideo), Probe: Uhr 43.90 + Rizinus-Wickel, je 25 Bilder + Video in `dropship/ads-studio/`. Urteil: nicht kaufen (Starter $8.13/Mt nur 6-Mt-Vorkauf, keine Erstattung nach 1. Credit; DE/FR schwach laut Nutzern; Meta-Start blockiert durch Identitätsprüfung). Lücke: KI-Hintergrundszenen.
+
 ## 2026-12-17 10:10 UTC · 🏷️ Mengenrabatt-Versprechen + Listenpreise (wf_cf1954d5-a04)
 - Live: «Bundle 2+ −10 %» und «10 % ab 3» (alle Artikel) EXPIRED seit 27.10.; aktiv nur Kollektion A (mengenrabatt-a, 4'945: ab 2 = 5 %, ab 3 = 10 %) und B (mengenrabatt-b, 1'914: ab 3 = 5 %), nicht mit WELCOME10 kombinierbar. Theme war korrekt.
 - 6 Artikel + Seite firmen-vereine versprachen den abgelaufenen Rabatt → entfernt bzw. echte Regel; FAQ HTML+JSON-LD gleich; FR nachgezogen. Regel C in ratgeber_versprechen_wache (auch Seiten, nur melden; 78 Kanarien, 44/44). Preiswache ordnet link-lose Preiszeilen unter einem Produktabsatz zu (58 Kanarien, 32/32): Sommer-Artikel Retro-Brille 39.90 → 16.90.

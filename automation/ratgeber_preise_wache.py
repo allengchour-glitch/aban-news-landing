@@ -516,7 +516,7 @@ def fr_uebersetzungen(gql, ids):
 def parallel(jobs):
     """{name: callable} → {name: Ergebnis}; gleichzeitig (Netz-Wartezeit), Ausnahme wird weitergereicht."""
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=max(1, len(jobs))) as ex:
+    with ThreadPoolExecutor(max_workers=max(1, min(6, len(jobs)))) as ex:   # ≤ 6 gleichzeitig: der Eimer ist geteilt
         fut = {k: ex.submit(f) for k, f in jobs.items()}
         return {k: f.result() for k, f in fut.items()}
 
