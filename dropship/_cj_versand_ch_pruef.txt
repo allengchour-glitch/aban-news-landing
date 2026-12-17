@@ -23061,3 +23061,8 @@ moderne-minimalistische-tischlampe-454464	1432245906530504704	11	62.48	ok	landes
 5-teiliges-topfset-mit-goldgriffen-aus-edelsta-623100	2507080925151623400	11	47.96	ok	landeseite
 70-liter-freizeit-und-reise-rucksack-610300	2412190341031610600	16	17.02	ok	landeseite
 mini-luftreiniger-gegen-rauch-keime-682112	1431821905744236544	7	6.64	ok	landeseite
+kampfrucksack-fur-outdoor-und-wandern-604300	2412190203121604500	16	21.04	ok	landeseite
+heizbarer-verschluss-clip-fur-lebensmittel-280448	1431219694144196608	6	14.50	ok	landeseite
+topf-set-mit-goldgriffen-18-teilig-618800	2507080915091619200	11	49.37	ok	landeseite
+taktischer-outdoor-rucksack-607300	2412180301241607500	16	19.32	ok	landeseite
+wasserdichte-rgb-gaming-tastatur-mit-glaspanel-884800	1430091313314926592	16	12.36	ok	landeseite
