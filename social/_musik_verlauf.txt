@@ -781,3 +781,4 @@
 2026-12-16T21:02:14.821Z	luxe-epic-sport.wav	44.9	gadget	cjreel-CJCF110963101AZ	stimme:nein	anteil		ab:A
 2026-12-16T21:03:52.995Z	luxe-epic-warm.wav	37.9	haustier	cjreel-CJMY179795801AZ	stimme:nein	anteil		ab:A
 2026-12-16T21:06:33.721Z	luxe-epic-anime.wav	2.02	haustier	cjreel-CJMY170695801AZ	stimme:nein	anteil		ab:A
+2026-12-17T00:19:47.000Z	luxe-epic-herbst.wav	18.84	allgemein	bildreel-46-set-aus-6-3-mm-werkzeug-608192	stimme:nein	anteil	quelle:bild	ab:B
