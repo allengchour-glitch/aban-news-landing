@@ -68924,3 +68924,4 @@ gid://shopify/Product/16811165581703	schon-sauber	0
 gid://shopify/Product/16811165548935	schon-sauber	0
 gid://shopify/Product/16811165483399	schon-sauber	0
 gid://shopify/Product/16811165352327	schon-sauber	0
+gid://shopify/Product/16811350819207	schon-sauber	0

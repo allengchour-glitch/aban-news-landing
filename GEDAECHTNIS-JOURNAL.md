@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 · 📣 Google Ads «Bessere Produkte 1712» als HYPD-Entwurf (Betreiber «google ads machen bessere produkte», Prüfer KORRIGIERT)
+- Gemessen: alle 4 Kampagnen pausiert/entfernt (30 T: CHF 67.82, 142 Klicks, 0 Käufe). Tracking TEILWEISE: «Kauf» empfängt seit 16.12. 19:56 UTC (= #1066) Aufrufe, Zuordnung vom 13.12. wirkt; noch nie ein Kauf nach Anzeigenklick gezählt.
+- Lehre Uhren-Test: 84 % der Kosten an Fremdmarken-Suchen (Swatch/Casio …) → Werbung nur für markenfreie Suchabsicht + Preis ≤ 1,05× Benchmark (Median Shop 1,5×) + negative Markenliste.
+- Entwurf ns71cwrtbbredb59ycvwztvn3n8m8bzb: Standard-Shopping PAUSIERT, CH, CHF 5/Tag-Vorschlag, läuft 18.12. 21:02 UTC ab. 9 Produkte (Katzengeschirr, 3-in-1-Ladestation, Cargo-Hose, Damen-Smartwatch, Wickel-Set, Plüsch Berner Sennenhund, Epoxid-Buchstaben, Fitness-Tracker, Senioren-Smartwatch). Tor: einschalten erst nach item_id-Filter (Rest ausgeschlossen) + Rücklesen + Testkauf mit gclid. Prüfer: EK enthält CJ-Fracht, Zahlgebühren fehlten → Gebote 0.18–0.37. Bericht `dropship/GOOGLE-ADS-BESSERE-PRODUKTE-1712.md`, Kandidaten `_ads_kandidaten_1712.json`.
+- Nebenbei: Senioren-Smartwatch «30W-Kamera» (chin. 30 Wan = 0,3 MP) → «Kamera (0,3 Megapixel)», Sicherung `dropship/sicherung/senioren-smartwatch-30w-1712.txt`. #1068 (Kupferarmband, externe Kundin) automatisch als LX1068 angelegt, USD 7.75, wartet auf Zahlung.
+
 ## 2026-12-17 · 🎨 Ein-Varianten-Produkte mit mehreren CJ-Varianten (Klasse #1067, Workflow einvarianten-cj-1712, Prüfer OK)
 - Gemessen: 14'309 aktive Produkte mit 1 Variante; 400 CJ-Abfragen (162 Hauptkonto, 238 Zusatzkonto 2). Stichprobe ohne Mehrfach-Versprechen 12,6 % mit mehreren CJ-Varianten, mit Versprechen 75 % → Hochrechnung ~1'900 Produkte, bei denen eine Bestellung stehen bliebe (Spanne 1'300–2'700).
 - Getan: +19 belegte Zuordnungen in `_cj_varianten_zuordnung.tsv` (nur Klasse «farbe», gleicher Preis; 4× lag Gemini «sicher 1.0» falsch, Sichtprüfung + Bild-Hash entschieden); 60 Texte ohne Mehrfach-Versprechen (Sicherung `_einvarianten_text_vor_1712.json`, `--zurueck <gid>`); Wächter `automation/einvarianten_cj_wache.py` (Selbsttest 15/15, Mutation 6/6) in `taegliche_pruefungen.py`. Bericht `dropship/EINVARIANTEN-CJ-1712.md`.
