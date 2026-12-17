@@ -1889,12 +1889,12 @@
    "basis_utc": "2026-12-20T11:15:00Z",
    "format": "reel_igfb",
    "grund": "Vorrat leer (16:26 UTC)",
-   "letzter_versuch": "2026-12-17T16:26:08Z",
+   "letzter_versuch": "2026-12-17T16:42:47Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T16:26:08Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-17T16:42:47Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-20T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261220T1915": {
    "basis_utc": "2026-12-20T19:15:00Z",
@@ -3450,34 +3450,66 @@
   "youtube-20261222T0620": {
    "basis_utc": "2026-12-22T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (16:26 UTC)",
-   "letzter_versuch": "2026-12-17T16:25:58Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T16:25:58Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "hangematte-mit-moskitonetz-260-140-cm-1cbefa",
+   "handles": [
+    "hangematte-mit-moskitonetz-260-140-cm-1cbefa",
+    "pid:16778007413127"
+   ],
+   "letzter_versuch": "2026-12-17T16:41:51Z",
+   "mc_ids": [
+    473150113
+   ],
+   "reserviert_um": "2026-12-17T16:41:51Z",
+   "status": "geplant",
    "termin_utc": "2026-12-22T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261222T1505": {
    "basis_utc": "2026-12-22T15:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "halloween-dekofigur-fledermaus-wichtel-632064",
+   "handles": [
+    "halloween-dekofigur-fledermaus-wichtel",
+    "halloween-dekofigur-fledermaus-wichtel-632064",
+    "pid:16810053403015"
+   ],
+   "letzter_versuch": "2026-12-17T16:42:07Z",
+   "mc_ids": [
+    473150496
+   ],
+   "reserviert_um": "2026-12-17T16:42:07Z",
+   "status": "geplant",
    "termin_utc": "2026-12-22T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261223T0620": {
    "basis_utc": "2026-12-23T06:20:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "fidget-ring-mit-naturstein-217536",
+   "handles": [
+    "fidget-ring-mit-naturstein",
+    "fidget-ring-mit-naturstein-217536",
+    "pid:16797650026887"
+   ],
+   "letzter_versuch": "2026-12-17T16:42:21Z",
+   "mc_ids": [
+    473150876
+   ],
+   "reserviert_um": "2026-12-17T16:42:21Z",
+   "status": "geplant",
    "termin_utc": "2026-12-23T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261223T1505": {
    "basis_utc": "2026-12-23T15:05:00Z",
    "format": "youtube",
+   "grund": "Vorrat leer (16:42 UTC)",
+   "letzter_versuch": "2026-12-17T16:42:36Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T16:42:36Z",
    "status": "offen",
    "termin_utc": "2026-12-23T15:05:00Z",
    "versuche": 0
@@ -3499,6 +3531,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T16:26:45Z",
+ "stand": "2026-12-17T16:42:47Z",
  "version": 1
 }

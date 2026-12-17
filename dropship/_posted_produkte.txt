@@ -1233,3 +1233,12 @@ slug:fussball-trinkflasche-aus-silikon-bf10b1
 name:hiphopmetallicwassertröpfchenarmband
 pid:16791877648775
 slug:hip-hop-metallic-wassertropfchen-armband
+name:hängemattemitmoskitonetz
+pid:16778007413127
+slug:hangematte-mit-moskitonetz-260-140-cm-1cbefa
+name:halloweendekofigurfledermauswichtel
+pid:16810053403015
+slug:halloween-dekofigur-fledermaus-wichtel
+name:fidgetringmitnaturstein
+pid:16797650026887
+slug:fidget-ring-mit-naturstein
