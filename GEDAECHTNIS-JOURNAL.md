@@ -21,6 +21,9 @@
 - **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
 - Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
 
+## 2026-12-17 11:40 UTC · 🤖 Wiedervorlage FAQ-Blöcke Runde 5/6 (ChatGPT): nicht belegt
+ShopifyQL human, utm_source=chatgpt.com: 118 Listen-Kollektionen 03.–16.12. 168 Sitzungen / 2 Kasse / 0 Käufe gegen 19.11.–02.12. 115 / 7 / 2 (+53, unter der 100er-Schwelle); ChatGPT gesamt 374/12/4 gegen 296/13/3. Rollende 30 T (chatgpt_kanal_messen): 683 S, 45 W, 26 K, 8 B; Basis 04.–06.12. 653/50/24/5. Urteil: mehr Besuche, aber nicht belegt (Kanal wächst insgesamt, Wochen 85→180); Kassen/Käufe auf den FAQ-Seiten nicht besser. Nichts geändert. Task #70 erledigt.
+
 ## 2026-12-17 11:20 UTC · 📈 Wiedervorlage Abschlussquote: wieder oben
 ShopifyQL human, 03.–16.12.: 836 Sitzungen → 30 Kasse → 12 abgeschlossen = **1,44 %** (Kasse→Kauf 40 %). Vergleich 20.11.–03.12.: 0,32 % (2/623, Kasse 2/17); 04.–19.11.: 1,35 %. Quote über 0,6 % → keine Preis-/Lieferversprechen-Massnahme aus dieser Wiedervorlage nötig. Vorbehalt: «completed checkout» zählt auch Lukas/Ersatzbestellungen; echte Neukunden separat zählen.
 
