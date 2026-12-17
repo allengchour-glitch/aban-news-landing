@@ -1282,3 +1282,4 @@ slug:ring-mit-bunten-rechteckigen-strasssteinen-925
 name:keramiktassemitmittelfingerdesign
 pid:16788349878663
 slug:keramiktasse-mit-mittelfinger-design-1aff82
+slug:kurzer-mantel-aus-kunstfell-mit-peter-pan-krag
