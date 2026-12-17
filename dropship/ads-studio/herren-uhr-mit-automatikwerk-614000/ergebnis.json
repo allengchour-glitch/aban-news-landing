@@ -244,20 +244,20 @@
   }
  ],
  "abgelehnt": [],
+ "fremdmarke_stills": {
+  "urteil": "sauber",
+  "ausgabe": "{\"ok\": true, \"marken\": [], \"fremdpreis\": false, \"ocr\": [], \"sonstiger_text\": [\"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\"], \"bilder\": 5}\n"
+ },
  "video": {
   "out": "/home/user/aban-news-landing/dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/kurzvideo_9x16.mp4",
   "dauer": 11.8,
   "bilder": 354,
-  "lufs": -14.4,
-  "true_peak": -3.7,
-  "musik": "luxe-liquid-dnb.wav"
+  "lufs": -14.3,
+  "true_peak": -3.6,
+  "musik": "luxe-liquid-dnb-electronic.wav"
  },
  "fremdmarke_video": {
   "urteil": "sauber",
   "ausgabe": "{\"ok\": true, \"marken\": [], \"fremdpreis\": false, \"ocr\": [], \"sonstiger_text\": [\"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\"], \"bilder\": 14}\n"
- },
- "fremdmarke_stills": {
-  "urteil": "sauber",
-  "ausgabe": "{\"ok\": true, \"marken\": [], \"fremdpreis\": false, \"ocr\": [], \"sonstiger_text\": [\"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\"], \"bilder\": 5}\n"
  }
 }

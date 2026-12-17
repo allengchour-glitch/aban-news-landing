@@ -1,4 +1,88 @@
-{"_warum": "Herstellername auf dem Zifferblatt (Fremdmarke) wird wegretuschiert, Boxen aus dropship/ads-material-1712/logo_weg.py; Bild 4 (Handgelenk) trägt die Marke doppelt und gedreht → aus.",
- "thema": "dunkel", "bilder_aus": [4], "held": 5, "callout_bild": 5, "lifestyle": [6], "marken_verboten": ["dianpai"],
- "retusche": {"0": [[335,262,452,304]], "1": [[335,262,452,304]], "2": [[340,262,452,306]], "3": [[372,178,535,290]],
-              "5": [[338,262,452,304]], "6": [[240,188,402,298]], "7": [[338,262,452,304]]}}
+{
+ "_warum": "Herstellername auf dem Zifferblatt (Fremdmarke) wird wegretuschiert, Boxen aus dropship/ads-material-1712/logo_weg.py; Bild 4 (Handgelenk) trägt die Marke doppelt und gedreht → aus.",
+ "thema": "dunkel",
+ "bilder_aus": [
+  4
+ ],
+ "held": 5,
+ "callout_bild": 5,
+ "lifestyle": [
+  6
+ ],
+ "marken_verboten": [
+  "dianpai"
+ ],
+ "retusche": {
+  "0": [
+   [
+    335,
+    262,
+    452,
+    304
+   ]
+  ],
+  "1": [
+   [
+    335,
+    262,
+    452,
+    304
+   ]
+  ],
+  "2": [
+   [
+    340,
+    262,
+    452,
+    306
+   ]
+  ],
+  "3": [
+   [
+    372,
+    178,
+    535,
+    290
+   ]
+  ],
+  "5": [
+   [
+    338,
+    262,
+    452,
+    304
+   ]
+  ],
+  "6": [
+   [
+    240,
+    188,
+    402,
+    298
+   ]
+  ],
+  "7": [
+   [
+    338,
+    262,
+    452,
+    304
+   ]
+  ]
+ },
+ "callout_punkte": [
+  [
+   0.37,
+   0.09
+  ],
+  [
+   0.73,
+   0.45
+  ],
+  [
+   0.48,
+   0.55
+  ]
+ ],
+ "_callout_punkte": "Gliederarmband → oberes Armband, Datum → Datumsfenster, Automatikwerk → Zifferblatt-Schrift (17.12., vorher zeigten die Linien auf Lünette/Armband)"
+}

@@ -22007,3 +22007,12 @@ branch-camouflage-3d-denim-hose-fur-herren-630200	2608072352091631200	16	10.09	o
 used-look-patchwork-jeans-fur-herren-625300	2608072343251626000	16	11.80	ok	landeseite
 herren-jeans-im-relaxed-fit-mit-geradem-bein-614200	2608072334191615000	16	12.57	ok	landeseite
 herren-jeans-im-american-retro-stil-602300	2608072331151603000	16	12.36	ok	landeseite
+slim-fit-jeans-im-american-style-625500	2608071656581626100	16	13.03	ok	landeseite
+vielseitige-gerade-geschnittene-jeans-fur-herr-630900	2608071651551631600	16	11.64	ok	landeseite
+gestickte-jeans-635900	2608071646161636600	16	13.03	ok	landeseite
+herren-vintage-distressed-bootcut-jeans-610100	2608071633281610800	16	11.64	ok	landeseite
+armelloses-halterneck-leopardenkleid-606800	2608090740361607500	16	8.25	ok	landeseite
+stahl-armbanduhr-618200	2603290537571618600	7	8.10	ok	landeseite
+elektronische-hundezuendung-639500	2607220401531630300	7	11.92	ok	landeseite
+kabelstrick-pullover-620500	2608090808531622300	16	11.96	ok	landeseite
+damen-strick-cardigan-mit-knopfleiste-634500	2608080904521635400	16	9.94	ok	landeseite

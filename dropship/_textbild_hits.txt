@@ -21276,3 +21276,17 @@ gid://shopify/Product/16809313763719	10->0	Armband aus Edelstahl mit Zirkonia-Sc
 gid://shopify/Product/16809315860871	42->0	Armband aus Titanstahl mit Schlangenmotiv
 gid://shopify/Product/16809323135367	30->1	Perlenarmband mit Wolfskopf
 gid://shopify/Product/16809325232519	59->0	Lauflernschuhe aus Kunstleder mit Gummisohle
+gid://shopify/Product/16809326739847	10->0	Panzerarmband mit Schmucksteinen
+gid://shopify/Product/16809335128455	27->0	Damen-Winterjacke mit Wolle
+gid://shopify/Product/16809389556103	45->0	Kunstfellmantel mit Reverskragen
+gid://shopify/Product/16809392537991	30->2	Kinderturnschuhe mit Gummisohle
+gid://shopify/Product/16809392931207	77->0	Press-on-Nägel in Mandelform mit Nagelkleber
+gid://shopify/Product/16809402990983	49->0	Elektrische Nagelfräse mit USB-Ladefunktion
+gid://shopify/Product/16809406595463	70->0	Zweireihiger Mantel mit Kaninchenfellkragen
+gid://shopify/Product/16809409970567	11->0	Kinder-Schneestiefel aus Rindsleder mit Tiermotiv
+gid://shopify/Product/16809410265479	10->0	Perlenarmband mit Chakra-Symbolen
+gid://shopify/Product/16809412854151	49->0	Wollmischmantel mit Kunstfellkragen
+gid://shopify/Product/16809413968263	9->0	Baby- und Kleinkinderschuhe aus Mikrofaser-Leder
+gid://shopify/Product/16809414295943	26->1	Gliederarmband aus Titanstahl in Gold
+gid://shopify/Product/16809416360327	31->1	Baby-Lauflernschuhe aus Lackleder
+gid://shopify/Product/16809416589703	34->2	Kupferarmband mit Kreuz und Magneten

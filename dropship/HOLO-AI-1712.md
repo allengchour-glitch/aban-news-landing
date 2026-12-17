@@ -233,3 +233,31 @@ Quelle: `tryholo.ai/use-cases/ad-generator`, Hero-Karussell. **BEHAUPTUNG:** «G
 - reddit.com/r/SocialMediaMarketing/comments/1ojsqrx
 - reddit.com/r/GrowthHacking/comments/1ybsaqt
 - Vorarbeit `dropship/HOLO-AI-2026-10-21.md`
+
+---
+
+## 7. Unabhängige Prüfung des Nachbaus (17.12.2026)
+
+Geprüft: `automation/ads/anzeigen_studio.py`, beide Ordner unter `dropship/ads-studio/` (je 25 Bilder + Kurzvideo, Kontaktbögen und Einzelbilder angesehen), Selbsttest 31/31.
+
+**Wo der Nachbau Holo erreicht oder schlägt:**
+- **Layout und Typografie:** sauberes Raster, eine Headline-Schrift, Preis-Pille + CTA, Logo-Kopf. Das entspricht L1/L2/L6/L10 der Galerie. Text, Umlaute und CHF-Preise sind fehlerfrei, weil PIL sie setzt (Holos grösste Nutzerklage).
+- **Fakten:** Jede Zeile stammt aus dem Faktenblatt (Uhr: Datum 3 Uhr, Mineralglas, 30 m nur Spritzwasser; Wickel: 24 × 48 cm, «Rizinusöl nicht enthalten»). Keine Heilversprechen am Wickel, keine Fremdmarke (Zifferblatt-Name wegretuschiert, Tor «sauber»), keine Bewertungskarte ohne echte Bewertungen, kein Vorher/Nachher. «Gratisversand CH ab CHF 50» nennt nur CH, also kein falsches LI-Versprechen; Lieferzeit 10–20 Werktage stimmt mit dem Tarif.
+- **Menge und Tempo:** 25 Bilder in 3 Formaten + 1 Kurzvideo je Produkt in einem Lauf, ohne Credits. Holo Starter schafft 50 Bilder im Monat.
+
+**Wo Holo vorn bleibt:**
+- **Szenen:** Holo stellt das Produkt in KI-Szenen (Tisch, Licht, Requisiten). Bei uns ist der Hintergrund ein einfarbiger Verlauf, die Bilder wirken dadurch katalogartig. Das ist die einzige echte Lücke. Holo malt die Szene mit einem OpenAI-Bildmodell; dasselbe können wir mit Gemini-Bild oder Higgsfield, ohne Abo.
+- **Varianten-Breite:** B und C unterscheiden sich nur im Text, Bildausschnitt und Anordnung bleiben gleich. Holo würfelt auch die Bildidee neu.
+- **Avatare/UGC:** fehlen bei uns, sind aber nach Hausregel ohnehin tabu.
+
+**Behobene Fehler:**
+- **Callout-Linien zeigten auf die falsche Stelle** (Uhr: «Datum bei 3 Uhr» → Lünette, «Automatikwerk» → Armband, «Gliederarmband» → Gehäuse). Ursache: feste Randpunkte auf 22/52/80 % Höhe. Neu: `callout_punkte` in `einstellungen.json` (Anteil der Freisteller-Box). Die Uhr ist neu gerendert (`--nur-render --ohne-video`), Video-Eintrag und Kontaktbogen sind wiederhergestellt.
+
+**Offen (nicht behoben):**
+- Wickel-Callouts «Stoffeinlage»/«Wiederverwendbar» sind Eigenschaften ohne festen Ort. Besser wären Verschluss-Details («Klett», «Gummiband»).
+- Kurzvideo Wickel: Die schwarze Ausführung steht auf schwarzem Grund und ist im Schlussbild kaum sichtbar.
+- «Datum bei 3 Uhr» bricht unschön um («3 / Uhr»).
+
+## Urteil
+
+Holo **nicht kaufen**. Unser Nachbau ist bei Layout, Text, Fakten-Treue und Menge schon gleichwertig oder besser, und das auf Deutsch ohne Tippfehler. Die einzige echte Lücke sind KI-Hintergrundszenen. Die schliessen wir mit dem Bildmodell, das wir schon haben (Gemini-Bild/Higgsfield, wenige Rappen je Bild), statt mit Starter für $8.13/Monat im 6-Monats-Vorkauf ohne Erstattung nach dem ersten Credit. Mehr brächte Holo nur beim Meta-Start per Klick, und gerade der ist durch die Identitätsprüfung blockiert; Konto-Verbinden ist zudem wegen der Sperrberichte riskant.
