@@ -22129,3 +22129,4 @@ chiffon-strandkleid-mit-v-ausschnitt-610900	2608091350231611600	16	8.54	ok	lande
 off-shoulder-denimkleid-612500	2608091347311613100	16	10.39	ok	landeseite
 frisches-retro-kleid-mit-batik-print-603400	2608091024021604000	16	8.45	ok	landeseite
 nagelhautpflege-set-637900	2608090919011638500	3	6.16	ok	landeseite
+elegantes-strickkleid-mit-taillengurtel-629800	2608090923181620500	16	9.10	ok	landeseite
