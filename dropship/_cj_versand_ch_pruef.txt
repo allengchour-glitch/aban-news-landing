@@ -21912,3 +21912,7 @@ chiffonbluse-mit-schleife-und-puffarmeln-601800	2608090412021602600	16	6.64	ok	l
 romantisches-spitzen-top-mit-v-ausschnitt-und-606300	2608090409161607100	16	7.28	ok	landeseite
 geblumte-ruschenbluse-im-lolita-stil-616600	2608090406551617400	16	6.80	ok	landeseite
 mesh-top-mit-flockprint-und-kurzen-armeln-638700	2608090333251639400	16	5.61	ok	landeseite
+gestreiftes-langarmshirt-aus-baumwoll-leinen-m-634200	2608080950291634900	16	9.29	ok	landeseite
+kurzer-damen-poncho-mit-print-611200	2608080856411611800	16	6.80	ok	landeseite
+eleganter-cardigan-mit-drop-shoulder-armeln-604000	2608081018521605200	16	8.92	ok	landeseite
+mock-two-piece-top-mit-langarm-608600	2608080348581600000	16	7.43	ok	landeseite

@@ -52,3 +52,9 @@ Nicht erledigt:
 - Die DE-Bodies von ssd und luftreiniger haben sich geändert. Die FR-Übersetzungen werden dadurch «outdated». Eine parallele FR-Sitzung bearbeitet genau diese Artikel.
 
 Rückweg: Den alten Body aus `dropship/seo-autopilot-tot/vorher.jsonl` mit `articleUpdate` zurückschreiben. Code-Rückweg: `git checkout automation/seo_autopilot.py`.
+
+## Unabhängige Prüfung (17.12.)
+- Selbsttest grün; Mutation (Tot-Zweig in `ist_faellig` entfernt) → Tot-Kanarien 18/19, Exit 1.
+- Die 4 scharf erneuerten Blöcke live gelesen: alle Artikel veröffentlicht, 15 Ersatzprodukte ACTIVE + im Online Store + ohne Sperrklasse, Preise im Text = Live-Preise (min–max), Kollektionslinks bestehen und sind publiziert.
+- Text-KI: `text_ki_ausweich.nach_primaer` ohne `kimi_guard` → nur Gemini gratis mit Tagesdeckel, sonst `KiAussetzen` → Artikel übersprungen.
+- Fix: Titelmuster Kostüm traf «Kostümschmuck» (Modeschmuck) → `kost[üu]m(?!-?schmuck)`, Kanarie dazu (Tot-Kanarien 20/20).
