@@ -57,6 +57,8 @@ import { codesNummerieren, kanarienGruen as farbcodeKanarien } from './farbcode_
 import { praefixWeg, kanarienGruen as farbpraefixKanarien } from './farbcode_praefix.mjs';   // 10.10.2026: «2350 Black» → «Schwarz»
 import { familienWerte, kanarienGruen as familiensetKanarien } from './familienset_werte.mjs';   // 10.10.2026: «Gray-Father S» → «Grau · Papa S»
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 24.11.2026: Einzel-Akkus/Powerstations = kein CH-Versand
+import { keyNorm, kanarienGruen as punktKanarien } from './lib/punktgroesse.mjs';   // 17.12.2026: «Yellow-36.» → Farbe + Grösse 36 (data/punktgroesse_regel.json)
+const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
 const FAMSET_OK=familiensetKanarien(); if(!FAMSET_OK)console.error('familienset_werte: Kanarien rot — Familien-Sets bleiben roh');
 const FARBPRAEFIX_OK=farbpraefixKanarien(); if(!FARBPRAEFIX_OK)console.error('farbcode_praefix: Kanarien rot — Code vor Farbe bleibt');
 const FARBCODE_OK=farbcodeKanarien(); if(!FARBCODE_OK)console.error('farbcode_modell: Kanarien rot — Codes bleiben unverändert');
@@ -87,7 +89,7 @@ const codeMap=colors=>{const neu=colors.map(c=>deColor(ohneCode(c)));
   return neu.every((x,i)=>x===colors[i])?null:new Map(colors.map((c,i)=>[c,neu[i]]));};
 const isSize=s=>{const u=(s||'').trim().toUpperCase();return SIZESET.has(u)||/^\d{1,2}$/.test(u)||/^(EU|US|UK)?\s?\d{2}$/.test(u);};
 
-function parseVar(v){const k=(v.variantKey||'').trim();const i=k.lastIndexOf('-');let color=null,size=null;
+function parseVar(v){const k=PUNKT_OK?keyNorm(v.variantKey||''):(v.variantKey||'').trim();const i=k.lastIndexOf('-');let color=null,size=null;
  if(i>0){const a=k.slice(0,i).trim(),b=k.slice(i+1).trim();if(isSize(b)){color=a;size=b.toUpperCase();}else color=k;}
  else if(isSize(k))size=k.toUpperCase();else color=k||null;
  return {color:color?deColor(color):null,size:size||null,price:v.variantSellPrice||v.variantSellPrice===0?v.variantSellPrice:v.sellPrice,sku:v.variantSku||'',weight:versandGewicht(v.variantWeight, v.packingWeight)};}

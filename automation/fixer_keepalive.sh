@@ -1715,6 +1715,14 @@ PY
       # 04.10.2026: eine Schreibweise je Grösse im Filter («140cm»→«140 cm», «US 10»→«US10», «S to M»→«S/M», «F»→Einheitsgrösse)
       ( cd "$REPO" && SCHARF=1 timeout 1800 python3 automation/groessenwert_normieren.py >> "$GK" 2>&1 )
       echo "$(date -u +%H:%M) groessenwert_normieren: $(tail -1 "$GK")"
+      # 17.12.2026: Grösse mit Punkt im Farbwert («Yellow-36. / 36», dropship/NEUIMPORT-QUALITAET-1712.md) — Importer-Regel lib/punktgroesse.mjs,
+      # hier der Bestand: Farbe + Grösse richtig stellen (nur mit Grösse-Option, Kollision → melden), nur wenn der Selbsttest grün ist.
+      if timeout 120 python3 "$REPO/automation/punktgroesse.py" --selbsttest > /tmp/punktgroesse_selbsttest.log 2>&1; then
+        ( cd "$REPO" && SCHARF=1 timeout 1200 python3 automation/punktgroesse.py --plan >> "$GK" 2>&1 )
+        echo "$(date -u +%H:%M) punktgroesse: $(tail -1 "$GK")"
+      else
+        echo "  ⛔ punktgroesse Selbsttest rot (/tmp/punktgroesse_selbsttest.log) — kein SCHARF-Lauf"
+      fi
     fi
   fi
   # DROHNEN-FLUGWETTER (14.12.2026, Betreiber «ja» nach Kundenfrage Regen/Wind): neue Kamera-/Mini-Drohnen bekommen den Hinweis täglich

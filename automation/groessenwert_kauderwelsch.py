@@ -99,7 +99,22 @@ def main():
             else:
                 gemeldet.append((p["id"].split("/")[-1], [f"FEHLER {r['userErrors']}"]))
     print(f"GROESSENWERTE: {geschrieben} bereinigt · {len(gemeldet)} gemeldet"
-          + (" · " + "; ".join(f"{pid} {w}" for pid, w in gemeldet[:3]) if gemeldet else ""))
+          + (" · " + "; ".join(f"{pid} {w}" for pid, w in gemeldet[:3]) if gemeldet else "") + punktgroesse_zaehlen())
+
+
+def punktgroesse_zaehlen():
+    """17.12.2026: Grösse mit Punkt im FARBwert («Yellow-36.», Regel data/punktgroesse_regel.json, dropship/NEUIMPORT-QUALITAET-1712.md).
+    Zählt aus demselben Export; heilen tut automation/punktgroesse.py --plan (fixer_keepalive, gleich danach)."""
+    try:
+        from punktgroesse import wert_punkt, FARB_OPT
+    except Exception as e:  # noqa: BLE001
+        return f" · PUNKTGRÖSSE unklar ({e})"
+    n = 0
+    for l in open(EXPORT, encoding="utf-8"):
+        p = json.loads(l)
+        if any(FARB_OPT.match(o["name"]) and any(wert_punkt(v["name"]) for v in o.get("optionValues") or []) for o in p.get("options") or []):
+            n += 1
+    return f" · PUNKTGRÖSSE {n} Produkte mit Grösse im Farbwert"
 
 
 if __name__ == "__main__":

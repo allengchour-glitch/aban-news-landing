@@ -30,6 +30,8 @@ import { SORDER } from './cj_groessen.mjs';
 
 // Material-/Mass-Muster seit 02.09.2026 in automation/cj_specs.mjs (eine Quelle fuer alle CJ-Werkzeuge).
 import { specZeilen } from './cj_specs.mjs';
+import { keyNorm, kanarienGruen as punktKanarien } from './lib/punktgroesse.mjs';   // 17.12.2026: «Yellow-36.» → Farbe + Grösse 36 (data/punktgroesse_regel.json)
+const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
 function buildDetails(cj, colors, sizes){
   const rows=specZeilen(cj).map(([k,v])=>`${k}: ${v}`);
   if(colors&&colors.length>1) rows.push(`Farben: ${colors.join(', ')}`);
@@ -45,7 +47,7 @@ async function attachVideo(stok, productId, cj){
   return !(r?.data?.productCreateMedia?.mediaUserErrors||[]).length;
 }
 
-function parseVar(v){ const k=(v.variantKey||'').trim(); const i=k.lastIndexOf('-'); let color=null,size=null;
+function parseVar(v){ const k=PUNKT_OK?keyNorm(v.variantKey||''):(v.variantKey||'').trim(); const i=k.lastIndexOf('-'); let color=null,size=null;
   const SZ=/^(XXS|XS|S|M|L|XL|XXL|3XL|4XL|5XL|\d{2,3}(cm|mm)?|One Size|Free Size)$/i;
   if(i>0){ const a=k.slice(0,i).trim(), b=k.slice(i+1).trim();
     if(SZ.test(b)){ color=a; size=b; } else { color=k; } }

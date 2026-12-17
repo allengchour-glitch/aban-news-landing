@@ -128,6 +128,11 @@ PRUEFUNGEN = [
     ("HAUTPFLEGE-MASKEN", [NODE, "automation/hautpflege_masken_wache.mjs"], "wache", "hautpflege_masken_wache.mjs"),
     # 16.12.2026: Kanarien des Importer-Mappers (u. a. Masken: «Hyaluron Tuchmaske»/«LED Gesichtsmaske» bleiben, «FFP2 Atemschutzmaske»/«Halloween Gruselmaske» raus); Exit 1 = Regel kaputt.
     ("CAT-TAGS-TEST", [NODE, "automation/cat_tags.mjs", "--test"], "exit", "--test"),
+    # 17.12.2026 Grösse mit Punkt im CJ-Variantenschlüssel («Yellow-36.» → Farbe «Yellow-36.» + Grösse 36 für alle, dropship/NEUIMPORT-QUALITAET-1712.md):
+    # Test = Kanarien JS/PY + Plan + Gleichlauf + Verdrahtung der 3 Importer (kein Netz); Wache liest Bulk-Export + Neuimporte 72 h, schreibt nie, Exit 2 = ⚠️ widersprüchlich.
+    ("PUNKTGROESSE-TEST", ["python3", "automation/punktgroesse.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("PUNKTGROESSE-MUTATION", ["python3", "automation/punktgroesse.py", "--mutationen"], "exit", "--mutationen"),
+    ("PUNKTGROESSE", ["python3", "automation/punktgroesse.py", "--wache"], "wache", "--wache"),
     # 17.12.2026 Merchant «image_too_small»: Regel waehlen() (Variantenbild < 500 px, POD/DRAFT/Ledger ausgenommen) + Importer-Nachlauf verdrahtet; Klassenzähler lebend/tot.
     ("VARIANTENBILD-500-TEST", ["python3", "automation/variantenbild_500.py", "--selbsttest"], "exit", "--selbsttest"),
     ("VARIANTENBILD-NACHLAUF-TEST", [NODE, "automation/lib/variantenbild_nachlauf_test.mjs"], "exit", "_test.mjs"),

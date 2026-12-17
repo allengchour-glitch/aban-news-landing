@@ -17,6 +17,8 @@ const PLUESCH_TYP=_plt.typ_textil, PLUESCH_TAGS=_plt.tags_textil;
 const WEIHNACHT_WORT=new RegExp(JSON.parse(fs.readFileSync(new URL('../data/weihnachten_tag_regel.json',import.meta.url),'utf8')).weihnachtswort,'i');
 import { istKlinge, istHandklinge } from './klingenregel.mjs';
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';
+import { keyNorm, kanarienGruen as punktKanarien } from './lib/punktgroesse.mjs';   // 17.12.2026: «Yellow-36.» → Farbe Gelb + Grösse 36 (data/punktgroesse_regel.json)
+const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
 import { variantenBilderAnhaengen } from './lib/variantenmedien.mjs';   // 03.12.2026 (B24): Variantenbild auf VORHANDENES Galerie-Medium statt Kopie
 import { starteNachlauf } from './lib/variantenbild_nachlauf.mjs';   // 17.12.2026: zu kleine Variantenbilder (Merchant image_too_small) gleich nach dem Import vergrössern
 import { nurAltnetz, DRAFT_TAG as MOBILFUNK_TAG } from './mobilfunk.mjs';   // 10.10.2026: nur 2G/3G = in CH ohne Netz
@@ -160,7 +162,7 @@ const farbeSauber=c=>{const t=(c||'').trim();return !!t&&t.length<=40
 // Einträge statt 4 Grössen × 11 Farben). Jetzt drei Formen: Farbe-Grösse, GRÖSSE-Farbe und
 // Farbe-GRÖSSE-Ausführung («Beige-L-Vest»). «M» mit Ziffer davor bleibt Meter, keine Grösse.
 const METERKEY=/\d\s*[.,x×]?\s*\d*\s*M\b/i;
-function parseVar(v){const k=(v.variantKey||'').trim();const i=k.lastIndexOf('-');let color=null,size=null,extra=null;
+function parseVar(v){const k=PUNKT_OK?keyNorm(v.variantKey||''):(v.variantKey||'').trim();const i=k.lastIndexOf('-');let color=null,size=null,extra=null;
  const ym=k.match(YARDS);
  const p3=k.split('-').map(x=>x.trim());
  if(ym){color=ym[1].trim()||null;size='Gr. '+ym[2]+(ym[3]?'/'+ym[3]:'');}

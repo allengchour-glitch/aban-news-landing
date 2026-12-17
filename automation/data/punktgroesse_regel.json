@@ -1,0 +1,40 @@
+{
+  "_anlass": "17.12.2026 (dropship/NEUIMPORT-QUALITAET-1712.md): CJ markiert manche Grössen mit einem Punkt («Yellow-36.», «Black-50.») neben «White-41». isSize('36.') war falsch → der ganze Schlüssel landete als Farbe, die Grösse-Option bekam sizes[0] (z. B. 36 für alle). Gemessen: 36 aktive Produkte, 23 davon im Dezember.",
+  "key_punkt": "(\\d)\\.(?=$|-)",
+  "key_komma": "^(.*[A-Za-z].*?),\\s*(\\d{1,2}(?:\\.5)?)\\.$",
+  "wert_punkt": "^(.*?\\S)\\s*[-–,]\\s*(\\d{1,2}(?:\\.5)?)\\.$",
+  "kanarien_key": [
+    ["Yellow-36.", "Yellow-36"],
+    ["Black-50.", "Black-50"],
+    ["Wine red-44.", "Wine red-44"],
+    ["Camouflage-10.", "Camouflage-10"],
+    ["Nude Pink New Crown-28.", "Nude Pink New Crown-28"],
+    ["8258Red-47.", "8258Red-47"],
+    ["Pink, 34.", "Pink-34"],
+    ["White, 21.", "White-21"],
+    ["Beige-L-Vest", "Beige-L-Vest"],
+    ["White-41", "White-41"],
+    ["Gelb-11.5 cm", "Gelb-11.5 cm"],
+    ["Yellow-11.5", "Yellow-11.5"],
+    ["No.1-M", "No.1-M"],
+    ["V1.0-Black", "V1.0-Black"],
+    ["Style 2.", "Style 2"],
+    ["2.5mm", "2.5mm"],
+    ["Black, White", "Black, White"]
+  ],
+  "kanarien_wert": [
+    ["Yellow-36.", ["Yellow", "36"]],
+    ["Schwarz-50.", ["Schwarz", "50"]],
+    ["Rosa, 34.", ["Rosa", "34"]],
+    ["Weiss, 21.", ["Weiss", "21"]],
+    ["02Gelb-38.", ["02Gelb", "38"]],
+    ["Schwarz-Weiss-38.", ["Schwarz-Weiss", "38"]],
+    ["Pink gefüttert-21.", ["Pink gefüttert", "21"]],
+    ["Satin, Blau, Schneeflocke – 28.", ["Satin, Blau, Schneeflocke", "28"]],
+    ["Schwarz", null],
+    ["Weiss-41", null],
+    ["Gelb-11.5 cm", null],
+    ["Modell 2.", null],
+    ["2.5 mm", null]
+  ]
+}
