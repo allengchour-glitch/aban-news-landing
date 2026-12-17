@@ -3226,3 +3226,7 @@ gid://shopify/Product/15481081332097	ok	Welpen Quicksand Magnet-Hülle fürs iPh
 gid://shopify/Product/15483877228929	ok	Haarspray
 gid://shopify/Product/15484524102017	ok	Magnetische Handyhalterung für Sport & Golf
 gid://shopify/Product/15484909355393	ok	Farbklemmen mit biegsamem Magnetfuss
+gid://shopify/Product/15485336191361	ok	Barcelona Kühlschrankmagnet
+gid://shopify/Product/15492024271233	ok	Magnetische Kartenhülle mit Ständer
+gid://shopify/Product/15492091937153	ok	Magnetisches Silikonarmband für Apple Watch
+gid://shopify/Product/15492130505089	ok	Anti-Beschlag & Hydrophobes Spray für Autoscheiben
