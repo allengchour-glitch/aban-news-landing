@@ -1,57 +1,61 @@
-# Hype-Recherche (automatisch, 2026-12-15 12:00 UTC)
+# Hype-Recherche (automatisch, 2026-12-17 06:04 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.4 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 3.9 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
-Gegenprobe: «Ladestation» findet 127 aktive (Verfahren sieht Treffer).
+Gegenprobe: «Ladestation» findet 128 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Rosemary- & Reis-Wasser-Haarspray | Haarspray 2 · Kopfhaarspray 0 | 2 |  |  |
-| Hypochlorous-Säure-Body-Peel-Kit | Body-Peel 0 · Peel-Kit 0 | 0 |  |  |
-| Auto-faltbarer Reise-Regenschirm | Reise-Schirm 0 | 0 |  |  |
-| Faltbare LED-Laternen-Sets (4-er-Pack) | LED-Laterne 1 | 1 |  |  |
-| Shapewear-Bodysuits | Shapewear 16 · Bodysuit 31 | 47 | ja |  |
-| Fleece-ge-littete Strumpfhosen (Winter-Shapewear) | Strumpfhose 9 · Fleece-Strumpfhose 1 | 10 |  |  |
-| Kompakte elektrische Innen-Grills | Innen-Grill 0 | 0 |  |  |
-| Elektrische Lebensmittel-Chopper | Lebensmittel-Chopper 0 · Gemüseschneider 60 | 60 | ja |  |
-| Hand-kurbel-Mahl-Mühle | Mahlmühle 0 · Gewürzmühle 4 | 4 |  |  |
-| 10 L Air-Fryer-Ofen + Grill-Kombination | Air-Fryer 2 · Grillofen 0 | 2 |  |  |
-| Tier-Futter- und Wasserspender (Pet-Feeder) | Futterspender 47 · Pet-Feeder 0 | 47 | ja |  |
-| Fidget-Spielzeug | Fidget-Spielzeug 0 · Spannspiel 0 | 0 |  | ⚠️ |
+| Hand-Crank-Rotary-Käsereibe | Käsereibe 2 | 2 |  |  |
+| Pressluft-Hand-Dampfreiniger | Dampfreiniger 2 | 2 |  |  |
+| Einweg-Toilettenbürste | Toilettenbürste 1 | 1 |  |  |
+| 360°-Rotations-Spaltreinigungs-Tool | Spaltreiniger 0 | 0 |  |  |
+| Spin-Mop-&-Eimer-Set | Mopp 2 | 2 |  |  |
+| Küchenschere-All-Purpose | Küchenschere 7 | 7 |  |  |
+| Nicht-haftende 12-Teilig-Kochgeschirr-Set | Kochgeschirr-Set 9 | 9 |  |  |
+| LED-RGB-Streifen | LED-Streifen 8 | 8 | ja |  |
+| Interaktives Haustier-Spielzeug | Haustier-Spielzeug 0 | 0 | ja | ⚠️ |
+| Elektrischer Nacken-/Rücken-Massager | Massager 17 | 17 | ja |  |
+| Mini-Projektor-Lampe | Projektor-Lampe 2 | 2 | ja |  |
+| Tragbarer USB-Mini-Ventilator | Ventilator 48 | 48 | ja |  |
+| Selbst-heilende Silikon-Matratze-Auflage | Matratze-Auflage 0 | 0 |  | ⚠️ |
+| Magnetische Kabel-Organizer-Clips | Kabelclips 0 | 0 |  |  |
+| Wiederverwendbare Silikon-Frischhalte-Beutel | Frischhaltebeutel 0 | 0 |  |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Rosemary- & Reis-Wasser-Haarspray (2), Faltbare LED-Laternen-Sets (4-er-Pack) (1), Fleece-ge-littete Strumpfhosen (Winter-Shapewear) (10), Hand-kurbel-Mahl-Mühle (4), 10 L Air-Fryer-Ofen + Grill-Kombination (2)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Hand-Crank-Rotary-Käsereibe (2), Pressluft-Hand-Dampfreiniger (2), Einweg-Toilettenbürste (1), Spin-Mop-&-Eimer-Set (2), Küchenschere-All-Purpose (7), Nicht-haftende 12-Teilig-Kochgeschirr-Set (9)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok-Made-Me-Buy-It & Dropshipping-Trend-Listen (Dezember 2026)**  
+**TikTok-Made-Me-Buy-It / TikTok-Shop (Dezember 2026)**  
+1. Hand-Crank-Rotary-Käsereibe (Küchen-Gadget) – Rising Trends, 15. Dez 2026  
+2. Pressluft-Hand-Dampfreiniger (Haus- und Reinigungs-Gadget) – Rising Trends, 15. Dez 2026  
+3. Einweg-Toilettenbürste (Bad-Accessoire) – Rising Trends, 15. Dez 2026  
+4. 360°-Rotations-Spalt­reinigungs-Tool (Reinigungs-Gadget) – Rising Trends, 15. Dez 2026  
+5. Spin-Mop-&-Eimer-Set (Boden-Reinigung) – Rising Trends, 15. Dez 2026  
+6. Küchenschere-All-Purpose (Küchen-Werkzeug) – Rising Trends, 15. Dez 2026  
+7. Nicht-haftende 12-Teilig-Kochgeschirr-Set (Koch-Set) – Rising Trends, 15. Dez 2026  
+8. LED-RGB-Streifen (Smart-Home-Beleuchtung) – Rising Trends, 15. Dez 2026  
+9. Interaktives Haustier-Spielzeug (Katze/Hund) – Rising Trends, 15. Dez 2026  
+10. Elektrischer Nacken-/Rücken-Massager (Wellness-Gadget) – Rising Trends, 15. Dez 2026
 
-| Produktart (keine Marken, keine Lebensmittel) | Quelle & Datum |
-|---|---|
-| Rosemary- & Reis-Wasser-Haarspray (Beauty/Haarpflege) | SourcingGround, **14. Dez 2026** – https://sourcingground.com/trending/2026-w51 |
-| Hypochlorous-Säure-Body-Peel-Kit (Beauty/Körperpflege) | SourcingGround, **14. Dez 2026** – https://sourcingground.com/trending/2026-w51 |
-| Auto-faltbarer Reise-Regenschirm (Home & Accessories) | SourcingGround, **14. Dez 2026** – https://sourcingground.com/trending/2026-w51 |
-| Faltbare LED-Laternen-Sets (4-er-Pack) (Home & Lighting) | SourcingGround, **14. Dez 2026** – https://sourcingground.com/trending/2026-w51 |
-| Shapewear-Bodysuits (Körperformende Unterwäsche) | Nolyn, **2. Dez 2026** – https://www.nolyn.ai/case-studies/trending-dropshipping-products |
-| Fleece-ge-littete Strumpfhosen (Winter-Shapewear) | Nolyn, **2. Dez 2026** – https://www.nolyn.ai/case-studies/trending-dropshipping-products |
-| Kompakte elektrische Innen-Grills (Küchen-Applikation) | Nolyn, **2. Dez 2026** – https://www.nolyn.ai/case-studies/trending-dropshipping-products |
-| Elektrische Lebensmittel-Chopper (Küchen-Applikation) | Nolyn, **2. Dez 2026** – https://www.nolyn.ai/case-studies/trending-dropshipping-products |
-| Hand-kurbel-Mahl-Mühle (Korn-/Gewürzmühle) | Nolyn, **2. Dez 2026** – https://www.nolyn.ai/case-studies/trending-dropshipping-products |
-| 10 L Air-Fryer-Ofen + Grill-Kombination (Küche) | Nolyn, **2. Dez 2026** – https://www.nolyn.ai/case-studies/trending-dropshipping-products |
-| Tier-Futter- und Wasserspender (Pet-Feeder) | Nolyn, **2. Dez 2026** – https://www.nolyn.ai/case-studies/trending-dropshipping-products |
-| Fidget-Spielzeug (Klein-Spielzeug) | Nolyn, **2. Dez 2026** – https://www.nolyn.ai/case-studies/trending-dropshipping-products |
+**Dropshipping-Trendlisten (letzte 14 Tage)**  
+11. Mini-Projektor-Lampe (Weihnachts-Dekoration) – Nolyn AI, 21. Dez 2026  
+12. Tragbarer USB-Mini-Ventilator (Sommer-Gadget) – SourcingGround, 14. Dez 2026  
+13. Selbst-heilende Silikon-Matratze-Auflage (Bett-Accessoire) – SourcingGround, 14. Dez 2026  
+14. Magnetische Kabel-Organizer-Clips (Büro-Gadget) – SourcingGround, 14. Dez 2026  
+15. Wiederverwendbare Silikon-Frischhalte-Beutel (Küchen-Umwelt-Produkt) – SourcingGround, 14. Dez 2026
 
-*Alle Angaben stammen ausschließlich aus den verlinkten Quellen; es wurden keine eigenen Annahmen getroffen.*
+*Alle genannten Quellen wurden in den letzten 14 Tagen veröffentlicht und zeigen die jeweiligen Produktarten ohne Marken- oder Lebensmittelangaben.*
 
 ## Quellen
 
-- https://sourcingground.com/trending/2026-w51
-- https://www.nolyn.ai/case-studies/trending-dropshipping-products
+- https://www.risingtrends.co/blog/viral-tiktok-products
+- https://sourcingground.com
+- https://www.nolyn.ai
 - https://tiktokshoptrendingproducts.com
-- https://www.sellthetrend.com
-- https://inbusiness.aliexpress.com
+- https://www.tradelle.io
 - https://ignix.social
-- https://productlair.com
-- https://www.dropified.com
-- https://transclipper.ai
+- https://inbusiness.aliexpress.com
+- https://astools.app

@@ -1,0 +1,66 @@
+{
+ "stand": "2026-12-17T06:04Z",
+ "hinweis": "FR-Werte vor dem Schreiben (17.12.2026, Teil 1). Leer = vorher keine FR-Übersetzung; Rückweg = translationsRemove (locale fr) für die Keys aus dropship/fr-outdated-1612/blog_1712_teil1.json.",
+ "ressourcen": [
+  {
+   "id": "gid://shopify/Article/1001933537665",
+   "blog": "ratgeber",
+   "handle": "chronograph-oder-automatik-uhrwerke-verstehen-die-richtige-uhr-wahlen",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001546154369",
+   "blog": "ratgeber",
+   "handle": "cashmere-decke-pflege-einrichtungstipps",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001546678657",
+   "blog": "ratgeber",
+   "handle": "himalaya-salzlampe-wirkung-mythen",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001932226945",
+   "blog": "ratgeber",
+   "handle": "ssd-usb-stick-oder-externe-festplatte-der-grosse-speicher-guide",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001443131777",
+   "blog": "magazin",
+   "handle": "9-geschenkideen-fur-frauen-unter-chf-60-muttertag-geburtstag-amp-mehr",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001493791105",
+   "blog": "magazin",
+   "handle": "aromatherapy-guide-10-atherische-ole-wirkung",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001546252673",
+   "blog": "ratgeber",
+   "handle": "edelstahl-schmuck-pflege-hypoallergen",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001928163713",
+   "blog": "ratgeber",
+   "handle": "gurtel-guide-breite-material-schnalle-richtig-wahlen",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001922658689",
+   "blog": "ratgeber",
+   "handle": "luftreiniger-ratgeber-bessere-raumluft-fur-allergiker",
+   "fr_alt": {}
+  },
+  {
+   "id": "gid://shopify/Article/1001546580353",
+   "blog": "ratgeber",
+   "handle": "geschenke-fuer-maenner-2026-schweiz",
+   "fr_alt": {}
+  }
+ ]
+}
