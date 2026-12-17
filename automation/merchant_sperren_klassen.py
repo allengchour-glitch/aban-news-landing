@@ -17,6 +17,12 @@ Stand älter als MAX_TAGE (4) → ⚠️ in der Zeile (Zahlen dann nur Erinnerun
 
   python3 automation/merchant_sperren_klassen.py            # zählen + JSON schreiben
   python3 automation/merchant_sperren_klassen.py --selbsttest
+  python3 automation/merchant_sperren_klassen.py --wartet     # Liste «gelöst, wartet auf Google» gegen den aktuellen Merchant-Stand
+
+GELÖST-LISTE (17.12.2026, Overlay-Runde dropship/MERCHANT-OVERLAY-1712.md): dropship/_merchant_overlay_geloest.json trägt je
+Angebot (pid, vid), das die Sitzung am Shop bereinigt hat (Bild getauscht/zugeschnitten, zurückgelesen), das Datum. Ein Angebot, das
+Merchant weiter sperrt UND in der Liste steht, zählt als «wartet» (Teilmenge von lebend: Google liest das Bild in 1–3 T neu). Steht es
+nach WARTE_TAGE noch gesperrt da, meldet die Zeile ⚠️ «trotz Lösung gesperrt» — dann hat die Lösung nicht gewirkt (neu sichten).
 """
 import collections, datetime, json, os, sys
 
@@ -27,6 +33,8 @@ STAND = os.path.join(REPO, "dropship/_merchant_sperren_stand.json")
 AUS = os.path.join(REPO, "dropship/_merchant_sperren_klassen.json")
 GOOGLE = "gid://shopify/Publication/302872297857"
 MAX_TAGE = 4
+GELOEST = os.path.join(REPO, "dropship/_merchant_overlay_geloest.json")
+WARTE_TAGE = 4
 KURZ = {"image_unwanted_overlays": "Overlay", "image_too_small": "Bild zu klein", "landing_page_error": "Seite fehlt",
         "local_requirements_policy_violation": "Lokale Vorgabe", "tobacco_policy_violation": "Tabak",
         "item_missing_required_attribute": "Pflichtattribut", "image_link_pending_crawl": "Bild wartet auf Crawl",
@@ -43,7 +51,20 @@ def art(angebot, produkt):
     return "lebend" if produkt.get("onG") else "ohneG"
 
 
-def zaehlen(angebote, produkte):
+def geloest_laden(pfad=GELOEST):
+    """→ {(pid, vid): {"datum": "JJJJ-MM-TT", "codes": set}} aus der Gelöst-Liste; leer, wenn es sie nicht gibt."""
+    try:
+        d = json.load(open(pfad, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {(str(e["pid"]), str(e["vid"])): {"datum": e.get("datum", ""), "codes": set(e.get("codes") or ["image_unwanted_overlays"])}
+            for e in d.get("eintraege", []) if e.get("pid") and e.get("vid")}
+
+
+def zaehlen(angebote, produkte, geloest=None, heute=None):
+    """geloest = geloest_laden(); heute = date (für «zu lange gewartet»). «wartet»/«ueberfaellig» sind TEILMENGEN von «lebend»."""
+    geloest = geloest or {}
+    heute = heute or datetime.date.today()
     k = collections.defaultdict(collections.Counter)
     lebend_prod = collections.defaultdict(set)
     for a in angebote:
@@ -54,6 +75,14 @@ def zaehlen(angebote, produkte):
             k[code][x] += 1
             if x == "lebend":
                 lebend_prod[code].add(str(a["pid"]))
+                g = geloest.get((str(a["pid"]), str(a["vid"])))
+                if g and code in g["codes"]:
+                    k[code]["wartet"] += 1
+                    try:
+                        if (heute - datetime.date.fromisoformat(g["datum"])).days > WARTE_TAGE:
+                            k[code]["ueberfaellig"] += 1
+                    except ValueError:
+                        pass
     return {c: dict(v, produkte_lebend=len(lebend_prod[c])) for c, v in k.items()}
 
 
@@ -61,7 +90,11 @@ def zeile(klassen, stand, alter_t):
     lebend = sum(v.get("lebend", 0) for v in klassen.values())
     rest = sum(v.get(x, 0) for v in klassen.values() for x in ("tot", "draft", "ohneG"))
     teile = sorted(((v.get("lebend", 0), v.get("produkte_lebend", 0), c) for c, v in klassen.items() if v.get("lebend")), reverse=True)
-    top = " · ".join(f"{KURZ.get(c, c)} {n} ({p} P.)" for n, p, c in teile[:4]) or "keine"
+    def teil(n, p, c):
+        w, u = klassen[c].get("wartet", 0), klassen[c].get("ueberfaellig", 0)
+        return (f"{KURZ.get(c, c)} {n} ({p} P." + (f"; {w} gelöst, warten auf Google" if w else "") + ")"
+                + (f" ⚠️ {u} trotz Lösung > {WARTE_TAGE} T gesperrt" if u else ""))
+    top = " · ".join(teil(n, p, c) for n, p, c in teile[:4]) or "keine"
     return (f"MERCHANT-SPERREN: {lebend} lebende Angebote ({top}) · {rest} laufen aus (tot/Draft/ohne Kanal)"
             f" · Stand {stand} ({alter_t:.1f} T)" + (" ⚠️ Stand veraltet — Sitzung liest HYPD neu" if alter_t > MAX_TAGE else ""))
 
@@ -84,7 +117,7 @@ def main():
     try:
         s = json.load(open(STAND))
         alter = (datetime.datetime.utcnow() - datetime.datetime.strptime(s["stand"], "%Y-%m-%dT%H:%MZ")).total_seconds() / 86400
-        klassen = zaehlen(s["angebote"], produkte_laden(a["pid"] for a in s["angebote"]))
+        klassen = zaehlen(s["angebote"], produkte_laden(a["pid"] for a in s["angebote"]), geloest_laden())
     except Exception as e:
         print(f"MERCHANT-SPERREN: unklar ({type(e).__name__}: {str(e)[:80]})")
         return 1
@@ -93,6 +126,25 @@ def main():
               open(AUS, "w"), ensure_ascii=False, indent=1)
     print(z)
     return 0
+
+
+def wartet_liste():
+    """Für die Nachmessung: je Eintrag der Gelöst-Liste, ob Merchant das Angebot (Stand-Datei) noch sperrt."""
+    s = json.load(open(STAND))
+    g = geloest_laden()
+    gesperrt = {(str(a["pid"]), str(a["vid"])): set(c for c, ctx in a["codes"].items() if "FREE_LISTINGS" in (ctx or []))
+                for a in s["angebote"]}
+    try:
+        namen = {(str(e["pid"]), str(e["vid"])): e.get("handle", "") for e in json.load(open(GELOEST))["eintraege"]}
+    except (OSError, ValueError, KeyError):
+        namen = {}
+    noch = frei = 0
+    for key, e in sorted(g.items(), key=lambda kv: namen.get(kv[0], "")):
+        hit = gesperrt.get(key, set()) & e["codes"]
+        noch += bool(hit)
+        frei += not hit
+        print(f"{'NOCH GESPERRT' if hit else 'frei         '} {e['datum']} {namen.get(key, '')[:50]:50} {key[1]}")
+    print(f"GELÖST-LISTE: {len(g)} Angebote · {frei} nicht mehr gesperrt · {noch} noch gesperrt · Merchant-Stand {s['stand']}")
 
 
 def selbsttest():
@@ -111,6 +163,19 @@ def selbsttest():
         ("Zeile nennt lebend zuerst", zeile(k, "2026-12-17T10:31Z", 0.1).startswith("MERCHANT-SPERREN: 2 lebende"), True),
         ("alter Stand warnt", "⚠️" in zeile(k, "x", 5), True),
     ]
+    O = "image_unwanted_overlays"
+    G = {("1", "11"): {"datum": "2026-12-17", "codes": {O}}, ("1", "99"): {"datum": "2026-12-17", "codes": {O}},
+         ("2", "21"): {"datum": "2026-12-01", "codes": {O}}, ("1", "12"): {"datum": "2026-12-01", "codes": {O}}}
+    ko = zaehlen([A("1", "11", O), A("1", "12", O), A("1", "99", O), A("2", "21", O), A("1", "11")], P, G, datetime.date(2026, 12, 18))
+    faelle += [
+        ("gelöst + lebend = wartet", ko[O].get("wartet"), 2),
+        ("gelöst, aber tot/Draft zählt nicht als wartet", ko[O].get("lebend"), 2),
+        ("älter als WARTE_TAGE = überfällig", ko[O].get("ueberfaellig"), 1),
+        ("gelöst gilt nur für die eigene Klasse", ko["image_too_small"].get("wartet"), None),
+        ("Zeile nennt wartet", "1 gelöst, warten" in zeile({O: dict(ko[O], ueberfaellig=0, wartet=1)}, "x", 0.1), True),
+        ("Zeile warnt überfällig", "trotz Lösung" in zeile(ko, "x", 0.1), True),
+        ("fehlende Liste = leer", geloest_laden("/nicht/da.json"), {}),
+    ]
     f = 0
     for n, ist, soll in faelle:
         f += ist != soll
@@ -120,4 +185,6 @@ def selbsttest():
 
 
 if __name__ == "__main__":
+    if "--wartet" in sys.argv:
+        sys.exit(wartet_liste())
     sys.exit(selbsttest() if "--selbsttest" in sys.argv else main())

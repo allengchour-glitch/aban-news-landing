@@ -27,6 +27,11 @@
 - **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
 - Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
 
+## 2026-12-17 13:20 UTC · 🖼️ Merchant-Overlay: 29 von 45 lebenden Angeboten gelöst (wf_aaad5ff8-3bf)
+- 15 Produkte: 7× anderes eigenes Bild derselben Ausführung, 8× bearbeitet über `google_overlay_sichtung.py anwenden` (neues Medium, Ledger mit --zurueck); 12 offen mit Grund (Set-Teile fehlen ohne Text, Masslinien am Produkt, Modell unklar, Google-Fehlurteil). Die 19 Varianten vom 16.12. sind heute alle frei → Weg wirkt.
+- Wächter: `_merchant_overlay_geloest.json` + `merchant_sperren_klassen.py --wartet`, ⚠️ wenn nach 4 T noch gesperrt. Prüfer behob roten Kreisbogen beim Lötkolben. 11 gelöste Angebote hat das Schaufenster inzwischen ohnehin abgewählt (Fitnessrahmen, Wandlampe, Spielzeug).
+- Quelle: Variantenbilder ohne Textprüfung (`lib/variantenmedien.mjs`), aber OCR-Tor hätte nur 12/36 erkannt + Fehlalarme → kein Tor; Vorschlag Sichtungs-Warteschlange. Nachmessung 19.12.
+
 ## 2026-12-17 12:50 UTC · 🛒 Google-Schaufenster: Stufe «Nachfrage/Anlass» bleibt (Nachmessung)
 - 229 Produkte mit google-behalten/nachfrage-liebling, Landeseiten human: 07.–16.12. 83 Sitzungen / 10 Warenkörbe / 7 Käufe gegen 26.11.–06.12. 87 / 6 / 1; übrige Produktseiten 233/6/2 gegen 154/3/0. → **Stufe behalten**, Tags unverändert.
 - 18 getaggte warteten auf «aufnehmen»: Run plan 50032247980 (AUFNEHMEN 16, nach Lauf 77'998 im Budget), dann aufnehmen 50032447132: 16 erfolgreich, 0 Fehler, Defekt 0. Varianten auf Google jetzt 86'640 (Neuimporte) — der Zeitplan 04:41 UTC wählt 524 ausserhalb ab.
