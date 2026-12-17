@@ -1345,7 +1345,7 @@
 #ohne-treffer 2026-12-17 search:sled tow rope
 #ohne-treffer 2026-12-17 search:metal whistle lanyard
 #ohne-treffer 2026-12-17 search:wooden maracas pair
-search:hand clapper noisemaker
+#ohne-treffer 2026-12-17 search:hand clapper noisemaker
 search:led light up glasses
 search:sequin bucket hat
 search:light up foam sticks
