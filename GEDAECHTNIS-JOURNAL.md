@@ -24860,3 +24860,8 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: 1 Einzeile vom 16.12.2026 (🔎 «Rizinus SEO-Titel»), aus CLAUDE.md verschoben 17.12.2026 ~23:35 UTC (Platz für die 🧭-Zeile «Mega-Menü schlank», Index > 70 KB; Verschiebe-Liste: + 🔎 16.12.)
 
 - 2026-12-16 · 🔎 **Rizinus SEO-Titel mit Preis + Ratgeber-FAQ (über Nacht/Dauer); Wächter `seo_preis_wache.py` (Preis im SEO = Variantenpreis).** `dropship/HYPD-MESSUNG-1612.md`
+
+### 📚 Index-Archiv: drei Einzeilen vom 16.12.2026 (aus CLAUDE.md verschoben am 17.12.2026 18:15 UTC)
+- 2026-12-16 · 🎭 **Hautpflege-Masken Nachtrag: Wache sah 0, es waren 9 (Sturmhauben, Visier, Gesichtsschild, Strass-Maske, VR-Polster, Latex-Kopfmaske) → 0. Wache filterte nur /mask/, Nein-Kanarien waren trivial wahr → Kanarien prüfen `istMaskeNichtHaut` direkt, Tagesprüfung CAT-TAGS-TEST.** `dropship/HAUTPFLEGE-MASKEN-1612.md`
+- 2026-12-16 · 🎬 **Reel-Tor «Loop-Naht» mass den Hook-Text mit (46 pids gesperrt) → Naht im Band ohne Textkästen + Überblendungs-Rettung; Jury vor ready im Motor; Fremdmarken-Tor `reel/fremdmarke.py` (julystar); Einstiegsbild A/B 7→8/20. 11 Reels, 2 TikTok-Einträge ersetzt.** `dropship/REEL-EINSTIEG-1612.md`
+- 2026-12-16 · 🧩 **Teil als Gerät: Titel behauptet Gerät, CJ-Name/-Packliste ein Teil (Tiger-Power-Flugsteuerung, FPV-Rahmen «Rack * 1» für 116.90 → DRAFT). Regel `data/teil_als_geraet_regel.json` (47 Kanarien) in allen 3 CJ-Importern + Wächter `teil_als_geraet.py --wache` in taegliche_pruefungen; 995 von 1'404 ab CHF 30 geprüft, 1 echt.** `dropship/TEIL-ALS-GERAET-1612.md`
