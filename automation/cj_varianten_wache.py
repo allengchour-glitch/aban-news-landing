@@ -209,6 +209,24 @@ def kern_zaehler(vs):
     return Counter(_kern(v["sku"]) for v in vs if cj_sku.form(v["sku"]) != "variante-b")
 
 
+AB_PREIS_LOG = "dropship/_ab_preis_kippt.tsv"
+AB_PREIS_FAKTOR = 1.2
+
+
+def ab_preis_kippt(vs, gesperrt_ids):
+    """17.12.2026 (TOP-SEITEN-OHNE-WARENKORB-1712, M22-Drohne): sperrt die Wache die GUENSTIGSTE Variante, wirbt das Produkt
+    weiter mit ihr («ab 54.90», «4K oder 6K» in Titel/SEO/Text, Hauptbild), kaufbar ist aber erst 89.90. Rueckgabe
+    (ab_alle, ab_kaufbar) wenn ab_kaufbar > AB_PREIS_FAKTOR × ab_alle, sonst None. Schreibt nichts — nur Meldung."""
+    def pr(v):
+        try: return float(v.get("price"))
+        except (TypeError, ValueError): return None
+    alle = [pr(v) for v in vs if pr(v) is not None]
+    kauf = [pr(v) for v in vs if pr(v) is not None and v.get("availableForSale") and v.get("id") not in gesperrt_ids]
+    if not alle or not kauf: return None
+    a, k = min(alle), min(kauf)
+    return (a, k) if k > a * AB_PREIS_FAKTOR else None
+
+
 def selbsttest():
     f = []
     def ok(n, b): f.append((n, bool(b)))
@@ -226,6 +244,11 @@ def selbsttest():
     ok("Altform: fehlende Variante fehlt weiter", not vorhanden("CJ-CJYD292660003CX", live2, lk2))
     ok("kern_zaehler: Optionsanhang-Stamm zaehlt nicht", not kern_zaehler([sk("CJYDQXHB00011-BROWN-39"), sk("CJYDQXHB00011-RED-39")]))
     ok("kern_zaehler: Altform-Doppel zaehlt weiter", kern_zaehler([sk("CJ-CJYD292660001AZ"), sk("CJ-CJYD292660001AZ-Rot")])["CJYD292660001AZ"] == 2)
+    vv = [{"id": "a", "price": "54.90", "availableForSale": True}, {"id": "b", "price": "89.90", "availableForSale": True}]
+    ok("ab_preis_kippt: guenstigste gesperrt → Meldung", ab_preis_kippt(vv, {"a"}) == (54.9, 89.9))
+    ok("ab_preis_kippt: teure gesperrt → keine Meldung", ab_preis_kippt(vv, {"b"}) is None)
+    ok("ab_preis_kippt: alles gesperrt → keine Meldung (Produkt-weg-Fall)", ab_preis_kippt(vv, {"a", "b"}) is None)
+    ok("ab_preis_kippt: knapp (<20 %) → keine Meldung", ab_preis_kippt([{"id": "a", "price": "50", "availableForSale": False}, {"id": "b", "price": "55", "availableForSale": True}], set()) is None)
     for n, b in f:
         print(("  OK   " if b else "  FEHL ") + n)
     return 0 if all(b for _, b in f) else 1
@@ -265,7 +288,7 @@ def main():
     # Shopify in 50er-Buendeln (nodes(ids:)) statt einer Abfrage je Produkt: 0,5 s → ~0,01 s je Produkt
     for i in range(0, len(arbeit), 50):
         try:
-            d = gql('query($ids:[ID!]!){nodes(ids:$ids){... on Product{id title status variants(first:250){nodes{id sku title inventoryPolicy availableForSale}}}}}', {"ids": arbeit[i:i+50]})
+            d = gql('query($ids:[ID!]!){nodes(ids:$ids){... on Product{id title status variants(first:250){nodes{id sku title price inventoryPolicy availableForSale}}}}}', {"ids": arbeit[i:i+50]})
         except RuntimeError as e:
             print("ABBRUCH (Shopify):", e); break
         for p in (d.get("data") or {}).get("nodes") or []:
@@ -366,6 +389,12 @@ def main():
                 fl.write(f"{pid}\t{jetzt:.0f}\tunklar\tSPERR-Fehler {str(e)[:60]}\n"); fl.flush(); continue
         deny += len(zu_deny)
         fl.write(f"{pid}\t{jetzt:.0f}\tok\t{len(vs)} Shop / {len(live)} CJ / {len(fehlend)} fehlend / {len(zu_deny)} {'wuerde-DENY' if DRY else 'DENY'}\n"); fl.flush()
+        kipp = ab_preis_kippt(vs, {v["id"] for v in fehlend}) if fehlend else None
+        if kipp:
+            print(f"  ⚠️ AB-PREIS: {p.get('title','')[:45]}: guenstigste Variante gesperrt, ab {kipp[0]:.2f} → kaufbar ab {kipp[1]:.2f} — Titel/SEO/Text/Hauptbild pruefen", flush=True)
+            if not DRY:
+                with open(AB_PREIS_LOG, "a") as al:
+                    al.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{pid}\t{p.get('title','')[:80]}\t{kipp[0]:.2f}\t{kipp[1]:.2f}\toffen\n")
         if fehlend:
             print(f"  {'DRY ' if DRY else ''}⛔ {p.get('title','')[:45]}: {len(fehlend)} von {len(vs)} Varianten bei CJ weg → {len(zu_deny)} DENY: {[v['title'] for v in fehlend][:6]}", flush=True)
     print(f"FERTIG: {n} geprüft, {deny} Varianten {'wuerden' if DRY else ''} DENY, {weg} Produkt-weg, {unklar} unklar, Rest {max(0, len(kand)-n)}", flush=True)

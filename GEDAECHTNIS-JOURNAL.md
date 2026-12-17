@@ -27,6 +27,10 @@
 - **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
 - Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
 
+## 2026-12-17 13:40 UTC · 🛒 Top-Seiten ohne Warenkorb (wf_8f161649-8ed)
+- ShopifyQL human 30 T: nur 11 Produktseiten mit ≥ 5 Sitzungen und 0 Warenkörben (6 Uhren über Google cpc — am 16.12. überarbeitet, Nachmessung 23.12.; Rouge Fremdmarke; Strumpfhose 3,25★ echte Bewertungen; Hoodie/MP3 sauber).
+- Behoben Klasse «Seite wirbt mit gestrichener Variante»: M22 Titel/SEO/Text/Bildreihe nur noch 6K (4K von CJ gestrichen), Prüfer räumte 6 weitere 4K-Bilder nach hinten. `cj_varianten_wache.py` + `ab_preis_kippt()` → `dropship/_ab_preis_kippt.tsv` (shopweit 38 Produkte, 14 mit > 20 % höherem kaufbarem Preis). Offen: Theme-Karte (Zoom-out-Zeile) zeigt Preis der NICHT kaufbaren günstigsten Variante (M22 «CHF 54.90»); tsv-Zeilen doppeln bei jedem Recheck.
+
 ## 2026-12-17 13:20 UTC · 🖼️ Merchant-Overlay: 29 von 45 lebenden Angeboten gelöst (wf_aaad5ff8-3bf)
 - 15 Produkte: 7× anderes eigenes Bild derselben Ausführung, 8× bearbeitet über `google_overlay_sichtung.py anwenden` (neues Medium, Ledger mit --zurueck); 12 offen mit Grund (Set-Teile fehlen ohne Text, Masslinien am Produkt, Modell unklar, Google-Fehlurteil). Die 19 Varianten vom 16.12. sind heute alle frei → Weg wirkt.
 - Wächter: `_merchant_overlay_geloest.json` + `merchant_sperren_klassen.py --wartet`, ⚠️ wenn nach 4 T noch gesperrt. Prüfer behob roten Kreisbogen beim Lötkolben. 11 gelöste Angebote hat das Schaufenster inzwischen ohnehin abgewählt (Fitnessrahmen, Wandlampe, Spielzeug).
