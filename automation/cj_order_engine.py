@@ -532,12 +532,29 @@ DE_WERT_MAX_EUR = 150
 DE_SPERR_LINIEN = ("DHL Official",)
 DE_LAND = ("Germany", "")
 
+# 17.12.2026 (Betreiber «deutschland österreich frankreich»): AT und FR hinter DENSELBEN Toren wie DE, je eigener Schalter.
+#   dropship/_markt_at_aktiv.txt / _markt_fr_aktiv.txt   Schalter je Land (fehlt = nicht bestellen, melden)
+#   dropship/_markt_eu_ioss.json                         gemeinsame IOSS-Konfiguration (EINE Nummer für die ganze EU); fehlt sie,
+#                                                        gilt _markt_de_ioss.json. DE liest weiter nur _markt_de_ioss.json (unverändert).
+# Gleiche Regeln wie DE: Linie nach totalPostageFee, ≤ 25 Tage, Sperrlinien, Abgang CN, Wertgrenze EUR 150, Drohne/Akkupack nie,
+# Marge netto (÷ 1 + MWST des Landes: AT 20 %, FR 20 % TVA). CH/LI-Pfade bleiben bitgleich (AT/FR stehen nicht in LAENDER).
+AT_SCHALTER = os.path.join(REPO_WURZEL, "dropship", "_markt_at_aktiv.txt")
+FR_SCHALTER = os.path.join(REPO_WURZEL, "dropship", "_markt_fr_aktiv.txt")
+EU_IOSS = os.path.join(REPO_WURZEL, "dropship", "_markt_eu_ioss.json")
+# Land → (CJ-Name shippingCountry, deutscher Name für Meldungen, MWST-Satz, Name der Schalter-Konstante)
+EU_MAERKTE = {"DE": ("Germany", "Deutschland", DE_MWST, "DE_SCHALTER"),
+              "AT": ("Austria", "Österreich", 0.20, "AT_SCHALTER"),
+              "FR": ("France", "Frankreich", 0.20, "FR_SCHALTER")}
 
-def de_freigabe(schalter=None, ioss=None):
-    """→ (steuerfelder dict, None) wenn DE bestellt werden darf, sonst (None, Grund). Liest nur lokale Dateien."""
+
+def de_freigabe(schalter=None, ioss=None, land="DE"):
+    """→ (steuerfelder dict, None) wenn DE bestellt werden darf, sonst (None, Grund). Liest nur lokale Dateien.
+    17.12.2026: land AT/FR = gleiche Prüfung mit eigenem Schalter und gemeinsamer IOSS-Datei (eu_freigabe)."""
     schalter = schalter or DE_SCHALTER
     ioss = ioss or DE_IOSS
     if not os.path.exists(schalter):
+        if land != "DE":
+            return None, f"{land}-Markt nicht freigegeben ({os.path.basename(schalter)} fehlt)"
         return None, f"DE-Test nicht freigegeben ({os.path.basename(schalter)} fehlt)"
     try:
         k = json.load(open(ioss, encoding="utf-8"))
@@ -553,6 +570,15 @@ def de_freigabe(schalter=None, ioss=None):
     return None, f"IOSS-Konfiguration ungültig (iossType {typ!r}; erlaubt 3 + «CJ-IOSS» oder 2 + IM-Nummer)"
 
 
+def eu_freigabe(land):
+    """DE: genau de_freigabe() (unverändert). AT/FR: eigener Schalter; IOSS aus EU_IOSS, sonst aus DE_IOSS (eine Nummer für die EU)."""
+    if land == "DE":
+        return de_freigabe()
+    g = globals()
+    ioss = EU_IOSS if os.path.exists(EU_IOSS) else DE_IOSS
+    return de_freigabe(g[EU_MAERKTE[land][3]], ioss, land=land)
+
+
 def de_preis(o):
     """CJ-Preis einer Linie nach DE: totalPostageFee (inkl. Zoll/Abfertigung), sonst logisticPrice."""
     t = o.get("totalPostageFee")
@@ -562,7 +588,7 @@ def de_preis(o):
         return float(o["logisticPrice"])
 
 
-def waehle_versand_de(opts, ware_usd, vk_chf):
+def waehle_versand_de(opts, ware_usd, vk_chf, mwst=None):
     """DE: günstigste Linie nach totalPostageFee, ≤ DE_MAX_TAGE, ohne Sperrlinien. → (Option mit logisticPrice = DE-Preis, Hinweise)
     oder (None, [Grund]). Keine «langsam, aber rentabel»-Ausnahme wie in CH: über 25 Tage wird nicht bestellt."""
     frei = [o for o in opts if not any(s.lower() in str(o.get("logisticName") or "").lower() for s in DE_SPERR_LINIEN)]
@@ -572,7 +598,7 @@ def waehle_versand_de(opts, ware_usd, vk_chf):
                       f"{', '.join(str(o.get('logisticName')) for o in opts)})"]
     o = min(schnell, key=lambda x: (de_preis(x), max_tage(x.get("logisticAging"))))
     wahl = dict(o, logisticPrice=de_preis(o))
-    netto = vk_chf / (1 + DE_MWST)
+    netto = vk_chf / (1 + (DE_MWST if mwst is None else mwst))
     hin = [] if (ware_usd + wahl["logisticPrice"]) * USD_CHF <= netto else ["Verlust: Ware + Fracht über dem Netto-Verkaufspreis"]
     return wahl, hin
 
@@ -793,9 +819,10 @@ def main(host=None):
             continue
 
         de_steuer = None
-        if ((sa.get("countryCodeV2") or "CH").upper()) == "DE":
-            # 17.12.2026: DE nur hinter Schalter + IOSS-Konfiguration — VOR Varianten-/Frachtabfragen (kostet sonst bei jedem Lauf CJ-Punkte)
-            de_steuer, grund = de_freigabe()
+        eu_land = (sa.get("countryCodeV2") or "CH").upper()
+        if eu_land in EU_MAERKTE:
+            # 17.12.2026: DE (und AT/FR) nur hinter Schalter + IOSS-Konfiguration — VOR Varianten-/Frachtabfragen (kostet sonst bei jedem Lauf CJ-Punkte)
+            de_steuer, grund = eu_freigabe(eu_land)
             vk_de = float(o["totalPriceSet"]["shopMoney"]["amount"])
             texte_de = [f"{li.get('title') or ''} {li.get('variantTitle') or ''}" for li in o["lineItems"]["nodes"]]
             if de_steuer is None:
@@ -803,10 +830,10 @@ def main(host=None):
             elif vk_de > DE_WERT_MAX_EUR * DE_CHF_JE_EUR:
                 de_steuer, grund = None, f"Bestellwert CHF {vk_de:.2f} über EUR {DE_WERT_MAX_EUR} (IOSS gilt nicht)"
             elif versand_risiko.ist_drohne_akku(texte_de):
-                de_steuer, grund = None, "Drohne/Akkupack nach DE nicht freigegeben"
+                de_steuer, grund = None, f"Drohne/Akkupack nach {eu_land} nicht freigegeben"
             if de_steuer is None:
-                print(f"  {o['name']}: ⚠️ Lieferland DE nicht bestellt: {grund}", flush=True)
-                melde(f"{o['name']}-de", f"⚠️ Bestellung {o['name']}: Deutschland nicht bestellt",
+                print(f"  {o['name']}: ⚠️ Lieferland {eu_land} nicht bestellt: {grund}", flush=True)
+                melde(f"{o['name']}-{eu_land.lower()}", f"⚠️ Bestellung {o['name']}: {EU_MAERKTE[eu_land][1]} nicht bestellt",
                       f"{grund} — nicht an CJ geschickt; Kundin informieren oder erstatten.", mit_link=False)
                 continue
         alle = o["lineItems"]["nodes"]
@@ -862,8 +889,8 @@ def main(host=None):
             continue
 
         land = (sa.get("countryCodeV2") or "CH").upper()
-        if land == "DE":
-            pass                                   # 17.12.2026: Freigabe schon oben geprüft (de_steuer gesetzt)
+        if land in EU_MAERKTE:
+            pass                                   # 17.12.2026: Freigabe schon oben geprüft (de_steuer gesetzt; DE/AT/FR)
         elif land not in LAENDER:
             print(f"  {o['name']}: ⚠️ Lieferland {land} ist nicht freigegeben", flush=True)
             melde(f"{o['name']}-land", f"⚠️ Bestellung {o['name']}: Lieferland {land}", "Nur CH und LI sind freigegeben — manuell prüfen.")
@@ -876,16 +903,16 @@ def main(host=None):
             continue
         if not opts:
             print(f"  {o['name']}: ⚠️ keine Versandoption nach {land}", flush=True)
-            ln = LAENDER[land][0] if land in LAENDER else "Deutschland"
+            ln = LAENDER[land][0] if land in LAENDER else EU_MAERKTE[land][1]
             melde(f"{o['name']}-versand", f"⚠️ Bestellung {o['name']}: kein CJ-Versand nach {ln}", f"CJ bietet für diese Ware keine Versandoption nach {ln} — Kunde informieren oder erstatten.")
             continue
         vk = float(o["totalPriceSet"]["shopMoney"]["amount"])
         texte = [f"{li.get('title') or ''} {li.get('variantTitle') or ''}" for li in items]
         if de_steuer is not None:
-            wahl, hinweise = waehle_versand_de(opts, ware_usd, vk)
+            wahl, hinweise = waehle_versand_de(opts, ware_usd, vk, EU_MAERKTE[land][2])
             if wahl is None:
-                print(f"  {o['name']}: ⚠️ DE: {hinweise[0]} — nicht angelegt", flush=True)
-                melde(f"{o['name']}-de-linie", f"⚠️ Bestellung {o['name']}: keine DE-Linie", f"{hinweise[0][:160]} — nicht an CJ geschickt.", mit_link=False)
+                print(f"  {o['name']}: ⚠️ {land}: {hinweise[0]} — nicht angelegt", flush=True)
+                melde(f"{o['name']}-{land.lower()}-linie", f"⚠️ Bestellung {o['name']}: keine {land}-Linie", f"{hinweise[0][:160]} — nicht an CJ geschickt.", mit_link=False)
                 continue
         elif versand_risiko.ist_drohne_akku(texte):
             # 16.12.2026 (LX1061/LX1064/LX1066): «CJPacket (EQ) Sensitive»/«Ordinary VIP» = equick, equick weist Drohnen ab. Nur Vorzugslinien
@@ -908,8 +935,8 @@ def main(host=None):
         gesamt = ware_usd + wahl["logisticPrice"]
         marge = vk - gesamt * USD_CHF
         if de_steuer is not None:
-            marge = vk / (1 + DE_MWST) - gesamt * USD_CHF      # DE: MWST geht an den Fiskus (IOSS)
-            hinweise = hinweise + [f"DE IOSS {de_steuer['iossType']}"]
+            marge = vk / (1 + EU_MAERKTE[land][2]) - gesamt * USD_CHF      # DE/AT/FR: MWST geht an den Fiskus (IOSS)
+            hinweise = hinweise + [f"{land} IOSS {de_steuer['iossType']}"]
         flag = ("  ⚠️ " + " · ".join(hinweise)) if hinweise else ""
         print(f"  {o['name']}: Ware ${ware_usd:.2f} + {wahl['logisticName']} ${wahl['logisticPrice']:.2f}"
               f" = ${gesamt:.2f} | VK CHF {vk} → Marge CHF {marge:.2f} ({wahl['logisticAging']} Tage){flag}", flush=True)
@@ -932,7 +959,8 @@ def main(host=None):
             "products": produkte,
         }
         if de_steuer is not None:
-            body.update(shippingCountry="Germany", shippingProvince=sa.get("province") or sa.get("city") or "Germany", **de_steuer)
+            eu_name = EU_MAERKTE[land][0]
+            body.update(shippingCountry=eu_name, shippingProvince=sa.get("province") or sa.get("city") or eu_name, **de_steuer)
         # 13.10.2026 (Hetzner-Plan Schritt 3): zweiter Blick auf die CJ-Liste unmittelbar vor dem Anlegen. Keine
         # Ledger-Zeile bei «bereits» — die schreibt der Rechner, der angelegt hat; der nächste Lauf prüft erneut.
         stand, grund = vor_anlage(nr)
@@ -1055,7 +1083,7 @@ def selbsttest():
     Antwort von createOrderV2 → angelegt ja/nein, Ledger-Zeile, Text im Log, Push (Titel-Teil, mit Zahllink ja/nein)."""
     import tempfile, io, contextlib
     g = globals()
-    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen", "server_lebt", "DROHNE_VORAB", "DE_SCHALTER", "DE_IOSS")}
+    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen", "server_lebt", "DROHNE_VORAB", "DE_SCHALTER", "DE_IOSS", "AT_SCHALTER", "FR_SCHALTER", "EU_IOSS")}
     jetzt = dt.datetime.now(dt.timezone.utc)
     SV, CL = "ubuntu-4gb-nbg1-1", "vm"
     EIGEN = {"orderNum": "LX9001", "cjOrderId": "SDTESTLX9001", "orderId": "SDTESTLX9001", "orderStatus": "UNPAID"}
@@ -1179,9 +1207,32 @@ def selbsttest():
          "keine Linie ≤ 25 Tage", ("keine DE-Linie", False), "CJ-1234567890123", None, False,
          [{"logisticName": "CJPacket Ordinary", "logisticPrice": 5.0, "totalPostageFee": 8.0, "logisticAging": "20-30"}],
          False, {}, True, "T", False, "DE", {"schalter": True, "ioss": DE_IOSS3}),
-        ("AT (nicht freigegeben) bleibt beim alten Tor", SV, 1, [], None, None, OK200, False, None,
-         "Lieferland AT ist nicht freigegeben", ("Lieferland AT", True), "CJ-1234567890123", None, False,
-         STDF, False, {}, True, "T", False, "AT", {"schalter": True, "ioss": DE_IOSS3}),
+        # 17.12.2026 (Betreiber «deutschland österreich frankreich»): AT/FR hinter denselben Toren, je eigener Schalter, gemeinsame IOSS
+        ("AT ohne eigenen Schalter (DE-Schalter da) → nicht an CJ, Meldung ohne Link", SV, 1, [], None, None, OK200, False, None,
+         "Lieferland AT nicht bestellt: AT-Markt nicht freigegeben (", ("Österreich nicht bestellt", False), "CJ-1234567890123", None, False,
+         DE_FRACHT, False, {}, True, "T", False, "AT", {"schalter": False, "ioss": DE_IOSS3, "de_schalter": True}),
+        ("AT frei, IOSS nur in der DE-Datei (Rückfall) → Ordinary I, Austria + IOSS 3, Marge ÷ 1.20", SV, 1, [],
+         ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD", f"+ CJPacket Ordinary I $8.25 = $13.25 | VK CHF 40.0 → Marge CHF {40 / 1.20 - 13.25 * USD_CHF:.2f}",
+         ZAHL, "CJ-1234567890123", None, False, DE_FRACHT, False, {}, True, "T", False, "AT", {"schalter": True, "ioss": DE_IOSS3}),
+        ("FR frei, gemeinsame EU-IOSS (IM-Nummer) → France + iossType 2, Marge ÷ 1.20", SV, 1, [],
+         ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD", f"Marge CHF {40 / 1.20 - 13.25 * USD_CHF:.2f}", ZAHL, "CJ-1234567890123", None, False,
+         DE_FRACHT, False, {}, True, "T", False, "FR", {"schalter": True, "ioss": None, "eu_ioss": {"iossType": 2, "iossNumber": "IM2500000001"}}),
+        ("FR frei, EU-IOSS ungültig (DE-Datei gültig) → EU-Datei gilt, nicht an CJ", SV, 1, [], None, None, OK200, False, None,
+         "IOSS-Konfiguration ungültig", ("Frankreich nicht bestellt", False), "CJ-1234567890123", None, False,
+         DE_FRACHT, False, {}, True, "T", False, "FR", {"schalter": True, "ioss": DE_IOSS3, "eu_ioss": {"iossType": 1, "iossNumber": ""}}),
+        ("FR frei, Bestellwert über EUR 150 → nicht an CJ", SV, 1, [], None, None, OK200, False, None,
+         "über EUR 150", ("Frankreich nicht bestellt", False), "CJ-1234567890123", None, False,
+         DE_FRACHT, False, {}, True, "T", False, "FR", {"schalter": True, "ioss": DE_IOSS3}, "149.90"),
+        ("AT frei, Drohne → nicht an CJ", SV, 1, [], None, None, OK200, False, None,
+         "Drohne/Akkupack nach AT nicht freigegeben", ("Österreich nicht bestellt", False), "CJ-1234567890123", None, False,
+         DE_FRACHT, False, {}, True, "M22 Drohne", False, "AT", {"schalter": True, "ioss": DE_IOSS3}),
+        ("FR frei, nur Linien > 25 Tage → nicht an CJ", SV, 1, [], ["LX1000"], None, OK200, False, None,
+         "keine Linie ≤ 25 Tage", ("keine FR-Linie", False), "CJ-1234567890123", None, False,
+         [{"logisticName": "CJPacket Ordinary", "logisticPrice": 5.0, "totalPostageFee": 8.0, "logisticAging": "20-30"}],
+         False, {}, True, "T", False, "FR", {"schalter": True, "ioss": DE_IOSS3}),
+        ("IT (kein Markt) bleibt beim alten Tor", SV, 1, [], None, None, OK200, False, None,
+         "Lieferland IT ist nicht freigegeben", ("Lieferland IT", True), "CJ-1234567890123", None, False,
+         STDF, False, {}, True, "T", False, "IT", {"schalter": True, "ioss": DE_IOSS3}),
     ]
     fehler = selbsttest_cj_einmal() + selbsttest_punkte()
     # 06.12.2026 (Rang 5): jede Bedingung von ohne_bestellweg() einzeln — die Bestellfälle unten fangen nur Körbe OHNE CJ-Position, die CJ-Bedingung braucht diesen Direktaufruf
@@ -1361,16 +1412,24 @@ def selbsttest():
             ledger = tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt"); ledger.close()
             vorab_pfad = ledger.name + ".vorab.jsonl"
             de_schalter, de_ioss = ledger.name + ".de_aktiv.txt", ledger.name + "._markt_de_ioss.json"
+            # 17.12.2026: «schalter» gilt für das Lieferland, wenn es ein EU-Markt ist (sonst DE); «de_schalter» zusätzlich DE; «eu_ioss» = gemeinsame Datei
+            schalter_pfade = {"DE": de_schalter, "AT": ledger.name + ".at_aktiv.txt", "FR": ledger.name + ".fr_aktiv.txt"}
+            eu_ioss = ledger.name + "._markt_eu_ioss.json"
             if fall_de["schalter"]:
+                open(schalter_pfade[fall_land if fall_land in EU_MAERKTE else "DE"], "w").write("test\n")
+            if fall_de.get("de_schalter"):
                 open(de_schalter, "w").write("test\n")
             if fall_de["ioss"] is not None:
                 json.dump(fall_de["ioss"], open(de_ioss, "w"))
+            if fall_de.get("eu_ioss") is not None:
+                json.dump(fall_de["eu_ioss"], open(eu_ioss, "w"))
             g.update(cj=fake_cj, offene_bestellungen=lambda: [bestellung], token_pruefen=lambda: True,
                      vid_fuer=lambda sku, vt, _v=fall_vid: _v,
                      fracht=lambda p, land="CH", _f=fall_fracht: _f,
                      vorrang_und_wiederholen=lambda: vorrang_aufrufe.append(1) or True,
                      server_lebt=lambda _l=fall_server_lebt: _l,
                      LEDGER=ledger.name, DRY=False, DROHNE_VORAB=vorab_pfad, DE_SCHALTER=de_schalter, DE_IOSS=de_ioss,
+                     AT_SCHALTER=schalter_pfade["AT"], FR_SCHALTER=schalter_pfade["FR"], EU_IOSS=eu_ioss,
                      _push=lambda schl, titel, text, klick=None, **kw: pushes.append((titel, text, klick)))
             log = io.StringIO()
             if fall_wiederholt:
@@ -1384,12 +1443,14 @@ def selbsttest():
             os.environ.pop("CJ_VORRANG_WIEDERHOLT", None)
             zeilen = open(ledger.name).read().splitlines()
             os.unlink(ledger.name)
-            for _p in (de_schalter, de_ioss):
+            for _p in (*schalter_pfade.values(), de_ioss, eu_ioss):
                 if os.path.exists(_p):
                     os.unlink(_p)
-            # DE angelegt → Body trägt Germany + IOSS; CH/LI/sonst → Body OHNE iossType (CH bleibt bitgenau)
-            body_ok = all(("iossType" in b) == (fall_land == "DE") and (fall_land != "DE" or (b.get("shippingCountry") == "Germany"
-                          and b.get("iossType") == 3 and b.get("iossNumber") == "CJ-IOSS" and b.get("fromCountryCode") == "CN"))
+            # DE/AT/FR angelegt → Body trägt Germany/Austria/France (fest erwartet, nicht aus EU_MAERKTE: Prüfer 17.12.) + IOSS aus der geltenden Datei; CH/LI/sonst → OHNE iossType (CH bitgenau)
+            soll_ioss = (fall_de["ioss"] if fall_land == "DE" else (fall_de.get("eu_ioss") or fall_de["ioss"])) or {}
+            body_ok = all(("iossType" in b) == (fall_land in EU_MAERKTE) and (fall_land not in EU_MAERKTE or (
+                          b.get("shippingCountry") == {"DE": "Germany", "AT": "Austria", "FR": "France"}[fall_land] and b.get("iossType") == soll_ioss.get("iossType")
+                          and b.get("iossNumber") == soll_ioss.get("iossNumber") and b.get("fromCountryCode") == "CN"))
                           for b in bodies)
             vorab_da = os.path.exists(vorab_pfad)
             if vorab_da:

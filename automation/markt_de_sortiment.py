@@ -34,6 +34,20 @@ REGEL (alle Bedingungen müssen gelten; jeder Ausschluss hat einen eigenen Grund
 
 PREIS (AUSLAND §6): EUR = CH-Preis ÷ 0.9326 × 1.19, AUFGERUNDET auf die nächste ,90 (Marge geht vor; 25.52 → 25.90, 25.95 → 26.90).
 
+LÄNDER (17.12.2026, Betreiber «deutschland österreich frankreich»; alle Märkte bleiben ENTWÜRFE). --land DE|AT|FR, Vorgabe DE.
+  DE  wie oben, Ausgabe und Verhalten unverändert (dieselben Pfade, derselbe Tag markt-de-test).
+  AT  AUSLAND §6 + dropship/eu-1712/at_pflichten.md: Sortiment wie DE, aber NICHTS unter CHF 25 (Mode/Schmuck: Grund
+      unter-chf25; Uhren/Gadgets bleiben ab CHF 30), keine schwere Ware (500 g wie DE). Preis × 1.20 (USt AT 20 %).
+  FR  dropship/eu-1712/fr_pflichten.md §1.2 + fr_rechnung.md (Fazit):
+      fr-rep-textil  Mode (Kleider, Wäsche, Schuhe) löst die REP-Filière Textil aus (Refashion + mandataire, IDU in CGV und
+                     Website). Solange dropship/_markt_fr_rep_textil.txt keine IDU-Zeile trägt, wird Mode NICHT still
+                     zugelassen, sondern mit diesem Grund markiert (im Plan sichtbar, zählt als Ausschluss).
+      fr-gruppe      Gadgets: Sport (Ecologic), Spielzeug/Deko (Ecomaison) und Elektro (DEEE) sind je eine weitere Filière,
+                     die wir nicht haben → FR nur Mode, Schmuck, Uhren.
+      unter-chf25    Mode unter CHF 25 (fr_rechnung.md: «Mode und Kleider ab CHF 25»); Schmuck ab 20, Uhren ab 30 wie DE.
+      Preis × 1.20 (TVA 20 %).
+  Pläne AT/FR → dropship/eu-1712/sortiment_plan_<land>.tsv (+ _stichprobe.tsv). --tags-setzen gibt es nur für DE.
+
 AUFRUF
   python3 automation/markt_de_sortiment.py --selbsttest       Kanarien je Grund + Mutationsprobe + Preis-Tests (Exit 1 bei Fehler)
   python3 automation/markt_de_sortiment.py --plan [--export PFAD]
@@ -65,6 +79,7 @@ import versand_risiko      # noqa: E402
 import google_sperrliste   # noqa: E402
 
 ORDNER = os.path.join(REPO, "dropship", "de-test-1712")
+ORDNER_EU = os.path.join(REPO, "dropship", "eu-1712")
 PLAN = os.path.join(ORDNER, "sortiment_plan.tsv")
 STICHPROBE = os.path.join(ORDNER, "sortiment_plan_stichprobe.tsv")
 SICHERUNG = os.path.join(ORDNER, "sicherung")
@@ -74,6 +89,13 @@ KURS_CHF_JE_EUR = Decimal("0.9326")
 MWST_DE = Decimal("1.19")
 GEWICHT_MAX_G = 500
 SCHWELLE = {"mode": 20, "schmuck": 20, "uhr": 30, "gadget": 30}
+# 17.12.2026: je Land (DE = die Werte oben, unverändert)
+LAENDER = ("DE", "AT", "FR")
+MWST = {"DE": MWST_DE, "AT": Decimal("1.20"), "FR": Decimal("1.20")}
+SCHWELLE_LAND = {"DE": SCHWELLE, "AT": {"mode": 25, "schmuck": 25, "uhr": 30, "gadget": 30},
+                 "FR": {"mode": 25, "schmuck": 20, "uhr": 30, "gadget": 30}}
+GRUPPEN_LAND = {"DE": {"mode", "schmuck", "uhr", "gadget"}, "AT": {"mode", "schmuck", "uhr", "gadget"}, "FR": {"mode", "schmuck", "uhr"}}
+FR_REP_TEXTIL = os.path.join(REPO, "dropship", "_markt_fr_rep_textil.txt")   # IDU Refashion; fehlt/leer = REP Textil ungeklärt
 
 R = lambda s: re.compile(s, re.I)  # noqa: E731
 # Strom/Batterie. Wortgrenzen bewusst: «Digitaldruck» (Mode), «Smart-Casual», «Rosenquarz», «Creme» als Farbe sind KEIN Strom.
@@ -110,12 +132,15 @@ SPIELZEUG_TAGS = {"spielzeug", "kategorie-spielzeug", "sort-spielzeug", "toys"}
 GRUND_REIHENFOLGE = ["nicht-cj", "nicht-aktiv", "ch-lager", "lieferant", "klinge", "gefahrgut", "drohne-akku", "elektro",
                      "uhr-batterie", "heikel-tabak", "erotik", "kostuem", "spielzeug", "lebensmittel", "kosmetik", "kein-gewicht",
                      "ueber-500g", "gruppe", "unter-chf20", "unter-chf30"]
+GRUENDE_LAND = {"DE": GRUND_REIHENFOLGE,
+                "AT": GRUND_REIHENFOLGE[:-2] + ["unter-chf25", "unter-chf30"],
+                "FR": GRUND_REIHENFOLGE[:-2] + ["fr-gruppe", "fr-rep-textil", "unter-chf20", "unter-chf25", "unter-chf30"]}
 
 
 # ---------------------------------------------------------------- Preis
-def eur_preis(chf):
-    """EU-Preis aus dem CH-Preis: ÷ 0.9326 × 1.19, aufgerundet auf die nächste ,90 (exakte Dezimalrechnung)."""
-    v = Decimal(str(chf)) / KURS_CHF_JE_EUR * MWST_DE
+def eur_preis(chf, land="DE"):
+    """EU-Preis aus dem CH-Preis: ÷ 0.9326 × MWST des Landes (DE 1.19, AT/FR 1.20), aufgerundet auf die nächste ,90 (exakte Dezimalrechnung)."""
+    v = Decimal(str(chf)) / KURS_CHF_JE_EUR * MWST[land]
     ganz = (v - Decimal("0.90")).to_integral_value(rounding=ROUND_CEILING)
     return float(ganz + Decimal("0.90"))
 
@@ -144,8 +169,18 @@ def gramm(v):
     return g if g > 0 else None
 
 
-def urteil(p, varianten, aus=frozenset()):
-    """→ (darf: bool, gründe: list, gruppe: str, leichteste_g, schwerste_g). `aus` schaltet Bedingungen ab (nur Mutationsprobe)."""
+def fr_textil_geklaert(pfad=None):
+    """REP Textil FR geklärt = die Datei trägt mindestens eine Zeile mit einer IDU (Kommentare # zählen nicht)."""
+    try:
+        zeilen = open(pfad or FR_REP_TEXTIL, encoding="utf-8").read().splitlines()
+    except OSError:
+        return False
+    return any(re.fullmatch(r"FR[0-9A-Z_]{6,}", z.strip()) for z in zeilen if not z.strip().startswith("#"))
+
+
+def urteil(p, varianten, aus=frozenset(), land="DE", fr_textil=None):
+    """→ (darf: bool, gründe: list, gruppe: str, leichteste_g, schwerste_g). `aus` schaltet Bedingungen ab (nur Mutationsprobe).
+    land DE (Vorgabe, unverändert) | AT | FR. fr_textil: None = Datei FR_REP_TEXTIL lesen, True/False = vorgeben (Selbsttest)."""
     titel = p.get("title") or ""
     typ = p.get("productType") or ""
     tags = [str(x) for x in p.get("tags") or []]
@@ -186,8 +221,20 @@ def urteil(p, varianten, aus=frozenset()):
     pruef("ueber-500g", leicht is not None and leicht > GEWICHT_MAX_G)
     preis = float(((p.get("priceRangeV2") or {}).get("minVariantPrice") or {}).get("amount") or 0)
     pruef("gruppe", g == "andere")
-    pruef("unter-chf20", g in ("mode", "schmuck") and preis < SCHWELLE[g])
-    pruef("unter-chf30", g in ("uhr", "gadget") and preis < SCHWELLE[g])
+    if land == "DE":
+        pruef("unter-chf20", g in ("mode", "schmuck") and preis < SCHWELLE[g])
+        pruef("unter-chf30", g in ("uhr", "gadget") and preis < SCHWELLE[g])
+        return (not gr), gr, g, leicht, schwer
+    if land not in LAENDER:
+        raise ValueError(f"unbekanntes Land {land!r}")
+    if land == "FR":
+        pruef("fr-gruppe", g != "andere" and g not in GRUPPEN_LAND["FR"])
+        if fr_textil is None:
+            fr_textil = fr_textil_geklaert()
+        pruef("fr-rep-textil", g == "mode" and not fr_textil)
+    sw = SCHWELLE_LAND[land]
+    if g in sw:
+        pruef(f"unter-chf{sw[g]}", preis < sw[g])
     return (not gr), gr, g, leicht, schwer
 
 
@@ -256,6 +303,27 @@ KANARIEN_JA = [
     ("Kinderkleid (Mode, kein Spielzeug)", *_p("Strickkleid für Mädchen aus Baumwolle", tags=("kleid", "kinder"))),
 ]
 PREIS_FAELLE = [(20, 25.90), ("39.90", 51.90), (10, 12.90), ("21.37", 27.90), (100, 127.90), ("0.10", 0.90)]
+# 17.12.2026: AT/FR — (Land, Name, Produkt, Varianten, soll Grund, fr_textil). Jeder Fall scheitert NUR an diesem Grund und geht in DE durch.
+KANARIEN_LAND_NEIN = [
+    ("AT", "unter-chf25 (Mode 22.90; DE ja)", *_p(BASIS, preis="22.90"), "unter-chf25", None),
+    ("AT", "unter-chf25 (Schmuck 24.90; DE ja)", *_p("Rosenquarz Armband mit Silberperlen", tags=("schmuck",), preis="24.90"), "unter-chf25", None),
+    ("FR", "fr-rep-textil (Mode 39.90, REP Textil ungeklärt)", *_p(BASIS), "fr-rep-textil", False),
+    ("FR", "fr-gruppe (Gadget ohne Strom 32.90)", *_p("Faltbarer Handyständer aus Aluminium", tags=("gadget",), preis="32.90"), "fr-gruppe", True),
+    ("FR", "unter-chf25 (Mode 22.90, REP Textil geklärt)", *_p(BASIS, preis="22.90"), "unter-chf25", True),
+    # die DE-Kanarien für diese drei Gründe sind Gadgets (scheitern in FR zusätzlich an fr-gruppe) → eigene Schmuck-Fälle
+    ("FR", "unter-chf20 (Schmuck 19.90)", *_p("Rosenquarz Armband mit Silberperlen", tags=("schmuck",), preis="19.90"), "unter-chf20", False),
+    ("FR", "drohne-akku (Schmuck-Anhänger)", *_p("Halskette mit Quadcopter Anhänger", tags=("schmuck",)), "drohne-akku", False),
+    ("FR", "spielzeug (Schmuck mit Plüschtier)", *_p("Schlüsselanhänger Plüschtier Bär", tags=("schmuck",)), "spielzeug", False),
+]
+KANARIEN_LAND_JA = [
+    ("AT", "Mode ab 25", *_p(BASIS, preis="25.00"), None),
+    ("AT", "Automatik-Uhr ab 30", *_p("Herren Automatik Armbanduhr Skelett", tags=("uhren",), preis="89.90"), None),
+    ("FR", "Schmuck ab 20 (keine Textil-Filière)", *_p("Rosenquarz Armband mit Silberperlen", tags=("schmuck",), preis="20.90"), False),
+    ("FR", "Mode 39.90 mit geklärter REP Textil", *_p(BASIS), True),
+    ("FR", "Automatik-Uhr ab 30", *_p("Herren Automatik Armbanduhr Skelett", tags=("uhren",), preis="89.90"), False),
+]
+PREIS_FAELLE_LAND = [("AT", 100, 128.90), ("AT", 20, 25.90), ("AT", 10, 12.90), ("AT", "21.37", 27.90), ("FR", "39.90", 51.90), ("FR", 100, 128.90),
+                     ("FR", "24.90", 32.90)]
 
 
 def selbsttest():
@@ -286,8 +354,83 @@ def selbsttest():
                 or eur_preis(c / 100) - c / 100 / 0.9326 * 1.19 > 1.0 + 1e-9]
     fehler += bool(schlecht)
     print(f"  {'OK  ' if not schlecht else 'FEHL'} eur_preis(): nie unter dem exakten Wert, nie mehr als EUR 1 darüber ({len(schlecht)} Abweichungen)")
+    fehler += selbsttest_laender()
     print("SELBSTTEST", "OK" if not fehler else f"FEHLER ({fehler})")
     return 0 if not fehler else 1
+
+
+def selbsttest_laender():
+    """17.12.2026: AT/FR. (1) neue Gründe je Land mit Mutationsprobe, (2) alle DE-Kanarien gelten auch in AT/FR (REP Textil
+    vorgegeben geklärt; Mode/Schmuck unter 20 heisst dort unter-chf25; FR-Gadget-Fälle übersprungen, sie scheitern zusätzlich an
+    fr-gruppe), (3) JA-Fälle, (4) jede Bedingung je Land bewacht, (5) Preise und Raster je Land, (6) IDU-Datei."""
+    import tempfile
+    fehler = 0
+    bewacht = collections.defaultdict(set)
+    for land, name, p, vs, soll, frt in KANARIEN_LAND_NEIN:
+        ok_, gr, g, *_ = urteil(p, vs, land=land, fr_textil=frt)
+        de_ok = urteil(p, vs)[0] or soll in GRUND_REIHENFOLGE   # nur landeseigene Gründe müssen in DE durchgehen
+        mut_ok, mut_gr, *_ = urteil(p, vs, aus=frozenset([soll]), land=land, fr_textil=frt)
+        ok = (not ok_) and gr == [soll] and mut_ok and de_ok
+        fehler += not ok
+        bewacht[land].add(soll)
+        print(f"  {'OK  ' if ok else 'FEHL'} {land} NEIN {name}: Gründe={gr} | ohne «{soll}» → {'frei' if mut_ok else mut_gr} | DE {'ja' if urteil(p, vs)[0] else 'nein (gemeinsamer Grund)'}")
+    for land in ("AT", "FR"):
+        n_ok = n_alle = 0
+        for name, p, vs, soll in KANARIEN_NEIN:
+            g = gruppe(p["tags"], p["title"])
+            if land == "FR" and g == "gadget":
+                continue
+            soll_l = "unter-chf25" if soll == "unter-chf20" else soll
+            ok_, gr, *_ = urteil(p, vs, land=land, fr_textil=True)
+            mut_ok = urteil(p, vs, aus=frozenset([soll_l]), land=land, fr_textil=True)[0]
+            ok = (not ok_) and gr == [soll_l] and mut_ok
+            n_alle += 1
+            n_ok += ok
+            if ok:
+                bewacht[land].add(soll_l)
+            else:
+                print(f"  FEHL {land} NEIN (DE-Kanarie) {name}: Gründe={gr}, soll [{soll_l}]")
+        fehler += n_ok != n_alle
+        print(f"  {'OK  ' if n_ok == n_alle else 'FEHL'} {land}: {n_ok}/{n_alle} DE-Kanarien scheitern auch hier nur an ihrem Grund")
+    for land, name, p, vs, frt in KANARIEN_LAND_JA:
+        ok_, gr, g, *_ = urteil(p, vs, land=land, fr_textil=frt)
+        fehler += not ok_
+        print(f"  {'OK  ' if ok_ else 'FEHL'} {land} JA   {name}: Gruppe={g} Gründe={gr or '—'}")
+    for land in ("AT", "FR"):
+        offen = [k for k in GRUENDE_LAND[land] if k != "nicht-cj" and k not in bewacht[land]]
+        fehler += bool(offen)
+        print(f"  {'OK  ' if not offen else 'FEHL'} {land}: jede Bedingung hat einen Kanarienvogel" + (f" — fehlt: {offen}" if offen else ""))
+    for land, chf, soll in PREIS_FAELLE_LAND:
+        ist = eur_preis(chf, land)
+        ok = abs(ist - soll) < 1e-9 and f"{ist:.2f}".endswith(".90")
+        fehler += not ok
+        print(f"  {'OK  ' if ok else 'FEHL'} eur_preis({chf}, {land}) = {ist:.2f} (soll {soll:.2f})")
+    for land in ("AT", "FR"):
+        m = float(MWST[land])
+        schlecht = [c / 100 for c in range(500, 50001, 37) if eur_preis(c / 100, land) + 1e-9 < c / 100 / 0.9326 * m
+                    or eur_preis(c / 100, land) - c / 100 / 0.9326 * m > 1.0 + 1e-9]
+        fehler += bool(schlecht)
+        print(f"  {'OK  ' if not schlecht else 'FEHL'} eur_preis(·, {land}): × {m:.2f}, nie darunter, nie mehr als EUR 1 darüber ({len(schlecht)} Abweichungen)")
+    ok = eur_preis(20) == eur_preis(20, "DE") == 25.90
+    fehler += not ok
+    print(f"  {'OK  ' if ok else 'FEHL'} eur_preis(20) ohne Land = DE ({eur_preis(20):.2f})")
+    d = tempfile.mkdtemp(prefix="frrep_")
+    for name, inhalt, soll in (("IDU-Zeile", "# Refashion\nFR123456_01ABCD\n", True), ("nur Kommentar", "# FR123456_01ABCD\n", False),
+                               ("leer", "", False), ("Platzhalter", "IDU folgt\n", False), ("fehlt", None, False)):
+        pf = os.path.join(d, name.replace(" ", "_"))
+        if inhalt is not None:
+            open(pf, "w", encoding="utf-8").write(inhalt)
+        ist = fr_textil_geklaert(pf)
+        fehler += ist is not soll
+        print(f"  {'OK  ' if ist is soll else 'FEHL'} fr_textil_geklaert(): {name} → {ist}")
+    try:
+        urteil(*_p(BASIS), land="IT")
+        ok = False
+    except ValueError:
+        ok = True
+    fehler += not ok
+    print(f"  {'OK  ' if ok else 'FEHL'} unbekanntes Land → ValueError")
+    return fehler
 
 
 # ---------------------------------------------------------------- Shopify (nur lesen, ausser tags-setzen)
@@ -329,7 +472,18 @@ def export_lesen(pfad):
     return P, V
 
 
-def plan(export=None):
+def plan_pfade(land="DE"):
+    """DE: die bisherigen Pfade (unverändert). AT/FR: dropship/eu-1712/sortiment_plan_<land>.tsv (+ _stichprobe.tsv)."""
+    if land == "DE":
+        return PLAN, STICHPROBE
+    k = land.lower()
+    return (os.path.join(ORDNER_EU, f"sortiment_plan_{k}.tsv"), os.path.join(ORDNER_EU, f"sortiment_plan_{k}_stichprobe.tsv"))
+
+
+def plan(export=None, land="DE"):
+    plan_pfad, stich_pfad = plan_pfade(land)
+    gruende = GRUENDE_LAND[land]
+    fr_textil = fr_textil_geklaert() if land == "FR" else None
     if not export:
         export = bulk_export(os.path.join(ORDNER, "_export_tmp.jsonl"))
     P, V = export_lesen(export)
@@ -339,7 +493,7 @@ def plan(export=None):
     n_cj = 0
     schwer_im_plan = 0
     for pid, p in P.items():
-        d, gr, g, leicht, schwer = urteil(p, V[pid])
+        d, gr, g, leicht, schwer = urteil(p, V[pid], land=land, fr_textil=fr_textil)
         if gr == ["nicht-cj"] or "nicht-cj" in gr:
             alle["nicht-cj"] += 1
             continue
@@ -355,37 +509,41 @@ def plan(export=None):
         chf = float(p["priceRangeV2"]["minVariantPrice"]["amount"])
         if schwer and schwer > GEWICHT_MAX_G:
             schwer_im_plan += 1
-        ja.append((pid, p.get("handle", ""), (p.get("title") or "").replace("\t", " "), g, f"{chf:.2f}", f"{eur_preis(chf):.2f}",
+        ja.append((pid, p.get("handle", ""), (p.get("title") or "").replace("\t", " "), g, f"{chf:.2f}", f"{eur_preis(chf, land):.2f}",
                    f"{leicht:.0f}", f"{schwer:.0f}"))
-    os.makedirs(ORDNER, exist_ok=True)
+    os.makedirs(os.path.dirname(plan_pfad), exist_ok=True)
     stempel = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    with open(PLAN, "w", encoding="utf-8") as f:
-        f.write(f"# DE-Test Sortiment-Plan (Trockenlauf, nichts geschrieben) · {stempel} · Quelle {os.path.basename(export)}\n")
+    titel = "DE-Test" if land == "DE" else f"{land}-Entwurf"
+    with open(plan_pfad, "w", encoding="utf-8") as f:
+        f.write(f"# {titel} Sortiment-Plan (Trockenlauf, nichts geschrieben) · {stempel} · Quelle {os.path.basename(export)}\n")
+        if land != "DE":
+            f.write(f"# Land {land}: Preis = CH ÷ 0.9326 × {MWST[land]}, auf ,90 aufgerundet · Schwellen CHF {SCHWELLE_LAND[land]}"
+                    + (f" · REP Textil {'geklärt' if fr_textil else 'UNGEKLÄRT (Mode = fr-rep-textil)'}" if land == "FR" else "") + "\n")
         f.write(f"# aktive CJ-Produkte: {n_cj} · ja: {len(ja)} {dict(ok)} · davon mit einer Variante > {GEWICHT_MAX_G} g: {schwer_im_plan}\n")
         f.write(f"# nicht-CJ (übersprungen): {alle['nicht-cj']}\n")
-        f.write("# Gründe (ein Produkt kann mehrere haben): " + ", ".join(f"{k} {alle[k]}" for k in GRUND_REIHENFOLGE if k != "nicht-cj") + "\n")
-        f.write("# erster Grund: " + ", ".join(f"{k} {erst[k]}" for k in GRUND_REIHENFOLGE if erst[k]) + "\n")
+        f.write("# Gründe (ein Produkt kann mehrere haben): " + ", ".join(f"{k} {alle[k]}" for k in gruende if k != "nicht-cj") + "\n")
+        f.write("# erster Grund: " + ", ".join(f"{k} {erst[k]}" for k in gruende if erst[k]) + "\n")
         f.write("id\thandle\ttitel\tgruppe\tpreis_chf\tpreis_eur\tleichteste_g\tschwerste_g\n")
         for r in sorted(ja, key=lambda r: (r[3], r[2])):
             f.write("\t".join(r) + "\n")
-    with open(STICHPROBE, "w", encoding="utf-8") as f:
+    with open(stich_pfad, "w", encoding="utf-8") as f:
         f.write("grund\tid\ttitel\tgruppe\talle_gruende\n")
-        for k in GRUND_REIHENFOLGE:
+        for k in gruende:
             for pid, t, g, gr in bsp.get(k, []):
                 f.write(f"{k}\t{pid}\t{t.replace(chr(9), ' ')}\t{g}\t{','.join(gr)}\n")
     print(f"aktive CJ-Produkte {n_cj} · ja {len(ja)} {dict(ok)} · mit schwerer Variante {schwer_im_plan}")
-    print("Gründe:", ", ".join(f"{k} {alle[k]}" for k in GRUND_REIHENFOLGE if alle[k]))
-    print("erster Grund:", ", ".join(f"{k} {erst[k]}" for k in GRUND_REIHENFOLGE if erst[k]))
-    print("→", PLAN)
+    print("Gründe:", ", ".join(f"{k} {alle[k]}" for k in gruende if alle[k]))
+    print("erster Grund:", ", ".join(f"{k} {erst[k]}" for k in gruende if erst[k]))
+    print("→", plan_pfad)
     return 0
 
 
-def getaggte():
+def getaggte(tag=TAG):
     out, nach = [], None
     while True:
-        d = gql('query($n:String){products(first:100, after:$n, query:"tag:markt-de-test"){pageInfo{hasNextPage endCursor} '
+        d = gql('query($n:String,$q:String){products(first:100, after:$n, query:$q){pageInfo{hasNextPage endCursor} '
                 'nodes{id handle title productType status tags priceRangeV2{minVariantPrice{amount}} '
-                'variants(first:100){nodes{sku inventoryItem{measurement{weight{value unit}}}}}}}}', {"n": nach})
+                'variants(first:100){nodes{sku inventoryItem{measurement{weight{value unit}}}}}}}}', {"n": nach, "q": f"tag:{tag}"})
         pr = d["products"]
         out += pr["nodes"]
         if not pr["pageInfo"]["hasNextPage"]:
@@ -393,22 +551,24 @@ def getaggte():
         nach = pr["pageInfo"]["endCursor"]
 
 
-def wache():
+def wache(land="DE"):
+    tag = TAG if land == "DE" else f"markt-{land.lower()}-test"
+    kopf = "MARKT-DE-SORTIMENT" if land == "DE" else f"MARKT-{land}-SORTIMENT"
     try:
-        ps = getaggte()
+        ps = getaggte(tag)
     except Exception as ex:  # noqa: BLE001
-        print(f"MARKT-DE-SORTIMENT: ❓ Messung unmöglich ({type(ex).__name__}: {str(ex)[:120]})")
+        print(f"{kopf}: ❓ Messung unmöglich ({type(ex).__name__}: {str(ex)[:120]})")
         return 3
     schlecht = []
     for p in ps:
-        d, gr, *_ = urteil(p, p["variants"]["nodes"])
+        d, gr, *_ = urteil(p, p["variants"]["nodes"], land=land)
         if not d:
             schlecht.append((p["handle"], gr))
     if schlecht:
-        print(f"MARKT-DE-SORTIMENT: ⚠️ {len(schlecht)} von {len(ps)} getaggten verletzen die Regel: "
+        print(f"{kopf}: ⚠️ {len(schlecht)} von {len(ps)} getaggten verletzen die Regel: "
               + "; ".join(f"{h} {','.join(g)}" for h, g in schlecht[:8]))
         return 2
-    print(f"MARKT-DE-SORTIMENT: ok {len(ps)} getaggt, alle regelkonform")
+    print(f"{kopf}: ok {len(ps)} getaggt, alle regelkonform")
     return 0
 
 
@@ -443,12 +603,19 @@ def tags_setzen():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    LAND = (a[a.index("--land") + 1] if "--land" in a and a.index("--land") + 1 < len(a) else "DE").upper()
+    if LAND not in LAENDER:
+        print(f"--land {LAND}: nur {', '.join(LAENDER)}")
+        sys.exit(3)
     if "--selbsttest" in a:
         sys.exit(selbsttest())
     if "--plan" in a:
-        sys.exit(plan(a[a.index("--export") + 1] if "--export" in a else None))
+        sys.exit(plan(a[a.index("--export") + 1] if "--export" in a else None, land=LAND))
     if "--wache" in a:
-        sys.exit(wache())
+        sys.exit(wache(LAND))
     if "--tags-setzen" in a:
+        if LAND != "DE":
+            print(f"--tags-setzen gibt es nur für DE (Markt {LAND} ist ein Entwurf, kein Tag wird gesetzt)")
+            sys.exit(3)
         sys.exit(tags_setzen())
     print(__doc__)

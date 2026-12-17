@@ -144,3 +144,16 @@ Die Google-Kampagne `weihnachtspyjama_ch_58` schickt bezahlte Besuche (22 in 14 
 Dieselbe Abfrage, Zeitraum 18.–31.12. (Wirkung ab 17.12. ~18 UTC):
 `FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout GROUP BY landing_page_type, session_device_type WHERE human_or_bot_session = 'human' SINCE 2026-12-18 UNTIL 2026-12-31`
 Ziel: Handy-Kollektionslandungen Warenkorb-Quote 3,1 % → ≥ 4,3 % und ≥ 1 Kauf. Wegen des Weihnachtseffekts gegen die Produkt-Landeseiten im selben Zeitraum vergleichen (vorher 4,8 %). Dazu `node automation/kollektion_erster_bildschirm.mjs` erneut laufen lassen (Tor ≥ 8/10).
+
+## Prüfer (unabhängig, 17.12.2026 abends)
+Urteil: **bestätigt**, kein Fehler gefunden, nichts geändert.
+- **Theme:** Live-Theme 214565814663 ist MAIN. `sections/lx-collection-welten.liquid` live md5 `57a5f0a6…`. Bytevergleich: `patchen(Sicherung)` == live und `entpatchen(live)` == Sicherung (md5 der Sicherung `f8c7cb5a…`). Der Rückweg ist damit sauber. `--pruefen` meldet aktiv ✓, der Trockenlauf meldet nichts zu tun.
+- **Messgerät live nachgefahren** (390×844, Cookie-Banner offen): 9/10, Marker 10/10, Gegenprobe Produktseite ja. Die Werte gleichen dem Bauer, Ausnahme ist wie gemeldet `herren-umhaengetaschen` (−22 px). Desktop aus den Rohdaten vorher/nachher: auf 11/11 Seiten derselbe Preis-y und dieselbe Section-Höhe.
+- **5 Seiten öffentlich (WebFetch):** `weihnachtspyjama-familie`, `herren-umhaengetaschen` und `drohnen-kameras` zeigen keinen «Liquid error». Titel, «Auf Lager», Unterkategorien und CHF-Preise sind da (z. B. Mini Quadcopter CHF 38.90 = Admin-Variante 38.90; Varianten 38.90–54.90 unverändert, zuletzt am 14.12. geändert). Weiterleitungen: `holiday-roaming-…` → 301 `/collections/parfum-duefte`, `d16-mini-drohne-…` → 301 `/collections/drohnen-kameras`, Unsinn-Pfad → 404 (Gegenprobe). Die 5 Ziel-Kollektionen existieren (30–5'605 Produkte, 7–9 Kanäle).
+- **K2-Wache live:** `ENTWURF-404: ok · 435 besuchte Produktseiten`. Trockenlauf: alle 5 Weiterleitungen sind schon da und zeigen auf das richtige Ziel.
+- **Versand CH:** General «Standard» CHF 4.90 bis 49.99 aktiv, gratis ab CHF 50 aktiv (die alten 45er-Stufen sind inaktiv). Die öffentliche Seite zeigt «gratis ab CHF 50 nach Rabatt».
+- **Tests:** `kollkopf_handy_1712 --selbsttest` 27/27, `entwurf_404_1712 --selbsttest` 10/10, `kollektion_erster_bildschirm.mjs --selbsttest` 12/12, `tools/taegliche_pruefungen.py --selbsttest` 280/280.
+- **Eigene Mutationen** (danach zurückgesetzt, md5 gleich):
+  1. Eine Desktop-Regel `.product-grid{gap:0}` ausserhalb der Handy-Media-Query eingefügt → Selbsttest rot (2 Fehler: «nur eine Regel ausserhalb», «Karten-Klassen angefasst»).
+  2. In `urteil()` die Weiterleitung ignoriert → Selbsttest rot («Entwurf mit Weiterleitung → ok»).
+- **Hinweis (kein Fehler):** Die Nachmessung am 31.12. hat noch keine Erinnerung. K3 bleibt Betreiber-Entscheid.

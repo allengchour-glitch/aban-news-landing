@@ -15,6 +15,13 @@
 
 
 
+
+## 2026-12-17 16:50 UTC · 🇦🇹🇫🇷 AT/FR vorbereitet, alles AUS (Workflow wf_248cb3b4-c59, Prüfer 9/9 ok)
+- Märkte at-entwurf, fr-entwurf DRAFT/enabled:false (EUR, Preisliste +20 %, Kataloge DRAFT, 0 Produkte); Storefront-Probe DE/AT/FR → CH, nicht kaufbar. `markt_de_sortiment.py --land DE|AT|FR` (DE-Plan bitgleich), `cj_order_engine` EU-Zweig hinter Schalter je Land. Bericht `dropship/EU-3-LAENDER-1712.md`, Prüfung `dropship/eu-1712/pruefung.md`.
+- Reihenfolge DE → AT → FR. FR: Mode erst mit Refashion-IDU, Médiateur Pflicht, Französisch Pflicht; ohne Refashion nur 1'001 Produkte. Fixkosten alle drei ~CHF 1'700–2'150/Jahr.
+- ACHTUNG Zahlen: Der EU-Bericht nutzt 20 gleiche Produkte (DE ~8.75 nach Fixkosten), der DE-Zusatzkosten-Bericht 35 Produkte inkl. schwacher Gruppen (DE 5.55–6.20). Vorsichtige Zahl = 5.55–6.20 gilt für Entscheide.
+- Prüfer fand zwei tautologische Selbsttests (AT-MWST, shippingCountry) → mit festen Erwartungswerten repariert. Lieferprofil-Sicherung nur 20 von 56 Profilen → vor Start paginiert neu sichern.
+
 ## 2026-12-17 16:35 UTC · 📨 Erste Antworten EU-Anfragen
 - Eldris (KI-Agentin) antwortete in ~10 Min mit Angebot EPR-EYBG7U9Y: DE $235, AT $235 + $175 Pauschale, FR Verpackung $370 + Textil $410 (+ Citeo ~$127); 12 Monate Vorauszahlung, Auto-Verlängerung 1.1., Kündigung 3 Monate vorher; nimmt CH-Firma, Bevollmächtigter DE/AT inkl.; AT braucht notarielle Vollmacht. Adresse im PDF fälschlich «China». Ablage `dropship/eu-1712/angebote/ELDRIS-1712.md` + PDF.
 - EAS: nur Eingangsbestätigung. take-e-way, CJ: noch nichts. Nichts bestellt.
