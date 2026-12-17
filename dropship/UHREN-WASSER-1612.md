@@ -1,16 +1,21 @@
-# Uhren: Wasseraussagen nur mit Datenblatt-Wert (16.12.2026 16:14 UTC)
+# Uhren: Wasseraussagen nur mit Datenblatt-Wert (17.12.2026 08:44 UTC)
 
 Werkzeug `automation/uhren_wasser_beleg.py`, Regel `automation/data/uhren_wasser_regel.json`.
 
-- geschrieben (Plan): 532
-- offen (von Hand): 2
-- wartet auf CJ-Abfrage: 625
+- geschrieben (Plan): 619
+- offen (von Hand): 7
+- wartet auf CJ-Abfrage: 0
 - Produkte mit Tag uhren, aber ohne Uhr im Titel (nicht angefasst): 28
 
 ## Offen
 
-- `solar-taucheruhr-aus-edelstahl-613600` — Titel nicht sauber: Solar Taucheruhr aus Edelstahl
-- `polygon-herren-mehrwasserfest-leuchtende-kalen-199168` — Titel nicht sauber: Polygon Herren Mehrwasserfest Leuchtende Kalenderuhr
+- `herren-sportuhr-fur-schwimmen-618500` — Titel nicht sauber: Herren Sportuhr für Schwimmen
+- `taucheruhr-klassik-leuchtend-saphir-stahl-mech-241472` — Titel nicht sauber: Taucheruhr Klassik Leuchtend Saphir Stahl Mechanisch
+- `silikonarmband-fur-taucheruhren-334528` — Titel nicht sauber: Silikonarmband für Taucheruhren
+- `lumenwasserfeste-quarz-uhr-619800` — Titel nicht sauber: Lumenwasserfeste Quarz-Uhr
+- `wasserdichte-armbanduhr-gold-chronograph-604800` — FR title nicht sauber
+- `herrenuhr-mit-leuchtfunktion-und-wasserschutz-617000` — Titel nicht sauber: Herrenuhr mit Leuchtfunktion und Wasserschutz
+- `stahlarmbanduhr-mit-kalender-und-wasserdichtig-cef343` — Titel nicht sauber: Stahlarmbanduhr mit Kalender und Wasserdichtigkeit
 
 ## Keine Uhr im Titel (Armbänder, Tracker …)
 
@@ -42,6 +47,3 @@ Werkzeug `automation/uhren_wasser_beleg.py`, Regel `automation/data/uhren_wasser
 - `smartes-fitness-armband-mit-blutsauerstoffmess-133824` Smartes Fitness Armband mit Blutsauerstoffmessung
 - `smart-armband-rund-mit-bluetooth-anruffunktion-605632` Smart-Armband Rund mit Bluetooth-Anruffunktion
 - `business-calendar-luminous-wasserfestes-quarza-615500` Business Calendar Luminous Wasserfestes Quarzarmband
-
-## Prüfer 16.12.
-102 Produkte nachrepariert (zerbrochene Sätze/Stichpunkt-Stummel, 4 übersehene Aussagen); Regel `satz_kaputt` in `automation/data/uhren_wasser_regel.json`. Vor-Reparatur-Stand: `dropship/_uhren_wasser_pruefer_vor_1612/`.
