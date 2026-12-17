@@ -22572,3 +22572,5 @@ business-rucksack-mit-zahlenschloss-615600	2502190825481615800	16	19.85	ok	lande
 kabelloses-magic-array-ladegerat-f4f944	1F6F7804-3ED8-4956-825D-6F7A9D6D7BDE	16	5.89	ok	landeseite
 gold-pearl-halskette-631800	2607170041471632400	16	4.47	ok	landeseite
 12-sternzeichen-nagel-deko-set-10-stk-631700	2512260926181632000	16	4.50	ok	landeseite
+multifunktionale-sport-umhangetasche-605100	2502190619241605300	16	16.70	ok	landeseite
+drahtloses-dual-ladegerat-fur-ps4-controller-01c660	4860EDF6-5CB7-49C9-9141-6C531A822EED	16	8.92	ok	landeseite
