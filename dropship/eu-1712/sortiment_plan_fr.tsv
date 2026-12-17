@@ -1,9 +1,9 @@
-# FR-Entwurf Sortiment-Plan (Trockenlauf, nichts geschrieben) · 2026-12-17 14:51 UTC · Quelle de_export.jsonl
+# FR-Entwurf Sortiment-Plan (Trockenlauf, nichts geschrieben) · 2026-12-17 15:10 UTC · Quelle de_export.jsonl
 # Land FR: Preis = CH ÷ 0.9326 × 1.20, auf ,90 aufgerundet · Schwellen CHF {'mode': 25, 'schmuck': 20, 'uhr': 30, 'gadget': 30} · REP Textil UNGEKLÄRT (Mode = fr-rep-textil)
 # aktive CJ-Produkte: 62622 · ja: 1001 {'schmuck': 827, 'uhr': 174} · davon mit einer Variante > 500 g: 0
 # nicht-CJ (übersprungen): 2070
-# Gründe (ein Produkt kann mehrere haben): nicht-aktiv 0, ch-lager 0, lieferant 0, klinge 39, gefahrgut 4, drohne-akku 119, elektro 7958, uhr-batterie 3158, heikel-tabak 210, erotik 147, kostuem 65, spielzeug 1895, lebensmittel 1583, kosmetik 1266, kein-gewicht 3343, ueber-500g 18915, fr-gruppe 4987, fr-rep-textil 13988, unter-chf20 1835, unter-chf25 7639, unter-chf30 4662
-# erster Grund: klinge 39, gefahrgut 4, drohne-akku 119, elektro 7854, uhr-batterie 3156, heikel-tabak 171, erotik 136, kostuem 3, spielzeug 1484, lebensmittel 1433, kosmetik 1083, kein-gewicht 2005, ueber-500g 14851, fr-gruppe 47, fr-rep-textil 11273, unter-chf20 1607, unter-chf30 111
+# Gründe (ein Produkt kann mehrere haben): nicht-aktiv 0, ch-lager 0, lieferant 0, klinge 39, gefahrgut 4, drohne-akku 119, elektro 7958, uhr-batterie 3158, heikel-tabak 210, erotik 147, kostuem 65, spielzeug 1895, lebensmittel 1583, kosmetik 1266, kein-gewicht 3343, ueber-500g 18915, gruppe 37167, fr-gruppe 4987, fr-rep-textil 13988, unter-chf20 1835, unter-chf25 7639, unter-chf30 4662
+# erster Grund: klinge 39, gefahrgut 4, drohne-akku 119, elektro 7854, uhr-batterie 3156, heikel-tabak 171, erotik 136, kostuem 3, spielzeug 1484, lebensmittel 1433, kosmetik 1083, kein-gewicht 2005, ueber-500g 14851, gruppe 16245, fr-gruppe 47, fr-rep-textil 11273, unter-chf20 1607, unter-chf30 111
 id	handle	titel	gruppe	preis_chf	preis_eur	leichteste_g	schwerste_g
 gid://shopify/Product/16802627060103	13-mm-kupferarmband-mit-zirkon-einsatz-631104	13 mm Kupferarmband mit Zirkon-Einsatz	schmuck	21.90	28.90	71	71
 gid://shopify/Product/16802134917511	18k-goldperlenarmband-f6fa2c	18k Goldperlenarmband	schmuck	50.90	65.90	30	30
