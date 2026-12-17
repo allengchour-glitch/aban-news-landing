@@ -421,3 +421,4 @@
 2026-12-14	gid://shopify/Product/16801293173127	finken	Herren-Winter-Hausschuhe aus Leder mit Gummisohle
 2026-12-15	gid://shopify/Product/16803880993159	natel	Portabler Nano-Mist-Sprayer Mini Handy-Steamer
 2026-12-17	gid://shopify/Product/16809403023751	finken	Plüsch Hausschuh mit Löwenmuster
+2026-12-17	gid://shopify/Product/16810785997191	natel	Präzisionsschraubendreher-Set für Handyreparatur
