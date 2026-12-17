@@ -21834,3 +21834,11 @@ retro-loose-wide-leg-hose-fur-herren-608600	2608081533231609200	16	11.64	ok	land
 retro-loose-fit-straight-leg-herrenhosen-605100	2608081529131605800	16	11.64	ok	landeseite
 loose-fit-wide-leg-hose-im-used-look-614900	2608081516441615700	16	11.64	ok	landeseite
 herren-loose-fit-hose-mit-blitzmuster-612800	2608080533571613500	16	11.64	ok	landeseite
+herren-relaxed-fit-bootcut-hose-mit-geradem-be-623400	2608080525191625500	16	11.64	ok	landeseite
+lockerer-hoodie-fur-herren-609900	2604030917061600600	16	9.10	ok	landeseite
+herren-hoodie-mit-totenkopf-print-617300	2603310042331617700	16	8.92	ok	landeseite
+fleece-ausgestattetes-sweatshirt-628500	2603301306571628900	16	11.73	ok	landeseite
+gaming-hoodie-im-europaischen-stil-605900	2603211215151606300	16	7.28	ok	landeseite
+herren-cropped-hosen-619800	2608081556021610400	16	11.64	ok	landeseite
+weite-freizeithose-fur-herren-639100	2608081523201639700	16	11.64	ok	landeseite
+herren-straight-slit-denim-jeans-634200	2608081440461634800	16	11.64	ok	landeseite
