@@ -203,6 +203,10 @@ PRUEFUNGEN = [
     # (PAPA25, Geschenkbox, Retro-Brille UV400) + Mutationsprobe (kein Netz); Wache liest nur, Exit 2 = ⚠️ Befund, 3 = unklar.
     ("RATGEBER-VERSPRECHEN-TEST", ["python3", "automation/ratgeber_versprechen_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("RATGEBER-VERSPRECHEN", ["python3", "automation/ratgeber_versprechen_wache.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 DE-Festpreise (dropship/DE-TEST-1712.md): EUR-Festpreise der Preisliste «DE-Test EUR» gegen den CH-Preis der Varianten mit Tag markt-de-test (Sollpreis = eur_preis() aus
+    # automation/markt_de_sortiment.py). Wache liest nur (SCHARF fliegt hier raus; geschrieben wird nur mit SCHARF=1 --fix von Hand), Exit 2 = ⚠️ Abweichung > EUR 0.50/fehlend/ohne Produkt, 3 = unklar.
+    ("DE-FESTPREIS-TEST", ["python3", "automation/de_festpreis_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("DE-FESTPREIS", ["python3", "automation/de_festpreis_wache.py", "--wache"], "wache", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
@@ -514,6 +518,15 @@ def selbsttest():
     tote = [p for p in PRUEFUNGEN if p[0] == "TOTE-PRODUKTLINKS"]
     gleich("TOTE-PRODUKTLINKS steht genau einmal in PRUEFUNGEN, Art «wache», Befehl mit --wache", [(p[2], p[1]) for p in tote], [("wache", ["python3", "automation/tote_produktlinks_umleiten.py", "--wache"])])
     gleich("TOTE-PRODUKTLINKS-TEST steht genau einmal in PRUEFUNGEN, Art «exit»", [p[2] for p in PRUEFUNGEN if p[0] == "TOTE-PRODUKTLINKS-TEST"], ["exit"])
+    # DE-FESTPREIS (17.12.2026): Wache + Eigentest je genau einmal, Art «wache» bzw. «exit», Lesemodus im Befehl (nie --fix), ein geerbtes SCHARF=1 erreicht sie nicht
+    gleich("DE-FESTPREIS steht genau einmal in PRUEFUNGEN, Art «wache», Befehl mit --wache", [(p[2], p[1]) for p in PRUEFUNGEN if p[0] == "DE-FESTPREIS"],
+           [("wache", ["python3", "automation/de_festpreis_wache.py", "--wache"])])
+    gleich("DE-FESTPREIS-TEST steht genau einmal in PRUEFUNGEN, Art «exit»", [p[2] for p in PRUEFUNGEN if p[0] == "DE-FESTPREIS-TEST"], ["exit"])
+    gleich("DE-FESTPREIS: kein Eintrag ruft --fix", [p[0] for p in PRUEFUNGEN if "de_festpreis_wache.py" in " ".join(p[1]) and "--fix" in p[1]], [])
+    gleich("DE-FESTPREIS: SCHARF erreicht die Wache nicht", "SCHARF" in umgebung("DE-FESTPREIS", {"SCHARF": "1", "PATH": "/bin"}), False)
+    gleich("DE-FESTPREIS: ⚠️-Zeile bei Exit 2 → ⚠️, Name nicht doppelt", bewerte("DE-FESTPREIS", "wache", 2, "⚠️ DE-FESTPREIS: 3 Abweichungen\n"), (False, "3 Abweichungen"))
+    gleich("DE-FESTPREIS: unklar (Exit 3 ohne ⚠️) bleibt ⚠️", bewerte("DE-FESTPREIS", "wache", 3, "DE-FESTPREIS: ❓ unklar\n")[0], False)
+    gleich("DE-FESTPREIS: ok-Zeile → ✅", bewerte("DE-FESTPREIS", "wache", 0, "DE-FESTPREIS: ok 613/613\n"), (True, "ok 613/613"))
     gleich("TOTE-PRODUKTLINKS: ein geerbtes SCHARF=1 erreicht den Wächter nicht", "SCHARF" in umgebung("TOTE-PRODUKTLINKS", {"SCHARF": "1"}), False)
     gleich("wache TOTE-PRODUKTLINKS: Exit 2 mit ⚠️-Zeile → ⚠️ ohne doppelten Namen",
            bewerte("TOTE-PRODUKTLINKS", "wache", 2, f"BEFUND: umleiten a DRAFT\n{WARN} TOTE-PRODUKTLINKS: 1 tote Produktlinks ohne Weiterleitung umleitbar – z. B. a\n"),

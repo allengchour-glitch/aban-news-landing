@@ -20,6 +20,14 @@
 
 
 
+## 2026-12-17 · 🇩🇪 Webseite für Deutschland vorbereitet (Markt bleibt Entwurf)
+
+Auftrag des Betreibers: «verbessere für deutschland webseite». Workflow mit drei Bauern und einem Prüfer, Urteil OK.
+- **GPSR-Kasten «Produktsicherheit (EU)» im Live-Theme** (Marke LX-GPSR-EU-1712): `snippets/lx-gpsr-eu.liquid` plus eine Render-Zeile in `sections/product-information.liquid`, Sicherung in `theme_backup/sections__product-information.liquid.vor-gpsr-1712`. Sichtbar nur bei Land DE/AT/FR und Tag `markt-de-test`; für CH/LI wird nichts ausgegeben. Inhalt: Hersteller LuxeStyle CH, Anschrift per Liquid aus `shop.address`, also nie im Repo (dieselbe Adresse steht schon im öffentlichen Impressum). Dazu die EU-Verantwortliche EldrisAi OÜ (Tallinn), Herkunft China und der Hinweis auf die Sicherheitshinweise. Wache: `automation/gpsr_eu_wache.py` (--pruefen, --selbsttest 17/17, --zurueck).
+- **EUR-Festpreis-Wache** `automation/de_festpreis_wache.py`: Die Formel kommt aus `markt_de_sortiment.eur_preis`. Ergebnis 613/613 ok. Läuft täglich in `tools/taegliche_pruefungen.py` als DE-FESTPREIS und DE-FESTPREIS-TEST; `--fix` nur mit SCHARF=1.
+- **Eldris-Produktliste** `dropship/de-test-1712/eldris_produktliste_50.csv` (50 Modelle, HS-Codes, englische Kurzbeschreibung), Anleitung `ELDRIS-LISTE.md`, Upload bis 24.12.
+**Lehre:** Pflichtangaben mit einer Adresse, die schon öffentlich ist, per Liquid aus den Shop-Einstellungen einsetzen statt einen Link zu setzen oder die Adresse ins Repo zu schreiben. Offen: Die Ansicht in DE/AT/FR lässt sich erst nach der Live-Schaltung prüfen; `gpsr_eu_wache --pruefen` hängt noch nicht in der Tagesprüfung.
+
 ## 2026-12-17 · 🔍 Google-Landeseiten ohne Warenkorb: 8 weitere Produktseiten nach dem Uhren-Muster
 
 Nach den schon behandelten Seiten blieben nur 8 Produktseiten mit Google-Verkehr und 0 Warenkörben, zusammen 22 Sitzungen in 30 Tagen. Das reicht nicht, um eine Wirkung einzeln nachzuweisen. Alle 8 haben jetzt das Muster vom 16.12.: Einleitung (was, zwei belegte Gründe, 10–20 Werktage, Rückgabe), Faktenblock direkt darunter aus dem CJ-Datenblatt, 74 Alt-Texte, Marke `lx-landeseite-1712`. Preise, Titel, Bilder und Google-Kanal blieben unverändert. Der Prüfer hat live gegen das CJ-Datenblatt und Kontaktbögen geprüft und eine kleine Korrektur gemacht; Urteil OK. Bericht `dropship/LANDESEITEN-GOOGLE-1712.md`, Sicherung `dropship/_landeseiten_vor_1712.json`.
