@@ -21819,3 +21819,4 @@ englische-buchstaben-halskette-601700	2608060314051602500	16	4.48	ok	landeseite
 auto-luftpumpe-mit-notstarter-100w-606100	2610250722381606100	7	16.28	ok	powerbank-1712-pruefer
 dopamine-buchstabenkette-fur-damen-603800	2608060143161604500	16	4.48	ok	landeseite
 off-shoulder-polka-dot-maxikleid-632700	2608081423231633300	16	11.76	ok	landeseite
+etuikleid-mit-raffung-one-shoulder-strass-605400	2608081343181606000	16	8.35	ok	landeseite

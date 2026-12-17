@@ -3274,3 +3274,5 @@ gid://shopify/Product/15497377907073	ok	Magnetischer Gürtelclip für Werkzeuge
 gid://shopify/Product/15500915802497	ok	Magnetischer Türstopper aus Edelstahl
 gid://shopify/Product/15500956270977	ok	Schuh Aufhellungs- und Reinigungsspray
 gid://shopify/Product/15502385938817	ok	Nagelpflege-Spray
+gid://shopify/Product/15502602043777	ok	Magnetisches Deko-Licht für Kühlschrank
+gid://shopify/Product/15502914355585	ok	Ratschen-Teleskop-Schraubendreher magnetisch
