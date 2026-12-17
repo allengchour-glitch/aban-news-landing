@@ -145,3 +145,11 @@ Der Test lohnt sich nur ohne Batterie-Ware und erst ab rund 20 Bestellungen im M
   Pflicht: Produktliste (SKU, Kurzbeschreibung, Verkaufsort) im Portal portal.eldris.ai bis 24.12.2026.
 - **Verpackung (LUCID):** bezahlt (EPR-EYBG7U9Y), Nummer ausstehend.
 - **IOSS:** EAS-Anmeldung eingereicht 17.12. (Starter, kostenloses Onboarding ~7 Arbeitstage), Vor-Onboarding-Formular offen.
+
+## Ausbaustufen (Betreiber 17.12.2026: «wenn es gut läuft mehr Länder freischalten oder Elektronik»)
+- Stufe 1, laufend: DE mit 50 Modellen ohne Elektro und Batterie.
+- Stufe 2, Österreich: sobald DE 2 Monate in Folge mindestens 10 Bestellungen pro Monat mit positiver Marge bringt. Zusatzkosten: Eldris AT Verpackung $175, dazu die GPSR-Liste erweitern.
+- Stufe 3, Frankreich: erst nach AT. Textil-EPR (Refashion), Médiateur und französische Pflichttexte kosten zusammen rund CHF 1'700–2'150 pro Jahr (EU-3-LAENDER-1712.md).
+- Stufe 4, Elektronik und Batterie: erst wenn DE mehr als 50 Bestellungen pro Monat hat (ElektroG und BattDG kosten EUR 1'800–2'400 pro Jahr).
+- Mehr Modelle in DE (über 50): GPSR-Plan bei Eldris hochstufen, sobald die 50 laufen.
+Die Sitzung misst monatlich (Bestellungen, Marge je Land) und schlägt die nächste Stufe vor. Freischalten bleibt Betreiber-Entscheid, weil es Kosten auslöst.
