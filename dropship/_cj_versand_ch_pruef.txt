@@ -23053,3 +23053,6 @@ lederrucksack-retro-grosses-fassungsvermogen-610700	2412240737061610900	16	26.16
 smarter-kehrroboter-little-guardian-306816	1433682566631788544	7	39.72	ok	landeseite
 leichter-outdoor-rucksack-fur-damen-25l-626000	2412231128481626200	16	14.22	ok	landeseite
 haarschneider-mit-zwei-geschwindigkeiten-875072	1433670609191178240	7	10.27	ok	landeseite
+gepackreduzierender-rucksack-mit-wirbelsaulens-611200	2412230917401611400	16	16.36	ok	landeseite
+elektrischer-rasierer-fur-den-ganzen-korper-672192	1433677535807410176	7	11.01	ok	landeseite
+milchtopf-set-aus-edelstahl-mit-drahtgriff-603100	2507081006131603300	11	46.56	ok	landeseite
