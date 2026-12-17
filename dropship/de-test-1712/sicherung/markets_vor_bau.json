@@ -1,0 +1,37 @@
+{
+ "shop": {
+  "enabledPresentmentCurrencies": [
+   "CHF"
+  ],
+  "currencyCode": "CHF"
+ },
+ "markets": {
+  "nodes": [
+   {
+    "id": "gid://shopify/Market/99383214465",
+    "name": "Switzerland",
+    "handle": "ch",
+    "status": "ACTIVE",
+    "type": "REGION",
+    "conditions": {
+     "regionsCondition": {
+      "regions": {
+       "nodes": [
+        {
+         "code": "CH"
+        },
+        {
+         "code": "LI"
+        }
+       ]
+      }
+     }
+    },
+    "currencySettings": null,
+    "catalogs": {
+     "nodes": []
+    }
+   }
+  ]
+ }
+}

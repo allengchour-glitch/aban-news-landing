@@ -1,0 +1,186 @@
+{
+ "loc_DE": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_CH": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "cart_DE": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "0.0",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 0,
+        "merchandise": {
+         "id": "gid://shopify/ProductVariant/55728148054401"
+        }
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": []
+     },
+     "buyerIdentity": {
+      "countryCode": "DE"
+     }
+    },
+    "userErrors": [],
+    "warnings": [
+     {
+      "code": "MERCHANDISE_OUT_OF_STOCK",
+      "message": "Das Produkt 'Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger' ist bereits ausverkauft."
+     }
+    ]
+   }
+  }
+ },
+ "cart_CH": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "199.9",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 1,
+        "merchandise": {
+         "id": "gid://shopify/ProductVariant/55728148054401"
+        }
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": [
+       {
+        "deliveryOptions": [
+         {
+          "title": "Kostenloser Versand",
+          "estimatedCost": {
+           "amount": "0.0",
+           "currencyCode": "CHF"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "buyerIdentity": {
+      "countryCode": "CH"
+     }
+    },
+    "userErrors": [],
+    "warnings": []
+   }
+  }
+ },
+ "variant": "gid://shopify/ProductVariant/55728148054401"
+}

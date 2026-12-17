@@ -1,0 +1,605 @@
+{
+ "stand": "2026-12-17 ~13:35 UTC",
+ "quelle": "CJ /logistic/freightCalculate CN->DE, quantity 1, Hauptkonto, 3 Aufrufe",
+ "produkte": {
+  "abendkleid-sirene": {
+   "vid": "2605310132541637500",
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 8.25,
+     "totalPostageFee": 8.25,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 8.63,
+     "totalPostageFee": 10.01,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0.8,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 10.41,
+     "totalPostageFee": 10.41,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 9.18,
+     "totalPostageFee": 10.56,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0.8,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 7.12,
+     "totalPostageFee": 10.62,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 9.5,
+     "totalPostageFee": 10.88,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0.8,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 11.1,
+     "totalPostageFee": 11.1,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 8.01,
+     "totalPostageFee": 12.01,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Ordinary VIP",
+     "logisticPrice": 6.53,
+     "totalPostageFee": 12.33,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-8"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 8.5,
+     "totalPostageFee": 12.5,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 7.96,
+     "totalPostageFee": 13.76,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "CJPacket EQ Ordinary",
+     "logisticPrice": 7.99,
+     "totalPostageFee": 13.79,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-12"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 8.01,
+     "totalPostageFee": 13.81,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket YT Ordinary",
+     "logisticPrice": 8.08,
+     "totalPostageFee": 13.88,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-8"
+    },
+    {
+     "logisticName": "CJPacket Ordinary F",
+     "logisticPrice": 8.13,
+     "totalPostageFee": 13.93,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "6-11"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 14.01,
+     "totalPostageFee": 14.01,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Super Pure Electricity",
+     "logisticPrice": 14.01,
+     "totalPostageFee": 14.01,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 8.28,
+     "totalPostageFee": 14.08,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket EQ Sensitive",
+     "logisticPrice": 8.49,
+     "totalPostageFee": 14.29,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-14"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 8.5,
+     "totalPostageFee": 14.3,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 8.78,
+     "totalPostageFee": 14.58,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Clothing Line",
+     "logisticPrice": 8.78,
+     "totalPostageFee": 14.58,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 9.55,
+     "totalPostageFee": 15.35,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 9.92,
+     "totalPostageFee": 15.72,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 9.94,
+     "totalPostageFee": 15.74,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 10.57,
+     "totalPostageFee": 16.37,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 11.17,
+     "totalPostageFee": 16.97,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 11.46,
+     "totalPostageFee": 17.26,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 12.93,
+     "totalPostageFee": 18.73,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 13.75,
+     "totalPostageFee": 19.55,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "smartwatch-pro": {
+   "vid": "1629381857571778560",
+   "linien": [
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 7.09,
+     "totalPostageFee": 7.09,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 6.64,
+     "totalPostageFee": 7.68,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0.8,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 6.35,
+     "totalPostageFee": 10.35,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 10.91,
+     "totalPostageFee": 10.91,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 5.71,
+     "totalPostageFee": 11.51,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 5.88,
+     "totalPostageFee": 11.68,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket EQ Sensitive",
+     "logisticPrice": 6.31,
+     "totalPostageFee": 12.11,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-14"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 6.6,
+     "totalPostageFee": 12.4,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 6.87,
+     "totalPostageFee": 12.67,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 7.23,
+     "totalPostageFee": 13.03,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 8.11,
+     "totalPostageFee": 13.91,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 9.48,
+     "totalPostageFee": 15.28,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 10.24,
+     "totalPostageFee": 16.04,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "15-35"
+    }
+   ]
+  },
+  "geburtsstein-armband": {
+   "vid": "2606070406141608800",
+   "linien": [
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 4.71,
+     "totalPostageFee": 4.71,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 4.88,
+     "totalPostageFee": 4.88,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 5.18,
+     "totalPostageFee": 5.18,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 5.08,
+     "totalPostageFee": 5.92,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0.8,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 5.12,
+     "totalPostageFee": 5.96,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0.8,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 5.14,
+     "totalPostageFee": 5.98,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0.8,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 4.49,
+     "totalPostageFee": 7.99,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 4.66,
+     "totalPostageFee": 8.66,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 9.06,
+     "totalPostageFee": 9.06,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 5.08,
+     "totalPostageFee": 9.08,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Ordinary VIP",
+     "logisticPrice": 4.25,
+     "totalPostageFee": 10.05,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-8"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 4.34,
+     "totalPostageFee": 10.14,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket EQ Ordinary",
+     "logisticPrice": 4.6,
+     "totalPostageFee": 10.4,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-12"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 4.63,
+     "totalPostageFee": 10.43,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Ordinary F",
+     "logisticPrice": 4.67,
+     "totalPostageFee": 10.47,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "6-11"
+    },
+    {
+     "logisticName": "CJPacket YT Ordinary",
+     "logisticPrice": 4.69,
+     "totalPostageFee": 10.49,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-8"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 4.72,
+     "totalPostageFee": 10.52,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 4.83,
+     "totalPostageFee": 10.63,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 4.88,
+     "totalPostageFee": 10.68,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket EQ Sensitive",
+     "logisticPrice": 5.0,
+     "totalPostageFee": 10.8,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-14"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 5.0,
+     "totalPostageFee": 10.8,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 5.09,
+     "totalPostageFee": 10.89,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 5.12,
+     "totalPostageFee": 10.92,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 5.33,
+     "totalPostageFee": 11.13,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 6.24,
+     "totalPostageFee": 12.04,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 6.65,
+     "totalPostageFee": 12.45,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 7.42,
+     "totalPostageFee": 13.22,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 8.7,
+     "totalPostageFee": 14.5,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0,
+     "logisticAging": "4-7"
+    }
+   ]
+  }
+ }
+}
