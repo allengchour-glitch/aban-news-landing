@@ -3213,3 +3213,6 @@ gid://shopify/Product/16807783104903	ok	Triple-Camera RC-Drohne YT150 mit Hinder
 gid://shopify/Product/16807790576007	ok	Alkalien-Batterie-Ladegerät 4-Schlitz, 1,5 V
 gid://shopify/Product/16807928725895	ok	5-Zoll-FPV-Rahmen für Racing-Drohnen
 gid://shopify/Product/16809345253767	nicht-versendbar	Drohne mit Doppel-Kamera und bürstenlosem Motor
+gid://shopify/Product/16807928398215	ok	Dreiblatt-Propeller 5,1 Zoll für FPV-Drohnen · 4 Stück
+gid://shopify/Product/16807928562055	ok	Propellerschutz für 5-Zoll-FPV-Drohnen · 4 Stück
+gid://shopify/Product/16809311895943	ok	Schwebender Lautsprecher mit Magnetfluid
