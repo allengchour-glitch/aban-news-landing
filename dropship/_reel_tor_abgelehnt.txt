@@ -236,3 +236,5 @@ FE861B45-FC43-4FE0-8EA5-A9140C9E25D1	2026-12-17	schnitt 3: UNGEEIGNET: kein saub
 1730134185349746688	2026-12-17	schnitt 3: UNGEEIGNET: nur 4.5 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 1718164388227584000	2026-12-17	DAUER 5.7 s
 1697138214642921472	2026-12-17	JURY 3.83: Das Video zeigt unklare, verwackelte Handlungen beim Auspacken statt des fertigen Lichts und enthält in der oberen Zeile
+2409170331481618800	2026-12-17	JURY 6.83: Das Video wirkt unprofessionell und unaufgeräumt, da das Produkt auf Kartons in einem unruhigen Umfeld gefilmt wurde. Di
+1764967025803276288	2026-12-17	schnitt 3: UNGEEIGNET: nur 4.6 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel

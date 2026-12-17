@@ -82,7 +82,7 @@ def schlusskarte(produkte, bilder):
         y0 = 420 + t.height + 60             # 30.09.: direkt unter dem Bild (feste 1350 liessen eine Lücke von ~330 px)
         for j, zl in enumerate(zeilen[:2]):
             d.text((mx, y0 + j * 46), zl, font=fn, fill=WEISS, anchor="mm")
-        d.text((mx, y0 + 46 * min(2, len(zeilen)) + 50), f"CHF {p['preis']}", font=ImageFont.truetype(F_BOLD, 62), fill=GOLD, anchor="mm")
+        d.text((mx, y0 + 46 * min(2, len(zeilen)) + 50), f"CHF {p['preis']}", font=ImageFont.truetype(F_BOLD, 62 if n <= 2 else 44), fill=GOLD, anchor="mm")
     d.text((W / 2, 150), "L U X E S T Y L E", font=ImageFont.truetype(F_SERIF, 58), fill=GOLD, anchor="mm")
     d.text((W / 2, 1600), "luxestyle.ch  ·  Link in Bio", font=ImageFont.truetype(F_BOLD, 52), fill=WEISS, anchor="mm")
     # 30.09.: NICHT «Versand aus der Schweiz» — CJ-Ware kommt aus China (2–4 Wochen); die Regel steht in jeder Caption
