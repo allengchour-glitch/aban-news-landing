@@ -128,6 +128,10 @@ PRUEFUNGEN = [
     ("HAUTPFLEGE-MASKEN", [NODE, "automation/hautpflege_masken_wache.mjs"], "wache", "hautpflege_masken_wache.mjs"),
     # 16.12.2026: Kanarien des Importer-Mappers (u. a. Masken: «Hyaluron Tuchmaske»/«LED Gesichtsmaske» bleiben, «FFP2 Atemschutzmaske»/«Halloween Gruselmaske» raus); Exit 1 = Regel kaputt.
     ("CAT-TAGS-TEST", [NODE, "automation/cat_tags.mjs", "--test"], "exit", "--test"),
+    # 17.12.2026 Merchant «image_too_small»: Regel waehlen() (Variantenbild < 500 px, POD/DRAFT/Ledger ausgenommen) + Importer-Nachlauf verdrahtet; Klassenzähler lebend/tot.
+    ("VARIANTENBILD-500-TEST", ["python3", "automation/variantenbild_500.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("VARIANTENBILD-NACHLAUF-TEST", [NODE, "automation/lib/variantenbild_nachlauf_test.mjs"], "exit", "_test.mjs"),
+    ("MERCHANT-KLASSEN-TEST", ["python3", "automation/merchant_sperren_klassen.py", "--selbsttest"], "exit", "--selbsttest"),
     # 15.12.2026: sichtbarer deutscher Theme-Text ohne fr-Übersetzung (13 Lücken am 15.12. geschlossen), nur melden.
     ("FR-THEME-TEST", ["python3", "tools/fr_theme_luecken.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MENUE-UNTERKAT-TEST", ["python3", "automation/menue_unterkat_ordnen.py", "--selbsttest"], "exit", "--selbsttest"),

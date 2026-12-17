@@ -7,6 +7,12 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 10:40 UTC · 🖼️ Merchant «Bild zu klein»: Variantenbilder gleich nach dem Import vergrössern (dropship/MERCHANT-1712.md)
+- HYPD neu gelesen: 262 gesperrte Angebote (16.12.: 126), davon 183 lebend (Variante da, ACTIVE, Google-Kanal). Neue Klasse image_too_small: 65 lebende Angebote an 4 CJ-Bekleidungsimporten desselben Morgens (Farbbilder 203–249 px).
+- Ursache: variantenbild_500.py lief nur im Tageslauf (Bulk ~16:30 UTC), Merchant sperrt nach Stunden; google_variantenbild_gross.py sieht nur product.feedback (die 4 standen dort nicht). Gleiche Lehre wie beim Overlay 16.12.: Merchant-Wahrheit ≠ product.feedback.
+- Getan: 13 Bilder gesichtet und per fileUpdate auf 600 px gebracht → 65/65 Varianten ≥ 500 px READY. Quelle: Importer-Nachlauf lib/variantenbild_nachlauf.mjs (je Produkt, abgekoppelt, 150 s Wartezeit) + stündlich `variantenbild_500.py --frisch 30` (fixer_keepalive). Wächter merchant_sperren_klassen.py → Ampel MERCHANT-SPERREN (lebend getrennt von tot).
+- ⚠️ fixer_keepalive (Bash-Schleife) und laufende CJ-Runner greifen die Änderung erst nach einem Neustart. Nachmessung 19.12. per HYPD.
+
 ## 2026-12-17 13:30 UTC · 🎬 Reel-Nachschub: Teilrettung bei Fremdtext + weitere CJ-Videos + Ampel VIDEO-NACHSCHUB (dropship/REEL-NACHSCHUB-1712.md)
 - **Gemessen:** 7 Motor-Läufe seit 16.12.: CJ gefragt 154 → mit Video 11 → ready 5. Grösster Verlust = «CJ hat kein Video» (~93 % der Fragen, kostet CJ-Punkte), danach Quellen-Urteile (Fremdtext/zu wenig sauberes Material).
 - **Teilrettung (schnitt.py v10):** Fremdtext nur in einem TEIL einer langen Einstellung warf die ganze Einstellung weg. Jetzt nur, wenn kein textfreier Zuschnitt hilft: Strecken ≥ 1,2 s, deren Bilder im 0,5-s-Raster ALLE OCR-sauber sind (kein einziges Wort), Heuristik < 20 %, 0,2 s Abstand. **Nie bei Heuristik-Verdacht «ohne lesbares Latein»** (OCR-sauber beweist dort nichts — 62AEAE43 zeigte ein halbtransparentes «…ping.com»-Wasserzeichen) und nie bei Logo.

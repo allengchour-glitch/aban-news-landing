@@ -1,6 +1,6 @@
 # Merchant-Sperren 17.12.2026 (Free Listings CH)
 
-Quelle: HYPD `merchant_center_list_disapproved_products`, Konto 5797470070, 2 Seiten (250 + Rest), Folge-Token am Ende leer = vollständig. 632 Zeilen (de+fr) = **262 Angebote** (16.12.: 214 Zeilen / 126 Angebote). Stand 17.12. 10:31 UTC → `dropship/_merchant_sperren_stand.json` (überschreibt den Stand vom 16.12., der liegt im Bericht `MERCHANT-SPERREN-1612.md`). Im Merchant wurde nichts geschrieben, am Google-Kanal auch nicht.
+Quelle: HYPD `merchant_center_list_disapproved_products`, Konto 5797470070, 3 Seiten à ≤ 250 (Prüfer 17.12.: 632 Zeilen passen nicht in «2 Seiten»), Folge-Token am Ende leer = vollständig. 632 Zeilen (de+fr) = **262 Angebote** (16.12.: 214 Zeilen / 126 Angebote). Stand 17.12. 10:31 UTC → `dropship/_merchant_sperren_stand.json` (überschreibt den Stand vom 16.12., der liegt im Bericht `MERCHANT-SPERREN-1612.md`). Im Merchant wurde nichts geschrieben, am Google-Kanal auch nicht.
 
 Lebend/tot je Angebot gegen den Shop abgeglichen (`automation/merchant_sperren_klassen.py`):
 - **lebend** = Variante existiert, Produkt ACTIVE, im Google-Kanal. Nur diese Angebote sind Arbeit am Shop.

@@ -22203,3 +22203,8 @@ gestreifter-kissenbezug-mit-fransen-611500	2603270315161611800	16	7.20	ok	landes
 lassiger-kapuzenpullover-mit-uberschnittenen-a-629900	2607150642391620500	16	11.16	ok	landeseite
 locker-sitzender-strick-cardigan-mit-rundhals-625400	2608060741351626200	16	11.61	ok	landeseite
 damen-freizeit-hemd-set-aus-baumwoll-mix-610900	2608040751511611600	16	10.24	ok	landeseite
+geblumtes-minikleid-mit-v-ausschnitt-615300	2608091151131616500	16	7.99	ok	landeseite
+mundspul-und-dental-pflegetabletten-639400	2608091355301630000	0	-	KEINE CH-Option → DRAFT	landeseite
+bedrucktes-kurzarm-t-shirt-kleid-fur-damen-627900	2608090928101628400	16	9.29	ok	landeseite
+vintage-skinny-jeans-im-american-style-628900	2608100131491629600	16	12.10	ok	landeseite
+vintage-blue-rose-bestickte-jeans-627500	2608060345251628700	16	12.50	ok	landeseite
