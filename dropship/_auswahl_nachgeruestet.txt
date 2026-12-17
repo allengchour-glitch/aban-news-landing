@@ -5334,3 +5334,5 @@
 16810803233159	Grösse:5:5	2026-12-17	c-klemmzange-aus-kohlenstoffstahl-cd7099
 16810800808327	Farbe:2:2	2026-12-17	multifunktionstool-mit-kreuz-und-schlitzschrau-ab3318
 16810781475207	Farbe:3:3	2026-12-17	magnetizer-und-demagnetizer-19-29-40-mm-55f04b
+16811164402055	Farbe:5:5	2026-12-17	wasserfeste-thermo-ski-handschuhe-mit-fleece-617900
+16811064787335	Farbe:5+Grösse:5:25	2026-12-17	kinder-fusssocken-winter-fleece-620700
