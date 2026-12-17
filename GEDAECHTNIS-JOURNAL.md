@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 08:10 UTC · 🎬 Ads-Skripte umgesetzt + Kristall-SKU (wf_9971e0e6-c44)
+- Kristall-Set: Lieferung (CJ Set1, 8 Spitzen, 220 g) = Seite; nur SKU hiess «3-TEILIG» → live `LX-23-KRISTALL-SET-8-TEILIG`, Zuordnungszeile ergänzt (alte bleibt für Altbestellungen), Engine/Ampel/Lagerabgleich finden beide. `dropship/KRISTALL-SET-1712.md`.
+- Material: CJ hat für Wickel/Uhr/Kristall KEIN Video → 2 Foto-Reels (Wickel, Uhr; Tore ok, Jury 8,5/8,8, Hersteller «Dianpai» vom Zifferblatt retuschiert) als ready in reels_seed.csv; 2 IG-Karussells nur `hold` (Doppelpost-Regel Produkt: Reel zuerst). Uhr trägt Tag `rueckhol-0907` → Karussell-Poster sperrt sie. Kristall weggelassen (schon gepostet). `dropship/ADS-MATERIAL-1712.md`. Prüfer: 0 Befunde.
+
 ## 2026-12-17 07:40 UTC · 📢 «lerne von beste für ads» — `dropship/ADS-LERNEN-1712.md`
 - Workflow wf_acc5b67f-f39 (Meta-Bibliothek, vidIQ-Outlier, Google Shopping CH, Studien → Synthese → Kritiker). 10 Muster mit Quelle, 6 Skripte (Rizinus-Wickel, Kristall-Set, Automatik-Uhr; je Video + Karussell), Kanal-Reihenfolge Google gratis → Meta CHF 100 (nach Identitätsprüfung) → Shopping nur preislich konkurrenzfähige Artikel; TikTok vorerst nicht.
 - Kritiker korrigierte: Skripte setzten eigenes Filmen voraus (Verstoss Regel 06.10.) → auf CJ-Videos/Shopfotos umgeschrieben; «Gratisversand CH & LI» falsch (LI 14.90, kein Gratis); Valentinstag nur «bis 13.01. bestellen», kein Zustellversprechen; Wickel 4 Farben, «Rizinusöl nicht enthalten» Pflicht; Kristall-Set erfundene Masse gestrichen. Organische vidIQ-Outlier ≠ Anzeigen-Beleg.
