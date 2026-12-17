@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-17 · 🔬 Studie «mehr verkäufe» (Workflow wf_ed2d06c6-71e: 5 Späher, Synthese, Prüfer; nur gelesen)
+- GEMESSEN 28 T (Mensch): 1'453 Sitzungen → 67 Körbe (4,6 %) → 45 Kassen → 14 Käufe; Handy 80 % der Sitzungen, Kasse→Kauf 26 % (Desktop 50 %). Kollektions-Landungen 546→24→10→1 Kauf (Warenkorb-Quote wie Produkte; Leck sitzt an der Kasse); Startseite beste Korb-Quote 7,5 %, aber 6 von 7 Kassen brechen ab. Kanäle 30 T: ChatGPT 682 Sitzungen/7 Käufe, Google cpc 113/5 Körbe/0 Käufe, Bing 25/0, Pinterest/social 7.
+- NACHFRAGE (Keyword Planner CH/de): «geschenkideen» Dez 74'000 → Jan 22'200; Silvester-/Geschenk-Weihnachtsbegriffe −70…−97 % nach 28.12.; Januar-Spitzen: Luftbefeuchter 22'200, Thermounterwäsche 5'400, Handwärmer 5'400; Schmuck ganzjährig (ohrringe 5'400/114 Titel, halskette damen 1'900/305 Titel, CPC 1.90/2.63); Lücken ohne Ware: Airfryer 33'100, Heizdecke 2'400 (1 Titel), Wärmflasche (3), Jahresplaner (0).
+- PRÜFER-URTEIL: (1) Kasse/Handy messen vor Ändern — hält mit Änderung; (2) Kollektionen auf Produkte lenken — widerlegt (K1 umgesetzt); (3) Preisband CHF 15–30 + Bestseller-Reihe nur durch Umwidmen bestehender Reihen — hält mit Änderung; (4) Januar-Wechsel ab 27./28.12., nur Ware ohne Akku/Strom — hält mit Änderung; (5) Google-Kanal ändern — widerlegt (Schaufenster, PR-Pflicht); (6) Shop-Campaigns-Gebot — widerlegt (CAC 12/CHF 162 seit 02.12.). Pinterest-Werbung: jetzt nein (116 Sitzungen/120 T organisch, 0 Käufe; nie bezahlt getestet).
+
 ## 2026-12-17 · 📣 Google «Uhren-Test 1205» EINGESCHALTET (Betreiber «Ja einschalten» nach Offenlegung 97 Klicks / CHF 45.51 / 0 Conversions)
 - Angewendet 17.12. ~23:10 UTC: ENABLED, CHF 5/Tag, Ende 2026-12-31 (höchstens ca. CHF 70). Stopp: Erinnerung/Ads-Wache; bei weiteren CHF 30 ohne Warenkorb wieder PAUSED (Betreiber-Wort gilt dann als erledigt).
 
