@@ -11,6 +11,11 @@
 
 
 
+
+## 2026-12-17 15:50 UTC · 🚁 CJ-Tickets: LX1056/LX1058 versandt; LX1064/LX1066 auf CJPacket Sensitive Z umgebucht
+- T202612131732483771: CJ «versandt» (16.12.), API bestätigt SHIPPED für LX1056 (EQKPT8613703290YQ) und LX1058 (EQKPT8613727880YQ) → Betreiber schliesst das Ticket mit einem Dank.
+- T202612162151093351: LX1064 = SD2612160843060662000 → Sensitive Z, neu ZHPHD261217864772ML; LX1066 = SD2612162000260652000 → Sensitive Z, neu ZHPHD261217538165ML; keine Zusatzkosten (CJ 17.12. 14:44/14:48). Die Ampel-Warnung «Drohne über equick» muss mit der neuen Sendungsnummer aus der API verschwinden — beim nächsten Lauf prüfen.
+
 ## 2026-12-17 15:30 UTC · 🇩🇪 DE-Test vorbereitet, alles AUS (Workflow wf_e8d7683e-b3f, 7 Agenten, Prüfer 6/6 ok)
 - Shopify: Markt «Deutschland (Test)» DRAFT/enabled:false, EUR (fester Kurs 1.0723, Preise inkl. MWST), Katalog DRAFT mit leerer Publikation, Preisliste +19 %; Festpreise ,90 gehen auf Grow. Storefront-Probe: DE → CH/CHF, DE-Korb Menge 0. CH/LI-Tarife 111/111 gleich. Details/Rückweg `dropship/de-test-1712/shopify.md`, Bericht `dropship/DE-TEST-1712.md`, Prüfung `pruefung.md`.
 - Code: `automation/markt_de_sortiment.py` (Regel + Preis EUR, --plan 9'764 Produkte zugelassen, Tags NICHT gesetzt); `cj_order_engine.py` DE-Zweig hinter `dropship/_markt_de_aktiv.txt` + `_markt_de_ioss.json` (fehlen = DE wird nicht an CJ bestellt), CH-Pfad bitgleich (Mutationen rot).
