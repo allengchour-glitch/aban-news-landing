@@ -316,7 +316,7 @@ async function pinPlanen(k, body, ziel = '') {
 }
 
 const kandidaten = [], abgelehnt = new Map();
-const ZIEL = NUR_LISTE || 25;   // 23.09.: 5 · 12.10.2026: 25 — am 11.10. lehnte die Gemini-Jury alle 5 ab (Halloween-Titel passten nicht
+const ZIEL = NUR_LISTE || 80;   // 17.12.2026: 25 → 80. GEMESSEN: die ersten 25 Kandidaten der ersten Quelle (streetwear-grafik, BEST_SELLING) waren Hemden mit ausverkaufter günstigster Variante oder Jury-K.o. — bei JEDEM Lauf dieselben 25, «Kein Pin-Kandidat (25 geprüft)», die übrigen Quellen (hype-jetzt, bestseller, neu-eingetroffen …) wurden nie erreicht; 5 Pin-Slots blieben offen (Planer-Wache OHNE_BELEG pinterest). Die Schleife unten bricht beim ersten Treffer ab: ein grösseres Ziel kostet nur dann etwas, wenn die vorderen scheitern.    // 23.09.: 5 · 12.10.2026: 25 — am 11.10. lehnte die Gemini-Jury alle 5 ab (Halloween-Titel passten nicht
                                 // zum Bild), der Poster meldete Erfolg und schwieg 67 h. Urteile sind gecacht (_gemini_jury.tsv): Abgelehnte kosten nichts.
 for (const quelle of QUELLEN) {
   const d = await gql(`query($h:String!,$p:ID!){ collectionByHandle(handle:$h){ products(first:100, sortKey:BEST_SELLING){ nodes{

@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-17 · 🛍️ Shopify-Seite der 16 beworbenen Produkte gepimpt (Betreiber «shopyfi pimp google ads?», Prüfer KORRIGIERT)
+- Beide Kampagnen ENABLED + ELIGIBLE (GAQL), Konto ENABLED; Shopify-App-Meldungen «Problem mit Google Ads-Konto» (Ursache offen, Betreiber soll «In Google Ads überprüfen»-Text schicken) und «Google-Tags migrieren» (Betreiber: «Jetzt starten»; Theme hat keine eigenen Google-Tags → kein Duplikat; danach Kauf-Aufruf nachmessen).
+- Feed-Titel = SEO-Titel + Variantenname: 16/16 neu (ohne «| LuxeStyle CH»/Preis), custom_label_0 «ads-1712», Metafelder (gender/material/color) mit Beleg korrigiert, Alt-Texte Bild 1, Bildreihenfolge Ladestation und Perlenkette. Prüfer-Fund: Schreiben von seo.title löschte bei 10 Produkten die SEO-Beschreibung → aus Sicherung wiederhergestellt. **Lehre: productUpdate mit seo:{title} immer mit description mitschicken.**
+- Offen/Entscheid: Rizinusöl-Wickel trägt excluded_destination Shopping_ads (läuft nicht); Ladestation zeigt Fremdmarke MAXCO; Ohrstecker-Lieferumfang unklar; Perlenkette Modell 1 ohne Perlen; Fitness-Tracker-Text Rohdaten; Wolframring Bilder 513 px. Bericht `dropship/SHOPIFY-ADS-PIMP-1712.md`.
+
 ## 2026-12-17 · ✅ Ads Schritt 2 angewendet (Betreiber «ads freigeben»)
 - Alle 4 Entwürfe applied (210 Operationen, 0 Fehler): Produktfilter «Bessere Produkte 1712» (40 IDs, 0.18–0.37) und «Schmuck 1712» (35 IDs, 0.23–0.28), Rest ausgeschlossen; Negativlisten «Marken Ausschluesse 1712» (29) und «Schmuck Ausschluesse 1712» (96). Beide Kampagnen weiter PAUSED (GAQL zurückgelesen), CHF 5/Tag Budget-Objekt.
 - Tor zum Einschalten: Testkauf über echten Anzeigenklick (gclid) muss unter «Kauf» ankommen; nicht beide gleichzeitig; Stopp CHF 30 ohne Kauf. Einschalten ist ein eigener Entwurf + Betreiber-Wort.

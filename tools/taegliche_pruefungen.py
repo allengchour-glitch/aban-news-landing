@@ -161,6 +161,10 @@ PRUEFUNGEN = [
     # 17.12.2026: Bestand lesend — jede aktive Uhr (auch Neuimporte) ohne Wasseraussage oder mit Datenblatt-Beleg; ⚠️ zeigt Rest (Plan/von Hand/wartet CJ).
     # Geschrieben wird nur vom Tageslauf in fixer_keepalive.sh (--lauf SCHARF, CJ-Konto 2, Deckel 150 Abfragen; Tagesbericht dropship/UHREN-WASSER-1612.md, Lauf 17.12. dropship/UHREN-WASSER-1712.md).
     ("UHREN-WASSER", ["python3", "automation/uhren_wasser_beleg.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 Google-Ads-Wache (dropship/GOOGLE-ADS-LAUF-1712.md, tools/ads_wache.md): die Stopp-Rechnung (Kampagne >= CHF 30 ohne Kauf, Produkt >= CHF 8 ohne Warenkorb, Marken-Anteil, Laufzeit, Tracking)
+    # als Selbsttest mit Koedern + Gegenproben. Die LIVE-Auswertung braucht ein GAQL-Ergebnis aus HYPD (nur in Sitzungen): die Verbesserungsrunde fuehrt sie jede Runde aus, nicht dieser Tageslauf.
+    ("ADS-WACHE-TEST", ["python3", "automation/ads_wache_auswerten.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("ADS-WACHE-MUTATION", ["python3", "automation/ads_wache_auswerten.py", "--mutation"], "exit", "--mutation"),
     # 17.12.2026 Uhr oder Uhrenarmband (dropship/UHREN-ARMBAND-1712.md): Uhren hiessen «Wasserdichtes Herrenarmband», Uhrenarmbänder «Silikon-Armband» mit Tag uhren.
     # Regel data/uhren_titel_regel.json = lib/uhren_titel.mjs (Importer: fallenSicher + cj_category_fill). Wache liest nur: ⚠️ bei Uhrenarmband/-zubehör unter Tag uhren
     # oder Produkt der Uhren-Familie ohne Uhr-Wort (Tracker und bekannte Ausnahmen aus dropship/uhren-armband-1712/plan.json «offen» erlaubt), fail-closed.

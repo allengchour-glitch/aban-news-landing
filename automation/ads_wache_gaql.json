@@ -1,0 +1,32 @@
+{
+  "_doc": "Fertige GAQL-Abfragen und Schwellen der Google-Ads-Wache (17.12.2026). Nur LESEN. Aufruf nur in Sitzungen ueber HYPD google_ads_run_gaql (Konto 7198263241), nie aus Skripten. Ergebnisse als ein JSON (Schluessel unten) speichern und mit automation/ads_wache_auswerten.py DATEI auswerten. Lies tools/ads_wache.md.",
+  "konto": "7198263241",
+  "start": "2026-12-17",
+  "kampagnen": {"Bessere Produkte 1712": "24637553211", "Schmuck 1712": "24648692050"},
+  "kauf_aktion": "7840141331",
+  "schwellen": {
+    "kampagne_ohne_kauf_chf": 30,
+    "produkt_ohne_warenkorb_chf": 8,
+    "marken_anteil_max": 0.30,
+    "laufzeit_max_tage": 14,
+    "tracking_alter_max_stunden": 72
+  },
+  "muellfilter": {
+    "marken": ["apple","samsung","garmin","fitbit","xiaomi","huawei","anker","belkin","julius k9","hurtta","swatch","casio","amazon","temu","shein","galaxus","digitec","brack","galaxy","amazfit","steiff","hunter","fossil","parkside","decathlon","jack wolfskin","fjallraven","fjällräven","aliexpress","christ","pandora","swarovski","thomas sabo","rolex","omega","tissot","seiko","citizen","tag heuer"],
+    "muell": ["echtgold","585","750","925","diamant","brillant","gratis","kostenlos","gebraucht","reparatur","anleitung","selber machen","diy","pdf","ebay","kleinanzeigen","ricardo","tutti"]
+  },
+  "abfragen": {
+    "kampagne": "SELECT campaign.id, campaign.name, campaign.status, campaign.start_date, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM campaign WHERE campaign.id IN (24637553211, 24648692050) AND segments.date >= '2026-12-17'",
+    "produkt": "SELECT campaign.id, segments.product_item_id, segments.product_title, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.all_conversions FROM shopping_performance_view WHERE campaign.id IN (24637553211, 24648692050) AND segments.date >= '2026-12-17' AND metrics.cost_micros > 0 ORDER BY metrics.cost_micros DESC LIMIT 200",
+    "suchbegriff": "SELECT campaign.id, search_term_view.search_term, metrics.cost_micros, metrics.clicks, metrics.conversions FROM search_term_view WHERE campaign.id IN (24637553211, 24648692050) AND segments.date >= '2026-12-17' ORDER BY metrics.cost_micros DESC LIMIT 200",
+    "kauf_aktion": "SELECT conversion_action.id, conversion_action.name, conversion_action.status, conversion_action.tag_snippets, metrics.all_conversions FROM conversion_action WHERE conversion_action.id = 7840141331",
+    "kauf_aktion_hinweis": "conversion_last_received_request_date_time und conversion_last_conversion_date stehen im Konto-Zugriff der Aktion (HYPD zeigt sie als Felder der conversion_action-Zeile); in die Eingabe unter kauf_aktion.last_received / last_conversion uebertragen (ISO oder null)."
+  },
+  "eingabe_schema": {
+    "stand": "ISO-Zeit der Messung",
+    "kampagnen": [{"id":"24637553211","name":"","status":"ENABLED|PAUSED","start_date":"2026-12-17","cost_micros":0,"clicks":0,"impressions":0,"conversions":0.0}],
+    "produkte": [{"kampagne_id":"","item_id":"","cost_micros":0,"clicks":0,"conversions":0.0,"all_conversions":0.0}],
+    "suchbegriffe": [{"kampagne_id":"","term":"","cost_micros":0,"clicks":0}],
+    "kauf_aktion": {"last_received":null,"last_conversion":null}
+  }
+}

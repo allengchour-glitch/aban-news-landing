@@ -26,6 +26,7 @@ Sicherheitsregeln: Stopp-Datei dropship/_SOCIAL_STOPP → nichts planen, zukünf
 (ChatGPT, Autopilot) werden NIE angefasst, nur als Abstands-Hindernis gezählt. Nie ein Post ohne Planer-Quittung als «geplant» führen.
 Zeitumstellung: Zürich 25.10.2026 03:00 → 02:00 — Slots in der doppelten Stunde fallen weg (`mehrdeutig()`).
 """
+from collections import Counter
 import copy, csv, fcntl, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -1094,6 +1095,25 @@ def befunde_fuer(plan, planer, jetzt_utc):
     return b
 
 
+def massen_klasse(gruende):
+    """Klasse eines beanstandeten Slots nach dem ersten Grund (reine Funktion, 17.12.2026)."""
+    g = (gruende or [""])[0]
+    for muster, name in (("Preis veraltet", "Preis veraltet"), ("nicht kaufbar", "nicht kaufbar"), ("doppelt belegt", "doppelt belegt"),
+                         ("Social-Pause", "Pause"), ("Medium", "Medium"), ("Entwurf", "Entwurf"), ("Fehler", "Planer-Fehler"), ("fehlt", "Planer-Eintrag fehlt")):
+        if muster in g:
+            return name
+    return "sonstige"
+
+
+def massen_klassen(ziel, geplant_n):
+    """Teilt {slot: [Gründe]} in (gesperrt {slot: (klasse, gründe)}, erlaubt {slot: gründe}): gesperrt wird nur eine Klasse, die für sich
+    mehr als max(3, 10 %) der geplanten Slots trifft."""
+    schwelle = max(3, int(0.10 * geplant_n))
+    je = Counter(massen_klasse(g) for g in ziel.values())
+    gesperrt = {n: (massen_klasse(g), g) for n, g in ziel.items() if je[massen_klasse(g)] > schwelle}
+    return gesperrt, {n: g for n, g in ziel.items() if n not in gesperrt}
+
+
 def pruefen(notbremse=False):
     regeln = regeln_laden()
     try:
@@ -1129,17 +1149,26 @@ def pruefen(notbremse=False):
         plan_speichern(plan) if SCHARF else None
         return 0
     geplant_n = sum(1 for s in plan["slots"].values() if s["status"] == "geplant" and von_iso(s["termin_utc"]) > jetzt() + timedelta(minutes=10))   # Nenner = was geprüft wird (nur Zukunft)
-    if not (stopp or notbremse) and len(ziel) > max(3, int(0.10 * geplant_n)) and os.environ.get("VORLAUF_MASSE_OK") != "1":
-        # Massen-Schutz: ein einzelner Fehlalarm-Typ (Netz, Storefront-Aussetzer, neue Pause) darf nicht den halben Plan löschen. Jede Löschung
-        # verbrennt Video und Ware in den Ledgern dauerhaft.
-        meldung = f"{len(ziel)} von {geplant_n} Slots beanstandet (> max(3, 10 %)) → NICHTS gelöscht; prüfen mit --pruefen (DRY), dann VORLAUF_MASSE_OK=1"
-        print(f"⛔ PRUEFEN: {meldung}")
-        for n, gr in list(ziel.items())[:8]:
-            print(f"   {n}: {'; '.join(gr)[:140]}")
-        if SCHARF:
-            plan["pruefer_sperre"] = f"{iso(jetzt())} {meldung}"
-            plan_speichern(plan)
-        return 2
+    if not (stopp or notbremse) and os.environ.get("VORLAUF_MASSE_OK") != "1":
+        # 17.12.2026: Massen-Schutz JE KLASSE statt über alles. Gemessen: 6× «Preis veraltet» + 2× «nicht kaufbar» + 1 Doppelbelegung (je Klasse
+        # klein) summierten sich auf 9 > max(3, 10 %) = 7 → der Schutz sperrte ALLES; zwei Planer-Posts mit nicht mehr aktivem Produkt (YouTube,
+        # Planer-Wache INAKTIV) blieben über Stunden stehen. Ein Fehlalarm-Typ (Storefront-Aussetzer, neue Pause) trifft immer EINE Klasse und
+        # bleibt dort gesperrt; verschiedene kleine Klassen stapeln sich nicht mehr.
+        gesperrt, ziel = massen_klassen(ziel, geplant_n)
+        if gesperrt:
+            meldung = (f"{len(gesperrt)} von {geplant_n} Slots in zu grosser Klasse beanstandet ("
+                       + ", ".join(f"{k}: {n_}" for k, n_ in sorted(Counter(k for k, _ in gesperrt.values()).items()))
+                       + f"; Schwelle je Klasse > {max(3, int(0.10 * geplant_n))}) → diese NICHT gelöscht; prüfen mit --pruefen (DRY), dann VORLAUF_MASSE_OK=1")
+            print(f"⛔ PRUEFEN: {meldung}")
+            for n, (k, gr) in list(gesperrt.items())[:8]:
+                print(f"   {n}: {'; '.join(gr)[:140]}")
+            if SCHARF:
+                plan["pruefer_sperre"] = f"{iso(jetzt())} {meldung}"
+                plan_speichern(plan)
+            if not ziel:
+                return 2
+        elif SCHARF:
+            plan.pop("pruefer_sperre", None)
     for n, gr in ziel.items():
         print(f"{'LÖSCHE' if SCHARF else '[DRY] würde löschen'} {n}: {'; '.join(gr)}")
         if not SCHARF:
@@ -1372,6 +1401,16 @@ def selbsttest():
     ok(neue_eintraege(set(), [fremd], slot, regeln, datetime(2026, 10, 20, tzinfo=UTC)) == [], "fremder Entwurf darf nicht übernommen werden")
     # 12. Massen-Schutz: 5 von 20 Slots beanstandet → nichts löschen (Schwelle max(3, 10 %) = 3 ... hier 20 → 3)
     ok(len({str(i): 1 for i in range(5)}) > max(3, int(0.10 * 20)), "Massenschwelle rechnet falsch")
+    # 12b. 17.12.2026: Massen-Schutz je Klasse — 9 kleine Befunde in 3 Klassen (79 Slots, Schwelle 7) werden NICHT gesperrt; 8 gleichartige schon
+    z9 = {f"p{i}": [f"Preis veraltet (x{i}): Text 1 ≠ live 2"] for i in range(6)}
+    z9.update({"k1": ["Produkt a nicht kaufbar/nicht veröffentlicht"], "k2": ["Produkt b nicht kaufbar/nicht veröffentlicht"], "d1": ["Produkt 5 doppelt belegt: Ware schon in x"]})
+    g_, e_ = massen_klassen(z9, 79)
+    ok(not g_ and len(e_) == 9, f"gemischte kleine Klassen gesperrt: {g_}")
+    z8 = {f"p{i}": [f"Preis veraltet (x{i}): Text 1 ≠ live 2"] for i in range(8)}
+    z8["k1"] = ["Produkt a nicht kaufbar/nicht veröffentlicht"]
+    g_, e_ = massen_klassen(z8, 79)
+    ok(len(g_) == 8 and list(e_) == ["k1"], f"grosse Klasse nicht gesperrt / kleine nicht frei: {len(g_)} {list(e_)}")
+    ok(massen_klasse([]) == "sonstige" and massen_klasse(["Planer-Status Fehler"]) == "Planer-Fehler", "massen_klasse")
     # 13. Handle-Ableitung aus dem Produkt-Ledger
     ok(produkt_neu({"a"}) is not None, "produkt_neu läuft")
     # 14. Prüfung 18.10. (Runde 2): Schlüssel der Produktliste → Handles (pid per Cache, kein Netz), name: ohne Urteil

@@ -105,10 +105,14 @@ def zaehlen(zeilen, jetzt, gepostet=frozenset()):
     return z
 
 
-def luecke(cj, bild, aus, stunden=VORAUS_H, takt=None):
+def luecke(cj, bild, aus, stunden=VORAUS_H, takt=None, abzug=None, offen=None):
     """Fehlmenge im Zeitraum. Bild-Reels decken nur Kanäle, die nicht in `aus` stehen; CJ-Video-Reels decken jeden Kanal.
     Optimal und einfach: zuerst Bild auf die erlaubten Kanäle, CJ zuerst auf die gesperrten (die sonst nichts bekommen), Rest-CJ auf den Rest."""
     b = bedarf(stunden, takt)
+    if offen is not None:   # 17.12.2026: mit Planer ist der Bedarf = die OFFENEN Slots im Zeitraum (der Vorlauf schluckt jedes fertige Reel sofort, «ready 0» ist dort Sollzustand)
+        b = {k: int(offen.get(k, 0)) for k in b}
+    elif abzug:
+        b = {k: max(0, v - int(abzug.get(k, 0))) for k, v in b.items()}
     b_gesperrt = sum(v for k, v in b.items() if k in aus)
     b_erlaubt = sum(v for k, v in b.items() if k not in aus)
     bild_genutzt = min(bild, b_erlaubt)
@@ -116,6 +120,61 @@ def luecke(cj, bild, aus, stunden=VORAUS_H, takt=None):
     cj_gesperrt = min(cj, b_gesperrt)
     cj_erlaubt = min(cj - cj_gesperrt, rest_erlaubt)
     return (b_gesperrt - cj_gesperrt) + (rest_erlaubt - cj_erlaubt), sum(b.values())
+
+
+# ---------------------------------------------------------------- 17.12.2026: PLANER-LAGE (REEL-VORRAT-PLANER-1712.md)
+# Befund 17.12. 21:40 UTC: «ready 0 postbar · Lücke 5 · 24 h gepostet 37 von 9 ⚠️» — aber der 7-Tage-Planer (social_vorlauf.py, Metricool) hatte alle 49 Video-Slots
+# (tiktok 21 · youtube 14 · reel_igfb 14) bis 24.12. BELEGT, offene Slots nur bei Pins. «ready 0» ist dort der Sollzustand (der Vorlauf frisst jedes fertige Reel sofort
+# in einen Termin), und «gepostet» zählte PLANUNGSZEITEN (posted_at = Moment des Einplanens), nicht Veröffentlichungen: 37 statt 9 war die Auffüllung des Fensters.
+# Die Zeile misst deshalb gegen den Planer: Bedarf minus belegte Slots, «gelaufen» = Slots, deren Termin in den letzten 24 h lag, Warnung bei offenem Slot ≤ 24 h.
+PLAN_KANAL = {"tiktok": "tiktok", "youtube": "youtube", "reel_igfb": "instagram"}   # Planer-Format → Takt-Kanal (IG/FB = ein Slot)
+PLAN_PFAD = os.path.join(REPO, "dropship", "_vorlauf_plan.json")
+PLAN_MAX_ALTER_H = 6                                                               # älterer Planer-Stand → nicht verwenden (fail-open auf die alte Rechnung)
+
+
+def planer_lage(pfad=PLAN_PFAD, jetzt=None, stunden=VORAUS_H, tage=7):
+    """Lage der Video-Slots im Planer oder None (fehlt/unlesbar/älter als PLAN_MAX_ALTER_H → die alte Rechnung gilt):
+    {voraus: {kanal: belegte Slots in den nächsten `stunden`}, offen: {kanal: offene Slots in `tage`}, offen24: {kanal: offene Slots ≤ 24 h},
+     gelaufen24: {kanal: belegte Slots mit Termin in den letzten 24 h}, bis: späteste belegte Slot-Zeit (datetime) oder None, belegt: Anzahl belegter Zukunfts-Slots}."""
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        d = json.load(open(pfad, encoding="utf-8"))
+        slots = d.get("slots")
+        st = datetime.datetime.fromisoformat(str(d.get("stand", "")).replace("Z", "+00:00"))
+    except (OSError, ValueError, AttributeError):
+        return None
+    if not isinstance(slots, dict) or (jetzt - st).total_seconds() > PLAN_MAX_ALTER_H * 3600:
+        return None
+    L = {"voraus": {k: 0 for k in KANAELE}, "offen_h": {k: 0 for k in KANAELE}, "offen": {k: 0 for k in KANAELE}, "offen24": {k: 0 for k in KANAELE},
+         "gelaufen24": {k: 0 for k in KANAELE}, "fehler24": {k: 0 for k in KANAELE}, "bis": None, "belegt": 0, "jetzt": jetzt}
+    for v in slots.values():
+        kanal = PLAN_KANAL.get(v.get("format")) if isinstance(v, dict) else None
+        if not kanal:
+            continue
+        try:
+            t = datetime.datetime.fromisoformat(str(v.get("termin_utc", "")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        dt = (t - jetzt).total_seconds()
+        if v.get("status") == "geplant":
+            if 0 <= dt <= stunden * 3600:
+                L["voraus"][kanal] += 1
+            if -24 * 3600 <= dt < 0:
+                L["gelaufen24"][kanal] += 1
+            if dt >= 0:
+                L["belegt"] += 1
+                if L["bis"] is None or t > L["bis"]:
+                    L["bis"] = t
+        elif v.get("status") == "fehler" and -24 * 3600 <= dt < 0:      # Planer-Status «Fehler nach dem Termin» (z. B. YouTube-Quota) — kein Post, kein Vorrats-Mangel
+            L["fehler24"][kanal] += 1
+        elif v.get("status") in ("offen", "fehlt"):
+            if 0 <= dt <= stunden * 3600:
+                L["offen_h"][kanal] += 1
+            if 0 <= dt <= tage * 86400:
+                L["offen"][kanal] += 1
+            if 0 <= dt <= 24 * 3600:
+                L["offen24"][kanal] += 1
+    return L
 
 
 def index_alter_h(pfad=VIDEO_INDEX, jetzt=None):
@@ -161,27 +220,43 @@ def bild_tagesbedarf(pfad=NETZE_AUS, jetzt=None, takt=None):
         return None
 
 
-def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None, index_h=None, bild_bedarf=None):
+def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None, index_h=None, bild_bedarf=None, planer=None):
     soll24 = sum(bedarf(24, takt).values())
-    ist24 = sum(z["gepostet"].values())
     cj = z["cj"] + z["sonst"]
-    fehl, bed = luecke(cj, z["bild"], aus, stunden, takt)
+    if planer:      # 17.12.2026: gegen den 7-Tage-Planer messen (s. PLANER-LAGE), «gepostet» = Planungszeiten ist dort keine Veröffentlichung
+        gez = dict(planer["gelaufen24"])
+        fehl, bed = luecke(cj, z["bild"], aus, stunden, takt, offen=planer["offen_h"])
+        offen24 = sum(planer["offen24"].values())
+        soll24 = sum(planer["gelaufen24"].values()) + sum(planer["fehler24"].values()) or soll24   # Soll = Slots, die in den letzten 24 h fällig waren (Raster), nicht die Takt-Rechnung
+        offen7 = sum(planer["offen"].values())
+    else:
+        gez = z["gepostet"]
+        fehl, bed = luecke(cj, z["bild"], aus, stunden, takt)
+        offen24 = offen7 = None
+    ist24 = sum(gez.values())
     zu_wenig = ist24 < MIN_ANTEIL * soll24
     index_alt = index_h is not None and index_h > INDEX_MAX_H
     # 16.12.2026 (Auftrag «Bild-Reel-Vorrat»): Vorrat an Bild-Reels muss ≥ 1 Tagesbedarf sein — die 12-h-Lücke allein meldete erst, wenn es schon brannte.
-    bild_knapp = bild_bedarf is not None and z["bild"] < bild_bedarf
-    warn = fehl > 0 or zu_wenig or index_alt or bild_knapp
+    # Mit Planer: ein leerer Bild-Vorrat ist nur dann ein Mangel, wenn der Planer offene Video-Slots hat (sonst frisst der Vorlauf jedes Reel sofort, «0» ist Sollzustand).
+    bild_knapp = bild_bedarf is not None and z["bild"] < bild_bedarf and (offen7 is None or offen7 > 0)
+    kurz = bool(planer) and (planer["bis"] is None or (planer["bis"] - planer["jetzt"]).total_seconds() < 24 * 3600)   # Planer läuft trocken (Horizont < 24 h)
+    fehler24 = sum(planer["fehler24"].values()) if planer else 0
+    warn = fehl > 0 or zu_wenig or index_alt or bild_knapp or bool(offen24) or kurz or fehler24 > 0
     haken = not warn and ist24 >= soll24        # 08.12.2026: Haken nur bei erreichtem Soll UND ohne Warnung (eine ⚠️-Zeile trägt nie einen Haken)
-    je_kanal = " · ".join(f"{k} {v}" for k, v in z["gepostet"].items())
+    je_kanal = " · ".join(f"{k} {v}" for k, v in gez.items())
     teile = [f"ready {cj + z['bild']} postbar (cj {cj} · bild {z['bild']})" + (f" + {z['tot']} Zombie(s), Medium schon gepostet" if z["tot"] else ""),
-             f"Bedarf {stunden} h {bed}" + (f" → Lücke {fehl}" if fehl else " gedeckt"),
-             f"24 h gepostet {ist24} von {soll24}" + (" ✓" if haken else f" ⚠️ unter {round(MIN_ANTEIL * 100)} %" if zu_wenig else "") + f" ({je_kanal})"]
+             f"Bedarf {stunden} h {bed}" + (f" → Lücke {fehl}" if fehl else " gedeckt" + (" (Planer)" if planer else "")),
+             f"24 h {'gelaufen (Planer)' if planer else 'gepostet'} {ist24} von {soll24}" + (" ✓" if haken else f" ⚠️ unter {round(MIN_ANTEIL * 100)} %" if zu_wenig else "") + f" ({je_kanal})"]
+    if planer:
+        bis = planer["bis"].strftime("%d.%m. %H:%M") if planer["bis"] else "—"
+        teile.append(f"Planer {planer['belegt']} Slots belegt bis {bis} UTC · offen 7 T {offen7}" + (f" · offen ≤ 24 h {offen24} ⚠️" if offen24 else "") + (" · Horizont < 24 h ⚠️" if kurz else "") +
+                     (f" · Planer-Fehler 24 h {fehler24} ⚠️ ({' · '.join(f'{k} {v}' for k, v in planer['fehler24'].items() if v)}; Metricool-Meldung im Planer lesen)" if fehler24 else ""))
     if aus:
         teile.append("Bild-Reels nicht auf " + "/".join(sorted(aus)) + (f" ({grund})" if grund else ""))
     if "instagram" in aus and cj < bedarf(stunden, takt)["instagram"]:
         teile.append("IG/FB hängt allein an CJ-Video-Reels (Quelle leer) → Betreiber: Bild-Reels auch auf Facebook/Instagram?")
     if bild_bedarf is not None:
-        teile.append(f"Bild-Vorrat {z['bild']} " + (f"< Tagesbedarf {bild_bedarf} ⚠️" if bild_knapp else f"≥ Tagesbedarf {bild_bedarf}"))
+        teile.append(f"Bild-Vorrat {z['bild']} " + (f"< Tagesbedarf {bild_bedarf} ⚠️" if bild_knapp else f"< Tagesbedarf {bild_bedarf}, aber Planer voll (gewollt)" if z["bild"] < bild_bedarf else f"≥ Tagesbedarf {bild_bedarf}"))
     if deckel:
         teile.append(f"Bild-Deckel heute {deckel[0]} ready/{deckel[1]} Renders")
     if index_alt:
@@ -438,6 +513,52 @@ def test():
                              "d": {"format": "reel_igfb", "status": "offen", "termin_utc": "2026-12-30T06:20:00Z"},
                              "e": {"format": "tiktok", "status": "offen", "termin_utc": "2026-12-18T06:20:00Z"}}}, open(p, "w"))
         gleich("offene Video-Slots: nur offen, nur youtube/reel_igfb, nur Zukunft ≤ 7 T", video_slots_offen(p, jv), {"youtube": 1, "reel_igfb": 0})
+
+    # 17.12.2026 PLANER-LAGE (Befund: ready 0 bei vollem 7-Tage-Planer war Fehlalarm; «gepostet» zählte Planungszeiten)
+    jp = datetime.datetime(2026, 12, 17, 21, 40, tzinfo=datetime.timezone.utc)
+
+    def _slot(fmt, status, std):   # std = Stunden relativ zu jp
+        return {"format": fmt, "status": status, "termin_utc": (jp + datetime.timedelta(hours=std)).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    voll = {"slots": {"a": _slot("tiktok", "geplant", 10), "b": _slot("youtube", "geplant", 2), "c": _slot("reel_igfb", "geplant", 100),
+                      "d": _slot("tiktok", "geplant", -3), "e": _slot("youtube", "fehler", -5), "f": _slot("reel_igfb", "geplant", -20),
+                      "g": _slot("pin", "offen", 5), "h": _slot("tiktok", "geplant", -30), "i": _slot("tiktok", "geplant", 120)},
+            "stand": "2026-12-17T21:30:00Z"}
+    with tempfile.TemporaryDirectory() as d:
+        pp = os.path.join(d, "plan.json")
+        json.dump(voll, open(pp, "w"))
+        L = planer_lage(pp, jp)
+        gleich("Planer: belegt in 12 h", L["voraus"], {"instagram": 0, "tiktok": 1, "youtube": 1})
+        gleich("Planer: gelaufen 24 h (nur geplant, Zeitfenster) / Fehler 24 h", (L["gelaufen24"], L["fehler24"]),
+               ({"instagram": 1, "tiktok": 1, "youtube": 0}, {"instagram": 0, "tiktok": 0, "youtube": 1}))
+        gleich("Planer: Pins zählen nicht, nichts offen; Horizont = späteste belegte Zeit; 5 belegte Zukunfts-Slots", (sum(L["offen"].values()), L["bis"].day, L["belegt"]), (0, 22, 4))
+        json.dump(dict(voll, stand="2026-12-17T10:00:00Z"), open(pp, "w"))
+        gleich("Planer-Stand älter als 6 h → None (alte Rechnung, fail-open)", planer_lage(pp, jp), None)
+        open(pp, "w").write("kaputt")
+        gleich("Planer unlesbar → None", planer_lage(pp, jp), None)
+        gleich("Planer fehlt → None", planer_lage(os.path.join(d, "nichts.json"), jp), None)
+        json.dump({"slots": {"a": _slot("youtube", "offen", 3), "b": _slot("tiktok", "offen", 30), "c": _slot("tiktok", "fehlt", 6), "x": _slot("tiktok", "geplant", 200)},
+                   "stand": "2026-12-17T21:30:00Z"}, open(pp, "w"))
+        Lo = planer_lage(pp, jp)
+        gleich("offene Slots: 12 h / 24 h / 7 T", (Lo["offen_h"], Lo["offen24"], Lo["offen"]),
+               ({"instagram": 0, "tiktok": 1, "youtube": 1}, {"instagram": 0, "tiktok": 1, "youtube": 1}, {"instagram": 0, "tiktok": 2, "youtube": 1}))
+    PL = {"voraus": {"instagram": 0, "tiktok": 1, "youtube": 1}, "offen_h": {k: 0 for k in KANAELE}, "offen": {k: 0 for k in KANAELE}, "offen24": {k: 0 for k in KANAELE},
+          "gelaufen24": {"instagram": 2, "tiktok": 3, "youtube": 2}, "fehler24": {k: 0 for k in KANAELE}, "bis": jp + datetime.timedelta(days=7), "belegt": 49, "jetzt": jp}
+    z0 = {"cj": 0, "bild": 0, "sonst": 0, "tot": 0, "gepostet": {"instagram": 16, "tiktok": 6, "youtube": 15}}      # Lage 17.12. 21:40 (37 «gepostet» = Planungszeiten)
+    alt = zeile(z0, {"instagram", "youtube"}, "", takt=T, bild_bedarf=7)
+    gleich("Gegenprobe: ohne Planer (alte Rechnung) warnt die Lage 17.12. (Fehlalarm)", alt.startswith("⚠️"), True)
+    neu = zeile(z0, {"instagram", "youtube"}, "", takt=T, bild_bedarf=7, planer=PL)
+    gleich("mit vollem Planer: ready 0 ist Sollzustand → still, Haken (7 von 7), kein «37»", (neu.startswith("REEL-VORRAT"), "7 von 7 ✓" in neu, "37" in neu), (True, True, False))
+    gleich("… Bild-Vorrat 0 wird als gewollt benannt, nicht als ⚠️", ("aber Planer voll (gewollt)" in neu, "Tagesbedarf 7 ⚠️" in neu), (True, False))
+    gleich("offener Slot ≤ 24 h → ⚠️", zeile(z0, {"instagram"}, "", takt=T, planer=dict(PL, offen24={"instagram": 0, "tiktok": 1, "youtube": 0})).startswith("⚠️"), True)
+    po = dict(PL, offen_h={"instagram": 0, "tiktok": 2, "youtube": 0}, offen={"instagram": 0, "tiktok": 2, "youtube": 0})
+    gleich("2 offene Slots in 12 h, Vorrat 0 → Lücke 2 + ⚠️", ("Lücke 2" in zeile(z0, {"instagram"}, "", takt=T, planer=po), zeile(z0, {"instagram"}, "", takt=T, planer=po).startswith("⚠️")), (True, True))
+    gleich("2 offene Slots in 12 h, Vorrat 2 CJ → gedeckt", "Lücke" in zeile(dict(z0, cj=2), {"instagram"}, "", takt=T, planer=po), False)
+    gleich("offene Slots + Bild-Vorrat < Tagesbedarf → ⚠️ Bild-Mangel zählt wieder", "Tagesbedarf 7 ⚠️" in zeile(dict(z0, cj=9), {"instagram"}, "", takt=T, bild_bedarf=7, planer=po), True)
+    sh = zeile(z0, {"instagram"}, "", takt=T, planer=dict(PL, bis=jp + datetime.timedelta(hours=10)))
+    gleich("Planer-Horizont < 24 h → Zeile ⚠️ + «Horizont»", (sh.startswith("⚠️"), "Horizont < 24 h ⚠️" in sh), (True, True))
+    sf = zeile(z0, {"instagram"}, "", takt=T, planer=dict(PL, fehler24={"instagram": 0, "tiktok": 0, "youtube": 1}))
+    gleich("Planer-Fehler 24 h (Köder: YouTube-Quota) → Zeile ⚠️ mit Kanal", (sf.startswith("⚠️"), "Planer-Fehler 24 h 1 ⚠️ (youtube 1" in sf), (True, True))
+    gleich("planer=None → Zeile unverändert wie vor 17.12.", zeile(z9, {"instagram"}, "", takt=T, planer=None), s9)
     print("TEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"BESTANDEN ({n[0]} Prüfungen)"))
     return 1 if f else 0
 
@@ -463,7 +584,7 @@ def main(argv):
     except OSError:
         gepostet = frozenset()
     print(zeile(zaehlen(zeilen, jetzt, gepostet), aus, grund, bild_deckel_heute(jetzt=jetzt), index_h=index_alter_h(jetzt=jetzt),
-                bild_bedarf=bild_tagesbedarf(jetzt=jetzt)))
+                bild_bedarf=bild_tagesbedarf(jetzt=jetzt), planer=planer_lage(jetzt=jetzt)))
     return 0
 
 
