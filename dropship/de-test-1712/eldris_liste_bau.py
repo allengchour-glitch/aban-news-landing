@@ -15,7 +15,7 @@ W="luxestyle.ch – Germany (online)"
 # handle -> (name, description, category, variants)
 T={
 "2-teiliges-leinen-set-provence-hemd-wide-leg-hose":("Women's two-piece set, shirt and wide-leg trousers","Women's two-piece set of a V-neck shirt and wide-leg trousers in a cotton-linen blend.","Apparel – women's sets","sizes S–3XL, 6 colours"),
-"abendkleid-sirene-high-slit-meerjungfrau-mit-schleppe":("Women's mermaid evening dress with side slit","Women's floor-length mermaid-cut evening dress with high side slit and train, made of polyester.","Apparel – women's dresses","sizes S–XL, 2 colours"),
+"abendkleid-sirene-high-slit-meerjungfrau-mit-schleppe":("Women's mermaid evening dress with side slit","Women's mermaid-cut evening dress with high side slit and train, made of polyester.","Apparel – women's dresses","sizes S–XL, 2 colours"),
 "armellose-strickweste-mit-rundhalsausschnitt-633100":("Women's sleeveless knitted vest","Women's sleeveless round-neck knitted vest; main fibre stated by supplier as milk fibre.","Apparel – women's knitwear","sizes S–XXL, 5 colours"),
 "herren-leinenhose-lino-locker-atmungsaktiv":("Men's loose-fit linen trousers","Men's long casual trousers with a loose fit in a linen-cotton blend.","Apparel – men's trousers","sizes S–3XL, 8 colours"),
 "polka-dot-retro-kleid-daisy-deep-v-mit-schleife":("Women's polka-dot dress with V-neck","Women's polka-dot dress with deep V-neck and bow detail, made of polyester.","Apparel – women's dresses","sizes S–XL, 4 colours"),
