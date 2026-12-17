@@ -1,10 +1,12 @@
-# Auswahl nachrüsten — scharf 2026-12-17 22:10 UTC
+# Auswahl nachrüsten — scharf 2026-12-17 23:11 UTC
 
-umgebaut: 7 · MANUELL: 553 · Fehler: 0
+umgebaut: 0 · MANUELL: 555 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Cosmos Star Projektor (`cosmos-star-projektor-9ce0bd`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- 15W WiFi Smart LED Lampe RGB Weiss (`15w-wifi-smart-led-lampe-rgb-weiss-749504`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Kaschmirschal für Damen (`kaschmirschal-fur-damen-016832`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Warmer Damen-Schal aus Imitationskaschmir (`warmer-damen-schal-aus-imitationskaschmir-205760`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Plaid-Schal mit Fransen – Regenbogen-Design (`plaid-schal-mit-fransen-regenbogen-design-764864`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
