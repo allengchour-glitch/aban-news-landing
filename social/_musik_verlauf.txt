@@ -791,3 +791,4 @@
 2026-12-17T02:28:21.000Z	luxe-epic-winter.wav	5.25	schmuck	bildreel-automatik-mechanik-uhr-fur-herren-40-mm-774080	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-17T02:29:51.000Z	luxe-epic-glamour.wav	37.54	schmuck	bildreel-vollautomatische-diamant-mechanik-uhr-hohles-z-671168	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-17T04:26:00.654Z	luxe-epic-warm.wav	28.8	home	cjreel-2407250600171612400	stimme:nein	anteil		ab:A
+2026-12-17T04:36:27.585Z	luxe-epic-trailer.wav	44.5	gadget	cjreel-1723526037079859200	stimme:nein	anteil		ab:B

@@ -3240,3 +3240,9 @@ gid://shopify/Product/15496263762305	ok	Magnetisches Ladekabel für Smart Device
 gid://shopify/Product/15496373141889	ok	Kupfer-Magnetarmband für Herren
 gid://shopify/Product/15496377860481	ok	Magnetarmband aus Kupfer
 gid://shopify/Product/15496377958785	ok	Magnetarmband aus rotem Kupfer
+gid://shopify/Product/15496379138433	ok	Magnetisches Armband aus Rotkupfer im Retro-Stil
+gid://shopify/Product/15500940902785	ok	Microbial Hormone 4-in-1 Flüssig-Foundation
+gid://shopify/Product/15501001621889	ok	Farbwechselnde Flüssig-Foundation
+gid://shopify/Product/15502147846529	ok	Medizinisches ID-Armband mit Magnetverschluss
+gid://shopify/Product/15503026618753	ok	Lederarmband mit Tiermotiv und Magnetverschluss
+gid://shopify/Product/15503127118209	ok	Geflochtenes Lederarmband mit Magnetverschluss
