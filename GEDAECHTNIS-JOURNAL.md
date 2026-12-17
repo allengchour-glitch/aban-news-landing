@@ -20,6 +20,9 @@
 
 
 
+## 2026-12-17 · 📣 Google «Uhren-Test 1205» EINGESCHALTET (Betreiber «Ja einschalten» nach Offenlegung 97 Klicks / CHF 45.51 / 0 Conversions)
+- Angewendet 17.12. ~23:10 UTC: ENABLED, CHF 5/Tag, Ende 2026-12-31 (höchstens ca. CHF 70). Stopp: Erinnerung/Ads-Wache; bei weiteren CHF 30 ohne Warenkorb wieder PAUSED (Betreiber-Wort gilt dann als erledigt).
+
 ## 2026-12-17 · 📣 Google «Uhren-Test 1205» (24606001564): Wiedereinschalten angefragt, NICHT angewendet
 - Betreiber «push ads für verkäufe» → «ja» auf «Uhren-Test 1205 mit CHF 5/Tag bis 31.12. wieder einschalten». Angewendet: Budget 20 → 5, Enddatum 2026-12-31 (zurückgelesen). Enable-Entwurf ns7aez7gr1dj202wmjm2jwndbs8m8bm5 validiert, NICHT freigegeben: GEMESSEN 30 T = 9'293 Impressionen, 97 Klicks, CHF 45.51, 0 Conversions (Stoppregel CHF 30 ohne Warenkorb schon überschritten). Offene Frage an den Betreiber, ob trotzdem an.
 - Neuer Wunsch «mach andere produkten auch, gute sachen was die leute suchen»: Nachfrage messen (Suchvolumen) vor jedem neuen Budget.

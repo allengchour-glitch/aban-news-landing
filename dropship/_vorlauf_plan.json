@@ -1891,16 +1891,16 @@
   "reel_igfb-20261218T1115": {
    "basis_utc": "2026-12-18T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (22:39 UTC)",
+   "grund": "Vorrat leer (22:56 UTC)",
    "handle": "weitbeinige-hose-mit-kariertem-viskose-fleece-655500",
    "handles": [
     "pid:16808301789575",
     "weitbeinige-hose-mit-kariertem-viskose-fleece",
     "weitbeinige-hose-mit-kariertem-viskose-fleece-655500"
    ],
-   "letzter_versuch": "2026-12-17T22:39:50Z",
+   "letzter_versuch": "2026-12-17T22:55:52Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T22:39:50Z",
+   "reserviert_um": "2026-12-17T22:55:52Z",
    "status": "offen",
    "termin_utc": "2026-12-18T11:15:00Z",
    "versuche": 0
@@ -3160,16 +3160,16 @@
   "tiktok-20261223T1905": {
    "basis_utc": "2026-12-23T19:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (automatik-mechanik-uhr-fur-herren-40-mm-774080): Text 23.90 ≠ live 26.90–26.90",
+   "grund": "Vorrat leer (22:56 UTC)",
    "handle": "automatik-mechanik-uhr-fur-herren-40-mm-774080",
    "handles": [
     "automatik-mechanik-uhr-fur-herren-40-mm",
     "automatik-mechanik-uhr-fur-herren-40-mm-774080",
     "pid:16808321352071"
    ],
-   "letzter_versuch": "2026-12-17T02:40:26Z",
+   "letzter_versuch": "2026-12-17T22:56:04Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T02:40:26Z",
+   "reserviert_um": "2026-12-17T22:56:04Z",
    "status": "offen",
    "termin_utc": "2026-12-23T19:05:00Z",
    "versuche": 0
@@ -3548,7 +3548,7 @@
   "youtube-20261219T0620": {
    "basis_utc": "2026-12-19T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (22:39 UTC)",
+   "grund": "Vorrat leer (22:55 UTC)",
    "handle": "klemmbausteine-blumenstrauss-mit-holzsockel-694144",
    "handles": [
     "klemmbausteine-blumenstrauss-mit-holzsockel",
@@ -3559,9 +3559,9 @@
    "letzter_versuch": "2026-12-17T22:55:41Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-17T22:55:41Z",
-   "status": "reserviert",
+   "status": "offen",
    "termin_utc": "2026-12-19T06:20:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "youtube-20261219T1505": {
    "basis_utc": "2026-12-19T15:05:00Z",
@@ -3765,6 +3765,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T22:55:41Z",
+ "stand": "2026-12-17T22:56:12Z",
  "version": 1
 }
