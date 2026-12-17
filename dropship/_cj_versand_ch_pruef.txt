@@ -22332,3 +22332,6 @@ gedruckte-wandtapete-b29efc	0C1F723F-A0D0-45C6-B323-04886EE55A36	16	7.12	ok	land
 bohemian-elefanten-wandteppich-7f9811	97F2BB34-002B-42E2-9743-3609F2F5A618	16	8.73	ok	landeseite
 take-me-to-paradise-wandteppich-659db0	4559E75C-32AB-473F-B193-148FEFE40B4F	16	8.92	ok	landeseite
 business-rucksack-mit-laptopfach-628200	2505200339291628400	16	12.89	ok	landeseite
+minimalistische-weltkarten-wanddeko-aef811	06834F22-A2EC-4FC6-A63D-B2F01E75FA31	16	9.47	ok	landeseite
+multifunktionale-canvas-kameratasche-618300	2505190533431618600	16	19.59	ok	landeseite
+mosaik-wandteppich-hindi-elefant-b59b3b	281468FF-2334-4DD9-8CD3-363BF69B4788	16	7.62	ok	landeseite
