@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-17T02:27Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-17T03:49Z
 
-Aktive gescannt: 56 · ohne Kategorie: 56 · heute gesetzt: 53 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 91 · ohne Kategorie: 91 · heute gesetzt: 88 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- herzformiger-zircon-stud-fur-bauchnabel-664300 · Schmuck → Apparel & Accessories > Jewelry
-- 925-sterling-silver-herzformiges-zirkonia-armb-607700 · Schmuck → Apparel & Accessories > Jewelry
-- turkisgruner-herzhalsring-mit-pave-steinen-631600 · Schmuck → Apparel & Accessories > Jewelry
-- goldener-drachen-3d-spiegel-630800 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- hochtaillierte-fleece-gefullte-tummy-control-s-656200 · Trend-Produkt → Apparel & Accessories > Clothing
+- pvc-rohrschneider-42-mm-aus-edelstahl-fd17ae · Werkzeug & Heimwerken → Hardware > Tools
+- sneaker-outdoor-casual-mit-schnurung-724352 · Herrenschuhe → Apparel & Accessories > Shoes
+- weibliches-retro-slim-lederarmband-fur-apple-w-473856 · Uhren → Apparel & Accessories > Jewelry > Watches
+- dessertteller-10-zoll-hochschale-687488 · Werkzeug & Heimwerken → Hardware > Tools
+- sneaker-mit-mesh-obermaterial-und-gummisohle-f60fe9 · Herrenschuhe → Apparel & Accessories > Shoes
 
