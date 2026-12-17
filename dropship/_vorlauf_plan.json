@@ -2853,12 +2853,12 @@
     "pid:1436972490697084928",
     "pid:16807270744455"
    ],
-   "letzter_versuch": "2026-12-17T21:48:50Z",
+   "letzter_versuch": "2026-12-17T22:03:15Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T21:48:50Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-17T22:03:15Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-18T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261218T1205": {
    "basis_utc": "2026-12-18T12:05:00Z",
@@ -3764,6 +3764,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T21:56:24Z",
+ "stand": "2026-12-17T22:03:15Z",
  "version": 1
 }
