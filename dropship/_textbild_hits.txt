@@ -21251,3 +21251,9 @@ gid://shopify/Product/16808672821639	139->3	Verstellbares Nylon-gewebtes Uhrenar
 gid://shopify/Product/16808677114247	49->0	Worker-Stiefel – Atmungsaktiv & wasserdicht
 gid://shopify/Product/16808690057607	18->0	Multifunktionaler Schlüsselring aus Rindsleder
 gid://shopify/Product/16808703721863	14->0	Projektor V6 950S – 300 ANSI-Lumen
+gid://shopify/Product/16808732918151	29->1	Atmungsaktive Krabbelschuhe mit rutschfester Sohle
+gid://shopify/Product/16808749302151	39->0	Buchstaben Outdoor-Casual-Schuhe für Kinder
+gid://shopify/Product/16808755233159	123->2	Hundewintermantel – dicke, winddichte Polyesterjacke
+gid://shopify/Product/16808768405895	52->0	Bunter Mandala-Schal 147 × 72 cm
+gid://shopify/Product/16808779284871	40->0	Mohiarschal für Herbst & Winter
+gid://shopify/Product/16808786002311	94->1	Langer Wollschal mit Quaste
