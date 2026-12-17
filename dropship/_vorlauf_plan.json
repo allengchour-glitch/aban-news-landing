@@ -1507,10 +1507,10 @@
   "pin-20261223T2050": {
    "basis_utc": "2026-12-23T20:50:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (21:01 UTC)",
-   "letzter_versuch": "2026-12-17T21:00:56Z",
+   "grund": "Vorrat leer (21:17 UTC)",
+   "letzter_versuch": "2026-12-17T21:16:37Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T21:00:56Z",
+   "reserviert_um": "2026-12-17T21:16:37Z",
    "status": "offen",
    "termin_utc": "2026-12-23T20:50:00Z",
    "versuche": 0
@@ -3735,6 +3735,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T21:01:22Z",
+ "stand": "2026-12-17T21:17:01Z",
  "version": 1
 }
