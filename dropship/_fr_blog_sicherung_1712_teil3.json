@@ -1,0 +1,56 @@
+{
+ "stand": "2026-12-17",
+ "zweck": "FR-Werte VOR der Handübersetzung der 10 Blog-Artikel Teil 3 (translations(locale:fr) frisch gelesen)",
+ "ressourcen": {
+  "gid://shopify/Article/1001546613121": {
+   "handle": "gua-sha-richtig-anwenden-anleitung",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001793585537": {
+   "handle": "fussballtrikot-groesse-material-pflege-2026",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001799123329": {
+   "handle": "damenuhren-2026-elegante-uhren-ratgeber",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001927115137": {
+   "handle": "modellbau-fur-einsteiger-das-richtige-set-werkzeug",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001935602049": {
+   "handle": "hautpflege-routine-2026-die-richtige-reihenfolge-schritt-fur-schritt",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001936126337": {
+   "handle": "gaming-setup-fur-einsteiger-die-richtige-grundausstattung",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1015830708615": {
+   "handle": "roecke-fuer-maenner-guide",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001926984065": {
+   "handle": "kaffeemuhle-kaufen-scheiben-oder-kegelmahlwerk",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1016232018311": {
+   "handle": "luftreiniger-test-worauf-du-beim-kauf-achten-solltest",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001922003329": {
+   "handle": "wohnen-gemutlich-einrichten-deko-tipps-fur-jeden-raum",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  }
+ }
+}

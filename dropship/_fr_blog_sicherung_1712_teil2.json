@@ -1,0 +1,56 @@
+{
+ "stand": "2026-12-17",
+ "zweck": "FR-Werte VOR der Handübersetzung der 10 Blog-Artikel Teil 2 (translations(locale:fr) frisch gelesen)",
+ "ressourcen": {
+  "gid://shopify/Article/1001921970561": {
+   "handle": "bettwasche-ratgeber-material-grosse-pflege",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001546514817": {
+   "handle": "geschenke-fuer-frauen-2026-schweiz",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001924723073": {
+   "handle": "luftbefeuchter-ratgeber-gesunde-raumluft-fur-winter-buro",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001546547585": {
+   "handle": "geschenke-fuer-kaffeeliebhaber",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001936093569": {
+   "handle": "winter-warme-zuhause-heizdecke-kuscheldecke-co-richtig-wahlen",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001547071873": {
+   "handle": "trockene-heizungsluft-winter-luftbefeuchter",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001442836865": {
+   "handle": "silk-pillowcase-bringt-sie-wirklich-was-dermatologen-test-2026",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001494020481": {
+   "handle": "atherische-ole-guide-schweiz",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001546056065": {
+   "handle": "beste-aroma-diffuser-2026-kaufratgeber-schweiz",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001546416513": {
+   "handle": "galaxy-projektor-sternenhimmel-lampen-test",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  }
+ }
+}

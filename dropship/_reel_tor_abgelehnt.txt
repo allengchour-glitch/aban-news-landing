@@ -202,3 +202,4 @@ F04B7D2F-7CBF-4E0A-9AA9-70F16302F623	2026-12-16	JURY 7.17: Die Caption spricht v
 2046435049419857921	2026-12-17	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Fremdpreis (£3); eingebranntes Logo/Einschub bei [22, 62, 60, 438]; eingebranntes Logo/Einschub bei [90, 68, 52, 174]; eingebranntes Logo/Einschub bei [104, 256, 24, 128]; eingebranntes Logo/Ei
 2057386528494886913	2026-12-17	schnitt 3: UNGEEIGNET: nur 1.3 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 4AC66384-EAEF-48DE-80B3-CCC411B7251C	2026-12-17	BILDPREIS 5.90 ≠ Caption 25.90
+2505280728591610800	2026-12-17	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Textzeilen in 29% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht))
