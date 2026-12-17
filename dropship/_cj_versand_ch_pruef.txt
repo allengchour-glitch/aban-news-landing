@@ -22032,3 +22032,5 @@ eleganter-plisseerock-mit-fliessendem-fall-623400	2608080122061624100	16	8.54	ok
 faltbarer-untersetzer-mit-sonnenblumenmuster-601500	2608090631431602300	16	13.03	ok	landeseite
 festlicher-patchwork-rock-in-rot-606500	2608080023451608500	16	9.63	ok	landeseite
 midi-rock-mit-elastischem-bund-605500	2608071518531606700	16	8.35	ok	landeseite
+sneaker-schaumreiniger-mit-burste-600300	2608090804421600900	3	7.19	ok	landeseite
+vintage-leopardenprint-midi-kleid-612700	2608071454521613300	16	11.64	ok	landeseite
