@@ -1,10 +1,28 @@
-# Auswahl nachrüsten — scharf 2026-12-17 13:15 UTC
+# Auswahl nachrüsten — scharf 2026-12-17 15:21 UTC
 
-umgebaut: 1 · MANUELL: 539 · Fehler: 0
+umgebaut: 10 · MANUELL: 557 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Hollow Sports Luminous Herren-Uhr (`hollow-sports-luminous-herren-uhr-605700`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Business-Quarz-Uhr für Herren, braunes Leder (`business-quarz-uhr-fur-herren-braunes-leder-532288`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Männeruhr 3-dimensionales Hohlrad, 47 mm, 12 mm dick (`manneruhr-3-dimensionales-hohlrad-47-mm-12-mm-231424`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Leder-Uhr mit Goldakzenten – Schwarz/Blau (`leder-uhr-mit-goldakzenten-schwarz-blau-624700`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Lumen Multi-Funktion Herrenquarzuhr (`lumen-multi-funktion-herrenquarzuhr-171840`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Quadratischer Perlenarmband – Doppelstacking (`quadratischer-perlenarmband-doppelstacking-483456`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Seitenschneider aus Kohlenstoffstahl (`seitenschneider-aus-kohlenstoffstahl-12d82a`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Heissklebestifte hitzebeständig · 10 Stück (`heissklebestifte-hitzebestandig-10-stuck-593152`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Bandeinfasser A10 für Industrienähmaschinen (`bandeinfasser-a10-fur-industrienahmaschinen-9ea7c3`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Schneiderschere mit Goldgriff (`schneiderschere-mit-goldgriff-ed5dff`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Schwarze Ansteckbrosche mit Fliege (`schwarze-ansteckbrosche-mit-fliege-768640`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Bohrer aus HSS mit Drehkopf (`bohrer-aus-hss-mit-drehkopf-894958`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Toiletten-Bidet aus Plastik (`toiletten-bidet-aus-plastik-7097c8`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Präzisionsschraubendreher-Set für Handyreparatur (`prazisionsschraubendreher-set-fur-handyreparat-893696`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Multifunktionales Spirit Level für Rahmenhänger (`multifunktionales-spirit-level-fur-rahmenhange-e03abb`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Automatischer Regenschutz für zwei Personen (`automatischer-regenschutz-fur-zwei-personen-627700`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Durchsichtiger Acryl-Formkasten für Kerzen (`durchsichtiger-acryl-formkasten-fur-kerzen-170560`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Makeup Brush Set 10 Stück (`makeup-brush-set-10-stuck-670400`): Titel verspricht «10 Stück», CJ führt 5 Einzelvarianten → Titel prüfen (Mensch)
 - Multifunktionale lange Clutch Damen Geldbörse (`multifunktionale-lange-clutch-damen-geldborse-ce8bdc`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Mini Kartenhalter aus Rinderleder (`mini-kartenhalter-aus-rinderleder-771392`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Elefanten-Design Münzgeldbörse aus Leder (`elefanten-design-munzgeldborse-aus-leder-041408`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
@@ -29,7 +47,7 @@ umgebaut: 1 · MANUELL: 539 · Fehler: 0
 - Weihnachtliche Spieluhr Telefonzelle (`weihnachtliche-spieluhr-telefonzelle-777920`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Weihnachtliche Kissenhülle mit Schneeflocke (`weihnachtliche-kissenhulle-mit-schneeflocke-805248`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Weihnachtsfigur alter Mann ohne Gesicht (`weihnachtsfigur-alter-mann-ohne-gesicht-52fdd8`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
-- LED-Neonleuchte Doppelherz mit USB und Batteriefach (`led-neonleuchte-doppelherz-mit-usb-und-batteri-611904`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- LED-Neonleuchte Doppelherz mit USB und Batteriefach (`led-neonleuchte-doppelherz-mit-usb-und-batteri-611904`): nicht mehr aktiv
 - Weihnachtstischläufer aus Baumwolle und Leinen (`weihnachtstischlaufer-aus-baumwolle-und-leinen-021595`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Rote Flanell-Partyhüte mit Streifen (`rote-flanell-partyhute-mit-streifen-29cd21`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Weihnachtstischdecke 2,75 m (`weihnachtstischdecke-2-75-m-094400`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
