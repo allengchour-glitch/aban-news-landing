@@ -17,10 +17,10 @@ Auftrag des Betreibers: «lerne von beste für ads». Ich habe nur gelesen. Am S
 
 | Produkt | Handle | Preis | Medien | Video | Hinweis |
 |---|---|---|---|---|---|
-| Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken | `rizinusol-wickel-wiederverwendbar-bauch-nacken` | Einzelwickel CHF 16.90–17.90, **Set Bauch + Nacken CHF 22.90**; Farben Rosa/Khaki, Verschluss Klett/Knöpfe/Gummiband | 31 | **nein**, nur Bilder | Tags `mengenrabatt-a`, `nachfrage-liebling`. Ohne Streichpreis |
-| Kristallspitzen-Set 8-teilig in Holzbox | `kristallspitzen-set-8-teilig-holzbox` | CHF 29.90, eine Variante | 5 | **nein** | Handkuratiert. Die SEO-Beschreibung sagte früher «Heilsteine» (`BESTELLUNG-1020-KRISTALL-SET.md`), den Stand vor dem Einsatz prüfen. Tag `swiss-brand`: in Werbung **kein** «Swiss/Schweizer Marke» |
+| Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken | `rizinusol-wickel-wiederverwendbar-bauch-nacken` | Einzelwickel CHF 16.90–17.90, **Set Bauch + Nacken CHF 22.90**, Nackenwickel CHF 16.90; **4 Farben** Khaki/Weiss/Rosa/Schwarz (Schwarz nur Klett/Set/Nacken), Verschluss Klett/Knöpfe/Gummiband; 22 Varianten | 31 | **nein**, nur Bilder | **Rizinusöl ist NICHT enthalten** (steht so auf der Seite). Material laut Seite nur «Stoff». Mengenrabatt `mengenrabatt-a` = ab 2 Stück 5 %, ab 3 Stück 10 % (`HYPD-MESSUNG-1612.md`). Ohne Streichpreis |
+| Kristallspitzen-Set 8-teilig in Holzbox | `kristallspitzen-set-8-teilig-holzbox` | CHF 29.90, eine Variante | 5 | **nein** | Handkuratiert. Steine laut Seite: Rosenquarz, Tigerauge, Citrin, Aventurin, Lapislazuli, Amethyst, Bergkristall, Obsidian; Set ca. 220 g; «als Dekoration gedacht». SEO-Text am 17.12. geprüft: kein «Heilstein» mehr. ⚠️ SKU heisst noch `LX-23-KRISTALL-SET-3-TEILIG` (vgl. #1020) — vor dem Einsatz Lieferanten-Artikel gegen «8-teilig» prüfen. Tag `swiss-brand`: in Werbung **kein** «Swiss/Schweizer Marke» |
 | Herren-Uhr mit Automatikwerk | `herren-uhr-mit-automatikwerk-614000` | CHF 43.90, 4 Farben (Goldweiss, Goldschwarz, Goldblau, Silberweiss) | 8 | **nein** | Seite am 16.12. überarbeitet (`UHREN-SEITEN-1612.md`): 3 ATM = spritzwassergeschützt, 30 Tage Rückgabe |
-| Armbanduhr «Rettangolo» – Rechteckig, Unisex | `armbanduhr-rettangolo-rechteckig-unisex` | CHF 17.90 | 10 | **ja, 1 Video** | Die einzige Uhr mit eigenem Video (siehe auch `ADS-TESTS-0512.md` §4) |
+| Armbanduhr «Rettangolo» – Rechteckig, Unisex | `armbanduhr-rettangolo-rechteckig-unisex` | CHF 17.90, 6 Farbvarianten | 10 | **ja, 1 Video** | Die einzige Uhr mit eigenem Video (siehe auch `ADS-TESTS-0512.md` §4) |
 
 **Folge:** Von den drei Topprodukten hat keines ein eigenes Video. Für Video-Werbemittel heisst das: CJ-Produktvideo holen (`cj_video_reel_engine.mjs` über die pid in der SKU) oder aus den Fotos schneiden (`automation/reel/anzeige_bauen.py`, `fotos_reel.py`). Karussells gehen sofort, die Bilder sind da.
 
@@ -34,8 +34,10 @@ Auftrag des Betreibers: «lerne von beste für ads». Ich habe nur gelesen. Am S
   - Free Vibes: 123 Tage, 10–17 s, ID 2043613469878157.
   - Candychristy: 90 Tage, 13 s, ID 1030363580033996.
 - GEMESSEN über die Meta-Werbebibliothek. Für CH gibt Meta keine Ausgaben an; eine lange Laufzeit ist ein Signal, kein Beweis.
+- ⚠️ PRÜFER: Drei handverlesene Beispiele, keine Stichprobe. «Ohne Gesicht und ohne Stimme» deckt sich zufällig mit unseren Hausregeln; dass gerade DAS den Erfolg trägt, ist nicht belegt.
 
 **2. Hand-Reveal in Sekunde 0. Im ersten Bild steht das Produkt, nie ein Logo.**
+- ⚠️ PRÜFER: Die drei Reels sind vidIQ-«Outlier» = ORGANISCHE Posts, keine Anzeigen; Outlier-Faktor sagt nichts über Kaufwirkung. Belegt ist nur die Google-ABCD-Empfehlung (QUELLE). Für uns: nur machbar, wenn ein CJ-Lieferantenvideo diese Szene enthält — eigene Hand-/Handyvideos hat der Betreiber am 06.10. abgelehnt, und wir haben die Ware nicht im Haus.
 - Das Produkt kommt aus der Tasche, dem Seidenpapier oder der Box.
   - @benlydesignwatch: 514.7K Aufrufe, 127.7× Median, https://www.instagram.com/reel/Dek4PQ5gdFm
   - @lalaofhearts: 906K, 47.5×, https://www.instagram.com/reel/Dgx_n49yyxg
@@ -47,6 +49,7 @@ Auftrag des Betreibers: «lerne von beste für ads». Ich habe nur gelesen. Am S
   - @time.erernalivy: 445.9K, 89.2×, https://www.instagram.com/reel/DdgJpVEp6x_
   - @its.so.honey: 1.8M, 147.3×, https://www.instagram.com/reel/DfHAuvjNHzW
 - Bei Uhren funktionieren 3–5 Makro-Details, danach die Uhr am Handgelenk (@watch.luca, 35 s, 23.2×).
+- ⚠️ PRÜFER: UNBELEGT als Werbemuster — nur organische Outlier, und «funktionieren» ist aus einem einzigen Beispiel geschlossen. Echt-Ton setzt eigenes Filmen voraus (nicht erlaubt/nicht möglich); CJ-Videos haben meist Musik statt Originalton. Nur verwenden, wenn der CJ-Clip den Ton mitbringt.
 
 **4. Der Empfänger des Geschenks als Hook.**
 - Beispiele: «Das perfekte Weihnachtsgeschenk für Mama gibt's ni–» (@herheateds, 863K, https://www.instagram.com/reel/Df4vg8Fq9FR) und «für Mama oder deine bessere Hälfte» (Candychristy, Meta 90 Tage).
@@ -56,6 +59,7 @@ Auftrag des Betreibers: «lerne von beste für ads». Ich habe nur gelesen. Am S
 - Der Name des Teils steht als Text im Bild, danach 1–2 s Handhabung (@blushbodylounge, 144.9K, 45.6×, https://www.instagram.com/reel/DgI-ySNSbAV).
 - Laut vidIQ zeigen 39 % der Videos zum Trend-Sound «original sound» (sundayeveninginc) ein Produkt-Set Teil für Teil.
 - Seifenfreund wirbt für Rizinusöl nur mit Inhaltsstoffen und Anwendung, 202 Tage (Meta-ID 1877627146256672).
+- ⚠️ PRÜFER: Die 39 % sind eine vidIQ-Zahl über ORGANISCHE Videos zu einem Sound (QUELLE, nicht nachgeprüft). Seifenfreund steht in §4 zugleich als Negativbeispiel («wirkend»-Häkchen, Anzeige 1690368188754549) — nur die Anzeige 1877627146256672 taugt als Vorbild, und auch die nur nach eigener Sichtung.
 
 **6. Katalog-Karussell: eine Karte pro Produkt mit eigener Schlagzeile und Preis.**
 - Traum von Rose: 190 Tage, 6 Karten (4694515527498909).
@@ -84,9 +88,11 @@ Auftrag des Betreibers: «lerne von beste für ads». Ich habe nur gelesen. Am S
 - Titel-Beispiele aus «rizinusöl wickel» CH: Vitalogen «Bio Rizinusöl Wickel, Bauchwickel Set …» auf Platz 1–2, Herbano «Rizinusöl Wickel-Set» CHF 59.90 auf Platz 3, techstudio CHF 89.
 - Die Uhren-Gewinner nennen Werk, Material, Wasserdichte und Armband; Markenuhren haben fast immer 5 Bilder und Sterne.
 - Unsere Preise: Median beim **1,50-fachen** des CH-Benchmarks, nur 8 von 250 Angeboten liegen darunter oder gleichauf. Die einzige gemeldete Uhr («Männliche Multifunktionsuhr Silber/Blau», 27.90 bei 26.63) liegt bei 1,05. GEMESSEN mit `merchant_center_get_price_competitiveness`, erste Seite.
-- Bei einem Median von 1,5 gewinnt Shopping-Werbung kaum Auktionen.
+  - ⚠️ PRÜFER: Die vollständige Messung (alle 4 Seiten, 468 Angebote) steht in `PREIS-BENCHMARK-1612.md`: 343 über Faktor 1,25, nur 8 Varianten senkbar. Diese Zahl ist massgeblich, nicht die erste Seite.
+- SETZUNG (nicht belegt): Bei einem Median von 1,5 gewinnt Shopping-Werbung kaum Klicks/Käufe. Der Preis wirkt auf Klick- und Kaufquote, nicht direkt aufs Gebot.
 
 **Dazu ein Befund zur Auktion:** Für «geschenk für frauen», «herrenuhr kaufen» und «schmuck online kaufen schweiz» lief zur Abfragezeit keine einzige Textanzeige (`serp_results` mit Anzeigen-Filter: `noAds: true`; nachts UTC, Desktop). Die Auktion ist dünn. Wir verlieren nicht am Gebot, sondern am Angebot und an der Messung.
+- ⚠️ PRÜFER: ÜBERDEHNT. Drei Abfragen, einmal, nachts UTC, Desktop, von einem Rechenzentrum aus — das zeigt nicht, wie die Auktion tagsüber auf dem Handy aussieht. «Dünn» und «wir verlieren nicht am Gebot» sind SETZUNG, keine Messung; der Uhrentest 05.12. lieferte bei Gebot 0.30 kaum aus (`ADS-TESTS-0512.md` §… «Hauptursache sehr wahrscheinlich das Gebot»).
 
 ---
 
@@ -94,43 +100,45 @@ Auftrag des Betreibers: «lerne von beste für ads». Ich habe nur gelesen. Am S
 
 Gemeinsame Regeln für alle sechs:
 - **Format:** 1080×1920, kein Voiceover, Text per PIL über `reel/overlay.py`, Hook höchstens 24 Zeichen in der Zone y 300–420 (`anzeige_bauen.py`), Musik aus `automation/music/` ohne die gesperrten Titel.
-- **Schlusskarte immer:** Produkt, **Live-Preis**, «TWINT · Klarna · Karte», «Gratisversand ab CHF 50 · CH & LI», **«Lieferung 10–20 Werktage»**, luxestyle.ch.
-- **Schlagzeile und Linkbeschreibung** (Muster 7) zum Beispiel: «CHF 22.90 · TWINT & Klarna · gratis ab CHF 50 · CH & LI».
+- **Material (PRÜFER):** Alle Bildspalten unten sind nur aus **CJ-Lieferantenvideos oder Shopfotos** zu bauen. Kein eigenes Filmen (Betreiber 06.10. «keine eigenen Gesichts-/Handyvideos»; Ware liegt nicht bei uns). Wo eine Szene im CJ-Clip fehlt → Foto mit Zoom (Ken Burns), «Hände»/«Klick-Ton» entfallen dann.
+- **Schlusskarte immer:** Produkt, **Live-Preis**, «TWINT · Klarna · Karte», «Gratisversand in der Schweiz ab CHF 50», **«Lieferung 10–20 Werktage»**, luxestyle.ch. (PRÜFER: korrigiert — Liechtenstein kostet CHF 14.90 ohne Gratisversand und braucht 15–45 Tage, Versandrichtlinie 17.12.; «CH & LI» darf nicht neben «gratis» stehen. Gratis gilt nach Abzug von Rabatten.)
+- **Schlagzeile und Linkbeschreibung** (Muster 7) zum Beispiel: «CHF 22.90 · TWINT & Klarna · Gratisversand CH ab CHF 50».
 - **Ehrliche Frist (Muster 9), SETZUNG:**
   - Weihnachten 2026 ist bei 10–20 Werktagen nicht mehr zu schaffen. **Keine Weihnachtsfrist werben.**
-  - Valentinstag (So 14.02.2027): 20 Werktage vor Fr 12.02. ergeben **Bestellschluss Mi 13.01.2027** (1 Tag Puffer).
-  - Muttertag (So 09.05.2027): Bestellschluss etwa **Di 06.04.2027** (Ostern 26.–29.03. mitgerechnet).
+  - Valentinstag (So 14.02.2027): 20 Werktage vor Fr 12.02. ergeben **Bestellschluss Mi 13.01.2027** (1 Tag Puffer). (PRÜFER nachgezählt: 14.01.–12.02. = 22 Werktage, passt.)
+  - Muttertag (So 09.05.2027): Bestellschluss etwa **Di 06.04.2027** (Ostern 26.–29.03. mitgerechnet; PRÜFER: Auffahrt Do 06.05.2027 ist auch frei, mit ihm bleiben 22 Werktage bis Fr 07.05., passt).
+  - PRÜFER: Die 10–20 Werktage sind laut Versandrichtlinie «Richtwerte, keine garantierten Zustelltermine». In Anzeigen darum «Bestellempfehlung bis …», nie «kommt garantiert an». Nur für Lieferungen in die Schweiz (LI 15–45 Tage).
   - Die Daten vor dem Einsatz gegen die Werktagsregel im Shop prüfen.
 
 ### 2.1 Rizinusöl-Wickel (CHF 16.90 einzeln, CHF 22.90 Set Bauch + Nacken)
 
-Keine Heilversprechen: Werbung nur mit Inhalt und Anwendung. Kein «entgiftet», «Lymphe», «gegen Blähungen», «Haarausfall» oder Ähnliches.
+Keine Heilversprechen: Werbung nur mit Inhalt und Anwendung. Kein «entgiftet», «Lymphe», «gegen Blähungen», «Haarausfall», «Detox», «entspannt», «Verdauung», «Leber», «Schlaf», «Wohlbefinden» oder Ähnliches — auch nicht als Frage oder Emoji. **Pflicht in jeder Rizinus-Anzeige: «Rizinusöl nicht enthalten»** (steht so auf der Produktseite; ohne den Satz ist der Preis gegen Sets mit Öl irreführend). Keine Körperpartie am Menschen zeigen (Bauch/Nacken) — das liest Meta schnell als Gesundheits-/Körperbild-Werbung (SETZUNG).
 
 **A · Video 15 s, «Set Teil für Teil» (Muster 2 + 5 + 3)**
 
 | Sekunde | Bild | Text-Overlay |
 |---|---|---|
 | 0,0–1,5 | Hände ziehen den gefalteten Wickel aus der Verpackung, Makro auf den Stoff | **«Was im Set steckt 👇»** |
-| 1,5–4,0 | Bauchwickel ausgebreitet, Hand zeigt die Klett- bzw. Knopfleiste | «1 · Bauchwickel – Klett, Knöpfe oder Gummiband» |
-| 4,0–6,5 | Nackenwickel, Hand legt ihn um eine Nackenrolle oder Büste (ohne Gesicht) | «2 · Nackenwickel» |
-| 6,5–9,0 | Makro Stoff und Naht, Wickel wird gefaltet | «Wiederverwendbar · Rosa oder Khaki» (Materialangabe nur, wenn das CJ-Datenblatt sie belegt) |
+| 1,5–4,0 | Bauchwickel ausgebreitet, Hand zeigt die Klett- bzw. Knopfleiste | «1 · Bauchwickel 24 × 48 cm – Klett, Knöpfe oder Gummiband» |
+| 4,0–6,5 | Nackenwickel flach ausgelegt (keine Büste/kein Körper) | «2 · Nackenwickel» |
+| 6,5–9,0 | Makro Stoff und Naht, Wickel wird gefaltet | «Wiederverwendbar · 4 Farben · ohne Öl» (Materialangabe über «Stoff» hinaus nur mit CJ-Beleg) |
 | 9,0–12,0 | Beide Teile nebeneinander, langsamer Zoom | «Set Bauch + Nacken · CHF 22.90» |
 | 12,0–15,0 | Schlusskarte | «TWINT · Klarna · Gratisversand ab CHF 50 · Lieferung 10–20 Werktage» |
 
 - **Hook:** «Was im Set steckt 👇». Varianten zum Testen (Muster 8): «Bauch + Nacken in einem Set», FR «Ce que contient le set 👇».
-- **Angebot:** Set CHF 22.90; Mengenrabatt laut Tag `mengenrabatt-a`, die Höhe vor dem Einsatz im Shop nachlesen.
+- **Angebot:** Set CHF 22.90; Mengenrabatt `mengenrabatt-a` = ab 2 Stück 5 %, ab 3 Stück 10 % (vor dem Einsatz im Shop gegenlesen). Das Set ist EIN Artikel, zählt also nicht als «2 Stück».
 - **CTA:** «Set ansehen» (Meta: «Jetzt einkaufen»).
-- **Ton:** Papier- und Stoffgeräusche plus ruhige Musik, Loop: das letzte Bild führt zum ersten zurück.
+- **Ton:** ruhige Musik aus `automation/music/` (Stoffgeräusche nur, wenn der CJ-Clip sie mitbringt), Loop: das letzte Bild führt zum ersten zurück.
 - **Material:** Bisher kein Video, daher erst CJ-Video über die pid prüfen. Ohne Video: ein Foto-Reel aus den 31 Bildern (Ken Burns).
 
 **B · Karussell, 5 Karten, «Welche Ausführung?» (Muster 6)**
-1. Hauptbild des Sets, Schlagzeile «Rizinusöl-Wickel · Bauch & Nacken», Linkbeschreibung «ab CHF 16.90 · TWINT & Klarna».
+1. Hauptbild des Sets, Schlagzeile «Rizinusöl-Wickel · Bauch & Nacken», Linkbeschreibung «ab CHF 16.90 · ohne Öl · TWINT & Klarna».
 2. Bauchwickel mit Klett, «Bauchwickel Klett · CHF 16.90».
 3. Bauchwickel mit Knöpfen, «Bauchwickel Knöpfe · CHF 17.90».
 4. Set Bauch + Nacken, «Set Bauch + Nacken · CHF 22.90».
-5. Vertrauenskarte (Grafik mit Text): «Gratisversand ab CHF 50 · CH & LI · Lieferung 10–20 Werktage · TWINT/Klarna».
+5. Vertrauenskarte (Grafik mit Text): «Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT/Klarna».
 
-Text zur Anzeige: «Wiederverwendbarer Wickel für deine Rizinusöl-Routine, in Rosa oder Khaki. Versand aus dem Lieferantenlager, Lieferung in 10–20 Werktagen.»
+Text zur Anzeige: «Wiederverwendbarer Wickel aus Stoff für deine Rizinusöl-Routine, in vier Farben. Rizinusöl ist nicht enthalten. Versand aus dem Lieferantenlager, Lieferung in 10–20 Werktagen.»
 
 ### 2.2 Uhren: Herren-Uhr mit Automatikwerk (CHF 43.90) und «Rettangolo» (CHF 17.90, mit Video)
 
@@ -140,11 +148,11 @@ Nicht erlaubt: «wasserdicht» (belegt sind nur 3 ATM, also spritzwassergeschüt
 
 | Sekunde | Bild | Text-Overlay |
 |---|---|---|
-| 0,0–1,0 | Hand zieht die Uhr aus der Jeanstasche bzw. vom Stoff (Foto-Schnitt mit Zoom, falls kein Clip vorhanden) | **«Ohne Batterie. ⚙️»** |
+| 0,0–1,0 | Uhr in Nahaufnahme (aus CJ-Clip; sonst Foto-Schnitt mit Zoom — kein eigenes Filmen) | **«Ohne Batterie. ⚙️»** |
 | 1,0–3,5 | Makro Zifferblatt mit Datumsfenster | «Automatikwerk · Datumsfenster» |
-| 3,5–6,0 | Makro Armband und Schliesse, wenn möglich mit Klick-Ton | «Gehärtetes Mineralglas» |
+| 3,5–6,0 | Makro Armband und Schliesse (Klick-Ton nur, wenn im CJ-Clip) | «Gehärtetes Mineralglas · Edelstahlarmband» (beides auf der Seite belegt) |
 | 6,0–8,5 | 4 Farben im harten Schnitt (je 0,6 s) | «4 Farben · CHF 43.90» |
-| 8,5–12,0 | Schlusskarte | «30 Tage Rückgabe · TWINT · Klarna · Lieferung 10–20 Werktage» |
+| 8,5–12,0 | Schlusskarte | «30 Tage Rückgabe · TWINT · Klarna · Lieferung 10–20 Werktage» (Rückgabe: Rücksendekosten trägt die Kundin — nie «gratis zurück» schreiben) |
 
 - **Hook:** «Ohne Batterie. ⚙️». Variante «Läuft, solange du sie trägst». Die Aussage «liegt sie länger, bleibt sie stehen» gehört ehrlich auf die Produktseite, steht dort schon und kommt nicht in die Anzeige.
 - **Angebot:** CHF 43.90, ohne künstlichen Streichpreis.
@@ -159,7 +167,7 @@ Nicht erlaubt: «wasserdicht» (belegt sind nur 3 ATM, also spritzwassergeschüt
 5. Retro Classic Skelett-Automatik, «Retro Skelett · CHF 23.90».
 6. Vertrauenskarte: «30 Tage Rückgabe · TWINT & Klarna · CH & LI · 10–20 Werktage».
 
-- Anzeigentext mit Empfänger-Hook (Muster 4), erst ab dem 01.01. für Valentinstag einsetzen: «Geschenk für ihn bis CHF 50 – bestellt bis 13. Januar, damit es zum Valentinstag da ist.»
+- Anzeigentext mit Empfänger-Hook (Muster 4), erst ab dem 01.01. für Valentinstag einsetzen: «Geschenk für ihn bis CHF 50 – für den Valentinstag am besten bis 13. Januar bestellen (Lieferung in die Schweiz 10–20 Werktage).» (PRÜFER: «damit es da ist» war ein Zustellversprechen, das die Versandrichtlinie nicht gibt.)
 - Vor dem Einsatz alle Preise **live** aus Shopify lesen. Die Uhren mit Faktor über 1,25 gegen den Benchmark weglassen (`PREIS-BENCHMARK-1612.md`).
 
 ### 2.3 Kristallspitzen-Set 8-teilig in Holzbox (CHF 29.90)
@@ -170,22 +178,22 @@ Nicht erlaubt: «Heilstein», «Energie», «Chakra», «zieht Geld an». Das Ge
 
 | Sekunde | Bild | Text-Overlay |
 |---|---|---|
-| 0,0–1,5 | Deckel der Holzbox hebt sich (Zeitlupe, statische Kamera) | **«8 Steine. 1 Holzbox.»** |
-| 1,5–8,0 | Makro, Steine einzeln (je ~0,8 s) | Name je Stein, z. B. «Rosenquarz», «Amethyst», «Bergkristall» … (nur Steine, die laut Seite im Set sind) |
+| 0,0–1,5 | Box offen von oben (aus CJ-Clip oder Foto mit Zoom; «Deckel hebt sich» nur, wenn ein Lieferantenclip das zeigt) | **«8 Steine. 1 Holzbox.»** |
+| 1,5–8,0 | Makro, Steine einzeln (je ~0,8 s) | Name je Stein laut Seite: Rosenquarz, Tigerauge, Citrin, Aventurin, Lapislazuli, Amethyst, Bergkristall, Obsidian. Nur Name, keine Eigenschaft («Stein der Liebe» usw. ist Esoterik-Versprechen) |
 | 8,0–10,5 | Ganze Box von oben, langsamer Zoom | «Geschenkfertig in der Holzbox · CHF 29.90» |
 | 10,5–14,0 | Schlusskarte | «TWINT · Klarna · Gratisversand ab CHF 50 · Lieferung 10–20 Werktage» |
 
 - **Hook:** «8 Steine. 1 Holzbox.». Varianten «Für alle, die schöne Steine sammeln», FR «8 pierres. 1 coffret en bois.».
 - **Angebot:** CHF 29.90. Mit `mengenrabatt-a` und einem zweiten Artikel kommt man über CHF 50 Gratisversand.
 - **CTA:** «Set ansehen».
-- **Ton:** Holz- und Steinklicken (ASMR) plus leise Glocken-Musik, Loop.
+- **Ton:** leise Musik aus `automation/music/` (Klicken nur aus einem CJ-Clip; Klangschalen/«Heil»-Glocken vermeiden, sie rücken das Set in die Esoterik-Ecke — SETZUNG), Loop.
 - **Material:** 5 Bilder, kein Video. Die Seite zeigt Spitzen; vor dem Dreh gegen die Packliste prüfen (Bestellung #1020: Bild und Inhalt verwechselt).
 
 **B · Karussell «Was in der Box ist», 5 Karten (Muster 5 + 6)**
 1. Box geschlossen, Schlagzeile «Kristallspitzen-Set · 8 Stück · Holzbox».
-2. Box offen von oben, «8 Spitzen, je Stein beschriftet» (nur wenn das stimmt).
+2. Box offen von oben, «8 Spitzen in Holzwolle» (PRÜFER: «je Stein beschriftet» steht nirgends → gestrichen).
 3. Makro von 2–3 Steinen, «Rosenquarz · Amethyst · Bergkristall …».
-4. Grössenbild mit Hand als Massstab, «ca. 4–6 cm» (nur mit Beleg).
+4. Gewichtskarte «ganzes Set ca. 220 g · kleine Spitzen» (PRÜFER: «ca. 4–6 cm» hat keinen Beleg, die Seite nennt nur 220 g und «kleine Spitzen» → ersetzt).
 5. Vertrauenskarte wie oben.
 
 ---
@@ -205,11 +213,18 @@ Nicht erlaubt: «Heilstein», «Energie», «Chakra», «zieht Geld an». Das Ge
 |---|---|---|---|---|
 | 1 | **Google-Gratis-Einträge** | Titel nach Muster 10, 5 Bilder, Produktbewertungen in den Feed | CHF 0 | — (läuft immer) |
 | 2 | **Meta (IG/FB), sobald die Identitätsprüfung durch ist** | 1 Kampagne, **1** Anzeigengruppe (kein Aufteilen, Beleg Meta-Hilfe 153514848493595), Advantage+ Zielgruppe, CH, 3–6 Werbemittel aus §2 (je 1 Video + 1 Karussell pro Produkt), Optimierung auf Käufe, sofern der Pixel Käufe zählt, sonst auf Landingpage-Aufrufe | **CHF 100 lebenslang, 10–14 Tage** (wie Betreiber-Entscheid 05.12.) | Pausieren bei **CHF 30 ohne Warenkorb**, bei Hook-Rate (3-s-Aufrufe/Impressionen) **unter 20 %** nach 1'000 Impressionen pro Werbemittel (Branchenwert, Adside, QUELLE), bei CHF 100 gesamt. 7 Tage nichts ändern (Lernphase) |
-| 3 | **Google Standard-Shopping** (kein PMax, solange «Kauf» nicht feuert) | Nur Angebote mit Faktor **≤ 1,05** gegen den Benchmark, dazu Nischen-Sets ohne Benchmark (Rizinus-Wickel: wir 22.90 gegen Herbano 59.90; unser Preis gemessen, der Vergleich nur aus Shopping-Daten) | CHF 5/Tag, höchstens CHF 70, 14 Tage | **CHF 30 ohne Warenkorb** oder 14 Tage. Kauf-Conversion vorher reparieren und mit einer Testbestellung prüfen |
+| 3 | **Google Standard-Shopping** (kein PMax, solange «Kauf» nicht feuert) | Nur Angebote mit Faktor **≤ 1,05** gegen den Benchmark, dazu Nischen-Sets ohne Benchmark (Rizinus-Wickel: wir 22.90 gegen Herbano 59.90 — PRÜFER: nicht vergleichbar, solange unklar ist, ob Herbano Öl mitliefert; unser Set ist OHNE Öl. Nicht als Preisvorteil werben) | CHF 5/Tag, höchstens CHF 70, 14 Tage | **CHF 30 ohne Warenkorb** oder 14 Tage. Kauf-Conversion vorher reparieren und mit einer Testbestellung prüfen |
 | 4 | Microsoft Ads (Guthaben CHF 100 vorhanden) | Uhren-Test wie gehabt | vorhandenes Guthaben | wie Google |
 | — | **TikTok-Ads** | vorerst nicht: 0 Käufe aus 2'553 Sitzungen, kein Konto mit Zahlweg | — | erst nach einem Meta-Gewinner-Werbemittel neu prüfen |
 
 Vor jedem Test: Messung prüfen. Ohne gemeldete Käufe lernt kein Algorithmus etwas. Meta-Pixel und Google-«Kauf» mit einer echten Testbestellung belegen.
+
+**PRÜFER — Realismus der Budgets bei ~6 Bestellungen/Woche (SETZUNG mit Rechnung):**
+- Meta CHF 100: Bei CPM CH grob CHF 8–15 (Annahme, nicht gemessen) sind das ~7'000–12'000 Impressionen; auf 6 Werbemittel verteilt bekommen einige die 1'000 Impressionen für das Hook-Raten-Kriterium nicht zusammen → **höchstens 2–3 Werbemittel** starten (je 1 Video), Karussells organisch testen. Erwartung bei 0,9 % Kaufquote: 0–3 Käufe (vgl. `ADS-TESTS-0512.md` §: «Verlust rund CHF 70» erwartet). Das ist ein Kreativtest, kein Verkaufstest — so ist es auch zu melden.
+- «Optimierung auf Käufe» mit CHF 100 erreicht die Lernphase (50/Woche) nie; die Anzeigengruppe bleibt «Lernen eingeschränkt». Ehrlicher: auf Landingpage-Aufrufe optimieren und Käufe nur mitzählen.
+- Google Shopping CHF 5/Tag: ~5–15 Klicks/Tag bei CPC 0.30–1.00 (Spanne aus `ADS-TESTS-0512.md`), in 14 Tagen ~70–200 Klicks → bei 0,9 % rund 1–2 Käufe. Aussagekraft gering; Abbruch «CHF 30 ohne Warenkorb» ist sinnvoll.
+- Die bestehenden ~6 Bestellungen/Woche kommen aus Gratis-Kanälen; jeder Test muss mit UTM laufen, sonst werden diese Käufe fälschlich der Werbung zugeschrieben (Klick-Attribution der Plattformen zählt sie gern mit).
+- Gesamtdeckel bleibt der Betreiber-Entscheid vom 05.12. (zusammen höchstens CHF 270); nichts in diesem Papier erhöht ihn.
 
 ---
 
@@ -231,7 +246,7 @@ Vor jedem Test: Messung prüfen. Ohne gemeldete Käufe lernt kein Algorithmus et
 2. **IG-Karussells nach §2** (2.1B, 2.2B, 2.3B) mit `ig_karussell_post.mjs`, Gate `formatAusOderEnde` aktiv.
 3. **CJ-Videos holen** für Rizinus-Wickel, Automatik-Uhr und Kristall-Set (pid aus der SKU), sofern vorhanden, und als Shopify-Video-Medium ablegen.
 4. **Shopping-Titel nach Muster 10** für die Topprodukte als Trockenlauf vorbereiten, z. B. «Rizinusöl-Wickel-Set Bauch & Nacken · wiederverwendbar · Klett/Knöpfe». ⚠️ Am Titel hängen das Merchant-Center und das GMC-Schaufenster (CLAUDE.md), deshalb erst ein Diff zeigen, dann einzeln schreiben und zurücklesen.
-5. **Bildzahl auf 5 bringen** beim Kristall-Set (hat 5) und bei den Uhren-Karussell-Kandidaten prüfen. Produktbewertungen (Judge.me) im Google-Feed prüfen.
+5. **Bildzahl auf 5 bringen** bei den Uhren-Karussell-Kandidaten prüfen (Kristall-Set hat schon 5). Produktbewertungen (Judge.me) im Google-Feed prüfen — PRÜFER: Googles Produktbewertungs-Programm hat Mindestmengen an Bewertungen; vorher in der Merchant-Hilfe nachlesen, ob wir sie erreichen (nicht nachgeprüft).
 6. **Preis-Filter-Liste** «Faktor ≤ 1,05» aus `merchant_center_get_price_competitiveness`, alle Seiten, als Datei für einen späteren Shopping-Test.
 
 **Muss der Betreiber entscheiden oder klicken:**
@@ -245,5 +260,5 @@ Vor jedem Test: Messung prüfen. Ohne gemeldete Käufe lernt kein Algorithmus et
 ---
 
 **Offene Punkte zum Prüfen vor dem Einsatz:**
-- Die Rückgabefrist im Anzeigentext ist überall «30 Tage», so steht sie auf den Uhrenseiten. Die Google-Recherche nannte «14 Tage», das muss gegen die Rückgaberichtlinie gelesen werden.
+- ~~Die Rückgabefrist … gegen die Rückgaberichtlinie gelesen werden.~~ ✅ PRÜFER 17.12.: Rückgaberichtlinie live = **30 Tage freiwillig** ab Erhalt (CH + LI), Rücksendekosten trägt die Kundin; die «14 Tage» waren uhrentick.ch (fremd) bzw. das gesetzliche LI-Rücktrittsrecht.
 - Die Materialangaben beim Rizinus-Wickel nur übernehmen, wenn das CJ-Datenblatt sie belegt.
