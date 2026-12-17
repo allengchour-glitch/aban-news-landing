@@ -25,6 +25,7 @@ In `tools/taegliche_pruefungen.py` stehen die Einträge `TOTE-PRODUKTLINKS-TEST`
 ## Prüfungen
 - `python3 automation/tote_produktlinks_umleiten.py --selbsttest` meldet OK, inklusive Kanarien: totes Powerbank-Handle → Vorschlag `powerbanks`, fehlendes → Vorschlag mit Status FEHLT, lebendes → nichts, POD `hardcase-iphone…-selbst-gestalten` (roh und kodiert) und `tasse-zum-selbstgestalten` → nur melden, vorhandene Weiterleitung → nichts, unscharfer Suchtreffer → zählt nicht.
 - Mutationsprobe 5/5 rot (POD-Tor, ACTIVE-Tor, Weiterleitungs-Tor, Pfadvergleich, Schluss-Exit).
+- Unabhängige Prüfung 17.12.: eine vertauschte Alias-Zuordnung in `befunde_messen` (Antwort p/r-Index ↔ Handle) liess den Selbsttest grün. Neu ist eine Kanarie mit Schein-gql, das nach den Variablen antwortet, ungleichen Status je Handle hat und auch mit Bündelgrösse 2 läuft. Drei Mutanten (Status-Zuordnung, Weiterleitungs-Zuordnung, Variablen-Zuordnung) sind jetzt rot. Alt/Neu-Vergleich trocken auf demselben Shop: alt 742 Handles, 1 Befund (der kodierte POD-Fehlalarm), rc 1; neu 742 Handles, 0 Befunde, 11,8 s.
 
 ## Rückweg
 `git checkout <vorheriger Commit> -- automation/tote_produktlinks_umleiten.py` und die zwei Einträge plus den Selbsttest-Block «TOTE-PRODUKTLINKS» in `tools/taegliche_pruefungen.py` entfernen. Im Shop wurde nichts geschrieben.

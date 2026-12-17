@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 06:50 UTC · 🔗 Tote Links täglich + SEO-Autopilot tote Produkte (Folgeaufgaben 39a/b)
+`tote_produktlinks_umleiten.py` gebündelt (Aliase, 40/Anfrage): 268,6 s → 12,8 s, `--wache` als TOTE-PRODUKTLINKS im Tagesblock; der Rest-Fall hardcase-iphone war ein Fehlalarm (kodiertes ® nicht dekodiert). Prüfer fand Selbsttest-Lücke (Alias-Zuordnung vertauscht blieb grün) → Schein-gql-Kanarie über Bündelgrenzen. `seo_autopilot.py`: Block mit totem/gesperrtem Produkt sofort fällig (1×/Tag), Ersatz nur ACTIVE+publiziert+ohne Sperrklasse, Text-KI über text_ki_ausweich (Gemini gratis, kein Kimi); 7 → 3 tote Blöcke, 4 scharf erneuert. Berichte `dropship/TOTE-LINKS-TAEGLICH-1712.md`, `dropship/SEO-AUTOPILOT-TOT-1712.md`.
+**LEHRE:** Bündel-Abfragen per Alias brauchen einen Test, der die RÜCKZUORDNUNG prüft (Schein-gql mit unterschiedlichen Antworten je Handle), nicht nur den Query-Bau.
+
 ## 2026-12-17 06:15 UTC · 🔎🇫🇷 Index-Runde 17 + FR-Ratgeber
 Index-Runde 17: 10 Adressen (2 heute geänderte Magazin-Artikel, Portemonnaie, Parfum, Damenuhren, Spielzeug, Smartwatches 3. Angebot, Aroma, Massagepistole, Reise-Gadgets), Prüfer bestätigt, ArtifactData index/heute v12. **Befund FR:** 358 von 360 Blog-Artikeln haben KEINE FR-Übersetzung → /fr/ zeigt sie deutsch. Die 6 heute geänderten jetzt neu übersetzt (title, body, summary, meta; JSON-LD parsebar), outdated=false. Folgeaufgabe 40: Rest-Artikel nach Besuchen priorisiert übersetzen. Bericht `dropship/FR-RATGEBER-1712.md`.
 

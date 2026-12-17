@@ -161,6 +161,10 @@ PRUEFUNGEN = [
     ("POWERBANK-CH", ["python3", "automation/powerbank_ch_wache.py", "--wache"], "wache", "--wache"),
     # 17.12.2026 (dropship/AKKU-LUECKEN-1712.md): Importer-Regel lib/akku_einzeln.mjs v4 (Starthilfe, VR-Kopfband) — 2394 Fälle + 14 mit Beschreibung, Mutationsprobe 201/201, ~11 s, kein Netz.
     ("AKKU-EINZELN-TEST", [NODE, "automation/lib/akku_einzeln_test.mjs"], "exit", "_test.mjs"),
+    # 17.12.2026 Folgeaufgabe 39 (dropship/TOTE-LINKS-TAEGLICH-1712.md): Produktlinks aus veröffentlichten Ratgebern/Seiten, deren Produkt DRAFT/weg ist und keine Weiterleitung hat.
+    # Gebündelt (GraphQL-Aliase, 40 Handles je Anfrage, ~10 s statt ~5 Min), liest nur (SCHARF fliegt hier raus), Exit 2 = ⚠️ umleitbar, 3 = unklar; POD/ohne Ziel nur als Hinweis.
+    ("TOTE-PRODUKTLINKS-TEST", ["python3", "automation/tote_produktlinks_umleiten.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("TOTE-PRODUKTLINKS", ["python3", "automation/tote_produktlinks_umleiten.py", "--wache"], "wache", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
@@ -468,6 +472,16 @@ def selbsttest():
     gleich("Kreuzprobe Erzeuger «schlecht»: die Meldung nennt Zahl und die betroffenen Seiten, ohne doppelten Namen",
            (ks[1].startswith("2 von 4 Selbstgestalten-Seiten"), "tasse-zum-selbstgestalten: Leiste fehlt" in ks[1], "spiral-notizbuch-selbst-gestalten: unklar" in ks[1], "Gegenprobe:" in ks[1], ks[1].count("POD-KAUFLEISTE:")), (True, True, True, True, 0))
     gleich("Kreuzprobe Erzeuger «schlecht»: die ⚠️-Zeile ist die LETZTE Zeile der Ausgabe (der Aufseher druckt sie)", fp["schlecht"]["out"].rstrip("\n").splitlines()[-1].startswith(WARN + " POD-KAUFLEISTE:"), True)
+    # TOTE-PRODUKTLINKS (17.12.2026, Folgeaufgabe 39): Wächter + Eigentest je genau einmal, Art «wache» bzw. «exit», Lesemodus im Befehl, ein geerbtes SCHARF=1 erreicht ihn nicht
+    tote = [p for p in PRUEFUNGEN if p[0] == "TOTE-PRODUKTLINKS"]
+    gleich("TOTE-PRODUKTLINKS steht genau einmal in PRUEFUNGEN, Art «wache», Befehl mit --wache", [(p[2], p[1]) for p in tote], [("wache", ["python3", "automation/tote_produktlinks_umleiten.py", "--wache"])])
+    gleich("TOTE-PRODUKTLINKS-TEST steht genau einmal in PRUEFUNGEN, Art «exit»", [p[2] for p in PRUEFUNGEN if p[0] == "TOTE-PRODUKTLINKS-TEST"], ["exit"])
+    gleich("TOTE-PRODUKTLINKS: ein geerbtes SCHARF=1 erreicht den Wächter nicht", "SCHARF" in umgebung("TOTE-PRODUKTLINKS", {"SCHARF": "1"}), False)
+    gleich("wache TOTE-PRODUKTLINKS: Exit 2 mit ⚠️-Zeile → ⚠️ ohne doppelten Namen",
+           bewerte("TOTE-PRODUKTLINKS", "wache", 2, f"BEFUND: umleiten a DRAFT\n{WARN} TOTE-PRODUKTLINKS: 1 tote Produktlinks ohne Weiterleitung umleitbar – z. B. a\n"),
+           (False, "1 tote Produktlinks ohne Weiterleitung umleitbar – z. B. a"))
+    gleich("wache TOTE-PRODUKTLINKS: Exit 0 mit ok-Zeile → ✅", bewerte("TOTE-PRODUKTLINKS", "wache", 0, "TOTE-PRODUKTLINKS: ok – 743 verlinkte Produkt-Handles, 0 umleitbar tot (9 s)\n"),
+           (True, "ok – 743 verlinkte Produkt-Handles, 0 umleitbar tot (9 s)"))
     # Rekursionssperre (Zwischenfall 07.12.2026): statisch geprüft, NICHT durch einen Aufruf von mutation()
     import ast
     q = open(os.path.abspath(__file__), encoding="utf-8").read()

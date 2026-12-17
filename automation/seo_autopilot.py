@@ -24,7 +24,9 @@ Ledger dropship/_seo_autopilot.tsv (Datum, Handle, Phrase, Kollektion, Produkte)
   SCHARF=1 python3 automation/seo_autopilot.py        # veröffentlicht höchstens 1 Artikel (MAX=n für mehr)
   python3 automation/seo_autopilot.py --messen        # Wirkung messen
   N=10 [SCHARF=1] python3 automation/seo_autopilot.py --auffrischen   # bestehende Artikel: Produktblock + FAQ/JSON-LD
-  python3 automation/seo_autopilot.py --kanarienvogel # Prüfregeln testen (ohne Netz)
+  python3 automation/seo_autopilot.py --kanarienvogel # Prüfregeln testen (ohne Netz), inkl. Tot-Kanarien (17.12.)
+  NUR_ZAEHLEN=1 python3 automation/seo_autopilot.py --auffrischen   # nur messen: Blöcke mit totem/gesperrtem Produkt (sofort fällig)
+  NUR=a,b OHNE_FAQ=1 [SCHARF=1] python3 automation/seo_autopilot.py --auffrischen   # gezielt nur Produktblöcke erneuern
 """
 import hashlib
 import html as H, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
@@ -425,6 +427,7 @@ def veroeffentlichen(art, produkte):
 # Hat ein Artikel schon «Häufige Fragen» mit <h3>/<p>-Paaren, wird daraus nur das JSON-LD gebaut (kein neuer Text).
 AUFFRISCH_LEDGER = os.path.join(REPO, "dropship", "_seo_auffrischen.tsv")
 PRODUKT_TAGE = 30
+TOT_SICHERUNG = os.path.join(REPO, "dropship", "seo-autopilot-tot", "vorher.jsonl")   # 17.12.: alter Body vor jeder Tot-Erneuerung
 MARKE_P = ("<!-- lx-produkte -->", "<!-- /lx-produkte -->")
 MARKE_F = ("<!-- lx-faq -->", "<!-- /lx-faq -->")
 
@@ -487,6 +490,8 @@ def titel_traegt(wort, titel):
         if any(t.endswith(s + e) for s in st for e in ("", "e", "n", "en", "s", "es", "er", "ern")):
             if vorher and (vorher[-1] in PRAEP or (len(vorher) > 1 and vorher[-1] in ARTIKELW and vorher[-2] in PRAEP)):
                 return False                           # «Reparatur-Set für Elektronik», «Pflaster für die Gesichtspflege»
+            if len(vorher) > 1 and vorher[-2] in PRAEP and re.search(r"\d", vorher[-1]):
+                return False                           # 17.12.: «Programmer für BGA315 Festplatten» = Zubehör für ein Modell
             if any(v.endswith(ZUBEHOER) for v in vorher):   # «Silikonform Muschel-Kerzen», «Schaumform … Kerzen»
                 return False
             return True
@@ -540,30 +545,86 @@ def zielgruppe_passt(thema, titel, handle):
     return fuer_sie == fuer_ihn or damen == fuer_sie
 
 
-def ware_zum_thema(titel, handle):
-    """Kaufbare Produkte zum Artikelthema, deren TITEL das Suchwort trägt — sonst [] (lieber kein Block als ein falscher).
-    02.10.: erst «erste Kollektion» (Salzlampe → Quarzuhr), dann «längstes Titelwort» (Silk-Pillowcase → «Baumwolle»,
-    Ätherische Öle → «Schweizer») — beides falsch. Jetzt nennt Gemini die Produkt-Suchwörter, der Titel-Test bleibt hart."""
-    from titel_kauderwelsch_wache import gemini
-    antwort = gemini(SUCH_PROMPT.format(titel=titel))
+def such_woerter_ki(titel):
+    """17.12.2026 (Folgeaufgabe 39): Suchwörter über text_ki_ausweich — Gemini flash-lite GRATIS mit Tagesdeckel, kein Kimi (kein Guard
+    = kostet nichts). Vorher titel_kauderwelsch_wache.gemini: gemini-2.5-flash ist für den Text-Schlüssel seit 16.12. gesperrt (HTTP 404)
+    und fiel nur bei 402 auf das leere Groq-Kontingent. Deckel voll/Sperre → RuntimeError: der Aufrufer überspringt den Artikel
+    (Block bleibt stehen), der nächste Lauf holt es nach."""
+    import text_ki_ausweich as tka
+    try:
+        antwort = tka.nach_primaer(SUCH_PROMPT.format(titel=titel), None, wer="seo_autopilot", ohne_gemini=False, max_tokens=300)
+    except tka.KiAussetzen as e:
+        raise RuntimeError(f"Text-KI ausgesetzt ({str(e)[:90]})")
     woerter = antwort.get("woerter") if isinstance(antwort, dict) else None
     if not isinstance(woerter, list) or not any(isinstance(w, str) and w.strip() for w in woerter):
         raise RuntimeError("keine auswertbaren Suchwörter")
-    kandidaten = [w for w in woerter if isinstance(w, str) and w.strip()]
+    return [w for w in woerter if isinstance(w, str) and w.strip()]
+
+
+POWERBANK = re.compile(r"power ?bank|starthilfe|jump ?starter|powerstation|power station", re.I)
+EROTIK_KOSTUEM = re.compile(r"erotik|dessous|reizw[äa]sche|vibrator|dildo|sexspielzeug|bdsm|fetisch|kost[üu]m(?!-?schmuck)|cosplay", re.I)   # Kostümschmuck = Modeschmuck
+
+
+def sperrklasse(titel, tags=()):
+    """Gehört ein Produkt zu einer Klasse, die nicht beworben/versandt wird? → Grund oder "".
+    Nur vorhandene Regeln: google_sperrliste (Tags), klingenregel, gefahrgut_regel, akku_einzeln_wache; dazu Powerbank-/Erotik-/Kostüm-Titel."""
+    import google_sperrliste, klingenregel, gefahrgut_regel, akku_einzeln_wache
+    tags = [str(t) for t in (tags or [])]
+    t = titel or ""
+    grund = google_sperrliste.ausschluss_tag(tags)
+    if grund:
+        return "tag:" + grund
+    if klingenregel.ist_klinge(t) or klingenregel.ist_handklinge(t):
+        return "klinge"
+    g = gefahrgut_regel.gefahrgut(t)
+    if g.get("klasse"):
+        return "gefahrgut:" + g["klasse"]
+    if akku_einzeln_wache.SPERR_TAG in tags or akku_einzeln_wache.verdaechtig_de(t) \
+            or akku_einzeln_wache.kategorie_akku({"title": t, "tags": tags}):
+        return "akku"
+    if POWERBANK.search(t):
+        return "powerbank"
+    if EROTIK_KOSTUEM.search(t):
+        return "erotik/kostüm"
+    return ""
+
+
+def ware_zum_thema(titel, handle, wort_vorher=None, ohne=()):
+    """Kaufbare Produkte zum Artikelthema, deren TITEL das Suchwort trägt — sonst [] (lieber kein Block als ein falscher).
+    02.10.: erst «erste Kollektion» (Salzlampe → Quarzuhr), dann «längstes Titelwort» (Silk-Pillowcase → «Baumwolle»,
+    Ätherische Öle → «Schweizer») — beides falsch. Jetzt nennt die Text-KI die Produkt-Suchwörter, der Titel-Test bleibt hart.
+    17.12.2026: zuerst das Suchwort des letzten Auffrischens (Ledger «produkte:<wort>», kein KI-Aufruf), erst wenn es keine 3 Treffer
+    mehr bringt die Text-KI (text_ki_ausweich, gratis). Ersatz nur ACTIVE + im Online Store + ohne Sperrklasse; `ohne` = tote Handles."""
+    kandidaten = [wort_vorher] if wort_vorher else []
+    ki_gefragt = False
     unpassend = False
     grenze = unter_chf(titel, handle)
-    for w in kandidaten[:3]:
+    i = 0
+    while True:
+        if i >= len(kandidaten):
+            if ki_gefragt:
+                break
+            ki_gefragt = True
+            kandidaten += [w for w in such_woerter_ki(titel)[:3] if norm(w) not in {norm(k) for k in kandidaten}]
+            if i >= len(kandidaten):
+                break
+        w = kandidaten[i]
+        i += 1
         n = norm(w).replace(" ", "")
         if len(n) < 4 or n in ALLGEMEIN or KONKURRENZ.search(w):
             continue
         stamm = n[:-1] if n.endswith(("n", "s", "e")) and len(n) > 6 else n
-        d = gql('query($q:String!){products(first:40,query:$q){nodes{handle title status featuredMedia{preview{image{url}}} '
+        d = gql('query($q:String!){products(first:40,query:$q){nodes{handle title status onlineStoreUrl tags featuredMedia{preview{image{url}}} '
                 'priceRangeV2{minVariantPrice{amount currencyCode} maxVariantPrice{amount currencyCode}} '
                 'variants(first:1){nodes{availableForSale}}}}}',
                 {"q": f"status:active AND title:{stamm}*"})["products"]["nodes"]
         gut = []
         for p in d:
             if not titel_traegt(w, p["title"]) or not (p.get("featuredMedia") or {}).get("preview"):
+                continue
+            if p.get("status") != "ACTIVE" or not p.get("onlineStoreUrl") or p["handle"] in ohne:
+                continue
+            if sperrklasse(p["title"], p.get("tags")):
                 continue
             if not zielgruppe_passt(titel, p["title"], p["handle"]) or not preis_passt(grenze, p.get("priceRangeV2")):
                 unpassend = True
@@ -743,17 +804,60 @@ def besuche_je_artikel():
     return z
 
 
-def ist_faellig(z, jetzt, heute=None):
+def block_handles(body):
+    """Produkt-Handles in den Autopilot-Blöcken <!-- lx-produkte --> … (dieselbe Lesart wie ratgeber_toter_eintrag_0812)."""
+    out = []
+    for blk in re.findall(re.escape(MARKE_P[0]) + r"(.*?)" + re.escape(MARKE_P[1]), body or "", re.S):
+        out += re.findall(r'<a\s+href="/products/([a-z0-9-]+)"', blk)
+    return out
+
+
+def produkt_lage(handles):
+    """Handles → {handle: Grund} für jedes Block-Produkt, das NICHT mehr zeigbar ist: fehlt, nicht ACTIVE, nicht im Online Store,
+    oder Sperrklasse. Lebende Produkte fehlen im Ergebnis."""
+    tot, hs = {}, sorted(set(handles))
+    for i in range(0, len(hs), 40):
+        teil = hs[i:i + 40]
+        q = "{" + " ".join(f'p{k}: productByIdentifier(identifier:{{handle:{json.dumps(h)}}}){{status onlineStoreUrl title tags}}'
+                           for k, h in enumerate(teil)) + "}"
+        d = gql(q)
+        for k, h in enumerate(teil):
+            p = d.get(f"p{k}")
+            if not p:
+                tot[h] = "fehlt"
+            elif p["status"] != "ACTIVE":
+                tot[h] = p["status"].lower()
+            elif not p["onlineStoreUrl"]:
+                tot[h] = "nicht-publiziert"
+            else:
+                g = sperrklasse(p["title"], p.get("tags"))
+                if g:
+                    tot[h] = "sperrklasse-" + g
+    return tot
+
+
+def ledger_wort(z):
+    """Suchwort des letzten Auffrischens aus dem Ledger («produkte:<wort>») oder None."""
+    m = re.search(r"(?:^|,)produkte:([^,]+)", (z[3] if z and len(z) > 3 else "") or "")
+    return m.group(1).strip() if m else None
+
+
+def ist_faellig(z, jetzt, heute=None, tot=False):
     """Ist ein Artikel zum Auffrischen fällig? z = letzter Ledger-Eintrag des Artikels (oder None), jetzt = time.time().
 
     ⚠️ GEMESSEN 04.12.2026 (/tmp/seo_autopilot.log, 855 Läufe seit 23.11.): «teil» (Produktblock fertig, FAQ später) und «fehler» galten bei
     JEDEM Lauf als fällig. Weil der Aufseher den Block bei jedem Zyklus startete (344 Läufe am 03.12.) und die FAQ ohne Zweitprüfer nie fertig
     wurde, schrieb der Lauf immer wieder denselben, meistbesuchten Artikel neu (geschenke-fuer-kaffeeliebhaber 134×, ein zweiter 28× — 162 von
     188 Überschreibungen), mit wechselnder Produktauswahl. Jetzt: «teil»/«fehler» höchstens EINMAL PRO TAG erneut (das Ledger führt nur das Datum),
-    alles andere erst nach PRODUKT_TAGE."""
+    alles andere erst nach PRODUKT_TAGE.
+    17.12.2026 (Folgeaufgabe 39): tot=True (der Produktblock nennt ein Produkt, das fehlt, nicht ACTIVE, nicht im Online Store oder in einer
+    Sperrklasse ist) → SOFORT fällig, nicht erst nach 30 Tagen — aber wie «teil»/«fehler» höchstens EINMAL PRO TAG (sonst Schleife wie am 03.12.,
+    wenn sich kein Ersatz findet)."""
     if not z:
         return True
     heute = heute or time.strftime("%Y-%m-%d")
+    if tot:
+        return z[1][:10] < heute
     if z[2] in ("fehler", "teil"):
         return z[1][:10] < heute
     return (jetzt - time.mktime(time.strptime(z[1][:10], "%Y-%m-%d"))) / 86400 >= PRODUKT_TAGE
@@ -771,9 +875,16 @@ def auffrischen(n):
             break
         c = d["pageInfo"]["endCursor"]
     jetzt = time.time()
+    try:
+        tote = produkt_lage([h for a in arts for h in block_handles(a["body"])])
+    except RuntimeError as e:
+        print(f"  Produktlage nicht lesbar ({str(e)[:100]}) — nur 30-Tage-Regel", flush=True)
+        tote = {}
+    tot_art = {a["handle"]: sorted({h for h in block_handles(a["body"]) if h in tote}) for a in arts}
+    tot_art = {k: v for k, v in tot_art.items() if v}
 
     def faellig(a):
-        return ist_faellig(led.get(a["handle"]), jetzt)
+        return ist_faellig(led.get(a["handle"]), jetzt, tot=a["handle"] in tot_art)
     nur =[h for h in os.environ.get("NUR", "").split(",") if h]
     # Der Artikellauf hat die aktuellen Bodies soeben gelesen. Offene Writes vor der normalen Auswahl auflösen.
     offen = {z[4]: z for z in led.values() if len(z) == 7 and z[2] == "unklar"}
@@ -804,10 +915,20 @@ def auffrischen(n):
                 continue
             # Exakt der alte Text: mit frisch ermittelter Ware und neuer Gegenprobe planen.
             kand.append(a)
-        elif nur or (faellig(a) and "/collections/" in (a["body"] or "")):
+        elif nur or (faellig(a) and ("/collections/" in (a["body"] or "") or a["handle"] in tot_art)):
             kand.append(a)
-    kand.sort(key=lambda a: (-besuche.get(a["handle"], 0), MARKE_P[0] in (a["body"] or "")))   # Besuchte zuerst
-    print(f"Auffrischen: {len(arts)} veröffentlichte, {len(kand)} fällig, bearbeite bis {n}", flush=True)
+    # Tote Blöcke zuerst (Besucher landen sonst auf einem Entwurf/404), dann Besuchte
+    kand.sort(key=lambda a: (a["handle"] not in tot_art, -besuche.get(a["handle"], 0), MARKE_P[0] in (a["body"] or "")))
+    n_tot = sum(1 for a in kand if a["handle"] in tot_art)
+    print(f"Auffrischen: {len(arts)} veröffentlichte, {len(tot_art)} Blöcke mit totem Produkt ({len(set(tote))} Produkte), "
+          f"{len(kand)} fällig (davon {n_tot} sofort wegen totem Produkt), bearbeite bis {n}", flush=True)
+    if os.environ.get("NUR_ZAEHLEN") == "1":
+        for a in kand:
+            if a["handle"] in tot_art:
+                print(f"  TOT {a['handle']} [{besuche.get(a['handle'], 0)} Besuche]: "
+                      + ", ".join(f"{h} ({tote[h]})" for h in tot_art[a["handle"]]), flush=True)
+        print(f"SEO-AUFFRISCHEN-TOT: {len(tot_art)} Blöcke mit totem Produkt · {n_tot} sofort fällig · {len(kand)} fällig gesamt", flush=True)
+        return 0
     ok = 0
     ohne_zweit = False
     for a in kand[:n]:
@@ -821,14 +942,27 @@ def auffrischen(n):
         if any(Variantenlinks(block).handles for block in produktabschnitte):
             was.append("Variantenlinks erhalten")
         else:
+            tot_hier = tot_art.get(a["handle"], [])
             try:
-                wort, produkte = ware_zum_thema(a["title"], a["handle"])
+                wort, produkte = ware_zum_thema(a["title"], a["handle"], wort_vorher=ledger_wort(led.get(a["handle"])),
+                                                ohne=set(tote))
             except RuntimeError as e:
                 print(f"  {a['handle']}: Produktauswahl unklar ({str(e)[:100]})", flush=True)
                 continue
             kuratiert = Variantenlinks(roh).handles
             produkte = [p for p in produkte if p["handle"] not in kuratiert]
-            if not produkte and MARKE_P[0] in body:
+            if tot_hier:
+                was.append("tot:" + "+".join(tot_hier))
+            if not produkte and MARKE_P[0] in body and tot_hier:
+                # Kein Ersatz: nur die toten Einträge streichen, lebende bleiben (wie ratgeber_toter_eintrag_0812)
+                import ratgeber_toter_eintrag_0812 as rte
+                neu, akt, hinweis = rte.plane(body, set(tot_hier))
+                if hinweis or rte.beweis(body, neu, akt):
+                    print(f"  {a['handle']}: tote Einträge nicht sicher streichbar ({hinweis or 'Beweis'})", flush=True)
+                    continue
+                body = neu
+                was.append("tote-gestrichen")
+            elif not produkte and MARKE_P[0] in body:
                 body = block_ersetzen(body, MARKE_P, "")
                 was.append("produkte-entfernt")
             if produkte:
@@ -839,7 +973,9 @@ def auffrischen(n):
                 body = block_ersetzen(body, MARKE_P, block)
                 was.append(f"produkte:{wort}")
         # FAQ: vorhandene Sektion → nur JSON-LD; sonst neu aus dem Artikeltext (nicht doppelt, wenn Block schon steht)
-        if "FAQPage" not in roh and MARKE_F[0] not in body:
+        if os.environ.get("OHNE_FAQ") == "1":
+            pass                                   # 17.12.: gezielte Block-Erneuerung, FAQ bleibt dem normalen Lauf
+        elif "FAQPage" not in roh and MARKE_F[0] not in body:
             alt = faq_vorhanden(roh)
             if len(alt) >= 2:
                 ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -877,6 +1013,11 @@ def auffrischen(n):
             print(f"  {a['handle']}: Artikel seit der Auswahl geändert, Auffrischen verschoben", flush=True)
             continue
         aktionen = ",".join(was)
+        if a["handle"] in tot_art:
+            os.makedirs(os.path.dirname(TOT_SICHERUNG), exist_ok=True)
+            with open(TOT_SICHERUNG, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"zeit": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "handle": a["handle"], "id": a["id"],
+                                    "tot": tot_art[a["handle"]], "body": a["body"]}, ensure_ascii=False) + "\n")
         status = artikel_einmal_schreiben(a, body, aktionen)
         if status == "unklar":
             print(f"  {a['handle']}: Schreibstand offen, nächster Lauf vergleicht Original und Ziel", flush=True)
@@ -943,7 +1084,49 @@ def kanarienvogel():
     ok += t
     print(f"{'✓' if t else '✗'} Vorschlagsfilter: {gefiltert}")
     print(f"Kanarienvögel {ok}/{len(faelle) + 1}")
-    return 0 if ok == len(faelle) + 1 else 1
+    t_ok, t_n = tot_kanarien()
+    return 0 if ok == len(faelle) + 1 and t_ok == t_n else 1
+
+
+def tot_kanarien():
+    """17.12.2026 (Folgeaufgabe 39), ohne Netz: totes Produkt → sofort fällig (1×/Tag), lebendes → erst nach 30 T; Sperrklassen; Block-Lesung.
+    Gegenprobe: dieselben Fälle mit tot=False müssen NICHT fällig sein (sonst prüft der Test nichts)."""
+    heute = "2026-12-17"
+    jetzt = time.mktime(time.strptime(heute, "%Y-%m-%d")) + 3600
+    vor5 = ["artikel", "2026-12-12", "ok", "produkte:Faszienrolle"]
+    vor31 = ["artikel", "2026-11-16", "ok", "produkte:Faszienrolle"]
+    heute_z = ["artikel", heute, "ok", "produkte:Faszienrolle"]
+    body = ('<p>Text</p>\n<!-- lx-produkte -->\n<h2>Passend dazu im Shop</h2><ul><li><a href="/products/rolle-a">A</a> – CHF 19.90</li>'
+            '<li><a href="/products/rolle-b">B</a></li></ul><p><a href="/collections/fitness">Mehr</a></p>\n<!-- /lx-produkte -->')
+    faelle = [
+        ("totes Produkt, Ledger 5 T alt → fällig", ist_faellig(vor5, jetzt, heute, tot=True), True),
+        ("lebendes Produkt, Ledger 5 T alt → nicht fällig", ist_faellig(vor5, jetzt, heute, tot=False), False),
+        ("totes Produkt, heute schon bearbeitet → nicht nochmals", ist_faellig(heute_z, jetzt, heute, tot=True), False),
+        ("lebendes Produkt, Ledger 31 T alt → fällig", ist_faellig(vor31, jetzt, heute, tot=False), True),
+        ("kein Ledger → fällig", ist_faellig(None, jetzt, heute, tot=False), True),
+        ("Ledger-Wort gelesen", ledger_wort(vor5), "Faszienrolle"),
+        ("Ledger ohne Wort", ledger_wort(["a", heute, "ok", "ld-aus-vorhandener-faq:4"]), None),
+        ("Block-Handles", block_handles(body), ["rolle-a", "rolle-b"]),
+        ("Link ausserhalb des Blocks zählt nicht", block_handles('<a href="/products/x">x</a>' + body), ["rolle-a", "rolle-b"]),
+        ("Sperrklasse Klinge", sperrklasse("Klappmesser Edelstahl mit Holzgriff").startswith("klinge"), True),
+        ("Sperrklasse Gefahrgut", sperrklasse("Sturmfeuerzeug Jet-Flamme nachfüllbar").startswith("gefahrgut"), True),
+        ("Sperrklasse Powerbank", sperrklasse("Powerbank 20000mAh USB-C"), "powerbank"),
+        ("Sperrklasse Akku", sperrklasse("Drohnen-Akku 3000mAh"), "akku"),
+        ("Sperrklasse Erotik per Tag", sperrklasse("Spitzen-Body", ["erotik"]), "tag:erotik"),
+        ("Sperrklasse Kostüm per Titel", sperrklasse("Halloween Hexen-Kostüm Damen"), "erotik/kostüm"),
+        ("keine Sperrklasse: Faszienrolle", sperrklasse("Faszienrolle mit Noppen"), ""),
+        ("keine Sperrklasse: Akku-Handsauger", sperrklasse("Akku-Handsauger kabellos"), ""),
+        ("keine Sperrklasse: Kostümschmuck", sperrklasse("Kostümschmuck Ohrringe Gold"), ""),
+        ("Zubehör für Modell ≠ Festplatte", titel_traegt("Festplatte", "V1SPro Programmer für BGA315 Festplatten"), False),
+        ("Festplatte bleibt Festplatte", titel_traegt("Festplatte", "Externe Festplatte 1TB USB 3.0"), True),
+    ]
+    ok = 0
+    for name, ist, soll in faelle:
+        t = ist == soll
+        ok += t
+        print(f"{'✓' if t else '✗'} {name}: {ist!r}")
+    print(f"Tot-Kanarien {ok}/{len(faelle)}")
+    return ok, len(faelle)
 
 
 # ---------------------------------------------------------------- Ablauf
