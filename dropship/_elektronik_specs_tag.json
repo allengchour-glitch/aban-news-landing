@@ -1,0 +1,11 @@
+{
+ "datum": "2026-12-17",
+ "fertig": true,
+ "status": "schluss",
+ "zeit": "2026-12-17T02:46:59Z",
+ "ohne_block_vorher": 3346,
+ "aktiv": 5720,
+ "zaehler": {
+  "neu": 250
+ }
+}

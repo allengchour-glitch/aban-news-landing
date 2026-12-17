@@ -150,6 +150,10 @@ PRUEFUNGEN = [
     # 17.12.2026 Quelle zu: Importer-Regel data/ohrschmuck_verschluss_regel.json (CJ «Ear Clip/Ear Cuffs» → nie «Ohrklemme»/«ohne Ohrloch» ohne clip-on/non-pierced/magnetic-Beleg),
     # hermetisch: 16 Kanarien JS+PY, Mutationsprobe 15/15 je Seite, Gleichlauf JS=PY, Verdrahtung fallenSicher + 3 Importer (dropship/OHRSCHMUCK-QUELLE-1712.md).
     ("OHRSCHMUCK-VERSCHLUSS-TEST", [NODE, "automation/ohrschmuck_verschluss_test.mjs"], "exit", "_test.mjs"),
+    # 17.12.2026 Folgeaufgabe 34 (dropship/GEFAHRGUT-WERKZEUG-1712.md): Brennstoff-Feuerzeuge/Gas/Verbrenner = kein CN→CH (CJ 4/4 ohne Linie), Hand-Lasergravierer = Laserpointer (BAG),
+    # stationärer Lasergravierer nur ohne Google (Tag google-kanal-laser-klasse4). Test = Kanarien+Mutation JS/PY+Gleichlauf+Verdrahtung der 3 Importer; Wache liest Shopify, schreibt nie, Exit 2 = ⚠️.
+    ("GEFAHRGUT-TEST", [NODE, "automation/gefahrgut_regel_test.mjs"], "exit", "_test.mjs"),
+    ("GEFAHRGUT", ["python3", "automation/gefahrgut_regel.py", "--wache"], "wache", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

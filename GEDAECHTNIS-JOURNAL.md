@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 03:10 UTC · 🔥 Gefahrgut Werkzeug (Folgeaufgabe 34)
+**GEMESSEN:** 4/4 Brennstoff-Feuerzeuge ohne CJ-Linie CN→CH; Lasergravierer = stationäres Tischgerät (BAG: nicht V-NISSG-Pointer); Kettensägen keine Klinge; Tastendrucker falsch als Schmuck.
+**GETAN:** 16 Brennstoff-Feuerzeuge DRAFT `gefahrgut-kein-ch-versand` (11 Bauer + 5 Prüfer, Sicherungen `_gefahrgut_sicherung_1712*.json`), Laser Tag `google-kanal-laser-klasse4`, Tastendrucker Typ/Tags; Regel `data/gefahrgut_regel.json` (39 Kanarien, Mutation 12/12, JS=PY) als Tor in 4 Importern (auch cj_gaps), Rückholer kennen den Tag, Wächter GEFAHRGUT täglich. Ersatzkette/Zubehör der Akku-Kettensäge standen auf 208.90 (EK 6.52/5.52) → 16.90/14.90 von Hand (preisfehler_varianten nimmt Zubehör-Varianten bewusst aus).
+**LEHRE:** Shopify `title:*feuerzeug*` findet KEINE Komposita (Sturmfeuerzeug, Stabfeuerzeug) — Wächter-Suche braucht die Kompositum-Liste; 5 Gasfeuerzeuge hätte sonst niemand gesehen. Bericht `dropship/GEFAHRGUT-WERKZEUG-1712.md`.
+
 ## 2026-12-17 01:20 UTC · 👂 Ohrschmuck-Quelle geschlossen (B25 Stufe 3)
 **GEMESSEN:** Kein Importer hatte ein festes «clip → Ohrclip»; die Text-KI übersetzte den CJ-Namen wörtlich und schrieb «ohne Ohrloch». 30 T: 0 neue Fälle, Quelle aber offen.
 **GETAN:** Regel `automation/data/ohrschmuck_verschluss_regel.json` + `ohrschmuck_verschluss.mjs/.py` (Beleg nur clip-on/non-pierced/no piercing/magnetic ear/screw clip/无耳洞; sonst «Ohrring», Versprechen weg, Verneinungen bleiben), Prompt-Regel in `cj_copy_prompt.mjs`, Haken in `fallenSicher` (3 Importer + Vorgabe-Pfad), ausserdem in `produkttext_duenn.py`. Test 16/16 JS+PY, Mutation 15/15, Verdrahtungstest, Tagesprüfung OHRSCHMUCK-VERSCHLUSS-TEST. Bericht `dropship/OHRSCHMUCK-QUELLE-1712.md`.
@@ -23033,6 +23038,14 @@ Tiefe über Neustarts hinweg weiter statt jedes Mal die erschöpften Top-Seiten 
 (Verbatim aus CLAUDE.md verschoben am 21.09.2026 — dort steht jetzt die Kurzfassung.)
 
 ## 📚 Index-Archiv: zwei Einzeilen vom 24.11.2026 (🎄🔋 🖼️, aus CLAUDE.md verschoben am 26.11.2026)
+
+### 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (aus CLAUDE.md verschoben am 17.12.2026 03:10 UTC)
+- 2026-12-16 · 🚁 **`cj_sku_import.mjs` nur aus dem Repo-Wurzelverzeichnis starten: aus `automation/` ignoriert er `_text_vorgaben.json` (Groq-Text, Typ «Schmuck») und schreibt das Ledger nach `automation/dropship/`. CJ hat keine Teile für unsere Kamera-Drohnen; nur 3 FPV-Teile angelegt.** `dropship/DROHNEN-ERSATZTEILE-1612.md`
+
+
+### 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (aus CLAUDE.md verschoben am 17.12.2026 03:10 UTC)
+- 2026-12-16 · 🛒 **Handy-Kaufleiste: Knopf zeigt «In den Warenkorb»/«Ajouter au panier» statt nur Symbol (Horizon versteckt Text <750 px für alle; `LX-KNOPFTEXT-1612`, nur CSS). Mega-Menü FR war schon 07.12. erledigt.** `dropship/THEME-KLEIN-1612.md`
+
 
 ### 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (aus CLAUDE.md verschoben am 17.12.2026 01:05 UTC)
 - 2026-12-16 · 🚁 **Linienname ≠ Spediteur: «CJPacket Sensitive» geht nach CH wie «EQ Sensitive» über equick (EQKPT) — LX1066/LX1064 (Drohnen) Rücklauf-Risiko HOCH wie LX1061; Ticket-Text `dropship/LX1066-VERSAND-1612.md`, Ampel-Regel `drohne_equick_warnung`. Kategorie-Rest 34→0 (Sammeltypen ohne Titelregel + Groq leer seit 14.12.; «Drohnen-Zubehör» in TABELLE).**

@@ -1,0 +1,318 @@
+{
+ "_zweck": "Gefahrgut-/Rechtsrisiko-Ware aus der CJ-Kategorie Werkzeug (17.12.2026, Folgeaufgabe 34, Bericht dropship/GEFAHRGUT-WERKZEUG-1712.md). EINE Quelle fuer automation/gefahrgut_regel.mjs (Importer-Tor) und automation/gefahrgut_regel.py (Waechter + Selbsttest). Gemessen 17.12.: 4 von 4 Brennstoff-Feuerzeugen (Butan/Kerosin) haben bei CJ KEINE Versandlinie CN->CH (freightCalculate leer), der Lasergravierer hat 16 Linien, die Akku-Kettensaege 1 (Sensitive Pro).",
+ "_regeln": "Alle Muster nutzen nur die gemeinsame Teilmenge von Python-re und JS-RegExp (keine Lookbehinds, kein \\b direkt neben Umlauten). Text wird vorher klein geschrieben. elektrisch/hand werden NUR in Titel + CJ-Englischname gesucht (der Faktenblock gasbetriebener Feuerzeuge sagt oft 'Stromversorgung: Batterie/Akku'), Brennstoff-Belege in Titel + Name + Beschreibung.",
+ "feuerzeug": "feuerzeug|\\blighters?\\b|zigarrenanz[üu]nder|\\bzippo\\b|sturmbrenner|flambierbrenner|k[üu]chenbrenner|kuechenbrenner|jet-?brenner|butan-?brenner|butane torch|torch lighter|jet torch|cigar torch",
+ "feuerzeug_nicht": "zigarettenanz[üu]nder|cigarette lighter (?:adapter|socket|plug|charger|splitter|power|port)|car (?:cigarette )?lighter|\\bkfz\\b|ladeger[äa]t|auto-?lade|gasherd|herd-?z[üu]nder|feuerstahl|fire ?steel|ferro ?rod|kaminanz|grillanz|kohleanz|feuerzeug-?(?:halter|etui|h[üu]lle|huelle|tasche|h[üu]lse|kette|clip|schutz)|(?:etui|h[üu]lle|halter|tasche|clip) (?:f[üu]r|fuer) (?:ein |dein |)feuerzeug|lighter (?:case|holder|sleeve|cover|leash|clip|pouch)|(?:case|holder|sleeve|cover|pouch) for (?:a )?lighters?|lighter (?:and|than|weight)",
+ "elektrisch": "usb|lichtbogen|plasma|\\barc\\b|elektr|electric|aufladbar|rechargeable|gl[üu]hdraht|heizdraht|impuls|\\bpulse|induktion|flammenlos|flameless|laser|\\bcoil\\b|\\bakku|\\btesla\\b",
+ "brennstoff_beleg": "butan|\\bgas(?!t)|kerosin|kerosene|benzin|\\bpetrol|gasoline|naphtha|lighter fluid|\\boil\\b|inflatable|refillable|nachf[üu]llbar|wiederbef[üu]llbar|bef[üu]llbar|\\bjet|flamme|flame|sturm|torch|brenner|\\bzippo\\b|windproof|windsicher|windfest|feuerstein|\\bflint|z[üu]ndrad|reibrad|grinding wheel",
+ "brennstoff_stark": "butan|\\bgas(?!t)|kerosin|kerosene|benzin|\\bpetrol|gasoline|lighter fluid|inflatable|refillable|nachf[üu]llbar|wiederbef[üu]llbar",
+ "nachfuell": "butangas|gaskartusche|nachf[üu]llgas|feuerzeuggas|feuerzeugbenzin|feuerzeug-?f[üu]llung|butane (?:gas |refill|canister|cartridge)|gas (?:canister|cartridge|refill)|lighter (?:gas|fluid|refill)",
+ "nachfuell_nicht": "kocher|stove|grill|lampe|lantern|adapter|ventil|valve|halter|holder|abdeckung|\\bcover|h[üu]lle|\\bleer\\b|\\bempty\\b",
+ "verbrenner": "benzin-?(?:motor|kettens[äa]ge|rasenm[äa]her|trimmer|freischneider|laubbl[äa]ser|motorsense)|2-?takt|zweitakt|two[- ]stroke|(?:gasoline|petrol) (?:engine|chainsaw|chain saw|trimmer|brush cutter|blower|mower)|\\d{2,3} ?cc (?:engine|motor|chainsaw)",
+ "laser_geraet": "laser-?(?:gravier(?:maschine|ger[äa]t|er)|gravur-?(?:maschine|ger[äa]t)|graveur|schneider|schneidemaschine|cutter|engraver|plotter|markierger[äa]t|markiermaschine)|(?:gravier(?:maschine|ger[äa]t)|gravur-?maschine|engraver|engraving machine|cutting machine|\\bcnc\\b|graveur|marking machine)[^.;,]{0,40}laser|laser[^.;,]{0,40}(?:gravier(?:maschine|ger[äa]t)|gravur-?maschine|engraver|engraving machine|cutting machine|\\bcnc\\b|marking machine)",
+ "laser_nicht": "haarentfern|epilier|\\bipl\\b|tattoo|kamm|comb|massage|therapie|nivellier|entfernungsmess|distanz|\\blevel|rangefinder|projektor|projector|scheinwerfer|spielzeug|\\btoy|katze|\\bcat\\b|ersatz|replacement|schutzbrille|goggles|\\bfilm\\b|folie|sticker|zubeh[öo]r|accessor|fr[äa]ser|bit set",
+ "laser_frei": "klasse 1\\b|class 1\\b|geschlossen|enclosed|fully closed",
+ "laser_hand": "hand-?(?:held|gef[üu]hrt)|handheld|tragbar|portable|\\bakku|battery|batterie|kabellos|cordless|stift|\\bpen\\b|pocket|taschen",
+ "klassen": {
+  "brennstoff_feuerzeug": {
+   "stufe": "sperre",
+   "tag": "gefahrgut-kein-ch-versand",
+   "grund": "Brennstoff-Feuerzeug/-Brenner (Butan, Kerosin, Benzin): Gefahrgut, CJ ohne Linie CN->CH (gemessen 4/4 leer), auch leer geliefert"
+  },
+  "brennstoff_nachfuell": {
+   "stufe": "sperre",
+   "tag": "gefahrgut-kein-ch-versand",
+   "grund": "Brennstoff selbst (Butangas, Kartusche, Feuerzeugbenzin): Gefahrgut UN1057/UN2037/UN1268, nie per Post"
+  },
+  "verbrenner": {
+   "stufe": "sperre",
+   "tag": "gefahrgut-kein-ch-versand",
+   "grund": "Verbrennungsmotor-Geraet (Benzin/2-Takt): Kraftstoffreste = Gefahrgut UN3528"
+  },
+  "laser_hand": {
+   "stufe": "sperre",
+   "tag": "laser-hand-v-nissg",
+   "grund": "handgefuehrter/akkubetriebener Lasergravierer: BAG zaehlt mobile, netzunabhaengige, von Hand fuehrbare Graviergeraete zu den Laserpointern (V-NISSG-Verbot)"
+  },
+  "laser_geraet": {
+   "stufe": "google",
+   "tag": "google-kanal-laser-klasse4",
+   "grund": "stationaerer offener Lasergravierer/-schneider (Klasse 3B/4): erlaubt (Maschine, kein Pointer), aber nicht bewerben; Neuware wird nicht mehr angelegt"
+  }
+ },
+ "kanarien": [
+  [
+   "Metall-Feuerzeug mit Windschutz – blaue Flamme",
+   "Inflatable Windproof Metal Lighter Blue Flame Direct Creative Personality Four Spray Cigar Lighter",
+   "",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Kerosin-Feuerzeug",
+   "Model Side Pressure Ignition Kerosene Lighter",
+   "",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Metall-Lighter",
+   "Metal Portable Grenade Modeling Inflatable Grinding Wheel Open Flame Lighter",
+   "",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Windsicheres Feuerzeug für Outdoor",
+   "",
+   "Blauer Flammen für effizientes Anzünden. Ohne Gas, separat erhältlich.",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Gasfeuerzeug Jet",
+   "",
+   "",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Zigarrenanzünder mit Locher – 4 Flammen",
+   "",
+   "",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Handlicher Sturmfeuerzeug Brenner",
+   "",
+   "",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Feuerzeug mit Zigarettenetui",
+   "",
+   "Es besteht aus Kunststoff und ist wiederbefüllbar.",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Flambierbrenner für die Küche",
+   "Kitchen Butane Torch",
+   "",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Elektronisches Butan-Feuerzeug",
+   "Electronic Ignition Butane Lighter",
+   "",
+   "brennstoff_feuerzeug",
+   "stark"
+  ],
+  [
+   "Lion Lighter mit Aufblasbarem Aschenbecher",
+   "",
+   "Material: Metall. Gewicht ca. 85 g.",
+   "brennstoff_feuerzeug",
+   "verdacht"
+  ],
+  [
+   "Multifunktionale elektronische Uhr mit Feuerzeug",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Lichtbogen-Feuerzeug USB",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "USB aufladbares Feuerzeug",
+   "",
+   "Alternative zu herkömmlichen Gasfeuerzeugen.",
+   "",
+   ""
+  ],
+  [
+   "Kabelloses Dual-Laser-Feuerzeug",
+   "Dual Arc Lighter Wireless Charging",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Outdoor-Kompass Feuerzeug mit USB-Impuls",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Elektrischer Lichtbogen-Stabanzünder USB",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Feuerzeug-Etui aus Leder",
+   "",
+   "Für ein Butan-Feuerzeug.",
+   "",
+   ""
+  ],
+  [
+   "Kristall-Feuerzeughalter mit Diamantmuster",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Auto-Zigarettenanzünder mit USB & Type-C",
+   "Car Cigarette Lighter Charger",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Feuerstahl für Camping und Bushcraft",
+   "Ferro Rod Fire Starter",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Leichter Daunenmantel für Damen",
+   "Lighter and Warmer Down Jacket",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Tragbarer Outdoor-Gaskocher",
+   "Portable Gas Stove Camping",
+   "Gas nicht enthalten.",
+   "",
+   ""
+  ],
+  [
+   "Butangas Nachfüllflasche 300 ml",
+   "Butane Gas Refill Canister",
+   "",
+   "brennstoff_nachfuell",
+   "stark"
+  ],
+  [
+   "Gaskocher-Adapter für Gaskartusche",
+   "Gas Canister Adapter Valve",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Benzin-Kettensäge 52 cc",
+   "52cc Gasoline Chainsaw Two Stroke",
+   "",
+   "verbrenner",
+   "stark"
+  ],
+  [
+   "Kettensäge mit Lithiumbatterie",
+   "Lithium battery chain saw",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Taschenkettensäge 48 × 1,3 cm",
+   "Portable Chain Saw Super Wire Saw Pocket Saw",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Mini-Akku-Kettensäge für präzise Schnitte",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "1-Zoll-Zapfventil für Diesel und Benzin",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Mini CNC Lasergravurmaschine 1000 mW",
+   "1000mW cnc crouter cnc laser cutter mini cnc engraving machine DIY Print laser engraver",
+   "",
+   "laser_geraet",
+   "google"
+  ],
+  [
+   "Tragbarer Mini-Lasergravierer mit Akku",
+   "Portable Handheld Laser Engraver Rechargeable",
+   "",
+   "laser_hand",
+   "stark"
+  ],
+  [
+   "Laser-Graviermaschine geschlossen Klasse 1",
+   "Enclosed Laser Engraver Class 1",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Kristallkugel Luminous Galaxy 3D Laser Gravur",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Servierplatte aus Eiche, rechteckig, lasergraviert",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Fräsersatz für Graviermaschinen, 15-teilig",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Laser-Haarentfernungsgerät für Ganzkörper",
+   "IPL Laser Hair Removal",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Schutzbrille für Lasergravierer",
+   "Laser Engraver Safety Goggles",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Laser-Entfernungsmesser mit digitalem Display",
+   "Laser Distance Meter",
+   "",
+   "",
+   ""
+  ]
+ ]
+}

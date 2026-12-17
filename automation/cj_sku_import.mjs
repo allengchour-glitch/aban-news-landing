@@ -17,6 +17,7 @@ import { markeAlsWare } from './marke_als_ware.mjs';   // 10.10.2026: Fremdmarke
 import { echoVomLieferanten } from './titel_sprache.mjs';
 import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet, kanarienFehler as tagKanarienFehler } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne»)
+import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { produktdetails } from './cj_specs.mjs';
 import { googleKategorie } from './google_kategorie.mjs';
 import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt «Trend-Produkt»
@@ -433,6 +434,10 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   { const tg = teilAlsGeraet(title, d.productNameEn || '', d.categoryName || '', Number(d.productWeight) || null, d.description || '');
     if (tg.stufe === 'stark') { console.log('  ⛔ skip(teil-als-geraet)', tg.klasse, tg.grund, '|', title.slice(0, 40), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
     if (tg.stufe === 'verdacht') console.log('  ⚠️ teil-als-geraet verdacht', tg.klasse, tg.grund, '|', title.slice(0, 40)); }
+  // 🔥 17.12.2026 Gefahrgut (automation/gefahrgut_regel.mjs, Folgeaufgabe 34): Brennstoff-Feuerzeug, Gas-Nachfüllung, Benzin-Motorgerät,
+  // Lasergravierer → NICHT anlegen (steht VOR productSet; Ledger-Eintrag, damit der Fall nicht täglich wiederkommt).
+  { const gg = gefahrgutSperre(title, d.productNameEn || '', d.description || '');
+    if (gg) { console.log('  ⛔ skip(gefahrgut)', gg.klasse, gg.stufe, '|', title.slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
   // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
   { const tw=technikWache(title, g.html||'');
     if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

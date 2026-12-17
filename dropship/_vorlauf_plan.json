@@ -484,11 +484,17 @@
   "karussell-20261223T2015": {
    "basis_utc": "2026-12-23T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (02:24 UTC)",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "ewige-samtrose-in-geschenkbox-mit-laterne"
+   ],
    "letzter_versuch": "2026-12-17T02:41:29Z",
-   "mc_ids": [],
+   "mc_ids": [
+    472179468
+   ],
    "reserviert_um": "2026-12-17T02:41:29Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-23T20:15:00Z",
    "versuche": 1
   },
@@ -3283,6 +3289,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T02:41:29Z",
+ "stand": "2026-12-17T02:41:53Z",
  "version": 1
 }

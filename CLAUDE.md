@@ -459,6 +459,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-17 · 🔥 **Gefahrgut: Brennstoff-Feuerzeuge haben keine CJ-Linie CN→CH → 16 DRAFT, Regel `gefahrgut_regel` als Tor in 4 Importern + Wächter. Shopify `title:*wort*` findet keine Komposita (Sturmfeuerzeug) → Suchlisten mit Komposita.** `dropship/GEFAHRGUT-WERKZEUG-1712.md`
 - 2026-12-17 · 👂 **Ohrschmuck-Quelle: Importer/Text-KI erzeugen «Ohrclip/ohne Ohrloch» nur mit CJ-Beleg (clip-on/non-pierced …); Regel `ohrschmuck_verschluss`, Haken in `fallenSicher` + `produkttext_duenn.py`. Modultest ≠ Verdrahtungstest.** `dropship/OHRSCHMUCK-QUELLE-1712.md`
 - 2026-12-17 · 👂 **«Ohne Ohrloch»/«ohne Piercing» nur mit Foto-Beleg: CJ «Ear Clip/Ear Cuffs» ≠ Klemme; 3 Falschversprechen korrigiert, Wächter `ohrloch_versprechen_wache.py` (Ohrloch+Piercing) täglich. Chromium-Pfad versionsfest `/opt/pw-browsers/chromium` (1194 war weg).** `dropship/OHRCLIP-REST-1712.md`
 - 2026-12-16 · 🔥 **Hype-Reihe Silvester/Neujahr: +Pailletten-Outfit, Fitness-Tracker, Satin-Kissenbezug, Lichtwecker, Planer; −Hals-Ventilator, Retro-Goggles; Haustierpullover raus. Zweiter Volllauf am Tag = +1 je Thema → `NUR_THEMEN`.** `dropship/HYPE-1712.md`
@@ -474,8 +475,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🧩 **Teil als Gerät: Titel behauptet Gerät, CJ-Name/-Packliste ein Teil (Tiger-Power-Flugsteuerung, FPV-Rahmen «Rack * 1» für 116.90 → DRAFT). Regel `data/teil_als_geraet_regel.json` (47 Kanarien) in allen 3 CJ-Importern + Wächter `teil_als_geraet.py --wache` in taegliche_pruefungen; 995 von 1'404 ab CHF 30 geprüft, 1 echt.** `dropship/TEIL-ALS-GERAET-1612.md`
 - 2026-12-16 · 🎬 **Reel-Tor «Loop-Naht» mass den Hook-Text mit (46 pids gesperrt) → Naht im Band ohne Textkästen + Überblendungs-Rettung; Jury vor ready im Motor; Fremdmarken-Tor `reel/fremdmarke.py` (julystar); Einstiegsbild A/B 7→8/20. 11 Reels, 2 TikTok-Einträge ersetzt.** `dropship/REEL-EINSTIEG-1612.md`
 - 2026-12-16 · 🎭 **Hautpflege-Masken Nachtrag: Wache sah 0, es waren 9 (Sturmhauben, Visier, Gesichtsschild, Strass-Maske, VR-Polster, Latex-Kopfmaske) → 0. Wache filterte nur /mask/, Nein-Kanarien waren trivial wahr → Kanarien prüfen `istMaskeNichtHaut` direkt, Tagesprüfung CAT-TAGS-TEST.** `dropship/HAUTPFLEGE-MASKEN-1612.md`
-- 2026-12-16 · 🚁 **`cj_sku_import.mjs` nur aus dem Repo-Wurzelverzeichnis starten: aus `automation/` ignoriert er `_text_vorgaben.json` (Groq-Text, Typ «Schmuck») und schreibt das Ledger nach `automation/dropship/`. CJ hat keine Teile für unsere Kamera-Drohnen; nur 3 FPV-Teile angelegt.** `dropship/DROHNEN-ERSATZTEILE-1612.md`
-- 2026-12-16 · 🛒 **Handy-Kaufleiste: Knopf zeigt «In den Warenkorb»/«Ajouter au panier» statt nur Symbol (Horizon versteckt Text <750 px für alle; `LX-KNOPFTEXT-1612`, nur CSS). Mega-Menü FR war schon 07.12. erledigt.** `dropship/THEME-KLEIN-1612.md`
 
 
 

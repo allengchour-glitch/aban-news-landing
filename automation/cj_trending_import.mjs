@@ -14,6 +14,7 @@ import { markeAlsWare } from './marke_als_ware.mjs';   // 10.10.2026: Fremdmarke
 import { echoVomLieferanten } from './titel_sprache.mjs';
 import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät
+import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { produktdetails } from './cj_specs.mjs';
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei } from './groq_text.mjs';
@@ -312,6 +313,9 @@ for(const p of cand){
  // 🧩 16.12.2026 Teil als Gerät (automation/teil_als_geraet.mjs): Titel behauptet ein Gerät, CJ-Name/Packliste ein Teil → nicht anlegen.
  { const tg=teilAlsGeraet(title, p.productNameEn||d?.productNameEn||'', d?.categoryName||p.categoryName||'', Number(d?.productWeight||p.productWeight)||null, d?.description||'');
    if(tg.stufe==='stark'){ console.log('  ⛔ skip(teil-als-geraet)', tg.klasse, tg.grund, '|', title.slice(0,40)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
+ // 🔥 17.12.2026 Gefahrgut (automation/gefahrgut_regel.mjs, Folgeaufgabe 34): Brennstoff-Feuerzeug, Gas-Nachfüllung, Benzin-Motorgerät, Lasergravierer → nicht anlegen.
+ { const gg=gefahrgutSperre(title, p.productNameEn||d?.productNameEn||'', d?.description||'');
+   if(gg){ console.log('  ⛔ skip(gefahrgut)', gg.klasse, gg.stufe, '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
  // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
  { const tw=technikWache(title, g.html||'');
    if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

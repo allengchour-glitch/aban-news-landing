@@ -1,0 +1,97 @@
+{
+ "zeit": "2026-12-17T02:46:36Z",
+ "grund": "Prüfer Folgeaufgabe 34: Komposita-Suchlücke (Sturmfeuerzeug), Rückweg: status ACTIVE + Tag gefahrgut-kein-ch-versand entfernen",
+ "produkte": [
+  {
+   "id": "15448841978241",
+   "title": "Faltbares Sturmfeuerzeug mit Jet-Flamme",
+   "status": "ACTIVE",
+   "productType": "Küche & Bar",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "kochen",
+    "kueche",
+    "rueckhol-0907",
+    "sort-werkzeug-hand",
+    "waffe-pruefen"
+   ]
+  },
+  {
+   "id": "15496539898241",
+   "title": "Sturmfeuerzeug mit Power-Display und Puncher",
+   "status": "ACTIVE",
+   "productType": "Raucherzubehör",
+   "tags": [
+    "18plus",
+    "auswahl-offen",
+    "bild-ok",
+    "cj-real",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "nur-onlineshop",
+    "raucher",
+    "raucher-rueckhol-0809",
+    "smoke-zubehoer",
+    "werkzeug"
+   ]
+  },
+  {
+   "id": "15497476243841",
+   "title": "Sturmfeuerzeug im Stift-Design",
+   "status": "ACTIVE",
+   "productType": "Küche & Bar",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "kochen",
+    "kueche",
+    "neuheit",
+    "smoke-zubehoer",
+    "sort-werkzeug-hand"
+   ]
+  },
+  {
+   "id": "15518194663809",
+   "title": "Sturmfeuerzeug mit Sprühflammen-Zündung",
+   "status": "ACTIVE",
+   "productType": "Küche & Bar",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "kochen",
+    "kueche",
+    "smoke-zubehoer",
+    "sort-werkzeug-hand",
+    "varianten-nachgezogen-1025"
+   ]
+  },
+  {
+   "id": "15520409452929",
+   "title": "Sturmfeuerzeug für Outdoor & Küche",
+   "status": "ACTIVE",
+   "productType": "Küche & Bar",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "kochen",
+    "kueche",
+    "smoke-zubehoer",
+    "sort-werkzeug-hand"
+   ]
+  }
+ ]
+}

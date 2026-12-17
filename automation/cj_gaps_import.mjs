@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import { chf as preisBasis, kosten, gewicht } from './cj_preis.mjs';
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
+import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026 (Prüfer Folgeaufgabe 34): 4. Importer fehlte — Grill-Suchen treffen BBQ-/Butan-Brenner
 
 const CJ_EMAIL = (process.env.CJ_EMAIL || '').trim();
 const CJ_API_KEY = (process.env.CJ_API_KEY || '').trim();
@@ -226,7 +227,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
       await sleep(1200);
       const list = (r?.data?.list || []).filter(p => {
         const n = (p.productNameEn || '').toLowerCase();
-        return cfg.anchor.some(a => n.includes(a)) && !BAD.some(x => n.includes(x)) && !akkuEinzeln(p.productNameEn || '', p.categoryName || '');
+        return cfg.anchor.some(a => n.includes(a)) && !BAD.some(x => n.includes(x)) && !akkuEinzeln(p.productNameEn || '', p.categoryName || '') && !gefahrgutSperre('', p.productNameEn || '', '');
       });
       for (const p of list) if (!cand.has(p.pid)) cand.set(p.pid, p);
     }

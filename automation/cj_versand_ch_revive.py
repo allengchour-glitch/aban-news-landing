@@ -67,6 +67,8 @@ RISIKO = {"medizinprodukt-pruefen", "waffengesetz-verboten", "duplikat-auto-draf
           "handklinge-kein-ch-versand",
           # 07.12.2026: Urteil der Einzel-Akku-Regel (UN3480, lib/akku_einzeln.mjs) — ein Rueckholer hebt es nicht auf (selbe Klasse wie der Klingen-Ping-Pong).
           "akku-einzeln-kein-ch-versand",
+          # 17.12.2026: Gefahrgut-Regel (data/gefahrgut_regel.json: Brennstoff-Feuerzeug, Verbrenner, Hand-Lasergravierer) — Urteil, kein Lieferproblem.
+          "gefahrgut-kein-ch-versand", "laser-hand-v-nissg",
           # 23.09.: Fetisch-/Sexartikel unter falschem Typ (Knebel als «Werkzeug») und Arzneimittel-Anpreisung
           # ohne Swissmedic-Zulassung (Nagelpilz-/Psoriasis-«Treatment») — Urteil, kein Lieferproblem.
           "adult-auto-draft", "arzneimittel-ohne-zulassung", "heilversprechen-draft",
