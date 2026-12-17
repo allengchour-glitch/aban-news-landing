@@ -20,6 +20,10 @@
 
 
 
+## 2026-12-17 · ✅ Ads Schritt 2 angewendet (Betreiber «ads freigeben»)
+- Alle 4 Entwürfe applied (210 Operationen, 0 Fehler): Produktfilter «Bessere Produkte 1712» (40 IDs, 0.18–0.37) und «Schmuck 1712» (35 IDs, 0.23–0.28), Rest ausgeschlossen; Negativlisten «Marken Ausschluesse 1712» (29) und «Schmuck Ausschluesse 1712» (96). Beide Kampagnen weiter PAUSED (GAQL zurückgelesen), CHF 5/Tag Budget-Objekt.
+- Tor zum Einschalten: Testkauf über echten Anzeigenklick (gclid) muss unter «Kauf» ankommen; nicht beide gleichzeitig; Stopp CHF 30 ohne Kauf. Einschalten ist ein eigener Entwurf + Betreiber-Wort.
+
 ## 2026-12-17 · 📣 Ads Schritt 2: Produktfilter + Negativlisten als Entwürfe, Schmuck-Texte korrigiert (Prüfer KORRIGIERT)
 - Betreiber «ads freigdben check geld» → beide Kampagnen angelegt, PAUSIERT: «Bessere Produkte 1712» 24637553211, «Schmuck 1712» 24648692050 (je CHF 5/Tag Budget-Objekt). Abrechnung APPROVED ohne Limit (automatische Zahlung), bisher CHF 78.99.
 - Zur Freigabe (laufen 18.12. ~21:20–21:29 UTC ab): ns7c551mjz3h83krdcxzeb3yj98m9v6w (BP 40 IDs 0.18–0.37, Rest aus), ns770z2hdkvxkd02qq1vdh6bx58m8vnv (Marken-Negativliste 29), ns7cb4jzcp3x710by1asgy6e0x8m9fvs (Schmuck 35 IDs 0.23–0.28), ns7at8jq5ff1j2fzzdf9wa4nwx8m8z6a (Schmuck-Negativliste 96). Feed-IDs beginnen mit shopify_ZZ_, nicht shopify_CH_.
