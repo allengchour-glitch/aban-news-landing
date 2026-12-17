@@ -21881,3 +21881,7 @@ pailletten-minikleid-mit-perlenstickerei-623200	2608090112391624200	16	11.31	ok	
 rundhals-kleid-mit-ruschen-und-leopardenmuster-632100	2608081419291632700	16	9.29	ok	landeseite
 elegantes-maxi-abendkleid-mit-spaghettitragern-628900	2608081403521629500	16	9.29	ok	landeseite
 satin-spaghetti-trager-maxi-kleid-mit-v-aussch-611400	2608081357451612000	16	8.35	ok	landeseite
+weite-denim-work-pants-fur-herren-600100	2608080217381601700	16	15.70	ok	landeseite
+bootcut-jeans-mit-digitaldruck-fur-herren-619500	2608080207021610200	16	13.03	ok	landeseite
+herren-plissierte-wide-leg-jeans-612300	2608080141001612900	16	13.03	ok	landeseite
+loose-fit-straight-leg-jeans-fur-herren-615800	2608080138201616500	16	13.03	ok	landeseite
