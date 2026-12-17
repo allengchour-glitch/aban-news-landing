@@ -22350,3 +22350,11 @@ business-rucksack-aus-leder-fur-herren-629000	2505140647501629200	16	25.25	ok	la
 herren-freizeit-sneaker-mit-8cm-innenabsatz-616900	2603170713531617300	16	20.12	ok	landeseite
 leichter-laptop-rucksack-fur-pendler-616000	2505130911181616200	7	16.09	ok	landeseite
 herren-leder-slipper-631100	2603170523591631500	16	16.09	ok	landeseite
+business-freizeit-aktentasche-600600	2505130809391601200	16	9.78	ok	landeseite
+outdoor-wanderschuhe-mit-runder-zehenpartie-622500	2603170318181622900	16	13.43	ok	landeseite
+business-schnurschuhe-fur-herren-611900	2603160921571612300	16	18.66	ok	landeseite
+mini-eierkocher-aus-edelstahl-625300	2508230728031625600	7	14.50	ok	landeseite
+abtropfgestell-fur-besteck-geschirr-623300	2508190318151623600	16	37.38	ok	landeseite
+winter-low-top-retro-work-boots-herren-637400	2603160248371637800	16	19.46	ok	landeseite
+atmungsaktive-mesh-schuhe-mit-eva-sohle-611200	2603150648531611600	16	10.70	ok	landeseite
+ofen-und-herdknopf-ersatzteil-606200	2508150648191606500	16	5.43	ok	landeseite

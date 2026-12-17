@@ -1,17 +1,18 @@
-# Auswahl nachrüsten — scharf 2026-12-17 12:13 UTC
+# Auswahl nachrüsten — scharf 2026-12-17 13:15 UTC
 
-umgebaut: 16 · MANUELL: 538 · Fehler: 0
+umgebaut: 1 · MANUELL: 539 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Multifunktionale lange Clutch Damen Geldbörse (`multifunktionale-lange-clutch-damen-geldborse-ce8bdc`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Mini Kartenhalter aus Rinderleder (`mini-kartenhalter-aus-rinderleder-771392`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Elefanten-Design Münzgeldbörse aus Leder (`elefanten-design-munzgeldborse-aus-leder-041408`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Kabellose Bluetooth-Maus mit Leuchtfunktion (`kabellose-bluetooth-maus-mit-leuchtfunktion-475072`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Brosche mit Schleife und Strass (`brosche-mit-schleife-und-strass-628928`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - HDMI-Kabel 4K, 5 m (`hdmi-kabel-4k-5-m-261e72`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Nurse-Doctor-Brosche aus Messing mit Gold- und Silber (`nurse-doctor-brosche-aus-messing-mit-gold-und-b4a99f`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Schlüsselanhänger Helm mit Flaschenöffner (`schlusselanhanger-helm-mit-flaschenoffner-421248`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
-- Broschen mit Schachbrettmuster · 2 Stück (`broschen-mit-schachbrettmuster-2-stuck-488768`): Titel verspricht «2 Stück», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
-- Tischvase aus Glas mit Holzgestell (`tischvase-aus-glas-mit-holzgestell-928e4f`): Preisspreizung > 4× (2.02–9.08)
 - Leuchtende Weihnachts-Spieldose mit Musik (`leuchtende-weihnachts-spieldose-mit-musik-618800`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Elektrische Weihnachts-Plüschfigur, 41 cm (`elektrische-weihnachts-pluschfigur-41-cm-627900`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Weihnachtsbeinstück – rotes Plastik-Stoff-Dekor (`weihnachtsbeinstuck-rotes-plastik-stoff-dekor-602600`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
