@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-12-16 23:05 UTC
+# Social-Lernen — Stand 2026-12-17 05:16 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pinterest 493 · Facebook-Reels 117 · YouTube 116 → **691 Inhalte** (pinterest zählt nicht, siehe «Rauschkanal» unten); 2 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pinterest 496 · Facebook-Reels 117 · YouTube 116 → **691 Inhalte** (pinterest zählt nicht, siehe «Rauschkanal» unten); 10 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -30,7 +30,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | Neu bei LuxeStyle | 11 | 1.29 | 1.13 | ja |
 | Kennst du das schon? | 4 | 1.28 | 1.17 | ja |
 | Licht an, Stimmung an | 4 | 1.12 | 0.88 | ja |
-| Wusstest du das schon? | 26 | 1.12 | 1.01 | ja |
+| Wusstest du das schon? | 26 | 1.11 | 1.01 | ja |
 | Dein neues Lieblingsteil? | 3 | 1.08 | 1.06 | ja |
 | Warum hat das niemand früher gebaut? | 6 | 1.00 | 1.00 | ja |
 | Dein Zuhause, gemütlicher | 6 | 0.97 | 0.81 | ja |
@@ -46,10 +46,10 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| facebook 21–24 | 12 | 1.67 | 1.48 | ja |
+| facebook 21–24 | 12 | 1.70 | 1.48 | ja |
 | instagram 12–15 | 35 | 1.34 | 1.22 | ja |
-| facebook 18–21 | 37 | 1.29 | 1.44 | ja |
 | facebook 09–12 | 30 | 1.29 | 1.00 | ja |
+| facebook 18–21 | 37 | 1.29 | 1.44 | ja |
 | youtube 09–12 | 22 | 1.28 | 1.01 | ja |
 | youtube 18–21 | 11 | 1.24 | 1.03 | ja |
 | youtube 15–18 | 41 | 1.17 | 1.29 | ja |
@@ -65,7 +65,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | instagram 09–12 | 51 | 0.99 | 0.94 | ja |
 | tiktok 12–15 | 23 | 0.97 | 1.03 | ja |
 | instagram 03–06 | 21 | 0.96 | 0.93 | ja |
-| tiktok 21–24 | 26 | 0.95 | 0.99 | ja |
+| tiktok 21–24 | 26 | 0.94 | 0.99 | ja |
 | facebook 06–09 | 11 | 0.93 | 0.83 | ja |
 | instagram 06–09 | 34 | 0.92 | 0.90 | ja |
 | facebook 15–18 | 10 | 0.90 | 0.57 | ja |
@@ -79,7 +79,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| #techschweiz | 35 | 2.13 | 1.92 | ja |
+| #techschweiz | 35 | 2.12 | 1.92 | ja |
 | #technik | 35 | 2.00 | 1.77 | ja |
 | #gadgets | 38 | 1.90 | 1.51 | ja |
 | #pflege | 18 | 1.39 | 1.09 | ja |
@@ -90,23 +90,23 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | #tierliebe | 32 | 1.35 | 1.00 | ja |
 | #damenuhr | 3 | 1.34 | 1.00 | ja |
 | #rosegold | 3 | 1.34 | 1.00 | ja |
-| #selfcare | 21 | 1.32 | 1.05 | ja |
+| #selfcare | 21 | 1.33 | 1.05 | ja |
 | #fundstück | 109 | 1.31 | 1.04 | ja |
 | #onlineshopping | 108 | 1.31 | 1.06 | ja |
 | #hundezubehör | 3 | 1.30 | 1.02 | ja |
 | #kochenmitliebe | 9 | 1.27 | 1.46 | ja |
-| #shoppingschweiz | 119 | 1.26 | 1.04 | ja |
+| #shoppingschweiz | 119 | 1.27 | 1.04 | ja |
 | #christbaumschmuck | 4 | 1.26 | 1.19 | ja |
-| #luftbefeuchter | 6 | 1.26 | 1.63 | ja |
-| #beauty | 10 | 1.25 | 1.01 | ja |
-| #swissstyle | 169 | 1.24 | 1.02 | ja |
+| #luftbefeuchter | 6 | 1.26 | 1.64 | ja |
+| #beauty | 10 | 1.26 | 1.01 | ja |
+| #swissstyle | 169 | 1.25 | 1.02 | ja |
 | #küchenhelfer | 17 | 1.24 | 1.46 | ja |
 | #katze | 7 | 1.20 | 1.14 | ja |
 | #wasserwellenlampe | 3 | 1.19 | 0.97 | ja |
 | #gruselig | 6 | 1.18 | 1.21 | ja |
 | #alltag | 102 | 1.18 | 1.01 | ja |
+| #homedecor | 49 | 1.18 | 1.05 | ja |
 | #halloween | 14 | 1.17 | 1.16 | ja |
-| #homedecor | 49 | 1.17 | 1.05 | ja |
 | #weihnachtsbaum | 3 | 1.17 | 1.14 | ja |
 | #bruder | 3 | 1.17 | 1.00 | ja |
 | #traktor | 3 | 1.17 | 1.00 | ja |
@@ -123,7 +123,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | #skincare | 19 | 1.11 | 1.05 | ja |
 | #sternenprojektor | 3 | 1.11 | 1.16 | ja |
 | #haustier | 44 | 1.11 | 0.93 | ja |
-| #sneaker | 3 | 1.10 | 1.46 | ja |
+| #sneaker | 3 | 1.11 | 1.46 | ja |
 | #halloweenkostüm | 6 | 1.10 | 1.12 | ja |
 | #wohnideen | 22 | 1.09 | 1.11 | ja |
 | #wohnen | 52 | 1.07 | 1.04 | ja |
@@ -135,10 +135,10 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | luxe-epic-trailer.wav | 15 | 1.50 | 1.96 | ja |
-| luxe-epic-sport.wav | 7 | 1.44 | 1.70 | ja |
+| luxe-epic-sport.wav | 7 | 1.43 | 1.70 | ja |
 | luxe-orchestra.wav | 24 | 1.34 | 1.04 | ja |
-| luxe-epic-tech.wav | 8 | 1.19 | 1.25 | ja |
 | luxe-epic-herbst.wav | 5 | 1.18 | 1.22 | ja |
+| luxe-epic-tech.wav | 8 | 1.18 | 1.25 | ja |
 | luxe-epic-hybrid.wav | 10 | 1.15 | 0.82 | ja |
 | luxe-epic-fantasy.wav | 13 | 1.10 | 1.04 | ja |
 | luxe-epic-winter.wav | 11 | 1.09 | 0.96 | ja |
@@ -146,7 +146,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | luxe-epic-elegant.wav | 20 | 1.00 | 1.03 | ja |
 | luxe-epic-anime.wav | 24 | 0.91 | 0.91 | ja |
 | luxe-epic-spielerisch.wav | 5 | 0.90 | 0.77 | ja |
-| luxe-epic-warm.wav | 6 | 0.89 | 1.35 | ja |
+| luxe-epic-warm.wav | 6 | 0.88 | 1.35 | ja |
 | luxe-epic-hero.wav | 19 | 0.86 | 0.96 | ja |
 | luxe-epic-glamour.wav | 4 | 0.65 | 0.63 | ja |
 
@@ -179,11 +179,11 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | pinterest 21–24 | 39 | 1.76 | 2.70 | vorläufig |
-| facebook 21–24 | 12 | 1.67 | 1.48 | ja |
-| pinterest 03–06 | 143 | 1.45 | 1.22 | vorläufig |
+| facebook 21–24 | 12 | 1.70 | 1.48 | ja |
+| pinterest 03–06 | 146 | 1.46 | 1.24 | vorläufig |
 | instagram 12–15 | 35 | 1.34 | 1.22 | ja |
-| facebook 18–21 | 37 | 1.29 | 1.44 | ja |
 | facebook 09–12 | 30 | 1.29 | 1.00 | ja |
+| facebook 18–21 | 37 | 1.29 | 1.44 | ja |
 | youtube 09–12 | 22 | 1.28 | 1.01 | ja |
 | pinterest 09–12 | 7 | 1.25 | 1.33 | vorläufig |
 | youtube 18–21 | 11 | 1.24 | 1.03 | ja |
@@ -191,22 +191,22 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | pinterest 18–21 | 54 | 1.16 | 0.83 | vorläufig |
 | facebook 12–15 | 11 | 1.14 | 1.54 | ja |
 | tiktok 06–09 | 30 | 1.13 | 1.03 | ja |
+| pinterest 15–18 | 21 | 1.12 | 1.00 | vorläufig |
 | tiktok 00–03 | 1 | 1.11 | 1.53 | vorläufig |
-| pinterest 15–18 | 21 | 1.11 | 1.00 | vorläufig |
 | youtube 03–06 | 4 | 1.07 | 1.44 | ja |
 | instagram 18–21 | 58 | 1.06 | 1.04 | ja |
 | instagram 15–18 | 45 | 1.06 | 0.95 | ja |
-| youtube 06–09 | 16 | 1.04 | 0.77 | ja |
 | pinterest 06–09 | 198 | 1.04 | 0.89 | vorläufig |
+| youtube 06–09 | 16 | 1.04 | 0.77 | ja |
 | instagram 00–03 | 19 | 1.02 | 1.09 | ja |
 | tiktok 18–21 | 70 | 1.02 | 0.98 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.06 | ja |
 | instagram 09–12 | 51 | 0.99 | 0.94 | ja |
 | tiktok 12–15 | 23 | 0.97 | 1.03 | ja |
 | instagram 03–06 | 21 | 0.96 | 0.93 | ja |
-| tiktok 21–24 | 26 | 0.95 | 0.99 | ja |
-| pinterest 12–15 | 18 | 0.93 | 0.83 | vorläufig |
+| tiktok 21–24 | 26 | 0.94 | 0.99 | ja |
 | facebook 06–09 | 11 | 0.93 | 0.83 | ja |
+| pinterest 12–15 | 18 | 0.93 | 0.83 | vorläufig |
 | instagram 06–09 | 34 | 0.92 | 0.90 | ja |
 | facebook 15–18 | 10 | 0.90 | 0.57 | ja |
 | pinterest 00–03 | 13 | 0.90 | 0.78 | vorläufig |
@@ -239,15 +239,15 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 
 ### Musik und Stimme
 
-200 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (783 Verlaufszeilen).
+200 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (794 Verlaufszeilen).
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | luxe-epic-trailer.wav | 15 | 1.50 | 1.96 | ja |
-| luxe-epic-sport.wav | 7 | 1.44 | 1.70 | ja |
+| luxe-epic-sport.wav | 7 | 1.43 | 1.70 | ja |
 | luxe-orchestra.wav | 24 | 1.34 | 1.04 | ja |
-| luxe-epic-tech.wav | 8 | 1.19 | 1.25 | ja |
 | luxe-epic-herbst.wav | 5 | 1.18 | 1.22 | ja |
+| luxe-epic-tech.wav | 8 | 1.18 | 1.25 | ja |
 | luxe-epic-hybrid.wav | 10 | 1.15 | 0.82 | ja |
 | luxe-epic-fantasy.wav | 13 | 1.10 | 1.04 | ja |
 | luxe-epic-winter.wav | 11 | 1.09 | 0.96 | ja |
@@ -257,7 +257,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | luxe-epic-anime.wav | 24 | 0.91 | 0.91 | ja |
 | luxe-epic-spielerisch.wav | 5 | 0.90 | 0.77 | ja |
 | luxe-house2.wav | 1 | 0.90 | 0.65 | vorläufig |
-| luxe-epic-warm.wav | 6 | 0.89 | 1.35 | ja |
+| luxe-epic-warm.wav | 6 | 0.88 | 1.35 | ja |
 | luxe-epic-hero.wav | 19 | 0.86 | 0.96 | ja |
 | luxe-epic-glamour.wav | 4 | 0.65 | 0.63 | ja |
 
@@ -271,7 +271,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | video | 345 | 1.25 | 1.10 | ja |
-| bild | 70 | 0.83 | 0.85 | ja |
+| bild | 70 | 0.82 | 0.82 | ja |
 
 | Kanal Quelle (Posts ≥ 48 h) | n | Median-Score | Median-Views |
 |---|---:|---:|---:|
@@ -291,11 +291,11 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 303 · TikTok 195 · Pi
 | instagram reel | 114 | 38.9 |
 | instagram karussell | 71 | 11 (unter 20: nur Hinweis) |
 | instagram bild | 118 | 15.2 (unter 20: nur Hinweis) |
-| tiktok reel | 195 | 264 |
+| tiktok reel | 195 | 265 |
 | facebook reel | 117 | 18 (unter 20: nur Hinweis) |
 | youtube reel | 116 | 124 |
-| pinterest pin | 382 | 3 (unter 20: zählt nicht) |
-| pinterest pin-video | 111 | 2 (unter 20: zählt nicht) |
+| pinterest pin-video | 113 | 2 (unter 20: zählt nicht) |
+| pinterest pin | 383 | 3 (unter 20: zählt nicht) |
 
 ## Halten statt Aufrufe (08.12.2026)
 
@@ -303,9 +303,9 @@ Zahlen: letzte 90 Tage, Posts ab 24 h Alter, Quelle Metricool. TikTok verteilt j
 
 | Kanal | Posts mit Sehdauer / mit genug Aufrufen | Median Sehdauer (s) | p10–p90 (s) | Spanne Sehdauer | Spanne Aufrufe | Variationskoeff. Sehdauer | Variationskoeff. Aufrufe | ρ Sehdauer↔Aufrufe |
 |---|---|---:|---|---:|---:|---:|---:|---:|
-| tiktok | 195 / 190 (ab 100 Aufrufe) | 1.83 | 1.21–3.55 | 1.284 | 0.274 | 0.694 | 5.282 | 0.259 |
+| tiktok | 195 / 190 (ab 100 Aufrufe) | 1.83 | 1.21–3.55 | 1.284 | 0.274 | 0.694 | 5.282 | 0.262 |
 | instagram | 60 / 31 (ab 30 Aufrufe) | 2.92 | 1.88–3.95 | 0.709 | 1.176 | 0.307 | 0.477 | 0.326 |
-| facebook | 107 / 50 (ab 30 Aufrufe) | 2.4 | 1.63–3.39 | 0.731 | 1.099 | 0.306 | 0.475 | -0.012 |
+| facebook | 107 / 50 (ab 30 Aufrufe) | 2.39 | 1.63–3.39 | 0.736 | 1.099 | 0.306 | 0.47 | -0.005 |
 | youtube | 110 / 103 (ab 30 Aufrufe) | 2.37 | 1.53–3.62 | 0.88 | 3.386 | 0.417 | 1.115 | 0.708 |
 
 Spanne = (p90 − p10) / Median, unempfindlich gegen einzelne Ausreisser (Variationskoeffizient: Population). Aufrufe sind auf TikTok flach, die Sehdauer streut; auf Instagram verteilt die Plattform nach Halten, dort sind beide Spannen gross.
@@ -314,7 +314,7 @@ Spanne = (p90 − p10) / Median, unempfindlich gegen einzelne Ausreisser (Variat
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| 9–10 s | 27 | 1.14 | 1.17 | ja |
+| 9–10 s | 27 | 1.13 | 1.17 | ja |
 | 11 s | 91 | 1.05 | 1.00 | ja |
 | ≥ 12 s | 8 | 0.99 | 0.85 | ja |
 | ≤ 8 s | 45 | 0.95 | 0.90 | ja |
@@ -330,7 +330,7 @@ Spanne = (p90 − p10) / Median, unempfindlich gegen einzelne Ausreisser (Variat
 
 ### Zählt nicht in die Gewichte (Rauschkanal)
 
-- **pinterest**: 493 Beobachtungen, Median-Score 3 < 20 → in keinem Gewicht (Themen, Hooks, Musik, Stimme, Quelle, Hashtags), Zeitfenster-Zeilen nie «belastbar». Der Kanal bleibt im Betrieb, nur seine Gewichte zählen nicht; erreicht er je Median-Score 20, zählt er wieder.
+- **pinterest**: 496 Beobachtungen, Median-Score 3 < 20 → in keinem Gewicht (Themen, Hooks, Musik, Stimme, Quelle, Hashtags), Zeitfenster-Zeilen nie «belastbar». Der Kanal bleibt im Betrieb, nur seine Gewichte zählen nicht; erreicht er je Median-Score 20, zählt er wieder.
 
 Nur Hinweis (Gewichte unverändert, Median-Score unter 20): instagram karussell 11 (n 71) · instagram bild 15.2 (n 118) · facebook reel 18 (n 117).
 

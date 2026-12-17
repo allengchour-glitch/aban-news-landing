@@ -21824,3 +21824,13 @@ farbenfrohes-neckholder-kleid-621400	2608081338111622000	16	7.43	ok	landeseite
 pailletten-spitzen-maxikleid-613600	2608081305501614300	16	10.09	ok	landeseite
 halterneck-minikleid-aus-chiffon-624500	2608081304211625300	16	9.29	ok	landeseite
 pailletten-minikleid-mit-neckholder-611900	2608081303521612700	16	9.29	ok	landeseite
+neckholder-kleid-mit-spitze-602300	2608081301521603000	16	9.29	ok	landeseite
+elegantes-maxikleid-mit-schlitz-und-falten-626500	2608081255001627300	16	10.55	ok	landeseite
+gestricktes-patchwork-kleid-mit-spitze-626900	2608081250191627600	16	8.35	ok	landeseite
+asymmetrisches-bodycon-kleid-mit-schlitz-622500	2608081247111623200	16	9.29	ok	landeseite
+pailletten-neckholder-maxikleid-636400	2608081205141637100	16	9.29	ok	landeseite
+elegantes-asymmetrisches-wave-hemd-kleid-624400	2608081202501625100	16	9.29	ok	landeseite
+retro-loose-wide-leg-hose-fur-herren-608600	2608081533231609200	16	11.64	ok	landeseite
+retro-loose-fit-straight-leg-herrenhosen-605100	2608081529131605800	16	11.64	ok	landeseite
+loose-fit-wide-leg-hose-im-used-look-614900	2608081516441615700	16	11.64	ok	landeseite
+herren-loose-fit-hose-mit-blitzmuster-612800	2608080533571613500	16	11.64	ok	landeseite

@@ -3280,3 +3280,15 @@ gid://shopify/Product/15503009841537	ok	Magnetisches 7-teiliges Schraubenzieher-
 gid://shopify/Product/16766354194823	nicht-versendbar	Elektro-Scooter, klappbar, 4 Räder, 20 km/h
 gid://shopify/Product/16804668834183	ok	Hantel-Set mit Langhantel-Funktion
 gid://shopify/Product/16767348375943	ok	Verstellbare Hantel mit Metallgewichten
+gid://shopify/Product/16769460044167	ok	Gewichtssack für Krafttraining · 10 kg
+gid://shopify/Product/16778009870727	nicht-versendbar	Grosser tragbarer Grill für draussen
+gid://shopify/Product/16776993505671	nicht-versendbar	Holzkohle-Grill für draussen
+gid://shopify/Product/16778008756615	ok	Regenfestes Campingzelt, automatisch aufstellbar
+gid://shopify/Product/16800063684999	nicht-versendbar	Einweg-Menüboxen mit schwarzem Boden, 150 Stück
+gid://shopify/Product/16801197130119	ok	Portabler Mini-Desktop-Computer
+gid://shopify/Product/16776992555399	nicht-versendbar	Raketendunstofen – vertikal, holzbrennend, 1020×440×180 mm
+gid://shopify/Product/16805760336263	ok	Vulkanische Lava-Bodenlampe
+gid://shopify/Product/16767469814151	nicht-versendbar	Aluminium-Beauty-Trolley mit Rollen
+gid://shopify/Product/16776232993159	nicht-versendbar	Dekoratives Wandornament – Minimalistisches Design
+gid://shopify/Product/16790649962887	ok	Aluminium Antihaft-Topf-Set mit Glasdeckel
+gid://shopify/Product/16775645364615	ok	LED-Gesichtsmaske mit roten Lichtwellen
