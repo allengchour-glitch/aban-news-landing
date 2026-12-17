@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 09:00 UTC · 💰 Ratgeber-Preise: 11 Handfälle gelöst (wf_f88c814d-c7f)
+- Wache RATGEBER-PREISE ok (360 Artikel, 685 Produkte, Exit 0). Vatertag-Uhr «Saphir/316L/500-Franken-Look CHF 129.90» verlinkte Quarzuhr 16.90 → auf belegte Saphir-316L-Uhr 45.90 umgelinkt, erfundene Kundenbewertung «Marco K.», «50 m wasserdicht», Geschenkbox raus. UV400-«5er-Set» → Einzelbrille (UV400 belegt). Spannen = Shop. Männerröcke-Ratgeber: Damenkleid-Karte entfernt.
+- Prüfer behob 1 übersehenen Preis (CHF 39.90 im eigenen <p> hinter <ul> → Wache-Lücke) und meldet offen: Vatertag-Artikel Retro-Brille «UV400» unbelegt, «Beide in Geschenkboxen» unbelegt, Code «PAPA25 25 %» ungeprüft → Folge: Rabattcodes/Versprechen in Artikeln gegen Shop prüfen.
+
 ## 2026-12-17 08:40 UTC · 💰 Ratgeber-Preise = Shop-Preise (wf_39536a2c-1f9)
 - `automation/ratgeber_preise_wache.py` (Trocken/SCHARF/--wache/--selbsttest 44 Kanarien, Mutation 25/25), Tagesprüfung RATGEBER-PREISE(+TEST). Vorher 301 falsche Preise in 104 von 360 Artikeln → 296 korrigiert in 102 Artikeln (283 nach oben!), FR in 17 Artikeln nachgezogen (0 outdated). Sicherung `dropship/ratgeber-preise-1712/vorher.json`.
 - Prüfer fand blinden Fleck: Preisspannen bekamen nie ein Produkt → nie geprüft; behoben. Wache jetzt ⚠️ 11 Handfälle: Herrenuhr «Saphirglas … CHF 129.90» verlinkt Quarzuhr 16.90 (3 Artikel), UV400-5er-Set vs Einzelbrille, Mini-Staubsauger, 6 veraltete Spannen (Männerröcke-Ratgeber verlinkt Damenkleid). → Folge-Workflow.

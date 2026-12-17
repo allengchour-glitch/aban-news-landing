@@ -80,6 +80,7 @@ FREIGABE_SPRUNG = {
 # Bewusst NICHT freigegeben: uv400-polarisiert-sonnenbrillen-guide (Text beschreibt ein 5er-Set «CHF 7.98 pro Brille», Produkt ist eine Einzelbrille),
 # Herrenuhr «mit Saphirglas … CHF 129.90» → Produkt Herren-Quarzuhr CHF 16.90 (3 Artikel; Text verspricht Eigenschaften eines anderen Produkts),
 # «Kabelloser Mini-Staubsauger 5000Pa CHF 14.90» → Produkt «… mit Gebläse», Sets ab CHF 44.90.
+# → alle drei am 17.12.2026 von Hand gelöst (Text auf belegte Produkte umgeschrieben; dropship/RATGEBER-PREISE-1712.md «Handfälle gelöst»).
 
 MAX_ABSTAND = 260
 
