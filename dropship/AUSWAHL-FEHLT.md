@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 00:40 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 02:35 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 173 · **106 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 19, keine: 3; Preisspanne > 2×: 15) · 1 CJ-Variante: 66 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 172 · **105 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 19, keine: 3; Preisspanne > 2×: 15) · 1 CJ-Variante: 66 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -56,7 +56,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Autositzbezug aus Frottee, wasser- und schweissfest (`autositzbezug-aus-frottee-wasser-und-schweissf-601500`) | 17 | 15 | 4.3–8.33 | 36.90 | Black three seater-3 Seater, Gray Three seater-3 Seater, Pink Three seater-3 Seater, Royal Blue Three seater-3 Seater |
 | Kinder-Buchweizenkissen aus Baumwolle (`kinder-buchweizenkissen-aus-baumwolle-605000`) | 16 | 12 | 2.09–2.82 | 21.90 | Red Squinting Bear-Pillowcase, Red Squinting Bear-Pillowcase Buckwheat Hull, Green Squinting Bear-Pillowcase, Green Squinting Bear-Pillowcase Buckwheat Hull |
 | Handgemachtes Press-on Nägel Set (`handgemachtes-press-on-nagel-set-610100`) | 16 | 16 | 2.57–2.57 | 16.90 | Short Square-XS, Short Square-S, Short Square-M, Short Square-L |
-| Baumwoll-Pullover für Hunde – rot/grün (`baumwoll-pullover-fur-hunde-rot-grun-655104`) | 14 | 14 | 3.42–3.42 | 16.90 | Red-XS, Red-S, Red-M, Red-L |
 | Dynamische Reflexion Keramik-Kaffeetasse (`dynamische-reflexion-keramik-kaffeetasse-621700`) | 12 | 12 | 6.47–6.47 | 24.90 | Upgraded Majin-240ml, Upgraded Version Of Ma Yin-240ml, Upgraded Butterfly Gold-240ml, Upgraded Butterfly Silver-240ml |
 | Keramik-Futternapf für Haustiere (`keramik-futternapf-fur-haustiere-602200`) | 12 | 12 | 4.39–4.39 | 27.90 | A Pink, A Beige, A Sky Blue, B Pink |
 | Herbst/Winter Press-on Nägel (`herbst-winter-press-on-nagel-859520`) | 12 | 12 | 2.55–2.55 | 15.90 | XS-Long Ladder Ruby, XS-Short Ladder Ruby, XS-Super Short Ladder Ruby, S-Long Ladder Ruby |
