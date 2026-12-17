@@ -2039,3 +2039,66 @@ gid://shopify/Product/16801236812167	a	kids
 gid://shopify/Product/16802884026759	a	kids
 gid://shopify/Product/16803312501127	a	toddler
 gid://shopify/Product/16803739632007	a	kids
+gid://shopify/Product/16806581764487	w	Kleinteile	LOZ Bauklötze Mini – 400-800 Teile, verschiedene Motive
+gid://shopify/Product/16806705856903	w	Kleinteile	DIY Polizeistation Bauklötze Set – 551 Teile
+gid://shopify/Product/16806940049799	w	Kleinteile	Bausteine aus Holz – 22,5 × 20 × 6,5 cm
+gid://shopify/Product/16806945620359	w	Kleinteile	Holzpuzzle Käfer mit grossen Perlen
+gid://shopify/Product/16806946767239	w	Kleinteile	Rennwagen-Bausatz 455-Teile
+gid://shopify/Product/16806948929927	w	Kleinteile	Kleine Diamant-Partikel-Bausteine
+gid://shopify/Product/16807232471431	w	Kleinteile	Holz-3D-Puzzle – hohe Schwierigkeit
+gid://shopify/Product/16807267762567	w	Kleinteile	Bausteinspielzeug – 400–800 ABS-Teile
+gid://shopify/Product/16807268548999	w	Kleinteile	Kinderrotes Auto Bauklötze
+gid://shopify/Product/16807269073287	w	Kleinteile	Interaktives Puzzle-Bauklötzchen-Set
+gid://shopify/Product/16807269237127	w	Kleinteile	Stadtbausatz Weltstädte – 400-800 Teile
+gid://shopify/Product/16807269499271	w	Kleinteile	Klemmbausteine Fahrzeug-Modell
+gid://shopify/Product/16807299252615	w	Kleinteile	KIDUS 80 Beech Holzbausteine
+gid://shopify/Product/16807299514759	w	Kleinteile	Kinder-Bauklötze-Spielzeug aus ABS-Kunststoff
+gid://shopify/Product/16807299547527	w	Kleinteile	Sportwagen Klemmbausteine
+gid://shopify/Product/16807299711367	w	Kleinteile	Holzbausteine in Blau
+gid://shopify/Product/16807374487943	w	Kleinteile	Spielhaus Puppen-Set mit Schloss
+gid://shopify/Product/16807375274375	w	Kleinteile	Kleine Partikelbausteine aus ABS
+gid://shopify/Product/16807376224647	w	Kleinteile	Hitchhiking Modell-Baustein-Set 505 Teile
+gid://shopify/Product/16807377371527	w	Magnete	Magnetische Bausteine – Grosses Puzzle
+gid://shopify/Product/16807380025735	w	Kleinteile	Bauklötze – Antike Burgturm-Set mit über 800 Teilen
+gid://shopify/Product/16807384809863	w	Kleinteile	Holz-Puzzle Kugellabyrinth – 4 Module
+gid://shopify/Product/16807489405319	w	Kleinteile	Holzbaustein-Set – 3D-Puzzle Extra Large
+gid://shopify/Product/16807489601927	w	Kleinteile	Holzbausteine Mathe-Domino mit Tiermotiven
+gid://shopify/Product/16807489896839	w	Kleinteile	Bauklötze zum Zusammenbauen – 50-100 Stück
+gid://shopify/Product/16807490126215	w	Kleinteile	Schnecken-Traktor aus Buchenholz für Kinder
+gid://shopify/Product/16807490650503	w	Kleinteile	Militär-Panzer-Bausteine mit 1306 Teilen
+gid://shopify/Product/16807490847111	w	Kleinteile	Polizeiauto Klemmbausteine-Modell
+gid://shopify/Product/16807490912647	w	Kleinteile	Jungen-Modell-Puzzle-Montagespielzeug
+gid://shopify/Product/16809399452039	w	Kleinteile	Bausteine-Buch mit Märchenmotiv
+gid://shopify/Product/16809405088135	w	Kleinteile	Steckspiel mit 13 Öffnungen
+gid://shopify/Product/16809410986375	w	Kleinteile	Holz-Puzzlemodell Motorrad
+gid://shopify/Product/16809413837191	w	Kleinteile	Bunte Bausteine aus ABS-Kunststoff
+gid://shopify/Product/16809419866503	w	Kleinteile	Sportwagen-Bausatz aus Kunststoff · 291 Teile
+gid://shopify/Product/16809421209991	w	Kleinteile	Bausteine-Set mit Lebensmittel-Zubehör
+gid://shopify/Product/16809422520711	w	Kleinteile	Mosaik-Bausteine Bausatz
+gid://shopify/Product/16809631809927	w	Kleinteile	Militärisches 8-Städte-SWAT-Puzzle aus Bausteinen
+gid://shopify/Product/16809631940999	w	Kleinteile	Klemmbaustein-Rennwagen (1891 Teile)
+gid://shopify/Product/16807206453639	a	toddler
+gid://shopify/Product/16808648933767	a	toddler
+gid://shopify/Product/16808653062535	a	toddler
+gid://shopify/Product/16808744944007	a	toddler
+gid://shopify/Product/16809413968263	a	toddler
+gid://shopify/Product/16809416360327	a	toddler
+gid://shopify/Product/16809419407751	a	toddler
+gid://shopify/Product/16809422422407	a	toddler
+gid://shopify/Product/16809531179399	a	toddler
+gid://shopify/Product/16809534620039	a	toddler
+gid://shopify/Product/16809540583815	a	toddler
+gid://shopify/Product/16809542254983	a	toddler
+gid://shopify/Product/16809545662855	a	toddler
+gid://shopify/Product/16809549300103	a	toddler
+gid://shopify/Product/16809556017543	a	toddler
+gid://shopify/Product/16809557721479	a	toddler
+gid://shopify/Product/16809567486343	a	toddler
+gid://shopify/Product/16809570271623	a	toddler
+gid://shopify/Product/16809572630919	a	toddler
+gid://shopify/Product/16809578758535	a	toddler
+gid://shopify/Product/16809583280519	a	toddler
+gid://shopify/Product/16809590751623	a	toddler
+gid://shopify/Product/16809594028423	a	toddler
+gid://shopify/Product/16809598583175	a	toddler
+gid://shopify/Product/16809607070087	a	toddler
