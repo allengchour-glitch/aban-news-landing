@@ -1,0 +1,222 @@
+{
+ "zeit": "2026-12-17T02:37:34Z",
+ "produkte": [
+  {
+   "id": "15448845025665",
+   "title": "Handlicher Sturmfeuerzeug Brenner",
+   "status": "ACTIVE",
+   "productType": "Küche & Bar",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "kochen",
+    "kueche",
+    "rueckhol-0907",
+    "smoke-zubehoer",
+    "sort-werkzeug-hand"
+   ]
+  },
+  {
+   "id": "15449493733761",
+   "title": "Windsicheres Feuerzeug für Outdoor",
+   "status": "ACTIVE",
+   "productType": "Sport & Outdoor",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "fitness",
+    "outdoor",
+    "rueckhol-0907",
+    "smoke-zubehoer",
+    "sort-werkzeug-hand",
+    "sport"
+   ]
+  },
+  {
+   "id": "15495149781377",
+   "title": "Auberginen Zigarrenanzünder mit Doppelflamme",
+   "status": "ACTIVE",
+   "productType": "Raucherzubehör",
+   "tags": [
+    "18plus",
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "neuheit",
+    "nur-onlineshop",
+    "raucher",
+    "raucher-rueckhol-0809",
+    "smoke-zubehoer",
+    "zigarrenanzuender"
+   ]
+  },
+  {
+   "id": "15501851459969",
+   "title": "Kerosin-Feuerzeug",
+   "status": "ACTIVE",
+   "productType": "Werkzeug & Heimwerken",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "heimwerken",
+    "neu",
+    "smoke-zubehoer",
+    "sort-werkzeug-hand",
+    "werkzeug"
+   ]
+  },
+  {
+   "id": "15501851820417",
+   "title": "Metall-Lighter",
+   "status": "ACTIVE",
+   "productType": "Werkzeug & Heimwerken",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "heimwerken",
+    "neu",
+    "smoke-zubehoer",
+    "sort-werkzeug-hand",
+    "werkzeug"
+   ]
+  },
+  {
+   "id": "15512282562945",
+   "title": "Zigarrenanzünder mit Locher – 4 Flammen",
+   "status": "ACTIVE",
+   "productType": "Raucherzubehör",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "heimwerken",
+    "neu",
+    "nur-onlineshop",
+    "raucher",
+    "raucher-rueckhol-0809",
+    "varianten-nachgezogen-1025",
+    "werkzeug"
+   ]
+  },
+  {
+   "id": "15523863101825",
+   "title": "Minimalistisches Feuerzeug mit offenem Flammenkopf",
+   "status": "ACTIVE",
+   "productType": "Raucherzubehör",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "neu",
+    "smoke-zubehoer",
+    "sort-werkzeug-hand"
+   ]
+  },
+  {
+   "id": "16767314887047",
+   "title": "Holz-Feuerzeug für Kerosin · 53 x 50 x 20 mm",
+   "status": "ACTIVE",
+   "productType": "Werkzeug & Heimwerken",
+   "tags": [
+    "auswahl-offen",
+    "cj-real",
+    "dropship",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "smoke-zubehoer",
+    "werkzeug"
+   ]
+  },
+  {
+   "id": "16768090145159",
+   "title": "Metall-Feuerzeug mit Windschutz – blaue Flamme",
+   "status": "ACTIVE",
+   "productType": "Werkzeug & Heimwerken",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "smoke-zubehoer",
+    "werkzeug"
+   ]
+  },
+  {
+   "id": "16775597228423",
+   "title": "Feuerzeug aus Chrom-Kupferplatte, windfest",
+   "status": "ACTIVE",
+   "productType": "Werkzeug & Heimwerken",
+   "tags": [
+    "auswahl-offen",
+    "cj-real",
+    "dropship",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "smoke-zubehoer",
+    "werkzeug"
+   ]
+  },
+  {
+   "id": "16800030130567",
+   "title": "Feuerzeug mit Zigarettenetui",
+   "status": "ACTIVE",
+   "productType": "Raucherzubehör",
+   "tags": [
+    "buero",
+    "cj-real",
+    "dropship",
+    "homeoffice",
+    "neuheit",
+    "schreibwaren",
+    "schule",
+    "smoke-zubehoer",
+    "varianten-nachgezogen-1025"
+   ]
+  },
+  {
+   "id": "16768255984007",
+   "title": "Mini CNC Lasergravurmaschine 1000 mW",
+   "status": "ACTIVE",
+   "productType": "Werkzeug & Heimwerken",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "varianten-nachgezogen-1025",
+    "werkzeug"
+   ]
+  },
+  {
+   "id": "16768253165959",
+   "title": "Automatischer Tastendrucker mit 4-Finger-Mechanik",
+   "status": "ACTIVE",
+   "productType": "Schmuck",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "neu",
+    "neuheit",
+    "schmuck",
+    "trend",
+    "uhr",
+    "video-hit",
+    "viral"
+   ]
+  }
+ ]
+}
