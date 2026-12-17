@@ -3276,3 +3276,7 @@ gid://shopify/Product/15500956270977	ok	Schuh Aufhellungs- und Reinigungsspray
 gid://shopify/Product/15502385938817	ok	Nagelpflege-Spray
 gid://shopify/Product/15502602043777	ok	Magnetisches Deko-Licht für Kühlschrank
 gid://shopify/Product/15502914355585	ok	Ratschen-Teleskop-Schraubendreher magnetisch
+gid://shopify/Product/15503009841537	ok	Magnetisches 7-teiliges Schraubenzieher-Set
+gid://shopify/Product/16766354194823	nicht-versendbar	Elektro-Scooter, klappbar, 4 Räder, 20 km/h
+gid://shopify/Product/16804668834183	ok	Hantel-Set mit Langhantel-Funktion
+gid://shopify/Product/16767348375943	ok	Verstellbare Hantel mit Metallgewichten

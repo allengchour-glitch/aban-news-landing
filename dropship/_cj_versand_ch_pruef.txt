@@ -21820,3 +21820,7 @@ auto-luftpumpe-mit-notstarter-100w-606100	2610250722381606100	7	16.28	ok	powerba
 dopamine-buchstabenkette-fur-damen-603800	2608060143161604500	16	4.48	ok	landeseite
 off-shoulder-polka-dot-maxikleid-632700	2608081423231633300	16	11.76	ok	landeseite
 etuikleid-mit-raffung-one-shoulder-strass-605400	2608081343181606000	16	8.35	ok	landeseite
+farbenfrohes-neckholder-kleid-621400	2608081338111622000	16	7.43	ok	landeseite
+pailletten-spitzen-maxikleid-613600	2608081305501614300	16	10.09	ok	landeseite
+halterneck-minikleid-aus-chiffon-624500	2608081304211625300	16	9.29	ok	landeseite
+pailletten-minikleid-mit-neckholder-611900	2608081303521612700	16	9.29	ok	landeseite

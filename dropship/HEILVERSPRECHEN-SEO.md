@@ -1,6 +1,6 @@
-# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-16 08:54 UTC
+# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-17 04:58 UTC
 
-Geprüft: 63764 aktive Produkte · SEO bereinigt: 1 · Fehler: 0
+Geprüft: 64341 aktive Produkte · SEO bereinigt: 1 · Fehler: 0
 
 ## Offen (Produkttitel selbst noch mit Muster → Hauptwache/Ersatztabelle)
 
@@ -14,6 +14,7 @@ Geprüft: 63764 aktive Produkte · SEO bereinigt: 1 · Fehler: 0
 - `ipl-akne-entferner-mit-blauem-licht-c365ed` — SEO-Titel: IPL Akne Entferner mit blauem Licht | LuxeStyle CH
 - `inkontinenzunterwasche-fur-senioren-grosse-s-9a2f29` — SEO-Titel: Inkontinenzunterwäsche für Senioren – Grösse S | LuxeStyle CH
 - `herbalkrauter-akne-creme-30-ml-748480` — SEO-Titel: Herbalkräuter-Akne-Creme 30 ml | LuxeStyle CH
+- `haltungsstutz-gurtel-fur-rundrucken-1b5a86` — SEO-Titel: Haltungsstütz-Gürtel für Rundrücken | LuxeStyle CH
 - `waschbare-inkontinenz-pads-fur-senioren-630800` — SEO-Titel: Waschbare Inkontinenz-Pads für Senioren | LuxeStyle CH
 
 ## Handles mit Krankheitswort (5) — Umbenennen nur mit 301, Betreiber-/Sichtprüfung
