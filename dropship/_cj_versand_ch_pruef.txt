@@ -22111,3 +22111,7 @@ gestreiftes-top-cardigan-mit-leopardenmuster-609400	2607310337171600400	16	11.96
 midi-strickkleid-mit-v-ausschnitt-632900	2607310306421635900	16	11.54	ok	landeseite
 kurzes-stricktop-fur-damen-langarm-632100	2607302313321633300	16	10.85	ok	landeseite
 herzgemusterter-strickpullover-fur-damen-630100	2607300956501631300	16	11.76	ok	landeseite
+gestreifter-half-zip-pullover-mit-stehkragen-635600	2607300820241637700	16	11.96	ok	landeseite
+leichtes-sommer-t-shirt-im-korean-style-631200	2607300817321631900	16	9.29	ok	landeseite
+trendige-karierte-hose-mit-mittlerer-bundhohe-625600	2608070150361626800	16	9.63	ok	landeseite
+slim-fit-flared-crossover-jeans-603800	2608072344011604700	16	9.29	ok	landeseite

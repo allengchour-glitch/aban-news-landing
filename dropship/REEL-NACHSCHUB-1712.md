@@ -58,7 +58,7 @@ Es laufen dieselben Tore. Bei Exit 4 oder 1 gibt es keinen Wechsel. Ins Ledger k
 | 1760125925909336064, 1434075724892999680, 5AC8F258-…, 2505280728591610800 | Exit 3 | ✗ | ✗ | — |
 
 **Ausbeute:** vorher 0/10 · nur B 2/10 · **A + B 4/10 im Plan, 3/10 gerendert und Tor bestanden.** Diese 10 Produkte sind Exit-3-Fälle aus dem Ledger, also eine schwierige Auswahl.
-Kontaktbögen (selbst angesehen): `…/scratchpad/reels/uhr_bogen.jpg`, `mass_bogen.jpg`, `1719950_bogen.jpg`, `62ae_bogen.jpg` (Wasserzeichen-Fund).
+Kontaktbögen (selbst angesehen): `/tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/reels/uhr_bogen.jpg`, `mass_bogen.jpg`, `1719950_bogen.jpg`, `62ae_bogen.jpg` (Wasserzeichen-Fund).
 Im Motor laufen danach weiter Meisterwerk-Tor, Fremdmarken-Tor (`fremdmarke.py`) und Gemini-Jury. `fremdmarke.py` lief hier zweimal in den Timeout (300 s), es gibt also kein Urteil von diesem Tor.
 
 **Was die Änderung NICHT löst:** Der Hauptverlust ist «CJ hat kein Video» (~93 % der Fragen). Der Scan fragt CJ blind je Produkt.
@@ -79,7 +79,7 @@ Hebel für später: im Index-Scan gezielt nach eigenen Shop-pids filtern oder Vi
 
 ## Prüfungen
 
-- `python3 automation/reel/schnitt_test.py`: 60/60 vor der Teilrettung, mit neuer Kanarie siehe unten.
+- `python3 automation/reel/schnitt_test.py`: **62/62 grün** (endgültiger Code, neu: 2 Prüfungen zur Teilrettung).
 - `reel_vorrat_wache.py --test` 53/53.
 - `node --check` Motor ok, `bash -n` Keepalive ok.
 

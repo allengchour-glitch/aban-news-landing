@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-17T08:37Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-17T09:32Z
 
-Aktive gescannt: 27 · ohne Kategorie: 27 · heute gesetzt: 24 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 33 · ohne Kategorie: 33 · heute gesetzt: 30 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kurzarmliges-standhals-shirt-in-einfarbigem-de-631200 · Herrenmode → Apparel & Accessories > Clothing
-- vintage-streifenhemd-fur-herren-627800 · Herrenmode → Apparel & Accessories > Clothing
-- langarmliges-strandhemd-mit-stehkragen-606400 · Herrenmode → Apparel & Accessories > Clothing
-- baumwoll-oxford-hemd-langarmlig-617400 · Herrenmode → Apparel & Accessories > Clothing
-- elastisches-herrenhemd-mit-knopfen-626400 · Herrenmode → Apparel & Accessories > Clothing
+- sneaker-herren-retro-laufschuhe-weiss-blau-gra-006400 · Herrenschuhe → Apparel & Accessories > Shoes
+- retro-sneaker-in-weizen-schwarz-und-weiss-508672 · Herrenschuhe → Apparel & Accessories > Shoes
+- low-top-sneaker-aus-stoff-grun-schwarz-weiss-b-487360 · Herrenschuhe → Apparel & Accessories > Shoes
+- beige-schwarze-low-top-sneaker-mit-mittelabsat-842240 · Herrenschuhe → Apparel & Accessories > Shoes
+- oversized-herrenschuhe-aus-kunstleder-mit-velc-633000 · Herrenschuhe → Apparel & Accessories > Shoes
 

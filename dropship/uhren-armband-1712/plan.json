@@ -545,10 +545,11 @@
    "handle": "lederarmband-im-literatur-stil-fur-samsung-s3-947392",
    "klasse": "band",
    "alt": "Lederarmband im Literatur-Stil für Samsung S3",
-   "neu": "Lederarmband im Literatur-Stil für Samsung S3",
+   "neu": "Leder-Uhrenarmband mit Schnellwechsel für Samsung S3",
    "cj": "Literary Style Leather Strap Suitable For Samsung S3 Strap Quick Release Switch Ear Watch Strap",
    "cj_kat": "Consumer Electronics > Smart Electronics > Smart Wristbands",
-   "cj_pack": "brown, with switch ears, 20mm apricot, with switch ears, 22mm black, with switch ears, 22mm dark brown, with switch ears, 22mm light brown, with switch ears , 2"
+   "cj_pack": "brown, with switch ears, 20mm apricot, with switch ears, 22mm black, with switch ears, 22mm dark brown, with switch ears, 22mm light brown, with switch ears , 2",
+   "runde": 2
   },
   "gid://shopify/Product/15504150757761": {
    "i": 85,
@@ -1429,6 +1430,83 @@
    "cj": "Watch Classic Stainless Steel Watchband",
    "cj_kat": "Consumer Electronics / Accessories & Parts / Home Electronic Accessories",
    "cj_pack": " Material: Stainless Steel "
+  },
+  "gid://shopify/Product/15448877269377": {
+   "i": null,
+   "handle": "smartwatch-armband-aus-leder-nylon-852416",
+   "klasse": "band",
+   "alt": "Smartwatch-Armband aus Leder-Nylon",
+   "neu": "Smartwatch-Armband aus Leder-Nylon",
+   "cj": "Smart Watch With Leather Striped Nylon Strap",
+   "cj_kat": "Consumer Electronics > Smart Electronics > Smart Wristbands",
+   "cj_pack": "ainbow purple 22mmOPP bag, rainbow White 22mmOPP bag, black bee 22mmOPP bag Non-Apple brand products, compatible with IPhone models Packing list: Watch strap*1 ",
+   "runde": 2
+  },
+  "gid://shopify/Product/15449452315009": {
+   "i": null,
+   "handle": "uhrband-set-mit-6-wort-schnalle-613500",
+   "klasse": "zubehoer",
+   "alt": "Uhrband-Set mit 6-Wort Schnalle",
+   "neu": "Metall-Schnallen für Uhrenarmbänder · 100 Stück",
+   "cj": "Watchband Accessories 6-word Buckle Nylon Ribbon",
+   "cj_kat": "Consumer Electronics > Smart Electronics > Wearable Devices",
+   "cj_pack": " Product information: Color:Men's 6-word Buckle, Women's 6-word Buckle Material:Metal Packing list: Metal buckle x100pcs Product Image: ",
+   "runde": 2
+  },
+  "gid://shopify/Product/15480827806081": {
+   "i": null,
+   "handle": "edelstahl-schutzhulle-fur-apple-watch-468096",
+   "klasse": "zubehoer",
+   "alt": "Edelstahl-Schutzhülle für Apple Watch",
+   "neu": "Edelstahl-Schutzhülle für Apple Watch",
+   "cj": "Stainless Steel Fully Enclosed Watch Protective Case",
+   "cj_kat": "Consumer Electronics > Smart Electronics > Wearable Devices",
+   "cj_pack": "(45mm) Apple Watch Series 7 (45mm) Apple Watch SE (44mm) Apple Watch 6 (44mm) Apple Watch 5 (44mm) Apple Watch 4 (44mm) Packing list: Watch protective case * 1 ",
+   "runde": 2
+  },
+  "gid://shopify/Product/15495193690497": {
+   "i": null,
+   "handle": "edelstahl-gehause-fur-smartwatch-618600",
+   "klasse": "zubehoer",
+   "alt": "Edelstahl-Gehäuse für Smartwatch",
+   "neu": "Edelstahl-Gehäuse für Smartwatch",
+   "cj": "Integrated High-grade Metal Modified Watch Strap Case Stainless Steel Protective Case Cover Men's Business",
+   "cj_kat": "Jewelry & Watches > Men's Watches > Quartz Watches",
+   "cj_pack": " Specifications: Model: AP549G Strap size: Ultra 1/2 generation 49mm Color category: Silver Black Rose gold Packing list: Case protection case sleeve *1 ",
+   "runde": 2
+  },
+  "gid://shopify/Product/15500412256641": {
+   "i": null,
+   "handle": "schwarzes-uhrenband-modell-356416",
+   "klasse": "uhr",
+   "alt": "Schwarzes Uhrenband-Modell",
+   "neu": "Herren-Quarzuhr mit Doppelanzeige und Lederarmband",
+   "cj": "Men's Fashion Double Display Electronic Quartz Watch",
+   "cj_kat": "Jewelry & Watches > Men's Watches > Quartz Watches",
+   "cj_pack": "uckle Watch-buttom material: Stainless steel Strap material: genuine leather Dial shape: Square Watchcase material: Alloy Packing list: 1* Watch Product Image: ",
+   "runde": 2
+  },
+  "gid://shopify/Product/15504151052673": {
+   "i": null,
+   "handle": "mk18-smartwatch-armband-620b90",
+   "klasse": "smartwatch",
+   "alt": "MK18 Smartwatch-Armband",
+   "neu": "Smartwatch MK18",
+   "cj": "MK18 smart watch bracelet",
+   "cj_kat": "Consumer Electronics / Smart Electronics / Smart Wristbands",
+   "cj_pack": " Wristband material :tpu Screen material: glass ",
+   "runde": 2
+  },
+  "gid://shopify/Product/15504228024705": {
+   "i": null,
+   "handle": "edelstahl-armband-mit-schutzgehause-fur-iwatch-053248",
+   "klasse": "band",
+   "alt": "Edelstahl-Armband mit Schutzgehäuse für iWatch",
+   "neu": "Edelstahl-Armband mit Schutzgehäuse für iWatch",
+   "cj": "Steel Strap Five Beads Protective Case",
+   "cj_kat": "Jewelry & Watches > Men's Watches > Quartz Watches",
+   "cj_pack": "formation: Material: Stainless steel Style: fashion Color: 44MM silver, 44MM black, 44MM gold, 44MM rose gold Applicable: iWatch 4/5/6/SE Packing list: Strap*1 ",
+   "runde": 2
   }
  },
  "offen": {
