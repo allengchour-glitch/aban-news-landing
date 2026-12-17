@@ -15,9 +15,44 @@ const MATERIAL = new RegExp('^(?:' + REGEL.material + ')-?$', 'i');
 const ARMBAND_WORT = /(?<![\wäöüÄÖÜß-])([\wäöüÄÖÜß-]*?)([Aa]rmband)(?![\wäöüß])/;
 const ADJ = /^[A-Za-zäöüÄÖÜ]?[a-zäöü-]*(lich|ig|isch|al|iv|ell|dicht|fest|bar|los|haft|sam|ant|ent|är|ert|chen|eich|ark|arz|eiss|ld|en|rn|ot|ün|au|aun|eu|ein|oss|cht)(es|er)$/;
 
+// Rest 17.12. (Regel «_kopf»): Zubehör-/Raumuhr-Wort im Kopf gewinnt über das Uhr-Wort (= klasse_kopf in Python).
+const KOPF_TRENNER = re(REGEL.kopf_trenner), RAUMUHR = new RegExp(REGEL.raumuhr, 'gi'), KOPF_ZUB = new RegExp(REGEL.kopf_zubehoer, 'gi');
+const UHR_G = new RegExp(REGEL.uhr_wort, 'gi'), UHR_SET = re(REGEL.uhr_set), KOPF_GERAET_BAND = re(REGEL.kopf_geraet_band);
+const CJ_FUER = re(REGEL.cj_fuer), MESSWORT = re(REGEL.messwort);
+const alle = (rx, s) => [...s.matchAll(rx)];
+
+export const titelErlaubt = (t = '') => !MESSWORT.test(String(t || ''));
+
+export function kopf(t = '') {
+  const m = String(t).match(KOPF_TRENNER);
+  return m ? t.slice(0, m.index) : t;
+}
+
+export function klasseKopf(t = '') {
+  if (UHR_SET.test(t)) return null;
+  const k = kopf(t);
+  const u = alle(UHR_G, k), r = alle(RAUMUHR, k);
+  const ende = (m) => m.index + m[0].length;
+  if (r.length && (!u.length || ende(r.at(-1)) >= ende(u.at(-1)))) return 'raumuhr';
+  const z = alle(KOPF_ZUB, k);
+  if (!z.length) return null;
+  if (!u.length) return UHR.test(t) ? 'zubehoer' : null;
+  const lu = u.at(-1), lz = z.at(-1);
+  if (lz.index < lu.index) return null;
+  if (!k.slice(lu.index, lz.index).includes(' ')) return 'zubehoer';
+  if (lu[0].toLowerCase() === 'watch') {
+    const wort = (k.slice(0, ende(lz)).match(/[\wäöüÄÖÜß-]*$/)[0]) + (k.slice(ende(lz)).match(/^[\wäöüÄÖÜß-]*/)[0]);
+    if (KOPF_GERAET_BAND.test(wort)) return null;
+    return 'zubehoer';
+  }
+  return null;
+}
+
 export function klasseTitel(t = '') {
   if (ZUB.test(t) || GERAET.test(t)) return 'zubehoer';
-  if (TRACKER.test(t)) return 'tracker';
+  if (TRACKER.test(t) && !UHR_SET.test(t)) return 'tracker';
+  const k = klasseKopf(t);
+  if (k) return k;
   if (UHR.test(t)) return 'uhr';
   return 'ohne';
 }
@@ -25,10 +60,17 @@ export function klasseTitel(t = '') {
 const positionen = (rx, s) => [...s.matchAll(rx)].map(m => m.index);
 
 export function cjArt(name = '') {
-  const n = String(name || '').trim();
+  let n = String(name || '').trim();
   if (!n) return null;
-  if (CJ_SMART.test(n)) return 'smart';
-  const zub = positionen(CJ_ZUB, n), band = positionen(CJ_BAND, n);
+  let zub = positionen(CJ_ZUB, n), band = positionen(CJ_BAND, n);
+  const sm = positionen(new RegExp(REGEL.cj_smart, 'gi'), n);
+  if (sm.length) {
+    const f = n.match(CJ_FUER);
+    // «Strap For Smart Watch»: Smart-Wort nur hinter «for …», davor Band/Zubehör → kein Gerät (= cj_art in Python)
+    if (!(f && Math.min(...sm) > f.index && [...zub, ...band].some(x => x < f.index))) return 'smart';
+    n = n.slice(0, f.index).trim();
+    band = band.filter(x => x < f.index); zub = zub.filter(x => x < f.index);
+  }
   if (zub.length && (!band.length || Math.max(...zub) > Math.max(...band))) return 'zubehoer';
   if (band.length && !CJ_UHR_ENDE.test(n)) return 'band';
   if (zub.length || CJ_ZUB_SCHWACH.test(n)) return 'zubehoer';
@@ -77,5 +119,6 @@ export function uhrenTags(name, tags = [], titel = '') {
     return t;
   }
   if (art === 'zubehoer' || (k === 'zubehoer' && art !== 'uhr')) return tags.filter(x => x !== 'uhren');
+  if (k === 'raumuhr' && art !== 'uhr') return tags.filter(x => x !== 'uhren' && x !== 'kategorie-uhr');  // Rest 17.12.: Wand-/Tischuhr, Wecker
   return tags;
 }

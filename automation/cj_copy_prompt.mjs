@@ -65,7 +65,7 @@ export function floskelZaehler(html) {
 // eine Uhr verlaesst, riskiert eine Unterzuckerung) — deshalb wird hier geschnitten, nicht
 // gebeten. Reinigung, kein Verwerfen: ein leerer Titel wird von Shopify ohnehin abgelehnt.
 const TRAEGER_RE = /(?<![\wäöüß])(smartwatch|smart\s*watch|armband|fitness[- ]?tracker|smart[- ]?ring|wearable)|[\wäöüß]*(uhr|watch)(?![\wäöüß])/i;
-const MESSWORT = 'Blutdruck|EKG|Blutzucker|Glukose|Elektrokardiogramm|ECG';
+const MESSWORT = 'Blutdruck|EKG|Blutzucker|Glukose|Elektrokardiogramm|ECG|Harns[äa]ure|Blutfett|Lipidprofil';   // Prüfer 17.12.: = messwort in data/uhren_titel_regel.json
 
 // ⚠️ 04.09.2026 — WIRKVERSPRECHEN IM TITEL, deterministisch statt als Bitte.
 // Der Prompt verbietet sie seit dem 03.09.; heute um 16:41 legte der Grind trotzdem ein

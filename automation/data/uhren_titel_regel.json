@@ -1,8 +1,8 @@
 {
   "_zweck": "17.12.2026 (dropship/UHREN-ARMBAND-1712.md): Uhr oder Uhrenarmband? EINE Regel für den Bestandslauf/Wächter automation/uhren_titel_armband.py (Python) und die Importer über automation/lib/uhren_titel.mjs (fallenSicher in cj_copy_prompt.mjs, Tags in cj_category_fill/cj_trending_import). Befund: CJ-Uhren kamen als «Wasserdichtes Herrenarmband», «Holz-Quartz-Armband», «Mechanischer Automatikarmband» (Groq übersetzt die Uhr mit ihrem Band); CJ-Uhrenarmbänder aus den Uhren-Kategorien trugen den Tag uhren und hiessen «Silikon-Armband». Alle Muster sind Regex ohne Flags; beide Seiten verwenden sie case-insensitiv.",
-  "uhr_wort": "uhr|watch|chrono|zeitmesser",
+  "uhr_wort": "uhr(?!einig|egal|epar)|watch|chrono|zeitmesser",
   "_zubehoer": "Titel benennt Zubehör (Band, Steg, Box, Hülle, Gehäuse, Beweger). Komposita: «Uhrenarmband», «Smartwatch-Armband», «Armband für Apple Watch» = Zubehör; «Armbanduhr», «Uhr mit Lederarmband» = Uhr. Zuerst geprüft.",
-  "zubehoer": "uhr(en)?-?(arm)?-?b(a|ä)nd|(smart)?watch-?(arm)?b(a|ä)nd|(arm)?b(a|ä)nd(er)?\\s+(für|fuer)\\s+([\\wäöü-]+\\s+)?\\w*(uhr|watch)|ersatzarmband|uhrenbox|uhrenkasten|uhrenständer|uhrenbeweger|uhrenaufbewahrung|watch\\s?(band|strap)|uhr(en)?-?(glas|schutz|hülle|ladekabel|ladegerät)|schutzhülle\\s+für\\s+\\w*uhr|(schutz)?gehäuse\\s+für\\s+(\\w+\\s+)?(smart)?watch|federsteg|verbindungssteg",
+  "zubehoer": "uhr(en)?-?(arm)?-?b(a|ä)nd|(smart)?watch-?(arm)?b(a|ä)nd|(arm)?b(a|ä)nd(er)?\\s+(für|fuer)\\s+([\\wäöü-]+\\s+)?\\w*(uhr|watch)|ersatzarmband|uhrenbox|uhrenkasten|uhrenständer|uhrenbeweger|uhrenaufbewahrung|watch\\s?(band|strap)|uhr(en)?-?(glas|schutz|hülle|ladekabel|ladegerät)|schutzhülle\\s+für\\s+\\w*uhr|(schutz)?gehäuse\\s+für\\s+(\\w+\\s+)?(smart)?watch|federsteg|verbindungssteg|uhr(en)?[\\s-]+(verpackungs|aufbewahrungs)box",
   "_geraet_zubehoer": "Band/Gehäuse für ein genanntes Gerät ohne Uhr-Wort («Lederarmband für Fitbit Charge 3/4», «QuickFit Silikonarmband für Garmin Fenix») = Zubehör.",
   "geraet_zubehoer": "(arm)?b(a|ä)nd\\w*\\s+(für|fuer)\\s+(die\\s+)?(apple|i-?watch|fitbit|garmin|xiaomi|mi\\s?band|samsung|huawei|amazfit|galaxy|honor|aquanaut)|(gehäuse|hülle|rahmen)\\s+(für|fuer)\\s+",
   "_tracker": "Fitness-Tracker / Smartband: ein Gerät, das am Handgelenk getragen wird, aber kein Uhrentitel braucht («Smart-Armband mit Herzfrequenz», «Fitness-Armband»). Nicht angefasst, im Wächter erlaubt.",
@@ -35,7 +35,24 @@
       "Mechanische Herren-Automatikuhr mit Lederarmband",
       "Smartwatch S16",
       "Chronograph aus Edelstahl",
-      "Business-Herrenuhr, modisch"
+      "Business-Herrenuhr, modisch",
+      "Herrenarmbanduhr Stahlgehäuse Automatik Silikonarmband",
+      "Armbanduhr Herren Edelstahl grosser Zifferblatt Quartz",
+      "Antike Taschenuhr mit Quarz-Uhrwerk",
+      "Herren-Vollhohes-Stahlgehäuse-Automatik-Uhr",
+      "Grosses Oval-Uhrgehäuse-Sportuhr",
+      "Smartwatch Multi-Armband-Kit",
+      "Sanda Grünlicht Wecker Multifunktionsuhr",
+      "Digitale Herren-Sportuhr mit Wecker und Stoppuhr",
+      "I13 Smartwatch mit HD-Display und Metallgehäuse",
+      "Männer Armbanduhr 42 mm, Stahlarmband",
+      "Gold-Case-Uhr mit Goldteller",
+      "GPS Smartwatch Bluetooth Sport-Armband",
+      "Smartwatch Three-in-One Sportarmband",
+      "Leuchtende Herren-Quarzuhr mit Silikonarmband, 45 × 34 mm",
+      "Digitale Herren-Sportuhr, 50 mm, TPU-Armband",
+      "Herrenuhr mit Aufbewahrungsbox",
+      "Taschenuhr mit Kette"
     ],
     "zubehoer": [
       "Uhrenarmband aus elastischem Nylon mit Schnalle",
@@ -53,7 +70,32 @@
       "Smartwatch-Armband aus Leder-Nylon",
       "Edelstahl-Schutzhülle für Apple Watch",
       "Edelstahl-Gehäuse für Smartwatch",
-      "Uhrband-Set mit 6-Wort Schnalle"
+      "Uhrband-Set mit 6-Wort Schnalle",
+      "Armbanduhren-Ersatzband",
+      "Armband-Gehäuse 44/45mm für Smartwatches",
+      "Woll-Armband im Karo-Look · passend für Apple Watch® 38–49 mm",
+      "Apple Watch 4 Carbon-Faserverbundgehäuse",
+      "Weisser Magnet-Charger für Smartwatches",
+      "Magnetischer kabelloser Ladeplatz für Apple Watch",
+      "Zifferblatt für Automatikuhr, Camouflage",
+      "Grünes Leucht-Zifferblatt für Camouflage-Uhren",
+      "Uhren-Innenring für individuelle Gestaltung",
+      "Quarz-Uhrwerk",
+      "Schwarzes Design-Uhrwerk",
+      "Armbanduhr-Accessoire mit Metallgehäuse",
+      "Uhrenkronenschutz mit Saphirglas und Zirkon",
+      "Apple Watch Schutzhülle 44/45 mm – Polycarbonat & Silikon",
+      "iWatch Armband mit grossen quadratischen Kristallen",
+      "Lederarmband mit Dreiecksverschluss für Smartwatches",
+      "Explorer-Armband für 7. Generation Ultra Watch",
+      "Uhrgehäuse aus Aramidfaser",
+      "Smartwatch-Lade-Station aus Silikon",
+      "Magnetischer Uhrenhalter",
+      "Smart Watch Ovales Harzarmband",
+      "Pixel Watch Armband aus Echtleder",
+      "Magnetisches Apple Watch Armband 42 mm",
+      "Magnetisches kabelloses Ladegerät für Smartwatch",
+      "Piano Paint Uhr Verpackungsbox aus Holz"
     ],
     "tracker": [
       "Smart-Armband mit Farbdisplay",
@@ -62,7 +104,9 @@
       "Multifunktionaler Fitness Tracker mit Kamera-Steuerung",
       "Smart Bracelet mit Herzfrequenz und Schlafüberwachung",
       "Bluetooth ANT Herzfrequenz-Armband",
-      "Multifunktionales Sport-Armband mit Herzfrequenzmessung"
+      "Multifunktionales Sport-Armband mit Herzfrequenzmessung",
+      "Smart Band 8 mit AMOLED-Display",
+      "Smart Band"
     ],
     "ohne": [
       "Wasserdichtes Herrenarmband",
@@ -71,9 +115,20 @@
       "Silikon-Armband",
       "Lederarmband 26mm",
       "Schwarzes Mannschaftsbandschmuck",
-      "Herren-Halbquarz-Wecker mit Kalender",
       "Geschenkset für den Freund",
-      "Sport-Armband"
+      "Sport-Armband",
+      "Ultraschall-Schuhreinigungsbürste kabellos",
+      "Schuhregal mit 5 Ebenen"
+    ],
+    "raumuhr": [
+      "Wanduhr für Kinderzimmer mit Spielmuster",
+      "Multifunktionale digitale Wanduhr",
+      "Acryl-Wanduhr 30 × 30 cm, modern, ohne Licht",
+      "Magnetische Küchenuhr ohne Bohren",
+      "Retro Tischuhr – verschiedene Stile",
+      "Minimalistische Schreibtischuhr für Kinder",
+      "Digitaler Wecker mit LED-Anzeige",
+      "Herren-Halbquarz-Wecker mit Kalender"
     ]
   },
   "kanarien_cj": {
@@ -92,17 +147,21 @@
       "Compatible with Apple , Watch Ceramic Stainless Steel Watchband",
       "Hymeide black and green water ghost steel strap",
       "Genuine Leather Cowhide Watch Strap Accessories Compatible With",
-      "Metal Integrated Case Strap Stainless Steel"
+      "Metal Integrated Case Strap Stainless Steel",
+      "Strap For Smart Watch",
+      "Silicone Strap Compatible With Smart Watch 8"
     ],
     "zubehoer": [
       "Solid Wood Watch Box Display Box Solid Wood Box Watch Storage Box Two Packs",
       "304 Stainless Steel Curved Watch Accessories",
       "Applicable Watch Original Metal Protective Case",
-      "T048 Hexagon Socket Screw Rod For Tissot T-sport Watch Strap T-sport Connecting rod"
+      "T048 Hexagon Socket Screw Rod For Tissot T-sport Watch Strap T-sport Connecting rod",
+      "Protective Case For Smart Watch"
     ],
     "smart": [
       "Smart Bracelet Round Bluetooth Call Sports Waterproof Heart Rate Blood Pressure",
-      "Touchscreen Sports Multifunctional Smart Bracelet Pedometer Heart Rate Monitor Electronic Watch"
+      "Touchscreen Sports Multifunctional Smart Bracelet Pedometer Heart Rate Monitor Electronic Watch",
+      "Smart Band 8 Fitness Tracker"
     ],
     "keine": [
       "Titanium steel bracelet for men",
@@ -197,5 +256,30 @@
       "Leder Armbanduhr"
     ]
   ],
-  "cj_zubehoer_schwach": "\\baccessor(y|ies)\\b"
+  "cj_zubehoer_schwach": "\\baccessor(y|ies)\\b",
+  "_kopf": "Rest 17.12. (Prüfer): Zubehör-Wort im Kopf gewinnt über Uhr-Wort. Kopf = Titel bis zum ersten Trenner (mit/für/aus/…, Gedankenstrich, Komma, Doppelpunkt, ·). Zubehör, wenn (a) Zubehörwort im Kopf und kein Uhr-Wort im Kopf, aber eines im Titel («Zifferblatt für Automatikuhr», «Woll-Armband … für Apple Watch»); (b) Zubehörwort im SELBEN Wort nach dem Uhr-Wort («Armbanduhren-Ersatzband», «Uhrgehäuse», «Uhren-Innenring», «Quarz-Uhrwerk»); (c) englisches «watch» als Bestimmungswort davor («Apple Watch Schutzhülle», «iWatch Armband»). Ein deutsches Uhr-Kompositum als eigenes Wort davor bleibt Uhr («Herrenarmbanduhr Stahlgehäuse Automatik Silikonarmband», «Armbanduhr Herren … Zifferblatt»). Bandwort im Kopf zählt nur in (a)/(c), nie gegen ein deutsches Uhr-Wort.",
+  "kopf_trenner": "\\s+(mit|für|fuer|aus|im|in|inkl\\.?|und|zum|zur|von|passend)\\s+|\\s+&\\s+|\\s+[–-]\\s+|[,:·(|]",
+  "kopf_zubehoer": "lade(kabel|gerät|geraet|station|platz|dock|schale|ständer|halterung)|-?lade-station|charger|gehäuse|\\bcase\\b|-case\\b|hülle|schutz\\w*|zifferblatt|uhrwerk|movement|ersatz-?(arm)?band|strap|innenring|werkzeug|lünette|bezel|federsteg|accessoire|zubehör|schutzfolie|panzerglas|halter\\b|(arm)?band\\b|armbänder|loop(-set)?\\b",
+  "kopf_band_nur_ohne_dt_uhr": "^((arm)?band|armbänder|loop(-set)?)$",
+  "_raumuhr": "Wand-, Tisch-, Küchenuhr, Wecker: Raumuhr, kein Tag uhren, Google «Clocks». Gilt, wenn das Raumuhr-Wort im Kopf das letzte Uhr-Wort ist («Sanda Grünlicht Wecker Multifunktionsuhr» = Uhr).",
+  "raumuhr": "(wand|tisch|schreibtisch|stand|kuckucks|küchen|kamin|bahnhofs|projektions|digital-?wand)uhr|wecker\\b|radiowecker",
+  "_uhr_set": "Uhr mit mehreren Bändern ist eine Uhr: «Smartwatch Multi-Armband-Kit».",
+  "uhr_set": "watch\\s+(multi-?)?(arm)?band-?(kit|set)\\b",
+  "_cj_fuer": "«Strap For Smart Watch»: Smart-Wort nur NACH «for/compatible/applicable/suitable» und davor ein Band- oder Zubehörwort → kein Gerät, sondern Band/Zubehör (Tracker «Smart Band …» bleibt smart).",
+  "cj_fuer": "\\b(for|compatible|applicable|suitable|fits?)\\b",
+  "google_raumuhr": {
+    "wand": "Home & Garden > Decor > Clocks > Wall Clocks",
+    "wecker": "Home & Garden > Decor > Clocks > Alarm Clocks",
+    "tisch": "Home & Garden > Decor > Clocks > Desk & Shelf Clocks"
+  },
+  "raumuhr_tags": [
+    "sort-wanduhren-tischuhren"
+  ],
+  "zubehoer_lade_tags": [
+    "sort-smartwatch-zubehoer"
+  ],
+  "_kopf_geraet_band": "Nach englischem «watch» als Bestimmungswort ist ein Sport-Armband das Gerät selbst («GPS Smartwatch Bluetooth Sport-Armband», «Smartwatch Three-in-One Sportarmband» = Smartwatch laut CJ/Bild) → keine Aussage.",
+  "kopf_geraet_band": "sport-?armband",
+  "_messwort": "Medizinische Messwerte im Titel sind gesperrt (= MESSWORT in cj_copy_prompt.mjs / heilversprechen.py; Importer schneidet sie mit messSicher). Bestandslauf und Rest-Lauf prüfen jeden neuen Titel damit.",
+  "messwort": "Blutdruck|EKG|ECG|Blutzucker|Glukose|Elektrokardiogramm|Harns[äa]ure|Blutfett|Lipidprofil"
 }

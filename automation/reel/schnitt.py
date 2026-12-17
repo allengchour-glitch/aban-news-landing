@@ -81,9 +81,10 @@ import overlay as ov  # noqa: E402  (nur Bausteine importieren: font, spaced, wr
 FF = shutil.which('ffmpeg') or 'ffmpeg'
 THREADS = str(os.environ.get('SCHNITT_THREADS', '2'))
 W, H, FPS = 1080, 1920, 30          # FPS = Rueckfall; der Plan waehlt 25 fuer 25/50-fps-Quellen (siehe plan: 'fps')
-VERSION = 10         # 17.12.2026: + teil_nutzbar je Fremdtext-Einstellung (Teilrettung) — alte Caches neu analysieren
+VERSION = 11         # 17.12.2026: + halbtransparente Wasserzeichen (Medianbild) als Logo; v10 = teil_nutzbar — alte Caches neu analysieren
 # 17.12.2026 Teilrettung: kuerzeste saubere Teilstrecke einer Fremdtext-Einstellung (2 Stuecke a 0,6 s Mindeststueck passen hinein)
 TEIL_MIN_S = 1.2
+WZ_OCR_TIMEOUT = 60   # s je Ausschnitt-OCR (halbtransparente_ebene); bei Zeitueberschreitung zaehlt der Ausschnitt als nicht gelesen
 TEIL_RAND = 0.2      # Sicherheitsabstand der Teilstrecke zum naechsten Fremdtext-Bild (Abtastversatz des 2-fps-Rasters)
 TESS_URL = 'https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/chi_sim.traineddata'   # 2'469'156 Byte
 # Pruef-Tor am fertigen Reel (Exit 4, Datei geloescht): alles GEMESSEN am Ergebnis, nicht am Plan
@@ -298,6 +299,125 @@ def statische_ebene(G, pers=0.85, std_max=12, min_px=150):
         if (lab[sl] == k).sum() >= min_px:
             boxes.append((sl[1].start, sl[0].start, sl[1].stop - sl[1].start, sl[0].stop - sl[0].start))
     return boxes
+
+
+def _ocr_block(gray):
+    """OCR eines kleinen Ausschnitts als Textblock (--psm 6). None = OCR-Fehler. Woerter (text, conf)."""
+    import pytesseract
+    st = OCR_STAT.setdefault('eng_block', [0, 0]); st[0] += 1
+    try:
+        d = pytesseract.image_to_data(Image.fromarray(gray), lang='eng', config='--psm 6', output_type=pytesseract.Output.DICT,
+                                      timeout=WZ_OCR_TIMEOUT)
+    except Exception as e:  # noqa: BLE001
+        st[1] += 1
+        if len(OCR_FEHLER) < 5:
+            OCR_FEHLER.append(f'eng_block: {type(e).__name__}: {str(e)[:160]}')
+        return None
+    out = []
+    for t, c in zip(d['text'], d['conf']):
+        t = (t or '').strip()
+        try:
+            c = float(c)
+        except Exception:
+            c = -1
+        if t and c >= 0:
+            out.append((t, c))
+    return out
+
+
+def _wz_treffer(woerter):
+    """Textbeweis in einem Mittelwert-Ausschnitt: Handle/URL, Fremdmarke oder >= 2 lateinische Woerter (>= 4 Buchstaben, conf >= 70)."""
+    han, mar, lat = [], [], []
+    for t, c in woerter or []:
+        m = re.sub(r'[^A-Za-z]', '', t)
+        if c >= 50 and (re.search(r'(www\.|\.com\b|\.cn\b|\.net\b)', t, re.I) or ('@' in t and len(m) >= 3)):
+            han.append(t)
+        elif c >= 50 and MARKEN.search(t.replace('.com', '').replace('.COM', '')):
+            mar.append(t)
+        elif c >= 70 and len(m) >= 4 and re.search(r'[aeiouyAEIOUY]', m):
+            lat.append(m.lower())
+    return dict(handles=han, marken=mar, lat=lat, ja=bool(han or mar or len(lat) >= 2))
+
+
+def _streck(x, p=6, skala=2):
+    """Ausschnitt auf 2..98 % strecken und fuer die OCR vergroessern (halbtransparente Schrift hat wenig Kontrast)."""
+    lo, hi = np.percentile(x, [2, 98])
+    z = (np.clip((x - lo) / max(1e-6, hi - lo), 0, 1) * 255).astype(np.uint8)
+    return np.asarray(Image.fromarray(z).resize((z.shape[1] * skala, z.shape[0] * skala), Image.LANCZOS))
+
+
+def halbtransparente_ebene(G, ocr_boxen=None, kante=40, anteil=0.6, std_min=8.0, max_boxen=3, bewegung_min=2.0, gesehen_max=0.3):
+    """17.12.2026 (REEL-VIDEO-INDEX-1712.md): halbtransparente, statische Ueberlagerung (Wasserzeichen wie «CJdropshipping.com / You sell -
+    We source and ship for you!» in 62AEAE43…). statische_ebene sieht sie nicht: der Hintergrund bewegt sich DURCH die Schrift, die
+    Pixel sind also nicht ruhig (std > 12), und die OCR liest sie in keinem Einzelbild. Was bleibt, sind ihre KANTEN: sie stehen in
+    jedem Bild an derselben Stelle, waehrend die Szenenkanten wandern.
+      Maske  = Kante (Sobel > `kante`) in >= `anteil` der Bilder UND Pixel zeitlich NICHT ruhig (std > `std_min`: Hintergrund bewegt
+               sich darunter — ein undurchsichtiges statisches Produkt/Logo hat dort std ~ 0 und gehoert statische_ebene bzw. der
+               Einzelbild-OCR); nur wenn sich die Quelle insgesamt bewegt (Median |Delta| > `bewegung_min`).
+      Boxen  = zusammenhaengende Maskenflecken in Schriftform (breiter als hoch, nicht zu gross), die groessten `max_boxen`.
+      Beweis = OCR auf dem MEDIANBILD des Ausschnitts (der wechselnde Hintergrund mittelt sich weg, die Schrift bleibt), gestreckt und
+               vergroessert. Gegenprobe «OCR-blind»: `ocr_boxen` = je Einzelbild-OCR-Probe die Textboxen (G-Pixel, wie ocr_bilder in
+               analysieren). Hat die Einzelbild-OCR in >= `gesehen_max` ihrer Proben Text in der Box gefunden, ist es gewoehnlicher Text
+               (Titelkasten, Untertitel) — der gehoert der Einzelbild-OCR (Teilrettung moeglich), nicht diesem Tor. GEMESSEN 17.12.:
+               1434075724892999680 (undurchsichtiger Titelkasten «Smart Foam Washing…» in ~50 % der Bilder) erscheint ebenfalls im
+               Medianbild. Ohne `ocr_boxen` (Einzelaufruf): Ausschnitt-OCR in 3 Einzelbildern, >= 2 lesbar = gewoehnlicher Text.
+    G = Graubilder in voller Analyse-Aufloesung (G2: 2 fps, kurze Seite 540); die Maske rechnet auf halber Aufloesung.
+    Rueckgabe: Liste dict(box=[x,y,w,h] in G-Pixeln, woerter=[...], grund=...)."""
+    if G is None or len(G) < 6:
+        return []
+    gv = G.astype(np.float32)            # volle Aufloesung (OCR)
+    g = gv[:, ::2, ::2]                  # halbe Aufloesung (Maske; wie statische_ebene)
+    if float(np.median(np.abs(np.diff(g, axis=0)).mean(axis=(1, 2)))) <= bewegung_min:
+        return []
+    E = np.stack([np.hypot(nd.sobel(x, 1), nd.sobel(x, 0)) > kante for x in g])
+    M = (E.mean(axis=0) >= anteil) & (g.std(axis=0) > std_min)
+    M = nd.binary_dilation(nd.binary_opening(M, iterations=1), iterations=4)
+    lab, _ = nd.label(M)
+    H, W = M.shape
+    kand = []
+    for k, sl in enumerate(nd.find_objects(lab), 1):
+        y, x = sl[0].start, sl[1].start
+        h, w = sl[0].stop - y, sl[1].stop - x
+        px = int((lab[sl] == k).sum())
+        if px < 60 or w < 2.2 * h or h < 8 or h > 0.25 * H or w * h > 0.15 * W * H:
+            continue
+        kand.append((px, (x, y, w, h)))
+    if not kand:
+        return []
+    med = np.median(gv, axis=0)
+    out = []
+    for _, (x, y, w, h) in sorted(kand, reverse=True)[:max_boxen]:
+        x, y, w, h = 2 * x, 2 * y, 2 * w, 2 * h          # -> volle Aufloesung
+        p = 12
+        sl = (slice(max(0, y - p), y + h + p), slice(max(0, x - p), x + w + p))
+        # Varianten (GEMESSEN 17.12. an 62AEAE43…): Hochpass (sigma 8) liest «You sell- We source and ship for» stabil, das gestreckte
+        # Medianbild allein schwankt mit dem Rand («pping.com» / «ppingi¢om»); invertiert liest es «Dropshipping:com».
+        roh = med[sl]
+        hp = _streck(roh - nd.gaussian_filter(roh, 8))
+        tr = dict(handles=[], marken=[], lat=[], ja=False)
+        for bild in (hp, 255 - hp, _streck(roh)):
+            t_ = _wz_treffer(_ocr_block(bild))
+            for k_ in ('handles', 'marken', 'lat'):
+                tr[k_] += [w_ for w_ in t_[k_] if w_ not in tr[k_]]
+            tr['ja'] = bool(tr['handles'] or tr['marken'] or len(tr['lat']) >= 2)
+            if tr['ja']:
+                break
+        if not tr['ja']:
+            continue
+        # Gegenprobe «OCR-blind»: sieht die Einzelbild-OCR dort Text, ist es gewoehnlicher (undurchsichtiger) Text
+        if ocr_boxen:
+            einzeln = float(np.mean([any(_box_schnitt((x, y, w, h), tuple(b_)) for b_ in B) for B in ocr_boxen]))
+            if einzeln >= gesehen_max:
+                continue
+        else:
+            idx = [int(v) for v in np.linspace(0, len(gv) - 1, 3)]
+            einzeln = sum(1 for j in idx if _wz_treffer(_ocr_block(_streck(gv[j][sl]))).get('ja'))
+            if einzeln >= 2:
+                continue
+        woerter = tr['handles'] + tr['marken'] + tr['lat']
+        out.append(dict(box=[int(x), int(y), int(w), int(h)], woerter=woerter[:8], einzelbilder_lesbar=_r(einzeln, 2),
+                        grund=f"halbtransparentes Wasserzeichen ({', '.join(woerter[:3])})"))
+    return out
 
 
 def _box_schnitt(a, b, rand=0):
@@ -598,6 +718,15 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
                                                 f'statische Szenenkante ohne Schrift ({schrift:.0%}) und nicht in einer Ecke'))
                     continue
             logos.append(dict(box=[X, Y, Wb, Hb], flaeche=_r(flaeche, 4), am_rand=bool(am_rand), ocr=bool(mit_ocr)))
+        # 17.12.2026: halbtransparente statische Ueberlagerung (Wasserzeichen), OCR-blind im Einzelbild — Medianbild + Kantenbestaendigkeit.
+        # Wie ein eingebranntes Logo: steht im ganzen Video -> jede Einstellung ist Fremdtext, keine Teilrettung (Fall 62AEAE43…).
+        if ocr_an:
+            t_wz = time.time()
+            for wz in halbtransparente_ebene(G2, ocr_boxen=[fb['boxen'] for fb in ocr_bilder.values()]):
+                X, Y, Wb, Hb = [int(v * sx2) for v in wz['box']]
+                logos.append(dict(box=[X, Y, Wb, Hb], flaeche=_r(Wb * Hb / (i['w'] * i['h']), 4), am_rand=False, ocr=True,
+                                  art='halbtransparent', woerter=wz['woerter']))
+            T['wasserzeichen'] = _r(time.time() - t_wz, 2)
 
     # (h) Ton (Quellton wird nie verwendet — nur zur Doku)
     ton = dict(vorhanden=bool(i['ton']), mittel_db=None)
@@ -672,7 +801,8 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
         if cjk:
             gruende.append(f"CJK-Zeichen ({', '.join(sorted(cjk)[:3])})")
         for lg in logos:
-            gruende.append(f"eingebranntes Logo/Einschub bei {lg['box']}")
+            gruende.append(f"halbtransparentes Wasserzeichen bei {lg['box']} ({', '.join(lg.get('woerter', [])[:3])})"
+                           if lg.get('art') == 'halbtransparent' else f"eingebranntes Logo/Einschub bei {lg['box']}")
             bx.append(tuple(lg['box']))
         # Szenentext in fremder Schrift: die Kanten-Heuristik sieht Textzeilen, OCR liest kein Latein. GEMESSEN p2 (23.09.):
         # chinesische Spuelmittel-Etiketten in Einstellung 7/8 -> Heuristik 0.67/0.25, chi_sim (conf>=85, auch 2x) 0 Treffer;

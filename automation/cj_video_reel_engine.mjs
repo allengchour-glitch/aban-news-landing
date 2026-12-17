@@ -588,12 +588,13 @@ const INDEX = 'dropship/_cj_video_index.json';
 // Der Vorrat fragt die AKTIVEN cj-real-Produkte einmal (Zusatzkonto 2, eigener Takt; queryVideosByProductId = 0 CJ-Punkte, gemessen)
 // und merkt sich die Video-URLs. Hier: zuerst ein gedeckelter Vorrat-Lauf (REEL_VORRAT_MAX Fragen, 0 = aus), dann sind die Vorrat-pids
 // MIT Video die ersten Index-Kandidaten (gleiche Schwellen, Poster-Probe, Ausfall-Ledger) und brauchen beim Bauen KEINE CJ-Frage.
+const VORRAT_AN = process.env.REEL_VORRAT !== '0';                 // REEL_VORRAT=0: Vorrat weder bauen noch lesen (alter Weg, Vergleichsmessung)
 const VORRAT_MAX = parseInt(process.env.REEL_VORRAT_MAX ?? '120', 10);
-if (!DRY && VORRAT_MAX > 0) {
+if (!DRY && VORRAT_AN && VORRAT_MAX > 0) {
   const vr = spawnSync(process.execPath, ['automation/cj_video_vorrat.mjs'], { encoding: 'utf8', timeout: 900000, env: { ...process.env, VORRAT_MAX: String(VORRAT_MAX) } });
   console.log((vr.stdout || '').trim().split('\n').filter(z => z.startsWith('VORRAT')).pop() || `VORRAT: kein Ergebnis (Exit ${vr.status})`);
 }
-const VORRAT_MAP = vorratLesen(fs.existsSync(VORRAT_DATEI) ? fs.readFileSync(VORRAT_DATEI, 'utf8') : '');
+const VORRAT_MAP = VORRAT_AN ? vorratLesen(fs.existsSync(VORRAT_DATEI) ? fs.readFileSync(VORRAT_DATEI, 'utf8') : '') : new Map();
 const vorratUrls = p => (VORRAT_MAP.get(p) || {}).urls || [];
 const idx = fs.existsSync(INDEX) ? JSON.parse(fs.readFileSync(INDEX, 'utf8')) : null;
 // 05.10.2026 (Social-Gesundheit): «816 offene Treffer → 0 Kandidaten» bei jedem Lauf. Gemessen an den ersten 200 Index-pids:

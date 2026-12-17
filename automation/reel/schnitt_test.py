@@ -98,6 +98,43 @@ def synth_haupt(pfad, arbeit, ton=True):
     ff(*args, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '18', '-r', '25', '-t', '12', pfad)
 
 
+def wz_synth(n=30, h=540, w=960, alpha=0.35, text=True, produkt=False, titel=False, still=False, schritt=(13, 7), seed=7):
+    """17.12.2026 (REEL-VIDEO-INDEX-1712.md): Graubilder fuer halbtransparente_ebene — wandernde glatte Textur (Hintergrund bewegt
+    sich), darueber «Dropshipping.com / You sell - We source and ship for you!» mit Deckkraft `alpha` (Nachbau von 62AEAE43…:
+    die Einzelbild-OCR liest es nicht). produkt = undurchsichtiges, statisches Rechteck mit Rand (Produkt im Vordergrund, ohne
+    Text); titel = derselbe Text undurchsichtig; still = Hintergrund steht."""
+    from scipy import ndimage as nd_
+    rng = np.random.default_rng(seed)
+    big = nd_.gaussian_filter(rng.random((h + 400, w + 400)) * 255, 14)
+    big = (big - big.min()) / (big.max() - big.min()) * 180 + 30
+    maske = Image.new('L', (w, h), 0); d = ImageDraw.Draw(maske)
+    d.text((260, 230), 'Dropshipping.com', fill=255, font=S.ov.font(S.ov.F_BOLD, 34))
+    d.text((240, 280), 'You sell - We source and ship for you!', fill=255, font=S.ov.font(S.ov.F_BOLD, 26))
+    M = np.asarray(maske, np.float32) / 255
+    G = []
+    for k in range(n):
+        dx, dy = (0, 0) if still else (int(schritt[0] * k) % 400, int(schritt[1] * k) % 400)
+        g = big[dy:dy + h, dx:dx + w].copy()
+        if produkt:
+            g[150:420, 330:630] = 235
+            g[150:155, 330:630] = 30; g[415:420, 330:630] = 30; g[150:420, 330:335] = 30; g[150:420, 625:630] = 30
+        if text:
+            g = g * (1 - alpha * M) + 255 * alpha * M
+        if titel:
+            g = g * (1 - M) + 255 * M
+        G.append(g)
+    return np.clip(np.stack(G), 0, 255).astype(np.uint8)
+
+
+def wz_video(pfad, sek=12, **kw):
+    """wz_synth als 25-fps-Video (1 px Hintergrundfahrt je Bild) fuer den Gesamtweg analyse -> plan."""
+    G = wz_synth(n=int(sek * 25), schritt=(1, 0.5), **kw)
+    r = subprocess.run([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{G.shape[2]}x{G.shape[1]}', '-r', '25',
+                        '-i', '-', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', pfad], input=G.tobytes(), capture_output=True)
+    if r.returncode:
+        raise RuntimeError(r.stderr[-400:])
+
+
 def farbe_von(rgb):
     return min(FARBEN, key=lambda k: sum((a - b) ** 2 for a, b in zip(FARBEN[k], rgb)))
 
@@ -297,6 +334,39 @@ def main():
                f"{[(s_['q_start'], s_['q_dauer']) for s_ in Ptl['stuecke']]}")
         except S.Ungeeignet as e_:
             ok('Teilrettung (Plan): Reel aus den sauberen Strecken, kein Stueck im Textbereich 6-9 s', False, str(e_)[:90])
+
+        # 17.12.2026 halbtransparente Wasserzeichen (REEL-VIDEO-INDEX-1712.md, Fall 62AEAE43…: «…ping.com» im Kontaktbogen, OCR-blind).
+        # Kanarie: die Einzelbild-OCR liest den Text NICHT (Vorbedingung, sonst prueft der Fall nichts), das Medianbild schon.
+        Gk = wz_synth()
+        blind = [S.fremdtext_woerter(S.ocr(Gk[k], 'eng'), []) for k in (0, 10, 20)]
+        ok('Wasserzeichen-Kanarie: Einzelbild-OCR liest es nicht (Vorbedingung)',
+           not any(fb['lat'] or fb['handles'] or fb['marken'] for fb in blind), str([fb['lat'] for fb in blind]))
+        wk = S.halbtransparente_ebene(Gk, ocr_boxen=[S.fremdtext_woerter(S.ocr(Gk[k], 'eng'), [])['boxen'] for k in range(0, len(Gk), 2)])
+        ok('Wasserzeichen-Kanarie: Medianbild + Kantenbestaendigkeit erkennt es', bool(wk) and 200 <= wk[0]['box'][0] <= 320,
+           str(wk)[:140])
+        leer_b = [[] for _ in range(30)]
+        ok('Gegenkanarie: statisches Produkt im Vordergrund (ohne Text) schlaegt nicht an',
+           S.halbtransparente_ebene(wz_synth(text=False, produkt=True), ocr_boxen=leer_b) == [])
+        ok('Gegenkanarie: undurchsichtiger Titel, den die Einzelbild-OCR liest, gehoert nicht diesem Tor',
+           S.halbtransparente_ebene(wz_synth(text=False, titel=True), ocr_boxen=[[(230, 220, 560, 110)]] * 30) == [])
+        ok('Gegenkanarie: stehende Quelle ohne Bewegung -> keine Wasserzeichen-Pruefung',
+           S.halbtransparente_ebene(wz_synth(still=True), ocr_boxen=leer_b) == [])
+        # Gesamtweg: Analyse -> Logo-Eintrag -> jede Einstellung Fremdtext -> Plan Exit 3; ohne Wasserzeichen kein Eintrag
+        qwz = os.path.join(arbeit, 'wasserzeichen.mp4'); wz_video(qwz)
+        Awz = S.analyse(qwz, cache=False)
+        lg = [x for x in Awz['logos'] if x.get('art') == 'halbtransparent']
+        ok('Wasserzeichen (Analyse): als Logo erfasst, jede Einstellung Fremdtext, keine Teilrettung',
+           bool(lg) and all(e['fremdtext'] and 'halbtransparentes Wasserzeichen' in e['fremdtext_grund'] and not e.get('teil_nutzbar')
+                            for e in Awz['einstellungen']), f"{lg[:1]} · {[e['fremdtext_grund'][:60] for e in Awz['einstellungen']][:2]}")
+        try:
+            S.plan(Awz, MUSIK, ziel_s=10.0, einstieg=MUSIK_EIN)
+            ok('Wasserzeichen (Plan): Quelle ungeeignet', False, 'Plan ohne Fehler')
+        except S.Ungeeignet as e_:
+            ok('Wasserzeichen (Plan): Quelle ungeeignet', True, str(e_)[:90])
+        qpr = os.path.join(arbeit, 'produkt_statisch.mp4'); wz_video(qpr, text=False, produkt=True)
+        Apr = S.analyse(qpr, cache=False)
+        ok('Gegenkanarie (Analyse): statisches Produkt vor bewegtem Hintergrund -> kein Wasserzeichen-Eintrag',
+           not [x for x in Apr['logos'] if x.get('art') == 'halbtransparent'], str(Apr['logos'])[:120])
 
         qk = os.path.join(arbeit, 'zu_kurz.mp4')
         ff('-f', 'lavfi', '-i', ts2(4.0), '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', qk)

@@ -21,6 +21,10 @@
 - **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
 - Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
 
+## 2026-12-17 12:30 UTC · ⌚ Uhren-Zubehör Rest (wf_ea9eddda-f32)
+- 63 Urteile (CJ-Name + Bild): 13 Bänder, 14 Zubehör (sort-smartwatch-zubehoer, Google Watch Accessories/Chargers/Clock Parts), 9 Raumuhren (sort-wanduhren-tischuhren, Typ Gadget, Google Wall/Desk Clocks), 4 Uhren Google «Watches»; 21 erste Sätze «Armband» → Uhr/Smartwatch; #36 EKG raus (titel_erlaubt-Sperre im Bestandslauf, Importer hatte messSicher schon). Wache W1/W3/W4 = 0; Tests 88/26/17 Kanarien, Mutation 24/24, JS 159/159.
+- cat_tags: Wand-/Tisch-/Küchenuhren bekamen uhr+schmuck (herrenuhren-schmuck!), «Tischuhr» bekam «schuhe» (ti-SCHUH-r) → behoben. Prüfer: «Sch-UHR-einigungsbürste» als Uhr → Regel uhr(?!einig|egal|epar); Uhren-Verpackungsbox als Uhr → zubehoer-Muster. **Lehre: Komposita-Falle in beide Richtungen (schuh↔uhr) — jede Wortregel braucht Kanarien mit dem Wort mitten im Kompositum.**
+
 ## 2026-12-17 12:00 UTC · ⌚ Uhr oder Uhrenarmband (wf_d8aca358-814)
 - 3'394 Uhren-Familie gemessen; 150 korrigiert (33 Uhren mit Uhr-Wort, 12 Smartwatches, 96 Bänder → Tag uhren raus + sort-uhrenarmbaender-smartwatch + Google «Watch Bands», 8 Zubehör «Watch Accessories», 1 Schmuck). Wache UHREN-TITEL(+TEST, +IMPORT-TEST) ok; Importer: titelAusCj in fallenSicher, uhrenTags in cj_category_fill, cat_tags «Quarzuhr mit Holzarmband» ≠ Schmuck-Armband. Danach Wasser-Lauf 34 neue Uhren.
 - Prüfer: 3 live behoben (Grammatik SEO, 2 Bänder mit «Armband Uhr»-Titel), Adjektiv-Endungen («Goldenes Kettenuhr»). Offen: Beschreibung nennt 6 Uhren noch «Armband»; Zubehör mit Uhr-Wort im Titel (~12: Ladekabel, Zifferblatt, Gehäuse, Ersatzband) noch unter uhren/Google Watches; Wanduhr unter uhren; #36 «EKG» aus CJ-Name = Gesundheitsaussage; #104 Gehäuse in Armband-Kollektionen.

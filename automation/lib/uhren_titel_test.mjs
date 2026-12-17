@@ -1,7 +1,7 @@
 // node automation/lib/uhren_titel_test.mjs — Kanarien aus data/uhren_titel_regel.json (dieselben wie uhren_titel_armband.py --selbsttest)
 // + Verdrahtung: fallenSicher ruft titelAusCj, die Importer mit Uhren-Gruppe rufen uhrenTags (Mutationsprobe: Aufruf weg → rot).
 import fs from 'node:fs';
-import { REGEL, klasseTitel, cjArt, titelAusCj, uhrenTags } from './uhren_titel.mjs';
+import { REGEL, klasseTitel, cjArt, titelAusCj, uhrenTags, titelErlaubt } from './uhren_titel.mjs';
 
 let f = 0, n = 0;
 const ok = (b, was) => { n++; if (!b) { f++; console.log('  FEHLER:', was); } };
@@ -20,6 +20,14 @@ t = uhrenTags('S02 Wooden Decoration Quartz Watch', ['uhren'], 'Quarzuhr mit Hol
 ok(t.includes('uhren') && !t.includes('sort-uhrenarmbaender-smartwatch'), `Uhr-Tags ${t}`);
 t = uhrenTags('Solid Wood Watch Box Display Box', ['uhren'], 'Uhrenbox aus Holz');
 ok(!t.includes('uhren') && !t.includes('sort-uhrenarmbaender-smartwatch'), `Zubehör-Tags ${t}`);
+// Rest 17.12.: «Strap For Smart Watch» ist ein Band (cj_smart griff vorher zuerst → uhren blieb), Tracker bleibt Gerät
+t = uhrenTags('Silicone Strap For Smart Watch', ['uhren'], 'Silikonarmband für Smartwatch');
+ok(!t.includes('uhren') && t.includes('sort-uhrenarmbaender-smartwatch'), `Band für Smartwatch ${t}`);
+t = uhrenTags('Smart Band 8 Fitness Tracker', ['uhren'], 'Smart Band 8');
+ok(t.includes('uhren'), `Tracker unverändert ${t}`);
+t = uhrenTags('Wooden Wall Clock Living Room', ['uhren', 'kategorie-uhr', 'deko'], 'Runde Wanduhr aus Holz');
+ok(t.join() === 'deko', `Raumuhr ohne uhren ${t}`);
+ok(!titelErlaubt('Smartwatch mit EKG- und Temperaturmessung') && titelErlaubt('Smartwatch mit Hauttemperatur-Messung'), 'titelErlaubt');
 t = uhrenTags('Sports Silicone Watch Strap', ['schmuck'], 'Silikon-Uhrenarmband');
 ok(t.join() === 'schmuck', `ohne uhren unverändert ${t}`);
 
