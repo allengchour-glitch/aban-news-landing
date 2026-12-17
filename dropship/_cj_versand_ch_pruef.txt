@@ -22925,3 +22925,4 @@ business-leder-portemonnaie-169984	1589864061825724416	16	6.01	ok	landeseite
 herren-sicherheits-sneaker-schwarz-604300	2603100146371604600	16	12.10	ok	landeseite
 herren-portemonnaie-aus-leder-605760	1589820880518131712	16	5.89	ok	landeseite
 lassige-low-cut-boots-mit-runder-kappe-326016	1793932359394406400	16	16.49	ok	landeseite
+outdoor-reise-rucksack-fur-damen-und-herren-613900	2501290759121614100	16	18.27	ok	landeseite
