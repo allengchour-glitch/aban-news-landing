@@ -5333,3 +5333,4 @@
 16810805232007	Typ:6:6	2026-12-17	musterwalze-fur-wande-und-mobel-22d28b
 16810803233159	Grösse:5:5	2026-12-17	c-klemmzange-aus-kohlenstoffstahl-cd7099
 16810800808327	Farbe:2:2	2026-12-17	multifunktionstool-mit-kreuz-und-schlitzschrau-ab3318
+16810781475207	Farbe:3:3	2026-12-17	magnetizer-und-demagnetizer-19-29-40-mm-55f04b
