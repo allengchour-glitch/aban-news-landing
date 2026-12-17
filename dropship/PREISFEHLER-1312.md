@@ -1,8 +1,8 @@
-# Preisfehler-Varianten — Gesamtbestand (2026-12-17 00:59 UTC)
+# Preisfehler-Varianten — Gesamtbestand (2026-12-17 10:16 UTC)
 
 Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Preis > 3× EK UND > 2× Sollpreis (Formel cj_preis.mjs, nie unter EK + 8); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.
 
-**163 Kandidaten · 163 live gelesen · 132 Produkte / 1273 Varianten zu senken — davon ≥ 5× EK: 29 Produkte / 106 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
+**160 Kandidaten · 160 live gelesen · 132 Produkte / 1273 Varianten zu senken — davon ≥ 5× EK: 29 Produkte / 106 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
 
 ## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)
 
@@ -26,7 +26,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 - Mengenleiter: 2 — keramische-doppelschussel-fur-katze-kleinen-h-388096, uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
 - Editor/POD: 2 — klassisches-unisex-t-shirt-selbst-gestalten, unisex-hoodie-selbst-gestalten
 - Mengenleiter würde kippen (je Einheit): 2 — kuchenhelfer-set-teakholz-600600, uv-hartender-epoxykleber-10-g-bis-100-g-9fe420
-- Preisleiter 06.12. gesenkt: 1 — kettensage-mit-lithiumbatterie-57947d
 
 ## Zu senken
 

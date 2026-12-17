@@ -22175,3 +22175,13 @@ magnetischer-handyhalter-mit-kartenetui-629900	2605140914291620500	7	6.64	ok	lan
 magnetische-auto-handyhalterung-mit-navigation-614600	2605130755241615200	7	8.32	ok	landeseite
 navigationshalterung-mit-vakuum-saugnapf-und-m-632100	2605090629521632700	7	7.55	ok	landeseite
 magnetischer-selfie-stick-fur-top-down-aufnahm-638900	2605060737431639500	7	11.30	ok	landeseite
+drehbarer-handy-und-tablet-halter-aus-metall-625400	2605060557151626000	16	8.32	ok	landeseite
+magnetische-universalhalterung-fur-velo-handy-628000	2605050247301628500	7	7.41	ok	landeseite
+gimbal-mit-gesichtsverfolgung-und-kuhlfunktion-624900	2605031038211625400	7	11.73	ok	landeseite
+verstellbarer-smartphone-halter-aus-metall-637000	2605030939091637500	16	9.63	ok	landeseite
+handyhalterung-fur-mittelkonsole-636800	2604280712041637400	16	8.08	ok	landeseite
+nackenhalterung-fur-pov-aufnahmen-627900	2604260932201628600	7	9.55	ok	landeseite
+360-handyhalterung-furs-auto-615000	2604231004171615700	16	6.80	ok	landeseite
+rebellious-3d-klebe-halterung-607700	2604230809391608200	7	5.55	ok	landeseite
+bedrucktes-kleid-mit-v-ausschnitt-628000	2608100239221628800	16	10.85	ok	landeseite
+turkises-kleid-mit-zitronenmuster-604800	2608100203071605500	16	10.24	ok	landeseite

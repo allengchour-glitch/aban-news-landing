@@ -340,3 +340,9 @@ gid://shopify/Product/16804508828039	Aufhellende Cremes für das Gesicht
 gid://shopify/Product/16805303157127	IPL Massagegerät für die Augen
 gid://shopify/Product/15523953115521	Rutschfester Futternapf für Haustiere
 gid://shopify/Product/16807206322567	Plüschkaterpillarschlafkissen
+gid://shopify/Product/16807371768199	Bunte Holzblöcke für Babys – 250 Stück
+gid://shopify/Product/16808682783111	Dreieckschraubendreher U-Typ mit Magnetspitze
+gid://shopify/Product/16809390276999	Ferngesteuertes Baufahrzeug mit 2,4-GHz-Funksteuerung
+gid://shopify/Product/16809508372871	Wandlampe aus Glas im Vintage-Design
+gid://shopify/Product/16809631318407	Adventskalender-Schränkchen aus Holz
+gid://shopify/Product/16810053796231	Adventskalender mit 24 Türchen
