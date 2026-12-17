@@ -14,6 +14,9 @@
 - **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
 - Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
 
+## 2026-12-17 11:20 UTC · 📈 Wiedervorlage Abschlussquote: wieder oben
+ShopifyQL human, 03.–16.12.: 836 Sitzungen → 30 Kasse → 12 abgeschlossen = **1,44 %** (Kasse→Kauf 40 %). Vergleich 20.11.–03.12.: 0,32 % (2/623, Kasse 2/17); 04.–19.11.: 1,35 %. Quote über 0,6 % → keine Preis-/Lieferversprechen-Massnahme aus dieser Wiedervorlage nötig. Vorbehalt: «completed checkout» zählt auch Lukas/Ersatzbestellungen; echte Neukunden separat zählen.
+
 ## 2026-12-17 11:00 UTC · 🏷️ Seiten + Kollektionen: Preis-/Spar-Versprechen (wf_fad58ace-9f8)
 - Wachen RATGEBER-PREISE/-VERSPRECHEN prüfen jetzt 2'051 Dokumente (360 Artikel, 112 Seiten, 1'579 Kollektionen) DE+FR. Vorher 9 Preisabweichungen (6 Seiten, 1 Kollektion) + 9 Versprechen in 7 Seiten → korrigiert; erfundene «Travel-Set spar CHF 20», Vatertag-/Selfcare-/Weihnachts-Deluxe-/Studenten-Boxen → echte Kollektionsnamen. Neue Regeln: Kollektionskarten-Preis = «ab ≥ min aktiv», Spar-Versprechen nur mit Vergleichspreis, %-Rabatt ohne Code braucht aktiven Rabatt, LI kein Gratisversand. Impressum/Policies nur melden; JSON-LD nie automatisch. Tests 81 (50/50) + 110 (65/65). Laufzeit 24 s/14 s, gemeinsamer 20-Min-Cache.
 - Prüfer: kein Fehler. Offen redaktionell: Diffuser-Ratgeber 20/28 Karten nennen Modellpreise ohne exakt passendes Produkt (Preis ab-wahr); Tasse 24.90 im «um CHF 20»-Absatz.
