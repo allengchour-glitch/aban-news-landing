@@ -102,7 +102,7 @@ Einzeiler-Köder liess die Regel dreimal «0» melden, während der Anlassfall i
 ## Umgebung
 
 - **Playwright ist nicht vorinstalliert**: `npm i playwright --no-save`, Browser per
-  `executablePath` auf `/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. **Nie**
+  `executablePath` auf `/opt/pw-browsers/chromium`. **Nie**
   `playwright install`.
 - **ffmpeg fehlt zunächst.** `apt-get update && apt-get install -y --no-install-recommends
   ffmpeg` funktioniert (ohne vorheriges `update` schlägt es mit 404 auf einzelne Pakete fehl).

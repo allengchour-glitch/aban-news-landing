@@ -12,7 +12,7 @@
  *         --remote-debugging-port=9222 --user-data-dir="$env:USERPROFILE\brave-agent"
  *   • Linux / Chromium (z. B. diese Sandbox, Playwright-Chromium):
  *       "$(node -e "console.log(require('playwright').chromium.executablePath())" \
- *          || echo /opt/pw-browsers/chromium-1194/chrome-linux/chrome)" \
+ *          || echo /opt/pw-browsers/chromium)" \
  *         --headless=new --no-sandbox --remote-debugging-port=9222 \
  *         --user-data-dir=/tmp/cdp-profile about:blank &
  *     (Für EXTERNE Seiten hinter einem Proxy zusätzlich: --proxy-server="$HTTPS_PROXY")

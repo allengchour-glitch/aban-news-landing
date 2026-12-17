@@ -190,7 +190,7 @@ fehlender Abstand) — vor LIVE einmal im echten Renderer ansehen.
 
 - Node ist `/opt/node22/bin/node` (v22).
 - Playwright ist **nicht** vorinstalliert: `npm i playwright --no-save`, und der Browser braucht
-  `executablePath` auf `/opt/pw-browsers/chromium-1194/chrome-linux/chrome`. **Nie**
+  `executablePath` auf `/opt/pw-browsers/chromium`. **Nie**
   `playwright install` aufrufen.
 - Seiten in **Bildschirmhöhen** ansehen (`tools/seiten_blick.mjs`), nicht als 21 000-px-Bild.
 - Messgeräte gehören nach `tools/`, Berichte nach `reports/`.

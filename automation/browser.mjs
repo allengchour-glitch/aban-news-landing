@@ -52,7 +52,7 @@ import path from 'path';
 const run = promisify(execFile);
 const CA = '/root/.ccr/ca-bundle.crt';
 const PROXY = process.env.HTTPS_PROXY || process.env.https_proxy || '';
-const CHROME = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const CHROME = '/opt/pw-browsers/chromium';
 const REPO = '/home/user/aban-news-landing';
 const SITZUNG = '/tmp/browser_sitzung.json';
 

@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 const URL=process.argv[2], OUT=process.argv[3], Y=parseInt(process.argv[4]||'2200',10);
-const PROXY=process.env.HTTPS_PROXY||''; const CHROME='/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const PROXY=process.env.HTTPS_PROXY||''; const CHROME='/opt/pw-browsers/chromium';
 let seq=0;
 function curlGet(u){return new Promise(res=>{const f='/tmp/_ht'+(seq++);
  execFile('curl',['-sSL','--max-time','40','-x',PROXY,'-o',f,'-w','%{content_type}|%{http_code}',u,'--compressed'],{maxBuffer:1e8},(e,out)=>{

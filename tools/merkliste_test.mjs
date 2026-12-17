@@ -21,7 +21,7 @@ const P = {
 const fehler = [];
 const pruefe = (ok, was) => { if (!ok) fehler.push(was); };
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
 async function lauf(speicher, aktion) {
   const ctx = await browser.newContext(); const page = await ctx.newPage(); const cartBodies = []; let cartOk = true;
   await page.route('**/*', async route => {

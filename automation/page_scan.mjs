@@ -10,7 +10,7 @@ const URL = process.argv[2] || 'https://luxestyle.ch';
 const PRE = process.argv[3] || '/tmp/scan';
 const N   = parseInt(process.argv[4] || '6', 10);
 const PROXY = process.env.HTTPS_PROXY || process.env.https_proxy || '';
-const CHROME = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const CHROME = '/opt/pw-browsers/chromium';
 let seq = 0;
 function curlGet(url){
   return new Promise(res=>{

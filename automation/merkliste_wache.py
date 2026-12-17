@@ -13,7 +13,7 @@ Einbau in das Haupttheme und löscht sie beim Rückweg), prüft der Wächter nur
 alles — sonst stünde er vor dem Einbau und nach einem Rückweg dauerhaft auf ⚠️.
 
 PRÜFT (nur lesend, Admin-API, Haupt-Theme):
-  1. sections/lux-merkliste.liquid == Soll (v3: dropship/theme_live_backup/lux-merkliste.liquid.neu-2026-10-21, alt: ...neu-2026-10-18)
+  1. sections/lux-merkliste.liquid == Soll (v3: dropship/theme_live_backup/lux-merkliste.liquid.neu-2026-10-21, alt: ...neu-2026-10-18) — seit 17.12.2026 Soll = neu-2026-12-17-fr (FR-Übersetzung live, Browsertest 9/9 OK)
   2. layout/theme.liquid: Herz-Skript mit Schlüssel `lux_wish`, Klasse `.lux-wish` (v3: Hinweis-Stil `#lux-wish-toast{position:fixed`, Bild-Herz-Stil, Ansage-Region)
   3. templates/page.merkliste.json bindet die Sektion `lux-merkliste` ein
   4. (v3) snippets/header-actions.liquid: Kopf-Herz mit Zähler, Ziel /pages/merkliste, Stil mit Handy-Regel (88 px) UND Ausblend-Regel bis 1349.98 px
@@ -27,7 +27,7 @@ Modi:  (ohne)  eine Zeile + «FERTIG», Exit 0 immer;  --selbsttest  prüft die 
 import datetime as dt, json, os, re, subprocess, sys, urllib.error, urllib.request
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOLL = os.path.join(REPO, "dropship", "theme_live_backup", "lux-merkliste.liquid.neu-2026-10-21")
+SOLL = os.path.join(REPO, "dropship", "theme_live_backup", "lux-merkliste.liquid.neu-2026-12-17-fr")
 SOLL_ALT = os.path.join(REPO, "dropship", "theme_live_backup", "lux-merkliste.liquid.neu-2026-10-18")
 AKTIV = os.path.join(REPO, "dropship", "_merkliste_v3_aktiv.txt")
 STAND = os.path.join(REPO, "dropship", "_merkliste_stand.json")
@@ -76,7 +76,7 @@ def pruefen(sektion, layout, vorlage, soll, kopf="", produkt="", galerie="", kar
     if sektion is None:
         b.append("Sektion sections/lux-merkliste.liquid fehlt im Live-Theme")
     elif sektion.strip() != soll.strip():
-        b.append(f"Sektion weicht vom Soll ab ({len(sektion)} statt {len(soll)} Zeichen) — überschrieben? Soll: dropship/theme_live_backup/lux-merkliste.liquid.neu-2026-10-{'21' if v3 else '18'}")
+        b.append(f"Sektion weicht vom Soll ab ({len(sektion)} statt {len(soll)} Zeichen) — überschrieben? Soll: dropship/theme_live_backup/lux-merkliste.liquid.{'neu-2026-12-17-fr' if v3 else 'neu-2026-10-18'}")
     elif "lux_wish" not in sektion:
         b.append("Sektion liest nicht mehr den Schlüssel lux_wish")
     if layout is None:
