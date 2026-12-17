@@ -179,18 +179,23 @@ def _cj_detail(pid=None, sku=None):
     return None
 
 
+def _cj_sku():
+    if HIER not in sys.path:
+        sys.path.insert(0, HIER)
+    import cj_sku   # EINE Quelle für CJ-SKU-Formen (17.12.2026, Regel «eigene-cj-sku-regel» im zweiten Gehirn)
+    return cj_sku
+
+
 def basis_sku(s):
-    s = re.sub(r'^CJ-', '', s or '')
-    m = re.match(r'^(CJ[A-Z]{2,4}\d{7})\d{2}[A-Z]{2}$', s)
-    if m: return m.group(1)
-    m = re.match(r'^(CJ[A-Z0-9]+?\d{4,6})-', s)
-    return m.group(1) if m else None
+    """CJ-Produkt-SKU-Stamm für product/query?productSku=… (cj_sku.stamm), sonst None."""
+    return _cj_sku().stamm(s)
 
 
 def pid_aus_sku(skus):
+    cs = _cj_sku()
     for s in skus:
-        m = re.match(r'^CJ-(\d{15,22}|[0-9A-F]{8}-[0-9A-F-]{27})$', s or '')
-        if m: return m.group(1), None
+        a = cs.abfrage(s)
+        if a and a[0] == 'pid': return a[1], None
     for s in skus:
         b = basis_sku(s)
         if b: return None, b

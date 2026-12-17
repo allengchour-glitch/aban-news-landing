@@ -33,6 +33,12 @@ DRY=1 zeigt jede Zeile vorher/nachher.
 """
 import json, os, re, subprocess, time
 
+try:  # 17.12.2026: Eimer-Etikette im gemeinsamen gql-Helfer (Regel «helfer-ohne-eimer»; Muster kaufwille_zeile.gql) — produkttext_duenn, anzeigen_studio importieren dieses Modul
+    from eimer_etikette import nachlauf as _nachlauf
+except Exception:  # pragma: no cover
+    def _nachlauf(d):
+        return 0
+
 TOK = open("/tmp/cj_shop_token.txt").read().strip()
 DRY = os.environ.get("DRY") == "1"
 EXPORT = os.environ.get("EXPORT", "/tmp/export.jsonl")
@@ -223,6 +229,7 @@ def gql(q, v=None):
                             "--data-binary", "@/tmp/_hv.json"], capture_output=True, text=True)
         try:
             d = json.loads(r.stdout)
+            _nachlauf(d)
             if d.get("data") is not None:
                 return d
         except Exception:

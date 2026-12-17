@@ -113,6 +113,7 @@ def geschlecht_aus_titel(titel):
 def gql(query, variables=None, versuche=5):
     """Gibt nur bei einer ECHTEN Antwort data zurück, sonst None (Regel 6)."""
     body = json.dumps({'query': query, 'variables': variables or {}})
+    grund = ''
     for n in range(versuche):
         r = subprocess.run(['curl', '-s', '--max-time', '45', '-X', 'POST', URL,
                             '-H', 'X-Shopify-Access-Token: ' + TOK,
@@ -120,18 +121,21 @@ def gql(query, variables=None, versuche=5):
                             '-d', body], capture_output=True, text=True)
         try:
             d = json.loads(r.stdout)
-        except Exception:
+        except Exception as e:  # noqa: BLE001
+            grund = f'keine JSON-Antwort (curl Exit {r.returncode}): {type(e).__name__} {r.stderr.strip()[:80]}'
             time.sleep(2 + 2 * n)
             continue
         try:                                  # 16.12.2026: Eimer-Etikette für Massen-Schreiber
             from eimer_etikette import nachlauf
             nachlauf(d)
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as e:  # noqa: BLE001  — Eimer-Etikette ist Kür, der Grund wird aber festgehalten
+            grund = f'eimer_etikette: {type(e).__name__}: {e}'[:120]
         if d.get('data') is not None and not any(
                 'hrottl' in str(e) for e in d.get('errors', [])):
             return d['data']
+        grund = str(d.get('errors') or 'keine Daten')[:120]
         time.sleep(3 + 3 * n)
+    print(f'gender_aus_titel.gql: keine Antwort nach {versuche} Versuchen — {grund}', file=sys.stderr)
     return None
 
 
