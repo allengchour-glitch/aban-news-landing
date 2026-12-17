@@ -42,10 +42,10 @@
   "status": "600"
  },
  "SH2612161844371293000": {
-  "fertig": false,
+  "fertig": true,
   "grund": "Product Returned",
   "nr": "LX1061",
-  "refund": null,
-  "status": "100"
+  "refund": 74.02,
+  "status": "600"
  }
 }

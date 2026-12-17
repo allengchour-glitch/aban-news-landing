@@ -1,4 +1,4 @@
-# Feinkategorie (automatisch, 2026-12-17 06:35 UTC)
+# Feinkategorie (automatisch, 2026-12-17 07:32 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
@@ -7,48 +7,18 @@ Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 | gleich | 41582 |
 | shopify-feiner | 18453 |
 | anderer-zweig | 1886 |
-| rueckfall-grob | 1278 |
+| rueckfall-grob | 1423 |
 | kein-google | 1092 |
-| verfeinern | 160 |
 | ohne-kategorie | 29 |
 | kreuz | 28 |
+| schon-im-ledger | 28 |
 | titelprobe-nein | 24 |
-| schon-im-ledger | 13 |
 | keine-zuordnung | 1 |
-| **geschrieben** | 160 (Fehler 0) |
+| verfeinern | 0 |
+| **geschrieben** | 0 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
-- 32 → Clothing > Shirts & Tops
-- 22 → Clothing > Dresses
-- 19 → Jewelry > Bracelets
-- 14 → Toys > Building Toys
-- 12 → Handbags, Wallets & Cases > Handbags
-- 12 → Exercise & Fitness
-- 5 → Backpacks
-- 3 → Electronics Accessories > Power > Power Adapters & Chargers
-- 3 → Clothing > Pants
-- 3 → Clothing > Outerwear > Coats & Jackets
-- 2 → Lighting
-- 2 → Electronics Accessories > Computer Components > Input Devices > Keyboards
-- 2 → Toys > Educational Toys
-- 2 → Toys > Dolls, Playsets & Toy Figures > Stuffed Animals
-- 2 → Decor > Throw Pillows
-- 2 → Kitchen & Dining > Kitchen Tools & Utensils
-- 1 → Kitchen & Dining > Kitchen Tools & Utensils > Spice Grinders
-- 1 → Camera & Optic Accessories > Camera Parts & Accessories > Camera Stabilizers & Supports
-- 1 → Electronics Accessories > Power > Batteries
-- 1 → Toys > Play Vehicles
-- 1 → Kitchen & Dining > Kitchen Appliances > Milk Frothers & Steamers
-- 1 → Kitchen & Dining > Kitchen Appliances > Coffee Makers & Espresso Machines
-- 1 → Clothing > Skirts
-- 1 → Pet Supplies > Pet Bowls, Feeders & Waterers
-- 1 → Jewelry > Brooches & Lapel Pins
-- 1 → Clothing > Outfit Sets
-- 1 → Decor > Rugs
-- 1 → Kitchen & Dining > Food & Beverage Carriers > Water Bottles
-- 1 → Decor > Figurines
-- 1 → Decor > Dreamcatchers
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
