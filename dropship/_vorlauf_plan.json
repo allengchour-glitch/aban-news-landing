@@ -1489,10 +1489,10 @@
   "pin-20261223T2050": {
    "basis_utc": "2026-12-23T20:50:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (17:55 UTC)",
-   "letzter_versuch": "2026-12-17T17:55:04Z",
+   "grund": "Vorrat leer (18:12 UTC)",
+   "letzter_versuch": "2026-12-17T18:11:47Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T17:55:04Z",
+   "reserviert_um": "2026-12-17T18:11:47Z",
    "status": "offen",
    "termin_utc": "2026-12-23T20:50:00Z",
    "versuche": 0
@@ -1888,34 +1888,69 @@
   "reel_igfb-20261220T1115": {
    "basis_utc": "2026-12-20T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (17:55 UTC)",
-   "letzter_versuch": "2026-12-17T17:54:53Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T17:54:53Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "gemusepresse-aus-edelstahl-mit-2-einsatzen-0fe6c5",
+   "handles": [
+    "gemusepresse-aus-edelstahl-mit-2-einsatzen-0fe6c5",
+    "pid:16769464762759"
+   ],
+   "letzter_versuch": "2026-12-17T18:10:47Z",
+   "mc_ids": [
+    473283882,
+    473283888
+   ],
+   "reserviert_um": "2026-12-17T18:10:47Z",
+   "status": "geplant",
    "termin_utc": "2026-12-20T11:15:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "reel_igfb-20261220T1915": {
    "basis_utc": "2026-12-20T19:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "warmendes-dreieckstuch-185-76-cm-603400",
+   "handles": [
+    "pid:16775627243911",
+    "warmendes-dreieckstuch-185-76-cm",
+    "warmendes-dreieckstuch-185-76-cm-603400"
+   ],
+   "letzter_versuch": "2026-12-17T18:11:04Z",
+   "mc_ids": [
+    473284230,
+    473284241
+   ],
+   "reserviert_um": "2026-12-17T18:11:04Z",
+   "status": "geplant",
    "termin_utc": "2026-12-20T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261221T1115": {
    "basis_utc": "2026-12-21T11:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "gesichtsmassagegerat-mit-mikrostrom-732224",
+   "handles": [
+    "gesichtsmassagegerat-mit-mikrostrom",
+    "gesichtsmassagegerat-mit-mikrostrom-732224",
+    "pid:16775641989511"
+   ],
+   "letzter_versuch": "2026-12-17T18:11:22Z",
+   "mc_ids": [
+    473284632,
+    473284635
+   ],
+   "reserviert_um": "2026-12-17T18:11:22Z",
+   "status": "geplant",
    "termin_utc": "2026-12-21T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261221T1915": {
    "basis_utc": "2026-12-21T19:15:00Z",
    "format": "reel_igfb",
+   "grund": "Vorrat leer (18:11 UTC)",
+   "letzter_versuch": "2026-12-17T18:11:36Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T18:11:36Z",
    "status": "offen",
    "termin_utc": "2026-12-21T19:15:00Z",
    "versuche": 0
@@ -3559,6 +3594,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T17:55:29Z",
+ "stand": "2026-12-17T18:12:12Z",
  "version": 1
 }

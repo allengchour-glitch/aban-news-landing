@@ -1249,3 +1249,12 @@ pid:1463389254087479296
 name:küchenalufolietapete
 pid:16775787479431
 slug:kuchen-alufolie-tapete-30-cm
+slug:cjreel-d351547f-e773-4979-9cff-86a0720fe6c5
+pid:16769464762759
+slug:gemusepresse-aus-edelstahl-mit-2-einsatzen-0fe6c5
+name:wärmendesdreieckstuch
+pid:16775627243911
+slug:warmendes-dreieckstuch-185-76-cm
+name:gesichtsmassagegerätmitmikrostrom
+pid:16775641989511
+slug:gesichtsmassagegerat-mit-mikrostrom

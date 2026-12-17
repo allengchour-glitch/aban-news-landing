@@ -3320,3 +3320,9 @@ gid://shopify/Product/16809509159303	nicht-versendbar	Tragbare Kühlbox mit 5 K�
 gid://shopify/Product/16809500836231	nicht-versendbar	Wiederaufladbare LED-Nachttischlampe mit Akku
 gid://shopify/Product/16809416589703	ok	Kupferarmband mit Kreuz und Magneten
 gid://shopify/Product/16810237723015	nicht-versendbar	LED-Neonleuchte Doppelherz mit USB und Batteriefach
+gid://shopify/Product/16809415278983	nicht-versendbar	Magnetisches Holz-Labyrinth-Spiel
+gid://shopify/Product/16809477210503	ok	Mobiles LED-Zusatzlicht mit Magnet
+gid://shopify/Product/16809506374023	ok	Flüssige Grundierung fürs Gesicht
+gid://shopify/Product/16809482879367	ok	Magnetische Wanduhr 84 mm
+gid://shopify/Product/15449598853505	ok	Magnetisches Silikon-Uhrenarmband
+gid://shopify/Product/16810448585095	nicht-versendbar	Magnetischer Sanduhr-Timer · Glas und Holz
