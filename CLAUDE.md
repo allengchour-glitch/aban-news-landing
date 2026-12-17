@@ -459,6 +459,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-17 · 📱 **Kollektionskopf am Handy schlank (K1): Preis der ersten Karte im ersten Bildschirm 0/10 → 9/10 (390×844 mit Cookie-Banner), Desktop pixelgleich; Marke LX-KOLLKOPF-HANDY-1712, Messgerät `kollektion_erster_bildschirm.mjs`, Wachen KOLLKOPF-HANDY + ENTWURF-404 (5 Entwurf-Weiterleitungen). Nachmessung 31.12.** `dropship/VERKAUFSKLASSE-1712.md`
 - 2026-12-17 · ⌚ **Uhren-Wasser fertig: 624 wartende Uhren über CJ-Zusatzkonto 2 geprüft (Hauptkonto leer), 630 geschrieben, Wache UHREN-WASSER ok 2'262/2'262; Uhrenarmband ≠ Uhr (Regel `zubehoer`); leeres CJ-Konto stoppt nur die Abfragen, nicht den Lauf.** `dropship/UHREN-WASSER-1712.md`
 - 2026-12-17 · 🖼️ **Merchant «Bild zu klein» (65 lebende Angebote, 4 CJ-Importe vom selben Morgen): CJ-Farbbilder < 250 px; Tageslauf kam zu spät → Importer-Nachlauf `lib/variantenbild_nachlauf.mjs` + stündlich `variantenbild_500.py --frisch 30`; Ampel MERCHANT-SPERREN zählt lebend getrennt von tot (`merchant_sperren_klassen.py`).** `dropship/MERCHANT-1712.md`
 - 2026-12-17 · 🔥 **Gefahrgut: Brennstoff-Feuerzeuge haben keine CJ-Linie CN→CH → 16 DRAFT, Regel `gefahrgut_regel` als Tor in 4 Importern + Wächter. Shopify `title:*wort*` findet keine Komposita (Sturmfeuerzeug) → Suchlisten mit Komposita.** `dropship/GEFAHRGUT-WERKZEUG-1712.md`

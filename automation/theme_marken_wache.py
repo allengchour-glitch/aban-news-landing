@@ -72,6 +72,7 @@ MARKEN = [
     ("sections/lux-assistent.liquid", "LX-LUXAS-NAV-0312", "Hilfe-Knopf über der Handy-Leiste — automation/luxas_nav_0312.py"),
     ("sections/lx-collection-welten.liquid", "LX-INTRO-KUERZEN-0312", "Kollektions-Einleitung an der Satzgrenze — automation/kollektion_intro_0312.py"),
     ("snippets/lx-intro-kuerzen.liquid", "truncatewords", "Baustein der Einleitungs-Kürzung vorhanden — automation/kollektion_intro_0312.py"),
+    ("sections/lx-collection-welten.liquid", "LX-KOLLKOPF-HANDY-1712", "Kollektionskopf am Handy schlank: Preis der ersten Karte im ersten Bildschirm (17.12.2026) — automation/kollkopf_handy_1712.py"),
     # 03.12.2026 abends Design-Politur (Auftrag «Theme-Korrektur»): eine Zeile im global gerenderten Snippet, Rückweg ZURUECK=1 LIVE=1
     ("snippets/lx-ankuendigung-stabil.liquid", "lx-schrift-erben", "Knöpfe, Felder und Auswahllisten erben die Seitenschrift statt Arial (Suche, Merkliste-Herz, Judge.me-Fenster) — dropship/design-politur-0312/apply.mjs"),
     # 07.12.2026 Hero-Pin Platz 3 (Betreiber «entscheide alles selber»): ohne den Liquid-Block zeigt die Startseite keine der 9 Hero-Pins; Platz 3 trägt die Herren-Quarzuhr

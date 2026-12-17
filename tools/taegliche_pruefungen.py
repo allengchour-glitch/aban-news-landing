@@ -52,6 +52,14 @@ PRUEFUNGEN = [
     # 07.12.2026: Druck-Lieferzeit in Rechtstexten und Seiten («7–14 oder 10–20 Werktage», Betreiber «ja Rechtstexte») und der französische Mega-Menü-Satz (Marke LX-FR-MEGAMENUE-0712) — nur lesen.
     ("DRUCK-LIEFERZEIT", ["python3", "automation/druck_lieferzeit_0712.py", "--pruefen"], "exit", "--pruefen"),
     ("FR-MEGAMENUE", ["python3", "automation/theme_satz_fr_0712.py", "--pruefen"], "exit", "--pruefen"),
+    # 17.12.2026 Verkaufsklasse K1 (dropship/VERKAUFSKLASSE-1712.md): Kollektionskopf am Handy schlank (Marke LX-KOLLKOPF-HANDY-1712 in sections/lx-collection-welten.liquid) —
+    # ⚠️, wenn die Section überschrieben wurde; dazu die hermetischen Tests von Patch und Messgerät (Preis-im-ersten-Bildschirm-Urteil mit Ködern).
+    ("KOLLKOPF-HANDY", ["python3", "automation/kollkopf_handy_1712.py", "--pruefen"], "exit", "--pruefen"),
+    ("KOLLKOPF-HANDY-TEST", ["python3", "automation/kollkopf_handy_1712.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("KOLL-ERSTER-BILDSCHIRM-TEST", [NODE, "automation/kollektion_erster_bildschirm.mjs", "--selbsttest"], "exit", "--selbsttest"),
+    # 17.12.2026 Verkaufsklasse K2: besuchte Produktseiten (30 T, Menschen), die nicht aktiv sind und keine Weiterleitung haben (= 404) — nur lesen.
+    ("ENTWURF-404", ["python3", "automation/entwurf_404_1712.py", "--pruefen"], "exit", "--pruefen"),
+    ("ENTWURF-404-TEST", ["python3", "automation/entwurf_404_1712.py", "--selbsttest"], "exit", "--selbsttest"),
     # 07.12.2026 Sterne-Paket V1 (Betreiber «ja ja ja»): aggregateRating aus + Herkunftshinweis (Exit 3 = ≥ 10 echte Käuferbewertungen, aggregateRating darf wieder an) und die wieder gezeigten 1–3★ (⚠️, wenn jemand sie erneut ausblendet) — nur lesen.
     ("STERNE-THEME", ["python3", "automation/sterne_theme_0712.py", "--pruefen"], "exit", "--pruefen"),
     ("STERNE-ZEIGEN", ["python3", "automation/sterne_zeigen_0712.py", "--pruefen"], "exit", "--pruefen"),
