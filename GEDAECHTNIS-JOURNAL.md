@@ -12,6 +12,12 @@
 
 
 
+
+## 2026-12-17 16:10 UTC · 💶 DE-Zusatzkosten geprüft (Workflow wf_52828b7d-6a9): Median sinkt auf CHF 5.55–6.20
+- Verpackungs-Bevollmächtigter Pflicht seit 12.08.2026 (ZSVR, «keine Befreiung»): Eldris EUR 235/J inkl. System (CH-Firma unbestätigt) bis Lizenzero 299+39. Shopify Payments: 2 % Umrechnung EUR→CHF (Grow, unvermeidbar) + evtl. 0,2 % Auslandkarte; Kartengebühren bei Rückerstattung weg; Chargeback 15. ElektroG+BattDG: EUR 1'800–2'400/J + Markenfalle → Batterie-Ware rechnet sich erst ab ~25 Bestellungen/Monat, bleibt draussen.
+- Neue Rechnung DE ohne Batterie: 5/Mt Verlust (−3.50 bis −1.65), 20/Mt CHF 5.55–6.20, 50/Mt 7.35–7.75; Gewinnschwelle ~6–7/Mt. Rücksendekosten noch nicht beziffert. Details `dropship/DE-TEST-1712.md` «Zusatzkosten», `dropship/de-test-1712/kosten_*.md`.
+- Lehre: Zwei Teilberichte senkten denselben Median je für sich (je −1) → Gesamtrechnung immer zentral, nie in Teildateien.
+
 ## 2026-12-17 15:50 UTC · 🚁 CJ-Tickets: LX1056/LX1058 versandt; LX1064/LX1066 auf CJPacket Sensitive Z umgebucht
 - T202612131732483771: CJ «versandt» (16.12.), API bestätigt SHIPPED für LX1056 (EQKPT8613703290YQ) und LX1058 (EQKPT8613727880YQ) → Betreiber schliesst das Ticket mit einem Dank.
 - T202612162151093351: LX1064 = SD2612160843060662000 → Sensitive Z, neu ZHPHD261217864772ML; LX1066 = SD2612162000260652000 → Sensitive Z, neu ZHPHD261217538165ML; keine Zusatzkosten (CJ 17.12. 14:44/14:48). Die Ampel-Warnung «Drohne über equick» muss mit der neuen Sendungsnummer aus der API verschwinden — beim nächsten Lauf prüfen.

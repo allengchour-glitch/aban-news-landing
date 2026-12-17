@@ -115,12 +115,12 @@ Annahmen: EUR 45 brutto inkl. MWST = **CHF 41.97** (0.9326 CHF/EUR). Vergleich m
 ### Je Monat und Jahr bei 20 Bestellungen à EUR 45
 | Fall | je Bestellung | je Monat | je Jahr |
 |---|---|---|---|
-| Nur Karten (Zusatz gegenüber CH) | CHF 0.92 | CHF 18.50 | CHF 222 |
+| Nur Karten (Zusatz gegenüber CH) | CHF 0.92 | CHF 18.40 | CHF 221 |
 | Mix 70/20/10 (Zusatz) | CHF 1.15 | CHF 23 | CHF 276 |
 | Zahlungskosten DE gesamt, nur Karten | CHF 2.38 | CHF 47.50 | CHF 570 |
 | davon nur die 2 % Umrechnung | CHF 0.84 | CHF 16.80 | CHF 201 |
 
-Zum Vergleich: `AUSLAND-DE-AT-1712.md` hatte «+2 % ≈ CHF 0.80 je Bestellung» als offenen Posten geschätzt. Gemessen sind es mit dem Kartenzuschlag CHF 0.92. Der DE-Median aus `DE-TEST-1712.md` (rund CHF 8.00) sinkt damit auf etwa **CHF 7.10**, mit gemischten Zahlarten auf etwa **CHF 6.85**. Damit liegt er unter dem Ziel von CHF 8 aus §6 Punkt 14.
+Zum Vergleich: `AUSLAND-DE-AT-1712.md` hatte «+2 % ≈ CHF 0.80 je Bestellung» als offenen Posten geschätzt. Gemessen sind es mit dem Kartenzuschlag CHF 0.92. Der DE-Median aus `DE-TEST-1712.md` (rund CHF 8.00) sinkt damit auf etwa **CHF 7.10**, mit gemischten Zahlarten auf etwa **CHF 6.85**. Damit liegt er unter dem Ziel von CHF 8 aus §6 Punkt 14. (PRÜFER 17.12.: Zusammen mit dem Verpackungs-Bevollmächtigten aus `kosten_verpackung.md` sinkt er auf rund **CHF 5.70–6.30**; die beiden Dateien rechnen je nur ihren eigenen Abzug.)
 
 ## 4. Was die Kosten senkt (Betreiber-Entscheide, nichts umgesetzt)
 1. **PayPal-EUR im PayPal-Konto lassen** und damit CJ bezahlen, falls CJ PayPal nimmt. Das spart die 3 % Umrechnung (rund CHF 1.19 je PayPal-Bestellung).
@@ -133,3 +133,11 @@ Zum Vergleich: `AUSLAND-DE-AT-1712.md` hatte «+2 % ≈ CHF 0.80 je Bestellung»
 - Umrechnungskurs und ob Shopify die 2 % bei Rückerstattung zurückgibt. **[unsicher]**
 - Aktuelle PayPal-Sätze für CH-Konten (Seite von 2022): im PayPal-Konto unter Gebühren prüfen. **[unsicher]**
 - Auszahlungsrhythmus (`payoutSchedule` per API gesperrt): nur im Admin sichtbar. Mindestfrist CH 3 Werktage **[belegt]**, Seite Auszahlungen CH.
+
+## PRÜFER 17.12. (unabhängige Gegenprüfung, Quellen selbst geöffnet am 17.12.2026)
+- **Bestätigt [belegt]:** Preisseite CH (Grow 59/79, Karte 2,75 % + 0.30, international 2,95 % + 0.30, Klarna 2,99 % + 0.35, extern 1 %, Advanced 269/359); Umrechnung 2 % «All other Shopify Payments regions», abhängig vom Hauptland; seit 06.04.2026 auf dem Bruttobetrag. Rechenwege §3 nachgerechnet: stimmen (0.92 / 0.99 / 2.03; Mix 1.149). Kleinkorrektur: 0.92 × 20 = 18.40 (nicht 18.50), × 12 = CHF 221.
+- **Fehlende Kostenpunkte (ergänzt):**
+  - **Rückbuchung (Chargeback):** Schweiz «€15 EUR or 15 CHF» je Fall, zurück nur wenn gewonnen. https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process **[belegt]**. Ware ist bei Chargeback meist auch weg → Verlust = Warenkosten + 15.
+  - **Rückerstattung (Widerruf DE, 14 Tage):** «If the order was processed through Shopify Payments, then you don't get any credit card fees refunded.» https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders **[belegt]** → bei Widerruf einer EUR-45-Bestellung bleiben ~CHF 1.54 Kartengebühr weg. Zur Umrechnung: «you're not charged additional conversion fees when you issue a refund» (Gebührenseite) – ob die ursprünglichen 2 % zurückkommen, steht nicht da, **[unsicher]**, vorsichtig als verloren rechnen (CHF 0.84). Bei angenommen 5 % Widerrufen: ~CHF 0.12 je Bestellung.
+  - Rücksendeporto DE → Lager ist nicht Teil dieser Datei (eigener Posten).
+- **Präzisierung:** Die Gebührenseite sagt zu «International transaction fees», dass Banken sie den Kundinnen belasten; der Händler-Zuschlag «Internationale Online-Gebühren 2,95 %» steht nur auf der CH-Preisseite. Ob eine DE-Karte darunter fällt, bleibt **[unsicher]** (Admin-Gebührenübersicht).

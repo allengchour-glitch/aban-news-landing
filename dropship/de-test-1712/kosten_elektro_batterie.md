@@ -71,7 +71,7 @@ EAS bietet GPSR je Produktart; Elektronik läuft separat → statt «GPSR 1» (E
 
 Laut stiftung ear sind das Nettobeträge. Das BMUV listet die Verordnung (Seite aktualisiert 28.10.2026), aber ohne Beträge **[belegt]** https://www.bundesumweltministerium.de/gesetz/gebuehrenverordnung-zum-elektro-und-elektronikgeraetegesetz-und-zum-batterierecht-durchfuehrungsgesetz
 
-**Rechnung für uns (Sätze 2027, 1 Marke):** **[unsicher]**, weil unklar ist, ob die Quartalsgebühr einmal je Hersteller oder je Registrierung (Marke × Geräteart) anfällt. Assuro schreibt «je Registrierungsnummer», das Beispiel von eprgermanyrep.com (1 Geräteart 195.10, 3 Gerätearten 221.70 im ersten Jahr) rechnet sie nur einmal.
+**Rechnung für uns (Sätze 2027, 1 Marke):** PRÜFER 17.12.: Die Rechenbeispiele der stiftung ear auf derselben Gebührenseite berechnen die Quartalsgebühr **je Hersteller** (ein Bevollmächtigter für 2 Firmen zahlt 2 × 4 Quartale), nicht je Registrierung → es gilt die **untere** Zahl der Spannen unten (1. Jahr EUR 222 / 235 / 247). Restunsicherheit: die Seite sagt es nicht wörtlich, und bei Geb. 1.5 ist sie selbst uneinheitlich. Assuro schreibt «je Registrierungsnummer», das Beispiel von eprgermanyrep.com (1 Geräteart 195.10, 3 Gerätearten 221.70 im ersten Jahr) rechnet sie nur einmal.
 | Fall | 1. Jahr | Folgejahre |
 |---|---|---|
 | 1 Geräteart + 1 Batteriekategorie | EUR 222 | EUR 150 |
@@ -83,9 +83,9 @@ Laut stiftung ear sind das Nettobeträge. Das BMUV listet die Verordnung (Seite 
 ### 3b. Bevollmächtigte (Elektro)
 | Anbieter | Preis | Enthalten | Kennz. / Quelle |
 |---|---|---|---|
-| Eldris | **EUR 750/Jahr**, je weitere Geräteart **+EUR 320/Jahr** | Bevollmächtigter wo nötig, ear-Registrierungsgebühren, insolvenzsichere Garantie für 1 Kategorie; Recyclingkosten je kg extra; 6–13 Wochen; netto/brutto nicht angegeben | **[Anbieter]** https://epr.eldris.ai/de/preise/ (aktualisiert 02.09.2026) |
+| Eldris | **EUR 750/Jahr**, je weitere Geräteart **+EUR 320** (PRÜFER 17.12.: die Seite nennt die 320 einmal «pro Jahr», einmal «Einmalig pro zusätzlicher Stiftung-EAR-Kategorie» – widersprüchlich); **zusätzliche Marke EUR 190 einmalig** | Bevollmächtigter wo nötig, ear-Registrierungsgebühren, «Insolvenzsichere Garantie für 1 EAR-Gerätekategorie» – aber unter Gebühren Dritter: «Garantiekosten variieren je nach Gerätekategorie — Angebot folgt» (PRÜFER: Garantie also **nicht sicher inklusive**); Recyclingkosten je kg extra; 6–13 Wochen; netto/brutto nicht angegeben | **[Anbieter]** https://epr.eldris.ai/de/preise/ (aktualisiert 02.09.2026) |
 | Landbell «Click & Comply» Electronics Service Package | **EUR 749** (Leistungszeitraum 2026, 2027 wählbar; Abrechnung und MWST nicht angegeben) | Bevollmächtigter, ear-Registrierung, Garantie (B2C-Finanzierung), Sammelbehälter und Abholung (§§ 15, 16), Meldungen (§ 27); keine Batterie | **[Anbieter]** https://click-and-comply.com/waste-streams/electronics/electronics-service-package-prdDE-LBXX-0014_Master-ctgClickAndComply.weee |
-| EU Compliance Partner | **EUR 510/Kalenderjahr zzgl. MWST** | Registrierung, Meldungen, Bevollmächtigter; Behördengebühren, Garantie, Recycling separat | **[Anbieter]** https://eucompliancepartner.com/elektrog-germany-weee |
+| EU Compliance Partner | **EUR 510/Kalenderjahr** (PRÜFER 17.12.: «zzgl. MWST» steht auf der Seite nicht; MWST-Angabe fehlt) | Registrierung, Meldungen, Bevollmächtigter; Behördengebühren, Garantie, Recycling separat | **[Anbieter]** https://eucompliancepartner.com/elektrog-germany-weee |
 | eprgermanyrep.com | **EUR 500/Jahr** (WEEE-Bevollmächtigter) + Behördengebühren | Gebühren zum Selbstkostenpreis | **[Anbieter]** https://eprgermanyrep.com/de/data/weee-battery-fees/ (Preise geprüft 23.09.2026) |
 | Ecosistant | kein Preis (Angebot per Formular) | Registrierung, Meldungen, Garantie ElektroG + BattDG, Rücknahme | **[Anbieter]** https://www.ecosistant.eu/services/weee-bevollmaechtigter-service |
 | take-e-way (get-e-right) | kein aktueller Preis gefunden (alter Flyer «EUR 25 p. a.», unklar wofür) | – | **[unsicher]** |
@@ -136,3 +136,10 @@ Fall A (nur Quarzuhren, ~EUR 1'400/Jahr): bei 20 Bestellungen EUR 5.80 je Bestel
 - Preise Reclay, Interzero/Lizenzero, Zentek, take-e-way, Ecosistant, ERP nur auf Anfrage; Garantiekosten bei EU Compliance Partner.
 - GRS-Gerätebatterie-Entgelt nur über Eldris belegt.
 - Ob CJ-Uhren/-Gadgets Mülltonnensymbol und Herstellerkennzeichen tragen.
+
+## PRÜFER 17.12. (unabhängige Gegenprüfung, Quellen selbst geöffnet am 17.12.2026)
+- **Bestätigt:** stiftung-ear-Gebühren 2026 (9.50 je Marke+Geräteart, 32.80/Quartal, 50.60 Bevollmächtigten-Bestätigung je vertretene Firma, 3.80 Garantieprüfung, 156.90 Einzelgarantie, Batterie 16.40 + 3.80/Quartal; alles netto). IHK Köln: BattDG seit 07.10.2025, Bevollmächtigter «in Deutschland ansässig» Pflicht; OfH-Nachweis für Altregistrierungen bis 15.01.2026 (ein allgemeines Startdatum «01.01.2026» nennt die Seite so nicht wörtlich – sinngemäss richtig). Eldris 750 / 335 + GRS 60 (GRS ausdrücklich «nicht im Preis»). Rechenwege §4 stimmen (1'800/240 = 7.50; × 0.9326 = 7.00; Fall A 1'400/240 = 5.83).
+- **Korrigiert:** Eldris-Garantie nicht sicher inklusive (Preisseite: Garantiekosten «Angebot folgt»); Eldris Zusatzkategorie einmalig oder jährlich widersprüchlich; EU Compliance Partner ohne MWST-Angabe und «guarantees … may be billed separately»; Quartalsgebühr nach den ear-Beispielen je Hersteller.
+- **Fehlender Kostenpunkt Insolvenzgarantie:** bei keinem Anbieter verbindlich beziffert. Konservativ EUR 100–300/Jahr je Geräteart zusätzlich einplanen **[unsicher]** → Fall B eher EUR 1'800–2'400. Urteil «lohnt nicht» wird dadurch nur stärker.
+- **Marken-Falle beziffert:** Eldris verlangt je zusätzliche Marke EUR 190 einmalig; dazu ear-Registrierung EUR 8.60 je Marke und Geräteart. 10 Uhrenmarken ≈ +EUR 1'800 im ersten Jahr.
+- **Nicht geöffnet (503):** § 8 ElektroG auf gesetze-im-internet.de war beim Prüfen nicht erreichbar; der Wortlaut aus der Erstrecherche bleibt ungeprüft.

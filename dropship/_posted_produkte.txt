@@ -1224,3 +1224,12 @@ slug:weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd
 name:magnetischesholzlabyrinthspiel
 pid:16809415278983
 slug:magnetisches-holz-labyrinth-spiel
+pid:1628635669776052224
+pid:16784620028295
+slug:k07-transparent-mecha-wireless-bluetooth-lauts
+name:fussballtrinkflascheaussilikon
+pid:16778345644423
+slug:fussball-trinkflasche-aus-silikon-bf10b1
+name:hiphopmetallicwassertröpfchenarmband
+pid:16791877648775
+slug:hip-hop-metallic-wassertropfchen-armband

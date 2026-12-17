@@ -103,3 +103,38 @@ Bericht: `dropship/de-test-1712/pruefung.md`.
 **Sitzung (nach dem Start):**
 13. Storefront-Probe DE (EUR-Preis, Versand 5.90/gratis ab 60, nur Katalog-Ware kaufbar) und CH (unverändert), dann `_markt_de_aktiv.txt` anlegen.
 14. Nachmessung nach 14 und 30 Tagen: Bestellungen DE, Marge je Bestellung gegen die Rechnung (Ziel ≥ CHF 8), Retouren, CJ-Abrechnung `iossAmount`.
+
+---
+
+## Zusatzkosten (17.12., geprüft)
+Quellen und Status je Zahl stehen in den Dateien unter `de-test-1712/` (mit Vermerken «PRÜFER 17.12.», die vorgehen). Kurs EUR→CHF 0.9326, Bestellwert EUR 45 (CHF 41.97), 20 Bestellungen/Monat = 240/Jahr.
+
+| Posten | Pflicht? | Kosten/Jahr | je Bestellung bei 20/Monat | Quelle-Datei |
+|---|---|---|---|---|
+| LUCID-Registrierung (ZSVR) | ja, selbst | EUR 0 | CHF 0 | `kosten_verpackung.md` [belegt] |
+| Verpackungs-Bevollmächtigter + duales System | ja, vor dem 1. Paket, keine Mindestmenge [belegt] | EUR 235 (Eldris, inkl. System, CH-Firma unbestätigt) bis 338 (Lizenzero 299 + 39), teuer 579; netto/brutto teils nicht angegeben [Anbieter] | +CHF 0.76–1.16 (Lizenzero 39 war schon drin), teuer +2.10 | `kosten_verpackung.md` |
+| Shopify Payments: Umrechnung EUR→CHF 2 % vom Brutto | ja auf Grow, nicht vermeidbar [belegt] | ca. CHF 201 | CHF 0.84 | `kosten_shopify_eur.md` |
+| Zuschlag ausländische Karte (2,95 % statt 2,75 %) | Satz [belegt], ob DE-Karte zählt [unsicher] | ca. CHF 19 | CHF 0.08 | `kosten_shopify_eur.md` |
+| Zahlart-Mix (70 % Karte, 20 % Klarna, 10 % PayPal) statt nur Karte | nein, Wahl der Zahlarten | CHF 221–276 total für alle EUR-Gebühren | CHF 0.92–1.15 total (ersetzt die zwei Zeilen darüber) | `kosten_shopify_eur.md` |
+| Rückerstattung: Kartengebühren kommen nicht zurück | ja bei Widerruf [belegt]; 2 % Umrechnung [unsicher] | ca. CHF 29 (5 % Widerrufe) | CHF 0.12 | `kosten_shopify_eur.md` |
+| Rückbuchung (Chargeback) | nur im Streitfall [belegt] | EUR/CHF 15 je Fall | nicht eingerechnet | `kosten_shopify_eur.md` |
+| Shopify «Zölle an der Kasse» (0,5–0,85 %) | nein, ausgeschaltet lassen | CHF 0 | CHF 0 | `kosten_shopify_eur.md` |
+| Shopify Tax / Managed Markets | nein (Tax gratis < USD 100'000; MM für CH nicht verfügbar) | CHF 0 | CHF 0 | `kosten_shopify_eur.md` |
+| Auszahlung in EUR (Advanced-Plan) | nein | +CHF 2'520 | (nicht gewählt) | `kosten_shopify_eur.md` |
+| ElektroG + BattDG (stiftung ear, 2 Bevollmächtigte, OfH, Garantie) | nur mit Batterie-Ware [belegt Pflicht, Preis Schätzung] | EUR 1'800–2'400 (Fall B: Uhren + Gadgets + Batterien) | CHF 6.99–9.33 | `kosten_elektro_batterie.md` |
+| Marken-Falle Elektro (je fremde Uhrenmarke EUR 190 + ear 8.60) | nur mit Batterie-Ware, falls je Marke nötig [unsicher] | ca. +EUR 1'800 im 1. Jahr bei 10 Marken | +CHF 7.00 | `kosten_elektro_batterie.md` |
+| Rücksendungen aus DE (Porto, 14 Tage Widerruf) | ja, Widerrufsrecht | **nicht beziffert** | offen | fehlt überall |
+
+### Neue Gesamtrechnung DE-Median je Bestellung
+Ausgangslage CHF 8.00 bei 20/Monat enthielt bereits Fixkosten EUR 476.80/Jahr (EAS IOSS 19.90×12 + GPSR 199 + Lizenzero 39) = CHF 1.85 je Bestellung → Deckung vor Fixkosten **CHF 9.85**. Neu davon ab: EUR-Gebühren 0.92–1.15 und Rückerstattung 0.12 → **CHF 8.58–8.81**. Fixkosten neu: EUR 672.80–775.80/Jahr (Verpackung Eldris bzw. Lizenzero statt nur Lizenzero 39) = CHF 627–724; mit Batterie-Ware zusätzlich Elektro Fall B EUR 1'800–2'400 = CHF 2'306–2'962 total. Rücksendungen und Marken-Falle nicht eingerechnet.
+
+| Bestellungen/Monat | ohne Batterie-Ware | mit Batterie-Ware (Fall B) |
+|---|---|---|
+| 5 | **CHF −3.50 bis −1.65** (Verlust) | **CHF −40.80 bis −29.60** |
+| 20 | **CHF 5.55–6.20** (vorher 8.00) | **CHF −3.75 bis −0.80** (Verlust) |
+| 50 | **CHF 7.35–7.75** | **CHF 3.65–4.95** |
+
+Gewinnschwelle ohne Batterie-Ware: rund 6–7 Bestellungen/Monat; mit Batterie-Ware rund 22–29.
+
+### Empfehlung
+Der Test lohnt sich nur ohne Batterie-Ware und erst ab rund 20 Bestellungen im Monat; dann bleiben rund CHF 5.55–6.20 je Bestellung statt der früher gerechneten CHF 8.00. Vor dem Start schriftliche Angebote von Eldris (EUR 235) und Lizenzero (EUR 299) einholen, beide mit der Frage, ob sie eine Schweizer Firma als Bevollmächtigter annehmen und ob der Preis pro Jahr gilt, und die Rücksendekosten aus DE noch beziffern. Uhren mit Batterie und Gadgets bleiben draussen, bis DE ohne sie stabil über rund 50 Bestellungen im Monat liegt.
