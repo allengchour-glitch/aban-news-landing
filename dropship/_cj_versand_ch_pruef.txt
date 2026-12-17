@@ -22486,3 +22486,13 @@ schnellladegeraet-5v-3a-samsung-note10-a1c425	377A4E9F-8AB0-4A7E-9D81-8033053867
 outdoor-rucksack-20-35l-623400	2504051343411623700	16	13.43	ok	landeseite
 halsreif-mit-anhanger-fur-damen-636000	2607200737371636800	16	5.44	ok	landeseite
 anklebbare-nagelsticker-fur-alle-635000	2601281010151635400	-	-	unklar 200 Success rest=32	landeseite
+ugreen-usb-c-ladekabel-3a-nylon-e86be9	097C4275-07F8-4A51-ADB2-B387AD5B9F14	16	11.31	ok	landeseite
+wasserdichte-retro-motorradtasche-609500	2504050215511600000	16	20.91	ok	landeseite
+halskette-holzperlen-blattgold-anhanger-628800	2607200051041629500	16	6.34	ok	landeseite
+handgemachte-nagel-seine-river-shore-607901	2601280946181608300	3	5.21	ok	landeseite
+oculus-quest-2-link-kabel-usb-c-46da21	1AD90A48-580A-42A2-A27C-C320D03A1C7B	16	6.17	ok	landeseite
+grosser-pendler-und-reise-rucksack-617000	2504041229551617200	16	14.75	ok	landeseite
+niedliche-cartoon-nagelsticker-fur-madchen-619800	2601280603261610400	16	4.71	ok	landeseite
+u-formiger-ladestander-fur-apple-watch-61b410	7037C655-4703-4AA8-91E5-3B5A649DBB63	16	7.34	ok	landeseite
+crossbody-bag-kleine-schultertasche-fur-herren-619500	2504040221211619800	16	8.35	ok	landeseite
+gummi-armband-430080	1650427274367344640	16	5.12	ok	landeseite

@@ -13,6 +13,12 @@
 
 
 
+
+## 2026-12-17 16:20 UTC · ✉️ EU-Anfragen GESENDET (Betreiber «kläre du alles selbständig ab»)
+- Über Zoho als info@luxestyle.ch: EAS Project sales@easproject.com (IOSS + GPSR + Verpackung, DE/AT/FR), Eldris compliance@eldris.ai (Verpackung DE/AT/FR, CH-Firma als Bevollmächtigter?, GPSR), take-e-way info@take-e-way.de (Verpackung DE/AT/FR, Refashion), CJ support@cjdropshipping.com (CJ-IOSS iossType 3, Deklarationswert, EUR 3+2, Produktkennung, Retouren EU, EPR-Nummern). Keine Verträge, nichts unterschrieben.
+- Wiedervorlage 19.12. 08:43 UTC trig_015yxWNRA7NHCHNHuMcVUBd6 (Antworten auswerten, nachfassen ab 22.12.). Alter EAS-Entwurf 1797515797721013400 überholt (Zoho-MCP hat kein Lösch-Werkzeug für Entwürfe).
+- Lizenzero: keine verifizierte Mailadresse gefunden → nicht angeschrieben (nur Kontaktformular).
+
 ## 2026-12-17 16:10 UTC · 💶 DE-Zusatzkosten geprüft (Workflow wf_52828b7d-6a9): Median sinkt auf CHF 5.55–6.20
 - Verpackungs-Bevollmächtigter Pflicht seit 12.08.2026 (ZSVR, «keine Befreiung»): Eldris EUR 235/J inkl. System (CH-Firma unbestätigt) bis Lizenzero 299+39. Shopify Payments: 2 % Umrechnung EUR→CHF (Grow, unvermeidbar) + evtl. 0,2 % Auslandkarte; Kartengebühren bei Rückerstattung weg; Chargeback 15. ElektroG+BattDG: EUR 1'800–2'400/J + Markenfalle → Batterie-Ware rechnet sich erst ab ~25 Bestellungen/Monat, bleibt draussen.
 - Neue Rechnung DE ohne Batterie: 5/Mt Verlust (−3.50 bis −1.65), 20/Mt CHF 5.55–6.20, 50/Mt 7.35–7.75; Gewinnschwelle ~6–7/Mt. Rücksendekosten noch nicht beziffert. Details `dropship/DE-TEST-1712.md` «Zusatzkosten», `dropship/de-test-1712/kosten_*.md`.
