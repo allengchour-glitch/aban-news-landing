@@ -1,0 +1,27 @@
+{
+  "zweck": "Web-Präsenz /de-de für Markt «Deutschland (Test)» — NUR beim Live-Schalten ausführen (nach T1–T6 in dropship/tore/de-start.md). Nicht vorab: nicht belegt, ob ein Unterordner eines DRAFT-Markts öffentlich ausgeliefert wird oder hreflang/Sitemap von CH ändert (Doku shopify.dev MarketWebPresence/webPresences sagt dazu nichts; Prüfung 17.12.2026).",
+  "stand_17_12_2026": {
+    "markt": "gid://shopify/Market/129884422535 (de-test, DRAFT, webPresences = [])",
+    "shop_praesenz_luxestyle_ch": "gid://shopify/MarketWebPresence/70968934785 (Standard de, fr/it veröffentlicht)",
+    "live": "/de-de/ antwortet 301 → /; hreflang nur x-default/de/fr/it"
+  },
+  "admin_api_version": "2026-01",
+  "schritt_1_praesenz_anlegen": {
+    "query": "mutation($input: WebPresenceCreateInput!) { webPresenceCreate(input: $input) { webPresence { id subfolderSuffix rootUrls { locale url } } userErrors { field message code } } }",
+    "variables": { "input": { "defaultLocale": "de", "subfolderSuffix": "de" } },
+    "erwartet": "userErrors = [], rootUrls enthält https://luxestyle.ch/de-de/ — die neue ID notieren (unten als <NEUE_ID>)"
+  },
+  "schritt_2_an_markt_haengen": {
+    "query": "mutation($id: ID!, $input: MarketUpdateInput!) { marketUpdate(id: $id, input: $input) { market { id status webPresences(first: 5) { nodes { id subfolderSuffix rootUrls { locale url } } } } userErrors { field message code } } }",
+    "variables": { "id": "gid://shopify/Market/129884422535", "input": { "webPresencesToAdd": ["<NEUE_ID>"] } },
+    "erwartet": "market.webPresences enthält <NEUE_ID>; Status unverändert (Aktivieren ist ein eigener Schritt T6)"
+  },
+  "danach_pruefen": "python3 automation/de_sichtbarkeit_pruefen.py (Tor T7) und CH-Gegenprobe: Startseite CH ohne Änderung an Preisen/Versand; hreflang von / zeigt zusätzlich de-DE → /de-de",
+  "rueckweg": {
+    "query_1": "mutation($id: ID!, $input: MarketUpdateInput!) { marketUpdate(id: $id, input: $input) { userErrors { field message } } }",
+    "variables_1": { "id": "gid://shopify/Market/129884422535", "input": { "webPresencesToDelete": ["<NEUE_ID>"] } },
+    "query_2": "mutation($id: ID!) { webPresenceDelete(id: $id) { deletedId userErrors { field message } } }",
+    "variables_2": { "id": "<NEUE_ID>" }
+  },
+  "offen": "Ob CH danach de-CH statt de erhält, ist nicht belegt (Markt ch umfasst CH+LI → laut Doku eher weiter nur «de»). Vor dem Ausführen schemaprüfen (Shopify graphql_schema webPresenceCreate), keine eigenen hreflang-Tags ins Theme schreiben."
+}

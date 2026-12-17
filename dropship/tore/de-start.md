@@ -15,3 +15,6 @@ Format siehe tools/tore.py. DE-Markt erst aktivieren, wenn alle Tore erfüllt si
     HAND: Sitzung, nach T1–T4
 - [ ] T6: Markt «Deutschland (Test)» ACTIVE, Testkauf-Probe mit DE-Adresse zeigt EUR-Preis inkl. MWST und Versandoption
     HAND: Sitzung, zuletzt
+- [ ] T7: Sichtbarkeit DE: hreflang de-DE, DE-URLs in der Sitemap, de-auswahl indexierbar, 50 Produkte in DE-Publikation, GMC-Angebote DE/EUR (nach T6; Plan dropship/DE-SICHTBARKEIT-1712.md)
+    PRUEFUNG: python3 automation/de_sichtbarkeit_pruefen.py
+    ERWARTET: TOR-OK

@@ -1,0 +1,33 @@
+{
+ "collection": {
+  "id": "gid://shopify/Collection/762256589191",
+  "handle": "de-auswahl",
+  "title": "Neu in Deutschland: unsere Auswahl",
+  "seo": {
+   "title": "Neu in Deutschland: unsere Auswahl | LuxeStyle",
+   "description": "50 ausgewählte Stücke aus Mode, Schmuck, Automatikuhren und Accessoires. Preise in Euro inkl. MwSt., Lieferung in 10–20 Werktagen."
+  },
+  "metafields": {
+   "nodes": [
+    {
+     "namespace": "global",
+     "key": "title_tag",
+     "value": "Neu in Deutschland: unsere Auswahl | LuxeStyle",
+     "type": "string"
+    },
+    {
+     "namespace": "global",
+     "key": "description_tag",
+     "value": "50 ausgewählte Stücke aus Mode, Schmuck, Automatikuhren und Accessoires. Preise in Euro inkl. MwSt., Lieferung in 10–20 Werktagen.",
+     "type": "string"
+    },
+    {
+     "namespace": "seo",
+     "key": "hidden",
+     "value": "1",
+     "type": "number_integer"
+    }
+   ]
+  }
+ }
+}
