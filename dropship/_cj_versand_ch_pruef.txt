@@ -22524,3 +22524,4 @@ leder-business-rucksack-mit-laptopfach-623700	2503090717401623900	16	18.66	ok	la
 franzosische-nagel-4ec80c	2B506665-1052-42E2-B692-375779FBBFDE	16	9.47	ok	landeseite
 ultradunnes-kabelloses-9v-qi-schnellladegerat-e310d0	B7887E4C-86DE-402C-9DC7-30087A3F36C2	16	5.74	ok	landeseite
 jadestein-ring-mit-bambus-knoten-design-635600	2607060511211636200	16	4.34	ok	landeseite
+reise-rucksack-aus-leder-fur-15-zoll-laptop-612000	2503090646331612200	16	23.14	ok	landeseite
