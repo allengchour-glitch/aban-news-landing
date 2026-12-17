@@ -484,10 +484,10 @@
   "karussell-20261223T2015": {
    "basis_utc": "2026-12-23T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (00:56 UTC)",
-   "letzter_versuch": "2026-12-17T00:56:35Z",
+   "grund": "Vorrat leer (01:13 UTC)",
+   "letzter_versuch": "2026-12-17T01:13:28Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:56:35Z",
+   "reserviert_um": "2026-12-17T01:13:28Z",
    "status": "offen",
    "termin_utc": "2026-12-23T20:15:00Z",
    "versuche": 0
@@ -1465,10 +1465,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (00:56 UTC)",
-   "letzter_versuch": "2026-12-17T00:56:11Z",
+   "grund": "Vorrat leer (01:13 UTC)",
+   "letzter_versuch": "2026-12-17T01:13:04Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:56:11Z",
+   "reserviert_um": "2026-12-17T01:13:04Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1779,26 +1779,49 @@
   "reel_igfb-20261218T1115": {
    "basis_utc": "2026-12-18T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (00:56 UTC)",
-   "letzter_versuch": "2026-12-17T00:55:54Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:55:54Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "weitbeinige-hose-mit-kariertem-viskose-fleece-655500",
+   "handles": [
+    "pid:16808301789575",
+    "weitbeinige-hose-mit-kariertem-viskose-fleece",
+    "weitbeinige-hose-mit-kariertem-viskose-fleece-655500"
+   ],
+   "letzter_versuch": "2026-12-17T01:11:54Z",
+   "mc_ids": [
+    472112287,
+    472112292
+   ],
+   "reserviert_um": "2026-12-17T01:11:54Z",
+   "status": "geplant",
    "termin_utc": "2026-12-18T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261218T1915": {
    "basis_utc": "2026-12-18T19:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "goldener-drachen-3d-spiegel-630800",
+   "handles": [
+    "goldener-drachen-3d-spiegel",
+    "goldener-drachen-3d-spiegel-630800",
+    "pid:16808289894791"
+   ],
+   "letzter_versuch": "2026-12-17T01:12:11Z",
+   "mc_ids": [
+    472112465
+   ],
+   "reserviert_um": "2026-12-17T01:12:11Z",
+   "status": "geplant",
    "termin_utc": "2026-12-18T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261219T1115": {
    "basis_utc": "2026-12-19T11:15:00Z",
    "format": "reel_igfb",
+   "grund": "Vorrat leer (01:13 UTC)",
+   "letzter_versuch": "2026-12-17T01:12:56Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T01:12:56Z",
    "status": "offen",
    "termin_utc": "2026-12-19T11:15:00Z",
    "versuche": 0
@@ -2841,18 +2864,29 @@
   "tiktok-20261223T0705": {
    "basis_utc": "2026-12-23T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (00:56 UTC)",
-   "letzter_versuch": "2026-12-17T00:56:03Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:56:03Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "herzformiger-zircon-stud-fur-bauchnabel-664300",
+   "handles": [
+    "herzformiger-zircon-stud-fur-bauchnabel",
+    "herzformiger-zircon-stud-fur-bauchnabel-664300",
+    "pid:16808288813447"
+   ],
+   "letzter_versuch": "2026-12-17T01:12:27Z",
+   "mc_ids": [
+    472112705
+   ],
+   "reserviert_um": "2026-12-17T01:12:27Z",
+   "status": "geplant",
    "termin_utc": "2026-12-23T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261223T1205": {
    "basis_utc": "2026-12-23T12:05:00Z",
    "format": "tiktok",
+   "grund": "Vorrat leer (01:12 UTC)",
+   "letzter_versuch": "2026-12-17T01:12:49Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T01:12:49Z",
    "status": "offen",
    "termin_utc": "2026-12-23T12:05:00Z",
    "versuche": 0
@@ -3106,10 +3140,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (00:55 UTC)",
-   "letzter_versuch": "2026-12-17T00:55:45Z",
+   "grund": "Vorrat leer (01:11 UTC)",
+   "letzter_versuch": "2026-12-17T01:11:46Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:55:45Z",
+   "reserviert_um": "2026-12-17T01:11:46Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -3219,6 +3253,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T00:56:42Z",
+ "stand": "2026-12-17T01:13:35Z",
  "version": 1
 }
