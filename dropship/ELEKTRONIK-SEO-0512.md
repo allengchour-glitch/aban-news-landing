@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-16T16:04Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-17T16:05Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -76,12 +76,12 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
 | 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
-| 549 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
-| 471 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 550 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
+| 478 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
 | 315 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
-| 193 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
+| 266 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
-| 184 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
+| 185 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
 | 149 | 10 | `aktentaschen-messenger` | Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags |
 | 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |
 | 109 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |
@@ -96,15 +96,15 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 49 | 11 | `schreibwaren-stifte` | Elektronik > Büro & Drucker > Schreibwaren & Stifte |
 | 48 | 11 | `schaedlingsabwehr-insektenschutz` | Elektronik > Smart Home & smarte Gadgets > Schädlingsabwehr & Insektenfallen |
 | 44 | 15 | `audio-zubehoer-adapter` | Elektronik > Kopfhörer & Audio > Audio-Zubehör & Adapter |
+| 44 | 11 | `wanduhren-tischuhren` | Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren |
 | 42 | 12 | `wecker-radiowecker` | Elektronik > Smart Home & smarte Gadgets > Wecker |
 | 41 | 14 | `kuechengeraete-weitere` | Küche > Küchengeräte > Weitere Küchengeräte |
 | 37 | 12 | `festplattengehaeuse-docks` | Elektronik > PC & Computer > Festplattengehäuse & Docks |
-| 35 | 11 | `wanduhren-tischuhren` | Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren |
+| 34 | 7 | `smartwatch-zubehoer` | Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör |
 | 31 | 19 | `kamerataschen-foto-zubehoer` | Elektronik > Kamera, Foto & Drohnen > Kamerataschen & Foto-Zubehör |
-| 29 | 7 | `smartwatch-zubehoer` | Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör |
+| 29 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
 | 28 | 15 | `vr-brillen-zubehoer` | Elektronik > Gaming & VR > VR-Zubehör |
 | 28 | 15 | `selfie-stative-foto` | Elektronik > Handy & Laden > Selfie, Stative & Foto |
-| 28 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
 | 27 | 14 | `radios-audioplayer-diktiergeraete` | Elektronik > Kopfhörer & Audio > Radios & MP3-Player |
 | 26 | 23 | `starthilfe-batterie-wandler` | Auto & Motorrad > Auto-Elektronik & Laden > Starthilfe & Batterieladegeräte |
 | 26 | 6 | `schloesser-safes` | Elektronik > Sicherheit & Überwachung > Schlösser & Safes |
@@ -113,9 +113,9 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 24 | 11 | `messerschaerfer` | Küche > Küchengeräte > Messerschärfer |
 | 23 | 11 | `3d-drucker-zubehoer` | Elektronik > 3D-Drucker & Zubehör |
 | 22 | 19 | `auto-multimedia-navi` | Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation |
-| 22 | 14 | `arbeitsschutz-masken` | Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken |
 | 22 | 12 | `pc-bauteile` | Elektronik > PC & Computer > PC-Bauteile |
 | 21 | 16 | `handyhuellen-displayschutz` | Elektronik > Handy & Laden > Hüllen & Displayschutz |
+| 21 | 14 | `arbeitsschutz-masken` | Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken |
 | 20 | 18 | `muelleimer-abfall` | Wohnen & Garten > Putzen & Haushalt > Mülleimer & Abfall |
 | 20 | 13 | `desinfektion-reinigungsgeraete` | Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte |
 | 19 | 19 | `drucker-scanner-bueromaschinen` | Elektronik > Büro & Drucker > Drucker & Scanner |

@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-16T16:04Z",
+ "zeit": "2026-12-17T16:05Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -78,13 +78,13 @@
   {
    "handle": "pc-komponenten",
    "woerter": 36,
-   "produkte": 549,
+   "produkte": 550,
    "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
   },
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 471,
+   "produkte": 478,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
@@ -96,7 +96,7 @@
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 193,
+   "produkte": 266,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
@@ -108,7 +108,7 @@
   {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 184,
+   "produkte": 185,
    "pfad": "Elektronik > PC & Computer"
   },
   {
@@ -196,6 +196,12 @@
    "pfad": "Elektronik > Kopfhörer & Audio > Audio-Zubehör & Adapter"
   },
   {
+   "handle": "wanduhren-tischuhren",
+   "woerter": 11,
+   "produkte": 44,
+   "pfad": "Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren"
+  },
+  {
    "handle": "wecker-radiowecker",
    "woerter": 12,
    "produkte": 42,
@@ -214,10 +220,10 @@
    "pfad": "Elektronik > PC & Computer > Festplattengehäuse & Docks"
   },
   {
-   "handle": "wanduhren-tischuhren",
-   "woerter": 11,
-   "produkte": 35,
-   "pfad": "Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren"
+   "handle": "smartwatch-zubehoer",
+   "woerter": 7,
+   "produkte": 34,
+   "pfad": "Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör"
   },
   {
    "handle": "kamerataschen-foto-zubehoer",
@@ -226,10 +232,10 @@
    "pfad": "Elektronik > Kamera, Foto & Drohnen > Kamerataschen & Foto-Zubehör"
   },
   {
-   "handle": "smartwatch-zubehoer",
-   "woerter": 7,
+   "handle": "kalender-planer",
+   "woerter": 10,
    "produkte": 29,
-   "pfad": "Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör"
+   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
   },
   {
    "handle": "vr-brillen-zubehoer",
@@ -242,12 +248,6 @@
    "woerter": 15,
    "produkte": 28,
    "pfad": "Elektronik > Handy & Laden > Selfie, Stative & Foto"
-  },
-  {
-   "handle": "kalender-planer",
-   "woerter": 10,
-   "produkte": 28,
-   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
   },
   {
    "handle": "radios-audioplayer-diktiergeraete",
@@ -298,12 +298,6 @@
    "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation"
   },
   {
-   "handle": "arbeitsschutz-masken",
-   "woerter": 14,
-   "produkte": 22,
-   "pfad": "Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken"
-  },
-  {
    "handle": "pc-bauteile",
    "woerter": 12,
    "produkte": 22,
@@ -314,6 +308,12 @@
    "woerter": 16,
    "produkte": 21,
    "pfad": "Elektronik > Handy & Laden > Hüllen & Displayschutz"
+  },
+  {
+   "handle": "arbeitsschutz-masken",
+   "woerter": 14,
+   "produkte": 21,
+   "pfad": "Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken"
   },
   {
    "handle": "muelleimer-abfall",

@@ -22580,3 +22580,13 @@ retro-canvas-rucksack-fur-reise-freizeit-611100	2502190606281611300	16	18.53	ok	
 kabelloses-auto-ladegerat-mit-sensor-89ba2c	932269EF-60B1-4B49-9003-79A817134F61	16	11.31	ok	landeseite
 brusttasche-fur-herren-620300	2502190320231620700	16	7.43	ok	landeseite
 solar-ladegerat-fur-handy-und-tablet-65dbae	816A30C6-7611-4EED-B634-68DB2BB2DB33	0	-	KEINE CH-Option → DRAFT	landeseite
+8-teiliges-make-up-pinselset-952704	1377151337321598976	16	10.09	ok	landeseite
+herren-rucksack-fur-reise-und-outdoor-625500	2502160312161625700	16	15.70	ok	landeseite
+kabelloses-auto-ladegerat-6f9006	9A394E1E-CAF7-4252-AF88-233F5178C7DD	16	9.10	ok	landeseite
+leichter-rucksack-mit-grossem-fassungsvermogen-613500	2502130807211613800	16	10.39	ok	landeseite
+make-up-pinselset-16-teilig-912832	1369208478958227456	16	6.82	ok	landeseite
+vintage-quarz-herrenuhr-mit-gravur-609200	2507290807491609500	7	6.94	ok	landeseite
+grosse-leucht-herrenuhr-im-tonneau-design-627500	2507290800481627800	7	6.44	ok	landeseite
+wasserdichte-quarzuhr-fur-herren-613900	2507290702541614100	7	6.30	ok	landeseite
+modische-armbanduhr-fur-sie-und-ihn-607500	2507290612151607700	7	7.55	ok	landeseite
+quarzuhr-fur-herren-schlicht-elegant-603800	2507280235411604100	7	5.55	ok	landeseite
