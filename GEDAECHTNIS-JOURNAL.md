@@ -20,6 +20,10 @@
 
 
 
+## 2026-12-17 · 🆔 UID bei den Plattformen eingetragen (Betreiber «wo muss ich uid überall eintragen»)
+- Pinterest (Anzeigenkonto: Steuer-ID CHE177461187; Impressum/NetzDG-Feld im Profil; Telefonnummer aus den Firmendaten entfernen lassen), TikTok Business Center (UID-Brief hochgeladen, «under review» seit 17.12. 23:13), Merchant Center (kein UID-Feld; Social-Profile IG/TikTok/Pinterest/FB oder YouTube-Kanal UCSfCEYjAsdOyYxyfTClXRZA eintragen), Google Ads: Konto 719-826-3241 läuft mit nachträglicher Zahlung → Steuerdaten nur über Support-Formular (tr_vat_exempt_tax_id_information, Zahlungsprofil 8099-5790-1956, Billing ID = Zahlungsprofil-ID, UID hat 9 statt 10 Ziffern → nie eine Null erfinden); Mail «Your email has been sent» 17.12. ~23:40 UTC, Antwort an allengchour@gmail.com in ~1 Werktag. Offen: Meta-Verifizierung (Identitätssperre Meta-Ads), Google-Ads Auto-Apply-Empfehlungen (20 aktiv) ausschalten.
+- Gefunden: 20 automatische Empfehlungen aktiv (HYPD GAQL recommendation_subscription) → Betreiber soll unter Empfehlungen ausschalten.
+
 ## 2026-12-17 · 🤖 «automation besser machen»: Ads-Wache + 4 Ampel-Warnungen (Workflow automation-besser-1712, Prüfer je Klasse)
 - **ADS-WACHE** (`automation/ads_wache_gaql.json`, `ads_wache_auswerten.py`, `tools/ads_wache.md`, Protokoll `dropship/GOOGLE-ADS-LAUF-1712.md`): fertige GAQL + rechenbare Stopp-Regel (≥ CHF 30 ohne Kauf, Produkt ≥ CHF 8 ohne Warenkorb) → «ADS:»-Zeile + Pause-/Negativ-Entwurftext; Selbsttest 25, Mutation 10/10, in `taegliche_pruefungen.py`. Prüfer entfernte «925» aus der Müllliste (legitimer Schmuckbegriff). Live-Lauf in der Routine (Feldnamen gegen HYPD prüfen).
 - **REEL-VORRAT** war Fehlalarm: Vorlauf-Planer belegt alle Video-Slots, Vorrat 0 ist Sollzustand; Wache liest jetzt den Planer (`dropship/REEL-VORRAT-PLANER-1712.md`); echter Befund: YouTube-Quota-Fehler bei Metricool.
