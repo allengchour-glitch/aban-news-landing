@@ -22083,3 +22083,5 @@ pilates-yoga-culotte-fur-damen-639600	2603210740191630100	16	9.29	ok	landeseite
 schlankmachende-capri-jeans-fur-damen-638500	2608081513211639100	16	11.64	ok	landeseite
 high-waist-bootcut-jeans-mit-polka-dots-603000	2608080245021603600	16	11.64	ok	landeseite
 weisse-cropped-jeans-unisex-605700	2608080235551606400	16	11.64	ok	landeseite
+loose-fit-straight-leg-jeans-fur-herren-606600	-	-	-	unklar sku 16900500 Insufficient API points. Used 	landeseite
+loose-fit-straight-leg-denim-hose-fur-herren-623500	2608071440281624200	16	11.59	ok	landeseite

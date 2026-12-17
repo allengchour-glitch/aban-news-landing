@@ -1075,3 +1075,11 @@
 2026-12-16T09:36:37Z	gid://shopify/Product/15495119602049	kostuem	Google & YouTube	glitzernde-gesichtsmaske-a5ff16
 2026-12-16T09:36:38Z	gid://shopify/Product/16805971067271	google-gesperrt-adult	Google & YouTube	elektrisches-vakuum-cupping-massagegerat-fur-k-600600
 2026-12-16T23:30:53Z	gid://shopify/Product/15486323097985	adult-nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	3d-gesichtsmaske-atmungsaktiv-613300
+2026-12-17T09:05:25Z	gid://shopify/Product/15480826036609	google-kanal-powerbank-ungetestet	Google & YouTube	meta-quest-3-kopfband-mit-5000mah-akku-484352
+2026-12-17T09:05:26Z	gid://shopify/Product/15480826233217	google-kanal-powerbank-ungetestet	Google & YouTube	oculus-quest-3-kopfband-mit-10000mah-powerbank-326336
+2026-12-17T09:05:27Z	gid://shopify/Product/15493847843201	google-kanal-powerbank-ungetestet	Google & YouTube	kabellose-powerbank-fur-apple-watch-d41211
+2026-12-17T09:05:28Z	gid://shopify/Product/15497472377217	google-kanal-powerbank-ungetestet	Google & YouTube	slim-powerbank-10000-mah-5aeb79
+2026-12-17T09:05:29Z	gid://shopify/Product/16613849497991	google-kanal-powerbank-ungetestet	Google & YouTube	12v-jumpstarter-power-bank-500a-624600
+2026-12-17T09:05:30Z	gid://shopify/Product/16735049613703	google-kanal-powerbank-ungetestet	Google & YouTube	auto-luftpumpe-mit-stromversorgung-605600
+2026-12-17T09:05:31Z	gid://shopify/Product/16735763530119	google-kanal-powerbank-ungetestet	Google & YouTube	auto-luftpumpe-mit-notstarter-100w-606100
+2026-12-17T09:05:32Z	gid://shopify/Product/16768255984007	google-kanal-laser-klasse4	Google & YouTube	mini-cnc-lasergravurmaschine-1000-mw-67eb1b

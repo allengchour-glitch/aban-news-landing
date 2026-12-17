@@ -661,3 +661,7 @@ gid://shopify/Product/16806364184967	Schwarz
 gid://shopify/Product/16806694224263	Weiss
 gid://shopify/Product/16806776373639	Grün
 gid://shopify/Product/16807017251207	Weiss
+gid://shopify/Product/16808321319303	Gold
+gid://shopify/Product/16809231057287	Blau
+gid://shopify/Product/16809313763719	Gold
+gid://shopify/Product/16809334964615	Silber
