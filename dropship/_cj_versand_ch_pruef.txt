@@ -22518,3 +22518,5 @@ ring-streamlined-arc-aus-poliertem-edelstahl-621400	2607080606261622100	16	4.55	
 umhangetasche-mit-ladefunktion-und-diebstahlsc-620600	2503110247431620800	16	11.61	ok	landeseite
 ersatz-ladegeraet-fuer-xiaomi-e-scooter-4f1233	66010B85-2CC6-48BA-97FD-AE03AC755E81	16	11.64	ok	landeseite
 grosser-schulrucksack-fur-kinder-600500	2503100941431600700	16	14.37	ok	landeseite
+automatisches-12v-24v-lcd-batterieladegerat-fbfa0d	197C9492-0F65-4BBD-9240-09AB7068CE17	16	13.46	ok	landeseite
+verstellbarer-retro-ring-mit-achat-kristall-626300	2607070506541627300	16	4.60	ok	landeseite
