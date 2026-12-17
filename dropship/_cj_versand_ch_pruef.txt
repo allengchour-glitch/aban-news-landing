@@ -22173,3 +22173,5 @@ hooded-strickpullover-mit-3d-print-616500	2607271028551618900	16	11.96	ok	landes
 retro-stiefel-mit-schnallen-detail-614300	2608091117291615000	16	24.59	ok	landeseite
 magnetischer-handyhalter-mit-kartenetui-629900	2605140914291620500	7	6.64	ok	landeseite
 magnetische-auto-handyhalterung-mit-navigation-614600	2605130755241615200	7	8.32	ok	landeseite
+navigationshalterung-mit-vakuum-saugnapf-und-m-632100	2605090629521632700	7	7.55	ok	landeseite
+magnetischer-selfie-stick-fur-top-down-aufnahm-638900	2605060737431639500	7	11.30	ok	landeseite
