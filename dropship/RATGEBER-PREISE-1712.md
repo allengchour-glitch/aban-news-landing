@@ -144,3 +144,26 @@ Ausserdem nicht Teil der Wache: Preise ohne Produktlink (z. B. Karten, die auf e
 - `ratgeber/wireless-charger-3in1-ratgeber (4)`
 - `ratgeber/wohnen-gemutlich-einrichten-deko-tipps-fur-jeden-raum (4)` · FR nachgezogen
 - `ratgeber/yoga-anfaenger-zuhause-starten (3)`
+
+## Handfälle gelöst (17.12.2026, später) — Wache seither `RATGEBER-PREISE: ok — 360 Artikel` (Exit 0)
+
+Sicherung vorher: `dropship/ratgeber-preise-1712/handfaelle_vorher.json` (11 Artikel, DE body/summary + FR-Fassung). Je Artikel genaue Textersetzung
+(jede alte Stelle genau 1× gefunden, sonst Abbruch), Rücklese = geschrieben; FR per translationsRegister mit frischem Digest, danach `outdated: false`.
+
+1. **Herrenuhr (3 Artikel)** — Link von «Herren-Quarzuhr mit Kalender» (CHF 16.90, Gehäuse aus Legierung, kein Saphir/316L) auf
+   **«Herrenuhr aus Edelstahl Quarz-Set»** `herrenuhr-aus-edelstahl-wasserdichtes-quarz-se-412224` (CHF 45.90, ACTIVE, lieferbar) umgestellt.
+   Beleg Produktseite: 316L-Edelstahl (Gehäuse + Armband), Saphirglas, japanisches Quarzwerk, 40 mm / 8 mm; Wasser: «spritzwassergeschützt, kein Prüfwert» (Foto gesichtet: klassische Stahluhr, «Sapphire»).
+   - `magazin/vatertag-2026-die-perfekten-geschenke`: «sieht aus wie eine 500-Franken-Uhr, kostet aber nur CHF 129.90» → «ist schlicht, flach und solide gebaut – für CHF 45.90»;
+     Liste: 🇨🇭 316L → «🔩 Gehäuse und Armband aus 316L-Edelstahl», «50m wasserdicht» → «Spritzwassergeschützt im Alltag (nicht zum Schwimmen)», «In edler Geschenkbox» → «40 mm Gehäuse, nur 8 mm flach»;
+     Zitat «Marco K. aus Bern … 500-Franken-Uhr» entfernt (keine belegbare Bewertung, gehörte zu keinem echten Kauf dieser Uhr).
+   - `magazin/geschenk-guide-2026-fuer-jeden-typ`: «(CHF 129.90)» → «(CHF 45.90)»; «hält Jahrzehnte» → «316L-Edelstahl und japanisches Quarzwerk», «In Geschenkbox» → «Flach am Handgelenk: 8 mm Gehäusehöhe».
+   - `ratgeber/vatertag-geschenke-schweiz-2026`: beide Links umgestellt, CHF 45.90, «Wasserdichtigkeit bis 50 Meter» → spritzwassergeschützt, nicht zum Schwimmen.
+2. **`magazin/uv400-polarisiert-sonnenbrillen-guide`** — kein 5er-Set aktiv im Shop. Absatz auf eine Einzelbrille umgeschrieben, verlinkt jetzt
+   **«Polarisierte Sonnenbrille»** `polarisierte-sonnenbrille-625800` (CHF 16.90; Beleg: polarisiert, UV400/ANSI Z80.3, ca. 39 g, 3 Farben) — die bisher
+   verlinkte Retro-Brille nennt nur «UV-Schutz», nicht UV400, und hätte dem eigenen Rat des Artikels («UV400 nicht angegeben → nicht kaufen») widersprochen.
+   Federscharniere/Schutzbeutel/«CHF 7.98 pro Brille» gestrichen, der Satz «5 Brillen für unter CHF 50 ist realistisch» ersetzt.
+3. **`ratgeber/handstaubsauger-kaufen-saugkraft-akku-ratgeber`** — Karte «Kabelloser Mini-Staubsauger 5000Pa · CHF 14.90» → «Kabelloser Mini-Staubsauger mit Gebläse · ab CHF 44.90» (= Produkt, min. Variantenpreis).
+4. **Preisspannen = Shop min–max:** cashmere-decke (Regenbogen-Decke 18.90–19.90 → **22.90–23.90**, DE + FR), french-press (20.90–26.90 → **20.90–27.90**),
+   nachhaltiges-badezimmer (Badematte 24.90–39.90 → **27.90–39.90**), action-cam… und drohnen-ratgeber… (8K-Drohne 190.90–279.90 → **178.90–250.90**).
+   `ratgeber/roecke-fuer-maenner-guide`: Karte «Gelbe One-Shoulder-Kleider» in DE und FR **entfernt** — der Shop hat keinen Herrenrock/Kilt (Kollektion `sub-roecke`: alle Damen).
+   ⚠️ Offen (nicht Teil dieses Auftrags): der Block «Passend dazu im Shop» dieses Artikels zeigt weiter zwei Damenkleider + DIY-Stoff — gehört thematisch neu bestückt.
