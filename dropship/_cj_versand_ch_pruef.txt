@@ -22642,3 +22642,5 @@ automatische-mechanische-herrenuhr-sun-moon-st-999168	1641722546611556352	7	12.4
 fishtail-korsett-top-mit-transparenten-tragern-628100	2606120735401628700	16	6.33	ok	landeseite
 smartwatch-mit-nfc-und-bluetooth-telefonie-935232	1640233197692792832	7	8.28	ok	landeseite
 damen-langarm-top-mit-breiten-schultern-622700	2606111002521623300	16	7.28	ok	landeseite
+umfassende-make-up-palette-fur-augen-gesicht-646600	2510030518061646800	3	9.80	ok	landeseite
+stylishes-langarm-top-fur-damen-633300	2606110956291633900	16	7.28	ok	landeseite
