@@ -55,8 +55,9 @@ Dienstleister/Kanzlei/Presse. **[unsicher]** = eigene Einschätzung oder Quelle 
   import scheme.» Der Intermediär ist in der EU ansässig und haftet für die IOSS-Pflichten (Meldung,
   Zahlung, Aufzeichnungen); Mitgliedstaaten können zusätzlich eine Sicherheit verlangen. **[belegt]**
   EU-Kommission, VAT One Stop Shop (abgerufen 17.12.2026): https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en
-- Ausnahme für Länder mit EU-Amtshilfeabkommen (z. B. Norwegen) — **die Schweiz gehört nach meinem
-  Wissen nicht dazu. [unsicher]** (auf der Seite oben nicht ausdrücklich genannt).
+- Ausnahme nur für Länder mit EU-Amtshilfeabkommen; die Liste nennt **nur Norwegen**, die Schweiz nicht →
+  **wir brauchen einen Intermediär. [belegt]** Durchführungsbeschluss (EU) 2021/942 (PRÜFER 17.12.2026, vorher
+  [unsicher]): https://eur-lex.europa.eu/eli/dec_impl/2021/942/oj/eng
 
 ### Was kostet ein Intermediär? **[Drittquelle]**
 | Anbieter | Preis | Pro Jahr (gerechnet) | Quelle |
@@ -74,6 +75,10 @@ Kartenzahlung (EAS +3 %) und Verzugszinsen kommen dazu. **[Drittquelle]**
 
 ## 2. EU-Zollreform: 150-€-Befreiung weg, 3 € pro Warenart, 2 € Bearbeitungsgebühr
 
+- *PRÜFER 17.12.2026: EU-Kommission (customs reform), BMF AT «3-Euro-Zoll» und zoll.de selbst geöffnet: 3 € ab
+  1.7.2026 (EU-Seite: «until 1 July 2028»; BMF nennt kein Enddatum), 2 € «Union Handling Fee» ab 1.11.2026 je
+  Warenposition, nicht erstattbar, auch bei IOSS 3 €; UGE bis 150 € ab 1.7.2026 weg — bestätigt. zoll.de nennt die
+  2 € «Abfertigungspauschale» und schreibt zur Frist «nach jetzigem Stand».*
 - **Seit 1. Juli 2026** gibt es keine Zollbefreiung mehr für Sendungen bis 150 €. Stattdessen gilt ein
   **vorübergehender Pauschalzoll von 3 € je Warenart** (Zolltarif-Unterposition) im Fernverkauf an
   Privatpersonen, **befristet bis 1. Juli 2028**; danach normale Zollsätze, sobald der EU-Daten-Hub läuft.
@@ -190,4 +195,4 @@ weiterreicht → wir verkaufen netto 40 − 6.39 − 5 = **28.61 €** statt 40 
 1. Bietet CJ Versand mit IOSS (DDP) nach DE/AT an, und wie rechnet CJ 3 € Zoll + 2 € Gebühr ab?
 2. Preis GPSR-Vertreter und Verpackungs-Bevollmächtigter DE/AT (Angebote einholen).
 3. Wer trägt bei Widerruf die nicht erstattbaren Einfuhrabgaben?
-4. Schweiz als Sitzland eines IOSS-Nutzers: Ausnahme vom Intermediär? (nach jetzigem Stand nein)
+4. ~~Schweiz als Sitzland eines IOSS-Nutzers: Ausnahme vom Intermediär?~~ Nein, geklärt (PRÜFER 17.12.: Liste 2021/942 nennt nur Norwegen).

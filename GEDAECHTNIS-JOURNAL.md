@@ -27,6 +27,11 @@
 - **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
 - Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
 
+## 2026-12-17 14:30 UTC · 🇩🇪🇦🇹 Ausland DE/AT durchgerechnet (wf_22fdf6bd-e40) — `dropship/AUSLAND-DE-AT-1712.md`
+- 35 Produkte, CJ-Linien DE/AT/CH; EU seit 01.07.2026 Pauschalzoll EUR 3/Warenart, seit 01.11.2026 Handling Fee EUR 2 (EU/BMF/zoll.de), keine Rückerstattung bei Rücksendung; Schweizer brauchen für IOSS einen EU-Intermediär (DB 2021/942 nur Norwegen ausgenommen), Starter ~EUR 1.25–2/Bestellung.
+- Median-Marge je Bestellung (Prüfer-korrigiert, Retouren = voller Erlös weg): CH 13.58 · DE gleicher Netto (EU-Preis ≈ CH-Preis/0.9326×1.19) 7.83 (6/35 unter CHF 5) · mit Versand EUR 5.90/gratis ab 60: 9.44 · gleicher Endpreis nur 4.14 · AT 7.71. Ohne IOSS zahlt Kundin EUR 17–30 an der Tür.
+- Empfehlung: lohnt sich knapp; wenn, dann nur DE als Test, MWST im Preis, keine Ware unter CHF 20, nichts Schweres, keine Akkus. Vorher klären: CJ eigene IOSS (iossType 3?), EU-Vertreter GPSR, Verpackungsregister DE. Betreiber-Entscheid.
+
 ## 2026-12-17 14:10 UTC · 📏 Neuimport-Qualität: Punkt-Grösse (wf_09f79af4-ba4)
 - 955 Neuimporte/24 h gemessen: Google-Kanal sauber (keine Sperrklassen), Preise ≥ EK, Bilder ≥ 5 fast immer. Unbewachte Klasse: CJ-Schlüssel mit Punkt («Yellow-36.») → Grösse nicht erkannt, Grösse-Option für alle Varianten = erster Wert (Shop «Yellow-38. / 36», Google size falsch).
 - Quelle: `lib/punktgroesse.mjs` keyNorm in parseVar (cj_category_fill, cj_trending_import, cj_variant_backfill), Regel `data/punktgroesse_regel.json` (Trenner - – ,), Bestand 33 Produkte/372 Varianten geheilt + Google-Metafelder, Wache PUNKTGROESSE (+TEST/MUTATION), Tageslauf im Aufseher. Prüfer fand Gedankenstrich-Lücke (Ballettschuhe) → geheilt 14:05.

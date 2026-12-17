@@ -22342,3 +22342,7 @@ ozeanstromungen-wandteppich-a1095b	62315B61-5236-4EA2-B176-1DEA0569D504	16	7.62	
 leichter-business-rucksack-fur-herren-614200	2505150909371614500	16	15.03	ok	landeseite
 leichter-business-rucksack-fur-pendler-607200	2505150900511607600	16	15.43	ok	landeseite
 business-rucksack-mit-usb-anschluss-625500	2505141011281625700	16	17.02	ok	landeseite
+racing-carbon-sportschuhe-629100	2603170837241629500	16	14.75	ok	landeseite
+eleganter-leichter-laptop-rucksack-611300	2505141007181611500	16	15.03	ok	landeseite
+legere-slip-on-fahrschuhe-604600	2603170830521605100	16	14.75	ok	landeseite
+oasis-bagasse-3-raster-teller-50-stk-618100	2508260626231618200	16	23.75	ok	landeseite
