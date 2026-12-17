@@ -3167,16 +3167,16 @@
   "tiktok-20261223T1905": {
    "basis_utc": "2026-12-23T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (23:22 UTC)",
+   "grund": "Vorrat leer (23:38 UTC)",
    "handle": "automatik-mechanik-uhr-fur-herren-40-mm-774080",
    "handles": [
     "automatik-mechanik-uhr-fur-herren-40-mm",
     "automatik-mechanik-uhr-fur-herren-40-mm-774080",
     "pid:16808321352071"
    ],
-   "letzter_versuch": "2026-12-17T23:22:34Z",
+   "letzter_versuch": "2026-12-17T23:38:00Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T23:22:34Z",
+   "reserviert_um": "2026-12-17T23:38:00Z",
    "status": "offen",
    "termin_utc": "2026-12-23T19:05:00Z",
    "versuche": 0
@@ -3593,16 +3593,16 @@
   "youtube-20261220T0620": {
    "basis_utc": "2026-12-20T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (23:22 UTC)",
+   "grund": "Vorrat leer (23:38 UTC)",
    "handle": "magnetisches-holz-labyrinth-spiel-268672",
    "handles": [
     "magnetisches-holz-labyrinth-spiel",
     "magnetisches-holz-labyrinth-spiel-268672",
     "pid:16809415278983"
    ],
-   "letzter_versuch": "2026-12-17T23:22:45Z",
+   "letzter_versuch": "2026-12-17T23:38:12Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T23:22:45Z",
+   "reserviert_um": "2026-12-17T23:38:12Z",
    "status": "offen",
    "termin_utc": "2026-12-20T06:20:00Z",
    "versuche": 0
@@ -3774,6 +3774,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T23:22:54Z",
+ "stand": "2026-12-17T23:38:21Z",
  "version": 1
 }
