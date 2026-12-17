@@ -1,0 +1,31 @@
+# Google-Ads-Lauf 1712: Messprotokoll + Wache
+
+Stand 17.12.2026. Klasse ADS-WACHE. Kein HYPD-Aufruf mit Schreibwirkung, nichts freigegeben/angewendet, kein Budget angefasst.
+
+## Befund (vorher)
+- Zwei Shopping-Kampagnen existieren seit 17.12. (Bessere Produkte 1712 = 24637553211, Schmuck 1712 = 24648692050, Konto 7198263241). Stand der Berichte: beide PAUSIERT, Kosten 0.
+- Stopp-Regeln (CHF 30 ohne Kauf, CHF 8 je Produkt, Marken-Anteil, 14 Tage) standen nur als Prosa in `GOOGLE-ADS-SCHMUCK-1712.md` §5. Keine Abfrage, keine Rechnung, kein Skript: die Routine haette bei jeder Runde neu denken muessen.
+- Tracking: Aktion «Kauf» (7840141331) hat am 16.12. 19:56 UTC erstmals einen Aufruf empfangen, kein Kauf einem Klick zugeordnet.
+
+## Ursache
+Waechter fehlte (Dauerauftrag 05.10.: jede Klasse braucht Regel + Waechter). HYPD ist nur in Sitzungen aufrufbar, darum kann der Aufseher die Live-Daten nicht selbst holen: Abfragen und Rechnung muessen getrennt sein.
+
+## Aenderung
+- `automation/ads_wache_gaql.json`: fertige GAQL (Kampagne, Produkt je item_id, Suchbegriffe, Kauf-Aktion), Schwellen, Marken-/Muellliste (aus den Negativlisten beider Berichte + Echtgold/Diamant/Gebraucht usw.), Eingabeschema.
+- `automation/ads_wache_auswerten.py`: liest die Ergebnisdatei, druckt «ADS: …» + Pause-/Negativ-ENTWURF-Text, Exit 0/1/2. `--selbsttest`: 25 Koeder/Gegenproben (CHF 31 ohne Kauf ⚠️, mit Kauf nicht, 29.99 nicht, 30.00 ⚠️, pausiert nicht, Status fehlt = ENABLED, Produkt 8.00/7.99, Wortgrenze «christmas»≠«christ», Laufzeit 14/13 Tage, Tracking nie/5 Tage/nicht gelesen, verschachtelte GAQL-Zeile, leere Eingabe = unklar). `--mutation`: 10 absichtlich kaputte Varianten (Grenzen verschoben, Conversions/Status ignoriert, > statt >=, ohne Wortgrenze, leere Markenliste) muessen alle erkannt werden.
+- `tools/ads_wache.md`: Ablauf fuer die Routine (4 Schritte, ohne Nachdenken).
+- `tools/taegliche_pruefungen.py`: Eintraege ADS-WACHE-TEST und ADS-WACHE-MUTATION (laufen im Aufseher-Tageslauf; Live-Auswertung nur in der Runde, weil HYPD nur in Sitzungen geht).
+- Zeile in `dropship/AUTONOMER-MODUS.md` (Verweis auf tools/ads_wache.md).
+
+## Zahlen nachher
+- Selbsttest OK (25 Pruefungen), Mutation 10 von 10 erkannt, Register-Selbsttest OK (303 Pruefungen).
+- Probelauf mit dem heutigen Stand (beide PAUSED, 0 Kosten, Kauf-Aufruf 16.12.): `ADS: ✅ 2 Kampagnen (0 laufen), CHF 0.00, 0 Klicks, 0 Kaeufe; Kauf-Aufruf zuletzt 16.12. 19:56 UTC, Kauf zugeordnet nie`, Exit 0.
+
+## Messprotokoll (von der Runde fortzuschreiben, eine Zeile je Lauf)
+| Zeit UTC | ADS-Zeile | Entwurf angelegt | Bemerkung |
+|---|---|---|---|
+| 17.12. 22:30 | ✅ 0 laufen, CHF 0.00 (Probelauf aus Berichtsstand, nicht live gemessen) | nein | Wache gebaut |
+
+## Offen
+- Erste echte Live-Abfrage: GAQL-Feldnamen gegen die HYPD-Antwort pruefen (`shopping_performance_view`, `search_term_view` fuer Shopping-Kampagnen kann leer sein; dann «unklar» statt ok). Produkt-«Warenkorb» ist nur messbar, wenn eine Warenkorb-Aktion existiert; sonst zaehlt all_conversions = 0 bei jedem Produkt (Regel greift dann nach CHF 8 immer: gewollt streng).
+- Marken-Liste und Schwellen aendern nur in der JSON, danach beide Proben.

@@ -21432,3 +21432,13 @@ gid://shopify/Product/16810803626375	10->1	Taschenmikroskop mit 60-facher Vergr�
 gid://shopify/Product/16810839966087	12->2	Kupferbrosche mit Zirkon-Einsatz
 gid://shopify/Product/16810886300039	51->0	Herrenuhr mit Holzgehäuse und Chronograph
 gid://shopify/Product/16810886529415	44->2	Herrenuhr mit Zeitzonenanzeige und PU-Armband
+gid://shopify/Product/16811164238215	169->0	Stitching-Vest-Kleid in Schwarz, Weiss, Pink, Blau, Lila, Ro
+gid://shopify/Product/16811165122951	68->1	Kurzes Denim-Hemd mit Strapsen
+gid://shopify/Product/16811165614471	44->0	Denim Keilabsatz-Sandalen
+gid://shopify/Product/16811212964231	69->3	Kurzärmliges Sommerkleid mit Taschen und Reissverschluss
+gid://shopify/Product/16811213029767	95->0	High-Heel-Sandalen mit Wildleder-Oberfläche
+gid://shopify/Product/16811406360967	172->2	Seidenschal Classic – Grosses quadratisches Seidenschal
+gid://shopify/Product/16811406590343	129->0	Cashmere Snood Cape ohne Ärmel
+gid://shopify/Product/16811406623111	9->0	Weisser grüner Karoschal
+gid://shopify/Product/16811406688647	66->0	Plaid-Schal mit Fransen – Regenbogen-Design
+gid://shopify/Product/16811407114631	95->0	Gestreifter Schal mit Fellkragen und Quasten

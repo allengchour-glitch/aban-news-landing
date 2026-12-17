@@ -22852,3 +22852,14 @@ elektrischer-warm-und-kaltwasserhahn-636400	2604210631531637200	7	16.73	ok	lande
 langarmshirt-fur-sport-freizeit-606700	2606081157461607700	16	6.56	ok	landeseite
 keilabsatz-sandalen-mit-schnalle-638000	2605281022331638700	16	8.35	ok	landeseite
 gartnerschurze-mit-grossen-taschen-637200	2604200902561637700	16	9.38	ok	landeseite
+fashion-sandalen-mit-eckigem-chunky-heel-616300	2605280342201617400	16	11.31	ok	landeseite
+minimalistische-vanille-schale-zum-abstreifen-618600	2604200842131619100	16	7.80	ok	landeseite
+color-block-hoodie-mit-langen-armeln-608600	2512230827251608800	16	11.16	ok	landeseite
+bequeme-atmungsaktive-sandalen-mit-offener-spi-624300	2605280145071624800	16	16.76	ok	landeseite
+uv-sterilisationsgerat-fur-zahnbursten-619900	2602150943011610300	7	19.60	ok	landeseite
+damen-pullover-im-faux-knit-look-617100	2512230722321617300	16	10.85	ok	landeseite
+retro-wedge-sandalen-mit-flechtmuster-634400	2605270955361635000	16	10.70	ok	landeseite
+drehbarer-wasserhahn-aufsatz-mit-schwenkarm-601600	2602150233341602000	16	7.25	ok	landeseite
+damen-kapuzenpullover-mit-fleece-futter-639200	2512230231311639400	16	9.63	ok	landeseite
+elegante-strick-sandalen-mit-runder-zehenparti-628300	2605270200381629000	16	11.00	ok	landeseite
+led-digital-armatur-ausziehbar-603000	2602120824451603300	7	34.96	ok	landeseite
