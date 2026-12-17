@@ -1341,7 +1341,7 @@
 #ohne-treffer 2026-12-17 search:ski wall mount rack
 #ohne-treffer 2026-12-17 search:snowboard leash
 #done search:ski glove liners
-search:snow leg gaiters waterproof
+#ohne-treffer 2026-12-17 search:snow leg gaiters waterproof
 search:sled tow rope
 search:metal whistle lanyard
 search:wooden maracas pair

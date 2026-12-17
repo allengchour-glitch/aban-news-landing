@@ -1513,6 +1513,14 @@
    "termin_utc": "2026-12-24T16:10:00Z",
    "versuche": 0
   },
+  "pin-20261224T1840": {
+   "basis_utc": "2026-12-24T18:40:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-24T18:40:00Z",
+   "versuche": 0
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -1947,29 +1955,51 @@
   "reel_igfb-20261221T1915": {
    "basis_utc": "2026-12-21T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (18:37 UTC)",
-   "letzter_versuch": "2026-12-17T18:37:40Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T18:37:40Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "gemuseschneider-mit-drehfunktion-242048",
+   "handles": [
+    "gemuseschneider-mit-drehfunktion",
+    "gemuseschneider-mit-drehfunktion-242048",
+    "pid:16775748288903"
+   ],
+   "letzter_versuch": "2026-12-17T18:58:02Z",
+   "mc_ids": [
+    473348160,
+    473348169
+   ],
+   "reserviert_um": "2026-12-17T18:58:02Z",
+   "status": "geplant",
    "termin_utc": "2026-12-21T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261222T1115": {
    "basis_utc": "2026-12-22T11:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "penguin-tower-balancierspiel-fur-kinder-2fa59d",
+   "handles": [
+    "penguin-tower-balancierspiel-fur-kinder-2fa59d",
+    "pid:16767453397383"
+   ],
+   "letzter_versuch": "2026-12-17T18:58:18Z",
+   "mc_ids": [
+    473348547,
+    473348553
+   ],
+   "reserviert_um": "2026-12-17T18:58:18Z",
+   "status": "geplant",
    "termin_utc": "2026-12-22T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261222T1915": {
    "basis_utc": "2026-12-22T19:15:00Z",
    "format": "reel_igfb",
+   "letzter_versuch": "2026-12-17T18:58:34Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-17T18:58:34Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-22T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261223T1115": {
    "basis_utc": "2026-12-23T11:15:00Z",
@@ -3594,6 +3624,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T18:38:14Z",
+ "stand": "2026-12-17T18:58:34Z",
  "version": 1
 }

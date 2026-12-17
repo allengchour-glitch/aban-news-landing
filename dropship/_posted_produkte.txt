@@ -1258,3 +1258,9 @@ slug:warmendes-dreieckstuch-185-76-cm
 name:gesichtsmassagegerätmitmikrostrom
 pid:16775641989511
 slug:gesichtsmassagegerat-mit-mikrostrom
+name:gemüseschneidermitdrehfunktion
+pid:16775748288903
+slug:gemuseschneider-mit-drehfunktion
+name:penguintower
+pid:16767453397383
+slug:penguin-tower-balancierspiel-fur-kinder-2fa59d
