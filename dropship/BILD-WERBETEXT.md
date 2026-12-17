@@ -1,4 +1,4 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-17T12:12:43Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-17T12:14:19Z
 
 Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1317 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
@@ -34,7 +34,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | WLAN Mini Beamer für Zuhause `15523938730369` | [70771980239233](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/644790402982.jpg) | 23 | LED PROJECTOR MORE ENJOYMENT display Easily get cinema | offen |
 | Magnetische Sportbrille für Helm `15453768810881` | [69926688948609](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94d8c59c-9774-43ab-b99c-f851e81e0a74.jpg) | 22 | SAFE TRAVEL Thousands safety safe the critical moment | ENTFERNT |
 | Pinguin-Tuch zum Abwischen `15453791093121` | [69926763987329](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2591efa5-f7fd-4ddc-a6e2-fb67637ca6b7_trans.jpg) | 21 | Not easy shed hair Caring for the quality | ENTFERNT |
-| Faltbarer Joystick mit Display-Fernbedienung `15433464250753` | [69712351560065](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/406f332f-0d28-4363-b23b-80bd80122925_fine.jpg) | 21 | Remote control with screen and foldable joystick disassembly | ENTFERNT |
+| Steuerknüppel für DJI-Fernsteuerung · 2 Stück `15433464250753` | [69712351560065](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/406f332f-0d28-4363-b23b-80bd80122925_fine.jpg) | 21 | Remote control with screen and foldable joystick disassembly | ENTFERNT |
 | SouthMoon Mugwort Bein-Patches `15448822907265` | [69861107401089](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/271cdf1d-42bb-4d8d-a235-4901202c9bb1.jpg) | 21 | legs easily not easy stick your figure Post | ENTFERNT |
 | Edelstahl-Trinkflasche «Hydro» 570 ml `15412899676545` | [69551858450817](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/30121526-a689-45d1-9ed4-91e88a11b644_water_trans.jpg) | 21 | Stainless Steel Tea Storage Drink tea with peace | offen |
 | Automatischer Futter- und Wasserspender `15453774545281` | [69926702219649](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bc25f831-6463-4c16-b5ba-d6f4edb9a0cb_trans.jpg) | 21 | Shiguang Feeder capacity for both water and food | offen |
