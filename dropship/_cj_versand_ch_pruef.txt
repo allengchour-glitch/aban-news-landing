@@ -22507,3 +22507,9 @@ keramik-armband-081088	1650005217196384256	16	6.80	ok	landeseite
 retro-lederarmband-fur-apple-watch-570816	1650003792437456896	16	4.92	ok	landeseite
 bluetooth-sportuhr-mit-schlafuberwachung-644544	1642128127226810368	7	7.76	ok	landeseite
 smartwatch-mit-anruf-herzfrequenz-blutsauersto-957312	1642016390624317440	7	7.01	ok	landeseite
+turkis-ring-im-schlichten-design-609700	2607080840511600300	16	4.60	ok	landeseite
+ps5-multifunktions-lufter-ladestation-dc5065	BDB220A4-EA25-475A-875F-3E52C0A14851	7	15.49	ok	landeseite
+grosser-freizeit-rucksack-aus-oxford-stoff-612600	2503290917581612900	16	17.95	ok	landeseite
+outdoor-bergsteigerrucksack-70l-606700	2503210535571606900	16	14.37	ok	landeseite
+motorrad-hartschalenrucksack-15l-erweiterbar-607500	2503200731041607700	16	27.14	ok	landeseite
+business-travel-rucksack-gross-612900	2503200715151613200	16	12.63	ok	landeseite
