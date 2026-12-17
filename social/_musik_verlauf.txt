@@ -784,3 +784,5 @@
 2026-12-17T00:19:47.000Z	luxe-epic-herbst.wav	18.84	allgemein	bildreel-46-set-aus-6-3-mm-werkzeug-608192	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-17T00:21:14.000Z	luxe-epic-winter.wav	39.42	home	bildreel-siliconeform-fur-duftkerzen-diy-317952	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-17T00:22:09.000Z	luxe-epic-glamour.wav	47.54	allgemein	bildreel-miniatur-tonrad-16-cm-11-cm-9-cm-0b238c	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-17T00:59:39.000Z	luxe-epic-elegant.wav	35.08	mode	bildreel-weitbeinige-hose-mit-kariertem-viskose-fleece-655500	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-17T01:00:43.000Z	luxe-epic-spielerisch.wav	4.37	allgemein	bildreel-goldener-drachen-3d-spiegel-630800	stimme:nein	anteil	quelle:bild	ab:A
