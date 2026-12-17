@@ -230,3 +230,5 @@ ECC258D8-9B6A-4B57-8E3D-E026CC37BF54	2026-12-17	schnitt 3: UNGEEIGNET: nur 4.0 s
 1734125879543992320	2026-12-17	JURY 5.17: Der Text 'Feeder für Kinder' im ersten Bild ist völlig unpassend und irreführend für ein Haustier-Futterspielzeug. Zudem
 1756599200986435584	2026-12-17	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, 0, 0, 0, -3, 0] (Soll -1..1)
 FE861B45-FC43-4FE0-8EA5-A9140C9E25D1	2026-12-17	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: halbtransparentes Wasserzeichen bei [264, 240, 370, 94] (source, sell))
+1741340065466421248	2026-12-17	FREMDMARKE: Heineken
+1426730292395249664	2026-12-17	schnitt 3: UNGEEIGNET: nur 3.4 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
