@@ -357,3 +357,12 @@ gid://shopify/Product/16807217824135	2026-12-16	Wohnen & Dekoration
 gid://shopify/Product/16807272415623	2026-12-16	Küche & Kochen
 gid://shopify/Product/16807269237127	2026-12-16	Kinder & Baby
 gid://shopify/Product/16807489372551	2026-12-16	Spielzeug & Plüsch
+gid://shopify/Product/16810670129543	2026-12-17	Damen-Mode
+gid://shopify/Product/16810630840711	2026-12-17	Herren-Mode
+gid://shopify/Product/16810678976903	2026-12-17	Schuhe
+gid://shopify/Product/16808320598407	2026-12-17	Uhren
+gid://shopify/Product/16808312439175	2026-12-17	Beauty & Pflege
+gid://shopify/Product/16809631482247	2026-12-17	Wohnen & Dekoration
+gid://shopify/Product/16800035045767	2026-12-17	Smartwatches & Wearables
+gid://shopify/Product/16807206453639	2026-12-17	Kinder & Baby
+gid://shopify/Product/16809418293639	2026-12-17	Spielzeug & Plüsch

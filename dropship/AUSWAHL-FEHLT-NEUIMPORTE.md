@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 18:42 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 20:00 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-14` · gemessen 847 · **269 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 226, teilweise: 26, keine: 17; Preisspanne > 2×: 52) · 1 CJ-Variante: 578 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-14` · gemessen 845 · **267 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 224, teilweise: 26, keine: 17; Preisspanne > 2×: 52) · 1 CJ-Variante: 578 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -43,7 +43,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Schmuckarmband mit Perlenkette für iWatch (`schmuckarmband-mit-perlenkette-fur-iwatch-601152`) | 27 | 27 | 7.32–7.32 | 19.90 | Pearl Telescopic Chain-Iwatch 845mm, Pearl Telescopic Chain-Iwatch 841mm, Pearl Telescopic Chain-Iwatch Ultra49mm, Pearl Telescopic Chain-Iwatch 745mm |
 | Geschenkset für Geschäftspartner – Keramik (`geschenkset-fur-geschaftspartner-keramik-603328`) | 27 | 3 | 2.65–7.05 | 28.90 | White TG 1-20x20x8,5cm, White TG 2-20x20x8,5cm, White TG 3-20x20x8,5cm, White TG 4-20x20x8,5cm |
 | Automatischer Regenschutz für zwei Personen (`automatischer-regenschutz-fur-zwei-personen-627700`) | 26 | 16 | 4.02–6.38 | 26.90 | Forward Beige Diameter 105, Forward Green Diameter 105, Forward Blue Diameter 105, Forward Black Diameter 105 |
-| Kinder-Fusssocken Winter Fleece (`kinder-fusssocken-winter-fleece-620700`) | 25 | 25 | 1.17–1.17 | 16.90 | Black-XS, Black-S, Black-M, Black-L |
 | Mini-Beamer HY300 PRO mit Android 14 (`mini-beamer-hy300-pro-mit-android-14-616500`) | 24 | 24 | 21.18–22.57 | 42.90 | Black-US-RK3326 2K, Black-US-H713 4K, Black-US-H723 4K, Black-EU-RK3326 2K |
 | Silicon-Uhrarmband für Männer (`silicon-uhrarmband-fur-manner-516096`) | 24 | 24 | 7.98–8.69 | 21.90 | Black white line black surface-Silver, Black white line black surface-Gold buckle, Black white line black surface-Black buckle, Black white line black surface-Rose gold buckle |
 | Hundetransporter mit Zugseil – S bis XL (`hundetransporter-mit-zugseil-s-bis-xl-880832`) | 24 | 24 | 2.7–2.93 | 16.90 | Black-S, Black-M, Black-L, Black-XL |
@@ -168,7 +167,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Makeup Brush Set 10 Stück (`makeup-brush-set-10-stuck-670400`) | 5 | 5 | 5.06–5.06 | 16.90 | 1Style, 2Style, 3Style, 4Style |
 | Lumen Multi-Funktion Herrenquarzuhr (`lumen-multi-funktion-herrenquarzuhr-171840`) | 5 | 5 | 7.17–8.55 | 17.90 | Gold Shell Gold Surface, Gold Shell Black Surface, Silver, Black White Machine |
 | Business-Quarz-Uhr für Herren, braunes Leder (`business-quarz-uhr-fur-herren-braunes-leder-532288`) | 5 | 5 | 9.73–9.73 | 18.90 | White Noodles, Black Noodles, Blue Face, Black Leather Book Black Men |
-| Wasserfeste Thermo-Ski-Handschuhe mit Fleece (`wasserfeste-thermo-ski-handschuhe-mit-fleece-617900`) | 5 | 5 | 2.67–2.67 | 16.90 | White, Black, Purple, Pink |
 | Nagelschmuck-Set Gold und Silber · Mondform (`nagelschmuck-set-gold-und-silber-mondform-914752`) | 4 | 0 | 2.19–2.19 | 16.90 | Gold-100PCS, Silver-100PCS, Champagne gold-100PCS, K gold-100PCS |
 | Press-on-Nägel Graffiti-Ölmalerei Rose · XS–L (`press-on-nagel-graffiti-olmalerei-rose-xs-l-612400`) | 4 | 4 | 3.84–3.84 | 16.90 | 2210 Super Long Ladder-Extra Small XS, 2210 Super Long Ladder-Small Size S, 2210 Super Long Ladder-Medium M, 2210 Super Long Ladder-Large L |
 | Kombi-Stiftehalter für den Schreibtisch (`kombi-stiftehalter-fur-den-schreibtisch-842880`) | 4 | 4 | 3.98–4.1 | 19.90 | Macaron blue, Macaron pink, Macaron green, Macaron Rice White |
