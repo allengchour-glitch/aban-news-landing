@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 · 📣 Ads Schritt 2: Produktfilter + Negativlisten als Entwürfe, Schmuck-Texte korrigiert (Prüfer KORRIGIERT)
+- Betreiber «ads freigdben check geld» → beide Kampagnen angelegt, PAUSIERT: «Bessere Produkte 1712» 24637553211, «Schmuck 1712» 24648692050 (je CHF 5/Tag Budget-Objekt). Abrechnung APPROVED ohne Limit (automatische Zahlung), bisher CHF 78.99.
+- Zur Freigabe (laufen 18.12. ~21:20–21:29 UTC ab): ns7c551mjz3h83krdcxzeb3yj98m9v6w (BP 40 IDs 0.18–0.37, Rest aus), ns770z2hdkvxkd02qq1vdh6bx58m8vnv (Marken-Negativliste 29), ns7cb4jzcp3x710by1asgy6e0x8m9fvs (Schmuck 35 IDs 0.23–0.28), ns7at8jq5ff1j2fzzdf9wa4nwx8m8z6a (Schmuck-Negativliste 96). Feed-IDs beginnen mit shopify_ZZ_, nicht shopify_CH_.
+- Schmuck-Texte: #2 Optionsnamen, #4 Gravur-Widerspruch, #5 «Kreuzanhänger» → geometrisch, #10 Set Halskette+Armband, #12 Schmetterlinge, #1 Perlmutt. #1 (15449595183489) zeigt BVLGARI-Schachteln = Nachahmung → DRAFT + Tag nachahmung-marke-draft-1712. Bericht `dropship/SCHMUCK-TEXTE-1712.md`.
+- Lehre: Schmuck-Bilder vor Werbung auf Marken-Schachteln/Logos prüfen (Nachahmung = Google-Kontosperre). Betreiber lehnt Drohnen-Draft ab (Drohnen bleiben im Verkauf mit BAZL-Hinweis).
+
 ## 2026-12-17 · ✈️ BAZL-Hinweis auf allen Drohnenseiten (Betreiber «ja», Anlass Lukas/F8 ohne C-Klasse; Prüfer KORRIGIERT)
 - 91 aktive Drohnen tragen `<!-- LX-DROHNE-BAZL-1712 -->` (keine EU-Klasse C0–C4, Regeln beim BAZL prüfen, UAS.gate, ab 250 g A1/A3 + Haftpflicht); 39 Zubehörteile bewusst ohne. Prüfer fand 5 Quadrocopter ohne Drohnen-Wort im Titel («Fluggerät», «UFO», «Helikopter») → `ZUSATZ_DROHNEN` im Skript. Wache DROHNEN-HINWEIS ok 91/91 in `taegliche_pruefungen.py`. Sicherung `_drohnen_hinweis_vor_1712.json`, Bericht `dropship/DROHNEN-HINWEIS-1712.md`.
 - Lehre: Titel-Regeln übersehen Drohnen, die nicht «Drohne» heissen — Kollektion/Bild prüfen. Rechtsstand: EU 2019/947 Art. 20 — ohne C-Klasse nur Geräte, die vor dem 01.01.2024 in Verkehr kamen; Schweizer Stichtag nicht am BAZL-Original gelesen.
