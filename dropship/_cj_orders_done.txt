@@ -34,3 +34,4 @@
 #1064	(bereits-bei-cj)	LX1064
 #1065	(bereits-bei-cj)	LX1065
 #1066	(bereits-bei-cj)	LX1066
+#1067	SD2612171843250653400	LX1067	$17.98
