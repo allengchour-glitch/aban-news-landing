@@ -430406,3 +430406,16 @@
 68567633887623	heben	31.90	32.90	25.94	2026-12-16	montessori-lernspielzeug-fur-hand-auge-koordin-726016
 68568044208519	heben	18.90	19.90	15.21	2026-12-16	bedruckter-wandteppich-100-polyester-705384
 68568044306823	heben	18.90	19.90	15.21	2026-12-16	bedruckter-wandteppich-100-polyester-705384
+68581797265799	heben	20.90	23.90	18.35	2026-12-17	wandteppich-mit-traumfanger-muster-018db7
+68583040352647	heben	100.90	108.90	87.67	2026-12-17	deckenventilator-mit-lampe-716160
+68583040418183	heben	100.90	108.90	87.67	2026-12-17	deckenventilator-mit-lampe-716160
+68583074595207	heben	22.90	25.90	20.07	2026-12-17	hundegeschirr-collarchest-in-pink-lila-blau-883392
+68583074693511	heben	22.90	25.90	20.07	2026-12-17	hundegeschirr-collarchest-in-pink-lila-blau-883392
+68581869126023	heben	29.90	33.90	26.60	2026-12-17	moderne-led-wandleuchte-aus-aluminium-27f795
+68583039926663	heben	32.90	36.90	29.59	2026-12-17	geflochtener-korb-aus-weide-629600
+68583038222727	heben	81.90	86.90	69.84	2026-12-17	wandleuchte-aus-massivholz-und-glas-204878
+68583038255495	heben	81.90	86.90	69.84	2026-12-17	wandleuchte-aus-massivholz-und-glas-204878
+68583229358471	heben	41.90	46.90	37.24	2026-12-17	zweifarbige-yogamatte-aus-tpe-133e1e
+68583229391239	heben	41.90	46.90	37.24	2026-12-17	zweifarbige-yogamatte-aus-tpe-133e1e
+68583229424007	heben	41.90	46.90	37.24	2026-12-17	zweifarbige-yogamatte-aus-tpe-133e1e
+68583229456775	heben	41.90	46.90	37.24	2026-12-17	zweifarbige-yogamatte-aus-tpe-133e1e
