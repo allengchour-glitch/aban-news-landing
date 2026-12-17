@@ -101,7 +101,7 @@ Diese Punkte sind **[unsicher]**. Sie stammen aus allgemeinem Wissen und wurden 
 1. **Recycling-Abgaben (REP/EPR) in Frankreich** für Verpackung, **Textilien** (Kleider sind unser bestes Sortiment) und Elektrogeräte (Uhren mit Batterie, K68). Firmen aus dem Ausland, die online nach FR verkaufen, brauchen dafür nach unserem Wissen einen **Bevollmächtigten in FR**. Angebot einholen: Kosten pro Jahr plus Abgabe pro Stück.
 2. **Triman-Logo und Hinweise zur Mülltrennung** auf Verpackung bzw. Website. Wie das bei Dropshipping aus China geht, ist zu klären.
 3. **Französisch:** Produktseiten, Kasse, AGB, Widerrufsbelehrung (14 Tage) und Gewährleistung (garantie légale) müssen vollständig auf Französisch sein. Der Shop hat FR-Übersetzungen, aber viele sind veraltet (Journal 16.12., FR-OUTDATED-1612).
-4. **Wie DE/AT:** EU-Vertreter für Produktsicherheit (GPSR), Shopify-Umrechnungsgebühr ~CHF 0.90 je Bestellung, CJ-Steuerfelder in `cj_order_engine.py` (kennt heute nur CH/LI).
+4. **Wie DE/AT:** EU-Vertreter für Produktsicherheit (GPSR), Shopify-Umrechnungsgebühr ~CHF 0.90 je Bestellung, CJ-Steuerfelder in `cj_order_engine.py` (seit 17.12. FR-Zweig hinter Schalter `_markt_fr_aktiv.txt` + IOSS-Datei, beides fehlt bewusst; Prüfer 17.12.).
 
 Je EUR 100 Fixkosten pro Jahr kommen bei 5 / 20 / 50 Bestellungen im Monat rund CHF 1.55 / 0.39 / 0.16 je Bestellung dazu (Rechnung wie AUSLAND-DE-AT-1712.md §1).
 

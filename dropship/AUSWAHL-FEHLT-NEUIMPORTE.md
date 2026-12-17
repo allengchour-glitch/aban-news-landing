@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 13:10 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 15:15 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-14` · gemessen 818 · **252 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 216, teilweise: 22, keine: 14; Preisspanne > 2×: 48) · 1 CJ-Variante: 566 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-14` · gemessen 857 · **278 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 232, teilweise: 26, keine: 20; Preisspanne > 2×: 53) · 1 CJ-Variante: 579 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -42,16 +42,20 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Leuchtende Geschenkboxen zur Weihnachtsdekoration · 3er-Set (`leuchtende-geschenkboxen-zur-weihnachtsdekorat-614300`) | 28 | 19 | 6.42–9.62 | 33.90 | Three color gift box, Red Christmas Gift Box, Silver XINGX Gift Box, Rainbow Christmas Gift Box |
 | Schmuckarmband mit Perlenkette für iWatch (`schmuckarmband-mit-perlenkette-fur-iwatch-601152`) | 27 | 27 | 7.32–7.32 | 19.90 | Pearl Telescopic Chain-Iwatch 845mm, Pearl Telescopic Chain-Iwatch 841mm, Pearl Telescopic Chain-Iwatch Ultra49mm, Pearl Telescopic Chain-Iwatch 745mm |
 | Geschenkset für Geschäftspartner – Keramik (`geschenkset-fur-geschaftspartner-keramik-603328`) | 27 | 3 | 2.65–7.05 | 28.90 | White TG 1-20x20x8,5cm, White TG 2-20x20x8,5cm, White TG 3-20x20x8,5cm, White TG 4-20x20x8,5cm |
+| Automatischer Regenschutz für zwei Personen (`automatischer-regenschutz-fur-zwei-personen-627700`) | 26 | 16 | 4.02–6.38 | 26.90 | Forward Beige Diameter 105, Forward Green Diameter 105, Forward Blue Diameter 105, Forward Black Diameter 105 |
 | Mini-Beamer HY300 PRO mit Android 14 (`mini-beamer-hy300-pro-mit-android-14-616500`) | 24 | 24 | 21.18–22.57 | 42.90 | Black-US-RK3326 2K, Black-US-H713 4K, Black-US-H723 4K, Black-EU-RK3326 2K |
 | Silicon-Uhrarmband für Männer (`silicon-uhrarmband-fur-manner-516096`) | 24 | 24 | 7.98–8.69 | 21.90 | Black white line black surface-Silver, Black white line black surface-Gold buckle, Black white line black surface-Black buckle, Black white line black surface-Rose gold buckle |
 | Hundetransporter mit Zugseil – S bis XL (`hundetransporter-mit-zugseil-s-bis-xl-880832`) | 24 | 24 | 2.7–2.93 | 16.90 | Black-S, Black-M, Black-L, Black-XL |
 | Nylon Doppelleine für grosse Hunde (`nylon-doppelleine-fur-grosse-hunde-629100`) | 23 | 17 | 4.04–4.04 | 16.90 | Reflective Powder-1.0xX200cm, Reflective Black Powder-1.0xX200cm, Reflective Black Green-1.0xX200cm, Reflective Black Ink Blue-1.0xX200cm |
+| Heissklebestifte hitzebeständig · 10 Stück (`heissklebestifte-hitzebestandig-10-stuck-593152`) | 23 | 17 | 0.74–1.86 | 20.90 | Black-7x198mm, Blue-7x198mm, Bright color-7x198mm, Brown-7x198mm |
 | Buchhülle aus Baumwolle · 1 Stück (`buchhulle-aus-baumwolle-1-stuck-631400`) | 22 | 18 | 2.93–2.99 | 16.90 | Green Flowers-29x8x22.5cm, Orchid Over White Background-29x8x22.5cm, White Background Pink Bow-29x8x22.5cm, Checkered Pattern-29x8x22.5cm |
 | Schreibtisch-Organizer mit Schubladen (`schreibtisch-organizer-mit-schubladen-612700`) | 21 | 17 | 3.38–6.45 | 44.90 | Style 1 Walnut Colors, Style 2 White Maple Color, Style 3 Black, Style 4KT Cat |
 | Dekorative Rose in Goldoptik (`dekorative-rose-in-goldoptik-37bf54`) | 20 | 0 | 5.83–15.49 | 40.90 | Color-3, Purple-3, Blue-3, Color-6 |
 | Militärische Flugzeugträger Police Bauklötze (`militarische-flugzeugtrager-police-bauklotze-dc0d1f`) | 18 | 0 | 4.31–10.22 | 34.90 | 18 style, 8 style, 5 style, 3 style |
 | Hundegeschirr mit Leine – Nylon (`hundegeschirr-mit-leine-nylon-999168`) | 18 | 18 | 2.24–2.76 | 16.90 | Green yellow-XS, Green yellow-S, Green yellow-M, Green powder-XS |
 | Lederarmband mit Edelstahl (`lederarmband-mit-edelstahl-978560`) | 18 | 18 | 2.71–3.1 | 16.90 | Black leather black-Inner ring 165mm, Black leather black-Inner ring 185mm, Black leather black-Inner ring 200mm, Brown leather black-Inner ring 165mm |
+| Bandeinfasser A10 für Industrienähmaschinen (`bandeinfasser-a10-fur-industrienahmaschinen-9ea7c3`) | 18 | 0 | 1.77–8.83 | 26.90 | 34mm, 18mm, 22mm, 24mm |
+| Leder-Uhr mit Goldakzenten – Schwarz/Blau (`leder-uhr-mit-goldakzenten-schwarz-blau-624700`) | 17 | 15 | 4.19–4.19 | 16.90 | Brown Leather Full Gold Black, Black Leather Full Gold Black, Brown Leather Full Gold, Brown Leather Golden Blue |
 | Projektor V1 H727 – Auto-Focus, 300 ANSI-Lumen (`projektor-v1-h727-auto-focus-300-ansi-lumen-608400`) | 16 | 16 | 57.29–59.03 | 98.90 | White-US-Manual, White-US-Automatic, White-EU-Manual, White-EU-Automatic |
 | Hundegeschirr-Set aus Polyester (`hundegeschirr-set-aus-polyester-514880`) | 16 | 16 | 16.32–16.32 | 30.90 | Black-S, Black-M, Black-L, Black-XL |
 | Kissenbezug aus Chenille fürs Sofa (`kissenbezug-aus-chenille-furs-sofa-110080`) | 16 | 16 | 2.09–4.82 | 25.90 | Lanfeng Bell 45x45cm-Pillowcase Without Core, Lanfeng Bell 45x45cm-With Feather Velvet Core, Lanfeng Bell 45x45cm-With Brushed Fabric Core, Lanfeng Bell 45x45cm-With Non Woven Fabric Core |
@@ -123,6 +127,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Gepolstertes Stuhlkissen · 40 x 40 cm (`gepolstertes-stuhlkissen-40-x-40-cm-293184`) | 7 | 7 | 2.45–2.45 | 17.90 | A, B, C, D |
 | Weihnachtsbaumanhänger aus Holz mit Schriftzug (`weihnachtsbaumanhanger-aus-holz-mit-schriftzug-628900`) | 7 | 7 | 2.25–2.95 | 16.90 | 3 People Christmas, Deer Tree Christmas, Old Man Tree Christmas, Holiday |
 | Elefanten-Design Münzgeldbörse aus Leder (`elefanten-design-munzgeldborse-aus-leder-041408`) | 7 | 7 | 3.75–3.75 | 16.90 | Black, Orange, Khaki, Elephant Gray |
+| Quarz-Armbanduhr Business Sport (`quarz-armbanduhr-business-sport-5f7624`) | 7 | 0 | 20.37–20.37 | 30.90 | Rose Gold Blue, Black, Blue, Black Silver Blue |
 | Aufladbarer 5-D-Rasierer (`aufladbarer-5-d-rasierer-b03817`) | 6 | 6 | 10.9–11.68 | 32.90 | Golden suit-US, Gray suit-US, Blue suit-US, Gold-US |
 | Boho Kissenbezug aus Baumwolle · 45 x 45 cm (`boho-kissenbezug-aus-baumwolle-45-x-45-cm-006400`) | 6 | 6 | 5.9–11.36 | 37.90 | Bend 30 X50cm-Without Pillow Core, Bend 30 X50cm-Including Pillow Core, Egger 45 X45cm-Without Pillow Core, Egger 45 X45cm-Including Pillow Core |
 | Nagellack-Set mit 6 Farben 15 ml · 6 Stück (`nagellack-set-mit-6-farben-15-ml-6-stuck-612160`) | 6 | 6 | 8.52–8.52 | 22.90 | RHTC6 15, RHTC6 16, RHTC6 17, RHTC6 18 |
@@ -142,9 +147,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Romantische Weihnachtskerzenständer aus Schmiedeeisen (`romantische-weihnachtskerzenstander-aus-schmie-602000`) | 6 | 6 | 2.11–2.11 | 16.90 | Octagonal Star, Elk, Christmas Flower, Christmas Tree |
 | Weisser Plüsch-Schneeball-Tannenbaum-Skirt (`weisser-plusch-schneeball-tannenbaum-skirt-069888`) | 6 | 6 | 4.09–6.23 | 21.90 | Gold-90cm, Gold-122cm, Silver-90cm, Silver-122cm |
 | Weihnachtstischdecke 2,75 m (`weihnachtstischdecke-2-75-m-094400`) | 6 | 6 | 2.71–2.73 | 16.90 | A, B, C, D |
-| LED-Neonleuchte Doppelherz mit USB und Batteriefach (`led-neonleuchte-doppelherz-mit-usb-und-batteri-611904`) | 6 | 6 | 3.64–3.64 | 16.90 | Warm White-USB, Pink-USB, Pink warm white-USB, Color-USB |
 | HDMI-Kabel 4K, 5 m (`hdmi-kabel-4k-5-m-261e72`) | 6 | 6 | 4.29–11.76 | 25.90 | 0.5m and below, 2m, 1.5m, 5m |
-| Grosses Multifunktionales Kurzleder Portemonnaie (`grosses-multifunktionales-kurzleder-portemonna-611000`) | 6 | 6 | 3.86–3.86 | 16.90 | Purple, Green, Blue, Black |
+| Musterwalze für Wände und Möbel (`musterwalze-fur-wande-und-mobel-22d28b`) | 6 | 0 | 10.22–10.22 | 27.90 | A, D, E, B |
+| Männeruhr 3-dimensionales Hohlrad, 47 mm, 12 mm dick (`manneruhr-3-dimensionales-hohlrad-47-mm-12-mm-231424`) | 6 | 6 | 73.23–73.23 | 92.90 | Steel Case Red Calipers, Steel Case Green Calipers, Black Red Calipers Black, Black Green Calipers Black |
 | UV/LED-Nagellampe mit Display · 45 W · 15 Lampen (`uv-led-nagellampe-mit-display-45-w-15-lampen-64d04d`) | 5 | 1 | 5.43–8.52 | 29.90 | US SUN X5plus, Pink US, A, Pink EU |
 | Spot-Entfernungspenner mit 5-Stufen-Regelung (`spot-entfernungspenner-mit-5-stufen-regelung-f039ba`) | 5 | 0 | 10.12–13.74 | 28.90 | White, Gold, Pink, Purple |
 | Winter-Schal aus Kunstkaschmir – Khaki, Grün, Braun, Blau, Gelb (`winter-schal-aus-kunstkaschmir-khaki-grun-brau-182016`) | 5 | 5 | 4.89–4.89 | 18.90 | SY38639 Khaki-65x185cm, SY38639 Green-65x185cm, SY38639 Cameo Brown-65x185cm, SY38639 Blue-65x185cm |
@@ -161,6 +166,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Geschenktüte 45 × 33 cm Santa-Motiv (`geschenktute-45-33-cm-santa-motiv-618700`) | 5 | 5 | 2.56–2.67 | 16.90 | Christmas Elderly 45x 33cm-Christmas Elderly 45x 33cm-Gift Bag, Christmas Tree 45x 33cm-Christmas Tree 45x 33cm-Gift Bag, Christmas Elderly 55x 32cm-Christmas Elderly 55x 32cm-Gift Bag, Christmas Snowman 55x 32cm-Christmas Snowman 55x 32cm-Gift Bag |
 | Schlüsselanhänger Helm mit Flaschenöffner (`schlusselanhanger-helm-mit-flaschenoffner-421248`) | 5 | 5 | 3.35–4.19 | 16.90 | Black, Mud, Pink, CP |
 | Brosche mit Schleife und Strass (`brosche-mit-schleife-und-strass-628928`) | 5 | 5 | 2.62–2.62 | 16.90 | Red, Blue, Black, Light Blue |
+| Makeup Brush Set 10 Stück (`makeup-brush-set-10-stuck-670400`) | 5 | 5 | 5.06–5.06 | 16.90 | 1Style, 2Style, 3Style, 4Style |
+| C-Klemmzange aus Kohlenstoffstahl (`c-klemmzange-aus-kohlenstoffstahl-cd7099`) | 5 | 5 | 2.87–6.67 | 35.90 | Yellow-11 inches, Yellow-6 inches, Yellow-18 inches, Yellow-9 inches |
+| Lumen Multi-Funktion Herrenquarzuhr (`lumen-multi-funktion-herrenquarzuhr-171840`) | 5 | 5 | 7.17–8.55 | 17.90 | Gold Shell Gold Surface, Gold Shell Black Surface, Silver, Black White Machine |
+| Business-Quarz-Uhr für Herren, braunes Leder (`business-quarz-uhr-fur-herren-braunes-leder-532288`) | 5 | 5 | 9.73–9.73 | 18.90 | White Noodles, Black Noodles, Blue Face, Black Leather Book Black Men |
 | Nagelschmuck-Set Gold und Silber · Mondform (`nagelschmuck-set-gold-und-silber-mondform-914752`) | 4 | 0 | 2.19–2.19 | 16.90 | Gold-100PCS, Silver-100PCS, Champagne gold-100PCS, K gold-100PCS |
 | Press-on-Nägel Graffiti-Ölmalerei Rose · XS–L (`press-on-nagel-graffiti-olmalerei-rose-xs-l-612400`) | 4 | 4 | 3.84–3.84 | 16.90 | 2210 Super Long Ladder-Extra Small XS, 2210 Super Long Ladder-Small Size S, 2210 Super Long Ladder-Medium M, 2210 Super Long Ladder-Large L |
 | Kombi-Stiftehalter für den Schreibtisch (`kombi-stiftehalter-fur-den-schreibtisch-842880`) | 4 | 4 | 3.98–4.1 | 19.90 | Macaron blue, Macaron pink, Macaron green, Macaron Rice White |
@@ -194,6 +203,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Stehende Weihnachtsmann-Figur (`stehende-weihnachtsmann-figur-275d99`) | 4 | 0 | 2.67–2.96 | 16.90 | Give gifts, Chop wood, Oil lamp, Chef |
 | Weihnachtsbaum-Dekoration Elfenbein (`weihnachtsbaum-dekoration-elfenbein-5127d3`) | 4 | 4 | 3.39–12.07 | 32.90 | Green arm, 15cm head, Set, ZZ0243 Green leg |
 | Kabellose Bluetooth-Maus mit Leuchtfunktion (`kabellose-bluetooth-maus-mit-leuchtfunktion-475072`) | 4 | 4 | 2.63–3.63 | 16.90 | White-Charging light, White-Dual mode light emission, Black-Charging light, Black-Dual mode light emission |
+| Multifunktionales Spirit Level für Rahmenhänger (`multifunktionales-spirit-level-fur-rahmenhange-e03abb`) | 4 | 4 | 0.92–2.36 | 16.90 | Combination, Hanger, Bag accessories, Boxed accessories |
+| Präzisionsschraubendreher-Set für Handyreparatur (`prazisionsschraubendreher-set-fur-handyreparat-893696`) | 4 | 4 | 1.21–1.46 | 16.90 | 16in1 Bagged, 16in1 Box, 20in1 Bagged, 20in1 Box |
+| Bohrer aus HSS mit Drehkopf (`bohrer-aus-hss-mit-drehkopf-894958`) | 4 | 1 | 2.6–10.41 | 48.90 | Yellow, Yellow x4, Yellow x2, Yellow x3 |
+| Schneiderschere mit Goldgriff (`schneiderschere-mit-goldgriff-ed5dff`) | 4 | 0 | 0.78–1.35 | 16.90 | Silver, Gold, Color, C Gold |
 | Flexibler faltbarer Stand – Halter für Telefon Tablet Laptop (`flexibler-faltbarer-stand-halter-fur-telefon-t-614700`) | 3 | 3 | 2.76–2.76 | 16.90 | G Black, G Orange, G Deep Cherry Color |
 | Bluetooth BBQ Thermometer – wasserdichte Fleischsonde (`bluetooth-bbq-thermometer-wasserdichte-fleisch-619400`) | 3 | 3 | 18.75–62.15 | 85.90 | 1 Probe, 2 Probes, 4 Probes |
 | 4-in-1 elektrische Rasier- und Epilator-Maschine (`4-in-1-elektrische-rasier-und-epilator-maschin-2b36de`) | 3 | 1 | 13.97–14.48 | 37.90 | Black, White, Km 296 |
@@ -221,6 +234,12 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Elektrische Weihnachtsmann-Figur mit Musik (`elektrische-weihnachtsmann-figur-mit-musik-829a7a`) | 3 | 3 | 5.38–5.38 | 18.90 | Guitar models, Thumbs, Gift package |
 | Weihnachtsdeko aus Holz mit Beleuchtung (`weihnachtsdeko-aus-holz-mit-beleuchtung-920512`) | 3 | 3 | 2.6–2.6 | 16.90 | Santa Claus, Christmas Snowman, Christmas Deer |
 | Elektrische Weihnachts-Plüschfigur, 41 cm (`elektrische-weihnachts-pluschfigur-41-cm-627900`) | 3 | 3 | 5.47–5.47 | 21.90 | Christmas Deer-41cm, Christmas Snowman-41cm, Christmas Penguin-41cm |
+| Durchsichtiger Acryl-Formkasten für Kerzen (`durchsichtiger-acryl-formkasten-fur-kerzen-170560`) | 3 | 3 | 3.64–5.49 | 17.90 | 6.87.5cm six flower column, 58cm fiveflowered column, 715cm fiveflowered column |
+| Magnetizer und Demagnetizer – 19×29×40 mm (`magnetizer-und-demagnetizer-19-29-40-mm-55f04b`) | 3 | 3 | 0.18–0.18 | 16.90 | Gray, Yellow, Green |
+| Schwarze Ansteckbrosche mit Fliege (`schwarze-ansteckbrosche-mit-fliege-768640`) | 3 | 3 | 2.13–2.13 | 16.90 | Black strap style, Black pin style, Black hairpin style |
+| Seitenschneider aus Kohlenstoffstahl (`seitenschneider-aus-kohlenstoffstahl-12d82a`) | 3 | 3 | 1.44–1.92 | 18.90 | Black-6 inches 150mm, Black-10 inches 250mm, Black-8 inches 200mm |
+| Quadratischer Perlenarmband – Doppelstacking (`quadratischer-perlenarmband-doppelstacking-483456`) | 3 | 3 | 4.71–8.78 | 17.90 | Round ring clasp pearl bracele, Metal square bracelet, Pearl metal set |
+| Herrenuhr Quarz Chronograph 40 mm (`herrenuhr-quarz-chronograph-40-mm-223680`) | 3 | 3 | 76.66–76.66 | 97.90 | White, Blue, Black |
 | UV-Desinfektionsschrank mit Display · 10 W (`uv-desinfektionsschrank-mit-display-10-w-222016`) | 2 | 2 | 30.66–31.44 | 147.90 | UK, US |
 | Amethyst-Herzarmband für Freundschaft (`amethyst-herzarmband-fur-freundschaft-675968`) | 2 | 2 | 5.67–8.47 | 20.90 | As shown, Style 2 |
 | USB-A & 4 Type-C Ladegerät – 1,2 m Kabel (`usb-a-4-type-c-ladegerat-1-2-m-kabel-605400`) | 2 | 2 | 3.09–3.09 | 17.90 | White-UK, Black-UK |
@@ -258,3 +277,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtsbeinstück – rotes Plastik-Stoff-Dekor (`weihnachtsbeinstuck-rotes-plastik-stoff-dekor-602600`) | 2 | 2 | 13.27–13.27 | 34.90 | Christmas Leg Red-13x115x34cm, Christmas Leg Stripes Red-13x115x34cm |
 | Broschen mit Schachbrettmuster · 2 Stück (`broschen-mit-schachbrettmuster-2-stuck-488768`) | 2 | 2 | 3.05–3.05 | 16.90 | Black white a pair, Green white a pair |
 | Nurse-Doctor-Brosche aus Messing mit Gold- und Silber (`nurse-doctor-brosche-aus-messing-mit-gold-und-b4a99f`) | 2 | 2 | 5.26–5.26 | 16.90 | Doctors, Nurse |
+| Toiletten-Bidet aus Plastik (`toiletten-bidet-aus-plastik-7097c8`) | 2 | 0 | 5.51–6.96 | 18.90 | American Standard, Asia |
+| Multifunktionstool mit Kreuz- und Schlitzschraubendreher (`multifunktionstool-mit-kreuz-und-schlitzschrau-ab3318`) | 2 | 2 | 0.77–0.77 | 16.90 | Black, Silver |
+| Zircon Leaf Pearl Brosche (`zircon-leaf-pearl-brosche-790208`) | 2 | 2 | 4.32–4.32 | 16.90 | Pink, Yellow |
+| Musikbrosche mit Strasssteinen (`musikbrosche-mit-strasssteinen-6af168`) | 2 | 0 | 2.22–2.22 | 16.90 | Gold, White |
+| Hollow Sports Luminous Herren-Uhr (`hollow-sports-luminous-herren-uhr-605700`) | 2 | 2 | 4.11–4.11 | 16.90 | Black 1, Rose Gold 2 |
+| Herrenuhr mit Holzgehäuse und Chronograph (`herrenuhr-mit-holzgehause-und-chronograph-f42ca3`) | 2 | 2 | 25.3–25.3 | 36.90 | Gold, Black |
+| Herrenuhr mit Zeitzonenanzeige und PU-Armband (`herrenuhr-mit-zeitzonenanzeige-und-pu-armband-726848`) | 2 | 2 | 6.61–6.61 | 16.90 | Black shell brown, Black shell black |

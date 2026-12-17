@@ -108,3 +108,39 @@ Grösster messbarer Hebel: betrifft 38 % aller Sitzungen und 59 % des ChatGPT-Ve
 6. **Nachmessung** 31.12.2026 (14 T nach Änderung) mit derselben ShopifyQL-Abfrage: Handy-Kollektions-Landungen Warenkorb-Quote 3,1 % → Ziel ≥ 4,3 % (Produktseiten-Niveau) und ≥ 1 Kauf. Vorbehalt: kleine Zahlen und Weihnachtseffekt (Direktversand erst im Januar) → Vergleich auch gegen Produkt-Landeseiten im selben Zeitraum.
 7. **Nebenaufgabe K2:** 5 Weiterleitungen für besuchte Entwürfe ohne Ziel (passende aktive Kollektion), Rücklesen, Wächter-Zeile «ENTWURF-404» (ShopifyQL-Landungen 30 T × Produktstatus × `urlRedirects`).
 8. **K3 an den Betreiber** (1 Zeile): Kampagne `weihnachtspyjama_ch_58` bis 24.12. pausieren oder laufen lassen.
+
+## 6. Umsetzung 17.12.2026 (K1 + K2 behoben, K3 an den Betreiber)
+
+### K1 · Kollektionskopf am Handy (Marke `LX-KOLLKOPF-HANDY-1712`)
+**Messgerät:** `automation/kollektion_erster_bildschirm.mjs` (echter Chromium über `tools/browser.mjs`, iPhone-Kennung, Cookie-Banner offen wie beim Erstbesuch). Es misst den Preis der ersten Karte in `#ResultsList` bei 390×844, 390×664 und Desktop 1440×900. Urteil = Preis-Unterkante ≤ min(Fensterhöhe, Oberkante Cookie-Banner) (reine Funktion `urteil`, Selbsttest mit 12 Prüfungen und Ködern). Live-Gegenprobe: Produktseite `herren-uhr-mit-automatikwerk-614000` → «ja» (Preis 663–689). Rohdaten: `dropship/verkaufsklasse-1712/messung_vorher.json`, `messung_nachher.json`.
+
+**Änderung:** nur `sections/lx-collection-welten.liquid` im Live-Theme 214565814663 über `automation/kollkopf_handy_1712.py`. Sicherung: `dropship/verkaufsklasse-1712/sections__lx-collection-welten.liquid.vor-kollkopf-1712` (+ Kopie in `theme_backup/`), md5 vorher `f8c7cb5a97dfe4e310147c73968843c3`, nachher `57a5f0a6cb06da88a8641eff701c7324`, über die Admin-API zurückgelesen.
+Am Handy (`max-width: 749px`): Kopfbilder ausgeblendet (3 Vorschaubilder, Titelbild, Editorial, Beauty-Produktreihe), Kopf ohne Kasten, Titel 1.45rem, Einleitung **1 Zeile** + Knopf «mehr» (der ganze Text bleibt im HTML), «Alle Produkte ansehen ↓» ausgeblendet (die Produkte stehen jetzt direkt darunter), «Auf Lager» als erster Chip, Unterkategorien als waagrechte Wischleiste mit Text-Chips (44 px), alle Kategorien drin. Desktop: nur ein verstecktes Element und das Attribut `data-lx-kollkopf`.
+**Abweichung vom Plan:** Mit 2 Zeilen Einleitung und Titel 1.6rem kamen 6/10 Seiten durch (gemessen, Seiten mit zweizeiligem Titel oder dreizeiligen Kartentiteln fehlten 6–59 px). Darum wurde auf 1 Zeile + «mehr» gekürzt; der Rückweg wurde dabei einmal live geübt (md5 zurück auf `f8c7cb5a…`).
+
+| 390×844, Cookie-Banner offen | vorher | nachher |
+|---|---|---|
+| Kollektionen mit Preis im ersten Bildschirm | **0/10** | **9/10** |
+| Preis der ersten Karte (y) | 952–1'462 px | 700–820 px |
+| Höhe der Section `lx-welten` | 378–818 px | 149–176 px |
+| Desktop 1440×900 (Preis-y, Section-Höhe) | — | auf allen 10 Seiten **identisch** mit vorher |
+| Produktseite (Gegenprobe) | ja | ja |
+
+Einzige Ausnahme: `herren-umhaengetaschen` (Preis 802–820, Banner 798, es fehlen 22 px, weil die Kartentitel dreizeilig sind). Bei 390×664 kommt keine Seite durch (auch die Produktseite nicht), Nachher 100–202 px statt 351–844 px darunter.
+Kontrollen: WebFetch auf `kinder-familien-looks`, `herren-umhaengetaschen`, `sub-aroma-diffuser`: kein «Liquid error», Titel, Unterkategorien, «Auf Lager» und CHF-Preise da. Knopf «mehr» klappt den Text auf (Browser-Klicktest). Der Weihnachts-Lieferhinweis steht nicht in der Einleitung, sondern weiter unten in der Beschreibung (y ≈ 7'600) und ist nicht betroffen.
+**Quelle:** Die Änderung sitzt in der Vorlage selbst, gilt also für alle Kollektionen, auch neue.
+**Wachen** (`tools/taegliche_pruefungen.py`): `KOLLKOPF-HANDY` (Marke live, sonst ⚠️), `KOLLKOPF-HANDY-TEST` (27 Prüfungen: Anker, Idempotenz, Rückweg Byte für Byte, Fail-closed, Desktop-Regeln), `KOLL-ERSTER-BILDSCHIRM-TEST`. Dazu die Marke in `automation/theme_marken_wache.py`. Selbsttest der Tagesprüfungen 280/280, Mutationsprobe 31/31.
+**Rückweg:** `python3 automation/kollkopf_handy_1712.py --zurueck` (Trockenlauf), dann `SCHARF=1 … --zurueck`. Ohne Skript: Sicherung per `themeFilesUpsert` zurückschreiben.
+
+### K2 · Besuchte Entwürfe ohne Weiterleitung
+`SCHARF=1 python3 automation/entwurf_404_1712.py`: 5 Weiterleitungen angelegt und zurückgelesen (5/5 exakt, Gegenprobe mit Unsinn-Pfad 0); curl → 301.
+Parfum Holiday Roaming → `/collections/parfum-duefte`, Satin-Haarhaube → `/collections/beauty-selfcare`, D16-Drohne → `/collections/drohnen-kameras`, Holzanhänger → `/collections/saison-christbaumschmuck`, Boho-Wandbild → `/collections/wandbilder-poster` (jeweils aus den eigenen Kollektionen des Produkts).
+Wache `ENTWURF-404` (30 T, Menschen, 435 besuchte Produktseiten): ok, 0 ohne Ziel. Rückweg `SCHARF=1 … --zurueck`.
+
+### K3 · an den Betreiber (Budget-Entscheid, nicht autonom)
+Die Google-Kampagne `weihnachtspyjama_ch_58` schickt bezahlte Besuche (22 in 14 T) auf Weihnachtsware, die erst im Januar ankommt. Frage: bis 24.12. pausieren, ja oder nein?
+
+### Nachmessung 31.12.2026
+Dieselbe Abfrage, Zeitraum 18.–31.12. (Wirkung ab 17.12. ~18 UTC):
+`FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout GROUP BY landing_page_type, session_device_type WHERE human_or_bot_session = 'human' SINCE 2026-12-18 UNTIL 2026-12-31`
+Ziel: Handy-Kollektionslandungen Warenkorb-Quote 3,1 % → ≥ 4,3 % und ≥ 1 Kauf. Wegen des Weihnachtseffekts gegen die Produkt-Landeseiten im selben Zeitraum vergleichen (vorher 4,8 %). Dazu `node automation/kollektion_erster_bildschirm.mjs` erneut laufen lassen (Tor ≥ 8/10).

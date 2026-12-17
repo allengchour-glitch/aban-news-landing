@@ -19,7 +19,7 @@ Gebaut wurden drei Teile. Kein Markt ist aktiv, nichts ist kaufbar. Es gab keine
 |---|---|---|---|---|
 | DE | 9'764 | Mode 8'755, Schmuck 827, Uhren 174, Gadgets 8 | gruppe 16'245, ueber-500g 14'851, elektro 7'854 | `../de-test-1712/sortiment_plan.tsv` (unverändert) |
 | AT | 4'680 | Mode 3'953, Schmuck 545, Uhren 174, Gadgets 8 | … + unter-chf25 9'209 | `sortiment_plan_at.tsv` (+ `_stichprobe.tsv`) |
-| FR | 1'001 | Schmuck 827, Uhren 174 | … + fr-rep-textil 11'273, unter-chf20 1'607, fr-gruppe 47 | `sortiment_plan_fr.tsv` (+ `_stichprobe.tsv`) |
+| FR | 1'001 | Schmuck 827, Uhren 174 | gruppe 16'245, ueber-500g 14'851, fr-rep-textil 11'273, unter-chf20 1'607, fr-gruppe 47 (Prüfer 17.12.: «gruppe» fehlte in der FR-Liste, behoben, Datenzeilen unverändert) | `sortiment_plan_fr.tsv` (+ `_stichprobe.tsv`) |
 
 Mit geklärter REP Textil wären es in FR 4'954 (Mode 3'953, Schmuck 827, Uhren 174). Das ist nur gerechnet, nicht geschrieben.
 

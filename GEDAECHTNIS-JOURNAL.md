@@ -14,6 +14,20 @@
 
 
 
+
+## 2026-12-17 16:35 UTC · 📨 Erste Antworten EU-Anfragen
+- Eldris (KI-Agentin) antwortete in ~10 Min mit Angebot EPR-EYBG7U9Y: DE $235, AT $235 + $175 Pauschale, FR Verpackung $370 + Textil $410 (+ Citeo ~$127); 12 Monate Vorauszahlung, Auto-Verlängerung 1.1., Kündigung 3 Monate vorher; nimmt CH-Firma, Bevollmächtigter DE/AT inkl.; AT braucht notarielle Vollmacht. Adresse im PDF fälschlich «China». Ablage `dropship/eu-1712/angebote/ELDRIS-1712.md` + PDF.
+- EAS: nur Eingangsbestätigung. take-e-way, CJ: noch nichts. Nichts bestellt.
+- Zoho-MCP: Mailtext über `ZohoMail_get_mail_plain_content`, Anhang über `ZohoMail_get_mail_attachment` (Header Accept=application/json, Inhalt base64/Rohtext in data.data.content).
+
+## 2026-12-17 ~18:30 UTC · 📱 Kollektionskopf am Handy schlank (Verkaufsklasse K1) + 5 Entwurf-Weiterleitungen (K2)
+- Befund: Kollektions-Landungen 14 T 326 S → 0 Käufe (Handy 259 → 8 Körbe → 0). Gemessen (`automation/kollektion_erster_bildschirm.mjs`, 390×844, Cookie-Banner offen): 0/10 Top-Kollektionen mit Preis im ersten Bildschirm, Preis bei y 952–1'462.
+- Fix `automation/kollkopf_handy_1712.py` (Marke LX-KOLLKOPF-HANDY-1712, nur @media max-width 749px): Kopfbilder weg, Einleitung 1 Zeile + «mehr», Unterkategorien als Chip-Wischleiste, «Auf Lager» als erster Chip. Nachher 9/10, Desktop auf allen 10 Seiten pixelgleich. Sicherung `dropship/verkaufsklasse-1712/`, Rückweg live geübt.
+- Lehre: Das Tor «Preis über dem Cookie-Banner» braucht einen Pixel-Haushalt. Vor dem Bau rechnen: Preis-y = Section-Anfang (206) + Kopfhöhe + Karten-Versatz (368–421). Damit musste der Kopf ≤ ~180 px hoch sein. 2 Zeilen Einleitung gaben gemessen nur 6/10.
+- Lehre: Marker als data-Attribut im ausgelieferten HTML zeigt bei jeder Messung, welche Fassung der Cache liefert. Diesmal kam die neue Fassung sofort (10/10 Marker).
+- K2: 5 besuchte Entwürfe ohne Weiterleitung → 301 auf eigene aktive Kollektion (`automation/entwurf_404_1712.py`), Wache ENTWURF-404 (gebündelte Abfrage, 12 s statt > 2 min). K3 (Weihnachtspyjama-Kampagne pausieren) = Betreiber.
+- Nachmessung 31.12. (Abfrage in `dropship/VERKAUFSKLASSE-1712.md` §6).
+
 ## 2026-12-17 16:20 UTC · ✉️ EU-Anfragen GESENDET (Betreiber «kläre du alles selbständig ab»)
 - Über Zoho als info@luxestyle.ch: EAS Project sales@easproject.com (IOSS + GPSR + Verpackung, DE/AT/FR), Eldris compliance@eldris.ai (Verpackung DE/AT/FR, CH-Firma als Bevollmächtigter?, GPSR), take-e-way info@take-e-way.de (Verpackung DE/AT/FR, Refashion), CJ support@cjdropshipping.com (CJ-IOSS iossType 3, Deklarationswert, EUR 3+2, Produktkennung, Retouren EU, EPR-Nummern). Keine Verträge, nichts unterschrieben.
 - Wiedervorlage 19.12. 08:43 UTC trig_015yxWNRA7NHCHNHuMcVUBd6 (Antworten auswerten, nachfassen ab 22.12.). Alter EAS-Entwurf 1797515797721013400 überholt (Zoho-MCP hat kein Lösch-Werkzeug für Entwürfe).
