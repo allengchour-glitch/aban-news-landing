@@ -1,0 +1,1008 @@
+# FR-Entwurf Sortiment-Plan (Trockenlauf, nichts geschrieben) · 2026-12-17 14:51 UTC · Quelle de_export.jsonl
+# Land FR: Preis = CH ÷ 0.9326 × 1.20, auf ,90 aufgerundet · Schwellen CHF {'mode': 25, 'schmuck': 20, 'uhr': 30, 'gadget': 30} · REP Textil UNGEKLÄRT (Mode = fr-rep-textil)
+# aktive CJ-Produkte: 62622 · ja: 1001 {'schmuck': 827, 'uhr': 174} · davon mit einer Variante > 500 g: 0
+# nicht-CJ (übersprungen): 2070
+# Gründe (ein Produkt kann mehrere haben): nicht-aktiv 0, ch-lager 0, lieferant 0, klinge 39, gefahrgut 4, drohne-akku 119, elektro 7958, uhr-batterie 3158, heikel-tabak 210, erotik 147, kostuem 65, spielzeug 1895, lebensmittel 1583, kosmetik 1266, kein-gewicht 3343, ueber-500g 18915, fr-gruppe 4987, fr-rep-textil 13988, unter-chf20 1835, unter-chf25 7639, unter-chf30 4662
+# erster Grund: klinge 39, gefahrgut 4, drohne-akku 119, elektro 7854, uhr-batterie 3156, heikel-tabak 171, erotik 136, kostuem 3, spielzeug 1484, lebensmittel 1433, kosmetik 1083, kein-gewicht 2005, ueber-500g 14851, fr-gruppe 47, fr-rep-textil 11273, unter-chf20 1607, unter-chf30 111
+id	handle	titel	gruppe	preis_chf	preis_eur	leichteste_g	schwerste_g
+gid://shopify/Product/16802627060103	13-mm-kupferarmband-mit-zirkon-einsatz-631104	13 mm Kupferarmband mit Zirkon-Einsatz	schmuck	21.90	28.90	71	71
+gid://shopify/Product/16802134917511	18k-goldperlenarmband-f6fa2c	18k Goldperlenarmband	schmuck	50.90	65.90	30	30
+gid://shopify/Product/16607160205703	2-teiliges-set-perlen-stretcharmbander-in-gold-623500	2-teiliges Set Perlen-Stretcharmbänder in Gold	schmuck	27.90	35.90	40	40
+gid://shopify/Product/16610068988295	3-karat-moissanit-ring-mit-diamantfassung-606500	3-Karat Moissanit-Ring mit Diamantfassung	schmuck	48.90	63.90	15	30
+gid://shopify/Product/15516217770369	4mm-zirkonia-armband-fur-herren-602700	4mm Zirkonia-Armband für Herren	schmuck	33.90	43.90	19	19
+gid://shopify/Product/15525499666817	5-lagiges-handgewebtes-armband-601700	5-lagiges handgewebtes Armband	schmuck	29.90	38.90	43	43
+gid://shopify/Product/15449072599425	5er-set-messing-anhanger-mit-zirkonia-pave-775874	5er-Set Messing-Anhänger mit Zirkonia-Pavé	schmuck	20.90	26.90	15	15
+gid://shopify/Product/16615815872903	6-teiliges-schlusselanhanger-set-611800	6-teiliges Schlüsselanhänger-Set	schmuck	21.90	28.90	180	180
+gid://shopify/Product/16797649338759	925er-sterlingsilber-ring-mit-blumen-design-19a93f	925er Sterlingsilber Ring mit Blumen-Design	schmuck	22.90	29.90	25	25
+gid://shopify/Product/15447596499329	abendkleid-mit-perlen-ruschen-604000	Abendkleid mit Perlen & Rüschen	schmuck	26.90	34.90	420	470
+gid://shopify/Product/15497645162881	college-style-abschlussring-mit-zirkonia-613600	Abschlussring im College-Stil mit Zirkon, aus Kupfer	schmuck	50.90	65.90	32	32
+gid://shopify/Product/15454092820865	achat-perlen-schmuckset-f6d4c0	Achat-Perlen-Schmuckset	schmuck	31.90	41.90	445	485
+gid://shopify/Product/15421414277505	acryl-ohrringe-ambre-karamell-ton-statement	Acryl-Ohrringe «Ambre» · Karamell-Ton, Statement	schmuck	24.90	32.90	18	18
+gid://shopify/Product/16603690402183	acryl-schlusselanhanger-mit-anhanger-619200	Acryl-Schlüsselanhänger mit Anhänger	schmuck	26.90	34.90	20	20
+gid://shopify/Product/15493811896705	allergiegetestete-elegante-ohrhaken-fur-damen-628700	Allergiegetestete, elegante Ohrhaken für Damen	schmuck	22.90	29.90	30	30
+gid://shopify/Product/15503027011969	amethyst-kristallarmband-612100	Amethyst Kristallarmband	schmuck	40.90	52.90	120	120
+gid://shopify/Product/15509355889025	amethyst-turmalin-kristall-armband-601400	Amethyst Turmalin Kristall Armband	schmuck	25.90	33.90	50	50
+gid://shopify/Product/16802130526599	amethyst-herzarmband-fur-freundschaft-675968	Amethyst-Herzarmband für Freundschaft	schmuck	20.90	26.90	45	45
+gid://shopify/Product/16801703559559	amethyst-kristallarmband-aus-leder-114aa0	Amethyst-Kristallarmband aus Leder	schmuck	20.90	26.90	69	69
+gid://shopify/Product/15500404359553	amethystzodiakarmband-608800	Amethystzodiakarmband	schmuck	22.90	29.90	40	40
+gid://shopify/Product/15452688155009	18k-goldgefullte-farbige-ovale-cz-anpassbare-a-334209	Anpassbares vergoldetes CZ-Armband, farbige ovale Steine	schmuck	30.90	39.90	45	45
+gid://shopify/Product/15503281029505	aquamarin-perlenarmband-616400	Aquamarin Perlenarmband	schmuck	46.90	60.90	30	40
+gid://shopify/Product/16798128767367	arm-kette-mit-zirkonia-333824	Arm-Kette mit Zirkonia	schmuck	21.90	28.90	60	60
+gid://shopify/Product/15507831554433	armband-eleganter-traumfanger-mit-lila-perlen-637800	Armband Eleganter Traumfänger mit lila Perlen	schmuck	25.90	33.90	45	65
+gid://shopify/Product/15502179336577	armband-gruner-fluorit-bergkristall-621400	Armband Grüner Fluorit & Bergkristall	schmuck	42.90	55.90	50	55
+gid://shopify/Product/15509355495809	armband-kleine-kirschbluten-aus-emaille-601300	Armband Kleine Kirschblüten aus Emaille	schmuck	27.90	35.90	50	50
+gid://shopify/Product/15517584556417	armband-koi-karpfen-aus-edelstahl-vergoldet-630600	Armband Koi-Karpfen aus Edelstahl, vergoldet	schmuck	24.90	32.90	15	15
+gid://shopify/Product/15448896504193	armband-korean-chic-mit-mattiertem-blauem-zirk-331138	Armband Korean Chic mit mattiertem blauem Zirkon	schmuck	37.90	48.90	35	35
+gid://shopify/Product/15508405289345	armband-naturstein-handgemacht-herz-geometrie-627500	Armband Naturstein, handgemacht, Herz & Geometrie	schmuck	26.90	34.90	45	45
+gid://shopify/Product/15509388198273	armband-aus-edelstahl-fur-manner-und-frauen-614800	Armband aus Edelstahl für Männer und Frauen	schmuck	25.90	33.90	111	111
+gid://shopify/Product/15508424229249	armband-aus-edelstahl-mit-tigerauge-und-obsidi-614600	Armband aus Edelstahl mit Tigerauge und Obsidian	schmuck	25.90	33.90	50	50
+gid://shopify/Product/15524873109889	armband-aus-naturstein-635000	Armband aus Naturstein	schmuck	27.90	35.90	30	30
+gid://shopify/Product/16615334281607	armband-aus-titanstahl-mit-totenkopf-motiv-617800	Armband aus Titanstahl mit Totenkopf-Motiv	schmuck	20.90	26.90	100	100
+gid://shopify/Product/15493107941761	armband-aus-gelbem-kristall-und-hetian-jade-628300	Armband aus gelbem Kristall und Hetian Jade	schmuck	20.90	26.90	30	30
+gid://shopify/Product/15473053663617	armband-aus-geschliffenem-bergkristall-615100	Armband aus geschliffenem Bergkristall	schmuck	30.90	39.90	70	70
+gid://shopify/Product/15502143357313	armband-aus-naturlicher-hetian-qinghai-jade-613200	Armband aus natürlicher Hetian-Qinghai-Jade	schmuck	62.90	81.90	40	50
+gid://shopify/Product/15510336668033	armband-im-ethno-stil-handgeflochten-612500	Armband im Ethno-Stil, handgeflochten	schmuck	25.90	33.90	35	35
+gid://shopify/Product/15523907568001	armband-mit-26-buchstaben-und-geflochtenem-sei-626300	Armband mit 26 Buchstaben und geflochtenem Seil	schmuck	22.90	29.90	20	20
+gid://shopify/Product/15500957778305	armband-mit-bergmuster-versilbert-600101	Armband mit Bergmuster, versilbert	schmuck	42.90	55.90	40	45
+gid://shopify/Product/15503125905793	armband-mit-blauem-chalcedon-brasilianischem-a-615500	Armband mit Blauem Chalcedon & Brasilianischem Amethyst	schmuck	32.90	42.90	60	60
+gid://shopify/Product/16769371177351	armband-mit-blautopas-tropfen-verstellbar-335104	Armband mit Blautopas-Tropfen, verstellbar	schmuck	26.90	34.90	40	40
+gid://shopify/Product/16654416413063	armband-mit-bodhi-samen-und-dzi-perlen-630500	Armband mit Bodhi-Samen und Dzi-Perlen	schmuck	31.90	41.90	30	60
+gid://shopify/Product/15501883703681	armband-mit-buchstaben-anhanger-616300	Armband mit Buchstaben-Anhänger	schmuck	20.90	26.90	15	15
+gid://shopify/Product/15521462092161	armband-mit-erdbeerquarz-herzen-631200	Armband mit Erdbeerquarz-Herzen	schmuck	29.90	38.90	25	25
+gid://shopify/Product/15451923710337	armband-mit-gluckskatze-aus-jadeit-603100	Armband mit Glückskatze aus Jadeit	schmuck	100.90	129.90	60	60
+gid://shopify/Product/15521415758209	armband-mit-gluckswolken-und-sycee-munzen-638200	Armband mit Glückswolken und Sycee-Münzen	schmuck	25.90	33.90	22	22
+gid://shopify/Product/16615213826439	armband-mit-kleeblatt-design-fur-damen-622000	Armband mit Kleeblatt-Design für Damen	schmuck	20.90	26.90	20	20
+gid://shopify/Product/15525499765121	armband-mit-mobius-design-635400	Armband mit Möbius-Design	schmuck	24.90	32.90	16	140
+gid://shopify/Product/16652057608583	armband-mit-naturstein-604600	Armband mit Naturstein	schmuck	87.90	113.90	40	60
+gid://shopify/Product/15521326170497	armband-mit-natursteinen-628500	Armband mit Natursteinen	schmuck	25.90	33.90	24	24
+gid://shopify/Product/15516217966977	armband-mit-shoushan-stein-anhanger-606400	Armband mit Shoushan-Stein-Anhänger	schmuck	25.90	33.90	22	22
+gid://shopify/Product/15516217934209	armband-mit-stern-und-mondanhanger-614200	Armband mit Stern- und Mondanhänger	schmuck	24.90	32.90	65	65
+gid://shopify/Product/15509387739521	armband-mit-sudstaaten-achat-anhanger-609000	Armband mit Südstaaten-Achat-Anhänger	schmuck	26.90	34.90	20	20
+gid://shopify/Product/15509360017793	armband-mit-vierblattrigem-kleeblatt-617000	Armband mit Vierblättrigem Kleeblatt	schmuck	28.90	37.90	25	25
+gid://shopify/Product/15522289320321	armband-mit-zirkonia-im-retro-stil-602800	Armband mit Zirkonia im Retro-Stil	schmuck	24.90	32.90	25	25
+gid://shopify/Product/15520389431681	armband-mit-zirkonia-und-hufeisen-schnalle-637800	Armband mit Zirkonia und Hufeisen-Schnalle	schmuck	25.90	33.90	29	29
+gid://shopify/Product/15448892408193	armband-mit-zirkonia-blutenverschluss-im-frenc-740290	Armband mit Zirkonia-Blütenverschluss im French Style	schmuck	30.90	39.90	45	45
+gid://shopify/Product/15496426586497	armband-mit-zirkonia-einlagen-629400	Armband mit Zirkonia-Einlagen	schmuck	26.90	34.90	54	63
+gid://shopify/Product/15509385838977	armband-mit-zirkonia-steinen-18k-vergoldet-639700	Armband mit Zirkonia-Steinen, vergoldet	schmuck	21.90	28.90	17	17
+gid://shopify/Product/15448893391233	armband-mit-bunten-zirkonia-steinen-18k-vergol-018946	Armband mit bunten Zirkonia-Steinen, vergoldet	schmuck	30.90	39.90	45	45
+gid://shopify/Product/15508425015681	armband-mit-doppelter-glasfassung-634200	Armband mit doppelter Glasfassung	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15503126069633	armband-mit-facettiertem-weissem-naturkristall-631500	Armband mit facettiertem weissem Naturkristall	schmuck	22.90	29.90	44	44
+gid://shopify/Product/16655516795271	armband-mit-facettierten-grunen-fluoritperlen-600800	Armband mit facettierten grünen Fluoritperlen	schmuck	23.90	30.90	30	30
+gid://shopify/Product/15509358444929	armband-mit-farbigen-edelsteinen-622200	Armband mit farbigen Edelsteinen	schmuck	25.90	33.90	35	35
+gid://shopify/Product/15522287223169	armband-mit-geometrischem-zirkonia-quadrat-604700	Armband mit geometrischem Zirkonia-Quadrat	schmuck	26.90	34.90	32	32
+gid://shopify/Product/15524873929089	armband-mit-roten-harz-blumen-603500	Armband mit roten Harz-Blumen	schmuck	29.90	38.90	50	50
+gid://shopify/Product/15508404765057	armband-mit-schwarzem-achat-und-wachsseil-611300	Armband mit schwarzem Achat und Wachsseil	schmuck	25.90	33.90	60	60
+gid://shopify/Product/15523905765761	armband-und-halskette-fur-damen-616100	Armband und Halskette für Damen	schmuck	22.90	29.90	28	36
+gid://shopify/Product/15495236977025	armband-und-halskette-mit-drei-kreisen-636500	Armband und Halskette mit drei Kreisen	schmuck	33.90	43.90	50	50
+gid://shopify/Product/15521326629249	armband-classic-mit-zirkonia-und-evil-eye-631900	Armband «Classic» mit Zirkonia und Evil Eye	schmuck	21.90	28.90	25	30
+gid://shopify/Product/15517582492033	armband-hohles-herz-mit-zirkonia-630600	Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester	schmuck	26.90	34.90	18	18
+gid://shopify/Product/15521490239873	armband-set-aus-naturstein-631400	Armband-Set aus Naturstein	schmuck	25.90	33.90	50	50
+gid://shopify/Product/15507834470785	armband-set-mit-romischen-ziffern-und-zirkonia-602300	Armband-Set mit römischen Ziffern und Zirkonia	schmuck	26.90	34.90	90	90
+gid://shopify/Product/15517583868289	armreif-gold-mit-strasssteinen-628000	Armreif Gold mit Strasssteinen	schmuck	26.90	34.90	32	32
+gid://shopify/Product/15448896045441	armreif-korean-style-mit-mattblauen-zirkonia-900418	Armreif Korean Style mit mattblauen Zirkonia	schmuck	33.90	43.90	45	45
+gid://shopify/Product/16803011887495	armreif-aus-925er-silber-334464	Armreif aus 925er Silber	schmuck	22.90	29.90	18	18
+gid://shopify/Product/16766361043335	armreif-aus-titanstahl-905344	Armreif aus Titanstahl	schmuck	20.90	26.90	35	35
+gid://shopify/Product/15500917309825	armreif-aus-naturlicher-weisser-xinjiang-jade-608300	Armreif aus natürlicher, weisser Xinjiang Jade	schmuck	23.90	30.90	50	50
+gid://shopify/Product/16809422061959	armreif-mit-drachen-und-phonix-muster-vergolde-936384	Armreif mit Drachen- und Phönix-Muster vergoldet	schmuck	31.90	41.90	40	40
+gid://shopify/Product/16652070846855	armreif-mit-seilknoten-und-zirkonia-615000	Armreif mit Seilknoten und Zirkonia	schmuck	20.90	26.90	25	25
+gid://shopify/Product/16798288445831	armreif-mit-smaragd-geometrisch-50-60-mm-633536	Armreif mit Smaragd, geometrisch · 50 × 60 mm	schmuck	45.90	59.90	27	27
+gid://shopify/Product/15451922334081	armreif-mit-zirkonia-und-gewinde-design-642113	Armreif mit Zirkonia und Gewinde-Design	schmuck	22.90	29.90	35	35
+gid://shopify/Product/15448898273665	armreif-mit-zirkonia-blutenverschluss-642306	Armreif mit Zirkonia-Blütenverschluss	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15448895881601	armreif-mit-eisblauen-zirkonia-681346	Armreif mit eisblauen Zirkonia	schmuck	36.90	47.90	45	45
+gid://shopify/Product/15448896176513	armreif-mit-gefrosteten-blauen-zirkonia-890498	Armreif mit gefrosteten blauen Zirkonia	schmuck	35.90	46.90	35	35
+gid://shopify/Product/15510930588033	armreif-mit-geometrischen-zirkonia-akzenten-637100	Armreif mit geometrischen Zirkonia-Akzenten	schmuck	25.90	33.90	39	39
+gid://shopify/Product/15448897487233	armreif-mit-mattblauen-zirkonia-312577	Armreif mit mattblauen Zirkonia	schmuck	32.90	42.90	35	35
+gid://shopify/Product/15507835322753	armreif-great-wall-mit-zirkonia-goldfarben-634800	Armreif «Great Wall», goldfarben	schmuck	25.90	33.90	54	54
+gid://shopify/Product/15510920266113	ast-armband-mit-kristallen-617500	Ast-Armband mit Kristallen	schmuck	26.90	34.90	40	40
+gid://shopify/Product/16801916518791	asymmetrisches-perlenarmband-28c416	Asymmetrisches Perlenarmband	schmuck	26.90	34.90	20	20
+gid://shopify/Product/15504189129089	atlantis-proportion-armreif-603700	Atlantis Proportion Armreif	schmuck	31.90	41.90	90	90
+gid://shopify/Product/16801990410631	austrian-blue-crystal-925-silberarmband-eb523c	Austrian Blue Crystal 925 Silberarmband	schmuck	33.90	43.90	24	24
+gid://shopify/Product/15453951164801	barock-perlen-fur-schmuck-602700	Barock-Perlen für Schmuck · 500 Stück	schmuck	23.90	30.90	220	220
+gid://shopify/Product/15453725327745	barocker-haarband-trend-887808	Barocker Haarband-Trend	schmuck	22.90	29.90	143	151
+gid://shopify/Product/15454078108033	barockperlen-ohrhanger-set-2621f7	Barockperlen-Ohrhänger-Set	schmuck	27.90	35.90	60	80
+gid://shopify/Product/15491384770945	bernstein-armband-im-freiform-609000	Bernstein-Armband im Freiform	schmuck	26.90	34.90	30	40
+gid://shopify/Product/16604855239047	bionischer-fisch-schlusselanhanger-628400	Bionischer Fisch-Schlüsselanhänger	schmuck	25.90	33.90	40	40
+gid://shopify/Product/16604849734023	birnenformige-brosche-634400	Birnenförmige Brosche	schmuck	30.90	39.90	20	20
+gid://shopify/Product/15521461862785	black-skull-and-bone-armband-608900	Black Skull And Bone Armband	schmuck	27.90	35.90	100	100
+gid://shopify/Product/15512287773057	blumen-armband-mit-zirkonia-633000	Blumen Armband mit Zirkonia	schmuck	25.90	33.90	21	21
+gid://shopify/Product/15512245010817	blumen-armreif-set-619200	Blumen Armreif-Set	schmuck	25.90	33.90	55	55
+gid://shopify/Product/15448898208129	blumen-armreif-mit-zirkonia-schnalle-379842	Blumen-Armreif mit Zirkonia-Schnalle	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15507830735233	blumen-armreif-offen-602100	Blumen-Armreif offen	schmuck	25.90	33.90	50	50
+gid://shopify/Product/16604848750983	blumige-kupferbrosche-mit-gelbdiamant-630900	Blumen-Brosche aus Kupfer mit gelbem Schmuckstein	schmuck	29.90	38.90	25	25
+gid://shopify/Product/15507833684353	blumen-kleeblatt-armband-fur-damen-618700	Blumen-Kleeblatt-Armband für Damen	schmuck	25.90	33.90	17	17
+gid://shopify/Product/15449117753729	blumen-ohrringe-im-chinesischen-stil-484033	Blumen-Ohrringe im chinesischen Stil	schmuck	26.90	34.90	55	55
+gid://shopify/Product/15449117884801	blumen-ohrringe-mit-strass-perlen-358914	Blumen-Ohrringe mit Strass & Perlen	schmuck	24.90	32.90	55	55
+gid://shopify/Product/15448902893953	blumen-ohrringe-mit-zirkonia-036481	Blumen-Ohrringe mit Zirkonia	schmuck	24.90	32.90	55	55
+gid://shopify/Product/15448901386625	blumen-ohrstecker-mit-strass-perlen-058113	Blumen-Ohrstecker mit Strass & Perlen	schmuck	32.90	42.90	55	55
+gid://shopify/Product/15487313183105	blumen-schmuckarmband-615400	Blumen-Schmuckarmband	schmuck	32.90	42.90	25	25
+gid://shopify/Product/16806534545799	blumenbrosche-aus-sterlingsilber-64-mm-ecd420	Blumenbrosche aus Sterlingsilber 64 mm	schmuck	35.90	46.90	57	57
+gid://shopify/Product/16604847669639	blumenkorb-brosche-mit-strass-622900	Blumenkorb-Brosche mit Strass	schmuck	31.90	41.90	70	70
+gid://shopify/Product/15452688318849	blumenvielfalt-zirkonia-armband-elegant-225410	Blumenvielfalt Zirkonia Armband Elegant	schmuck	28.90	37.90	45	45
+gid://shopify/Product/15508400800129	bohemia-kristall-armband-612500	Bohemia Kristall Armband	schmuck	25.90	33.90	50	50
+gid://shopify/Product/15510920659329	bohemian-perlenohrringe-leicht-elegant-639900	Bohemian Ohrringe im Vintage-Stil – Silber, filigran	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15508405911937	bohemian-tiger-eye-armband-601600	Bohemian Tiger Eye Armband	schmuck	26.90	34.90	45	45
+gid://shopify/Product/15517430448513	boho-armband-mit-naturstein-und-glasperlen-633300	Boho Armband mit Naturstein und Glasperlen	schmuck	27.90	35.90	70	70
+gid://shopify/Product/15508405748097	boho-armband-mit-naturstein-geflochten-623300	Boho Armband mit Naturstein – geflochten	schmuck	26.90	34.90	35	35
+gid://shopify/Product/15509355823489	boho-armband-mit-naturlichen-kristallperlen-604600	Boho Armband mit natürlichen Kristallperlen	schmuck	28.90	37.90	40	40
+gid://shopify/Product/15509355659649	boho-armband-aus-reisperlen-und-edelstahl-624300	Boho-Armband aus Reisperlen und Edelstahl	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15508424917377	boho-armband-mit-turkis-design-631600	Boho-Armband mit Türkis-Design	schmuck	26.90	34.90	27	27
+gid://shopify/Product/15524882416001	breites-edelstahlarmband-fur-damen-631400	Breites Edelstahlarmband für Damen	schmuck	27.90	35.90	43	58
+gid://shopify/Product/15509387936129	breites-hohles-armband-fur-damen-603700	Breites hohles Armband für Damen	schmuck	27.90	35.90	40	40
+gid://shopify/Product/15521462223233	breites-unregelmassiges-armband-618400	Breites, unregelmässiges Armband	schmuck	24.90	32.90	121	151
+gid://shopify/Product/16776582234503	brosche-segelboot-mit-perle-messing-612900	Brosche Segelboot mit Perle, Messing	schmuck	27.90	35.90	40	40
+gid://shopify/Product/16776624439687	brosche-strass-rosenbouquet-vergoldet-7-cm-937600	Brosche Strass-Rosenbouquet vergoldet 7 cm	schmuck	20.90	26.90	38	38
+gid://shopify/Product/16799808913799	brosche-weihnachtsbaum-60-x-35-mm-474560	Brosche Weihnachtsbaum · 60 x 35 mm	schmuck	31.90	41.90	45	45
+gid://shopify/Product/16613634408839	brosche-aus-zinklegierung-campus-design-639700	Brosche aus Zinklegierung – Campus-Design	schmuck	63.90	82.90	28	28
+gid://shopify/Product/16615815512455	brosche-in-bogenform-aus-kupfer-mit-strassstei-613100	Brosche in Bogenform aus Kupfer mit Strassstein-Einlage	schmuck	30.90	39.90	60	60
+gid://shopify/Product/16617716547975	brosche-mit-feder-fliege-988672	Brosche mit Feder-Fliege	schmuck	21.90	28.90	170	170
+gid://shopify/Product/16603688927623	brosche-mit-mikro-pave-glanz-vogel-602100	Brosche mit Mikro-Pave-Glanz – Vogel	schmuck	25.90	33.90	22	22
+gid://shopify/Product/16611793011079	brosche-mit-pferde-design-616400	Brosche mit Pferde-Design	schmuck	35.90	46.90	25	25
+gid://shopify/Product/16761833947527	brosche-mit-seidenknoten-und-susswasserperle-5-650944	Brosche mit Seidenknoten und Süsswasserperle 5,5 cm	schmuck	22.90	29.90	30	30
+gid://shopify/Product/16604849176967	brosche-mit-steinbesatz-in-geometrischer-form-632900	Brosche mit Steinbesatz in geometrischer Form	schmuck	27.90	35.90	37	37
+gid://shopify/Product/16767406473607	brosche-mit-zirkonia-und-perle-7-6-cm-276800	Brosche mit Zirkonia und Perle, 7,6 cm	schmuck	28.90	37.90	120	120
+gid://shopify/Product/16800778617223	brosche-mit-goldplattiertem-vogel-mosaik-422400	Brosche mit goldplattiertem Vogel-Mosaik	schmuck	24.90	32.90	32	32
+gid://shopify/Product/16615814660487	broschen-set-mit-perlen-631800	Broschen-Set mit Perlen	schmuck	25.90	33.90	288	288
+gid://shopify/Product/15523907240321	bubble-armband-aus-bronzelegierung-zum-kombini-628000	Bubble Armband aus Bronzelegierung zum Kombinieren	schmuck	21.90	28.90	20	20
+gid://shopify/Product/15467222696321	strassbesetztes-letter-pendant-601900	Buchstaben-Anhänger mit Strass	schmuck	24.90	32.90	55	70
+gid://shopify/Product/15523906814337	buchstaben-armband-aus-edelstahl-604700	Buchstaben-Armband aus Edelstahl	schmuck	24.90	32.90	20	20
+gid://shopify/Product/16615278739847	buchstaben-armband-aus-kupfer-638600	Buchstaben-Armband aus Kupfer	schmuck	20.90	26.90	22	22
+gid://shopify/Product/16604857008519	bulldoggen-taschenanhanger-aus-kunstleder-617200	Bulldoggen-Taschenanhänger aus Kunstleder	schmuck	21.90	28.90	170	170
+gid://shopify/Product/16604850160007	bunte-ganseblumchen-brosche-600500	Bunte Gänseblümchen Brosche	schmuck	31.90	41.90	50	50
+gid://shopify/Product/15520389497217	buntes-armband-im-geometrischen-design-601600	Buntes Armband im geometrischen Design	schmuck	29.90	38.90	24	24
+gid://shopify/Product/15521462157697	buntes-buchstaben-armband-611000	Buntes Buchstaben-Armband	schmuck	22.90	29.90	15	22
+gid://shopify/Product/15460659954049	buntes-herz-zirkonia-tennis-halskette-fur-dame-620900	Buntes Herz Zirkonia Tennis-Halskette für Damen	schmuck	30.90	39.90	30	42
+gid://shopify/Product/15448902402433	c-formige-creolen-mit-zirkonia-689281	C-förmige Creolen mit Zirkonia	schmuck	24.90	32.90	55	55
+gid://shopify/Product/15448901845377	c-formige-ohrringe-mit-strass-zirkonia-449410	C-förmige Ohrringe mit Strass & Zirkonia	schmuck	21.90	28.90	35	35
+gid://shopify/Product/15447886561665	cape-schal-mit-perlen-und-quasten-415106	Cape-Schal mit Perlen und Quasten	schmuck	21.90	28.90	250	250
+gid://shopify/Product/15521325777281	champagner-gold-armband-mit-grunem-herz-609900	Champagner-Gold Armband mit grünem Herz	schmuck	21.90	28.90	24	28
+gid://shopify/Product/15508423901569	charm-armband-mit-zirkonia-623000	Charm-Armband mit Zirkonia	schmuck	27.90	35.90	25	25
+gid://shopify/Product/15510335947137	chic-minimalistisches-avocado-armband-605000	Chic Minimalistisches Avocado Armband	schmuck	29.90	38.90	31	31
+gid://shopify/Product/15452687794561	chic-zirkonia-herz-armband-343617	Chic Zirkonia-Herz Armband	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15448040898945	chiffon-bluse-mit-3d-blumen-und-perlen-637000	Chiffon-Bluse mit 3D-Blumen und Perlen	schmuck	20.90	26.90	160	160
+gid://shopify/Product/15449118048641	chinesische-blumen-ohrringe-mit-emaille-110914	Chinesische Blumen-Ohrringe mit Emaille	schmuck	22.90	29.90	55	55
+gid://shopify/Product/15449117491585	chinesische-blumen-ohrringe-mit-emaille-und-pe-427714	Chinesische Blumen-Ohrringe mit Emaille und Perlen	schmuck	26.90	34.90	55	55
+gid://shopify/Product/15449118114177	chinesische-blumen-ohrringe-mit-strass-perlen-552578	Chinesische Blumen-Ohrringe mit Strass & Perlen	schmuck	24.90	32.90	55	55
+gid://shopify/Product/15448902762881	chinesische-emaille-blumen-ohrringe-mit-perle-800001	Chinesische Emaille Blumen Ohrringe mit Perle	schmuck	30.90	39.90	55	55
+gid://shopify/Product/15503281160577	citrin-armband-mit-fuchs-design-607600	Citrin Armband mit Fuchs-Design	schmuck	33.90	43.90	50	50
+gid://shopify/Product/15501878034817	citrin-und-kristallarmband-625300	Citrin- und Kristallarmband	schmuck	20.90	26.90	40	40
+gid://shopify/Product/15517583147393	color-block-edelstahl-federarmband-609600	Color-Block Edelstahl-Federarmband	schmuck	24.90	32.90	17	38
+gid://shopify/Product/15431606829441	creolen-ohrhanger-cascade-mit-tropfen-gold	Creolen «Cascade» mit Tropfenanhänger in zwei Farben	schmuck	26.90	34.90	25	25
+gid://shopify/Product/15448895095169	crushed-ice-blau-cubic-zirkonia-armreif-803201	Crushed Ice Blau Cubic Zirkonia Armreif	schmuck	28.90	37.90	35	35
+gid://shopify/Product/15500957942145	cuban-armband-mit-blauem-zirkonia-608200	Cuban Armband mit blauem Zirkonia	schmuck	31.90	41.90	50	50
+gid://shopify/Product/16654411039111	cuban-link-armband-aus-edelstahl-in-rosegold-609700	Cuban-Link Armband aus Edelstahl in Roségold	schmuck	24.90	32.90	90	100
+gid://shopify/Product/16797643374983	cubanarmband-19-cm-aus-s925-silber-173824	Cubanarmband 19 cm aus S925-Silber	schmuck	68.90	88.90	50	50
+gid://shopify/Product/15491989832065	diy-dezember-geburtsstein-halskette-601700	DIY Dezember Geburtsstein-Halskette	schmuck	20.90	26.90	20	20
+gid://shopify/Product/15521534083457	diy-armband-mit-herzanhanger-aus-edelstahl-607600	DIY-Armband mit Herzanhänger aus Edelstahl	schmuck	25.90	33.90	18	18
+gid://shopify/Product/15510317334913	damen-armreif-mit-strass-besatz-633800	Damen Armreif mit Strass-Besatz	schmuck	35.90	46.90	40	156
+gid://shopify/Product/15497646178689	damen-geburtsstein-ring-627800	Damen Geburtsstein-Ring	schmuck	20.90	26.90	20	20
+gid://shopify/Product/15524884644225	damen-ring-mit-susswasserperle-637100	Damen Ring mit Süsswasserperle	schmuck	24.90	32.90	20	20
+gid://shopify/Product/15524881695105	damen-zirkon-armband-tropfenform-623200	Damen Zirkon Armband Tropfenform	schmuck	27.90	35.90	25	25
+gid://shopify/Product/15524881432961	damen-armband-mit-kirschen-design-608200	Damen-Armband mit Kirschen-Design	schmuck	24.90	32.90	16	16
+gid://shopify/Product/15524874682753	damen-armband-mit-grunem-strassstein-631200	Damen-Armband mit grünem Strassstein	schmuck	25.90	33.90	46	46
+gid://shopify/Product/15524886675841	damen-ring-mit-rindenstruktur-614700	Damen-Ring mit Rindenstruktur	schmuck	26.90	34.90	20	20
+gid://shopify/Product/15507836993921	18k-gold-bicolor-pigstone-ring-616300	Damenring aus Edelstahl, goldfarben, mit Strasssteinen	schmuck	24.90	32.90	13	13
+gid://shopify/Product/15525489541505	damenring-mit-zirkon-einlage-601900	Damenring mit Zirkon-Einlage	schmuck	24.90	32.90	30	30
+gid://shopify/Product/15491103916417	damenring-mit-zirkonia-geometrisch-616600	Damenring mit Zirkonia, Geometrisch	schmuck	71.90	92.90	25	25
+gid://shopify/Product/15449590825345	damenring-mit-gelbem-strassstein-448130	Damenring mit gelbem Strassstein	schmuck	36.90	47.90	20	20
+gid://shopify/Product/16603689746823	dekorative-schleifenbrosche-617300	Dekorative Schleifenbrosche	schmuck	25.90	33.90	95	95
+gid://shopify/Product/15521257947521	dezentes-silberarmband-mit-susswasserperlen-605800	Dezentes Silberarmband mit Süsswasserperlen	schmuck	29.90	38.90	49	49
+gid://shopify/Product/15523906486657	diamantarmband-mit-galaxie-design-628300	Diamantarmband mit Galaxie-Design	schmuck	25.90	33.90	32	32
+gid://shopify/Product/15452688384385	diamantformiges-zirkonia-armband-mit-ethereale-313089	Diamantförmiges Zirkonia-Armband mit etherealem Glanz	schmuck	26.90	34.90	35	35
+gid://shopify/Product/15452688253313	diamantformiges-zirkonia-armband-minimalistisc-052674	Diamantförmiges Zirkonia-Armband, minimalistisch, verspielt	schmuck	30.90	39.90	55	55
+gid://shopify/Product/16604852748679	donut-auto-anhanger-fur-ruckspiegel-615000	Donut Auto-Anhänger für Rückspiegel	schmuck	25.90	33.90	65	65
+gid://shopify/Product/15449117032833	dopamine-halskette-mit-seestern-design-106049	Dopamine Halskette mit Seestern-Design	schmuck	34.90	45.90	50	50
+gid://shopify/Product/15520301744513	doppelarmband-fur-frauen-mit-ot-verschluss-627500	Doppelarmband für Frauen mit OT-Verschluss	schmuck	25.90	33.90	19	19
+gid://shopify/Product/15510930686337	doppelarmband-mit-naturstein-und-metallkette-639000	Doppelarmband mit Naturstein und Metallkette	schmuck	27.90	35.90	14	14
+gid://shopify/Product/15512244584833	doppelketten-armband-mit-kirschbluten-design-615200	Doppelketten-Armband mit Kirschblüten-Design	schmuck	27.90	35.90	25	25
+gid://shopify/Product/16615227916679	doppellagige-fischgrat-halskette-aus-edelstahl-613900	Doppellagige Fischgrät-Halskette aus Edelstahl	schmuck	20.90	26.90	45	75
+gid://shopify/Product/16603690762631	doppellagige-fusskette-aus-edelstahl-627400	Doppellagige Fusskette aus Edelstahl	schmuck	25.90	33.90	25	25
+gid://shopify/Product/16603690926471	doppellagige-fusskette-mit-zirkon-anhanger-603500	Doppellagige Fusskette mit Zirkon-Anhänger	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15524885856641	doppellagiger-ring-mit-blumenmuster-619400	Doppellagiger Ring mit Blumenmuster	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15524699963777	doppellagiges-armband-mit-herzanhanger-607800	Doppellagiges Armband mit Herzanhänger	schmuck	25.90	33.90	80	80
+gid://shopify/Product/16615315865991	doppellagiges-armband-set-627800	Doppellagiges Armband-Set	schmuck	31.90	41.90	18	26
+gid://shopify/Product/15497644671361	doppelschlange-armband-aus-titanstahl-639700	Doppelschlange Armband aus Titanstahl	schmuck	22.90	29.90	115	115
+gid://shopify/Product/15449117589889	doppelseitige-perlmutt-ear-cuffs-old-money-sty-448002	Doppelseitige Perlmutt Ear Cuffs – Old Money Style	schmuck	26.90	34.90	55	55
+gid://shopify/Product/15508401226113	doppelstrang-armband-aus-lapislazuli-637900	Doppelstrang-Armband aus Lapislazuli	schmuck	25.90	33.90	35	35
+gid://shopify/Product/15449594691969	doppelter-schmetterlingsring-571330	Doppelter Schmetterlingsring	schmuck	21.90	28.90	20	20
+gid://shopify/Product/15524967907713	dornen-armband-aus-titanstahl-619800	Dornen-Armband aus Titanstahl	schmuck	51.90	66.90	60	60
+gid://shopify/Product/15521661321601	drachenkopf-armband-im-retro-stil-635000	Drachenkopf-Armband im Retro-Stil	schmuck	28.90	37.90	65	65
+gid://shopify/Product/15454894424449	drehbare-schmuckbox-mit-kette-628300	Drehbare Schmuckbox mit Kette	schmuck	24.90	32.90	270	270
+gid://shopify/Product/16798301323655	drehring-mit-kirschbluten-design-in-rosegold-858304	Drehring mit Kirschblüten-Design in Roségold	schmuck	28.90	37.90	22	22
+gid://shopify/Product/15525489443201	dreistufiger-ring-18k-vergoldeter-edelstahl-607000	Dreistufiger Ring, vergoldeter Edelstahl	schmuck	25.90	33.90	14	14
+gid://shopify/Product/15509347139969	dunnes-armband-aus-italienischem-echtleder-133184	Dünnes Armband aus italienischem Echtleder	schmuck	22.90	29.90	30	30
+gid://shopify/Product/15487313707393	edelstahl-armband-615500	Edelstahl Armband	schmuck	23.90	30.90	50	120
+gid://shopify/Product/15431537066369	edelstahl-armreif-couleur-verstellbar-gold	Edelstahl-Armreif «Couleur» · verstellbar, Gold	schmuck	29.90	38.90	17	17
+gid://shopify/Product/15501882622337	edelstahl-carbonfaser-armbander-fur-paare-609500	Edelstahl-Carbonfaser-Armbänder für Paare	schmuck	21.90	28.90	69	69
+gid://shopify/Product/16604855665031	edelstahl-projektions-schlusselanhanger-632900	Edelstahl-Projektions-Schlüsselanhänger	schmuck	27.90	35.90	20	20
+gid://shopify/Product/15512290558337	edelstahl-zirkonring-snake-611100	Edelstahl-Zirkonring "Snake"	schmuck	25.90	33.90	13	13
+gid://shopify/Product/15509386264961	edelstahlarmband-mit-weissen-zirkonen-612900	Edelstahlarmband mit weissen Zirkonen	schmuck	26.90	34.90	15	15
+gid://shopify/Product/15447586144641	edelstahlring-mit-buchstaben-616300	Edelstahlring mit Buchstaben	schmuck	20.90	26.90	40	40
+gid://shopify/Product/15508406075777	edelstahlring-mit-farbblock-design-625200	Edelstahlring mit Farbblock-Design	schmuck	25.90	33.90	14	14
+gid://shopify/Product/15449591382401	edler-padparadscha-ring-mit-marquise-schliff-890562	Edler Padparadscha-Ring mit Marquise-Schliff	schmuck	34.90	45.90	20	20
+gid://shopify/Product/15521324925313	edles-armband-im-instagram-stil-625200	Edles Armband im Instagram-Stil	schmuck	24.90	32.90	30	31
+gid://shopify/Product/15509386363265	edles-tennis-armband-mit-schwarzen-zirkonia-624900	Edles Tennis-Armband mit schwarzen Zirkonia	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15448895390081	eisblau-zirkonia-armreif-946945	Eisblau Zirkonia Armreif	schmuck	30.90	39.90	35	35
+gid://shopify/Product/15452688417153	eisblauer-zirkonia-armband-415425	Eisblauer Zirkonia-Armband	schmuck	39.90	51.90	45	45
+gid://shopify/Product/15509362049409	elastisches-perlenarmband-set-5-teilig-629700	Elastisches Perlenarmband-Set (5-teilig)	schmuck	27.90	35.90	45	45
+gid://shopify/Product/15449595543937	elegante-cz-halskette-839234	Elegante CZ-Halskette	schmuck	20.90	26.90	35	35
+gid://shopify/Product/15449117983105	elegante-emaille-ohrringe-mit-blumenmuster-719809	Elegante Emaille-Ohrringe mit Blumenmuster	schmuck	24.90	32.90	55	55
+gid://shopify/Product/15448902107521	elegante-kristall-ohrringe-mit-lila-blumen-598721	Elegante Kristall-Ohrringe mit lila Blumen	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15448902599041	elegante-kristallbluten-ohrringe-018753	Elegante Kristallblüten-Ohrringe	schmuck	22.90	29.90	55	55
+gid://shopify/Product/15512291312001	elegante-ohrringe-mit-schmetterling-und-schlei-613800	Elegante Ohrringe mit Schmetterling und Schleife	schmuck	24.90	32.90	28	28
+gid://shopify/Product/15473053696385	elegante-schleifen-ohrringe-613600	Elegante Schleifen-Ohrringe	schmuck	21.90	28.90	65	65
+gid://shopify/Product/15448599986561	eleganter-bleistiftrock-mit-perlenstickerei-601500	Eleganter Bleistiftrock mit Perlenstickerei	schmuck	25.90	33.90	390	440
+gid://shopify/Product/15512290001281	eleganter-fingerring-mit-strasssteinen-603000	Eleganter Fingerring mit weissen Steinen	schmuck	27.90	35.90	12	12
+gid://shopify/Product/15458792472961	eleganter-herrenarmreif-mit-zirkonia-604500	Eleganter Herrenarmreif mit Zirkonia	schmuck	26.90	34.90	18	30
+gid://shopify/Product/15523907436929	eleganter-lebensbaum-armreif-fur-damen-608000	Eleganter Lebensbaum-Armreif für Damen	schmuck	25.90	33.90	42	42
+gid://shopify/Product/15517584982401	eleganter-marquise-ring-mit-zirkonia-606900	Eleganter Marquise-Ring mit Zirkonia	schmuck	25.90	33.90	15	15
+gid://shopify/Product/15517584851329	eleganter-onyx-ring-verstellbar-638400	Eleganter Onyx-Ring, verstellbar	schmuck	26.90	34.90	34	34
+gid://shopify/Product/15449594659201	eleganter-rock-anhanger-ring-987906	Eleganter Rock-Anhänger-Ring	schmuck	21.90	28.90	20	20
+gid://shopify/Product/15500959613313	eleganter-unisex-ring-aus-wolframkarbid-607600	Eleganter Unisex-Ring aus Wolframkarbid	schmuck	21.90	28.90	28	35
+gid://shopify/Product/15453623910785	eleganter-valentinstag-ring-im-quadrat-design-636800	Eleganter Valentinstag-Ring im Quadrat-Design	schmuck	20.90	26.90	15	15
+gid://shopify/Product/15503127347585	eleganter-zirkon-ring-628400	Eleganter Zirkon-Ring	schmuck	21.90	28.90	12	12
+gid://shopify/Product/15448898371969	eleganter-zirkonia-armreif-im-pariser-stil-214786	Eleganter Zirkonia-Armreif im Pariser Stil	schmuck	35.90	46.90	55	55
+gid://shopify/Product/15503282045313	eleganter-zirkonring-fur-den-zeigefinger-601300	Eleganter Zirkonring für den Zeigefinger	schmuck	20.90	26.90	12	12
+gid://shopify/Product/15523179626881	elegantes-orchideen-armband-im-chinesischen-st-628100	Elegantes Orchideen-Armband im chinesischen Stil	schmuck	26.90	34.90	18	18
+gid://shopify/Product/15520389300609	elegantes-zirkon-armband-mit-krone-611200	Elegantes Zirkon Armband mit Krone	schmuck	27.90	35.90	20	20
+gid://shopify/Product/15510920200577	elegantes-zirkonia-armband-mit-herz-design-614600	Elegantes Zirkonia-Armband mit Herz-Design	schmuck	26.90	34.90	18	18
+gid://shopify/Product/15508400275841	eleganz-in-perlen-armband-mit-quadratischen-sp-613400	Eleganz in Perlen: Armband mit quadratischen Spacern	schmuck	25.90	33.90	20	20
+gid://shopify/Product/16604850585991	emaille-schmetterlingsbrosche-fur-damen-606400	Emaille-Schmetterlingsbrosche für Damen	schmuck	26.90	34.90	18	18
+gid://shopify/Product/15452688449921	european-american-zircon-herz-armband-luxus-ar-299330	European American Zircon Herz Armband Luxus Armreif Damen	schmuck	30.90	39.90	35	35
+gid://shopify/Product/15453725262209	europaisch-amerikanischer-prinzessin-trauring-641664	Europäisch-Amerikanischer Prinzessin-Trauring	schmuck	22.90	29.90	23	23
+gid://shopify/Product/15452602892673	ewiger-rosen-schmuck-166400	Ewiger Rosen-Schmuck	schmuck	24.90	32.90	470	470
+gid://shopify/Product/15448901058945	exquisite-zirkon-ohrhanger-korean-style-450946	Exquisite Zirkon Ohrhänger Korean Style	schmuck	35.90	46.90	55	55
+gid://shopify/Product/15448892834177	exquisites-zirkonia-herz-armreif-im-western-st-473153	Exquisites Zirkonia Herz Armreif im Western-Stil	schmuck	32.90	42.90	36	36
+gid://shopify/Product/15496427209089	faltbarer-diamant-kombinationsring-619600	Faltbarer Diamant-Kombinationsring	schmuck	22.90	29.90	35	35
+gid://shopify/Product/16604856156551	faltbarer-make-up-spiegel-mit-tasche-633100	Faltbarer Make-up-Spiegel mit Tasche	schmuck	26.90	34.90	52	52
+gid://shopify/Product/15509387870593	farbblock-armband-aus-edelstahl-624900	Farbblock-Armband aus Edelstahl	schmuck	25.90	33.90	21	26
+gid://shopify/Product/15510317695361	farbenfroher-seepferdchen-ring-604300	Farbenfroher Seepferdchen-Ring	schmuck	27.90	35.90	23	23
+gid://shopify/Product/15466918510977	federschmuck-ohrringe-626700	Federschmuck-Ohrringe	schmuck	21.90	28.90	20	20
+gid://shopify/Product/15448077533569	festival-bustier-mit-bunten-perlen-621700	Festival Bustier mit bunten Perlen	schmuck	25.90	33.90	275	275
+gid://shopify/Product/15517430710657	filigranes-armband-im-vintage-stil-607700	Filigranes Armband im Vintage-Stil	schmuck	25.90	33.90	41	41
+gid://shopify/Product/15517581508993	filigranes-armband-mit-hohl-design-und-hetian-618100	Filigranes Armband mit Hohl-Design und Hetian Jade	schmuck	26.90	34.90	33	33
+gid://shopify/Product/16734413717895	fliegender-fisch-brosche-aus-weisskupfer-586240	Fliegender Fisch Brosche aus Weisskupfer	schmuck	22.90	29.90	100	100
+gid://shopify/Product/15510333489537	flying-saucer-armreif-fur-damen-610700	Flying Saucer Armreif für Damen	schmuck	26.90	34.90	70	70
+gid://shopify/Product/15448900993409	franzosische-vintage-premium-ohrstecker-301634	Französische Vintage Premium Ohrstecker	schmuck	30.90	39.90	45	45
+gid://shopify/Product/15452688089473	franzosisches-blumenverschluss-cz-armband-401793	Französisches Blumenverschluss CZ-Armband	schmuck	30.90	39.90	55	55
+gid://shopify/Product/15448896864641	franzosisches-ovales-zirkon-armband-703873	Französisches ovales Zirkon-Armband	schmuck	36.90	47.90	55	55
+gid://shopify/Product/15449478922625	frischer-susswasserperlen-schmuck-616384	Frischer Süsswasserperlen-Schmuck	schmuck	20.90	26.90	35	35
+gid://shopify/Product/15501877412225	fruktformiges-citrin-armband-622200	Fruktformiges Citrin-Armband	schmuck	23.90	30.90	30	30
+gid://shopify/Product/15473422369153	fuchsohr-haarschmuck-615200	Fuchsohr-Haarschmuck	schmuck	24.90	32.90	270	270
+gid://shopify/Product/15523180740993	funkelnder-zirkon-kreuzring-im-retro-stil-626100	Funkelnder Zirkon-Kreuzring im Retro-Stil	schmuck	29.90	38.90	34	34
+gid://shopify/Product/15517583540609	funkelndes-armband-mit-naturstein-621000	Funkelndes Armband mit Naturstein	schmuck	29.90	38.90	70	70
+gid://shopify/Product/16615214907783	funkelndes-blumen-armband-fur-damen-601200	Funkelndes Blumen-Armband für Damen	schmuck	24.90	32.90	34	34
+gid://shopify/Product/15520389726593	funkelndes-quasten-armband-mit-zirkon-stern-611100	Funkelndes Quasten-Armband mit Zirkon-Stern	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15521600700801	funkelndes-zirkon-armband-offen-621500	Funkelndes Zirkon Armband, offen	schmuck	25.90	33.90	28	28
+gid://shopify/Product/15449117950337	facherformige-doppelstreifen-huggie-hoops-176962	Fächerförmige Doppelstreifen Huggie Hoops	schmuck	20.90	26.90	20	20
+gid://shopify/Product/16733438443911	g45-schlusselanhanger-1-4-massstab-634100	G45 Schlüsselanhänger 1:4 Massstab	schmuck	23.90	30.90	60	60
+gid://shopify/Product/15508424819073	gau-box-armband-mit-goldfaden-drehung-628800	Gau Box Armband mit Goldfaden-Drehung	schmuck	25.90	33.90	31	31
+gid://shopify/Product/15468387664257	geburtsstein-ring-624700	Geburtsstein Ring	schmuck	24.90	32.90	10	10
+gid://shopify/Product/15471536177537	geburtsstein-ring-dezember-606900	Geburtsstein Ring Dezember	schmuck	20.90	26.90	28	28
+gid://shopify/Product/15496427340161	geburtsstein-ring-mit-zirkonia-627400	Geburtsstein Ring mit Zirkonia	schmuck	21.90	28.90	25	25
+gid://shopify/Product/15421167108481	geburtsstein-armband-pois-zarte-kette-mit-steinen	Geburtsstein-Armband «Pois» · zarte Kette mit Steinen	schmuck	24.90	32.90	20	27
+gid://shopify/Product/15495191495041	geburtsstein-blumenring-fur-mutter-625500	Geburtsstein-Blumenring für Mütter	schmuck	21.90	28.90	20	20
+gid://shopify/Product/15476163740033	geburtsstein-ring-mit-zirkonia-einlage-633800	Geburtsstein-Ring mit Zirkonia-Einlage	schmuck	20.90	26.90	20	20
+gid://shopify/Product/15496542454145	geflochtenes-armband-aus-titanstahl-627000	Geflochtenes Armband aus Titanstahl	schmuck	21.90	28.90	32	32
+gid://shopify/Product/15524001218945	geflochtenes-armband-mit-kordel-design-620600	Geflochtenes Armband mit Kordel-Design	schmuck	27.90	35.90	20	20
+gid://shopify/Product/15512241766785	geflochtenes-armband-mit-rautenmuster-615000	Geflochtenes Armband mit Rautenmuster	schmuck	25.90	33.90	60	60
+gid://shopify/Product/15524882710913	geflochtenes-armband-mit-rotem-faden-630200	Geflochtenes Armband mit rotem Faden	schmuck	26.90	34.90	12	12
+gid://shopify/Product/15508404928897	geflochtenes-doppelstrang-kristall-armband-604400	Geflochtenes Doppelstrang Kristall Armband	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15523179528577	geflochtenes-doppelstrang-armband-fur-paare-610900	Geflochtenes Doppelstrang-Armband für Paare	schmuck	24.90	32.90	31	40
+gid://shopify/Product/15524882088321	geflochtenes-herz-armband-mit-bunten-steinen-613100	Geflochtenes Herz-Armband mit bunten Steinen	schmuck	27.90	35.90	30	30
+gid://shopify/Product/15508424130945	geflochtenes-lederarmband-mit-edelstahl-628500	Geflochtenes Lederarmband mit Edelstahl	schmuck	21.90	28.90	50	50
+gid://shopify/Product/15509362966913	geflochtenes-lederarmband-mit-hufeisen-schnall-639500	Geflochtenes Lederarmband mit Hufeisen-Schnalle	schmuck	21.90	28.90	28	28
+gid://shopify/Product/15521533919617	geflochtenes-edelstahl-lederarmband-632300	Geflochtenes Lederarmband mit Unendlichkeitszeichen	schmuck	21.90	28.90	50	50
+gid://shopify/Product/15508424491393	geflochtenes-retro-armband-mit-onyx-perlen-624600	Geflochtenes Retro-Armband mit Onyx-Perlen	schmuck	25.90	33.90	48	48
+gid://shopify/Product/15448609816961	gehakelter-bikini-wickelrock-mit-perlen-413122	Gehäkelter Bikini-Wickelrock mit Perlen	schmuck	20.90	26.90	160	160
+gid://shopify/Product/15521257619841	geometrische-metall-disc-layered-halskette-602400	Geometrische Metall-Disc Layered Halskette	schmuck	25.90	33.90	90	115
+gid://shopify/Product/15449117327745	geometrische-ohrstecker-fur-damen-566529	Geometrische Ohrstecker für Damen	schmuck	20.90	26.90	30	30
+gid://shopify/Product/15493347017089	geometrischer-kunstharz-ring-616200	Geometrischer Kunstharz-Ring	schmuck	27.90	35.90	15	15
+gid://shopify/Product/15449594855809	geometrischer-titanium-stahl-halsketten-anhang-616400	Geometrischer Titanium-Stahl-Halsketten-Anhänger mit schwarzem Zircon	schmuck	21.90	28.90	15	15
+gid://shopify/Product/15448896995713	geometrischer-zirkon-armreif-320770	Geometrischer Zirkon-Armreif	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15503127609729	geometrischer-zirkonia-ring-fur-frauen-603700	Geometrischer Zirkonia-Ring für Frauen	schmuck	24.90	32.90	15	15
+gid://shopify/Product/15509359198593	geometrisches-armband-mit-farbigen-natursteine-602500	Geometrisches Armband mit farbigen Natursteinen	schmuck	27.90	35.90	25	25
+gid://shopify/Product/16793699877255	geometrisches-edelstahlarmband-18k-vergoldet-623900	Geometrisches Edelstahlarmband 18K-Vergoldet	schmuck	20.90	26.90	39	39
+gid://shopify/Product/15510317564289	geometrisches-holzarmband-im-punk-stil-604800	Geometrisches Holzarmband im Punk-Stil	schmuck	25.90	33.90	56	56
+gid://shopify/Product/15504009691521	geometrisches-retro-armband-603600	Geometrisches Retro-Armband	schmuck	29.90	38.90	35	35
+gid://shopify/Product/15448899420545	geometrisches-schmuck-set-aus-titanstahl-611700	Geometrisches Schmuck-Set aus Titanstahl	schmuck	26.90	34.90	70	70
+gid://shopify/Product/15453622993281	geometrisches-schmuckset-mit-kubischen-zirkoni-098113	Geometrisches Schmuckset mit Zirkonia – Halskette & Armband	schmuck	43.90	56.90	50	50
+gid://shopify/Product/16607162466695	geometrisches-schneeflocken-armband-617900	Geometrisches Schneeflocken-Armband	schmuck	27.90	35.90	35	35
+gid://shopify/Product/15448895684993	geometrisches-zirkon-armband-296194	Geometrisches Zirkon-Armband	schmuck	33.90	43.90	35	35
+gid://shopify/Product/15507829162369	geometrisches-zirkon-armband-im-retro-stil-619200	Geometrisches Zirkon-Armband im Retro-Stil	schmuck	24.90	32.90	23	23
+gid://shopify/Product/15448898306433	geometrisches-zirkon-armband-18k-vergoldet-310146	Geometrisches Zirkon-Armband, vergoldet	schmuck	36.90	47.90	55	55
+gid://shopify/Product/15448895553921	geometrisches-zirkonia-armband-733825	Geometrisches Zirkonia Armband	schmuck	35.90	46.90	55	55
+gid://shopify/Product/15523180020097	gestreifter-natursteinring-fur-damen-604801	Gestreifter Natursteinring für Damen	schmuck	25.90	33.90	14	14
+gid://shopify/Product/15521661845889	gewickeltes-armband-mit-drei-lagen-und-achat-628200	Gewickeltes Armband mit drei Lagen und Achat	schmuck	26.90	34.90	39	39
+gid://shopify/Product/15510336078209	ghost-head-armband-set-aus-edelstahl-619700	Ghost Head Armband-Set aus Edelstahl	schmuck	27.90	35.90	90	90
+gid://shopify/Product/15448897225089	glacier-blue-zirkonia-armreif-436546	Glacier Blue Zirkonia Armreif	schmuck	37.90	48.90	35	35
+gid://shopify/Product/15449592365441	glaskunst-ring-mit-fruchtemuster-639500	Glaskunst Ring mit Früchtemuster	schmuck	35.90	46.90	15	15
+gid://shopify/Product/16776580465031	glasperlen-brosche-mit-14k-vergoldeter-nadel-805120	Glasperlen-Brosche mit 14K vergoldeter Nadel	schmuck	53.90	69.90	23	23
+gid://shopify/Product/15453622894977	glattes-armband-luxus-ring-mit-premium-textur-063426	Glattes Armband & Luxus-Ring mit Premium-Textur	schmuck	20.90	26.90	30	30
+gid://shopify/Product/15509355921793	glanzendes-vintage-armband-mit-zirkonia-620200	Glänzendes Vintage Armband mit Kreis aus Kupferlegierung	schmuck	26.90	34.90	40	40
+gid://shopify/Product/15500600476033	glucksbringer-armband-607100	Glücksbringer-Armband	schmuck	65.90	84.90	80	80
+gid://shopify/Product/15501883965825	gold-name-armband-626500	Gold-Name-Armband	schmuck	20.90	26.90	20	20
+gid://shopify/Product/15500113641857	gold-schmuckring-635600	Gold-Schmuckring	schmuck	24.90	32.90	30	30
+gid://shopify/Product/15448899387777	goldfarbene-muschel-halskette-fur-frauen-604800	Goldfarbene Muschel-Halskette für Frauen	schmuck	27.90	35.90	30	30
+gid://shopify/Product/16615347519879	goldfarbener-ring-aus-wolframstahl-mit-zirkoni-602700	Goldfarbener Ring aus Wolframstahl mit Zirkonia	schmuck	28.90	37.90	15	15
+gid://shopify/Product/16803168551303	gothic-skeleton-panzerarmband-aus-titanstahl-450304	Gothic Skeleton Panzerarmband aus Titanstahl	schmuck	22.90	29.90	100	100
+gid://shopify/Product/15521388134785	gradient-armband-mit-zirkonia-pave-617700	Gradient Armband mit Zirkonia-Pavé	schmuck	30.90	39.90	44	44
+gid://shopify/Product/15448899092865	gradient-schwan-multicolor-zirkon-armreif-342850	Gradient Schwan Multicolor Zirkon Armreif	schmuck	33.90	43.90	55	55
+gid://shopify/Product/15448899551617	halskette-mit-zirkonia-kreuzanhanger-624578	Halskette mit Zirkonia-Kreuzanhänger	schmuck	31.90	41.90	30	30
+gid://shopify/Product/15448900567425	halskette-mit-gewebtem-vierblattrigem-kleeblat-613500	Halskette mit gewebtem vierblättrigem Kleeblatt	schmuck	25.90	33.90	15	15
+gid://shopify/Product/15448899846529	halskette-mit-naturlichem-violettem-kristallan-623900	Halskette mit natürlichem, violettem Kristallanhänger	schmuck	28.90	37.90	64	64
+gid://shopify/Product/15493828379009	halskette-mit-runden-strasssteinen-und-perlen-626200	Halskette mit runden Strasssteinen und Perlen	schmuck	20.90	26.90	18	23
+gid://shopify/Product/16615232110983	halskette-oder-armband-aus-edelstahl-601300	Halskette oder Armband aus Edelstahl	schmuck	22.90	29.90	39	88
+gid://shopify/Product/16615816003975	halskette-und-armband-aus-edelstahl-mit-zirkon-600700	Halskette und Armband aus Edelstahl mit Zirkonia	schmuck	34.90	45.90	80	80
+gid://shopify/Product/15460659593601	halskette-und-armband-mit-strasssteinen-623000	Halskette und Armband mit Strasssteinen	schmuck	28.90	37.90	43	67
+gid://shopify/Product/15431607452033	halskette-rosee-kristall-tropfen-silber	Halskette «Rosée» · Kristall-Tropfen, Silber	schmuck	29.90	38.90	23	23
+gid://shopify/Product/15512242389377	handgefertigte-halskette-oder-armband-635300	Handgefertigte Halskette oder Armband	schmuck	23.90	30.90	25	30
+gid://shopify/Product/16753776198023	handgefertigte-perlenbrosche-vintage-029184	Handgefertigte Perlenbrosche Vintage	schmuck	31.90	41.90	60	60
+gid://shopify/Product/15458765373825	handgefertigte-texturierte-hohlhalskette-628000	Handgefertigte Texturierte Hohlhalskette	schmuck	22.90	29.90	22	63
+gid://shopify/Product/15510316417409	handgefertigtes-armband-mit-zuckerrohrblatt-mu-633800	Handgefertigtes Armband mit Zuckerrohrblatt-Muster	schmuck	27.90	35.90	40	40
+gid://shopify/Product/16607160271239	handgefertigtes-edelstahl-lederarmband-621900	Handgefertigtes Edelstahl-Lederarmband	schmuck	22.90	29.90	50	50
+gid://shopify/Product/16801914585479	handgefertigtes-holzarmband-ethnischer-stil-d5a7dc	Handgefertigtes Holzarmband – Ethnischer Stil	schmuck	21.90	28.90	270	270
+gid://shopify/Product/15449117065601	handgemachte-dopamin-halskette-mit-geometrisch-999298	Handgemachte Dopamin-Halskette mit geometrischen Perlen	schmuck	21.90	28.90	35	35
+gid://shopify/Product/15508402536833	handgemachtes-armband-mit-susswasserperlen-600600	Handgemachtes Armband mit Süsswasserperlen	schmuck	27.90	35.90	25	25
+gid://shopify/Product/15508424655233	handgemachtes-lederarmband-mit-herz-und-geomet-616800	Handgemachtes Lederarmband mit Herz- und Geometrie-Elementen	schmuck	23.90	30.90	42	42
+gid://shopify/Product/15509386461569	handgemachtes-quastenarmband-mit-kunstperlen-624900	Handgemachtes Quastenarmband mit Kunstperlen	schmuck	26.90	34.90	100	100
+gid://shopify/Product/15510317269377	handgemachtes-mehrlagiges-holzperlenarmband-631700	Handgemachtes mehrlagiges Holzperlenarmband	schmuck	25.90	33.90	74	74
+gid://shopify/Product/16798060347783	handgewebtes-herz-armband-3-lederbander-013376	Handgewebtes Herz-Armband, 3 Lederbänder	schmuck	21.90	28.90	45	45
+gid://shopify/Product/15509355594113	handgewobenes-amulett-armband-fur-paare-613700	Handgewobenes Amulett-Armband für Paare	schmuck	25.90	33.90	40	40
+gid://shopify/Product/15508405420417	handgewobenes-armband-mit-susswasserperle-622000	Handgewobenes Armband mit Süsswasserperle	schmuck	25.90	33.90	40	40
+gid://shopify/Product/15502531199361	handgewobenes-lederarmband-mit-herz-detail-626000	Handgewobenes Lederarmband mit Herz-Detail	schmuck	21.90	28.90	45	45
+gid://shopify/Product/15510317433217	handgewobenes-outdoor-armband-618900	Handgewobenes Outdoor-Armband	schmuck	26.90	34.90	40	40
+gid://shopify/Product/16769365868935	handtasche-aus-rattan-mit-kette-671700	Handtasche aus Rattan mit Kette	schmuck	31.90	41.90	462	462
+gid://shopify/Product/15517431136641	hao-stone-herzring-fur-damen-625000	Hao Stone Herzring für Damen	schmuck	31.90	41.90	12	14
+gid://shopify/Product/15502182056321	helles-jadeit-friedensanhanger-armband-607800	Helles Jadeit-Friedensanhänger Armband	schmuck	21.90	28.90	30	30
+gid://shopify/Product/15512290263425	herren-ring-aus-edelstahl-mit-schlangen-design-616400	Herren Ring aus Edelstahl mit Schlangen-Design	schmuck	25.90	33.90	19	19
+gid://shopify/Product/15520389169537	herren-tennis-armband-mit-zirkonia-sternen-612000	Herren Tennis-Armband mit Zirkonia-Sternen	schmuck	24.90	32.90	23	27
+gid://shopify/Product/15521661452673	herren-lederarmband-mit-geometrischem-muster-617300	Herren-Lederarmband mit geometrischem Muster	schmuck	22.90	29.90	34	38
+gid://shopify/Product/15510336536961	herrenarmband-mit-zirkonia-3mm-603200	Herrenarmband mit Zirkonia, 3mm	schmuck	36.90	47.90	74	86
+gid://shopify/Product/16652088541575	herrenring-aus-wolframkarbid-mit-zirkonia-612000	Herrenring aus Wolframkarbid mit Zirkonia	schmuck	24.90	32.90	18	18
+gid://shopify/Product/15524874813825	herz-und-kreuz-paararmbander-608700	Herz- und Kreuz-Paararmbänder	schmuck	24.90	32.90	17	17
+gid://shopify/Product/16617719398791	herz-anhanger-fur-taschen-601700	Herz-Anhänger für Taschen	schmuck	38.90	50.90	100	100
+gid://shopify/Product/15520389366145	herz-armband-aus-synthetischem-opal-634800	Herz-Armband aus synthetischem Opal	schmuck	26.90	34.90	20	20
+gid://shopify/Product/15448899158401	herz-armreif-mit-zirkonia-im-western-stil-744770	Herz-Armreif mit Zirkonia im Western-Stil	schmuck	36.90	47.90	45	45
+gid://shopify/Product/15448900370817	herz-halskette-mit-ot-verschluss-603700	Herz-Halskette mit OT-Verschluss	schmuck	25.90	33.90	45	45
+gid://shopify/Product/16733585015175	herz-kokon-schmetterlingsbrosche-599488	Herz-Kokon Schmetterlingsbrosche	schmuck	39.90	51.90	30	30
+gid://shopify/Product/15524001055105	herz-quasten-armband-616400	Herz-Quasten-Armband	schmuck	25.90	33.90	26	31
+gid://shopify/Product/15448899256705	herz-ring-set-verstellbar-917186	Herz-Ring-Set, verstellbar	schmuck	36.90	47.90	40	40
+gid://shopify/Product/15453119414657	herz-schmuck-set-798018	Herz-Schmuck-Set	schmuck	22.90	29.90	50	50
+gid://shopify/Product/15448900010369	herzanhanger-aus-rhodiniertem-edelstahl-605000	Herzanhänger aus rhodiniertem Edelstahl	schmuck	25.90	33.90	15	15
+gid://shopify/Product/15483935949185	herzanhanger-mit-kristall-402304	Herzanhänger mit Kristall	schmuck	23.90	30.90	348	359
+gid://shopify/Product/15454383866241	herzanhanger-mit-liebesbrief-617700	Herzanhänger mit Liebesbrief	schmuck	21.90	28.90	195	195
+gid://shopify/Product/16803244900743	herzarmband-aus-vergoldetem-kupfer-689024	Herzarmband aus vergoldetem Kupfer	schmuck	26.90	34.90	158	158
+gid://shopify/Product/15524001350017	herzarmband-mit-strass-und-emaille-616200	Herzarmband mit Strass und Emaille	schmuck	26.90	34.90	45	45
+gid://shopify/Product/15520299024769	herzarmband-mit-zirkonia-steinen-603000	Herzarmband mit Zirkonia-Steinen	schmuck	26.90	34.90	18	18
+gid://shopify/Product/16654371127687	herzfoto-armband-mit-geburtsstein-605900	Herzfoto-Armband mit Geburtsstein	schmuck	21.90	28.90	40	40
+gid://shopify/Product/16611793830279	herzformige-rot-agate-brosche-625500	Herzförmige Rot-Agate-Brosche	schmuck	24.90	32.90	45	45
+gid://shopify/Product/15524700062081	herzformiges-armband-mit-rain-flower-steinperl-632300	Herzförmiges Armband mit Rain Flower Steinperlen	schmuck	29.90	38.90	36	36
+gid://shopify/Product/15455228100993	herzperlen-halskette-616800	Herzperlen-Halskette	schmuck	22.90	29.90	270	270
+gid://shopify/Product/15517431431553	herzring-mit-moissanit-und-zirkonia-621500	Herzring mit Moissanit und Zirkonia	schmuck	33.90	43.90	13	15
+gid://shopify/Product/15501883113857	hetian-jade-armband-602200	Hetian Jade-Armband	schmuck	46.90	60.90	22	40
+gid://shopify/Product/15453672276353	hip-hop-kreuz-anhanger-mit-kubanische-kette-ve-021633	Hip Hop Kreuz-Anhänger mit Kubanische Kette, veredelt mit Zirkonia	schmuck	20.90	26.90	30	30
+gid://shopify/Product/15521535197569	hip-hop-armband-mit-zirkonia-und-farbigen-stei-601000	Hip-Hop Armband mit Zirkonia und farbigen Steinen	schmuck	31.90	41.90	35	39
+gid://shopify/Product/15521388659073	hip-hop-armband-mit-blauen-zirkonen-622300	Hip-Hop Armband mit blauen Zirkonen	schmuck	33.90	43.90	32	60
+gid://shopify/Product/15491602481537	hip-hop-armband-und-ring-set-im-cuban-link-sti-600400	Hip-Hop Armband- und Ring-Set im Cuban-Link-Stil	schmuck	22.90	29.90	45	45
+gid://shopify/Product/15521389773185	hip-hop-cuban-armband-aus-edelstahl-620900	Hip-Hop Cuban Armband aus Edelstahl	schmuck	30.90	39.90	50	75
+gid://shopify/Product/15502145225089	hip-hop-cuban-link-halskette-und-armband-fur-h-606900	Hip-Hop Cuban-Link Halskette und Armband für Herren	schmuck	36.90	47.90	105	238
+gid://shopify/Product/15467038900609	hip-hop-ring-mit-zirkonia-636100	Hip-Hop Ring mit Zirkonia	schmuck	27.90	35.90	31	40
+gid://shopify/Product/15500667912577	hip-hop-tennisarmband-633100	Hip-Hop Tennisarmband	schmuck	20.90	26.90	25	33
+gid://shopify/Product/15500525306241	hip-hop-armband-mit-farbigem-zirkon-fur-herren-601000	Hip-Hop-Armband mit farbigem Zirkon für Herren	schmuck	34.90	45.90	40	40
+gid://shopify/Product/16770826273159	hip-hop-stil-schmuckarmband-fur-manner-4c4c9c	Hip-Hop-Stil Schmuckarmband für Männer	schmuck	36.90	47.90	100	100
+gid://shopify/Product/15453724803457	hotan-wei-nephrit-ziegenfett-rundperle-armreif-119744	Hotan-Jade Ziegenfett Rundperle Armreif	schmuck	52.90	68.90	25	25
+gid://shopify/Product/15524886020481	hufeisenring-mit-zirkonia-verstellbar-638200	Hufeisenring mit Zirkonia, verstellbar	schmuck	24.90	32.90	13	13
+gid://shopify/Product/15497443115393	iceland-zirkon-armband-mit-sternen-604500	Iceland Zirkon-Armband mit Sternen	schmuck	28.90	37.90	24	24
+gid://shopify/Product/15479007543681	jadeit-titan-armband-im-cuban-stil-611200	Jadeit-Titan-Armband im Cuban-Stil	schmuck	53.90	69.90	45	51
+gid://shopify/Product/15521390887297	jagged-stone-armband-im-boheme-stil-621500	Jagged Stone Armband im Bohème-Stil	schmuck	27.90	35.90	50	50
+gid://shopify/Product/15449178636673	katzenhaar-gedenkanhanger-set-6-teilig-424578	Katzenhaar-Gedenkanhänger-Set, 6-teilig	schmuck	29.90	38.90	64	64
+gid://shopify/Product/15521325351297	kirscharmband-aus-edelstahl-mit-strasssteinen-607100	Kirscharmband aus Edelstahl mit Strasssteinen	schmuck	24.90	32.90	23	23
+gid://shopify/Product/15487316492673	klassischer-schulring-mit-zirkonia-einlagen-628900	Klassischer Schulring mit Zirkonia-Einlagen	schmuck	28.90	37.90	20	20
+gid://shopify/Product/15503282864513	eleganter-sechs-krappen-strassring-fur-damen-624200	Klassischer Sechs-Krappen-Ring für Damen	schmuck	30.90	39.90	12	12
+gid://shopify/Product/15448900895105	koreanische-kristall-ohrringe-mit-lila-blume-249537	Koreanische Kristall-Ohrringe mit lila Blume	schmuck	35.90	46.90	55	55
+gid://shopify/Product/15448902238593	koreanische-kristallblumen-ohrstecker-191361	Koreanische Kristallblumen-Ohrstecker	schmuck	28.90	37.90	35	35
+gid://shopify/Product/15448902533505	koreanische-lila-kristallblumen-ohrstecker-516226	Koreanische Lila Kristallblumen Ohrstecker	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15449117720961	koreanische-luxus-ohrstecker-mit-kristallblume-181761	Koreanische Luxus Ohrstecker mit Kristallblumen	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15448902271361	koreanische-ohrstecker-mit-kristallblume-915713	Koreanische Ohrstecker mit Kristallblume	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15453673947521	koreanische-weiche-damen-ohrstecker-waldstil-m-480450	Koreanische Weiche Damen Ohrstecker, Waldstil mit Zirkonia	schmuck	20.90	26.90	20	20
+gid://shopify/Product/15452687696257	koreanischer-rhombus-zirkonia-armband-626369	Koreanischer Rhombus-Zirkonia-Armband	schmuck	32.90	42.90	55	55
+gid://shopify/Product/16615815840135	kreatives-schlusselanhanger-set-10-stuck-604100	Kreatives Schlüsselanhänger-Set · 10 Stück	schmuck	24.90	32.90	270	270
+gid://shopify/Product/15509358084481	kreuz-tennis-armband-636800	Kreuz Tennis Armband	schmuck	29.90	38.90	30	30
+gid://shopify/Product/15453672571265	kreuz-mehrschicht-halskette-ohrschmuck-713089	Kreuz-Mehrschicht Halskette & Ohrschmuck	schmuck	27.90	35.90	43	43
+gid://shopify/Product/15449595019649	kristall-halskette-mit-troddel-696002	Kristall-Halskette mit Troddel	schmuck	24.90	32.90	36	36
+gid://shopify/Product/15507828441473	kristall-zirkon-armband-im-retro-stil-602100	Kristall-Zirkon-Armband im Retro-Stil	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15497421062529	kubanische-gliederkette-616500	Kubanische Gliederkette	schmuck	30.90	39.90	85	145
+gid://shopify/Product/15521389216129	kubanische-gliederkette-unisex-626600	Kubanische Gliederkette Unisex	schmuck	22.90	29.90	120	250
+gid://shopify/Product/15524699767169	kubanische-gliederkette-mit-strass-45-cm-629400	Kubanische Gliederkette mit Strass, 20 bis 60 cm	schmuck	22.90	29.90	66	165
+gid://shopify/Product/15495129301377	kubanische-gliederkette-mit-strasssteinen-611800	Kubanische Gliederkette mit Strasssteinen	schmuck	78.90	101.90	186	186
+gid://shopify/Product/15496579023233	kupfer-armband-625900	Kupfer Armband	schmuck	35.90	46.90	20	30
+gid://shopify/Product/15508424393089	kupfer-armreif-mit-strasssteinen-629600	Kupfer Armreif mit Strasssteinen	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15448899322241	kupfer-flechtkette-im-vintage-stil-622700	Kupfer-Flechtkette im Vintage-Stil	schmuck	29.90	38.90	79	79
+gid://shopify/Product/15524875338113	kupferarmband-fur-herren-614700	Kupferarmband für Herren	schmuck	28.90	37.90	123	123
+gid://shopify/Product/15524875534721	kupferarmband-im-retro-stil-fur-herren-639500	Kupferarmband im Retro-Stil für Herren	schmuck	25.90	33.90	90	102
+gid://shopify/Product/15509362508161	kupferarmband-mit-bluten-und-blattern-611500	Kupferarmband mit Blüten und Blättern	schmuck	25.90	33.90	18	18
+gid://shopify/Product/15524881039745	kupferarmband-mit-herz-fur-damen-600300	Kupferarmband mit Herz für Damen	schmuck	27.90	35.90	56	68
+gid://shopify/Product/15524880810369	kupferarmband-mit-magneten-621000	Kupferarmband mit Magneten	schmuck	25.90	33.90	45	108
+gid://shopify/Product/15524700389761	kupferarmband-mit-magneten-fur-damen-613200	Kupferarmband mit Magneten für Damen	schmuck	23.90	30.90	48	63
+gid://shopify/Product/15523905962369	kupferarmband-mit-zirkonia-herzblumen-schmette-603500	Kupferarmband mit Zirkonia-Herzblumen-Schmetterling	schmuck	25.90	33.90	27	27
+gid://shopify/Product/15509363556737	kupferbeschichtetes-silberarmband-mit-kreuz-627700	Kupferbeschichtetes Silberarmband mit Kreuz	schmuck	26.90	34.90	31	34
+gid://shopify/Product/15487654920577	kupferring-mit-geburtsstein-fur-damen-615500	Kupferring mit Geburtsstein für Damen	schmuck	20.90	26.90	13	13
+gid://shopify/Product/15497459073409	kupferring-mit-zirkonia-abschluss-saison-604600	Kupferring mit Zirkonia, Abschluss-Saison	schmuck	36.90	47.90	20	20
+gid://shopify/Product/15449076334977	labradorit-engel-flugel-schutzstein-geschenk-707073	Labradorit Engel Flügel – Schutzstein Geschenk	schmuck	37.90	48.90	220	220
+gid://shopify/Product/15448900436353	lange-pulloverkette-mit-xi-anhanger-628500	Lange Pulloverkette mit «Xi»-Anhänger	schmuck	25.90	33.90	30	50
+gid://shopify/Product/15521492304257	layered-armband-halskette-mit-natursteinen-630600	Layered Armband & Halskette mit Natursteinen	schmuck	25.90	33.90	55	55
+gid://shopify/Product/16615276249479	lebensbaum-armband-mit-geburtsstein-anhanger-625000	Lebensbaum Armband mit Geburtsstein-Anhänger	schmuck	20.90	26.90	25	25
+gid://shopify/Product/16604857532807	leder-schlusselanhanger-mit-frucht-motiv-612200	Leder-Schlüsselanhänger mit Frucht-Motiv	schmuck	22.90	29.90	50	50
+gid://shopify/Product/15466918445441	lederarmband-mit-amethyst-619300	Lederarmband mit Amethyst	schmuck	20.90	26.90	70	70
+gid://shopify/Product/15521414939009	lederarmband-mit-lowenkopf-fur-herren-604000	Lederarmband mit Löwenkopf für Herren	schmuck	22.90	29.90	50	50
+gid://shopify/Product/15510920167809	leichte-zirkonia-halskette-im-hip-hop-stil-628700	Leichte Zirkonia-Halskette im Hip-Hop-Stil	schmuck	27.90	35.90	43	43
+gid://shopify/Product/15509388591489	leopard-armreif-mit-strasssteinen-fur-damen-605200	Leopard Armreif mit Strasssteinen für Damen	schmuck	31.90	41.90	70	70
+gid://shopify/Product/15453760586113	leopard-schmuck-set-mit-strass-725056	Leopard-Schmuck-Set mit Strass	schmuck	23.90	30.90	82	82
+gid://shopify/Product/15448900174209	lesehilfe-halskette-mit-holzperlen-083330	Lesehilfe-Halskette mit Holzperlen	schmuck	25.90	33.90	35	35
+gid://shopify/Product/15448897356161	liebesherz-armreif-mit-zirkonia-713345	Liebesherz-Armreif mit Zirkonia	schmuck	36.90	47.90	45	45
+gid://shopify/Product/15448899125633	lila-zirkon-armreif-sweet-cool-style-783745	Lila Zirkon Armreif – Sweet Cool Style	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15493828608385	lilith-s-gaze-halskette-aus-titanstahl-632200	Lilith’s Gaze Halskette aus Titanstahl	schmuck	38.90	50.90	70	70
+gid://shopify/Product/16799808291207	lotus-brosche-aus-silber-mit-turmalin-981632	Lotus-Brosche aus Silber mit Turmalin	schmuck	23.90	30.90	15	15
+gid://shopify/Product/15449595183489	luxuriose-perlen-halskette-865922	Luxuriöse Perlen-Halskette	schmuck	59.90	77.90	35	35
+gid://shopify/Product/15500652577153	luxurioses-6-mm-blau-glasur-armband-626900	Luxuriöses 6 mm Blau-Glasur-Armband	schmuck	20.90	26.90	27	51
+gid://shopify/Product/15493499978113	moy-retro-bad-girl-halskette-615700	MOY Retro Bad-Girl Halskette	schmuck	20.90	26.90	59	59
+gid://shopify/Product/15523180446081	mabe-perlenring-sternenhimmel-blau-621600	Mabe Perlenring «Sternenhimmel Blau»	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15512243601793	machinelike-gold-herrenarmband-mit-mesh-design-634400	Machinelike Gold Herrenarmband mit Mesh-Design	schmuck	27.90	35.90	57	95
+gid://shopify/Product/15525500256641	magnetarmband-aus-titan-und-edelstahl-621900	Magnetarmband aus Titan und Edelstahl	schmuck	24.90	32.90	33	33
+gid://shopify/Product/15447579525505	magnetarmband-aus-gebursteter-bronze-618000	Magnetarmband aus gebürsteter Bronze	schmuck	21.90	28.90	33	33
+gid://shopify/Product/15524879696257	magnetarmband-aus-rotem-kupfer-fur-damen-627200	Magnetarmband aus rotem Kupfer für Damen	schmuck	22.90	29.90	119	119
+gid://shopify/Product/15509388722561	magnetisches-lebensbaum-kupferarmband-615800	Magnetisches Lebensbaum-Kupferarmband	schmuck	22.90	29.90	50	52
+gid://shopify/Product/15512242061697	magnolienbluten-armreif-im-vintage-design-627800	Magnolienblüten Armreif im Vintage-Design	schmuck	25.90	33.90	18	18
+gid://shopify/Product/16604847210887	lily-of-the-valley-kupferbrosche-grun-622900	Maiglöckchen-Brosche aus Kupfer mit Perlen, Grün	schmuck	29.90	38.90	20	20
+gid://shopify/Product/15449117688193	maillard-vintage-ohrringe-mit-blattform-882753	Maillard Vintage Ohrringe mit Blattform	schmuck	20.90	26.90	35	35
+gid://shopify/Product/15524002169217	malachitring-im-europaischen-stil-612700	Malachitring im europäischen Stil	schmuck	25.90	33.90	14	28
+gid://shopify/Product/15451923382657	mattes-gold-sand-dreifach-armband-633200	Mattes Gold Sand Dreifach-Armband	schmuck	23.90	30.90	52	52
+gid://shopify/Product/15520389235073	mehrfarbiges-edelstein-armband-624700	Mehrfarbiges Edelstein-Armband	schmuck	29.90	38.90	30	30
+gid://shopify/Product/15448077468033	mehrlagige-bunte-perlen-choker-korperkette-622700	Mehrlagige bunte Perlen-Choker-Körperkette	schmuck	27.90	35.90	407	407
+gid://shopify/Product/15523180151169	mehrlagiger-perlen-tassel-ring-618200	Mehrlagiger Perlen-Tassel Ring	schmuck	25.90	33.90	29	29
+gid://shopify/Product/15517584753025	mehrlagiger-titanstahlring-fur-damen-612800	Mehrlagiger Titanstahlring für Damen	schmuck	33.90	43.90	15	15
+gid://shopify/Product/15497420702081	mehrreihiges-minimalist-armband-set-639500	Mehrreihiges Minimalist-Armband-Set	schmuck	23.90	30.90	60	60
+gid://shopify/Product/15506039374209	mehrreihiges-turmalin-armband-639200	Mehrreihiges Turmalin-Armband	schmuck	31.90	41.90	40	40
+gid://shopify/Product/15448711070081	mehrstufiger-tullrock-mit-perlen-und-print-616800	Mehrstufiger Tüllrock mit Perlen und Print	schmuck	24.90	32.90	370	370
+gid://shopify/Product/15494855328129	messing-armband-612500	Messing-Armband · Damen	schmuck	80.90	104.90	80	80
+gid://shopify/Product/15521461666177	metall-armreif-mit-hufeisen-glockenblumen-606200	Metall Armreif mit Hufeisen-Glockenblumen	schmuck	25.90	33.90	86	86
+gid://shopify/Product/15510333882753	mini-bubble-armband-kupfer-vergoldet-606500	Mini Bubble-Armband – Kupfer, vergoldet	schmuck	21.90	28.90	25	25
+gid://shopify/Product/15510920102273	minimalist-marquise-zirkon-armband-626700	Minimalist Marquise Zirkon Armband	schmuck	25.90	33.90	10	10
+gid://shopify/Product/15447586603393	minimalistische-halskette-aus-reinem-kupfer-622200	Minimalistische Halskette aus reinem Kupfer	schmuck	35.90	46.90	76	83
+gid://shopify/Product/15448902992257	minimalistische-geometrische-ohrstecker-288514	Minimalistische geometrische Ohrstecker	schmuck	21.90	28.90	20	20
+gid://shopify/Product/15525489475969	minimalistischer-amethyst-damenring-625900	Minimalistischer Amethyst-Damenring	schmuck	26.90	34.90	20	20
+gid://shopify/Product/15504197321089	minimalistischer-perlen-kristallring-vergoldet-626300	Minimalistischer Perlen-Kristallring, vergoldet	schmuck	20.90	26.90	20	20
+gid://shopify/Product/16615344439687	minimalistischer-ring-aus-silber-mit-geometris-601500	Minimalistischer Ring aus Silber mit geometrischer Form	schmuck	21.90	28.90	12	12
+gid://shopify/Product/16652081463687	minimalistischer-ring-mit-weissem-strasssteine-631000	Minimalistischer Ring mit weissem Strasssteinen	schmuck	39.90	51.90	25	25
+gid://shopify/Product/15453623091585	minimalistischer-koreanischer-damenarmreif-mit-376769	Minimalistischer koreanischer Damenarmreif mit geometrischem Design	schmuck	22.90	29.90	28	28
+gid://shopify/Product/15510920528257	minimalistischer-quadratischer-ring-mit-diaman-628500	Minimalistischer quadratischer Ring mit Strassstein	schmuck	33.90	43.90	15	15
+gid://shopify/Product/15516217901441	minimalistisches-armband-fur-damen-618200	Minimalistisches Armband für Damen	schmuck	33.90	43.90	22	22
+gid://shopify/Product/15510333587841	minimalistisches-armband-im-unregelmassigen-de-611200	Minimalistisches Armband im unregelmässigen Design	schmuck	25.90	33.90	56	56
+gid://shopify/Product/15512245272961	minimalistisches-armband-mit-kette-600300	Minimalistisches Armband mit Kette	schmuck	25.90	33.90	172	202
+gid://shopify/Product/15451923972481	minimalistisches-armreif-set-im-japanisch-kore-351041	Minimalistisches Armreif-Set im japanisch-koreanischen Stil	schmuck	20.90	26.90	35	35
+gid://shopify/Product/15510280667521	minimalistisches-doppelreihen-mesh-armband-612800	Minimalistisches Doppelreihen-Mesh Armband	schmuck	31.90	41.90	34	50
+gid://shopify/Product/15521600602497	minimalistisches-perlenarmband-mit-silbereleme-631900	Minimalistisches Perlenarmband mit Silberelementen	schmuck	25.90	33.90	15	15
+gid://shopify/Product/15449116672385	minimalistisches-ring-set-verstellbar-143617	Minimalistisches Ring-Set, verstellbar	schmuck	20.90	26.90	35	35
+gid://shopify/Product/15495236518273	minimalistisches-unisex-armband-fur-paare-616100	Minimalistisches Unisex-Armband für Paare	schmuck	20.90	26.90	35	55
+gid://shopify/Product/15520301973889	minimalistisches-zirkonia-armband-608800	Minimalistisches Zirkonia-Armband	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15510333948289	minimalistisches-schwarzes-moissanit-tennis-ar-639400	Minimalistisches schwarzes Moissanit Tennis-Armband	schmuck	24.90	32.90	15	17
+gid://shopify/Product/16607161614727	minimalistisches-vergoldetes-armband-fur-damen-605000	Minimalistisches vergoldetes Armband für Damen	schmuck	24.90	32.90	50	50
+gid://shopify/Product/15492131815809	moissanit-ohrclips-mit-gedrehtem-design-624600	Moissanit Huggie-Creolen mit gedrehtem Design	schmuck	28.90	37.90	13	13
+gid://shopify/Product/15477418623361	moissanit-ring-600700	Moissanit Ring · Damen	schmuck	77.90	100.90	15	15
+gid://shopify/Product/16652028182919	moissanit-ring-mit-offener-ringschiene-601100	Moissanit-Ring mit offener Ringschiene	schmuck	25.90	33.90	22	27
+gid://shopify/Product/15521489846657	moissanite-armband-mit-kreis-design-silber-601800	Moissanite Armband mit Kreis-Design (Silber)	schmuck	71.90	92.90	25	25
+gid://shopify/Product/15494855983489	moissanite-tennis-armband-hexagonal-639500	Moissanite Tennis Armband, Hexagonal	schmuck	97.90	126.90	50	50
+gid://shopify/Product/16796988735879	moissaniten-und-diamantarmband-50-punkte-6-kt-293696	Moissaniten- und Diamantarmband – 50 Punkte, 6 kt	schmuck	66.90	86.90	20	20
+gid://shopify/Product/15453999235457	mondformige-perlenohrringe-c5cdff	Mondförmige Perlenohrringe	schmuck	20.90	26.90	24	24
+gid://shopify/Product/15522128494977	multifunktionale-schmuckbox-aus-leder-4d1be9	Multifunktionale Schmuckbox aus Leder	schmuck	23.90	30.90	320	320
+gid://shopify/Product/15453623419265	multikant-stahlkombi-ringset-633800	Multikant-Stahlkombi-Ringset	schmuck	20.90	26.90	20	20
+gid://shopify/Product/16603689582983	muschel-und-susswasserperlenbrosche-618700	Muschel- und Süsswasserperlenbrosche	schmuck	22.90	29.90	25	40
+gid://shopify/Product/15520389202305	muschel-set-halskette-armband-aus-edelstahl-620000	Muschel-Set: Halskette & Armband aus Edelstahl	schmuck	25.90	33.90	12	12
+gid://shopify/Product/15495237239169	muttertags-ring-mit-rohstein-621600	Muttertags-Ring mit Rohstein	schmuck	21.90	28.90	25	25
+gid://shopify/Product/15520389398913	marchenhaftes-armband-mit-susswasserperlen-631200	Märchenhaftes Armband mit Süsswasserperlen	schmuck	27.90	35.90	28	28
+gid://shopify/Product/15525500486017	nagelarmreif-mit-strasssteinen-635800	Nagelarmreif mit Strasssteinen	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15450214662529	natur-agarholz-anhanger-080962	Natur-Agarholz-Anhänger	schmuck	23.90	30.90	300	300
+gid://shopify/Product/15449478955393	naturperlen-kette-489984	Naturperlen Kette	schmuck	20.90	26.90	35	35
+gid://shopify/Product/15512243863937	naturstein-und-lederarmband-607700	Naturstein- und Lederarmband	schmuck	24.90	32.90	60	60
+gid://shopify/Product/15512288133505	naturstein-armband-handgewoben-621500	Naturstein-Armband handgewoben	schmuck	27.90	35.90	45	45
+gid://shopify/Product/15448899879297	naturstein-halskette-im-retro-stil-637300	Naturstein-Halskette im Retro-Stil	schmuck	36.90	47.90	30	30
+gid://shopify/Product/15506707874177	naturstein-ring-im-chinesischen-stil-620500	Naturstein-Ring im chinesischen Stil	schmuck	27.90	35.90	14	14
+gid://shopify/Product/15453724737921	naturliche-diamantformige-su-wasserperlen-647104	Natürliche Diamantförmige Süsswasserperlen	schmuck	36.90	47.90	60	60
+gid://shopify/Product/15449478857089	naturliche-susswasser-perlen-607488	Natürliche Süsswasser-Perlen	schmuck	23.90	30.90	30	30
+gid://shopify/Product/15449478889857	naturliche-susswasserperle-909184	Natürliche Süsswasserperle	schmuck	22.90	29.90	25	25
+gid://shopify/Product/15453724770689	naturliche-su-wasserperle-feine-kette-schmuckm-555712	Natürliche Süsswasserperle feine Kette Schmuckmaterial	schmuck	24.90	32.90	15	15
+gid://shopify/Product/15510930751873	niche-punk-heavy-duty-armband-und-halskette-610200	Niche Punk Heavy-duty Armband und Halskette	schmuck	23.90	30.90	80	160
+gid://shopify/Product/15525499535745	nischen-armband-im-gothic-stil-621500	Nischen-Armband im Gothic-Stil	schmuck	60.90	78.90	90	100
+gid://shopify/Product/15521534443905	nordic-viking-runen-kompass-totem-armband-aus-609200	Nordic Viking Runen Kompass Totem Armband aus Titanstahl	schmuck	34.90	45.90	98	98
+gid://shopify/Product/15501877543297	obsidian-und-rutil-quarz-armband-639900	Obsidian- und Rutil-Quarz-Armband	schmuck	23.90	30.90	30	30
+gid://shopify/Product/15448899486081	ocean-breeze-halskette-und-ohrringe-607900	Ocean Breeze Halskette und Ohrringe	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15525489279361	offener-armreif-im-retro-stil-626300	Offener Armreif im Retro-Stil	schmuck	25.90	33.90	45	45
+gid://shopify/Product/16654434075015	offener-blumenring-mit-steinbesatz-grosse-59-618500	Offener Blumenring mit Steinbesatz, Grösse 5–9	schmuck	35.90	46.90	15	15
+gid://shopify/Product/15507836731777	offener-damenring-aus-edelstahl-goldfarben-oder-silberfarben-638200	Offener Damenring aus Edelstahl, goldfarben oder silberfarben	schmuck	25.90	33.90	15	15
+gid://shopify/Product/15507827294593	offener-manschetten-armreif-aus-titanstahl-628800	Offener Manschetten-Armreif aus Titanstahl	schmuck	25.90	33.90	28	43
+gid://shopify/Product/15508405584257	offenes-armband-aus-edelstahl-im-instagram-sti-637900	Offenes Armband aus Edelstahl im Instagram-Stil	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15431606796673	ohrhanger-fleur-herz-mit-trockenblumen-gold	Ohrhänger «Fleur» · Herz mit Trockenblumen, Gold	schmuck	22.90	29.90	20	20
+gid://shopify/Product/15448902205825	ohrringe-mit-lila-strassbluten-782658	Ohrringe mit lila Strassblüten	schmuck	30.90	39.90	55	55
+gid://shopify/Product/15414270755201	ohrringe-duo-2-fach-tragbar-zirkonia-in-silber-optik	Ohrringe «Duo» · 2-fach tragbar, Zirkonia in Silber-Optik	schmuck	29.90	38.90	18	18
+gid://shopify/Product/15448901714305	ohrringe-korean-style-flower-mit-lila-strass-482113	Ohrringe «Korean Style Flower» mit lila Strass	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15449117622657	ohrringe-blumen-rhinestone-966850	Ohrringe “Blumen-Rhinestone”	schmuck	32.90	42.90	55	55
+gid://shopify/Product/15448901288321	ohrstecker-emaille-blume-mit-strass-perle-084802	Ohrstecker Emaille-Blume mit Strass & Perle	schmuck	32.90	42.90	55	55
+gid://shopify/Product/15460659757441	ohrstecker-subtil-luxurios-stilvoll-612700	Ohrstecker Subtil luxuriös & stilvoll	schmuck	22.90	29.90	50	50
+gid://shopify/Product/15448902369665	old-money-style-ohrklemmen-mit-perlmutt-224514	Old Money Style Ohrringe mit Perlmutt	schmuck	30.90	39.90	55	55
+gid://shopify/Product/15512244224385	ombre-herz-armband-mit-silber-akzenten-610000	Ombre Herz-Armband mit Silber-Akzenten	schmuck	29.90	38.90	60	60
+gid://shopify/Product/16603689451911	orchideen-filigran-brosche-in-lila-636500	Orchideen-Filigran-Brosche in Lila	schmuck	30.90	39.90	18	18
+gid://shopify/Product/16603689025927	orientalische-brosche-aus-seide-und-reisperlen-621200	Orientalische Brosche aus Seide und Reisperlen	schmuck	31.90	41.90	20	20
+gid://shopify/Product/15449118146945	orientalische-emaille-blumenohrringe-mit-perle-938881	Orientalische Emaille-Blumenohrringe mit Perlen	schmuck	28.90	37.90	55	55
+gid://shopify/Product/16799807177095	original-leuchtende-feuerfliegen-brosche-210944	Original leuchtende Feuerfliegen-Brosche	schmuck	22.90	29.90	100	100
+gid://shopify/Product/15503959163265	ovale-damenring-mit-diamant-setting-603200	Ovale Damenring mit Diamant-Setting	schmuck	32.90	42.90	25	25
+gid://shopify/Product/15524876779905	ovale-zirkon-fingerkette-18k-vergoldet-620500	Ovale Zirkon-Fingerkette, vergoldet	schmuck	24.90	32.90	13	13
+gid://shopify/Product/15524001776001	ovaler-zirkonring-639500	Ovaler Zirkonring	schmuck	25.90	33.90	14	14
+gid://shopify/Product/15521534640513	ovales-armband-aus-titanstahl-mit-strasssteinen-626800	Ovales Armband aus Titanstahl mit Strasssteinen	schmuck	25.90	33.90	49	49
+gid://shopify/Product/15448892539265	ovales-armreif-mit-zirkonia-18k-vergoldet-353538	Ovales Armreif mit Zirkonia, vergoldet	schmuck	26.90	34.90	35	35
+gid://shopify/Product/15448894734721	ovales-zirkon-armband-im-franzosischen-stil-019009	Ovales Zirkon-Armband im französischen Stil	schmuck	32.90	42.90	55	55
+gid://shopify/Product/15448892735873	ovales-zirkon-armband-18k-vergoldet-649730	Ovales Zirkon-Armband, vergoldet	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15448896700801	ovales-zirkonia-armband-im-pariser-stil-705410	Ovales Zirkonia Armband im Pariser Stil	schmuck	37.90	48.90	55	55
+gid://shopify/Product/15448896569729	ovales-zirkonia-armband-vergoldet-844737	Ovales Zirkonia-Armband, vergoldet	schmuck	36.90	47.90	55	55
+gid://shopify/Product/15521324433793	ozean-armband-aus-edelstahl-mit-muschel-design-618800	Ozean-Armband aus Edelstahl mit Muschel-Design	schmuck	25.90	33.90	32	32
+gid://shopify/Product/16607161713031	cuban-link-armband-aus-edelstahl-623300	Panzerketten-Armband (Cuban Link) aus Edelstahl	schmuck	25.90	33.90	75	75
+gid://shopify/Product/15509385970049	paracord-armband-mit-wikinger-rune-620500	Paracord Armband mit Wikinger-Rune	schmuck	25.90	33.90	55	65
+gid://shopify/Product/15449589973377	paraiba-tourmalin-ring-mit-strasssteinen-264577	Paraiba-Tourmalin-Ring mit Strasssteinen	schmuck	36.90	47.90	20	20
+gid://shopify/Product/15448896831873	pariser-oval-zirkon-armreif-173633	Pariser Oval Zirkon Armreif	schmuck	33.90	43.90	55	55
+gid://shopify/Product/15429976031617	partner-ring-chain-titanstahl-18k-vergoldet-unisex	Partner-Ring «Chain» · Titanstahl, vergoldet (Unisex)	schmuck	24.90	32.90	18	18
+gid://shopify/Product/15448662442369	patchwork-tassel-fransen-t-shirt-617100	Patchwork Tassel Fransen T-Shirt	schmuck	21.90	28.90	280	350
+gid://shopify/Product/15448835555713	pearl-love-star-kunstliche-nagel-lang-eckig-135362	Pearl Love Star Künstliche Nägel, lang, eckig	schmuck	22.90	29.90	120	120
+gid://shopify/Product/15454078173569	pearlenset-mit-halskette-armband-und-ohrstecke-d5b1ef	Pearlenset mit Halskette, Armband und Ohrstecker	schmuck	21.90	28.90	80	80
+gid://shopify/Product/15453760160129	perlen-haarband-870528	Perlen Haarband · Damen	schmuck	24.90	32.90	70	70
+gid://shopify/Product/15510336143745	perlen-turkis-armband-halskette-611200	Perlen- & Türkis-Armband/Halskette	schmuck	22.90	29.90	14	17
+gid://shopify/Product/15421167042945	perlen-anhanger-coquille-muschel-form-vergoldet	Perlen-Anhänger «Coquille» · Muschel-Form, vergoldet	schmuck	24.90	32.90	20	20
+gid://shopify/Product/15448077762945	perlen-bh-kette-im-resort-stil-603700	Perlen-BH-Kette im Resort-Stil	schmuck	20.90	26.90	253	253
+gid://shopify/Product/15448077697409	perlen-bodychain-neckholder-top-615400	Perlen-Bodychain Neckholder-Top	schmuck	25.90	33.90	366	366
+gid://shopify/Product/16615814627719	perlen-brosche-mit-blumen-design-609400	Perlen-Brosche mit Blumen-Design	schmuck	20.90	26.90	230	230
+gid://shopify/Product/15449478758785	perlen-halskette-aus-su-wasserperlen-615700	Perlen-Halskette aus Süsswasserperlen	schmuck	21.90	28.90	19	19
+gid://shopify/Product/15454036361601	perlen-schmuck-set-e19a37	Perlen-Schmuck-Set	schmuck	20.90	26.90	180	180
+gid://shopify/Product/16801915961735	perlenarmband-aus-einspritzgold-d02fd0	Perlenarmband aus Einspritzgold	schmuck	26.90	34.90	50	50
+gid://shopify/Product/15524000661889	perlenarmband-minimalistisch-613300	Perlenarmband minimalistisch	schmuck	25.90	33.90	15	15
+gid://shopify/Product/15454037148033	perlenarmband-mit-reisan-form-bb0135	Perlenarmband mit Reisan-Form	schmuck	22.90	29.90	70	70
+gid://shopify/Product/15491044868481	perlenarmband-mit-zodiaksteinen-610700	Perlenarmband mit Zodiaksteinen	schmuck	20.90	26.90	40	40
+gid://shopify/Product/15472217194881	perlenarmband-621000	Perlenarmband · Damen	schmuck	20.90	26.90	20	20
+gid://shopify/Product/16758115271047	perlenbrosche-mit-gold-zirkon-akzent-2c70f0	Perlenbrosche mit Gold-Zirkon-Akzent	schmuck	38.90	50.90	180	180
+gid://shopify/Product/15454093312385	perlenhalskette-876607	Perlenhalskette · Damen	schmuck	40.90	52.90	370	370
+gid://shopify/Product/15454036296065	perlenkette-weiss-9d547a	Perlenkette Weiss	schmuck	31.90	41.90	495	495
+gid://shopify/Product/15448899584385	perlenkette-mit-schleifendesign-843650	Perlenkette mit Schleifendesign	schmuck	31.90	41.90	35	35
+gid://shopify/Product/15453724672385	perlenkette-155008	Perlenkette · Damen	schmuck	26.90	34.90	50	50
+gid://shopify/Product/15455792234881	prinzessschliff-ring-mit-mozambik-diamant-silb-622300	Prinzessschliff-Ring mit Mozambik-Diamant, silbergeplättet	schmuck	22.90	29.90	25	25
+gid://shopify/Product/15510316384641	punk-stil-armreif-mit-federverschluss-607800	Punk-Stil Armreif mit Federverschluss	schmuck	25.90	33.90	66	66
+gid://shopify/Product/15453623746945	q520-gesundheitsring-fur-schlaf-herzfrequenz-u-600400	Q520 Gesundheitsring für Schlaf, Herzfrequenz und Sauerstoff	schmuck	72.90	93.90	270	270
+gid://shopify/Product/15516218065281	quadratisches-zirkon-armband-610500	Quadratisches Zirkon-Armband	schmuck	25.90	33.90	31	31
+gid://shopify/Product/15448900239745	rechteckige-ab-glas-kristall-rhinestones-zum-a-890497	Rechteckige AB Glas-Kristall-Rhinestones zum Annähen	schmuck	27.90	35.90	70	110
+gid://shopify/Product/15448897421697	regenbogen-zirkon-armreif-18k-vergoldet-340994	Regenbogen Zirkon Armreif, vergoldet	schmuck	34.90	45.90	45	45
+gid://shopify/Product/15448895259009	regenbogen-armband-mit-zirkonia-18k-vergoldet-869890	Regenbogen-Armband mit Zirkonia, vergoldet	schmuck	32.90	42.90	45	45
+gid://shopify/Product/15508423770497	regenbogenfarbenes-tennis-armband-mit-zirkonia-606700	Regenbogenfarbenes Tennis-Armband mit Zirkonia	schmuck	25.90	33.90	25	25
+gid://shopify/Product/15448587731329	reizvolles-neckholder-kleid-mit-perlen-627400	Reizvolles Neckholder-Kleid mit Perlen	schmuck	31.90	41.90	160	160
+gid://shopify/Product/15512288493953	retro-amethyst-zylinder-armband-638700	Retro Amethyst Zylinder Armband	schmuck	28.90	37.90	50	50
+gid://shopify/Product/16604856615303	retro-anhanger-schlusselanhanger-handgewoben-605500	Retro Anhänger Schlüsselanhänger handgewoben	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15525500551553	retro-armband-aus-edelstahl-627100	Retro Armband aus Edelstahl	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15517582033281	retro-armband-mit-phoenix-stein-oder-aquamarin-631800	Retro Armband mit Phoenix-Stein oder Aquamarin	schmuck	26.90	34.90	13	13
+gid://shopify/Product/15517430153601	retro-armreif-mit-drachenmuster-620600	Retro Armreif mit Drachenmuster	schmuck	26.90	34.90	80	80
+gid://shopify/Product/15448899944833	retro-blumen-schmuckset-628700	Retro Blumen Schmuckset	schmuck	25.90	33.90	91	91
+gid://shopify/Product/15510336209281	retro-dreadlock-armband-mit-quaste-616000	Retro Dreadlock Armband mit Quaste	schmuck	26.90	34.90	28	28
+gid://shopify/Product/15521257259393	retro-fisch-print-armband-set-6-teilig-600900	Retro Fisch-Print Armband-Set (6-teilig)	schmuck	24.90	32.90	117	117
+gid://shopify/Product/15521390330241	retro-flechtarmband-mit-rotem-faden-606100	Retro Flechtarmband mit rotem Faden	schmuck	25.90	33.90	16	16
+gid://shopify/Product/15524967055745	retro-magnetarmband-aus-rotem-bronze-628600	Retro Magnetarmband aus rotem Bronze	schmuck	21.90	28.90	35	50
+gid://shopify/Product/15500960203137	retro-oliven-edelsteinring-mit-ast-design-612000	Retro Oliven-Edelsteinring mit Ast-Design	schmuck	52.90	68.90	12	12
+gid://shopify/Product/15449591644545	retro-paraiba-ring-mit-aquamarin-cz-524802	Retro Paraiba Ring mit Aquamarin CZ	schmuck	22.90	29.90	20	20
+gid://shopify/Product/15517430022529	retro-pfingstrosen-armreif-603000	Retro Pfingstrosen Armreif	schmuck	28.90	37.90	90	90
+gid://shopify/Product/15524701077889	retro-segelarmband-627300	Retro Segelarmband	schmuck	26.90	34.90	22	22
+gid://shopify/Product/15495191101825	retro-armband-mit-blumen-und-runden-perlen-639100	Retro-Armband mit Blumen und runden Perlen	schmuck	21.90	28.90	364	364
+gid://shopify/Product/15521534968193	retro-armband-mit-chinesischem-lotus-620600	Retro-Armband mit chinesischem Lotus	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15502183629185	retro-armband-mit-kunstlichem-opal-616400	Retro-Armband mit künstlichem Opal	schmuck	24.90	32.90	21	21
+gid://shopify/Product/15517430808961	retro-armband-mit-ovalen-linien-605100	Retro-Armband mit ovalen Linien	schmuck	26.90	34.90	35	35
+gid://shopify/Product/15491044770177	retro-kupferarmband-614300	Retro-Kupferarmband	schmuck	22.90	29.90	127	140
+gid://shopify/Product/15521461633409	retro-lederarmband-mit-schnitzereien-632700	Retro-Lederarmband mit Schnitzereien	schmuck	22.90	29.90	55	55
+gid://shopify/Product/15453728309633	retro-muster-kreuzanhanger-608500	Retro-Muster Kreuzanhänger	schmuck	23.90	30.90	12	12
+gid://shopify/Product/15449595707777	retro-ohrhanger-mit-emaille-blumen-066370	Retro-Ohrhänger mit Emaille-Blumen	schmuck	21.90	28.90	55	55
+gid://shopify/Product/15448902959489	rhinestone-crystal-flower-teardrop-ohrringe-888898	Rhinestone Crystal Flower Teardrop Ohrringe	schmuck	22.90	29.90	55	55
+gid://shopify/Product/15448897192321	rhomben-zirkonia-armreif-minimalistisch-elegan-821441	Rhomben Zirkonia Armreif – Minimalistisch & Elegant	schmuck	33.90	43.90	55	55
+gid://shopify/Product/15523180315009	rhombus-kristallring-im-antik-look-621900	Rhombus Kristallring im Antik-Look	schmuck	25.90	33.90	18	18
+gid://shopify/Product/15448897094017	rhombus-zirkon-armband-666882	Rhombus Zirkon Armband	schmuck	36.90	47.90	55	55
+gid://shopify/Product/15448896340353	rhombus-zirkon-armband-fur-damen-090433	Rhombus Zirkon Armband für Damen	schmuck	34.90	45.90	55	55
+gid://shopify/Product/15448893587841	rhombus-zirkonia-armband-594306	Rhombus Zirkonia Armband	schmuck	32.90	42.90	55	55
+gid://shopify/Product/15481805832577	moissanite-crown-ring-627500	Ring im Kronen-Design mit Moissanit	schmuck	40.90	52.90	24	24
+gid://shopify/Product/16615280673159	ring-mit-netzstruktur-632600	Ring mit Netzstruktur	schmuck	20.90	26.90	17	17
+gid://shopify/Product/15524886380929	ring-mit-zirkonia-einlagen-605700	Ring mit Zirkonia-Einlagen	schmuck	21.90	28.90	12	38
+gid://shopify/Product/16798264197511	ring-mit-bunten-rechteckigen-strasssteinen-925-602300	Ring mit bunten rechteckigen Strasssteinen · 925 Silber	schmuck	31.90	41.90	15	15
+gid://shopify/Product/16615309902215	ring-mit-rissigem-eis-design-607700	Ring mit rissigem Eis-Design	schmuck	21.90	28.90	22	22
+gid://shopify/Product/15431609418113	ring-astra-stern-mond-drehbar-verstellbar	Ring «Astra» · Stern & Mond, drehbar & verstellbar	schmuck	22.90	29.90	15	15
+gid://shopify/Product/15524886151553	ring-set-mit-zirkon-und-onyx-610300	Ring-Set mit Zirkon und Onyx	schmuck	25.90	33.90	20	20
+gid://shopify/Product/16776757019015	rosa-gold-brosche-mit-schmetterlings-und-drach-068928	Rosa Gold Brosche mit Schmetterlings- und Drachendesign	schmuck	27.90	35.90	139	139
+gid://shopify/Product/16794647232903	rosenquarz-armband-mit-leder-5-strange-db8eff	Rosenquarz-Armband mit Leder, 5 Stränge	schmuck	20.90	26.90	96	96
+gid://shopify/Product/15449594757505	rubin-diamant-ring-846018	Rubin & Diamant Ring	schmuck	21.90	28.90	20	20
+gid://shopify/Product/16801766113671	ruili-stil-herzform-agate-handgelenkband-b130e3	Ruili-Stil Herzform-Agate-Handgelenkband	schmuck	20.90	26.90	100	100
+gid://shopify/Product/16798273012103	runde-sterling-silber-bangle-17-5-mm-0b1450	Runde Sterling-Silber-Bangle 17,5 mm	schmuck	62.90	81.90	30	30
+gid://shopify/Product/16802139931015	rundes-silberschmuckarmband-mit-moissanite-958784	Rundes Silberschmuckarmband mit Moissanite	schmuck	41.90	54.90	16	16
+gid://shopify/Product/15448894570881	rundes-zirkon-armband-im-vintage-stil-048385	Rundes Zirkon-Armband im Vintage-Stil	schmuck	30.90	39.90	35	35
+gid://shopify/Product/15448896635265	rundes-zirkonia-slider-armband-488065	Rundes Zirkonia Slider Armband	schmuck	34.90	45.90	35	35
+gid://shopify/Product/15484389884289	rucken-schmuckkette-615800	Rücken-Schmuckkette	schmuck	26.90	34.90	87	230
+gid://shopify/Product/16607161680263	satinband-armband-aus-vergoldetem-messing-628200	Satinband-Armband aus vergoldetem Messing	schmuck	26.90	34.90	30	30
+gid://shopify/Product/15448899682689	schlange-kette-mit-perlen-schleifen-anhanger-896514	Schlange-Kette mit Perlen-Schleifen-Anhänger	schmuck	33.90	43.90	30	30
+gid://shopify/Product/15523179757953	schlangen-armband-613800	Schlangen-Armband	schmuck	24.90	32.90	60	60
+gid://shopify/Product/15448899780993	schlangenknochenkette-mit-perlen-187265	Schlangenknochenkette mit Perlen	schmuck	33.90	43.90	30	30
+gid://shopify/Product/15525489115521	schlangenmuster-armband-mit-nieten-610800	Schlangenmuster-Armband mit Nieten	schmuck	39.90	51.90	98	98
+gid://shopify/Product/16603689845127	schleifen-anstecker-mit-anhanger-631100	Schleifen-Anstecker mit Anhänger	schmuck	25.90	33.90	95	95
+gid://shopify/Product/16604845146503	bunny-ear-bow-brooch-in-pink-blau-rosa-634400	Schleifen-Brosche mit Hasenohren, Rosa oder Blau	schmuck	26.90	34.90	95	95
+gid://shopify/Product/16604846784903	cartoon-charakter-brosche-mit-farbvarianten-605900	Schleifen-Brosche mit Strass, Blau-Weiss	schmuck	25.90	33.90	95	95
+gid://shopify/Product/16604846129543	bogen-pin-mit-kronen-glitzer-602000	Schleifen-Brosche mit Strass, Hellblau	schmuck	25.90	33.90	95	95
+gid://shopify/Product/16604848488839	schleifen-brosche-mit-strasssteinen-gold-618000	Schleifen-Brosche mit Strasssteinen, Gold	schmuck	26.90	34.90	23	23
+gid://shopify/Product/16615280214407	schlichter-moissanit-ring-mit-rundschliff-611900	Schlichter Moissanit-Ring mit Rundschliff	schmuck	30.90	39.90	13	13
+gid://shopify/Product/15524001513857	schlichter-ring-mit-ovalem-design-607300	Schlichter Ring mit ovalem Design	schmuck	26.90	34.90	20	20
+gid://shopify/Product/16604854813063	schlusselanhanger-fur-den-gurtel-622400	Schlüsselanhänger für den Gürtel	schmuck	25.90	33.90	31	31
+gid://shopify/Product/16603690533255	schlusselanhanger-mit-mini-aufbewahrungsbox-600500	Schlüsselanhänger mit Mini-Aufbewahrungsbox	schmuck	26.90	34.90	50	50
+gid://shopify/Product/16615815971207	schlusselanhanger-mit-munzbeutel-621600	Schlüsselanhänger mit Münzbeutel	schmuck	20.90	26.90	170	170
+gid://shopify/Product/16733438607751	schlusselanhanger-mit-integriertem-locator-601100	Schlüsselanhänger mit integriertem Locator	schmuck	22.90	29.90	114	114
+gid://shopify/Product/16615815905671	schlusselanhanger-mit-kleinem-kohleball-606700	Schlüsselanhänger mit kleinem Kohleball	schmuck	20.90	26.90	198	198
+gid://shopify/Product/16603690336647	schlusselanhanger-mit-konservierter-blume-631600	Schlüsselanhänger mit konservierter Blume	schmuck	25.90	33.90	45	45
+gid://shopify/Product/16799833358727	schlusselanhanger-paar-mit-sprachfunktion-45-g-020544	Schlüsselanhänger-Paar mit Sprachfunktion · 45 g	schmuck	31.90	41.90	120	120
+gid://shopify/Product/16615815938439	schlusselanhanger-set-mit-12-teilen-12-stuck-600700	Schlüsselanhänger-Set mit 12 Teilen	schmuck	27.90	35.90	320	320
+gid://shopify/Product/16604851896711	schlusseletui-mit-glitzerndem-kurbis-design-621400	Schlüsseletui mit glitzerndem Kürbis-Design	schmuck	25.90	33.90	100	100
+gid://shopify/Product/15431537131905	schmetterling-ohrhanger-papillon-kristall-grun	Schmetterling-Ohrhänger «Papillon» · Kristall, Grün	schmuck	24.90	32.90	15	15
+gid://shopify/Product/16615814758791	schmetterlings-brosche-mit-kristall-einlage-605700	Schmetterlings-Brosche mit Kristall-Einlage	schmuck	36.90	47.90	40	40
+gid://shopify/Product/16800288473479	schmetterlingsbrosche-aus-kupfer-6f8e38	Schmetterlingsbrosche aus Kupfer	schmuck	20.90	26.90	40	40
+gid://shopify/Product/15449117852033	schmuckset-princess-rose-zircon-536577	Schmuckset 'Princess Rose Zircon'	schmuck	30.90	39.90	55	55
+gid://shopify/Product/16615816429959	schmuckset-mit-wassertropfen-anhanger-634400	Schmuckset mit Wassertropfen-Anhänger	schmuck	20.90	26.90	16	16
+gid://shopify/Product/16810463134087	schmuckset-mit-zirkonia-ring-anhanger-und-bros-452608	Schmuckset mit Zirkonia: Ring, Anhänger und Brosche	schmuck	29.90	38.90	48	48
+gid://shopify/Product/16615345815943	schneeflocken-ring-mit-moissanit-623200	Schneeflocken-Ring mit Moissanit	schmuck	29.90	38.90	22	22
+gid://shopify/Product/15453724541313	schrittzahler-ring-mit-herzfrequenz-und-blutsa-616100	Schrittzähler-Ring mit Herzfrequenz- und Blutsauerstoffmessung	schmuck	36.90	47.90	110	110
+gid://shopify/Product/16737960231303	schwarze-bucket-tasche-mit-kette-und-reissvers-611500	Schwarze Bucket-Tasche mit Kette und Reissverschluss	schmuck	25.90	33.90	495	495
+gid://shopify/Product/15454036427137	schwarze-perlenohrringe-cb5bf0	Schwarze Perlenohrringe	schmuck	20.90	26.90	20	20
+gid://shopify/Product/15500404851073	schwarzer-onyx-armband-616500	Schwarzer Onyx-Armband	schmuck	27.90	35.90	70	70
+gid://shopify/Product/16607161647495	schwarzes-lederarmband-mit-wolf-design-602800	Schwarzes Lederarmband mit Wolf-Design	schmuck	22.90	29.90	70	70
+gid://shopify/Product/16792333746567	schwarzes-mehrschicht-lederarmband-fur-herren-933056	Schwarzes Mehrschicht Lederarmband für Herren	schmuck	25.90	33.90	48	48
+gid://shopify/Product/16776634433927	selbstverteidigungs-set-mit-schlusselanhanger-271680	Selbstverteidigungs-Set mit Schlüsselanhänger	schmuck	35.90	46.90	392	392
+gid://shopify/Product/15521534804353	seven-realms-imprint-herrenarmband-628000	Seven Realms Imprint Herrenarmband	schmuck	40.90	52.90	110	110
+gid://shopify/Product/16655515517319	silber-armband-mit-drachenknoten-und-kordel-636900	Silber Armband mit Drachenknoten und Kordel	schmuck	37.90	48.90	50	50
+gid://shopify/Product/16798272848263	silberarmband-aus-925er-sterlingsilber-4e44da	Silberarmband aus 925er Sterlingsilber	schmuck	40.90	52.90	27	27
+gid://shopify/Product/15448902926721	silberne-ohrringe-mit-runder-metallstruktur-un-572481	Silberne Ohrringe mit runder Metallstruktur und Quasten	schmuck	24.90	32.90	66	66
+gid://shopify/Product/15448901452161	silberne-zirkon-ohrringe-mit-quasten-739394	Silberne Zirkon-Ohrringe mit Quasten	schmuck	32.90	42.90	55	55
+gid://shopify/Product/16615338246535	silberner-ring-mit-minimalistischem-design-629300	Silberner Ring mit minimalistischem Design	schmuck	21.90	28.90	20	20
+gid://shopify/Product/15455797576065	silbernes-armband-mit-blauer-perle-630000	Silbernes Armband mit blauer Perle	schmuck	31.90	41.90	13	13
+gid://shopify/Product/16798275633543	silbernes-damen-armband-mit-herz-anhanger-724736	Silbernes Damen-Armband mit Herz-Anhänger	schmuck	23.90	30.90	100	100
+gid://shopify/Product/16800314622343	silbernes-kielarmband-fur-herren-835456	Silbernes Kielarmband für Herren	schmuck	62.90	81.90	60	60
+gid://shopify/Product/15524883071361	silberring-ananas-offen-verstellbar-614600	Silberring Ananas, offen, verstellbar	schmuck	36.90	47.90	13	13
+gid://shopify/Product/16652083495303	silberring-mit-pferdaugen-diamant-636200	Silberring mit Pferdaugen-Diamant	schmuck	36.90	47.90	25	25
+gid://shopify/Product/16652080218503	silberring-mit-wassertropfen-design-622900	Silberring mit Wassertropfen-Design	schmuck	63.90	82.90	29	29
+gid://shopify/Product/16652082643335	silberring-mit-ovalem-zirkonia-633400	Silberring mit ovalem Zirkonia	schmuck	63.90	82.90	32	32
+gid://shopify/Product/15500917604737	sonnen-wukong-armreif-aus-edelstahl-623000	Sonnen-Wukong-Armreif aus Edelstahl	schmuck	40.90	52.90	15	15
+gid://shopify/Product/15521416118657	sonnenblumen-herz-sutra-armreif-offen-624300	Sonnenblumen-Herz-Sutra Armreif (offen)	schmuck	26.90	34.90	50	50
+gid://shopify/Product/15524884349313	sonnenblumen-ring-mit-zirkonia-vergoldet-603100	Sonnenblumen-Ring mit Zirkonia, vergoldet	schmuck	25.90	33.90	12	12
+gid://shopify/Product/15500154732929	stahlarmband-fur-herren-628200	Stahlarmband für Herren	schmuck	22.90	29.90	156	156
+gid://shopify/Product/15491385360769	stahlarmband-mit-tiermotiv-636300	Stahlarmband mit Tiermotiv	schmuck	21.90	28.90	48	48
+gid://shopify/Product/15509357986177	starburst-gold-armband-fur-damen-610700	Starburst Gold Armband für Damen	schmuck	26.90	34.90	20	20
+gid://shopify/Product/15421171859841	statement-ohrringe-dore-geburstetes-gold-quadratisch	Statement-Ohrringe «Doré» · gebürstetes Gold, quadratisch	schmuck	29.90	38.90	25	25
+gid://shopify/Product/15422937760129	statement-ohrringe-onyx-geometrisch-schwarz	Statement-Ohrringe «Onyx» · Geometrisch, Schwarz	schmuck	29.90	38.90	18	18
+gid://shopify/Product/15414271836545	statement-ohrringe-retro-geometrisch-oversized	Statement-Ohrringe «Retro» · geometrisch & oversized	schmuck	22.90	29.90	25	25
+gid://shopify/Product/15431606862209	statement-ohrstecker-etincelle-blute-kristall	Statement-Ohrstecker «Étincelle» · Blüte, Kristall	schmuck	27.90	35.90	25	25
+gid://shopify/Product/16798126309767	sterling-silber-hetian-jade-blattarmband-396864	Sterling Silber – Hetian Jade Blattarmband	schmuck	36.90	47.90	23	23
+gid://shopify/Product/15448900272513	stern-herz-halskette-aus-18k-vergoldetem-stahl-634100	Stern- & Herz-Halskette aus vergoldetem Stahl	schmuck	25.90	33.90	12	16
+gid://shopify/Product/15449595380097	sternenhimmel-halskette-mit-cz-steinen-457538	Sternenhimmel-Halskette mit CZ-Steinen	schmuck	21.90	28.90	30	30
+gid://shopify/Product/15456003883393	sternenring-621800	Sternenring · Damen	schmuck	20.90	26.90	22	22
+gid://shopify/Product/15500959744385	sternzeichen-ring-mit-bunten-zirkonia-aus-silb-604900	Sternzeichen Ring mit bunten Zirkonia aus Silber	schmuck	33.90	43.90	13	13
+gid://shopify/Product/15521324073345	stilvolles-armband-aus-vergoldetem-edelstahl-613000	Stilvolles Armband aus vergoldetem Edelstahl	schmuck	25.90	33.90	47	47
+gid://shopify/Product/15467097817473	strassbesetzte-schlussel-halskette-mit-geschenkbox-628700	Strassbesetzte Schlüssel-Halskette mit Geschenkbox	schmuck	20.90	26.90	110	195
+gid://shopify/Product/15523179364737	strassbesetztes-bestie-armband-607500	Strassbesetztes Bestie Armband	schmuck	25.90	33.90	30	30
+gid://shopify/Product/15520301908353	strassbesetztes-edelstahl-armband-622700	Strassbesetztes Edelstahl-Armband	schmuck	24.90	32.90	17	21
+gid://shopify/Product/15503282569601	strassring-mit-eiskristall-schliff-630800	Strassring mit Eiskristall-Schliff	schmuck	25.90	33.90	15	15
+gid://shopify/Product/15448900960641	susse-lila-kristallbluten-ohrringe-678402	Süsse Lila Kristallblüten-Ohrringe	schmuck	34.90	45.90	55	55
+gid://shopify/Product/15491417702785	susswasserperlen-halskette-630400	Süsswasserperlen-Halskette	schmuck	22.90	29.90	26	50
+gid://shopify/Product/15449594954113	taille-anhanger-aus-titanstahl-245250	Taille-Anhänger aus Titanstahl	schmuck	20.90	26.90	30	30
+gid://shopify/Product/16615803355527	taillenkette-mit-gurtelschnalle-609400	Taillenkette mit Gürtelschnalle	schmuck	20.90	26.90	220	220
+gid://shopify/Product/16615798571399	taillenkette-mit-totenkopf-hand-637500	Taillenkette mit Totenkopf-Hand	schmuck	30.90	39.90	220	220
+gid://shopify/Product/15500156666241	tennis-armband-mit-moissanite-608700	Tennis Armband mit Moissanite	schmuck	76.90	99.90	30	40
+gid://shopify/Product/15494854902145	tennis-armband-mit-4mm-lila-zirkonia-639800	Tennis-Armband mit 4mm lila Zirkonia	schmuck	40.90	52.90	30	30
+gid://shopify/Product/15489580106113	tennis-halskette-mit-zirkonia-einlagen-626800	Tennis-Halskette mit Zirkonia-Einlagen	schmuck	22.90	29.90	67	67
+gid://shopify/Product/16607159845255	tennisarmband-mit-farbigen-glitzersteinen-615600	Tennisarmband mit farbigen Glitzersteinen	schmuck	33.90	43.90	15	15
+gid://shopify/Product/15497443639681	tigerauge-armband-natur-gelb-600100	Tigerauge-Armband Natur Gelb	schmuck	23.90	30.90	30	30
+gid://shopify/Product/16797040083335	tigeraugen-perlenarmband-aus-naturlichem-krist-60a0a9	Tigeraugen-Perlenarmband aus natürlichem Kristall	schmuck	21.90	28.90	60	60
+gid://shopify/Product/16654370668935	tigerstreifen-perlenarmband-aus-lao-shan-tan-614900	Tigerstreifen-Perlenarmband aus Lao Shan Tan	schmuck	25.90	33.90	40	40
+gid://shopify/Product/15468316426625	titan-schmuckkette-616400	Titan Schmuckkette	schmuck	20.90	26.90	250	250
+gid://shopify/Product/15516217999745	titan-armband-mit-unregelmassigem-herz-design-616400	Titan-Armband mit unregelmässigem Herz-Design	schmuck	25.90	33.90	33	33
+gid://shopify/Product/15431537099137	titan-edelstahl-armband-noeud-knoten-anlauffrei-silber	Titan-Edelstahl-Armband «Nœud» · Knoten, anlauffrei Silber	schmuck	26.90	34.90	16	16
+gid://shopify/Product/15516217803137	titan-stahl-armband-mit-zirkonia-knoten-gold-s-627600	Titan-Stahl Armband mit Zirkonia-Knoten, Gold/Silber	schmuck	25.90	33.90	19	19
+gid://shopify/Product/15501883015553	titan-stahlarmband-624400	Titan-Stahlarmband	schmuck	34.90	45.90	85	220
+gid://shopify/Product/15500525207937	titanium-schlange-armreif-620500	Titanium Schlange Armreif	schmuck	20.90	26.90	90	90
+gid://shopify/Product/15500532023681	titanium-schadelarmband-629100	Titanium-Schädelarmband	schmuck	22.90	29.90	167	167
+gid://shopify/Product/16769099268487	titaniumstahl-herzarmband-fur-paare-619800	Titaniumstahl Herzarmband für Paare	schmuck	25.90	33.90	102	102
+gid://shopify/Product/16801703985543	titanstahl-armband-mit-fahrradkette-und-buddha-251328	Titanstahl-Armband mit Fahrradkette und Buddha	schmuck	29.90	38.90	175	175
+gid://shopify/Product/15524881203585	titanstahl-armband-mit-kleeblatt-design-601000	Titanstahl-Armband mit Kleeblatt-Design	schmuck	26.90	34.90	48	48
+gid://shopify/Product/15524000858497	titanstahl-armreif-mit-sternen-und-mond-603000	Titanstahl-Armreif mit Sternen und Mond	schmuck	24.90	32.90	30	30
+gid://shopify/Product/16652033393031	titanstahl-halskette-mit-rundem-anhanger-636400	Titanstahl-Halskette mit rundem Anhänger	schmuck	25.90	33.90	15	50
+gid://shopify/Product/16615330742663	titanstahl-schadelarmband-fur-herren-605000	Titanstahl-Schädelarmband für Herren	schmuck	24.90	32.90	200	200
+gid://shopify/Product/15508424327553	transparentes-aufklappbares-armband-623700	Transparentes, aufklappbares Armband	schmuck	27.90	35.90	40	40
+gid://shopify/Product/16604847899015	traubenbrosche-in-kupfer-mit-zirkon-623000	Traubenbrosche in Kupfer mit Zirkon	schmuck	25.90	33.90	29	29
+gid://shopify/Product/15456074465665	trendiges-titan-armband-mit-skelett-kette-620800	Trendiges Titan-Armband mit Skelett-Kette	schmuck	20.90	26.90	109	109
+gid://shopify/Product/15500113183105	tungsten-ring-620900	Tungsten-Ring	schmuck	24.90	32.90	30	30
+gid://shopify/Product/15455792267649	tungsten-ring-mit-schalen-einlagen-624700	Tungsten-Ring mit Schalen-Einlagen	schmuck	31.90	41.90	18	18
+gid://shopify/Product/15496426455425	turkis-armband-mit-feiner-kette-615400	Türkis Armband mit feiner Kette	schmuck	31.90	41.90	30	30
+gid://shopify/Product/16615217365383	unisex-armband-mit-kettengliedern-633300	Unisex Armband mit Kettengliedern	schmuck	32.90	42.90	57	68
+gid://shopify/Product/16652023529863	unisex-ring-mit-weissem-strassstein-618100	Unisex Ring mit weissem Strassstein	schmuck	31.90	41.90	115	115
+gid://shopify/Product/15512286921089	vana-armreif-set-mit-texturkontrast-603800	Vana Armreif-Set mit Texturkontrast	schmuck	22.90	29.90	31	65
+gid://shopify/Product/16610069545351	verdrehter-ring-mit-steinbesatz-611300	Verdrehter Ring mit Steinbesatz	schmuck	85.90	110.90	23	26
+gid://shopify/Product/15443243598209	vergoldete-halskette-blatt-18k-gold-optik-633400	Vergoldete Halskette «Blatt» · Gold-Optik	schmuck	30.90	39.90	123	123
+gid://shopify/Product/15448902435201	vergoldete-ohrstecker-mit-bunten-strasssteinen-065217	Vergoldete Ohrstecker mit bunten Strasssteinen	schmuck	43.90	56.90	30	30
+gid://shopify/Product/15497646637441	vergoldeter-moissanit-ring-627600	Vergoldeter Moissanit-Ring	schmuck	22.90	29.90	12	15
+gid://shopify/Product/15524875075969	vergoldetes-armband-aus-titanstahl-632000	Vergoldetes Armband aus Titanstahl	schmuck	25.90	33.90	8	8
+gid://shopify/Product/15521322664321	vergoldetes-armband-mit-kugelperlen-627600	Vergoldetes Armband mit Kugelperlen	schmuck	24.90	32.90	20	20
+gid://shopify/Product/15448898437505	vergoldetes-armband-mit-zirkonia-zweilagig-251906	Vergoldetes Armband mit Zirkonia, zweilagig	schmuck	34.90	45.90	45	45
+gid://shopify/Product/15448898109825	vergoldetes-armband-mit-bunten-zirkonia-175681	Vergoldetes Armband mit bunten Zirkonia	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15448897159553	vergoldetes-armband-mit-bunten-zirkonia-ovalen-440578	Vergoldetes Armband mit bunten Zirkonia-Ovalen	schmuck	34.90	45.90	45	45
+gid://shopify/Product/15452688220545	18k-goldverplattetes-cubic-zirconia-geometrisc-626689	Vergoldetes Cubic Zirconia Geometrisches Blumenarmband	schmuck	30.90	39.90	35	35
+gid://shopify/Product/15508401652097	vergoldetes-edelstahl-armband-im-retro-stil-628300	Vergoldetes Edelstahl-Armband im Retro-Stil	schmuck	25.90	33.90	11	13
+gid://shopify/Product/15524700324225	vergoldetes-edelstahl-armband-mit-doppel-schic-608400	Vergoldetes Edelstahl-Armband mit Doppel-Schicht	schmuck	24.90	32.90	17	17
+gid://shopify/Product/15510316319105	vergoldetes-edelstahl-armreif-set-634500	Vergoldetes Edelstahl-Armreif-Set	schmuck	24.90	32.90	30	33
+gid://shopify/Product/15516218032513	vergoldetes-edelstahl-kettenarmband-600500	Vergoldetes Edelstahl-Kettenarmband	schmuck	25.90	33.90	22	22
+gid://shopify/Product/15523179856257	vergoldetes-herzarmband-fur-damen-613900	Vergoldetes Herzarmband für Damen	schmuck	27.90	35.90	19	20
+gid://shopify/Product/15517430579585	vergoldetes-jade-armband-mit-gluckswolken-613000	Vergoldetes Jade Armband mit Glückswolken	schmuck	25.90	33.90	23	23
+gid://shopify/Product/15509361590657	vergoldetes-kreuzarmband-mit-zirkonia-610100	Vergoldetes Kreuzarmband mit Zirkonia	schmuck	21.90	28.90	17	51
+gid://shopify/Product/15521416544641	vergoldetes-messingarmband-mit-pferdemotiv-619500	Vergoldetes Messingarmband mit Pferdemotiv	schmuck	26.90	34.90	45	45
+gid://shopify/Product/15521323024769	vergoldetes-mond-und-sternenarmband-632000	Vergoldetes Mond- und Sternenarmband	schmuck	25.90	33.90	20	20
+gid://shopify/Product/15452687761793	18k-goldplattiertes-oval-zirkonia-armband-mit-129666	Vergoldetes Oval Zirkonia Armband mit Geschenkbox	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15448897683841	vergoldetes-oval-zirkon-armband-652225	Vergoldetes Oval-Zirkon Armband	schmuck	34.90	45.90	45	45
+gid://shopify/Product/15491713761665	vergoldetes-paperclip-armband-aus-edelstahl-603900	Vergoldetes Paperclip Armband aus Edelstahl	schmuck	22.90	29.90	15	15
+gid://shopify/Product/15491103654273	gold-plattierter-papierklammer-armband-631100	Vergoldetes Papierklammer-Armband	schmuck	20.90	26.90	20	20
+gid://shopify/Product/15523907076481	vergoldetes-schlangenketten-armband-613800	Vergoldetes Schlangenketten-Armband	schmuck	25.90	33.90	23	31
+gid://shopify/Product/15506139873665	vergoldetes-titan-halsband-mit-anhanger-628900	Vergoldetes Titan-Halsband mit Anhänger	schmuck	22.90	29.90	69	69
+gid://shopify/Product/15448896962945	vergoldetes-zirkon-armband-doppellagig-270786	Vergoldetes Zirkon-Armband, doppellagig	schmuck	34.90	45.90	55	55
+gid://shopify/Product/15448898961793	18k-vergoldetes-zirkon-perlenarmband-598018	Vergoldetes Zirkon-Perlenarmband	schmuck	35.90	46.90	35	35
+gid://shopify/Product/15448898535809	vergoldetes-zirkonia-armband-geometrisch-729153	Vergoldetes Zirkonia Armband, geometrisch	schmuck	33.90	43.90	35	35
+gid://shopify/Product/15452687991169	18k-goldplattiertes-zirkonia-armband-307202	Vergoldetes Zirkonia-Armband	schmuck	30.90	39.90	45	45
+gid://shopify/Product/15452687860097	18k-goldplattiertes-ovaler-kz-slider-armband-088066	Vergoldetes ovales KZ-Slider-Armband	schmuck	30.90	39.90	45	45
+gid://shopify/Product/15452687827329	18k-gold-fullung-ovaler-zirkon-clip-armband-843778	Vergoldetes ovales Zirkon-Clip-Armband	schmuck	28.90	37.90	45	45
+gid://shopify/Product/15448894046593	vergoldetes-ovales-zirkonia-armreif-886786	Vergoldetes ovales Zirkonia Armreif	schmuck	30.90	39.90	45	45
+gid://shopify/Product/15452687958401	18k-goldplattiertes-ovaler-zirkonia-band-retro-470082	Vergoldetes ovales Zirkonia-Band Retro	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15525489574273	verstellbarer-kristall-blumenring-626300	Verstellbarer Kristall-Blumenring	schmuck	25.90	33.90	20	20
+gid://shopify/Product/16615312916871	verstellbarer-ring-mit-unregelmassiger-textur-637600	Verstellbarer Ring mit unregelmässiger Textur	schmuck	32.90	42.90	15	15
+gid://shopify/Product/15467039064449	verstellbarer-offener-goldring-mit-katzen-desi-636700	Verstellbarer offener Goldring mit Katzen-Design	schmuck	24.90	32.90	12	12
+gid://shopify/Product/15524879401345	verstellbares-armband-aus-titanstahl-608600	Verstellbares Armband aus Titanstahl	schmuck	25.90	33.90	26	26
+gid://shopify/Product/15525499961729	verstellbares-armband-mit-schmetterling-und-ke-603100	Verstellbares Armband mit Schmetterling und Keramik	schmuck	28.90	37.90	20	20
+gid://shopify/Product/15448894275969	verstellbares-armband-mit-bunten-zirkonia-276226	Verstellbares Armband mit bunten Zirkonia	schmuck	33.90	43.90	45	45
+gid://shopify/Product/15448899223937	verstellbares-ring-set-mit-geometrischem-desig-399874	Verstellbares Ring-Set mit geometrischem Design	schmuck	34.90	45.90	50	50
+gid://shopify/Product/15509356052865	verstellbares-schmuckset-fur-damen-625800	Verstellbares Schmuckset für Damen	schmuck	26.90	34.90	45	45
+gid://shopify/Product/15522288664961	verstellbares-wickelarmband-mit-schlangenmuste-626700	Verstellbares Wickelarmband mit Schlangenmuster	schmuck	25.90	33.90	18	18
+gid://shopify/Product/15448893063553	verstellbares-zirkonia-armband-953217	Verstellbares Zirkonia-Armband	schmuck	32.90	42.90	35	35
+gid://shopify/Product/15510316515713	verstellbares-dreilagiges-armband-vergoldet-620700	Verstellbares dreilagiges Armband, vergoldet	schmuck	25.90	33.90	16	16
+gid://shopify/Product/15509386035585	vielseitiges-edelstahl-armband-mit-susswasserp-629400	Vielseitiges Edelstahl Armband mit Süsswasserperlen	schmuck	25.90	33.90	28	28
+gid://shopify/Product/15520301187457	vielseitiges-edelstahl-armband-fur-damen-612300	Vielseitiges Edelstahl-Armband für Damen	schmuck	25.90	33.90	14	14
+gid://shopify/Product/15481889063297	vielseitiges-quasten-set-halskette-ohrringe-609100	Vielseitiges Quasten-Set: Halskette & Ohrringe	schmuck	20.90	26.90	45	50
+gid://shopify/Product/15512242880897	vintage-armband-mit-mohnbluten-design-617800	Vintage Armband mit Mohnblüten-Design	schmuck	24.90	32.90	40	40
+gid://shopify/Product/15521535099265	vintage-armband-mit-echten-steinperlen-617000	Vintage Armband mit echten Steinperlen	schmuck	26.90	34.90	10	10
+gid://shopify/Product/15509363458433	vintage-armband-mit-ineinandergreifenden-diama-625200	Vintage Armband mit ineinandergreifenden Strasssteinen	schmuck	25.90	33.90	20	20
+gid://shopify/Product/16797645209991	vintage-blumenring-aus-925er-sterlingsilber-738432	Vintage Blumenring aus 925er Sterlingsilber	schmuck	26.90	34.90	23	23
+gid://shopify/Product/16733766222215	vintage-brosche-mit-geometrischem-design-in-bl-651904	Vintage Brosche mit geometrischem Design in Blau, Lila, Grün	schmuck	26.90	34.90	35	35
+gid://shopify/Product/15521534280065	vintage-hip-hop-armband-fur-herren-624900	Vintage Hip-Hop Armband für Herren	schmuck	38.90	50.90	77	77
+gid://shopify/Product/15521326432641	vintage-leopard-print-armband-18k-gold-edelsta-632300	Vintage Leopard-Print Armband, vergoldeter Edelstahl	schmuck	24.90	32.90	36	40
+gid://shopify/Product/15448901222785	vintage-ohrringe-silber-nadel-elegant-841665	Vintage Ohrringe Silber-Nadel Elegant	schmuck	29.90	38.90	55	55
+gid://shopify/Product/15448900796801	vintage-ohrstecker-elegant-silbernadel-014210	Vintage Ohrstecker Elegant (Silbernadel)	schmuck	32.90	42.90	45	45
+gid://shopify/Product/15517430284673	vintage-pfingstrosen-armband-fur-damen-605500	Vintage Pfingstrosen Armband für Damen	schmuck	27.90	35.90	88	88
+gid://shopify/Product/15449117524353	vintage-zirkon-ohrringe-mit-quasten-518785	Vintage Zirkon-Ohrringe mit Quasten	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15452687663489	vintage-blumenarmreif-mit-zirkonia-und-blumenv-288449	Vintage-Blumenarmreif mit Zirkonia und Blumenverschluss	schmuck	30.90	39.90	45	45
+gid://shopify/Product/16607161942407	vintage-kupferarmband-sanjie-vajra-617600	Vintage-Kupferarmband mit Vajra-Motiv	schmuck	24.90	32.90	55	55
+gid://shopify/Product/15449595675009	vintage-ohrhanger-mit-zirkon-283649	Vintage-Ohrhänger mit Zirkon	schmuck	20.90	26.90	45	45
+gid://shopify/Product/15448903090561	vintage-ohrringe-sonne-mond-mit-strass-770945	Vintage-Ohrringe Sonne & Mond mit Strass	schmuck	21.90	28.90	30	30
+gid://shopify/Product/15449595969921	vintage-ohrstecker-im-palaststil-453825	Vintage-Ohrstecker im Palaststil	schmuck	21.90	28.90	45	45
+gid://shopify/Product/15453119218049	vintag-ohrstecker-278145	Vintage-Ohrstecker mit Zirkonia-Besatz, silberfarben	schmuck	20.90	26.90	55	55
+gid://shopify/Product/15453760782721	vintage-perlenhalskette-6df396	Vintage-Perlenhalskette	schmuck	20.90	26.90	200	200
+gid://shopify/Product/15520301810049	vintage-stil-metallkette-quasten-armband-617800	Vintage-Stil Metallkette Quasten Armband	schmuck	26.90	34.90	90	90
+gid://shopify/Product/15453671752065	vintageschmuck-kollier-630500	Vintageschmuck-Kollier	schmuck	36.90	47.90	143	152
+gid://shopify/Product/15449479086465	violette-susswasserperlen-120512	Violette Süsswasserperlen	schmuck	36.90	47.90	50	50
+gid://shopify/Product/15490775548289	vollbesetztes-armband-mit-magnetverschluss-622400	Vollbesetztes Armband mit Magnetverschluss	schmuck	22.90	29.90	78	78
+gid://shopify/Product/15508424032641	vulkanstein-lederarmband-mit-blauem-tigerauge-615200	Vulkanstein-Lederarmband mit blauem Tigerauge	schmuck	22.90	29.90	50	50
+gid://shopify/Product/15497442984321	wassertropfen-zirkon-armband-fur-frauen-620500	Wassertropfen Zirkon Armband für Frauen	schmuck	29.90	38.90	22	22
+gid://shopify/Product/15455080644993	wassertropfen-halskette-627900	Wassertropfen-Halskette	schmuck	43.90	56.90	118	118
+gid://shopify/Product/16733473767815	wassertropfchen-brooch-mit-glanzschutz-300352	Wassertröpfchen-Brooch mit Glanzschutz	schmuck	24.90	32.90	40	40
+gid://shopify/Product/15449478824321	weisse-perle-im-kreis-126656	Weisse Perle im Kreis	schmuck	24.90	32.90	15	15
+gid://shopify/Product/15448893227393	western-style-zirkonia-herz-armband-484226	Western Style Zirkonia Herz Armband	schmuck	33.90	43.90	45	45
+gid://shopify/Product/15448898896257	western-style-zirkonia-herz-armreif-270146	Western Style Zirkonia Herz Armreif	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15521461731713	wikinger-wolfsarmband-601400	Wikinger Wolfsarmband	schmuck	25.90	33.90	60	60
+gid://shopify/Product/15506165465473	wolframring-mit-stufenfacetten-und-roter-besch-631500	Wolframring mit Stufenfacetten und roter Beschichtung	schmuck	23.90	30.90	25	25
+gid://shopify/Product/15524884808065	wolframstahl-ring-mit-bambusmuster-610200	Wolframstahl-Ring mit Bambusmuster	schmuck	34.90	45.90	37	37
+gid://shopify/Product/15512290820481	wolframstahl-ring-set-fur-herren-613600	Wolframstahl-Ring-Set für Herren	schmuck	30.90	39.90	20	20
+gid://shopify/Product/15517430972801	wolframstahlring-mit-gold-finish-und-sandstrah-613800	Wolframstahlring mit Gold-Finish und Sandstrahl-Rillen	schmuck	28.90	37.90	25	25
+gid://shopify/Product/15500960563585	wolframstahlring-blauer-meteor-627000	Wolframstahlring “Blauer Meteor”	schmuck	25.90	33.90	15	15
+gid://shopify/Product/15512287445377	ximia-armband-mit-naturstein-wurfelkette-611900	Ximia Armband mit Naturstein-Würfelkette	schmuck	27.90	35.90	60	60
+gid://shopify/Product/15511870275969	zahn-schmuckset-mit-diamant-effekt-602800	Zahn-Schmuckset mit Diamant-Effekt	schmuck	26.90	34.90	90	90
+gid://shopify/Product/15522287944065	zirkon-armband-im-original-design-633200	Zirkon Armband im Original Design	schmuck	25.90	33.90	33	33
+gid://shopify/Product/15448896733569	zirkon-armreif-im-diamant-design-729474	Zirkon Armreif im Diamant-Design	schmuck	36.90	47.90	45	45
+gid://shopify/Product/15448893718913	zirkon-armreif-mit-blumen-schnalle-im-french-s-989442	Zirkon Armreif mit Blumen-Schnalle im French Style	schmuck	28.90	37.90	45	45
+gid://shopify/Product/15509388263809	zirkon-blumen-herz-armband-fur-damen-628400	Zirkon Blumen-Herz Armband für Damen	schmuck	24.90	32.90	20	26
+gid://shopify/Product/15467036967297	zirkon-schmuck-601000	Zirkon Schmuck · Damen	schmuck	20.90	26.90	40	118
+gid://shopify/Product/15523906322817	zirkon-armband-im-japandi-stil-622000	Zirkon-Armband im Japandi-Stil	schmuck	24.90	32.90	15	15
+gid://shopify/Product/15453921182081	zirkon-armband-kreativ-gefasst-613300	Zirkon-Armband kreativ gefasst	schmuck	26.90	34.90	28	28
+gid://shopify/Product/15449118245249	zirkon-blumen-ohrringe-fur-damen-022338	Zirkon-Blumen-Ohrringe für Damen	schmuck	24.90	32.90	55	55
+gid://shopify/Product/15448902828417	zirkon-blumenohrringe-fur-frauen-050562	Zirkon-Blumenohrringe für Frauen	schmuck	26.90	34.90	55	55
+gid://shopify/Product/15448901419393	zirkon-blumenohrringe-im-europaischen-stil-612993	Zirkon-Blumenohrringe im europäischen Stil	schmuck	22.90	29.90	55	55
+gid://shopify/Product/16604858417543	zirkon-fusskette-aus-edelstahl-614600	Zirkon-Fusskette aus Edelstahl	schmuck	24.90	32.90	12	12
+gid://shopify/Product/15448898929025	zirkon-herz-armreif-418242	Zirkon-Herz-Armreif	schmuck	33.90	43.90	35	35
+gid://shopify/Product/15448896438657	zirkon-herzarmband-exquisites-premium-armreif-359810	Zirkon-Herzarmband – Exquisites Premium-Armreif	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15448901124481	zirkon-ohrhanger-im-retro-stil-872577	Zirkon-Ohrhänger im Retro-Stil	schmuck	34.90	45.90	55	55
+gid://shopify/Product/15449117426049	zirkon-ohrringe-im-koreanischen-stil-784705	Zirkon-Ohrringe im koreanischen Stil	schmuck	28.90	37.90	55	55
+gid://shopify/Product/15450838008193	zirkon-perlenarmband-mit-blumen-design-49c4fb	Zirkon-Perlenarmband mit Blumen-Design	schmuck	20.90	26.90	35	35
+gid://shopify/Product/15524002431361	zirkon-ring-zunge-raus-627000	Zirkon-Ring Zunge Raus	schmuck	29.90	38.90	34	34
+gid://shopify/Product/15450855014785	zirkon-schmuckset-mit-quasten-anhanger-673728	Zirkon-Schmuckset mit Quasten-Anhänger	schmuck	59.90	77.90	120	215
+gid://shopify/Product/15448897814913	zirkonia-love-heart-armband-087170	Zirkonia Love Heart Armband	schmuck	37.90	48.90	45	45
+gid://shopify/Product/15524002038145	zirkonia-ring-632100	Zirkonia Ring	schmuck	25.90	33.90	16	16
+gid://shopify/Product/15448898699649	zirkonia-armreif-im-diamant-design-mit-geschen-291138	Zirkonia-Armreif im Diamant-Design mit Geschenkbox	schmuck	35.90	46.90	45	45
+gid://shopify/Product/15443243729281	zirkonia-ohrringe-facher-grun-gold-optik-025280	Zirkonia-Ohrringe «Fächer» Grün · Gold-Optik	schmuck	31.90	41.90	20	20
+gid://shopify/Product/15493883658625	zweiton-armband-618600	Zweiton-Armband · Damen	schmuck	29.90	38.90	94	94
+gid://shopify/Product/15524778836353	ailang-automatikuhr-fur-herren-632296	Ailang Automatikuhr für Herren	uhr	73.90	95.90	140	140
+gid://shopify/Product/15454641488257	automatic-tourbillon-herrenuhr-600300	Automatic Tourbillon Herrenuhr	uhr	56.90	73.90	170	305
+gid://shopify/Product/15454350279041	automatik-armbanduhr-619200	Automatik Armbanduhr	uhr	32.90	42.90	150	150
+gid://shopify/Product/15454302273921	automatik-mode-herrenuhr-wasserdicht-mechanisc-619000	Automatik Mode Herrenuhr Mechanisch	uhr	56.90	73.90	100	100
+gid://shopify/Product/15454641881473	automatik-armbanduhr-business-multifunktional-614900	Automatik-Armbanduhr Business Multifunktional Herren	uhr	132.90	171.90	170	170
+gid://shopify/Product/16768299925895	automatik-armbanduhr-fur-herren-891a96	Automatik-Armbanduhr für Herren	uhr	32.90	42.90	146	146
+gid://shopify/Product/16766373790087	automatik-armbanduhr-edelstahl-44-mm-002176	Automatik-Armbanduhr, Edelstahl, 44 mm	uhr	31.90	41.90	170	170
+gid://shopify/Product/15454602658177	automatik-herrenuhr-mit-gro-em-zifferblatt-602800	Automatik-Herrenuhr mit grossem Zifferblatt	uhr	45.90	59.90	155	155
+gid://shopify/Product/15454350672257	automatik-hohlgehause-herrenuhr-619700	Automatik-Hohlgehäuse Herrenuhr	uhr	53.90	69.90	170	170
+gid://shopify/Product/15454412669313	automatik-mechanik-modeuhr-wasserdicht-616000	Automatik-Mechanik Modeuhr	uhr	53.90	69.90	100	100
+gid://shopify/Product/15500673220993	automatik-mechanik-luminelle-herrenuhr-mit-sta-408960	Automatik-Mechanik-Luminelle Herrenuhr mit Stahlband	uhr	38.90	50.90	240	240
+gid://shopify/Product/16656725737863	automatik-mechanik-uhr-mit-lederarmband-618400	Automatik-Mechanik-Uhr mit Lederarmband	uhr	101.90	131.90	408	408
+gid://shopify/Product/16754749309319	automatik-mechanische-herrenarmbanduhr-f48a60	Automatik-Mechanische Herrenarmbanduhr	uhr	89.90	115.90	369	369
+gid://shopify/Product/15500673384833	automatik-uhr-mit-zweifach-anzeige-840256	Automatik-Uhr mit Zweifach-Anzeige	uhr	69.90	90.90	165	165
+gid://shopify/Product/15454413980033	automatikarmbanduhr-mit-strassverzierung-herren-617300	Automatikarmbanduhr mit Strassverzierung Herren	uhr	49.90	64.90	120	120
+gid://shopify/Product/15448906662273	wasserdichte-automatikuhr-fur-herren-626300	Automatikuhr für Herren	uhr	39.90	51.90	120	120
+gid://shopify/Product/15454090002817	automatikuhr-fur-herren-wasserdicht-612000	Automatikuhr für Herren	uhr	75.90	97.90	170	170
+gid://shopify/Product/15506198987137	automatikuhr-fur-herren-mit-saphirglas-und-kalender-729216	Automatikuhr für Herren mit Saphirglas und Kalender	uhr	161.90	208.90	259	269
+gid://shopify/Product/15454413750657	automatikuhr-mit-diamant-design-604600	Automatikuhr mit Diamant-Design	uhr	51.90	66.90	179	179
+gid://shopify/Product/16769396310407	automatikuhr-mit-edelstahl-milanaiseband-056000	Automatikuhr mit Edelstahl-Milanaiseband	uhr	32.90	42.90	135	135
+gid://shopify/Product/15454601314689	automatikuhr-mit-leuchtzifferblatt-629700	Automatikuhr mit Leuchtzifferblatt	uhr	39.90	51.90	190	190
+gid://shopify/Product/15493620302209	wasserdichte-automatikuhr-mit-mondphase-857600	Automatikuhr mit Mondphase	uhr	32.90	42.90	140	140
+gid://shopify/Product/15454602985857	automatikuhr-mit-grossem-zifferblatt-623200	Automatikuhr mit grossem Zifferblatt	uhr	49.90	64.90	155	155
+gid://shopify/Product/16615680606599	automatische-mechanische-armbanduhr-1064b2	Automatische Mechanische Armbanduhr	uhr	68.90	88.90	322	322
+gid://shopify/Product/15454089707905	automatische-mechanische-herrenuhr-doppelseiti-633700	Automatische Mechanische Herrenuhr Doppelseitig Hohl	uhr	52.90	68.90	115	115
+gid://shopify/Product/15493619941761	automatische-mechanische-herrenuhr-sun-moon-st-999168	Automatische Mechanische Herrenuhr Sun Moon Stars	uhr	56.90	73.90	439	439
+gid://shopify/Product/15493717557633	automatische-mechanische-armbanduhr-vintage-213184	Automatische mechanische Armbanduhr Vintage	uhr	59.90	77.90	180	180
+gid://shopify/Product/15496602845569	automatische-mechanische-armbanduhr-aus-316l-e-106752	Automatische mechanische Armbanduhr aus 316L Edelstahl	uhr	106.90	137.90	158	158
+gid://shopify/Product/15499052122497	automatische-mechanische-herrenuhr-wasserdicht-107968	Automatische mechanische Herrenuhr	uhr	44.90	57.90	170	170
+gid://shopify/Product/15509366604161	automatische-mechanische-herrenuhr-778688	Automatische mechanische Herrenuhr	uhr	39.90	51.90	100	100
+gid://shopify/Product/15454601838977	business-herren-edelstahl-mechanische-uhr-620700	Business Herren Edelstahl-Mechanische Uhr	uhr	56.90	73.90	130	130
+gid://shopify/Product/15454414340481	wasserdichte-business-freizeit-automatikuhren-600700	Business-Freizeit Automatikuhren	uhr	59.90	77.90	168	168
+gid://shopify/Product/16615681327495	corgeut-herren-armbanduhr-mit-handaufzug-1f82c7	CORGEUT Herren-Armbanduhr mit Handaufzug	uhr	90.90	117.90	110	110
+gid://shopify/Product/15448908038529	casual-skeleton-automatikuhr-622100	Casual Skeleton Automatikuhr	uhr	31.90	41.90	117	117
+gid://shopify/Product/16615682015623	corgeut-automatikuhr-10bc6d	Corgeut Automatikuhr	uhr	96.90	124.90	120	120
+gid://shopify/Product/15525252399489	corgeut-automatikuhr-mit-lederarmband-2461fc	Corgeut Automatikuhr mit Lederarmband	uhr	109.90	141.90	100	100
+gid://shopify/Product/15506296308097	damen-automatikuhr-mit-silikonband-167616	Damen-Automatikuhr mit Silikonband	uhr	70.90	91.90	140	140
+gid://shopify/Product/15454893670785	doppelseitig-geholt-automatik-herrenuhr-617300	Doppelseitig gehölt Automatik-Herrenuhr	uhr	52.90	68.90	170	170
+gid://shopify/Product/15508447101313	fashion-automatikuhr-fur-damen-269312	Fashion Automatikuhr für Damen	uhr	65.90	84.90	470	470
+gid://shopify/Product/15525196038529	abalone-edelstahl-armband-mit-flachband-14b576	Flaches Edelstahl-Uhrenarmband «Abalone» 6105	uhr	43.90	56.90	110	110
+gid://shopify/Product/15522292597121	flywheel-multifunktionale-automatikuhr-fur-her-d9328b	Flywheel Multifunktionale Automatikuhr für Herren	uhr	42.90	55.90	200	200
+gid://shopify/Product/15522117550465	grmontre-mechanische-automatikuhr-fur-herren-5dc94d	GRMONTRE Mechanische Automatikuhr für Herren	uhr	60.90	78.90	119	119
+gid://shopify/Product/15510340698497	geschenkset-automatikuhr-portemonnaie-und-gurt-494464	Geschenkset: Automatikuhr, Portemonnaie und Gürtel	uhr	35.90	46.90	350	350
+gid://shopify/Product/15449599312257	herren-armband-aus-hochwertigem-rindleder-627900	Handgemachtes Herren-Uhrenarmband aus Rindsleder	uhr	40.90	52.90	123	123
+gid://shopify/Product/15449446187393	wasserdichter-herren-automatik-mechanik-uhren-613900	Herren Automatik-Mechanik Uhren	uhr	44.90	57.90	140	140
+gid://shopify/Product/16656726065543	herren-automatikuhr-628200	Herren Automatikuhr	uhr	39.90	51.90	107	107
+gid://shopify/Product/15448903385473	herren-automatikuhr-skelettiert-609900	Herren Automatikuhr Skelettiert	uhr	39.90	51.90	110	110
+gid://shopify/Product/15522085241217	herren-automatikuhr-im-nostalgischen-skelett-d-fc87e1	Herren Automatikuhr im nostalgischen Skelett-Design	uhr	31.90	41.90	103	103
+gid://shopify/Product/15510340829569	herren-automatikuhr-mit-doppeltem-kalender-944064	Herren Automatikuhr mit Doppeltem Kalender	uhr	36.90	47.90	150	150
+gid://shopify/Product/15454089904513	herren-automatikuhr-mit-hohlraum-656400	Herren Automatikuhr mit Hohlraum	uhr	55.90	72.90	150	150
+gid://shopify/Product/15525480333697	herren-automatikuhr-mit-kalender-184806	Herren Automatikuhr mit Kalender	uhr	44.90	57.90	106	106
+gid://shopify/Product/15448904925569	herren-automatikuhr-mit-lederarmband-623300	Herren Automatikuhr mit Lederarmband	uhr	42.90	55.90	120	120
+gid://shopify/Product/15509391737217	herren-automatikuhr-mit-schwungrad-875200	Herren Automatikuhr mit Schwungrad	uhr	39.90	51.90	116	116
+gid://shopify/Product/15448904270209	herren-automatikuhr-mit-skelett-zifferblatt-621700	Herren Automatikuhr mit Skelett-Zifferblatt	uhr	32.90	42.90	220	220
+gid://shopify/Product/15510340764033	herren-automatikuhr-mit-stahlband-658880	Herren Automatikuhr mit Stahlband	uhr	32.90	42.90	120	120
+gid://shopify/Product/16656668459399	herren-automatikuhr-mit-strass-akzenten-633700	Herren Automatikuhr mit Strass-Akzenten	uhr	38.90	50.90	170	170
+gid://shopify/Product/15448908202369	herren-automatikuhr-mit-grossem-schwungrad-611000	Herren Automatikuhr mit grossem Schwungrad	uhr	62.90	81.90	200	200
+gid://shopify/Product/15512250253697	herren-automatikuhr-mit-grossem-zifferblatt-323200	Herren Automatikuhr mit grossem Zifferblatt	uhr	38.90	50.90	125	125
+gid://shopify/Product/15448906858881	herren-automatikuhr-mit-romischem-zifferblatt-633200	Herren Automatikuhr mit römischem Zifferblatt	uhr	45.90	59.90	115	115
+gid://shopify/Product/15522300985729	herren-automatikuhr-mit-romischen-ziffern-183679	Herren Automatikuhr mit römischen Ziffern	uhr	33.90	43.90	170	170
+gid://shopify/Product/15506199314817	herren-automatikuhr-mit-transparentem-gehauseb-767424	Herren Automatikuhr mit transparentem Gehäuseboden	uhr	83.90	108.90	150	150
+gid://shopify/Product/15506187256193	herren-automatikuhr-mit-transparentem-zifferbl-192640	Herren Automatikuhr mit transparentem Zifferblatt	uhr	35.90	46.90	170	170
+gid://shopify/Product/15450835550593	herren-automatikuhr-mechanisches-uhrwerk-13076f	Herren Automatikuhr – Mechanisches Uhrwerk	uhr	71.90	92.90	452	452
+gid://shopify/Product/15506188763521	herren-automatikuhr-schlicht-elegant-276608	Herren Automatikuhr – schlicht & elegant	uhr	77.90	100.90	270	270
+gid://shopify/Product/15493619777921	herren-automatikuhr-business-stil-337984	Herren Automatikuhr, Business-Stil	uhr	105.90	136.90	220	315
+gid://shopify/Product/15525481546113	herren-automatikuhr-mechanisch-wasserdicht-9de026	Herren Automatikuhr, mechanisch	uhr	58.90	75.90	320	320
+gid://shopify/Product/15448907252097	herren-automatikuhr-quadratisch-630800	Herren Automatikuhr, quadratisch	uhr	44.90	57.90	317	319
+gid://shopify/Product/15506187977089	herren-automatikuhr-verschiedene-farben-378048	Herren Automatikuhr, verschiedene Farben	uhr	31.90	41.90	170	170
+gid://shopify/Product/15454302503297	herren-business-automatikuhr-619300	Herren Business Automatikuhr	uhr	46.90	60.90	212	212
+gid://shopify/Product/15454089773441	herren-mechanische-uhr-hohl-601700	Herren Mechanische Uhr Hohl	uhr	77.90	100.90	118	118
+gid://shopify/Product/15459769123201	herren-armband-automatik-uhr-modisch-casual-606200	Herren-Armband Automatik-Uhr, modisch-casual	uhr	31.90	41.90	150	150
+gid://shopify/Product/15454766170497	herren-automatic-mechanik-uhr-609900	Herren-Automatic-Mechanik-Uhr	uhr	103.90	133.90	153	153
+gid://shopify/Product/15454350803329	herren-automatic-sportuhren-wasserdicht-602400	Herren-Automatic-Sportuhren	uhr	152.90	196.90	165	165
+gid://shopify/Product/15454413455745	wasserdichte-herren-automaticuhr-mit-14mm-geha-619500	Herren-Automaticuhr mit 14mm Gehäuse	uhr	43.90	56.90	165	165
+gid://shopify/Product/15454302994817	herren-automatik-armbanduhr-606500	Herren-Automatik Armbanduhr	uhr	37.90	48.90	162	162
+gid://shopify/Product/15454640800129	herren-automatik-uhr-620900	Herren-Automatik-Uhr	uhr	53.90	69.90	145	145
+gid://shopify/Product/15454350115201	herren-mechanische-armbanduhr-mit-kalender-und-607700	Herren-Mechanische Armbanduhr mit Kalender und grosser Anzeige	uhr	52.90	68.90	100	100
+gid://shopify/Product/15512249663873	herren-tourbillon-automatikuhr-mit-grossem-zif-052160	Herren-Tourbillon Automatikuhr mit grossem Zifferblatt	uhr	40.90	52.90	180	180
+gid://shopify/Product/15454601576833	herren-uhr-mit-automatikwerk-614000	Herren-Uhr mit Automatikwerk	uhr	43.90	56.90	180	180
+gid://shopify/Product/15454766301569	herren-vollhohes-stahlgehause-automatik-uhr-611400	Herren-Vollhohes-Stahlgehäuse-Automatik-Uhr	uhr	91.90	118.90	120	120
+gid://shopify/Product/15454641160577	herrenarmbanduhr-stahlgehause-automatik-siliko-615900	Herrenarmbanduhr Stahlgehäuse Automatik Silikonarmband	uhr	85.90	110.90	110	110
+gid://shopify/Product/15454600593793	herrenuhr-automatic-606600	Herrenuhr Automatic	uhr	44.90	57.90	100	100
+gid://shopify/Product/15454301290881	herrenuhr-automatik-656000	Herrenuhr Automatik	uhr	48.90	63.90	118	118
+gid://shopify/Product/15454090232193	herrenuhr-automatisch-mechanisch-629600	Herrenuhr Automatisch Mechanisch	uhr	59.90	77.90	266	266
+gid://shopify/Product/15522291089793	hollow-automatik-herrenuhr-119739	Hollow Automatik-Herrenuhr	uhr	42.90	55.90	420	420
+gid://shopify/Product/15454643061121	hollow-automatik-uhren-herren-silikonarmband-w-625800	Hollow Automatik-Uhren Herren Silikonarmband	uhr	46.90	60.90	145	145
+gid://shopify/Product/15525195907457	hymeide-skx007-edelstahl-uhrenarmband-gebogen-d26eee	Hymeide SKX007 Edelstahl-Uhrenarmband gebogen	uhr	44.90	57.90	111	125
+gid://shopify/Product/15525195841921	hymeide-uhrenarmband-aus-stahl-20-mm-c1d28a	Hymeide Uhrenarmband aus Stahl, 20 mm	uhr	41.90	54.90	111	111
+gid://shopify/Product/15508447625601	klassische-automatikuhr-fur-herren-edelstahl-139456	Klassische Automatikuhr für Herren – Edelstahl	uhr	30.90	39.90	150	150
+gid://shopify/Product/15493717033345	klassische-leucht-automatikuhr-mit-saphirglas-049408	Klassische Leucht-Automatikuhr mit Saphirglas	uhr	100.90	129.90	188	188
+gid://shopify/Product/15503283224961	leder-automatikuhr-mit-leuchtfunktion-141504	Leder Automatikuhr mit Leuchtfunktion	uhr	85.90	110.90	140	140
+gid://shopify/Product/16740931699079	leder-uhr-aufbewahrungsbox-fur-drei-uhren-602400	Leder-Uhr Aufbewahrungsbox für drei Uhren	uhr	30.90	39.90	435	435
+gid://shopify/Product/15504119529857	leisure-sun-moon-star-morning-automatikuhr-317184	Leisure Sun Moon Star Morning Automatikuhr	uhr	34.90	45.90	150	150
+gid://shopify/Product/15454413095297	wasserdicht-leuchtend-luxus-trend-automatik-le-614400	Leuchtend Luxus-Trend Automatik Leder-Stahl-Armbanduhr	uhr	53.90	69.90	120	175
+gid://shopify/Product/15454302699905	wasserdichte-leuchtende-automatik-herrenuhr-606600	Leuchtende Automatik-Herrenuhr	uhr	41.90	54.90	130	130
+gid://shopify/Product/15448904106369	mahagoni-automatik-taschenuhr-633300	Mahagoni Automatik Taschenuhr	uhr	43.90	56.90	100	100
+gid://shopify/Product/15454412898689	mechanische-armbanduhr-625900	Mechanische Armbanduhr	uhr	41.90	54.90	165	165
+gid://shopify/Product/15454351098241	mechanische-armbanduhr-edelstahl-616200	Mechanische Armbanduhr Edelstahl	uhr	141.90	182.90	80	80
+gid://shopify/Product/15525482791297	mechanische-armbanduhr-mit-kalender-ae9608	Mechanische Armbanduhr mit Kalender	uhr	83.90	108.90	190	190
+gid://shopify/Product/16615679558023	mechanische-armbanduhr-mit-lederarmband-0dba93	Mechanische Armbanduhr mit Lederarmband	uhr	31.90	41.90	120	120
+gid://shopify/Product/15448905220481	mechanische-armbanduhr-mit-mondphase-626400	Mechanische Armbanduhr mit Mondphase	uhr	43.90	56.90	140	140
+gid://shopify/Product/15525483184513	mechanische-armbanduhr-mit-saphirglas-704883	Mechanische Armbanduhr mit Saphirglas	uhr	95.90	123.90	190	190
+gid://shopify/Product/15448905908609	mechanische-armbanduhr-mit-skelett-design-600300	Mechanische Armbanduhr mit Skelett-Design	uhr	32.90	42.90	130	130
+gid://shopify/Product/16607257854343	mechanische-armbanduhr-hollow-24-cm-0b1e70	Mechanische Armbanduhr mit Skelett-Zifferblatt	uhr	33.90	43.90	120	120
+gid://shopify/Product/16612450435463	mechanische-armbanduhr-mit-stahlband-7a5522	Mechanische Armbanduhr mit Stahlband	uhr	34.90	45.90	120	120
+gid://shopify/Product/15454414635393	mechanische-armbanduhr-mit-tourbillon-605000	Mechanische Armbanduhr mit Tourbillon	uhr	38.90	50.90	170	320
+gid://shopify/Product/15525205574017	mechanische-armbanduhr-mit-grossem-zifferblatt-e222b8	Mechanische Armbanduhr mit grossem Zifferblatt	uhr	47.90	61.90	100	100
+gid://shopify/Product/15522109194625	mechanische-armbanduhr-mit-transparentem-boden-49cf0f	Mechanische Armbanduhr mit transparentem Boden	uhr	31.90	41.90	100	100
+gid://shopify/Product/15450851443073	mechanische-automatikuhr-fur-herren-863edd	Mechanische Automatikuhr für Herren	uhr	31.90	41.90	200	200
+gid://shopify/Product/15509391212929	mechanische-automatikuhr-im-casual-stil-473344	Mechanische Automatikuhr im Casual-Stil	uhr	37.90	48.90	113	113
+gid://shopify/Product/15516218425729	mechanische-automatikuhr-mit-skelett-zifferbla-477056	Mechanische Automatikuhr mit Skelett-Zifferblatt	uhr	39.90	51.90	220	220
+gid://shopify/Product/15454602363265	herren-leder-armband-automatik-625100	Mechanische Herren-Automatikuhr aus Edelstahl mit Lederarmband	uhr	34.90	45.90	115	115
+gid://shopify/Product/15500673253761	mechanischer-automatikarmband-276992	Mechanische Herren-Automatikuhr mit Skelett-Zifferblatt	uhr	31.90	41.90	161	161
+gid://shopify/Product/15454350573953	zweiseitige-automatik-herrenmechanik-619500	Mechanische Herren-Automatikuhr, beidseitig skelettiert	uhr	42.90	55.90	135	135
+gid://shopify/Product/15516218327425	mechanische-herrenarmbanduhr-im-casual-stil-208192	Mechanische Herrenarmbanduhr im Casual-Stil	uhr	40.90	52.90	140	140
+gid://shopify/Product/16754751111559	mechanische-herrenarmbanduhr-44-mm-43df07	Mechanische Herrenarmbanduhr – 44 mm	uhr	42.90	55.90	170	170
+gid://shopify/Product/15448904794497	wasserdichte-mechanische-herrenuhr-619100	Mechanische Herrenuhr	uhr	48.90	63.90	140	140
+gid://shopify/Product/15448908366209	mechanische-herrenuhr-617700	Mechanische Herrenuhr	uhr	134.90	173.90	114	114
+gid://shopify/Product/16754746655111	mechanische-herrenuhr-aus-edelstahl-899a04	Mechanische Herrenuhr aus Edelstahl	uhr	71.90	92.90	330	330
+gid://shopify/Product/15509366866305	mechanische-herrenuhr-im-retro-design-137984	Mechanische Herrenuhr im Retro-Design	uhr	39.90	51.90	166	166
+gid://shopify/Product/15448906334593	mechanische-herrenuhr-mit-leuchtanzeige-627600	Mechanische Herrenuhr mit Leuchtanzeige	uhr	34.90	45.90	127	127
+gid://shopify/Product/15516218491265	mechanische-herrenuhr-mit-leuchtzeiger-und-kal-339776	Mechanische Herrenuhr mit Leuchtzeiger und Kalender	uhr	47.90	61.90	175	175
+gid://shopify/Product/15510396928385	mechanische-herrenuhr-mit-leuchtzeigern-752256	Mechanische Herrenuhr mit Leuchtzeigern	uhr	33.90	43.90	180	180
+gid://shopify/Product/15522117222785	mechanische-wasserdichte-herrenuhr-mit-leuchtz-902dd0	Mechanische Herrenuhr mit Leuchtzeigern	uhr	35.90	46.90	150	150
+gid://shopify/Product/15524882350465	mechanische-herrenuhr-mit-sichtfenster-64970b	Mechanische Herrenuhr mit Sichtfenster	uhr	62.90	81.90	105	105
+gid://shopify/Product/15454414111105	luminous-sonne-mond-stern-herren-mechanische-u-602700	Mechanische Herrenuhr «Sonne & Mond» mit Leuchtzeigern	uhr	41.90	54.90	171	171
+gid://shopify/Product/15499052581249	mechanische-herrenuhr-leder-wasserdicht-473472	Mechanische Herrenuhr, Leder	uhr	46.90	60.90	130	130
+gid://shopify/Product/15525231296897	mechanische-holz-uhr-mit-lumen-und-chronograph-eb7374	Mechanische Holz-Uhr mit Lumen- und Chronographen	uhr	51.90	66.90	200	200
+gid://shopify/Product/15501899596161	mechanische-holzuhr-mit-grauem-armband-246208	Mechanische Holzuhr mit grauem Armband	uhr	42.90	55.90	106	154
+gid://shopify/Product/15509364015489	mechanische-silikon-automatikuhr-855808	Mechanische Silikon-Automatikuhr	uhr	35.90	46.90	157	157
+gid://shopify/Product/15448904728961	mechanische-skelett-herrenuhr-623700	Mechanische Skelett-Herrenuhr	uhr	118.90	153.90	420	420
+gid://shopify/Product/15506816795009	mechanische-skelett-herrenuhr-mit-automatikwer-904512	Mechanische Skelett-Herrenuhr mit Automatikwerk	uhr	60.90	78.90	140	140
+gid://shopify/Product/15506199839105	mechanische-skelett-herrenuhr-mit-lederarmband-967488	Mechanische Skelett-Herrenuhr mit Lederarmband	uhr	39.90	51.90	150	150
+gid://shopify/Product/15450839286145	mechanische-skelett-herrenuhr-mit-silikonband-817728	Mechanische Skelett-Herrenuhr mit Silikonband	uhr	86.90	111.90	350	423
+gid://shopify/Product/15448904237441	mechanische-skelett-taschenuhr-vintage-639500	Mechanische Skelett-Taschenuhr Vintage	uhr	36.90	47.90	100	100
+gid://shopify/Product/15516218360193	mechanische-skelettuhr-im-tonneau-gehause-280704	Mechanische Skelettuhr im Tonneau-Gehäuse	uhr	95.90	123.90	120	120
+gid://shopify/Product/15499053007233	mechanische-skelettuhr-mit-lederarmband-974080	Mechanische Skelettuhr mit Lederarmband	uhr	53.90	69.90	94	94
+gid://shopify/Product/15448907972993	mechanische-skelettuhr-mit-silikonarmband-632000	Mechanische Skelettuhr mit Silikonarmband	uhr	44.90	57.90	140	140
+gid://shopify/Product/16615677526407	mechanische-sternuhr-fur-herren-d4b174	Mechanische Sternuhr für Herren	uhr	37.90	48.90	370	370
+gid://shopify/Product/15447593976193	mechanische-taschenuhr-mit-automatikwerk-637800	Mechanische Taschenuhr mit Automatikwerk	uhr	59.90	77.90	120	120
+gid://shopify/Product/15481682067841	mechanische-taschenuhr-mit-klappdeckel-604300	Mechanische Taschenuhr mit Klappdeckel	uhr	35.90	46.90	113	113
+gid://shopify/Product/15448903418241	mechanische-taschenuhr-sternenhimmel-622000	Mechanische Taschenuhr «Sternenhimmel»	uhr	59.90	77.90	120	120
+gid://shopify/Product/15496437072257	taucheruhr-klassik-leuchtend-saphir-stahl-mech-241472	Mechanische Uhr Klassik, leuchtend, Saphirglas, Stahl	uhr	98.90	127.90	188	188
+gid://shopify/Product/15454303486337	mechanische-uhr-mit-kalenderfunktion-609100	Mechanische Uhr mit Kalenderfunktion	uhr	62.90	81.90	90	90
+gid://shopify/Product/15508409680257	metall-armband-fur-iwatch-484928	Metall-Armband für iWatch	uhr	75.90	97.90	375	375
+gid://shopify/Product/15455661293953	modische-herren-automatikuhr-624300	Modische Herren-Automatikuhr	uhr	34.90	45.90	120	120
+gid://shopify/Product/15454302339457	wasserdichte-multifunktionale-herren-automatik-615700	Multifunktionale Herren-Automatikuhr	uhr	36.90	47.90	216	216
+gid://shopify/Product/15454350508417	multifunktions-mechanische-herren-automatic-uh-615100	Multifunktions-mechanische Herren-Automatic-Uhr	uhr	94.90	122.90	195	195
+gid://shopify/Product/16615682474375	manner-wasserdichte-automatik-uhr-43-mm-549e31	Männer-Automatik-Uhr 43 mm	uhr	54.90	70.90	150	150
+gid://shopify/Product/16754745934215	mannermechanische-uhr-wasserdicht-30-m-e6b949	Männermechanische Uhr	uhr	45.90	59.90	497	497
+gid://shopify/Product/16652707332487	mannliche-automatik-uhr-mit-quadratischem-ziff-625900	Männliche Automatik-Uhr mit quadratischem Zifferblatt	uhr	33.90	43.90	170	170
+gid://shopify/Product/15454204264833	neu-und-elegante-herren-automatic-uhren-mit-vi-635800	Neu und elegante Herren-Automatic Uhren mit Vintage-Design	uhr	36.90	47.90	177	177
+gid://shopify/Product/15508409942401	saphir-business-automatikuhr-fur-herren-269760	Saphir Business Automatikuhr für Herren	uhr	59.90	77.90	150	150
+gid://shopify/Product/15475999048065	skelett-automatik-uhr-im-tonneau-gehause-624400	Skelett-Automatik-Uhr im Tonneau-Gehäuse	uhr	98.90	127.90	160	160
+gid://shopify/Product/15448912626049	fitbit-inspire-hr-smart-sports-armband-620600	Sport-Armband für Fitbit Inspire HR	uhr	59.90	77.90	300	300
+gid://shopify/Product/15454090330497	sportarmband-silber-gold-626500	Sport-Uhrenarmband für F-80-Serie, 26 mm, silber/gold	uhr	78.90	101.90	220	220
+gid://shopify/Product/15508411285889	sportliche-automatikuhr-mit-nylonarmband-241344	Sportliche Automatikuhr mit Nylonarmband	uhr	35.90	46.90	91	194
+gid://shopify/Product/15508448641409	sportliche-automatikuhr-mit-silikonarmband-838976	Sportliche Automatikuhr mit Silikonarmband	uhr	43.90	56.90	212	212
+gid://shopify/Product/15508411154817	sportliche-herren-automatikuhr-105984	Sportliche Herren-Automatikuhr	uhr	30.90	39.90	170	170
+gid://shopify/Product/15525483577729	sportliches-taucher-uhrenarmband-aus-silikon-555aac	Sportliches Taucher-Uhrenarmband aus Silikon	uhr	30.90	39.90	85	85
+gid://shopify/Product/15522084192641	t-sport-uhrenarmband-verbindungssteg-582400	T-Sport Uhrenarmband-Verbindungssteg	uhr	31.90	41.90	30	30
+gid://shopify/Product/15450855342465	tevise-automatikuhr-fur-herren-87daef	TEVISE Automatikuhr für Herren	uhr	34.90	45.90	118	118
+gid://shopify/Product/15503132066177	tourbillon-water-ghost-automatikuhr-fur-herren-216000	Tourbillon "Water Ghost" Automatikuhr für Herren	uhr	43.90	56.90	150	150
+gid://shopify/Product/15454602068353	trendige-herren-automaticuhr-613000	Trendige Herren-Automaticuhr	uhr	88.90	114.90	155	155
+gid://shopify/Product/15454413554049	trendy-automatikuhr-mit-leuchtzifferblatt-620100	Trendy Automatikuhr mit Leuchtzifferblatt	uhr	43.90	56.90	180	180
+gid://shopify/Product/15454202003841	doppelreihen-armband-schutzhulle-510080	Uhrenarmband mit Schutzgehäuse aus Edelstahl, zweireihig	uhr	51.90	66.90	145	145
+gid://shopify/Product/15448907415937	vintage-leuchtuhr-mit-reliefpragung-automatik-617500	Vintage Leuchtuhr mit Reliefprägung, Automatik	uhr	42.90	55.90	140	140
+gid://shopify/Product/15448907612545	vintage-semi-automatik-armbanduhr-herren-621400	Vintage Semi-Automatik Armbanduhr Herren	uhr	61.90	79.90	140	140
+gid://shopify/Product/15499053891969	vintage-skelett-mechanische-herrenuhr-462592	Vintage Skelett Mechanische Herrenuhr	uhr	34.90	45.90	80	80
+gid://shopify/Product/15449077154177	vintage-skelett-automatikuhr-fur-herren-636300	Vintage Skelett-Automatikuhr für Herren	uhr	46.90	60.90	120	120
+gid://shopify/Product/15454603641217	vollautomatische-stahlarmband-star-sea-mechani-628600	Vollautomatische Stahlarmband Star Sea Mechanische Uhr	uhr	66.90	86.90	200	200
+gid://shopify/Product/16656725803399	vollautomatische-mechanische-tourbillon-uhr-qu-628200	Vollautomatische mechanische Tourbillon-Uhr, quadratisch	uhr	43.90	56.90	110	110
+gid://shopify/Product/15516218556801	w-watch-mechanische-herrenuhr-249024	W Watch Mechanische Herrenuhr	uhr	53.90	69.90	330	330
+gid://shopify/Product/16656726032775	wolishi-herren-automatikuhr-mit-lederarmband-632400	Wolishi Herren-Automatikuhr mit Lederarmband	uhr	40.90	52.90	83	83

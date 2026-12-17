@@ -1,0 +1,128 @@
+grund	id	titel	gruppe	alle_gruende
+klinge	gid://shopify/Product/15412304773505	Profi Messerschärfer – Präzisions-Schleifer für scharfe Küchenmesser	gadget	klinge,fr-gruppe,unter-chf30
+klinge	gid://shopify/Product/15496409710977	Elektrischer Schleifer für Bohrer und Messer	andere	klinge,elektro,ueber-500g,gruppe
+klinge	gid://shopify/Product/15496410005889	SRDPN1616H10 Pei 10 Klingen RPMT10T3 Schwarz	andere	klinge,gruppe
+klinge	gid://shopify/Product/15497435152769	Messer-Wetzstahl mit Holzgriff	andere	klinge,gruppe
+klinge	gid://shopify/Product/15502047773057	Ruixin Upgrade Messer-Schärfsystem aus Metall	andere	klinge,ueber-500g,gruppe
+klinge	gid://shopify/Product/15503948677505	Mittelalterlicher Doppel-Schwertgurt aus PU-Leder	andere	klinge,gruppe
+klinge	gid://shopify/Product/15505700782465	Orangenschäler mit Edelstahlklinge	andere	klinge,gruppe
+klinge	gid://shopify/Product/15506285887873	Hobelmesser für Elektrohobel (HSS)	andere	klinge,elektro,gruppe
+gefahrgut	gid://shopify/Product/15502587560321	Handlicher Outdoor-Stabfeuerzeug mit Holzgriff	andere	gefahrgut,heikel-tabak,gruppe
+gefahrgut	gid://shopify/Product/16767500419463	Kupferfeuerzeug mit Stahl-Innenleben	andere	gefahrgut,heikel-tabak,gruppe
+gefahrgut	gid://shopify/Product/16768255984007	Mini CNC Lasergravurmaschine 1000 mW	andere	gefahrgut,kein-gewicht,gruppe
+gefahrgut	gid://shopify/Product/16778180559239	Lion Lighter mit Aufblasbarem Aschenbecher	andere	gefahrgut,heikel-tabak,lebensmittel,gruppe
+drohne-akku	gid://shopify/Product/15447568482689	Universal-Abwurfmodul für Drohnen	gadget	drohne-akku,elektro,fr-gruppe,unter-chf30
+drohne-akku	gid://shopify/Product/15447866900865	Drohnen-Akku-Ladegerät mit USB-Adapter	gadget	drohne-akku,elektro,fr-gruppe,unter-chf30
+drohne-akku	gid://shopify/Product/15495408812417	Controller mit Powerbank-Funktion	gadget	drohne-akku,elektro,fr-gruppe,unter-chf30
+drohne-akku	gid://shopify/Product/15495591428481	Schaumstoff Drohne mit LED und Fernsteuerung	gadget	drohne-akku,elektro,spielzeug,fr-gruppe
+drohne-akku	gid://shopify/Product/15495611056513	Fliegende Vogel-Drohne	gadget	drohne-akku,spielzeug,fr-gruppe
+drohne-akku	gid://shopify/Product/15495731544449	Mini-Drohne im Koffer-Design	gadget	drohne-akku,spielzeug,fr-gruppe
+drohne-akku	gid://shopify/Product/15495733477761	Mini-Drohne mit 4K Kamera und langer Flugzeit	gadget	drohne-akku,elektro,spielzeug,fr-gruppe
+drohne-akku	gid://shopify/Product/15496336441729	Faltbare HD-Drohne für Luftaufnahmen	gadget	drohne-akku,spielzeug,ueber-500g,fr-gruppe
+elektro	gid://shopify/Product/15411564446081	Mini Bluetooth Speaker Wasserdicht – Dusche, Outdoor & Reise mit Saugnapf	andere	elektro,gruppe
+elektro	gid://shopify/Product/15411565035905	LED Schreibtischlampe Akku – 3 Helligkeitsstufen, Augenschutz & Sunset-Modus	andere	elektro,gruppe
+elektro	gid://shopify/Product/15411565429121	Elektrischer Gemüseschneider Multifunktional – Schneiden, Reiben & Hobeln	gadget	elektro,ueber-500g,fr-gruppe
+elektro	gid://shopify/Product/15412297007489	LED Solar-Lichterkette XL – 8 Leuchtmodi, wetterfest für Garten & Balkon	andere	elektro,gruppe
+elektro	gid://shopify/Product/15412297073025	Solar Camping-Laterne im Vintage-Look – wiederaufladbar, IP44 wetterfest	andere	elektro,ueber-500g,gruppe
+elektro	gid://shopify/Product/15412306215297	Augenmassagegerät mit Wärme & Musik – Bluetooth, faltbar	gadget	elektro,fr-gruppe
+elektro	gid://shopify/Product/15412306772353	Reise-Schallzahnbürste – 4 Modi, Magnetschwebe-Motor, antibakterielle Box	gadget	elektro,fr-gruppe,unter-chf30
+elektro	gid://shopify/Product/15412307100033	LED-Fahrradrucksack mit Blinker – Funk-Fernbedienung, wasserabweisend	gadget	elektro,ueber-500g,fr-gruppe
+uhr-batterie	gid://shopify/Product/15411555533185	Smartwatch Pro 1.78″ AMOLED – Herzfrequenz, Fitness-Tracker & Bluetooth	uhr	uhr-batterie
+uhr-batterie	gid://shopify/Product/15411556614529	Rugged Smartwatch X5 – 5 ATM Wasserdicht, GPS, Bluetooth-Calling	uhr	uhr-batterie
+uhr-batterie	gid://shopify/Product/15412945191297	Herrenuhr «Executive» – Business Quarz	uhr	uhr-batterie
+uhr-batterie	gid://shopify/Product/15412945224065	Herrenuhr «Carré» – Minimalist Square	uhr	uhr-batterie
+uhr-batterie	gid://shopify/Product/15412945289601	Armbanduhr «Rettangolo» – Rechteckig, Unisex	uhr	uhr-batterie,unter-chf30
+uhr-batterie	gid://shopify/Product/15412945355137	Herrenuhr-Set «Magnate» – Quarz + Armband	uhr	uhr-batterie
+uhr-batterie	gid://shopify/Product/15443496960385	Smartwatch «PulseFit» · Fitness & Anrufe	uhr	uhr-batterie
+uhr-batterie	gid://shopify/Product/15443496993153	Smartwatch «ProWatch» · Fitness & Anrufe	uhr	uhr-batterie
+heikel-tabak	gid://shopify/Product/15447893901697	Halloween-Umhang «Kleiner Teufel» aus Flanell	mode	heikel-tabak,kostuem,ueber-500g,fr-rep-textil
+heikel-tabak	gid://shopify/Product/15447896654209	Rock Field CS Spike Unisex Punk Rope Leder Maske	mode	heikel-tabak,kostuem,fr-rep-textil
+heikel-tabak	gid://shopify/Product/15447897244033	Leder Halbmaske Totenkopf-Reiter Schwarz	mode	heikel-tabak,kostuem,fr-rep-textil,unter-chf25
+heikel-tabak	gid://shopify/Product/15447898554753	Punk Maske mit Katzenohren-Stirnband	mode	heikel-tabak,fr-rep-textil
+heikel-tabak	gid://shopify/Product/15447920836993	Glänzende, ellenbogenlange Kostümhandschuhe	mode	heikel-tabak,kostuem,fr-rep-textil,unter-chf25
+heikel-tabak	gid://shopify/Product/15447947313537	Lolita-Stirnband mit Hexenhut und Rosen	mode	heikel-tabak,fr-rep-textil,unter-chf25
+heikel-tabak	gid://shopify/Product/15496254128513	Doppelhaken für Perücken	andere	heikel-tabak,gruppe
+heikel-tabak	gid://shopify/Product/15496329363841	Faltenreduzierende Maske	andere	heikel-tabak,gruppe
+erotik	gid://shopify/Product/15446267199873	Date Night Drinking Creative Brettspiel	gadget	erotik,fr-gruppe,unter-chf30
+erotik	gid://shopify/Product/15446271721857	Ersatzfedern für Katzenangel	andere	erotik,gruppe
+erotik	gid://shopify/Product/15447896916353	Latex-Gesichtsmaske mit Kopfband	mode	erotik,kostuem,fr-rep-textil,unter-chf25
+erotik	gid://shopify/Product/15447899242881	Latex Taillentrainer für Rückbildung & Sport	mode	erotik,fr-rep-textil,unter-chf25
+erotik	gid://shopify/Product/15447899931009	Korsett mit Fischgrät-Stäbchen und 3 Verschlüssen	mode	erotik,fr-rep-textil,unter-chf25
+erotik	gid://shopify/Product/15447900258689	Atmungsaktiver Taillengürtel mit Fischgrät-Shapewear	mode	erotik,ueber-500g,fr-rep-textil
+erotik	gid://shopify/Product/15447900422529	Bauchformer mit doppelter Kompression	mode	erotik,ueber-500g,fr-rep-textil,unter-chf25
+erotik	gid://shopify/Product/15447900619137	Fitness Taillenformer für Damen	mode	erotik,ueber-500g,fr-rep-textil
+kostuem	gid://shopify/Product/16732296806791	Weihnachtsmann-Gesichtsmaske aus Latex	andere	kostuem,gruppe
+kostuem	gid://shopify/Product/16764853682567	Baby Santa Claus Anzug 80 cm	andere	kostuem,gruppe
+kostuem	gid://shopify/Product/16776100544903	Aufblasbarer Weihnachtsmann-Anzug	andere	kostuem,kein-gewicht,gruppe
+spielzeug	gid://shopify/Product/15430291849601	Leoparden-Plüschtier «Leo» · realistisch & weich (32 cm) 🐆	andere	spielzeug,kein-gewicht,gruppe
+spielzeug	gid://shopify/Product/15446270542209	2er-Pack unzerstörbares Zeitungs-Hundespielzeug	andere	spielzeug,gruppe
+spielzeug	gid://shopify/Product/15446270574977	Robustes Baumwoll-Seilspielzeug für Hunde	andere	spielzeug,gruppe
+spielzeug	gid://shopify/Product/15446270607745	6er-Pack Katzenminze-Spielzeug – Q-Tip-Sticks	andere	spielzeug,gruppe
+spielzeug	gid://shopify/Product/15446270935425	Loofah Kauspielzeug für Katzen	andere	spielzeug,gruppe
+spielzeug	gid://shopify/Product/15446271066497	Bouncing Balls Katzenspielzeug mit Feder	andere	spielzeug,gruppe
+spielzeug	gid://shopify/Product/15446271197569	Wurm-Spielzeug-Set für Katzen	andere	spielzeug,gruppe
+spielzeug	gid://shopify/Product/15446271984001	Cartoon Plüsch-Hundespielzeug mit Quietscher	andere	spielzeug,gruppe
+lebensmittel	gid://shopify/Product/15412899676545	Edelstahl-Trinkflasche «Hydro» 570 ml	andere	lebensmittel,kosmetik,gruppe
+lebensmittel	gid://shopify/Product/15413086323073	Thermo-Isolierbecher · Edelstahl, hält warm & kalt (Suppe & Kaffee)	andere	lebensmittel,gruppe
+lebensmittel	gid://shopify/Product/15422985765249	Rechteckiges Schneidebrett 38,5 × 26,5 cm	andere	lebensmittel,ueber-500g,gruppe
+lebensmittel	gid://shopify/Product/15428429578625	Isolier-Trinkflasche Edelstahl · mit Trage-Hülle	andere	lebensmittel,gruppe
+lebensmittel	gid://shopify/Product/15428497015169	Edelstahl Coffee-to-go Becher · auslaufsicher	andere	lebensmittel,gruppe
+lebensmittel	gid://shopify/Product/15446015738241	Schneidebrett aus massivem Teakholz	andere	lebensmittel,ueber-500g,gruppe
+lebensmittel	gid://shopify/Product/15446016065921	4-teiliges Multifunktions-Kochtopf-Set	andere	lebensmittel,ueber-500g,gruppe
+lebensmittel	gid://shopify/Product/15446016557441	Edelstahl-Bratpfanne mit Wabenstruktur	andere	lebensmittel,ueber-500g,gruppe
+kosmetik	gid://shopify/Product/15445270233473	Aufbau-Gel für Nägel (25g)	andere	kosmetik,gruppe
+kosmetik	gid://shopify/Product/15445270921601	3-in-1 Nagellackstift · einzeln oder 5er-Set	andere	kosmetik,gruppe
+kosmetik	gid://shopify/Product/15445272428929	UV Polish Crystal Gel Starter-Set	andere	kosmetik,gruppe
+kosmetik	gid://shopify/Product/15445273379201	UV Nagellack Set – Glitzer & Uni-Farben	andere	kosmetik,gruppe
+kosmetik	gid://shopify/Product/15445274263937	AS Nail Art Eternal Classic Farbgel-Nagellack	andere	kosmetik,gruppe
+kosmetik	gid://shopify/Product/15445276197249	3-Farben Ice Jelly Nude Gel Nagellack-Set	andere	kosmetik,gruppe
+kosmetik	gid://shopify/Product/15445277016449	Magic Color Cat Eye Gel Nagellack-Set	andere	kosmetik,gruppe
+kosmetik	gid://shopify/Product/15445299364225	Gel Nagellack Stifte Set	andere	kosmetik,gruppe
+kein-gewicht	gid://shopify/Product/15430238634369	Dusch-Organizer-Set «Aqua» · 5-teilig, Edelstahl, ohne Bohren 🚿	andere	kein-gewicht,gruppe
+kein-gewicht	gid://shopify/Product/15495724630401	Wasserfester, elastischer Schonbezug für Relaxsessel	andere	kein-gewicht,gruppe
+kein-gewicht	gid://shopify/Product/15496324284801	Multifunktionales Pilates Fitness Board	andere	kein-gewicht,gruppe
+kein-gewicht	gid://shopify/Product/15496372355457	Zahnpflege Spielball für Hunde	andere	kein-gewicht,gruppe
+kein-gewicht	gid://shopify/Product/15496372617601	Krallenschutz für Katzen	andere	kein-gewicht,gruppe
+kein-gewicht	gid://shopify/Product/15496498905473	Verstellbares Katzenhalsband mit Halstuch	andere	kein-gewicht,gruppe
+kein-gewicht	gid://shopify/Product/15496510079361	GPS-Hundehalsband mit Locator	andere	kein-gewicht,gruppe
+kein-gewicht	gid://shopify/Product/15496704688513	Multifunktionales Split-Bauchtrainer	andere	kein-gewicht,gruppe
+ueber-500g	gid://shopify/Product/15411554320769	Aroma-Diffuser in Holzoptik	andere	ueber-500g,gruppe
+ueber-500g	gid://shopify/Product/15411554910593	Aromadiffusor Holzmaserung	andere	ueber-500g,gruppe
+ueber-500g	gid://shopify/Product/15412304871809	Komfort-Fahrradsattel XXL – extrabreit, gefedert, ergonomisch gepolstert	andere	ueber-500g,gruppe
+ueber-500g	gid://shopify/Product/15412432175489	Kühlende Sommerdecke – Cool-Feel, atmungsaktiv & waschbar	andere	ueber-500g,gruppe
+ueber-500g	gid://shopify/Product/15412751499649	Elegantes Sommerkleid A-Linie – Hemdkragen, fliessend (Damen, 3 Farben)	mode	ueber-500g,fr-rep-textil
+ueber-500g	gid://shopify/Product/15413083898241	Herren Leder-Slipper · elegant, zum Reinschlüpfen (Business & Freizeit)	andere	ueber-500g,gruppe
+ueber-500g	gid://shopify/Product/15413083931009	Herren Laufschuhe · Flyknit, atmungsaktiv, leicht (Sport & Alltag)	andere	ueber-500g,gruppe
+ueber-500g	gid://shopify/Product/15413084062081	Slingback-Pumps · Damen, mit Absatz, wasserfest beschichtet (Elegant 2026)	andere	ueber-500g,gruppe
+fr-gruppe	gid://shopify/Product/15412301922689	Panda Handyhalter – süsser Schreibtisch-Ständer für Smartphones	gadget	fr-gruppe,unter-chf30
+fr-gruppe	gid://shopify/Product/15412302512513	Regenschirm mit Handy-Halterung – freihändig, 8 Streben, UV-beschichtet	gadget	fr-gruppe,unter-chf30
+fr-gruppe	gid://shopify/Product/15430237061505	Auto-Duft-Clip «Woody» · edler Holz-Lufterfrischer 🌿	gadget	fr-gruppe,unter-chf30
+fr-gruppe	gid://shopify/Product/15496982200705	Joy-Con Handgelenkschlaufen (2er-Pack)	gadget	fr-gruppe,unter-chf30
+fr-gruppe	gid://shopify/Product/15497235923329	V-förmiger Ladegriff für Nintendo Switch Joy-Con	gadget	fr-gruppe,unter-chf30
+fr-gruppe	gid://shopify/Product/15448846500225	Mars Green PBT Tastenkappen-Set · 126-teilig	gadget	fr-gruppe
+fr-gruppe	gid://shopify/Product/15448847483265	Super Tic-Tac-Toe 4-in-1 Gedächtnisspiel	gadget	fr-gruppe,unter-chf30
+fr-gruppe	gid://shopify/Product/15448849088897	Schutzhülle für Nintendo Switch OLED (Anti-Rutsch)	gadget	fr-gruppe
+fr-rep-textil	gid://shopify/Product/15412299760001	Vintage Sonnenbrille Oval – Metallrahmen, UV-Schutz (Damen)	mode	fr-rep-textil,unter-chf25
+fr-rep-textil	gid://shopify/Product/15412302020993	Vintage Baseball-Cap mit Strass-Schneeflocke – verstellbar, Unisex (6 Farben)	mode	fr-rep-textil,unter-chf25
+fr-rep-textil	gid://shopify/Product/15412463108481	Polarisierte Sonnenbrille – blendfrei, UV-Schutz, Fashion-Look (Herren)	mode	fr-rep-textil,unter-chf25
+fr-rep-textil	gid://shopify/Product/15412751860097	Strand-Rock A-Linie mit Rüschen – doppellagig, fliessend (Damen, 4 Farben)	mode	fr-rep-textil
+fr-rep-textil	gid://shopify/Product/15412752155009	Herren Business-Poloshirt – gestrickte Ice-Silk, kühlend (M–3XL, 2 Farben)	mode	fr-rep-textil
+fr-rep-textil	gid://shopify/Product/15412825063809	Bikini-Set Damen – einteilig, schmeichelhaft (S–3XL, mehrere Farben)	mode	fr-rep-textil
+fr-rep-textil	gid://shopify/Product/15412825129345	Leinenhose Damen – Baumwoll-Leinen, locker & atmungsaktiv (viele Farben)	mode	fr-rep-textil
+fr-rep-textil	gid://shopify/Product/15412825194881	Neckholder-Sommerkleid mit Blumen-Print – V-Ausschnitt (Damen)	mode	fr-rep-textil
+unter-chf20	gid://shopify/Product/15412902789505	Ohrstecker «Lumière» – elegante High-End Studs	schmuck	unter-chf20
+unter-chf20	gid://shopify/Product/15412902855041	Mondstein-Blütenring «Fleur» – zarter Statement-Ring	schmuck	unter-chf20
+unter-chf20	gid://shopify/Product/15412911079809	Kirschblüten-Halskette «Sakura» – zarte Klavikula-Kette	schmuck	unter-chf20
+unter-chf20	gid://shopify/Product/15412911178113	7-Chakra Wickelarmband «Harmony» – Naturstein	schmuck	unter-chf20
+unter-chf20	gid://shopify/Product/15412960133505	Halskette & Armband «Planet» – minimalistischer Anhänger	schmuck	unter-chf20
+unter-chf20	gid://shopify/Product/15412964458881	Pusteblumen-Ring «Dandelion» – filigran graviert	schmuck	unter-chf20
+unter-chf20	gid://shopify/Product/15412964557185	Herren-Ring «Vintage» – Edelstahl Retro	schmuck	unter-chf20
+unter-chf20	gid://shopify/Product/15412964655489	Tigerauge-Armband «Savana» – Naturstein doppelreihig	schmuck	unter-chf20
+unter-chf30	gid://shopify/Product/15447592632705	Mechanische Taschenuhr mit römischen Ziffern	uhr	unter-chf30
+unter-chf30	gid://shopify/Product/15447592862081	Submarine Automatikuhr für Herren	uhr	unter-chf30
+unter-chf30	gid://shopify/Product/15447593058689	Mechanische Herrenuhr im Skelett-Design	uhr	unter-chf30
+unter-chf30	gid://shopify/Product/15447593779585	Antike Automatik-Taschenuhr mit Lupe	uhr	unter-chf30
+unter-chf30	gid://shopify/Product/15496395194753	Aquarellkasten mit Uhrenarmband	uhr	unter-chf30
+unter-chf30	gid://shopify/Product/15496604582273	Mechanische Taschenuhr im Zahnrad-Design, schwarz	uhr	unter-chf30
+unter-chf30	gid://shopify/Product/15497461629313	Rhinestone-Uhrenarmband für Apple Watch	uhr	unter-chf30
+unter-chf30	gid://shopify/Product/15497493774721	Herren Automatikuhr mit feinem Stahlarmband	uhr	unter-chf30
