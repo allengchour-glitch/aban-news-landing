@@ -23022,3 +23022,22 @@ lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product h
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 elegantes-v-neck-plissee-kleid-fur-herbst-wint-616900	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+gemutlicher-kinderschlafsack-fur-alle-jahresze-621200	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+12-teiliges-antihaft-silikon-kuchenhelfer-set-601000	2507230521571601400	16	19.24	ok	landeseite
+madchen-leder-prinzessinnen-schuhe-mit-strass-939904	1380754110768353280	16	7.77	ok	landeseite
+kinder-mesh-laufschuhe-103808	1380540423310807040	16	10.85	ok	landeseite
+sterilisator-fur-lebensmittel-kuchenutensilien-605700	2507191023161605900	7	20.56	ok	landeseite
+regenbogen-high-top-canvas-sneakers-fur-kinder-442624	1380482651219169280	16	11.92	ok	landeseite
+13-teiliges-antihaft-kochgeschirr-set-im-korea-623300	2507180916561623500	16	36.74	ok	landeseite
+piratenschiff-baustein-modell-glanzend-606900	2512050936571607100	16	21.90	ok	landeseite
+atmungsaktive-freizeitschuhe-fur-kinder-100608	1380361771516301312	16	9.65	ok	landeseite
+keramik-saucen-set-apfel-611200	2507180333531617200	16	13.03	ok	landeseite
+geister-piratenschiff-bausteine-set-603200	2512050936351603300	16	13.55	ok	landeseite
+doppel-rollschuhe-fur-kinder-717632	1378191650349780992	16	18.27	ok	landeseite
+keramik-saucenschalchen-set-mit-cartoon-motiv-622900	2507170756301623200	16	16.76	ok	landeseite
+sternen-teleskop-bausatz-600100	2512021021571600300	16	28.90	ok	landeseite
+atmungsaktive-kinder-sneaker-fur-fruhling-herb-365632	1377560336307195904	16	11.31	ok	landeseite
+weltraumrakete-bausteine-fur-kinder-621000	2512020831041621200	16	19.98	ok	landeseite
+flying-woven-mesh-madchen-sneakers-518272	1377467543412936704	16	9.29	ok	landeseite
+ww2-militar-bausteine-fur-kinder-632100	2512020245201632300	16	8.54	ok	landeseite
+elektrischer-knoblauchhacker-mit-grossem-fassu-606400	2507120800151606700	7	15.85	ok	landeseite
