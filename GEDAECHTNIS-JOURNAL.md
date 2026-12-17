@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 · 🇩🇪 DE-Startreife: Markttexte, Schaufenster-Schutz-PR #3444, Google-Lücke (Prüfer OK)
+
+- **Markttexte:** `translationsRegister` mit locale «de» UND marketId des Markts de-test legt eine Fassung nur für diesen Markt an; ohne marketId lehnt Shopify die Hauptsprache ab. Für 50 Produkte sind 85 Felder geschrieben (body_html + meta_description): CHF/4.90/«gratis ab CHF 50» → «5,90 €, gratis ab 60 €», «30 Tage Rückgabe» → «14 Tage Widerrufsrecht», TWINT/🇨🇭 entfernt. CH-Texte sind per Hash 50/50 unverändert. Werkzeug `automation/de_markttexte_1712.py` (--pruefen meldet «veraltet», wenn sich der CH-Text ändert). **Lehre:** Markt-Adaptionen sind der saubere Weg für länderspezifische Versprechen, ohne den Heimmarkt anzufassen.
+- **Schaufenster-Schutz:** Draft-PR #3444 (`MARKT_SCHUTZ_TAGS=['markt-de-test']` als Stufe 0, Tests 222/222, Gegenprobe ohne die Zeile: 4 rot). Die roten «Workers Builds» sind auf main genauso rot, also nicht von diesem PR. Nach dem Merge holt `PHASE=aufnehmen` 16 Produkte (314 Varianten) zurück.
+- **Offen:** Das Sommerkleid (5★/15) trägt `niedrig-bewertet-nicht-bewerben`, das Tag wirkt veraltet, Herkunft klären. WELCOME10 steht in 19 DE-Texten, Gültigkeit in DE prüfen. Die DE-Versandzone (5,90/60) muss beim Start genau so angelegt werden. Bericht `dropship/DE-STARTREIFE-1712.md`.
+
 ## 2026-12-17 · 🔎 Sichtbarkeit DE vorbereitet (Workflow de-sichtbarkeit-1712, Prüfer OK)
 
 Ist-Zustand: Kein Markt hat eine Web-Präsenz; hreflang gibt es nur für die Sprachen de/fr/it, ohne Land. Das Merchant Center führt nur das CH-Feed-Label (`CHF_99383214465`), DE ist also KEIN Feed-Land mehr; die CLAUDE.md-Zeile «Scorecard DE / DE ist noch Feed-Land» ist überholt. Trotzdem kamen in GSC 90 T aus DE 1'642 Impressionen und 16 Klicks (Pos. 26). Suchnachfrage DE (HYPD): Für einen Start im Winter ziehen Schal (Dez 22k), Abendkleid (27k), Automatikuhr Herren (3.6k) und Edelstahl-Schmuck; Leinen und Sommerkleider erst ab März.
@@ -23319,6 +23325,7 @@ Tiefe über Neustarts hinweg weiter statt jedes Mal die erschöpften Top-Seiten 
 ## 📚 Index-Archiv: zwei Einzeilen vom 24.11.2026 (🎄🔋 🖼️, aus CLAUDE.md verschoben am 26.11.2026)
 
 (Verschoben 17.12.2026 aus CLAUDE.md, verbatim:)
+- 2026-12-16 · ⌚ **Uhren-Seiten (7 mit Shopping-Klicks, 0 Warenkörbe): Einleitung = was + 2 belegte Gründe + 10–20 Werktage China + Rückgabe, Faktenblock direkt darunter, Wassersatz aus `uhren_wasser_beleg`, Unbelegtes raus (Gangreserve 40 h, Faltschliesse, Kratzfestigkeit), Box/Kette auf Bildern ≠ Packliste benannt, Alt-Texte je Ausführung, FR Executive neu. Nachmessung ab 23.12.** `dropship/UHREN-SEITEN-1612.md`
 - 2026-12-16 · 🖼️ **Hauptbild ≠ Produkt: 301 Top-Seiten gesichtet, 29 Treffer (Rückseite/Detail/Overlay/Masse), 27 umsortiert, 2× `hauptbild-pruefen`; Wache HAUPTBILD-SICHT, Urteil braucht Sitzung.** `dropship/HAUPTBILD-1612.md`
 - 2026-12-16 · 💱 **Preis-Benchmark (Merchant «price competitiveness», alle Seiten, 468 Angebote): 343 über 1,25×, nur 8 Varianten senkbar (Benchmark×1,1, Boden = max(EK+8, Verlustschutz), Wertleiter), 339 nicht konkurrenzfähig (Boden > Benchmark, fast nur Fortura) nur gemeldet; 294 Fortura liegen mit der Paketpauschale 16.22 ab 01.04.2027 unter dem Boden.** `dropship/PREIS-BENCHMARK-1612.md`
 

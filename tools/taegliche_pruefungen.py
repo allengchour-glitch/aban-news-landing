@@ -175,6 +175,10 @@ PRUEFUNGEN = [
     # Shopify-Suche nach Ohrloch-Wortformen, jedes Produkt live gelesen, schreibt nie; Exit 2 = ⚠️ Treffer, 3 = Lauf unklar.
     ("OHRLOCH-VERSPRECHEN-TEST", ["python3", "automation/ohrloch_versprechen_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("OHRLOCH-VERSPRECHEN", ["python3", "automation/ohrloch_versprechen_wache.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 #1067 (dropship/EINVARIANTEN-CJ-1712.md): aktive Ein-Varianten-Produkte (SKU «CJ-<pid>»), deren CJ-pid mehrere Varianten hat, brauchen eine belegte
+    # Zeile in dropship/_cj_varianten_zuordnung.tsv — sonst bleibt jede Bestellung stehen. Liest nur Cache dropship/_einvarianten_cj_cache.json + Shop, fragt CJ nie. Exit 2 = ⚠️.
+    ("EINVARIANTEN-CJ-TEST", ["python3", "automation/einvarianten_cj_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("EINVARIANTEN-CJ", ["python3", "automation/einvarianten_cj_wache.py", "--wache"], "wache", "--wache"),
     # 17.12.2026 Quelle zu: Importer-Regel data/ohrschmuck_verschluss_regel.json (CJ «Ear Clip/Ear Cuffs» → nie «Ohrklemme»/«ohne Ohrloch» ohne clip-on/non-pierced/magnetic-Beleg),
     # hermetisch: 16 Kanarien JS+PY, Mutationsprobe 15/15 je Seite, Gleichlauf JS=PY, Verdrahtung fallenSicher + 3 Importer (dropship/OHRSCHMUCK-QUELLE-1712.md).
     ("OHRSCHMUCK-VERSCHLUSS-TEST", [NODE, "automation/ohrschmuck_verschluss_test.mjs"], "exit", "_test.mjs"),
