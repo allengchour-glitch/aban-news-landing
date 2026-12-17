@@ -22888,3 +22888,5 @@ figurbetonendes-armelloses-top-618800	2606050803071619500	16	7.99	ok	landeseite
 moppstiel-adapter-fur-us-grobgewinde-622300	2602040713201622700	16	11.26	ok	landeseite
 spitze-slingback-pumps-mit-schnalle-637000	2605230632041637600	16	13.43	ok	landeseite
 vielseitiges-kurzarm-t-shirt-fur-damen-619000	2606041045561619600	16	7.43	ok	landeseite
+sommer-baotou-sandalen-schwarz-635000	2605230615541635500	16	11.92	ok	landeseite
+minimalistische-damenbluse-mit-armeln-615400	2606040916041616200	16	9.29	ok	landeseite
