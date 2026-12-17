@@ -1,0 +1,324 @@
+{
+ "handle": "herren-uhr-mit-automatikwerk-614000",
+ "titel": "Herren-Uhr mit Automatikwerk",
+ "preis": "CHF 43.90",
+ "thema": "dunkel",
+ "vorlagen": [
+  "nutzen",
+  "callouts",
+  "split",
+  "auswahl",
+  "warum"
+ ],
+ "uebersprungen": {
+  "vergleich": "Höchstzahl erreicht",
+  "bewertung": "nur 0 echte Bewertungen (Minimum 3)",
+  "vorher_nachher": "keine belegte Vorher/Nachher-Aussage auf der Produktseite"
+ },
+ "textquelle": "formel",
+ "anzeigen": [
+  {
+   "vorlage": "nutzen",
+   "format": "1x1",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/nutzen_1x1_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "nutzen",
+   "format": "4x5",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/nutzen_4x5_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "nutzen",
+   "format": "9x16",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/nutzen_9x16_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "nutzen",
+   "format": "4x5",
+   "variante": "B",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/nutzen_4x5_B.jpg",
+   "headline": "4 Farben. CHF 43.90.",
+   "sub": "Goldweiss, Goldschwarz, Goldblau, Silberweiss",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Goldweiss, Goldschwarz, Goldblau, Silberweiss. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "nutzen",
+   "format": "4x5",
+   "variante": "C",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/nutzen_4x5_C.jpg",
+   "headline": "Herren-Uhr mit Automatikwerk",
+   "sub": "Automatik",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Automatik. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "callouts",
+   "format": "1x1",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/callouts_1x1_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "callouts",
+   "format": "4x5",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/callouts_4x5_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "callouts",
+   "format": "9x16",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/callouts_9x16_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "callouts",
+   "format": "4x5",
+   "variante": "B",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/callouts_4x5_B.jpg",
+   "headline": "4 Farben. CHF 43.90.",
+   "sub": "Goldweiss, Goldschwarz, Goldblau, Silberweiss",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Goldweiss, Goldschwarz, Goldblau, Silberweiss. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "callouts",
+   "format": "4x5",
+   "variante": "C",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/callouts_4x5_C.jpg",
+   "headline": "Herren-Uhr mit Automatikwerk",
+   "sub": "Automatik",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Automatik. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "split",
+   "format": "1x1",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/split_1x1_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "split",
+   "format": "4x5",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/split_4x5_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "split",
+   "format": "9x16",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/split_9x16_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "split",
+   "format": "4x5",
+   "variante": "B",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/split_4x5_B.jpg",
+   "headline": "4 Farben. CHF 43.90.",
+   "sub": "Goldweiss, Goldschwarz, Goldblau, Silberweiss",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Goldweiss, Goldschwarz, Goldblau, Silberweiss. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "split",
+   "format": "4x5",
+   "variante": "C",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/split_4x5_C.jpg",
+   "headline": "Herren-Uhr mit Automatikwerk",
+   "sub": "Automatik",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Automatik. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "auswahl",
+   "format": "1x1",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/auswahl_1x1_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "auswahl",
+   "format": "4x5",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/auswahl_4x5_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "auswahl",
+   "format": "9x16",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/auswahl_9x16_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "auswahl",
+   "format": "4x5",
+   "variante": "B",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/auswahl_4x5_B.jpg",
+   "headline": "4 Farben. CHF 43.90.",
+   "sub": "Goldweiss, Goldschwarz, Goldblau, Silberweiss",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Goldweiss, Goldschwarz, Goldblau, Silberweiss. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "auswahl",
+   "format": "4x5",
+   "variante": "C",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/auswahl_4x5_C.jpg",
+   "headline": "Herren-Uhr mit Automatikwerk",
+   "sub": "Automatik",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Automatik. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "warum",
+   "format": "1x1",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/warum_1x1_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "warum",
+   "format": "4x5",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/warum_4x5_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "warum",
+   "format": "9x16",
+   "variante": "A",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/warum_9x16_A.jpg",
+   "headline": "Automatik. Analog  mit Datumsfenster.",
+   "sub": "Analog  mit Datumsfenster",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Analog  mit Datumsfenster. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "warum",
+   "format": "4x5",
+   "variante": "B",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/warum_4x5_B.jpg",
+   "headline": "4 Farben. CHF 43.90.",
+   "sub": "Goldweiss, Goldschwarz, Goldblau, Silberweiss",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Goldweiss, Goldschwarz, Goldblau, Silberweiss. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  },
+  {
+   "vorlage": "warum",
+   "format": "4x5",
+   "variante": "C",
+   "datei": "dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/ads/warum_4x5_C.jpg",
+   "headline": "Herren-Uhr mit Automatikwerk",
+   "sub": "Automatik",
+   "primaertext": "Herren-Uhr mit Automatikwerk: Automatik. Gratisversand CH ab CHF 50 · Lieferung 10–20 Werktage · TWINT & Klarna"
+  }
+ ],
+ "abgelehnt": [
+  {
+   "feld": "nutzen.headline",
+   "text": "30 m",
+   "ok": false,
+   "gruende": [
+    "Wasserangabe nur mit «spritzwassergeschützt»"
+   ]
+  },
+  {
+   "feld": "callouts.headline",
+   "text": "30 m",
+   "ok": false,
+   "gruende": [
+    "Wasserangabe nur mit «spritzwassergeschützt»"
+   ]
+  },
+  {
+   "feld": "split.headline",
+   "text": "30 m",
+   "ok": false,
+   "gruende": [
+    "Wasserangabe nur mit «spritzwassergeschützt»"
+   ]
+  },
+  {
+   "feld": "auswahl.headline",
+   "text": "30 m",
+   "ok": false,
+   "gruende": [
+    "Wasserangabe nur mit «spritzwassergeschützt»"
+   ]
+  },
+  {
+   "feld": "warum.headline",
+   "text": "30 m",
+   "ok": false,
+   "gruende": [
+    "Wasserangabe nur mit «spritzwassergeschützt»"
+   ]
+  },
+  {
+   "feld": "punkte",
+   "text": "30 m",
+   "ok": false,
+   "gruende": [
+    "Wasserangabe nur mit «spritzwassergeschützt»"
+   ]
+  },
+  {
+   "feld": "callouts",
+   "text": "30 m",
+   "ok": false,
+   "gruende": [
+    "Wasserangabe nur mit «spritzwassergeschützt»"
+   ]
+  },
+  {
+   "feld": "vergleich.statt_titel",
+   "text": "Bisher",
+   "ok": false,
+   "gruende": [
+    "unbelegt: bisher"
+   ]
+  },
+  {
+   "feld": "vergleich.mit",
+   "text": "30 m",
+   "ok": false,
+   "gruende": [
+    "Wasserangabe nur mit «spritzwassergeschützt»"
+   ]
+  }
+ ],
+ "fremdmarke_stills": {
+  "urteil": "sauber",
+  "ausgabe": "{\"ok\": true, \"marken\": [], \"fremdpreis\": false, \"ocr\": [], \"sonstiger_text\": [\"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\", \"AUTOMATIC\"], \"bilder\": 5}\n"
+ }
+}

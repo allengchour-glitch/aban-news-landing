@@ -1,0 +1,89 @@
+{
+ "handle": "herren-uhr-mit-automatikwerk-614000",
+ "titel": "Herren-Uhr mit Automatikwerk",
+ "kurzname": "Herren-Uhr mit Automatikwerk",
+ "status": "ACTIVE",
+ "preis_min": 43.9,
+ "preis_max": 43.9,
+ "preis_text": "CHF 43.90",
+ "farben": [
+  "Goldweiss",
+  "Goldschwarz",
+  "Goldblau",
+  "Silberweiss"
+ ],
+ "farb_option": "Farbe",
+ "eigenschaften": [
+  "Datumsfenster bei 3 Uhr",
+  "Gehärtetes Mineralglas, Gliederarmband und Gehäuseboden aus Edelstahl",
+  "Den Gehäusedurchmesser nennt der Hersteller nicht"
+ ],
+ "details": {
+  "Armbandmaterial": "Edelstahl",
+  "Gehäuseboden": "Edelstahl",
+  "Material": "Metall",
+  "Uhrglas": "Mineralglas (gehärtet)",
+  "Uhrwerk": "Automatik (mechanisch)",
+  "Anzeige": "Analog (Zeiger) mit Datumsfenster",
+  "Wasserdichtigkeit": "30 m (nur spritzwassergeschützt, nicht zum Schwimmen)",
+  "Gewicht": "ca. 160 g",
+  "Lieferumfang": "1 × Uhr",
+  "Ausführungen": "Goldweiss, Goldschwarz und Goldblau (goldene Lünette, Armband zweifarbig Silber/Gold) sowie Silberweiss (ganz in Silber)",
+  "Automatikwerk": "kein Batteriewechsel. Liegt die Uhr länger, bleibt sie stehen – dann kurz bewegen und die Zeit neu stellen"
+ },
+ "pflicht": null,
+ "statt": [
+  "Herren-Automatikuhr mit Gliederarmband aus Edelstahl – sie läuft ohne Batterie und zieht sich beim Tragen selbst auf.",
+  "Automatikwerk: kein Batteriewechsel."
+ ],
+ "bewertungen": {
+  "anzahl": 0,
+  "schnitt": 0.0
+ },
+ "varianten": [
+  {
+   "titel": "Goldweiss",
+   "preis": "43.90",
+   "optionen": {
+    "Farbe": "Goldweiss"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5b49cb1f-fef5-46a9-8d21-abdc0fc00f2b.jpg?v=1783965990"
+  },
+  {
+   "titel": "Goldschwarz",
+   "preis": "43.90",
+   "optionen": {
+    "Farbe": "Goldschwarz"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/803c90cc-9a98-429f-8d8b-6c007bfd37ec_131eee5b-151b-411d-be49-409b2e8aeed9.jpg?v=1793240551"
+  },
+  {
+   "titel": "Goldblau",
+   "preis": "43.90",
+   "optionen": {
+    "Farbe": "Goldblau"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a6720994-bb1a-445a-9c29-68fdbcb1cb69.jpg?v=1783965990"
+  },
+  {
+   "titel": "Silberweiss",
+   "preis": "43.90",
+   "optionen": {
+    "Farbe": "Silberweiss"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6b3b4fde-0753-455f-ad90-ab853660b894.jpg?v=1783965990"
+  }
+ ],
+ "marken_verboten": [
+  "dianpai",
+  "julystar",
+  "miss rose",
+  "dropshipper",
+  "cjdropshipping",
+  "temu",
+  "aliexpress",
+  "shein",
+  "taobao",
+  "alibaba"
+ ]
+}

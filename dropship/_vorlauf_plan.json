@@ -1471,10 +1471,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (07:42 UTC)",
-   "letzter_versuch": "2026-12-17T07:42:23Z",
+   "grund": "Vorrat leer (07:58 UTC)",
+   "letzter_versuch": "2026-12-17T07:58:22Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T07:42:23Z",
+   "reserviert_um": "2026-12-17T07:58:22Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1862,10 +1862,10 @@
   "reel_igfb-20261220T1115": {
    "basis_utc": "2026-12-20T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (07:42 UTC)",
-   "letzter_versuch": "2026-12-17T07:42:13Z",
+   "grund": "Vorrat leer (07:58 UTC)",
+   "letzter_versuch": "2026-12-17T07:58:12Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T07:42:13Z",
+   "reserviert_um": "2026-12-17T07:58:12Z",
    "status": "offen",
    "termin_utc": "2026-12-20T11:15:00Z",
    "versuche": 0
@@ -2948,10 +2948,10 @@
   "tiktok-20261224T0705": {
    "basis_utc": "2026-12-24T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (07:42 UTC)",
-   "letzter_versuch": "2026-12-17T07:42:03Z",
+   "grund": "Vorrat leer (07:58 UTC)",
+   "letzter_versuch": "2026-12-17T07:58:01Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T07:42:03Z",
+   "reserviert_um": "2026-12-17T07:58:01Z",
    "status": "offen",
    "termin_utc": "2026-12-24T07:05:00Z",
    "versuche": 0
@@ -3254,10 +3254,10 @@
   "youtube-20261218T1505": {
    "basis_utc": "2026-12-18T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (07:42 UTC)",
-   "letzter_versuch": "2026-12-17T07:41:54Z",
+   "grund": "Vorrat leer (07:57 UTC)",
+   "letzter_versuch": "2026-12-17T07:57:51Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T07:41:54Z",
+   "reserviert_um": "2026-12-17T07:57:51Z",
    "status": "offen",
    "termin_utc": "2026-12-18T15:05:00Z",
    "versuche": 0
@@ -3351,6 +3351,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T07:42:46Z",
+ "stand": "2026-12-17T07:58:47Z",
  "version": 1
 }
