@@ -1333,10 +1333,10 @@
 #ohne-treffer 2026-12-17 search:drone carrying case
 #ohne-treffer 2026-12-17 search:drone landing pad foldable
 # 2026-12-17 queue_auffuellen.py: 87 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
-search:padded ski bag travel
-search:snowboard bag padded
-search:ski goggle case
-search:kids ski socks
+#ohne-treffer 2026-12-17 search:padded ski bag travel
+#ohne-treffer 2026-12-17 search:snowboard bag padded
+#ohne-treffer 2026-12-17 search:ski goggle case
+#done search:kids ski socks
 search:inflatable snow tube
 search:ski wall mount rack
 search:snowboard leash

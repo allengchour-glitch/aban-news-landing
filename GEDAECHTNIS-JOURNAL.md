@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-17 · 🔍 Google-Landeseiten ohne Warenkorb: 8 weitere Produktseiten nach dem Uhren-Muster
+
+Nach den schon behandelten Seiten blieben nur 8 Produktseiten mit Google-Verkehr und 0 Warenkörben, zusammen 22 Sitzungen in 30 Tagen. Das reicht nicht, um eine Wirkung einzeln nachzuweisen. Alle 8 haben jetzt das Muster vom 16.12.: Einleitung (was, zwei belegte Gründe, 10–20 Werktage, Rückgabe), Faktenblock direkt darunter aus dem CJ-Datenblatt, 74 Alt-Texte, Marke `lx-landeseite-1712`. Preise, Titel, Bilder und Google-Kanal blieben unverändert. Der Prüfer hat live gegen das CJ-Datenblatt und Kontaktbögen geprüft und eine kleine Korrektur gemacht; Urteil OK. Bericht `dropship/LANDESEITEN-GOOGLE-1712.md`, Sicherung `dropship/_landeseiten_vor_1712.json`.
+**Lehre:** Der Google-Verkehr auf Produktseiten konzentriert sich auf wenige, schon behandelte Seiten. Der nächste Hebel ist nicht noch mehr Seitentext, sondern Sammelfehler: Smartwatch 650100 kostet CHF 204–251 und hat kaputte Variantennamen («216GB»), bei der Drohne sind die Varianten A–D ohne Erklärung, «Pink Pink Pad» ist roh. Das sind Preis- und Variantenfehler.
+
 ## 2026-12-17 · 🚁 Kundenfrage #1066: Lieferzeit und km/h (WhatsApp-Text an den Betreiber)
 
 Recherche mit unabhängigem Prüfer. Für die F8 8K und die M22 nennen weder CJ noch Shopify noch das Netz eine belegte Höchstgeschwindigkeit; CJ gibt sie nicht heraus (13.12.). Darum steht keine Zahl im Text. LX1066 ist UNSHIPPED auf Sensitive Z, für diese Linie gibt es keine gemessene Laufzeit. Ab Versand 10–20 Werktage, also «im Laufe des Januars». Vor Weihnachten kommt nichts, ein Abgangsdatum ist nicht bekannt. #1061 ist erledigt: Der CJ-Dispute brachte USD 74.02 aufs Guthaben, der Betrag ist mit #1066 verrechnet.
@@ -23285,6 +23290,7 @@ Tiefe über Neustarts hinweg weiter statt jedes Mal die erschöpften Top-Seiten 
 ## 📚 Index-Archiv: zwei Einzeilen vom 24.11.2026 (🎄🔋 🖼️, aus CLAUDE.md verschoben am 26.11.2026)
 
 (Verschoben 17.12.2026 aus CLAUDE.md, verbatim:)
+- 2026-12-16 · 🖼️ **Hauptbild ≠ Produkt: 301 Top-Seiten gesichtet, 29 Treffer (Rückseite/Detail/Overlay/Masse), 27 umsortiert, 2× `hauptbild-pruefen`; Wache HAUPTBILD-SICHT, Urteil braucht Sitzung.** `dropship/HAUPTBILD-1612.md`
 - 2026-12-16 · 💱 **Preis-Benchmark (Merchant «price competitiveness», alle Seiten, 468 Angebote): 343 über 1,25×, nur 8 Varianten senkbar (Benchmark×1,1, Boden = max(EK+8, Verlustschutz), Wertleiter), 339 nicht konkurrenzfähig (Boden > Benchmark, fast nur Fortura) nur gemeldet; 294 Fortura liegen mit der Paketpauschale 16.22 ab 01.04.2027 unter dem Boden.** `dropship/PREIS-BENCHMARK-1612.md`
 
 ### 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (aus CLAUDE.md verschoben am 17.12.2026 03:10 UTC)
