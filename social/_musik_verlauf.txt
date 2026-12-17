@@ -811,3 +811,4 @@
 2026-12-17T17:33:36.081Z	luxe-adventure-uplift.wav	45.8	kueche	cjreel-1395654992379121664	stimme:nein	anteil		ab:A
 2026-12-17T17:58:24.834Z	luxe-epic-trailer.wav	17.5	allgemein	cjreel-D351547F-E773-4979-9CFF-86A0720FE6C5	stimme:nein	anteil		ab:A
 2026-12-17T18:00:07.994Z	luxe-epic-tech.wav	43.2	allgemein	cjreel-2509220902021603400	stimme:nein	anteil		ab:A
+2026-12-17T18:01:28.928Z	luxe-epic-glamour.wav	0.07	beauty	cjreel-1756526393367732224	stimme:nein	anteil		ab:A
