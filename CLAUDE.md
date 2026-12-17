@@ -460,6 +460,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-17 · 🎨 **Ein-Varianten-Shopprodukte mit mehreren CJ-Varianten (#1067): ~1'900 hochgerechnet; +19 belegte Zuordnungen, 60 Texte ohne Mehrfach-Versprechen, Wächter EINVARIANTEN-CJ; 112 brauchen echte Varianten (nie raten). Gemini «sicher» lag 4× falsch → Bild-Hash entscheidet mit.** `dropship/EINVARIANTEN-CJ-1712.md`
 - 2026-12-17 · 🇩🇪 **DE vorbereitet: Startbereich nur DE/AT/FR (`de_start_1712.py`), GPSR-Kasten, EUR-Festpreis-Wache, Markt-Texte per translationsRegister+marketId (CH unverändert, `de_markttexte_1712.py`), Schaufenster-Schutz PR #3444.** `dropship/DE-STARTREIFE-1712.md`
 - 2026-12-17 · 🔍 **Google-Landeseiten ohne Warenkorb: 8 weitere nach Uhren-Muster (22 Sitzungen/30 T, Wirkung kaum messbar); nächster Hebel = Preis-/Variantenfehler (Smartwatch 650100 «216GB», Drohne A–D).** `dropship/LANDESEITEN-GOOGLE-1712.md`
 - 2026-12-17 · 🔎 **CJ-Suchliste leer → 87 geprüfte Begriffe (Saison bis 31.01., gemessene Lücken). Queue-Dubletten jetzt unabhängig von Wortreihenfolge und Füllwörtern (`queue_auffuellen.norm`).** `dropship/CJ-QUEUE-1712.md`
@@ -475,7 +476,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🚁 **Drohne/Akkupack: `cj_order_engine` wählt nur Vorzugslinien (Sensitive Z → YunExpress Sensitive → YT/Yun), Sperrliste `_versand_sperre_drohne.txt` (equick/Ordinary); keine erlaubte → nicht anlegen, CJ-Mail `drohne_linie_vorab`. Regel `versand_risiko.py` (auch Ampel).** `dropship/CJ-DROHNEN-LINIE-1712.md`
 - 2026-12-16 · 🧠 **Groq-Gratis leer: `text_ki_ausweich.py` (Gemini gratis flash-lite, Deckel 400/Tag → Kimi nur mit Guard → sauber aussetzen, Ampel TEXT-KI-AUSWEICH); Gemini nie als Zweitblick neben Gemini-Prüfer. `GEMINI_API_KEY_TEXT` gab für 2.5-flash 404 → Importer jetzt `gemini-flash-latest`. kategorie_ki, Titelwache («Extra data»-Fix), Variantennamen.** `dropship/TEXT-KI-AUSWEICH-1712.md`
 - 2026-12-16 · 🇫🇷 **Veraltete FR: 298 gemessen (nicht 93), 62 von Hand neu (Seiten, Artikel, Richtlinie, Top-57-Kollektionen), Rest 236 + 115 Produkte; FR-VERSANDPREIS übersah «CHF 7.»/«CHF 7,» (Lookahead) → geschärft, 0 Stellen.** `dropship/FR-OUTDATED-1612.md`
-- 2026-12-16 · 🏠 **Startseite (HYPD-Hebel 5): 138 von 158 Bildern ohne alt → 2 (nur JS-Vorlagen), onpage 84,5→87,5; Lazy/LCP stimmten schon, Reihen haben 4–8 sichtbare Karten (nichts gekürzt). HTML-Masse liegt NICHT in der Section (25 %), sondern in der Handy-Menü-Schublade (394 KB, 708 Links, jede Seite) = nächster Hebel. Marke `LX-STARTSEITE-SCHLANK-1612`.** `dropship/STARTSEITE-SCHLANK-1612.md`
 
 
 

@@ -35,13 +35,16 @@ ANKER = re.compile(r"(?:[Ee]rhältlich|[Vv]erfügbar|[Ll]ieferbar)\s+(?:in|als)\
 MEHR = re.compile(r"\b(verschiedenen|mehreren|vielen|zahlreichen|unterschiedlichen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|\d{1,3})\s+"
                   r"(Farben|Farbtönen|Farbvarianten|Farbkombinationen|Grössen|Größen|Ausführungen|Varianten|Designs|Modellen|Mustern|Längen|Formaten|Kapazitäten)\b")
 LISTE = re.compile(r"[,/]|\b(und|oder|sowie|bis)\b")
+ABK = re.compile(r"\b(?:z\.\s?B|u\.\s?a|d\.\s?h|bzw|ca|inkl|evtl|max|min|Nr|Stk|St|vgl|usw|etc)\.", re.I)
 INHALT = re.compile(r"(enthält|Set\b|Palette|inklusive|Lieferumfang|Packung|besteht aus)")
 
 
 def versprechen_saetze(t):
     """Sätze eines Klartexts, die mehrere wählbare Ausführungen versprechen."""
     tr = []
-    for s in re.split(r"(?<=[.!?])\s+", t):
+    # Abkürzungen schützen («(z.B. M, L)» darf den Satz nicht teilen — sonst bleibt «M, L) …» als Rest stehen)
+    geschuetzt = ABK.sub(lambda m: m.group(0).replace(".", "\u2024"), t)
+    for s in [x.replace("\u2024", ".") for x in re.split(r"(?<=[.!?])\s+", geschuetzt)]:
         a = ANKER.search(s)
         if a:
             rest = s[a.end():a.end() + 160]
@@ -123,6 +126,7 @@ def umbauen(h, gelieferte_farbe=None):
             uebersprungen.append(f"{tag} «{t[:80]}» (Satz nicht wörtlich im HTML)")
             continue
         block = re.sub(r"[ \t]{2,}", " ", block)
+        block = re.sub(r"\s+(</(?:p|li)>)$", r"\1", block)
         if not _klartext(re.sub(r"^<[^>]+>|</[^>]+>$", "", block)):
             block = ""
         neu = neu[:st] + block + neu[en:]
@@ -206,6 +210,7 @@ KANARIEN_HTML = [
     # (Name, HTML, Farbe, erwartetes HTML-Stück das NICHT mehr da sein darf, Stück das bleiben/entstehen muss)
     ("#1067 Liste → Farbe", "<ul>\n<li>LED</li>\n<li>Erhältlich in Schwarz, Weiss, Pink, Lila</li>\n</ul>", "Weiss", "Pink, Lila", "<li>Farbe: Weiss</li>"),
     ("Liste ohne Zuordnung → weg", "<ul>\n<li>LED</li>\n<li>Erhältlich in Schwarz, Weiss, Pink, Lila</li>\n</ul>", None, "Erhältlich", "<li>LED</li>"),
+    ("Abkürzung z.B. teilt nicht", "<p>Warm. In verschiedenen Grössen erhältlich (z.B. M, L und XL). Waschbar.</p>", None, "M, L und XL", "Waschbar."),
     ("Satz im Absatz", "<p>Der Schal hält warm. Er ist in vielen Farben erhältlich. Waschbar bei 30 Grad.</p>", None, "vielen Farben", "Waschbar bei 30 Grad."),
     ("Grössenliste mit Zuordnung → weg (keine Farbe)", "<ul><li>Erhältlich in den Grössen XS, S, M, L</li><li>Baumwolle</li></ul>", "Weiss", "Grössen XS", "<li>Baumwolle</li>"),
     ("Palette bleibt", "<p>Die Palette enthält eine Auswahl von acht Farben zur Wahl.</p>", None, None, "acht Farben"),
@@ -245,7 +250,7 @@ def main(argv):
         d = gql(M_UPD, {"p": {"id": gid, "descriptionHtml": s["descriptionHtml"]}})["productUpdate"]
         print(d["userErrors"] or f"zurück: {s['handle']}")
         return 0
-    ids = [z.strip() for z in open(argv[argv.index("--ids") + 1]) if z.strip()]
+    ids = [z.strip() for z in open(argv[argv.index("--ids") + 1]) if z.strip() and not z.lstrip().startswith("#")]
     n, prot = lauf(ids, "--scharf" in argv)
     for e in prot:
         print(json.dumps(e, ensure_ascii=False))

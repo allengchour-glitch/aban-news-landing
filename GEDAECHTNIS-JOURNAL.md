@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 · 🎨 Ein-Varianten-Produkte mit mehreren CJ-Varianten (Klasse #1067, Workflow einvarianten-cj-1712, Prüfer OK)
+- Gemessen: 14'309 aktive Produkte mit 1 Variante; 400 CJ-Abfragen (162 Hauptkonto, 238 Zusatzkonto 2). Stichprobe ohne Mehrfach-Versprechen 12,6 % mit mehreren CJ-Varianten, mit Versprechen 75 % → Hochrechnung ~1'900 Produkte, bei denen eine Bestellung stehen bliebe (Spanne 1'300–2'700).
+- Getan: +19 belegte Zuordnungen in `_cj_varianten_zuordnung.tsv` (nur Klasse «farbe», gleicher Preis; 4× lag Gemini «sicher 1.0» falsch, Sichtprüfung + Bild-Hash entschieden); 60 Texte ohne Mehrfach-Versprechen (Sicherung `_einvarianten_text_vor_1712.json`, `--zurueck <gid>`); Wächter `automation/einvarianten_cj_wache.py` (Selbsttest 15/15, Mutation 6/6) in `taegliche_pruefungen.py`. Bericht `dropship/EINVARIANTEN-CJ-1712.md`.
+- Offen: 112 «braucht Varianten im Shop» (Kapazität/Grösse/Preis — nie raten), 20 «farbe» ohne sichere Zuordnung, 449 Texte in `_einvarianten_text_offen_1712.txt`, ~12'000 Produkte noch nicht bei CJ abgefragt (nächster Punkte-Tag). Nebenbefund: 9 aktive Produkte bei CJ ausgelistet (1602002) → `cj_verfuegbarkeit.py`.
+- Lehre: Ist der zweite KI-Prüfer leer (Groq-Tageskontingent), lehnt `cj_variante_bild.waehlen()` alles ab — Bild-Hash als dritter Prüfer wäre der Ausweg. Unabhängiger Prüfer: 8/19 Zuordnungen am Kontaktbogen und alle 60 Texte live gegen Sicherung geprüft, 0 Fehler.
+
 ## 2026-12-17 · 🇩🇪 DE-Startreife: Markttexte, Schaufenster-Schutz-PR #3444, Google-Lücke (Prüfer OK)
 
 - **Markttexte:** `translationsRegister` mit locale «de» UND marketId des Markts de-test legt eine Fassung nur für diesen Markt an; ohne marketId lehnt Shopify die Hauptsprache ab. Für 50 Produkte sind 85 Felder geschrieben (body_html + meta_description): CHF/4.90/«gratis ab CHF 50» → «5,90 €, gratis ab 60 €», «30 Tage Rückgabe» → «14 Tage Widerrufsrecht», TWINT/🇨🇭 entfernt. CH-Texte sind per Hash 50/50 unverändert. Werkzeug `automation/de_markttexte_1712.py` (--pruefen meldet «veraltet», wenn sich der CH-Text ändert). **Lehre:** Markt-Adaptionen sind der saubere Weg für länderspezifische Versprechen, ohne den Heimmarkt anzufassen.
@@ -23325,6 +23331,7 @@ Tiefe über Neustarts hinweg weiter statt jedes Mal die erschöpften Top-Seiten 
 ## 📚 Index-Archiv: zwei Einzeilen vom 24.11.2026 (🎄🔋 🖼️, aus CLAUDE.md verschoben am 26.11.2026)
 
 (Verschoben 17.12.2026 aus CLAUDE.md, verbatim:)
+- 2026-12-16 · 🏠 **Startseite (HYPD-Hebel 5): 138 von 158 Bildern ohne alt → 2 (nur JS-Vorlagen), onpage 84,5→87,5; Lazy/LCP stimmten schon, Reihen haben 4–8 sichtbare Karten (nichts gekürzt). HTML-Masse liegt NICHT in der Section (25 %), sondern in der Handy-Menü-Schublade (394 KB, 708 Links, jede Seite) = nächster Hebel. Marke `LX-STARTSEITE-SCHLANK-1612`.** `dropship/STARTSEITE-SCHLANK-1612.md`
 - 2026-12-16 · ⌚ **Uhren-Seiten (7 mit Shopping-Klicks, 0 Warenkörbe): Einleitung = was + 2 belegte Gründe + 10–20 Werktage China + Rückgabe, Faktenblock direkt darunter, Wassersatz aus `uhren_wasser_beleg`, Unbelegtes raus (Gangreserve 40 h, Faltschliesse, Kratzfestigkeit), Box/Kette auf Bildern ≠ Packliste benannt, Alt-Texte je Ausführung, FR Executive neu. Nachmessung ab 23.12.** `dropship/UHREN-SEITEN-1612.md`
 - 2026-12-16 · 🖼️ **Hauptbild ≠ Produkt: 301 Top-Seiten gesichtet, 29 Treffer (Rückseite/Detail/Overlay/Masse), 27 umsortiert, 2× `hauptbild-pruefen`; Wache HAUPTBILD-SICHT, Urteil braucht Sitzung.** `dropship/HAUPTBILD-1612.md`
 - 2026-12-16 · 💱 **Preis-Benchmark (Merchant «price competitiveness», alle Seiten, 468 Angebote): 343 über 1,25×, nur 8 Varianten senkbar (Benchmark×1,1, Boden = max(EK+8, Verlustschutz), Wertleiter), 339 nicht konkurrenzfähig (Boden > Benchmark, fast nur Fortura) nur gemeldet; 294 Fortura liegen mit der Paketpauschale 16.22 ab 01.04.2027 unter dem Boden.** `dropship/PREIS-BENCHMARK-1612.md`
