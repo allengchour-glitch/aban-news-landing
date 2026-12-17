@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-17 · 🚁 Kundenfrage #1066: Lieferzeit und km/h (WhatsApp-Text an den Betreiber)
+
+Recherche mit unabhängigem Prüfer. Für die F8 8K und die M22 nennen weder CJ noch Shopify noch das Netz eine belegte Höchstgeschwindigkeit; CJ gibt sie nicht heraus (13.12.). Darum steht keine Zahl im Text. LX1066 ist UNSHIPPED auf Sensitive Z, für diese Linie gibt es keine gemessene Laufzeit. Ab Versand 10–20 Werktage, also «im Laufe des Januars». Vor Weihnachten kommt nichts, ein Abgangsdatum ist nicht bekannt. #1061 ist erledigt: Der CJ-Dispute brachte USD 74.02 aufs Guthaben, der Betrag ist mit #1066 verrechnet.
+**Lehre:** Bei Drohnen nie km/h aus ähnlichen Modellen übernehmen (FQ777 F8 ≠ unsere F8). Die Sendungsnummer erst nennen, wenn die API den Versand zeigt.
+
 ## 2026-12-17 17:20 UTC · 📬 Eingänge DE-Start + CJ LX1062
 
 - Eldris (Mark Ritson) antwortete: Gezählt wird nach SKU, gemeint ist jedes einzeln verkaufte Produkt. Wenn wenige SKUs regelmässig laufen, kommen sie uns «aus Kulanz» beim Preis entgegen. Die Sitzung hat von info@ geantwortet (Auftrag «kläre du alles selbständig ab»). Vorschlag: 50 Modelle mit je einer Zeile im Portal (Grössen und Farben unter dem Modell), bleibt beim Plan «bis 50 SKUs»; Test mit erwarteten 5–20 Bestellungen pro Monat. Ohne Bestätigung kein Upload, Frist 24.12.
