@@ -3246,3 +3246,7 @@ gid://shopify/Product/15501001621889	ok	Farbwechselnde Flüssig-Foundation
 gid://shopify/Product/15502147846529	ok	Medizinisches ID-Armband mit Magnetverschluss
 gid://shopify/Product/15503026618753	ok	Lederarmband mit Tiermotiv und Magnetverschluss
 gid://shopify/Product/15503127118209	ok	Geflochtenes Lederarmband mit Magnetverschluss
+gid://shopify/Product/15506109071745	ok	Magnetisches Armband im Retro-Stil
+gid://shopify/Product/15506109464961	ok	Kupfer Magnetarmband mit Schmetterling
+gid://shopify/Product/15506289230209	ok	Kupfer Magnetarmband – schlicht & poliert
+gid://shopify/Product/15506290999681	ok	Kupfer-Magnetarmband im Retro-Stil
