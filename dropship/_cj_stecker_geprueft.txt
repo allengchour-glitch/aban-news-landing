@@ -1331,3 +1331,10 @@
 16805970542983	mehrere-varianten	2026-12-16	Faltbares IPL-Laser-Haarentfernungsgerät
 16806288851335	mehrere-varianten	2026-12-16	4-Port USB Ladegerät
 16807211565447	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-16	Lithium-Akkuladegerät mit 2 Steckplätzen
+16807783104903	kein-stecker-merkmal	2026-12-17	Triple-Camera RC-Drohne YT150 mit Hinderniserkennung
+16807790576007	kein-stecker-merkmal	2026-12-17	Alkalien-Batterie-Ladegerät 4-Schlitz, 1,5 V
+16807956808071	mehrere-varianten	2026-12-17	USB Haarschneider 65 W
+16809454862727	mehrere-varianten	2026-12-17	Kabellose Multifunktions-Ladestation
+16809474163079	kein-stecker-merkmal	2026-12-17	Netzteil für Ladegerät in Schwarz
+16809662841223	kein-stecker-merkmal	2026-12-17	Weihnachtsfigur aus Harz mit Heissluftballon
+16810802774407	kein-stecker-merkmal	2026-12-17	Bandeinfasser A10 für Industrienähmaschinen

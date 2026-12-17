@@ -1018,3 +1018,6 @@ schweiz-sticker-hoi-zaeme|adventskalender-zum-befuellen-24-kleine-geschenke-ratg
 tragbarer-4g-wlan-router-603200|netzwerk-test-und-wlan-optimieren
 usb-c-hub-mit-hdmi-vga-ethernet-und-kartenlese-d8ea0f|netzwerk-test-und-wlan-optimieren
 usb-ethernet-adapter-mit-3-port-usb-hub-46adc4|netzwerk-test-und-wlan-optimieren
+wireless-empfanger-mit-hot-spot-funktion-d620ca|netzwerk-test-und-wlan-optimieren
+wlan-router-91ee9e|netzwerk-test-und-wlan-optimieren
+xiake-hard-pro-mvp-160g-mobile-festplatte-160g-811136|ssd-usb-stick-oder-externe-festplatte-der-grosse-speicher-guide
