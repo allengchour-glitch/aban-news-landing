@@ -22346,3 +22346,7 @@ racing-carbon-sportschuhe-629100	2603170837241629500	16	14.75	ok	landeseite
 eleganter-leichter-laptop-rucksack-611300	2505141007181611500	16	15.03	ok	landeseite
 legere-slip-on-fahrschuhe-604600	2603170830521605100	16	14.75	ok	landeseite
 oasis-bagasse-3-raster-teller-50-stk-618100	2508260626231618200	16	23.75	ok	landeseite
+business-rucksack-aus-leder-fur-herren-629000	2505140647501629200	16	25.25	ok	landeseite
+herren-freizeit-sneaker-mit-8cm-innenabsatz-616900	2603170713531617300	16	20.12	ok	landeseite
+leichter-laptop-rucksack-fur-pendler-616000	2505130911181616200	7	16.09	ok	landeseite
+herren-leder-slipper-631100	2603170523591631500	16	16.09	ok	landeseite

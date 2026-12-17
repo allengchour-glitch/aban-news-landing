@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 12:08 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 13:10 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-14` · gemessen 828 · **264 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 225, teilweise: 24, keine: 15; Preisspanne > 2×: 48) · 1 CJ-Variante: 564 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-14` · gemessen 818 · **252 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 216, teilweise: 22, keine: 14; Preisspanne > 2×: 48) · 1 CJ-Variante: 566 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -60,7 +60,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Lippenkonturenstift langanhaltend (`lippenkonturenstift-langanhaltend-243648`) | 15 | 15 | 5.98–5.98 | 16.90 | A, B, C, D |
 | Lidschattenpalette mit sechs Farben (`lidschattenpalette-mit-sechs-farben-629300`) | 14 | 13 | 6.08–12.5 | 24.90 | Eyeshadow 01 White Rabbit, Eyeshadow 02 Nocturne, Eye Shadow 03 Red Strawberry, Lip Balm B01 Gray Rabbit |
 | Quarz-Armbanduhr mit Lederarmband (`quarz-armbanduhr-mit-lederarmband-456320`) | 14 | 14 | 3.11–3.11 | 16.90 | Black gold nails, Black rose nails, Black silver nails, Black and blue |
+| Mini Kartenhalter aus Rinderleder (`mini-kartenhalter-aus-rinderleder-771392`) | 14 | 14 | 5.64–5.64 | 16.90 | Black, Almond Green, Elephant Gray, Orange |
 | LED-Wandlampe 10 x 10 cm mit Akku (`led-wandlampe-10-x-10-cm-mit-akku-647808`) | 13 | 13 | 7.96–16.78 | 44.90 | White-Dimmable light, White-Non Dimmable light, Black-Dimmable light, Black-Non Dimmable light |
+| Multifunktionale lange Clutch Damen Geldbörse (`multifunktionale-lange-clutch-damen-geldborse-ce8bdc`) | 13 | 13 | 3.02–3.48 | 16.90 | Wine Red, Black, Light purple, Grey |
 | Stativ-Selfiestick mit Doppel-Licht & Bluetooth (`stativ-selfiestick-mit-doppel-licht-bluetooth-038592`) | 12 | 12 | 4.66–7.42 | 17.90 | P04, P04 White, P04D Single light, P04D White Single Light |
 | Projektor HY300 Pro Plus (`projektor-hy300-pro-plus-624700`) | 12 | 12 | 24.31–25.17 | 45.90 | White-US-RK3326 2K, White-US-H713 4K, White-US-H723 4K, White-EU-RK3326 2K |
 | Dessertteller 10 Zoll Hochschale (`dessertteller-10-zoll-hochschale-687488`) | 12 | 12 | 4.82–6.2 | 18.90 | Black-Short section 25cm, Black-Medium section 25cm, Black-High section 25cm, White-Short section 25cm |
@@ -86,7 +88,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Katzengeschirr mit Leine aus Leder (`katzengeschirr-mit-leine-aus-leder-198400`) | 10 | 10 | 6.64–6.64 | 16.90 | Blue daisies-S, Blue daisies-L, Red cherry blossoms-S, Red cherry blossoms-M |
 | Smartwatch mit Herzfrequenzmessung und Telefonie (`smartwatch-mit-herzfrequenzmessung-und-telefon-635500`) | 10 | 10 | 17.01–18.75 | 31.90 | Black, Blue And Black, Silver Shell, Black And Orange Silicone Tape |
 | Angeltasche aus Oxford-Gewebe (`angeltasche-aus-oxford-gewebe-431872`) | 10 | 10 | 10.22–10.74 | 32.90 | Black, Dark night, ACU, Desert |
-| Tischuhr aus Holz mit leisem Uhrwerk (`tischuhr-aus-holz-mit-leisem-uhrwerk-223360`) | 10 | 10 | 12.72–12.72 | 29.90 | A, B, C, D |
 | Herren Leder Umhängetasche (`herren-leder-umhangetasche-619900`) | 9 | 9 | 11.28–17.25 | 35.90 | Deep Coffee, Oil Coffee, Coffee, Light Coffee |
 | Puppen-Spielset für Kinder ab 6 Jahren (`puppen-spielset-fur-kinder-ab-6-jahren-065920`) | 9 | 9 | 4.9–20.65 | 43.90 | Bedroom, Kitchen, Baby room, Bathroom |
 | Winter Schal für Frauen – dicke Wärme mit Fransen (`winter-schal-fur-frauen-dicke-warme-mit-franse-163712`) | 9 | 9 | 2.66–2.66 | 16.90 | Red-65x185CM, Black ink-65x185CM, Green-65x185CM, Brown yellow-65x185CM |
@@ -121,6 +122,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | U-förmiges Nackenkissen mit Streifenmuster (`u-formiges-nackenkissen-mit-streifenmuster-736000`) | 7 | 7 | 3.03–4.86 | 16.90 | Brown and black-Striped, Dark blue black-Striped, Dark green and black-Striped, Gray black-Striped |
 | Gepolstertes Stuhlkissen · 40 x 40 cm (`gepolstertes-stuhlkissen-40-x-40-cm-293184`) | 7 | 7 | 2.45–2.45 | 17.90 | A, B, C, D |
 | Weihnachtsbaumanhänger aus Holz mit Schriftzug (`weihnachtsbaumanhanger-aus-holz-mit-schriftzug-628900`) | 7 | 7 | 2.25–2.95 | 16.90 | 3 People Christmas, Deer Tree Christmas, Old Man Tree Christmas, Holiday |
+| Elefanten-Design Münzgeldbörse aus Leder (`elefanten-design-munzgeldborse-aus-leder-041408`) | 7 | 7 | 3.75–3.75 | 16.90 | Black, Orange, Khaki, Elephant Gray |
 | Aufladbarer 5-D-Rasierer (`aufladbarer-5-d-rasierer-b03817`) | 6 | 6 | 10.9–11.68 | 32.90 | Golden suit-US, Gray suit-US, Blue suit-US, Gold-US |
 | Boho Kissenbezug aus Baumwolle · 45 x 45 cm (`boho-kissenbezug-aus-baumwolle-45-x-45-cm-006400`) | 6 | 6 | 5.9–11.36 | 37.90 | Bend 30 X50cm-Without Pillow Core, Bend 30 X50cm-Including Pillow Core, Egger 45 X45cm-Without Pillow Core, Egger 45 X45cm-Including Pillow Core |
 | Nagellack-Set mit 6 Farben 15 ml · 6 Stück (`nagellack-set-mit-6-farben-15-ml-6-stuck-612160`) | 6 | 6 | 8.52–8.52 | 22.90 | RHTC6 15, RHTC6 16, RHTC6 17, RHTC6 18 |
@@ -142,6 +144,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtstischdecke 2,75 m (`weihnachtstischdecke-2-75-m-094400`) | 6 | 6 | 2.71–2.73 | 16.90 | A, B, C, D |
 | LED-Neonleuchte Doppelherz mit USB und Batteriefach (`led-neonleuchte-doppelherz-mit-usb-und-batteri-611904`) | 6 | 6 | 3.64–3.64 | 16.90 | Warm White-USB, Pink-USB, Pink warm white-USB, Color-USB |
 | HDMI-Kabel 4K, 5 m (`hdmi-kabel-4k-5-m-261e72`) | 6 | 6 | 4.29–11.76 | 25.90 | 0.5m and below, 2m, 1.5m, 5m |
+| Grosses Multifunktionales Kurzleder Portemonnaie (`grosses-multifunktionales-kurzleder-portemonna-611000`) | 6 | 6 | 3.86–3.86 | 16.90 | Purple, Green, Blue, Black |
 | UV/LED-Nagellampe mit Display · 45 W · 15 Lampen (`uv-led-nagellampe-mit-display-45-w-15-lampen-64d04d`) | 5 | 1 | 5.43–8.52 | 29.90 | US SUN X5plus, Pink US, A, Pink EU |
 | Spot-Entfernungspenner mit 5-Stufen-Regelung (`spot-entfernungspenner-mit-5-stufen-regelung-f039ba`) | 5 | 0 | 10.12–13.74 | 28.90 | White, Gold, Pink, Purple |
 | Winter-Schal aus Kunstkaschmir – Khaki, Grün, Braun, Blau, Gelb (`winter-schal-aus-kunstkaschmir-khaki-grun-brau-182016`) | 5 | 5 | 4.89–4.89 | 18.90 | SY38639 Khaki-65x185cm, SY38639 Green-65x185cm, SY38639 Cameo Brown-65x185cm, SY38639 Blue-65x185cm |
@@ -156,8 +159,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Küchenschürze aus reiner Baumwolle (`kuchenschurze-aus-reiner-baumwolle-413056`) | 5 | 5 | 5.42–5.42 | 16.90 | Raw Hemp Rice-Average Size, Toffee-Average Size, Modern Black-Average Size, Dark Brown-Average Size |
 | Handgelenkbandagen für Fitness und Boxen · 1 Paar (`handgelenkbandagen-fur-fitness-und-boxen-1-paa-534208`) | 5 | 5 | 4.12–4.12 | 16.90 | Black plus red, White and red, Black plus yellow, Black and gray |
 | Geschenktüte 45 × 33 cm Santa-Motiv (`geschenktute-45-33-cm-santa-motiv-618700`) | 5 | 5 | 2.56–2.67 | 16.90 | Christmas Elderly 45x 33cm-Christmas Elderly 45x 33cm-Gift Bag, Christmas Tree 45x 33cm-Christmas Tree 45x 33cm-Gift Bag, Christmas Elderly 55x 32cm-Christmas Elderly 55x 32cm-Gift Bag, Christmas Snowman 55x 32cm-Christmas Snowman 55x 32cm-Gift Bag |
-| Trockenblumen zur Dekoration (`trockenblumen-zur-dekoration-335168`) | 5 | 5 | 2.29–2.29 | 16.90 | Green, Yellow, Purple, Red |
-| Magnetischer Sanduhr-Timer · Glas und Holz (`magnetischer-sanduhr-timer-glas-und-holz-d81218`) | 5 | 5 | 2.06–3.05 | 16.90 | Black 15.5x6cm, Blue 13.5x5.5cm, Purple 13.5x5.5cm, Green 13.5x5.5cm |
 | Schlüsselanhänger Helm mit Flaschenöffner (`schlusselanhanger-helm-mit-flaschenoffner-421248`) | 5 | 5 | 3.35–4.19 | 16.90 | Black, Mud, Pink, CP |
 | Brosche mit Schleife und Strass (`brosche-mit-schleife-und-strass-628928`) | 5 | 5 | 2.62–2.62 | 16.90 | Red, Blue, Black, Light Blue |
 | Nagelschmuck-Set Gold und Silber · Mondform (`nagelschmuck-set-gold-und-silber-mondform-914752`) | 4 | 0 | 2.19–2.19 | 16.90 | Gold-100PCS, Silver-100PCS, Champagne gold-100PCS, K gold-100PCS |
@@ -192,7 +193,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtsfigur alter Mann ohne Gesicht (`weihnachtsfigur-alter-mann-ohne-gesicht-52fdd8`) | 4 | 4 | 2.0–4.9 | 21.90 | Set-43x13CM, Green-43X13CM, Gray-43X13CM, Red-43X13CM |
 | Stehende Weihnachtsmann-Figur (`stehende-weihnachtsmann-figur-275d99`) | 4 | 0 | 2.67–2.96 | 16.90 | Give gifts, Chop wood, Oil lamp, Chef |
 | Weihnachtsbaum-Dekoration Elfenbein (`weihnachtsbaum-dekoration-elfenbein-5127d3`) | 4 | 4 | 3.39–12.07 | 32.90 | Green arm, 15cm head, Set, ZZ0243 Green leg |
-| Set aus Fliege und Einstecktuch mit Strass (`set-aus-fliege-und-einstecktuch-mit-strass-895744`) | 4 | 4 | 2.82–2.82 | 16.90 | Grey, Black, Red, Purple |
 | Kabellose Bluetooth-Maus mit Leuchtfunktion (`kabellose-bluetooth-maus-mit-leuchtfunktion-475072`) | 4 | 4 | 2.63–3.63 | 16.90 | White-Charging light, White-Dual mode light emission, Black-Charging light, Black-Dual mode light emission |
 | Flexibler faltbarer Stand – Halter für Telefon Tablet Laptop (`flexibler-faltbarer-stand-halter-fur-telefon-t-614700`) | 3 | 3 | 2.76–2.76 | 16.90 | G Black, G Orange, G Deep Cherry Color |
 | Bluetooth BBQ Thermometer – wasserdichte Fleischsonde (`bluetooth-bbq-thermometer-wasserdichte-fleisch-619400`) | 3 | 3 | 18.75–62.15 | 85.90 | 1 Probe, 2 Probes, 4 Probes |
@@ -216,16 +216,11 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Christbaumdecke mit Weihnachtsmann-Motiv, 98 cm (`christbaumdecke-mit-weihnachtsmann-motiv-98-cm-904896`) | 3 | 3 | 5.91–5.91 | 16.90 | 3old man-98cm, Reindeer-98cm, Bell old man-98cm |
 | Rote Flanell-Partyhüte mit Streifen (`rote-flanell-partyhute-mit-streifen-29cd21`) | 3 | 3 | 2.4–2.4 | 16.90 | Full red, Stripe, The chimney |
 | Weihnachtstischläufer aus Baumwolle und Leinen (`weihnachtstischlaufer-aus-baumwolle-und-leinen-021595`) | 3 | 1 | 4.47–4.47 | 16.90 | Snowman, Elk, Christmas tree |
-| Weihnachtsdekoration: Flaschenabdeckung mit handloser Puppe (`weihnachtsdekoration-flaschenabdeckung-mit-han-600655`) | 3 | 1 | 2.56–2.56 | 16.90 | Red, Grey, Green |
 | Weihnachtliche Spieluhr Telefonzelle (`weihnachtliche-spieluhr-telefonzelle-777920`) | 3 | 3 | 9.15–9.15 | 38.90 | Telephone Booth Old Man, Telephone Booth Snowman, Telephone Booth Christmas Tree |
 | Elektrisch bestickter Tischläufer aus Baumwolle-Leinen (`elektrisch-bestickter-tischlaufer-aus-baumwoll-2169a1`) | 3 | 0 | 2.49–2.49 | 16.90 | Elk, Snowman, Christmas tree |
-| Notizbuch mit Tarot-Prägung aus PU (`notizbuch-mit-tarot-pragung-aus-pu-095808`) | 3 | 3 | 2.65–2.65 | 16.90 | Red bronze-A5, Green bronze-A5, Silver-A5 |
-| Weihnachts-Ornament "Heaven Chair" (`weihnachts-ornament-heaven-chair-947072`) | 3 | 3 | 5.53–5.7 | 16.90 | Red, White, Wood color |
 | Elektrische Weihnachtsmann-Figur mit Musik (`elektrische-weihnachtsmann-figur-mit-musik-829a7a`) | 3 | 3 | 5.38–5.38 | 18.90 | Guitar models, Thumbs, Gift package |
 | Weihnachtsdeko aus Holz mit Beleuchtung (`weihnachtsdeko-aus-holz-mit-beleuchtung-920512`) | 3 | 3 | 2.6–2.6 | 16.90 | Santa Claus, Christmas Snowman, Christmas Deer |
 | Elektrische Weihnachts-Plüschfigur, 41 cm (`elektrische-weihnachts-pluschfigur-41-cm-627900`) | 3 | 3 | 5.47–5.47 | 21.90 | Christmas Deer-41cm, Christmas Snowman-41cm, Christmas Penguin-41cm |
-| Deko-Seifenblumen im Becher mit LED-Licht (`deko-seifenblumen-im-becher-mit-led-licht-ca9278`) | 3 | 1 | 2.06–2.06 | 16.90 | Pink, Green, Red |
-| Brosche Schwan mit Zirkonia (`brosche-schwan-mit-zirkonia-892992`) | 3 | 3 | 6.05–6.05 | 16.90 | White, Gold, Red |
 | UV-Desinfektionsschrank mit Display · 10 W (`uv-desinfektionsschrank-mit-display-10-w-222016`) | 2 | 2 | 30.66–31.44 | 147.90 | UK, US |
 | Amethyst-Herzarmband für Freundschaft (`amethyst-herzarmband-fur-freundschaft-675968`) | 2 | 2 | 5.67–8.47 | 20.90 | As shown, Style 2 |
 | USB-A & 4 Type-C Ladegerät – 1,2 m Kabel (`usb-a-4-type-c-ladegerat-1-2-m-kabel-605400`) | 2 | 2 | 3.09–3.09 | 17.90 | White-UK, Black-UK |
@@ -258,15 +253,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Künstlicher Weihnachtsbaum in Rosa · 60 cm (`kunstlicher-weihnachtsbaum-in-rosa-60-cm-754816`) | 2 | 2 | 3.62–7.48 | 22.90 | 60CM Pink Cedar Tree, 60CM Pink Cedar Tree Plus Pack |
 | Halloween-Dekofigur Fledermaus-Wichtel (`halloween-dekofigur-fledermaus-wichtel-632064`) | 2 | 2 | 2.36–2.36 | 16.90 | Beard style, Braid money |
 | Weihnachtliche Kissenhülle mit Schneeflocke (`weihnachtliche-kissenhulle-mit-schneeflocke-805248`) | 2 | 2 | 4.01–5.8 | 16.90 | 45 X45cm Without Core-Snow Mountain Pillow Cover, 45 X45cm Without Core-SKSHU Gift Box Pillow Cover |
-| DIY-Adventskalender Christbaum-Musikbox · 25 cm (`diy-adventskalender-christbaum-musikbox-25-cm-628000`) | 2 | 2 | 2.99–2.99 | 16.90 | Pink With Light, Green With Light |
 | Weihnachtsdekoration mit Beleuchtung (`weihnachtsdekoration-mit-beleuchtung-626000`) | 2 | 2 | 9.04–14.51 | 37.90 | Cotton Love Without Battery, Lingyi Without Battery |
-| Weihnachtssocke aus Stoff 45 cm (`weihnachtssocke-aus-stoff-45-cm-618100`) | 2 | 2 | 2.6–2.6 | 16.90 | SN2411A Style, SN2411B Style |
-| Weihnachtssocke als Geschenktasche (`weihnachtssocke-als-geschenktasche-998400`) | 2 | 2 | 2.56–2.56 | 16.90 | Green, Red |
 | Christbaumspitze Weihnachtsmann oder Schneemann (`christbaumspitze-weihnachtsmann-oder-schneeman-840192`) | 2 | 2 | 3.45–3.45 | 16.90 | Santa Claus, Snowman |
 | Weihnachtsbeinstück – rotes Plastik-Stoff-Dekor (`weihnachtsbeinstuck-rotes-plastik-stoff-dekor-602600`) | 2 | 2 | 13.27–13.27 | 34.90 | Christmas Leg Red-13x115x34cm, Christmas Leg Stripes Red-13x115x34cm |
-| Doppelkopf-Ventilator fürs Auto (`doppelkopf-ventilator-furs-auto-250240`) | 2 | 2 | 2.88–2.88 | 18.90 | Black-12V, Black-24V |
 | Broschen mit Schachbrettmuster · 2 Stück (`broschen-mit-schachbrettmuster-2-stuck-488768`) | 2 | 2 | 3.05–3.05 | 16.90 | Black white a pair, Green white a pair |
-| Brosche Sonnenblume aus Kupfer mit Zirkonia (`brosche-sonnenblume-aus-kupfer-mit-zirkonia-471616`) | 2 | 2 | 5.14–5.14 | 16.90 | Blue, Green |
-| Brosche in Federform mit Strasssteinen (`brosche-in-federform-mit-strasssteinen-63f53f`) | 2 | 0 | 3.99–3.99 | 16.90 | Blue, Red |
 | Nurse-Doctor-Brosche aus Messing mit Gold- und Silber (`nurse-doctor-brosche-aus-messing-mit-gold-und-b4a99f`) | 2 | 2 | 5.26–5.26 | 16.90 | Doctors, Nurse |
-| Dreidimensionales Schreibset in Geschenkbox (`dreidimensionales-schreibset-in-geschenkbox-852352`) | 2 | 2 | 8.26–8.26 | 38.90 | Blue, Pink |
