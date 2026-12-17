@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T15:20:26Z",
+ "stand": "2026-12-17T10:55:50Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,84 +18,84 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Bosgame M5 im Test: Potenter Mini-PC für lokale KI mit 128 GB RAM für 3000 Euro",
-   "u": "https://www.heise.de/bestenlisten/testbericht/bosgame-m5-im-test-potenter-mini-pc-fuer-lokale-ki-mit-128-gb-ram-fuer-3000-euro/m4szpdc?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "AWS: FinOps-Agent analysiert Kosten organisationsweit",
+   "u": "https://www.heise.de/news/AWS-FinOps-Agent-analysiert-Kosten-organisationsweit-11564146.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-16T15:00:00Z",
-   "s": "Ryzen AI Max+ 395, 128 GB RAM und eine starke Radeon-iGPU: Der Workstation-Mini-PC Bosgame M5 bringt große KI-Modelle lokal auf den Schreibtisch.",
+   "d": "2026-12-17T10:39:00Z",
+   "s": "AWS erweitert die Preview seines FinOps-Agenten. Er wertet nun Kosten über alle Konten einer Organisation aus und beantwortet Fragen im Chat.",
    "sprache": "de"
   },
   {
-   "t": "KI-Desaster: Prepper rüsten sich für Ausfälle",
-   "u": "https://www.heise.de/news/KI-Desaster-Prepper-ruesten-sich-fuer-Ausfaelle-11560059.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-16T14:57:00Z",
-   "s": "Die Sorge vor KI-Schäden und Cyberangriffen auf kritische Infrastrukturen treibt Behörden und Tech-Prepper um. Londons KI-Minister rät zum Backup-Bankkonto.",
+   "t": "Gemini Titanium: Googles neue Security-KI soll Astra und Fable schlagen",
+   "u": "https://www.golem.de/news/gemini-titanium-googles-neue-security-ki-soll-astra-und-fable-schlagen-2612-216492.html",
+   "q": "Golem",
+   "d": "2026-12-17T10:19:01Z",
+   "s": "Titanium ist Googles Gemini-4-Variante für Sicherheitsforscher. In einem 48-Stunden-Test wurden mehr als 100 Zero-Day-Exploits gefunden. (KI, Google)",
    "sprache": "de"
   },
   {
-   "t": "Finnlands Präsident warnt vor einer KI-Katastrophe: Das ist übertrieben – aber nützlich",
-   "u": "https://t3n.de/news/finnlands-praesident-warnt-vor-einer-ki-katastrophe-das-ist-uebertrieben-aber-nuetzlich-1778944/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "KI-Halluzination oder absichtlicher Betrug? Wie eine KI-Analyse Hunderte Forschungsarbeiten unter Verdacht stellt",
+   "u": "https://t3n.de/news/ki-analyse-forschungsarbeiten-verdacht-1779082/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-16T14:15:39Z",
-   "s": "Jetzt sagt es sogar der nüchterne finnische Präsident Alexander Stubb: Innerhalb der nächsten sechs Monate werden wir eine KI-Katastrophe erleben. weiterlesen auf t3n.de",
+   "d": "2026-12-17T10:00:30Z",
+   "s": "Ein Tech-Startup hat mithilfe von KI über eine Million Artikel geprüft – und identifizierte dabei 500 mit auffälligen Abbildungen. Darunter sind auch Forschungsergebnisse renommierter Wissenschaftler:…",
    "sprache": "de"
   },
   {
-   "t": "The Download: The internet’s bot takeover and introducing AI @ Work",
-   "u": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
+   "t": "These 10 charts show what changed in AI in 2026",
+   "u": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
    "q": "MIT Tech Review",
-   "d": "2026-12-16T14:10:00Z",
-   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Bots have taken over the internet. The data confirms it. The i…",
+   "d": "2026-12-17T09:40:09Z",
+   "s": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself. At the same tim…",
    "sprache": "en"
   },
   {
-   "t": "Adobe will let Photoshop and Lightroom users turn off generative AI",
-   "u": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+   "t": "heise+ | Projekt Pi: Minimaler Coding-Agent zum Ausbauen im Test",
+   "u": "https://www.heise.de/tests/Projekt-Pi-Minimaler-Coding-Agent-zum-Ausbauen-im-Test-11545440.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
+   "q": "heise",
+   "d": "2026-12-17T09:30:00Z",
+   "s": "Das freie Projekt Pi liefert einen einfachen, leicht zu erweiternden Agenten und darüber hinaus Komponenten, um eigene Agenten zu bauen. Wir haben es getestet.",
+   "sprache": "de"
+  },
+  {
+   "t": "Gemini für Kinder: Google zahlt 1 Milliarde US-Dollar Rekordstrafe",
+   "u": "https://www.golem.de/news/gemini-fuer-kinder-google-zahlt-1-milliarde-us-dollar-rekordstrafe-2612-216479.html",
+   "q": "Golem",
+   "d": "2026-12-17T08:14:01Z",
+   "s": "Google soll Gemini für Kinder unter 13 Jahren ungefragt freigeschaltet haben. Die FTC setzt eine Rekordstrafe durch. (Google, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "KI in Unternehmen: Gemeinsamer Geschäftskontext ist der zentrale Erfolgsfaktor",
+   "u": "https://t3n.de/news/ki-in-unternehmen-gemeinsamer-geschaeftskontext-ist-der-zentrale-erfolgsfaktor-1777057/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-17T08:00:45Z",
+   "s": "KI beschleunigt Aufgaben und Entscheidungen. Doch damit Teams und KI- Agenten koordiniert und reibungslos zusammenarbeiten können, braucht es einen gemeinsamen Geschäftskontext. Dafür bietet Smartshee…",
+   "sprache": "de"
+  },
+  {
+   "t": "How Higgsfield built a fast-growing business around AI video",
+   "u": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
    "q": "TechCrunch AI",
-   "d": "2026-12-16T14:00:00Z",
-   "s": "Adobe's new setting will turn off features like Generative Fill. The move follows complaints from photographers over AI editing tools and concerns about the authenticity of their images.",
+   "d": "2026-12-17T04:53:24Z",
+   "s": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
    "sprache": "en"
   },
   {
-   "t": "Modernizing enterprise infrastructure for AI",
-   "u": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-16T13:30:00Z",
-   "s": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders ar…",
+   "t": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+   "u": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-17T01:09:22Z",
+   "s": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
    "sprache": "en"
   },
   {
-   "t": "Princeton-Experiment: 16 KI-Modelle sollen in erfundene Universen erkunden",
-   "u": "https://t3n.de/news/princeton-experiment-16-ki-modelle-sollen-in-erfundene-universen-erkunden-1778891/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-16T13:20:29Z",
-   "s": "Forschende an der US‑Universität Princeton haben große Sprachmodelle in simulierten Welten nach eigenen physikalischen Gesetzen suchen lassen. Nur wenige Modelle kamen damit zurecht.weiterlesen auf t3…",
-   "sprache": "de"
-  },
-  {
-   "t": "(g+) Karriere in der Softwareentwicklung: Wie man noch Seniorentwickler wird, wenn KI die ...",
-   "u": "https://www.golem.de/news/karriere-in-der-softwareentwicklung-wie-man-noch-seniorentwickler-wird-wenn-ki-die-juniorarbeit-uebernimmt-2612-216417.html",
-   "q": "Golem",
-   "d": "2026-12-16T12:30:02Z",
-   "s": "70 Prozent weniger Einstiegsstellen in der Softwareentwicklung: Wir rechnen vor, was es kostet, Juniors auszubilden und Seniors später einzukaufen. Eine Analyse von Benedikt Matthes (KI, Server)",
-   "sprache": "de"
-  },
-  {
-   "t": "KI-Rechenzentren: So gravierend könnten die Folgen des Bau-Booms werden",
-   "u": "https://netzpolitik.org/2026/ki-rechenzentren-so-gravierend-koennten-die-folgen-des-bau-booms-werden/",
-   "q": "netzpolitik.org",
-   "d": "2026-12-16T11:53:32Z",
-   "s": "Rechenzentrum im Bau im Gewerbegebiet Aschheim-Dornach bei München. – Alle Rechte vorbehalten: IMAGO / Sven SimonMehr Strom als ganz Spanien, eine Vervielfachung der Treibhausgas-Emissionen und an vie…",
-   "sprache": "de"
-  },
-  {
-   "t": "KI-gestützte Cyberangriffe: GPT-6 Cyber macht unterschätzte Sicherheitslücken deutlich gefährlicher",
-   "u": "https://www.golem.de/news/ki-gestuetzte-cyberangriffe-gpt-6-cyber-macht-unterschaetzte-sicherheitsluecken-deutlich-gefaehrlicher-2612-216440.html",
-   "q": "Golem",
-   "d": "2026-12-16T09:19:02Z",
-   "s": "Das KI-Modell wertet den aktuellen Zustand des angegriffenen Programms aus und verändert dynamisch seine Vorgehensweise. (KI, Sicherheitslücke)",
-   "sprache": "de"
+   "t": "PerfectTed is making AI everyone’s advantage",
+   "u": "https://openai.com/business/customer-stories/perfectted",
+   "q": "OpenAI",
+   "d": "2026-12-17T00:00:00Z",
+   "s": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+   "sprache": "en"
   }
  ]
 }
