@@ -22502,3 +22502,8 @@ handgemachte-ablosbare-lange-nagelspitzen-606500	2601150203431606700	0	-	KEINE C
 nylon-loop-armband-fur-apple-watch-000448	1650007852494360576	16	4.92	ok	landeseite
 nagelbohrmaschine-621600	2601140326031621900	7	16.57	ok	landeseite
 herren-portemonnaie-leder-carbon-optik-679040	1596425543296233472	16	5.36	ok	landeseite
+keramik-armband-081088	1650005217196384256	16	6.80	ok	landeseite
+12-neon-nagelpuder-set-623300	2601120143321623500	0	-	KEINE CH-Option → DRAFT	landeseite
+retro-lederarmband-fur-apple-watch-570816	1650003792437456896	16	4.92	ok	landeseite
+bluetooth-sportuhr-mit-schlafuberwachung-644544	1642128127226810368	7	7.76	ok	landeseite
+smartwatch-mit-anruf-herzfrequenz-blutsauersto-957312	1642016390624317440	7	7.01	ok	landeseite
