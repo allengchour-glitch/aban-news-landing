@@ -7265,3 +7265,4 @@ led-bluetooth-rucksack-mit-projektionsdisplay-551616	gesetzt-3
 led-lichtervorhang-santa-claus-637700	gesetzt-1
 led-schminkspiegel-mit-10x-vergrosserung-068544	gesetzt-2
 led-schmuck-geschenkbox-608700	gesetzt-1
+leder-crossbody-tasche-611000	gesetzt-3

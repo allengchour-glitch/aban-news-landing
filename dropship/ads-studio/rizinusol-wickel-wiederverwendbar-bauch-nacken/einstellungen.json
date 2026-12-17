@@ -1,2 +1,16 @@
-{"_warum": "Bilder 0/1 zeigen Model-Körper (Reel-Lehre 17.12.: keine Körperpartie beim Wickel), 2/3 sind Infografiken mit eigenem Text. Lifestyle-Fotos ohne Körper gibt es nicht.",
- "thema": "hell", "bilder_aus": [0, 1, 2, 3], "held": 6, "callout_bild": 8, "lifestyle": []}
+{
+ "_warum": "Bilder 0/1 zeigen Model-Körper (Reel-Lehre 17.12.: keine Körperpartie beim Wickel), 2/3 sind Infografiken mit eigenem Text. Lifestyle-Fotos ohne Körper gibt es nicht. Bild 6 (Farbstapel) berührt oben den Rand, ist aber ein Freisteller.",
+ "thema": "hell",
+ "bilder_aus": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "held": 6,
+ "callout_bild": 8,
+ "lifestyle": [],
+ "freisteller": [
+  6
+ ]
+}

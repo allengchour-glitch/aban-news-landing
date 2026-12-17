@@ -1,0 +1,249 @@
+{
+ "handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
+ "titel": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken",
+ "kurzname": "Rizinusöl-Wickel wiederverwendbar",
+ "status": "ACTIVE",
+ "preis_min": 16.9,
+ "preis_max": 22.9,
+ "preis_text": "ab CHF 16.90",
+ "farben": [
+  "Rosa",
+  "Khaki",
+  "Weiss",
+  "Schwarz"
+ ],
+ "farb_option": "Farbe",
+ "eigenschaften": [
+  "Wiederverwendbar statt Einweg-Tücher",
+  "Bauchwickel 24 × 48 cm, dazu Nackenwickel oder Set"
+ ],
+ "details": {
+  "Drei Verschlüsse zur Wahl": "Knöpfe, Klett oder Gummiband",
+  "Vier Farben": "Khaki, Weiss, Rosa, Schwarz (Schwarz nur mit Klett, als Set oder Nackenwickel)",
+  "Material": "Stoff",
+  "Grösse Bauchwickel": "24 × 48 cm",
+  "Lieferumfang": "1 Wickel (Set: Bauch- und Nackenwickel), ohne Öl",
+  "Gewicht": "ca. 27–150 g (je nach Ausführung)"
+ },
+ "pflicht": "Rizinusöl nicht enthalten",
+ "statt": [
+  "So bleibt das Tuch an Ort und Stelle, und du brauchst keine Frischhaltefolie oder Handtücher zum Umwickeln.",
+  "Wiederverwendbar statt Einweg-Tücher",
+  "Lieferumfang: 1 Wickel (Set: Bauch- und Nackenwickel), ohne Öl"
+ ],
+ "bewertungen": {
+  "anzahl": 0,
+  "schnitt": 0.0
+ },
+ "varianten": [
+  {
+   "titel": "Rosa / Bauchwickel · Klett",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Rosa",
+    "Ausführung": "Bauchwickel · Klett"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/76fc15c6-85b1-4358-b94a-33b0fd67cad2.jpg?v=1795638198"
+  },
+  {
+   "titel": "Khaki / Bauchwickel · Knöpfe",
+   "preis": "17.90",
+   "optionen": {
+    "Farbe": "Khaki",
+    "Ausführung": "Bauchwickel · Knöpfe"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2c1679e0-da0e-4837-bbf5-2d3177dbd164.jpg?v=1790550857"
+  },
+  {
+   "titel": "Khaki / Bauchwickel · Klett",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Khaki",
+    "Ausführung": "Bauchwickel · Klett"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/517ed8ef-a917-4dec-b2c0-49f20cc17356.jpg?v=1790550857"
+  },
+  {
+   "titel": "Khaki / Bauchwickel · Gummiband",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Khaki",
+    "Ausführung": "Bauchwickel · Gummiband"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1ca3fb91-4c0b-4f40-8c71-03f89c19b9e6.jpg?v=1790550857"
+  },
+  {
+   "titel": "Khaki / Set Bauch + Nacken · Knöpfe",
+   "preis": "22.90",
+   "optionen": {
+    "Farbe": "Khaki",
+    "Ausführung": "Set Bauch + Nacken · Knöpfe"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a83a61c4-9ccf-4671-9ea0-5cc6eb7bc693.jpg?v=1790550857"
+  },
+  {
+   "titel": "Khaki / Set Bauch + Nacken · Klett",
+   "preis": "22.90",
+   "optionen": {
+    "Farbe": "Khaki",
+    "Ausführung": "Set Bauch + Nacken · Klett"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/03a14a10-bdb2-46c0-89ae-fa365c109b37.jpg?v=1790550857"
+  },
+  {
+   "titel": "Khaki / Nackenwickel",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Khaki",
+    "Ausführung": "Nackenwickel"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bb1eae4a-f837-4dd9-ac0c-cff96fc269a3.jpg?v=1795638198"
+  },
+  {
+   "titel": "Rosa / Bauchwickel · Knöpfe",
+   "preis": "17.90",
+   "optionen": {
+    "Farbe": "Rosa",
+    "Ausführung": "Bauchwickel · Knöpfe"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/44290b37-d641-4580-b9a0-e4dddc590653.jpg?v=1790550858"
+  },
+  {
+   "titel": "Rosa / Bauchwickel · Gummiband",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Rosa",
+    "Ausführung": "Bauchwickel · Gummiband"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec1b6cf7-3530-4c91-93d9-71d39a3f3765.jpg?v=1790550857"
+  },
+  {
+   "titel": "Rosa / Set Bauch + Nacken · Knöpfe",
+   "preis": "22.90",
+   "optionen": {
+    "Farbe": "Rosa",
+    "Ausführung": "Set Bauch + Nacken · Knöpfe"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/42892006-b21c-4c22-96e2-514aae9e049d.jpg?v=1790550857"
+  },
+  {
+   "titel": "Rosa / Set Bauch + Nacken · Klett",
+   "preis": "22.90",
+   "optionen": {
+    "Farbe": "Rosa",
+    "Ausführung": "Set Bauch + Nacken · Klett"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/57f1fb88-7343-43b0-bd66-41031f4896ef.jpg?v=1790550857"
+  },
+  {
+   "titel": "Rosa / Nackenwickel",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Rosa",
+    "Ausführung": "Nackenwickel"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bf6a9620-3b7e-46de-87cd-d4cd13d0541c.jpg?v=1790550857"
+  },
+  {
+   "titel": "Weiss / Bauchwickel · Knöpfe",
+   "preis": "17.90",
+   "optionen": {
+    "Farbe": "Weiss",
+    "Ausführung": "Bauchwickel · Knöpfe"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-weiss_knoepfe_faca0b7d-94c3-41ee-a0c0-8c610f14756d.jpg?v=1795546737"
+  },
+  {
+   "titel": "Weiss / Bauchwickel · Klett",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Weiss",
+    "Ausführung": "Bauchwickel · Klett"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d17dff90-9303-4895-bf7b-b7e5bab7a916.jpg?v=1790550857"
+  },
+  {
+   "titel": "Weiss / Bauchwickel · Gummiband",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Weiss",
+    "Ausführung": "Bauchwickel · Gummiband"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b3f15257-efab-4e5f-bef7-6eec7e1572d7.jpg?v=1790550857"
+  },
+  {
+   "titel": "Weiss / Set Bauch + Nacken · Knöpfe",
+   "preis": "22.90",
+   "optionen": {
+    "Farbe": "Weiss",
+    "Ausführung": "Set Bauch + Nacken · Knöpfe"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/98c0dbe8-babb-4612-b358-616dbd15a92e.jpg?v=1790550857"
+  },
+  {
+   "titel": "Weiss / Set Bauch + Nacken · Klett",
+   "preis": "22.90",
+   "optionen": {
+    "Farbe": "Weiss",
+    "Ausführung": "Set Bauch + Nacken · Klett"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/77dd31dd-2839-4517-a756-7293a356ca5c.jpg?v=1790550856"
+  },
+  {
+   "titel": "Weiss / Nackenwickel",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Weiss",
+    "Ausführung": "Nackenwickel"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/16ff4784-c63b-466e-bda9-d6de32c490ab.jpg?v=1790550856"
+  },
+  {
+   "titel": "Schwarz / Bauchwickel · Klett",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Schwarz",
+    "Ausführung": "Bauchwickel · Klett"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-schwarz_klett_f567e62f-db24-45e0-bacd-da9d9d74413f.jpg?v=1795546737"
+  },
+  {
+   "titel": "Schwarz / Set Bauch + Nacken · Knöpfe",
+   "preis": "22.90",
+   "optionen": {
+    "Farbe": "Schwarz",
+    "Ausführung": "Set Bauch + Nacken · Knöpfe"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cd202ac7-3d24-4277-ae2c-9aa4bcb139e0.jpg?v=1790550857"
+  },
+  {
+   "titel": "Schwarz / Set Bauch + Nacken · Klett",
+   "preis": "22.90",
+   "optionen": {
+    "Farbe": "Schwarz",
+    "Ausführung": "Set Bauch + Nacken · Klett"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d1e6f8a9-a7d5-408f-aae2-0a503ba9541b.jpg?v=1790550857"
+  },
+  {
+   "titel": "Schwarz / Nackenwickel",
+   "preis": "16.90",
+   "optionen": {
+    "Farbe": "Schwarz",
+    "Ausführung": "Nackenwickel"
+   },
+   "bild": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e94fabce-e329-4299-93e2-a5761d50275d.jpg?v=1790550857"
+  }
+ ],
+ "marken_verboten": [
+  "julystar",
+  "miss rose",
+  "dropshipper",
+  "cjdropshipping",
+  "temu",
+  "aliexpress",
+  "shein",
+  "taobao",
+  "alibaba"
+ ]
+}
