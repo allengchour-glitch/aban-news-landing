@@ -819,3 +819,4 @@
 2026-12-17T19:13:49.668Z	luxe-epic-sport.wav	58.08	fitness	cjreel-C568B3B4-E176-4F36-A291-3AA922CFF014	stimme:nein	anteil		ab:B
 2026-12-17T20:06:46.430Z	luxe-epic-elegant.wav	49.08	schmuck	cjreel-1356072331059007488	stimme:nein	anteil		ab:B
 2026-12-17T20:08:35.678Z	luxe-epic-hero.wav	7.83	schmuck	cjreel-2412290211181602300	stimme:nein	anteil		ab:A
+2026-12-17T20:11:18.089Z	luxe-epic-fantasy.wav	39.18	allgemein	cjreel-D294C309-F9F2-499A-A48C-50E8A91AFF82	stimme:nein	anteil		ab:A
