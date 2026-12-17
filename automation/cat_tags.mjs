@@ -147,8 +147,10 @@ export function catTags(text) {
   const R = [
     // Schmuck
     [/ohrring|ohrhanger|creol|creyol|ohrstecker|earring/,        ['ohrringe', 'schmuck', 'damen']],
-    [/armband(?!uhr)|armreif|bracelet|\banklet\b|fusskett/,      ['kategorie-armband', 'schmuck']],
-    [/armbanduhr|damenuhr|herrenuhr|kinderuhr|unisex.?uhr|\buhr\b|\bwatch\b|smartwatch|wanduhr|tischuhr|wecker/, ['uhr', 'schmuck']],
+    // ⌚ 17.12.2026 (dropship/UHREN-ARMBAND-1712.md): «Quarzuhr mit Holzarmband» bekam kategorie-armband (Uhr als Armband-Schmuck), «Uhrenarmband» ebenso,
+    // und KEIN uhr-Tag («\buhr\b» verpasst Quarzuhr/Automatikuhr). Armband-Schmuck nur ohne Uhr-Wort; Uhr-Komposita ja, Sand-/Spiel-/Eieruhr nein.
+    [/^(?!.*(?:uhr|watch))(?:.*(?:armband(?!uhr)|armreif|bracelet|\banklet\b|fusskett))/,      ['kategorie-armband', 'schmuck']],
+    [/armbanduhr|damenuhr|herrenuhr|kinderuhr|unisex.?uhr|\buhr\b|\b(?!sand|spiel|eier)[a-z]{3,}uhr\b|\bwatch\b|smartwatch|wanduhr|tischuhr|wecker/, ['uhr', 'schmuck']],
     [istFahrzeug ? /halskette|necklace|collier|choker/ : /halskette|\bkette\b|necklace|(?<!schlussel)anhanger(?! fur (?:hunde|haustiere|katzen))|collier|choker|\btassel\b/, ['kategorie-halskette', 'schmuck']],
     [/\bring\b|siegelring|damenring|herrenring|verlobungsring|ehering/, ['schmuck', 'damen']],
     [/perlen|pearl/,                                             ['schmuck', 'perlen']],
@@ -280,6 +282,13 @@ if (process.argv[1] && process.argv[1].endsWith('cat_tags.mjs') && process.argv.
   const hatGuertel = t => catTags(t).includes('Gurtel');
   pruefe('guertel', KANARIEN_GUERTEL.ja, true, hatGuertel);
   pruefe('guertel', KANARIEN_GUERTEL.nein, false, hatGuertel);
+  // ⌚ 17.12.2026 Uhr ≠ Armband-Schmuck (Komposita): Uhren und Uhrenarmbänder nie kategorie-armband; Uhr-Komposita bekommen uhr.
+  const hatArmband = t => catTags(t).includes('kategorie-armband'), hatUhr = t => catTags(t).includes('uhr');
+  pruefe('armband', ['Edelstahl-Armband für Damen', 'Herren-Gliederarmband aus Titanstahl', 'Perlen-Armreif', 'Smart Bracelet Set'], true, hatArmband);
+  pruefe('armband', ['Quarzuhr mit Holzarmband', 'Silikon-Uhrenarmband', 'Armbanduhr für Herren', 'Herrenuhr mit Edelstahlarmband, rund',
+    'Armband für Apple Watch mit Strass'], false, hatArmband);
+  pruefe('uhr', ['Quarzuhr mit Holzarmband', 'Mechanische Herren-Automatikuhr', 'Armbanduhr für Herren', 'Holz-Quartz-Uhr', 'Smartwatch S16'], true, hatUhr);
+  pruefe('uhr', ['Sanduhr aus Holz', 'Spieluhr mit Ballerina', 'Eieruhr aus Edelstahl', 'Silikon-Uhrenarmband', 'Edelstahl-Armband für Damen'], false, hatUhr);
   // Heil-Schmuck: dieselben Kanarien wie google_sperrliste.heilschmuck_kanarien() (py=js)
   for (const [t, soll] of _HS.kanarien) if (istHeilschmuck(t) !== soll) { fehler++; console.log(`FALSCH heilschmuck soll=${soll}: ${t}`); }
   // Desinfektion: dieselben Kanarien wie google_sperrliste.desinfektion_kanarien() (py=js) + die Tags kommen wirklich aus catTags

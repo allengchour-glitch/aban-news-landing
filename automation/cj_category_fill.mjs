@@ -64,6 +64,7 @@ const DRY=process.env.DRY==='1', CAP=parseInt(process.env.CAP||'40',10);
 const LEDGER='dropship/cj_niche_done.txt';
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
+import { uhrenTags } from './lib/uhren_titel.mjs';
 import { genderAusTitel } from './lib/gender_titel.mjs';   // 16.12.2026: Google-Geschlecht aus dem Titel (Python-Zwilling gender_aus_titel.geschlecht_mode)   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // ⚠️ 05.10.2026 — DREI LOKALE KOPIEN ENTFERNT (chf, gewicht, kosten), siebte Wiederholung der Geschwister-Lehre.
@@ -917,6 +918,7 @@ for(const [cat,label] of grp.cats){
      typeFinal='Outdoor-Messer';
    }
    ({type:typeFinal,tags:tagsFinal}=spielzeugTrennung(title,typeFinal,tagsFinal));   // 🧸 08.10.2026 data/spielzeug_trennung.json
+   tagsFinal=uhrenTags(d.productNameEn||p.productNameEn||'',tagsFinal,title);   // ⌚ 17.12.2026: Uhrenarmband aus CJ-Uhrenkategorie → kein Tag uhren, Kollektion Uhrenarmbänder (lib/uhren_titel.mjs)
    // Titel-Wache: Haustier-/Plüsch-Artikel aus CJ-Elektronik/Gadget-Kategorien nicht als Elektronik taggen (Hundehalsband-Falle 2026-08-04)
    if(/hundehalsband|\bhalsband\b|hundeleine|hundegeschirr|katzenspielzeug|kratzbaum|katzenklo|futternapf|hundebett|katzenbett/i.test(title)&&!/smart|gps|led|leucht/i.test(title)){
      tagsFinal=tagsFinal.filter(t=>!['elektronik','tech','gadget','gadgets','trend'].includes(t)).concat(['haustier','pet']);

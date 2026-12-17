@@ -22130,3 +22130,5 @@ off-shoulder-denimkleid-612500	2608091347311613100	16	10.39	ok	landeseite
 frisches-retro-kleid-mit-batik-print-603400	2608091024021604000	16	8.45	ok	landeseite
 nagelhautpflege-set-637900	2608090919011638500	3	6.16	ok	landeseite
 elegantes-strickkleid-mit-taillengurtel-629800	2608090923181620500	16	9.10	ok	landeseite
+bequeme-freizeitschuhe-mit-weicher-sohle-612700	2608090703051613500	16	13.43	ok	landeseite
+vielseitiger-damen-pullover-mit-rundhalsaussch-609400	2608071458411600000	16	9.10	ok	landeseite

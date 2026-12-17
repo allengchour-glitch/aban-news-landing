@@ -21,6 +21,10 @@
 - **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
 - Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
 
+## 2026-12-17 12:00 UTC · ⌚ Uhr oder Uhrenarmband (wf_d8aca358-814)
+- 3'394 Uhren-Familie gemessen; 150 korrigiert (33 Uhren mit Uhr-Wort, 12 Smartwatches, 96 Bänder → Tag uhren raus + sort-uhrenarmbaender-smartwatch + Google «Watch Bands», 8 Zubehör «Watch Accessories», 1 Schmuck). Wache UHREN-TITEL(+TEST, +IMPORT-TEST) ok; Importer: titelAusCj in fallenSicher, uhrenTags in cj_category_fill, cat_tags «Quarzuhr mit Holzarmband» ≠ Schmuck-Armband. Danach Wasser-Lauf 34 neue Uhren.
+- Prüfer: 3 live behoben (Grammatik SEO, 2 Bänder mit «Armband Uhr»-Titel), Adjektiv-Endungen («Goldenes Kettenuhr»). Offen: Beschreibung nennt 6 Uhren noch «Armband»; Zubehör mit Uhr-Wort im Titel (~12: Ladekabel, Zifferblatt, Gehäuse, Ersatzband) noch unter uhren/Google Watches; Wanduhr unter uhren; #36 «EKG» aus CJ-Name = Gesundheitsaussage; #104 Gehäuse in Armband-Kollektionen.
+
 ## 2026-12-17 11:40 UTC · 🤖 Wiedervorlage FAQ-Blöcke Runde 5/6 (ChatGPT): nicht belegt
 ShopifyQL human, utm_source=chatgpt.com: 118 Listen-Kollektionen 03.–16.12. 168 Sitzungen / 2 Kasse / 0 Käufe gegen 19.11.–02.12. 115 / 7 / 2 (+53, unter der 100er-Schwelle); ChatGPT gesamt 374/12/4 gegen 296/13/3. Rollende 30 T (chatgpt_kanal_messen): 683 S, 45 W, 26 K, 8 B; Basis 04.–06.12. 653/50/24/5. Urteil: mehr Besuche, aber nicht belegt (Kanal wächst insgesamt, Wochen 85→180); Kassen/Käufe auf den FAQ-Seiten nicht besser. Nichts geändert. Task #70 erledigt.
 

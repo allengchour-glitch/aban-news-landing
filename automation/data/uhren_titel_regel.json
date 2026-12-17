@@ -1,0 +1,201 @@
+{
+  "_zweck": "17.12.2026 (dropship/UHREN-ARMBAND-1712.md): Uhr oder Uhrenarmband? EINE Regel für den Bestandslauf/Wächter automation/uhren_titel_armband.py (Python) und die Importer über automation/lib/uhren_titel.mjs (fallenSicher in cj_copy_prompt.mjs, Tags in cj_category_fill/cj_trending_import). Befund: CJ-Uhren kamen als «Wasserdichtes Herrenarmband», «Holz-Quartz-Armband», «Mechanischer Automatikarmband» (Groq übersetzt die Uhr mit ihrem Band); CJ-Uhrenarmbänder aus den Uhren-Kategorien trugen den Tag uhren und hiessen «Silikon-Armband». Alle Muster sind Regex ohne Flags; beide Seiten verwenden sie case-insensitiv.",
+  "uhr_wort": "uhr|watch|chrono|zeitmesser",
+  "_zubehoer": "Titel benennt Zubehör (Band, Steg, Box, Hülle, Gehäuse, Beweger). Komposita: «Uhrenarmband», «Smartwatch-Armband», «Armband für Apple Watch» = Zubehör; «Armbanduhr», «Uhr mit Lederarmband» = Uhr. Zuerst geprüft.",
+  "zubehoer": "uhr(en)?-?(arm)?-?b(a|ä)nd|(smart)?watch-?(arm)?b(a|ä)nd|(arm)?b(a|ä)nd(er)?\\s+(für|fuer)\\s+([\\wäöü-]+\\s+)?\\w*(uhr|watch)|ersatzarmband|uhrenbox|uhrenkasten|uhrenständer|uhrenbeweger|uhrenaufbewahrung|watch\\s?(band|strap)|uhr(en)?-?(glas|schutz|hülle|ladekabel|ladegerät)|schutzhülle\\s+für\\s+\\w*uhr|(schutz)?gehäuse\\s+für\\s+(\\w+\\s+)?(smart)?watch|federsteg|verbindungssteg",
+  "_geraet_zubehoer": "Band/Gehäuse für ein genanntes Gerät ohne Uhr-Wort («Lederarmband für Fitbit Charge 3/4», «QuickFit Silikonarmband für Garmin Fenix») = Zubehör.",
+  "geraet_zubehoer": "(arm)?b(a|ä)nd\\w*\\s+(für|fuer)\\s+(die\\s+)?(apple|i-?watch|fitbit|garmin|xiaomi|mi\\s?band|samsung|huawei|amazfit|galaxy|honor|aquanaut)|(gehäuse|hülle|rahmen)\\s+(für|fuer)\\s+",
+  "_tracker": "Fitness-Tracker / Smartband: ein Gerät, das am Handgelenk getragen wird, aber kein Uhrentitel braucht («Smart-Armband mit Herzfrequenz», «Fitness-Armband»). Nicht angefasst, im Wächter erlaubt.",
+  "tracker": "smart\\w*[\\s-]+(\\w+[\\s-]+)?(armband|band|bracelet)|smart-?(armband|band|bracelet)|fitness[\\s-]?(armband|tracker)|aktivitäts[\\s-]?tracker|herzfrequenz[\\s-]?(arm|brust)?band|gesundheits[\\s-]?armband|sport-?armband\\s+mit\\s+(herz|puls|blut)",
+  "_cj": "Urteil aus dem englischen CJ-Namen (Importer): smart → Gerät (nicht anfassen); Zubehörwort NACH dem letzten Bandwort → zubehoer («… Watch Strap Connecting rod»); Bandwort (strap/band), ausser der Name endet auf «… Watch» → band; sonst Zubehörwort (auch «accessories») → zubehoer; «watch» → uhr.",
+  "cj_smart": "smart|fitness|heart\\s?rate|tracker|pedometer|blood\\s?(oxygen|pressure)|\\becg\\b",
+  "cj_zubehoer": "\\b(box|case|cases|winder|screws?|rods?|tool|stand|holder|display|storage|glass|film|charger|cable|protective|cover|bezel|pins?|link\\s?remover)\\b",
+  "cj_band": "\\bstraps?\\b|\\bwatch\\s?bands?\\b|\\bwatchbands?\\b|\\bbands?\\b",
+  "cj_uhr_ende": "(?<!apple )(?<!apple, )(?<!galaxy )(?<!i)\\bwatch(es)?\\W*$",
+  "cj_uhr": "\\bwatch(es)?\\b",
+  "_titel_import": "Importer-Rückfall (nur wenn der Titel kein Uhr-Wort trägt): band → «X-Armband» wird «X-Uhrenarmband»; uhr → «…armband» wird «…uhr» (Material-Präfix: «Uhr mit Lederarmband»), Adjektiv davor -es/-er → -e; ohne Armband-Wort → « – Armbanduhr» angehängt.",
+  "material": "leder|silikon|nylon|stahl|edelstahl|metall|gummi|kautschuk|stoff|canvas|holz|keramik|titan|mesh|milanaise",
+  "band_tags_neu": [
+    "sort-uhrenarmbaender-smartwatch"
+  ],
+  "band_such_tag": "such-uhrenarmband",
+  "band_tags_weg": [
+    "uhren"
+  ],
+  "google_uhr": "Apparel & Accessories > Jewelry > Watches",
+  "google_band": "Apparel & Accessories > Jewelry > Watch Accessories > Watch Bands",
+  "google_zubehoer": "Apparel & Accessories > Jewelry > Watch Accessories",
+  "google_schmuck": "Apparel & Accessories > Jewelry > Bracelets",
+  "kanarien_titel": {
+    "uhr": [
+      "Armbanduhr für Herren",
+      "Herren-Quarzuhr mit Kalender",
+      "Quarzuhr mit Holzarmband",
+      "Herrenuhr mit Edelstahlarmband, rund",
+      "Mechanische Herren-Automatikuhr mit Lederarmband",
+      "Smartwatch S16",
+      "Chronograph aus Edelstahl",
+      "Business-Herrenuhr, modisch"
+    ],
+    "zubehoer": [
+      "Uhrenarmband aus elastischem Nylon mit Schnalle",
+      "Smartwatch-Armband aus Silikon",
+      "Armband für Apple Watch mit Strass",
+      "Lederarmband für Uhren",
+      "Uhrenbeweger für 2 Uhren",
+      "Gebogene Uhrenarmband-Federstege aus Edelstahl",
+      "Lederarmband für Fitbit Charge 3/4",
+      "QuickFit Silikonarmband für Garmin Fenix",
+      "Uhrenbox aus Massivholz (2er-Pack)",
+      "Metall-Schutzgehäuse für Smartwatch, 40/44 mm (ohne Uhr)",
+      "Silikonarmband für Taucheruhren",
+      "Uhrband aus Leder",
+      "Smartwatch-Armband aus Leder-Nylon",
+      "Edelstahl-Schutzhülle für Apple Watch",
+      "Edelstahl-Gehäuse für Smartwatch",
+      "Uhrband-Set mit 6-Wort Schnalle"
+    ],
+    "tracker": [
+      "Smart-Armband mit Farbdisplay",
+      "Smartes Sport-Armband mit Herzfrequenzmesser",
+      "Fitness-Armband mit Herzfrequenzmessung",
+      "Multifunktionaler Fitness Tracker mit Kamera-Steuerung",
+      "Smart Bracelet mit Herzfrequenz und Schlafüberwachung",
+      "Bluetooth ANT Herzfrequenz-Armband",
+      "Multifunktionales Sport-Armband mit Herzfrequenzmessung"
+    ],
+    "ohne": [
+      "Wasserdichtes Herrenarmband",
+      "Holz-Quartz-Armband",
+      "Mechanischer Automatikarmband",
+      "Silikon-Armband",
+      "Lederarmband 26mm",
+      "Schwarzes Mannschaftsbandschmuck",
+      "Herren-Halbquarz-Wecker mit Kalender",
+      "Geschenkset für den Freund",
+      "Sport-Armband"
+    ]
+  },
+  "kanarien_cj": {
+    "uhr": [
+      "Waterproof Round Mens Simple Steel-Strap Watch",
+      "Casual Knitted Nylon Strap Mens Watch",
+      "S02 Wooden Decoration Quartz Watch",
+      "New Youth Outdoor Sports And Casual Silicone Band Color Watrproof Watch",
+      "Ginkgo leaf pattern female watch"
+    ],
+    "band": [
+      "Sports Silicone Watch Strap",
+      "Watch Stainless Steel Luxury Band",
+      "Bracelet Strap Apple Watch",
+      "Umbrella Buckle Elastic Nylon Watchband Jiaming 2226mm",
+      "Compatible with Apple , Watch Ceramic Stainless Steel Watchband",
+      "Hymeide black and green water ghost steel strap",
+      "Genuine Leather Cowhide Watch Strap Accessories Compatible With",
+      "Metal Integrated Case Strap Stainless Steel"
+    ],
+    "zubehoer": [
+      "Solid Wood Watch Box Display Box Solid Wood Box Watch Storage Box Two Packs",
+      "304 Stainless Steel Curved Watch Accessories",
+      "Applicable Watch Original Metal Protective Case",
+      "T048 Hexagon Socket Screw Rod For Tissot T-sport Watch Strap T-sport Connecting rod"
+    ],
+    "smart": [
+      "Smart Bracelet Round Bluetooth Call Sports Waterproof Heart Rate Blood Pressure",
+      "Touchscreen Sports Multifunctional Smart Bracelet Pedometer Heart Rate Monitor Electronic Watch"
+    ],
+    "keine": [
+      "Titanium steel bracelet for men",
+      "Sports Fashion Calendar Quartz Tape",
+      "Milan Magnetic Mesh Belt Versatile"
+    ]
+  },
+  "kanarien_import": [
+    [
+      "Wasserdichtes Herrenarmband",
+      "Waterproof Round Mens Simple Steel-Strap Watch",
+      "Wasserdichte Herrenuhr"
+    ],
+    [
+      "Holz-Quartz-Armband",
+      "S02 Wooden Decoration Quartz Watch",
+      "Holz-Quartz-Uhr"
+    ],
+    [
+      "Mechanischer Automatikarmband",
+      "Mechanical Watch Men's Skeleton Automatic",
+      "Mechanische Automatikuhr"
+    ],
+    [
+      "Wasserdichtes Lederarmband",
+      "Barrel-shaped Waterproof Leather Watch",
+      "Wasserdichte Uhr mit Lederarmband"
+    ],
+    [
+      "Sportliches Armband",
+      "Sports Fashion Watch",
+      "Sportliche Armbanduhr"
+    ],
+    [
+      "Silikon-Armband",
+      "Sports Silicone Watch Strap",
+      "Silikon-Uhrenarmband"
+    ],
+    [
+      "Lederarmband 26mm",
+      "22 26mm Leather Watch Strap",
+      "Leder-Uhrenarmband 26mm"
+    ],
+    [
+      "Geflochtenes Armband",
+      "Woven Strap Watch Silicone Nylon Composite Wristband",
+      "Geflochtenes Uhrenarmband"
+    ],
+    [
+      "Geschenkset für den Freund",
+      "Business Gift Set Mens Watch",
+      "Geschenkset für den Freund – Armbanduhr"
+    ],
+    [
+      "Herren-Quarzuhr mit Kalender",
+      "Mens Calendar Quartz Watch",
+      "Herren-Quarzuhr mit Kalender"
+    ],
+    [
+      "Smart-Armband mit Farbdisplay",
+      "Smart Wristband Round Screen Color Screen Sound",
+      "Smart-Armband mit Farbdisplay"
+    ],
+    [
+      "Herren-Gliederarmband aus Titanstahl",
+      "Titanium steel bracelet for men",
+      "Herren-Gliederarmband aus Titanstahl"
+    ],
+    [
+      "Echtes Leder Armband",
+      "Genuine Leather Cowhide Watch Strap Accessories Compatible With",
+      "Echtes Leder Uhrenarmband"
+    ],
+    [
+      "Rotes Lederarmband",
+      "Red Leather Women Watch",
+      "Rote Uhr mit Lederarmband"
+    ],
+    [
+      "Goldenes Kettenarmband",
+      "Gold Chain Bracelet Watch Women Quartz",
+      "Goldene Kettenuhr"
+    ],
+    [
+      "Kleines Armband",
+      "Small Dial Ladies Watch Quartz",
+      "Kleine Armbanduhr"
+    ],
+    [
+      "Leder Armband",
+      "Leather Strap Mens Watch",
+      "Leder Armbanduhr"
+    ]
+  ],
+  "cj_zubehoer_schwach": "\\baccessor(y|ies)\\b"
+}

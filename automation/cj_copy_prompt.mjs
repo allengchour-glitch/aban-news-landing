@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { nagelTitel, hart as nagelHart } from './nagel_titel.mjs';
 import { titelFix as haendlerTitel, textFix as haendlerText } from './haendlerwort.mjs';
 import { ohrschmuckObjekt } from './ohrschmuck_verschluss.mjs';   // 17.12.2026: CJ «Ear Clip/Ear Cuffs» ≠ Klemme (dropship/OHRSCHMUCK-QUELLE-1712.md)
+import { titelAusCj } from './lib/uhren_titel.mjs';   // 17.12.2026: Uhr ≠ «Armband», Uhrenarmband ≠ «Armband» (dropship/UHREN-ARMBAND-1712.md)
 // cj_copy_prompt.mjs — EINE Quelle fuer den Beschreibungs-Prompt aller drei CJ-Importer
 // (cj_category_fill, cj_sku_import, cj_trending_import). Bis 02.09.2026 trug jeder Importer
 // seine eigene Fassung («Beauty-Shop», «Online-Shop», mit/ohne Umlaut-Regel) — dieselbe
@@ -209,6 +210,13 @@ export function fallenSicher(o, nameEn, quelle = '') {
   // 👂 17.12.2026: Ohrschmuck-Verschluss (Regel data/ohrschmuck_verschluss_regel.json = ohrschmuck_verschluss.py): «Ohrclip/Ohrklemme»
   // und «ohne Ohrloch/Piercing» nur mit CJ-Beleg (clip-on, non-pierced, magnetic …); quelle = CJ-Beschreibung (feats).
   o = ohrschmuckObjekt(o, nameEn || '', quelle || '');
+  // ⌚ 17.12.2026: CJ «… Quartz Watch» kam als «Holz-Quartz-Armband», «Wasserdichtes Herrenarmband»; CJ «Watch Strap» als «Silikon-Armband».
+  // Trägt der Titel kein Uhr-Wort und sagt der CJ-Name eindeutig Uhr bzw. Band → «…uhr» / «…-Uhrenarmband» (data/uhren_titel_regel.json
+  // = uhren_titel_armband.py). Wird der Titel erst hier zur Uhr, prüft wasserSicher seine Wasseraussagen nach (sah vorher keine Uhr).
+  if (o && o.title) {
+    const ut = titelAusCj(o.title, nameEn || '');
+    if (ut !== o.title) { o.title = ut; o = wasserSicher(o); }
+  }
   // 💅 09.10.2026: 穿戴甲 (tragbarer Nagel; 甲 = Nagel UND Panzer) kam als «Long Wear Armor», «Rüstung», «Nagelarmor»,
   // «Nagelverstärkungstabletten» (Google: Nahrungsergänzung) in den Shop. Regel data/nagel_titel_regel.json (= nagel_titel.py).
   if (o && o.title) {

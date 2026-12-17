@@ -33,6 +33,7 @@ import { seen as postSeen, produktGepostet, preisAnzeige } from './post_guard.mj
 import { reelBauen } from './reel/schnitt_motor.mjs';
 import { PRAEP, kurzTitel, zeilen } from './lib/reel_titel.mjs';
 import { istSommerware } from './lib/sommerware.mjs';
+import { vorratLesen, VORRAT as VORRAT_DATEI } from './cj_video_vorrat.mjs';   // 17.12.2026: Video-Vorrat eigener Shop-Produkte
 
 const SHOP = process.env.SHOPIFY_SHOP || 'au3j0y-hq.myshopify.com';
 const BATCH = parseInt(process.env.BATCH || '3', 10);
@@ -582,6 +583,18 @@ const kand = []; let cursor = null, gescannt = 0;
 // haben — der Motor fragt dann fast nur noch Treffer statt 1 von 80. Nachschlag im Shop per SKU-OR-Suche
 // (20 je Aufruf, gemessen 22.09.), gleiche Schwellen wie der Scan.
 const INDEX = 'dropship/_cj_video_index.json';
+// 17.12.2026 (REEL-VIDEO-INDEX-1712.md): VIDEO-VORRAT eigener aktiver Shop-Produkte (automation/cj_video_vorrat.mjs). GEMESSEN: der
+// Katalog-Index lieferte 0 Kandidaten (436 von 437 offenen Treffern nicht aktiv im Shop), der Scan fragte CJ blind (~93 % «kein Video»).
+// Der Vorrat fragt die AKTIVEN cj-real-Produkte einmal (Zusatzkonto 2, eigener Takt; queryVideosByProductId = 0 CJ-Punkte, gemessen)
+// und merkt sich die Video-URLs. Hier: zuerst ein gedeckelter Vorrat-Lauf (REEL_VORRAT_MAX Fragen, 0 = aus), dann sind die Vorrat-pids
+// MIT Video die ersten Index-Kandidaten (gleiche Schwellen, Poster-Probe, Ausfall-Ledger) und brauchen beim Bauen KEINE CJ-Frage.
+const VORRAT_MAX = parseInt(process.env.REEL_VORRAT_MAX ?? '120', 10);
+if (!DRY && VORRAT_MAX > 0) {
+  const vr = spawnSync(process.execPath, ['automation/cj_video_vorrat.mjs'], { encoding: 'utf8', timeout: 900000, env: { ...process.env, VORRAT_MAX: String(VORRAT_MAX) } });
+  console.log((vr.stdout || '').trim().split('\n').filter(z => z.startsWith('VORRAT')).pop() || `VORRAT: kein Ergebnis (Exit ${vr.status})`);
+}
+const VORRAT_MAP = vorratLesen(fs.existsSync(VORRAT_DATEI) ? fs.readFileSync(VORRAT_DATEI, 'utf8') : '');
+const vorratUrls = p => (VORRAT_MAP.get(p) || {}).urls || [];
 const idx = fs.existsSync(INDEX) ? JSON.parse(fs.readFileSync(INDEX, 'utf8')) : null;
 // 05.10.2026 (Social-Gesundheit): «816 offene Treffer → 0 Kandidaten» bei jedem Lauf. Gemessen an den ersten 200 Index-pids:
 // 127 nicht mehr im Shop, 57 DRAFT, 1 unter 2 Bildern — und das Fenster ist auf die ERSTEN 200 begrenzt, die nie aus dem
@@ -600,7 +613,8 @@ if (fs.existsSync(INDEX_TOT)) for (const z of fs.readFileSync(INDEX_TOT, 'utf8')
   if ((g || '').trim() === 'nicht-im-shop' && UMKEHR.has(p.trim())) { totNeuBewertet++; continue; }
   const t = Date.parse(d || ''); if (!isNaN(t) && (_heute - t) / 86400000 <= TOT_TAGE) tot.set(p.trim(), d);
 }
-const idxAlle = idx ? Object.keys(idx.shop_video || {}).filter(p => !gesperrt(p, kennungVon(p))) : [];
+const vorratPids = [...VORRAT_MAP.entries()].filter(([, e]) => e.urls.length).sort((a, b) => b[1].datum.localeCompare(a[1].datum)).map(([p]) => p);
+const idxAlle = [...new Set([...vorratPids, ...(idx ? Object.keys(idx.shop_video || {}) : [])])].filter(p => !gesperrt(p, kennungVon(p)));
 const idxPids = idxAlle.filter(p => !tot.has(p));
 let idxKand = 0, probeAus = 0; const totNeu = [], probeListe = [];
 // Fenster 200 → bis 600 pids, aber Schluss, sobald BATCH·3 Kandidaten stehen: ein Lauf kommt so an den toten pids vorbei,
@@ -633,7 +647,7 @@ for (let i = 0; i < Math.min(idxPids.length, IDX_MAX) && idxKand < IDX_ZIEL; i +
     const probe = await posterProbe(kennung, n.id);
     if (probe) { probeAus++; probeListe.push(`${cjpid} → ${kennung}: ${probe}`); setzeGrund(cjpid, 'probe:' + probe); continue; }
     gut.add(cjpid); grundJe.delete(cjpid);
-    kand.push({ pid: kennung, cjpid, gid: n.id, title: n.title.trim(), handle: n.handle, price, preisMax, desc: n.description || '', tags: n.tags || [], idx: true, probe: true }); idxKand++;
+    kand.push({ pid: kennung, cjpid, gid: n.id, title: n.title.trim(), handle: n.handle, price, preisMax, desc: n.description || '', tags: n.tags || [], idx: true, probe: true, vorrat: vorratUrls(cjpid) }); idxKand++;
   }
   for (const p of teil) {
     if (gut.has(p)) continue;
@@ -643,6 +657,7 @@ for (let i = 0; i < Math.min(idxPids.length, IDX_MAX) && idxKand < IDX_ZIEL; i +
   }
 }
 if (totNeu.length && !DRY) fs.appendFileSync(INDEX_TOT, totNeu.map(([p, g]) => `${p}\t${g}\t${new Date().toISOString().slice(0, 10)}`).join('\n') + '\n');
+console.log(`Video-Vorrat: ${VORRAT_MAP.size} Einträge, ${vorratPids.length} mit Video → ${kand.filter(x => x.vorrat?.length).length} Kandidaten ohne CJ-Frage`);
 if (idx) console.log(`Video-Index: ${idxAlle.length} offene Treffer (${idxAlle.length - idxPids.length} im Ausfall-Ledger ≤ ${TOT_TAGE} T, ${totNeuBewertet} «nicht-im-shop» über die Umkehrtabelle neu bewertet) → ${idxKand} Kandidaten (davon Varianten-SKU ${kand.filter(x => x.idx && x.pid !== x.cjpid).length}) · Poster-Probe durchgefallen ${probeAus} · ${totNeu.length} neu ins Ausfall-Ledger (Index-Stand ${(idx.stand || '').slice(0, 16)})`);
 if (DRY) {
   for (const z of probeListe.slice(0, 10)) console.log(`   Probe ✗ ${z}`);
@@ -706,7 +721,11 @@ for (let i = 0; i < BF_MIT.length && shopKand < SHOP_ZIEL; i += 50) {
 }
 console.log(`Shopify-Videos (Nachtrag): ${BF_MIT.length} Produkte → ${shopKand} Kandidaten (≥720 px ${kand.filter(x => x.quelle === 'shopify' && x.shopKurz >= 720).length}) · Poster-Probe durchgefallen ${shopProbeAus} · ausgeschieden: ${[...shopGruende].sort((a, b) => b[1] - a[1]).map(([g, z]) => `${g} ${z}`).join(', ') || '—'}`);
 if (DRY) for (const z of shopListe) console.log(`   Shopify ✓ ${z}`);
-let bfGespart = 0;
+let bfGespart = 0, vorratGespart = 0;
+// 17.12.2026: Tageslimit für blinde Scan-Fragen (Produkte ohne Vorrat-Eintrag) — der Vorrat fragt dieselben Produkte im Zusatzkonto.
+const SCAN_TAG = parseInt(process.env.REEL_SCAN_FRAGEN_TAG ?? '40', 10);
+const SCAN_ZAEHLER = `/tmp/cj_reel_scanfragen_${new Date().toISOString().slice(0, 10)}.txt`;
+let scanHeute = (() => { try { return parseInt(fs.readFileSync(SCAN_ZAEHLER, 'utf8'), 10) || 0; } catch { return 0; } })();
 while (gescannt < SCAN && idxKand < BATCH * 3) {
   const r = await gql(`query($c:String){ products(first:50, after:$c, sortKey:CREATED_AT, reverse:true, query:"status:active tag:cj-real"){ pageInfo{hasNextPage endCursor} nodes{ id title handle tags mediaCount{count} description(truncateAt:260) priceRangeV2{minVariantPrice{amount} maxVariantPrice{amount}} variants(first:1){nodes{price sku}} } } }`, { c: cursor });
   if (!r) break;
@@ -718,6 +737,7 @@ while (gescannt < SCAN && idxKand < BATCH * 3) {
     // 13.10.2026 (R1): CJ nur mit der echten pid fragen. Varianten-SKU ohne Eintrag in der Umkehrtabelle → überspringen
     // (keine Frage, kein Ledger); vorher ging die Varianten-SKU selbst an CJ (29 % der Fragen seit 30.09., 0 Reels).
     const cjpid = cjPidAus(sku); if (!cjpid) continue;
+    if (VORRAT_MAP.has(cjpid)) { vorratGespart++; continue; }        // 17.12.2026: Vorrat kennt die Antwort schon (mit Video → oben Kandidat)
     const { price, preisMax } = preisAus(n);
     if (gesperrt(pid, cjpid) || hatBildReel(n.handle) || kand.some(x => x.pid === pid || x.cjpid === cjpid)) continue;
     if (price < 14.9 || (n.mediaCount?.count || 0) < 2 || VERBOTEN.test(n.title) || sperrGrund(n.tags, n.title)) continue;
@@ -773,7 +793,7 @@ if (process.env.NUR_PID && process.env.NEU_RENDERN !== '1') {
   console.log(`NUR_PID ${pid}: ${reihe.length ? 'Kandidat' : 'KEIN Kandidat (Ledger/CSV/Schwelle)'}`);
 }
 if (Object.keys(_themen).length) console.log(`Themen-Gewichte (Lernschleife): ${Object.entries(_themen).filter(([, e]) => e.belastbar).map(([k, e]) => `${k} ${e.gewicht}`).join(' · ')}`);
-console.log(`Kandidaten: ${kand.length} (Shopify ${kand.filter(x => x.quelle === 'shopify').length} · Index ${kand.filter(x => x.idx).length} · Scan ${kand.filter(x => !x.idx && x.quelle !== 'shopify').length}) von ${gescannt} gescannt, ${bfGespart} ohne CJ-Frage übersprungen (Nachtrag: kein Video) (Schwelle: ACTIVE, ≥CHF 14.90, ≥2 Bilder, nie gepostet)${DRY ? ' · DRY' : ''}`);
+console.log(`Kandidaten: ${kand.length} (Shopify ${kand.filter(x => x.quelle === 'shopify').length} · Index ${kand.filter(x => x.idx).length} · Scan ${kand.filter(x => !x.idx && x.quelle !== 'shopify').length}) von ${gescannt} gescannt, ${bfGespart} ohne CJ-Frage übersprungen (Nachtrag: kein Video), ${vorratGespart} (Vorrat bekannt) · Scan-Fragen heute ${scanHeute}/${SCAN_TAG} (Schwelle: ACTIVE, ≥CHF 14.90, ≥2 Bilder, nie gepostet)${DRY ? ' · DRY' : ''}`);
 
 // ---------------------------------------------------------------- Bauen
 fs.mkdirSync('/tmp/reelbuild', { recursive: true }); fs.mkdirSync(MEDIEN, { recursive: true });
@@ -855,8 +875,13 @@ for (const k of reihe) {
       if (cv.fehler) { console.log(`   ${k.pid}: CJ-Fehler (${cv.fehler}) → Tagessperre, morgen neu`); if (!DRY) fehlerMerken(k.cjpid, cv.fehler); continue; }
       cjGross = cv.url || '';                 // «leer»: CJ hat das Video nicht mehr → Shopify-Fassung ist die einzige
     }
+  } else if (k.vorrat?.length) {
+    // 17.12.2026: Video-URL aus dem Vorrat — keine CJ-Frage. Verfällt die Adresse, holt der Download-Block sie einmal frisch.
+    vurl = k.vorrat[0]; k.weitere = k.vorrat.slice(1, 1 + WEITERE_VIDEOS);
   } else {
     if (cjAus) continue;
+    if (scanHeute >= SCAN_TAG) continue;                       // 17.12.2026: Tageslimit für Scan-Fragen ohne Vorrat-Eintrag
+    scanHeute++; if (!DRY) { try { fs.writeFileSync(SCAN_ZAEHLER, String(scanHeute)); } catch {} }
     gefragt++;
     let cv;
     try { cv = await cjVideo(k.cjpid); } catch (e) { console.log(`  ✗ ${e.message} — keine CJ-Fragen mehr in diesem Lauf`); cjAus = true; continue; }
@@ -878,7 +903,7 @@ for (const k of reihe) {
   console.log(`→ ${k.pid}${k.cjpid !== k.pid ? ` (CJ-pid ${k.cjpid})` : ''} [${th}] ${k.title.slice(0, 60)} · ${preisAnzeige(k.price, k.preisMax)}\n   Hook: ${hook} · Titel: ${z1} / ${z2}\n   Video: ${shop ? `Shopify ${k.shopKurz} px ` : ''}${vurl.slice(0, 70)}${cjGross ? `\n   CJ-Fassung zum Vergleich: ${cjGross.slice(0, 70)}` : ''}`);
   if (DRY) { console.log(`   Stimme: ${stimmeDry(k.pid, th, hook, k, benefit)}`); made++; continue; }
   const src = `/tmp/reelbuild/src_${k.pid}.mp4`, out = `/tmp/reelbuild/reel_${k.pid}.mp4`, srcCj = `/tmp/reelbuild/srccj_${k.pid}.mp4`;
-  let st = { ja: false, grund: 'anteil' }, quelleTxt = 'cj', kurzIst = 0;
+  let st = { ja: false, grund: 'anteil' }, quelleTxt = k.vorrat?.length ? 'vorrat' : 'cj', kurzIst = 0;
   try {
     const lokal = shop ? '' : serverQuelle(k.cjpid);
     if (shop) {
@@ -898,6 +923,13 @@ for (const k of reihe) {
     else {
       try { execFileSync('curl', ['-s', '-L', '--fail', '--max-time', '180', '-H', 'Referer: https://developers.cjdropshipping.com/', '-o', src, vurl], { stdio: 'ignore' }); }
       catch { fs.rmSync(src, { force: true }); }
+      // 17.12.2026: Vorrat-Adresse verfallen → EINMAL frisch bei CJ (0 Punkte) und erneut laden
+      if (k.vorrat?.length && (!fs.existsSync(src) || fs.statSync(src).size < 200000) && !cjAus) {
+        gefragt++;
+        let cv = {}; try { cv = await cjVideo(k.cjpid); } catch { cjAus = true; }
+        if (cv.url && cv.url !== vurl) { vurl = cv.url; k.weitere = (cv.urls || []).filter(u => u !== cv.url).slice(0, WEITERE_VIDEOS); console.log('   Vorrat-Adresse verfallen → frisch von CJ');
+          try { execFileSync('curl', ['-s', '-L', '--fail', '--max-time', '180', '-H', 'Referer: https://developers.cjdropshipping.com/', '-o', src, vurl], { stdio: 'ignore' }); } catch { fs.rmSync(src, { force: true }); } }
+      }
       if (!fs.existsSync(src) || fs.statSync(src).size < 200000) {
         fs.rmSync(src, { force: true });
         if (/^https:\/\/download-only-api\.cjdropshipping\.com\/.+\.mp4$/i.test(vurl) && !sqAngefragt(k.cjpid)) zumServer.push({ pid: k.cjpid, url: vurl });

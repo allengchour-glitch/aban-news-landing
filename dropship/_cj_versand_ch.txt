@@ -3315,3 +3315,7 @@ gid://shopify/Product/16800016040327	ok	Infrarot-Lacktrockner für Autolackierun
 gid://shopify/Product/16799832244615	ok	Kühlmatte für Hunde · waschbar · Stoff
 gid://shopify/Product/16801248870791	ok	Dip-Station für Zuhause · 2 Stangen
 gid://shopify/Product/16799846007175	nicht-versendbar	Metall-Blumenregal mit 4 Etagen · 80 cm
+gid://shopify/Product/16809510011271	ok	LED-Wandlampe 10 x 10 cm mit Akku
+gid://shopify/Product/16809509159303	nicht-versendbar	Tragbare Kühlbox mit 5 Kühlakkus
+gid://shopify/Product/16809500836231	nicht-versendbar	Wiederaufladbare LED-Nachttischlampe mit Akku
+gid://shopify/Product/16809416589703	ok	Kupferarmband mit Kreuz und Magneten
