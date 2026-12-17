@@ -3301,3 +3301,12 @@ gid://shopify/Product/16798282088839	ok	Staubsaugerroboter mit Wischfunktion
 gid://shopify/Product/16767575654791	ok	Moderne Glas Nachttischlampe – Bronze
 gid://shopify/Product/16769311310215	ok	Filmscanner für 35-mm-Filme mit 2,4-Zoll-Display
 gid://shopify/Product/16775640088967	ok	Ultraschall-Gesichtsreiniger mit Ionenfunktion
+gid://shopify/Product/16790691119495	ok	Hartschalenkoffer mit Aluminiumrahmen
+gid://shopify/Product/16768255984007	ok	Mini CNC Lasergravurmaschine 1000 mW
+gid://shopify/Product/16775618068871	ok	Fahrradnabe für Mountainbike · Vorder- oder Hinterrad
+gid://shopify/Product/16778215227783	ok	Keramik-Vase mit unregelmässiger Oberfläche
+gid://shopify/Product/16801093976455	ok	Kühltasche für Angeltouren · 20–80 l
+gid://shopify/Product/16805832425863	nicht-versendbar	Moderne Stehlampe mit Stoffschirm
+gid://shopify/Product/16767358992775	ok	Zweipersonen-Zelt für Camping und Bergtouren
+gid://shopify/Product/16790679880071	ok	Trolley-Reisetasche · 52 cm · Leder
+gid://shopify/Product/16804617945479	ok	Aluminiumkoffer 18 Zoll mit Zahlenschloss
