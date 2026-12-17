@@ -35,8 +35,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Farbkombinationen…»
 - `15481800262017` · Bluetooth-Maske mit integrierten Kopfhörern
   - «…Erhältlich in verschiedenen Farben…»
-- `15485579755905` · French Manicure zum Aufkleben · Press-on-Nägel
-  - «…in verschiedenen Grössen…»
 - `15491408298369` · Gestreiftes Baumwoll-Bettwäsche-Set
   - «…Erhältlich in den Farben…»
 - `15491417309569` · Edelstahl-Halskette mit U-Form & Perle
@@ -205,3 +203,5 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…in fünf Grössen…»
 - `16801296318855` · Terrarium für Reptilien aus Acryl
   - «…in zwei Grössen…»
+- `16807232110983` · Taktischer Mini-Daypack 12 Liter
+  - «…Verfügbare Farben:…»

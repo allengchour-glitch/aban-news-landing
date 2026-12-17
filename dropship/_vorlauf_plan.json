@@ -1489,10 +1489,10 @@
   "pin-20261223T2050": {
    "basis_utc": "2026-12-23T20:50:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (17:17 UTC)",
-   "letzter_versuch": "2026-12-17T17:17:31Z",
+   "grund": "Vorrat leer (17:34 UTC)",
+   "letzter_versuch": "2026-12-17T17:34:33Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T17:17:31Z",
+   "reserviert_um": "2026-12-17T17:34:33Z",
    "status": "offen",
    "termin_utc": "2026-12-23T20:50:00Z",
    "versuche": 0
@@ -1888,10 +1888,10 @@
   "reel_igfb-20261220T1115": {
    "basis_utc": "2026-12-20T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (17:17 UTC)",
-   "letzter_versuch": "2026-12-17T17:17:17Z",
+   "grund": "Vorrat leer (17:34 UTC)",
+   "letzter_versuch": "2026-12-17T17:34:22Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T17:17:17Z",
+   "reserviert_um": "2026-12-17T17:34:22Z",
    "status": "offen",
    "termin_utc": "2026-12-20T11:15:00Z",
    "versuche": 1
@@ -3506,31 +3506,59 @@
   "youtube-20261223T1505": {
    "basis_utc": "2026-12-23T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (17:17 UTC)",
+   "grund": "",
+   "handle": "edelstahl-vakuumflasche-mit-trinkhalm-43-cm-b46f26",
+   "handles": [
+    "edelstahl-vakuumflasche-mit-trinkhalm-43-cm-b46f26",
+    "pid:16775799341447"
+   ],
    "letzter_versuch": "2026-12-17T17:33:34Z",
-   "mc_ids": [],
+   "mc_ids": [
+    473230849
+   ],
    "reserviert_um": "2026-12-17T17:33:34Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-23T15:05:00Z",
    "versuche": 1
   },
   "youtube-20261224T0620": {
    "basis_utc": "2026-12-24T06:20:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "weihnachtsdeko-heissluftballon-fur-decke-40-90-479296",
+   "handles": [
+    "pid:1463389254087479296",
+    "weihnachtsdeko-heissluftballon-fur-decke-40-90-479296"
+   ],
+   "letzter_versuch": "2026-12-17T17:33:50Z",
+   "mc_ids": [
+    473231166
+   ],
+   "reserviert_um": "2026-12-17T17:33:50Z",
+   "status": "geplant",
    "termin_utc": "2026-12-24T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261224T1505": {
    "basis_utc": "2026-12-24T15:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "kuchen-alufolie-tapete-30-cm-121664",
+   "handles": [
+    "kuchen-alufolie-tapete-30-cm",
+    "kuchen-alufolie-tapete-30-cm-121664",
+    "pid:16775787479431"
+   ],
+   "letzter_versuch": "2026-12-17T17:34:05Z",
+   "mc_ids": [
+    473231575
+   ],
+   "reserviert_um": "2026-12-17T17:34:05Z",
+   "status": "geplant",
    "termin_utc": "2026-12-24T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   }
  },
- "stand": "2026-12-17T17:33:34Z",
+ "stand": "2026-12-17T17:34:57Z",
  "version": 1
 }

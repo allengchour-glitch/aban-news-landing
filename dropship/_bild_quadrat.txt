@@ -379,3 +379,6 @@
 16776584987015	tag-veraltet 600x1248	Schlüsselanhänger H
 16776628076935	tag-veraltet 720x600	Metall-Lesezeichen mit Feder und Schmetterling
 16750780187015	tag-veraltet 733x600	Messenger Tasche für Damen
+16788899365255	514x497 -> 514x514	Outdoor-Überlebens-Erste-Hilfe-Set
+16808248934791	tag-veraltet 754x600	Schraubendreher T8
+16808621572487	681x492 -> 681x681	Wasserzange 170 blau, 128 mm

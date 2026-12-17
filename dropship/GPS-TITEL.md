@@ -1,6 +1,6 @@
-# GPS-Titel-Wache — Stand 16.12.2026 16:53 UTC
+# GPS-Titel-Wache — Stand 17.12.2026 17:36 UTC
 
-GPS-TITEL: 0 falsch · 0 Elektroreiz · 0 prüfen · 22 unbelegt (von 36 GPS-Titeln im Haustier-/Tracker-Umfang; 10 ehrlich, 4 mit Mobilfunk-Beleg)
+GPS-TITEL: 0 falsch · 0 Elektroreiz · 0 prüfen · 23 unbelegt (von 37 GPS-Titeln im Haustier-/Tracker-Umfang; 10 ehrlich, 4 mit Mobilfunk-Beleg)
 
 Regel: Titel mit «GPS» (Tracker/Halsband/Anhänger/Locator/Haustier) braucht Mobilfunk-Beleg (4G/LTE/GSM/SIM) im Text, oder der Titel sagt selbst «ohne GPS».
 Korrigiert am 02.12.2026 mit `automation/gps_ehrlich_0212.py` (Sicherung `dropship/sicherung-0212/gps_ehrlich_vorher.json`, `--zurueck`).
@@ -13,7 +13,7 @@ CJ-Abfrage am 03.12.2026 (Routine «GPS-unklar»): 623600 = Find-My-Tracker mit 
 
 ## Prüfen (Anti-Bell/Ultraschall/Sprüh/Stachel): 0
 
-## Unbelegt (nur Zahl): 22
+## Unbelegt (nur Zahl): 23
 - `gps-halsband-fur-nutztiere-009920` — GPS-Halsband für Nutztiere — weder Mobilfunk noch Bluetooth im Text
 - `gps-tracker-fur-haustiere-662464` — GPS-Tracker für Haustiere — weder Mobilfunk noch Bluetooth im Text
 - `gps-tracker-fur-hunde-mit-echtzeitortung-311809` — GPS-Tracker für Hunde mit Echtzeitortung — weder Mobilfunk noch Bluetooth im Text
@@ -36,3 +36,4 @@ CJ-Abfrage am 03.12.2026 (Routine «GPS-unklar»): 623600 = Find-My-Tracker mit 
 - `gps-tracker-fur-haustiere-mit-gesundheitsuberw-603200` — GPS-Tracker für Haustiere mit Gesundheitsüberwachung — weder Mobilfunk noch Bluetooth im Text
 - `gps-brustgeschirr-mit-led-licht-fur-hunde-886720` — GPS-Brustgeschirr mit LED-Licht für Hunde — weder Mobilfunk noch Bluetooth im Text
 - `g12-pet-navigator-locator-gps-tracker-609500` — G12 Pet Navigator Locator GPS Tracker — weder Mobilfunk noch Bluetooth im Text
+- `wasser-und-staubgeschutzter-gps-tracker-fur-ha-636700` — Wasser- und staubgeschützter GPS-Tracker für Haustiere — weder Mobilfunk noch Bluetooth im Text

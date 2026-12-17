@@ -667,3 +667,5 @@ gid://shopify/Product/16809313763719	Gold
 gid://shopify/Product/16809334964615	Silber
 gid://shopify/Product/16810464706951	Gold
 gid://shopify/Product/16810615669127	Blau
+gid://shopify/Product/16810800873863	Schwarz
+gid://shopify/Product/16810981458311	Gold

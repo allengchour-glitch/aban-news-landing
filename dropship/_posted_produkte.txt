@@ -1242,3 +1242,10 @@ slug:halloween-dekofigur-fledermaus-wichtel
 name:fidgetringmitnaturstein
 pid:16797650026887
 slug:fidget-ring-mit-naturstein
+name:edelstahlvakuumflaschemittrinkhalm
+pid:16775799341447
+slug:edelstahl-vakuumflasche-mit-trinkhalm-43-cm-b46f26
+pid:1463389254087479296
+name:küchenalufolietapete
+pid:16775787479431
+slug:kuchen-alufolie-tapete-30-cm
