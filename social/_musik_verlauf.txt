@@ -815,3 +815,4 @@
 2026-12-17T18:42:37.008Z	luxe-epic-warm.wav	7.93	allgemein	cjreel-1377547109930242048	stimme:nein	anteil		ab:A
 2026-12-17T18:45:07.468Z	luxe-epic-anime.wav	2.02	kinder	cjreel-DD99C962-10F3-4D55-9CF1-9F16C42FA59D	stimme:nein	anteil		ab:B
 2026-12-17T19:09:00.487Z	luxe-epic-spielerisch.wav	21.52	haustier	cjreel-1506133430751473664	stimme:nein	anteil		ab:B
+2026-12-17T19:11:55.584Z	luxe-epic-hybrid.wav	32	allgemein	cjreel-1392708963228848128	stimme:nein	anteil		ab:B
