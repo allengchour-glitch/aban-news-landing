@@ -7,6 +7,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 05:00 UTC · 🎄 Adventskalender-Ratgeber (Folgeaufgabe 37)
+Toter Magnet-Selbstgestalten (DRAFT) → Sticker «Hoi zäme», Panda-Preis 14.90→18.90, 4 tote Adventskalender im Block «Passend dazu» → 4 aktive Schmuckstücke, Stand 17.12., Live-Summe CHF 41.50 ergänzt, ehrlicher Satz «für Weihnachten 2026 zu spät». Prüfer: alles bestätigt. Offen: 2 tote + 6 umgeleitete Links in 5 anderen Ratgebern (`ratgeber_links_reparieren.py --vorschlag`). Bericht `dropship/ADVENT-RATGEBER-1712.md`.
+
 ## 2026-12-17 04:55 UTC · 🔋 Powerbanks (Folgeaufgabe 33)
 **GEMESSEN:** 10 aktive Powerbanks/Starthilfe, 6 ohne CH-Urteil, 8 im Google-Kanal. **GETAN:** 4 DRAFT (3 ohne CH-Linie, Notstartgerät bei CJ ausgelistet), 6 «ok» mit Tag `google-kanal-powerbank-ungetestet` (Durchsetzung über google_sperrtags_durchsetzen, Tag fest in PRAEFIX_SUCHTAGS), Wächter `powerbank_ch_wache.py` (30 Kanarien, Mutation 12/12) täglich. Prüfer fand zusätzlich Luftpumpe mit Notstarter (Kompositum «Notstarter», CJ «Jump Starter») → behoben. **OFFEN:** akkuGrund-Lücken (Jump-Starter ohne Grundwort, Quest-Kopfband, Luftpumpe mit Jump-start), Titel «Outdoor Solar Powerbank» ohne Akku. Bericht `dropship/POWERBANK-BESTAND-1712.md`.
 
