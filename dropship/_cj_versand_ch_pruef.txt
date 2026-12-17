@@ -22565,3 +22565,5 @@ verstellbarer-offener-ring-mit-schmetterling-r-629200	2607020558591629900	16	4.6
 rucksack-fashion-summer-kontrastfarben-621800	2502201150061622000	16	15.03	ok	landeseite
 dual-usb-autoladegerat-d57ffc	417E6BB0-9520-4DD7-9A9E-CD37D5B499FD	16	9.71	ok	landeseite
 vintage-halskette-im-punk-stil-635100	2607170235531635700	16	6.31	ok	landeseite
+retro-canvas-schultertasche-fur-herren-614600	2502200800251614800	16	13.43	ok	landeseite
+topk-quick-charge-3-0-dual-usb-ladegerat-7c9ceb	9E1D74CD-8CDF-49AA-B4BB-9D920C010390	16	5.47	ok	landeseite
