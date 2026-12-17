@@ -22146,3 +22146,15 @@ cord-minirock-im-franzosischen-stil-617500	2607171243111618100	16	7.80	ok	landes
 vintage-polka-dot-meerjungfrauenrock-603800	2607170710091604500	16	7.62	ok	landeseite
 retro-khaki-minirock-im-utility-stil-623500	2607161028281624200	16	7.99	ok	landeseite
 asymmetrischer-minirock-mit-spitze-635100	2607160923541635900	16	6.13	ok	landeseite
+sommerliches-a-linien-midikleid-mit-schlitz-624000	2607150804231625000	16	9.29	ok	landeseite
+satin-abendkleid-620100	2608100259531620900	16	10.85	ok	landeseite
+herren-jacquard-pullover-619300	2608090905181610200	16	9.78	ok	landeseite
+schichtdickenmessgerat-fur-lack-603700	2504020311171603900	7	8.46	ok	landeseite
+lackschichtdickenmessgerat-fur-fahrzeuge-610100	2504020157401610300	7	7.01	ok	landeseite
+bootcut-jeans-mit-seitlichem-reissverschluss-638100	2608071618251638900	16	11.64	ok	landeseite
+loose-fit-vintage-jeans-fur-herren-601200	2608071326501601900	16	11.64	ok	landeseite
+retro-gelb-gefarbte-distressed-jeans-fur-herre-601900	2608070232371602600	16	10.09	ok	landeseite
+bootcut-jeans-fur-herren-mit-geradem-bein-614600	2608070222111615200	16	10.09	ok	landeseite
+pleated-wide-leg-denim-hose-fur-herren-608400	2608070155291609200	16	8.35	ok	landeseite
+beheizbare-wimpernzange-usb-aufladbar-612300	2608100225391613100	7	6.64	ok	landeseite
+bestickte-freizeithose-fur-herren-628400	2608061312341629100	16	10.09	ok	landeseite

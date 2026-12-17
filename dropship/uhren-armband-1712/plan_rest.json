@@ -1,0 +1,756 @@
+{
+ "_zweck": "Rest 17.12. (Prüfer-Befunde zu UHREN-ARMBAND-1712): Urteile mit CJ-Name + Kontaktbogen; Lauf `--rest`",
+ "plan": {
+  "gid://shopify/Product/15443497025921": {
+   "handle": "woll-armband-karo-passend-fuer-apple-watch",
+   "klasse": "band",
+   "alt": "Woll-Armband im Karo-Look · passend für Apple Watch® 38–49 mm",
+   "beleg": "CJ «Winter Woolen Smart Watch Band», Bild: Band am Handgelenk",
+   "cj": "Winter Woolen Smart Watch Band"
+  },
+  "gid://shopify/Product/15448873632129": {
+   "handle": "armband-gehause-44-45mm-fur-smartwatches-619400",
+   "klasse": "zubehoer",
+   "alt": "Armband-Gehäuse 44/45mm für Smartwatches",
+   "dazu": [
+    "sort-smartwatch-zubehoer"
+   ],
+   "beleg": "CJ «Modified Integrated Strap Case 44 45mm», Bild: leeres Gehäuse mit Band",
+   "cj": "Modified Integrated Strap Case 44 45mm"
+  },
+  "gid://shopify/Product/15449078366593": {
+   "handle": "armbanduhren-ersatzband-430849",
+   "klasse": "band",
+   "alt": "Armbanduhren-Ersatzband",
+   "beleg": "CJ «Watch Strap», Bild: Apple-Watch-Band",
+   "cj": "Watch Strap"
+  },
+  "gid://shopify/Product/15499447796097": {
+   "handle": "apple-watch-4-carbon-faserverbundgehause-d23c33",
+   "klasse": "zubehoer",
+   "alt": "Apple Watch 4 Carbon-Faserverbundgehäuse",
+   "dazu": [
+    "sort-smartwatch-zubehoer"
+   ],
+   "beleg": "CJ «APPLEWATCH 4 Carbon Fiber Case Accessories», Bild: Gehäuse",
+   "cj": "APPLEWATCH 4 Carbon Fiber Case Accessories"
+  },
+  "gid://shopify/Product/15500160205185": {
+   "handle": "schwarzes-design-uhrwerk-734336",
+   "klasse": "uhr",
+   "alt": "Schwarzes Design-Uhrwerk",
+   "neu": "Leuchtende Herren-Quarzuhr mit Silikonarmband, 45 × 34 mm",
+   "beleg": "CJ «Men's … Luminous Fashion Watch», Packliste «Watch*1», Quarz, Silikon, 45X34MM; Bild: Uhr — Titel «Uhrwerk» falsch",
+   "cj": "Men's Multi-functional Double Inserts Waterproof Luminous Fashion Watch"
+  },
+  "gid://shopify/Product/15501679001985": {
+   "handle": "weisser-magnet-charger-fur-smartwatches-615200",
+   "klasse": "zubehoer",
+   "alt": "Weisser Magnet-Charger für Smartwatches",
+   "google": "Electronics > Electronics Accessories > Power > Power Adapters & Chargers",
+   "dazu": [
+    "sort-smartwatch-zubehoer"
+   ],
+   "beleg": "CJ «Magnetic Portable Smart Watch Wireless Charger»",
+   "cj": "Magnetic Portable Smart Watch Wireless Charger"
+  },
+  "gid://shopify/Product/15501899727233": {
+   "handle": "magnetischer-uhrenhalter-587456",
+   "klasse": "zubehoer",
+   "alt": "Magnetischer Uhrenhalter",
+   "neu": "Magnetisches kabelloses Ladegerät für Smartwatch",
+   "google": "Electronics > Electronics Accessories > Power > Power Adapters & Chargers",
+   "dazu": [
+    "sort-smartwatch-zubehoer"
+   ],
+   "text": [
+    [
+     "Der Magnetische Uhrenhalter ermöglicht eine schnelle und bequeme Aufnahme deiner Uhr.",
+     "Das magnetische Ladegerät lädt deine Smartwatch kabellos, schnell und bequem."
+    ]
+   ],
+   "beleg": "CJ «Strong Magnetic Dual Interface Watch Wireless Fast Charging», Packliste «Wireless charger x1»; Bild: Ladewürfel — Titel «Uhrenhalter» irreführend",
+   "cj": "Strong Magnetic Dual Interface Watch Wireless Fast Charging"
+  },
+  "gid://shopify/Product/15502661583233": {
+   "handle": "zifferblatt-fur-automatikuhr-camouflage-5eca3f",
+   "klasse": "zubehoer",
+   "alt": "Zifferblatt für Automatikuhr, Camouflage",
+   "beleg": "CJ «Green Luminous Camouflage Watch Accessories», Bild: Zifferblatt",
+   "cj": "Green Luminous Camouflage Watch Accessories"
+  },
+  "gid://shopify/Product/15502661714305": {
+   "handle": "grunes-leucht-zifferblatt-fur-camouflage-uhren-823d53",
+   "klasse": "zubehoer",
+   "alt": "Grünes Leucht-Zifferblatt für Camouflage-Uhren",
+   "beleg": "CJ «Green Luminous Camouflage Watch Accessories», Bild: Zifferblatt",
+   "cj": "Green Luminous Camouflage Watch Accessories"
+  },
+  "gid://shopify/Product/15503957557633": {
+   "handle": "pixel-watch-armband-aus-echtleder-661056",
+   "klasse": "band",
+   "alt": "Pixel Watch Armband aus Echtleder",
+   "beleg": "CJ «Pixel Watch Genuine Leather Watch Strap»",
+   "cj": "Pixel Watch Genuine Leather Watch Strap"
+  },
+  "gid://shopify/Product/15504119464321": {
+   "handle": "uhren-innenring-fur-individuelle-gestaltung-662528",
+   "klasse": "zubehoer",
+   "alt": "Uhren-Innenring für individuelle Gestaltung",
+   "beleg": "CJ «Simple Watch Modification Accessories Inner Shadow Ring», Bild: 4 Ringe",
+   "cj": "Simple Watch Modification Accessories Inner Shadow Ring"
+  },
+  "gid://shopify/Product/15506243289473": {
+   "handle": "boho-armband-fur-samsung-huawei-smartwatches-132224",
+   "klasse": "band",
+   "alt": "Boho-Armband für Samsung/Huawei Smartwatches",
+   "beleg": "CJ «Bohemian Multilayer Wound Watch Strap Bracelet»",
+   "cj": "Bohemian Multilayer Wound Watch Strap Bracelet"
+  },
+  "gid://shopify/Product/15508414824833": {
+   "handle": "smart-watch-ovales-harzarmband-891840",
+   "klasse": "band",
+   "alt": "Smart Watch Ovales Harzarmband",
+   "beleg": "CJ «Smart Watch Oval Lightweight Resin Strap», Bild: Bänder",
+   "cj": "Smart Watch Oval Lightweight Resin Strap"
+  },
+  "gid://shopify/Product/15509391409537": {
+   "handle": "armbanduhr-accessoire-mit-metallgehause-905792",
+   "klasse": "zubehoer",
+   "alt": "Armbanduhr-Accessoire mit Metallgehäuse",
+   "beleg": "CJ «Tape Strap Metal Case Watch Accessories», Packliste «Watch accessories*1», Bild: Gehäuse + Band ohne Uhr",
+   "cj": "Tape Strap Metal Case Watch Accessories"
+  },
+  "gid://shopify/Product/15516061237633": {
+   "handle": "uhrenkronenschutz-mit-saphirglas-und-zirkon-956096",
+   "klasse": "zubehoer",
+   "alt": "Uhrenkronenschutz mit Saphirglas und Zirkon",
+   "beleg": "CJ «Sapphire Head Cap, Crown Screw Buckle, Watch Guard Bridge, Guard Crown»",
+   "cj": "Sapphire Head Cap, Crown Screw Buckle, Watch Guard Bridge, Guard Crown"
+  },
+  "gid://shopify/Product/15517621682561": {
+   "handle": "apple-watch-armband-mit-trendigen-designs-715456",
+   "klasse": "band",
+   "alt": "Apple Watch Armband mit trendigen Designs",
+   "beleg": "CJ «Fashion Design Adjustable Watch Bands»",
+   "cj": "Fashion Design Adjustable Watch Bands"
+  },
+  "gid://shopify/Product/16613827969415": {
+   "handle": "quarz-uhrwerk-0a511a",
+   "klasse": "zubehoer",
+   "alt": "Quarz-Uhrwerk",
+   "neu": "Quarz-Uhrwerk für Wand- und Tischuhren",
+   "google": "Home & Garden > Decor > Clock Parts",
+   "beleg": "CJ «quartz clock movement», Bild: Zeiger 67/108 mm (Wanduhr) — Titel ohne Hinweis auf Raumuhren",
+   "cj": "quartz clock movement"
+  },
+  "gid://shopify/Product/16638747214215": {
+   "handle": "aluminium-case-fur-apple-watch-schutzschale-406144",
+   "klasse": "zubehoer",
+   "alt": "Aluminium-Case für Apple Watch – Schutzschale",
+   "dazu": [
+    "sort-smartwatch-zubehoer"
+   ],
+   "beleg": "CJ «Aluminium Bezel Protective Case Diamond Set Watch Protection»",
+   "cj": "Aluminium Bezel Protective Case Diamond Set Watch Protection"
+  },
+  "gid://shopify/Product/16732003598727": {
+   "handle": "magnetischer-kabelloser-ladeplatz-fur-apple-wa-615900",
+   "klasse": "zubehoer",
+   "alt": "Magnetischer kabelloser Ladeplatz für Apple Watch",
+   "google": "Electronics > Electronics Accessories > Power > Power Adapters & Chargers",
+   "dazu": [
+    "sort-smartwatch-zubehoer"
+   ],
+   "beleg": "CJ «Magnetic Wireless Charger for Apple Watch»",
+   "cj": "Magnetic Wireless Charger for Apple Watch - Portable Fast Charging Stand Compatible with Ultra SE Series S5 S7 S8 S9 S11"
+  },
+  "gid://shopify/Product/16778332504455": {
+   "handle": "magnetisches-apple-watch-armband-42-mm-898368",
+   "klasse": "band",
+   "alt": "Magnetisches Apple Watch Armband 42 mm",
+   "beleg": "CJ «Apple Magnetic Watch Band … Milan Metal Wristband»",
+   "cj": "Apple Magnetic Watch Band Applewatch Milan Metal Wristband"
+  },
+  "gid://shopify/Product/16781668974983": {
+   "handle": "universal-silikon-uhrband-38-mm-42-mm-ce3e7f",
+   "klasse": "band",
+   "alt": "Universal Silikon-Uhrband 38 mm / 42 mm",
+   "beleg": "CJ «… Universal Silicone Strap Smart Watch Strap»",
+   "cj": "Silicone Hole Universal Silicone Strap Smart Watch Strap"
+  },
+  "gid://shopify/Product/16799584878983": {
+   "handle": "apple-watch-diamantarmband-einfarbig-182937",
+   "klasse": "band",
+   "alt": "Apple Watch Diamantarmband – einfarbig",
+   "beleg": "CJ «… Women's Diamond Strap» (Apple)",
+   "cj": "Compatible with Apple , Fashion New Solid Color Women's Diamond Strap"
+  },
+  "gid://shopify/Product/16808647819655": {
+   "handle": "weibliches-retro-slim-lederarmband-fur-apple-w-473856",
+   "klasse": "band",
+   "alt": "Weibliches Retro Slim Lederarmband für Apple Watch",
+   "beleg": "CJ «Women's Retro Slim Leather Strap»",
+   "cj": "Women's Retro Slim Leather Strap"
+  },
+  "gid://shopify/Product/16808653586823": {
+   "handle": "uhrenarmband-mit-metall-und-seidenelementen-242368",
+   "klasse": "band",
+   "alt": "Uhrenarmband mit Metall- und Seidenelementen",
+   "beleg": "CJ «New Silk Scarf Metal Watch Strap»",
+   "cj": "New Silk Scarf Metal Watch Strap"
+  },
+  "gid://shopify/Product/16808663253383": {
+   "handle": "nylon-uhrarmband-einfarbig-braun-grun-schwarz-020800",
+   "klasse": "band",
+   "alt": "Nylon-Uhrarmband – einfarbig, braun, grün, schwarz",
+   "beleg": "CJ «Waterproof And Stain Resistant Canvas Nylon Strap»",
+   "cj": "Waterproof And Stain Resistant Canvas Nylon Strap"
+  },
+  "gid://shopify/Product/16808672821639": {
+   "handle": "verstellbares-nylon-gewebtes-uhrenarmband-023872",
+   "klasse": "band",
+   "alt": "Verstellbares Nylon-gewebtes Uhrenarmband",
+   "beleg": "CJ «Adjustable Nylon Woven Strap»",
+   "cj": "Adjustable Nylon Woven Strap"
+  },
+  "gid://shopify/Product/15447864508801": {
+   "handle": "3-in-1-ladestation-mit-uhr-wireless-charging-608200",
+   "klasse": "zubehoer",
+   "alt": "3-in-1 Ladestation mit Uhr & Wireless Charging",
+   "google": "Electronics > Electronics Accessories > Power > Power Adapters & Chargers",
+   "weg": [
+    "kategorie-uhr"
+   ],
+   "beleg": "CJ «3-in-1 Charger Desktop Stand-Up Clock With Wireless Charging», Typ Elektronik — Google stand auf Watches",
+   "cj": "3-in-1 Charger Desktop Stand-Up Clock With Wireless Charging"
+  },
+  "gid://shopify/Product/15480463753601": {
+   "handle": "multifunktionale-digitale-wanduhr-608100",
+   "klasse": "raumuhr",
+   "alt": "Multifunktionale digitale Wanduhr",
+   "google": "Home & Garden > Decor > Clocks > Wall Clocks",
+   "typ": "Gadget",
+   "dazu": [],
+   "beleg": "CJ «… Living Room Wall Clock … Digital Electronic Clock»",
+   "cj": "Simple Multifunctional Clock Living Room Wall Clock Home Decoration Digital Electronic Clock"
+  },
+  "gid://shopify/Product/15516197159297": {
+   "handle": "wanduhr-rechteckig-vertikal-luxus-design-354752",
+   "klasse": "raumuhr",
+   "alt": "Wanduhr rechteckig, vertikal – Luxus-Design",
+   "google": "Home & Garden > Decor > Clocks > Wall Clocks",
+   "typ": "Gadget",
+   "dazu": [],
+   "beleg": "CJ «Wall Clock Rectangular Vertical Version …»",
+   "cj": "Wall Clock Rectangular Vertical Version Light Luxury Decoration Wall Clock Living Room Dining Room"
+  },
+  "gid://shopify/Product/15517569089921": {
+   "handle": "magnetische-kuchenuhr-ohne-bohren-227456",
+   "klasse": "raumuhr",
+   "alt": "Magnetische Küchenuhr ohne Bohren",
+   "google": "Home & Garden > Decor > Clocks > Wall Clocks",
+   "typ": "Gadget",
+   "dazu": [
+    "kat-wanduhren"
+   ],
+   "beleg": "CJ «No-Punching Kitchen Magnetic Suction Clock», Bild: Küchenuhr zum Aufhängen",
+   "cj": "No-Punching Kitchen Magnetic Suction Clock"
+  },
+  "gid://shopify/Product/15518520181121": {
+   "handle": "retro-tischuhr-verschiedene-stile-845504",
+   "klasse": "raumuhr",
+   "alt": "Retro Tischuhr – verschiedene Stile",
+   "google": "Home & Garden > Decor > Clocks > Desk & Shelf Clocks",
+   "typ": "Gadget",
+   "dazu": [],
+   "beleg": "CJ «Table Clock Home Living Room Clock …»",
+   "cj": "Table Clock Home Living Room Clock Fashion Retro Clock Ornaments"
+  },
+  "gid://shopify/Product/15520397820289": {
+   "handle": "wanduhr-fur-kinderzimmer-mit-spielmuster-546368",
+   "klasse": "raumuhr",
+   "alt": "Wanduhr für Kinderzimmer mit Spielmuster",
+   "google": "Home & Garden > Decor > Clocks > Wall Clocks",
+   "typ": "Gadget",
+   "dazu": [],
+   "beleg": "CJ «Children'S Bedroom Game Pattern Clock», Bild: Wanduhr",
+   "cj": "Children'S Bedroom Game Pattern Clock"
+  },
+  "gid://shopify/Product/15524695015809": {
+   "handle": "acryl-wanduhr-30-30-cm-modern-ohne-licht-596736",
+   "klasse": "raumuhr",
+   "alt": "Acryl-Wanduhr 30 × 30 cm, modern, ohne Licht",
+   "google": "Home & Garden > Decor > Clocks > Wall Clocks",
+   "typ": "Gadget",
+   "dazu": [],
+   "beleg": "CJ «Acrylic … Wall Clock»",
+   "cj": "Acrylic Cute Cat Horn Beast Color Wall Clock"
+  },
+  "gid://shopify/Product/16778007150983": {
+   "handle": "wanduhr-mit-muscheln-und-metall-39-cm-704768",
+   "klasse": "raumuhr",
+   "alt": "Wanduhr mit Muscheln und Metall, 39 cm",
+   "google": "Home & Garden > Decor > Clocks > Wall Clocks",
+   "typ": "Gadget",
+   "dazu": [],
+   "beleg": "CJ «Real Shell Nordic … Wall Clock»",
+   "cj": "Real Shell Nordic Modern Minimalist Clock Wall Clock Clock"
+  },
+  "gid://shopify/Product/16789688713607": {
+   "handle": "runde-wanduhr-aus-holz-926656",
+   "klasse": "raumuhr",
+   "alt": "Runde Wanduhr aus Holz",
+   "google": "Home & Garden > Decor > Clocks > Wall Clocks",
+   "typ": "Gadget",
+   "dazu": [],
+   "beleg": "CJ «… Wooden Wall Clock …»",
+   "cj": "Fashionable Nordic Minimalist Wooden Wall Clock Living Room Round Wooden Clock Household Round Wooden Table Creative Wall Clock Living Room"
+  },
+  "gid://shopify/Product/16803739632007": {
+   "handle": "minimalistische-schreibtischuhr-fur-kinder-774144",
+   "klasse": "raumuhr",
+   "alt": "Minimalistische Schreibtischuhr für Kinder",
+   "google": "Home & Garden > Decor > Clocks > Desk & Shelf Clocks",
+   "typ": "Gadget",
+   "dazu": [],
+   "beleg": "CJ «Modern Minimalist Desk Clock …»",
+   "cj": "Modern Minimalist Desk Clock Student Children'S Education Desk Clock Personality Creative Ornaments"
+  },
+  "gid://shopify/Product/15448879202689": {
+   "handle": "smartwatch-multi-armband-kit-621600",
+   "klasse": "smartwatch",
+   "alt": "Smartwatch Multi-Armband-Kit",
+   "beleg": "CJ «Smartwatch Multi-Strap Kit With Magnetic Charging», Packliste «Watch *1», Bild: Smartwatch-Box «SIM WATCH PRO-X23»",
+   "cj": "Smartwatch Multi-Strap Kit With Magnetic Charging"
+  },
+  "gid://shopify/Product/15524777787777": {
+   "handle": "luminous-quarz-uhr-48-mm-mit-silikonarmband-ad13a8",
+   "klasse": "uhr",
+   "alt": "Luminous Quarz-Uhr 48 mm mit Silikonarmband",
+   "beleg": "CJ «Luminous quartz watch»",
+   "cj": "Luminous quartz watch"
+  },
+  "gid://shopify/Product/16655500771719": {
+   "handle": "sport-smartwatch-fur-herren-50-mm-tpu-armband-629300",
+   "klasse": "uhr",
+   "alt": "Sport-Smartwatch für Herren, 50 mm, TPU-Armband",
+   "neu": "Digitale Herren-Sportuhr, 50 mm, TPU-Armband",
+   "weg": [
+    "such-smartband"
+   ],
+   "text": [
+    [
+     "bietet die Smartwatch klare Zeitangaben",
+     "bietet die Sportuhr klare Zeitangaben"
+    ]
+   ],
+   "beleg": "CJ «Student Electronic Sport Watch Men's …», keine Smart-Funktion im Datenblatt, Bild: Digitaluhr SKMEI — «Smartwatch» im Titel falsch",
+   "cj": "Student Electronic Sport Watch Men's Cool Stylish And Versatile"
+  },
+  "gid://shopify/Product/16782165410183": {
+   "handle": "manner-armbanduhr-42-mm-30-m-wasserdicht-stahl-366016",
+   "klasse": "uhr",
+   "alt": "Männer Armbanduhr 42 mm, Stahlarmband",
+   "beleg": "CJ «Men's Wheel Rotating Fashion Waterproof Quartz Watch»",
+   "cj": "Men's Wheel Rotating Fashion Waterproof Quartz Watch"
+  },
+  "gid://shopify/Product/15454057234817": {
+   "handle": "wasserdichtes-herrenarmband-637200",
+   "klasse": "text",
+   "alt": "Herrenuhr mit Edelstahlarmband, rund",
+   "text": [
+    [
+     "Ein schlichtes Herrenarmband aus robustem Stahl, ideal",
+     "Eine schlichte Herrenuhr mit Armband aus robustem Stahl, ideal"
+    ]
+   ],
+   "beleg": "Plan #25 (Uhr)",
+   "cj": null
+  },
+  "gid://shopify/Product/15454089871745": {
+   "handle": "weisses-leder-business-armband-612800",
+   "klasse": "text",
+   "alt": "Business-Skelettuhr mit Lederarmband",
+   "text": [
+    [
+     "Diese Armband ist ideal für den Business-Alltag und überzeugt durch sein modernes Design. Die weisse Lederband und das schlichte Zifferblatt in runder Form machen ihn zu",
+     "Diese Uhr ist ideal für den Business-Alltag und überzeugt durch ihr modernes Design. Das weisse Lederband und das schlichte Zifferblatt in runder Form machen sie zu"
+    ]
+   ],
+   "beleg": "Plan #29 (Uhr)",
+   "cj": null
+  },
+  "gid://shopify/Product/15454115594625": {
+   "handle": "multifunktions-armband-610800",
+   "klasse": "text",
+   "alt": "Herren-Quarzuhr mit Kalender und Silikonarmband",
+   "text": [
+    [
+     "Diese Armband ist vielseitig",
+     "Diese Uhr ist vielseitig"
+    ]
+   ],
+   "beleg": "Plan #32 (Uhr)",
+   "cj": null
+  },
+  "gid://shopify/Product/15454115889537": {
+   "handle": "wasserdichtes-kalender-armband-621600",
+   "klasse": "text",
+   "alt": "Unisex-Uhr mit Kalender und Silikonarmband",
+   "text": [
+    [
+     "Das neutrale Design dieser Armband ist",
+     "Das neutrale Design dieser Uhr ist"
+    ]
+   ],
+   "beleg": "Plan #33 (Uhr)",
+   "cj": null
+  },
+  "gid://shopify/Product/15454131421569": {
+   "handle": "wasserdichtes-quadrat-armband-mit-kalenderfunk-600100",
+   "klasse": "text",
+   "alt": "Quadratische Uhr mit Kalender und Edelstahlarmband",
+   "text": [
+    [
+     "Edles Armband mit Quarzuhrenfunktion und praktischem Kalender.",
+     "Edle Quarzuhr mit Edelstahlarmband und praktischem Kalender."
+    ]
+   ],
+   "beleg": "Plan #34 (Uhr, Titel «… mit Edelstahlarmband»)",
+   "cj": null
+  },
+  "gid://shopify/Product/15500195496321": {
+   "handle": "schwarzes-mannschaftsbandschmuck-869696",
+   "klasse": "text",
+   "alt": "Vielseitige Herrenuhr in Schwarz",
+   "text": [
+    [
+     "Das Schwarze Mannschaftsbandschmuck ist ein robustes Armbanduhrmodell, das für Männer geeignet ist.",
+     "Diese schwarze Herrenuhr ist ein robustes Armbanduhrmodell für Männer."
+    ],
+    [
+     "<li>Das Armbanduhr ist 12mm dick.</li>",
+     "<li>Die Armbanduhr ist 12mm dick.</li>"
+    ]
+   ],
+   "beleg": "Plan #76 (Uhr)",
+   "cj": null
+  },
+  "gid://shopify/Product/15500439454081": {
+   "handle": "schwarzes-geschaftskalender-armband-228544",
+   "klasse": "text",
+   "alt": "Business-Herren-Quarzuhr mit Kalender",
+   "text": [
+    [
+     "Das Schwarze Geschäftskalender-Armband ist ein robustes Armband aus schwarzem Stahl, das für Männer geeignet ist.",
+     "Diese schwarze Business-Herrenuhr mit Kalender hat ein robustes Armband aus schwarzem Stahl."
+    ]
+   ],
+   "beleg": "Plan #77 (Uhr)",
+   "cj": null
+  },
+  "gid://shopify/Product/15500673253761": {
+   "handle": "mechanischer-automatikarmband-276992",
+   "klasse": "text",
+   "alt": "Mechanische Herren-Automatikuhr mit Skelett-Zifferblatt",
+   "text": [
+    [
+     "Der Mechanical Watch Men's Skeleton Automatic ist ein mechanischer Automatikarmband für Männer. Es zeichnet sich",
+     "Diese mechanische Skelett-Automatikuhr ist für Männer gemacht. Sie zeichnet sich"
+    ]
+   ],
+   "beleg": "Plan #78 (Uhr)",
+   "cj": null
+  },
+  "gid://shopify/Product/15501033472385": {
+   "handle": "leichtes-leder-armband-110912",
+   "klasse": "text",
+   "alt": "Multifunktionale Sport-Quarzuhr mit Lederarmband",
+   "text": [
+    [
+     "Das Multifunktionssports-Armband ist eine robuste Uhr aus Metall mit einem Lederband.",
+     "Diese multifunktionale Sportuhr ist eine robuste Uhr aus Metall mit einem Lederband."
+    ]
+   ],
+   "beleg": "Plan #80 (Uhr)",
+   "cj": null
+  },
+  "gid://shopify/Product/15501033931137": {
+   "handle": "grosses-schmuckarmband-152384",
+   "klasse": "text",
+   "alt": "Hip-Hop-Herren-Quarzuhr mit Strassbesatz und grossem Zifferblatt",
+   "text": [
+    [
+     "Das Hip Hop Full Diamond Large Dial Men's Quartz Watch ist ein modisches Armband mit quadratischem Zifferblatt und Edelstein-Design.",
+     "Diese Hip-Hop-Herren-Quarzuhr ist eine modische Uhr mit quadratischem Zifferblatt und Strassbesatz."
+    ]
+   ],
+   "beleg": "Plan #81 (Uhr, Titel «mit Strassbesatz»)",
+   "cj": null
+  },
+  "gid://shopify/Product/15449078858113": {
+   "handle": "smartes-sport-armband-mit-herzfrequenzmesser-625800",
+   "klasse": "text",
+   "alt": "Smartwatch mit Touchscreen und Herzfrequenzmessung",
+   "text": [
+    [
+     "Dieses multifunktionale Sport-Armband ist der ideale Begleiter",
+     "Diese multifunktionale Smartwatch ist der ideale Begleiter"
+    ]
+   ],
+   "seo": {
+    "title": [
+     "Smarter Armband-Pulsmesser für Sport | LuxeStyle",
+     "Smartwatch mit Touchscreen und Herzfrequenzmessung | LuxeStyle CH"
+    ],
+    "description": [
+     "Smarter Armband-Pulsmesser für Sport.",
+     "Smartwatch mit Touchscreen und Herzfrequenzmessung."
+    ]
+   },
+   "beleg": "Plan #7 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15454469390721": {
+   "handle": "smart-armband-mit-bluetooth-temperaturmessung-335488",
+   "klasse": "text",
+   "alt": "Smartwatch mit Bluetooth und Temperaturmessung",
+   "text": [
+    [
+     "Das Y23 Smart Armband ist ein multifunktionaler Begleiter",
+     "Die Smartwatch Y23 ist ein multifunktionaler Begleiter"
+    ]
+   ],
+   "beleg": "Plan #51 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15454497866113": {
+   "handle": "smart-armband-mit-touchscreen-324928",
+   "klasse": "text",
+   "alt": "Smartwatch mit rundem Touchscreen",
+   "text": [
+    [
+     "Dieses Smart-Armband ist ein multifunktionales Accessoire für den täglichen Gebrauch. Es ist kompatibel",
+     "Diese Smartwatch ist ein multifunktionales Accessoire für den täglichen Gebrauch. Sie ist kompatibel"
+    ]
+   ],
+   "beleg": "Plan #53 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15454498488705": {
+   "handle": "smart-armband-mit-vollbildschirm-564224",
+   "klasse": "text",
+   "alt": "Smartwatch mit Vollbildschirm",
+   "text": [
+    [
+     "Dieses Smart-Armband bietet eine Vielzahl von Funktionen für den täglichen Gebrauch. Es kompatibel mit",
+     "Diese Smartwatch bietet eine Vielzahl von Funktionen für den täglichen Gebrauch. Sie ist kompatibel mit"
+    ]
+   ],
+   "beleg": "Plan #54 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15478470017409": {
+   "handle": "smart-armband-mit-herzfrequenzmessung-robustes-design-379520",
+   "klasse": "text",
+   "alt": "Smartwatch mit Herzfrequenzmessung, robustes Design",
+   "text": [
+    [
+     "Dieses umfassende Smart-Armband ist dein täglicher Begleiter",
+     "Diese umfassende Smartwatch ist dein täglicher Begleiter"
+    ],
+    [
+     "Es vereint modernste Technologie",
+     "Sie vereint modernste Technologie"
+    ],
+    [
+     "Silikonarmbands eignet es sich ideal",
+     "Silikonarmbands eignet sie sich ideal"
+    ]
+   ],
+   "seo": {
+    "title": [
+     "Smart-Armband mit Herzfrequenzmessung – robustes Design",
+     "Smartwatch mit Herzfrequenzmessung, robustes Design | LuxeStyle CH"
+    ],
+    "description": [
+     "Smart-Armband mit Herzfrequenzmessung – robustes Design",
+     "Smartwatch mit Herzfrequenzmessung, robustes Design"
+    ]
+   },
+   "beleg": "Plan #60 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15509390819713": {
+   "handle": "smartes-fitness-armband-mit-blutsauerstoffmess-133824",
+   "klasse": "text",
+   "alt": "Smartwatch mit Blutsauerstoffmessung",
+   "text": [
+    [
+     "Dieses smarte Fitness Armband ist der ideale Begleiter",
+     "Diese Smartwatch ist der ideale Begleiter"
+    ],
+    [
+     "(33g) bietet es hohen Tragekomfort",
+     "(33g) bietet sie hohen Tragekomfort"
+    ],
+    [
+     "Speicher, unterstützt es zahlreiche",
+     "Speicher, unterstützt sie zahlreiche"
+    ]
+   ],
+   "beleg": "Plan #92 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15510338044289": {
+   "handle": "smart-armband-rund-mit-bluetooth-anruffunktion-605632",
+   "klasse": "text",
+   "alt": "Smartwatch rund mit Bluetooth-Anruffunktion",
+   "text": [
+    [
+     "Dieses stilvolle und einfache Smart-Armband ist der ideale Begleiter für einen aktiven Lebensstil. Es ist in den Farben",
+     "Diese stilvolle und einfache Smartwatch ist der ideale Begleiter für einen aktiven Lebensstil. Sie ist in den Farben"
+    ]
+   ],
+   "beleg": "Plan #97 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15523181068673": {
+   "handle": "s16-smart-armband-26b9b0",
+   "klasse": "text",
+   "alt": "Smartwatch S16",
+   "text": [
+    [
+     "Das S16 Smart-Armband ist ein vielseitiger Begleiter",
+     "Die Smartwatch S16 ist ein vielseitiger Begleiter"
+    ],
+    [
+     "Es überzeugt mit einem 1,3 Zoll",
+     "Sie überzeugt mit einem 1,3 Zoll"
+    ],
+    [
+     "lässt es sich mühelos",
+     "lässt sie sich mühelos"
+    ]
+   ],
+   "beleg": "Plan #110 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15524004528513": {
+   "handle": "smart-armband-mit-temperatur-und-blutsauerstof-a18f60",
+   "klasse": "text",
+   "alt": "Smartwatch mit Temperatur- und Blutsauerstoffmessung",
+   "text": [
+    [
+     "Dieses Smart-Armband misst deine Körpertemperatur und deinen Blutsauerstoff",
+     "Diese Smartwatch misst deine Hauttemperatur und deinen Blutsauerstoff"
+    ],
+    [
+     "Es ist kompatibel mit Android, iOS",
+     "Sie ist kompatibel mit Android, iOS"
+    ],
+    [
+     "Das Armband hat ein 1,3 Zoll grosses Display",
+     "Die Smartwatch hat ein 1,3 Zoll grosses Display"
+    ],
+    [
+     "Es besteht aus einer Rückseite",
+     "Sie besteht aus einer Rückseite"
+    ]
+   ],
+   "beleg": "Plan #113 (Smartwatch); «Körpertemperatur» ist laut Importer-Regel gesperrt → Hauttemperatur",
+   "cj": null
+  },
+  "gid://shopify/Product/15524701897089": {
+   "handle": "t10f-smart-armband-0f4c28",
+   "klasse": "text",
+   "alt": "Smartwatch T10F",
+   "text": [
+    [
+     "Dieses Smart-Armband ist ein praktisches Accessoire",
+     "Diese Smartwatch ist ein praktisches Accessoire"
+    ],
+    [
+     "Es ist kompatibel mit Android- und iOS-Plattformen",
+     "Sie ist kompatibel mit Android- und iOS-Plattformen"
+    ],
+    [
+     "Das Armband hat eine Bildschirmgrösse",
+     "Die Smartwatch hat eine Bildschirmgrösse"
+    ],
+    [
+     "Es ist aus Metall und Kunststoff gefertigt",
+     "Sie ist aus Metall und Kunststoff gefertigt"
+    ]
+   ],
+   "beleg": "Plan #116 (Smartwatch)",
+   "cj": null
+  },
+  "gid://shopify/Product/15504151052673": {
+   "handle": "mk18-smartwatch-armband-620b90",
+   "klasse": "text",
+   "alt": "Smartwatch MK18",
+   "text": [
+    [
+     "<p>Das MK18 Smartwatch-Armband ist ein praktisches Zubehör für deine Smartwatch. Es wurde entwickelt, um Komfort und Funktionalität im Alltag zu bieten. Das Armband lässt sich einfach anbringen und bietet einen sicheren Halt für deine Uhr. Es ist ideal",
+     "<p>Die MK18 ist eine Smartwatch mit Glasdisplay und TPU-Armband. Sie wurde entwickelt, um Komfort und Funktionalität im Alltag zu bieten. Sie ist ideal"
+    ]
+   ],
+   "beleg": "Prüfer-Fix (Smartwatch, CJ «MK18 smart watch bracelet», Datenblatt «Screen material: glass», Bild: Smartwatch) — Text beschrieb ein Zubehör-Armband",
+   "cj": null
+  },
+  "gid://shopify/Product/15454180049281": {
+   "handle": "smart-armband-mit-hauttemperaturmessung-613800",
+   "klasse": "smartwatch",
+   "alt": "Smartwatch mit EKG- und Temperaturmessung",
+   "neu": "Smartwatch mit Hauttemperatur-Messung und AMOLED-Display",
+   "text": [
+    [
+     "Das Smart Armband überwacht Hauttemperatur",
+     "Die Smartwatch überwacht Hauttemperatur"
+    ],
+    [
+     "Es eignet sich für Frauen",
+     "Sie eignet sich für Frauen"
+    ]
+   ],
+   "beleg": "Plan #36: CJ «Smart Bracelet ECG Non-invasive Blood Glucose …» — EKG/Blutzucker unhaltbar (Messwort-Sperre), erlaubt: Hauttemperatur, AMOLED (Datenblatt)",
+   "cj": null
+  },
+  "gid://shopify/Product/15519837290881": {
+   "handle": "metallgehause-armband-1b8229",
+   "klasse": "zubehoer",
+   "alt": "Metall-Schutzgehäuse für Smartwatch, 40/44 mm (ohne Uhr)",
+   "text": [
+    [
+     "Dieses hochwertige Metallgehäuse-Armband ist das perfekte Zubehör",
+     "Dieses hochwertige Metall-Schutzgehäuse ist das perfekte Zubehör"
+    ],
+    [
+     "mit diesem stilvollen und funktionalen Armband.",
+     "mit diesem stilvollen und funktionalen Gehäuse."
+    ],
+    [
+     "Verfügbare Armbandgrössen: 44 mm und 40 mm",
+     "Verfügbare Gehäusegrössen: 44 mm und 40 mm"
+    ]
+   ],
+   "dazu": [
+    "sort-smartwatch-zubehoer"
+   ],
+   "beleg": "Plan #104: Packliste «1 * watch case, note: do not include the watch» — kein Armband, raus aus Armband-Sortierkollektionen",
+   "cj": null
+  }
+ },
+ "offen": {
+  "gid://shopify/Product/16780392300935": {
+   "titel": "Smartwatch Three-in-One Sportarmband",
+   "grund": "Smartwatch (CJ «F26 Smart Watch Headset Three-in-one», Packliste Watch*1, Bild) — Titel unklar («Three-in-One»), aber kein Zubehör; Regel: Sport-Armband nach «watch» = Gerät"
+  },
+  "gid://shopify/Product/15516059632001": {
+   "titel": "GPS Smartwatch Bluetooth Sport-Armband",
+   "grund": "Smartwatch (CJ «GPS Positioning Smart Watch …»), kein Zubehör"
+  }
+ }
+}
