@@ -7,6 +7,12 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 07:20 UTC · 🇫🇷 Top-30-Ratgeber übersetzt (Folgeaufgabe 40, Teil)
+- Workflow wf_52df241b-3b7: Auswahl nach Besuchen/GSC/Saison, 3 Übersetzer à 10, 3 unabhängige Prüfer. Vorher hatte keiner der 30 eine FR-Fassung.
+- Prüfer 1 fand 2 Artikel mit body_html outdated=true (Speicher-, Luftreiniger-Ratgeber) und schrieb sie nach; danach alle 30 live outdated=false. Prüfer 2+3: 0 Befunde.
+- **Lehre:** «geschrieben + zurückgelesen» des Übersetzers genügt nicht — ein frischer translatableResource-Abruf Minuten später zeigte outdated=true (Digest-Wettlauf mit einem anderen Schreiber am DE-Text). Prüfer liest immer neu.
+- DE-Quellfehler mitgeführt (nicht behoben): Preise im Text ≠ Shop in 7 Artikeln (Salzlampe 24.90→26.90, Seidenkissen, Jade-Roller, Portemonnaie, Sonnenbrille, Baby-Set, Napf), Speicher-Ratgeber verlinkt «V1SPro Programmer», Gürtel-Ratgeber 3/4 Produkte keine Gürtel, Aromatherapie-«6er-Set» → Diffuser-Kollektion, doppelte FAQ (Cashmere, Edelstahl). → Folgeaufgabe 40 Rest.
+
 ## 2026-12-17 06:50 UTC · 🔗 Tote Links täglich + SEO-Autopilot tote Produkte (Folgeaufgaben 39a/b)
 `tote_produktlinks_umleiten.py` gebündelt (Aliase, 40/Anfrage): 268,6 s → 12,8 s, `--wache` als TOTE-PRODUKTLINKS im Tagesblock; der Rest-Fall hardcase-iphone war ein Fehlalarm (kodiertes ® nicht dekodiert). Prüfer fand Selbsttest-Lücke (Alias-Zuordnung vertauscht blieb grün) → Schein-gql-Kanarie über Bündelgrenzen. `seo_autopilot.py`: Block mit totem/gesperrtem Produkt sofort fällig (1×/Tag), Ersatz nur ACTIVE+publiziert+ohne Sperrklasse, Text-KI über text_ki_ausweich (Gemini gratis, kein Kimi); 7 → 3 tote Blöcke, 4 scharf erneuert. Berichte `dropship/TOTE-LINKS-TAEGLICH-1712.md`, `dropship/SEO-AUTOPILOT-TOT-1712.md`.
 **LEHRE:** Bündel-Abfragen per Alias brauchen einen Test, der die RÜCKZUORDNUNG prüft (Schein-gql mit unterschiedlichen Antworten je Handle), nicht nur den Query-Bau.
