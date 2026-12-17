@@ -22869,3 +22869,8 @@ badezimmer-bodenmatte-aus-tpe-624300	2602120306451624700	16	14.63	ok	landeseite
 sportlicher-damen-pullover-mit-tiermuster-611000	2512221338061611200	16	10.85	ok	landeseite
 leopard-print-sandalen-mit-hohem-absatz-625300	2605261057561625900	16	13.03	ok	landeseite
 color-blocked-hoodie-mit-letter-print-634000	2512221329381634200	16	10.09	ok	landeseite
+retro-sandalen-mit-kreuzriemen-614200	2605260948141614800	16	11.61	ok	landeseite
+freistehendes-dreieckiges-badregal-624300	2602111058581624700	11	57.26	ok	landeseite
+lockerer-hoodie-mit-uberschnittenen-schultern-614200	2512220953181614500	16	10.09	ok	landeseite
+geflochtene-minimalistische-sandalen-mit-kreuz-623300	2605260943281624200	16	12.10	ok	landeseite
+filterreinigungsburste-fur-whirlpools-616100	2602111036051616500	16	7.99	ok	landeseite

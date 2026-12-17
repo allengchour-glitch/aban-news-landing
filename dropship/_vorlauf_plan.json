@@ -1308,18 +1308,20 @@
   "pin-20261221T1340": {
    "basis_utc": "2026-12-21T13:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (21:49 UTC)",
+   "grund": "",
    "handle": "",
    "handles": [
-    "pid:15510298689921",
-    "tropisches-hawaii-hemd-fur-herren"
+    "herren-hemd-mit-textur-und-patchwork",
+    "pid:15497446195585"
    ],
-   "letzter_versuch": "2026-12-17T21:49:23Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T21:49:23Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-17T21:51:02Z",
+   "mc_ids": [
+    473579067
+   ],
+   "reserviert_um": "2026-12-17T21:51:02Z",
+   "status": "geplant",
    "termin_utc": "2026-12-21T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261221T1610": {
    "basis_utc": "2026-12-21T16:10:00Z",
@@ -1504,21 +1506,30 @@
   "pin-20261223T2050": {
    "basis_utc": "2026-12-23T20:50:00Z",
    "format": "pin",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
-   "letzter_versuch": "2026-12-17T21:47:39Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T21:47:39Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16615330742663",
+    "titanstahl-schadelarmband-fur-herren"
+   ],
+   "letzter_versuch": "2026-12-17T21:51:37Z",
+   "mc_ids": [
+    473580428
+   ],
+   "reserviert_um": "2026-12-17T21:51:37Z",
+   "status": "geplant",
    "termin_utc": "2026-12-23T20:50:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "pin-20261224T1340": {
    "basis_utc": "2026-12-24T13:40:00Z",
    "format": "pin",
+   "letzter_versuch": "2026-12-17T21:52:44Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-17T21:52:44Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-24T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261224T1610": {
    "basis_utc": "2026-12-24T16:10:00Z",
@@ -3715,6 +3726,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T21:49:45Z",
+ "stand": "2026-12-17T21:52:44Z",
  "version": 1
 }

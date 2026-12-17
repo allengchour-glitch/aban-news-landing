@@ -1283,3 +1283,7 @@ name:keramiktassemitmittelfingerdesign
 pid:16788349878663
 slug:keramiktasse-mit-mittelfinger-design-1aff82
 slug:kurzer-mantel-aus-kunstfell-mit-peter-pan-krag
+pid:15497446195585
+slug:herren-hemd-mit-textur-und-patchwork
+pid:16615330742663
+slug:titanstahl-schadelarmband-fur-herren
