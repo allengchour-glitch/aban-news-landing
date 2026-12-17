@@ -7,6 +7,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 09:45 UTC · 💵 LX1061: CJ-Erstattung USD 74.02 erhalten
+CJ-Mail 07:29 UTC (Betreiber-Screenshot): Dispute SD2612091920100643700 erstattet, Betrag aufs CJ-Guthaben. Shopify #1061 noch PAID ohne Erstattung (CHF 75.51), Kunde will andere Drohne → offen: welche Drohne (Betreiber). Bestellnotiz ergänzt, `_cj_dispute_erledigt.txt` Zeile.
+
 ## 2026-12-17 09:30 UTC · 🏷️ Ratgeber-Versprechen + Codes (wf_23f00343-760)
 - `automation/ratgeber_versprechen_wache.py` (53 Kanarien, Mutation 30/30), Tagesprüfung RATGEBER-VERSPRECHEN(+TEST). Vorher 21 Befunde in 12 Artikeln → 0: abgelaufene Codes PAPA25/SUMMER15/BUNDLE20 → WELCOME10-Satz; «UV400» bei Retro-Brille (nur «UV-Schutz» belegt) in 6 Artikeln; Sportuhr-«wasserdicht»; Geschenkbox; Titan/22 g/Etui erfunden; «7–14 Werktage» → je nach Artikel; FR in 4 Artikeln nachgezogen.
 - Prüfer: IP67/IP68 wurde nicht erkannt → Regel gefixt. **Offen:** 6 Artikel versprechen «ab 2 Artikeln automatisch 10 %» — der automatische Rabatt ist seit 27.10. EXPIRED (gilt nur noch Kollektion mengenrabatt-ab-2-stueck 5/10 %). Preiswache sieht Preise in <li>-Merkmallisten unter dem Produktabsatz nicht (sommer-2026 «CHF 39.90» Retro-Brille). → Folge-Workflow.
