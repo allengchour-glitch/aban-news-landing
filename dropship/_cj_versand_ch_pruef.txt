@@ -22312,3 +22312,9 @@ floria-hairline-shaping-powder-filling-pen-233728	1385549998690799616	1	6.16	ok	
 spiegel-kabelloses-ladegerat-10w-369152	1390229425974546432	16	6.40	ok	landeseite
 farbwechselnde-foundation-617700	2607140835511618400	3	5.69	ok	landeseite
 instalift-pdrn-kollagen-augen-pads-615400	2607140217581616200	3	8.57	ok	landeseite
+zelt-und-outdoor-hammer-617800	2601130605211618100	0	-	KEINE CH-Option → DRAFT	landeseite
+faltbarer-outdoor-campingschrank-mit-tisch-602400	2601130328371602600	1	58.58	ok	landeseite
+tragbarer-all-in-one-kassettenkocher-635700	2601120736381635900	16	22.61	ok	landeseite
+vintage-kerosinlampe-fur-outdoor-camping-635800	2601120113481636100	16	8.35	ok	landeseite
+bienenfutterautomat-im-american-style-607100	2601100313081607300	16	14.37	ok	landeseite
+warmer-leichter-schlafsack-fur-jedes-abenteuer-635800	2601090957221636200	11	61.07	ok	landeseite

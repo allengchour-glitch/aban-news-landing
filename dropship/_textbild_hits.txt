@@ -21414,3 +21414,13 @@ gid://shopify/Product/16810622124423	20->0	Herrenlangarmhemden mit Kragen
 gid://shopify/Product/16810622419335	150->0	Kabellose Bluetooth-Maus mit Leuchtfunktion
 gid://shopify/Product/16810631037319	63->0	Herren-Pilotenjacke im Baseball-Stil
 gid://shopify/Product/16810631201159	200->1	Herren-Jeansjacke aus Baumwolle
+gid://shopify/Product/16810650108295	16->0	Rotierendes Porträt-Brosche
+gid://shopify/Product/16810666164615	75->1	Elefanten-Design Münzgeldbörse aus Leder
+gid://shopify/Product/16810666525063	59->0	Multifunktionale lange Clutch Damen Geldbörse
+gid://shopify/Product/16810670129543	8->0	Plateausandalen mit Schnürung
+gid://shopify/Product/16810670326151	58->0	Brautschuhe mit Spitze und Perlen
+gid://shopify/Product/16810675339655	30->1	Spitze Sandalen mit Nieten und flachem Absatz
+gid://shopify/Product/16810676519303	8->1	Damen-Schneestiefel mit Plateau
+gid://shopify/Product/16810677043591	20->0	Herren-Mokassins aus Rindsleder
+gid://shopify/Product/16810677371271	41->0	Herren-Sneaker aus Mesh mit dicker Sohle
+gid://shopify/Product/16810678419847	130->0	Herren-Sportschuhe mit EVA-Sohle
