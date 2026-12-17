@@ -1,31 +1,17 @@
-# DE-Test Sortiment-Plan (Trockenlauf, nichts geschrieben) · 2026-12-17 13:44 UTC · Quelle de_export.jsonl
-# aktive CJ-Produkte: 62622 · ja: 9729 {'mode': 8712, 'schmuck': 825, 'gadget': 22, 'uhr': 170} · davon mit einer Variante > 500 g: 1147
+# DE-Test Sortiment-Plan (Trockenlauf, nichts geschrieben) · 2026-12-17 13:46 UTC · Quelle de_export.jsonl
+# aktive CJ-Produkte: 62622 · ja: 9764 {'mode': 8755, 'schmuck': 827, 'uhr': 174, 'gadget': 8} · davon mit einer Variante > 500 g: 1156
 # nicht-CJ (übersprungen): 2070
-# Gründe (ein Produkt kann mehrere haben): nicht-aktiv 0, ch-lager 0, lieferant 0, klinge 39, gefahrgut 4, drohne-akku 119, elektro 7928, uhr-batterie 3158, heikel-tabak 210, erotik 147, kostuem 65, spielzeug 1894, lebensmittel 1960, kosmetik 1537, kein-gewicht 3343, ueber-500g 18915, gruppe 37167, unter-chf20 4488, unter-chf30 4662
-# erster Grund: klinge 39, gefahrgut 4, drohne-akku 119, elektro 7824, uhr-batterie 3156, heikel-tabak 171, erotik 136, kostuem 3, spielzeug 1483, lebensmittel 1757, kosmetik 1299, kein-gewicht 1971, ueber-500g 14773, gruppe 15902, unter-chf20 4098, unter-chf30 158
+# Gründe (ein Produkt kann mehrere haben): nicht-aktiv 0, ch-lager 0, lieferant 0, klinge 39, gefahrgut 4, drohne-akku 119, elektro 7958, uhr-batterie 3158, heikel-tabak 210, erotik 147, kostuem 65, spielzeug 1895, lebensmittel 1583, kosmetik 1266, kein-gewicht 3343, ueber-500g 18915, gruppe 37167, unter-chf20 4488, unter-chf30 4662
+# erster Grund: klinge 39, gefahrgut 4, drohne-akku 119, elektro 7854, uhr-batterie 3156, heikel-tabak 171, erotik 136, kostuem 3, spielzeug 1484, lebensmittel 1433, kosmetik 1083, kein-gewicht 2005, ueber-500g 14851, gruppe 16245, unter-chf20 4125, unter-chf30 150
 id	handle	titel	gruppe	preis_chf	preis_eur	leichteste_g	schwerste_g
 gid://shopify/Product/15523237593473	antiker-bronze-drache-mit-kugel-111936	Antiker Bronze Drache mit Kugel	gadget	33.90	43.90	370	3520
 gid://shopify/Product/15448849940865	clutch-tragetasche-fur-nintendo-switch-oled-100032	Clutch-Tragetasche für Nintendo Switch/OLED	gadget	38.90	49.90	310	310
-gid://shopify/Product/15448848695681	4k-hd-wireless-open-source-gaming-konsole-600100	GD20 Spielkonsole mit HDMI-Anschluss	gadget	43.90	56.90	400	400
 gid://shopify/Product/15448849449345	game-card-aufbewahrungsbox-476224	Game Card Aufbewahrungsbox	gadget	30.90	39.90	220	220
-gid://shopify/Product/15448846762369	hd-play-box-multimedia-player-751872	HD Play Box Multimedia Player	gadget	78.90	100.90	420	420
-gid://shopify/Product/15446268510593	hdmi-scanline-generator-fur-retro-gaming-035904	HDMI Scanline Generator für Retro-Gaming	gadget	75.90	96.90	170	170
 gid://shopify/Product/15495130382721	keycap-cherry-mechanisch-animation-972800	Keycap Cherry Mechanisch Animation	gadget	40.90	52.90	432	432
-gid://shopify/Product/15448848007553	retro-arcade-gaming-konsole-fur-zuhause-602400	M15 Retro-Arcade-Konsole mit HDMI	gadget	33.90	43.90	447	560
-gid://shopify/Product/15448848302465	retro-arcade-hd-spielkonsole-600400	M8 HDMI-Retro-Konsole mit drei Ausführungen	gadget	30.90	39.90	370	370
 gid://shopify/Product/15448846500225	mars-green-pbt-tastenkappen-set-240320	Mars Green PBT Tastenkappen-Set · 126-teilig	gadget	34.90	44.90	220	220
-gid://shopify/Product/15479484219777	mini-klapp-handheld-konsole-2c63e9	Mini Klapp-Handheld Konsole	gadget	49.90	63.90	220	220
-gid://shopify/Product/16604897542535	moderne-soldatenfiguren-aus-kunstharz-6er-set-140608	Moderne Soldatenfiguren aus Kunstharz, 6er-Set	gadget	44.90	57.90	200	200
 gid://shopify/Product/15495220363649	pbt-tastenkappen-set-fur-mechanische-keyboards-4ec540	PBT Tastenkappen-Set für mechanische Keyboards	gadget	31.90	40.90	300	390
-gid://shopify/Product/15448847155585	retro-handheld-konsole-mit-500-spielen-917314	Retro Handheld Konsole mit 500 Spielen	gadget	39.90	51.90	315	315
-gid://shopify/Product/15448847745409	retro-handheld-konsole-4-zoll-hd-bildschirm-618400	Retro Handheld-Konsole 4-Zoll HD-Bildschirm	gadget	58.90	75.90	340	340
-gid://shopify/Product/15448847253889	retro-handheld-konsole-fur-psp-und-gba-630400	Retro Handheld-Konsole mit MP4-Player	gadget	137.90	176.90	355	355
 gid://shopify/Product/15448849088897	schutzhulle-fur-nintendo-switch-oled-anti-ruts-313728	Schutzhülle für Nintendo Switch OLED (Anti-Rutsch)	gadget	37.90	48.90	120	120
 gid://shopify/Product/15495224820097	switch-grip-handle-dc9539	Switch Grip Handle	gadget	51.90	66.90	380	805
-gid://shopify/Product/15446267298177	vertikaler-gaming-pistolengriff-mit-trigger-610900	Vertikaler Gaming-Pistolengriff mit Trigger	gadget	107.90	137.90	390	473
-gid://shopify/Product/15448847319425	x10-pro-tv-retro-arcade-spielkonsole-609900	X10 PRO TV-Spielkonsole mit HDMI	gadget	49.90	63.90	480	480
-gid://shopify/Product/15446267396481	x2-blue-4k-wireless-gaming-konsole-602800	X2 Blue Spielkonsole mit HDMI-Anschluss	gadget	55.90	71.90	460	460
-gid://shopify/Product/15448847548801	retro-arcade-handheld-konsole-x9-615000	X9 Handheld-Spielkonsole mit MP4-Player	gadget	41.90	53.90	345	345
 gid://shopify/Product/16769285423495	2-langarm-chiffonblusen-mit-stehkragen-625100	2 Langarm-Chiffonblusen mit Stehkragen	mode	21.90	28.90	250	250
 gid://shopify/Product/15412902953345	2-teilige-mesh-bluse-resille-langarm-mit-hollow-out	2-teilige Mesh-Bluse «Résille» – Langarm mit Hollow-out	mode	34.90	44.90	222	262
 gid://shopify/Product/15412911964545	2-teiliges-leinen-set-provence-hemd-wide-leg-hose	2-teiliges Leinen-Set «Provence» – Hemd & Wide-Leg-Hose	mode	39.90	51.90	445	495
@@ -36,10 +22,19 @@ gid://shopify/Product/15452719743361	30-steine-hautroller-b724cc	30 Steine Hautr
 gid://shopify/Product/15455759237505	3d-blumen-damen-satin-kleid-623200	3D Blumen Damen-Satin-Kleid	mode	43.90	56.90	370	430
 gid://shopify/Product/15448044339585	3d-blumen-print-kurzarm-top-627800	3D Blumen Print Kurzarm-Top	mode	20.90	26.90	280	340
 gid://shopify/Product/15519835718017	3d-blumen-top-mit-off-shoulder-633200	3D Blumen-Top mit Off-Shoulder	mode	26.90	34.90	320	320
+gid://shopify/Product/15506807718273	3d-digital-print-casual-damenkleid-630200	3D Digital Print Casual Damenkleid	mode	22.90	29.90	320	370
+gid://shopify/Product/15448106336641	3d-digital-print-freizeit-sweatshirt-fur-damen-605600	3D Digital Print Freizeit-Sweatshirt für Damen	mode	23.90	30.90	470	550
+gid://shopify/Product/15449398804865	3d-digital-pullover-621500	3D Digital Pullover	mode	21.90	28.90	340	520
+gid://shopify/Product/15449110708609	3d-digital-print-crew-neck-langarm-sweatshirt-637100	3D Digital-Print Crew-Neck Langarm-Sweatshirt	mode	25.90	33.90	500	570
+gid://shopify/Product/15449372426625	3d-digital-print-flannel-sweatshirt-609400	3D Digital-Print Flannel Sweatshirt	mode	21.90	28.90	240	455
+gid://shopify/Product/15496579449217	3d-digital-print-kleid-fur-damen-615700	3D Digital-Print Kleid für Damen	mode	22.90	29.90	320	390
+gid://shopify/Product/15449372197249	3d-digital-print-rollkragenpullover-fur-damen-639800	3D Digital-Print Rollkragenpullover für Damen	mode	21.90	28.90	280	475
+gid://shopify/Product/15525485281665	3d-digital-bedrucktes-sweatshirt-fur-damen-600400	3D Digital-bedrucktes Sweatshirt für Damen	mode	27.90	35.90	400	567
 gid://shopify/Product/15478714171777	3d-digitaldruck-flaggen-kleid-fur-damen-627900	3D Digitaldruck Flaggen-Kleid für Damen	mode	21.90	28.90	320	360
 gid://shopify/Product/15449102156161	3d-digitaldruck-hoodie-fur-damen-637700	3D Digitaldruck Hoodie für Damen	mode	21.90	28.90	350	585
 gid://shopify/Product/15448105714049	3d-digitaldruck-langarm-pullover-fur-damen-617400	3D Digitaldruck Langarm-Pullover für Damen	mode	23.90	30.90	460	714
 gid://shopify/Product/15449158746497	3d-digitaldruck-v-ausschnitt-pullover-fur-dame-632000	3D Digitaldruck V-Ausschnitt Pullover für Damen	mode	21.90	28.90	270	382
+gid://shopify/Product/15449158680961	3d-farbverlauf-digital-print-hoodie-fur-damen-632000	3D Farbverlauf Digital-Print Hoodie für Damen	mode	20.90	26.90	270	667
 gid://shopify/Product/15503113617793	3d-floral-cardigan-jacke-631100	3D Floral Cardigan-Jacke	mode	22.90	29.90	330	470
 gid://shopify/Product/15493873828225	3d-hoodie-fur-herren-610400	3D Hoodie für Herren	mode	21.90	28.90	350	430
 gid://shopify/Product/15493933269377	3d-muster-hoodie-fur-herren-624800	3D Muster Hoodie für Herren	mode	23.90	30.90	370	695
@@ -177,6 +172,7 @@ gid://shopify/Product/15497421554049	asymmetrischer-midi-strickrock-634100	Asymm
 gid://shopify/Product/15474466292097	asymmetrischer-plaid-rock-637100	Asymmetrischer Plaid Rock	mode	22.90	29.90	270	410
 gid://shopify/Product/15448608539009	asymmetrischer-polka-dot-a-linien-rock-625500	Asymmetrischer Polka-Dot A-Linien Rock	mode	21.90	28.90	195	225
 gid://shopify/Product/15455431852417	asymmetrischer-silhouette-rock-mit-seidenpanee-631800	Asymmetrischer Silhouette Rock mit Seidenpaneelen	mode	83.90	107.90	165	185
+gid://shopify/Product/16604910158215	unregelmassiger-umhang-schal-mit-sonnenschutz-614300	Asymmetrischer Umhang-Schal mit Sonnenschutz	mode	25.90	33.90	170	170
 gid://shopify/Product/15492035772801	asymmetrisches-bodycon-kleid-mit-schlitz-622500	Asymmetrisches Bodycon-Kleid mit Schlitz	mode	24.90	31.90	320	350
 gid://shopify/Product/15503556477313	asymmetrisches-chiffonkleid-mit-puffarmeln-612700	Asymmetrisches Chiffonkleid mit Puffärmeln	mode	24.90	31.90	280	380
 gid://shopify/Product/15468955664769	asymmetrisches-hemdkleid-630300	Asymmetrisches Hemdkleid	mode	25.90	33.90	370	420
@@ -258,11 +254,13 @@ gid://shopify/Product/16763132313991	babykleid-mit-dinosaurierstreifen-langarmli
 gid://shopify/Product/16763403993479	babykleid-mit-grosser-schleife-aus-baumwolle-487680	Babykleid mit grosser Schleife aus Baumwolle	mode	20.90	26.90	220	260
 gid://shopify/Product/15448076550529	badeanzug-set-fur-damen-875713	Badeanzug-Set für Damen	mode	30.90	39.90	300	300
 gid://shopify/Product/15448076648833	badeanzug-set-243841	Badeanzug-Set · Damen	mode	31.90	40.90	300	300
+gid://shopify/Product/15501383958913	badehut-mit-sonnenschutz-607300	Badehut mit Sonnenschutz	mode	26.90	34.90	490	590
 gid://shopify/Product/15478169043329	baggy-t-shirt-mit-rundhals-und-distressed-look-626900	Baggy T-Shirt mit Rundhals und Distressed-Look	mode	24.90	31.90	420	500
 gid://shopify/Product/15447965663617	bambus-baumwoll-pyjama-fur-eltern-kind-629000	Bambus-Baumwoll-Pyjama für Eltern & Kind	mode	21.90	28.90	120	380
 gid://shopify/Product/16652514656647	bambus-cotton-shirt-mit-maritimen-druck-639500	Bambus-Baumwoll-Shirt mit maritimen Druck	mode	20.90	26.90	270	350
 gid://shopify/Product/15523952296321	bambus-muster-hemd-fur-herren-613200	Bambus-Muster Hemd für Herren	mode	39.90	51.90	270	300
 gid://shopify/Product/15500607979905	bambus-shirt-614000	Bambus-Shirt	mode	23.90	30.90	270	320
+gid://shopify/Product/15523850486145	bambus-strickjacke-wasserabweisend-ol-fleckenr-601200	Bambus-Strickjacke: wasserabweisend, öl- & fleckenresistent	mode	30.90	39.90	420	500
 gid://shopify/Product/16615657996679	bambusfaser-business-hemd-kurzarm-615700	Bambusfaser Business Hemd Kurzarm	mode	26.90	34.90	320	480
 gid://shopify/Product/15508357611905	bambusfaser-stretch-businesshemd-fur-herren-656400	Bambusfaser Stretch Businesshemd für Herren	mode	27.90	35.90	320	380
 gid://shopify/Product/16615657963911	bambusfaser-hemd-mit-kurzen-armeln-614100	Bambusfaser-Hemd mit kurzen Ärmeln	mode	28.90	36.90	380	540
@@ -953,6 +951,7 @@ gid://shopify/Product/15503149728129	cutout-top-im-resort-stil-618300	Cutout Top
 gid://shopify/Product/15454016045441	cycling-langarmshirt-mit-icecooling-fabric-609200	Cycling-Langarmshirt mit Icecooling-Fabric	mode	88.90	113.90	170	220
 gid://shopify/Product/15454125130113	casualer-kurzarmel-pullover-626600	Cäsualer Kurzarmel-Pullover	mode	24.90	31.90	250	300
 gid://shopify/Product/15449579913601	casualer-slim-fit-pullover-628600	Cäsualer Slim-Fit Pullover	mode	22.90	29.90	420	520
+gid://shopify/Product/15449111036289	damen-3d-digital-print-hoodie-mit-kapuze-612500	Damen 3D Digital-Print Hoodie mit Kapuze	mode	23.90	30.90	470	570
 gid://shopify/Product/15451927314817	damen-a-linien-freizeitkleid-aus-baumwoll-lein-634100	Damen A-Linien Freizeitkleid aus Baumwoll-Leinen	mode	23.90	30.90	320	360
 gid://shopify/Product/15491418521985	damen-a-linien-midikleid-mit-blumenmuster-613000	Damen A-Linien Midikleid mit Blumenmuster	mode	22.90	29.90	320	370
 gid://shopify/Product/15513787662721	damen-a-linien-rock-set-mit-blumenmuster-627300	Damen A-Linien Rock-Set mit Blumenmuster	mode	35.90	45.90	420	520
@@ -1026,6 +1025,7 @@ gid://shopify/Product/15524861641089	damen-hemd-mit-reverskragen-606300	Damen He
 gid://shopify/Product/15476175208833	damen-hoodie-slim-fit-rundhals-einfarbig-634800	Damen Hoodie Slim-Fit Rundhals – Einfarbig	mode	21.90	28.90	275	310
 gid://shopify/Product/15519839224193	damen-hoodie-aus-doppelseitigem-coral-fleece-634600	Damen Hoodie aus doppelseitigem Coral Fleece	mode	27.90	35.90	490	520
 gid://shopify/Product/15448104173953	damen-hoodie-im-dark-style-605200	Damen Hoodie im Dark-Style	mode	21.90	28.90	420	470
+gid://shopify/Product/15449151603073	damen-hoodie-mit-3d-digital-print-607700	Damen Hoodie mit 3D Digital-Print	mode	22.90	29.90	370	530
 gid://shopify/Product/15449158844801	damen-hoodie-mit-3d-effekt-und-kunstfell-619300	Damen Hoodie mit 3D-Effekt und Kunstfell	mode	21.90	28.90	320	390
 gid://shopify/Product/15493862293889	damen-hoodie-mit-ahornblatt-camouflage-print-605000	Damen Hoodie mit Ahornblatt-Camouflage-Print	mode	23.90	30.90	470	550
 gid://shopify/Product/15519839289729	damen-hoodie-mit-rundhals-und-farbblocken-634900	Damen Hoodie mit Rundhals und Farbblöcken	mode	27.90	35.90	490	530
@@ -1378,6 +1378,12 @@ gid://shopify/Product/16800584171911	dicker-retro-blumenschal-aus-kunstkaschmir-
 gid://shopify/Product/15449061065089	dicker-strickpullover-mit-rundhalsausschnitt-611200	Dicker Strickpullover mit Rundhalsausschnitt	mode	25.90	33.90	380	420
 gid://shopify/Product/16615804174727	dicker-wattierter-mantel-614400	Dicker wattierter Mantel	mode	23.90	30.90	380	430
 gid://shopify/Product/15458721726849	die-reiche-erbin-elegante-armellose-robe-627800	Die reiche Erbin – elegante ärmellose Robe	mode	27.90	35.90	420	480
+gid://shopify/Product/15510310846849	digital-print-tanktop-maxirock-kleid-618700	Digital Print Tanktop & Maxirock Kleid	mode	27.90	35.90	270	420
+gid://shopify/Product/15524896539009	digital-bedruckter-damen-v-pullover-637600	Digital bedruckter Damen V-Pullover	mode	27.90	35.90	400	520
+gid://shopify/Product/15510915350913	digital-bedrucktes-a-linien-kleid-mit-v-aussch-626100	Digital bedrucktes A-Linien Kleid mit V-Ausschnitt	mode	26.90	34.90	320	390
+gid://shopify/Product/15524929831297	digital-bedrucktes-kurzarmhemd-615300	Digital bedrucktes Kurzarmhemd	mode	27.90	35.90	170	250
+gid://shopify/Product/15495114621313	digital-bedrucktes-langarmshirt-fur-herren-631000	Digital bedrucktes Langarmshirt für Herren	mode	22.90	29.90	380	450
+gid://shopify/Product/15449372328321	digital-print-christmas-hoodie-fur-damen-610500	Digital-Print Christmas Hoodie für Damen	mode	21.90	28.90	320	390
 gid://shopify/Product/15453743382913	digitale-druck-damenkleid-639100	Digitale Druck Damenkleid	mode	23.90	30.90	300	370
 gid://shopify/Product/15449058640257	digitaler-fleece-pullover-mit-print-603600	Digitaler Fleece-Pullover mit Print	mode	22.90	29.90	340	537
 gid://shopify/Product/15448670798209	digitalprint-v-neck-pullover-fur-damen-639800	Digitalprint V-Neck Pullover für Damen	mode	22.90	29.90	390	470
@@ -1423,6 +1429,7 @@ gid://shopify/Product/15490614231425	dunne-sommerhosen-619900	Dünne Sommerhosen
 gid://shopify/Product/15486308843905	dunner-high-waist-midi-rock-aus-eisseide-628400	Dünner High-Waist Midi-Rock aus Eisseide	mode	20.90	26.90	320	400
 gid://shopify/Product/15448595267969	dunner-langarm-v-pullover-621300	Dünner Langarm V-Pullover	mode	20.90	26.90	270	310
 gid://shopify/Product/15521415790977	dunnes-freizeithemd-fur-herren-601900	Dünnes Freizeithemd für Herren	mode	27.90	35.90	270	320
+gid://shopify/Product/16800034816391	dunnes-langarmshirt-mit-sonnenschutz-627700	Dünnes Langarmshirt mit Sonnenschutz	mode	20.90	26.90	280	320
 gid://shopify/Product/16771021734279	dunnes-leinen-baumwoll-shirt-fur-herren-612200	Dünnes Leinen-Baumwoll-Shirt für Herren	mode	26.90	34.90	220	270
 gid://shopify/Product/15512269160833	dunnes-modal-solona-polo-shirt-mit-revers-626100	Dünnes Modal Solona Polo-Shirt mit Revers	mode	31.90	40.90	260	320
 gid://shopify/Product/16753699324295	dunnes-gestreiftes-langarmshirt-fur-freizeit-614000	Dünnes gestreiftes Langarmshirt für Freizeit	mode	20.90	26.90	220	300
@@ -1737,6 +1744,7 @@ gid://shopify/Product/15451926921601	eleganter-armelloser-minirock-fur-damen-611
 gid://shopify/Product/15448076452225	eleganter-hochgeschlossener-langarm-strand-cov-551298	Eleganter, hochgeschlossener Langarm-Strand-Cover-up	mode	29.90	38.90	300	300
 gid://shopify/Product/15472218308993	eleganter-vielseitiger-langer-damenrock-633600	Eleganter, vielseitiger langer Damenrock	mode	23.90	30.90	290	370
 gid://shopify/Product/15477526790529	elegantes-2-teiliges-set-weste-weite-hose-625200	Elegantes 2-teiliges Set: Weste & weite Hose	mode	26.90	34.90	460	540
+gid://shopify/Product/15512364024193	elegantes-3d-digital-print-langarm-v-ausschnit-615700	Elegantes 3D Digital-Print Langarm V-Ausschnitt Kleid	mode	24.90	31.90	420	490
 gid://shopify/Product/15485310763393	elegantes-a-linie-kleid-611600	Elegantes A-Linie-Kleid	mode	28.90	36.90	375	385
 gid://shopify/Product/15512263590273	elegantes-a-linien-blumenkleid-mit-eckigem-aus-606800	Elegantes A-Linien Blumenkleid mit eckigem Ausschnitt	mode	27.90	35.90	294	334
 gid://shopify/Product/15508672151937	elegantes-a-linien-chiffonkleid-im-retro-stil-632600	Elegantes A-Linien Chiffonkleid im Retro-Stil	mode	26.90	34.90	280	320
@@ -2515,6 +2523,7 @@ gid://shopify/Product/15448588190081	florales-tragerkleid-mit-langem-rock-615000
 gid://shopify/Product/15518473322881	florales-v-ausschnitt-minikleid-623900	Florales V-Ausschnitt Minikleid	mode	27.90	35.90	370	410
 gid://shopify/Product/15516234350977	florales-langes-seidenkleid-mit-hoher-taille-608900	Florales langes Seidenkleid mit hoher Taille	mode	75.90	96.90	250	280
 gid://shopify/Product/15448655757697	flowing-floral-wide-leg-hose-fur-damen-614200	Flowing Floral Wide-Leg Hose für Damen	mode	21.90	28.90	320	360
+gid://shopify/Product/16603319632263	fluffiger-patchwork-gurtel-mit-lippenstift-tas-612600	Fluffiger Patchwork-Gürtel mit Lippenstift-Tasche	mode	25.90	33.90	160	160
 gid://shopify/Product/15495212794241	fluffy-patchwork-mini-kleid-629300	Fluffy Patchwork Mini-Kleid	mode	22.90	29.90	260	280
 gid://shopify/Product/15458699968897	flugelarmel-pullover-weit-geschnitten-622800	Flügelärmel Pullover Weit Geschnitten	mode	22.90	29.90	420	520
 gid://shopify/Product/15500572918145	formeller-business-hemd-in-grau-610300	Formeller Business-Hemd in Grau	mode	40.90	52.90	320	420
@@ -2716,6 +2725,7 @@ gid://shopify/Product/16612791943559	gefutterte-jacke-mit-rundhals-und-brusttasc
 gid://shopify/Product/15448606671233	gefutterte-leggings-mit-bauchstutze-608200	Gefütterte Leggings mit Bauchstütze	mode	20.90	26.90	280	349
 gid://shopify/Product/15448605065601	gefutterte-leggings-mit-schleife-fur-madchen-628100	Gefütterte Leggings mit Schleife für Mädchen	mode	23.90	30.90	420	480
 gid://shopify/Product/15476000031105	gefutterte-outdoor-baumwollhose-fur-damen-635900	Gefütterte Outdoor Baumwollhose für Damen	mode	23.90	30.90	420	470
+gid://shopify/Product/15447895736705	gefutterte-thermo-gesichtsmaske-fur-kalte-tage-632600	Gefütterte Thermo-Gesichtsmaske für kalte Tage	mode	24.90	31.90	80	80
 gid://shopify/Product/15448671224193	gefutterte-winddichte-polar-fleece-jacke-608900	Gefütterte Winddichte Polar Fleece Jacke	mode	27.90	35.90	480	720
 gid://shopify/Product/15448673288577	gefutterter-coral-fleece-loungewear-hoodie-615800	Gefütterter Coral Fleece Loungewear-Hoodie	mode	24.90	31.90	500	560
 gid://shopify/Product/15448674304385	gefutterter-damen-baumwollmantel-mit-kragen-634200	Gefütterter Damen-Baumwollmantel mit Kragen	mode	23.90	30.90	480	540
@@ -3111,6 +3121,7 @@ gid://shopify/Product/15455225938305	goldenes-v-ausschnitt-langarm-damenkleid-62
 gid://shopify/Product/15447950918017	golf-baseball-cap-baumwolle-951362	Golf Baseball Cap Baumwolle	mode	35.90	45.90	200	200
 gid://shopify/Product/15447950786945	golf-par-tee-baseball-cap-827777	Golf Par Tee Baseball Cap	mode	35.90	45.90	200	200
 gid://shopify/Product/15468317737345	gothic-ripped-pullover-fur-damen-602400	Gothic Ripped Pullover für Damen	mode	24.90	31.90	390	450
+gid://shopify/Product/15452691104129	gradient-ice-silk-sonnenschutz-jacke-herren-628500	Gradient Ice Silk Sonnenschutz-Jacke Herren	mode	20.90	26.90	320	370
 gid://shopify/Product/16638542184839	graffiti-pullover-hoodie-fur-herren-629800	Graffiti Pullover Hoodie für Herren	mode	22.90	29.90	420	470
 gid://shopify/Product/16613732286855	graffiti-print-t-shirt-fur-manner-loose-style-625700	Graffiti-Print T-Shirt für Männer – lockerer Schnitt	mode	31.90	40.90	330	350
 gid://shopify/Product/15467097751937	graffiti-print-unisex-hoodie-625100	Graffiti-Print Unisex Hoodie	mode	23.90	30.90	420	500
@@ -4094,6 +4105,7 @@ gid://shopify/Product/15449148096897	hoodie-im-american-streetwear-stil-607800	H
 gid://shopify/Product/15478315221377	retro-graffiti-hoodie-613700	Hoodie im Retro-Graffiti-Look	mode	31.90	40.90	270	320
 gid://shopify/Product/15475019055489	retro-streetwear-hoodie-615500	Hoodie im Retro-Streetwear-Stil	mode	22.90	29.90	420	490
 gid://shopify/Product/15485311680897	sassy-distressed-hoodie-625300	Hoodie im Vintage-Look	mode	24.90	31.90	470	540
+gid://shopify/Product/15476184187265	hoodie-mit-3d-digital-katzen-print-fur-paare-616200	Hoodie mit 3D Digital Katzen-Print für Paare	mode	24.90	31.90	360	520
 gid://shopify/Product/16603865219463	hoodie-mit-farbblock-muster-pullover-612700	Hoodie mit Farbblock-Muster, Pullover	mode	27.90	35.90	320	370
 gid://shopify/Product/15448108007809	hoodie-mit-herz-und-haschen-stickerei-633500	Hoodie mit Herz- und Häschen-Stickerei	mode	22.90	29.90	470	500
 gid://shopify/Product/15448108040577	hoodie-mit-leopardenmuster-fur-teenager-619300	Hoodie mit Leopardenmuster für Teenager	mode	23.90	30.90	360	420
@@ -4114,6 +4126,7 @@ gid://shopify/Product/15449108316545	hummer-print-kurzarm-t-shirt-619800	Hummer-
 gid://shopify/Product/15485502357889	hunde-lederjacke-mit-adler-stickerei-99216d	Hunde Lederjacke mit Adler-Stickerei	mode	23.90	30.90	177	588
 gid://shopify/Product/15517644751233	hunde-baumwolljacke-mit-reissverschluss-792320	Hunde-Baumwolljacke mit Reissverschluss	mode	27.90	35.90	146	311
 gid://shopify/Product/16605116006791	weisser-elch-schal-fur-haustiere-847680	Hunde-Kapuzenjacke mit Elchgeweih, blau	mode	27.90	35.90	178	410
+gid://shopify/Product/15472044802433	hunde-reissverschlussjacke-mit-integriertem-ge-c89c18	Hunde-Reissverschlussjacke mit integriertem Geschirr	mode	25.90	33.90	240	290
 gid://shopify/Product/16639093768583	hundejacke-vollschutz-outdoor-farbblockiert-608200	Hundejacke Vollschutz Outdoor – Farbblockiert	mode	25.90	33.90	153	242
 gid://shopify/Product/16603738603911	hundejacke-aus-lammwolle-fur-herbst-und-winter-603100	Hundejacke aus Lammwolle für Herbst und Winter	mode	26.90	34.90	120	170
 gid://shopify/Product/16615816692103	hundejacke-fur-winter-und-ubergangszeit-637500	Hundejacke für Winter und Übergangszeit	mode	29.90	38.90	264	434
@@ -4265,6 +4278,7 @@ gid://shopify/Product/15460522525057	kabelmuster-pullover-630200	Kabelmuster-Pul
 gid://shopify/Product/15458700001665	kabelmuster-strickjacke-fur-damen-612900	Kabelmuster-Strickjacke für Damen	mode	24.90	31.90	370	390
 gid://shopify/Product/15495194804609	kabelstrick-kleid-mit-rundhals-und-langarm-610800	Kabelstrick-Kleid mit Rundhals und Langarm	mode	26.90	34.90	450	510
 gid://shopify/Product/16794013008263	kabelstrick-v-ausschnitt-cardigan-loose-fit-612800	Kabelstrick-V-Ausschnitt Cardigan – Loose Fit	mode	23.90	30.90	420	520
+gid://shopify/Product/16740923801991	kaffeebraunes-wickelkleid-mit-v-ausschnitt-621800	Kaffeebraunes Wickelkleid mit V-Ausschnitt	mode	23.90	30.90	380	420
 gid://shopify/Product/15448021303681	kaftan-mit-schmetterlingsrucken-186945	Kaftan mit Schmetterlingsrücken	mode	27.90	35.90	238	238
 gid://shopify/Product/16732203942279	kamelhaar-mischung-mantel-fur-petite-620800	Kamelhaar-Mischung Mantel für Petite	mode	28.90	36.90	300	400
 gid://shopify/Product/15454193844609	kapri-hosen-mit-stern-applikation-621700	Kapri-Hosen mit Stern-Applikation	mode	30.90	39.90	390	420
@@ -4344,6 +4358,7 @@ gid://shopify/Product/16615658750343	kapuzenpullover-mit-boxhandschuh-stickerei-
 gid://shopify/Product/15524893589889	kapuzenpullover-mit-farbblock-design-613400	Kapuzenpullover mit Farbblock-Design	mode	27.90	35.90	335	400
 gid://shopify/Product/15484881371521	kapuzenpullover-mit-fleecefutter-607600	Kapuzenpullover mit Fleecefutter	mode	25.90	33.90	460	520
 gid://shopify/Product/15493862949249	kapuzenpullover-mit-fleecefutter-und-stehkrage-609700	Kapuzenpullover mit Fleecefutter und Stehkragen	mode	24.90	31.90	490	540
+gid://shopify/Product/15453827105153	kapuzenpullover-mit-kaffeemotiv-628300	Kapuzenpullover mit Kaffeemotiv	mode	20.90	26.90	340	400
 gid://shopify/Product/15486308483457	kapuzenpullover-mit-kordelzug-und-knopfen-608500	Kapuzenpullover mit Kordelzug und Knöpfen	mode	23.90	30.90	400	440
 gid://shopify/Product/15490614034817	kapuzenpullover-mit-kordelzug-und-reissverschl-629600	Kapuzenpullover mit Kordelzug und Reissverschluss	mode	24.90	31.90	370	430
 gid://shopify/Product/15448104141185	kapuzenpullover-mit-kordelzug-611900	Kapuzenpullover mit Kordelzug · Modell 2	mode	20.90	26.90	320	370
@@ -5289,6 +5304,8 @@ gid://shopify/Product/15449060213121	leichter-strick-cardigan-mit-puffarmeln-624
 gid://shopify/Product/16615515423111	leichter-strick-schal-634200	Leichter Strick-Schal	mode	20.90	26.90	159	159
 gid://shopify/Product/15493932188033	leichter-trenchcoat-bluse-mit-fledermausarmeln-600600	Leichter Trenchcoat-Bluse mit Fledermausärmeln	mode	22.90	29.90	310	360
 gid://shopify/Product/15459552035201	damen-sonnenschutz-trenchcoat-626300	Leichter Überwurf mit Punkten, transparent	mode	22.90	29.90	158	300
+gid://shopify/Product/16608455393671	leichter-atmungsaktiver-sonnenschutz-mantel-611900	Leichter, atmungsaktiver Sonnenschutz-Mantel	mode	21.90	28.90	170	318
+gid://shopify/Product/16603332870535	leichter-chiffon-hut-schal-in-kaffee-rosa-grau-602600	Leichtes Chiffon-Kopftuch in Kaffee, Rosa, Grau, Weiss	mode	25.90	33.90	90	90
 gid://shopify/Product/15455587041665	leichtes-damenkleid-629100	Leichtes Damenkleid	mode	25.90	33.90	420	745
 gid://shopify/Product/15454386061697	leichtes-kurzarm-shirt-mit-blumenmuster-611300	Leichtes Kurzarm-Shirt mit Blumenmuster	mode	20.90	26.90	320	360
 gid://shopify/Product/15448590975361	leichtes-kurzarm-strickshirt-fur-damen-037698	Leichtes Kurzarm-Strickshirt für Damen	mode	20.90	26.90	210	210
@@ -5304,6 +5321,7 @@ gid://shopify/Product/15493061968257	leichtes-sommer-t-shirt-im-korean-style-631
 gid://shopify/Product/15463782056321	leichtes-sommer-top-601900	Leichtes Sommer-Top	mode	22.90	29.90	270	310
 gid://shopify/Product/15454015816065	leichtes-sommerhemd-611200	Leichtes Sommerhemd	mode	21.90	28.90	330	370
 gid://shopify/Product/15454470996353	leichtes-sommerhemd-fur-herren-607600	Leichtes Sommerhemd für Herren	mode	26.90	34.90	270	310
+gid://shopify/Product/15449384812929	leichtes-sonnenschutzshirt-608900	Leichtes Sonnenschutzshirt	mode	22.90	29.90	210	240
 gid://shopify/Product/15449057001857	leichtes-strick-top-mit-rundhals-und-langen-ar-839490	Leichtes Strick-Top mit Rundhals und langen Ärmeln	mode	21.90	28.90	350	380
 gid://shopify/Product/15447977525633	leichtes-strick-top-mit-v-ausschnitt-687425	Leichtes Strick-Top mit V-Ausschnitt	mode	22.90	29.90	300	300
 gid://shopify/Product/15490613182849	leichtes-tencel-kleid-630400	Leichtes Tencel-Kleid	mode	38.90	49.90	420	440
@@ -5320,6 +5338,7 @@ gid://shopify/Product/15524695540097	leinen-longsleeve-hemd-619400	Leinen Longsl
 gid://shopify/Product/15516159115649	leinen-mini-kleid-mit-bindegurtel-613700	Leinen Mini-Kleid mit Bindegürtel	mode	29.90	38.90	280	320
 gid://shopify/Product/15504199451009	leinen-pullover-shirt-fur-herren-610400	Leinen Pullover-Shirt für Herren	mode	22.90	29.90	270	310
 gid://shopify/Product/15510299246977	leinen-sakko-im-retro-look-629200	Leinen Sakko im Retro-Look	mode	44.90	57.90	420	460
+gid://shopify/Product/16608883605895	leinen-shirt-mit-langen-armeln-kaffee-rot-629600	Leinen Shirt mit langen Ärmeln, Kaffee-rot	mode	51.90	66.90	320	400
 gid://shopify/Product/15506258919809	leinen-tanktop-kleid-609300	Leinen Tanktop-Kleid	mode	77.90	99.90	380	400
 gid://shopify/Product/15496511062401	leinen-baumwoll-hemdblusenkleid-mit-taschen-616600	Leinen-Baumwoll Hemdblusenkleid mit Taschen	mode	23.90	30.90	320	400
 gid://shopify/Product/16769388446087	leinen-baumwoll-hemd-langarm-bedruckt-611100	Leinen-Baumwoll-Hemd langarm bedruckt	mode	21.90	28.90	300	370
@@ -5629,6 +5648,7 @@ gid://shopify/Product/15508644397441	luftiges-maxi-kleid-fur-sommerferien-631600
 gid://shopify/Product/15497437118849	luftiges-midi-kleid-aus-baumwoll-leinen-629100	Luftiges Midi-Kleid aus Baumwoll-Leinen	mode	21.90	28.90	340	480
 gid://shopify/Product/15510327296385	luftiges-midi-kleid-mit-v-ausschnitt-634100	Luftiges Midi-Kleid mit V-Ausschnitt	mode	27.90	35.90	200	270
 gid://shopify/Product/15448586715521	luftiges-resort-kleid-mit-puffarmeln-630000	Luftiges Resort-Kleid mit Puffärmeln	mode	25.90	33.90	290	440
+gid://shopify/Product/15498675847553	luftiges-sommer-top-mit-sonnenschutz-625600	Luftiges Sommer-Top mit Sonnenschutz	mode	31.90	40.90	160	160
 gid://shopify/Product/15448587862401	luftiges-v-ausschnitt-resort-kleid-635300	Luftiges V-Ausschnitt Resort Kleid	mode	25.90	33.90	470	510
 gid://shopify/Product/15498677125505	luftiges-v-neck-shirt-aus-baumwoll-mix-613200	Luftiges V-Neck Shirt aus Baumwoll-Mix	mode	20.90	26.90	240	270
 gid://shopify/Product/15496511488385	luftiges-v-neck-shirt-mit-print-610500	Luftiges V-Neck Shirt mit Print	mode	20.90	26.90	250	320
@@ -6292,6 +6312,7 @@ gid://shopify/Product/15458765406593	patchwork-rock-fur-damen-635100	Patchwork-R
 gid://shopify/Product/15472047620481	patchwork-rock-mit-spitze-und-stickerei-611900	Patchwork-Rock mit Spitze und Stickerei	mode	23.90	30.90	300	330
 gid://shopify/Product/15449510314369	patchwork-top-aus-polyester-610500	Patchwork-Top aus Polyester	mode	21.90	28.90	350	380
 gid://shopify/Product/15454079091073	patriotisches-flaggen-sommerhemd-613300	Patriotisches Flaggen-Sommerhemd	mode	20.90	26.90	220	380
+gid://shopify/Product/15524694622593	peach-3d-digital-print-herren-t-shirt-611700	Peach 3D Digital Print Herren T-Shirt	mode	27.90	35.90	270	350
 gid://shopify/Product/15501681230209	peach-pink-bluse-637000	Peach-Pink-Bluse	mode	20.90	26.90	230	270
 gid://shopify/Product/15448044241281	peplum-bluse-mit-froschknopfen-und-puffarmeln-636545	Peplum-Bluse mit Froschknöpfen und Puffärmeln	mode	26.90	34.90	280	320
 gid://shopify/Product/15452689432961	damen-nahtloses-unsichtbares-unterhemd-603600	Peplum-Bluse mit Schleifen-Details · Trompetenärmel	mode	23.90	30.90	240	320
@@ -6529,6 +6550,8 @@ gid://shopify/Product/15503792996737	resort-kleid-mit-taillierendem-figurbetonte
 gid://shopify/Product/15494854279553	resort-style-bandeau-maxi-kleid-623700	Resort-Style Bandeau Maxi-Kleid	mode	43.90	56.90	420	480
 gid://shopify/Product/15484398698881	resortkleid-mit-geometermuster-612700	Resortkleid mit Geometermuster	mode	24.90	31.90	420	420
 gid://shopify/Product/16800030425479	resortkleid-mit-langen-armeln-613952	Resortkleid mit langen Ärmeln	mode	21.90	28.90	270	300
+gid://shopify/Product/15449158910337	retro-3d-digital-print-crew-neck-sweatshirt-634600	Retro 3D Digital-Print Crew-Neck Sweatshirt	mode	23.90	30.90	420	480
+gid://shopify/Product/15449111232897	retro-3d-digital-print-stehkragen-top-fur-dame-635900	Retro 3D Digital-Print Stehkragen-Top für Damen	mode	24.90	31.90	420	500
 gid://shopify/Product/15448604574081	retro-3d-digitalprint-yoga-leggings-fur-damen-619300	Retro 3D Digitalprint Yoga Leggings für Damen	mode	20.90	26.90	280	360
 gid://shopify/Product/15503148876161	retro-3d-cardigan-fur-herren-634400	Retro 3D-Cardigan für Herren	mode	22.90	29.90	370	440
 gid://shopify/Product/15493837685121	retro-3d-print-kapuzenpullover-fur-damen-605100	Retro 3D-Print Kapuzenpullover für Damen	mode	22.90	29.90	330	470
@@ -7125,6 +7148,7 @@ gid://shopify/Product/15503490580865	seiden-tragerkleid-fur-damen-611800	Seiden-
 gid://shopify/Product/15501941834113	seidene-damenrock-636400	Seidene Damenrock	mode	55.90	71.90	420	450
 gid://shopify/Product/15509401239937	seidenes-resort-maxikleid-mit-streifen-v-aussc-623300	Seidenes Resort-Maxikleid mit Streifen & V-Ausschnitt	mode	96.90	123.90	370	430
 gid://shopify/Product/15454047207809	seidenkleid-mit-3-4-armeln-611800	Seidenkleid mit 3/4-Ärmeln	mode	56.90	72.90	320	360
+gid://shopify/Product/15517570171265	seidenkleid-mit-sonnenschutz-schal-2-teiliges-623500	Seidenkleid mit Sonnenschutz-Schal, 2-teiliges Set	mode	25.90	33.90	270	270
 gid://shopify/Product/15448584847745	seidenkleid-mit-v-ausschnitt-und-taillengurtel-636600	Seidenkleid mit V-Ausschnitt und Taillengürtel	mode	92.90	118.90	220	250
 gid://shopify/Product/15523179594113	seidenmatt-bluse-mit-taillengurtel-602700	Seidenmatt-Bluse mit Taillengürtel	mode	26.90	34.90	180	210
 gid://shopify/Product/15448588812673	seidenmattes-neckholder-kleid-fur-damen-607700	Seidenmattes Neckholder-Kleid für Damen	mode	27.90	35.90	480	510
@@ -7151,6 +7175,7 @@ gid://shopify/Product/15448596119937	shirt-set-mit-digitaldruck-605300	Shirt-Set
 gid://shopify/Product/15523849929089	shortsleeve-herren-shirt-mit-streifenprint-620900	Shortsleeve Herren Shirt mit Streifenprint	mode	27.90	35.90	220	360
 gid://shopify/Product/16614824739207	silbernes-bodycon-kleid-mit-langen-armeln-605900	Silbernes Bodycon-Kleid mit langen Ärmeln	mode	21.90	28.90	250	270
 gid://shopify/Product/15512149328257	silk-strick-polo-kurzarm-fur-herren-627500	Silk Strick Polo Kurzarm für Herren	mode	25.90	33.90	260	320
+gid://shopify/Product/15448112234881	skelett-digital-jumpsuit-fur-damen-639800	Skelett Digital Jumpsuit für Damen	mode	21.90	28.90	270	390
 gid://shopify/Product/16617638297991	ski-goggles-mit-doppel-schicht-anti-fog-611900	Ski-Goggles mit Doppel-Schicht Anti-Fog	mode	24.90	31.90	170	170
 gid://shopify/Product/15449475219841	skull-print-hoodie-fur-herren-623600	Skull Print Hoodie für Herren	mode	23.90	30.90	370	490
 gid://shopify/Product/15449502351745	sleek-oberteil-602300	Sleek Oberteil · Damen	mode	23.90	30.90	420	480
@@ -7374,6 +7399,7 @@ gid://shopify/Product/16615798440327	sonnen-schutz-cape-mit-blumendruck-606000	S
 gid://shopify/Product/15448026579329	sonnen-schutzshirt-mit-breiter-krempe-617000	Sonnen-Schutzshirt mit breiter Krempe	mode	25.90	33.90	200	200
 gid://shopify/Product/15430408700289	sonnenbrille-aviateur-dual-bridge-uv400	Sonnenbrille «Aviateur» · Dual-Bridge, UV400	mode	24.90	31.90	55	55
 gid://shopify/Product/15412977926529	sonnenbrille-chrome-polarisiert-color-changing	Sonnenbrille «Chrome» – polarisiert, Color-Changing	mode	24.90	31.90	60	60
+gid://shopify/Product/15448714969473	sonnenschutz-kapuzenweste-fur-herren-612900	Sonnenschutz Kapuzenweste für Herren	mode	26.90	34.90	390	420
 gid://shopify/Product/16807985447303	spaghetti-strap-hochtaillaufrock-388352	Spaghetti-Strap-Hochtaillaufrock	mode	23.90	30.90	270	354
 gid://shopify/Product/16756089061767	spaghetti-strap-kleid-mit-ruckenoffnung-und-au-529600	Spaghetti-Strap-Kleid mit Rückenöffnung und Ausschnitt	mode	22.90	29.90	256	300
 gid://shopify/Product/15503626830209	spaghetti-trager-bodycon-kleid-638700	Spaghetti-Träger Bodycon Kleid	mode	21.90	28.90	300	310
@@ -7487,6 +7513,7 @@ gid://shopify/Product/16745442607495	stehkragenjacke-herren-623200	Stehkragenjac
 gid://shopify/Product/16603331395975	mittelgrosser-wollmantel-mit-kapuze-601300	Steppjacke mit Stehkragen in Dunkelblau	mode	26.90	34.90	470	530
 gid://shopify/Product/15449501368705	sterndruck-weitenbein-jeans-hochtailliert-610000	Sterndruck-Weitenbein-Jeans, hochtailliert	mode	30.90	39.90	490	520
 gid://shopify/Product/15454093476225	stickerei-jeans-mit-schmetterling-608100	Stickerei Jeans mit Schmetterling	mode	26.90	34.90	420	440
+gid://shopify/Product/15449440092545	stickerei-sonnenschutz-atmungsaktiv-leicht-her-618300	Stickerei Sonnenschutz Atmungsaktiv Leicht Herren	mode	93.90	119.90	430	490
 gid://shopify/Product/15453804822913	stickerei-halsvest-kleid-612500	Stickerei-Halsvest-Kleid	mode	85.90	109.90	270	290
 gid://shopify/Product/16732012347783	stickschal-195-cm-627600	Stickschal 195 cm	mode	27.90	35.90	120	120
 gid://shopify/Product/15501097369985	stilvoller-arbeitsanzug-600900	Stilvoller Arbeitsanzug	mode	29.90	38.90	450	530
@@ -7743,6 +7770,7 @@ gid://shopify/Product/15511015915905	tailliertes-wickelkleid-ohne-armel-v-aussch
 gid://shopify/Product/15500989759873	tailliertes-armelloses-midikleid-mit-taschen-601700	Tailliertes ärmelloses Midikleid mit Taschen	mode	22.90	29.90	340	410
 gid://shopify/Product/15460664869249	tailliertes-armelloses-stufenkleid-614300	Tailliertes ärmelloses Stufenkleid	mode	23.90	30.90	190	326
 gid://shopify/Product/15477051261313	taktische-arbeitsjacke-mit-langen-armeln-631700	Taktische Arbeitsjacke mit langen Ärmeln	mode	23.90	30.90	420	470
+gid://shopify/Product/15447895933313	taktische-halbgesichtsmaske-scorpion-632200	Taktische Halbgesichtsmaske «Scorpion»	mode	24.90	31.90	280	280
 gid://shopify/Product/15448720572801	taktische-outdoor-warnweste-fur-herren-623500	Taktische Outdoor Warnweste für Herren	mode	24.90	31.90	240	280
 gid://shopify/Product/15484882977153	taktische-outdoor-arbeitshose-fur-herren-632300	Taktische Outdoor-Arbeitshose für Herren	mode	23.90	30.90	430	1140
 gid://shopify/Product/15509255881089	taktisches-langarmshirt-fur-herren-623900	Taktisches Langarmshirt für Herren	mode	48.90	62.90	220	270
@@ -7767,6 +7795,7 @@ gid://shopify/Product/16655506735495	thermisches-langarmshirt-aus-polyester-6154
 gid://shopify/Product/15469437485441	thermo-leggings-fur-schwangerschaft-hohe-elast-657800	Thermo-Leggings für Schwangerschaft, hohe Elastizität	mode	20.90	26.90	266	286
 gid://shopify/Product/16615797293447	thermo-nackenwarmer-624100	Thermo-Nackenwärmer	mode	22.90	29.90	400	400
 gid://shopify/Product/15473354801537	thermohose-mit-knieschutz-618600	Thermohose mit Knieschutz	mode	23.90	30.90	420	480
+gid://shopify/Product/15449440878977	thermosweater-herren-halbzipfel-stehkragen-618800	Thermosweater Herren, Halbzipfel, Stehkragen	mode	22.90	29.90	335	420
 gid://shopify/Product/15472050340225	tie-dye-a-linien-strickkleid-fur-damen-604800	Tie-Dye A-Linien Strickkleid für Damen	mode	24.90	31.90	490	520
 gid://shopify/Product/15447951606145	tie-dye-hoodie-fur-haustiere-besitzer-625300	Tie-Dye Hoodie für Haustiere & Besitzer	mode	24.90	31.90	500	720
 gid://shopify/Product/15448582160769	tie-dye-jumpsuit-mit-weitem-bein-616700	Tie-Dye Jumpsuit mit weitem Bein	mode	28.90	36.90	380	420
@@ -8986,6 +9015,7 @@ gid://shopify/Product/15452602892673	ewiger-rosen-schmuck-166400	Ewiger Rosen-Sc
 gid://shopify/Product/15448901058945	exquisite-zirkon-ohrhanger-korean-style-450946	Exquisite Zirkon Ohrhänger Korean Style	schmuck	35.90	45.90	55	55
 gid://shopify/Product/15448892834177	exquisites-zirkonia-herz-armreif-im-western-st-473153	Exquisites Zirkonia Herz Armreif im Western-Stil	schmuck	32.90	42.90	36	36
 gid://shopify/Product/15496427209089	faltbarer-diamant-kombinationsring-619600	Faltbarer Diamant-Kombinationsring	schmuck	22.90	29.90	35	35
+gid://shopify/Product/16604856156551	faltbarer-make-up-spiegel-mit-tasche-633100	Faltbarer Make-up-Spiegel mit Tasche	schmuck	26.90	34.90	52	52
 gid://shopify/Product/15509387870593	farbblock-armband-aus-edelstahl-624900	Farbblock-Armband aus Edelstahl	schmuck	25.90	33.90	21	26
 gid://shopify/Product/15510317695361	farbenfroher-seepferdchen-ring-604300	Farbenfroher Seepferdchen-Ring	schmuck	27.90	35.90	23	23
 gid://shopify/Product/15466918510977	federschmuck-ohrringe-626700	Federschmuck-Ohrringe	schmuck	21.90	28.90	20	20
@@ -9306,6 +9336,7 @@ gid://shopify/Product/15455792234881	prinzessschliff-ring-mit-mozambik-diamant-s
 gid://shopify/Product/15510316384641	punk-stil-armreif-mit-federverschluss-607800	Punk-Stil Armreif mit Federverschluss	schmuck	25.90	33.90	66	66
 gid://shopify/Product/15453623746945	q520-gesundheitsring-fur-schlaf-herzfrequenz-u-600400	Q520 Gesundheitsring für Schlaf, Herzfrequenz und Sauerstoff	schmuck	72.90	93.90	270	270
 gid://shopify/Product/15516218065281	quadratisches-zirkon-armband-610500	Quadratisches Zirkon-Armband	schmuck	25.90	33.90	31	31
+gid://shopify/Product/15448900239745	rechteckige-ab-glas-kristall-rhinestones-zum-a-890497	Rechteckige AB Glas-Kristall-Rhinestones zum Annähen	schmuck	27.90	35.90	70	110
 gid://shopify/Product/15448897421697	regenbogen-zirkon-armreif-18k-vergoldet-340994	Regenbogen Zirkon Armreif, vergoldet	schmuck	34.90	44.90	45	45
 gid://shopify/Product/15448895259009	regenbogen-armband-mit-zirkonia-18k-vergoldet-869890	Regenbogen-Armband mit Zirkonia, vergoldet	schmuck	32.90	42.90	45	45
 gid://shopify/Product/15508423770497	regenbogenfarbenes-tennis-armband-mit-zirkonia-606700	Regenbogenfarbenes Tennis-Armband mit Zirkonia	schmuck	25.90	33.90	25	25
@@ -9580,6 +9611,7 @@ gid://shopify/Product/15500673384833	automatik-uhr-mit-zweifach-anzeige-840256	A
 gid://shopify/Product/15454413980033	automatikarmbanduhr-mit-strassverzierung-herren-617300	Automatikarmbanduhr mit Strassverzierung Herren	uhr	49.90	63.90	120	120
 gid://shopify/Product/15448906662273	wasserdichte-automatikuhr-fur-herren-626300	Automatikuhr für Herren	uhr	39.90	51.90	120	120
 gid://shopify/Product/15454090002817	automatikuhr-fur-herren-wasserdicht-612000	Automatikuhr für Herren	uhr	75.90	96.90	170	170
+gid://shopify/Product/15506198987137	automatikuhr-fur-herren-mit-saphirglas-und-kalender-729216	Automatikuhr für Herren mit Saphirglas und Kalender	uhr	161.90	206.90	259	269
 gid://shopify/Product/15454413750657	automatikuhr-mit-diamant-design-604600	Automatikuhr mit Diamant-Design	uhr	51.90	66.90	179	179
 gid://shopify/Product/16769396310407	automatikuhr-mit-edelstahl-milanaiseband-056000	Automatikuhr mit Edelstahl-Milanaiseband	uhr	32.90	42.90	135	135
 gid://shopify/Product/15454601314689	automatikuhr-mit-leuchtzifferblatt-629700	Automatikuhr mit Leuchtzifferblatt	uhr	39.90	51.90	190	190
@@ -9651,6 +9683,7 @@ gid://shopify/Product/15454643061121	hollow-automatik-uhren-herren-silikonarmban
 gid://shopify/Product/15525195907457	hymeide-skx007-edelstahl-uhrenarmband-gebogen-d26eee	Hymeide SKX007 Edelstahl-Uhrenarmband gebogen	uhr	44.90	57.90	111	125
 gid://shopify/Product/15525195841921	hymeide-uhrenarmband-aus-stahl-20-mm-c1d28a	Hymeide Uhrenarmband aus Stahl, 20 mm	uhr	41.90	53.90	111	111
 gid://shopify/Product/15508447625601	klassische-automatikuhr-fur-herren-edelstahl-139456	Klassische Automatikuhr für Herren – Edelstahl	uhr	30.90	39.90	150	150
+gid://shopify/Product/15493717033345	klassische-leucht-automatikuhr-mit-saphirglas-049408	Klassische Leucht-Automatikuhr mit Saphirglas	uhr	100.90	128.90	188	188
 gid://shopify/Product/15503283224961	leder-automatikuhr-mit-leuchtfunktion-141504	Leder Automatikuhr mit Leuchtfunktion	uhr	85.90	109.90	140	140
 gid://shopify/Product/16740931699079	leder-uhr-aufbewahrungsbox-fur-drei-uhren-602400	Leder-Uhr Aufbewahrungsbox für drei Uhren	uhr	30.90	39.90	435	435
 gid://shopify/Product/15504119529857	leisure-sun-moon-star-morning-automatikuhr-317184	Leisure Sun Moon Star Morning Automatikuhr	uhr	34.90	44.90	150	150
@@ -9662,6 +9695,7 @@ gid://shopify/Product/15454351098241	mechanische-armbanduhr-edelstahl-616200	Mec
 gid://shopify/Product/15525482791297	mechanische-armbanduhr-mit-kalender-ae9608	Mechanische Armbanduhr mit Kalender	uhr	83.90	107.90	190	190
 gid://shopify/Product/16615679558023	mechanische-armbanduhr-mit-lederarmband-0dba93	Mechanische Armbanduhr mit Lederarmband	uhr	31.90	40.90	120	120
 gid://shopify/Product/15448905220481	mechanische-armbanduhr-mit-mondphase-626400	Mechanische Armbanduhr mit Mondphase	uhr	43.90	56.90	140	140
+gid://shopify/Product/15525483184513	mechanische-armbanduhr-mit-saphirglas-704883	Mechanische Armbanduhr mit Saphirglas	uhr	95.90	122.90	190	190
 gid://shopify/Product/15448905908609	mechanische-armbanduhr-mit-skelett-design-600300	Mechanische Armbanduhr mit Skelett-Design	uhr	32.90	42.90	130	130
 gid://shopify/Product/16607257854343	mechanische-armbanduhr-hollow-24-cm-0b1e70	Mechanische Armbanduhr mit Skelett-Zifferblatt	uhr	33.90	43.90	120	120
 gid://shopify/Product/16612450435463	mechanische-armbanduhr-mit-stahlband-7a5522	Mechanische Armbanduhr mit Stahlband	uhr	34.90	44.90	120	120
@@ -9702,6 +9736,7 @@ gid://shopify/Product/16615677526407	mechanische-sternuhr-fur-herren-d4b174	Mech
 gid://shopify/Product/15447593976193	mechanische-taschenuhr-mit-automatikwerk-637800	Mechanische Taschenuhr mit Automatikwerk	uhr	59.90	76.90	120	120
 gid://shopify/Product/15481682067841	mechanische-taschenuhr-mit-klappdeckel-604300	Mechanische Taschenuhr mit Klappdeckel	uhr	35.90	45.90	113	113
 gid://shopify/Product/15448903418241	mechanische-taschenuhr-sternenhimmel-622000	Mechanische Taschenuhr «Sternenhimmel»	uhr	59.90	76.90	120	120
+gid://shopify/Product/15496437072257	taucheruhr-klassik-leuchtend-saphir-stahl-mech-241472	Mechanische Uhr Klassik, leuchtend, Saphirglas, Stahl	uhr	98.90	126.90	188	188
 gid://shopify/Product/15454303486337	mechanische-uhr-mit-kalenderfunktion-609100	Mechanische Uhr mit Kalenderfunktion	uhr	62.90	80.90	90	90
 gid://shopify/Product/15508409680257	metall-armband-fur-iwatch-484928	Metall-Armband für iWatch	uhr	75.90	96.90	375	375
 gid://shopify/Product/15455661293953	modische-herren-automatikuhr-624300	Modische Herren-Automatikuhr	uhr	34.90	44.90	120	120
