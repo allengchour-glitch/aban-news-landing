@@ -21788,3 +21788,18 @@ lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product h
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 12v-jumpstarter-power-bank-500a-624600	2610030909181625600	3	35.75	ok	powerbank-1712
+extra-langes-sl-track-massagekissen-638400	2608080942311639100	1	55.30	ok	landeseite
+auto-starter-booster-425152	1415883407740768256	0	-	KEINE CH-Option → DRAFT	powerbank-1712
+smarter-wi-fi-aroma-diffuser-fur-zuhause-620800	2608080841271621700	7	11.73	ok	landeseite
+kabellose-powerbank-fur-apple-watch-d41211	7BD0B340-7053-4B54-8073-7EFE79AFAF64	7	5.92	ok	powerbank-1712
+spulmaschinen-reinigungs-und-deo-tabs-612600	2608080640351613300	3	8.51	ok	landeseite
+mobiles-starthilfegerat-mit-8-in-1-beleuchtung-612800	2511251025201613000	0	-	KEINE CH-Option → DRAFT	powerbank-1712
+spulmaschinen-tabs-mit-minzextrakt-24-stk-637700	2608080637421638700	3	11.97	ok	landeseite
+slim-powerbank-10000-mah-5aeb79	1A253030-E176-4C9B-B963-D18B560A6CDB	7	11.73	ok	powerbank-1712
+induktions-brillenlampe-fur-outdoor-aktivitate-608800	2608080624011609700	7	8.26	ok	landeseite
+schnellladegerat-10000mah-405952	1396001878051000320	0	-	KEINE CH-Option → DRAFT	powerbank-1712
+futterball-fur-hunde-robust-kaubestandig-605200	2608080552081606000	16	6.09	ok	landeseite
+outdoor-solar-powerbank-fur-mobiltelefone-331776	1358346671150469120	7	16.09	ok	powerbank-1712
+gesundheits-smartwatch-mit-korperanalyse-638000	2603190356071638500	7	6.64	ok	landeseite
+faltbarer-handyhalter-mit-powerbank-gehause-294948	12F520FD-2D31-4967-B069-ECD46469C012	16	9.63	ok	powerbank-1712
+magnetische-kartenhulle-mit-stander-604600	2608080954121605200	7	5.92	ok	landeseite

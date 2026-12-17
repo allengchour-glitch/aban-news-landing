@@ -3250,3 +3250,11 @@ gid://shopify/Product/15506109071745	ok	Magnetisches Armband im Retro-Stil
 gid://shopify/Product/15506109464961	ok	Kupfer Magnetarmband mit Schmetterling
 gid://shopify/Product/15506289230209	ok	Kupfer Magnetarmband – schlicht & poliert
 gid://shopify/Product/15506290999681	ok	Kupfer-Magnetarmband im Retro-Stil
+gid://shopify/Product/15506667307393	ok	Kupferarmband Magnetisch Retro
+gid://shopify/Product/15506700140929	ok	Rotes Magnetarmband aus Kupfer
+gid://shopify/Product/15506805162369	ok	Bienen-Armband mit Zirkonia und Öl-Tropfen
+gid://shopify/Product/15507488670081	nicht-versendbar	Multifunktionaler magnetischer Spiegel-Handyhalter
+gid://shopify/Product/15507728695681	ok	Magnetische Wimpern mit 8 Mikro-Magneten
+gid://shopify/Product/15443245662593	ok	Magnetische Wimpern «Natural» mit Clip
+gid://shopify/Product/15443245760897	ok	Magnetische Wimpern «Set» · natürlich
+gid://shopify/Product/15449430360449	ok	Magnetische Ladesteckdose für iPhone & Android Type-C
