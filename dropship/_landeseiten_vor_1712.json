@@ -1,0 +1,1514 @@
+{
+ "flower-knows-unicorn-relief-puder-blush-203584": {
+  "id": "gid://shopify/Product/15508202586497",
+  "title": "Flower Knows Unicorn Relief Puder-Blush",
+  "handle": "flower-knows-unicorn-relief-puder-blush-203584",
+  "status": "ACTIVE",
+  "tags": [
+   "beauty",
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "gb-google",
+   "google-behalten",
+   "kosmetik",
+   "makeup",
+   "mengenrabatt-a",
+   "rueckhol-0907",
+   "sort-puder-fixierspray",
+   "sort-rouge-bronzer-highlighter",
+   "sort-teint-make-up",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Der Flower Knows Unicorn Relief Puder-Blush ist ein gepresstes Rouge mit Relief-Prägung. Die feine Textur lässt sich gut auftragen und verblenden und gibt deinen Wangen einen frischen Farbton. Du wählst aus fünf Farbtönen, von hellem Perlton bis zu Pfirsich- und Rosatönen. Das Döschen misst 72 × 60 × 21 mm und passt in jede Handtasche.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gepresster Puder-Blush mit Relief-Prägung</li>\n<li>Fünf Farbtöne: Schneeperle, Kirschblüte, Honigtee, Halbreifer Pfirsich, Frostrose</li>\n<li>Kompakt: 72 × 60 × 21 mm</li>\n<li>Lieferumfang: 1 Puderdose</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 20 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+  "seo": {
+   "title": "Flower Knows Unicorn Puder-Blush kaufen Schweiz | LuxeStyle",
+   "description": "Flower Knows Unicorn Relief Puder-Blush in der Schweiz bestellen. Versand ab CHF 4.90, gratis ab CHF 50, Zahlung mit TWINT oder Klarna."
+  },
+  "options": [
+   {
+    "name": "Farbe",
+    "values": [
+     "Schneeperle",
+     "Kirschblüte",
+     "Honigtee",
+     "Halbreifer Pfirsich",
+     "Frostrose"
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67948425806215",
+     "title": "Schneeperle",
+     "sku": "CJCZ166564701AZ",
+     "price": "35.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "18.22"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948425838983",
+     "title": "Kirschblüte",
+     "sku": "CJCZ166564703CX",
+     "price": "35.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "18.22"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948425871751",
+     "title": "Honigtee",
+     "sku": "CJCZ166564704DW",
+     "price": "35.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "18.22"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948425904519",
+     "title": "Halbreifer Pfirsich",
+     "sku": "CJCZ166564705EV",
+     "price": "35.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "18.22"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948425937287",
+     "title": "Frostrose",
+     "sku": "CJCZ166564706FU",
+     "price": "35.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "18.22"
+      }
+     }
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70611806028161",
+     "alt": "Flower Knows Unicorn Relief Puder-Blush – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0f267446-14fc-4107-bc32-06cfe68c6cbf.jpg?v=1787272510"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70611805700481",
+     "alt": "Flower Knows Unicorn Relief Puder-Blush | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/097585fc-4e46-436d-bc0a-ee059b898564.jpg?v=1787272509"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70611806060929",
+     "alt": "Flower Knows Unicorn Relief Puder-Blush – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ba7a1c72-f3d3-4ab8-a51b-23253b079e39.jpg?v=1787272510"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70611806093697",
+     "alt": "Flower Knows Unicorn Relief Puder-Blush – Bild 4 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b2f0f4a1-c35a-40d8-aa42-cc6d2e2440de.jpg?v=1787272511"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70611806126465",
+     "alt": "Flower Knows Unicorn Relief Puder-Blush – Bild 5 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d9144fda-082d-4fe7-be7d-f830fda1fab3.jpg?v=1787272511"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70611806159233",
+     "alt": "Flower Knows Unicorn Relief Puder-Blush – Bild 6 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5d905055-0751-489c-a494-bfff0fa56049.jpg?v=1787272511"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70611806192001",
+     "alt": "Flower Knows Unicorn Relief Puder-Blush – Bild 7 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f3687e97-f7ae-411f-848b-10ef23421cb4.jpg?v=1787272510"
+     }
+    }
+   ]
+  },
+  "translations": []
+ },
+ "armbanduhr-rettangolo-rechteckig-unisex": {
+  "id": "gid://shopify/Product/15412945289601",
+  "title": "Armbanduhr «Rettangolo» – Rechteckig, Unisex",
+  "handle": "armbanduhr-rettangolo-rechteckig-unisex",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "cj-real",
+   "dropship",
+   "geschenk",
+   "herren",
+   "herrenuhr",
+   "ig-gepostet",
+   "ig-seit-2026-11-25",
+   "neu",
+   "schmuck",
+   "uhr",
+   "Uhren"
+  ],
+  "descriptionHtml": "<p class=\"ls-liefer\" data-tier=\"direkt\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Lieferzeit</strong> Schweiz: <strong>10–20 Werktage</strong> <span style=\"opacity:.7;\">· Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein</span></p>\n<!-- ls-text-v2 --><p>Die Armbanduhr Rettangolo ist eine rechteckige Uhr für Herren und Damen im Business-Stil. Im Inneren arbeitet ein Quarzwerk, die Zeit liest du an Zeigern ab.</p><h4>Material und Masse</h4><p>Das Gehäuse besteht aus einer Legierung, das Armband aus Silikon. Das Zifferblatt hat einen Durchmesser von 46 mm, die Uhr ist 10 mm dick und wiegt 100 g.</p><h4>Farben wählen</h4><p>Es gibt sechs Kombinationen aus Armband und Gehäuse: schwarzes Band mit schwarzem Gehäuse, braunes Band mit schwarzem Gehäuse, schwarzes Band mit silbernem Gehäuse, graues Band mit silbernem Gehäuse, blaues Band mit silbernem Gehäuse und grünes Band mit schwarzem Gehäuse. Im Lieferumfang ist eine Uhr enthalten.</p><!-- /ls-text-v2 -->\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 46 mm</li>\n<li>\n<strong>Dicke:</strong> 10 mm</li>\n<li>\n<strong>Gehäusematerial:</strong> Metall-Legierung</li>\n<li>\n<strong>Armbandmaterial:</strong> Silikon</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Anzeige:</strong> Analog (Zeiger)</li>\n<li>\n<strong>Gewicht:</strong> ca. 100 g</li>\n<li>\n<strong>Stil:</strong> Business</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n<li>\n<strong>Farbe:</strong> Band Schwarz · Gehäuse Schwarz, Band Braun · Gehäuse Schwarz, Band Schwarz · Gehäuse Silber, Band Grau · Gehäuse Silber, Band Blau · Gehäuse Silber, Band Grün · Gehäuse Schwarz</li>\n</ul>\n</div><!--gdetails--><!--xsell--><p>👉 Passt dazu: <a href=\"/collections/premium-schmuck\">💎 Premium Schmuck</a> · <a href=\"/collections/sub-ringe\">💍 Ringe</a></p>\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/die-richtige-armbanduhr-quarz-automatik-oder-digital\">Die richtige Armbanduhr: Quarz, Automatik oder Digital?</a>\n</div><!-- ls-fakten-v1 --><div class=\"ls-fakten\" style=\"margin:16px 0;\">\n<h4>Technische Daten</h4>\n<table style=\"border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;\">\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Zielgruppe</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Herren und Damen</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Stil</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Business</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Höhe</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">10 mm</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Durchmesser</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">46 mm</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Gewicht</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">100 g</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Material</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Umweltfreundliche Legierung</td>\n</tr>\n</table>\n<h4>Lieferumfang</h4>\n<ul><li>1 Uhr</li></ul>\n<p style=\"font-size:12px;opacity:.7;margin-top:10px;\">Angaben aus dem Datenblatt des Lieferanten. Kleine Abweichungen bei Mass und Farbe sind möglich.</p>\n</div><!-- /ls-fakten-v1 -->",
+  "seo": {
+   "title": "Armbanduhr «Rettangolo» – rechteckig, Unisex, Silikonband",
+   "description": "Armbanduhr «Rettangolo» – Rechteckig, Unisex bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code…"
+  },
+  "options": [
+   {
+    "name": "Farbe",
+    "values": [
+     "Band Schwarz · Gehäuse Schwarz",
+     "Band Braun · Gehäuse Schwarz",
+     "Band Schwarz · Gehäuse Silber",
+     "Band Grau · Gehäuse Silber",
+     "Band Blau · Gehäuse Silber",
+     "Band Grün · Gehäuse Schwarz"
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/55747981541761",
+     "title": "Band Schwarz · Gehäuse Schwarz",
+     "sku": "CJNS291439601AZ",
+     "price": "17.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "9.73"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981574529",
+     "title": "Band Braun · Gehäuse Schwarz",
+     "sku": "CJNS291439602BY",
+     "price": "17.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "9.73"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981607297",
+     "title": "Band Schwarz · Gehäuse Silber",
+     "sku": "CJNS291439603CX",
+     "price": "17.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "9.73"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981640065",
+     "title": "Band Grau · Gehäuse Silber",
+     "sku": "CJNS291439604DW",
+     "price": "17.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "9.73"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981672833",
+     "title": "Band Blau · Gehäuse Silber",
+     "sku": "CJNS291439605EV",
+     "price": "17.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "9.73"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981705601",
+     "title": "Band Grün · Gehäuse Schwarz",
+     "sku": "CJNS291439606FU",
+     "price": "17.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "9.73"
+      }
+     }
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/69552064987521",
+     "alt": "Armbanduhr «Rettangolo» – Rechteckig, Unisex – Ansicht 8",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dd3c7992-11e1-40ab-b8d0-1fc347d808c8.jpg?v=1780245456"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552034054529",
+     "alt": "Armbanduhr «Rettangolo» – Rechteckig, Unisex",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5de1ff9d-f64c-4f2e-a2f1-d0e66f663710_fine.jpg?v=1780244369"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552034087297",
+     "alt": "Armbanduhr «Rettangolo» – Rechteckig, Unisex – Ansicht 2",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5b4b6cbf-0a7b-4f68-aa6f-37d35e7e621c_fine.jpg?v=1780244368"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552034120065",
+     "alt": "Armbanduhr «Rettangolo» – Rechteckig, Unisex – Ansicht 3",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8f94d894-8b43-48d3-a3fe-9dd54053a8c6_fine.jpg?v=1780244368"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552034152833",
+     "alt": "Armbanduhr «Rettangolo» – Rechteckig, Unisex – Ansicht 4",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/62a09258-1604-4c61-a8fc-fd40c29ba5dd_fine.jpg?v=1780244368"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552034185601",
+     "alt": "Armbanduhr «Rettangolo» – Rechteckig, Unisex – Ansicht 5",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/02e60f3b-f7d0-471c-b94b-91f0032c1d95_fine.jpg?v=1780244368"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552034218369",
+     "alt": "Armbanduhr «Rettangolo» – Rechteckig, Unisex – Ansicht 6",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9cb191e6-19d2-4c6e-a044-bb8c23f6f33b_fine.jpg?v=1780244369"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552064954753",
+     "alt": "Armbanduhr «Rettangolo» – Rechteckig, Unisex – Ansicht 7",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0a627136-84f3-428d-901e-6c2583834452.jpg?v=1780245456"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69650097668481",
+     "alt": "LuxeStyle-Edit · Armbanduhr «Rettangolo» – Rechteckig, Unisex",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/armbanduhr-rettangolo-rechteckig-unisex-edit.jpg?v=1781097349"
+     }
+    },
+    {}
+   ]
+  },
+  "translations": [
+   {
+    "key": "title",
+    "value": "Montre-bracelet «Rettangolo» – Rectangulaire, Unisexe",
+    "outdated": false
+   },
+   {
+    "key": "body_html",
+    "value": "<p class=\"ls-liefer\" data-tier=\"china\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Délai de livraison</strong> Suisse: <strong>10–20 jours ouvrables</strong> <span style=\"opacity:.7;\">· Expédition directe depuis l'entrepôt du fournisseur · Expédition uniquement en Suisse</span></p>\n<p><strong>Intemporelle au poignet.</strong> Cette montre pour homme allie un design épuré à une praticité quotidienne – un accent qui convient aussi bien aux affaires qu'au décontracté.</p>\n<ul>\n<li>⌚ Mouvement à quartz fiable</li>\n<li>🎨 Plusieurs variantes de couleurs &amp; de bracelets</li>\n<li>🎁 Idée cadeau élégante pour lui</li>\n</ul>\n<p>🇨🇭 Expédition depuis le réseau LuxeStyle · 30 jours de retour · paiement sécurisé</p>\n<div class=\"ls-produktdetails\">\n<h4>Détails du produit</h4>\n<ul><li>\n<strong>Couleur:</strong> Black Belt Black Shell, Brown With Black Shell, Black Belt Silver Case, Gray Belt Silver Case, Blue Ribbon Silver Case, Green Belt With A Black Shell</li></ul>\n</div><!--gdetails--><!--xsell--><p>👉 S'accorde avec : <a href=\"/collections/premium-schmuck\">💎 Bijoux Premium</a> · <a href=\"/collections/sub-ringe\">💍 Bagues</a></p>",
+    "outdated": true
+   },
+   {
+    "key": "product_type",
+    "value": "Montres",
+    "outdated": false
+   },
+   {
+    "key": "meta_description",
+    "value": "Montre-bracelet «Rettangolo» – Rectangulaire, Unisexe : maintenant dans la boutique en ligne suisse LuxeStyle. Prix équitables, livraison rapide (7–14 jours), 30 jours de retour.",
+    "outdated": true
+   }
+  ]
+ },
+ "fitness-smart-armband-mit-schrittzahler-und-le-623600": {
+  "id": "gid://shopify/Product/15447876174209",
+  "title": "Fitness Smart Armband mit Schrittzähler und LED",
+  "handle": "fitness-smart-armband-mit-schrittzahler-und-le-623600",
+  "status": "ACTIVE",
+  "tags": [
+   "auto-entwurf-0926",
+   "bild-ok",
+   "cj-real",
+   "dropship",
+   "elektronik",
+   "fitness",
+   "gadget",
+   "kategorie-armband",
+   "schmuck",
+   "schrittzaehler",
+   "sort-fitness-tracker-smartbands",
+   "such-smartband",
+   "tech"
+  ],
+  "descriptionHtml": "<p>Das Fitness Smart Armband T5S ist der ideale Begleiter für Kinder und Studenten. Es ist in den Farben Blau, Schwarz, Weiss, Pink, Lila und Grün erhältlich. Die Bedienung erfolgt einfach per Knopfdruck. Dank seiner Wasserdichtigkeit ist es perfekt für den Alltag geeignet. Ein integrierter Schrittzähler hilft dabei, die tägliche Bewegung im Blick zu behalten. Der Vibrationsalarm weckt sanft oder erinnert an wichtige Termine.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Lange Batterielaufzeit von 21 Tagen oder mehr</li>\n<li>Wasserdicht für den täglichen Gebrauch</li>\n<li>Integrierter Schrittzähler</li>\n<li>Praktischer Vibrationsalarm</li>\n<li>Einfache Bedienung per Knopfdruck</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gewicht:</strong> ca. 15 g</li>\n<li>\n<strong>Laufzeit:</strong> 21 Tage oder mehr</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Armband</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Schrittzähler Armband Smart Fitness mit LED | LuxeStyle",
+   "description": "Fitness Smart Armband mit Schrittzähler und LED. Bezahlen mit TWINT oder Klarna, Versand in die ganze Schweiz."
+  },
+  "options": [
+   {
+    "name": "Farbe",
+    "values": [
+     "Blau",
+     "Schwarz",
+     "Weiss",
+     "Pink",
+     "Violett",
+     "Grün"
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/56063709020545",
+     "title": "Blau",
+     "sku": "CJ-CJYD287595701AZ",
+     "price": "18.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "10.82"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56063709053313",
+     "title": "Schwarz",
+     "sku": "CJ-CJYD287595702BY",
+     "price": "18.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "10.82"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56063709086081",
+     "title": "Weiss",
+     "sku": "CJ-CJYD287595703CX",
+     "price": "18.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "10.82"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56063709118849",
+     "title": "Pink",
+     "sku": "CJ-CJYD287595704DW",
+     "price": "18.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "10.82"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56063709151617",
+     "title": "Violett",
+     "sku": "CJ-CJYD287595705EV",
+     "price": "18.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "10.82"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56063709184385",
+     "title": "Grün",
+     "sku": "CJ-CJYD287595706FU",
+     "price": "18.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "10.82"
+      }
+     }
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/69852417032577",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2d04131b-42a9-47e3-9c19-ad9d59a6f129_trans.jpg?v=1783113960"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852417065345",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Ansicht 2",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0e2ea1ec-6c97-4e13-8665-cb4803b1a69b_trans.jpg?v=1783113961"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852417098113",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Ansicht 3",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b7d320f3-d667-4a4b-8b9f-2b8430e21b7e_trans.jpg?v=1783113961"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852417130881",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Ansicht 4",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0709beac-ad04-49c5-903d-7a6ec9e72391_trans.jpg?v=1783113961"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852417163649",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Ansicht 5",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ed5a0ce1-92e9-4ccc-b663-6b26059835e2_trans.jpg?v=1783113960"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852417196417",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Ansicht 6",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e15954c9-a7a0-4467-9d08-7947c3ea2d78_trans.jpg?v=1783113961"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852417229185",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Ansicht 7",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3cdf223e-01de-421d-8b08-032558f2bd0b_trans.jpg?v=1783113961"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852417261953",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Ansicht 8",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b0c24c77-887b-4055-86c4-f4a686c98170_trans.jpg?v=1783113961"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70553504350593",
+     "alt": "LuxeStyle Fitness Smart Armband mit Schrittzähler und LED – Bild 9 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8fcb7018-44db-4e7d-a8a3-c11bd2722341_trans.jpg?v=1786912912"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70553504383361",
+     "alt": "LuxeStyle Fitness Smart Armband mit Schrittzähler und LED – Bild 10 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b9fa67bb-349c-49e2-84a4-718c6c2e3026_trans.jpg?v=1786912911"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70553504416129",
+     "alt": "LuxeStyle Fitness Smart Armband mit Schrittzähler und LED – Bild 11 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3cdf223e-01de-421d-8b08-032558f2bd0b_trans_8b6dbdf3-ffdc-4f31-905c-4dadee5d9e6e.jpg?v=1786912911"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70553504448897",
+     "alt": "LuxeStyle Fitness Smart Armband mit Schrittzähler und LED – Bild 12 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2d04131b-42a9-47e3-9c19-ad9d59a6f129_trans_ce4ceaa6-474b-4ffc-a36b-525cafb37ec8.jpg?v=1786912911"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70553504481665",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Bild 1 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b0c24c77-887b-4055-86c4-f4a686c98170_trans_c8217f1c-1702-4ea5-9891-3a3e391703de.jpg?v=1786912912"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70553504514433",
+     "alt": "Fitness Smart Armband mit Schrittzähler und LED – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e15954c9-a7a0-4467-9d08-7947c3ea2d78_trans_76d860c2-d3f6-4e4c-89fc-d919ba773147.jpg?v=1786912912"
+     }
+    }
+   ]
+  },
+  "translations": []
+ },
+ "wasserdichte-smartwatch-mit-hd-dual-kamera-650100": {
+  "id": "gid://shopify/Product/15479467573633",
+  "title": "Wasserdichte Smartwatch mit HD Dual-Kamera",
+  "handle": "wasserdichte-smartwatch-mit-hd-dual-kamera-650100",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "elektronik",
+   "gadget",
+   "gb-google",
+   "google-behalten",
+   "kategorie-uhr",
+   "rueckhol-0907",
+   "sort-smartwatches",
+   "such-smartband",
+   "tech",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Diese vielseitige Smartwatch ist für alle Altersgruppen und Geschlechter geeignet. Sie kombiniert moderne Technologie mit praktischen Funktionen für den Alltag. Das Gerät verfügt über ein klares IPS-Display, das über Touch oder Tasten bedient werden kann. Erhältlich in den Farben Schwarz und Rot, mit Speicherkapazitäten von 16 GB oder 64 GB, passt sie sich individuellen Bedürfnissen an. Die Smartwatch ist wasserdicht und somit ein idealer Begleiter für diverse Aktivitäten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>HD Dual-Kamera für Fotos</li>\n<li>Umfassende Funktionen: Schrittzähler, soziale Unterhaltung, intelligente Erinnerungen</li>\n<li>Gesundheitsüberwachung mit Blutsauerstofferkennung</li>\n<li>Wasserdicht für den täglichen Gebrauch</li>\n<li>Erhältlich mit 16 GB oder 64 GB Speicher</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 300 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Wasserdichte Smartwatch mit HD Dual-Kamera | LuxeStyle CH",
+   "description": "Wasserdichte Smartwatch mit HD Dual-Kamera bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code…"
+  },
+  "options": [
+   {
+    "name": "Ausführung",
+    "values": [
+     "Schwarz 216GB",
+     "Schwarz 464GB",
+     "Rot 216GB",
+     "Rot 464GB"
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67790300905863",
+     "title": "Schwarz 216GB",
+     "sku": "CJJX256370201AZ",
+     "price": "203.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "108.0"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790300938631",
+     "title": "Schwarz 464GB",
+     "sku": "CJJX256370202BY",
+     "price": "250.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "141.59"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790300971399",
+     "title": "Rot 216GB",
+     "sku": "CJJX256370203CX",
+     "price": "203.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "108.0"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790301004167",
+     "title": "Rot 464GB",
+     "sku": "CJJX256370204DW",
+     "price": "250.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "141.59"
+      }
+     }
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70344642331009",
+     "alt": "Wasserdichte Smartwatch mit HD Dual-Kamera – Bild 1 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c897f2f2-4ca3-4c12-911a-38240a623b1f.jpg?v=1785470970"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344642232705",
+     "alt": "Wasserdichte Smartwatch mit HD Dual-Kamera – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d28e44be-6451-4e4c-8feb-ed7699265d3c.jpg?v=1785470970"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344642265473",
+     "alt": "Wasserdichte Smartwatch mit HD Dual-Kamera – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d5470567-4225-4155-bc1c-444e22da27ca.jpg?v=1785470970"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344642298241",
+     "alt": "Wasserdichte Smartwatch mit HD Dual-Kamera – Bild 4 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/64edb717-4652-4527-a897-e4ba2d87c0ec.jpg?v=1785470970"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344642363777",
+     "alt": "Wasserdichte Smartwatch mit HD Dual-Kamera – Bild 5 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2946dbd1-a55a-4e06-aeb1-4a3d3887ce23.jpg?v=1785470970"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344642396545",
+     "alt": "Wasserdichte Smartwatch mit HD Dual-Kamera – Bild 6 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/13a0c4d9-b19c-472b-b69a-265c1abe9a32.jpg?v=1785470970"
+     }
+    }
+   ]
+  },
+  "translations": []
+ },
+ "hd-4k-quadcopter-mit-dual-kamera-f9b6e3": {
+  "id": "gid://shopify/Product/15496390050177",
+  "title": "HD 4K Quadcopter mit Dual-Kamera",
+  "handle": "hd-4k-quadcopter-mit-dual-kamera-f9b6e3",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "gadgets",
+   "gb-google",
+   "google-behalten",
+   "kat-kinder-baby",
+   "kinder",
+   "neuheit",
+   "rc",
+   "sort-drohnen-mit-kamera-4k",
+   "sort-kameradrohnen-quadrocopter",
+   "sort-kinder-baby",
+   "sort-spielfahrzeuge",
+   "spielzeug",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser Quadcopter mit 4K Ultra-HD Dual-Kamera ermöglicht beeindruckende Luftaufnahmen in Echtzeit. Er ist ideal für Einsteiger und Fortgeschrittene, die Spass an der Drohnenfotografie haben möchten. Dank der einfachen Fernbedienung und der One-Key-Return-Funktion ist die Steuerung unkompliziert und sicher. Erlebe die Welt aus einer neuen Perspektive und halte unvergessliche Momente fest.</p><h3>Das zeichnet es aus</h3><ul>\n<li>4K Ultra-HD Echtzeit-Luftbildkamera</li>\n<li>Dual-Kamera-System</li>\n<li>One-Key-Return-Funktion</li>\n<li>Inklusive wiederaufladbarem Akku (Anzahl je nach Ausführung)</li>\n<li>Inklusive Aufbewahrungstasche</li>\n<li>Inklusive VR-Brille</li>\n<li>Farbe: Schwarz</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 800 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p><!--lx-drohnen-hinweis--><div class=\"lx-drohnen-hinweis\" style=\"margin:18px 0;padding:14px 16px;border:1px solid #ddd;border-radius:8px;font-size:0.95em\">\n<p><strong>Vor dem Kauf: Drohnen in der Schweiz</strong></p>\n<ul>\n<li>\n<strong>Registrierung:</strong> Wer in der Schweiz eine Drohne fliegt, registriert sich als Betreiber beim BAZL (<a href=\"https://www.dlis.bazl.admin.ch/\" rel=\"noopener\" target=\"_blank\">dlis.bazl.admin.ch</a>). Das gilt für Drohnen über 250 g und für Drohnen mit Kamera.</li>\n<li>\n<strong>Versicherung:</strong> Ab 250 g ist eine Haftpflichtversicherung mit mindestens CHF 1 Mio. Deckung Pflicht. Viele private Haftpflichtversicherungen schliessen Drohnen ein. Frag vor dem ersten Flug bei deiner Versicherung nach.</li>\n<li>\n<strong>Alter:</strong> Achte auf die Altersangabe des Modells. Drohnen mit Kamera sind meist nicht für kleine Kinder gedacht.</li>\n<li>\n<strong>Lieferzeit:</strong> 10 bis 20 Werktage. Eine Lieferung bis zu einem bestimmten Datum, auch vor Weihnachten, können wir nicht garantieren.</li>\n</ul>\n</div>\n<!--lx-drohne-wetter--><p><strong>Flugwetter:</strong> Die Drohne ist nicht wasserdicht. Nicht bei Regen, Schnee oder Nebel fliegen und nur bei schwachem Wind starten. Schwebt sie unruhig oder driftet ab, sofort landen.</p>",
+  "seo": {
+   "title": "HD 4K Quadcopter mit Dual-Kamera | LuxeStyle CH",
+   "description": "Dieser Quadcopter mit 4K Ultra-HD Dual-Kamera ermöglicht beeindruckende Luftaufnahmen in Echtzeit."
+  },
+  "options": [
+   {
+    "name": "Modell",
+    "values": [
+     "B",
+     "C",
+     "D",
+     "A"
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67821476839815",
+     "title": "B",
+     "sku": "CJWJWJRC00139-Black-B-USB",
+     "price": "71.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "48.1"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67821476872583",
+     "title": "C",
+     "sku": "CJWJWJRC00139-Black-C-USB",
+     "price": "77.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "53.3"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67821476905351",
+     "title": "D",
+     "sku": "CJWJWJRC00139-Black-D-USB",
+     "price": "83.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "58.5"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67821476938119",
+     "title": "A",
+     "sku": "CJWJWJRC00139-Black-A-USB",
+     "price": "71.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "42.9"
+      }
+     }
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70510808826241",
+     "alt": "HD 4K Quadcopter mit Dual-Kamera – Bild 1 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2826278949731.jpg?v=1786594538"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510808859009",
+     "alt": "HD 4K Quadcopter mit Dual-Kamera – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/626697495557.jpg?v=1786594538"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510808891777",
+     "alt": "HD 4K Quadcopter mit Dual-Kamera – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1444543318769.jpg?v=1786594539"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510808924545",
+     "alt": "HD 4K Quadcopter mit Dual-Kamera – Bild 4 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/83178060283615.jpg?v=1786594539"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510808957313",
+     "alt": "HD 4K Quadcopter mit Dual-Kamera – Bild 5 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/581687562883.jpg?v=1786594538"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510808990081",
+     "alt": "HD 4K Quadcopter mit Dual-Kamera – Bild 6 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2577692624334.jpg?v=1786594538"
+     }
+    }
+   ]
+  },
+  "translations": []
+ },
+ "wasserdichte-warm-gefutterte-sneaker-611900": {
+  "id": "gid://shopify/Product/15510919610753",
+  "title": "Wasserdichte, warm gefütterte Sneaker",
+  "handle": "wasserdichte-warm-gefutterte-sneaker-611900",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "gb-google",
+   "google-behalten",
+   "herren",
+   "herrenschuhe",
+   "kat-winterschuhe",
+   "mode",
+   "schuhe",
+   "sort-herren-sneaker"
+  ],
+  "descriptionHtml": "<p>Diese warmen Sneaker sind ideal für kalte und nasse Tage. Das Obermaterial aus Kunstleder ist wasserdicht und schützt deine Füsse zuverlässig vor Feuchtigkeit. Innen sorgt ein weiches Fleecefutter aus Polyurethan für angenehme Wärme und hohen Tragekomfort. Das schlichte Design mit runder Zehenkappe und flachem Absatz macht sie zu einem vielseitigen Begleiter für den Alltag.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Wasserdichtes Obermaterial aus Kunstleder</li>\n<li>Warmes Fleecefutter aus Polyurethan</li>\n<li>Flacher Absatz für hohen Komfort</li>\n<li>Robuste PU-Sohle</li>\n<li>Erhältlich in Schwarz und Grau</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/fur-ihn\">Für Ihn</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Wasserdichte, warm gefütterte Sneaker | LuxeStyle CH",
+   "description": "Wasserdichte, warm gefütterte Sneaker – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "options": [
+   {
+    "name": "Farbe",
+    "values": [
+     "Schwarz",
+     "Grau"
+    ]
+   },
+   {
+    "name": "Grösse",
+    "values": [
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45"
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/56164293214593",
+     "title": "Schwarz / 39",
+     "sku": "CJ-CJYD224642001AZ",
+     "price": "27.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "19.78"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293247361",
+     "title": "Schwarz / 40",
+     "sku": "CJ-CJYD224642002BY",
+     "price": "28.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "20.11"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293280129",
+     "title": "Schwarz / 41",
+     "sku": "CJ-CJYD224642003CX",
+     "price": "28.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "20.43"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293312897",
+     "title": "Schwarz / 42",
+     "sku": "CJ-CJYD224642004DW",
+     "price": "28.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "20.76"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293345665",
+     "title": "Schwarz / 43",
+     "sku": "CJ-CJYD224642005EV",
+     "price": "29.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "21.08"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293378433",
+     "title": "Schwarz / 44",
+     "sku": "CJ-CJYD224642006FU",
+     "price": "29.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "21.41"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293411201",
+     "title": "Schwarz / 45",
+     "sku": "CJ-CJYD224642007GT",
+     "price": "30.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "22.36"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293443969",
+     "title": "Grau / 39",
+     "sku": "CJ-CJYD224642008HS",
+     "price": "27.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "19.78"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293476737",
+     "title": "Grau / 40",
+     "sku": "CJ-CJYD224642009IR",
+     "price": "28.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "20.11"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293509505",
+     "title": "Grau / 41",
+     "sku": "CJ-CJYD224642010JQ",
+     "price": "28.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "20.43"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293542273",
+     "title": "Grau / 42",
+     "sku": "CJ-CJYD224642011KP",
+     "price": "28.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "20.76"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293575041",
+     "title": "Grau / 43",
+     "sku": "CJ-CJYD224642012LO",
+     "price": "29.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "21.08"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293607809",
+     "title": "Grau / 44",
+     "sku": "CJ-CJYD224642013MN",
+     "price": "29.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "21.41"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56164293640577",
+     "title": "Grau / 45",
+     "sku": "CJ-CJYD224642014NM",
+     "price": "30.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "22.36"
+      }
+     }
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70640588128641",
+     "alt": "Wasserdichte, warm gefütterte Sneaker – Bild 5 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1729c724-4418-4db0-8604-a01890d394c0_trans.jpg?v=1787533921"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640588063105",
+     "alt": "Wasserdichte, warm gefütterte Sneaker – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3f9b14d0-9189-4c84-9b45-f71b24481774_trans.jpg?v=1787533921"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640587997569",
+     "alt": "Wasserdichte, warm gefütterte Sneaker | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/da6001c4-de87-4671-8b64-b1d9bb3e8dda_trans.jpg?v=1787533920"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640588030337",
+     "alt": "Wasserdichte, warm gefütterte Sneaker – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/982fa9cc-550b-44a7-953a-1a1b499bfbf3_trans.jpg?v=1787533921"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640588095873",
+     "alt": "Wasserdichte, warm gefütterte Sneaker – Bild 4 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/009f8799-b02f-4f52-a7d7-7d5d51208c2e_trans.jpg?v=1787533921"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640588226945",
+     "alt": "Wasserdichte, warm gefütterte Sneaker – Bild 6 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/da6001c4-de87-4671-8b64-b1d9bb3e8dda_trans_e040254a-ccaa-429d-8a7b-6b94358ce6d6.jpg?v=1787533924"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640588259713",
+     "alt": "Wasserdichte, warm gefütterte Sneaker – Bild 7 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/009f8799-b02f-4f52-a7d7-7d5d51208c2e_trans_62da1a4f-e8dc-4327-bdf6-d5ce903a707b.jpg?v=1787533924"
+     }
+    }
+   ]
+  },
+  "translations": []
+ },
+ "bunte-tierpfoten-cosplay-handschuhe-611600": {
+  "id": "gid://shopify/Product/15447928340865",
+  "title": "Bunte Tierpfoten-Cosplay-Handschuhe",
+  "handle": "bunte-tierpfoten-cosplay-handschuhe-611600",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "damen",
+   "dropship",
+   "mode",
+   "rueckhol-0907",
+   "winter-kaelte"
+  ],
+  "descriptionHtml": "<p>Verwandle dich im Handumdrehen mit diesen verspielten Tierpfoten-Handschuhen. Perfekt für Cosplay, Fasnacht oder einfach, um deinem Outfit eine lustige Note zu verleihen. Die Handschuhe sind in einer Einheitsgrösse erhältlich und bestehen aus strapazierfähigem Nylonmaterial, das für Komfort und Langlebigkeit sorgt. Wähle aus einer Vielzahl von Farbkombinationen, um deinen persönlichen Stil oder dein Kostüm optimal zu ergänzen. Ob für Mottopartys oder den täglichen Gebrauch, diese Handschuhe sind ein echter Hingucker.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in verschiedenen Farbkombinationen (z.B. Weiss-Pink, Schwarz-Blau, Braun-Pink)</li>\n<li>Einheitsgrösse für bequemen Sitz</li>\n<li>Hergestellt aus strapazierfähigem Nylon</li>\n<li>Ideal für Cosplay, Fasnacht und Dekoration</li>\n<li>Ein Paar Handschuhe pro Packung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>\n\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul><li>\n<strong>Material:</strong> Nylon</li></ul>\n</div><!--gdetails--><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/damen-mode\">Damenmode</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Tierpfoten-Handschuhe aus Nylon für Cosplay und Fasnacht",
+   "description": "Bunte Tierpfoten-Cosplay-Handschuhe bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "options": [
+   {
+    "name": "Farbe",
+    "values": [
+     "Weiss / Rosa Polster",
+     "Weiss / Blau Polster",
+     "Weiss / Gelb Polster",
+     "Weiss / Grün Polster",
+     "Schwarz / Rosa Polster",
+     "Schwarz / Blau Polster",
+     "Pink Pink Pad",
+     "Braun / Rosa Polster",
+     "Grau / Blau Polster"
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/56052980220289",
+     "title": "Weiss / Rosa Polster",
+     "sku": "CJ-CJYD252737501AZ",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052980253057",
+     "title": "Weiss / Blau Polster",
+     "sku": "CJ-CJYD252737502BY",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052980285825",
+     "title": "Weiss / Gelb Polster",
+     "sku": "CJ-CJYD252737503CX",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052980318593",
+     "title": "Weiss / Grün Polster",
+     "sku": "CJ-CJYD252737504DW",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052980351361",
+     "title": "Schwarz / Rosa Polster",
+     "sku": "CJ-CJYD252737505EV",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052980384129",
+     "title": "Schwarz / Blau Polster",
+     "sku": "CJ-CJYD252737506FU",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052980416897",
+     "title": "Pink Pink Pad",
+     "sku": "CJ-CJYD252737507GT",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052980449665",
+     "title": "Braun / Rosa Polster",
+     "sku": "CJ-CJYD252737508HS",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052980482433",
+     "title": "Grau / Blau Polster",
+     "sku": "CJ-CJYD252737509IR",
+     "price": "20.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.19"
+      }
+     }
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/69852629598593",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/987bd502-4ee4-4640-b245-86b748c52dca.jpg?v=1783116024"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852629926273",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Ansicht 2",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c293cde5-6129-4609-a08a-fe324db60472.jpg?v=1783116025"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852629959041",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Ansicht 3",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/84458b5e-1e2a-4775-b96c-5cbd33cfec1f.jpg?v=1783116025"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852629991809",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Ansicht 4",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6571e857-26b4-45e5-a89a-906684e17d87.jpg?v=1783116025"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852630024577",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Ansicht 5",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cda4c394-7ac1-40ad-9b5c-520d2311d565.jpg?v=1783116025"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852630057345",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Ansicht 6",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/988637cb-d96a-4728-bba2-1dd49898cacf.jpg?v=1783116026"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852630090113",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Ansicht 7",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c46c0bcc-ce31-4ea1-938b-d4540fce4274.jpg?v=1783116025"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69852630122881",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Ansicht 8",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a63f33d0-8d43-4c6b-89d8-0adaf0b1e38a.jpg?v=1783116025"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578719850881",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 1 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/987bd502-4ee4-4640-b245-86b748c52dca_7ac2071f-4c7a-48e8-8bca-9763aec65ad0.jpg?v=1787067710"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578719883649",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/53382aa3-be3c-4c0c-ad5c-363a12f1969b.jpg?v=1787067711"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578719916417",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3dde4da0-8250-41ef-a3c3-a86350482c94.jpg?v=1787067710"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578719949185",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 4 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/84458b5e-1e2a-4775-b96c-5cbd33cfec1f_5f16472d-eb91-4861-b369-3da0646f2c06.jpg?v=1787067710"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578719981953",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 5 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/701cf8cb-f9bf-406e-809e-e0b9c611e85d.jpg?v=1787067710"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578720014721",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 6 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a63f33d0-8d43-4c6b-89d8-0adaf0b1e38a_7cd52c17-7d5a-488f-9d05-6d2026d10af2.jpg?v=1787067711"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578720047489",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 7 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c293cde5-6129-4609-a08a-fe324db60472_9fc4ba2e-ebdc-40f6-92e7-a0b2eb7da950.jpg?v=1787067711"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578720080257",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 8 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/67fcf944-426f-49d8-a9d3-063668c5f997.jpg?v=1787067711"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70578720113025",
+     "alt": "Bunte Tierpfoten-Cosplay-Handschuhe – Bild 9 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6571e857-26b4-45e5-a89a-906684e17d87_91c52875-851e-4bdf-a8ea-0a98cbea2630.jpg?v=1787067711"
+     }
+    }
+   ]
+  },
+  "translations": []
+ },
+ "sportliche-digitaluhr-mit-stahlband-613120": {
+  "id": "gid://shopify/Product/15509364834689",
+  "title": "Sportliche Digitaluhr mit Stahlband",
+  "handle": "sportliche-digitaluhr-mit-stahlband-613120",
+  "status": "ACTIVE",
+  "tags": [
+   "accessoire",
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "gb-google",
+   "geschenk",
+   "google-behalten",
+   "kategorie-uhr",
+   "such-digitaluhren",
+   "uhr",
+   "uhren",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Diese moderne Digitaluhr für Herren kombiniert Funktionalität mit schlichtem Design. Das Gehäuse und das Armband sind aus robustem Edelstahl gefertigt, was der Uhr eine hochwertige Anmutung verleiht. Mit einem Zifferblattdurchmesser von 4.8 cm und einer Dicke von 1.65 cm ist sie ein präsenter Begleiter am Handgelenk. Das Armband hat eine Länge von 23 cm und eine Breite von 2.2 cm und sorgt für einen angenehmen Tragekomfort. Erhältlich in den Farben Gold, Schwarz, Weiss, Rot und Orange, passt sie zu verschiedenen Stilen und Anlässen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leuchtfunktion für gute Ablesbarkeit im Dunkeln</li>\n<li>Praktische Alarmfunktion</li>\n<li>Integrierter Chronograph zur Zeitmessung</li>\n<li>Kalenderfunktion und Wochentagsanzeige</li>\n<li>24-Stunden-Anzeige</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 4.8 cm</li>\n<li>\n<strong>Dicke:</strong> 1.65 cm</li>\n<li>\n<strong>Armbandbreite:</strong> 2.2 cm</li>\n<li>\n<strong>Armbandlänge:</strong> 23 cm</li>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 153 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Uhr</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Sportliche Digitaluhr mit Stahlband | LuxeStyle CH",
+   "description": "Sportliche Digitaluhr mit Stahlband – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "options": [
+   {
+    "name": "Farbe",
+    "values": [
+     "Rot",
+     "Orange",
+     "Gold",
+     "Weiss",
+     "Schwarz"
+    ]
+   }
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67802055278983",
+     "title": "Rot",
+     "sku": "CJSY136924901AZ",
+     "price": "26.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.6"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802055311751",
+     "title": "Orange",
+     "sku": "CJSY136924902BY",
+     "price": "26.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.6"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802055344519",
+     "title": "Gold",
+     "sku": "CJSY136924903CX",
+     "price": "26.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.6"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802055377287",
+     "title": "Weiss",
+     "sku": "CJSY136924904DW",
+     "price": "26.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.6"
+      }
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802055410055",
+     "title": "Schwarz",
+     "sku": "CJSY136924905EV",
+     "price": "26.90",
+     "inventoryItem": {
+      "unitCost": {
+       "amount": "12.6"
+      }
+     }
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70625143751041",
+     "alt": "Sportliche Digitaluhr mit Stahlband – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b650b14c-71fa-4949-b2f8-f7211f4fe312.jpg?v=1787362564"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625143718273",
+     "alt": "Sportliche Digitaluhr mit Stahlband | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/613874db-eaed-422f-8302-0b7648df1694.jpg?v=1787362567"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625143783809",
+     "alt": "Sportliche Digitaluhr mit Stahlband – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/389f5c88-2e84-4fde-8b1f-034b6a261e26.jpg?v=1787362566"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625143816577",
+     "alt": "Sportliche Digitaluhr mit Stahlband – Bild 4 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c48e21ca-5fb4-4db6-945b-5ff63cf68721.jpg?v=1787362564"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625143849345",
+     "alt": "Sportliche Digitaluhr mit Stahlband – Bild 5 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7de4245d-7ed5-4f75-9248-6a9ad293b854.jpg?v=1787362564"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625143882113",
+     "alt": "Sportliche Digitaluhr mit Stahlband – Bild 6 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6e478f98-669b-4e8b-97f2-c2cbf6e8a678.jpg?v=1787362564"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625143914881",
+     "alt": "Sportliche Digitaluhr mit Stahlband – Bild 7 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5902eb08-4e98-4ac1-ac0d-c50d5c309e6a.jpg?v=1787362565"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625143947649",
+     "alt": "Sportliche Digitaluhr mit Stahlband – Bild 8 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5d265908-e82f-43e6-b639-6d78a6f1ab83.jpg?v=1787362564"
+     }
+    }
+   ]
+  },
+  "translations": []
+ }
+}

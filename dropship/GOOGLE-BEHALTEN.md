@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-16 20:36 UTC
+# Google behalten — Stand 2026-12-17 17:18 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**211 Produkte sollen das Tag tragen** (Google-Besuch 211, Anlass 0) · neu 0 · weg 0 · nicht getaggt wegen Hausregel/Status 34 · Rückkehr offen (nicht auf Google, im Manifest): 18 · geschrieben
+**211 Produkte sollen das Tag tragen** (Google-Besuch 211, Anlass 0) · neu 2 · weg 2 · nicht getaggt wegen Hausregel/Status 34 · Rückkehr offen (nicht auf Google, im Manifest): 7 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -47,22 +47,11 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 
 ## Rückkehr offen (Handstart «aufnehmen» im Workflow «Google-Schaufenster»)
 
-- `absatz-reparaturset-fur-stockelschuhe-632100`
 - `automatischer-lockenstab-mit-infrarot-technolo-092096`
-- `blumenstickerei-1dbbbc`
 - `einfache-rechteckige-armbanduhr-fur-herren-6ccbde`
 - `elektrischer-make-up-pinselreiniger-550912`
-- `faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4`
 - `gamepad-halter-617700`
-- `hd-4k-quadcopter-mit-dual-kamera-f9b6e3`
-- `herren-cargo-hose-mit-bandeln-und-grossen-tasc-613600`
-- `herren-hemd-mit-schneeflocken-krawatten-print-610000`
-- `herren-hemd-mit-vier-wege-stretch-und-polka-do-606200`
-- `herren-winterstiefel-mit-reissverschluss-309632`
-- `kabellose-funkmaus-im-camaro-design-501952`
 - `kabelloser-mini-entsafter-fur-fruchte-gemuse-545600`
-- `kurzarmhemd-aus-baumwoll-leinen-mix-im-ethno-s-635100`
 - `led-wasserwellen-projektionsleuchte-677504`
-- `weihnachts-print-hoodie-mit-glitzer-608700`
 - `xxl-hoodie-decke-mit-taschen-fur-sie-ihn-059264`
 
