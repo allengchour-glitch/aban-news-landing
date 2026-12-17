@@ -22882,3 +22882,5 @@ glattburste-mit-dampf-fur-volumen-glanz-607000	2607270954131607700	7	13.46	ok	la
 3-teiliges-badematten-set-mit-geometrie-muster-618100	2602050250221618400	16	11.16	ok	landeseite
 high-heels-mit-quasten-und-eckiger-spitze-623400	2605230756311624000	16	14.09	ok	landeseite
 armelloses-v-neck-top-602100	2606060636001602700	16	7.28	ok	landeseite
+ablageregal-mit-seifenschale-616900	2602050238471617500	16	6.80	ok	landeseite
+retro-ballerinas-aus-wildleder-608900	2605230736351609500	16	12.07	ok	landeseite
