@@ -21885,3 +21885,8 @@ weite-denim-work-pants-fur-herren-600100	2608080217381601700	16	15.70	ok	landese
 bootcut-jeans-mit-digitaldruck-fur-herren-619500	2608080207021610200	16	13.03	ok	landeseite
 herren-plissierte-wide-leg-jeans-612300	2608080141001612900	16	13.03	ok	landeseite
 loose-fit-straight-leg-jeans-fur-herren-615800	2608080138201616500	16	13.03	ok	landeseite
+ripped-jeans-mit-nieten-details-fur-herren-636900	2608080120151637800	16	13.03	ok	landeseite
+loose-fit-ripped-jeans-fur-herren-621600	2608080110321626000	16	11.64	ok	landeseite
+vintage-washed-jeans-fur-herren-623400	2608080051041624100	16	11.61	ok	landeseite
+herren-cargo-hose-mit-geradem-bein-604300	2608080047121605200	16	8.92	ok	landeseite
+herren-kompressionsshirt-mit-reissverschluss-616800	2608071143381617400	16	8.35	ok	landeseite
