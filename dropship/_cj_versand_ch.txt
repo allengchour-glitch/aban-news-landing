@@ -3319,3 +3319,4 @@ gid://shopify/Product/16809510011271	ok	LED-Wandlampe 10 x 10 cm mit Akku
 gid://shopify/Product/16809509159303	nicht-versendbar	Tragbare Kühlbox mit 5 Kühlakkus
 gid://shopify/Product/16809500836231	nicht-versendbar	Wiederaufladbare LED-Nachttischlampe mit Akku
 gid://shopify/Product/16809416589703	ok	Kupferarmband mit Kreuz und Magneten
+gid://shopify/Product/16810237723015	nicht-versendbar	LED-Neonleuchte Doppelherz mit USB und Batteriefach
