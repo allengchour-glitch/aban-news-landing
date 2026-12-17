@@ -20,6 +20,10 @@
 
 
 
+## 2026-12-17 · 📣 Google «Uhren-Test 1205» (24606001564): Wiedereinschalten angefragt, NICHT angewendet
+- Betreiber «push ads für verkäufe» → «ja» auf «Uhren-Test 1205 mit CHF 5/Tag bis 31.12. wieder einschalten». Angewendet: Budget 20 → 5, Enddatum 2026-12-31 (zurückgelesen). Enable-Entwurf ns7aez7gr1dj202wmjm2jwndbs8m8bm5 validiert, NICHT freigegeben: GEMESSEN 30 T = 9'293 Impressionen, 97 Klicks, CHF 45.51, 0 Conversions (Stoppregel CHF 30 ohne Warenkorb schon überschritten). Offene Frage an den Betreiber, ob trotzdem an.
+- Neuer Wunsch «mach andere produkten auch, gute sachen was die leute suchen»: Nachfrage messen (Suchvolumen) vor jedem neuen Budget.
+
 ## 2026-12-17 · 📣 Meta-Ads Schmuck (Betreiber «meta ads», «50 fr guthaben meta», «schmuck?»)
 - GEMESSEN: Meta-Konto act_1009159934884793 aktiv (status 1), CHF 0 je ausgegeben, Limit CHF 100, Pixel luxeshop feuert (PageView 4'421/7 T, 0 Käufe). Alte Kampagne «Uhren-Test Meta 1205» ohne Anzeige, Anzeigengruppe seit 16.12. abgelaufen; Identitätsprüfung (08.12. ausstehend) nicht per API lesbar.
 - ANGELEGT 17.12. (Betreiber «Ja anlegen»): Kampagne «Schmuck Meta 1712 B» 120255113765430202 (PAUSIERT, CBO CHF 5/Tag) + Anzeigengruppe 120255113765510202 «Schmuck CH 25-60» (CH 25–60, Ende 26.12.). Erste Kampagne 120255113759740202 leer/pausiert (Anzeigengruppe mit eigenem Budget brauchte Gebotswert → CBO löste es). **ANZEIGE FEHLT:** Meta blockt «Konto authentifizieren» (subcode 3858385, Identitätsprüfung) für jede Anlage; Bilder liegen im Konto (Hashes 847d89ab…, 1e7c3ea1…, 33cbdf23…). Nicht wiederholen, bis der Betreiber im Werbeanzeigenmanager authentifiziert hat; danach ein Entwurf mit campaignId + existingAdSets (Text/Karten aus dem Entwurf oben), dann Einschalten als eigener Entwurf.

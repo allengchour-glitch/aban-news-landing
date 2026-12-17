@@ -1295,3 +1295,9 @@ pid:15518700044673
 slug:magnetisches-kabelloses-ladegerat-fur-handy
 pid:16811407049095
 slug:dicker-winter-schal-aus-baumwolle-leinen
+name:wandleuchtemitfarbwechsel
+pid:16809518498183
+slug:wandleuchte-mit-farbwechsel
+name:osterkranzmiteiern3636cm
+pid:16809631842695
+slug:osterkranz-mit-eiern-36-36-cm
