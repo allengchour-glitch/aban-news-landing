@@ -817,3 +817,4 @@
 2026-12-17T19:09:00.487Z	luxe-epic-spielerisch.wav	21.52	haustier	cjreel-1506133430751473664	stimme:nein	anteil		ab:B
 2026-12-17T19:11:55.584Z	luxe-epic-hybrid.wav	32	allgemein	cjreel-1392708963228848128	stimme:nein	anteil		ab:B
 2026-12-17T19:13:49.668Z	luxe-epic-sport.wav	58.08	fitness	cjreel-C568B3B4-E176-4F36-A291-3AA922CFF014	stimme:nein	anteil		ab:B
+2026-12-17T20:06:46.430Z	luxe-epic-elegant.wav	49.08	schmuck	cjreel-1356072331059007488	stimme:nein	anteil		ab:B

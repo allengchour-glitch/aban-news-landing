@@ -51,7 +51,7 @@
 - **Tor T7** in `dropship/tore/de-start.md` (Sicherung `de-test-1712/sicherung/de-start.md.vor-t7-1712`). `python3 tools/tore.py dropship/tore/de-start.md` läuft durch: T7 OFFEN «1/5», Gesamtstand 1 erfüllt / 6 offen.
 
 ## 4. Schritt für Schritt beim Live-Schalten (nach T1–T6)
-1. **Texte vorher CH-neutral machen:** Die Beschreibungen der 50 Produkte enthalten teils «LuxeStyle Schweiz · Gratis-Versand ab CHF 50 · 30 Tage Rückgabe». Google übernimmt das in den DE-Feed. Diese Zeilen raus oder in einen Theme-Block nur für CH verschieben. Ein Testlauf zählt vorher die Fundstellen.
+1. **Texte vorher CH-neutral machen:** Mindestens eine DE-Uhr (`mechanische-automatikuhr-im-casual-stil-473344`) trägt im Merchant Center «bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe». Google würde das in den DE-Feed übernehmen. Wie viele der 50 Produkte betroffen sind, ist nicht gezählt. Diese Zeilen raus oder in einen Theme-Block nur für CH verschieben. Ein Testlauf zählt vorher die Fundstellen.
 2. **GMC-Schaufenster abstimmen (PR nach `main`, Betreiber merged):** Vorschlag in `automation/lib/gmc_schaufenster.mjs`, den Tag `markt-de-test` in `NACHFRAGE_TAGS` aufnehmen (Stufe 0). Die Sperren (Sperrtag, nicht lieferbar, schwach bewertet, Lizenz) prüfen weiter zuerst. Danach `PHASE=aufnehmen` für die 17 fehlenden Produkte. Offen ist, ob `niedrig-bewertet-nicht-bewerben` (Sommerkleid ärmellos, Schwarz) als Sperre greift. Falls ja, das Produkt im DE-Katalog ersetzen. **Nicht umgesetzt.**
 3. **Präsenz anlegen:** die zwei Aufrufe aus `web_praesenz_de_live.json` ausführen und die ID zurücklesen.
 4. **Kollektion freigeben:** `seo.hidden` von `de-auswahl` löschen (Metafeld weg oder 0).
