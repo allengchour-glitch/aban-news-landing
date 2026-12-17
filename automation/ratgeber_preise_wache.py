@@ -181,8 +181,12 @@ def finde(html):
             if f["art"] == "preis" and STUECK_W.match(nach):
                 f["art"] = "stueckpreis"                 # «CHF 7.98 pro Brille»
             elif f["art"] == "preis" and re.match(r"[–-]\s*\d", nach):
-                f["art"] = "spanne"                      # «CHF 38.90–41.90»
-            if f["art"] in ("preis", "naeherung", "vergleich"):
+                mb = re.match(r"[–-]\s*(\d{1,4}(?:[.,]\d{2})?)\b", nach)
+                if mb and re.search(r"[.,]\d{2}$", z):
+                    f["art"], f["bis"] = "spanne", _num(mb.group(1))   # «CHF 38.90–41.90» = Produkt-Preisspanne (min–max)
+                else:
+                    f["art"] = "budget"                  # «CHF 30-80 Sonnenbrille · Wallet» = Budgetstufe, kein Produktpreis
+            if f["art"] in ("preis", "naeherung", "vergleich", "spanne"):
                 vorher = [l for l in links if l[1] <= p]
                 zwischen = _text(html[vorher[-1][1]:p]) if vorher else ""
                 # verbraucht: zwischen Link und diesem Preis stand schon ein Produktpreis → dieser gehört zu etwas Unverlinktem
@@ -269,10 +273,17 @@ def bewerte(html, infos, artikel=None, lang="de"):
     funde = finde(html)
     abw, grenz, aend = [], [], []
     for f in funde:
-        if f["art"] in ("naeherung", "spanne") and f["handle"]:
+        if f["art"] == "spanne" and f["handle"]:
+            # Spanne «CHF a–b» muss genau min–max des Produkts sein (17.12. Prüfung: 5 veraltete Spannen blieben sonst still)
+            info = infos.get(f["handle"])
+            if info and not (abs(f["zahl"] - info["min"]) < 0.005 and abs(f["bis"] - info["max"]) < 0.005):
+                abw.append((f, "spanne", None))
+                grenz.append((f, "Spanne %.2f–%.2f ≠ Shop %.2f–%.2f (nicht angefasst) «%s»" % (f["zahl"], f["bis"], info["min"], info["max"], f["kontext"])))
+            continue
+        if f["art"] == "naeherung" and f["handle"]:
             ok, soll, grund, _ = urteil(f, infos.get(f["handle"]))
             if not ok:
-                grenz.append((f, "%s «%s» ≠ Shop (nicht angefasst)" % ("Näherung" if f["art"] == "naeherung" else "Spanne", f["kontext"])))
+                grenz.append((f, "Näherung «%s» ≠ Shop (nicht angefasst)" % f["kontext"]))
             continue
         if f["art"] != "preis" or not f["handle"]:
             continue
@@ -630,6 +641,22 @@ def selbsttest():
     a, g, ae = bewerte('<p><a href="/products/sonnenbrille-retro">Brille</a>: Versand CHF 19.90 ins Ausland.</p>', infos)
     gleich("Versandpreis kein Produktpreis", ae, [])
 
+    # 17 (Nachprüfung 17.12.): Spanne, Budgetstufe, verbrauchter Link, Vergleichspreis, Abstand, FR nur DE-Handles
+    a, g, ae = bewerte('<ul><li><a href="/products/set-mehrfach">Set</a> – CHF 18.90–24.90</li></ul>', infos)
+    gleich("Spanne veraltet → Abweichung, nicht angefasst", (len(a), ae), (1, []))
+    a, g, ae = bewerte('<ul><li><a href="/products/set-mehrfach">Set</a> – CHF 19.90–24.90</li></ul>', infos)
+    gleich("Spanne = min–max ok", a, [])
+    a, g, ae = bewerte('<p>Mehr: <a href="/products/sonnenbrille-retro">Brille</a> CHF 30-80 Sonnenbrille · Wallet</p>', infos)
+    gleich("Budgetstufe kein Produktpreis", a, [])
+    a, g, ae = bewerte('<p><a href="/products/sonnenbrille-retro">Brille</a> CHF 16.90, dazu ein Etui CHF 12.90</p>', infos)
+    gleich("zweiter Preis nach Link verbraucht", ae, [])
+    a, g, ae = bewerte('<p><a href="/products/kissen">Kissen</a> für CHF 39.90</p>', infos)
+    gleich("Vergleichspreis des Produkts ok", a, [])
+    a, g, ae = bewerte('<p><a href="/products/sonnenbrille-retro">Brille</a> ' + 'wort ' * 60 + 'für CHF 14.90</p>', infos)
+    gleich("Abstand > MAX_ABSTAND", ae, [])
+    fneu, gemacht, fehlend = fr_nachziehen(fr + '<p><a href="/products/baby-pflegeset">set</a> CHF 15.90</p>', de_ae, infos)
+    gleich("FR: nur von DE geänderte Handles", "CHF 15.90" in fneu, True)
+
     # Mutationsprobe: jede Schutzregel wird einzeln ausgeschaltet → mindestens ein Kanarienvogel muss fallen
     if os.environ.get("RP_MUTATION") != "1" and not fehler:
         import subprocess
@@ -654,6 +681,12 @@ def selbsttest():
             ("Sprung-Schutz aus", 'if not (SPRUNG[0] <= faktor <= SPRUNG[1])', 'if False'),
             ("Stand-Datum aus", 'm = STAND_RE.match(html[f["ende"]:f["ende"] + 30])', 'm = None'),
             ("für bleibt stehen", 'm = re.search(r"(?:für|pour)', 'm = re.search(r"(?:xxfür|pour)'),
+            ("Spannen-Prüfung aus", 'if info and not (abs(f["zahl"] - info["min"]) < 0.005', 'if False and not (abs(f["zahl"] - info["min"]) < 0.005'),
+            ("Budgetstufe als Spanne", 'if mb and re.search(r"[.,]\\d{2}$", z):', 'if mb:'),
+            ("verbraucht aus", 'and not verbraucht and', 'and'),
+            ("Vergleichspreis-ok aus", 'if any(abs(z - p) < 0.005 for p in info["vergleich"]):', 'if False:'),
+            ("Abstand aus", 'MAX_ABSTAND = 260', 'MAX_ABSTAND = 99999'),
+            ("FR-Filter aus", 'nimm = [a for a in aend if (', 'nimm = [a for a in aend if True or ('),
             ("Absatzgrenze aus", 'BLOCK_RE = re.compile(r"<(/?)(p|li|tr|', 'BLOCK_RE = re.compile(r"<(/?)(xxp|'),
         ]
         ueberlebt = []

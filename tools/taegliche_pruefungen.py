@@ -165,6 +165,11 @@ PRUEFUNGEN = [
     # Gebündelt (GraphQL-Aliase, 40 Handles je Anfrage, ~10 s statt ~5 Min), liest nur (SCHARF fliegt hier raus), Exit 2 = ⚠️ umleitbar, 3 = unklar; POD/ohne Ziel nur als Hinweis.
     ("TOTE-PRODUKTLINKS-TEST", ["python3", "automation/tote_produktlinks_umleiten.py", "--selbsttest"], "exit", "--selbsttest"),
     ("TOTE-PRODUKTLINKS", ["python3", "automation/tote_produktlinks_umleiten.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 (dropship/RATGEBER-PREISE-1712.md): Preise in Blog-Artikeln (Ratgeber + Magazin) gegen den Shop-Preis des verlinkten Produkts
+    # (Salzlampe 24.90 statt 26.90, Napf 15.90 statt 19.90 samt Kombi-Summe). Test = Kanarien aus den echten Fällen + Mutationsprobe (kein Netz);
+    # Wache liest nur (SCHARF fliegt hier raus), gebündelt 40 Handles je Anfrage, Exit 2 = ⚠️ Abweichung, 3 = unklar.
+    ("RATGEBER-PREISE-TEST", ["python3", "automation/ratgeber_preise_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("RATGEBER-PREISE", ["python3", "automation/ratgeber_preise_wache.py", "--wache"], "wache", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

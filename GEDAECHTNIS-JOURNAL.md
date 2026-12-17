@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 08:40 UTC · 💰 Ratgeber-Preise = Shop-Preise (wf_39536a2c-1f9)
+- `automation/ratgeber_preise_wache.py` (Trocken/SCHARF/--wache/--selbsttest 44 Kanarien, Mutation 25/25), Tagesprüfung RATGEBER-PREISE(+TEST). Vorher 301 falsche Preise in 104 von 360 Artikeln → 296 korrigiert in 102 Artikeln (283 nach oben!), FR in 17 Artikeln nachgezogen (0 outdated). Sicherung `dropship/ratgeber-preise-1712/vorher.json`.
+- Prüfer fand blinden Fleck: Preisspannen bekamen nie ein Produkt → nie geprüft; behoben. Wache jetzt ⚠️ 11 Handfälle: Herrenuhr «Saphirglas … CHF 129.90» verlinkt Quarzuhr 16.90 (3 Artikel), UV400-5er-Set vs Einzelbrille, Mini-Staubsauger, 6 veraltete Spannen (Männerröcke-Ratgeber verlinkt Damenkleid). → Folge-Workflow.
+- Lehre: Preise in Blogtexten veralten still (Repricing ohne Rückwirkung auf Artikel) — jetzt täglich gemessen.
+
 ## 2026-12-17 08:10 UTC · 🎬 Ads-Skripte umgesetzt + Kristall-SKU (wf_9971e0e6-c44)
 - Kristall-Set: Lieferung (CJ Set1, 8 Spitzen, 220 g) = Seite; nur SKU hiess «3-TEILIG» → live `LX-23-KRISTALL-SET-8-TEILIG`, Zuordnungszeile ergänzt (alte bleibt für Altbestellungen), Engine/Ampel/Lagerabgleich finden beide. `dropship/KRISTALL-SET-1712.md`.
 - Material: CJ hat für Wickel/Uhr/Kristall KEIN Video → 2 Foto-Reels (Wickel, Uhr; Tore ok, Jury 8,5/8,8, Hersteller «Dianpai» vom Zifferblatt retuschiert) als ready in reels_seed.csv; 2 IG-Karussells nur `hold` (Doppelpost-Regel Produkt: Reel zuerst). Uhr trägt Tag `rueckhol-0907` → Karussell-Poster sperrt sie. Kristall weggelassen (schon gepostet). `dropship/ADS-MATERIAL-1712.md`. Prüfer: 0 Befunde.
