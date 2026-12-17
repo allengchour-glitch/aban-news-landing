@@ -1,9 +1,20 @@
-# Auswahl nachrüsten — scharf 2026-12-17 09:24 UTC
+# Auswahl nachrüsten — scharf 2026-12-17 10:30 UTC
 
-umgebaut: 0 · MANUELL: 509 · Fehler: 0
+umgebaut: 6 · MANUELL: 520 · Fehler: 0
 
 ## MANUELL (Grund)
 
+- LED-Neonleuchte Doppelherz mit USB und Batteriefach (`led-neonleuchte-doppelherz-mit-usb-und-batteri-611904`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Weihnachtstischläufer aus Baumwolle und Leinen (`weihnachtstischlaufer-aus-baumwolle-und-leinen-021595`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Rote Flanell-Partyhüte mit Streifen (`rote-flanell-partyhute-mit-streifen-29cd21`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Weihnachtstischdecke 2,75 m (`weihnachtstischdecke-2-75-m-094400`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Geschenkset für Geschäftspartner – Keramik (`geschenkset-fur-geschaftspartner-keramik-603328`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Halloween-Dekofigur Fledermaus-Wichtel (`halloween-dekofigur-fledermaus-wichtel-632064`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Weihnachtliche Tischdecke mit Karomuster (`weihnachtliche-tischdecke-mit-karomuster-728960`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Künstlicher Weihnachtsbaum in Rosa · 60 cm (`kunstlicher-weihnachtsbaum-in-rosa-60-cm-754816`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Weihnachtliche Lichterkette 2 m, 20 Warmweiss-LEDs (`weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Geschenktüte 45 × 33 cm Santa-Motiv (`geschenktute-45-33-cm-santa-motiv-618700`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Weisser Plüsch-Schneeball-Tannenbaum-Skirt (`weisser-plusch-schneeball-tannenbaum-skirt-069888`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Weihnachtssocke mit Beleuchtung (`weihnachtssocke-mit-beleuchtung-726592`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Romantische Weihnachtskerzenständer aus Schmiedeeisen (`romantische-weihnachtskerzenstander-aus-schmie-602000`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Weihnachtsmütze für Erwachsene 155×30 cm (`weihnachtsmutze-fur-erwachsene-155-30-cm-4ca0bc`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
@@ -49,7 +60,7 @@ umgebaut: 0 · MANUELL: 509 · Fehler: 0
 - Badebombe aus Meersalz (`badebombe-aus-meersalz-9972f9`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Elektrischer Kopfhautmassagekamm (`elektrischer-kopfhautmassagekamm-620600`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Katzengeschirr mit Leine aus Leder (`katzengeschirr-mit-leine-aus-leder-198400`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
-- Handmassagegerät mit Wärmefunktion (`handmassagegerat-mit-warmefunktion-c41632`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Handmassagegerät mit Wärmefunktion (`handmassagegerat-mit-warmefunktion-c41632`): nicht mehr aktiv
 - Küchenschürze aus reiner Baumwolle (`kuchenschurze-aus-reiner-baumwolle-413056`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Gesichtsroller mit drei Aufsaetzen (`gesichtsroller-mit-drei-aufsaetzen-06dd2d`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Moderne LED-Deckenlampe aus Eisen, 40 cm (`moderne-led-deckenlampe-aus-eisen-40-cm-383424`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
@@ -59,8 +70,8 @@ umgebaut: 0 · MANUELL: 509 · Fehler: 0
 - Kinderzimmer-Deckenlampe Flugzeug (`kinderzimmer-deckenlampe-flugzeug-080896`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Elektrische Gesichtsbürste mit Ultraschall (`elektrische-gesichtsburste-mit-ultraschall-486400`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - LED-Wandlampe 10 x 10 cm mit Akku (`led-wandlampe-10-x-10-cm-mit-akku-647808`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
-- Tragbare Kühlbox mit 5 Kühlakkus (`tragbare-kuhlbox-mit-5-kuhlakkus-637900`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
-- Wandlampe aus Glas im Vintage-Design (`wandlampe-aus-glas-im-vintage-design-7927ca`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Tragbare Kühlbox mit 5 Kühlakkus (`tragbare-kuhlbox-mit-5-kuhlakkus-637900`): nicht mehr aktiv
+- Wandlampe aus Glas im Vintage-Design (`wandlampe-aus-glas-im-vintage-design-7927ca`): nicht mehr aktiv
 - Faltbarer Aufbewahrungskorb 25 L (`faltbarer-aufbewahrungskorb-25-l-638700`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Flüssige Grundierung fürs Gesicht (`flussige-grundierung-furs-gesicht-428416`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Weihnachtsvorhänge mit Digitaldruck · 2 Stück (`weihnachtsvorhange-mit-digitaldruck-2-stuck-624600`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
@@ -89,7 +100,7 @@ umgebaut: 0 · MANUELL: 509 · Fehler: 0
 - Klemmbausteine Blumenstrauss mit Holzsockel (`klemmbausteine-blumenstrauss-mit-holzsockel-694144`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Kupferarmband mit Kreuz und Magneten (`kupferarmband-mit-kreuz-und-magneten-830784`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Elektrische Krallenschleifmaschine (`elektrische-krallenschleifmaschine-854528`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
-- Ferngesteuertes Baufahrzeug mit 2,4-GHz-Funksteuerung (`ferngesteuertes-baufahrzeug-mit-2-4-ghz-funkst-734d7a`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Ferngesteuertes Baufahrzeug mit 2,4-GHz-Funksteuerung (`ferngesteuertes-baufahrzeug-mit-2-4-ghz-funkst-734d7a`): nicht mehr aktiv
 - Einzelsteiner Ring aus Naturstein (`einzelsteiner-ring-aus-naturstein-892224`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Verstellbarer Ring aus 925er-Silber (`verstellbarer-ring-aus-925er-silber-9eab65`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Perlenarmband mit Wolfskopf (`perlenarmband-mit-wolfskopf-748480`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
@@ -113,7 +124,7 @@ umgebaut: 0 · MANUELL: 509 · Fehler: 0
 - Projektor V1 H727 – Auto-Focus, 300 ANSI-Lumen (`projektor-v1-h727-auto-focus-300-ansi-lumen-608400`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Minimalistisches Hundegeschirr mit Leine (`minimalistisches-hundegeschirr-mit-leine-230464`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Hundegeschirr aus Polyester – klein bis mittel (`hundegeschirr-aus-polyester-klein-bis-mittel-243648`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
-- Dreieckschraubendreher U-Typ mit Magnetspitze (`dreieckschraubendreher-u-typ-mit-magnetspitze-adc80b`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Dreieckschraubendreher U-Typ mit Magnetspitze (`dreieckschraubendreher-u-typ-mit-magnetspitze-adc80b`): nicht mehr aktiv
 - Reflektierendes Hundegeschirr – Granatapfel (`reflektierendes-hundegeschirr-granatapfel-894464`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Verstellbares Nylon-gewebtes Uhrenarmband (`verstellbares-nylon-gewebtes-uhrenarmband-023872`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Triangular-Overlord Bohrerset mit Dreieckgriff (`triangular-overlord-bohrerset-mit-dreieckgriff-02506c`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)

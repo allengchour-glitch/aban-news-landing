@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-17T09:32Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-17T10:28Z
 
-Aktive gescannt: 33 · ohne Kategorie: 33 · heute gesetzt: 30 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 15 · ohne Kategorie: 15 · heute gesetzt: 12 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- sneaker-herren-retro-laufschuhe-weiss-blau-gra-006400 · Herrenschuhe → Apparel & Accessories > Shoes
-- retro-sneaker-in-weizen-schwarz-und-weiss-508672 · Herrenschuhe → Apparel & Accessories > Shoes
-- low-top-sneaker-aus-stoff-grun-schwarz-weiss-b-487360 · Herrenschuhe → Apparel & Accessories > Shoes
-- beige-schwarze-low-top-sneaker-mit-mittelabsat-842240 · Herrenschuhe → Apparel & Accessories > Shoes
-- oversized-herrenschuhe-aus-kunstleder-mit-velc-633000 · Herrenschuhe → Apparel & Accessories > Shoes
+- hundelatzwollpullover-herbst-winter-467904 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- weihnachtskeks-manne-lichtdekoration-611500 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- weihnachtsbaum-kranzunterlage-e08a41 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- 40-cm-tisch-led-weihnachtsbaum-nachtlicht-516480 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- weihnachts-turgriff-abdeckung-aus-polyester-618300 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
 

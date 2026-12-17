@@ -22187,3 +22187,5 @@ bedrucktes-kleid-mit-v-ausschnitt-628000	2608100239221628800	16	10.85	ok	landese
 turkises-kleid-mit-zitronenmuster-604800	2608100203071605500	16	10.24	ok	landeseite
 elegantes-plissee-kleid-mit-fledermausarmeln-618300	2608091203511618900	16	10.85	ok	landeseite
 kreativer-bonsai-bausatz-begrussungs-fohre-602400	2605070241471602900	16	17.25	ok	landeseite
+kariertes-langarm-hemdblusenkleid-fur-damen-621400	2608091001231622000	16	11.92	ok	landeseite
+eulen-tischlampe-bausatz-fur-kinder-627000	2605040604251627500	7	14.60	ok	landeseite
