@@ -1,4 +1,4 @@
 # Vom Betreiber abgeschlossene CJ-Disputes (cj_dispute_wache.py schweigt dazu)
 SH2610301526061308500  # LX1021 Nibosi-Uhr, Betreiber 30.11.2026 «ist schon lange erledigt, schliesse ab»
 SH2610301526061308500  # LX1021: per API disputes/cancel geschlossen 02.12.2026 17:30 UTC (Status 700, finallyDeal 4), Betreiber «mache fertig»
-SD2612091920100643700	LX1061	erstattet USD 74.02 2026-12-17
+SH2612161844371293000  # LX1061: CJ erstattet USD 74.02 (17.12.); Kunde #1061 in #1066 verrechnet, keine Shopify-Erstattung nötig
