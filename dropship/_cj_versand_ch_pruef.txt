@@ -22046,3 +22046,7 @@ satin-mermaid-rock-im-franzosischen-stil-602100	2608051126381602700	16	7.43	ok	l
 faltbarer-wasserbeutel-630700	2608090547541631400	16	5.32	ok	landeseite
 dunkelroter-a-linien-tellerrock-mit-schottenmu-630100	2608051120521630800	16	10.85	ok	landeseite
 high-waist-shaping-leggings-635500	2608070819221636100	16	6.25	ok	landeseite
+damen-outdoor-sport-leggings-blickdicht-626100	2608040826451627000	16	8.35	ok	landeseite
+leoparden-minirock-im-bodycon-stil-fur-damen-628400	2608070638271629100	16	6.01	ok	landeseite
+tutu-rock-aus-6-lagigem-tull-622800	2608060852341623400	16	9.29	ok	landeseite
+mesh-bleistiftrock-mit-spitze-614400	2608050903051615100	16	7.28	ok	landeseite
