@@ -1,0 +1,4917 @@
+{
+ "zeit": "20261217T154756Z",
+ "markt": {
+  "m": {
+   "status": "DRAFT",
+   "enabled": false,
+   "handle": "de-test"
+  },
+  "pub": {
+   "autoPublish": false,
+   "catalog": {
+    "id": "gid://shopify/MarketCatalog/228744364423",
+    "status": "DRAFT"
+   }
+  },
+  "pl": {
+   "fixedPricesCount": 0,
+   "currency": "EUR"
+  }
+ },
+ "tag_traeger": [],
+ "festpreise": {},
+ "in_publikation": {
+  "gid://shopify/Product/15412911964545": false,
+  "gid://shopify/Product/15412915110273": false,
+  "gid://shopify/Product/15525494686081": false,
+  "gid://shopify/Product/15413023342977": false,
+  "gid://shopify/Product/15412915470721": false,
+  "gid://shopify/Product/15413725102465": false,
+  "gid://shopify/Product/15413024915841": false,
+  "gid://shopify/Product/15412902953345": false,
+  "gid://shopify/Product/15413724676481": false,
+  "gid://shopify/Product/15412919566721": false,
+  "gid://shopify/Product/15412918190465": false,
+  "gid://shopify/Product/15412919402881": false,
+  "gid://shopify/Product/15413649998209": false,
+  "gid://shopify/Product/15412969406849": false,
+  "gid://shopify/Product/15448587075969": false,
+  "gid://shopify/Product/15421617537409": false,
+  "gid://shopify/Product/15412919304577": false,
+  "gid://shopify/Product/15430491373953": false,
+  "gid://shopify/Product/15413074985345": false,
+  "gid://shopify/Product/15413739684225": false,
+  "gid://shopify/Product/16604933783943": false,
+  "gid://shopify/Product/15519829688705": false,
+  "gid://shopify/Product/15422934909313": false,
+  "gid://shopify/Product/15422970167681": false,
+  "gid://shopify/Product/15422912332161": false,
+  "gid://shopify/Product/15524699767169": false,
+  "gid://shopify/Product/16607161713031": false,
+  "gid://shopify/Product/15516217770369": false,
+  "gid://shopify/Product/15521533919617": false,
+  "gid://shopify/Product/15520389202305": false,
+  "gid://shopify/Product/15517584982401": false,
+  "gid://shopify/Product/15523907436929": false,
+  "gid://shopify/Product/15525500551553": false,
+  "gid://shopify/Product/15524882416001": false,
+  "gid://shopify/Product/15525499666817": false,
+  "gid://shopify/Product/15524875338113": false,
+  "gid://shopify/Product/15443243729281": false,
+  "gid://shopify/Product/15454601576833": false,
+  "gid://shopify/Product/15448904106369": false,
+  "gid://shopify/Product/15509391212929": false,
+  "gid://shopify/Product/15454303486337": false,
+  "gid://shopify/Product/15448908202369": false,
+  "gid://shopify/Product/15447593976193": false,
+  "gid://shopify/Product/15447919395201": false,
+  "gid://shopify/Product/15431608140161": false,
+  "gid://shopify/Product/16603305836935": false,
+  "gid://shopify/Product/16604911305095": false,
+  "gid://shopify/Product/15431536181633": false,
+  "gid://shopify/Product/16603319665031": false,
+  "gid://shopify/Product/16603320320391": false
+ },
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15412911964545",
+   "handle": "2-teiliges-leinen-set-provence-hemd-wide-leg-hose",
+   "title": "2-teiliges Leinen-Set «Provence» – Hemd & Wide-Leg-Hose",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "fokus-damenmode",
+    "gfeed-anstupsen-260929",
+    "kunden-liebling",
+    "nachfrage-liebling",
+    "neu",
+    "sommer-2026",
+    "sort-damen-sets",
+    "sort-damen-sets-hose",
+    "sort-damen-sets-sommer",
+    "vegan"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55747875897729",
+     "title": "Weiss / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875930497",
+     "title": "Weiss / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875963265",
+     "title": "Weiss / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875996033",
+     "title": "Weiss / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876028801",
+     "title": "Weiss / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876061569",
+     "title": "Weiss / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875701121",
+     "title": "Pink / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875733889",
+     "title": "Pink / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875766657",
+     "title": "Pink / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875799425",
+     "title": "Pink / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875832193",
+     "title": "Pink / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747875864961",
+     "title": "Pink / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876094337",
+     "title": "Weinrot / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876127105",
+     "title": "Weinrot / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876159873",
+     "title": "Weinrot / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876192641",
+     "title": "Weinrot / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876225409",
+     "title": "Weinrot / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876258177",
+     "title": "Weinrot / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876290945",
+     "title": "Camel / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876323713",
+     "title": "Camel / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876356481",
+     "title": "Camel / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876389249",
+     "title": "Camel / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876422017",
+     "title": "Camel / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876454785",
+     "title": "Camel / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876487553",
+     "title": "Jeansblau / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876520321",
+     "title": "Jeansblau / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876553089",
+     "title": "Jeansblau / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876585857",
+     "title": "Jeansblau / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876618625",
+     "title": "Jeansblau / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876651393",
+     "title": "Jeansblau / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876684161",
+     "title": "Schwarz / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876716929",
+     "title": "Schwarz / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876749697",
+     "title": "Schwarz / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876782465",
+     "title": "Schwarz / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876815233",
+     "title": "Schwarz / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747876848001",
+     "title": "Schwarz / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412915110273",
+   "handle": "abendkleid-sirene-high-slit-meerjungfrau-mit-schleppe",
+   "title": "Abendkleid «Sirène» – High-Slit Meerjungfrau mit Schleppe",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "fokus-damenmode",
+    "gb-google",
+    "gfeed-anstupsen-260929",
+    "google-behalten",
+    "kat-abendkleider",
+    "kategorie-kleid",
+    "kleid",
+    "kleider",
+    "neu",
+    "sort-damen-kleider",
+    "sort-damen-kleider-abend"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55747898114433",
+     "title": "Weinrot / S",
+     "price": "49.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747898147201",
+     "title": "Weinrot / M",
+     "price": "49.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747898179969",
+     "title": "Weinrot / L",
+     "price": "49.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747898212737",
+     "title": "Weinrot / XL",
+     "price": "49.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747898245505",
+     "title": "Weiss / S",
+     "price": "49.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747898278273",
+     "title": "Weiss / M",
+     "price": "49.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747898311041",
+     "title": "Weiss / L",
+     "price": "49.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747898343809",
+     "title": "Weiss / XL",
+     "price": "49.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15525494686081",
+   "handle": "armellose-strickweste-mit-rundhalsausschnitt-633100",
+   "title": "Ärmellose Strickweste mit Rundhalsausschnitt",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "gfeed-nachpruefen-2909b",
+    "kat-damen-pullover",
+    "mode",
+    "neuheit",
+    "sort-damen-jacken-maentel",
+    "sort-damen-jacken-westen",
+    "sort-westen-gilets",
+    "such-strickjacke",
+    "weste"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56225609482625",
+     "title": "Blau / S",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609515393",
+     "title": "Blau / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609548161",
+     "title": "Blau / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609580929",
+     "title": "Blau / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609613697",
+     "title": "Blau / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609646465",
+     "title": "Pfauengrün / S",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609679233",
+     "title": "Pfauengrün / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609712001",
+     "title": "Pfauengrün / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609744769",
+     "title": "Pfauengrün / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609777537",
+     "title": "Pfauengrün / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609810305",
+     "title": "Dunkelgrün / S",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609843073",
+     "title": "Dunkelgrün / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609875841",
+     "title": "Dunkelgrün / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609908609",
+     "title": "Dunkelgrün / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609941377",
+     "title": "Dunkelgrün / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225609974145",
+     "title": "Schwarz / S",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610006913",
+     "title": "Schwarz / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610039681",
+     "title": "Schwarz / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610072449",
+     "title": "Schwarz / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610105217",
+     "title": "Schwarz / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610137985",
+     "title": "Weinrot / S",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610170753",
+     "title": "Weinrot / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610203521",
+     "title": "Weinrot / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610236289",
+     "title": "Weinrot / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56225610269057",
+     "title": "Weinrot / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15413023342977",
+   "handle": "herren-leinenhose-lino-locker-atmungsaktiv",
+   "title": "Herren-Leinenhose «Lino» – locker & atmungsaktiv",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "gb-google",
+    "google-behalten",
+    "herren",
+    "herren-mode",
+    "hose",
+    "hosen",
+    "mode",
+    "neu",
+    "sommer-2026",
+    "sort-herren-hosen",
+    "sort-herren-hosen-stoff-chino",
+    "vegan"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55748694606209",
+     "title": "Khaki / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694638977",
+     "title": "Khaki / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694671745",
+     "title": "Khaki / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694704513",
+     "title": "Khaki / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694737281",
+     "title": "Khaki / XXL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694770049",
+     "title": "Khaki / 3XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694802817",
+     "title": "Schwarz / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694835585",
+     "title": "Schwarz / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694868353",
+     "title": "Schwarz / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694901121",
+     "title": "Schwarz / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694933889",
+     "title": "Schwarz / XXL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694966657",
+     "title": "Schwarz / 3XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748694999425",
+     "title": "Weiss / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695032193",
+     "title": "Weiss / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695064961",
+     "title": "Weiss / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695097729",
+     "title": "Weiss / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695130497",
+     "title": "Weiss / XXL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695163265",
+     "title": "Weiss / 3XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695196033",
+     "title": "Marineblau / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695228801",
+     "title": "Marineblau / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695261569",
+     "title": "Marineblau / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695294337",
+     "title": "Marineblau / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695327105",
+     "title": "Marineblau / XXL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695359873",
+     "title": "Marineblau / 3XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695392641",
+     "title": "Beige / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695425409",
+     "title": "Beige / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695458177",
+     "title": "Beige / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695490945",
+     "title": "Beige / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695523713",
+     "title": "Beige / XXL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695556481",
+     "title": "Beige / 3XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695589249",
+     "title": "Grau / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695622017",
+     "title": "Grau / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695654785",
+     "title": "Grau / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695687553",
+     "title": "Grau / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695720321",
+     "title": "Grau / XXL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695753089",
+     "title": "Grau / 3XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695785857",
+     "title": "Armeegrün / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695818625",
+     "title": "Armeegrün / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695851393",
+     "title": "Armeegrün / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695884161",
+     "title": "Armeegrün / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695916929",
+     "title": "Armeegrün / XXL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695949697",
+     "title": "Armeegrün / 3XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748695982465",
+     "title": "Blau / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748696015233",
+     "title": "Blau / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748696048001",
+     "title": "Blau / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748696080769",
+     "title": "Blau / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748696113537",
+     "title": "Blau / XXL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748696146305",
+     "title": "Blau / 3XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412915470721",
+   "handle": "polka-dot-retro-kleid-daisy-deep-v-mit-schleife",
+   "title": "Polka-Dot Retro-Kleid «Daisy» – Vintage mit Schleife",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "neu",
+    "sort-damen-kleider",
+    "sort-damen-kleider-gemustert",
+    "sort-retro"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55747900866945",
+     "title": "Schwarz / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747900899713",
+     "title": "Schwarz / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747900932481",
+     "title": "Schwarz / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747900965249",
+     "title": "Schwarz / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747900998017",
+     "title": "Aprikose / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901030785",
+     "title": "Aprikose / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901063553",
+     "title": "Aprikose / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901096321",
+     "title": "Aprikose / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901129089",
+     "title": "Pink / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901161857",
+     "title": "Pink / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901194625",
+     "title": "Pink / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901227393",
+     "title": "Pink / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901260161",
+     "title": "Schokoladenbraun / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901292929",
+     "title": "Schokoladenbraun / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901325697",
+     "title": "Schokoladenbraun / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747901358465",
+     "title": "Schokoladenbraun / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15413725102465",
+   "handle": "cropped-blazer-damen-mit-pailletten-detail",
+   "title": "Cropped Blazer · Damen, mit Pailletten-Detail",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "kat-damen-jacke",
+    "sort-damen-jacken-blazer",
+    "sort-damen-jacken-maentel"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55751081787777",
+     "title": "Schwarz / S",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751081820545",
+     "title": "Schwarz / M",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751081853313",
+     "title": "Schwarz / L",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751081886081",
+     "title": "Schwarz / XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15413024915841",
+   "handle": "slip-kleid-nuit-v-ausschnitt-langarm-elegant",
+   "title": "Slip-Kleid «Nuit» – V-Ausschnitt, Langarm, elegant",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "kategorie-kleid",
+    "kleid",
+    "neu",
+    "sommer-2026",
+    "sort-damen-kleider",
+    "sort-damen-kleider-langarm"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55748701815169",
+     "title": "Schwarz / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748701847937",
+     "title": "Schwarz / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748701880705",
+     "title": "Schwarz / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748701913473",
+     "title": "Schwarz / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412902953345",
+   "handle": "2-teilige-mesh-bluse-resille-langarm-mit-hollow-out",
+   "title": "2-teilige Mesh-Bluse «Résille» – Langarm mit Hollow-out",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "gb-google",
+    "google-behalten",
+    "neu",
+    "sommer-2026",
+    "sort-damen-sets"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55747847946625",
+     "title": "Schwarz / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747847979393",
+     "title": "Schwarz / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747848012161",
+     "title": "Schwarz / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747848044929",
+     "title": "Schwarz / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747848077697",
+     "title": "Schwarz / XXL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747848110465",
+     "title": "Weiss / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747848143233",
+     "title": "Weiss / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747848176001",
+     "title": "Weiss / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747848208769",
+     "title": "Weiss / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747848241537",
+     "title": "Weiss / XXL",
+     "price": "34.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15413724676481",
+   "handle": "mini-kleid-mit-ruschen-spaghetti-trager-elastisch-sommer-2026",
+   "title": "Mini-Kleid mit Rüschen · Spaghetti-Träger, elastisch",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "neu",
+    "rueschen",
+    "sommer-2026",
+    "sort-damen-kleider",
+    "sort-damen-kleider-mini",
+    "sort-damen-kleider-ruesche",
+    "sort-damen-kleider-traeger",
+    "traeger"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55751079461249",
+     "title": "Weiss / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079494017",
+     "title": "Weiss / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079526785",
+     "title": "Weiss / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079559553",
+     "title": "Weiss / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079592321",
+     "title": "Schwarz / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079625089",
+     "title": "Schwarz / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079657857",
+     "title": "Schwarz / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079690625",
+     "title": "Schwarz / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079723393",
+     "title": "Blau / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079756161",
+     "title": "Blau / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079788929",
+     "title": "Blau / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079821697",
+     "title": "Blau / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079854465",
+     "title": "Rot / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079887233",
+     "title": "Rot / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079920001",
+     "title": "Rot / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751079952769",
+     "title": "Rot / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412919566721",
+   "handle": "schnurkleid-noir-schleifen-detail",
+   "title": "Schnürkleid «Noir» – Schleifen-Detail",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "dropship",
+    "kleid",
+    "kleider",
+    "neu",
+    "schnuerkleid",
+    "sort-damen-kleider",
+    "top-bestseller"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55747920527745",
+     "title": "Schwarz / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747920560513",
+     "title": "Schwarz / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747920593281",
+     "title": "Schwarz / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747920626049",
+     "title": "Schwarz / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747920658817",
+     "title": "Schwarz / 2XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412918190465",
+   "handle": "blumen-maxikleid-fleurette-neckholder-mit-fishtail",
+   "title": "Blumen-Maxikleid «Fleurette» – Neckholder mit Fishtail",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "kleider",
+    "neu",
+    "sommer-2026",
+    "sort-damen-kleider",
+    "sort-damen-kleider-blumen",
+    "sort-damen-kleider-maxi",
+    "sort-damen-kleider-traeger"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55747913515393",
+     "title": "Schwarz-Weiss / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913548161",
+     "title": "Schwarz-Weiss / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913580929",
+     "title": "Schwarz-Weiss / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913613697",
+     "title": "Schwarz-Weiss / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913646465",
+     "title": "Schwarz-Weiss / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913679233",
+     "title": "Braun / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913712001",
+     "title": "Braun / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913744769",
+     "title": "Braun / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913777537",
+     "title": "Braun / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913810305",
+     "title": "Braun / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913843073",
+     "title": "Orange / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913875841",
+     "title": "Orange / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913908609",
+     "title": "Orange / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913941377",
+     "title": "Orange / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747913974145",
+     "title": "Orange / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914006913",
+     "title": "Wie abgebildet / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914039681",
+     "title": "Wie abgebildet / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914072449",
+     "title": "Wie abgebildet / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914105217",
+     "title": "Wie abgebildet / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914137985",
+     "title": "Wie abgebildet / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914170753",
+     "title": "Gelb / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914203521",
+     "title": "Gelb / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914236289",
+     "title": "Gelb / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914269057",
+     "title": "Gelb / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914301825",
+     "title": "Gelb / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914334593",
+     "title": "Pink / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914367361",
+     "title": "Pink / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914400129",
+     "title": "Pink / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914432897",
+     "title": "Pink / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914465665",
+     "title": "Pink / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914498433",
+     "title": "Gepunktet / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914531201",
+     "title": "Gepunktet / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914563969",
+     "title": "Gepunktet / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914596737",
+     "title": "Gepunktet / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914629505",
+     "title": "Gepunktet / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914662273",
+     "title": "Hellgelb / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914695041",
+     "title": "Hellgelb / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914727809",
+     "title": "Hellgelb / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914760577",
+     "title": "Hellgelb / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914793345",
+     "title": "Hellgelb / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914826113",
+     "title": "Rosa / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914858881",
+     "title": "Rosa / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914891649",
+     "title": "Rosa / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914924417",
+     "title": "Rosa / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747914957185",
+     "title": "Rosa / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412919402881",
+   "handle": "etuikleid-lumea-cut-out-sheath",
+   "title": "Etuikleid «Lumea» – Cut-Out Sheath",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "kleider",
+    "neu",
+    "sommer-2026",
+    "sort-damen-kleider",
+    "sort-damen-kleider-business",
+    "sort-damen-kleider-figurbetont",
+    "top-bestseller"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55747919217025",
+     "title": "Weiss / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919249793",
+     "title": "Weiss / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919282561",
+     "title": "Weiss / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919315329",
+     "title": "Weiss / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919348097",
+     "title": "Schwarz / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919380865",
+     "title": "Schwarz / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919413633",
+     "title": "Schwarz / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919446401",
+     "title": "Schwarz / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919479169",
+     "title": "Hellgelb / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919511937",
+     "title": "Hellgelb / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919544705",
+     "title": "Hellgelb / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919577473",
+     "title": "Hellgelb / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919610241",
+     "title": "Weinrot / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919643009",
+     "title": "Weinrot / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919675777",
+     "title": "Weinrot / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919708545",
+     "title": "Weinrot / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919741313",
+     "title": "Hellblau / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919774081",
+     "title": "Hellblau / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919806849",
+     "title": "Hellblau / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919839617",
+     "title": "Hellblau / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919872385",
+     "title": "Braun / XS",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919905153",
+     "title": "Braun / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919937921",
+     "title": "Braun / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919970689",
+     "title": "Braun / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15413649998209",
+   "handle": "spitzen-bluse-mit-schleife-damen-patchwork-design-sommer-2026",
+   "title": "Spitzen-Bluse mit Schleife · Damen, Patchwork-Design",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "dropship",
+    "neu",
+    "sort-damen-blusen-bluse",
+    "sort-damen-blusen-hemden",
+    "sort-damen-blusen-spitze"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55750786908545",
+     "title": "Weiss / XS",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55750786941313",
+     "title": "Weiss / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55750786974081",
+     "title": "Weiss / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55750787006849",
+     "title": "Weiss / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412969406849",
+   "handle": "t-shirt-kleid-casa-locker-mit-print",
+   "title": "T-Shirt-Kleid «Casa» – locker mit Print",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "neu",
+    "sommer-2026",
+    "sort-damen-kleider",
+    "sort-damen-kleider-freizeit"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55748244144513",
+     "title": "Schokobraun / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244177281",
+     "title": "Schokobraun / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244210049",
+     "title": "Schokobraun / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244242817",
+     "title": "Schokobraun / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244275585",
+     "title": "Schokobraun / XXL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244308353",
+     "title": "Schokobraun / 3XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244341121",
+     "title": "Milchweiss / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244373889",
+     "title": "Milchweiss / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244406657",
+     "title": "Milchweiss / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244439425",
+     "title": "Milchweiss / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244472193",
+     "title": "Milchweiss / XXL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244504961",
+     "title": "Milchweiss / 3XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244537729",
+     "title": "Gelb / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244570497",
+     "title": "Gelb / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244603265",
+     "title": "Gelb / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244636033",
+     "title": "Gelb / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244668801",
+     "title": "Gelb / XXL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244701569",
+     "title": "Gelb / 3XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244734337",
+     "title": "Pink / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244767105",
+     "title": "Pink / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244799873",
+     "title": "Pink / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244832641",
+     "title": "Pink / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244865409",
+     "title": "Pink / XXL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244898177",
+     "title": "Pink / 3XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244930945",
+     "title": "Rot / S",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244963713",
+     "title": "Rot / M",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748244996481",
+     "title": "Rot / L",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748245029249",
+     "title": "Rot / XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748245062017",
+     "title": "Rot / XXL",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748245094785",
+     "title": "Rot / 3XL",
+     "price": "34.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15448587075969",
+   "handle": "midikleid-mit-zopfmuster-und-blumenprint-600200",
+   "title": "Midikleid mit Zopfmuster und Blumenprint",
+   "status": "ACTIVE",
+   "tags": [
+    "auto-entwurf-0926",
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "dropship",
+    "fokus-damenmode",
+    "gfeed-anstupsen-260929",
+    "kategorie-kleid",
+    "kleid",
+    "kleider",
+    "kunden-liebling",
+    "mode",
+    "sort-damen-kleider",
+    "sort-damen-kleider-blumen",
+    "sort-damen-kleider-midi"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55876172906881",
+     "title": "Aprikose / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876172939649",
+     "title": "Aprikose / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876172972417",
+     "title": "Aprikose / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173005185",
+     "title": "Aprikose / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173037953",
+     "title": "Aprikose / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173070721",
+     "title": "Himmelblau / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173103489",
+     "title": "Himmelblau / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173136257",
+     "title": "Himmelblau / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173169025",
+     "title": "Himmelblau / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173201793",
+     "title": "Himmelblau / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173234561",
+     "title": "Grün / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173267329",
+     "title": "Grün / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173300097",
+     "title": "Grün / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173332865",
+     "title": "Grün / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173365633",
+     "title": "Grün / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173398401",
+     "title": "Blau / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173431169",
+     "title": "Blau / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173463937",
+     "title": "Blau / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173496705",
+     "title": "Blau / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173529473",
+     "title": "Blau / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173562241",
+     "title": "Rosenprint / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173595009",
+     "title": "Rosenprint / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173627777",
+     "title": "Rosenprint / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173660545",
+     "title": "Rosenprint / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173693313",
+     "title": "Rosenprint / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173726081",
+     "title": "Schwarz / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173758849",
+     "title": "Schwarz / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173791617",
+     "title": "Schwarz / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173824385",
+     "title": "Schwarz / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173857153",
+     "title": "Schwarz / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173889921",
+     "title": "Pink / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173922689",
+     "title": "Pink / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173955457",
+     "title": "Pink / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876173988225",
+     "title": "Pink / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876174020993",
+     "title": "Pink / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876174053761",
+     "title": "Bunt / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876174086529",
+     "title": "Bunt / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876174119297",
+     "title": "Bunt / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876174152065",
+     "title": "Bunt / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55876174184833",
+     "title": "Bunt / XXL",
+     "price": "39.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15421617537409",
+   "handle": "boho-kleid-indigo-armellos-mit-knopfleiste-volant",
+   "title": "Boho-Kleid «Indigo» · Ärmellos mit Knopfleiste & Volant",
+   "status": "ACTIVE",
+   "tags": [
+    "aermellos",
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "neu",
+    "sommer-2026",
+    "sort-damen-kleider",
+    "sort-damen-kleider-boho",
+    "sort-damen-kleider-ruesche"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55775847317889",
+     "title": "Blau / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847350657",
+     "title": "Blau / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847383425",
+     "title": "Blau / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847416193",
+     "title": "Blau / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847448961",
+     "title": "Blau / 2XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847481729",
+     "title": "Blau / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847514497",
+     "title": "Khaki / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847547265",
+     "title": "Khaki / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847580033",
+     "title": "Khaki / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847612801",
+     "title": "Khaki / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847645569",
+     "title": "Khaki / 2XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847678337",
+     "title": "Khaki / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847711105",
+     "title": "Gelb / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847743873",
+     "title": "Gelb / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847776641",
+     "title": "Gelb / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847809409",
+     "title": "Gelb / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847842177",
+     "title": "Gelb / 2XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847874945",
+     "title": "Gelb / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847907713",
+     "title": "Weinrot / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847940481",
+     "title": "Weinrot / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775847973249",
+     "title": "Weinrot / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848006017",
+     "title": "Weinrot / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848038785",
+     "title": "Weinrot / 2XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848071553",
+     "title": "Weinrot / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848104321",
+     "title": "Rosa / S",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848137089",
+     "title": "Rosa / M",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848169857",
+     "title": "Rosa / L",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848202625",
+     "title": "Rosa / XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848235393",
+     "title": "Rosa / 2XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55775848268161",
+     "title": "Rosa / 3XL",
+     "price": "39.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412919304577",
+   "handle": "herren-sommerhemd-monsieur-french-court-style-kurzarm",
+   "title": "Herren-Rüschenhemd «Monsieur» – French Court Style, Langarm",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "dropship",
+    "hemd",
+    "herren",
+    "herren-mode",
+    "mode",
+    "neu",
+    "sort-herren-hemden",
+    "sort-herren-hemden-langarm",
+    "top-bestseller"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55747918561665",
+     "title": "Pink / S",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918594433",
+     "title": "Pink / M",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918627201",
+     "title": "Pink / L",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918659969",
+     "title": "Pink / XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918692737",
+     "title": "Pink / 2XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918725505",
+     "title": "Schwarz / S",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918758273",
+     "title": "Schwarz / M",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918791041",
+     "title": "Schwarz / L",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918823809",
+     "title": "Schwarz / XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918856577",
+     "title": "Schwarz / 2XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918889345",
+     "title": "Weiss / S",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918922113",
+     "title": "Weiss / M",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918954881",
+     "title": "Weiss / L",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747918987649",
+     "title": "Weiss / XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747919020417",
+     "title": "Weiss / 2XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15430491373953",
+   "handle": "damen-a-linien-kleid-fiorella-neckholder-bestickt",
+   "title": "Damen A-Linien-Kleid «Fiorella» · Neckholder, bestickt",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "neu",
+    "sommer-2026",
+    "sort-damen-kleider",
+    "sort-damen-kleider-aline",
+    "sort-damen-kleider-traeger"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55802599276929",
+     "title": "S",
+     "price": "54.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55802599309697",
+     "title": "M",
+     "price": "54.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55802599342465",
+     "title": "L",
+     "price": "54.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15413074985345",
+   "handle": "sommer-top-sole-v-neck-mit-knopfleiste",
+   "title": "Sommer-Top «Sole» – V-Neck mit Knopfleiste",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "mode",
+    "neu",
+    "sommer-2026",
+    "sort-damen-tops"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55748798939521",
+     "title": "Weiss / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748798972289",
+     "title": "Weiss / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799005057",
+     "title": "Weiss / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799037825",
+     "title": "Weiss / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799070593",
+     "title": "Schwarz / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799103361",
+     "title": "Schwarz / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799136129",
+     "title": "Schwarz / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799168897",
+     "title": "Schwarz / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799201665",
+     "title": "Khaki / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799234433",
+     "title": "Khaki / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799267201",
+     "title": "Khaki / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799299969",
+     "title": "Khaki / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799332737",
+     "title": "Olivgrün / S",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799365505",
+     "title": "Olivgrün / M",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799398273",
+     "title": "Olivgrün / L",
+     "price": "29.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55748799431041",
+     "title": "Olivgrün / XL",
+     "price": "29.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15413739684225",
+   "handle": "sommerkleid-armellos-damen-tailliert-elegant-schwarz",
+   "title": "Sommerkleid ärmellos · Damen, tailliert & elegant (Schwarz)",
+   "status": "ACTIVE",
+   "tags": [
+    "aermellos",
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "kleider",
+    "neu",
+    "niedrig-bewertet-nicht-bewerben",
+    "sort-damen-kleider",
+    "sort-damen-kleider-sommer"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55751194018177",
+     "title": "Schwarz / S",
+     "price": "32.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751194050945",
+     "title": "Schwarz / M",
+     "price": "32.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751194083713",
+     "title": "Schwarz / L",
+     "price": "32.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55751194116481",
+     "title": "Schwarz / XL",
+     "price": "32.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16604933783943",
+   "handle": "herren-langarmshirt-stehkragen-610800",
+   "title": "Herren Langarmshirt Stehkragen",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "herbst",
+    "herren",
+    "mode",
+    "neuheit",
+    "shirt",
+    "sort-herren-hemden",
+    "sort-herren-hemden-langarm",
+    "winter"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67617541390727",
+     "title": "Schwarz / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541423495",
+     "title": "Schwarz / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541456263",
+     "title": "Schwarz / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541489031",
+     "title": "Schwarz / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541521799",
+     "title": "Schwarz / 3XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541554567",
+     "title": "Weiss / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541587335",
+     "title": "Weiss / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541620103",
+     "title": "Weiss / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541652871",
+     "title": "Weiss / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541685639",
+     "title": "Weiss / 3XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541718407",
+     "title": "Marineblau / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541751175",
+     "title": "Marineblau / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541783943",
+     "title": "Marineblau / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541816711",
+     "title": "Marineblau / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541849479",
+     "title": "Marineblau / 3XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541882247",
+     "title": "Khaki / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541915015",
+     "title": "Khaki / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541947783",
+     "title": "Khaki / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617541980551",
+     "title": "Khaki / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542013319",
+     "title": "Khaki / 3XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542046087",
+     "title": "Grün / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542078855",
+     "title": "Grün / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542111623",
+     "title": "Grün / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542144391",
+     "title": "Grün / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542177159",
+     "title": "Grün / 3XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542209927",
+     "title": "Himmelblau / M",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542242695",
+     "title": "Himmelblau / L",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542275463",
+     "title": "Himmelblau / XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542308231",
+     "title": "Himmelblau / XXL",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67617542340999",
+     "title": "Himmelblau / 3XL",
+     "price": "26.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15519829688705",
+   "handle": "strandkleid-mit-spaghettitragern-614400",
+   "title": "Strandkleid mit Spaghettiträgern",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "kategorie-kleid",
+    "kleid",
+    "kleider",
+    "mode",
+    "neuheit",
+    "sort-damen-kleider",
+    "sort-damen-kleider-strand",
+    "sort-damen-kleider-traeger"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56191235096961",
+     "title": "S",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56191235129729",
+     "title": "M",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56191235162497",
+     "title": "L",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56191235195265",
+     "title": "XL",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15422934909313",
+   "handle": "leinen-set-lino-weste-weite-hose",
+   "title": "Set «Lino» · Weste + Hose mit geradem Bein",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "gb-google",
+    "google-behalten",
+    "neu",
+    "sommer-2026",
+    "sort-damen-sets",
+    "sort-damen-sets-hose",
+    "sort-westen-gilets",
+    "vegan"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55778295447937",
+     "title": "Beige / XS",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295480705",
+     "title": "Beige / S",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295513473",
+     "title": "Beige / M",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295546241",
+     "title": "Beige / L",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295579009",
+     "title": "Beige / XL",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295611777",
+     "title": "Beige / 2XL",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295644545",
+     "title": "Weiss / XS",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295677313",
+     "title": "Weiss / S",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295710081",
+     "title": "Weiss / M",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295742849",
+     "title": "Weiss / L",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295775617",
+     "title": "Weiss / XL",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295808385",
+     "title": "Weiss / 2XL",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295841153",
+     "title": "Schwarz / XS",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295873921",
+     "title": "Schwarz / S",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295906689",
+     "title": "Schwarz / M",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295939457",
+     "title": "Schwarz / L",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295972225",
+     "title": "Schwarz / XL",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296004993",
+     "title": "Schwarz / 2XL",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296037761",
+     "title": "Weinrot / XS",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296070529",
+     "title": "Weinrot / S",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296103297",
+     "title": "Weinrot / M",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296136065",
+     "title": "Weinrot / L",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296168833",
+     "title": "Weinrot / XL",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296201601",
+     "title": "Weinrot / 2XL",
+     "price": "59.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15422970167681",
+   "handle": "strick-cape-aria-solid-poncho-optik",
+   "title": "Strick-Cape «Aria» · Solid, Poncho-Optik",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kat-damen-pullover",
+    "neu",
+    "oberteil",
+    "sommer-2026",
+    "sort-damen-jacken-cape",
+    "sort-damen-jacken-maentel"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55778755412353",
+     "title": "Weiss",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755445121",
+     "title": "Grasgrün",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755477889",
+     "title": "Helllila",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755510657",
+     "title": "Schwarz",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755543425",
+     "title": "Grau",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755576193",
+     "title": "Kaffeebraun",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755608961",
+     "title": "Khaki",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755641729",
+     "title": "Dunkelgrau",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755674497",
+     "title": "Dunkellila",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755707265",
+     "title": "Himmelblau",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755740033",
+     "title": "Aprikose",
+     "price": "39.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755772801",
+     "title": "Braun",
+     "price": "39.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15422912332161",
+   "handle": "herren-strickhemd-amalfi-ajour-knit-camp-kragen",
+   "title": "Herren-Strickhemd «Amalfi» · Ajour-Knit, Camp-Kragen",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "dropship",
+    "hemd",
+    "herren",
+    "herren-mode",
+    "neu",
+    "sommer-2026",
+    "sort-herren-hemden"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55778219983233",
+     "title": "Blau / M",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220016001",
+     "title": "Blau / L",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220048769",
+     "title": "Blau / XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220081537",
+     "title": "Blau / 2XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220114305",
+     "title": "Blau / 3XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220147073",
+     "title": "Grün / M",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220179841",
+     "title": "Grün / L",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220212609",
+     "title": "Grün / XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220245377",
+     "title": "Grün / 2XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220278145",
+     "title": "Grün / 3XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220310913",
+     "title": "Aprikose / M",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220343681",
+     "title": "Aprikose / L",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220376449",
+     "title": "Aprikose / XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220409217",
+     "title": "Aprikose / 2XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778220441985",
+     "title": "Aprikose / 3XL",
+     "price": "44.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15524699767169",
+   "handle": "kubanische-gliederkette-mit-strass-45-cm-629400",
+   "title": "Kubanische Gliederkette mit Strass, 20 bis 60 cm",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "geschenkwelt-alle",
+    "geschenkwelt-preishits",
+    "geschenkwelt-sie",
+    "geschenkwelt-unter50",
+    "kat-halsketten",
+    "kategorie-armband",
+    "kette",
+    "ketten",
+    "look-glamour",
+    "look-glamour-start",
+    "mengenrabatt-a",
+    "nachfrage-liebling",
+    "neuheit",
+    "schmuck",
+    "sort-glieder-hiphop-ketten",
+    "sort-halsketten",
+    "sort-halsketten-alle",
+    "sort-schmuck",
+    "sort-zirkonia-moissanit-ketten",
+    "start-geprueft-0512",
+    "such-boost",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67801649480071",
+     "title": "Gold / 20 cm",
+     "price": "22.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801649512839",
+     "title": "Gold / 45 cm",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801649545607",
+     "title": "Gold / 50 cm",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801649578375",
+     "title": "Gold / 60 cm",
+     "price": "27.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801649611143",
+     "title": "Silber / 20 cm",
+     "price": "22.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801649643911",
+     "title": "Silber / 45 cm",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801649676679",
+     "title": "Silber / 50 cm",
+     "price": "26.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801649709447",
+     "title": "Silber / 60 cm",
+     "price": "32.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16607161713031",
+   "handle": "cuban-link-armband-aus-edelstahl-623300",
+   "title": "Panzerketten-Armband (Cuban Link) aus Edelstahl",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-armbaender",
+    "kategorie-armband",
+    "ketten",
+    "neuheit",
+    "schmuck",
+    "sort-armbaender",
+    "sort-edelstahl-titanarmbaender",
+    "sort-gliederarmbaender",
+    "sort-schmuck",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67790188446087",
+     "title": "19 cm",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790188478855",
+     "title": "21 cm",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790188511623",
+     "title": "23 cm",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15516217770369",
+   "handle": "4mm-zirkonia-armband-fur-herren-602700",
+   "title": "4mm Zirkonia-Armband für Herren",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-armbaender",
+    "kategorie-armband",
+    "schmuck",
+    "sort-armbaender",
+    "sort-herrenarmbaender",
+    "sort-schmuck",
+    "sort-zirkonia-strassarmbaender"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56177963336065",
+     "title": "Gold 4mm / 7 Zoll",
+     "price": "33.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68360935375239",
+     "title": "Gold 4mm / 8 Zoll",
+     "price": "37.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68360935408007",
+     "title": "Gold 4mm / 9 Zoll",
+     "price": "41.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68360935440775",
+     "title": "Platin 4mm / 7 Zoll",
+     "price": "33.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68360935473543",
+     "title": "Platin 4mm / 8 Zoll",
+     "price": "37.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68360935506311",
+     "title": "Platin 4mm / 9 Zoll",
+     "price": "41.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15521533919617",
+   "handle": "geflochtenes-edelstahl-lederarmband-632300",
+   "title": "Geflochtenes Lederarmband mit Unendlichkeitszeichen",
+   "status": "ACTIVE",
+   "tags": [
+    "armband",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "geschenkwelt-preishits",
+    "geschenkwelt-sie",
+    "geschenkwelt-unter30",
+    "kat-armbaender",
+    "kategorie-armband",
+    "mengenrabatt-a",
+    "schmuck",
+    "sort-armbaender",
+    "sort-edelstahl-titanarmbaender",
+    "sort-edelstahl-titanarmbaender-leder",
+    "sort-lederarmbaender",
+    "sort-lederarmbaender-stahl",
+    "sort-schmuck",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67789621690759",
+     "title": "Stahlfarbe / 19 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621723527",
+     "title": "Stahlfarbe / 21 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621756295",
+     "title": "Stahlfarbe / 23 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621789063",
+     "title": "Stahlfarbe / 18.5 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621821831",
+     "title": "Stahlfarbe / 20.5 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621854599",
+     "title": "Stahlfarbe / 22 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621887367",
+     "title": "Schwarz / 19 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621920135",
+     "title": "Schwarz / 21 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621952903",
+     "title": "Schwarz / 23 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789621985671",
+     "title": "Schwarz / 18.5 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789622018439",
+     "title": "Schwarz / 20.5 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789622051207",
+     "title": "Schwarz / 22 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789622083975",
+     "title": "Gold / 19 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789622116743",
+     "title": "Gold / 21 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789622149511",
+     "title": "Gold / 23 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789622182279",
+     "title": "Gold / 18.5 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789622215047",
+     "title": "Gold / 20.5 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789622247815",
+     "title": "Gold / 22 cm",
+     "price": "21.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15520389202305",
+   "handle": "muschel-set-halskette-armband-aus-edelstahl-620000",
+   "title": "Muschel-Set: Halskette & Armband aus Edelstahl",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-armbaender",
+    "kat-halsketten",
+    "kategorie-armband",
+    "kette",
+    "ketten",
+    "schmuck",
+    "sort-armbaender",
+    "sort-kombisets-kette-armband-ohrringe",
+    "sort-schmuck",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67801626706311",
+     "title": "Roségold",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801626739079",
+     "title": "Gold",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801626771847",
+     "title": "Stahlfarbe",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15517584982401",
+   "handle": "eleganter-marquise-ring-mit-zirkonia-606900",
+   "title": "Eleganter Marquise-Ring mit Zirkonia",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-ringe",
+    "schmuck",
+    "sort-ringe",
+    "sort-schmuck",
+    "sort-zirkonia-strassringe"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56181720678785",
+     "title": "5",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67670490775943",
+     "title": "6",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67670490808711",
+     "title": "7",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67670490841479",
+     "title": "8",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67670490874247",
+     "title": "9",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15523907436929",
+   "handle": "eleganter-lebensbaum-armreif-fur-damen-608000",
+   "title": "Eleganter Lebensbaum-Armreif für Damen",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "gb-google",
+    "geschenk",
+    "google-behalten",
+    "kat-armbaender",
+    "kategorie-armband",
+    "schmuck",
+    "sort-armbaender",
+    "sort-armreifen-bangles",
+    "sort-schmuck"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56217071944065",
+     "title": "Gold",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663500476807",
+     "title": "Orange-Rot",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663500509575",
+     "title": "Grün",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15525500551553",
+   "handle": "retro-armband-aus-edelstahl-627100",
+   "title": "Retro Armband aus Edelstahl",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-armbaender",
+    "kategorie-armband",
+    "neuheit",
+    "schmuck",
+    "sort-armbaender",
+    "sort-edelstahl-titanarmbaender",
+    "sort-retro",
+    "sort-schmuck",
+    "sort-vintage-retro-schmuck",
+    "sort-vintage-retro-schmuck-armbaender",
+    "sort-vintage-retro-schmuck-stahl",
+    "wasserfest"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56225648279937",
+     "title": "Gold",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67670826484103",
+     "title": "Silber",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15524882416001",
+   "handle": "breites-edelstahlarmband-fur-damen-631400",
+   "title": "Breites Edelstahlarmband für Damen",
+   "status": "ACTIVE",
+   "tags": [
+    "armband",
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "geschenkidee",
+    "geschenkideen",
+    "kat-armbaender",
+    "kategorie-armband",
+    "neuheit",
+    "schmuck",
+    "sort-armbaender",
+    "sort-edelstahl-titanarmbaender",
+    "sort-schmuck"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56222467326337",
+     "title": "Stahlfarben",
+     "price": "27.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663221981575",
+     "title": "Roségold",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663222014343",
+     "title": "Gold",
+     "price": "33.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663222047111",
+     "title": "Silber",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663222079879",
+     "title": "Schwarz",
+     "price": "31.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663222112647",
+     "title": "Bronze",
+     "price": "34.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663222145415",
+     "title": "Set · Roségold",
+     "price": "36.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663222178183",
+     "title": "Set · Silber",
+     "price": "36.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67663222210951",
+     "title": "Set · Gold",
+     "price": "35.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15525499666817",
+   "handle": "5-lagiges-handgewebtes-armband-601700",
+   "title": "5-lagiges handgewebtes Armband",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-armbaender",
+    "kategorie-armband",
+    "neuheit",
+    "schmuck",
+    "sort-armbaender",
+    "sort-geflochtene-wickelarmbaender",
+    "sort-schmuck"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56225642152321",
+     "title": "Default Title",
+     "price": "29.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15524875338113",
+   "handle": "kupferarmband-fur-herren-614700",
+   "title": "Kupferarmband für Herren",
+   "status": "ACTIVE",
+   "tags": [
+    "armband",
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-armbaender",
+    "kategorie-armband",
+    "neuheit",
+    "schmuck",
+    "sort-armbaender",
+    "sort-herrenarmbaender",
+    "sort-kupfer-magnetarmbaender",
+    "sort-schmuck"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56222430626177",
+     "title": "Bronze",
+     "price": "28.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67670821339527",
+     "title": "Schwarz",
+     "price": "28.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15443243729281",
+   "handle": "zirkonia-ohrringe-facher-grun-gold-optik-025280",
+   "title": "Zirkonia-Ohrringe «Fächer» Grün · Gold-Optik",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "damen",
+    "dropship",
+    "faecher",
+    "geschenk-premium",
+    "gruen",
+    "kat-ohrringe",
+    "look-glamour",
+    "mengenrabatt-a",
+    "ohrringe",
+    "ring",
+    "rueckhol-0907",
+    "schmuck",
+    "sort-ohrringe",
+    "sort-schmuck",
+    "sort-zirkonia-strass-ohrringe",
+    "start-geprueft-0512",
+    "zirkonia"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55854861418881",
+     "title": "Default Title",
+     "price": "31.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15454601576833",
+   "handle": "herren-uhr-mit-automatikwerk-614000",
+   "title": "Herren-Uhr mit Automatikwerk",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "geschenkwelt-unter100",
+    "herren",
+    "kategorie-uhr",
+    "rueckhol-0907",
+    "such-mechanische-uhren",
+    "uhren",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67814863143303",
+     "title": "Goldweiss",
+     "price": "43.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863176071",
+     "title": "Goldschwarz",
+     "price": "43.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863208839",
+     "title": "Goldblau",
+     "price": "43.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863241607",
+     "title": "Silberweiss",
+     "price": "43.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15448904106369",
+   "handle": "mahagoni-automatik-taschenuhr-633300",
+   "title": "Mahagoni Automatik Taschenuhr",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "rueckhol-0907",
+    "such-mechanische-uhren",
+    "such-taschenuhren",
+    "uhr",
+    "uhren",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67814885687687",
+     "title": "Kupfer · helles Zifferblatt",
+     "price": "43.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814885720455",
+     "title": "Kupfer · schwarzes Zifferblatt",
+     "price": "43.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814885753223",
+     "title": "Gold · Zifferblatt in Holzoptik",
+     "price": "43.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15509391212929",
+   "handle": "mechanische-automatikuhr-im-casual-stil-473344",
+   "title": "Mechanische Automatikuhr im Casual-Stil",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "gb-google",
+    "geschenk",
+    "google-behalten",
+    "kategorie-uhr",
+    "such-mechanische-uhren",
+    "uhr",
+    "uhren",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67802063012231",
+     "title": "Blau",
+     "price": "37.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802063044999",
+     "title": "Braun",
+     "price": "37.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802063077767",
+     "title": "Kaffeebraun",
+     "price": "37.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802063110535",
+     "title": "Schwarz",
+     "price": "37.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15454303486337",
+   "handle": "mechanische-uhr-mit-kalenderfunktion-609100",
+   "title": "Mechanische Uhr mit Kalenderfunktion",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "kategorie-uhr",
+    "rueckhol-0907",
+    "such-mechanische-uhren",
+    "uhren"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55909740315009",
+     "title": "Default Title",
+     "price": "62.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15448908202369",
+   "handle": "herren-automatikuhr-mit-grossem-schwungrad-611000",
+   "title": "Herren Automatikuhr mit grossem Schwungrad",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "herren",
+    "rueckhol-0907",
+    "such-mechanische-uhren",
+    "uhr",
+    "uhren"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/55878232179073",
+     "title": "Default Title",
+     "price": "62.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15447593976193",
+   "handle": "mechanische-taschenuhr-mit-automatikwerk-637800",
+   "title": "Mechanische Taschenuhr mit Automatikwerk",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "rueckhol-0907",
+    "such-mechanische-uhren",
+    "such-taschenuhren",
+    "uhr",
+    "uhren"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/56063645647233",
+     "title": "Gold-Arabic Zifferblatt",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56063645680001",
+     "title": "Gold-Roman Zifferblatt",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56063645712769",
+     "title": "Silber, arabische Ziffern",
+     "price": "59.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56063645745537",
+     "title": "Silber, römische Ziffern",
+     "price": "59.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15447919395201",
+   "handle": "quadratische-doppelsteg-sonnenbrille-aus-metal-621900",
+   "title": "Quadratische Doppelsteg-Sonnenbrille aus Metall",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "brille",
+    "brillen",
+    "cj-real",
+    "damen",
+    "dropship",
+    "mode",
+    "rueckhol-0907",
+    "sonnenbrille",
+    "sort-damen-sonnenbrillen",
+    "sort-herren-sonnenbrillen",
+    "sort-sonnenbrillen-alle",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67784252817799",
+     "title": "Goldrahmen, schwarz-graue Gläser",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784252850567",
+     "title": "Schwarzer Rahmen, schwarz-graue Gläser",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784252883335",
+     "title": "Doppel Rosa",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784252916103",
+     "title": "Schwarzer Rahmen, gelbe Gläser",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784252948871",
+     "title": "Ozean Blau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784252981639",
+     "title": "Ozean Grün",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67784253014407",
+     "title": "Goldrahmen, teebraune Gläser",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15431608140161",
+   "handle": "oversize-sonnenbrille-riviera-getont-uv400",
+   "title": "Oversize-Sonnenbrille «Riviera» · getönt, UV400",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoires",
+    "bild-ok",
+    "brille",
+    "brillen",
+    "cj-real",
+    "damen",
+    "dropship",
+    "getoent",
+    "mengenrabatt-a",
+    "neu",
+    "sommer",
+    "sonnenbrille",
+    "sort-damen-sonnenbrillen",
+    "sort-herren-sonnenbrillen",
+    "sort-sonnenbrillen-alle",
+    "unisex",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67797510881671",
+     "title": "Glanzschwarz Rahmen Schwarz Grau",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797510914439",
+     "title": "Tee Rahmen Tief Tee",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797510947207",
+     "title": "Glanzschwarz Rahmen Verlauf",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797510979975",
+     "title": "Schildpatt Rahmen Verlauf",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797511012743",
+     "title": "Reisnudel Rahmen Tee",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797511045511",
+     "title": "Champagner Rahmen Verlauf Tee",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797511078279",
+     "title": "Schildpatt Rahmen Grün Glas",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797511111047",
+     "title": "Glanzschwarz Rahmen",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797511143815",
+     "title": "Schildpatt Box Blau Glas",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797511176583",
+     "title": "Schwarz Rahmen Matt Hell",
+     "price": "24.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16603305836935",
+   "handle": "cheetah-print-schal-mit-pompons-634900",
+   "title": "Gepardenmuster Schal mit Pompons",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoires",
+    "cj-real",
+    "dropship",
+    "geschenkidee",
+    "geschenkideen",
+    "geschenkwelt-alle",
+    "geschenkwelt-sie",
+    "geschenkwelt-unter50",
+    "herbst",
+    "kat-muetze-schal",
+    "mode",
+    "neuheit",
+    "sort-damen-schals-tuecher",
+    "sort-damen-schals-tuecher-schal",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67797691629959",
+     "title": "Modell 1",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797691662727",
+     "title": "Modell 2",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797691695495",
+     "title": "Modell 3",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16604911305095",
+   "handle": "atmungsaktiver-viskose-schal-fur-damen-630300",
+   "title": "Atmungsaktiver Viskose-Schal für Damen",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoires",
+    "cj-real",
+    "dropship",
+    "geschenkidee",
+    "geschenkideen",
+    "herbst",
+    "kat-muetze-schal",
+    "mode",
+    "neuheit",
+    "sort-damen-schals-tuecher",
+    "sort-damen-schals-tuecher-schal",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67814759924103",
+     "title": "01 Leder Rosa",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814759956871",
+     "title": "04 Bordeaux Rot",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814759989639",
+     "title": "08 Regenbogenfarbe",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760022407",
+     "title": "13 Dunkellila",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760055175",
+     "title": "14 Hibiskus Lila",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760087943",
+     "title": "26 Marineblau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760120711",
+     "title": "31 Dunkelbraun",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760153479",
+     "title": "3 4 Mondfarbe",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760186247",
+     "title": "36 Haselnussfarbe",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760219015",
+     "title": "37 Teebraun",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760251783",
+     "title": "38 Schwarz",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760284551",
+     "title": "40 Han-Jade Weiss",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760317319",
+     "title": "41 Olivgrün",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760350087",
+     "title": "47 Kaltweiss",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760382855",
+     "title": "48 Jing Braun",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760415623",
+     "title": "49 Mandel",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760448391",
+     "title": "51 Bambusfarbe",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760481159",
+     "title": "53 Ultramarinblau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760513927",
+     "title": "56 Trockentee Farbe",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760546695",
+     "title": "60 Hellgrau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760579463",
+     "title": "67 Eistischfarben",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760612231",
+     "title": "74 Steinblau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760644999",
+     "title": "75 Farbglasur Blau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760677767",
+     "title": "78 Pfauenblau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760710535",
+     "title": "79 Dunkelgrün",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760743303",
+     "title": "83 Putzfarben",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760776071",
+     "title": "84 Achatgrau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814760808839",
+     "title": "85 Beige",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15431536181633",
+   "handle": "baseball-cap-paris-schwarz-stickerei",
+   "title": "Baseball-Cap «Paris» · Schwarz, Stickerei",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoires",
+    "bild-ok",
+    "cap",
+    "cj-real",
+    "damen",
+    "dropship",
+    "huete",
+    "Hut",
+    "mengenrabatt-a",
+    "neu",
+    "sort-damen-kopfbedeckung",
+    "sort-damen-kopfbedeckung-caps",
+    "sort-herren-kopfbedeckung",
+    "sort-herren-kopfbedeckung-caps",
+    "varianten-nachgezogen-1025"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67797507867015",
+     "title": "Schwarz",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797507899783",
+     "title": "Khaki",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797507932551",
+     "title": "Rosa",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797507965319",
+     "title": "Beige",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797507998087",
+     "title": "Braun",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797508030855",
+     "title": "Dunkelgrau",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797508063623",
+     "title": "Marineblau / Blau",
+     "price": "24.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797508096391",
+     "title": "Rot",
+     "price": "24.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16603319665031",
+   "handle": "weitband-gurtel-mit-silberner-zink-globus-602600",
+   "title": "Damengürtel mit silbernen Glitzersteinen",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoires",
+    "cj-real",
+    "dropship",
+    "guertel",
+    "herbst",
+    "mode",
+    "neuheit",
+    "sort-damen-guertel"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67610196148615",
+     "title": "Default Title",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16603320320391",
+   "handle": "dreiteiliges-winter-set-mutze-schal-handschuhe-615100",
+   "title": "Dreiteiliges Winter-Set: Mütze, Schal, Handschuhe",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoires",
+    "cj-real",
+    "dropship",
+    "geschenkidee",
+    "geschenkideen",
+    "herbst",
+    "kat-muetze-schal",
+    "mode",
+    "neuheit",
+    "sort-damen-schals-tuecher",
+    "sort-damen-schals-tuecher-schal",
+    "varianten-nachgezogen-1025",
+    "winter-kaelte"
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/67814757433735",
+     "title": "Weiss",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757466503",
+     "title": "Marineblau / Blau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757499271",
+     "title": "Leuchtrot",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757532039",
+     "title": "Schwarz",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757564807",
+     "title": "Rosenrot",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757597575",
+     "title": "Beige",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757630343",
+     "title": "Altrosa",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757663111",
+     "title": "Dunkelgrau",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757695879",
+     "title": "Cyan",
+     "price": "25.90",
+     "compareAtPrice": null
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814757728647",
+     "title": "Hellgrau",
+     "price": "25.90",
+     "compareAtPrice": null
+    }
+   ]
+  }
+ ]
+}

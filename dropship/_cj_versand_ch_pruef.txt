@@ -22554,3 +22554,14 @@ lederrucksack-mit-grossem-fassungsvermogen-604400	2502270325531604700	7	22.97	ok
 3-in-1-blumenkrone-ring-612700	2607040919131613600	16	4.32	ok	landeseite
 grosser-rucksack-611800	2502220443341612000	16	28.80	ok	landeseite
 business-rucksack-mit-gebogenem-schultergurt-614000	2502211215121614300	16	22.48	ok	landeseite
+kabelloses-ladegerat-fur-mobiltelefone-1cddf6	FB245882-6DC2-4B6B-A905-8E6A52E11EC8	16	5.72	ok	landeseite
+glitzernde-resin-acryl-nieten-fur-nagel-627600	2601110917051627800	3	9.80	ok	landeseite
+ladegerat-fur-dyson-v6-v7-v8-staubsauger-b26ba8	046F0E94-ED2C-44D9-BAD1-74B015519657	16	6.33	ok	landeseite
+dunkelrote-cat-eye-nagel-zum-aufkleben-620000	2601071105371620200	0	-	KEINE CH-Option → DRAFT	landeseite
+studenten-rucksack-mit-kordelzug-16-zoll-622800	2502210606171623200	16	13.16	ok	landeseite
+verstellbarer-magnetring-mit-katzenaugenstein-631600	2607030208151632300	7	4.92	ok	landeseite
+doppelseitiges-nail-art-stifte-set-603100	2601020227111603900	3	6.62	ok	landeseite
+verstellbarer-offener-ring-mit-schmetterling-r-629200	2607020558591629900	16	4.60	ok	landeseite
+rucksack-fashion-summer-kontrastfarben-621800	2502201150061622000	16	15.03	ok	landeseite
+dual-usb-autoladegerat-d57ffc	417E6BB0-9520-4DD7-9A9E-CD37D5B499FD	16	9.71	ok	landeseite
+vintage-halskette-im-punk-stil-635100	2607170235531635700	16	6.31	ok	landeseite

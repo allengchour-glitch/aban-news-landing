@@ -1,0 +1,198 @@
+{
+ "loc_DE": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_CH": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "cart_DE": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "0.0",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 0,
+        "merchandise": {
+         "id": "gid://shopify/ProductVariant/55747875897729"
+        }
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": []
+     },
+     "buyerIdentity": {
+      "countryCode": "DE"
+     }
+    },
+    "userErrors": [],
+    "warnings": [
+     {
+      "code": "MERCHANDISE_OUT_OF_STOCK",
+      "message": "Das Produkt '2-teiliges Leinen-Set «Provence» – Hemd & Wide-Leg-Hose - Weiss / S' ist bereits ausverkauft."
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MTI5MTE5NjQ1NDUs\nInZhcmlhbnRfaWQiOjU1NzQ3ODc1ODk3NzI5LCJpZCI6IjZkOTFhMWY4LTAz\nZjQtNDIzYi04MjBjLTdkY2ZhNWQ0MDNjMCIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjM5LjkwIiwicHJlc2VudG1lbnRfcHJpY2UiOjAuMCwicXVhbnRpdHki\nOjAsInRpdGxlIjoiMi10ZWlsaWdlcyBMZWluZW4tU2V0IMKrUHJvdmVuY2XC\nuyDigJMgSGVtZCBcdTAwMjYgV2lkZS1MZWctSG9zZSAtIFdlaXNzIFwvIFMi\nLCJwcm9kdWN0X3RpdGxlIjoiMi10ZWlsaWdlcyBMZWluZW4tU2V0IMKrUHJv\ndmVuY2XCuyDigJMgSGVtZCBcdTAwMjYgV2lkZS1MZWctSG9zZSAtIFdlaXNz\nIFwvIFMiLCJ2YXJpYW50X3RpdGxlIjoiV2Vpc3MgXC8gUyIsInZlbmRvciI6\nIkx1eGVTdHlsZSIsInByb2R1Y3RfdHlwZSI6IkRhbWVubW9kZSIsInNrdSI6\nIkNKTFMyOTE2MDM1MDdHVCIsInVybCI6IlwvcHJvZHVjdHNcLzItdGVpbGln\nZXMtbGVpbmVuLXNldC1wcm92ZW5jZS1oZW1kLXdpZGUtbGVnLWhvc2U/dmFy\naWFudD01NTc0Nzg3NTg5NzcyOSIsInVudHJhbnNsYXRlZF9wcm9kdWN0X3Rp\ndGxlIjoiMi10ZWlsaWdlcyBMZWluZW4tU2V0IMKrUHJvdmVuY2XCuyDigJMg\nSGVtZCBcdTAwMjYgV2lkZS1MZWctSG9zZSAtIFdlaXNzIFwvIFMiLCJ1bnRy\nYW5zbGF0ZWRfdmFyaWFudF90aXRsZSI6IldlaXNzIFwvIFMiLCJ2aWV3X2tl\neSI6IjU1NzQ3ODc1ODk3NzI5OmE0ZmRiYzIyZjgzNGUzMzk4YTE4NjMxNWU3\nZGU4M2FlIn1dfQ==\n",
+   "cost": {
+    "requestedQueryCost": 26
+   }
+  }
+ },
+ "cart_CH": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "44.8",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 1,
+        "merchandise": {
+         "id": "gid://shopify/ProductVariant/55747875897729"
+        }
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": [
+       {
+        "deliveryOptions": [
+         {
+          "title": "Standard",
+          "estimatedCost": {
+           "amount": "4.9",
+           "currencyCode": "CHF"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "buyerIdentity": {
+      "countryCode": "CH"
+     }
+    },
+    "userErrors": [],
+    "warnings": []
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MTI5MTE5NjQ1NDUs\nInZhcmlhbnRfaWQiOjU1NzQ3ODc1ODk3NzI5LCJpZCI6IjkzY2YzOThiLWNi\nNWEtNDAzNy1hY2U2LTI0ODYyNzYyMjM5MiIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjM5LjkwIiwicHJlc2VudG1lbnRfcHJpY2UiOjM5LjksInF1YW50aXR5\nIjoxLCJ0aXRsZSI6IjItdGVpbGlnZXMgTGVpbmVuLVNldCDCq1Byb3ZlbmNl\nwrsg4oCTIEhlbWQgXHUwMDI2IFdpZGUtTGVnLUhvc2UgLSBXZWlzcyBcLyBT\nIiwicHJvZHVjdF90aXRsZSI6IjItdGVpbGlnZXMgTGVpbmVuLVNldCDCq1By\nb3ZlbmNlwrsg4oCTIEhlbWQgXHUwMDI2IFdpZGUtTGVnLUhvc2UgLSBXZWlz\ncyBcLyBTIiwidmFyaWFudF90aXRsZSI6IldlaXNzIFwvIFMiLCJ2ZW5kb3Ii\nOiJMdXhlU3R5bGUiLCJwcm9kdWN0X3R5cGUiOiJEYW1lbm1vZGUiLCJza3Ui\nOiJDSkxTMjkxNjAzNTA3R1QiLCJ1cmwiOiJcL3Byb2R1Y3RzXC8yLXRlaWxp\nZ2VzLWxlaW5lbi1zZXQtcHJvdmVuY2UtaGVtZC13aWRlLWxlZy1ob3NlP3Zh\ncmlhbnQ9NTU3NDc4NzU4OTc3MjkiLCJ1bnRyYW5zbGF0ZWRfcHJvZHVjdF90\naXRsZSI6IjItdGVpbGlnZXMgTGVpbmVuLVNldCDCq1Byb3ZlbmNlwrsg4oCT\nIEhlbWQgXHUwMDI2IFdpZGUtTGVnLUhvc2UgLSBXZWlzcyBcLyBTIiwidW50\ncmFuc2xhdGVkX3ZhcmlhbnRfdGl0bGUiOiJXZWlzcyBcLyBTIiwidmlld19r\nZXkiOiI1NTc0Nzg3NTg5NzcyOTphNGZkYmMyMmY4MzRlMzM5OGExODYzMTVl\nN2RlODNhZSJ9XX0=\n",
+   "cost": {
+    "requestedQueryCost": 26
+   }
+  }
+ },
+ "variant": "gid://shopify/ProductVariant/55747875897729"
+}

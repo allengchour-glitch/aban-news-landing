@@ -19,6 +19,11 @@
 
 
 
+
+## 2026-12-17 18:40 UTC · 🇩🇪 50 DE-Produkte gewählt + vorbereitet (Workflow wf_c6d0ffc2-6da, Prüfer ok)
+- `dropship/de-test-1712/auswahl_50.tsv/.md`: 25 Mode, 12 Schmuck, 6 Automatik-Uhren (ohne Batterie), 7 Accessoires; Median-Marge DE CHF 9.40 (schlechteste Variante). Tag `markt-de-test` an genau 50, Publikation DE-Katalog 50/50 (DRAFT), 613 EUR-Festpreise (EUR 28.90–80.90). DE nicht kaufbar, CH unverändert. Rückweg `auswahl_50_bau.md`, Werkzeug `auswahl_50_bau.py`.
+- OFFEN: (1) Eldris zählt SKU = Produkt oder Variante? 613 Varianten → Mail an Amara 17.12. (2) CJ-Linie/Lager für 36 von 50 noch einzeln prüfen (nach Punkte-Reset 00 UTC). (3) Festpreise ziehen CH-Preisänderungen nicht nach → vor Start Wächter bauen. (4) Signal schwach: nur 2 der 50 mit Kauf/Warenkorb.
+
 ## 2026-12-17 18:10 UTC · ✅ GPSR aktiv (EURP-DE-20261217-PNP53X) · EAS-Anmeldung eingereicht
 - Eldris RP aktiv ab 17.12.: Produktliste (SKU, Beschreibung, Verkaufsort) bis 24.12. ins Portal → Sitzung liefert CSV der 50 DE-Produkte (Workflow de-50-auswahl). Produktseiten DE brauchen: Hersteller/Händler LuxeStyle CH + Adresse + E-Mail, EU-RP EldrisAi OÜ (Adresse in DE-TEST-1712.md), Produktkennung, Warnhinweise auf Deutsch. Physisches Etikett mit RP-Angabe am Paket = offen (CJ-Etikett/Beilage klären).
 - EAS: Willkommensmail + Vor-Onboarding-Formular (jotform 252171895712057, ~5 Min, beschleunigt um 4 Tage) → Betreiber füllt aus. UID-Brief wurde dem Betreiber als Datei gegeben (nicht im Repo).
