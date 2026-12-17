@@ -1,0 +1,54 @@
+{
+ "catalogCreate": {
+  "catalogCreate": {
+   "catalog": {
+    "id": "gid://shopify/MarketCatalog/228744364423",
+    "title": "DE-Test Katalog",
+    "status": "DRAFT",
+    "markets": {
+     "nodes": [
+      {
+       "id": "gid://shopify/Market/129884422535",
+       "status": "DRAFT"
+      }
+     ]
+    }
+   },
+   "userErrors": []
+  }
+ },
+ "publicationCreate": {
+  "publicationCreate": {
+   "publication": {
+    "id": "gid://shopify/Publication/412380397959",
+    "autoPublish": false,
+    "catalog": {
+     "id": "gid://shopify/MarketCatalog/228744364423"
+    }
+   },
+   "userErrors": []
+  }
+ },
+ "priceListCreate": {
+  "priceListCreate": {
+   "priceList": {
+    "id": "gid://shopify/PriceList/54021292423",
+    "name": "DE-Test EUR",
+    "currency": "EUR",
+    "parent": {
+     "adjustment": {
+      "type": "PERCENTAGE_INCREASE",
+      "value": 19.0
+     },
+     "settings": {
+      "compareAtMode": "ADJUSTED"
+     }
+    },
+    "catalog": {
+     "id": "gid://shopify/MarketCatalog/228744364423"
+    }
+   },
+   "userErrors": []
+  }
+ }
+}

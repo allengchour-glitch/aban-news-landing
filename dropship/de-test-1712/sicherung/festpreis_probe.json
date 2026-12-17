@@ -1,0 +1,48 @@
+{
+ "ch_preis": 199.9,
+ "eur_fest": 255.9,
+ "anlegen": {
+  "priceListFixedPricesByProductUpdate": {
+   "pricesToAddProducts": [
+    {
+     "id": "gid://shopify/Product/15406765801857"
+    }
+   ],
+   "userErrors": []
+  }
+ },
+ "zurueckgelesen": {
+  "priceList": {
+   "prices": {
+    "nodes": [
+     {
+      "price": {
+       "amount": "255.9",
+       "currencyCode": "EUR"
+      },
+      "variant": {
+       "id": "gid://shopify/ProductVariant/55728148054401"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "loeschen": {
+  "priceListFixedPricesByProductUpdate": {
+   "pricesToDeleteProducts": [
+    {
+     "id": "gid://shopify/Product/15406765801857"
+    }
+   ],
+   "userErrors": []
+  }
+ },
+ "nach_loeschen": {
+  "priceList": {
+   "prices": {
+    "nodes": []
+   }
+  }
+ }
+}

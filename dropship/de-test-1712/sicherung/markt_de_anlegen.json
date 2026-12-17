@@ -1,0 +1,59 @@
+{
+ "input": {
+  "name": "Deutschland (Test)",
+  "handle": "de-test",
+  "status": "DRAFT",
+  "conditions": {
+   "regionsCondition": {
+    "regions": [
+     {
+      "countryCode": "DE"
+     }
+    ]
+   }
+  },
+  "currencySettings": {
+   "baseCurrency": "EUR",
+   "localCurrencies": false,
+   "baseCurrencyManualRate": "1.0723",
+   "roundingEnabled": true
+  },
+  "priceInclusions": {
+   "taxPricingStrategy": "INCLUDES_TAXES_IN_PRICE"
+  }
+ },
+ "antwort": {
+  "marketCreate": {
+   "market": {
+    "id": "gid://shopify/Market/129884422535",
+    "name": "Deutschland (Test)",
+    "handle": "de-test",
+    "status": "DRAFT",
+    "type": "REGION",
+    "conditions": {
+     "regionsCondition": {
+      "regions": {
+       "nodes": [
+        {
+         "code": "DE"
+        }
+       ]
+      }
+     }
+    },
+    "currencySettings": {
+     "baseCurrency": {
+      "currencyCode": "EUR"
+     },
+     "localCurrencies": false,
+     "roundingEnabled": true
+    },
+    "priceInclusions": {
+     "inclusiveTaxPricingStrategy": "INCLUDES_TAXES_IN_PRICE",
+     "inclusiveDutiesPricingStrategy": "ADD_DUTIES_AT_CHECKOUT"
+    }
+   },
+   "userErrors": []
+  }
+ }
+}

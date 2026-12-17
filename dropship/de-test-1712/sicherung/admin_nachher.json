@@ -1,0 +1,258 @@
+{
+ "shop": {
+  "enabledPresentmentCurrencies": [
+   "CHF"
+  ]
+ },
+ "markets": {
+  "nodes": [
+   {
+    "id": "gid://shopify/Market/129884422535",
+    "name": "Deutschland (Test)",
+    "handle": "de-test",
+    "status": "DRAFT",
+    "conditions": {
+     "regionsCondition": {
+      "regions": {
+       "nodes": [
+        {
+         "code": "DE"
+        }
+       ]
+      }
+     }
+    },
+    "currencySettings": {
+     "baseCurrency": {
+      "currencyCode": "EUR"
+     },
+     "localCurrencies": false,
+     "roundingEnabled": true
+    },
+    "catalogs": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MarketCatalog/228744364423",
+       "title": "DE-Test Katalog",
+       "status": "DRAFT"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/Market/99383214465",
+    "name": "Switzerland",
+    "handle": "ch",
+    "status": "ACTIVE",
+    "conditions": {
+     "regionsCondition": {
+      "regions": {
+       "nodes": [
+        {
+         "code": "CH"
+        },
+        {
+         "code": "LI"
+        }
+       ]
+      }
+     }
+    },
+    "currencySettings": null,
+    "catalogs": {
+     "nodes": []
+    }
+   }
+  ]
+ },
+ "catalog": {
+  "id": "gid://shopify/MarketCatalog/228744364423",
+  "title": "DE-Test Katalog",
+  "status": "DRAFT",
+  "publication": {
+   "id": "gid://shopify/Publication/412380397959",
+   "autoPublish": false,
+   "products": {
+    "nodes": []
+   }
+  },
+  "priceList": {
+   "id": "gid://shopify/PriceList/54021292423",
+   "name": "DE-Test EUR",
+   "currency": "EUR",
+   "parent": {
+    "adjustment": {
+     "type": "PERCENTAGE_INCREASE",
+     "value": 19.0
+    }
+   }
+  }
+ },
+ "deliveryProfile": {
+  "name": "General profile",
+  "profileLocationGroups": [
+   {
+    "locationGroupZones": {
+     "nodes": [
+      {
+       "zone": {
+        "name": "Domestic",
+        "countries": [
+         {
+          "code": {
+           "countryCode": "CH",
+           "restOfWorld": false
+          }
+         }
+        ]
+       },
+       "methodDefinitions": {
+        "nodes": [
+         {
+          "name": "Standard",
+          "active": true,
+          "rateProvider": {
+           "price": {
+            "amount": "4.9",
+            "currencyCode": "CHF"
+           }
+          },
+          "methodConditions": [
+           {
+            "field": "TOTAL_PRICE",
+            "operator": "GREATER_THAN_OR_EQUAL_TO",
+            "conditionCriteria": {
+             "amount": "0.0"
+            }
+           },
+           {
+            "field": "TOTAL_PRICE",
+            "operator": "LESS_THAN_OR_EQUAL_TO",
+            "conditionCriteria": {
+             "amount": "49.99"
+            }
+           }
+          ]
+         },
+         {
+          "name": "Kostenloser Versand",
+          "active": false,
+          "rateProvider": {
+           "price": {
+            "amount": "0.0",
+            "currencyCode": "CHF"
+           }
+          },
+          "methodConditions": [
+           {
+            "field": "TOTAL_PRICE",
+            "operator": "GREATER_THAN_OR_EQUAL_TO",
+            "conditionCriteria": {
+             "amount": "45.0"
+            }
+           }
+          ]
+         },
+         {
+          "name": "Kostenloser Versand",
+          "active": true,
+          "rateProvider": {
+           "price": {
+            "amount": "0.0",
+            "currencyCode": "CHF"
+           }
+          },
+          "methodConditions": [
+           {
+            "field": "TOTAL_PRICE",
+            "operator": "GREATER_THAN_OR_EQUAL_TO",
+            "conditionCriteria": {
+             "amount": "50.0"
+            }
+           }
+          ]
+         },
+         {
+          "name": "Kostenloser Versand",
+          "active": false,
+          "rateProvider": {
+           "price": {
+            "amount": "0.0",
+            "currencyCode": "CHF"
+           }
+          },
+          "methodConditions": [
+           {
+            "field": "TOTAL_PRICE",
+            "operator": "GREATER_THAN_OR_EQUAL_TO",
+            "conditionCriteria": {
+             "amount": "45.0"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "zone": {
+        "name": "International",
+        "countries": [
+         {
+          "code": {
+           "countryCode": null,
+           "restOfWorld": true
+          }
+         }
+        ]
+       },
+       "methodDefinitions": {
+        "nodes": [
+         {
+          "name": "International",
+          "active": true,
+          "rateProvider": {
+           "price": {
+            "amount": "15.0",
+            "currencyCode": "CHF"
+           }
+          },
+          "methodConditions": []
+         }
+        ]
+       }
+      },
+      {
+       "zone": {
+        "name": "Liechtenstein",
+        "countries": [
+         {
+          "code": {
+           "countryCode": "LI",
+           "restOfWorld": false
+          }
+         }
+        ]
+       },
+       "methodDefinitions": {
+        "nodes": [
+         {
+          "name": "Standard Liechtenstein",
+          "active": true,
+          "rateProvider": {
+           "price": {
+            "amount": "14.9",
+            "currencyCode": "CHF"
+           }
+          },
+          "methodConditions": []
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
