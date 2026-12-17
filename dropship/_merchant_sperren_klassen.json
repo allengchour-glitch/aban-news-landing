@@ -1,12 +1,13 @@
 {
  "stand": "2026-12-17T11:00Z",
- "gezaehlt": "2026-12-17T11:00Z",
+ "gezaehlt": "2026-12-17T11:14Z",
  "klassen": {
   "image_unwanted_overlays": {
-   "lebend": 45,
-   "ohneG": 1,
+   "lebend": 42,
+   "wartet": 26,
+   "ohneG": 4,
    "tot": 10,
-   "produkte_lebend": 27
+   "produkte_lebend": 26
   },
   "pending_processing_dropped_item": {
    "lebend": 23,
@@ -58,5 +59,5 @@
    "produkte_lebend": 0
   }
  },
- "zeile": "MERCHANT-SPERREN: 422 lebende Angebote (Bild wartet auf Crawl 290 (17 P.) · Overlay 45 (27 P.) · Bild zu klein 25 (3 P.) · pending_processing_dropped_item 23 (6 P.)) · 80 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-17T11:00Z (0.0 T)"
+ "zeile": "MERCHANT-SPERREN: 419 lebende Angebote (Bild wartet auf Crawl 290 (17 P.) · Overlay 42 (26 P.; 26 gelöst, warten auf Google) · Bild zu klein 25 (3 P.) · pending_processing_dropped_item 23 (6 P.)) · 83 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-17T11:00Z (0.0 T)"
 }
