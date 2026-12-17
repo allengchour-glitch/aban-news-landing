@@ -12,7 +12,7 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Minimalistisch einrichten: Ruhige Wohnaccesso](/blogs/ratgeber/minimalistisch-einrichten-wohnaccessoires) | rauchfreie Sojawachskerze | CHF 16.90 | `Sojawachskerze` |
 | [Pool & Schwimmen 2026: Sommer-Spass im & am W](/blogs/ratgeber/pool-schwimmen-2026-ratgeber) | Pool-Bodensauger 1.2 m | CHF 37.90 | `Bodensauger` |
 | [Geschenke unter CHF 30, die nicht nach Verleg](/blogs/ratgeber/geschenke-unter-30-franken-2026) | Slim Wallet mit RFID-Schutz und Kartenautomat | CHF 25.90 | `Kartenautomatik` |
-| [Adventskalender zum Befüllen: 24 kleine Gesch](/blogs/ratgeber/adventskalender-zum-befuellen-24-kleine-geschenke-ratgeber) | Adventskalender mit Bauernhof-Spielzeugfahrze | CHF 16.90 | `Spielzeugfahrzeugen` |
+| [Adventskalender zum Befüllen: 24 kleine Gesch](/blogs/ratgeber/adventskalender-zum-befuellen-24-kleine-geschenke-ratgeber) | Wichtelgeschenke &amp; kleine Mitbringsel unt | CHF 20 | `Wichtelgeschenke` |
 
 ## Ratgeber ohne einen einzigen kaufbaren Produktlink
 
@@ -23,34 +23,13 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Die besten Aroma-Diffuser 2026 — Kaufratgeber für die Schwei](/blogs/ratgeber/beste-aroma-diffuser-2026-kaufratgeber-schweiz) | 0 |
 | [Open-Ear Kopfhörer: Die bessere Wahl für Sport, Velo & Büro?](/blogs/ratgeber/open-ear-kopfhoerer-sport-velo-ratgeber) | 0 |
 | [Gaming-Zubehör 2026: Maus, Headset & Tastatur richtig auswäh](/blogs/ratgeber/gaming-zubehoer-2026-maus-headset-tastatur) | 0 |
-| [Parfum kaufen 2026: Eau de Parfum, Toilette & Duftnoten vers](/blogs/ratgeber/parfum-kaufen-2026-duftnoten-ratgeber) | 4 |
 | [Markenprodukte günstig kaufen 2026: So erkennst du echte Qua](/blogs/ratgeber/markenprodukte-guenstig-kaufen-2026) | 0 |
 | [Personalisierte Geschenke 2026: Mit Namen, Foto & eigenem De](/blogs/ratgeber/personalisierte-geschenke-2026-selbst-gestalten) | 0 |
-| [Parfum finden: EdP vs. EdT & die 4 Duftfamilien – der Ratgeb](/blogs/ratgeber/parfum-finden-edp-vs-edt-die-4-duftfamilien-der-ratgeber) | 4 |
 | [3D-Drucker kaufen: der grosse Einsteiger-Ratgeber 2026](/blogs/ratgeber/3d-drucker-kaufen-der-grosse-einsteiger-ratgeber-2026) | 0 |
 | [3D-Stifte für Kinder & Kreative: worauf achten?](/blogs/ratgeber/3d-stifte-fur-kinder-kreative-worauf-achten) | 0 |
-| [Grill-Ratgeber: Gas, Holzkohle oder Elektro?](/blogs/ratgeber/grill-ratgeber-gas-holzkohle-oder-elektro) | 0 |
 | [E-Scooter & Velo: die richtige Wahl fürs Pendeln](/blogs/ratgeber/e-scooter-velo-die-richtige-wahl-furs-pendeln) | 0 |
-| [Geschenkideen für Frauen: von klein bis besonders](/blogs/ratgeber/geschenkideen-fur-frauen-von-klein-bis-besonders) | 0 |
-| [Reise-Gadgets & Packliste: clever unterwegs](/blogs/ratgeber/reise-gadgets-packliste-clever-unterwegs) | 0 |
-| [Camping-Ausrüstung für Einsteiger: die Basics](/blogs/ratgeber/camping-ausrustung-fur-einsteiger-die-basics) | 0 |
-| [Ventilator oder Klimagerät? Cool durch den Sommer](/blogs/ratgeber/ventilator-oder-klimagerat-cool-durch-den-sommer) | 0 |
-| [Drohnen-Ratgeber: Kameradrohne für Einsteiger wählen](/blogs/ratgeber/drohnen-ratgeber-kameradrohne-fur-einsteiger-wahlen) | 0 |
-| [Beamer fürs Heimkino: Auflösung, Helligkeit & Anschluss](/blogs/ratgeber/beamer-furs-heimkino-auflosung-helligkeit-anschluss) | 0 |
-| [LED- & Stimmungslicht: das richtige Licht für dein Zuhause](/blogs/ratgeber/led-stimmungslicht-das-richtige-licht-fur-dein-zuhause) | 0 |
-| [Trinkflaschen & Thermobecher: nachhaltig & praktisch](/blogs/ratgeber/trinkflaschen-thermobecher-nachhaltig-praktisch) | 0 |
-| [Staubsauger-Roboter & Akku-Sauger: welches Modell passt zu d](/blogs/ratgeber/staubsauger-roboter-akku-sauger-welches-modell-passt-zu-dir) | 0 |
-| [Bartpflege & Rasur: alles für den perfekten Bart](/blogs/ratgeber/bartpflege-rasur-alles-fur-den-perfekten-bart) | 0 |
-| [Wander- & Trekkingrucksack: der richtige Begleiter für die B](/blogs/ratgeber/wander-trekkingrucksack-der-richtige-begleiter-fur-die-berge) | 0 |
 | [Küchenmaschine & Standmixer: welches Küchengerät brauchst du](/blogs/ratgeber/kuchenmaschine-standmixer-welches-kuchengerat-brauchst-du-wirklich) | 0 |
-| [Heizdecke & Wärmeprodukte: kuschelig durch die kalte Jahresz](/blogs/ratgeber/heizdecke-warmeprodukte-kuschelig-durch-die-kalte-jahreszeit) | 0 |
-| [Massagepistole & Faszien-Tools: Muskelregeneration für zuhau](/blogs/ratgeber/massagepistole-faszien-tools-muskelregeneration-fur-zuhause) | 0 |
-| [Fahrrad-Zubehör: Licht, Schloss, Helm & Co richtig wählen](/blogs/ratgeber/fahrrad-zubehor-licht-schloss-helm-co-richtig-wahlen) | 0 |
 | [Gartenbewässerung: Schlauch, Sprinkler & smarte Systeme im V](/blogs/ratgeber/gartenbewasserung-schlauch-sprinkler-smarte-systeme-im-vergleich) | 0 |
-| [Kinderspielzeug nach Alter: das passende Spielzeug für jede ](/blogs/ratgeber/kinderspielzeug-nach-alter-das-passende-spielzeug-fur-jede-phase) | 0 |
-| [Widerstandsbänder & Fitnessbänder: effektiv trainieren ohne ](/blogs/ratgeber/widerstandsbander-fitnessbander-effektiv-trainieren-ohne-gerate) | 0 |
-| [Aroma-Diffuser & Aromatherapie: Entspannung für dein Zuhause](/blogs/ratgeber/aroma-diffuser-aromatherapie-entspannung-fur-dein-zuhause) | 0 |
-| [Backformen & Backzubehör: gelingsicher backen wie ein Profi](/blogs/ratgeber/backformen-backzubehor-gelingsicher-backen-wie-ein-profi) | 0 |
 | [Powerstation & Solargenerator: Strom für Camping & Notfall](/blogs/ratgeber/powerstation-solargenerator-strom-fur-camping-notfall) | 0 |
 | [Wein- & Barzubehör: das richtige Equipment für Genuss zuhaus](/blogs/ratgeber/wein-barzubehor-das-richtige-equipment-fur-genuss-zuhause) | 0 |
 | [Zimmerbeleuchtung planen: die richtige Lampe für jeden Raum](/blogs/ratgeber/zimmerbeleuchtung-planen-die-richtige-lampe-fur-jeden-raum) | 0 |
@@ -157,6 +136,13 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Sonnenbrillen-Trends 2026: Der Schweizer Sommer-Guide für de](/blogs/ratgeber/sonnenbrillen-trends-2026-der-schweizer-sommer-guide-fur-den-perfekten-look) | 0 |
 | [Edelstahl-Schmuck für Herren 2026: Der Guide für hypoallerge](/blogs/ratgeber/edelstahl-schmuck-fur-herren-2026-der-guide-fur-hypoallergene-ketten-armbander) | 0 |
 | [Beauty-Routine 2026: Die 5 Essentials für strahlende Haut](/blogs/ratgeber/beauty-routine-2026-die-5-essentials-fur-strahlende-haut) | 0 |
-| [Powerbank kaufen 2026: So erkennst du den mAh-Schwindel](/blogs/ratgeber/powerbank-kaufen-mah-schwindel-2026) | 2 |
-| [Powerbank im Handgepäck: Regeln für Flüge ab der Schweiz](/blogs/ratgeber/powerbank-handgepaeck-regeln-flug) | 4 |
+| [Powerbank kaufen 2026: So erkennst du den mAh-Schwindel](/blogs/ratgeber/powerbank-kaufen-mah-schwindel-2026) | 0 |
+| [Powerbank im Handgepäck: Regeln für Flüge ab der Schweiz](/blogs/ratgeber/powerbank-handgepaeck-regeln-flug) | 0 |
 
+## Verlinktes Produkt ist ausverkauft (aktiv, aber Bestand 0 bei DENY)
+
+Die Produktseite sagt «Ausverkauft», der Ratgeber wirbt weiter. Ware nachlegen, Karte tauschen oder den Link auf die Kollektion umbiegen.
+
+| Ratgeber | Produkt |
+|---|---|
+| [Herbst-Deko 2026: 8 Ideen für ein gemütliches](/blogs/ratgeber/wohn-ideen-herbst-2026) | [Kürbis-Gusseisentopf mit Emaille, 24cm](/products/kurbis-gusseisentopf-mit-emaille-24cm-e59b09) |

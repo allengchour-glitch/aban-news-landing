@@ -1,0 +1,149 @@
+{
+ "data": {
+  "products": {
+   "nodes": [
+    {
+     "id": "gid://shopify/Product/15408458006913",
+     "title": "Kristallspitzen-Set 8-teilig in Holzbox",
+     "handle": "kristallspitzen-set-8-teilig-holzbox",
+     "status": "ACTIVE",
+     "tags": [
+      "bild-ok",
+      "dekoration",
+      "geschenkbox",
+      "kristalle",
+      "kuratiert",
+      "luxestyle-ch",
+      "mengenrabatt-a",
+      "premium",
+      "sort-deko-objekte-accessoires",
+      "swiss-brand"
+     ],
+     "productType": "Wohnen & Deko",
+     "descriptionHtml": "<p class=\"ls-liefer\" data-tier=\"direkt\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Lieferzeit</strong> Schweiz: <strong>10–20 Werktage</strong> <span style=\"opacity:.7;\">· Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein</span></p>\n<div class=\"product-description\">\n<h2>Kristallspitzen-Set 8-teilig · in der Holzbox</h2>\n<p>Acht polierte Kristallspitzen nebeneinander in einer schlichten Holzbox mit Holzwolle – ein farbiges Stück Natur für Regal, Schreibtisch oder Nachttisch und ein Geschenk, das ohne weiteres Einpacken auskommt.</p>\n<h3>Das ist im Set</h3>\n<ul>\n<li>8 Kristallspitzen: <strong>Rosenquarz, Tigerauge, Citrin, Aventurin, Lapislazuli, Amethyst, Bergkristall, Obsidian</strong>\n</li>\n<li>Holzbox mit Holzwolle</li>\n</ul>\n<h3>Gut zu wissen</h3>\n<ul>\n<li>\n<strong>Naturstein</strong> laut Hersteller, geschliffen und poliert – jede Spitze hat ihre eigene Farbe und Maserung, keine gleicht der anderen.</li>\n<li>\n<strong>Kleine Spitzen</strong> – das ganze Set wiegt ca. 220 g.</li>\n<li>\n<strong>Als Dekoration gedacht</strong> – aufstellen, sammeln, verschenken.</li>\n</ul>\n<h3>Versand &amp; Rückgabe</h3>\n<ul>\n<li>Lieferzeit 10–20 Werktage, mit Sendungsverfolgung.</li>\n<li>30 Tage Rückgaberecht – die Bedingungen stehen in der <a href=\"/policies/refund-policy\">Rückgaberichtlinie</a>.</li>\n<li>Bezahlen mit TWINT, Karte, PayPal oder auf Rechnung mit Klarna.</li>\n</ul>\n</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+     "seo": {
+      "title": "Kristallspitzen-Set 8-teilig in Holzbox | LuxeStyle",
+      "description": "8-teiliges Kristallspitzen-Set in einer Holzbox. Produktdetails, Preis und Verfügbarkeit bei LuxeStyle online ansehen."
+     },
+     "vendor": "LuxeStyle",
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/55732479361409",
+        "sku": "LX-23-KRISTALL-SET-3-TEILIG",
+        "title": "Default Title",
+        "price": "29.90",
+        "inventoryItem": {
+         "id": "gid://shopify/InventoryItem/55080536965505",
+         "unitCost": {
+          "amount": "13.05"
+         },
+         "measurement": {
+          "weight": {
+           "value": 0.5,
+           "unit": "KILOGRAMS"
+          }
+         }
+        }
+       }
+      ]
+     },
+     "metafields": {
+      "nodes": [
+       {
+        "namespace": "global",
+        "key": "description_tag",
+        "value": "8-teiliges Kristallspitzen-Set in einer Holzbox. Produktdetails, Preis und Verfügbarkeit bei LuxeStyle online ansehen."
+       },
+       {
+        "namespace": "custom",
+        "key": "lieferzeit",
+        "value": "{\"ch\":\"10–20\",\"tier\":\"direkt\",\"weg\":\"Direktversand ab Lieferantenlager\"}"
+       },
+       {
+        "namespace": "mm-google-shopping",
+        "key": "condition",
+        "value": "new"
+       },
+       {
+        "namespace": "mm-google-shopping",
+        "key": "google_product_category",
+        "value": "Home & Garden > Decor"
+       },
+       {
+        "namespace": "mc-facebook",
+        "key": "google_product_category",
+        "value": "696"
+       },
+       {
+        "namespace": "mm-google-shopping",
+        "key": "custom_product",
+        "value": "true"
+       },
+       {
+        "namespace": "mm-google-shopping",
+        "key": "age_group",
+        "value": "adult"
+       },
+       {
+        "namespace": "mm-google-shopping",
+        "key": "gender",
+        "value": "unisex"
+       },
+       {
+        "namespace": "global",
+        "key": "title_tag",
+        "value": "Kristallspitzen-Set 8-teilig in Holzbox | LuxeStyle"
+       }
+      ]
+     },
+     "media": {
+      "nodes": [
+       {
+        "alt": "Kristallspitzen-Set 8-teilig in Holzbox",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/kristallspitzen-set-8-teilig-A_haupt.jpg?v=1791145638"
+        }
+       },
+       {
+        "alt": "Detail: Rosenquarz, Tigerauge, Citrin, Aventurin",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/kristallspitzen-set-8-teilig-C_detail_links.jpg?v=1791145638"
+        }
+       },
+       {
+        "alt": "Detail: Lapislazuli, Amethyst, Bergkristall, Obsidian",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/kristallspitzen-set-8-teilig-D_detail_rechts.jpg?v=1791145639"
+        }
+       },
+       {
+        "alt": "Lieferumfang: Rosenquarz, Tigerauge, Citrin, Aventurin, Lapislazuli, Amethyst, Bergkristall, Obsidian",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/kristallspitzen-set-8-teilig-B_lieferumfang.jpg?v=1791145637"
+        }
+       },
+       {
+        "alt": "Holzbox mit Holzwolle",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/kristallspitzen-set-8-teilig-E_holzbox.jpg?v=1791145637"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "extensions": {
+  "cost": {
+   "requestedQueryCost": 95,
+   "actualQueryCost": 11,
+   "throttleStatus": {
+    "maximumAvailable": 2000.0,
+    "currentlyAvailable": 1989,
+    "restoreRate": 100.0
+   }
+  }
+ }
+}
