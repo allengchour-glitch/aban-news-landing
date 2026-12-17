@@ -1,6 +1,6 @@
 {
 "stand": "2026-12-17T11:00Z",
-"lauf": "2026-12-17T11:01Z",
+"lauf": "2026-12-17T11:15Z",
 "plan": {
 "wiederaufladbare-led-gesichtsmaske-309696": {
 "art": "tausch",
@@ -18,14 +18,14 @@
 "gesperrt_media": "gid://shopify/MediaImage/70495775293825"
 },
 "futterautomat-mit-kamera-fur-hunde-und-katzen-294976": {
-"art": "variantenbild",
-"notiz": "2 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78617430557063"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "keramik-doppelnapf-fur-katze-kleinen-hund-grau-821824": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/70622314201473"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "reflektierende-hunde-rollleine-4b6a57": {
 "art": "variantenbild",
@@ -43,9 +43,9 @@
 "gesperrt_media": ""
 },
 "tragbarer-720p-smart-projektor-fur-zuhause-894080": {
-"art": "variantenbild",
-"notiz": "3 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78098511102343"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "wasserspender-fur-haustiere-45ff2e": {
 "art": "variantenbild",
@@ -53,9 +53,9 @@
 "gesperrt_media": "gid://shopify/MediaImage/70814258725249"
 },
 "acryl-kalimba-17-tone-transparent-0c3b22": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/77958627721607"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "led-ambient-light-fur-mittelkonsole-3-m-325120": {
 "art": "skip",
@@ -68,9 +68,9 @@
 "gesperrt_media": ""
 },
 "wandlampe-mit-drehschlussel-613248": {
-"art": "variantenbild",
-"notiz": "3 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78242484650375"
+"art": "skip",
+"notiz": "nicht im Google-Kanal",
+"gesperrt_media": ""
 },
 "led-schreibtischlampe-mit-sensor-3aaf0f": {
 "art": "variantenbild",
@@ -78,9 +78,9 @@
 "gesperrt_media": "gid://shopify/MediaImage/78428318400903"
 },
 "gebets-und-dankbarkeits-notizbuch-604100": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78280423997831"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "teekanne-mit-magnetfilter-und-holzgriff-612900": {
 "art": "variantenbild",
@@ -88,9 +88,9 @@
 "gesperrt_media": "gid://shopify/MediaImage/78384723067271"
 },
 "magnetischer-selbstruhrender-kaffeebecher-667264": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78390697394567"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232": {
 "art": "variantenbild",
@@ -108,9 +108,9 @@
 "gesperrt_media": ""
 },
 "elektrischer-lotkolben-mit-thermostat-197120": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78426771390855"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "elektrischer-schraubenschlussel-mit-90-n-m-dre-5d530a": {
 "art": "veraltet",
@@ -133,9 +133,9 @@
 "gesperrt_media": "gid://shopify/MediaImage/78444937740679"
 },
 "nagel-aufbaukleber-mit-gel-textur-15-ml-860864": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78511311323527"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "led-projektor-mit-bluetooth-lautsprecher-909a9a": {
 "art": "skip",
@@ -143,19 +143,19 @@
 "gesperrt_media": ""
 },
 "gewurzregal-drehbar-fur-kuchenschrank-15-cm-902af7": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78617435963783"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3": {
-"art": "variantenbild",
-"notiz": "4 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78620726690183"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "radtasche-fur-lenker-mit-handyfach-7f4da0": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78625674789255"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "pilates-ring-set-mit-latex-und-stretch-ausrust-358272": {
 "art": "tausch",
@@ -173,19 +173,19 @@
 "gesperrt_media": ""
 },
 "lipgloss-set-10-x-5-ml-947328": {
-"art": "tausch",
-"notiz": "erstes textfreies Galeriebild ohne Variante",
-"gesperrt_media": "gid://shopify/MediaImage/78640474620295"
+"art": "skip",
+"notiz": "bildtausch_sperre (bewusst gesetzter Tausch)",
+"gesperrt_media": ""
 },
 "kinder-fitnessrahmen-aus-buchenholz-5825f1": {
-"art": "variantenbild",
-"notiz": "7 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78657968603527"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 },
 "weihnachtsbaum-bauklotze-blindbox-621100": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/78658592866695"
+"art": "erledigt",
+"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
+"gesperrt_media": ""
 }
 }
 }
