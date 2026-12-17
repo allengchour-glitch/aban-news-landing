@@ -21999,3 +21999,9 @@ v-ausschnitt-kleid-mit-ruschensaum-seitenschli-600700	2608081100241601300	16	10.
 damen-freizeitkleid-mit-v-ausschnitt-und-schle-601000	2608081014411601900	16	9.29	ok	landeseite
 kapuzen-strickjacke-fur-damen-608600	2608080929391609200	16	9.63	ok	landeseite
 damen-rollkragen-pullover-mit-half-zip-605500	2608090817101606200	16	13.16	ok	landeseite
+herren-strickpullover-fur-herbst-winter-620200	2608090922471620800	16	11.64	ok	landeseite
+herren-strickpullover-mit-reissverschluss-und-611800	2607241333531612400	16	11.96	ok	landeseite
+herren-strickpullover-mit-zopfmuster-619200	2607241229551610200	16	13.03	ok	landeseite
+straight-leg-jeans-fur-herren-631200	2608072352471631800	16	11.64	ok	landeseite
+branch-camouflage-3d-denim-hose-fur-herren-630200	2608072352091631200	16	10.09	ok	landeseite
+used-look-patchwork-jeans-fur-herren-625300	2608072343251626000	16	11.80	ok	landeseite
