@@ -3507,12 +3507,12 @@
    "basis_utc": "2026-12-23T15:05:00Z",
    "format": "youtube",
    "grund": "Vorrat leer (17:17 UTC)",
-   "letzter_versuch": "2026-12-17T17:17:07Z",
+   "letzter_versuch": "2026-12-17T17:33:34Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T17:17:07Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-17T17:33:34Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-23T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261224T0620": {
    "basis_utc": "2026-12-24T06:20:00Z",
@@ -3531,6 +3531,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T17:18:29Z",
+ "stand": "2026-12-17T17:33:34Z",
  "version": 1
 }
