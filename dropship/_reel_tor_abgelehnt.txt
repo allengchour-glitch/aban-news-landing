@@ -234,3 +234,4 @@ FE861B45-FC43-4FE0-8EA5-A9140C9E25D1	2026-12-17	schnitt 3: UNGEEIGNET: kein saub
 1426730292395249664	2026-12-17	schnitt 3: UNGEEIGNET: nur 3.4 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 2410310734121623000	2026-12-17	JURY 3.17: Das Reel beginnt völlig zusammenhangslos mit Meereswellen und zeigt im Verlauf sogar eine Feuerstelle statt des angebote
 1730134185349746688	2026-12-17	schnitt 3: UNGEEIGNET: nur 4.5 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+1718164388227584000	2026-12-17	DAUER 5.7 s
