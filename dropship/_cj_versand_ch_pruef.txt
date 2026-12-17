@@ -22708,3 +22708,5 @@ m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not 
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 elegantes-v-neck-plissee-kleid-fur-herbst-wint-616900	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
 gemutlicher-kinderschlafsack-fur-alle-jahresze-621200	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+herren-fleece-hoodie-mit-integrierter-heizfunk-632800	2512180733291633100	16	14.09	ok	landeseite
+travel-airbag-hoodie-fur-herren-605800	2512180353021606000	16	16.09	ok	landeseite
