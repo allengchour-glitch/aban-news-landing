@@ -23081,3 +23081,5 @@ geblumtes-mini-kleid-mit-spitzenbesatz-638900	2607230728431639500	16	7.43	ok	lan
 sisal-kratzbaum-mit-liegeflache-634200	2607250007191635100	16	34.32	ok	landeseite
 damen-polka-dot-chiffonkleid-601900	2607230709101602800	16	11.46	ok	landeseite
 oversized-wasser-tropfen-ohrringe-635500	2607121011431636200	16	5.04	ok	landeseite
+elegantes-etuikleid-mit-rundhals-und-hahnentri-610400	2607230659181611000	16	11.61	ok	landeseite
+duschgel-spender-mit-saugnapf-630300	2601230814021630600	16	12.76	ok	landeseite
