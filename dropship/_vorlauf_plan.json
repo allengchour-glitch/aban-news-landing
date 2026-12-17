@@ -485,12 +485,12 @@
    "basis_utc": "2026-12-23T20:15:00Z",
    "format": "karussell",
    "grund": "Vorrat leer (02:24 UTC)",
-   "letzter_versuch": "2026-12-17T02:24:24Z",
+   "letzter_versuch": "2026-12-17T02:41:29Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T02:24:24Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-17T02:41:29Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-23T20:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261019T1240": {
    "basis_utc": "2026-10-19T12:40:00Z",
@@ -1465,10 +1465,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (02:24 UTC)",
-   "letzter_versuch": "2026-12-17T02:23:58Z",
+   "grund": "Vorrat leer (02:41 UTC)",
+   "letzter_versuch": "2026-12-17T02:41:05Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T02:23:58Z",
+   "reserviert_um": "2026-12-17T02:41:05Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1818,18 +1818,30 @@
   "reel_igfb-20261219T1115": {
    "basis_utc": "2026-12-19T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (02:23 UTC)",
-   "letzter_versuch": "2026-12-17T02:23:49Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T02:23:49Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "vollautomatische-diamant-mechanik-uhr-hohles-z-671168",
+   "handles": [
+    "pid:16808321286535",
+    "vollautomatische-diamant-mechanik-uhr-hohles-z",
+    "vollautomatische-diamant-mechanik-uhr-hohles-z-671168"
+   ],
+   "letzter_versuch": "2026-12-17T02:40:42Z",
+   "mc_ids": [
+    472178788,
+    472178793
+   ],
+   "reserviert_um": "2026-12-17T02:40:42Z",
+   "status": "geplant",
    "termin_utc": "2026-12-19T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261219T1915": {
    "basis_utc": "2026-12-19T19:15:00Z",
    "format": "reel_igfb",
+   "grund": "Vorrat leer (02:41 UTC)",
+   "letzter_versuch": "2026-12-17T02:40:57Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T02:40:57Z",
    "status": "offen",
    "termin_utc": "2026-12-19T19:15:00Z",
    "versuche": 0
@@ -2883,21 +2895,39 @@
   "tiktok-20261223T1205": {
    "basis_utc": "2026-12-23T12:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (02:23 UTC)",
-   "letzter_versuch": "2026-12-17T02:23:40Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T02:23:40Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "holzuhr-mit-hardlex-glas-47-9-mm-9f045b",
+   "handles": [
+    "holzuhr-mit-hardlex-glas-47-9-mm-9f045b",
+    "pid:16808321450375"
+   ],
+   "letzter_versuch": "2026-12-17T02:40:10Z",
+   "mc_ids": [
+    472178374
+   ],
+   "reserviert_um": "2026-12-17T02:40:10Z",
+   "status": "geplant",
    "termin_utc": "2026-12-23T12:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261223T1905": {
    "basis_utc": "2026-12-23T19:05:00Z",
    "format": "tiktok",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "automatik-mechanik-uhr-fur-herren-40-mm-774080",
+   "handles": [
+    "automatik-mechanik-uhr-fur-herren-40-mm",
+    "automatik-mechanik-uhr-fur-herren-40-mm-774080",
+    "pid:16808321352071"
+   ],
+   "letzter_versuch": "2026-12-17T02:40:26Z",
+   "mc_ids": [
+    472178585
+   ],
+   "reserviert_um": "2026-12-17T02:40:26Z",
+   "status": "geplant",
    "termin_utc": "2026-12-23T19:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
@@ -3140,10 +3170,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (02:23 UTC)",
-   "letzter_versuch": "2026-12-17T02:23:31Z",
+   "grund": "Vorrat leer (02:40 UTC)",
+   "letzter_versuch": "2026-12-17T02:40:01Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T02:23:31Z",
+   "reserviert_um": "2026-12-17T02:40:01Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -3253,6 +3283,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T02:24:57Z",
+ "stand": "2026-12-17T02:41:29Z",
  "version": 1
 }
