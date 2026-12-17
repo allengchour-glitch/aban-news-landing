@@ -92,7 +92,7 @@ Auftrag des Betreibers: «lerne von beste für ads». Ich habe nur gelesen. Am S
 - SETZUNG (nicht belegt): Bei einem Median von 1,5 gewinnt Shopping-Werbung kaum Klicks/Käufe. Der Preis wirkt auf Klick- und Kaufquote, nicht direkt aufs Gebot.
 
 **Dazu ein Befund zur Auktion:** Für «geschenk für frauen», «herrenuhr kaufen» und «schmuck online kaufen schweiz» lief zur Abfragezeit keine einzige Textanzeige (`serp_results` mit Anzeigen-Filter: `noAds: true`; nachts UTC, Desktop). Die Auktion ist dünn. Wir verlieren nicht am Gebot, sondern am Angebot und an der Messung.
-- ⚠️ PRÜFER: ÜBERDEHNT. Drei Abfragen, einmal, nachts UTC, Desktop, von einem Rechenzentrum aus — das zeigt nicht, wie die Auktion tagsüber auf dem Handy aussieht. «Dünn» und «wir verlieren nicht am Gebot» sind SETZUNG, keine Messung; der Uhrentest 05.12. lieferte bei Gebot 0.30 kaum aus (`ADS-TESTS-0512.md` §… «Hauptursache sehr wahrscheinlich das Gebot»).
+- ⚠️ PRÜFER: ÜBERDEHNT. Drei Abfragen, einmal, nachts UTC, Desktop, von einem Rechenzentrum aus — das zeigt nicht, wie die Auktion tagsüber auf dem Handy aussieht. «Dünn» und «wir verlieren nicht am Gebot» sind SETZUNG, keine Messung; der Uhrentest 05.12. lieferte bei Gebot 0.30 kaum aus (`ADS-TESTS-0512.md`, Einordnung des Microsoft-Tests: «Hauptursache sehr wahrscheinlich das Gebot 0.30»).
 
 ---
 
@@ -220,7 +220,7 @@ Nicht erlaubt: «Heilstein», «Energie», «Chakra», «zieht Geld an». Das Ge
 Vor jedem Test: Messung prüfen. Ohne gemeldete Käufe lernt kein Algorithmus etwas. Meta-Pixel und Google-«Kauf» mit einer echten Testbestellung belegen.
 
 **PRÜFER — Realismus der Budgets bei ~6 Bestellungen/Woche (SETZUNG mit Rechnung):**
-- Meta CHF 100: Bei CPM CH grob CHF 8–15 (Annahme, nicht gemessen) sind das ~7'000–12'000 Impressionen; auf 6 Werbemittel verteilt bekommen einige die 1'000 Impressionen für das Hook-Raten-Kriterium nicht zusammen → **höchstens 2–3 Werbemittel** starten (je 1 Video), Karussells organisch testen. Erwartung bei 0,9 % Kaufquote: 0–3 Käufe (vgl. `ADS-TESTS-0512.md` §: «Verlust rund CHF 70» erwartet). Das ist ein Kreativtest, kein Verkaufstest — so ist es auch zu melden.
+- Meta CHF 100: Bei CPM CH grob CHF 8–15 (Annahme, nicht gemessen) sind das ~7'000–12'000 Impressionen; auf 6 Werbemittel verteilt bekommen einige die 1'000 Impressionen für das Hook-Raten-Kriterium nicht zusammen → **höchstens 2–3 Werbemittel** starten (je 1 Video), Karussells organisch testen. Erwartung bei 0,9 % Kaufquote: 0–3 Käufe (vgl. `ADS-TESTS-0512.md`, Meta-Erwartung: «Verlust rund CHF 70»). Das ist ein Kreativtest, kein Verkaufstest — so ist es auch zu melden.
 - «Optimierung auf Käufe» mit CHF 100 erreicht die Lernphase (50/Woche) nie; die Anzeigengruppe bleibt «Lernen eingeschränkt». Ehrlicher: auf Landingpage-Aufrufe optimieren und Käufe nur mitzählen.
 - Google Shopping CHF 5/Tag: ~5–15 Klicks/Tag bei CPC 0.30–1.00 (Spanne aus `ADS-TESTS-0512.md`), in 14 Tagen ~70–200 Klicks → bei 0,9 % rund 1–2 Käufe. Aussagekraft gering; Abbruch «CHF 30 ohne Warenkorb» ist sinnvoll.
 - Die bestehenden ~6 Bestellungen/Woche kommen aus Gratis-Kanälen; jeder Test muss mit UTM laufen, sonst werden diese Käufe fälschlich der Werbung zugeschrieben (Klick-Attribution der Plattformen zählt sie gern mit).
@@ -262,3 +262,37 @@ Vor jedem Test: Messung prüfen. Ohne gemeldete Käufe lernt kein Algorithmus et
 **Offene Punkte zum Prüfen vor dem Einsatz:**
 - ~~Die Rückgabefrist … gegen die Rückgaberichtlinie gelesen werden.~~ ✅ PRÜFER 17.12.: Rückgaberichtlinie live = **30 Tage freiwillig** ab Erhalt (CH + LI), Rücksendekosten trägt die Kundin; die «14 Tage» waren uhrentick.ch (fremd) bzw. das gesetzliche LI-Rücktrittsrecht.
 - Die Materialangaben beim Rizinus-Wickel nur übernehmen, wenn das CJ-Datenblatt sie belegt.
+
+
+---
+
+## Prüfer-Anmerkungen (17.12.2026, kritische Gegenprüfung)
+
+Gegengelesen gegen Shopify live (Produkte, Varianten, Versand-, Rückgabe- und AGB-Text am 17.12. abgefragt), `PREIS-BENCHMARK-1612.md`, `ADS-TESTS-0512.md`, `HYPD-MESSUNG-1612.md` und die Hausregeln in CLAUDE.md. Fremde Quellen (Werbebibliothek, vidIQ) habe ich nicht neu abgefragt. Alle Korrekturen stehen oben im Text mit «PRÜFER» markiert.
+
+**(a) Belegt oder Folklore?**
+- Belegt (mit Einschränkung): Muster 1 (Laufzeit = Signal), 6, 7, 8 (Beispiele + Meta-Hilfe), 9 (Baymard; Stord = Anbieter mit Eigeninteresse), Meta-Lernphase 50/Woche.
+- Schwach belegt: Muster 2, 3, 4 und 5 stützen sich vor allem auf vidIQ-«Outlier» = **organische** Reels, keine Anzeigen. Outlier-Faktoren messen Reichweite, nicht Käufe.
+- Unbelegt / Folklore: «Bei Uhren funktionieren 3–5 Makro-Details» (ein Beispiel); «39 % der Videos zum Sound» als Werbemuster; «Auktion dünn, wir verlieren nicht am Gebot» (3 nächtliche Desktop-Abfragen); «Median 1,5 → kaum Auktionen gewonnen» (Kausalität geraten); Hook-Rate-Schwelle 20 % (Branchenwert eines Anbieters); «PMax braucht 30–50 Conversions» (Agenturen); «25 Conversions seit April 2026» (Drittquelle, schon im Text als unbelegt markiert).
+- Selbstwiderspruch: Seifenfreund war Vorbild (Muster 5/9) UND Negativbeispiel (§4).
+
+**(b) Hausregeln**
+- Voiceover, Gesichter, Einzelbilder: eingehalten.
+- **Verstoss/Machbarkeit:** Die Skripte setzten eigenes Filmen voraus (Hände ziehen Ware aus Tasche/Box, Deckel in Zeitlupe, Klick-Ton). Betreiber 06.10.: keine eigenen Handyvideos; die Ware liegt nicht bei uns. → auf CJ-Clips/Fotos umgeschrieben.
+- **Rizinusöl:** Liste verbotener Wörter erweitert (Detox, Verdauung, Schlaf, Wohlbefinden …), Pflichtsatz «Rizinusöl nicht enthalten», keine Körperpartie zeigen. Das Wort «Routine» bleibt (keine Wirkaussage).
+- Kristall: Stein-Eigenschaften und Klangschalen-Stimmung ausgeschlossen; erfundene Angaben («je Stein beschriftet», «4–6 cm») gestrichen.
+- **Lieferzeit:** 10–20 Werktage stimmt für CH. Falsch war «Gratisversand ab CHF 50 · CH & LI» (LI: CHF 14.90, kein Gratisversand, 15–45 Tage) → überall korrigiert. «damit es zum Valentinstag da ist» war ein Zustellversprechen → «Bestellempfehlung». Fristen nachgezählt (Valentinstag 22 WT, Muttertag inkl. Auffahrt 22 WT): stimmen.
+
+**(c) Preise/Produktdaten gegen Shopify live (17.12.)**
+- Preise stimmen alle: Wickel 16.90/17.90/22.90, Kristall 29.90, Automatik 43.90 (4 Farben), Rettangolo 17.90, Skelett-Automatik 39.90, Retro Skelett 23.90. Keine Streichpreise.
+- Falsch: Wickel-Farben «Rosa/Khaki» → es sind **4** (Khaki, Weiss, Rosa, Schwarz). Ergänzt: Öl nicht enthalten, Bauchwickel 24 × 48 cm, Mengenrabatt 5 %/10 % ab 2/3 Stück.
+- Kristall: Stein-Liste und 220 g von der Seite übernommen; SEO-Text frei von «Heilstein» (geprüft). Auffällig: SKU `LX-23-KRISTALL-SET-3-TEILIG` → vor der Werbung prüfen.
+- Uhr: «gehärtetes Mineralglas», Edelstahlarmband, 3 ATM, 30 Tage Rückgabe = auf der Seite belegt. Rückgabefrist 30 Tage in der Richtlinie bestätigt (offener Punkt erledigt); Rücksendekosten trägt die Kundin.
+- Preis-Benchmark: das Papier zitierte nur die erste Seite (250); massgeblich ist die Vollmessung mit 468 Angeboten.
+
+**(d) Budget-Realismus (~6 Bestellungen/Woche)**
+- Der Rang (Gratis-Einträge zuerst, Messung vor Geld, TikTok aus) ist richtig.
+- Meta CHF 100 mit 3–6 Werbemitteln und «Optimierung auf Käufe» ist zu dünn: höchstens 2–3 Werbemittel, auf Landingpage-Aufrufe optimieren, als Kreativtest melden. Erwartung 0–3 Käufe.
+- Google Shopping CHF 70: ~1–2 Käufe zu erwarten, nur als Signal brauchbar.
+- Ohne UTM rechnen die Plattformen die vorhandenen Gratis-Käufe der Werbung zu → Pflicht.
+- Der Deckel des Betreibers (CHF 270 gesamt, 05.12.) wird durch nichts hier erhöht.

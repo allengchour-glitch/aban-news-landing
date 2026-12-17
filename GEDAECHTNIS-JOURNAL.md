@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 07:40 UTC · 📢 «lerne von beste für ads» — `dropship/ADS-LERNEN-1712.md`
+- Workflow wf_acc5b67f-f39 (Meta-Bibliothek, vidIQ-Outlier, Google Shopping CH, Studien → Synthese → Kritiker). 10 Muster mit Quelle, 6 Skripte (Rizinus-Wickel, Kristall-Set, Automatik-Uhr; je Video + Karussell), Kanal-Reihenfolge Google gratis → Meta CHF 100 (nach Identitätsprüfung) → Shopping nur preislich konkurrenzfähige Artikel; TikTok vorerst nicht.
+- Kritiker korrigierte: Skripte setzten eigenes Filmen voraus (Verstoss Regel 06.10.) → auf CJ-Videos/Shopfotos umgeschrieben; «Gratisversand CH & LI» falsch (LI 14.90, kein Gratis); Valentinstag nur «bis 13.01. bestellen», kein Zustellversprechen; Wickel 4 Farben, «Rizinusöl nicht enthalten» Pflicht; Kristall-Set erfundene Masse gestrichen. Organische vidIQ-Outlier ≠ Anzeigen-Beleg.
+- **Neu offen:** Kristall-Set SKU «LX-23-KRISTALL-SET-3-TEILIG» vs Titel 8-teilig → vor jeder Werbung Lieferantenartikel prüfen (Bezug #1020). Google-Aktion «Kauf» feuert nie → vor jedem bezahlten Test reparieren (Task #102 war «erledigt» = Ursache geklärt, nicht behoben?).
+
 ## 2026-12-17 07:20 UTC · 🇫🇷 Top-30-Ratgeber übersetzt (Folgeaufgabe 40, Teil)
 - Workflow wf_52df241b-3b7: Auswahl nach Besuchen/GSC/Saison, 3 Übersetzer à 10, 3 unabhängige Prüfer. Vorher hatte keiner der 30 eine FR-Fassung.
 - Prüfer 1 fand 2 Artikel mit body_html outdated=true (Speicher-, Luftreiniger-Ratgeber) und schrieb sie nach; danach alle 30 live outdated=false. Prüfer 2+3: 0 Befunde.
