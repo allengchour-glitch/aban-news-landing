@@ -1891,16 +1891,16 @@
   "reel_igfb-20261218T1115": {
    "basis_utc": "2026-12-18T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (22:20 UTC)",
+   "grund": "Vorrat leer (22:35 UTC)",
    "handle": "weitbeinige-hose-mit-kariertem-viskose-fleece-655500",
    "handles": [
     "pid:16808301789575",
     "weitbeinige-hose-mit-kariertem-viskose-fleece",
     "weitbeinige-hose-mit-kariertem-viskose-fleece-655500"
    ],
-   "letzter_versuch": "2026-12-17T22:19:51Z",
+   "letzter_versuch": "2026-12-17T22:35:30Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T22:19:51Z",
+   "reserviert_um": "2026-12-17T22:35:30Z",
    "status": "offen",
    "termin_utc": "2026-12-18T11:15:00Z",
    "versuche": 0
@@ -2845,7 +2845,7 @@
   "tiktok-20261218T0705": {
    "basis_utc": "2026-12-18T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (22:19 UTC)",
+   "grund": "Vorrat leer (22:35 UTC)",
    "handle": "kinderwagen-organizer-mit-dinosaurier-motiv-084928",
    "handles": [
     "kinderwagen-organizer-mit-dinosaurier-motiv",
@@ -2853,9 +2853,9 @@
     "pid:1436972490697084928",
     "pid:16807270744455"
    ],
-   "letzter_versuch": "2026-12-17T22:19:28Z",
+   "letzter_versuch": "2026-12-17T22:35:06Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T22:19:28Z",
+   "reserviert_um": "2026-12-17T22:35:06Z",
    "status": "offen",
    "termin_utc": "2026-12-18T07:05:00Z",
    "versuche": 0
@@ -3547,7 +3547,7 @@
   "youtube-20261219T0620": {
    "basis_utc": "2026-12-19T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (22:19 UTC)",
+   "grund": "Vorrat leer (22:35 UTC)",
    "handle": "klemmbausteine-blumenstrauss-mit-holzsockel-694144",
    "handles": [
     "klemmbausteine-blumenstrauss-mit-holzsockel",
@@ -3555,9 +3555,9 @@
     "pid:16809418293639",
     "pid:1760601661778694144"
    ],
-   "letzter_versuch": "2026-12-17T22:19:39Z",
+   "letzter_versuch": "2026-12-17T22:35:18Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T22:19:39Z",
+   "reserviert_um": "2026-12-17T22:35:18Z",
    "status": "offen",
    "termin_utc": "2026-12-19T06:20:00Z",
    "versuche": 0
@@ -3764,6 +3764,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T22:20:00Z",
+ "stand": "2026-12-17T22:35:39Z",
  "version": 1
 }
