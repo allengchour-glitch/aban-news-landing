@@ -1,15 +1,15 @@
-# Titelprobe-Fein — Stand 2026-12-16 21:01 UTC
+# Titelprobe-Fein — Stand 2026-12-17 21:06 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 1 · gesetzt 1 · fehler 0.
 
+- 1 → Anklets
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
 - Velours-Kolbenrock mit V-Ausschnitt
 
-## Ohne Treffer — bleibt grob (61)
+## Ohne Treffer — bleibt grob (60)
 
-- Ear-Cuffs «Papillon» – blauer Schmetterling  [G: Earrings]
 - Damen- und Kind-Freizeitanzug mit Print  [G: Activewear]
 - Capri-Schwimmanzug mit Farbverlauf  [G: Swimwear]
 - High-quality Slanted-button Placket Design Straight-leg No-stretch Sho  [G: Shorts]
