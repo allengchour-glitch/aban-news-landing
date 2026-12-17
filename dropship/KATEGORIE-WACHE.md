@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-17T05:46Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-17T06:43Z
 
-Aktive gescannt: 192 · ohne Kategorie: 192 · heute gesetzt: 189 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 29 · ohne Kategorie: 29 · heute gesetzt: 26 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- herren-langarmhemd-aus-schwerem-stoff-602900 · Herrenmode → Apparel & Accessories > Clothing
-- handmassagegerat-mit-warmefunktion-c41632 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- baby-strampler-mit-haarband-2-stuck-358656 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- herren-langarmhemd-bugelfrei-619800 · Herrenmode → Apparel & Accessories > Clothing
-- madchen-set-aus-langarmshirt-und-faltenrock-438208 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- plaid-schal-in-grau-rot-blau-grun-kamel-761344 · Accessoires → Apparel & Accessories > Clothing Accessories
+- kunstlicher-kaschmir-schal-vintage-412928 · Accessoires → Apparel & Accessories > Clothing Accessories
+- sonnenschutz-voile-schal-mit-quasten-406208 · Accessoires → Apparel & Accessories > Clothing Accessories
+- woll-schal-im-dreieckformat-624500 · Accessoires → Apparel & Accessories > Clothing Accessories
+- grosses-seidentuch-mit-druck-e45894 · Accessoires → Apparel & Accessories > Clothing Accessories
 
