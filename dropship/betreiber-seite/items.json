@@ -2,6 +2,45 @@
  "stand": "16.12.2026 ~22:30 UTC",
  "gruppen": [
   {
+   "titel": "Diese Woche",
+   "hinweis": "Nur wenn du den Deutschland-Test wirklich willst. Ohne diese drei Verträge bleibt DE aus.",
+   "items": [
+    {
+     "id": "de_test_anbieter",
+     "titel": "Deutschland-Test: 3 Anbieter wählen",
+     "dauer": "30–45 Min.",
+     "art": "klick",
+     "warum": "Der DE-Test ist im Shop als Entwurf fertig (Markt, Katalog, EUR-Preisliste, alles AUS; niemand aus DE kann kaufen). Verkaufen darf der Shop nach DE erst mit drei Pflicht-Partnern: einem IOSS-Vermittler (sonst zahlt die Kundin EUR 17–30 an der Tür nach), einem EU-Vertreter für Produktsicherheit (GPSR) und dem Verpackungsregister LUCID mit dualem System. Zusammen rund EUR 40 im Monat. Verträge und Zahlungen kannst nur du abschliessen.",
+     "schritte": [
+      "IOSS-Vermittler: EAS Project «Starter» (EUR 19.90/Monat für 15 Bestellungen laut EAS-Seite; GoodVat nennt 9.90) anfragen oder abschliessen. Alternative ohne Vertrag: CJ-IOSS (MWST + 3 % Gebühr, CJ deklariert evtl. den Einkaufswert, Preis per Ticket klären).",
+      "EU-Vertreter Produktsicherheit (GPSR): EAS «GPSR 1» für EUR 199/Jahr (eine Produktart, reicht für Mode/Schmuck) beauftragen.",
+      "Verpackung: auf verpackungsregister.org bei LUCID registrieren (kostenlos, braucht einen Bevollmächtigten in DE) und bei Lizenzero ein duales System lizenzieren (ab EUR 39/Jahr).",
+      "Den Weg (EAS-IOSS oder CJ-IOSS) und die drei Vertragsnummern hier in den Chat schreiben: IOSS-Nummer (IM…), GPSR-Vertreter (Name/Anschrift), LUCID-Registriernummer (DE…).",
+      "Die fertigen Anfrage-Texte liegen im Repo: dropship/de-test-1712/recht/anfrage_ioss_eas.md, anfrage_gpsr_eas.md, anfrage_verpackung_lizenzero.md (Wort «senden» genügt, dann legt die Sitzung sie als Entwurf an)."
+     ],
+     "links": [
+      {
+       "label": "EAS IOSS (Preise)",
+       "url": "https://easproject.com/ioss-1st-of-july/"
+      },
+      {
+       "label": "EAS GPSR-Vertreter",
+       "url": "https://easproject.com/gpsr/"
+      },
+      {
+       "label": "LUCID Verpackungsregister",
+       "url": "https://www.verpackungsregister.org"
+      },
+      {
+       "label": "Lizenzero Preise",
+       "url": "https://www.lizenzero.de/lizenzkosten/"
+      }
+     ],
+     "danach": "Die Sitzung trägt die IOSS-Nummer in dropship/_markt_de_ioss.json ein, prüft die LUCID-Nummer im öffentlichen LUCID-Register und die GPSR-Angaben, lässt den Selbsttest von cj_order_engine laufen und meldet, was für den Start noch fehlt (Versandzone, Zahlarten, Widerrufsbutton, Markt aktivieren). Der Markt bleibt bis zu deinem ausdrücklichen «DE starten» aus."
+    }
+   ]
+  },
+  {
    "titel": "Einmal einstellen, dann nie wieder",
    "hinweis": "Drei Klicks, danach läuft es ohne dich. Alles andere macht die Sitzung.",
    "items": [

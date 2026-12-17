@@ -117,6 +117,9 @@ Für den Test (Bekleidung, Modeschmuck, Uhren) wären es bei EAS vermutlich **2�
 
 ## 3. Verpackungsgesetz DE
 
+- ⚠️ Nachtrag Prüfer 17.12.: Die LUCID-Seite spricht inzwischen von «Hersteller im Sinne der PPWR» (EU-Verpackungsverordnung,
+  Registrierung bis 12.08.2026); «kostenlos» und «Ausland → Bevollmächtigter» stehen dort weiter. Die Begriffe unten
+  (VerpackG) vor einer Anmeldung gegen die PPWR-Fassung lesen. Volltext: `pruefung.md` §5.
 - LUCID-Registrierung **kostenlos**. **[belegt]** Zentrale Stelle Verpackungsregister
   https://www.verpackungsregister.org/registrierung/alle-informationen-zur-registrierung
 - Unternehmen mit Sitz im Ausland ohne Niederlassung in DE, die direkt an Endabnehmer in DE liefern: **«Dann müssen

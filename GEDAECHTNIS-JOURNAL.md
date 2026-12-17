@@ -10,6 +10,15 @@
 
 
 
+
+## 2026-12-17 15:30 UTC · 🇩🇪 DE-Test vorbereitet, alles AUS (Workflow wf_e8d7683e-b3f, 7 Agenten, Prüfer 6/6 ok)
+- Shopify: Markt «Deutschland (Test)» DRAFT/enabled:false, EUR (fester Kurs 1.0723, Preise inkl. MWST), Katalog DRAFT mit leerer Publikation, Preisliste +19 %; Festpreise ,90 gehen auf Grow. Storefront-Probe: DE → CH/CHF, DE-Korb Menge 0. CH/LI-Tarife 111/111 gleich. Details/Rückweg `dropship/de-test-1712/shopify.md`, Bericht `dropship/DE-TEST-1712.md`, Prüfung `pruefung.md`.
+- Code: `automation/markt_de_sortiment.py` (Regel + Preis EUR, --plan 9'764 Produkte zugelassen, Tags NICHT gesetzt); `cj_order_engine.py` DE-Zweig hinter `dropship/_markt_de_aktiv.txt` + `_markt_de_ioss.json` (fehlen = DE wird nicht an CJ bestellt), CH-Pfad bitgleich (Mutationen rot).
+- Bewusst NICHT: Versandzone DE (General-Profil speist Google & YouTube-App → Schaufenster), Rechtstexte als Seiten (44 Skripte lesen/umschreiben Shop-Seiten) → bleiben Dateien in `de-test-1712/recht/`.
+- OFFEN vor Start: Gewichtsregel prüft nur leichteste Variante (1'156 mit Variante > 500 g); «gadget» zu weit (Deko-Drache 3,5 kg, Konsolenzubehör), Tierbekleidung als Mode; cj_nachfrage_queue «Switzerland» fest, Telefon-Rückfall CH; Sicherung deliveryProfiles nur first:15 Zonen → vor Start voll neu sichern. Für einen Test eher 200–500 Produkte statt 9'764.
+- Betreiber-Karte `de_test_anbieter` auf der Klickliste (v63). Fixkosten ~EUR 40/Monat (EAS 19.90 + GPSR 199/J + Lizenzero 39/J + Bevollmächtigter offen).
+- Lehre: Hype-Skript im Ordner automation/ gestartet schrieb `automation/dropship/_hype_verlauf.txt` (relativer Pfad) → zusammengeführt; Skripte immer aus dem Repo-Wurzelordner starten.
+
 ## 2026-12-17 15:20 UTC · 🇩🇪 IOSS-Vermittler: Zoho-Entwurf an EAS Project (sales@easproject.com)
 - Betreiber «ja, oder muss ich auf internetseite anmelden». Gemessen easproject.com/ioss-1st-of-july/: Anmeldung ist Selbstbedienung über https://easproject.com/reg/ (Starter EUR 19.90/Monat, 15 IOSS-Bestellungen, +1.50; Registrierung inkl.). Anmelden = Vertrag/Zahlung = nur Betreiber.
 - Erst Fragen klären (Kaution, Unterlagen ohne HR-Eintrag, Weg der Nummer zu CJ, CHF-Basis + EUR-Markt): Entwurf (EN) in Zoho-Entwürfen von info@luxestyle.ch, messageId 1797515797721013400, ungesendet. Achtung: Trustpilot EAS 2,6 (Suchauszug) — im Angebot auf Kündbarkeit achten.
