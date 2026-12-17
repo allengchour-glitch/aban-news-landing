@@ -1,0 +1,27 @@
+{"anzeigen": {
+ "nutzen": [
+  {"headline": "Beträufeln. Legen. Fixieren.", "sub": "Stoffeinlage für Bauch oder Nacken", "primaertext": "Stoffeinlage mit Rizinusöl beträufeln, um Bauch oder Nacken legen, fixieren. Ohne Frischhaltefolie. Rizinusöl nicht enthalten."},
+  {"headline": "Keine Frischhaltefolie mehr.", "sub": "Der Wickel bleibt an Ort und Stelle", "primaertext": "Klett, Knöpfe oder Gummiband halten den Wickel an Ort und Stelle. Rizinusöl nicht enthalten."},
+  {"headline": "Bauch oder Nacken. Dein Wickel.", "sub": "Wiederverwendbar statt Einweg-Tücher", "primaertext": "Wiederverwendbarer Rizinusöl-Wickel für Bauch oder Nacken, ab CHF 16.90. Rizinusöl nicht enthalten."}],
+ "callouts": [
+  {"headline": "Drei Verschlüsse zur Wahl", "sub": "Knöpfe, Klett oder Gummiband", "primaertext": "Bauchwickel 24 × 48 cm mit Knöpfen, Klett oder Gummiband. Rizinusöl nicht enthalten."},
+  {"headline": "Bleibt an Ort und Stelle", "sub": "Bauchwickel 24 × 48 cm", "primaertext": "Der Wickel bleibt an Ort und Stelle, ganz ohne Frischhaltefolie. Rizinusöl nicht enthalten."},
+  {"headline": "Stoff statt Folie.", "sub": "Wiederverwendbar statt Einweg-Tücher", "primaertext": "Stoffeinlage statt Frischhaltefolie und Handtücher. Rizinusöl nicht enthalten."}],
+ "auswahl": [
+  {"headline": "Vier Farben. Ab CHF 16.90.", "sub": "Khaki, Weiss, Rosa, Schwarz", "primaertext": "Rizinusöl-Wickel in Khaki, Weiss, Rosa oder Schwarz, ab CHF 16.90. Rizinusöl nicht enthalten."},
+  {"headline": "Welche Farbe passt zu dir?", "sub": "Schwarz nur mit Klett, als Set oder Nackenwickel", "primaertext": "Vier Farben, drei Verschlüsse. Bauchwickel ab CHF 16.90, Set CHF 22.90. Rizinusöl nicht enthalten."},
+  {"headline": "Rosa, Khaki, Weiss oder Schwarz", "sub": "Bauchwickel ab CHF 16.90, Set CHF 22.90", "primaertext": "Wähle Farbe und Knöpfe, Klett oder Gummiband. Rizinusöl nicht enthalten."}],
+ "warum": [
+  {"headline": "Warum dieser Wickel?", "sub": "", "primaertext": "Wiederverwendbar, drei Verschlüsse, Bauch- und Nackenwickel im Set. Rizinusöl nicht enthalten."},
+  {"headline": "Wiederverwendbar statt Einweg", "sub": "", "primaertext": "Stoffeinlage statt Einweg-Tücher und Frischhaltefolie. Rizinusöl nicht enthalten."},
+  {"headline": "Set Bauch + Nacken: CHF 22.90", "sub": "", "primaertext": "Im Set bekommst du Bauch- und Nackenwickel zusammen, CHF 22.90. Rizinusöl nicht enthalten."}],
+ "vergleich": [
+  {"headline": "Stoff statt Folie.", "sub": "", "primaertext": "Keine Frischhaltefolie, keine Handtücher: der Wickel bleibt an Ort und Stelle. Rizinusöl nicht enthalten."},
+  {"headline": "Keine Folie, keine Handtücher", "sub": "", "primaertext": "Wiederverwendbar statt Einweg-Tücher, mit Klett, Knöpfen oder Gummiband. Rizinusöl nicht enthalten."},
+  {"headline": "Einmal kaufen, wiederverwenden", "sub": "", "primaertext": "Ein Wickel aus Stoff statt Einweg-Tücher, ab CHF 16.90. Rizinusöl nicht enthalten."}]},
+ "video_hook": "Stoff statt Folie.",
+ "punkte": ["Wiederverwendbar", "Keine Frischhaltefolie", "Drei Verschlüsse zur Wahl", "Bauch- und Nackenwickel im Set"],
+ "callouts": ["Stoffeinlage", "24 × 48 cm", "Wiederverwendbar"],
+ "vergleich": {"statt_titel": "Statt", "statt": ["Frischhaltefolie", "Handtücher", "Einweg-Tücher"], "mit_titel": "Wickel",
+               "mit": ["Wiederverwendbar", "Klett, Knöpfe, Gummiband", "Bleibt an Ort und Stelle"]},
+ "warum_titel": "Warum dieser Wickel?"}

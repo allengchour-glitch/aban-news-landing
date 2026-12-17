@@ -1,0 +1,26 @@
+{"anzeigen": {
+ "nutzen": [
+  {"headline": "Ohne Batterie. Mit Automatik.", "sub": "Zieht sich beim Tragen selbst auf", "primaertext": "Herren-Automatikuhr: zieht sich beim Tragen selbst auf, kein Batteriewechsel. Vier Farben, CHF 43.90."},
+  {"headline": "Tragen statt Batterie wechseln", "sub": "Automatikwerk, Datumsfenster, gehärtetes Mineralglas", "primaertext": "Automatikwerk statt Batterie, dazu Datumsfenster und gehärtetes Mineralglas. CHF 43.90."},
+  {"headline": "Automatik für CHF 43.90", "sub": "Gliederarmband und Gehäuseboden aus Edelstahl", "primaertext": "Herren-Uhr mit Automatikwerk und Gliederarmband aus Edelstahl, CHF 43.90. 30 Tage Rückgabe."}],
+ "callouts": [
+  {"headline": "Automatik mit Datumsfenster", "sub": "", "primaertext": "Automatikwerk, Datumsfenster bei 3 Uhr, gehärtetes Mineralglas. CHF 43.90."},
+  {"headline": "Datumsfenster und Mineralglas", "sub": "", "primaertext": "Datumsfenster bei 3 Uhr und gehärtetes Mineralglas, Armband aus Edelstahl. CHF 43.90."},
+  {"headline": "Spritzwassergeschützt im Alltag", "sub": "", "primaertext": "3 ATM laut Hersteller: spritzwassergeschützt im Alltag, nicht zum Schwimmen oder Duschen. CHF 43.90."}],
+ "split": [
+  {"headline": "Läuft, solange du sie trägst", "sub": "Automatikwerk – kein Batteriewechsel", "primaertext": "Die Automatik zieht sich beim Tragen selbst auf. Kein Batteriewechsel, CHF 43.90."},
+  {"headline": "Gold am Handgelenk", "sub": "Goldene Lünette, Armband zweifarbig Silber/Gold", "primaertext": "Goldene Lünette, zweifarbiges Gliederarmband aus Edelstahl, Automatikwerk. CHF 43.90."},
+  {"headline": "Elegant ohne Batterie", "sub": "Automatikwerk mit Datumsfenster bei 3 Uhr", "primaertext": "Automatikuhr mit Datumsfenster und gehärtetem Mineralglas, ohne Batterie. CHF 43.90."}],
+ "auswahl": [
+  {"headline": "Vier Farben. Ein Preis.", "sub": "", "primaertext": "Goldweiss, Goldschwarz, Goldblau oder Silberweiss, je CHF 43.90."},
+  {"headline": "Gold oder ganz in Silber?", "sub": "", "primaertext": "Drei Ausführungen mit goldener Lünette, Silberweiss ganz in Silber. Je CHF 43.90."},
+  {"headline": "Welche Farbe trägst du?", "sub": "", "primaertext": "Vier Farben, ein Automatikwerk. Je CHF 43.90, 30 Tage Rückgabe."}],
+ "warum": [
+  {"headline": "Warum Automatik?", "sub": "", "primaertext": "Kein Batteriewechsel, Datumsfenster, gehärtetes Mineralglas, Edelstahl. CHF 43.90."},
+  {"headline": "Warum diese Uhr?", "sub": "", "primaertext": "Automatikwerk, Datumsfenster bei 3 Uhr und Gliederarmband aus Edelstahl. CHF 43.90."},
+  {"headline": "Automatik. Datum. Edelstahl.", "sub": "", "primaertext": "Herren-Uhr mit Automatikwerk, Datumsfenster und Edelstahlarmband. CHF 43.90."}]},
+ "video_hook": "Ohne Batterie.",
+ "punkte": ["Kein Batteriewechsel", "Datumsfenster bei 3 Uhr", "Gehärtetes Mineralglas", "Gliederarmband aus Edelstahl"],
+ "callouts": ["Gliederarmband aus Edelstahl", "Datum bei 3 Uhr", "Automatikwerk"],
+ "vergleich": {"statt_titel": "Statt", "statt": ["Batteriewechsel"], "mit_titel": "Automatik", "mit": ["Zieht sich selbst auf"]},
+ "warum_titel": "Warum Automatik?"}

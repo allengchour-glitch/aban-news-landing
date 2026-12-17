@@ -1,0 +1,63 @@
+{
+ "out": "/home/user/aban-news-landing/dropship/ads-studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/kurzvideo_9x16.mp4",
+ "musik": "luxe-liquid-dnb.wav",
+ "musik_start": 55.25,
+ "hook": "Stoff statt Folie.",
+ "intro": [
+  "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/14.png",
+  "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/8.png",
+  "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/19.png"
+ ],
+ "dias": [
+  {
+   "bild": "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/6.png",
+   "z1": "Stoffeinlage",
+   "dauer": 2.2
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/6.png",
+   "z1": "24 × 48 cm",
+   "dauer": 2.2
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/14.png",
+   "z1": "4 Farben",
+   "z2": "Rosa",
+   "preis": "ab CHF 16.90",
+   "dauer": 0.9
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/8.png",
+   "z1": "4 Farben",
+   "z2": "Khaki",
+   "preis": "ab CHF 16.90",
+   "dauer": 0.9
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/19.png",
+   "z1": "4 Farben",
+   "z2": "Weiss",
+   "preis": "ab CHF 16.90",
+   "dauer": 0.9
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/25.png",
+   "z1": "4 Farben",
+   "z2": "Schwarz",
+   "preis": "ab CHF 16.90",
+   "dauer": 0.9
+  }
+ ],
+ "schluss": {
+  "bild": "/tmp/anzeigen_studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/6.png",
+  "name": "Rizinusöl-Wickel wiederverwendbar",
+  "preis": "ab CHF 16.90",
+  "zeilen": [
+   "Rizinusöl nicht enthalten",
+   "Gratisversand CH ab CHF 50",
+   "Lieferung 10–20 Werktage",
+   "TWINT · Klarna · Karte",
+   "!luxestyle.ch · Link in Bio"
+  ]
+ }
+}
