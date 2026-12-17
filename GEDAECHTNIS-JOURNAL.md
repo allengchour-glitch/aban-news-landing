@@ -7,6 +7,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 06:15 UTC · 🔎🇫🇷 Index-Runde 17 + FR-Ratgeber
+Index-Runde 17: 10 Adressen (2 heute geänderte Magazin-Artikel, Portemonnaie, Parfum, Damenuhren, Spielzeug, Smartwatches 3. Angebot, Aroma, Massagepistole, Reise-Gadgets), Prüfer bestätigt, ArtifactData index/heute v12. **Befund FR:** 358 von 360 Blog-Artikeln haben KEINE FR-Übersetzung → /fr/ zeigt sie deutsch. Die 6 heute geänderten jetzt neu übersetzt (title, body, summary, meta; JSON-LD parsebar), outdated=false. Folgeaufgabe 40: Rest-Artikel nach Besuchen priorisiert übersetzen. Bericht `dropship/FR-RATGEBER-1712.md`.
+
 ## 2026-12-17 05:45 UTC · 🔋🔗 Akku-Regel v4 + Ratgeber-Links
 **Akku:** `lib/akku_einzeln.mjs` v4 — Starthilfe (Jump-start/Starter Booster, «with Jump-start», Beschreibung ≥300 A oder «jump starter»+Kapazität) und `vr-akku` (VR-Kopfband mit Akkupack) gesperrt; Beschreibung als 3. Argument in 3 Importern; Prüfer korrigierte «Battery Pack Not Included»-Falschsperre. Tests 2397+14, Mutanten 201/201, Tagesprüfung AKKU-EINZELN-TEST. Bestand: 4 aktive zusätzliche Treffer → Quest-Kopfband 5000 Tag gesetzt, Luftpumpe 605600 CH-Check läuft. Bericht `dropship/AKKU-LUECKEN-1712.md`.
 **Links:** 8 tote/umgeleitete Links in 5 Ratgebern ersetzt (Amber-Wood-Parfum, Kulturbeutel, Gewürzmühle, Packwürfel; Rosen-Absatz/Powerbank-FAQ entfernt), Live-Preise in Überschriften nachgezogen, JSON-LD geparst; Wache 0 tot/0 umgeleitet. Offen: FR der 5 Artikel veraltet; Slim Wallet nur Kollektionslink. Bericht `dropship/RATGEBER-LINKS-1712.md`.

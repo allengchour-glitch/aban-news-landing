@@ -44,7 +44,7 @@ DE_WORTE = {"und", "mit", "für", "fuer", "der", "die", "das", "dem", "den", "de
             "ihr", "unsere", "unser", "wir", "ich", "zu", "im", "am", "vom"}
 DE_WORTE = {w for w in DE_WORTE if not w.endswith("_")}
 DU = re.compile(r"\b(tu|toi|ton|ta|tes|tien|tienne)\b", re.I)
-ALT7 = re.compile(r"CHF\s*7(?:[.,]00|[.,]-)?(?![\d–\-])(?![.,]\d)|(?<![\d.,])7(?:[.,]00)?\s*CHF")
+ALT7 = re.compile(r"CHF\s*7(?:[.,]00|[.,]-)?(?![\d–\-])(?![.,]\d)|(?<![\d.,])7(?:[.,]00)?[ \u00a0]?CHF")  # 17.12.: nur EIN Leerzeichen — Tabellenzelle «7» vor Zelle «CHF 10» war Fehlalarm
 PLATZ = re.compile(r"\{\{|\}\}|TODO|XXX|\[\.\.\.?\]|…\]", re.I)
 TAG = re.compile(r"<[^>]+>")
 
@@ -104,6 +104,10 @@ def selbsttest():
     for t in ["en dessous CHF 7. Délai", "coûte CHF 7.00", "CHF 7 et", "Livraison CHF 7, gratuite"]:
         if not ALT7.search(t):
             f.append("CHF 7 übersehen: " + t)
+    if not ALT7.search("livraison 7 CHF"):
+        f.append("«7 CHF» übersehen")
+    if ALT7.search(TAG.sub(" ", "<td>7</td>\n<td>CHF 10</td>")):
+        f.append("Fehlalarm Tabellenzelle 7 / CHF 10")
     for t in ["CHF 7–15 de retour", "CHF 4.90", "CHF 7.90", "CHF 70", "CHF 17.90"]:
         if ALT7.search(t):
             f.append("Fehlalarm CHF 7: " + t)
@@ -111,7 +115,7 @@ def selbsttest():
         f.append("fr_links")
     if fr_links('<a href="https://luxestyle.ch/x">') != '<a href="https://luxestyle.ch/x">':
         f.append("fr_links fasst externe an")
-    print("SELBSTTEST " + ("OK" if not f else "FEHLGESCHLAGEN: " + "; ".join(f)) + " (15 Fälle)")
+    print("SELBSTTEST " + ("OK" if not f else "FEHLGESCHLAGEN: " + "; ".join(f)) + " (17 Fälle)")
     return 0 if not f else 1
 
 
