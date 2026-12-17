@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 · 🔎 Sichtbarkeit DE vorbereitet (Workflow de-sichtbarkeit-1712, Prüfer OK)
+
+Ist-Zustand: Kein Markt hat eine Web-Präsenz; hreflang gibt es nur für die Sprachen de/fr/it, ohne Land. Das Merchant Center führt nur das CH-Feed-Label (`CHF_99383214465`), DE ist also KEIN Feed-Land mehr; die CLAUDE.md-Zeile «Scorecard DE / DE ist noch Feed-Land» ist überholt. Trotzdem kamen in GSC 90 T aus DE 1'642 Impressionen und 16 Klicks (Pos. 26). Suchnachfrage DE (HYPD): Für einen Start im Winter ziehen Schal (Dez 22k), Abendkleid (27k), Automatikuhr Herren (3.6k) und Edelstahl-Schmuck; Leinen und Sommerkleider erst ab März.
+Vorbereitet: SEO-Titel und -Beschreibung der Kollektion de-auswahl (bleibt noindex). Prüfskript `automation/de_sichtbarkeit_pruefen.py` (hreflang de-DE, Sitemap, noindex aus, DE-Publikation, GMC-DE; --selbsttest 18/18) als Tor T7 in `dropship/tore/de-start.md`. Bericht `dropship/DE-SICHTBARKEIT-1712.md`. Web-Präsenz `/de-de` wird erst beim Live-Schalten angelegt, weil nicht belegt ist, ob ein Entwurfsmarkt sie verbirgt.
+**Vor dem Start offen:** (1) Das GMC-Schaufenster kennt `markt-de-test` nicht und kann DE-Produkte vom Google-Kanal nehmen, was auch CH trifft → Schutz per PR nach main. (2) 17 der 50 DE-Produkte fehlen im Google-Kanal. (3) Die Produkttexte nennen «Gratis ab CHF 50 / 30 Tage Rückgabe / Schweiz» und brauchen für DE neutrale Fassungen; das Merchant Center übernimmt sie. (4) Ein Sommerkleid trägt `niedrig-bewertet-nicht-bewerben`.
+
 ## 2026-12-17 · 🇩🇪 DE-Startbereich «Jetzt auch in Deutschland» + Kollektion de-auswahl (Betreiber «mache krasse seite»)
 
 Im Live-Theme rendert `snippets/lx-de-start.liquid` aus einer Zeile in `sections/luxe-edit-home.liquid` (Marke LX-DE-START-1712, Sicherung `theme_backup/sections__luxe-edit-home.liquid.vor-de-start-1712`). Sichtbar nur bei Land DE/AT/FR: dunkles Band, Serifen-Titel, 4 Chips (Euro inkl. MwSt, Versand 5,90 € / gratis ab 60 €, 14 Tage Widerruf, Karte/PayPal/Klarna), 8 Karten aus der Kollektion `de-auswahl` (Tag markt-de-test, 50 Produkte, noindex solange Entwurf), Knopf «Alle 50 ansehen», Vertrauenszeile mit EU-Vertreter Eldris und 10–20 Werktagen. Werkzeug `automation/de_start_1712.py` (--pruefen, --selbsttest 31/31, --zurueck). Prüfer: OK. Er hat eine unbelegte Kollektionsaussage («in der Schweiz gefragt») entfernt. Die Lieferzeit im AGB-Entwurf (7–12) ist auf 10–20 vereinheitlicht.
