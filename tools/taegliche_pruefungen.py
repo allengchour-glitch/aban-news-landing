@@ -154,6 +154,11 @@ PRUEFUNGEN = [
     # stationärer Lasergravierer nur ohne Google (Tag google-kanal-laser-klasse4). Test = Kanarien+Mutation JS/PY+Gleichlauf+Verdrahtung der 3 Importer; Wache liest Shopify, schreibt nie, Exit 2 = ⚠️.
     ("GEFAHRGUT-TEST", [NODE, "automation/gefahrgut_regel_test.mjs"], "exit", "_test.mjs"),
     ("GEFAHRGUT", ["python3", "automation/gefahrgut_regel.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 Folgeaufgabe 33 (dropship/POWERBANK-BESTAND-1712.md): aktive Powerbanks/Starthilfegeräte (UN3480) brauchen ein CH-Linien-Urteil
+    # (dropship/_cj_versand_ch_pruef.txt) und bei «ok» den Google-Tag google-kanal-powerbank-ungetestet. Test = 30 Kanarien + Mutationsprobe 12/12 (kein Netz);
+    # Wache = Shopify-Suche mit Komposita, liest nur (FIX fliegt hier raus), Exit 2 = ⚠️ Befund, 3 = unklar.
+    ("POWERBANK-CH-TEST", ["python3", "automation/powerbank_ch_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("POWERBANK-CH", ["python3", "automation/powerbank_ch_wache.py", "--wache"], "wache", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
@@ -163,7 +168,7 @@ ZEIT = 300  # Sekunden je Prüfung
 ZEIT_JE = {"WEARABLE-BILDER": 600,  # Tesseract liest je neuem Handle bis zu mehrere Bilder
            "POD-KAUFLEISTE": 600}   # 5 Seiten im 10-s-Takt ≈ 1 min; das Werkzeug hat ein eigenes Zeitbudget von 420 s und eine Wache bei 540 s, diese Grenze kommt danach
 WARN = "\u26a0\ufe0f"  # «⚠️» MIT Variationsselektor U+FE0F — so beginnen die Zeilen, die der Aufseher druckt (Selbsttest prüft die Bytes)
-SCHALTER_RAUS = ("SCHARF", "LIVE", "DRY", "CAP")  # + alles mit Präfix HEIL_
+SCHALTER_RAUS = ("SCHARF", "LIVE", "DRY", "CAP", "FIX")  # + alles mit Präfix HEIL_ (FIX 17.12.: powerbank_ch_wache/akku_einzeln_wache schreiben mit FIX=1)
 
 
 def umgebung(name, basis):

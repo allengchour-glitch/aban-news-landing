@@ -7,6 +7,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 04:55 UTC · 🔋 Powerbanks (Folgeaufgabe 33)
+**GEMESSEN:** 10 aktive Powerbanks/Starthilfe, 6 ohne CH-Urteil, 8 im Google-Kanal. **GETAN:** 4 DRAFT (3 ohne CH-Linie, Notstartgerät bei CJ ausgelistet), 6 «ok» mit Tag `google-kanal-powerbank-ungetestet` (Durchsetzung über google_sperrtags_durchsetzen, Tag fest in PRAEFIX_SUCHTAGS), Wächter `powerbank_ch_wache.py` (30 Kanarien, Mutation 12/12) täglich. Prüfer fand zusätzlich Luftpumpe mit Notstarter (Kompositum «Notstarter», CJ «Jump Starter») → behoben. **OFFEN:** akkuGrund-Lücken (Jump-Starter ohne Grundwort, Quest-Kopfband, Luftpumpe mit Jump-start), Titel «Outdoor Solar Powerbank» ohne Akku. Bericht `dropship/POWERBANK-BESTAND-1712.md`.
+
 ## 2026-12-17 04:45 UTC · 📬 CJ-Antwort LX1062 (Standardtext)
 CJ-Support antwortete 17.12. 01:08 UTC auf die Nachfrage vom 16.12. (LX1062, 6 T unversandt, EQKPT8613756083YQ) nur mit Textbaustein: kein Versanddatum per Mail, «Ticket unter cjdropshipping.com/mine/ticket einreichen». Mail-Weg damit ausgeschöpft (1 Nachfrage/5 T) → Ticket im Portal = Betreiber (Robot-Check). Ticket-Text dem Betreiber im Chat gegeben.
 

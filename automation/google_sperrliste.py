@@ -102,6 +102,14 @@ AUSSCHLUSS_TAGS = {
 }
 
 
+# PRÄFIX-TAGS `google-kanal-*` mit eigener Regel (jeder davon ist ein Ausschluss, ausschluss_tag() unten; aus dem Kanal nimmt sie
+# google_sperrtags_durchsetzen.py, gefunden über PRAEFIX_SUCHTAGS + productTags):
+#   google-kanal-desinfektion          ist_desinfektion() weiter unten (05.12.2026)
+#   google-kanal-laser-klasse4         gefahrgut_regel (17.12.2026, stationärer Lasergravierer)
+#   google-kanal-powerbank-ungetestet  17.12.2026, Folgeaufgabe 33 (dropship/POWERBANK-BESTAND-1712.md): aktive Powerbanks/Starthilfegeräte (UN3480)
+#                                      mit CH-Linien-Urteil «ok» — «ok» heisst nur, dass CJ eine Versandoption nennt (#1017 kam trotzdem zurück).
+#                                      Keine Google-Bewerbung, bis eine echte Bestellung die Linie belegt; dann Tag entfernen (Betreiber-Wort nicht nötig,
+#                                      Beleg = zugestellte Bestellung). Setzt/prüft: automation/powerbank_ch_wache.py (FIX=1 setzt, --wache meldet täglich).
 def ausschluss_tag(tags):
     """Trägt das Produkt einen Tag, der seinen Google-Ausschluss ERKLÄRT?
 

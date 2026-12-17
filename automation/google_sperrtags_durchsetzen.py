@@ -68,7 +68,9 @@ def gql(q, v=None):
 PRAEFIX_SUCHTAGS = ("google-gesperrt-adult", "google-gesperrt-cbd", "google-gesperrt-notlage",
                     # 05.12.2026: Desinfektions-Klasse — `productTags` zeigte das neue Tag in Lauf 2 (4 min nach dem Taggen) noch nicht, die 56 Google-Träger
                     # blieben unentdeckt (35 Suchtreffer, 0 Treffer). Feste Namen suchen immer, unabhängig vom Verzeichnis der Shop-Tags.
-                    "google-kanal-desinfektion")
+                    "google-kanal-desinfektion",
+                    # 17.12.2026 Folgeaufgabe 33: Powerbanks mit CH-Urteil «ok», aber ohne belegte Bestellung (automation/powerbank_ch_wache.py) — gleiche productTags-Verzögerung
+                    "google-kanal-powerbank-ungetestet")
 
 
 # 22.10.2026 (Sauber-Inventur G6): gs.ausschluss_tag() erklärt JEDEN Tag mit Präfix `google-kanal-` als Ausschluss, die Vorfilter-Suche kannte aber nur
