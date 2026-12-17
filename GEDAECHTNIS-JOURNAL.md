@@ -9,6 +9,11 @@
 
 
 
+
+## 2026-12-17 15:20 UTC · 🇩🇪 IOSS-Vermittler: Zoho-Entwurf an EAS Project (sales@easproject.com)
+- Betreiber «ja, oder muss ich auf internetseite anmelden». Gemessen easproject.com/ioss-1st-of-july/: Anmeldung ist Selbstbedienung über https://easproject.com/reg/ (Starter EUR 19.90/Monat, 15 IOSS-Bestellungen, +1.50; Registrierung inkl.). Anmelden = Vertrag/Zahlung = nur Betreiber.
+- Erst Fragen klären (Kaution, Unterlagen ohne HR-Eintrag, Weg der Nummer zu CJ, CHF-Basis + EUR-Markt): Entwurf (EN) in Zoho-Entwürfen von info@luxestyle.ch, messageId 1797515797721013400, ungesendet. Achtung: Trustpilot EAS 2,6 (Suchauszug) — im Angebot auf Kündbarkeit achten.
+
 ## 2026-12-17 15:00 UTC · 🎬 Betreiber-TikTok «Mit KI-Dropshipping Geld verdienen?» (@getnextvision, 15.12., 73k Aufrufe)
 - Inhalt: Produkt über ein PROBLEM finden («komme morgens nicht aus dem Bett» → Lichtwecker; «Handy leer» → Powerbank; «vergesse zu trinken» → Erinnerungsflasche), Muster bestellen, eigene Fotos/Videos, KI für Text/Bilder/Anzeigen, ~EUR 10 pro Bestellung nach allem. BEHAUPTUNG ohne Beleg (9 Bestellungen erste Nacht, EUR 4'500/Monat).
 - Abgleich: Unsere DE-Rechnung (dropship/AUSLAND-DE-AT-1712.md) liegt mit CHF 7.80–9.40 je Bestellung in derselben Grössenordnung. Powerbank (Akku-Linien CN→CH) und Trinkflasche (Lebensmittelkontakt) bleiben bei uns ausgeschlossen.
