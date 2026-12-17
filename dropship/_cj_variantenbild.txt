@@ -11172,3 +11172,5 @@ gid://shopify/Product/15499218551169	zugeordnet	24	Atmungsaktive Chunky Sneaker 
 gid://shopify/Product/15499218911617	zugeordnet	8	Carbonfaser-Einlegesohlen für Sportschuhe
 gid://shopify/Product/15499219468673	zugeordnet	24	Popcorn Atmungsaktive Sportschuhe
 gid://shopify/Product/15499219861889	zugeordnet	26	Leichte Canvas Slipper für Herren
+gid://shopify/Product/16799680725383	zugeordnet	55	Spitzenkleid für Schwangere mit kurzen Ärmeln
+gid://shopify/Product/16799846498695	zugeordnet	8	Gestreiftes Freizeithemd mit Kurzarm
