@@ -20,6 +20,10 @@
 
 
 
+## 2026-12-17 · 📣 Meta-Ads Schmuck (Betreiber «meta ads», «50 fr guthaben meta», «schmuck?»)
+- GEMESSEN: Meta-Konto act_1009159934884793 aktiv (status 1), CHF 0 je ausgegeben, Limit CHF 100, Pixel luxeshop feuert (PageView 4'421/7 T, 0 Käufe). Alte Kampagne «Uhren-Test Meta 1205» ohne Anzeige, Anzeigengruppe seit 16.12. abgelaufen; Identitätsprüfung (08.12. ausstehend) nicht per API lesbar.
+- ENTWURF (HYPD, nichts angewendet): «Schmuck Meta 1712», Traffic, CH 25–60, CHF 5/Tag bis 26.12. (≤ ca. CHF 45), Karussell Perlenkette/Tennis-Armband/Zirkonia-Halskette, ehrliche Lieferzeit. Draft ns71dw2k29hzt1kbt7fy0st3ex8m8zgb. Wartet auf Betreiber-Ja; Einschalten ist ein eigener Entwurf. Ausgelassen: Wolframring (Bild 513 px), Gliederkette (Text «Tierzeichen» ungeprüft).
+
 ## 2026-12-17 · 🆔 UID bei den Plattformen eingetragen (Betreiber «wo muss ich uid überall eintragen»)
 - Pinterest (Anzeigenkonto: Steuer-ID CHE177461187; Impressum/NetzDG-Feld im Profil; Telefonnummer aus den Firmendaten entfernen lassen), TikTok Business Center (UID-Brief hochgeladen, «under review» seit 17.12. 23:13), Merchant Center (kein UID-Feld; Social-Profile IG/TikTok/Pinterest/FB oder YouTube-Kanal UCSfCEYjAsdOyYxyfTClXRZA eintragen), Google Ads: Konto 719-826-3241 läuft mit nachträglicher Zahlung → Steuerdaten nur über Support-Formular (tr_vat_exempt_tax_id_information, Zahlungsprofil 8099-5790-1956, Billing ID = Zahlungsprofil-ID, UID hat 9 statt 10 Ziffern → nie eine Null erfinden); Mail «Your email has been sent» 17.12. ~23:40 UTC, Antwort an allengchour@gmail.com in ~1 Werktag. Offen: Meta-Verifizierung (Identitätssperre Meta-Ads), Google-Ads Auto-Apply-Empfehlungen (20 aktiv) ausschalten.
 - Gefunden: 20 automatische Empfehlungen aktiv (HYPD GAQL recommendation_subscription) → Betreiber soll unter Empfehlungen ausschalten.
