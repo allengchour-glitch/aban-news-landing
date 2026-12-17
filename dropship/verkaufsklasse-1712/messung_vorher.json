@@ -1,0 +1,939 @@
+{
+ "zeit": "2026-12-17T14:58:01.917Z",
+ "zeile": "KOLL-ERSTER-BILDSCHIRM: 0/10 Kollektionen mit Preis im ersten Bildschirm (390×844, mit Cookie-Banner) · Marker 0/10 · Gegenprobe Produktseite ja ✓",
+ "erg": [
+  {
+   "url": "https://luxestyle.ch/collections/weihnachtspyjama-familie",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 744,
+    "bottom": 1089,
+    "text": "Flanell-Body-Pyjama Familie Auswählen ♡ "
+   },
+   "preis": {
+    "top": 1060,
+    "bottom": 1077,
+    "text": "CHF 28.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 486,
+    "marker": false
+   },
+   "leadHoehe": 124,
+   "liquidFehler": false,
+   "titel": "Weihnachtspyjamas für die ganze Familie",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 279
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/weihnachtspyjama-familie",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 744,
+    "bottom": 1089,
+    "text": "Flanell-Body-Pyjama Familie Auswählen ♡ "
+   },
+   "preis": {
+    "top": 1060,
+    "bottom": 1077,
+    "text": "CHF 28.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 486,
+    "marker": false
+   },
+   "leadHoehe": 124,
+   "liquidFehler": false,
+   "titel": "Weihnachtspyjamas für die ganze Familie",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 459
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/weihnachtspyjama-familie",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 929,
+    "bottom": 1344,
+    "text": "Flanell-Body-Pyjama Familie Auswählen ♡ "
+   },
+   "preis": {
+    "top": 1315,
+    "bottom": 1332,
+    "text": "CHF 28.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 701,
+    "marker": false
+   },
+   "leadHoehe": 54,
+   "liquidFehler": false,
+   "titel": "Weihnachtspyjamas für die ganze Familie",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 540
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/uhren-auswahl",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 686,
+    "bottom": 1031,
+    "text": "Herrenuhr-Set «Magnate» – Quarz + Armban"
+   },
+   "preis": {
+    "top": 1001,
+    "bottom": 1019,
+    "text": "CHF 44.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 428,
+    "marker": false
+   },
+   "leadHoehe": 99,
+   "liquidFehler": false,
+   "titel": "Uhren-Auswahl",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 221
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/uhren-auswahl",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 686,
+    "bottom": 1031,
+    "text": "Herrenuhr-Set «Magnate» – Quarz + Armban"
+   },
+   "preis": {
+    "top": 1001,
+    "bottom": 1019,
+    "text": "CHF 44.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 428,
+    "marker": false
+   },
+   "leadHoehe": 99,
+   "liquidFehler": false,
+   "titel": "Uhren-Auswahl",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 401
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/uhren-auswahl",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 780,
+    "bottom": 1196,
+    "text": "Herrenuhr-Set «Magnate» – Quarz + Armban"
+   },
+   "preis": {
+    "top": 1166,
+    "bottom": 1184,
+    "text": "CHF 44.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 552,
+    "marker": false
+   },
+   "leadHoehe": 54,
+   "liquidFehler": false,
+   "titel": "Uhren-Auswahl",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 392
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kinder-familien-looks",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 796,
+    "bottom": 1141,
+    "text": "Partnerlook Pullover für Mutter und Toch"
+   },
+   "preis": {
+    "top": 1112,
+    "bottom": 1129,
+    "text": "CHF 22.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 538,
+    "marker": false
+   },
+   "leadHoehe": 50,
+   "liquidFehler": false,
+   "titel": "Familien-Looks",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 331
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kinder-familien-looks",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 796,
+    "bottom": 1141,
+    "text": "Partnerlook Pullover für Mutter und Toch"
+   },
+   "preis": {
+    "top": 1112,
+    "bottom": 1129,
+    "text": "CHF 22.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 538,
+    "marker": false
+   },
+   "leadHoehe": 50,
+   "liquidFehler": false,
+   "titel": "Familien-Looks",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 511
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kinder-familien-looks",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 1165,
+    "bottom": 1581,
+    "text": "Partnerlook Pullover für Mutter und Toch"
+   },
+   "preis": {
+    "top": 1551,
+    "bottom": 1569,
+    "text": "CHF 22.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 937,
+    "marker": false
+   },
+   "leadHoehe": 27,
+   "liquidFehler": false,
+   "titel": "Familien-Looks",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 777
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kochutensilien-sets",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 719,
+    "bottom": 1095,
+    "text": "24-teiliges Silikon Küchenhelfer-Set Hin"
+   },
+   "preis": {
+    "top": 1065,
+    "bottom": 1083,
+    "text": "CHF 38.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 461,
+    "marker": false
+   },
+   "leadHoehe": 99,
+   "liquidFehler": false,
+   "titel": "Kochlöffel, Zangen & Utensilien-Sets",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 285
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kochutensilien-sets",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 719,
+    "bottom": 1095,
+    "text": "24-teiliges Silikon Küchenhelfer-Set Hin"
+   },
+   "preis": {
+    "top": 1065,
+    "bottom": 1083,
+    "text": "CHF 38.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 461,
+    "marker": false
+   },
+   "leadHoehe": 99,
+   "liquidFehler": false,
+   "titel": "Kochlöffel, Zangen & Utensilien-Sets",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 465
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kochutensilien-sets",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 780,
+    "bottom": 1226,
+    "text": "24-teiliges Silikon Küchenhelfer-Set Hin"
+   },
+   "preis": {
+    "top": 1196,
+    "bottom": 1214,
+    "text": "CHF 38.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 552,
+    "marker": false
+   },
+   "leadHoehe": 54,
+   "liquidFehler": false,
+   "titel": "Kochlöffel, Zangen & Utensilien-Sets",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 422
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/herren-umhaengetaschen",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 1076,
+    "bottom": 1474,
+    "text": "Herren Retro Umhängetasche aus Crazy Hor"
+   },
+   "preis": {
+    "top": 1445,
+    "bottom": 1462,
+    "text": "CHF 58.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 818,
+    "marker": false
+   },
+   "leadHoehe": 124,
+   "liquidFehler": false,
+   "titel": "Umhängetaschen & Schultertaschen",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 664
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/herren-umhaengetaschen",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 1076,
+    "bottom": 1474,
+    "text": "Herren Retro Umhängetasche aus Crazy Hor"
+   },
+   "preis": {
+    "top": 1445,
+    "bottom": 1462,
+    "text": "CHF 58.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 818,
+    "marker": false
+   },
+   "leadHoehe": 124,
+   "liquidFehler": false,
+   "titel": "Umhängetaschen & Schultertaschen",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 844
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/herren-umhaengetaschen",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 1027,
+    "bottom": 1472,
+    "text": "Herren Retro Umhängetasche aus Crazy Hor"
+   },
+   "preis": {
+    "top": 1443,
+    "bottom": 1460,
+    "text": "CHF 58.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 799,
+    "marker": false
+   },
+   "leadHoehe": 80,
+   "liquidFehler": false,
+   "titel": "Umhängetaschen & Schultertaschen",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 668
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kinder-familie-weihnachten",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 661,
+    "bottom": 1006,
+    "text": "Gestreifter Weihnachtspyjama im Familien"
+   },
+   "preis": {
+    "top": 977,
+    "bottom": 994,
+    "text": "CHF 24.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 403,
+    "marker": false
+   },
+   "leadHoehe": 74,
+   "liquidFehler": false,
+   "titel": "Weihnachts-Looks",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 196
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kinder-familie-weihnachten",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 661,
+    "bottom": 1006,
+    "text": "Gestreifter Weihnachtspyjama im Familien"
+   },
+   "preis": {
+    "top": 977,
+    "bottom": 994,
+    "text": "CHF 24.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 403,
+    "marker": false
+   },
+   "leadHoehe": 74,
+   "liquidFehler": false,
+   "titel": "Weihnachts-Looks",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 376
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/kinder-familie-weihnachten",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 780,
+    "bottom": 1196,
+    "text": "Gestreifter Weihnachtspyjama im Familien"
+   },
+   "preis": {
+    "top": 1166,
+    "bottom": 1184,
+    "text": "CHF 24.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 552,
+    "marker": false
+   },
+   "leadHoehe": 54,
+   "liquidFehler": false,
+   "titel": "Weihnachts-Looks",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 392
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/sets-bundles",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 744,
+    "bottom": 1067,
+    "text": "Keramik Gewürzgläser-Set mit Löffeln Aus"
+   },
+   "preis": {
+    "top": 1037,
+    "bottom": 1055,
+    "text": "CHF 46.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 486,
+    "marker": false
+   },
+   "leadHoehe": 124,
+   "liquidFehler": false,
+   "titel": "Geschenk-Sets & Bundles",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 257
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/sets-bundles",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 744,
+    "bottom": 1067,
+    "text": "Keramik Gewürzgläser-Set mit Löffeln Aus"
+   },
+   "preis": {
+    "top": 1037,
+    "bottom": 1055,
+    "text": "CHF 46.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 486,
+    "marker": false
+   },
+   "leadHoehe": 124,
+   "liquidFehler": false,
+   "titel": "Geschenk-Sets & Bundles",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 437
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/sets-bundles",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 780,
+    "bottom": 1196,
+    "text": "Keramik Gewürzgläser-Set mit Löffeln Aus"
+   },
+   "preis": {
+    "top": 1166,
+    "bottom": 1184,
+    "text": "CHF 46.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 552,
+    "marker": false
+   },
+   "leadHoehe": 80,
+   "liquidFehler": false,
+   "titel": "Geschenk-Sets & Bundles",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 392
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/damen-jacken-kunstfell",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 670,
+    "bottom": 992,
+    "text": "Kurze Kapuzenjacke mit Fellkragen Auswäh"
+   },
+   "preis": {
+    "top": 963,
+    "bottom": 980,
+    "text": "CHF 42.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 412,
+    "marker": false
+   },
+   "leadHoehe": 50,
+   "liquidFehler": false,
+   "titel": "Felljacken & Plüschjacken",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 182
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/damen-jacken-kunstfell",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 670,
+    "bottom": 992,
+    "text": "Kurze Kapuzenjacke mit Fellkragen Auswäh"
+   },
+   "preis": {
+    "top": 963,
+    "bottom": 980,
+    "text": "CHF 42.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 412,
+    "marker": false
+   },
+   "leadHoehe": 50,
+   "liquidFehler": false,
+   "titel": "Felljacken & Plüschjacken",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 362
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/damen-jacken-kunstfell",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 780,
+    "bottom": 1196,
+    "text": "Kurze Kapuzenjacke mit Fellkragen Auswäh"
+   },
+   "preis": {
+    "top": 1166,
+    "bottom": 1184,
+    "text": "CHF 42.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 552,
+    "marker": false
+   },
+   "leadHoehe": 27,
+   "liquidFehler": false,
+   "titel": "Felljacken & Plüschjacken",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 392
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/personalisierte-ketten",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 636,
+    "bottom": 981,
+    "text": "Buchstaben-Anhänger aus Edelstahl, vergo"
+   },
+   "preis": {
+    "top": 952,
+    "bottom": 969,
+    "text": "CHF 16.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 378,
+    "marker": false
+   },
+   "leadHoehe": 50,
+   "liquidFehler": false,
+   "titel": "Personalisierte Ketten",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 171
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/personalisierte-ketten",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 636,
+    "bottom": 981,
+    "text": "Buchstaben-Anhänger aus Edelstahl, vergo"
+   },
+   "preis": {
+    "top": 952,
+    "bottom": 969,
+    "text": "CHF 16.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 378,
+    "marker": false
+   },
+   "leadHoehe": 50,
+   "liquidFehler": false,
+   "titel": "Personalisierte Ketten",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 351
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/personalisierte-ketten",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 780,
+    "bottom": 1196,
+    "text": "Buchstaben-Anhänger aus Edelstahl, vergo"
+   },
+   "preis": {
+    "top": 1166,
+    "bottom": 1184,
+    "text": "CHF 16.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 552,
+    "marker": false
+   },
+   "leadHoehe": 27,
+   "liquidFehler": false,
+   "titel": "Personalisierte Ketten",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 392
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/sub-aroma-diffuser",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": {
+    "top": 736,
+    "bottom": 1134,
+    "text": "Aromatherapie Ätherische Öle Set Hinzufü"
+   },
+   "preis": {
+    "top": 1104,
+    "bottom": 1122,
+    "text": "CHF 26.90"
+   },
+   "cookieTop": 798,
+   "welten": {
+    "top": 206,
+    "hoehe": 477,
+    "marker": false
+   },
+   "leadHoehe": 149,
+   "liquidFehler": false,
+   "titel": "Aroma & Diffuser",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 324
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/sub-aroma-diffuser",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": {
+    "top": 736,
+    "bottom": 1134,
+    "text": "Aromatherapie Ätherische Öle Set Hinzufü"
+   },
+   "preis": {
+    "top": 1104,
+    "bottom": 1122,
+    "text": "CHF 26.90"
+   },
+   "cookieTop": 618,
+   "welten": {
+    "top": 206,
+    "hoehe": 477,
+    "marker": false
+   },
+   "leadHoehe": 149,
+   "liquidFehler": false,
+   "titel": "Aroma & Diffuser",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 504
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/collections/sub-aroma-diffuser",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": {
+    "top": 780,
+    "bottom": 1226,
+    "text": "Aromatherapie Ätherische Öle Set Hinzufü"
+   },
+   "preis": {
+    "top": 1196,
+    "bottom": 1214,
+    "text": "CHF 26.90"
+   },
+   "cookieTop": 792,
+   "welten": {
+    "top": 160,
+    "hoehe": 552,
+    "marker": false
+   },
+   "leadHoehe": 80,
+   "liquidFehler": false,
+   "titel": "Aroma & Diffuser",
+   "urteil": {
+    "ja": false,
+    "grund": "unterhalb",
+    "fehlt": 422
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/products/herren-uhr-mit-automatikwerk-614000",
+   "fenster": "handy-844",
+   "http": 200,
+   "karte": null,
+   "preis": {
+    "top": 663,
+    "bottom": 689,
+    "text": "CHF 43.90"
+   },
+   "cookieTop": null,
+   "welten": null,
+   "leadHoehe": null,
+   "liquidFehler": false,
+   "titel": "Herren-Uhr mit Automatikwerk",
+   "urteil": {
+    "ja": true,
+    "grund": "im Fenster",
+    "luft": 155
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/products/herren-uhr-mit-automatikwerk-614000",
+   "fenster": "handy-664",
+   "http": 200,
+   "karte": null,
+   "preis": {
+    "top": 663,
+    "bottom": 689,
+    "text": "CHF 43.90"
+   },
+   "cookieTop": null,
+   "welten": null,
+   "leadHoehe": null,
+   "liquidFehler": false,
+   "titel": "Herren-Uhr mit Automatikwerk",
+   "urteil": {
+    "ja": false,
+    "grund": "angeschnitten",
+    "fehlt": 25
+   }
+  },
+  {
+   "url": "https://luxestyle.ch/products/herren-uhr-mit-automatikwerk-614000",
+   "fenster": "desktop",
+   "http": 200,
+   "karte": null,
+   "preis": {
+    "top": 323,
+    "bottom": 349,
+    "text": "CHF 43.90"
+   },
+   "cookieTop": null,
+   "welten": null,
+   "leadHoehe": null,
+   "liquidFehler": false,
+   "titel": "Herren-Uhr mit Automatikwerk",
+   "urteil": {
+    "ja": true,
+    "grund": "im Fenster",
+    "luft": 551
+   }
+  }
+ ]
+}

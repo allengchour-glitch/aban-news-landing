@@ -22483,3 +22483,6 @@ anklebbare-nagelsticker-fur-kinder-erwachsene-629100	2601281016011629400	3	5.33	
 mehrreihige-halskette-mit-scheiben-und-perlen-612600	2607200800131613301	16	5.56	ok	landeseite
 anklebbare-nagelsticker-fur-madchen-jungen-620200	2601281013101620500	3	5.33	ok	landeseite
 schnellladegeraet-5v-3a-samsung-note10-a1c425	377A4E9F-8AB0-4A7E-9D81-8033053867BF	16	5.12	ok	landeseite
+outdoor-rucksack-20-35l-623400	2504051343411623700	16	13.43	ok	landeseite
+halsreif-mit-anhanger-fur-damen-636000	2607200737371636800	16	5.44	ok	landeseite
+anklebbare-nagelsticker-fur-alle-635000	2601281010151635400	-	-	unklar 200 Success rest=32	landeseite
