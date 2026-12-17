@@ -1,0 +1,62 @@
+{
+ "out": "/home/user/aban-news-landing/dropship/ads-studio/herren-uhr-mit-automatikwerk-614000/kurzvideo_9x16.mp4",
+ "musik": "luxe-liquid-dnb-electronic.wav",
+ "musik_start": 1.75,
+ "hook": "Ohne Batterie.",
+ "intro": [
+  "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/5.png",
+  "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/7.png",
+  "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/1.png"
+ ],
+ "dias": [
+  {
+   "bild": "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/5.png",
+   "z1": "Gliederarmband aus Edelstahl",
+   "dauer": 2.2
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/5.png",
+   "z1": "Datum bei 3 Uhr",
+   "dauer": 2.2
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/5.png",
+   "z1": "4 Farben",
+   "z2": "Goldweiss",
+   "preis": "CHF 43.90",
+   "dauer": 0.9
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/7.png",
+   "z1": "4 Farben",
+   "z2": "Goldschwarz",
+   "preis": "CHF 43.90",
+   "dauer": 0.9
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/1.png",
+   "z1": "4 Farben",
+   "z2": "Goldblau",
+   "preis": "CHF 43.90",
+   "dauer": 0.9
+  },
+  {
+   "bild": "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/2.png",
+   "z1": "4 Farben",
+   "z2": "Silberweiss",
+   "preis": "CHF 43.90",
+   "dauer": 0.9
+  }
+ ],
+ "schluss": {
+  "bild": "/tmp/anzeigen_studio/herren-uhr-mit-automatikwerk-614000/5.png",
+  "name": "Herren-Uhr mit Automatikwerk",
+  "preis": "CHF 43.90",
+  "zeilen": [
+   "Gratisversand CH ab CHF 50",
+   "Lieferung 10–20 Werktage",
+   "TWINT · Klarna · Karte",
+   "!luxestyle.ch · Link in Bio"
+  ]
+ }
+}

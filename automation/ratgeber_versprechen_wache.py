@@ -62,6 +62,7 @@ ERSATZ_SATZ = {"de": "Mit Code WELCOME10 sparst du 10 % auf deine erste Bestellu
                "fr": "Avec le code WELCOME10, tu économises 10 % sur ta première commande."}
 SCHWELLE = 50
 VERSANDPREIS = 4.90
+LI_LIEFERZEIT = (15, 45)   # Liechtenstein: eigene Linie, «in der Regel 15–45 Tage» (versand-lieferung, faq-versand-lieferung) ist wahr
 
 # ---------------------------------------------------------------- Teil A: Rabattcodes (rein)
 
@@ -493,7 +494,7 @@ def versprechen_bewerten(html, infos, lang="de"):
                 continue
             von, bis = int(m.group(1)), int(m.group(2))
             satz = RP._text(html[_satz(html, m.start(), m.end(), a, b)[0]:_satz(html, m.start(), m.end(), a, b)[1]])
-            if (von, bis) == (10, 20) or JE_NACH.search(satz):
+            if (von, bis) == (10, 20) or JE_NACH.search(satz) or ((von, bis) == LI_LIEFERZEIT and re.search(r"Liechtenstein", satz)):
                 continue
             vorher = [l for l in links if l[1] <= m.start() and len(RP._text(html[l[1]:m.start()])) <= 220
                       and not SATZ_ENDE.search(RP._text(html[l[1]:m.start()]))]
@@ -517,7 +518,7 @@ def versprechen_bewerten(html, infos, lang="de"):
         if (von, bis) in ((10, 20), (2, 3), (1, 2), (1, 3)):
             continue
         satz = RP._text(html[max(0, m.start() - 80):m.end() + 40])
-        if JE_NACH.search(satz):
+        if JE_NACH.search(satz) or ((von, bis) == LI_LIEFERZEIT and re.search(r"Liechtenstein", RP._text(html[max(0, m.start() - 250):m.start()]))):
             continue
         f = {"art": "lieferzeit", "pos": m.start(), "ende": m.end(), "kontext": satz[:150]}
         befunde.append((f, "allgemeine Lieferzusage %d–%d Tage" % (von, bis)))
@@ -685,18 +686,183 @@ def mengen_bewerten(html, regeln, mitglied):
     return befunde, grenz, aend
 
 
+# ---------------------------------------------------------------- Teil D: Spar-, Rabatt- und Liechtenstein-Versprechen (rein) — 17.12.2026
+# ANLASS: Seiten versprechen «Spar 20 CHF mit unserem Travel-Set» (reise-packliste-1-woche), «Vatertag-Box (Spare CHF 70)», «Studenten-Starter-
+# Box – CHF 89.90 (spare 35!)» — die Sets gibt es nicht, der Link führt auf eine Kollektion. REGEL D: Spar-Versprechen («spar(e|st) N CHF»,
+# «N % günstiger», «Set-Preis») gilt nur, wenn es einem verlinkten PRODUKT zugeordnet ist (wie Regel B) und dieses einen Vergleichspreis mit
+# mindestens dieser Ersparnis hat (CHF: Vergleichspreis − Preis ≥ N; %: Ersparnis ≥ N %; «Set-Preis»: Produkt ist ein Set/Bundle oder hat einen
+# Vergleichspreis). Codes (Regel A), Mengenrabatte (C), Empfehlungs-/Newsletter-Gutscheine und Energie/Platz/Zeit-Ersparnis sind ausgenommen.
+# Unbelegt → Klammerzusatz «(Spare CHF 70)» chirurgisch weg; ganzer Block aus nur diesem Satz ohne Link → Block weg; sonst Grenzfall (Hand).
+# REGEL E: «N % Rabatt» ohne Code und ohne Mengenangabe braucht einen aktiven Rabatt mit genau N % (Code oder automatisch); Spannen
+# («10-30% Rabatt», Marktaussage) zählen nicht. REGEL LI: «Liechtenstein» + Gratisversand im selben Teilsatz (ohne «kein/ohne/pas de/sans»)
+# = Befund (Hand); Versandpreis direkt nach «Liechtenstein» muss CHF 14.90 sein (eindeutig → Zahl ersetzt).
+
+LI_VERSAND = 14.90
+_T = r"(?:\s|&nbsp;|<[^>]{0,60}>)+"        # Leerraum, auch über Tags: «spart <strong>CHF 5</strong>»
+SPAR_RE = re.compile(
+    r"(?P<verb>\b(?:spar(?:e|st|t)?|économise[rz]?|économises)(?:" + _T + r"du)?" + _T + r"(?:(?:nochmals|nochmal|zusätzlich|bis\s+zu|jusqu'à|encore)" + _T + r")?"
+    r"(?:(?:CHF|Fr\.)\s?(?P<z1>\d{1,3}(?:[.,]\d{2})?)|(?P<z2>\d{1,3}(?:[.,]\d{2})?)\s?(?P<e2>%|CHF|Franken|francs|Prozent)?)(?![\d.,]\d))"
+    r"|(?P<z3>\d{1,3}(?:[.,]\d{2})?)\s?(?P<e3>%|CHF|Franken|Prozent)" + _T + r"(?:sparen|günstiger|billiger|moins\s+cher|d'économie)\b"
+    r"|(?P<set>\b(?:Set-?Preis|Bundle-?Preis|Paketpreis|Kombi-?Preis|prix\s+(?:du\s+)?(?:set|lot|pack))\b)", re.I)
+SPAR_AUS = re.compile(r"\bcode\b|gutschein|coupon|rabattcode|newsletter|anmeld|empfehl|freund|dankesch|erste[nr]? bestellung|première commande|"
+                      r"parrain|ersten mal|warenwert|bestellwert|ab\s+\d\s+(?:stück|artikel)|dès\s+\d\s+(?:articles|pièces)|mengenrabatt", re.I)
+SPAR_NICHT_GELD = re.compile(r"^\s*(?:an\s+)?(?:Energie|Strom|Wasser|Platz|Zeit|Akku|Heizkosten|Stromkosten|énergie|place|temps|d'énergie)", re.I)
+SPAR_KLAMMER = re.compile(r"\s*\((?:spare?|spar|sparst du|économise[zr]?)\s+(?:CHF\s?|Fr\.\s?)?\d{1,3}(?:[.,]\d{2})?(?:\s?(?:CHF|Franken|%))?\s*!?\)", re.I)
+SET_TITEL = re.compile(r"\bset\b|bundle|\bkit\b|\d+\s?er[\s-]|\d+[\s-]?(?:teilig|stück|stk|pcs|pack)|\bbox\b|\bduo\b|\btrio\b", re.I)
+RABATT_RE = re.compile(r"(?<![\d–-])(\d{1,2})\s?%\s*(?:Rabatt|rabais|de réduction|Nachlass)|(?:Rabatt|rabais|réduction)\s+(?:von\s+|de\s+)?(\d{1,2})\s?%(?!\s*[–-]\s*\d)", re.I)
+LI_GRATIS = re.compile(r"gratis|kostenlos|versandkostenfrei|gratuit|offert", re.I)
+LI_NEIN = re.compile(r"\bkein|\bohne\b|pas de|\bsans\b|nicht", re.I)
+LI_TEILGRENZE = re.compile(r"(?<!\d)[.!?](?!\d)|[·;\n]")     # Teilsatz-Grenze; «CHF 14.90» trennt nicht
+LI_PREIS = re.compile(r"Liechtenstein[^.<]{0,60}?CHF\s?(\d{1,3}[.,]\d{2})", re.I)
+
+
+def _ersparnis(info):
+    """→ (max. Ersparnis CHF, max. Ersparnis %) aus den Varianten (Vergleichspreis − Preis)."""
+    chf = pct = 0.0
+    for v in (info or {}).get("varianten_preise") or []:
+        p, c = v
+        if c and c > p:
+            chf = max(chf, c - p)
+            pct = max(pct, (c - p) / c * 100)
+    return chf, pct
+
+
+def _zuordnung(html, a, b, p, e, links):
+    """Produkt-Handle für eine Aussage [p,e) im Abschnitt [a,b) — wie Regel B: im Linktext, im selben Satz davor (≤ 220) oder danach (≤ 160),
+    oder kurze Zeile mit genau EINEM Produkt."""
+    drin = [l for l in links if l[0] <= p < l[1]]
+    if drin:
+        return drin[0][2]
+    vorher = [l for l in links if l[1] <= p]
+    if vorher:
+        zw = RP._text(html[vorher[-1][1]:p])
+        if len(zw) <= 220 and not SATZ_ENDE.search(zw):
+            return vorher[-1][2]
+    nachher = [l for l in links if l[0] >= e]
+    if nachher:
+        zw = RP._text(html[e:nachher[0][0]])
+        if len(zw) <= 160 and not SATZ_ENDE.search(zw):
+            return nachher[0][2]
+    if len({l[2] for l in links}) == 1 and len(RP._text(html[a:b])) <= 160:
+        return links[0][2]
+    return None
+
+
+def spar_bewerten(html, infos, codes_info=None, mengen=None):
+    """Rein. Regeln D (Spar-Versprechen), E (Prozent-Rabatt ohne Code) und LI. → (befunde, grenz, aend)."""
+    befunde, grenz, aend = [], [], []
+    aktive_pct = {int(round(i["prozent"] * 100)) for i in (codes_info or {}).values()
+                  if i and i.get("prozent") is not None and code_gueltig(i)[0]} | {r["p"] for r in ((mengen or ([], {}))[0] or [])}
+    for (a, b, tag) in RP.abschnitte(html):
+        seg = html[a:b]
+        if re.search(r"<script\b", seg, re.I):
+            continue
+        links = [(a + m.start(), a + m.end(), m.group(1).lower()) for m in RP.LINK_RE.finditer(seg)]
+        for m in SPAR_RE.finditer(html, a, b):
+            p, e = m.start(), m.end()
+            if RP._in_tag(html, p):
+                continue
+            s0, s1 = _satz(html, p, e, a, b)
+            satz = RP._text(html[s0:s1])
+            if SPAR_AUS.search(satz) or (m.group("verb") and SPAR_NICHT_GELD.match(RP._text(html[e:e + 30]))):
+                continue
+            if m.group("verb") and m.group("z2") and not m.group("e2") and not re.search(r"\(\s*$", RP._text(html[max(a, p - 3):p]) + " ") \
+                    and not re.match(r"\s*!?\)", html[e:e + 3]):
+                continue                     # «spart 3 Schritte» — Zahl ohne Einheit nur im Klammerzusatz «(spare 35!)» als Geld
+            zahl_s = m.group("z1") or m.group("z2") or m.group("z3")
+            einheit = "%" if (m.group("e2") or m.group("e3") or "").lower() in ("%", "prozent") else ("set" if m.group("set") else "chf")
+            h = _zuordnung(html, a, b, p, e, links)
+            info = infos.get(h) if h else None
+            if h and info is None and h in infos:
+                continue                     # tote Produktlinks prüft ein anderer Wächter
+            ok, grund = False, "kein Produkt verlinkt (Kollektion oder ohne Link) — Ersparnis unbelegt"
+            if info:
+                chf, pct = _ersparnis(info)
+                if einheit == "set":
+                    ok = bool(SET_TITEL.search(info.get("titel") or "")) or chf > 0
+                    grund = "Produkt ist kein Set/Bundle und hat keinen Vergleichspreis"
+                else:
+                    z = float(zahl_s.replace(",", "."))
+                    ok = (z <= chf + 0.5) if einheit == "chf" else (z <= pct + 0.5)
+                    grund = "Vergleichspreis-Ersparnis CHF %.2f / %.0f %% < versprochen %s%s" % (chf, pct, zahl_s, " %" if einheit == "%" else " CHF")
+            if ok:
+                continue
+            f = {"art": "spar", "pos": p, "ende": e, "roh": m.group(0), "handle": h, "abschnitt": (a, b), "kontext": satz[:150]}
+            befunde.append((f, "Spar-Versprechen «%s»%s: %s" % (m.group(0).strip(), " → " + h if h else "", grund)))
+            if info and info.get("status") != "ACTIVE":
+                grenz.append((f, "Spar-Versprechen bei %s (%s) — von Hand «%s»" % (h, info.get("status"), satz[:120])))
+                continue
+            kl = None
+            for k in SPAR_KLAMMER.finditer(html, max(a, p - 4), min(b, e + 4)):
+                if k.start() <= p and k.end() >= e - 1 and "<" not in html[k.start():k.end()]:
+                    kl = k
+            if kl:
+                aend.append((kl.start(), kl.end(), "", "Spar-Versprechen «%s» weg (%s)" % (RP._text(kl.group(0)), grund[:60]), "spar", ("spar", RP._text(kl.group(0)))))
+                continue
+            blk = _block_nur_satz(html, s0, s1, a, b)
+            if blk and not re.search(r"<a\b", html[blk[0]:blk[1]], re.I):
+                aend.append((blk[0], blk[1], "", "Spar-Versprechen: Block entfernt «%s»" % satz[:80], "spar", ("spar", satz[:40])))
+                continue
+            grenz.append((f, "Spar-Versprechen «%s» (%s) — von Hand «%s»" % (m.group(0).strip(), grund[:70], satz[:140])))
+        # E: Prozent-Rabatt ohne Code/Menge
+        for m in RABATT_RE.finditer(html, a, b):
+            if RP._in_tag(html, m.start()):
+                continue
+            s0, s1 = _satz(html, m.start(), m.end(), a, b)
+            satz = RP._text(html[s0:s1])
+            if CODE_KONTEXT.search(satz + " code") and re.search(r"\bcode\b|gutschein|coupon", satz, re.I):
+                continue
+            if MENGE_Q.search(satz) or re.search(r"\d\s?[–-]\s?\d{1,2}\s?%", RP._text(html[max(a, m.start() - 12):m.end()])) or re.search(r"newsletter|anmeld|erste[nr]? bestellung|première commande", satz, re.I):
+                continue
+            n = int(m.group(1) or m.group(2))
+            if n in aktive_pct:
+                continue
+            f = {"art": "rabatt", "pos": m.start(), "ende": m.end(), "kontext": satz[:150]}
+            befunde.append((f, "Rabatt «%s» ohne aktiven Rabatt mit %d %%" % (m.group(0), n)))
+            grenz.append((f, "Rabatt-Aussage «%s» — kein aktiver Code/Automatik-Rabatt mit %d %%, von Hand «%s»" % (m.group(0), n, satz[:120])))
+    # LI: Gratisversand nach Liechtenstein / falscher LI-Versandpreis
+    text, idx = _klartext(html, 0, len(html))
+    grenzen = [0] + [g.end() for g in LI_TEILGRENZE.finditer(text)] + [len(text)]
+    for t0, t1 in zip(grenzen, grenzen[1:]):
+        if "Liechtenstein" not in text[t0:t1]:
+            continue
+        m = re.match(r"\s*(.*?)\s*$", text[t0:t1], re.S)
+        m = re.compile(re.escape(m.group(1))).search(text, t0, t1)
+        teil = m.group(0)
+        if LI_GRATIS.search(teil) and not LI_NEIN.search(teil) and re.search(r"versand|liefer|livraison|exp[ée]di", teil, re.I):
+            vor = html[:idx[m.start()]].lower() if m.start() < len(idx) else ""
+            if vor.rfind("<script") > vor.rfind("</script"):
+                continue
+            f = {"art": "li", "pos": idx[m.start()], "ende": idx[m.end() - 1] + 1, "kontext": teil.strip()[:150]}
+            befunde.append((f, "Liechtenstein mit Gratisversand"))
+            grenz.append((f, "Liechtenstein hat keinen Gratisversand (CHF 14.90) — von Hand «%s»" % teil.strip()[:140]))
+    for m in LI_PREIS.finditer(html):
+        if RP._in_tag(html, m.start()) or re.search(r"rücksend|retour|ab\s*$|dès\s*$", RP._text(html[m.start():m.start(1)]), re.I):
+            continue
+        wert = float(m.group(1).replace(",", "."))
+        if abs(wert - LI_VERSAND) < 0.005 or abs(wert - SCHWELLE) < 0.005 or not re.search(r"versand|livraison|exp[ée]di|frais|porto", RP._text(m.group(0)), re.I):
+            continue
+        f = {"art": "li_preis", "pos": m.start(), "ende": m.end(), "kontext": RP._text(m.group(0))[:150]}
+        befunde.append((f, "Liechtenstein-Versand CHF %s ≠ 14.90" % m.group(1)))
+        neu = "14.90" if "." in m.group(1) else "14,90"
+        aend.append((m.start(1), m.end(1), neu, "Liechtenstein-Versand %s → %s" % (m.group(1), neu), "versand", ("li_preis", m.group(1))))
+    return befunde, grenz, aend
+
+
+
 def bewerte(html, infos, codes_info, lang="de", jetzt=None, mengen=None):
     """Rein. → (befunde, grenz, aend) A + B (+ C, wenn mengen = (regeln, mitglied) gegeben); überlappende Änderungen: die äussere gewinnt
     (Satz weg schlägt Zahl im Satz)."""
     b1, g1, a1 = codes_bewerten(html, codes_info, lang, jetzt)
     b2, g2, a2, _ = versprechen_bewerten(html, infos, lang)
     b3, g3, a3 = mengen_bewerten(html, *mengen) if mengen is not None else ([], [], [])
+    b4, g4, a4 = spar_bewerten(html, infos, codes_info, mengen)
     aend = []
-    for x in sorted(a1 + a2 + a3, key=lambda x: (x[0], -(x[1] - x[0]))):
+    for x in sorted(a1 + a2 + a3 + a4, key=lambda x: (x[0], -(x[1] - x[0]))):
         if any(x[0] < y[1] and y[0] < x[1] for y in aend):
             continue
         aend.append(x)
-    return b1 + b2 + b3, g1 + g2 + g3, aend
+    return b1 + b2 + b3 + b4, g1 + g2 + g3 + g4, aend
 
 
 def anwenden(html, aend):
@@ -754,17 +920,60 @@ HANDFIX = [
     ("geschenkideen-schweiz-2026-fur-sie-fur-ihn-jeden-anlass", "body", "In der Regel 7–14 Werktage innerhalb der Schweiz.",
      "Je nach Artikel 2–3 Werktage (ab Schweizer Lager) bis 10–20 Werktage – die genaue Angabe steht auf jeder Produktseite.",
      "allgemeine Lieferzusage 7–14 Werktage stimmt für keinen Versandweg"),
+    # 17.12.2026 Seiten (gesichtet, alle ohne FR): erfundene Sets/Boxen mit Spar-Versprechen hinter Kollektionslinks — Set-Name UND Ersparnis
+    # gibt es nicht; ersetzt durch den echten Kollektionsnamen (Titel per API gelesen), ohne neues Versprechen.
+    ("seite:reise-packliste-1-woche", "body",
+     '<h2>🎁 Bundle-Tipp</h2><p>Spar 20 CHF mit unserem <a href="/collections/sub-reise">Travel-Set Premium</a></p>',
+     '<h2>🎁 Reise-Tipp</h2><p>Weitere Reise-Helfer findest du in unserer <a href="/collections/sub-reise">Kollektion Reise &amp; Outdoor</a>.</p>',
+     "«Spar 20 CHF mit unserem Travel-Set Premium»: kein Set, Link = Kollektion sub-reise (Reise & Outdoor)"),
+    ("seite:reise-essentials-sommerferien-2026", "body",
+     '<h2>🎁 BONUS: Das komplette Travel-Set</h2><p>Statt einzeln kaufst du das Travel-Set Premium – mit Reisepass-Hülle + Kartenetui + Toilettentasche – '
+     'und sparst CHF 20!</p><p><a href="/collections/sub-reise">👉 Travel-Set ansehen</a></p>',
+     '<h2>🎁 BONUS: Noch mehr für die Reise</h2><p>Weitere Reise-Helfer findest du gesammelt in unserer Kollektion Reise &amp; Outdoor.</p>'
+     '<p><a href="/collections/sub-reise">👉 Reise &amp; Outdoor ansehen</a></p>',
+     "«Travel-Set Premium … sparst CHF 20»: kein Set, Link = Kollektion sub-reise"),
+    ("seite:maennerpflege-guide-2026", "body",
+     '<li><a href="/collections/herren-uhren">🎁 Vatertag-Box (Spare CHF 70)</a></li>', '<li><a href="/collections/herren-uhren">⌚ Herren-Uhren</a></li>',
+     "«Vatertag-Box (Spare CHF 70)»: keine Box, Link = Kollektion herren-uhren"),
+    ("seite:schweizer-lifestyle-sommer-2026", "body",
+     '<li><a href="/products/matte-sport-yoga-set-mit-shorts-und-bh-747905">🏃 Sport-Set (Spare CHF 28)</a></li>\n'
+     '<li><a href="/collections/premium-geschenke">💆 Selfcare-Box (Spare CHF 30)</a></li>',
+     '<li><a href="/products/matte-sport-yoga-set-mit-shorts-und-bh-747905">🏃 Sport-Set mit Shorts und BH</a></li>\n'
+     '<li><a href="/collections/premium-geschenke">🎁 Geschenkideen</a></li>',
+     "Sport-Set ohne Vergleichspreis (CHF 31.90, keine Ersparnis); «Selfcare-Box»: keine Box, Link = Kollektion premium-geschenke"),
+    ("seite:schweizer-geschenke-herbst-winter-2026", "body",
+     '<li><a href="/collections/premium-geschenke">🎄 Weihnachts-Set Deluxe (Spare CHF 40)</a></li>\n'
+     '<li><a href="/collections/premium-geschenke">💆 Selfcare-Box (Spare CHF 30)</a></li>\n'
+     '<li><a href="/collections/premium-geschenke">🎄 Adventskalender Beauty</a></li>',
+     '<li><a href="/collections/premium-geschenke">🎁 Geschenkideen für Herbst und Winter</a></li>',
+     "drei erfundene Sets/Boxen mit Ersparnis, alle drei Links = dieselbe Kollektion premium-geschenke"),
+    ("seite:studentengeschenke-premium", "body",
+     '<h2>Komplett-Set</h2><p>👉 <a href="/collections/geschenke-unter-50-franken">Studenten-Starter-Box</a> – CHF 89.90 (spare 35!)</p>',
+     '<h2>Alles an einem Ort</h2><p>👉 <a href="/collections/geschenke-unter-50-franken">Geschenke unter CHF 50</a></p>',
+     "«Studenten-Starter-Box – CHF 89.90 (spare 35!)»: keine Box, Link = Kollektion geschenke-unter-50-franken"),
+    ("seite:polarisierte-sonnenbrillen-vorteile", "body",
+     '<p>Unsere <a href="/products/retro-polarisierte-sonnenbrille-616000">Retro Sonnenbrille</a> erfüllt alle Kriterien – mit UV400 + Polarisation, in 6 Farben.</p>',
+     '<p>Unsere <a href="/products/retro-polarisierte-sonnenbrille-616000">Retro Sonnenbrille</a> ist polarisiert, hat UV-Schutz und kommt in 6 Farben.</p>',
+     "«erfüllt alle Kriterien» schloss «Etui & Putztuch inklusive» und UV400 ein — Produkt nennt UV-Schutz, kein UV400, kein Etui"),
 ]
 
 
+def _hf_passt(a, h):
+    """HANDFIX-Schlüssel: «handle» = Artikel; «seite:handle» / «kollektion:handle» = Seite / Kollektion."""
+    typ, _, hh = h.rpartition(":")
+    return a["handle"] == hh and a.get("typ", "artikel") == (typ or "artikel")
+
+
 def handfix_plan(arts):
-    """Rein. → Liste (artikel, feld, neu_html, [gründe]) für Handfälle, deren «alt» genau einmal vorkommt."""
+    """Rein. → Liste (dokument, feld, neu_html, [gründe]) für Handfälle, deren «alt» genau einmal vorkommt. Dokumente (mit «felder») oder
+    Artikel-Dicts (body/summary direkt)."""
     plan = {}
     for a in arts:
         for h, feld, alt, neu, grund in HANDFIX:
-            if a["handle"] != h:
+            if not _hf_passt(a, h):
                 continue
-            html = plan.get((a["id"], feld), (a, feld, a.get(feld) or "", []))[2]
+            start = (a.get("felder") or {}).get(feld, a.get(feld)) or ""
+            html = plan.get((a["id"], feld), (a, feld, start, []))[2]
             if html.count(alt) == 1:
                 x = plan.setdefault((a["id"], feld), (a, feld, html, []))
                 plan[(a["id"], feld)] = (a, feld, html.replace(alt, neu), x[3] + [grund])
@@ -818,26 +1027,32 @@ def fr_alle(gql):
     return tr, dg
 
 
-def produkte_laden(gql, handles):
+def _produkte_teil(gql, teil):
+    kopf = ",".join("$h%d:String!" % j for j in range(len(teil)))
+    rumpf = " ".join("p%d:productByIdentifier(identifier:{handle:$h%d}){status title tags descriptionHtml "
+                     "metafields(first:40){nodes{type value}} variants(first:40){nodes{title sku price compareAtPrice}}}" % (j, j) for j in range(len(teil)))
+    d = gql("query(%s){%s}" % (kopf, rumpf), {"h%d" % j: h for j, h in enumerate(teil)})
     infos = {}
+    for j, h in enumerate(teil):
+        p = d.get("p%d" % j)
+        if not p:
+            infos[h] = None
+            continue
+        tags = {t.lower() for t in p["tags"]}
+        skus = [(v.get("sku") or "").lower() for v in p["variants"]["nodes"]]
+        infos[h] = {"status": p["status"], "titel": p["title"], "beschreibung": p["descriptionHtml"] or "",
+                    "meta": [m["value"] for m in p["metafields"]["nodes"] if m["type"] in ("single_line_text_field", "multi_line_text_field", "rich_text_field")],
+                    "varianten": [v["title"] for v in p["variants"]["nodes"]],
+                    "varianten_preise": [(float(v["price"]), float(v["compareAtPrice"]) if v.get("compareAtPrice") else None) for v in p["variants"]["nodes"]],
+                    "ch_lager": bool({"ch-lager", "profil-ch-lager", "schweiz-versand"} & tags) or any(s.startswith("fortura") for s in skus)}
+    return infos
+
+
+def produkte_laden(gql, handles):
     hs = sorted(handles)
-    for i in range(0, len(hs), BUENDEL):
-        teil = hs[i:i + BUENDEL]
-        kopf = ",".join("$h%d:String!" % j for j in range(len(teil)))
-        rumpf = " ".join("p%d:productByIdentifier(identifier:{handle:$h%d}){status title tags descriptionHtml "
-                         "metafields(first:40){nodes{type value}} variants(first:40){nodes{title sku}}}" % (j, j) for j in range(len(teil)))
-        d = gql("query(%s){%s}" % (kopf, rumpf), {"h%d" % j: h for j, h in enumerate(teil)})
-        for j, h in enumerate(teil):
-            p = d.get("p%d" % j)
-            if not p:
-                infos[h] = None
-                continue
-            tags = {t.lower() for t in p["tags"]}
-            skus = [(v.get("sku") or "").lower() for v in p["variants"]["nodes"]]
-            infos[h] = {"status": p["status"], "titel": p["title"], "beschreibung": p["descriptionHtml"] or "",
-                        "meta": [m["value"] for m in p["metafields"]["nodes"] if m["type"] in ("single_line_text_field", "multi_line_text_field", "rich_text_field")],
-                        "varianten": [v["title"] for v in p["variants"]["nodes"]],
-                        "ch_lager": bool({"ch-lager", "profil-ch-lager", "schweiz-versand"} & tags) or any(s.startswith("fortura") for s in skus)}
+    infos = {}
+    for teil in RP.parallel({i: (lambda t=hs[i:i + BUENDEL]: _produkte_teil(gql, t)) for i in range(0, len(hs), BUENDEL)}).values():
+        infos.update(teil)
     return infos
 
 
@@ -884,74 +1099,38 @@ def mitglied_laden(gql, handles, gids):
     return out
 
 
-def seiten_laden(gql):
-    """→ Liste {id, handle, body, fr_body} aller Seiten (Rechtstexte, FAQ, Firmen …) — nur für Regel C (Mengenrabatt), nur lesen."""
-    out, cur = [], None
-    while True:
-        d = gql("query($c:String){pages(first:250,after:$c){pageInfo{hasNextPage endCursor} nodes{id handle body}}}", {"c": cur})["pages"]
-        out += d["nodes"]
-        if not d["pageInfo"]["hasNextPage"]:
-            break
-        cur = d["pageInfo"]["endCursor"]
-    fr, cur = {}, None
-    while True:
-        d = gql('query($t:TranslatableResourceType!,$c:String){translatableResources(resourceType:$t,first:250,after:$c){pageInfo{hasNextPage endCursor} '
-                'nodes{resourceId translations(locale:"fr"){key value}}}}', {"t": "PAGE", "c": cur})["translatableResources"]
-        for n in d["nodes"]:
-            for t in n["translations"]:
-                if t["key"] == "body_html":
-                    fr[n["resourceId"]] = t["value"]
-        if not d["pageInfo"]["hasNextPage"]:
-            break
-        cur = d["pageInfo"]["endCursor"]
-    for x in out:
-        x["fr_body"] = fr.get(x["id"]) or ""
-    return out
+def pruefen(gql, cache_s=0):
+    """Artikel, Seiten (veröffentlicht, ohne internal-*) und Kollektionen (veröffentlicht, mit Text), DE + FR, gegen alle Regeln A–E/LI.
+    cache_s > 0 (nur --wache): Texte aus dem gemeinsamen Cache der Preis-Wache (Bündelung im Tageslauf)."""
+    los = RP.parallel({"docs": lambda: RP.dokumente_laden(gql, cache_s=cache_s), "codes": lambda: codes_laden(gql), "mengen": lambda: mengen_laden(gql)})
+    docs, codes_info, (regeln, gids) = los["docs"], los["codes"], los["mengen"]
+    handles, m_handles = set(), set()
+    for d in docs:
+        for feld, lang, h in RP.felder_je_dok(d):
+            for f in versprechen_finden(h):
+                handles.add(f["handle"])
+            for (a, b, tag) in RP.abschnitte(h):
+                seg = h[a:b]
+                if LIEFER.search(seg) or SPAR_RE.search(seg):
+                    handles |= {m.group(1).lower() for m in RP.LINK_RE.finditer(seg)}
+            for f in mengen_finden(h):
+                m_handles |= set(f["handles"])
+    los = RP.parallel({"infos": lambda: produkte_laden(gql, handles), "mitglied": lambda: mitglied_laden(gql, m_handles, gids)})
+    infos, mengen = los["infos"], (regeln, los["mitglied"])
+    erg = [(d, dok_bewerten(d, infos, codes_info, mengen)) for d in docs]
+    return docs, infos, codes_info, erg, mengen
 
 
-def pruefen(gql):
-    arts = RP.artikel_laden(gql)
-    codes_info = codes_laden(gql)
-    fr, digests = fr_alle(gql)
-    regeln, gids = mengen_laden(gql)
-    seiten = seiten_laden(gql)
-    handles = set()
-    texte = []
-    for a in arts:
-        for feld, key in (("body", "body_html"), ("summary", "summary_html")):
-            texte.append(a.get(feld) or "")
-            t = fr.get(a["id"], {}).get(key)
-            if t and t.get("value"):
-                texte.append(t["value"])
-    for h in texte:
-        for f in versprechen_finden(h):
-            handles.add(f["handle"])
-        for (a, b, tag) in RP.abschnitte(h):
-            for m in RP.LINK_RE.finditer(h[a:b]):
-                if LIEFER.search(h[a:b]):
-                    handles.add(m.group(1).lower())
-    infos = produkte_laden(gql, handles)
-    m_handles = {h for t in texte + [x["body"] or "" for x in seiten] + [x["fr_body"] for x in seiten] for f in mengen_finden(t) for h in f["handles"]}
-    mengen = (regeln, mitglied_laden(gql, m_handles, gids))
-    erg = []
-    for a in arts:
-        je = {}
-        for feld, key in (("body", "body_html"), ("summary", "summary_html")):
-            je[feld] = bewerte(a.get(feld) or "", infos, codes_info, "de", None, mengen)
-            t = fr.get(a["id"], {}).get(key)
-            if t and t.get("value"):
-                je["fr_" + feld] = bewerte(t["value"], infos, codes_info, "fr", None, mengen)
-        erg.append((a, je))
-    # Seiten: nur Regel C, nie automatisch geschrieben (jede Änderung = Grenzfall von Hand)
-    for x in seiten:
-        je = {}
-        for feld, t in (("seite", x["body"] or ""), ("fr_seite", x["fr_body"])):
-            if t:
-                b, g, ae = mengen_bewerten(t, *mengen)
-                je[feld] = (b, g + [(y, "Seite: " + y[3]) for y in ae], [])
-        x["blog"], x["summary"] = "seite", ""
-        erg.append((x, je))
-    return arts, infos, codes_info, fr, digests, erg, mengen
+def dok_bewerten(d, infos, codes_info, mengen, jetzt=None):
+    """Rein. Ein Dokument (Artikel/Seite/Kollektion), DE + FR → {feld: (befunde, grenz, aend)}. Nur-melden-Seiten: jede Änderung wird Grenzfall."""
+    je = {}
+    for feld, lang, h in RP.felder_je_dok(d):
+        b, g, ae = bewerte(h, infos, codes_info, lang, jetzt, mengen)
+        if RP.nur_melden(d) and ae:
+            g = g + [(x, "Nur-melden-Seite: " + x[3]) for x in ae]
+            ae = []
+        je[feld] = (b, g, ae)
+    return je
 
 
 def main():
@@ -962,114 +1141,78 @@ def main():
     scharf = os.environ.get("SCHARF") == "1" and not wache
     try:
         gql = _gql()
-        arts, infos, codes_info, fr, digests, erg, mengen = pruefen(gql)
+        docs, infos, codes_info, erg, mengen = pruefen(gql, RP.CACHE_S if wache else 0)
     except Exception as e:
         print("RATGEBER-VERSPRECHEN: unklar (%s)" % str(e)[:160])
         sys.exit(3)
-    n_bef = sum(len(je[f][0]) for _, je in erg for f in je)
-    n_art = sum(1 for _, je in erg if any(je[f][0] for f in je))
-    n_aend = sum(len(je[f][2]) for _, je in erg for f in je if not f.startswith("fr_"))
-    n_grenz = sum(len(je[f][1]) for _, je in erg for f in je)
+    z = RP.zaehlen(erg)
     n_codes = sum(1 for _, je in erg for f in je for x in je[f][0] if x[0].get("code"))
     if wache:
-        if n_bef:
-            bsp = [a["handle"][:40] for a, je in erg if any(je[f][0] for f in je)][:3]
-            print("%s RATGEBER-VERSPRECHEN: %d Befunde in %d von %d Artikeln (DE+FR; %d Codes, %d DE-Änderungen eindeutig, %d Grenzfälle) — z. B. %s · %s"
-                  % (WARN, n_bef, n_art, len(arts), n_codes, n_aend, n_grenz, ", ".join(bsp),
-                     "SCHARF=1 python3 automation/ratgeber_versprechen_wache.py" if n_aend else "Grenzfälle von Hand (Liste: Trockenlauf)"))
+        if z["n_abw"]:
+            bsp = ["%s/%s" % (d["typ"][:5], d["handle"][:40]) for d, je in erg if any(je[f][0] for f in je)][:3]
+            print("%s RATGEBER-VERSPRECHEN: %d Befunde in %d von %d Dokumenten (%s; DE+FR; %d Codes, %d Änderungen eindeutig, %d Grenzfälle) — z. B. %s · %s"
+                  % (WARN, z["n_abw"], z["n_dok"], len(docs), ", ".join("%s %d" % kv for kv in sorted(z["je_typ"].items())), n_codes, z["n_aend"],
+                     z["n_grenz"], ", ".join(bsp), "SCHARF=1 python3 automation/ratgeber_versprechen_wache.py" if z["n_aend"] else "Grenzfälle von Hand (Liste: Trockenlauf)"))
             sys.exit(2)
-        n_fr = sum(1 for a in arts if fr.get(a["id"], {}).get("body_html"))
-        n_m = sum(len(mengen_finden(t)) for a, _ in erg for t in (a.get("body") or "", a.get("summary") or "", a.get("fr_body") or ""))
-        print("RATGEBER-VERSPRECHEN: ok — %d Artikel (%d mit FR) + %d Seiten, %d Shop-Codes geprüft, %d verlinkte Produkte mit Versprechen, "
+        n_m = sum(len(mengen_finden(h)) for d in docs for _, _, h in RP.felder_je_dok(d))
+        print("RATGEBER-VERSPRECHEN: ok — %s (DE+FR), %d Shop-Codes geprüft, %d verlinkte Produkte mit Versprechen, "
               "%d Mengenrabatt-Aussagen gegen %d aktive Mengenrabatte" %
-              (len(arts), n_fr, len(erg) - len(arts), len(codes_info), sum(1 for v in infos.values() if v), n_m, len(mengen[0])))
+              (RP._typen_text(docs), len(codes_info), sum(1 for v in infos.values() if v), n_m, len(mengen[0])))
         sys.exit(0)
-    for a, je in erg:
+    for d, je in erg:
         for feld in je:
             bef, grenz, aend = je[feld]
             for x in aend:
-                print("ÄNDERN  %s/%s [%s] %s" % (a["blog"], a["handle"], feld, x[3]))
+                print("ÄNDERN  %s/%s [%s] %s" % (d["blog"], d["handle"], feld, x[3]))
             for f, txt in grenz:
-                print("GRENZ   %s/%s [%s] %s" % (a["blog"], a["handle"], feld, txt))
-    print("SUMME: %d Artikel, %d Befunde in %d Artikeln (%d Code-Befunde), %d eindeutige DE-Änderungen, %d Grenzfälle%s"
-          % (len(arts), n_bef, n_art, n_codes, n_aend, n_grenz, "" if scharf else " · TROCKEN (SCHARF=1 schreibt)"))
-    hand = handfix_plan(arts)
-    for a, feld, _neu, gruende in hand:
-        print("HAND    %s/%s [%s] %s" % (a["blog"], a["handle"], feld, " · ".join(gruende)))
-    if not scharf or not (n_aend or hand):
+                print("GRENZ   %s/%s [%s] %s" % (d["blog"], d["handle"], feld, txt))
+    print("SUMME: %s, %d Befunde in %d Dokumenten (%d Code-Befunde), %d eindeutige Änderungen (DE+FR), %d Grenzfälle%s"
+          % (RP._typen_text(docs), z["n_abw"], z["n_dok"], n_codes, z["n_aend"], z["n_grenz"], "" if scharf else " · TROCKEN (SCHARF=1 schreibt)"))
+    hand = handfix_plan(docs)
+    for d, feld, _neu, gruende in hand:
+        print("HAND    %s/%s [%s] %s" % (d["blog"], d["handle"], feld, " · ".join(gruende)))
+    if not scharf or not (z["n_aend"] or hand):
         return
+
+    def sichern(liste):
+        for pfad, typen in ((SICHERUNG, ("artikel",)), (RP.SICHERUNG_SEITEN, ("seite", "kollektion"))):
+            eintr = [{"wache": "versprechen", "typ": d["typ"], "id": d["id"], "blog": d["blog"], "handle": d["handle"], "felder": d["felder"],
+                      "fr": {k: {"value": v["value"], "outdated": v["outdated"]} for k, v in d["fr"].items() if k in RP.FR_KEY.values()},
+                      "zeit": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())} for d in liste if d["typ"] in typen]
+            if eintr:
+                print("Sicherung: %s (+%d)" % (os.path.relpath(pfad, REPO), RP.sicherung_schreiben(pfad, eintr)))
+
     if hand:
-        os.makedirs(os.path.dirname(SICHERUNG), exist_ok=True)
-        alt = json.load(open(SICHERUNG)) if os.path.exists(SICHERUNG) else []
-        bekannt = {x["id"] for x in alt}
-        alt += [{"id": a["id"], "blog": a["blog"], "handle": a["handle"], "body": a["body"], "summary": a["summary"], "fr": {}}
-                for a, *_r in hand if a["id"] not in bekannt]
-        json.dump(alt, open(SICHERUNG, "w"), ensure_ascii=False, indent=1)
-        for a, feld, neu_html, gruende in hand:
-            if fr.get(a["id"], {}).get(feld + "_html"):
-                print("HAND %s: hat FR — ausgelassen (FR erst von Hand nachziehen)" % a["handle"])
+        sichern([d for d, *_r in hand])
+        for d, feld, neu_html, gruende in hand:
+            if d["fr"].get(RP.FR_KEY[feld]):
+                print("HAND %s: hat FR — ausgelassen (FR erst von Hand nachziehen)" % d["handle"])
                 continue
-            r = gql("mutation($id:ID!,$a:ArticleUpdateInput!){articleUpdate(id:$id,article:$a){article{id} userErrors{field message}}}",
-                    {"id": a["id"], "a": {feld: neu_html}})["articleUpdate"]
-            print("HAND GESCHRIEBEN %s [%s]%s" % (a["handle"], feld, (" FEHLER %s" % r["userErrors"]) if r["userErrors"] else ""))
+            fehler, _ = RP.schreiben(gql, d, {feld: neu_html})
+            print("HAND GESCHRIEBEN %s/%s [%s]%s" % (d["typ"], d["handle"], feld, (" FEHLER %s" % fehler) if fehler else ""))
         time.sleep(2)
-        arts, infos, codes_info, fr, digests, erg, mengen = pruefen(gql)     # frisch, damit die Regel-Änderungen auf dem neuen Stand rechnen
-    zu = [(a, je) for a, je in erg if a.get("blog") != "seite" and (je["body"][2] or je["summary"][2])]
+        docs, infos, codes_info, erg, mengen = pruefen(gql)     # frisch, damit die Regel-Änderungen auf dem neuen Stand rechnen
+    zu = [(d, je) for d, je in erg if not RP.nur_melden(d) and any(je[f][2] for f in je)]
     if not zu:
         print("FERTIG: nur Handfälle")
         return
-    os.makedirs(os.path.dirname(SICHERUNG), exist_ok=True)
-    alt = []
-    if os.path.exists(SICHERUNG):
-        try:
-            alt = json.load(open(SICHERUNG))
-        except Exception:
-            alt = []
-    bekannt = {x["id"] for x in alt}
-    vorher = [{"id": a["id"], "blog": a["blog"], "handle": a["handle"], "body": a["body"], "summary": a["summary"],
-               "fr": {k: {"value": v["value"], "outdated": v["outdated"]} for k, v in fr.get(a["id"], {}).items() if k in ("body_html", "summary_html")}}
-              for a, je in zu]
-    json.dump(alt + [v for v in vorher if v["id"] not in bekannt], open(SICHERUNG, "w"), ensure_ascii=False, indent=1)
-    print("Sicherung: %s (%d Artikel)" % (os.path.relpath(SICHERUNG, REPO), len(vorher)))
+    sichern([d for d, je in zu])
     fr_ok = fr_skip = 0
-    for a, je in zu:
-        neu = {k: anwenden(a[k] or "", je[k][2]) for k in ("body", "summary") if je[k][2]}
-        r = gql("mutation($id:ID!,$a:ArticleUpdateInput!){articleUpdate(id:$id,article:$a){article{id body summary} userErrors{field message}}}",
-                {"id": a["id"], "a": neu})["articleUpdate"]
-        if r["userErrors"]:
-            print("FEHLER %s: %s" % (a["handle"], r["userErrors"]))
-            continue
-        rueck = r["article"]
-        for k, v in neu.items():
-            if (rueck[k] or "") != v:
-                print("HINWEIS %s [%s]: Rücklese weicht ab (Normalisierung) — Nachlauf --wache prüft" % (a["handle"], k))
-        time.sleep(1.0)
-        c, t = RP.fr_laden(gql, a["id"])
-        regs = []
-        for feld, key in (("body", "body_html"), ("summary", "summary_html")):
-            if not je[feld][2] or key not in t:
+    for d, je in zu:
+        neu = {f: anwenden(d["felder"][f], je[f][2]) for f in d["felder"] if je.get(f) and je[f][2]}
+        if neu:
+            fehler, rueck = RP.schreiben(gql, d, neu)
+            if fehler:
+                print("FEHLER %s/%s: %s" % (d["typ"], d["handle"], fehler))
                 continue
-            if fr.get(a["id"], {}).get(key, {}).get("outdated"):
-                print("FR %s [%s]: war schon vorher outdated — nicht registriert" % (a["handle"], key))
-                fr_skip += 1
-                continue
-            fr_neu, gemacht, fehlend = fr_nachziehen(t[key]["value"], je[feld][2], infos, codes_info, None, mengen)
-            if fehlend:
-                print("FR %s [%s]: nicht wiedergefunden %s — nicht registriert" % (a["handle"], key, fehlend))
-                fr_skip += 1
-                continue
-            regs.append({"key": key, "value": fr_neu, "locale": "fr", "translatableContentDigest": c[key]["digest"]})
-        if regs:
-            rr = gql("mutation($id:ID!,$t:[TranslationInput!]!){translationsRegister(resourceId:$id,translations:$t){userErrors{field message} translations{key outdated}}}",
-                     {"id": a["id"], "t": regs})["translationsRegister"]
-            if rr["userErrors"]:
-                print("FR-FEHLER %s: %s" % (a["handle"], rr["userErrors"]))
-                fr_skip += 1
-            else:
-                fr_ok += len(regs)
-                print("FR %s: %s registriert" % (a["handle"], ",".join(x["key"] for x in regs)))
-        print("GESCHRIEBEN %s/%s: %d Änderungen" % (a["blog"], a["handle"], len(je["body"][2]) + len(je["summary"][2])))
-    print("FERTIG: %d Artikel geschrieben, FR %d Felder registriert, %d FR-Felder ausgelassen" % (len(zu), fr_ok, fr_skip))
+            for k, v in neu.items():
+                if (rueck.get(k) or "") != v:
+                    print("HINWEIS %s [%s]: Rücklese weicht ab (Normalisierung) — Nachlauf --wache prüft" % (d["handle"], k))
+        ok, skip = RP.fr_schreiben(gql, d, je, lambda h: bewerte(h, infos, codes_info, "fr", None, mengen)[2], d["fr"])
+        fr_ok += ok
+        fr_skip += skip
+        print("GESCHRIEBEN %s/%s: %d Änderungen" % (d["blog"], d["handle"], sum(len(je[f][2]) for f in je)))
+    print("FERTIG: %d Dokumente geschrieben, FR %d Felder registriert, %d FR-Felder ausgelassen" % (len(zu), fr_ok, fr_skip))
 
 
 # ---------------------------------------------------------------- Selbsttest
@@ -1290,6 +1433,62 @@ def selbsttest():
     fneu, _, fehlend = fr_nachziehen("<p>Super. " + fr[16:], bewerte(de, {}, codes, "de", J, M)[2], {}, codes, J, M)
     gleich("C FR mit Satz im Absatz = fehlend (nicht registrieren)", fehlend, [("mengen", 2, 10)])
 
+    # D/E/LI (17.12.2026, echte Fälle Seiten): erfundene Sets mit Spar-Versprechen hinter Kollektionslinks, Empfehlungs-Gutschein, Code,
+    # Liechtenstein; Seiten/Kollektionen laufen durch dieselben Regeln, Nur-melden-Seiten schreiben nie
+    infos_d = dict(infos, **{"sport-set": dict(P("Matte Sport Yoga-Set mit Shorts und BH"), varianten_preise=[(31.90, None)]),
+                             "uhr-sale": dict(P("Uhr"), varianten_preise=[(49.90, 79.90)])})
+    h = '<h2>🎁 Bundle-Tipp</h2><p>Spar 20 CHF mit unserem <a href="/collections/sub-reise">Travel-Set Premium</a></p>'
+    b, g, ae = bewerte(h, infos_d, codes, "de", J)
+    gleich("D reise-packliste: Befund, Link im Block → Hand", ([x[0]["art"] for x in b], len(g), ae), (["spar"], 1, []))
+    h = '<ul>\n<li><a href="/collections/herren-uhren">🎁 Vatertag-Box (Spare CHF 70)</a></li>\n</ul>'
+    gleich("D Vatertag-Box: Klammer weg", anwenden(h, bewerte(h, infos_d, codes, "de", J)[2]), '<ul>\n<li><a href="/collections/herren-uhren">🎁 Vatertag-Box</a></li>\n</ul>')
+    h = '<li><a href="/products/sport-set">🏃 Sport-Set (Spare CHF 28)</a></li>'
+    gleich("D Produkt ohne Vergleichspreis: Klammer weg", anwenden(h, bewerte(h, infos_d, codes, "de", J)[2]), '<li><a href="/products/sport-set">🏃 Sport-Set</a></li>')
+    gleich("D Produkt mit Ersparnis 30 ≥ 28 ok", bewerte('<li><a href="/products/uhr-sale">Uhr (Spare CHF 28)</a></li>', infos_d, codes, "de", J)[0], [])
+    gleich("D Prozent belegt (37.5 % ≥ 35 %, CHF-Ersparnis nur 30)", bewerte('<p>Die <a href="/products/uhr-sale">Uhr</a> ist 35 % günstiger.</p>', infos_d, codes, "de", J)[0], [])
+    gleich("D Prozent unbelegt", len(bewerte('<p>Die <a href="/products/uhr-sale">Uhr</a> ist 45 % günstiger.</p>', infos_d, codes, "de", J)[0]), 1)
+    h = '<h2>Komplett-Set</h2><p>👉 <a href="/collections/geschenke-unter-50-franken">Studenten-Starter-Box</a> – CHF 89.90 (spare 35!)</p>'
+    gleich("D «(spare 35!)» weg", "(spare 35!)" in anwenden(h, bewerte(h, infos_d, codes, "de", J)[2]), False)
+    gleich("D Satz allein ohne Link → Block weg", anwenden("<p>Statt einzeln kaufst du das Set und sparst CHF 20!</p><p>X</p>",
+                                                         bewerte("<p>Statt einzeln kaufst du das Set und sparst CHF 20!</p><p>X</p>", infos_d, codes, "de", J)[2]), "<p>X</p>")
+    gleich("D Code-Satz gehört zu A", [x[0].get("art") for x in bewerte("<p>Mit Code HOCHZEIT15 nochmal 15% sparen.</p>", infos_d,
+                                                                       dict(codes, HOCHZEIT15=C(pr=0.15)), "de", J)[0]], [])
+    gleich("D Empfehlungs-Gutschein (über Tag) ausgenommen", bewerte("<p>Wer damit zum ersten Mal bestellt, spart <strong>CHF 5</strong> (ab CHF 55 "
+                                                                    "Warenwert).</p>", infos_d, codes, "de", J)[0], [])
+    gleich("D über Tag erkannt", [x[0]["roh"] for x in bewerte('<p>Mit dem Set spart <strong>CHF 9</strong> wer schnell ist.</p>', infos_d, codes, "de", J)[0]],
+           ["spart <strong>CHF 9"])
+    gleich("D Energie-Ersparnis ausgenommen", bewerte("<p>Die Lampe spart bis zu 80 % Strom.</p>", infos_d, codes, "de", J)[0], [])
+    gleich("D Zahl ohne Einheit ausserhalb Klammer", bewerte("<p>So sparst du 3 Schritte am Morgen.</p>", infos_d, codes, "de", J)[0], [])
+    gleich("D Set-Preis ohne Produkt", [x[0]["art"] for x in bewerte('<p>Zum Set-Preis in der <a href="/collections/x">Auswahl</a>.</p>', infos_d, codes, "de", J)[0]], ["spar"])
+    gleich("D Set-Preis bei Set-Produkt ok", bewerte('<p>Das <a href="/products/sport-set">Sport-Set</a> zum Set-Preis.</p>', infos_d, codes, "de", J)[0], [])
+    gleich("D FR «économisez 20 CHF»", len(bewerte('<p>Avec le <a href="/collections/x">set</a>, vous économisez 20 CHF.</p>', infos_d, codes, "fr", J)[0]), 1)
+    gleich("E Rabatt ohne aktiven Rabatt", [x[0]["art"] for x in bewerte("<p>Jetzt 25 % Rabatt auf alles im Shop.</p>", infos_d, codes, "de", J)[0]], ["rabatt"])
+    gleich("E Rabatt mit aktivem Code-Prozent ok", bewerte("<p>Jetzt 10 % Rabatt auf alles im Shop.</p>", infos_d, codes, "de", J)[0], [])
+    gleich("E Marktspanne ausgenommen", bewerte("<p>Kuratierte Sets mit 10-30% Rabatt sind beliebt.</p>", infos_d, codes, "de", J)[0], [])
+    gleich("E Marktspanne mit Leerzeichen ausgenommen", bewerte("<p>Kuratierte Sets mit 10 – 30 % Rabatt sind beliebt.</p>", infos_d, codes, "de", J)[0], [])
+    gleich("LI Gratisversand → Befund", [x[0]["art"] for x in bewerte("<p>Gratisversand in die Schweiz und nach Liechtenstein ab CHF 50.</p>", infos_d, codes, "de", J)[0]], ["li"])
+    gleich("LI getrennter Teilsatz ok", bewerte("<p>Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · Lieferung in die Schweiz und nach Liechtenstein.</p>",
+                                                infos_d, codes, "de", J)[0], [])
+    gleich("LI «ohne Gratisversand» ok", bewerte("<p>Nach Liechtenstein kostet der Versand pauschal CHF 14.90 (ohne Gratisversand).</p>", infos_d, codes, "de", J)[0], [])
+    h = "<p>Nach Liechtenstein kostet der Versand pauschal CHF 12.90.</p>"
+    gleich("LI Versandpreis → 14.90", anwenden(h, bewerte(h, infos_d, codes, "de", J)[2]), "<p>Nach Liechtenstein kostet der Versand pauschal CHF 14.90.</p>")
+    gleich("LI Lieferzeit 15–45 wahr", bewerte("<p>Nach Liechtenstein kostet der Versand CHF 14.90, und die Lieferung dauert länger: in der Regel 15–45 Tage.</p>",
+                                               infos_d, codes, "de", J)[0], [])
+    gleich("15–45 ohne Liechtenstein = Befund", len(bewerte("<p>Die Lieferung dauert in der Regel 15–45 Tage.</p>", infos_d, codes, "de", J)[0]), 1)
+    seite = {"typ": "seite", "id": "s", "handle": "impressum", "blog": "seite", "felder": {"body": "<p>Mit Code SUMMER15 sparst du 15%.</p>"}, "fr": {}}
+    je = dok_bewerten(seite, infos_d, codes, None, J)
+    gleich("Seiten nur melden: Impressum → Grenzfall, keine Änderung", (len(je["body"][0]), len(je["body"][1]) >= 1, je["body"][2]), (1, True, []))
+    je = dok_bewerten(dict(seite, handle="reise-tipps"), infos_d, codes, None, J)
+    gleich("normale Seite wird geschrieben", len(je["body"][2]), 1)
+    koll = {"typ": "kollektion", "id": "k", "handle": "k", "blog": "kollektion", "felder": {"body": "<p>A</p>"},
+            "fr": {"body_html": {"value": "<p>Avec le code SUMMER15, tu économises 15 %.</p>", "outdated": False}}}
+    gleich("Kollektion FR geprüft", [x[0]["code"] for x in dok_bewerten(koll, infos_d, codes, None, J)["fr_body"][0]], ["SUMMER15"])
+    dok = {"typ": "seite", "id": "p1", "handle": "reise-packliste-1-woche", "felder": {"body": "<h2>🎁 Bundle-Tipp</h2><p>Spar 20 CHF mit unserem "
+           '<a href="/collections/sub-reise">Travel-Set Premium</a></p><hr>'}, "fr": {}}
+    plan = handfix_plan([dok])
+    gleich("Handfall Seite geplant", ("Spar 20" in plan[0][2], "Kollektion Reise &amp; Outdoor" in plan[0][2]), (False, True))
+    gleich("Handfall Seite trifft keinen Artikel gleichen Namens", handfix_plan([dict(dok, typ="artikel")]), [])
+
     if os.environ.get("RV_MUTATION") != "1" and not fehler:
         import subprocess
         import tempfile
@@ -1323,7 +1522,7 @@ def selbsttest():
             ("Schwelle aus", 'if abs(wert - SCHWELLE) > 0.005:', 'if False:'),
             ("Versandpreis aus", 'if abs(wert - VERSANDPREIS) > 0.005 and wert < 10', 'if False'),
             ("CH-Lager aus", 'if ch and bis <= 3:', 'if False:'),
-            ("je nach Artikel aus", 'if (von, bis) == (10, 20) or JE_NACH.search(satz):', 'if (von, bis) == (10, 20):'),
+            ("je nach Artikel aus", 'if (von, bis) == (10, 20) or JE_NACH.search(satz) or ((von, bis) == LI_LIEFERZEIT', 'if (von, bis) == (10, 20) or ((von, bis) == LI_LIEFERZEIT'),
             ("FR-Filter aus", 'nimm = [x for x in aend if x[5] in soll]', 'nimm = aend'),
             ("FR-sauber aus", 'fehlend = [k for k in fehlend if (k[0], k[1]) in offen', 'fehlend = [k for k in fehlend if True'),
             ("Handfall nicht idempotent", 'if html.count(alt) == 1:', 'if True:'),
@@ -1341,6 +1540,26 @@ def selbsttest():
             ("C Kontext aus", 'if not MENGE_KONTEXT.search(satz):\n                continue', 'if False:\n                continue'),
             ("C Zahlwort aus", 'n = int(w) if w.isdigit() else ZAHLWORT.get(w)', 'n = int(w) if w.isdigit() else None'),
             ("C nicht in bewerte", 'b3, g3, a3 = mengen_bewerten(html, *mengen) if mengen is not None else ([], [], [])', 'b3, g3, a3 = [], [], []'),
+            ("D aus", 'b4, g4, a4 = spar_bewerten(html, infos, codes_info, mengen)', 'b4, g4, a4 = [], [], []'),
+            ("D Ausnahmen aus", 'if SPAR_AUS.search(satz) or (m.group("verb")', 'if (m.group("verb")'),
+            ("D Energie zählt", 'and SPAR_NICHT_GELD.match(RP._text(html[e:e + 30]))', 'and False'),
+            ("D Zahl ohne Einheit zählt", '                continue                     # «spart 3 Schritte»', '                pass                         # «spart 3 Schritte»'),
+            ("D Ersparnis egal", 'ok = (z <= chf + 0.5) if einheit == "chf" else (z <= pct + 0.5)', 'ok = True'),
+            ("D Prozent als CHF", 'ok = (z <= chf + 0.5) if einheit == "chf" else (z <= pct + 0.5)', 'ok = (z <= chf + 0.5)'),
+            ("D Set-Titel egal", 'ok = bool(SET_TITEL.search(info.get("titel") or "")) or chf > 0', 'ok = chf > 0'),
+            ("D Klammer aus", 'if kl:\n                aend.append', 'if False:\n                aend.append'),
+            ("D Block mit Link weg", 'if blk and not re.search(r"<a\\b", html[blk[0]:blk[1]], re.I):', 'if blk:'),
+            ("D über Tags aus", '_T = r"(?:\\s|&nbsp;|<[^>]{0,60}>)+"', '_T = r"\\s+"'),
+            ("E Spanne zählt", 'or re.search(r"\\d\\s?[–-]\\s?\\d{1,2}\\s?%", RP._text(html[max(a, m.start() - 12):m.end()]))', ''),
+            ("E aktive Prozente egal", 'if n in aktive_pct:\n                continue', 'if False:\n                continue'),
+            ("LI Gratis aus", 'befunde.append((f, "Liechtenstein mit Gratisversand"))', 'continue'),
+            ("LI Verneinung egal", 'if LI_GRATIS.search(teil) and not LI_NEIN.search(teil) and', 'if LI_GRATIS.search(teil) and'),
+            ("LI Teilsatz egal", 'LI_TEILGRENZE = re.compile(r"(?<!\\d)[.!?](?!\\d)|[·;\\n]")', 'LI_TEILGRENZE = re.compile(r"(?<!\\d)[.!?](?!\\d)|[;\\n]")'),
+            ("LI Preis egal", 'if abs(wert - LI_VERSAND) < 0.005 or abs(wert - SCHWELLE) < 0.005', 'if True'),
+            ("LI Lieferzeit-Ausnahme aus", 'LI_LIEFERZEIT = (15, 45)', 'LI_LIEFERZEIT = (0, 0)'),
+            ("Nur-melden in dok_bewerten aus", 'if RP.nur_melden(d) and ae:', 'if False:'),
+            ("FR nicht bewertet", 'for feld, lang, h in RP.felder_je_dok(d):\n        b, g, ae', 'for feld, lang, h in RP.felder_je_dok(d)[:1]:\n        b, g, ae'),
+            ("Handfall-Typ egal", 'return a["handle"] == hh and a.get("typ", "artikel") == (typ or "artikel")', 'return a["handle"] == hh'),
             ("C FR-Schlüssel fehlt", '| {("mengen", x[0]["n"]) for x in bef if x[0].get("art") == "mengenrabatt"}', ''),
         ]
         ueberlebt = []

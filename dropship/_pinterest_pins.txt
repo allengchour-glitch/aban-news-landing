@@ -120,3 +120,4 @@
 2026-12-16T18:59:37.914Z	retro-streetwear-hemdjacke-fur-herren-613700	Herrenmode Schweiz	metricool:471676854	streetwear-grafik	bild=roh
 2026-12-16T19:00:07.325Z	freizeit-hemd-mit-bambus-streifen-und-digitald-621700	Herrenmode Schweiz	metricool:471677488	streetwear-grafik	bild=roh
 2026-12-16T19:00:33.469Z	herrenhemd-mit-rosenstickerei-und-jacquardmust-637000	Herrenmode Schweiz	metricool:471678080	streetwear-grafik	bild=roh
+2026-12-17T08:14:46.778Z	herren-langarmhemd-im-retro-look-612000	Herrenmode Schweiz	metricool:472428927	streetwear-grafik	bild=roh

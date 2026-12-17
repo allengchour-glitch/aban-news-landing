@@ -22006,3 +22006,4 @@ straight-leg-jeans-fur-herren-631200	2608072352471631800	16	11.64	ok	landeseite
 branch-camouflage-3d-denim-hose-fur-herren-630200	2608072352091631200	16	10.09	ok	landeseite
 used-look-patchwork-jeans-fur-herren-625300	2608072343251626000	16	11.80	ok	landeseite
 herren-jeans-im-relaxed-fit-mit-geradem-bein-614200	2608072334191615000	16	12.57	ok	landeseite
+herren-jeans-im-american-retro-stil-602300	2608072331151603000	16	12.36	ok	landeseite

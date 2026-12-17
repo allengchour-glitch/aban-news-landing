@@ -244,8 +244,20 @@
   }
  ],
  "abgelehnt": [],
+ "video": {
+  "out": "/home/user/aban-news-landing/dropship/ads-studio/rizinusol-wickel-wiederverwendbar-bauch-nacken/kurzvideo_9x16.mp4",
+  "dauer": 11.8,
+  "bilder": 354,
+  "lufs": -13.5,
+  "true_peak": -4.0,
+  "musik": "luxe-adventure-uplift.wav"
+ },
+ "fremdmarke_video": {
+  "urteil": "sauber",
+  "ausgabe": "{\"ok\": true, \"marken\": [], \"fremdpreis\": false, \"ocr\": [], \"sonstiger_text\": [], \"bilder\": 14}\n"
+ },
  "fremdmarke_stills": {
   "urteil": "sauber",
-  "ausgabe": "{\"ok\": true, \"marken\": [], \"fremdpreis\": false, \"ocr\": [], \"sonstiger_text\": [\"Rizinusäl nicht enthalten\", \"Rizinusäl nicht enthalten\", \"Stoffeinlage\", \"Wiederverwendbar\", \"24 x 48 cm\", \"Rizinusäl nicht enthalten\", \"Rosa\", \"Khaki\"], \"bilder\": 5}\n"
+  "ausgabe": "{\"ok\": true, \"marken\": [], \"fremdpreis\": false, \"ocr\": [], \"sonstiger_text\": [\"Stoffeinlage für Bauch oder Nacken\", \"Rizinusöl nicht enthalten\", \"Stoffeinlage\", \"Wiederverwendbar\", \"24 x 48 cm\", \"Rizinusöl nicht enthalten\", \"Rosa\", \"Khaki\"], \"bilder\": 5}\n"
  }
 }

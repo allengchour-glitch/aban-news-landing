@@ -36,6 +36,9 @@ import time
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 SICHERUNG = os.path.join(REPO, "dropship", "ratgeber-preise-1712", "vorher.json")
+SICHERUNG_SEITEN = os.path.join(REPO, "dropship", "seiten-versprechen-1712", "vorher.json")   # Seiten + Kollektionen (beide Wachen)
+# Rechtliche/technische Seiten: Befunde nur melden, nie automatisch schreiben (Hand; Rechtstexte ändert nur eine Sitzung mit Lesen)
+NUR_MELDEN_SEITEN = {"impressum", "privacy-policy-en", "refund-policy-en", "cookie-richtlinie", "garantie", "tiktok-callback"}
 BLOGS = ("ratgeber", "magazin")
 BUENDEL = 40
 WARN = "⚠️"
@@ -52,12 +55,15 @@ PREIS_RE = re.compile(
     r"(?P<ab>\b(?:ab|dès|à partir de)" + WS + r")?"
     r"(?:(?P<w1>CHF|Fr\.|SFr\.?)" + WS + ZAHL.replace("(", "(?P<z1>", 1) +
     r"|" + ZAHL.replace("(", "(?P<z2>", 1) + WS + r"(?P<w2>CHF|Franken|francs)\b)", re.I)
+# Kollektionslink (nicht /collections/x/products/…) — 17.12.2026: Preis auf einer Karte/Preiszeile, die NUR eine Kollektion verlinkt
+KOLL_RE = re.compile(r"<a\b[^>]*?href=[\"'](?:https?://(?:www\.)?luxestyle\.ch)?(?:/fr)?/collections/([a-z0-9][a-z0-9\-]*)/?(?:[?#][^\"']*)?[\"']", re.I)
+KOLL_KURZ = 140   # Abschnitt mit genau einer Kollektion und ohne Produkt: nur kurze Karten/Zeilen (Fliesstext bleibt ohne Zuordnung)
 KLAMMER_RE = re.compile(r"\(" + WS + r"(?P<z>\d{1,4}[.,]\d{2})" + WS + r"\)")   # «(16.90)» direkt nach einem Produktlink
 
 VERSAND_W = re.compile(r"versand|porto|gratis|kostenlos|frei\b|lieferung|liefer|rücksend|rückversand|gutschein|rabatt|bestellwert|warenwert|"
                        r"mindest|budget|livraison|gratuit|offert|frais|retour", re.I)
 NAH_W = re.compile(r"(?:\bunter|\bbis(?: zu)?|\büber|\bmax(?:imal)?\.?|\bweniger als|\bmoins de|\bjusqu'à|\bsous|\bplus de|\bbudget)" + WS + r"(?:\(|ab\b)?" + WS + "$", re.I)
-VERGL_W = re.compile(r"statt|anstatt|uvp|regulär|vorher|sonst|vergleich|einzeln|au lieu de|prix barré|ersparnis|sparst|spare|économ", re.I)
+VERGL_W = re.compile(r"statt|anstatt|uvp|regulär|vorher|sonst|vergleich|einzeln|au lieu de|prix barré|ersparnis|sparst|spare|\bspar\b|économ", re.I)
 NAEHER_W = re.compile(r"(?:\bca\.|\brund|\betwa|\bungefähr|\bknapp|\benviron|~)" + WS + "$", re.I)
 SUMME_W = re.compile(r"zusammen|insgesamt|\btotal|summe|gesamtpreis|kombipreis|für beide|beide zusammen|ensemble|au total|=\s*$", re.I)
 
@@ -78,7 +84,9 @@ FREIGABE_SPRUNG = {
     ("bluetooth-speaker-wasserdicht-outdoor-guide", "retro-polarisierte-sonnenbrille-616000"),
     ("die-richtige-armbanduhr-quarz-automatik-oder-digital", "armbanduhr-rettangolo-rechteckig-unisex"),   # Liste «Passend dazu», Titel = Produkt
     ("trinkbrunnen-katzen-groesse-material-ratgeber", "keramik-trinkbrunnen-fur-katzen-hunde-609600"),     # Karte, Titel = Produkt
-    ("sommer-2026-must-haves-festival-strand-reise", "retro-polarisierte-sonnenbrille-616000"),  # «<li>💰 CHF 39.90</li>» unter «Polarisierte
+    ("sommer-2026-must-haves-festival-strand-reise", "retro-polarisierte-sonnenbrille-616000"),
+    ("polarisierte-sonnenbrillen-vorteile", "retro-polarisierte-sonnenbrille-616000"),   # Seite: «Retro Sonnenbrille … in 6 Farben» = Produkt (17.12.)
+    ("mini-tasche-crossbody-damen", "alltags-umhangetasche-selbst-gestalten"),          # Seite: Linktext «Alltags-Umhängetasche» = Produkt, POD-Preis ab 52.90  # «<li>💰 CHF 39.90</li>» unter «Polarisierte
     # Retro-Sonnenbrille mit UV-Schutz» (Unisex, Vintage = Produkt; gesichtet 17.12.2026, alter Preis wie in den Fällen oben)
 }
 # Bewusst NICHT freigegeben: uv400-polarisiert-sonnenbrillen-guide (Text beschreibt ein 5er-Set «CHF 7.98 pro Brille», Produkt ist eine Einzelbrille),
@@ -87,6 +95,8 @@ FREIGABE_SPRUNG = {
 # → alle drei am 17.12.2026 von Hand gelöst (Text auf belegte Produkte umgeschrieben; dropship/RATGEBER-PREISE-1712.md «Handfälle gelöst»).
 
 MAX_ABSTAND = 260
+CACHE_S = 1200   # --wache: Texte höchstens 20 min alt aus DOK_CACHE (die zweite Wache im Tageslauf lädt nicht neu)
+PAUSE = 1.0     # Sekunden vor dem frischen FR-Lesen (Shopify rechnet den Digest nach dem DE-Schreiben neu); Selbsttest setzt 0
 # Eigene Preiszeile (Listenzeile/Absatz, der NUR den Preis trägt: «💰 CHF 39.90», «💰 Nur CHF 49.90», «Preis: CHF 16.90») — nur sie wird dem
 # Produktabsatz darüber zugeordnet; ein Satz wie «ein Hut kostet CHF 19.90» bleibt ohne Produkt.
 PREISZEILE = re.compile(r"^[\W_]*(?:(?:nur|preis|prix|seulement|jetzt|aktuell|neu)[\W_]*)*$", re.I)
@@ -145,13 +155,15 @@ def _in_streich(html, pos, a):
 
 def finde(html):
     """Rein. → Liste von Funden {pos, ende, roh, zahl, ab, art, handle, z_start, z_ende, abschnitt}.
-    art: preis | summe | versand | vergleich | naeherung | ohne_link."""
+    art: preis | summe | versand | vergleich | naeherung | ohne_link | koll (Preis gehört zu einer Kollektionskarte: f["koll"] = Handle)."""
     funde = []
     abs_liste = abschnitte(html)
     links_je = []
     for (a, b, tag) in abs_liste:
         seg = html[a:b]
         links_je.append([(a + m.start(), a + m.end(), m.group(1).lower()) for m in LINK_RE.finditer(seg)])
+    kolls_je = [{m.group(1).lower() for m in KOLL_RE.finditer(html[a:b])} for (a, b, tag) in abs_liste]
+    kpos_je = [[a + m.start() for m in KOLL_RE.finditer(html[a:b])] for (a, b, tag) in abs_liste]
     for idx, (a, b, tag) in enumerate(abs_liste):
         seg = html[a:b]
         links = links_je[idx]
@@ -201,8 +213,13 @@ def finde(html):
                 verbraucht = vorher and any(g["pos"] >= vorher[-1][1] and g["art"] in ("preis", "naeherung", "ohne_link", "spanne")
                                             for g in funde if g["abschnitt"] == idx)
                 drin = [l for l in links if l[0] <= p < l[1]]
+                # Kollektionslink zwischen Produktlink und Preis (bzw. vor dem Preis, wenn das Produkt erst danach kommt): der Preis gehört
+                # zur Kollektion, nicht zum Produkt (17.12.: «die <a collections>Urban-Tasche</a> (ab CHF 31.50) und die <a products>Alltags…»)
+                koll_vor = [k for k in kpos_je[idx] if k < p and (not vorher or k >= vorher[-1][1])]
                 if drin:
                     f["handle"] = drin[0][2]             # Preis im Linktext: «<a …>Teleskop-Faszienrolle (ab CHF 39.90)</a>»
+                elif koll_vor:
+                    pass
                 elif vorher and len(zwischen) <= MAX_ABSTAND and not verbraucht and not SATZENDE.search(zwischen) \
                         and not BINDE_W.search(zwischen):
                     f["handle"] = vorher[-1][2]
@@ -231,8 +248,53 @@ def finde(html):
                         f["handle"] = links_je[j][0][2]
                 if f["handle"] is None and f["art"] == "preis":
                     f["art"] = "ohne_link"
+                    k = _koll_zuordnung(html, abs_liste, links_je, kolls_je, idx, seg, tag, nach)
+                    if k:
+                        f["art"], f["koll"] = "koll", k
             funde.append(f)
     return funde
+
+
+def _koll_zuordnung(html, abs_liste, links_je, kolls_je, idx, seg, tag, nach=""):
+    """Rein. Preis ohne Produktlink → Kollektions-Handle, wenn er auf einer Kollektionskarte steht (17.12.2026, Diffuser-Ratgeber: «<li>Preis:
+    CHF 49.90</li><li>👉 <a href=/collections/sub-aroma-diffuser>Hier ansehen</a></li>»): (a) eigener Abschnitt verlinkt genau EINE Kollektion
+    und kein Produkt und ist eine Karte (div) oder kurz (≤ KOLL_KURZ Zeichen); (b) Preiszeile/Zwischenüberschrift ohne Link, deren
+    Überschriften-Block genau EINE Kollektion und kein Produkt verlinkt. Sonst None."""
+    if links_je[idx] or VERSAND_W.search(nach[:30]):
+        return None                                  # «Ab CHF 50 liefern wir gratis» = Schwelle, keine Karte
+    if len(kolls_je[idx]) == 1:
+        if tag == "div" or len(_text(seg)) <= KOLL_KURZ:
+            return next(iter(kolls_je[idx]))
+        return None
+    if kolls_je[idx] or re.search(r"<a\b", seg, re.I):
+        return None
+    if not (tag in ("h2", "h3", "h4", "h5", "h6") or (tag in ("li", "p") and PREISZEILE.match(PREIS_RE.sub(" ", _text(seg))))):
+        return None
+    kopf = ("h1", "h2", "h3", "h4", "h5", "h6")
+    lo = idx
+    if tag not in kopf:
+        while lo > 0 and abs_liste[lo - 1][2] not in kopf:
+            lo -= 1
+        lo = max(0, lo - 1)
+    hi = idx + 1
+    while hi < len(abs_liste) and abs_liste[hi][2] not in kopf:
+        hi += 1
+    if any(links_je[j] for j in range(lo, hi)):
+        return None
+    ks = set().union(*(kolls_je[j] for j in range(lo, hi)))
+    return ks.pop() if len(ks) == 1 else None
+
+
+def urteil_koll(f, kinfo):
+    """Rein. Kollektionskarte: der Preis ist ein «ab»-Preis → wahr, wenn die Kollektion aktive Produkte hat und der Preis ≥ ihr kleinster
+    Preis ist. kinfo = {aktiv:int, min:float|None, preise:set} oder None → (ok, soll, grund, ab_einfuegen)."""
+    if kinfo is None:
+        return True, None, "kollektion fehlt", False     # tote Kollektionslinks prüfen andere Wächter
+    if not kinfo.get("aktiv") or kinfo.get("min") is None:
+        return False, None, "Kollektion ohne aktives Produkt", False
+    if f["zahl"] >= kinfo["min"] - 0.005:
+        return True, None, "ok", False
+    return False, kinfo["min"], "Kollektion ab %.2f" % kinfo["min"], not f["ab"]
 
 
 def urteil(f, info):
@@ -299,6 +361,25 @@ def bewerte(html, infos, artikel=None, lang="de"):
             if info and not (abs(f["zahl"] - info["min"]) < 0.005 and abs(f["bis"] - info["max"]) < 0.005):
                 abw.append((f, "spanne", None))
                 grenz.append((f, "Spanne %.2f–%.2f ≠ Shop %.2f–%.2f (nicht angefasst) «%s»" % (f["zahl"], f["bis"], info["min"], info["max"], f["kontext"])))
+            continue
+        if f["art"] == "koll":
+            kinfo = infos.get("koll:" + f["koll"])
+            ok, soll, grund, ab_ein = urteil_koll(f, kinfo)
+            if kinfo and kinfo.get("aktiv") and not any(abs(f["zahl"] - x) < 0.005 for x in kinfo.get("preise") or ()):
+                f["hinweis"] = "kein aktives Produkt in %s kostet genau %.2f" % (f["koll"], f["zahl"])
+            if ok:
+                continue
+            abw.append((f, grund, soll))
+            if soll is None:
+                grenz.append((f, "%s: %s — Karte von Hand prüfen" % (f["koll"], grund)))
+                continue
+            faktor = soll / f["zahl"] if f["zahl"] else 99
+            if faktor < SPRUNG[0] or faktor > SPRUNG[1]:
+                grenz.append((f, "%s: Kartenpreis %.2f, Kollektion ab %.2f (Faktor %.2f) — nicht angefasst" % (f["koll"], f["zahl"], soll, faktor)))
+                continue
+            st, en, txt = _ersatz(html, f, soll, ab_ein, lang)
+            aend.append((st, en, txt, "Kollektion %s %.2f → %s%.2f" % (f["koll"], f["zahl"], "ab " if ab_ein else "", soll), "koll:" + f["koll"],
+                         f["zahl"], soll, "preis"))
             continue
         if f["art"] == "naeherung" and f["handle"]:
             ok, soll, grund, _ = urteil(f, infos.get(f["handle"]))
@@ -374,71 +455,324 @@ def _gql():
 
 
 def artikel_laden(gql):
-    blogs = gql("{blogs(first:20){nodes{id handle}}}")["blogs"]["nodes"]
-    out = []
-    for b in blogs:
-        if b["handle"] not in BLOGS:
-            continue
-        cur = None
-        while True:
-            d = gql("query($id:ID!,$c:String){blog(id:$id){articles(first:50,after:$c){pageInfo{hasNextPage endCursor} "
-                    "nodes{id handle title body summary isPublished}}}}", {"id": b["id"], "c": cur})
-            a = d["blog"]["articles"]
-            for n in a["nodes"]:
-                n["blog"] = b["handle"]
+    """Alle Artikel der Blogs BLOGS. Oberste articles-Abfrage (250 je Seite, < 1 s) — die frühere Abfrage je Blog (articles unter blog, 50 je
+    Seite) brauchte gemessen 36 s für dieselben 360 Artikel (17.12.2026)."""
+    out, cur = [], None
+    while True:
+        d = gql("query($c:String){articles(first:250,after:$c){pageInfo{hasNextPage endCursor} nodes{id handle title body summary isPublished blog{handle}}}}",
+                {"c": cur})["articles"]
+        for n in d["nodes"]:
+            n["blog"] = (n.pop("blog") or {}).get("handle")
+            if n["blog"] in BLOGS:
                 out.append(n)
-            if not a["pageInfo"]["hasNextPage"]:
-                break
-            cur = a["pageInfo"]["endCursor"]
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
     return out
 
 
-def preise_laden(gql, handles):
+# ---------------------------------------------------------------- Seiten + Kollektionen (17.12.2026) — dieselben Regeln wie für Artikel
+# Ein «Dokument» = {typ: artikel|seite|kollektion, id, handle, blog (Blog-Handle bzw. «seite»/«kollektion»), titel, felder {body, summary},
+# fr {body_html|summary_html: {value, outdated}}}. Seiten: veröffentlicht, ohne internal-*. Kollektionen: published_status:published mit Text.
+FR_KEY = {"body": "body_html", "summary": "summary_html"}
+
+
+def seiten_laden(gql):
+    out, cur = [], None
+    while True:
+        d = gql("query($c:String){pages(first:250,after:$c){pageInfo{hasNextPage endCursor} nodes{id handle title body isPublished}}}", {"c": cur})["pages"]
+        out += [n for n in d["nodes"] if n["isPublished"] and not n["handle"].startswith("internal-")]
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
+    return out
+
+
+def kollektionen_laden(gql):
+    out, cur = [], None
+    while True:
+        d = gql('query($c:String){collections(first:250,after:$c,query:"published_status:published"){pageInfo{hasNextPage endCursor} '
+                "nodes{id handle title descriptionHtml}}}", {"c": cur})["collections"]
+        out += [n for n in d["nodes"] if (n.get("descriptionHtml") or "").strip()]
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
+    return out
+
+
+def fr_uebersetzungen(gql, ids):
+    """→ {gid: {key: {value, outdated}}} — NUR translations (schnell); translatableContent/digest kostet gemessen 4× mehr und wird erst beim
+    Schreiben frisch geholt (fr_laden)."""
+    out = {}
+    ids = list(ids)
+    for i in range(0, len(ids), 250):
+        d = gql('query($ids:[ID!]!){translatableResourcesByIds(resourceIds:$ids,first:250){nodes{resourceId translations(locale:"fr"){key value outdated}}}}',
+                {"ids": ids[i:i + 250]})
+        for n in d["translatableResourcesByIds"]["nodes"]:
+            out[n["resourceId"]] = {t["key"]: t for t in n["translations"] if t.get("value")}
+    return out
+
+
+def parallel(jobs):
+    """{name: callable} → {name: Ergebnis}; gleichzeitig (Netz-Wartezeit), Ausnahme wird weitergereicht."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, len(jobs))) as ex:
+        fut = {k: ex.submit(f) for k, f in jobs.items()}
+        return {k: f.result() for k, f in fut.items()}
+
+
+DOK_CACHE = "/tmp/ratgeber_dokumente_cache.json"   # Bündelung: beide Wachen im selben Tageslauf lesen die Texte nur einmal
+
+
+def cache_frisch(stand, jetzt, max_s, typen):
+    """Rein. Cache-Kopf {zeit, typen} → wiederverwendbar? (nur gleiche Typen, jünger als max_s, nicht aus der Zukunft)."""
+    return bool(stand) and max_s > 0 and sorted(stand.get("typen") or []) == sorted(typen) and 0 <= jetzt - float(stand.get("zeit") or 0) <= max_s
+
+
+def dokumente_laden(gql, typen=("artikel", "seite", "kollektion"), cache_s=0):
+    """→ Liste Dokumente (siehe oben) inkl. FR. Artikel, Seiten und Kollektionen werden gleichzeitig geladen. cache_s > 0 (nur --wache):
+    ein höchstens so alter Stand aus DOK_CACHE wird wiederverwendet und ein frisch geladener dort abgelegt (gemessen 17.12.: der Eimer der App
+    wird von anderen Motoren leer gehalten — dieselben 2051 Texte brauchten je nach Last 5 s oder 73 s). SCHARF lädt immer frisch."""
+    if cache_s > 0:
+        try:
+            st = json.load(open(DOK_CACHE))
+            if cache_frisch(st, time.time(), cache_s, typen):
+                return st["docs"]
+        except Exception:
+            pass
+    docs = _dokumente_laden(gql, typen)
+    if cache_s > 0:
+        try:
+            tmp = DOK_CACHE + ".%d" % os.getpid()
+            json.dump({"zeit": time.time(), "typen": list(typen), "docs": docs}, open(tmp, "w"), ensure_ascii=False)
+            os.replace(tmp, DOK_CACHE)
+        except Exception:
+            pass
+    return docs
+
+
+def _dokumente_laden(gql, typen):
+    jobs = {}
+    if "artikel" in typen:
+        jobs["artikel"] = lambda: artikel_laden(gql)
+    if "seite" in typen:
+        jobs["seite"] = lambda: seiten_laden(gql)
+    if "kollektion" in typen:
+        jobs["kollektion"] = lambda: kollektionen_laden(gql)
+    roh = parallel(jobs)
+    docs = []
+    for a in roh.get("artikel", []):
+        docs.append({"typ": "artikel", "id": a["id"], "handle": a["handle"], "blog": a["blog"], "titel": a.get("title"),
+                     "felder": {"body": a.get("body") or "", "summary": a.get("summary") or ""}, "roh": a})
+    for x in roh.get("seite", []):
+        docs.append({"typ": "seite", "id": x["id"], "handle": x["handle"], "blog": "seite", "titel": x.get("title"),
+                     "felder": {"body": x.get("body") or ""}, "roh": x})
+    for x in roh.get("kollektion", []):
+        docs.append({"typ": "kollektion", "id": x["id"], "handle": x["handle"], "blog": "kollektion", "titel": x.get("title"),
+                     "felder": {"body": x.get("descriptionHtml") or ""}, "roh": x})
+    ids = [d["id"] for d in docs]
+    teile = [ids[i:i + 250] for i in range(0, len(ids), 250)]
+    fr = {}
+    for teil in parallel({i: (lambda t=t: fr_uebersetzungen(gql, t)) for i, t in enumerate(teile)}).values():
+        fr.update(teil)
+    for d in docs:
+        d["fr"] = fr.get(d["id"], {})
+    return docs
+
+
+def schreiben(gql, doc, neu):
+    """neu = {feld: html} → (fehler|None, rueck {feld: html}). Kollektionen: NUR descriptionHtml (nie Regeln, Produkte, Titel)."""
+    if doc["typ"] == "artikel":
+        r = gql("mutation($id:ID!,$a:ArticleUpdateInput!){articleUpdate(id:$id,article:$a){article{body summary} userErrors{field message}}}",
+                {"id": doc["id"], "a": neu})["articleUpdate"]
+        return r["userErrors"] or None, (r.get("article") or {})
+    if doc["typ"] == "seite":
+        r = gql("mutation($id:ID!,$p:PageUpdateInput!){pageUpdate(id:$id,page:$p){page{body} userErrors{field message}}}",
+                {"id": doc["id"], "p": {"body": neu["body"]}})["pageUpdate"]
+        return r["userErrors"] or None, {"body": (r.get("page") or {}).get("body")}
+    if doc["typ"] == "kollektion":
+        assert set(neu) == {"body"}
+        r = gql("mutation($i:CollectionInput!){collectionUpdate(input:$i){collection{descriptionHtml} userErrors{field message}}}",
+                {"i": {"id": doc["id"], "descriptionHtml": neu["body"]}})["collectionUpdate"]
+        return r["userErrors"] or None, {"body": (r.get("collection") or {}).get("descriptionHtml")}
+    raise ValueError(doc["typ"])
+
+
+def _preise_teil(gql, teil, varianten=True):
+    """varianten=False: nur Preisspanne + Vergleichspreis-Spanne (≈ 3 Kostenpunkte je Produkt statt ≈ 100 mit variants(first:100) —
+    gemessen 17.12.: 695 Produkte mit Varianten = 28 s Drosselung, ohne < 3 s)."""
+    kopf = ",".join("$h%d:String!" % j for j in range(len(teil)))
+    var = "variants(first:100){nodes{price compareAtPrice}}" if varianten else ""
+    rumpf = " ".join("p%d:productByIdentifier(identifier:{handle:$h%d}){status priceRangeV2{minVariantPrice{amount} maxVariantPrice{amount}} "
+                     "compareAtPriceRange{minVariantCompareAtPrice{amount} maxVariantCompareAtPrice{amount}} %s}" % (j, j, var) for j in range(len(teil)))
+    d = gql("query(%s){%s}" % (kopf, rumpf), {"h%d" % j: h for j, h in enumerate(teil)})
     infos = {}
-    hs = sorted(handles)
-    for i in range(0, len(hs), BUENDEL):
-        teil = hs[i:i + BUENDEL]
-        kopf = ",".join("$h%d:String!" % j for j in range(len(teil)))
-        rumpf = " ".join("p%d:productByIdentifier(identifier:{handle:$h%d}){status priceRangeV2{minVariantPrice{amount} maxVariantPrice{amount}} "
-                         "variants(first:100){nodes{price compareAtPrice}}}" % (j, j) for j in range(len(teil)))
-        d = gql("query(%s){%s}" % (kopf, rumpf), {"h%d" % j: h for j, h in enumerate(teil)})
-        for j, h in enumerate(teil):
-            p = d.get("p%d" % j)
-            if not p:
-                infos[h] = None
-                continue
+    for j, h in enumerate(teil):
+        p = d.get("p%d" % j)
+        if not p:
+            infos[h] = None
+            continue
+        mn, mx = float(p["priceRangeV2"]["minVariantPrice"]["amount"]), float(p["priceRangeV2"]["maxVariantPrice"]["amount"])
+        cr = p.get("compareAtPriceRange") or {}
+        vg = {round(float((cr.get(k) or {}).get("amount") or 0), 2) for k in ("minVariantCompareAtPrice", "maxVariantCompareAtPrice")} - {0.0}
+        if varianten:
             vs = p["variants"]["nodes"]
-            infos[h] = {"status": p["status"], "min": float(p["priceRangeV2"]["minVariantPrice"]["amount"]),
-                        "max": float(p["priceRangeV2"]["maxVariantPrice"]["amount"]),
-                        "preise": {round(float(v["price"]), 2) for v in vs},
-                        "vergleich": {round(float(v["compareAtPrice"]), 2) for v in vs if v.get("compareAtPrice")}}
+            preise = {round(float(v["price"]), 2) for v in vs}
+            vg = {round(float(v["compareAtPrice"]), 2) for v in vs if v.get("compareAtPrice")}
+        else:
+            preise = {round(mn, 2), round(mx, 2)}
+        infos[h] = {"status": p["status"], "min": mn, "max": mx, "preise": preise, "vergleich": vg, "varianten": varianten}
     return infos
 
 
-def pruefen(gql):
-    arts = artikel_laden(gql)
-    handles = set()
-    for a in arts:
-        for feld in ("body", "summary"):
-            for f in finde(a.get(feld) or ""):
+def _koll_eins(gql, h, seiten=12):
+    """Kollektion → {aktiv, min, preise}: Produkte nach Preis aufsteigend (sortKey PRICE), blättern bis zum ersten ACTIVE (gemessen 17.12.:
+    in baby-kleinkind sind die 100 günstigsten alles Entwürfe); min = kleinster Preis der aktiven Produkte dieser Seite. None = gibt es nicht."""
+    cur, ps = None, []
+    for _ in range(seiten):
+        d = gql("query($h:String!,$c:String){collectionByIdentifier(identifier:{handle:$h}){products(first:250,after:$c,sortKey:PRICE){"
+                "pageInfo{hasNextPage endCursor} nodes{status priceRangeV2{minVariantPrice{amount}}}}}}", {"h": h, "c": cur})
+        c = d.get("collectionByIdentifier")
+        if not c:
+            return None
+        ps += [round(float(n["priceRangeV2"]["minVariantPrice"]["amount"]), 2) for n in c["products"]["nodes"] if n["status"] == "ACTIVE"]
+        if ps or not c["products"]["pageInfo"]["hasNextPage"]:
+            break
+        cur = c["products"]["pageInfo"]["endCursor"]
+    return {"aktiv": len(ps), "min": min(ps) if ps else None, "preise": set(ps)}
+
+
+def varianten_noetig(infos, textpreise):
+    """Rein. Handles, deren Variantenliste das Urteil entscheidet: ein Textpreis ist weder min noch max und liegt strikt dazwischen oder das
+    Produkt hat Vergleichspreise. Sonst genügt die Spanne (min/max/Vergleichsspanne) für dasselbe Urteil."""
+    return [h for h in sorted(textpreise) if infos.get(h) and any(
+        not (abs(z - infos[h]["min"]) < 0.005 or abs(z - infos[h]["max"]) < 0.005) and
+        (infos[h]["min"] < z < infos[h]["max"] or infos[h]["vergleich"]) for z in textpreise[h])]
+
+
+def preise_laden(gql, handles, kollektionen=(), textpreise=None):
+    """Produkt-Preise + Kollektions-Mindestpreise («koll:<h>»), Bündel gleichzeitig. Zweistufig: erst nur Spannen; Varianten (teuer) nur für
+    Produkte, bei denen ein Textpreis strikt zwischen min und max liegt (oder ein Vergleichspreis im Spiel ist) — nur dort entscheidet die
+    Variantenliste. textpreise = {handle: {zahl, …}}; None = für alle Varianten laden."""
+    hs, ks = sorted(handles), sorted(kollektionen)
+    jobs = {("p", i): (lambda t=hs[i:i + BUENDEL]: _preise_teil(gql, t, textpreise is None)) for i in range(0, len(hs), BUENDEL)}
+    jobs.update({("k", h): (lambda h=h: {"koll:" + h: _koll_eins(gql, h)}) for h in ks})
+    infos = {}
+    for teil in parallel(jobs).values() if jobs else []:
+        infos.update(teil)
+    if textpreise is not None:
+        nach = varianten_noetig(infos, textpreise)
+        for teil in parallel({i: (lambda t=nach[i:i + 10]: _preise_teil(gql, t, True)) for i in range(0, len(nach), 10)}).values():
+            infos.update(teil)
+    return infos
+
+
+def felder_je_dok(d):
+    """→ Liste (feld, sprache, html): DE-Felder und vorhandene FR-Übersetzungen derselben Felder."""
+    out = [(f, "de", h or "") for f, h in d["felder"].items()]
+    for f in d["felder"]:
+        t = d.get("fr", {}).get(FR_KEY[f])
+        if t and t.get("value"):
+            out.append(("fr_" + f, "fr", t["value"]))
+    return out
+
+
+def pruefen(gql, typen=("artikel", "seite", "kollektion"), cache_s=0):
+    docs = dokumente_laden(gql, typen, cache_s)
+    textpreise, kolls = {}, set()
+    for d in docs:
+        for feld, lang, html in felder_je_dok(d):
+            for f in finde(html):
                 if f["handle"]:
-                    handles.add(f["handle"])
-    infos = preise_laden(gql, handles)
+                    textpreise.setdefault(f["handle"], set()).update({f["zahl"], f.get("bis", f["zahl"])})
+                if f.get("koll"):
+                    kolls.add(f["koll"])
+    infos = preise_laden(gql, set(textpreise), kolls, textpreise)
     erg = []
-    for a in arts:
+    for d in docs:
         je = {}
-        for feld in ("body", "summary"):
-            html = a.get(feld) or ""
-            abw, grenz, aend = bewerte(html, infos, a["handle"])
-            je[feld] = (abw, grenz, aend)
-        erg.append((a, je))
-    return arts, infos, erg
+        for feld, lang, html in felder_je_dok(d):
+            je[feld] = bewerte(html, infos, d["handle"], lang)
+        erg.append((d, je))
+    return docs, infos, erg
 
 
 def fr_laden(gql, gid):
     d = gql('query($id:ID!){translatableResource(resourceId:$id){translatableContent{key value digest locale} translations(locale:"fr"){key value outdated}}}', {"id": gid})
     r = d.get("translatableResource") or {}
     return {c["key"]: c for c in r.get("translatableContent") or []}, {t["key"]: t for t in r.get("translations") or []}
+
+
+def nur_melden(d):
+    """Rechtliche/technische Seiten werden nie automatisch geschrieben (Befund = Hand), auch wenn die Regel eindeutig wäre."""
+    return d["typ"] == "seite" and d["handle"] in NUR_MELDEN_SEITEN
+
+
+def sicherung_schreiben(pfad, eintraege):
+    """Hängt Einträge an (je (id, wache) nur der ÄLTESTE Stand bleibt — der Rückweg führt zum Original)."""
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    alt = []
+    if os.path.exists(pfad):
+        try:
+            alt = json.load(open(pfad))
+        except Exception:
+            alt = []
+    bekannt = {(x["id"], x.get("wache", "")) for x in alt}
+    neu = [e for e in eintraege if (e["id"], e.get("wache", "")) not in bekannt]
+    json.dump(alt + neu, open(pfad, "w"), ensure_ascii=False, indent=1)
+    return len(neu)
+
+
+def zaehlen(erg):
+    """→ dict mit n_abw, n_dok, n_aend (DE+FR, ohne Nur-melden-Seiten), n_grenz, je_typ {typ: Dokumente mit Befund}."""
+    z = {"n_abw": 0, "n_dok": 0, "n_aend": 0, "n_grenz": 0, "je_typ": {}}
+    for d, je in erg:
+        b = sum(len(je[f][0]) for f in je)
+        z["n_abw"] += b
+        z["n_grenz"] += sum(len(je[f][1]) for f in je)
+        if not nur_melden(d):
+            z["n_aend"] += sum(len(je[f][2]) for f in je)
+        if b:
+            z["n_dok"] += 1
+            z["je_typ"][d["typ"]] = z["je_typ"].get(d["typ"], 0) + 1
+    return z
+
+
+def _typen_text(docs):
+    n = {}
+    for d in docs:
+        n[d["typ"]] = n.get(d["typ"], 0) + 1
+    return "%d Artikel, %d Seiten, %d Kollektionen" % (n.get("artikel", 0), n.get("seite", 0), n.get("kollektion", 0))
+
+
+def fr_schreiben(gql, d, je, bewerte_fr, vorher_fr):
+    """FR derselben Felder nachziehen: frische Übersetzung + frischer Digest holen, die Regel auf dem FRISCHEN FR-Text neu rechnen und
+    registrieren — nur wo FR existiert und vor dem Lauf nicht schon outdated war. bewerte_fr(html) → aend. → (registriert, ausgelassen)."""
+    if not any(je.get("fr_" + f, ((), (), ()))[2] for f in d["felder"]):
+        return 0, 0
+    time.sleep(PAUSE)
+    c, t = fr_laden(gql, d["id"])
+    regs, skip = [], 0
+    for f in d["felder"]:
+        key = FR_KEY[f]
+        if not je.get("fr_" + f, ((), (), ()))[2] or key not in t or key not in c:
+            continue
+        if (vorher_fr.get(key) or {}).get("outdated"):
+            print("FR %s [%s]: war schon vorher outdated — nicht registriert" % (d["handle"], key))
+            skip += 1
+            continue
+        aend = bewerte_fr(t[key]["value"])
+        if not aend:
+            continue
+        regs.append({"key": key, "value": anwenden(t[key]["value"], aend), "locale": "fr", "translatableContentDigest": c[key]["digest"]})
+    if regs:
+        rr = gql("mutation($id:ID!,$t:[TranslationInput!]!){translationsRegister(resourceId:$id,translations:$t){userErrors{field message} translations{key outdated}}}",
+                 {"id": d["id"], "t": regs})["translationsRegister"]
+        if rr["userErrors"]:
+            print("FR-FEHLER %s: %s" % (d["handle"], rr["userErrors"]))
+            return 0, skip + len(regs)
+        print("FR %s: %s registriert" % (d["handle"], ",".join(x["key"] for x in regs)))
+    return len(regs), skip
 
 
 def main():
@@ -449,95 +783,64 @@ def main():
     scharf = os.environ.get("SCHARF") == "1" and not wache
     try:
         gql = _gql()
-        arts, infos, erg = pruefen(gql)
+        docs, infos, erg = pruefen(gql, cache_s=CACHE_S if wache else 0)
     except Exception as e:
         print("RATGEBER-PREISE: unklar (%s)" % str(e)[:160])
         sys.exit(3)
-    n_abw = sum(len(je[f][0]) for _, je in erg for f in je)
-    n_art = sum(1 for _, je in erg if any(je[f][0] for f in je))
-    n_aend = sum(len(je[f][2]) for _, je in erg for f in je)
-    n_grenz = sum(len(je[f][1]) for _, je in erg for f in je)
+    z = zaehlen(erg)
     if wache:
-        if n_abw:
-            bsp = [a["handle"][:40] for a, je in erg if any(je[f][0] for f in je)][:3]
-            print("%s RATGEBER-PREISE: %d Abweichungen in %d von %d Artikeln (davon %d eindeutig korrigierbar, %d Grenzfälle) — z. B. %s · "
-                  "%s" % (WARN, n_abw, n_art, len(arts), n_aend, n_grenz, ", ".join(bsp),
-                  "SCHARF=1 python3 automation/ratgeber_preise_wache.py" if n_aend else "Grenzfälle von Hand: Text/Link prüfen (Liste: Trockenlauf)"))
+        if z["n_abw"]:
+            bsp = ["%s/%s" % (d["typ"][:5], d["handle"][:40]) for d, je in erg if any(je[f][0] for f in je)][:3]
+            print("%s RATGEBER-PREISE: %d Abweichungen in %d von %d Dokumenten (%s; DE+FR; davon %d eindeutig korrigierbar, %d Grenzfälle) — z. B. %s · %s"
+                  % (WARN, z["n_abw"], z["n_dok"], len(docs), ", ".join("%s %d" % kv for kv in sorted(z["je_typ"].items())), z["n_aend"], z["n_grenz"],
+                     ", ".join(bsp), "SCHARF=1 python3 automation/ratgeber_preise_wache.py" if z["n_aend"] else "Grenzfälle von Hand: Text/Link prüfen (Liste: Trockenlauf)"))
             sys.exit(2)
-        print("RATGEBER-PREISE: ok — %d Artikel, %d Produkte mit Preis im Text" % (len(arts), sum(1 for v in infos.values() if v)))
+        print("RATGEBER-PREISE: ok — %s (DE+FR), %d Produkte + %d Kollektionen mit Preis im Text"
+              % (_typen_text(docs), sum(1 for k, v in infos.items() if v and not k.startswith("koll:")),
+                 sum(1 for k, v in infos.items() if v and k.startswith("koll:"))))
         sys.exit(0)
-    for a, je in erg:
-        for feld in ("body", "summary"):
+    for d, je in erg:
+        for feld in je:
             abw, grenz, aend = je[feld]
             for x in aend:
-                print("ÄNDERN  %s/%s [%s] %s" % (a["blog"], a["handle"], feld, x[3]))
+                print("%s  %s/%s [%s] %s" % ("MELDEN" if nur_melden(d) else "ÄNDERN", d["blog"], d["handle"], feld, x[3]))
             for f, txt in grenz:
-                print("GRENZ   %s/%s [%s] %s | %s" % (a["blog"], a["handle"], feld, txt, f["kontext"]))
-    print("SUMME: %d Artikel, %d Abweichungen in %d Artikeln, %d eindeutige Änderungen, %d Grenzfälle%s"
-          % (len(arts), n_abw, n_art, n_aend, n_grenz, "" if scharf else " · TROCKEN (SCHARF=1 schreibt)"))
-    if not scharf or not n_aend:
+                print("GRENZ   %s/%s [%s] %s | %s" % (d["blog"], d["handle"], feld, txt, f["kontext"]))
+    for d, je in erg:
+        for feld, lang, html in felder_je_dok(d):
+            for f in finde(html):
+                if f.get("art") == "koll":
+                    kinfo = infos.get("koll:" + f["koll"]) or {}
+                    print("KARTE   %s/%s [%s] %s %.2f (Kollektion ab %s, %d aktive auf der ersten Preisseite)%s"
+                          % (d["blog"], d["handle"], feld, f["koll"], f["zahl"], kinfo.get("min"), kinfo.get("aktiv") or 0,
+                             "" if any(abs(f["zahl"] - x) < 0.005 for x in kinfo.get("preise") or ()) else " · kein Produkt zu genau diesem Preis"))
+    print("SUMME: %s, %d Abweichungen in %d Dokumenten, %d eindeutige Änderungen (DE+FR), %d Grenzfälle%s"
+          % (_typen_text(docs), z["n_abw"], z["n_dok"], z["n_aend"], z["n_grenz"], "" if scharf else " · TROCKEN (SCHARF=1 schreibt)"))
+    if not scharf or not z["n_aend"]:
         return
-    zu = [(a, je) for a, je in erg if je["body"][2] or je["summary"][2]]
-    os.makedirs(os.path.dirname(SICHERUNG), exist_ok=True)
-    vorher = []
-    for a, je in zu:
-        c, t = fr_laden(gql, a["id"])
-        vorher.append({"id": a["id"], "blog": a["blog"], "handle": a["handle"], "body": a["body"], "summary": a["summary"],
-                       "fr": {k: {"value": v["value"], "outdated": v["outdated"]} for k, v in t.items() if k in ("body_html", "summary_html")}})
-    alt = []
-    if os.path.exists(SICHERUNG):
-        try:
-            alt = json.load(open(SICHERUNG))
-        except Exception:
-            alt = []
-    bekannt = {x["id"] for x in alt}
-    json.dump(alt + [v for v in vorher if v["id"] not in bekannt], open(SICHERUNG, "w"), ensure_ascii=False, indent=1)
-    print("Sicherung: %s (%d Artikel)" % (os.path.relpath(SICHERUNG, REPO), len(vorher)))
+    zu = [(d, je) for d, je in erg if not nur_melden(d) and any(je[f][2] for f in je)]
+    for pfad, typen in ((SICHERUNG, ("artikel",)), (SICHERUNG_SEITEN, ("seite", "kollektion"))):
+        eintr = [{"wache": "preise", "typ": d["typ"], "id": d["id"], "blog": d["blog"], "handle": d["handle"], "felder": d["felder"],
+                  "fr": {k: {"value": v["value"], "outdated": v["outdated"]} for k, v in d["fr"].items() if k in FR_KEY.values()},
+                  "zeit": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())} for d, je in zu if d["typ"] in typen]
+        if eintr:
+            print("Sicherung: %s (+%d)" % (os.path.relpath(pfad, REPO), sicherung_schreiben(pfad, eintr)))
     fr_ok = fr_skip = 0
-    for a, je in zu:
-        neu = {}
-        for feld, key in (("body", "body"), ("summary", "summary")):
-            if je[feld][2]:
-                neu[key] = anwenden(a[feld] or "", je[feld][2])
-        r = gql("mutation($id:ID!,$a:ArticleUpdateInput!){articleUpdate(id:$id,article:$a){article{id body summary} userErrors{field message}}}",
-                {"id": a["id"], "a": neu})["articleUpdate"]
-        if r["userErrors"]:
-            print("FEHLER %s: %s" % (a["handle"], r["userErrors"]))
-            continue
-        rueck = r["article"]
-        if any((rueck[k] or "") != v for k, v in neu.items()):
-            # Shopify normalisiert HTML evtl. — prüfen, ob die neuen Preise drin stehen
-            print("HINWEIS %s: Rücklese weicht im HTML ab (Normalisierung)" % a["handle"])
-        # FR nachziehen
-        time.sleep(1.0)
-        c, t = fr_laden(gql, a["id"])
-        regs = []
-        for feld, key in (("body", "body_html"), ("summary", "summary_html")):
-            if not je[feld][2] or key not in t:
+    for d, je in zu:
+        neu = {f: anwenden(d["felder"][f], je[f][2]) for f in d["felder"] if je.get(f) and je[f][2]}
+        if neu:
+            fehler, rueck = schreiben(gql, d, neu)
+            if fehler:
+                print("FEHLER %s/%s: %s" % (d["typ"], d["handle"], fehler))
                 continue
-            if t[key]["outdated"]:
-                was_outdated = next((v["fr"].get(key, {}).get("outdated") for v in vorher if v["id"] == a["id"]), None)
-                if was_outdated:
-                    print("FR %s [%s]: war schon vorher outdated — nicht registriert" % (a["handle"], key))
-                    fr_skip += 1
-                    continue
-            fr_neu, gemacht, fehlend = fr_nachziehen(t[key]["value"], je[feld][2], infos, a["handle"])
-            if fehlend:
-                print("FR %s [%s]: nicht wiedergefunden %s — nicht registriert" % (a["handle"], key, fehlend))
-                fr_skip += 1
-                continue
-            regs.append({"key": key, "value": fr_neu, "locale": "fr", "translatableContentDigest": c[key]["digest"]})
-        if regs:
-            rr = gql("mutation($id:ID!,$t:[TranslationInput!]!){translationsRegister(resourceId:$id,translations:$t){userErrors{field message} translations{key outdated}}}",
-                     {"id": a["id"], "t": regs})["translationsRegister"]
-            if rr["userErrors"]:
-                print("FR-FEHLER %s: %s" % (a["handle"], rr["userErrors"]))
-                fr_skip += 1
-            else:
-                fr_ok += len(regs)
-                print("FR %s: %s registriert" % (a["handle"], ",".join(x["key"] for x in regs)))
-        print("GESCHRIEBEN %s/%s: %d Änderungen" % (a["blog"], a["handle"], len(je["body"][2]) + len(je["summary"][2])))
-    print("FERTIG: %d Artikel geschrieben, FR %d Felder registriert, %d FR-Felder ausgelassen" % (len(zu), fr_ok, fr_skip))
+            for k, v in neu.items():
+                if (rueck.get(k) or "") != v:
+                    print("HINWEIS %s [%s]: Rücklese weicht im HTML ab (Normalisierung) — Nachlauf --wache prüft" % (d["handle"], k))
+        ok, skip = fr_schreiben(gql, d, je, lambda h: bewerte(h, infos, d["handle"], "fr")[2], d["fr"])
+        fr_ok += ok
+        fr_skip += skip
+        print("GESCHRIEBEN %s/%s: %d Änderungen" % (d["blog"], d["handle"], sum(len(je[f][2]) for f in je)))
+    print("FERTIG: %d Dokumente geschrieben, FR %d Felder registriert, %d FR-Felder ausgelassen" % (len(zu), fr_ok, fr_skip))
 
 
 # ---------------------------------------------------------------- Selbsttest
@@ -712,6 +1015,84 @@ def selbsttest():
     gleich("«Preis:» zählt als Preiszeile", [x[3] for x in bewerte('<p><a href="/products/herrenuhr">Uhr</a></p><ul>\n<li><strong>Preis:</strong> CHF 39.90'
                                                                    '</li>\n</ul>', infos)[2]], ["herrenuhr 39.90 → 45.90"])
 
+    # 17.12.2026 Seiten + Kollektionen: Kollektionskarten (echter Fall Diffuser-Ratgeber), Kollektionslink zwischen Produkt und Preis
+    # (echter Fall Seite mini-tasche-crossbody-damen), «Spar 20 CHF» (Seite reise-packliste-1-woche), Schwelle neben Kollektion (Artikel
+    # geschenke-unter-30-franken-2026), Nur-melden-Seiten, Kollektion schreibt nur descriptionHtml, FR mit frischem Digest
+    K = lambda mn, n=5, pr=(): {"aktiv": n, "min": mn, "preise": set(pr)}
+    diff = ('<h3>1. 🔥 Flame Diffuser</h3><p>Der TikTok-Liebling.</p><ul>\n<li>\n<strong>Vorteile:</strong> 7 Farben</li>\n<li>\n'
+            '<strong>Preis:</strong> CHF 49.90</li>\n<li>👉 <a href="/collections/sub-aroma-diffuser">Hier ansehen</a>\n</li>\n</ul><h3>2. Weiter</h3>')
+    gleich("Karte erkannt", [(f["art"], f.get("koll")) for f in finde(diff)], [("koll", "sub-aroma-diffuser")])
+    gleich("Karte ≥ min ok (Diffuser: Kollektion ab 12.90)", bewerte(diff, {"koll:sub-aroma-diffuser": K(12.90)}), ([], [], []))
+    a, g, ae = bewerte(diff, {"koll:sub-aroma-diffuser": K(54.90)})
+    gleich("Karte < min → «ab min»", "<strong>Preis:</strong> ab CHF 54.90</li>" in anwenden(diff, ae), True)
+    a, g, ae = bewerte(diff, {"koll:sub-aroma-diffuser": K(None, 0)})
+    gleich("Kollektion ohne aktives Produkt → Grenzfall", (len(a), len(g), ae), (1, 1, []))
+    a, g, ae = bewerte(diff, {"koll:sub-aroma-diffuser": K(149.90)})
+    gleich("Karte: grosser Sprung → Grenzfall", (len(g), ae), (1, []))
+    gleich("Karte ab-Preis ≥ min ok", bewerte('<div><div>Diffuser</div><div>ab CHF 19.90</div><a href="/collections/d">Ansehen</a></div>',
+                                                {"koll:d": K(17.90)})[0], [])
+    gleich("Karte div erkannt", [f.get("koll") for f in finde('<div><div>Diffuser</div><div>CHF 9.90</div><a href="/collections/d">Ansehen</a></div>')], ["d"])
+    lang_txt = '<p>In unserer <a href="/collections/d">Auswahl</a> ' + "steht viel " * 15 + 'und manches kostet CHF 9.90 oder mehr.</p>'
+    gleich("Fliesstext mit Kollektionslink: keine Karte", [f["art"] for f in finde(lang_txt)], ["ohne_link"])
+    gleich("Zwei Kollektionen im Block: keine Karte", [f["art"] for f in finde('<h3>X</h3><ul><li>Preis: CHF 9.90</li><li><a href="/collections/a">A</a>'
+                                                                              '</li><li><a href="/collections/b">B</a></li></ul>')], ["ohne_link"])
+    schwelle = '<p>In unserer <a href="/collections/hype-jetzt">Trend-Kollektion</a> steht viel. Ab CHF 50 liefern wir gratis.</p>'
+    gleich("Schwelle neben Kollektion ≠ Karte", [f.get("koll") for f in finde(schwelle)], [None])
+    tasche = ('<p>Zwei Modelle: die <a href="/collections/sub-taschen">Urban-Umhängetasche</a> (ab CHF 31.50) und die '
+              '<a href="/products/alltags-umhangetasche-selbst-gestalten">Alltags-Umhängetasche</a> (ab CHF 27.50).</p>')
+    gleich("Kollektionslink vor dem Preis: Preis nicht dem Produkt danach", [(f["zahl"], f["handle"]) for f in finde(tasche)],
+           [(31.50, None), (27.50, "alltags-umhangetasche-selbst-gestalten")])
+    gleich("Kollektionslink zwischen Produkt und Preis", [f["handle"] for f in finde('<p>Die <a href="/products/x">X</a> und die '
+                                                                                    '<a href="/collections/y">Y-Auswahl</a> ab CHF 12.90</p>')], [None])
+    gleich("«Spar 20 CHF» ist kein Kartenpreis", [f["art"] for f in finde('<h2>🎁 Bundle-Tipp</h2><p>Spar 20 CHF mit unserem '
+                                                                           '<a href="/collections/sub-reise">Travel-Set Premium</a></p>')], ["vergleich"])
+    gleich("Nur-melden: Impressum", (nur_melden({"typ": "seite", "handle": "impressum"}), nur_melden({"typ": "artikel", "handle": "impressum"}),
+                                     nur_melden({"typ": "seite", "handle": "faq"})), (True, False, False))
+    ae1 = [(0, 1, "x", "d", "h", 1, 2, "preis")]
+    z = zaehlen([({"typ": "seite", "handle": "impressum"}, {"body": ([1], [], ae1)}), ({"typ": "kollektion", "handle": "k"}, {"body": ([1], [], ae1)})])
+    gleich("Seiten nur melden: Befund zählt, Änderung nicht", (z["n_abw"], z["n_aend"], z["je_typ"]), (2, 1, {"seite": 1, "kollektion": 1}))
+    gleich("Cache frisch", cache_frisch({"zeit": 1000, "typen": ["artikel", "seite"]}, 1500, 1200, ("seite", "artikel")), True)
+    gleich("Cache alt / andere Typen / Zukunft / aus", [cache_frisch({"zeit": 1000, "typen": ["artikel"]}, 2300, 1200, ("artikel",)),
+                                                       cache_frisch({"zeit": 1000, "typen": ["artikel"]}, 1100, 1200, ("artikel", "seite")),
+                                                       cache_frisch({"zeit": 9000, "typen": ["artikel"]}, 1100, 1200, ("artikel",)),
+                                                       cache_frisch({"zeit": 1000, "typen": ["artikel"]}, 1100, 0, ("artikel",))], [False] * 4)
+    gleich("FR-Feld wird mitgeprüft", [x[0] for x in felder_je_dok({"felder": {"body": "a"}, "fr": {"body_html": {"value": "b"}, "title": {"value": "t"}}})],
+           ["body", "fr_body"])
+    gleich("Varianten nur wo nötig", varianten_noetig({"a": {"min": 10, "max": 20, "vergleich": set()}, "b": {"min": 10, "max": 20, "vergleich": set()},
+                                                       "c": {"min": 10, "max": 10, "vergleich": {15.0}}}, {"a": {10.0, 20.0}, "b": {15.0}, "c": {12.0}}), ["b", "c"])
+    gesendet = []
+
+    def fake(q, v=None):
+        gesendet.append((q, v))
+        if "collectionUpdate" in q:
+            return {"collectionUpdate": {"collection": {"descriptionHtml": v["i"]["descriptionHtml"]}, "userErrors": []}}
+        if "translatableResource(" in q:
+            return {"translatableResource": {"translatableContent": [{"key": "body_html", "value": "neu", "digest": "frisch"}],
+                                             "translations": [{"key": "body_html", "value": "<p>X CHF 9.90</p>", "outdated": True}]}}
+        if "translationsRegister" in q:
+            return {"translationsRegister": {"userErrors": [], "translations": []}}
+        raise AssertionError(q)
+    dk = {"typ": "kollektion", "id": "gid://shopify/Collection/1", "handle": "k", "felder": {"body": "<p>a</p>"}, "fr": {}}
+    schreiben(fake, dk, {"body": "<p>b</p>"})
+    gleich("Kollektion: nur id + descriptionHtml", (sorted(gesendet[-1][1]["i"]), "collectionUpdate" in gesendet[-1][0]), (["descriptionHtml", "id"], True))
+    try:
+        schreiben(fake, dk, {"body": "x", "summary": "y"})
+        gleich("Kollektion: fremdes Feld abgelehnt", False, True)
+    except AssertionError:
+        gleich("Kollektion: fremdes Feld abgelehnt", True, True)
+    global PAUSE
+    PAUSE = 0
+    gesendet.clear()
+    je = {"body": ([], [], []), "fr_body": ([1], [], [(0, 1, "", "", "", 0, 0, "preis")])}
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        r1 = fr_schreiben(fake, dk, je, lambda h: [(h.find("9.90"), h.find("9.90") + 4, "8.90")], {})[0]
+        reg = gesendet[-1][1]["t"][0]
+        r2 = fr_schreiben(fake, dk, je, lambda h: [(0, 1, "x")], {"body_html": {"outdated": True}})
+    gleich("FR: mit frischem Digest registriert", (r1, reg["translatableContentDigest"], reg["value"]), (1, "frisch", "<p>X CHF 8.90</p>"))
+    gleich("FR: vorher outdated → nicht registriert", r2, (0, 1))
+
     # Mutationsprobe: jede Schutzregel wird einzeln ausgeschaltet → mindestens ein Kanarienvogel muss fallen
     if os.environ.get("RP_MUTATION") != "1" and not fehler:
         import subprocess
@@ -754,6 +1135,24 @@ def selbsttest():
              '(abs_liste[j][2] in ("li", "ul", "ol", "p", "h2") or (abs_liste[j][2] == "(nach)"'),
             ("Preiszeile: 2 Produkte ok", 'if j >= 0 and abs_liste[j][2] == "p" and len({l[2] for l in links_je[j]}) == 1',
              'if j >= 0 and abs_liste[j][2] == "p" and len({l[2] for l in links_je[j]}) >= 1'),
+            ("Karten-Zuordnung aus", 'k = _koll_zuordnung(html, abs_liste, links_je, kolls_je, idx, seg, tag, nach)', 'k = None'),
+            ("Karte: min egal", 'if f["zahl"] >= kinfo["min"] - 0.005:', 'if True:'),
+            ("Karte: leere Kollektion ok", 'if not kinfo.get("aktiv") or kinfo.get("min") is None:\n        return False', 'if False:\n        return False'),
+            ("Karte: Länge egal", 'KOLL_KURZ = 140', 'KOLL_KURZ = 99999'),
+            ("Karte: Schwelle danach egal", 'if links_je[idx] or VERSAND_W.search(nach[:30]):', 'if links_je[idx]:'),
+            ("Karte: Sprung egal", 'if faktor < SPRUNG[0] or faktor > SPRUNG[1]:', 'if False:'),
+            ("Karte: zwei Kollektionen ok", 'return ks.pop() if len(ks) == 1 else None', 'return ks.pop() if ks else None'),
+            ("Kollektion zwischen egal", 'elif koll_vor:\n                    pass', 'elif False:\n                    pass'),
+            ("«spar» kein Vergleich", '|\\bspar\\b|', '|'),
+            ("Nur-melden aus", 'return d["typ"] == "seite" and d["handle"] in NUR_MELDEN_SEITEN', 'return False'),
+            ("Kollektion schreibt Titel mit", '{"i": {"id": doc["id"], "descriptionHtml": neu["body"]}}', '{"i": {"id": doc["id"], "descriptionHtml": neu["body"], "title": "x"}}'),
+            ("Kollektion: Feldprüfung aus", 'assert set(neu) == {"body"}', 'pass'),
+            ("FR outdated egal", 'if (vorher_fr.get(key) or {}).get("outdated"):', 'if False:'),
+            ("FR alter Digest", '"translatableContentDigest": c[key]["digest"]', '"translatableContentDigest": "alt"'),
+            ("FR-Feld nicht geprüft", 'out.append(("fr_" + f, "fr", t["value"]))', 'pass'),
+            ("Cache ohne Alter", 'and 0 <= jetzt - float(stand.get("zeit") or 0) <= max_s', ''),
+            ("Cache ohne Typ-Prüfung", 'and sorted(stand.get("typen") or []) == sorted(typen)', ''),
+            ("Varianten nie nachgeladen", '(infos[h]["min"] < z < infos[h]["max"] or infos[h]["vergleich"]) for z in textpreise[h])]', 'False for z in textpreise[h])]'),
             ("Preiszeile: Kollektion ok", 'and not re.search(r"/collections/(?![\\w\\-]+/products/)", html[abs_liste[j][0]:abs_liste[j][1]]):\n                        f["handle"] = links_je[j][0][2]',
              ':\n                        f["handle"] = links_je[j][0][2]'),
         ]

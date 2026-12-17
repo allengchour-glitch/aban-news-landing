@@ -63,6 +63,7 @@ CACHE = os.path.join(REPO, "dropship", "_uhren_wasser_cj.json")
 # 17.12.: zusätzlich eine Zeile je CJ-Abfrage (sofort geschrieben) — ein Neustart mitten im Lauf verliert nichts mehr
 CJ_LEDGER = os.path.join(REPO, "dropship", "_uhren_wasser_cj.tsv")
 SICHER_DIR = os.path.join(REPO, "dropship", "_uhren_wasser_vor_1612")
+VORHER_JSONL = os.path.join(REPO, "dropship", "uhren-wasser-" + time.strftime("%d%m", time.gmtime()), "vorher.jsonl")
 LEDGER = os.path.join(REPO, "dropship", "_uhren_wasser_1612.tsv")
 BERICHT = os.path.join(REPO, "dropship", "UHREN-WASSER-1612.md")
 EXPORT = os.environ.get("UHREN_EXPORT", "/tmp/uhren_wasser_export.jsonl")
@@ -445,10 +446,46 @@ def lesen(pfad):
     return [P[i] for i in ordnung]
 
 
+_K2_LETZT = [0.0]
+
+
+def cj_konto2(url):
+    """17.12.: CJ-Zusatzkonto 2 (/tmp/cj_konten_token.json['2'], 50k Punkte/Tag, product/query 1000/Tag — wie cj_specs_backfill CJ_KONTO=2).
+    Eigener Takt (≥ 1,5 s), nicht cj_takt (das gehört dem Hauptkonto, dessen Punkte die Grind-Runner leeren). None = nicht erreicht.
+    SystemExit bei 16900500 (Punkte leer) — der Lauf stoppt dann die Abfragen und plant mit dem, was da ist."""
+    import urllib.request
+    import urllib.error
+    from cj_stecker_pruefen import CTX
+    tk = json.load(open("/tmp/cj_konten_token.json"))["2"]["accessToken"]
+    for i in range(6):
+        warte = _K2_LETZT[0] + 1.5 - time.time()
+        if warte > 0:
+            time.sleep(warte)
+        _K2_LETZT[0] = time.time()
+        try:
+            d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"CJ-Access-Token": tk}), context=CTX, timeout=40).read())
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(3 + 3 * i); continue
+            return None
+        except Exception:  # noqa: BLE001
+            time.sleep(2 + 2 * i); continue
+        if d.get("code") == 1600200 or "QPS" in str(d.get("message", "")):
+            time.sleep(3 + 3 * i); continue
+        if d.get("code") == 16900500:
+            raise SystemExit("PAUSE: CJ-Konto 2 Punkte erschoepft (16900500)")
+        return d
+    return None
+
+
 def cj_abfragen(p):
-    """→ Zustand-dict, {'art':'keine', 'grund':'nicht gefunden'} oder None (nicht erreicht → kein Urteil)."""
+    """→ Zustand-dict, {'art':'keine', 'grund':'nicht gefunden'} oder None (nicht erreicht → kein Urteil).
+    CJ_KONTO=2 → Zusatzkonto (cj_konto2), sonst Hauptkonto über cj_takt."""
     from cj_sku import abfrage
-    from cj_stecker_pruefen import cj
+    if os.environ.get("CJ_KONTO") == "2":
+        cj = cj_konto2
+    else:
+        from cj_stecker_pruefen import cj
     for sku in p.get("skus") or []:
         a = abfrage(sku)
         if not a:
@@ -489,6 +526,9 @@ def schreiben(p, neu):
                                         "seo": {"title": (p.get("seo") or {}).get("title") or "", "description": (p.get("seo") or {}).get("description") or ""}}):
         return "übersprungen: seit dem Export verändert"
     json.dump(vorher, open(os.path.join(SICHER_DIR, f"{nr}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    os.makedirs(os.path.dirname(VORHER_JSONL), exist_ok=True)
+    with open(VORHER_JSONL, "a", encoding="utf-8") as f:   # 17.12.: zusätzlich eine Zeile je Schreibvorgang (Tagessicherung)
+        f.write(json.dumps(dict(vorher, zeit=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), ensure_ascii=False) + "\n")
     r = gql(M_U, {"p": {"id": gid, "title": neu["title"], "descriptionHtml": neu["descriptionHtml"],
                         "seo": {"title": neu["seo"]["title"], "description": neu["seo"]["description"]}}})["productUpdate"]
     if r["userErrors"]:
@@ -588,7 +628,11 @@ def lauf(argv):
         for p in warten:
             if n >= max_cj:
                 break
-            z = cj_abfragen(p); n += 1
+            try:
+                z = cj_abfragen(p); n += 1
+            except SystemExit as e:  # 17.12.: CJ-Punkte leer (16900500) — Abfragen stoppen, Gefundenes trotzdem planen/schreiben
+                print(f"  CJ-Abfragen gestoppt nach {n}: {e}", flush=True)
+                break
             if z is None:
                 continue
             cache[p["id"]] = z

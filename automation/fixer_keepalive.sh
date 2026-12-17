@@ -2807,6 +2807,8 @@ fi
   # Cache dropship/_uhren_wasser_cj.json). Täglich: eigener Bulk der aktiven Uhren, bis 150 CJ-Abfragen (cj_takt), schreibt nur sauber
   # planbare Produkte (Sicherung dropship/_uhren_wasser_vor_1612/, Rücklesen), Rest im Bericht dropship/UHREN-WASSER-1612.md.
   # Der Importer (cj_copy_prompt.mjs wasserSicher, gleiche Regeldatei) lässt neue Uhren gar nicht erst mit Wasseraussage herein.
+  # 17.12.: CJ_KONTO=2 (Zusatzkonto, eigener Takt) — das Hauptkonto war um 18 UTC leer (16900500), der alte Lauf brach dann ganz ab;
+  # jetzt stoppt ein leeres Konto nur die Abfragen (Plan/Schreiben laufen weiter), jede Antwort steht sofort in dropship/_uhren_wasser_cj.tsv.
   UWB=/tmp/uhren_wasser_beleg.log
   if [ -f "$REPO/automation/uhren_wasser_beleg.py" ]; then
     ALTER=$(( $(date +%s) - $(stat -c %Y "$UWB" 2>/dev/null || echo 0) ))
@@ -2815,7 +2817,7 @@ fi
       ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_uhren_wasser.lock; flock -n 9 || exit 0; \
           echo \"START \$(date -u +%FT%TZ) (Aufseher)\"; \
           timeout 600 python3 automation/uhren_wasser_beleg.py --selbsttest \
-            && CJ=1 SCHARF=1 timeout 3600 python3 automation/uhren_wasser_beleg.py --lauf --max-cj 150 --deckel 300 2>&1 | tail -8; \
+            && CJ=1 CJ_KONTO=2 SCHARF=1 timeout 3600 python3 automation/uhren_wasser_beleg.py --lauf --max-cj 150 --deckel 300 2>&1 | tail -8; \
           echo \"FERTIG \$(date -u +%FT%TZ)\"" >> "$UWB" 2>&1 9>&- & )
       echo "$(date -u +%H:%M) uhren-wasser (täglich)"
     fi

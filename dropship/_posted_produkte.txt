@@ -1204,3 +1204,5 @@ slug:herren-uhr-mit-automatikwerk
 slug:bildreel-rizinusol-wickel-wiederverwendbar-bauch-nacken
 pid:16592643817863
 slug:rizinusol-wickel-wiederverwendbar-bauch-nacken
+pid:15504196338049
+slug:herren-langarmhemd-im-retro-look
