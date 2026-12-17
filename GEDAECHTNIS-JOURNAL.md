@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 · 🔎 CJ-Suchliste leer → 87 geprüfte Saison-/Lückenbegriffe; Dubletten-Vergleich wortreihenfolge-fest
+
+Die Ampel CJ-QUEUE stand auf 0 offenen Aufträgen. Der Bauer lieferte 104 Begriffe mit gemessenen Lücken (Partnerring 0, Pulswärmer 0, Whiteboard 0 …). Der unabhängige Prüfer strich 17 davon: 11 sinngleiche Dubletten, 4 Netz-/Akkugeräte und 2 sperrige Teile. Die Fristen für Valentinstag und Fasnacht zog er auf den 15.01. bzw. 10.01. vor. 87 Begriffe stehen jetzt in der Queue, Bericht `dropship/CJ-QUEUE-1712.md`.
+**Lehre:** Wörter normieren genügt nicht. «shoe rack stackable» und «stackable shoe rack» rutschten durch. `queue_auffuellen.norm()` sortiert jetzt die Wörter und lässt Füllwörter weg (Kanarien im Selbsttest). Teilmengen wie «pilates ring circle» gegen «pilates ring» bleiben Prüferarbeit.
+Eimer im Neustart-Stoss nachgemessen: 3 Minuten nach dem Neustart 1996–1999 von 2000, also frei. Folgeaufgabe 14 ist damit für den Neustart-Fall erledigt.
+
 ## 2026-12-17 · 🧾 HS-Codes + Herkunft CN für die 50 DE-Produkte gesetzt
 
 613 Varianten der 50 Produkte (Tag markt-de-test) tragen jetzt einen 6-stelligen HS-Code und das Herkunftsland CN (`inventoryItem.harmonizedSystemCode` / `countryCodeOfOrigin`). Liste: `dropship/de-test-1712/hs_codes_50.tsv`; Sicherungen: `sicherung/hs_vorher.json` (Bauer) und `hs_vorher_pruefer.json` (Prüfer). Der unabhängige Prüfer hat Bild für Bild 4 Codes korrigiert: ein Hemd mit Kragen ist kein T-Shirt (6205), «Zopfmuster» war ein Übersetzungsfehler für gewebten Stoff (6204.43), CJ nannte Pailletten-Stoff «Denim» (6204.33), und ein Sommer-Cape ist 6110.30, nicht Mantel 6102. Nachgemessen: live 0 Abweichungen zur TSV. Ungeprüfte Produkte blieben unberührt.
@@ -23266,6 +23272,9 @@ Tiefe über Neustarts hinweg weiter statt jedes Mal die erschöpften Top-Seiten 
 (Verbatim aus CLAUDE.md verschoben am 21.09.2026 — dort steht jetzt die Kurzfassung.)
 
 ## 📚 Index-Archiv: zwei Einzeilen vom 24.11.2026 (🎄🔋 🖼️, aus CLAUDE.md verschoben am 26.11.2026)
+
+(Verschoben 17.12.2026 aus CLAUDE.md, verbatim:)
+- 2026-12-16 · 💱 **Preis-Benchmark (Merchant «price competitiveness», alle Seiten, 468 Angebote): 343 über 1,25×, nur 8 Varianten senkbar (Benchmark×1,1, Boden = max(EK+8, Verlustschutz), Wertleiter), 339 nicht konkurrenzfähig (Boden > Benchmark, fast nur Fortura) nur gemeldet; 294 Fortura liegen mit der Paketpauschale 16.22 ab 01.04.2027 unter dem Boden.** `dropship/PREIS-BENCHMARK-1612.md`
 
 ### 📚 Index-Archiv: eine Einzeile vom 16.12.2026 (aus CLAUDE.md verschoben am 17.12.2026 03:10 UTC)
 - 2026-12-16 · 🚁 **`cj_sku_import.mjs` nur aus dem Repo-Wurzelverzeichnis starten: aus `automation/` ignoriert er `_text_vorgaben.json` (Groq-Text, Typ «Schmuck») und schreibt das Ledger nach `automation/dropship/`. CJ hat keine Teile für unsere Kamera-Drohnen; nur 3 FPV-Teile angelegt.** `dropship/DROHNEN-ERSATZTEILE-1612.md`

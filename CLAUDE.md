@@ -460,6 +460,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-17 · 🔎 **CJ-Suchliste leer → 87 geprüfte Begriffe (Saison bis 31.01., gemessene Lücken). Queue-Dubletten jetzt unabhängig von Wortreihenfolge und Füllwörtern (`queue_auffuellen.norm`).** `dropship/CJ-QUEUE-1712.md`
 - 2026-12-17 · 📱 **Kollektionskopf am Handy schlank (K1): Preis der ersten Karte im ersten Bildschirm 0/10 → 9/10 (390×844 mit Cookie-Banner), Desktop pixelgleich; Marke LX-KOLLKOPF-HANDY-1712, Messgerät `kollektion_erster_bildschirm.mjs`, Wachen KOLLKOPF-HANDY + ENTWURF-404 (5 Entwurf-Weiterleitungen). Nachmessung 31.12.** `dropship/VERKAUFSKLASSE-1712.md`
 - 2026-12-17 · ⌚ **Uhren-Wasser fertig: 624 wartende Uhren über CJ-Zusatzkonto 2 geprüft (Hauptkonto leer), 630 geschrieben, Wache UHREN-WASSER ok 2'262/2'262; Uhrenarmband ≠ Uhr (Regel `zubehoer`); leeres CJ-Konto stoppt nur die Abfragen, nicht den Lauf.** `dropship/UHREN-WASSER-1712.md`
 - 2026-12-17 · 🖼️ **Merchant «Bild zu klein» (65 lebende Angebote, 4 CJ-Importe vom selben Morgen): CJ-Farbbilder < 250 px; Tageslauf kam zu spät → Importer-Nachlauf `lib/variantenbild_nachlauf.mjs` + stündlich `variantenbild_500.py --frisch 30`; Ampel MERCHANT-SPERREN zählt lebend getrennt von tot (`merchant_sperren_klassen.py`).** `dropship/MERCHANT-1712.md`
@@ -475,7 +476,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🏠 **Startseite (HYPD-Hebel 5): 138 von 158 Bildern ohne alt → 2 (nur JS-Vorlagen), onpage 84,5→87,5; Lazy/LCP stimmten schon, Reihen haben 4–8 sichtbare Karten (nichts gekürzt). HTML-Masse liegt NICHT in der Section (25 %), sondern in der Handy-Menü-Schublade (394 KB, 708 Links, jede Seite) = nächster Hebel. Marke `LX-STARTSEITE-SCHLANK-1612`.** `dropship/STARTSEITE-SCHLANK-1612.md`
 - 2026-12-16 · ⌚ **Uhren-Seiten (7 mit Shopping-Klicks, 0 Warenkörbe): Einleitung = was + 2 belegte Gründe + 10–20 Werktage China + Rückgabe, Faktenblock direkt darunter, Wassersatz aus `uhren_wasser_beleg`, Unbelegtes raus (Gangreserve 40 h, Faltschliesse, Kratzfestigkeit), Box/Kette auf Bildern ≠ Packliste benannt, Alt-Texte je Ausführung, FR Executive neu. Nachmessung ab 23.12.** `dropship/UHREN-SEITEN-1612.md`
 - 2026-12-16 · 🖼️ **Hauptbild ≠ Produkt: 301 Top-Seiten gesichtet, 29 Treffer (Rückseite/Detail/Overlay/Masse), 27 umsortiert, 2× `hauptbild-pruefen`; Wache HAUPTBILD-SICHT, Urteil braucht Sitzung.** `dropship/HAUPTBILD-1612.md`
-- 2026-12-16 · 💱 **Preis-Benchmark (Merchant «price competitiveness», alle Seiten, 468 Angebote): 343 über 1,25×, nur 8 Varianten senkbar (Benchmark×1,1, Boden = max(EK+8, Verlustschutz), Wertleiter), 339 nicht konkurrenzfähig (Boden > Benchmark, fast nur Fortura) nur gemeldet; 294 Fortura liegen mit der Paketpauschale 16.22 ab 01.04.2027 unter dem Boden.** `dropship/PREIS-BENCHMARK-1612.md`
 
 
 

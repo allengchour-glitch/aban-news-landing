@@ -43,10 +43,16 @@ ZUBEHOER = re.compile(r"\b(set|holder|bottle|jar|grinder|maker|machine|brush|bru
 FORM = re.compile(r"^[a-z0-9][a-z0-9\- ]{3,60}$")
 
 
+FUELL = {"with", "for", "and", "the", "a", "an", "of", "in", "to"}
+
+
 def norm(t):
     t = re.sub(r"[-_/]+", " ", str(t or "").lower())
     t = re.sub(r"[^a-z0-9 ]+", "", t)
-    return " ".join(w[:-1] if (len(w) > 3 and w.endswith("s") and not w.endswith("ss")) else w for w in t.split())
+    # 17.12.2026: Wortreihenfolge und Füllwörter egal («hot water bottle knitted cover» = «hot water bottle with knitted cover»,
+    # «stackable shoe rack» = «shoe rack stackable»); der Prüfer fand 4 solche Dubletten, die der alte Vergleich durchliess.
+    woerter = [w[:-1] if (len(w) > 3 and w.endswith("s") and not w.endswith("ss")) else w for w in t.split()]
+    return " ".join(sorted(w for w in woerter if w not in FUELL))
 
 
 def verlauf(pfad=None, heute=None):
@@ -139,6 +145,9 @@ def selbsttest():
         pruefe("#ohne-treffer jung zählt", norm("mace weapon") in b, True)
         pruefe("#ohne-treffer alt (> 120 T) zählt nicht", norm("old term gadget") in b, False)
         pruefe("offene Zeile zählt", norm("wax seal stamp kit") in b, True)
+        pruefe("Wortreihenfolge egal", norm("stackable shoe rack") == norm("shoe rack stackable"), True)
+        pruefe("Füllwort egal", norm("hot water bottle knitted cover") == norm("hot water bottle with knitted cover"), True)
+        pruefe("anderes Wort bleibt verschieden", norm("shoe rack stackable") == norm("shoe box stackable"), False)
         pruefe("Plural/Bindestrich-Gleichheit", norm("Ceramic Candle-Holders set") == norm("ceramic candle holder set"), True)
         kand = [
             {"term": "search:Heated Eyelash Curler", "kategorie": "Beauty", "prio": 2},

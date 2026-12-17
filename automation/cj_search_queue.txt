@@ -1332,3 +1332,91 @@
 #done search:2027 planner agenda
 #ohne-treffer 2026-12-17 search:drone carrying case
 #ohne-treffer 2026-12-17 search:drone landing pad foldable
+# 2026-12-17 queue_auffuellen.py: 87 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
+search:padded ski bag travel
+search:snowboard bag padded
+search:ski goggle case
+search:kids ski socks
+search:inflatable snow tube
+search:ski wall mount rack
+search:snowboard leash
+search:ski glove liners
+search:snow leg gaiters waterproof
+search:sled tow rope
+search:metal whistle lanyard
+search:wooden maracas pair
+search:hand clapper noisemaker
+search:led light up glasses
+search:sequin bucket hat
+search:light up foam sticks
+search:heart shaped photo album
+search:couple bookmark set
+search:heart neon sign led
+search:couple pillowcase set
+search:open when envelopes letters
+search:crystal ball music box
+search:scratch off date ideas poster
+search:couple socks matching
+search:led photo clip string lights
+search:love wooden plaque sign
+search:matching couple hoodies
+search:heart shaped trinket dish
+search:couple rings adjustable
+search:promise ring set
+search:heart lock bracelet
+search:birthstone heart necklace
+search:initial letter necklace gold
+search:key and lock necklace couple
+search:heart anklet
+search:his and hers bracelets
+search:cufflinks gift set men
+search:lovers knot necklace
+search:men tungsten ring
+search:anti burst exercise ball
+search:adjustable ankle weights
+search:ab wheel with knee mat
+search:wobble balance board
+search:push up handles
+search:hand grip strengthener
+search:cork yoga block
+search:weighted smart hula hoop
+search:core slider discs
+search:gym bag shoe compartment
+search:magnetic dry erase board
+search:cork board tiles
+search:dry erase wall calendar
+search:desk calendar 2027
+search:undated daily planner
+search:document file organizer
+search:under sink organizer
+search:space saving hangers
+search:wooden cord organizer box
+search:knitted wrist warmers
+search:fingerless gloves knitted
+search:wool socks women
+search:radiator reflector foil
+search:thermal blackout curtains
+search:heated car seat cushion
+search:window draft seal tape
+search:chunky knit blanket
+search:knitted loop scarf
+search:fleece lined mittens
+search:faux fur mittens
+search:puffer vest men
+search:packable puffer jacket
+search:fleece lined beanie
+search:cable knit headband
+search:knitted balaclava hood
+search:winter boots men waterproof
+search:sherpa lined denim jacket
+search:fleece lined jeans women
+search:bedside caddy organizer
+search:weighted sleep mask
+search:bed sheet holder straps
+search:duvet cover clips
+search:birth flower necklace
+search:mama letter necklace
+search:mother daughter necklace set
+search:pressed flower frame
+search:flower ceramic jewelry dish
+search:satin robe women
