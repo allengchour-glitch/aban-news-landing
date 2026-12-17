@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-17 18:45 UTC · 🔋 #1067 (Eigenbestellung Powerbank): Engine stand, weil 1 Shop-Variante 12 CJ-Varianten gegenüberstand
+
+Die Engine meldete «12 CJ-Varianten, Shop ohne Variante, manuell prüfen». Belegte Zuordnung in `dropship/_cj_varianten_zuordnung.tsv`: Das Hauptbild zeigt eine weisse Powerbank, der Text verspricht 20'000 mAh, also CJ White-20000 MA (vid 2602090642331603000). Danach angelegt: LX1067 SD2612171843250653400, $17.98, Bezahlung über das Guthaben ($129.76) durch den Betreiber.
+**Befund (Klasse für die nächste Runde):** Das Produkt sagt «Erhältlich in Schwarz, Weiss, Pink, Lila», bietet aber keine Auswahl an, und bei CJ kosten die drei Kapazitäten verschieden viel. Ein-Varianten-Shopprodukte mit mehreren CJ-Varianten zählen und Varianten oder Zuordnungstabelle nachziehen; dazu einen Wächter bauen.
+
 ## 2026-12-17 · 🎥 TikTok @valeridoesai: Wan 2.2 lokal mit ComfyUI-MCP (Betreiber-Link)
 
 Inhalt laut Videotext: Wan 2.2 ist ein Open-Source-Videomodell, das lokal läuft. Über ein ComfyUI-MCP-Plugin plant Claude die Szenen und fügt die Clips zusammen; die Anleitung liegt bei getguides.vercel.app. Die Seite war blockiert, der Text kam per curl aus dem Seiten-JSON (oEmbed liefert keinen Titel).
