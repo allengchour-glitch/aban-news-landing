@@ -363,3 +363,4 @@
 2026-12-17T09:02:50Z	up290min	DAUERZUSTAND	min645	med665	max678	von2000	Etikette arbeitet (Boden)	3Skripte	cj_category_fill,cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-17T09:23:06Z	up310min	DAUERZUSTAND	min1973	med1999	max1999	von2000	frei	3Skripte	auswahl_nachruesten,cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-17T09:44:24Z	up332min	DAUERZUSTAND	min1875	med1956	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
+2026-12-17T10:04:44Z	up352min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	3Skripte	cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher

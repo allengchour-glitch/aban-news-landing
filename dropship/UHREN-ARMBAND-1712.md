@@ -85,3 +85,67 @@ vorher umformuliert, einer fiel im Trockenlauf auf und wurde ersetzt). FR: keine
   `kategorie_wache.py`/`produkttyp_aus_kategorie.mjs` haben schon `(?<!uhr)`, verpassen aber «Uhr mit Holzarmband» – nicht angefasst.
 
 Zurück (nur unveränderte Produkte): `SCHARF=1 python3 automation/uhren_titel_armband.py --zurueck`.
+
+## Rest 17.12. (Prüfer-Befunde)
+
+Urteile mit Beleg (CJ-Name über CJ-Konto 2, Kontaktbogen aller 42 Hauptbilder): `dropship/uhren-armband-1712/plan_rest.json`, Sicherung
+`dropship/uhren-armband-1712/rest_vorher.jsonl` (63 Zeilen). Lauf `python3 automation/uhren_titel_armband.py --rest` (Trockenlauf), `SCHARF=1 … --rest`
+(unter `/tmp/lock_produkttext.lock`, Rücklesen je Produkt), zurück: `SCHARF=1 … --rest --zurueck` (nur unveränderte). FR: keines der 65 betroffenen
+Produkte hat eine FR-Übersetzung.
+
+**Messung (neue Regel auf dem Bulk-Export vor dem Lauf → nach dem Lauf):** Zubehör mit Tag uhren oder Google «Watches» 28 → 0, Wand-/Tischuhren unter
+uhren/Google «Watch…» 9 → 0, Uhr-Titel mit Google «Watch Bands» 4 → 0. Wächter nachher: `UHREN-TITEL: ok — 3384 Produkte der Uhren-Familie, jede Uhr
+mit Uhr-Wort, kein Uhrenzubehör und keine Wand-/Tischuhr unter Tag uhren oder Google Watches (Tracker 40, bekannte Ausnahmen 12)`.
+SCHARF: 63 Urteile, 61 sofort zurückgelesen, 2 meldeten beim Sofort-Rücklesen eine Abweichung; der Trockenlauf danach: 63 «gleich» (alle Felder inkl.
+Beschreibung, SEO, Google-Kategorie).
+
+| Klasse | Produkte | was |
+|---|---:|---|
+| Uhrenarmband | 13 | Tag uhren/uhr/such-smartband weg, `sort-uhrenarmbaender-smartwatch`, Google «Watch Bands» (Woll-Armband für Apple Watch, Armbanduhren-Ersatzband, Pixel-, Boho-, Harz-, Nylon-, Leder-, Diamant-, Milanaise-Bänder) |
+| Zubehör | 14 | Tag uhren weg, falsche Armband-/Uhren-Sortiertags weg; Gehäuse/Hüllen → `sort-smartwatch-zubehoer` + «Watch Accessories», Ladegeräte → `sort-smartwatch-zubehoer` + «Power Adapters & Chargers», Zifferblätter/Innenring/Kronenschutz → «Watch Accessories», Quarz-Uhrwerk → «Clock Parts» |
+| Raumuhr | 9 | Wand-, Küchen-, Tisch-, Schreibtischuhren: Tag uhren/uhr/kategorie-uhr weg, `sort-wanduhren-tischuhren` (+`kat-wanduhren` Küchenuhr), Typ «Uhren» → «Gadget» (wie 21 der 35 Raumuhren der Kollektion; raus aus der Kollektion `uhren`), Google «Wall Clocks»/«Desk & Shelf Clocks» |
+| Uhr / Smartwatch | 6 | Google «Watch Bands» → «Watches» (Luminous Quarz-Uhr, Männer-Armbanduhr, Multi-Armband-Kit = Smartwatch «SIM WATCH PRO-X23» laut Bild/Packliste) |
+| nur Text | 21 | erster Satz nannte die Uhr «Armband» (10 Uhren) bzw. «Smart-Armband» (11 Smartwatches): Substantiv + Pronomen chirurgisch auf «Uhr»/«Smartwatch», nichts Neues |
+
+Titel nur, wo irreführend (5, Dubletten-Abfrage vorher):
+- «Schwarzes Design-Uhrwerk» → «Leuchtende Herren-Quarzuhr mit Silikonarmband, 45 × 34 mm» (CJ «Men's … Luminous Fashion Watch», Packliste «Watch*1», 45X34MM) — eine Uhr, kein Uhrwerk.
+- «Magnetischer Uhrenhalter» → «Magnetisches kabelloses Ladegerät für Smartwatch» (Packliste «Wireless charger x1»), erster Satz mit.
+- «Quarz-Uhrwerk» → «Quarz-Uhrwerk für Wand- und Tischuhren» (CJ «quartz clock movement», Bild: Zeiger 67/108 mm).
+- «Sport-Smartwatch für Herren, 50 mm, TPU-Armband» → «Digitale Herren-Sportuhr, 50 mm, TPU-Armband» (CJ «Student Electronic Sport Watch», keine Smart-Funktion im Datenblatt, Bild: Digitaluhr) — Tag uhren dazu.
+- #36 «Smartwatch mit EKG- und Temperaturmessung» → «Smartwatch mit Hauttemperatur-Messung und AMOLED-Display» (EKG stammt aus dem CJ-Namen «Smart Bracelet ECG Non-invasive Blood Glucose …»), SEO mit, Text «Das Smart Armband» → «Die Smartwatch».
+
+Texte: #104 «Metallgehäuse-Armband» → «Metall-Schutzgehäuse», «Armband.» → «Gehäuse.», «Armbandgrössen» → «Gehäusegrössen»; Tags
+`sort-armbaender-metall-edelstahl`, `sort-uhrenarmbaender`, `sort-uhrenarmbaender-smartwatch` weg, `sort-smartwatch-zubehoer` dazu.
+«Smartwatch MK18»: erster Absatz beschrieb ein Zubehör-Armband → «Die MK18 ist eine Smartwatch mit Glasdisplay und TPU-Armband …» (CJ-Datenblatt
+«Screen material: glass», Bild Smartwatch), der Satz «Das Armband lässt sich einfach anbringen …» fiel weg. #113 «Körpertemperatur» → «Hauttemperatur»
+(Importer-Regel: nie Körpertemperatur). «3-in-1 Ladestation mit Uhr» (Typ Elektronik, Google stand auf «Watches») → «Power Adapters & Chargers»,
+`kategorie-uhr`/`uhr` weg.
+
+**Regel (data/uhren_titel_regel.json, Python + `lib/uhren_titel.mjs` gleich):** Kopf = Titel bis zum ersten Trenner (mit/für/aus/…, –, Komma, ·).
+Zubehör-Wort im Kopf gewinnt über das Uhr-Wort, wenn (a) der Kopf kein Uhr-Wort hat, der Titel aber eines («Zifferblatt für Automatikuhr»,
+«Woll-Armband … passend für Apple Watch»), (b) es im selben Wort nach dem Uhr-Wort steht («Armbanduhren-Ersatzband», «Uhrgehäuse», «Quarz-Uhrwerk»,
+«Uhrenkronenschutz») oder (c) englisches «watch» als Bestimmungswort davor steht («Apple Watch Schutzhülle», «iWatch Armband») — ausser
+«Sport-Armband» (= das Gerät: «GPS Smartwatch Bluetooth Sport-Armband»). Ein deutsches Uhr-Kompositum als eigenes Wort davor bleibt Uhr
+(«Herrenarmbanduhr Stahlgehäuse Automatik Silikonarmband», «Armbanduhr Herren … Zifferblatt»). Neue Klasse **raumuhr** (Wand-/Tisch-/Küchenuhr,
+Wecker; «Sanda … Wecker Multifunktionsuhr» bleibt Uhr). «Smartwatch Multi-Armband-Kit» = Uhr (`uhr_set`). Neue Titel mit medizinischem Messwert
+(EKG/ECG/Blutdruck/Blutzucker/Glukose …) sperrt `titel_erlaubt()` in `--plan` und `--rest` (gleiche Liste wie MESSWORT in `cj_copy_prompt.mjs`;
+der Importer schneidet sie dort schon mit messSicher — die Lücke war der Bestandslauf).
+
+**Wächter UHREN-TITEL** jetzt vier Befunde: W1 Zubehör-Titel mit Tag uhren ODER Google «Watches», W2 wie bisher, W3 Raumuhr mit Tag uhren oder
+Google «Watch…», W4 Uhr-Titel mit Google «Watch Bands/Accessories». Ausnahmen aus `plan.json` + `plan_rest.json` «offen» (GPS-Smartwatch,
+«Smartwatch Three-in-One Sportarmband» = Gerät). Selbsttest: 88 Titel-, 26 CJ-, 17 Import-Kanarien + Wächter-/Rest-Ziele; `--mutationen` 24/24
+gefangen (neu: Kopf-Zweige a/b/c, Sport-Armband-Ausnahme, uhr_set, CJ-«for», W1-Google, W3, W4, Messwort, Textstelle genau 1×, Raumuhr-Tags).
+`lib/uhren_titel_test.mjs` 159/159.
+
+**Importer (Quelle):** `cjArt` griff mit `cj_smart` vor Band/Zubehör → «Strap For Smart Watch», «Silicone Strap Compatible With Smart Watch 8»,
+«Protective Case For Smart Watch» galten als Gerät und behielten Tag uhren. Jetzt: Smart-Wort nur hinter «for/compatible/applicable/suitable/fit»
+und davor ein Band-/Zubehörwort → Band/Zubehör; «Smart Band 8 Fitness Tracker», «Smart Bracelet … Heart Rate» bleiben Gerät (Kanarien).
+`uhrenTags` nimmt Raumuhren aus der Uhren-Gruppe den Tag uhren/kategorie-uhr. `cat_tags.mjs`: Wand-/Tisch-/Küchenuhr und Wecker bekamen `uhr` +
+`schmuck` (→ Kollektion herrenuhren-schmuck), und «Tischuhr» bekam `schuhe` («ti-schuh-r») — beides behoben, 9 neue Kanarien, beide Mutationen rot.
+
+**Offen (nicht angefasst):**
+- «Armbanduhr-Accessoire mit Metallgehäuse» (Zubehör: Gehäuse + Band ohne Uhr) — Titel blieb (vage, nicht falsch), die Beschreibung nennt aber
+  «rundes Zifferblatt» und «Blick auf das Uhrwerk» aus dem CJ-Datenblatt; Text eigene Frage.
+- «Smartwatch Three-in-One Sportarmband» (CJ «F26 Smart Watch Headset Three-in-one»): Gerät, Titel unklar; Datenblatt nennt Blutdruck — Text prüfen.
+- `kategorie-uhr` bleibt auf Bändern/Zubehör (Kollektion `sub-uhren`), wie im ersten Lauf; Typ «Uhren» bleibt bei Bändern/Zubehör.
+- Tag `koerpertemperaturmessung` an #36 (kein Kollektions-Treffer, unsichtbar) blieb.
