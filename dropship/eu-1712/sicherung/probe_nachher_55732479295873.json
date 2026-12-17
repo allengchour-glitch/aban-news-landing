@@ -1,0 +1,560 @@
+{
+ "loc_DE": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_AT": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_FR": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_CH": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_LI": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "LI",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "LI",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "variant": "gid://shopify/ProductVariant/55732479295873",
+ "cart_DE": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "0.0",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 0
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": []
+     },
+     "buyerIdentity": {
+      "countryCode": "DE"
+     }
+    },
+    "userErrors": [],
+    "warnings": [
+     {
+      "code": "MERCHANDISE_OUT_OF_STOCK",
+      "message": "Das Produkt 'Rosenquarz Gua Sha Set' ist bereits ausverkauft."
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDg0NTc5NDEzNzcs\nInZhcmlhbnRfaWQiOjU1NzMyNDc5Mjk1ODczLCJpZCI6ImI0OTU5ZmU5LTgz\nMzAtNGE3NC1hYjhhLWQwYjQzYzE5OGQ2MCIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjI0LjkwIiwicHJlc2VudG1lbnRfcHJpY2UiOjAuMCwicXVhbnRpdHki\nOjAsInRpdGxlIjoiUm9zZW5xdWFyeiBHdWEgU2hhIFNldCIsInByb2R1Y3Rf\ndGl0bGUiOiJSb3NlbnF1YXJ6IEd1YSBTaGEgU2V0IiwidmFyaWFudF90aXRs\nZSI6bnVsbCwidmVuZG9yIjoiTHV4ZVN0eWxlIiwicHJvZHVjdF90eXBlIjoi\nQmVhdXR5LVRvb2xzIiwic2t1IjoiTFgtMjEtUk9TRU5RVUFSWi1HVUEtU0hB\nLVNFVCIsInVybCI6IlwvcHJvZHVjdHNcL3Jvc2VucXVhcnotZ3VhLXNoYS1z\nZXQ/dmFyaWFudD01NTczMjQ3OTI5NTg3MyIsInVudHJhbnNsYXRlZF9wcm9k\ndWN0X3RpdGxlIjoiUm9zZW5xdWFyeiBHdWEgU2hhIFNldCIsInVudHJhbnNs\nYXRlZF92YXJpYW50X3RpdGxlIjpudWxsLCJ2aWV3X2tleSI6IjU1NzMyNDc5\nMjk1ODczOjA0OWM3OGEyMWI2MjhiNDY2ZjBmZjM0Y2UyNjMzYjNiIn1dfQ==\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "cart_AT": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "0.0",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 0
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": []
+     },
+     "buyerIdentity": {
+      "countryCode": "AT"
+     }
+    },
+    "userErrors": [],
+    "warnings": [
+     {
+      "code": "MERCHANDISE_OUT_OF_STOCK",
+      "message": "Das Produkt 'Rosenquarz Gua Sha Set' ist bereits ausverkauft."
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDg0NTc5NDEzNzcs\nInZhcmlhbnRfaWQiOjU1NzMyNDc5Mjk1ODczLCJpZCI6Ijc0OWM4NTgyLTk5\nODUtNDFiNi04M2E3LWY1Mzg4ODZlN2IwOSIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjI0LjkwIiwicHJlc2VudG1lbnRfcHJpY2UiOjAuMCwicXVhbnRpdHki\nOjAsInRpdGxlIjoiUm9zZW5xdWFyeiBHdWEgU2hhIFNldCIsInByb2R1Y3Rf\ndGl0bGUiOiJSb3NlbnF1YXJ6IEd1YSBTaGEgU2V0IiwidmFyaWFudF90aXRs\nZSI6bnVsbCwidmVuZG9yIjoiTHV4ZVN0eWxlIiwicHJvZHVjdF90eXBlIjoi\nQmVhdXR5LVRvb2xzIiwic2t1IjoiTFgtMjEtUk9TRU5RVUFSWi1HVUEtU0hB\nLVNFVCIsInVybCI6IlwvcHJvZHVjdHNcL3Jvc2VucXVhcnotZ3VhLXNoYS1z\nZXQ/dmFyaWFudD01NTczMjQ3OTI5NTg3MyIsInVudHJhbnNsYXRlZF9wcm9k\ndWN0X3RpdGxlIjoiUm9zZW5xdWFyeiBHdWEgU2hhIFNldCIsInVudHJhbnNs\nYXRlZF92YXJpYW50X3RpdGxlIjpudWxsLCJ2aWV3X2tleSI6IjU1NzMyNDc5\nMjk1ODczOjA0OWM3OGEyMWI2MjhiNDY2ZjBmZjM0Y2UyNjMzYjNiIn1dfQ==\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "cart_FR": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "0.0",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 0
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": []
+     },
+     "buyerIdentity": {
+      "countryCode": "FR"
+     }
+    },
+    "userErrors": [],
+    "warnings": [
+     {
+      "code": "MERCHANDISE_OUT_OF_STOCK",
+      "message": "Das Produkt 'Rosenquarz Gua Sha Set' ist bereits ausverkauft."
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDg0NTc5NDEzNzcs\nInZhcmlhbnRfaWQiOjU1NzMyNDc5Mjk1ODczLCJpZCI6IjNmOWI0OTk0LTVk\nNDMtNDRhZi1iZjZkLTgwZjEyYzFiZjYxMSIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjI0LjkwIiwicHJlc2VudG1lbnRfcHJpY2UiOjAuMCwicXVhbnRpdHki\nOjAsInRpdGxlIjoiUm9zZW5xdWFyeiBHdWEgU2hhIFNldCIsInByb2R1Y3Rf\ndGl0bGUiOiJSb3NlbnF1YXJ6IEd1YSBTaGEgU2V0IiwidmFyaWFudF90aXRs\nZSI6bnVsbCwidmVuZG9yIjoiTHV4ZVN0eWxlIiwicHJvZHVjdF90eXBlIjoi\nQmVhdXR5LVRvb2xzIiwic2t1IjoiTFgtMjEtUk9TRU5RVUFSWi1HVUEtU0hB\nLVNFVCIsInVybCI6IlwvcHJvZHVjdHNcL3Jvc2VucXVhcnotZ3VhLXNoYS1z\nZXQ/dmFyaWFudD01NTczMjQ3OTI5NTg3MyIsInVudHJhbnNsYXRlZF9wcm9k\ndWN0X3RpdGxlIjoiUm9zZW5xdWFyeiBHdWEgU2hhIFNldCIsInVudHJhbnNs\nYXRlZF92YXJpYW50X3RpdGxlIjpudWxsLCJ2aWV3X2tleSI6IjU1NzMyNDc5\nMjk1ODczOjA0OWM3OGEyMWI2MjhiNDY2ZjBmZjM0Y2UyNjMzYjNiIn1dfQ==\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "cart_CH": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "29.8",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 1
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": [
+       {
+        "deliveryOptions": [
+         {
+          "title": "Standard",
+          "estimatedCost": {
+           "amount": "4.9",
+           "currencyCode": "CHF"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "buyerIdentity": {
+      "countryCode": "CH"
+     }
+    },
+    "userErrors": [],
+    "warnings": []
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDg0NTc5NDEzNzcs\nInZhcmlhbnRfaWQiOjU1NzMyNDc5Mjk1ODczLCJpZCI6ImUzNWRkYWE4LTIz\nOTUtNDE1Ni04MzI3LTZhMmU3NzI3YTljYSIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjI0LjkwIiwicHJlc2VudG1lbnRfcHJpY2UiOjI0LjksInF1YW50aXR5\nIjoxLCJ0aXRsZSI6IlJvc2VucXVhcnogR3VhIFNoYSBTZXQiLCJwcm9kdWN0\nX3RpdGxlIjoiUm9zZW5xdWFyeiBHdWEgU2hhIFNldCIsInZhcmlhbnRfdGl0\nbGUiOm51bGwsInZlbmRvciI6Ikx1eGVTdHlsZSIsInByb2R1Y3RfdHlwZSI6\nIkJlYXV0eS1Ub29scyIsInNrdSI6IkxYLTIxLVJPU0VOUVVBUlotR1VBLVNI\nQS1TRVQiLCJ1cmwiOiJcL3Byb2R1Y3RzXC9yb3NlbnF1YXJ6LWd1YS1zaGEt\nc2V0P3ZhcmlhbnQ9NTU3MzI0NzkyOTU4NzMiLCJ1bnRyYW5zbGF0ZWRfcHJv\nZHVjdF90aXRsZSI6IlJvc2VucXVhcnogR3VhIFNoYSBTZXQiLCJ1bnRyYW5z\nbGF0ZWRfdmFyaWFudF90aXRsZSI6bnVsbCwidmlld19rZXkiOiI1NTczMjQ3\nOTI5NTg3MzowNDljNzhhMjFiNjI4YjQ2NmYwZmYzNGNlMjYzM2IzYiJ9XX0=\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "cart_LI": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "39.8",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 1
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": [
+       {
+        "deliveryOptions": [
+         {
+          "title": "Standard Liechtenstein",
+          "estimatedCost": {
+           "amount": "14.9",
+           "currencyCode": "CHF"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "buyerIdentity": {
+      "countryCode": "LI"
+     }
+    },
+    "userErrors": [],
+    "warnings": []
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDg0NTc5NDEzNzcs\nInZhcmlhbnRfaWQiOjU1NzMyNDc5Mjk1ODczLCJpZCI6IjcxMTZjYTM3LWNl\nNTQtNGY1NC1iODdjLTY5YzFkYjcwZDZmNyIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjI0LjkwIiwicHJlc2VudG1lbnRfcHJpY2UiOjI0LjksInF1YW50aXR5\nIjoxLCJ0aXRsZSI6IlJvc2VucXVhcnogR3VhIFNoYSBTZXQiLCJwcm9kdWN0\nX3RpdGxlIjoiUm9zZW5xdWFyeiBHdWEgU2hhIFNldCIsInZhcmlhbnRfdGl0\nbGUiOm51bGwsInZlbmRvciI6Ikx1eGVTdHlsZSIsInByb2R1Y3RfdHlwZSI6\nIkJlYXV0eS1Ub29scyIsInNrdSI6IkxYLTIxLVJPU0VOUVVBUlotR1VBLVNI\nQS1TRVQiLCJ1cmwiOiJcL3Byb2R1Y3RzXC9yb3NlbnF1YXJ6LWd1YS1zaGEt\nc2V0P3ZhcmlhbnQ9NTU3MzI0NzkyOTU4NzMiLCJ1bnRyYW5zbGF0ZWRfcHJv\nZHVjdF90aXRsZSI6IlJvc2VucXVhcnogR3VhIFNoYSBTZXQiLCJ1bnRyYW5z\nbGF0ZWRfdmFyaWFudF90aXRsZSI6bnVsbCwidmlld19rZXkiOiI1NTczMjQ3\nOTI5NTg3MzowNDljNzhhMjFiNjI4YjQ2NmYwZmYzNGNlMjYzM2IzYiJ9XX0=\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "kurz": {
+  "DE": {
+   "land": "CH",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    0
+   ],
+   "versand": [],
+   "warnungen": [
+    "MERCHANDISE_OUT_OF_STOCK"
+   ]
+  },
+  "AT": {
+   "land": "CH",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    0
+   ],
+   "versand": [],
+   "warnungen": [
+    "MERCHANDISE_OUT_OF_STOCK"
+   ]
+  },
+  "FR": {
+   "land": "CH",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    0
+   ],
+   "versand": [],
+   "warnungen": [
+    "MERCHANDISE_OUT_OF_STOCK"
+   ]
+  },
+  "CH": {
+   "land": "CH",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    1
+   ],
+   "versand": [
+    [
+     "Standard",
+     "4.9"
+    ]
+   ],
+   "warnungen": []
+  },
+  "LI": {
+   "land": "LI",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    1
+   ],
+   "versand": [
+    [
+     "Standard Liechtenstein",
+     "14.9"
+    ]
+   ],
+   "warnungen": []
+  }
+ }
+}

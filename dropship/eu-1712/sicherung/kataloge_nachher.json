@@ -1,0 +1,151 @@
+{
+ "catalogs": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MarketCatalog/228744364423",
+    "title": "DE-Test Katalog",
+    "status": "DRAFT",
+    "markets": {
+     "nodes": [
+      {
+       "handle": "de-test",
+       "status": "DRAFT"
+      }
+     ]
+    },
+    "publication": {
+     "id": "gid://shopify/Publication/412380397959",
+     "autoPublish": false,
+     "products": {
+      "nodes": []
+     }
+    },
+    "priceList": {
+     "id": "gid://shopify/PriceList/54021292423",
+     "name": "DE-Test EUR",
+     "currency": "EUR",
+     "parent": {
+      "adjustment": {
+       "type": "PERCENTAGE_INCREASE",
+       "value": 19.0
+      },
+      "settings": {
+       "compareAtMode": "ADJUSTED"
+      }
+     },
+     "fixedPricesCount": 0
+    }
+   },
+   {
+    "id": "gid://shopify/MarketCatalog/228762812807",
+    "title": "AT-Entwurf Katalog",
+    "status": "DRAFT",
+    "markets": {
+     "nodes": [
+      {
+       "handle": "at-entwurf",
+       "status": "DRAFT"
+      }
+     ]
+    },
+    "publication": {
+     "id": "gid://shopify/Publication/412398682503",
+     "autoPublish": false,
+     "products": {
+      "nodes": []
+     }
+    },
+    "priceList": {
+     "id": "gid://shopify/PriceList/54021489031",
+     "name": "AT-Entwurf EUR",
+     "currency": "EUR",
+     "parent": {
+      "adjustment": {
+       "type": "PERCENTAGE_INCREASE",
+       "value": 20.0
+      },
+      "settings": {
+       "compareAtMode": "ADJUSTED"
+      }
+     },
+     "fixedPricesCount": 0
+    }
+   },
+   {
+    "id": "gid://shopify/MarketCatalog/228763042183",
+    "title": "FR-Entwurf Katalog",
+    "status": "DRAFT",
+    "markets": {
+     "nodes": [
+      {
+       "handle": "fr-entwurf",
+       "status": "DRAFT"
+      }
+     ]
+    },
+    "publication": {
+     "id": "gid://shopify/Publication/412398911879",
+     "autoPublish": false,
+     "products": {
+      "nodes": []
+     }
+    },
+    "priceList": {
+     "id": "gid://shopify/PriceList/54021521799",
+     "name": "FR-Entwurf EUR",
+     "currency": "EUR",
+     "parent": {
+      "adjustment": {
+       "type": "PERCENTAGE_INCREASE",
+       "value": 20.0
+      },
+      "settings": {
+       "compareAtMode": "ADJUSTED"
+      }
+     },
+     "fixedPricesCount": 0
+    }
+   }
+  ]
+ },
+ "publications": {
+  "nodes": [
+   {
+    "id": "gid://shopify/Publication/301970915713",
+    "name": "Online Store"
+   },
+   {
+    "id": "gid://shopify/Publication/301970981249",
+    "name": "Point of Sale"
+   },
+   {
+    "id": "gid://shopify/Publication/301971014017",
+    "name": "Shop"
+   },
+   {
+    "id": "gid://shopify/Publication/302032716161",
+    "name": "TikTok"
+   },
+   {
+    "id": "gid://shopify/Publication/302566834561",
+    "name": "Facebook & Instagram"
+   },
+   {
+    "id": "gid://shopify/Publication/302872297857",
+    "name": "Google & YouTube"
+   },
+   {
+    "id": "gid://shopify/Publication/302994456961",
+    "name": "Pinterest"
+   },
+   {
+    "id": "gid://shopify/Publication/305570283905",
+    "name": "Inbox"
+   },
+   {
+    "id": "gid://shopify/Publication/391626359175",
+    "name": "Luxe Style Headless"
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "catalogCreate": {
+  "catalogCreate": {
+   "catalog": {
+    "id": "gid://shopify/MarketCatalog/228762812807",
+    "title": "AT-Entwurf Katalog",
+    "status": "DRAFT",
+    "markets": {
+     "nodes": [
+      {
+       "id": "gid://shopify/Market/129895170439",
+       "status": "DRAFT"
+      }
+     ]
+    }
+   },
+   "userErrors": []
+  }
+ },
+ "publicationCreate": {
+  "publicationCreate": {
+   "publication": {
+    "id": "gid://shopify/Publication/412398682503",
+    "autoPublish": false,
+    "catalog": {
+     "id": "gid://shopify/MarketCatalog/228762812807"
+    }
+   },
+   "userErrors": []
+  }
+ },
+ "priceListCreate": {
+  "priceListCreate": {
+   "priceList": {
+    "id": "gid://shopify/PriceList/54021489031",
+    "name": "AT-Entwurf EUR",
+    "currency": "EUR",
+    "parent": {
+     "adjustment": {
+      "type": "PERCENTAGE_INCREASE",
+      "value": 20.0
+     },
+     "settings": {
+      "compareAtMode": "ADJUSTED"
+     }
+    },
+    "catalog": {
+     "id": "gid://shopify/MarketCatalog/228762812807"
+    }
+   },
+   "userErrors": []
+  }
+ }
+}

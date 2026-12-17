@@ -1,0 +1,560 @@
+{
+ "loc_DE": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_AT": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_FR": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_CH": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "CH",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "CH",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "loc_LI": {
+  "data": {
+   "localization": {
+    "country": {
+     "isoCode": "LI",
+     "currency": {
+      "isoCode": "CHF"
+     }
+    },
+    "availableCountries": [
+     {
+      "isoCode": "CH"
+     },
+     {
+      "isoCode": "LI"
+     }
+    ],
+    "market": {
+     "handle": "ch"
+    }
+   },
+   "products": {
+    "nodes": [
+     {
+      "title": "Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger",
+      "variants": {
+       "nodes": [
+        {
+         "id": "gid://shopify/ProductVariant/55728148054401",
+         "price": {
+          "amount": "199.9",
+          "currencyCode": "CHF"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "context": {
+    "country": "LI",
+    "language": "DE"
+   },
+   "cost": {
+    "requestedQueryCost": 10
+   }
+  }
+ },
+ "variant": "gid://shopify/ProductVariant/55728148054401",
+ "cart_DE": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "0.0",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 0
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": []
+     },
+     "buyerIdentity": {
+      "countryCode": "DE"
+     }
+    },
+    "userErrors": [],
+    "warnings": [
+     {
+      "code": "MERCHANDISE_OUT_OF_STOCK",
+      "message": "Das Produkt 'Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger' ist bereits ausverkauft."
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDY3NjU4MDE4NTcs\nInZhcmlhbnRfaWQiOjU1NzI4MTQ4MDU0NDAxLCJpZCI6IjY3YWU0ODk4LTFk\nZWYtNDU1Ni1iMTA4LWUzM2FjMjRkMWRiOSIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjE5OS45MCIsInByZXNlbnRtZW50X3ByaWNlIjowLjAsInF1YW50aXR5\nIjowLCJ0aXRsZSI6IlRlY2ggSGVybyBHZXNjaGVua2JveCDigJMgU21hcnR3\nYXRjaCBQcm8gKyBBTkMtS29wZmjDtnJlciArIDMtaW4tMSBXaXJlbGVzcyBD\naGFyZ2VyIiwicHJvZHVjdF90aXRsZSI6IlRlY2ggSGVybyBHZXNjaGVua2Jv\neCDigJMgU21hcnR3YXRjaCBQcm8gKyBBTkMtS29wZmjDtnJlciArIDMtaW4t\nMSBXaXJlbGVzcyBDaGFyZ2VyIiwidmFyaWFudF90aXRsZSI6bnVsbCwidmVu\nZG9yIjoiTHV4ZVN0eWxlIiwicHJvZHVjdF90eXBlIjoiR2VzY2hlbmtzZXQi\nLCJza3UiOiJMWFNDSC1HSUZULVRFQ0gtSEVSTyIsInVybCI6IlwvcHJvZHVj\ndHNcL3RlY2gtaGVyby1nZXNjaGVua2JveC1zbWFydHdhdGNoLWFuYy1sYWRl\nc3RhdGlvbj92YXJpYW50PTU1NzI4MTQ4MDU0NDAxIiwidW50cmFuc2xhdGVk\nX3Byb2R1Y3RfdGl0bGUiOiJUZWNoIEhlcm8gR2VzY2hlbmtib3gg4oCTIFNt\nYXJ0d2F0Y2ggUHJvICsgQU5DLUtvcGZow7ZyZXIgKyAzLWluLTEgV2lyZWxl\nc3MgQ2hhcmdlciIsInVudHJhbnNsYXRlZF92YXJpYW50X3RpdGxlIjpudWxs\nLCJ2aWV3X2tleSI6IjU1NzI4MTQ4MDU0NDAxOjE0ODc5M2EwNjEyOGMyYTZh\nZTg0NDVkM2Y0MDQzNGE2In1dfQ==\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "cart_AT": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "0.0",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 0
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": []
+     },
+     "buyerIdentity": {
+      "countryCode": "AT"
+     }
+    },
+    "userErrors": [],
+    "warnings": [
+     {
+      "code": "MERCHANDISE_OUT_OF_STOCK",
+      "message": "Das Produkt 'Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger' ist bereits ausverkauft."
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDY3NjU4MDE4NTcs\nInZhcmlhbnRfaWQiOjU1NzI4MTQ4MDU0NDAxLCJpZCI6IjYxNTAyNjFlLTll\nYTAtNDFhZi05YTljLThiZWViNDBlOWFiNSIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjE5OS45MCIsInByZXNlbnRtZW50X3ByaWNlIjowLjAsInF1YW50aXR5\nIjowLCJ0aXRsZSI6IlRlY2ggSGVybyBHZXNjaGVua2JveCDigJMgU21hcnR3\nYXRjaCBQcm8gKyBBTkMtS29wZmjDtnJlciArIDMtaW4tMSBXaXJlbGVzcyBD\naGFyZ2VyIiwicHJvZHVjdF90aXRsZSI6IlRlY2ggSGVybyBHZXNjaGVua2Jv\neCDigJMgU21hcnR3YXRjaCBQcm8gKyBBTkMtS29wZmjDtnJlciArIDMtaW4t\nMSBXaXJlbGVzcyBDaGFyZ2VyIiwidmFyaWFudF90aXRsZSI6bnVsbCwidmVu\nZG9yIjoiTHV4ZVN0eWxlIiwicHJvZHVjdF90eXBlIjoiR2VzY2hlbmtzZXQi\nLCJza3UiOiJMWFNDSC1HSUZULVRFQ0gtSEVSTyIsInVybCI6IlwvcHJvZHVj\ndHNcL3RlY2gtaGVyby1nZXNjaGVua2JveC1zbWFydHdhdGNoLWFuYy1sYWRl\nc3RhdGlvbj92YXJpYW50PTU1NzI4MTQ4MDU0NDAxIiwidW50cmFuc2xhdGVk\nX3Byb2R1Y3RfdGl0bGUiOiJUZWNoIEhlcm8gR2VzY2hlbmtib3gg4oCTIFNt\nYXJ0d2F0Y2ggUHJvICsgQU5DLUtvcGZow7ZyZXIgKyAzLWluLTEgV2lyZWxl\nc3MgQ2hhcmdlciIsInVudHJhbnNsYXRlZF92YXJpYW50X3RpdGxlIjpudWxs\nLCJ2aWV3X2tleSI6IjU1NzI4MTQ4MDU0NDAxOjE0ODc5M2EwNjEyOGMyYTZh\nZTg0NDVkM2Y0MDQzNGE2In1dfQ==\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "cart_FR": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "0.0",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 0
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": []
+     },
+     "buyerIdentity": {
+      "countryCode": "FR"
+     }
+    },
+    "userErrors": [],
+    "warnings": [
+     {
+      "code": "MERCHANDISE_OUT_OF_STOCK",
+      "message": "Das Produkt 'Tech Hero Geschenkbox – Smartwatch Pro + ANC-Kopfhörer + 3-in-1 Wireless Charger' ist bereits ausverkauft."
+     }
+    ]
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDY3NjU4MDE4NTcs\nInZhcmlhbnRfaWQiOjU1NzI4MTQ4MDU0NDAxLCJpZCI6ImYxMmY2MTgwLWY5\nMTItNGQ4Zi05ZmY4LWJkZmI5NWMxNTA3ZCIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjE5OS45MCIsInByZXNlbnRtZW50X3ByaWNlIjowLjAsInF1YW50aXR5\nIjowLCJ0aXRsZSI6IlRlY2ggSGVybyBHZXNjaGVua2JveCDigJMgU21hcnR3\nYXRjaCBQcm8gKyBBTkMtS29wZmjDtnJlciArIDMtaW4tMSBXaXJlbGVzcyBD\naGFyZ2VyIiwicHJvZHVjdF90aXRsZSI6IlRlY2ggSGVybyBHZXNjaGVua2Jv\neCDigJMgU21hcnR3YXRjaCBQcm8gKyBBTkMtS29wZmjDtnJlciArIDMtaW4t\nMSBXaXJlbGVzcyBDaGFyZ2VyIiwidmFyaWFudF90aXRsZSI6bnVsbCwidmVu\nZG9yIjoiTHV4ZVN0eWxlIiwicHJvZHVjdF90eXBlIjoiR2VzY2hlbmtzZXQi\nLCJza3UiOiJMWFNDSC1HSUZULVRFQ0gtSEVSTyIsInVybCI6IlwvcHJvZHVj\ndHNcL3RlY2gtaGVyby1nZXNjaGVua2JveC1zbWFydHdhdGNoLWFuYy1sYWRl\nc3RhdGlvbj92YXJpYW50PTU1NzI4MTQ4MDU0NDAxIiwidW50cmFuc2xhdGVk\nX3Byb2R1Y3RfdGl0bGUiOiJUZWNoIEhlcm8gR2VzY2hlbmtib3gg4oCTIFNt\nYXJ0d2F0Y2ggUHJvICsgQU5DLUtvcGZow7ZyZXIgKyAzLWluLTEgV2lyZWxl\nc3MgQ2hhcmdlciIsInVudHJhbnNsYXRlZF92YXJpYW50X3RpdGxlIjpudWxs\nLCJ2aWV3X2tleSI6IjU1NzI4MTQ4MDU0NDAxOjE0ODc5M2EwNjEyOGMyYTZh\nZTg0NDVkM2Y0MDQzNGE2In1dfQ==\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "cart_CH": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "199.9",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 1
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": [
+       {
+        "deliveryOptions": [
+         {
+          "title": "Kostenloser Versand",
+          "estimatedCost": {
+           "amount": "0.0",
+           "currencyCode": "CHF"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "buyerIdentity": {
+      "countryCode": "CH"
+     }
+    },
+    "userErrors": [],
+    "warnings": []
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDY3NjU4MDE4NTcs\nInZhcmlhbnRfaWQiOjU1NzI4MTQ4MDU0NDAxLCJpZCI6Ijg5ZWJlYzllLTMz\nNjgtNDg3NC05NjdmLThiNmM3NDk3MmE4MiIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjE5OS45MCIsInByZXNlbnRtZW50X3ByaWNlIjoxOTkuOSwicXVhbnRp\ndHkiOjEsInRpdGxlIjoiVGVjaCBIZXJvIEdlc2NoZW5rYm94IOKAkyBTbWFy\ndHdhdGNoIFBybyArIEFOQy1Lb3BmaMO2cmVyICsgMy1pbi0xIFdpcmVsZXNz\nIENoYXJnZXIiLCJwcm9kdWN0X3RpdGxlIjoiVGVjaCBIZXJvIEdlc2NoZW5r\nYm94IOKAkyBTbWFydHdhdGNoIFBybyArIEFOQy1Lb3BmaMO2cmVyICsgMy1p\nbi0xIFdpcmVsZXNzIENoYXJnZXIiLCJ2YXJpYW50X3RpdGxlIjpudWxsLCJ2\nZW5kb3IiOiJMdXhlU3R5bGUiLCJwcm9kdWN0X3R5cGUiOiJHZXNjaGVua3Nl\ndCIsInNrdSI6IkxYU0NILUdJRlQtVEVDSC1IRVJPIiwidXJsIjoiXC9wcm9k\ndWN0c1wvdGVjaC1oZXJvLWdlc2NoZW5rYm94LXNtYXJ0d2F0Y2gtYW5jLWxh\nZGVzdGF0aW9uP3ZhcmlhbnQ9NTU3MjgxNDgwNTQ0MDEiLCJ1bnRyYW5zbGF0\nZWRfcHJvZHVjdF90aXRsZSI6IlRlY2ggSGVybyBHZXNjaGVua2JveCDigJMg\nU21hcnR3YXRjaCBQcm8gKyBBTkMtS29wZmjDtnJlciArIDMtaW4tMSBXaXJl\nbGVzcyBDaGFyZ2VyIiwidW50cmFuc2xhdGVkX3ZhcmlhbnRfdGl0bGUiOm51\nbGwsInZpZXdfa2V5IjoiNTU3MjgxNDgwNTQ0MDE6MTQ4NzkzYTA2MTI4YzJh\nNmFlODQ0NWQzZjQwNDM0YTYifV19\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "cart_LI": {
+  "data": {
+   "cartCreate": {
+    "cart": {
+     "id": "(entfernt)",
+     "cost": {
+      "totalAmount": {
+       "amount": "214.8",
+       "currencyCode": "CHF"
+      }
+     },
+     "lines": {
+      "nodes": [
+       {
+        "quantity": 1
+       }
+      ]
+     },
+     "deliveryGroups": {
+      "nodes": [
+       {
+        "deliveryOptions": [
+         {
+          "title": "Standard Liechtenstein",
+          "estimatedCost": {
+           "amount": "14.9",
+           "currencyCode": "CHF"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "buyerIdentity": {
+      "countryCode": "LI"
+     }
+    },
+    "userErrors": [],
+    "warnings": []
+   }
+  },
+  "extensions": {
+   "cart_changelog": "eyJpdGVtc19hZGRlZCI6W3sicHJvZHVjdF9pZCI6MTU0MDY3NjU4MDE4NTcs\nInZhcmlhbnRfaWQiOjU1NzI4MTQ4MDU0NDAxLCJpZCI6ImJiMjk2ZGJhLTYz\nMDUtNGE0OC05MjVmLWRhOGNkYzQ4MjdlMCIsImltYWdlIjpudWxsLCJwcmlj\nZSI6IjE5OS45MCIsInByZXNlbnRtZW50X3ByaWNlIjoxOTkuOSwicXVhbnRp\ndHkiOjEsInRpdGxlIjoiVGVjaCBIZXJvIEdlc2NoZW5rYm94IOKAkyBTbWFy\ndHdhdGNoIFBybyArIEFOQy1Lb3BmaMO2cmVyICsgMy1pbi0xIFdpcmVsZXNz\nIENoYXJnZXIiLCJwcm9kdWN0X3RpdGxlIjoiVGVjaCBIZXJvIEdlc2NoZW5r\nYm94IOKAkyBTbWFydHdhdGNoIFBybyArIEFOQy1Lb3BmaMO2cmVyICsgMy1p\nbi0xIFdpcmVsZXNzIENoYXJnZXIiLCJ2YXJpYW50X3RpdGxlIjpudWxsLCJ2\nZW5kb3IiOiJMdXhlU3R5bGUiLCJwcm9kdWN0X3R5cGUiOiJHZXNjaGVua3Nl\ndCIsInNrdSI6IkxYU0NILUdJRlQtVEVDSC1IRVJPIiwidXJsIjoiXC9wcm9k\ndWN0c1wvdGVjaC1oZXJvLWdlc2NoZW5rYm94LXNtYXJ0d2F0Y2gtYW5jLWxh\nZGVzdGF0aW9uP3ZhcmlhbnQ9NTU3MjgxNDgwNTQ0MDEiLCJ1bnRyYW5zbGF0\nZWRfcHJvZHVjdF90aXRsZSI6IlRlY2ggSGVybyBHZXNjaGVua2JveCDigJMg\nU21hcnR3YXRjaCBQcm8gKyBBTkMtS29wZmjDtnJlciArIDMtaW4tMSBXaXJl\nbGVzcyBDaGFyZ2VyIiwidW50cmFuc2xhdGVkX3ZhcmlhbnRfdGl0bGUiOm51\nbGwsInZpZXdfa2V5IjoiNTU3MjgxNDgwNTQ0MDE6MTQ4NzkzYTA2MTI4YzJh\nNmFlODQ0NWQzZjQwNDM0YTYifV19\n",
+   "cost": {
+    "requestedQueryCost": 25
+   }
+  }
+ },
+ "kurz": {
+  "DE": {
+   "land": "CH",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    0
+   ],
+   "versand": [],
+   "warnungen": [
+    "MERCHANDISE_OUT_OF_STOCK"
+   ]
+  },
+  "AT": {
+   "land": "CH",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    0
+   ],
+   "versand": [],
+   "warnungen": [
+    "MERCHANDISE_OUT_OF_STOCK"
+   ]
+  },
+  "FR": {
+   "land": "CH",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    0
+   ],
+   "versand": [],
+   "warnungen": [
+    "MERCHANDISE_OUT_OF_STOCK"
+   ]
+  },
+  "CH": {
+   "land": "CH",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    1
+   ],
+   "versand": [
+    [
+     "Kostenloser Versand",
+     "0.0"
+    ]
+   ],
+   "warnungen": []
+  },
+  "LI": {
+   "land": "LI",
+   "waehrung": "CHF",
+   "verfuegbar": [
+    "CH",
+    "LI"
+   ],
+   "markt": "ch",
+   "menge": [
+    1
+   ],
+   "versand": [
+    [
+     "Standard Liechtenstein",
+     "14.9"
+    ]
+   ],
+   "warnungen": []
+  }
+ }
+}

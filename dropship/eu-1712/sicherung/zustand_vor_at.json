@@ -1,0 +1,215 @@
+{
+ "markets": {
+  "nodes": [
+   {
+    "id": "gid://shopify/Market/129884422535",
+    "name": "Deutschland (Test)",
+    "handle": "de-test",
+    "status": "DRAFT",
+    "type": "REGION",
+    "conditions": {
+     "regionsCondition": {
+      "regions": {
+       "nodes": [
+        {
+         "code": "DE"
+        }
+       ]
+      }
+     }
+    },
+    "currencySettings": {
+     "baseCurrency": {
+      "currencyCode": "EUR"
+     },
+     "localCurrencies": false,
+     "roundingEnabled": true
+    },
+    "priceInclusions": {
+     "inclusiveTaxPricingStrategy": "INCLUDES_TAXES_IN_PRICE",
+     "inclusiveDutiesPricingStrategy": "ADD_DUTIES_AT_CHECKOUT"
+    },
+    "catalogs": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MarketCatalog/228744364423",
+       "title": "DE-Test Katalog",
+       "status": "DRAFT"
+      }
+     ]
+    },
+    "webPresences": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/Market/129895170439",
+    "name": "Österreich (Entwurf)",
+    "handle": "at-entwurf",
+    "status": "DRAFT",
+    "type": "REGION",
+    "conditions": {
+     "regionsCondition": {
+      "regions": {
+       "nodes": [
+        {
+         "code": "AT"
+        }
+       ]
+      }
+     }
+    },
+    "currencySettings": {
+     "baseCurrency": {
+      "currencyCode": "EUR"
+     },
+     "localCurrencies": false,
+     "roundingEnabled": true
+    },
+    "priceInclusions": {
+     "inclusiveTaxPricingStrategy": "INCLUDES_TAXES_IN_PRICE",
+     "inclusiveDutiesPricingStrategy": "ADD_DUTIES_AT_CHECKOUT"
+    },
+    "catalogs": {
+     "nodes": []
+    },
+    "webPresences": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/Market/99383214465",
+    "name": "Switzerland",
+    "handle": "ch",
+    "status": "ACTIVE",
+    "type": "REGION",
+    "conditions": {
+     "regionsCondition": {
+      "regions": {
+       "nodes": [
+        {
+         "code": "CH"
+        },
+        {
+         "code": "LI"
+        }
+       ]
+      }
+     }
+    },
+    "currencySettings": null,
+    "priceInclusions": null,
+    "catalogs": {
+     "nodes": []
+    },
+    "webPresences": {
+     "nodes": []
+    }
+   }
+  ]
+ },
+ "catalogs": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MarketCatalog/228744364423",
+    "title": "DE-Test Katalog",
+    "status": "DRAFT",
+    "publication": {
+     "id": "gid://shopify/Publication/412380397959",
+     "autoPublish": false,
+     "products": {
+      "nodes": []
+     }
+    },
+    "priceList": {
+     "id": "gid://shopify/PriceList/54021292423",
+     "name": "DE-Test EUR",
+     "currency": "EUR",
+     "parent": {
+      "adjustment": {
+       "type": "PERCENTAGE_INCREASE",
+       "value": 19.0
+      },
+      "settings": {
+       "compareAtMode": "ADJUSTED"
+      }
+     },
+     "fixedPricesCount": 0
+    }
+   }
+  ]
+ },
+ "priceLists": {
+  "nodes": [
+   {
+    "id": "gid://shopify/PriceList/54021292423",
+    "name": "DE-Test EUR",
+    "currency": "EUR",
+    "parent": {
+     "adjustment": {
+      "type": "PERCENTAGE_INCREASE",
+      "value": 19.0
+     }
+    },
+    "catalog": {
+     "id": "gid://shopify/MarketCatalog/228744364423"
+    }
+   }
+  ]
+ },
+ "shop": {
+  "enabledPresentmentCurrencies": [
+   "CHF"
+  ],
+  "currencyCode": "CHF"
+ },
+ "publications": {
+  "nodes": [
+   {
+    "id": "gid://shopify/Publication/301970915713",
+    "name": "Online Store",
+    "catalog": null
+   },
+   {
+    "id": "gid://shopify/Publication/301970981249",
+    "name": "Point of Sale",
+    "catalog": null
+   },
+   {
+    "id": "gid://shopify/Publication/301971014017",
+    "name": "Shop",
+    "catalog": null
+   },
+   {
+    "id": "gid://shopify/Publication/302032716161",
+    "name": "TikTok",
+    "catalog": null
+   },
+   {
+    "id": "gid://shopify/Publication/302566834561",
+    "name": "Facebook & Instagram",
+    "catalog": null
+   },
+   {
+    "id": "gid://shopify/Publication/302872297857",
+    "name": "Google & YouTube",
+    "catalog": null
+   },
+   {
+    "id": "gid://shopify/Publication/302994456961",
+    "name": "Pinterest",
+    "catalog": null
+   },
+   {
+    "id": "gid://shopify/Publication/305570283905",
+    "name": "Inbox",
+    "catalog": null
+   },
+   {
+    "id": "gid://shopify/Publication/391626359175",
+    "name": "Luxe Style Headless",
+    "catalog": null
+   }
+  ]
+ }
+}
