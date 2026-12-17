@@ -17,6 +17,12 @@
 
 
 
+
+## 2026-12-17 17:45 UTC · ✅ GPSR bezahlt (Eldris RP, DE, bis 50 SKUs, £39.95/Mt) · EAS-IOSS-Anmeldung läuft
+- Betreiber «sauber starten» + «mache alle 3 punkte». Eldris Responsible Person bezahlt: Markt DE, Kategorien Clothing/General goods/Other, Stufe «bis 50 SKUs» (£39.95/Mt, einmalig ~£195). → DE-Sortiment = 50 Produkte (Bestseller/Top-Besuch Mode, Schmuck, mech. Uhren), NICHT 5'000; `markt_de_sortiment.py --tags-setzen` nur für diese 50.
+- EAS: Betreiber füllt jotform-Registrierung (IOSS Starter 19.90, Sole Trader). Bestätigungscode kam per Zoho.
+- LUCID: Eldris gebeten, sofort statt Januar einzureichen (Mail 17.12.). Tore `dropship/tore/de-start.md` (T1 LUCID, T2 GPSR-Adresse, T3 IOSS-Datei).
+
 ## 2026-12-17 17:20 UTC · ✅ Eldris BEZAHLT: Verpackung DE (LUCID) EUR 235, Abdeckung bis 31.12.2027
 - Betreiber hat bezahlt (Rechnung EPR-INV-EYBG7U9Y-20261217, Zoho). Nur DE, 3 Kategorien (Bekleidung, Möbel & Haushalt, Sonstige nicht-elektronisch), 1 Marke, Start Januar 2027. Auto-Verlängerung 1.1., Kündigung bis 30.09.
 - Portal portal.eldris.ai (Login per Mail info@): Betreiber füllt Schritt 2 (Rechtsträger/Unterzeichner/Marke) und 3 (Produkte) + DE-Mengen (Kunststoff 6 kg, Papier 8 kg/Jahr). Dieselben Angaben per Antwort-Mail an Freya gesendet (17.12.). Betreiber hatte «Verbraucher» angekreuzt — Mail stellt klar: Unternehmen.
