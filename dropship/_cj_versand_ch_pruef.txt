@@ -21803,3 +21803,11 @@ outdoor-solar-powerbank-fur-mobiltelefone-331776	1358346671150469120	7	16.09	ok	
 gesundheits-smartwatch-mit-korperanalyse-638000	2603190356071638500	7	6.64	ok	landeseite
 faltbarer-handyhalter-mit-powerbank-gehause-294948	12F520FD-2D31-4967-B069-ECD46469C012	16	9.63	ok	powerbank-1712
 magnetische-kartenhulle-mit-stander-604600	2608080954121605200	7	5.92	ok	landeseite
+plateau-sandalen-mit-chunky-absatz-639800	2608081026501630500	16	11.76	ok	landeseite
+elegante-high-heel-sandalen-619900	2608081019581610500	16	11.54	ok	landeseite
+niche-stiletto-heel-sandalen-614500	2608080939071615200	16	23.54	ok	landeseite
+modische-offene-pantoletten-mit-hohem-absatz-601600	2608080931001602300	16	23.54	ok	landeseite
+mary-jane-plateau-wedge-mit-verstecktem-absatz-608100	2608081116241608800	16	14.75	ok	landeseite
+retro-freizeitsneaker-fur-fruhling-und-herbst-637000	2608080936471637700	16	14.09	ok	landeseite
+bequeme-canvas-mary-jane-flats-606800	2608080536431608700	16	15.43	ok	landeseite
+warme-baumwoll-hausschuhe-fur-damen-624500	2608080759271625100	16	9.78	ok	landeseite

@@ -3258,3 +3258,12 @@ gid://shopify/Product/15507728695681	ok	Magnetische Wimpern mit 8 Mikro-Magneten
 gid://shopify/Product/15443245662593	ok	Magnetische Wimpern «Natural» mit Clip
 gid://shopify/Product/15443245760897	ok	Magnetische Wimpern «Set» · natürlich
 gid://shopify/Product/15449430360449	ok	Magnetische Ladesteckdose für iPhone & Android Type-C
+gid://shopify/Product/15450828865921	ok	Spray-Trinkflasche für Sport & Freizeit
+gid://shopify/Product/15450835255681	ok	Magnetisches 3-in-1 Ladekabel mit LED-Licht
+gid://shopify/Product/15450836599169	ok	Magnetische Kunstwimpern für einen ausdrucksstarken Blick
+gid://shopify/Product/15450850460033	ok	Magnetisches LED-Ladekabel für USB-C & iPhone
+gid://shopify/Product/15483933000065	ok	Bartpflege Öl
+gid://shopify/Product/15485542203777	ok	Nährendes Perücken-Spray
+gid://shopify/Product/15485731307905	ok	Kunstblut-Spray
+gid://shopify/Product/15492098457985	ok	Schraubenzieher-Set, magnetisch, phosphatiert
+gid://shopify/Product/15493810160001	ok	Magnethülse für 8mm Schwalbenschwanzschrauben

@@ -1471,10 +1471,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (04:29 UTC)",
-   "letzter_versuch": "2026-12-17T04:29:02Z",
+   "grund": "Vorrat leer (04:45 UTC)",
+   "letzter_versuch": "2026-12-17T04:45:31Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T04:29:02Z",
+   "reserviert_um": "2026-12-17T04:45:31Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1844,10 +1844,10 @@
   "reel_igfb-20261219T1915": {
    "basis_utc": "2026-12-19T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (04:29 UTC)",
-   "letzter_versuch": "2026-12-17T04:28:54Z",
+   "grund": "Vorrat leer (04:45 UTC)",
+   "letzter_versuch": "2026-12-17T04:45:22Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T04:28:54Z",
+   "reserviert_um": "2026-12-17T04:45:22Z",
    "status": "offen",
    "termin_utc": "2026-12-19T19:15:00Z",
    "versuche": 0
@@ -3195,18 +3195,29 @@
   "youtube-20261217T1505": {
    "basis_utc": "2026-12-17T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (04:28 UTC)",
-   "letzter_versuch": "2026-12-17T04:28:44Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T04:28:44Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "schwebender-lautsprecher-mit-magnetfluid-859200",
+   "handles": [
+    "pid:16809311895943",
+    "schwebender-lautsprecher-mit-magnetfluid",
+    "schwebender-lautsprecher-mit-magnetfluid-859200"
+   ],
+   "letzter_versuch": "2026-12-17T04:44:56Z",
+   "mc_ids": [
+    472263355
+   ],
+   "reserviert_um": "2026-12-17T04:44:56Z",
+   "status": "geplant",
    "termin_utc": "2026-12-17T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261218T0620": {
    "basis_utc": "2026-12-18T06:20:00Z",
    "format": "youtube",
+   "grund": "Vorrat leer (04:45 UTC)",
+   "letzter_versuch": "2026-12-17T04:45:11Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T04:45:11Z",
    "status": "offen",
    "termin_utc": "2026-12-18T06:20:00Z",
    "versuche": 0
@@ -3300,6 +3311,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T04:29:51Z",
+ "stand": "2026-12-17T04:45:54Z",
  "version": 1
 }

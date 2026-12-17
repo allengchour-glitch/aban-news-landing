@@ -1195,3 +1195,6 @@ slug:ewige-samtrose-in-geschenkbox-mit-laterne
 name:tragbarerlautsprechermitrgblicht
 pid:16809307341191
 slug:tragbarer-lautsprecher-mit-rgb-licht
+name:schwebenderlautsprechermitmagnetfluid
+pid:16809311895943
+slug:schwebender-lautsprecher-mit-magnetfluid
