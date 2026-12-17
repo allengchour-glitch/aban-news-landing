@@ -1,9 +1,13 @@
 {
- "stand": "2026-12-16T08:31Z",
+ "stand": "2026-12-17T05:03Z",
  "links_alt": 1533,
- "links_neu": 1533,
+ "links_neu": 1536,
  "rueckgang": 0,
- "neu": [],
+ "neu": [
+  "geschenke-ab-schweizer-lager",
+  "silvester-neujahr",
+  "warenkorb-ergaenzung"
+ ],
  "weg": [],
  "geschrieben": true
 }

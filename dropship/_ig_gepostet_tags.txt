@@ -206,3 +206,10 @@
 2026-12-14T08:55Z	gid://shopify/Product/15520400212353	+	ig-seit-2026-12-14	hotel-kissen-feder-samt-optik-waschbar-27846d
 2026-12-15T12:00Z	gid://shopify/Product/15497472475521	+	ig-seit-2026-12-15	3-in-1-wireless-ladestation-fur-apple-gerate-41bae0
 2026-12-16T09:03Z	gid://shopify/Product/15506299748737	+	ig-seit-2026-12-15	vibrations-heizkissen-fur-buro-und-zuhause-176960
+2026-12-17T05:04Z	gid://shopify/Product/15502658929025	+	ig-seit-2026-12-16	futterball-wurfmaschine-fur-hunde-8afbdb
+2026-12-17T05:04Z	gid://shopify/Product/16732409069959	+	ig-seit-2026-12-16	projektions-nachtlicht-usb-sternenhimmellampe-609300
+2026-12-17T05:04Z	gid://shopify/Product/15499304370561	+	ig-seit-2026-12-16	atmungsaktiver-bauch-und-taillenformer-nach-de-600200
+2026-12-17T05:04Z	gid://shopify/Product/16745120989575	+	ig-seit-2026-12-16	zusammenklappbare-trinkflasche-fur-hunde-350-m-769920
+2026-12-17T05:04Z	gid://shopify/Product/15512275845505	+	ig-seit-2026-12-16	schaumstoff-faszienrolle-fur-yoga-massage-326144
+2026-12-17T05:04Z	gid://shopify/Product/15454161994113	+	ig-seit-2026-12-16	buro-heizdecke-mit-bauchstutze-629500
+2026-12-17T05:04Z	gid://shopify/Product/16778308157831	+	ig-seit-2026-12-17	ewige-samtrose-in-geschenkbox-mit-laterne-266688
