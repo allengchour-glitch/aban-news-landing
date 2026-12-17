@@ -3326,3 +3326,6 @@ gid://shopify/Product/16809506374023	ok	Flüssige Grundierung fürs Gesicht
 gid://shopify/Product/16809482879367	ok	Magnetische Wanduhr 84 mm
 gid://shopify/Product/15449598853505	ok	Magnetisches Silikon-Uhrenarmband
 gid://shopify/Product/16810448585095	nicht-versendbar	Magnetischer Sanduhr-Timer · Glas und Holz
+gid://shopify/Product/16810781475207	ok	Magnetizer und Demagnetizer – 19×29×40 mm
+gid://shopify/Product/16810781573511	ok	Magnetische Kreuzschlitz-Schraubendreher-Set 8 Stück
+gid://shopify/Product/16810782065031	ok	Magnetischer Hex-Drill-Set mit 110 mm und 65 mm
