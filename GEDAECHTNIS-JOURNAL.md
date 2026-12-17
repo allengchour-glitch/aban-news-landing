@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 · 🧾 HS-Codes + Herkunft CN für die 50 DE-Produkte gesetzt
+
+613 Varianten der 50 Produkte (Tag markt-de-test) tragen jetzt einen 6-stelligen HS-Code und das Herkunftsland CN (`inventoryItem.harmonizedSystemCode` / `countryCodeOfOrigin`). Liste: `dropship/de-test-1712/hs_codes_50.tsv`; Sicherungen: `sicherung/hs_vorher.json` (Bauer) und `hs_vorher_pruefer.json` (Prüfer). Der unabhängige Prüfer hat Bild für Bild 4 Codes korrigiert: ein Hemd mit Kragen ist kein T-Shirt (6205), «Zopfmuster» war ein Übersetzungsfehler für gewebten Stoff (6204.43), CJ nannte Pailletten-Stoff «Denim» (6204.33), und ein Sommer-Cape ist 6110.30, nicht Mantel 6102. Nachgemessen: live 0 Abweichungen zur TSV. Ungeprüfte Produkte blieben unberührt.
+**Lehre:** Bei Kleidung CJ-Material- und Machart-Angaben nicht trauen, das Hauptbild entscheidet (gewirkt 61xx gegen gewebt 62xx). Ohne Faserangabe bleibt der Code eine Schätzung: 6 Kleider und Leinenteile sind als «unsicher» in der TSV vermerkt und vor einer Ausweitung über 50 Produkte zu klären.
+Nebenher 17.12.: Das EAS-Pre-Onboarding hat der Betreiber abgeschickt (POD ja, nicht alles von ausserhalb der EU, kein Versandschutz, keine Spenden oder Trinkgelder). DE bleibt nicht live, bis LUCID-Nummer (T1) und IOSS-Nummer (T3) da sind.
+
 ## 2026-12-17 18:40 UTC · 🇩🇪 50 DE-Produkte gewählt + vorbereitet (Workflow wf_c6d0ffc2-6da, Prüfer ok)
 - `dropship/de-test-1712/auswahl_50.tsv/.md`: 25 Mode, 12 Schmuck, 6 Automatik-Uhren (ohne Batterie), 7 Accessoires; Median-Marge DE CHF 9.40 (schlechteste Variante). Tag `markt-de-test` an genau 50, Publikation DE-Katalog 50/50 (DRAFT), 613 EUR-Festpreise (EUR 28.90–80.90). DE nicht kaufbar, CH unverändert. Rückweg `auswahl_50_bau.md`, Werkzeug `auswahl_50_bau.py`.
 - OFFEN: (1) Eldris zählt SKU = Produkt oder Variante? 613 Varianten → Mail an Amara 17.12. (2) CJ-Linie/Lager für 36 von 50 noch einzeln prüfen (nach Punkte-Reset 00 UTC). (3) Festpreise ziehen CH-Preisänderungen nicht nach → vor Start Wächter bauen. (4) Signal schwach: nur 2 der 50 mit Kauf/Warenkorb.

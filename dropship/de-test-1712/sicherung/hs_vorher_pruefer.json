@@ -1,0 +1,1069 @@
+{
+ "stand": "2026-12-17T16:09:17Z",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15413725102465",
+   "title": "Cropped Blazer · Damen, mit Pailletten-Detail",
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/55751081787777",
+      "title": "Schwarz / S",
+      "sku": "CJYD291724701AZ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "620432",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55751081820545",
+      "title": "Schwarz / M",
+      "sku": "CJYD291724702BY",
+      "inventoryItem": {
+       "harmonizedSystemCode": "620432",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55751081853313",
+      "title": "Schwarz / L",
+      "sku": "CJYD291724703CX",
+      "inventoryItem": {
+       "harmonizedSystemCode": "620432",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55751081886081",
+      "title": "Schwarz / XL",
+      "sku": "CJYD291724704DW",
+      "inventoryItem": {
+       "harmonizedSystemCode": "620432",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/15448587075969",
+   "title": "Midikleid mit Zopfmuster und Blumenprint",
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/55876172906881",
+      "title": "Aprikose / S",
+      "sku": "CJ-CJLY296508601AZ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876172939649",
+      "title": "Aprikose / M",
+      "sku": "CJ-CJLY296508602BY",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876172972417",
+      "title": "Aprikose / L",
+      "sku": "CJ-CJLY296508603CX",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173005185",
+      "title": "Aprikose / XL",
+      "sku": "CJ-CJLY296508604DW",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173037953",
+      "title": "Aprikose / XXL",
+      "sku": "CJ-CJLY296508605EV",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173070721",
+      "title": "Himmelblau / S",
+      "sku": "CJ-CJLY296508606FU",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173103489",
+      "title": "Himmelblau / M",
+      "sku": "CJ-CJLY296508607GT",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173136257",
+      "title": "Himmelblau / L",
+      "sku": "CJ-CJLY296508608HS",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173169025",
+      "title": "Himmelblau / XL",
+      "sku": "CJ-CJLY296508609IR",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173201793",
+      "title": "Himmelblau / XXL",
+      "sku": "CJ-CJLY296508610JQ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173234561",
+      "title": "Grün / S",
+      "sku": "CJ-CJLY296508611KP",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173267329",
+      "title": "Grün / M",
+      "sku": "CJ-CJLY296508612LO",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173300097",
+      "title": "Grün / L",
+      "sku": "CJ-CJLY296508613MN",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173332865",
+      "title": "Grün / XL",
+      "sku": "CJ-CJLY296508614NM",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173365633",
+      "title": "Grün / XXL",
+      "sku": "CJ-CJLY296508615OL",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173398401",
+      "title": "Blau / S",
+      "sku": "CJ-CJLY296508616PK",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173431169",
+      "title": "Blau / M",
+      "sku": "CJ-CJLY296508617QJ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173463937",
+      "title": "Blau / L",
+      "sku": "CJ-CJLY296508618RI",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173496705",
+      "title": "Blau / XL",
+      "sku": "CJ-CJLY296508619SH",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173529473",
+      "title": "Blau / XXL",
+      "sku": "CJ-CJLY296508620TG",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173562241",
+      "title": "Rosenprint / S",
+      "sku": "CJ-CJLY296508621UF",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173595009",
+      "title": "Rosenprint / M",
+      "sku": "CJ-CJLY296508622VE",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173627777",
+      "title": "Rosenprint / L",
+      "sku": "CJ-CJLY296508623WD",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173660545",
+      "title": "Rosenprint / XL",
+      "sku": "CJ-CJLY296508624XC",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173693313",
+      "title": "Rosenprint / XXL",
+      "sku": "CJ-CJLY296508625YB",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173726081",
+      "title": "Schwarz / S",
+      "sku": "CJ-CJLY296508626ZA",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173758849",
+      "title": "Schwarz / M",
+      "sku": "CJ-CJLY296508627AZ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173791617",
+      "title": "Schwarz / L",
+      "sku": "CJ-CJLY296508628BY",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173824385",
+      "title": "Schwarz / XL",
+      "sku": "CJ-CJLY296508629CX",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173857153",
+      "title": "Schwarz / XXL",
+      "sku": "CJ-CJLY296508630DW",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173889921",
+      "title": "Pink / S",
+      "sku": "CJ-CJLY296508631EV",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173922689",
+      "title": "Pink / M",
+      "sku": "CJ-CJLY296508632FU",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173955457",
+      "title": "Pink / L",
+      "sku": "CJ-CJLY296508633GT",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876173988225",
+      "title": "Pink / XL",
+      "sku": "CJ-CJLY296508634HS",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876174020993",
+      "title": "Pink / XXL",
+      "sku": "CJ-CJLY296508635IR",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876174053761",
+      "title": "Bunt / S",
+      "sku": "CJ-CJLY296508636JQ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876174086529",
+      "title": "Bunt / M",
+      "sku": "CJ-CJLY296508637KP",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876174119297",
+      "title": "Bunt / L",
+      "sku": "CJ-CJLY296508638LO",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876174152065",
+      "title": "Bunt / XL",
+      "sku": "CJ-CJLY296508639MN",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55876174184833",
+      "title": "Bunt / XXL",
+      "sku": "CJ-CJLY296508640NM",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610443",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/16604933783943",
+   "title": "Herren Langarmshirt Stehkragen",
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/67617541390727",
+      "title": "Schwarz / M",
+      "sku": "CJ-CJYH298392701AZ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541423495",
+      "title": "Schwarz / L",
+      "sku": "CJ-CJYH298392702BY",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541456263",
+      "title": "Schwarz / XL",
+      "sku": "CJ-CJYH298392703CX",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541489031",
+      "title": "Schwarz / XXL",
+      "sku": "CJ-CJYH298392704DW",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541521799",
+      "title": "Schwarz / 3XL",
+      "sku": "CJ-CJYH298392705EV",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541554567",
+      "title": "Weiss / M",
+      "sku": "CJ-CJYH298392706FU",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541587335",
+      "title": "Weiss / L",
+      "sku": "CJ-CJYH298392707GT",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541620103",
+      "title": "Weiss / XL",
+      "sku": "CJ-CJYH298392708HS",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541652871",
+      "title": "Weiss / XXL",
+      "sku": "CJ-CJYH298392709IR",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541685639",
+      "title": "Weiss / 3XL",
+      "sku": "CJ-CJYH298392710JQ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541718407",
+      "title": "Marineblau / M",
+      "sku": "CJ-CJYH298392711KP",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541751175",
+      "title": "Marineblau / L",
+      "sku": "CJ-CJYH298392712LO",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541783943",
+      "title": "Marineblau / XL",
+      "sku": "CJ-CJYH298392713MN",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541816711",
+      "title": "Marineblau / XXL",
+      "sku": "CJ-CJYH298392714NM",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541849479",
+      "title": "Marineblau / 3XL",
+      "sku": "CJ-CJYH298392715OL",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541882247",
+      "title": "Khaki / M",
+      "sku": "CJ-CJYH298392716PK",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541915015",
+      "title": "Khaki / L",
+      "sku": "CJ-CJYH298392717QJ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541947783",
+      "title": "Khaki / XL",
+      "sku": "CJ-CJYH298392718RI",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617541980551",
+      "title": "Khaki / XXL",
+      "sku": "CJ-CJYH298392719SH",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542013319",
+      "title": "Khaki / 3XL",
+      "sku": "CJ-CJYH298392720TG",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542046087",
+      "title": "Grün / M",
+      "sku": "CJ-CJYH298392721UF",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542078855",
+      "title": "Grün / L",
+      "sku": "CJ-CJYH298392722VE",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542111623",
+      "title": "Grün / XL",
+      "sku": "CJ-CJYH298392723WD",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542144391",
+      "title": "Grün / XXL",
+      "sku": "CJ-CJYH298392724XC",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542177159",
+      "title": "Grün / 3XL",
+      "sku": "CJ-CJYH298392725YB",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542209927",
+      "title": "Himmelblau / M",
+      "sku": "CJ-CJYH298392726ZA",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542242695",
+      "title": "Himmelblau / L",
+      "sku": "CJ-CJYH298392727AZ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542275463",
+      "title": "Himmelblau / XL",
+      "sku": "CJ-CJYH298392728BY",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542308231",
+      "title": "Himmelblau / XXL",
+      "sku": "CJ-CJYH298392729CX",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67617542340999",
+      "title": "Himmelblau / 3XL",
+      "sku": "CJ-CJYH298392730DW",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610990",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/15422970167681",
+   "title": "Strick-Cape «Aria» · Solid, Poncho-Optik",
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/55778755412353",
+      "title": "Weiss",
+      "sku": "CJMY292646901AZ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755445121",
+      "title": "Grasgrün",
+      "sku": "CJMY292646902BY",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755477889",
+      "title": "Helllila",
+      "sku": "CJMY292646903CX",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755510657",
+      "title": "Schwarz",
+      "sku": "CJMY292646904DW",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755543425",
+      "title": "Grau",
+      "sku": "CJMY292646905EV",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755576193",
+      "title": "Kaffeebraun",
+      "sku": "CJMY292646906FU",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755608961",
+      "title": "Khaki",
+      "sku": "CJMY292646907GT",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755641729",
+      "title": "Dunkelgrau",
+      "sku": "CJMY292646908HS",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755674497",
+      "title": "Dunkellila",
+      "sku": "CJMY292646909IR",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755707265",
+      "title": "Himmelblau",
+      "sku": "CJMY292646910JQ",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755740033",
+      "title": "Aprikose",
+      "sku": "CJMY292646911KP",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/55778755772801",
+      "title": "Braun",
+      "sku": "CJMY292646912LO",
+      "inventoryItem": {
+       "harmonizedSystemCode": "610230",
+       "countryCodeOfOrigin": "CN",
+       "countryHarmonizedSystemCodes": {
+        "nodes": []
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

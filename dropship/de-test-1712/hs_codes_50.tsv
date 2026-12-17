@@ -4,7 +4,7 @@ gid://shopify/Product/15412915110273	Abendkleid «Sirène» – High-Slit Meerju
 gid://shopify/Product/15525494686081	Ärmellose Strickweste mit Rundhalsausschnitt	611030	Ärmellose Strickweste (Pullover-Art), gewirkt, Milchfaser = Chemiefaser	hoch
 gid://shopify/Product/15413023342977	Herren-Leinenhose «Lino» – locker & atmungsaktiv	620349	Herrenhose lang, gewebt, Leinen-Baumwoll-Mix; Leinen als prägend angenommen	unsicher: Mischverhältnis unbekannt, bei Baumwolle überwiegend 6203.42
 gid://shopify/Product/15412915470721	Polka-Dot Retro-Kleid «Daisy» – Vintage mit Schleife	620443	Damenkleid, Polyester, gewebt angenommen	mittel: Machart nicht angegeben
-gid://shopify/Product/15413725102465	Cropped Blazer · Damen, mit Pailletten-Detail	620432	Damen-Blazer/Jacke, Denim (Baumwolle), gewebt	mittel: CJ-Angabe Denim bei Pailletten-Blazer zweifelhaft
+gid://shopify/Product/15413725102465	Cropped Blazer · Damen, mit Pailletten-Detail	620433	Damen-Blazer/Jacke, Denim (Baumwolle), gewebt	PRÜFER: Bild zeigt Paillettenstoff, kein Denim → Damen-Jacke/Blazer aus synthetischer Faser 6204.33 (vorher 620432)
 gid://shopify/Product/15413024915841	Slip-Kleid «Nuit» – V-Ausschnitt, Langarm, elegant	620443	Damenkleid (Slip-Kleid), Material nicht angegeben, Polyester gewebt angenommen	unsicher: kein Material im Text
 gid://shopify/Product/15412902953345	2-teilige Mesh-Bluse «Résille» – Langarm mit Hollow-out	610620	Damenbluse aus Mesh (Gewirk), Polyester; 2-teilig mit Bustier, Bluse prägend	mittel: Mesh als Gewirk angenommen
 gid://shopify/Product/15413724676481	Mini-Kleid mit Rüschen · Spaghetti-Träger, elastisch	610443	Damenkleid aus elastischem Stoff (Gewirk), synthetisch angenommen	unsicher: Faser nicht angegeben
@@ -13,16 +13,16 @@ gid://shopify/Product/15412918190465	Blumen-Maxikleid «Fleurette» – Neckhold
 gid://shopify/Product/15412919402881	Etuikleid «Lumea» – Cut-Out Sheath	620443	Damen-Etuikleid, Polyesterfaser, gewebt angenommen	mittel: Machart nicht angegeben
 gid://shopify/Product/15413649998209	Spitzen-Bluse mit Schleife · Damen, Patchwork-Design	620640	Damenbluse mit Spitze, gewebt, Chemiefaser angenommen	unsicher: Faser nicht angegeben
 gid://shopify/Product/15412969406849	T-Shirt-Kleid «Casa» – locker mit Print	610443	T-Shirt-Kleid aus Jersey (Gewirk), Polyester	hoch
-gid://shopify/Product/15448587075969	Midikleid mit Zopfmuster und Blumenprint	610443	Damenkleid mit Zopfmuster, als Gewirk angenommen, synthetisch angenommen	unsicher: Material und Machart nicht angegeben, gewebt wäre 6204.43/44
+gid://shopify/Product/15448587075969	Midikleid mit Zopfmuster und Blumenprint	620443	Damenkleid mit Zopfmuster, als Gewirk angenommen, synthetisch angenommen	PRÜFER: Bild zeigt gewebten bedruckten Stoff mit Falten, kein Zopfstrick («Zopfmuster» Übersetzungsfehler) → Damenkleid gewebt, synthetisch angenommen 6204.43 (Baumwolle wäre 6204.42) (vorher 610443)
 gid://shopify/Product/15421617537409	Boho-Kleid «Indigo» · Ärmellos mit Knopfleiste & Volant	620443	Damenkleid, Material nicht angegeben, Polyester gewebt angenommen	unsicher: kein Material im Text
 gid://shopify/Product/15412919304577	Herren-Rüschenhemd «Monsieur» – French Court Style, Langarm	620520	Herrenhemd, gewebt, Denim = Baumwolle laut Lieferant	mittel: Denim-Angabe bei Rüschenhemd zweifelhaft, Polyester wäre 6205.30
 gid://shopify/Product/15430491373953	Damen A-Linien-Kleid «Fiorella» · Neckholder, bestickt	620443	Damenkleid, Polyester, gewebt (Patchwork, Stickerei)	mittel: Machart nicht ausdrücklich
 gid://shopify/Product/15413074985345	Sommer-Top «Sole» – V-Neck mit Knopfleiste	620640	Damen-Top/Bluse mit Knopfleiste, Polyester, gewebt angenommen	mittel: Machart nicht angegeben
 gid://shopify/Product/15413739684225	Sommerkleid ärmellos · Damen, tailliert & elegant (Schwarz)	620444	Damenkleid, Viskose = künstliche Chemiefaser, gewebt angenommen	mittel: Machart nicht angegeben
-gid://shopify/Product/16604933783943	Herren Langarmshirt Stehkragen	610990	Herren-Langarmshirt (T-Shirt-Art), Gewirk, Polyester	mittel: mit Stehkragen evtl. Hemd 6105.20
+gid://shopify/Product/16604933783943	Herren Langarmshirt Stehkragen	620530	Herren-Langarmshirt (T-Shirt-Art), Gewirk, Polyester	PRÜFER: Bild zeigt gewebtes Schnürhemd mit Stehkragen und Knopfmanschetten, kein T-Shirt (6109 schliesst Kragen aus) → Herrenhemd gewebt, Polyester = 6205.30 (vorher 610990)
 gid://shopify/Product/15519829688705	Strandkleid mit Spaghettiträgern	620443	Damenkleid plissiert, Polyester, gewebt	mittel: Machart nicht ausdrücklich
 gid://shopify/Product/15422934909313	Set «Lino» · Weste + Hose mit geradem Bein	620423	Damen-Ensemble Weste+Hose, Polyester (Terylene), gewebt angenommen	unsicher: Text nennt auch Leinen; Weste evtl. gewirkt
-gid://shopify/Product/15422970167681	Strick-Cape «Aria» · Solid, Poncho-Optik	610230	Damen-Cape/Poncho, gestrickt, Chemiefaser angenommen	unsicher: Faser nicht angegeben; als Pullover-Art 6110.30
+gid://shopify/Product/15422970167681	Strick-Cape «Aria» · Solid, Poncho-Optik	611030	Damen-Cape/Poncho, gestrickt, Chemiefaser angenommen	PRÜFER: leichter Sommer-Layer über Top/Kleid, kein Wetterschutz-Überkleid → nicht 6102; Poncho-Art gestrickt = ähnliche Ware 6110.30 (synthetisch angenommen) (vorher 610230)
 gid://shopify/Product/15422912332161	Herren-Strickhemd «Amalfi» · Ajour-Knit, Camp-Kragen	610520	Herrenhemd gestrickt (Ajour), Chemiefaser angenommen	unsicher: Faser nicht angegeben, Baumwolle wäre 6105.10
 gid://shopify/Product/15524699767169	Kubanische Gliederkette mit Strass, 20 bis 60 cm	711719	Phantasieschmuck aus Zinklegierung (unedles Metall) mit Strass	hoch
 gid://shopify/Product/16607161713031	Panzerketten-Armband (Cuban Link) aus Edelstahl	711719	Phantasieschmuck-Armband aus Edelstahl (unedles Metall)	hoch
