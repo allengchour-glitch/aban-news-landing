@@ -1891,36 +1891,43 @@
   "reel_igfb-20261218T1115": {
    "basis_utc": "2026-12-18T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (23:06 UTC)",
-   "handle": "weitbeinige-hose-mit-kariertem-viskose-fleece-655500",
+   "grund": "",
+   "handle": "nachtlicht-rosenbouquet-fur-muttertag-129600",
    "handles": [
-    "pid:16808301789575",
-    "weitbeinige-hose-mit-kariertem-viskose-fleece",
-    "weitbeinige-hose-mit-kariertem-viskose-fleece-655500"
+    "nachtlicht-rosenbouquet-fur-muttertag",
+    "nachtlicht-rosenbouquet-fur-muttertag-129600",
+    "pid:16742219874695"
    ],
-   "letzter_versuch": "2026-12-17T23:06:12Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T23:06:12Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-17T23:21:57Z",
+   "mc_ids": [
+    473684857,
+    473684870
+   ],
+   "reserviert_um": "2026-12-17T23:21:57Z",
+   "status": "geplant",
    "termin_utc": "2026-12-18T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261218T1915": {
    "basis_utc": "2026-12-18T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Preis veraltet (goldener-drachen-3d-spiegel-630800): Text 28.90 ≠ live 30.90–30.90",
-   "handle": "goldener-drachen-3d-spiegel-630800",
+   "grund": "",
+   "handle": "wanduhr-mit-notenschlussel-und-klaviertasten-956992",
    "handles": [
-    "goldener-drachen-3d-spiegel",
-    "goldener-drachen-3d-spiegel-630800",
-    "pid:16808289894791"
+    "pid:1399973825503956992",
+    "pid:16767367512455",
+    "wanduhr-mit-notenschlussel-und-klaviertasten",
+    "wanduhr-mit-notenschlussel-und-klaviertasten-956992"
    ],
-   "letzter_versuch": "2026-12-17T01:12:11Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T01:12:11Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-17T23:22:15Z",
+   "mc_ids": [
+    473685265,
+    473685272
+   ],
+   "reserviert_um": "2026-12-17T23:22:15Z",
+   "status": "geplant",
    "termin_utc": "2026-12-18T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261219T1115": {
    "basis_utc": "2026-12-19T11:15:00Z",
@@ -3548,20 +3555,22 @@
   "youtube-20261219T0620": {
    "basis_utc": "2026-12-19T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (23:06 UTC)",
-   "handle": "klemmbausteine-blumenstrauss-mit-holzsockel-694144",
+   "grund": "",
+   "handle": "holz-pizzaschieber-mit-antihaft-oberflache-139968",
    "handles": [
-    "klemmbausteine-blumenstrauss-mit-holzsockel",
-    "klemmbausteine-blumenstrauss-mit-holzsockel-694144",
-    "pid:16809418293639",
-    "pid:1760601661778694144"
+    "holz-pizzaschieber-mit-antihaft-oberflache",
+    "holz-pizzaschieber-mit-antihaft-oberflache-139968",
+    "pid:16742018351495",
+    "pid:1727936690381139968"
    ],
-   "letzter_versuch": "2026-12-17T23:06:00Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T23:06:00Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-17T23:21:39Z",
+   "mc_ids": [
+    473684505
+   ],
+   "reserviert_um": "2026-12-17T23:21:39Z",
+   "status": "geplant",
    "termin_utc": "2026-12-19T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261219T1505": {
    "basis_utc": "2026-12-19T15:05:00Z",
@@ -3765,6 +3774,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T23:06:33Z",
+ "stand": "2026-12-17T23:22:30Z",
  "version": 1
 }

@@ -1304,3 +1304,12 @@ slug:osterkranz-mit-eiern-36-36-cm
 name:kuhnachtlampemitusbanschluss
 pid:16743863386503
 slug:kuh-nachtlampe-mit-usb-anschluss
+pid:1727936690381139968
+pid:16742018351495
+slug:holz-pizzaschieber-mit-antihaft-oberflache
+name:nachtlichtrosenbouquetfürmuttertag
+pid:16742219874695
+slug:nachtlicht-rosenbouquet-fur-muttertag
+pid:1399973825503956992
+pid:16767367512455
+slug:wanduhr-mit-notenschlussel-und-klaviertasten
