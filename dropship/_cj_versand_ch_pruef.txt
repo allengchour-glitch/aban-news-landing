@@ -22814,3 +22814,5 @@ cropped-jeans-fur-herren-606000	2509160212401606200	16	12.07	ok	landeseite
 wandteppich-lowenkonig-60e842	2338A479-AFBF-4E39-AFCA-92745D99F599	16	7.12	ok	landeseite
 aquarium-terrarium-temperaturregler-875328	1696081107101429760	7	14.33	ok	landeseite
 american-high-street-washed-jeans-613700	2509160120161613900	16	15.70	ok	landeseite
+signalgenerator-fur-reine-sinuswellen-304512	1691348111752441856	6	8.01	ok	landeseite
+wand-tapestry-fur-stilvolle-raumgestaltung-734536	091437F3-588C-4E00-973F-5D76CACDF3DE	16	8.45	ok	landeseite

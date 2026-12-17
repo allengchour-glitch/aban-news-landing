@@ -179,6 +179,10 @@ PRUEFUNGEN = [
     # Zeile in dropship/_cj_varianten_zuordnung.tsv — sonst bleibt jede Bestellung stehen. Liest nur Cache dropship/_einvarianten_cj_cache.json + Shop, fragt CJ nie. Exit 2 = ⚠️.
     ("EINVARIANTEN-CJ-TEST", ["python3", "automation/einvarianten_cj_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("EINVARIANTEN-CJ", ["python3", "automation/einvarianten_cj_wache.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 (dropship/DROHNEN-HINWEIS-1712.md): jede AKTIVE Drohne (Titel-Regel mit Komposita: «Drohnen-Akku»/«Drohnenkoffer» = Zubehör) trägt den
+    # BAZL-Hinweis <!-- LX-DROHNE-BAZL-1712 --> (keine EU-Klasse C0–C4, UAS.gate, A1/A3, Haftpflicht). Liest nur; Exit 2 = ⚠️ neue Drohne ohne Hinweis → --scharf.
+    ("DROHNEN-HINWEIS-TEST", ["python3", "automation/drohnen_hinweis_1712.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("DROHNEN-HINWEIS", ["python3", "automation/drohnen_hinweis_1712.py", "--wache"], "wache", "--wache"),
     # 17.12.2026 Quelle zu: Importer-Regel data/ohrschmuck_verschluss_regel.json (CJ «Ear Clip/Ear Cuffs» → nie «Ohrklemme»/«ohne Ohrloch» ohne clip-on/non-pierced/magnetic-Beleg),
     # hermetisch: 16 Kanarien JS+PY, Mutationsprobe 15/15 je Seite, Gleichlauf JS=PY, Verdrahtung fallenSicher + 3 Importer (dropship/OHRSCHMUCK-QUELLE-1712.md).
     ("OHRSCHMUCK-VERSCHLUSS-TEST", [NODE, "automation/ohrschmuck_verschluss_test.mjs"], "exit", "_test.mjs"),

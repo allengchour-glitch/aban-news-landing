@@ -150,3 +150,50 @@ Bei der Anlage auf Doppel-Treffer achten:
   - Warenkörbe und Käufe (Shopify UTM/gclid)
   - Conversions
 - 14 Tage: Urteil je Produkt: behalten, Gebot senken oder raus.
+
+## PRÜFER (unabhängige Nachmessung 17.12.2026, ~21:20 UTC) – Urteil: **KORRIGIERT**
+
+### A. Entwurf/Kampagne – GEMESSEN (HYPD `google_ads_list_changes` + GAQL)
+- **Der Bericht stimmte nicht:** Beide Entwürfe («Schmuck 1712» `ns74aytv…` und «Bessere Produkte 1712» `ns71cwrt…`) stehen auf `applied` (approvedAt 21:15:03, appliedAt 21:15:21 bzw. 21:15:15 UTC, Bestätigung des Betreibers «ads freigdben check geld», Warnung LARGE_NEW_BUDGET quittiert). Die Abschnitte §3 «Nicht freigegeben» und §6 «18.12. freigeben oder verfallen lassen» sind damit **überholt**.
+- GAQL `campaign` 24648692050 «Schmuck 1712»: **status PAUSED**, SHOPPING, Merchant 5797470070, Feed-Label CHF_99383214465, Priorität 0 (niedrig), ohne Such-/Partnernetz, Präsenz, **Budget CHF 5/Tag**, Kosten 0 / Impressionen 0 (letzte 7 T). `serving_status` = SERVING ist der Google-Standardwert und bei PAUSED ohne Wirkung.
+- `campaign_criterion`: nur Standort **2756 Schweiz** (positiv) + 3 Geräte-Standardkriterien. Keine anderen Länder.
+- `ad_group_criterion`: Anzeigengruppe 203238802295 ENABLED, **eine einzige Produktgruppe «All products» (UNIT, CHF 0.01)** → solange Schritt 2 fehlt, würde das Einschalten das **ganze Feed** bewerben (inkl. Risiko-Klassen). Tor 1 bleibt Pflicht.
+- Schwester «Bessere Produkte 1712» (24637553211) ebenfalls PAUSED, CHF 5/Tag → zusammen CHF 10/Tag, nicht gleichzeitig einschalten.
+
+### B. Produkte – GEMESSEN (Shopify Admin live, Text gelesen; GAQL `shopping_product`; Hauptbilder angesehen)
+- Alle 12: ACTIVE, Vendor LuxeStyle, ≥4 Bilder, im Feed CHF_99383214465 (de/fr/it), IN_STOCK, Marke `luxestyle`, **keine Ablehnung**; einziger Befund `not_eligible_in_any_campaign` (normal bei pausierter Kampagne), dazu bei IT- und teils FR-Kopien `item_limit_reached_ads_css` (Over capacity CH). DE-Kopie überall ohne Kapazitätsbefund.
+- **Netto-Marge nachgerechnet** (Preis × 0,956 − 0.30 − unitCost) für alle Varianten: alle 12 Zeilen der Tabelle stimmen auf ±0.01; Gebote = 1,5 % der kleinsten Marge stimmen.
+- Keine Heilversprechen, keine Fremdmarke im Titel/Text. Kein Lizenzprodukt.
+
+**Aus der Auswahl ENTFERNT (4 Produkte, 12 Artikel-IDs):**
+| # | Produkt | Grund (gemessen) |
+|---|---|---|
+| 2 | Moissanit-Armband Kreis-Design (Silber) | Der **Anzeigentitel im Feed** lautet «… (Silber) \| LuxeStyle CH 3mm Or 10 Punkte» – kaputter Variantenname erscheint direkt in der Anzeige; «Aus hochwertigem Silber gefertigt» und «(Silber)» im Titel ohne Beleg (Falschversprechen-Risiko beim Material). |
+| 4 | Herz-Armband «Sister» | **Klares Falschversprechen im Text:** oben «feste Gravur, nicht änderbar», weiter unten «Kombination aus personalisierbaren Buchstaben … (DIY-Bohrung)» und Punkt «Personalisierbare Buchstaben und Zirkonia». Erst nach Textkorrektur bewerben. |
+| 5 | «Halskette mit Zirkonia-Kreuzanhänger» | **Bild widerspricht Titel:** Hauptbild und Tragebild zeigen eine Kette mit hängenden Baguette-Steinchen, **kein Kreuz**; der Text nennt auch nur «geometrisches Design». Titel = Falschangabe; Suchabsicht «kreuzkette» wäre Fehlklick. |
+| 10 | «Herrenarmband mit Zirkonia, 3 mm» | **Bild zeigt Set Tennis-Halskette + Armband** («20inches»), Varianten tragen Halsketten-Längen 46–56 cm, Titel/Text sagen nur «Armband». Unklar, was geliefert wird → Retouren-/Beschwerderisiko. |
+
+**Bleiben (8 Produkte, 37 Artikel-IDs), mit Hinweisen:**
+- #1 Perlen-Halskette: Material ist Perlmutt (Muschel), Feed-Titel trägt «Weiss/Rot Perlmutt» → vertretbar. Text «Weisse Mutterschale» ist eine Fehlübersetzung (→ «Perlmutt»), kein Ausschlussgrund.
+- #3 Ohrstecker, #6 Fusskette, #8 Perlenring: SKU ist `CJ-<pid>` (CJ-Produkt vorhanden), aber CJ-Lagerwache nur «keine-cj-sku» (Stand Okt.) → **Lieferbarkeit vor Einschalten messen** (Tor 4).
+- #7 Tennis-Armband schwarz: Titel ohne «Herren», Tag `damen`; Text sagt «für Männer». Unkritisch.
+- #8 Perlenring: «natürliche Süsswasserperle» = Lieferantenangabe (QUELLE CJ), nicht geprüft.
+- #12 Kubanische Gliederkette: Bilder zeigen Panzerkette mit **Zirkonia-Schmetterlingen** (Text «Tier-Elemente» passt; «Tierkreiszeichen» nicht belegt → streichen empfohlen). Suchabsicht eher «panzerkette schmetterling».
+- #9, #11: ok.
+
+### C. Korrigierte Liste für Schritt 2 (item_id, Rest ausgeschlossen, 37 IDs)
+- #1 (0.38): `shopify_ZZ_15449595183489_67801370558855`, `shopify_ZZ_15449595183489_67801370591623`
+- #3 (0.28): `shopify_ZZ_15448902435201_55878218908033`
+- #6 (0.26): `shopify_ZZ_16603690762631_67611986264455`
+- #7 (0.25): `shopify_ZZ_15509386363265_67801592955271`, `shopify_ZZ_15509386363265_67801592988039`
+- #8 (0.25): `shopify_ZZ_15524884644225_56222474371457`
+- #9 (0.25): `shopify_ZZ_15448899584385_56064960561537`, `shopify_ZZ_15448899584385_56064960594305`, `shopify_ZZ_15448899584385_56064960627073`, `shopify_ZZ_15448899584385_56064960659841`, `shopify_ZZ_15448899584385_56064960692609`
+- #11 (0.23): die 11 IDs aus §3 (alle `shopify_ZZ_15524884808065_…`)
+- #12 (0.25): die 14 IDs aus §3 (alle `shopify_ZZ_15497421062529_…`)
+- **Nicht aufnehmen:** alle IDs von #2 (15521489846657), #4 (15517582492033), #5 (15448899551617), #10 (15510336536961).
+- Überschneidung mit «Bessere Produkte 1712»: 0 (kein Produkt-ID-Treffer im Schwesterbericht).
+
+### D. Was jetzt gilt
+1. Kampagne bleibt PAUSIERT. Einschalten erst nach Tor §4 (Produktfilter 37 IDs zurückgelesen, Negativliste angewendet, Testkauf mit gclid, Lieferbarkeit #3/#6/#8 gemessen).
+2. Die Frist «18.12. 21:14 UTC» ist gegenstandslos (Entwurf ist angewendet).
+3. Falschversprechen zum Korrigieren (nicht vom Prüfer geändert): #4 «personalisierbare Buchstaben», #5 Titel «Kreuzanhänger», #10 «Armband» statt Set, #2 «Silber»/Variantennamen, #12 «Tierkreiszeichen», #1 «Mutterschale».
