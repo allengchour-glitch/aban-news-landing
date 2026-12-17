@@ -1,0 +1,5698 @@
+{
+ "stand": "2026-12-17 14:34–14:36 UTC",
+ "quelle": "CJ API /logistic/freightCalculate CN->FR, quantity 1, Hauptkonto (CJ_KONTO nicht gesetzt), Helfer automation/cj_versand_ch_sichtbar.cj",
+ "aufrufe": 20,
+ "variante": "jeweils Variante 1 (= leichteste, gleiche vid wie dropship/ausland-1712/cj_linien.json)",
+ "definition": {
+  "zoll_abfertigung_usd": "totalPostageFee - logisticPrice (CJ-Aufschlag; taxesFee und clearanceOperationFee waren bei allen Linien 0)",
+  "brauchbar": "Laufzeit-Obergrenze <= 25 Tage und nicht DHL Official",
+  "gewaehlt_vorsichtig": "guenstigste brauchbare Linie nach fracht_usd*0.87126 + max(aufschlag_usd*0.87126, EUR 5*0.9326) CHF - gleiche Logik wie AUSLAND-DE-AT-1712.md (dort nachgerechnet, Abweichung <= 0.01)"
+ },
+ "kurs": {
+  "CHF_je_EUR": 0.9326,
+  "CHF_je_USD": 0.87126,
+  "quelle": "EZB 16.12.2026 via frankfurter.dev, wie AUSLAND-DE-AT-1712.md"
+ },
+ "produkte": [
+  {
+   "handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "titel": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken",
+   "grund": "top-verkauf-90T",
+   "gruppe": "Top",
+   "preis_chf": 16.9,
+   "vid": "1647832847077617664",
+   "variantSku": "CJYD169874506FU",
+   "gewicht_g": 95.0,
+   "ek_usd": 2.14,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:33",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 117
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 27,
+   "anzahl_brauchbar": 23,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 4.98,
+    "total_usd": 8.18,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 9.0
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 5.68,
+     "total_usd": 5.68,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 5.74,
+     "total_usd": 5.74,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 4.98,
+     "total_usd": 8.18,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 5.68,
+     "total_usd": 9.68,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 5.78,
+     "total_usd": 9.78,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 4.78,
+     "total_usd": 10.58,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 4.8,
+     "total_usd": 10.6,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 4.87,
+     "total_usd": 10.67,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 4.98,
+     "total_usd": 10.78,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 5.45,
+     "total_usd": 11.25,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 5.66,
+     "total_usd": 11.46,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 5.68,
+     "total_usd": 11.48,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 5.89,
+     "total_usd": 11.69,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 5.95,
+     "total_usd": 11.75,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 5.97,
+     "total_usd": 11.77,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 6.03,
+     "total_usd": 11.83,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 6.32,
+     "total_usd": 12.12,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 6.38,
+     "total_usd": 12.18,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 6.54,
+     "total_usd": 12.34,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 6.72,
+     "total_usd": 12.52,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 7.3,
+     "total_usd": 13.1,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 7.4,
+     "total_usd": 13.2,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 8.9,
+     "total_usd": 14.7,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 16.22,
+     "total_usd": 22.02,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "abendkleid-sirene-high-slit-meerjungfrau-mit-schleppe",
+   "titel": "Abendkleid «Sirène» – High-Slit Meerjungfrau mit Schleppe",
+   "grund": "top-besuch-90T",
+   "gruppe": "Top",
+   "preis_chf": 49.9,
+   "vid": "2605310132541637500",
+   "variantSku": "CJLY291617301AZ",
+   "gewicht_g": 320.0,
+   "ek_usd": 12.94,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:39",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 107
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 7.73,
+    "total_usd": 10.93,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 11.4
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 8.55,
+     "total_usd": 8.55,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 9.2,
+     "total_usd": 9.2,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 7.73,
+     "total_usd": 10.93,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 8.51,
+     "total_usd": 12.51,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 8.82,
+     "total_usd": 12.82,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 7.34,
+     "total_usd": 13.14,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 7.34,
+     "total_usd": 13.14,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 7.58,
+     "total_usd": 13.38,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 7.92,
+     "total_usd": 13.72,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 8.4,
+     "total_usd": 14.2,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 8.51,
+     "total_usd": 14.31,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 8.73,
+     "total_usd": 14.53,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 8.82,
+     "total_usd": 14.62,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 8.84,
+     "total_usd": 14.64,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 9.41,
+     "total_usd": 15.21,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 9.91,
+     "total_usd": 15.71,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 9.96,
+     "total_usd": 15.76,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 10.25,
+     "total_usd": 16.05,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 10.45,
+     "total_usd": 16.25,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 10.47,
+     "total_usd": 16.27,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 10.7,
+     "total_usd": 16.5,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 11.8,
+     "total_usd": 17.6,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 11.95,
+     "total_usd": 17.75,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 19.07,
+     "total_usd": 19.07,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 14.56,
+     "total_usd": 20.36,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 20.45,
+     "total_usd": 20.45,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 20.36,
+     "total_usd": 26.16,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "2-teiliges-leinen-set-provence-hemd-wide-leg-hose",
+   "titel": "2-teiliges Leinen-Set «Provence» – Hemd & Wide-Leg-Hose",
+   "grund": "top-besuch-90T",
+   "gruppe": "Top",
+   "preis_chf": 39.9,
+   "vid": "2605300847261631000",
+   "variantSku": "CJLS291603501AZ",
+   "gewicht_g": 445.0,
+   "ek_usd": 9.78,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:41",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 97
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 9.16,
+    "total_usd": 12.36,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 12.64
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 10.53,
+     "total_usd": 10.53,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 11.13,
+     "total_usd": 11.13,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 9.16,
+     "total_usd": 12.36,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 9.87,
+     "total_usd": 13.87,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 10.3,
+     "total_usd": 14.3,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 9.48,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 9.52,
+     "total_usd": 15.32,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 9.64,
+     "total_usd": 15.44,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 9.64,
+     "total_usd": 15.44,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 9.87,
+     "total_usd": 15.67,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 10.3,
+     "total_usd": 16.1,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 10.47,
+     "total_usd": 16.27,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 10.48,
+     "total_usd": 16.28,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 11.1,
+     "total_usd": 16.9,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 11.13,
+     "total_usd": 16.93,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 11.69,
+     "total_usd": 17.49,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 11.78,
+     "total_usd": 17.58,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 12.51,
+     "total_usd": 18.31,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 12.74,
+     "total_usd": 18.54,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 12.8,
+     "total_usd": 18.6,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 13.07,
+     "total_usd": 18.87,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 14.3,
+     "total_usd": 20.1,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 14.48,
+     "total_usd": 20.28,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 21.22,
+     "total_usd": 21.22,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 22.18,
+     "total_usd": 22.18,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 17.71,
+     "total_usd": 23.51,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 22.65,
+     "total_usd": 28.45,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "abendkleid-aurora-satin-spaghettitrager-schlitz",
+   "titel": "Abendkleid «Aurora» · Satin, Spaghettiträger & Schlitz",
+   "grund": "top-besuch-90T",
+   "gruppe": "Top",
+   "preis_chf": 26.9,
+   "vid": "2606080925471613100",
+   "variantSku": "CJYD292633701AZ",
+   "gewicht_g": 420.0,
+   "ek_usd": 8.96,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:43",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 87
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 8.87,
+    "total_usd": 12.07,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 12.39
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 10.22,
+     "total_usd": 10.22,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 10.75,
+     "total_usd": 10.75,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 8.87,
+     "total_usd": 12.07,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 9.59,
+     "total_usd": 13.59,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 10.0,
+     "total_usd": 14.0,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 9.18,
+     "total_usd": 14.98,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 9.2,
+     "total_usd": 15.0,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 9.34,
+     "total_usd": 15.14,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 9.34,
+     "total_usd": 15.14,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 9.59,
+     "total_usd": 15.39,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 9.92,
+     "total_usd": 15.72,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 10.12,
+     "total_usd": 15.92,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 10.15,
+     "total_usd": 15.95,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 10.74,
+     "total_usd": 16.54,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 10.78,
+     "total_usd": 16.58,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 11.33,
+     "total_usd": 17.13,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 11.42,
+     "total_usd": 17.22,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 12.1,
+     "total_usd": 17.9,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 12.29,
+     "total_usd": 18.09,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 12.29,
+     "total_usd": 18.09,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 12.6,
+     "total_usd": 18.4,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 13.8,
+     "total_usd": 19.6,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 13.98,
+     "total_usd": 19.78,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 20.8,
+     "total_usd": 20.8,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 22.18,
+     "total_usd": 22.18,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 17.07,
+     "total_usd": 22.87,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 22.19,
+     "total_usd": 27.99,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "boho-resort-set-2-teilig-sommer-kollektion-2026-top-hose",
+   "titel": "Boho Resort-Set · 2-teilig (Top & Hose)",
+   "grund": "top-besuch-90T",
+   "gruppe": "Top",
+   "preis_chf": 44.9,
+   "vid": "2605300752571606100",
+   "variantSku": "CJLS291594901AZ",
+   "gewicht_g": 480.0,
+   "ek_usd": 9.29,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:45",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 77
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 9.56,
+    "total_usd": 12.76,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 12.99
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 10.98,
+     "total_usd": 10.98,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 11.67,
+     "total_usd": 11.67,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 9.56,
+     "total_usd": 12.76,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 10.24,
+     "total_usd": 14.24,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 10.71,
+     "total_usd": 14.71,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 9.88,
+     "total_usd": 15.68,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 9.94,
+     "total_usd": 15.74,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 10.07,
+     "total_usd": 15.87,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 10.07,
+     "total_usd": 15.87,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 10.24,
+     "total_usd": 16.04,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 10.84,
+     "total_usd": 16.64,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 10.94,
+     "total_usd": 16.74,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 10.95,
+     "total_usd": 16.75,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 11.61,
+     "total_usd": 17.41,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 11.62,
+     "total_usd": 17.42,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 12.19,
+     "total_usd": 17.99,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 12.28,
+     "total_usd": 18.08,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 13.1,
+     "total_usd": 18.9,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 13.37,
+     "total_usd": 19.17,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 13.52,
+     "total_usd": 19.32,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 13.72,
+     "total_usd": 19.52,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 15.0,
+     "total_usd": 20.8,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 15.18,
+     "total_usd": 20.98,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 21.83,
+     "total_usd": 21.83,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 22.18,
+     "total_usd": 22.18,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 18.59,
+     "total_usd": 24.39,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 23.29,
+     "total_usd": 29.09,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "herren-sommershirt-breeze-leicht-atmungsaktiv",
+   "titel": "Herren-Sommershirt «Breeze» – leicht & atmungsaktiv",
+   "grund": "kategorie-Mode",
+   "gruppe": "Mode",
+   "preis_chf": 24.9,
+   "vid": "2605310648231628000",
+   "variantSku": "CJYH291641501AZ",
+   "gewicht_g": 210.0,
+   "ek_usd": 5.97,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:49",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 57
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 6.32,
+    "total_usd": 9.52,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 10.17
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 7.14,
+     "total_usd": 7.14,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 7.51,
+     "total_usd": 7.51,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 6.32,
+     "total_usd": 9.52,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 6.93,
+     "total_usd": 10.93,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 7.13,
+     "total_usd": 11.13,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 6.1,
+     "total_usd": 11.9,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 6.1,
+     "total_usd": 11.9,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 6.25,
+     "total_usd": 12.05,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 6.58,
+     "total_usd": 12.38,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 6.73,
+     "total_usd": 12.53,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 6.93,
+     "total_usd": 12.73,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 7.18,
+     "total_usd": 12.98,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 7.4,
+     "total_usd": 13.2,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 7.57,
+     "total_usd": 13.37,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 7.62,
+     "total_usd": 13.42,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 7.67,
+     "total_usd": 13.47,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 7.91,
+     "total_usd": 13.71,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 8.01,
+     "total_usd": 13.81,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 8.47,
+     "total_usd": 14.27,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 8.62,
+     "total_usd": 14.42,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 8.63,
+     "total_usd": 14.43,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 9.6,
+     "total_usd": 15.4,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 9.72,
+     "total_usd": 15.52,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 17.17,
+     "total_usd": 17.17,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 11.8,
+     "total_usd": 17.6,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 18.73,
+     "total_usd": 18.73,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 18.34,
+     "total_usd": 24.14,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "wide-leg-hose-largo-gerades-bein-elegant",
+   "titel": "Wide-Leg-Hose «Largo» – gerades Bein, elegant",
+   "grund": "kategorie-Mode",
+   "gruppe": "Mode",
+   "preis_chf": 29.9,
+   "vid": "2605310710351635400",
+   "variantSku": "CJTZ291646601AZ",
+   "gewicht_g": 440.0,
+   "ek_usd": 5.8,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:51",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 47
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 9.1,
+    "total_usd": 12.3,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 12.59
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 10.47,
+     "total_usd": 10.47,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 11.04,
+     "total_usd": 11.04,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 9.1,
+     "total_usd": 12.3,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 9.81,
+     "total_usd": 13.81,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 10.24,
+     "total_usd": 14.24,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 9.42,
+     "total_usd": 15.22,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 9.45,
+     "total_usd": 15.25,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 9.58,
+     "total_usd": 15.38,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 9.58,
+     "total_usd": 15.38,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 9.81,
+     "total_usd": 15.61,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 10.23,
+     "total_usd": 16.03,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 10.4,
+     "total_usd": 16.2,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 10.42,
+     "total_usd": 16.22,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 11.03,
+     "total_usd": 16.83,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 11.06,
+     "total_usd": 16.86,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 11.62,
+     "total_usd": 17.42,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 11.7,
+     "total_usd": 17.5,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 12.43,
+     "total_usd": 18.23,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 12.64,
+     "total_usd": 18.44,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 12.7,
+     "total_usd": 18.5,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 12.98,
+     "total_usd": 18.78,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 14.21,
+     "total_usd": 20.01,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 14.38,
+     "total_usd": 20.18,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 21.14,
+     "total_usd": 21.14,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 22.18,
+     "total_usd": 22.18,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 17.58,
+     "total_usd": 23.38,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 22.56,
+     "total_usd": 28.36,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "etuikleid-lumea-cut-out-sheath",
+   "titel": "Etuikleid «Lumea» – Cut-Out Sheath",
+   "grund": "kategorie-Mode",
+   "gruppe": "Mode",
+   "preis_chf": 34.9,
+   "vid": "2605310141081619200",
+   "variantSku": "CJLY291617801AZ",
+   "gewicht_g": 310.0,
+   "ek_usd": 5.31,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:53",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 37
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 7.61,
+    "total_usd": 10.81,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 11.29
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 8.42,
+     "total_usd": 8.42,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 9.04,
+     "total_usd": 9.04,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 7.61,
+     "total_usd": 10.81,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 8.4,
+     "total_usd": 12.4,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 8.7,
+     "total_usd": 12.7,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 7.23,
+     "total_usd": 13.03,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 7.23,
+     "total_usd": 13.03,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 7.46,
+     "total_usd": 13.26,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 7.79,
+     "total_usd": 13.59,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 8.25,
+     "total_usd": 14.05,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 8.4,
+     "total_usd": 14.2,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 8.58,
+     "total_usd": 14.38,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 8.67,
+     "total_usd": 14.47,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 8.7,
+     "total_usd": 14.5,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 9.27,
+     "total_usd": 15.07,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 9.76,
+     "total_usd": 15.56,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 9.82,
+     "total_usd": 15.62,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 10.04,
+     "total_usd": 15.84,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 10.28,
+     "total_usd": 16.08,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 10.29,
+     "total_usd": 16.09,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 10.52,
+     "total_usd": 16.32,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 11.6,
+     "total_usd": 17.4,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 11.75,
+     "total_usd": 17.55,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 18.9,
+     "total_usd": 18.9,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 14.3,
+     "total_usd": 20.1,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 20.45,
+     "total_usd": 20.45,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 20.18,
+     "total_usd": 25.98,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "floral-sommerkleid-marguerite-ruschen-trager-figurbetont",
+   "titel": "Floral-Sommerkleid «Marguerite» – Rüschen-Träger, figurbetont",
+   "grund": "kategorie-Mode",
+   "gruppe": "Mode",
+   "preis_chf": 34.9,
+   "vid": "2606030235371635200",
+   "variantSku": "CJLY291898301AZ",
+   "gewicht_g": 230.0,
+   "ek_usd": 5.31,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:55",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 27
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 6.56,
+    "total_usd": 9.76,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 10.38
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 7.4,
+     "total_usd": 7.4,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 7.81,
+     "total_usd": 7.81,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 6.56,
+     "total_usd": 9.76,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 7.14,
+     "total_usd": 11.14,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 7.37,
+     "total_usd": 11.37,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 6.32,
+     "total_usd": 12.12,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 6.32,
+     "total_usd": 12.12,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 6.49,
+     "total_usd": 12.29,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 6.83,
+     "total_usd": 12.63,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 7.03,
+     "total_usd": 12.83,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 7.14,
+     "total_usd": 12.94,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 7.48,
+     "total_usd": 13.28,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 7.67,
+     "total_usd": 13.47,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 7.85,
+     "total_usd": 13.65,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 7.91,
+     "total_usd": 13.71,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 7.96,
+     "total_usd": 13.76,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 8.17,
+     "total_usd": 13.97,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 8.41,
+     "total_usd": 14.21,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 8.83,
+     "total_usd": 14.63,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 8.96,
+     "total_usd": 14.76,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 9.0,
+     "total_usd": 14.8,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 10.0,
+     "total_usd": 15.8,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 10.14,
+     "total_usd": 15.94,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 17.52,
+     "total_usd": 17.52,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 12.3,
+     "total_usd": 18.1,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 18.73,
+     "total_usd": 18.73,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 18.7,
+     "total_usd": 24.5,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "cropped-blazer-damen-mit-pailletten-detail",
+   "titel": "Cropped Blazer · Damen, mit Pailletten-Detail",
+   "grund": "kategorie-Mode",
+   "gruppe": "Mode",
+   "preis_chf": 44.9,
+   "vid": "2606010804101618200",
+   "variantSku": "CJYD291724701AZ",
+   "gewicht_g": 265.0,
+   "ek_usd": 7.88,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:57",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 17
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 6.96,
+    "total_usd": 10.16,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 10.73
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 7.85,
+     "total_usd": 7.85,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 8.35,
+     "total_usd": 8.35,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 6.96,
+     "total_usd": 10.16,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 7.91,
+     "total_usd": 11.91,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 8.18,
+     "total_usd": 12.18,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 6.72,
+     "total_usd": 12.52,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 6.72,
+     "total_usd": 12.52,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 6.92,
+     "total_usd": 12.72,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 7.25,
+     "total_usd": 13.05,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 7.56,
+     "total_usd": 13.36,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 7.91,
+     "total_usd": 13.71,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 7.99,
+     "total_usd": 13.79,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 8.12,
+     "total_usd": 13.92,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 8.33,
+     "total_usd": 14.13,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 8.65,
+     "total_usd": 14.45,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 9.12,
+     "total_usd": 14.92,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 9.13,
+     "total_usd": 14.93,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 9.17,
+     "total_usd": 14.97,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 9.47,
+     "total_usd": 15.27,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 9.54,
+     "total_usd": 15.34,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 9.66,
+     "total_usd": 15.46,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 10.7,
+     "total_usd": 16.5,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 10.84,
+     "total_usd": 16.64,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 18.12,
+     "total_usd": 18.12,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 18.73,
+     "total_usd": 18.73,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 13.17,
+     "total_usd": 18.97,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 19.35,
+     "total_usd": 25.15,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "kreuz-halskette-gold-edelstahl",
+   "titel": "Kreuz-Halskette Gold · Edelstahl-Anhänger",
+   "grund": "kategorie-Schmuck",
+   "gruppe": "Schmuck",
+   "preis_chf": 15.9,
+   "vid": "2606120736221609600",
+   "variantSku": "CJLX293133101AZ",
+   "gewicht_g": 25.0,
+   "ek_usd": 1.53,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:34:59",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 7
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 26,
+   "anzahl_brauchbar": 22,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Liquid Line",
+    "fracht_usd": 3.91,
+    "total_usd": 9.71,
+    "aufschlag_usd": 5.8,
+    "tage": "7-11",
+    "kosten_chf_inkl_max_aufschlag_eur5": 8.46
+   },
+   "linien": [
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 4.66,
+     "total_usd": 4.66,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 4.78,
+     "total_usd": 4.78,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 4.46,
+     "total_usd": 7.66,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 4.92,
+     "total_usd": 8.92,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 4.95,
+     "total_usd": 8.95,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 3.91,
+     "total_usd": 9.71,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 4.01,
+     "total_usd": 9.81,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 4.02,
+     "total_usd": 9.82,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 4.23,
+     "total_usd": 10.03,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 4.27,
+     "total_usd": 10.07,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 4.42,
+     "total_usd": 10.22,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 4.92,
+     "total_usd": 10.72,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 4.94,
+     "total_usd": 10.74,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 4.98,
+     "total_usd": 10.78,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 5.0,
+     "total_usd": 10.8,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 5.03,
+     "total_usd": 10.83,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 5.1,
+     "total_usd": 10.9,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 5.36,
+     "total_usd": 11.16,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 5.56,
+     "total_usd": 11.36,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 5.98,
+     "total_usd": 11.78,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 6.39,
+     "total_usd": 12.19,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 6.54,
+     "total_usd": 12.34,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 7.77,
+     "total_usd": 13.57,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 14.94,
+     "total_usd": 20.74,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "edelstahl-armband-coeur-herz-gold",
+   "titel": "Edelstahl-Armband «Cœur» · Herz, Gold",
+   "grund": "kategorie-Schmuck",
+   "gruppe": "Schmuck",
+   "preis_chf": 16.9,
+   "vid": "2606151011001608800",
+   "variantSku": "CJSL293552301AZ",
+   "gewicht_g": 16.0,
+   "ek_usd": 3.86,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:35:01",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 46
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 26,
+   "anzahl_brauchbar": 22,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Liquid Line",
+    "fracht_usd": 3.78,
+    "total_usd": 9.58,
+    "aufschlag_usd": 5.8,
+    "tage": "7-11",
+    "kosten_chf_inkl_max_aufschlag_eur5": 8.35
+   },
+   "linien": [
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 4.52,
+     "total_usd": 4.52,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 4.67,
+     "total_usd": 4.67,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 4.46,
+     "total_usd": 7.66,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 4.83,
+     "total_usd": 8.83,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 4.84,
+     "total_usd": 8.84,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 3.78,
+     "total_usd": 9.58,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 3.9,
+     "total_usd": 9.7,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 3.91,
+     "total_usd": 9.71,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 4.04,
+     "total_usd": 9.84,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 4.27,
+     "total_usd": 10.07,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 4.28,
+     "total_usd": 10.08,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 4.81,
+     "total_usd": 10.61,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 4.83,
+     "total_usd": 10.63,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 4.85,
+     "total_usd": 10.65,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 4.87,
+     "total_usd": 10.67,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 4.9,
+     "total_usd": 10.7,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 4.94,
+     "total_usd": 10.74,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 5.24,
+     "total_usd": 11.04,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 5.42,
+     "total_usd": 11.22,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 5.81,
+     "total_usd": 11.61,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 6.39,
+     "total_usd": 12.19,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 6.54,
+     "total_usd": 12.34,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 7.77,
+     "total_usd": 13.57,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 14.77,
+     "total_usd": 20.57,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "stern-ohrringe-gold-4zack",
+   "titel": "Stern-Ohrringe Gold · 4-Zack",
+   "grund": "kategorie-Schmuck",
+   "gruppe": "Schmuck",
+   "preis_chf": 18.9,
+   "vid": "2065322741278482434",
+   "variantSku": "CJLX293117101AZ",
+   "gewicht_g": 18.0,
+   "ek_usd": 4.99,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:35:03",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 36
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 27,
+   "anzahl_brauchbar": 23,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Liquid Line",
+    "fracht_usd": 3.81,
+    "total_usd": 9.61,
+    "aufschlag_usd": 5.8,
+    "tage": "7-11",
+    "kosten_chf_inkl_max_aufschlag_eur5": 8.37
+   },
+   "linien": [
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 4.56,
+     "total_usd": 4.56,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 4.7,
+     "total_usd": 4.7,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 4.46,
+     "total_usd": 7.66,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 4.85,
+     "total_usd": 8.85,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 4.86,
+     "total_usd": 8.86,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 3.81,
+     "total_usd": 9.61,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 3.93,
+     "total_usd": 9.73,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 3.94,
+     "total_usd": 9.74,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 4.09,
+     "total_usd": 9.89,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 4.27,
+     "total_usd": 10.07,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 4.32,
+     "total_usd": 10.12,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 4.84,
+     "total_usd": 10.64,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 4.85,
+     "total_usd": 10.65,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 4.88,
+     "total_usd": 10.68,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 4.89,
+     "total_usd": 10.69,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 4.93,
+     "total_usd": 10.73,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 4.97,
+     "total_usd": 10.77,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 5.27,
+     "total_usd": 11.07,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 5.44,
+     "total_usd": 11.24,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 5.85,
+     "total_usd": 11.65,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 6.39,
+     "total_usd": 12.19,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 6.54,
+     "total_usd": 12.34,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 7.77,
+     "total_usd": 13.57,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 14.81,
+     "total_usd": 20.61,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "herrenuhr-carre-minimalist-square",
+   "titel": "Herrenuhr «Carré» – Minimalist Square",
+   "grund": "kategorie-Uhren",
+   "gruppe": "Uhren",
+   "preis_chf": 39.9,
+   "vid": "2605290753021619700",
+   "variantSku": "CJNS291490601AZ",
+   "gewicht_g": 49.0,
+   "ek_usd": 5.03,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:35:06",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 26
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 14,
+   "anzahl_brauchbar": 12,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Liquid Line",
+    "fracht_usd": 4.28,
+    "total_usd": 10.08,
+    "aufschlag_usd": 5.8,
+    "tage": "7-11",
+    "kosten_chf_inkl_max_aufschlag_eur5": 8.78
+   },
+   "linien": [
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 5.24,
+     "total_usd": 9.24,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 4.28,
+     "total_usd": 10.08,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 4.72,
+     "total_usd": 10.52,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 4.78,
+     "total_usd": 10.58,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 5.29,
+     "total_usd": 11.09,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 5.33,
+     "total_usd": 11.13,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 5.96,
+     "total_usd": 11.76,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 6.39,
+     "total_usd": 12.19,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 6.48,
+     "total_usd": 12.28,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 6.54,
+     "total_usd": 12.34,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 7.77,
+     "total_usd": 13.57,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 15.38,
+     "total_usd": 21.18,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "minimalistische-armbanduhr-im-koreanischen-sti-609400",
+   "titel": "Minimalistische Armbanduhr im Koreanischen Stil",
+   "grund": "kategorie-Uhren",
+   "gruppe": "Uhren",
+   "preis_chf": 16.9,
+   "vid": "2605280256221609900",
+   "variantSku": "CJJX291271501AZ",
+   "gewicht_g": 105.0,
+   "ek_usd": 4.02,
+   "kern15": true,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:35:08",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 16
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 14,
+   "anzahl_brauchbar": 12,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Liquid Line",
+    "fracht_usd": 5.13,
+    "total_usd": 10.93,
+    "aufschlag_usd": 5.8,
+    "tage": "7-11",
+    "kosten_chf_inkl_max_aufschlag_eur5": 9.52
+   },
+   "linien": [
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 5.9,
+     "total_usd": 9.9,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 5.13,
+     "total_usd": 10.93,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 5.6,
+     "total_usd": 11.4,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 5.86,
+     "total_usd": 11.66,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 6.09,
+     "total_usd": 11.89,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 6.11,
+     "total_usd": 11.91,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 6.63,
+     "total_usd": 12.43,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 6.88,
+     "total_usd": 12.68,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 7.49,
+     "total_usd": 13.29,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 7.61,
+     "total_usd": 13.41,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 9.16,
+     "total_usd": 14.96,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 15.36,
+     "total_usd": 15.36,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 17.0,
+     "total_usd": 17.0,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 16.4,
+     "total_usd": 22.2,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "gefutterte-jacke-mit-farbblocken-639300",
+   "titel": "Gefütterte Jacke mit Farbblöcken",
+   "grund": "top-verkauf-90T",
+   "gruppe": "Top",
+   "preis_chf": 39.9,
+   "vid": "2512190235471639500",
+   "variantSku": "CJJK265898101AZ",
+   "gewicht_g": 720.0,
+   "ek_usd": 14.1,
+   "kern15": false,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:35:59",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 6
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 28,
+   "anzahl_brauchbar": 24,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 12.48,
+    "total_usd": 15.68,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 15.54
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 14.04,
+     "total_usd": 14.04,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 15.36,
+     "total_usd": 15.36,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 12.48,
+     "total_usd": 15.68,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 13.23,
+     "total_usd": 17.23,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 13.92,
+     "total_usd": 17.92,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 12.69,
+     "total_usd": 18.49,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 12.95,
+     "total_usd": 18.75,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 12.95,
+     "total_usd": 18.75,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 13.23,
+     "total_usd": 19.03,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 13.9,
+     "total_usd": 19.7,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Clothing Line",
+     "fracht_usd": 13.94,
+     "total_usd": 19.74,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 14.08,
+     "total_usd": 19.88,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 14.48,
+     "total_usd": 20.28,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 14.9,
+     "total_usd": 20.7,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 15.1,
+     "total_usd": 20.9,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 15.62,
+     "total_usd": 21.42,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 15.76,
+     "total_usd": 21.56,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 17.07,
+     "total_usd": 22.87,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 17.74,
+     "total_usd": 23.54,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 18.27,
+     "total_usd": 24.07,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 18.4,
+     "total_usd": 24.2,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 19.81,
+     "total_usd": 25.61,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 20.04,
+     "total_usd": 25.84,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 25.97,
+     "total_usd": 25.97,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 27.35,
+     "total_usd": 27.35,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 24.63,
+     "total_usd": 30.43,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 27.7,
+     "total_usd": 33.5,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 44.3,
+     "total_usd": 44.3,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "memory-foam-nackenkissen-schmetterlingsform-619900",
+   "titel": "Memory Foam Nackenkissen Schmetterlingsform",
+   "grund": "top-verkauf-90T",
+   "gruppe": "Top",
+   "preis_chf": 42.9,
+   "vid": "2608110542471610500",
+   "variantSku": "CJYD305138401AZ",
+   "gewicht_g": 1354.0,
+   "ek_usd": 9.55,
+   "kern15": false,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:36:01",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 45
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 25,
+   "anzahl_brauchbar": 21,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 25.25,
+    "total_usd": 28.45,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 26.66
+   },
+   "linien": [
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 25.12,
+     "total_usd": 25.12,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 28.44,
+     "total_usd": 28.44,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 25.25,
+     "total_usd": 28.45,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 25.34,
+     "total_usd": 31.14,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 25.74,
+     "total_usd": 31.54,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 26.42,
+     "total_usd": 32.22,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 26.42,
+     "total_usd": 32.22,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 28.72,
+     "total_usd": 34.52,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 28.81,
+     "total_usd": 34.61,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 29.26,
+     "total_usd": 35.06,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 30.24,
+     "total_usd": 36.04,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 30.26,
+     "total_usd": 36.06,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 31.32,
+     "total_usd": 37.12,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 31.56,
+     "total_usd": 37.36,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 31.91,
+     "total_usd": 37.71,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 32.86,
+     "total_usd": 38.66,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 35.57,
+     "total_usd": 41.37,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 39.35,
+     "total_usd": 45.15,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 40.8,
+     "total_usd": 46.6,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 55.81,
+     "total_usd": 55.81,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 55.81,
+     "total_usd": 55.81,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 53.71,
+     "total_usd": 59.51,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 54.47,
+     "total_usd": 60.27,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 68.15,
+     "total_usd": 73.95,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 74.98,
+     "total_usd": 74.98,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "k68-signal-detektor-46ae1c",
+   "titel": "K68 Signal-Detektor",
+   "grund": "top-verkauf-90T",
+   "gruppe": "Top",
+   "preis_chf": 64.9,
+   "vid": "1CA953B0-2696-4D83-AA9E-E949F8DEFAAE",
+   "variantSku": "CJXFZNZN00614-Black",
+   "gewicht_g": 412.0,
+   "ek_usd": 28.24,
+   "kern15": false,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:36:04",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 35
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 14,
+   "anzahl_brauchbar": 12,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Euro Sensitive F",
+    "fracht_usd": 9.9,
+    "total_usd": 13.9,
+    "aufschlag_usd": 4.0,
+    "tage": "12-20",
+    "kosten_chf_inkl_max_aufschlag_eur5": 13.29
+   },
+   "linien": [
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 9.9,
+     "total_usd": 13.9,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 9.8,
+     "total_usd": 15.6,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 10.01,
+     "total_usd": 15.81,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 10.63,
+     "total_usd": 16.43,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 11.3,
+     "total_usd": 17.1,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 11.97,
+     "total_usd": 17.77,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 12.13,
+     "total_usd": 17.93,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 12.45,
+     "total_usd": 18.25,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 13.64,
+     "total_usd": 19.44,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 13.82,
+     "total_usd": 19.62,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 20.66,
+     "total_usd": 20.66,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 22.18,
+     "total_usd": 22.18,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 16.88,
+     "total_usd": 22.68,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 22.04,
+     "total_usd": 27.84,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "geburtsstein-armband-pois-zarte-kette-mit-steinen",
+   "titel": "Geburtsstein-Armband «Pois» · zarte Kette mit Steinen",
+   "grund": "kategorie-Schmuck",
+   "gruppe": "Schmuck",
+   "preis_chf": 24.9,
+   "vid": "2606070406141608800",
+   "variantSku": "CJSL292427705EV",
+   "gewicht_g": 20.0,
+   "ek_usd": 7.52,
+   "kern15": false,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:36:06",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 25
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 26,
+   "anzahl_brauchbar": 22,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Liquid Line",
+    "fracht_usd": 3.83,
+    "total_usd": 9.63,
+    "aufschlag_usd": 5.8,
+    "tage": "7-11",
+    "kosten_chf_inkl_max_aufschlag_eur5": 8.39
+   },
+   "linien": [
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 4.58,
+     "total_usd": 4.58,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 4.72,
+     "total_usd": 4.72,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 4.46,
+     "total_usd": 7.66,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 4.88,
+     "total_usd": 8.88,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 4.89,
+     "total_usd": 8.89,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 3.83,
+     "total_usd": 9.63,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 3.95,
+     "total_usd": 9.75,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 3.96,
+     "total_usd": 9.76,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 4.13,
+     "total_usd": 9.93,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 4.27,
+     "total_usd": 10.07,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 4.34,
+     "total_usd": 10.14,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 4.87,
+     "total_usd": 10.67,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 4.88,
+     "total_usd": 10.68,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 4.9,
+     "total_usd": 10.7,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 4.93,
+     "total_usd": 10.73,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 4.96,
+     "total_usd": 10.76,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 5.01,
+     "total_usd": 10.81,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 5.29,
+     "total_usd": 11.09,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 5.48,
+     "total_usd": 11.28,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 5.88,
+     "total_usd": 11.68,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 6.39,
+     "total_usd": 12.19,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 6.54,
+     "total_usd": 12.34,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 7.77,
+     "total_usd": 13.57,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 15.28,
+     "total_usd": 15.28,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 14.84,
+     "total_usd": 20.64,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  },
+  {
+   "handle": "quadratische-mechanikuhr-im-antik-stil-600100",
+   "titel": "Quadratische Mechanikuhr im Antik-Stil",
+   "grund": "kategorie-Uhren",
+   "gruppe": "Uhren",
+   "preis_chf": 23.9,
+   "vid": "2605190745421600700",
+   "variantSku": "CJJX289626001AZ",
+   "gewicht_g": 113.0,
+   "ek_usd": 10.78,
+   "kern15": false,
+   "abfrage": {
+    "zeit_utc": "2026-12-17 14:36:15",
+    "code": 200,
+    "message": "Success",
+    "rest_punkte": 15
+   },
+   "route": "CN->FR",
+   "anzahl_linien": 27,
+   "anzahl_brauchbar": 23,
+   "gewaehlt_vorsichtig": {
+    "name": "CJPacket Ordinary E",
+    "fracht_usd": 5.19,
+    "total_usd": 8.39,
+    "aufschlag_usd": 3.2,
+    "tage": "7-15",
+    "kosten_chf_inkl_max_aufschlag_eur5": 9.18
+   },
+   "linien": [
+    {
+     "name": "CJPacket Ordinary I",
+     "fracht_usd": 5.91,
+     "total_usd": 5.91,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Eub",
+     "fracht_usd": 6.02,
+     "total_usd": 6.02,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary E",
+     "fracht_usd": 5.19,
+     "total_usd": 8.39,
+     "zoll_abfertigung_usd": 3.2,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Ordinary F",
+     "fracht_usd": 5.88,
+     "total_usd": 9.88,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Euro Sensitive F",
+     "fracht_usd": 5.99,
+     "total_usd": 9.99,
+     "zoll_abfertigung_usd": 4.0,
+     "tage": "12-20",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary VIP",
+     "fracht_usd": 4.97,
+     "total_usd": 10.77,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket YT Ordinary",
+     "fracht_usd": 5.0,
+     "total_usd": 10.8,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary",
+     "fracht_usd": 5.09,
+     "total_usd": 10.89,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Liquid Line",
+     "fracht_usd": 5.25,
+     "total_usd": 11.05,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-11",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Sensitive",
+     "fracht_usd": 5.73,
+     "total_usd": 11.53,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary F",
+     "fracht_usd": 5.88,
+     "total_usd": 11.68,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Postal",
+     "fracht_usd": 6.03,
+     "total_usd": 11.83,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "12-50",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "YunExpress Ordinary",
+     "fracht_usd": 6.13,
+     "total_usd": 11.93,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-10",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Sensitive",
+     "fracht_usd": 6.21,
+     "total_usd": 12.01,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive",
+     "fracht_usd": 6.21,
+     "total_usd": 12.01,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-12",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket EQ Ordinary",
+     "fracht_usd": 6.28,
+     "total_usd": 12.08,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "9-14",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Ordinary",
+     "fracht_usd": 6.57,
+     "total_usd": 12.37,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "4-7",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Ordinary Over Length",
+     "fracht_usd": 6.7,
+     "total_usd": 12.5,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "7-15",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Over Length",
+     "fracht_usd": 6.79,
+     "total_usd": 12.59,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Fast Line",
+     "fracht_usd": 7.03,
+     "total_usd": 12.83,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "6-9",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "Qfulfillment A line",
+     "fracht_usd": 7.65,
+     "total_usd": 13.45,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "10-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "PostNL",
+     "fracht_usd": 7.77,
+     "total_usd": 13.57,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "15-45",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Pro",
+     "fracht_usd": 9.35,
+     "total_usd": 15.15,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "13-22",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Pure Electricity",
+     "fracht_usd": 15.5,
+     "total_usd": 15.5,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "13-18",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Super Pure Electricity",
+     "fracht_usd": 17.0,
+     "total_usd": 17.0,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "12-25",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "CJPacket Sensitive Oversize Line",
+     "fracht_usd": 16.55,
+     "total_usd": 22.35,
+     "zoll_abfertigung_usd": 5.8,
+     "tage": "8-16",
+     "brauchbar": true,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    },
+    {
+     "name": "DHL Official",
+     "fracht_usd": 37.19,
+     "total_usd": 37.19,
+     "zoll_abfertigung_usd": 0.0,
+     "tage": "4-7",
+     "brauchbar": false,
+     "taxesFee": 0,
+     "clearanceOperationFee": 0
+    }
+   ]
+  }
+ ]
+}
