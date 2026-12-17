@@ -22132,3 +22132,7 @@ nagelhautpflege-set-637900	2608090919011638500	3	6.16	ok	landeseite
 elegantes-strickkleid-mit-taillengurtel-629800	2608090923181620500	16	9.10	ok	landeseite
 bequeme-freizeitschuhe-mit-weicher-sohle-612700	2608090703051613500	16	13.43	ok	landeseite
 vielseitiger-damen-pullover-mit-rundhalsaussch-609400	2608071458411600000	16	9.10	ok	landeseite
+wideside-denim-jeans-unisex-610400	2608080147321611200	16	15.70	ok	landeseite
+denim-hose-mit-weitem-bein-616300	2608060641301616900	16	14.37	ok	landeseite
+asymmetrische-low-rise-jeans-mit-knopfleiste-611500	2608050135341612200	16	10.85	ok	landeseite
+retro-loose-fit-wide-leg-denim-jeans-fur-damen-631600	2608041058591632400	16	12.36	ok	landeseite
