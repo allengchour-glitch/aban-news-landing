@@ -393,7 +393,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   if (!hatVorgabe(pid) && !kontingentFrei()) { kiLeer = true; if (st) st.textFehlt = true; console.log('PAUSE: Text-KI leer — keine CJ-Detailabfrage'); break; }
   const dj = await cj(`/product/query?pid=${pid}`); await sleep(1300);
   const d = dj.data || {};
-  { const ag = akkuGrund(d.productNameEn || '', d.categoryName || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(d.productNameEn || '').slice(0, 70)}`); continue; } }   // 07.12.2026: Gegenprüfung mit der Detail-Kategorie (Einzelaufträge «pid:» kommen ohne Listeneintrag)
+  { const ag = akkuGrund(d.productNameEn || '', d.categoryName || '', d.description || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(d.productNameEn || '').slice(0, 70)}`); continue; } }   // 07.12.2026: Gegenprüfung mit der Detail-Kategorie (Einzelaufträge «pid:» kommen ohne Listeneintrag)
   const imgs = (d.productImageSet || []).filter(u => /^https/.test(u)).slice(0, 20);
   if (imgs.length < 2) { console.log('✗ zu wenig Bilder:', item); continue; }
   const feats = (d.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

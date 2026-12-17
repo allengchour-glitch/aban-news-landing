@@ -119,7 +119,7 @@ const MUTANTEN = [
   ["NORM: Kameraakku-Typ (EN-EL15) bleibt ein Code", "CODE1.test(x) ? x : ", ""],
   ["Kategorie: bis zu zwei Wörter vor «Batteries» (Mobile Phone Batteries)", "(?:[\\w&-]+\\s+){0,2}(?:batteries|battery packs?|power banks?)", "(?:[\\w&-]+\\s+)?(?:batteries|battery packs?|power banks?)"],
   ["NORM: Kameraakku-Typ mit längerem Suffix (EB-BG950ABE)", "/^[a-z]{1,4}-[a-z]{0,4}\\d+[a-z0-9]{0,6}$/i", "/^[a-z]{1,3}-[a-z]{0,3}\\d+[a-z]{0,2}$/i"],
-  ["Stromquelle: Jump-Starter auch ohne mAh", "/\\bjump\\s+starters?\\b/i", "/\\bjump\\s+starter\\b.*\\d\\s*mah\\b/i"],
+  ["Stromquelle: Jump-Starter auch ohne mAh", "const STARTHILFE = /\\bjump[\\s-]?start(?:ers?|ing)?\\b|", "const STARTHILFE = /\\bjump[\\s-]?start(?:ers?|ing)?\\b(?=.*\\d\\s*mah\\b)|"],
   ["Stromquelle: Energiespeicher mit Ah", "/\\benergy\\s+storage\\b.*\\d\\s*(?:ah|wh|kwh)\\b|", "/\\benergy\\s+storage\\b.*\\d\\s*(?:wh|kwh)\\b|"],
   ["Stromquelle-Zubehör: Klemmen/Kabel-Wörter", "new Set(['clamp', 'clamps', 'jumper', 'jumpers', 'leads', 'cable', 'cables',", "new Set(['cable', 'cables',"],
   ["Mobile Power Supply: Zubehör-Kopf ohne Leistung ist frei", "(MOBILE_POWER.test(nm) && !(ACC_QUELLE.has(h) && !/\\b\\d{3,}\\s*(?:w|wh|kwh|mah|ah)\\b/i.test(nm)))", "MOBILE_POWER.test(nm)"],
@@ -175,7 +175,34 @@ const MUTANTEN = [
   ["Quelle: Power Pack/Source/Supply", "/\\bpower\\s+(?:pack|source|supply)\\b", "/\\bpowerX\\s+(?:pack|source|supply)\\b"],
   ["Quelle: Charging/Energy Bank", "/\\b(?:charging|energy|backup)\\s+bank\\b/i,", "/\\b(?:chargingX|energyX|backupX)\\s+bank\\b/i,"],
   ["Quelle: Solar Generator", "/\\bsolar\\s+generator\\b/i,", "/\\bsolarX\\s+generator\\b/i,"],
-  ["Quelle: Jump Starter", "/\\bjump\\s+starters?\\b/i", "/\\bjumpX\\s+starters?\\b/i"],
+  ["Quelle: Jump Starter", "const STARTHILFE = /\\bjump[\\s-]?start(?:ers?|ing)?\\b|", "const STARTHILFE = /\\bjumpX[\\s-]?start(?:ers?|ing)?\\b|"],
+  // v4 17.12.2026: Starthilfe und VR-Kopfband
+  ["Starthilfe: Starter Booster", "|\\bstarter\\s+booster\\b|", "|\\bstarterX\\s+booster\\b|"],
+  ["Starthilfe: Emergency Start Power", "|\\bemergency\\s+start(?:ing|er)?\\s+power\\b|", "|\\bemergencyX\\s+start(?:ing|er)?\\s+power\\b|"],
+  ["Starthilfe: Power Starter", "|\\bpower\\s+starter\\b/i;", "|\\bpowerX\\s+starter\\b/i;"],
+  ["Starthilfe: Netz-Ladegerät mit Startfunktion ist frei", " && !(STARTHILFE.test(qm[0]) && NETZ.test(nm) && !KAPAZITAET.test(nm))) {", ") {"],
+  ["Starthilfe hinter «with»", "  if (START_MIT.test(nm) && !NETZ.test(nm) && !ACC_QUELLE.has(h)) return 'starthilfe';", ""],
+  ["Starthilfe hinter «with»: Kabel/Klemmen sind Zubehör", "(?!\\w*\\s+(?:clamps?|cables?|leads?|wires?|cords?)\\b)/i;   // «… Air Pump", "/i;   // «… Air Pump"],
+  ["Starthilfe hinter «with»: Netzgerät", "if (START_MIT.test(nm) && !NETZ.test(nm) && ", "if (START_MIT.test(nm) && "],
+  ["Starthilfe: Netzstecker-Muster", "const NETZ = /\\b(?:eu|us|uk|au|ac)[\\s-]*plug\\b|", "const NETZ = /\\b(?:euX|usX|ukX|auX|acX)[\\s-]*plug\\b|"],
+  ["Starthilfe: Netz AC 220V", "|\\bmains\\b|\\bac\\s*(?:100|110|120|220|230|240)\\s*v?\\b|", "|\\bmains\\b|"],
+  ["Beschreibung: Startstrom", "  if (beschr && (START_STROM.test(beschr) ||", "  if (beschr && (false ||"],
+  ["Beschreibung: «jump starter» + Kapazität", "|| (START_TEXT.test(beschr) && /\\b\\d+", "|| (false && /\\b\\d+"],
+  ["Beschreibung: «jump starter» nur mit Kapazität", "(START_TEXT.test(beschr) && /\\b\\d+(?:[.,]\\d+)?\\s*(?:mah|ah|wh)\\b/i.test(beschr))", "(START_TEXT.test(beschr))"],
+  ["Beschreibung: «not a jump starter» ist verneint", "const START_TEXT = /(?<!\\b(?:not|no|without|cannot|never|non)[\\s-](?:[a-z]+\\s){0,3})", "const START_TEXT = /"],
+  ["Beschreibung: Startstrom ab 300 A", "(?:[3-9]\\d\\d|[1-9]\\d{3})\\s*a\\b/i;", "\\d+\\s*a\\b/i;"],
+  ["Beschreibung: Netzgerät", "&& !NETZ.test(nm + ' ' + beschr) && !KABEL_NAME", "&& !KABEL_NAME"],
+  ["Beschreibung: Kabel/Klemmen im Namen", "&& !KABEL_NAME.test(nm)) return 'starthilfe';", ") return 'starthilfe';"],
+  ["Beschreibung: HTML entfernen", ".replace(/<[^>]{0,400}>/g, ' ')", ""],
+  ["VR-Kopfband", "  if (KOPFBAND.test(nm) && VR_KONTEXT.test(nm)", "  if (false && KOPFBAND.test(nm) && VR_KONTEXT.test(nm)"],
+  ["VR-Kopfband: Elite/Halo Strap", "|\\b(?:elite|halo|comfort)\\s+straps?\\b/i;", "/i;"],
+  ["VR-Kopfband: VR-Kontext nötig", "KOPFBAND.test(nm) && VR_KONTEXT.test(nm) && VR_AKKU", "KOPFBAND.test(nm) && VR_AKKU"],
+  ["VR-Kopfband: Head Wear als Kontext", "|headsets?|head[\\s-]*wear)\\b/i;", "|headsets?)\\b/i;"],
+  ["VR-Kopfband: Akku-Signal nötig", "VR_KONTEXT.test(nm) && VR_AKKU.test(nm) && !VR_GERAET", "VR_KONTEXT.test(nm) && !VR_GERAET"],
+  ["VR-Kopfband: Battery Life", "|\\bbatter(?:y|ies)\\s+(?:life|pack)\\b|\\bpower\\s*banks?", "|\\bbatter(?:y|ies)\\s+(?:pack)\\b|\\bpower\\s*banks?"],
+  ["VR-Kopfband: with Battery", "|\\b(?:built[\\s-]?in|with|integrated)\\s+(?:[a-z0-9-]+\\s+){0,2}batter(?:y|ies)\\b/i;\nconst VR_GERAET", "/i;\nconst VR_GERAET"],
+  ["VR-Kopfband: Gerät (Stirnlampe/Kopfhörer) ist frei", "&& !VR_GERAET.test(nm) &&", "&&"],
+  ["VR-Kopfband: Halter/Polster ohne Kapazität ist frei", " && !(VR_ZUB.test(nm) && !KAPAZITAET.test(nm))) return 'vr-akku';", ") return 'vr-akku';"],
   ["Quelle: USV", "/\\bups\\b.*\\d\\s*mah\\b/i,", "/\\bupsX\\b.*\\d\\s*mah\\b/i,"],
   ["Quelle: Charging Treasure", "/\\bcharging\\s+treasure\\b/i,", "/\\bchargingX\\s+treasure\\b/i,"],
   ["Quelle: Portable Charger mit Kapazität", "/\\bportable\\s+(?:power|charger)\\b", "/\\bportableX\\s+(?:power|charger)\\b"],
@@ -219,6 +246,7 @@ const MUTANTEN = [
 function pruefe(mod) {
   const bad = [];
   for (const [nm, cat, soll] of ALLE) if (mod.akkuEinzeln(nm, cat) !== soll) bad.push(nm.slice(0, 50));
+  for (const [nm, cat, be, soll] of orig.FAELLE_BESCHR) if (mod.akkuEinzeln(nm, cat, be) !== soll) bad.push('[B] ' + nm.slice(0, 46));   // v4: Fälle mit CJ-Beschreibung (Liste aus dem Original, nie aus der Mutante)
   return bad;
 }
 
@@ -235,6 +263,11 @@ if (/child_process|^\s*import\s|\bimport\s*\(|\brequire\s*\(|process\.binding|\b
   const lang = ['battery '.repeat(2000), 'a'.repeat(50000), '18650 '.repeat(3000) + 'charger', 'with '.repeat(5000), 'Lithium Battery With '.repeat(500), '1 x '.repeat(5000) + 'battery charger', ' '.repeat(100000) + 'x', '3,7V '.repeat(8000),
     'set '.repeat(4000) + 'battery ' + 'and '.repeat(4000) + 'charger', 'Power Bank '.repeat(3000), '| '.repeat(20000) + 'battery', '(' .repeat(20000), 'battery,'.repeat(5000)];
   for (const b of lang) { const t0 = Date.now(); orig.akkuGrund(b, 'Batteries'); orig.akkuGrund(b, ''); const ms = Date.now() - t0; if (ms > 400) { ok = false; console.log(`✗ Laufzeit ${ms} ms bei ${b.length} Zeichen (Backtracking?)`); } }
+  for (const v of [undefined, null, 0, 123, {}, [], ' ']) {   // v4: ungültige Beschreibung ändert nichts
+    try { if (orig.akkuGrund('Drone Battery', '', v) !== 'kopf' || orig.akkuGrund('Car Tire Inflator Pump', '', v) !== null) { ok = false; console.log('✗ ungültige Beschreibung', JSON.stringify(v)); } }
+    catch (e) { ok = false; console.log('✗ Ausnahme bei ungültiger Beschreibung', JSON.stringify(v), e.message); }
+  }
+  for (const b of ['starting current '.repeat(20000), '<'.repeat(100000), 'peak current: 9'.repeat(10000) + '00A', '<p>'.repeat(30000)]) { const t0 = Date.now(); orig.akkuGrund('Car Tool Kit', '', b); const ms = Date.now() - t0; if (ms > 400) { ok = false; console.log(`✗ Laufzeit ${ms} ms bei Beschreibung ${b.length} Zeichen`); } }
   if (ok) console.log('✓ Robustheit: ungültige Eingaben und lange Namen'); else fehler++;
 }
 
@@ -246,7 +279,7 @@ try {
   fs.writeFileSync(p0, src);
   const m0 = await import(pathToFileURL(p0).href + '?k=0');
   const b0 = pruefe(m0);
-  if (b0.length) { fehler++; console.log(`✗ Kopie an anderem Pfad besteht ${b0.length} Fälle nicht:`, b0.slice(0, 12).join(' | ')); } else console.log(`✓ Kopie an anderem Pfad: ${ALLE.length} Fälle (${orig.FAELLE.length} Kern + ${GROSS.length} Spähtrupp/Prüfer/Einzelbedingung)`);
+  if (b0.length) { fehler++; console.log(`✗ Kopie an anderem Pfad besteht ${b0.length} Fälle nicht:`, b0.slice(0, 12).join(' | ')); } else console.log(`✓ Kopie an anderem Pfad: ${ALLE.length} Fälle (${orig.FAELLE.length} Kern + ${GROSS.length} Spähtrupp/Prüfer/Einzelbedingung) + ${orig.FAELLE_BESCHR.length} mit Beschreibung`);
   // 3. Mutanten
   let erkannt = 0;
   for (const [i, [name, alt, neu]] of MUTANTEN.entries()) {

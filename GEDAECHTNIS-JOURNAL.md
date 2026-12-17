@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 05:45 UTC · 🔋🔗 Akku-Regel v4 + Ratgeber-Links
+**Akku:** `lib/akku_einzeln.mjs` v4 — Starthilfe (Jump-start/Starter Booster, «with Jump-start», Beschreibung ≥300 A oder «jump starter»+Kapazität) und `vr-akku` (VR-Kopfband mit Akkupack) gesperrt; Beschreibung als 3. Argument in 3 Importern; Prüfer korrigierte «Battery Pack Not Included»-Falschsperre. Tests 2397+14, Mutanten 201/201, Tagesprüfung AKKU-EINZELN-TEST. Bestand: 4 aktive zusätzliche Treffer → Quest-Kopfband 5000 Tag gesetzt, Luftpumpe 605600 CH-Check läuft. Bericht `dropship/AKKU-LUECKEN-1712.md`.
+**Links:** 8 tote/umgeleitete Links in 5 Ratgebern ersetzt (Amber-Wood-Parfum, Kulturbeutel, Gewürzmühle, Packwürfel; Rosen-Absatz/Powerbank-FAQ entfernt), Live-Preise in Überschriften nachgezogen, JSON-LD geparst; Wache 0 tot/0 umgeleitet. Offen: FR der 5 Artikel veraltet; Slim Wallet nur Kollektionslink. Bericht `dropship/RATGEBER-LINKS-1712.md`.
+
 ## 2026-12-17 05:00 UTC · 🎄 Adventskalender-Ratgeber (Folgeaufgabe 37)
 Toter Magnet-Selbstgestalten (DRAFT) → Sticker «Hoi zäme», Panda-Preis 14.90→18.90, 4 tote Adventskalender im Block «Passend dazu» → 4 aktive Schmuckstücke, Stand 17.12., Live-Summe CHF 41.50 ergänzt, ehrlicher Satz «für Weihnachten 2026 zu spät». Prüfer: alles bestätigt. Offen: 2 tote + 6 umgeleitete Links in 5 anderen Ratgebern (`ratgeber_links_reparieren.py --vorschlag`). Bericht `dropship/ADVENT-RATGEBER-1712.md`.
 

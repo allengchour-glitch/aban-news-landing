@@ -155,10 +155,12 @@ PRUEFUNGEN = [
     ("GEFAHRGUT-TEST", [NODE, "automation/gefahrgut_regel_test.mjs"], "exit", "_test.mjs"),
     ("GEFAHRGUT", ["python3", "automation/gefahrgut_regel.py", "--wache"], "wache", "--wache"),
     # 17.12.2026 Folgeaufgabe 33 (dropship/POWERBANK-BESTAND-1712.md): aktive Powerbanks/Starthilfegeräte (UN3480) brauchen ein CH-Linien-Urteil
-    # (dropship/_cj_versand_ch_pruef.txt) und bei «ok» den Google-Tag google-kanal-powerbank-ungetestet. Test = 30 Kanarien + Mutationsprobe 12/12 (kein Netz);
+    # (dropship/_cj_versand_ch_pruef.txt) und bei «ok» den Google-Tag google-kanal-powerbank-ungetestet. Test = 35 Kanarien + Mutationsprobe 15/15 (kein Netz, Stand 17.12. AKKU-LUECKEN-1712);
     # Wache = Shopify-Suche mit Komposita, liest nur (FIX fliegt hier raus), Exit 2 = ⚠️ Befund, 3 = unklar.
     ("POWERBANK-CH-TEST", ["python3", "automation/powerbank_ch_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("POWERBANK-CH", ["python3", "automation/powerbank_ch_wache.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 (dropship/AKKU-LUECKEN-1712.md): Importer-Regel lib/akku_einzeln.mjs v4 (Starthilfe, VR-Kopfband) — 2394 Fälle + 14 mit Beschreibung, Mutationsprobe 201/201, ~11 s, kein Netz.
+    ("AKKU-EINZELN-TEST", [NODE, "automation/lib/akku_einzeln_test.mjs"], "exit", "_test.mjs"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

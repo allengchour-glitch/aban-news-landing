@@ -3310,3 +3310,8 @@ gid://shopify/Product/16805832425863	nicht-versendbar	Moderne Stehlampe mit Stof
 gid://shopify/Product/16767358992775	ok	Zweipersonen-Zelt für Camping und Bergtouren
 gid://shopify/Product/16790679880071	ok	Trolley-Reisetasche · 52 cm · Leder
 gid://shopify/Product/16804617945479	ok	Aluminiumkoffer 18 Zoll mit Zahlenschloss
+gid://shopify/Product/16798280876423	ok	Doppelter Monitorarm mit Hebefunktion
+gid://shopify/Product/16800016040327	ok	Infrarot-Lacktrockner für Autolackierung · 1500 W
+gid://shopify/Product/16799832244615	ok	Kühlmatte für Hunde · waschbar · Stoff
+gid://shopify/Product/16801248870791	ok	Dip-Station für Zuhause · 2 Stangen
+gid://shopify/Product/16799846007175	nicht-versendbar	Metall-Blumenregal mit 4 Etagen · 80 cm

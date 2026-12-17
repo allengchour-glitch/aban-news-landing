@@ -42,15 +42,19 @@ KLASSE_JA = {
     "oculus-quest-3-kopfband-mit-10000mah-powerbank-326336",  # CJ «… Headband … 10000mAh Large Capacity» — Akkupack im Band, kein Gerät
     "auto-luftpumpe-mit-notstarter-100w-606100",            # Prüfer 17.12.: CJ «New Car Air Pump With Jump-start Power Supply», Kategorie «Jump Starter» —
                                                             # Titel «… mit Notstarter» fiel durch VOR_GERAET und «notstartger»; akkuGrund() sperrt den CJ-Namen auch nicht
+    "meta-quest-3-kopfband-mit-5000mah-akku-484352",        # 17.12. (AKKU-LUECKEN-1712): CJ «Head Wear Battery Life … Headband», 5000 mAh im Band speist das Headset —
+                                                            # Entscheid wie beim 10000er: Akkupack, kein Gerät (akkuGrund 'vr-akku')
+    "auto-luftpumpe-mit-stromversorgung-605600",            # 17.12. (AKKU-LUECKEN-1712): CJ «Car Air Pump Power Supply», Kategorie «Jump Starter», Beschreibung
+                                                            # «Emergency jump starter and air pump combo [8000 mAh]», Packliste «Car Jump Starter X 1pc» — Titel nennt kein Starterwort
 }
 KLASSE_NEIN = {
     "outdoor-solar-powerbank-fur-mobiltelefone-331776",     # CJ: «no built-in lithium battery» — Solarlader ohne Zelle
     "faltbarer-handyhalter-mit-powerbank-gehause-294948",   # CJ: Bausatz «without battery»
 }
 
-QUELLE = re.compile(r"power[\s-]?banks?|power[\s-]?stations?|starthilfe|jump[\s-]?starter|notstartger|starter[\s-]?booster|auto[\s-]?starter|"
+QUELLE = re.compile(r"power[\s-]?banks?|power[\s-]?stations?|starthilfe|jump[\s-]?start(?:er)?|notstart(?:ger|er)|starter[\s-]?booster|auto[\s-]?starter|"
                     r"solar[\s-]?generator", re.I)
-ZUB_NACH = re.compile(r"[\s-]*(?:h[üu]lle|tasche|geh[äa]use|etui|kit\b|bausatz|halter|halterung|ladekabel|kabel\b|adapter|case\b|cover\b|schutz)", re.I)
+ZUB_NACH = re.compile(r"[\s-]*(?:h[üu]lle|tasche|geh[äa]use|etui|kit\b|bausatz|halter|halterung|ladekabel|kabel\b|klemme\w*|adapter|case\b|cover\b|schutz)", re.I)
 VOR_GERAET = re.compile(r"(?:\bmit\b|\bund\b|&|\+|\bf[üu]r\b)", re.I)
 NICHT_LI = re.compile(r"batteriebetrieben|\b\d?\s*x\s*aa\b|\baa[\s-]batter|ohne\s+(?:akku|batterie)", re.I)
 VERDACHT = re.compile(r"\b\d{1,3}(?:['’.]?\d{3})\s*mah\b", re.I)
@@ -130,7 +134,8 @@ def bewerte(produkte, urteile):
 # Shopify-Suche: Grundwörter + Komposita, die mit dem Wort NICHT beginnen (Lehre 17.12.: title:*wort* findet keine Komposita)
 SUCHE = ("status:active AND (title:*powerbank* OR title:*power* OR title:*starthilfe* OR title:*starthilfegerät* OR title:*starthilfegerat* "
          "OR title:*notstartgerät* OR title:*notstartgerat* OR title:*notstarter* OR title:*jumpstarter* OR title:*jump* OR title:*starter* OR title:*booster* "
-         "OR title:*powerstation* OR title:*solargenerator* OR title:*mah* OR tag:sort-powerbanks)")
+         "OR title:*powerstation* OR title:*solargenerator* OR title:*mah* OR title:*stromversorgung* OR title:*notstrom* OR tag:sort-powerbanks"
+         + "".join(f" OR handle:{h}" for h in sorted(KLASSE_JA)) + ")")   # 17.12.: Handliste immer in der Suche (Titel ohne Grundwort, z. B. «Auto-Luftpumpe mit Stromversorgung»)
 
 
 def lesen(gql):
@@ -203,12 +208,13 @@ def wache():
 KANARIEN_JA = ["Powerbank mit Kabel", "Power Bank mit Schnellladung & integriertem Kabel", "Slim Powerbank 10000 mAh",
                "Kabellose Powerbank für Apple Watch", "12V Starthilfe Power Bank 500A", "Auto-Starter-Booster", "Notstartgerät 12V",
                "Mobiles Starthilfegerät mit 8-in-1-Beleuchtung", "Magnetische Power-Bank 5000mAh", "Tragbare Powerstation 300W",
-               "Jump Starter 2000A für Benziner", "Solar-Powerbank 20000mAh mit Taschenlampe", "Mini-Powerbank 5000 mAh"]
+               "Jump Starter 2000A für Benziner", "Solar-Powerbank 20000mAh mit Taschenlampe", "Mini-Powerbank 5000 mAh",
+               "Notstarter 12V 600A", "Jump-Start Powerpack 12V 1000A", "Kompakter Notstarter mit Luftpumpe"]   # 17.12. (AKKU-LUECKEN-1712): Notstarter/Jump-Start ohne «-gerät»/«-er»
 KANARIEN_NEIN = ["Powerbank-Hülle", "Powerbank-Hülle aus Silikon", "Schutzhülle für Anker 165W Powerbank", "Kompakte Powerbank-Tasche in Schwarz",
                  "Aluminiumlegierung Powerbank-Gehäuse", "DIY Qi Wireless Powerbank Kit", "Portable 2xAA Batteriebetriebene Powerbank für Outdoor",
                  "Handwärmer mit Powerbank", "Pinguin Mini-Handwärmer & Powerbank", "30W LED-Taschenlampe mit Zoom und Powerbank",
                  "Controller mit Powerbank-Funktion", "VR-Headset mit Power-Bank", "X8X9X10 Smartwatch mit Powerbank & Headset",
-                 "Starthilfekabel 3 m", "Gewichtheber-Booster-Handschuhe", "3-in-1 Waschblätter Duftbooster", "Ladekabel für Powerbank"]
+                 "Starthilfekabel 3 m", "Jump-Start-Kabel 4 m", "Notstarter-Klemmen Ersatz", "Gewichtheber-Booster-Handschuhe", "3-in-1 Waschblätter Duftbooster", "Ladekabel für Powerbank"]
 
 
 def _p(h, titel, tags=(), sku="CJ-1", status="ACTIVE"):
@@ -228,6 +234,8 @@ def selbsttest_von(ns):
         f.append("Fortura-SKU zählt als CJ-Powerbank")
     if not ik(_p("schnellladegerat-10000mah-405952", "Schnellladegerät 10000mAh")):
         f.append("KLASSE_JA greift nicht")
+    if any(f"handle:{h}" not in ns["SUCHE"] for h in ns["KLASSE_JA"]):
+        f.append("KLASSE_JA fehlt in der Shopify-Suche")
     if ik(_p("outdoor-solar-powerbank-fur-mobiltelefone-331776", "Outdoor Solar Powerbank für Mobiltelefone")):
         f.append("KLASSE_NEIN greift nicht")
     if not ik(_p("y", "Tragbares Ladegerät 10000mAh", tags=["sort-powerbanks"])):
@@ -259,7 +267,10 @@ MUTANTEN = [  # (Name, alt, neu) — jede muss den Selbsttest kippen
     ("Status egal", 'if p.get("status") != "ACTIVE":\n            continue\n        if ist_klasse', 'if False:\n            continue\n        if ist_klasse'),
     ("Google-Tag egal", "elif GOOGLE_TAG not in (p.get(\"tags\") or []):", "elif False:"),
     ("Starter-Wort fehlt", r"|starter[\s-]?booster|auto[\s-]?starter", ""),
-    ("Notstart fehlt", "|notstartger", ""),
+    ("Notstart fehlt", "|notstart(?:ger|er)", ""),
+    ("Notstarter fehlt", "notstart(?:ger|er)|", "notstartger|"),
+    ("Jump-Start ohne -er fehlt", "jump[\\s-]?start(?:er)?|", "jump[\\s-]?starter|"),
+    ("Handliste nicht in der Suche", '+ "".join(f" OR handle:{h}" for h in sorted(KLASSE_JA))', '+ ""'),
     ("Tag-Weg aus", "return SORT_TAG in (p.get(\"tags\") or []) and", "return False and"),
 ]
 

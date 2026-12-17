@@ -24,6 +24,18 @@
 // Bekannte Grenzfälle (bewusst entschieden, im Test eingefroren): wiederaufladbare Lithium-Knopfzelle (LIR2032, «Button Cell Li-ion 3.7V») und CR123A = gesperrt (UN3480/Zellcode); ein
 //   nacktes «Battery» = gesperrt; «Lithium Battery Charger Kit» = frei (nur Ladegerät); «Lipo Laser Slim Belt Battery», «RC Helicopter 3.7V 150mAh Lipo Battery USB Charging Mini» =
 //   gesperrt (zu mehrdeutig für eine Freigabe); «Battery Module 4S», «Battery Case Pack 18650» und ein Heizkissen in «Battery Pack» = frei (mehrdeutig, kein Zellcode/Ah).
+// 17.12.2026 (v4) — IMPORTER-LÜCKEN aus dropship/POWERBANK-BESTAND-1712.md und AKKU-BESTAND-1712.md (Bericht dropship/AKKU-LUECKEN-1712.md):
+//   a) Starthilfegeräte (Jump-Starter) = SPERRE: ein Lithium-Pack von 8–20 Ah als eigene Stromquelle, dieselbe Klasse wie die Powerbank (UN3480; gemessen 17.12.:
+//      von 5 aktiven CJ-Startern hatten 2 keine CH-Option, 1 war ausgelistet). Neu erkannt: «Jump-start»/«JumpStart» ohne «-er» und HINTER «with»
+//      («New Car Air Pump With Jump-start Power Supply»), «Starter Booster», «Emergency Start Power», «Power Starter»; ohne Starterwort im Namen
+//      nur über die optionale CJ-Beschreibung (3. Argument): «Starting/Peak Current ≥ 300 A» («Portable Air With 8-in-1 Lighting Function») oder
+//      «jump starter» (nicht verneint) + Kapazität («Car Air Pump Power Supply»: «Emergency jump starter and air pump combo [8000 mAh]»).
+//      Frei bleiben Starthilfekabel/-klemmen (Zubehör direkt hinter dem Wort), «… For Jump Starter» (Zweck), Netz-Ladegeräte mit Startfunktion
+//      (Netzstecker/AC im Namen, ohne mAh/Ah) und die CJ-Kategorie «Jump Starter» allein (dort steht auch ein «Battery Switch»).
+//   b) VR-/Quest-Kopfband mit eingebautem Akkupack (5000/10000 mAh) = SPERRE: der Akku speist das Headset über ein Kabel, er ist kein Teil des
+//      Kopfbands — eine Powerbank am Hinterkopf, dieselbe Klasse wie die Akku-Hülle und der gedraftete Quest-3-Magnet-Akku. Nötig: Kopfband-Wort +
+//      VR-Kontext («VR/Quest/Oculus/Meta/Pico/Headset» oder «Head Wear») + Akku-Signal (≥ 1000 mAh, «Battery Life/Pack», «Power Bank», «with/built-in Battery»).
+//      Frei bleiben Kopfbänder ohne Akku, Stirnlampen/Lichter/Heizbänder/Kopfhörer (Gerät) und Halter/Clips ohne Kapazität.
 const TXT = (s) => (typeof s === 'string' ? s : Array.isArray(s) ? s.filter((x) => typeof x === 'string').join(' ') : '');   // Zahl/Objekt/null = kein lesbarer Name (Kategorie entscheidet), nie «[object Object]» als Name
 const NORM0 = (s) => TXT(s).replace(/[™®©\u200b-\u200d\u2060\ufeff\u00ad]/g, '').normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u0000-\u001f\u007f_]+/g, ' ').replace(/[\u2010-\u2015\u2212]/g, '-')
   .replace(/(batter\w*?)(?=\d)/gi, '$1 ').replace(/(\d(?:mah|ah|wh|kwh|v)?)(?=(?:batter|akku|accu|cell|power\s?bank|rechargeable|lithium|li-?ion|lipo|coin|button|charger|holder|case|box|adapter|adaptor|tester|cable|dock|bag|cover|strap)[a-z]*)/gi, '$1 ').replace(/(\dv)(?=(?:lir|ml|vl|cr|br)\d)/gi, '$1 ').replace(/(\d)(v)(?=\d)/gi, '$1$2 ').replace(/(\d\s*(?:mah|ah|wh|kwh))(?=\d)/gi, '$1 ')
@@ -208,9 +220,23 @@ function kitGrund(nm, z, nichtLi) {
 
 // Akku-Hülle: «Battery/Charger/Power … Case/Cover» + Kapazität ≥ 1000 mAh (Handy-Akku-Hülle IST der Akku, 24.11.: 28 gedraftet); «Waterproof Battery Case Hard Shell Box For Drone 5200mAh» ist eine Box
 const HUELLE = /\b(?:batter(?:y|ies)|charger|charging|power|backup|akku)\s+(?:[a-z0-9-]+\s+){0,2}(?:case|cover)\b/i;
+// Starthilfegerät (v4): «Jump Starter», «Jump-start», «JumpStarter», «Starter Booster», «Emergency Start Power», «Power Starter»
+const STARTHILFE = /\bjump[\s-]?start(?:ers?|ing)?\b|\bstarter\s+booster\b|\bemergency\s+start(?:ing|er)?\s+power\b|\bpower\s+starter\b/i;
+const NETZ = /\b(?:eu|us|uk|au|ac)[\s-]*plug\b|\bmains\b|\bac\s*(?:100|110|120|220|230|240)\s*v?\b|\b(?:110|220|230|240)\s*v\s*ac\b/i;   // Netz-Ladegerät mit Startfunktion (kein Akku)
+const START_MIT = /\b(?:with|w\/|and|plus)\s+(?:[a-z0-9-]+\s+){0,2}jump[\s-]?start(?!\w*\s+(?:clamps?|cables?|leads?|wires?|cords?)\b)/i;   // «… Air Pump With Jump-start Power Supply»
+const START_STROM = /\b(?:starting|start|peak|cranking)\s*current\s*[:：]?\s*(?:[3-9]\d\d|[1-9]\d{3})\s*a\b/i;   // nur CJ-Beschreibung: «Starting Current: 600A»
+const START_TEXT = /(?<!\b(?:not|no|without|cannot|never|non)[\s-](?:[a-z]+\s){0,3})\bjump[\s-]?start(?:ers?|ing)?\b/i;   // nur CJ-Beschreibung: «Emergency jump starter and air pump combo [8000 mAh]», «Packing list: Car Jump Starter X 1pc»
+const KABEL_NAME = /\b(?:cables?|clamps?|leads?|wires?|cords?|clips?|switch|isolator|charger)\b/i;
+// VR-/Quest-Kopfband mit Akkupack (v4)
+const KOPFBAND = /\bhead[\s-]*(?:bands?|straps?|wear)\b|\b(?:elite|halo|comfort)\s+straps?\b/i;
+const VR_KONTEXT = /\b(?:vr|quest\s*\d?|quest\d|oculus|meta|pico|headsets?|head[\s-]*wear)\b/i;
+const VR_AKKU = /\b[1-9]\d{3,}\s*mah\b|\bbatter(?:y|ies)\s+(?:life|pack)\b|\bpower\s*banks?\b|\b(?:built[\s-]?in|with|integrated)\s+(?:[a-z0-9-]+\s+){0,2}batter(?:y|ies)\b/i;
+const VR_GERAET = /\b(?:head\s*lamps?|headlamps?|headlights?|lamps?|lights?|led|torch|flashlight|fans?|heat\w*|warm\w*|massag\w*|earphones?|headphones?|earbuds?|speakers?|music|sleep\w*)\b/i;
+const VR_ZUB = /\b(?:holders?|clips?|case|cover|bracket|mount|cable|cushion|pad|foam)\b/i;
+const VR_OHNE = /\bnot\s+included\b|\b(?:compatible|works?|use)\s+with\s+(?:an?\s+|any\s+|your\s+)?(?:[a-z]+\s+)?power\s*banks?\b|\bpower\s*banks?\s+(?:slot|pocket|bag)\b/i;   // Prüfer 17.12.: Band OHNE Akku («Battery Pack Not Included», «Compatible With Power Bank», «Power Bank Slot»)
 // Stromquellen ohne Batteriewort: Powerbank, Powerstation, «Portable Charger 20000mAh», «Energy Storage 5kWh» — nur als PRODUKT (Satzteil vor for/with), nie als Zweck («… For Power Station»)
 const QUELLE = [/\bpower[- ]?banks?\b/i, /\bpowerbanks?\b/i, /\bpower[- ]?stations?\b/i, /\bmobile\s+power\b/i, /\bpower\s+(?:pack|source|supply)\b.*(?:\d\s*(?:mah|wh|kwh)\b|lithium|li-?ion)/i, /\b(?:charging|energy|backup)\s+bank\b/i,
-  /\bsolar\s+generator\b/i, /\bjump\s+starters?\b/i, /\bups\b.*\d\s*mah\b/i, /\bcharging\s+treasure\b/i, /\bportable\s+(?:power|charger)\b.*\d\s*(?:mah|wh|kwh)\b/i, /\benergy\s+storage\b.*\d\s*(?:ah|wh|kwh)\b|\b\d+(?:[.,]\d+)?\s*kwh\b.*\b(?:storage|rack)\b/i];
+  /\bsolar\s+generator\b/i, STARTHILFE, /\bups\b.*\d\s*mah\b/i, /\bcharging\s+treasure\b/i, /\bportable\s+(?:power|charger)\b.*\d\s*(?:mah|wh|kwh)\b/i, /\benergy\s+storage\b.*\d\s*(?:ah|wh|kwh)\b|\b\d+(?:[.,]\d+)?\s*kwh\b.*\b(?:storage|rack)\b/i];
 const MOBILE_POWER = /\bmobile\s+power\s+(?:supply|source|kit|pack)\b/i;   // «Magnetic Power Bank Card Holder Mobile Power Supply» IST eine Powerbank (anders als «Mobile Power Bank Holder Stand»)
 
 const ACC_QUELLE = new Set(['clamp', 'clamps', 'jumper', 'jumpers', 'leads', 'cable', 'cables', 'cord', 'bag', 'pouch', 'case', 'cases', 'holder', 'holders', 'stand', 'mount', 'bracket', 'strap', 'straps', 'clip', 'cover', 'sleeve', 'tester', 'board', 'pcb', 'mainboard', 'adapter', 'adaptor',
@@ -218,9 +244,10 @@ const ACC_QUELLE = new Set(['clamp', 'clamps', 'jumper', 'jumpers', 'leads', 'ca
 const NICHT_QUELLE = /\b(?:desktop|hydro|science|experiment|educational|surge|strip|extension|turbine|toy)\b|\bpower\s+station\b.*\b(?:socket|outlet)s?\b.*\b(?:usb|ports?)\b/i;   // «Desktop Power Station Surge Protector Power Strip»: Steckdosenleiste
 const AH_WH = /\b\d+(?:[.,]\d+)?\s*(?:ah|wh|kwh)\b/i;
 
-// Grund der Sperre oder null. cat = CJ-Kategoriepfad (categoryName), darf fehlen.
-export const akkuGrund = (nm0, cat0 = '') => {
+// Grund der Sperre oder null. cat = CJ-Kategoriepfad (categoryName), darf fehlen; beschr = CJ-Beschreibung (description), darf fehlen (v4: nur Starthilfe-Signal).
+export const akkuGrund = (nm0, cat0 = '', beschr0 = '') => {
   const nm = NORM(nm0).replace(/(\d)\s+(v|mah|ah|wh|kwh|mwh)\b/gi, '$1$2'); const cat = NORM(cat0);
+  const beschr = TXT(beschr0).slice(0, 20000).replace(/<[^>]{0,400}>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ');   // optional: CJ-Beschreibung (nur für das Starthilfe-Signal)
   if (!nm) return KAT_BATT.test(cat) ? 'kategorie' : null;   // Name fehlt, Kategorie sagt «Batteries»: nie freigeben
   if (KNOPF.test(nm) && !KNOPF_AKKU.test(nm)) return null;
   if (KNOPF_UHR.test(nm) && !LI.test(nm) && !UHR_AKKU.test(nm)) return null;
@@ -234,11 +261,14 @@ export const akkuGrund = (nm0, cat0 = '') => {
   // Stromquelle (Powerbank/-station …) als Produkt: Ausnahme nur Zubehör direkt hinter dem Begriff (ohne Kapazität im Namen) — NICHT die «with … battery»-Ausnahme
   const segK = z.rest ? z.segAlle + ' ' + (z.rest.match(/\b\d+(?:[.,]\d+)?\s*(?:mah|ah|wh|kwh)\b/gi) || []).join(' ') : z.segAlle;   // «Mini UPS 12V … with Built-in 8800mAh Battery»: die Kapazität hinter «with» gehört zur Stromquelle
   const qm = QUELLE.map((r) => r.exec(segK)).find(Boolean);
-  if (qm && !NICHT_QUELLE.test(z.seg)) {
+  if (qm && !NICHT_QUELLE.test(z.seg) && !(STARTHILFE.test(qm[0]) && NETZ.test(nm) && !KAPAZITAET.test(nm))) {
     const nach = tokens(segK.slice(qm.index + qm[0].length)).filter((t) => !(istSpec(t) || istTail(t) || istRausch(t) || t === 'storage' || t === 'data' || t === 'replacement'));
     const zubehoer = (ACC_QUELLE.has(h) || (nach.length && ACC_QUELLE.has(nach[0]))) && !KAPAZITAET.test(nm);
     if (!zubehoer || (MOBILE_POWER.test(nm) && !(ACC_QUELLE.has(h) && !/\b\d{3,}\s*(?:w|wh|kwh|mah|ah)\b/i.test(nm)))) return 'klasse';   // «… Mobile Power Supply» bleibt eine Stromquelle, ausser der Kopf ist Zubehör («… Module Board») und es steht keine Leistung/Kapazität im Namen
   }
+  if (START_MIT.test(nm) && !NETZ.test(nm) && !ACC_QUELLE.has(h)) return 'starthilfe';   // v4: Starthilfe als Zusatzfunktion hinter «with» («Car Air Pump With Jump-start Power Supply») — das Gerät trägt den Starter-Akku
+  if (beschr && (START_STROM.test(beschr) || (START_TEXT.test(beschr) && /\b\d+(?:[.,]\d+)?\s*(?:mah|ah|wh)\b/i.test(beschr))) && !NETZ.test(nm + ' ' + beschr) && !KABEL_NAME.test(nm)) return 'starthilfe';   // v4: Starter ohne Starterwort im Namen («Portable Air With 8-in-1 Lighting Function», «Car Air Pump Power Supply»), Beleg nur in der Beschreibung: Startstrom ≥ 300 A oder «jump starter» + Kapazität
+  if (KOPFBAND.test(nm) && VR_KONTEXT.test(nm) && VR_AKKU.test(nm) && !VR_GERAET.test(nm) && !VR_OHNE.test(nm) && !(VR_ZUB.test(nm) && !KAPAZITAET.test(nm))) return 'vr-akku';   // v4: Kopfband mit Akkupack fürs Headset
   if (KAT_BATT.test(cat)) {
     if (nichtLi) return null;
     if (akkuVorn(z, nm)) return 'kategorie';                          // Batteriewort vorn (mit Kapazität/Ersatz-Wort, ohne Zubehör direkt dahinter): auch «… with Built-in Battery Cells» oder «… 13Ah Hailong Case» bleiben Akkus
@@ -257,7 +287,7 @@ export const akkuGrund = (nm0, cat0 = '') => {
   if (!zub && ZELLCODE.test(nm) && KAPAZITAET.test(nm) && kern.length <= 2 && kern.every((t) => IMMER_AKKU.has(t) || istSpec(t))) return 'zelle';   // «LG HG2 18650 3000mAh 20A»: nackte Markenzelle
   return null;
 };
-export const akkuEinzeln = (nm, cat = '') => akkuGrund(nm, cat) !== null;
+export const akkuEinzeln = (nm, cat = '', beschr = '') => akkuGrund(nm, cat, beschr) !== null;
 
 // Kerntabelle [Name, CJ-Kategoriepfad, gesperrt?]: Altfälle 24.11., Messung 07.12. (23 aktive Kandidaten), Importer-Lognamen, 43 Fälle des ersten unabhängigen Prüfers. Die grosse Tabelle (≈1400 Fälle: 4 Spähtrupps, 3 Prüfer, Einzelbedingungen) steht in akku_einzeln_faelle.json.
 export const FAELLE = [
@@ -362,6 +392,64 @@ export const FAELLE = [
   ["CR-2032 3V Lithium Coin Battery", "Consumer Electronics > Accessories & Parts > Batteries", false],
   ["AAA Batteries 1.5V Heavy Duty", "Consumer Electronics > Accessories & Parts > Batteries", false],
   ["LIR2032 3.6V Rechargeable Button Cell Lithium Battery", "Consumer Electronics > Accessories & Parts > Batteries", true],
+  // v4 17.12.2026 — echte CJ-Namen aus dem Bestand (POWERBANK-BESTAND-1712 / AKKU-BESTAND-1712) und Gegenproben
+  ["New Car Air Pump With Jump-start Power Supply For Emergencies", "Automobiles & Motorcycles > Car Electronics > Jump Starter", true],
+  ["QY33 JumpStarter 12V High-Power Car JumpStarter Power Bank", "Automobiles & Motorcycles > Car Electronics > Jump Starter", true],
+  ["Car  Starter Booster USB Jumper Box Mobile Power Battery Charger", "Consumer Electronics > Accessories & Parts > Charger", true],
+  ["Car Jump Start Power Pack 12V 1000A", "", true],
+  ["Jump Starter 2000A Peak 12V", "", true],
+  ["Emergency Start Power Supply 12V Car Booster", "", true],
+  ["Portable Power Starter 12V 600A With LED Light", "", true],
+  ["Tire Inflator And Starter Booster 12V", "", true],
+  ["JumpStarter 12V 1000A Portable Car Booster", "", true],
+  ["Jump Starter Battery Charger 12V EU Plug", "", false],   // Netz-Ladegerät mit Startfunktion
+  ["Hair Headband With Built-in Battery 2000mAh", "", false],   // Kopfband ohne VR-Kontext: Gerät mit Akku
+  ["VR Head Strap With Battery Holder Clip", "", false],        // Halter ohne Kapazität
+  ["Oculus Quest3 Head Wear 18W Fast Charge VR Glasses Meta Headband Accessories 10000mAh Large Capacity", "Consumer Electronics > Smart Electronics > Wearable Devices", true],
+  ["Head Wear Battery Life Accessories Comfortable Replaceable Adjustable Headband", "Consumer Electronics > Smart Electronics > Wearable Devices", true],
+  ["Elite Strap With Battery For Meta Quest 3", "", true],
+  ["VR Head Strap 5000mAh Battery Pack For Quest 2", "", true],
+  ["Pico 4 Headband With Built-in Battery 6000mAh", "", true],
+  ["Portable Air With 8-in-1 Lighting Function", "Automobiles & Motorcycles > Tools, Maintenance & Care > Other Maintenance Products", false],   // ohne Beschreibung kein Beleg (siehe FAELLE_BESCHR)
+  ["50A 100A 200A car yacht RV battery switch", "Automobiles & Motorcycles / Car Electronics / Jump Starter", false],   // Kategorie «Jump Starter» allein sperrt nicht
+  ["Car Air Pump 150PSI Digital Tire Inflator", "Automobiles & Motorcycles > Car Electronics", false],
+  ["Heavy Duty Jumper Cables 500A Booster Cables", "Automobiles & Motorcycles > Car Electronics > Jump Starter", false],
+  ["Jump Starter Cables 4 Gauge 3m", "", false],
+  ["Jump Start Clamps Copper 1000A", "", false],
+  ["Replacement Clamps For Jump Starter", "", false],
+  ["Air Pump With Jump Start Cables 12V", "", false],
+  ["Car Battery Charger 12V 24V With Jump Start Function EU Plug", "", false],
+  ["Battery Jump Leads 3m", "", false],
+  ["Jump Rope Skipping Fitness", "", false],
+  ["Adjustable Head Strap For Meta Quest 3 Comfortable Replacement", "", false],
+  ["VR Headband Without Battery For Quest 3", "", false],
+  ["Quest 3 Head Strap Battery Holder Clip", "", false],
+  ["VR Headband Cushion Pad For Quest 3", "", false],
+  ["Elite Strap For Quest 3 Battery Pack Not Included", "", false],   // Prüfer 17.12.
+  ["Head Strap For Quest 3 Compatible With Power Bank", "", false],   // Prüfer 17.12.
+  ["Head Strap For Quest 3 With Power Bank Slot", "", false],   // Prüfer 17.12.
+  ["LED Headlamp Rechargeable 1200mAh Head Wear Headband", "", false],
+  ["Bluetooth Sleep Headband Headphones 500mAh", "", false],
+  ["Sports Headband Sweatband For Running", "", false],
+  ["Meta Quest 3 VR Headset 128GB", "", false],
+];
+// v4: Fälle MIT CJ-Beschreibung [Name, Kategorie, Beschreibung, gesperrt?] — das Starthilfe-Signal ohne Starterwort im Namen
+const B8 = 'Product information: Compatible Vehicles: 12V diesel vehicles/12V gasoline vehicles Input Voltage: 15V Starting Current: 600A Peak Current: 1200A Additional Functions: Starter, inflation, lighting, digital charging Included Tools: Battery clamps/inflation hose';
+export const FAELLE_BESCHR = [
+  ["Portable Air With 8-in-1 Lighting Function", "Automobiles & Motorcycles > Tools, Maintenance & Care > Other Maintenance Products", B8, true],
+  ["Multifunction Car Emergency Device", "", "<p>Peak Current: 1000A</p><p>Capacity 12000mAh</p>", true],
+  ["Car Tool Kit 4-in-1", "", "Cranking current 400 A, built-in lithium pack", true],
+  ["Car Tool Kit 4-in-1", "", "<p>Starting Current:</p><p>600A</p>", true],                                            // HTML der CJ-Beschreibung
+  ["Portable Air With 8-in-1 Lighting Function", "", "Starting Current: 600A Peak Current: 1200A Input: AC 220V", false],   // Netzgerät
+  ["Heavy Duty Booster Cables", "", "Peak Current: 800A, copper clamps", false],                                          // Kabel
+  ["Car Tire Inflator Pump", "Automobiles & Motorcycles > Car Electronics > Jump Starter", "Max pressure 150 PSI, current 10A", false],
+  ["Car Battery Tester 12V", "", "Starting current 50A test range", false],                                              // unter 300 A
+  ["Portable Air With 8-in-1 Lighting Function", "", "", false],
+  ["New Car Air Pump With Jump-start Power Supply For Emergencies", "", "Power: 100W Material: ABS", true],               // Name reicht
+  ["Car Air Pump Power Supply", "Automobiles & Motorcycles > Car Electronics > Jump Starter", "<p>Specifications: Emergency jump starter and air pump combo [8000 mAh] – standard clamp<br>Packing list: Car Jump Starter X 1pc</p>", true],   // gemessen 17.12. (auto-luftpumpe-mit-stromversorgung-605600)
+  ["Car Air Pump Power Supply", "Automobiles & Motorcycles > Car Electronics > Jump Starter", "Emergency jump starter and air pump combo, 12V", false],   // ohne Kapazität kein Beleg
+  ["Car Tire Inflator 12V", "", "Note: this is not a jump starter. Battery 2000mAh", false],                                   // verneint
+  ["Booster Cables 3m", "", "For jump starting your car, works with 20000mAh packs", false],                               // Kabel
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -370,5 +458,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const ist = akkuEinzeln(nm, cat);
     if (ist !== soll) { f++; console.log(soll ? 'FEHLT ' : 'FALSCH', `[${akkuGrund(nm, cat)}]`, nm.slice(0, 80), '|', cat.split(/[>/]/).pop().trim()); }
   }
-  console.log(f ? `${f} Fehler` : `ok ${FAELLE.length}`); process.exit(f ? 1 : 0);
+  for (const [nm, cat, be, soll] of FAELLE_BESCHR) {
+    const ist = akkuEinzeln(nm, cat, be);
+    if (ist !== soll) { f++; console.log(soll ? 'FEHLT ' : 'FALSCH', `[${akkuGrund(nm, cat, be)}]`, nm.slice(0, 60), '| Beschreibung:', be.slice(0, 40)); }
+  }
+  console.log(f ? `${f} Fehler` : `ok ${FAELLE.length} + ${FAELLE_BESCHR.length} mit Beschreibung`); process.exit(f ? 1 : 0);
 }
