@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-17 · 🎥 TikTok @valeridoesai: Wan 2.2 lokal mit ComfyUI-MCP (Betreiber-Link)
+
+Inhalt laut Videotext: Wan 2.2 ist ein Open-Source-Videomodell, das lokal läuft. Über ein ComfyUI-MCP-Plugin plant Claude die Szenen und fügt die Clips zusammen; die Anleitung liegt bei getguides.vercel.app. Die Seite war blockiert, der Text kam per curl aus dem Seiten-JSON (oEmbed liefert keinen Titel).
+**Urteil:** Hier nicht nutzbar. Der Container hat keine GPU, Wan 2.2 braucht mindestens rund 8–24 GB VRAM. Reels entstehen weiter gratis aus CJ-Videos per ffmpeg (Hausregel: kein Voiceover, keine Massen-KI-Videos). Sinnvoll erst mit einem GPU-Rechner beim Betreiber oder Mietserver; das wäre Budget, also seine Entscheidung.
+
 ## 2026-12-17 · 🇩🇪 Webseite für Deutschland vorbereitet (Markt bleibt Entwurf)
 
 Auftrag des Betreibers: «verbessere für deutschland webseite». Workflow mit drei Bauern und einem Prüfer, Urteil OK.
