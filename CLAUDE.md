@@ -459,6 +459,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-17 · 👂 **«Ohne Ohrloch»/«ohne Piercing» nur mit Foto-Beleg: CJ «Ear Clip/Ear Cuffs» ≠ Klemme; 3 Falschversprechen korrigiert, Wächter `ohrloch_versprechen_wache.py` (Ohrloch+Piercing) täglich. Chromium-Pfad versionsfest `/opt/pw-browsers/chromium` (1194 war weg).** `dropship/OHRCLIP-REST-1712.md`
 - 2026-12-16 · 🔥 **Hype-Reihe Silvester/Neujahr: +Pailletten-Outfit, Fitness-Tracker, Satin-Kissenbezug, Lichtwecker, Planer; −Hals-Ventilator, Retro-Goggles; Haustierpullover raus. Zweiter Volllauf am Tag = +1 je Thema → `NUR_THEMEN`.** `dropship/HYPE-1712.md`
 - 2026-12-17 · 🧭 **Desktop-Mega-Menü schlank: 3. Ebene erst in der Hydrierung, Erst-Render Spaltenkopf + «Alle ansehen» (−59 KB/−456 Links), Plus-Symbole der Schublade als CSS-Striche (−26 KB); Skript zieht Panelhöhe nach (Hover während des Morphs schnitt sonst ab).** `dropship/MEGAMENUE-SCHLANK-1712.md`
 - 2026-12-17 · 🍔 **Handy-Menü schlank: Horizon rendert die Kopfleiste nach dem Laden ohnehin per Section-Rendering-API neu (hydrate, `section.index` leer → `eager_loading`); 3. Menü-Ebene (91 Listen/547 Links) nur noch in diesem Render, Erst-Render «Alles in «X» ansehen» → −170 KB und −456 Links HTML je Seite, Menü nach Hydrierung identisch.** `dropship/MENUE-SCHLANK-1712.md`
@@ -474,7 +475,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-16 · 🎭 **Hautpflege-Masken Nachtrag: Wache sah 0, es waren 9 (Sturmhauben, Visier, Gesichtsschild, Strass-Maske, VR-Polster, Latex-Kopfmaske) → 0. Wache filterte nur /mask/, Nein-Kanarien waren trivial wahr → Kanarien prüfen `istMaskeNichtHaut` direkt, Tagesprüfung CAT-TAGS-TEST.** `dropship/HAUTPFLEGE-MASKEN-1612.md`
 - 2026-12-16 · 🚁 **`cj_sku_import.mjs` nur aus dem Repo-Wurzelverzeichnis starten: aus `automation/` ignoriert er `_text_vorgaben.json` (Groq-Text, Typ «Schmuck») und schreibt das Ledger nach `automation/dropship/`. CJ hat keine Teile für unsere Kamera-Drohnen; nur 3 FPV-Teile angelegt.** `dropship/DROHNEN-ERSATZTEILE-1612.md`
 - 2026-12-16 · 🛒 **Handy-Kaufleiste: Knopf zeigt «In den Warenkorb»/«Ajouter au panier» statt nur Symbol (Horizon versteckt Text <750 px für alle; `LX-KNOPFTEXT-1612`, nur CSS). Mega-Menü FR war schon 07.12. erledigt.** `dropship/THEME-KLEIN-1612.md`
-- 2026-12-16 · 🚁 **Linienname ≠ Spediteur: «CJPacket Sensitive» geht nach CH wie «EQ Sensitive» über equick (EQKPT) — LX1066/LX1064 (Drohnen) Rücklauf-Risiko HOCH wie LX1061; Ticket-Text `dropship/LX1066-VERSAND-1612.md`, Ampel-Regel `drohne_equick_warnung`. Kategorie-Rest 34→0 (Sammeltypen ohne Titelregel + Groq leer seit 14.12.; «Drohnen-Zubehör» in TABELLE).**
 
 
 

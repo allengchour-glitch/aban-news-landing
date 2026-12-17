@@ -51,3 +51,11 @@ Selbsttest 11 Kanarien (5 positiv, 6 negativ inkl. Klarstellungssatz, «nicht oh
 * `schmetterling-ohrclip-ohrhaken-486336` (Ear-Climber, 06.12. gesichtet) heisst weiter «Ohrclip» — bewusst so belassen.
 * Old-Money-Set Bild 5 zeigt die Lieferantenkarte «Export to HongKong» (Fremdtext im Galeriebild).
 * Quelle (Importer/Prompt): CJ «Ear Clip»/«Ear Cuffs» wird weiter zu «Ohrclip/Ohrklemme» übersetzt; der Wächter fängt nur das «ohne Ohrloch»-Versprechen, nicht den Titel selbst (B25 Stufe 3 im QA-Bericht).
+
+## Nachtrag 17.12.2026 ~01:00 UTC: Prüfer-Befund «ohne Piercing»
+Der unabhängige Prüfer fand eine Lücke im Wächter: Dasselbe Versprechen mit «ohne Piercing» / «Kein Piercing nötig» sah er nicht. Zwei aktive Produkte waren betroffen. Kontaktbogen gesichtet:
+- `ear-cuffs-papillon-blauer-schmetterling`: Alle 7 Bilder zeigen Ohrstecker (Rose/Schmetterling), keinen Cuff. Neuer Titel «Ohrstecker «Papillon» – blauer Schmetterling», Text/SEO/7 Alts angepasst, Tag `sort-creolen-ohrclips` entfernt.
+- `herzformiger-strass-ohrknochen-clip-656900`: Klapp-Huggies mit Scharnier (Bild 1/6). Neuer Titel «Herzförmige Strass-Huggie-Ohrringe», Text/SEO/7 Alts angepasst, falscher Tag `sonnenbrille` entfernt.
+Werkzeug `automation/ohrloch_piercing_1712.py` (Trockenlauf Standard, Sicherung `dropship/ohrclip-rest-1712/piercing_vorher.json`, Rückweg `SCHARF=1 … --zurueck`), zurückgelesen 2/2 gleich.
+Wächter erweitert: Suchwort «Piercing», Muster `ohne|kein(e) … Piercing(s)`, Titel-Wort «fake» gilt als Clip-Form. Selbsttest 16/16 (5 neue Kanarienvögel inkl. Pflegespray-Negativ). Live-Wache: 18 Treffer, 1 Versprechen (Conch-Cuff, gesichtet), Exit 0.
+Offen (nicht dringend): 3 Texte nennen «Ohrclip» als Trageoption (ethnische-ohrringe-628300, damen-ohrringe-mit-zirkonia-zweifarbig-611300, gold-perlen-ohrringe-aus-304-edelstahl-604200); Quelle B25 Stufe 3: Importer übersetzt CJ «Ear Clip/Ear Cuffs» weiter zu Clip/Klemme.

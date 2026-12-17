@@ -143,6 +143,10 @@ PRUEFUNGEN = [
     # CJ-Produkte der letzten 48 h (Signal Gewicht + CJ-Englischname; CJ nur Zusatzkonto 2, Deckel 120 Aufrufe, liest nur). Exit 2 = ⚠️ Treffer.
     ("TEIL-ALS-GERAET-TEST", [NODE, "automation/teil_als_geraet_gleichlauf_test.mjs"], "exit", "_test.mjs"),
     ("TEIL-ALS-GERAET", ["python3", "automation/teil_als_geraet.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 Folgeaufgabe 24 (dropship/OHRCLIP-REST-1712.md): «ohne Ohrloch» nur mit Klemm-/Clip-Wort im Titel UND gesichteten Fotos (Old-Money-«Ohrklemmen» waren Stecker/Haken/Creolen).
+    # Shopify-Suche nach Ohrloch-Wortformen, jedes Produkt live gelesen, schreibt nie; Exit 2 = ⚠️ Treffer, 3 = Lauf unklar.
+    ("OHRLOCH-VERSPRECHEN-TEST", ["python3", "automation/ohrloch_versprechen_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("OHRLOCH-VERSPRECHEN", ["python3", "automation/ohrloch_versprechen_wache.py", "--wache"], "wache", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

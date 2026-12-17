@@ -1312,22 +1312,22 @@
 #gestrichen-pruefer 2026-12-16 (Silvester, nach 31.12. wertlos) search:new year photo backdrop
 #ohne-treffer 2026-12-17 search:gold party crown tiara
 #ohne-treffer 2026-12-17 search:party streamers serpentine
-search:party horn noise makers
-search:sequin table runner gold
-search:stainless steel thermos flask
-search:vacuum food flask kids
-search:door draft stopper
-search:bed socks fluffy
-search:collapsible snow shovel car
-search:heated lunch box electric
-search:fleece lined tights women
-search:jump rope with counter
-search:pull up bar doorway
-search:massage ball set
-search:yoga mat carry bag
-search:habit tracker journal
-search:automatic folding travel umbrella
-search:collapsible led lantern
+#ohne-treffer 2026-12-17 search:party horn noise makers
+#ohne-treffer 2026-12-17 search:sequin table runner gold
+#ohne-treffer 2026-12-17 search:stainless steel thermos flask
+#ohne-treffer 2026-12-17 search:vacuum food flask kids
+#done search:door draft stopper
+#ohne-treffer 2026-12-17 search:bed socks fluffy
+#ohne-treffer 2026-12-17 search:collapsible snow shovel car
+#ohne-treffer 2026-12-17 search:heated lunch box electric
+#done search:fleece lined tights women
+#ohne-treffer 2026-12-17 search:jump rope with counter
+#ohne-treffer 2026-12-17 search:pull up bar doorway
+#ohne-treffer 2026-12-17 search:massage ball set
+#ohne-treffer 2026-12-17 search:yoga mat carry bag
+#ohne-treffer 2026-12-17 search:habit tracker journal
+#ohne-treffer 2026-12-17 search:automatic folding travel umbrella
+#ohne-treffer 2026-12-17 search:collapsible led lantern
 search:diary notebook with lock
 search:2027 planner agenda
 search:drone carrying case
