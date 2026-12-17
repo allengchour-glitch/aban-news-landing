@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-17 · 🇩🇪 DE-Startbereich «Jetzt auch in Deutschland» + Kollektion de-auswahl (Betreiber «mache krasse seite»)
+
+Im Live-Theme rendert `snippets/lx-de-start.liquid` aus einer Zeile in `sections/luxe-edit-home.liquid` (Marke LX-DE-START-1712, Sicherung `theme_backup/sections__luxe-edit-home.liquid.vor-de-start-1712`). Sichtbar nur bei Land DE/AT/FR: dunkles Band, Serifen-Titel, 4 Chips (Euro inkl. MwSt, Versand 5,90 € / gratis ab 60 €, 14 Tage Widerruf, Karte/PayPal/Klarna), 8 Karten aus der Kollektion `de-auswahl` (Tag markt-de-test, 50 Produkte, noindex solange Entwurf), Knopf «Alle 50 ansehen», Vertrauenszeile mit EU-Vertreter Eldris und 10–20 Werktagen. Werkzeug `automation/de_start_1712.py` (--pruefen, --selbsttest 31/31, --zurueck). Prüfer: OK. Er hat eine unbelegte Kollektionsaussage («in der Schweiz gefragt») entfernt. Die Lieferzeit im AGB-Entwurf (7–12) ist auf 10–20 vereinheitlicht.
+**Beim Live-Schalten:** `seo.hidden` der Kollektion auf 0 setzen, die 50 Produkte in der DE-Publikation prüfen, den DE-Storefront mit EUR und 8 Karten ansehen, Klarna/PayPal für DE aktivieren. Die Theme-Bibliothek ist voll (20 Themes), eine Vorschau-Kopie war deshalb nicht möglich; die Sichtprüfung lief mit einer erzwungenen Fassung in einem unveröffentlichten Theme, danach zurückgebaut.
+
 ## 2026-12-17 18:45 UTC · 🔋 #1067 (Eigenbestellung Powerbank): Engine stand, weil 1 Shop-Variante 12 CJ-Varianten gegenüberstand
 
 Die Engine meldete «12 CJ-Varianten, Shop ohne Variante, manuell prüfen». Belegte Zuordnung in `dropship/_cj_varianten_zuordnung.tsv`: Das Hauptbild zeigt eine weisse Powerbank, der Text verspricht 20'000 mAh, also CJ White-20000 MA (vid 2602090642331603000). Danach angelegt: LX1067 SD2612171843250653400, $17.98, Bezahlung über das Guthaben ($129.76) durch den Betreiber.

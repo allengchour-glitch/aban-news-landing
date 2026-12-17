@@ -3,7 +3,7 @@
 > Stand 17.12.2026. Gilt erst, wenn der DE-Markt aktiv ist. Voraussetzung für den Satz «keine Zusatzkosten an der
 > Tür»: Versand mit IOSS-Nummer (eigener Vermittler oder CJ-IOSS). Ohne IOSS darf dieser Abschnitt NICHT online gehen,
 > dann zahlt die Kundin Einfuhrumsatzsteuer, Zoll und Gebühr an der Tür (s. erkundung_recht.md §1).
-> Die Lieferzeit 7–12 Werktage stammt aus AUSLAND-DE-AT-1712.md §6 (CJ-Linien nach DE); vor dem Start an den echten
+> Lieferzeit am 17.12. auf 10–20 Werktage vereinheitlicht (Startseite, Kollektion, Produktseiten); früher 7–12 aus AUSLAND-DE-AT-1712.md §6 (CJ-Linien nach DE); vor dem Start an den echten
 > Linien nachmessen.
 
 ---
@@ -22,7 +22,7 @@ Sollte Ihnen ein Zusteller trotzdem Gebühren abverlangen, melden Sie sich bitte
 wir erstatten Ihnen den Betrag gegen Beleg.
 
 **Lieferzeit.** Unsere Ware wird direkt aus dem Lager unseres Lieferanten in China verschickt. Die Lieferzeit
-beträgt in der Regel 7 bis 12 Werktage ab Zahlungseingang. Bei einzelnen Artikeln kann es länger dauern; die
+beträgt in der Regel 10 bis 20 Werktage ab Zahlungseingang. Bei einzelnen Artikeln kann es länger dauern; die
 Lieferzeit steht dann auf der Produktseite. Sie erhalten eine Sendungsnummer, sobald das Paket unterwegs ist.
 
 **Teillieferungen.** Bestellen Sie mehrere Artikel, können diese in getrennten Paketen ankommen. Ihnen entstehen
