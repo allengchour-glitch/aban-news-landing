@@ -1215,3 +1215,12 @@ slug:klemmbausteine-blumenstrauss-mit-holzsockel
 pid:1438379821557223424
 pid:16809631547783
 slug:led-lichterkette-aus-kupferdraht-mit-app-steue
+name:lednachtlichtmitwasserwelleneffekt
+pid:16809494577543
+slug:led-nachtlicht-mit-wasserwellen-effekt
+slug:cjreel-66950312-75e2-48fa-82e3-99b1de575ecd
+pid:16810051305863
+slug:weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd
+name:magnetischesholzlabyrinthspiel
+pid:16809415278983
+slug:magnetisches-holz-labyrinth-spiel
