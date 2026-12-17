@@ -22513,3 +22513,8 @@ grosser-freizeit-rucksack-aus-oxford-stoff-612600	2503290917581612900	16	17.95	o
 outdoor-bergsteigerrucksack-70l-606700	2503210535571606900	16	14.37	ok	landeseite
 motorrad-hartschalenrucksack-15l-erweiterbar-607500	2503200731041607700	16	27.14	ok	landeseite
 business-travel-rucksack-gross-612900	2503200715151613200	16	12.63	ok	landeseite
+business-laptop-rucksack-mit-grosser-kapazitat-606800	2503190731351607000	16	14.37	ok	landeseite
+ring-streamlined-arc-aus-poliertem-edelstahl-621400	2607080606261622100	16	4.55	ok	landeseite
+umhangetasche-mit-ladefunktion-und-diebstahlsc-620600	2503110247431620800	16	11.61	ok	landeseite
+ersatz-ladegeraet-fuer-xiaomi-e-scooter-4f1233	66010B85-2CC6-48BA-97FD-AE03AC755E81	16	11.64	ok	landeseite
+grosser-schulrucksack-fur-kinder-600500	2503100941431600700	16	14.37	ok	landeseite
