@@ -22461,3 +22461,6 @@ bluetooth-mp3-fm-transmitter-mit-dual-usb-439040	1358320096002576384	16	6.48	ok	
 leder-laptop-rucksack-fur-herren-604900	2504300922251605600	16	26.56	ok	landeseite
 trendiger-rucksack-602100	2504100832261602400	16	16.96	ok	landeseite
 hd-adapterkabel-277439	9265BE43-FF7A-48C4-B713-BA8CE100728F	16	5.54	ok	landeseite
+militarring-fur-herren-mit-kreuz-design-601400	2607090252531602000	16	4.69	ok	landeseite
+business-outdoor-rucksack-aus-pu-leder-603400	2504090916111603600	7	22.65	ok	landeseite
+zimi-wireless-charger-fur-iphone-6725c4	EC3A8315-5FE8-4F11-8DED-A8EA8BCF3A5F	16	6.09	ok	landeseite
