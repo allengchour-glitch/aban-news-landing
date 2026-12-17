@@ -21,6 +21,15 @@
 - **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
 - Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
 
+## 2026-12-17 12:50 UTC · 🛒 Google-Schaufenster: Stufe «Nachfrage/Anlass» bleibt (Nachmessung)
+- 229 Produkte mit google-behalten/nachfrage-liebling, Landeseiten human: 07.–16.12. 83 Sitzungen / 10 Warenkörbe / 7 Käufe gegen 26.11.–06.12. 87 / 6 / 1; übrige Produktseiten 233/6/2 gegen 154/3/0. → **Stufe behalten**, Tags unverändert.
+- 18 getaggte warteten auf «aufnehmen»: Run plan 50032247980 (AUFNEHMEN 16, nach Lauf 77'998 im Budget), dann aufnehmen 50032447132: 16 erfolgreich, 0 Fehler, Defekt 0. Varianten auf Google jetzt 86'640 (Neuimporte) — der Zeitplan 04:41 UTC wählt 524 ausserhalb ab.
+
+## 2026-12-17 12:45 UTC · 🎬 Reel-Video-Vorrat (wf_a9934722-442)
+- Gemessen: `queryVideosByProductId` kostet 0 CJ-Punkte (nur Takt: Hauptkonto 90 s/Frage wegen cj_takt, Konto 2 ~2 s); product/list 50 Punkte. Alter Katalog-Index lieferte 0 Kandidaten (436/437 nicht im Shop).
+- Neu `automation/cj_video_vorrat.mjs` (aktive cj-real-Produkte, Konto 2, Ledger `dropship/_cj_video_vorrat.tsv`, Neufrage 60/45 T); Motor nimmt Vorrat zuerst (REEL_VORRAT_MAX 120/Lauf, blinde Scan-Fragen ≤ 40/Tag, REEL_VORRAT=0 = alt). Erster Lauf 450 Fragen → 27 mit Video; DRY 27 Kandidaten ohne CJ-Frage, Schnittplan 9/12 ok.
+- schnitt.py v11: halbtransparente Wasserzeichen über Medianbild-OCR (Fall 62AEAE43 «CJ Dropshipping.com» erkannt, 0 Fehlalarme in 16 Quellen). Offen: Saisonware (Ostern/Halloween) im Vorrat nicht gesperrt.
+
 ## 2026-12-17 12:30 UTC · ⌚ Uhren-Zubehör Rest (wf_ea9eddda-f32)
 - 63 Urteile (CJ-Name + Bild): 13 Bänder, 14 Zubehör (sort-smartwatch-zubehoer, Google Watch Accessories/Chargers/Clock Parts), 9 Raumuhren (sort-wanduhren-tischuhren, Typ Gadget, Google Wall/Desk Clocks), 4 Uhren Google «Watches»; 21 erste Sätze «Armband» → Uhr/Smartwatch; #36 EKG raus (titel_erlaubt-Sperre im Bestandslauf, Importer hatte messSicher schon). Wache W1/W3/W4 = 0; Tests 88/26/17 Kanarien, Mutation 24/24, JS 159/159.
 - cat_tags: Wand-/Tisch-/Küchenuhren bekamen uhr+schmuck (herrenuhren-schmuck!), «Tischuhr» bekam «schuhe» (ti-SCHUH-r) → behoben. Prüfer: «Sch-UHR-einigungsbürste» als Uhr → Regel uhr(?!einig|egal|epar); Uhren-Verpackungsbox als Uhr → zubehoer-Muster. **Lehre: Komposita-Falle in beide Richtungen (schuh↔uhr) — jede Wortregel braucht Kanarien mit dem Wort mitten im Kompositum.**

@@ -1,0 +1,22 @@
+// Kanarien für lib/variantenbild_nachlauf.mjs + Verdrahtung im Importer (17.12.2026). Exit 1 = kaputt.
+import fs from 'node:fs';
+import path from 'node:path';
+import { nachlaufBefehl, REPO } from './variantenbild_nachlauf.mjs';
+let f = 0;
+const t = (n, ok) => { console.log((ok ? 'ok     ' : 'FEHLER ') + n); f += !ok; };
+const b = nachlaufBefehl('gid://shopify/Product/15521234567890', 5);
+t('gid → numerische ID im Befehl', !!b && b.includes('--produkt 15521234567890'));
+t('SCHARF und Zeitdeckel gesetzt', !!b && b.includes('SCHARF=1') && b.includes('timeout'));
+t('Verzögerung vorn', !!b && b.startsWith('sleep 5;'));
+t('Fremdtext nie in die Shell', nachlaufBefehl('gid://shopify/Product/1; rm -rf /') === null);
+t('leere ID → nichts', nachlaufBefehl('') === null);
+t('Werkzeug existiert', fs.existsSync(path.join(REPO, 'automation', 'variantenbild_500.py')));
+const src = fs.readFileSync(path.join(REPO, 'automation', 'cj_category_fill.mjs'), 'utf8');
+const iVB = src.indexOf('await variantenBilder(st,pid,fash.bilder,galerie)');
+const iNL = src.indexOf('starteNachlauf(pid)', iVB);
+t('Importer importiert den Nachlauf', /import\s*\{\s*starteNachlauf\s*\}\s*from\s*'\.\/lib\/variantenbild_nachlauf\.mjs'/.test(src));
+t('Importer ruft ihn NACH dem Anhängen der Variantenbilder', iVB > 0 && iNL > iVB && iNL - iVB < 400);
+const py = fs.readFileSync(path.join(REPO, 'automation', 'variantenbild_500.py'), 'utf8');
+t('variantenbild_500.py kennt --produkt und --frisch', py.includes('"--produkt"') && py.includes('"--frisch"'));
+console.log(`VARIANTENBILD-NACHLAUF-TEST: ${9 - f}/9`);
+process.exit(f ? 1 : 0);

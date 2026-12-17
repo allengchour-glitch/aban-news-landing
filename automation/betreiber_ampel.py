@@ -892,6 +892,19 @@ def google_feedback():
 
 
 
+def merchant_sperren():
+    """MERCHANT-SPERREN: lebende Free-Listings-Sperren je Klasse (17.12.2026). Liest dropship/_merchant_sperren_klassen.json
+    (automation/merchant_sperren_klassen.py, täglich im fixer_keepalive; Merchant-Stand schreibt die Sitzung aus HYPD). Lebend =
+    Variante da, ACTIVE, im Google-Kanal; tote/Draft/ohne-Kanal-Angebote laufen bei Google aus und stehen nur als Summe dabei."""
+    p = os.path.join(REPO, "dropship", "_merchant_sperren_klassen.json")
+    try:
+        s = json.load(open(p, encoding="utf-8"))
+        alter_h = (datetime.datetime.utcnow() - datetime.datetime.strptime(s["gezaehlt"], "%Y-%m-%dT%H:%MZ")).total_seconds() / 3600
+    except Exception:
+        return "MERCHANT-SPERREN: unklar (kein Zählstand — automation/merchant_sperren_klassen.py nie gelaufen?)"
+    return s.get("zeile", "MERCHANT-SPERREN: unklar") + (f" · ⚠️ Zählung {alter_h / 24:.1f} T alt" if alter_h > 48 else "")
+
+
 def ch_lager_profil_zeile():
     """CH-LAGER-PROFIL (13.10.2026): Ware ab Schweizer Lager liegt im Versandprofil «CH-Lager» (0.00-Tarife unter den Namen des
     General profile) — die Kasse zeigt ihr Datum (Maske 13.10.: «Di., 20. Okt–Mi., 21. Okt KOSTENLOS» statt «28. Okt–11. Nov»).
@@ -2049,7 +2062,7 @@ AMPEL_ALLE_HINWEIS = "python3 automation/betreiber_ampel.py --alle zeigt alles"
 AMPEL_DAUERPOSTEN = frozenset({
     "bot_puls", "guard_vollpass_netz", "indexnow_netz", "theme_marken_netz", "headless_netz", "unterkat_netz", "server_platte_netz",
     "filtergrenze_netz", "claude_md_groesse", "merkliste_netz", "echte_bewertungen_netz", "lux_assistent_netz", "google_feedback",
-    "kategorie_offen", "kollektion_doppel_offen", "metricool_kanaele", "social_meta_live", "azure_stimme", "datei_speicher_voll",
+    "merchant_sperren", "kategorie_offen", "kollektion_doppel_offen", "metricool_kanaele", "social_meta_live", "azure_stimme", "datei_speicher_voll",
     "video_deckel", "tiktok_queue_alt", "ki_textstufe", "groq_kontingent", "eimer_tief", "ki_guthaben", "codex_github", "server_waechter",
     "judgeme_verdacht", "startseiten_optik", "startseiten_gewicht", "such_boosts", "social_sperre", "gsc_tot", "index_stand",
     "chatgpt_landeseiten", "ki_antworten", "wearable_seo", "koll_versprechen", "koll_leer", "texte_angehalten", "cj_suche_tor",
@@ -2068,7 +2081,7 @@ AMPEL_IMMER_VOLL = frozenset({
 def _alle_pruefungen():
     """Die Prüfungen in Ausgabereihenfolge (bisher ein Tupel mitten in main(); Inhalt und Reihenfolge unverändert). Wird bei jedem Aufruf aus dem
     Modul gelesen — wer eine Prüfung ersetzt (Test), sieht sie hier."""
-    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, groq_kontingent, eimer_tief, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
+    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, merchant_sperren, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, groq_kontingent, eimer_tief, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
     return pruefungen          # die Tupel-Zuweisung bleibt wörtlich im Quelltext: test_groq_kontingent_ampel.py und test_eimer_probe.py lesen sie per Regex
 
 

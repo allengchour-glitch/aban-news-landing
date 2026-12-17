@@ -17,7 +17,8 @@ const PLUESCH_TYP=_plt.typ_textil, PLUESCH_TAGS=_plt.tags_textil;
 const WEIHNACHT_WORT=new RegExp(JSON.parse(fs.readFileSync(new URL('../data/weihnachten_tag_regel.json',import.meta.url),'utf8')).weihnachtswort,'i');
 import { istKlinge, istHandklinge } from './klingenregel.mjs';
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';
-import { variantenBilderAnhaengen } from './lib/variantenmedien.mjs';   // 03.12.2026 (B24): Variantenbild auf VORHANDENES Galerie-Medium statt Kopie
+import { variantenBilderAnhaengen } from './lib/variantenmedien.mjs';
+import { starteNachlauf } from './lib/variantenbild_nachlauf.mjs';   // 17.12.2026: zu kleine Variantenbilder (Merchant image_too_small) gleich nach dem Import vergrössern   // 03.12.2026 (B24): Variantenbild auf VORHANDENES Galerie-Medium statt Kopie
 import { nurAltnetz, DRAFT_TAG as MOBILFUNK_TAG } from './mobilfunk.mjs';   // 10.10.2026: nur 2G/3G = in CH ohne Netz
 import { schonBeansprucht } from './cj_claim.mjs';
 import {googleKategorie, werkzeugKorb, WERKZEUG_TYPEN} from './google_kategorie.mjs';
@@ -1244,7 +1245,10 @@ for(const [cat,label] of grp.cats){
    // nicht vor dem Anlegen: eine Miniatur darf nicht das Hauptbild bleiben.
    await grossbildNachVorn(st,pid);
    if(fash?.bilder){const nb=await variantenBilder(st,pid,fash.bilder,galerie);
-     if(nb)console.log(`  🎨 ${nb} Varianten mit eigenem Bild`);}
+     if(nb){console.log(`  🎨 ${nb} Varianten mit eigenem Bild`);
+       // 17.12.2026: CJ-Farbbilder kommen oft mit 200–490 px — Merchant sperrte 65 Angebote (image_too_small) Stunden nach dem
+       // Import, der Tageslauf kam erst am Nachmittag. Nachlauf nur für dieses Produkt, abgekoppelt (lib/variantenbild_nachlauf.mjs).
+       starteNachlauf(pid);}}
    // Alt-Texte ganz zum Schluss: jetzt steht fest, welches Bild das Hauptbild ist und
    // welche Variantenbilder dazugekommen sind.
    { const na=await altTexte(st,pid,title); if(na)console.log(`  🏷️ ${na} Alt-Texte gesetzt`); }

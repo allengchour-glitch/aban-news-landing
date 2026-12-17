@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""merchant_sperren_klassen.py — Merchant-Sperren (Free Listings CH) je Klasse, LEBENDE Varianten getrennt von toten (17.12.2026).
+
+ANLASS: Am 16.12. gehörten 54 von 126 gesperrten Angeboten zu Varianten, die es im Shop nicht mehr gibt; am 17.12. waren es 48 von
+262 — und eine neue Klasse «image_too_small» mit 65 LEBENDEN Angeboten (4 Bekleidungs-Importe vom selben Morgen). Wer nur die
+Merchant-Zahl liest, sieht weder, was tot ausläuft, noch was wirklich am Shop zu tun ist. Dieser Zähler trennt beides, täglich.
+
+QUELLE: dropship/_merchant_sperren_stand.json (schreibt die Sitzung aus HYPD merchant_center_list_disapproved_products; Merchant
+ist aus Cron nicht lesbar). Der Shop-Abgleich (Variante lebt? Produkt ACTIVE? im Google-Kanal?) läuft hier über die Admin-API.
+AUSGABE: eine Zeile «MERCHANT-SPERREN: …» und dropship/_merchant_sperren_klassen.json (liest betreiber_ampel.merchant_sperren).
+  lebend  = Variante existiert, Produkt ACTIVE und im Google-Kanal (nur diese Zahl ist Arbeit am Shop)
+  ohneG   = Variante lebt, Produkt ACTIVE, aber nicht im Google-Kanal (Schaufenster) — läuft aus
+  draft   = Variante lebt, Produkt nicht ACTIVE — läuft aus
+  tot     = Variante gibt es im Shop nicht mehr — Google lässt das Angebot auslaufen
+Stand älter als MAX_TAGE (4) → ⚠️ in der Zeile (Zahlen dann nur Erinnerung).
+
+  python3 automation/merchant_sperren_klassen.py            # zählen + JSON schreiben
+  python3 automation/merchant_sperren_klassen.py --selbsttest
+"""
+import collections, datetime, json, os, sys
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HIER)
+sys.path.insert(0, HIER)
+STAND = os.path.join(REPO, "dropship/_merchant_sperren_stand.json")
+AUS = os.path.join(REPO, "dropship/_merchant_sperren_klassen.json")
+GOOGLE = "gid://shopify/Publication/302872297857"
+MAX_TAGE = 4
+KURZ = {"image_unwanted_overlays": "Overlay", "image_too_small": "Bild zu klein", "landing_page_error": "Seite fehlt",
+        "local_requirements_policy_violation": "Lokale Vorgabe", "tobacco_policy_violation": "Tabak",
+        "item_missing_required_attribute": "Pflichtattribut", "image_link_pending_crawl": "Bild wartet auf Crawl",
+        "image_link_slow_crawl": "Bild langsam", "image_link_internal_error": "Bild Google-Fehler",
+        "live_animals_policy_violation": "lebende Tiere", "price_mismatch": "Preis"}
+
+
+def art(angebot, produkt):
+    """Rein: → 'lebend' | 'ohneG' | 'draft' | 'tot'. produkt = {status, onG, vids:set} oder None (Produkt weg)."""
+    if not produkt or str(angebot["vid"]) not in produkt["vids"]:
+        return "tot"
+    if produkt["status"] != "ACTIVE":
+        return "draft"
+    return "lebend" if produkt.get("onG") else "ohneG"
+
+
+def zaehlen(angebote, produkte):
+    k = collections.defaultdict(collections.Counter)
+    lebend_prod = collections.defaultdict(set)
+    for a in angebote:
+        for code, ctx in (a.get("codes") or {}).items():
+            if "FREE_LISTINGS" not in (ctx or []):
+                continue
+            x = art(a, produkte.get(str(a["pid"])))
+            k[code][x] += 1
+            if x == "lebend":
+                lebend_prod[code].add(str(a["pid"]))
+    return {c: dict(v, produkte_lebend=len(lebend_prod[c])) for c, v in k.items()}
+
+
+def zeile(klassen, stand, alter_t):
+    lebend = sum(v.get("lebend", 0) for v in klassen.values())
+    rest = sum(v.get(x, 0) for v in klassen.values() for x in ("tot", "draft", "ohneG"))
+    teile = sorted(((v.get("lebend", 0), v.get("produkte_lebend", 0), c) for c, v in klassen.items() if v.get("lebend")), reverse=True)
+    top = " · ".join(f"{KURZ.get(c, c)} {n} ({p} P.)" for n, p, c in teile[:4]) or "keine"
+    return (f"MERCHANT-SPERREN: {lebend} lebende Angebote ({top}) · {rest} laufen aus (tot/Draft/ohne Kanal)"
+            f" · Stand {stand} ({alter_t:.1f} T)" + (" ⚠️ Stand veraltet — Sitzung liest HYPD neu" if alter_t > MAX_TAGE else ""))
+
+
+def produkte_laden(pids):
+    from kaufwille_zeile import gql
+    out = {}
+    pids = sorted(set(pids))
+    for i in range(0, len(pids), 50):
+        r = gql("query($ids:[ID!]!,$g:ID!){nodes(ids:$ids){... on Product{id status onG:publishedOnPublication(publicationId:$g)"
+                " variants(first:250){nodes{id}}}}}", {"ids": [f"gid://shopify/Product/{p}" for p in pids[i:i + 50]], "g": GOOGLE})
+        for n in r["nodes"]:
+            if n:
+                out[n["id"].split("/")[-1]] = {"status": n["status"], "onG": n["onG"],
+                                               "vids": {v["id"].split("/")[-1] for v in n["variants"]["nodes"]}}
+    return out
+
+
+def main():
+    try:
+        s = json.load(open(STAND))
+        alter = (datetime.datetime.utcnow() - datetime.datetime.strptime(s["stand"], "%Y-%m-%dT%H:%MZ")).total_seconds() / 86400
+        klassen = zaehlen(s["angebote"], produkte_laden(a["pid"] for a in s["angebote"]))
+    except Exception as e:
+        print(f"MERCHANT-SPERREN: unklar ({type(e).__name__}: {str(e)[:80]})")
+        return 1
+    z = zeile(klassen, s["stand"], alter)
+    json.dump({"stand": s["stand"], "gezaehlt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "klassen": klassen, "zeile": z},
+              open(AUS, "w"), ensure_ascii=False, indent=1)
+    print(z)
+    return 0
+
+
+def selbsttest():
+    P = {"1": {"status": "ACTIVE", "onG": True, "vids": {"11", "12"}}, "2": {"status": "DRAFT", "onG": False, "vids": {"21"}},
+         "3": {"status": "ACTIVE", "onG": False, "vids": {"31"}}}
+    A = lambda pid, vid, code="image_too_small", ctx=("FREE_LISTINGS",): {"pid": pid, "vid": vid, "codes": {code: list(ctx)}}
+    k = zaehlen([A("1", "11"), A("1", "12"), A("1", "99"), A("2", "21"), A("3", "31"), A("9", "91"),
+                 A("1", "11", "item_limit_reached_ads_css", ("SHOPPING_ADS",))], P)
+    faelle = [
+        ("lebend nur ACTIVE + Kanal + Variante da", k["image_too_small"].get("lebend"), 2),
+        ("Variante weg = tot (CJ legt Varianten neu an)", k["image_too_small"].get("tot"), 2),
+        ("DRAFT läuft aus", k["image_too_small"].get("draft"), 1),
+        ("ohne Google-Kanal läuft aus", k["image_too_small"].get("ohneG"), 1),
+        ("Produkte lebend zählt Produkte, nicht Angebote", k["image_too_small"].get("produkte_lebend"), 1),
+        ("nur-Shopping-Ads-Codes zählen nicht", "item_limit_reached_ads_css" in k, False),
+        ("Zeile nennt lebend zuerst", zeile(k, "2026-12-17T10:31Z", 0.1).startswith("MERCHANT-SPERREN: 2 lebende"), True),
+        ("alter Stand warnt", "⚠️" in zeile(k, "x", 5), True),
+    ]
+    f = 0
+    for n, ist, soll in faelle:
+        f += ist != soll
+        print(("ok    " if ist == soll else "FEHLER") + f" {n}: {ist!r} (soll {soll!r})")
+    print(f"SELBSTTEST: {len(faelle) - f}/{len(faelle)}")
+    return 1 if f else 0
+
+
+if __name__ == "__main__":
+    sys.exit(selbsttest() if "--selbsttest" in sys.argv else main())

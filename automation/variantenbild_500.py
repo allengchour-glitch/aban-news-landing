@@ -75,6 +75,22 @@ def bulk_holen():
     return bulk_laden(s["url"], LISTE)
 
 
+def waehlen(mid, im, produkt, erledigt=frozenset()):
+    """Reine Regel (Kanarien in --selbsttest): gehört dieses Variantenbild in die Arbeitsliste? → dict oder None."""
+    if not im or not str(mid).startswith("gid://shopify/MediaImage/") or mid in erledigt:
+        return None
+    w, h = im.get("width") or 0, im.get("height") or 0
+    if not w or not h or min(w, h) >= GRENZE:
+        return None
+    p = produkt or {}
+    if p.get("status") != "ACTIVE":
+        return None
+    tags = [t.lower() for t in p.get("tags") or []]
+    if any(t in SPERR or t.startswith("printful") for t in tags):
+        return None
+    return dict(mid=mid, url=im["url"], w=w, h=h, handle=p.get("handle", "?"))
+
+
 def arbeitsliste(erledigt):
     var, bilder = {}, {}
     with open(LISTE, encoding="utf-8") as f:
@@ -83,19 +99,38 @@ def arbeitsliste(erledigt):
             if "__parentId" not in o:
                 var[o["id"]] = o.get("product") or {}
                 continue
-            mid, im = o.get("id") or "", o.get("image")
-            if not im or not mid.startswith("gid://shopify/MediaImage/") or mid in bilder or mid in erledigt:
+            mid = o.get("id") or ""
+            if mid in bilder:
                 continue
-            w, h = im.get("width") or 0, im.get("height") or 0
-            if not w or min(w, h) >= GRENZE:
-                continue
-            p = var.get(o["__parentId"]) or {}
-            if p.get("status") != "ACTIVE":
-                continue
-            tags = [t.lower() for t in p.get("tags") or []]
-            if any(t in SPERR or t.startswith("printful") for t in tags):
-                continue
-            bilder[mid] = dict(mid=mid, url=im["url"], w=w, h=h, handle=p.get("handle", "?"))
+            b = waehlen(mid, o.get("image"), var.get(o["__parentId"]), erledigt)
+            if b:
+                bilder[mid] = b
+    return list(bilder.values())
+
+
+# 17.12.2026 (Merchant «image_too_small», 65 lebende Angebote an 4 Bekleidungs-Importen von 04:45–07:10 UTC desselben Tages):
+# Der Tageslauf (Bulk, ~16:30 UTC) kommt bis zu 24 h nach dem Import — Merchant sperrt schon nach Stunden. Darum zwei schnelle Wege
+# ohne Bulk: --produkt (ruft der Importer cj_category_fill.mjs direkt nach dem Anhängen der Variantenbilder) und --frisch H (stündlich
+# im fixer_keepalive, fängt jeden Importer: alle in den letzten H Stunden angelegten aktiven Produkte).
+Q_PROD = ('''query($q:String!,$n:Int!,$c:String){products(first:$n,query:$q,after:$c){pageInfo{hasNextPage endCursor}
+ nodes{id handle status tags variants(first:100){nodes{media(first:1){nodes{id ... on MediaImage{image{url width height}}}}}}}}}''')
+
+
+def liste_graphql(suche, erledigt, seiten=40):
+    bilder, cur = {}, None
+    for _ in range(seiten):
+        d = gql(Q_PROD, {"q": suche, "n": 25, "c": cur})["products"]
+        for p in d["nodes"]:
+            for v in p["variants"]["nodes"]:
+                for m in v["media"]["nodes"]:
+                    if m.get("id") in bilder:
+                        continue
+                    b = waehlen(m.get("id") or "", m.get("image"), p, erledigt)
+                    if b:
+                        bilder[b["mid"]] = b
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
     return list(bilder.values())
 
 
@@ -184,19 +219,17 @@ def eins(b):
         eintragen(b, "-", f"FEHLER {str(e)[:120]}")
 
 
-def main():
+def _erledigt():
     erledigt = set()
     if os.path.exists(LEDGER):
         for z in open(LEDGER, encoding="utf-8"):
             t = z.rstrip("\n").split("\t")
             if len(t) >= 6 and t[5] in ENDGUELTIG:
                 erledigt.add(t[2])
-    print(f"START {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}{'' if SCHARF else ' · TROCKEN'} · Ledger erledigt {len(erledigt)}", flush=True)
-    if not bulk_holen():
-        print("FERTIG: keine Liste (Bulk fehlgeschlagen)")
-        return
-    liste = arbeitsliste(erledigt)
-    print(f"offen: {len(liste)} verschiedene Variantenbilder < {GRENZE} px", flush=True)
+    return erledigt
+
+
+def abarbeiten(liste):
     if not SCHARF:
         for b in liste[:10]:
             print(f"  {b['handle'][:50]} {b['w']}x{b['h']}", flush=True)
@@ -209,5 +242,56 @@ def main():
           f"{ZAEHLER['fehler']} Fehler · noch offen ~{len(liste) - ZAEHLER['ok'] - ZAEHLER['anders']}")
 
 
+def main(argv):
+    erledigt = _erledigt()
+    modus = "bulk"
+    if "--produkt" in argv:
+        ziel = argv[argv.index("--produkt") + 1]
+        pid = ziel.split("/")[-1]
+        suche, modus = (f"id:{pid}" if pid.isdigit() else f"handle:{ziel}"), "produkt"
+    elif "--frisch" in argv:
+        i = argv.index("--frisch")
+        stunden = float(argv[i + 1]) if len(argv) > i + 1 and argv[i + 1].replace(".", "").isdigit() else 30
+        ab = (dt.datetime.utcnow() - dt.timedelta(hours=stunden)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        suche, modus = f"status:active created_at:>={ab}", f"frisch {stunden:g} h"
+    print(f"START {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}{'' if SCHARF else ' · TROCKEN'} · {modus} · Ledger erledigt {len(erledigt)}", flush=True)
+    if modus == "bulk":
+        if not bulk_holen():
+            print("FERTIG: keine Liste (Bulk fehlgeschlagen)")
+            return
+        liste = arbeitsliste(erledigt)
+    else:
+        liste = liste_graphql(suche, erledigt, seiten=1 if modus == "produkt" else 40)
+    print(f"offen: {len(liste)} verschiedene Variantenbilder < {GRENZE} px", flush=True)
+    abarbeiten(liste)
+
+
+def selbsttest():
+    A = {"status": "ACTIVE", "tags": ["cj-real"], "handle": "h"}
+    M = "gid://shopify/MediaImage/1"
+    im = lambda w, h: {"url": "u", "width": w, "height": h}
+    faelle = [
+        ("Parka-Farbbild 220x220 (17.12.)", bool(waehlen(M, im(220, 220), A)), True),
+        ("Kleid 217x400 (kurze Seite zählt)", bool(waehlen(M, im(217, 400), A)), True),
+        ("Flanellhemd 418x486 (< 500)", bool(waehlen(M, im(418, 486), A)), True),
+        ("600x600 bleibt", bool(waehlen(M, im(600, 600), A)), False),
+        ("500x900 bleibt (Grenze genau)", bool(waehlen(M, im(500, 900), A)), False),
+        ("DRAFT bleibt", bool(waehlen(M, im(220, 220), {**A, "status": "DRAFT"})), False),
+        ("Druck/Editor heilig", bool(waehlen(M, im(220, 220), {**A, "tags": ["Printful"]})), False),
+        ("POD-Tag heilig", bool(waehlen(M, im(220, 220), {**A, "tags": ["pod"]})), False),
+        ("schon im Ledger", bool(waehlen(M, im(220, 220), A, {M})), False),
+        ("ProductImage-ID nie (fileUpdate braucht MediaImage)", bool(waehlen("gid://shopify/ProductImage/1", im(220, 220), A)), False),
+        ("ohne Masse", bool(waehlen(M, {"url": "u"}, A)), False),
+    ]
+    f = 0
+    for n, ist, soll in faelle:
+        f += ist != soll
+        print(("ok    " if ist == soll else "FEHLER") + f" {n}: {ist} (soll {soll})")
+    print(f"SELBSTTEST: {len(faelle) - f}/{len(faelle)}")
+    return 1 if f else 0
+
+
 if __name__ == "__main__":
-    main()
+    if "--selbsttest" in sys.argv:
+        sys.exit(selbsttest())
+    main(sys.argv[1:])

@@ -1821,6 +1821,28 @@ PY
       echo "$(date -u +%H:%M) variantenbild-500 gestartet"
     fi
   fi
+  # 17.12.2026 (Merchant «image_too_small»: 65 lebende Angebote an 4 Importen vom selben Morgen, gesperrt bevor der Tageslauf oben kam):
+  # stündlich nur die in den letzten 30 h angelegten aktiven Produkte (GraphQL, kein Bulk), dasselbe Schloss wie der Tageslauf.
+  # Der Importer cj_category_fill.mjs stösst zusätzlich je Produkt einen Nachlauf an (lib/variantenbild_nachlauf.mjs).
+  VBF=/tmp/variantenbild_500_frisch.log
+  if [ -f "$REPO/automation/variantenbild_500.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$VBF" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 3300 ]; then
+      touch "$VBF"
+      ( cd "$REPO" && SCHARF=1 CAP=400 WORKERS=4 setsid bash -c "exec 9>/tmp/lock_variantenbild_500.lock; flock -n 9 || exit 0; exec timeout 1800 python3 automation/variantenbild_500.py --frisch 30" >> "$VBF" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) variantenbild-500 frisch gestartet"
+    fi
+  fi
+  # 17.12.2026: Merchant-Sperren je Klasse, lebende Varianten getrennt von toten (Ampel «MERCHANT-SPERREN»; Stand schreibt die Sitzung aus HYPD).
+  MSK=/tmp/merchant_sperren_klassen.log
+  if [ -f "$REPO/automation/merchant_sperren_klassen.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$MSK" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ]; then
+      touch "$MSK"
+      ( cd "$REPO" && timeout 300 python3 automation/merchant_sperren_klassen.py >> "$MSK" 2>&1 )
+      echo "$(date -u +%H:%M) $(tail -1 "$MSK" | cut -c1-140)"
+    fi
+  fi
   # MINDEST-STÜCKGEWINN (26.11.2026, Betreiber «2 ja»): Preis ≥ unitCost + CHF 8, nur erhöhen, ohne Streichpreise, POD aus.
   # Das Skript bricht vor dem Ende der Black Week (30.11. 22:59 UTC) selbst ab (Exit 3). Danach: alle 10 Min. weiter bis
   # FERTIG, dann täglich (Neuimporte; Kandidaten aus /tmp/kost28.jsonl der Kosten-Kette). Rückweg: --zurueck.
