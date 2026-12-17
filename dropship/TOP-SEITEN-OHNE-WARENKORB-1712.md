@@ -53,9 +53,42 @@ Messung: ShopifyQL `FROM sessions`, nur Menschen (`human_or_bot_session = 'human
 
 **Shopweit (Voll-Export aktiver Produkte, 64'669):** 865 Produkte haben teils ausverkaufte Varianten. Bei 38 liegt der günstigste kaufbare Preis > 5 % über dem günstigsten überhaupt, bei 14 um > 20 % (z. B. LED-Garagenleuchte 29.90 → 80.90, Yogamatte 28.90 → 69.90, Seifenspender 21.90 → 52.90). Die Produktseite selbst wählt die erste kaufbare Variante vor (WebFetch M22: «CHF 89.90», kein «ab»). Der Bruch liegt in Titel und Text, die die gestrichene Variante nennen, und in Ankündigungen von aussen (Social/Reels mit altem Preis). Diese 37 weiteren Produkte wurden nicht automatisch umgeschrieben: Jede braucht eine eigene Text- und Bildsichtung. Die Wache meldet sie ab jetzt beim nächsten Durchlauf je Produkt.
 
+## Gestrichene Varianten shopweit (17.12.2026, Nachtrag)
+
+**1. Theme (Karten-Preis).** Shopify `product.price` ist dasselbe wie `price_min` und zählt auch nicht kaufbare Varianten. Darum zeigte die Zusatzzeile der Produktkarte (`.product-grid-view-zoom-out--details`, Block `blocks/_product-card-gallery.liquid`) bei der M22 «CHF 54.90». Dasselbe Muster (`price_min`/`price_varies` über alle Varianten) stand in den eigenen Startseiten-Karten.
+- `automation/ab_preis_kaufbar_1712.py` (Marker `LX-ABPREIS-KAUFBAR-1712`). Live-Theme «LuxeStyle – Startseite 21.11.2026» (MAIN), Live-Dateien über die Admin-API gelesen. md5-Gegenprüfung vor dem Schreiben, danach rückgelesen ✓, `--pruefen` → «ok 4/4 Dateien, Snippet da».
+- Neues Snippet `snippets/lx-kaufbar-preis.liquid`: Es gibt «V|CENT» aus, mit CENT = günstigste kaufbare Variante (`variants | where: 'available' | sort: 'price'`) und V = 1, wenn die kaufbaren Varianten verschiedene Preise haben («ab»). Ist nichts kaufbar, gilt das alte Verhalten (price_varies/price_min).
+- Geändert: die Zoom-out-Zeile (Preis und Vergleichspreis der günstigsten kaufbaren Variante), `snippets/lx-edit-karte.liquid`, `sections/luxe-edit-home.liquid` (Trends, Edit, «Mehr»: 3 Stellen) und `snippets/lxh-hero.liquid` (Hero-Pins).
+- Geprüft und unverändert: der Hauptpreis der Horizon-Karte und der Produktseite (`snippets/price.liquid`, `selected_or_first_available_variant`) war schon kaufbar-richtig. `sections/luxe-category` hat nur POD-Ware, die immer kaufbar ist. Die JSON-Kataloge `*.luxe-studio-catalog` (price_min) wurden nicht angefasst.
+- Sicherungen: `theme_backup/{blocks___product-card-gallery,snippets__lx-edit-karte,sections__luxe-edit-home,snippets__lxh-hero}.liquid.vor-abpreis-1712`. Rückweg: `SCHARF=1 python3 automation/ab_preis_kaufbar_1712.py --zurueck` (das löscht auch das Snippet).
+- WebFetch `luxestyle.ch/search?q=M22+Drohne`: zeigt nur noch «CHF 89.90», kein «Liquid error». Der erste Abruf von `?q=M22` zeigte noch 54.90 und 89.90; das war der Cache. Startseite: kein «Liquid error», die «ab»-Preise werden angezeigt.
+
+**2. Die 14 Produkte mit > 20 % Abstand** (frischer Voll-Export 17.12., 64'671 aktive Produkte: 865 mit teils nicht kaufbaren Varianten, 38 mit > 5 % Abstand, 14 mit > 20 %). Gesichtet wurden Text, Titel, SEO, Optionen und Bildreihe, die ersten 6 Bilder am Kontaktbogen. Korrigiert mit `automation/ab_preis_texte_1712.py` (Sicherung `dropship/_ab_preis_texte_vor_1712.jsonl`, Rückweg `--zurueck --scharf`, rückgelesen ✅ 7/7, Bildreihe nachgeprüft). Varianten und Preise wurden nicht angefasst.
+
+| Produkt | ab alle → kaufbar | Befund | getan |
+|---|---|---|---|
+| M22 Drohne | 54.90 → 89.90 | (siehe oben) | erledigt (top_seiten_1712.py) |
+| Deformierbare LED-Garagenleuchte | 29.90 → 80.90 | «Ausführungen» nannte Warm/Silber/Blau/80 W/Einzelleuchte, Faktenblock «1 Leuchte»; kaufbar nur Weiss 60 W als 2er/3er (mit/ohne Sensor) | Titel «· 2er- oder 3er-Pack», Ausführungs-Satz, Lieferumfang «2 oder 3 Leuchten» |
+| Fitness-Yogamatte (10mm) | 28.90 → 69.90 | Text/Liste «61 × 183 cm, Grau oder Schwarz», Hauptbild graue 183er-Matte; kaufbar nur «Schwarz Set 185 × 80» | Text + 2 Listenpunkte, Hauptbild = schwarze 185 × 80 |
+| Automatischer Seifenspender | 21.90 → 52.90 | Titel ohne Stückzahl; kaufbar nur 3er/4er in Schwarz | Titel «· 3er- oder 4er-Set», 1 Satz |
+| Babysitz Toilettenstuhl | 54.90 → 103.90 | Text «Rosa, Himmelblau, Grün», Hauptbild Rosa, Titel ohne Stückzahl; kaufbar nur 10er-Pack Grün/Blau | Titel «· 10 Stück», Satz + Listenpunkt, Hauptbild «10pcs» Blau, dann Grün |
+| Hundebett Warmer Schlafsack | 45.90 → 83.90 | Liste «zwei Grössen S und M»; kaufbar nur M (Set 1/Set 2) | Listenpunkt «Grösse M …, S nicht» |
+| Chivo kw10pro Smartwatch | 35.90 → 62.90 | **Hauptbild = USB-Kabel** (gestrichenes Zubehör) | Hauptbild = Uhr, Kabelbild ans Ende |
+| Gemüseschneider 7-in-1 | 31.90 → 53.90 | Titel ohne Stückzahl; kaufbar nur «Schwarz · 2 Stück» | Titel «· 2 Stück», 1 Satz |
+| Baby Nest Reisebettchen | 22.90 → 47.90 | Text nennt keine Variante, gestrichen sind nur die «A»-Farben | nichts (Karte zeigt jetzt 47.90) |
+| 2-in-1 Auto Becherwärmer | 17.90 → 33.90 | gestrichen ist nur «US-Stecker», der Text passt | nichts |
+| Faltbares Baby-Bett-Netz 2er Set | 31.90 → 50.90 | kaufbar sind die 2er-Varianten, Titel passt jetzt genau | nichts |
+| Ratchetschraubensatz | 34.90 → 51.90 | Text nennt keine Satzgrösse, Hauptbild = grosser Satz | nichts (Variantennamen englisch: eigene Klasse) |
+| Mittelalter Prinz (Fortura) | 61.90 → 78.00 | nur M weg, Text ohne Grösse | nichts |
+| Kostüm Plüsch Wildschwein (Fortura) | 74.90 → 91.90 | Kindergrössen weg, Text ohne Grösse | nichts |
+
+Nebenbefund, nicht angefasst: Die Yogamatte heisst «10mm», die Lieferantenbilder zeigen «thickened 15mm». Das muss per CJ-Datenblatt geprüft werden.
+
+**3. Wache-Dedupe.** `cj_varianten_wache.py`: Neue Funktion `ab_preis_eintragen()`. Sie schreibt je Produkt-ID höchstens eine «offen»-Zeile. Eine «erledigt»-Zeile mit gleicher Lage (gleiche Preise ab alle/ab kaufbar) sperrt ebenfalls. Kippt der Preis später anders, kommt wieder eine «offen»-Zeile. Kanarien im `--selbsttest`: 18/18 grün (Dedupe, andere ID, erledigt-gleich gesperrt, erledigt-neue Lage offen, Zeilenzahl). `dropship/_ab_preis_kippt.tsv` ist mit den 14 gesichteten Produkten vorbelegt (8 `erledigt`, 6 `geprueft-kein-text`). Die Wache meldet sie darum nicht erneut.
+
 ## Nachmessung in 14 Tagen (31.12.2026)
 
 1. Dieselbe ShopifyQL-Abfrage (`SINCE -14d`, ab 17.12.) für die 11 Seiten: Sitzungen → `sessions_with_cart_additions`. Erfolg M22: ≥ 1 Warenkorb bei ≥ 5 Sitzungen. Basis 0/5.
 2. Uhren: Zuerst die Nachmessung vom 23.12. (UHREN-SEITEN-1612), am 31.12. dann die zweite Woche.
-3. `dropship/_ab_preis_kippt.tsv` lesen: Wie viele neue «offen»-Zeilen hat die Wache geschrieben? Die mit den meisten Sitzungen (gleiche Abfrage) zuerst von Hand angleichen.
+3. `dropship/_ab_preis_kippt.tsv` lesen: Wie viele neue «offen»-Zeilen hat die Wache geschrieben (die 14 vom 17.12. stehen schon als erledigt/geprueft-kein-text drin)? Dazu die Karten-Gegenprobe `python3 automation/ab_preis_kaufbar_1712.py --pruefen`. Die mit den meisten Sitzungen (gleiche Abfrage) zuerst von Hand angleichen.
 4. Strumpfhose: Prüfen, ob neue Bewertungen dazukamen und ob die 1-★-Gründe zu bestimmten Varianten (80 g / Normalgrösse) gehören. Wenn ja, diese Varianten in der Auswahl erklären.

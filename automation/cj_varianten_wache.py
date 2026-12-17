@@ -227,6 +227,25 @@ def ab_preis_kippt(vs, gesperrt_ids):
     return (a, k) if k > a * AB_PREIS_FAKTOR else None
 
 
+def ab_preis_eintragen(pid, titel, kipp, pfad=None):
+    """17.12.2026: je Produkt-ID hoechstens EINE «offen»-Zeile. Die Wache sieht dieselben fehlenden Varianten bei jedem Durchlauf
+    wieder; ohne diese Sperre haette sie dieselbe Zeile alle paar Stunden erneut angehaengt. Erledigt/zu (andere Status)
+    blockiert nur bei GLEICHEN Preisen (ab_alle, ab_kaufbar) — kippt es spaeter anders, kommt wieder eine offen-Zeile.
+    Rueckgabe True = geschrieben."""
+    pfad = pfad or AB_PREIS_LOG
+    try:
+        with open(pfad) as fh:
+            for z in fh:
+                t = z.rstrip("\n").split("\t")
+                if len(t) >= 6 and t[1] == str(pid) and (t[5] == "offen" or (t[3], t[4]) == (f"{kipp[0]:.2f}", f"{kipp[1]:.2f}")):
+                    return False   # schon offen, oder genau diese Lage schon von Hand erledigt
+    except FileNotFoundError:
+        pass
+    with open(pfad, "a") as al:
+        al.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{pid}\t{(titel or '')[:80]}\t{kipp[0]:.2f}\t{kipp[1]:.2f}\toffen\n")
+    return True
+
+
 def selbsttest():
     f = []
     def ok(n, b): f.append((n, bool(b)))
@@ -249,6 +268,17 @@ def selbsttest():
     ok("ab_preis_kippt: teure gesperrt → keine Meldung", ab_preis_kippt(vv, {"b"}) is None)
     ok("ab_preis_kippt: alles gesperrt → keine Meldung (Produkt-weg-Fall)", ab_preis_kippt(vv, {"a", "b"}) is None)
     ok("ab_preis_kippt: knapp (<20 %) → keine Meldung", ab_preis_kippt([{"id": "a", "price": "50", "availableForSale": False}, {"id": "b", "price": "55", "availableForSale": True}], set()) is None)
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        lp = os.path.join(td, "kippt.tsv")
+        ok("ab_preis_eintragen: erste Meldung schreibt", ab_preis_eintragen("gid://P/1", "M22", (54.9, 89.9), lp))
+        ok("ab_preis_eintragen: zweiter Lauf gleiche ID schreibt NICHT (Dedupe)", not ab_preis_eintragen("gid://P/1", "M22", (54.9, 89.9), lp))
+        ok("ab_preis_eintragen: andere ID schreibt", ab_preis_eintragen("gid://P/2", "X", (10.0, 20.0), lp))
+        roh = open(lp).read()
+        open(lp, "w").write(roh.replace("gid://P/1\tM22\t54.90\t89.90\toffen", "gid://P/1\tM22\t54.90\t89.90\terledigt"))
+        ok("ab_preis_eintragen: «erledigt» mit gleichen Preisen blockiert", not ab_preis_eintragen("gid://P/1", "M22", (54.9, 89.9), lp))
+        ok("ab_preis_eintragen: nach «erledigt» neue Lage → wieder «offen»", ab_preis_eintragen("gid://P/1", "M22", (54.9, 99.9), lp))
+        ok("ab_preis_eintragen: 3 Zeilen, davon 2 offen", len(open(lp).readlines()) == 3 and sum(1 for z in open(lp) if z.rstrip().endswith("\toffen")) == 2)
     for n, b in f:
         print(("  OK   " if b else "  FEHL ") + n)
     return 0 if all(b for _, b in f) else 1
@@ -393,8 +423,7 @@ def main():
         if kipp:
             print(f"  ⚠️ AB-PREIS: {p.get('title','')[:45]}: guenstigste Variante gesperrt, ab {kipp[0]:.2f} → kaufbar ab {kipp[1]:.2f} — Titel/SEO/Text/Hauptbild pruefen", flush=True)
             if not DRY:
-                with open(AB_PREIS_LOG, "a") as al:
-                    al.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{pid}\t{p.get('title','')[:80]}\t{kipp[0]:.2f}\t{kipp[1]:.2f}\toffen\n")
+                ab_preis_eintragen(pid, p.get('title', ''), kipp)
         if fehlend:
             print(f"  {'DRY ' if DRY else ''}⛔ {p.get('title','')[:45]}: {len(fehlend)} von {len(vs)} Varianten bei CJ weg → {len(zu_deny)} DENY: {[v['title'] for v in fehlend][:6]}", flush=True)
     print(f"FERTIG: {n} geprüft, {deny} Varianten {'wuerden' if DRY else ''} DENY, {weg} Produkt-weg, {unklar} unklar, Rest {max(0, len(kand)-n)}", flush=True)

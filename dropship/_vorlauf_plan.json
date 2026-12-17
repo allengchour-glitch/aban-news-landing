@@ -1490,12 +1490,12 @@
    "basis_utc": "2026-12-23T20:50:00Z",
    "format": "pin",
    "grund": "Vorrat leer (12:06 UTC)",
-   "letzter_versuch": "2026-12-17T12:06:14Z",
+   "letzter_versuch": "2026-12-17T12:22:05Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T12:06:14Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-17T12:22:05Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-23T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
@@ -1872,10 +1872,10 @@
   "reel_igfb-20261220T1115": {
    "basis_utc": "2026-12-20T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (12:06 UTC)",
-   "letzter_versuch": "2026-12-17T12:06:03Z",
+   "grund": "Vorrat leer (12:22 UTC)",
+   "letzter_versuch": "2026-12-17T12:21:55Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T12:06:03Z",
+   "reserviert_um": "2026-12-17T12:21:55Z",
    "status": "offen",
    "termin_utc": "2026-12-20T11:15:00Z",
    "versuche": 0
@@ -3377,10 +3377,10 @@
   "youtube-20261220T1505": {
    "basis_utc": "2026-12-20T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (12:06 UTC)",
-   "letzter_versuch": "2026-12-17T12:05:53Z",
+   "grund": "Vorrat leer (12:21 UTC)",
+   "letzter_versuch": "2026-12-17T12:21:45Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T12:05:53Z",
+   "reserviert_um": "2026-12-17T12:21:45Z",
    "status": "offen",
    "termin_utc": "2026-12-20T15:05:00Z",
    "versuche": 0
@@ -3442,6 +3442,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T12:06:39Z",
+ "stand": "2026-12-17T12:22:05Z",
  "version": 1
 }
