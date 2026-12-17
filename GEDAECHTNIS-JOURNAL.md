@@ -7,6 +7,13 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 13:30 UTC · 🎬 Reel-Nachschub: Teilrettung bei Fremdtext + weitere CJ-Videos + Ampel VIDEO-NACHSCHUB (dropship/REEL-NACHSCHUB-1712.md)
+- **Gemessen:** 7 Motor-Läufe seit 16.12.: CJ gefragt 154 → mit Video 11 → ready 5. Grösster Verlust = «CJ hat kein Video» (~93 % der Fragen, kostet CJ-Punkte), danach Quellen-Urteile (Fremdtext/zu wenig sauberes Material).
+- **Teilrettung (schnitt.py v10):** Fremdtext nur in einem TEIL einer langen Einstellung warf die ganze Einstellung weg. Jetzt nur, wenn kein textfreier Zuschnitt hilft: Strecken ≥ 1,2 s, deren Bilder im 0,5-s-Raster ALLE OCR-sauber sind (kein einziges Wort), Heuristik < 20 %, 0,2 s Abstand. **Nie bei Heuristik-Verdacht «ohne lesbares Latein»** (OCR-sauber beweist dort nichts — 62AEAE43 zeigte ein halbtransparentes «…ping.com»-Wasserzeichen) und nie bei Logo.
+- **Weitere CJ-Videos (Motor):** queryVideosByProductId liefert oft mehrere Videos; bei Exit 3 jetzt bis 2 weitere (keine neue CJ-Frage). 1719592671573970944 (7 Videos) und 1719950597048242176 (2) ergaben so ein Reel.
+- **Lehre:** Ein Teil-/Zuschnitt-Beweis per OCR gilt nur für Text, den die OCR lesen KANN. Halbtransparente Wasserzeichen sind OCR-blind (offene Lücke, auch in «sauberen» Einstellungen).
+- Ampel `reel_vorrat_wache.py --video` («VIDEO-NACHSCHUB») im Keepalive: ⚠️ bei Video-ready < 3 und offenen YouTube/IG-FB-Slots (7 T), dazu Motor-Ausbeute 24 h.
+
 ## 2026-12-17 08:45 UTC · ⌚ Uhren-Wasser Restlauf: 624 wartende Uhren gegen CJ geprüft, alle 2'262 belegt (automation/uhren_wasser_beleg.py, #114)
 - Vorher 624 «wartet auf CJ» + 2 von Hand; nachher 0 (`--wache`: ok). 618 geschrieben + 12 Titel von Hand, 174 Titel ohne «wasserdicht», FR 2 (frischer Digest). Bericht `dropship/UHREN-WASSER-1712.md`, Sicherung `dropship/uhren-wasser-1712/vorher.jsonl`.
 - **CJ-Hauptkonto war um 07:45 leer (16900500), Lauf kroch mit ~1/min → `CJ_KONTO=2` (Zusatzkonto, eigener Takt 1,5 s): 586 Abfragen in 17 min.** Der Tageslauf vom 16.12. 17:56 hatte nichts geschrieben: `cj()` wirft bei leerem Konto SystemExit und riss den ganzen Lauf vor dem Schreiben mit → jetzt nur Abfragen stoppen, Ledger je Antwort (`_uhren_wasser_cj.tsv`), Aufseher mit `CJ_KONTO=2`.

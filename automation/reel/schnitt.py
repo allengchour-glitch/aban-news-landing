@@ -678,7 +678,8 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
         # chinesische Spuelmittel-Etiketten in Einstellung 7/8 -> Heuristik 0.67/0.25, chi_sim (conf>=85, auch 2x) 0 Treffer;
         # saubere Quellen p1/p3: Heuristik 0.0-0.14.
         e_text = float(text2[s2].mean()) if len(text2[s2]) else 0.0
-        if e_text >= 0.2 and len(lat) < 3 and not (han or mar or cjk or pre):
+        heur_grund = e_text >= 0.2 and len(lat) < 3 and not (han or mar or cjk or pre)
+        if heur_grund:
             gruende.append(f"Textzeilen in {e_text:.0%} der Bilder ohne lesbares Latein (Verdacht chinesische/fremde "
                            "Schrift — OCR liest Szenentext nicht)")
             for kk in range(s2.start, min(s2.stop, len(heur))):
@@ -697,7 +698,10 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
         # je Bild waere sie zu streng: Glitzer-Hintergrund zuendet sie in 60 % der Bilder ohne jeden Text, GEMESSEN 1409438231606464512). Nie bei eingebranntem Logo (steht im ganzen Video). Verwendet wird sie im Plan
         # NUR, wenn kein textfreier Zuschnitt die ganze Einstellung rettet.
         e['teil_nutzbar'] = []
-        if gruende and not logos and ocr_an and len(G2) and (b - a) >= TEIL_MIN_S + 0.5:
+        # NUR wenn die OCR den Text selbst gelesen hat: beim Verdacht «Textzeilen ohne lesbares Latein» beweist ein OCR-sauberes Bild
+        # nichts (die OCR liest diese Schrift ja nicht) — GEMESSEN 17.12. 62AEAE43…: Teilstrecke aus einer Heuristik-Einstellung, im
+        # Kontaktbogen ein halbtransparentes «…ping.com»-Wasserzeichen (stand auch in den alten «sauberen» Einstellungen, OCR-blind).
+        if gruende and not heur_grund and not logos and ocr_an and len(G2) and (b - a) >= TEIL_MIN_S + 0.5:
             ks = [kk for kk in range(int(math.ceil(a * 2 - 1e-6)), min(len(G2), int(math.ceil(b * 2 - 1e-6)))) if a - 1e-6 <= kk / 2 < b]
 
             def _dreckig(fb):
