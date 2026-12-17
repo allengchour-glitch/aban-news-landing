@@ -1,40 +1,246 @@
 {
   "_anlass": "17.12.2026 (dropship/NEUIMPORT-QUALITAET-1712.md): CJ markiert manche Grössen mit einem Punkt («Yellow-36.», «Black-50.») neben «White-41». isSize('36.') war falsch → der ganze Schlüssel landete als Farbe, die Grösse-Option bekam sizes[0] (z. B. 36 für alle). Gemessen: 36 aktive Produkte, 23 davon im Dezember.",
   "key_punkt": "(\\d)\\.(?=$|-)",
-  "key_komma": "^(.*[A-Za-z].*?),\\s*(\\d{1,2}(?:\\.5)?)\\.$",
+  "key_komma": "^(.*[A-Za-z].*?),\\s*(\\d{1,3}(?:\\.5)?)\\.$",
   "wert_punkt": "^(.*?\\S)\\s*[-–,]\\s*(\\d{1,2}(?:\\.5)?)\\.$",
   "kanarien_key": [
-    ["Yellow-36.", "Yellow-36"],
-    ["Black-50.", "Black-50"],
-    ["Wine red-44.", "Wine red-44"],
-    ["Camouflage-10.", "Camouflage-10"],
-    ["Nude Pink New Crown-28.", "Nude Pink New Crown-28"],
-    ["8258Red-47.", "8258Red-47"],
-    ["Pink, 34.", "Pink-34"],
-    ["White, 21.", "White-21"],
-    ["Beige-L-Vest", "Beige-L-Vest"],
-    ["White-41", "White-41"],
-    ["Gelb-11.5 cm", "Gelb-11.5 cm"],
-    ["Yellow-11.5", "Yellow-11.5"],
-    ["No.1-M", "No.1-M"],
-    ["V1.0-Black", "V1.0-Black"],
-    ["Style 2.", "Style 2"],
-    ["2.5mm", "2.5mm"],
-    ["Black, White", "Black, White"]
+    [
+      "Yellow-36.",
+      "Yellow-36"
+    ],
+    [
+      "Black-50.",
+      "Black-50"
+    ],
+    [
+      "Wine red-44.",
+      "Wine red-44"
+    ],
+    [
+      "Camouflage-10.",
+      "Camouflage-10"
+    ],
+    [
+      "Nude Pink New Crown-28.",
+      "Nude Pink New Crown-28"
+    ],
+    [
+      "8258Red-47.",
+      "8258Red-47"
+    ],
+    [
+      "Pink, 34.",
+      "Pink-34"
+    ],
+    [
+      "White, 21.",
+      "White-21"
+    ],
+    [
+      "Beige-L-Vest",
+      "Beige-L-Vest"
+    ],
+    [
+      "White-41",
+      "White-41"
+    ],
+    [
+      "Gelb-11.5 cm",
+      "Gelb-11.5 cm"
+    ],
+    [
+      "Yellow-11.5",
+      "Yellow-11.5"
+    ],
+    [
+      "No.1-M",
+      "No.1-M"
+    ],
+    [
+      "V1.0-Black",
+      "V1.0-Black"
+    ],
+    [
+      "Style 2.",
+      "Style 2"
+    ],
+    [
+      "2.5mm",
+      "2.5mm"
+    ],
+    [
+      "Black, White",
+      "Black, White"
+    ],
+    [
+      "Lila-200.",
+      "Lila-200"
+    ],
+    [
+      "Rosa, 130.",
+      "Rosa-130"
+    ],
+    [
+      "Black, 200ml.",
+      "Black, 200ml."
+    ]
   ],
   "kanarien_wert": [
-    ["Yellow-36.", ["Yellow", "36"]],
-    ["Schwarz-50.", ["Schwarz", "50"]],
-    ["Rosa, 34.", ["Rosa", "34"]],
-    ["Weiss, 21.", ["Weiss", "21"]],
-    ["02Gelb-38.", ["02Gelb", "38"]],
-    ["Schwarz-Weiss-38.", ["Schwarz-Weiss", "38"]],
-    ["Pink gefüttert-21.", ["Pink gefüttert", "21"]],
-    ["Satin, Blau, Schneeflocke – 28.", ["Satin, Blau, Schneeflocke", "28"]],
-    ["Schwarz", null],
-    ["Weiss-41", null],
-    ["Gelb-11.5 cm", null],
-    ["Modell 2.", null],
-    ["2.5 mm", null]
-  ]
+    [
+      "Yellow-36.",
+      [
+        "Yellow",
+        "36"
+      ]
+    ],
+    [
+      "Schwarz-50.",
+      [
+        "Schwarz",
+        "50"
+      ]
+    ],
+    [
+      "Rosa, 34.",
+      [
+        "Rosa",
+        "34"
+      ]
+    ],
+    [
+      "Weiss, 21.",
+      [
+        "Weiss",
+        "21"
+      ]
+    ],
+    [
+      "02Gelb-38.",
+      [
+        "02Gelb",
+        "38"
+      ]
+    ],
+    [
+      "Schwarz-Weiss-38.",
+      [
+        "Schwarz-Weiss",
+        "38"
+      ]
+    ],
+    [
+      "Pink gefüttert-21.",
+      [
+        "Pink gefüttert",
+        "21"
+      ]
+    ],
+    [
+      "Satin, Blau, Schneeflocke – 28.",
+      [
+        "Satin, Blau, Schneeflocke",
+        "28"
+      ]
+    ],
+    [
+      "Schwarz",
+      null
+    ],
+    [
+      "Weiss-41",
+      null
+    ],
+    [
+      "Gelb-11.5 cm",
+      null
+    ],
+    [
+      "Modell 2.",
+      null
+    ],
+    [
+      "2.5 mm",
+      null
+    ]
+  ],
+  "drei": {
+    "_anlass": "17.12.2026 Reste (NEUIMPORT-QUALITAET-1712.md «Reste 17.12.»): CJ führt Kinder-/Babykleidung (100–160 = Körpergrösse), Kinderschuhe (120–250) und Herrenmode (165–190 = Körpergrösse) mit DREISTELLIGER Grösse («Lila-200.», «Grau-100», «Schwarz-175»). isSize kannte nur 1–2 Stellen → ganzer Schlüssel wurde Farbe, Grösse-Option = erster Wert («Grau-100 / 73»). Dreistellig gilt NUR als Grösse, wenn der Teil eine reine Zahl 100–249 ist UND der Produktname Kleidung/Schuh/Baby/Kind nennt.",
+    "zahl": "^(?:1\\d\\d|2[0-4]\\d)$",
+    "kontext": "\\b(?:shoes?|sneakers?|boots?|sandals?|slippers?|loafers?|baby|babies|infant|toddler|newborn|kids?|child|children|girls?|boys?|jackets?|coats?|shirts?|t-shirt|tee|sweaters?|sweatshirt|hoodies?|pants|trousers|shorts|dress(?:es)?|skirt|romper|jumpsuit|bodysuit|onesie|pajamas?|pyjamas?|swimsuit|swimwear|cardigan|blazer|polo|suit|set|clothing|clothes|outfit|vest|leggings|jeans|overalls?|schuhe?|kinder|herren|jacke|hemd|hose|kleid|strampler|pullover)(?:e?s)?\\b",
+    "kanarien": [
+      [
+        "200",
+        "Baby cork sandals girls",
+        true
+      ],
+      [
+        "195",
+        "Infant toddler shoes",
+        true
+      ],
+      [
+        "100",
+        "Kids two-piece set pants",
+        true
+      ],
+      [
+        "175",
+        "Men's linen jacket",
+        true
+      ],
+      [
+        "130",
+        "Children walking shoes",
+        true
+      ],
+      [
+        "V100",
+        "Kids jacket",
+        false
+      ],
+      [
+        "200ml",
+        "Baby bottle shoes",
+        false
+      ],
+      [
+        "Modell 300",
+        "Kids shoes",
+        false
+      ],
+      [
+        "300",
+        "Kids shoes",
+        false
+      ],
+      [
+        "200",
+        "LED table lamp",
+        false
+      ],
+      [
+        "120",
+        "Wall clock decor",
+        false
+      ],
+      [
+        "099",
+        "Kids jacket",
+        false
+      ],
+      [
+        "250",
+        "Kids shoes",
+        false
+      ],
+      ["200", "Hard Suitcase Trolley Luggage", false],
+      ["150", "Teeth Whitening Kit", false],
+      ["120", "Car Seat Cover Setting", false],
+      ["150", "Booth Display Stand", false],
+      ["180", "Coating Brush", false],
+      ["150", "Girls Skirts", true],
+      ["120", "Kids Sets", true]
+    ],
+    "_flags": "kontext ohne Gross-/Kleinschreibung (JS 'i', Python re.I)"
+  }
 }

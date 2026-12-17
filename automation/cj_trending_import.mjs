@@ -57,8 +57,11 @@ import { codesNummerieren, kanarienGruen as farbcodeKanarien } from './farbcode_
 import { praefixWeg, kanarienGruen as farbpraefixKanarien } from './farbcode_praefix.mjs';   // 10.10.2026: «2350 Black» → «Schwarz»
 import { familienWerte, kanarienGruen as familiensetKanarien } from './familienset_werte.mjs';   // 10.10.2026: «Gray-Father S» → «Grau · Papa S»
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 24.11.2026: Einzel-Akkus/Powerstations = kein CH-Versand
-import { keyNorm, kanarienGruen as punktKanarien } from './lib/punktgroesse.mjs';   // 17.12.2026: «Yellow-36.» → Farbe + Grösse 36 (data/punktgroesse_regel.json)
+import { keyNorm, kanarienGruen as punktKanarien, dreiGroesse, dreiKanarienGruen } from './lib/punktgroesse.mjs';
+import { wertDeListe } from './lib/wert_de_bruecke.mjs';   // 17.12.2026 Reste: «Black Sleeve» → «Schwarz Ärmel» schon beim Import   // 17.12.2026: «Yellow-36.» → Farbe + Grösse 36 (data/punktgroesse_regel.json)
 const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
+const DREI_OK=dreiKanarienGruen(); if(!DREI_OK)console.error('punktgroesse drei: Kanarien rot — dreistellige Grösse bleibt Farbe');
+let PV_NAME='';   // 17.12.2026 Reste: Kontext für dreistellige Grösse, gesetzt in buildFashion
 const FAMSET_OK=familiensetKanarien(); if(!FAMSET_OK)console.error('familienset_werte: Kanarien rot — Familien-Sets bleiben roh');
 const FARBPRAEFIX_OK=farbpraefixKanarien(); if(!FARBPRAEFIX_OK)console.error('farbcode_praefix: Kanarien rot — Code vor Farbe bleibt');
 const FARBCODE_OK=farbcodeKanarien(); if(!FARBCODE_OK)console.error('farbcode_modell: Kanarien rot — Codes bleiben unverändert');
@@ -90,12 +93,13 @@ const codeMap=colors=>{const neu=colors.map(c=>deColor(ohneCode(c)));
 const isSize=s=>{const u=(s||'').trim().toUpperCase();return SIZESET.has(u)||/^\d{1,2}$/.test(u)||/^(EU|US|UK)?\s?\d{2}$/.test(u);};
 
 function parseVar(v){const k=PUNKT_OK?keyNorm(v.variantKey||''):(v.variantKey||'').trim();const i=k.lastIndexOf('-');let color=null,size=null;
- if(i>0){const a=k.slice(0,i).trim(),b=k.slice(i+1).trim();if(isSize(b)){color=a;size=b.toUpperCase();}else color=k;}
+ if(i>0){const a=k.slice(0,i).trim(),b=k.slice(i+1).trim();if(isSize(b)){color=a;size=b.toUpperCase();}else if(DREI_OK&&dreiGroesse(b,PV_NAME)&&!/\d$/.test(a)){color=a;size=b;}else color=k;}
  else if(isSize(k))size=k.toUpperCase();else color=k||null;
  return {color:color?deColor(color):null,size:size||null,price:v.variantSellPrice||v.variantSellPrice===0?v.variantSellPrice:v.sellPrice,sku:v.variantSku||'',weight:versandGewicht(v.variantWeight, v.packingWeight)};}
 // 16.12.2026: Schweizer Shop — Auswahlwerte ohne «ß» (448 Bestandsprodukte hatten «Weiß», «Größe» …; Wächter variantennamen_korrigieren.py).
 const ssCH=x=>x==null?x:String(x).replace(/ß/g,'ss').replace(/ẞ/g,'SS');
 function buildFashion(d){
+ PV_NAME=String(d.productNameEn||d.productName||'')+' '+String(d.categoryName||'');
  const vs=(d.variants||[]).map(parseVar).filter(v=>v.color||v.size); if(!vs.length)return null;
  const colors=[...new Set(vs.map(v=>v.color).filter(Boolean))];
  const sizes=[...new Set(vs.map(v=>v.size).filter(Boolean))].sort((a,b)=>{const ia=SORDER.indexOf(a),ib=SORDER.indexOf(b);if(ia>=0&&ib>=0)return ia-ib;return (parseInt(a)||99)-(parseInt(b)||99)||a.localeCompare(b);});
@@ -112,7 +116,10 @@ function buildFashion(d){
  const fam=useC&&FAMSET_OK?familienWerte(colors.map(c=>sMap1?(sMap1.get(c)||c):c),d.productNameEn||'','Farbe'):null;
  const sMap=fam?new Map(colors.map((c,i)=>[c,fam.werte[i]])):sMap1;
  const cName=fam?fam.name:'Farbe';
- const cVal=c=>ssCH(sMap?(sMap.get(c)||c):c);
+ const cVal0=c=>ssCH(sMap?(sMap.get(c)||c):c);
+ // 17.12.2026 Reste: englische Farbphrasen Wort für Wort über die Tabelle (lib/wert_de_bruecke.mjs); nur Option «Farbe».
+ const deMap=(useC&&cName==='Farbe')?(()=>{const a=[...new Set(colors.map(cVal0))],b=wertDeListe(a,d.productNameEn||'');return new Map(a.map((x,i)=>[x,ssCH(b[i])]));})():null;
+ const cVal=c=>{const x=cVal0(c);return deMap?(deMap.get(x)||x):x;};
  const opts=[]; if(useC)opts.push({name:cName,values:[...new Set(colors.map(cVal))]}); if(useS)opts.push({name:'Grösse',values:sizes});
  if(!opts.length)return null;
  const seen=new Set(),variants=[];

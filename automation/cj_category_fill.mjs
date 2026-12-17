@@ -17,8 +17,12 @@ const PLUESCH_TYP=_plt.typ_textil, PLUESCH_TAGS=_plt.tags_textil;
 const WEIHNACHT_WORT=new RegExp(JSON.parse(fs.readFileSync(new URL('../data/weihnachten_tag_regel.json',import.meta.url),'utf8')).weihnachtswort,'i');
 import { istKlinge, istHandklinge } from './klingenregel.mjs';
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';
-import { keyNorm, kanarienGruen as punktKanarien } from './lib/punktgroesse.mjs';   // 17.12.2026: «Yellow-36.» → Farbe Gelb + Grösse 36 (data/punktgroesse_regel.json)
+import { keyNorm, kanarienGruen as punktKanarien, dreiGroesse, dreiKanarienGruen } from './lib/punktgroesse.mjs';
+import { wertDeListe } from './lib/wert_de_bruecke.mjs';   // 17.12.2026 Reste: «Black Sleeve» → «Schwarz Ärmel» schon beim Import   // 17.12.2026: «Yellow-36.» → Farbe Gelb + Grösse 36 (data/punktgroesse_regel.json)
 const PUNKT_OK=punktKanarien(); if(!PUNKT_OK)console.error('punktgroesse: Kanarien rot — variantKey bleibt roh');
+// 17.12.2026 Reste: dreistellige Grösse («Lila-200», «Grau-100») nur mit Kleidungs-/Schuh-Kontext im Produktnamen (PV_NAME, gesetzt in buildFashion).
+const DREI_OK=dreiKanarienGruen(); if(!DREI_OK)console.error('punktgroesse drei: Kanarien rot — dreistellige Grösse bleibt Farbe');
+let PV_NAME='';
 import { variantenBilderAnhaengen } from './lib/variantenmedien.mjs';   // 03.12.2026 (B24): Variantenbild auf VORHANDENES Galerie-Medium statt Kopie
 import { starteNachlauf } from './lib/variantenbild_nachlauf.mjs';   // 17.12.2026: zu kleine Variantenbilder (Merchant image_too_small) gleich nach dem Import vergrössern
 import { nurAltnetz, DRAFT_TAG as MOBILFUNK_TAG } from './mobilfunk.mjs';   // 10.10.2026: nur 2G/3G = in CH ohne Netz
@@ -171,6 +175,7 @@ function parseVar(v){const k=PUNKT_OK?keyNorm(v.variantKey||''):(v.variantKey||'
  else if(i>0){const a=k.slice(0,i).trim(),b=k.slice(i+1).trim();
    const j=k.indexOf('-'),a1=k.slice(0,j).trim(),b1=k.slice(j+1).trim();
    if(isSize(b)){color=a;size=deSize(b);}
+   else if(DREI_OK&&dreiGroesse(b,PV_NAME)&&!/\d$/.test(a)){color=a;size=b;}
    else if(LETTERSIZE.test(a1)&&b1.length>1&&!/^\d/.test(b1)&&!METERKEY.test(k)){size=deSize(a1);color=b1;}
    else color=k;}
  else if(isSize(k))size=deSize(k);else color=k||null;
@@ -178,6 +183,7 @@ function parseVar(v){const k=PUNKT_OK?keyNorm(v.variantKey||''):(v.variantKey||'
 // 16.12.2026: Schweizer Shop — Auswahlwerte ohne «ß» (448 Bestandsprodukte hatten «Weiß», «Größe» …; Wächter variantennamen_korrigieren.py).
 const ssCH=x=>x==null?x:String(x).replace(/ß/g,'ss').replace(/ẞ/g,'SS');
 function buildFashion(d){
+ PV_NAME=String(d.productNameEn||d.productName||'')+' '+String(d.categoryName||'');
  const vs=(d.variants||[]).map(parseVar).filter(v=>v.color||v.size); if(!vs.length)return null;
  const colors=[...new Set(vs.map(v=>v.color).filter(Boolean))];
  const sizes=[...new Set(vs.map(v=>v.size).filter(Boolean))].sort((a,b)=>{const ia=SORDER.indexOf(a),ib=SORDER.indexOf(b);if(ia>=0&&ib>=0)return ia-ib;return ((numOf(a)??99)-(numOf(b)??99))||a.localeCompare(b);});
@@ -214,7 +220,10 @@ const nurFarbe=zaehlOpt&&eff.every(c=>/colou?r/i.test(c));
  const fam=useC&&FAMSET_OK&&cName0==='Farbe'?familienWerte(colors.map(c=>cMap0?(cMap0.get(c)||c):c),d.productNameEn||'','Farbe'):null;
  const cName=fam?fam.name:cName0;
  const cMap=fam?new Map(colors.map((c,i)=>[c,fam.werte[i]])):cMap0;
- const cVal=c=>ssCH(cMap?(cMap.get(c)||c):c);
+ const cVal0=c=>ssCH(cMap?(cMap.get(c)||c):c);
+ // 17.12.2026 Reste: englische Farbphrasen Wort für Wort über die Tabelle (lib/wert_de_bruecke.mjs); nur Option «Farbe».
+ const deMap=(useC&&cName==='Farbe')?(()=>{const a=[...new Set(colors.map(cVal0))],b=wertDeListe(a,d.productNameEn||'');return new Map(a.map((x,i)=>[x,ssCH(b[i])]));})():null;
+ const cVal=c=>{const x=cVal0(c);return deMap?(deMap.get(x)||x):x;};
  // Dreiteilige variantKeys («Beige-L-Vest», «Blue-M-Thin») tragen hinten eine echte Wahl.
  // Ohne eigene Option würden «…-Thin» und «…-Thick» beim Dedup zu EINER Variante verschmelzen —
  // die Kundin verlöre die Wahl, statt sie besser zu sehen (14.08.2026).

@@ -133,6 +133,8 @@ PRUEFUNGEN = [
     ("PUNKTGROESSE-TEST", ["python3", "automation/punktgroesse.py", "--selbsttest"], "exit", "--selbsttest"),
     ("PUNKTGROESSE-MUTATION", ["python3", "automation/punktgroesse.py", "--mutationen"], "exit", "--mutationen"),
     ("PUNKTGROESSE", ["python3", "automation/punktgroesse.py", "--wache"], "wache", "--wache"),
+    ("WERT-DE-BRUECKE-TEST", ["python3", "automation/wert_de_cli.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("NEUIMPORT-RESTE-TEST", ["python3", "automation/neuimport_reste_1712.py", "--selbsttest"], "exit", "--selbsttest"),
     # 17.12.2026 Merchant «image_too_small»: Regel waehlen() (Variantenbild < 500 px, POD/DRAFT/Ledger ausgenommen) + Importer-Nachlauf verdrahtet; Klassenzähler lebend/tot.
     ("VARIANTENBILD-500-TEST", ["python3", "automation/variantenbild_500.py", "--selbsttest"], "exit", "--selbsttest"),
     ("VARIANTENBILD-NACHLAUF-TEST", [NODE, "automation/lib/variantenbild_nachlauf_test.mjs"], "exit", "_test.mjs"),

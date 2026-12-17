@@ -29,3 +29,14 @@ export function kanarienGruen() {
   const b = REGEL.kanarien_wert.every(([ein, aus]) => JSON.stringify(wertPunkt(ein)) === JSON.stringify(aus));
   return a && b;
 }
+
+// 📏 17.12.2026 Reste — DREISTELLIGE Grösse («Lila-200.», «Grau-100», «Schwarz-175»): nur reine Zahl 100–249 UND
+// Produktname mit Kleidung/Schuh/Baby/Kind (REGEL.drei). Kanarien: «V100», «200ml», «Modell 300», «Lamp-200» bleiben keine Grösse.
+const DREI_ZAHL = new RegExp(REGEL.drei.zahl);
+const DREI_KONTEXT = new RegExp(REGEL.drei.kontext, 'i');
+export function dreiGroesse(teil = '', name = '') {
+  return DREI_ZAHL.test(String(teil ?? '').trim()) && DREI_KONTEXT.test(String(name ?? ''));
+}
+export function dreiKanarienGruen() {
+  return REGEL.drei.kanarien.every(([t, n, soll]) => dreiGroesse(t, n) === soll);
+}

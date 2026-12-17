@@ -26,11 +26,13 @@ def cj(usd, gramm, sku):
 
 
 def alt_referenz(heute, ek, streich, rows, cmin):
-    """Die Rechnung vor dem 06.12.2026, Zeile für Zeile aus plane() übernommen."""
+    """Die Rechnung vor dem 06.12.2026, Zeile für Zeile aus plane() übernommen — seit 17.12.2026 mit Verlustschutz-Boden je Zeile."""
     out = []
     for v, w in rows:
         faktor = 1.0 if A.preis(v) <= cmin * 1.15 else A.preis(v) / cmin
         vk = heute if faktor == 1.0 else max(heute, A.rund90(heute * faktor))
+        if ek:   # 17.12.2026: Verlustschutz-Boden je Zeile (EK steigt proportional mit, Preis blieb «wie heute» → 11 % Marge)
+            vk = max(vk, A.boden_verlustschutz(ek * A.preis(v) / cmin))
         out.append({"preis": f"{vk:.2f}", "ek": f"{ek * A.preis(v) / cmin:.2f}" if ek else None,
                     "streich": f"{(A.rund90(streich * faktor) if faktor != 1.0 else streich):.2f}" if streich and streich > heute else None})
     return out
@@ -49,6 +51,12 @@ def main():
     heute, ek = chf_cj(5.0, 300), kosten_cj(5.0, 300)
     z, h, f = A.preis_plan(heute, ek, None, rows, 5.0, None)
     pruefe(f is None and h == "" and z == alt_referenz(heute, ek, None, rows, 5.0), f"Normalfall weicht von der alten Rechnung ab: {z} {h} {f}")
+    # 1b) 17.12.2026 Verlustschutz je Zeile (Fall Traumfänger: 20.90 bei EK 18.35 = 12 % Marge): eine 1.14× teurere Variante bleibt
+    #     nicht «wie heute», wenn ihr proportionaler EK den Boden über «heute» hebt — sie bekommt den Boden (23.90 bei EK 18.35).
+    rows_b = [(cj(10.0, 300, "A"), ("a",)), (cj(11.39, 300, "B"), ("b",))]
+    zb, _, fb = A.preis_plan(20.90, 16.11, None, rows_b, 10.0, None)
+    pruefe(fb is None and zb and zb[0]["preis"] == "20.90" and zb[1]["preis"] == f"{A.boden_verlustschutz(16.11 * 1.139):.2f}"
+           and float(zb[1]["preis"]) > 20.90, f"Verlustschutz-Boden je Zeile fehlt: {zb} {fb}")
     z2, _, _ = A.preis_plan(heute, ek, round(heute * 1.5, 2), rows, 5.0, None)
     pruefe(z2 == alt_referenz(heute, ek, round(heute * 1.5, 2), rows, 5.0), "Normalfall mit Streichpreis weicht von der alten Rechnung ab")
 

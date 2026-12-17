@@ -1171,6 +1171,16 @@ def option_plan(p, o, st, besuche=0, pod=False, form_a=False):
                 for u in unb:
                     k = u.lower()
                     st["unbekannt"][k] = st["unbekannt"].get(k, 0) + 1
+        # 17.12.2026 (Prüfer Neuimport-Reste): «Type A / Type B / Type C» ist eine Buchstaben-Reihe, kein Stecker —
+        # «Type C» → «USB-C» stand an Steppjacke, Strampler, Hemden. Steht ein anderer «Type X» daneben: «Typ C».
+        # Gegenprobe: Kabel/Ladegerät/Adapter mit «Type A»/«Type C» = USB-A/USB-C → bleibt.
+        reihe = (any(re.match(r"(?i)^type[ -]?[abd-z]\b", stufe1[v["id"]] or "") for v in vals)
+                 and not re.search(r"(?i)usb|kabel|cable|charg|lade|adapter|stecker|plug|port|hub|otg|ladekabel|netzteil",
+                                   p.get("title") or ""))
+        if reihe:
+            for v in vals:
+                if re.match(r"(?i)^type[ -]?c\b", stufe1[v["id"]] or "") and (stufe2[v["id"]] or "").startswith("USB-C"):
+                    stufe2[v["id"]] = "Typ C" + stufe2[v["id"]][len("USB-C"):]
 
     def kollidiert(namen):
         e = [x.strip().lower() for x in namen.values()]

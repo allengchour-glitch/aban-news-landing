@@ -111,6 +111,17 @@ def rund90(x):
     return round(int(x) + 0.90, 2) if x - int(x) <= 0.90 else round(int(x) + 1.90, 2)
 
 
+def boden_verlustschutz(ek):
+    """Spiegel von preis_verlustschutz.boden(): kleinster Preis ohne Verlust bei 15 % Rabatt + Gratisversand, auf .90 aufgerundet
+    (Gebühren 2.9 % + 0.30, Währung 1.5 % — tools/marge_wahrheit.mindestpreis)."""
+    import math
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    from marge_wahrheit import mindestpreis
+    roh = mindestpreis(float(ek), 0.0) / (1 - 0.15)
+    b = math.floor(roh) + 0.90
+    return round(b if b >= roh - 1e-9 else b + 1.0, 2)
+
+
 def preis_plan(heute, ek, streich, rows, cmin, gew_shop=None, max_faktor=None, gate=True):
     """Preis/EK/Streichpreis je Plan-Zeile (Reihenfolge wie `rows`). REINE Funktion → (zeilen, hinweis, fehler).
     Normalfall: wie bisher («wie heute», teurere proportional, nie billiger). Ausnahme siehe Kopf der Datei (06.12.2026): liegt `heute` über dem
@@ -137,6 +148,11 @@ def preis_plan(heute, ek, streich, rows, cmin, gew_shop=None, max_faktor=None, g
         for v, _ in rows:
             faktor = 1.0 if preis(v) <= cmin * 1.15 else preis(v) / cmin
             vk = heute if faktor == 1.0 else max(heute, rund90(heute * faktor))
+            # 17.12.2026 (NEUIMPORT-QUALITAET-1712.md «Reste»): bis 1.15× behielt die Variante den Preis «wie heute», der EK
+            # stieg aber proportional mit → Marge 11 % (LED-Wandleuchte 29.90 bei EK 26.60, Traumfänger 20.90 bei 18.35, Yogamatte,
+            # Korb, Hundegeschirr …). Jetzt nie unter den Verlustschutz-Boden des eigenen EK (= preis_verlustschutz.boden).
+            if ek:
+                vk = max(vk, boden_verlustschutz(ek * preis(v) / cmin))
             zeilen.append({"preis": f"{vk:.2f}",
                            "ek": f"{ek * preis(v) / cmin:.2f}" if ek else None,
                            "streich": f"{(rund90(streich * faktor) if faktor != 1.0 else streich):.2f}" if streich and streich > heute else None})

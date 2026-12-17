@@ -60,6 +60,15 @@ def wert_punkt(w):
     return [m.group(1).strip(), m.group(2)] if m else None
 
 
+DREI_ZAHL = re.compile(REGEL["drei"]["zahl"])
+DREI_KONTEXT = re.compile(REGEL["drei"]["kontext"], re.I)
+
+
+def drei_groesse(teil, name):
+    """Spiegel von lib/punktgroesse.mjs dreiGroesse: reine Zahl 100–249 + Kleidungs-/Schuh-Kontext im Namen."""
+    return bool(DREI_ZAHL.match(str(teil or "").strip()) and DREI_KONTEXT.search(str(name or "")))
+
+
 def farbe_de(t):
     return FARBEN.get(t.strip().lower(), t.strip())
 
@@ -308,8 +317,8 @@ def selbsttest():
     if plane_produkt(p)[0]:
         fehler.append("POD angefasst")
     # Gleichlauf mit der JS-Regel (dieselbe JSON-Datei, gleiche Ergebnisse)
+    import subprocess
     try:
-        import subprocess
         js = ("import('" + os.path.join(HIER, "lib", "punktgroesse.mjs") + "').then(m=>console.log(JSON.stringify("
               "m.REGEL.kanarien_key.map(([a])=>m.keyNorm(a)).concat(m.REGEL.kanarien_wert.map(([a])=>m.wertPunkt(a))))))")
         out = subprocess.run(["/opt/node22/bin/node", "-e", js], capture_output=True, text=True, timeout=30).stdout.strip()
@@ -323,7 +332,23 @@ def selbsttest():
         s = open(os.path.join(HIER, f), encoding="utf-8").read()
         if "from './lib/punktgroesse.mjs'" not in s or not re.search(r"function parseVar\(v\)\{\s*const k=PUNKT_OK\?keyNorm\(v\.variantKey", s):
             fehler.append(f"Verdrahtung fehlt: {f}")
-    n = len(REGEL["kanarien_key"]) + len(REGEL["kanarien_wert"]) + 5 + 1 + 3
+    # 17.12. Reste: dreistellige Grösse (REGEL.drei) — Kanarien PY, Gleichlauf JS, Verdrahtung 2 Importer
+    for t, name, soll in REGEL["drei"]["kanarien"]:
+        if drei_groesse(t, name) != soll:
+            fehler.append(f"drei_groesse({t!r},{name!r}) soll {soll}")
+    try:
+        js = ("import('" + os.path.join(HIER, "lib", "punktgroesse.mjs") + "').then(m=>console.log(JSON.stringify("
+              "m.REGEL.drei.kanarien.map(([t,n])=>m.dreiGroesse(t,n)))))")
+        out = subprocess.run(["/opt/node22/bin/node", "-e", js], capture_output=True, text=True, timeout=30).stdout.strip()
+        if json.loads(out) != [drei_groesse(t, n) for t, n, _ in REGEL["drei"]["kanarien"]]:
+            fehler.append("Gleichlauf drei JS≠PY")
+    except Exception as e:  # noqa: BLE001
+        fehler.append(f"Gleichlauf drei nicht prüfbar: {e}")
+    for f in ("cj_category_fill.mjs", "cj_trending_import.mjs"):
+        s = open(os.path.join(HIER, f), encoding="utf-8").read()
+        if "dreiGroesse(b,PV_NAME)" not in s or "PV_NAME=String(d.productNameEn" not in s:
+            fehler.append(f"Verdrahtung drei fehlt: {f}")
+    n = len(REGEL["kanarien_key"]) + len(REGEL["kanarien_wert"]) + 5 + 1 + 3 + len(REGEL["drei"]["kanarien"]) + 1 + 2
     if fehler:
         print("PUNKTGROESSE-TEST: ROT\n  " + "\n  ".join(fehler)); return 1
     print(f"PUNKTGROESSE-TEST: {n} von {n} Prüfungen grün (Kanarien, Plan, Gleichlauf JS=PY, Verdrahtung 3 Importer)")

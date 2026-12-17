@@ -7,6 +7,15 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+
+## 2026-12-17 14:40 UTC · 🧵 Neuimport-Reste behoben (Workflow wf_2255c3a3-e4c, Bauer + Prüfer)
+- Dreistellige Grössen (100–249, nur Kleidung/Schuh/Baby/Kind): Regel-Block `drei` in punktgroesse_regel.json, `dreiGroesse()` in parseVar beider Importer; 103 Produkte / 1'508 Varianten geheilt (58 getrennt, 45 neue Grösse-Option), 3 unklare Kinderschuhe nicht angefasst.
+- Englische Farbphrasen: Brücke `wert_de_cli.py` + `lib/wert_de_bruecke.mjs` übersetzt schon beim Import (nur Option Farbe, Fehler = unverändert); 14 Optionen/30 Werte; 56 Produkte mit unbekannten Wörtern warten auf variantenwert_ki (KI-PAUSE 13:25).
+- Kategorie: 39/42 holte kategorie_wache selbst nach (nur Verzug), 3 von Hand. Schnürschuh-Kollision: 2 Varianten ohne Bestellbezug entfernt.
+- Marge: Quelle war `auswahl_nachruesten.py` (EK gehoben, Preis bis 1,15× behalten) → preis_plan setzt jetzt den Verlustschutz-Boden; 7 Produkte/13 Varianten gehoben.
+- Prüfer: 3 Fehler selbst behoben (u. a. Weihnachtsbaumdecke «Schneebälle» → Federmuster). OFFEN: 4 Produkte mit unsortierten Grössen — `productOptionsReorder` meldet ok, ändert aber nichts (Shopify-Falle). Spielbogen-Bilder tragen alle Code «JSJ3-x», kein sauberes Hauptbild.
+- Lehre: Eine Wache mit Cursor über den ganzen Katalog (51k) erreicht Neuware erst nach Tagen → Übersetzung/Prüfung gehört in den Importer, die Wache ist nur Netz.
+
 ## 2026-12-17 10:40 UTC · 🖼️ Merchant «Bild zu klein»: Variantenbilder gleich nach dem Import vergrössern (dropship/MERCHANT-1712.md)
 - HYPD neu gelesen: 262 gesperrte Angebote (16.12.: 126), davon 183 lebend (Variante da, ACTIVE, Google-Kanal). Neue Klasse image_too_small: 65 lebende Angebote an 4 CJ-Bekleidungsimporten desselben Morgens (Farbbilder 203–249 px).
 - Ursache: variantenbild_500.py lief nur im Tageslauf (Bulk ~16:30 UTC), Merchant sperrt nach Stunden; google_variantenbild_gross.py sieht nur product.feedback (die 4 standen dort nicht). Gleiche Lehre wie beim Overlay 16.12.: Merchant-Wahrheit ≠ product.feedback.
