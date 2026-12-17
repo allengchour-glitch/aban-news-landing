@@ -23066,3 +23066,6 @@ heizbarer-verschluss-clip-fur-lebensmittel-280448	1431219694144196608	6	14.50	ok
 topf-set-mit-goldgriffen-18-teilig-618800	2507080915091619200	11	49.37	ok	landeseite
 taktischer-outdoor-rucksack-607300	2412180301241607500	16	19.32	ok	landeseite
 wasserdichte-rgb-gaming-tastatur-mit-glaspanel-884800	1430091313314926592	16	12.36	ok	landeseite
+business-rucksack-fur-herren-20-35l-604300	2412170819341604600	16	19.98	ok	landeseite
+smarter-bluetooth-bewasserungs-timer-017856	1429345542504321024	7	10.83	ok	landeseite
+onemo-kamera-umhangetasche-7l-11l-607700	2412170740131607900	16	16.63	ok	landeseite
