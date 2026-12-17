@@ -22763,3 +22763,8 @@ batterie-polklemmen-aus-messing-schnellverschl-338240	1435805061224730624	16	7.8
 kissenbezug-tropische-pflanzen-45x45-cm-736064	1628942712126844928	16	5.82	ok	landeseite
 smarter-wand-zahnburstenhalter-mit-uv-sterilis-666304	1435556265429438464	7	12.74	ok	landeseite
 abnehmbarer-kissenbezug-fur-sofa-496192	1628660933578993664	16	7.00	ok	landeseite
+ultraschall-reinigungsgerat-fur-brillen-schmuc-014208	1435476018973511680	16	17.02	ok	landeseite
+bestickter-samt-kissenbezug-827968	1628375343490936832	16	6.96	ok	landeseite
+mini-led-stroboskop-licht-874816	1435476264621314048	16	13.43	ok	landeseite
+gestreifter-kissenbezug-aus-kaninchenhaar-680512	1628329403019177984	16	9.29	ok	landeseite
+intelligenter-heizkorperventil-controller-410048	1721364546360713216	7	7.55	ok	landeseite
