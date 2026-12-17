@@ -29,5 +29,13 @@ ok(copyPrompt({ nameEn: 'x', feats: 'y', kat: 'z' }).includes('Bei Uhren KEINE A
 const kp = wasserSicher({ title: 'Herren Quarzuhr', html: '<p>Diese Quarzuhr zeigt die Zeit klar an und ist leicht am Handgelenk zu tragen. Die Uhr ist wasserdicht und somit der ideale Begleiter für jeden Tag. Die Uhr ist bis 30 m wasserdicht und verfügt über eine Leuchtfunktion. Das Gehäuse ist aus Edelstahl gefertigt.</p><ul><li>Wasserdichtes Design</li><li>Robustes, wasserdichtes Design</li><li>Wasserdichtes Design für den Alltag</li><li>Leuchtzeiger</li></ul>' });
 ok(!/Die Uhr somit|ist bis 30 m verfügt|<li>Design<\/li>|Robustes, Design/.test(kp.html) && kp.html.includes('<li>Design für den Alltag</li>') && kp.html.includes('Das Gehäuse ist aus Edelstahl'), 'Zerbrochenes fällt: ' + kp.html);
 ok(wasserAnspruch('Die Uhr kann dauerhaft im Wasser getragen werden.') && !wasserAnspruch('Nicht unter Wasser tragen.'), 'im/unter Wasser');
+// 17.12.2026 Verdrahtung: jeder CJ-Importer schickt den KI-Text durch textPolieren, und textPolieren ruft wasserSicher (Modultest ≠ Verdrahtungstest).
+const quelle = (d) => fs.readFileSync(new URL(d, import.meta.url), 'utf8');
+const tpKoerper = quelle('./cj_copy_prompt.mjs').split('export function textPolieren')[1] || '';
+ok(/\n\s*o = wasserSicher\(o\);/.test(tpKoerper.split('\n}')[0]), 'textPolieren ruft wasserSicher(o) (nicht auskommentiert)');
+for (const imp of ['./cj_sku_import.mjs', './cj_trending_import.mjs', './cj_category_fill.mjs']) {
+  const q = quelle(imp).split('\n').filter(z => !/^\s*\/\//.test(z)).join('\n');
+  ok(/import\s*\{[^}]*\btextPolieren\b[^}]*\}\s*from\s*'\.\/cj_copy_prompt\.mjs'/.test(q) && /textPolieren\(/.test(q.replace(/import\s*\{[^}]*\}\s*from[^\n]*/g, '')), `${imp} ruft textPolieren`);
+}
 console.log(`uhren_wasser_import_test: ${f ? f + ' FEHLER' : 'OK'}`);
 process.exit(f ? 1 : 0);

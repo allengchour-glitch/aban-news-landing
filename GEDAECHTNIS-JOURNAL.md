@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 10:10 UTC · 🏷️ Mengenrabatt-Versprechen + Listenpreise (wf_cf1954d5-a04)
+- Live: «Bundle 2+ −10 %» und «10 % ab 3» (alle Artikel) EXPIRED seit 27.10.; aktiv nur Kollektion A (mengenrabatt-a, 4'945: ab 2 = 5 %, ab 3 = 10 %) und B (mengenrabatt-b, 1'914: ab 3 = 5 %), nicht mit WELCOME10 kombinierbar. Theme war korrekt.
+- 6 Artikel + Seite firmen-vereine versprachen den abgelaufenen Rabatt → entfernt bzw. echte Regel; FAQ HTML+JSON-LD gleich; FR nachgezogen. Regel C in ratgeber_versprechen_wache (auch Seiten, nur melden; 78 Kanarien, 44/44). Preiswache ordnet link-lose Preiszeilen unter einem Produktabsatz zu (58 Kanarien, 32/32): Sommer-Artikel Retro-Brille 39.90 → 16.90.
+- Prüfer: «Stk.» wurde als Satzende gelesen → gefixt. Offen (nur gemeldet): Seite reise-packliste-1-woche «Spar 20 CHF mit unserem Travel-Set», Diffuser-Ratgeber 5 Preise auf Kollektionskarten (unprüfbar), Testlücke «Seiten nur melden» ohne Kanarie.
+
 ## 2026-12-17 09:45 UTC · 💵 LX1061: CJ-Erstattung USD 74.02 erhalten
 CJ-Mail 07:29 UTC (Betreiber-Screenshot): Dispute SD2612091920100643700 erstattet, Betrag aufs CJ-Guthaben. Shopify #1061 noch PAID ohne Erstattung (CHF 75.51), Kunde will andere Drohne → offen: welche Drohne (Betreiber). Bestellnotiz ergänzt, `_cj_dispute_erledigt.txt` Zeile.
 

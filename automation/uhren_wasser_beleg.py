@@ -22,6 +22,7 @@ REGEL (automation/data/uhren_wasser_regel.json, dieselbe Datei nutzt der Importe
 
   python3 automation/uhren_wasser_beleg.py --selbsttest
   python3 automation/uhren_wasser_beleg.py --messen                       # Bulk, zählt (Wächter-Zeile «UHREN-WASSER: …»), schreibt nichts
+  python3 automation/uhren_wasser_beleg.py --wache                        # wie --messen, für taegliche_pruefungen (⚠️ + Exit 1 bei Rest, fail-closed)
   python3 automation/uhren_wasser_beleg.py --lauf [--max-cj 560]          # Trockenlauf: Plan + Beispiele, CJ-Abfragen nur mit CJ=1
   CJ=1 SCHARF=1 python3 automation/uhren_wasser_beleg.py --lauf --max-cj 560 [--deckel N]
   SCHARF=1 python3 automation/uhren_wasser_beleg.py --zurueck             # stellt aus dropship/_uhren_wasser_vor_1612/ wieder her (nur unveränderte)
@@ -59,6 +60,8 @@ def kaputt(n, min_woerter=3):
 MARKE = "<!-- lx-wasser-1612 -->"
 MARKE_ALT = "<!-- ls-wasser-0612 -->"
 CACHE = os.path.join(REPO, "dropship", "_uhren_wasser_cj.json")
+# 17.12.: zusätzlich eine Zeile je CJ-Abfrage (sofort geschrieben) — ein Neustart mitten im Lauf verliert nichts mehr
+CJ_LEDGER = os.path.join(REPO, "dropship", "_uhren_wasser_cj.tsv")
 SICHER_DIR = os.path.join(REPO, "dropship", "_uhren_wasser_vor_1612")
 LEDGER = os.path.join(REPO, "dropship", "_uhren_wasser_1612.tsv")
 BERICHT = os.path.join(REPO, "dropship", "UHREN-WASSER-1612.md")
@@ -549,9 +552,26 @@ def einordnen(produkte, cache):
 
 def cache_laden():
     try:
-        return json.load(open(CACHE, encoding="utf-8"))
+        c = json.load(open(CACHE, encoding="utf-8"))
     except Exception:
-        return {}
+        c = {}
+    try:  # Ledger gewinnt (jüngste Zeile je Produkt); Spalte 5 = Zustand als JSON
+        for z in open(CJ_LEDGER, encoding="utf-8"):
+            f = z.rstrip("\n").split("\t")
+            if len(f) >= 5 and f[1].startswith("gid://"):
+                try:
+                    c[f[1]] = json.loads(f[4])
+                except ValueError:
+                    pass
+    except OSError:
+        pass
+    return c
+
+
+def cj_ledger_schreiben(p, z):
+    with open(CJ_LEDGER, "a", encoding="utf-8") as f:
+        f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{p['id']}\t{p['handle']}\t{z.get('art')}\t"
+                f"{json.dumps(z, ensure_ascii=False)}\n")
 
 
 def lauf(argv):
@@ -572,6 +592,7 @@ def lauf(argv):
             if z is None:
                 continue
             cache[p["id"]] = z
+            cj_ledger_schreiben(p, z)
             if n % 25 == 0:
                 json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
                 print(f"  CJ {n}/{min(max_cj, len(warten))}", flush=True)
@@ -628,6 +649,30 @@ def messen():
     print(f"UHREN-WASSER: {zeichen}{offen} von {len(produkte)} Uhren mit unbelegter Wasseraussage (Plan {len(g['plan'])}, "
           f"von Hand {len(g['offen'])}, wartet CJ {len(g['wartet_cj'])})")
     return offen
+
+
+def wache():
+    """17.12.: täglicher Lesemodus für tools/taegliche_pruefungen.py (Art «wache»): eigener Bulk der aktiven Uhren, schreibt NICHTS
+    (auch keinen Cache). ⚠️-Zeile, sobald eine aktive Uhr — auch ein Neuimport — eine Wasseraussage ohne Datenblatt-Beleg trägt
+    (Plan, von Hand, wartet auf CJ). Fehler = «unklar» mit ⚠️ (fail-closed), nie «ok»."""
+    try:
+        produkte = bulk_export()
+        g = einordnen(produkte, cache_laden())
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ UHREN-WASSER: unklar ({type(e).__name__}: {str(e)[:80]})")
+        return 2
+    if len(produkte) < 500:
+        print(f"⚠️ UHREN-WASSER: unklar (nur {len(produkte)} aktive Uhren im Export — erwartet > 2'000)")
+        return 2
+    offen = len(g["plan"]) + len(g["offen"]) + len(g["wartet_cj"])
+    if offen:
+        bsp = ", ".join(p["handle"] for p in (g["offen"] + g["plan"] + g["wartet_cj"])[:3])
+        print(f"⚠️ UHREN-WASSER: {offen} von {len(produkte)} aktiven Uhren mit unbelegter Wasseraussage (Plan {len(g['plan'])}, "
+              f"von Hand {len(g['offen'])}, wartet CJ {len(g['wartet_cj'])}) — z. B. {bsp}; Tageslauf fixer_keepalive arbeitet sie ab")
+        return 1
+    print(f"UHREN-WASSER: ok — {len(produkte)} aktive Uhren, jede Wasseraussage mit Datenblatt-Beleg (ohne Aussage {len(g['kein_anspruch'])}, "
+          f"Armbänder ohne «Uhr» im Titel {len(g['keine_uhr'])} nicht geprüft)")
+    return 0
 
 
 # ---------------------------------------------------------------- Selbsttest
@@ -776,6 +821,8 @@ if __name__ == "__main__":
         sys.exit(1 if mutationen() else 0)
     if "--messen" in a:
         messen(); sys.exit(0)
+    if "--wache" in a:
+        sys.exit(wache())
     if "--zurueck" in a:
         zurueck(); sys.exit(0)
     if "--lauf" in a:

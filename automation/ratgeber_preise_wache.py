@@ -11,6 +11,8 @@ REGEL (rein, ohne Netz testbar: `finde()`, `korrigiere()`):
   · Ein Preis («CHF 24.90», «ab CHF 19.90», «24.90 CHF», «Fr. 24.90», «(16.90)» direkt nach einem Produktlink) gehört zum NÄCHSTEN Produktlink
     DAVOR im selben Abschnitt (Textabstand ≤ 260 Zeichen). Steht er vor jedem Link, nur wenn der Abschnitt genau EIN Produkt verlinkt.
     Preis in einer Zwischenüberschrift ohne Link → das Produkt des folgenden Abschnitts bis zur nächsten Überschrift, wenn es genau eines ist.
+    Eigene Preiszeile (<li>/<p>, die NUR den Preis trägt: «💰 CHF 39.90», «Preis: CHF 16.90») → das Produkt des <p> darüber, wenn dazwischen
+    nur link-lose Listenzeilen stehen und dieser Absatz genau EIN Produkt und keine Kollektion verlinkt (17.12.: sommer-2026 «<li>💰 CHF 39.90</li>»).
   · Kein Produktpreis (wird nie verglichen): Versand/Gratis-Schwelle/Gutschein/Budget («unter», «bis», «über»), Vergleichspreis («statt», UVP,
     <s>/<del>), Näherung («ca.», «rund», «etwa»). Summe («zusammen», «insgesamt», «Total», «=»): wird aus den Bestandteilen im selben Abschnitt
     neu gerechnet, wenn sie vorher genau deren Summe war — sonst Grenzfall (nicht angefasst).
@@ -76,6 +78,8 @@ FREIGABE_SPRUNG = {
     ("bluetooth-speaker-wasserdicht-outdoor-guide", "retro-polarisierte-sonnenbrille-616000"),
     ("die-richtige-armbanduhr-quarz-automatik-oder-digital", "armbanduhr-rettangolo-rechteckig-unisex"),   # Liste «Passend dazu», Titel = Produkt
     ("trinkbrunnen-katzen-groesse-material-ratgeber", "keramik-trinkbrunnen-fur-katzen-hunde-609600"),     # Karte, Titel = Produkt
+    ("sommer-2026-must-haves-festival-strand-reise", "retro-polarisierte-sonnenbrille-616000"),  # «<li>💰 CHF 39.90</li>» unter «Polarisierte
+    # Retro-Sonnenbrille mit UV-Schutz» (Unisex, Vintage = Produkt; gesichtet 17.12.2026, alter Preis wie in den Fällen oben)
 }
 # Bewusst NICHT freigegeben: uv400-polarisiert-sonnenbrillen-guide (Text beschreibt ein 5er-Set «CHF 7.98 pro Brille», Produkt ist eine Einzelbrille),
 # Herrenuhr «mit Saphirglas … CHF 129.90» → Produkt Herren-Quarzuhr CHF 16.90 (3 Artikel; Text verspricht Eigenschaften eines anderen Produkts),
@@ -83,6 +87,9 @@ FREIGABE_SPRUNG = {
 # → alle drei am 17.12.2026 von Hand gelöst (Text auf belegte Produkte umgeschrieben; dropship/RATGEBER-PREISE-1712.md «Handfälle gelöst»).
 
 MAX_ABSTAND = 260
+# Eigene Preiszeile (Listenzeile/Absatz, der NUR den Preis trägt: «💰 CHF 39.90», «💰 Nur CHF 49.90», «Preis: CHF 16.90») — nur sie wird dem
+# Produktabsatz darüber zugeordnet; ein Satz wie «ein Hut kostet CHF 19.90» bleibt ohne Produkt.
+PREISZEILE = re.compile(r"^[\W_]*(?:(?:nur|preis|prix|seulement|jetzt|aktuell|neu)[\W_]*)*$", re.I)
 
 
 def _num(s):
@@ -210,6 +217,18 @@ def finde(html):
                         hs |= {l[2] for l in links_je[j]}
                     if len(hs) == 1:
                         f["handle"] = hs.pop()
+                elif not links and tag in ("li", "p") and PREISZEILE.match(PREIS_RE.sub(" ", _text(seg))) and not re.search(r"<a\b", seg, re.I):
+                    # Merkmalliste / eigene Preiszeile direkt unter einem Produktabsatz (17.12.: sommer-2026 «<li>💰 CHF 39.90</li>» zur
+                    # Retro-Brille 16.90; vatertag «<p><strong>💰 CHF 16.90</strong></p>» hinter <ul>). Rückwärts nur über link-lose
+                    # Listenzeilen/leere Zwischenstücke bis zu einem <p> mit genau EINEM Produktlink und ohne Kollektionslink; jede andere
+                    # Zeile (Überschrift, Absatz ohne Produkt, Kollektionslink, Absatz mit 2 Produkten) bricht ab → keine Zuordnung.
+                    j = idx - 1
+                    while j >= 0 and not re.search(r"<a\b", html[abs_liste[j][0]:abs_liste[j][1]], re.I) and \
+                            (abs_liste[j][2] in ("li", "ul", "ol") or (abs_liste[j][2] == "(nach)" and not _text(html[abs_liste[j][0]:abs_liste[j][1]]))):
+                        j -= 1
+                    if j >= 0 and abs_liste[j][2] == "p" and len({l[2] for l in links_je[j]}) == 1 \
+                            and not re.search(r"/collections/(?![\w\-]+/products/)", html[abs_liste[j][0]:abs_liste[j][1]]):
+                        f["handle"] = links_je[j][0][2]
                 if f["handle"] is None and f["art"] == "preis":
                     f["art"] = "ohne_link"
             funde.append(f)
@@ -658,6 +677,41 @@ def selbsttest():
     fneu, gemacht, fehlend = fr_nachziehen(fr + '<p><a href="/products/baby-pflegeset">set</a> CHF 15.90</p>', de_ae, infos)
     gleich("FR: nur von DE geänderte Handles", "CHF 15.90" in fneu, True)
 
+    # 17.12.2026 Preiszeile unter dem Produktabsatz (echte Fälle sommer-2026 / vatertag): <li>/<p>, die NUR den Preis tragen
+    infos["herrenuhr"] = I(45.90)
+    sommer = ('<h2>1. 🕶️ Polarisierte Retro-Sonnenbrille</h2><p>Festival-Klassiker 2026: <a href="/products/sonnenbrille-retro">Polarisierte '
+              'Retro-Sonnenbrille mit UV-Schutz</a>.</p><ul>\n<li>☀️ UV-Schutz (essentiell!)</li>\n<li>👫 Unisex</li>\n<li>💰 CHF 19.90</li>\n</ul>'
+              '<h2>2. 💆 Jade Roller</h2>')
+    a, g, ae = bewerte(sommer, infos)
+    gleich("Preiszeile <li> → Produkt darüber", [x[3] for x in ae], ["sonnenbrille-retro 19.90 → 16.90"])
+    gleich("Preiszeile <li> geschrieben", "<li>💰 CHF 16.90</li>" in anwenden(sommer, ae), True)
+    vater = ('<h2>3. 🕶️ Für den Sommer-Papa</h2><p>Zeit für coole <a href="/products/sonnenbrille-retro">Retro-Sonnenbrillen</a>. Polarisiert.</p><ul>\n'
+             '<li>☀️ Polarisiert</li>\n<li>👫 Unisex</li>\n</ul><p><strong>💰 CHF %s</strong></p><hr>')
+    gleich("Preiszeile <p> hinter <ul> stimmt", bewerte(vater % "16.90", infos)[0], [])
+    gleich("Preiszeile <p> hinter <ul> falsch", [x[3] for x in bewerte(vater % "19.90", infos)[2]], ["sonnenbrille-retro 19.90 → 16.90"])
+    wallet = ('<h2>2. 👛 Slim Wallet</h2><p>Unser <a href="/collections/portemonnaie">Slim Wallet</a> ist dünn.</p><ul>\n<li>📏 8mm</li>\n</ul>'
+              '<p><strong>💰 Nur CHF 49.90</strong></p>')
+    gleich("Preiszeile unter Kollektionslink → keine Zuordnung", bewerte(wallet, infos), ([], [], []))
+    gleich("Preiszeile nach Überschrift (anderer Abschnitt) → keine", bewerte(wallet.replace('<a href="/collections/portemonnaie">Slim Wallet</a>', "Slim Wallet")
+                                                                              .replace("<h2>2.", '<p><a href="/products/sonnenbrille-retro">X</a></p><h2>2.'), infos)[2], [])
+    zwei = ('<p>Die <a href="/products/herrenuhr">Uhr</a> ist schlicht.</p><ul>\n<li>⌚ Quarz</li>\n</ul><p>Dazu die <a href="/products/sonnenbrille-retro">'
+            'Brille</a>.</p><ul>\n<li>☀️ UV</li>\n<li>💰 CHF 19.90</li>\n</ul>')
+    gleich("Liste nach einem ANDEREN Produkt → das nähere", [x[3] for x in bewerte(zwei, infos)[2]], ["sonnenbrille-retro 19.90 → 16.90"])
+    koll = ('<p>Die <a href="/products/herrenuhr">Uhr</a> ist schlicht.</p><ul>\n<li>⌚ Quarz</li>\n<li>👉 <a href="/collections/uhren">Alle Uhren</a></li>\n'
+            '<li>💰 CHF 19.90</li>\n</ul>')
+    gleich("Kollektionslink dazwischen → keine Zuordnung", bewerte(koll, infos), ([], [], []))
+    gleich("Absatz mit 2 Produkten → keine Zuordnung", bewerte('<p><a href="/products/herrenuhr">Uhr</a> und <a href="/products/sonnenbrille-retro">Brille</a>'
+                                                               '</p><ul>\n<li>💰 CHF 19.90</li>\n</ul>', infos), ([], [], []))
+    gleich("Beschreibungsabsatz dazwischen → keine", bewerte('<p><a href="/products/herrenuhr">Uhr</a></p><p>Schlicht und flach gebaut.</p>'
+                                                            '<p>💰 CHF 19.90</p>', infos), ([], [], []))
+    gleich("Satz mit Preis ≠ Preiszeile", bewerte('<p><a href="/products/herrenuhr">Uhr</a></p><ul>\n<li>Ein Etui kostet CHF 19.90</li>\n</ul>', infos), ([], [], []))
+    gleich("Preiszeile mit eigenem Link → keine", bewerte('<p><a href="/products/herrenuhr">Uhr</a></p><ul>\n<li>💰 CHF 19.90 <a href="/collections/uhren">👉</a>'
+                                                         '</li>\n</ul>', infos), ([], [], []))
+    gleich("Produktabsatz mit Kollektionslink → keine", bewerte('<p><a href="/products/herrenuhr">Uhr</a> aus der <a href="/collections/uhren">Auswahl</a></p>'
+                                                              '<ul>\n<li>💰 CHF 19.90</li>\n</ul>', infos), ([], [], []))
+    gleich("«Preis:» zählt als Preiszeile", [x[3] for x in bewerte('<p><a href="/products/herrenuhr">Uhr</a></p><ul>\n<li><strong>Preis:</strong> CHF 39.90'
+                                                                   '</li>\n</ul>', infos)[2]], ["herrenuhr 39.90 → 45.90"])
+
     # Mutationsprobe: jede Schutzregel wird einzeln ausgeschaltet → mindestens ein Kanarienvogel muss fallen
     if os.environ.get("RP_MUTATION") != "1" and not fehler:
         import subprocess
@@ -689,6 +743,19 @@ def selbsttest():
             ("Abstand aus", 'MAX_ABSTAND = 260', 'MAX_ABSTAND = 99999'),
             ("FR-Filter aus", 'nimm = [a for a in aend if (', 'nimm = [a for a in aend if True or ('),
             ("Absatzgrenze aus", 'BLOCK_RE = re.compile(r"<(/?)(p|li|tr|', 'BLOCK_RE = re.compile(r"<(/?)(xxp|'),
+            ("Preiszeile aus", 'elif not links and tag in ("li", "p") and PREISZEILE.match(', 'elif False and PREISZEILE.match('),
+            ("Preiszeile: jeder Satz", 'and PREISZEILE.match(PREIS_RE.sub(" ", _text(seg))) and not re.search(r"<a\\b", seg, re.I):',
+             'and not re.search(r"<a\\b", seg, re.I):'),
+            ("Preiszeile: Link in Zeile egal", 'and PREISZEILE.match(PREIS_RE.sub(" ", _text(seg))) and not re.search(r"<a\\b", seg, re.I):',
+             'and PREISZEILE.match(PREIS_RE.sub(" ", _text(seg))):'),
+            ("Preiszeile: Links dazwischen egal", 'while j >= 0 and not re.search(r"<a\\b", html[abs_liste[j][0]:abs_liste[j][1]], re.I) and',
+             'while j >= 0 and'),
+            ("Preiszeile: Absätze dazwischen", '(abs_liste[j][2] in ("li", "ul", "ol") or (abs_liste[j][2] == "(nach)"',
+             '(abs_liste[j][2] in ("li", "ul", "ol", "p", "h2") or (abs_liste[j][2] == "(nach)"'),
+            ("Preiszeile: 2 Produkte ok", 'if j >= 0 and abs_liste[j][2] == "p" and len({l[2] for l in links_je[j]}) == 1',
+             'if j >= 0 and abs_liste[j][2] == "p" and len({l[2] for l in links_je[j]}) >= 1'),
+            ("Preiszeile: Kollektion ok", 'and not re.search(r"/collections/(?![\\w\\-]+/products/)", html[abs_liste[j][0]:abs_liste[j][1]]):\n                        f["handle"] = links_je[j][0][2]',
+             ':\n                        f["handle"] = links_je[j][0][2]'),
         ]
         ueberlebt = []
         with tempfile.TemporaryDirectory() as td:

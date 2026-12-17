@@ -24,6 +24,15 @@ REGEL B — Produkt-Versprechen (rein: `versprechen_finden()`, `versprechen_bewe
   · Versand/Lieferzeit (artikelweit): Gratis-Versand-Schwelle muss CHF 50 sein, Versandpreis darunter CHF 4.90; Lieferzeit bei einem Produktlink
     10–20 Werktage, bei Ware ab Schweizer Lager (Tag ch-lager/profil-ch-lager/schweiz-versand, SKU fortura…) 1–3 Werktage; eine allgemeine
     CH-Lieferzusage ohne «je nach Artikel» ausser 10–20 / 2–3 = Grenzfall (Hand).
+REGEL C — Mengenrabatt-Versprechen (17.12.2026; rein: `mengen_regeln()`, `mengen_finden()`, `mengen_urteil()`, `mengen_bewerten()`), DE + FR,
+  Artikel UND Seiten (Seiten nur melden, nie schreiben):
+  · Paar «ab N Stück/Artikeln … P %» (auch «P % dès N pièces», «N+ Artikel», Zahlwörter) im selben Teilsatz, sonst die Prozentzahl eines
+    Teilsatzes ohne eigene Mengenangabe; der Satz braucht Rabatt-Kontext (Rabatt/rabais/réduction/automatisch/Warenkorb/panier …).
+  · Wahrheit = LIVE aktive automatische Rabatte (Status ACTIVE, endsAt in der Zukunft, Mindestmenge, Prozent, allItems oder Kollektionen).
+    Gültig, wenn ein Rabatt mit genau N/P existiert UND (er gilt für alle Artikel ODER alle Produkte, die der Block verlinkt, sind in seiner
+    Kollektion (Product.inCollection) ODER — ohne Produktlink — Satz/Block grenzen ein: «ausgewählte Artikel», «dieser Auswahl»,
+    «sélection», Link auf die Rabatt-Kollektion).
+  · Ungültig → Block entfernen, wenn er nur aus diesem Satz besteht (nie im JSON-LD); sonst Grenzfall (von Hand, FAQ + JSON-LD gemeinsam).
 
   python3 automation/ratgeber_versprechen_wache.py              Trockenlauf: Befunde + geplante Änderungen (schreibt nichts)
   SCHARF=1 python3 automation/ratgeber_versprechen_wache.py     schreibt body/summary (articleUpdate) + FR derselben Felder (translationsRegister
@@ -516,16 +525,178 @@ def versprechen_bewerten(html, infos, lang="de"):
     return befunde, grenz, aend, belegt_n
 
 
-def bewerte(html, infos, codes_info, lang="de", jetzt=None):
-    """Rein. → (befunde, grenz, aend) A + B; überlappende Änderungen: die äussere gewinnt (Satz weg schlägt Zahl im Satz)."""
+# ---------------------------------------------------------------- Teil C: Mengenrabatt-Versprechen (rein) — 17.12.2026
+# ANLASS: 6 Artikel versprachen «ab 2 Artikeln automatisch 10 %» — der automatische Rabatt «Bundle: 2+ Artikel -10%» ist seit 27.10.2026
+# EXPIRED; seither gilt nur noch die Kollektion mengenrabatt-ab-2-stueck (Tag mengenrabatt-a: ab 2 Stück 5 %, ab 3 Stück 10 %) bzw.
+# mengenrabatt-ab-3-stueck (Tag mengenrabatt-b: ab 3 Stück 5 %). Wahrheit = die LIVE aktiven automatischen Rabatte, nicht diese Zeile.
+# REGEL: Paar (N Stück, P %) in einem Teilsatz mit Rabatt-Kontext im Satz. Gültig, wenn ein aktiver automatischer Rabatt mit Mindestmenge N
+# und P % existiert UND (er gilt für alle Artikel ODER alle im selben Block verlinkten Produkte sind in seiner Kollektion ODER — ohne
+# Produktlink — der Satz/Block grenzt ein: «ausgewählte Artikel», «dieser Auswahl», «sélection…» oder Link auf die Rabatt-Kollektion).
+# Sonst Befund; besteht der Block nur aus diesem Satz (und steht er nicht im JSON-LD), fällt der Block weg, sonst Grenzfall (von Hand).
+
+ZAHLWORT = {"zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5}
+MENGE_Q = re.compile(r"(?:\bab|\bdès|\bà partir de)\s+(?:dem\s+)?(\d|zwei|drei|vier|fünf|deux|trois|quatre|cinq)"
+                     r"(?:\s+(?:Artikeln?|Stück|Stk\.?|Produkten?|Teilen|articles?|pièces?|produits?)\b|(?=\s*(?:[),.;(]|$)))"
+                     r"|\b(\d)\s?\+\s?(?:Artikel|Stück|articles?|pièces?)", re.I)
+MENGE_P = re.compile(r"(?<![\d.,])[-−–]?\s?(\d{1,2})\s?%")
+MENGE_KONTEXT = re.compile(r"rabatt|rabais|réduction|remise|nachlass|günstiger|sparst|économ|automatisch|automatiquement|warenkorb|panier", re.I)
+MENGE_SCOPE = re.compile(r"ausgewählt|dieser Auswahl|bestimmte[nr]? Artikel|mit Mengenrabatt-Hinweis|sélectionn|cette sélection|certains articles", re.I)
+MENGE_SATZ = re.compile(r"(?<=[a-zäöüéèàç0-9%)»])(?<![Ss]tk)[.!?](?=\s|$|\")|\"|\n")   # «Stk.» ist kein Satzende (Prüfer 17.12.)
+MENGE_TEIL = re.compile(r"[,;]|\s[—–]\s(?!\d)")
+
+
+def mengen_regeln(nodes, jetzt=None):
+    """Rein. automaticDiscountNodes-Knoten (wie die API sie liefert) → Liste {n, p, alle, kollektionen:set(handles), titel} der JETZT
+    gültigen Mengenrabatte (Status ACTIVE, endsAt in der Zukunft, Mindestmenge, Prozent)."""
+    j = jetzt or _jetzt()
+    out = []
+    for nd in nodes:
+        d = nd.get("automaticDiscount") or {}
+        if d.get("status") != "ACTIVE":
+            continue
+        if d.get("endsAt"):
+            try:
+                if datetime.datetime.fromisoformat(d["endsAt"].replace("Z", "+00:00")) <= j:
+                    continue
+            except ValueError:
+                pass
+        mq = (d.get("minimumRequirement") or {}).get("greaterThanOrEqualToQuantity")
+        val = ((d.get("customerGets") or {}).get("value") or {})
+        if not mq or val.get("percentage") is None:
+            continue
+        items = (d.get("customerGets") or {}).get("items") or {}
+        kolls = {c["handle"] for c in ((items.get("collections") or {}).get("nodes") or [])}
+        out.append({"n": int(mq), "p": int(round(float(val["percentage"]) * 100)), "alle": bool(items.get("allItems")),
+                    "kollektionen": kolls, "titel": d.get("title") or ""})
+    return out
+
+
+def _klartext(html, a, b):
+    """Text des Blocks [a,b) ohne Tags (Tag = ein Leerzeichen), &nbsp;/NBSP = Leerzeichen → (text, idx) mit idx[i] = HTML-Position."""
+    t, idx, i = [], [], a
+    while i < b:
+        c = html[i]
+        if c == "<":
+            k = html.find(">", i, b)
+            k = b - 1 if k < 0 else k
+            t.append(" ")
+            idx.append(i)
+            i = k + 1
+            continue
+        for ent, ers in (("&nbsp;", " "), ("&#160;", " "), ("&amp;", "&")):
+            if html.startswith(ent, i):
+                t.append(ers)
+                idx.append(i)
+                i += len(ent)
+                break
+        else:
+            t.append(" " if c == "\xa0" else c)
+            idx.append(i)
+            i += 1
+    return "".join(t), idx
+
+
+def mengen_finden(html):
+    """Rein. → Liste {n, p, pos, ende (HTML), satz (HTML s0,s1), abschnitt, handles (Produktlinks im Block), scope (bool), links_koll
+    (Kollektions-Handles im Block), im_script, kontext}."""
+    funde = []
+    for (a, b, tag) in RP.abschnitte(html):
+        if not MENGE_Q.search(RP._text(html[a:b])) and "+" not in html[a:b]:
+            continue
+        text, idx = _klartext(html, a, b)
+        seg = html[a:b]
+        handles = sorted({m.group(1).lower() for m in RP.LINK_RE.finditer(seg)})
+        links_koll = set(re.findall(r"/collections/([a-z0-9\-]+)(?!/products)", seg))
+        grenzen = [0] + [m.end() for m in MENGE_SATZ.finditer(text)] + [len(text)]
+        for si in range(len(grenzen) - 1):
+            s0, s1 = grenzen[si], grenzen[si + 1]
+            satz = text[s0:s1]
+            if not MENGE_KONTEXT.search(satz):
+                continue
+            # Paarung: zuerst im selben Teilsatz («ab 2 Stück 5 %, ab 3 Stück 10 %»); hat der Teilsatz keine Prozentzahl, die nächste Prozentzahl
+            # des Satzes aus einem Teilsatz OHNE eigene Mengenangabe («Dès 2 articles dans le panier, vous obtenez … 10 %»)
+            teile = [0] + [m.end() for m in MENGE_TEIL.finditer(satz)] + [len(satz)]
+            tq, tp = [], []
+            for ti in range(len(teile) - 1):
+                t0, t1 = s0 + teile[ti], s0 + teile[ti + 1]
+                tq.append([q for q in MENGE_Q.finditer(text, t0, t1)])
+                tp.append([(m.start(), m.end(), int(m.group(1))) for m in MENGE_P.finditer(text, t0, t1)])
+            frei = [x for ti in range(len(tq)) if not tq[ti] for x in tp[ti]]
+            for ti in range(len(tq)):
+                for q in tq[ti]:
+                    w = (q.group(1) or q.group(2) or "").lower()
+                    n = int(w) if w.isdigit() else ZAHLWORT.get(w)
+                    ps = tp[ti] or frei
+                    if not n or n < 2 or not ps:
+                        continue
+                    p = min(ps, key=lambda x: min(abs(x[0] - q.end()), abs(q.start() - x[1])))
+                    st, en = min(q.start(), p[0]), max(q.end(), p[1])
+                    while st < en and text[st] == " ":
+                        st += 1
+                    h0 = idx[s0] if s0 < len(idx) else b
+                    h1 = (idx[s1 - 1] + 1) if s1 - 1 < len(idx) else b
+                    vor = html[:idx[st]].lower()
+                    im_script = vor.rfind("<script") > vor.rfind("</script")
+                    funde.append({"n": n, "p": p[2], "pos": idx[st], "ende": idx[en - 1] + 1, "satz": (h0, h1), "abschnitt": (a, b),
+                                  "handles": handles, "scope": bool(MENGE_SCOPE.search(satz) or MENGE_SCOPE.search(text)),
+                                  "links_koll": links_koll, "im_script": im_script, "art": "mengenrabatt",
+                                  "kontext": re.sub(r"\s+", " ", satz).strip()[:150]})
+    return funde
+
+
+def mengen_urteil(f, regeln, mitglied):
+    """Rein. → (ok, grund). mitglied = {produkt-handle: set(kollektions-handles)} (nur Rabatt-Kollektionen nötig)."""
+    kand = [r for r in regeln if r["n"] == f["n"] and r["p"] == f["p"]]
+    if not kand:
+        aktiv = ", ".join("ab %d → %d %%%s" % (r["n"], r["p"], "" if r["alle"] else " (nur " + "/".join(sorted(r["kollektionen"])) + ")") for r in regeln)
+        return False, "kein aktiver automatischer Rabatt «ab %d Stück %d %%» (aktiv: %s)" % (f["n"], f["p"], aktiv or "keiner")
+    if any(r["alle"] for r in kand):
+        return True, "gilt für alle Artikel"
+    kolls = set().union(*(r["kollektionen"] for r in kand))
+    if f["handles"]:
+        fehlt = [h for h in f["handles"] if not (mitglied.get(h) or set()) & kolls]
+        if fehlt:
+            return False, "verlinkte Produkte nicht in %s: %s" % ("/".join(sorted(kolls)), ", ".join(fehlt[:3]))
+        return True, "Produkt in %s" % "/".join(sorted(kolls))
+    if f["scope"] or f["links_koll"] & kolls:
+        return True, "eingegrenzt auf die Auswahl"
+    return False, "allgemein versprochen, gilt nur für %s" % "/".join(sorted(kolls))
+
+
+def mengen_bewerten(html, regeln, mitglied):
+    """Rein. → (befunde, grenz, aend). aend nur, wenn der Block allein aus dem Satz besteht und nicht im JSON-LD steht."""
+    befunde, grenz, aend = [], [], []
+    erledigt = set()
+    for f in mengen_finden(html):
+        ok, grund = mengen_urteil(f, regeln, mitglied)
+        if ok:
+            continue
+        befunde.append((f, "Mengenrabatt «ab %d / %d %%»: %s" % (f["n"], f["p"], grund)))
+        if f["satz"] in erledigt:
+            continue
+        erledigt.add(f["satz"])
+        blk = None if f["im_script"] else _block_nur_satz(html, f["satz"][0], f["satz"][1], *f["abschnitt"])
+        if blk:
+            aend.append((blk[0], blk[1], "", "Mengenrabatt «ab %d / %d %%» (%s): Block entfernt «%s»" % (f["n"], f["p"], grund, f["kontext"][:80]),
+                         "mengen", ("mengen", f["n"], f["p"])))
+        else:
+            grenz.append((f, "Mengenrabatt «ab %d / %d %%» (%s)%s — von Hand «%s»" % (f["n"], f["p"], grund,
+                                                                                  " [JSON-LD]" if f["im_script"] else "", f["kontext"][:140])))
+    return befunde, grenz, aend
+
+
+def bewerte(html, infos, codes_info, lang="de", jetzt=None, mengen=None):
+    """Rein. → (befunde, grenz, aend) A + B (+ C, wenn mengen = (regeln, mitglied) gegeben); überlappende Änderungen: die äussere gewinnt
+    (Satz weg schlägt Zahl im Satz)."""
     b1, g1, a1 = codes_bewerten(html, codes_info, lang, jetzt)
     b2, g2, a2, _ = versprechen_bewerten(html, infos, lang)
+    b3, g3, a3 = mengen_bewerten(html, *mengen) if mengen is not None else ([], [], [])
     aend = []
-    for x in sorted(a1 + a2, key=lambda x: (x[0], -(x[1] - x[0]))):
+    for x in sorted(a1 + a2 + a3, key=lambda x: (x[0], -(x[1] - x[0]))):
         if any(x[0] < y[1] and y[0] < x[1] for y in aend):
             continue
         aend.append(x)
-    return b1 + b2, g1 + g2, aend
+    return b1 + b2 + b3, g1 + g2 + g3, aend
 
 
 def anwenden(html, aend):
@@ -534,17 +705,18 @@ def anwenden(html, aend):
     return html
 
 
-def fr_nachziehen(fr_html, de_aend, infos, codes_info, jetzt=None):
+def fr_nachziehen(fr_html, de_aend, infos, codes_info, jetzt=None, mengen=None):
     """Rein. Nur Änderungen, deren Schlüssel auch DE geändert hat. → (neues_html, gemacht, fehlend)."""
-    _, _, aend = bewerte(fr_html, infos, codes_info, "fr", jetzt)
+    _, _, aend = bewerte(fr_html, infos, codes_info, "fr", jetzt, mengen)
     soll = {x[5] for x in de_aend}
     nimm = [x for x in aend if x[5] in soll]
     gefunden = {x[5] for x in nimm}
     fehlend = [k for k in soll if k not in gefunden]
     if fehlend:
         # FR hatte die Stelle nie (Übersetzung ohne Code-Satz / ohne Behauptung) → nichts nachzuziehen, nicht «fehlend»
-        bef, _, _ = bewerte(fr_html, infos, codes_info, "fr", jetzt)
-        offen = {("code", x[0]["code"]) for x in bef if x[0].get("code")} | {(x[0].get("art"), x[0].get("handle")) for x in bef if x[0].get("handle")}
+        bef, _, _ = bewerte(fr_html, infos, codes_info, "fr", jetzt, mengen)
+        offen = {("code", x[0]["code"]) for x in bef if x[0].get("code")} | {(x[0].get("art"), x[0].get("handle")) for x in bef if x[0].get("handle")} \
+            | {("mengen", x[0]["n"]) for x in bef if x[0].get("art") == "mengenrabatt"}
         fehlend = [k for k in fehlend if (k[0], k[1]) in offen or (k[0] in ("code", "prozent") and ("code", k[1]) in offen)]
     return anwenden(fr_html, nimm), nimm, fehlend
 
@@ -669,10 +841,80 @@ def produkte_laden(gql, handles):
     return infos
 
 
+MENGEN_Q = ("query($c:String){automaticDiscountNodes(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{automaticDiscount{__typename "
+            "... on DiscountAutomaticBasic{title status startsAt endsAt minimumRequirement{... on DiscountMinimumQuantity{greaterThanOrEqualToQuantity}} "
+            "customerGets{value{... on DiscountPercentage{percentage}} items{... on AllDiscountItems{allItems} "
+            "... on DiscountCollections{collections(first:20){nodes{id handle}}}}}}}}}}")
+
+
+def mengen_laden(gql):
+    """→ (regeln, kollektions-gids {handle: gid}) der live aktiven automatischen Mengenrabatte."""
+    nodes, cur = [], None
+    while True:
+        d = gql(MENGEN_Q, {"c": cur})["automaticDiscountNodes"]
+        nodes += d["nodes"]
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
+    gids = {}
+    for nd in nodes:
+        items = ((nd.get("automaticDiscount") or {}).get("customerGets") or {}).get("items") or {}
+        for c in (items.get("collections") or {}).get("nodes") or []:
+            gids[c["handle"]] = c["id"]
+    return mengen_regeln(nodes), gids
+
+
+def mitglied_laden(gql, handles, gids):
+    """→ {produkt-handle: set(Rabatt-Kollektionen, in denen es ist)} über Product.inCollection (Wahrheit der Kollektion, nicht der Tag)."""
+    out = {}
+    hs, ks = sorted(handles), sorted(gids)
+    if not ks:
+        return {h: set() for h in hs}
+    for i in range(0, len(hs), BUENDEL):
+        teil = hs[i:i + BUENDEL]
+        kopf = ",".join(["$h%d:String!" % j for j in range(len(teil))] + ["$k%d:ID!" % k for k in range(len(ks))])
+        rumpf = " ".join("p%d:productByIdentifier(identifier:{handle:$h%d}){%s}" % (j, j, " ".join("c%d:inCollection(id:$k%d)" % (k, k) for k in range(len(ks))))
+                         for j in range(len(teil)))
+        var = {"h%d" % j: h for j, h in enumerate(teil)}
+        var.update({"k%d" % k: gids[h] for k, h in enumerate(ks)})
+        d = gql("query(%s){%s}" % (kopf, rumpf), var)
+        for j, h in enumerate(teil):
+            p = d.get("p%d" % j) or {}
+            out[h] = {ks[k] for k in range(len(ks)) if p.get("c%d" % k)}
+    return out
+
+
+def seiten_laden(gql):
+    """→ Liste {id, handle, body, fr_body} aller Seiten (Rechtstexte, FAQ, Firmen …) — nur für Regel C (Mengenrabatt), nur lesen."""
+    out, cur = [], None
+    while True:
+        d = gql("query($c:String){pages(first:250,after:$c){pageInfo{hasNextPage endCursor} nodes{id handle body}}}", {"c": cur})["pages"]
+        out += d["nodes"]
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
+    fr, cur = {}, None
+    while True:
+        d = gql('query($t:TranslatableResourceType!,$c:String){translatableResources(resourceType:$t,first:250,after:$c){pageInfo{hasNextPage endCursor} '
+                'nodes{resourceId translations(locale:"fr"){key value}}}}', {"t": "PAGE", "c": cur})["translatableResources"]
+        for n in d["nodes"]:
+            for t in n["translations"]:
+                if t["key"] == "body_html":
+                    fr[n["resourceId"]] = t["value"]
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
+    for x in out:
+        x["fr_body"] = fr.get(x["id"]) or ""
+    return out
+
+
 def pruefen(gql):
     arts = RP.artikel_laden(gql)
     codes_info = codes_laden(gql)
     fr, digests = fr_alle(gql)
+    regeln, gids = mengen_laden(gql)
+    seiten = seiten_laden(gql)
     handles = set()
     texte = []
     for a in arts:
@@ -689,16 +931,27 @@ def pruefen(gql):
                 if LIEFER.search(h[a:b]):
                     handles.add(m.group(1).lower())
     infos = produkte_laden(gql, handles)
+    m_handles = {h for t in texte + [x["body"] or "" for x in seiten] + [x["fr_body"] for x in seiten] for f in mengen_finden(t) for h in f["handles"]}
+    mengen = (regeln, mitglied_laden(gql, m_handles, gids))
     erg = []
     for a in arts:
         je = {}
         for feld, key in (("body", "body_html"), ("summary", "summary_html")):
-            je[feld] = bewerte(a.get(feld) or "", infos, codes_info, "de")
+            je[feld] = bewerte(a.get(feld) or "", infos, codes_info, "de", None, mengen)
             t = fr.get(a["id"], {}).get(key)
             if t and t.get("value"):
-                je["fr_" + feld] = bewerte(t["value"], infos, codes_info, "fr")
+                je["fr_" + feld] = bewerte(t["value"], infos, codes_info, "fr", None, mengen)
         erg.append((a, je))
-    return arts, infos, codes_info, fr, digests, erg
+    # Seiten: nur Regel C, nie automatisch geschrieben (jede Änderung = Grenzfall von Hand)
+    for x in seiten:
+        je = {}
+        for feld, t in (("seite", x["body"] or ""), ("fr_seite", x["fr_body"])):
+            if t:
+                b, g, ae = mengen_bewerten(t, *mengen)
+                je[feld] = (b, g + [(y, "Seite: " + y[3]) for y in ae], [])
+        x["blog"], x["summary"] = "seite", ""
+        erg.append((x, je))
+    return arts, infos, codes_info, fr, digests, erg, mengen
 
 
 def main():
@@ -709,7 +962,7 @@ def main():
     scharf = os.environ.get("SCHARF") == "1" and not wache
     try:
         gql = _gql()
-        arts, infos, codes_info, fr, digests, erg = pruefen(gql)
+        arts, infos, codes_info, fr, digests, erg, mengen = pruefen(gql)
     except Exception as e:
         print("RATGEBER-VERSPRECHEN: unklar (%s)" % str(e)[:160])
         sys.exit(3)
@@ -726,8 +979,10 @@ def main():
                      "SCHARF=1 python3 automation/ratgeber_versprechen_wache.py" if n_aend else "Grenzfälle von Hand (Liste: Trockenlauf)"))
             sys.exit(2)
         n_fr = sum(1 for a in arts if fr.get(a["id"], {}).get("body_html"))
-        print("RATGEBER-VERSPRECHEN: ok — %d Artikel (%d mit FR), %d Shop-Codes geprüft, %d verlinkte Produkte mit Versprechen" %
-              (len(arts), n_fr, len(codes_info), sum(1 for v in infos.values() if v)))
+        n_m = sum(len(mengen_finden(t)) for a, _ in erg for t in (a.get("body") or "", a.get("summary") or "", a.get("fr_body") or ""))
+        print("RATGEBER-VERSPRECHEN: ok — %d Artikel (%d mit FR) + %d Seiten, %d Shop-Codes geprüft, %d verlinkte Produkte mit Versprechen, "
+              "%d Mengenrabatt-Aussagen gegen %d aktive Mengenrabatte" %
+              (len(arts), n_fr, len(erg) - len(arts), len(codes_info), sum(1 for v in infos.values() if v), n_m, len(mengen[0])))
         sys.exit(0)
     for a, je in erg:
         for feld in je:
@@ -758,8 +1013,8 @@ def main():
                     {"id": a["id"], "a": {feld: neu_html}})["articleUpdate"]
             print("HAND GESCHRIEBEN %s [%s]%s" % (a["handle"], feld, (" FEHLER %s" % r["userErrors"]) if r["userErrors"] else ""))
         time.sleep(2)
-        arts, infos, codes_info, fr, digests, erg = pruefen(gql)     # frisch, damit die Regel-Änderungen auf dem neuen Stand rechnen
-    zu = [(a, je) for a, je in erg if je["body"][2] or je["summary"][2]]
+        arts, infos, codes_info, fr, digests, erg, mengen = pruefen(gql)     # frisch, damit die Regel-Änderungen auf dem neuen Stand rechnen
+    zu = [(a, je) for a, je in erg if a.get("blog") != "seite" and (je["body"][2] or je["summary"][2])]
     if not zu:
         print("FERTIG: nur Handfälle")
         return
@@ -798,7 +1053,7 @@ def main():
                 print("FR %s [%s]: war schon vorher outdated — nicht registriert" % (a["handle"], key))
                 fr_skip += 1
                 continue
-            fr_neu, gemacht, fehlend = fr_nachziehen(t[key]["value"], je[feld][2], infos, codes_info)
+            fr_neu, gemacht, fehlend = fr_nachziehen(t[key]["value"], je[feld][2], infos, codes_info, None, mengen)
             if fehlend:
                 print("FR %s [%s]: nicht wiedergefunden %s — nicht registriert" % (a["handle"], key, fehlend))
                 fr_skip += 1
@@ -969,6 +1224,72 @@ def selbsttest():
     gleich("Handfall geplant", plan[0][2], "<ul><li>✅ Lieferzeit je nach Artikel 2–3 bis 10–20 Werktage</li></ul>")
     gleich("Handfall idempotent", handfix_plan([dict(art, body=plan[0][2])]), [])
 
+    # C Mengenrabatt (17.12.2026, echte Fälle): Live-Knoten wie die API — Bundle 2+ −10 % EXPIRED, A (ab 2 → 5 %, ab 3 → 10 %), B (ab 3 → 5 %)
+    KN = lambda st, n, pr, kolls=None, ende=None, titel="": {"automaticDiscount": {"title": titel, "status": st, "endsAt": ende,
+        "minimumRequirement": {"greaterThanOrEqualToQuantity": str(n)}, "customerGets": {"value": {"percentage": pr},
+        "items": {"allItems": True} if kolls is None else {"collections": {"nodes": [{"handle": k} for k in kolls]}}}}}
+    knoten = [KN("EXPIRED", 2, 0.1, None, "2026-10-27T06:36:00Z", "Bundle: 2+ Artikel -10%"), KN("EXPIRED", 3, 0.1, None, "2026-10-27T06:36:00Z"),
+              KN("ACTIVE", 2, 0.05, ["mengenrabatt-ab-2-stueck"]), KN("ACTIVE", 3, 0.1, ["mengenrabatt-ab-2-stueck"]),
+              KN("ACTIVE", 3, 0.05, ["mengenrabatt-ab-3-stueck"]), {"automaticDiscount": {"status": "ACTIVE", "title": "Gratis-Versand ab CHF 50"}},
+              KN("ACTIVE", 2, 0.15, None, "2026-11-30T22:59:59Z", "Black Week (Status hinkt nach)"), KN("SCHEDULED", 2, 0.2, None, None, "Neujahr geplant")]
+    regeln = mengen_regeln(knoten, J)
+    gleich("nur 3 aktive Mengenrabatte", sorted((r["n"], r["p"], r["alle"]) for r in regeln), [(2, 5, False), (3, 5, False), (3, 10, False)])
+    mit = {"rizinusol-wickel-wiederverwendbar-bauch-nacken": {"mengenrabatt-ab-2-stueck"}, "6er-set-atherische-ole-16061b": set(),
+           "rosenquarz-roller": {"mengenrabatt-ab-3-stueck"}}
+    M = (regeln, mit)
+    mb = lambda h: mengen_bewerten(h, *M)
+    h = ("<ul>\n<li>\n<strong>Klassik-Set:</strong> Slim Wallet + Herrenuhr = CHF 68.80</li>\n</ul><p>Ab 2 Artikeln im Warenkorb gibt’s automatisch "
+         "10 % Rabatt — zum Beispiel, wenn du zwei Geschenke kombinierst.</p><h2>Was sicher NICHT ankommt</h2>")
+    b, g, ae = mb(h)
+    gleich("C manner: Befund + Block weg", (len(b), anwenden(h, ae)), (1, h.replace("<p>Ab 2 Artikeln im Warenkorb gibt’s automatisch 10 % Rabatt — zum Beispiel, "
+                                                                                  "wenn du zwei Geschenke kombinierst.</p>", "")))
+    h = "<p>Dès 2 articles dans le panier, vous obtenez automatiquement 10 % de réduction — par exemple en combinant deux cadeaux.</p>"
+    gleich("C manner FR (Menge und % in zwei Teilsätzen)", [(x[0]["n"], x[0]["p"]) for x in mb(h)[0]], [(2, 10)])
+    h = ('<p>Du willst noch tiefer gehen? Unser <a href="/collections/beauty-selfcare">Beauty Self-Care Set</a> kombiniert Jade Roller mit Aroma Diffuser '
+         '— für Spa-Feeling pur. Ab 2 Artikeln gibt’s automatisch 10 % Rabatt im Warenkorb.</p>')
+    b, g, ae = mb(h)
+    gleich("C 5-Minuten: Satz im Absatz → Grenzfall, keine Änderung", (len(b), len(g), ae), (1, 1, []))
+    h = "<ul>\n<li> <strong>Ab 2 Artikeln:</strong> automatisch -10 % im Warenkorb</li> <li>Perfekt für: Diffuser + Öle-Set</li>\n</ul>"
+    gleich("C Diffuser-Liste (Tag zwischen Menge und %)", [(x[0]["n"], x[0]["p"]) for x in mb(h)[0]], [(2, 10)])
+    h = ('<h3>Gibt es Rabatte beim Kauf von Diffuser und Ölen?</h3><p>Ja, ab zwei Artikeln im Warenkorb wird automatisch ein Rabatt von 10 % gewährt.</p>'
+         '<script type="application/ld+json">{"mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Ja, ab zwei Artikeln im '
+         'Warenkorb wird automatisch ein Rabatt von 10 % gewährt. Das ist ideal."}}]}</script>')
+    b, g, ae = mb(h)
+    gleich("C FAQ HTML + JSON-LD (Zahlwort)", (len(b), sum(1 for x in g if "[JSON-LD]" in x[1]), all(not (x[0] <= h.find("<script") < x[1]) for x in ae)), (2, 1, True))
+    h = "<li>Mengenrabatt: –10 % ab 2 Artikeln, automatisch im Warenkorb.</li>"
+    gleich("C Firmen-Seite alt (−10 % ab 2)", [(x[0]["n"], x[0]["p"]) for x in mb(h)[0]], [(2, 10)])
+    h = ('<li>Mengenrabatt auf <a href="/collections/mengenrabatt-ab-2-stueck">ausgewählte Artikel</a>: ab 2 Stück 5 %, ab 3 Stück 10 %, automatisch im '
+         'Warenkorb.</li>')
+    gleich("C Firmen-Seite neu ok", mb(h)[0], [])
+    gleich("C Firmen-Seite neu: 2 Paare erkannt", sorted((f["n"], f["p"]) for f in mengen_finden(h)), [(2, 5), (3, 10)])
+    gleich("C nur Kollektionslink grenzt ein", mb(h.replace("ausgewählte Artikel", "diese Artikel"))[0], [])
+    gleich("C ohne Eingrenzung = allgemein", len(mb("<p>Ab 2 Stück 5 % Rabatt, ab 3 Stück 10 %, automatisch im Warenkorb.</p>")[0]), 2)
+    h = ('<p><strong>Am häufigsten bestellt:</strong> <a href="/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961577351">Bauchwickel '
+         'Rosa mit Klett – CHF 16.90</a>. Ab 2 Stück 5\xa0% Rabatt, ab 3 Stück 10\xa0% (auch gemischt, im Warenkorb abgezogen).</p>')
+    gleich("C Rizinus (Produkt in A) ok", mb(h)[0], [])
+    gleich("C Rizinus: Paare", sorted((f["n"], f["p"]) for f in mengen_finden(h)), [(2, 5), (3, 10)])
+    h_fr = ('<p><strong>Le plus commandé :</strong> <a href="/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=1">Compresse – CHF 16.90</a>. '
+            '5 % de rabais dès 2 pièces, 10 % dès 3 (même panachées, déduit dans le panier).</p>')
+    gleich("C Rizinus FR «10 % dès 3» ok", (sorted((f["n"], f["p"]) for f in mengen_finden(h_fr)), mb(h_fr)[0]), ([(2, 5), (3, 10)], []))
+    h = h.replace("rizinusol-wickel-wiederverwendbar-bauch-nacken", "6er-set-atherische-ole-16061b")
+    gleich("C Produkt NICHT in der Kollektion → Befund", len(mb(h)[0]), 2)
+    gleich("C Header «ab 3 Stück bis –10%» ok", mb("<p>Mengenrabatt bei ausgewählten Artikeln: ab 2 Stück –5%, ab 3 Stück bis –10% — automatisch im Warenkorb</p>")[0], [])
+    gleich("C B-Produkt ab 3 → 5 % ok", mb('<p>Der <a href="/products/rosenquarz-roller">Roller</a>: ab 3 Stück 5 % Rabatt im Warenkorb.</p>')[0], [])
+    gleich("C B-Produkt ab 3 → 10 % falsch", len(mb('<p>Der <a href="/products/rosenquarz-roller">Roller</a>: ab 3 Stück 10 % Rabatt im Warenkorb.</p>')[0]), 1)
+    gleich("C korrigierte FAQ-Antwort ohne Paar", mb("<p>Einen allgemeinen Mengenrabatt gibt es nicht: Er gilt nur für ausgewählte Artikel, und die "
+                                                     "Produktseite zeigt ihn dann direkt an. Mit dem Code WELCOME10 sparst du 10 %.</p>")[0], [])
+    gleich("C kein Rabatt-Kontext / andere Einheit", mb("<p>Ab 3 Jahren geeignet, 100 % Baumwolle. Das 6er-Set ab 2 Stück im Karton.</p>")[0], [])
+    gleich("C Prozent ohne Rabatt-Kontext", mb("<p>Ab 2 Stück 90 % Baumwolle, robust.</p>")[0], [])
+    gleich("C «Stk.» trennt den Satz nicht", [(x[0]["n"], x[0]["p"]) for x in mb("<p>Ab 2 Stk. –10 % im Warenkorb.</p>")[0]], [(2, 10)])
+    gleich("C alt-Bundle als allItems gültig", mengen_bewerten("<p>Ab 2 Artikeln gibt’s automatisch 10 % Rabatt.</p>",
+                                                              mengen_regeln([KN("ACTIVE", 2, 0.1)], J), {})[0], [])
+    de = "<p>Toll.</p><p>Ab 2 Artikeln im Warenkorb gibt’s automatisch 10 % Rabatt.</p>"
+    fr = "<p>Super.</p><p>Dès 2 articles dans le panier, vous obtenez automatiquement 10 % de réduction.</p>"
+    fneu, _, fehlend = fr_nachziehen(fr, bewerte(de, {}, codes, "de", J, M)[2], {}, codes, J, M)
+    gleich("C FR nachgezogen", (fneu, fehlend), ("<p>Super.</p>", []))
+    fneu, _, fehlend = fr_nachziehen("<p>Super. " + fr[16:], bewerte(de, {}, codes, "de", J, M)[2], {}, codes, J, M)
+    gleich("C FR mit Satz im Absatz = fehlend (nicht registrieren)", fehlend, [("mengen", 2, 10)])
+
     if os.environ.get("RV_MUTATION") != "1" and not fehler:
         import subprocess
         import tempfile
@@ -1006,6 +1327,21 @@ def selbsttest():
             ("FR-Filter aus", 'nimm = [x for x in aend if x[5] in soll]', 'nimm = aend'),
             ("FR-sauber aus", 'fehlend = [k for k in fehlend if (k[0], k[1]) in offen', 'fehlend = [k for k in fehlend if True'),
             ("Handfall nicht idempotent", 'if html.count(alt) == 1:', 'if True:'),
+            ("C Status egal", 'if d.get("status") != "ACTIVE":\n            continue\n        if d.get("endsAt"):', 'if False:\n            continue\n        if d.get("endsAt"):'),
+            ("C endsAt egal", 'if datetime.datetime.fromisoformat(d["endsAt"].replace("Z", "+00:00")) <= j:\n                    continue',
+             'if False:\n                    continue'),
+            ("C Prozent egal", 'kand = [r for r in regeln if r["n"] == f["n"] and r["p"] == f["p"]]', 'kand = [r for r in regeln if r["n"] == f["n"]]'),
+            ("C Mitgliedschaft egal", 'fehlt = [h for h in f["handles"] if not (mitglied.get(h) or set()) & kolls]', 'fehlt = []'),
+            ("C Eingrenzung immer", 'if f["scope"] or f["links_koll"] & kolls:', 'if True:'),
+            ("C Eingrenzung nie", '"scope": bool(MENGE_SCOPE.search(satz) or MENGE_SCOPE.search(text)),', '"scope": False,'),
+            ("C Kollektionslink egal", 'if f["scope"] or f["links_koll"] & kolls:', 'if f["scope"]:'),
+            ("C allItems egal", 'if any(r["alle"] for r in kand):', 'if False:'),
+            ("C Teilsatz-Paarung aus", 'ps = tp[ti] or frei', 'ps = [x for y in tp for x in y]'),
+            ("C Fallback-Paarung aus", 'ps = tp[ti] or frei', 'ps = tp[ti]'),
+            ("C Kontext aus", 'if not MENGE_KONTEXT.search(satz):\n                continue', 'if False:\n                continue'),
+            ("C Zahlwort aus", 'n = int(w) if w.isdigit() else ZAHLWORT.get(w)', 'n = int(w) if w.isdigit() else None'),
+            ("C nicht in bewerte", 'b3, g3, a3 = mengen_bewerten(html, *mengen) if mengen is not None else ([], [], [])', 'b3, g3, a3 = [], [], []'),
+            ("C FR-Schlüssel fehlt", '| {("mengen", x[0]["n"]) for x in bef if x[0].get("art") == "mengenrabatt"}', ''),
         ]
         ueberlebt = []
         with tempfile.TemporaryDirectory() as td:
