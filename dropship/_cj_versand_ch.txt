@@ -3267,3 +3267,10 @@ gid://shopify/Product/15485542203777	ok	Nährendes Perücken-Spray
 gid://shopify/Product/15485731307905	ok	Kunstblut-Spray
 gid://shopify/Product/15492098457985	ok	Schraubenzieher-Set, magnetisch, phosphatiert
 gid://shopify/Product/15493810160001	ok	Magnethülse für 8mm Schwalbenschwanzschrauben
+gid://shopify/Product/15495189201281	ok	Magnetische Schnellschnürsenkel aus Metall
+gid://shopify/Product/15496252424577	ok	Kreuzbit-Schraubendreher-Set mit starkem Magnet
+gid://shopify/Product/15496264089985	ok	Cat Eye Gel Nagellack Magnet-Set
+gid://shopify/Product/15497377907073	ok	Magnetischer Gürtelclip für Werkzeuge
+gid://shopify/Product/15500915802497	ok	Magnetischer Türstopper aus Edelstahl
+gid://shopify/Product/15500956270977	ok	Schuh Aufhellungs- und Reinigungsspray
+gid://shopify/Product/15502385938817	ok	Nagelpflege-Spray

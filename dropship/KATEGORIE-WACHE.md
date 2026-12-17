@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-17T03:49Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-17T04:48Z
 
-Aktive gescannt: 91 · ohne Kategorie: 91 · heute gesetzt: 88 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 262 · ohne Kategorie: 262 · heute gesetzt: 259 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- pvc-rohrschneider-42-mm-aus-edelstahl-fd17ae · Werkzeug & Heimwerken → Hardware > Tools
-- sneaker-outdoor-casual-mit-schnurung-724352 · Herrenschuhe → Apparel & Accessories > Shoes
-- weibliches-retro-slim-lederarmband-fur-apple-w-473856 · Uhren → Apparel & Accessories > Jewelry > Watches
-- dessertteller-10-zoll-hochschale-687488 · Werkzeug & Heimwerken → Hardware > Tools
-- sneaker-mit-mesh-obermaterial-und-gummisohle-f60fe9 · Herrenschuhe → Apparel & Accessories > Shoes
+- automatischer-angelhaken-setzer-119c4d · Werkzeug & Heimwerken → Hardware > Tools
+- handgemachte-freizeit-sneaker-534400 · Herrenschuhe → Apparel & Accessories > Shoes
+- schwarzer-wollmantel-mit-patchwork-623300 · Damenmode → Apparel & Accessories > Clothing
+- wasser-und-staubgeschutzter-gps-tracker-fur-ha-636700 · Elektronik → Electronics
+- 8-in-1-multifunktions-schraubendreher-68494c · Werkzeug & Heimwerken → Hardware > Tools
 

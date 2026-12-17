@@ -7,6 +7,9 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 04:45 UTC · 📬 CJ-Antwort LX1062 (Standardtext)
+CJ-Support antwortete 17.12. 01:08 UTC auf die Nachfrage vom 16.12. (LX1062, 6 T unversandt, EQKPT8613756083YQ) nur mit Textbaustein: kein Versanddatum per Mail, «Ticket unter cjdropshipping.com/mine/ticket einreichen». Mail-Weg damit ausgeschöpft (1 Nachfrage/5 T) → Ticket im Portal = Betreiber (Robot-Check). Ticket-Text dem Betreiber im Chat gegeben.
+
 ## 2026-12-17 04:10 UTC · 🔋 Akku-Regel v3k am Bestand (Folgeaufgabe 35)
 **GEMESSEN:** 181 aktive Akku-/Powerbank-Kandidaten, 181 CJ-Namen gelesen; akkuGrund sperrte 18, davon nach Einzelprüfung 1 echter Einzel-Akku (Staubsauger-Batterie 21,6 V/86 Wh, ohne sort-Tag, deutscher Titel-Scan blind), 5 Fehlgriffe → Ausnahmen, 4 Geräte, 7 Powerbanks (Punkt 33), 5 unklar.
 **GETAN:** 1 DRAFT über die Wache (Sicherung, Rücklesen); Titel-Scan kennt jetzt «(Hand)Staubsauger-Batterie» (Selbsttest 113/113). Prüfer: kein übersehener Einzel-Akku, aber Suche verpasste «Power-Bank» mit Bindestrich/Starthilfe → Kandidaten für Punkt 33: auto-starter-booster-425152, x8x9x10-smartwatch-mit-powerbank-headset-638600, notstartgerat-12v-af0b9e (bei CJ ausgelistet!). Bericht `dropship/AKKU-BESTAND-1712.md`.

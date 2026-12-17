@@ -75,3 +75,8 @@ Preise wurden nicht geändert, und gelöscht wurde nichts.
 3. **Importer-Lücken** (siehe oben): Jump-Starter, deren CJ-Name kein Grundwort trägt, und Akku-Kopfbänder. Das ist eine Regel-Frage für `akku_einzeln.mjs` mit Kanarien.
 4. **Kopfband 5000 mAh** (`meta-quest-3-kopfband-mit-5000mah-akku-484352`): bleibt in der Unklar-Liste von AKKU-BESTAND-1712, aktiv und im Google-Kanal.
 5. **Jumpstarter:** Die Fracht von USD 35.75 entspricht etwa 39 % des Preises. Das liegt unter der Guard-Schwelle von 50 %, die Marge ist aber dünn.
+
+## Prüfer-Nachtrag (17.12.2026, unabhängige Prüfung)
+- **Übersehen:** `auto-luftpumpe-mit-notstarter-100w-606100` (CHF 37.90, aktiv, im Google-Kanal). CJ «New Car Air Pump With Jump-start Power Supply For Emergencies», Kategorie «Jump Starter» — ein Starthilfegerät. Die Wache fand es nicht: die Shopify-Suche kannte das Kompositum «Notstarter» nicht, und der Titel «… mit Notstarter» fiel durch VOR_GERAET. `akkuGrund()` sperrt diesen CJ-Namen ebenfalls nicht (dritte Importer-Lücke).
+- **Behoben:** Suche um `title:*notstarter*` ergänzt, Handle in KLASSE_JA, CH-Check (freightCalculate CN→CH: 7 Optionen ab USD 16.28) als Ledgerzeile `powerbank-1712-pruefer`, Google-Tag per `FIX=1 --wache` gesetzt und zurückgelesen. Wache jetzt: `ok — 7 aktive Powerbanks`. Rückweg: `tagsRemove google-kanal-powerbank-ungetestet`.
+- **Nachgemessen:** die 3 «KEINE» haben bei CJ weiterhin 0 Optionen nach CH (nach LI je 16); das Notstartgerät meldet `cj_kennt` = False (sicher weg). Solar-Ladegeräte (65dbae: CJ «Battery type: no battery», 685312 «Solar Panel», b87bc3 «solar charger») sind Panels ohne Zelle.
