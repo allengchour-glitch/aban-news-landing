@@ -1,17 +1,25 @@
 {
- "stand": "2026-12-17T10:31Z",
- "gezaehlt": "2026-12-17T10:48Z",
+ "stand": "2026-12-17T11:00Z",
+ "gezaehlt": "2026-12-17T11:00Z",
  "klassen": {
   "image_unwanted_overlays": {
-   "lebend": 65,
+   "lebend": 45,
    "ohneG": 1,
    "tot": 10,
-   "produkte_lebend": 33
+   "produkte_lebend": 27
+  },
+  "pending_processing_dropped_item": {
+   "lebend": 23,
+   "produkte_lebend": 6
   },
   "landing_page_error": {
    "tot": 37,
    "draft": 18,
    "produkte_lebend": 0
+  },
+  "image_link_pending_crawl": {
+   "lebend": 290,
+   "produkte_lebend": 17
   },
   "local_requirements_policy_violation": {
    "tot": 2,
@@ -34,12 +42,8 @@
   },
   "image_too_small": {
    "tot": 2,
-   "lebend": 65,
-   "produkte_lebend": 4
-  },
-  "live_animals_policy_violation": {
-   "tot": 2,
-   "produkte_lebend": 0
+   "lebend": 25,
+   "produkte_lebend": 3
   },
   "image_link_slow_crawl": {
    "lebend": 10,
@@ -49,10 +53,10 @@
    "lebend": 3,
    "produkte_lebend": 3
   },
-  "image_link_pending_crawl": {
-   "lebend": 14,
-   "produkte_lebend": 5
+  "live_animals_policy_violation": {
+   "tot": 2,
+   "produkte_lebend": 0
   }
  },
- "zeile": "MERCHANT-SPERREN: 183 lebende Angebote (Overlay 65 (33 P.) · Bild zu klein 65 (4 P.) · Lokale Vorgabe 22 (1 P.) · Bild wartet auf Crawl 14 (5 P.)) · 80 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-17T10:31Z (0.0 T)"
+ "zeile": "MERCHANT-SPERREN: 422 lebende Angebote (Bild wartet auf Crawl 290 (17 P.) · Overlay 45 (27 P.) · Bild zu klein 25 (3 P.) · pending_processing_dropped_item 23 (6 P.)) · 80 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-17T11:00Z (0.0 T)"
 }

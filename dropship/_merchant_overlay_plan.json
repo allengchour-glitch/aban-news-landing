@@ -1,6 +1,6 @@
 {
-"stand": "2026-12-17T10:31Z",
-"lauf": "2026-12-17T10:32Z",
+"stand": "2026-12-17T11:00Z",
+"lauf": "2026-12-17T11:01Z",
 "plan": {
 "wiederaufladbare-led-gesichtsmaske-309696": {
 "art": "tausch",
@@ -12,20 +12,10 @@
 "notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
 "gesperrt_media": "gid://shopify/MediaImage/77485690421639"
 },
-"tassen-fur-heissen-tee-619300": {
-"art": "erledigt",
-"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
-"gesperrt_media": ""
-},
 "kabellose-5-in-1-ladestation-mit-wecker-606900": {
 "art": "variantenbild",
 "notiz": "2 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
 "gesperrt_media": "gid://shopify/MediaImage/70495775293825"
-},
-"ausziehbarer-organizer-fur-kuchenutensilien-612200": {
-"art": "variantenbild",
-"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
-"gesperrt_media": "gid://shopify/MediaImage/70551334191489"
 },
 "futterautomat-mit-kamera-fur-hunde-und-katzen-294976": {
 "art": "variantenbild",
@@ -47,11 +37,6 @@
 "notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
 "gesperrt_media": "gid://shopify/MediaImage/70649356222849"
 },
-"zweifarbiges-kalbsleder-armband-fur-uhren-7128ac": {
-"art": "erledigt",
-"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
-"gesperrt_media": ""
-},
 "business-travel-rucksack-mit-laptopfach-025280": {
 "art": "skip",
 "notiz": "nicht im Google-Kanal",
@@ -62,11 +47,6 @@
 "notiz": "3 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
 "gesperrt_media": "gid://shopify/MediaImage/78098511102343"
 },
-"satin-kissenbezug-diverse-farben-e39822": {
-"art": "erledigt",
-"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
-"gesperrt_media": ""
-},
 "wasserspender-fur-haustiere-45ff2e": {
 "art": "variantenbild",
 "notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
@@ -76,11 +56,6 @@
 "art": "variantenbild",
 "notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
 "gesperrt_media": "gid://shopify/MediaImage/77958627721607"
-},
-"modernes-wandbild-fur-wohnzimmer-613700": {
-"art": "erledigt",
-"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
-"gesperrt_media": ""
 },
 "led-ambient-light-fur-mittelkonsole-3-m-325120": {
 "art": "skip",
@@ -167,20 +142,10 @@
 "notiz": "nicht im Google-Kanal",
 "gesperrt_media": ""
 },
-"edelstahl-kaffee-filter-mit-deckel-af4d5b": {
-"art": "erledigt",
-"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
-"gesperrt_media": ""
-},
 "gewurzregal-drehbar-fur-kuchenschrank-15-cm-902af7": {
 "art": "variantenbild",
 "notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
 "gesperrt_media": "gid://shopify/MediaImage/78617435963783"
-},
-"leder-portemonnaie-mit-schlangenmuster-3-fach-3859c1": {
-"art": "erledigt",
-"notiz": "Variantenbild schon bereinigt (Sichtungs-Ledger) — wartet auf Merchant",
-"gesperrt_media": ""
 },
 "11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3": {
 "art": "variantenbild",
@@ -207,6 +172,11 @@
 "notiz": "nicht im Google-Kanal",
 "gesperrt_media": ""
 },
+"lipgloss-set-10-x-5-ml-947328": {
+"art": "tausch",
+"notiz": "erstes textfreies Galeriebild ohne Variante",
+"gesperrt_media": "gid://shopify/MediaImage/78640474620295"
+},
 "kinder-fitnessrahmen-aus-buchenholz-5825f1": {
 "art": "variantenbild",
 "notiz": "7 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
@@ -214,7 +184,7 @@
 },
 "weihnachtsbaum-bauklotze-blindbox-621100": {
 "art": "variantenbild",
-"notiz": "2 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
+"notiz": "1 gesperrte Variante(n) mit eigenem Bild, Ausführungen verschieden → google_overlay_sichtung.py",
 "gesperrt_media": "gid://shopify/MediaImage/78658592866695"
 }
 }
