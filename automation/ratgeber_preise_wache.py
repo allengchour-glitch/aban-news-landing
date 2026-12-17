@@ -6,6 +6,15 @@ ANLASS (gemessen 17.12. bei der FR-Übersetzung): Artikel nennen Preise, die nic
 Sonnenbrille 39.90 (Shop 16.90), Slow-Feeder-Napf 15.90 (Shop 19.90; die Kombi-Summe «= CHF 32.80» war damit auch falsch). Wer im Ratgeber
 einen Preis liest und im Warenkorb einen anderen sieht, kauft nicht (und Preisangaben müssen stimmen, PBV).
 
+SEIT 17.12.2026 (zweite Stufe): dieselben Regeln auch für veröffentlichte SEITEN (ohne internal-*) und KOLLEKTIONSTEXTE (published_status:published,
+descriptionHtml), jeweils DE + FR (dropship/SEITEN-VERSPRECHEN-1712.md). Neu: KOLLEKTIONSKARTE — ein Preis, der nur einer Kollektion zugeordnet ist
+(Karte/kurze Zeile mit genau EINER Kollektion und keinem Produkt, oder Preiszeile/Überschrift eines Blocks, der genau EINE Kollektion verlinkt;
+Diffuser-Ratgeber «<li>Preis: CHF 49.90</li><li><a href=/collections/sub-aroma-diffuser>…»), gilt als «ab»-Preis: wahr, wenn die Kollektion aktive
+Produkte hat und der Preis ≥ ihrem kleinsten aktiven Preis ist; sonst «ab <min>» (eindeutig) bzw. Grenzfall (keine aktiven Produkte / grosser Sprung).
+Ein Kollektionslink zwischen Produktlink und Preis nimmt den Preis dem Produkt weg. Nur-melden-Seiten (NUR_MELDEN_SEITEN: Impressum, Policies …)
+werden nie geschrieben; Kollektionen nur descriptionHtml. Seiten/Kollektionen-Sicherung: dropship/seiten-versprechen-1712/vorher.json.
+--wache liest die Texte aus einem 20-min-Cache (DOK_CACHE), den beide Wachen teilen (Bündelung im Tageslauf); jedes Schreiben verwirft ihn.
+
 REGEL (rein, ohne Netz testbar: `finde()`, `korrigiere()`):
   · Ein Artikel wird in Abschnitte geteilt (p, li, tr, h1–h6, Karten bleiben als Ganzes zusammen, weil div NICHT trennt).
   · Ein Preis («CHF 24.90», «ab CHF 19.90», «24.90 CHF», «Fr. 24.90», «(16.90)» direkt nach einem Produktlink) gehört zum NÄCHSTEN Produktlink
@@ -19,7 +28,7 @@ REGEL (rein, ohne Netz testbar: `finde()`, `korrigiere()`):
   · Vergleich: «ab x» = minVariantPrice; sonst ok, wenn x der Preis irgendeiner Variante ist. Abweichung → Soll = Shop-Preis, wenn das Produkt
     EINEN Preis hat oder «ab» davor steht; mehrere Variantenpreise ohne «ab» = Grenzfall (nicht eindeutig). Nur ACTIVE-Produkte werden korrigiert.
 
-  python3 automation/ratgeber_preise_wache.py              Trockenlauf: Liste der Abweichungen + Grenzfälle (schreibt nichts)
+  python3 automation/ratgeber_preise_wache.py              Trockenlauf: Liste der Abweichungen + Grenzfälle + KARTE-Zeilen (schreibt nichts)
   SCHARF=1 python3 automation/ratgeber_preise_wache.py     korrigiert body_html/summary_html (articleUpdate) + FR-Übersetzung derselben Felder
                                                            (translationsRegister mit frischem Digest; nur wo FR existiert und nicht schon outdated war).
                                                            Sicherung vorher: dropship/ratgeber-preise-1712/vorher.json
@@ -581,7 +590,12 @@ def _dokumente_laden(gql, typen):
 
 
 def schreiben(gql, doc, neu):
-    """neu = {feld: html} → (fehler|None, rueck {feld: html}). Kollektionen: NUR descriptionHtml (nie Regeln, Produkte, Titel)."""
+    """neu = {feld: html} → (fehler|None, rueck {feld: html}). Kollektionen: NUR descriptionHtml (nie Regeln, Produkte, Titel).
+    Jedes Schreiben verwirft den Text-Cache der Wachen (sonst meldete die nächste --wache den alten Stand)."""
+    try:
+        os.remove(DOK_CACHE)
+    except OSError:
+        pass
     if doc["typ"] == "artikel":
         r = gql("mutation($id:ID!,$a:ArticleUpdateInput!){articleUpdate(id:$id,article:$a){article{body summary} userErrors{field message}}}",
                 {"id": doc["id"], "a": neu})["articleUpdate"]

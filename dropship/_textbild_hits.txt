@@ -21367,3 +21367,29 @@ gid://shopify/Product/16809625682311	36->0	Sandalen mit Blockabsatz und eckiger 
 gid://shopify/Product/16809625813383	12->0	Zehentrenner-Sandalen mit Nieten
 gid://shopify/Product/16809626141063	8->0	Herren-Baseballjacke aus Polyester
 gid://shopify/Product/16809626239367	43->0	Weihnachtsdeko Gesichtsloser Wichtel
+gid://shopify/Product/16809631318407	29->0	Adventskalender-Schränkchen aus Holz
+gid://shopify/Product/16809631449479	19->0	Herren-Mokassins aus Wildleder mit Quasten
+gid://shopify/Product/16809631515015	34->0	Herren-Sneaker mit Mesh und Gummisohle
+gid://shopify/Product/16809631973767	23->0	Latex-Dekorationsballon r
+gid://shopify/Product/16809648619911	60->0	Plaid-Schal in Grau, Rot, Blau, Grün, Kamel
+gid://shopify/Product/16809654321543	15->1	Sonnenschutz-Voile-Schal mit Quasten
+gid://shopify/Product/16809654354311	29->0	Woll-Schal im Dreieckformat
+gid://shopify/Product/16809654387079	65->3	Grosses Seidentuch mit Druck
+gid://shopify/Product/16809654681991	75->0	Weihnachtskostüm für Hunde
+gid://shopify/Product/16809655042439	13->0	Künstlicher Brautstrauss aus Rosen
+gid://shopify/Product/16809662513543	22->0	Weihnachtsbaumfuss aus Flanell · 120 x 120 cm
+gid://shopify/Product/16809662579079	71->2	Weihnachtssocke aus Strick zum Aufhängen
+gid://shopify/Product/16809662710151	118->0	Weihnachtsbaum-Schürze aus Samt mit Stickerei
+gid://shopify/Product/16809681977735	91->0	Weihnachtsmütze für Erwachsene 155×30 cm
+gid://shopify/Product/16809682010503	12->0	LED Projektor für Aussen – wasserdicht, RGBW
+gid://shopify/Product/16809691709831	9->0	Pinkes Rüschenärmel Kleid
+gid://shopify/Product/16809691775367	59->0	Mini Bodycon Sommerkleid ohne Schulterabschluss
+gid://shopify/Product/16809691873671	37->0	Kurzärmliges Abendkleid in Hellgelb
+gid://shopify/Product/16809693315463	39->0	Einschultrig-einarmiges Pailletten-Kleid
+gid://shopify/Product/16809694265735	89->0	Romantische Weihnachtskerzenständer aus Schmiedeeisen
+gid://shopify/Product/16809723134343	25->0	Kurzärmliges Standhals-Shirt in einfarbigem Design
+gid://shopify/Product/16809723593095	48->0	Vintage Streifenhemd für Herren
+gid://shopify/Product/16809725231495	100->3	Herrenhemd aus reiner Baumwolle mit Karomuster
+gid://shopify/Product/16809726280071	9->0	Herren-Poloshirt mit Kragen
+gid://shopify/Product/16809875145095	25->1	Sandalen und hohe Absätze
+gid://shopify/Product/16809881567623	20->1	Keilsandalen mit elastischem Band

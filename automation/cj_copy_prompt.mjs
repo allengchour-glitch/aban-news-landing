@@ -284,6 +284,7 @@ export function klimaSaeubern(html) {
 // automation/uhren_wasser_beleg.py: automation/data/uhren_wasser_regel.json.
 const WASSER = JSON.parse(fs.readFileSync(new URL('./data/uhren_wasser_regel.json', import.meta.url), 'utf8'));
 const W_UHR = new RegExp(WASSER.uhr, 'i');
+const W_ZUBEHOER = WASSER.zubehoer ? new RegExp(WASSER.zubehoer, 'i') : /(?!x)x/;   // 17.12.2026: Uhrenarmband/-box ≠ Uhr (Regeldatei «zubehoer»)
 const W_ANSPRUCH = new RegExp(WASSER.anspruch, 'gi');
 const W_VERNEINT = new RegExp(WASSER.verneint, 'gi');
 const W_KEIN = new RegExp(WASSER.kein_anspruch, 'gi');
@@ -311,7 +312,7 @@ function wSatz(s, min = 3) {
   return (/^[a-zäöü]/.test(n) && /^[A-ZÄÖÜ]/.test(s.trim())) ? n[0].toUpperCase() + n.slice(1) : n;
 }
 export function wasserSicher(o) {
-  if (!o || !W_UHR.test(`${o.title || ''}`)) return o;
+  if (!o || !W_UHR.test(`${o.title || ''}`) || W_ZUBEHOER.test(`${o.title || ''}`)) return o;
   if (o.title) o.title = wasserTitel(o.title);
   if (!o.html) return o;
   let h = String(o.html);

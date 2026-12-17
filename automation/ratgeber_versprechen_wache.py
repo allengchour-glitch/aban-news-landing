@@ -25,7 +25,7 @@ REGEL B — Produkt-Versprechen (rein: `versprechen_finden()`, `versprechen_bewe
     10–20 Werktage, bei Ware ab Schweizer Lager (Tag ch-lager/profil-ch-lager/schweiz-versand, SKU fortura…) 1–3 Werktage; eine allgemeine
     CH-Lieferzusage ohne «je nach Artikel» ausser 10–20 / 2–3 = Grenzfall (Hand).
 REGEL C — Mengenrabatt-Versprechen (17.12.2026; rein: `mengen_regeln()`, `mengen_finden()`, `mengen_urteil()`, `mengen_bewerten()`), DE + FR,
-  Artikel UND Seiten (Seiten nur melden, nie schreiben):
+  Artikel, Seiten und Kollektionen (bis 17.12. Seiten nur gemeldet; jetzt geschrieben ausser NUR_MELDEN_SEITEN und JSON-LD):
   · Paar «ab N Stück/Artikeln … P %» (auch «P % dès N pièces», «N+ Artikel», Zahlwörter) im selben Teilsatz, sonst die Prozentzahl eines
     Teilsatzes ohne eigene Mengenangabe; der Satz braucht Rabatt-Kontext (Rabatt/rabais/réduction/automatisch/Warenkorb/panier …).
   · Wahrheit = LIVE aktive automatische Rabatte (Status ACTIVE, endsAt in der Zukunft, Mindestmenge, Prozent, allItems oder Kollektionen).
@@ -33,6 +33,12 @@ REGEL C — Mengenrabatt-Versprechen (17.12.2026; rein: `mengen_regeln()`, `meng
     Kollektion (Product.inCollection) ODER — ohne Produktlink — Satz/Block grenzen ein: «ausgewählte Artikel», «dieser Auswahl»,
     «sélection», Link auf die Rabatt-Kollektion).
   · Ungültig → Block entfernen, wenn er nur aus diesem Satz besteht (nie im JSON-LD); sonst Grenzfall (von Hand, FAQ + JSON-LD gemeinsam).
+
+SEIT 17.12.2026 (zweite Stufe, dropship/SEITEN-VERSPRECHEN-1712.md): ALLE Regeln laufen auch über veröffentlichte SEITEN (ohne internal-*) und
+KOLLEKTIONSTEXTE (published_status:published), DE + FR, und werden dort auch GESCHRIEBEN (pageUpdate / collectionUpdate nur descriptionHtml;
+FR per translationsRegister mit frischem Digest). Ausnahme NUR_MELDEN_SEITEN (Impressum, Policies …): Befund = Grenzfall. Neu: Regel D (Spar-
+Versprechen), E (Prozent-Rabatt ohne Code/Menge), LI (Liechtenstein ohne Gratisversand, CHF 14.90, Lieferzeit 15–45 Tage ist wahr) — siehe Teil D.
+Sicherung Seiten/Kollektionen: dropship/seiten-versprechen-1712/vorher.json; HANDFIX-Schlüssel «seite:<handle>» / «kollektion:<handle>».
 
   python3 automation/ratgeber_versprechen_wache.py              Trockenlauf: Befunde + geplante Änderungen (schreibt nichts)
   SCHARF=1 python3 automation/ratgeber_versprechen_wache.py     schreibt body/summary (articleUpdate) + FR derselben Felder (translationsRegister
@@ -43,7 +49,6 @@ REGEL C — Mengenrabatt-Versprechen (17.12.2026; rein: `mengen_regeln()`, `meng
   python3 automation/ratgeber_versprechen_wache.py --selbsttest Kanarien aus echten Fällen + Mutationsprobe (kein Netz)
 """
 import datetime
-import json
 import os
 import re
 import sys
@@ -1009,22 +1014,6 @@ def codes_laden(gql):
             break
         cur = d["pageInfo"]["endCursor"]
     return out
-
-
-def fr_alle(gql):
-    """→ {article_gid: {key: {value, outdated}}} + digests {gid: {key: digest}} — EINE paginierte Abfrage statt 360 Einzelabfragen."""
-    tr, dg, cur = {}, {}, None
-    while True:
-        d = gql('query($t:TranslatableResourceType!,$c:String){translatableResources(resourceType:$t,first:100,after:$c){pageInfo{hasNextPage endCursor} '
-                'nodes{resourceId translatableContent{key digest} translations(locale:"fr"){key value outdated}}}}', {"t": "ARTICLE", "c": cur})
-        r = d["translatableResources"]
-        for n in r["nodes"]:
-            tr[n["resourceId"]] = {t["key"]: t for t in n["translations"]}
-            dg[n["resourceId"]] = {c["key"]: c["digest"] for c in n["translatableContent"]}
-        if not r["pageInfo"]["hasNextPage"]:
-            break
-        cur = r["pageInfo"]["endCursor"]
-    return tr, dg
 
 
 def _produkte_teil(gql, teil):

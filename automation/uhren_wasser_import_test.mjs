@@ -29,6 +29,10 @@ ok(copyPrompt({ nameEn: 'x', feats: 'y', kat: 'z' }).includes('Bei Uhren KEINE A
 const kp = wasserSicher({ title: 'Herren Quarzuhr', html: '<p>Diese Quarzuhr zeigt die Zeit klar an und ist leicht am Handgelenk zu tragen. Die Uhr ist wasserdicht und somit der ideale Begleiter für jeden Tag. Die Uhr ist bis 30 m wasserdicht und verfügt über eine Leuchtfunktion. Das Gehäuse ist aus Edelstahl gefertigt.</p><ul><li>Wasserdichtes Design</li><li>Robustes, wasserdichtes Design</li><li>Wasserdichtes Design für den Alltag</li><li>Leuchtzeiger</li></ul>' });
 ok(!/Die Uhr somit|ist bis 30 m verfügt|<li>Design<\/li>|Robustes, Design/.test(kp.html) && kp.html.includes('<li>Design für den Alltag</li>') && kp.html.includes('Das Gehäuse ist aus Edelstahl'), 'Zerbrochenes fällt: ' + kp.html);
 ok(wasserAnspruch('Die Uhr kann dauerhaft im Wasser getragen werden.') && !wasserAnspruch('Nicht unter Wasser tragen.'), 'im/unter Wasser');
+// 17.12.2026 Zubehör: ein Uhrenarmband ist keine Uhr — «wasserdicht» beschreibt dort das Band (Fall «Sportliches Taucher-Uhrenarmband aus Silikon»)
+const zb = wasserSicher({ title: 'Wasserdichtes Uhrenarmband aus Silikon', html: '<p>Das Band ist wasserdicht und weich.</p>' });
+ok(zb.title === 'Wasserdichtes Uhrenarmband aus Silikon' && zb.html.includes('wasserdicht'), 'Uhrenarmband bleibt unberührt');
+ok(wasserSicher({ title: 'Wasserdichte Quarzuhr mit Milanaise-Armband für Damen', html: '' }).title === 'Quarzuhr mit Milanaise-Armband für Damen', 'Uhr mit Armband bleibt Uhr');
 // 17.12.2026 Verdrahtung: jeder CJ-Importer schickt den KI-Text durch textPolieren, und textPolieren ruft wasserSicher (Modultest ≠ Verdrahtungstest).
 const quelle = (d) => fs.readFileSync(new URL(d, import.meta.url), 'utf8');
 const tpKoerper = quelle('./cj_copy_prompt.mjs').split('export function textPolieren')[1] || '';

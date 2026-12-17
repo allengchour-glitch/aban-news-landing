@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 11:00 UTC · 🏷️ Seiten + Kollektionen: Preis-/Spar-Versprechen (wf_fad58ace-9f8)
+- Wachen RATGEBER-PREISE/-VERSPRECHEN prüfen jetzt 2'051 Dokumente (360 Artikel, 112 Seiten, 1'579 Kollektionen) DE+FR. Vorher 9 Preisabweichungen (6 Seiten, 1 Kollektion) + 9 Versprechen in 7 Seiten → korrigiert; erfundene «Travel-Set spar CHF 20», Vatertag-/Selfcare-/Weihnachts-Deluxe-/Studenten-Boxen → echte Kollektionsnamen. Neue Regeln: Kollektionskarten-Preis = «ab ≥ min aktiv», Spar-Versprechen nur mit Vergleichspreis, %-Rabatt ohne Code braucht aktiven Rabatt, LI kein Gratisversand. Impressum/Policies nur melden; JSON-LD nie automatisch. Tests 81 (50/50) + 110 (65/65). Laufzeit 24 s/14 s, gemeinsamer 20-Min-Cache.
+- Prüfer: kein Fehler. Offen redaktionell: Diffuser-Ratgeber 20/28 Karten nennen Modellpreise ohne exakt passendes Produkt (Preis ab-wahr); Tasse 24.90 im «um CHF 20»-Absatz.
+
 ## 2026-12-17 10:30 UTC · ✅ #1061 erledigt — Ersatz ist #1066; 🤖 Holo AI: nicht kaufen
 - Betreiber: «lukas hat gestern gekauft». #1066 (8K Drohne, 16.12. 19:56) gleicher Kunde, Rabatt «Anrechnung #1061 + Gutschein LUKAS10 + Sonderpreis» → #1061 ist verrechnet, keine Erstattung. **Lehre: vor einer Erstattungsfrage die neuen Bestellungen DESSELBEN Kunden (customer.id) und deren Rabattcodes lesen.** Notiz #1061 korrigiert.
 - Holo AI (wf_29a0140f-fa9, `dropship/HOLO-AI-1712.md`): Methode = Shop-URL → Brand-DNA → Vorlagen aus Meta-Werbebibliothek → Prompt-Varianten → Bild. Nachbau `automation/ads/anzeigen_studio.py` (Freisteller + PIL-Layouts L1/L2/L4/L6/Katalog, 1:1/4:5/9:16, Fakten-Tor, Kurzvideo), Probe: Uhr 43.90 + Rizinus-Wickel, je 25 Bilder + Video in `dropship/ads-studio/`. Urteil: nicht kaufen (Starter $8.13/Mt nur 6-Mt-Vorkauf, keine Erstattung nach 1. Credit; DE/FR schwach laut Nutzern; Meta-Start blockiert durch Identitätsprüfung). Lücke: KI-Hintergrundszenen.

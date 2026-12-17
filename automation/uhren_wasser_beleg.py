@@ -41,6 +41,11 @@ REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 REGEL = json.load(open(os.path.join(HIER, "data", "uhren_wasser_regel.json"), encoding="utf-8"))
 UHR = re.compile(REGEL["uhr"], re.I)
+ZUBEHOER = re.compile(REGEL["zubehoer"], re.I)   # 17.12.: Uhrenarmband/-box ≠ Uhr
+
+
+def ist_uhr(titel):
+    return bool(UHR.search(titel or "")) and not ZUBEHOER.search(titel or "")
 ANSPRUCH = re.compile(REGEL["anspruch"], re.I)
 VERNEINT = re.compile(REGEL["verneint"], re.I)
 KEIN = re.compile(REGEL["kein_anspruch"], re.I)
@@ -574,7 +579,7 @@ def einordnen(produkte, cache):
         block_ja = bool(re.search(r"<strong>Wasserdicht:</strong>\s*ja\s*</li>", p.get("descriptionHtml") or ""))
         if not anspruch(t_ohne_block) and not block_ja:
             g["kein_anspruch"].append(p); continue
-        if not UHR.search(p["title"]):
+        if not ist_uhr(p["title"]):
             g["keine_uhr"].append(p); continue
         z = zustand_fuer(p, cache)
         if z is None:
@@ -780,6 +785,17 @@ def selbsttest():
                  ("Vintage Wassertröpfchen Armbanduhren Quarz", "Vintage Wassertröpfchen Armbanduhren Quarz")]:
         ok(titel_neu(a) == b, f"Titel «{a}» → «{titel_neu(a)}» (soll «{b}»)")
     ok(titel_neu("Solar Taucheruhr aus Edelstahl") is None, "Taucheruhr nur von Hand")
+    # 17.12.: Zubehör mit «uhr» im Titel ist keine Uhr (echte Fälle aus dem Lauf 17.12.: Band bekam sonst «trage die Uhr nicht beim Schwimmen»)
+    for t_ in ("Sportliches Taucher-Uhrenarmband aus Silikon", "Silikonarmband für Taucheruhren", "Armband für Smartwatch", "Uhrenbox für 6 Uhren"):
+        ok(not ist_uhr(t_), f"Zubehör ist keine Uhr: {t_}")
+    for t_ in ("Quarzuhr mit Milanaise-Armband für Damen", "Herrenuhr mit Lederarmband", "Damenuhr mit Armbändern", "Smartwatch mit Silikonarmband"):
+        ok(ist_uhr(t_), f"Uhr bleibt Uhr: {t_}")
+    # 17.12.: Datenblatt-Formen aus dem CJ-Lauf 17.12. (echte Zeilen)
+    ok(cj_wasser({"description": "[Watch Waterproof] :30ATM"}).get("m") == 300, "«[Watch Waterproof] :30ATM» = 300 m")
+    ok(cj_wasser({"description": "Water Resistance: Yes"})["art"] == "ja", "«Water Resistance: Yes» = ja ohne Wert")
+    ok(cj_wasser({"description": "Its large dial ensures clear readability, while its water resistance makes it suitable for everyday wear."})["art"] == "ja", "Fliesstext «water resistance» = ja ohne Wert")
+    ok(cj_wasser({"description": "Please note: the life is waterproof. It cannot be worn for swimming, bathing"})["art"] == "ja", "«life is waterproof» = ja")
+    ok(cj_wasser({"description": "Water resistance: 10ATM watch"}).get("m") == 100, "«10ATM watch» = 100 m")
     ok(titel_neu("Lumenwasserfeste Quarz-Uhr") is None, "Kompositum ohne Bindestrich → von Hand")
     # HTML
     h = ('<p>Diese Uhr hat ein Quarzwerk. Die wasserdichte Herrenuhr leuchtet im Dunkeln. Sie ist bis 30 Meter wasserdicht und hält kurzem Untertauchen stand.</p>'
@@ -841,6 +857,8 @@ def mutationen():
         ("werte = [w for w in werte if 10 <= w <= 300]", "werte = [w for w in werte if 0 <= w]"),
         ("        n = ATTR_WEG.sub(\"\", s)", "        n = s"),
         ("        for rx, neu in SATZ_WEG:", "        for rx, neu in []:"),
+        ("and not ZUBEHOER.search(titel or \"\")", ""),
+        ("for m in re.finditer(r\"(?<![\\d.])(\\d{1,2})\\s?(atm|bar)\\b\", text, re.I):", "for m in []:"),
     ]
     tot = 0
     for a, b in proben:
@@ -850,7 +868,7 @@ def mutationen():
         open(pfad, "w", encoding="utf-8").write(quelle.replace(a, b, 1))
         r = subprocess.run([sys.executable, pfad, "--selbsttest"], capture_output=True, text=True, cwd=HIER)
         os.remove(pfad)
-        rot = "FEHLER" in r.stdout
+        rot = "FEHLER" in r.stdout or r.returncode != 0   # 17.12.: Absturz (KeyError) zählt als rot
         tot += rot
         print(f"  {'gefangen' if rot else 'ÜBERLEBT'}: {a[:50]}")
     print(f"Mutationen: {tot}/{len(proben)} gefangen")

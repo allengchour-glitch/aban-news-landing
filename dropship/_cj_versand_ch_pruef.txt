@@ -22024,3 +22024,11 @@ jacquard-cardigan-mit-leo-print-610700	2608060021241613200	16	11.72	ok	landeseit
 patchwork-irregular-plaid-skirt-625100	2608090717011625700	16	8.92	ok	landeseite
 retro-irregularer-bodycon-minirock-614300	2608081638511614900	16	7.34	ok	landeseite
 high-waist-plissee-mesh-rock-mit-polka-dots-620300	2608081133151621100	16	7.80	ok	landeseite
+damen-stretch-jeans-shorts-mit-ruschensaum-609600	2608080716401600800	16	8.92	ok	landeseite
+mori-girl-leinenrock-mit-schnurung-608000	2608080557351608800	16	10.85	ok	landeseite
+gestreiftes-hemd-601400	2608080355281602100	16	8.73	ok	landeseite
+casual-leder-schuhe-615200	2607220312361616500	16	16.36	ok	landeseite
+eleganter-plisseerock-mit-fliessendem-fall-623400	2608080122061624100	16	8.54	ok	landeseite
+faltbarer-untersetzer-mit-sonnenblumenmuster-601500	2608090631431602300	16	13.03	ok	landeseite
+festlicher-patchwork-rock-in-rot-606500	2608080023451608500	16	9.63	ok	landeseite
+midi-rock-mit-elastischem-bund-605500	2608071518531606700	16	8.35	ok	landeseite

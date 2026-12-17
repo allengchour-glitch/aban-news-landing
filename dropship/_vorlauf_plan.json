@@ -1489,10 +1489,10 @@
   "pin-20261223T2050": {
    "basis_utc": "2026-12-23T20:50:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (08:15 UTC)",
-   "letzter_versuch": "2026-12-17T08:14:52Z",
+   "grund": "Vorrat leer (08:31 UTC)",
+   "letzter_versuch": "2026-12-17T08:31:00Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T08:14:52Z",
+   "reserviert_um": "2026-12-17T08:31:00Z",
    "status": "offen",
    "termin_utc": "2026-12-23T20:50:00Z",
    "versuche": 0
@@ -1872,10 +1872,10 @@
   "reel_igfb-20261220T1115": {
    "basis_utc": "2026-12-20T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (08:14 UTC)",
-   "letzter_versuch": "2026-12-17T08:14:13Z",
+   "grund": "Vorrat leer (08:30 UTC)",
+   "letzter_versuch": "2026-12-17T08:30:48Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T08:14:13Z",
+   "reserviert_um": "2026-12-17T08:30:48Z",
    "status": "offen",
    "termin_utc": "2026-12-20T11:15:00Z",
    "versuche": 0
@@ -2958,10 +2958,10 @@
   "tiktok-20261224T0705": {
    "basis_utc": "2026-12-24T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (08:14 UTC)",
-   "letzter_versuch": "2026-12-17T08:14:03Z",
+   "grund": "Vorrat leer (08:30 UTC)",
+   "letzter_versuch": "2026-12-17T08:30:29Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T08:14:03Z",
+   "reserviert_um": "2026-12-17T08:30:29Z",
    "status": "offen",
    "termin_utc": "2026-12-24T07:05:00Z",
    "versuche": 0
@@ -3264,10 +3264,10 @@
   "youtube-20261218T1505": {
    "basis_utc": "2026-12-18T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (08:14 UTC)",
-   "letzter_versuch": "2026-12-17T08:13:53Z",
+   "grund": "Vorrat leer (08:30 UTC)",
+   "letzter_versuch": "2026-12-17T08:30:19Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T08:13:53Z",
+   "reserviert_um": "2026-12-17T08:30:19Z",
    "status": "offen",
    "termin_utc": "2026-12-18T15:05:00Z",
    "versuche": 0
@@ -3361,6 +3361,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T08:15:14Z",
+ "stand": "2026-12-17T08:31:25Z",
  "version": 1
 }
