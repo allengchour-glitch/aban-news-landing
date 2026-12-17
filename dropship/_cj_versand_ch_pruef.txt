@@ -21922,3 +21922,6 @@ retro-tie-dye-camouflage-denim-hose-fur-herren-606900	2608080229071608100	16	13.
 vintage-blue-bootcut-jeans-fur-herren-637600	2608080115271638500	16	13.69	ok	landeseite
 loose-fit-jeans-im-american-style-603500	2608080109291604100	16	12.77	ok	landeseite
 outdoor-freizeit-pants-fur-herren-637400	2608080115401638800	16	12.50	ok	landeseite
+wasserdichte-herren-arbeitshose-mit-fleecefutt-603900	2608072328531605500	16	10.85	ok	landeseite
+herren-kurzarm-sportshirt-mit-rundhals-613100	2608060736391613700	16	7.43	ok	landeseite
+t-shirt-mit-schrodinger-s-katze-print-613300	2608060334561614200	16	7.62	ok	landeseite
