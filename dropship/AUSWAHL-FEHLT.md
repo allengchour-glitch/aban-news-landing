@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 02:35 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 03:55 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 172 · **105 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 19, keine: 3; Preisspanne > 2×: 15) · 1 CJ-Variante: 66 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 171 · **104 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 19, keine: 3; Preisspanne > 2×: 15) · 1 CJ-Variante: 66 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -62,7 +62,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Portabler HD-Heimprojektor (`portabler-hd-heimprojektor-203584`) | 12 | 12 | 61.99–102.31 | 153.90 | Basic Edition-US, Basic Edition-EU, Basic Edition-UK, Basic Edition-AU |
 | Alice Wonderland aufklebbare Nägel (`alice-wonderland-aufklebbare-nagel-669824`) | 12 | 12 | 2.41–2.41 | 21.90 | Short Ladder-Extra Small XS, Short Ladder-Small Size S, Short Ladder-Medium M, Short Ladder-Large L |
 | Boxhandschuhe · Taekwondo-Handschutz (`boxhandschuhe-taekwondo-handschutz-36ab86`) | 11 | 11 | 6.48–6.48 | 16.90 | White-XL-Gloves, White-M-Gloves, White-L-Foot protection, White-2XL-Foot protection |
-| Sturmfeuerzeug mit Power-Display und Puncher (`sturmfeuerzeug-mit-power-display-und-puncher-605700`) | 10 | 10 | 6.38–6.38 | 19.90 | HB198 Blue, HB198 Black Brushed, HB198 Flame Red, HB198 Orange |
 | Floral Lederkartenbeutel (`floral-lederkartenbeutel-616000`) | 10 | 10 | 2.99–2.99 | 16.90 | 1 Light Pink, 2 Rose Red, 3 Deep Pink, 4 Yellow |
 | Magnetisches Bluetooth-Tastatur-Set für iPad (`magnetisches-bluetooth-tastatur-set-fur-ipad-648100`) | 10 | 10 | 32.12–43.14 | 78.90 | Y Deep Space Black-iPAD 11, Y Deep Space Black-iPad Air11, Y Deep Space Black-iPad Pro11, Y Deep Space Black-13 inch IPad Air |
 | Windspiel Kolibri für Garten & Balkon (`windspiel-kolibri-fur-garten-balkon-630300`) | 9 | 9 | 3.46–3.46 | 15.90 | Hummingbird Style A-17x30cm, Hummingbird Style B-17x30cm, Gold Wing Finch-17x30cm, Robin-17x30cm |

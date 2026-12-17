@@ -8,3 +8,9 @@ cr2032-lithium-knopfzelle-3v-381698                        # 5-50x CR2032 … Bu
 9v-alkaline-batterien-12er-pack-086402                     # 9V Alkaline Batteries — Alkaline, kein Lithium
 wiederaufladbares-batterie-set-nr-5-nr-7-626900            # No 5 No 7 Rechargeable Battery Set — NiMH, kein Lithium
 akku-adapter-fur-dyson-staubsauger-631600                  # Tool Battery Vacuum Cleaner Tool · Home Office Storage — Adapter
+# — 17.12.2026 (Folgeaufgabe 35): akkuGrund v3k meldete diese, CJ-Name/Beschreibung/Packliste zeigen KEINEN Einzel-Akku —
+mobiler-4g-lte-router-mit-akku-616500                      # Router 1 LAN Port RJ45 Battery · Home Office Storage — 4G-Router (Gerät mit Akku)
+ladegerat-fur-elektrowerkzeug-akku-608300                  # Battery For Electric Tools Charger · Charger — 4-Schacht-Ladegeraet, Packliste «Battery charger * 1»
+schutzhulle-fur-anker-165w-powerbank-605500                # Power Bank Protecting Sleeve … · Charger — Silikonhuelle, kein Akku
+diy-qi-wireless-powerbank-kit-905920                       # Qi Wireless DIY Mobile Power Kit · Charger — «2pcs 606090 batteries (without batteries)»
+portable-2xaa-batteriebetriebene-powerbank-fur-635500      # 2xAA Battery Powered Emergency Power Bank · Home Electronic Accessories — Hülle fuer AA-Batterien, keine Li-Zelle

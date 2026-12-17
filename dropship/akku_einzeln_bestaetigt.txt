@@ -28,3 +28,5 @@ galaxy-chick-x100xbox-controller-akku-pack-276416         # Galaxy Chick X100Xbo
 magnet-akku-fur-oculus-quest-3-3s-638300                   # Magnetic Attachable Battery Accessory … Oculus Quest 3 · Batteries
 twisted-36v-4-4ah-lithium-akku-fur-fahrzeuge-dca9ce        # CJ: «Product not found» (1602001) — nicht mehr lieferbar; Titel = Lithium-Akku
 # OFFEN bis nach dem Punkte-Reset 00:00 UTC (CJ-Messung steht aus): hochleistungs-lithium-akku-wiederaufladbar-626600 (CJYD231072901AZ)
+# — dritte Welle 17.12.2026 (Folgeaufgabe 35: 181 aktive Akku-/Powerbank-Kandidaten per CJ product/query + akkuGrund v3k, dropship/AKKU-BESTAND-1712.md) —
+handheld-staubsauger-batterie-21-6-v-601500                # Handheld Vacuum Cleaner Battery Compatible With Jet75 And Jet90 · Batteries · 21.6V 4.0Ah 86.4Wh, Packliste «Battery x 1pc»
