@@ -3,7 +3,7 @@ import {
   stufe, waehle, plan, stuecke, mutation, auswerten, parseManifest, manifestZeile, ausschlussGilt,
   PRUEF_TAGS, BEWAEHRT_MIN_RATING, BEWAEHRT_MIN_ANZAHL, SCHWACH_MAX_RATING, SCHWACH_MIN_ANZAHL, LIZENZ_PLUS, ratingAus, bewaehrt, bestellteIds,
   GOOGLE_PUBLICATION, BUDGET_VARIANTEN, HARTE_GRENZE, MIN_PRODUKTE, MIN_ZEILEN, MIN_BUDGET, MAX_ABWAHL_ANTEIL, MAX_OHNE_KATEGORIE, KATEGORIE_DECKEL,
-  NACHFRAGE_TAGS, NACHFRAGE_MAX_VARIANTEN, NEGATIV_TAGS,
+  NACHFRAGE_TAGS, NACHFRAGE_MAX_VARIANTEN, NEGATIV_TAGS, MARKT_SCHUTZ_TAGS,
 } from './gmc_schaufenster.mjs';
 import { AUSSCHLUSS_TAGS } from './mengenrabatt.mjs';
 import { sperrTags } from './kanal_sperren.mjs';
@@ -484,6 +484,33 @@ pruef('Grenzen sind gesetzt', [HARTE_GRENZE > BUDGET_VARIANTEN, HARTE_GRENZE < 1
   // zahlen: Produkte, drin und Varianten je Stufe inkl. Nachfrage in Stufe 0
   const z = waehle([P({ bestellt: true, varianten: 4 }), P({ tags: ['google-behalten'], varianten: 6, ausschluss: AUS }), P({ tags: ['fortura'], varianten: 1 })], { budget: 100, katDeckel: 1 }).zahlen;
   pruef('zahlen: bewährt und Nachfrage zusammen in Stufe 0, die Nachfrage getrennt genannt', [z.produkte, z.varianten, z.nachfrage.drin, z.nachfrage.varianten], [{ 0: 2, 1: 1, 2: 0, 3: 0 }, { 0: 10, 1: 1, 2: 0, 3: 0, gesamt: 11 }, 1, 6]);
+}
+
+// --- Stufe 0 «Markt-Schutz» (17.12.2026): Tag markt-de-test wird nie abgewählt (ausser bei einem «nie»-Grund)
+{
+  const AUS = '["Shopping_ads"]';
+  pruef('Markt-Schutz: Konstante als Literal', MARKT_SCHUTZ_TAGS, ['markt-de-test']);
+  pruef('Markt-Schutz: Stufe 0 ohne Nachfrage-Merkmal', stufe(P({ tags: ['markt-de-test'] })), { stufe: 0 });
+  pruef('Markt-Schutz: auch mit Ausschlussfeld Stufe 0', stufe(P({ tags: ['markt-de-test'], ausschluss: AUS })), { stufe: 0 });
+  pruef('Markt-Schutz: Sperrtag / Prüf-Tag / schwach / Lizenz / keine Kategorie schlagen das Tag',
+    [stufe(P({ tags: ['markt-de-test', 'adult-nicht-bewerben'] })).grund, stufe(P({ tags: ['markt-de-test', 'stecker-unklar'] })).grund,
+     stufe(P({ tags: ['markt-de-test'], rating: 3.5, bewertungen: 10 })).grund, stufe(P({ tags: ['markt-de-test'], titel: 'Mickey Mouse Ballon' })).grund,
+     stufe(P({ tags: ['markt-de-test'], kategorie: null })).grund],
+    ['sperrtag', 'pruef-tag', 'schwach-bewertet', 'lizenz-titel', 'keine-google-kategorie']);
+  pruef('Markt-Schutz: Gegenprobe Schreibweisen (Stufe 3)', ['Markt-DE-Test', 'markt-de-test-x', 'markt-de', 'markt-at-entwurf'].map(t => stufe(P({ tags: [t] })).stufe), [3, 3, 3, 3]);
+  // Budget voll: geschützte Produkte bleiben drin, obwohl sie viele Varianten haben und Stufe 3 sie verdrängen würde
+  const d = P({ varianten: 50, handle: 'de', tags: ['markt-de-test'], ausschluss: AUS }), r = P({ varianten: 1, handle: 'r' });
+  const w = waehle([r, d], { budget: 50, katDeckel: 1 });
+  pruef('Markt-Schutz: im vollen Budget drin (Stufe 0), Stufe 3 geht wegen Budget', [w.drin.get(d.id), w.drin.has(r.id), w.draussen.find(x => x.id === r.id)?.grund], [0, false, 'budget']);
+  pruef('Markt-Schutz: zählt nicht gegen die Nachfrage-Obergrenze', w.zahlen.nachfrage.produkte, 0);
+  // plan: ein geschütztes Produkt auf Google steht nie in «abwaehlen»
+  const zeilen = Array.from({ length: MIN_ZEILEN }, (_, i) => P({ handle: `z${i}`, varianten: 1 }));
+  const g = P({ handle: 'geschuetzt', varianten: 30, tags: ['markt-de-test'], ausschluss: AUS });
+  const pl = plan([...zeilen, g], new Set(), { budget: 100, katDeckel: 1 });
+  pruef('Markt-Schutz: plan wählt das geschützte Produkt nicht ab', pl.abwaehlen.some(x => x.id === g.id), false);
+  pruef('Markt-Schutz: weder Sperr- noch Prüf- noch Negativ-Tag noch «nie bewerben»',
+    [MARKT_SCHUTZ_TAGS.filter(t => sperrTags([t]).length), MARKT_SCHUTZ_TAGS.filter(t => PRUEF_TAGS.test(t)), MARKT_SCHUTZ_TAGS.filter(t => NEGATIV_TAGS.test(t)), MARKT_SCHUTZ_TAGS.filter(t => AUSSCHLUSS_TAGS.includes(t))],
+    [[], [], [], []]);
 }
 
 console.log(`${ok} ok, ${fehler} Fehler`);
