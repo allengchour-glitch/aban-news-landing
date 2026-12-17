@@ -162,3 +162,30 @@ Direkt nach dem ersten `</p>` der Beschreibung (gelber Kasten): «✈️ Wichtig
 ## Rückweg
 - Sicherung: `dropship/_drohnen_hinweis_vor_1712.json` (gid → altes descriptionHtml + FR, 86 Einträge).
 - Einzeln: `python3 automation/drohnen_hinweis_1712.py --zurueck <gid>`.
+
+## PRÜFER (17.12.2026, unabhängige Nachmessung) — Urteil: KORRIGIERT
+
+**Eigene Suchwege (nicht die Titel-Suche des Bauers):** 8 Drohnen-Kollektionen per Handle (drohnen-fpv, drohnen-mit-kamera-4k,
+drohnen-mini-faltbar, drohnen-kameras, 3× drohnen-zubehoer-*, foto-drohnen-rucksaecke) = 314 aktive Produkte; dazu Shop-Suche
+nach copter/kopter, Flugzeug/Hubschrauber/Helikopter/UFO, DJI/Mavic, productType/Tags (221 Produkte) und ein Kontaktbogen
+von 75 RC-Flugspielzeugen ohne Drohnen-Wort im Titel.
+
+- Die 86 Drohnen des Bauers: alle Marke genau 1×, keine doppelt. Kein Zubehör trägt die BAZL-Marke (38/39 Zubehörteile ohne).
+- **Befund: 5 echte Drohnen fehlten**, weil der Titel kein Drohnen-Wort trägt (Bild + CJ-Text bestätigt Quadrocopter):
+  Vier-Achsen-Fernsteuerungs-Flugzeug-Spielzeug (2 Kameras, 344–381 g!) · F181 Smart Glare UFO Ferngesteuertes Fluggerät
+  (Karton «Light Drone») · Mini-Falt-Helikopter mit Kamera (Bild «PRO Quadcopter») · Ferngesteuertes Fluggerät mit
+  Hindernisvermeidung · Faltbares Fluggerät (4K, 1000 m).
+- **Behoben:** Konstante `ZUSATZ_DROHNEN` (5 gids) im Skript, `messen()` holt sie per `nodes(ids)` mit; Wache meldete danach
+  ⚠️ 5 (Exit 2) → `--scharf`: Sicherung ergänzt (jetzt 91 Einträge), 5/5 geschrieben + zurückgelesen, 0 Fehler →
+  **`--wache`: ok 91/91 (Exit 0)**.
+- Nicht ergänzt (bewusst): klassische RC-Helikopter mit Heckrotor, RC-Flugzeuge/Gleiter, Finger-Gyro-UFO — keine Drohnen im
+  Sinne des Hinweises.
+- **Live-Rücklesung 10 Seiten** (5 zufällig aus den 86, die 5 neuen): Marke genau 1×, direkt nach dem ersten `</p>`,
+  HTML-Tags balanciert (vorher wie nachher), Rest des Texts nach Entfernen des Blocks = Sicherung (normalisiert; Shopify
+  setzt nur einen Zeilenumbruch nach `<div …>`).
+- **FR:** alle 10 Proben ohne französische body_html-Übersetzung → FR-Seite zeigt den deutschen Text samt Hinweis (Bauer-Befund bestätigt).
+- **Selbsttests:** `drohnen_hinweis_1712.py --selbsttest` GRÜN (31/4/7, Mutationsprobe 7/7); `taegliche_pruefungen.py --selbsttest` OK (299).
+- **Offen:** (1) Künftige Quadrocopter mit Titel «Fluggerät/Helikopter» erkennt die Titel-Regel weiter nicht — `ZUSATZ_DROHNEN`
+  ist eine feste Liste; besser wäre eine Kollektions- oder Bildprüfung beim Import. (2) Alter Block «Vor dem Kauf» auf
+  Flugcontroller F7 + GPS-Chip (Zubehör) unverändert, wie vom Bauer gemeldet. (3) Die 5 neuen stehen in keiner Drohnen-Kollektion
+  (Kategorie-Zuordnung prüfen).

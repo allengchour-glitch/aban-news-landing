@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-17 · ✈️ BAZL-Hinweis auf allen Drohnenseiten (Betreiber «ja», Anlass Lukas/F8 ohne C-Klasse; Prüfer KORRIGIERT)
+- 91 aktive Drohnen tragen `<!-- LX-DROHNE-BAZL-1712 -->` (keine EU-Klasse C0–C4, Regeln beim BAZL prüfen, UAS.gate, ab 250 g A1/A3 + Haftpflicht); 39 Zubehörteile bewusst ohne. Prüfer fand 5 Quadrocopter ohne Drohnen-Wort im Titel («Fluggerät», «UFO», «Helikopter») → `ZUSATZ_DROHNEN` im Skript. Wache DROHNEN-HINWEIS ok 91/91 in `taegliche_pruefungen.py`. Sicherung `_drohnen_hinweis_vor_1712.json`, Bericht `dropship/DROHNEN-HINWEIS-1712.md`.
+- Lehre: Titel-Regeln übersehen Drohnen, die nicht «Drohne» heissen — Kollektion/Bild prüfen. Rechtsstand: EU 2019/947 Art. 20 — ohne C-Klasse nur Geräte, die vor dem 01.01.2024 in Verkehr kamen; Schweizer Stichtag nicht am BAZL-Original gelesen.
+- Offen: alter Block «Vor dem Kauf» (lx-drohnen-hinweis, 13.12.) steht noch auf 2 Zubehörteilen (Flugcontroller F7, GPS-Chip); FR-Fassungen gibt es keine.
+
 ## 2026-12-17 · 📣 Google Ads «Bessere Produkte 1712» als HYPD-Entwurf (Betreiber «google ads machen bessere produkte», Prüfer KORRIGIERT)
 - Gemessen: alle 4 Kampagnen pausiert/entfernt (30 T: CHF 67.82, 142 Klicks, 0 Käufe). Tracking TEILWEISE: «Kauf» empfängt seit 16.12. 19:56 UTC (= #1066) Aufrufe, Zuordnung vom 13.12. wirkt; noch nie ein Kauf nach Anzeigenklick gezählt.
 - Lehre Uhren-Test: 84 % der Kosten an Fremdmarken-Suchen (Swatch/Casio …) → Werbung nur für markenfreie Suchabsicht + Preis ≤ 1,05× Benchmark (Median Shop 1,5×) + negative Markenliste.
