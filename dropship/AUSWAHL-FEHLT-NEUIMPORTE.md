@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 21:02 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 22:05 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-14` · gemessen 845 · **267 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 224, teilweise: 26, keine: 17; Preisspanne > 2×: 52) · 1 CJ-Variante: 578 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-14` · gemessen 857 · **277 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 230, teilweise: 29, keine: 18; Preisspanne > 2×: 52) · 1 CJ-Variante: 580 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -31,6 +31,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Echtes Lederarmband für Smartwatch – Slub-Leder (`echtes-lederarmband-fur-smartwatch-slub-leder-133376`) | 42 | 42 | 9.54–10.37 | 22.90 | Green-38mm, Green-40mm, Green-41mm, Green-44mm |
 | Latex-Taillen-Trainingsgürtel (`latex-taillen-trainingsgurtel-b7251c`) | 41 | 41 | 6.79–8.65 | 25.90 | Black A-XL, Color A-M, Black-S, Black-XXS |
 | Minimalistisches Hundegeschirr mit Leine (`minimalistisches-hundegeschirr-mit-leine-230464`) | 40 | 40 | 12.1–23.3 | 37.90 | Blue-Strap Only-XS, Blue-Strap Only-S, Blue-Strap Only-M, Blue-Strap Only-L |
+| Kaschmirschal für Damen (`kaschmirschal-fur-damen-016832`) | 40 | 17 | 24.88–24.88 | 35.90 | 1 Camel, 2 Cream, 3 Purple Cashmere, 4 Milk Brown Brown |
 | Vielseitiger Wärmeschal 190 × 70 cm (`vielseitiger-warmeschal-190-70-cm-610880`) | 33 | 19 | 3.15–3.15 | 16.90 | 30 Beige-200cmx 70cm, 12 Cream White-200cmx 70cm, 27 Camel-200cmx 70cm, 13 Cloud Carbon Black-200cmx 70cm |
 | Monochrome Kaschmir-Schal mit Knoten (`monochrome-kaschmir-schal-mit-knoten-a66df8`) | 32 | 18 | 3.37–3.37 | 16.90 | Orange1style-210x70cm, Turmeric-210x70cm, Khaki-210x70cm, Light purple-210x70cm |
 | Mohiarschal für Herbst & Winter (`mohiarschal-fur-herbst-winter-831616`) | 32 | 18 | 3.05–3.05 | 16.90 | HM05 Light Blue-40x210cm, HM05 Sky Blue-40x210cm, HM05 Sapphire Blue-40x210cm, HM05 Gray-40x210cm |
@@ -48,6 +49,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Hundetransporter mit Zugseil – S bis XL (`hundetransporter-mit-zugseil-s-bis-xl-880832`) | 24 | 24 | 2.7–2.93 | 16.90 | Black-S, Black-M, Black-L, Black-XL |
 | Nylon Doppelleine für grosse Hunde (`nylon-doppelleine-fur-grosse-hunde-629100`) | 23 | 17 | 4.04–4.04 | 16.90 | Reflective Powder-1.0xX200cm, Reflective Black Powder-1.0xX200cm, Reflective Black Green-1.0xX200cm, Reflective Black Ink Blue-1.0xX200cm |
 | Heissklebestifte hitzebeständig · 10 Stück (`heissklebestifte-hitzebestandig-10-stuck-593152`) | 23 | 17 | 0.74–1.86 | 20.90 | Black-7x198mm, Blue-7x198mm, Bright color-7x198mm, Brown-7x198mm |
+| Warmer Damen-Schal aus Imitationskaschmir (`warmer-damen-schal-aus-imitationskaschmir-205760`) | 23 | 14 | 2.7–2.7 | 16.90 | SX 22 Green-135to175CM, SX 23 Rose Red-135to175CM, SX 24 Blue And Black-135to175CM, SX 25 Green Yellow-135to175CM |
 | Buchhülle aus Baumwolle · 1 Stück (`buchhulle-aus-baumwolle-1-stuck-631400`) | 22 | 18 | 2.93–2.99 | 16.90 | Green Flowers-29x8x22.5cm, Orchid Over White Background-29x8x22.5cm, White Background Pink Bow-29x8x22.5cm, Checkered Pattern-29x8x22.5cm |
 | Schreibtisch-Organizer mit Schubladen (`schreibtisch-organizer-mit-schubladen-612700`) | 21 | 17 | 3.38–6.45 | 44.90 | Style 1 Walnut Colors, Style 2 White Maple Color, Style 3 Black, Style 4KT Cat |
 | Dekorative Rose in Goldoptik (`dekorative-rose-in-goldoptik-37bf54`) | 20 | 0 | 5.83–15.49 | 40.90 | Color-3, Purple-3, Blue-3, Color-6 |
@@ -114,6 +116,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Moderne LED-Deckenlampe aus Eisen, 40 cm (`moderne-led-deckenlampe-aus-eisen-40-cm-383424`) | 8 | 8 | 16.1–23.0 | 106.90 | Black 40x5cm-Positive white light, Black 40x5cm-Warm white light, Black 40x5cm-Three tone light, Black 40x5cm-Stepless dimming |
 | Yogamatte aus NBR-Schaumstoff mit Tragenetz (`yogamatte-aus-nbr-schaumstoff-mit-tragenetz-d59ec8`) | 8 | 8 | 5.0–5.46 | 25.90 | Purple-183X61cm-No bag, Black-183cmX61cm-No bag, Purple-183X61cm-With bag, Pink-183X61cm-With bag |
 | Fadenvorhang mit Perlen (1 x 2 m) (`fadenvorhang-mit-perlen-1-x-2-m-574912`) | 8 | 8 | 3.13–3.13 | 16.90 | Black And White-1mx2m, Rose Red Pink-1mx2m, Light Yellow White-1mx2m, Champagne White-1mx2m |
+| Cashmere-Schal in Rot, Gelb, Grün, Blau, Schwarz (`cashmere-schal-in-rot-gelb-grun-blau-schwarz-756288`) | 8 | 8 | 4.13–4.13 | 16.90 | Red-170, Yellow-170, Green-170, Blue-170 |
+| Plaid-Schal mit Fransen – Regenbogen-Design (`plaid-schal-mit-fransen-regenbogen-design-764864`) | 8 | 8 | 2.59–2.59 | 16.90 | 1 Yellow Brown-185cm, 2 Gray-185cm, 3 Orange Blue-185cm, 4 Coffee-185cm |
+| Wollschal mit Krawatte – 160–165 cm × 21–24 cm (`wollschal-mit-krawatte-160-165-cm-21-24-cm-82f7c2`) | 8 | 0 | 2.48–2.48 | 16.90 | Beige-135 175CM, Light blue-135 175CM, Black-135 175CM, Ink blue-135 175CM |
 | Kaffeeerwärmer mit Glasplatte (`kaffeeerwarmer-mit-glasplatte-197376`) | 7 | 7 | 4.04–4.37 | 16.90 | 110V US version-US, Army Green-220V US, Brown black-220V US, Creamy white-220V US |
 | U-Form Memory-Schaumkissen (`u-form-memory-schaumkissen-447488`) | 7 | 7 | 2.59–2.59 | 16.90 | Cat Eye Mask Blue-30x26cm, Cat Eye Mask Brown-30x26cm, Cat Eye Mask Yellow-30x26cm, Frog Style-30x26cm |
 | Retro Glasvase mit Streifen (`retro-glasvase-mit-streifen-103040`) | 7 | 7 | 2.84–3.6 | 38.90 | Green-S, Grey-S, Grey-M, Grey-L |
@@ -127,6 +132,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Gepolstertes Stuhlkissen · 40 x 40 cm (`gepolstertes-stuhlkissen-40-x-40-cm-293184`) | 7 | 7 | 2.45–2.45 | 17.90 | A, B, C, D |
 | Weihnachtsbaumanhänger aus Holz mit Schriftzug (`weihnachtsbaumanhanger-aus-holz-mit-schriftzug-628900`) | 7 | 7 | 2.25–2.95 | 16.90 | 3 People Christmas, Deer Tree Christmas, Old Man Tree Christmas, Holiday |
 | Elefanten-Design Münzgeldbörse aus Leder (`elefanten-design-munzgeldborse-aus-leder-041408`) | 7 | 7 | 3.75–3.75 | 16.90 | Black, Orange, Khaki, Elephant Gray |
+| Cashmere Snood Cape ohne Ärmel (`cashmere-snood-cape-ohne-armel-735104`) | 7 | 7 | 4.99–4.99 | 16.90 | Khaki, Black, Grey, Camel |
 | Aufladbarer 5-D-Rasierer (`aufladbarer-5-d-rasierer-b03817`) | 6 | 6 | 10.9–11.68 | 32.90 | Golden suit-US, Gray suit-US, Blue suit-US, Gold-US |
 | Boho Kissenbezug aus Baumwolle · 45 x 45 cm (`boho-kissenbezug-aus-baumwolle-45-x-45-cm-006400`) | 6 | 6 | 5.9–11.36 | 37.90 | Bend 30 X50cm-Without Pillow Core, Bend 30 X50cm-Including Pillow Core, Egger 45 X45cm-Without Pillow Core, Egger 45 X45cm-Including Pillow Core |
 | Nagellack-Set mit 6 Farben 15 ml · 6 Stück (`nagellack-set-mit-6-farben-15-ml-6-stuck-612160`) | 6 | 6 | 8.52–8.52 | 22.90 | RHTC6 15, RHTC6 16, RHTC6 17, RHTC6 18 |
@@ -148,6 +154,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtstischdecke 2,75 m (`weihnachtstischdecke-2-75-m-094400`) | 6 | 6 | 2.71–2.73 | 16.90 | A, B, C, D |
 | HDMI-Kabel 4K, 5 m (`hdmi-kabel-4k-5-m-261e72`) | 6 | 6 | 4.29–11.76 | 25.90 | 0.5m and below, 2m, 1.5m, 5m |
 | Männeruhr 3-dimensionales Hohlrad, 47 mm, 12 mm dick (`manneruhr-3-dimensionales-hohlrad-47-mm-12-mm-231424`) | 6 | 6 | 73.23–73.23 | 92.90 | Steel Case Red Calipers, Steel Case Green Calipers, Black Red Calipers Black, Black Green Calipers Black |
+| Gestreifter Schal mit Fellkragen und Quasten (`gestreifter-schal-mit-fellkragen-und-quasten-491584`) | 6 | 6 | 6.42–6.42 | 19.90 | Wine Red-F, Black-F, Gray-F, Purple-F |
 | UV/LED-Nagellampe mit Display · 45 W · 15 Lampen (`uv-led-nagellampe-mit-display-45-w-15-lampen-64d04d`) | 5 | 1 | 5.43–8.52 | 29.90 | US SUN X5plus, Pink US, A, Pink EU |
 | Spot-Entfernungspenner mit 5-Stufen-Regelung (`spot-entfernungspenner-mit-5-stufen-regelung-f039ba`) | 5 | 0 | 10.12–13.74 | 28.90 | White, Gold, Pink, Purple |
 | Winter-Schal aus Kunstkaschmir – Khaki, Grün, Braun, Blau, Gelb (`winter-schal-aus-kunstkaschmir-khaki-grun-brau-182016`) | 5 | 5 | 4.89–4.89 | 18.90 | SY38639 Khaki-65x185cm, SY38639 Green-65x185cm, SY38639 Cameo Brown-65x185cm, SY38639 Blue-65x185cm |
@@ -204,6 +211,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Präzisionsschraubendreher-Set für Handyreparatur (`prazisionsschraubendreher-set-fur-handyreparat-893696`) | 4 | 4 | 1.21–1.46 | 16.90 | 16in1 Bagged, 16in1 Box, 20in1 Bagged, 20in1 Box |
 | Bohrer aus HSS mit Drehkopf (`bohrer-aus-hss-mit-drehkopf-894958`) | 4 | 1 | 2.6–10.41 | 48.90 | Yellow, Yellow x4, Yellow x2, Yellow x3 |
 | Schneiderschere mit Goldgriff (`schneiderschere-mit-goldgriff-ed5dff`) | 4 | 0 | 0.78–1.35 | 16.90 | Silver, Gold, Color, C Gold |
+| Dicker Winter-Schal aus Baumwolle & Leinen (`dicker-winter-schal-aus-baumwolle-leinen-351104`) | 4 | 4 | 12.3–12.3 | 21.90 | yellow brown, Blue gray, orange blue, Light Blue |
 | Flexibler faltbarer Stand – Halter für Telefon Tablet Laptop (`flexibler-faltbarer-stand-halter-fur-telefon-t-614700`) | 3 | 3 | 2.76–2.76 | 16.90 | G Black, G Orange, G Deep Cherry Color |
 | Bluetooth BBQ Thermometer – wasserdichte Fleischsonde (`bluetooth-bbq-thermometer-wasserdichte-fleisch-619400`) | 3 | 3 | 18.75–62.15 | 85.90 | 1 Probe, 2 Probes, 4 Probes |
 | 4-in-1 elektrische Rasier- und Epilator-Maschine (`4-in-1-elektrische-rasier-und-epilator-maschin-2b36de`) | 3 | 1 | 13.97–14.48 | 37.90 | Black, White, Km 296 |
@@ -273,3 +281,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nurse-Doctor-Brosche aus Messing mit Gold- und Silber (`nurse-doctor-brosche-aus-messing-mit-gold-und-b4a99f`) | 2 | 2 | 5.26–5.26 | 16.90 | Doctors, Nurse |
 | Toiletten-Bidet aus Plastik (`toiletten-bidet-aus-plastik-7097c8`) | 2 | 0 | 5.51–6.96 | 18.90 | American Standard, Asia |
 | Hollow Sports Luminous Herren-Uhr (`hollow-sports-luminous-herren-uhr-605700`) | 2 | 2 | 4.11–4.11 | 16.90 | Black 1, Rose Gold 2 |
+| Geometrischer Seidenschal 180×90 cm (`geometrischer-seidenschal-180-90-cm-7bdbdc`) | 2 | 1 | 2.73–2.73 | 16.90 | Army Green, Khaki |
+| Quadratischer Schal aus Twill-Seide (`quadratischer-schal-aus-twill-seide-904640`) | 2 | 2 | 3.02–3.02 | 16.90 | Black-90cm  90cm, White-90cm  90cm |
