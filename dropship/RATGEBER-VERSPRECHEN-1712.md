@@ -67,12 +67,18 @@ Danach habe ich jede geplante Änderung als Vorher/Nachher-Ausschnitt gelesen. D
 - **Aussagen ohne Produktlink:** Zum Beispiel «Slim Wallet aus Echtleder» mit Link auf die Kollektion `portemonnaie`, oder FAQ-Antworten, die «unser» Produkt beschreiben. Ohne Link gibt es kein Beleg-Produkt. Die Wache meldet sie nicht.
 - WELCOME10 ist im Shop «einmal pro Kunde» und nicht «nur erste Bestellung». Die Texte sagen «erste Bestellung». Das ist strenger als der Code und deshalb kein Kaufhindernis. Belassen.
 
+## Unabhängige Prüfung 17.12. (Nachtrag)
+
+- Live zurückgelesen: alle 13 Artikel der Sicherung, DE + 4× FR. Jede Änderung ist im Produkt belegt (Retro-Brille: «UV-Schutz», Kunststoff, 6 Varianten, 16.90; Quarzuhr 626700: Gehäuse Legierung, Edelstahlarmband; Uhr 412224: Saphirglas, 316L, japanisches Quarzwerk, spritzwassergeschützt; Sportuhr 608000: Titel ohne «wasserdicht»). WELCOME10 ist ACTIVE, 10 %, bis 31.12.2027. HTML ist überall balanciert, JSON-LD parst, FR `outdated: false`.
+- Behoben: «IP67/IP68» (zwei Ziffern: Staub + Wasser) erkannte die Regel weder im Artikel noch im Produkt. Jetzt gilt `IP[X0-6]?n` in ANSPRUCH, WASSER_JA und WASSER_WERT. Dazu kamen 6 Kanarien, darunter IP67/IP68, ein inaktives Produkt (nur Grenzfall), der `<code>`-Tag und ein Ersatzsatz nur bei gültigem WELCOME10. Danach: `--wache` ok, 32 statt 31 Produkte (Smartwatch 911616: IP67 belegt).
+- **Offen, ausserhalb der Code-Regel:** In 6 Artikeln (7 Felder) steht «ab 2 Artikeln automatisch 10 % Rabatt». Der automatische Rabatt «Bundle: 2+ Artikel -10%» ist seit 27.10.2026 EXPIRED. Aktiv sind nur noch 5 %/10 % auf die Kollektion `mengenrabatt-ab-2-stueck`. Betroffen: manner-geschenke-unter-50 (DE+FR), 5-minuten-morgen-routine, ultimative-self-care-routine, welcher-aroma-diffuser (+ JSON-LD), 10-wellness-geschenke (+ JSON-LD), wellness-routine-100-chf.
+
 ## Aufruf
 
 ```
 python3 automation/ratgeber_versprechen_wache.py              # Trockenlauf
 SCHARF=1 python3 automation/ratgeber_versprechen_wache.py     # schreibt DE + FR (Sicherung vorher)
 python3 automation/ratgeber_versprechen_wache.py --wache      # eine Zeile, Exit 0/2/3
-python3 automation/ratgeber_versprechen_wache.py --selbsttest # 47 Kanarien + Mutationsprobe
+python3 automation/ratgeber_versprechen_wache.py --selbsttest # 53 Kanarien + Mutationsprobe
 ```
 Eingetragen in `tools/taegliche_pruefungen.py`: RATGEBER-VERSPRECHEN-TEST (`--selbsttest`) und RATGEBER-VERSPRECHEN (`--wache`).

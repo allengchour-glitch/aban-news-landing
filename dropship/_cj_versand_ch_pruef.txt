@@ -21967,3 +21967,14 @@ lordosenstutzkissen-fur-erholsamen-schlaf-613700	2608090513031614300	1	26.51	ok	
 versteckte-leckerlis-624500	2411170639051624700	16	6.17	ok	landeseite
 kauspielzeug-612700	2411160806091613000	16	11.46	ok	landeseite
 saugtier-spielzeug-612400	2411030956501612600	16	7.43	ok	landeseite
+minz-trauben-katzenspielzeug-zum-zahnen-624200	2410170132421624600	0	-	KEINE CH-Option → DRAFT	landeseite
+edelstahl-fruhstucksbecher-mit-deckel-609500	2608090253091601100	16	9.91	ok	landeseite
+farbwechselnde-abdeck-foundation-634900	2608090511051635600	3	5.79	ok	landeseite
+feuchtigkeitsspendender-lipgloss-635100	2608090704431635700	3	5.74	ok	landeseite
+falsche-wimpern-3d-607200	2608090339361608000	16	5.67	ok	landeseite
+platform-stiefel-628800	2607180543371622300	16	18.66	ok	landeseite
+chunky-heel-boots-mit-seitenreissverschluss-611200	2607111129501611800	16	22.61	ok	landeseite
+franzoesische-sandalen-608000	2607070450411608600	16	16.09	ok	landeseite
+vintage-western-boots-mit-stickerei-616600	2606290606061617200	16	13.43	ok	landeseite
+atmungsaktive-herren-casual-mesh-schuhe-627600	2608090443261620200	16	11.61	ok	landeseite
+vielseitige-vintage-casual-herrenschuhe-637700	2608090433091638600	16	13.43	ok	landeseite

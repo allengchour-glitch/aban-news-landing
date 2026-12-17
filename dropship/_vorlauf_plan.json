@@ -2949,12 +2949,12 @@
    "basis_utc": "2026-12-24T07:05:00Z",
    "format": "tiktok",
    "grund": "Vorrat leer (07:10 UTC)",
-   "letzter_versuch": "2026-12-17T07:09:56Z",
+   "letzter_versuch": "2026-12-17T07:25:58Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T07:09:56Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-17T07:25:58Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-24T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
@@ -3254,10 +3254,10 @@
   "youtube-20261218T1505": {
    "basis_utc": "2026-12-18T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (07:09 UTC)",
-   "letzter_versuch": "2026-12-17T07:09:48Z",
+   "grund": "Vorrat leer (07:25 UTC)",
+   "letzter_versuch": "2026-12-17T07:25:50Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T07:09:48Z",
+   "reserviert_um": "2026-12-17T07:25:50Z",
    "status": "offen",
    "termin_utc": "2026-12-18T15:05:00Z",
    "versuche": 0
@@ -3351,6 +3351,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T07:10:45Z",
+ "stand": "2026-12-17T07:25:58Z",
  "version": 1
 }
