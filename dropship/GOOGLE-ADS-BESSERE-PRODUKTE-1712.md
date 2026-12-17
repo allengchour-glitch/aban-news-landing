@@ -114,3 +114,9 @@ Mengenrabatt 10 % ab 2 Stück (Tag `mengenrabatt-a`: Katze, Wickel) senkt die Ma
 **Risiko-Klassen (GEMESSEN Texte):** keine Klinge/Erotik/Kostüm/Lizenz/Drohne. Wickel-Text ohne Heilversprechen (Rizinusöl nicht enthalten). Smartwatches/Tracker haben eingebaute Akkus (kein Einzel-Akku, `akku_einzeln_wache` betrifft sie nicht; Damen-SW hatte einen Kauf). **Mangel Landeseite Senioren-SW:** Text nennt «30W-Kamera» (offensichtlich falsch) → vor dem Einschalten Text korrigieren oder Produkt in Schritt 2 weglassen.
 
 **Kein neuer Entwurf nötig:** kein Produkt ist untauglich; die Korrekturen betreffen Schritt 2 (Gebote) und das Einschalt-Tor.
+
+## 8. Entwürfe Schritt 2 + 3 (17.12.2026, ~21:20 UTC) — nur `validated`, nichts freigegeben, nichts eingeschaltet
+- Feed-Präfix ist `shopify_ZZ_` (nicht `shopify_CH_`), per GAQL `shopping_product` (de) gegengelesen; alle 40 IDs vorhanden.
+- **Produktgruppen: `ns7c551mjz3h83krdcxzeb3yj98m9v6w`** (43 Operationen, validiert, expiresAt 2026-12-18T21:19:34Z). Anzeigengruppe 203238801735: «All products» 0.01 → Unterteilung item_id, 40 Einheiten mit Prüfer-Geboten (Katze 15× 0.37, Ladestation 0.36, Cargo 5× 0.34, Damen-SW 2× 0.35, Wickel-Set 8× 0.18, Plüsch 0.20, Epoxid 0.22, Fitness 6× 0.23, Senioren-SW 0.27), «Alles andere» ausgeschlossen.
+- **Negativliste «Marken Ausschluesse 1712»: `ns71zzgcztjpm8gh8jzdfbkad58m8n4c`** (20 Operationen, expiresAt 2026-12-18T21:20:28Z): 18 Begriffe PHRASE (apple, samsung, garmin, fitbit, xiaomi, huawei, anker, belkin, julius k9, hurtta, swatch, casio, amazon, temu, shein, galaxus, digitec, brack), an Kampagne 24637553211 gehängt.
+- Offen vor dem Einschalten: Senioren-SW-Text («30W-Kamera», Prüfer §7) prüfen; Tor §4 (Testkauf mit gclid) gilt weiter.

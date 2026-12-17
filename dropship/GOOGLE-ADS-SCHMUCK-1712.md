@@ -197,3 +197,9 @@ Bei der Anlage auf Doppel-Treffer achten:
 1. Kampagne bleibt PAUSIERT. Einschalten erst nach Tor §4 (Produktfilter 37 IDs zurückgelesen, Negativliste angewendet, Testkauf mit gclid, Lieferbarkeit #3/#6/#8 gemessen).
 2. Die Frist «18.12. 21:14 UTC» ist gegenstandslos (Entwurf ist angewendet).
 3. Falschversprechen zum Korrigieren (nicht vom Prüfer geändert): #4 «personalisierbare Buchstaben», #5 Titel «Kreuzanhänger», #10 «Armband» statt Set, #2 «Silber»/Variantennamen, #12 «Tierkreiszeichen», #1 «Mutterschale».
+
+## E. Entwürfe Schritt 2 + 3 (17.12.2026, ~21:25 UTC) — nur `validated`, nichts freigegeben, nichts eingeschaltet
+- Feed-Präfix `shopify_ZZ_` per GAQL `shopping_product` (de) gegengelesen; alle 37 Prüfer-IDs vorhanden.
+- Erster Produktgruppen-Entwurf `ns7dmkve39t2xrp533e6z0h9a98m9twm` (37 IDs) **ersetzt** durch **`ns7cb4jzcp3x710by1asgy6e0x8m9fvs`** (38 Operationen, 35 IDs, expiresAt ≈ 2026-12-18 21:25 UTC): ohne #1 Perlmutt-Halskette, weil die Bilder eine Markennachahmung mit BVLGARI-Schachteln zeigen (Google-Richtlinie gefälschte Waren). Gebote: #3 0.28, #6 0.26, #7 2× 0.25, #8 0.25, #9 5× 0.25, #11 11× 0.23, #12 14× 0.25; «Alles andere» ausgeschlossen.
+- **Negativliste «Schmuck Ausschluesse 1712»: `ns74wt2n52xkm2nfm4d5fwsz218m9hkp`** (26 Operationen, expiresAt 2026-12-18T21:20:17Z): 24 Begriffe PHRASE (pandora, swarovski, thomas sabo, tiffany, cartier, bvlgari, fossil, michael kors, paul hewitt, pilgrim, christ, bucherer, amazon, temu, shein, wish, echtgold, 750, 585, 18k, diamant, ehering, verlobungsring, heilstein), an Kampagne 24648692050 gehängt.
+- Textkorrekturen der Schmuckprodukte: `dropship/SCHMUCK-TEXTE-1712.md`.

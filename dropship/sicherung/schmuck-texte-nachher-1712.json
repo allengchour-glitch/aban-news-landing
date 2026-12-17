@@ -1,0 +1,694 @@
+{
+ "data": {
+  "nodes": [
+   {
+    "id": "gid://shopify/Product/15517582492033",
+    "title": "Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester",
+    "handle": "armband-hohles-herz-mit-zirkonia-630600",
+    "descriptionHtml": "<p><strong>Gravur:</strong> Das Armband trägt die feste englische Gravur «Thank you for being my Unbiological Sister» — ein Geschenk für die beste Freundin, die wie eine Schwester ist. Der Text ist Teil des Schmuckstücks und nicht änderbar. Eine eigene Gravur oder die Wahl der Steinfarben ist bei uns nicht möglich; die Bilder zeigen auch andere Gravuren und Steinfarben derselben Serie.</p><p>Entdecke unser exklusives Armband, das Eleganz und Individualität perfekt vereint. Das filigrane Design mit hohlem Herz-Motiv ist ein echter Blickfang und passt zu jedem Anlass. Ob im Alltag oder zu besonderen Anlässen, dieses Armband verleiht deinem Outfit eine besondere Note.</p><p>Das Armband ist aus hochwertigem Kupfer gefertigt und wurde sorgfältig galvanisiert, um eine langanhaltende Brillanz zu gewährleisten. In den beiden offenen Herzen sitzt je ein funkelnder Zirkonia-Stein. Ein ideales Geschenk für deine Liebsten oder eine stilvolle Ergänzung für deine eigene Schmucksammlung.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gefertigt aus robustem Kupfer</li>\n<li>Veredelt durch Galvanisierung</li>\n<li>Stahlfarben für zeitlose Eleganz</li>\n<li>Je ein Zirkonia-Stein in den zwei Herzen</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+    "seo": {
+     "title": "Armband «Hohles Herz» mit Zirkonia | LuxeStyle CH",
+     "description": "Armband «Hohles Herz» mit Zirkonia – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+    },
+    "options": [
+     {
+      "id": "gid://shopify/ProductOption/17965731676545",
+      "name": "Title",
+      "optionValues": [
+       {
+        "id": "gid://shopify/ProductOptionValue/12482070053249",
+        "name": "Default Title"
+       }
+      ]
+     }
+    ],
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/56181714715009",
+       "title": "Default Title",
+       "sku": "CJ-2601221030441630600",
+       "price": "26.90"
+      }
+     ]
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70686402380161",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/17cada6c-9e97-4f46-8f9c-f49cbee68a87.jpg?v=1787798340",
+        "altText": "Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70686402445697",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f8ae3a42-ae4c-4fde-8ca5-74111fa91cb9.jpg?v=1787798342",
+        "altText": "Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester – Bild 2 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70686402478465",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7da32e29-8979-457c-b388-606b8eb4859b.jpg?v=1787798342",
+        "altText": "Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester – Bild 3 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70686402511233",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/640a12a8-4d3c-4a69-b258-e7ae4935e600.jpg?v=1787798342",
+        "altText": "Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester – Bild 4 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70686402544001",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ff16dcb8-f14a-4ce3-a9c4-5ccf2bab5950.jpg?v=1787798342",
+        "altText": "Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester – Bild 5 | LuxeStyle"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/Product/15448899551617",
+    "title": "Halskette mit geometrischen Zirkonia-Anhängern",
+    "handle": "halskette-mit-zirkonia-kreuzanhanger-624578",
+    "descriptionHtml": "<p>Diese vielseitige Halskette für Damen ist ein echter Blickfang. Die lange Gliederkette aus hochwertigem Edelstahl schmiegt sich elegant an dein Dekolleté und betont stilvoll dein Schlüsselbein. Das geometrische Design mit kleinen Anhängern und funkelnden Zirkonia-Steinen (kein Kreuz) verleiht jedem Outfit eine besondere Note, egal ob im Alltag oder zu festlichen Anlässen. Ein Must-have für jede Schmucksammlung, das sich mühelos kombinieren lässt und deinem Look eine moderne Eleganz verleiht.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Geometrisches Design mit Zirkonia</li>\n<li>Lange Kette aus Edelstahl</li>\n<li>Vielseitig kombinierbar</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+    "seo": {
+     "title": "Halskette mit geometrischen Zirkonia-Anhängern | LuxeStyle CH",
+     "description": "Halskette aus Edelstahl mit kleinen geometrischen Zirkonia-Anhängern bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+    },
+    "options": [
+     {
+      "id": "gid://shopify/ProductOption/17880421204353",
+      "name": "Ausführung",
+      "optionValues": [
+       {
+        "id": "gid://shopify/ProductOptionValue/12311163732353",
+        "name": "Modell 1"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/12311163765121",
+        "name": "Modell 2"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/12311163797889",
+        "name": "Modell 3"
+       }
+      ]
+     }
+    ],
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/56064959873409",
+       "title": "Modell 1",
+       "sku": "CJ-CJLX296512501AZ",
+       "price": "31.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/56064959906177",
+       "title": "Modell 2",
+       "sku": "CJ-CJLX296512502BY",
+       "price": "31.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/56064959938945",
+       "title": "Modell 3",
+       "sku": "CJ-CJLX296512503CX",
+       "price": "31.90"
+      }
+     ]
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/69862028968321",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/eea72484-1252-4e8a-bcd1-d891ac662e8b.jpg?v=1783191879",
+        "altText": "Halskette mit geometrischen Zirkonia-Anhängern"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69862029033857",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/132ed2b8-354f-451d-8e5e-0101a24a77f8.jpg?v=1783191879",
+        "altText": "Halskette mit geometrischen Zirkonia-Anhängern – Ansicht 2"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69862029066625",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b99264e0-b16a-40e6-8f4f-8e993307d4b3.jpg?v=1783191879",
+        "altText": "Halskette mit geometrischen Zirkonia-Anhängern – Ansicht 3"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69862029099393",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e0487b40-a6d4-4d31-af42-ec858d366a3b.jpg?v=1783191878",
+        "altText": "Halskette mit geometrischen Zirkonia-Anhängern – Ansicht 4"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69862029132161",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/750a0d4b-ec8e-48ff-b1d4-59d21456c56e.jpg?v=1783191879",
+        "altText": "Halskette mit geometrischen Zirkonia-Anhängern – Ansicht 5"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69862029164929",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/79ccf56d-43cd-4813-a32b-ed7db32cfd71.jpg?v=1783191879",
+        "altText": "Halskette mit geometrischen Zirkonia-Anhängern – Ansicht 6"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69862029197697",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/867c036c-daa8-4f8f-9c2f-9e7a8188e1e9.jpg?v=1783191879",
+        "altText": "Halskette mit geometrischen Zirkonia-Anhängern – Ansicht 7"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69862029230465",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3e9cc287-cde7-4128-87c7-574754da9ca7.jpg?v=1783191878",
+        "altText": "Halskette mit geometrischen Zirkonia-Anhängern – Ansicht 8"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/Product/15510336536961",
+    "title": "Tennis-Set für Herren: Halskette + Armband mit Zirkonia, 3 mm",
+    "handle": "herrenarmband-mit-zirkonia-3mm-603200",
+    "descriptionHtml": "<!-- ls-var-v1 --><p><strong>Lieferumfang:</strong> ein Set aus Tennis-Halskette und Tennis-Armband (je 3 mm breit). Die Länge der Halskette (46, 51 oder 56 cm) und des Armbands (18 oder 20 cm) wählst du oben.</p><p>Dieses elegante Herren-Set kombiniert stilvolles Design mit hochwertigen Materialien. Halskette und Armband sind mit funkelnden AAA-Zirkonia-Steinen besetzt, die im Mikro-Inlay-Verfahren präzise eingefasst wurden. Es ist eine ideale Wahl für Männer, die ein dezentes, aber dennoch luxuriöses Accessoire suchen, das zu verschiedenen Anlässen getragen werden kann. Die sorgfältige Verarbeitung und die edle Beschichtung machen es zu einem langlebigen Begleiter.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Material: AAA Zirkonia und umweltfreundliches Kupfer</li>\n<li>Verfahren: Mikro-Inlay und Vergoldung oder Platinierung</li>\n<li>Set: Halskette + Armband, je 3 mm breit</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+    "seo": {
+     "title": "Tennis-Set Herren: Halskette + Armband, Zirkonia 3 mm | LuxeStyle CH",
+     "description": "Set aus Tennis-Halskette und Tennis-Armband mit Zirkonia, 3 mm, Längen wählbar – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+    },
+    "options": [
+     {
+      "id": "gid://shopify/ProductOption/17957658493313",
+      "name": "Länge Halskette",
+      "optionValues": [
+       {
+        "id": "gid://shopify/ProductOptionValue/58624875594119",
+        "name": "18 Zoll (46 cm)"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624875626887",
+        "name": "20 Zoll (51 cm)"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624875659655",
+        "name": "22 Zoll (56 cm)"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/ProductOption/19621041996167",
+      "name": "Länge Armband",
+      "optionValues": [
+       {
+        "id": "gid://shopify/ProductOptionValue/58624875692423",
+        "name": "7 Zoll (18 cm)"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624875725191",
+        "name": "8 Zoll (20 cm)"
+       }
+      ]
+     }
+    ],
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/67801603080583",
+       "title": "18 Zoll (46 cm) / 7 Zoll (18 cm)",
+       "sku": "CJSL275199301AZ",
+       "price": "36.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801603113351",
+       "title": "20 Zoll (51 cm) / 7 Zoll (18 cm)",
+       "sku": "CJSL275199302BY",
+       "price": "38.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801603146119",
+       "title": "22 Zoll (56 cm) / 7 Zoll (18 cm)",
+       "sku": "CJSL275199303CX",
+       "price": "39.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801603178887",
+       "title": "18 Zoll (46 cm) / 8 Zoll (20 cm)",
+       "sku": "CJSL275199304DW",
+       "price": "37.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801603211655",
+       "title": "20 Zoll (51 cm) / 8 Zoll (20 cm)",
+       "sku": "CJSL275199305EV",
+       "price": "38.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801603244423",
+       "title": "22 Zoll (56 cm) / 8 Zoll (20 cm)",
+       "sku": "CJSL275199306FU",
+       "price": "40.90"
+      }
+     ]
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70634673406337",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/70f7ee81-5966-4297-9e1c-2a9719b8ae63.jpg?v=1787458330",
+        "altText": "Tennis-Set für Herren: Halskette + Armband mit Zirkonia, 3 mm | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70634673439105",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d541843b-7f5b-489e-a43b-2cecfece440c.jpg?v=1787458330",
+        "altText": "Tennis-Set für Herren: Halskette + Armband mit Zirkonia, 3 mm – Bild 2 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70634673471873",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2ed3282b-0e91-4b3c-bc49-b6b116e03ec8.jpg?v=1787458331",
+        "altText": "Tennis-Set für Herren: Halskette + Armband mit Zirkonia, 3 mm – Bild 3 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70634673504641",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b2f44b58-a0e6-4078-afb8-fa1dd5569518.jpg?v=1787458330",
+        "altText": "Tennis-Set für Herren: Halskette + Armband mit Zirkonia, 3 mm – Bild 4 | LuxeStyle"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/Product/15521489846657",
+    "title": "Moissanite Armband mit Kreis-Design (Silber)",
+    "handle": "moissanite-armband-mit-kreis-design-silber-601800",
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses stilvolle Armband mit einzigartigem Nischen-Design ist ein echter Hingucker. Das Material ist laut Lieferant Silber. Rundum sind Moissanite-Steine eingefasst, je nach Ausführung 3 mm oder 4 mm gross. Das geometrische Muster mit kreisförmigen Elementen verleiht dem Armband eine moderne und zugleich zeitlose Ästhetik. Es ist die perfekte Ergänzung für jedes Outfit, ob im Büro oder in der Freizeit, und unterstreicht einen eleganten, neutralen Stil. Ein ideales Accessoire für die modebewusste Frau, die Wert auf subtilen Luxus legt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Geometrisches Design mit kreisförmigen Elementen</li>\n<li>Moissanite-Steine, wählbar 3 mm oder 4 mm</li>\n<li>Material laut Lieferant: Silber</li>\n<li>Länge von 16.5 cm</li>\n<li>Vielseitig kombinierbar für Büro und Freizeit</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+    "seo": {
+     "title": "Moissanite Armband mit Kreis-Design (Silber) | LuxeStyle CH",
+     "description": "Armband mit Kreis-Design und rundum eingefassten Moissanite-Steinen, 3 oder 4 mm, Länge 16.5 cm."
+    },
+    "options": [
+     {
+      "id": "gid://shopify/ProductOption/17970476155265",
+      "name": "Steingrösse",
+      "optionValues": [
+       {
+        "id": "gid://shopify/ProductOptionValue/58624821625223",
+        "name": "3 mm Steine"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624821657991",
+        "name": "4 mm Steine"
+       }
+      ]
+     }
+    ],
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/67801588662663",
+       "title": "3 mm Steine",
+       "sku": "CJSL271760601AZ",
+       "price": "71.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801588695431",
+       "title": "4 mm Steine",
+       "sku": "CJSL271760602BY",
+       "price": "86.90"
+      }
+     ]
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70735170503041",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ebcf3476-f619-4666-9c59-ae4d188b99d5.jpg?v=1788171333",
+        "altText": "Moissanite Armband mit Kreis-Design (Silber) | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70735170601345",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/aa25a66e-4376-4b51-b2de-804b374b387f.jpg?v=1788171334",
+        "altText": "Moissanite Armband mit Kreis-Design (Silber) – Bild 2 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70735170634113",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6ca6eb9b-65df-4c4e-a5fb-e1521ddae766.jpg?v=1788171335",
+        "altText": "Moissanite Armband mit Kreis-Design (Silber) – Bild 3 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70735170666881",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/59e30645-3267-4955-a1c0-95096af83156.jpg?v=1788171334",
+        "altText": "Moissanite Armband mit Kreis-Design (Silber) – Bild 4 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70735170699649",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b925fe1c-6498-4d42-8029-49703bdb5291.jpg?v=1788171335",
+        "altText": "Moissanite Armband mit Kreis-Design (Silber) – Bild 5 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70735170732417",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/641fe497-868d-4a22-89aa-8a1c53e96aef.jpg?v=1788171334",
+        "altText": "Moissanite Armband mit Kreis-Design (Silber) – Bild 6 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/77843003376007",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/aa25a66e-4376-4b51-b2de-804b374b387f_4aaf0996-b1c7-4384-898b-4fcaf9847271.jpg?v=1793129282",
+        "altText": "Moissanite Armband mit Kreis-Design (Silber) – Bild 1 | LuxeStyle"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/Product/15497421062529",
+    "title": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen",
+    "handle": "kubanische-gliederkette-616500",
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Diese hochwertige kubanische Gliederkette ist ein vielseitiges Accessoire für Damen und Herren. Sie ist in Gold und Silber erhältlich und verleiht jedem Outfit einen Hauch von Luxus. Zwischen den Gliedern sitzen Schmetterlinge aus funkelnden Zirkonia-Steinen, was ihr eine einzigartige Note verleiht. Das Material ist eine Kupferlegierung (Messing).</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in Gold und Silber.</li>\n<li>Unisex-Design.</li>\n<li>Gefertigt aus Kupferlegierung (Messing).</li>\n<li>Verfügbar als Armband (7 oder 8 Zoll) oder Halskette (16, 18, 20, 22 oder 24 Zoll).</li>\n<li>Schmetterlinge mit Zirkonia-Steinen zwischen den Gliedern.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+    "seo": {
+     "title": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen | LuxeStyle CH",
+     "description": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen, als Armband oder Halskette, Gold oder Silber – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+    },
+    "options": [
+     {
+      "id": "gid://shopify/ProductOption/17942419538305",
+      "name": "Farbe",
+      "optionValues": [
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899187079",
+        "name": "Gold"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899219847",
+        "name": "Silber"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/ProductOption/19621045338503",
+      "name": "Ausführung",
+      "optionValues": [
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899252615",
+        "name": "7 Zoll"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899285383",
+        "name": "8 Zoll"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899318151",
+        "name": "16 Zoll"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899350919",
+        "name": "18 Zoll"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899383687",
+        "name": "20 Zoll"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899416455",
+        "name": "22 Zoll"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624899449223",
+        "name": "24 Zoll"
+       }
+      ]
+     }
+    ],
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/67801634734471",
+       "title": "Gold / 7 Zoll",
+       "sku": "CJLX291794201AZ",
+       "price": "30.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801634767239",
+       "title": "Gold / 8 Zoll",
+       "sku": "CJLX291794202BY",
+       "price": "33.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801634800007",
+       "title": "Gold / 16 Zoll",
+       "sku": "CJLX291794203CX",
+       "price": "44.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801634832775",
+       "title": "Gold / 18 Zoll",
+       "sku": "CJLX291794204DW",
+       "price": "47.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801634865543",
+       "title": "Gold / 20 Zoll",
+       "sku": "CJLX291794205EV",
+       "price": "50.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801634898311",
+       "title": "Gold / 22 Zoll",
+       "sku": "CJLX291794206FU",
+       "price": "52.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801634931079",
+       "title": "Gold / 24 Zoll",
+       "sku": "CJLX291794207GT",
+       "price": "55.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801634963847",
+       "title": "Silber / 7 Zoll",
+       "sku": "CJLX291794208HS",
+       "price": "30.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801634996615",
+       "title": "Silber / 8 Zoll",
+       "sku": "CJLX291794209IR",
+       "price": "33.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801635029383",
+       "title": "Silber / 16 Zoll",
+       "sku": "CJLX291794210JQ",
+       "price": "44.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801635062151",
+       "title": "Silber / 18 Zoll",
+       "sku": "CJLX291794211KP",
+       "price": "47.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801635094919",
+       "title": "Silber / 20 Zoll",
+       "sku": "CJLX291794212LO",
+       "price": "50.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801635127687",
+       "title": "Silber / 22 Zoll",
+       "sku": "CJLX291794213MN",
+       "price": "52.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801635160455",
+       "title": "Silber / 24 Zoll",
+       "sku": "CJLX291794214NM",
+       "price": "55.90"
+      }
+     ]
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70523085881729",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4d30d852-cab7-4da0-8b33-19ba5412db99.jpg?v=1786668897",
+        "altText": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen – Bild 1 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70523085914497",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7777ffc6-6e2b-4562-87d4-8966dfcfb467.jpg?v=1786668898",
+        "altText": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen – Bild 2 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70523085947265",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/760666ba-bbd8-4c3a-9f29-0a73d3a6acf0.jpg?v=1786668897",
+        "altText": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen – Bild 3 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70523085980033",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ad1e2a4a-0237-485a-95b2-00bb16cf0dd8.jpg?v=1786668897",
+        "altText": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen – Bild 4 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70523086012801",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8013274f-e265-490a-b443-cbbed1405ec5.jpg?v=1786668897",
+        "altText": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen – Bild 5 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/70523086045569",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bfcc5ce3-9711-4d54-be33-71d3ebc88a7a.jpg?v=1786668897",
+        "altText": "Kubanische Gliederkette mit Zirkonia-Schmetterlingen – Bild 6 | LuxeStyle"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/Product/15449595183489",
+    "title": "Halskette mit Perlmutt-Fächeranhänger",
+    "handle": "luxuriose-perlen-halskette-865922",
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Diese Halskette trägt einen fächerförmigen Anhänger aus Perlmutt (weiss oder rot) mit einem kleinen funkelnden Stein. Sie besticht durch ihre elegante, leichte Ausführung. Die Kette ist ein perfektes Accessoire für Frauen, die Wert auf exquisiten Schmuck legen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Anhänger aus Perlmutt, weiss oder rot</li>\n<li>Trendiges Design für den modernen Geschmack</li>\n<li>Feines Detail für einen luxuriösen Look</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 35 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+    "seo": {
+     "title": "Halskette mit Perlmutt-Fächeranhänger | LuxeStyle CH",
+     "description": "Halskette mit fächerförmigem Perlmutt-Anhänger, weiss oder rot, bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+    },
+    "options": [
+     {
+      "id": "gid://shopify/ProductOption/17881293816193",
+      "name": "Modell",
+      "optionValues": [
+       {
+        "id": "gid://shopify/ProductOptionValue/58624621314439",
+        "name": "Weiss Perlmutt"
+       },
+       {
+        "id": "gid://shopify/ProductOptionValue/58624621347207",
+        "name": "Rot Perlmutt"
+       }
+      ]
+     }
+    ],
+    "variants": {
+     "nodes": [
+      {
+       "id": "gid://shopify/ProductVariant/67801370558855",
+       "title": "Weiss Perlmutt",
+       "sku": "CJLX296902601AZ",
+       "price": "59.90"
+      },
+      {
+       "id": "gid://shopify/ProductVariant/67801370591623",
+       "title": "Rot Perlmutt",
+       "sku": "CJLX296902602BY",
+       "price": "59.90"
+      }
+     ]
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/69875724878209",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e7423212-2a58-4ea9-b5f5-177310e1e379.jpg?v=1783328675",
+        "altText": "Halskette mit Perlmutt-Fächeranhänger – Bild 1 | LuxeStyle"
+       }
+      },
+      {},
+      {
+       "id": "gid://shopify/MediaImage/69875724910977",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1637e276-48e4-4fcf-9d86-5a8705d1af0c.jpg?v=1783328676",
+        "altText": "Halskette mit Perlmutt-Fächeranhänger – Bild 2 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69875724943745",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/418d9710-2e5b-4e58-805a-40bd0cfa57d4.jpg?v=1783328676",
+        "altText": "Halskette mit Perlmutt-Fächeranhänger – Bild 3 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69875724976513",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/12045f15-f6a8-473d-9cea-7aea20b23938.jpg?v=1783328676",
+        "altText": "Halskette mit Perlmutt-Fächeranhänger – Bild 4 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69875725009281",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d3fb1686-63e6-4780-b98f-eea3fe94cb5f.jpg?v=1783328675",
+        "altText": "Halskette mit Perlmutt-Fächeranhänger – Bild 5 | LuxeStyle"
+       }
+      },
+      {
+       "id": "gid://shopify/MediaImage/69875725042049",
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5cd1112f-d62b-4dea-8653-8cc39ea5ff1d.jpg?v=1783328676",
+        "altText": "Halskette mit Perlmutt-Fächeranhänger – Bild 6 | LuxeStyle"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "extensions": {
+  "cost": {
+   "requestedQueryCost": 22,
+   "actualQueryCost": 22,
+   "throttleStatus": {
+    "maximumAvailable": 2000.0,
+    "currentlyAvailable": 1978,
+    "restoreRate": 100.0
+   }
+  }
+ }
+}
