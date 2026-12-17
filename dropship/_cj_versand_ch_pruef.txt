@@ -23041,3 +23041,13 @@ weltraumrakete-bausteine-fur-kinder-621000	2512020831041621200	16	19.98	ok	lande
 flying-woven-mesh-madchen-sneakers-518272	1377467543412936704	16	9.29	ok	landeseite
 ww2-militar-bausteine-fur-kinder-632100	2512020245201632300	16	8.54	ok	landeseite
 elektrischer-knoblauchhacker-mit-grossem-fassu-606400	2507120800151606700	7	15.85	ok	landeseite
+f-22-militarjet-klemmbausteine-1837-teile-616600	2511270318251616800	11	34.29	ok	landeseite
+ultraleichter-titan-ofenkopf-brs-3000t-623100	2507120600481624000	16	5.02	ok	landeseite
+panzer-bausteine-zum-zusammenbauen-624600	2511260334131624800	16	21.65	ok	landeseite
+rx-008-metall-schleifgerat-mit-festem-winkel-625200	2412220203191625700	16	21.04	ok	landeseite
+grosser-multifunktionaler-smarter-backofen-628200	2507110645131628400	3	47.48	ok	landeseite
+vielseitiger-kleiner-rucksack-fur-madchen-602000	2412260254191602100	16	9.29	ok	landeseite
+aroma-diffuser-mit-holzmaserung-und-7-farben-946944	1435196948188631040	7	7.36	ok	landeseite
+sushi-set-fur-zuhause-24-teilig-611500	2507090810351612700	16	17.04	ok	landeseite
+lederrucksack-retro-grosses-fassungsvermogen-610700	2412240737061610900	16	26.16	ok	landeseite
+smarter-kehrroboter-little-guardian-306816	1433682566631788544	7	39.72	ok	landeseite
