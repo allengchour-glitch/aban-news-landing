@@ -22521,3 +22521,4 @@ grosser-schulrucksack-fur-kinder-600500	2503100941431600700	16	14.37	ok	landesei
 automatisches-12v-24v-lcd-batterieladegerat-fbfa0d	197C9492-0F65-4BBD-9240-09AB7068CE17	16	13.46	ok	landeseite
 verstellbarer-retro-ring-mit-achat-kristall-626300	2607070506541627300	16	4.60	ok	landeseite
 leder-business-rucksack-mit-laptopfach-623700	2503090717401623900	16	18.66	ok	landeseite
+franzosische-nagel-4ec80c	2B506665-1052-42E2-B692-375779FBBFDE	16	9.47	ok	landeseite

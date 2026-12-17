@@ -16,6 +16,12 @@
 
 
 
+
+## 2026-12-17 17:20 UTC · ✅ Eldris BEZAHLT: Verpackung DE (LUCID) EUR 235, Abdeckung bis 31.12.2027
+- Betreiber hat bezahlt (Rechnung EPR-INV-EYBG7U9Y-20261217, Zoho). Nur DE, 3 Kategorien (Bekleidung, Möbel & Haushalt, Sonstige nicht-elektronisch), 1 Marke, Start Januar 2027. Auto-Verlängerung 1.1., Kündigung bis 30.09.
+- Portal portal.eldris.ai (Login per Mail info@): Betreiber füllt Schritt 2 (Rechtsträger/Unterzeichner/Marke) und 3 (Produkte) + DE-Mengen (Kunststoff 6 kg, Papier 8 kg/Jahr). Dieselben Angaben per Antwort-Mail an Freya gesendet (17.12.). Betreiber hatte «Verbraucher» angekreuzt — Mail stellt klar: Unternehmen.
+- Nächstes: LUCID-Nummer aus Zoho holen → Impressum/Rechtstext DE (`dropship/de-test-1712/recht/`) + DE-TEST-1712.md eintragen. Offen weiter: IOSS (EAS), GPSR.
+
 ## 2026-12-17 16:50 UTC · 🇦🇹🇫🇷 AT/FR vorbereitet, alles AUS (Workflow wf_248cb3b4-c59, Prüfer 9/9 ok)
 - Märkte at-entwurf, fr-entwurf DRAFT/enabled:false (EUR, Preisliste +20 %, Kataloge DRAFT, 0 Produkte); Storefront-Probe DE/AT/FR → CH, nicht kaufbar. `markt_de_sortiment.py --land DE|AT|FR` (DE-Plan bitgleich), `cj_order_engine` EU-Zweig hinter Schalter je Land. Bericht `dropship/EU-3-LAENDER-1712.md`, Prüfung `dropship/eu-1712/pruefung.md`.
 - Reihenfolge DE → AT → FR. FR: Mode erst mit Refashion-IDU, Médiateur Pflicht, Französisch Pflicht; ohne Refashion nur 1'001 Produkte. Fixkosten alle drei ~CHF 1'700–2'150/Jahr.
