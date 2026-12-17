@@ -232,3 +232,4 @@ ECC258D8-9B6A-4B57-8E3D-E026CC37BF54	2026-12-17	schnitt 3: UNGEEIGNET: nur 4.0 s
 FE861B45-FC43-4FE0-8EA5-A9140C9E25D1	2026-12-17	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: halbtransparentes Wasserzeichen bei [264, 240, 370, 94] (source, sell))
 1741340065466421248	2026-12-17	FREMDMARKE: Heineken
 1426730292395249664	2026-12-17	schnitt 3: UNGEEIGNET: nur 3.4 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+2410310734121623000	2026-12-17	JURY 3.17: Das Reel beginnt völlig zusammenhangslos mit Meereswellen und zeigt im Verlauf sogar eine Feuerstelle statt des angebote
