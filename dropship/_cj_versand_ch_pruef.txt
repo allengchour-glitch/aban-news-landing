@@ -22185,3 +22185,5 @@ nackenhalterung-fur-pov-aufnahmen-627900	2604260932201628600	7	9.55	ok	landeseit
 rebellious-3d-klebe-halterung-607700	2604230809391608200	7	5.55	ok	landeseite
 bedrucktes-kleid-mit-v-ausschnitt-628000	2608100239221628800	16	10.85	ok	landeseite
 turkises-kleid-mit-zitronenmuster-604800	2608100203071605500	16	10.24	ok	landeseite
+elegantes-plissee-kleid-mit-fledermausarmeln-618300	2608091203511618900	16	10.85	ok	landeseite
+kreativer-bonsai-bausatz-begrussungs-fohre-602400	2605070241471602900	16	17.25	ok	landeseite
