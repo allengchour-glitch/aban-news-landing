@@ -21424,3 +21424,11 @@ gid://shopify/Product/16810676519303	8->1	Damen-Schneestiefel mit Plateau
 gid://shopify/Product/16810677043591	20->0	Herren-Mokassins aus Rindsleder
 gid://shopify/Product/16810677371271	41->0	Herren-Sneaker aus Mesh mit dicker Sohle
 gid://shopify/Product/16810678419847	130->0	Herren-Sportschuhe mit EVA-Sohle
+gid://shopify/Product/16810781933959	78->0	Multifunktionales Spirit Level für Rahmenhänger
+gid://shopify/Product/16810786062727	41->0	Mehrzweck-Reparaturset aus Edelstahl
+gid://shopify/Product/16810786357639	35->1	Bohrer aus HSS mit Drehkopf
+gid://shopify/Product/16810800808327	20->1	Multifunktionstool mit Kreuz- und Schlitzschraubendreher
+gid://shopify/Product/16810803626375	10->1	Taschenmikroskop mit 60-facher Vergrösserung
+gid://shopify/Product/16810839966087	12->2	Kupferbrosche mit Zirkon-Einsatz
+gid://shopify/Product/16810886300039	51->0	Herrenuhr mit Holzgehäuse und Chronograph
+gid://shopify/Product/16810886529415	44->2	Herrenuhr mit Zeitzonenanzeige und PU-Armband
