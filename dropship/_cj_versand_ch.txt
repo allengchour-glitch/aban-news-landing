@@ -3230,3 +3230,13 @@ gid://shopify/Product/15485336191361	ok	Barcelona Kühlschrankmagnet
 gid://shopify/Product/15492024271233	ok	Magnetische Kartenhülle mit Ständer
 gid://shopify/Product/15492091937153	ok	Magnetisches Silikonarmband für Apple Watch
 gid://shopify/Product/15492130505089	ok	Anti-Beschlag & Hydrophobes Spray für Autoscheiben
+gid://shopify/Product/15492130636161	ok	Nano Spray für Autos
+gid://shopify/Product/15493320147329	ok	Magnetarmband mit Strass & Zinklegierung
+gid://shopify/Product/15493575868801	ok	Verstellbarer Magnetring mit Katzenaugenstein
+gid://shopify/Product/15493850857857	ok	Haar-Flüssig-Concealer
+gid://shopify/Product/15493932745089	nicht-versendbar	Anti-Beschlag-Spray für Spiegel & Glas
+gid://shopify/Product/15495137132929	ok	Nano Spray Mini-Ventilator
+gid://shopify/Product/15496263762305	ok	Magnetisches Ladekabel für Smart Devices
+gid://shopify/Product/15496373141889	ok	Kupfer-Magnetarmband für Herren
+gid://shopify/Product/15496377860481	ok	Magnetarmband aus Kupfer
+gid://shopify/Product/15496377958785	ok	Magnetarmband aus rotem Kupfer

@@ -1192,3 +1192,6 @@ slug:bildreel-vollautomatische-diamant-mechanik-uhr-hohles-z
 pid:16808321286535
 slug:vollautomatische-diamant-mechanik-uhr-hohles-z
 slug:ewige-samtrose-in-geschenkbox-mit-laterne
+name:tragbarerlautsprechermitrgblicht
+pid:16809307341191
+slug:tragbarer-lautsprecher-mit-rgb-licht
