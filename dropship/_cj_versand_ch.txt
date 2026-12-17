@@ -3212,3 +3212,4 @@ gid://shopify/Product/16807783170439	ok	K900 MAX Drohne mit Bildschirm-Fernbedie
 gid://shopify/Product/16807783104903	ok	Triple-Camera RC-Drohne YT150 mit Hinderniserkennung
 gid://shopify/Product/16807790576007	ok	Alkalien-Batterie-Ladegerät 4-Schlitz, 1,5 V
 gid://shopify/Product/16807928725895	ok	5-Zoll-FPV-Rahmen für Racing-Drohnen
+gid://shopify/Product/16809345253767	nicht-versendbar	Drohne mit Doppel-Kamera und bürstenlosem Motor
