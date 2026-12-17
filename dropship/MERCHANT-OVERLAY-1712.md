@@ -85,4 +85,4 @@ Diese Fälle brauchen neue Lieferantenbilder oder einen Betreiber-Entscheid übe
 
 1. HYPD `merchant_center_list_disapproved_products` für alle Seiten abrufen → `_merchant_sperren_stand.json` neu schreiben (Format wie heute: pid/vid aus `offerId`, Codes mit CH-Kontexten).
 2. `python3 automation/merchant_sperren_klassen.py` und danach `--wartet`. Erwartung: die 29 Einträge «frei». Bleibt einer gesperrt, sieht ihn sich die Sitzung erneut an. Ab dem 22.12. kommt ⚠️ automatisch.
-3. Die 7 Handles vom 16.12. (MERCHANT-SPERREN-1612.md) sind nicht mehr in der heutigen lebenden Liste. Die Lösung vom 16.12. hat dort also gewirkt.
+3. Gegenprobe zum 16.12.: Die 19 Varianten an 7 Handles, die am 16.12. bereinigt wurden (Ledger `_google_variantenbild_overlay.tsv`), sind im Stand von 11:00 UTC **alle nicht mehr gesperrt (0 von 19)**. Der Weg wirkt also, und Merchant hat innerhalb eines Tages nachgezogen. Der Futterautomat steht heute nur mit zwei anderen Varianten in der Liste (Bild 19), die sind jetzt ebenfalls gelöst.
