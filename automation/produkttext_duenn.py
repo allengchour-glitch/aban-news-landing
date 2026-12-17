@@ -882,6 +882,14 @@ def main():
         if fehler:
             z["verworfen"] += 1; continue
         neu = neu_html(p, abs_, rows)
+        try:   # 17.12.2026: kein «ohne Ohrloch/Piercing» ohne Lieferanten-Beleg (Regel automation/data/ohrschmuck_verschluss_regel.json)
+            from ohrschmuck_verschluss import ohrschmuck_sicher
+            _d = cjd.get("data") if isinstance(cjd.get("data"), dict) else {}
+            _t, neu, _gr = ohrschmuck_sicher(p["title"], neu, _d.get("productNameEn", ""), strip(_d.get("description", "") or ""))
+            if _gr:
+                print(f"  👂 {h}: Ohrloch-Versprechen ohne Beleg entfernt ({','.join(_gr)})", flush=True)
+        except ImportError:
+            pass
         w_alt, w_neu = woerter(p["descriptionHtml"]), woerter(neu)
         quelle = "+".join(x for x, ok in (("cj", cjd.get("code") == 200), ("bild-kontaktbogen" if h in URTEILE else "bild", bool(urteil)), ("alt", True)) if ok)
         print(f"{'✍️' if SCHARF else '📝'} {h} ({w_alt}→{w_neu} W, {quelle}, {LETZTES['modell']})\n   " + "\n   ".join(abs_) + (f"\n   Details: {rows[:6]}" if rows else ""), flush=True)

@@ -1,0 +1,315 @@
+{
+ "_zweck": "17.12.2026 (dropship/OHRSCHMUCK-QUELLE-1712.md): CJ nennt Ohrstecker, Haken und Huggie-Creolen «Ear Clip», «Ear Cuffs», «Clip Earrings», «Ear Bone Clip». Die Text-KI machte daraus «Ohrclip/Ohrklemme» im Titel und «ohne Ohrloch/Piercing» im Text (Old-Money-Set, Papillon, Herz-Huggie, 5 Fälle am 06.12.). Regel: Clip/Klemme-Wörter und jede «ohne Ohrloch/Piercing»-Aussage nur, wenn CJ-Name oder -Beschreibung ein eindeutiges Verschlusswort tragen (beleg_ohne_loch). Ohne Beleg: Titel «Ohrring(e)», Satz/Stichpunkt mit dem Versprechen fällt weg. «Ohr-Cuff» nur mit typisierter CJ-Angabe «Earring Type: Cuff» (beleg_cuff), auch dann OHNE Ohrloch-Aussage. Zwillinge: automation/ohrschmuck_verschluss.mjs (Importer, über cj_copy_prompt.fallenSicher) und automation/ohrschmuck_verschluss.py (Selbsttest, Mutationsprobe). Alle Muster: gemeinsame Teilmenge Python-re/JS-RegExp, Flag i, Umlaute als feste Klassen (kein \\w).",
+ "ohrschmuck_de": "ohr(?:ring|clip|klemm|stecker|h[äa]nger|schmuck|cuff|manschette|knochen|haken)|ear[- ]?cuff|ear[- ]?clip|huggie|creole",
+ "ohrschmuck_en": "earring|\\bear[- ]?(?:clip|cuff|stud|hook|bone|wrap|climber|jacket|crawler)s?\\b|huggie|\\bhoops?\\b",
+ "kein_ohrschmuck": "kopfh[öo]rer|headphone|earphone|earbud|headset|bone[- ]conduction|knochenschall|h[öo]rger[äa]t|hearing|nasen|\\bnose|bauchnabel|navel|\\bhaar|\\bhair|\\blip\\b|lippen",
+ "beleg_ohne_loch": "\\bclip[- ]?ons?\\b|non[- ]?pierc|un[- ]?pierced|\\bno[- ]?(?:ear[- ]?)?pierc|without[- ](?:an?\\s+)?(?:ear[- ]?)?pierc|\\b(?:no|without)\\s+(?:ear[- ]?)?holes?\\b|\\bno\\s+(?:ear[- ]?)?holes?\\s+(?:needed|required)|magnetic\\s+(?:ear|earring|stud|clip)|(?:earrings?|studs?)\\s+(?:are\\s+)?magnetic|screw[- ]?(?:back\\s+)?clip|spring\\s+clip|无耳洞|不用耳洞|不需要耳洞|ohne\\s+ohrl[öo]ch|schraubclip|klemmb[üu]gel",
+ "beleg_cuff": "earrings?\\s*type\\s*[:：]?\\s*(?:ear\\s*)?cuffs?\\b",
+ "versprechen": "\\b(?:ohne|keine?n?)\\s+(?:[a-zäöüß-]+\\s+){0,2}?(?:ohrl[oö]ch(?:er|ern|s)?|piercings?)\\b|ohrl[oö]ch(?:er)?\\s+(?:sind\\s+|ist\\s+)?(?:nicht|kein(?:e)?)\\s+(?:n[öo]tig|notwendig|erforderlich)|(?:ungestochene|nicht\\s+gestochene|nicht\\s+durchstochene)\\s+ohren",
+ "verneint_vor": "\\bnicht\\s+(?:automatisch\\s+|unbedingt\\s+|immer\\s+)?$",
+ "titel_versprechen_weg": "\\s*(?:[–—-]\\s*|,\\s*)?(?:ohne|keine?n?)\\s+(?:ohrl[öo]ch(?:er)?|piercings?)(?:\\s+(?:n[öo]tig|tragbar|erforderlich))?",
+ "artikel_fem": [
+  [
+   "\\b(die|eine|diese|jede|Die|Eine|Diese|Jede)(\\s+)(?=[Oo]hr(?:klemme|manschette)\\b)",
+   {
+    "die": "der",
+    "eine": "ein",
+    "diese": "dieser",
+    "jede": "jeder",
+    "Die": "Der",
+    "Eine": "Ein",
+    "Diese": "Dieser",
+    "Jede": "Jeder"
+   }
+  ]
+ ],
+ "wort_ersatz": [
+  [
+   "clip[- ]?on[- ]?ohrringe?",
+   "Ohrringe",
+   "Ohrringe"
+  ],
+  [
+   "(?:klemm|clip)[- ]?ohrringe?",
+   "Ohrringe",
+   "Ohrringe"
+  ],
+  [
+   "ohrknochen[- ]?clips\\b",
+   "Ohrringe",
+   "Ohr-Cuffs"
+  ],
+  [
+   "ohrknochen[- ]?clip\\b",
+   "Ohrring",
+   "Ohr-Cuff"
+  ],
+  [
+   "ohrclips\\b",
+   "Ohrringe",
+   "Ohr-Cuffs"
+  ],
+  [
+   "ohrclip\\b",
+   "Ohrring",
+   "Ohr-Cuff"
+  ],
+  [
+   "ohrklemmen\\b",
+   "Ohrringe",
+   "Ohr-Cuffs"
+  ],
+  [
+   "ohrklemme\\b",
+   "Ohrring",
+   "Ohr-Cuff"
+  ],
+  [
+   "ear[- ]?cuffs\\b|ohr[- ]?cuffs\\b|ohrmanschetten\\b",
+   "Ohrringe",
+   "Ohr-Cuffs"
+  ],
+  [
+   "ear[- ]?cuff\\b|ohr[- ]?cuff\\b|ohrmanschette\\b",
+   "Ohrring",
+   "Ohr-Cuff"
+  ],
+  [
+   "ear[- ]?clips\\b",
+   "Ohrringe",
+   "Ohrringe"
+  ],
+  [
+   "ear[- ]?clip\\b",
+   "Ohrring",
+   "Ohrring"
+  ],
+  [
+   "(?:clip|klemm)[- ]?verschluss|klemmmechanismus|klemmmechanik",
+   "Verschluss",
+   "Verschluss"
+  ]
+ ],
+ "titel_wort_verboten": "ohrclip|ohrklemm|ohrknochen[- ]?clip|ear[- ]?clip|clip[- ]?on|klemm[- ]?ohrring",
+ "titel_cuff_wort": "ear[- ]?cuff|ohr[- ]?cuff|ohrmanschette",
+ "kanarien": [
+  {
+   "name": "Old-Money-Set (CJ «Ear Cuffs» = Stecker/Haken/Creole)",
+   "titel": "Old Money Style Ohrklemmen mit Perlmutt",
+   "html": "<p>Diese eleganten Ohrklemmen im «Old Money Style» sind aus Perlmutt. Die Ohrklemmen sind so konzipiert, dass sie ohne Ohrlöcher getragen werden können und bieten eine komfortable Passform.</p><h3>Das zeichnet es aus</h3><ul><li>Keine Ohrlöcher erforderlich</li><li>Natürliches Perlmutt</li><li>7 Modelle</li></ul>",
+   "name_en": "Old Money Style Natural White MOP Ear Cuffs Women's Dangle Earrings",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": false,
+    "unveraendert": false,
+    "titel": "Old Money Style Ohrringe mit Perlmutt",
+    "html_enthaelt": "eleganten Ohrringe"
+   }
+  },
+  {
+   "name": "Papillon (CJ «Ear Cuffs», Fotos Ohrstecker)",
+   "titel": "Ear Cuffs «Papillon» – blauer Schmetterling",
+   "html": "<p>Blaue Schmetterlinge mit Strass für den Alltag. Kein Piercing nötig.</p><ul><li>Ohne Piercing tragbar</li><li>Legierung</li><li>Länge 2 cm</li></ul>",
+   "name_en": "Papillon Blue Butterfly Ear Cuffs Rhinestone",
+   "quelle": "Material: Alloy",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": false,
+    "unveraendert": false,
+    "titel": "Ohrringe «Papillon» – blauer Schmetterling"
+   }
+  },
+  {
+   "name": "Herz-Huggie (CJ «Ear Bone Clip», Fotos Klapp-Huggie)",
+   "titel": "Herzförmiger Strass-Ohrknochen-Clip",
+   "html": "<p>Ein Herz aus Strass für das Ohr. Ohne Piercing tragbar, einfach anklemmen.</p><ul><li>Strass</li><li>Herzform</li><li>Kupfer</li></ul>",
+   "name_en": "Heart-shaped Rhinestone Ear Bone Clip Women",
+   "quelle": "Style: Fashion OL",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": false,
+    "unveraendert": false,
+    "titel": "Herzförmiger Strass-Ohrring"
+   }
+  },
+  {
+   "name": "Conch-Cuff echt (CJ «Earring Type: Cuff Earrings») → Ohr-Cuff, aber kein Ohrloch-Versprechen",
+   "titel": "Vergoldete mehrlagige Conch-Ohrklemmen",
+   "html": "<p>Mehrlagige Manschette für die Ohrmuschel. Keine Ohrlöcher nötig.</p><ul><li>Vergoldet</li><li>Perlen-Optik</li><li>Mehrlagig</li></ul>",
+   "name_en": "Gold-plated Beaded Multi-layer Conch Earrings",
+   "quelle": "Earring Type: Cuff Earrings Material: Copper",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": true,
+    "versprechen": false,
+    "unveraendert": false,
+    "titel": "Vergoldete mehrlagige Conch-Ohr-Cuffs"
+   }
+  },
+  {
+   "name": "Echtes Clip-on mit «non-pierced» bleibt",
+   "titel": "Perlen-Ohrclips im Vintage-Stil",
+   "html": "<p>Perlen-Ohrclips mit Klemmbügel. Ohne Ohrloch tragbar.</p><ul><li>Keine Ohrlöcher nötig</li><li>Kunstperle</li><li>1,5 cm</li></ul>",
+   "name_en": "Vintage Pearl Clip On Earrings for Non-Pierced Ears",
+   "quelle": "",
+   "soll": {
+    "clip_titel": true,
+    "cuff_titel": false,
+    "versprechen": true,
+    "unveraendert": true
+   }
+  },
+  {
+   "name": "Magnet-Stecker mit «magnetic stud» + «no piercing» bleibt",
+   "titel": "Magnet-Ohrstecker ohne Ohrloch",
+   "html": "<p>Magnetische Ohrstecker für Herren. Kein Piercing nötig.</p><ul><li>Magnet</li><li>Edelstahl</li><li>8 mm</li></ul>",
+   "name_en": "Men's Magnetic Ear Studs No Piercing",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": true,
+    "unveraendert": true
+   }
+  },
+  {
+   "name": "Schraubclip in der CJ-Beschreibung bleibt",
+   "titel": "Vintage-Ohrclips mit Zirkonia",
+   "html": "<p>Ohrclips mit Schraubverschluss. Ohne Ohrloch tragbar.</p><ul><li>Zirkonia</li><li>Messing</li><li>2 cm</li></ul>",
+   "name_en": "Vintage Zircon Ear Clip Earrings",
+   "quelle": "Closure: screw clip, no ear hole needed",
+   "soll": {
+    "clip_titel": true,
+    "cuff_titel": false,
+    "versprechen": true,
+    "unveraendert": true
+   }
+  },
+  {
+   "name": "Chinesisch 无耳洞 (ohne Ohrloch) bleibt",
+   "titel": "Blumen-Ohrclips",
+   "html": "<p>Blumen aus Harz. Ohne Ohrloch tragbar.</p><ul><li>Harz</li><li>Legierung</li><li>3 cm</li></ul>",
+   "name_en": "Flower Ear Clip Earrings 无耳洞耳夹",
+   "quelle": "",
+   "soll": {
+    "clip_titel": true,
+    "cuff_titel": false,
+    "versprechen": true,
+    "unveraendert": true
+   }
+  },
+  {
+   "name": "Magnet nur in der Verpackung ist KEIN Beleg",
+   "titel": "Zirkonia-Ohrclips",
+   "html": "<p>Zirkonia-Ohrclips in Silberoptik. Ohne Ohrloch tragbar.</p><ul><li>Zirkonia</li><li>Messing</li><li>In magnetischer Geschenkbox</li></ul>",
+   "name_en": "Zircon Ear Clip Earrings with Magnetic Gift Box",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": false,
+    "unveraendert": false,
+    "titel": "Zirkonia-Ohrringe"
+   }
+  },
+  {
+   "name": "Verneinte Klarstellung bleibt (Huggie, CJ «Ear Clip»)",
+   "titel": "Huggie-Creolen mit Zirkonia",
+   "html": "<p>Kleine Creolen mit Klappverschluss. Wichtig: Diese Creolen sind nicht automatisch ohne Ohrloch tragbar.</p><ul><li>Zirkonia</li><li>925 Silber</li><li>12 mm</li></ul>",
+   "name_en": "Zircon Ear Clip Huggie Hoop Earrings",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": false,
+    "unveraendert": true
+   }
+  },
+  {
+   "name": "Knochenschall-Kopfhörer mit Ohrclip bleibt (kein Schmuck)",
+   "titel": "Knochenschall-Kopfhörer mit Ohrclip",
+   "html": "<p>Kabellose Kopfhörer mit Ohrclip. Ohne Ohrloch und ohne In-Ear-Stöpsel.</p><ul><li>Bluetooth 5.3</li><li>8 h Laufzeit</li><li>IPX5</li></ul>",
+   "name_en": "Bone Conduction Headphones Ear Clip Bluetooth",
+   "quelle": "",
+   "soll": {
+    "clip_titel": true,
+    "cuff_titel": false,
+    "versprechen": true,
+    "unveraendert": true
+   }
+  },
+  {
+   "name": "Fake-Nasenring «ohne Piercing» bleibt (kein Ohrschmuck)",
+   "titel": "Fake-Nasenring ohne Piercing",
+   "html": "<p>Nasenring zum Anklemmen. Ohne Piercing tragbar.</p><ul><li>Edelstahl</li><li>8 mm</li><li>2 Stück</li></ul>",
+   "name_en": "Fake Nose Ring Clip Hoop",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": true,
+    "unveraendert": true
+   }
+  },
+  {
+   "name": "Kleingeschriebenes Kompositum und Versprechen im Titel",
+   "titel": "Perlenohrclips ohne Ohrloch",
+   "html": "<p>Perlenohrclips für festliche Anlässe. Die Ohrclips halten ohne gestochenes Ohrloch.</p><ul><li>Kunstperle</li><li>Messing</li><li>1 cm</li></ul>",
+   "name_en": "Pearl Ear Clip Earrings",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": false,
+    "unveraendert": false,
+    "titel": "Perlenohrringe"
+   }
+  },
+  {
+   "name": "Körperschmuck ohne Ohr-Wort: Gate hält (kein Ohrschmuck)",
+   "titel": "Fake-Piercing-Set aus Edelstahl",
+   "html": "<p>Ringe zum Anklemmen für Lippe, Nase und Augenbraue. Ohne Piercing tragbar.</p><ul><li>Edelstahl</li><li>12 Stück</li><li>8 mm</li></ul>",
+   "name_en": "Fake Body Jewelry Set Stainless Steel",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": true,
+    "unveraendert": true
+   }
+  },
+  {
+   "name": "Einzahl «die Ohrklemme» → «der Ohrring» (Artikel)",
+   "titel": "Strass-Ohrklemme",
+   "html": "<p>Die Ohrklemme glitzert im Licht und passt zu Abendkleidern. Ohne Ohrloch tragbar.</p><ul><li>Strass</li><li>Legierung</li><li>2 cm</li></ul>",
+   "name_en": "Rhinestone Ear Clip",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": false,
+    "unveraendert": false,
+    "titel": "Strass-Ohrring",
+    "html_enthaelt": "Der Ohrring glitzert"
+   }
+  },
+  {
+   "name": "Klarstellung «keine Ohrklemmen» / «Bezeichnung Ohrclip» bleibt wörtlich",
+   "titel": "Perlen-Ohrstecker",
+   "html": "<p>Es sind Ohrstecker für Ohrlöcher und keine Ohrklemmen. Wichtig: Ein Artikel mit der Bezeichnung Ohrclip ist nicht automatisch ohne Ohrloch tragbar.</p><ul><li>Kunstperle</li><li>Edelstahl</li><li>6 mm</li></ul>",
+   "name_en": "Pearl Ear Clip Stud Earrings",
+   "quelle": "",
+   "soll": {
+    "clip_titel": false,
+    "cuff_titel": false,
+    "versprechen": false,
+    "unveraendert": true
+   }
+  }
+ ],
+ "ersatz_nicht_nach": "(?:\\bkein(?:e|en|er|es)?|\\bnicht|\\bbezeichnung|\\bname|\\bheisst|\\bgenannt|\\bwort)\\s+(?:[a-zäöüß«»„“\"-]+\\s+)?[«„“\"]?$"
+}

@@ -7,6 +7,11 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 01:20 UTC · 👂 Ohrschmuck-Quelle geschlossen (B25 Stufe 3)
+**GEMESSEN:** Kein Importer hatte ein festes «clip → Ohrclip»; die Text-KI übersetzte den CJ-Namen wörtlich und schrieb «ohne Ohrloch». 30 T: 0 neue Fälle, Quelle aber offen.
+**GETAN:** Regel `automation/data/ohrschmuck_verschluss_regel.json` + `ohrschmuck_verschluss.mjs/.py` (Beleg nur clip-on/non-pierced/no piercing/magnetic ear/screw clip/无耳洞; sonst «Ohrring», Versprechen weg, Verneinungen bleiben), Prompt-Regel in `cj_copy_prompt.mjs`, Haken in `fallenSicher` (3 Importer + Vorgabe-Pfad), ausserdem in `produkttext_duenn.py`. Test 16/16 JS+PY, Mutation 15/15, Verdrahtungstest, Tagesprüfung OHRSCHMUCK-VERSCHLUSS-TEST. Bericht `dropship/OHRSCHMUCK-QUELLE-1712.md`.
+**LEHRE:** Ein Modultest beweist nicht die Einbindung — der Prüfer baute den Haken aus und der Test blieb grün; erst ein Durchlauf durch das echte `fallenSicher` + Aufrufzählung in den Importern schlägt aus.
+
 ## 2026-12-17 01:00 UTC · 👂 Ohrclip-Rest (Folgeaufgabe 24) + «ohne Piercing»
 **GEMESSEN:** «ohne Ohrloch» aktiv 2 (1 falsch: Old-Money-Set = Stecker/Haken/Huggie, CJ nennt es «Ear Cuffs»); die 35 Alt-Texte vom 06.12. hatte der Tageslauf `alt_titel_abgleich.py` schon angeglichen. Der Prüfer fand 2 weitere Falschversprechen mit «ohne Piercing» (Papillon = Ohrstecker, Herz-«Clip» = Klapp-Huggies).
 **GETAN:** 3 Produkte korrigiert (Titel, Text, SEO, Alts, falsche Tags), zurückgelesen; Wächter `automation/ohrloch_versprechen_wache.py` (Ohrloch + Piercing, «ungesichtet»-Stufe, Selbsttest 16/16, Mutationen 4/4) im Tagesblock `taegliche_pruefungen.py`. Bericht `dropship/OHRCLIP-REST-1712.md`.

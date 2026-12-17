@@ -231,7 +231,7 @@ async function gemini(nameEn,feats,kat){
  // und meldet, wenn nicht Groq schreibt — neun Tage stummes Gemini waren der Anlass.
  const o=await textErzeugen(prompt); if(!o) return null;
  if(o._modell!=='groq') console.log('  ✍️ Text via',o._modell);
- return fallenSicher(textPolieren(wirkSicher(messSicher(o))), nameEn);
+ return fallenSicher(textPolieren(wirkSicher(messSicher(o))), nameEn, feats);   // 17.12.: feats = Beleg für Ohrschmuck-Verschluss
 }
 
 // Groq/DeepSeek/Gemini-Kette: automation/groq_text.mjs → textErzeugen() (14.09.2026)

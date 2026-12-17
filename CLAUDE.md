@@ -459,6 +459,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-17 · 👂 **Ohrschmuck-Quelle: Importer/Text-KI erzeugen «Ohrclip/ohne Ohrloch» nur mit CJ-Beleg (clip-on/non-pierced …); Regel `ohrschmuck_verschluss`, Haken in `fallenSicher` + `produkttext_duenn.py`. Modultest ≠ Verdrahtungstest.** `dropship/OHRSCHMUCK-QUELLE-1712.md`
 - 2026-12-17 · 👂 **«Ohne Ohrloch»/«ohne Piercing» nur mit Foto-Beleg: CJ «Ear Clip/Ear Cuffs» ≠ Klemme; 3 Falschversprechen korrigiert, Wächter `ohrloch_versprechen_wache.py` (Ohrloch+Piercing) täglich. Chromium-Pfad versionsfest `/opt/pw-browsers/chromium` (1194 war weg).** `dropship/OHRCLIP-REST-1712.md`
 - 2026-12-16 · 🔥 **Hype-Reihe Silvester/Neujahr: +Pailletten-Outfit, Fitness-Tracker, Satin-Kissenbezug, Lichtwecker, Planer; −Hals-Ventilator, Retro-Goggles; Haustierpullover raus. Zweiter Volllauf am Tag = +1 je Thema → `NUR_THEMEN`.** `dropship/HYPE-1712.md`
 - 2026-12-17 · 🧭 **Desktop-Mega-Menü schlank: 3. Ebene erst in der Hydrierung, Erst-Render Spaltenkopf + «Alle ansehen» (−59 KB/−456 Links), Plus-Symbole der Schublade als CSS-Striche (−26 KB); Skript zieht Panelhöhe nach (Hover während des Morphs schnitt sonst ab).** `dropship/MEGAMENUE-SCHLANK-1712.md`

@@ -147,6 +147,9 @@ PRUEFUNGEN = [
     # Shopify-Suche nach Ohrloch-Wortformen, jedes Produkt live gelesen, schreibt nie; Exit 2 = ⚠️ Treffer, 3 = Lauf unklar.
     ("OHRLOCH-VERSPRECHEN-TEST", ["python3", "automation/ohrloch_versprechen_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("OHRLOCH-VERSPRECHEN", ["python3", "automation/ohrloch_versprechen_wache.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 Quelle zu: Importer-Regel data/ohrschmuck_verschluss_regel.json (CJ «Ear Clip/Ear Cuffs» → nie «Ohrklemme»/«ohne Ohrloch» ohne clip-on/non-pierced/magnetic-Beleg),
+    # hermetisch: 16 Kanarien JS+PY, Mutationsprobe 15/15 je Seite, Gleichlauf JS=PY, Verdrahtung fallenSicher + 3 Importer (dropship/OHRSCHMUCK-QUELLE-1712.md).
+    ("OHRSCHMUCK-VERSCHLUSS-TEST", [NODE, "automation/ohrschmuck_verschluss_test.mjs"], "exit", "_test.mjs"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

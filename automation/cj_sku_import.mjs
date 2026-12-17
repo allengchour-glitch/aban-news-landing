@@ -119,7 +119,7 @@ async function groq(nameEn, feats, kat = '') {
   const o = await textErzeugen(copyPrompt({ nameEn, feats, kat }));   // 04.10.: CJ-Kategorie statt leer   // Groq → DeepSeek → Gemini, EINE Kette (14.09.2026)
   if (!o) return null;
   if (o._modell !== 'groq') console.log('  ✍️ Text via', o._modell);
-  return fallenSicher(wahlSicher(textPolieren(wirkSicher(messSicher(o)))), nameEn);
+  return fallenSicher(wahlSicher(textPolieren(wirkSicher(messSicher(o)))), nameEn, feats);   // 17.12.: feats = Beleg für Ohrschmuck-Verschluss
 }
 async function attachVideo(t, pid, url, tag) {
   try {
@@ -400,7 +400,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   if (hatVorgabe(pid)) {
     const vg = vorgaben()[String(pid).trim()];
     console.log('  ✍️ Text via Sitzung (Vorgabe)');
-    g = fallenSicher(wahlSicher(textPolieren(wirkSicher(messSicher({ title: String(vg.title), html: String(vg.html) })))), d.productNameEn || val);
+    g = fallenSicher(wahlSicher(textPolieren(wirkSicher(messSicher({ title: String(vg.title), html: String(vg.html) })))), d.productNameEn || val, feats);
   } else g = await groq(d.productNameEn || val, feats, d.categoryName || '');
   if (!g) { console.log('✗ keine Texte:', item); ohneText++; if (st) st.textFehlt = true; continue; }
   // Marken-Filter (14.08.2026), siehe automation/marken_filter.mjs
