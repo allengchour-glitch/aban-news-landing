@@ -66,7 +66,7 @@ THEMEN = {
     # Neujahrsvorsatz Fitness: nur ausdrücklich «Fitness-Tracker/-armband» — nicht jede Smartwatch (QUELLE_1910: «zu breit»).
     "Fitness-Tracker": re.compile(r'Fitness[- ]?Tracker|Fitnessarmband', re.I),
     # Schlaf-/Morgenroutine: Lichtwecker. «Wecker» allein = Reisewecker/Kinderwecker.
-    "Lichtwecker": re.compile(r'Lichtwecker|Sonnenaufgangs?[- ]?Wecker|Wake[- ]?Up[- ]?Light|Tageslichtwecker', re.I),
+    "Lichtwecker": re.compile(r'Lichtwecker|Sonnenaufgangs?[- ]?Wecker|Wake[- ]?Up[- ]?Light|Tageslichtwecker|Wecklicht|Sonnenaufgangs?[- ]?simulation', re.I),
     # Satin-/Seidenkissenbezug (CJ Dez.-Liste «Satin Pillowcase and Scrunchie Sets»): nur Kissenbezug/-hülle.
     "Satin-Kissenbezug": re.compile(r'(?:Satin|Seiden)[- ]?Kissen(?:bezug|h[üu]lle)|Kissen(?:bezug|h[üu]lle)[^,]{0,25}(?:Satin|Seide)', re.I),
     # Planer/Journal fürs neue Jahr: Diamond-Painting-/Mandala-Bastelhefte, Passwort- und Gewichts-Notizbücher, Aufkleber und «Planer» = Dickenhobel bleiben draussen; «Notizbuch» allein zu breit.
@@ -799,7 +799,7 @@ def selbsttest_themen():
               ("Pailletten-Outfit Silvester", "Schwarzes Pailletten-Kleid mit Spitze", True), ("Pailletten-Outfit Silvester", "Bikini-Top mit Pailletten und Halskette", False),
               ("Pailletten-Outfit Silvester", "Pailletten-Kleid für Mädchen", False), ("Fitness-Tracker", "Smart Band Fitness Tracker", True),
               ("Fitness-Tracker", "Smartwatch für Damen rund", False), ("Lichtwecker", "Sonnenaufgangs-Wecker mit Bluetooth-Sound", True),
-              ("Lichtwecker", "Reisewecker digital", False), ("Satin-Kissenbezug", "Seidenkissenbezug 22 Momme, beidseitig", True),
+              ("Lichtwecker", "Reisewecker digital", False), ("Lichtwecker", "Wecklicht mit Sonnenaufgangssimulation", True), ("Lichtwecker", "DIY Diamond Painting Impression Sonnenaufgang", False), ("Satin-Kissenbezug", "Seidenkissenbezug 22 Momme, beidseitig", True),
               ("Satin-Kissenbezug", "Satin Bettwäsche-Set 4-teilig", False), ("Planer & Journal", "Tagesplaner-Notizbuch Cherry Red", True),
               ("Planer & Journal", "DIY Diamond Painting Notizbuch A5", False), ("Planer & Journal", "Hobel Planer Holz elektrisch", False), ("Planer & Journal", "3D-Aufkleber · 6 Motive für Journal & Notizbuch", False),
               ("Gestreifter Pullover", "Haustierpullover mit Kapuze und Streifen", False), ("Gestreifter Pullover", "Gestreifter Strickpullover Damen", True)]

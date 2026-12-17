@@ -8,6 +8,13 @@
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
 
+
+## 2026-12-17 15:00 UTC · 🎬 Betreiber-TikTok «Mit KI-Dropshipping Geld verdienen?» (@getnextvision, 15.12., 73k Aufrufe)
+- Inhalt: Produkt über ein PROBLEM finden («komme morgens nicht aus dem Bett» → Lichtwecker; «Handy leer» → Powerbank; «vergesse zu trinken» → Erinnerungsflasche), Muster bestellen, eigene Fotos/Videos, KI für Text/Bilder/Anzeigen, ~EUR 10 pro Bestellung nach allem. BEHAUPTUNG ohne Beleg (9 Bestellungen erste Nacht, EUR 4'500/Monat).
+- Abgleich: Unsere DE-Rechnung (dropship/AUSLAND-DE-AT-1712.md) liegt mit CHF 7.80–9.40 je Bestellung in derselben Grössenordnung. Powerbank (Akku-Linien CN→CH) und Trinkflasche (Lebensmittelkontakt) bleiben bei uns ausgeschlossen.
+- Umgesetzt: Hype-Muster «Lichtwecker» erkannte «Wecklicht mit Sonnenaufgangssimulation» nicht → Muster um Wecklicht/Sonnenaufgangssimulation erweitert (+2 Kanarien, Selbsttest 77/77), NUR_THEMEN-Lauf: +1 in die Reihe (CHF 24.90).
+- vidIQ-Guthaben 4 Credits (Video-Analyse kostet 10) → TikTok-Links über Firecrawl-Scrape lesen (liefert Transkript + Zahlen, 30 Credits).
+
 ## 2026-12-17 14:40 UTC · 🧵 Neuimport-Reste behoben (Workflow wf_2255c3a3-e4c, Bauer + Prüfer)
 - Dreistellige Grössen (100–249, nur Kleidung/Schuh/Baby/Kind): Regel-Block `drei` in punktgroesse_regel.json, `dreiGroesse()` in parseVar beider Importer; 103 Produkte / 1'508 Varianten geheilt (58 getrennt, 45 neue Grösse-Option), 3 unklare Kinderschuhe nicht angefasst.
 - Englische Farbphrasen: Brücke `wert_de_cli.py` + `lib/wert_de_bruecke.mjs` übersetzt schon beim Import (nur Option Farbe, Fehler = unverändert); 14 Optionen/30 Werte; 56 Produkte mit unbekannten Wörtern warten auf variantenwert_ki (KI-PAUSE 13:25).
