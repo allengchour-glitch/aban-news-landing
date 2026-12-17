@@ -21249,3 +21249,5 @@ gid://shopify/Product/16808651293063	24->0	Verstellbares Hundegeschirr für klei
 gid://shopify/Product/16808664826247	40->0	Fellstiefel für Kleinkinder
 gid://shopify/Product/16808672821639	139->3	Verstellbares Nylon-gewebtes Uhrenarmband
 gid://shopify/Product/16808677114247	49->0	Worker-Stiefel – Atmungsaktiv & wasserdicht
+gid://shopify/Product/16808690057607	18->0	Multifunktionaler Schlüsselring aus Rindsleder
+gid://shopify/Product/16808703721863	14->0	Projektor V6 950S – 300 ANSI-Lumen
