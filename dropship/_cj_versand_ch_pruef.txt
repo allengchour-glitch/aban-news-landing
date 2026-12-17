@@ -22375,3 +22375,8 @@ holzplatte-mit-mittelfinger-design-625400	2508150318471625600	16	6.01	ok	landese
 bambusschopfer-mit-griff-620500	2508130604061620700	16	9.47	ok	landeseite
 elektrische-salz-und-pfeffermuhle-mit-ladestat-621300	2508120327041621500	7	13.98	ok	landeseite
 aufsatzdusen-fur-mundduschen-6er-set-620200	2602250839131620600	16	4.96	ok	landeseite
+tragbarer-eis-crushing-entsafter-613000	2508110129471613200	7	12.98	ok	landeseite
+keramik-bad-set-lotion-zahnburstenhalter-beche-632000	2602240516291632400	16	15.43	ok	landeseite
+japanische-schurze-wasserabweisend-626700	2508070518331626900	16	7.43	ok	landeseite
+sprudelbad-fur-dein-smartphone-601100	2602230803041601500	7	14.51	ok	landeseite
+xbox-one-s-x-netzteil-379136	1382926143782522880	16	11.16	ok	landeseite
