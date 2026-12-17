@@ -2845,18 +2845,19 @@
   "tiktok-20261218T0705": {
    "basis_utc": "2026-12-18T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (22:39 UTC)",
-   "handle": "kinderwagen-organizer-mit-dinosaurier-motiv-084928",
+   "grund": "",
+   "handle": "kuh-nachtlampe-mit-usb-anschluss-626600",
    "handles": [
-    "kinderwagen-organizer-mit-dinosaurier-motiv",
-    "kinderwagen-organizer-mit-dinosaurier-motiv-084928",
-    "pid:1436972490697084928",
-    "pid:16807270744455"
+    "kuh-nachtlampe-mit-usb-anschluss",
+    "kuh-nachtlampe-mit-usb-anschluss-626600",
+    "pid:16743863386503"
    ],
    "letzter_versuch": "2026-12-17T22:55:24Z",
-   "mc_ids": [],
+   "mc_ids": [
+    473655351
+   ],
    "reserviert_um": "2026-12-17T22:55:24Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-18T07:05:00Z",
    "versuche": 1
   },
@@ -3555,12 +3556,12 @@
     "pid:16809418293639",
     "pid:1760601661778694144"
    ],
-   "letzter_versuch": "2026-12-17T22:39:39Z",
+   "letzter_versuch": "2026-12-17T22:55:41Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T22:39:39Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-17T22:55:41Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-19T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261219T1505": {
    "basis_utc": "2026-12-19T15:05:00Z",
@@ -3764,6 +3765,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T22:55:24Z",
+ "stand": "2026-12-17T22:55:41Z",
  "version": 1
 }

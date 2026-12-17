@@ -1301,3 +1301,6 @@ slug:wandleuchte-mit-farbwechsel
 name:osterkranzmiteiern3636cm
 pid:16809631842695
 slug:osterkranz-mit-eiern-36-36-cm
+name:kuhnachtlampemitusbanschluss
+pid:16743863386503
+slug:kuh-nachtlampe-mit-usb-anschluss
