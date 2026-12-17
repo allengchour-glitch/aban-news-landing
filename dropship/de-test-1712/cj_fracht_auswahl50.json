@@ -1,0 +1,1460 @@
+{
+ "stand": "2026-12-17 15:45 UTC",
+ "quelle": "CJ /logistic/freightCalculate CN->DE quantity 1, Konto 2, schwerste Variante",
+ "produkte": {
+  "Kubanische Gliederkette mit Strass, 20 bis 60 cm": {
+   "sku": "CJSL269105304DW",
+   "vid": "2512250953091620500",
+   "gramm": 165.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 6.47,
+     "totalPostageFee": 6.47,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 7.71,
+     "totalPostageFee": 7.71,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 6.8,
+     "totalPostageFee": 7.9,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 7.8,
+     "totalPostageFee": 7.8,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 7.08,
+     "totalPostageFee": 8.18,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 7.24,
+     "totalPostageFee": 8.34,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 5.45,
+     "totalPostageFee": 8.95,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 6.09,
+     "totalPostageFee": 10.09,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 6.74,
+     "totalPostageFee": 10.74,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 11.45,
+     "totalPostageFee": 11.45,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 6.11,
+     "totalPostageFee": 11.91,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 6.31,
+     "totalPostageFee": 12.11,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 6.2,
+     "totalPostageFee": 12.0,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 6.88,
+     "totalPostageFee": 12.68,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 7.04,
+     "totalPostageFee": 12.84,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 6.55,
+     "totalPostageFee": 12.35,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 7.18,
+     "totalPostageFee": 12.98,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 7.53,
+     "totalPostageFee": 13.33,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 7.56,
+     "totalPostageFee": 13.36,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 7.92,
+     "totalPostageFee": 13.72,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 8.7,
+     "totalPostageFee": 14.5,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 10.85,
+     "totalPostageFee": 16.65,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 10.09,
+     "totalPostageFee": 15.89,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "Herren-Uhr mit Automatikwerk": {
+   "sku": "CJJX245380501AZ",
+   "vid": "2508120516101614300",
+   "gramm": 180.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 6.64,
+     "totalPostageFee": 6.64,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 7.97,
+     "totalPostageFee": 7.97,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 6.98,
+     "totalPostageFee": 8.11,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 8.11,
+     "totalPostageFee": 8.11,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 7.29,
+     "totalPostageFee": 8.42,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 7.46,
+     "totalPostageFee": 8.59,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 5.57,
+     "totalPostageFee": 9.07,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 6.24,
+     "totalPostageFee": 10.24,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 6.9,
+     "totalPostageFee": 10.9,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 11.7,
+     "totalPostageFee": 11.7,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 6.3,
+     "totalPostageFee": 12.1,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 6.49,
+     "totalPostageFee": 12.29,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 6.36,
+     "totalPostageFee": 12.16,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 7.07,
+     "totalPostageFee": 12.87,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 7.24,
+     "totalPostageFee": 13.04,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 6.73,
+     "totalPostageFee": 12.53,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 7.45,
+     "totalPostageFee": 13.25,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 7.79,
+     "totalPostageFee": 13.59,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 7.81,
+     "totalPostageFee": 13.61,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 8.24,
+     "totalPostageFee": 14.04,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 8.96,
+     "totalPostageFee": 14.76,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 11.13,
+     "totalPostageFee": 16.93,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 10.37,
+     "totalPostageFee": 16.17,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "Mahagoni Automatik Taschenuhr": {
+   "sku": "CJYD278821401AZ",
+   "vid": "2603150816491633700",
+   "gramm": 100.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 5.76,
+     "totalPostageFee": 5.76,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 6.41,
+     "totalPostageFee": 6.41,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 6.57,
+     "totalPostageFee": 6.57,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 6.03,
+     "totalPostageFee": 7.01,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 6.21,
+     "totalPostageFee": 7.19,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 6.3,
+     "totalPostageFee": 7.28,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 4.91,
+     "totalPostageFee": 8.41,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 5.45,
+     "totalPostageFee": 9.45,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 5.99,
+     "totalPostageFee": 9.99,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 10.38,
+     "totalPostageFee": 10.38,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 5.32,
+     "totalPostageFee": 11.12,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 5.47,
+     "totalPostageFee": 11.27,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 5.52,
+     "totalPostageFee": 11.32,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 6.04,
+     "totalPostageFee": 11.84,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 6.18,
+     "totalPostageFee": 11.98,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 5.72,
+     "totalPostageFee": 11.52,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 6.04,
+     "totalPostageFee": 11.84,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 6.24,
+     "totalPostageFee": 12.04,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 6.56,
+     "totalPostageFee": 12.36,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 6.56,
+     "totalPostageFee": 12.36,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 7.54,
+     "totalPostageFee": 13.34,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 9.64,
+     "totalPostageFee": 15.44,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 8.89,
+     "totalPostageFee": 14.69,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "Ärmellose Strickweste mit Rundhalsausschnitt": {
+   "sku": "CJCS276740205EV",
+   "vid": "2602250949291630700",
+   "gramm": 180.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 6.64,
+     "totalPostageFee": 6.64,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 7.97,
+     "totalPostageFee": 7.97,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 6.98,
+     "totalPostageFee": 8.11,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 8.11,
+     "totalPostageFee": 8.11,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 7.29,
+     "totalPostageFee": 8.42,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 7.46,
+     "totalPostageFee": 8.59,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 5.57,
+     "totalPostageFee": 9.07,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 6.24,
+     "totalPostageFee": 10.24,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 6.9,
+     "totalPostageFee": 10.9,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 11.7,
+     "totalPostageFee": 11.7,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Super Pure Electricity",
+     "logisticPrice": 11.7,
+     "totalPostageFee": 11.7,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 6.3,
+     "totalPostageFee": 12.1,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 6.49,
+     "totalPostageFee": 12.29,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 6.36,
+     "totalPostageFee": 12.16,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "YunExpress Clothing Line",
+     "logisticPrice": 6.99,
+     "totalPostageFee": 12.79,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 7.07,
+     "totalPostageFee": 12.87,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 7.24,
+     "totalPostageFee": 13.04,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 6.73,
+     "totalPostageFee": 12.53,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 7.45,
+     "totalPostageFee": 13.25,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 7.79,
+     "totalPostageFee": 13.59,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 7.81,
+     "totalPostageFee": 13.61,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 8.24,
+     "totalPostageFee": 14.04,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 8.96,
+     "totalPostageFee": 14.76,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 11.13,
+     "totalPostageFee": 16.93,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 10.37,
+     "totalPostageFee": 16.17,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "Polka-Dot Retro-Kleid «Daisy» – Vintage mit Schleife": {
+   "sku": "CJLY291605904DW",
+   "vid": "2605300902121626400",
+   "gramm": 250.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 7.41,
+     "totalPostageFee": 7.41,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 7.8,
+     "totalPostageFee": 9.05,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 9.19,
+     "totalPostageFee": 9.19,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 8.24,
+     "totalPostageFee": 9.49,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 8.48,
+     "totalPostageFee": 9.73,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 9.61,
+     "totalPostageFee": 9.61,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 6.16,
+     "totalPostageFee": 9.66,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 6.93,
+     "totalPostageFee": 10.93,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 7.71,
+     "totalPostageFee": 11.71,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 12.85,
+     "totalPostageFee": 12.85,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Super Pure Electricity",
+     "logisticPrice": 12.85,
+     "totalPostageFee": 12.85,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 7.1,
+     "totalPostageFee": 12.9,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 7.15,
+     "totalPostageFee": 12.95,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 7.38,
+     "totalPostageFee": 13.18,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "YunExpress Clothing Line",
+     "logisticPrice": 7.82,
+     "totalPostageFee": 13.62,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 7.93,
+     "totalPostageFee": 13.73,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 8.18,
+     "totalPostageFee": 13.98,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 7.62,
+     "totalPostageFee": 13.42,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 8.69,
+     "totalPostageFee": 14.49,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 8.87,
+     "totalPostageFee": 14.67,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 9.19,
+     "totalPostageFee": 14.99,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 9.7,
+     "totalPostageFee": 15.5,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 10.22,
+     "totalPostageFee": 16.02,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 12.43,
+     "totalPostageFee": 18.23,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 11.65,
+     "totalPostageFee": 17.45,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "Slip-Kleid «Nuit» – V-Ausschnitt, Langarm, elegant": {
+   "sku": "CJLY291573104DW",
+   "vid": "2605300603521604700",
+   "gramm": 350.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 8.58,
+     "totalPostageFee": 8.58,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 8.98,
+     "totalPostageFee": 10.41,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 9.59,
+     "totalPostageFee": 11.02,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 10.93,
+     "totalPostageFee": 10.93,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 7.38,
+     "totalPostageFee": 10.88,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 9.93,
+     "totalPostageFee": 11.36,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 11.75,
+     "totalPostageFee": 11.75,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 8.31,
+     "totalPostageFee": 12.31,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 8.85,
+     "totalPostageFee": 12.85,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 14.51,
+     "totalPostageFee": 14.51,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Super Pure Electricity",
+     "logisticPrice": 14.51,
+     "totalPostageFee": 14.51,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 8.3,
+     "totalPostageFee": 14.1,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 8.38,
+     "totalPostageFee": 14.18,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 9.15,
+     "totalPostageFee": 14.95,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Clothing Line",
+     "logisticPrice": 9.15,
+     "totalPostageFee": 14.95,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 8.67,
+     "totalPostageFee": 14.47,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 8.87,
+     "totalPostageFee": 14.67,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 10.0,
+     "totalPostageFee": 15.8,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 10.41,
+     "totalPostageFee": 16.21,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 10.45,
+     "totalPostageFee": 16.25,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 11.16,
+     "totalPostageFee": 16.96,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 11.79,
+     "totalPostageFee": 17.59,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 11.99,
+     "totalPostageFee": 17.79,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 14.3,
+     "totalPostageFee": 20.1,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 13.48,
+     "totalPostageFee": 19.28,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "Panzerketten-Armband (Cuban Link) aus Edelstahl": {
+   "sku": "CJSL272552801AZ",
+   "vid": "2601120323041623500",
+   "gramm": 75.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 5.49,
+     "totalPostageFee": 5.49,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 5.88,
+     "totalPostageFee": 5.88,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 6.15,
+     "totalPostageFee": 6.15,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 5.74,
+     "totalPostageFee": 6.68,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 5.86,
+     "totalPostageFee": 6.8,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 5.94,
+     "totalPostageFee": 6.88,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 4.7,
+     "totalPostageFee": 8.2,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 5.2,
+     "totalPostageFee": 9.2,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 9.96,
+     "totalPostageFee": 9.96,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 5.7,
+     "totalPostageFee": 9.7,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 5.01,
+     "totalPostageFee": 10.81,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 5.15,
+     "totalPostageFee": 10.95,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 5.26,
+     "totalPostageFee": 11.06,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 5.74,
+     "totalPostageFee": 11.54,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 5.84,
+     "totalPostageFee": 11.64,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 5.41,
+     "totalPostageFee": 11.21,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 5.59,
+     "totalPostageFee": 11.39,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 6.03,
+     "totalPostageFee": 11.83,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 6.17,
+     "totalPostageFee": 11.97,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 6.24,
+     "totalPostageFee": 12.04,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 7.1,
+     "totalPostageFee": 12.9,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 9.17,
+     "totalPostageFee": 14.97,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 8.43,
+     "totalPostageFee": 14.23,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "Quadratische Doppelsteg-Sonnenbrille aus Metall": {
+   "sku": "CJCF284395901AZ",
+   "vid": "2604200530171622500",
+   "gramm": 55.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 5.46,
+     "totalPostageFee": 5.46,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 5.79,
+     "totalPostageFee": 5.79,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 5.04,
+     "totalPostageFee": 10.84,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 5.87,
+     "totalPostageFee": 11.67,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 6.74,
+     "totalPostageFee": 12.54,
+     "logisticAging": "10-25"
+    }
+   ]
+  },
+  "Dreiteiliges Winter-Set: Mütze, Schal, Handschuhe": {
+   "sku": "CJYD319415101AZ",
+   "vid": "2609241008071616100",
+   "gramm": 205.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 6.92,
+     "totalPostageFee": 6.92,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 7.26,
+     "totalPostageFee": 8.43,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 8.41,
+     "totalPostageFee": 8.41,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 8.65,
+     "totalPostageFee": 8.65,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 7.62,
+     "totalPostageFee": 8.79,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 7.83,
+     "totalPostageFee": 9.0,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 5.78,
+     "totalPostageFee": 9.28,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 6.48,
+     "totalPostageFee": 10.48,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 7.19,
+     "totalPostageFee": 11.19,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 12.11,
+     "totalPostageFee": 12.11,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 6.61,
+     "totalPostageFee": 12.41,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 6.63,
+     "totalPostageFee": 12.43,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 6.81,
+     "totalPostageFee": 12.61,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 7.37,
+     "totalPostageFee": 13.17,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 7.58,
+     "totalPostageFee": 13.38,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 7.04,
+     "totalPostageFee": 12.84,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 7.89,
+     "totalPostageFee": 13.69,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 8.17,
+     "totalPostageFee": 13.97,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 8.31,
+     "totalPostageFee": 14.11,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 8.76,
+     "totalPostageFee": 14.56,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 9.41,
+     "totalPostageFee": 15.21,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 11.6,
+     "totalPostageFee": 17.4,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 10.83,
+     "totalPostageFee": 16.63,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  },
+  "Set «Lino» · Weste + Hose mit geradem Bein": {
+   "sku": "CJLS292534706FU",
+   "vid": "2606080551011639400",
+   "gramm": 470.0,
+   "code": 200,
+   "linien": [
+    {
+     "logisticName": "CJPacket Ordinary I",
+     "logisticPrice": 9.93,
+     "totalPostageFee": 9.93,
+     "logisticAging": "4-11"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary",
+     "logisticPrice": 10.4,
+     "totalPostageFee": 12.05,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Ordinary E",
+     "logisticPrice": 8.45,
+     "totalPostageFee": 11.95,
+     "logisticAging": "7-15"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive",
+     "logisticPrice": 11.21,
+     "totalPostageFee": 12.86,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Eub",
+     "logisticPrice": 13.02,
+     "totalPostageFee": 13.02,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Euro Cosmetic Line",
+     "logisticPrice": 11.67,
+     "totalPostageFee": 13.32,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "CJPacket Euro Ordinary F",
+     "logisticPrice": 9.48,
+     "totalPostageFee": 13.48,
+     "logisticAging": "12-18"
+    },
+    {
+     "logisticName": "CJPacket Eub Special Line",
+     "logisticPrice": 14.3,
+     "totalPostageFee": 14.3,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Euro Sensitive F",
+     "logisticPrice": 10.22,
+     "totalPostageFee": 14.22,
+     "logisticAging": "12-20"
+    },
+    {
+     "logisticName": "CJPacket Ordinary",
+     "logisticPrice": 9.61,
+     "totalPostageFee": 15.41,
+     "logisticAging": "4-7"
+    },
+    {
+     "logisticName": "YunExpress Ordinary",
+     "logisticPrice": 10.63,
+     "totalPostageFee": 16.43,
+     "logisticAging": "6-8"
+    },
+    {
+     "logisticName": "YunExpress Clothing Line",
+     "logisticPrice": 10.63,
+     "totalPostageFee": 16.43,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Pure Electricity",
+     "logisticPrice": 16.48,
+     "totalPostageFee": 16.48,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Super Pure Electricity",
+     "logisticPrice": 16.48,
+     "totalPostageFee": 16.48,
+     "logisticAging": "12-25"
+    },
+    {
+     "logisticName": "CJPacket Sensitive",
+     "logisticPrice": 9.85,
+     "totalPostageFee": 15.65,
+     "logisticAging": "4-9"
+    },
+    {
+     "logisticName": "CJPacket Fast Line",
+     "logisticPrice": 10.19,
+     "totalPostageFee": 15.99,
+     "logisticAging": "6-10"
+    },
+    {
+     "logisticName": "CJPacket Liquid Line",
+     "logisticPrice": 10.39,
+     "totalPostageFee": 16.19,
+     "logisticAging": "7-10"
+    },
+    {
+     "logisticName": "YunExpress Sensitive",
+     "logisticPrice": 11.77,
+     "totalPostageFee": 17.57,
+     "logisticAging": "8-15"
+    },
+    {
+     "logisticName": "CJPacket Fast Ordinary",
+     "logisticPrice": 12.25,
+     "totalPostageFee": 18.05,
+     "logisticAging": "4-6"
+    },
+    {
+     "logisticName": "CJPacket Ordinary Over Length",
+     "logisticPrice": 12.56,
+     "totalPostageFee": 18.36,
+     "logisticAging": "8-12"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Over Length",
+     "logisticPrice": 13.52,
+     "totalPostageFee": 19.32,
+     "logisticAging": "8-17"
+    },
+    {
+     "logisticName": "Qfulfillment A line",
+     "logisticPrice": 14.13,
+     "totalPostageFee": 19.93,
+     "logisticAging": "10-25"
+    },
+    {
+     "logisticName": "CJPacket Postal",
+     "logisticPrice": 14.31,
+     "totalPostageFee": 20.11,
+     "logisticAging": "12-50"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Pro",
+     "logisticPrice": 16.54,
+     "totalPostageFee": 22.34,
+     "logisticAging": "15-35"
+    },
+    {
+     "logisticName": "CJPacket Sensitive Oversize Line",
+     "logisticPrice": 15.69,
+     "totalPostageFee": 21.49,
+     "logisticAging": "8-16"
+    },
+    {
+     "logisticName": "DHL Official",
+     "logisticPrice": 37.19,
+     "totalPostageFee": 37.19,
+     "logisticAging": "4-7"
+    }
+   ]
+  }
+ }
+}

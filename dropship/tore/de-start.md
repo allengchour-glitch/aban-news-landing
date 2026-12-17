@@ -4,7 +4,7 @@ Format siehe tools/tore.py. DE-Markt erst aktivieren, wenn alle Tore erfüllt si
 - [ ] T1: LUCID-Registrierungsnummer liegt vor (Eldris EPR-EYBG7U9Y) und steht in dropship/DE-TEST-1712.md
     PRUEFUNG: grep -Eq 'LUCID-Nummer: DE[0-9]{10,}' dropship/DE-TEST-1712.md && echo TOR-OK
     ERWARTET: TOR-OK
-- [ ] T2: EU-verantwortliche Person (GPSR) beauftragt, Adresse vorhanden
+- [x] T2: EU-verantwortliche Person (GPSR) beauftragt, Adresse vorhanden (EURP-DE-20261217-PNP53X, 17.12.)
     HAND: Betreiber bezahlt GPSR-Angebot (Eldris oder EAS); Sitzung trägt die Adresse in DE-TEST-1712.md und Produktseiten ein
 - [ ] T3: Steuerweg geklärt: eigene IOSS-Nummer (EAS) oder CJ-IOSS schriftlich bestätigt; dropship/_markt_de_ioss.json angelegt
     PRUEFUNG: python3 -c "import json;d=json.load(open('dropship/_markt_de_ioss.json'));assert d['iossType'] in (2,3)" && echo TOR-OK

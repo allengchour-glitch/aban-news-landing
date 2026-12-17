@@ -18,6 +18,11 @@
 
 
 
+
+## 2026-12-17 18:10 UTC · ✅ GPSR aktiv (EURP-DE-20261217-PNP53X) · EAS-Anmeldung eingereicht
+- Eldris RP aktiv ab 17.12.: Produktliste (SKU, Beschreibung, Verkaufsort) bis 24.12. ins Portal → Sitzung liefert CSV der 50 DE-Produkte (Workflow de-50-auswahl). Produktseiten DE brauchen: Hersteller/Händler LuxeStyle CH + Adresse + E-Mail, EU-RP EldrisAi OÜ (Adresse in DE-TEST-1712.md), Produktkennung, Warnhinweise auf Deutsch. Physisches Etikett mit RP-Angabe am Paket = offen (CJ-Etikett/Beilage klären).
+- EAS: Willkommensmail + Vor-Onboarding-Formular (jotform 252171895712057, ~5 Min, beschleunigt um 4 Tage) → Betreiber füllt aus. UID-Brief wurde dem Betreiber als Datei gegeben (nicht im Repo).
+
 ## 2026-12-17 17:45 UTC · ✅ GPSR bezahlt (Eldris RP, DE, bis 50 SKUs, £39.95/Mt) · EAS-IOSS-Anmeldung läuft
 - Betreiber «sauber starten» + «mache alle 3 punkte». Eldris Responsible Person bezahlt: Markt DE, Kategorien Clothing/General goods/Other, Stufe «bis 50 SKUs» (£39.95/Mt, einmalig ~£195). → DE-Sortiment = 50 Produkte (Bestseller/Top-Besuch Mode, Schmuck, mech. Uhren), NICHT 5'000; `markt_de_sortiment.py --tags-setzen` nur für diese 50.
 - EAS: Betreiber füllt jotform-Registrierung (IOSS Starter 19.90, Sole Trader). Bestätigungscode kam per Zoho.
