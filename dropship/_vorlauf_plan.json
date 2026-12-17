@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-17T04:29:51Z",
+ "pruefer_stand": "2026-12-17T06:38:55Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -1471,10 +1471,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (06:22 UTC)",
-   "letzter_versuch": "2026-12-17T06:21:41Z",
+   "grund": "Vorrat leer (06:38 UTC)",
+   "letzter_versuch": "2026-12-17T06:38:05Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T06:21:41Z",
+   "reserviert_um": "2026-12-17T06:38:05Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1844,18 +1844,28 @@
   "reel_igfb-20261219T1915": {
    "basis_utc": "2026-12-19T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (06:21 UTC)",
-   "letzter_versuch": "2026-12-17T06:21:30Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T06:21:30Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "handles": [
+    "pid:16592643817863",
+    "rizinusol-wickel-wiederverwendbar-bauch-nacken"
+   ],
+   "letzter_versuch": "2026-12-17T06:37:41Z",
+   "mc_ids": [
+    472341463
+   ],
+   "reserviert_um": "2026-12-17T06:37:41Z",
+   "status": "geplant",
    "termin_utc": "2026-12-19T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261220T1115": {
    "basis_utc": "2026-12-20T11:15:00Z",
    "format": "reel_igfb",
+   "grund": "Vorrat leer (06:38 UTC)",
+   "letzter_versuch": "2026-12-17T06:37:55Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T06:37:55Z",
    "status": "offen",
    "termin_utc": "2026-12-20T11:15:00Z",
    "versuche": 0
@@ -3214,18 +3224,29 @@
   "youtube-20261218T0620": {
    "basis_utc": "2026-12-18T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (06:21 UTC)",
-   "letzter_versuch": "2026-12-17T06:21:20Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T06:21:20Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "herren-uhr-mit-automatikwerk-614000",
+   "handles": [
+    "herren-uhr-mit-automatikwerk",
+    "herren-uhr-mit-automatikwerk-614000",
+    "pid:15454601576833"
+   ],
+   "letzter_versuch": "2026-12-17T06:37:16Z",
+   "mc_ids": [
+    472341186
+   ],
+   "reserviert_um": "2026-12-17T06:37:16Z",
+   "status": "geplant",
    "termin_utc": "2026-12-18T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261218T1505": {
    "basis_utc": "2026-12-18T15:05:00Z",
    "format": "youtube",
+   "grund": "Vorrat leer (06:37 UTC)",
+   "letzter_versuch": "2026-12-17T06:37:32Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T06:37:32Z",
    "status": "offen",
    "termin_utc": "2026-12-18T15:05:00Z",
    "versuche": 0
@@ -3319,6 +3340,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T06:22:06Z",
+ "stand": "2026-12-17T06:38:55Z",
  "version": 1
 }

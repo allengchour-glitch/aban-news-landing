@@ -792,3 +792,5 @@
 2026-12-17T02:29:51.000Z	luxe-epic-glamour.wav	37.54	schmuck	bildreel-vollautomatische-diamant-mechanik-uhr-hohles-z-671168	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-17T04:26:00.654Z	luxe-epic-warm.wav	28.8	home	cjreel-2407250600171612400	stimme:nein	anteil		ab:A
 2026-12-17T04:36:27.585Z	luxe-epic-trailer.wav	44.5	gadget	cjreel-1723526037079859200	stimme:nein	anteil		ab:B
+2026-12-17T06:40:00.000Z	luxe-epic-elegant.wav	35.08	home	bildreel-rizinusol-wickel-wiederverwendbar-bauch-nacken	stimme:nein	anteil	quelle:bild
+2026-12-17T06:40:00.000Z	luxe-cinematic-house.wav	33.48	schmuck	bildreel-herren-uhr-mit-automatikwerk-614000	stimme:nein	anteil	quelle:bild
