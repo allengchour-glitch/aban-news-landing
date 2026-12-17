@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-17T17:19Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-17T18:37Z
 
 Aktive gescannt: 2 · ohne Kategorie: 2 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 0 · Fehler: 0
 
@@ -7,6 +7,6 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- korbblumen-zircon-brosche-in-gold-677504 · Schmuck → Apparel & Accessories > Jewelry
-- kinder-fusssocken-winter-fleece-620700 · Trend-Produkt → Apparel & Accessories > Clothing
+- long-sleeve-cardigan-dress-mit-print-630720 · Damenmode → Apparel & Accessories > Clothing
+- block-heel-sandalen-mit-strass-b01575 · Damenschuhe → Apparel & Accessories > Shoes
 

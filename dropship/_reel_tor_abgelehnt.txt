@@ -220,3 +220,4 @@ ECC258D8-9B6A-4B57-8E3D-E026CC37BF54	2026-12-17	schnitt 3: UNGEEIGNET: nur 4.0 s
 71B586AB-5395-4EB2-908B-A59E0DF96DFD	2026-12-17	JURY 5.33: Das Video startet extrem dunkel und verschwommen, wodurch der Daumen nicht gestoppt wird und das Produkt kaum erkennbar 
 1414451663216971776	2026-12-17	FREMDMARKE: ACNE PA
 1395320280041263104	2026-12-17	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+1758431311976472576	2026-12-17	schnitt 3: UNGEEIGNET: eine einzige Kamerafahrt mit nur 6.6 s sauberem Material (< 8 s): Teile einer Fahrt umzustellen wirkt wie Ruckeln — naechsten Clip nehmen
