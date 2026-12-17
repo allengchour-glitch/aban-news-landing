@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 04:10 UTC · 🔋 Akku-Regel v3k am Bestand (Folgeaufgabe 35)
+**GEMESSEN:** 181 aktive Akku-/Powerbank-Kandidaten, 181 CJ-Namen gelesen; akkuGrund sperrte 18, davon nach Einzelprüfung 1 echter Einzel-Akku (Staubsauger-Batterie 21,6 V/86 Wh, ohne sort-Tag, deutscher Titel-Scan blind), 5 Fehlgriffe → Ausnahmen, 4 Geräte, 7 Powerbanks (Punkt 33), 5 unklar.
+**GETAN:** 1 DRAFT über die Wache (Sicherung, Rücklesen); Titel-Scan kennt jetzt «(Hand)Staubsauger-Batterie» (Selbsttest 113/113). Prüfer: kein übersehener Einzel-Akku, aber Suche verpasste «Power-Bank» mit Bindestrich/Starthilfe → Kandidaten für Punkt 33: auto-starter-booster-425152, x8x9x10-smartwatch-mit-powerbank-headset-638600, notstartgerat-12v-af0b9e (bei CJ ausgelistet!). Bericht `dropship/AKKU-BESTAND-1712.md`.
+
 ## 2026-12-17 03:10 UTC · 🔥 Gefahrgut Werkzeug (Folgeaufgabe 34)
 **GEMESSEN:** 4/4 Brennstoff-Feuerzeuge ohne CJ-Linie CN→CH; Lasergravierer = stationäres Tischgerät (BAG: nicht V-NISSG-Pointer); Kettensägen keine Klinge; Tastendrucker falsch als Schmuck.
 **GETAN:** 16 Brennstoff-Feuerzeuge DRAFT `gefahrgut-kein-ch-versand` (11 Bauer + 5 Prüfer, Sicherungen `_gefahrgut_sicherung_1712*.json`), Laser Tag `google-kanal-laser-klasse4`, Tastendrucker Typ/Tags; Regel `data/gefahrgut_regel.json` (39 Kanarien, Mutation 12/12, JS=PY) als Tor in 4 Importern (auch cj_gaps), Rückholer kennen den Tag, Wächter GEFAHRGUT täglich. Ersatzkette/Zubehör der Akku-Kettensäge standen auf 208.90 (EK 6.52/5.52) → 16.90/14.90 von Hand (preisfehler_varianten nimmt Zubehör-Varianten bewusst aus).

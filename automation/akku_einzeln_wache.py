@@ -50,7 +50,7 @@ _LI = r"(?:li-?ion(?:en)?|li-?po(?:lymer)?|lipo|lithium(?:-?ionen|-?polymer)?|18
 _KOPF = r"(?=\s*(?:$|[,.;(·–—&+]|für\b|mit\b|und\b|\d|-?\s*(?:set|pack|paket)))"      # Akku ist das Grundwort, nicht Vorsilbe («Akku-Handsauger»)
 POS = [
     re.compile(rf"\b{_LI}[ -]{{0,2}}{_B}\b{_KOPF}", re.I),                             # Li-ion Akku, LiPo Akku, Lithium-Batterie
-    re.compile(rf"\b(?:drohnen|fpv|modell\w*|kamera|werkzeug\w*|controller|gamepad|laptop|saugroboter|scooter|roller|e-?bike)[- ]{_B}\b", re.I),   # Drohnen-Akku
+    re.compile(rf"\b(?:drohnen|fpv|modell\w*|kamera|werkzeug\w*|controller|gamepad|laptop|saugroboter|(?:hand)?staubsauger|scooter|roller|e-?bike)[- ]{_B}\b", re.I),   # Drohnen-Akku
     re.compile(rf"(?<![A-Za-zäöüÄÖÜ]){_B}\s+für\s", re.I),                            # Akku für Saugroboter, Batterie für GoPro
     re.compile(rf"\b(?:externer?|ersatz|zusatz|wechsel)[- ]{_B}\b", re.I),             # Externer Controller-Akku
 ]

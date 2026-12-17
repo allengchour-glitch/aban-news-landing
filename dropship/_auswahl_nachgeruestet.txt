@@ -5155,3 +5155,4 @@
 16808288846215	Material:2:2+ki	2026-12-17	925-sterling-silver-herzformiges-zirkonia-armb-607700
 16808248934791	Farbe:3:3	2026-12-17	schraubendreher-t8-545aad
 16808208662919	Farbe:4:4	2026-12-17	pu-lederhandschuhe-kariert-wasserdicht-touchsc-651600
+16808242971015	Ausführung:3:3+ki	2026-12-17	grune-malerrolle-aus-kunststoff-1bce78
