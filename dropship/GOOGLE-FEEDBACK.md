@@ -1,25 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-16T08:53Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-17T04:59Z
 
-Gescannt: 63763 aktive Produkte in 256 Seiten (vollständig), 1252 s. Meldungen nur für Shopping Ads (ignoriert): 7536.
+Gescannt: 64348 aktive Produkte in 258 Seiten (vollständig), 348 s. Meldungen nur für Shopping Ads (ignoriert): 7415.
 
-Rückmeldungs-Abdeckung (21.10.2026): 55986 von 63763 aktiven Produkten (87.8 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 524 / 1661, jüngste Rückmeldung 2026-12-16T08:18:21Z.
+Rückmeldungs-Abdeckung (21.10.2026): 56703 von 64348 aktiven Produkten (88.1 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 700 / 1257, jüngste Rückmeldung 2026-12-17T04:41:18Z.
 
-## Free-Listings-Blocker: 29
+## Free-Listings-Blocker: 26
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
 | Promotional overlay on image | 19 | 0 | – |
-| Image processing or experiencing delays | 4 | 0 | – |
-| Image not processed | 2 | 0 | – |
+| Image not processed | 3 | 0 | – |
+| Image processing or experiencing delays | 2 | 0 | – |
 | Tobacco products & related equipment | 1 | 0 | – |
-| Image too small | 1 | 0 | – |
 | Unable to show image | 1 | 0 | – |
-| Adult-oriented content | 1 | 0 | 1 |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 27
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 32
 
-- Image under review: 26
-- Title under review: 1
+- Image under review: 29
+- Title under review: 3
 
 Verweildauer (dropship/_google_pruefung_seit.json): 3 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -31,26 +29,25 @@ Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in
 Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 - Alcoholic beverages [LI]: 4
-- Missing shipping info in some countries [LI]: 1
 
 «Missing shipping info … [LI]»: In Shopify gibt es den Tarif (General profile, Zone «Liechtenstein» CHF 14.90, seit 09.10.), Google hat ihn nicht übernommen — und übernimmt ihn von selbst NIE: QUELLE Shopify Help (help.shopify.com/en/manual/online-sales-channels/google/requirements) «You can import rates to ship your products only to the target country in your Google & YouTube channel» — die automatische Versandübernahme gilt nur für das EINE Zielland (CH). «Versand neu importieren» hilft deshalb nicht (GEMESSEN: 9 Tage seit der Freigabe ohne Wirkung). Optionen (Betreiber): (a) nichts tun — die Schweiz ist nicht betroffen, LI ist ein sehr kleiner Markt; (b) im Merchant Center unter «Versand und Rückgaben» einen Service «Liechtenstein, CHF 14.90» von Hand anlegen — QUELLE Google (support.google.com/merchants/answer/14232591): der Shopify-Sync «may overwrite manual updates from Merchant Center», ob der LI-Service überlebt, ist UNBELEGT. NICHT das Land aus dem Shopify-Markt entfernen — LI ist Lieferland. Wirkung = diese Zahl beim nächsten Scan.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 294
+- Inappropriate image: 288
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
 - Personalized advertising: personal hardships: 89
-- Personalized advertising: legal restrictions: 11
+- Personalized advertising: legal restrictions: 10
 - Personalized advertising: Identity and belief: 4
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 437
 - [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 61
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 5
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
@@ -60,12 +57,10 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - wiederaufladbare-led-gesichtsmaske-309696
 - kabellose-5-in-1-ladestation-mit-wecker-606900
 - taktisches-katzengeschirr-mit-leine-619000
-- zweifarbiges-kalbsleder-armband-fur-uhren-7128ac
-- satin-kissenbezug-diverse-farben-e39822
 - pilates-stange-mit-widerstandsbandern-dd3223
 - wandlampe-mit-drehschlussel-613248
 - wasserfester-freizeitrucksack-695ec9
-- teekanne-mit-magnetfilter-und-holzgriff-612900
+- led-schreibtischlampe-mit-sensor-3aaf0f
 - 2-in-1-olspender-mit-silikon-pinsel-550-ml-656960
 - magnetischer-selbstruhrender-kaffeebecher-667264
 - einhand-tastatur-mit-maus-und-handyhalter-be7b37
@@ -75,36 +70,29 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - wandregal-fur-bad-mit-handtuchstange-und-haken-266048
 - nagel-aufbaukleber-mit-gel-textur-15-ml-860864
 - 11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3
+- kinder-fitnessrahmen-aus-buchenholz-5825f1
+- weihnachtsbaum-bauklotze-blindbox-621100
 
-### Image processing or experiencing delays (4)
+### Image processing or experiencing delays (2)
 
 - leopard-print-sandalen-mit-grippsohle-696704
 - alphabet-babysuit-617300
-- einfarbiges-longsleeve-t-shirt-fur-herren-602100
-- langarm-polo-fur-herren-in-polyestermaterial-628000
 
 ### Tobacco products & related equipment (1)
 
 - intelligente-tragbare-kaffeetasse-081792
 
-### Image not processed (2)
+### Image not processed (3)
 
 - schultertasche-mit-retro-look-d9a8df
 - shopper-mit-print-und-reissverschlussfach-609500
-
-### Image too small (1)
-
-- taillen-rucken-massagegerat-mit-warme-aff085
+- kinder-fitnessrahmen-aus-buchenholz-5825f1
 
 ### Unable to show image (1)
 
-- herrenuhren-mit-quarzwerk-und-kalender-222592
+- loz-bauklotze-mini-400-800-teile-verschiedene-104576
 
-### Adult-oriented content (1)
-
-- elektrisches-vakuum-cupping-massagegerat-fur-k-600600
-
-### wartet: Image under review (26) — die ältesten zuerst
+### wartet: Image under review (29) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
@@ -132,8 +120,13 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - ceramische-quarz-uhr-mit-wasserdichtem-barrel-627900 (seit 2026-12-11)
 - herren-business-armbanduhr-leder-leuchtzeiger-617900 (seit 2026-12-11)
 - massagengurt-mit-vibration-und-warme-d8f40e (seit 2026-12-11)
+- bauklotze-fur-wahrzeichen-kompatibel-mit-lego-366493 (seit 2026-12-17)
+- kleine-bausteine-aus-abs-selbstverriegelnd-e56ebd (seit 2026-12-17)
+- sonnenbrillen-organizer-mit-zwei-ebenen-und-fe-639600 (seit 2026-12-17)
 
-### wartet: Title under review (1) — die ältesten zuerst
+### wartet: Title under review (3) — die ältesten zuerst
 
-- bambus-leserahmen-mit-hohlboden-7efc03 (seit 2026-12-16)
+- kinder-fitnessrahmen-aus-buchenholz-5825f1 (seit 2026-12-17)
+- kunstlicher-kaschmir-schal-retro-high-sense-609600 (seit 2026-12-17)
+- usb-c-notebook-hub-dockingstation-0e1518 (seit 2026-12-17)
 

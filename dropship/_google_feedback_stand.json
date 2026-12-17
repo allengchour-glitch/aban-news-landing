@@ -1,32 +1,28 @@
 {
- "stand": "2026-12-16T08:53Z",
- "gescannt": 63763,
- "seiten": 256,
+ "stand": "2026-12-17T04:59Z",
+ "gescannt": 64348,
+ "seiten": 258,
  "vollstaendig": true,
- "blocker": 29,
+ "blocker": 26,
  "klassen": {
   "Promotional overlay on image": 19,
-  "Image processing or experiencing delays": 4,
-  "Image not processed": 2,
+  "Image not processed": 3,
+  "Image processing or experiencing delays": 2,
   "Tobacco products & related equipment": 1,
-  "Image too small": 1,
-  "Unable to show image": 1,
-  "Adult-oriented content": 1
+  "Unable to show image": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 7536,
+ "anzeigen_meldungen": 7415,
  "handles": {
   "Promotional overlay on image": [
    "intelligente-usb-heizhandschuhe-fur-den-winter-636200",
    "wiederaufladbare-led-gesichtsmaske-309696",
    "kabellose-5-in-1-ladestation-mit-wecker-606900",
    "taktisches-katzengeschirr-mit-leine-619000",
-   "zweifarbiges-kalbsleder-armband-fur-uhren-7128ac",
-   "satin-kissenbezug-diverse-farben-e39822",
    "pilates-stange-mit-widerstandsbandern-dd3223",
    "wandlampe-mit-drehschlussel-613248",
    "wasserfester-freizeitrucksack-695ec9",
-   "teekanne-mit-magnetfilter-und-holzgriff-612900",
+   "led-schreibtischlampe-mit-sensor-3aaf0f",
    "2-in-1-olspender-mit-silikon-pinsel-550-ml-656960",
    "magnetischer-selbstruhrender-kaffeebecher-667264",
    "einhand-tastatur-mit-maus-und-handyhalter-be7b37",
@@ -35,47 +31,39 @@
    "heizende-massagekissen-fur-knie-und-schulter-165824",
    "wandregal-fur-bad-mit-handtuchstange-und-haken-266048",
    "nagel-aufbaukleber-mit-gel-textur-15-ml-860864",
-   "11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3"
+   "11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3",
+   "kinder-fitnessrahmen-aus-buchenholz-5825f1",
+   "weihnachtsbaum-bauklotze-blindbox-621100"
   ],
   "Image processing or experiencing delays": [
    "leopard-print-sandalen-mit-grippsohle-696704",
-   "alphabet-babysuit-617300",
-   "einfarbiges-longsleeve-t-shirt-fur-herren-602100",
-   "langarm-polo-fur-herren-in-polyestermaterial-628000"
+   "alphabet-babysuit-617300"
   ],
   "Tobacco products & related equipment": [
    "intelligente-tragbare-kaffeetasse-081792"
   ],
   "Image not processed": [
    "schultertasche-mit-retro-look-d9a8df",
-   "shopper-mit-print-und-reissverschlussfach-609500"
-  ],
-  "Image too small": [
-   "taillen-rucken-massagegerat-mit-warme-aff085"
+   "shopper-mit-print-und-reissverschlussfach-609500",
+   "kinder-fitnessrahmen-aus-buchenholz-5825f1"
   ],
   "Unable to show image": [
-   "herrenuhren-mit-quarzwerk-und-kalender-222592"
-  ],
-  "Adult-oriented content": [
-   "elektrisches-vakuum-cupping-massagegerat-fur-k-600600"
+   "loz-bauklotze-mini-400-800-teile-verschiedene-104576"
   ]
  },
  "andere_apps": {
-  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 61,
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 5
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 437,
+  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 61
  },
  "nur_ausland": {
-  "Alcoholic beverages [LI]": 4,
-  "Missing shipping info in some countries [LI]": 1
+  "Alcoholic beverages [LI]": 4
  },
  "nur_personalisiert": {
   "Personalized advertising: personal hardships": 89,
-  "Personalized advertising: legal restrictions": 11,
+  "Personalized advertising: legal restrictions": 10,
   "Personalized advertising: Identity and belief": 4
  },
- "ziel_leer": {
-  "Adult-oriented content": 1
- },
+ "ziel_leer": {},
  "lieferlaender": [
   "CH",
   "LI"
@@ -101,8 +89,6 @@
    "south-moon-fuss-pflegelosung-944002",
    "schwangerschaftsstreifen-creme-30g-079362",
    "ximonth-nagelpflege-essenz-mit-bienengift-843393",
-   "nagelpflege-stift-977410",
-   "smartwatch-mit-herzfrequenz-und-schlaf-trackin-947328",
    "kupfer-flechtkette-im-vintage-stil-622700",
    "tragetasche-fur-sauerstoffkonzentrator-613100",
    "microneedling-derma-roller-0-25-mm-399106",
@@ -166,6 +152,7 @@
    "gesichtsmaschinen-herstellgerat-fur-diy-masken-092e0f",
    "multifunktionales-schwangerschaftskissen-aus-r-999552",
    "led-photon-hautgerat-mit-rf-technik-2826d5",
+   "stillkissen-u-form-56x65-cm-964288",
    "schwangerschafts-kissen-fur-die-taille-809884",
    "u-formiges-schwangerschaftskissen-taillenstutz-204416",
    "elektrisches-microneedling-gerat-fur-die-hautp-649536",
@@ -173,13 +160,13 @@
    "stillkissen-in-u-form-205120",
    "seitenschlaferkissen-mit-baumwollfullung-30x57-656000",
    "schwangerschaftskissen-u-form-mit-bezug-467776",
+   "stillkissen-und-armauflage-aus-baumwolle-917401",
+   "stillkissen-mit-gurtel-und-stutzkissen-749376",
    "smartwatch-mit-amoled-nfc-blut-sauerstoff-971008",
    "umstandspyjama-mit-blumenmuster-3-teilig-818432",
-   "akne-entferner-mit-mikro-kristall-suction-99ae14",
-   "lasergerat-zur-entfernung-von-muttermalen-und-051072"
+   "akne-entferner-mit-mikro-kristall-suction-99ae14"
   ],
   "Personalized advertising: legal restrictions": [
-   "thermohose-mit-knieschutz-618600",
    "lederjacke-im-korean-style-fur-herren-636600",
    "kuhlrucksack-fur-wein-und-bier-16l-175104",
    "leinenhemd-fur-herren-im-chinesischen-stil-624000",
@@ -193,8 +180,8 @@
   ]
  },
  "wartet": {
-  "Image under review": 26,
-  "Title under review": 1
+  "Image under review": 29,
+  "Title under review": 3
  },
  "handles_wartet": {
   "Image under review": [
@@ -223,27 +210,25 @@
    "doppelschirm-fur-zwei-personen-76-cm-4bd1aa",
    "elektrischer-damenrasierer-2-in-1-usb-aufladba-616400",
    "wasserfester-universalkleber-c6fcd4",
-   "massagengurt-mit-vibration-und-warme-d8f40e"
+   "massagengurt-mit-vibration-und-warme-d8f40e",
+   "sonnenbrillen-organizer-mit-zwei-ebenen-und-fe-639600",
+   "bauklotze-fur-wahrzeichen-kompatibel-mit-lego-366493",
+   "kleine-bausteine-aus-abs-selbstverriegelnd-e56ebd"
   ],
   "Title under review": [
-   "bambus-leserahmen-mit-hohlboden-7efc03"
+   "usb-c-notebook-hub-dockingstation-0e1518",
+   "kinder-fitnessrahmen-aus-buchenholz-5825f1",
+   "kunstlicher-kaschmir-schal-retro-high-sense-609600"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 294
+  "Inappropriate image": 288
  },
  "handles_demand_gen": {
   "Inappropriate image": [
    "herren-ring-vintage-edelstahl-retro",
    "sunset-projection-lamp-16-colors-adjustable",
-   "pod-sticker-flame-graffiti",
-   "pod-sticker-ice-hockey",
-   "pod-sticker-pumpkin-jack",
-   "pod-sticker-tattoo-skull-rose",
-   "pod-sticker-text-einfachmachen",
    "shirt-chuchichaeschtli",
-   "tasse-chuchichaeschtli",
-   "kissen-chuchichaeschtli",
    "retro-flammen-tischlampe-led",
    "edelstahl-coffee-to-go-becher",
    "herren-cargo-hose-trail-multi-pocket-outdoor",
@@ -325,9 +310,7 @@
    "60-l-tarn-rucksack-fur-reisen-und-camping-557952",
    "leuchtender-spielball-fur-katzen-624300",
    "luftbefeuchter-mit-reinigungsfunktion-5-5l-706624",
-   "3-in-1-wireless-charger-mit-nachtlicht-728384",
    "faltbares-4-in-1-wireless-ladegerat-18w-635136",
-   "130l-outdoor-rucksack-844800",
    "taktischer-outdoor-rucksack-wasserdicht-166144",
    "elektrischer-wein-dekanter-mit-sensor-172800",
    "bluetooth-gaming-pistole-fur-shooter-cfa637",
@@ -339,8 +322,6 @@
    "golf-schwungtrainer-haltungskorrektur-605300",
    "taktische-2l-trinkrucksack-weste-917440",
    "nacht-luftbefeuchter-20c14d",
-   "wellenroller-32mm-619700",
-   "stilvolle-frauen-tasche-248512",
    "micro-strahl-lifting-apparat-618900",
    "aromatherapie-box-e59a5e",
    "kabelloses-vertikal-ladegerat-fur-smartphones-412288",
@@ -472,7 +453,6 @@
    "solar-gartenleuchte-zum-aufhangen-611900",
    "silberne-aufladbare-schreibtischlampe-warm-lig-600200",
    "holzkerzenhalter-vintage-607900",
-   "50-l-militartaktischer-rucksack-b56572",
    "crossbody-tasche-fur-herren-in-schwarz-604000",
    "taktischer-outdoor-rucksack-in-schwarz-605500",
    "klappbarer-rucksack-stuhl-camouflage-609200",
@@ -511,11 +491,12 @@
    "led-beauty-maske-7-farb-lichtgerat-657472",
    "aufladbarer-vibrierender-gesichts-massage-boar-1a5b4e",
    "faltbarer-camping-holzofen-aus-edelstahl-27840b",
-   "3d-projektionsspielzeug-eichhornchen-fur-hunde-607600",
    "schlossoffnungswerkzeug-mit-feder-be1dc1",
    "weihnachtselfen-kleid-fur-damen-629300",
    "ruckfluss-raucherofel-schnecke-sandelholz-613504",
+   "vibrationsbander-fur-bauch-arme-beine-1138cb",
    "multifunktionales-outdoor-uberlebenskit-20-5-c-639400",
+   "multifunktionaler-heissluftfritteuse-grosses-f-608100",
    "taktischer-rucksack-mit-tarnmuster-36-55-l-607600",
    "herzvase-aus-kunstharz-14-10-19-5-cm-251776",
    "hochdruck-schaumtank-spritzpistole-mit-verstel-601900",
@@ -523,23 +504,28 @@
    "kaffeebereiter-mit-filter-und-tragetasche-d67829",
    "double-spray-luftbefeuchter-093440",
    "anti-cellulite-massagegerat-fc2d56",
+   "camouflage-trekkingrucksack-56-75-l-60b633",
    "color-light-beauty-instrument-champagne-gold-433967",
    "einfacher-premium-leder-umhangetasche-fur-herr-947840",
-   "halloween-style-umhangetasche-aus-pvc-102656",
-   "gesichtsmaske-mit-v-form-korrektur-f9ae38",
-   "grosses-retro-leder-travelbag-fur-herren-124992"
+   "feuchtigkeitsmaske-mit-blaubeere-785344",
+   "grosses-casual-messenger-tasche-aus-leder-674368",
+   "grosses-retro-leder-travelbag-fur-herren-124992",
+   "backpack-hip-top-damenkleid-656896",
+   "kapselheber-aus-legierung-und-abs-852032",
+   "leder-gurtel-mit-schnalle-fur-lingerie-641152",
+   "korrekturgurtel-aus-neopren-schwarz-875200"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 63763,
-  "leer": 55986,
-  "leer_prozent": 87.8,
-  "frisch_24h": 524,
-  "frisch_72h": 1661,
-  "juengste": "2026-12-16T08:18:21Z"
+  "gescannt": 64348,
+  "leer": 56703,
+  "leer_prozent": 88.1,
+  "frisch_24h": 700,
+  "frisch_72h": 1257,
+  "juengste": "2026-12-17T04:41:18Z"
  },
- "dauer_s": 1252,
- "wartet_summe": 27,
+ "dauer_s": 348,
+ "wartet_summe": 32,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 3,
  "wartet_aeltestes": "2026-11-23"
