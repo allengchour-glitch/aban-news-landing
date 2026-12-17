@@ -21978,3 +21978,4 @@ franzoesische-sandalen-608000	2607070450411608600	16	16.09	ok	landeseite
 vintage-western-boots-mit-stickerei-616600	2606290606061617200	16	13.43	ok	landeseite
 atmungsaktive-herren-casual-mesh-schuhe-627600	2608090443261620200	16	11.61	ok	landeseite
 vielseitige-vintage-casual-herrenschuhe-637700	2608090433091638600	16	13.43	ok	landeseite
+retro-casual-halbschuhe-fur-herren-618100	2608090426241618700	16	14.22	ok	landeseite

@@ -7,6 +7,10 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 09:30 UTC · 🏷️ Ratgeber-Versprechen + Codes (wf_23f00343-760)
+- `automation/ratgeber_versprechen_wache.py` (53 Kanarien, Mutation 30/30), Tagesprüfung RATGEBER-VERSPRECHEN(+TEST). Vorher 21 Befunde in 12 Artikeln → 0: abgelaufene Codes PAPA25/SUMMER15/BUNDLE20 → WELCOME10-Satz; «UV400» bei Retro-Brille (nur «UV-Schutz» belegt) in 6 Artikeln; Sportuhr-«wasserdicht»; Geschenkbox; Titan/22 g/Etui erfunden; «7–14 Werktage» → je nach Artikel; FR in 4 Artikeln nachgezogen.
+- Prüfer: IP67/IP68 wurde nicht erkannt → Regel gefixt. **Offen:** 6 Artikel versprechen «ab 2 Artikeln automatisch 10 %» — der automatische Rabatt ist seit 27.10. EXPIRED (gilt nur noch Kollektion mengenrabatt-ab-2-stueck 5/10 %). Preiswache sieht Preise in <li>-Merkmallisten unter dem Produktabsatz nicht (sommer-2026 «CHF 39.90» Retro-Brille). → Folge-Workflow.
+
 ## 2026-12-17 09:00 UTC · 💰 Ratgeber-Preise: 11 Handfälle gelöst (wf_f88c814d-c7f)
 - Wache RATGEBER-PREISE ok (360 Artikel, 685 Produkte, Exit 0). Vatertag-Uhr «Saphir/316L/500-Franken-Look CHF 129.90» verlinkte Quarzuhr 16.90 → auf belegte Saphir-316L-Uhr 45.90 umgelinkt, erfundene Kundenbewertung «Marco K.», «50 m wasserdicht», Geschenkbox raus. UV400-«5er-Set» → Einzelbrille (UV400 belegt). Spannen = Shop. Männerröcke-Ratgeber: Damenkleid-Karte entfernt.
 - Prüfer behob 1 übersehenen Preis (CHF 39.90 im eigenen <p> hinter <ul> → Wache-Lücke) und meldet offen: Vatertag-Artikel Retro-Brille «UV400» unbelegt, «Beide in Geschenkboxen» unbelegt, Code «PAPA25 25 %» ungeprüft → Folge: Rabattcodes/Versprechen in Artikeln gegen Shop prüfen.

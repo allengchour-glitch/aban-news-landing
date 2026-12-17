@@ -170,6 +170,11 @@ PRUEFUNGEN = [
     # Wache liest nur (SCHARF fliegt hier raus), gebündelt 40 Handles je Anfrage, Exit 2 = ⚠️ Abweichung, 3 = unklar.
     ("RATGEBER-PREISE-TEST", ["python3", "automation/ratgeber_preise_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("RATGEBER-PREISE", ["python3", "automation/ratgeber_preise_wache.py", "--wache"], "wache", "--wache"),
+    # 17.12.2026 (dropship/RATGEBER-VERSPRECHEN-1712.md): Rabattcodes (abgelaufen/falsche Prozente) und Produkt-Versprechen (wasserdicht/UV400/
+    # Geschenkbox/Saphir/316L/Echtleder, Gratis-Schwelle, Lieferzeit) in Blog-Artikeln DE+FR gegen Shop-Codes und Produkttext. Test = Kanarien
+    # (PAPA25, Geschenkbox, Retro-Brille UV400) + Mutationsprobe (kein Netz); Wache liest nur, Exit 2 = ⚠️ Befund, 3 = unklar.
+    ("RATGEBER-VERSPRECHEN-TEST", ["python3", "automation/ratgeber_versprechen_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("RATGEBER-VERSPRECHEN", ["python3", "automation/ratgeber_versprechen_wache.py", "--wache"], "wache", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
