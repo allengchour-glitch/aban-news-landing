@@ -459,6 +459,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-17 · ⌚ **Uhren-Wasser fertig: 624 wartende Uhren über CJ-Zusatzkonto 2 geprüft (Hauptkonto leer), 630 geschrieben, Wache UHREN-WASSER ok 2'262/2'262; Uhrenarmband ≠ Uhr (Regel `zubehoer`); leeres CJ-Konto stoppt nur die Abfragen, nicht den Lauf.** `dropship/UHREN-WASSER-1712.md`
 - 2026-12-17 · 🔥 **Gefahrgut: Brennstoff-Feuerzeuge haben keine CJ-Linie CN→CH → 16 DRAFT, Regel `gefahrgut_regel` als Tor in 4 Importern + Wächter. Shopify `title:*wort*` findet keine Komposita (Sturmfeuerzeug) → Suchlisten mit Komposita.** `dropship/GEFAHRGUT-WERKZEUG-1712.md`
 - 2026-12-17 · 👂 **Ohrschmuck-Quelle: Importer/Text-KI erzeugen «Ohrclip/ohne Ohrloch» nur mit CJ-Beleg (clip-on/non-pierced …); Regel `ohrschmuck_verschluss`, Haken in `fallenSicher` + `produkttext_duenn.py`. Modultest ≠ Verdrahtungstest.** `dropship/OHRSCHMUCK-QUELLE-1712.md`
 - 2026-12-17 · 👂 **«Ohne Ohrloch»/«ohne Piercing» nur mit Foto-Beleg: CJ «Ear Clip/Ear Cuffs» ≠ Klemme; 3 Falschversprechen korrigiert, Wächter `ohrloch_versprechen_wache.py` (Ohrloch+Piercing) täglich. Chromium-Pfad versionsfest `/opt/pw-browsers/chromium` (1194 war weg).** `dropship/OHRCLIP-REST-1712.md`

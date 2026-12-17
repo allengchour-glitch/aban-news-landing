@@ -7,6 +7,13 @@
 > in `CLAUDE.md` unter «📚 Jüngste Lehren» eine EINZEILE mit Datum. Suche: `python3 tools/gedaechtnis.py "stichwort"`.
 > Reihenfolge wie im Original (grob neueste zuerst, dann ältere Blöcke). `sort -u` ist hier verboten (Prosa).
 
+## 2026-12-17 08:45 UTC · ⌚ Uhren-Wasser Restlauf: 624 wartende Uhren gegen CJ geprüft, alle 2'262 belegt (automation/uhren_wasser_beleg.py, #114)
+- Vorher 624 «wartet auf CJ» + 2 von Hand; nachher 0 (`--wache`: ok). 618 geschrieben + 12 Titel von Hand, 174 Titel ohne «wasserdicht», FR 2 (frischer Digest). Bericht `dropship/UHREN-WASSER-1712.md`, Sicherung `dropship/uhren-wasser-1712/vorher.jsonl`.
+- **CJ-Hauptkonto war um 07:45 leer (16900500), Lauf kroch mit ~1/min → `CJ_KONTO=2` (Zusatzkonto, eigener Takt 1,5 s): 586 Abfragen in 17 min.** Der Tageslauf vom 16.12. 17:56 hatte nichts geschrieben: `cj()` wirft bei leerem Konto SystemExit und riss den ganzen Lauf vor dem Schreiben mit → jetzt nur Abfragen stoppen, Ledger je Antwort (`_uhren_wasser_cj.tsv`), Aufseher mit `CJ_KONTO=2`.
+- **Zubehör ist keine Uhr:** «Taucher-Uhrenarmband» lief als Uhr durch und bekam «trage die Uhr nicht beim Schwimmen» → zurückgesetzt, Regel `zubehoer` (Bestand + Importer). Titel-Muster: «und wasserdichtem X» verlor das «und», «Quarz-Uhr 30 m, 54 mm» behielt die Tiefe → 2 Muster + Kanarien.
+- **Mutationsprobe zählte Abstürze als «überlebt»** (Selbsttest endete mit KeyError statt «FEHLER») → Exit ≠ 0 zählt jetzt als gefangen; 9/9.
+- Restrisiko: 5 Billiguhren mit CJ «30 ATM» heissen jetzt «zum Schwimmen geeignet (laut Herstellerangabe)». Offen: 30 «Armband»-Titel mit Tag uhren (eigene Klasse).
+
 ## 2026-12-17 11:00 UTC · 🏷️ Seiten + Kollektionen: Preis-/Spar-Versprechen (wf_fad58ace-9f8)
 - Wachen RATGEBER-PREISE/-VERSPRECHEN prüfen jetzt 2'051 Dokumente (360 Artikel, 112 Seiten, 1'579 Kollektionen) DE+FR. Vorher 9 Preisabweichungen (6 Seiten, 1 Kollektion) + 9 Versprechen in 7 Seiten → korrigiert; erfundene «Travel-Set spar CHF 20», Vatertag-/Selfcare-/Weihnachts-Deluxe-/Studenten-Boxen → echte Kollektionsnamen. Neue Regeln: Kollektionskarten-Preis = «ab ≥ min aktiv», Spar-Versprechen nur mit Vergleichspreis, %-Rabatt ohne Code braucht aktiven Rabatt, LI kein Gratisversand. Impressum/Policies nur melden; JSON-LD nie automatisch. Tests 81 (50/50) + 110 (65/65). Laufzeit 24 s/14 s, gemeinsamer 20-Min-Cache.
 - Prüfer: kein Fehler. Offen redaktionell: Diffuser-Ratgeber 20/28 Karten nennen Modellpreise ohne exakt passendes Produkt (Preis ab-wahr); Tasse 24.90 im «um CHF 20»-Absatz.

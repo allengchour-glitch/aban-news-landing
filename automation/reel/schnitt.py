@@ -81,7 +81,10 @@ import overlay as ov  # noqa: E402  (nur Bausteine importieren: font, spaced, wr
 FF = shutil.which('ffmpeg') or 'ffmpeg'
 THREADS = str(os.environ.get('SCHNITT_THREADS', '2'))
 W, H, FPS = 1080, 1920, 30          # FPS = Rueckfall; der Plan waehlt 25 fuer 25/50-fps-Quellen (siehe plan: 'fps')
-VERSION = 9
+VERSION = 10         # 17.12.2026: + teil_nutzbar je Fremdtext-Einstellung (Teilrettung) — alte Caches neu analysieren
+# 17.12.2026 Teilrettung: kuerzeste saubere Teilstrecke einer Fremdtext-Einstellung (2 Stuecke a 0,6 s Mindeststueck passen hinein)
+TEIL_MIN_S = 1.2
+TEIL_RAND = 0.2      # Sicherheitsabstand der Teilstrecke zum naechsten Fremdtext-Bild (Abtastversatz des 2-fps-Rasters)
 TESS_URL = 'https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/chi_sim.traineddata'   # 2'469'156 Byte
 # Pruef-Tor am fertigen Reel (Exit 4, Datei geloescht): alles GEMESSEN am Ergebnis, nicht am Plan
 TOR = dict(lufs=-14.0, lufs_tol=1.0, tp_max=-1.5, versatz_max=1, sicht_min=2.5)
@@ -685,6 +688,59 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
                         preise=sorted(pre))
         e['fremdtext'] = bool(gruende)
         e['fremdtext_grund'] = '; '.join(gruende)
+        # 17.12.2026 Teilrettung (REEL-NACHSCHUB-1712.md): Fremdtext nur in EINEM TEIL einer langen Einstellung (Preis-Einblendung
+        # 3 s in einer 20-s-Kamerafahrt) verwarf bisher die ganze Einstellung. GEMESSEN 17.12.: 10 von 40 zwischengespeicherten
+        # Exit-3-Quellen sind EINE lange Einstellung (14-45 s) mit Fremdtext. Saubere Teilstrecken = Laeufe von Bildern im
+        # 0,5-s-Raster (doppelt so dicht wie die Pruefung sauberer Einstellungen), in denen JEDES Bild OCR-sauber ist (kein
+        # einziges lateinisches Wort, Preis, Handle, Marke, CJK — strenger als die Einstellungsregel «>= 3 Woerter») UND die
+        # Kanten-Heuristik in < 20 % der Bilder der Strecke Textzeilen sieht (dieselbe Schwelle wie fuer saubere Einstellungen;
+        # je Bild waere sie zu streng: Glitzer-Hintergrund zuendet sie in 60 % der Bilder ohne jeden Text, GEMESSEN 1409438231606464512). Nie bei eingebranntem Logo (steht im ganzen Video). Verwendet wird sie im Plan
+        # NUR, wenn kein textfreier Zuschnitt die ganze Einstellung rettet.
+        e['teil_nutzbar'] = []
+        if gruende and not logos and ocr_an and len(G2) and (b - a) >= TEIL_MIN_S + 0.5:
+            ks = [kk for kk in range(int(math.ceil(a * 2 - 1e-6)), min(len(G2), int(math.ceil(b * 2 - 1e-6)))) if a - 1e-6 <= kk / 2 < b]
+
+            def _dreckig(fb):
+                return bool(fb['lat'] or fb['handles'] or fb['marken'] or fb['cjk'] or fb['preise'])
+            sauber_k = {}
+            for kk in ks:                                  # erst die vorhandenen 1-s-Proben
+                if kk in ocr_bilder and _dreckig(ocr_bilder[kk]):
+                    sauber_k[kk] = False
+            for kk in ks:                                  # dann jedes noch offene Bild nachlesen (0,5-s-Raster)
+                if kk in sauber_k:
+                    continue
+                fb = ocr_bilder.get(kk)
+                if fb is None:
+                    we = ocr(G2[kk], 'eng')
+                    if we is None:
+                        sauber_k[kk] = False; continue    # OCR-Fehler = nicht sauber (nie still «sauber»)
+                    wc = ocr(G2[kk], 'chi_sim', tess) if tess else []
+                    fb = fremdtext_woerter(we, wc)
+                sauber_k[kk] = not _dreckig(fb)
+            laeufe, lauf = [], []
+            for kk in ks:
+                if sauber_k.get(kk):
+                    lauf.append(kk)
+                else:
+                    if lauf:
+                        laeufe.append(lauf)
+                    lauf = []
+            if lauf:
+                laeufe.append(lauf)
+            for L_ in laeufe:
+                # an der Einstellungsgrenze bis zur Grenze, sonst nur bis zum letzten sauber gelesenen Bild (nie in die ungepruefte
+                # Luecke zum Fremdtext) minus TEIL_RAND: das 2-fps-Bild «9,0 s» kann ein Quellbild daneben sein (GEMESSEN Selbsttest
+                # 17.12.: Text bis einschliesslich 9,00 s, Bild «9,0» las sauber)
+                lo = a if L_[0] == ks[0] else L_[0] / 2 + TEIL_RAND
+                hi = b if L_[-1] == ks[-1] else L_[-1] / 2 - TEIL_RAND
+                if hi - lo < TEIL_MIN_S:
+                    continue
+                # Kanten-Heuristik wie fuer saubere Einstellungen: Textzeilen in >= 20 % der Bilder der Strecke = Verdacht fremde Schrift
+                if float(np.mean([bool(text2[kk]) for kk in L_])) >= 0.2:
+                    continue
+                for na, nb_ in _abziehen((lo, hi), []):
+                    e['teil_nutzbar'].append([_r(na), _r(nb_)])
+            e['teil_proben'] = dict(bilder=len(ks), sauber=sum(1 for kk in ks if sauber_k.get(kk)))
         e['text_boxen'] = [list(b_) for b_ in _boxen_vereinen(bx)]
         # Balken (eingebrannt, je Einstellung wie cropdetect reset=1): Randzeilen/-spalten, die in JEDEM Bild dunkel sind
         fr = g4[s4] if len(g4[s4]) else g4[:1]
@@ -1265,6 +1321,30 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
     fenster = {}
     info_q = info(quelle)
     zugeschnitten = set()
+    teilgerettet = []
+
+    def _teil_retten(e, warum):
+        """17.12.2026: Zuschnitt rettet die Fremdtext-Einstellung nicht -> nur ihre nachweislich sauberen Teilstrecken
+        (analyse: teil_nutzbar, jedes Bild im 0,5-s-Raster OCR-sauber). Sonst verworfen wie bisher."""
+        teil = []
+        for ta, tb in e.get('teil_nutzbar') or []:
+            for na, nb_ in e['nutzbar']:
+                lo, hi = max(ta, na), min(tb, nb_)
+                if hi - lo >= 0.3:
+                    teil.append([_r(lo), _r(hi)])
+        weg = _r(e['nutzbar_s'] - sum(hb - la for la, hb in teil), 2)
+        if not teil or sum(hb - la for la, hb in teil) < TEIL_MIN_S:
+            L('fremdtext', f"Einstellung {e['id']} verworfen", e['fremdtext_grund'] + ' — ' + warum)
+            return False
+        tp = e.get('teil_proben') or {}
+        L('fremdtext', f"Einstellung {e['id']} teilweise verwendet: {teil}", f"{e['fremdtext_grund']} — {warum}; behalten nur "
+          f"Strecken, deren Bilder im 0,5-s-Raster alle OCR-sauber sind ({tp.get('sauber', '?')}/{tp.get('bilder', '?')} Bilder), "
+          f"{weg:.1f} s mit Fremdtext entfernt")
+        e['nutzbar'] = teil; e['nutzbar_s'] = _r(sum(hb - la for la, hb in teil), 2)
+        e['fremdtext_teil'] = e['fremdtext_grund']; e['fremdtext'] = False; e['text_boxen'] = []
+        teilgerettet.append(e)
+        return True
+
     for e in sauber + fremd:
         bx0, by0, bw, bh, ex, ey = rahmen(e)
         boxen = [(b[0] - bx0, b[1] - by0, b[2], b[3]) for b in e['text_boxen']] if e['fremdtext'] else []
@@ -1272,16 +1352,16 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
         f = _fenster(bw, bh, AR, ex, ey, boxen=boxen, skalen=skalen)
         if f is None:
             if e['fremdtext']:
-                L('fremdtext', f"Einstellung {e['id']} verworfen", e['fremdtext_grund'] + ' — kein textfreies Fenster moeglich')
+                _teil_retten(e, 'kein textfreies Fenster moeglich')
             continue
         (x, y, w, h), anteil, sk = f
         fen = [x + bx0, y + by0, w, h]
         if e['fremdtext']:
             if sk < 0.7 or not e['text_boxen']:
-                L('fremdtext', f"Einstellung {e['id']} verworfen", e['fremdtext_grund']); continue
+                _teil_retten(e, 'kein Zuschnitt (Text zu gross/ohne Box)'); continue
             ok, beleg = _ocr_fenster_sauber(quelle, e, fen, info_q)
             if not ok:
-                L('fremdtext', f"Einstellung {e['id']} verworfen", e['fremdtext_grund'] + f' — Zuschnitt nicht sauber ({beleg})')
+                _teil_retten(e, f'Zuschnitt nicht sauber ({beleg})')
                 continue
             L('fremdtext', f"Einstellung {e['id']} zugeschnitten {fen}", f"{e['fremdtext_grund']} — Fenster meidet alle "
               f"Textboxen, Zoom {1 / sk:.2f}x; nachweislich sauber: {beleg}")
@@ -1289,7 +1369,19 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
         if e.get('balken'):
             L('balken', f"Einstellung {e['id']}: eingebrannte Balken weg -> {e['balken']}", 'Rand in jedem Bild dunkel (cropdetect je Einstellung)')
         fenster[e['id']] = dict(fenster=fen, anteil=_r(anteil, 3), skala=sk)
+    for e in teilgerettet:                            # 17.12.2026: Teilstrecken wie saubere Einstellungen (Fenster ohne Textboxen)
+        bx0, by0, bw, bh, ex, ey = rahmen(e)
+        f = _fenster(bw, bh, AR, ex, ey, boxen=[], skalen=(1.0,))
+        if f is None:
+            L('fremdtext', f"Einstellung {e['id']} verworfen", 'Teilstrecke ohne Fenster'); continue
+        (x, y, w, h), anteil, sk = f
+        if e.get('balken'):
+            L('balken', f"Einstellung {e['id']}: eingebrannte Balken weg -> {e['balken']}", 'Rand in jedem Bild dunkel (cropdetect je Einstellung)')
+        fenster[e['id']] = dict(fenster=[x + bx0, y + by0, w, h], anteil=_r(anteil, 3), skala=sk)
+        sauber.append(e)
     sauber = [e for e in sauber if e['id'] in fenster]
+    _drin = {e['id'] for e in sauber}
+    verworfen = [(eid, gr) for eid, gr in verworfen if eid not in _drin]   # teilgerettete/zugeschnittene nicht als «nicht verwendet» melden
     for eid, gr in verworfen:
         L('material', f'Einstellung {eid} nicht verwendet', gr)
     U = sum(e['nutzbar_s'] for e in sauber)

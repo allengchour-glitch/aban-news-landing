@@ -140,7 +140,7 @@ PRUEFUNGEN = [
     ("UHREN-WASSER-TEST", ["python3", "automation/uhren_wasser_beleg.py", "--selbsttest"], "exit", "--selbsttest"),
     ("UHREN-WASSER-IMPORT-TEST", [NODE, "automation/uhren_wasser_import_test.mjs"], "exit", "_test.mjs"),
     # 17.12.2026: Bestand lesend — jede aktive Uhr (auch Neuimporte) ohne Wasseraussage oder mit Datenblatt-Beleg; ⚠️ zeigt Rest (Plan/von Hand/wartet CJ).
-    # Geschrieben wird nur vom Tageslauf in fixer_keepalive.sh (--lauf SCHARF, Deckel 150 CJ-Abfragen). Bericht dropship/UHREN-WASSER-1712.md.
+    # Geschrieben wird nur vom Tageslauf in fixer_keepalive.sh (--lauf SCHARF, CJ-Konto 2, Deckel 150 Abfragen; Tagesbericht dropship/UHREN-WASSER-1612.md, Lauf 17.12. dropship/UHREN-WASSER-1712.md).
     ("UHREN-WASSER", ["python3", "automation/uhren_wasser_beleg.py", "--wache"], "wache", "--wache"),
     # 16.12.2026 Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne», dropship/TEIL-ALS-GERAET-1612.md): Kanarien JS=PY (hermetisch) und Wächter über NEUE aktive
     # CJ-Produkte der letzten 48 h (Signal Gewicht + CJ-Englischname; CJ nur Zusatzkonto 2, Deckel 120 Aufrufe, liest nur). Exit 2 = ⚠️ Treffer.

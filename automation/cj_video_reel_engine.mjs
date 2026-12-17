@@ -41,7 +41,8 @@ const DRY = process.env.DRY === '1';
 const FRAGEN = parseInt(process.env.FRAGEN || '200', 10);  // CJ-Anfragen je Lauf (Video-Quote gemessen 22.09.: 1 von 80 — die Importer haengten Videos nur bei cj_category_fill an)
 const CSV = 'automation/reels_seed.csv';
 const LEDGER = 'dropship/_cj_reel_gebaut.txt';            // pid → nur nach Erfolg
-const KEINVIDEO = 'dropship/_cj_reel_kein_video.txt';      // pid → CJ hat kein Video (nicht nochmal fragen)
+const KEINVIDEO = 'dropship/_cj_reel_kein_video.txt';
+const WEITERE_VIDEOS = Number(process.env.REEL_WEITERE_VIDEOS ?? 2);   // 17.12.2026: bei Exit 3 bis zu N weitere CJ-Videos desselben Produkts      // pid → CJ hat kein Video (nicht nochmal fragen)
 // 30.09.2026: der Motor prüfte nie gegen das Meisterwerk-Tor (meisterwerk_tor.py) — der Poster verwarf danach 14/14 Reels
 // des Tages (HOOK < 3,0). Jetzt: Einstieg = bewegteste Sekunde der Quelle (reel/hook_start.py), fertiges Reel durchs Tor,
 // Durchgefallene kommen nicht in die Queue, sondern hierher (pid\tdatum\tgründe) und werden nicht erneut gefragt.
@@ -208,8 +209,12 @@ async function cjVideo(pid) {
       if (j && Number(j.code) === 1600200) { letzter = 'Drossel 1600200'; await sleep(8000); continue; }     // Drossel: warten
       if (j && (Number(j.code) === 16900500 || /Insufficient API points/i.test(String(j.message || '')))) throw new Error('CJ-Tagesbudget erschoepft');
       const d = Array.isArray(j?.data) ? j.data : [];
-      const v = d.filter(x => x && x.videoUrl).sort((a, b) => (b.videoSize || 0) - (a.videoSize || 0))[0];
-      if (v) return { url: v.videoUrl };
+      // 17.12.2026: ALLE Videos der Antwort zurückgeben (grösstes zuerst) — scheitert das erste am Schnitt (Exit 3, z. B. Fremdtext),
+      // versucht der Motor die nächsten ohne neue CJ-Frage (REEL-NACHSCHUB-1712.md: 1719592671573970944 hat 7 Videos, das erste
+      // war Exit 3, Video 3 und 4 ergaben ein Reel).
+      const vs = d.filter(x => x && x.videoUrl).sort((a, b) => (b.videoSize || 0) - (a.videoSize || 0));
+      const v = vs[0];
+      if (v) return { url: v.videoUrl, urls: [...new Set(vs.map(x => x.videoUrl))] };
       if (j && (Number(j.code) === 200 || Number(j.code) === 0) && (j.data == null || Array.isArray(j.data))) return { leer: true };
       return { fehler: `code ${j?.code ?? '?'} ${String(j?.message || '').slice(0, 60)}`.trim() };
     } catch (e) { if (/Tagesbudget/.test(String(e))) throw e; letzter = String(e.message || e).slice(0, 60); await sleep(3000); }
@@ -859,6 +864,7 @@ for (const k of reihe) {
     if (cv.fehler) { console.log(`   ${k.pid}: CJ-Fehler (${cv.fehler}) → Tagessperre, kein kein-Video-Eintrag`); if (!DRY) fehlerMerken(k.cjpid, cv.fehler); continue; }
     if (!cv.url) { if (!DRY) fs.appendFileSync(KEINVIDEO, `${k.cjpid}\t${new Date().toISOString().slice(0, 10)}\n`); continue; }
     vurl = cv.url;
+    k.weitere = (cv.urls || []).filter(u => u !== cv.url).slice(0, WEITERE_VIDEOS);
   }
   // R1 Schritt 4 für Scan-/NUR_PID-Kandidaten (Index-Kandidaten sind schon geprüft): erst nach dem Video-Fund, damit die
   // vielen Leerfragen des Scans keine Shopify-Abfrage kosten. Durchgefallen → überspringen, kein Ledger.
@@ -905,7 +911,17 @@ for (const k of reihe) {
     const mw = musikWahl(th, k.pid), musik = mw.datei;
     console.log(`   Musik: ${musik} ab ${mw.start}s [${th}]`);
     st = stimmeBauen(k.pid, th, hook, k, benefit);
-    const rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st });
+    let rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st });
+    // 17.12.2026: Quelle ungeeignet (Exit 3) → die weiteren CJ-Videos desselben Produkts (schon in der Antwort, keine neue CJ-Frage).
+    // Gleiche Tore (schnitt.py, Meisterwerk, Fremdmarke, Jury) — nur eine andere Quelle. Exit 4/1 nicht: das ist kein Quellen-Urteil.
+    for (let wi = 0; !rb.ok && rb.code === 3 && wi < (k.weitere || []).length; wi++) {
+      console.log(`   ⛔ schnitt Exit 3 (Video ${wi + 1}): ${rb.grund.slice(0, 110)}`);
+      fs.rmSync(src, { force: true });
+      if (!laden(k.weitere[wi], src, 'https://developers.cjdropshipping.com/')) { console.log(`   ↻ CJ-Video ${wi + 2}/${k.weitere.length + 1}: Download leer`); continue; }
+      quelleTxt = `cj-video${wi + 2}`; kurzIst = kurzeSeite(src);
+      console.log(`   ↻ CJ-Video ${wi + 2}/${k.weitere.length + 1}: ${k.weitere[wi].slice(0, 70)} (${kurzIst} px)`);
+      rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st });
+    }
     if (!rb.ok) {
       console.log(`   ⛔ schnitt Exit ${rb.code}: ${rb.grund} → nicht in die Queue`);
       // 3 = Quelle ungeeignet, 4 = Ausgabetor: dauerhaft → Ledger (nicht erneut fragen); 1 = Fehler (OCR, Musik) → vorübergehend

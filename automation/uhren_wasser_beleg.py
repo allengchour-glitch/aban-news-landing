@@ -99,6 +99,9 @@ def meter_aus(text):
     return min(werte) if werte else None
 
 
+CJ_WASSER = r"water\s?-?(proof|resist)|swim\s?-?proof"   # 17.12. Prüfer: «Black (50m swimproof)» galt sonst als «nichts»
+
+
 def cj_wasser(d):
     """CJ product/query-Daten → {'art': wert|ip|ja|nein|keine, 'm', 'ip', 'quelle', 'beleg'}. Reine Funktion."""
     desc = d.get("description") or ""
@@ -110,7 +113,7 @@ def cj_wasser(d):
         if not z:
             continue
         m = re.match(r"^\s*([^:：]{2,40})[:：]\s*(.+)$", z)
-        if m and re.search(r"water\s?-?(proof|resist)", m.group(1), re.I):
+        if m and re.search(CJ_WASSER, m.group(1), re.I):
             v = m.group(2).strip().lower()
             beleg.append(z[:80])
             if re.match(r"^(no\b|none|not|non[\s-]?waterproof|without)", v):
@@ -125,7 +128,7 @@ def cj_wasser(d):
             elif re.search(r"yes|life|daily|splash|waterproof|water resist|rain", v):
                 ja = True
             continue
-        if re.search(r"water\s?-?(proof|resist)", z, re.I):
+        if re.search(CJ_WASSER, z, re.I):
             # freie Zeile «30M waterproof», «Waterproof depth 50 meters», «Life waterproof»
             if re.search(r"\bnot\s+water|\bnon[\s-]?waterproof", z, re.I):
                 nein = True; beleg.append(z[:80]); continue
@@ -137,7 +140,7 @@ def cj_wasser(d):
             else:
                 ja = True; beleg.append(z[:80])
     quelle = "Datenblatt"
-    if not (nein or werte or ips or ja) and re.search(r"water\s?-?(proof|resist)", name, re.I):
+    if not (nein or werte or ips or ja) and re.search(CJ_WASSER, name, re.I):
         quelle = "Produktname"
         w = meter_aus(name)
         if w:
@@ -782,7 +785,11 @@ def selbsttest():
                  ("Uhr für Männer und Frauen – Wasserfest 30 m", "Uhr für Männer und Frauen"), ("Herren Quarzuhr, 30M wasserdicht, leuchtend", "Herren Quarzuhr, leuchtend"),
                  ("Butterfly-Clip Stahlarmband Herren-Wasseruhr Leuchtfunktion", "Butterfly-Clip Stahlarmband Herren-Uhr Leuchtfunktion"),
                  ("Tourbillon \"Water Ghost\" Automatikuhr für Herren", "Tourbillon \"Water Ghost\" Automatikuhr für Herren"),
-                 ("Vintage Wassertröpfchen Armbanduhren Quarz", "Vintage Wassertröpfchen Armbanduhren Quarz")]:
+                 ("Vintage Wassertröpfchen Armbanduhren Quarz", "Vintage Wassertröpfchen Armbanduhren Quarz"),
+                 # 17.12. echte Fälle: «und» blieb hängen / nackte Tiefe blieb stehen
+                 ("Sportuhr mit Chronograph und wasserdichtem Edelstahlarmband", "Sportuhr mit Chronograph und Edelstahlarmband"),
+                 ("Wasserdichte Quarz-Uhr 30 m, 54 mm, Metallgehäuse", "Quarz-Uhr, 54 mm, Metallgehäuse"),
+                 ("Herrenuhr 30 mm Edelstahl", "Herrenuhr 30 mm Edelstahl")]:
         ok(titel_neu(a) == b, f"Titel «{a}» → «{titel_neu(a)}» (soll «{b}»)")
     ok(titel_neu("Solar Taucheruhr aus Edelstahl") is None, "Taucheruhr nur von Hand")
     # 17.12.: Zubehör mit «uhr» im Titel ist keine Uhr (echte Fälle aus dem Lauf 17.12.: Band bekam sonst «trage die Uhr nicht beim Schwimmen»)
@@ -796,6 +803,7 @@ def selbsttest():
     ok(cj_wasser({"description": "Its large dial ensures clear readability, while its water resistance makes it suitable for everyday wear."})["art"] == "ja", "Fliesstext «water resistance» = ja ohne Wert")
     ok(cj_wasser({"description": "Please note: the life is waterproof. It cannot be worn for swimming, bathing"})["art"] == "ja", "«life is waterproof» = ja")
     ok(cj_wasser({"description": "Water resistance: 10ATM watch"}).get("m") == 100, "«10ATM watch» = 100 m")
+    ok(cj_wasser({"description": "Color: Black (50m swimproof), Army Green (50m swimproof)"}).get("m") == 50, "«50m swimproof» = 50 m (Prüfer 17.12.)")
     ok(titel_neu("Lumenwasserfeste Quarz-Uhr") is None, "Kompositum ohne Bindestrich → von Hand")
     # HTML
     h = ('<p>Diese Uhr hat ein Quarzwerk. Die wasserdichte Herrenuhr leuchtet im Dunkeln. Sie ist bis 30 Meter wasserdicht und hält kurzem Untertauchen stand.</p>'

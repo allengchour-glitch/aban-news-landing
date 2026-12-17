@@ -12,7 +12,8 @@ for (const [a, b] of [['Wasserdichte Quarzuhr für Erwachsene', 'Quarzuhr für E
   ['Business-Quarzuhr mit 30-m-Wasserschutz', 'Business-Quarzuhr'], ['Herren-Sportuhr wasserdicht & leuchtend', 'Herren-Sportuhr leuchtend'],
   ['Herrenuhr, Automatik, wasserdicht, Kalender', 'Herrenuhr, Automatik, Kalender'], ['Wasserdichte Quarz-Uhr 30 m', 'Quarz-Uhr'],
   ['Uhr für Männer und Frauen – Wasserfest 30 m', 'Uhr für Männer und Frauen'], ['Herren Quarzuhr, 30M wasserdicht, leuchtend', 'Herren Quarzuhr, leuchtend'],
-  ['Tourbillon "Water Ghost" Automatikuhr für Herren', 'Tourbillon "Water Ghost" Automatikuhr für Herren'], ['Solar Taucheruhr aus Edelstahl', 'Solar Taucheruhr aus Edelstahl']])
+  ['Tourbillon "Water Ghost" Automatikuhr für Herren', 'Tourbillon "Water Ghost" Automatikuhr für Herren'], ['Solar Taucheruhr aus Edelstahl', 'Solar Taucheruhr aus Edelstahl'],
+  ['Sportuhr mit Chronograph und wasserdichtem Edelstahlarmband', 'Sportuhr mit Chronograph und Edelstahlarmband'], ['Wasserdichte Quarz-Uhr 30 m, 54 mm, Metallgehäuse', 'Quarz-Uhr, 54 mm, Metallgehäuse']])
   ok(wasserTitel(a) === b, `Titel «${a}» → «${wasserTitel(a)}» (soll «${b}»)`);
 const o = wasserSicher({ title: 'Wasserdichte Quarzuhr für Herren', html: '<p>Für den Alltag zeigt diese Quarzuhr die Zeit klar an. Die wasserdichte Uhr leuchtet im Dunkeln. Sie ist bis 30 m wasserdicht und eignet sich zum Schwimmen. Das Gehäuse ist aus Edelstahl, 42 mm.</p><h4>Glas und Wasserschutz</h4><p>Mineralglas.</p><h3>Das zeichnet es aus</h3><ul><li>Quarzwerk</li><li>Wasserdicht für den Alltag</li><li>Leuchtzeiger</li></ul>' });
 ok(o.title === 'Quarzuhr für Herren', 'Titel ' + o.title);

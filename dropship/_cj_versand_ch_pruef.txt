@@ -22071,3 +22071,7 @@ strickpullover-mit-rundhals-und-relaxed-fit-602000	2608030243031602700	16	10.85	
 stoff-wanduhr-mit-kreativem-design-627700	2608090343201628300	16	7.43	ok	landeseite
 m-2-ngff-ssd-d24381	7365F525-8F07-44A2-A73E-8941936661C6	16	5.93	ok	landeseite
 m-2-ssd-256gb-534d02	24BB3075-28A4-4F07-8A16-FC3332664E57	16	4.50	ok	landeseite
+freizeit-hose-mit-schlankmachendem-schnur-desi-620900	2608010747201621600	16	9.63	ok	landeseite
+gepunktete-caprihose-mit-schmaler-passform-624800	2604021700321625300	16	6.33	ok	landeseite
+high-waist-hose-geburstet-weich-611700	2604021147431612100	16	7.43	ok	landeseite
+flare-pants-fur-sport-freizeit-602800	2603251231161603200	16	8.54	ok	landeseite

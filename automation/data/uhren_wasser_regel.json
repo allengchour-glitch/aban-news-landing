@@ -3,10 +3,10 @@
   "uhr": "uhr|watch|chrono",
   "_zubehoer": "17.12.2026: Uhren-ZUBEHÖR (Armband, Box, Beweger) trägt «uhr» im Titel, ist aber keine Uhr — dort ist «wasserdicht» eine Aussage über das Band und der Satz «trage die Uhr nicht beim Schwimmen» wäre falsch. Gilt für Bestand und Importer.",
   "zubehoer": "uhren-?arm-?b(a|ä)nd|(arm)?b(a|ä)nd(er)?\\s+(für|fuer)\\s+([\\wäöü-]+\\s+)?\\w*(uhr|watch)|ersatzarmband|uhrenbox|uhrenkasten|uhrenständer|uhrenbeweger|uhrenaufbewahrung|watch\\s?(band|strap)|uhr(en)?-?(glas|schutz|hülle|ladekabel|ladegerät)|schutzhülle\\s+für\\s+\\w*uhr",
-  "anspruch": "wasser[\\s-]?(dicht|fest|abweisend|resistent|widerstand|geschützt|schutz|tauglich|taug\\b|test)\\w*|wasseruhr|spritzwasser\\w*|schwimm\\w*|(\\b(unter|ein)?tauch(en|t|tauglich\\w*|gänge?)\\b)|taucheruhr\\w*|tauchuhr\\w*|water[\\s-]?(proof|resist)\\w*|\\b\\d{1,3}\\s?(atm|bar)\\b|\\b(im|unter|ins)\\s+wasser\\b|wassersport\\w*|\\b(vor|gegen)\\s+(feuchtigkeit|nässe|regen)\\b|feuchtigkeitsschutz|regen(fest|dicht)\\w*",
-  "verneint": "(nicht|kein\\w*|ohne)\\s+([\\wäöü-]+\\s+){0,4}?(wasser[\\s-]?(dicht|fest|schutz)\\w*|schwimm\\w*|tauch\\w*|duschen|(im|unter|ins)\\s+wasser)|wasser[\\s-]?dicht\\w*\\s*:\\s*nein|vor dem (händewaschen|duschen|schwimmen)[^.]*\\bab(legen)?\\b",
+  "anspruch": "wasser[\\s-]?(dicht|fest|abweisend|resistent|beständig|widerstand|geschützt|schutz|tauglich|taug\\b|test)\\w*|\\bbis\\s+(zu\\s+)?\\d{1,3}\\s?(m|meter)\\s+vor\\s+wasser\\b|wasseruhr|spritzwasser\\w*|schwimm\\w*|(\\b(unter|ein)?tauch(en|t|tauglich\\w*|gänge?)\\b)|taucheruhr\\w*|tauchuhr\\w*|water[\\s-]?(proof|resist)\\w*|\\b\\d{1,3}\\s?(atm|bar)\\b|\\b(im|unter|ins)\\s+wasser\\b|wassersport\\w*|\\b(vor|gegen)\\s+(feuchtigkeit|nässe|regen)\\b|feuchtigkeitsschutz|regen(fest|dicht)\\w*",
+  "verneint": "(nicht|kein\\w*|ohne)\\s+([\\wäöü-]+\\s+){0,4}?(wasser[\\s-]?(dicht|fest|beständig|schutz)\\w*|schwimm\\w*|tauch\\w*|duschen|(im|unter|ins)\\s+wasser)|wasser[\\s-]?dicht\\w*\\s*:\\s*nein|vor dem (händewaschen|duschen|schwimmen)[^.]*\\bab(legen)?\\b",
   "kein_anspruch": "taucher(uhr)?[\\s-]?(stil|look|optik|design|lünette)\\w*|im taucher[\\s-]?stil",
-  "attribut_weg": "\\bwasser[\\s-]?(dicht|fest|abweisend|resistent)(e|er|es|en|em)\\b,?\\s+",
+  "attribut_weg": "\\bwasser[\\s-]?(dicht|fest|abweisend|resistent|beständig)(e|er|es|en|em)\\b,?\\s+",
   "titel_weg": [
     [
       "^wasser(dicht|fest)\\w*\\s+(.+?)\\s+\\d{1,3}\\s?(m|meter)$",
@@ -37,6 +37,14 @@
       ""
     ],
     [
+      "\\bund\\s+wasser(dicht|fest|resistent|abweisend)(e|er|es|en|em)\\s+(?=[\\wäöü])",
+      "und "
+    ],
+    [
+      "\\s+\\d{1,3}\\s?(m|meter)\\b(?=\\s*(,|$))",
+      ""
+    ],
+    [
       "\\s*(,|–|·|&|\\bund\\b)?\\s*\\bwasser(dicht|fest|resistent|abweisend|widerstandsfähig)(e|er|es|en|em)?\\b(?!-)",
       ""
     ],
@@ -61,7 +69,9 @@
     "Wasserwaage mit Magnet",
     "Gehäuse aus Edelstahl, 42 mm",
     "Gehäuse in Taucheruhr-Optik",
-    "Nicht unter Wasser tragen."
+    "Nicht unter Wasser tragen.",
+    "Die Uhr ist nicht wasserbeständig.",
+    "Zum Schutz vor Wasser gibt es keine Angabe, trag die Uhr deshalb nicht beim Schwimmen oder Duschen."
   ],
   "kanarien_anspruch": [
     "Wasserdichte Quarzuhr für Herren",
@@ -78,7 +88,10 @@
     "Die Uhr kann dauerhaft im Wasser getragen werden.",
     "Sie ist somit auch für Aktivitäten unter Wasser geeignet.",
     "Für den Alltag und leichte Wassersportarten hält diese Quarzuhr mit.",
-    "Das Gehäuse schützt vor Feuchtigkeit."
+    "Das Gehäuse schützt vor Feuchtigkeit.",
+    "Die Uhr bietet eine grundlegende Wasserbeständigkeit.",
+    "Wasserbeständig und leuchtend",
+    "Für sportliche Aktivitäten im Freien schützt die Uhr bis zu 30 m vor Wasser."
   ],
   "_ersatz": "Ersatz-Text im Python-Stil (\\\\2); der JS-Leser macht daraus $2.",
   "satz_weg": [
@@ -111,5 +124,7 @@
     "(,|\\bund)\\s+(design|gehäuse|konstruktion|schutz|technik|bauweise|glas|alltag)\\s*[.!]?\\s*$",
     "^\\s*(design|gehäuse|konstruktion|schutz|technik|bauweise|glas|material|farbe|farben)\\s*[.!]?\\s*$",
     "^\\s*(der|die|das)\\s+[\\wäöüß-]+\\s+(der|die|das|ein|eine)\\s+"
-  ]
+  ],
+  "_titel_weg_1712": "17.12.2026: «und wasserdichtem Edelstahlarmband» → «und Edelstahlarmband» (das allgemeine Muster nahm das «und» mit); nackte Tiefe «30 m» vor Komma/Ende fällt mit (Titel «Wasserdichte Quarz-Uhr 30 m, 54 mm»).",
+  "_anspruch_1712_pruefer": "17.12.2026 Prüfer: «Wasserbeständig(keit)» (4 aktive Uhren) und «schützt bis zu 30 m vor Wasser» (1) waren unsichtbar."
 }

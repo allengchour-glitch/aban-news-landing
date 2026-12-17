@@ -276,6 +276,28 @@ def main():
         r = cli('--plan', qt, '--musik', MUSIK)
         ok('alles Fremdtext -> Exit 3 mit Grund', r.returncode == 3 and r.stdout.startswith('UNGEEIGNET'), r.stdout.strip()[:90])
 
+        # 17.12.2026 Teilrettung (REEL-NACHSCHUB-1712.md): EINE 16-s-Kamerafahrt, Werbetext nur 6-9 s ueber die ganze Breite
+        # (kein Zuschnitt moeglich). Vorher: ganze Einstellung verworfen -> Exit 3. Jetzt: nur die sauberen Strecken, kein Stueck
+        # beruehrt den Text (6,0-9,0 s, +-1 Quellbild Toleranz).
+        qtl = os.path.join(arbeit, 'teil_text.mp4'); tpl = os.path.join(arbeit, 'text_teil.png')
+        text_png(tpl, ['BUY YOURS NOW', 'Everybody needs', 'this amazing gadget', 'ONLY $12.99'], 330)
+        ff('-loop', '1', '-framerate', '25', '-t', '16', '-i', tpl, '-filter_complex',
+           f"{ts2(16.0, box('B'))}[a];[a][0:v]overlay=0:0:shortest=1:enable='between(t,6,9)',format=yuv420p[v]", '-map', '[v]',
+           '-c:v', 'libx264', '-preset', 'ultrafast', '-t', '16', qtl)
+        Atl = S.analyse(qtl, cache=False)
+        etl = [e for e in Atl['einstellungen'] if e['start'] <= 7.5 < e['ende']]
+        teil = etl[0].get('teil_nutzbar') if etl else None
+        ok('Teilrettung (Analyse): Text-Einstellung erkannt, saubere Strecken meiden den Text 6-9 s', bool(etl) and etl[0]['fremdtext']
+           and bool(teil) and all(b <= 5.96 + 1e-6 or a >= 9.04 - 1e-6 for a, b in teil), f"{teil} · {etl[0]['fremdtext_grund'][:50] if etl else '-'}")
+        try:
+            Ptl = S.plan(Atl, MUSIK, ziel_s=10.0, einstieg=MUSIK_EIN)
+            nah = [s_ for s_ in Ptl['stuecke'] if s_['q_start'] < 9.04 and s_['q_start'] + s_['q_dauer'] * s_.get('tempo', 1.0) > 5.96]
+            ok('Teilrettung (Plan): Reel aus den sauberen Strecken, kein Stueck im Textbereich 6-9 s',
+               not nah and any(d_['schritt'] == 'fremdtext' and 'teilweise' in d_['entscheidung'] for d_ in Ptl['entscheidungen']),
+               f"{[(s_['q_start'], s_['q_dauer']) for s_ in Ptl['stuecke']]}")
+        except S.Ungeeignet as e_:
+            ok('Teilrettung (Plan): Reel aus den sauberen Strecken, kein Stueck im Textbereich 6-9 s', False, str(e_)[:90])
+
         qk = os.path.join(arbeit, 'zu_kurz.mp4')
         ff('-f', 'lavfi', '-i', ts2(4.0), '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', qk)
         r = cli('--plan', qk, '--musik', MUSIK)

@@ -18,6 +18,7 @@ ist: die Zeile sagt es, der Entscheid liegt beim Betreiber («Bild-Reels auch au
 
   python3 automation/reel_vorrat_wache.py          → eine Zeile (Aufseher/Keepalive)
   python3 automation/reel_vorrat_wache.py --test   → Kanarienvögel (Zuordnung, Zählung, fail-closed)
+  python3 automation/reel_vorrat_wache.py --video  → eine Zeile «VIDEO-NACHSCHUB: …» (17.12.2026: Video-ready < 3 bei offenen Video-Slots + Motor-Ausbeute 24 h)
 
 08.12.2026 (Befund AR-06, «Haken ≠ erledigt»): der Haken stand hinter «Bedarf 12 h 5 ✓» auch dann, wenn die Posts zurücklagen — gemessen an den letzten 5 Tagen (stündlich, 120 Stichpunkte,
 Vorrat = Stand 08.12.): 80 von 120 Zeilen trugen «✓» bei 24-h-Ist unter Soll, 14 davon INNERHALB einer ⚠️-Zeile (unter 60 % gepostet). Jetzt: der Vorrat heisst «gedeckt» (Wort statt Zeichen), das Zeichen «✓»
@@ -188,6 +189,114 @@ def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None, index_h=None,
     return ("⚠️ " if warn else "") + "REEL-VORRAT: " + " · ".join(teile)
 
 
+
+# ---------------------------------------------------------------- 17.12.2026: VIDEO-NACHSCHUB (REEL-NACHSCHUB-1712.md)
+# Befund 17.12. 08:30 UTC: 0 Video-Reels ready, 20 offene YouTube/IG-FB-Slots im 7-Tage-Planer (nur Video-Reels dürfen dorthin), der Motor
+# machte 2 Reels aus 76 CJ-Fragen. REEL-VORRAT warnt über die Gesamtlücke, sagt aber nicht, WARUM der Video-Vorrat leer ist. Diese Zeile:
+#   VIDEO-NACHSCHUB: ready 0 < 3 ⚠️ · offene Video-Slots 7 T 20 (youtube 12 · reel_igfb 8) · Motor 24 h: 3 Läufe, CJ gefragt 154 → mit Video 11 → ready 5 · Ausschuss: schnitt-3 3, …
+# Warnung nur, wenn ready < VIDEO_MIN UND der Planer in 7 Tagen offene Video-Slots hat (füllt social_vorlauf alles, ist «0 ready» gewollt).
+VIDEO_MIN = 3
+VIDEO_FORMATE = ("youtube", "reel_igfb")          # Planer-Formate, die nur Video-Reels nehmen (Bild-Reels dort gesperrt, s. netze_aus)
+PLAN = os.path.join(REPO, "dropship", "_vorlauf_plan.json")
+MOTOR_LOG = "/tmp/reel_engine_runner.log"
+
+
+def video_slots_offen(pfad=PLAN, jetzt=None, tage=7):
+    """{format: offene Slots in den nächsten `tage` Tagen} für VIDEO_FORMATE; None = Plan fehlt/unlesbar."""
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        slots = json.load(open(pfad, encoding="utf-8")).get("slots") or {}
+    except (OSError, ValueError, AttributeError):
+        return None
+    out = {f: 0 for f in VIDEO_FORMATE}
+    for v in (slots.values() if isinstance(slots, dict) else slots):
+        if not isinstance(v, dict) or v.get("format") not in out or v.get("status") != "offen":
+            continue
+        try:
+            t = datetime.datetime.fromisoformat(str(v.get("termin_utc", "")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if 0 <= (t - jetzt).total_seconds() <= tage * 86400:
+            out[v["format"]] += 1
+    return out
+
+
+def motor_bilanz(text, jetzt, stunden=24):
+    """Ausbeute des Reel-Motors aus seinem Log (nur Läufe, die in den letzten `stunden` starteten):
+    {laeufe, gefragt, video, ready, aus: Counter(grund)}. Läufe erkennt man an «=== JJJJ-MM-TT HH:MM:SS Start»."""
+    import collections
+    b = {"laeufe": 0, "gefragt": 0, "video": 0, "ready": 0, "aus": collections.Counter()}
+    drin = False
+    for z in text.splitlines():
+        if z.startswith("=== "):
+            try:
+                t = datetime.datetime.strptime(z[4:23], "%Y-%m-%d %H:%M:%S").replace(tzinfo=datetime.timezone.utc)
+                drin = 0 <= (jetzt - t).total_seconds() <= stunden * 3600
+            except ValueError:
+                drin = False
+            continue
+        if not drin:
+            continue
+        s = z.strip()
+        if z.startswith("FERTIG. neue Reels:"):
+            b["laeufe"] += 1
+            try:
+                b["gefragt"] += int(z.split("CJ gefragt:")[1].split("|")[0])
+            except (IndexError, ValueError):
+                pass
+        elif z.startswith("→ ") and " [" in z and " · CHF" in z and "· Hook «" not in z:   # Bild-Reel-Zeilen («→ handle · Hook «…» · 4 Bilder») nicht
+            b["video"] += 1
+        elif s.startswith("✅ Reel"):
+            b["ready"] += 1
+        elif s.startswith("⛔ schnitt Exit") and "(Video " not in s:
+            b["aus"]["schnitt-" + s.split("Exit", 1)[1].split(":", 1)[0].strip()] += 1
+        elif s.startswith("⛔ Meisterwerk"):
+            b["aus"]["meisterwerk"] += 1
+        elif s.startswith("⛔ Fremdmarke"):
+            b["aus"]["fremdmarke"] += 1
+        elif s.startswith("⛔ Jury"):
+            b["aus"]["jury"] += 1
+        elif "Poster-Probe ✗" in s:
+            b["aus"]["poster-probe"] += 1
+        elif "Download gesperrt" in s:
+            b["aus"]["download"] += 1
+    return b
+
+
+def video_zeile(ready, slots, bil):
+    teile = [f"ready {ready}" + (f" < {VIDEO_MIN}" if ready < VIDEO_MIN else "")]
+    offen = sum(slots.values()) if slots else None
+    if slots is None:
+        teile.append("Planer unlesbar")
+    else:
+        teile.append(f"offene Video-Slots 7 T {offen}" + (" (" + " · ".join(f"{k} {v}" for k, v in slots.items()) + ")" if offen else ""))
+    if bil is None:
+        teile.append("Motor-Log fehlt")
+    else:
+        teile.append(f"Motor 24 h: {bil['laeufe']} Läufe, CJ gefragt {bil['gefragt']} → mit Video {bil['video']} → ready {bil['ready']}")
+        if bil["aus"]:
+            teile.append("Ausschuss: " + ", ".join(f"{k} {v}" for k, v in bil["aus"].most_common(5)))
+    warn = ready < VIDEO_MIN and (offen is None or offen > 0)
+    return ("⚠️ " if warn else "") + "VIDEO-NACHSCHUB: " + " · ".join(teile)
+
+
+def video_main(jetzt=None):
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        zeilen = list(csv.DictReader(open(SEED, encoding="utf-8")))
+    except OSError as e:
+        return f"VIDEO-NACHSCHUB: unklar — {type(e).__name__}"
+    try:
+        gepostet = {l.strip().lower() for l in open(POSTED, encoding="utf-8") if l.strip()}
+    except OSError:
+        gepostet = frozenset()
+    ready = zaehlen(zeilen, jetzt, gepostet)["cj"]
+    try:
+        bil = motor_bilanz(open(MOTOR_LOG, encoding="utf-8", errors="replace").read(), jetzt)
+    except OSError:
+        bil = None
+    return video_zeile(ready, video_slots_offen(jetzt=jetzt), bil)
+
 def test():
     f, n = [], [0]
 
@@ -304,6 +413,31 @@ def test():
         gleich("Lage 16.12.: Bild-Tagesbedarf = TikTok 4 + IG/FB 2 + YouTube-Ersatz 1 = 7", bild_tagesbedarf(p, jetzt, T), 7)
         json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": False, "aus": []}, open(p, "w"))
         gleich("ohne Lernstand → None (fail-closed, kein Bild-Bedarf)", bild_tagesbedarf(p, jetzt, T), None)
+
+    # 17.12.2026 VIDEO-NACHSCHUB
+    import collections as _c
+    jv = datetime.datetime(2026, 12, 17, 8, 30, tzinfo=datetime.timezone.utc)
+    log = ("=== 2026-12-16 06:00:00 Start\nFERTIG. neue Reels: 9 | nachgetragen: 0 | CJ gefragt: 99 | Kandidaten: 99\n"
+           "=== 2026-12-17 04:12:33 Start durch engine_keepalive ===\n→ lippenstift-set-8690a0 · Hook «Lippenstift-Set» · 4 Bilder · luxe-epic-hero.wav · ohne Stimme\n→ 1 [home] A · CHF 1\n   ✅ Reel 1/3 → queue (x)\n"
+           "→ 2 [fitness] B · CHF 2\n   ⛔ schnitt Exit 3 (Video 1): UNGEEIGNET\n   ⛔ schnitt Exit 3: UNGEEIGNET: kein sauberes Material → nicht in die Queue\n"
+           "FERTIG. neue Reels: 1 | nachgetragen: 0 | CJ gefragt: 76 | Kandidaten: 76\n")
+    bv = motor_bilanz(log, jv)
+    gleich("Motor-Bilanz: nur Läufe der letzten 24 h (der Lauf vom 16.12. 06:00 zählt nicht), Bild-Reel-Zeile zählt nicht als Video", (bv["laeufe"], bv["gefragt"], bv["video"], bv["ready"]), (1, 76, 2, 1))
+    gleich("Motor-Bilanz: Zwischenversuch «(Video 1)» zählt nicht als Ausschuss, nur das Endurteil", dict(bv["aus"]), {"schnitt-3": 1})
+    sv = {"youtube": 12, "reel_igfb": 8}
+    gleich("echter Fall 17.12.: ready 0, 20 offene Video-Slots → ⚠️", video_zeile(0, sv, bv).startswith("⚠️ VIDEO-NACHSCHUB: ready 0 < 3"), True)
+    gleich("ready 2 < 3 mit offenen Slots → ⚠️", video_zeile(2, sv, bv).startswith("⚠️"), True)
+    gleich("ready 3 → still", video_zeile(3, sv, bv).startswith("VIDEO-NACHSCHUB"), True)
+    gleich("ready 0, aber Planer voll (0 offene Video-Slots) → still (Vorlauf hat alles verplant)", video_zeile(0, {"youtube": 0, "reel_igfb": 0}, bv).startswith("VIDEO-NACHSCHUB"), True)
+    gleich("Planer unlesbar + ready 0 → ⚠️ (fail-closed)", video_zeile(0, None, None).startswith("⚠️"), True)
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "plan.json")
+        json.dump({"slots": {"a": {"format": "youtube", "status": "offen", "termin_utc": "2026-12-18T06:20:00Z"},
+                             "b": {"format": "youtube", "status": "geplant", "termin_utc": "2026-12-18T14:20:00Z"},
+                             "c": {"format": "reel_igfb", "status": "offen", "termin_utc": "2026-12-16T06:20:00Z"},
+                             "d": {"format": "reel_igfb", "status": "offen", "termin_utc": "2026-12-30T06:20:00Z"},
+                             "e": {"format": "tiktok", "status": "offen", "termin_utc": "2026-12-18T06:20:00Z"}}}, open(p, "w"))
+        gleich("offene Video-Slots: nur offen, nur youtube/reel_igfb, nur Zukunft ≤ 7 T", video_slots_offen(p, jv), {"youtube": 1, "reel_igfb": 0})
     print("TEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"BESTANDEN ({n[0]} Prüfungen)"))
     return 1 if f else 0
 
@@ -311,6 +445,12 @@ def test():
 def main(argv):
     if "--test" in argv:
         return test()
+    if "--video" in argv:
+        try:
+            print(video_main())
+        except Exception as e:                      # nie still: eine kaputte Wache sagt es
+            print(f"VIDEO-NACHSCHUB: unklar — {type(e).__name__}: {str(e)[:80]}")
+        return 0
     jetzt = datetime.datetime.now(datetime.timezone.utc)
     try:
         zeilen = list(csv.DictReader(open(SEED, encoding="utf-8")))
