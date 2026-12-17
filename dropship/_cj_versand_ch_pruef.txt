@@ -21866,3 +21866,15 @@ echtleder-low-top-schuhe-fur-damen-638700	2607240921151639800	16	15.43	ok	landes
 schnurschuhe-mit-plateauabsatz-612800	2607240752321613500	16	14.75	ok	landeseite
 auto-luftpumpe-mit-stromversorgung-605600	2611100653211606700	7	21.36	ok	powerbank-1712
 mary-jane-pumps-mit-keilabsatz-636300	2607240645281637300	16	12.10	ok	landeseite
+bestickte-mesh-flats-mit-eckiger-zehenpartie-633900	2607240538441634500	16	11.31	ok	landeseite
+retro-pumps-mit-moderatem-absatz-628400	2607240243011629100	16	12.10	ok	landeseite
+herren-vintage-slide-sandalen-606100	2608090248211606800	16	11.92	ok	landeseite
+bohemian-halskette-mit-holzperlen-605400	2608081104541606000	16	5.32	ok	landeseite
+tragerloses-spitzen-maxikleid-620100	2608090246421620800	16	8.35	ok	landeseite
+elegantes-satin-kleid-mit-langen-armeln-634400	2608090244011635100	16	11.31	ok	landeseite
+pailletten-bandeau-kleid-figurbetont-604400	2608090239031605000	16	10.09	ok	landeseite
+minirock-mit-spaghettitragern-und-a-linie-620000	2608090135131620700	16	8.35	ok	landeseite
+spicy-girl-kleid-mit-tiefem-v-ausschnitt-619500	2608090122451610100	16	7.43	ok	landeseite
+vintage-neckholder-satin-mermaid-abendkleid-603600	2608090119501604200	16	8.35	ok	landeseite
+elegantes-paillettenbesticktes-schnurkleid-627800	2608090117591628500	16	9.29	ok	landeseite
+pailletten-minikleid-mit-perlenstickerei-623200	2608090112391624200	16	11.31	ok	landeseite

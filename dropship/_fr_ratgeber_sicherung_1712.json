@@ -1,0 +1,36 @@
+{
+ "stand": "2026-12-17",
+ "zweck": "FR-Werte VOR der Handübersetzung der 6 Ratgeber-Artikel (alle ohne FR-Übersetzung: translations(locale:fr) leer)",
+ "ressourcen": {
+  "gid://shopify/Article/1001443033473": {
+   "handle": "reise-gadgets-2026-7-must-haves-fur-jeden-trip",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1001443066241": {
+   "handle": "manner-geschenke-unter-50-chf-7-ideen-die-wirklich-ankommen",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1002368336257": {
+   "handle": "powerbank-kaufen-mah-schwindel-2026",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1015736500615": {
+   "handle": "adventskalender-zum-befuellen-24-kleine-geschenke-ratgeber",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1015742824839": {
+   "handle": "powerbank-handgepaeck-regeln-flug",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  },
+  "gid://shopify/Article/1015881924999": {
+   "handle": "parfum-kaufen-herren-guide",
+   "fr_alt": {},
+   "fr_outdated_alt": {}
+  }
+ }
+}
