@@ -22574,3 +22574,9 @@ gold-pearl-halskette-631800	2607170041471632400	16	4.47	ok	landeseite
 12-sternzeichen-nagel-deko-set-10-stk-631700	2512260926181632000	16	4.50	ok	landeseite
 multifunktionale-sport-umhangetasche-605100	2502190619241605300	16	16.70	ok	landeseite
 drahtloses-dual-ladegerat-fur-ps4-controller-01c660	4860EDF6-5CB7-49C9-9141-6C531A822EED	16	8.92	ok	landeseite
+quadratische-strass-halskette-aus-edelstahl-ve-619000	2607170036201619900	16	4.50	ok	landeseite
+oxford-stoff-rucksack-612700	2502190611171612900	16	15.03	ok	landeseite
+retro-canvas-rucksack-fur-reise-freizeit-611100	2502190606281611300	16	18.53	ok	landeseite
+kabelloses-auto-ladegerat-mit-sensor-89ba2c	932269EF-60B1-4B49-9003-79A817134F61	16	11.31	ok	landeseite
+brusttasche-fur-herren-620300	2502190320231620700	16	7.43	ok	landeseite
+solar-ladegerat-fur-handy-und-tablet-65dbae	816A30C6-7611-4EED-B634-68DB2BB2DB33	0	-	KEINE CH-Option → DRAFT	landeseite
