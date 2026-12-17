@@ -21955,3 +21955,15 @@ daunenweste-fur-herren-615100	2608090527261615800	16	9.29	ok	landeseite
 bootcut-jeans-im-retro-stil-fur-herren-615600	2608080155401618100	16	13.69	ok	landeseite
 vintage-high-street-jeans-fur-herren-616900	2608080048451617700	16	12.36	ok	landeseite
 streetwear-straight-leg-jeans-fur-herren-630100	2608080042351631000	16	12.89	ok	landeseite
+herren-jeans-mit-nieten-schwarz-609500	2608080041071602500	16	12.36	ok	landeseite
+bequeme-loose-fit-jeans-fur-herren-604200	2608080020341605000	16	11.64	ok	landeseite
+jacquard-denim-jeans-im-american-style-609400	2608080018401600000	16	13.03	ok	landeseite
+herren-jeans-im-used-look-636600	2608080014421637400	16	11.64	ok	landeseite
+loose-fit-denim-hose-fur-herren-613400	2608080012241614400	16	13.03	ok	landeseite
+distressed-jeans-fur-herren-632300	2608080011111633300	16	12.89	ok	landeseite
+herren-american-style-gradient-jeans-605200	2608080006441606100	16	12.89	ok	landeseite
+tauchgurt-mit-schnallen-gewichtstasche-631500	2608090552081632200	16	5.50	ok	landeseite
+lordosenstutzkissen-fur-erholsamen-schlaf-613700	2608090513031614300	1	26.51	ok	landeseite
+versteckte-leckerlis-624500	2411170639051624700	16	6.17	ok	landeseite
+kauspielzeug-612700	2411160806091613000	16	11.46	ok	landeseite
+saugtier-spielzeug-612400	2411030956501612600	16	7.43	ok	landeseite
