@@ -804,3 +804,4 @@
 2026-12-17T14:34:33.071Z	luxe-epic-anime.wav	17.33	allgemein	cjreel-DEADFC44-3B13-44C0-A784-3961D5BF10B1	stimme:nein	anteil		ab:A
 2026-12-17T14:37:42.894Z	luxe-epic-glamour.wav	16.44	schmuck	cjreel-2406150625521619200	stimme:nein	anteil		ab:A
 2026-12-17T16:31:53.316Z	luxe-epic-spielerisch.wav	31.04	allgemein	cjreel-27210957-777D-4B55-B212-FBA75F1CBEFA	stimme:nein	anteil		ab:B
+2026-12-17T16:34:45.974Z	luxe-epic-elegant.wav	3.09	home	cjreel-1612686712780632064	stimme:nein	anteil		ab:B
