@@ -1264,3 +1264,12 @@ slug:gemuseschneider-mit-drehfunktion
 name:penguintower
 pid:16767453397383
 slug:penguin-tower-balancierspiel-fur-kinder-2fa59d
+name:futterautomatfürkatzenhunde
+pid:16767415910791
+slug:futterautomat-fur-katzen-hunde-6-l
+pid:1392708963228848128
+pid:16775785120135
+slug:eierkocher-fur-7-eier-350-w-schwarz-rot
+name:fitnessringfürganzkörpertraining
+pid:16769454276999
+slug:fitness-ring-fur-ganzkorpertraining-cff014
