@@ -22962,3 +22962,5 @@ herren-sommer-casual-leder-boots-440640	1792081676575715328	16	14.75	ok	landesei
 swicky-trolley-boarding-rucksack-603700	2501250233071603900	11	49.50	ok	landeseite
 wii-ladestation-2f5d3c	D558251A-06F9-4843-917A-83019A925ED6	16	9.29	ok	landeseite
 spitze-lederstiefel-fur-herren-249920	1790956405919330304	16	18.40	ok	landeseite
+faltbarer-multifunktions-rucksack-fur-outdoor-613200	2501240714261613500	16	8.35	ok	landeseite
+wii-vierfach-ladestation-mit-akkus-8b41c2	D338724A-07E7-46F7-A87A-687BDEFE829C	7	9.19	ok	landeseite
