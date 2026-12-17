@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 17:20 UTC · 📬 Eingänge DE-Start + CJ LX1062
+
+- Eldris (Mark Ritson) antwortete: Gezählt wird nach SKU, gemeint ist jedes einzeln verkaufte Produkt. Wenn wenige SKUs regelmässig laufen, kommen sie uns «aus Kulanz» beim Preis entgegen. Die Sitzung hat von info@ geantwortet (Auftrag «kläre du alles selbständig ab»). Vorschlag: 50 Modelle mit je einer Zeile im Portal (Grössen und Farben unter dem Modell), bleibt beim Plan «bis 50 SKUs»; Test mit erwarteten 5–20 Bestellungen pro Monat. Ohne Bestätigung kein Upload, Frist 24.12.
+- EAS: Pre-Onboarding-Formular vom Betreiber abgeschickt. Bisher nur Willkommens- und Formular-Mails, noch keine IOSS-Nummer.
+- CJ zu LX1062: allgemeine Antwort ohne Versandtermin («processing times vary»). Weiter beobachten; das Portal-Ticket liegt beim Betreiber.
+
 ## 2026-12-17 · 🔎 CJ-Suchliste leer → 87 geprüfte Saison-/Lückenbegriffe; Dubletten-Vergleich wortreihenfolge-fest
 
 Die Ampel CJ-QUEUE stand auf 0 offenen Aufträgen. Der Bauer lieferte 104 Begriffe mit gemessenen Lücken (Partnerring 0, Pulswärmer 0, Whiteboard 0 …). Der unabhängige Prüfer strich 17 davon: 11 sinngleiche Dubletten, 4 Netz-/Akkugeräte und 2 sperrige Teile. Die Fristen für Valentinstag und Fasnacht zog er auf den 15.01. bzw. 10.01. vor. 87 Begriffe stehen jetzt in der Queue, Bericht `dropship/CJ-QUEUE-1712.md`.
