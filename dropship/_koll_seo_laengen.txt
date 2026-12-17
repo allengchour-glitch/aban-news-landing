@@ -143,3 +143,5 @@
 2026-12-05T01:04:32Z	bluetooth-mp3-geraete	beschreibung	Bluetooth-Geräte, die auch MP3 abspielen: MP3-Player, Lautsprecher mit USB- oder Speicherkarten-Wiedergabe, Kopfhörer, Smartwatches mit Musikspeicher Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.	Bluetooth-Geräte, die auch MP3 abspielen: MP3-Player & Lautsprecher mit USB- oder Speicherkarten-Wiedergabe, Gratis-Versand ab CHF 50 nach Rabatt.
 2026-12-05T21:36:02Z	glamour-glitzer	beschreibung	Glamour & Glitzer: Broschen, Ohrringe, Armbänder und Ketten mit Strass, Zirkonia und Perlen-Optik. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.	Glamour & Glitzer: Broschen, Ohrringe, Armbänder und Ketten mit Strass, Zirkonia und Perlen-Optik. Gratis-Versand ab CHF 50 nach Rabatt.
 2026-12-05T21:36:03Z	startseite-pool-glamour	titel		Startseite Pool Glamour kaufen | LuxeStyle Schweiz
+2026-12-17T05:09:11Z	startseite-pool-silvester	titel		Startseite Pool Silvester kaufen | LuxeStyle Schweiz
+2026-12-17T05:09:12Z	warenkorb-ergaenzung	titel		Warenkorb-Ergänzung kaufen | LuxeStyle Schweiz
