@@ -484,10 +484,10 @@
   "karussell-20261223T2015": {
    "basis_utc": "2026-12-23T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (00:16 UTC)",
-   "letzter_versuch": "2026-12-17T00:16:21Z",
+   "grund": "Vorrat leer (00:33 UTC)",
+   "letzter_versuch": "2026-12-17T00:33:20Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:16:21Z",
+   "reserviert_um": "2026-12-17T00:33:20Z",
    "status": "offen",
    "termin_utc": "2026-12-23T20:15:00Z",
    "versuche": 0
@@ -1465,10 +1465,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (00:16 UTC)",
-   "letzter_versuch": "2026-12-17T00:15:48Z",
+   "grund": "Vorrat leer (00:33 UTC)",
+   "letzter_versuch": "2026-12-17T00:32:55Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:15:48Z",
+   "reserviert_um": "2026-12-17T00:32:55Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1741,26 +1741,48 @@
   "reel_igfb-20261217T1115": {
    "basis_utc": "2026-12-17T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (00:15 UTC)",
-   "letzter_versuch": "2026-12-17T00:15:29Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:15:29Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "miniatur-tonrad-16-cm-11-cm-9-cm-0b238c",
+   "handles": [
+    "miniatur-tonrad-16-cm-11-cm-9-cm-0b238c",
+    "pid:16808243036551"
+   ],
+   "letzter_versuch": "2026-12-17T00:32:11Z",
+   "mc_ids": [
+    472080564,
+    472080569
+   ],
+   "reserviert_um": "2026-12-17T00:32:11Z",
+   "status": "geplant",
    "termin_utc": "2026-12-17T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261217T1915": {
    "basis_utc": "2026-12-17T19:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "siliconeform-fur-duftkerzen-diy-317952",
+   "handles": [
+    "pid:16808247853447",
+    "siliconeform-fur-duftkerzen-diy",
+    "siliconeform-fur-duftkerzen-diy-317952"
+   ],
+   "letzter_versuch": "2026-12-17T00:32:25Z",
+   "mc_ids": [
+    472080767
+   ],
+   "reserviert_um": "2026-12-17T00:32:25Z",
+   "status": "geplant",
    "termin_utc": "2026-12-17T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261218T1115": {
    "basis_utc": "2026-12-18T11:15:00Z",
    "format": "reel_igfb",
+   "grund": "Vorrat leer (00:32 UTC)",
+   "letzter_versuch": "2026-12-17T00:32:39Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-17T00:32:39Z",
    "status": "offen",
    "termin_utc": "2026-12-18T11:15:00Z",
    "versuche": 0
@@ -2819,10 +2841,10 @@
   "tiktok-20261223T0705": {
    "basis_utc": "2026-12-23T07:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (00:15 UTC)",
-   "letzter_versuch": "2026-12-17T00:15:39Z",
+   "grund": "Vorrat leer (00:32 UTC)",
+   "letzter_versuch": "2026-12-17T00:32:47Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:15:39Z",
+   "reserviert_um": "2026-12-17T00:32:47Z",
    "status": "offen",
    "termin_utc": "2026-12-23T07:05:00Z",
    "versuche": 0
@@ -3084,10 +3106,10 @@
   "youtube-20261217T0620": {
    "basis_utc": "2026-12-17T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (00:15 UTC)",
-   "letzter_versuch": "2026-12-17T00:15:18Z",
+   "grund": "Vorrat leer (00:32 UTC)",
+   "letzter_versuch": "2026-12-17T00:32:03Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T00:15:18Z",
+   "reserviert_um": "2026-12-17T00:32:03Z",
    "status": "offen",
    "termin_utc": "2026-12-17T06:20:00Z",
    "versuche": 0
@@ -3197,6 +3219,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T00:16:51Z",
+ "stand": "2026-12-17T00:33:27Z",
  "version": 1
 }
