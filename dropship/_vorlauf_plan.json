@@ -502,10 +502,17 @@
   "karussell-20261224T2015": {
    "basis_utc": "2026-12-24T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "kurzer-mantel-aus-kunstfell-mit-peter-pan-krag"
+   ],
    "letzter_versuch": "2026-12-17T20:29:45Z",
-   "mc_ids": [],
+   "mc_ids": [
+    473473942
+   ],
    "reserviert_um": "2026-12-17T20:29:45Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-24T20:15:00Z",
    "versuche": 1
   },
@@ -3720,6 +3727,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T20:29:45Z",
+ "stand": "2026-12-17T20:30:11Z",
  "version": 1
 }
