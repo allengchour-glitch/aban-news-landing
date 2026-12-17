@@ -21947,3 +21947,5 @@ tragerloses-casual-maxikleid-633500	2608090802501634100	16	9.29	ok	landeseite
 elegantes-neckholder-maxi-kleid-611900	2608090757091612500	16	9.94	ok	landeseite
 samt-fischschwanzkleid-mit-reissverschluss-628200	2608090527231628900	16	11.61	ok	landeseite
 off-shoulder-satin-kleid-mit-taillenschnurung-616000	2608090457261617700	16	9.29	ok	landeseite
+bluse-mit-3d-blumen-und-ruschen-626200	2608090414271626900	16	7.28	ok	landeseite
+samt-hoodie-mit-laternenarmeln-601600	2607220930311602300	16	11.61	ok	landeseite

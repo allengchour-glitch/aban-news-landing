@@ -1471,10 +1471,10 @@
   "pin-20261223T1840": {
    "basis_utc": "2026-12-23T18:40:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (06:54 UTC)",
-   "letzter_versuch": "2026-12-17T06:54:19Z",
+   "grund": "Vorrat leer (07:10 UTC)",
+   "letzter_versuch": "2026-12-17T07:10:17Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T06:54:19Z",
+   "reserviert_um": "2026-12-17T07:10:17Z",
    "status": "offen",
    "termin_utc": "2026-12-23T18:40:00Z",
    "versuche": 0
@@ -1862,10 +1862,10 @@
   "reel_igfb-20261220T1115": {
    "basis_utc": "2026-12-20T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (06:54 UTC)",
-   "letzter_versuch": "2026-12-17T06:54:09Z",
+   "grund": "Vorrat leer (07:10 UTC)",
+   "letzter_versuch": "2026-12-17T07:10:06Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T06:54:09Z",
+   "reserviert_um": "2026-12-17T07:10:06Z",
    "status": "offen",
    "termin_utc": "2026-12-20T11:15:00Z",
    "versuche": 0
@@ -2945,6 +2945,17 @@
    "termin_utc": "2026-12-23T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261224T0705": {
+   "basis_utc": "2026-12-24T07:05:00Z",
+   "format": "tiktok",
+   "grund": "Vorrat leer (07:10 UTC)",
+   "letzter_versuch": "2026-12-17T07:09:56Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-17T07:09:56Z",
+   "status": "offen",
+   "termin_utc": "2026-12-24T07:05:00Z",
+   "versuche": 0
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -3243,10 +3254,10 @@
   "youtube-20261218T1505": {
    "basis_utc": "2026-12-18T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (06:54 UTC)",
-   "letzter_versuch": "2026-12-17T06:53:59Z",
+   "grund": "Vorrat leer (07:09 UTC)",
+   "letzter_versuch": "2026-12-17T07:09:48Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T06:53:59Z",
+   "reserviert_um": "2026-12-17T07:09:48Z",
    "status": "offen",
    "termin_utc": "2026-12-18T15:05:00Z",
    "versuche": 0
@@ -3340,6 +3351,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-17T06:54:42Z",
+ "stand": "2026-12-17T07:10:45Z",
  "version": 1
 }
