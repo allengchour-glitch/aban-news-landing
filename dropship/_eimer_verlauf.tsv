@@ -342,3 +342,4 @@
 2026-12-16T23:08:49Z	up5min	NEUSTART-STOSS	min123	med218	max330	von2000	TIEF	3Skripte	cj_fulfill_runner,textbild_fix,website_hygiene_runner	aufseher
 2026-12-16T23:30:19Z	up26min	anlaufend	min1873	med1993	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-17T00:21:19Z	up8min	NEUSTART-STOSS	min1866	med1931	max1978	von2000	frei	4Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_sku_import,website_hygiene_runner	aufseher
+2026-12-17T00:42:25Z	up30min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	4Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_fulfill_runner,website_hygiene_runner	aufseher
