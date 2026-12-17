@@ -1,10 +1,13 @@
-# Auswahl nachrüsten — scharf 2026-12-17 21:06 UTC
+# Auswahl nachrüsten — scharf 2026-12-17 22:10 UTC
 
-umgebaut: 0 · MANUELL: 550 · Fehler: 0
+umgebaut: 7 · MANUELL: 553 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Kaschmirschal für Damen (`kaschmirschal-fur-damen-016832`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Warmer Damen-Schal aus Imitationskaschmir (`warmer-damen-schal-aus-imitationskaschmir-205760`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
+- Plaid-Schal mit Fransen – Regenbogen-Design (`plaid-schal-mit-fransen-regenbogen-design-764864`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Hollow Sports Luminous Herren-Uhr (`hollow-sports-luminous-herren-uhr-605700`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Business-Quarz-Uhr für Herren, braunes Leder (`business-quarz-uhr-fur-herren-braunes-leder-532288`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
 - Männeruhr 3-dimensionales Hohlrad, 47 mm, 12 mm dick (`manneruhr-3-dimensionales-hohlrad-47-mm-12-mm-231424`): Lesefehler: KI nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi nicht erlaubt (kein Guard)
