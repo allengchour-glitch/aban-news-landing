@@ -22085,3 +22085,5 @@ high-waist-bootcut-jeans-mit-polka-dots-603000	2608080245021603600	16	11.64	ok	l
 weisse-cropped-jeans-unisex-605700	2608080235551606400	16	11.64	ok	landeseite
 loose-fit-straight-leg-jeans-fur-herren-606600	-	-	-	unklar sku 16900500 Insufficient API points. Used 	landeseite
 loose-fit-straight-leg-denim-hose-fur-herren-623500	2608071440281624200	16	11.59	ok	landeseite
+milde-zahnaufhellungs-pflaster-637200	2608090844531637800	16	5.32	ok	landeseite
+herren-loose-fit-jeans-602200	2608071427521602900	16	10.55	ok	landeseite
