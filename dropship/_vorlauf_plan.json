@@ -1490,10 +1490,10 @@
   "pin-20261223T2050": {
    "basis_utc": "2026-12-23T20:50:00Z",
    "format": "pin",
-   "grund": "Vorrat leer (19:57 UTC)",
-   "letzter_versuch": "2026-12-17T19:56:44Z",
+   "grund": "Vorrat leer (20:14 UTC)",
+   "letzter_versuch": "2026-12-17T20:13:48Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T19:56:44Z",
+   "reserviert_um": "2026-12-17T20:13:48Z",
    "status": "offen",
    "termin_utc": "2026-12-23T20:50:00Z",
    "versuche": 0
@@ -2035,29 +2035,62 @@
   "reel_igfb-20261223T1915": {
    "basis_utc": "2026-12-23T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (19:56 UTC)",
-   "letzter_versuch": "2026-12-17T19:56:33Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T19:56:33Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "silber-twistarmband-3-strang-design-007488",
+   "handles": [
+    "pid:16797801644423",
+    "silber-twistarmband-3-strang-design",
+    "silber-twistarmband-3-strang-design-007488"
+   ],
+   "letzter_versuch": "2026-12-17T20:12:54Z",
+   "mc_ids": [
+    473450551,
+    473450558
+   ],
+   "reserviert_um": "2026-12-17T20:12:54Z",
+   "status": "geplant",
    "termin_utc": "2026-12-23T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261224T1115": {
    "basis_utc": "2026-12-24T11:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "ring-mit-bunten-rechteckigen-strasssteinen-925-602300",
+   "handles": [
+    "pid:16798264197511",
+    "pid:2412290211181602300",
+    "ring-mit-bunten-rechteckigen-strasssteinen-925",
+    "ring-mit-bunten-rechteckigen-strasssteinen-925-602300"
+   ],
+   "letzter_versuch": "2026-12-17T20:13:11Z",
+   "mc_ids": [
+    473450955,
+    473450963
+   ],
+   "reserviert_um": "2026-12-17T20:13:11Z",
+   "status": "geplant",
    "termin_utc": "2026-12-24T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261224T1915": {
    "basis_utc": "2026-12-24T19:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "keramiktasse-mit-mittelfinger-design-1aff82",
+   "handles": [
+    "keramiktasse-mit-mittelfinger-design-1aff82",
+    "pid:16788349878663"
+   ],
+   "letzter_versuch": "2026-12-17T20:13:28Z",
+   "mc_ids": [
+    473451362,
+    473451367
+   ],
+   "reserviert_um": "2026-12-17T20:13:28Z",
+   "status": "geplant",
    "termin_utc": "2026-12-24T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
@@ -3677,6 +3710,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T19:57:48Z",
+ "stand": "2026-12-17T20:14:15Z",
  "version": 1
 }

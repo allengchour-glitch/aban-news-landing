@@ -1273,3 +1273,12 @@ slug:eierkocher-fur-7-eier-350-w-schwarz-rot
 name:fitnessringfürganzkörpertraining
 pid:16769454276999
 slug:fitness-ring-fur-ganzkorpertraining-cff014
+name:silbertwistarmband
+pid:16797801644423
+slug:silber-twistarmband-3-strang-design
+pid:2412290211181602300
+pid:16798264197511
+slug:ring-mit-bunten-rechteckigen-strasssteinen-925
+name:keramiktassemitmittelfingerdesign
+pid:16788349878663
+slug:keramiktasse-mit-mittelfinger-design-1aff82
