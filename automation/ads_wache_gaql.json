@@ -13,7 +13,7 @@
   },
   "muellfilter": {
     "marken": ["apple","samsung","garmin","fitbit","xiaomi","huawei","anker","belkin","julius k9","hurtta","swatch","casio","amazon","temu","shein","galaxus","digitec","brack","galaxy","amazfit","steiff","hunter","fossil","parkside","decathlon","jack wolfskin","fjallraven","fjällräven","aliexpress","christ","pandora","swarovski","thomas sabo","rolex","omega","tissot","seiko","citizen","tag heuer"],
-    "muell": ["echtgold","585","750","925","diamant","brillant","gratis","kostenlos","gebraucht","reparatur","anleitung","selber machen","diy","pdf","ebay","kleinanzeigen","ricardo","tutti"]
+    "muell": ["echtgold","585","750","diamant","brillant","gratis","kostenlos","gebraucht","reparatur","anleitung","selber machen","diy","pdf","ebay","kleinanzeigen","ricardo","tutti"]
   },
   "abfragen": {
     "kampagne": "SELECT campaign.id, campaign.name, campaign.status, campaign.start_date, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM campaign WHERE campaign.id IN (24637553211, 24648692050) AND segments.date >= '2026-12-17'",

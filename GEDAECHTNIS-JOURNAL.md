@@ -20,6 +20,12 @@
 
 
 
+## 2026-12-17 · 🤖 «automation besser machen»: Ads-Wache + 4 Ampel-Warnungen (Workflow automation-besser-1712, Prüfer je Klasse)
+- **ADS-WACHE** (`automation/ads_wache_gaql.json`, `ads_wache_auswerten.py`, `tools/ads_wache.md`, Protokoll `dropship/GOOGLE-ADS-LAUF-1712.md`): fertige GAQL + rechenbare Stopp-Regel (≥ CHF 30 ohne Kauf, Produkt ≥ CHF 8 ohne Warenkorb) → «ADS:»-Zeile + Pause-/Negativ-Entwurftext; Selbsttest 25, Mutation 10/10, in `taegliche_pruefungen.py`. Prüfer entfernte «925» aus der Müllliste (legitimer Schmuckbegriff). Live-Lauf in der Routine (Feldnamen gegen HYPD prüfen).
+- **REEL-VORRAT** war Fehlalarm: Vorlauf-Planer belegt alle Video-Slots, Vorrat 0 ist Sollzustand; Wache liest jetzt den Planer (`dropship/REEL-VORRAT-PLANER-1712.md`); echter Befund: YouTube-Quota-Fehler bei Metricool.
+- **METRICOOL-PLANER**: Pinterest-Lücke zu, 0 inaktive Produkte; **PRÜFER-SCHUTZ**: die 9 Beanstandungen waren schon vom Planer-Prüfer behoben (203 Slots ohne Befund); **CODEX-GITHUB**: 244/244 im Ledger, Urteile für 4 Branches (growth-engine = neuer Zeitplan → nicht mergen; video-stil-1112 kollidiert mit Musikregel).
+- Offen: vorgeplante Posts ziehen Preisänderungen nicht nach; Pin-Slot-Handles werden falsch zugeordnet; Betreiber-Entscheid #3443/#3378.
+
 ## 2026-12-17 · 🛍️ Shopify-Seite der 16 beworbenen Produkte gepimpt (Betreiber «shopyfi pimp google ads?», Prüfer KORRIGIERT)
 - Beide Kampagnen ENABLED + ELIGIBLE (GAQL), Konto ENABLED; Shopify-App-Meldungen «Problem mit Google Ads-Konto» (Ursache offen, Betreiber soll «In Google Ads überprüfen»-Text schicken) und «Google-Tags migrieren» (Betreiber: «Jetzt starten»; Theme hat keine eigenen Google-Tags → kein Duplikat; danach Kauf-Aufruf nachmessen).
 - Feed-Titel = SEO-Titel + Variantenname: 16/16 neu (ohne «| LuxeStyle CH»/Preis), custom_label_0 «ads-1712», Metafelder (gender/material/color) mit Beleg korrigiert, Alt-Texte Bild 1, Bildreihenfolge Ladestation und Perlenkette. Prüfer-Fund: Schreiben von seo.title löschte bei 10 Produkten die SEO-Beschreibung → aus Sicherung wiederhergestellt. **Lehre: productUpdate mit seo:{title} immer mit description mitschicken.**

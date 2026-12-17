@@ -14,3 +14,8 @@
 
 **Nachher:** Planer 91 → 81 Einträge (9 Slots gelöscht); INAKTIV 2 → 0. Gegenprobe Pin: mit ZIEL 25 «Kein Pin-Kandidat», mit 80 «würde jetzt pinnen» (Hemd-Kandidat Nr. 26+). Neubefüllung der Slots läuft über den Vorlauf (Reel-Pool war leer: «kein Kandidat im Pool», füllt sich mit dem 30-Min-Reel-Motor).
 **Offen:** (1) YouTube-Quota — Betreiber/Metricool; die 2 Fehler bleiben als FEHLER stehen (Produkte nicht nachgeholt). (2) Slots 18.12. morgen (tiktok 07:05, reel_igfb 11:15/19:15) hängen am Reel-Vorrat. (3) Die ersten Pin-Kandidaten sind Hemden mit ausverkaufter günstigster Variante: ein Skip-Ledger für dauerhaft unkaufbare Kandidaten wäre der nächste Schritt.
+
+## PRÜFER (unabhängig, 17.12.2026)
+- Nachgemessen: Wache = 2 Fehler (YouTube-Quota) + facebook 18.12. ohne Beleg, 87 geplant, «Produkt nicht aktiv» 0; Selbsttests Wache + Vorlauf grün; ZIEL=80 im Pin-Poster vorhanden.
+- Mutationsprobe (fehlte beim Bauer): Schwelle in `massen_klassen` auf max(30, …) gesetzt → Selbsttest FEHLER «grosse Klasse nicht gesperrt»; Rückbau, Selbsttest wieder OK. Datei unverändert gegenüber Bauer-Stand.
+- Offen wie vom Bauer gemeldet (Reel-Vorrat, YouTube-Quota bei Metricool). Urteil: OK.
