@@ -1,16 +1,17 @@
-# Versprechen ohne Beleg — Stand 2026-12-16 20:45 UTC
+# Versprechen ohne Beleg — Stand 2026-12-17 09:53 UTC
 
-Kollektionen und Theme (zählt nur, Liste `dropship/KOLL-VERSPRECHEN.md`): ⚠️ KOLL-VERSPRECHEN: 3 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 3/1 · R5 0/0 · R6 0/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 11/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok [1773 Kollektionen, Anteil 9× gemessen, 66 s]
+Kollektionen und Theme (zählt nur, Liste `dropship/KOLL-VERSPRECHEN.md`): ⚠️ KOLL-VERSPRECHEN: 2 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 2/1 · R5 0/0 · R6 0/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 11/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok [1773 Kollektionen, Anteil 8× gemessen, 67 s]
 
-Regel: `automation/data/versprechen_regel.json` (Lieferversprechen nur bei Schweizer Lager; «Qualität geprüft», «meistverkauft», «unser Bestseller» nie; dekorative «Diamanten» = Strasssteine bzw. Zirkonia). Geprüft: 63922 aktive · geändert: 0 () · Fehler: 0
+Regel: `automation/data/versprechen_regel.json` (Lieferversprechen nur bei Schweizer Lager; «Qualität geprüft», «meistverkauft», «unser Bestseller» nie; dekorative «Diamanten» = Strasssteine bzw. Zirkonia). Geprüft: 64570 aktive · geändert: 0 () · Fehler: 0
 
 ## Beispiele
 
 
-## «Diamant» mit Echtheitsangabe (Karat/VVS/Labor, ohne Moissanit) — Einzelprüfung (0)
+## «Diamant» mit Echtheitsangabe (Karat/VVS/Labor, ohne Moissanit) — Einzelprüfung (1)
 
 Der Wächter lässt diese Produkte unberührt: eine Karat- oder Reinheitsangabe ist entweder wahr (dann darf «Diamant» stehen) oder eine Echtheitsbehauptung ohne Beleg (dann Produkt prüfen, nicht Wörter tauschen).
 
+- `armband-aus-titanstahl-mit-kreuzmotiv-985216` — Armband aus Titanstahl mit Kreuzmotiv
 
 ## Handles mit Lieferversprechen (1) — Umbenennen nur mit 301
 

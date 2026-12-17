@@ -22136,3 +22136,13 @@ wideside-denim-jeans-unisex-610400	2608080147321611200	16	15.70	ok	landeseite
 denim-hose-mit-weitem-bein-616300	2608060641301616900	16	14.37	ok	landeseite
 asymmetrische-low-rise-jeans-mit-knopfleiste-611500	2608050135341612200	16	10.85	ok	landeseite
 retro-loose-fit-wide-leg-denim-jeans-fur-damen-631600	2608041058591632400	16	12.36	ok	landeseite
+umstands-jeans-shorts-mit-rissen-637900	2608040305211638700	16	7.45	ok	landeseite
+high-waist-jeans-mit-weitem-bein-print-630400	2608040126461631500	16	9.29	ok	landeseite
+stretch-jeans-mit-spitze-und-geradem-bein-615600	2607310239161616300	16	12.50	ok	landeseite
+franzosisches-u-neck-midikleid-mit-stickerei-603200	2607210906041603900	16	11.64	ok	landeseite
+midi-rock-mit-print-und-knopfleiste-610800	2607180502581611500	16	8.35	ok	landeseite
+high-waist-midi-faltenrock-fur-damen-602200	2607180224451602900	16	8.54	ok	landeseite
+cord-minirock-im-franzosischen-stil-617500	2607171243111618100	16	7.80	ok	landeseite
+vintage-polka-dot-meerjungfrauenrock-603800	2607170710091604500	16	7.62	ok	landeseite
+retro-khaki-minirock-im-utility-stil-623500	2607161028281624200	16	7.99	ok	landeseite
+asymmetrischer-minirock-mit-spitze-635100	2607160923541635900	16	6.13	ok	landeseite
