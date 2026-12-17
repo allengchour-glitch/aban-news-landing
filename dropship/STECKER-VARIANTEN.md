@@ -1,9 +1,9 @@
-# Netzstecker je Variante — Stand 2026-12-16
+# Netzstecker je Variante — Stand 2026-12-17
 
 Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). Klasse: aktive Produkte mit ≥ 2 Varianten, von denen mindestens eine einen fremden Stecker (US/UK/AU/CN/JP …) traegt.
 
-- Produkte in der Klasse: **87** · Urteile: {'ok-gesperrt': 86, 'reiseadapter-ausgenommen': 1}
-- in diesem Lauf gesperrt: **0** Varianten · gedraftet: **0** · Fehler: 0
+- Produkte in der Klasse: **88** · Urteile: {'ok-gesperrt': 86, 'sperren': 1, 'reiseadapter-ausgenommen': 1}
+- in diesem Lauf gesperrt: **2** Varianten · gedraftet: **0** · Fehler: 0
 - Varianten OHNE Steckerkennung werden nie angefasst (welche Version CJ schickt, ist nicht belegt).
 - Rueckweg je Produkt: `python3 automation/cj_stecker_pruefen.py --rueckweg <pid>` (Ledger `dropship/_cj_stecker_varianten.tsv`).
 
@@ -96,3 +96,4 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `15495214072193` Dual-Port USB-C Schnellladeadapter 20W | ok-gesperrt | 1 | AU:1,UK:1,US:1 | 0 |
 | `15495319388545` Haar-Volumen-Heizclip | ok-gesperrt | 2 | CN:2 | 0 |
 | `15495321584001` Smart Travel Charger mit Schnellladefunktion | reiseadapter-ausgenommen | 2 | AU:2,UK:2,US:2 | 2 |
+| `16807790870919` Weihnachtslichtvorhang mit gemalten Motiven | sperren | 4 | US:2 | 4 |
