@@ -20,6 +20,10 @@
 
 
 
+## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
+- GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
+- ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
+
 ## 2026-12-17 · 🔬 Studie «mehr verkäufe» (Workflow wf_ed2d06c6-71e: 5 Späher, Synthese, Prüfer; nur gelesen)
 - GEMESSEN 28 T (Mensch): 1'453 Sitzungen → 67 Körbe (4,6 %) → 45 Kassen → 14 Käufe; Handy 80 % der Sitzungen, Kasse→Kauf 26 % (Desktop 50 %). Kollektions-Landungen 546→24→10→1 Kauf (Warenkorb-Quote wie Produkte; Leck sitzt an der Kasse); Startseite beste Korb-Quote 7,5 %, aber 6 von 7 Kassen brechen ab. Kanäle 30 T: ChatGPT 682 Sitzungen/7 Käufe, Google cpc 113/5 Körbe/0 Käufe, Bing 25/0, Pinterest/social 7.
 - NACHFRAGE (Keyword Planner CH/de): «geschenkideen» Dez 74'000 → Jan 22'200; Silvester-/Geschenk-Weihnachtsbegriffe −70…−97 % nach 28.12.; Januar-Spitzen: Luftbefeuchter 22'200, Thermounterwäsche 5'400, Handwärmer 5'400; Schmuck ganzjährig (ohrringe 5'400/114 Titel, halskette damen 1'900/305 Titel, CPC 1.90/2.63); Lücken ohne Ware: Airfryer 33'100, Heizdecke 2'400 (1 Titel), Wärmflasche (3), Jahresplaner (0).
