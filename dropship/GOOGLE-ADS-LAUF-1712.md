@@ -29,3 +29,8 @@ Waechter fehlte (Dauerauftrag 05.10.: jede Klasse braucht Regel + Waechter). HYP
 ## Offen
 - Erste echte Live-Abfrage: GAQL-Feldnamen gegen die HYPD-Antwort pruefen (`shopping_performance_view`, `search_term_view` fuer Shopping-Kampagnen kann leer sein; dann «unklar» statt ok). Produkt-«Warenkorb» ist nur messbar, wenn eine Warenkorb-Aktion existiert; sonst zaehlt all_conversions = 0 bei jedem Produkt (Regel greift dann nach CHF 8 immer: gewollt streng).
 - Marken-Liste und Schwellen aendern nur in der JSON, danach beide Proben.
+
+## PRÜFER (17.12., unabhängig)
+- Selbsttest, Mutation (10/10), Register-Selbsttest (303) und JSON frisch gelaufen: OK. Eigene Köder (CHF 31 ohne Kauf ⚠️, mit Kauf nur Produkt/Marken-Regeln, leere Eingabe = unklar Exit 2): wie behauptet.
+- KORRIGIERT: «925» stand in der Müllliste, ist aber ein legitimer Suchbegriff des Schmuck-Sortiments (Silberarmband 925, S925-Cuban) und steht auch nicht in der Negativliste 1712 → Wache hätte «925» als Negativ vorgeschlagen und Marken-/Müll-Anteil aufgebläht. Entfernt; Proben danach OK.
+- Unbewiesen bis zum ersten Live-Lauf: `segments.date >= …` ohne Obergrenze (falls HYPD «Datumsbereich» ablehnt: `BETWEEN '2026-12-17' AND '<heute>'`), und `last_received` ist kein sicheres GAQL-Feld von conversion_action (von Hand übertragen, wie im Hinweis steht).

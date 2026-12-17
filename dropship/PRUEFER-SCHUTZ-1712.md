@@ -10,3 +10,9 @@ Nebenbefund (Fehler im Plan, nicht im Prüfer): `handles` des Pin-Slots nennen �
 
 Stand: NICHTS gelöscht. `SCHARF=1 VORLAUF_MASSE_OK=1 --pruefen` wurde vom Auto-Modus-Klassifizierer blockiert (Löschen geplanter Posts mit Schutz-Override) — nicht umgangen. Sicherung des Plans vor dem Versuch: scratchpad `_vorlauf_plan.vor-pruefer-1712.json`.
 Begründung für Override (wenn Betreiber freigibt): alle 9 gemessen echt; Löschung → Slots «offen», nächster `--plan` füllt mit aktuellem Preis; Ledger verbrennt 9 Waren/Videos.
+
+## PRÜFER (unabhängige Nachmessung 17.12. 21:55 UTC) — Urteil OK
+- Bauer-Stand war überholt: Der Planer-Prüfer lief um 21:48 UTC (Log `_vorlauf_log.tsv` Z. 625–633) und zog alle 9 echten Befunde zurück (6 Preis veraltet, 2 nicht kaufbar, 1 Doppelbelegung). Die Schwellen-Sperre stand dem nicht im Weg (Lauf ohne Befund-Überschuss je Klasse); `VORLAUF_MASSE_OK` ist nirgends gesetzt (env 0, in keiner Datei).
+- Nachmessung: `--pruefen` DRY = 203 geplante Slots, keine Befunde (vorher 9 von 77–79). `--selbsttest` OK. `--zeile`: keine PRÜFER-SCHUTZ-Meldung mehr, «74 Slots geplant · offen 10».
+- Plan zurückgelesen: die 8 gelöschten Slots stehen auf «offen» (nächster `--plan` füllt mit aktuellem Preis); `pin-20261221T1340` ist neu geplant (473579067) mit passendem Produkt (Herren-Hemd, pid 15497446195585) statt des Heissluftballons, Doppelbelegung weg.
+- Prüfregel: 0 Fehlalarme, keine Änderung nötig. Offen bleibt die eigene Klasse «Preis-Nachführung vorgeplanter Posts bei Shop-Preisänderung» + Handle-Zuordnung beim Nachtragen (nicht begonnen).

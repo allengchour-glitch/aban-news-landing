@@ -123,3 +123,7 @@
 2026-12-17T08:14:46.778Z	herren-langarmhemd-im-retro-look-612000	Herrenmode Schweiz	metricool:472428927	streetwear-grafik	bild=roh
 2026-12-17T21:51:28.641Z	herren-hemd-mit-textur-und-patchwork-619300	Herrenmode Schweiz	metricool:473579067	streetwear-grafik	bild=roh
 2026-12-17T21:52:38.278Z	titanstahl-schadelarmband-fur-herren-605000	Herrenmode Schweiz	metricool:473580428	neu-eingetroffen	bild=roh
+2026-12-17T21:53:43.763Z	kinder-telefonuhr-mit-vielen-sprachen-186112	Schmuck & Accessoires	metricool:473581822	neu-eingetroffen	bild=roh
+2026-12-17T21:54:19.557Z	massagekissen-fur-gesichtsliege-620000	Schlaf & Aromatherapie	metricool:473582623	neu-eingetroffen	bild=roh
+2026-12-17T21:55:17.282Z	magnetisches-kabelloses-ladegerat-fur-handy-613400	Tech & Gadgets	metricool:473583873	neu-eingetroffen	bild=roh
+2026-12-17T21:56:17.853Z	dicker-winter-schal-aus-baumwolle-leinen-351104	Geschenkideen Schweiz	metricool:473585069	neu-eingetroffen	bild=roh

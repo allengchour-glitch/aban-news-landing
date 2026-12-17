@@ -1287,3 +1287,11 @@ pid:15497446195585
 slug:herren-hemd-mit-textur-und-patchwork
 pid:16615330742663
 slug:titanstahl-schadelarmband-fur-herren
+pid:16612780016007
+slug:kinder-telefonuhr-mit-vielen-sprachen
+pid:15525492359553
+slug:massagekissen-fur-gesichtsliege
+pid:15518700044673
+slug:magnetisches-kabelloses-ladegerat-fur-handy
+pid:16811407049095
+slug:dicker-winter-schal-aus-baumwolle-leinen

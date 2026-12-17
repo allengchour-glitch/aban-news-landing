@@ -650,3 +650,5 @@ gid://shopify/Product/16806597230983	herren-hemd-mit-ethno-muster-in-ubergrosse-
 gid://shopify/Product/16807232864647	edelstahl-fruchtschale-mit-holzfuss-630300	Edelstahl-Fruchtschale mit Holzfuss
 gid://shopify/Product/16807233356167	steingut-kaffeetasse-81db15	Steingut-Kaffeetasse
 gid://shopify/Product/16809350398343	einzelsteiner-ring-aus-naturstein-892224	Einzelsteiner Ring aus Naturstein
+gid://shopify/Product/16811123704199	long-sleeve-cardigan-dress-mit-print-630720	Long Sleeve Cardigan Dress mit Print
+gid://shopify/Product/16811123736967	block-heel-sandalen-mit-strass-b01575	Block-Heel-Sandalen mit Strass
