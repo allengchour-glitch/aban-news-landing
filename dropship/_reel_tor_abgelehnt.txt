@@ -222,3 +222,5 @@ ECC258D8-9B6A-4B57-8E3D-E026CC37BF54	2026-12-17	schnitt 3: UNGEEIGNET: nur 4.0 s
 1395320280041263104	2026-12-17	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 1758431311976472576	2026-12-17	schnitt 3: UNGEEIGNET: eine einzige Kamerafahrt mit nur 6.6 s sauberem Material (< 8 s): Teile einer Fahrt umzustellen wirkt wie Ruckeln — naechsten Clip nehmen
 1C56B9FC-AC4F-4420-B58D-E71D5D1A5F2A	2026-12-17	JURY 6.5: Das erste Bild zeigt nur eine abstrakte Deckenprojektion statt des Geräts selbst, wodurch der Daumen nicht optimal gesto
+0F605541-7365-49A1-8A7C-B9933B2C9EBF	2026-12-17	schnitt 3: UNGEEIGNET: nur 2.1 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+9E727AAF-6760-4CA5-B914-E07D0243285E	2026-12-17	FREMDMARKE: TCL
