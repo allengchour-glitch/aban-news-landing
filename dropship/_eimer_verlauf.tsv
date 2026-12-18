@@ -398,3 +398,4 @@
 2026-12-17T23:18:40Z	up12min	NEUSTART-STOSS	min1988	med1999	max1999	von2000	frei	3Skripte	cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
 2026-12-17T23:38:18Z	up32min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-18T00:19:53Z	up9min	NEUSTART-STOSS	min1380	med1748	max1858	von2000	frei	5Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_sku_import,website_hygiene_runner	aufseher
+2026-12-18T01:48:01Z	up5min	NEUSTART-STOSS	min35	med70	max179	von2000	TIEF	8Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_category_fill,cj_fulfill_runner,cj_sku_import,kassen_sentinel,tierschutz_guard,website_hygiene_runner	aufseher
