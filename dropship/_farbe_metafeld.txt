@@ -682,3 +682,6 @@ gid://shopify/Product/16812562645383	Grün
 gid://shopify/Product/16812880429447	Weiss
 gid://shopify/Product/16812984140167	Rot
 gid://shopify/Product/16813016875399	Silber
+gid://shopify/Product/16813036929415	Violett
+gid://shopify/Product/16813131235719	Silber
+gid://shopify/Product/16813543031175	Grau
