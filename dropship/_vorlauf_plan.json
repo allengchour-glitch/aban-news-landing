@@ -3740,18 +3740,18 @@
   "youtube-20261219T1505": {
    "basis_utc": "2026-12-19T15:05:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen: Preis veraltet (weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd): Text 16.90 ≠ live 18.90–19.90",
+   "grund": "rc=3:  cjreel-1689555288485011456 (Strafe 20, vorher Platz 1)\n\n⛔ Kein Post — Produkt nicht kaufbar/pruefbar (Produkt existiert nicht mehr): cjreel-1689555288485011456",
    "handle": "weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd",
    "handles": [
     "pid:16810051305863",
     "weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd"
    ],
-   "letzter_versuch": "2026-12-18T20:35:49Z",
+   "letzter_versuch": "2026-12-18T20:36:01Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-18T20:35:49Z",
+   "reserviert_um": "2026-12-18T20:36:01Z",
    "status": "reserviert",
    "termin_utc": "2026-12-19T15:05:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "youtube-20261220T0620": {
    "basis_utc": "2026-12-20T06:20:00Z",
@@ -3974,6 +3974,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T20:35:49Z",
+ "stand": "2026-12-18T20:36:01Z",
  "version": 1
 }
