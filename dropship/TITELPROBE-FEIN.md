@@ -1,8 +1,7 @@
-# Titelprobe-Fein — Stand 2026-12-17 21:06 UTC
+# Titelprobe-Fein — Stand 2026-12-18 21:49 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 1 · gesetzt 1 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
 
-- 1 → Anklets
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
