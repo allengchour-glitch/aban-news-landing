@@ -424,3 +424,6 @@
 2026-12-17	gid://shopify/Product/16810785997191	natel	Präzisionsschraubendreher-Set für Handyreparatur
 2026-12-18	gid://shopify/Product/16811864555911	finken	Gefütterte Hausschuhe aus Baumwolle mit Corgi-Motiv
 2026-12-18	gid://shopify/Product/16813018022279	finken	Hundespielzeug in Hausschuhform
+2026-12-18	gid://shopify/Product/16813304971655	natel	Wasserdichte Outdoor-Handytasche 2 L
+2026-12-18	gid://shopify/Product/16813605650823	natel	Dreifarbige Handy-Geldbörse aus Leder
+2026-12-18	gid://shopify/Product/16813846004103	natel	Laufgürtel mit Flaschenhalter und Handytasche

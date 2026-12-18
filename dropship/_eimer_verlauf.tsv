@@ -429,3 +429,4 @@
 2026-12-18T18:05:26Z	up21min	anlaufend	min1530	med1836	max1836	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-18T18:30:08Z	up11min	NEUSTART-STOSS	min655	med658	max681	von2000	Etikette arbeitet (Boden)	5Skripte	auswahl_nachruesten,cj_category_fill,cj_fulfill_runner,kassen_sentinel,website_hygiene_runner	aufseher
 2026-12-18T18:50:03Z	up7min	NEUSTART-STOSS	min37	med65	max75	von2000	TIEF	3Skripte	cj_fulfill_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
+2026-12-18T19:16:25Z	up6min	NEUSTART-STOSS	min873	med1162	max1962	von2000	frei	3Skripte	cj_fulfill_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
