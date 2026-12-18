@@ -23104,3 +23104,7 @@ mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed f
 lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 lemfo-y99-kinder-smartwatch-mit-4g-gps-323584	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+elegantes-v-neck-plissee-kleid-fur-herbst-wint-616900	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+gemutlicher-kinderschlafsack-fur-alle-jahresze-621200	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+hunde-rucksack-fur-kleine-vierbeiner-634700	2608101140231635500	16	10.39	ok	landeseite
