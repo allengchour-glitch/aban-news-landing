@@ -5349,3 +5349,4 @@
 16811480973703	Typ:3:3	2026-12-18	hohle-eisenlaterne-dekoratives-wandlicht-9b9da9
 16812014109063	Farbe:2:2	2026-12-18	elektrisches-gesichtsmassagegerat-012928
 16812013453703	Farbe:2:2	2026-12-18	brosche-mit-durchbrochenem-globus-222208
+16812008046983	Farbe:2:2	2026-12-18	brosche-mit-katzen-motiv-aus-kupfer-416512
