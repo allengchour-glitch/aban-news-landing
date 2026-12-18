@@ -2165,6 +2165,26 @@
    "termin_utc": "2026-12-24T19:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20261225T1115": {
+   "basis_utc": "2026-12-25T11:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "computerrucksack-mit-usb-ladefunktion-251136",
+   "handles": [
+    "computerrucksack-mit-usb-ladefunktion",
+    "computerrucksack-mit-usb-ladefunktion-251136",
+    "pid:16648800928135"
+   ],
+   "letzter_versuch": "2026-12-18T11:57:06Z",
+   "mc_ids": [
+    474353641,
+    474353650
+   ],
+   "reserviert_um": "2026-12-18T11:57:06Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-25T11:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -3818,6 +3838,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T11:13:41Z",
+ "stand": "2026-12-18T11:57:23Z",
  "version": 1
 }

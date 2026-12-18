@@ -1331,3 +1331,6 @@ slug:wasserfester-rucksack-mit-usb-ladeanschluss-9e51aa
 name:kugelbahnbausteinemitaufbewahrungsbox
 pid:16811883725191
 slug:kugelbahn-bausteine-mit-aufbewahrungsbox
+name:computerrucksackmitusbladefunktion
+pid:16648800928135
+slug:computerrucksack-mit-usb-ladefunktion
