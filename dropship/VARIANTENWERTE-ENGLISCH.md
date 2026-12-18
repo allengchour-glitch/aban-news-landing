@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 04:32 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 04:44 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **6'038**
-- Optionen mit englischen Werten (Kandidaten): 198
+- Produkte gesehen: **7'224**
+- Optionen mit englischen Werten (Kandidaten): 262
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 458
+- Werte mit unbekanntem Wort (unverändert): 652
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 6
+- übersprungen «kollision-nach-uebersetzung»: 12
+- übersprungen «kleidungsstueck-im-wert»: 7
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -23,6 +23,7 @@
 - `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
+- `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -39,6 +40,7 @@
 - `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
 - `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
+- `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Gelb 3pcs → Gelb · 3 Stück
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -71,5 +73,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `tea` 13, `one` 13, `⟨satzbau:praeposition⟩` 12, `hat` 10, `insert` 9, `⟨satzbau:adjektiv-vor-nomen⟩` 8, `waist` 8, `degrees` 8, `rope` 8, `cherry` 7, `hot` 7, `blossom` 7, `modelle` 6, `size` 6, `snake` 6, `handle` 6, `stone` 6, `washed` 6, `light` 5, `bright` 5, `milk` 5, `machine` 5, `elegant` 5, `soft` 5, `meter` 5, `fan` 4, `zipper` 4, `pocket` 4, `gallium` 4, `nitride` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `skin` 4, `charming` 4, `crotch` 4, `otg` 4, `for` 4, `galvanisierung` 4, `drei` 3, `star` 3, `elektrisch` 3, `elephant` 3, `background` 3, `bead` 3, `pure` 3, `hut` 3, `cat` 3, `dragon` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3
+`⟨satzbau:nomen-nomen⟩` 30, `opp` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `⟨satzbau:adjektiv-vor-nomen⟩` 19, `chain` 15, `tea` 13, `one` 13, `⟨satzbau:praeposition⟩` 12, `water` 11, `hat` 10, `perforated` 10, `shell` 10, `cherry` 9, `insert` 9, `blossom` 8, `waist` 8, `elegant` 8, `degrees` 8, `rope` 8, `milk` 7, `hot` 7, `cocoa` 7, `stone` 7, `filter` 7, `modelle` 6, `light` 6, `size` 6, `snake` 6, `handle` 6, `soft` 6, `washed` 6, `drei` 5, `four` 5, `bright` 5, `machine` 5, `fog` 5, `fruit` 5, `powder` 5, `skin` 5, `meter` 5, `sunflower` 5, `3english` 5, `3chinese` 5, `4chinese` 5, `4english` 5, `cn` 5, `fan` 4, `zipper` 4, `pocket` 4, `pure` 4, `bag` 4, `leaves` 4, `gallium` 4, `nitride` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `rod` 4, `c1color` 4
 
