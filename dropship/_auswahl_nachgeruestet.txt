@@ -5382,3 +5382,6 @@
 16811577540999	Farbe:2:2	2026-12-18	elastisches-haarband-fur-gesichtspflege-5e0f09
 16811576557959	Farbe:2:2	2026-12-18	aufladbarer-4d-rasierapparat-04a6e8
 16811573051783	Farbe:2:2	2026-12-18	kabelloses-aufladen-reinigungskopf-414720
+16812698829191	Farbe:3:3	2026-12-18	sporttasche-aus-oxford-gewebe-mit-nass-trocken-455040
+16812698468743	Farbe:2:2	2026-12-18	alloy-drehbrosche-054912
+16812698337671	Farbe:2:2	2026-12-18	taktischer-rucksack-wasserdicht-17-zoll-125760
