@@ -21611,3 +21611,12 @@ gid://shopify/Product/16813016613255	10->0	Arbeitsschuhe mit Stahlkappe für Her
 gid://shopify/Product/16813016973703	47->0	Herren-Mokassins mit Gummisohle
 gid://shopify/Product/16813018022279	105->3	Hundespielzeug in Hausschuhform
 gid://shopify/Product/16813021135239	30->0	Herren-Freizeitschuhe mit Strickobermaterial
+gid://shopify/Product/16813037846919	10->0	Brosche mit Rochen-Motiv
+gid://shopify/Product/16813038731655	18->0	Brosche Tulpe mit Zirkonia und Suesswasserperle
+gid://shopify/Product/16813075464583	40->1	Lenkertasche fürs Velo mit Schultergurt 2,5 l
+gid://shopify/Product/16813125140871	156->3	Kameru-Muster Outdoor-Expansion-Tasche
+gid://shopify/Product/16813131235719	64->1	Schmetterlings-Brosche aus vergoldetem Silber
+gid://shopify/Product/16813136281991	117->2	Fahrradtasche für den Lenker 3 l
+gid://shopify/Product/16813262668167	30->0	Grosser Filz-Aufbewahrungskorb – 1000 L
+gid://shopify/Product/16813301694855	73->0	Multifunktionaler Radtaschen-Transportbeutel
+gid://shopify/Product/16813305397639	116->0	Ukulele-Rucksack 21 Zoll aus Oxford-Stoff
