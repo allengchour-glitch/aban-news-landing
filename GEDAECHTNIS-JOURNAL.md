@@ -75,6 +75,9 @@ Betreiber reichte 18.12. ~15:00 UTC die Gewerbeanmeldung/Unternehmensverifizieru
 ## 2026-12-18 · 🔑 UID-Register-Passwort geändert (Betreiber «uid pw geändert»)
 Das Passwort aus dem UID-Brief (Seite 2, im Chat gezeigt) ist vom Betreiber geändert worden; der alte Wert ist wertlos. Regel bleibt: Brief-Seite 2 nie weitergeben.
 
+## 2026-12-18 · 🔄 #1062: Ersatzartikel statt Storno (Betreiber «doch schick das uhr?»)
+Betreiber nimmt den von CJ angebotenen ähnlichen Artikel für LX1062 an. Der Storno-Dispute (SH2612181307191302400) wurde per `dropship/cj-ticket-3011/cj_order_dispute_zurueck_1062.py` (`disputes/cancel`) zurückgezogen (Status 100 → 700). Ticket-Antwort «Ersatz annehmen» geht nur im Portal → COWORK-BEFEHL Punkt 1. **Offen:** Kunde #1062 wartet seit 11.12. und wurde nicht gefragt — Entwurf Kundeninfo (kein Versand durch mich), Wiedervorlage: CJ-Tracking für LX1062 prüfen (`cj_order_status_3011.py SD2612111038290667600`). LX1066 bleibt im Storno-Dispute.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).

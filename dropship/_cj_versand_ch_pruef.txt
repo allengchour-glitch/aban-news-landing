@@ -23264,3 +23264,5 @@ herren-polo-shirt-kurzarm-gestreift-610400	2606270636071611000	16	8.92	ok	landes
 sofauberzug-pure-color-fur-alle-jahreszeiten-945472	1603566476441694208	16	13.03	ok	landeseite
 usb-3-0-festplattengehause-c5a764	6334EAF8-8D46-4BD0-9B08-813A2C7DF248	16	5.89	ok	landeseite
 plusch-kissen-fur-bett-und-tatami-181568	1601147543147261952	16	22.48	ok	landeseite
+loose-fit-cargo-hose-mit-grossen-taschen-942400	1444216038123245568	16	10.09	ok	landeseite
+magnetische-mini-wireless-ladestation-6ccb56	8855524A-0667-442E-84B7-3927FB2BE5FF	6	9.01	ok	landeseite
