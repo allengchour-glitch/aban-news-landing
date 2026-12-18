@@ -23349,3 +23349,4 @@ bequeme-herren-freizeitschuhe-627700	2603060323011628100	16	12.36	ok	landeseite
 uv-sterilisations-zahnputzbecher-mit-trocknung-613700	2601190823501614100	7	12.28	ok	landeseite
 midi-kleid-mit-leopardenmuster-und-polo-kragen-613100	2607230225201614200	16	10.85	ok	landeseite
 leichte-atmungsaktive-sneaker-mit-weicher-sohl-618200	2603050918561618600	16	12.10	ok	landeseite
+bodenstehendes-wc-regal-629600	2601190121201620000	16	25.25	ok	landeseite

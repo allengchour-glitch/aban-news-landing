@@ -1342,3 +1342,5 @@ slug:brusttasche-aus-canvas
 name:astscherefürobstbäume
 pid:16617707307399
 slug:astschere-fur-obstbaume-092e1b
+pid:16813307036039
+slug:wasserdichte-reisetasche-aus-oxford-gewebe

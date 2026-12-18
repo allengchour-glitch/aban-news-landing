@@ -1611,6 +1611,16 @@
    "termin_utc": "2026-12-25T13:40:00Z",
    "versuche": 1
   },
+  "pin-20261225T1610": {
+   "basis_utc": "2026-12-25T16:10:00Z",
+   "format": "pin",
+   "letzter_versuch": "2026-12-18T16:25:09Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-18T16:25:09Z",
+   "status": "reserviert",
+   "termin_utc": "2026-12-25T16:10:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -3893,6 +3903,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T16:10:04Z",
+ "stand": "2026-12-18T16:25:09Z",
  "version": 1
 }
