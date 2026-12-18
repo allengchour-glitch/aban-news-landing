@@ -3346,3 +3346,17 @@ gid://shopify/Product/16798298669447	ok	Heissluftfritteuse 6 L mit Sichtfenster
 gid://shopify/Product/16769359217031	ok	Herren-Umhängetasche aus Leder, 16 Zoll
 gid://shopify/Product/16798253875591	ok	Kuschelteppich im Tiermuster · 200 × 300 cm
 gid://shopify/Product/16767321211271	ok	Wandspiegel im Wabi-Sabi-Stil · handgefertigt
+gid://shopify/Product/16775869923719	nicht-versendbar	Vulkanstein-Heizgerät
+gid://shopify/Product/16801132052871	ok	UV-Desinfektionsschrank mit Display · 10 W
+gid://shopify/Product/16803311157639	ok	Heizbares Luftkissen für Nacken
+gid://shopify/Product/16778340139399	nicht-versendbar	LED-Deckenleuchte r, schwarz-gold
+gid://shopify/Product/16801229406599	ok	Nagellack-Schüttelmaschine · 2,95 kg
+gid://shopify/Product/16786668945799	ok	Elektrische Nagelfräse · 60 W · 35000 U/min
+gid://shopify/Product/16767468175751	ok	Leder-Reisetasche Crazy Horse Vintage 22″
+gid://shopify/Product/16778001482119	ok	Türtrainer mit Widerstandsbändern
+gid://shopify/Product/16778182492551	ok	Klappbarer tragbarer Grill aus Edelstahl mit Seitentisch
+gid://shopify/Product/16776758231431	ok	Ledertasche mit Schuhfach – Full Grain
+gid://shopify/Product/16784666296711	ok	Bluetooth-Lautsprecher mit Ladebasis und Luftbefeuchter
+gid://shopify/Product/16801222885767	ok	PC-Gehäuse mit doppelseitigem Glas · ATX
+gid://shopify/Product/16804609425799	ok	Mini LED-Pixel Umhängetasche
+gid://shopify/Product/16797790077319	ok	Vibrationsarmband aus Titan – Paar
