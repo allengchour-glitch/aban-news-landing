@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-18T07:21Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-18T08:18Z
 
-Aktive gescannt: 31 · ohne Kategorie: 31 · heute gesetzt: 27 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 84 · ohne Kategorie: 84 · heute gesetzt: 80 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- led-schminkspiegel-mit-metallrahmen-624400 · Beauty-Tools → Health & Beauty > Personal Care > Cosmetics > Cosmetic Tools
-- weihnachtsgirlande-mit-beleuchtung-2-7-m-516864 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
-- schmuckset-aus-titanstahl-mit-schloss-armband-b9d088 · Schmuck → Apparel & Accessories > Jewelry
-- christbaumdecke-aus-rotem-samtstoff-122-cm-008128 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
-- schwenkbarer-kosmetikspiegel-zur-wandmontage-601500 · Beauty-Tools → Health & Beauty > Personal Care > Cosmetics > Cosmetic Tools
+- weihnachts-und-neujahrsballon-set-626100 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- hunde-und-katzenpullover-aus-wolle-217856 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- elektronisches-lichtbogen-feuerzeug-aus-metall-456000 · Elektronik → Electronics
+- kissenbezug-aus-eisseide-48-x-74-cm-27763c · Wohnen & Deko → Home & Garden > Decor
+- weihnachtskranz-aus-rattan-254976 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
 
