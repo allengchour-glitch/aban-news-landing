@@ -21522,3 +21522,9 @@ gid://shopify/Product/16812130238855	40->0	Brosche Schmetterling mit Perlen
 gid://shopify/Product/16812132860295	92->0	Herren-Langarmshirt mit Stehkragen und Jacquard-Muster
 gid://shopify/Product/16812133024135	139->1	Brosche mit Kirschen-Motiv
 gid://shopify/Product/16812135612807	46->1	Schlüsselanhänger für den Notfall
+gid://shopify/Product/16812140560775	15->1	Herren-Parka mit Wollfutter
+gid://shopify/Product/16812140790151	57->0	Herrenhemd aus Baumwollmischung
+gid://shopify/Product/16812141707655	54->0	Herren-Fleecejacke mit Reissverschluss
+gid://shopify/Product/16812142166407	9->0	Holzbausteine für Kinder
+gid://shopify/Product/16812142559623	44->0	Herrenjacke mit Seitentaschen
+gid://shopify/Product/16812142788999	16->1	Herren-Lederjacke aus Kunstleder in Schwarz
