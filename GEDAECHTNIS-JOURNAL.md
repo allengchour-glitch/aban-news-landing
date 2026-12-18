@@ -30,6 +30,9 @@ CJ-Mail an support@ gesendet (Zoho, SD2612162000260652000 abbrechen, Guthaben zu
 ## 2026-12-18 · 🔗 Instagram-Linkseite /pages/instagram (von einer ANDEREN Claude-Sitzung des Betreibers angelegt, 08:53 UTC)
 Seite `luxestyle.ch/pages/instagram` (Page 768723353991, veröffentlicht) mit den 8 Bio-Link-Zielen + «30 Tage Rückgabe (ausser selbst gestaltete Artikel) · Klarna · TWINT · WELCOME10». Gelesen und geprüft: Text stimmt mit Shop-Regeln, Links ohne UTM (Zuordnung läuft über den Einstieg `utm_campaign=meta-one`). Nicht von dieser Sitzung; Betreiber hat parallel 8 Einzel-Links in Meta One gesetzt. Mitbewerber-Vorschläge @christianuhrenschmuck, @uhrenshopch ungeprüft.
 
+## 2026-12-18 · ⏸ Klaviyo-Join ChatGPT-Kassen (Task #81) nicht möglich: Klaviyo-Konnektor abgemeldet
+Erinnerung 09:50 UTC wollte den Join «Checkout Started»/«Placed Order» (Rezept `dropship/CHATGPT-KANAL.md`) wiederholen. Der Klaviyo-Konnektor ist in dieser Sitzung getrennt und wurde beim Wiederverbinden abgelehnt → Betreiber muss ihn unter claude.ai → Konnektoren neu anmelden. Task #81 bleibt offen; kein Shop-Eingriff, keine Kundenmail.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
