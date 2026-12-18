@@ -3412,3 +3412,11 @@ gid://shopify/Product/16767380980103	ok	Wasserstoff-Wassergenerator, elektrisch,
 gid://shopify/Product/16812217172359	ok	Elektrischer Fleischwolf 300 W
 gid://shopify/Product/16775553646983	ok	LED-Silicon-Maske für Gesicht und Nacken – Rot/Blau
 gid://shopify/Product/16767251775879	ok	Herren-Reisetasche aus Rindsleder · 54 cm
+gid://shopify/Product/16812900024711	ok	Elektrische Schulter-Wärmebandage mit Akku
+gid://shopify/Product/16812898091399	ok	Mini-Entsafter mit Akku · 500 ml
+gid://shopify/Product/16812896354695	ok	Motorrad-Tanktasche mit Magnetbefestigung
+gid://shopify/Product/16812878299527	ok	Tankrucksack mit Magnetverschluss
+gid://shopify/Product/16812891079047	ok	Messerblock-Set aus Edelstahl · 15-teilig
+gid://shopify/Product/16767365677447	nicht-versendbar	Gusseiserne Grillpfanne beidseitig verwendbar · 42,5 cm
+gid://shopify/Product/16774044746119	ok	Manuelle Kaffeemühle mit Handwasch-Topf und doppelwandigem Glasbecher
+gid://shopify/Product/16784900456839	ok	Sofaüberzug aus Kaninchen-Imitat
