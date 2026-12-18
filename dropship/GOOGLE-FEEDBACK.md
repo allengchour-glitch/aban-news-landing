@@ -1,23 +1,25 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-17T04:59Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-18T06:47Z
 
-Gescannt: 64348 aktive Produkte in 258 Seiten (vollständig), 348 s. Meldungen nur für Shopping Ads (ignoriert): 7415.
+Gescannt: 65122 aktive Produkte in 261 Seiten (vollständig), 2386 s. Meldungen nur für Shopping Ads (ignoriert): 23750.
 
-Rückmeldungs-Abdeckung (21.10.2026): 56703 von 64348 aktiven Produkten (88.1 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 700 / 1257, jüngste Rückmeldung 2026-12-17T04:41:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 41372 von 65122 aktiven Produkten (63.5 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 19047 / 19192, jüngste Rückmeldung 2026-12-18T06:33:18Z.
 
-## Free-Listings-Blocker: 26
+## Free-Listings-Blocker: 30
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 19 | 0 | – |
-| Image not processed | 3 | 0 | – |
-| Image processing or experiencing delays | 2 | 0 | – |
-| Tobacco products & related equipment | 1 | 0 | – |
-| Unable to show image | 1 | 0 | – |
+| Promotional overlay on image | 15 | 0 | – |
+| Unable to show image | 5 | 0 | – |
+| Sale of live animals | 3 | 0 | – |
+| Tobacco products & related equipment | 3 | 0 | – |
+| Item pending processing | 2 | 0 | – |
+| Inappropriate title | 1 | 0 | 1 |
+| Image not processed | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 32
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 3947
 
-- Image under review: 29
-- Title under review: 3
+- Title under review: 3927
+- Image under review: 20
 
 Verweildauer (dropship/_google_pruefung_seit.json): 3 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -28,105 +30,148 @@ Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in
 
 Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
-- Alcoholic beverages [LI]: 4
+- Alcoholic beverages [LI]: 5
 
 «Missing shipping info … [LI]»: In Shopify gibt es den Tarif (General profile, Zone «Liechtenstein» CHF 14.90, seit 09.10.), Google hat ihn nicht übernommen — und übernimmt ihn von selbst NIE: QUELLE Shopify Help (help.shopify.com/en/manual/online-sales-channels/google/requirements) «You can import rates to ship your products only to the target country in your Google & YouTube channel» — die automatische Versandübernahme gilt nur für das EINE Zielland (CH). «Versand neu importieren» hilft deshalb nicht (GEMESSEN: 9 Tage seit der Freigabe ohne Wirkung). Optionen (Betreiber): (a) nichts tun — die Schweiz ist nicht betroffen, LI ist ein sehr kleiner Markt; (b) im Merchant Center unter «Versand und Rückgaben» einen Service «Liechtenstein, CHF 14.90» von Hand anlegen — QUELLE Google (support.google.com/merchants/answer/14232591): der Shopify-Sync «may overwrite manual updates from Merchant Center», ob der LI-Service überlebt, ist UNBELEGT. NICHT das Land aus dem Shopify-Markt entfernen — LI ist Lieferland. Wirkung = diese Zahl beim nächsten Scan.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 288
+- Inappropriate image: 315
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 89
-- Personalized advertising: legal restrictions: 10
+- Personalized advertising: personal hardships: 87
+- Personalized advertising: legal restrictions: 13
 - Personalized advertising: Identity and belief: 4
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 437
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 61
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 64
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 21
+- [Facebook & Instagram] Füge Details zur Verfügbarkeit des Artikels hinzu: 3
+- [Facebook & Instagram] Gib den Zustand des Artikels an: 3
+- [Facebook & Instagram] Füge einen Produktnamen hinzu: 3
+- [Facebook & Instagram] Gib einen gültigen Preis an: 3
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (19)
+### Promotional overlay on image (15)
 
-- intelligente-usb-heizhandschuhe-fur-den-winter-636200
 - wiederaufladbare-led-gesichtsmaske-309696
+- grillabdeckung-aus-oxford-gewebe-615200
+- hunde-gummiball-robustes-kauspielzeug-fur-welp-674048
+- tassen-fur-heissen-tee-619300
 - kabellose-5-in-1-ladestation-mit-wecker-606900
+- multifunktionales-make-up-kit-870080
+- reflektierende-hunde-rollleine-4b6a57
 - taktisches-katzengeschirr-mit-leine-619000
+- wasserspender-fur-haustiere-45ff2e
 - pilates-stange-mit-widerstandsbandern-dd3223
-- wandlampe-mit-drehschlussel-613248
-- wasserfester-freizeitrucksack-695ec9
 - led-schreibtischlampe-mit-sensor-3aaf0f
-- 2-in-1-olspender-mit-silikon-pinsel-550-ml-656960
-- magnetischer-selbstruhrender-kaffeebecher-667264
-- einhand-tastatur-mit-maus-und-handyhalter-be7b37
-- kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232
-- pet-aufbewahrungsbox-mit-deckel-047552
-- heizende-massagekissen-fur-knie-und-schulter-165824
+- led-photon-hautgerat-mit-rf-technik-2826d5
+- teekanne-mit-magnetfilter-und-holzgriff-612900
 - wandregal-fur-bad-mit-handtuchstange-und-haken-266048
-- nagel-aufbaukleber-mit-gel-textur-15-ml-860864
-- 11-teiliges-silikon-gesichtspad-set-fur-haut-n-3078e3
-- kinder-fitnessrahmen-aus-buchenholz-5825f1
-- weihnachtsbaum-bauklotze-blindbox-621100
+- pilates-ring-set-mit-latex-und-stretch-ausrust-358272
 
-### Image processing or experiencing delays (2)
+### Sale of live animals (3)
 
-- leopard-print-sandalen-mit-grippsohle-696704
-- alphabet-babysuit-617300
+- lederhalsband-fur-hunde-318977
+- hundeweste-in-jeansoptik-626560
+- katzenhalsband-9aa851
 
-### Tobacco products & related equipment (1)
+### Tobacco products & related equipment (3)
 
+- intelligentes-turschloss-mit-gesichtserkennung-614900
+- kabelloser-glattkamm-fur-unterwegs-677120
 - intelligente-tragbare-kaffeetasse-081792
 
-### Image not processed (3)
+### Item pending processing (2)
 
-- schultertasche-mit-retro-look-d9a8df
-- shopper-mit-print-und-reissverschlussfach-609500
-- kinder-fitnessrahmen-aus-buchenholz-5825f1
+- faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4
+- retro-tischuhr-verschiedene-stile-845504
 
-### Unable to show image (1)
+### Inappropriate title (1)
 
-- loz-bauklotze-mini-400-800-teile-verschiedene-104576
+- resin-figur-trump-635584
 
-### wartet: Image under review (29) — die ältesten zuerst
+### Unable to show image (5)
+
+- klappbarer-laptop-und-tablet-stander-aus-metal-517184
+- umhangetasche-aus-nylon-mit-usb-anschluss-107200
+- kissenbezug-in-u-form-fur-stillkissen-380608
+- faltbare-yogamatte-aus-naturkautschuk-1-5-mm-276eb2
+- u-formiges-nackenkissen-mit-streifenmuster-736000
+
+### Image not processed (1)
+
+- lippenstift-mit-feuchtigkeitspflege-4a8244
+
+### wartet: Title under review (3927) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
 - matter-langanhaltender-flussiglippenstift-606500 (seit 2026-11-23)
-- 7er-set-kompressions-reisetaschen-616400 (seit 2026-12-05)
-- messengerbag-im-ethno-stil-canvas-f384ef (seit 2026-12-09)
-- 12-teiliges-lidschatten-eyeliner-pinselset-701184 (seit 2026-12-10)
-- 8-teiliges-make-up-pinselset-mit-aufbewahrung-459584 (seit 2026-12-10)
-- dinosaurier-rucksack-fur-kinder-mit-wirbelsaul-586624 (seit 2026-12-10)
-- doppelschirm-fur-zwei-personen-76-cm-4bd1aa (seit 2026-12-10)
-- dreilagiges-magnetarmband-aus-rotkupfer-634400 (seit 2026-12-10)
-- elektrischer-damenrasierer-2-in-1-usb-aufladba-616400 (seit 2026-12-10)
-- florales-midikleid-fur-selbstbewusste-frauen-617700 (seit 2026-12-10)
-- handgefertigtes-skizzenbuch-aus-rindsleder-633408 (seit 2026-12-10)
-- hd-digital-camcorder-mit-flip-screen-610600 (seit 2026-12-10)
 - japanische-porzellan-schale-fur-nudeln-reis-418688 (seit 2026-12-10)
-- kabelloses-2-4-ghz-tastatur-maus-set-807296 (seit 2026-12-10)
-- kissen-sandwich-keks-35-cm-992896 (seit 2026-12-10)
-- kuchen-schredder-aus-draht-abs-edelstahl-f6851b (seit 2026-12-10)
-- rattanmatte-und-eisseiden-kissenbezug-600900 (seit 2026-12-10)
-- rosen-beeren-baumwoll-twillstoff-840192 (seit 2026-12-10)
-- titanium-schlange-armreif-620500 (seit 2026-12-10)
-- transparente-pe-zipper-kleidersacke-50-stk-612400 (seit 2026-12-10)
-- wasserfester-universalkleber-c6fcd4 (seit 2026-12-10)
-- ceramische-quarz-uhr-mit-wasserdichtem-barrel-627900 (seit 2026-12-11)
-- herren-business-armbanduhr-leder-leuchtzeiger-617900 (seit 2026-12-11)
-- massagengurt-mit-vibration-und-warme-d8f40e (seit 2026-12-11)
-- bauklotze-fur-wahrzeichen-kompatibel-mit-lego-366493 (seit 2026-12-17)
-- kleine-bausteine-aus-abs-selbstverriegelnd-e56ebd (seit 2026-12-17)
+- 10-make-up-pinsel-in-pastellfarben-1f3d7c (seit 2026-12-18)
+- 10-port-multi-usb-ladegerat-60w-610600 (seit 2026-12-18)
+- 10-teiliges-badset-aus-baumwolle-620600 (seit 2026-12-18)
+- 10-teiliges-dampfgarer-set-aus-edelstahl-633800 (seit 2026-12-18)
+- 10-teiliges-silikon-kuchenhelfer-set-986048 (seit 2026-12-18)
+- 105w-multifunktionales-magnetisches-gan-wirele-624400 (seit 2026-12-18)
+- 1080p-hd-fahrzeugrekorder-mit-4-kameras-hd-nac-523970 (seit 2026-12-18)
+- 12-farben-nagel-kleber-phototherapie-stil-139328 (seit 2026-12-18)
+- 12-teiliges-antihaft-silikon-kuchenhelfer-set-601000 (seit 2026-12-18)
+- 12-teiliges-make-up-pinselset-mit-tasche-631200 (seit 2026-12-18)
+- 12er-set-matter-flussig-eyeliner-schnelltrockn-472896 (seit 2026-12-18)
+- 14-farben-palette-erde-olive-augenstift-606700 (seit 2026-12-18)
+- 18k-gold-fullung-ovaler-zirkon-clip-armband-843778 (seit 2026-12-18)
+- 18k-gold-perlenkette-mit-buchstaben-anhanger-639300 (seit 2026-12-18)
+- 18k-vergoldetes-zirkon-perlenarmband-598018 (seit 2026-12-18)
+- 2-in-1-damenrasierer-fur-korper-bikinizone-623600 (seit 2026-12-18)
+- 2-in-1-eyeliner-fur-seidig-glatte-linien-629200 (seit 2026-12-18)
+- 2-in-1-eyelinerstift-bronze-228225 (seit 2026-12-18)
+- 2-in-1-eyelinerstift-champagner-069505 (seit 2026-12-18)
+- 2-in-1-farbwechsel-foundation-stick-pinsel-615200 (seit 2026-12-18)
+- 2-in-1-mini-glatteisen-fur-pony-kurze-haare-606700 (seit 2026-12-18)
+- 2-in-1-pflegehandschuh-fur-haustiere-477121 (seit 2026-12-18)
+- 2-in-1-stichheiler-anti-juckreiz-instrument-615100 (seit 2026-12-18)
+- 20-pp-trolleykoffer-623700 (seit 2026-12-18)
+- 20-teiliges-make-up-pinselset-628200 (seit 2026-12-18)
+- 20-teiliges-make-up-pinselset-champagner-614000 (seit 2026-12-18)
+- 24-teiliges-edelstahl-besteckset-617700 (seit 2026-12-18)
+- 24er-set-nylonhaarpinsel-fur-diverse-maltechni-334784 (seit 2026-12-18)
+- 24er-set-schwarze-schmetterling-press-on-nagel-424962 (seit 2026-12-18)
+- 25w-all-in-one-faltbares-magnetisches-ladegera-615300 (seit 2026-12-18)
+- 3-farben-ice-jelly-nude-gel-nagellack-set-629300 (seit 2026-12-18)
+- 3-in-1-faltbares-wireless-charger-nachtlicht-265408 (seit 2026-12-18)
+- 3-in-1-kabelloses-ladegerat-0e5e3d (seit 2026-12-18)
+- 3-in-1-ladestation-mit-uhr-wireless-charging-608200 (seit 2026-12-18)
+- 3-in-1-lockenstab-glatteisen-217474 (seit 2026-12-18)
+- 3-in-1-magnethalterung-fur-iphone-apple-watch-349888 (seit 2026-12-18)
+- …
+
+### wartet: Image under review (20) — die ältesten zuerst
+
+- 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
+- matter-langanhaltender-flussiglippenstift-606500 (seit 2026-11-23)
+- hd-digital-camcorder-mit-flip-screen-610600 (seit 2026-12-10)
 - sonnenbrillen-organizer-mit-zwei-ebenen-und-fe-639600 (seit 2026-12-17)
-
-### wartet: Title under review (3) — die ältesten zuerst
-
-- kinder-fitnessrahmen-aus-buchenholz-5825f1 (seit 2026-12-17)
-- kunstlicher-kaschmir-schal-retro-high-sense-609600 (seit 2026-12-17)
-- usb-c-notebook-hub-dockingstation-0e1518 (seit 2026-12-17)
+- 10-in-1-macbook-multiadapter-712576 (seit 2026-12-18)
+- abtropfkorb-fur-essstaebchen-und-kuechenutensi-603600 (seit 2026-12-18)
+- ar-blaulichtfilter-brille-610800 (seit 2026-12-18)
+- armelloses-cheongsam-midikleid-fur-damen-626500 (seit 2026-12-18)
+- batterie-organizer-mit-72-fachern-624200 (seit 2026-12-18)
+- business-quarzuhr-fur-herren-mit-lederarmband-399936 (seit 2026-12-18)
+- corgi-spezial-geschirr-fur-brust-und-rucken-969728 (seit 2026-12-18)
+- diy-qi-wireless-powerbank-kit-905920 (seit 2026-12-18)
+- garderobenhaken-aus-walnussholz-764864 (seit 2026-12-18)
+- lidschatten-palette-42-farben-erdtone-d9db25 (seit 2026-12-18)
+- motorrad-rucksack-mit-grosser-kapazitat-612700 (seit 2026-12-18)
+- multifunktionale-nylon-umhangetasche-fur-herre-849152 (seit 2026-12-18)
+- multifunktionaler-sport-chronograph-fur-herren-582848 (seit 2026-12-18)
+- regenbogen-beissring-aus-baumwolle-holz-be92bd (seit 2026-12-18)
+- smartes-armband-mit-farbdisplay-588672 (seit 2026-12-18)
+- smartwatch-mit-temperatur-und-herzfrequenzmess-014464 (seit 2026-12-18)
 
