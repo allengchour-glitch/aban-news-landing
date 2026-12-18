@@ -4,6 +4,13 @@ Sammelstelle für das, was die 20 Agenten der Wellen 1 und 2 NICHT erledigt, son
 je Lauf einen Punkt von oben, misst vorher/nachher und streicht ihn hier. Nichts davon braucht den Betreiber, ausser wo «Betreiber-Ja» steht.
 Belege stehen im Journal (Abschnitte «🧰 Welle 2» und «🧰 Welle 1», 07.12.) und in den Ordnern unter `dropship/alle-aufgaben-0612/<punkt>/`.
 
+## TikTok A–Z (18.12.2026, Bericht `dropship/TIKTOK-A-Z-1812.md`) — Reihenfolge, keine Betreiber-Antwort nötig
+T1. **Saison-Sperre Ostern/Muttertag/Valentin im Dezember** im Vorlauf-Planer (belegt: Oster-/Muttertags-Reels laufen im Dezember); Kanarien, dann Aufseher-Wache.
+T2. **Hook/Haltezeit:** erste 1,5 s der Reel-Motoren (Median-Sehdauer 1–2 s, Vollansicht ~0): Text sofort, Bewegung, Loop; 2–3 Hook-Varianten, Entscheid nach Sehdauer (`tools/musik_ab_auswertung.py`-Muster).
+T3. **Captions** mit bewiesenen Hooks aus SOCIAL-LERNEN.md, schwache Hooks raus, CH-Signale; Ton-Rotation: epic-trailer/sport vor glamour/hero.
+T4. **Reel-Pool-Nachschub** («kein Kandidat im Pool») und **Jury-Ausweich** bei leerem Groq (text_ki_ausweich).
+T5. **Ads vorbereiten** nach Betreiber-Vertrag/Guthaben: Pixel anlegen, Smart+-Entwurf nur CH/LI, Stopp CHF 30 ohne Warenkorb.
+
 ## Zuerst (messbar, klein)
 1. ⏳ **16.12. 21:30 UTC HYPD erneut: `lp_audit_lighthouse` mobil 3× Zeitüberschreitung (60 s), kein PageSpeed-Wert. Laborersatz `lp_audit_instant` mobil: Startseite LCP 2,73 s / TTFB 1,99 s / TTI 4,27 s; Rizinus-Produktseite LCP 2,42 s / TTFB 0,70 s (Bericht `dropship/HYPD-MESSUNG-1612.md`) — kein Ersatz für den Feldwert.** **16.12. 20:26 UTC erneut versucht, wieder kein Wert:** PageSpeed-API HTTP 429 «Queries per day» (geteiltes Projekt 583797351490, auch nach 08:00 UTC erschöpft; Startseite und Augenmassagegerät), HYPD-Lighthouse (`lp_audit_lighthouse`, mobil) 2× nach 60 s abgebrochen. Nächster Versuch nur mit eigenem API-Schlüssel (`&key=`, Betreiber) oder früh am UTC-Tag. **PageSpeed-Echtwert der Startseite** (API sperrt bis 08:00 UTC, HTTP 429): Befehl steht in `dropship/CLARITY-BEFUNDE-2026-10-05.md` unter «Zeile 2 — Ladezeit»; danach «⏳» auf ✅ und den Wert eintragen.
    ⏳ **07.12. 08:10 UTC erneut versucht: HTTP 429 «Queries per day» auch nach 08:00 UTC** (das Kontingent gehört dem geteilten Standardprojekt, nicht uns) — der Befehl hilft erst mit eigenem API-Schlüssel (Betreiber: Google Cloud → APIs → PageSpeed Insights API → Schlüssel; kein Zwang) oder morgen früh nach dem Reset. Ersatz ohne Schlüssel: Laborwert über `tools/hero_rahmen/` (Titelbild 06.12.: PC-LCP 4,7 → ~2 s).
