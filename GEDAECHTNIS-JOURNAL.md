@@ -39,6 +39,9 @@ Search Console lehnte die Indexierung ab (9 von 10 ok). Ursache gemessen: Metafe
 ## 2026-12-18 · ✅ Klaviyo-Join ChatGPT-Kassen (Task #81) erledigt
 Klaviyo wieder verbunden. 04.–17.12.: ChatGPT 7 Kassen mit E-Mail → 3 Käufe (43 %), Durchschnitt aller 23 Kassen 70 %; Basis davor 53 %. Zu klein für ein Urteil; Bericht in `dropship/CHATGPT-KANAL.md` («Nachmessung 18.12.»). Nichts am Shop geändert.
 
+## 2026-12-18 · 📣 Meta-Anzeige Neuversuch 6 gescheitert (3858385) + Betreiber-Wort «alles automatisieren ohne mein ja»
+Betreiber «fb insta one push, mach maximum, hypd auch» und danach «ja, du darfst alles automatisieren ohne meine ja». Entwurf ns794g0h449am47exkddq8scvx8mb7z4 (Karussell Schmuck, pausiert) genehmigt und angewandt: Meta lehnt wieder ab, Fehler 31/3858385 «Bitte authentifiziere dein Konto». Kein weiterer Versuch bis Support/Betreiber-Schritt (Konto im Werbeanzeigenmanager authentifizieren). Das Betreiber-Wort deckt Routine-Automatik; Grenzen bleiben: keine Zahlungen/Budgeterhöhungen über das geladene Guthaben, keine Kundenerstattungen/-mails, Mails an Einzelpersonen/Behörden nur als Entwurf.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).

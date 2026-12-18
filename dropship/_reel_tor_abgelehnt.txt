@@ -254,3 +254,4 @@ D5E21AEB-F5C8-44B5-BA9B-123E687CA204	2026-12-18	JURY 6.5: Das Video startet unsc
 1750826696632180736	2026-12-18	schnitt 3: UNGEEIGNET: nur 4.6 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 1356126284236853248	2026-12-18	JURY 6.33: Das erste Bild zeigt nur einen Ausschnitt des Oberkörpers statt des Produkts, wodurch der Daumen nicht effektiv gestoppt
 06BED8B1-1560-4EB6-AC0F-0E886D8E5041	2026-12-18	FREMDMARKE: VU, Nike
+C203514C-FC5D-4341-B050-2ED8B7742921	2026-12-18	FREMDMARKE: CJ Dropshipping.com
