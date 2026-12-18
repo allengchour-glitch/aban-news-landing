@@ -3206,19 +3206,21 @@
   "tiktok-20261224T1205": {
    "basis_utc": "2026-12-24T12:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (00:12 UTC)",
-   "handle": "led-nachtlicht-mit-wasserwellen-effekt-456640",
+   "grund": "",
+   "handle": "herren-langarmshirt-aus-durchscheinendem-mesh-629000",
    "handles": [
-    "led-nachtlicht-mit-wasserwellen-effekt",
-    "led-nachtlicht-mit-wasserwellen-effekt-456640",
-    "pid:16809494577543"
+    "herren-langarmshirt-aus-durchscheinendem-mesh",
+    "herren-langarmshirt-aus-durchscheinendem-mesh-629000",
+    "pid:16811504927111"
    ],
-   "letzter_versuch": "2026-12-18T00:12:43Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-18T00:12:43Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-18T00:29:02Z",
+   "mc_ids": [
+    473747173
+   ],
+   "reserviert_um": "2026-12-18T00:29:02Z",
+   "status": "geplant",
    "termin_utc": "2026-12-24T12:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261224T1905": {
    "basis_utc": "2026-12-24T19:05:00Z",
@@ -3595,19 +3597,21 @@
   "youtube-20261220T0620": {
    "basis_utc": "2026-12-20T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (00:13 UTC)",
-   "handle": "magnetisches-holz-labyrinth-spiel-268672",
+   "grund": "",
+   "handle": "baby-bekleidungsset-aus-baumwolle-3-teilig-629000",
    "handles": [
-    "magnetisches-holz-labyrinth-spiel",
-    "magnetisches-holz-labyrinth-spiel-268672",
-    "pid:16809415278983"
+    "baby-bekleidungsset-aus-baumwolle-3-teilig",
+    "baby-bekleidungsset-aus-baumwolle-3-teilig-629000",
+    "pid:16811504730503"
    ],
-   "letzter_versuch": "2026-12-18T00:12:54Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-18T00:12:54Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-18T00:29:29Z",
+   "mc_ids": [
+    473747390
+   ],
+   "reserviert_um": "2026-12-18T00:29:29Z",
+   "status": "geplant",
    "termin_utc": "2026-12-20T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261220T1505": {
    "basis_utc": "2026-12-20T15:05:00Z",
@@ -3687,16 +3691,16 @@
   "youtube-20261222T1505": {
    "basis_utc": "2026-12-22T15:05:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen: Produkt halloween-dekofigur-fledermaus-wichtel-632064 nicht kaufbar/nicht veröffentlicht",
+   "grund": "Vorrat leer (00:29 UTC)",
    "handle": "halloween-dekofigur-fledermaus-wichtel-632064",
    "handles": [
     "halloween-dekofigur-fledermaus-wichtel",
     "halloween-dekofigur-fledermaus-wichtel-632064",
     "pid:16810053403015"
    ],
-   "letzter_versuch": "2026-12-17T16:42:07Z",
+   "letzter_versuch": "2026-12-18T00:29:49Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T16:42:07Z",
+   "reserviert_um": "2026-12-18T00:29:49Z",
    "status": "offen",
    "termin_utc": "2026-12-22T15:05:00Z",
    "versuche": 0
@@ -3776,6 +3780,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T00:13:44Z",
+ "stand": "2026-12-18T00:29:58Z",
  "version": 1
 }
