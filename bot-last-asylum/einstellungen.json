@@ -1,11 +1,9 @@
 {
   "_hinweis": "Regeln werden von oben nach unten geprueft. 'bereich' und alle Grenzen sind ANTEILE 0..1, nie Pixel. Jede Regel darf ein 'wenn' tragen: eine Bedingung, die im Bild erfuellt sein muss, sonst wird uebersprungen.",
-
   "adb_adresse": "127.0.0.1:6610",
   "aufloesung": null,
   "rundenpause_s": 8,
   "tipp_streuung_px": 4,
-
   "regeln": [
     {
       "name": "Gruenen Abholen-Knopf druecken",
@@ -19,13 +17,23 @@
     },
     {
       "name": "Post-Abzeichen antippen",
-      "aktiv": true,
+      "aktiv": false,
       "typ": "abzeichen",
-      "bereich": [0.75, 0.15, 1.0, 0.85],
+      "bereich": [
+        0.75,
+        0.15,
+        1.0,
+        0.85
+      ],
       "hoechstens_je_runde": 1,
       "hoechstens_alle_s": 20,
       "pause_nach_s": 1.5,
-      "_warum": "Im Post-Fenster sitzen die roten Punkte am rechten Rand der Zeilen, gemessen bei x=0.873. Der Bereich laesst Zurueck-Pfeil und Seitenleiste aussen vor. WICHTIG: auf der Hauptansicht wurden 10 Abzeichen gefunden, darum ist der Bereich keine Zierde, sondern der Grund, dass diese Regel nicht wahllos tippt."
+      "_warum": "AUS, bis die Vorlage post_erkennen.png geschnitten ist (etwas, das NUR im Post-Fenster vorkommt, z. B. die Zeile 'Nachrichten werden nach 30 Tagen automatisch geloescht'). GRUND: der Probelauf gegen echte Bildschirmfotos zeigte, dass die Regel sonst auf der Allianz-Seite bei (448|575) und auf der Hauptansicht bei (477|641) tippen wuerde - das sind die roten Punkte an 'Allianz-Forschung' und am Allianz-Knopf, nicht Post-Nachrichten. Der Bereich allein reicht nicht, weil auch andere Bildschirme dort rote Punkte tragen. Im Post-Fenster selbst sitzen sie bei x=0.873.",
+      "wenn": {
+        "typ": "vorlage",
+        "datei": "post_erkennen.png",
+        "schwelle": 0.85
+      }
     },
     {
       "name": "Allianz-Hilfe geben",
@@ -35,9 +43,28 @@
       "rueckweg": 3,
       "rueckweg_am_ende": 2,
       "schritte": [
-        { "typ": "vorlage", "datei": "allianz_knopf.png", "schwelle": 0.86, "vorher_s": 0.5, "pause_nach_s": 1.8 },
-        { "typ": "vorlage", "datei": "allianz_hilfe.png", "schwelle": 0.86, "vorher_s": 1.0, "pause_nach_s": 1.8 },
-        { "typ": "knopf", "farbe": "gruen", "vorher_s": 1.0, "pause_nach_s": 1.2, "darf_fehlen": true, "hoechstens": 1 }
+        {
+          "typ": "vorlage",
+          "datei": "allianz_knopf.png",
+          "schwelle": 0.86,
+          "vorher_s": 0.5,
+          "pause_nach_s": 1.8
+        },
+        {
+          "typ": "vorlage",
+          "datei": "allianz_hilfe.png",
+          "schwelle": 0.86,
+          "vorher_s": 1.0,
+          "pause_nach_s": 1.8
+        },
+        {
+          "typ": "knopf",
+          "farbe": "gruen",
+          "vorher_s": 1.0,
+          "pause_nach_s": 1.2,
+          "darf_fehlen": true,
+          "hoechstens": 1
+        }
       ],
       "_warum": "Erledigt die Tagesquest 'Hilf Verbuendeten 20-mal' von allein. Erst einschalten, wenn die zwei Vorlagen geschnitten sind: python3 aufnehmen.py, dann ausschneiden.py --name allianz_knopf bzw. allianz_hilfe. Der dritte Schritt darf fehlen, weil es nicht immer etwas zu helfen gibt. Bricht ein Schritt ab, geht der Bot 3x zurueck, damit er nicht im Untermenue haengen bleibt."
     },
@@ -46,11 +73,20 @@
       "aktiv": false,
       "typ": "marke",
       "farbe": "blau",
-      "bereich": [0.05, 0.1, 0.7, 0.85],
+      "bereich": [
+        0.05,
+        0.1,
+        0.7,
+        0.85
+      ],
       "hoechstens_je_runde": 1,
       "hoechstens_alle_s": 120,
       "pause_nach_s": 2.0,
-      "wenn": { "typ": "vorlage", "datei": "karte_erkennen.png", "schwelle": 0.85 },
+      "wenn": {
+        "typ": "vorlage",
+        "datei": "karte_erkennen.png",
+        "schwelle": 0.85
+      },
       "_warum": "AUS, bis zwei Dinge geklaert sind. Erstens: was Blau im Spiel bedeutet, weiss das Werkzeug nicht - es zaehlt Marken, es deutet sie nicht. Zweitens: ohne 'wenn' taete diese Regel auch auf der Hauptansicht etwas (dort wurden 10 blaue Flecken gefunden). Der Bereich schneidet die rechte Leiste weg, in der drei Fehltreffer gemessen wurden."
     },
     {
@@ -59,7 +95,12 @@
       "typ": "vorlage",
       "datei": "zurueck.png",
       "schwelle": 0.88,
-      "bereich": [0.0, 0.0, 0.25, 0.12],
+      "bereich": [
+        0.0,
+        0.0,
+        0.25,
+        0.12
+      ],
       "hoechstens_alle_s": 10,
       "pause_nach_s": 1.2
     },

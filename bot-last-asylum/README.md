@@ -97,6 +97,29 @@ Dazu die Android-Platform-Tools (`adb`) im Pfad.
 python3 test_sicht.py        # 35 Prüfungen, jede mit Gegenprobe
 ```
 
+## Regeln prüfen, bevor der Emulator läuft
+
+```
+python3 bot.py --bild bilder/bild_000.png
+python3 bot.py --bild bilder/*.png        # mehrere auf einmal
+```
+
+Das lässt alle Regeln gegen gespeicherte Bilder laufen, ohne ADB und ohne zu
+tippen, und sagt für jede Regel: **▶** würde tippen (mit Koordinaten), **–**
+nichts gefunden, **?** Regel unbrauchbar. Damit prüfst du eine neue Regel an
+einem Bildschirmfoto, bevor sie je etwas anfasst.
+
+**Das hat sich beim ersten Lauf bezahlt gemacht.** Die Post-Regel hätte auf
+der Allianz-Seite bei (448|575) und auf der Hauptansicht bei (477|641)
+getippt — das sind die roten Punkte an „Allianz-Forschung" und am
+Allianz-Knopf, nicht Post-Nachrichten. Ein Bereich allein reicht nicht, wenn
+andere Bildschirme an derselben Stelle rote Punkte tragen. Die Regel ist
+deshalb jetzt aus und wartet auf eine Bedingung (`post_erkennen.png`).
+
+Nach der Korrektur, gegen alle sieben Bildschirmfotos: **genau eine Regel
+tippt, auf genau einem Bildschirm** — der grüne „Abholen"-Knopf auf der
+Quest-Seite. Auf den anderen sechs tut der Bot nichts.
+
 ## Benutzen
 
 ```

@@ -250,17 +250,76 @@ class Bot:
             print("\n(PROBELAUF — es wurde nichts angetippt.)")
 
 
+def am_bild_pruefen(cfg, pfade):
+    """Laesst alle Regeln gegen gespeicherte Bilder laufen, ohne Emulator.
+
+    Damit kann man eine Regel pruefen, bevor ADB ueberhaupt eingeschaltet
+    ist — und hinterher nachvollziehen, warum der Bot auf einem bestimmten
+    Bildschirm etwas getan oder gelassen hat. Es wird nichts angetippt.
+    """
+    fehler = 0
+    for pfad in pfade:
+        bild = cv2.imread(pfad, cv2.IMREAD_COLOR)
+        if bild is None:
+            print("%s — NICHT LESBAR" % pfad)
+            fehler += 1
+            continue
+        hoehe, breite = bild.shape[:2]
+        print("\n%s  (%dx%d)" % (os.path.basename(pfad), breite, hoehe))
+        for regel in cfg.get("regeln", []):
+            name = regel["name"]
+            if not regel.get("aktiv", True):
+                print("   –  %-34s aus" % name)
+                continue
+            wenn = regel.get("wenn")
+            if wenn:
+                w_treffer, w_grund = suchen(bild, wenn)
+                if w_grund:
+                    print("   ?  %-34s Bedingung unbrauchbar: %s" % (name, w_grund))
+                    continue
+                if bool(w_treffer) == bool(wenn.get("verneint", False)):
+                    print("   –  %-34s Bedingung nicht erfuellt" % name)
+                    continue
+            if regel.get("typ") == "folge":
+                erst = (regel.get("schritte") or [{}])[0]
+                treffer, grund = suchen(bild, erst)
+                print("   %s  %-34s Folge, erster Schritt: %s"
+                      % ("▶" if treffer else "–", name,
+                         grund or ("%d Treffer" % len(treffer))))
+                continue
+            treffer, grund = suchen(bild, regel)
+            if grund:
+                print("   ?  %-34s %s" % (name, grund))
+                continue
+            if treffer:
+                wuerde = treffer[: int(regel.get("hoechstens_je_runde", 1))]
+                print("   ▶  %-34s wuerde tippen: %s%s"
+                      % (name, ", ".join("(%d|%d)" % t for t in wuerde),
+                         "" if len(treffer) == len(wuerde) else "  (von %d gefunden)" % len(treffer)))
+            else:
+                print("   –  %-34s nichts gefunden" % name)
+    return fehler
+
+
 def main():
     p = argparse.ArgumentParser(description="Bot fuer das Aufbauspiel in BlueStacks")
+    p.add_argument("--bild", nargs="+", metavar="DATEI",
+                   help="Regeln gegen gespeicherte Bilder pruefen, ohne Emulator "
+                        "und ohne zu tippen")
     p.add_argument("--scharf", action="store_true", help="wirklich tippen (sonst nur erkennen)")
     p.add_argument("--minuten", type=float, default=10, help="Laufzeit in Minuten")
     p.add_argument("--einstellungen", default=os.path.join(HIER, "einstellungen.json"))
     a = p.parse_args()
 
+    cfg = einstellungen_laden(a.einstellungen)
+
+    if a.bild:
+        print("Regeln gegen %d Bild(er) — es wird NICHTS angetippt." % len(a.bild))
+        print("   ▶ = wuerde tippen   – = nichts   ? = Regel unbrauchbar")
+        sys.exit(1 if am_bild_pruefen(cfg, a.bild) else 0)
+
     if os.path.exists(STOPPDATEI):
         os.remove(STOPPDATEI)
-
-    cfg = einstellungen_laden(a.einstellungen)
     bot = Bot(cfg, scharf=a.scharf)
     try:
         bot.geraet.verbinden()
