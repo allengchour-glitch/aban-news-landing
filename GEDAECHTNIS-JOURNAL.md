@@ -120,6 +120,9 @@ Befund Suche «Uhren CH - Test 1205» (05.–18.12.): CHF 8.99, 30 Klicks, 0 Kä
 ## 2026-12-18 · 🛒 Microsoft Merchant Center Store 50042597: LEER (Cowork-Bericht) = Ursache der 0 Shopping-Impressionen
 Store «LuxeStyle CH» genehmigt, an 2 Kampagnen, 0 Produkte (0 aktiv/ausstehend/abgelehnt), nur ein Feed «Default Catalog» (manueller Upload, primär, aktiv, Sprache Deutsch, Feedbezeichnung DE, Zielregion Deutschland, nie aktualisiert), 0 Diagnoseprobleme. Also: kein CH-Feed, darum Land nicht wählbar und keine Auslieferung. Lösungsweg (Betreiber-OK offen): Merchant Center → Feed per «Import aus Google Merchant Center» (GMC 5797470070, Feed-Label CH/CHF) täglich; danach Produktgruppen der drei Shopping-Kampagnen auf Uhren bzw. Schmuck einschränken, Verkaufsland Schweiz. Gesamtbudget nach 19.12.: 3×CHF 5 = 15 ≤ 22.
 
+## 2026-12-18 · 🛒 Microsoft: Betreiber «ja» zum Google-Import in den Merchant-Center-Store; Identitätsprüfung NICHT nötig
+Cowork-Auftrag in COWORK-BEFEHL.md (Import aus GMC 5797470070, Land CH, de, täglich; Default-Feed unangetastet; Kampagnen unverändert). Banner «Identität des Inserenten» betrifft nur EU/EWR/Australien-Ziele → für CH/LI nicht ausfüllen, keine Ausweise hochladen; gilt erst wieder beim DE-Start (Tor `dropship/tore/de-start.md`).
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
