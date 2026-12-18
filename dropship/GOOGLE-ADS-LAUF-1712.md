@@ -34,3 +34,5 @@ Waechter fehlte (Dauerauftrag 05.10.: jede Klasse braucht Regel + Waechter). HYP
 - Selbsttest, Mutation (10/10), Register-Selbsttest (303) und JSON frisch gelaufen: OK. Eigene Köder (CHF 31 ohne Kauf ⚠️, mit Kauf nur Produkt/Marken-Regeln, leere Eingabe = unklar Exit 2): wie behauptet.
 - KORRIGIERT: «925» stand in der Müllliste, ist aber ein legitimer Suchbegriff des Schmuck-Sortiments (Silberarmband 925, S925-Cuban) und steht auch nicht in der Negativliste 1712 → Wache hätte «925» als Negativ vorgeschlagen und Marken-/Müll-Anteil aufgebläht. Entfernt; Proben danach OK.
 - Unbewiesen bis zum ersten Live-Lauf: `segments.date >= …` ohne Obergrenze (falls HYPD «Datumsbereich» ablehnt: `BETWEEN '2026-12-17' AND '<heute>'`), und `last_received` ist kein sicheres GAQL-Feld von conversion_action (von Hand übertragen, wie im Hinweis steht).
+
+| 18.12. 01:45 UTC | Uhren-Test 1205: 88 Impr./0 Klicks/CHF 0 seit Wiedereinschalten; Schmuck 1712: 1 Impr.; Bessere Produkte 1712: 0 Impr. (Klicks maximieren, Cap 0.50 seit 17.12. ~23:00); keine Stopp-Regel ausgelöst | nächste Kontrolle 09:43 UTC |
