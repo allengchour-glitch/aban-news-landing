@@ -6,7 +6,9 @@
 ```
 Du arbeitest in meinem eingeloggten Browser. Nichts bezahlen, kein Budget, keine Abos, keine Kündigung. Passwort/2FA gebe ich selbst ein. Nach jeder Aufgabe ein Screenshot.
 
-1) ERLEDIGT 18.12. von der Cloud-Sitzung (CJ-Dispute per API für LX1062 und LX1066 + Mail an CJ) — nichts mehr zu tun.
+1) CJ-PORTAL (Mine → Ticket List): Ticket T202612181040023531 (Products Discontinued, Bestellung LX1062 / SD2612111038290667600) steht auf «Wir warten auf Ihre Antwort». CJ fragt, ob wir einen ÄHNLICHEN Artikel akzeptieren. Antwort: NEIN. «Reply Now», genau diesen Text senden, nichts anderes anklicken (nicht «Ähnlichen Artikel akzeptieren»):
+   We do not accept a similar item. Please cancel order SD2612111038290667600 and refund the full amount to our CJ balance. A cancellation dispute for this order was already submitted on 18 Dec via the platform. Thank you.
+   (Die Disputes LX1062 und LX1066 hat die Cloud-Sitzung schon per API angelegt.)
 
 2) INSTAGRAM (Konto @luxestyle.ch, Profil bearbeiten):
    Name: LuxeStyle | Schmuck & Uhren Schweiz

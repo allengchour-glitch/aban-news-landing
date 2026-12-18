@@ -3873,8 +3873,26 @@
    "status": "geplant",
    "termin_utc": "2026-12-25T06:20:00Z",
    "versuche": 1
+  },
+  "youtube-20261225T1505": {
+   "basis_utc": "2026-12-25T15:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "astschere-fur-obstbaume-092e1b",
+   "handles": [
+    "astschere-fur-obstbaume-092e1b",
+    "pid:16617707307399"
+   ],
+   "letzter_versuch": "2026-12-18T15:08:45Z",
+   "mc_ids": [
+    474627523
+   ],
+   "reserviert_um": "2026-12-18T15:08:45Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-25T15:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-18T14:53:41Z",
+ "stand": "2026-12-18T15:09:03Z",
  "version": 1
 }
