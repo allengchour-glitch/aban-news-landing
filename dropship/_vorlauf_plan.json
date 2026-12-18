@@ -3280,6 +3280,25 @@
    "termin_utc": "2026-12-25T07:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261225T1205": {
+   "basis_utc": "2026-12-25T12:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "schneemann-gluhlicht-mit-eiskristall-626800",
+   "handles": [
+    "pid:16603337130375",
+    "schneemann-gluhlicht-mit-eiskristall",
+    "schneemann-gluhlicht-mit-eiskristall-626800"
+   ],
+   "letzter_versuch": "2026-12-18T12:12:08Z",
+   "mc_ids": [
+    474374741
+   ],
+   "reserviert_um": "2026-12-18T12:12:08Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-25T12:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -3838,6 +3857,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T11:58:02Z",
+ "stand": "2026-12-18T12:12:25Z",
  "version": 1
 }

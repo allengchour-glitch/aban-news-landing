@@ -1334,3 +1334,6 @@ slug:kugelbahn-bausteine-mit-aufbewahrungsbox
 name:computerrucksackmitusbladefunktion
 pid:16648800928135
 slug:computerrucksack-mit-usb-ladefunktion
+name:schneemannglühlichtmiteiskristall
+pid:16603337130375
+slug:schneemann-gluhlicht-mit-eiskristall
