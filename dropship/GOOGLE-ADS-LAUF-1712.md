@@ -36,3 +36,5 @@ Waechter fehlte (Dauerauftrag 05.10.: jede Klasse braucht Regel + Waechter). HYP
 - Unbewiesen bis zum ersten Live-Lauf: `segments.date >= …` ohne Obergrenze (falls HYPD «Datumsbereich» ablehnt: `BETWEEN '2026-12-17' AND '<heute>'`), und `last_received` ist kein sicheres GAQL-Feld von conversion_action (von Hand übertragen, wie im Hinweis steht).
 
 | 18.12. 01:45 UTC | Uhren-Test 1205: 88 Impr./0 Klicks/CHF 0 seit Wiedereinschalten; Schmuck 1712: 1 Impr.; Bessere Produkte 1712: 0 Impr. (Klicks maximieren, Cap 0.50 seit 17.12. ~23:00); keine Stopp-Regel ausgelöst | nächste Kontrolle 09:43 UTC |
+
+| 18.12. 09:45 UTC | Uhren-Test 1205: CHF 1.57, 3 Klicks, 438 Impr., 0 Conv. · Schmuck 1712: 8 Impr., CHF 0 · Bessere Produkte 1712: 5 Impr., CHF 0 (seit 17.12.) · Stoppregel nicht ausgelöst · kein Google-Kauf |
