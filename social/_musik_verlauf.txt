@@ -836,3 +836,4 @@
 2026-12-18T01:48:41.000Z	luxe-epic-trailer.wav	7.42	mode	bildreel-vertikal-gestreiftes-herrenhemd-aus-polyester-606700	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-18T02:59:07.000Z	luxe-epic-warm.wav	37.9	home	bildreel-schuhregal-organizer-mit-stapeloption-634100	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-18T06:10:12.731Z	luxe-epic-sport.wav	6.5	gadget	cjreel-3EA7D801-D8E7-4A01-B630-4E64F69E51AA	stimme:nein	anteil		ab:B
+2026-12-18T06:12:47.123Z	luxe-epic-fantasy.wav	24.83	allgemein	cjreel-1385574431463706624	stimme:nein	anteil		ab:B

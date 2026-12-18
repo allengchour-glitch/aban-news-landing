@@ -3360,3 +3360,7 @@ gid://shopify/Product/16784666296711	ok	Bluetooth-Lautsprecher mit Ladebasis und
 gid://shopify/Product/16801222885767	ok	PC-Gehäuse mit doppelseitigem Glas · ATX
 gid://shopify/Product/16804609425799	ok	Mini LED-Pixel Umhängetasche
 gid://shopify/Product/16797790077319	ok	Vibrationsarmband aus Titan – Paar
+gid://shopify/Product/16776391819655	ok	Entsafter mit grossem Durchmesser Low Speed
+gid://shopify/Product/16777553641863	nicht-versendbar	Borosilikat-Mixschüssel 5-6 L mit Deckel
+gid://shopify/Product/16786827051399	ok	Elefanten-Dekofigur aus Harz
+gid://shopify/Product/16800243319175	ok	Kuscheliges Bettkissen BZ22904

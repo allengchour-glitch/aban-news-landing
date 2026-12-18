@@ -11181,3 +11181,5 @@ gid://shopify/Product/15499244274049	zugeordnet	22	Herren Schnürstiefeletten mi
 gid://shopify/Product/15499245158785	zugeordnet	81	Atmungsaktive Canvas-Schuhe für Herren
 gid://shopify/Product/15499301847425	zugeordnet	18	Atmungsaktive Mesh Laufschuhe für Herren
 gid://shopify/Product/15499302732161	zugeordnet	44	Britische Wildleder-Arbeitsschuhe für Herren
+gid://shopify/Product/15499303190913	zugeordnet	42	Blade Sports Mesh Laufschuhe
+gid://shopify/Product/15499303846273	zugeordnet	77	Freizeitschuhe aus Wildleder für Herren
