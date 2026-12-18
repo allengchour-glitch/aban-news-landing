@@ -21,8 +21,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…erhältlich in verschiedenen Farben…»
 - `15450258145665` · Handgenähtes Lenkradbezug Modifiziert
   - «…Verfügbare Farben:…»
-- `15454248370561` · Mehrfarbiger Falttürvorhang
-  - «…Erhältlich in 9 Farben…»
 - `15465326936449` · Beruhigende Angst-Weste für Haustiere
   - «…Erhältlich in verschiedenen Grössen und Farben…»
 - `15467040997761` · Sommerdecke aus Baumwollgaze mit Sojafasern
@@ -36,7 +34,7 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
 - `15481800262017` · Bluetooth-Maske mit integrierten Kopfhörern
   - «…Erhältlich in verschiedenen Farben…»
 - `15491408298369` · Gestreiftes Baumwoll-Bettwäsche-Set
-  - «…Erhältlich in den Farben…»
+  - «…Verfügbare Grössen:…»
 - `15491417309569` · Edelstahl-Halskette mit U-Form & Perle
   - «…Erhältlich in verschiedenen Ausführungen…»
 - `15493811995009` · Sisal Kratzbaum mit Liegefläche
@@ -67,12 +65,8 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in sieben attraktiven Farben…»
 - `15496510439809` · Multifunktionale Nagelpoliermaschine mit Staubsauger
   - «…Erhältlich in zwei Ausführungen…»
-- `15496539898241` · Sturmfeuerzeug mit Power-Display und Puncher
-  - «…Erhältlich in verschiedenen stilvollen Ausführungen…»
 - `15497150759297` · Hundehalsband mit Metallschnalle
   - «…Erhältlich in 14 attraktiven Farben…»
-- `15497427452289` · Samtiges Haustierhalsband mit Leine
-  - «…Erhältlich in verschiedenen Grössen…»
 - `15497434071425` · Universal-Laptop-Netzteil 75W mit USB-C PD
   - «…in verschiedenen Ausführungen…»
 - `15497442722177` · Nail Art Silikon Stempel- und Transferstift
@@ -107,8 +101,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in drei Versionen…»
 - `15503286403457` · Baumwollstoff mit Corgi-Print im Nordic-Stil
   - «…erhältlich in verschiedenen Grössen…»
-- `15503287353729` · Trendige Velo-Schultertasche für Sport & Freizeit
-  - «…Erhältlich in verschiedenen Farben…»
 - `15503947170177` · French Cat Eye Press-on Nägel
   - «…Erhältlich in verschiedenen Grössen…»
 - `15504116416897` · Handgemachte Cat Eye Nägel für Herbst/Winter
@@ -121,8 +113,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Grössen…»
 - `15506301256065` · Kissenbezug Samtoptik – Hase & Avocado
   - «…Erhältlich in zwei charmanten Designs…»
-- `15508406370689` · Nacken- und Schultermassagekissen
-  - «…Erhältlich in verschiedenen ansprechenden Farben…»
 - `15508420166017` · Press-on-Nägel mit Aurora-Schmucksteinen
   - «…Erhältlich in verschiedenen Grössen…»
 - `15508479213953` · Umhängetasche für Herren aus Nylon
@@ -155,14 +145,10 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…in verschiedenen Grössen…»
 - `15522211037569` · Alice Wonderland aufklebbare Nägel
   - «…Erhältlich in drei Designs…»
-- `15522214347137` · Miniatur Diamant-Partikel Häuschen Puzzle
-  - «…Erhältlich in verschiedenen Designs…»
 - `15522216870273` · Japanische Tempura Fritteuse
   - «…in verschiedenen Grössen…»
 - `15522243641729` · Klimmzug-Dreieckgriff für Kabelzugmaschinen
   - «…Erhältlich in verschiedenen Farbvarianten…»
-- `15522282340737` · Samt Kissen für Ihr Sofa
-  - «…Erhältlich in verschiedenen Grössen…»
 - `15523086270849` · Smartwatch mit HD-Display & Gesundheitsmonitoring
   - «…Erhältlich in verschiedenen Ausführungen…»
 - `15523182084481` · Atmungsaktiver Keramik-Blumentopf aus Lila Ton
@@ -171,8 +157,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in zwei praktischen Varianten…»
 - `15523863527809` · Nagelclipper für Senioren – 5,7 cm & 8 cm
   - «…in zwei Grössen…»
-- `16735045091719` · Standkollar-Fleece-Workjacke für Männer
-  - «…Farben: Angola Rot, Aprikose Grau, Taro Lila, Dunkel Grau, Tsinghua Li…»
 - `16740931862919` · Handgemachtes Press-on Nägel Set
   - «…Grössen: XS (sehr kleine Hände), S (Standard), M (grössere Hände) und …»
 - `16761827459463` · Cardigan mit Reissverschluss – Street-Fashion-Look
@@ -193,10 +177,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Farben: Schwarz, Braun, Orange, Navy, Leinenblau, Graubraun,…»
 - `16791899701639` · Kerosene-Lichtschalter mit Messing-Pulverkuchen
   - «…Farben: Original Messing‑Pulverkuchen, Blau‑Eis‑Pulverkuchen,…»
-- `16797803807111` · Chenille Sofabettbezug in nordischem Stil
-  - «…Farben: weisse Kante – dunkles Grau, weisse Kante – Grün, weisse Kante…»
-- `16798070440327` · Autositzbezug aus Frottee, wasser- und schweissfest
-  - «…Erhältlich in 6 Farben…»
 - `16800010731911` · Strickpullover für Haustier – Blau
   - «…Grössen: Rückenlänge und Brustumfang XS 20‑28 cm, S 25‑34 cm,…»
 - `16801126384007` · Boxhandschuhe · Taekwondo-Handschutz

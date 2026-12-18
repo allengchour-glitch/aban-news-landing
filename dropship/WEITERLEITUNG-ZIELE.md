@@ -1,10 +1,10 @@
-# Weiterleitungen ins Leere — Stand 2026-12-17 17:41 UTC (FIX, Lauf 2026-12-17T1736)
+# Weiterleitungen ins Leere — Stand 2026-12-18 17:45 UTC (FIX, Lauf 2026-12-18T1745)
 
 Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Regel und Anlass: Kopf des Skripts.
 
-- Weiterleitungen gesamt: 2035
-- Ziel lebt: 1998 · zwei Sprünge (Kette): 0 · ins Leere: 3 (3 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
-- Dieser Lauf: gedreht 0 · angelegt 0 · offen 3 · Fehler 0
+- Weiterleitungen gesamt: 2047
+- Ziel lebt: 2009 · zwei Sprünge (Kette): 0 · ins Leere: 4 (4 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
+- Dieser Lauf: gedreht 0 · angelegt 0 · offen 4 · Fehler 0
 - Set → Einzelteil (gemeldet, nicht gedreht): 14 bestehende · 0 verworfene Zwillinge
 
 ## Offen (Mensch entscheidet)
@@ -12,6 +12,7 @@ Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Reg
 | totes Ziel | Quellen | Grund |
 |---|---:|---|
 | /products/12-neon-nagelpuder-set-623300 | 1 | kein eindeutiges Ziel |
+| /products/tunmate-kopfhaut-serum-30-ml-619906 | 1 | kein eindeutiges Ziel |
 | /products/kostum-hexe-magie-fgssck4194 | 1 | kein eindeutiges Ziel |
 | /products/y2hdmax-retro-gaming-konsole-3b78d0 | 1 | kein eindeutiges Ziel |
 
