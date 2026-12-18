@@ -5443,3 +5443,4 @@
 16812167233927	Farbe:4:4	2026-12-18	aufblasbares-nackenkissen-in-u-form-380e35
 16812166644103	Farbe:2:2	2026-12-18	elektrische-weihnachts-spieluhr-59c505
 16812166349191	Farbe:4:4	2026-12-18	led-fahrrad-rucklicht-mit-zweifarbigen-engelsf-665100
+16812164219271	Grösse:3:3	2026-12-18	hundepullover-mit-herzmuster-877056
