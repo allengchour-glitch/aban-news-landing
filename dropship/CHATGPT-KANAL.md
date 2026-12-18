@@ -1,6 +1,6 @@
 # ChatGPT-Kanal — Trichter und Lücke (Messgerät `automation/chatgpt_kanal_messen.py`)
 
-Stand 2026-12-18 06:12 UTC. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Länder: CH+LI, Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).
+Stand 2026-12-18 12:15 UTC. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Länder: CH+LI, Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).
 
 Lesart: ChatGPT bringt rund die Hälfte der echten Besucher und legt doppelt so oft in den Warenkorb wie alle anderen. Dass nur etwa jede fünfte mobile Kasse mit einem
 Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt unten) KEIN Zahlungsfehler: ChatGPT-Besucher, die ihre E-Mail eingeben, kaufen so oft wie alle
@@ -10,27 +10,27 @@ Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt un
 
 | Gruppe | Gerät | Sitzungen | Warenkorb | Kasse erreicht | Kauf | Warenkorb/Sitzung | Kasse/Warenkorb | Kauf/Kasse |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| ChatGPT | mobile | 574 | 37 | 23 | 6 | 6,4 % | 62 % | 26 % |
-| ChatGPT | desktop | 107 | 7 | 2 | 1 | 6,5 % | 29 % | 50 % |
+| ChatGPT | mobile | 577 | 37 | 23 | 6 | 6,4 % | 62 % | 26 % |
+| ChatGPT | desktop | 108 | 7 | 2 | 1 | 6,5 % | 29 % | 50 % |
 | ChatGPT | tablet | 2 | 0 | 0 | 0 | 0,0 % | – | – |
-| übrige | mobile | 518 | 23 | 14 | 5 | 4,4 % | 61 % | 36 % |
-| übrige | desktop | 163 | 8 | 7 | 4 | 4,9 % | 88 % | 57 % |
+| übrige | mobile | 524 | 23 | 14 | 5 | 4,4 % | 61 % | 36 % |
+| übrige | desktop | 165 | 8 | 7 | 4 | 4,8 % | 88 % | 57 % |
 | übrige | tablet | 9 | 0 | 0 | 0 | 0,0 % | – | – |
 
 ### 60 Tage
 
 | Gruppe | Gerät | Sitzungen | Warenkorb | Kasse erreicht | Kauf | Warenkorb/Sitzung | Kasse/Warenkorb | Kauf/Kasse |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| ChatGPT | mobile | 1025 | 68 | 38 | 10 | 6,6 % | 56 % | 26 % |
-| ChatGPT | desktop | 175 | 10 | 3 | 2 | 5,7 % | 30 % | 67 % |
+| ChatGPT | mobile | 1028 | 68 | 38 | 10 | 6,6 % | 56 % | 26 % |
+| ChatGPT | desktop | 176 | 10 | 3 | 2 | 5,7 % | 30 % | 67 % |
 | ChatGPT | tablet | 3 | 0 | 0 | 0 | 0,0 % | – | – |
-| übrige | mobile | 885 | 36 | 24 | 12 | 4,1 % | 67 % | 50 % |
-| übrige | desktop | 288 | 15 | 10 | 6 | 5,2 % | 67 % | 60 % |
+| übrige | mobile | 891 | 36 | 24 | 12 | 4,0 % | 67 % | 50 % |
+| übrige | desktop | 290 | 15 | 10 | 6 | 5,2 % | 67 % | 60 % |
 | übrige | tablet | 10 | 0 | 0 | 0 | 0,0 % | – | – |
 
 ### Wochen (Sitzungen ChatGPT, letzte = laufende Woche)
 
-`68 / 116 / 152 / 149 / 180 / 112`
+`68 / 116 / 152 / 149 / 180 / 116`
 
 ## Einzel-Kassen (Klaviyo, gemessen 04.12.): die Lücke liegt vor der E-Mail-Eingabe
 
@@ -75,11 +75,3 @@ den Warenkorb → zur Kasse → notieren, WO es hakt (Seite lädt nicht, Zahlart
 
 Verlauf: `dropship/_chatgpt_kanal_verlauf.tsv` (je Tag eine Zeile; Spalten Datum · ChatGPT S/W/K/B · mobil K/B · übrige mobil K/B). Am 18.12. den Klaviyo-Join
 (Rezept oben) wiederholen und «Kassen mit E-Mail / ShopifyQL-Kassen» der ChatGPT-Besucher notieren; nach einer Änderung an der Kasse (Theme) 14 Tage warten.
-
-## Nachmessung 18.12.2026 (Klaviyo-Join, 04.–17.12., Task #81)
-Gleiches Rezept wie oben; **Zahlen aus 23 «Checkout Started» mit E-Mail** (Token-Join auf «Placed Order»):
-- **ChatGPT: 7 Kassen mit E-Mail → 3 Käufe (43 %)** (Basis 04.10.–03.12.: 15 → 8 = 53 %). Einer der drei Käufe ist #1060 (später erstattet, Ersatz über #1066/#1061 → #1066 storniert).
-- Google: 2 → 2. Direkt/übrige: 14 → 11 (79 %; darunter Eigenbestellungen des Betreibers #1064/#1066/#1067).
-- Alle 23 zusammen: 16 Käufe (70 %). ChatGPT liegt damit **unter dem Durchschnitt**, bleibt aber im Rauschen (n = 7).
-- Vier ChatGPT-Kassen ohne Kauf: CHF 21.90, 30.22, 60.90, 83.90 (die 83.90-Kasse gehört zur Drohnen-Kundin #1061, dort später gekauft) → bleiben Fälle für die Abbruch-Mail-Nachmessung (30.12.).
-- Keine Änderung an Shop oder Kasse; keine Kundenmail. Eine Aussage über «Kassen ohne E-Mail» gibt Klaviyo nicht her (ShopifyQL zählt sie).
