@@ -23108,3 +23108,6 @@ alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	l
 elegantes-v-neck-plissee-kleid-fur-herbst-wint-616900	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
 gemutlicher-kinderschlafsack-fur-alle-jahresze-621200	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
 hunde-rucksack-fur-kleine-vierbeiner-634700	2608101140231635500	16	10.39	ok	landeseite
+geometrische-edelstahl-ohrringe-fur-damen-622400	2607120627251623000	16	4.60	ok	landeseite
+stehkragen-kleid-mit-3-4-armeln-629200	2607230646201629900	16	10.24	ok	landeseite
+kupfer-wasserhahn-fur-badewanne-625800	2601230524541626200	16	18.32	ok	landeseite
