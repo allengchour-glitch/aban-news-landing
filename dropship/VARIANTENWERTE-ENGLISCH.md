@@ -6,13 +6,13 @@
 
 ## Zahlen
 
-- Produkte gesehen: **55'220**
-- Optionen mit englischen Werten (Kandidaten): 1'405
+- Produkte gesehen: **56'417**
+- Optionen mit englischen Werten (Kandidaten): 1'502
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'918
+- Werte mit unbekanntem Wort (unverändert): 4'336
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 32
+- übersprungen «kleidungsstueck-im-wert»: 39
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -30,6 +30,10 @@
 - `16603331658119` [Farbe] **Lange Steppweste mit Kapuze** — jacke, weste: Schwarz Vest Jacket | Khaki Cotton Jacket Vest Jacke | Braun Cotton Jacke Vest Jacke
 - `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
 - `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
+- `16745754001799` [Farbe] **Baumwoll-Set mit T-Shirt und Hose** — hose, overall · Titel nennt Set: Beige Romper | Dark pink romper | Weiss short sleeve | Pink short sleeve | Weiss shorts | Pink shorts
+- `16751065334151` [Farbe] **Kinderpullover Langarm, einfarbig, koreanisch** — jacke: Apricot-Hose | Apricot-Jacket
+- `16751872967047` [Farbe] **Einarmiges Strickkleid mit langen Ärmeln** — rock: Aprikose | Weiss | Schwarz | Blau | Rot | Skirt white | Grün
+- `16752304456071` [Farbe] **Baby-Pyjama aus 95 % Baumwolle für Herbst & Winter** — hose, kleid: Long sleeve-80 86 | Long sleeve-68 74 | Dress-140 146 | Fart clothes-92 98 | Leggings-68 74 | Leggings-128 134 | Long sleeve-128 134 | Dress-116 122
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -93,5 +97,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 114, `inner` 95, `french` 84, `core` 75, `elegant` 74, `size` 70, `high` 68, `light` 61, `one` 61, `cherry` 55, `carbon` 48, `four` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `shell` 43, `lotus` 39, `powder` 38, `basic` 38, `⟨satzbau:nomen-vor-farbe⟩` 37, `chain` 37, `avocado` 34, `×` 33, `space` 33, `tc` 31, `color` 30, `of` 30, `end` 30, `li` 30, `bicolor` 28, `blossom` 27, `tea` 26, `opp` 26, `diamond` 26, `gel` 26, `stickers` 26, `two` 25, `water` 25, `happy` 25, `you` 24, `star` 23, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `cool` 22, `⟨satzbau:menge-vor-nomen⟩` 22, `love` 21, `sky` 21, `inside` 21, `milk` 20, `three` 20, `no` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `2er` 20, `oxford` 20, `the` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `hidden` 19
+`⟨satzbau:adjektiv-vor-nomen⟩` 114, `inner` 95, `french` 84, `light` 82, `core` 75, `elegant` 74, `size` 70, `high` 68, `opp` 66, `one` 66, `of` 56, `cherry` 55, `carbon` 48, `⟨satzbau:nomen-vor-farbe⟩` 47, `four` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `color` 43, `powder` 43, `shell` 43, `lotus` 41, `chain` 38, `basic` 38, `avocado` 37, `star` 34, `full` 34, `×` 33, `to` 33, `space` 33, `tc` 31, `end` 30, `li` 30, `two` 28, `diamond` 28, `bicolor` 28, `about` 28, `blossom` 27, `water` 27, `old` 27, `tea` 26, `three` 26, `⟨satzbau:menge-vor-nomen⟩` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24, `bear` 24, `you` 24, `eyelashes` 23, `cool` 22, `sky` 22, `love` 21, `inside` 21, `milk` 20, `no` 20, `the` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `2er` 20
 
