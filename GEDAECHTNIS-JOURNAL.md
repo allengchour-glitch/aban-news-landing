@@ -84,6 +84,9 @@ Gemessen 18.12. ~23:30 UTC: BC «Luxestyle_bc_p5gfcb» verification_status VERIF
 ## 2026-12-18 · 🎵 TikTok-Konto: CHF 50 Guthaben vom Betreiber, Vertrag noch «ausstehend»
 Gemessen 18.12. ~15:33 UTC: Portfolio «Portfolio for LuxeStyle CH» Barguthaben CHF 50.00 (54.05 inkl. Steuer 4.05; Betreiber hat geladen), Werbekonto SHOW_ACCOUNT_STATUS_APPROVED, aber Banner «Vereinbarung zur Anzeigenplatzierung nicht wirksam» / advertiser_info STATUS_CONTRACT_PENDING. Keine Kampagne gestartet (Budget nur Betreiber). Erinnerung 17:34 UTC (trig_01KM7innQsUFPZ8Hwd6V1b4f): Status nachmessen, bei aktiv Pixel einbauen + Testkampagne nur als Entwurf.
 
+## 2026-12-18 · 🎵 TikTok-Werbekonto AKTIV (STATUS_ENABLE)
+Gemessen ~15:40 UTC: Konto-Verifizierung genehmigt 17.12. 23:13 (Screenshot Betreiber), advertiser_info status STATUS_ENABLE (vorher CONTRACT_PENDING), Portfolio CHF 50 Bar. Offen: Pixel DCIL2DRC77U04M2PQ39G in den Shop (TikTok-Kanal in Shopify oder Custom-Pixel mit Einwilligung), Testkampagne als Entwurf; Budget/Start nur auf Betreiber-Wort.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
