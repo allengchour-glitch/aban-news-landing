@@ -1,12 +1,12 @@
 {
- "stand": "2026-12-18T04:20Z",
- "gescannt": 59,
- "ohne_kategorie_vorher": 59,
- "gesetzt": 57,
- "ohne_kategorie_nachher": 2,
+ "stand": "2026-12-18T07:03Z",
+ "gescannt": 354,
+ "ohne_kategorie_vorher": 354,
+ "gesetzt": 350,
+ "ohne_kategorie_nachher": 4,
  "fehler": 0,
  "unbekannte_typen": {
-  "Trend-Produkt": 2
+  "Trend-Produkt": 4
  },
  "scharf": true
 }
