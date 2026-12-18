@@ -5347,3 +5347,5 @@
 16811523211655	Modell:37:37	2026-12-18	retro-80s-90s-print-fisherman-hut-676900
 16811521999239	Farbe:4:4	2026-12-18	wasserdichter-sonnenhut-mit-faltdesign-638500
 16811480973703	Typ:3:3	2026-12-18	hohle-eisenlaterne-dekoratives-wandlicht-9b9da9
+16812014109063	Farbe:2:2	2026-12-18	elektrisches-gesichtsmassagegerat-012928
+16812013453703	Farbe:2:2	2026-12-18	brosche-mit-durchbrochenem-globus-222208
