@@ -78544,3 +78544,4 @@ gid://shopify/Product/16811407049095	gid://shopify/MediaImage/78685376545159
 gid://shopify/Product/16811407114631	gid://shopify/MediaImage/78685376872839
 gid://shopify/Product/15448899584385	gid://shopify/MediaImage/69862029689217
 gid://shopify/Product/15499700142465	gid://shopify/MediaImage/70536131150209
+gid://shopify/Product/16801089913223	gid://shopify/MediaImage/78624061555079	bildtausch-sperre

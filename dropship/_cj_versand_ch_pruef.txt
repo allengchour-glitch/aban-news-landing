@@ -23281,3 +23281,5 @@ loose-fit-baumwoll-overall-fur-herren-063808	1442092970877784064	16	11.31	ok	lan
 10w-schnelles-kabelloses-auto-ladegerat-a7f042	09BF6822-37BB-40C7-A301-C0138D36E0BF	7	7.28	ok	landeseite
 ix7-outdoor-multi-pocket-overall-fur-herren-857728	1441969099906355200	16	11.16	ok	landeseite
 memory-foam-kissen-fur-rucken-und-nacken-618500	2506270253541618800	16	34.14	ok	landeseite
+4-in-1-wireless-ladestation-fur-iphone-watch-a-8dbde2	5CBF181C-2DDF-47E4-A3E4-260D38D629A7	16	9.78	ok	landeseite
+jacquard-kissenbezug-mit-pflanzenmuster-924096	1594995660103888896	16	6.64	ok	landeseite
