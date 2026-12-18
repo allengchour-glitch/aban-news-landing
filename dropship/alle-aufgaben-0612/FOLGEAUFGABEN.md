@@ -5,7 +5,7 @@ je Lauf einen Punkt von oben, misst vorher/nachher und streicht ihn hier. Nichts
 Belege stehen im Journal (Abschnitte «🧰 Welle 2» und «🧰 Welle 1», 07.12.) und in den Ordnern unter `dropship/alle-aufgaben-0612/<punkt>/`.
 
 ## TikTok A–Z (18.12.2026, Bericht `dropship/TIKTOK-A-Z-1812.md`) — Reihenfolge, keine Betreiber-Antwort nötig
-T1. **Saison-Sperre Ostern/Muttertag/Valentin im Dezember** im Vorlauf-Planer (belegt: Oster-/Muttertags-Reels laufen im Dezember); Kanarien, dann Aufseher-Wache.
+T1. ✅ ERLEDIGT 18.12.2026 (`automation/lib/saison_sperre.mjs` + `data/saison_fenster.json`, Journal «Saison-Sperre Valentin/Muttertag/Ostern»; Aufseher-Zeile bewusst nur als tägliche Selbsttest-Prüfung). ~~**Saison-Sperre Ostern/Muttertag/Valentin im Dezember** im Vorlauf-Planer (belegt: Oster-/Muttertags-Reels laufen im Dezember); Kanarien, dann Aufseher-Wache.~~
 T2. **Hook/Haltezeit:** erste 1,5 s der Reel-Motoren (Median-Sehdauer 1–2 s, Vollansicht ~0): Text sofort, Bewegung, Loop; 2–3 Hook-Varianten, Entscheid nach Sehdauer (`tools/musik_ab_auswertung.py`-Muster).
 T3. **Captions** mit bewiesenen Hooks aus SOCIAL-LERNEN.md, schwache Hooks raus, CH-Signale; Ton-Rotation: epic-trailer/sport vor glamour/hero.
 T4. **Reel-Pool-Nachschub** («kein Kandidat im Pool») und **Jury-Ausweich** bei leerem Groq (text_ki_ausweich).

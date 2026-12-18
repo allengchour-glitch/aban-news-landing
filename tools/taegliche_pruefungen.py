@@ -116,6 +116,8 @@ PRUEFUNGEN = [
     ("AMPEL-DELTA-TEST", ["python3", "automation/test_ampel_delta.py"], "exit", "test_ampel_delta.py"),
     ("SOCIAL-LERNEN-HALT-TEST", [NODE, "automation/social_lernen_halt_test.mjs"], "exit", "_test.mjs"),
     ("SOCIAL-LERNEN-HALT-MUTATION", [NODE, "automation/social_lernen_halt_test.mjs", "--mutationen"], "exit", "_test.mjs"),
+    ("SAISON-SPERRE", [NODE, "automation/lib/saison_sperre.mjs", "--selbsttest"], "exit", ".mjs"),   # 18.12.2026 T1: Valentin/Muttertag/Ostern-Fenster, Korpus + 16 Mutationen
+    ("SAISON-VERDRAHTUNG", [NODE, "automation/saison_sperre_verdrahtung_test.mjs"], "exit", "_test.mjs"),
     ("SOCIAL-LERNEN-HALT-WACHE-TEST", ["python3", "automation/social_lernen_halt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-PUNKTE-TEST", ["python3", "automation/test_cj_punkte_anteil.py"], "exit", "test_cj_punkte_anteil.py"),
     # 16.12.2026 HYPD: Preise in SEO-Titel/Meta (Liste dropship/_seo_preis_produkte.txt) = aktuelle Variantenpreise

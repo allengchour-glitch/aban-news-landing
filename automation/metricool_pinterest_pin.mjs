@@ -40,6 +40,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';   // ocrJetzt() — ohne diesen Import lief der OCR-Aufruf still in den catch (23.09. gemessen)
 import { lock as postLock, seen as postSeen, mark as postMark, juryPruefen, modelSperre, produktGepostet, produktMerkenReel, produktKey } from './post_guard.mjs';
 import { lesen as queueLesen } from './lib/queue_csv.mjs';
+import { saisonGrund, bezugsDatum } from './lib/saison_sperre.mjs';   // 18.12.2026 T1: Valentin/Muttertag/Ostern nur im Saison-Fenster (automation/data/saison_fenster.json)
 import { istSommerware } from './lib/sommerware.mjs';   // 16.12.2026: Okt–Feb keine Sommerware (Hawaii-/Eisseide-/Kurzarmhemden im Dezember-Planer)   // 08.12.2026 (C2): Reel-Queue nur LESEN, mit der Vollständigkeitsprüfung der Poster (halb geschriebene Datei → Fehler statt Lücke)
 
 const NUR_LISTE = parseInt(process.env.NUR_LISTE || '0', 10);
@@ -333,6 +334,7 @@ for (const quelle of QUELLEN) {
       : pinGeldImText(p.title) ? 'Preisangabe im Titel' : HEIL.test(p.title) ? 'Heilwort im Titel'
       : LIZENZ_FIGUR.test(p.title) ? 'Lizenzfigur im Titel'
       : istSommerware(p.title, text(p.descriptionHtml)) ? `Sommerware ausser Saison (${istSommerware(p.title, text(p.descriptionHtml))})`
+      : saisonGrund({ titel: p.title, handle: p.handle, tags: (p.tags || []).join(' ') }, bezugsDatum()) ? saisonGrund({ titel: p.title, handle: p.handle, tags: (p.tags || []).join(' ') }, bezugsDatum())   // 18.12. T1
       : gepinnt.has(p.handle) ? 'schon gepinnt' : karussellHandles.has(p.handle) ? 'schon als Karussell beworben' : postSeen(bild.url) ? 'Bild schon gepostet'
       : (produktGepostet('', p.handle) || produktGepostet('', 'x-' + String(p.id).split('/').pop())) ? 'Ware schon in einem anderen Kanal beworben (Produkt-Ledger)'   // Hausregel «gleiches Produkt nie zweimal, auch nicht plattformübergreifend» (Prüfung 19.10.: drei Waren liefen als Reel UND als Pin)
       : (bild.width && Math.min(bild.width, bild.height || bild.width) < 600) ? 'Bild zu klein'
