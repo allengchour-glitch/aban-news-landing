@@ -168,3 +168,5 @@ eigene-cj-sku-regel	automation/cj_versand_ch_sichtbar.py	eigene CJ-SKU-Regex neb
 eigene-cj-sku-regel	automation/produkttext_duenn.py	eigene CJ-SKU-Regex neben automation/cj_sku.py (abfrage() nutzen)
 seo-teil	automation/seo-optimizer_test.mjs	seo-Objekt nur mit title — Shopify LOESCHT das andere Feld
 stille-null	automation/test_anlass_lauf.py	gql() endet mit einem leeren Ergebnis — der Aufrufer meldet daraus eine Null
+seo-teil	automation/uhren_titel_armband.py	seo-Objekt nur mit description — Shopify LOESCHT das andere Feld
+seo-teil	automation/uhren_titel_armband.py	seo-Objekt nur mit title — Shopify LOESCHT das andere Feld
