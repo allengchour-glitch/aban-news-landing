@@ -2242,10 +2242,19 @@
   "reel_igfb-20261225T1915": {
    "basis_utc": "2026-12-25T19:15:00Z",
    "format": "reel_igfb",
+   "grund": "",
+   "handle": "multifunktionaler-gemuseschneider-5-in-1-12ccc4",
+   "handles": [
+    "multifunktionaler-gemuseschneider-5-in-1-12ccc4",
+    "pid:15517555622273"
+   ],
    "letzter_versuch": "2026-12-18T19:32:07Z",
-   "mc_ids": [],
+   "mc_ids": [
+    475010772,
+    475010791
+   ],
    "reserviert_um": "2026-12-18T19:32:07Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-25T19:15:00Z",
    "versuche": 1
   },
@@ -3958,6 +3967,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T19:32:07Z",
+ "stand": "2026-12-18T19:32:25Z",
  "version": 1
 }

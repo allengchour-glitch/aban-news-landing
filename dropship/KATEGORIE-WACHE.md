@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-18T17:16Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-18T19:32Z
 
-Aktive gescannt: 21 · ohne Kategorie: 21 · heute gesetzt: 17 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 89 · ohne Kategorie: 89 · heute gesetzt: 85 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- portemonnaie-mit-kartenfach-0c2d3b · Taschen → Luggage & Bags
-- handtasche-mit-schulterklappe-retro-design-33be03 · Taschen → Luggage & Bags
-- munzbeutel-mit-schnalle-aus-rindleder-151680 · Taschen → Luggage & Bags
-- shoulder-messenger-handtasche-301900 · Taschen → Luggage & Bags
-- rfid-wallet-aus-rindleder-retro-stil-d66555 · Taschen → Luggage & Bags
+- yoga-fitness-tasche-mit-trocken-nass-trennung-635800 · Sport & Outdoor → Sporting Goods
+- mini-kartenhalter-aus-pu-leder-mit-rfid-schutz-055552 · Taschen → Luggage & Bags
+- kariertes-langarm-hoodie-shirt-in-khaki-615700 · Herrenmode → Apparel & Accessories > Clothing
+- make-up-pinsel-set-mit-6-pinseln-607500 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
+- wasserdichte-sportbrusttasche-fur-herren-641100 · Sport & Outdoor → Sporting Goods
 
