@@ -671,3 +671,10 @@ gid://shopify/Product/16810800873863	Schwarz
 gid://shopify/Product/16810981458311	Gold
 gid://shopify/Product/16811165057415	Schwarz
 gid://shopify/Product/16811532059015	Rosa
+gid://shopify/Product/16812089540999	Blau
+gid://shopify/Product/16812116705671	Mehrfarbig
+gid://shopify/Product/16812117000583	Silber
+gid://shopify/Product/16812117131655	Silber
+gid://shopify/Product/16812128633223	Silber
+gid://shopify/Product/16812152816007	Silber
+gid://shopify/Product/16812154585479	Silber
