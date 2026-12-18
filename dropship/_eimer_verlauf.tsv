@@ -435,3 +435,4 @@
 2026-12-18T20:20:21Z	up20min	anlaufend	min1999	med1999	max1999	von2000	frei	3Skripte	cj_category_fill,cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-18T20:41:07Z	up5min	NEUSTART-STOSS	min1994	med1998	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-18T21:48:34Z	up6min	NEUSTART-STOSS	min586	med951	max1226	von2000	Etikette arbeitet (Boden)	5Skripte	auswahl_nachruesten,cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
+2026-12-18T23:34:54Z	up9min	NEUSTART-STOSS	min372	med565	max583	von2000	Etikette arbeitet (Boden)	4Skripte	auswahl_nachruesten,cj_fulfill_runner,such_boost,website_hygiene_runner	aufseher
