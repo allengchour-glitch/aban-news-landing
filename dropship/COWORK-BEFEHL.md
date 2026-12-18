@@ -15,6 +15,10 @@ Du arbeitest in meinem eingeloggten Browser. Nichts bezahlen, kein Budget, keine
    Bio: Schmuck, Uhren & Accessoires für die Schweiz · 30 Tage Rückgabe · Klarna & TWINT · -10% mit Code WELCOME10
    «Auffälligen Folgen-Button» einschalten. Speichern.
 
+3a) CJ-PORTAL, ZWEITE AUFGABE (CJ-Support hat am 18.12. 12:31 UTC per Mail verlangt: Storno einer bezahlten, nicht versandten Bestellung geht NUR über einen Dispute/Ticket im Portal): cjdropshipping.com → Mine → Ticket → neues Ticket / Dispute für Bestellung SD2612162000260652000. Text:
+   Subject: Cancellation and refund to CJ balance - Order SD2612162000260652000
+   Please cancel order SD2612162000260652000. The order is currently "Unshipped" (paid) and has not been dispatched. I request the full refund to my CJ balance, not to the original payment method. Please make sure the refund is approved and credited to my CJ balance. Please confirm once the cancellation and refund have been processed. Thank you.
+
 3) META BUSINESS SUITE (Werbung → Neueste Anzeigen): die Anzeige «Instagram post: Adapter mit USB-Ladung» PAUSIEREN (nicht löschen). Die Schmuck-Verstärkung «boost-schmuck-1712» nicht anfassen.
 ```
 **Quittung an die Cloud-Sitzung:** «CJ gesendet», «Instagram gespeichert», «Adapter pausiert» (mit Screenshots).
