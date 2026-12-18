@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-18T09:24Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-18T11:59Z
 
-Aktive gescannt: 12 · ohne Kategorie: 12 · heute gesetzt: 8 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 78 · ohne Kategorie: 78 · heute gesetzt: 74 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- retro-streifenpullover-fur-hunde-633900 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- silberne-broche-im-punk-stil-441536 · Schmuck → Apparel & Accessories > Jewelry
-- zweischichtiger-hundemantel-winter-674300 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- original-luminous-couple-brosche-224320 · Schmuck → Apparel & Accessories > Jewelry
-- blattbrosche-aus-silberfarbigem-metall-649216 · Schmuck → Apparel & Accessories > Jewelry
+- brosche-mit-hohlem-blatt-design-aus-legierung-903360 · Schmuck → Apparel & Accessories > Jewelry
+- hundelauf-sweatshirt-fur-familien-bf62cb · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- grune-pfingstrosen-brosche-aus-kupferlegierung-704064 · Schmuck → Apparel & Accessories > Jewelry
+- halloween-hoodie-fur-welpen-2-beine-454336 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- libellenbrosche-tropfender-look-33c6eb · Schmuck → Apparel & Accessories > Jewelry
 
