@@ -6,7 +6,7 @@ Belege stehen im Journal (Abschnitte «🧰 Welle 2» und «🧰 Welle 1», 07.1
 
 ## TikTok A–Z (18.12.2026, Bericht `dropship/TIKTOK-A-Z-1812.md`) — Reihenfolge, keine Betreiber-Antwort nötig
 T1. ✅ ERLEDIGT 18.12.2026 (`automation/lib/saison_sperre.mjs` + `data/saison_fenster.json`, Journal «Saison-Sperre Valentin/Muttertag/Ostern»; Aufseher-Zeile bewusst nur als tägliche Selbsttest-Prüfung). ~~**Saison-Sperre Ostern/Muttertag/Valentin im Dezember** im Vorlauf-Planer (belegt: Oster-/Muttertags-Reels laufen im Dezember); Kanarien, dann Aufseher-Wache.~~
-T2. **Hook/Haltezeit:** erste 1,5 s der Reel-Motoren (Median-Sehdauer 1–2 s, Vollansicht ~0): Text sofort, Bewegung, Loop; 2–3 Hook-Varianten, Entscheid nach Sehdauer (`tools/musik_ab_auswertung.py`-Muster).
+T2. **Hook/Haltezeit:** erste 1,5 s der Reel-Motoren (Median-Sehdauer 1–2 s, Vollansicht ~0): Text sofort, Bewegung, Loop; 2–3 Hook-Varianten, Entscheid nach Sehdauer (`tools/musik_ab_auswertung.py`-Muster). — **18.12. gemessen, kein Mangel (Text ab Bild 0, Bewegung, Loop ok, Reel-Motor schnitt.py; nichts geändert, nicht abgehakt: Hook-Varianten-Test offen), Journal 18.12. 🎞️**
 T3. **Captions** mit bewiesenen Hooks aus SOCIAL-LERNEN.md, schwache Hooks raus, CH-Signale; Ton-Rotation: epic-trailer/sport vor glamour/hero.
 T4. **Reel-Pool-Nachschub** («kein Kandidat im Pool») und **Jury-Ausweich** bei leerem Groq (text_ki_ausweich).
 T5. **Ads vorbereiten** nach Betreiber-Vertrag/Guthaben: Pixel anlegen, Smart+-Entwurf nur CH/LI, Stopp CHF 30 ohne Warenkorb.
