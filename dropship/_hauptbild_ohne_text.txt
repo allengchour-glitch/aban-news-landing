@@ -69751,3 +69751,10 @@ gid://shopify/Product/16813302645127	schon-sauber	0
 gid://shopify/Product/16813302284679	schon-sauber	0
 gid://shopify/Product/16813301694855	schon-sauber	0
 gid://shopify/Product/16813301105031	schon-sauber	0
+gid://shopify/Product/16813540671879	schon-sauber	0
+gid://shopify/Product/16813539983751	schon-sauber	2
+gid://shopify/Product/16813538902407	schon-sauber	0
+gid://shopify/Product/16813537952135	schon-sauber	0
+gid://shopify/Product/16813537493383	schon-sauber	0
+gid://shopify/Product/16813537001863	schon-sauber	0
+gid://shopify/Product/16812107432327	alle-mit-text	-
