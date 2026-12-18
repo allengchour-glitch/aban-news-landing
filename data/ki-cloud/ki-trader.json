@@ -908,6 +908,30 @@
     "btc": 43988.5390625,
     "eth": 1358.83935546875
    }
+  },
+  {
+   "stand": "2026-12-17",
+   "zeit": "2026-12-18T10:40:00+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 738,
+   "kosten_usd": 0.021452,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Klarer Abwärtstrend: 30 T. -31 %, 27 % unter dem 50-Tage-Schnitt. Gleichzeitig extrem überverkauft: Angst&Gier 8, MVRV 0,90 unter 1. Der Kurs pendelt seit dem Einbruch zwischen 43'000 und 47'500, das Tief bei 43'018 hielt bisher. Kleiner Long auf Gegenbewegung, Trend spricht gegen mehr.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.1,
+    "begruendung": "Relativ stärker als BTC: 7 T. nur -0,9 %, heute +5,6 %. MVRV 0,77 ist tief, die Stimmung ist extrem. Das Tief bei 1'328 bleibt intakt. Trend weiter klar negativ (-19 % zum 50-Tage-Schnitt), daher nur kleiner Long.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Beide Coins sind nach dem Crash stark überverkauft, MVRV unter 1. Kleine Long-Positionen auf Erholung; Gebühr und Funding (~0,02 % pro Tag) sind gering. Kein Ausbau, solange die Kurse unter den Schnitten liegen. Bei einem Bruch der Tiefs (BTC 43'000, ETH 1'330) zurück auf flach.",
+   "kurse": {
+    "btc": 44772.53515625,
+    "eth": 1435.2388916015625
+   }
   }
  ]
 }
