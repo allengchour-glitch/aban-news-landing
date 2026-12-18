@@ -257,3 +257,4 @@ D5E21AEB-F5C8-44B5-BA9B-123E687CA204	2026-12-18	JURY 6.5: Das Video startet unsc
 C203514C-FC5D-4341-B050-2ED8B7742921	2026-12-18	FREMDMARKE: CJ Dropshipping.com
 1453649381902389248	2026-12-18	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 3 lateinische Woerter (also, these, they); Fremdtext: 3 lateinische Woerter (double, plus, these); Fremdtext: 3 lateinische Woerter (radeyou, turningheads, will))
 1691723202034147328	2026-12-18	schnitt 3: UNGEEIGNET: nur 3.9 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+1374905839948795904	2026-12-18	HOOK 2.13 < 3.0

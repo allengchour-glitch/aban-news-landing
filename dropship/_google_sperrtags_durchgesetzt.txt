@@ -1083,3 +1083,4 @@
 2026-12-17T09:05:30Z	gid://shopify/Product/16735049613703	google-kanal-powerbank-ungetestet	Google & YouTube	auto-luftpumpe-mit-stromversorgung-605600
 2026-12-17T09:05:31Z	gid://shopify/Product/16735763530119	google-kanal-powerbank-ungetestet	Google & YouTube	auto-luftpumpe-mit-notstarter-100w-606100
 2026-12-17T09:05:32Z	gid://shopify/Product/16768255984007	google-kanal-laser-klasse4	Google & YouTube	mini-cnc-lasergravurmaschine-1000-mw-67eb1b
+2026-12-18T10:31:59Z	gid://shopify/Product/16812174442887	smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	elektronisches-lichtbogen-feuerzeug-aus-metall-456000

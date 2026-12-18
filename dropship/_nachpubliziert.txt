@@ -687,3 +687,9 @@ gid://shopify/Product/16812067815815	herren-sweatshirt-mit-stehkragen-621400	Her
 gid://shopify/Product/16812107071879	bausteine-set-dunkles-zauberschloss-lagana-6b0885	Bausteine-Set Dunkles Zauberschloss Lagana
 gid://shopify/Product/16812107268487	brosche-im-grammofon-design-439040	Brosche im Grammofon-Design
 gid://shopify/Product/16812107432327	kurkuma-hautpflegeset-mit-creme-und-schaber-779264	Kurkuma-Hautpflegeset mit Creme und Schaber
+gid://shopify/Product/16812112314759	herren-langarmshirt-mit-glanz-634800	Herren-Langarmshirt mit Glanz
+gid://shopify/Product/16812112347527	brosche-schwarmer-mit-grunem-fluoreszenzeffekt-445248	Brosche Schwärmer mit grünem Fluoreszenzeffekt
+gid://shopify/Product/16812112413063	ipl-haarentfernungsgerat-mit-lichtimpulsen-163456	IPL-Haarentfernungsgerät mit Lichtimpulsen
+gid://shopify/Product/16812122374535	herren-langarmhemd-aus-baumwolle-mit-karomuste-624000	Herren-Langarmhemd aus Baumwolle mit Karomuster
+gid://shopify/Product/16812122669447	herren-winterparka-mit-kapuze-aus-wildlederimi-504896	Herren-Winterparka mit Kapuze aus Wildlederimitat
+gid://shopify/Product/16812130238855	brosche-schmetterling-mit-perlen-1b8db1	Brosche Schmetterling mit Perlen
