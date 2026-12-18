@@ -131,3 +131,4 @@
 2026-12-18T16:25:47.508Z	wasserdichte-reisetasche-aus-oxford-gewebe-720000	Leder & Accessoires	metricool:474747952	neu-eingetroffen	bild=roh
 2026-12-18T18:43:13.204Z	umhangetasche-aus-rindsleder-mit-krokopragung-616800	Leder & Accessoires	metricool:474945527	neu-eingetroffen	bild=roh
 2026-12-18T20:37:56.453Z	kamera-rucksack-aus-segeltuch-258880	Leder & Accessoires	metricool:475100739	neu-eingetroffen	bild=roh
+2026-12-18T21:46:50.937Z	fahrrad-fronttasche-3-7-l-wasserdicht-23e217	Leder & Accessoires	metricool:475179419	neu-eingetroffen	bild=roh

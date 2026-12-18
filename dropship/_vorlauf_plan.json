@@ -1664,6 +1664,24 @@
    "termin_utc": "2026-12-25T18:40:00Z",
    "versuche": 1
   },
+  "pin-20261225T2050": {
+   "basis_utc": "2026-12-25T20:50:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "fahrrad-fronttasche-3-7-l-wasserdicht-23e217",
+    "pid:16814484947335"
+   ],
+   "letzter_versuch": "2026-12-18T21:46:02Z",
+   "mc_ids": [
+    475179419
+   ],
+   "reserviert_um": "2026-12-18T21:46:02Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-25T20:50:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -3983,6 +4001,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T20:38:02Z",
+ "stand": "2026-12-18T21:46:57Z",
  "version": 1
 }

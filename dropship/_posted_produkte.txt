@@ -1367,3 +1367,5 @@ pid:16741617467783
 slug:rgb-nachtlicht-mit-kabellosem-schnellladen-blu
 pid:16814274806151
 slug:kamera-rucksack-aus-segeltuch
+pid:16814484947335
+slug:fahrrad-fronttasche-3-7-l-wasserdicht-23e217
