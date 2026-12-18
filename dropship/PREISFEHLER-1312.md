@@ -1,8 +1,8 @@
-# Preisfehler-Varianten — Gesamtbestand (2026-12-17 10:16 UTC)
+# Preisfehler-Varianten — Gesamtbestand (2026-12-18 08:22 UTC)
 
 Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Preis > 3× EK UND > 2× Sollpreis (Formel cj_preis.mjs, nie unter EK + 8); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.
 
-**160 Kandidaten · 160 live gelesen · 132 Produkte / 1273 Varianten zu senken — davon ≥ 5× EK: 29 Produkte / 106 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
+**121 Kandidaten · 121 live gelesen · 92 Produkte / 869 Varianten zu senken — davon ≥ 5× EK: 0 Produkte / 0 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
 
 ## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)
 
@@ -17,7 +17,7 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 
 ## Ausgenommen (nach Grund, Anzahl Produkte)
 
-- Grauzone: 15 — hunde-und-katzen-geschirr-mit-leine-bb0eeb, hunde-und-katzenhalskrause-21151e, kabelhalter-fur-den-schreibtisch-769a50, katzen-brustgeschirr-mit-leine-fc53f6, keramik-vase-set-3-stuck-glasiert-624100, keramische-doppelschussel-fur-katze-kleinen-h-388096, kugel-anhanger-form-fur-diy-schmuck-04fe4f, led-solar-lichterkette-xl-8-leuchtmodi-wetterfest-fur-garten-balkon, milchtee-shop-dekorationsaufkleber-fur-glastur-604600, mobelgleiter-fur-leichte-mobelbewegung-33e514, mobelgriff-mit-transparentem-kristall-cc3663, reflektierendes-katzengeschirr-mit-zugseil-976896 …
+- Grauzone: 9 — hunde-und-katzen-geschirr-mit-leine-bb0eeb, hunde-und-katzenhalskrause-21151e, katzen-brustgeschirr-mit-leine-fc53f6, keramik-vase-set-3-stuck-glasiert-624100, keramische-doppelschussel-fur-katze-kleinen-h-388096, led-solar-lichterkette-xl-8-leuchtmodi-wetterfest-fur-garten-balkon, milchtee-shop-dekorationsaufkleber-fur-glastur-604600, relaxed-fit-hoodie-cosy-mit-fell-panel-kordelzug, usb-c-7-in-1-dock-mit-hdmi-ausgang-und-kabeltr-612700
 - Teile-/Zubehör-Verdacht (Gewicht und EK weit unter der Hauptvariante): 8 — automatischer-trinkbrunnen-fur-katze-2-8-l-2c31fc, babysitz-toilettenstuhl-3e78df, besteck-set-aus-edelstahl-western-stil-317696, business-rucksack-fur-reisen-freizeit-759872, keramik-geschirr-set-handbemalt-605400, maitreya-buddha-statue-auf-goldkrote-618500, manuelle-kartoffelschneidemaschine-611700, trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400
 - Sperrgut (Hantel/Kettlebell/Fotorahmen oder > 10 kg): 7 — fotorahmen-aus-massivholz-fur-6-familienportra-612800, gusseiserne-kettlebell-4-24-kg-866816, hantelset-mit-gummibeschichtung-054272, hexagonaler-gummieinsatz-dumbbell-12-5-kg-39a41a, holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400, ovaler-fotorahmen-fur-die-wand-622100, verstellbare-zement-hantel-mit-gummibeschichtu-285440
 - Zubehör/Ersatzteil im Optionswert (EK unter 50 % der Hauptvariante): 6 — automatischer-schuhuberzugsspender-065033, chivo-kw10pro-smartwatch-fur-damen-ea75ea, faltbare-babybadewanne-mit-temperaturanzeige-458112, reinigungsdusche-mit-aminosaure-filter-600300, smart-wasserautomat-fur-hund-katze-8-l-605500, trinkwasserfilter-14-l-h-8-lagen-aktivkohle-620400
@@ -31,210 +31,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 
 | Handle | Titel | Variante | alt | neu | EK | × EK |
 |---|---|---|---|---|---|---|
-| abstandsklebeband-2-m-e97e96 | Abstandsklebeband 2 m | CJJZGJSD00617-1pc | 154.90 | 16.90 | 6.21 | 24.94 |
-| abstandsklebeband-2-m-e97e96 | Abstandsklebeband 2 m | CJJZGJSD00617-2pcs | 154.90 | 16.90 | 8.37 | 18.51 |
-| abstandsklebeband-2-m-e97e96 | Abstandsklebeband 2 m | CJJZGJSD00617-3pcs | 154.90 | 18.90 | 10.69 | 14.49 |
-| abstandsklebeband-2-m-e97e96 | Abstandsklebeband 2 m | CJJZGJSD00617-4pcs | 154.90 | 20.90 | 12.88 | 12.03 |
-| windseil-licht-10-2-1-5-cm-626700 | Windseil-Licht 10×2×1,5 cm | CJJT292375102BY | 97.90 | 18.90 | 9.92 | 9.87 |
-| kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925409IR | 47.90 | 16.90 | 5.11 | 9.37 |
-| kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925408HS | 47.90 | 16.90 | 5.38 | 8.9 |
-| kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925407GT | 47.90 | 16.90 | 5.44 | 8.81 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | JJZGJSD00566-Black-DC357 | 58.90 | 16.90 | 6.85 | 8.6 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-Grey-DC357 | 58.90 | 16.90 | 6.85 | 8.6 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | JJZGJSD00566-White-DC357 | 58.90 | 16.90 | 6.85 | 8.6 |
-| kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925406FU | 47.90 | 16.90 | 5.57 | 8.6 |
-| kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925405EV | 47.90 | 16.90 | 5.75 | 8.33 |
-| kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925404DW | 47.90 | 16.90 | 6.02 | 7.96 |
-| stofftaschentuchhalter-626000 | Stofftaschentuchhalter | CJYD299690701AZ | 85.90 | 19.90 | 10.91 | 7.87 |
-| stofftaschentuchhalter-626000 | Stofftaschentuchhalter | CJYD299690702BY | 85.90 | 19.90 | 10.91 | 7.87 |
-| stofftaschentuchhalter-626000 | Stofftaschentuchhalter | CJYD299690703CX | 85.90 | 19.90 | 10.91 | 7.87 |
-| kuhlschrank-box-632100 | Kühlschrank-Box | CJYD254925403CX | 47.90 | 16.90 | 6.29 | 7.62 |
-| regenkette-aus-kupfer-aluminium-legierung-605800 | Regenkette aus Kupfer-Aluminium-Legierung | CJYD282790822VE | 168.90 | 31.90 | 23.28 | 7.26 |
-| holz-bausatz-zum-selberbauen-529600 | Holz-Bausatz zum Selberbauen | CJJM132790502BY | 63.90 | 17.90 | 9.38 | 6.81 |
-| schaftgewindebohrer-cee3fd | Schaftgewindebohrer | 0578-6pcs blue short bag | 47.90 | 16.90 | 7.05 | 6.79 |
-| verstellbarer-retro-katzenring-fur-damen-608600 | Verstellbarer Retro Katzenring für Damen | CJLX293394802BY | 43.90 | 16.90 | 6.66 | 6.59 |
-| hufeisen-strassring-638900 | Hufeisen-Strassring | CJLX300086208HS | 40.90 | 16.90 | 6.24 | 6.55 |
-| hufeisen-strassring-638900 | Hufeisen-Strassring | CJLX300086209IR | 40.90 | 16.90 | 6.24 | 6.55 |
-| hufeisen-strassring-638900 | Hufeisen-Strassring | CJLX300086210JQ | 40.90 | 16.90 | 6.24 | 6.55 |
-| hufeisen-strassring-638900 | Hufeisen-Strassring | CJLX300086211KP | 40.90 | 16.90 | 6.24 | 6.55 |
-| hufeisen-strassring-638900 | Hufeisen-Strassring | CJLX300086212LO | 40.90 | 16.90 | 6.24 | 6.55 |
-| waschraum-filterabdeckung-fur-bad-ad0b4a | Waschraum-Filterabdeckung für Bad | CJJZGJSD00791-White 2pcs | 39.90 | 16.90 | 6.25 | 6.38 |
-| waschraum-filterabdeckung-fur-bad-ad0b4a | Waschraum-Filterabdeckung für Bad | JSD00791-Black and White | 39.90 | 16.90 | 6.26 | 6.37 |
-| holz-bausatz-zum-selberbauen-529600 | Holz-Bausatz zum Selberbauen | CJJM132790501AZ | 63.90 | 18.90 | 10.04 | 6.36 |
-| waschraum-filterabdeckung-fur-bad-ad0b4a | Waschraum-Filterabdeckung für Bad | CJJZGJSD00791-Black 2pcs | 39.90 | 16.90 | 6.28 | 6.35 |
-| kugel-anhanger-form-fur-diy-schmuck-04fe4f | Kugel-Anhänger-Form für DIY Schmuck | CJJZGJSD00366-3pieces | 35.90 | 16.90 | 5.90 | 6.08 |
-| interaktives-katzenspielzeug-mit-fernbedienung-503744 | Interaktives Katzenspielzeug mit Fernbedienung | CJ-CJMY187079007GT | 64.90 | 18.90 | 10.73 | 6.05 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324917QJ | 52.90 | 16.90 | 8.89 | 5.95 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324936JQ | 52.90 | 16.90 | 8.89 | 5.95 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324955CX | 52.90 | 16.90 | 8.89 | 5.95 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324974VE | 52.90 | 16.90 | 8.89 | 5.95 |
-| mobelgriff-mit-transparentem-kristall-cc3663 | Möbelgriff mit transparentem Kristall | CJJZGJSD00555-788D-L | 35.90 | 16.90 | 6.05 | 5.93 |
-| mobelgleiter-fur-leichte-mobelbewegung-33e514 | Möbelgleiter für leichte Möbelbewegung | D00802-17.8x19.5cm-Q4pcs | 39.90 | 16.90 | 6.84 | 5.83 |
-| kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916207GT | 63.90 | 19.90 | 11.24 | 5.69 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268007GT | 124.90 | 30.90 | 22.01 | 5.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268023WD | 124.90 | 30.90 | 22.01 | 5.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268039MN | 124.90 | 30.90 | 22.01 | 5.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268055CX | 124.90 | 30.90 | 22.01 | 5.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268071SH | 124.90 | 30.90 | 22.01 | 5.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268087IR | 124.90 | 30.90 | 22.01 | 5.67 |
-| holz-bausatz-zum-selberbauen-529600 | Holz-Bausatz zum Selberbauen | CJJM132790505EV | 65.90 | 19.90 | 11.67 | 5.65 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324918RI | 55.90 | 18.90 | 10.03 | 5.57 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324937KP | 55.90 | 18.90 | 10.03 | 5.57 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324956DW | 55.90 | 18.90 | 10.03 | 5.57 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324975WD | 55.90 | 18.90 | 10.03 | 5.57 |
-| katzen-spielzeug-mit-futterspender-190208 | Katzen-Spielzeug mit Futterspender | CJMY103886002BY | 51.90 | 17.90 | 9.42 | 5.51 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268006FU | 110.90 | 28.90 | 20.41 | 5.43 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268022VE | 110.90 | 28.90 | 20.41 | 5.43 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268038LO | 110.90 | 28.90 | 20.41 | 5.43 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268054BY | 110.90 | 28.90 | 20.41 | 5.43 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268070RI | 110.90 | 28.90 | 20.41 | 5.43 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268086HS | 110.90 | 28.90 | 20.41 | 5.43 |
-| polierscheibe-aus-feiner-wolle-348736 | Polierscheibe aus feiner Wolle | CJSD103003505EV | 34.90 | 16.90 | 6.47 | 5.39 |
-| led-dekoleuchte-fur-hof-und-garten-602900 | LED-Dekoleuchte für Hof und Garten | CJHD292924504DW | 58.90 | 19.90 | 10.97 | 5.37 |
-| led-dekoleuchte-fur-hof-und-garten-602900 | LED-Dekoleuchte für Hof und Garten | CJHD292924506FU | 58.90 | 19.90 | 10.97 | 5.37 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268005EV | 99.90 | 27.90 | 18.98 | 5.26 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268021UF | 99.90 | 27.90 | 18.98 | 5.26 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268037KP | 99.90 | 27.90 | 18.98 | 5.26 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268053AZ | 99.90 | 27.90 | 18.98 | 5.26 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268069QJ | 99.90 | 27.90 | 18.98 | 5.26 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268085GT | 99.90 | 27.90 | 18.98 | 5.26 |
-| holz-bausatz-zum-selberbauen-529600 | Holz-Bausatz zum Selberbauen | CJJM132790504DW | 66.90 | 20.90 | 12.84 | 5.21 |
-| kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916210JQ | 63.90 | 20.90 | 12.30 | 5.2 |
-| jade-rollerset-fur-gesicht-15e51f | Jade-Rollerset für Gesicht | D00689-Roller-With board | 55.90 | 18.90 | 10.79 | 5.18 |
-| led-dekoleuchte-fur-hof-und-garten-602900 | LED-Dekoleuchte für Hof und Garten | CJHD292924505EV | 59.90 | 19.90 | 11.73 | 5.11 |
-| led-dekoleuchte-fur-hof-und-garten-602900 | LED-Dekoleuchte für Hof und Garten | CJHD292924507GT | 59.90 | 19.90 | 11.73 | 5.11 |
-| mobelgriff-mit-transparentem-kristall-cc3663 | Möbelgriff mit transparentem Kristall | CJJZGJSD00555-788D-S | 29.90 | 16.90 | 5.86 | 5.1 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375237KP | 34.90 | 16.90 | 6.86 | 5.09 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375241OL | 34.90 | 16.90 | 6.86 | 5.09 |
-| stern-bodysuit-kit-606900 | Stern-Bodysuit-Kit | CJFZ301747515OL | 73.90 | 22.90 | 14.54 | 5.08 |
-| stern-bodysuit-kit-606900 | Stern-Bodysuit-Kit | CJFZ301747517QJ | 73.90 | 22.90 | 14.54 | 5.08 |
-| stern-bodysuit-kit-606900 | Stern-Bodysuit-Kit | CJFZ301747519SH | 73.90 | 22.90 | 14.54 | 5.08 |
-| stern-bodysuit-kit-606900 | Stern-Bodysuit-Kit | CJFZ301747521UF | 73.90 | 22.90 | 14.54 | 5.08 |
-| stern-bodysuit-kit-606900 | Stern-Bodysuit-Kit | CJFZ301747523WD | 73.90 | 22.90 | 14.54 | 5.08 |
-| weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047002BY | 119.90 | 31.90 | 23.67 | 5.07 |
-| weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047005EV | 119.90 | 31.90 | 23.67 | 5.07 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209501AZ | 34.90 | 16.90 | 6.90 | 5.06 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209507GT | 34.90 | 16.90 | 6.90 | 5.06 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209513MN | 34.90 | 16.90 | 6.90 | 5.06 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209519SH | 34.90 | 16.90 | 6.90 | 5.06 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209525YB | 34.90 | 16.90 | 6.90 | 5.06 |
-| riechdecke-fischform-fur-katzen-a60c7a | Riechdecke Fischform für Katzen | D-4B9B-A0AA-DF5527A60C7A | 34.90 | 16.90 | 6.90 | 5.06 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | MY01029-Light Green-Bowl | 56.90 | 19.90 | 11.31 | 5.03 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | WMY01029-Light Blue-Bowl | 56.90 | 19.90 | 11.31 | 5.03 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | WMY01029-Royal Blue-Bowl | 56.90 | 19.90 | 11.31 | 5.03 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | WMY01029-Dark green-Bowl | 56.90 | 19.90 | 11.31 | 5.03 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | CJJJCWMY01029-White-Bowl | 56.90 | 19.90 | 11.31 | 5.03 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | CWMY01029-Light red-Bowl | 56.90 | 19.90 | 11.31 | 5.03 |
-| ohrringe-mit-katzenaugenstein-und-turkis-optik-615100 | Ohrringe mit Katzenaugenstein und Türkis-Optik | CJ-2607030533321615100 | 34.90 | 16.90 | 6.94 | 5.03 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209502BY | 34.90 | 16.90 | 6.96 | 5.01 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209508HS | 34.90 | 16.90 | 6.96 | 5.01 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209514NM | 34.90 | 16.90 | 6.96 | 5.01 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209520TG | 34.90 | 16.90 | 6.96 | 5.01 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209526ZA | 34.90 | 16.90 | 6.96 | 5.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268004DW | 87.90 | 25.90 | 17.53 | 5.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268020TG | 87.90 | 25.90 | 17.53 | 5.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268036JQ | 87.90 | 25.90 | 17.53 | 5.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268052ZA | 87.90 | 25.90 | 17.53 | 5.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268068PK | 87.90 | 25.90 | 17.53 | 5.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268084FU | 87.90 | 25.90 | 17.53 | 5.01 |
-| magnetischer-teleskop-picker-mit-oder-ohne-lic-418368 | Magnetischer Teleskop-Picker mit oder ohne Licht | CJSD107953805EV | 39.90 | 16.90 | 7.99 | 4.99 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209503CX | 35.90 | 16.90 | 7.25 | 4.95 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209509IR | 35.90 | 16.90 | 7.25 | 4.95 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209515OL | 35.90 | 16.90 | 7.25 | 4.95 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209521UF | 35.90 | 16.90 | 7.25 | 4.95 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209527AZ | 35.90 | 16.90 | 7.25 | 4.95 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362602BY | 35.90 | 16.90 | 7.27 | 4.94 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362606FU | 35.90 | 16.90 | 7.27 | 4.94 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362610JQ | 35.90 | 16.90 | 7.27 | 4.94 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362601AZ | 34.90 | 16.90 | 7.12 | 4.9 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362605EV | 34.90 | 16.90 | 7.12 | 4.9 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362609IR | 34.90 | 16.90 | 7.12 | 4.9 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-Black-DC07 | 28.90 | 16.90 | 5.92 | 4.88 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375201AZ | 34.90 | 16.90 | 7.15 | 4.88 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375205EV | 34.90 | 16.90 | 7.15 | 4.88 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375209IR | 34.90 | 16.90 | 7.15 | 4.88 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375213MN | 34.90 | 16.90 | 7.15 | 4.88 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375217QJ | 34.90 | 16.90 | 7.15 | 4.88 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375221UF | 34.90 | 16.90 | 7.15 | 4.88 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375225YB | 34.90 | 16.90 | 7.15 | 4.88 |
-| zirkonia-kette-stella-kleeblatt-anhanger-silber-optik | Zirkonia-Kette «Stella» · Kleeblatt-Anhänger, Silb | CJLX292557401AZ | 39.90 | 16.90 | 8.17 | 4.88 |
-| zirkonia-kette-stella-kleeblatt-anhanger-silber-optik | Zirkonia-Kette «Stella» · Kleeblatt-Anhänger, Silb | CJLX292557402BY | 39.90 | 16.90 | 8.17 | 4.88 |
-| schubladengriff-im-vogelkafig-design-32ab6b | Schubladengriff im Vogelkäfig-Design | CJJZGJSD00811-1Gold-96 | 33.90 | 16.90 | 6.96 | 4.87 |
-| schubladengriff-im-vogelkafig-design-32ab6b | Schubladengriff im Vogelkäfig-Design | CJJZGJSD00811-1Black-96 | 33.90 | 16.90 | 6.96 | 4.87 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324911KP | 132.90 | 35.90 | 27.29 | 4.87 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324930DW | 132.90 | 35.90 | 27.29 | 4.87 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324949WD | 132.90 | 35.90 | 27.29 | 4.87 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324968PK | 132.90 | 35.90 | 27.29 | 4.87 |
-| katzen-stoff-fur-patchwork-und-diy-179968 | Katzen-Stoff für Patchwork und DIY | CJFZ166627801AZ | 34.90 | 16.90 | 7.18 | 4.86 |
-| katzen-stoff-fur-patchwork-und-diy-179968 | Katzen-Stoff für Patchwork und DIY | CJFZ166627802BY | 34.90 | 16.90 | 7.18 | 4.86 |
-| ohrkorrektur-sticker-611201 | Ohrkorrektur-Sticker | CJMJ239988204DW | 60.90 | 20.90 | 12.53 | 4.86 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209504DW | 35.90 | 16.90 | 7.41 | 4.84 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209510JQ | 35.90 | 16.90 | 7.41 | 4.84 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209516PK | 35.90 | 16.90 | 7.41 | 4.84 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209522VE | 35.90 | 16.90 | 7.41 | 4.84 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209528BY | 35.90 | 16.90 | 7.41 | 4.84 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375229CX | 35.90 | 16.90 | 7.42 | 4.84 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375233GT | 35.90 | 16.90 | 7.42 | 4.84 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164001AZ | 34.90 | 16.90 | 7.22 | 4.83 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164007GT | 34.90 | 16.90 | 7.22 | 4.83 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164013MN | 34.90 | 16.90 | 7.22 | 4.83 |
-| weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047003CX | 82.90 | 25.90 | 17.25 | 4.81 |
-| weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047006FU | 82.90 | 25.90 | 17.25 | 4.81 |
-| transparente-pvc-schneidmatte-1-m-296cb3 | Transparente PVC Schneidmatte – 1 m² | CJJZGJSD00634-A4 | 52.90 | 19.90 | 11.02 | 4.8 |
-| robustes-prazisions-rollmassband-fur-holzbearb-b2d115 | Robustes Präzisions-Rollmassband für Holzbearbeitu | CJJZGJSD02055-8M | 61.90 | 21.90 | 12.92 | 4.79 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268003CX | 71.90 | 23.90 | 15.01 | 4.79 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268019SH | 71.90 | 23.90 | 15.01 | 4.79 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268035IR | 71.90 | 23.90 | 15.01 | 4.79 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268051YB | 71.90 | 23.90 | 15.01 | 4.79 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268067OL | 71.90 | 23.90 | 15.01 | 4.79 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268083EV | 71.90 | 23.90 | 15.01 | 4.79 |
-| schubladengriff-im-vogelkafig-design-32ab6b | Schubladengriff im Vogelkäfig-Design | ZGJSD00811-1Black red-96 | 32.90 | 16.90 | 6.88 | 4.78 |
-| weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047001AZ | 62.90 | 21.90 | 13.16 | 4.78 |
-| weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047004DW | 62.90 | 21.90 | 13.16 | 4.78 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362603CX | 35.90 | 16.90 | 7.52 | 4.77 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362607GT | 35.90 | 16.90 | 7.52 | 4.77 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362611KP | 35.90 | 16.90 | 7.52 | 4.77 |
-| katzengeschirr-mit-reflektor-510272 | Katzengeschirr mit Reflektor | CJYD198189801AZ | 34.90 | 16.90 | 7.31 | 4.77 |
-| katzengeschirr-mit-reflektor-510272 | Katzengeschirr mit Reflektor | CJYD198189802BY | 34.90 | 16.90 | 7.31 | 4.77 |
-| katzengeschirr-mit-reflektor-510272 | Katzengeschirr mit Reflektor | CJYD198189803CX | 34.90 | 16.90 | 7.31 | 4.77 |
-| katzengeschirr-mit-reflektor-510272 | Katzengeschirr mit Reflektor | CJYD198189804DW | 34.90 | 16.90 | 7.31 | 4.77 |
-| katzengeschirr-mit-reflektor-510272 | Katzengeschirr mit Reflektor | CJYD198189805EV | 34.90 | 16.90 | 7.31 | 4.77 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324909IR | 103.90 | 29.90 | 21.85 | 4.76 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324928BY | 103.90 | 29.90 | 21.85 | 4.76 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324947UF | 103.90 | 29.90 | 21.85 | 4.76 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324966NM | 103.90 | 29.90 | 21.85 | 4.76 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268016PK | 183.90 | 48.90 | 38.65 | 4.76 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268032FU | 183.90 | 48.90 | 38.65 | 4.76 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268048VE | 183.90 | 48.90 | 38.65 | 4.76 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268064LO | 183.90 | 48.90 | 38.65 | 4.76 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268080BY | 183.90 | 48.90 | 38.65 | 4.76 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268096RI | 183.90 | 48.90 | 38.65 | 4.76 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268015OL | 172.90 | 45.90 | 36.40 | 4.75 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268031EV | 172.90 | 45.90 | 36.40 | 4.75 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268047UF | 172.90 | 45.90 | 36.40 | 4.75 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268063KP | 172.90 | 45.90 | 36.40 | 4.75 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268079AZ | 172.90 | 45.90 | 36.40 | 4.75 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268095QJ | 172.90 | 45.90 | 36.40 | 4.75 |
-| hunde-und-katzen-geschirr-im-prinzessinnen-sti-605100 | Hunde- und Katzen-Geschirr im Prinzessinnen-Stil | CJYD230557001AZ | 34.90 | 16.90 | 7.37 | 4.74 |
-| hunde-und-katzen-geschirr-im-prinzessinnen-sti-605100 | Hunde- und Katzen-Geschirr im Prinzessinnen-Stil | CJYD230557002BY | 34.90 | 16.90 | 7.37 | 4.74 |
-| hunde-und-katzen-geschirr-im-prinzessinnen-sti-605100 | Hunde- und Katzen-Geschirr im Prinzessinnen-Stil | CJYD230557003CX | 34.90 | 16.90 | 7.37 | 4.74 |
-| hunde-und-katzen-geschirr-im-prinzessinnen-sti-605100 | Hunde- und Katzen-Geschirr im Prinzessinnen-Stil | CJYD230557004DW | 34.90 | 16.90 | 7.37 | 4.74 |
-| hunde-und-katzen-geschirr-im-prinzessinnen-sti-605100 | Hunde- und Katzen-Geschirr im Prinzessinnen-Stil | CJYD230557005EV | 34.90 | 16.90 | 7.37 | 4.74 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209505EV | 35.90 | 16.90 | 7.58 | 4.74 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209511KP | 35.90 | 16.90 | 7.58 | 4.74 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209517QJ | 35.90 | 16.90 | 7.58 | 4.74 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209523WD | 35.90 | 16.90 | 7.58 | 4.74 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209529CX | 35.90 | 16.90 | 7.58 | 4.74 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-Grey-DC07 | 27.90 | 16.90 | 5.89 | 4.74 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-White-DC07 | 27.90 | 16.90 | 5.89 | 4.74 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375238LO | 35.90 | 16.90 | 7.59 | 4.73 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375242PK | 35.90 | 16.90 | 7.59 | 4.73 |
-| hunde-und-katzen-geschirr-im-prinzessinnen-sti-605100 | Hunde- und Katzen-Geschirr im Prinzessinnen-Stil | CJYD230557006FU | 34.90 | 16.90 | 7.40 | 4.72 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324908HS | 95.90 | 28.90 | 20.31 | 4.72 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324927AZ | 95.90 | 28.90 | 20.31 | 4.72 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324946TG | 95.90 | 28.90 | 20.31 | 4.72 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324965MN | 95.90 | 28.90 | 20.31 | 4.72 |
-| magnetischer-teleskop-picker-mit-oder-ohne-lic-418368 | Magnetischer Teleskop-Picker mit oder ohne Licht | CJSD107953804DW | 35.90 | 16.90 | 7.66 | 4.69 |
 | usb-stick-mit-sprachfunktion-fad2c6 | USB-Stick mit Sprachfunktion | CJXFZNZN00242-black-32GB | 49.90 | 18.90 | 10.63 | 4.69 |
 | katzen-windrad-spielzeug-mit-saugnapf-119104 | Katzen-Windrad-Spielzeug mit Saugnapf | CJMY133095901AZ | 34.90 | 16.90 | 7.46 | 4.68 |
 | katzen-windrad-spielzeug-mit-saugnapf-119104 | Katzen-Windrad-Spielzeug mit Saugnapf | CJMY133095902BY | 34.90 | 16.90 | 7.46 | 4.68 |
@@ -242,31 +38,13 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | katzen-windrad-spielzeug-mit-saugnapf-119104 | Katzen-Windrad-Spielzeug mit Saugnapf | CJMY133095904DW | 34.90 | 16.90 | 7.46 | 4.68 |
 | milchtee-shop-dekorationsaufkleber-fur-glastur-604600 | Milchtee-Shop Dekorationsaufkleber für Glastür | CJJT237800305EV | 36.90 | 16.90 | 7.88 | 4.68 |
 | usb-stick-mit-sprachfunktion-fad2c6 | USB-Stick mit Sprachfunktion | CJXFZNZN00242-white-32GB | 48.90 | 18.90 | 10.46 | 4.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268014NM | 158.90 | 42.90 | 33.99 | 4.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268030DW | 158.90 | 42.90 | 33.99 | 4.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268046TG | 158.90 | 42.90 | 33.99 | 4.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268062JQ | 158.90 | 42.90 | 33.99 | 4.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268078ZA | 158.90 | 42.90 | 33.99 | 4.67 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268094PK | 158.90 | 42.90 | 33.99 | 4.67 |
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999701AZ | 34.90 | 16.90 | 7.49 | 4.66 |
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999705EV | 34.90 | 16.90 | 7.49 | 4.66 |
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999709IR | 34.90 | 16.90 | 7.49 | 4.66 |
-| schubladengriff-im-vogelkafig-design-32ab6b | Schubladengriff im Vogelkäfig-Design | CJJZGJSD00811-2Gold-128 | 33.90 | 16.90 | 7.28 | 4.66 |
-| schubladengriff-im-vogelkafig-design-32ab6b | Schubladengriff im Vogelkäfig-Design | CJJZGJSD00811-2Black-128 | 33.90 | 16.90 | 7.28 | 4.66 |
 | taktisches-katzengeschirr-mit-leine-619000 | Taktisches Katzengeschirr mit Leine | CJYD234379404DW | 35.90 | 16.90 | 7.71 | 4.66 |
 | taktisches-katzengeschirr-mit-leine-619000 | Taktisches Katzengeschirr mit Leine | CJYD234379406FU | 35.90 | 16.90 | 7.71 | 4.66 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362604DW | 35.90 | 16.90 | 7.73 | 4.64 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362608HS | 35.90 | 16.90 | 7.73 | 4.64 |
-| katzen-zugseil-fur-draussen-027584 | Katzen-Zugseil für draussen | CJYD190362612LO | 35.90 | 16.90 | 7.73 | 4.64 |
 | usb-stick-mit-sprachfunktion-fad2c6 | USB-Stick mit Sprachfunktion | CJXFZNZN00242-white-16GB | 47.90 | 18.90 | 10.33 | 4.64 |
 | usb-stick-mit-sprachfunktion-fad2c6 | USB-Stick mit Sprachfunktion | CJXFZNZN00242-black-16GB | 47.90 | 18.90 | 10.33 | 4.64 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375202BY | 35.90 | 16.90 | 7.75 | 4.63 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375206FU | 35.90 | 16.90 | 7.75 | 4.63 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375210JQ | 35.90 | 16.90 | 7.75 | 4.63 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375214NM | 35.90 | 16.90 | 7.75 | 4.63 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375218RI | 35.90 | 16.90 | 7.75 | 4.63 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375222VE | 35.90 | 16.90 | 7.75 | 4.63 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375226ZA | 35.90 | 16.90 | 7.75 | 4.63 |
 | katzen-trinkbrunnen-mit-filterfunktion-689b7d | Katzen-Trinkbrunnen mit Filterfunktion | CJJJCWMY00639-White | 34.90 | 16.90 | 7.56 | 4.62 |
 | milchtee-shop-dekorationsaufkleber-fur-glastur-604600 | Milchtee-Shop Dekorationsaufkleber für Glastür | CJJT237800309IR | 36.90 | 16.90 | 7.99 | 4.62 |
 | milchtee-shop-dekorationsaufkleber-fur-glastur-604600 | Milchtee-Shop Dekorationsaufkleber für Glastür | CJJT237800313MN | 36.90 | 16.90 | 7.99 | 4.62 |
@@ -274,69 +52,19 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | milchtee-shop-dekorationsaufkleber-fur-glastur-604600 | Milchtee-Shop Dekorationsaufkleber für Glastür | CJJT237800321UF | 36.90 | 16.90 | 7.99 | 4.62 |
 | milchtee-shop-dekorationsaufkleber-fur-glastur-604600 | Milchtee-Shop Dekorationsaufkleber für Glastür | CJJT237800325YB | 36.90 | 16.90 | 7.99 | 4.62 |
 | milchtee-shop-dekorationsaufkleber-fur-glastur-604600 | Milchtee-Shop Dekorationsaufkleber für Glastür | CJJT237800329CX | 36.90 | 16.90 | 7.99 | 4.62 |
-| kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916211KP | 63.90 | 21.90 | 13.88 | 4.6 |
 | taktisches-katzengeschirr-mit-leine-619000 | Taktisches Katzengeschirr mit Leine | CJYD234379402BY | 34.90 | 16.90 | 7.58 | 4.6 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375230DW | 36.90 | 16.90 | 8.03 | 4.6 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375234HS | 36.90 | 16.90 | 8.03 | 4.6 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164002BY | 35.90 | 16.90 | 7.84 | 4.58 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164008HS | 35.90 | 16.90 | 7.84 | 4.58 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164014NM | 35.90 | 16.90 | 7.84 | 4.58 |
-| interaktives-katzenspielzeug-mit-fernbedienung-503744 | Interaktives Katzenspielzeug mit Fernbedienung | CJ-CJMY187079006FU | 48.90 | 18.90 | 10.73 | 4.56 |
-| schubladengriff-im-vogelkafig-design-32ab6b | Schubladengriff im Vogelkäfig-Design | GJSD00811-2Black red-128 | 32.90 | 16.90 | 7.22 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268010JQ | 107.90 | 31.90 | 23.68 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268013MN | 149.90 | 40.90 | 32.87 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268026ZA | 107.90 | 31.90 | 23.68 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268029CX | 149.90 | 40.90 | 32.87 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268042PK | 107.90 | 31.90 | 23.68 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268045SH | 149.90 | 40.90 | 32.87 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268058FU | 107.90 | 31.90 | 23.68 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268061IR | 149.90 | 40.90 | 32.87 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268074VE | 107.90 | 31.90 | 23.68 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268077YB | 149.90 | 40.90 | 32.87 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268090LO | 107.90 | 31.90 | 23.68 | 4.56 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268093OL | 149.90 | 40.90 | 32.87 | 4.56 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209506FU | 35.90 | 16.90 | 7.89 | 4.55 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209512LO | 35.90 | 16.90 | 7.89 | 4.55 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209518RI | 35.90 | 16.90 | 7.89 | 4.55 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209524XC | 35.90 | 16.90 | 7.89 | 4.55 |
-| hunde-und-katzengeschirr-set-mit-leine-982336 | Hunde- und Katzengeschirr-Set mit Leine | CJGX111209530DW | 35.90 | 16.90 | 7.89 | 4.55 |
 | multifunktionales-bauchmuskelrad-fur-home-gym-767936 | Multifunktionales Bauchmuskelrad für Home Gym | CJJM106511401AZ | 108.90 | 32.90 | 23.94 | 4.55 |
 | multifunktionales-bauchmuskelrad-fur-home-gym-767936 | Multifunktionales Bauchmuskelrad für Home Gym | CJJM106511402BY | 108.90 | 32.90 | 23.94 | 4.55 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324902BY | 76.90 | 25.90 | 16.91 | 4.55 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324921UF | 76.90 | 25.90 | 16.91 | 4.55 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324940NM | 76.90 | 25.90 | 16.91 | 4.55 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324959GT | 76.90 | 25.90 | 16.91 | 4.55 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967416PK | 78.90 | 25.90 | 17.34 | 4.55 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967424XC | 78.90 | 25.90 | 17.34 | 4.55 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967432FU | 78.90 | 25.90 | 17.34 | 4.55 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268011KP | 116.90 | 33.90 | 25.78 | 4.53 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268027AZ | 116.90 | 33.90 | 25.78 | 4.53 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268043QJ | 116.90 | 33.90 | 25.78 | 4.53 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268059GT | 116.90 | 33.90 | 25.78 | 4.53 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268075WD | 116.90 | 33.90 | 25.78 | 4.53 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268091MN | 116.90 | 33.90 | 25.78 | 4.53 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324910JQ | 120.90 | 34.90 | 26.74 | 4.52 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324929CX | 120.90 | 34.90 | 26.74 | 4.52 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324948VE | 120.90 | 34.90 | 26.74 | 4.52 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324967OL | 120.90 | 34.90 | 26.74 | 4.52 |
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999702BY | 35.90 | 16.90 | 7.96 | 4.51 |
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999706FU | 35.90 | 16.90 | 7.96 | 4.51 |
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999710JQ | 35.90 | 16.90 | 7.96 | 4.51 |
 | schraubenausdreher-set-124428 | Schraubenausdreher-Set | JZGJSD00513-Q6 pic a set | 33.90 | 16.90 | 7.52 | 4.51 |
 | taktisches-katzengeschirr-mit-leine-619000 | Taktisches Katzengeschirr mit Leine | CJYD234379408HS | 36.90 | 16.90 | 8.19 | 4.51 |
 | uv-hartender-epoxykleber-10-g-bis-100-g-9fe420 | UV-Härtender Epoxykleber – 10 g bis 100 g | ZGJSD00486-Black Set-25g | 70.90 | 23.90 | 15.72 | 4.51 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268009IR | 85.90 | 27.90 | 19.06 | 4.51 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268025YB | 85.90 | 27.90 | 19.06 | 4.51 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268041OL | 85.90 | 27.90 | 19.06 | 4.51 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268057EV | 85.90 | 27.90 | 19.06 | 4.51 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268073UF | 85.90 | 27.90 | 19.06 | 4.51 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268089KP | 85.90 | 27.90 | 19.06 | 4.51 |
-| transparente-pvc-schneidmatte-1-m-296cb3 | Transparente PVC Schneidmatte – 1 m² | CJJZGJSD00634-A5 | 35.90 | 16.90 | 7.98 | 4.5 |
 | mini-projektor-schreibtischlampe-mit-sternenhi-635400 | Mini Projektor Schreibtischlampe mit Sternenhimmel | CJJT294813609IR | 50.90 | 19.90 | 11.39 | 4.47 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324906FU | 60.90 | 21.90 | 13.63 | 4.47 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324925YB | 60.90 | 21.90 | 13.63 | 4.47 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324944RI | 60.90 | 21.90 | 13.63 | 4.47 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324963KP | 60.90 | 21.90 | 13.63 | 4.47 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Grey-XS | 34.90 | 16.90 | 7.80 | 4.47 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Beige-XS | 34.90 | 16.90 | 7.80 | 4.47 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Pink-XS | 34.90 | 16.90 | 7.80 | 4.47 |
@@ -346,33 +74,14 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Black-XS | 34.90 | 16.90 | 7.80 | 4.47 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Orange-XS | 34.90 | 16.90 | 7.80 | 4.47 |
 | katzenspielzeug-mit-feder-und-bissfestem-halsb-c557f1 | Katzenspielzeug mit Feder und Bissfestem Halsband | JJJCWMY01717-Transparent | 34.90 | 16.90 | 7.83 | 4.46 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324907GT | 76.90 | 25.90 | 17.24 | 4.46 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324926ZA | 76.90 | 25.90 | 17.24 | 4.46 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324945SH | 76.90 | 25.90 | 17.24 | 4.46 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324964LO | 76.90 | 25.90 | 17.24 | 4.46 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967415OL | 71.90 | 24.90 | 16.14 | 4.45 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967423WD | 71.90 | 24.90 | 16.14 | 4.45 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967431EV | 71.90 | 24.90 | 16.14 | 4.45 |
-| magnetischer-teleskop-picker-mit-oder-ohne-lic-418368 | Magnetischer Teleskop-Picker mit oder ohne Licht | CJSD107953803CX | 32.90 | 16.90 | 7.41 | 4.44 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324919SH | 68.90 | 23.90 | 15.51 | 4.44 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324905EV | 52.90 | 20.90 | 11.91 | 4.44 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324938LO | 68.90 | 23.90 | 15.51 | 4.44 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324924XC | 52.90 | 20.90 | 11.91 | 4.44 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324957EV | 68.90 | 23.90 | 15.51 | 4.44 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324943QJ | 52.90 | 20.90 | 11.91 | 4.44 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324976XC | 68.90 | 23.90 | 15.51 | 4.44 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324962JQ | 52.90 | 20.90 | 11.91 | 4.44 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906401AZ | 58.90 | 21.90 | 13.27 | 4.44 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906409IR | 58.90 | 21.90 | 13.27 | 4.44 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906417QJ | 58.90 | 21.90 | 13.27 | 4.44 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906425YB | 58.90 | 21.90 | 13.27 | 4.44 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906433GT | 58.90 | 21.90 | 13.27 | 4.44 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268012LO | 130.90 | 37.90 | 29.50 | 4.44 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268028BY | 130.90 | 37.90 | 29.50 | 4.44 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268044RI | 130.90 | 37.90 | 29.50 | 4.44 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268060HS | 130.90 | 37.90 | 29.50 | 4.44 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268076XC | 130.90 | 37.90 | 29.50 | 4.44 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268092NM | 130.90 | 37.90 | 29.50 | 4.44 |
 | komfort-geschirr-fur-katzen-und-hunde-704768 | Komfort Geschirr für Katzen und Hunde | CJGX114665201AZ | 34.90 | 16.90 | 7.87 | 4.43 |
 | komfort-geschirr-fur-katzen-und-hunde-704768 | Komfort Geschirr für Katzen und Hunde | CJGX114665207GT | 34.90 | 16.90 | 7.87 | 4.43 |
 | komfort-geschirr-fur-katzen-und-hunde-704768 | Komfort Geschirr für Katzen und Hunde | CJGX114665213MN | 34.90 | 16.90 | 7.87 | 4.43 |
@@ -381,12 +90,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | komfort-geschirr-fur-katzen-und-hunde-704768 | Komfort Geschirr für Katzen und Hunde | CJGX114665231EV | 34.90 | 16.90 | 7.87 | 4.43 |
 | usb-stick-mit-sprachfunktion-fad2c6 | USB-Stick mit Sprachfunktion | CJXFZNZN00242-white-8GB | 43.90 | 17.90 | 9.90 | 4.43 |
 | usb-stick-mit-sprachfunktion-fad2c6 | USB-Stick mit Sprachfunktion | CJXFZNZN00242-black-8GB | 43.90 | 17.90 | 9.90 | 4.43 |
-| regenkette-aus-kupfer-aluminium-legierung-605800 | Regenkette aus Kupfer-Aluminium-Legierung | CJYD282790802BY | 168.90 | 47.90 | 38.27 | 4.41 |
-| regenkette-aus-kupfer-aluminium-legierung-605800 | Regenkette aus Kupfer-Aluminium-Legierung | CJYD282790806FU | 168.90 | 47.90 | 38.27 | 4.41 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324904DW | 95.90 | 29.90 | 21.78 | 4.4 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324923WD | 95.90 | 29.90 | 21.78 | 4.4 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324942PK | 95.90 | 29.90 | 21.78 | 4.4 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324961IR | 95.90 | 29.90 | 21.78 | 4.4 |
 | hunde-und-katzenhalskrause-21151e | Hunde- und Katzenhalskrause | CJJJCWGY02034-Random-XS | 34.90 | 16.90 | 7.96 | 4.38 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Grey-S | 34.90 | 16.90 | 7.97 | 4.38 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Pink-S | 34.90 | 16.90 | 7.97 | 4.38 |
@@ -397,20 +100,7 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Black-S | 34.90 | 16.90 | 7.97 | 4.38 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Orange-S | 34.90 | 16.90 | 7.97 | 4.38 |
 | multifunktionsschere-455788 | Multifunktionsschere | ZGJSD00754-As shown-3PCS | 43.90 | 18.90 | 10.04 | 4.37 |
-| ohrkorrektur-sticker-611201 | Ohrkorrektur-Sticker | CJMJ239988203CX | 46.90 | 18.90 | 10.74 | 4.37 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324916PK | 154.90 | 44.90 | 35.48 | 4.37 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324935IR | 154.90 | 44.90 | 35.48 | 4.37 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324954BY | 154.90 | 44.90 | 35.48 | 4.37 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324973UF | 154.90 | 44.90 | 35.48 | 4.37 |
 | zinklegierungs-haken-entkoppler-9-5-m-9c3363 | Zinklegierungs-Haken-Entkoppler 9,5 m | JZGJSD00605-Silver  2pcs | 33.90 | 16.90 | 7.76 | 4.37 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324903CX | 83.90 | 27.90 | 19.26 | 4.36 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324914NM | 120.90 | 35.90 | 27.72 | 4.36 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324922VE | 83.90 | 27.90 | 19.26 | 4.36 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324933GT | 120.90 | 35.90 | 27.72 | 4.36 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324941OL | 83.90 | 27.90 | 19.26 | 4.36 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324952ZA | 120.90 | 35.90 | 27.72 | 4.36 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324960HS | 83.90 | 27.90 | 19.26 | 4.36 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324971SH | 120.90 | 35.90 | 27.72 | 4.36 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967408HS | 66.90 | 23.90 | 15.35 | 4.36 |
 | weiches-wildleder-katzenhalsband-mit-leine-876416 | Weiches Wildleder-Katzenhalsband mit Leine | CJMY119026401AZ | 34.90 | 16.90 | 8.01 | 4.36 |
 | weiches-wildleder-katzenhalsband-mit-leine-876416 | Weiches Wildleder-Katzenhalsband mit Leine | CJMY119026405EV | 34.90 | 16.90 | 8.01 | 4.36 |
@@ -423,18 +113,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | komfort-geschirr-fur-katzen-und-hunde-704768 | Komfort Geschirr für Katzen und Hunde | CJGX114665226ZA | 34.90 | 16.90 | 8.03 | 4.35 |
 | komfort-geschirr-fur-katzen-und-hunde-704768 | Komfort Geschirr für Katzen und Hunde | CJGX114665232FU | 34.90 | 16.90 | 8.03 | 4.35 |
 | uv-hartender-epoxykleber-10-g-bis-100-g-9fe420 | UV-Härtender Epoxykleber – 10 g bis 100 g | CJJZGJSD00486-Black-25g | 33.90 | 16.90 | 7.79 | 4.35 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324912LO | 80.90 | 26.90 | 18.62 | 4.34 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324931EV | 80.90 | 26.90 | 18.62 | 4.34 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324950XC | 80.90 | 26.90 | 18.62 | 4.34 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324969QJ | 80.90 | 26.90 | 18.62 | 4.34 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324913MN | 107.90 | 33.90 | 24.94 | 4.33 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324932FU | 107.90 | 33.90 | 24.94 | 4.33 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324951YB | 107.90 | 33.90 | 24.94 | 4.33 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324970RI | 107.90 | 33.90 | 24.94 | 4.33 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324915OL | 135.90 | 39.90 | 31.52 | 4.31 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324934HS | 135.90 | 39.90 | 31.52 | 4.31 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324953AZ | 135.90 | 39.90 | 31.52 | 4.31 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324972TG | 135.90 | 39.90 | 31.52 | 4.31 |
 | zugseil-fur-kleine-hunde-und-katzen-970816 | Zugseil für kleine Hunde und Katzen | CJGX111754202BY | 34.90 | 16.90 | 8.09 | 4.31 |
 | zugseil-fur-kleine-hunde-und-katzen-970816 | Zugseil für kleine Hunde und Katzen | CJGX111754204DW | 34.90 | 16.90 | 8.09 | 4.31 |
 | zugseil-fur-kleine-hunde-und-katzen-970816 | Zugseil für kleine Hunde und Katzen | CJGX111754206FU | 34.90 | 16.90 | 8.09 | 4.31 |
@@ -452,9 +130,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | wabi-sabi-wandbild-mid-century-modern-stil-638700 | Wabi-Sabi Wandbild – Mid-Century Modern Stil | CJJT317276429CX | 96.90 | 30.90 | 22.51 | 4.3 |
 | wabi-sabi-wandbild-mid-century-modern-stil-638700 | Wabi-Sabi Wandbild – Mid-Century Modern Stil | CJJT317276433GT | 96.90 | 30.90 | 22.51 | 4.3 |
 | wabi-sabi-wandbild-mid-century-modern-stil-638700 | Wabi-Sabi Wandbild – Mid-Century Modern Stil | CJJT317276437KP | 96.90 | 30.90 | 22.51 | 4.3 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164003CX | 35.90 | 16.90 | 8.36 | 4.29 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164009IR | 35.90 | 16.90 | 8.36 | 4.29 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164015OL | 35.90 | 16.90 | 8.36 | 4.29 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | JJCWYC00113-Light Blue-M | 34.90 | 16.90 | 8.13 | 4.29 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Orange-M | 34.90 | 16.90 | 8.13 | 4.29 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Red-M | 34.90 | 16.90 | 8.13 | 4.29 |
@@ -463,12 +138,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Beige-M | 34.90 | 16.90 | 8.13 | 4.29 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Black-M | 34.90 | 16.90 | 8.13 | 4.29 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Pink-M | 34.90 | 16.90 | 8.13 | 4.29 |
-| polierscheibe-aus-feiner-wolle-348736 | Polierscheibe aus feiner Wolle | CJSD103003503CX | 25.90 | 16.90 | 6.05 | 4.28 |
-| polierscheibe-aus-feiner-wolle-348736 | Polierscheibe aus feiner Wolle | CJSD103003501AZ | 24.90 | 16.90 | 5.83 | 4.27 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324901AZ | 43.90 | 18.90 | 10.27 | 4.27 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324920TG | 43.90 | 18.90 | 10.27 | 4.27 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324939MN | 43.90 | 18.90 | 10.27 | 4.27 |
-| sitzkissenbezug-aus-weichem-samt-613300 | Sitzkissenbezug aus weichem Samt | CJYD318324958FU | 43.90 | 18.90 | 10.27 | 4.27 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967414NM | 63.90 | 23.90 | 14.95 | 4.27 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967422VE | 63.90 | 23.90 | 14.95 | 4.27 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967430DW | 63.90 | 23.90 | 14.95 | 4.27 |
@@ -485,7 +154,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | wasserdichte-glitzer-matte-lidschatten-palette-773120 | Wasserdichte Glitzer-Matte Lidschatten-Palette | CJYY138099103CX | 67.90 | 24.90 | 15.98 | 4.25 |
 | hunde-und-katzenhalskrause-21151e | Hunde- und Katzenhalskrause | CJJJCWGY02034-Pink-XS | 34.90 | 16.90 | 8.26 | 4.23 |
 | hunde-und-katzenhalskrause-21151e | Hunde- und Katzenhalskrause | CJJJCWGY02034-Blue-XS | 34.90 | 16.90 | 8.26 | 4.23 |
-| transparente-pvc-schneidmatte-1-m-296cb3 | Transparente PVC Schneidmatte – 1 m² | CJJZGJSD00634-15x15cm | 28.90 | 16.90 | 6.84 | 4.23 |
 | hunde-und-katzen-geschirr-mit-leine-bb0eeb | Hunde- und Katzen-Geschirr mit Leine | CJJJCWGY01712-Orange-XS | 34.90 | 16.90 | 8.29 | 4.21 |
 | hunde-und-katzen-geschirr-mit-leine-bb0eeb | Hunde- und Katzen-Geschirr mit Leine | CJJJCWGY01712-Pink-XS | 34.90 | 16.90 | 8.29 | 4.21 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | JJCWYC00113-Light Blue-L | 34.90 | 16.90 | 8.29 | 4.21 |
@@ -527,13 +195,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967413MN | 56.90 | 21.90 | 13.76 | 4.14 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967421UF | 56.90 | 21.90 | 13.76 | 4.14 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967429CX | 56.90 | 21.90 | 13.76 | 4.14 |
-| weihnachtsbaum-schutzhulle-898048 | Weihnachtsbaum-Schutzhülle | CJYD191047012LO | 210.90 | 63.90 | 50.98 | 4.14 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268002BY | 54.90 | 21.90 | 13.25 | 4.14 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268018RI | 54.90 | 21.90 | 13.25 | 4.14 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268034HS | 54.90 | 21.90 | 13.25 | 4.14 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268050XC | 54.90 | 21.90 | 13.25 | 4.14 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268066NM | 54.90 | 21.90 | 13.25 | 4.14 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268082DW | 54.90 | 21.90 | 13.25 | 4.14 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Grey-XL | 34.90 | 16.90 | 8.46 | 4.13 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Black-XL | 34.90 | 16.90 | 8.46 | 4.13 |
 | verstellbare-zugleine-fur-katzen-1f1e68 | Verstellbare Zugleine für Katzen | CJJJCWYC00113-Beige-XL | 34.90 | 16.90 | 8.46 | 4.13 |
@@ -549,8 +210,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | herrenuhr-executive-business-quarz | Herrenuhr «Executive» – Business Quarz | CJSY291459604DW | 39.90 | 17.90 | 9.70 | 4.11 |
 | herrenuhr-executive-business-quarz | Herrenuhr «Executive» – Business Quarz | CJSY291459605EV | 39.90 | 17.90 | 9.70 | 4.11 |
 | herrenuhr-executive-business-quarz | Herrenuhr «Executive» – Business Quarz | CJSY291459606FU | 39.90 | 17.90 | 9.70 | 4.11 |
-| katzen-spielzeug-mit-futterspender-190208 | Katzen-Spielzeug mit Futterspender | CJMY103886001AZ | 34.90 | 16.90 | 8.50 | 4.11 |
-| katzen-spielzeug-mit-futterspender-190208 | Katzen-Spielzeug mit Futterspender | CJMY103886003CX | 34.90 | 16.90 | 8.50 | 4.11 |
 | tragbare-hundeschussel-schwimmfahig-spritzfest-105705 | Tragbare Hundeschüssel, schwimmfähig, spritzfest | CJJJCWMY01163-A Grey | 68.90 | 24.90 | 16.76 | 4.11 |
 | tragbare-hundeschussel-schwimmfahig-spritzfest-105705 | Tragbare Hundeschüssel, schwimmfähig, spritzfest | CJJJCWMY01163-A Blue | 68.90 | 24.90 | 16.76 | 4.11 |
 | tragbare-hundeschussel-schwimmfahig-spritzfest-105705 | Tragbare Hundeschüssel, schwimmfähig, spritzfest | CJJJCWMY01163-Green | 68.90 | 24.90 | 16.76 | 4.11 |
@@ -573,7 +232,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999703CX | 35.90 | 16.90 | 8.79 | 4.08 |
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999707GT | 35.90 | 16.90 | 8.79 | 4.08 |
 | komfortables-reflektierendes-geschirrset-fur-k-604544 | Komfortables, reflektierendes Geschirrset für Katz | CJGX108999711KP | 35.90 | 16.90 | 8.79 | 4.08 |
-| polierscheibe-aus-feiner-wolle-348736 | Polierscheibe aus feiner Wolle | CJSD103003504DW | 24.90 | 16.90 | 6.10 | 4.08 |
 | keramik-vase-set-3-stuck-glasiert-624100 | Keramik-Vase Set – 3 Stück, glasiert | CJJT299307204DW | 44.90 | 19.90 | 11.06 | 4.06 |
 | sofabedeckung-pflanzenmuster-180x260cm-637600 | Sofabedeckung Pflanzenmuster, 180x260cm | CJYD327531306FU | 212.90 | 64.90 | 52.41 | 4.06 |
 | sofabedeckung-pflanzenmuster-180x260cm-637600 | Sofabedeckung Pflanzenmuster, 180x260cm | CJYD327531316PK | 212.90 | 64.90 | 52.41 | 4.06 |
@@ -582,7 +240,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | katzengeschirr-im-westen-stil-983488 | Katzengeschirr im Westen-Stil | CJGX117372108HS | 35.90 | 16.90 | 8.86 | 4.05 |
 | katzengeschirr-im-westen-stil-983488 | Katzengeschirr im Westen-Stil | CJGX117372111KP | 35.90 | 16.90 | 8.86 | 4.05 |
 | katzengeschirr-im-westen-stil-983488 | Katzengeschirr im Westen-Stil | CJGX117372114NM | 35.90 | 16.90 | 8.86 | 4.05 |
-| polierscheibe-aus-feiner-wolle-348736 | Polierscheibe aus feiner Wolle | CJSD103003502BY | 23.90 | 16.90 | 5.90 | 4.05 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906402BY | 75.90 | 26.90 | 18.74 | 4.05 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906410JQ | 75.90 | 26.90 | 18.74 | 4.05 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906418RI | 75.90 | 26.90 | 18.74 | 4.05 |
@@ -607,23 +264,8 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | komfort-geschirr-fur-katzen-und-hunde-704768 | Komfort Geschirr für Katzen und Hunde | CJGX114665236JQ | 34.90 | 16.90 | 8.68 | 4.02 |
 | sofabedeckung-pflanzenmuster-180x260cm-637600 | Sofabedeckung Pflanzenmuster, 180x260cm | CJYD327531305EV | 187.90 | 57.90 | 46.74 | 4.02 |
 | sofabedeckung-pflanzenmuster-180x260cm-637600 | Sofabedeckung Pflanzenmuster, 180x260cm | CJYD327531315OL | 187.90 | 57.90 | 46.74 | 4.02 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268001AZ | 47.90 | 20.90 | 11.91 | 4.02 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268017QJ | 47.90 | 20.90 | 11.91 | 4.02 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268033GT | 47.90 | 20.90 | 11.91 | 4.02 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268049WD | 47.90 | 20.90 | 11.91 | 4.02 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268065MN | 47.90 | 20.90 | 11.91 | 4.02 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268081CX | 47.90 | 20.90 | 11.91 | 4.02 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-Black-DC05 | 22.90 | 16.90 | 5.71 | 4.01 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-Grey-DC05 | 22.90 | 16.90 | 5.71 | 4.01 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-White-DC05 | 22.90 | 16.90 | 5.71 | 4.01 |
 | sport-knieschoner-rutschfest-099072 | Sport-Knieschoner rutschfest | CJJM111835709IR | 35.90 | 17.90 | 8.95 | 4.01 |
 | sport-knieschoner-rutschfest-099072 | Sport-Knieschoner rutschfest | CJJM111835710JQ | 35.90 | 17.90 | 8.95 | 4.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268008HS | 60.90 | 23.90 | 15.20 | 4.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268024XC | 60.90 | 23.90 | 15.20 | 4.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268040NM | 60.90 | 23.90 | 15.20 | 4.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268056DW | 60.90 | 23.90 | 15.20 | 4.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268072TG | 60.90 | 23.90 | 15.20 | 4.01 |
-| weisser-einzigartig-geformter-winterplusch-sof-606800 | Weisser, einzigartig geformter Winterplüsch-Sofaki | CJYD327268088JQ | 60.90 | 23.90 | 15.20 | 4.01 |
 | kreatives-blumen-bausteinmodell-phalaenopsis-178752 | Kreatives Blumen-Bausteinmodell Phalaenopsis | CJJM124207502BY | 80.90 | 28.90 | 20.21 | 4.0 |
 | kreatives-blumen-bausteinmodell-phalaenopsis-178752 | Kreatives Blumen-Bausteinmodell Phalaenopsis | CJJM124207503CX | 80.90 | 28.90 | 20.21 | 4.0 |
 | kreatives-blumen-bausteinmodell-phalaenopsis-178752 | Kreatives Blumen-Bausteinmodell Phalaenopsis | CJJM124207504DW | 80.90 | 28.90 | 20.21 | 4.0 |
@@ -639,11 +281,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | mini-projektor-schreibtischlampe-mit-sternenhi-635400 | Mini Projektor Schreibtischlampe mit Sternenhimmel | CJJT294813602BY | 50.90 | 20.90 | 12.80 | 3.98 |
 | sofabedeckung-pflanzenmuster-180x260cm-637600 | Sofabedeckung Pflanzenmuster, 180x260cm | CJYD327531302BY | 119.90 | 38.90 | 30.20 | 3.97 |
 | sofabedeckung-pflanzenmuster-180x260cm-637600 | Sofabedeckung Pflanzenmuster, 180x260cm | CJYD327531312LO | 119.90 | 38.90 | 30.20 | 3.97 |
-| kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916206FU | 63.90 | 24.90 | 16.17 | 3.95 |
-| magnetischer-teleskop-picker-mit-oder-ohne-lic-418368 | Magnetischer Teleskop-Picker mit oder ohne Licht | CJSD107953802BY | 27.90 | 16.90 | 7.06 | 3.95 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375203CX | 41.90 | 18.90 | 10.61 | 3.95 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375207GT | 41.90 | 18.90 | 10.61 | 3.95 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375211KP | 41.90 | 18.90 | 10.61 | 3.95 |
 | hunde-schwimmweste-fur-den-alltag-603800 | Hunde-Schwimmweste für den Alltag | CJYD307592004DW | 39.90 | 18.90 | 10.16 | 3.93 |
 | sport-knieschoner-rutschfest-099072 | Sport-Knieschoner rutschfest | CJJM111835701AZ | 34.90 | 16.90 | 8.87 | 3.93 |
 | sport-knieschoner-rutschfest-099072 | Sport-Knieschoner rutschfest | CJJM111835702BY | 34.90 | 16.90 | 8.87 | 3.93 |
@@ -661,8 +298,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | katzengeschirr-im-westen-stil-983488 | Katzengeschirr im Westen-Stil | CJGX117372109IR | 36.90 | 17.90 | 9.45 | 3.9 |
 | katzengeschirr-im-westen-stil-983488 | Katzengeschirr im Westen-Stil | CJGX117372112LO | 36.90 | 17.90 | 9.45 | 3.9 |
 | katzengeschirr-im-westen-stil-983488 | Katzengeschirr im Westen-Stil | CJGX117372115OL | 36.90 | 17.90 | 9.45 | 3.9 |
-| schubladengriff-im-vogelkafig-design-32ab6b | Schubladengriff im Vogelkäfig-Design | CJJZGJSD00811-Gold-1 | 23.90 | 16.90 | 6.13 | 3.9 |
-| schubladengriff-im-vogelkafig-design-32ab6b | Schubladengriff im Vogelkäfig-Design | CJJZGJSD00811-Black-1 | 23.90 | 16.90 | 6.13 | 3.9 |
 | keramik-kaffeetasse-mit-untertasse-635000 | Keramik-Kaffeetasse mit Untertasse | CJYD298225001AZ | 66.90 | 25.90 | 17.22 | 3.89 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967412LO | 48.90 | 20.90 | 12.56 | 3.89 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967420TG | 48.90 | 20.90 | 12.56 | 3.89 |
@@ -672,9 +307,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967405EV | 47.90 | 20.90 | 12.36 | 3.88 |
 | maitreya-buddha-statue-auf-goldkrote-618500 | Maitreya Buddha Statue auf Goldkröte | CJJT226243502BY | 70.90 | 26.90 | 18.34 | 3.87 |
 | maitreya-buddha-statue-auf-goldkrote-618500 | Maitreya Buddha Statue auf Goldkröte | CJJT226243505EV | 70.90 | 26.90 | 18.34 | 3.87 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-Black-DC03 | 21.90 | 16.90 | 5.67 | 3.86 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-Grey-DC03 | 21.90 | 16.90 | 5.67 | 3.86 |
-| kabelhalter-fur-den-schreibtisch-769a50 | Kabelhalter für den Schreibtisch | CJJZGJSD00566-White-DC03 | 21.90 | 16.90 | 5.67 | 3.86 |
 | kunstliche-nagel-katzenpfote-627400 | Künstliche Nägel Katzenpfote | CJYD207669301AZ | 39.90 | 18.90 | 10.33 | 3.86 |
 | kunstliche-nagel-katzenpfote-627400 | Künstliche Nägel Katzenpfote | CJYD207669302BY | 39.90 | 18.90 | 10.33 | 3.86 |
 | kunstliche-nagel-katzenpfote-627400 | Künstliche Nägel Katzenpfote | CJYD207669303CX | 39.90 | 18.90 | 10.33 | 3.86 |
@@ -685,33 +317,21 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | multifunktionsschere-455788 | Multifunktionsschere | ZGJSD00754-As shown-2PCS | 30.90 | 17.90 | 8.02 | 3.85 |
 | pet-circle-halskrause-fur-hunde-katzen-b51c08 | Pet Circle Halskrause für Hunde & Katzen | CJJJCWGY00428-L-Brown | 35.90 | 17.90 | 9.32 | 3.85 |
 | usb-c-7-in-1-dock-mit-hdmi-ausgang-und-kabeltr-612700 | USB-C 7-in-1 Dock mit HDMI-Ausgang und Kabeltrennu | CJSJ216635611KP | 38.90 | 18.90 | 10.10 | 3.85 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375204DW | 42.90 | 19.90 | 11.14 | 3.85 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375208HS | 42.90 | 19.90 | 11.14 | 3.85 |
-| verstellbares-brustgeschirr-fur-katzen-und-kan-769344 | Verstellbares Brustgeschirr für Katzen und Kaninch | CJGX166375212LO | 42.90 | 19.90 | 11.14 | 3.85 |
 | mini-projektor-schreibtischlampe-mit-sternenhi-635400 | Mini Projektor Schreibtischlampe mit Sternenhimmel | CJJT294813603CX | 51.90 | 21.90 | 13.51 | 3.84 |
 | pet-circle-halskrause-fur-hunde-katzen-b51c08 | Pet Circle Halskrause für Hunde & Katzen | CJJJCWGY00428-XL-Brown | 36.90 | 17.90 | 9.60 | 3.84 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164004DW | 35.90 | 17.90 | 9.36 | 3.84 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164010JQ | 35.90 | 17.90 | 9.36 | 3.84 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164016PK | 35.90 | 17.90 | 9.36 | 3.84 |
 | taktisches-katzengeschirr-mit-leine-619000 | Taktisches Katzengeschirr mit Leine | CJYD234379403CX | 37.90 | 18.90 | 9.99 | 3.79 |
 | weinkuhler-set-mit-dekanter-und-glasern-625500 | Weinkühler-Set mit Dekanter und Gläsern | CJCF218241803CX | 120.90 | 39.90 | 31.87 | 3.79 |
 | mobile-ssd-fur-direkte-smartphone-verbindung-602100 | Mobile SSD für direkte Smartphone-Verbindung | CJYD234252502BY | 127.90 | 42.90 | 33.81 | 3.78 |
 | pet-circle-halskrause-fur-hunde-katzen-b51c08 | Pet Circle Halskrause für Hunde & Katzen | CJJJCWGY00428-M-Brown | 34.90 | 17.90 | 9.23 | 3.78 |
-| transparente-pvc-schneidmatte-1-m-296cb3 | Transparente PVC Schneidmatte – 1 m² | CJJZGJSD00634-15x10cm | 24.90 | 16.90 | 6.58 | 3.78 |
 | taktisches-katzengeschirr-mit-leine-619000 | Taktisches Katzengeschirr mit Leine | CJYD234379405EV | 37.90 | 18.90 | 10.06 | 3.77 |
 | taktisches-katzengeschirr-mit-leine-619000 | Taktisches Katzengeschirr mit Leine | CJYD234379407GT | 37.90 | 18.90 | 10.06 | 3.77 |
-| robustes-prazisions-rollmassband-fur-holzbearb-b2d115 | Robustes Präzisions-Rollmassband für Holzbearbeitu | CJJZGJSD02055-5M | 40.90 | 18.90 | 10.89 | 3.76 |
 | tragbare-hundeschussel-schwimmfahig-spritzfest-105705 | Tragbare Hundeschüssel, schwimmfähig, spritzfest | CJJJCWMY01163-White | 72.90 | 27.90 | 19.44 | 3.75 |
 | uv-hartender-epoxykleber-10-g-bis-100-g-9fe420 | UV-Härtender Epoxykleber – 10 g bis 100 g | CJJZGJSD00486-Black-10g | 25.90 | 16.90 | 6.92 | 3.74 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164005EV | 36.90 | 17.90 | 9.89 | 3.73 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164011KP | 36.90 | 17.90 | 9.89 | 3.73 |
-| reflektierendes-katzengeschirr-mit-zugseil-976896 | Reflektierendes Katzengeschirr mit Zugseil | CJYD177164017QJ | 36.90 | 17.90 | 9.89 | 3.73 |
 | tragbare-hundeschussel-schwimmfahig-spritzfest-105705 | Tragbare Hundeschüssel, schwimmfähig, spritzfest | CJJJCWMY01163-Pink | 71.90 | 27.90 | 19.26 | 3.73 |
 | tragbare-hundeschussel-schwimmfahig-spritzfest-105705 | Tragbare Hundeschüssel, schwimmfähig, spritzfest | CJJJCWMY01163-Grey | 71.90 | 27.90 | 19.26 | 3.73 |
 | hundehalsband-fur-mittlere-und-grosse-hunde-b1582e | Hundehalsband für mittlere und grosse Hunde | CJJJCWGX00509-Blue-L | 33.90 | 17.90 | 9.12 | 3.72 |
 | hundehalsband-fur-mittlere-und-grosse-hunde-b1582e | Hundehalsband für mittlere und grosse Hunde | CJJJCWGX00509-Red-L | 33.90 | 17.90 | 9.12 | 3.72 |
 | hundehalsband-fur-mittlere-und-grosse-hunde-b1582e | Hundehalsband für mittlere und grosse Hunde | CJJJCWGX00509-Black-L | 33.90 | 17.90 | 9.12 | 3.72 |
-| mobelgriff-mit-transparentem-kristall-cc3663 | Möbelgriff mit transparentem Kristall | CJJZGJSD00555-718D-L | 20.90 | 16.90 | 5.62 | 3.72 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | JJJFCL00155-White-1.8x2m | 61.90 | 24.90 | 16.69 | 3.71 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | JJJJFCL00155-Gray-1.8x2m | 61.90 | 24.90 | 16.69 | 3.71 |
 | outdoor-rucksack-fur-bergsteigen-reisen-cb3d0f | Outdoor Rucksack für Bergsteigen & Reisen | CJYDYDYD00274-Green | 59.90 | 24.90 | 16.14 | 3.71 |
@@ -723,7 +343,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | rollender-katzen-teaserball-741568 | Rollender Katzen-Teaserball | CJMY196547503CX | 56.90 | 23.90 | 15.33 | 3.71 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796923WD | 78.90 | 29.90 | 21.33 | 3.7 |
 | ratschenschlussel-verstellbar-061d2f | Ratschenschlüssel verstellbar | CJJZGJSD00830-B 10inch | 70.90 | 27.90 | 19.24 | 3.69 |
-| transparente-pvc-schneidmatte-1-m-296cb3 | Transparente PVC Schneidmatte – 1 m² | CJJZGJSD00634-10x10cm | 23.90 | 16.90 | 6.50 | 3.68 |
 | usb-c-7-in-1-dock-mit-hdmi-ausgang-und-kabeltr-612700 | USB-C 7-in-1 Dock mit HDMI-Ausgang und Kabeltrennu | CJSJ216635605EV | 38.90 | 18.90 | 10.56 | 3.68 |
 | wimpernwelle-set-6bf12f | Wimpernwelle Set | JBJHZJJ00038-4pcs-Silver | 112.90 | 38.90 | 30.67 | 3.68 |
 | keramik-geschirr-set-handbemalt-605400 | Keramik Geschirr-Set handbemalt | CJCJ310618506FU | 67.90 | 26.90 | 18.48 | 3.67 |
@@ -809,7 +428,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | relaxed-fit-hoodie-cosy-mit-fell-panel-kordelzug | Relaxed-Fit Hoodie «Cosy» – mit Fell-Panel & Korde | CJWY291518125YB | 39.90 | 19.90 | 11.29 | 3.53 |
 | relaxed-fit-hoodie-cosy-mit-fell-panel-kordelzug | Relaxed-Fit Hoodie «Cosy» – mit Fell-Panel & Korde | CJWY291518133GT | 39.90 | 19.90 | 11.29 | 3.53 |
 | relaxed-fit-hoodie-cosy-mit-fell-panel-kordelzug | Relaxed-Fit Hoodie «Cosy» – mit Fell-Panel & Korde | CJWY291518141OL | 39.90 | 19.90 | 11.29 | 3.53 |
-| ohrkorrektur-sticker-611201 | Ohrkorrektur-Sticker | CJMJ239988202BY | 30.90 | 17.90 | 8.77 | 3.52 |
 | sport-smartwatch-mit-herz-und-blutsauerstoffme-671104 | Sport-Smartwatch mit Herz- und Blutsauerstoffmessu | CJZN142766202BY | 45.90 | 21.90 | 13.05 | 3.52 |
 | sport-smartwatch-mit-herz-und-blutsauerstoffme-671104 | Sport-Smartwatch mit Herz- und Blutsauerstoffmessu | CJZN142766203CX | 45.90 | 21.90 | 13.05 | 3.52 |
 | sport-smartwatch-mit-herz-und-blutsauerstoffme-671104 | Sport-Smartwatch mit Herz- und Blutsauerstoffmessu | CJZN142766204DW | 45.90 | 21.90 | 13.05 | 3.52 |
@@ -872,7 +490,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | infrarot-thermometer-schussgerat-2a72b9 | Infrarot-Thermometer Messgerät | XFLPJY00334-DN997 purple | 44.90 | 21.90 | 13.12 | 3.42 |
 | infrarot-thermometer-schussgerat-2a72b9 | Infrarot-Thermometer Messgerät | CJXFLPJY00334-White | 44.90 | 21.90 | 13.12 | 3.42 |
 | leichtgewichtiger-outdoor-reiserucksack-25-l-620200 | Leichtgewichtiger Outdoor-Reiserucksack 25 L | CJYD262553707GT | 75.90 | 30.90 | 22.20 | 3.42 |
-| magnetischer-teleskop-picker-mit-oder-ohne-lic-418368 | Magnetischer Teleskop-Picker mit oder ohne Licht | CJSD107953801AZ | 22.90 | 16.90 | 6.69 | 3.42 |
 | ratschenschlussel-verstellbar-061d2f | Ratschenschlüssel verstellbar | CJJZGJSD00830-A 8inch | 47.90 | 22.90 | 14.02 | 3.42 |
 | mini-projektor-schreibtischlampe-mit-sternenhi-635400 | Mini Projektor Schreibtischlampe mit Sternenhimmel | CJJT294813605EV | 54.90 | 24.90 | 16.08 | 3.41 |
 | strick-cape-aria-solid-poncho-optik | Strick-Cape «Aria» · Solid, Poncho-Optik | CJMY292646901AZ | 39.90 | 19.90 | 11.69 | 3.41 |
@@ -898,7 +515,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | holz-sanduhr-15-minuten-628400 | Holz-Sanduhr 15 Minuten | CJYD225054507GT | 49.90 | 22.90 | 14.77 | 3.38 |
 | intelligenter-fernbedienungs-dimmer-mit-farbwe-623500 | Intelligenter Fernbedienungs-Dimmer mit Farbwechse | CJYD241436009IR | 46.90 | 21.90 | 13.89 | 3.38 |
 | keramik-geschirr-set-handbemalt-605400 | Keramik Geschirr-Set handbemalt | CJCJ310618503CX | 67.90 | 28.90 | 20.11 | 3.38 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | 029-Dark green-Bowl rack | 56.90 | 24.90 | 16.82 | 3.38 |
 | wimpernwelle-set-6bf12f | Wimpernwelle Set | JBJHZJJ00038-1pcs-Silver | 43.90 | 21.90 | 12.97 | 3.38 |
 | hunde-schwimmweste-fur-den-alltag-603800 | Hunde-Schwimmweste für den Alltag | CJYD307592002BY | 39.90 | 19.90 | 11.84 | 3.37 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | JFCL00155-White-1.4x1.5m | 48.90 | 22.90 | 14.51 | 3.37 |
@@ -907,10 +523,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | usb-stick-lippenstift-design-9a6739 | USB-Stick Lippenstift-Design | JJSCCYD00062-Silver-64GB | 51.90 | 23.90 | 15.42 | 3.37 |
 | usb-stick-lippenstift-design-9a6739 | USB-Stick Lippenstift-Design | CJJSCCYD00062-Blue-64GB | 51.90 | 23.90 | 15.42 | 3.37 |
 | katzen-olgemalde-nach-zahlen-932c2c | Malen nach Zahlen – Katze | 01719-Grey-40x50cm Frame | 39.90 | 19.90 | 11.89 | 3.36 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | 1029-Light red-Bowl rack | 56.90 | 25.90 | 16.93 | 3.36 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | 029-Light Blue-Bowl rack | 56.90 | 25.90 | 16.93 | 3.36 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | 29-Light Green-Bowl rack | 56.90 | 25.90 | 16.93 | 3.36 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | WMY01029-White-Bowl rack | 56.90 | 25.90 | 16.93 | 3.36 |
 | magnetische-rennstrecke-mit-auto-68-teile-set-619400 | Magnetische Rennstrecke mit Auto – 68-Teile-Set | CJYD283853801AZ | 112.90 | 41.90 | 33.59 | 3.36 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | JFCL00155-White-1.2x1.5m | 47.90 | 22.90 | 14.26 | 3.36 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | CJJJJFCL00155-White-3x1m | 56.90 | 25.90 | 16.95 | 3.36 |
@@ -919,15 +531,12 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | usb-c-7-in-1-dock-mit-hdmi-ausgang-und-kabeltr-612700 | USB-C 7-in-1 Dock mit HDMI-Ausgang und Kabeltrennu | CJSJ216635606FU | 39.90 | 19.90 | 11.87 | 3.36 |
 | herren-slip-on-sail-canvas-leichte-sohle | Herren-Slip-on «Sail» · Canvas, leichte Sohle | CJNS292170022VE | 49.90 | 22.90 | 14.88 | 3.35 |
 | konturmesslehre-aus-aluminium-3fb034 | Konturmesslehre aus Aluminium | 784-10inch-With Lock-1pc | 52.90 | 23.90 | 15.86 | 3.34 |
-| regenkette-aus-kupfer-aluminium-legierung-605800 | Regenkette aus Kupfer-Aluminium-Legierung | CJYD282790812LO | 182.90 | 67.90 | 54.76 | 3.34 |
-| regenkette-aus-kupfer-aluminium-legierung-605800 | Regenkette aus Kupfer-Aluminium-Legierung | CJYD282790813MN | 182.90 | 67.90 | 54.76 | 3.34 |
 | rollender-katzen-teaserball-741568 | Rollender Katzen-Teaserball | CJMY196547504DW | 37.90 | 22.90 | 11.35 | 3.34 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967403CX | 34.90 | 18.90 | 10.44 | 3.34 |
 | keramik-doppelnapf-fur-katzen-mit-holzrahmen-605200 | Keramik-Doppelnapf für Katzen mit Holzrahmen | CJYD238266202BY | 157.90 | 58.90 | 47.46 | 3.33 |
 | keramik-futternapf-fur-katzen-mit-erhohtem-ran-87cf74 | Keramik Futternapf für Katzen mit erhöhtem Rand | WGY03031-Blue red-Double | 45.90 | 21.90 | 13.79 | 3.33 |
 | live-soundkarte-fur-streaming-homerecording-272768 | Live Soundkarte für Streaming & Homerecording | CJZN122714802BY | 70.90 | 29.90 | 21.32 | 3.33 |
 | mattierende-porenfrei-grundierung-volldeckend-521281 | Mattierende Porenfrei Grundierung, volldeckend, la | CJCZ297299502BY | 36.90 | 21.90 | 11.07 | 3.33 |
-| transparente-pvc-schneidmatte-1-m-296cb3 | Transparente PVC Schneidmatte – 1 m² | CJJZGJSD00634-8x8cm | 20.90 | 16.90 | 6.28 | 3.33 |
 | katzenleine-600700 | Katzenleine | CJYD277297509IR | 79.90 | 32.90 | 24.07 | 3.32 |
 | katzenleine-600700 | Katzenleine | CJYD277297514NM | 79.90 | 32.90 | 24.07 | 3.32 |
 | katzenleine-600700 | Katzenleine | CJYD277297519SH | 79.90 | 32.90 | 24.07 | 3.32 |
@@ -981,7 +590,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | tischlaufer-mit-quasten-und-jacquardmuster-636900 | Tischläufer mit Quasten und Jacquardmuster | CJCF327797009IR | 45.90 | 22.90 | 14.27 | 3.22 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | JFCL00155-White-1.2x1.2m | 42.90 | 21.90 | 13.38 | 3.21 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | JJFCL00155-Gray-1.2x1.2m | 42.90 | 21.90 | 13.38 | 3.21 |
-| regenkette-aus-kupfer-aluminium-legierung-605800 | Regenkette aus Kupfer-Aluminium-Legierung | CJYD282790810JQ | 188.90 | 72.90 | 58.82 | 3.21 |
 | leinen-set-lino-weste-weite-hose | Set «Lino» · Weste + Hose mit geradem Bein | CJLS292534703CX | 59.90 | 26.90 | 18.74 | 3.2 |
 | leinen-set-lino-weste-weite-hose | Set «Lino» · Weste + Hose mit geradem Bein | CJLS292534709IR | 59.90 | 26.90 | 18.74 | 3.2 |
 | leinen-set-lino-weste-weite-hose | Set «Lino» · Weste + Hose mit geradem Bein | CJLS292534715OL | 59.90 | 26.90 | 18.74 | 3.2 |
@@ -996,7 +604,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796920TG | 78.90 | 32.90 | 24.78 | 3.18 |
 | magnetische-rennstrecke-mit-auto-68-teile-set-619400 | Magnetische Rennstrecke mit Auto – 68-Teile-Set | CJYD283853803CX | 75.90 | 31.90 | 23.89 | 3.18 |
 | magnetische-rennstrecke-mit-auto-68-teile-set-619400 | Magnetische Rennstrecke mit Auto – 68-Teile-Set | CJYD283853808HS | 151.90 | 59.90 | 47.73 | 3.18 |
-| magnetischer-teleskop-picker-mit-oder-ohne-lic-418368 | Magnetischer Teleskop-Picker mit oder ohne Licht | CJSD107953806FU | 20.90 | 16.90 | 6.57 | 3.18 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967402BY | 29.90 | 17.90 | 9.43 | 3.17 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796910JQ | 39.90 | 21.90 | 12.62 | 3.16 |
 | sofa-kissenbezug-70x70-cm-grau-631500 | Sofa-Kissenbezug 70x70 cm, grau | CJYD324906403CX | 92.90 | 37.90 | 29.44 | 3.16 |
@@ -1016,7 +623,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | CJXFSPYX00366-Pink 3pcs | 137.90 | 54.90 | 43.78 | 3.15 |
 | mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | JXFSPYX00366-Yellow 3pcs | 137.90 | 54.90 | 43.78 | 3.15 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796946TG | 39.90 | 21.90 | 12.69 | 3.14 |
-| kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916204DW | 63.90 | 28.90 | 20.37 | 3.14 |
 | leinen-set-lino-weste-weite-hose | Set «Lino» · Weste + Hose mit geradem Bein | CJLS292534704DW | 59.90 | 27.90 | 19.07 | 3.14 |
 | leinen-set-lino-weste-weite-hose | Set «Lino» · Weste + Hose mit geradem Bein | CJLS292534710JQ | 59.90 | 27.90 | 19.07 | 3.14 |
 | leinen-set-lino-weste-weite-hose | Set «Lino» · Weste + Hose mit geradem Bein | CJLS292534716PK | 59.90 | 27.90 | 19.07 | 3.14 |
@@ -1037,8 +643,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796940NM | 39.90 | 22.90 | 12.85 | 3.11 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | JJJFCL00155-White-1x1.4m | 40.90 | 21.90 | 13.14 | 3.11 |
 | muckennetz-fur-fenster-c815e1 | Mückennetz für Fenster | JJJJFCL00155-Gray-1x1.4m | 40.90 | 21.90 | 13.14 | 3.11 |
-| transparente-pvc-schneidmatte-1-m-296cb3 | Transparente PVC Schneidmatte – 1 m² | CJJZGJSD00634-6x6cm | 18.90 | 16.90 | 6.07 | 3.11 |
-| keramische-hundeschussel-mit-ablage-09bbbb | Keramische Hundeschüssel mit Ablage | 029-Royal Blue-Bowl rack | 56.90 | 26.90 | 18.35 | 3.1 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796909IR | 39.90 | 22.90 | 12.88 | 3.1 |
 | kreatives-blumen-bausteinmodell-phalaenopsis-178752 | Kreatives Blumen-Bausteinmodell Phalaenopsis | CJJM124207501AZ | 88.90 | 36.90 | 28.71 | 3.1 |
 | usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152404DW | 35.90 | 25.90 | 11.57 | 3.1 |
@@ -1158,7 +762,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | tarn-rucksack-fur-herren-b98711 | Tarn-Rucksack für Herren | NS14993-Variegated tiger | 117.90 | 48.90 | 38.99 | 3.02 |
 | tarn-rucksack-fur-herren-b98711 | Tarn-Rucksack für Herren | S14993-Jungle camouflage | 117.90 | 48.90 | 38.99 | 3.02 |
 | titanstahl-halskette-mit-rundem-anhanger-636400 | Titanstahl-Halskette mit rundem Anhänger | CJLX327967401AZ | 25.90 | 16.90 | 8.58 | 3.02 |
-| kuchenhelfer-set-teakholz-600600 | Küchenhelfer-Set Teakholz | CJYD224916213MN | 63.90 | 29.90 | 21.26 | 3.01 |
 | mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | JXFSPYX00366-Yellow 2pcs | 91.90 | 38.90 | 30.51 | 3.01 |
 | robuste-umhangetasche-aus-canvas-610100 | Robuste Umhängetasche aus Canvas | CJYD300819601AZ | 94.90 | 39.90 | 31.51 | 3.01 |
 | usb-stick-lippenstift-design-9a6739 | USB-Stick Lippenstift-Design | CJJSCCYD00062-Silver-1GB | 22.90 | 19.90 | 7.60 | 3.01 |
@@ -1176,7 +779,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967130DW | 85.90 | 36.90 | 28.58 | 3.01 |
 | verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967133GT | 85.90 | 36.90 | 28.58 | 3.01 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796943QJ | 39.90 | 22.90 | 13.28 | 3.0 |
-| ohrkorrektur-sticker-611201 | Ohrkorrektur-Sticker | CJMJ239988201AZ | 20.90 | 16.90 | 6.97 | 3.0 |
 | intelligenter-fernbedienungs-dimmer-mit-farbwe-623500 | Intelligenter Fernbedienungs-Dimmer mit Farbwechse | CJYD241436010JQ | 38.90 | 21.90 | 13.00 | 2.99 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796912LO | 39.90 | 22.90 | 13.34 | 2.99 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796948VE | 39.90 | 22.90 | 13.34 | 2.99 |
@@ -1223,7 +825,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796944RI | 39.90 | 23.90 | 13.99 | 2.85 |
 | tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399411KP | 40.90 | 22.90 | 14.37 | 2.85 |
 | tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399424XC | 40.90 | 22.90 | 14.37 | 2.85 |
-| robustes-prazisions-rollmassband-fur-holzbearb-b2d115 | Robustes Präzisions-Rollmassband für Holzbearbeitu | CJJZGJSD02055-3M | 25.90 | 17.90 | 9.11 | 2.84 |
 | intelligenter-fernbedienungs-dimmer-mit-farbwe-623500 | Intelligenter Fernbedienungs-Dimmer mit Farbwechse | CJYD241436002BY | 28.90 | 20.90 | 10.22 | 2.83 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796903CX | 23.90 | 19.90 | 8.46 | 2.83 |
 | knieschoner-mit-langen-riemen-884992 | Knieschoner mit langen Riemen | CJJM100796908HS | 39.90 | 23.90 | 14.09 | 2.83 |
@@ -1288,7 +889,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399417QJ | 27.90 | 20.90 | 12.03 | 2.32 |
 | tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399403CX | 26.90 | 19.90 | 11.79 | 2.28 |
 | tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399416PK | 26.90 | 19.90 | 11.79 | 2.28 |
-| stern-bodysuit-kit-606900 | Stern-Bodysuit-Kit | CJFZ301747501AZ | 32.90 | 22.90 | 14.54 | 2.26 |
 | magnetbausteine-mit-farbfenstern-046400 | Magnetbausteine mit Farbfenstern | CJJM133110101AZ | 34.90 | 28.90 | 15.55 | 2.24 |
 | tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399402BY | 24.90 | 19.90 | 11.39 | 2.19 |
 | tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399415OL | 24.90 | 19.90 | 11.39 | 2.19 |
@@ -1299,10 +899,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 | tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399414NM | 23.90 | 19.90 | 11.15 | 2.14 |
 | keramik-doppelnapf-fur-katzen-mit-holzrahmen-605200 | Keramik-Doppelnapf für Katzen mit Holzrahmen | CJYD238266204DW | 65.90 | 56.90 | 30.94 | 2.13 |
 | sport-smartwatch-mit-herz-und-blutsauerstoffme-671104 | Sport-Smartwatch mit Herz- und Blutsauerstoffmessu | CJCS1427670-Green-L | 26.90 | 21.90 | 13.05 | 2.06 |
-| interaktives-katzenspielzeug-mit-fernbedienung-503744 | Interaktives Katzenspielzeug mit Fernbedienung | CJ-CJMY187079002BY | 19.90 | 18.90 | 10.73 | 1.85 |
-| interaktives-katzenspielzeug-mit-fernbedienung-503744 | Interaktives Katzenspielzeug mit Fernbedienung | CJ-CJMY187079003CX | 19.90 | 18.90 | 10.73 | 1.85 |
-| interaktives-katzenspielzeug-mit-fernbedienung-503744 | Interaktives Katzenspielzeug mit Fernbedienung | CJ-CJMY187079001AZ | 19.90 | 18.90 | 10.73 | 1.85 |
-| interaktives-katzenspielzeug-mit-fernbedienung-503744 | Interaktives Katzenspielzeug mit Fernbedienung | CJ-CJMY187079004DW | 19.90 | 18.90 | 10.73 | 1.85 |
 | keramik-kaffeetasse-mit-untertasse-635000 | Keramik-Kaffeetasse mit Untertasse | CJYD298225008HS | 26.90 | 22.90 | 14.62 | 1.84 |
 
 <!-- HANDABSCHNITTE: alles ab hier überlebt den Trockenlauf -->
