@@ -18,3 +18,6 @@ Format siehe tools/tore.py. DE-Markt erst aktivieren, wenn alle Tore erfüllt si
 - [ ] T7: Sichtbarkeit DE: hreflang de-DE, DE-URLs in der Sitemap, de-auswahl indexierbar, 50 Produkte in DE-Publikation, GMC-Angebote DE/EUR (nach T6; Plan dropship/DE-SICHTBARKEIT-1712.md)
     PRUEFUNG: python3 automation/de_sichtbarkeit_pruefen.py
     ERWARTET: TOR-OK
+
+- [ ] T-AUTOPILOT: Shopify-Campaign-Autopilot-Region vor Live-Schaltung der DE/AT/FR-Märkte auf «Schweiz» stellen (sonst bewirbt er DE sofort)
+    HAND: Betreiber stellt um (Marketing → Autopilot → Konfiguration → Regionen) und schickt Screenshot
