@@ -1629,6 +1629,24 @@
    "termin_utc": "2026-12-25T16:10:00Z",
    "versuche": 1
   },
+  "pin-20261225T1840": {
+   "basis_utc": "2026-12-25T18:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16813852819847",
+    "umhangetasche-aus-rindsleder-mit-krokopragung"
+   ],
+   "letzter_versuch": "2026-12-18T18:42:41Z",
+   "mc_ids": [
+    474945527
+   ],
+   "reserviert_um": "2026-12-18T18:42:41Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-25T18:40:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -3911,6 +3929,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T18:36:36Z",
+ "stand": "2026-12-18T18:43:20Z",
  "version": 1
 }

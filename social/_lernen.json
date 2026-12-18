@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-18T12:27:26.159Z",
+  "stand": "2026-12-18T18:34:55.621Z",
   "methode": "Score je Post am Median seines Kanals+Formats (±21 Tage) gemessen, rel = (Score+5)/(Median+5), ln(rel) gekappt bei ×8; Gewicht = exp(Σ ln(rel) / (n + 3)) — Bayes-Glättung Richtung Durchschnitt (1.0). n = Inhalte (ein Reel auf IG und TikTok zählt einmal). belastbar ab n ≥ 3. «hooks» (liest der Reel-Motor) enthält NUR belastbare Hooks, Wert = vorsprung auf ln-Skala (0 = Durchschnitt, <0 schwächer); nicht gelistete Hooks zählen dort 0 = neutral. Posts unter 24 h zählen nicht. 08.12.2026: TikTok-ln(rel) aus der mittleren Sehdauer (Metricool averageTimeWatched; Aufrufe sind dort flach) statt aus den Aufrufen, wo sie vorliegt (≥ 100 Aufrufe), Verhältnis zum Median der TikTok-Posts gleicher Art (Video/Foto, ±21 Tage); Kanäle aus «lernbasis.signal_kanaele» mit Median-Score < 20 (Pinterest) zählen in keinem Gewicht und sind nie belastbar. «score», «formate» und «quelle_je_kanal» bleiben Aufrufe-Scores.",
   "fenster_tage": 90,
   "k_glaettung": 3,
@@ -7,13 +7,13 @@
   "beobachtungen": {
     "instagram": 306,
     "tiktok": 200,
-    "pinterest": 502,
+    "pinterest": 504,
     "facebook": 119,
     "youtube": 118,
-    "zu_jung": 9
+    "zu_jung": 7
   },
   "inhalte": 703,
-  "posts": 1245,
+  "posts": 1247,
   "musik_verlauf": {
     "zeilen": 859,
     "verknuepfte_inhalte": 207
@@ -1346,8 +1346,8 @@
   "zeitfenster": {
     "pinterest 21–24": {
       "n": 40,
-      "gewicht": 1.73,
-      "vorsprung": 0.548,
+      "gewicht": 1.74,
+      "vorsprung": 0.552,
       "median_rel": 2.65,
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 3 < 20"
@@ -1361,9 +1361,9 @@
     },
     "pinterest 03–06": {
       "n": 148,
-      "gewicht": 1.47,
-      "vorsprung": 0.384,
-      "median_rel": 1.24,
+      "gewicht": 1.48,
+      "vorsprung": 0.391,
+      "median_rel": 1.31,
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 3 < 20"
     },
@@ -1410,6 +1410,14 @@
       "median_rel": 0.95,
       "belastbar": true
     },
+    "pinterest 18–21": {
+      "n": 55,
+      "gewicht": 1.16,
+      "vorsprung": 0.15,
+      "median_rel": 0.83,
+      "belastbar": false,
+      "grund": "Rauschkanal: Median-Score 3 < 20"
+    },
     "youtube 15–18": {
       "n": 42,
       "gewicht": 1.16,
@@ -1417,11 +1425,11 @@
       "median_rel": 1.31,
       "belastbar": true
     },
-    "pinterest 18–21": {
-      "n": 55,
-      "gewicht": 1.16,
-      "vorsprung": 0.147,
-      "median_rel": 0.83,
+    "pinterest 15–18": {
+      "n": 23,
+      "gewicht": 1.15,
+      "vorsprung": 0.137,
+      "median_rel": 1,
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 3 < 20"
     },
@@ -1431,14 +1439,6 @@
       "vorsprung": 0.134,
       "median_rel": 1.16,
       "belastbar": true
-    },
-    "pinterest 15–18": {
-      "n": 22,
-      "gewicht": 1.14,
-      "vorsprung": 0.132,
-      "median_rel": 1,
-      "belastbar": false,
-      "grund": "Rauschkanal: Median-Score 3 < 20"
     },
     "tiktok 00–03": {
       "n": 1,
@@ -1471,7 +1471,7 @@
     "instagram 15–18": {
       "n": 45,
       "gewicht": 1.05,
-      "vorsprung": 0.051,
+      "vorsprung": 0.052,
       "median_rel": 0.94,
       "belastbar": true
     },
@@ -1540,9 +1540,9 @@
       "belastbar": true
     },
     "pinterest 12–15": {
-      "n": 19,
+      "n": 20,
       "gewicht": 0.94,
-      "vorsprung": -0.065,
+      "vorsprung": -0.062,
       "median_rel": 0.83,
       "belastbar": false,
       "grund": "Rauschkanal: Median-Score 3 < 20"
@@ -1651,13 +1651,13 @@
       "n": 118,
       "median_score": 128
     },
+    "pinterest pin": {
+      "n": 390,
+      "median_score": 3
+    },
     "pinterest pin-video": {
       "n": 114,
       "median_score": 2
-    },
-    "pinterest pin": {
-      "n": 388,
-      "median_score": 3
     }
   },
   "musik": {
@@ -1982,9 +1982,9 @@
     },
     "#christbaumdecke": {
       "n": 2,
-      "gewicht": 1.19,
-      "vorsprung": 0.178,
-      "median_rel": 1.56,
+      "gewicht": 1.2,
+      "vorsprung": 0.184,
+      "median_rel": 1.59,
       "belastbar": false
     },
     "#wasserwellenlampe": {
@@ -2001,18 +2001,18 @@
       "median_rel": 1.02,
       "belastbar": true
     },
+    "#weihnachtsbaum": {
+      "n": 3,
+      "gewicht": 1.18,
+      "vorsprung": 0.165,
+      "median_rel": 1.14,
+      "belastbar": true
+    },
     "#homedecor": {
       "n": 51,
       "gewicht": 1.18,
       "vorsprung": 0.164,
       "median_rel": 1.05,
-      "belastbar": true
-    },
-    "#weihnachtsbaum": {
-      "n": 3,
-      "gewicht": 1.17,
-      "vorsprung": 0.16,
-      "median_rel": 1.14,
       "belastbar": true
     },
     "#gruselig": {
@@ -2232,19 +2232,19 @@
       "median_rel": 1.12,
       "belastbar": true
     },
+    "#wohnideen": {
+      "n": 22,
+      "gewicht": 1.09,
+      "vorsprung": 0.089,
+      "median_rel": 1.11,
+      "belastbar": true
+    },
     "#modular": {
       "n": 1,
       "gewicht": 1.09,
       "vorsprung": 0.088,
       "median_rel": 1.42,
       "belastbar": false
-    },
-    "#wohnideen": {
-      "n": 22,
-      "gewicht": 1.09,
-      "vorsprung": 0.088,
-      "median_rel": 1.11,
-      "belastbar": true
     },
     "#zombie": {
       "n": 1,
@@ -2673,6 +2673,13 @@
       "median_rel": 1.12,
       "belastbar": false
     },
+    "#weihnachtsdeko": {
+      "n": 21,
+      "gewicht": 1.03,
+      "vorsprung": 0.027,
+      "median_rel": 1,
+      "belastbar": true
+    },
     "#lichterkette": {
       "n": 1,
       "gewicht": 1.03,
@@ -2693,13 +2700,6 @@
       "vorsprung": 0.026,
       "median_rel": 1.11,
       "belastbar": false
-    },
-    "#weihnachtsdeko": {
-      "n": 21,
-      "gewicht": 1.03,
-      "vorsprung": 0.025,
-      "median_rel": 1,
-      "belastbar": true
     },
     "#statementohrringe": {
       "n": 1,
@@ -3425,7 +3425,7 @@
     "#weihnachten": {
       "n": 10,
       "gewicht": 0.95,
-      "vorsprung": -0.055,
+      "vorsprung": -0.053,
       "median_rel": 0.98,
       "belastbar": true
     },
@@ -4042,15 +4042,15 @@
     }
   },
   "quelle_je_kanal": {
+    "instagram bild": {
+      "n": 11,
+      "median_score": 24.4,
+      "median_views": 22
+    },
     "instagram video": {
       "n": 85,
       "median_score": 53,
       "median_views": 49
-    },
-    "instagram bild": {
-      "n": 10,
-      "median_score": 19.2,
-      "median_views": 21
     },
     "tiktok bild": {
       "n": 36,
@@ -4062,20 +4062,20 @@
       "median_score": 275,
       "median_views": 272
     },
+    "facebook bild": {
+      "n": 12,
+      "median_score": 94.5,
+      "median_views": 94.5
+    },
     "facebook video": {
       "n": 88,
       "median_score": 17,
       "median_views": 17
     },
-    "facebook bild": {
-      "n": 11,
-      "median_score": 90,
-      "median_views": 90
-    },
     "youtube video": {
-      "n": 76,
-      "median_score": 179,
-      "median_views": 176
+      "n": 77,
+      "median_score": 182,
+      "median_views": 180
     },
     "youtube bild": {
       "n": 15,
@@ -4084,16 +4084,16 @@
     }
   },
   "quelle_je_kanal_zeitgleich": {
+    "instagram bild": {
+      "n": 11,
+      "median_score": 24.4,
+      "median_views": 22,
+      "ab": "2026-10-06"
+    },
     "instagram video": {
       "n": 56,
       "median_score": 125.1,
       "median_views": 112.5,
-      "ab": "2026-10-06"
-    },
-    "instagram bild": {
-      "n": 10,
-      "median_score": 19.2,
-      "median_views": 21,
       "ab": "2026-10-06"
     },
     "tiktok bild": {
@@ -4108,22 +4108,22 @@
       "median_views": 269.5,
       "ab": "2026-10-06"
     },
+    "facebook bild": {
+      "n": 12,
+      "median_score": 94.5,
+      "median_views": 94.5,
+      "ab": "2026-10-06"
+    },
     "facebook video": {
       "n": 59,
       "median_score": 58,
       "median_views": 58,
       "ab": "2026-10-06"
     },
-    "facebook bild": {
-      "n": 11,
-      "median_score": 90,
-      "median_views": 90,
-      "ab": "2026-10-06"
-    },
     "youtube video": {
-      "n": 58,
-      "median_score": 189.5,
-      "median_views": 185,
+      "n": 59,
+      "median_score": 193,
+      "median_views": 190,
       "ab": "2026-10-06"
     },
     "youtube bild": {
@@ -4270,7 +4270,7 @@
     ],
     "rauschkanaele": {
       "pinterest": {
-        "n": 502,
+        "n": 504,
         "median_score": 3
       }
     },
@@ -4289,7 +4289,7 @@
       }
     },
     "beobachtungen_gezaehlt": 743,
-    "beobachtungen_nicht_gezaehlt": 502,
+    "beobachtungen_nicht_gezaehlt": 504,
     "tiktok_lernwert": {
       "halt": 195,
       "aufrufe": 5
