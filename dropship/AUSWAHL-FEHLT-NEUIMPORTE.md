@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-17 23:07 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-18 00:21 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-14` · gemessen 853 · **272 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 227, teilweise: 28, keine: 17; Preisspanne > 2×: 53) · 1 CJ-Variante: 581 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-15` · gemessen 649 · **254 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 213, teilweise: 26, keine: 15; Preisspanne > 2×: 48) · 1 CJ-Variante: 395 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -11,7 +11,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtsvorhänge mit Digitaldruck · 2 Stück (`weihnachtsvorhange-mit-digitaldruck-2-stuck-624600`) | 90 | 90 | 6.97–14.1 | 30.90 | Christmas Series 1-150cm*166cm, Christmas Series 1-200cm*200cm, Christmas Series 1-210cm*230cm, Christmas Series 1-230cm*270cm |
 | Silikon-Uhrenarmband mit Magnetverschluss (`silikon-uhrenarmband-mit-magnetverschluss-377088`) | 80 | 2 | 2.63–2.63 | 16.90 | Dark Blue Black Buckle-20mm, Dark Blue Black Buckle-22mm, Rock Cyan Silver Buckle-20mm, Rock Cyan Silver Buckle-22mm |
 | Weibliches Retro Slim Lederarmband für Apple Watch (`weibliches-retro-slim-lederarmband-fur-apple-w-473856`) | 66 | 66 | 4.9–4.9 | 16.90 | Cream apricot-38mm, Cream apricot-40mm, Cream apricot-41mm, Cream apricot-42mm |
-| Kissenhülle Beige, Kaffee, Dunkelgrau – Cotton Velvet (`kissenhulle-beige-kaffee-dunkelgrau-cotton-vel-618200`) | 64 | 64 | 3.51–16.32 | 72.90 | Beige-180x90cm, Beige-180x130cm, Beige-180x150cm, Beige-180x180cm |
 | Uhrenarmband aus Metall mit Harz 22 mm (`uhrenarmband-aus-metall-mit-harz-22-mm-190976`) | 60 | 60 | 6.2–6.2 | 18.90 | SilverA-38mm, SilverA-40mm, SilverA-42mm, SilverA-44mm |
 | Duschvorhang aus Polyestergewebe (`duschvorhang-aus-polyestergewebe-653760`) | 60 | 60 | 15.47–45.22 | 66.90 | White Small Flower Edge-240CM Wide X183CM High, Pink Small Lace-240CM Wide X183CM High, Purple Small Lace-240CM Wide X183CM High, Coffee Big Lace-240CM Wide X183CM High |
 | Taktisches Outdoor-Training-Reflektierendes Hundeharnisch (`taktisches-outdoor-training-reflektierendes-hu-312000`) | 57 | 57 | 2.94–13.44 | 36.90 | Black-S, Black-M, Black-L, Black-XL |
@@ -20,8 +19,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Reflektierender Hundeharnisch mit Stossdämpfung (`reflektierender-hundeharnisch-mit-stossdampfun-267328`) | 50 | 50 | 4.5–5.12 | 24.90 | Blue With Rope-XS, Blue With Rope-S, Blue With Rope-M, Blue With Rope-L |
 | Samtiges Hundehalsband mit Zugseil (`samtiges-hundehalsband-mit-zugseil-454144`) | 50 | 50 | 2.7–7.15 | 22.90 | Dog pen dog rope1-XS, Dog pen dog rope1-S, Dog pen dog rope1-M, Dog pen dog rope1-L |
 | Hunde-Hoodie mit Fleece (`hunde-hoodie-mit-fleece-6c9823`) | 49 | 49 | 8.3–8.3 | 20.90 | Purple woolen-3XL, Purple woolen-L, Pink woolen-S, Pink-S |
-| Wasserabweisender Kapuzenpullover mit Fellkragen (`wasserabweisender-kapuzenpullover-mit-fellkrag-604500`) | 48 | 48 | 23.44–23.44 | 51.90 | Rose Red-120cm, Rose Red-130cm, Rose Red-140cm, Rose Red-150cm |
-| Dreifach-Body-Shaping-Gerät mit Gel (`dreifach-body-shaping-gerat-mit-gel-61ebe5`) | 48 | 48 | 12.51–39.69 | 128.90 | AU 3 UNITS-2 GELS, EU 2 UNITS-2 GELS, EU 1 UNIT-0 GEL, US 3 UNITS-2 GELS |
 | Einzelnes Feder-Velvet-Kissen (`einzelnes-feder-velvet-kissen-311360`) | 48 | 48 | 2.32–3.05 | 30.90 | Blue-48X74cm 850g, Blue-48X74cm 1000g, Blue-48X74cm 1100g, Blue-48x74cm 850g tote bag |
 | Weitbeinige Hose mit kariertem Viskose-Fleece (`weitbeinige-hose-mit-kariertem-viskose-fleece-655500`) | 48 | 48 | 5.73–6.25 | 20.90 | Ink Grid-M-Female, Ink Grid-M-Male, Ink Grid-L-Female, Ink Grid-L-Male |
 | Kniebeinschutz für Sport – Grau/Weiss (`kniebeinschutz-fur-sport-grau-weiss-610800`) | 48 | 48 | 14.59–29.18 | 47.90 | Gray White Left Foot-L, Gray White Left Foot-M, Gray White Left Foot-XL, Gray White Right Foot-L |
@@ -32,6 +29,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Latex-Taillen-Trainingsgürtel (`latex-taillen-trainingsgurtel-b7251c`) | 41 | 41 | 6.79–8.65 | 25.90 | Black A-XL, Color A-M, Black-S, Black-XXS |
 | Minimalistisches Hundegeschirr mit Leine (`minimalistisches-hundegeschirr-mit-leine-230464`) | 40 | 40 | 12.1–23.3 | 37.90 | Blue-Strap Only-XS, Blue-Strap Only-S, Blue-Strap Only-M, Blue-Strap Only-L |
 | Kaschmirschal für Damen (`kaschmirschal-fur-damen-016832`) | 40 | 17 | 24.88–24.88 | 35.90 | 1 Camel, 2 Cream, 3 Purple Cashmere, 4 Milk Brown Brown |
+| Retro 80s 90s Print Fisherman Hut (`retro-80s-90s-print-fisherman-hut-676900`) | 37 | 17 | 1.52–1.52 | 16.90 | Style1-M, Style2-M, Style3-M, Style4-M |
 | Vielseitiger Wärmeschal 190 × 70 cm (`vielseitiger-warmeschal-190-70-cm-610880`) | 33 | 19 | 3.15–3.15 | 16.90 | 30 Beige-200cmx 70cm, 12 Cream White-200cmx 70cm, 27 Camel-200cmx 70cm, 13 Cloud Carbon Black-200cmx 70cm |
 | Monochrome Kaschmir-Schal mit Knoten (`monochrome-kaschmir-schal-mit-knoten-a66df8`) | 32 | 18 | 3.37–3.37 | 16.90 | Orange1style-210x70cm, Turmeric-210x70cm, Khaki-210x70cm, Light purple-210x70cm |
 | Mohiarschal für Herbst & Winter (`mohiarschal-fur-herbst-winter-831616`) | 32 | 18 | 3.05–3.05 | 16.90 | HM05 Light Blue-40x210cm, HM05 Sky Blue-40x210cm, HM05 Sapphire Blue-40x210cm, HM05 Gray-40x210cm |
@@ -44,13 +42,11 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Schmuckarmband mit Perlenkette für iWatch (`schmuckarmband-mit-perlenkette-fur-iwatch-601152`) | 27 | 27 | 7.32–7.32 | 19.90 | Pearl Telescopic Chain-Iwatch 845mm, Pearl Telescopic Chain-Iwatch 841mm, Pearl Telescopic Chain-Iwatch Ultra49mm, Pearl Telescopic Chain-Iwatch 745mm |
 | Geschenkset für Geschäftspartner – Keramik (`geschenkset-fur-geschaftspartner-keramik-603328`) | 27 | 3 | 2.65–7.05 | 28.90 | White TG 1-20x20x8,5cm, White TG 2-20x20x8,5cm, White TG 3-20x20x8,5cm, White TG 4-20x20x8,5cm |
 | Automatischer Regenschutz für zwei Personen (`automatischer-regenschutz-fur-zwei-personen-627700`) | 26 | 16 | 4.02–6.38 | 26.90 | Forward Beige Diameter 105, Forward Green Diameter 105, Forward Blue Diameter 105, Forward Black Diameter 105 |
-| Mini-Beamer HY300 PRO mit Android 14 (`mini-beamer-hy300-pro-mit-android-14-616500`) | 24 | 24 | 21.18–22.57 | 42.90 | Black-US-RK3326 2K, Black-US-H713 4K, Black-US-H723 4K, Black-EU-RK3326 2K |
 | Silicon-Uhrarmband für Männer (`silicon-uhrarmband-fur-manner-516096`) | 24 | 24 | 7.98–8.69 | 21.90 | Black white line black surface-Silver, Black white line black surface-Gold buckle, Black white line black surface-Black buckle, Black white line black surface-Rose gold buckle |
 | Hundetransporter mit Zugseil – S bis XL (`hundetransporter-mit-zugseil-s-bis-xl-880832`) | 24 | 24 | 2.7–2.93 | 16.90 | Black-S, Black-M, Black-L, Black-XL |
 | Nylon Doppelleine für grosse Hunde (`nylon-doppelleine-fur-grosse-hunde-629100`) | 23 | 17 | 4.04–4.04 | 16.90 | Reflective Powder-1.0xX200cm, Reflective Black Powder-1.0xX200cm, Reflective Black Green-1.0xX200cm, Reflective Black Ink Blue-1.0xX200cm |
 | Heissklebestifte hitzebeständig · 10 Stück (`heissklebestifte-hitzebestandig-10-stuck-593152`) | 23 | 17 | 0.74–1.86 | 20.90 | Black-7x198mm, Blue-7x198mm, Bright color-7x198mm, Brown-7x198mm |
 | Warmer Damen-Schal aus Imitationskaschmir (`warmer-damen-schal-aus-imitationskaschmir-205760`) | 23 | 14 | 2.7–2.7 | 16.90 | SX 22 Green-135to175CM, SX 23 Rose Red-135to175CM, SX 24 Blue And Black-135to175CM, SX 25 Green Yellow-135to175CM |
-| Buchhülle aus Baumwolle · 1 Stück (`buchhulle-aus-baumwolle-1-stuck-631400`) | 22 | 18 | 2.93–2.99 | 16.90 | Green Flowers-29x8x22.5cm, Orchid Over White Background-29x8x22.5cm, White Background Pink Bow-29x8x22.5cm, Checkered Pattern-29x8x22.5cm |
 | Schreibtisch-Organizer mit Schubladen (`schreibtisch-organizer-mit-schubladen-612700`) | 21 | 17 | 3.38–6.45 | 44.90 | Style 1 Walnut Colors, Style 2 White Maple Color, Style 3 Black, Style 4KT Cat |
 | Dekorative Rose in Goldoptik (`dekorative-rose-in-goldoptik-37bf54`) | 20 | 0 | 5.83–15.49 | 40.90 | Color-3, Purple-3, Blue-3, Color-6 |
 | Militärische Flugzeugträger Police Bauklötze (`militarische-flugzeugtrager-police-bauklotze-dc0d1f`) | 18 | 0 | 4.31–10.22 | 34.90 | 18 style, 8 style, 5 style, 3 style |
@@ -64,12 +60,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Rosenhase aus Kunstblumen (`rosenhase-aus-kunstblumen-584576`) | 16 | 16 | 9.68–12.9 | 40.90 | White pink ears-40, White-40, White-45cm, Pink-40 |
 | Leuchtende Weihnachts-Spieldose mit Musik (`leuchtende-weihnachts-spieldose-mit-musik-618800`) | 16 | 15 | 8.79–18.24 | 44.90 | Square Bottom Elderly, Square Bottom Tree Style, Square Bottom Doll, Boots |
 | Lippenkonturenstift langanhaltend (`lippenkonturenstift-langanhaltend-243648`) | 15 | 15 | 5.98–5.98 | 16.90 | A, B, C, D |
-| Lidschattenpalette mit sechs Farben (`lidschattenpalette-mit-sechs-farben-629300`) | 14 | 13 | 6.08–12.5 | 24.90 | Eyeshadow 01 White Rabbit, Eyeshadow 02 Nocturne, Eye Shadow 03 Red Strawberry, Lip Balm B01 Gray Rabbit |
 | Quarz-Armbanduhr mit Lederarmband (`quarz-armbanduhr-mit-lederarmband-456320`) | 14 | 14 | 3.11–3.11 | 16.90 | Black gold nails, Black rose nails, Black silver nails, Black and blue |
 | Mini Kartenhalter aus Rinderleder (`mini-kartenhalter-aus-rinderleder-771392`) | 14 | 14 | 5.64–5.64 | 16.90 | Black, Almond Green, Elephant Gray, Orange |
 | LED-Wandlampe 10 x 10 cm mit Akku (`led-wandlampe-10-x-10-cm-mit-akku-647808`) | 13 | 13 | 7.96–16.78 | 44.90 | White-Dimmable light, White-Non Dimmable light, Black-Dimmable light, Black-Non Dimmable light |
 | Multifunktionale lange Clutch Damen Geldbörse (`multifunktionale-lange-clutch-damen-geldborse-ce8bdc`) | 13 | 13 | 3.02–3.48 | 16.90 | Wine Red, Black, Light purple, Grey |
-| Stativ-Selfiestick mit Doppel-Licht & Bluetooth (`stativ-selfiestick-mit-doppel-licht-bluetooth-038592`) | 12 | 12 | 4.66–7.42 | 17.90 | P04, P04 White, P04D Single light, P04D White Single Light |
 | Projektor HY300 Pro Plus (`projektor-hy300-pro-plus-624700`) | 12 | 12 | 24.31–25.17 | 45.90 | White-US-RK3326 2K, White-US-H713 4K, White-US-H723 4K, White-EU-RK3326 2K |
 | Dessertteller 10 Zoll Hochschale (`dessertteller-10-zoll-hochschale-687488`) | 12 | 12 | 4.82–6.2 | 18.90 | Black-Short section 25cm, Black-Medium section 25cm, Black-High section 25cm, White-Short section 25cm |
 | Projektor A10 RK3326 H713 (`projektor-a10-rk3326-h713-606700`) | 12 | 12 | 32.12–32.99 | 68.90 | Black-US-RK3326, Black-US-H713, Black-US-H723, Black-EU-RK3326 |
@@ -83,12 +77,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | LED Projektor für Aussen – wasserdicht, RGBW (`led-projektor-fur-aussen-wasserdicht-rgbw-93804f`) | 12 | 12 | 8.42–8.78 | 29.90 | 12 patterns-US Plug, 8 patterns-US Plug, 20 patterns-US Plug, 20 patterns-AU Plug |
 | Künstlicher Weihnachtsbaum mit Beleuchtung (`kunstlicher-weihnachtsbaum-mit-beleuchtung-209792`) | 12 | 12 | 5.98–7.29 | 29.90 | Orange Justice 45cm With Light, Orange Justice 60cm With Light, Pink Memories 45cm With Lights, Pink Memories 60cm With Lights |
 | Tischvase aus Glas mit Holzgestell (`tischvase-aus-glas-mit-holzgestell-928e4f`) | 12 | 12 | 2.02–9.08 | 22.90 | C4, D1, D2, B1 |
-| Boxhandschuhe · Taekwondo-Handschutz (`boxhandschuhe-taekwondo-handschutz-36ab86`) | 11 | 11 | 6.48–6.48 | 16.90 | White-XL-Gloves, White-M-Gloves, White-L-Foot protection, White-2XL-Foot protection |
 | Rucksack 50 L Nylon wasserdicht (`rucksack-50-l-nylon-wasserdicht-632900`) | 11 | 11 | 46.02–46.02 | 87.90 | Army Green-50 L, Black-50 L, Advanced Orange-50 L, Dark Green-50 L |
 | Smartwatch mit AMOLED-Display und Herzfrequenzmessung (`smartwatch-mit-amoled-display-und-herzfrequenz-602400`) | 11 | 11 | 17.53–19.27 | 30.90 | Black, Silver, Pink, Black Black Belt |
 | Einzelsteiner Ring aus Naturstein (`einzelsteiner-ring-aus-naturstein-892224`) | 11 | 11 | 2.64–2.64 | 16.90 | Black Agate, Purple Agate, Tiger Eye, Sun Stone |
-| Magnetisches Bluetooth-Tastatur-Set für iPad (`magnetisches-bluetooth-tastatur-set-fur-ipad-648100`) | 10 | 10 | 32.12–43.14 | 78.90 | Y Deep Space Black-iPAD 11, Y Deep Space Black-iPad Air11, Y Deep Space Black-iPad Pro11, Y Deep Space Black-13 inch IPad Air |
-| Schreibwarenkoffer 20x12,5x8,2 cm (`schreibwarenkoffer-20x12-5x8-2-cm-680a4f`) | 10 | 10 | 2.53–2.53 | 16.90 | Pink 2, Blue, Black, Light gray |
 | Uhrenarmband mit Metall- und Seidenelementen (`uhrenarmband-mit-metall-und-seidenelementen-242368`) | 10 | 10 | 4.73–4.73 | 16.90 | Black-38 Mm40mm 41mm, Black-42 Mm44mm45mm 49mm, Starlight-38 Mm40mm 41mm, Starlight-42 Mm44mm45mm 49mm |
 | Tischlampe in Pilzform (`tischlampe-in-pilzform-948416`) | 10 | 10 | 15.23–17.41 | 39.90 | Gray, Bright Red, Gray Orange, Gray Gold |
 | Katzengeschirr mit Leine aus Leder (`katzengeschirr-mit-leine-aus-leder-198400`) | 10 | 10 | 6.64–6.64 | 16.90 | Blue daisies-S, Blue daisies-L, Red cherry blossoms-S, Red cherry blossoms-M |
@@ -99,10 +90,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Winter Schal für Frauen – dicke Wärme mit Fransen (`winter-schal-fur-frauen-dicke-warme-mit-franse-163712`) | 9 | 9 | 2.66–2.66 | 16.90 | Red-65x185CM, Black ink-65x185CM, Green-65x185CM, Brown yellow-65x185CM |
 | Mobiler 4G-WLAN-Router mit SIM-Karten-Slot (`mobiler-4g-wlan-router-mit-sim-karten-slot-b46024`) | 9 | 9 | 14.48–38.84 | 51.90 | U1 Full Netcom, U5 Two Netcom, U5 All Netcom, MF928 white |
 | Sofakissen mit Ginkgoblatt-Muster (`sofakissen-mit-ginkgoblatt-muster-761664`) | 9 | 9 | 5.8–13.21 | 29.90 | Dark grey ginkgo leaf-30X50cm lumbar pillow cover, Dark grey ginkgo leaf-Lumbarpillow cover pillow i, Dark grey ginkgo leaf-45X45cm pillow cover, Dark grey ginkgo leaf-Pillow coverandpillow insert |
-| Notizbuch Student Set – 93x170 mm (`notizbuch-student-set-93x170-mm-841178`) | 8 | 8 | 2.7–4.31 | 18.90 | Pink B, Set C, Pink D, Set B |
-| Handgefertigtes Holzarmband – Ethnischer Stil (`handgefertigtes-holzarmband-ethnischer-stil-d5a7dc`) | 8 | 8 | 2.66–6.77 | 21.90 | Black-12MM, Black set-13mm, Wood-50mm, Black set-15mm |
-| 13 mm Kupferarmband mit Zirkon-Einsatz (`13-mm-kupferarmband-mit-zirkon-einsatz-631104`) | 8 | 8 | 7.5–9.89 | 21.90 | 18cm Gold, 18cm Silver, 20cm Gold, 20cm Silver |
-| Silikonreinigungsgerät mit Vibration (`silikonreinigungsgerat-mit-vibration-dacf6b`) | 8 | 8 | 9.36–10.71 | 26.90 | Pink set, Purple set, Red set, Green set |
 | IPL-1 PRO Haarentfernungsgerät (`ipl-1-pro-haarentfernungsgerat-780f15`) | 8 | 8 | 35.19–35.19 | 56.90 | Matte white-EU, Nordic powder-AU, Nordic powder-UK, Nordic powder-US |
 | Lithium-Akkuladegerät mit 2 Steckplätzen (`lithium-akkuladegerat-mit-2-steckplatzen-5db703`) | 8 | 0 | 13.46–15.16 | 34.90 | M12 18C-EU, M18-EU, M12 18C-AC, M12 18C-US |
 | Stadtbausatz Weltstädte – 400-800 Teile (`stadtbausatz-weltstadte-400-800-teile-ec05c8`) | 8 | 8 | 5.95–11.27 | 78.90 | 21027 Berlin, Chicago, 20051 Tokyo, 21026 Venice |
@@ -131,6 +118,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtsbaumanhänger aus Holz mit Schriftzug (`weihnachtsbaumanhanger-aus-holz-mit-schriftzug-628900`) | 7 | 7 | 2.25–2.95 | 16.90 | 3 People Christmas, Deer Tree Christmas, Old Man Tree Christmas, Holiday |
 | Elefanten-Design Münzgeldbörse aus Leder (`elefanten-design-munzgeldborse-aus-leder-041408`) | 7 | 7 | 3.75–3.75 | 16.90 | Black, Orange, Khaki, Elephant Gray |
 | Cosmos Star Projektor (`cosmos-star-projektor-9ce0bd`) | 7 | 7 | 6.04–13.28 | 30.90 | D, B, Yellow, A |
+| Stundenglas-Nachtlicht mit Fernbedienung (`stundenglas-nachtlicht-mit-fernbedienung-2d6381`) | 7 | 7 | 8.52–15.34 | 47.90 | S-White sand, L-Gold beads, L-White sand, L-Silver sand |
 | Aufladbarer 5-D-Rasierer (`aufladbarer-5-d-rasierer-b03817`) | 6 | 6 | 10.9–11.68 | 32.90 | Golden suit-US, Gray suit-US, Blue suit-US, Gold-US |
 | Boho Kissenbezug aus Baumwolle · 45 x 45 cm (`boho-kissenbezug-aus-baumwolle-45-x-45-cm-006400`) | 6 | 6 | 5.9–11.36 | 37.90 | Bend 30 X50cm-Without Pillow Core, Bend 30 X50cm-Including Pillow Core, Egger 45 X45cm-Without Pillow Core, Egger 45 X45cm-Including Pillow Core |
 | Nagellack-Set mit 6 Farben 15 ml · 6 Stück (`nagellack-set-mit-6-farben-15-ml-6-stuck-612160`) | 6 | 6 | 8.52–8.52 | 22.90 | RHTC6 15, RHTC6 16, RHTC6 17, RHTC6 18 |
@@ -152,8 +140,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtstischdecke 2,75 m (`weihnachtstischdecke-2-75-m-094400`) | 6 | 6 | 2.71–2.73 | 16.90 | A, B, C, D |
 | HDMI-Kabel 4K, 5 m (`hdmi-kabel-4k-5-m-261e72`) | 6 | 6 | 4.29–11.76 | 25.90 | 0.5m and below, 2m, 1.5m, 5m |
 | Männeruhr 3-dimensionales Hohlrad, 47 mm, 12 mm dick (`manneruhr-3-dimensionales-hohlrad-47-mm-12-mm-231424`) | 6 | 6 | 73.23–73.23 | 92.90 | Steel Case Red Calipers, Steel Case Green Calipers, Black Red Calipers Black, Black Green Calipers Black |
-| UV/LED-Nagellampe mit Display · 45 W · 15 Lampen (`uv-led-nagellampe-mit-display-45-w-15-lampen-64d04d`) | 5 | 1 | 5.43–8.52 | 29.90 | US SUN X5plus, Pink US, A, Pink EU |
-| Spot-Entfernungspenner mit 5-Stufen-Regelung (`spot-entfernungspenner-mit-5-stufen-regelung-f039ba`) | 5 | 0 | 10.12–13.74 | 28.90 | White, Gold, Pink, Purple |
 | Winter-Schal aus Kunstkaschmir – Khaki, Grün, Braun, Blau, Gelb (`winter-schal-aus-kunstkaschmir-khaki-grun-brau-182016`) | 5 | 5 | 4.89–4.89 | 18.90 | SY38639 Khaki-65x185cm, SY38639 Green-65x185cm, SY38639 Cameo Brown-65x185cm, SY38639 Blue-65x185cm |
 | Zusammenklappbarer Silikon-Siebkorb mit Ablaufbasis – 4-Teilig (`zusammenklappbarer-silikon-siebkorb-mit-ablauf-603800`) | 5 | 5 | 4.44–4.44 | 24.90 | Red, Green, Gray White, Blue |
 | Automatischer Hundeball mit TPU-Hülle (`automatischer-hundeball-mit-tpu-hulle-375040`) | 5 | 5 | 28.62–29.82 | 42.90 | Yellow-USB, Green-USB, Blue-USB, Grey-USB |
@@ -171,12 +157,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Makeup Brush Set 10 Stück (`makeup-brush-set-10-stuck-670400`) | 5 | 5 | 5.06–5.06 | 16.90 | 1Style, 2Style, 3Style, 4Style |
 | Lumen Multi-Funktion Herrenquarzuhr (`lumen-multi-funktion-herrenquarzuhr-171840`) | 5 | 5 | 7.17–8.55 | 17.90 | Gold Shell Gold Surface, Gold Shell Black Surface, Silver, Black White Machine |
 | Business-Quarz-Uhr für Herren, braunes Leder (`business-quarz-uhr-fur-herren-braunes-leder-532288`) | 5 | 5 | 9.73–9.73 | 18.90 | White Noodles, Black Noodles, Blue Face, Black Leather Book Black Men |
-| Nagelschmuck-Set Gold und Silber · Mondform (`nagelschmuck-set-gold-und-silber-mondform-914752`) | 4 | 0 | 2.19–2.19 | 16.90 | Gold-100PCS, Silver-100PCS, Champagne gold-100PCS, K gold-100PCS |
-| Press-on-Nägel Graffiti-Ölmalerei Rose · XS–L (`press-on-nagel-graffiti-olmalerei-rose-xs-l-612400`) | 4 | 4 | 3.84–3.84 | 16.90 | 2210 Super Long Ladder-Extra Small XS, 2210 Super Long Ladder-Small Size S, 2210 Super Long Ladder-Medium M, 2210 Super Long Ladder-Large L |
-| Kombi-Stiftehalter für den Schreibtisch (`kombi-stiftehalter-fur-den-schreibtisch-842880`) | 4 | 4 | 3.98–4.1 | 19.90 | Macaron blue, Macaron pink, Macaron green, Macaron Rice White |
-| Handyhülle mit Schafleder-Optik, magnetisch (`handyhulle-mit-schafleder-optik-magnetisch-604500`) | 4 | 4 | 1.56–1.56 | 16.90 | Cangling Green-S25Ultra, Graphite Gray-S25Ultra, Far Peak Blue-S25Ultra, Galactic Gray-S25Ultra |
-| Press-on-Nägel Schmetterling · 10 Stück (`press-on-nagel-schmetterling-10-stuck-704320`) | 4 | 4 | 5.92–5.92 | 16.90 | Short ladder XS, Short ladder S, Short ladder M, Short ladder L |
-| Mole Spot Entferner Pen (`mole-spot-entferner-pen-73f54a`) | 4 | 4 | 11.32–11.32 | 26.90 | Gold-Connotation two special needle, Gold-USB, Silver-USB, Pink-USB |
 | Elektrischer Heizschal mit Temperaturregelung (`elektrischer-heizschal-mit-temperaturregelung-615300`) | 4 | 4 | 6.29–11.43 | 21.90 | Scarf Color Box-Gray, Scarf Color Box-Pink, Scarf Color Box Power Bank-Gray, Scarf Color Box Power Bank-Pink |
 | Nordische Retro Pilzdeko-Lampe (`nordische-retro-pilzdeko-lampe-011008`) | 4 | 4 | 8.58–34.81 | 67.90 | White-220V US, Orange-220V US, White-220V EU, Pink-USB |
 | Kinder-Bauklötze-Spielzeug aus ABS-Kunststoff (`kinder-bauklotze-spielzeug-aus-abs-kunststoff-1fc21d`) | 4 | 1 | 3.1–3.1 | 16.90 | KY1000 4, KY1000 1, KY1000 2, KY1000 3 |
@@ -209,8 +189,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Bohrer aus HSS mit Drehkopf (`bohrer-aus-hss-mit-drehkopf-894958`) | 4 | 1 | 2.6–10.41 | 48.90 | Yellow, Yellow x4, Yellow x2, Yellow x3 |
 | Schneiderschere mit Goldgriff (`schneiderschere-mit-goldgriff-ed5dff`) | 4 | 0 | 0.78–1.35 | 16.90 | Silver, Gold, Color, C Gold |
 | 15W WiFi Smart LED Lampe RGB Weiss (`15w-wifi-smart-led-lampe-rgb-weiss-749504`) | 4 | 4 | 8.03–8.03 | 33.90 | E27 RGB White, E27 RGB Warm White, B22 RGB white, B22 RGB Warm White |
-| Flexibler faltbarer Stand – Halter für Telefon Tablet Laptop (`flexibler-faltbarer-stand-halter-fur-telefon-t-614700`) | 3 | 3 | 2.76–2.76 | 16.90 | G Black, G Orange, G Deep Cherry Color |
-| Bluetooth BBQ Thermometer – wasserdichte Fleischsonde (`bluetooth-bbq-thermometer-wasserdichte-fleisch-619400`) | 3 | 3 | 18.75–62.15 | 85.90 | 1 Probe, 2 Probes, 4 Probes |
+| Herzförmige Tischlampe in Pastellfarben (`herzformige-tischlampe-in-pastellfarben-459904`) | 4 | 4 | 9.03–9.03 | 42.90 | Pink-220V US, Purple-220V US, Red-220V US, Rice noodles-220V US |
+| Wasserdichter Sonnenhut mit Faltdesign (`wasserdichter-sonnenhut-mit-faltdesign-638500`) | 4 | 4 | 1.1–1.1 | 16.90 | Khaki-Average Size, Brick Red-Average Size, Pink-Average Size, Gray-Average Size |
+| Magnetische Handhaltende Pinguin-Kuschelsocken (`magnetische-handhaltende-pinguin-kuschelsocken-658600`) | 4 | 4 | 0.94–1.44 | 16.90 | Black Penguin-No Packaging, Black Penguin-Op Bag, Black Penguins Holding Hands-No Packaging, Black Penguins Holding Hands-Op Bag |
 | 4-in-1 elektrische Rasier- und Epilator-Maschine (`4-in-1-elektrische-rasier-und-epilator-maschin-2b36de`) | 3 | 1 | 13.97–14.48 | 37.90 | Black, White, Km 296 |
 | Uhrenarmband mit Kohlefaser-Optik (`uhrenarmband-mit-kohlefaser-optik-856256`) | 3 | 3 | 6.89–6.89 | 19.90 | Black-Apple 22MM, Black-Samsung 22MM, Black-Huawei 22MM |
 | Elastische Wundverschlussbänder · 2 Stück (`elastische-wundverschlussbander-2-stuck-179066`) | 3 | 3 | 3.62–14.33 | 23.90 | One box of four pieces, 6x19cm, Band Aid |
@@ -240,8 +221,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Schwarze Ansteckbrosche mit Fliege (`schwarze-ansteckbrosche-mit-fliege-768640`) | 3 | 3 | 2.13–2.13 | 16.90 | Black strap style, Black pin style, Black hairpin style |
 | Seitenschneider aus Kohlenstoffstahl (`seitenschneider-aus-kohlenstoffstahl-12d82a`) | 3 | 3 | 1.44–1.92 | 18.90 | Black-6 inches 150mm, Black-10 inches 250mm, Black-8 inches 200mm |
 | Quadratischer Perlenarmband – Doppelstacking (`quadratischer-perlenarmband-doppelstacking-483456`) | 3 | 3 | 4.71–8.78 | 17.90 | Round ring clasp pearl bracele, Metal square bracelet, Pearl metal set |
-| UV-Desinfektionsschrank mit Display · 10 W (`uv-desinfektionsschrank-mit-display-10-w-222016`) | 2 | 2 | 30.66–31.44 | 147.90 | UK, US |
-| Amethyst-Herzarmband für Freundschaft (`amethyst-herzarmband-fur-freundschaft-675968`) | 2 | 2 | 5.67–8.47 | 20.90 | As shown, Style 2 |
+| Hohle Eisenlaterne – Dekoratives Wandlicht (`hohle-eisenlaterne-dekoratives-wandlicht-9b9da9`) | 3 | 3 | 5.19–5.51 | 16.90 | A, B, C |
+| LED Nachtlicht mit Holzmaserung und Farbwechsel (`led-nachtlicht-mit-holzmaserung-und-farbwechse-4c912c`) | 3 | 3 | 4.68–9.36 | 26.90 | Colorful-Remote control, Colorful-Warm light   2pcs, Colorful-Warm light |
 | USB-A & 4 Type-C Ladegerät – 1,2 m Kabel (`usb-a-4-type-c-ladegerat-1-2-m-kabel-605400`) | 2 | 2 | 3.09–3.09 | 17.90 | White-UK, Black-UK |
 | Gesichtsreiniger mit Aufhellung und Pickelkontrolle (`gesichtsreiniger-mit-aufhellung-und-pickelkont-370368`) | 2 | 2 | 3.86–19.1 | 57.90 | 300g, 300g 5PCS |
 | Wandleselampe – 5730-LED (`wandleselampe-5730-led-432ef6`) | 2 | 0 | 6.75–6.75 | 21.90 | 1920 5-White light, 1920 4-White light |
@@ -278,3 +259,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nurse-Doctor-Brosche aus Messing mit Gold- und Silber (`nurse-doctor-brosche-aus-messing-mit-gold-und-b4a99f`) | 2 | 2 | 5.26–5.26 | 16.90 | Doctors, Nurse |
 | Toiletten-Bidet aus Plastik (`toiletten-bidet-aus-plastik-7097c8`) | 2 | 0 | 5.51–6.96 | 18.90 | American Standard, Asia |
 | Hollow Sports Luminous Herren-Uhr (`hollow-sports-luminous-herren-uhr-605700`) | 2 | 2 | 4.11–4.11 | 16.90 | Black 1, Rose Gold 2 |
+| Wiederaufladbare LED-Arbeitslampe mit Magnet und Clip (`wiederaufladbare-led-arbeitslampe-mit-magnet-u-662900`) | 2 | 2 | 2.94–2.94 | 16.90 | Green Clip Lamp, Black Clip Lamp |

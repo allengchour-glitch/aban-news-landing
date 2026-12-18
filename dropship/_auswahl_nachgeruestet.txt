@@ -5343,3 +5343,7 @@
 16811406590343	Farbe:7:7	2026-12-17	cashmere-snood-cape-ohne-armel-735104
 16811406459271	Farbe:8:8	2026-12-17	cashmere-schal-in-rot-gelb-grun-blau-schwarz-756288
 16811406426503	Farbe:2:2	2026-12-17	geometrischer-seidenschal-180-90-cm-7bdbdc
+16811530027399	Farbe:2:2	2026-12-18	wiederaufladbare-led-arbeitslampe-mit-magnet-u-662900
+16811523211655	Modell:37:37	2026-12-18	retro-80s-90s-print-fisherman-hut-676900
+16811521999239	Farbe:4:4	2026-12-18	wasserdichter-sonnenhut-mit-faltdesign-638500
+16811480973703	Typ:3:3	2026-12-18	hohle-eisenlaterne-dekoratives-wandlicht-9b9da9
