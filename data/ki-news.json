@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T10:55:50Z",
+ "stand": "2026-12-18T10:30:35Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,83 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "AWS: FinOps-Agent analysiert Kosten organisationsweit",
-   "u": "https://www.heise.de/news/AWS-FinOps-Agent-analysiert-Kosten-organisationsweit-11564146.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-17T10:39:00Z",
-   "s": "AWS erweitert die Preview seines FinOps-Agenten. Er wertet nun Kosten über alle Konten einer Organisation aus und beantwortet Fragen im Chat.",
-   "sprache": "de"
-  },
-  {
-   "t": "Gemini Titanium: Googles neue Security-KI soll Astra und Fable schlagen",
-   "u": "https://www.golem.de/news/gemini-titanium-googles-neue-security-ki-soll-astra-und-fable-schlagen-2612-216492.html",
-   "q": "Golem",
-   "d": "2026-12-17T10:19:01Z",
-   "s": "Titanium ist Googles Gemini-4-Variante für Sicherheitsforscher. In einem 48-Stunden-Test wurden mehr als 100 Zero-Day-Exploits gefunden. (KI, Google)",
-   "sprache": "de"
-  },
-  {
-   "t": "KI-Halluzination oder absichtlicher Betrug? Wie eine KI-Analyse Hunderte Forschungsarbeiten unter Verdacht stellt",
-   "u": "https://t3n.de/news/ki-analyse-forschungsarbeiten-verdacht-1779082/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-17T10:00:30Z",
-   "s": "Ein Tech-Startup hat mithilfe von KI über eine Million Artikel geprüft – und identifizierte dabei 500 mit auffälligen Abbildungen. Darunter sind auch Forschungsergebnisse renommierter Wissenschaftler:…",
-   "sprache": "de"
-  },
-  {
-   "t": "These 10 charts show what changed in AI in 2026",
-   "u": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+   "t": "The shocking methane math of the data center development boom",
+   "u": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
    "q": "MIT Tech Review",
-   "d": "2026-12-17T09:40:09Z",
-   "s": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself. At the same tim…",
+   "d": "2026-12-18T10:00:00Z",
+   "s": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine that could substantially boost emissions of methane, a powerful greenhouse gas. Developers…",
    "sprache": "en"
   },
   {
-   "t": "heise+ | Projekt Pi: Minimaler Coding-Agent zum Ausbauen im Test",
-   "u": "https://www.heise.de/tests/Projekt-Pi-Minimaler-Coding-Agent-zum-Ausbauen-im-Test-11545440.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
-   "q": "heise",
-   "d": "2026-12-17T09:30:00Z",
-   "s": "Das freie Projekt Pi liefert einen einfachen, leicht zu erweiternden Agenten und darüber hinaus Komponenten, um eigene Agenten zu bauen. Wir haben es getestet.",
-   "sprache": "de"
-  },
-  {
-   "t": "Gemini für Kinder: Google zahlt 1 Milliarde US-Dollar Rekordstrafe",
-   "u": "https://www.golem.de/news/gemini-fuer-kinder-google-zahlt-1-milliarde-us-dollar-rekordstrafe-2612-216479.html",
+   "t": "Spieleentwicklung: Epic-Manager hält GTA in vier Monaten für machbar",
+   "u": "https://www.golem.de/news/spieleentwicklung-epic-manager-haelt-gta-in-vier-monaten-fuer-machbar-2612-216538.html",
    "q": "Golem",
-   "d": "2026-12-17T08:14:01Z",
-   "s": "Google soll Gemini für Kinder unter 13 Jahren ungefragt freigeschaltet haben. Die FTC setzt eine Rekordstrafe durch. (Google, KI)",
+   "d": "2026-12-18T09:58:01Z",
+   "s": "Ein kleines Entwicklerteam könnte laut dem COO von Epic Games mithilfe von KI innerhalb weniger Monate ein Open-World-Spiel fertigstellen. (Epic Games, KI)",
    "sprache": "de"
   },
   {
-   "t": "KI in Unternehmen: Gemeinsamer Geschäftskontext ist der zentrale Erfolgsfaktor",
-   "u": "https://t3n.de/news/ki-in-unternehmen-gemeinsamer-geschaeftskontext-ist-der-zentrale-erfolgsfaktor-1777057/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "OpenAI: OpenAIs neues Modell soll PINs aus Videos erraten können",
+   "u": "https://www.golem.de/news/openai-openais-neues-modell-soll-pins-aus-videos-erraten-koennen-2612-216533.html",
+   "q": "Golem",
+   "d": "2026-12-18T08:52:02Z",
+   "s": "In viralen Clips liest GPT-6.3 Astra Lippen und errät Passwörter. Tests zeigen, wie gut das tatsächlich funktioniert. (OpenAI, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "heise-Angebot: Open-Weight-Modelle in der Praxis – KI-Anwendungen und Agents lokal betreiben",
+   "u": "https://www.heise.de/news/Open-Weight-Modelle-in-der-Praxis-KI-Anwendungen-und-Agents-lokal-betreiben-11552165.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-18T07:00:00Z",
+   "s": "In vier Sessions entwickeln Teilnehmende ab dem 8. März einen praxistauglichen Wissensassistenten auf lokaler Hardware – ohne Cloud-Zwang.",
+   "sprache": "de"
+  },
+  {
+   "t": "heise+ | Eigene Abnehm-App mit KI-Agent bauen",
+   "u": "https://www.heise.de/ratgeber/Eigene-Abnehm-App-mit-KI-Agent-bauen-11532503.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
+   "q": "heise",
+   "d": "2026-12-18T06:30:00Z",
+   "s": "Die perfekte Abnehm-App gibt es nicht? Dann bauen Sie sie eben selbst – mit Claude Code, Android Studio und unserem Kilocoach-Projekt als Vorlage.",
+   "sprache": "de"
+  },
+  {
+   "t": "Dots als Social-Media-Manager: Wie der KI-Assistent arbeitet – und was daran kritisch ist",
+   "u": "https://t3n.de/news/chatgpt-feature-dots-im-test-1778934/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-17T08:00:45Z",
-   "s": "KI beschleunigt Aufgaben und Entscheidungen. Doch damit Teams und KI- Agenten koordiniert und reibungslos zusammenarbeiten können, braucht es einen gemeinsamen Geschäftskontext. Dafür bietet Smartshee…",
+   "d": "2026-12-18T06:00:43Z",
+   "s": "OpenAI verkauft Dots als persönlichen Assistenten. Aber bietet das Tool auch im Business-Kontext echten Mehrwert? Unser Autor hat die KI-Assistenz als Social-Meweiterlesen auf t3n.de",
    "sprache": "de"
   },
   {
-   "t": "How Higgsfield built a fast-growing business around AI video",
-   "u": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-17T04:53:24Z",
-   "s": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
+   "t": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+   "u": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+   "q": "Hugging Face",
+   "d": "2026-12-18T05:00:13Z",
+   "s": "",
    "sprache": "en"
   },
   {
-   "t": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-   "u": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+   "t": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+   "u": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
    "q": "TechCrunch AI",
-   "d": "2026-12-17T01:09:22Z",
-   "s": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
+   "d": "2026-12-18T01:32:25Z",
+   "s": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
    "sprache": "en"
   },
   {
-   "t": "PerfectTed is making AI everyone’s advantage",
-   "u": "https://openai.com/business/customer-stories/perfectted",
-   "q": "OpenAI",
-   "d": "2026-12-17T00:00:00Z",
-   "s": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+   "t": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+   "u": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-18T01:02:00Z",
+   "s": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026.",
+   "sprache": "en"
+  },
+  {
+   "t": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+   "u": "https://huggingface.co/blog/allenai/molmo3-vllm",
+   "q": "Hugging Face",
+   "d": "2026-12-17T19:24:18Z",
+   "s": "",
    "sprache": "en"
   }
  ]
