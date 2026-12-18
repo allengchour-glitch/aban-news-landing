@@ -827,3 +827,5 @@
 2026-12-17T23:12:36.197Z	luxe-epic-elegant.wav	24.57	home	cjreel-1446066260575129600	stimme:nein	anteil		ab:B
 2026-12-17T23:20:46.204Z	luxe-epic-glamour.wav	47.54	schmuck	cjreel-1399973825503956992	stimme:nein	anteil		ab:A
 2026-12-17T23:55:06.834Z	luxe-epic-tech.wav	17.54	allgemein	cjreel-2407090147171616000	stimme:nein	anteil		ab:A
+2026-12-18T00:15:58.000Z	luxe-epic-anime.wav	17.33	mode	bildreel-herren-langarmshirt-aus-durchscheinendem-mesh-629000	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-18T00:19:52.000Z	luxe-epic-spielerisch.wav	4.37	kinder	bildreel-baby-bekleidungsset-aus-baumwolle-3-teilig-629000	stimme:nein	anteil	quelle:bild	ab:A
