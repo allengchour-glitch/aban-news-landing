@@ -3520,7 +3520,7 @@
   "youtube-20261218T0620": {
    "basis_utc": "2026-12-18T06:20:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "Planer-Status Fehler nach dem Termin",
    "handle": "herren-uhr-mit-automatikwerk-614000",
    "handles": [
     "herren-uhr-mit-automatikwerk",
@@ -3532,7 +3532,7 @@
     472341186
    ],
    "reserviert_um": "2026-12-17T06:37:16Z",
-   "status": "geplant",
+   "status": "fehler",
    "termin_utc": "2026-12-18T06:20:00Z",
    "versuche": 1
   },
@@ -3779,8 +3779,26 @@
    "status": "geplant",
    "termin_utc": "2026-12-24T15:05:00Z",
    "versuche": 1
+  },
+  "youtube-20261225T0620": {
+   "basis_utc": "2026-12-25T06:20:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "wasserfester-rucksack-mit-usb-ladeanschluss-9e51aa",
+   "handles": [
+    "pid:16639484887431",
+    "wasserfester-rucksack-mit-usb-ladeanschluss-9e51aa"
+   ],
+   "letzter_versuch": "2026-12-18T06:27:50Z",
+   "mc_ids": [
+    473995942
+   ],
+   "reserviert_um": "2026-12-18T06:27:50Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-25T06:20:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-18T06:19:51Z",
+ "stand": "2026-12-18T06:28:06Z",
  "version": 1
 }

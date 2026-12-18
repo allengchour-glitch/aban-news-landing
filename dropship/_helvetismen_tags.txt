@@ -422,3 +422,4 @@
 2026-12-15	gid://shopify/Product/16803880993159	natel	Portabler Nano-Mist-Sprayer Mini Handy-Steamer
 2026-12-17	gid://shopify/Product/16809403023751	finken	Plüsch Hausschuh mit Löwenmuster
 2026-12-17	gid://shopify/Product/16810785997191	natel	Präzisionsschraubendreher-Set für Handyreparatur
+2026-12-18	gid://shopify/Product/16811864555911	finken	Gefütterte Hausschuhe aus Baumwolle mit Corgi-Motiv

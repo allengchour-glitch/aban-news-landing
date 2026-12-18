@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 06:23 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 06:31 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **21'019**
-- Optionen mit englischen Werten (Kandidaten): 780
+- Produkte gesehen: **24'032**
+- Optionen mit englischen Werten (Kandidaten): 842
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'371
+- Werte mit unbekanntem Wort (unverändert): 2'499
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 23
-- übersprungen «kleidungsstueck-im-wert»: 14
+- übersprungen «kleidungsstueck-im-wert»: 16
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -24,6 +24,7 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
+- `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Jogginghose | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Jogginghose
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -84,5 +85,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`french` 84, `⟨satzbau:adjektiv-vor-nomen⟩` 78, `light` 53, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `⟨satzbau:nomen-nomen⟩` 36, `chain` 36, `cherry` 35, `elegant` 35, `space` 33, `tc` 31, `powder` 29, `bicolor` 28, `end` 26, `gel` 26, `stickers` 26, `four` 25, `happy` 25, `opp` 24, `you` 24, `tea` 23, `eyelashes` 23, `carbon` 22, `of` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `basic` 19, `full` 18, `blossom` 18, `line` 18, `lotus` 18, `sky` 18, `size` 17, `⟨satzbau:praeposition⟩` 17, `two` 17, `waist` 16, `no` 16, `love` 16, `the` 16, `water` 16, `rain` 16, `pin` 15, `rabbit` 15, `diamond` 15, `speed` 15, `hard` 15, `disk` 15, `milk` 13, `starlight` 13, `⟨satzbau:menge-vor-nomen⟩` 13, `card` 13, `ink` 13, `cup` 13, `schnittstelle` 13
+`french` 84, `⟨satzbau:adjektiv-vor-nomen⟩` 83, `light` 56, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `elegant` 40, `⟨satzbau:nomen-nomen⟩` 36, `chain` 36, `cherry` 35, `space` 33, `tc` 31, `four` 30, `powder` 29, `bicolor` 28, `carbon` 26, `end` 26, `gel` 26, `stickers` 26, `of` 25, `happy` 25, `opp` 24, `basic` 24, `you` 24, `tea` 23, `eyelashes` 23, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `full` 18, `two` 18, `blossom` 18, `line` 18, `lotus` 18, `sky` 18, `size` 17, `⟨satzbau:praeposition⟩` 17, `water` 17, `waist` 16, `no` 16, `love` 16, `the` 16, `rain` 16, `pin` 15, `⟨satzbau:nomen-vor-farbe⟩` 15, `rabbit` 15, `avocado` 15, `sunflower` 15, `lamb` 15, `diamond` 15, `speed` 15, `hard` 15, `disk` 15, `starlight` 14, `dark` 14
 
