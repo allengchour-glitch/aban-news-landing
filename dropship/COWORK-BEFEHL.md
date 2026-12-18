@@ -15,7 +15,7 @@ Du arbeitest in meinem eingeloggten Browser. Nichts bezahlen, kein Budget, keine
 
 3a) ERLEDIGT 18.12. ~12:50 UTC von der Cloud-Sitzung per CJ-API (Dispute LX1066 «Unfulfilled Order Cancellation», Erstattung auf CJ-Guthaben) — nichts mehr zu tun.
 
-3) META BUSINESS SUITE (Werbung → Neueste Anzeigen): die Anzeige «Instagram post: Adapter mit USB-Ladung» PAUSIEREN (nicht löschen). Die Schmuck-Verstärkung «boost-schmuck-1712» nicht anfassen.
+3) META ADS MANAGER (adsmanager.facebook.com, Werbekonto 1015994337542948, Business 35506656602316080): Die Anzeige «Instagram post: Adapter mit USB-Ladung» steht schon auf Off, die Änderung ist aber NICHT veröffentlicht: oben rechts «Review and publish (1)» → prüfen, dass nur das Ausschalten drinsteht → «Publish». Danach Zeitraum «Last 7 days» wählen und die Kampagne «boost-schmuck-1712» (Schmuck-Reel) NICHT anfassen, nur Screenshot der Zeile (Ausgaben, Link-Klicks).
 ```
 **Quittung an die Cloud-Sitzung:** «CJ gesendet», «Instagram gespeichert», «Adapter pausiert» (mit Screenshots).
 
