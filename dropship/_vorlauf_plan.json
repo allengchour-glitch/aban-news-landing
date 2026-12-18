@@ -1614,10 +1614,18 @@
   "pin-20261225T1610": {
    "basis_utc": "2026-12-25T16:10:00Z",
    "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16813307036039",
+    "wasserdichte-reisetasche-aus-oxford-gewebe"
+   ],
    "letzter_versuch": "2026-12-18T16:25:09Z",
-   "mc_ids": [],
+   "mc_ids": [
+    474747952
+   ],
    "reserviert_um": "2026-12-18T16:25:09Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-25T16:10:00Z",
    "versuche": 1
   },
@@ -3903,6 +3911,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T16:25:09Z",
+ "stand": "2026-12-18T16:25:54Z",
  "version": 1
 }
