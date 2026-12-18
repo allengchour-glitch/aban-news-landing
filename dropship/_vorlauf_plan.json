@@ -3746,12 +3746,12 @@
     "pid:16810051305863",
     "weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd"
    ],
-   "letzter_versuch": "2026-12-17T12:05:18Z",
+   "letzter_versuch": "2026-12-18T20:35:49Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T12:05:18Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-18T20:35:49Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-19T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261220T0620": {
    "basis_utc": "2026-12-20T06:20:00Z",
@@ -3974,6 +3974,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T20:27:05Z",
+ "stand": "2026-12-18T20:35:49Z",
  "version": 1
 }
