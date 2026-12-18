@@ -242,3 +242,4 @@ FE861B45-FC43-4FE0-8EA5-A9140C9E25D1	2026-12-17	schnitt 3: UNGEEIGNET: kein saub
 6919D7C1-642A-4181-97D2-A8B7B63F1E2D	2026-12-17	schnitt 3: UNGEEIGNET: nur 4.6 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 1421370455985623040	2026-12-17	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 2408020846141604500	2026-12-17	HOOK 2.77 < 3.0
+009F283E-8EC1-46EC-8C4C-199E2B3060A7	2026-12-17	FREMDMARKE: Dropshipping.com, You sell - We source and ship for you!
