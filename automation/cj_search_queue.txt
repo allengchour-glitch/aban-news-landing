@@ -1402,21 +1402,21 @@
 #ohne-treffer 2026-12-18 search:knitted loop scarf
 #done search:fleece lined mittens
 #done search:faux fur mittens
-search:puffer vest men
-search:packable puffer jacket
-search:fleece lined beanie
-search:cable knit headband
-search:knitted balaclava hood
-search:winter boots men waterproof
-search:sherpa lined denim jacket
-search:fleece lined jeans women
-search:bedside caddy organizer
-search:weighted sleep mask
-search:bed sheet holder straps
-search:duvet cover clips
-search:birth flower necklace
-search:mama letter necklace
-search:mother daughter necklace set
-search:pressed flower frame
-search:flower ceramic jewelry dish
-search:satin robe women
+#ohne-treffer 2026-12-18 search:puffer vest men
+#ohne-treffer 2026-12-18 search:packable puffer jacket
+#done search:fleece lined beanie
+#done search:cable knit headband
+#done search:knitted balaclava hood
+#ohne-treffer 2026-12-18 search:winter boots men waterproof
+#ohne-treffer 2026-12-18 search:sherpa lined denim jacket
+#done search:fleece lined jeans women
+#ohne-treffer 2026-12-18 search:bedside caddy organizer
+#done search:weighted sleep mask
+#ohne-treffer 2026-12-18 search:bed sheet holder straps
+#done search:duvet cover clips
+#done search:birth flower necklace
+#done search:mama letter necklace
+#ohne-treffer 2026-12-18 search:mother daughter necklace set
+#ohne-treffer 2026-12-18 search:pressed flower frame
+#ohne-treffer 2026-12-18 search:flower ceramic jewelry dish
+#ohne-treffer 2026-12-18 search:satin robe women
