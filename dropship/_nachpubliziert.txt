@@ -693,3 +693,5 @@ gid://shopify/Product/16812112413063	ipl-haarentfernungsgerat-mit-lichtimpulsen-
 gid://shopify/Product/16812122374535	herren-langarmhemd-aus-baumwolle-mit-karomuste-624000	Herren-Langarmhemd aus Baumwolle mit Karomuster
 gid://shopify/Product/16812122669447	herren-winterparka-mit-kapuze-aus-wildlederimi-504896	Herren-Winterparka mit Kapuze aus Wildlederimitat
 gid://shopify/Product/16812130238855	brosche-schmetterling-mit-perlen-1b8db1	Brosche Schmetterling mit Perlen
+gid://shopify/Product/16812169331079	fahrrad-rucklicht-mit-usb-aufladung-609600	Fahrrad-Rücklicht mit USB-Aufladung
+gid://shopify/Product/16812169429383	weihnachts-countdown-aus-holz-30-cm-905216	Weihnachts-Countdown aus Holz 30 cm
