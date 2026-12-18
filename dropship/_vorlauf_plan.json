@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-17T22:04:22Z",
+ "pruefer_stand": "2026-12-18T00:13:44Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -3167,19 +3167,21 @@
   "tiktok-20261223T1905": {
    "basis_utc": "2026-12-23T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (23:50 UTC)",
-   "handle": "automatik-mechanik-uhr-fur-herren-40-mm-774080",
+   "grund": "",
+   "handle": "floral-lederkartenbeutel-616000",
    "handles": [
-    "automatik-mechanik-uhr-fur-herren-40-mm",
-    "automatik-mechanik-uhr-fur-herren-40-mm-774080",
-    "pid:16808321352071"
+    "floral-lederkartenbeutel",
+    "floral-lederkartenbeutel-616000",
+    "pid:16738209005959"
    ],
-   "letzter_versuch": "2026-12-17T23:50:23Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T23:50:23Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-18T00:12:21Z",
+   "mc_ids": [
+    473731994
+   ],
+   "reserviert_um": "2026-12-18T00:12:21Z",
+   "status": "geplant",
    "termin_utc": "2026-12-23T19:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261224T0705": {
    "basis_utc": "2026-12-24T07:05:00Z",
@@ -3204,16 +3206,16 @@
   "tiktok-20261224T1205": {
    "basis_utc": "2026-12-24T12:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (led-nachtlicht-mit-wasserwellen-effekt-456640): Text 22.90 ≠ live 25.90–25.90",
+   "grund": "Vorrat leer (00:12 UTC)",
    "handle": "led-nachtlicht-mit-wasserwellen-effekt-456640",
    "handles": [
     "led-nachtlicht-mit-wasserwellen-effekt",
     "led-nachtlicht-mit-wasserwellen-effekt-456640",
     "pid:16809494577543"
    ],
-   "letzter_versuch": "2026-12-17T12:05:00Z",
+   "letzter_versuch": "2026-12-18T00:12:43Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T12:05:00Z",
+   "reserviert_um": "2026-12-18T00:12:43Z",
    "status": "offen",
    "termin_utc": "2026-12-24T12:05:00Z",
    "versuche": 0
@@ -3593,16 +3595,16 @@
   "youtube-20261220T0620": {
    "basis_utc": "2026-12-20T06:20:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (23:50 UTC)",
+   "grund": "Vorrat leer (00:13 UTC)",
    "handle": "magnetisches-holz-labyrinth-spiel-268672",
    "handles": [
     "magnetisches-holz-labyrinth-spiel",
     "magnetisches-holz-labyrinth-spiel-268672",
     "pid:16809415278983"
    ],
-   "letzter_versuch": "2026-12-17T23:50:35Z",
+   "letzter_versuch": "2026-12-18T00:12:54Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-17T23:50:35Z",
+   "reserviert_um": "2026-12-18T00:12:54Z",
    "status": "offen",
    "termin_utc": "2026-12-20T06:20:00Z",
    "versuche": 0
@@ -3774,6 +3776,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-17T23:50:44Z",
+ "stand": "2026-12-18T00:13:44Z",
  "version": 1
 }
