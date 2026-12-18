@@ -1322,3 +1322,6 @@ slug:herren-langarmshirt-aus-durchscheinendem-mesh
 slug:bildreel-baby-bekleidungsset-aus-baumwolle-3-teilig
 pid:16811504730503
 slug:baby-bekleidungsset-aus-baumwolle-3-teilig
+name:uformschwangerschaftsschlafkissen
+pid:16741622219143
+slug:u-form-schwangerschaftsschlafkissen-e880a0
