@@ -1338,3 +1338,9 @@
 16809474163079	kein-stecker-merkmal	2026-12-17	Netzteil für Ladegerät in Schwarz
 16809662841223	kein-stecker-merkmal	2026-12-17	Weihnachtsfigur aus Harz mit Heissluftballon
 16810802774407	kein-stecker-merkmal	2026-12-17	Bandeinfasser A10 für Industrienähmaschinen
+16811672502663	kein-stecker-merkmal	2026-12-18	Multifunktionaler elektrischer Rasierer & Haarschneider
+16812112413063	mehrere-varianten	2026-12-18	IPL-Haarentfernungsgerät mit Lichtimpulsen
+16812174967175	nur-eu-version	2026-12-18	Heissluftpistole mit zwei Temperaturstufen
+16812710166919	kein-stecker-merkmal	2026-12-18	Kabelloses Tischladegerät für Möbel
+16812888260999	kein-stecker-merkmal	2026-12-18	Ersatzklinge 1700 W für Standmixer
+16812898091399	kein-stecker-merkmal	2026-12-18	Mini-Entsafter mit Akku · 500 ml

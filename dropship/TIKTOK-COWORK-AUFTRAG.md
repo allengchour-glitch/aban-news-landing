@@ -5,7 +5,7 @@
 > Im Bio steht die Adresse als **Text** (`luxestyle.ch`), aber **kein klickbarer
 > Link**. Der Abschluss-Slide sagt «Link in Bio»: ungenau, aber niemand läuft
 > mehr ins Leere — die Zuschauerin findet den Shop im Bio.
-> Gemessen: 567 Follower · 266 Videos · 477 Likes.
+> Gemessen: 567 Follower · 270 Videos · 480 Likes.
 >
 > **Was den klickbaren Link bringt** (lohnt sich, ist aber kein Blocker):
 > Das Website-Feld gibt es im Privatkonto nicht — live geprüft, «Profil
@@ -20,7 +20,7 @@
 **Automatisch fortgeschrieben.** Alle Dateien liegen öffentlich auf dem Shopify-CDN;
 Cowork kann sie direkt herunterladen, es braucht keinen Repo-Zugriff.
 
-**Profil am 2026-12-17 gemessen:** 567 Follower · 266 Videos · 477 Likes · Bio-Link: **keiner**
+**Profil am 2026-12-18 gemessen:** 567 Follower · 270 Videos · 480 Likes · Bio-Link: **keiner**
 
 ## So vorgehen (gilt für jeden Beitrag)
 1. **Zuerst das Profil ansehen:** tiktok.com/@luxestyle.ch — steht das Produkt dort schon,
@@ -2424,7 +2424,33 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 85. `yoga-massagerolle-390720`
+## 85. `wecklicht-mit-sonnenaufgangssimulation-746688`
+
+**Caption:**
+
+```
+Wecklicht mit Sonnenaufgangssimulation · CHF 24.90
+Kleiner Schweizer Shop aus Belp, kein Konzern. Lieferung 10–20 Werktage, dafür ehrlich angeschrieben · 30 Tage Rückgabe · TWINT oder Rechnung.
+Fragen? Schreib sie in die Kommentare 👇
+Jetzt im Shop 🇨🇭 luxestyle.ch
+
+#luxestyle #shoppingschweiz #homedecor #zuhause #wohnen
+```
+
+**Video (stumm, für Trend-Sound):**
+https://cdn.shopify.com/s/files/1/0943/6856/3585/files/wecklicht-mit-sonnenaufgangssimulation-746688-clean.mp4?v=1797616093
+
+**Slides in dieser Reihenfolge:**
+
+1. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01_50d8ecdd-c6af-49bb-9194-12071f2728a2.jpg?v=1797616075
+2. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/02_ec0041f4-7490-46ac-aea9-d3e83984b9bd.jpg?v=1797616078
+3. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/03_2ecb7769-dda6-460f-8176-87178be00ac3.jpg?v=1797616082
+4. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/04_993b0eb7-6bc6-42e8-9500-bb73f8c79c60.jpg?v=1797616085
+5. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05_afae6849-f47f-4114-8ef6-3e367cc63f45.jpg?v=1797616089
+
+---
+
+## 86. `yoga-massagerolle-390720`
 
 **Caption:**
 

@@ -42,3 +42,4 @@ gid://shopify/Product/16789710635399	Küchenhelfer-Set aus Edelstahl, 7-teilig
 gid://shopify/Product/16801703723399	Perlenarmband – mehrschichtiges Set
 gid://shopify/Product/16807272415623	Retro Glasvase mit Streifen
 gid://shopify/Product/16809631482247	Weihnachtskugeln für den Christbaum
+gid://shopify/Product/16812148195719	Elektrische Seifenblasenmaschine für Kinder

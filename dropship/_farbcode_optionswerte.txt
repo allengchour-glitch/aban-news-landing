@@ -127,3 +127,5 @@ gid://shopify/Product/16767312724359	1	Stil CFLT2001C → Stil	Küchenarmatur sc
 gid://shopify/Product/16780403179911	3	A021 Grau → Grau | A021 Schwarz → Schwarz | A021 Dunkelblau → Dunkelblau	Beach-Schuhe mit elastischem Obermaterial
 gid://shopify/Product/16801166819719	1	HL325 Braun → Braun	Tier-Puppen Stickerei Pullover
 gid://shopify/Product/16800310624647	2	C01 Natürliche Farbe → Natürliche Farbe | C02 Elfenbeinweiss → Elfenbeinweiss	Concealer – langanhaltende Feuchtigkeitskontrolle
+gid://shopify/Product/16809418293639	8	P1170 Rosa → Rosa | P1171 Nelke → Nelke | P1172 Sonnenblume → Sonnenblume | P1173 Tulpe → Tulpe | P1174 Lilie → Lilie | P1175 Chrysantheme → Chrysantheme | P1176 Lotos → Lotos | P1177 Kaktus → Kaktus	Klemmbausteine Blumenstrauss mit Holzsockel
+gid://shopify/Product/16809491497351	1	A152 Animal Park Kissenbezug → Animal Park Kissenbezug	Kissenbezug in U-Form für Stillkissen
