@@ -161,3 +161,5 @@ gid://shopify/Product/16752382378375	erotik	Baby Casual Babydoll mit kurzen Ärm
 gid://shopify/Product/16767323013511	rauchzubehoer	Aluminium-Tabakmühle 4-teilig 50 mm
 gid://shopify/Product/16775649755527	rauchzubehoer	Keramik-Zigarrenascher · tragbar
 gid://shopify/Product/16806275154311	rauchzubehoer	Metall-Tabakspitze mit Griff
+gid://shopify/Product/16812017451399	rauchzubehoer	Wiederaufladbares Sturmfeuerzeug mit Uhr
+gid://shopify/Product/16812174442887	rauchzubehoer	Elektronisches Lichtbogen-Feuerzeug aus Metall

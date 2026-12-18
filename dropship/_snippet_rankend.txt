@@ -11652,3 +11652,83 @@ wimpernstempel-eyeliner-2-in-1-577600	Dieser Eyeliner ist ein praktisches 2-in-1
 15496704622977	Dieser stilvolle Kissenbezug ist die perfekte Ergänzung für dein Wohnzimmer oder deinen Teeraum. Erhältlich in den Grössen 45x45 cm und 32x52 cm.
 15496704655745	Dieser stilvolle Keramik-Doppelnapf wurde speziell für Katzen entwickelt und fördert eine gesunde Haltung beim Fressen.
 15496704688513	Das multifunktionale Split-Bauchtrainer ist dein idealer Begleiter für ein effektives Bauchmuskeltraining. Kompakte Masse von 75 x 13.5 x 7 cm.
+15496704917889	Dieser praktische Spender ist ideal für Hunde und Katzen und sorgt dafür, dass dein Haustier immer Zugang zu frischem Wasser oder Futter hat.
+15496704983425	Die intelligente Boxmaschine mit Bluetooth-Musik ist ein innovatives Trainingsgerät für alle Box- und Fitnessbegeisterten.
+15496705147265	Dieser spezielle Fressnapf wurde entwickelt, um den Nacken und die Wirbelsäule deines Haustieres beim Fressen zu schonen.
+15496705704321	Dieser praktische 2-in-1 Futter- und Wasserspender ist ideal für Katzen und Hunde.
+15496705769857	Das Mobile Wireless Gamepad ist ein kleiner Controller für Smartphones und macht das Spielen auf dem Handy handlicher. Stromversorgung: Batterie/Akku.
+15496705868161	Diese kabelgebundene Gaming-Tastatur bietet ein taktiles Tippgefühl, das an mechanische Tastaturen erinnert.
+15496705900929	Dieses stilvolle und langlebige Halsband aus Echtleder ist perfekt für deinen vierbeinigen Freund. Aus hochwertigem Echtleder gefertigt.
+15496705999233	Dieser kompakte Gamecontroller wurde für eine breite Palette von Plattformen entwickelt und bietet Gaming-Enthusiasten Flexibilität.
+15496706097537	Dieses robuste Hundehalsband aus Nylon und Flanell ist der ideale Begleiter für deinen Vierbeiner. Wasserdicht für alle Wetterbedingungen.
+15496706195841	Der Mobile Gaming Controller ist ein kleines Zubehör für Smartphones, gedacht für Spiele, bei denen schnelle Schüsse zählen. Masse: 38mm × 32mm × 12mm.
+15496710881665	Diese Sandalen im Römer-Stil vereinen Komfort und zeitloses Design. Obermaterial und Innenmaterial aus Mikrofaserleder.
+15496711078273	Diese lässigen Damen-Sandalen sind die perfekte Ergänzung für deine Sommergarderobe. Obermaterial aus Wildleder.
+15496711274881	Diese modischen Keilabsatz-Sandalen im römischen Stil sind die perfekte Ergänzung für deine Sommergarderobe. Obermaterial aus Kunstleder.
+15496711307649	Diese vielseitigen Damen-Sandalen sind die ideale Wahl für Frühling, Sommer und Herbst.
+15496711373185	Diese stilvollen Keilabsatz-Sandalen für Damen sind der ideale Begleiter für den Sommer. Sohlenmaterial: Gummi.
+15496711438721	Diese stilvollen Retro-Mules sind die perfekte Ergänzung für jede Garderobe. PU-Innenmaterial und Gummisohle für Langlebigkeit.
+15496711504257	Diese stilvollen Baotou Riemchensandalen für Damen präsentieren sich mit einer modernen, eckigen Zehenpartie und einem eleganten, tief ausgeschnittenen …
+15496846770561	Diese Damensandalen im Retro-Stil mit eckiger Zehe und extrahohem Absatz sind eine stilvolle Ergänzung für jede Garderobe.
+15496846901633	Dieses Set bringt Retro-Gaming-Flair auf deine Konsole oder deinen PC. Gewicht: ca. 389 g.
+15496847753601	Diese eleganten Pumps für Damen sind vielseitig einsetzbar und eignen sich perfekt für den Alltag. Niedriger Blockabsatz (1–3 cm).
+15496847819137	Dieses kabellose Gamepad ist speziell für die Wii-Konsole entwickelt worden und bietet ein immersives Spielerlebnis durch Vibrationsfeedback.
+15496848474497	Die Beach Sandalen sind ideal für den Strand oder den Alltag.
+15496848638337	Dieser Gaming-Controller ist ein Zubehör für das Mobiltelefon und richtet sich an alle, die ihre Handyspiele lieber mit einem Gamepad spielen als allein …
+15496849326465	Diese stilvollen Plateau-Sandalen im angesagten Römer-Stil sind ein vielseitiger Begleiter für warme Tage. Gummisohle.
+15496849490305	Dieses kabellose Gamepad für die PS4 bietet dir ein immersives Spielerlebnis. Kabellose Bluetooth-Verbindung.
+15496850276737	Die lässigen Plateau-Clogs sind die idealen Begleiter für den Sommer. Robuste Gummiaussensohle.
+15496850309505	Das GAMO Einhand-Gamepad ist ein innovatives Zubehör für deine Spielkonsole, das speziell für eine komfortable und effiziente Einhandbedienung entwickelt …
+15496850833793	Sorge für die Sicherheit deines Vierbeiners bei Spaziergängen in der Dämmerung oder Dunkelheit mit diesem praktischen LED-Navigationslicht.
+15496851063169	Diese eleganten Slip-On Ballerinas im europäisch-amerikanischen Stil sind die perfekte Ergänzung für deine Alltagsgarderobe im Frühling, Sommer und Herbst.
+15496851161473	Dieses kabellose Gamepad ist ein Controller für die Spielkonsole, die im Produktnamen genannt ist. Gewicht: ca. 300 g.
+15496851685761	Dieser wasserdichte GPS-Tracker wurde speziell für Haustiere wie Hunde und Katzen entwickelt, um deren Sicherheit zu gewährleisten.
+15496851882369	Diese modischen Chunky-Sandalen sind die perfekte Ergänzung für deine Sommergarderobe. Erhältliche Grössen: 36-43.
+15496853029249	Diese stilvollen Damenschuhe mit klobigem Absatz sind ein echter Blickfang. Hoher Chunky-Absatz (6–8 cm).
+15496862957953	Dieses Gamepad ist ein Controller mit USB-Anschluss und zählt zum Spielkonsolen-Zubehör. Stromversorgung: Batterie/Akku.
+15496863023489	Dieses praktische Ladegerät für Nintendo Switch-Controller bietet zwei Betriebsmodi: einen Grip-Modus für komfortables Laden während des Spielens und …
+15496863187329	Dieser praktische Konverter ermöglicht dir den Anschluss von Tastatur und Maus an deine Spielkonsole.
+15496863285633	Das IPEGAPG-9120 Wireless Bluetooth Gamepad wurde speziell für ein optimiertes Gaming-Erlebnis entwickelt.
+15496863449473	Entdecke die ultimative Anpassung mit diesem kabelgebundenen mechanischen RGB-Tastatur-Kit. Gewicht: ca. 800 g.
+15496891695489	Der Gaming-Tastatur-Adapter ist kompatibel mit Apple-Geräten und ermöglicht es, eine Tastatur mit deinem Smartphone zu verbinden. Gewicht: ca. 130 g.
+15496891924865	Diese modischen Keile-Sandalen im europäisch-amerikanischen Stil sind die perfekte Ergänzung für deine Sommergarderobe.
+15496892154241	Dieser mobile Gaming-Controller wurde speziell für iPhone-Modelle mit Apple iOS-System entwickelt. Kompakte Grösse: 157 x 110 x 40 mm.
+15496892547457	Dieser Gaming-Griff wurde speziell für mobile Gamer entwickelt und ist mit Smartphones bis zu einer Grösse von 6.5 Zoll und einer Dicke von maximal 10 mm …
+15496936456577	Dieses kompakte Bluetooth-Gamepad ist vielseitig einsetzbar und eignet sich perfekt für mobile Gaming-Erlebnisse, VR-Anwendungen oder als praktische …
+15496981250433	Die Wedgesandalen sind durch ihre einzigartige Optik, bequemen Tragekomfort und vielfältige Farbauswahl gekennzeichnet. Grössen von 36 bis 43 erhältlich.
+15496981315969	Der Game Controller H10 ist ein innovatives Zubehör für mobile Gamer. Lange Akkulaufzeit: 2500 mAh oder 5000 mAh.
+15496981512577	Die Strand-Sandalen sind ideal für den täglichen Gebrauch.
+15496981643649	Dieses Gamepad ist aus Kunststoff gefertigt und bietet eine zuverlaessige Unterstuetzung für deine Gaming-Erfahrung. Gewicht: ca. 450 g.
+15496981741953	Diese vielseitigen Slip-on Schuhe sind ideal für den täglichen Gebrauch in den wärmeren Monaten. Flacher Absatz (1–3 cm) für hohen Tragekomfort.
+15496981774721	Dieses Leuchthalsband aus einer Nylon-Angelschnur-Mischung sorgt für optimale Sichtbarkeit deines Haustiers bei Dunkelheit.
+15496981807489	Der G4 Bluetooth Mobile Game Controller ist ein brandneues Gamepad, das speziell für VR-Mobiltelefone entwickelt wurde.
+15496981873025	Diese lässigen Outdoor-Sandalen im europäisch-amerikanischen Stil sind ideal für Erwachsene und bieten optimalen Komfort.
+15496981971329	Dieses vielseitige LED-Halsband ist ideal für Haustiere wie Hunde und Pferde, um deren Sichtbarkeit bei schlechten Lichtverhältnissen oder in der …
+15496982135169	Diese stilvollen High-Heel Sandalen für Damen sind die perfekte Ergänzung für deine Sommergarderobe. Absatzhöhen: 6 cm und 9 cm.
+15496982200705	Diese Handgelenkschlaufen wurden speziell für Nintendo Switch Joy-Cons entwickelt und kommen im praktischen Doppelpack.
+15496982266241	Sorge für mehr Sicherheit bei Spaziergängen in der Dämmerung oder Dunkelheit mit diesem praktischen USB-Leuchthalsband.
+15496982299009	Dieses robuste Outdoor-Halsband aus Nylon ist ideal für mittelgrosse bis grosse Hunde.
+15496982331777	Diese stilvollen Damenschuhe im Vintage-Look sind die perfekte Ergänzung für deine Herbstgarderobe. Obermaterial aus echtem Leder.
+15496982462849	Das LED-Hundehalsband Fashion ist ein praktisches und stilvolles Accessoire für deinen Vierbeiner. Material: Silikon.
+15496982593921	Verleih deinem Vierbeiner einen festlichen Look mit diesem stilvollen Hunde-Halsband im britischen Design. Gewicht: ca. 40 g – 82 g (je nach Variante).
+15496991932801	Das Ninja Gamepad ist ein vielseitiges Gaming-Zubehör, das speziell für den Einsatz mit Android- und Apple-Mobiltelefonen sowie Computern entwickelt wurde.
+15497043739009	Die Wedge-Plattform-Sandalen sind ideal für den Sommer. Grössen: 36, 37, 38, 39, 40, 41, 42, 43.
+15497044164993	Diese eleganten Sandalen für Damen sind die perfekte Ergänzung für jede Sommergarderobe. Robuste Gummisohle.
+15497044525441	Dieses Gadget verwandelt dein Smartphone in eine Gaming-Zentrale. Gewicht: ca. 50 g.
+15497045541249	Diese stilvollen Damen Pumps im koreanischen Stil sind die perfekte Wahl für Frühling und Sommer. Bequemer Chunky-Absatz (3-5 cm).
+15497045836161	Verleih deinem Vierbeiner einen Hauch von britischem Chic mit diesem stilvollen Halsband. Hergestellt aus strapazierfähiger Polyester-Baumwolle.
+15497149022593	Das Gamepad mit 6-Finger-Design ist ein Zubehör für Spielerinnen und Spieler am Smartphone und lässt sich über USB verbinden. Gewicht: ca. 186 g.
+15497149088129	Die flachen Leder-Sandalen sind ideal für den Alltag. Grössen: 34, 35, 36, 37, 38, 39.
+15497149219201	Diese multifunktionale Ladestation ist die ideale Ergänzung für alle PS4- und PS Move-Besitzer. Ausgangsspannung: DC 5V.
+15497149383041	Diese sportlichen Damensandalen sind ideal für warme Tage. Leichte Plateau-Sohle aus Gummi.
+15497150235009	Diese stilvollen Plateau-Sandalen für Damen präsentieren sich im europäischen und amerikanischen Stil und sind eine modische Ergänzung für jede Garderobe.
+15497150628225	Dieser innovative Anti-Kollisionsring für Hunde ist die perfekte Ergänzung für jedes Halsband.
+15497150693761	Diese stilvollen Ballerinas vereinen einzigartiges Design mit hohem Tragekomfort. Mittelhoher Absatz (3-5 cm).
+15497150759297	Dieses hochwertige Hundehalsband aus PU-Material ist ein stilvolles und praktisches Accessoire für deinen Vierbeiner.
+15497150857601	Verbessere dein mobiles Gaming-Erlebnis mit diesem innovativen Trigger-Griff. Gewicht: ca. 85 g.
+15497150955905	Diese modischen Retro-Sandalen im römischen Stil sind perfekt für Sommer und Herbst. Mittelhoher Absatz (3–6 cm).
+15497150988673	Dieses robuste Halsband für Hunde ist aus strapazierfähigem Schirmseil gefertigt und bietet optimalen Komfort und Sicherheit.
+15497151021441	Diese Ladestation wurde speziell für die Bedürfnisse von PS4-Gamern entwickelt.
+15497151119745	Diese stilvollen Peep-Toe Sandalen sind die perfekte Ergänzung für jede Garderobe. Niedriger Chunky-Heel (weniger als 3 cm).
+15497151185281	Verleih deinem grossen Hund einen markanten Look mit diesem Halsband im Punk-Stil.
+15497151250817	Erweitere deinen PS4 Controller mit dieser praktischen Bluetooth-Tastatur.
