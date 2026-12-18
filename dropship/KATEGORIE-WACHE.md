@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-18T07:03Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-18T07:21Z
 
-Aktive gescannt: 354 · ohne Kategorie: 354 · heute gesetzt: 350 (SCHARF, CAP 3000) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 31 · ohne Kategorie: 31 · heute gesetzt: 27 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kinderbauklotze-aus-plastik-musik-stimme-285056 · Spass-Elektronik → Toys & Games > Toys > Building Toys
-- grobstrickpullover-mit-puffaermeln-638600 · Trend-Produkt → Apparel & Accessories > Clothing
-- elektrisches-gesichtsreinigungsgerat-mit-ultra-395712 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- gestreiftes-herrenhemd-mit-spitzem-kragen-623800 · Herrenmode → Apparel & Accessories > Clothing
-- reinigungsaufsatz-fur-elektrische-zahnbursten-db1342 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- led-schminkspiegel-mit-metallrahmen-624400 · Beauty-Tools → Health & Beauty > Personal Care > Cosmetics > Cosmetic Tools
+- weihnachtsgirlande-mit-beleuchtung-2-7-m-516864 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- schmuckset-aus-titanstahl-mit-schloss-armband-b9d088 · Schmuck → Apparel & Accessories > Jewelry
+- christbaumdecke-aus-rotem-samtstoff-122-cm-008128 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- schwenkbarer-kosmetikspiegel-zur-wandmontage-601500 · Beauty-Tools → Health & Beauty > Personal Care > Cosmetics > Cosmetic Tools
 
