@@ -72,6 +72,9 @@ Arbeitsteilung: **Alles mit Schnittstelle/Mail macht die Cloud-Sitzung selbst** 
 ## 2026-12-18 · 🎵 TikTok-Unternehmensverifizierung eingereicht (Status «ausstehend»)
 Betreiber reichte 18.12. ~15:00 UTC die Gewerbeanmeldung/Unternehmensverifizierung ein: Bild = Seite 1 des BFS-UID-Briefs (aus Gmail-Anhang `uid@bfs.admin.ch` 16.12. als PNG gerendert, **Seite 2 enthält das UID-Register-Passwort → nie hochladen; Betreiber soll es ändern**), Name = Name im Adressfeld (Einzelfirma im UID-Register unter dem eigenen Namen, «LuxeStyle» steht NICHT im Brief), Geschäftslizenznummer = UID CHE-177.461.187. Ergebnis-Frage per Erinnerung `trig_01SKgakCmkCYgGqwVj9aBELA` (21.12. 09:20 UTC). Parallel läuft Workflow wf_02db5586-020 (TikTok A–Z: Leistung, Ads-Stand, Automation-Audit, Best Practices).
 
+## 2026-12-18 · 🔑 UID-Register-Passwort geändert (Betreiber «uid pw geändert»)
+Das Passwort aus dem UID-Brief (Seite 2, im Chat gezeigt) ist vom Betreiber geändert worden; der alte Wert ist wertlos. Regel bleibt: Brief-Seite 2 nie weitergeben.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
