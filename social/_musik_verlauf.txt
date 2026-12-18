@@ -848,3 +848,4 @@
 2026-12-18T08:58:11.807Z	luxe-epic-hybrid.wav	20.7	gadget	cjreel-1534732269229977600	stimme:nein	anteil		ab:A
 2026-12-18T09:32:06.307Z	luxe-epic-warm.wav	28.8	home	cjreel-1758751299367079936	stimme:nein	anteil		ab:B
 2026-12-18T09:47:37.833Z	luxe-epic-fantasy.wav	15.18	haustier	cjreel-1446736417911869440	stimme:nein	anteil		ab:A
+2026-12-18T09:56:28.854Z	luxe-adventure-uplift.wav	45.8	haustier	cjreel-1693870317166403584	stimme:nein	anteil		ab:A
