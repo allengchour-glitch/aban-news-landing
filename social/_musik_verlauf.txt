@@ -851,3 +851,4 @@
 2026-12-18T09:56:28.854Z	luxe-adventure-uplift.wav	45.8	haustier	cjreel-1693870317166403584	stimme:nein	anteil		ab:A
 2026-12-18T09:59:25.464Z	luxe-epic-elegant.wav	3.09	schmuck	cjreel-1577971046542749696	stimme:nein	anteil		ab:A
 2026-12-18T10:02:20.939Z	luxe-epic-trailer.wav	44.5	mode	cjreel-1728298713858187264	stimme:nein	anteil		ab:A
+2026-12-18T10:30:48.265Z	luxe-epic-hero.wav	33.41	home	cjreel-1753345720804978688	stimme:nein	anteil		ab:A
