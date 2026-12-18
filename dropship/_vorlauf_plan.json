@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-18T05:01:33Z",
+ "pruefer_stand": "2026-12-18T07:08:08Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -3241,6 +3241,25 @@
    "termin_utc": "2026-12-24T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261225T0705": {
+   "basis_utc": "2026-12-25T07:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "kugelbahn-bausteine-mit-aufbewahrungsbox-706624",
+   "handles": [
+    "kugelbahn-bausteine-mit-aufbewahrungsbox",
+    "kugelbahn-bausteine-mit-aufbewahrungsbox-706624",
+    "pid:16811883725191"
+   ],
+   "letzter_versuch": "2026-12-18T07:07:10Z",
+   "mc_ids": [
+    474022282
+   ],
+   "reserviert_um": "2026-12-18T07:07:10Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-25T07:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -3799,6 +3818,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T06:53:33Z",
+ "stand": "2026-12-18T07:08:08Z",
  "version": 1
 }
