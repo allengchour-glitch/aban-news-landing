@@ -1,4 +1,4 @@
-# Feinkategorie (automatisch, 2026-12-18 09:25 UTC)
+# Feinkategorie (automatisch, 2026-12-18 10:22 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
@@ -7,29 +7,18 @@ Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 | gleich | 42226 |
 | shopify-feiner | 18667 |
 | anderer-zweig | 1956 |
-| rueckfall-grob | 1278 |
+| rueckfall-grob | 1338 |
 | kein-google | 1099 |
-| verfeinern | 60 |
 | titelprobe-nein | 24 |
 | kreuz | 13 |
 | schon-im-ledger | 13 |
 | ohne-kategorie | 4 |
 | keine-zuordnung | 1 |
-| **geschrieben** | 60 (Fehler 0) |
+| verfeinern | 0 |
+| **geschrieben** | 0 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
-- 29 → Toys > Building Toys
-- 9 → Clothing > Outerwear > Coats & Jackets
-- 9 → Exercise & Fitness
-- 3 → Filing & Organization > Calendars, Organizers & Planners
-- 3 → Jewelry > Necklaces
-- 2 → Clothing > Pants
-- 1 → Clothing > Sleepwear & Loungewear
-- 1 → Clothing > Shirts & Tops
-- 1 → Clothing > Dresses
-- 1 → Clothing > Activewear
-- 1 → Personal Care > Sleeping Aids > Eye Masks
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
