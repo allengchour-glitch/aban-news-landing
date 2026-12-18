@@ -1,28 +1,10 @@
 # COWORK-BEFEHL — Fassung 21.09.2026, 09:40 UTC (für heute Abend)
 
-## 🆕 18.12.2026 — 3 Portal-Aufgaben in DEINEM Browser (Cowork: «Arbeite dropship/COWORK-BEFEHL.md ab», nur diesen Block)
-> Warum über dich: CJ-Portal und Instagram brauchen deinen Login. Die Cloud-Sitzung hat die Mail an CJ schon gesendet; das Portal-Ticket ist nur die zweite Absicherung.
-
-```
-Du arbeitest in meinem eingeloggten Browser. Nichts bezahlen, kein Budget, keine Abos, keine Kündigung. Passwort/2FA gebe ich selbst ein. Nach jeder Aufgabe ein Screenshot.
-
-1) CJ-PORTAL (Mine → Ticket List): Ticket T202612181040023531 (Products Discontinued, LX1062 / SD2612111038290667600). Der Betreiber nimmt den ÄHNLICHEN Ersatzartikel an (18.12. «doch schick das uhr»). Im Ticket «Reply Now» bzw. «Ähnlichen Artikel akzeptieren» wählen und senden:
-   We accept the similar item. Please ship it to the original address of order SD2612111038290667600 as soon as possible and send the new tracking number. Thank you.
-   (Der Stornierungs-Dispute für LX1062 hat die Cloud-Sitzung 18.12. ~16:00 UTC per API zurückgezogen, Status 700. LX1066 bleibt storniert/offen.)
-
-1b) CJ-PORTAL, Ticket T202612131732483771 (LX1056/LX1058 «Ausstehender Beschluss», beide inzwischen VERSANDT): «Antwort», senden: Both orders (SD2612071559190661200 and SD2612080937590641300) have shipped now. Thank you, please close this ticket.
-
-2) INSTAGRAM (Konto @luxestyle.ch, Profil bearbeiten):
-   Name: LuxeStyle | Schmuck & Uhren Schweiz
-   Bio: Schmuck, Uhren & Accessoires für die Schweiz · 30 Tage Rückgabe · Klarna & TWINT · -10% mit Code WELCOME10
-   «Auffälligen Folgen-Button» einschalten. Speichern.
-
-3a) ERLEDIGT 18.12. ~12:50 UTC von der Cloud-Sitzung per CJ-API (Dispute LX1066 «Unfulfilled Order Cancellation», Erstattung auf CJ-Guthaben) — nichts mehr zu tun.
-
-3) META ADS MANAGER (adsmanager.facebook.com, Werbekonto 1015994337542948, Business 35506656602316080): Die Anzeige «Instagram post: Adapter mit USB-Ladung» steht schon auf Off, die Änderung ist aber NICHT veröffentlicht: oben rechts «Review and publish (1)» → prüfen, dass nur das Ausschalten drinsteht → «Publish». Danach Zeitraum «Last 7 days» wählen und die Kampagne «boost-schmuck-1712» (Schmuck-Reel) NICHT anfassen, nur Screenshot der Zeile (Ausgaben, Link-Klicks).
-```
-**Quittung an die Cloud-Sitzung:** «CJ gesendet», «Instagram gespeichert», «Adapter pausiert» (mit Screenshots).
-
+## ✅ 18.12.2026 — Portal-Aufgaben: STAND 16:40 UTC (nichts mehr für Cowork offen)
+- CJ-Disputes LX1066 (SH2612181304191336100) und LX1062 (zurückgezogen, Ersatz angenommen) per CJ-API von der Cloud-Sitzung erledigt; im Portal unter «Dispute» sichtbar, kein weiteres Ticket nötig. Tickets T202612131732483771 und T202612181040023531 vom Betreiber beantwortet.
+- Meta Ads Manager: «Adapter mit USB-Ladung» steht auf Off, nichts zu veröffentlichen (Cowork bestätigt).
+- Instagram: Bio gespeichert (Cowork). **Offen nur für den Betreiber in der App:** Name `LuxeStyle | Schmuck & Uhren Schweiz` und «Auffälliger Folgen-Button».
+- Quittungsdatei `COWORK-QUITTUNG.md` entfällt (Cowork hat auf dem PC kein Git/Shell).
 
 ## 🆕 26.11.2026 abends — Microsoft + Trustpilot in DEINEM Browser (diesen Block 1:1 in Claude/Cowork auf dem PC einfügen)
 > Warum über dich: Die Cloud-Sitzung hat keinen Login bei Microsoft und Trustpilot. Trustpilot hat einen Bot-Schutz, der nicht umgangen werden darf.
