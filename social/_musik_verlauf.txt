@@ -857,3 +857,4 @@
 2026-12-18T10:53:57.323Z	luxe-epic-warm.wav	17.04	home	cjreel-1771056378212261888	stimme:nein	anteil		ab:A
 2026-12-18T12:18:49.645Z	luxe-epic-tech.wav	43.2	allgemein	cjreel-1608394580477620224	stimme:nein	anteil		ab:A
 2026-12-18T12:21:18.683Z	luxe-epic-anime.wav	17.33	fitness	cjreel-1411944398891126784	stimme:nein	anteil		ab:A
+2026-12-18T18:46:59.800Z	luxe-epic-glamour.wav	16.44	allgemein	cjreel-1667778638453940224	stimme:nein	anteil		ab:B
