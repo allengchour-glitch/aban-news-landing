@@ -3329,3 +3329,7 @@ gid://shopify/Product/16810448585095	nicht-versendbar	Magnetischer Sanduhr-Timer
 gid://shopify/Product/16810781475207	ok	Magnetizer und Demagnetizer – 19×29×40 mm
 gid://shopify/Product/16810781573511	ok	Magnetische Kreuzschlitz-Schraubendreher-Set 8 Stück
 gid://shopify/Product/16810782065031	ok	Magnetischer Hex-Drill-Set mit 110 mm und 65 mm
+gid://shopify/Product/16811854332295	ok	Magnetische Bausteine im Set mit Box
+gid://shopify/Product/16811582587271	nicht-versendbar	Kinderküchen-Schneideset aus Holz mit Magneten
+gid://shopify/Product/16812033343879	ok	Feuchtigkeitsspendendes Fixierspray
+gid://shopify/Product/16810801430919	ok	Magnetischer Aufnehmer mit LED-Licht
