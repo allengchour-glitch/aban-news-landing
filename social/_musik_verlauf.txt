@@ -831,3 +831,5 @@
 2026-12-18T00:19:52.000Z	luxe-epic-spielerisch.wav	4.37	kinder	bildreel-baby-bekleidungsset-aus-baumwolle-3-teilig-629000	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-18T00:30:27.130Z	luxe-epic-hero.wav	23.09	home	cjreel-58CE196D-34FC-4BD8-BFFD-E17723E880A0	stimme:nein	anteil		ab:A
 2026-12-18T01:37:21.000Z	luxe-epic-winter.wav	5.25	schmuck	bildreel-perlenkette-mit-herz-und-kreuzanhanger-668500	stimme:nein	anteil	quelle:bild	ab:A
+2026-12-18T01:45:21.000Z	luxe-epic-herbst.wav	46.73	allgemein	bildreel-spitzen-bh-mit-bugel-und-push-up-628000	stimme:nein	anteil	quelle:bild	ab:A
+2026-12-18T01:47:34.000Z	luxe-epic-hybrid.wav	41.37	allgemein	bildreel-bunte-kaleidoskop-bauklotze-24-stuck-bc5af0	stimme:nein	anteil	quelle:bild	ab:B
