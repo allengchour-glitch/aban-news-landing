@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T12:56:26Z",
+ "stand": "2026-12-18T17:34:26Z",
  "scharf": true,
  "leer_gefunden": 0,
  "duenn": 13,
@@ -11,10 +11,10 @@
  "fehler": [],
  "veroeffentlicht_48h": {
   "apps": {
-   "autopilot2": 12
+   "?": 250
   },
-  "von": "2026-12-16T08:50:27Z",
-  "bis": "2026-12-17T07:27:15Z",
-  "gesamt": 12
+  "von": "2026-12-18T15:39:51Z",
+  "bis": "2026-12-18T15:40:07Z",
+  "gesamt": 250
  }
 }
