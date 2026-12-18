@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 05:04 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 05:06 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **9'010**
-- Optionen mit englischen Werten (Kandidaten): 324
+- Produkte gesehen: **9'642**
+- Optionen mit englischen Werten (Kandidaten): 402
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 787
+- Werte mit unbekanntem Wort (unverändert): 1'056
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 13
+- übersprungen «kollision-nach-uebersetzung»: 15
 - übersprungen «kleidungsstueck-im-wert»: 8
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -42,6 +42,8 @@
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
 - `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Gelb 3pcs → Gelb · 3 Stück
 - `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
+- `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -74,5 +76,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:nomen-nomen⟩` 30, `⟨satzbau:adjektiv-vor-nomen⟩` 29, `opp` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `chain` 18, `size` 17, `tea` 15, `one` 13, `carbon` 13, `⟨satzbau:praeposition⟩` 12, `water` 11, `cherry` 10, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `elegant` 10, `perforated` 10, `shell` 10, `ding` 10, `blossom` 9, `insert` 9, `milk` 8, `waist` 8, `degrees` 8, `rope` 8, `stone` 8, `sport` 8, `button` 8, `light` 7, `hot` 7, `cocoa` 7, `filter` 7, `modelle` 6, `snake` 6, `handle` 6, `mokka` 6, `powder` 6, `soft` 6, `washed` 6, `drei` 5, `color` 5, `four` 5, `bright` 5, `smoke` 5, `machine` 5, `fog` 5, `fruit` 5, `skin` 5, `moonlight` 5, `meter` 5, `sunflower` 5, `3english` 5, `3chinese` 5, `4chinese` 5, `4english` 5, `cn` 5, `universal` 5, `fan` 4, `zipper` 4
+`⟨satzbau:adjektiv-vor-nomen⟩` 35, `⟨satzbau:nomen-nomen⟩` 31, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `chain` 18, `line` 18, `size` 17, `tea` 15, `cherry` 15, `tc` 15, `⟨satzbau:praeposition⟩` 13, `one` 13, `carbon` 13, `blossom` 12, `ball` 11, `elegant` 11, `water` 11, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `powder` 10, `perforated` 10, `shell` 10, `ding` 10, `⟨satzbau:nomen-vor-farbe⟩` 9, `insert` 9, `milk` 8, `waist` 8, `degrees` 8, `rope` 8, `stone` 8, `sport` 8, `button` 8, `light` 7, `hot` 7, `cocoa` 7, `fiber` 7, `filter` 7, `suit` 7, `data` 7, `modelle` 6, `snake` 6, `bag` 6, `handle` 6, `two` 6, `mokka` 6, `skin` 6, `no` 6, `soft` 6, `the` 6, `washed` 6, `15promax` 6, `log` 6, `farbverpackung` 6
 
