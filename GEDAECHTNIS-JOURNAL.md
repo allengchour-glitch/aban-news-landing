@@ -114,6 +114,9 @@ Befund Suche «Uhren CH - Test 1205» (05.–18.12.): CHF 8.99, 30 Klicks, 0 Kä
 ## 2026-12-18 · ✅ Microsoft-Negativfilter ANGEWENDET (Betreiber «ja», HYPD-Entwurf ns7ds9bh…)
 19 Negativ-Phrasen auf Suchkampagne 572585615 («Uhren CH - Test 1205») live, 19/19 applied (audemars, patek, zenith, bulova, maurice lacroix, baume, mercier, dolce gabbana, lige, quasar, chrono24, douglas, landjäger, dissing, wertentwicklung, wo finde, bader, tudor, hamilton). Budget unverändert (CHF 22/Tag gesamt). Offen: Shopping-Verkaufsland (nur in Microsoft-Oberfläche, zuerst 572418004), Kampagne endet 19.12. (Januar-Neustart mit Negativset, Sitelinks, geprüftem Kauf-Tracking), UET «Checkout Completed» feuert nie. Nachmessen 19.12.
 
+## 2026-12-18 · 🛒 Microsoft-Shopping: Land nicht setzbar (Cowork-Bericht)
+«Nach Land/Region des Angebots filtern» in «Uhren-Test 1205» ausgegraut («Mindestens eine Feedbezeichnung oder ein Verkaufsland …»); nichts gespeichert. Ursache = vermutlich Merchant-Center-Store 50042597 ohne Feed mit Land/Feedbezeichnung bzw. ohne genehmigte Produkte. Cowork-Auftrag «Microsoft Merchant Center ansehen» in COWORK-BEFEHL.md (nur lesen). Danach Entscheid: Feed anlegen/verknüpfen oder Shopping auf Microsoft lassen.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).

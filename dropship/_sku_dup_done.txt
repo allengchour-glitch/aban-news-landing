@@ -759,3 +759,4 @@ gid://shopify/Product/16801178747271	CJYD188809701AZ	Elektrischer Nagelschleifer
 gid://shopify/Product/16801136148871	CJZJ102099401AZ	Künstliche Fingernägel zum Aufkleben, lang spitz
 gid://shopify/Product/16807205503367	CJJJJFZT00654-1STYLE-50CMX50CM	Kissenbezug mit Cartoon-Muster
 gid://shopify/Product/16807394967943	CJJJJFZT00652-WATER BLUE-45X45CM	Samtkissenbezug mit Karomuster 45 x 45 cm
+gid://shopify/Product/16812218024327	CJJJJFZT00682-GREEN	Aufblasbares Campingkissen für unterwegs
