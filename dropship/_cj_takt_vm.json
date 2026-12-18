@@ -1,11 +1,12 @@
 {
  "host": "vm",
- "stunde": "2026-12-18T02:00Z",
- "stand": "2026-12-18T02:58:58Z",
+ "stunde": "2026-12-18T04:00Z",
+ "stand": "2026-12-18T04:15:08Z",
  "fenster_min": 60,
- "summe": 90,
+ "summe": 53,
  "skripte": {
-  "cj_sku_import.mjs": 46,
-  "cj_category_fill.mjs": 44
+  "cj_sku_import.mjs": 24,
+  "cj_category_fill.mjs": 24,
+  "cj_verfuegbarkeit.py": 5
  }
 }

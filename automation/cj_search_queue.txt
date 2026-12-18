@@ -1390,14 +1390,14 @@
 #ohne-treffer 2026-12-18 search:document file organizer
 #done search:under sink organizer
 #done search:space saving hangers
-search:wooden cord organizer box
-search:knitted wrist warmers
-search:fingerless gloves knitted
-search:wool socks women
-search:radiator reflector foil
-search:thermal blackout curtains
-search:heated car seat cushion
-search:window draft seal tape
+#ohne-treffer 2026-12-18 search:wooden cord organizer box
+#ohne-treffer 2026-12-18 search:knitted wrist warmers
+#ohne-treffer 2026-12-18 search:fingerless gloves knitted
+#ohne-treffer 2026-12-18 search:wool socks women
+#ohne-treffer 2026-12-18 search:radiator reflector foil
+#done search:thermal blackout curtains
+#done search:heated car seat cushion
+#done search:window draft seal tape
 search:chunky knit blanket
 search:knitted loop scarf
 search:fleece lined mittens
