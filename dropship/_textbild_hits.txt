@@ -21518,3 +21518,7 @@ gid://shopify/Product/16812128633223	55->0	Brosche aus Legierung in Silber
 gid://shopify/Product/16812128960903	12->0	Elektrischer Make-up-Pinselreiniger mit Schnelltrocknung
 gid://shopify/Product/16812129059207	44->0	Langarmshirt mit Stickerei und Camouflage
 gid://shopify/Product/16812129223047	39->0	Brosche Schmetterling aus Muschel
+gid://shopify/Product/16812130238855	40->0	Brosche Schmetterling mit Perlen
+gid://shopify/Product/16812132860295	92->0	Herren-Langarmshirt mit Stehkragen und Jacquard-Muster
+gid://shopify/Product/16812133024135	139->1	Brosche mit Kirschen-Motiv
+gid://shopify/Product/16812135612807	46->1	Schlüsselanhänger für den Notfall
