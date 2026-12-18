@@ -1,9 +1,11 @@
 {
-  "_hinweis": "Regeln werden von oben nach unten geprueft. bereich ist in ANTEILEN 0..1 (links, oben, rechts, unten), nie in Pixeln.",
+  "_hinweis": "Regeln werden von oben nach unten geprueft. 'bereich' und alle Grenzen sind ANTEILE 0..1, nie Pixel. Jede Regel darf ein 'wenn' tragen: eine Bedingung, die im Bild erfuellt sein muss, sonst wird uebersprungen.",
+
   "adb_adresse": "127.0.0.1:6610",
   "aufloesung": null,
   "rundenpause_s": 8,
   "tipp_streuung_px": 4,
+
   "regeln": [
     {
       "name": "Gruenen Abholen-Knopf druecken",
@@ -13,22 +15,43 @@
       "hoechstens_je_runde": 1,
       "hoechstens_alle_s": 15,
       "pause_nach_s": 1.5,
-      "_warum": "Gemessen an der Tagesquest-Seite: genau EINE gruene Flaeche, naemlich 'Abholen'. Die blauen 'Los'-Knoepfe sind gleich gross und gleich geformt, nur anders gefaerbt — darum ist Gruen hier ein sicheres Zeichen fuer 'hier gibt es etwas umsonst'."
+      "_warum": "Gemessen an der Tagesquest-Seite: genau EINE gruene Flaeche, naemlich 'Abholen'. Die blauen 'Los'-Knoepfe sind gleich gross und gleich geformt, nur anders gefaerbt. Auf Allianz, Post und Tasche wurde nichts Gruenes gefunden, also kein Fehlalarm."
     },
     {
       "name": "Post-Abzeichen antippen",
       "aktiv": true,
       "typ": "abzeichen",
-      "bereich": [
-        0.75,
-        0.15,
-        1.0,
-        0.85
-      ],
+      "bereich": [0.75, 0.15, 1.0, 0.85],
       "hoechstens_je_runde": 1,
       "hoechstens_alle_s": 20,
       "pause_nach_s": 1.5,
-      "_warum": "Im Post-Fenster sitzen die roten Punkte am rechten Rand der Zeilen. Gemessen an einem echten Bild: x=0.873. Der Bereich laesst die Zurueck-Pfeile und die Seitenleiste aussen vor."
+      "_warum": "Im Post-Fenster sitzen die roten Punkte am rechten Rand der Zeilen, gemessen bei x=0.873. Der Bereich laesst Zurueck-Pfeil und Seitenleiste aussen vor. WICHTIG: auf der Hauptansicht wurden 10 Abzeichen gefunden, darum ist der Bereich keine Zierde, sondern der Grund, dass diese Regel nicht wahllos tippt."
+    },
+    {
+      "name": "Allianz-Hilfe geben",
+      "aktiv": false,
+      "typ": "folge",
+      "hoechstens_alle_s": 600,
+      "rueckweg": 3,
+      "rueckweg_am_ende": 2,
+      "schritte": [
+        { "typ": "vorlage", "datei": "allianz_knopf.png", "schwelle": 0.86, "vorher_s": 0.5, "pause_nach_s": 1.8 },
+        { "typ": "vorlage", "datei": "allianz_hilfe.png", "schwelle": 0.86, "vorher_s": 1.0, "pause_nach_s": 1.8 },
+        { "typ": "knopf", "farbe": "gruen", "vorher_s": 1.0, "pause_nach_s": 1.2, "darf_fehlen": true, "hoechstens": 1 }
+      ],
+      "_warum": "Erledigt die Tagesquest 'Hilf Verbuendeten 20-mal' von allein. Erst einschalten, wenn die zwei Vorlagen geschnitten sind: python3 aufnehmen.py, dann ausschneiden.py --name allianz_knopf bzw. allianz_hilfe. Der dritte Schritt darf fehlen, weil es nicht immer etwas zu helfen gibt. Bricht ein Schritt ab, geht der Bot 3x zurueck, damit er nicht im Untermenue haengen bleibt."
+    },
+    {
+      "name": "Blaue Kartenmarke antippen",
+      "aktiv": false,
+      "typ": "marke",
+      "farbe": "blau",
+      "bereich": [0.05, 0.1, 0.7, 0.85],
+      "hoechstens_je_runde": 1,
+      "hoechstens_alle_s": 120,
+      "pause_nach_s": 2.0,
+      "wenn": { "typ": "vorlage", "datei": "karte_erkennen.png", "schwelle": 0.85 },
+      "_warum": "AUS, bis zwei Dinge geklaert sind. Erstens: was Blau im Spiel bedeutet, weiss das Werkzeug nicht - es zaehlt Marken, es deutet sie nicht. Zweitens: ohne 'wenn' taete diese Regel auch auf der Hauptansicht etwas (dort wurden 10 blaue Flecken gefunden). Der Bereich schneidet die rechte Leiste weg, in der drei Fehltreffer gemessen wurden."
     },
     {
       "name": "Zurueck",
@@ -36,24 +59,9 @@
       "typ": "vorlage",
       "datei": "zurueck.png",
       "schwelle": 0.88,
-      "bereich": [
-        0.0,
-        0.0,
-        0.25,
-        0.12
-      ],
+      "bereich": [0.0, 0.0, 0.25, 0.12],
       "hoechstens_alle_s": 10,
-      "pause_nach_s": 1.2,
-      "_warum": "Der blaue Pfeil links oben. Erst aktiv schalten, wenn die Vorlage mit aufnehmen.py + ausschneiden.py geschnitten ist."
-    },
-    {
-      "name": "Fenster schliessen (X)",
-      "aktiv": false,
-      "typ": "vorlage",
-      "datei": "schliessen.png",
-      "schwelle": 0.88,
-      "hoechstens_alle_s": 5,
-      "pause_nach_s": 1.0
+      "pause_nach_s": 1.2
     },
     {
       "name": "Gebaeude verbessern",
@@ -63,7 +71,7 @@
       "schwelle": 0.9,
       "hoechstens_alle_s": 60,
       "pause_nach_s": 2.0,
-      "_warum": "Der gruene Pfeil ueber einem Gebaeude. Hohe Schwelle, weil ein Fehlgriff hier Ressourcen ausgibt."
+      "_warum": "Der gruene Pfeil ueber einem Gebaeude. Als Farberkennung hat das NICHT funktioniert: die Zaehlung fand 18 gruene Flecken, im Bild sind rund 10 bis 12 Pfeile - die Zahlen passen nicht zusammen, darum hier als Vorlage statt als Farbe. Hohe Schwelle, weil ein Fehlgriff Ressourcen ausgibt."
     }
   ]
 }

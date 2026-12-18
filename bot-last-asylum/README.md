@@ -20,11 +20,59 @@ Knöpfe verschiebt, und es ist an deinen echten Bildern gemessen:
 | Rote Abzeichen | Tasche | 1 (roter Reiter-Punkt) |
 | Grüner Knopf | Tagesquests | 1 — genau „Abholen" |
 | Grüner Knopf | Allianz, Post, Tasche | 0 — kein Fehlalarm |
+| Kartenmarken | Weltkarte | 16 blaue; auf der zweiten Karte 5 von 5 echten |
 
 Der grüne Fall ist der nützlichste: „Abholen" ist **genau gleich gross und
 gleich geformt** wie die blauen „Los"-Knöpfe (125×44 gegen 126×45 Pixel,
 beide zu 95 % gefüllt). Nur die Farbe trennt sie. Grün heisst in diesem Spiel
 verlässlich: hier liegt etwas umsonst.
+
+## Was gemessen *nicht* funktioniert hat
+
+Zwei Dinge habe ich bewusst **nicht** eingebaut, weil die Messung nicht gestimmt hat:
+
+* **Weisse Kartenmarken.** Die Erkennung findet 7 bis 17 „Marken" auf Bildschirmen
+  ohne jede Karte — weisse Schrift und Symbole sind überall. Nur mit einer
+  Bedingung (`wenn`) brauchbar, die sicherstellt, dass man auf der Karte ist.
+* **Grüne Ausbau-Pfeile über Gebäuden.** Die Zählung findet 18 grüne Flecken,
+  im Bild sind rund 10 bis 12 Pfeile. Die Zahlen passen nicht zusammen, also
+  ist das kein Messgerät, auf das man eine Regel stellt. Die Regel dafür
+  arbeitet mit einer Vorlage und ist bis dahin ausgeschaltet.
+
+Auf der **Hauptansicht** findet die Abzeichen-Erkennung 10 rote Punkte. Deshalb
+hat die Post-Regel eine Bereichsgrenze: ohne sie würde sie auf dem Hauptbild
+wahllos tippen.
+
+## Die drei Schutzmechanismen
+
+1. **`wenn`** — eine Bedingung, die im Bild erfüllt sein muss, sonst wird die
+   Regel übersprungen. Der wichtigste Schutz überhaupt: ohne ihn tippt eine
+   Regel auch auf einem Bildschirm, für den sie nie gedacht war.
+2. **`bereich`** — in Anteilen 0..1, nie in Pixeln.
+3. **Rückweg** — bricht eine Folge mittendrin ab, drückt der Bot mehrfach
+   zurück. Ohne das bliebe er in einem Untermenü stehen, und alle folgenden
+   Regeln liefen gegen den falschen Bildschirm.
+
+## Mehrschrittige Abläufe
+
+`typ: "folge"` macht mehrere Schritte nacheinander. Eingebaut, aber bis zu den
+Vorlagen ausgeschaltet, ist die **Allianz-Hilfe** — sie erledigt die Tagesquest
+„Hilf Verbündeten 20-mal" von allein:
+
+```
+Allianz antippen → Allianz-Hilfe antippen → grünen Knopf drücken → zurück
+```
+
+Der dritte Schritt trägt `darf_fehlen`, weil es nicht immer etwas zu helfen
+gibt. Zum Einschalten fehlen nur zwei Vorlagen:
+
+```
+python3 aufnehmen.py
+python3 ausschneiden.py bilder/bild_000.png --name allianz_knopf
+python3 ausschneiden.py bilder/bild_001.png --name allianz_hilfe
+```
+
+Dann in `einstellungen.json` bei „Allianz-Hilfe geben" `"aktiv": true` setzen.
 
 ## Einrichten
 
@@ -46,7 +94,7 @@ Dazu die Android-Platform-Tools (`adb`) im Pfad.
 **3. Selbsttest** — läuft ohne Emulator:
 
 ```
-python3 test_sicht.py        # 20 Prüfungen, jede mit Gegenprobe
+python3 test_sicht.py        # 35 Prüfungen, jede mit Gegenprobe
 ```
 
 ## Benutzen
@@ -104,11 +152,11 @@ damit eine Regel eine Auflösungsänderung überlebt.
 | Datei | Zweck |
 |---|---|
 | `adb.py` | Verbindung, Bild holen, tippen, wischen |
-| `sicht.py` | Vorlagensuche, rote Abzeichen, farbige Knöpfe |
-| `bot.py` | Regelschleife, Probe- und Scharfbetrieb |
+| `sicht.py` | Vorlagensuche, rote Abzeichen, farbige Knöpfe, Kartenmarken |
+| `bot.py` | Regelschleife, Bedingungen, Folgen, Probe- und Scharfbetrieb |
 | `aufnehmen.py` | Bilder vom Emulator |
 | `ausschneiden.py` | Vorlage schneiden und sofort prüfen |
-| `test_sicht.py` | Selbsttest, 20 Prüfungen |
+| `test_sicht.py` | Selbsttest, 35 Prüfungen |
 | `einstellungen.json` | die Regeln |
 
 `bilder/` und `vorlagen/` bleiben auf deinem Rechner (siehe `.gitignore`) —

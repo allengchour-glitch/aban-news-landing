@@ -199,3 +199,59 @@ def knoepfe(bildschirm, farbe="gruen", min_anteil=ANTEIL_KNOPF_MIN,
         treffer.append((x + bw // 2, y + bh // 2, float(flaeche)))
     treffer.sort(key=lambda t: (t[1], t[0]))
     return treffer
+
+
+# --------------------------------------------------------------------------
+# Marken auf der Weltkarte — ebenfalls ohne Vorlage.
+# --------------------------------------------------------------------------
+# An einem echten Kartenbild gemessen (460x789): 19 blaue und 25 weisse
+# Marken, Flaeche 56 bis 284 Pixel (Median 180), also 0,015 % bis 0,078 % des
+# Bildes. Deutlich kleiner als jeder Knopf (1,2 %), darum trennen die Grenzen
+# Marken und Knoepfe von selbst.
+MARKEN_FARBEN = {
+    "blau": ((95, 120, 140), (115, 255, 255)),
+    "weiss": ((0, 0, 205), (180, 45, 255)),
+    "lila": ((125, 90, 140), (155, 255, 255)),
+}
+ANTEIL_MARKE_MIN = 0.00012
+ANTEIL_MARKE_MAX = 0.0012
+
+
+def marken(bildschirm, farbe="blau", min_anteil=ANTEIL_MARKE_MIN,
+           max_anteil=ANTEIL_MARKE_MAX):
+    """Findet die kleinen Standort-Marken der Weltkarte.
+
+    Gibt [(x, y, flaeche), ...] zurueck, sortiert von oben nach unten.
+
+    ⚠️ Was Blau oder Weiss im Spiel bedeutet, sagt dieses Werkzeug NICHT.
+    Es zaehlt Marken, es deutet sie nicht. Welche Farbe eine eigene, eine
+    verbuendete oder eine freie Kachel ist, muss am Spiel geprueft werden,
+    bevor eine Regel darauf tippt.
+    """
+    if farbe not in MARKEN_FARBEN:
+        raise ValueError("Unbekannte Markenfarbe %r — bekannt sind %s"
+                         % (farbe, ", ".join(sorted(MARKEN_FARBEN))))
+    hoehe, breite = bildschirm.shape[:2]
+    bildflaeche = float(hoehe * breite)
+    lo, hi = MARKEN_FARBEN[farbe]
+
+    hsv = cv2.cvtColor(bildschirm, cv2.COLOR_BGR2HSV)
+    maske = cv2.inRange(hsv, np.array(lo), np.array(hi))
+    maske = cv2.morphologyEx(maske, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+
+    konturen, _ = cv2.findContours(maske, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    treffer = []
+    for k in konturen:
+        flaeche = cv2.contourArea(k)
+        anteil = flaeche / bildflaeche
+        if anteil < min_anteil or anteil > max_anteil:
+            continue
+        x, y, bw, bh = cv2.boundingRect(k)
+        if bh <= 0 or bw <= 0:
+            continue
+        # Eine Marke ist hoch wie ein Tropfen, nie ein breiter Streifen.
+        if bw / float(bh) > 2.2:
+            continue
+        treffer.append((x + bw // 2, y + bh // 2, float(flaeche)))
+    treffer.sort(key=lambda t: (t[1], t[0]))
+    return treffer

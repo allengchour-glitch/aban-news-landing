@@ -88,12 +88,112 @@ try:
 except ValueError:
     pruefe("unbekannte Farbe wird abgelehnt", True, True)
 
-print("\n5) Bereiche sind Anteile, nicht Pixel")
+print("\n5) Kartenmarken")
+karte = np.full((789, 460, 3), (60, 120, 60), np.uint8)
+for mx, my in ((100, 200), (150, 260), (300, 400)):
+    cv2.circle(karte, (mx, my), 7, (230, 150, 40), -1)
+pruefe("drei Marken werden gefunden", len(sicht.marken(karte, "blau")), 3)
+pruefe("GEGENPROBE leere Wiese", len(sicht.marken(np.full((789, 460, 3), (60, 120, 60), np.uint8), "blau")), 0)
+breit = np.full((789, 460, 3), (60, 120, 60), np.uint8)
+cv2.rectangle(breit, (80, 300), (200, 318), (230, 150, 40), -1)
+pruefe("GEGENPROBE blauer Streifen ist keine Marke", len(sicht.marken(breit, "blau")), 0)
+try:
+    sicht.marken(karte, "pink")
+    pruefe("unbekannte Markenfarbe wird abgelehnt", False, True)
+except ValueError:
+    pruefe("unbekannte Markenfarbe wird abgelehnt", True, True)
+
+print("\n6) Bereiche sind Anteile, nicht Pixel")
 pruefe("Punkt im Bereich", bot.im_bereich(450, 250, [0.75, 0.15, 1.0, 0.85], 500, 900), True)
 pruefe("Punkt ausserhalb", bot.im_bereich(100, 250, [0.75, 0.15, 1.0, 0.85], 500, 900), False)
 pruefe("ohne Bereich gilt alles", bot.im_bereich(1, 1, None, 500, 900), True)
 pruefe("derselbe Anteil bei doppelter Aufloesung",
        bot.im_bereich(900, 500, [0.75, 0.15, 1.0, 0.85], 1000, 1800), True)
+
+
+print("\n7) Regelwerk: Bedingung, Bereich, Folge")
+
+
+class AttrappeGeraet(object):
+    """Ein Geraet, das vorgegebene Bilder liefert und Tipps mitschreibt."""
+
+    def __init__(self, bilder):
+        self.bilder = list(bilder)
+        self.getippt = []
+        self.zurueck_gezaehlt = 0
+        self.adresse = "attrappe"
+
+    def bild(self):
+        return self.bilder[0] if len(self.bilder) == 1 else self.bilder.pop(0)
+
+    def tippen(self, x, y):
+        self.getippt.append((int(x), int(y)))
+
+    def zurueck(self):
+        self.zurueck_gezaehlt += 1
+
+
+def baue(regeln, bilder, scharf=True):
+    b = bot.Bot({"regeln": regeln, "rundenpause_s": 0}, scharf=scharf)
+    b.geraet = AttrappeGeraet(bilder)
+    return b
+
+
+seite_gruen = np.full((886, 483, 3), 200, np.uint8)
+cv2.rectangle(seite_gruen, (318, 376), (443, 420), (90, 190, 90), -1)
+seite_leer = np.full((886, 483, 3), 200, np.uint8)
+
+b = baue([{"name": "gruen", "typ": "knopf", "farbe": "gruen", "pause_nach_s": 0}], [seite_gruen, seite_gruen])
+b.runde()
+pruefe("Knopfregel tippt den gruenen Knopf", len(b.geraet.getippt), 1)
+
+b = baue([{"name": "gruen", "typ": "knopf", "farbe": "gruen", "pause_nach_s": 0}], [seite_leer])
+b.runde()
+pruefe("GEGENPROBE kein Knopf, kein Tipp", len(b.geraet.getippt), 0)
+
+# ⚠️ Die wichtigste Pruefung: ohne "wenn" tippt eine Regel auch dort, wo sie
+# nie gedacht war. Mit "wenn" bleibt sie still.
+b = baue([{"name": "gruen", "typ": "knopf", "farbe": "gruen", "pause_nach_s": 0,
+           "wenn": {"typ": "marke", "farbe": "blau"}}], [seite_gruen])
+b.runde()
+pruefe("Bedingung nicht erfuellt -> kein Tipp", len(b.geraet.getippt), 0)
+
+karte_gruen = seite_gruen.copy()
+cv2.circle(karte_gruen, (100, 200), 7, (230, 150, 40), -1)
+b = baue([{"name": "gruen", "typ": "knopf", "farbe": "gruen", "pause_nach_s": 0,
+           "wenn": {"typ": "marke", "farbe": "blau"}}], [karte_gruen, karte_gruen])
+b.runde()
+pruefe("Bedingung erfuellt -> Tipp", len(b.geraet.getippt), 1)
+
+b = baue([{"name": "gruen", "typ": "knopf", "farbe": "gruen", "pause_nach_s": 0,
+           "bereich": [0.0, 0.0, 0.3, 1.0]}], [seite_gruen])
+b.runde()
+pruefe("Bereich schliesst den Knopf aus", len(b.geraet.getippt), 0)
+
+b = baue([{"name": "fehlt", "typ": "vorlage", "datei": "gibtsnicht.png"}], [seite_gruen])
+meldung = b.runde()
+pruefe("fehlende Vorlage wird gemeldet statt zu stuerzen",
+       any("UEBERSPRUNGEN" in m for m in meldung), True)
+
+folge = {"name": "Folge", "typ": "folge", "rueckweg": 2,
+         "schritte": [{"typ": "knopf", "farbe": "gruen", "vorher_s": 0, "pause_nach_s": 0},
+                      {"typ": "knopf", "farbe": "gruen", "vorher_s": 0, "pause_nach_s": 0}]}
+b = baue([folge], [seite_gruen, seite_gruen, seite_gruen, seite_gruen])
+b.runde()
+pruefe("Folge tippt beide Schritte", len(b.geraet.getippt), 2)
+
+b = baue([folge], [seite_gruen, seite_gruen, seite_leer, seite_leer])
+meldung = b.runde()
+pruefe("Folge bricht ab, wenn Schritt 2 fehlt", len(b.geraet.getippt), 1)
+# ⚠️ Ohne Rueckweg bliebe der Bot im Untermenue stehen und alle folgenden
+# Regeln liefen gegen den falschen Bildschirm.
+pruefe("... und geht den Rueckweg", b.geraet.zurueck_gezaehlt, 2)
+pruefe("... und meldet den Abbruch", any("ABGEBROCHEN" in m for m in meldung), True)
+
+b = baue([{"name": "gruen", "typ": "knopf", "farbe": "gruen", "pause_nach_s": 0}],
+         [seite_gruen, seite_gruen], scharf=False)
+b.runde()
+pruefe("PROBELAUF tippt nichts", len(b.geraet.getippt), 0)
 
 if fehler:
     print("\nFEHLGESCHLAGEN: %d von %d — %s" % (len(fehler), gezaehlt[0], ", ".join(fehler)))
