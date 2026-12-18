@@ -23377,3 +23377,12 @@ spielzeug-fur-katzen-gegen-langeweile-627200	2604090320501627900	16	13.63	ok	lan
 luminous-kinder-freizeitschuhe-df9b7a	02FE80B6-38EE-4B5E-9755-73EDC15704F7	7	10.27	ok	landeseite
 antiker-kreuzstichrahmen-aus-massivholz-4d555a	16C57DE4-305F-4F54-98F5-9C21396F856A	16	18.27	ok	landeseite
 vielseitiger-60l-outdoor-rucksack-628000	2412030750161628200	16	20.91	ok	landeseite
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+streifen-bluse-marbella-color-block-kurzarm	-	-	-	unklar keine CJ-SKU	landeseite
+spitzen-bluse-dentelle-v-ausschnitt-loose-fit	-	-	-	unklar keine CJ-SKU	landeseite
+strick-bluse-maglia-hollow-out-loose-langarm	-	-	-	unklar keine CJ-SKU	landeseite
+chiffon-set-solare-bluse-weite-hose	-	-	-	unklar keine CJ-SKU	landeseite
+baseball-cap-classic-rot-baumwolle	-	-	-	unklar keine CJ-SKU	landeseite
+edelstahl-armreif-couleur-verstellbar-gold	-	-	-	unklar keine CJ-SKU	landeseite
+titan-edelstahl-armband-noeud-knoten-anlauffrei-silber	-	-	-	unklar keine CJ-SKU	landeseite
+schmetterling-ohrhanger-papillon-kristall-grun	-	-	-	unklar keine CJ-SKU	landeseite

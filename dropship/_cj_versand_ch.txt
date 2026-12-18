@@ -3420,3 +3420,7 @@ gid://shopify/Product/16812891079047	ok	Messerblock-Set aus Edelstahl · 15-teil
 gid://shopify/Product/16767365677447	nicht-versendbar	Gusseiserne Grillpfanne beidseitig verwendbar · 42,5 cm
 gid://shopify/Product/16774044746119	ok	Manuelle Kaffeemühle mit Handwasch-Topf und doppelwandigem Glasbecher
 gid://shopify/Product/16784900456839	ok	Sofaüberzug aus Kaninchen-Imitat
+gid://shopify/Product/16813861405063	ok	Tragbarer Nackenventilator mit Akku
+gid://shopify/Product/16778629382535	ok	Silikon-Quarz-Uhr mit Edelstahl-Spannhebel
+gid://shopify/Product/16798276125063	ok	Umhängetasche aus Rindsleder · 20–35 l
+gid://shopify/Product/16769400471943	ok	Handheld-Stabilisator für Smartphones
