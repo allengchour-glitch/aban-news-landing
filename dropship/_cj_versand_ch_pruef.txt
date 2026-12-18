@@ -23222,3 +23222,5 @@ smartwatch-mit-herzfrequenzmessung-herren-625000	2506250642041625300	7	7.55	ok	l
 multifunktionale-quarz-herrenuhr-ultraflach-605500	2506240653151605700	7	5.85	ok	landeseite
 herren-hoodie-mit-ethno-muster-und-reissversch-630200	2512100831391630400	16	11.64	ok	landeseite
 13-teiliges-make-up-pinselset-grun-0c2b1e	8C9CF499-C8C5-4D1F-9BF6-243427618DE7	16	6.85	ok	landeseite
+retro-damenuhr-mit-quarzwerk-602500	2506240217301602700	7	5.19	ok	landeseite
+aromatherapie-geschenkset-blue-lady-625700	2508070734171626100	0	-	KEINE CH-Option → DRAFT	landeseite
