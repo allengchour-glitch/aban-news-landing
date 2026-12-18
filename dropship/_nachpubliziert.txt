@@ -695,3 +695,8 @@ gid://shopify/Product/16812122669447	herren-winterparka-mit-kapuze-aus-wildleder
 gid://shopify/Product/16812130238855	brosche-schmetterling-mit-perlen-1b8db1	Brosche Schmetterling mit Perlen
 gid://shopify/Product/16812169331079	fahrrad-rucklicht-mit-usb-aufladung-609600	Fahrrad-Rücklicht mit USB-Aufladung
 gid://shopify/Product/16812169429383	weihnachts-countdown-aus-holz-30-cm-905216	Weihnachts-Countdown aus Holz 30 cm
+gid://shopify/Product/16812169494919	kissenbezug-mit-quasten-und-tufting-muster-174720	Kissenbezug mit Quasten und Tufting-Muster
+gid://shopify/Product/16812175065479	haustierpullover-aus-wolle-in-violett-263104	Haustierpullover aus Wolle in Violett
+gid://shopify/Product/16812175098247	weihnachtskranz-mit-schleife-und-glocke-35-cm-612700	Weihnachtskranz mit Schleife und Glocke · 35 cm
+gid://shopify/Product/16812183126407	latexkissen-aus-naturlatex-116288	Latexkissen aus Naturlatex
+gid://shopify/Product/16812219203975	dreieckiges-ruckenkissen-aus-samt-513472	Dreieckiges Rückenkissen aus Samt
