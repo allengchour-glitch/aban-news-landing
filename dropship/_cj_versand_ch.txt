@@ -3375,3 +3375,4 @@ gid://shopify/Product/16800036422023	ok	Massagepistole mit 4 Aufsätzen
 gid://shopify/Product/16776637055367	ok	Nagelfräse mit Fusspedal · 66 W · 35.000 U/min
 gid://shopify/Product/16776757248391	ok	Antibakterielle, schimmelresistente, doppelseitige Titan-Plane
 gid://shopify/Product/16776231846279	ok	Schwertfisch-Dekofigur aus Harz, 1 Stück
+gid://shopify/Product/16770145223047	ok	Nordic Modern Vertical Schlafzimmer Nachttischlampe
