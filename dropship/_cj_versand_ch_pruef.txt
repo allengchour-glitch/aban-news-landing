@@ -23295,3 +23295,7 @@ rutschfester-sofauberzug-all-inclusive-630016	1591274997513990144	16	7.04	ok	lan
 jacquard-kissenhulle-in-rosarot-609600	2506050602181600000	16	8.92	ok	landeseite
 dekoratives-kissen-fur-stuhl-und-sofa-602600	2506040714521603500	16	14.37	ok	landeseite
 halsband-fur-hunde-aus-gemustertem-leder-614900	2607220909091615700	16	5.89	ok	landeseite
+plaids-und-kissen-in-einem-619100	2506020743461619300	16	9.29	ok	landeseite
+lederhalsband-mit-doppelten-d-ringen-606000	2607220748371606800	16	5.35	ok	landeseite
+beauty-kissen-fur-tiefen-schlaf-602100	2506020339111602400	16	15.43	ok	landeseite
+abstrakte-kissen-fur-sofa-und-bett-609700	2505310803011600000	16	7.62	ok	landeseite
