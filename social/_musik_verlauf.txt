@@ -840,3 +840,4 @@
 2026-12-18T06:13:47.065Z	luxe-epic-elegant.wav	35.08	home	cjreel-2609170923091626800	stimme:nein	anteil		ab:A
 2026-12-18T06:47:01.027Z	luxe-epic-tech.wav	7.86	gadget	cjreel-1459092641932251136	stimme:nein	anteil		ab:A
 2026-12-18T06:59:07.437Z	luxe-adventure-uplift.wav	33.28	allgemein	cjreel-1CC94CCE-DE18-48D7-B190-7BEF6D092E1B	stimme:nein	anteil		ab:A
+2026-12-18T07:00:38.171Z	luxe-epic-hero.wav	42.64	home	cjreel-1726774324008329216	stimme:nein	anteil		ab:B
