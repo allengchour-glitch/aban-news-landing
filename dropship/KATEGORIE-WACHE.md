@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-18T14:57Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-18T15:55Z
 
-Aktive gescannt: 9 · ohne Kategorie: 9 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 20 · ohne Kategorie: 20 · heute gesetzt: 16 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- europaischer-leder-schmuckkasten-628900 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- grosser-filz-aufbewahrungskorb-1000-l-607700 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- wandregal-mit-schublade-minimalistisches-desig-639000 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- aufbewahrungskorb-wasche-mehrfarbiges-muster-607100 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- hunde-polsterjacke-mit-jacquard-muster-759168 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- isolierrucksack-mit-kuhlsack-281024 · Sport & Outdoor → Sporting Goods
+- multifunktionaler-radtaschen-transportbeutel-022272 · Sport & Outdoor → Sporting Goods
+- yoga-fitness-sporttasche-mit-grosser-kapazitat-165696 · Sport & Outdoor → Sporting Goods
+- pickleball-tasche-20-l-schwarz-619800 · Sport & Outdoor → Sporting Goods
+- helmtasche-doppelseitig-36-58-l-831488 · Sport & Outdoor → Sporting Goods
 
