@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-17 10:17 UTC
+# Füllmenge fehlt — Stand 2026-12-18 08:36 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 180 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 184 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -10,6 +10,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [WNP 3 Hyaluronsäure Serum Ultra-Hydrating Vials](https://luxestyle.ch/products/wnp-3-hyaluronsaure-serum-ultra-hydrating-vial-606800) | 5 ml | Vorschlag — sichten | 5 @ 46e26515-4ba9-48b0-b1b2-2c6424632e9e_trans.jpg |
 | [Straffendes Serum & Feuchtigkeitscreme Set](https://luxestyle.ch/products/straffendes-serum-feuchtigkeitscreme-set-604900) | 30 ml | Vorschlag — sichten | 30 30 1.01 1.01 @ 29d78e6d-757f-4af4-8197-e50df6680ff2.jpg |
 | [Retinol-Creme für feuchtigkeitsspendende Pflege](https://luxestyle.ch/products/retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27) | 50 ml | Vorschlag — sichten | 50 @ 859901046406.jpg |
+| [Mitesser-Set mit Nasenliquid und Serum](https://luxestyle.ch/products/mitesser-set-mit-nasenliquid-und-serum-4e553a) | 17 ml | Vorschlag — sichten | 17 0.6 @ 3717136623255.jpg |
 | [Rotierbare EMS-Wärme-Augencreme-Therapie-Instrument](https://luxestyle.ch/products/rotierbare-ems-warme-augencreme-therapie-instr-863680) | 42 g | Vorschlag — sichten | nur Nettogewicht auf der Verpackung |
 | [Liquid Foundation – Volldeckende Creme](https://luxestyle.ch/products/liquid-foundation-volldeckende-creme-616900) | 30 ml | Vorschlag — sichten | 30 @ d2c36d24-4f54-40a4-89af-032e6fd51de2.jpg |
 | [Trüffel-Seesalz-Perfume-Milch Set](https://luxestyle.ch/products/truffel-seesalz-perfume-milch-set-667264) | 100 ml | Vorschlag — sichten | 100 @ c0145720-7dd8-4b52-8288-8ea014441e4d.jpg |
@@ -143,7 +144,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Männerbalancierende Feuchtigkeitscreme](https://luxestyle.ch/products/mannerbalancierende-feuchtigkeitscreme-099ad4) | — | nichts lesbar |  |
 | [Ultraschall-Gesichtsreiniger mit negativem Ionen-Effekt](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-negativem-ion-1dad91) | — | nichts lesbar |  |
 | [Augenbrauencreme · 6 Farbtöne](https://luxestyle.ch/products/augenbrauencreme-6-farbtone-200384) | — | nichts lesbar |  |
-| [Mitesser-Set mit Nasenliquid und Serum](https://luxestyle.ch/products/mitesser-set-mit-nasenliquid-und-serum-4e553a) | — | nichts lesbar |  |
 | [Wärmende Massagecreme für Gesicht und Körper](https://luxestyle.ch/products/warmende-massagecreme-fur-gesicht-und-korper-9d0f19) | — | nichts lesbar |  |
 | [Elektrischer Make-up-Pinselreiniger mit Trocknung](https://luxestyle.ch/products/elektrischer-make-up-pinselreiniger-mit-trockn-207936) | — | nichts lesbar |  |
 | [Feuchtigkeitsspendende Lotion – 2-teiliger Set](https://luxestyle.ch/products/feuchtigkeitsspendende-lotion-2-teiliger-set-478976) | — | nichts lesbar |  |
@@ -186,3 +186,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Silikon-Gesichtsreiniger mit Wärme](https://luxestyle.ch/products/silikon-gesichtsreiniger-mit-warme-417664) | — | nichts lesbar |  |
 | [Lady Cream Aufhellende Cremes für Gesicht](https://luxestyle.ch/products/lady-cream-aufhellende-cremes-fur-gesicht-472896) | — | nichts lesbar |  |
 | [Hexapeptid-Schock Augencreme](https://luxestyle.ch/products/hexapeptid-schock-augencreme-462144) | — | nichts lesbar |  |
+| [Feuchtigkeitsspendendes Fixierspray](https://luxestyle.ch/products/feuchtigkeitsspendendes-fixierspray-8ec5f4) | — | nichts lesbar |  |
+| [Himalaya Salz Körperpeeling Creme](https://luxestyle.ch/products/himalaya-salz-korperpeeling-creme-617000) | — | nichts lesbar |  |
+| [Kurkuma-Hautpflegeset mit Creme und Schaber](https://luxestyle.ch/products/kurkuma-hautpflegeset-mit-creme-und-schaber-779264) | — | nichts lesbar |  |
+| [Elektrischer Make-up-Pinselreiniger mit Schnelltrocknung](https://luxestyle.ch/products/elektrischer-make-up-pinselreiniger-mit-schnel-0922c5) | — | nichts lesbar |  |
