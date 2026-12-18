@@ -6,13 +6,13 @@
 
 ## Zahlen
 
-- Produkte gesehen: **58'208**
-- Optionen mit englischen Werten (Kandidaten): 1'623
+- Produkte gesehen: **58'808**
+- Optionen mit englischen Werten (Kandidaten): 1'647
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'862
+- Werte mit unbekanntem Wort (unverändert): 4'954
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 51
+- übersprungen «kleidungsstueck-im-wert»: 52
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -104,5 +104,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 128, `inner` 95, `high` 92, `light` 87, `french` 84, `core` 81, `elegant` 74, `size` 72, `opp` 66, `one` 66, `cherry` 56, `of` 56, `×` 54, `four` 50, `powder` 50, `color` 48, `carbon` 48, `⟨satzbau:nomen-vor-farbe⟩` 47, `⟨satzbau:nomen-nomen⟩` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 44, `shell` 43, `bear` 41, `avocado` 39, `chain` 38, `basic` 38, `star` 37, `full` 35, `to` 33, `space` 33, `dark` 32, `tc` 31, `old` 31, `⟨satzbau:material-vor-farbe⟩` 30, `three` 30, `end` 30, `sky` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `li` 30, `two` 29, `diamond` 28, `bicolor` 28, `about` 28, `blossom` 27, `royal` 27, `water` 27, `tea` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `high5cm` 24, `eyelashes` 23, `rabbit` 22, `cool` 22, `2er` 22, `milk` 21, `no` 21, `love` 21
+`⟨satzbau:adjektiv-vor-nomen⟩` 128, `inner` 96, `high` 92, `light` 87, `french` 84, `core` 83, `elegant` 77, `size` 74, `opp` 66, `one` 66, `cherry` 56, `of` 56, `×` 54, `four` 50, `powder` 50, `color` 49, `carbon` 48, `⟨satzbau:nomen-vor-farbe⟩` 47, `⟨satzbau:nomen-nomen⟩` 46, `lotus` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `bear` 41, `avocado` 39, `chain` 38, `basic` 38, `star` 37, `full` 35, `yards` 35, `⟨satzbau:material-vor-farbe⟩` 33, `dark` 33, `to` 33, `space` 33, `tc` 31, `old` 31, `li` 31, `two` 30, `three` 30, `end` 30, `sky` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `diamond` 28, `bicolor` 28, `about` 28, `blossom` 27, `royal` 27, `water` 27, `tea` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `high5cm` 24, `rabbit` 23, `the` 23, `eyelashes` 23, `cool` 22, `2er` 22, `inside` 22
 
