@@ -263,3 +263,5 @@ CAACCD57-EBE2-42FD-86B7-883097AAAE26	2026-12-18	FREMDMARKE: FED
 1749754445186998272	2026-12-18	DAUER 5.2 s
 2409140656311611600	2026-12-18	JURY 8: Das erste Bild zeigt nur eine Nahaufnahme einer Hand, die den Schalter betätigt, wodurch das Produkt (der Baum) nicht so
 2407120828371617000	2026-12-18	FREMDMARKE: Dior
+1756599200986435584	2026-12-18	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, 0, 0, 0, -3, 0] (Soll -1..1)
+2408290934201607900	2026-12-18	schnitt 4: PRUEFUNG: Schnittversatz [0, 2, 0] (Soll -1..1)
