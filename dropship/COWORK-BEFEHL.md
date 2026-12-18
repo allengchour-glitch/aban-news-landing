@@ -10,6 +10,8 @@ Du arbeitest in meinem eingeloggten Browser. Nichts bezahlen, kein Budget, keine
    We accept the similar item. Please ship it to the original address of order SD2612111038290667600 as soon as possible and send the new tracking number. Thank you.
    (Der Stornierungs-Dispute für LX1062 hat die Cloud-Sitzung 18.12. ~16:00 UTC per API zurückgezogen, Status 700. LX1066 bleibt storniert/offen.)
 
+1b) CJ-PORTAL, Ticket T202612131732483771 (LX1056/LX1058 «Ausstehender Beschluss», beide inzwischen VERSANDT): «Antwort», senden: Both orders (SD2612071559190661200 and SD2612080937590641300) have shipped now. Thank you, please close this ticket.
+
 2) INSTAGRAM (Konto @luxestyle.ch, Profil bearbeiten):
    Name: LuxeStyle | Schmuck & Uhren Schweiz
    Bio: Schmuck, Uhren & Accessoires für die Schweiz · 30 Tage Rückgabe · Klarna & TWINT · -10% mit Code WELCOME10
