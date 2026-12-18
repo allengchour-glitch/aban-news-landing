@@ -1398,10 +1398,10 @@
 #done search:thermal blackout curtains
 #done search:heated car seat cushion
 #done search:window draft seal tape
-search:chunky knit blanket
-search:knitted loop scarf
-search:fleece lined mittens
-search:faux fur mittens
+#done search:chunky knit blanket
+#ohne-treffer 2026-12-18 search:knitted loop scarf
+#done search:fleece lined mittens
+#done search:faux fur mittens
 search:puffer vest men
 search:packable puffer jacket
 search:fleece lined beanie

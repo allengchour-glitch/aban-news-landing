@@ -1,25 +1,28 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 04:21 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 04:28 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **2'410**
-- Optionen mit englischen Werten (Kandidaten): 89
+- Produkte gesehen: **4'259**
+- Optionen mit englischen Werten (Kandidaten): 141
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 255
+- Werte mit unbekanntem Wort (unverändert): 356
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 1
+- übersprungen «kleidungsstueck-im-wert»: 5
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
 > Zwei verschiedene Kleidungsstücke in EINER Option, oder ein Kleidungsstück, das nicht zum Titel passt. Beispiel Jeansjacke: «Blue Coat» / «Blue Pants» — die zweite «Farbe» ist eine Hose. Entscheid am Bild und Preis: Option umbenennen (z. B. «Artikel»: Jacke/Hose) oder Variante entfernen.
 
 - `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** · 1 Sitzungen/30 T — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
+- `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
+- `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
+- `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -68,5 +71,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `⟨satzbau:praeposition⟩` 12, `hat` 9, `insert` 9, `modelle` 6, `tea` 6, `size` 6, `snake` 6, `⟨satzbau:adjektiv-vor-nomen⟩` 6, `waist` 6, `cherry` 5, `one` 5, `blossom` 5, `zipper` 4, `pocket` 4, `bright` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `drei` 3, `elektrisch` 3, `elephant` 3, `background` 3, `bead` 3, `pure` 3, `hut` 3, `milk` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `brushed` 3, `×` 3, `roman` 3, `rod` 3, `light` 2, `jane` 2, `eyre` 2, `fan` 2, `xiaoge` 2, `pin` 2, `mirror` 2, `ball` 2, `base` 2, `electric` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `lagen` 2, `four` 2, `rimmed` 2, `horse` 2, `breathing` 2, `hammered` 2, `bag` 2, `makeup` 2, `pinseltasche` 2, `hot` 2
+`⟨satzbau:nomen-nomen⟩` 30, `opp` 20, `chain` 14, `⟨satzbau:praeposition⟩` 12, `tea` 11, `hat` 10, `insert` 9, `⟨satzbau:adjektiv-vor-nomen⟩` 8, `degrees` 8, `rope` 8, `hot` 7, `modelle` 6, `size` 6, `snake` 6, `waist` 6, `bright` 5, `milk` 5, `cherry` 5, `one` 5, `blossom` 5, `soft` 5, `zipper` 4, `pocket` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `drei` 3, `light` 3, `elektrisch` 3, `elephant` 3, `background` 3, `bead` 3, `pure` 3, `hut` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `smoke` 3, `brushed` 3, `×` 3, `roman` 3, `rod` 3, `fog` 3, `c6color` 3, `skin` 3, `haqing` 3, `ice` 3, `jane` 2, `eyre` 2, `fan` 2
 

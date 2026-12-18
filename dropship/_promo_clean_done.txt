@@ -48015,3 +48015,4 @@ gid://shopify/Product/16784747200903	bereinigt
 gid://shopify/Product/16784751460743	bereinigt
 gid://shopify/Product/16784771678599	bereinigt
 gid://shopify/Product/16784789766535	bereinigt
+gid://shopify/Product/15428415226241	bereinigt
