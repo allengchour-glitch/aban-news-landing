@@ -3333,3 +3333,16 @@ gid://shopify/Product/16811854332295	ok	Magnetische Bausteine im Set mit Box
 gid://shopify/Product/16811582587271	nicht-versendbar	Kinderküchen-Schneideset aus Holz mit Magneten
 gid://shopify/Product/16812033343879	ok	Feuchtigkeitsspendendes Fixierspray
 gid://shopify/Product/16810801430919	ok	Magnetischer Aufnehmer mit LED-Licht
+gid://shopify/Product/16811529372039	ok	Magnetische Handhaltende Pinguin-Kuschelsocken
+gid://shopify/Product/16811530027399	ok	Wiederaufladbare LED-Arbeitslampe mit Magnet und Clip
+gid://shopify/Product/16812071780743	ok	Brosche mit Magnetverschluss und Blumenmuster
+gid://shopify/Product/16776234303879	ok	Automatischer Futterautomat mit Kamera · 6 l
+gid://shopify/Product/16767311905159	nicht-versendbar	Faltbare Alu-Aufbewahrungsbox für Werkzeuge
+gid://shopify/Product/16776627159431	ok	Glas-Obstschale, geblasen, geometrisch
+gid://shopify/Product/16790663528839	ok	Reisetasche aus Rindsleder · 36–55 l
+gid://shopify/Product/16778008199559	ok	Automatisches Strand- und Campingzelt für drei Personen
+gid://shopify/Product/16788133118343	ok	Taschenrucksack mit Tarnmuster, 44 x 36 x 19 cm
+gid://shopify/Product/16798298669447	ok	Heissluftfritteuse 6 L mit Sichtfenster
+gid://shopify/Product/16769359217031	ok	Herren-Umhängetasche aus Leder, 16 Zoll
+gid://shopify/Product/16798253875591	ok	Kuschelteppich im Tiermuster · 200 × 300 cm
+gid://shopify/Product/16767321211271	ok	Wandspiegel im Wabi-Sabi-Stil · handgefertigt
