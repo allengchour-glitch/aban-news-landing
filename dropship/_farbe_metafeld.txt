@@ -678,3 +678,7 @@ gid://shopify/Product/16812117131655	Silber
 gid://shopify/Product/16812128633223	Silber
 gid://shopify/Product/16812152816007	Silber
 gid://shopify/Product/16812154585479	Silber
+gid://shopify/Product/16812562645383	Grün
+gid://shopify/Product/16812880429447	Weiss
+gid://shopify/Product/16812984140167	Rot
+gid://shopify/Product/16813016875399	Silber

@@ -54,5 +54,12 @@
   "nr": "LX1066",
   "refund": null,
   "status": "100"
+ },
+ "SH2612181307191302400": {
+  "fertig": false,
+  "grund": "Unfulfilled Order Cancellation",
+  "nr": "LX1062",
+  "refund": null,
+  "status": "100"
  }
 }
