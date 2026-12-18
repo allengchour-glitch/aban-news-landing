@@ -36,6 +36,9 @@ Erinnerung 09:50 UTC wollte den Join «Checkout Started»/«Placed Order» (Reze
 ## 2026-12-18 · 🔎 Index-Runde 18: /collections/uhren-auswahl abgelehnt = gewollt noindex
 Search Console lehnte die Indexierung ab (9 von 10 ok). Ursache gemessen: Metafeld `seo.hidden=1` → `<meta name="robots" content="noindex,nofollow">`; die Seite ist laut `dropship/ADS-TESTS-0512.md` die eigene, unverlinkte Werbe-Landeseite des Uhren-Tests (20 Produkte). NICHT freigeben. Lehre: Vor einer Index-Auswahl `<meta name="robots">` der Kandidaten prüfen (Landeseiten mit seo.hidden ausschliessen); Google meldete «URL is unknown» statt noindex, weil nie gecrawlt.
 
+## 2026-12-18 · ✅ Klaviyo-Join ChatGPT-Kassen (Task #81) erledigt
+Klaviyo wieder verbunden. 04.–17.12.: ChatGPT 7 Kassen mit E-Mail → 3 Käufe (43 %), Durchschnitt aller 23 Kassen 70 %; Basis davor 53 %. Zu klein für ein Urteil; Bericht in `dropship/CHATGPT-KANAL.md` («Nachmessung 18.12.»). Nichts am Shop geändert.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).

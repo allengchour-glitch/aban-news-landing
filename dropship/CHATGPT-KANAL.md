@@ -75,3 +75,11 @@ den Warenkorb → zur Kasse → notieren, WO es hakt (Seite lädt nicht, Zahlart
 
 Verlauf: `dropship/_chatgpt_kanal_verlauf.tsv` (je Tag eine Zeile; Spalten Datum · ChatGPT S/W/K/B · mobil K/B · übrige mobil K/B). Am 18.12. den Klaviyo-Join
 (Rezept oben) wiederholen und «Kassen mit E-Mail / ShopifyQL-Kassen» der ChatGPT-Besucher notieren; nach einer Änderung an der Kasse (Theme) 14 Tage warten.
+
+## Nachmessung 18.12.2026 (Klaviyo-Join, 04.–17.12., Task #81)
+Gleiches Rezept wie oben; **Zahlen aus 23 «Checkout Started» mit E-Mail** (Token-Join auf «Placed Order»):
+- **ChatGPT: 7 Kassen mit E-Mail → 3 Käufe (43 %)** (Basis 04.10.–03.12.: 15 → 8 = 53 %). Einer der drei Käufe ist #1060 (später erstattet, Ersatz über #1066/#1061 → #1066 storniert).
+- Google: 2 → 2. Direkt/übrige: 14 → 11 (79 %; darunter Eigenbestellungen des Betreibers #1064/#1066/#1067).
+- Alle 23 zusammen: 16 Käufe (70 %). ChatGPT liegt damit **unter dem Durchschnitt**, bleibt aber im Rauschen (n = 7).
+- Vier ChatGPT-Kassen ohne Kauf: CHF 21.90, 30.22, 60.90, 83.90 (die 83.90-Kasse gehört zur Drohnen-Kundin #1061, dort später gekauft) → bleiben Fälle für die Abbruch-Mail-Nachmessung (30.12.).
+- Keine Änderung an Shop oder Kasse; keine Kundenmail. Eine Aussage über «Kassen ohne E-Mail» gibt Klaviyo nicht her (ShopifyQL zählt sie).
