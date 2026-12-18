@@ -213,3 +213,4 @@
 2026-12-17T05:04Z	gid://shopify/Product/15512275845505	+	ig-seit-2026-12-16	schaumstoff-faszienrolle-fur-yoga-massage-326144
 2026-12-17T05:04Z	gid://shopify/Product/15454161994113	+	ig-seit-2026-12-16	buro-heizdecke-mit-bauchstutze-629500
 2026-12-17T05:04Z	gid://shopify/Product/16778308157831	+	ig-seit-2026-12-17	ewige-samtrose-in-geschenkbox-mit-laterne-266688
+2026-12-18T06:54Z	gid://shopify/Product/16652032278919	+	ig-seit-2026-12-17	kurzer-mantel-aus-kunstfell-mit-peter-pan-krag-621300
