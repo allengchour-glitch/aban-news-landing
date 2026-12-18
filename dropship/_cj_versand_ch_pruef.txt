@@ -23357,3 +23357,5 @@ chenille-badteppich-saphirblau-638800	2601180814041639100	16	25.52	ok	landeseite
 multifunktionaler-kuchenhobel-fur-gemuse-610600	2412010831401611000	16	11.73	ok	landeseite
 langarm-shirt-weiss-im-casual-fit-636500	2606010926331637200	16	7.62	ok	landeseite
 leichte-bequeme-sneaker-mit-sternenmuster-624300	2603050153041624700	16	17.42	ok	landeseite
+hochwertiges-baumwollhandtuch-634600	2601180527471634900	16	6.80	ok	landeseite
+kurzarm-pullovertop-mit-schlitz-636600	2606010906391637200	16	6.80	ok	landeseite
