@@ -47,5 +47,12 @@
   "nr": "LX1061",
   "refund": 74.02,
   "status": "600"
+ },
+ "SH2612181304191336100": {
+  "fertig": false,
+  "grund": "Unfulfilled Order Cancellation",
+  "nr": "LX1066",
+  "refund": null,
+  "status": "100"
  }
 }
