@@ -5402,3 +5402,6 @@
 16812569985415	Farbe:3+Grösse:6:18	2026-12-18	hunde-sweatshirt-mit-kapuze-f65702
 16812568838535	Grösse:5:5	2026-12-18	hundeweste-winter-mit-reflexband-563584
 16812567921031	Grösse:5:5	2026-12-18	fleece-pullover-fur-hunde-und-katzen-acaaec
+16812564021639	Farbe:2:2	2026-12-18	libellenbrosche-tropfender-look-33c6eb
+16812502450567	Farbe:3:3	2026-12-18	stereo-blumenbrosche-vergoldet-8bf22b
+16812501238151	Farbe:2:2	2026-12-18	blattbrosche-aus-silberfarbigem-metall-649216
