@@ -21588,3 +21588,4 @@ gid://shopify/Product/16812780061063	29->0	Fahrrad-Rahmentasche Dreieck 2 Liter
 gid://shopify/Product/16812879511943	96->0	Monet Poppenblumen-Brosche aus Baumwoll-Canvas
 gid://shopify/Product/16812879708551	13->0	Sporttasche Schulter-Messenger mit wasserdichtem Nylon
 gid://shopify/Product/16812881314183	15->0	Flamingo Brosche (Paar)
+gid://shopify/Product/16812882985351	72->0	Wasserdichte Umhängetasche aus Oxford
