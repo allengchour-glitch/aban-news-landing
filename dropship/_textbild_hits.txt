@@ -21454,3 +21454,4 @@ gid://shopify/Product/16811503878535	14->1	Strick-Body für Neugeborene aus Baum
 gid://shopify/Product/16811504009607	29->0	Kinderpullover-Set aus Baumwolle für den Herbst
 gid://shopify/Product/16811504173447	8->0	Baby-Strampelanzug mit Schmetterlingsflügeln
 gid://shopify/Product/16811504927111	14->0	Herren-Langarmshirt aus durchscheinendem Mesh
+gid://shopify/Product/16811572396423	11->0	Kurzärmliges Anti-Falten-Shirt für Herren
