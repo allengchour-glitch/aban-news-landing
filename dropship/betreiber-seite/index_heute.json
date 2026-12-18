@@ -1,48 +1,48 @@
 {
- "datum": "2026-12-17",
- "runde": "Index-Runde 17",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 17)",
+ "datum": "2026-12-18",
+ "runde": "Index-Runde 18",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 18)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Männer-Geschenke unter 50 CHF",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=qR8zuamU830XHfDfhnzyWQ&utm_medium=link&utm_source=api"
+   "label": "1. Schmuck (Instagram-Link 1, Google-Ads-Ziel)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=wVnu7UdDlXJGEJRIMWJAgg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Portemonnaies",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=_4Ywo1CMSCQP57Gz9_pb2Q&utm_medium=link&utm_source=api"
+   "label": "2. Uhren-Auswahl (Instagram-Link 4)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=yEbpbPu3D7mPSDSkcYRF1g&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Parfum kaufen 2026",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=4jflz25VjeA9qTNboKvQ_A&utm_medium=link&utm_source=api"
+   "label": "3. Gerade im Trend (Startseite + Instagram-Link 6)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=82Eg9_kn1rXJkWDfO2NJRQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Damenuhren 2026",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=kvJrXfxv9vVDN7iuyUga3A&utm_medium=link&utm_source=api"
+   "label": "4. Männer-Geschenke unter 50 CHF",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=aJMiAAV60CRaAP-6G0EClw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Kinderspielzeug nach Alter",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=KAzrZpJoz_sqB0qSG15wWw&utm_medium=link&utm_source=api"
+   "label": "5. 10 Wellness-Geschenke unter CHF 50",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=APJb9ItbwnOv04eZm7Aitg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Reise-Gadgets 2026",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=SymOA1FI91ueAvakTmVKBA&utm_medium=link&utm_source=api"
+   "label": "6. Haustierzubehör 2026",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=95O-NJbClc2KBxe6SqB5Hg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "7. Smartwatches & Wearables",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=DRoEMYWXuj1H1css76qRVg&utm_medium=link&utm_source=api"
+   "label": "7. Haustier-Erstausstattung Checkliste",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Yb5HHIRqvTgBozrLGvlbJA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "8. Aroma-Diffuser",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=pyO7IQVOZlS8UiOjTknW8g&utm_medium=link&utm_source=api"
+   "label": "8. Katzenwelt",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=3YiOL5b26WPzuv4wHXNhFQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "9. Massagepistole & Faszien-Tools",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=y9PlXQyKA56Y-ZIDz6iMnA&utm_medium=link&utm_source=api"
+   "label": "9. Chronograph oder Automatik? Uhrwerke verstehen",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=pQjVehs7YEEFcQ4DK3dKLg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "10. Reise-Gadgets (Kollektion)",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=itRQkagzV-kHgg8cWhmFwg&utm_medium=link&utm_source=api"
+   "label": "10. Fortura Weihnachten",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=tsHKFvSesgQdB2gtqCo0Ww&utm_medium=link&utm_source=api"
   }
  ]
 }

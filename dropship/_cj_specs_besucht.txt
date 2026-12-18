@@ -1,1 +1,3 @@
 # Produkt-Landeseiten ohne Faktenblock, ShopifyQL 30 T (Mensch, CH/LI), nach Sitzungen — Erzeuger automation/besucht_specs_vorn.py
+hundefutter-napf-aus-silikon-herzform-625900	besucht-1
+samt-kopfteilbezug-staubdicht-stilvoll-600900	besucht-1
