@@ -670,3 +670,4 @@ gid://shopify/Product/16810615669127	Blau
 gid://shopify/Product/16810800873863	Schwarz
 gid://shopify/Product/16810981458311	Gold
 gid://shopify/Product/16811165057415	Schwarz
+gid://shopify/Product/16811532059015	Rosa

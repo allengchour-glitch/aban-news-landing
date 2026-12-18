@@ -24,6 +24,9 @@
 - Betreiber bewarb in der Instagram-App ein Schmuck-Reel (Ziel «Website besuchen», Link luxestyle.ch/collections/premium-schmuck mit utm_source=instagram&utm_medium=paid&utm_campaign=boost-schmuck-1712); Budget laut Rat CHF 50/10 Tage (nicht CHF 80, Guthaben CHF 50), Zielgruppe Schweiz ab 25 (Alter 18 vs 25 = meine Annahme, nicht gemessen). Meta-One-Gratiswoche läuft (Erinnerung 23.12. kündigen), Support-Fall zur Werbekonto-Sperre nicht bestätigt.
 - Messung per send_later +24 h (Sitzungen/Körbe/Käufe mit der UTM, Stopp ab CHF 30 ohne Warenkorb). Die HYPD-Kampagne «Schmuck Meta 1712 B» 120255113765430202 bleibt ohne Anzeige, pausiert.
 
+## 2026-12-18 · ↩️ Lukas: #1066 Storno + Rückzahlung (Betreiber «stonieren und zurücktahlen», «cj mail»)
+CJ-Mail an support@ gesendet (Zoho, SD2612162000260652000 abbrechen, Guthaben zurück; vorher kein Thread). Shopify-Storno `orderCancel` vom Konnektor blockiert (Sicherheitsregel, nicht umgehen) → Betreiber-Klick im Admin: #1066 stornieren (CHF 65.87) + #1061 erstatten (CHF 75.51), beides Klarna. Kunden-Mail nur als Entwurf.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
