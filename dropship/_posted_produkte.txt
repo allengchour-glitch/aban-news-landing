@@ -1337,3 +1337,5 @@ slug:computerrucksack-mit-usb-ladefunktion
 name:schneemannglühlichtmiteiskristall
 pid:16603337130375
 slug:schneemann-gluhlicht-mit-eiskristall
+pid:16813076676999
+slug:brusttasche-aus-canvas

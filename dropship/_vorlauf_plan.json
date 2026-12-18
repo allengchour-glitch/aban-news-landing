@@ -1596,10 +1596,18 @@
   "pin-20261225T1340": {
    "basis_utc": "2026-12-25T13:40:00Z",
    "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "brusttasche-aus-canvas",
+    "pid:16813076676999"
+   ],
    "letzter_versuch": "2026-12-18T13:46:08Z",
-   "mc_ids": [],
+   "mc_ids": [
+    474506678
+   ],
    "reserviert_um": "2026-12-18T13:46:08Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-25T13:40:00Z",
    "versuche": 1
   },
@@ -3867,6 +3875,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T13:46:08Z",
+ "stand": "2026-12-18T13:46:51Z",
  "version": 1
 }
