@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T20:04Z",
+ "stand": "2026-12-18T20:11Z",
  "profil": "gid://shopify/DeliveryProfile/152645108103",
  "stufe": 2,
  "stufe_roh": {
@@ -80,7 +80,7 @@
   "shirt-znueni",
   "shirt-zum-selbstgestalten"
  ],
- "kosten_alter_tage": 4.1,
+ "kosten_alter_tage": 5.1,
  "soll_varianten": 245,
  "teilweise": [],
  "raus_geplant": 0,
@@ -127,7 +127,7 @@
    {
     "fall": "Druck + CJ klein CH",
     "land": "CH",
-    "zwischensumme": 46.8,
+    "zwischensumme": 47.8,
     "versand": 4.9,
     "erwartet": 4.9,
     "vorher": 4.9,
@@ -178,7 +178,7 @@
    {
     "fall": "Druck + CJ klein LI",
     "land": "LI",
-    "zwischensumme": 46.8,
+    "zwischensumme": 47.8,
     "versand": 14.9,
     "erwartet": 14.9,
     "vorher": 14.9,
@@ -237,8 +237,8 @@
     4.9
    ],
    "C": [
-    "gid://shopify/ProductVariant/67788106957191",
-    16.9
+    "gid://shopify/ProductVariant/67788885688711",
+    17.9
    ],
    "CG": [
     "gid://shopify/ProductVariant/55743280021889",
