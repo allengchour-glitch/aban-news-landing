@@ -3378,3 +3378,18 @@ gid://shopify/Product/16776231846279	ok	Schwertfisch-Dekofigur aus Harz, 1 Stüc
 gid://shopify/Product/16770145223047	ok	Nordic Modern Vertical Schlafzimmer Nachttischlampe
 gid://shopify/Product/16807233356167	ok	Steingut-Kaffeetasse
 gid://shopify/Product/16811973181831	ok	Bettwäsche-Set aus Baumwolle mit Blumenmuster
+gid://shopify/Product/16776548876679	ok	Glas-Obstschale modern, petal-förmig, 29 × 10,5 cm, blau
+gid://shopify/Product/16797643342215	ok	Vintage geflochtenes Keelarmband für Herren
+gid://shopify/Product/16769165885831	nicht-versendbar	Pilzförmiges Katzenbett mit Kratzstange
+gid://shopify/Product/16769489994119	ok	Heissluftfritteuse mit Touchscreen · 4,5 l
+gid://shopify/Product/16775597785479	ok	Herren-Reisetasche aus Leder, Vintage-Look
+gid://shopify/Product/16776396800391	ok	Stahlmehlmaschine für Fleisch und Wurst
+gid://shopify/Product/16790705766791	ok	Leder-Handgepäcktasche · 41 x 19,5 x 24 cm
+gid://shopify/Product/16777665905031	nicht-versendbar	Hüfttrainer mit Kniebeugen-Unterstützung
+gid://shopify/Product/16778357178759	ok	Futterautomat mit Kamera und App-Steuerung · 4 l
+gid://shopify/Product/16808313913735	ok	Runder Schminkspiegel 30 cm – Aufladbar
+gid://shopify/Product/16769444020615	ok	Kristall-Feuerzeughalter mit Diamantmuster
+gid://shopify/Product/16776900673927	ok	Chenille-Sofadecke mit Blumenmuster
+gid://shopify/Product/16778000630151	ok	Balance-Board für Fitness zu Hause
+gid://shopify/Product/16788280541575	nicht-versendbar	Multifunktionaler Heissluftfritteuse Grosses Fassungsvermögen
+gid://shopify/Product/16778000204167	ok	Fitness-Set, faltbar, aufladbar, 1,3 kg
