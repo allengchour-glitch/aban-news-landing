@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 06:15 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-18 04:16 UTC, Stand 2026-12-18 06:23 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **18'658**
-- Optionen mit englischen Werten (Kandidaten): 686
+- Produkte gesehen: **21'019**
+- Optionen mit englischen Werten (Kandidaten): 780
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'043
+- Werte mit unbekanntem Wort (unverändert): 2'371
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 21
-- übersprungen «kleidungsstueck-im-wert»: 13
+- übersprungen «kollision-nach-uebersetzung»: 23
+- übersprungen «kleidungsstueck-im-wert»: 14
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -50,6 +50,8 @@
 - `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
 - `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
 - `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
+- `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
+- `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -82,5 +84,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 71, `light` 53, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `⟨satzbau:nomen-nomen⟩` 36, `chain` 36, `cherry` 35, `space` 33, `tc` 31, `powder` 29, `high` 28, `bicolor` 28, `elegant` 25, `end` 23, `eyelashes` 23, `four` 22, `opp` 22, `of` 21, `one` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `line` 18, `lotus` 18, `carbon` 18, `sky` 18, `basic` 18, `size` 17, `⟨satzbau:praeposition⟩` 17, `full` 17, `blossom` 17, `tea` 16, `waist` 16, `the` 16, `water` 16, `rain` 16, `pin` 15, `diamond` 15, `rabbit` 13, `cup` 13, `ball` 12, `⟨satzbau:nomen-vor-farbe⟩` 12, `snake` 12, `dragon` 12, `deep` 12, `dark` 12, `no` 12, `ice` 12, `avocado` 12, `sunflower` 12, `ink` 12, `elastic` 12, `mouth` 12, `4birthstone` 12, `5birthstone` 12, `color` 11, `⟨satzbau:adjektivfolge⟩` 11
+`french` 84, `⟨satzbau:adjektiv-vor-nomen⟩` 78, `light` 53, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `⟨satzbau:nomen-nomen⟩` 36, `chain` 36, `cherry` 35, `elegant` 35, `space` 33, `tc` 31, `powder` 29, `bicolor` 28, `end` 26, `gel` 26, `stickers` 26, `four` 25, `happy` 25, `opp` 24, `you` 24, `tea` 23, `eyelashes` 23, `carbon` 22, `of` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `basic` 19, `full` 18, `blossom` 18, `line` 18, `lotus` 18, `sky` 18, `size` 17, `⟨satzbau:praeposition⟩` 17, `two` 17, `waist` 16, `no` 16, `love` 16, `the` 16, `water` 16, `rain` 16, `pin` 15, `rabbit` 15, `diamond` 15, `speed` 15, `hard` 15, `disk` 15, `milk` 13, `starlight` 13, `⟨satzbau:menge-vor-nomen⟩` 13, `card` 13, `ink` 13, `cup` 13, `schnittstelle` 13
 
