@@ -23286,3 +23286,5 @@ jacquard-kissenbezug-mit-pflanzenmuster-924096	1594995660103888896	16	6.64	ok	la
 japanische-loose-fit-hose-fur-herren-681408	1441337744616984576	16	12.36	ok	landeseite
 nackenkissen-wind-anti-ermudung-625900	2506241247561626200	16	8.17	ok	landeseite
 orico-5-port-usb-ladestation-40w-581136	57137D39-1451-4DFA-9867-A955468B9642	16	11.88	ok	landeseite
+kissenbezug-mit-tiger-motiv-823232	1594890714113126400	16	6.48	ok	landeseite
+performance-overall-fur-herren-mit-taschen-077824	1441275135918215168	16	11.64	ok	landeseite
