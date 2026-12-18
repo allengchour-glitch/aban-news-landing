@@ -21594,3 +21594,6 @@ gid://shopify/Product/16812889801095	59->2	Aktivkohlefilter für Dunstabzugshaub
 gid://shopify/Product/16812890849671	8->0	Schlüsselanhänger aus Rindsleder und Metall
 gid://shopify/Product/16812891210119	11->0	Sandalen mit Absatz und offener Spitze
 gid://shopify/Product/16812891373959	16->0	Schlüsselanhänger aus Zinklegierung
+gid://shopify/Product/16812892455303	57->2	Schlüsselanhänger aus Titanstahl
+gid://shopify/Product/16812893405575	22->0	Schlüsselanhänger Hase aus Fell mit Schleife
+gid://shopify/Product/16812894585223	18->0	Riemchensandalen mit Stiletto-Absatz
