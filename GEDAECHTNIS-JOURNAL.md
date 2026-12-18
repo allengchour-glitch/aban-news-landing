@@ -45,6 +45,9 @@ Betreiber «fb insta one push, mach maximum, hypd auch» und danach «ja, du dar
 ## 2026-12-18 · 📘 Facebook-Seitenlinks aufgeräumt (Betreiber, andere Session)
 **Befund:** Liste hatte https/http-Dublette. **Jetzt (Bericht der anderen Session, nicht von mir gemessen):** 6 Links mit `utm_source=facebook&utm_medium=page&utm_campaign=meta-one` (Start, premium-schmuck, uhren-auswahl, neu-eingetroffen, schmuck-sets, geschenke-unter-30); http-Dublette weg. **Messung:** `tools/besucher_quellen.py` nach utm_source=facebook. Die Adapter-Anzeige (CHF 1.84, 28 Klicks) ist eine App-Verstärkung ausserhalb des API-Kontos; Elektro wird nicht beworben.
 
+## 2026-12-18 · 📨 #1062 CJ «Products Discontinued»: per Zoho-Mail statt Portal-Kopieren
+Betreiber «zu kompliziert herum kopieren, erledige alles». CJ-Portal-Tickets haben keine Schnittstelle; die Bitte (Storno + Erstattung auf CJ-Guthaben, Ersatz nur identisch) ging als Firmenmail von info@ an support@cjdropshipping.com (Ticket T202612131732483771, SD2612111038290667600, Kinder-Telefonuhr). **Wiedervorlage:** Zoho-Antwort lesen; kommt Storno → #1062 dem Betreiber zur Erstattung melden (Shopify-Klick, Kunde vorher informieren). Ticket läuft ~20.12. ab.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
