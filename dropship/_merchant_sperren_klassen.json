@@ -1,6 +1,6 @@
 {
  "stand": "2026-12-17T11:00Z",
- "gezaehlt": "2026-12-17T11:23Z",
+ "gezaehlt": "2026-12-18T10:51Z",
  "klassen": {
   "image_unwanted_overlays": {
    "lebend": 34,
@@ -54,14 +54,13 @@
    "produkte_lebend": 1
   },
   "image_link_internal_error": {
-   "ohneG": 2,
-   "lebend": 1,
-   "produkte_lebend": 1
+   "ohneG": 3,
+   "produkte_lebend": 0
   },
   "live_animals_policy_violation": {
    "tot": 2,
    "produkte_lebend": 0
   }
  },
- "zeile": "MERCHANT-SPERREN: 148 lebende Angebote (Bild wartet auf Crawl 86 (2 P.) · Overlay 34 (24 P.; 18 gelöst, warten auf Google) · pending_processing_dropped_item 22 (5 P.) · Tabak 4 (1 P.)) · 354 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-17T11:00Z (0.0 T)"
+ "zeile": "MERCHANT-SPERREN: 147 lebende Angebote (Bild wartet auf Crawl 86 (2 P.) · Overlay 34 (24 P.; 18 gelöst, warten auf Google) · pending_processing_dropped_item 22 (5 P.) · Tabak 4 (1 P.)) · 355 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-17T11:00Z (1.0 T)"
 }
