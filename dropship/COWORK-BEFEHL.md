@@ -6,9 +6,7 @@
 ```
 Du arbeitest in meinem eingeloggten Browser. Nichts bezahlen, kein Budget, keine Abos, keine Kündigung. Passwort/2FA gebe ich selbst ein. Nach jeder Aufgabe ein Screenshot.
 
-1) CJ-PORTAL (cjdropshipping.com → Mine → Ticket List): Ticket T202612131732483771 («Pending Order») öffnen, «Reply Now», genau diesen Text senden:
-   Order SD2612111038290667600 (kids phone watch, paid 11.12.) was reported as "Products Discontinued". Please cancel the order and refund the full amount to our CJ balance, unless an identical replacement can ship within 3 days. Please confirm by reply. Thank you.
-   Kein weiteres Ticket anlegen (T202612162151093351 für SD2612162000260652000 läuft schon).
+1) ERLEDIGT 18.12. von der Cloud-Sitzung (CJ-Dispute per API für LX1062 und LX1066 + Mail an CJ) — nichts mehr zu tun.
 
 2) INSTAGRAM (Konto @luxestyle.ch, Profil bearbeiten):
    Name: LuxeStyle | Schmuck & Uhren Schweiz
