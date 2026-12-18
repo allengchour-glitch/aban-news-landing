@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-18T08:18Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-18T09:24Z
 
-Aktive gescannt: 84 · ohne Kategorie: 84 · heute gesetzt: 80 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 12 · ohne Kategorie: 12 · heute gesetzt: 8 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- weihnachts-und-neujahrsballon-set-626100 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
-- hunde-und-katzenpullover-aus-wolle-217856 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- elektronisches-lichtbogen-feuerzeug-aus-metall-456000 · Elektronik → Electronics
-- kissenbezug-aus-eisseide-48-x-74-cm-27763c · Wohnen & Deko → Home & Garden > Decor
-- weihnachtskranz-aus-rattan-254976 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- retro-streifenpullover-fur-hunde-633900 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- silberne-broche-im-punk-stil-441536 · Schmuck → Apparel & Accessories > Jewelry
+- zweischichtiger-hundemantel-winter-674300 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- original-luminous-couple-brosche-224320 · Schmuck → Apparel & Accessories > Jewelry
+- blattbrosche-aus-silberfarbigem-metall-649216 · Schmuck → Apparel & Accessories > Jewelry
 
