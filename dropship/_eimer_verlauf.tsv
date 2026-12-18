@@ -431,3 +431,4 @@
 2026-12-18T18:50:03Z	up7min	NEUSTART-STOSS	min37	med65	max75	von2000	TIEF	3Skripte	cj_fulfill_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
 2026-12-18T19:16:25Z	up6min	NEUSTART-STOSS	min873	med1162	max1962	von2000	frei	3Skripte	cj_fulfill_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
 2026-12-18T19:36:21Z	up4min	NEUSTART-STOSS	min1982	med1995	max1999	von2000	frei	3Skripte	auswahl_nachruesten,cj_fulfill_runner,website_hygiene_runner	aufseher
+2026-12-18T20:01:16Z	up1min	NEUSTART-STOSS	min530	med757	max876	von2000	Etikette arbeitet (Boden)	3Skripte	cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
