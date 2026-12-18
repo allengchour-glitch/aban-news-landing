@@ -21,17 +21,57 @@ import sicht
 VORLAGEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vorlagen")
 
 
+def raster_schreiben(bild, quellpfad, schritt=50):
+    """Schreibt eine Kopie mit beschriftetem Gitter.
+
+    Damit kann man die Zahlen fuer --kasten ablesen, auch ohne Maus und ohne
+    Bildbearbeitung — z. B. wenn man das Bild nur auf dem Handy anschaut.
+    """
+    h, b = bild.shape[:2]
+    kopie = bild.copy()
+    for x in range(0, b, schritt):
+        dick = 2 if x % (schritt * 2) == 0 else 1
+        cv2.line(kopie, (x, 0), (x, h), (0, 0, 255), dick)
+        if x % (schritt * 2) == 0:
+            cv2.putText(kopie, str(x), (x + 3, 18), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.45, (0, 0, 0), 3)
+            cv2.putText(kopie, str(x), (x + 3, 18), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.45, (0, 255, 255), 1)
+    for y in range(0, h, schritt):
+        dick = 2 if y % (schritt * 2) == 0 else 1
+        cv2.line(kopie, (0, y), (b, y), (0, 0, 255), dick)
+        if y % (schritt * 2) == 0:
+            cv2.putText(kopie, str(y), (3, y - 4), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.45, (0, 0, 0), 3)
+            cv2.putText(kopie, str(y), (3, y - 4), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.45, (0, 255, 255), 1)
+    stamm, endung = os.path.splitext(quellpfad)
+    ziel = stamm + "_raster" + (endung or ".png")
+    cv2.imwrite(ziel, kopie)
+    return ziel
+
+
 def main():
     p = argparse.ArgumentParser(description="Vorlage aus einem Bild schneiden")
     p.add_argument("bild")
     p.add_argument("--name", required=True, help="Dateiname ohne .png")
     p.add_argument("--kasten", nargs=4, type=int, metavar=("LINKS", "OBEN", "BREIT", "HOCH"))
+    p.add_argument("--raster", action="store_true",
+                   help="legt ein beschriftetes Gitter ueber das Bild und speichert es, "
+                        "damit man --kasten ohne Maus ablesen kann")
     a = p.parse_args()
 
     bild = cv2.imread(a.bild, cv2.IMREAD_COLOR)
     if bild is None:
         print("Bild nicht lesbar: %s" % a.bild)
         sys.exit(1)
+
+    if a.raster:
+        ziel = raster_schreiben(bild, a.bild)
+        print("Gitter geschrieben: %s" % ziel)
+        print("Darin die Zahlen ablesen und dann aufrufen mit:")
+        print("   python3 ausschneiden.py %s --name <name> --kasten LINKS OBEN BREIT HOCH" % a.bild)
+        return
 
     if a.kasten:
         x, y, b, h = a.kasten

@@ -118,6 +118,18 @@ python3 aufnehmen.py                                   # Bild vom Emulator
 python3 ausschneiden.py bilder/bild_000.png --name abholen
 ```
 
+Ohne Maus — z. B. wenn du das Bild nur auf dem Handy anschaust:
+
+```
+python3 ausschneiden.py bilder/bild_000.png --name x --raster
+```
+
+Das legt ein beschriftetes Gitter über das Bild und speichert es daneben. Du
+liest die vier Zahlen ab und rufst dann mit `--kasten LINKS OBEN BREIT HOCH`
+auf. An einem echten Spielbild durchgespielt: Gitter → `--kasten 318 376 125 44`
+→ Vorlage geschnitten, Struktur 40,0, Gegenprobe findet sie bei (380|398) mit
+Güte 1,000, also genau auf dem „Abholen"-Knopf.
+
 `ausschneiden.py` prüft die Vorlage sofort und sagt dir, wenn sie zu
 einfarbig ist, um je wiedergefunden zu werden. Dann in `einstellungen.json`:
 
