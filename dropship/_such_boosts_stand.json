@@ -1,4 +1,14 @@
 {
+ "gid://shopify/Product/15448902762881": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "chinesische-emaille-blumen-ohrringe-mit-perle-800001"
+ },
  "gid://shopify/Product/15449116901761": {
   "begriffe": [
    "wichteln",
@@ -40,37 +50,6 @@
   ],
   "handle": "kurzarm-freizeit-shirt-fur-herren-623100"
  },
- "gid://shopify/Product/15454038032769": {
-  "begriffe": [
-   "staubsauger",
-   "handstaubsauger",
-   "akku staubsauger",
-   "mini staubsauger",
-   "autostaubsauger"
-  ],
-  "handle": "kabelloser-handstaubsauger-mit-gro-er-saugkraf-600300"
- },
- "gid://shopify/Product/15454385635713": {
-  "begriffe": [
-   "tshirt männer",
-   "t-shirt männer",
-   "t-shirt herren",
-   "tshirt herren",
-   "herren t-shirt",
-   "männer t-shirt"
-  ],
-  "handle": "herren-freizeit-shirt-mit-digital-streifenmust-635400"
- },
- "gid://shopify/Product/15454472470913": {
-  "begriffe": [
-   "staubsauger",
-   "handstaubsauger",
-   "akku staubsauger",
-   "mini staubsauger",
-   "autostaubsauger"
-  ],
-  "handle": "auto-und-burostaubsauger-601200"
- },
  "gid://shopify/Product/15455746425217": {
   "begriffe": [
    "tshirt männer",
@@ -92,16 +71,6 @@
   ],
   "handle": "schokoladen-ohrring-haarstecker-609700"
  },
- "gid://shopify/Product/15466886922625": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "gps-drohne-mit-4k-hd-kamera-und-burstenlosem-m-056128"
- },
  "gid://shopify/Product/15469957448065": {
   "begriffe": [
    "kostüm",
@@ -113,18 +82,6 @@
    "karneval kostüm"
   ],
   "handle": "kostum-arabischer-scheich-fgss8904"
- },
- "gid://shopify/Product/15469975896449": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostume-katze-fgsspc1858"
  },
  "gid://shopify/Product/15469977141633": {
   "begriffe": [
@@ -173,6 +130,18 @@
    "karneval kostüm"
   ],
   "handle": "kostum-lowe-fgsspc1617"
+ },
+ "gid://shopify/Product/15469978648961": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "tigerkostum-kinder-fgsspc2106"
  },
  "gid://shopify/Product/15469979992449": {
   "begriffe": [
@@ -348,6 +317,15 @@
   ],
   "handle": "slim-powerbank-10000-mah-5aeb79"
  },
+ "gid://shopify/Product/15498839032193": {
+  "begriffe": [
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
+  ],
+  "handle": "american-retro-black-aromatherapy-candle-624800"
+ },
  "gid://shopify/Product/15500457247105": {
   "begriffe": [
    "geschenk für frau",
@@ -405,6 +383,16 @@
   ],
   "handle": "winter-handwarmer-kissen-mit-cartoon-motiv-c420ff"
  },
+ "gid://shopify/Product/15518599348609": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "commuter-laptop-rucksack-14-zoll-654464"
+ },
  "gid://shopify/Product/15520388252033": {
   "begriffe": [
    "geschenk für frau",
@@ -443,16 +431,6 @@
   ],
   "handle": "kubanische-gliederkette-mit-strass-45-cm-629400"
  },
- "gid://shopify/Product/15525502157185": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "quarzuhr-fur-damen-mit-farbverlauf-a9cdbd"
- },
  "gid://shopify/Product/16603988197767": {
   "begriffe": [
    "kerze",
@@ -481,6 +459,16 @@
   ],
   "handle": "led-kerzen-weihnachtsdeko-618300"
  },
+ "gid://shopify/Product/16615231390087": {
+  "begriffe": [
+   "staubsauger",
+   "handstaubsauger",
+   "akku staubsauger",
+   "mini staubsauger",
+   "autostaubsauger"
+  ],
+  "handle": "handstaubsauger-fur-das-auto-12v-120w-69dc26"
+ },
  "gid://shopify/Product/16647277052295": {
   "begriffe": [
    "geschenk für mann",
@@ -498,6 +486,16 @@
    "powerbanks"
   ],
   "handle": "aluminiumlegierung-powerbank-gehause-629800"
+ },
+ "gid://shopify/Product/16737959641479": {
+  "begriffe": [
+   "staubsauger",
+   "handstaubsauger",
+   "akku staubsauger",
+   "mini staubsauger",
+   "autostaubsauger"
+  ],
+  "handle": "kabelloser-staubsauger-mit-uv-sterilisation-ar-609500"
  },
  "gid://shopify/Product/16744892563847": {
   "begriffe": [
