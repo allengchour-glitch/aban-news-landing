@@ -1,8 +1,8 @@
 # Judge.me-Wache — unechte Bewertungen (nur lesen)
 
-Stand: 2026-12-17 17:41 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 428 s
+Stand: 2026-12-18 18:30 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 309 s
 
-**JUDGEME: 1 verdaechtig · 1 Namen unmaskiert · 51 ausgeblendet · 14558 von 17012 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 119 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 0 neu seit der letzten Messung ⚠️ Altbestand sichtbar**
+**JUDGEME: 1 verdaechtig · 2 Namen unmaskiert · 51 ausgeblendet · 14559 von 17013 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 119 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 0 neu seit der letzten Messung ⚠️ Altbestand sichtbar**
 
 Hausregel: NIE Fake-Reviews (UWG). Die Wache LIEST nur — jeder Befund ist ein Entscheid fuer einen Menschen:
 ausblenden = `PUT https://judge.me/api/v1/reviews/<id>` mit `{"curated":"spam"}` (privater Token + shop_domain),
@@ -37,9 +37,9 @@ Judge.me schreibt sie zeitverzoegert; der Waechter unten liest sie bei jedem Lau
 
 | Feld | Wert | updatedAt |
 |---|---|---|
-| all_reviews_count | 15285 | 2026-12-08T03:58:52Z |
+| all_reviews_count | 15276 | 2026-12-17T23:26:58Z |
 | all_reviews_rating | 4.32 | 2026-12-08T03:58:52Z |
-| reviews_grid.metafield_updated_at | 2026-12-08T04:00:06Z | 2026-12-08T04:00:08Z |
+| reviews_grid.metafield_updated_at | 2026-12-17T23:25:49Z | 2026-12-17T23:25:51Z |
 | shop_reviews_count | 1 | 2026-10-23T17:49:16Z |
 | shop_reviews_rating | 1.00 | 2026-10-23T17:49:16Z |
 
@@ -99,10 +99,11 @@ Echte Käufer (andere Adresse) zählen nie. Ausblenden = `PUT …/reviews/<id>` 
 | 1411503090 | 2026-11-08T22:42 | 5 | 15447869751681 | Q***y | cj…@luxestyle.ch | «Guter Service, guter Preis. Quelle: CJ-Produktbewertung. Kei» | veröffentlicht | Importer-Muster nach Stopp |
 … und 79 weitere (Deckel 40)
 
-## Namen unmaskiert — veroeffentlicht (1)
+## Namen unmaskiert — veroeffentlicht (2)
 
 | ID | erstellt | ★ | Produkt-ID | Name | E-Mail (maskiert) | Text | Zustand | Gruende |
 |---|---|---|---|---|---|---|---|---|
+| 1468089743 | 2026-12-17T23:23 | 1 | 15510858662273 | Marco Dollinger | md…@gmx.ch | «Schrott» | veröffentlicht | Name unmaskiert «Marco Dollinger» |
 | 1402275439 | 2026-10-31T15:50 | 5 | 15524003873153 | Paola  | po…@gmail.com | «produit désastreux livré, mais remboursement du prix sabs di» | veröffentlicht | Name unmaskiert «Paola» |
 
 ## Bereits ausgeblendet / unveroeffentlicht mit Befund (51)

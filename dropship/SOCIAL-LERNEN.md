@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-12-18 12:27 UTC
+# Social-Lernen — Stand 2026-12-18 18:34 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 306 · TikTok 200 · Pinterest 502 · Facebook-Reels 119 · YouTube 118 → **703 Inhalte** (pinterest zählt nicht, siehe «Rauschkanal» unten); 9 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 306 · TikTok 200 · Pinterest 504 · Facebook-Reels 119 · YouTube 118 → **703 Inhalte** (pinterest zählt nicht, siehe «Rauschkanal» unten); 7 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -104,8 +104,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 306 · TikTok 200 · Pi
 | #katze | 8 | 1.22 | 1.30 | ja |
 | #wasserwellenlampe | 3 | 1.19 | 0.97 | ja |
 | #alltag | 108 | 1.19 | 1.02 | ja |
+| #weihnachtsbaum | 3 | 1.18 | 1.14 | ja |
 | #homedecor | 51 | 1.18 | 1.05 | ja |
-| #weihnachtsbaum | 3 | 1.17 | 1.14 | ja |
 | #gruselig | 6 | 1.17 | 1.20 | ja |
 | #bruder | 3 | 1.17 | 1.00 | ja |
 | #traktor | 3 | 1.17 | 1.00 | ja |
@@ -178,19 +178,19 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 306 · TikTok 200 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| pinterest 21–24 | 40 | 1.73 | 2.65 | vorläufig |
+| pinterest 21–24 | 40 | 1.74 | 2.65 | vorläufig |
 | facebook 21–24 | 12 | 1.70 | 1.48 | ja |
-| pinterest 03–06 | 148 | 1.47 | 1.24 | vorläufig |
+| pinterest 03–06 | 148 | 1.48 | 1.31 | vorläufig |
 | facebook 18–21 | 38 | 1.33 | 1.48 | ja |
 | instagram 12–15 | 36 | 1.32 | 1.19 | ja |
 | facebook 09–12 | 30 | 1.29 | 0.99 | ja |
 | youtube 09–12 | 22 | 1.26 | 1.00 | ja |
 | pinterest 09–12 | 7 | 1.25 | 1.33 | vorläufig |
 | youtube 18–21 | 12 | 1.19 | 0.95 | ja |
-| youtube 15–18 | 42 | 1.16 | 1.31 | ja |
 | pinterest 18–21 | 55 | 1.16 | 0.83 | vorläufig |
+| youtube 15–18 | 42 | 1.16 | 1.31 | ja |
+| pinterest 15–18 | 23 | 1.15 | 1.00 | vorläufig |
 | tiktok 06–09 | 32 | 1.14 | 1.16 | ja |
-| pinterest 15–18 | 22 | 1.14 | 1.00 | vorläufig |
 | tiktok 00–03 | 1 | 1.11 | 1.53 | vorläufig |
 | facebook 12–15 | 12 | 1.09 | 1.34 | ja |
 | youtube 03–06 | 4 | 1.07 | 1.44 | ja |
@@ -205,7 +205,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 306 · TikTok 200 · Pi
 | tiktok 12–15 | 25 | 0.96 | 1.00 | ja |
 | instagram 03–06 | 21 | 0.96 | 0.92 | ja |
 | tiktok 21–24 | 26 | 0.95 | 0.99 | ja |
-| pinterest 12–15 | 19 | 0.94 | 0.83 | vorläufig |
+| pinterest 12–15 | 20 | 0.94 | 0.83 | vorläufig |
 | instagram 06–09 | 34 | 0.93 | 0.90 | ja |
 | facebook 06–09 | 11 | 0.93 | 0.80 | ja |
 | instagram 21–24 | 41 | 0.91 | 0.95 | ja |
@@ -275,14 +275,14 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 306 · TikTok 200 · Pi
 
 | Kanal Quelle (Posts ≥ 48 h) | n | Median-Score | Median-Views |
 |---|---:|---:|---:|
-| facebook bild | 11 | 90 | 90 |
+| facebook bild | 12 | 94.5 | 94.5 |
 | facebook video | 88 | 17 | 17 |
-| instagram bild | 10 | 19.2 | 21 |
+| instagram bild | 11 | 24.4 | 22 |
 | instagram video | 85 | 53 | 49 |
 | tiktok bild | 36 | 230.5 | 228 |
 | tiktok video | 109 | 275 | 272 |
 | youtube bild | 15 | 59 | 59 |
-| youtube video | 76 | 179 | 176 |
+| youtube video | 77 | 182 | 180 |
 
 ### Formate (roher Median-Score je Kanal)
 
@@ -294,8 +294,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 306 · TikTok 200 · Pi
 | tiktok reel | 200 | 264 |
 | facebook reel | 119 | 19 (unter 20: nur Hinweis) |
 | youtube reel | 118 | 128 |
+| pinterest pin | 390 | 3 (unter 20: zählt nicht) |
 | pinterest pin-video | 114 | 2 (unter 20: zählt nicht) |
-| pinterest pin | 388 | 3 (unter 20: zählt nicht) |
 
 ## Halten statt Aufrufe (08.12.2026)
 
@@ -330,7 +330,7 @@ Spanne = (p90 − p10) / Median, unempfindlich gegen einzelne Ausreisser (Variat
 
 ### Zählt nicht in die Gewichte (Rauschkanal)
 
-- **pinterest**: 502 Beobachtungen, Median-Score 3 < 20 → in keinem Gewicht (Themen, Hooks, Musik, Stimme, Quelle, Hashtags), Zeitfenster-Zeilen nie «belastbar». Der Kanal bleibt im Betrieb, nur seine Gewichte zählen nicht; erreicht er je Median-Score 20, zählt er wieder.
+- **pinterest**: 504 Beobachtungen, Median-Score 3 < 20 → in keinem Gewicht (Themen, Hooks, Musik, Stimme, Quelle, Hashtags), Zeitfenster-Zeilen nie «belastbar». Der Kanal bleibt im Betrieb, nur seine Gewichte zählen nicht; erreicht er je Median-Score 20, zählt er wieder.
 
 Nur Hinweis (Gewichte unverändert, Median-Score unter 20): instagram karussell 11 (n 72) · instagram bild 15.2 (n 118) · facebook reel 19 (n 119).
 
