@@ -5350,3 +5350,5 @@
 16812014109063	Farbe:2:2	2026-12-18	elektrisches-gesichtsmassagegerat-012928
 16812013453703	Farbe:2:2	2026-12-18	brosche-mit-durchbrochenem-globus-222208
 16812008046983	Farbe:2:2	2026-12-18	brosche-mit-katzen-motiv-aus-kupfer-416512
+16811999920519	Farbe:2:2	2026-12-18	brosche-in-federform-mit-zirkonia-826176
+16811991204231	Farbe:2:2	2026-12-18	brosche-katze-mit-strass-7c58be
