@@ -1,5 +1,25 @@
 # COWORK-BEFEHL — Fassung 21.09.2026, 09:40 UTC (für heute Abend)
 
+## 🆕 18.12.2026 — 3 Portal-Aufgaben in DEINEM Browser (Cowork: «Arbeite dropship/COWORK-BEFEHL.md ab», nur diesen Block)
+> Warum über dich: CJ-Portal und Instagram brauchen deinen Login. Die Cloud-Sitzung hat die Mail an CJ schon gesendet; das Portal-Ticket ist nur die zweite Absicherung.
+
+```
+Du arbeitest in meinem eingeloggten Browser. Nichts bezahlen, kein Budget, keine Abos, keine Kündigung. Passwort/2FA gebe ich selbst ein. Nach jeder Aufgabe ein Screenshot.
+
+1) CJ-PORTAL (cjdropshipping.com → Mine → Ticket List): Ticket T202612131732483771 («Pending Order») öffnen, «Reply Now», genau diesen Text senden:
+   Order SD2612111038290667600 (kids phone watch, paid 11.12.) was reported as "Products Discontinued". Please cancel the order and refund the full amount to our CJ balance, unless an identical replacement can ship within 3 days. Please confirm by reply. Thank you.
+   Kein weiteres Ticket anlegen (T202612162151093351 für SD2612162000260652000 läuft schon).
+
+2) INSTAGRAM (Konto @luxestyle.ch, Profil bearbeiten):
+   Name: LuxeStyle | Schmuck & Uhren Schweiz
+   Bio: Schmuck, Uhren & Accessoires für die Schweiz · 30 Tage Rückgabe · Klarna & TWINT · -10% mit Code WELCOME10
+   «Auffälligen Folgen-Button» einschalten. Speichern.
+
+3) META BUSINESS SUITE (Werbung → Neueste Anzeigen): die Anzeige «Instagram post: Adapter mit USB-Ladung» PAUSIEREN (nicht löschen). Die Schmuck-Verstärkung «boost-schmuck-1712» nicht anfassen.
+```
+**Quittung an die Cloud-Sitzung:** «CJ gesendet», «Instagram gespeichert», «Adapter pausiert» (mit Screenshots).
+
+
 ## 🆕 26.11.2026 abends — Microsoft + Trustpilot in DEINEM Browser (diesen Block 1:1 in Claude/Cowork auf dem PC einfügen)
 > Warum über dich: Die Cloud-Sitzung hat keinen Login bei Microsoft und Trustpilot. Trustpilot hat einen Bot-Schutz, der nicht umgangen werden darf.
 > Dein PC ist für die Cloud nicht erreichbar («MSI»: Ordner nicht freigegeben; meist hilft ein Update der Claude-App unter Windows).
