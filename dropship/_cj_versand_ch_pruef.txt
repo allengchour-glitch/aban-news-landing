@@ -23359,3 +23359,14 @@ langarm-shirt-weiss-im-casual-fit-636500	2606010926331637200	16	7.62	ok	landesei
 leichte-bequeme-sneaker-mit-sternenmuster-624300	2603050153041624700	16	17.42	ok	landeseite
 hochwertiges-baumwollhandtuch-634600	2601180527471634900	16	6.80	ok	landeseite
 kurzarm-pullovertop-mit-schlitz-636600	2606010906391637200	16	6.80	ok	landeseite
+coconut-vielseitige-herrenschuhe-612200	2603050055501612600	16	12.10	ok	landeseite
+badehilfe-fur-babys-und-kleinkinder-626300	2601170757051626600	16	29.07	ok	landeseite
+karierte-bluse-mit-reverskragen-602700	2606010841451603300	16	6.72	ok	landeseite
+trendige-herren-sneakers-mit-atmungsaktivem-me-601700	2603041009361602000	16	14.75	ok	landeseite
+coral-fleece-handtuch-set-breit-gestreift-611600	2601150549321611800	16	14.09	ok	landeseite
+kurzarm-shirt-mit-schnurung-638400	2606010759021639001	16	9.29	ok	landeseite
+retro-board-schuhe-fur-herren-624600	2603040738391625100	16	14.75	ok	landeseite
+herren-loafer-aus-vollnarbenleder-615000	2603040451421615500	16	15.03	ok	landeseite
+retro-rucksack-aus-rindsleder-fur-15-zoll-lapt-623900	2412060435561624100	7	33.84	ok	landeseite
+atmungsaktive-baumwollgaze-steppdecke-6-lagig-629440	1356600442255183872	16	18.09	ok	landeseite
+aktentasche-aus-rindsleder-fur-herren-615300	2412041125511615500	16	24.86	ok	landeseite
