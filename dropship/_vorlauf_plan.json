@@ -518,10 +518,17 @@
   "karussell-20261225T2015": {
    "basis_utc": "2026-12-25T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "automatische-futtermaschine-fur-hunde-1-8-l-bd40ba"
+   ],
    "letzter_versuch": "2026-12-18T20:15:33Z",
-   "mc_ids": [],
+   "mc_ids": [
+    475071846
+   ],
    "reserviert_um": "2026-12-18T20:15:33Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-25T20:15:00Z",
    "versuche": 1
   },
@@ -3977,6 +3984,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T20:15:33Z",
+ "stand": "2026-12-18T20:16:02Z",
  "version": 1
 }
