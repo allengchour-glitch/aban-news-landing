@@ -5467,3 +5467,7 @@
 16812125159815	Farbe:2:2	2026-12-18	brosche-schneeflocke-aus-messing-627100
 16812123586951	Farbe:3:3	2026-12-18	brosche-schmetterling-mit-strass-463ce5
 16812122407303	Farbe:4:4	2026-12-18	drachen-brosche-4-cm-breit-949184
+16812117328263	Farbe:3:3	2026-12-18	gesichtspflegegerat-mit-farblicht-011456
+16812117131655	Farbe:2:2	2026-12-18	brosche-aus-925er-silber-kafer-820160
+16812112413063	Farbe:2:2	2026-12-18	ipl-haarentfernungsgerat-mit-lichtimpulsen-163456
+16812112085383	Typ:4:4	2026-12-18	brosche-mit-bienen-motiv-381248
