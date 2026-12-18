@@ -5465,3 +5465,5 @@
 16812130042247	stecker-eu	2026-12-18	radiofrequenz-gesichtsgerat-zur-hautstraffung-7ca204
 16812128502151	Farbe:2:2	2026-12-18	ultraschall-gesichtsgerat-mit-import-exportfun-7fd993
 16812125159815	Farbe:2:2	2026-12-18	brosche-schneeflocke-aus-messing-627100
+16812123586951	Farbe:3:3	2026-12-18	brosche-schmetterling-mit-strass-463ce5
+16812122407303	Farbe:4:4	2026-12-18	drachen-brosche-4-cm-breit-949184

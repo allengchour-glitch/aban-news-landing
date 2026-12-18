@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-17T16:05Z",
+ "zeit": "2026-12-18T16:09Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -90,13 +90,13 @@
   {
    "handle": "sub-aroma-diffuser",
    "woerter": 52,
-   "produkte": 315,
+   "produkte": 316,
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
   },
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 266,
+   "produkte": 267,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
