@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-18T18:19:54Z",
+ "pruefer_stand": "2026-12-18T20:27:02Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -1595,20 +1595,18 @@
   "pin-20261224T2050": {
    "basis_utc": "2026-12-24T20:50:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (dicker-winter-schal-aus-baumwolle-leinen-351104): Text 21.90 ≠ live 25.90–25.90",
    "handle": "",
    "handles": [
     "dicker-winter-schal-aus-baumwolle-leinen",
     "pid:16811407049095"
    ],
    "letzter_versuch": "2026-12-17T21:55:23Z",
-   "mc_ids": [
-    473585069
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-17T21:55:23Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-24T20:50:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261225T1340": {
    "basis_utc": "2026-12-25T13:40:00Z",
@@ -3296,7 +3294,7 @@
   "tiktok-20261224T0705": {
    "basis_utc": "2026-12-24T07:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (led-lichterkette-aus-kupferdraht-mit-app-steue-223424): Text 20.90 ≠ live 24.90–24.90",
    "handle": "led-lichterkette-aus-kupferdraht-mit-app-steue-223424",
    "handles": [
     "led-lichterkette-aus-kupferdraht-mit-app-steue",
@@ -3305,18 +3303,16 @@
     "pid:16809631547783"
    ],
    "letzter_versuch": "2026-12-17T11:17:29Z",
-   "mc_ids": [
-    472647449
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-17T11:17:29Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-24T07:05:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "tiktok-20261224T1205": {
    "basis_utc": "2026-12-24T12:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (herren-langarmshirt-aus-durchscheinendem-mesh-629000): Text ab 19.90 ≠ live 23.90–25.90",
    "handle": "herren-langarmshirt-aus-durchscheinendem-mesh-629000",
    "handles": [
     "herren-langarmshirt-aus-durchscheinendem-mesh",
@@ -3324,13 +3320,11 @@
     "pid:16811504927111"
    ],
    "letzter_versuch": "2026-12-18T00:29:02Z",
-   "mc_ids": [
-    473747173
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-18T00:29:02Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-24T12:05:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "tiktok-20261224T1905": {
    "basis_utc": "2026-12-24T19:05:00Z",
@@ -3746,25 +3740,23 @@
   "youtube-20261219T1505": {
    "basis_utc": "2026-12-19T15:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd): Text 16.90 ≠ live 18.90–19.90",
    "handle": "weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd",
    "handles": [
     "pid:16810051305863",
     "weihnachtliche-lichterkette-2-m-20-warmweiss-l-575ecd"
    ],
    "letzter_versuch": "2026-12-17T12:05:18Z",
-   "mc_ids": [
-    472716046
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-17T12:05:18Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-19T15:05:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "youtube-20261220T0620": {
    "basis_utc": "2026-12-20T06:20:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (baby-bekleidungsset-aus-baumwolle-3-teilig-629000): Text 16.90 ≠ live 18.90–19.90",
    "handle": "baby-bekleidungsset-aus-baumwolle-3-teilig-629000",
    "handles": [
     "baby-bekleidungsset-aus-baumwolle-3-teilig",
@@ -3772,13 +3764,11 @@
     "pid:16811504730503"
    ],
    "letzter_versuch": "2026-12-18T00:29:29Z",
-   "mc_ids": [
-    473747390
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-18T00:29:29Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-20T06:20:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "youtube-20261220T1505": {
    "basis_utc": "2026-12-20T15:05:00Z",
@@ -3984,6 +3974,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T20:16:02Z",
+ "stand": "2026-12-18T20:27:05Z",
  "version": 1
 }

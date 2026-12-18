@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-18T19:32Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-18T20:28Z
 
-Aktive gescannt: 89 · ohne Kategorie: 89 · heute gesetzt: 85 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- yoga-fitness-tasche-mit-trocken-nass-trennung-635800 · Sport & Outdoor → Sporting Goods
-- mini-kartenhalter-aus-pu-leder-mit-rfid-schutz-055552 · Taschen → Luggage & Bags
-- kariertes-langarm-hoodie-shirt-in-khaki-615700 · Herrenmode → Apparel & Accessories > Clothing
-- make-up-pinsel-set-mit-6-pinseln-607500 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- wasserdichte-sportbrusttasche-fur-herren-641100 · Sport & Outdoor → Sporting Goods
+- sport-fitness-travel-tasche-mit-trocken-nassfa-8de757 · Sport & Outdoor → Sporting Goods
+- usb-lade-anti-diebstahl-rucksack-fur-herren-e50e41 · Sport & Outdoor → Sporting Goods
+- canvas-rucksack-herren-casual-87ac48 · Sport & Outdoor → Sporting Goods
+- wasserdichte-fahrradsatteltasche-10-l-884608 · Sport & Outdoor → Sporting Goods
+- fahrradtragerucksack-mit-trinkblase-c17f74 · Sport & Outdoor → Sporting Goods
 
