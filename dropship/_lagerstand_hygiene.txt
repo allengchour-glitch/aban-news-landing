@@ -1464,3 +1464,5 @@ gid://shopify/Product/15512404164993	draft-ausverkauft	Lederhalsband für Katze 
 gid://shopify/Product/15516217115009	draft-ausverkauft	Edelstahl Besteckset (4-teilig)
 gid://shopify/Product/15517533634945	draft-ausverkauft	Kerzenform Löwenkopf Retro DIY
 gid://shopify/Product/16777629499783	draft-ausverkauft	Klappbare Küchenabfalltonne 7 L
+gid://shopify/Product/15448088281473	draft-ausverkauft	V-Neck Sport-Shirt Kurzarm – Peach
+gid://shopify/Product/15448112333185	draft-ausverkauft	Nahtloser Leopard Jumpsuit für Yoga & Fitness
