@@ -3353,6 +3353,25 @@
    "termin_utc": "2026-12-25T12:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261225T1905": {
+   "basis_utc": "2026-12-25T19:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "tierische-3d-lichtlampe-nachtlicht-mit-farbige-329216",
+   "handles": [
+    "pid:16741400478087",
+    "tierische-3d-lichtlampe-nachtlicht-mit-farbige",
+    "tierische-3d-lichtlampe-nachtlicht-mit-farbige-329216"
+   ],
+   "letzter_versuch": "2026-12-18T19:10:29Z",
+   "mc_ids": [
+    474982375
+   ],
+   "reserviert_um": "2026-12-18T19:10:29Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-25T19:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -3929,6 +3948,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-18T18:58:24Z",
+ "stand": "2026-12-18T19:10:49Z",
  "version": 1
 }

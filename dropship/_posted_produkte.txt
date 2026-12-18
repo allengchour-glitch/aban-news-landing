@@ -1346,3 +1346,6 @@ pid:16813307036039
 slug:wasserdichte-reisetasche-aus-oxford-gewebe
 pid:16813852819847
 slug:umhangetasche-aus-rindsleder-mit-krokopragung
+name:tierische3dlichtlampe
+pid:16741400478087
+slug:tierische-3d-lichtlampe-nachtlicht-mit-farbige
