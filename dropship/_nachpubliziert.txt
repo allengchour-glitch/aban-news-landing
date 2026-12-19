@@ -709,3 +709,5 @@ gid://shopify/Product/16815011725703	abziehbare-lippenstifte-2er-set-660608	Abzi
 gid://shopify/Product/16815022735751	lippenstift-set-12-farben-483136	Lippenstift-Set · 12 Farben
 gid://shopify/Product/16815022899591	digitaler-fotorahmen-mit-bildschirm-5-zoll-382528	Digitaler Fotorahmen mit Bildschirm 5 Zoll
 gid://shopify/Product/16815053078919	boxhandschuhe-aus-pu-437ecd	Boxhandschuhe aus PU
+gid://shopify/Product/16815240315271	aluminium-handbohrer-mit-10-mini-drehtiefen-a1075d	Aluminium-Handbohrer mit 10 Mini-Drehtiefen
+gid://shopify/Product/16815240741255	kopf-und-nackentrainer-mit-schultergewicht-2a852d	Kopf- und Nackentrainer mit Schultergewicht
