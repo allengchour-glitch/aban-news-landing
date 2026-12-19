@@ -2293,6 +2293,26 @@
    "termin_utc": "2026-12-25T19:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20261226T1115": {
+   "basis_utc": "2026-12-26T11:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "faltbarer-taschenrechner-mit-schreibfeld-187264",
+   "handles": [
+    "faltbarer-taschenrechner-mit-schreibfeld",
+    "faltbarer-taschenrechner-mit-schreibfeld-187264",
+    "pid:16747801837959"
+   ],
+   "letzter_versuch": "2026-12-19T11:22:38Z",
+   "mc_ids": [
+    475750918,
+    475750923
+   ],
+   "reserviert_um": "2026-12-19T11:22:38Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-26T11:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -4041,6 +4061,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-19T10:20:08Z",
+ "stand": "2026-12-19T11:22:55Z",
  "version": 1
 }

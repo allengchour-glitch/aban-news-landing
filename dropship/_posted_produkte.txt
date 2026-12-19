@@ -1375,3 +1375,6 @@ slug:gefutterte-hundejacke-aus-baumwolle-mit-fleece
 pid:1577971046542749696
 pid:16812154093959
 slug:halskette-mit-schildkroten-anhanger-und-strass
+name:faltbarertaschenrechnermitschreibfeld
+pid:16747801837959
+slug:faltbarer-taschenrechner-mit-schreibfeld
