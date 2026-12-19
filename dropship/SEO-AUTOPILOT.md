@@ -1,6 +1,6 @@
 # SEO-Autopilot — Wirkung
 
-Stand 2026-12-18 19:19 UTC · Quelle ShopifyQL (human, 90 T)
+Stand 2026-12-19 08:17 UTC · Quelle ShopifyQL (human, 90 T)
 
 | Datum | Artikel | Phrase | Sitzungen | Warenkörbe | Urteil |
 |---|---|---|---|---|---|
@@ -34,3 +34,4 @@ Stand 2026-12-18 19:19 UTC · Quelle ShopifyQL (human, 90 T)
 | 2026-12-15 | [elektronik-kleinteile-ratgeber](https://luxestyle.ch/blogs/ratgeber/elektronik-kleinteile-ratgeber) | elektronik kleinteile | 0 | 0 | zu jung (4 T) |
 | 2026-12-16 | [netzwerk-test-und-wlan-optimieren](https://luxestyle.ch/blogs/ratgeber/netzwerk-test-und-wlan-optimieren) | netzwerk test | 0 | 0 | zu jung (3 T) |
 | 2026-12-18 | [herren-pullover-kaufen-ratgeber](https://luxestyle.ch/blogs/ratgeber/herren-pullover-kaufen-ratgeber) | herren pullover kaufen | 0 | 0 | zu jung (1 T) |
+| 2026-12-19 | [geschenke-fuer-kinder-ratgeber](https://luxestyle.ch/blogs/ratgeber/geschenke-fuer-kinder-ratgeber) | geschenke für kinder | 0 | 0 | zu jung (0 T) |

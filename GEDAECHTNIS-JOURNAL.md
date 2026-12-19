@@ -165,6 +165,9 @@ Messung (2 echte CJ-Quellen aus /tmp/reelbuild, `schnitt.py --render` mit Test-T
 ## 2026-12-19 · 🎵 TikTok-Test 01:53 UTC nachgemessen: freigegeben, aber ohne Auslieferung
 Anzeige 1884929484874786 und Gruppe 1884929446179122: `review_status ALL_AVAILABLE`, `is_approved true`, `appeal NOT_APPEALED`, aber `secondary_status` weiter AUDIT; Lebensdauer-Bericht 0 Impressionen/0 Klicks/CHF 0 (Fenster 18.12. 16:55 → 20.12. 16:55 UTC, CHF 20/Tag, Deckel CHF 40). Firmenverifizierung (UID-Brief Seite 1) eingereicht 18.12., Ergebnis 21.12. Nichts zu tun, kein Nachladen; naechste Messung in der Verbesserungsrunde.
 
+## 2026-12-19 · 📣 TikTok-Test liefert aus: ADGROUP_STATUS_DELIVERY_OK seit ~04:40 UTC (Audit vorbei)
+Gemessen 19.12. 16:17 Serverzeit: Kampagne 1884929311152193 = 5'126 Impressionen, 20 Klicks, CHF 1.94 (CPC 0.10), Shopify-Besucher tiktok/video_ad 9 + tiktok/paid 7, 0 Warenkörbe/Käufe. Stopp-Regel bleibt (CHF 30 ohne Warenkorb, Deckel CHF 40, Ende 20.12. 16:55 UTC). Ende der drei Uhren-Tests (Google/Microsoft/Meta): 0 Käufe bei CHF 73.20, Empfehlung stopp; Frage «pausiere Google» offen (Budget Uhren-Test steht laut Betreiber-App auf CHF 20/Tag).
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
