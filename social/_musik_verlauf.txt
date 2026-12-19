@@ -860,3 +860,5 @@
 2026-12-18T18:46:59.800Z	luxe-epic-glamour.wav	16.44	allgemein	cjreel-1667778638453940224	stimme:nein	anteil		ab:B
 2026-12-19T00:18:57.000Z	luxe-epic-herbst.wav	35.36	allgemein	bildreel-schleier-aus-perlmutt-beige-668864	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-19T00:29:06.000Z	luxe-epic-spielerisch.wav	21.52	allgemein	bildreel-kosmetikaufbewahrungsbox-desktop-staubdicht-569216	stimme:nein	anteil	quelle:bild	ab:A
+2026-12-19T00:50:43.000Z	luxe-epic-hybrid.wav	32.0	allgemein	bildreel-aufblasbarer-boxturm-fur-familie-4a886a	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-19T00:52:17.000Z	luxe-epic-elegant.wav	49.08	mode	bildreel-wine-red-fashion-patchwork-leder-schuhe-herren-056960	stimme:nein	anteil	quelle:bild	ab:A
