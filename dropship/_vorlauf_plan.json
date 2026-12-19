@@ -3426,6 +3426,16 @@
    "termin_utc": "2026-12-25T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261226T0705": {
+   "basis_utc": "2026-12-26T07:05:00Z",
+   "format": "tiktok",
+   "letzter_versuch": "2026-12-19T08:03:54Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-19T08:03:54Z",
+   "status": "reserviert",
+   "termin_utc": "2026-12-26T07:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -4021,6 +4031,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-19T06:44:25Z",
+ "stand": "2026-12-19T08:03:54Z",
  "version": 1
 }
