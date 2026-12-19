@@ -1396,3 +1396,4 @@ slug:geister-silikon-nachttischlampe-mit-touch-bedi
 name:pilztischlampemitwarmemledlicht
 pid:16745040281991
 slug:pilz-tischlampe-mit-warmem-led-licht
+slug:springseil-mit-doppellager
