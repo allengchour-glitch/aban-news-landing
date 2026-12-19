@@ -1420,3 +1420,47 @@
 #ohne-treffer 2026-12-18 search:pressed flower frame
 #ohne-treffer 2026-12-18 search:flower ceramic jewelry dish
 #ohne-treffer 2026-12-18 search:satin robe women
+# 2026-12-19 queue_auffuellen.py: 43 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
+search:monthly planner notebook
+search:goal planner undated
+search:weekly planner pad desk
+search:magnetic fridge weekly planner
+search:gratitude journal
+search:bullet journal dotted notebook
+search:leather journal refillable
+search:self care journal prompts
+search:habit tracker planner
+search:habit tracker notebook
+search:30 day challenge tracker book
+search:to do list notepad
+search:pedometer clip step counter no battery
+search:fitness activity log book
+search:workout planner notebook
+search:exercise tracking wristband silicone
+search:coral fleece blanket
+search:flannel fleece throw blanket
+search:plush sofa blanket
+search:beanie scarf gloves winter set
+search:winter hat scarf set women
+search:knitted hat scarf glove set
+search:thick winter socks women
+search:fleece lined thermal socks
+search:fuzzy slipper socks non slip
+search:coral fleece floor socks
+search:touch screen thermal gloves women
+search:insulated touchscreen gloves men
+search:dog padded jacket winter
+search:dog puffer vest
+search:dog hoodie sweatshirt
+search:dog fleece pullover
+search:dog fetch rubber ball
+search:dog treat dispensing ball
+search:dog squeaky chew ball
+search:dog tennis ball toy
+search:preserved fresh rose flower gift box
+search:forever rose bear gift box set
+search:velvet rose bouquet valentines
+search:couple necklace heart pair
+search:his and hers necklace set
+search:matching couple ring set stainless steel
+search:anniversary gift jewelry set couple

@@ -231,6 +231,9 @@ CJ-Portal «Automatische Zahlungsverwaltung»: Stripe-Auto-Pay mit Mastercard �
 ## 2026-12-19 ~15:20 UTC · ✅ LX1064 (Drohne): Preisdifferenz bezahlt, CJ-Status SHIPPED
 Betreiber hat die Differenz im CJ-Portal bezahlt. API: SD2612160843060662000 SHIPPED, Tracking ZHPHD261217864772ML, Guthaben $121.75, keine Zahlung offen. Offen: Shopify-Fulfillment/Kundenmail prüft der Versandwächter; Ticket #1062 bis 20.12. ~22:40 UTC.
 
+## 2026-12-19 · 🇨🇭 CH-Nachfrage («was brauchen Schweizer, wo CJ hat»): 5 Reihen gemessen, 4 neue Hype-Themen, +43 CJ-Suchzeilen
+Nachfrage-Quelle (corestilo.ch Amazon-CH-Wunschlisten 31.10.2025 + HYPE-1712) = BEHAUPTUNG; Bestand GEMESSEN 19.12. Neue THEMEN in `hype_kuratieren.py`: Widerstandsband (19/12), Yogamatte (38/19), Hundemantel & Hundejacke (nur ohne Schlepp-/Würgeband-Risiko), Paar-Schmuck (nur Schmuckwörter, «Paar Armbanduhren» trifft nicht). Lehre: Kanarien müssen das POSITIVmuster erfüllen UND das Ausschlusswort tragen, sonst beweist die Mutationsprobe nichts (erste Köder trafen nie). Tabelle + Wiedervorlage 02.01.: `dropship/CH-NACHFRAGE-1912.md`. DRY nur, nicht scharf.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
