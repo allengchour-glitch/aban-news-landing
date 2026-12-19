@@ -21684,3 +21684,4 @@ gid://shopify/Product/16815049900423	21->0	Vase aus weissem Porzellan
 gid://shopify/Product/16815050457479	28->0	Lauf-Gürteltasche für Mobiltelefone
 gid://shopify/Product/16815051080071	39->3	Elektrisches Kässeli mit Gesichtsmotiv
 gid://shopify/Product/16815051473287	16->2	Trinkbrunnen fuer Katzen
+gid://shopify/Product/16815053078919	40->0	Boxhandschuhe aus PU

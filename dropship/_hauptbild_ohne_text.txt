@@ -70008,3 +70008,8 @@ gid://shopify/Product/16815020966279	schon-sauber	0
 gid://shopify/Product/16815020802439	schon-sauber	0
 gid://shopify/Product/16815020441991	schon-sauber	0
 gid://shopify/Product/16815016509831	schon-sauber	0
+gid://shopify/Product/16815015854471	schon-sauber	0
+gid://shopify/Product/16815011725703	alle-mit-text	-
+gid://shopify/Product/16815011692935	schon-sauber	0
+gid://shopify/Product/16815011660167	schon-sauber	0
+gid://shopify/Product/16815011627399	schon-sauber	0
