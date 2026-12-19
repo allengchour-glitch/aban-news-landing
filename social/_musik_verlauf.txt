@@ -871,3 +871,4 @@
 2026-12-19T09:48:43.437Z	luxe-epic-anime.wav	2.02	kinder	cjreel-CJJT101549601AZ	stimme:nein	anteil		ab:B
 2026-12-19T11:37:56.782Z	luxe-epic-spielerisch.wav	4.37	kinder	cjreel-CJYDYDYD00711-No	stimme:nein	anteil		ab:B
 2026-12-19T12:25:58.394Z	luxe-epic-tech.wav	17.54	gadget	cjreel-1667039996731207680	stimme:nein	anteil		ab:B
+2026-12-19T12:32:51.996Z	luxe-epic-hybrid.wav	41.37	fitness	cjreel-CJJS1549293-Grey-S	stimme:nein	anteil		ab:B

@@ -275,3 +275,7 @@ CJYDYDYD00265-default	2026-12-19	JURY 6.5: Das Video wirkt durch die blasse, uns
 1537427886444130304	2026-12-19	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.1 < 2.5) — Hook-Regel <= 1,3 s verletzt
 1384444899180548096	2026-12-19	FREMDMARKE: DAY WOLF
 CJNSSYCS00005-XXL-Purple	2026-12-19	DAUER 5.2 s
+1537427886444130304	2026-12-19	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.1 < 2.5) — Hook-Regel <= 1,3 s verletzt
+CJLX104518801AZ	2026-12-19	JURY 4.5: Das Video zeigt eindeutig die Herstellung einer Tulpe aus Metall (mit Stiel und Basis), während die Caption einen 'Herza
+CJXX178268701AZ	2026-12-19	schnitt 3: UNGEEIGNET: nur 4.4 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+330442D8-DD7B-41FE-BE22-43D316618810	2026-12-19	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Handle/URL (g.com); halbtransparentes Wasserzeichen bei [264, 240, 370, 94] (ping.com); Fremdtext: Handle/URL (‘Dropshipping.com); Fremdmarke (‘Dropshipping.com); halbtransparentes Wasserzeiche
