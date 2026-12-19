@@ -180,6 +180,9 @@ Gemessen 19.12. 16:17 Serverzeit: Kampagne 1884929311152193 = 5'126 Impressionen
 - **Logs:** `variantenbild_500_frisch.log` 08:21 UTC Traceback = Shopify THROTTLED nach allen Wiederholungen in `liste_graphql` (Eimer-Etikette, Folgeaufgabe 14 bleibt offen); `alter_im_farbwert.log` 01:53 UTC KeyError `geteilt[alt]` bei Optionen «Rot-0to3M» (Produkt übersprungen, nichts geschrieben, 1 Weihnachts-Strampler offen); `mut_st.log` ist ein Mutationstest (138/138 rot), kein Fehler.
 - **Betreiber-Seite:** 33 Karten in `klick`, alle done:true, jüngste Haken vom 17.12.; die operator-seitigen (Mail, Zahlung, Konsole) sind von hier nicht prüfbar, kein Haken neu seit 17.12. — keiner still abgehakt.
 
+## 2026-12-19 · 🇪🇺 EU-Anfragen beantwortet (EAS, CJ): nichts Neues für den Betreiber
+EAS IOSS Starter 19.90/Mt, CJ-IOSS/eigene IOSS (iossType 3/2), EUR 3 + 2 je Tariflinie, CJ liefert keine EPR-Nummern, Retouren nach China, EAS-Verpackungs-EPR erst nach EU-Regelstart, Textil-EPR FR nicht abgedeckt. Zahlen in `dropship/EU-3-LAENDER-1712.md` («Antworten vom 18.12.»). take-e-way ohne Antwort (nachfassen bis 22.12.).
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
