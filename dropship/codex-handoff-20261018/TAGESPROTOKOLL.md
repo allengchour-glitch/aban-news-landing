@@ -5384,3 +5384,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Weiter | Nächste Prüfung eingegrenzt. | Fällige UUIDs, Versand und Kaufsignal nachlesen. |
 
 [LUXESTYLE_R478_ABEND_20261219]
+
+## 20.12.2026
+
+### 00.06 Uhr Zürich · R479 · [Manueller Verkaufscheck](https://github.com/allengchour-glitch/aban-news-landing/blob/7655f5ba082710ced9297964ffbfa9458b2db454/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md)
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kaufweg | Drei Artikel, sechs DE/FR-Pfade mit ShopifyQL für 17.–19.12. geprüft. | 22 Sitzungen in fünf Ergebniszeilen ohne Warenkorb, Smartwatch FR unbekannt. Kein Beleg für die Ursache. |
+| SEO-KAUFWEG | 15 fehlende FR-Felder bei ActiveBand und Berner Sennenhund ergänzt und nachgelesen. | 14 Links und acht Auswahlwechsel mobil bestanden. Zwei direkte Produktziele bleiben zwei. DE-Vorschlag wartet. |
+| CH-LAGER / MERCHANT-CH | Fortura 41665 und zwei FR-Angebote in Merchant geprüft. | Lagerprofil, DENY und CH-Bestand bestätigt. Beide Angebote FR und für CH zugelassen. |
+| Ads | Kaufsignale der zwei Tests eng abgefragt. | Keine positiven Zeilen, Messung ungeklärt. Keine Änderungen. Vergleich ab 28.12. |
+
+[LUXESTYLE_R479_VERKAUF_20261220]

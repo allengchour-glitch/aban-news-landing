@@ -1,3 +1,7 @@
+# R479 · 20.12.2026 · [Verkaufsprüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/7655f5ba082710ced9297964ffbfa9458b2db454/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md)
+
+Manueller Nachtrag. ActiveBand und Berner Sennenhund auf FR ergänzt. 14 direkte Links und acht mobile Auswahlwechsel bestätigt. Beide FR-Angebote in Merchant CH mit neuem Text zugelassen. 22 Sitzungen auf fünf ausgegebenen Einstiegspfaden ohne Warenkorbzugang, sechster Pfad unbekannt. Deutsche Beschreibung und SEO beim ActiveBand warten auf angefragte Bestätigung. Sperrtag bleibt. Keine neue Kostenfreigabe. Vergleich frühestens 28.12. R478 bleibt massgebend für die übrigen Aufgaben.
+
 # R478 · 19.12.2026 abends · [Belege und folgender Schritt](https://github.com/allengchour-glitch/aban-news-landing/blob/4576146d62708eea300975fc0427ea2d93b7d5f7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261219.md)
 
 **Live.** Vier fehlende FR-Felder der [Senioren-Smartwatch](https://luxestyle.ch/fr/products/smartwatch-fur-senioren-mit-gps-und-4g-180352?variant=56177791664513) ergänzt. Schweizer Gratis-Eintrag in Merchant danach französisch und zugelassen. Noindex erhalten. SEA seit 17.12. CHF 11.38 bei 29 Klicks in zwei Tests. Letztes Kaufsignal unbekannt, keine Kontoänderung. Offline-Anzeigenstudio in der Aufgabe. Vorschlag für drei exakte Ausschlüsse offen.

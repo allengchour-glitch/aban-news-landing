@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 478,
-  "updatedAt": "2026-12-19T22:58:27Z",
+  "revision": 479,
+  "updatedAt": "2026-12-19T23:06:19Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92995,5 +92995,59 @@
       "CJ-EU Zugang"
     ],
     "next": "Auslieferung, Fortura und Google-Kaufsignal prüfen. Keine zweite Tagesabfrage."
+  },
+  "addendum479": {
+    "run": "R479",
+    "date": "2026-12-20",
+    "timeZurich": "00.06",
+    "request": "Manuelle Verkaufsprüfung, kein zusätzlicher Regeltermin",
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/7655f5ba082710ced9297964ffbfa9458b2db454/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md",
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "SEO-KAUFWEG": {
+      "addedFR": 15,
+      "DEchanges": false,
+      "urls": [
+        "https://luxestyle.ch/fr/products/fitness-tracker-activeband-herzfrequenz-schrit-635800",
+        "https://luxestyle.ch/fr/products/plusch-berner-sennenhund-70-cm-fga41665"
+      ],
+      "products": [
+        "15443496927617",
+        "15470023541121"
+      ],
+      "variants": [
+        [
+          "56052115964289",
+          "56052115997057",
+          "56052116029825",
+          "56052116062593",
+          "56052116095361",
+          "56052116128129"
+        ],
+        [
+          "55970888876417"
+        ]
+      ],
+      "targets": [
+        2,
+        2
+      ],
+      "mobileLinksOK": 14,
+      "selectionSwitchesOK": 8,
+      "noindexFR": true,
+      "next": "DE ActiveBand nur nach Bestätigung. Beschreibung und beide SEO-Felder."
+    },
+    "CH-LAGER": "fortura-41665 DENY, CH positiv verfolgt, CH-Lager, CHF 91.90",
+    "MERCHANT-CH": "FR-Angebote 56052115964289 und 55970888876417 nachgelesen. CH FREE_LISTINGS zugelassen, FR-Text übernommen.",
+    "sessions": {
+      "period": "2026-12-17 bis 19.12., kurz vor Mitternacht gelesen, 5 von 6 Pfaden",
+      "knownSessions": 22,
+      "cartSessionsInReturnedRows": 0,
+      "smartwatchFR": null,
+      "comparison": "21.–27. vs. 13.–19.12., frühestens 28.12."
+    },
+    "ADS": "Enger Check je Conversion-Aktion, keine positiven Zeilen der zwei Tests. Tracking unbekannt, nichts geändert.",
+    "KAUFZIEL_20261212": "closed R467",
+    "daily": "Kein regulärer Tageslauf. Letzte reguläre Kennzahlen R478 vom 19.12., keine erneute breite Abfrage."
   }
 }
