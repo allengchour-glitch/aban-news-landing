@@ -532,6 +532,14 @@
    "termin_utc": "2026-12-25T20:15:00Z",
    "versuche": 1
   },
+  "karussell-20261226T2015": {
+   "basis_utc": "2026-12-26T20:15:00Z",
+   "format": "karussell",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-26T20:15:00Z",
+   "versuche": 0
+  },
   "pin-20261019T1240": {
    "basis_utc": "2026-10-19T12:40:00Z",
    "format": "pin",
@@ -2367,6 +2375,14 @@
    "termin_utc": "2026-12-26T11:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20261226T1915": {
+   "basis_utc": "2026-12-26T19:15:00Z",
+   "format": "reel_igfb",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-26T19:15:00Z",
+   "versuche": 0
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -3540,6 +3556,16 @@
    "termin_utc": "2026-12-26T12:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261226T1905": {
+   "basis_utc": "2026-12-26T19:05:00Z",
+   "format": "tiktok",
+   "letzter_versuch": "2026-12-19T20:17:16Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-19T20:17:16Z",
+   "status": "reserviert",
+   "termin_utc": "2026-12-26T19:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -4154,6 +4180,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-19T18:43:59Z",
+ "stand": "2026-12-19T20:17:16Z",
  "version": 1
 }

@@ -1439,13 +1439,13 @@
 #ohne-treffer 2026-12-19 search:exercise tracking wristband silicone
 #done search:coral fleece blanket
 #done search:flannel fleece throw blanket
-search:plush sofa blanket
+#done search:plush sofa blanket
 #ohne-treffer 2026-12-19 search:beanie scarf gloves winter set
 #done search:winter hat scarf set women
 #ohne-treffer 2026-12-19 search:knitted hat scarf glove set
-search:thick winter socks women
-search:fleece lined thermal socks
-search:fuzzy slipper socks non slip
+#done search:thick winter socks women
+#done search:fleece lined thermal socks
+#done search:fuzzy slipper socks non slip
 search:coral fleece floor socks
 search:touch screen thermal gloves women
 search:insulated touchscreen gloves men
