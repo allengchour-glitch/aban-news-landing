@@ -269,3 +269,4 @@ CAACCD57-EBE2-42FD-86B7-883097AAAE26	2026-12-18	FREMDMARKE: FED
 2505060802541627800	2026-12-18	FREMDMARKE: Perrier
 1577630053339508736	2026-12-18	FREMDMARKE: Lanfol
 C23325C7-2412-40EB-B72D-17FB49338584	2026-12-19	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 3 lateinische Woerter (another, chip, potato); eingebranntes Logo/Einschub bei [880, 2, 76, 176]; Fremdtext: 5 lateinische Woerter (again, instant, noodles, test, with); eingebranntes Logo/Eins
+CJLT1845572-S-Black	2026-12-19	FREMDMARKE: SCACETO

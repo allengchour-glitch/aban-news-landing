@@ -3473,3 +3473,44 @@ gid://shopify/Product/16769367048583	nicht-versendbar	Trolley-Rucksack Business 
 gid://shopify/Product/16780491719047	ok	Zeichenprojektor für Skizzen und Malerei
 gid://shopify/Product/16789054620039	ok	Reiserucksack mit Vakuumkompression · 36–55 l
 gid://shopify/Product/16797822812551	ok	Chenille-Decke · 230x300 cm
+gid://shopify/Product/16801098793351	ok	Elektrischer Nagelfräser mit Hautentferner
+gid://shopify/Product/16803975627143	ok	Grosse Vintage-Umhängetasche aus Rindsleder
+gid://shopify/Product/16809506701703	nicht-versendbar	Deckenventilator mit Lampe
+gid://shopify/Product/16799703236999	ok	Tragbarer Projektor
+gid://shopify/Product/16808750088583	ok	Projektor V1 H727 – Auto-Focus, 300 ANSI-Lumen
+gid://shopify/Product/16780493062535	ok	Mini Beamer B11 H723 mit Autofokus
+gid://shopify/Product/16784622354823	ok	Wandmontierter Bluetooth-Lautsprecher
+gid://shopify/Product/16778347348359	ok	Smartwatch mit Kamera, GPS und SIM-Kartenslot
+gid://shopify/Product/16780492308871	ok	Projektor Y3 MAX H723 – 200 ANSI-Lumen
+gid://shopify/Product/16778006987143	ok	Beamer mit elektronischer Fokussierung · 180 ANSI
+gid://shopify/Product/16799702548871	ok	Miniprojektor GM60 für zu Hause
+gid://shopify/Product/16767415943559	ok	LED-Sternenhimmel-Projektor mit Musiksteuerung
+gid://shopify/Product/16769313931655	ok	Tisch-Beamer für Präsentationen
+gid://shopify/Product/16799702811015	ok	Mini-Beamer für Zuhause
+gid://shopify/Product/16778511057287	ok	Futterautomat mit Kamera und App-Steuerung · 3 l
+gid://shopify/Product/16808729969031	ok	Projektor C660 H723 – 360 ANSI-Lumen, Auto-Focus
+gid://shopify/Product/16812148949383	ok	Elektrischer Damenrasierer fuer den Koerper
+gid://shopify/Product/16778343252359	ok	Kabelloser Massagegerät für den Körper
+gid://shopify/Product/16615671890311	ok	Gesichts-Massagegerät für Lifting und Straffung
+gid://shopify/Product/16655501296007	ok	M10PLUS Ultra Clear Projektor 720p
+gid://shopify/Product/15447914643841	ok	Smart-Brille mit 8 MP Kamera und Übersetzung
+gid://shopify/Product/15449486262657	ok	4K Sportkamera
+gid://shopify/Product/15503125414273	ok	Nackenmassagegerät mit Sprachsteuerung
+gid://shopify/Product/15506536268161	ok	Smartwatch mit Blutsauerstoffmessung & GPS
+gid://shopify/Product/15508415709569	ok	Smartwatch mit Bluetooth-Telefonie und Kopfhörern
+gid://shopify/Product/16805192466823	ok	LED-Photonen Gesichts- und Halsmaske 8 Farben
+gid://shopify/Product/16807383859591	ok	DIY Holzhaus Bausatz mit LED-Lichtern
+gid://shopify/Product/16809625846151	ok	Drahtloser Stereo-Lautsprecher
+gid://shopify/Product/15453770744193	nicht-versendbar	LED-Gesichtsmaske für schöne Haut
+gid://shopify/Product/15454066901377	ok	LED-Maske für die Hautpflege
+gid://shopify/Product/15491887726977	ok	Solar-Überwachungskamera V360Pro Outdoor Nachtsicht
+gid://shopify/Product/15499780587905	nicht-versendbar	Outdoor-Ladegerät für Camping
+gid://shopify/Product/15509355102593	ok	Smartwatch mit Herzfrequenzmesser & Pedometer
+gid://shopify/Product/16615811875207	ok	Fotorucksack für Spiegelreflexkamera
+gid://shopify/Product/16732205744519	ok	Smartwatch für Sport & Outdoor
+gid://shopify/Product/16812093931911	ok	Ultraschall-Körpermassagegerät
+gid://shopify/Product/15449178079617	ok	LED-Anhänger für Haustiere
+gid://shopify/Product/15496537014657	ok	Grosse Outdoor-Kameratasche für Spiegelreflexkameras
+gid://shopify/Product/15508415545729	ok	Smartwatch mit integrierten Earphones
+gid://shopify/Product/15516196897153	ok	Wasserdichte Smartwatch mit Herz- & Schlafüberwachung
+gid://shopify/Product/15522274935169	ok	Warm-Kalt-Augenmassagegerät mit Musik

@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 08:27 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 08:32 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **15'028**
-- Optionen mit englischen Werten (Kandidaten): 610
+- Produkte gesehen: **16'821**
+- Optionen mit englischen Werten (Kandidaten): 638
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'610
+- Werte mit unbekanntem Wort (unverändert): 1'713
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 20
-- übersprungen «kleidungsstueck-im-wert»: 11
+- übersprungen «kollision-nach-uebersetzung»: 21
+- übersprungen «kleidungsstueck-im-wert»: 13
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -49,6 +49,7 @@
 - `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
 - `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
 - `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
+- `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -115,5 +116,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 66, `chain` 35, `tc` 31, `light` 29, `cherry` 25, `high` 24, `end` 23, `eyelashes` 23, `powder` 22, `european` 21, `code` 20, `of` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `blossom` 18, `line` 18, `four` 18, `one` 17, `carbon` 17, `sky` 17, `⟨satzbau:praeposition⟩` 17, `tea` 16, `elegant` 16, `lotus` 16, `pin` 15, `water` 15, `color` 14, `the` 14, `rain` 14, `cup` 13, `size` 12, `ball` 12, `dragon` 12, `waist` 12, `sunflower` 12, `⟨satzbau:nomen-vor-farbe⟩` 12, `snake` 12, `⟨satzbau:adjektivfolge⟩` 11, `avocado` 11, `insert` 10, `hat` 10, `three` 10, `deep` 10, `perforated` 10, `shell` 10, `ding` 10, `basic` 10, `button` 9, `milk` 9, `cool` 9, `hot` 9, `zirkon` 9, `dark` 9, `root` 9, `stone` 9, `⟨satzbau:nomen-nomen⟩` 8
+`⟨satzbau:adjektiv-vor-nomen⟩` 68, `⟨satzbau:mass-ohne-einheit⟩` 45, `light` 36, `chain` 35, `cherry` 31, `tc` 31, `high` 24, `end` 23, `eyelashes` 23, `powder` 22, `european` 21, `code` 20, `of` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `blossom` 18, `line` 18, `four` 18, `one` 17, `lotus` 17, `carbon` 17, `sky` 17, `⟨satzbau:praeposition⟩` 17, `tea` 16, `elegant` 16, `rain` 16, `pin` 15, `water` 15, `color` 14, `the` 14, `cup` 13, `size` 12, `ball` 12, `dragon` 12, `waist` 12, `sunflower` 12, `⟨satzbau:nomen-vor-farbe⟩` 12, `snake` 12, `rabbit` 12, `elastic` 12, `mouth` 12, `⟨satzbau:adjektivfolge⟩` 11, `avocado` 11, `insert` 10, `hat` 10, `three` 10, `deep` 10, `root` 10, `no` 10, `perforated` 10, `shell` 10, `ding` 10, `basic` 10, `button` 9, `milk` 9, `cool` 9
 
