@@ -159,6 +159,9 @@ Messung (2 echte CJ-Quellen aus /tmp/reelbuild, `schnitt.py --render` mit Test-T
 ## 2026-12-19 · 📸 Instagram-Boost «boost-schmuck-1712» nachgemessen (23:41 UTC)
 `besucher_quellen.py`: instagram / paid = 4 Sitzungen, 0 Körbe, 0 Käufe (davor 0). Ausgaben nicht messbar (Meta nicht verbunden); Stoppregel ab CHF 30 ohne Warenkorb gilt. Betreiber um Screenshot der Boost-Statistik gebeten (Ausgaben, Reichweite, Klicks, Status).
 
+## 2026-12-19 · 🎵 TikTok-Test 01:53 UTC nachgemessen: freigegeben, aber ohne Auslieferung
+Anzeige 1884929484874786 und Gruppe 1884929446179122: `review_status ALL_AVAILABLE`, `is_approved true`, `appeal NOT_APPEALED`, aber `secondary_status` weiter AUDIT; Lebensdauer-Bericht 0 Impressionen/0 Klicks/CHF 0 (Fenster 18.12. 16:55 → 20.12. 16:55 UTC, CHF 20/Tag, Deckel CHF 40). Firmenverifizierung (UID-Brief Seite 1) eingereicht 18.12., Ergebnis 21.12. Nichts zu tun, kein Nachladen; naechste Messung in der Verbesserungsrunde.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
