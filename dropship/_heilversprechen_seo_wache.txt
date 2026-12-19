@@ -62,3 +62,5 @@
 2026-12-15	gid://shopify/Product/16803743465863	title+description	inkontinenzunterwasche-fur-senioren-grosse-s-9a2f29
 2026-12-16	gid://shopify/Product/16805469356423	title+description	efferveszenz-maskenblatt-91d0c4
 2026-12-17	gid://shopify/Product/16808824275335	title+description	haltungsstutz-gurtel-fur-rundrucken-1b5a86
+2026-12-19	gid://shopify/Product/16814870528391	title+description	knieorthese-aus-stahl-schwarz-145792
+2026-12-19	gid://shopify/Product/16815756116359	title+description	korean-olive-young-akne-patch-102-stuck-625792

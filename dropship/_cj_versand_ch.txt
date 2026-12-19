@@ -3550,3 +3550,11 @@ gid://shopify/Product/16767309742471	ok	Augenmassagegerät für zu Hause · 5 Mo
 gid://shopify/Product/16808720105863	ok	Projektor A10 RK3326 H713
 gid://shopify/Product/15481681019265	ok	Tragbarer Mini-Projektor mit WiFi · 720p nativ
 gid://shopify/Product/15517525574017	ok	Fussbad-Pager Xunling Smartwatch
+gid://shopify/Product/15522211955073	ok	Mobiler WLAN-Projektor mit Sprachsteuerung
+gid://shopify/Product/15523211018625	ok	Smart-Armband mit Bluetooth-Telefonie & AMOLED-Display
+gid://shopify/Product/16652108398983	ok	Smartwatch mit Bluetooth-Anruf
+gid://shopify/Product/16741614125447	ok	LED-Hologramm-Projektor mit Fernbedienung
+gid://shopify/Product/16769312358791	ok	Beamer RD-810 · 800 x 480 Pixel · 40 W
+gid://shopify/Product/15454090920321	ok	Fahrradhelm mit LED-Rücklicht, 9 Lichtmodi & integrierter Schutz
+gid://shopify/Product/15479416947073	ok	Kabelloses 3-in-1-Ladegerät mit Bluetooth
+gid://shopify/Product/15493871370625	ok	Smartwatch & Herzfrequenz

@@ -523,3 +523,12 @@
 | Urteil | Beleg | Produkt |
 |---|---|---|
 | unklar | CJ nicht erreicht | [LEMFO Y99 Kinder Smartwatch mit 4G & GPS](https://luxestyle.ch/products/lemfo-y99-kinder-smartwatch-mit-4g-gps-323584) |
+
+## Lauf 2026-12-19 08:55 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| 4g | 4G | [Kinder-Smartwatch mit 4G und Kamera](https://luxestyle.ch/products/kinder-smartwatch-mit-4g-und-kamera-637000) |
+| 4g | 4G | [Mobiler 4G-WLAN-Router mit SIM-Karten-Slot](https://luxestyle.ch/products/mobiler-4g-wlan-router-mit-sim-karten-slot-b46024) |
+| unklar |  | [Head-Up-Display mit OBD2-GPS für Auto](https://luxestyle.ch/products/head-up-display-mit-obd2-gps-fur-auto-275904) |
+| unklar |  | [Wasser- und staubgeschützter GPS-Tracker für Haustiere](https://luxestyle.ch/products/wasser-und-staubgeschutzter-gps-tracker-fur-ha-636700) |
