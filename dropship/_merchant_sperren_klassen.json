@@ -1,12 +1,12 @@
 {
  "stand": "2026-12-19T09:38Z",
- "gezaehlt": "2026-12-19T09:38Z",
+ "gezaehlt": "2026-12-19T11:28Z",
  "klassen": {
   "image_unwanted_overlays": {
-   "lebend": 49,
-   "ohneG": 2,
+   "lebend": 48,
+   "ohneG": 3,
    "tot": 9,
-   "produkte_lebend": 24
+   "produkte_lebend": 23
   },
   "landing_page_error": {
    "tot": 39,
@@ -27,18 +27,20 @@
   },
   "tobacco_policy_violation": {
    "tot": 1,
-   "lebend": 8,
-   "ohneG": 1,
-   "produkte_lebend": 4
+   "ohneG": 2,
+   "lebend": 7,
+   "produkte_lebend": 3
   },
   "image_too_small": {
    "tot": 2,
-   "lebend": 5,
-   "produkte_lebend": 4
+   "ohneG": 4,
+   "lebend": 1,
+   "produkte_lebend": 1
   },
   "image_link_slow_crawl": {
-   "lebend": 10,
-   "produkte_lebend": 6
+   "ohneG": 7,
+   "lebend": 3,
+   "produkte_lebend": 3
   },
   "image_link_internal_error": {
    "lebend": 1,
@@ -49,8 +51,9 @@
    "produkte_lebend": 2
   },
   "image_link_pending_crawl": {
-   "lebend": 71,
-   "produkte_lebend": 17
+   "ohneG": 68,
+   "lebend": 3,
+   "produkte_lebend": 3
   },
   "live_animals_policy_violation": {
    "tot": 2,
@@ -58,5 +61,5 @@
    "produkte_lebend": 3
   }
  },
- "zeile": "MERCHANT-SPERREN: 157 lebende Angebote (Bild wartet auf Crawl 71 (17 P.) · Overlay 49 (24 P.) · Bild langsam 10 (6 P.) · Tabak 8 (4 P.)) · 84 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-19T09:38Z (0.0 T)"
+ "zeile": "MERCHANT-SPERREN: 76 lebende Angebote (Overlay 48 (23 P.) · lebende Tiere 8 (3 P.) · Tabak 7 (3 P.) · pending_processing_dropped_item 5 (2 P.)) · 165 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-19T09:38Z (0.1 T)"
 }
