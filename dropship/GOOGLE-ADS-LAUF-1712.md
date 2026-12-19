@@ -41,3 +41,9 @@ Waechter fehlte (Dauerauftrag 05.10.: jede Klasse braucht Regel + Waechter). HYP
 
 ## Lauf 18.12.2026 17:45 UTC (HYPD GAQL, 17.–18.12.)
 Uhren-Test 1205: CHF 6.09 · 13 Klicks · 1'474 Impr. · 0 Conv. · Bessere Produkte 1712: CHF 0.36 · 1 Klick · 91 Impr. · 0 Conv. · Schmuck 1712: CHF 0 · 24 Impr. Stopp-Regel (≥ CHF 30 neue Kosten ohne Kauf) nicht erreicht, keine Änderung. Nächster Lauf 19.12. 01:45 UTC (trig_01Rx21CP3psPrbeRzme2w3Ee).
+
+## Lauf 19.12.2026 01:45 UTC (HYPD GAQL, 17.–19.12.)
+- Uhren-Test 1205: CHF 12.15 · 26 Klicks · 1'912 Impr. · 0 Conv. (davor 6.09/13/1'474).
+- Bessere Produkte 1712: CHF 3.64 · 9 Klicks · 634 Impr. · 0 Conv. (davor 0.36/1/91).
+- Schmuck 1712: CHF 0.80 · 2 Klicks · 100 Impr. · 0 Conv. (davor 0/0/24).
+- Stoppregel (≥ CHF 30 neue Kosten ohne Kauf, Produkt ≥ CHF 8 ohne Warenkorb): nicht erreicht. Kein Pause-Entwurf. Naechste Kontrolle in 8 h.
