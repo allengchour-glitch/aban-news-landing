@@ -285,3 +285,4 @@ CJYD195242801AZ	2026-12-19	FREMDMARKE: KONKA, KONK
 1747D892-0052-4453-A0DD-14592FEC73FD	2026-12-19	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 5 lateinische Woerter (inner, nner, ship, source, winner); eingebranntes Logo/Einschub bei [740, 58, 176, 44]; eingebranntes Logo/Einschub bei [738, 108, 180, 26]; Fremdtext: eingebranntes Logo
 2406281137421610700	2026-12-19	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 F5B9A1CC-0C52-48A9-8C70-D5E4637E19E5	2026-12-19	FREMDMARKE: BOSHA
+2D0258D6-1098-4D72-BAB3-BD9C0222F4B2	2026-12-19	FREMDMARKE: HoopLight
