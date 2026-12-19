@@ -257,6 +257,8 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 ## 2026-12-19 · 🔄 Runde 20:31 UTC (Weiter verbessern): 4 offen (#1059/#1062/#1067/#1068, #1062 8 T unversandt, CJ gefragt), CJ-Guthaben $121.75, nichts zu zahlen, keine Disputes, Zoho keine neuen Mails; TikTok-Test 17.30 CHF/191 Klicks/0 Käufe (Stopp-Regel CHF 30 nicht erreicht). Nichts für den Betreiber.
 
+## 2026-12-19 · 🔄 Runde 22:33 UTC: 4 offen (#1062 9 T unversandt, CJ gefragt), CJ $121.75, nichts zu zahlen, keine Disputes, Zoho leer; TikTok-Test CHF 20.00/213 Klicks/0 Käufe (Stopp CHF 30 nicht erreicht). Nichts für den Betreiber.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).

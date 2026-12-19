@@ -1448,12 +1448,12 @@
 #done search:fuzzy slipper socks non slip
 #ohne-treffer 2026-12-19 search:coral fleece floor socks
 #ohne-treffer 2026-12-19 search:touch screen thermal gloves women
-search:insulated touchscreen gloves men
-search:dog padded jacket winter
-search:dog puffer vest
-search:dog hoodie sweatshirt
-search:dog fleece pullover
-search:dog fetch rubber ball
+#done search:insulated touchscreen gloves men
+#ohne-treffer 2026-12-19 search:dog padded jacket winter
+#done search:dog puffer vest
+#ohne-treffer 2026-12-19 search:dog hoodie sweatshirt
+#ohne-treffer 2026-12-19 search:dog fleece pullover
+#ohne-treffer 2026-12-19 search:dog fetch rubber ball
 search:dog treat dispensing ball
 search:dog squeaky chew ball
 search:dog tennis ball toy
