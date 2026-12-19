@@ -125,8 +125,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in drei Grössen…»
 - `15510327525761` · Elektrischer Grill für den Haushalt
   - «…in drei Grössen…»
-- `15510336668033` · Armband im Ethno-Stil, handgeflochten
-  - «…in verschiedenen Ausführungen…»
 - `15510892642689` · Auslaufsicheres Hundehalsband – 8 Grössen
   - «…Verfügbar in acht Längen…»
 - `15510913974657` · Fiona Fang: Selbstklebende Nagel-Patches · Press-on-Nägel
@@ -185,3 +183,5 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…in zwei Grössen…»
 - `16807232110983` · Taktischer Mini-Daypack 12 Liter
   - «…Verfügbare Farben:…»
+- `16811576983943` · Leoparden-Print Spitzen Push-Up BH ohne Bügel
+  - «…Grössen: S = 32/70AB, M = 34/75AB, L = 36/80AB, XL = 38/…»
