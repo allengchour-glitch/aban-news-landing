@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 06:17 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 06:21 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **5'433**
-- Optionen mit englischen Werten (Kandidaten): 210
+- Produkte gesehen: **6'629**
+- Optionen mit englischen Werten (Kandidaten): 231
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 422
+- Werte mit unbekanntem Wort (unverändert): 455
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 6
+- übersprungen «kleidungsstueck-im-wert»: 7
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -23,6 +23,7 @@
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** · 2 Sitzungen/30 T — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** · 1 Sitzungen/30 T — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
 - `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
+- `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -105,5 +106,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`european` 18, `code` 18, `tea` 13, `one` 13, `⟨satzbau:adjektiv-vor-nomen⟩` 12, `insert` 10, `hat` 10, `blossom` 8, `degrees` 8, `rope` 8, `hot` 7, `soft` 6, `modelle` 6, `cherry` 6, `handle` 6, `waist` 6, `stone` 6, `washed` 6, `color` 5, `zipper` 5, `knopf` 5, `cover` 5, `milk` 5, `cap` 5, `meter` 5, `grid` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `raw` 4, `light` 4, `three` 4, `elegant` 4, `pocket` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `otg` 4, `plum` 3, `brushed` 3, `drei` 3, `pure` 3, `hut` 3, `dragon` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `smoke` 3, `two` 3, `×` 3, `roman` 3, `rod` 3
+`european` 18, `code` 18, `tea` 13, `one` 13, `⟨satzbau:adjektiv-vor-nomen⟩` 12, `insert` 10, `hat` 10, `blossom` 8, `waist` 8, `degrees` 8, `rope` 8, `cherry` 7, `hot` 7, `soft` 6, `modelle` 6, `milk` 6, `handle` 6, `elegant` 6, `stone` 6, `washed` 6, `color` 5, `zipper` 5, `knopf` 5, `cover` 5, `light` 5, `cap` 5, `machine` 5, `meter` 5, `sunflower` 5, `grid` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `raw` 4, `three` 4, `pocket` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `skin` 4, `charming` 4, `crotch` 4, `otg` 4, `for` 4, `galvanisierung` 4, `plum` 3, `brushed` 3, `drei` 3, `cat` 3, `pure` 3, `hut` 3, `dragon` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3
 
