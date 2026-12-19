@@ -6,13 +6,13 @@
 
 ## Zahlen
 
-- Produkte gesehen: **63'659**
-- Optionen mit englischen Werten (Kandidaten): 1'840
+- Produkte gesehen: **64'255**
+- Optionen mit englischen Werten (Kandidaten): 1'860
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 5'540
+- Werte mit unbekanntem Wort (unverändert): 5'597
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 57
+- übersprungen «kleidungsstueck-im-wert»: 59
 - übersprungen «kollision-nach-uebersetzung»: 28
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -45,6 +45,7 @@
 - `16798126735751` [Farbe] **Baby Strampler Set aus Baumwolle, 2-teilig** — jacke, overall · Titel nennt Set: Red coat | Baby romper
 - `16798288576903` [Farbe] **Hanfu-Set für Familie · Baumwolle · Sommer** — hose, jacke, kleid · Titel nennt Set: Girl dress | Female dress | Mens jacket trousers | Boy jacket trousers
 - `16798895702407` [Farbe] **Ärmelloses V-Neck Kleid mit langem Cardigan** — jacke, kleid, rock, weste: Khaki Vest Skirt | Black Vest Skirt | Blue Vest Skirt | White Vest Skirt | Khaki coat | Black coat | Blue coat | White coat
+- `16806534611335` [Farbe] **Kleidungsstück** — oberteil: 6601 Brushed Plaid Shirt | 6602 Brushed Plaid Shirt | 6603 Brushed Plaid Shirt | 6605 Brushed Plaid Shirt | 6606 Brushed Plaid Shirt | 6607 Brushed Plaid Shirt | 6608 Brushed Plaid Shirt | 6609 Brushed Plaid Shirt
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -144,5 +145,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 143, `inner` 96, `light` 95, `high` 93, `core` 86, `french` 84, `size` 79, `elegant` 78, `one` 69, `opp` 66, `powder` 64, `of` 63, `color` 60, `cherry` 58, `×` 56, `four` 51, `lotus` 49, `carbon` 49, `⟨satzbau:nomen-nomen⟩` 47, `⟨satzbau:nomen-vor-farbe⟩` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `bear` 44, `shell` 43, `avocado` 40, `star` 40, `code` 39, `chain` 39, `dark` 38, `basic` 38, `three` 36, `to` 36, `full` 35, `yards` 35, `space` 34, `⟨satzbau:material-vor-farbe⟩` 33, `unlocked` 33, `locked` 33, `li` 32, `tc` 31, `end` 31, `old` 31, `sky` 31, `two` 30, `water` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `royal` 29, `diamond` 29, `blossom` 28, `the` 28, `bicolor` 28, `about` 28, `tea` 27, `gel` 26, `stickers` 26, `little` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `inside` 24, `high5cm` 24
+`⟨satzbau:adjektiv-vor-nomen⟩` 144, `light` 97, `inner` 96, `high` 93, `core` 92, `french` 84, `size` 79, `elegant` 79, `one` 69, `opp` 66, `powder` 65, `of` 63, `color` 61, `cherry` 58, `×` 56, `four` 51, `lotus` 49, `carbon` 49, `⟨satzbau:nomen-nomen⟩` 47, `⟨satzbau:nomen-vor-farbe⟩` 47, `dark` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `bear` 44, `shell` 43, `avocado` 40, `star` 40, `code` 39, `chain` 39, `basic` 38, `three` 36, `to` 36, `full` 35, `diamond` 35, `yards` 35, `space` 34, `⟨satzbau:material-vor-farbe⟩` 33, `unlocked` 33, `locked` 33, `li` 32, `tc` 31, `water` 31, `end` 31, `old` 31, `sky` 31, `two` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `royal` 29, `blossom` 28, `the` 28, `bicolor` 28, `about` 28, `tea` 27, `gel` 26, `stickers` 26, `little` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `inside` 24, `high5cm` 24
 
