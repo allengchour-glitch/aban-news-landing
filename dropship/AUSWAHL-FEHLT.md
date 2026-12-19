@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-19 00:33 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-19 08:38 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 164 · **98 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 79, teilweise: 16, keine: 3; Preisspanne > 2×: 12) · 1 CJ-Variante: 66 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 161 · **95 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 76, teilweise: 16, keine: 3; Preisspanne > 2×: 12) · 1 CJ-Variante: 66 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -44,7 +44,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kissenbezug aus Plüsch · 35 x 55 cm (`kissenbezug-aus-plusch-35-x-55-cm-629248`) | 35 | 26 | 5.56–6.08 | 17.90 | Carbon Grey-35x55cm Throw Pillow Cover, Carbon Grey-45x45cm Throw Pillow Cover, Carbon Grey-50x50cm Throw Pillow Cover, Cloud Grey-35x55cm Throw Pillow Cover |
 | Rundes Rattan-Hängesesselkissen (`rundes-rattan-hangesesselkissen-606800`) | 32 | 32 | 8.09–11.41 | 39.90 | Dark Brown Round Pad-120cm, Dark Brown Round Pad-105cm, Rainbow Purple Round Pad-120cm, Rainbow Purple Round Pad-105cm |
 | Schmuckarmband mit Perlenkette für iWatch (`schmuckarmband-mit-perlenkette-fur-iwatch-601152`) | 27 | 27 | 7.32–7.32 | 19.90 | Pearl Telescopic Chain-Iwatch 845mm, Pearl Telescopic Chain-Iwatch 841mm, Pearl Telescopic Chain-Iwatch Ultra49mm, Pearl Telescopic Chain-Iwatch 745mm |
-| Laptop-Tasche, wasser- und erdbebensicher (`laptop-tasche-wasser-und-erdbebensicher-008448`) | 25 | 25 | 3.0–3.63 | 16.90 | Black Oxford Cloth-11inch, Black Oxford Cloth-13inch, Dark Gray Sheepskin-11inch, Dark Gray Sheepskin-13inch |
 | Transparente Bauklötze für Kinder (`transparente-bauklotze-fur-kinder-489856`) | 22 | 19 | 11.58–47.2 | 31.90 | Rounded corners 15pcs, Square corner 25pcs, Round and square 25pcs, Rounded corner light 25pcs |
 | Augenbrauen- & Wimpernstempel für natürlichen Look (`augenbrauen-wimpernstempel-fur-naturlichen-loo-639300`) | 20 | 20 | 7.69–7.69 | 15.90 | Eyebrow-Color Ink Classic Black-Standard eyebrow, Eyebrow-Color Ink Classic Black-Natural eyebrows, Eyebrow-Color Ink Classic Black-Shooting Star Eyebrows, Eyebrow-Color Ink Classic Black-Xiao Omei |
 | Haarkurllinie (`haarkurllinie-612300`) | 20 | 20 | 8.13–8.13 | 27.90 | Pink 20mm-US, Pink 22mm-US, Pink 25mm-US, Pink 28mm-US |
@@ -88,7 +87,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sportuhr mit Herzfrequenz& Sauerstoff (`sportuhr-mit-herzfrequenz-sauerstoff-878784`) | 5 | 5 | 34.04–34.04 | 45.90 | Black, Red, Silver brown, A black |
 | Kerosene-Lichtschalter mit Messing-Pulverkuchen (`kerosene-lichtschalter-mit-messing-pulverkuche-880384`) | 5 | 5 | 13.19–13.19 | 22.90 | Raw copper powder powder, Blue Ice Powder, Business Black Powder, Vermilion powder powder |
 | Taktischer Mini-Daypack 12 Liter (`taktischer-mini-daypack-12-liter-666300`) | 5 | 5 | 7.81–7.81 | 24.90 | Black-12 Liters, Wolf Brown-12 Liters, ACU Digital-12 Liters, Black Scorpion Camouflage-12 Liters |
-| Clutch-Wallet mit 2 Fächern – 19,3 × 9,5 × 3,5 cm (`clutch-wallet-mit-2-fachern-19-3-9-5-3-5-cm-050496`) | 5 | 5 | 4.68–4.68 | 16.90 | Black, Pink, Blue, Green |
 | Digitaler Kalenderwecker mit Medikamenten-Erinnerung (`digitaler-kalenderwecker-mit-medikamenten-erin-609900`) | 4 | 4 | 15.28–15.28 | 26.90 | US-White, EU-White, JP-White, AU-White |
 | Panda Tee-Set Geschenkbox (`panda-tee-set-geschenkbox-619300`) | 4 | 4 | 7.96–7.96 | 24.90 | Panda Teacup Sandalwood, Panda Tea Cup Agarwood, Panda Teacup Laoshan, Panda Teacup Water Sink |
 | Waben-Bratpfanne aus Edelstahl, doppelseitig (`waben-bratpfanne-aus-edelstahl-doppelseitig-615000`) | 4 | 4 | 36.15–54.39 | 137.90 | Frying Pan 28cm, Wok 30cm, Wok 32cm, Wok 34cm |
@@ -100,7 +98,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nagelschmuck-Set Gold und Silber · Mondform (`nagelschmuck-set-gold-und-silber-mondform-914752`) | 4 | 0 | 2.19–2.19 | 16.90 | Gold-100PCS, Silver-100PCS, Champagne gold-100PCS, K gold-100PCS |
 | Ausziehbares Staufach für Mittelkonsole (`ausziehbares-staufach-fur-mittelkonsole-634700`) | 3 | 3 | 5.47–5.47 | 14.90 | Old Style, New And Refreshed Model, ModelY YL |
 | Kamera Bausteine mit Ewiger Blume Deko (`kamera-bausteine-mit-ewiger-blume-deko-614700`) | 3 | 3 | 10.93–17.64 | 44.90 | Huayu Polaroid, Huayu Instant Camera Gift Box, Huayu Polaroid Greeting Card |
-| Vintage Oracle Lederclutch (`vintage-oracle-lederclutch-602496`) | 3 | 3 | 11.08–11.08 | 20.90 | Retro coffee, Retro red, Retro black |
 | Haarpflege-Spray (`haarpflege-spray-607400`) | 2 | 2 | 2.53–2.53 | 15.90 | 50ML-Untitled, 50ML-Original standard |
 | 3A Common Style Add Resin Jelly Glue Wear Armor · Press-on-Nägel (`3a-common-style-add-resin-jelly-glue-wear-armo-627800`) | 2 | 2 | 2.11–2.46 | 14.90 | 4 piece set, 5 piece set |
 | Kissenbezug Samtoptik – Hase & Avocado (`kissenbezug-samtoptik-hase-avocado-220928`) | 2 | 2 | 2.24–2.6 | 15.90 | Rabbit fur big green love-45x45cm, Teddy Avocado-45x45cm |

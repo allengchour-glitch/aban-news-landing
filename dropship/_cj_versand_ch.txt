@@ -3535,3 +3535,12 @@ gid://shopify/Product/15481070190977	nicht-versendbar	LEMFO Y99 Kinder Smartwatc
 gid://shopify/Product/15497431187841	ok	Vintage Kamera Rucksack aus Baumwoll-Canvas
 gid://shopify/Product/15518517363073	ok	Kabelloses Lendenwirbel-Massagegerät
 gid://shopify/Product/15443496239489	ok	Kabellose Kopfhörer «EchoBuds» · Bluetooth TWS
+gid://shopify/Product/15470660813185	ok	Elektrisches Lendenwirbel-Massagegerät
+gid://shopify/Product/15480459755905	ok	Smartwatch mit Bluetooth-Anrufen & Gesundheitsfunktionen
+gid://shopify/Product/15509377712513	ok	Smartwatch für Studenten
+gid://shopify/Product/15517644456321	ok	Smartwatch Outdoor Sport Laufen
+gid://shopify/Product/15525512151425	ok	4G Netcom Smartwatch für Kinder
+gid://shopify/Product/16744126054791	ok	LED-Rucksack mit 240 × 240 mm Display
+gid://shopify/Product/16808740487559	ok	Projektor 180 ANSI Lumen, elektronischer Fokus
+gid://shopify/Product/15451638202753	ok	Intelligente Dual-Achsen-Kamera
+gid://shopify/Product/15478568550785	ok	Multifunktionaler 7-in-1 High-Speed Haartrockner
