@@ -3558,3 +3558,13 @@ gid://shopify/Product/16769312358791	ok	Beamer RD-810 · 800 x 480 Pixel · 40 W
 gid://shopify/Product/15454090920321	ok	Fahrradhelm mit LED-Rücklicht, 9 Lichtmodi & integrierter Schutz
 gid://shopify/Product/15479416947073	ok	Kabelloses 3-in-1-Ladegerät mit Bluetooth
 gid://shopify/Product/15493871370625	ok	Smartwatch & Herzfrequenz
+gid://shopify/Product/16815757885831	ok	Elektrische Reinigungsbürste mit Akku
+gid://shopify/Product/16815933751687	ok	Digitale Sportuhr mit CR2025-Batterie
+gid://shopify/Product/16815736652167	ok	Magnetische Wimpern mit Pinzette und Spiegelbox
+gid://shopify/Product/16816083468679	ok	LED-Schreibtischleuchte mit Magnetbefestigung
+gid://shopify/Product/16815740125575	ok	Magnetische künstliche Wimpern
+gid://shopify/Product/16815740813703	ok	Magnetisches Wimpern-Set mit Eyeliner
+gid://shopify/Product/16815741436295	ok	Titanium Stahlarmband mit Kupfer und Magnet
+gid://shopify/Product/16815836299655	ok	LED-Kosmetikspiegel mit Metallrahmen
+gid://shopify/Product/15525144166785	ok	Smartwatch mit 1.6 Zoll HD-Bildschirm und Bluetooth
+gid://shopify/Product/16732213019015	ok	5K Unterwasser-WiFi-Kamera mit Touchscreen
