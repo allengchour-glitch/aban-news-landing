@@ -1,3 +1,16 @@
 # Produkt-Landeseiten ohne Faktenblock, ShopifyQL 30 T (Mensch, CH/LI), nach Sitzungen — Erzeuger automation/besucht_specs_vorn.py
-hundefutter-napf-aus-silikon-herzform-625900	besucht-1
-samt-kopfteilbezug-staubdicht-stilvoll-600900	besucht-1
+brustgeschirr-aus-stoff-fur-hunde-503168	besucht-12
+damen-body-mit-spitze-und-cut-outs-609600	besucht-5
+doppelseitige-schreibtischunterlage-aus-pu-led-18aa8b	besucht-5
+gestickte-vorhangstange-mit-band-140-cm-953728	besucht-4
+hunde-overall-aus-rippstoff-738368	besucht-4
+kinder-fusssocken-winter-fleece-620700	besucht-3
+leash-rope-hundekette-mit-reflektierendem-brus-258304	besucht-3
+silikon-desinfektionsarmband-482c23	besucht-3
+sporttasche-mit-nass-trocken-fach-20-l-298624	besucht-3
+strickblazer-mit-langen-armeln-offen-626700	besucht-3
+full-moon-leucht-schwert-cyberpunk-stil-637300	besucht-2
+hundejacke-aus-baumwolle-mit-knochenmuster-9258b8	besucht-2
+plusch-berner-sennenhund-70-cm-fga41665	besucht-2
+shapewear-jumpsuit-mit-integrierten-cups-617100	besucht-2
+spitzen-bh-mit-bugel-und-push-up-628000	besucht-2

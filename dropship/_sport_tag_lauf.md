@@ -1,0 +1,167 @@
+## Wache-Lauf 2026-12-19 08:34 UTC
+
+Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1867 · verdient: 1435 · klar falsch: 360 (TROCKEN) · Grenzfall Tasche/Behälter (nur gemeldet): 72
+
+### Klar falsch (erste 100)
+- LED Laser Offroad-Scheinwerfer (`led-laser-offroad-scheinwerfer-638301`)
+- Gebogenes, lichtempfindliches Rücklicht (`gebogenes-lichtempfindliches-rucklicht-614600`)
+- Minimalistische Nachttisch-Pendelleuchte (`minimalistische-nachttisch-pendelleuchte-623400`)
+- Intelligentes USB-Rücklicht mit Bremslichtfunktion (`intelligentes-usb-rucklicht-mit-bremslichtfunk-609700`)
+- Tragbarer Reifenfüller mit Digitalanzeige (`tragbarer-reifenfuller-mit-digitalanzeige-604800`)
+- Oktagonales, intelligentes Brems-Rücklicht (`oktagonales-intelligentes-brems-rucklicht-594560`)
+- Multifunktionales Smart-Rücklicht mit Alarm (`multifunktionales-smart-rucklicht-mit-alarm-757184`)
+- Smarte Fernbedienbare Laser LED Rückleuchte (`smarte-fernbedienbare-laser-led-ruckleuchte-924928`)
+- USB-Ladefähiges Rücklicht mit Blinker & Hupe (`usb-ladefahiges-rucklicht-mit-blinker-hupe-721344`)
+- USB-Rücklicht mit digitaler Anzeige (`usb-rucklicht-mit-digitaler-anzeige-270784`)
+- Rücklicht mit Fernbedienung, Hupe & USB (`rucklicht-mit-fernbedienung-hupe-usb-794944`)
+- 3D Schrittzähler mit Karabinerclip (`3d-schrittzahler-mit-karabinerclip-436354`)
+- Bass Drum Pedal mit Filzschlegel (`bass-drum-pedal-mit-filzschlegel-042625`)
+- HD Digitale Nachtsichtbrille (`hd-digitale-nachtsichtbrille-639810`)
+- Handmassagegerät fürs Handgelenk (`handmassagegerat-furs-handgelenk-602400`)
+- Bauchwärmer mit Massage (`bauchwarmer-mit-massage-605200`)
+- Verstellbares Ladegurt-Seil (`verstellbares-ladegurt-seil-426177`)
+- Portabler Sonnenhut mit Kühlventilator (`portabler-sonnenhut-mit-kuhlventilator-112961`)
+- Portabler Infrarot-Gaskocher (`portabler-infrarot-gaskocher-613600`)
+- Fischerschirm (`fischerschirm-454465`)
+- Falttisch (`falttisch-428673`)
+- Faltzelt für 3-4 Personen (`faltzelt-fur-3-4-personen-663170`)
+- Einpersonen-Schlafpad (`einpersonen-schlafpad-638600`)
+- 2-in-1 Bauchrad mit Automatik-Funktion (`2-in-1-bauchrad-mit-automatik-funktion-622200`)
+- Sicherheitshelm mit Rücklicht (`sicherheitshelm-mit-rucklicht-032064`)
+- Multifunktionales Reparaturlicht (`multifunktionales-reparaturlicht-393280`)
+- Leuchte LED tragbar (`leuchte-led-tragbar-543488`)
+- Reflektierende LED-Weste mit USB-Ladegerät (`reflektierende-led-weste-mit-usb-ladegerat-004096`)
+- Rückspiegel mit Handgelenkband & Schnellmontage (`ruckspiegel-mit-handgelenkband-schnellmontage-706112`)
+- Ultrahelle Frontleuchte für Nachtfahrten (`ultrahelle-frontleuchte-fur-nachtfahrten-769664`)
+- Sicherheitsweste mit Warnlicht (`sicherheitsweste-mit-warnlicht-875520`)
+- Grosses tragbares Moskitonetz (`grosses-tragbares-moskitonetz-609400`)
+- Radhelm mit integrierten Schutzbrillen (`radhelm-mit-integrierten-schutzbrillen-586112`)
+- Schutzset für Roller-Skating (`schutzset-fur-roller-skating-377152`)
+- Kinderschutzhelm für Schule & Freizeit (`kinderschutzhelm-fur-schule-freizeit-168320`)
+- Faltbarer Sommerhelm (`faltbarer-sommerhelm-298816`)
+- Downhill Mountain Bike Schutzhelm (`downhill-mountain-bike-schutzhelm-144960`)
+- Kinder-Elektroautohelm (`kinder-elektroautohelm-194496`)
+- Universell Winter-Heizhelm (`universell-winter-heizhelm-546560`)
+- Sicherheitshelm mit Licht (`sicherheitshelm-mit-licht-5230ab`)
+- Bikehelm Herren & Damen Mountain/Strasse (`bikehelm-herren-damen-mountain-strasse-485568`)
+- Kinderschutzhelm mit Cartoon-Design (`kinderschutzhelm-mit-cartoon-design-6dec35`)
+- Kinder-Schutzhelm (`kinder-schutzhelm-8a33ca`)
+- Frontscheinwerfer fürs Bike (`frontscheinwerfer-furs-bike-298368`)
+- Nachtsicht-Fahrlicht (`nachtsicht-fahrlicht-434944`)
+- Sicherheitshelm mit Licht und Warnblinker (`sicherheitshelm-mit-licht-und-warnblinker-f08379`)
+- Kinder-Schutzkappe (`kinder-schutzkappe-49c713`)
+- Bike-Rücklicht mit Sensor, Anti-Diebstahl, USB (`bike-rucklicht-mit-sensor-anti-diebstahl-usb-584960`)
+- Starke LED-Scheinwerfer (`starke-led-scheinwerfer-891648`)
+- Vorderlicht für Nachtfahrten, USB-Ladung, 200m Reichweite (`vorderlicht-fur-nachtfahrten-usb-ladung-200m-r-099712`)
+- Kopfmontierte LED-Lampe mit Aufladefunktion (`kopfmontierte-led-lampe-mit-aufladefunktion-258112`)
+- Sensor-Kopflampe mit starkem Licht für Nachtangeln (`sensor-kopflampe-mit-starkem-licht-fur-nachtan-323136`)
+- Faltbare Aufbewahrungsbox (`faltbare-aufbewahrungsbox-602300`)
+- Indoor-Schaukel aus Segeltuch (`indoor-schaukel-aus-segeltuch-611100`)
+- Windfester Energieeffizienter Infrarotheizkamin für Gruppen (`windfester-energieeffizienter-infrarotheizkami-626700`)
+- Aluminium Klapphocker (`aluminium-klapphocker-602100`)
+- Fussgelenkstütze (`fussgelenkstutze-616900`)
+- Rücklich fürs Bike (`rucklich-furs-bike-0009d2`)
+- Kraftbänder (`kraftbander-614300`)
+- Elektrischer Massagegurt für Bauch und Taille (`elektrischer-massagegurt-fur-bauch-und-taille-607600`)
+- Hängesessel Nylon-Netz (`hangesessel-nylon-netz-602500`)
+- Skatehelm (`skatehelm-a949a7`)
+- Leichtes Strandzelt für 2-3 Personen (`leichtes-strandzelt-fur-2-3-personen-619500`)
+- Tragbarer All-in-One Kassettenkocher (`tragbarer-all-in-one-kassettenkocher-635700`)
+- Bienenfutterautomat im American Style (`bienenfutterautomat-im-american-style-607100`)
+- Sicherheitshelm mit integrierter Brille (`sicherheitshelm-mit-integrierter-brille-5610b3`)
+- Hüpfball für Kinder und Erwachsene (`hupfball-fur-kinder-und-erwachsene-616200`)
+- Magnetisches Induktions-Rücklicht (`magnetisches-induktions-rucklicht-faf855`)
+- USB-LED-Kopflampe für Fischer (`usb-led-kopflampe-fur-fischer-e745da`)
+- Intelligentes USB-Rücklicht mit Alarm (`intelligentes-usb-rucklicht-mit-alarm-46e874`)
+- USB Stirnlampe – Superhell & Wasserfest (`usb-stirnlampe-superhell-wasserfest-0c2145`)
+- Rücken-Spannungsgurt zur Dekompression (`rucken-spannungsgurt-zur-dekompression-637600`)
+- Rückenstrecker mit Taillenspanner (`ruckenstrecker-mit-taillenspanner-609200`)
+- Sit-up-Hilfe mit Saugnapf (`sit-up-hilfe-mit-saugnapf-616600`)
+- Solar Horn Light (`solar-horn-light-af6d17`)
+- U-Tube Rückrahmen-Rücklicht (`u-tube-ruckrahmen-rucklicht-2f9fe8`)
+- USB-Rücklicht mit Fernbedienung (`usb-rucklicht-mit-fernbedienung-46943a`)
+- LED Wandleuchte (`led-wandleuchte-16799d`)
+- Intelligente Boxmaschine mit Bluetooth-Musik (`intelligente-boxmaschine-mit-bluetooth-musik-619600`)
+- Gewichtsmanschetten für Handgelenke, 2er-Set (`gewichtsmanschetten-fur-handgelenke-2er-set-600400`)
+- V-Griff für Latzug und Rudern (`v-griff-fur-latzug-und-rudern-628600`)
+- Silikon Massage-Gurt für Bauchformung (`silikon-massage-gurt-fur-bauchformung-613200`)
+- Squat Fuss-Pad für Kniebeugen (`squat-fuss-pad-fur-kniebeugen-617000`)
+- Rad-Sicherheitslampe (`rad-sicherheitslampe-607800`)
+- Leatherreep mit Holzgriff (`leatherreep-mit-holzgriff-614000`)
+- Bambus-Schnürsenkelschleuder (`bambus-schnursenkelschleuder-603800`)
+- Stehhilfe für Senioren (`stehhilfe-fur-senioren-625300`)
+- Peak Racket Silikon-Handschlaufe (`peak-racket-silikon-handschlaufe-618000`)
+- Fit Step Aerobic-Trittbrett (`fit-step-aerobic-trittbrett-610200`)
+- Massageball für Kalt- und Warmkompressen (`massageball-fur-kalt-und-warmkompressen-601700`)
+- Anti-Rutsch Duschmatte aus Silikon (`anti-rutsch-duschmatte-aus-silikon-629000`)
+- Belly Unterstützung (`belly-unterstutzung-608000`)
+- Haltungskorrektur Gurt für Rücken und Schultern (`haltungskorrektur-gurt-fur-rucken-und-schulter-614700`)
+- Verstellbarer Speedball mit Wandhalterung (`verstellbarer-speedball-mit-wandhalterung-611400`)
+- Armmassagegurt mit Rotlicht und Wärmefunktion (`armmassagegurt-mit-rotlicht-und-warmefunktion-629800`)
+- SD Exerciser mit Metallring (`sd-exerciser-mit-metallring-604600`)
+- Gummigriff für Körperausbilder (`gummigriff-fur-korperausbilder-624000`)
+- Sanda Brustschutz – dicker Panzer für Wettkampf (`sanda-brustschutz-dicker-panzer-fur-wettkampf-602700`)
+- Belly Band aus Nylon (`belly-band-aus-nylon-627700`)
+- Körperbrett für Hause (`korperbrett-fur-hause-603100`)
+
+### Grenzfall Tasche/Behälter (erste 60, nie geschrieben)
+- Taille-Trimmer-Gürtel für Fettverlust
+- 3-Modi UV-LED-Taschenlampe
+- T6 Taschenlampe Set
+- Bike-Rückenfach Doppelgurteltasche
+- Brust-Expander-Gürtel
+- Eisenkugelbarbell-Beutel
+- Korsett-Gürtel für Damen – Hohe Elastizität
+- Schlüsselanhänger-Taschenlampe mit Magnet
+- Nylon-Weste mit vielen Taschen, Camouflage
+- Leichte Reisetasche mit hoher Kapazität
+- Umhängetasche aus PU mit grossem Stauraum
+- Tagestasche mit Reissverschluss, wasserabweisend
+- Korrekturgürtel für Wirbelsäulenhaltung
+- Rinderleder-Boostertasche für Pull-Ups & Kreuzheben
+- Reisetasche mit grossem Volumen
+- Reisetasche mit grosser Kapazität
+- Wasserdichte Tasche 10L
+- Diebstahlsichere Brusttasche mit USB-Ladeanschluss
+- Multifunktionale Lauftasche mit Flaschenhalter
+- Bicycle Handy-Tasche aus PU-Leder
+- Zylindrische Reisetasche
+- Taschenliner 3 L in Tarnfarbe
+- Multifunktionale Armtasche fürs Handy
+- Kleine Umhängetasche für Musikinstrumente
+- Multifunktionale wasserdichte Hüfttasche
+- Umhängetasche mit grossem Fassungsvermögen
+- Umhängetasche aus Canvas für Herren
+- Faltbare Haustiertasche aus Oxford-Stoff
+- Gymtasche Mini – Urban Simplicity
+- Stroh-Tasche mit Schultergurt in Khaki
+- Canvas-Reisetasche mit Tragegriff
+- Rattan-Handtasche r, retro, grosse Kapazität
+- Umhängetasche mit Reissverschluss und Innenfächern · 1 Stück
+- Reisekoffer mit Zipper, 52 x 30 x 30 cm
+- Taschenbeutel im Tarnmuster
+- Wasserdichte Nass-Trocken-Trennungstasche · 500D PVC
+- Reisetasche mit Isolierung · 30,5 x 21,5 x 44 cm
+- Reisetasche aus Canvas · 36–55 l · 3 Grössen
+- Reisedokumententasche aus Polyester
+- Wasserdichte Umhängetasche 2L
+- Gürteltasche aus Oxford-Gewebe
+- Reisetasche aus Oxford-Gewebe und Rindsleder
+- Bedruckte Umhängetasche – 20-35 L
+- Doppellochertasche für Herren, Canvas, 20-35 L
+- Schultertasche aus gewachstem Canvas
+- Zylindrische Reisetasche aus Mesh und Oxford-Gewebe
+- Wasserdichte Umhängetasche aus Oxford
+- Brusttasche aus Oxford-Gewebe
+- Kulturbeutel aus Rindsleder
+- Umhängetasche für Katzen aus Oxford-Gewebe
+- Strandtasche aus Neopren
+- Herren-Umhängetasche aus Rindsleder in Braun
+- Kosmetikkoffer mit grossem Fassungsvermögen
+- Kristallschalen-Transporttasche 6-16 Zoll
+- Zylindrische Umhängetasche aus Leinen
+- Wasserdichte Polyester-Slingbag für Erwachsene
+- Schultertasche aus Segeltuch
+- Brusttasche aus Canvas
+- Wasserdichte Crossbody Schultertasche
+- Trendy Ein-Schulter Messenger Tasche klein

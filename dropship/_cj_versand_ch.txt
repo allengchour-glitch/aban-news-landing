@@ -3522,3 +3522,16 @@ gid://shopify/Product/15448821498241	ok	Wiederaufladbare LED-Gesichtsmaske
 gid://shopify/Product/15449129550209	nicht-versendbar	WIFI Solar Outdoor Kamera 8K
 gid://shopify/Product/15501746045313	ok	Wasserdichter Canvas-Rucksack für Laptop & Kamera
 gid://shopify/Product/16612790731143	ok	Smartwatch für Sport und Alltag, 1,32-Zoll-Display
+gid://shopify/Product/16645562859911	ok	LED-Rucksack mit Bildschirm 20-35 L
+gid://shopify/Product/16744434762119	ok	LED-Schreibtischlampe mit drei Farbtemperaturen
+gid://shopify/Product/16776588558727	ok	Kompakter Beamer mit Wi-Fi und HD-Auflösung
+gid://shopify/Product/16780490047879	ok	C600 Pro H723 Projektor
+gid://shopify/Product/15506290246017	ok	Smartwatch Series 7 mit NFC-Türzugang
+gid://shopify/Product/15524230234497	ok	Smartwatch mit Herzfrequenz& Bluetooth
+gid://shopify/Product/16775729348999	ok	Bluetooth-Audiobrille mit Lautsprecher
+gid://shopify/Product/16778184393095	ok	Smartwatch · Modell 3
+gid://shopify/Product/16797825466759	ok	Modulares LED-Wandlicht-Set mit App-Steuerung
+gid://shopify/Product/15481070190977	nicht-versendbar	LEMFO Y99 Kinder Smartwatch mit 4G & GPS
+gid://shopify/Product/15497431187841	ok	Vintage Kamera Rucksack aus Baumwoll-Canvas
+gid://shopify/Product/15518517363073	ok	Kabelloses Lendenwirbel-Massagegerät
+gid://shopify/Product/15443496239489	ok	Kabellose Kopfhörer «EchoBuds» · Bluetooth TWS
