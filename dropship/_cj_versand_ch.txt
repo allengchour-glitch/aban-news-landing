@@ -3460,3 +3460,16 @@ gid://shopify/Product/16801290420615	nicht-versendbar	Faltbare Aufbewahrungsbox 
 gid://shopify/Product/16766358552967	ok	Kosmetik-Kühlschrank mit Kühl- und Wärmefunktion
 gid://shopify/Product/16798285169031	ok	Böhmischer Sofabezug mit geometrischem Muster
 gid://shopify/Product/16769671102855	ok	Umhängetasche aus Rindsleder · 35 × 24 × 16 cm
+gid://shopify/Product/16775749271943	ok	Ausziehbares Mikrowellenregal für die Arbeitsplatte
+gid://shopify/Product/16778382475655	ok	Futterautomat mit Timer, Kamera und 5-Liter-Futterbehälter
+gid://shopify/Product/16798127227271	ok	Chenille Sofabezug All-Season Universal
+gid://shopify/Product/16809186754951	ok	Kurzmantel aus Wolle-Alpaka mit Gürtel
+gid://shopify/Product/16809625256327	ok	Verdunkelungsvorhang für Wohn- und Schlafzimmer
+gid://shopify/Product/16769565917575	ok	Sofabezug geometrisch Chenille · 180 × 130 cm
+gid://shopify/Product/16775617675655	ok	Rucksack aus Crazy-Horse-Leder · 20 l
+gid://shopify/Product/16777999647111	nicht-versendbar	Verstellbare Kurzhanteln · 1–2 kg · 1 Paar
+gid://shopify/Product/16800029147527	ok	Nagellackentferner mit Staubsauger
+gid://shopify/Product/16769367048583	nicht-versendbar	Trolley-Rucksack Business 34 × 22 × 48 cm
+gid://shopify/Product/16780491719047	ok	Zeichenprojektor für Skizzen und Malerei
+gid://shopify/Product/16789054620039	ok	Reiserucksack mit Vakuumkompression · 36–55 l
+gid://shopify/Product/16797822812551	ok	Chenille-Decke · 230x300 cm
