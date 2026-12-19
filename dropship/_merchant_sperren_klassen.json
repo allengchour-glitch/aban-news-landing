@@ -1,32 +1,20 @@
 {
- "stand": "2026-12-17T11:00Z",
- "gezaehlt": "2026-12-18T10:51Z",
+ "stand": "2026-12-19T09:38Z",
+ "gezaehlt": "2026-12-19T09:38Z",
  "klassen": {
   "image_unwanted_overlays": {
-   "lebend": 34,
-   "wartet": 18,
-   "ohneG": 12,
-   "tot": 10,
+   "lebend": 49,
+   "ohneG": 2,
+   "tot": 9,
    "produkte_lebend": 24
   },
-  "pending_processing_dropped_item": {
-   "lebend": 22,
-   "ohneG": 1,
-   "produkte_lebend": 5
-  },
   "landing_page_error": {
-   "tot": 37,
-   "draft": 18,
+   "tot": 39,
+   "draft": 20,
    "produkte_lebend": 0
-  },
-  "image_link_pending_crawl": {
-   "lebend": 86,
-   "ohneG": 204,
-   "produkte_lebend": 2
   },
   "local_requirements_policy_violation": {
    "tot": 2,
-   "ohneG": 22,
    "produkte_lebend": 0
   },
   "item_missing_required_attribute": {
@@ -39,28 +27,36 @@
   },
   "tobacco_policy_violation": {
    "tot": 1,
+   "lebend": 8,
    "ohneG": 1,
-   "lebend": 4,
-   "produkte_lebend": 1
+   "produkte_lebend": 4
   },
   "image_too_small": {
    "tot": 2,
-   "ohneG": 25,
-   "produkte_lebend": 0
+   "lebend": 5,
+   "produkte_lebend": 4
   },
   "image_link_slow_crawl": {
-   "ohneG": 9,
+   "lebend": 10,
+   "produkte_lebend": 6
+  },
+  "image_link_internal_error": {
    "lebend": 1,
    "produkte_lebend": 1
   },
-  "image_link_internal_error": {
-   "ohneG": 3,
-   "produkte_lebend": 0
+  "pending_processing_dropped_item": {
+   "lebend": 5,
+   "produkte_lebend": 2
+  },
+  "image_link_pending_crawl": {
+   "lebend": 71,
+   "produkte_lebend": 17
   },
   "live_animals_policy_violation": {
    "tot": 2,
-   "produkte_lebend": 0
+   "lebend": 8,
+   "produkte_lebend": 3
   }
  },
- "zeile": "MERCHANT-SPERREN: 147 lebende Angebote (Bild wartet auf Crawl 86 (2 P.) · Overlay 34 (24 P.; 18 gelöst, warten auf Google) · pending_processing_dropped_item 22 (5 P.) · Tabak 4 (1 P.)) · 355 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-17T11:00Z (1.0 T)"
+ "zeile": "MERCHANT-SPERREN: 157 lebende Angebote (Bild wartet auf Crawl 71 (17 P.) · Overlay 49 (24 P.) · Bild langsam 10 (6 P.) · Tabak 8 (4 P.)) · 84 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-19T09:38Z (0.0 T)"
 }
