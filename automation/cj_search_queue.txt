@@ -1423,12 +1423,12 @@
 # 2026-12-19 queue_auffuellen.py: 43 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
 #done search:monthly planner notebook
 #done search:goal planner undated
-search:weekly planner pad desk
-search:magnetic fridge weekly planner
-search:gratitude journal
-search:bullet journal dotted notebook
-search:leather journal refillable
-search:self care journal prompts
+#ohne-treffer 2026-12-19 search:weekly planner pad desk
+#ohne-treffer 2026-12-19 search:magnetic fridge weekly planner
+#ohne-treffer 2026-12-19 search:gratitude journal
+#ohne-treffer 2026-12-19 search:bullet journal dotted notebook
+#ohne-treffer 2026-12-19 search:leather journal refillable
+#ohne-treffer 2026-12-19 search:self care journal prompts
 search:habit tracker planner
 search:habit tracker notebook
 search:30 day challenge tracker book

@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-18T16:09Z",
+ "zeit": "2026-12-19T16:13Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -78,13 +78,13 @@
   {
    "handle": "pc-komponenten",
    "woerter": 36,
-   "produkte": 550,
+   "produkte": 562,
    "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
   },
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 478,
+   "produkte": 481,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
@@ -96,20 +96,20 @@
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 267,
+   "produkte": 270,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
+  },
+  {
+   "handle": "pc-homeoffice",
+   "woerter": 25,
+   "produkte": 197,
+   "pfad": "Elektronik > PC & Computer"
   },
   {
    "handle": "gamepads-controller",
    "woerter": 17,
    "produkte": 193,
    "pfad": "Elektronik > Gaming & VR > Gamepads & Controller"
-  },
-  {
-   "handle": "pc-homeoffice",
-   "woerter": 25,
-   "produkte": 185,
-   "pfad": "Elektronik > PC & Computer"
   },
   {
    "handle": "aktentaschen-messenger",
@@ -202,6 +202,12 @@
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren"
   },
   {
+   "handle": "kalender-planer",
+   "woerter": 10,
+   "produkte": 43,
+   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
+  },
+  {
    "handle": "wecker-radiowecker",
    "woerter": 12,
    "produkte": 42,
@@ -230,12 +236,6 @@
    "woerter": 19,
    "produkte": 31,
    "pfad": "Elektronik > Kamera, Foto & Drohnen > Kamerataschen & Foto-Zubehör"
-  },
-  {
-   "handle": "kalender-planer",
-   "woerter": 10,
-   "produkte": 29,
-   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
   },
   {
    "handle": "vr-brillen-zubehoer",

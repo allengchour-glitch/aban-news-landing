@@ -1700,6 +1700,24 @@
    "termin_utc": "2026-12-26T13:40:00Z",
    "versuche": 1
   },
+  "pin-20261226T1610": {
+   "basis_utc": "2026-12-26T16:10:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "anti-rutsch-tpe-yogamatte-mit-trageschlaufe",
+    "pid:15508423508353"
+   ],
+   "letzter_versuch": "2026-12-19T16:12:56Z",
+   "mc_ids": [
+    476031648
+   ],
+   "reserviert_um": "2026-12-19T16:12:56Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-26T16:10:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -4118,6 +4136,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-19T16:06:02Z",
+ "stand": "2026-12-19T16:13:37Z",
  "version": 1
 }

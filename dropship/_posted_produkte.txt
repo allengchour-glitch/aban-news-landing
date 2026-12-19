@@ -1386,3 +1386,5 @@ slug:mechanische-tastatur-in-rosa-mit-104-tasten-edb350
 name:faltbaresporttrinkflascherugbydesign
 pid:16775747764615
 slug:faltbare-sport-trinkflasche-rugby-design
+pid:15508423508353
+slug:anti-rutsch-tpe-yogamatte-mit-trageschlaufe
