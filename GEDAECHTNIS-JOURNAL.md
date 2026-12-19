@@ -20,6 +20,9 @@
 
 
 
+## 2026-12-19 · 📊 Ende der drei Uhren-Tests gemessen: 0 Käufe aus Anzeigen bei CHF 73.20 (nur gelesen)
+Google Uhren-Test CHF 58.56/125 Klicks/11'354 Impr./5 Körbe/0 Käufe (kein Enddatum, Deckel CHF 70 in 2–3 Tagen), Bessere Produkte + Schmuck CHF 4.44, Microsoft CHF 10.20/33 Klicks/0 Körbe, Meta CHF 0 (Kampagne aktiv, aber ohne Anzeige wegen Identitätsprüfung). Empfehlung stopp für alle drei; Pausieren nur auf Betreiber-Wort. Details `dropship/ADS-TESTS-0512.md` «Ergebnis 19.12.».
+
 ## 2026-12-19 · 📏 T3 Captions/Hooks/Ton-Rotation: GEMESSEN, kein belegter Unterschied, NICHTS geändert
 - **Hooks:** Die Lernschleife wirkt schon (`hookFuer()` sortiert die Themen-Hooks nach `social/_lernen.json` → `hooks`), aber seit 13.10. steht davor der Produkt-Hook (`produktHook`, wegen 86 % Jury-Durchfall «Gassi»). **Gemessen in `automation/reels_seed.csv` (letzte 120 cj-Reels): 119 Produkt-Hooks, 1 Themen-Hook.** Die Hooks mit Gewicht (n 3–26) betreffen also fast nur alte Reels; für die heutigen Produkt-Hooks gibt es je n = 1. Der Befund «bewiesene Hooks werden nicht genutzt» stimmt nur halb: sie sind bewusst hinten angestellt.
 - **Starke/schwache Themen-Hooks sind mit dem Produkt vermengt:** «Endlich Ruhe beim Gassi?» (n 8, vorsprung +0.62) läuft nur auf Hundeware (Thema haustier +0.22); «Genau das hat gefehlt» (n 4) / «Das trägt jetzt jeder» (n 3) sind n 3–4, ohne Streuung je Post (nicht in der JSON). Hook-Typ frage +0.24 (n 47) vs zahl −0.31 (n 14) ist nach Thema/Kanal nicht bereinigt. Kein Schluss.

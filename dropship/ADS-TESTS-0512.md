@@ -157,3 +157,21 @@ Konto `2753403131698821` (Luxestyle.ch, CHF, aktiv) und Pixel `1676528663551701`
 - 12.12. 09:30 UTC Nachmessung (30 T): menschliche Sitzungen 1414 (05.12.: 1328); google/cpc 82 Sitzungen, 3 Körbe, 0 Käufe (vorher 32/2/0); google/product_sync 46/3/2; bing/cpc 6/0/0; chatgpt.com 652/42/6; facebook/paid keine. UTM: google/cpc gewinnt (Kampagnen-UTM kommt an). Stopp-Regeln nicht ausgelöst (Details: besucher-nachher-1212.json).
 
 - §13 Tor 12.12. 09:45 UTC: Google Uhren-Test seit 07.12.: 6039 Impressionen, 60 Klicks, CHF 28.14 (Deckel 70); Tor (≥100 Impr. und ≥3 Klicks) erfüllt, läuft weiter. Shopify google/cpc: 3 Körbe, 0 Käufe (Stopp CHF 30 ohne Warenkorb nicht ausgelöst).
+
+## Ergebnis 19.12.2026 (Ende der drei Uhren-Tests; nur gelesen, nichts geändert, nichts pausiert)
+
+Gemessen 19.12.2026 per HYPD (Google GAQL, Microsoft-Kampagnenbericht, Meta-Kampagnenliste und -Insights) und `tools/besucher_quellen.py` (Shopify, 30 Tage). Ein Kauf aus einer Anzeige wäre der Beleg; es gibt keinen.
+
+| Plattform | Ausgaben | Klicks | Impressionen | Warenkörbe (Shopify) | Käufe | Kosten je Kauf |
+|---|---|---|---|---|---|---|
+| Google «Uhren-Test 1205» (24606001564, seit 05.12.) | CHF 58.56 | 125 | 11'354 | 5 (alle Sitzungen `google / cpc`, auch die zwei Neu-Kampagnen) | 0 | keine |
+| Google «Bessere Produkte 1712» + «Schmuck 1712» (seit 17.12.) | CHF 3.64 + 0.80 | 9 + 2 | 798 + 110 | siehe oben | 0 | keine |
+| Microsoft Suche «Uhren CH - Test 1205» (572585615, Konto 189309385) | CHF 10.20 | 33 | 1'990 | 0 (`bing / cpc`: 31 Sitzungen) | 0 | keine |
+| Meta «Uhren-Test Meta 1205» (120254915757330202) | CHF 0.00 | 0 | 0 | 0 | 0 | keine |
+
+Summe aller Anzeigen seit Teststart: CHF 73.20 von höchstens CHF 270 (Meta-CHF-100 blieben unangetastet). Google-Ads-Conversions 0 (die Aktion «Kauf» feuert erst seit 16.12., keine Zuordnung); Shopify `google / cpc`: 130 Sitzungen, 5 Körbe, 0 Käufe.
+
+- **Google:** CHF 58.56 für 125 Klicks (CHF 0.47 je Klick), 5 Körbe, kein Kauf; der Uhren-Test hat kein Enddatum und läuft laut Betreiber-Plan 18.12. bis 31.12.; Deckel CHF 70 wäre bei etwa CHF 4–6 am Tag in 2–3 Tagen erreicht. Empfehlung **stopp** (bei 0 Käufen nach 125 Klicks ist die Kaufquote unter der Break-even-Schwelle von 1.8–3 %); pausieren nur auf sein Wort, sonst greift der Deckel CHF 70 von selbst.
+- **Microsoft:** CHF 10.20 für 33 Klicks (CHF 0.31), 0 Körbe, 0 Käufe; Anzeigengruppe endet laut Plan 19.12. Empfehlung **stopp** (Oktober-Messung bereits 34 Sitzungen/0 Körbe, jetzt 31/0 — Bing liefert bei uns keine Kaufabsicht); nicht verlängern. Restguthaben im Konto ist Betreiber-Sache.
+- **Meta:** kein Test, nichts ausgegeben: Kampagne und Gruppe stehen auf ACTIVE, aber OHNE Anzeige, weil Meta wegen der ausstehenden Identitätsprüfung (§10d/§14) das Anlegen blockte; Insights leer. Die CHF 100 wurden nie eingesetzt, also gibt es **kein Ergebnis**, weder für noch gegen Meta. Empfehlung **Abbruch statt Nachholen** (Lebensdauer-Budget endete 16.12.; Kampagne auf Wort pausieren/löschen); ein neuer Meta-Test nur nach bestandener Prüfung und mit neuem Entscheid.
+- **Gesamtfazit:** 0 Käufe aus Anzeigen bei CHF 73.20 (wie in §0 vorausgesagt: Verlust, Lernkosten); der Verkehr kommt weiter über ChatGPT/direkt, nicht über bezahlte Klicks. Änderungen an Anzeigen nur über HYPD-Entwürfe mit ausdrücklichem Betreiber-Wort.
