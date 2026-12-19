@@ -1,0 +1,8 @@
+# Aufgenommene Spielbilder und geschnittene Vorlagen bleiben auf deinem Rechner.
+# Sie zeigen deinen Spielstand (Name, Stufe, Allianz) und gehoeren nicht in ein
+# Repo, aus dem eine oeffentliche Webseite gebaut wird.
+bilder/*
+vorlagen/*
+!*/.gitkeep
+STOPP
+__pycache__/
