@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T10:30:35Z",
+ "stand": "2026-12-19T09:59:39Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,83 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "The shocking methane math of the data center development boom",
-   "u": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-18T10:00:00Z",
-   "s": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine that could substantially boost emissions of methane, a powerful greenhouse gas. Developers…",
-   "sprache": "en"
-  },
-  {
-   "t": "Spieleentwicklung: Epic-Manager hält GTA in vier Monaten für machbar",
-   "u": "https://www.golem.de/news/spieleentwicklung-epic-manager-haelt-gta-in-vier-monaten-fuer-machbar-2612-216538.html",
-   "q": "Golem",
-   "d": "2026-12-18T09:58:01Z",
-   "s": "Ein kleines Entwicklerteam könnte laut dem COO von Epic Games mithilfe von KI innerhalb weniger Monate ein Open-World-Spiel fertigstellen. (Epic Games, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "OpenAI: OpenAIs neues Modell soll PINs aus Videos erraten können",
-   "u": "https://www.golem.de/news/openai-openais-neues-modell-soll-pins-aus-videos-erraten-koennen-2612-216533.html",
-   "q": "Golem",
-   "d": "2026-12-18T08:52:02Z",
-   "s": "In viralen Clips liest GPT-6.3 Astra Lippen und errät Passwörter. Tests zeigen, wie gut das tatsächlich funktioniert. (OpenAI, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "heise-Angebot: Open-Weight-Modelle in der Praxis – KI-Anwendungen und Agents lokal betreiben",
-   "u": "https://www.heise.de/news/Open-Weight-Modelle-in-der-Praxis-KI-Anwendungen-und-Agents-lokal-betreiben-11552165.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "KI-Notaus bei Adobe und Fujis Hacker-Bann – die Fotonews der Woche 51/2026",
+   "u": "https://www.heise.de/news/KI-Notaus-bei-Adobe-und-Fujis-Hacker-Bann-die-Fotonews-der-Woche-51-2026-11566137.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-18T07:00:00Z",
-   "s": "In vier Sessions entwickeln Teilnehmende ab dem 8. März einen praxistauglichen Wissensassistenten auf lokaler Hardware – ohne Cloud-Zwang.",
+   "d": "2026-12-19T09:00:00Z",
+   "s": "Adobe baut einen KI-Schalter ein, Fujifilm warnt vor Hack-Firmware, Timex wirbt mit KI fürs Analoge, Nan Goldin erobert britische Plakatwände.",
    "sprache": "de"
   },
   {
-   "t": "heise+ | Eigene Abnehm-App mit KI-Agent bauen",
-   "u": "https://www.heise.de/ratgeber/Eigene-Abnehm-App-mit-KI-Agent-bauen-11532503.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
-   "q": "heise",
-   "d": "2026-12-18T06:30:00Z",
-   "s": "Die perfekte Abnehm-App gibt es nicht? Dann bauen Sie sie eben selbst – mit Claude Code, Android Studio und unserem Kilocoach-Projekt als Vorlage.",
-   "sprache": "de"
-  },
-  {
-   "t": "Dots als Social-Media-Manager: Wie der KI-Assistent arbeitet – und was daran kritisch ist",
-   "u": "https://t3n.de/news/chatgpt-feature-dots-im-test-1778934/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "KI-Einkauf ohne Antrag: Wie Finn bei KI-Tools auf Vertrauen setzt",
+   "u": "https://t3n.de/news/ki-einfuehren-unternehmen-finn-strategie-1777587/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-18T06:00:43Z",
-   "s": "OpenAI verkauft Dots als persönlichen Assistenten. Aber bietet das Tool auch im Business-Kontext echten Mehrwert? Unser Autor hat die KI-Assistenz als Social-Meweiterlesen auf t3n.de",
+   "d": "2026-12-19T08:10:00Z",
+   "s": "Wie man KI im Unternehmen einführt, ohne jedes Tool vorab zu begründen, zeigt der Auto-Abo-Anbieter Finn: Alle Mitarbeitenden dürfen KI-Tools einfach kaufen. Begründen müssen sie das erst später.weite…",
    "sprache": "de"
   },
   {
-   "t": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
-   "u": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
-   "q": "Hugging Face",
-   "d": "2026-12-18T05:00:13Z",
-   "s": "",
-   "sprache": "en"
+   "t": "Claude spricht Geheimsprache: So versucht die KI ihre Gedanken zu verstecken",
+   "u": "https://t3n.de/news/claude-ki-geheimsprache-gaberil-entschluesselt-1778192/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-19T06:45:00Z",
+   "s": "Laut Anthropic hat ein bisher unveröffentlichtes Claude-Modell sein Reasoning hinter einer erfundenen Sprache versteckt. Ein Linguist hat sich den Fall jetzt genauer angeschaut und eine erste Idee für…",
+   "sprache": "de"
   },
   {
-   "t": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
-   "u": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+   "t": "Kommentar: Wer programmiert hier wen arbeitslos?",
+   "u": "https://www.heise.de/meinung/Kommentar-Die-KI-Revolution-frisst-ihre-Kinder-11566522.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-19T06:00:00Z",
+   "s": "Ein Informatikstudium galt lange als Jobgarantie. Mit dem Siegeszug der KI ist diese Gewissheit dahin, meint Oliver Diedrich.",
+   "sprache": "de"
+  },
+  {
+   "t": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+   "u": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
    "q": "TechCrunch AI",
-   "d": "2026-12-18T01:32:25Z",
-   "s": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
+   "d": "2026-12-18T23:43:27Z",
+   "s": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.",
    "sprache": "en"
   },
   {
-   "t": "India’s deep tech ambitions collide with its VCs’ risk appetite",
-   "u": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+   "t": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+   "u": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
    "q": "TechCrunch AI",
-   "d": "2026-12-18T01:02:00Z",
-   "s": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026.",
+   "d": "2026-12-18T22:19:44Z",
+   "s": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
    "sprache": "en"
   },
   {
-   "t": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-   "u": "https://huggingface.co/blog/allenai/molmo3-vllm",
-   "q": "Hugging Face",
-   "d": "2026-12-17T19:24:18Z",
-   "s": "",
+   "t": "Anzeige: Mit Vibe Coding und ChatGPT eigene Anwendungen entwickeln",
+   "u": "https://www.golem.de/news/anzeige-mit-vibe-coding-und-chatgpt-eigene-anwendungen-entwickeln-2612-216419.html",
+   "q": "Golem",
+   "d": "2026-12-18T17:45:02Z",
+   "s": "Mit Vibe Coding lassen sich Anwendungen in natürlicher Sprache entwickeln. Ein Online-Workshop zeigt, wie mit ChatGPT eine eigene App für den Arbeitsalltag entsteht. (Golem Karrierewelt, Programmiersp…",
+   "sprache": "de"
+  },
+  {
+   "t": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "u": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+   "q": "Google AI",
+   "d": "2026-12-18T16:00:00Z",
+   "s": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
+   "sprache": "en"
+  },
+  {
+   "t": "Lego-2-x-4-Steine: Kombinationsmöglichkeiten für elf Legosteine ausgerechnet",
+   "u": "https://www.golem.de/news/lego-2-x-4-steine-kombinationsmoeglichkeiten-fuer-elf-legosteine-ausgerechnet-2612-216558.html",
+   "q": "Golem",
+   "d": "2026-12-18T13:51:02Z",
+   "s": "Ein Mathematiker hat nach 20 Jahren die Zahl der möglichen Kombinationen gefunden. Hochleistungrechner und KI haben geholfen. (Lego, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "u": "https://openai.com/index/human-oversight-of-ai-research",
+   "q": "OpenAI",
+   "d": "2026-12-18T11:30:00Z",
+   "s": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
    "sprache": "en"
   }
  ]
