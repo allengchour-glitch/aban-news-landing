@@ -1378,3 +1378,6 @@ slug:halskette-mit-schildkroten-anhanger-und-strass
 name:faltbarertaschenrechnermitschreibfeld
 pid:16747801837959
 slug:faltbarer-taschenrechner-mit-schreibfeld
+pid:1753345720804978688
+pid:16741763187079
+slug:diy-resin-nachtlicht-mit-bluetooth-lautspreche

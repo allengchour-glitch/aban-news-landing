@@ -3466,6 +3466,26 @@
    "termin_utc": "2026-12-26T07:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261226T1205": {
+   "basis_utc": "2026-12-26T12:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "diy-resin-nachtlicht-mit-bluetooth-lautspreche-978688",
+   "handles": [
+    "diy-resin-nachtlicht-mit-bluetooth-lautspreche",
+    "diy-resin-nachtlicht-mit-bluetooth-lautspreche-978688",
+    "pid:16741763187079",
+    "pid:1753345720804978688"
+   ],
+   "letzter_versuch": "2026-12-19T12:12:35Z",
+   "mc_ids": [
+    475792443
+   ],
+   "reserviert_um": "2026-12-19T12:12:35Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-26T12:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -4061,6 +4081,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-19T11:50:10Z",
+ "stand": "2026-12-19T12:12:56Z",
  "version": 1
 }
