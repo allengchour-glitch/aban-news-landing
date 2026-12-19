@@ -27270,3 +27270,11 @@ gid://shopify/Product/16812701647239	Grösse	gid://shopify/ProductOptionValue/60
 gid://shopify/Product/16812701647239	Grösse	gid://shopify/ProductOptionValue/60232809218439	large	Gross	2026-12-19T10:00Z
 gid://shopify/Product/16812900024711	Menge	gid://shopify/ProductOptionValue/60232799715719	1PC	1 Stück	2026-12-19T10:00Z
 gid://shopify/Product/16812900024711	Menge	gid://shopify/ProductOptionValue/60232799748487	2PCS	2 Stück	2026-12-19T10:00Z
+gid://shopify/Product/16813301694855	Farbe	gid://shopify/ProductOptionValue/60232806695303	Grün Plus Size	Grün Übergrösse	2026-12-19T10:00Z
+gid://shopify/Product/16813844496775	Grösse	gid://shopify/ProductOptionValue/60232779104647	Upgraded Version	Upgrade-Version	2026-12-19T10:00Z
+gid://shopify/Product/16814018724231	Grösse	gid://shopify/ProductOptionValue/60232790540679	Small	Klein	2026-12-19T10:00Z
+gid://shopify/Product/16814018724231	Grösse	gid://shopify/ProductOptionValue/60232790573447	Large	Gross	2026-12-19T10:00Z
+gid://shopify/Product/16814485733767	Grösse	gid://shopify/ProductOptionValue/60232789590407	Large	Gross	2026-12-19T10:01Z
+gid://shopify/Product/16814485733767	Grösse	gid://shopify/ProductOptionValue/60232789623175	Medium	Mittel	2026-12-19T10:01Z
+gid://shopify/Product/16814487339399	Grösse	gid://shopify/ProductOptionValue/60232847294855	Small	Klein	2026-12-19T10:01Z
+gid://shopify/Product/16814487339399	Grösse	gid://shopify/ProductOptionValue/60232847327623	large	Gross	2026-12-19T10:01Z

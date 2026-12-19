@@ -5228,3 +5228,8 @@ gid://shopify/Product/16812575097223	Grösse	1
 gid://shopify/Product/16812701647239	Grösse	2
 gid://shopify/Product/16812891144583	Farbe	4
 gid://shopify/Product/16812900024711	Menge	2
+gid://shopify/Product/16813301694855	Farbe	1
+gid://shopify/Product/16813844496775	Grösse	1
+gid://shopify/Product/16814018724231	Grösse	2
+gid://shopify/Product/16814485733767	Grösse	2
+gid://shopify/Product/16814487339399	Grösse	2
