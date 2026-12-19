@@ -277,5 +277,19 @@
   "html_alt": "",
   "html_neu": "",
   "text_fehlt": []
+ },
+ {
+  "id": "gid://shopify/Product/16814744961415",
+  "handle": "hd-projektor-60-w-20000-lumen-720-p-330304",
+  "alt": "HD-Projektor – 60 W, 20000 Lumen, 720 P",
+  "neu": "Projektor – 60 W, 20000 Lumen",
+  "status": "NICHT_BELEGT",
+  "grund": "Titel verspricht 720 Zeilen, Text nennt keine native Auflösung",
+  "seo_alt": "HD-Projektor – 60 W, 20000 Lumen, 720 P | LuxeStyle CH",
+  "seo_neu": "Projektor – 60 W, 20000 Lumen, | LuxeStyle CH",
+  "seo_beschr": "Für Home‑Entertainment oder Präsentationen bietet dieser kompakte Projektor klare Bilder in 720 P. HD‑Eingang X2.",
+  "html_alt": "",
+  "html_neu": "",
+  "text_fehlt": []
  }
 ]

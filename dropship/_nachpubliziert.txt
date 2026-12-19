@@ -702,3 +702,4 @@ gid://shopify/Product/16812183126407	latexkissen-aus-naturlatex-116288	Latexkiss
 gid://shopify/Product/16812219203975	dreieckiges-ruckenkissen-aus-samt-513472	Dreieckiges Rückenkissen aus Samt
 gid://shopify/Product/16813079658887	wasserdichter-rucksack-73-x-33-x-23-cm-196544	Wasserdichter Rucksack 73 x 33 x 23 cm
 gid://shopify/Product/16813262799239	aufbewahrungskorb-wasche-mehrfarbiges-muster-607100	Aufbewahrungskorb Wäsche – mehrfarbiges Muster
+gid://shopify/Product/16814801355143	elektrischer-vibrationsmassageball-aus-silikon-8a8c9d	Elektrischer Vibrationsmassageball aus Silikon

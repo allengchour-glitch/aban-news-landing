@@ -427,3 +427,5 @@
 2026-12-18	gid://shopify/Product/16813304971655	natel	Wasserdichte Outdoor-Handytasche 2 L
 2026-12-18	gid://shopify/Product/16813605650823	natel	Dreifarbige Handy-Geldbörse aus Leder
 2026-12-18	gid://shopify/Product/16813846004103	natel	Laufgürtel mit Flaschenhalter und Handytasche
+2026-12-19	gid://shopify/Product/16814274675079	natel	Wasserdichte Fahrrad-Handytasche 2 L
+2026-12-19	gid://shopify/Product/16814481998215	natel	Sportarmtasche für Handy – 18×9 cm
