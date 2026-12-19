@@ -1,5 +1,5 @@
 {
- "stand": "19.12.2026 ~10:40 UTC",
+ "stand": "19.12.2026 ~11:45 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -95,17 +95,6 @@
        "text": "CHE-177.461.187"
       }
      ]
-    },
-    {
-     "id": "tiktok_bio_link",
-     "titel": "TikTok: Shop-Link ins Profil",
-     "dauer": "1 Min.",
-     "art": "klick",
-     "warum": "Im TikTok-Profil fehlt der Link zum Shop; Social bringt deshalb 0 Warenkörbe. Einmal setzen, bleibt.",
-     "schritte": [
-      "TikTok-App → Profil → Profil bearbeiten → Website: luxestyle.ch/tt → Speichern."
-     ],
-     "danach": "Die Sitzung prüft das Profil."
     }
    ]
   },
