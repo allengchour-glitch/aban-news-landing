@@ -1,5 +1,5 @@
 {
- "stand": "19.12.2026 ~11:45 UTC",
+ "stand": "19.12.2026 ~11:50 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -66,17 +66,6 @@
    "titel": "Einmal einstellen, dann nie wieder",
    "hinweis": "Drei Klicks, danach läuft es ohne dich. Alles andere macht die Sitzung.",
    "items": [
-    {
-     "id": "google_kauf_messung",
-     "titel": "Google Ads: Käufe messen lassen",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "Google zählt 0 Käufe, Shopify 14 in 30 Tagen. Ohne Kaufmessung kann Google nicht lernen, welche Klicks kaufen. Einmal einschalten, dann misst es von selbst.",
-     "schritte": [
-      "Shopify-Admin → Apps → «Google & YouTube» → Einstellungen → Conversion-Tracking → «Verbinden/Aktivieren» (nur diesen einen Weg)."
-     ],
-     "danach": "Die Sitzung prüft in Google Ads, ob die Aktion «Kauf» Daten bekommt."
-    },
     {
      "id": "uid_meta_einmal",
      "titel": "UID + Meta-Identität in einem Gang",
