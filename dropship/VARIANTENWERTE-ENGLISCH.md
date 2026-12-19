@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 09:59 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 10:00 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **64'255**
-- Optionen mit englischen Werten (Kandidaten): 1'860
-- Optionen übersetzt: **0** · Werte übersetzt: **0**
-- Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 5'597
+- Produkte gesehen: **65'408**
+- Optionen mit englischen Werten (Kandidaten): 1'922
+- Optionen übersetzt: **9** · Werte übersetzt: **21**
+- Optionen nur codebereinigt: 3
+- Werte mit unbekanntem Wort (unverändert): 5'711
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 59
+- übersprungen «kleidungsstueck-im-wert»: 63
 - übersprungen «kollision-nach-uebersetzung»: 28
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -46,6 +46,8 @@
 - `16798288576903` [Farbe] **Hanfu-Set für Familie · Baumwolle · Sommer** — hose, jacke, kleid · Titel nennt Set: Girl dress | Female dress | Mens jacket trousers | Boy jacket trousers
 - `16798895702407` [Farbe] **Ärmelloses V-Neck Kleid mit langem Cardigan** — jacke, kleid, rock, weste: Khaki Vest Skirt | Black Vest Skirt | Blue Vest Skirt | White Vest Skirt | Khaki coat | Black coat | Blue coat | White coat
 - `16806534611335` [Farbe] **Kleidungsstück** — oberteil: 6601 Brushed Plaid Shirt | 6602 Brushed Plaid Shirt | 6603 Brushed Plaid Shirt | 6605 Brushed Plaid Shirt | 6606 Brushed Plaid Shirt | 6607 Brushed Plaid Shirt | 6608 Brushed Plaid Shirt | 6609 Brushed Plaid Shirt
+- `16811164074375` [Farbe] **Damenpullover-Kleid in Baumwolle** — oberteil: Schwarz | Hellgrau | Weinrot | Khaki | Blau | Hellgrün | Armeegrün | Pink
+- `16811578917255` [Ausführung] **Strickpullover mit Fleecefutter** — oberteil: Shirt collar | Round collar | Choker
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -145,5 +147,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 144, `light` 97, `inner` 96, `high` 93, `core` 92, `french` 84, `size` 79, `elegant` 79, `one` 69, `opp` 66, `powder` 65, `of` 63, `color` 61, `cherry` 58, `×` 56, `four` 51, `lotus` 49, `carbon` 49, `⟨satzbau:nomen-nomen⟩` 47, `⟨satzbau:nomen-vor-farbe⟩` 47, `dark` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `bear` 44, `shell` 43, `avocado` 40, `star` 40, `code` 39, `chain` 39, `basic` 38, `three` 36, `to` 36, `full` 35, `diamond` 35, `yards` 35, `space` 34, `⟨satzbau:material-vor-farbe⟩` 33, `unlocked` 33, `locked` 33, `li` 32, `tc` 31, `water` 31, `end` 31, `old` 31, `sky` 31, `two` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `royal` 29, `blossom` 28, `the` 28, `bicolor` 28, `about` 28, `tea` 27, `gel` 26, `stickers` 26, `little` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `inside` 24, `high5cm` 24
+`⟨satzbau:adjektiv-vor-nomen⟩` 146, `inner` 99, `light` 98, `high` 94, `core` 92, `french` 84, `size` 81, `elegant` 80, `one` 69, `opp` 66, `color` 65, `powder` 65, `of` 63, `cherry` 58, `×` 56, `four` 51, `lotus` 50, `carbon` 49, `⟨satzbau:nomen-vor-farbe⟩` 48, `⟨satzbau:nomen-nomen⟩` 47, `dark` 46, `code` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `bear` 44, `shell` 43, `avocado` 40, `star` 40, `chain` 40, `basic` 39, `three` 36, `to` 36, `full` 35, `diamond` 35, `yards` 35, `⟨satzbau:material-vor-farbe⟩` 34, `two` 34, `space` 34, `unlocked` 33, `locked` 33, `li` 32, `tc` 31, `water` 31, `end` 31, `old` 31, `sky` 31, `european` 30, `royal` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `blossom` 28, `tea` 28, `the` 28, `bicolor` 28, `about` 28, `gel` 26, `stickers` 26, `little` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `inside` 24
 

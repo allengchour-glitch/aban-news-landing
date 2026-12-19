@@ -2148,3 +2148,19 @@ gid://shopify/Product/16807299285383	a	toddler
 gid://shopify/Product/16809252389255	a	kids
 gid://shopify/Product/16809620537735	a	toddler
 gid://shopify/Product/16812093014407	a	toddler
+gid://shopify/Product/16815257321863	w	Kleinteile	Bausteine Grosse Partikel – Set für Kinder 4–6 Jahre
+gid://shopify/Product/16815258141063	w	Kleinteile	Bauklötze Rennwagen Modell Set
+gid://shopify/Product/16815267512711	w	Kleinteile	Weltkarte Holzpuzzle 80 Teile
+gid://shopify/Product/16815519203719	w	Kleinteile	Steamzug – Stadtverkehrsbahn mit 200-400 Bausteinen
+gid://shopify/Product/16815527592327	w	Kleinteile	Fünfspaltige Bausteine aus Kiefernholz
+gid://shopify/Product/16815531622791	w	Kleinteile	Kleine Bausteine Mini-Puzzle für Kinder
+gid://shopify/Product/16815604564359	w	Kleinteile	Weihnachtsburg Musikbox Bausatz – über 800 Teile
+gid://shopify/Product/16815702999431	w	Kleinteile	Bauklötze für Kinder 7-14 Jahre
+gid://shopify/Product/16815705194887	w	Kleinteile	Holz-Balancebalken Waldtiere
+gid://shopify/Product/16815710994823	w	Kleinteile	DIY Puzzle-Bausatz aus ABS-Kunststoff
+gid://shopify/Product/16815725085063	w	Kleinteile	Bausteine Anhänger · Holz · 24 Teile
+gid://shopify/Product/16815728755079	w	Kleinteile	Miniatur-Wohnwagen Bausatz aus Holz
+gid://shopify/Product/16815730786695	w	Kleinteile	Bauset mit 100-200 kleinen Bausteinen
+gid://shopify/Product/16815733604743	w	Kleinteile	Motorrad-Klemmbausteine Modell
+gid://shopify/Product/16811481366919	a	kids
+gid://shopify/Product/16812182831495	a	toddler
