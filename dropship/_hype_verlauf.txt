@@ -381,3 +381,6 @@
 2026-12-16	Satin-Kissenbezug	gid://shopify/Product/15493835850113	Seidenkissenbezug, 25 Momme, 48x74cm
 2026-12-16	Planer & Journal	gid://shopify/Product/15500912951681	Wochenplan Notizbuch
 2026-12-17	Lichtwecker	gid://shopify/Product/16743501955463	Wecklicht mit Sonnenaufgangssimulation
+2026-12-19	Yogamatte	gid://shopify/Product/15508423508353	Anti-Rutsch TPE Yogamatte mit Trageschlaufe
+2026-12-19	Hundemantel & Hundejacke	gid://shopify/Product/15458640757121	Hundeweste in Jeansoptik
+2026-12-19	Paar-Schmuck	gid://shopify/Product/15429976031617	Partner-Ring «Chain» · Titanstahl, vergoldet (Unisex)
