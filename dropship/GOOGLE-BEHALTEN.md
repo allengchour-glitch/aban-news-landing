@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-18 13:23 UTC
+# Google behalten — Stand 2026-12-19 11:37 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**211 Produkte sollen das Tag tragen** (Google-Besuch 211, Anlass 0) · neu 1 · weg 1 · nicht getaggt wegen Hausregel/Status 33 · Rückkehr offen (nicht auf Google, im Manifest): 7 · geschrieben
+**217 Produkte sollen das Tag tragen** (Google-Besuch 217, Anlass 0) · neu 6 · weg 0 · nicht getaggt wegen Hausregel/Status 32 · Rückkehr offen (nicht auf Google, im Manifest): 7 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -18,7 +18,6 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `kinder-elektro-gabelstapler-fga41606`: nicht aktiv
 - `kostum-hosenanzug-fgss3865`: Hausregel: Tag «kostuem»
 - `kostum-konig-fgss4231k`: Hausregel: Tag «kostuem»
-- `kostum-marsupilami-fgssck4764f`: nicht aktiv
 - `kostum-plusch-wildschwein-fgssck46401k`: Hausregel: Tag «kostuem»
 - `kostum-prinzessin-rosalia-fgssck4660`: Hausregel: Tag «kostuem»
 - `midikleid-mit-zopfmuster-und-blumenprint-600200`: Hausregel: Tag «auto-entwurf-0926»

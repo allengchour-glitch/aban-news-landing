@@ -1,6 +1,25 @@
 {
- "stand": "16.12.2026 ~22:30 UTC",
+ "stand": "19.12.2026 ~10:40 UTC",
  "gruppen": [
+  {
+   "titel": "Jetzt",
+   "hinweis": "Nur dieser eine Schritt. Alles andere eilt nicht.",
+   "items": [
+    {
+     "id": "index_heute",
+     "dynamisch": "index",
+     "titel": "Google-Index: Seiten beantragen (heute)",
+     "dauer": "10 Min.",
+     "art": "klick",
+     "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Liste erneuert die Sitzung auf Zuruf; die Haken beginnen jeden Tag neu.",
+     "schritte": [
+      "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
+      "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
+     ],
+     "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+    }
+   ]
+  },
   {
    "titel": "Diese Woche",
    "hinweis": "Nur wenn du den Deutschland-Test wirklich willst. Ohne diese drei Verträge bleibt DE aus.",

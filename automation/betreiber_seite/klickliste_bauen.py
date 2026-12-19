@@ -274,6 +274,9 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 def main():
     quelle, ziel = sys.argv[1], sys.argv[2]
     daten = json.load(open(quelle, encoding="utf-8"))
+    # Wächter (19.12.2026): ohne dynamische Index-Karte sieht der Betreiber keine Index-Links («sehe kein index»).
+    if not any(i.get("dynamisch") == "index" for g in daten["gruppen"] for i in g["items"]):
+        sys.exit("FEHLER: items.json hat keine Karte mit \"dynamisch\": \"index\" — die Index-Links wären unsichtbar")
     roh = json.dumps(daten, ensure_ascii=False).replace("<", "\\u003c")
     open(ziel, "w", encoding="utf-8").write(VORLAGE.replace("__DATEN__", roh))
     n = sum(len(g["items"]) for g in daten["gruppen"])
