@@ -4097,8 +4097,27 @@
    "status": "geplant",
    "termin_utc": "2026-12-26T06:20:00Z",
    "versuche": 2
+  },
+  "youtube-20261226T1505": {
+   "basis_utc": "2026-12-26T15:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "faltbare-sport-trinkflasche-rugby-design-968192",
+   "handles": [
+    "faltbare-sport-trinkflasche-rugby-design",
+    "faltbare-sport-trinkflasche-rugby-design-968192",
+    "pid:16775747764615"
+   ],
+   "letzter_versuch": "2026-12-19T15:43:02Z",
+   "mc_ids": [
+    476001422
+   ],
+   "reserviert_um": "2026-12-19T15:43:02Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-26T15:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-19T14:58:17Z",
+ "stand": "2026-12-19T15:43:19Z",
  "version": 1
 }

@@ -1422,7 +1422,7 @@
 #ohne-treffer 2026-12-18 search:satin robe women
 # 2026-12-19 queue_auffuellen.py: 43 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
 #done search:monthly planner notebook
-search:goal planner undated
+#done search:goal planner undated
 search:weekly planner pad desk
 search:magnetic fridge weekly planner
 search:gratitude journal

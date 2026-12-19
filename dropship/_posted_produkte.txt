@@ -1383,3 +1383,6 @@ pid:16741763187079
 slug:diy-resin-nachtlicht-mit-bluetooth-lautspreche
 pid:16816157393287
 slug:mechanische-tastatur-in-rosa-mit-104-tasten-edb350
+name:faltbaresporttrinkflascherugbydesign
+pid:16775747764615
+slug:faltbare-sport-trinkflasche-rugby-design
