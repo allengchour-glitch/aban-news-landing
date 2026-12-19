@@ -279,3 +279,4 @@ CJNSSYCS00005-XXL-Purple	2026-12-19	DAUER 5.2 s
 CJLX104518801AZ	2026-12-19	JURY 4.5: Das Video zeigt eindeutig die Herstellung einer Tulpe aus Metall (mit Stiel und Basis), während die Caption einen 'Herza
 CJXX178268701AZ	2026-12-19	schnitt 3: UNGEEIGNET: nur 4.4 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 330442D8-DD7B-41FE-BE22-43D316618810	2026-12-19	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Handle/URL (g.com); halbtransparentes Wasserzeichen bei [264, 240, 370, 94] (ping.com); Fremdtext: Handle/URL (‘Dropshipping.com); Fremdmarke (‘Dropshipping.com); halbtransparentes Wasserzeiche
+CJJJJTCF00615-Black	2026-12-19	DAUER 5.2 s
