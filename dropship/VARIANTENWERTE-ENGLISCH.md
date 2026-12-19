@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 06:21 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 06:47 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **6'629**
-- Optionen mit englischen Werten (Kandidaten): 231
+- Produkte gesehen: **7'820**
+- Optionen mit englischen Werten (Kandidaten): 300
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 455
+- Werte mit unbekanntem Wort (unverändert): 658
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 7
+- übersprungen «kollision-nach-uebersetzung»: 12
+- übersprungen «kleidungsstueck-im-wert»: 8
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -40,6 +40,7 @@
 - `15447598268801` [Farbe] damen-kleid-mit-puffarmeln-und-taillengurtel-613900: Marineblaublau → Marineblau
 - `15447604658561` [Farbe] polo-shirt-kurzarm-slim-fit-pique-baumwolle-615000: Marineblaublau → Marineblau
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
+- `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Gelb 3pcs → Gelb · 3 Stück
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -106,5 +107,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`european` 18, `code` 18, `tea` 13, `one` 13, `⟨satzbau:adjektiv-vor-nomen⟩` 12, `insert` 10, `hat` 10, `blossom` 8, `waist` 8, `degrees` 8, `rope` 8, `cherry` 7, `hot` 7, `soft` 6, `modelle` 6, `milk` 6, `handle` 6, `elegant` 6, `stone` 6, `washed` 6, `color` 5, `zipper` 5, `knopf` 5, `cover` 5, `light` 5, `cap` 5, `machine` 5, `meter` 5, `sunflower` 5, `grid` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `raw` 4, `three` 4, `pocket` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `skin` 4, `charming` 4, `crotch` 4, `otg` 4, `for` 4, `galvanisierung` 4, `plum` 3, `brushed` 3, `drei` 3, `cat` 3, `pure` 3, `hut` 3, `dragon` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3
+`⟨satzbau:adjektiv-vor-nomen⟩` 23, `acupuncture` 20, `magnetic` 20, `therapy` 20, `european` 18, `code` 18, `tea` 13, `one` 13, `water` 11, `insert` 10, `cherry` 10, `hat` 10, `perforated` 10, `shell` 10, `blossom` 9, `elegant` 9, `waist` 8, `degrees` 8, `rope` 8, `soft` 7, `milk` 7, `hot` 7, `cocoa` 7, `stone` 7, `carbon` 7, `filter` 7, `color` 6, `modelle` 6, `light` 6, `handle` 6, `washed` 6, `zipper` 5, `knopf` 5, `cover` 5, `drei` 5, `four` 5, `cap` 5, `machine` 5, `fog` 5, `fruit` 5, `powder` 5, `skin` 5, `meter` 5, `sunflower` 5, `3english` 5, `3chinese` 5, `4chinese` 5, `4english` 5, `cn` 5, `plum` 4, `grid` 4, `rust` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `raw` 4, `leaves` 4, `three` 4, `pure` 4, `pocket` 4
 

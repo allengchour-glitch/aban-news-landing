@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-19T04:14:40Z",
+ "pruefer_stand": "2026-12-19T06:44:25Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -3999,8 +3999,28 @@
    "status": "geplant",
    "termin_utc": "2026-12-25T15:05:00Z",
    "versuche": 1
+  },
+  "youtube-20261226T0620": {
+   "basis_utc": "2026-12-26T06:20:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584",
+   "handles": [
+    "gefutterte-hundejacke-aus-baumwolle-mit-fleece",
+    "gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584",
+    "pid:16812584337799",
+    "pid:1693870317166403584"
+   ],
+   "letzter_versuch": "2026-12-19T06:43:29Z",
+   "mc_ids": [
+    475548416
+   ],
+   "reserviert_um": "2026-12-19T06:43:29Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-26T06:20:00Z",
+   "versuche": 2
   }
  },
- "stand": "2026-12-19T06:14:31Z",
+ "stand": "2026-12-19T06:44:25Z",
  "version": 1
 }

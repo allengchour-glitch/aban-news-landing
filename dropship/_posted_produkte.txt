@@ -1369,3 +1369,6 @@ pid:16814274806151
 slug:kamera-rucksack-aus-segeltuch
 pid:16814484947335
 slug:fahrrad-fronttasche-3-7-l-wasserdicht-23e217
+pid:1693870317166403584
+pid:16812584337799
+slug:gefutterte-hundejacke-aus-baumwolle-mit-fleece
