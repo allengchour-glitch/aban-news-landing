@@ -70438,3 +70438,5 @@ gid://shopify/Product/16816200319367	schon-sauber	0
 gid://shopify/Product/16816200221063	schon-sauber	0
 gid://shopify/Product/16816200122759	schon-sauber	0
 gid://shopify/Product/16816200024455	schon-sauber	0
+gid://shopify/Product/16816284631431	schon-sauber	0
+gid://shopify/Product/16816284565895	schon-sauber	0
