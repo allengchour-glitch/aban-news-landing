@@ -1442,7 +1442,7 @@
 search:plush sofa blanket
 #ohne-treffer 2026-12-19 search:beanie scarf gloves winter set
 #done search:winter hat scarf set women
-search:knitted hat scarf glove set
+#ohne-treffer 2026-12-19 search:knitted hat scarf glove set
 search:thick winter socks women
 search:fleece lined thermal socks
 search:fuzzy slipper socks non slip
