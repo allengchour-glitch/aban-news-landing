@@ -876,3 +876,4 @@
 2026-12-19T13:25:50.039Z	luxe-epic-elegant.wav	24.57	beauty	cjreel-1610539535660756992	stimme:nein	anteil		ab:B
 2026-12-19T13:28:01.621Z	luxe-epic-warm.wav	7.93	allgemein	cjreel-1511589898426527744	stimme:nein	anteil		ab:B
 2026-12-19T13:29:38.694Z	luxe-epic-fantasy.wav	24.83	allgemein	cjreel-1650408689532145664	stimme:nein	anteil		ab:A
+2026-12-19T14:00:56.817Z	luxe-epic-trailer.wav	31.05	mode	cjreel-CJWY301345001AZ	stimme:nein	anteil		ab:B
