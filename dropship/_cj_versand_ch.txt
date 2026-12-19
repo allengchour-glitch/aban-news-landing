@@ -3547,3 +3547,6 @@ gid://shopify/Product/15478568550785	ok	Multifunktionaler 7-in-1 High-Speed Haar
 gid://shopify/Product/15502255423873	ok	Space Robot Überwachungskamera
 gid://shopify/Product/15502469628289	nicht-versendbar	Halbmond-LED-Tischleuchte für Nagelstudios
 gid://shopify/Product/16767309742471	ok	Augenmassagegerät für zu Hause · 5 Modi · USB
+gid://shopify/Product/16808720105863	ok	Projektor A10 RK3326 H713
+gid://shopify/Product/15481681019265	ok	Tragbarer Mini-Projektor mit WiFi · 720p nativ
+gid://shopify/Product/15517525574017	ok	Fussbad-Pager Xunling Smartwatch

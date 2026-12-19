@@ -1,4 +1,4 @@
-# Kollektionen: Versprechen ohne Beleg — Stand 2026-12-18 13:50 UTC
+# Kollektionen: Versprechen ohne Beleg — Stand 2026-12-19 08:48 UTC
 
 ⚠️ KOLL-VERSPRECHEN: 2 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 2/1 · R5 0/0 · R6 0/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 11/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok
 
@@ -9,7 +9,7 @@ R1 «✔ Geprüfte …» · R3 «Geprüft…» · R4 Tempo/Werktage ohne belegte
 ## Im Onlineshop veröffentlicht (2)
 
 - `geschenke-unter-50-franken` · CH-Lager 2+?/395 (< 95%, nach 246 abgebrochen) — R4 descriptionHtml: «Spielzeug ab Schweizer Lager kommt meist in 2–3 Werktagen» · R4 descriptionHtml: «Viele andere Artikel kommen im Direktversand (10–20 Werktage)»
-- `weihnachten-2026` · CH-Lager 74+?/531 (< 95%, nach 250 abgebrochen) — R4 descriptionHtml: «Spielzeug ab Schweizer Lager kommt meist in 2–3 Werktagen» · R4 descriptionHtml: «Viele andere Artikel kommen im Direktversand (10–20 Werktage)»
+- `weihnachten-2026` · CH-Lager 74+?/527 (< 95%, nach 250 abgebrochen) — R4 descriptionHtml: «Spielzeug ab Schweizer Lager kommt meist in 2–3 Werktagen» · R4 descriptionHtml: «Viele andere Artikel kommen im Direktversand (10–20 Werktage)»
 
 ## Nicht im Onlineshop veröffentlicht (43)
 
