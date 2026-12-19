@@ -1446,8 +1446,8 @@
 #done search:thick winter socks women
 #done search:fleece lined thermal socks
 #done search:fuzzy slipper socks non slip
-search:coral fleece floor socks
-search:touch screen thermal gloves women
+#ohne-treffer 2026-12-19 search:coral fleece floor socks
+#ohne-treffer 2026-12-19 search:touch screen thermal gloves women
 search:insulated touchscreen gloves men
 search:dog padded jacket winter
 search:dog puffer vest
