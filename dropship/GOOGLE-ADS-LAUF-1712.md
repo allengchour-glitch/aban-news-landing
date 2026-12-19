@@ -56,3 +56,8 @@ Uhren-Test 1205: CHF 13.60 · 29 Klicks · 2'228 Impr. · 0 Conv. (Tagesbudget C
 - Bessere Produkte 1712: CHF 7.04 · 18 Klicks · 2'036 Impr. · 0 Conv.
 - Schmuck 1712: CHF 0.80 · 2 Klicks · 214 Impr. · 0 Conv.
 - Stopp-Regeln (≥ CHF 30 neu ohne Kauf / Produkt ≥ CHF 8 ohne Warenkorb): nicht erreicht. Keine neue Bestellung mit utm google. Weiter laufen lassen, nächste Kontrolle 20.12. 01:49 UTC.
+
+## 19.12.2026 abends · R478 · manuelle Gegenprüfung
+
+- Seit 17.12. Bessere Produkte 1712 CHF 10.58 / 27 Klicks / 2937 Impressionen. Schmuck 1712 CHF 0.80 / 2 / 268. Beide aktiv, je CHF 5 Tagesbudget, je 0 gemeldete Conversions. Uhren-Test pausiert.
+- Stichprobe 8 Varianten und 15 Suchbegriffe. Höchste Produktkosten CHF 3.17. Aktion 7840141331 aktiv, Datum des letzten Signals unbekannt. Kein Budget- oder Kampagneneingriff. [Kaufweg und Vorschlag](codex-social/antwort/CODEX-LUXESTYLE-20261219.md).
