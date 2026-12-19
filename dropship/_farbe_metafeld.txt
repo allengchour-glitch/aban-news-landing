@@ -686,3 +686,8 @@ gid://shopify/Product/16813036929415	Violett
 gid://shopify/Product/16813131235719	Silber
 gid://shopify/Product/16813543031175	Grau
 gid://shopify/Product/16813730660743	Blau
+gid://shopify/Product/16815746580871	Mehrfarbig
+gid://shopify/Product/16815756083591	Silber
+gid://shopify/Product/16815756247431	Silber
+gid://shopify/Product/16815756476807	Silber
+gid://shopify/Product/16815760310663	Blau
