@@ -240,6 +240,9 @@ Workflow wf_9195b845-15d (5 Messer, Bauer, Prüfer): `dropship/CH-NACHFRAGE-1912
 ## 2026-12-19 ~16:30 UTC · 🚁 BAZL-Anfrage Drohne M22 (Betreiber «bazl anfragen»): Entwurf fertig, NICHT gesendet
 BAZL-Seite «Informationen für Konsumenten»: Drohnen ohne Klassenmarkierung, ab 01.01.2024 in Verkehr gebracht, dürfen nur in der speziellen Kategorie (PDRA/SORA mit Bewilligung) fliegen; die Klassen C0–C4 + CE + EU-Konformitätserklärung gehören zum Inverkehrbringen. Unsere Produktseite M22 (handle m22-fernbedienung-…-608100) trägt nur einen Hinweis. Entwurf (Gmail, an rpas@bazl.admin.ch, 3 Fragen: Verkauf an Private erlaubt? Händler-/Importeurpflichten? Auslistung genügt?) liegt bereit; gesendet wird nur auf das Wort «senden». Nach dem Senden Wiedervorlage 7–10 Tage (Zoho/Gmail). Risiko-Empfehlung an den Betreiber: Produkt bis zur Antwort aus dem Verkauf nehmen (Entscheid Betreiber).
 
+## 2026-12-19 ~14:50 UTC · ✉️ BAZL-Anfrage vom Betreiber GESENDET (neutrale Fassung, ohne Shop/Produkt)
+Wiedervorlage 29.12. 09:30 UTC (Zoho/Gmail, Absender bazl.admin.ch). Drohne M22 bleibt aktiv, bis der Betreiber entscheidet; Empfehlung: bis zur Antwort aus dem Verkauf nehmen.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
