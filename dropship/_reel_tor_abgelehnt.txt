@@ -273,3 +273,4 @@ CJLT1845572-S-Black	2026-12-19	FREMDMARKE: SCACETO
 4FC8570A-4B6B-42AE-AB51-1A2F2359FD17	2026-12-19	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 4 lateinische Woerter (sell, ship, youl, yousel); halbtransparentes Wasserzeichen bei [266, 240, 368, 94] (sell, source, ship); Fremdtext: halbtransparentes Wasserzeichen bei [266, 240, 368, 94
 CJYDYDYD00265-default	2026-12-19	JURY 6.5: Das Video wirkt durch die blasse, unscharfe Qualität und das Labor-Setup im Hintergrund extrem billig und erweckt den Ei
 1537427886444130304	2026-12-19	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 2.1 < 2.5) — Hook-Regel <= 1,3 s verletzt
+1384444899180548096	2026-12-19	FREMDMARKE: DAY WOLF
