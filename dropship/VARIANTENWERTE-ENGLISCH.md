@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 04:35 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 05:52 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **2'442**
-- Optionen mit englischen Werten (Kandidaten): 113
+- Produkte gesehen: **4'835**
+- Optionen mit englischen Werten (Kandidaten): 177
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 238
+- Werte mit unbekanntem Wort (unverändert): 358
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 3
+- übersprungen «kleidungsstueck-im-wert»: 6
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -22,6 +22,7 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** · 6 Sitzungen/30 T — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** · 2 Sitzungen/30 T — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** · 1 Sitzungen/30 T — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
+- `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -104,5 +105,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`european` 18, `code` 18, `⟨satzbau:adjektiv-vor-nomen⟩` 10, `insert` 10, `hat` 9, `blossom` 6, `modelle` 6, `tea` 6, `waist` 6, `zipper` 5, `knopf` 5, `cover` 5, `cherry` 5, `cap` 5, `one` 5, `color` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `three` 4, `pocket` 4, `machine` 4, `4x` 4, `plum` 3, `brushed` 3, `drei` 3, `milk` 3, `handle` 3, `pure` 3, `hut` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `×` 3, `roman` 3, `rod` 3, `rust` 2, `schwarze` 2, `breathable` 2, `coverandpillow` 2, `⟨satzbau:material-vor-farbe⟩` 2, `background` 2, `line` 2, `punch` 2, `legend` 2, `licht` 2, `frosted` 2, `light` 2, `protocol` 2, `four` 2, `ball` 2, `base` 2, `lagen` 2, `pin` 2, `streak` 2, `bag` 2, `makeup` 2, `pinseltasche` 2, `hot` 2, `full` 2
+`european` 18, `code` 18, `⟨satzbau:adjektiv-vor-nomen⟩` 12, `tea` 11, `insert` 10, `hat` 10, `degrees` 8, `rope` 8, `blossom` 7, `hot` 7, `soft` 6, `modelle` 6, `cherry` 6, `waist` 6, `stone` 6, `washed` 6, `color` 5, `zipper` 5, `knopf` 5, `cover` 5, `milk` 5, `cap` 5, `one` 5, `dreistufiger` 4, `gallium` 4, `nitride` 4, `raw` 4, `three` 4, `pocket` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `plum` 3, `grid` 3, `brushed` 3, `drei` 3, `light` 3, `handle` 3, `pure` 3, `hut` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `smoke` 3, `×` 3, `roman` 3, `rod` 3, `fog` 3, `c6color` 3, `skin` 3, `haqing` 3, `ice` 3, `pearl` 3
 
