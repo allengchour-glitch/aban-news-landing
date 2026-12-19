@@ -932,6 +932,30 @@
     "btc": 44772.53515625,
     "eth": 1435.2388916015625
    }
+  },
+  {
+   "stand": "2026-12-18",
+   "zeit": "2026-12-19T10:11:58+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1665,
+   "tokens_aus": 989,
+   "kosten_usd": 0.02644,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Trend klar negativ: −27 % in 30 T., 25 % unter dem 50-Tage-Schnitt, alle Schnitte fallend. Dagegen stehen Angst&Gier bei 10 und ein MVRV von 0,92, also Kurs unter der Kostenbasis – historisch eher Kapitulationszone. Seit dem Crash pendelt der Kurs zwischen 43'000 und 47'600, eine Bodenbildung ist möglich, aber nicht bestätigt. Funding ist mit 0,0027 % je 8 h niedrig, der Markt ist also nicht long-überhitzt. Ich halte die kleine Long-Position von +0,10 und vermeide unnötige Gebühren. Bei hoher Schwankung (84 %) bleibt die Position bewusst klein.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "ETH ist relativ stärker als BTC: +5,5 % am Tag, +4,6 % in 7 T. bei BTC −2,6 %. Der Abstand zum 50-Tage-Schnitt ist mit −14 % deutlich kleiner als bei BTC (−25 %). Der MVRV von 0,81 zeigt eine starke Unterbewertung, das Funding liegt nahe null, also gibt es kaum Long-Überhang. Der Schluss bei 1'515 liegt über der Spanne der letzten Tage (1'360–1'510). Der übergeordnete Abwärtstrend bleibt aber intakt, daher erhöhe ich nur leicht von +0,10 auf +0,15.",
+    "sicherheit": 0.33
+   },
+   "kommentar": "Extreme Angst und MVRV unter 1 sprechen für eine mögliche Erholung, der Abwärtstrend ist aber nicht gebrochen. Deshalb nur kleine Longs mit leichter Übergewichtung von ETH wegen der relativen Stärke. Eine Aufstockung kommt erst in Frage, wenn BTC nachhaltig über etwa 47'600 und ETH über 1'510 schliessen. Fallen die Kurse unter die Tiefs der Spanne (BTC ca. 43'000, ETH ca. 1'330), stelle ich flach.",
+   "kurse": {
+    "btc": 45702.828125,
+    "eth": 1514.7930908203125
+   }
   }
  ]
 }
