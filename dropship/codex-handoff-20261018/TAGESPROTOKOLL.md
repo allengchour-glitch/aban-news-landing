@@ -5367,3 +5367,20 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Nächster Schritt | Auslieferung der fälligen UUIDs und Eingang der Originale prüfen. | Bei unverändertem Material Kaufweg weiterbearbeiten. Erneute Tagesberichte heute vermeiden. |
 
 [LUXESTYLE_R477_MORGEN_20261216]
+
+## 19.12.2026
+
+### 23.58 Uhr Zürich · R478 · [Belege](https://github.com/allengchour-glitch/aban-news-landing/blob/4576146d62708eea300975fc0427ea2d93b7d5f7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261219.md)
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Ads | Google und Meta geprüft, Anzeigenstudio lokal gebaut und getestet. | Zwei Shopping-Tests CHF 11.38, 29 Klicks, Kaufmessung offen. Keine Ads-Änderung. |
+| SEO-KAUFWEG / MERCHANT-CH | [Uhr](https://luxestyle.ch/fr/products/smartwatch-fur-senioren-mit-gps-und-4g-180352?variant=56177791664513) 15516100788609 / 56177791664513 mit Foto, CHF 65.90 und Kaufweg geprüft. Vier FR-Felder ergänzt. | Shop und Merchant FR bestätigt, CH zugelassen. 1 direktes Ziel bleibt 1. SEO-30 weiter 2. GSC blockiert, Vergleich frühestens 27.12. |
+| Metricool | Identitäten, Kalender, Historie, Fehler und Tageskennzahlen geprüft. | Heute 13 bestehende PUBLISHED. 20.–26.12. 98 PENDING. Threads 19.–26.12. offen. 3 ältere YouTube-Kontingentfehler. |
+| Cascade | Originale und Musik geprüft, Schnitt und Texte dokumentiert. | A/B/C und Rechte ausstehend, kein eigener Upload. |
+| FOTOTASSE-CH | Originalskripte bestätigt, DE/FR 325 und 444 ml, Formular mit und ohne Fehler simuliert. | Alle vier bestanden. Printful-Kosten, Kaufsignal und CHF 21 Gesamtrahmen offen. |
+| Konten | Klaviyo, DNS, CJ und Suchdaten geprüft. | Klaviyo Authentisierung fehlt, DNS 4/4 vorhanden. CJ-Zugriff fehlt. Hypd ohne GSC-Auswahl, Windsor gesperrt. |
+| Betrieb | Fortura mit Shopify verglichen, UID-Schreiben gefunden. | #1059 Versand offen. BFS-Brief gemeldet. |
+| Weiter | Nächste Prüfung eingegrenzt. | Fällige UUIDs, Versand und Kaufsignal nachlesen. |
+
+[LUXESTYLE_R478_ABEND_20261219]

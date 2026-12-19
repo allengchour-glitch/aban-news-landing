@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 477,
-  "updatedAt": "2026-12-16T07:30:52Z",
+  "revision": 478,
+  "updatedAt": "2026-12-19T22:58:27Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -92893,5 +92893,107 @@
     },
     "dns": "Vier Einträge bestätigt, Versanddomain aktiv. Keine Änderung.",
     "next": "Fällige UUIDs und Versandbelege abgleichen. Originale und Rechte für Cascade prüfen, sonst SEO-Kaufweg. Keine erneuten Tagesberichte."
+  },
+  "addendum478": {
+    "run": "R478",
+    "date": "2026-12-19",
+    "timeZurich": "23.58",
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/4576146d62708eea300975fc0427ea2d93b7d5f7/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261219.md",
+    "brandId": 6227837,
+    "shopId": "94368563585",
+    "sixChannels": true,
+    "ADS": {
+      "account": "7198263241",
+      "since": "2026-12-17",
+      "partialThrough": "2026-12-19",
+      "campaigns": [
+        {
+          "id": "24637553211",
+          "name": "Bessere Produkte 1712",
+          "status": "ENABLED",
+          "start_date": "2026-12-17",
+          "cost_chf": 10.58,
+          "clicks": 27,
+          "impressions": 2937,
+          "conversions": 0
+        },
+        {
+          "id": "24648692050",
+          "name": "Schmuck 1712",
+          "status": "ENABLED",
+          "start_date": "2026-12-17",
+          "cost_chf": 0.8,
+          "clicks": 2,
+          "impressions": 268,
+          "conversions": 0
+        }
+      ],
+      "purchaseLastReceived": null,
+      "adsChanges": false,
+      "proposal": "Drei exakte Suchbegriffe für Notruf und Sturzerkennung, CHF 1.41, nur nach Freigabe.",
+      "studio": "Offline, 2 Fotos, 3 Formate, keine Werbefreigabe."
+    },
+    "SEO-KAUFWEG": {
+      "url": "https://luxestyle.ch/fr/products/smartwatch-fur-senioren-mit-gps-und-4g-180352?variant=56177791664513",
+      "product": "15516100788609",
+      "variant": "56177791664513",
+      "chf": "65.90",
+      "addedFR": [
+        "title",
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "verified": "Admin, DE/FR mobil, CH-URL und FR-Feed",
+      "targets": [
+        1,
+        1
+      ],
+      "indexNow": "noindex, nicht melden",
+      "SEO-30": "Artikel 1002368401793 DE/FR, 2 direkte Ziele unverändert, Rouge CHF 38.90. Vorliegende Bestätigung offen."
+    },
+    "MERCHANT-CH": {
+      "account": "5797470070",
+      "freeCH": "FR genehmigt, übersetzter Titel und Beschreibung bestätigt",
+      "gscCH": null,
+      "next": "2026-12-27 frühestens, falls Daten ausreichend"
+    },
+    "KAUFZIEL_20261212": "closed R467",
+    "LX1059": "UNFULFILLED, Fortura kein neuer Versandnachweis. Nicht an CJ.",
+    "UID": "Brief vom 16.12. gemeldet.",
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-19",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1",
+      "comparison": "Projektor 12.12. 126 Views, 1 Speicherung, 3.759 s. Wimpern 13.12. 1171 Views, 0 Speicherungen, 3.584 s. Kein Impressionsvergleich.",
+      "oneChange": "Einstiegsfrage Was hält den Tropfen?",
+      "review": "Offen, frühestens 72 h nach bestätigter Veröffentlichung im Tagesabruf."
+    },
+    "calendar": {
+      "todayPublished": 13,
+      "pending20to26": 98,
+      "threadsOpen": "19.–26.12.",
+      "youtubeQuotaErrors": [
+        "2098913545389624519",
+        "7446439976399029422",
+        "7125821336540038478"
+      ],
+      "newPosts": false
+    },
+    "master": "luxe_cascade_creolen_20261122 · A/B/C und Rechte offen. Kein Export.",
+    "FOTOTASSE-CH": "DE/FR zweimal zwei Grössen bestanden, Printful-Kosten und Tracking offen, kein Start.",
+    "CJ-EU": "Zugang unbekannt, kein Abruf",
+    "klaviyo": "Zweimal UNAUTHORIZED, DNS 4/4 öffentlich bestätigt",
+    "dailyReads": [
+      "Metricool",
+      "Google Ads",
+      "Meta",
+      "FOTOTASSE-CH",
+      "Klaviyo Versuch",
+      "Merchant",
+      "Search Console Versuch",
+      "CJ-EU Zugang"
+    ],
+    "next": "Auslieferung, Fortura und Google-Kaufsignal prüfen. Keine zweite Tagesabfrage."
   }
 }
