@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T13:18Z",
+ "stand": "2026-12-19T09:30Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
@@ -67,7 +67,7 @@
    "profile": [
     "General profile"
    ],
-   "anzahl": 63450
+   "anzahl": 63940
   }
  },
  "ch_lager_im_asien_profil": false,
@@ -75,7 +75,7 @@
   "befunde": [],
   "md5": {
    "templates/cart.json": "0f2b7425db0f991a16e82a341b4b951e",
-   "templates/product.json": "221f6610fc934f16f62174de801f3e03"
+   "templates/product.json": "421a87168d8971dfafdf35da2071d9b8"
   }
  },
  "zusage_ch_lager": {
