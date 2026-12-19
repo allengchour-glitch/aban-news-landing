@@ -535,10 +535,12 @@
   "karussell-20261226T2015": {
    "basis_utc": "2026-12-26T20:15:00Z",
    "format": "karussell",
+   "letzter_versuch": "2026-12-19T20:18:02Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-19T20:18:02Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-26T20:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261019T1240": {
    "basis_utc": "2026-10-19T12:40:00Z",
@@ -2378,10 +2380,22 @@
   "reel_igfb-20261226T1915": {
    "basis_utc": "2026-12-26T19:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "pilz-tischlampe-mit-warmem-led-licht-261888",
+   "handles": [
+    "pid:16745040281991",
+    "pilz-tischlampe-mit-warmem-led-licht",
+    "pilz-tischlampe-mit-warmem-led-licht-261888"
+   ],
+   "letzter_versuch": "2026-12-19T20:17:45Z",
+   "mc_ids": [
+    476276616,
+    476276620
+   ],
+   "reserviert_um": "2026-12-19T20:17:45Z",
+   "status": "geplant",
    "termin_utc": "2026-12-26T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
@@ -3559,10 +3573,20 @@
   "tiktok-20261226T1905": {
    "basis_utc": "2026-12-26T19:05:00Z",
    "format": "tiktok",
+   "grund": "",
+   "handle": "geister-silikon-nachttischlampe-mit-touch-bedi-603800",
+   "handles": [
+    "geister-silikon-nachttischlampe-mit-touch-bedi",
+    "geister-silikon-nachttischlampe-mit-touch-bedi-603800",
+    "pid:16741846253959",
+    "pid:2408150326541603800"
+   ],
    "letzter_versuch": "2026-12-19T20:17:16Z",
-   "mc_ids": [],
+   "mc_ids": [
+    476276312
+   ],
    "reserviert_um": "2026-12-19T20:17:16Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-26T19:05:00Z",
    "versuche": 1
   },
@@ -4180,6 +4204,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-19T20:17:16Z",
+ "stand": "2026-12-19T20:18:02Z",
  "version": 1
 }

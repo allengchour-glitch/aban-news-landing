@@ -1390,3 +1390,9 @@ pid:15508423508353
 slug:anti-rutsch-tpe-yogamatte-mit-trageschlaufe
 pid:16816463610247
 slug:dreiteiliges-gestricktes-hut-und-schalset
+pid:2408150326541603800
+pid:16741846253959
+slug:geister-silikon-nachttischlampe-mit-touch-bedi
+name:pilztischlampemitwarmemledlicht
+pid:16745040281991
+slug:pilz-tischlampe-mit-warmem-led-licht
