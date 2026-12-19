@@ -47,3 +47,6 @@ Uhren-Test 1205: CHF 6.09 · 13 Klicks · 1'474 Impr. · 0 Conv. · Bessere Prod
 - Bessere Produkte 1712: CHF 3.64 · 9 Klicks · 634 Impr. · 0 Conv. (davor 0.36/1/91).
 - Schmuck 1712: CHF 0.80 · 2 Klicks · 100 Impr. · 0 Conv. (davor 0/0/24).
 - Stoppregel (≥ CHF 30 neue Kosten ohne Kauf, Produkt ≥ CHF 8 ohne Warenkorb): nicht erreicht. Kein Pause-Entwurf. Naechste Kontrolle in 8 h.
+
+## Lauf 19.12. 09:46 UTC (GAQL seit 17.12.)
+Uhren-Test 1205: CHF 13.60 · 29 Klicks · 2'228 Impr. · 0 Conv. (Tagesbudget CHF 20 laut Betreiber-App). Bessere Produkte 1712: CHF 3.80 · 10 · 936 · 0. Schmuck 1712: CHF 0.80 · 2 · 131 · 0. Stopp-Regel (≥ CHF 30 NEUE Kosten seit 17.12. ohne Kauf) nicht erreicht, kein Pause-Entwurf. Gesamttest Uhren seit 05.12.: CHF 58.56/125 Klicks/0 Käufe (Ende-Bericht in ADS-TESTS-0512.md); Betreiber-Frage «pausiere Google / weiter» offen. Nächster Lauf 19.12. 17:47 UTC.

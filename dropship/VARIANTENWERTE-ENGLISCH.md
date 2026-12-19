@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 09:44 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 09:46 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **55'851**
-- Optionen mit englischen Werten (Kandidaten): 1'447
+- Produkte gesehen: **57'046**
+- Optionen mit englischen Werten (Kandidaten): 1'554
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'015
+- Werte mit unbekanntem Wort (unverändert): 4'516
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 32
+- übersprungen «kleidungsstueck-im-wert»: 43
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -30,6 +30,13 @@
 - `16603331658119` [Farbe] **Lange Steppweste mit Kapuze** — jacke, weste: Schwarz Vest Jacket | Khaki Cotton Jacket Vest Jacke | Braun Cotton Jacke Vest Jacke
 - `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
 - `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
+- `16745754001799` [Farbe] **Baumwoll-Set mit T-Shirt und Hose** — hose, overall · Titel nennt Set: Beige Romper | Dark pink romper | Weiss short sleeve | Pink short sleeve | Weiss shorts | Pink shorts
+- `16751065334151` [Farbe] **Kinderpullover Langarm, einfarbig, koreanisch** — jacke: Apricot-Hose | Apricot-Jacket
+- `16751872967047` [Farbe] **Einarmiges Strickkleid mit langen Ärmeln** — rock: Aprikose | Weiss | Schwarz | Blau | Rot | Skirt white | Grün
+- `16752304456071` [Farbe] **Baby-Pyjama aus 95 % Baumwolle für Herbst & Winter** — hose, kleid: Long sleeve-80 86 | Long sleeve-68 74 | Dress-140 146 | Fart clothes-92 98 | Leggings-68 74 | Leggings-128 134 | Long sleeve-128 134 | Dress-116 122
+- `16755229000071` [Farbe] **Bestickter Baby-Overall für Herbst und Winter** — jacke, overall: Romper | Coat | Rompers and coats
+- `16755839172999` [Farbe] **Baby-Strickpullover mit Rundhalsausschnitt** — hose, oberteil: Braun | Cremeweiss | Blau | Off white shirt | Pink shirt | Weiss leggings | Blau leggings | Pink leggings
+- `16759006396807` [Farbe] **Baumwoll-Overall für Jungen – kurz, dünn** — oberteil, overall: Suit Romper Bib | Suit Striped Romper Overalls | Suit Striped Shirt Overalls
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -127,5 +134,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 118, `inner` 95, `french` 84, `core` 75, `elegant` 74, `size` 71, `high` 68, `light` 65, `one` 61, `cherry` 55, `carbon` 48, `four` 46, `⟨satzbau:nomen-nomen⟩` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `lotus` 41, `powder` 38, `basic` 38, `chain` 37, `⟨satzbau:nomen-vor-farbe⟩` 37, `color` 34, `avocado` 34, `×` 33, `space` 33, `tc` 31, `of` 30, `end` 30, `li` 30, `blossom` 28, `bicolor` 28, `diamond` 27, `tea` 26, `opp` 26, `gel` 26, `stickers` 26, `two` 25, `water` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `star` 23, `eyelashes` 23, `three` 22, `european` 22, `cool` 22, `⟨satzbau:menge-vor-nomen⟩` 22, `code` 21, `love` 21, `sky` 21, `inside` 21, `milk` 20, `no` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `2er` 20, `oxford` 20, `cover` 19, `waist` 19, `the` 19
+`⟨satzbau:adjektiv-vor-nomen⟩` 119, `inner` 95, `french` 84, `light` 82, `core` 75, `elegant` 74, `size` 71, `high` 68, `one` 66, `opp` 66, `of` 56, `cherry` 55, `four` 49, `color` 48, `carbon` 48, `⟨satzbau:nomen-vor-farbe⟩` 47, `⟨satzbau:nomen-nomen⟩` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `powder` 43, `shell` 43, `lotus` 41, `avocado` 38, `chain` 38, `basic` 38, `code` 37, `bear` 37, `full` 35, `star` 35, `×` 33, `to` 33, `space` 33, `three` 32, `tc` 31, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `li` 30, `blossom` 28, `two` 28, `diamond` 28, `bicolor` 28, `about` 28, `water` 27, `old` 27, `tea` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `⟨satzbau:material-vor-farbe⟩` 23, `eyelashes` 23, `european` 22, `cool` 22, `sky` 22, `rabbit` 22, `milk` 21, `love` 21, `inside` 21, `no` 20, `the` 20
 
