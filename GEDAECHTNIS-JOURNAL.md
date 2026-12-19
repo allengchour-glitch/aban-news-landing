@@ -255,6 +255,8 @@ Empfehlung «bis zur BAZL-Antwort auslisten» abgelehnt, Entscheid und Risiko li
 ## 2026-12-19 ~20:30 UTC · Verbesserungsrunde 20:25: Social gesund, keine neue Klasse
 Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. GEMESSEN: Reels `ready` 29 (≥5), Autopilot 20:18 «3 Slots gefüllt, VORLAUF 84 Slots bis 26.12.», Karussell geplant, TikTok-Musik 5/5 ok, kein Traceback in /tmp/*.log, Erinnerungen-Sonde ok (16:25). Nichts zu beheben.
 
+## 2026-12-19 · 🔄 Runde 20:31 UTC (Weiter verbessern): 4 offen (#1059/#1062/#1067/#1068, #1062 8 T unversandt, CJ gefragt), CJ-Guthaben $121.75, nichts zu zahlen, keine Disputes, Zoho keine neuen Mails; TikTok-Test 17.30 CHF/191 Klicks/0 Käufe (Stopp-Regel CHF 30 nicht erreicht). Nichts für den Betreiber.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
