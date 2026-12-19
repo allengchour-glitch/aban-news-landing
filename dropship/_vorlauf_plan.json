@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-19T11:38:40Z",
+ "pruefer_stand": "2026-12-19T13:47:08Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -1680,6 +1680,24 @@
    "reserviert_um": "2026-12-18T21:46:02Z",
    "status": "geplant",
    "termin_utc": "2026-12-25T20:50:00Z",
+   "versuche": 1
+  },
+  "pin-20261226T1340": {
+   "basis_utc": "2026-12-26T13:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "mechanische-tastatur-in-rosa-mit-104-tasten-edb350",
+    "pid:16816157393287"
+   ],
+   "letzter_versuch": "2026-12-19T13:45:47Z",
+   "mc_ids": [
+    475886852
+   ],
+   "reserviert_um": "2026-12-19T13:45:47Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-26T13:40:00Z",
    "versuche": 1
   },
   "reel_igfb-20261019T1015": {
@@ -4081,6 +4099,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-19T13:35:57Z",
+ "stand": "2026-12-19T13:47:08Z",
  "version": 1
 }

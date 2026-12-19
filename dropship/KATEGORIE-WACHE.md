@@ -1,20 +1,20 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-19T12:53Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-19T13:49Z
 
-Aktive gescannt: 49 · ohne Kategorie: 49 · heute gesetzt: 30 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
+Aktive gescannt: 63 · ohne Kategorie: 63 · heute gesetzt: 39 (SCHARF, CAP 1500) · danach offen: 24 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Büro & Home Office: 17
+- Büro & Home Office: 22
 - Trend-Produkt: 2
 
 ## Beispiele (heute gesetzt)
 
-- elektrische-sitz-und-ruckenauflage-mit-heizung-621700 · Wohnen & Deko → Home & Garden > Decor
-- mechanisches-tastatur-set-mit-usb-anschluss-030080 · Büro & Home Office → Electronics > Electronics Accessories > Computer Components > Input Devices > Keyboards
-- schutzhulle-fur-airpods-pro-3-aus-holz-857728 · Büro & Home Office → Electronics > Audio
-- buntstifte-set-in-blechdose-e8f2a2 · Büro & Home Office → Office Supplies > Office Instruments > Writing & Drawing Instruments > Pens & Pencils > Pencils > Art Pencils
-- haftnotizen-im-lidschatten-design-210-blatt-781824 · Büro & Home Office → Office Supplies > General Office Supplies > Paper Products > Sticky Notes
+- usb-konferenzaufzeichnungsstift-gold-grau-dc21b2 · Büro & Home Office → Electronics
+- drahtlose-bluetooth-maus-3-tasten-1200-dpi-074689 · Büro & Home Office → Electronics > Electronics Accessories > Computer Components > Input Devices > Mice & Trackballs
+- federmappchen-aus-baumwolle-und-leinen-126016 · Büro & Home Office → Office Supplies > Filing & Organization > Pen & Pencil Cases
+- tagebuch-mit-schloss-471a7b · Büro & Home Office → Office Supplies > General Office Supplies > Paper Products > Notebooks & Notepads
+- digitales-notizbuch-mit-audioaufnahme-8b592b · Büro & Home Office → Office Supplies > General Office Supplies > Paper Products > Notebooks & Notepads
 

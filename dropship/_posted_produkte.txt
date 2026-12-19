@@ -1381,3 +1381,5 @@ slug:faltbarer-taschenrechner-mit-schreibfeld
 pid:1753345720804978688
 pid:16741763187079
 slug:diy-resin-nachtlicht-mit-bluetooth-lautspreche
+pid:16816157393287
+slug:mechanische-tastatur-in-rosa-mit-104-tasten-edb350
