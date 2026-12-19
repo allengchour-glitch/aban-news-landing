@@ -1,4 +1,4 @@
-# Feinkategorie (automatisch, 2026-12-19 05:49 UTC)
+# Feinkategorie (automatisch, 2026-12-19 08:01 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
@@ -7,19 +7,18 @@ Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 | gleich | 42517 |
 | shopify-feiner | 18644 |
 | anderer-zweig | 2114 |
-| rueckfall-grob | 1278 |
+| rueckfall-grob | 1320 |
 | kein-google | 1099 |
 | ohne-kategorie | 91 |
-| verfeinern | 42 |
 | titelprobe-nein | 24 |
 | kreuz | 13 |
 | schon-im-ledger | 13 |
 | keine-zuordnung | 1 |
-| **geschrieben** | 42 (Fehler 0) |
+| verfeinern | 0 |
+| **geschrieben** | 0 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
-- 42 → Exercise & Fitness
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
