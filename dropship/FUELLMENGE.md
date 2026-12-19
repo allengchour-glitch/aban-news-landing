@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-18 08:36 UTC
+# Füllmenge fehlt — Stand 2026-12-19 12:26 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 184 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 186 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 1 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -8,7 +8,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 |---|---|---|---|
 | [Kühlendes Gel mit Pflanzenextrakten](https://luxestyle.ch/products/kuhlendes-gel-mit-pflanzenextrakten-604500) | 50 ml | Vorschlag — sichten | 50 @ d1c8ff1d-6c86-49b1-b4ee-60e040e0f0d3.jpg; 50 @ 29e06320-c409-4a47-8431-e1d00c98dc60.jpg; 50 @ eace5441-3694-41ab-a12f-96842a3de8ca.jpg; 50 @ 9f33a78a-9764- |
 | [WNP 3 Hyaluronsäure Serum Ultra-Hydrating Vials](https://luxestyle.ch/products/wnp-3-hyaluronsaure-serum-ultra-hydrating-vial-606800) | 5 ml | Vorschlag — sichten | 5 @ 46e26515-4ba9-48b0-b1b2-2c6424632e9e_trans.jpg |
-| [Straffendes Serum & Feuchtigkeitscreme Set](https://luxestyle.ch/products/straffendes-serum-feuchtigkeitscreme-set-604900) | 30 ml | Vorschlag — sichten | 30 30 1.01 1.01 @ 29d78e6d-757f-4af4-8197-e50df6680ff2.jpg |
 | [Retinol-Creme für feuchtigkeitsspendende Pflege](https://luxestyle.ch/products/retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27) | 50 ml | Vorschlag — sichten | 50 @ 859901046406.jpg |
 | [Mitesser-Set mit Nasenliquid und Serum](https://luxestyle.ch/products/mitesser-set-mit-nasenliquid-und-serum-4e553a) | 17 ml | Vorschlag — sichten | 17 0.6 @ 3717136623255.jpg |
 | [Rotierbare EMS-Wärme-Augencreme-Therapie-Instrument](https://luxestyle.ch/products/rotierbare-ems-warme-augencreme-therapie-instr-863680) | 42 g | Vorschlag — sichten | nur Nettogewicht auf der Verpackung |
@@ -33,7 +32,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [2-in-1 Gesichtsreiniger & Zahnschutz](https://luxestyle.ch/products/2-in-1-gesichtsreiniger-zahnschutz-103232) | — | nichts lesbar |  |
 | [Gesichtsreiniger mit Massagefunktion](https://luxestyle.ch/products/gesichtsreiniger-mit-massagefunktion-097984) | — | nichts lesbar |  |
 | [Gesichtsreiniger für Mitesser](https://luxestyle.ch/products/gesichtsreiniger-fur-mitesser-486784) | — | nichts lesbar |  |
-| [Langanhaltender Parfum Balsam für Damen](https://luxestyle.ch/products/langanhaltender-parfum-balsam-fur-damen-653633) | — | nichts lesbar |  |
 | [Goldblatt-Farbwechselnde Feuchtigkeitslippenbalsam](https://luxestyle.ch/products/goldblatt-farbwechselnde-feuchtigkeitslippenba-626177) | — | nichts lesbar |  |
 | [Vitamin C Gesichtsreiniger DR](https://luxestyle.ch/products/vitamin-c-gesichtsreiniger-dr-213250) | — | nichts lesbar |  |
 | [24k Anti-Aging-Serum](https://luxestyle.ch/products/24k-anti-aging-serum-710722) | — | nichts lesbar |  |
@@ -190,3 +188,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Himalaya Salz Körperpeeling Creme](https://luxestyle.ch/products/himalaya-salz-korperpeeling-creme-617000) | — | nichts lesbar |  |
 | [Kurkuma-Hautpflegeset mit Creme und Schaber](https://luxestyle.ch/products/kurkuma-hautpflegeset-mit-creme-und-schaber-779264) | — | nichts lesbar |  |
 | [Elektrischer Make-up-Pinselreiniger mit Schnelltrocknung](https://luxestyle.ch/products/elektrischer-make-up-pinselreiniger-mit-schnel-0922c5) | — | nichts lesbar |  |
+| [Elektrischer Zahnreiniger und Zahnpolierer](https://luxestyle.ch/products/elektrischer-zahnreiniger-und-zahnpolierer-213184) | — | nichts lesbar |  |
+| [Gesichtscreme mit Vitamin E und Avocado](https://luxestyle.ch/products/gesichtscreme-mit-vitamin-e-und-avocado-dae47f) | — | nichts lesbar |  |
+| [Haargel für das Haarstyling](https://luxestyle.ch/products/haargel-fur-das-haarstyling-7fe339) | — | nichts lesbar |  |
+| [Eyebrow Enhancer Serum für vollere Augenbrauen](https://luxestyle.ch/products/eyebrow-enhancer-serum-fur-vollere-augenbrauen-75fa26) | 3 ml | sicher (ml+oz) · geschrieben | 3 0.1 @ 4066996096361.jpg; 3 0.1 @ 7821181137975.jpg |
