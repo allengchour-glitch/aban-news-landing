@@ -868,3 +868,4 @@
 2026-12-19T08:33:31.142Z	luxe-epic-hero.wav	7.83	allgemein	cjreel-CJJJJTJT10054-Black	stimme:nein	anteil		ab:A
 2026-12-19T09:44:57.368Z	luxe-epic-sport.wav	21.28	allgemein	cjreel-CJJJJTCF00274-Gray	stimme:nein	anteil		ab:B
 2026-12-19T09:46:58.787Z	luxe-epic-winter.wav	39.42	allgemein	cjreel-1693456078568173568	stimme:nein	anteil		ab:B
+2026-12-19T09:48:43.437Z	luxe-epic-anime.wav	2.02	kinder	cjreel-CJJT101549601AZ	stimme:nein	anteil		ab:B
