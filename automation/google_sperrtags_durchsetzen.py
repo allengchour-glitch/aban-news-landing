@@ -266,6 +266,49 @@ def feuerzeug_kandidaten():
     return raus
 
 
+def rauch_kandidaten():
+    """19.12.2026 (dropship/TABAK-LUECKE-1912.md): Rauchzubehör nach TITEL (gs.ist_rauchzubehoer: Kräutermühle, Grinder, Pfeife,
+    Shisha, Aschenbecher …) im Google- ODER einem Werbekanal ohne Tag «smoke-zubehoer». Merchant meldete «Vierteilige Kräutermühle»
+    und «Tabakpfeife» als tobacco_policy_violation; kein Wächter kannte die Mühle. Titelsuche = Wortanfang, darum zusätzlich der
+    Voll-Export; jeder Treffer wird LIVE gegengeprüft."""
+    kanaele = [GOOGLE] + list(WERBUNG.values())
+    raus, gesehen, ids = [], set(), []
+    suche = "title:kräuter* OR title:tabak* OR title:grinder* OR title:shisha* OR title:bong* OR title:aschenbecher* OR title:herb*"
+    nach = None
+    while True:
+        d = gql("""query($q:String,$n:String){products(first:100,after:$n,query:$q){pageInfo{hasNextPage endCursor}
+          nodes{id title productType}}}""", {"q": "status:active AND (" + suche + ")", "n": nach})
+        p = d["data"]["products"]
+        ids += [x["id"] for x in p["nodes"] if gs.ist_rauchzubehoer(x["title"], x.get("productType") or "")]
+        if not p["pageInfo"]["hasNextPage"]:
+            break
+        nach = p["pageInfo"]["endCursor"]
+    exp = os.environ.get("EXPORT", "/tmp/export.jsonl")
+    if os.path.exists(exp) and time.time() - os.path.getmtime(exp) < 30 * 3600:
+        for zeile in open(exp, encoding="utf-8"):
+            try:
+                x = json.loads(zeile)
+            except Exception:
+                continue
+            if x.get("status") == "ACTIVE" and gs.ist_rauchzubehoer(x.get("title") or "", x.get("productType") or ""):
+                ids.append(x["id"])
+    else:
+        print(f"⚠️ Export fehlt/zu alt ({exp}) — Rauchzubehör nur über die Titelsuche (Wortanfang)")
+    for pid in dict.fromkeys(ids):
+        if pid in gesehen:
+            continue
+        gesehen.add(pid)
+        q = "query($id:ID!" + "".join(f",$k{i}:ID!" for i in range(len(kanaele))) + "){product(id:$id){id handle title tags productType status " + \
+            " ".join(f"p{i}:publishedOnPublication(publicationId:$k{i})" for i in range(len(kanaele))) + "}}"
+        v = {"id": pid, **{f"k{i}": k for i, k in enumerate(kanaele)}}
+        lp = ((gql(q, v).get("data") or {}).get("product")) or {}
+        if (lp.get("status") == "ACTIVE" and gs.ist_rauchzubehoer(lp["title"], lp.get("productType") or "")
+                and "smoke-zubehoer" not in {t.lower() for t in lp["tags"]}
+                and any(lp.get(f"p{i}") for i in range(len(kanaele)))):
+            raus.append(lp)
+    return raus
+
+
 DESINFEKTION_LEDGER = "dropship/_desinfektion_getaggt.tsv"
 
 
@@ -390,6 +433,12 @@ def main():
         for t, e in f2:
             print(f"  FEHLER Feuerzeug: «{t}» erwartet {e}")
         print(f"FERTIG: {n2} Feuerzeug-Kanarien, {len(f2)} Fehler")
+        n5, f5 = gs.rauch_kanarien()
+        for t, e in f5:
+            print(f"  FEHLER Rauchzubehör: «{t}» erwartet {e}")
+        print(f"FERTIG: {n5} Rauchzubehör-Kanarien, {len(f5)} Fehler")
+        if f5:
+            sys.exit(1)
         n, f = gs.kostuem_kanarien()
         for t, ty, e in f:
             print(f"  FEHLER: «{t}» ({ty}) erwartet {e}")
@@ -432,6 +481,24 @@ def main():
             if ta.get("userErrors") or d.get("errors") or not d.get("data"):
                 print(f"    ⚠️ Tag nicht gesetzt: {ta.get('userErrors') or str(d.get('errors'))[:160]}")
         if fz and not DRY:
+            time.sleep(20)
+    # Rauchzubehör nach Titel (19.12.2026): Tags «raucher» + «smoke-zubehoer» → unten raus aus Google + allen Werbekanälen.
+    n5, f5 = gs.rauch_kanarien()
+    if f5:
+        print(f"⚠️ Rauchzubehör-Kanarien: {len(f5)} von {n5} falsch — Rauchzubehör-Regel übersprungen")
+    else:
+        rz = rauch_kandidaten()
+        print(f"Rauchzubehör-Regel: {len(rz)} ohne smoke-zubehoer in Google/Werbekanälen")
+        for p in rz:
+            print(f"  + raucher, smoke-zubehoer (Rauchzubehör) | {p['title'][:70]}")
+            if DRY:
+                continue
+            d = gql("mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}",
+                    {"id": p["id"], "t": ["raucher", "smoke-zubehoer"]})
+            ta = (d.get("data") or {}).get("tagsAdd") or {}
+            if ta.get("userErrors") or d.get("errors") or not d.get("data"):
+                print(f"    ⚠️ Tag nicht gesetzt: {ta.get('userErrors') or str(d.get('errors'))[:160]}")
+        if rz and not DRY:
             time.sleep(20)
     # Heil-Schmuck (13.10.2026): Tags «nicht-bewerben» + «heilschmuck» → unten raus aus Google + allen Werbekanälen.
     # Altwerte-Ledger (Tags und Kanäle VORHER) = Rückweg: tagsRemove [nicht-bewerben, heilschmuck] + publishablePublish.

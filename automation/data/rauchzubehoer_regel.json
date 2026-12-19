@@ -1,0 +1,322 @@
+{
+ "_": "Rauchzubehör nach Titel/Typ (19.12.2026, dropship/TABAK-LUECKE-1912.md) — EINE Regel für google_sperrliste.ist_rauchzubehoer (ist_heikel, google_titel_reparatur.RAUCH, Durchsetzer) und den Importer-Zwilling rauchzubehoer.mjs (cj_sku_import/cj_category_fill/cj_trending_import). Alle Ausdrücke laufen auf KLEINGESCHRIEBENEM Text; Wortgrenzen ausgeschrieben ((?<![a-z0-9äöüß]) … (?![a-z0-9äöüß])), kein \\\\b/\\\\w (JS ASCII, Python Unicode). `nicht` an irgendeiner Stelle des Titels → nie (Küchenwörter: Gewürz, Pfeffer, Salz, Kaffee, Küche, Kochen, Mixer, Entsafter, Smoothie, Seife). Bewusst eng: «Drehmaschine» nur als Zigaretten-/Tabak-/Stopfmaschine (sonst Drehbank). Eine «Kräutermühle» mit Küchenwort im Titel gilt als Küchenartikel — Annahme, nicht Gewissheit (siehe Bericht). Entschieden wird am Titel + Typ, nie am Beschreibungstext. Gleichlauf py=js: automation/rauchzubehoer_gleichlauf_test.mjs. Kanarien: [titel, typ, erwartet]. Kräuter-/Tabak-Grinder deckt das allein stehende «grinder» ab (die frühere eigene Alternative war nie allein entscheidend und ist entfallen).",
+ "treffer": "aschenbecher|spiral-? ?pipe|pipe-? ?atomizer|kräuter-?pfeife|tabak-?pfeife|wasserpfeife|(?<![a-z0-9äöüß])shisha|(?<![a-z0-9äöüß])hookah|(?<![a-z0-9äöüß])bongs?(?![a-z0-9äöüß])|kräuter-?vaporizer|kräuter-?verdampfer|(?:zigaretten|tabak|stopf)-? ?(?:dreh)?maschine|rolling-? ?papers?|rolling-? ?tray|drehpapier|zigarettenpapier|drehunterlage|longpapers?|filter-?tips|zigarren-?(?:anzünder|kasten|etui|schneider|hygrometer|humidor|abschneider|tasche|halter)|humidor|kr(?:ä|ae)uter-?m(?:ü|ue)hle|tabak-?m(?:ü|ue)hle|herb-? ?(?:grinder|crusher|mill)|(?<![a-z0-9äöüß])grinder(?![a-z0-9äöüß])",
+ "nicht": "gew(?:ü|ue)rz|pfeffer|salz|kaffee|k(?:ü|ue)che|kochen|mixer|entsafter|smoothie|seife",
+ "kanarien": [
+  [
+   "Vierteilige Kräutermühle aus Aluminium",
+   "Büro & Home Office",
+   true
+  ],
+  [
+   "Vierteilige Kraeutermuehle aus Aluminium",
+   "",
+   true
+  ],
+  [
+   "Aluminium-Tabakmühle 4-teilig 50 mm",
+   "",
+   true
+  ],
+  [
+   "Herb Grinder 4-teilig Zink",
+   "",
+   true
+  ],
+  [
+   "Zinc-Alloy-Grinder",
+   "Raucherzubehör",
+   true
+  ],
+  [
+   "Kräuter-Tabak-Grinder mit Box",
+   "",
+   true
+  ],
+  [
+   "Tabakpfeife mit Windschutzfunktion",
+   "",
+   true
+  ],
+  [
+   "Kräuterpfeife aus Holz",
+   "",
+   true
+  ],
+  [
+   "Spiral Pipe Atomizer für trockene Kräuter",
+   "",
+   true
+  ],
+  [
+   "Glas Pipe Atomizer",
+   "",
+   true
+  ],
+  [
+   "Runder Aschenbecher aus Keramik",
+   "",
+   true
+  ],
+  [
+   "Wasserpfeife aus Glas",
+   "",
+   true
+  ],
+  [
+   "Mini Shisha Set",
+   "",
+   true
+  ],
+  [
+   "Hookah Schlauch Set",
+   "",
+   true
+  ],
+  [
+   "Glas-Bong 30 cm",
+   "",
+   true
+  ],
+  [
+   "Kräuter-Vaporizer tragbar",
+   "",
+   true
+  ],
+  [
+   "Kräuter-Verdampfer Pen",
+   "",
+   true
+  ],
+  [
+   "Zigaretten-Drehmaschine aus Kunststoff",
+   "",
+   true
+  ],
+  [
+   "Rolling Papers Set",
+   "",
+   true
+  ],
+  [
+   "Rolling Tray aus Metall",
+   "",
+   true
+  ],
+  [
+   "Drehpapier Set 50 Stück",
+   "",
+   true
+  ],
+  [
+   "Zigarettenpapier King Size",
+   "",
+   true
+  ],
+  [
+   "Drehunterlage aus Filz",
+   "",
+   true
+  ],
+  [
+   "Longpapers Box",
+   "",
+   true
+  ],
+  [
+   "Filter-Tips 100 Stück",
+   "",
+   true
+  ],
+  [
+   "Kompakter Zigarrenkasten",
+   "",
+   true
+  ],
+  [
+   "Elektronisches Zigarren-Hygrometer",
+   "",
+   true
+  ],
+  [
+   "Humidor aus Zedernholz",
+   "",
+   true
+  ],
+  [
+   "Kräutermühle mit Gewürz-Aufsatz",
+   "",
+   false
+  ],
+  [
+   "Kräutermühle mit Pfeffer-Mahlwerk",
+   "",
+   false
+  ],
+  [
+   "Kräutermühle mit Salz-Aufsatz",
+   "",
+   false
+  ],
+  [
+   "Kräutermühle und Kaffee-Aufsatz",
+   "",
+   false
+  ],
+  [
+   "Kräutermühle für Küchenkräuter",
+   "",
+   false
+  ],
+  [
+   "Kräutermühle zum Kochen",
+   "",
+   false
+  ],
+  [
+   "Mixer Grinder Set",
+   "",
+   false
+  ],
+  [
+   "Entsafter Grinder Set",
+   "",
+   false
+  ],
+  [
+   "Smoothie Grinder Set",
+   "",
+   false
+  ],
+  [
+   "Seifen Grinder Set",
+   "",
+   false
+  ],
+  [
+   "Dubongs Stoffbeutel",
+   "",
+   false
+  ],
+  [
+   "Bongart Herrenhemd",
+   "",
+   false
+  ],
+  [
+   "Eisgrinder Maschine",
+   "",
+   false
+  ],
+  [
+   "Grinderella Kinderbuch",
+   "",
+   false
+  ],
+  [
+   "Heishisha Tee",
+   "",
+   false
+  ],
+  [
+   "Ahookah Dekoration",
+   "",
+   false
+  ],
+  [
+   "Mini-Drehmaschine für Holz und Metall",
+   "",
+   false
+  ],
+  [
+   "Gewürzmühle aus Keramik",
+   "",
+   false
+  ],
+  [
+   "Pfeffermühle elektrisch mit LED",
+   "",
+   false
+  ],
+  [
+   "Kaffeemühle manuell aus Edelstahl",
+   "",
+   false
+  ],
+  [
+   "Kräutertee-Set mit Glaskanne",
+   "",
+   false
+  ],
+  [
+   "Gewürz- und Kräutermühle für die Küche",
+   "",
+   false
+  ],
+  [
+   "Elektrische Kräuter- und Kaffeemühle",
+   "",
+   false
+  ],
+  [
+   "Multifunktionaler Mixer, Entsafter & Grinder",
+   "",
+   false
+  ],
+  [
+   "Seifengrinder · Weiss",
+   "",
+   false
+  ],
+  [
+   "Kräutergarten-Set für die Fensterbank",
+   "",
+   false
+  ],
+  [
+   "Bongo-Trommel für Kinder",
+   "",
+   false
+  ],
+  [
+   "Trillerpfeife aus Metall",
+   "",
+   false
+  ],
+  [
+   "Chameleon Smoke Pipe Labret Nagel-Set",
+   "",
+   false
+  ],
+  [
+   "Rauchmelder mit Funk",
+   "",
+   false
+  ],
+  [
+   "Auto-Zigarettenanzünder mit USB & Type-C",
+   "",
+   false
+  ],
+  [
+   "Rolling Ball Katzenspielzeug",
+   "",
+   false
+  ],
+  [
+   "Leichter Daunenmantel für Damen",
+   "",
+   false
+  ],
+  [
+   "Spiral Pipe Set für Kräuter",
+   "",
+   true
+  ],
+  [
+   "Herb Crusher aus Metall",
+   "",
+   true
+  ]
+ ]
+}

@@ -47,6 +47,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
 // 14.10.2026: Schusswaffen-Zubehör (Tag «waffe-pruefen») nur in Onlineshop + Shop — nie Google, TikTok, FB/IG, Pinterest.
 // Regel: data/schusswaffen_zubehoer_regel.json (= google_sperrliste.ist_schusswaffen_zubehoer, Bestand-Wächter).
 import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
+import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
 // 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json). Kanal-Liste: cj_publish.pubsNurLaden().
 const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
   sgql, tok, pid,
@@ -480,11 +481,14 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // 🎯 14.10.2026: Schusswaffen-Zubehör (Zielfernrohr-Montage, Holster, Zweibein, Gewehrriemen …) — Tag «waffe-pruefen»,
   // unten nur Onlineshop + Shop. Titel + deutscher Text (nur als Kontext) + englischer CJ-Name.
   const waffeZub = istSchusswaffenZubehoer(title, '', [], g.html, d.productNameEn || '');
+  // 🚬 19.12.2026: Rauchzubehör nach TITEL (Tabak-Policy bei Google/Meta/TikTok): Tags raucher + smoke-zubehoer, unten nur Onlineshop + Shop.
+  const rauch = istRauchzubehoer(title);
   const slug = title.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 46) + '-' + String(pid).slice(-6);
   const tagsFinal = [...new Set([...(med ? ['medizinprodukt-pruefen', 'medizin-zweck-' + med.grund] : []),
       ...(tsch ? [tsch.tag || 'tierschutz-tschv76', 'tierschutz-' + tsch.grund] : []),
       ...(ess ? ['essbar-nicht-ch', 'essbar-' + ess] : []),
       ...(waffeZub ? ['waffe-pruefen'] : []),
+      ...(rauch ? RAUCH_TAGS : []),
       ...((med || tsch || ess || waffeZub) ? [] : ['trend', 'viral', 'video-hit']), 'cj-real', 'dropship', 'neu', 'neuheit',   // «neuheit» speist die Startseiten-Reihe (03.09.)
       ...((process.env.WH || '').trim() ? ['schnell-versand', 'eu-lager'] : []),
       ...auswahlOffenTags(d.variants),   // 13.10.: ≥ 2 CJ-Varianten, Shop nur «Default Title» → Nachrüster/Ampel finden es
@@ -581,7 +585,8 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   if (waffeZub) console.log(`  🎯 Schusswaffen-Zubehör (${waffeZub}) → Tag waffe-pruefen, nur Onlineshop + Shop: ${title.slice(0, 44)}`);
   const desinf = tagsFinal.includes(DESINFEKTION_TAGS[0]);
   if (desinf) console.log(`  🧴 Desinfektion/Sterilisation → Tags ${DESINFEKTION_TAGS.join(' + ')}, nur Onlineshop + Shop: ${title.slice(0, 44)}`);
-  await publishVerified(t, spid, klinge, !!waffeZub || desinf);
+  if (rauch) console.log(`  🚬 Rauchzubehör (${rauch}) → Tags ${RAUCH_TAGS.join(' + ')}, nur Onlineshop + Shop: ${title.slice(0, 44)}`);
+  await publishVerified(t, spid, klinge, !!waffeZub || desinf || !!rauch);
   if (d.productVideo && /^https/.test(d.productVideo)) await attachVideo(t, spid, d.productVideo, String(pid).slice(-6));
   fs.appendFileSync(LEDGER, 'cj:' + pid + '\n');
   angelegt++;

@@ -95,12 +95,16 @@ USED_TEXT = re.compile(rf"(?i)(?<![{BUCHST}])used[- ]?(look|optik|effekt|finish|
 # Sie-Marker wie in produkttexte_du_form.py (SIE) — ein Ersatz darf keinen hinzufügen (sonst Ping-Pong mit dem Du-Lauf)
 SIE_MARKER = re.compile(r"\b(Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres)\b")
 PROMO = re.compile(r"(?i)\s*«(?:new style|new|neu|hot|trend|bestseller|sale)»")
-RAUCH = re.compile(
-    rf"(?i)(aschenbecher|spiral[- ]?pipe|pipe[- ]atomizer|kräuter-?pfeife|tabak-?pfeife|wasserpfeife"
-    rf"|(?<![{BUCHST}])shisha|(?<![{BUCHST}])hookah|(?<![{BUCHST}])bongs?(?![{BUCHST}])"
-    rf"|kräuter-?vaporizer|kräuter-?verdampfer|drehmaschine|rolling[- ]?papers?|rolling[- ]?tray|drehpapier"
-    rf"|zigarettenpapier|drehunterlage|longpapers?|filter-?tips|(?:kräuter|tabak)-?(?:tabak-?)?grinder"
-    rf"|zigarren-?(?:anzünder|kasten|etui|schneider|hygrometer|humidor|abschneider|tasche|halter)|humidor)")
+class _RauchRegel:
+    """19.12.2026: EINE Regelquelle (automation/data/rauchzubehoer_regel.json via google_sperrliste.ist_rauchzubehoer).
+    Vorher stand hier eine eigene Regex, die «Kräutermühle» nicht kannte (zweite Quelle neben ist_heikel). `.search` bleibt
+    kompatibel zu re.Pattern (Selbsttest, Plan)."""
+    @staticmethod
+    def search(t):
+        return gs.ist_rauchzubehoer(t) or None
+
+
+RAUCH = _RauchRegel()
 RAUCH_FALLEN_TAGS = {"becher", "werkzeug", "heimwerken", "kueche", "kochen", "aufbewahrung", "organizer"}
 INTIM = re.compile(
     rf"(?i)(menstruations?-?(?:cup|tasse|kappe|unterwäsche|slip)|perioden-?(?:unterwäsche|slip|cup)"
@@ -133,14 +137,15 @@ KANARIEN = {
     "RAUCH": (["Spiral Pipe Atomizer für trockene Kräuter", "Runder Aschenbecher aus Keramik",
                "Smarter Aschenbecher mit Luftreiniger für Auto & Zuhause", "Glas-Bong 30 cm", "Shisha-Kopf Zubehör",
                "Schwarzer Kräuter-Tabak-Grinder mit Box", "Elektronisches Zigarren-Hygrometer",
-               "Kompakter Zigarrenkasten", "Auberginen Zigarrenanzünder mit Doppelflamme", "Rolling Tray aus Metall"],
+               "Kompakter Zigarrenkasten", "Auberginen Zigarrenanzünder mit Doppelflamme", "Rolling Tray aus Metall",
+               "Vierteilige Kräutermühle aus Aluminium", "Aluminium-Tabakmühle 4-teilig 50 mm"],
               ["Bongo-Trommel für Kinder", "Trillerpfeife aus Metall",
                "Flötenkessel 2L – Edelstahl-Wasserkessel mit Pfeife", "Chameleon Smoke Pipe Labret Nagel-Set",
                "Elektrische Kräuter- und Kaffeemühle", "Multifunktionaler Mixer, Entsafter & Grinder",
                "Seifengrinder · Weiss", "Rolling Ball Katzenspielzeug", "Auto-Zigarettenanzünder mit USB & Type-C",
                "Zigarre, Maserung & Ölgemälde Leinwand-Set", "Tragbarer Hand-Atomizer für Gesichtspflege",
                "Rauchmelder mit Funk", "Stabfeuerzeug für Grill", "Gesichts-Vaporizer Dampfgerät",
-               "Rauchinfuser für Speisen und Getränke"]),
+               "Rauchinfuser für Speisen und Getränke", "Gewürzmühle aus Keramik", "Pfeffermühle elektrisch mit LED"]),
     "INTIM": (["Menstruationscup für Frauen", "Intelligenter Intimreiniger für die Frau", "Periodenunterwäsche 3er-Pack"],
               ["Wiederaufladbarer Wärme-Massagegurt für Menstruationsschmerzen", "Intim-Pflegeserum für Frauen",
                "Haarbinden-Set", "Tamponade-Zubehör"]),

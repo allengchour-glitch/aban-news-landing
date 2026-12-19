@@ -72,6 +72,7 @@ const DRY=process.env.DRY==='1', CAP=parseInt(process.env.CAP||'40',10);
 const LEDGER='dropship/cj_niche_done.txt';
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
+import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
 import { uhrenTags } from './lib/uhren_titel.mjs';
 import { genderAusTitel } from './lib/gender_titel.mjs';   // 16.12.2026: Google-Geschlecht aus dem Titel (Python-Zwilling gender_aus_titel.geschlecht_mode)   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1017,6 +1018,12 @@ for(const [cat,label] of grp.cats){
      tagsFinal=[...new Set([...tagsFinal,...DESINFEKTION_TAGS])];
      console.log(`  🧴 Desinfektion/Sterilisation → Tags ${DESINFEKTION_TAGS.join(', ')}, nur Onlineshop + Shop: ${title.slice(0,50)}`);
    }
+   // 🚬 19.12.2026: Rauchzubehör nach TITEL → Tags raucher + smoke-zubehoer schon beim Anlegen, nur Onlineshop + Shop (publishVerified unten).
+   const rauchTreffer=istRauchzubehoer(title);
+   if(rauchTreffer){
+     tagsFinal=[...new Set([...tagsFinal,...RAUCH_TAGS])];
+     console.log(`  🚬 Rauchzubehör (${rauchTreffer}) → Tags ${RAUCH_TAGS.join(', ')}, nur Onlineshop + Shop: ${title.slice(0,50)}`);
+   }
    const input={title,handle:slug,productType:typeFinal,vendor:'LuxeStyle',
     status:(med||tsch||ess)?'DRAFT':'ACTIVE',
     tags:[...tagsFinal,
@@ -1288,7 +1295,7 @@ for(const [cat,label] of grp.cats){
     console.log(`  🕵️ ${heik.gruppe} (${heik.grund}) → ${heik.verboten?'DRAFT':'kein Kanal'}, Tag ${tag}: ${title.slice(0,40)}`);
     fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); got++; total++; continue;
    }
-   await publishVerified(st,pid,title,tagsFinal.includes(DESINFEKTION_TAGS[0]));
+   await publishVerified(st,pid,title,tagsFinal.includes(DESINFEKTION_TAGS[0])||tagsFinal.includes(RAUCH_TAGS[1]));
  if(d.productVideo&&/^https/.test(d.productVideo))await attachVideo(st,pid,d.productVideo,p.pid);
    fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid));
    got++;total++; console.log(`✅ ${title} → ${pid.split('/').pop()}`);

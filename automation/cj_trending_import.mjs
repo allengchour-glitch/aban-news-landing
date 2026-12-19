@@ -31,6 +31,7 @@ const LEDGER='dropship/cj_niche_done.txt';
 // drei Fassungen dieser Funktion, und alle drei lasen nur die ANTWORT der Mutation
 // statt des Zustands. Ergebnis: am 27./28.08. erneut Produkte in 5 von 6 Kanaelen.
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
+import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör = nur Onlineshop + Shop
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 // nurLaden = Desinfektions-/Sterilisationsgerät (Biozid-Aussage) → nur Onlineshop + Shop (cj_publish.pubsNurLaden; Klasse dropship/DESINFEKTION-KLASSE-0512.md)
 const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
@@ -374,8 +375,10 @@ for(const p of cand){
  // Urteil aus Titel + englischem CJ-Namen wie in cj_sku_import; Regel EINMAL in data/desinfektion_regel.json.
  const desinfTags=istDesinfektion(`${title} ${p.productNameEn||''}`)?DESINFEKTION_TAGS:[];
  if(desinfTags.length)console.log(`  🧴 Desinfektion/Sterilisation → Tags ${desinfTags.join(', ')}, nur Onlineshop + Shop: ${title.slice(0,50)}`);
+ const rauchTags=istRauchzubehoer(title)?RAUCH_TAGS:[];   // 🚬 19.12.2026: Tags raucher + smoke-zubehoer, nur Onlineshop + Shop
+ if(rauchTags.length)console.log(`  🚬 Rauchzubehör → Tags ${rauchTags.join(', ')}, nur Onlineshop + Shop: ${title.slice(0,50)}`);
  const input={title,handle:slug,productType:typTrend,vendor:'LuxeStyle',status:'ACTIVE',
-  tags:[...(VIDEO_ONLY?['trend','viral','video-hit','cj-video','cj-real','dropship','neuheit','neu']:['trend','viral','video-hit','cj-real','dropship','neuheit','neu']),...desinfTags],descriptionHtml:html,
+  tags:[...(VIDEO_ONLY?['trend','viral','video-hit','cj-video','cj-real','dropship','neuheit','neu']:['trend','viral','video-hit','cj-real','dropship','neuheit','neu']),...desinfTags,...rauchTags],descriptionHtml:html,
   seo:{title:seoTitel(title),   // 05.10.: 70er-Grenze (seo_titel.mjs)
   description:snippet(html,title).slice(0,320)},
   // Google-Felder gehören in den Importer (15.08.2026, Muster «condition» vom 11.08.):
@@ -424,7 +427,7 @@ for(const p of cand){
  // ⚠️ MIT QUITTUNG (22.08.2026): Frueher wurde die Antwort nie gelesen — faellt eine
  // einzelne Publikation aus, fehlt das Produkt still in genau diesem Kanal. Belegt am
  // Polohemd 15508310557057: fuenf «included on»-Ereignisse, Google fehlt, kein «removed».
- await publishVerified(st, pid, klinge, input.tags.includes(DESINFEKTION_TAGS[0]));
+ await publishVerified(st, pid, klinge, input.tags.includes(DESINFEKTION_TAGS[0]) || rauchTags.length > 0);
  if(d.productVideo&&/^https/.test(d.productVideo))await attachVideo(st,pid,d.productVideo,p.pid);
  fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid));
  total++; console.log(`✅ [${p.listedNum}] ${title} → ${pid.split('/').pop()}`);

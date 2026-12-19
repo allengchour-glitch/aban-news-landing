@@ -303,8 +303,47 @@ HEIKEL = re.compile(
 
 
 def ist_heikel(*texte):
-    """True, wenn einer der Texte (Titel, productType, Tags) eine heikle Warengruppe nennt."""
-    return any(HEIKEL.search(t or '') for t in texte)
+    """True, wenn einer der Texte (Titel, productType, Tags) eine heikle Warengruppe nennt.
+
+    19.12.2026: zusaetzlich die Rauchzubehoer-Regel (ist_rauchzubehoer, Kraeutermuehle/Grinder/Pfeife …) — die HEIKEL-Liste
+    kannte «tabak», aber nicht «Kraeutermuehle» (Merchant: tobacco_policy_violation)."""
+    return any(HEIKEL.search(t or '') or ist_rauchzubehoer(t) for t in texte)
+
+
+# ---------------------------------------------------------------------------
+# RAUCHZUBEHOER NACH TITEL (19.12.2026, dropship/TABAK-LUECKE-1912.md). Anlass: «Vierteilige Kraeutermuehle aus Aluminium» und
+# «Tabakpfeife mit Windschutzfunktion» standen im Google-Kanal, Merchant meldete tobacco_policy_violation (Anzeigen, Shopping,
+# Gratis-Eintraege). ist_heikel kannte die Muehle nicht. EINE Regel in automation/data/rauchzubehoer_regel.json — dieselbe Datei
+# liest der Importer-Zwilling rauchzubehoer.mjs (Gleichlauf: rauchzubehoer_gleichlauf_test.mjs) und google_titel_reparatur.RAUCH.
+# Folge eines Treffers: Tags raucher + smoke-zubehoer → raus aus Google UND allen Werbekanaelen, der Laden bleibt.
+def _rauch_regel():
+    for k in (os.path.join(_repo(), "automation", "data", "rauchzubehoer_regel.json"),
+              os.path.join(_HIER, "data", "rauchzubehoer_regel.json")):
+        if os.path.exists(k):
+            import json as _j
+            return _j.load(open(k, encoding="utf-8"))
+    print("⚠️ google_sperrliste: automation/data/rauchzubehoer_regel.json fehlt → Rauchzubehör-Titelregel aus", file=sys.stderr, flush=True)
+    return {"treffer": "(?!)", "nicht": "(?!)", "kanarien": [["Vierteilige Kräutermühle aus Aluminium", "", True]]}
+
+
+_RAUCH = _rauch_regel()
+RAUCH_TREFFER = re.compile(_RAUCH["treffer"])
+RAUCH_NICHT = re.compile(_RAUCH["nicht"])
+RAUCH_KANARIEN = [tuple(k) for k in _RAUCH["kanarien"]]
+
+
+def ist_rauchzubehoer(titel, typ=""):
+    """Treffer (Text des Musters) oder "" — Rauchzubehoer nach Titel + Typ; `nicht` irgendwo → nie."""
+    t = ((titel or "") + " | " + (typ or "")).lower()
+    if RAUCH_NICHT.search(t):
+        return ""
+    m = RAUCH_TREFFER.search(t)
+    return m.group(0) if m else ""
+
+
+def rauch_kanarien():
+    f = [(t, e) for t, ty, e in RAUCH_KANARIEN if bool(ist_rauchzubehoer(t, ty)) != e]
+    return len(RAUCH_KANARIEN), f
 
 
 # ---------------------------------------------------------------------------
