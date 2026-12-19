@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 08:14 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 08:15 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **10'251**
-- Optionen mit englischen Werten (Kandidaten): 448
+- Produkte gesehen: **10'847**
+- Optionen mit englischen Werten (Kandidaten): 463
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'103
+- Werte mit unbekanntem Wort (unverändert): 1'122
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 15
-- übersprungen «kleidungsstueck-im-wert»: 8
+- übersprungen «kollision-nach-uebersetzung»: 18
+- übersprungen «kleidungsstueck-im-wert»: 9
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -44,6 +44,9 @@
 - `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
 - `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
 - `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
+- `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
+- `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -110,5 +113,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 41, `high` 24, `end` 23, `eyelashes` 23, `code` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `european` 19, `lamp` 19, `holder` 19, `line` 18, `one` 17, `tea` 16, `cherry` 15, `tc` 15, `blossom` 13, `carbon` 13, `⟨satzbau:praeposition⟩` 13, `size` 12, `ball` 11, `elegant` 11, `water` 11, `insert` 10, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `powder` 10, `sunflower` 10, `perforated` 10, `shell` 10, `ding` 10, `⟨satzbau:nomen-vor-farbe⟩` 10, `color` 9, `button` 9, `milk` 8, `three` 8, `waist` 8, `degrees` 8, `rope` 8, `cocoa` 8, `stone` 8, `sport` 8, `soft` 7, `light` 7, `hot` 7, `fiber` 7, `filter` 7, `suit` 7, `universal` 7, `basic` 7, `data` 7, `cover` 6, `modelle` 6, `four` 6, `handle` 6, `obsidian` 6, `bag` 6, `two` 6, `fog` 6, `mokka` 6
+`⟨satzbau:adjektiv-vor-nomen⟩` 41, `high` 24, `end` 23, `eyelashes` 23, `code` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `european` 19, `lamp` 19, `holder` 19, `line` 18, `one` 17, `⟨satzbau:praeposition⟩` 17, `tea` 16, `cherry` 15, `tc` 15, `blossom` 13, `carbon` 13, `size` 12, `ball` 11, `elegant` 11, `powder` 11, `water` 11, `sunflower` 11, `insert` 10, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `ding` 10, `⟨satzbau:nomen-vor-farbe⟩` 10, `color` 9, `button` 9, `milk` 8, `three` 8, `full` 8, `waist` 8, `degrees` 8, `rope` 8, `cocoa` 8, `stone` 8, `sport` 8, `soft` 7, `light` 7, `hot` 7, `back` 7, `fiber` 7, `filter` 7, `suit` 7, `universal` 7, `basic` 7, `data` 7, `grid` 6, `cover` 6, `modelle` 6, `four` 6, `handle` 6, `obsidian` 6, `bag` 6
 
