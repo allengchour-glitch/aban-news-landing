@@ -3534,6 +3534,22 @@ KLT=/tmp/test_klingen_tor.log
     fi
   fi
 
+  # 19.12.2026: SPORT-TAGS — sport/outdoor/fitness müssen am TITEL verdient sein (data/sport_tag_regel.json, EINE Quelle mit dem Importer).
+  # Anlass: Gruppe «sport» stempelte die Tags auf Babyphone/Webcam/Kostüm/Abendkleid (dropship/SPORT-TAGS-1912.md). Hier nur TROCKEN
+  # (Kanarien + Messung → dropship/_sport_tag_lauf.md); Schreiben nur von Hand: SCHARF=1 python3 automation/sport_tag_wache.py (Deckel 200).
+  STW=/tmp/sport_tag_wache.log
+  if [ -f "$REPO/automation/sport_tag_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$STW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$STW" || still_gestorben "$STW"; then
+      touch "$STW"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_sport_tag.lock; flock -n 9 || exit 0; exec >> \"$STW\" 2>&1; \
+           echo \"START \$(date -u +%FT%TZ) (Aufseher)\"; python3 -u automation/sport_tag_wache.py --kanarien > /dev/null \
+           && timeout 900 python3 -u automation/sport_tag_wache.py; \
+           echo \"FERTIG \$(date -u +%FT%TZ)\"" 9>&- & )
+    fi
+  fi
+
   # 12.10.2026: MASSTABELLEN — die Masse DES MODELLS (CJ-Tabellenbild, doppelt gelesen) stehen auf der Produktseite.
   # Anlass: 64 % der Sitzungen der Top-60-Seiten auf CJ-Mode mit Grösse, keine zeigte Masse des Modells. Täglich, idempotent:
   # hält die Blöcke stehen, falls ein Textschreiber sie entfernt (Daten dropship/_masstabellen.json, Selbsttest zuerst).

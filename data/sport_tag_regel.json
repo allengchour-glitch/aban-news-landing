@@ -1,0 +1,258 @@
+{
+  "_zweck": "Die Gruppen-Tags sport/outdoor/fitness muessen am TITEL verdient sein (19.12.2026). Anlass: Gruppe «sport» in cj_category_fill.mjs stempelt sie auf JEDE der fuenf CJ-Kategorien (Scooter, Helme, Fahrradlichter, Fitness, Camping) — GEMESSEN 19.12. 08:28 UTC: Babyphone, USB-Webcam, USB-Air-Cooler, Kostuem, Abendkleid, LED-Handbrause in Sport-Karten. Nur der TITEL zaehlt (Wache und Importer lesen DIESELBE Datei, sonst Hin und Her). Titel wird vor dem Vergleich klein geschrieben, ss statt Eszett, Akzente/Umlaute abgezogen (a statt ae-Form: «Rücklicht» = «rucklicht»). Gelesen von automation/sport_tag.mjs (Importer) und automation/sport_tag_wache.py (Bestand).",
+  "tags": [
+    "sport",
+    "outdoor",
+    "fitness"
+  ],
+  "nur_gruppen_typen": [
+    "Sport & Outdoor"
+  ],
+  "ja": {
+    "sport": "(?<!tran)(?<!pas)sport|fitness|yoga|pilates|training|trainer|workout|gym\\b|gymnastik|turnen|hantel|kettlebell|sandbag|gewichthe|bodybuild|widerstand|resistance|springseil|sprungseil|jump.?rope|smart.?rope|\\bsprunge|skipping|bauchroller|radroller|liegestu|klimmzug|muskel|faszien|massageroller|schaumstoffrolle|agility|triathlon|schutzpads|protektor",
+    "rad": "fahrrad|velo(?!ur)|radsport|rennrad|mountainbike|\\bmtb\\b|e-?bike|\\bbike|bikehelm|scooter|tretroller|\\blenker|satteltasche|rahmentasche|\\brad(?!i|ern)|bauchrad|rollschuh|roller.?skat|inline.?skate|skateboard|skatehelm|slackline",
+    "outdoor": "outdoor|camping|\\bzelt|schlafsack|rucksack|wander|trekking|kletter|bergsteig|alpenstock|survival|taktisch|tactical|\\bmolle|picknick|kuhltasche|kuhlbox|isoliert|thermo(?:tasche|rucksack)|hangematte|\\bangel|fischen|kompass|action.?kamera|actioncam|motorrad|\\breit|luftpumpe|reifenfuller|rucksack|zelt",
+    "wasser_schnee": "schwimm|tauch|schnorchel|surf|\\bski|skifahren|snowboard|schlittschuh|kajak|paddel",
+    "ball_lauf": "golf|tennis|pickleball|badminton|tischtennis|basketball|fussball|volleyball|torwart|\\bbox(?:en|sack|handschuh|turm|ing)|\\blauf(?:band|schuh|weste|gurtel|en)|\\blaufen\\b|jogging|running|marathon|\\btrail|laufshorts|laufhose|badehose|badeanzug|bikini|strandshorts|gopro|wurfmaschine",
+    "licht": "rucklicht|ruckleuchte|rucklich\\b|frontleuchte|frontlicht|frontscheinwerfer|vorderlicht|fahrlicht|bremslicht|nachtfahrt|kopflampe|stirnlampe|notleuchte|signalweste|sicherheitsweste|warnweste|reflektier",
+    "schutz": "helm|schutzset|knieschoner|ellbogenschoner|schienbein|mundschutz|kopfschutz|brustschutz|schutzpads|protektor|fusspolster|turnschutzer",
+    "kampf": "taekwondo|karate|muay|\\bsanda\\b|\\bsanda|judo|kickbox|boxbirne|boxball|boxmaschine|boxziel|boxgurt|speedball|sandsack|\\bring(?:en)?\\b|schlager|racket|rugby|baseball|football|hupfball|reaktionsball|\\bpeak\\b|boxsack|standbox|abdominal",
+    "kraft": "push.?up|pushup|sit.?up|situp|kniebeuge|squat|dip.?station|reckstange|turnring|latzug|barbell|dumbbell|kraftball|kraftband|kraftgerat|griffkraft|handkraft|hula|balance.?board|aerobic|trittbrett|massagepistole|massageball|massagegurt|dehner|stretcher|gewichtsmanschette|gewichtsreduktion|rudern|schrittzahler|pedalbike|armdreh|korperbrett|supine|exerciser|korperausbilder|nackenpolster|schulterpolster|hip.?thrust",
+    "camp": "faltzelt|strandzelt|kinderzelt|meditationszelt|schlafpad|isomatte|luftmatratze|packsack|packsack|moskitonetz|gaskocher|kassettenkocher|klapptisch|falttisch|klapphocker|feldbett|hangesessel|lagerfeuer|holzkohlegrill|sonnensegel|trinkflasche|karabiner|seilklemme|bergung|camouflage|tarn|nachtsicht|monokular|teleskop|binokular|fernglas|jagd|fischer|fussgelenkstutze|windfest|infrarotheizkamin|reisesack|kuhlventilator|\\bseil\\b"
+  },
+  "nein": {
+    "kostuem": "kostum|cosplay|halloween|abendkleid|ballkleid|brautkleid|hochzeit",
+    "elektro_haus": "babyphone|webcam|handbrause|duschkopf|tischladegerat|luftkuhler|air.?cooler|gaming|tastatur|\\bprojektor(?!licht)|keycap",
+    "mode_deko": "strandbluse|kosmetik|kulturbeutel|clutch|kristallschale|skelett",
+    "tier": "\\bkatze|\\bhund\\b|haustier"
+  },
+  "kanarien": [
+    [
+      "Fahrrad-Rücklicht mit USB-Aufladung",
+      true
+    ],
+    [
+      "Wanderrucksack 60 Liter aus Nylon",
+      true
+    ],
+    [
+      "Unterarmtrainer mit Seilzug und Hantelaufnahme",
+      true
+    ],
+    [
+      "Kork-Yogablock mit Stofftasche",
+      true
+    ],
+    [
+      "Lenkertasche fürs Velo mit Touchscreen-Fach (7 l)",
+      true
+    ],
+    [
+      "Sonnensegel für Camping und Strand 230 x 140 cm",
+      true
+    ],
+    [
+      "Motorrad-Tanktasche mit Magnetbefestigung",
+      true
+    ],
+    [
+      "Notfall-Schlafsack aus PE-Aluminiumfolie · 2er-Set",
+      true
+    ],
+    [
+      "Pickleball Tasche 20 L schwarz",
+      true
+    ],
+    [
+      "Muskelmassage-Roller mit 4 Rädern",
+      true
+    ],
+    [
+      "Babyphone mit Kamera und Nachtsicht",
+      false
+    ],
+    [
+      "USB-Webcam Full HD mit Mikrofon",
+      false
+    ],
+    [
+      "Mini-Luftkühler USB für den Schreibtisch",
+      false
+    ],
+    [
+      "Mittelalterlicher Mönch-Kostüm",
+      false
+    ],
+    [
+      "Eleganter Abendkleid in Schwarz",
+      false
+    ],
+    [
+      "LED-Handbrause mit Farbwechsel",
+      false
+    ],
+    [
+      "Kabelloses Tischladegerät für Möbel",
+      false
+    ],
+    [
+      "Strandbluse aus Spitze in Weiss",
+      false
+    ],
+    [
+      "Grosse Clutch aus Rindsleder",
+      false
+    ],
+    [
+      "Halloween-Skelett mit Gitarre und Leuchtaugen",
+      false
+    ],
+    [
+      "Umhängetasche für Katzen aus Oxford-Gewebe",
+      false
+    ],
+    [
+      "Fitness-Kostüm Cosplay Set",
+      false
+    ],
+    [
+      "USB-Webcam für Fitness-Streaming und Yoga-Kurse",
+      false
+    ],
+    [
+      "Transportwagen aus Stahl",
+      false
+    ],
+    [
+      "Reisepass-Hülle aus Leder (Passport)",
+      false
+    ],
+    [
+      "Kosmetikkoffer mit grossem Fassungsvermögen",
+      false
+    ],
+    [
+      "Campinglampe mit Ventilator und 18 LEDs",
+      true
+    ],
+    [
+      "Smart Rope zum Zählen von Sprüngen",
+      true
+    ],
+    [
+      "Laufweste mit Trinksystem-Fach 2.5 l",
+      true
+    ],
+    [
+      "Gewichtheberbank mit Stab",
+      true
+    ],
+    [
+      "Schwimmbrille mit Antibeschlag",
+      true
+    ],
+    [
+      "Snowboard-Handschuhe wasserdicht",
+      true
+    ],
+    [
+      "Kosmetiktasche für Yoga und Fitness",
+      false
+    ],
+    [
+      "Kristallschale mit Yoga-Motiv",
+      false
+    ],
+    [
+      "Katzen-Rucksack für Outdoor",
+      false
+    ],
+    [
+      "Hund & Katze Trainingsleine",
+      false
+    ],
+    [
+      "Sicherheitshelm mit Licht und Warnblinker",
+      true
+    ],
+    [
+      "Intelligentes USB-Rücklicht mit Bremslichtfunktion",
+      true
+    ],
+    [
+      "Taekwondo Schienbein- und Armschutz-Set",
+      true
+    ],
+    [
+      "Multifunktionales Push-up Board mit Zugseil",
+      true
+    ],
+    [
+      "Faltzelt für 3-4 Personen",
+      true
+    ],
+    [
+      "Radbekleidung Herren-Anzug",
+      true
+    ],
+    [
+      "Reflektierende LED-Weste mit USB-Ladegerät",
+      true
+    ],
+    [
+      "Fahrrad-Projektorlicht für Schutzblech",
+      true
+    ],
+    [
+      "Abdominal Wheel mit rutschfestem Gummirad",
+      true
+    ],
+    [
+      "Ultraleichte aufblasbare Isomatte",
+      true
+    ],
+    [
+      "Wasserdichte Packsäcke",
+      true
+    ]
+  ],
+  "fremd": "webcam|babyphone|gaming|tastatur|keycap|projektor|mixer|rubrbesen|rührbesen|bugeleisen|turschloss|turklingel|turstopper|fotorahmen|laptop|kopfhorer|lautsprecher|bidet|seifenspender|dekoration|schmuck|bluse|clutch|kosmetik|kostum|abendkleid|handbrause|luftkuhler|air.?cooler|nageltrimmer|trinkbrunnen|haustier|\\bkatze|\\bhund\\b|pfeife|klavier|zahnpasta|schaler|uhrenarmband|haaraccessoire|windspiel|dampfgarer|mikroskop|wecker|abisolierzange|reptilien|tischlampe|deckenleuchte|wandleuchte|pendelleuchte|penispumpe|thermoprinter|fingerprint|ohrenreiniger|head-?up-?display|schleier|strandkleid|rosenbar|aufbewahrungsbox|schmuckschatulle|decke\\b|plaid|reinigungsburste|nackenkissen|sitzkissen|messegerbag|kulturbeutel|tischladegerat|autoventilator|nackenventilator|handventilator|fotorahmen|kuhlstander|headset|shapewear",
+  "fremd_kanarien": [
+    [
+      "USB-Webcam mit Mikrofon und Stativ",
+      true
+    ],
+    [
+      "Babyphone mit 4,3-Zoll-Monitor",
+      true
+    ],
+    [
+      "Strandkleid aus Strick",
+      true
+    ],
+    [
+      "Penispumpe mit Vakuumpumpe und Expander",
+      true
+    ],
+    [
+      "Faltzelt für 3-4 Personen",
+      false
+    ],
+    [
+      "Fahrrad-Rücklicht mit USB-Aufladung",
+      false
+    ],
+    [
+      "Haltungsgurt für Kinder",
+      false
+    ],
+    [
+      "Weisse Sneaker für Herren – flacher Absatz",
+      false
+    ],
+    [
+      "Wasserdichte Herren-Jacke mit Reissverschluss",
+      false
+    ]
+  ]
+}

@@ -460,6 +460,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-19 · 🏃 **Gruppen-Tags sport/outdoor/fitness nur am TITEL verdient (`data/sport_tag_regel.json`, Tor `sport_tag.mjs` in cj_category_fill, Wache `sport_tag_wache.py` im Aufseher nur TROCKEN); 73 eindeutige Fremdartikel (Webcam, Babyphone, Kostüm …) bereinigt, Mönch-Kostüm steht in Google & YouTube (nur gemeldet). Positivliste allein hielt 360 für falsch, halb echter Sport → Wache schreibt nur über getrennte «fremd»-Liste.** `dropship/SPORT-TAGS-1912.md`
 - 2026-12-17 · 🎨 **Ein-Varianten-Shopprodukte mit mehreren CJ-Varianten (#1067): ~1'900 hochgerechnet; +19 belegte Zuordnungen, 60 Texte ohne Mehrfach-Versprechen, Wächter EINVARIANTEN-CJ; 112 brauchen echte Varianten (nie raten). Gemini «sicher» lag 4× falsch → Bild-Hash entscheidet mit.** `dropship/EINVARIANTEN-CJ-1712.md`
 - 2026-12-17 · 🇩🇪 **DE vorbereitet: Startbereich nur DE/AT/FR (`de_start_1712.py`), GPSR-Kasten, EUR-Festpreis-Wache, Markt-Texte per translationsRegister+marketId (CH unverändert, `de_markttexte_1712.py`), Schaufenster-Schutz PR #3444.** `dropship/DE-STARTREIFE-1712.md`
 - 2026-12-17 · 🔍 **Google-Landeseiten ohne Warenkorb: 8 weitere nach Uhren-Muster (22 Sitzungen/30 T, Wirkung kaum messbar); nächster Hebel = Preis-/Variantenfehler (Smartwatch 650100 «216GB», Drohne A–D).** `dropship/LANDESEITEN-GOOGLE-1712.md`

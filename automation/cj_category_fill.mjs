@@ -14,6 +14,7 @@ const PLUESCH_SPIELZEUG=new RegExp(_plt.spielzeug,'i');
 const PLUESCH_TEXTIL=new RegExp(_plt.textil,'i');
 const PLUESCH_TYP=_plt.typ_textil, PLUESCH_TAGS=_plt.tags_textil;
 // 🎄 12.10.2026: «weihnachten» muss VERDIENT sein — EINE Regelquelle mit automation/weihnachten_tag_wache.py (Bestand).
+import { sportTagsPruefen } from './sport_tag.mjs';   // 19.12.2026: sport/outdoor/fitness muessen am TITEL verdient sein (data/sport_tag_regel.json, dieselbe Quelle wie sport_tag_wache.py)
 const WEIHNACHT_WORT=new RegExp(JSON.parse(fs.readFileSync(new URL('../data/weihnachten_tag_regel.json',import.meta.url),'utf8')).weihnachtswort,'i');
 import { istKlinge, istHandklinge } from './klingenregel.mjs';
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';
@@ -921,6 +922,8 @@ for(const [cat,label] of grp.cats){
    // 🎄 12.10.2026: Gruppe «cjpartydeko» stempelte «weihnachten» auf Kunstblumen, Tortenformen, Halloween-Deko — 5 von 8
    // Startseiten-Karten «Weihnachten 🎄» ohne Bezug. Nur der TITEL zählt (wie die Wache), sonst entfernt sie es am nächsten Tag.
    if(tagsFinal.includes('weihnachten')&&!WEIHNACHT_WORT.test(title)) tagsFinal=tagsFinal.filter(t=>t!=='weihnachten');
+   // 🏃 19.12.2026: Gruppe «sport» stempelte sport/outdoor/fitness auf JEDE CJ-Kategorie (Babyphone, Webcam, Kostüm, Abendkleid, Handbrause in Sport-Karten) — nur der TITEL zählt (wie die Wache).
+   tagsFinal=sportTagsPruefen(title,grp.type,tagsFinal);
    let typeFinal=grp.type;
    // 🔪 03.09.2026: CJs «Kitchen Knives» liefert auch Outdoor-/Taktik-/Survival-Klingen. Mit den Gruppen-Tags
    // kueche/kochen/haushalt landeten 90 davon in «Wohnen & Dekoration» und «Küche & Bar» — zwischen Sofakissen.
