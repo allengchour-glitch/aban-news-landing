@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 09:46 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 09:47 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **57'046**
-- Optionen mit englischen Werten (Kandidaten): 1'554
+- Produkte gesehen: **58'231**
+- Optionen mit englischen Werten (Kandidaten): 1'642
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'516
+- Werte mit unbekanntem Wort (unverändert): 4'911
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 43
+- übersprungen «kleidungsstueck-im-wert»: 51
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -37,6 +37,10 @@
 - `16755229000071` [Farbe] **Bestickter Baby-Overall für Herbst und Winter** — jacke, overall: Romper | Coat | Rompers and coats
 - `16755839172999` [Farbe] **Baby-Strickpullover mit Rundhalsausschnitt** — hose, oberteil: Braun | Cremeweiss | Blau | Off white shirt | Pink shirt | Weiss leggings | Blau leggings | Pink leggings
 - `16759006396807` [Farbe] **Baumwoll-Overall für Jungen – kurz, dünn** — oberteil, overall: Suit Romper Bib | Suit Striped Romper Overalls | Suit Striped Shirt Overalls
+- `16763103150471` [Farbe] **Baby-Strampler mit Wickelknopf** — hose, pullover: Light Beige Sweater | Light Beige Hose | Grau Sweater | Grau Trousers | Khaki Hoodie | Khaki Hose
+- `16763403993479` [Farbe] **Babykleid mit grosser Schleife aus Baumwolle** — kleid, overall: Big Bowknot Dress | Big Bowknot Romper
+- `16765106160007` [Farbe] **Kleid und Anzug in blau-weissem Karomuster für Babys** — rock · Titel nennt Set: Baby Girl Skirt | Noble suit
+- `16765781279111` [Farbe] **Baumwoll-Gazekleid für Neugeborene** — overall: Gauze Bear Beige Free Hat | Gauze Bear Weiss Free Hat | Pink Gauze Bear Hat | Cherry Jumpsuit With Hat | Love Gauze Sling One Piece Hat | Grün Flower Gauze Hat
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -134,5 +138,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 119, `inner` 95, `french` 84, `light` 82, `core` 75, `elegant` 74, `size` 71, `high` 68, `one` 66, `opp` 66, `of` 56, `cherry` 55, `four` 49, `color` 48, `carbon` 48, `⟨satzbau:nomen-vor-farbe⟩` 47, `⟨satzbau:nomen-nomen⟩` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `powder` 43, `shell` 43, `lotus` 41, `avocado` 38, `chain` 38, `basic` 38, `code` 37, `bear` 37, `full` 35, `star` 35, `×` 33, `to` 33, `space` 33, `three` 32, `tc` 31, `end` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `li` 30, `blossom` 28, `two` 28, `diamond` 28, `bicolor` 28, `about` 28, `water` 27, `old` 27, `tea` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `⟨satzbau:material-vor-farbe⟩` 23, `eyelashes` 23, `european` 22, `cool` 22, `sky` 22, `rabbit` 22, `milk` 21, `love` 21, `inside` 21, `no` 20, `the` 20
+`⟨satzbau:adjektiv-vor-nomen⟩` 132, `inner` 95, `high` 92, `light` 87, `french` 84, `core` 81, `elegant` 74, `size` 72, `one` 66, `opp` 66, `cherry` 56, `of` 56, `×` 54, `color` 52, `four` 50, `powder` 49, `carbon` 48, `⟨satzbau:nomen-nomen⟩` 47, `⟨satzbau:nomen-vor-farbe⟩` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 43, `shell` 43, `bear` 41, `avocado` 39, `chain` 38, `basic` 38, `code` 37, `star` 37, `full` 35, `to` 33, `space` 33, `three` 32, `dark` 32, `tc` 31, `old` 31, `⟨satzbau:material-vor-farbe⟩` 30, `end` 30, `sky` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `li` 30, `two` 29, `blossom` 28, `diamond` 28, `bicolor` 28, `about` 28, `royal` 27, `water` 27, `tea` 26, `gel` 26, `stickers` 26, `happy` 25, `⟨satzbau:praeposition⟩` 24, `you` 24, `high5cm` 24, `eyelashes` 23, `european` 22, `cool` 22, `rabbit` 22, `cover` 21, `milk` 21
 
