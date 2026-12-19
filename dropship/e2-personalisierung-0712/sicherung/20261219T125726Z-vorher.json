@@ -1,0 +1,23 @@
+{
+ "zeit": "2026-12-19T12:57:26.260179+00:00",
+ "tag": "personalisierung-ohne-upload-0312",
+ "anzahl": 1,
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/16813600670087",
+   "handle": "personalisierte-nahte-schultertasche-736775",
+   "titel": "Personalisierte Nähte Schultertasche",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "accessoire",
+    "cj-real",
+    "damen-taschen",
+    "dropship",
+    "neuheit",
+    "tasche",
+    "taschen"
+   ],
+   "grund": "personalisiert"
+  }
+ ]
+}

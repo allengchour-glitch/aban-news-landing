@@ -280,3 +280,6 @@ CJLX104518801AZ	2026-12-19	JURY 4.5: Das Video zeigt eindeutig die Herstellung e
 CJXX178268701AZ	2026-12-19	schnitt 3: UNGEEIGNET: nur 4.4 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 330442D8-DD7B-41FE-BE22-43D316618810	2026-12-19	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Handle/URL (g.com); halbtransparentes Wasserzeichen bei [264, 240, 370, 94] (ping.com); Fremdtext: Handle/URL (‘Dropshipping.com); Fremdmarke (‘Dropshipping.com); halbtransparentes Wasserzeiche
 CJJJJTCF00615-Black	2026-12-19	DAUER 5.2 s
+CJYD195242801AZ	2026-12-19	FREMDMARKE: KONKA, KONK
+1416333760726700032	2026-12-19	schnitt 3: UNGEEIGNET: nur 2.5 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+1747D892-0052-4453-A0DD-14592FEC73FD	2026-12-19	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 5 lateinische Woerter (inner, nner, ship, source, winner); eingebranntes Logo/Einschub bei [740, 58, 176, 44]; eingebranntes Logo/Einschub bei [738, 108, 180, 26]; Fremdtext: eingebranntes Logo
