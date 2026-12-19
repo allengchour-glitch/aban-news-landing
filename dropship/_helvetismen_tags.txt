@@ -430,3 +430,4 @@
 2026-12-19	gid://shopify/Product/16814274675079	natel	Wasserdichte Fahrrad-Handytasche 2 L
 2026-12-19	gid://shopify/Product/16814481998215	natel	Sportarmtasche für Handy – 18×9 cm
 2026-12-19	gid://shopify/Product/16815227437447	natel	168-Stück-Schraubendreher-Set für Handy-Reparatur
+2026-12-19	gid://shopify/Product/16816083042695	natel	3-in-1 Ladekabel für Android, Type-C und iPhone
