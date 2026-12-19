@@ -347,3 +347,5 @@ gid://shopify/Product/16809508372871	Wandlampe aus Glas im Vintage-Design
 gid://shopify/Product/16809631318407	Adventskalender-Schränkchen aus Holz
 gid://shopify/Product/16810053796231	Adventskalender mit 24 Türchen
 gid://shopify/Product/16812075123079	Fädelspiel aus Holz mit Bausteinen
+gid://shopify/Product/16812698927495	Kaninchen-Brosche aus Metall
+gid://shopify/Product/16815011070343	Boxhandschuh Sanda Training

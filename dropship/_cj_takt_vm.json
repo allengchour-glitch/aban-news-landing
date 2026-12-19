@@ -1,16 +1,13 @@
 {
  "host": "vm",
- "stunde": "2026-12-19T02:00Z",
- "stand": "2026-12-19T02:10:57Z",
+ "stunde": "2026-12-19T04:00Z",
+ "stand": "2026-12-19T04:14:21Z",
  "fenster_min": 60,
- "summe": 354,
+ "summe": 60,
  "skripte": {
-  "cj_category_fill.mjs": 308,
-  "versand_stillstand.py": 19,
-  "cj_order_engine.py": 9,
-  "cj_zahlung_offen.py": 9,
-  "cj_fulfill_engine.py": 6,
-  "cj_dispute_wache.py": 2,
-  "cj_video_reel_engine.mjs": 1
+  "cj_category_fill.mjs": 53,
+  "cj_zahlung_offen.py": 3,
+  "cj_order_engine.py": 3,
+  "cj_fulfill_engine.py": 1
  }
 }
