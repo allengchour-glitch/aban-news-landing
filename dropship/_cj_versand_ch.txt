@@ -3456,3 +3456,7 @@ gid://shopify/Product/16806286295431	ok	Männer Business Casual Ledermessenger T
 gid://shopify/Product/16809383526791	ok	Trenchcoat aus Baumwolle mit Stehkragen
 gid://shopify/Product/16776557592967	ok	Holz-Schneidebrett mit Ständer
 gid://shopify/Product/16780489359751	ok	Z8 950S Beamer
+gid://shopify/Product/16801290420615	nicht-versendbar	Faltbare Aufbewahrungsbox mit Rollen
+gid://shopify/Product/16766358552967	ok	Kosmetik-Kühlschrank mit Kühl- und Wärmefunktion
+gid://shopify/Product/16798285169031	ok	Böhmischer Sofabezug mit geometrischem Muster
+gid://shopify/Product/16769671102855	ok	Umhängetasche aus Rindsleder · 35 × 24 × 16 cm
