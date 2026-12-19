@@ -207,6 +207,9 @@ Betreiber sah die Index-Links nicht. Die Daten (db `index/heute`, 10 Links, Rund
 ## 2026-12-19 · ✅ Betreiber-Schritte: TikTok-Bio-Link und Google-Kaufmessung erledigt
 Per Screenshot gemeldet (Haken in der db gesetzt, Karten aus der Klickliste genommen): TikTok-Bio mit https://luxestyle.ch/tt (Weiterleitung nachgeprüft: 301 → Kollektion aus-tiktok-und-instagram, 200) und Google & YouTube → Conversion-Analyse «Aktiviert». Google Ads hat die Aktion «Kauf» (WEBPAGE, ENABLED, primär; Tag AW-18193126949). **Offen bis zum nächsten Kauf:** ob «Kauf» dort Daten bekommt (GAQL `metrics.conversions` der Aktion > 0 nach dem nächsten Klick-Kauf), erst dann ist die Messlücke wirklich zu.
 
+## 2026-12-19 · ⏸️ Microsoft-Uhren-Tests pausiert (Betreiber «pausiere uhren microsoft»)
+HYPD-Entwurf ns70bht1…, mit seinem Wort freigegeben (Warnung R3 «0 % der Ausgaben» bestätigt), angewendet und zurückgelesen: «Uhren-Test 1205» (Shopping 572418004, war CHF 20/Tag) und «Uhren CH - Test 1205» (Suche 572585615) = Paused. Aktiv bleiben «Bessere Produkte 1712» (572639574) und «Schmuck 1712» (572639575), je CHF 5/Tag. Damit sind alle Uhren-Tests (Google, Microsoft) pausiert, Meta nie angelaufen. Microsoft-Store «LuxeStyle CH» (50042597) ist genehmigt, 2 Kampagnen hängen dran (Screenshot Betreiber).
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
