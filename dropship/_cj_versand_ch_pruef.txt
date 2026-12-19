@@ -23516,3 +23516,5 @@ outdoor-gurteltasche-fur-herren-600300	2411140736311600500	16	9.29	ok	landeseite
 make-up-pinsel-set-392c39	D8B1F4E0-783E-4327-836A-1637D8A335A4	16	6.48	ok	landeseite
 leder-reisetasche-im-retro-stil-609500	2411140555471609700	11	49.37	ok	landeseite
 multifunktionaler-handyhalter-aus-leder-612300	2411140546461612500	16	5.89	ok	landeseite
+shark-business-rucksack-fur-herren-613000	2411140228001613300	16	14.50	ok	landeseite
+diamond-pinsel-set-mit-15-bursten-21c773	22E8EEFC-E223-4031-B60C-8F906434B292	16	7.25	ok	landeseite
