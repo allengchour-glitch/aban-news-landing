@@ -16,9 +16,9 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-18T07:04:03Z — SCHARF
+## Letzter Lauf 2026-12-19T09:49:49Z — SCHARF
 
-Gescannt 65223 aktive von 65189 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 21x gewartet, 101 s gesamt.
+Gescannt 66066 aktive von 66026 (EXACT); Wächter-Stand 1 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 111x gewartet, 531 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
