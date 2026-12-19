@@ -1436,12 +1436,12 @@
 #ohne-treffer 2026-12-19 search:pedometer clip step counter no battery
 #ohne-treffer 2026-12-19 search:fitness activity log book
 #done search:workout planner notebook
-search:exercise tracking wristband silicone
-search:coral fleece blanket
-search:flannel fleece throw blanket
+#ohne-treffer 2026-12-19 search:exercise tracking wristband silicone
+#done search:coral fleece blanket
+#done search:flannel fleece throw blanket
 search:plush sofa blanket
-search:beanie scarf gloves winter set
-search:winter hat scarf set women
+#ohne-treffer 2026-12-19 search:beanie scarf gloves winter set
+#done search:winter hat scarf set women
 search:knitted hat scarf glove set
 search:thick winter socks women
 search:fleece lined thermal socks
