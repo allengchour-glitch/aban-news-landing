@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **33'015**
-- Optionen mit englischen Werten (Kandidaten): 1'051
+- Produkte gesehen: **33'610**
+- Optionen mit englischen Werten (Kandidaten): 1'057
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'045
+- Werte mit unbekanntem Wort (unverändert): 3'057
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 24
 - übersprungen «kleidungsstueck-im-wert»: 18
@@ -121,5 +121,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 92, `french` 84, `size` 64, `light` 57, `elegant` 53, `high` 51, `cherry` 50, `one` 48, `core` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `carbon` 42, `⟨satzbau:nomen-nomen⟩` 39, `chain` 36, `four` 34, `space` 33, `inner` 33, `tc` 31, `⟨satzbau:nomen-vor-farbe⟩` 31, `powder` 30, `li` 30, `bicolor` 28, `of` 27, `blossom` 26, `end` 26, `basic` 26, `gel` 26, `stickers` 26, `opp` 25, `happy` 25, `avocado` 24, `you` 24, `tea` 23, `×` 23, `eyelashes` 23, `european` 22, `code` 21, `two` 21, `sky` 21, `lotus` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `no` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `diamond` 19, `line` 18, `full` 18, `waist` 18, `the` 18, `color` 17, `three` 17, `water` 17, `sunflower` 17, `⟨satzbau:praeposition⟩` 17, `⟨satzbau:mass-ohne-zahl⟩` 17, `starlight` 16
+`⟨satzbau:adjektiv-vor-nomen⟩` 92, `french` 84, `size` 64, `light` 57, `elegant` 53, `cherry` 51, `high` 51, `one` 48, `core` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `carbon` 42, `⟨satzbau:nomen-nomen⟩` 39, `chain` 36, `powder` 35, `four` 34, `space` 33, `inner` 33, `tc` 31, `⟨satzbau:nomen-vor-farbe⟩` 31, `li` 30, `bicolor` 28, `of` 27, `blossom` 26, `end` 26, `basic` 26, `gel` 26, `stickers` 26, `opp` 25, `happy` 25, `avocado` 24, `you` 24, `tea` 23, `×` 23, `eyelashes` 23, `european` 22, `code` 21, `two` 21, `sky` 21, `lotus` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `no` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `diamond` 19, `line` 18, `full` 18, `waist` 18, `the` 18, `color` 17, `three` 17, `water` 17, `sunflower` 17, `⟨satzbau:praeposition⟩` 17, `⟨satzbau:mass-ohne-zahl⟩` 17, `starlight` 16
 
