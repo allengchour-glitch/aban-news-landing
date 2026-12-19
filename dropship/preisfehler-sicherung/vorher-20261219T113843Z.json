@@ -1,0 +1,6465 @@
+{
+ "gesichert": "2026-12-19T11:38:43Z",
+ "quelle": "Shopify Admin API, live gelesen",
+ "hinweis": "Preise je Variante vor dem Senken (neu_preisfehler_varianten); Rückweg: SCHARF=1 python3 automation/preisfehler_varianten.py --zurueck",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15522152448385",
+   "handle": "hundehalsband-fur-mittlere-und-grosse-hunde-b1582e",
+   "titel": "Hundehalsband für mittlere und grosse Hunde",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-hunde",
+    "katze",
+    "pet",
+    "sort-haustier",
+    "sort-hunde",
+    "sort-tier-halsbaender"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/56203980865921",
+     "sku": "CJJJCWGX00509-Blue-S",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 7.47,
+     "gramm": 130.0,
+     "werte": "Blau / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826411911",
+     "sku": "CJJJCWGX00509-Blue-M",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 8.15,
+     "gramm": 150.0,
+     "werte": "Blau / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826444679",
+     "sku": "CJJJCWGX00509-Blue-L",
+     "preis": 33.9,
+     "streich": null,
+     "ek": 9.12,
+     "gramm": 170.0,
+     "werte": "Blau / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826477447",
+     "sku": "CJJJCWGX00509-Blue-XL",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 9.84,
+     "gramm": 190.0,
+     "werte": "Blau / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826510215",
+     "sku": "CJJJCWGX00509-Red-S",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 7.47,
+     "gramm": 130.0,
+     "werte": "Rot / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826542983",
+     "sku": "CJJJCWGX00509-Red-M",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 8.15,
+     "gramm": 150.0,
+     "werte": "Rot / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826575751",
+     "sku": "CJJJCWGX00509-Red-L",
+     "preis": 33.9,
+     "streich": null,
+     "ek": 9.12,
+     "gramm": 170.0,
+     "werte": "Rot / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826608519",
+     "sku": "CJJJCWGX00509-Red-XL",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 9.84,
+     "gramm": 190.0,
+     "werte": "Rot / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826641287",
+     "sku": "CJJJCWGX00509-Black-S",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 7.47,
+     "gramm": 130.0,
+     "werte": "Schwarz / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826674055",
+     "sku": "CJJJCWGX00509-Black-M",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 8.15,
+     "gramm": 150.0,
+     "werte": "Schwarz / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826706823",
+     "sku": "CJJJCWGX00509-Black-L",
+     "preis": 33.9,
+     "streich": null,
+     "ek": 9.12,
+     "gramm": 170.0,
+     "werte": "Schwarz / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679826739591",
+     "sku": "CJJJCWGX00509-Black-XL",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 9.84,
+     "gramm": 190.0,
+     "werte": "Schwarz / XL"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16653942358407",
+   "handle": "usb-c-7-in-1-dock-mit-hdmi-ausgang-und-kabeltr-612700",
+   "titel": "USB-C 7-in-1 Dock mit HDMI-Ausgang und Kabeltrennung",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-hdmi",
+    "anschluss-usbc",
+    "buero",
+    "cj-real",
+    "dropship",
+    "homeoffice",
+    "neuheit",
+    "schreibwaren",
+    "schule",
+    "sort-buero",
+    "sort-kabel-adapter",
+    "sort-usb-hubs-docks",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68262628196743",
+     "sku": "CJSJ216635601AZ",
+     "preis": 38.9,
+     "streich": null,
+     "ek": 14.36,
+     "gramm": 280.0,
+     "werte": "7-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628229511",
+     "sku": "CJSJ216635602BY",
+     "preis": 38.9,
+     "streich": null,
+     "ek": 12.55,
+     "gramm": 250.0,
+     "werte": "4-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628262279",
+     "sku": "CJSJ216635603CX",
+     "preis": 38.9,
+     "streich": null,
+     "ek": 13.61,
+     "gramm": 260.0,
+     "werte": "5-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628295047",
+     "sku": "CJSJ216635604DW",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 14.52,
+     "gramm": 270.0,
+     "werte": "6-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628327815",
+     "sku": "CJSJ216635605EV",
+     "preis": 38.9,
+     "streich": null,
+     "ek": 10.56,
+     "gramm": 240.0,
+     "werte": "3-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628360583",
+     "sku": "CJSJ216635606FU",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.87,
+     "gramm": 83.0,
+     "werte": "8-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628393351",
+     "sku": "CJSJ216635607GT",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 20.67,
+     "gramm": 300.0,
+     "werte": "9-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628426119",
+     "sku": "CJSJ216635608HS",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 22.63,
+     "gramm": 310.0,
+     "werte": "10-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628458887",
+     "sku": "CJSJ216635609IR",
+     "preis": 55.9,
+     "streich": null,
+     "ek": 29.36,
+     "gramm": 320.0,
+     "werte": "11-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628491655",
+     "sku": "CJSJ216635610JQ",
+     "preis": 57.9,
+     "streich": null,
+     "ek": 31.02,
+     "gramm": 330.0,
+     "werte": "12-In-1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68262628524423",
+     "sku": "CJSJ216635611KP",
+     "preis": 38.9,
+     "streich": null,
+     "ek": 10.1,
+     "gramm": 290.0,
+     "werte": "8-In-2"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16610074329479",
+   "handle": "weinkuhler-set-mit-dekanter-und-glasern-625500",
+   "titel": "Weinkühler-Set mit Dekanter und Gläsern",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "geschenkwelt-hochzeit",
+    "haushalt",
+    "kochen",
+    "kueche",
+    "neuheit",
+    "sort-bar-wein-weinzubehoer",
+    "sort-bar-weinzubehoer",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67879873151367",
+     "sku": "CJCF218241801AZ",
+     "preis": 120.9,
+     "streich": null,
+     "ek": 93.62,
+     "gramm": 1250.0,
+     "werte": "Kühl-Weindekanter, 1250 ml"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879873184135",
+     "sku": "CJCF218241802BY",
+     "preis": 120.9,
+     "streich": null,
+     "ek": 35.13,
+     "gramm": 500.0,
+     "werte": "Whiskey Glass 300ml"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879873216903",
+     "sku": "CJCF218241803CX",
+     "preis": 120.9,
+     "streich": null,
+     "ek": 31.87,
+     "gramm": 300.0,
+     "werte": "Cooling Snack Dish 170ml"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67879873249671",
+     "sku": "CJCF218241804DW",
+     "preis": 120.9,
+     "streich": null,
+     "ek": 49.39,
+     "gramm": 1100.0,
+     "werte": "Cooling Snack Dish 600ml"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15480492523905",
+   "handle": "mobile-ssd-fur-direkte-smartphone-verbindung-602100",
+   "titel": "Mobile SSD für direkte Smartphone-Verbindung",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kat-handy",
+    "natel",
+    "rueckhol-0907",
+    "sort-pc-komponenten",
+    "sort-ssd-festplatten",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67874469642631",
+     "sku": "CJYD234252502BY",
+     "preis": 127.9,
+     "streich": null,
+     "ek": 33.81,
+     "gramm": 95.0,
+     "werte": "120GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874469675399",
+     "sku": "CJYD234252503CX",
+     "preis": 146.9,
+     "streich": null,
+     "ek": 46.64,
+     "gramm": 95.0,
+     "werte": "240GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874469708167",
+     "sku": "CJYD234252504DW",
+     "preis": 171.9,
+     "streich": null,
+     "ek": 64.26,
+     "gramm": 95.0,
+     "werte": "500GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874469740935",
+     "sku": "CJYD234252505EV",
+     "preis": 210.9,
+     "streich": null,
+     "ek": 91.14,
+     "gramm": 95.0,
+     "werte": "1TB"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16613860573575",
+   "handle": "muckennetz-fur-fenster-c815e1",
+   "titel": "Mückennetz für Fenster",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dekoration",
+    "dropship",
+    "haushalt",
+    "neuheit",
+    "sort-fliegengitter-insektenschutz-vorhaenge",
+    "wohnen"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67660737577351",
+     "sku": "CJJJJFCL00155-White-0.6x0.8m",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.83,
+     "gramm": 200.0,
+     "werte": "Weiss / 0.6×0.8 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086465415",
+     "sku": "CJJJJFCL00155-White-0.7x1m",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 10.62,
+     "gramm": 200.0,
+     "werte": "Weiss / 0.7×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086498183",
+     "sku": "CJJJJFCL00155-White-1x1.4m",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 13.14,
+     "gramm": 240.0,
+     "werte": "Weiss / 1×1.4 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086530951",
+     "sku": "CJJJJFCL00155-White-1x1m",
+     "preis": 34.9,
+     "streich": null,
+     "ek": 11.89,
+     "gramm": 220.0,
+     "werte": "Weiss / 1×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086563719",
+     "sku": "CJJJJFCL00155-White-1.2x1.4m",
+     "preis": 43.9,
+     "streich": null,
+     "ek": 13.62,
+     "gramm": 240.0,
+     "werte": "Weiss / 1.2×1.4 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086596487",
+     "sku": "CJJJJFCL00155-White-1.2x1.2m",
+     "preis": 42.9,
+     "streich": null,
+     "ek": 13.38,
+     "gramm": 240.0,
+     "werte": "Weiss / 1.2×1.2 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086629255",
+     "sku": "CJJJJFCL00155-White- 1.2x1m",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 12.53,
+     "gramm": 230.0,
+     "werte": "Weiss / 1.2×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086662023",
+     "sku": "CJJJJFCL00155-White-1.2x1.8m",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 15.01,
+     "gramm": 270.0,
+     "werte": "Weiss / 1.2×1.8 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086694791",
+     "sku": "CJJJJFCL00155-White-1.2x1.5m",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 14.26,
+     "gramm": 250.0,
+     "werte": "Weiss / 1.2×1.5 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086727559",
+     "sku": "CJJJJFCL00155-White-1.3x1.5m",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 14.03,
+     "gramm": 250.0,
+     "werte": "Weiss / 1.3×1.5 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086760327",
+     "sku": "CJJJJFCL00155-White-1.4x1.5m",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 14.51,
+     "gramm": 250.0,
+     "werte": "Weiss / 1.4×1.5 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086793095",
+     "sku": "CJJJJFCL00155-White-1.4x1.6m",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 15.01,
+     "gramm": 270.0,
+     "werte": "Weiss / 1.4×1.6 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086825863",
+     "sku": "CJJJJFCL00155-White-1.5x1.8m",
+     "preis": 53.9,
+     "streich": null,
+     "ek": 15.5,
+     "gramm": 270.0,
+     "werte": "Weiss / 1.5×1.8 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086858631",
+     "sku": "CJJJJFCL00155-White-1.5x1.5m",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 14.52,
+     "gramm": 240.0,
+     "werte": "Weiss / 1.5×1.5 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086891399",
+     "sku": "CJJJJFCL00155-White-1.5x1m",
+     "preis": 43.9,
+     "streich": null,
+     "ek": 13.62,
+     "gramm": 240.0,
+     "werte": "Weiss / 1.5×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086924167",
+     "sku": "CJJJJFCL00155-White-1.6x1.6m",
+     "preis": 51.9,
+     "streich": null,
+     "ek": 15.25,
+     "gramm": 270.0,
+     "werte": "Weiss / 1.6×1.6 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086956935",
+     "sku": "CJJJJFCL00155-White-1.8x1m",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 14.02,
+     "gramm": 220.0,
+     "werte": "Weiss / 1.8×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671086989703",
+     "sku": "CJJJJFCL00155-White-1.8x2m",
+     "preis": 61.9,
+     "streich": null,
+     "ek": 16.69,
+     "gramm": 270.0,
+     "werte": "Weiss / 1.8×2 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087022471",
+     "sku": "CJJJJFCL00155-White-2x1m",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 14.68,
+     "gramm": 250.0,
+     "werte": "Weiss / 2×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087055239",
+     "sku": "CJJJJFCL00155-White-3x1m",
+     "preis": 56.9,
+     "streich": null,
+     "ek": 16.95,
+     "gramm": 330.0,
+     "werte": "Weiss / 3×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087088007",
+     "sku": "CJJJJFCL00155-Gray-0.6x0.8m",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 9.83,
+     "gramm": 200.0,
+     "werte": "Grau / 0.6×0.8 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087120775",
+     "sku": "CJJJJFCL00155-Gray-0.7x1m",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 10.62,
+     "gramm": 200.0,
+     "werte": "Grau / 0.7×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087153543",
+     "sku": "CJJJJFCL00155-Gray-1x1.4m",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 13.14,
+     "gramm": 240.0,
+     "werte": "Grau / 1×1.4 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087186311",
+     "sku": "CJJJJFCL00155-Gray-1x1m",
+     "preis": 34.9,
+     "streich": null,
+     "ek": 11.89,
+     "gramm": 220.0,
+     "werte": "Grau / 1×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087219079",
+     "sku": "CJJJJFCL00155-Gray-1.2x1.4m",
+     "preis": 43.9,
+     "streich": null,
+     "ek": 13.62,
+     "gramm": 240.0,
+     "werte": "Grau / 1.2×1.4 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087251847",
+     "sku": "CJJJJFCL00155-Gray-1.2x1.2m",
+     "preis": 42.9,
+     "streich": null,
+     "ek": 13.38,
+     "gramm": 240.0,
+     "werte": "Grau / 1.2×1.2 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087284615",
+     "sku": "CJJJJFCL00155-Gray- 1.2x1m",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 12.53,
+     "gramm": 230.0,
+     "werte": "Grau / 1.2×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087317383",
+     "sku": "CJJJJFCL00155-Gray-1.2x1.8m",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 15.01,
+     "gramm": 270.0,
+     "werte": "Grau / 1.2×1.8 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087350151",
+     "sku": "CJJJJFCL00155-Gray-1.2x1.5m",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 14.26,
+     "gramm": 250.0,
+     "werte": "Grau / 1.2×1.5 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087382919",
+     "sku": "CJJJJFCL00155-Gray-1.3x1.5m",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 14.03,
+     "gramm": 250.0,
+     "werte": "Grau / 1.3×1.5 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087415687",
+     "sku": "CJJJJFCL00155-Gray-1.4x1.5m",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 14.51,
+     "gramm": 250.0,
+     "werte": "Grau / 1.4×1.5 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087448455",
+     "sku": "CJJJJFCL00155-Gray-1.4x1.6m",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 15.01,
+     "gramm": 270.0,
+     "werte": "Grau / 1.4×1.6 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087481223",
+     "sku": "CJJJJFCL00155-Gray-1.5x1.8m",
+     "preis": 53.9,
+     "streich": null,
+     "ek": 15.5,
+     "gramm": 270.0,
+     "werte": "Grau / 1.5×1.8 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087513991",
+     "sku": "CJJJJFCL00155-Gray-1.5x1.5m",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 14.52,
+     "gramm": 240.0,
+     "werte": "Grau / 1.5×1.5 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087546759",
+     "sku": "CJJJJFCL00155-Gray-1.5x1m",
+     "preis": 43.9,
+     "streich": null,
+     "ek": 13.62,
+     "gramm": 240.0,
+     "werte": "Grau / 1.5×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087579527",
+     "sku": "CJJJJFCL00155-Gray-1.6x1.6m",
+     "preis": 51.9,
+     "streich": null,
+     "ek": 15.25,
+     "gramm": 270.0,
+     "werte": "Grau / 1.6×1.6 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087612295",
+     "sku": "CJJJJFCL00155-Gray-1.8x1m",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 14.02,
+     "gramm": 220.0,
+     "werte": "Grau / 1.8×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087645063",
+     "sku": "CJJJJFCL00155-Gray-1.8x2m",
+     "preis": 61.9,
+     "streich": null,
+     "ek": 16.69,
+     "gramm": 270.0,
+     "werte": "Grau / 1.8×2 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087677831",
+     "sku": "CJJJJFCL00155-Gray-2x1m",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 14.68,
+     "gramm": 250.0,
+     "werte": "Grau / 2×1 m"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671087710599",
+     "sku": "CJJJJFCL00155-Gray-3x1m",
+     "preis": 56.9,
+     "streich": null,
+     "ek": 16.95,
+     "gramm": 330.0,
+     "werte": "Grau / 3×1 m"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16616519958919",
+   "handle": "outdoor-rucksack-fur-bergsteigen-reisen-cb3d0f",
+   "titel": "Outdoor Rucksack für Bergsteigen & Reisen",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "fitness",
+    "kat-taschen",
+    "kategorie-tasche",
+    "neuheit",
+    "outdoor",
+    "sort-damen-weitere-taschen",
+    "sort-herren-weitere-taschen",
+    "sort-rucksaecke",
+    "sort-sub-reise",
+    "sort-wander-klettern",
+    "sort-wander-outdoor-rucksaecke",
+    "sport",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67874986819975",
+     "sku": "CJYDYDYD00274-Green",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 16.14,
+     "gramm": 550.0,
+     "werte": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874986852743",
+     "sku": "CJYDYDYD00274-Malachite Green",
+     "preis": 96.9,
+     "streich": null,
+     "ek": 48.65,
+     "gramm": 580.0,
+     "werte": "Malachitgrün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874986885511",
+     "sku": "CJYDYDYD00274-Blue",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 16.14,
+     "gramm": 550.0,
+     "werte": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874986918279",
+     "sku": "CJYDYDYD00274-Black",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 16.14,
+     "gramm": 550.0,
+     "werte": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874986951047",
+     "sku": "CJYDYDYD00274-Army Green",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 16.14,
+     "gramm": 550.0,
+     "werte": "Armeegrün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874986983815",
+     "sku": "CJYDYDYD00274-Red",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 16.14,
+     "gramm": 550.0,
+     "werte": "Rot"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874987016583",
+     "sku": "CJYDYDYD00274-Orange",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 16.14,
+     "gramm": 550.0,
+     "werte": "Orange"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15495215382913",
+   "handle": "rollender-katzen-teaserball-741568",
+   "titel": "Rollender Katzen-Teaserball",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "bildmass-ok-0907",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-katzen",
+    "katze",
+    "neuheit",
+    "pet",
+    "rueckhol-0907",
+    "sort-haustier",
+    "sort-katzen",
+    "sort-tier-katzenspielzeug",
+    "sort-tier-katzenspielzeug-feder",
+    "sort-tier-spielzeug"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/56087181132161",
+     "sku": "CJMY196547501AZ",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.02,
+     "gramm": 61.0,
+     "werte": "Blau / 1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67652518314375",
+     "sku": "CJMY196547504DW",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 11.35,
+     "gramm": 118.0,
+     "werte": "Blau / 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67652518347143",
+     "sku": "CJMY196547503CX",
+     "preis": 56.9,
+     "streich": null,
+     "ek": 15.33,
+     "gramm": 177.0,
+     "werte": "Blau / 3 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67652518379911",
+     "sku": "CJMY196547502BY",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.02,
+     "gramm": 61.0,
+     "werte": "Rosa / 1 Stück"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16617689874823",
+   "handle": "knieschoner-mit-langen-riemen-884992",
+   "titel": "Knieschoner mit langen Riemen",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "fitness",
+    "neuheit",
+    "outdoor",
+    "sort-sport-schutzausruestung",
+    "sport"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67675917451655",
+     "sku": "CJJM100796901AZ",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.14,
+     "gramm": 120.0,
+     "werte": "Grün / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392460167",
+     "sku": "CJJM100796902BY",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.3,
+     "gramm": 130.0,
+     "werte": "Grün / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392492935",
+     "sku": "CJJM100796903CX",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.46,
+     "gramm": 140.0,
+     "werte": "Grün / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392525703",
+     "sku": "CJJM100796904DW",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.63,
+     "gramm": 150.0,
+     "werte": "Grün / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392558471",
+     "sku": "CJJM100796905EV",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.79,
+     "gramm": 160.0,
+     "werte": "Grün / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392591239",
+     "sku": "CJJM100796906FU",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.95,
+     "gramm": 170.0,
+     "werte": "Grün / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392624007",
+     "sku": "CJJM100796911KP",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.36,
+     "gramm": 228.0,
+     "werte": "2er-Set · Grün / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392656775",
+     "sku": "CJJM100796910JQ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.62,
+     "gramm": 244.0,
+     "werte": "2er-Set · Grün / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392689543",
+     "sku": "CJJM100796909IR",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.88,
+     "gramm": 260.0,
+     "werte": "2er-Set · Grün / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392722311",
+     "sku": "CJJM100796912LO",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.34,
+     "gramm": 288.0,
+     "werte": "2er-Set · Grün / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392755079",
+     "sku": "CJJM100796907GT",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.8,
+     "gramm": 316.0,
+     "werte": "2er-Set · Grün / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392787847",
+     "sku": "CJJM100796908HS",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 14.09,
+     "gramm": 334.0,
+     "werte": "2er-Set · Grün / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392820615",
+     "sku": "CJJM100796917QJ",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 16.84,
+     "gramm": 342.0,
+     "werte": "3er-Set · Grün / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392853383",
+     "sku": "CJJM100796916PK",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 17.23,
+     "gramm": 366.0,
+     "werte": "3er-Set · Grün / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392886151",
+     "sku": "CJJM100796915OL",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 17.62,
+     "gramm": 390.0,
+     "werte": "3er-Set · Grün / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392918919",
+     "sku": "CJJM100796918RI",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.31,
+     "gramm": 432.0,
+     "werte": "3er-Set · Grün / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392951687",
+     "sku": "CJJM100796913MN",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.99,
+     "gramm": 474.0,
+     "werte": "3er-Set · Grün / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681392984455",
+     "sku": "CJJM100796914NM",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.43,
+     "gramm": 501.0,
+     "werte": "3er-Set · Grün / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393017223",
+     "sku": "CJJM100796923WD",
+     "preis": 78.9,
+     "streich": null,
+     "ek": 21.33,
+     "gramm": 456.0,
+     "werte": "4er-Set · Grün / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393049991",
+     "sku": "CJJM100796922VE",
+     "preis": 78.9,
+     "streich": null,
+     "ek": 21.85,
+     "gramm": 488.0,
+     "werte": "4er-Set · Grün / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393082759",
+     "sku": "CJJM100796921UF",
+     "preis": 78.9,
+     "streich": null,
+     "ek": 22.37,
+     "gramm": 520.0,
+     "werte": "4er-Set · Grün / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393115527",
+     "sku": "CJJM100796924XC",
+     "preis": 78.9,
+     "streich": null,
+     "ek": 23.28,
+     "gramm": 576.0,
+     "werte": "4er-Set · Grün / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393148295",
+     "sku": "CJJM100796919SH",
+     "preis": 78.9,
+     "streich": null,
+     "ek": 24.2,
+     "gramm": 632.0,
+     "werte": "4er-Set · Grün / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393181063",
+     "sku": "CJJM100796920TG",
+     "preis": 78.9,
+     "streich": null,
+     "ek": 24.78,
+     "gramm": 668.0,
+     "werte": "4er-Set · Grün / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393213831",
+     "sku": "CJJM100796929CX",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.14,
+     "gramm": 120.0,
+     "werte": "Schwarz / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393246599",
+     "sku": "CJJM100796928BY",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.3,
+     "gramm": 130.0,
+     "werte": "Schwarz / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393279367",
+     "sku": "CJJM100796927AZ",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.46,
+     "gramm": 140.0,
+     "werte": "Schwarz / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393312135",
+     "sku": "CJJM100796930DW",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.63,
+     "gramm": 150.0,
+     "werte": "Schwarz / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393344903",
+     "sku": "CJJM100796925YB",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.79,
+     "gramm": 160.0,
+     "werte": "Schwarz / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393377671",
+     "sku": "CJJM100796926ZA",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.95,
+     "gramm": 170.0,
+     "werte": "Schwarz / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393410439",
+     "sku": "CJJM100796935IR",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.14,
+     "gramm": 120.0,
+     "werte": "Orange / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393443207",
+     "sku": "CJJM100796934HS",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.3,
+     "gramm": 130.0,
+     "werte": "Orange / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393475975",
+     "sku": "CJJM100796933GT",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.46,
+     "gramm": 140.0,
+     "werte": "Orange / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393508743",
+     "sku": "CJJM100796936JQ",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.63,
+     "gramm": 150.0,
+     "werte": "Orange / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393541511",
+     "sku": "CJJM100796931EV",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.79,
+     "gramm": 160.0,
+     "werte": "Orange / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393574279",
+     "sku": "CJJM100796932FU",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 8.95,
+     "gramm": 170.0,
+     "werte": "Orange / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393607047",
+     "sku": "CJJM100796941OL",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.66,
+     "gramm": 246.0,
+     "werte": "2er-Set · Schwarz / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393639815",
+     "sku": "CJJM100796940NM",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.85,
+     "gramm": 258.0,
+     "werte": "2er-Set · Schwarz / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393672583",
+     "sku": "CJJM100796939MN",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.08,
+     "gramm": 272.0,
+     "werte": "2er-Set · Schwarz / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393705351",
+     "sku": "CJJM100796942PK",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.54,
+     "gramm": 300.0,
+     "werte": "2er-Set · Schwarz / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393738119",
+     "sku": "CJJM100796937KP",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.8,
+     "gramm": 316.0,
+     "werte": "2er-Set · Schwarz / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393770887",
+     "sku": "CJJM100796938LO",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.99,
+     "gramm": 328.0,
+     "werte": "2er-Set · Schwarz / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393803655",
+     "sku": "CJJM100796947UF",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.36,
+     "gramm": 228.0,
+     "werte": "2er-Set · Orange / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393836423",
+     "sku": "CJJM100796946TG",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.69,
+     "gramm": 248.0,
+     "werte": "2er-Set · Orange / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393869191",
+     "sku": "CJJM100796945SH",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.75,
+     "gramm": 252.0,
+     "werte": "2er-Set · Orange / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393901959",
+     "sku": "CJJM100796948VE",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.34,
+     "gramm": 288.0,
+     "werte": "2er-Set · Orange / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393934727",
+     "sku": "CJJM100796943QJ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.28,
+     "gramm": 284.0,
+     "werte": "2er-Set · Orange / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67681393967495",
+     "sku": "CJJM100796944RI",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.99,
+     "gramm": 328.0,
+     "werte": "2er-Set · Orange / 3XL"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16609737539975",
+   "handle": "ratschenschlussel-verstellbar-061d2f",
+   "titel": "Ratschenschlüssel verstellbar",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "sort-werkzeug-hand",
+    "werkzeug"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67641287704967",
+     "sku": "CJJZGJSD00830-A 6inch",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 12.5,
+     "gramm": 330.0,
+     "werte": "A 6 Zoll"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743806423431",
+     "sku": "CJJZGJSD00830-B 10inch",
+     "preis": 70.9,
+     "streich": null,
+     "ek": 19.24,
+     "gramm": 520.0,
+     "werte": "B 10 Zoll"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743806456199",
+     "sku": "CJJZGJSD00830-C 10inch",
+     "preis": 35.9,
+     "streich": null,
+     "ek": 15.41,
+     "gramm": 520.0,
+     "werte": "C 10 Zoll"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743806488967",
+     "sku": "CJJZGJSD00830-A 12inch",
+     "preis": 95.9,
+     "streich": null,
+     "ek": 27.39,
+     "gramm": 860.0,
+     "werte": "A 12 Zoll"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743806521735",
+     "sku": "CJJZGJSD00830-A 8inch",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 14.02,
+     "gramm": 350.0,
+     "werte": "A 8 Zoll"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743806554503",
+     "sku": "CJJZGJSD00830-B 12inch",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 26.31,
+     "gramm": 860.0,
+     "werte": "B 12 Zoll"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743806587271",
+     "sku": "CJJZGJSD00830-C 12inch",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 22.33,
+     "gramm": 860.0,
+     "werte": "C 12 Zoll"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743806620039",
+     "sku": "CJJZGJSD00830-B 8inch",
+     "preis": 55.9,
+     "streich": null,
+     "ek": 19.83,
+     "gramm": 650.0,
+     "werte": "B 8 Zoll"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743806652807",
+     "sku": "CJJZGJSD00830-A 10inch",
+     "preis": 66.9,
+     "streich": null,
+     "ek": 18.77,
+     "gramm": 520.0,
+     "werte": "A 10 Zoll"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16615660814727",
+   "handle": "wimpernwelle-set-6bf12f",
+   "titel": "Wimpernwelle Set",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "beauty",
+    "cj-real",
+    "dropship",
+    "kosmetik",
+    "makeup",
+    "neuheit"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67667362840967",
+     "sku": "CJBJHZJJ00038-1pcs-Silver",
+     "preis": 43.9,
+     "streich": null,
+     "ek": 12.97,
+     "gramm": 142.0,
+     "werte": "1 Stück / Silber"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672738038151",
+     "sku": "CJBJHZJJ00038-1pcs-Black",
+     "preis": 38.9,
+     "streich": null,
+     "ek": 11.9,
+     "gramm": 135.0,
+     "werte": "1 Stück / Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672738070919",
+     "sku": "CJBJHZJJ00038-2pcs-Silver",
+     "preis": 56.9,
+     "streich": null,
+     "ek": 17.12,
+     "gramm": 269.0,
+     "werte": "2 Stück / Silber"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672738103687",
+     "sku": "CJBJHZJJ00038-2pcs-Black",
+     "preis": 65.9,
+     "streich": null,
+     "ek": 18.58,
+     "gramm": 269.0,
+     "werte": "2 Stück / Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672738136455",
+     "sku": "CJBJHZJJ00038-3pcs-Silver",
+     "preis": 84.9,
+     "streich": null,
+     "ek": 23.86,
+     "gramm": 396.0,
+     "werte": "3 Stück / Silber"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672738201991",
+     "sku": "CJBJHZJJ00038-4pcs-Silver",
+     "preis": 112.9,
+     "streich": null,
+     "ek": 30.67,
+     "gramm": 528.0,
+     "werte": "4 Stück / Silber"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16617747612039",
+   "handle": "keramik-geschirr-set-handbemalt-605400",
+   "titel": "Keramik Geschirr-Set handbemalt",
+   "status": "ACTIVE",
+   "tags": [
+    "aufbewahrung",
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "neuheit",
+    "organizer",
+    "wohnen"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67676262859143",
+     "sku": "CJCJ310618501AZ",
+     "preis": 32.9,
+     "streich": null,
+     "ek": 11.41,
+     "gramm": 340.0,
+     "werte": "1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679600116103",
+     "sku": "CJCJ310618502BY",
+     "preis": 41.9,
+     "streich": null,
+     "ek": 14.2,
+     "gramm": 460.0,
+     "werte": "2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679600148871",
+     "sku": "CJCJ310618503CX",
+     "preis": 67.9,
+     "streich": null,
+     "ek": 20.11,
+     "gramm": 700.0,
+     "werte": "3"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679600181639",
+     "sku": "CJCJ310618504DW",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 14.19,
+     "gramm": 440.0,
+     "werte": "4"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679600214407",
+     "sku": "CJCJ310618505EV",
+     "preis": 94.9,
+     "streich": null,
+     "ek": 76.61,
+     "gramm": 4250.0,
+     "werte": "5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679600247175",
+     "sku": "CJCJ310618506FU",
+     "preis": 67.9,
+     "streich": null,
+     "ek": 18.48,
+     "gramm": 600.0,
+     "werte": "6"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679600279943",
+     "sku": "CJCJ310618507GT",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.63,
+     "gramm": 200.0,
+     "werte": "7"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679600312711",
+     "sku": "CJCJ310618508HS",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 6.97,
+     "gramm": 85.0,
+     "werte": "8"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15454109860225",
+   "handle": "katzenleine-600700",
+   "titel": "Katzenleine",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-katzen",
+    "katze",
+    "pet",
+    "rueckhol-0907",
+    "sort-haustier",
+    "sort-tier-leinen",
+    "sub-katze",
+    "sub-tierkleidung",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68122392265095",
+     "sku": "CJYD277297502BY",
+     "preis": 74.9,
+     "streich": null,
+     "ek": 20.88,
+     "gramm": 240.0,
+     "werte": "Geheimnisvolles Schwarz / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392297863",
+     "sku": "CJYD277297503CX",
+     "preis": 80.9,
+     "streich": null,
+     "ek": 24.41,
+     "gramm": 270.0,
+     "werte": "Geheimnisvolles Schwarz / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392330631",
+     "sku": "CJYD277297504DW",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 27.96,
+     "gramm": 300.0,
+     "werte": "Geheimnisvolles Schwarz / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392363399",
+     "sku": "CJYD277297505EV",
+     "preis": 98.9,
+     "streich": null,
+     "ek": 36.06,
+     "gramm": 330.0,
+     "werte": "Geheimnisvolles Schwarz / L5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392396167",
+     "sku": "CJYD277297506FU",
+     "preis": 103.9,
+     "streich": null,
+     "ek": 42.37,
+     "gramm": 530.0,
+     "werte": "Geheimnisvolles Schwarz / L8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392428935",
+     "sku": "CJYD277297501AZ",
+     "preis": 97.9,
+     "streich": null,
+     "ek": 35.49,
+     "gramm": 330.0,
+     "werte": "Rot / L5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392461703",
+     "sku": "CJYD277297507GT",
+     "preis": 102.9,
+     "streich": null,
+     "ek": 41.74,
+     "gramm": 530.0,
+     "werte": "Rot / L8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392494471",
+     "sku": "CJYD277297508HS",
+     "preis": 84.9,
+     "streich": null,
+     "ek": 27.54,
+     "gramm": 300.0,
+     "werte": "Rot / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392527239",
+     "sku": "CJYD277297509IR",
+     "preis": 79.9,
+     "streich": null,
+     "ek": 24.07,
+     "gramm": 270.0,
+     "werte": "Rot / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392560007",
+     "sku": "CJYD277297510JQ",
+     "preis": 74.9,
+     "streich": null,
+     "ek": 20.6,
+     "gramm": 240.0,
+     "werte": "Rot / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392592775",
+     "sku": "CJYD277297511KP",
+     "preis": 97.9,
+     "streich": null,
+     "ek": 35.49,
+     "gramm": 330.0,
+     "werte": "Blau / L5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392625543",
+     "sku": "CJYD277297512LO",
+     "preis": 102.9,
+     "streich": null,
+     "ek": 41.74,
+     "gramm": 530.0,
+     "werte": "Blau / L8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392658311",
+     "sku": "CJYD277297513MN",
+     "preis": 84.9,
+     "streich": null,
+     "ek": 27.54,
+     "gramm": 300.0,
+     "werte": "Blau / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392691079",
+     "sku": "CJYD277297514NM",
+     "preis": 79.9,
+     "streich": null,
+     "ek": 24.07,
+     "gramm": 270.0,
+     "werte": "Blau / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392723847",
+     "sku": "CJYD277297515OL",
+     "preis": 74.9,
+     "streich": null,
+     "ek": 20.6,
+     "gramm": 240.0,
+     "werte": "Blau / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392756615",
+     "sku": "CJYD277297516PK",
+     "preis": 97.9,
+     "streich": null,
+     "ek": 35.49,
+     "gramm": 330.0,
+     "werte": "Violett / L5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392789383",
+     "sku": "CJYD277297517QJ",
+     "preis": 102.9,
+     "streich": null,
+     "ek": 41.74,
+     "gramm": 530.0,
+     "werte": "Violett / L8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392822151",
+     "sku": "CJYD277297518RI",
+     "preis": 84.9,
+     "streich": null,
+     "ek": 27.54,
+     "gramm": 300.0,
+     "werte": "Violett / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392854919",
+     "sku": "CJYD277297519SH",
+     "preis": 79.9,
+     "streich": null,
+     "ek": 24.07,
+     "gramm": 270.0,
+     "werte": "Violett / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392887687",
+     "sku": "CJYD277297520TG",
+     "preis": 74.9,
+     "streich": null,
+     "ek": 20.6,
+     "gramm": 240.0,
+     "werte": "Violett / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392920455",
+     "sku": "CJYD277297521UF",
+     "preis": 107.9,
+     "streich": null,
+     "ek": 41.47,
+     "gramm": 330.0,
+     "werte": "Orange / L5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122392953223",
+     "sku": "CJYD277297525YB",
+     "preis": 91.9,
+     "streich": null,
+     "ek": 30.44,
+     "gramm": 240.0,
+     "werte": "Orange / XS"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15452692709761",
+   "handle": "mattierende-porenfrei-grundierung-volldeckend-521281",
+   "titel": "Mattierende Porenfrei Grundierung, volldeckend, langanhaltend, Fettkontrolle",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "beauty",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "kosmetik",
+    "makeup",
+    "rueckhol-0907",
+    "sort-teint-make-up"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/55898579992961",
+     "sku": "CJCZ297299501AZ",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 7.33,
+     "gramm": 117.0,
+     "werte": "30 ml 1 Stk"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67670544417159",
+     "sku": "CJCZ297299502BY",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 11.07,
+     "gramm": 234.0,
+     "werte": "60 ml 2 Stk"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67670544449927",
+     "sku": "CJCZ297299503CX",
+     "preis": 53.9,
+     "streich": null,
+     "ek": 14.81,
+     "gramm": 351.0,
+     "werte": "90 ml 3 Stk"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15450832667009",
+   "handle": "riesiger-teddybar-pluschtier-mit-leder-optik-3e7eb6",
+   "titel": "Riesiger Teddybär – Plüschtier mit Leder-Optik",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenkidee",
+    "geschenkideen",
+    "kat-kinder-baby",
+    "neu",
+    "plueschtier",
+    "rueckhol-0907",
+    "sort-kinder-baby",
+    "sort-pluesch-kuscheltiere",
+    "sort-puppen",
+    "teddybaer",
+    "trend",
+    "video-hit",
+    "viral"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/55889727553921",
+     "sku": "CJ-CJWJWJMR00412-gray-200cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 32.23,
+     "gramm": 1251.0,
+     "werte": "Grau / 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727586689",
+     "sku": "CJ-CJWJWJMR00412-White-160cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 27.82,
+     "gramm": 1038.0,
+     "werte": "Weiss / 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727619457",
+     "sku": "CJ-CJWJWJMR00412-White-260cm",
+     "preis": 53.9,
+     "streich": null,
+     "ek": 42.84,
+     "gramm": 1602.0,
+     "werte": "Weiss / 260 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727652225",
+     "sku": "CJ-CJWJWJMR00412-dark brown-160cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 25.68,
+     "gramm": 907.0,
+     "werte": "Dunkelbraun / 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727684993",
+     "sku": "CJ-CJWJWJMR00412-Pink-340cm",
+     "preis": 82.9,
+     "streich": null,
+     "ek": 66.77,
+     "gramm": 2441.0,
+     "werte": "Pink / 340 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727717761",
+     "sku": "CJ-CJWJWJMR00412-White-340cm",
+     "preis": 82.9,
+     "streich": null,
+     "ek": 66.53,
+     "gramm": 2441.0,
+     "werte": "Weiss / 340 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727750529",
+     "sku": "CJ-CJWJWJMR00412-gray-260cm",
+     "preis": 58.9,
+     "streich": null,
+     "ek": 47.54,
+     "gramm": 2020.0,
+     "werte": "Grau / 260 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727783297",
+     "sku": "CJ-CJWJWJMR00412-Pink-130cm",
+     "preis": 69.9,
+     "streich": null,
+     "ek": 56.28,
+     "gramm": 2976.0,
+     "werte": "Pink / 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727816065",
+     "sku": "CJ-CJWJWJMR00412-dark brown-100cm",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 38.34,
+     "gramm": 1885.0,
+     "werte": "Dunkelbraun / 100 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727848833",
+     "sku": "CJ-CJWJWJMR00412-Purple-160cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 23.56,
+     "gramm": 876.0,
+     "werte": "Lila / 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727881601",
+     "sku": "CJ-CJWJWJMR00412-gray-100cm",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 38.03,
+     "gramm": 1885.0,
+     "werte": "Grau / 100 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727914369",
+     "sku": "CJ-CJWJWJMR00412-Purple-100cm",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 39.71,
+     "gramm": 1885.0,
+     "werte": "Lila / 100 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727947137",
+     "sku": "CJ-CJWJWJMR00412-White-100cm",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 38.34,
+     "gramm": 1885.0,
+     "werte": "Weiss / 100 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889727979905",
+     "sku": "CJ-CJWJWJMR00412-Purple-80cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 28.48,
+     "gramm": 1242.0,
+     "werte": "Lila / 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728012673",
+     "sku": "CJ-CJWJWJMR00412-Light brown-160cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 25.18,
+     "gramm": 876.0,
+     "werte": "Hellbraun / 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728045441",
+     "sku": "CJ-CJWJWJMR00412-Light brown-80cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 14.23,
+     "gramm": 447.0,
+     "werte": "Hellbraun / 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728078209",
+     "sku": "CJ-CJWJWJMR00412-White-80cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 13.81,
+     "gramm": 447.0,
+     "werte": "Weiss / 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728110977",
+     "sku": "CJ-CJWJWJMR00412-gray-340cm",
+     "preis": 81.9,
+     "streich": null,
+     "ek": 65.58,
+     "gramm": 2441.0,
+     "werte": "Grau / 340 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728143745",
+     "sku": "CJ-CJWJWJMR00412-dark brown-200cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 32.2,
+     "gramm": 1174.0,
+     "werte": "Dunkelbraun / 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728176513",
+     "sku": "CJ-CJWJWJMR00412-Light brown-260cm",
+     "preis": 56.9,
+     "streich": null,
+     "ek": 45.3,
+     "gramm": 1753.0,
+     "werte": "Hellbraun / 260 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728209281",
+     "sku": "CJ-CJWJWJMR00412-Light brown-200cm",
+     "preis": 43.9,
+     "streich": null,
+     "ek": 34.71,
+     "gramm": 1328.0,
+     "werte": "Hellbraun / 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728242049",
+     "sku": "CJ-CJWJWJMR00412-dark brown-340cm",
+     "preis": 82.9,
+     "streich": null,
+     "ek": 66.53,
+     "gramm": 2441.0,
+     "werte": "Dunkelbraun / 340 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728274817",
+     "sku": "CJ-CJWJWJMR00412-dark brown-260cm",
+     "preis": 51.9,
+     "streich": null,
+     "ek": 41.72,
+     "gramm": 1533.0,
+     "werte": "Dunkelbraun / 260 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728307585",
+     "sku": "CJ-CJWJWJMR00412-gray-130cm",
+     "preis": 69.9,
+     "streich": null,
+     "ek": 56.28,
+     "gramm": 2976.0,
+     "werte": "Grau / 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728340353",
+     "sku": "CJ-CJWJWJMR00412-Purple-130cm",
+     "preis": 95.9,
+     "streich": null,
+     "ek": 77.28,
+     "gramm": 2976.0,
+     "werte": "Lila / 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728373121",
+     "sku": "CJ-CJWJWJMR00412-Purple-340cm",
+     "preis": 83.9,
+     "streich": null,
+     "ek": 67.38,
+     "gramm": 2441.0,
+     "werte": "Lila / 340 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728405889",
+     "sku": "CJ-CJWJWJMR00412-dark brown-80cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 11.25,
+     "gramm": 264.0,
+     "werte": "Dunkelbraun / 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728438657",
+     "sku": "CJ-CJWJWJMR00412-Light brown-100cm",
+     "preis": 50.9,
+     "streich": null,
+     "ek": 40.46,
+     "gramm": 1885.0,
+     "werte": "Hellbraun / 100 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728471425",
+     "sku": "CJ-CJWJWJMR00412-Pink-160cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 23.56,
+     "gramm": 876.0,
+     "werte": "Pink / 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728504193",
+     "sku": "CJ-CJWJWJMR00412-Purple-200cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 32.49,
+     "gramm": 1251.0,
+     "werte": "Lila / 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728536961",
+     "sku": "CJ-CJWJWJMR00412-dark brown-130cm",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 57.41,
+     "gramm": 2976.0,
+     "werte": "Dunkelbraun / 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728569729",
+     "sku": "CJ-CJWJWJMR00412-Purple-260cm",
+     "preis": 57.9,
+     "streich": null,
+     "ek": 46.56,
+     "gramm": 1960.0,
+     "werte": "Lila / 260 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728602497",
+     "sku": "CJ-CJWJWJMR00412-White-130cm",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 57.41,
+     "gramm": 2976.0,
+     "werte": "Weiss / 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728635265",
+     "sku": "CJ-CJWJWJMR00412-Pink-100cm",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 37.87,
+     "gramm": 1885.0,
+     "werte": "Pink / 100 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728668033",
+     "sku": "CJ-CJWJWJMR00412-gray-160cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 23.56,
+     "gramm": 876.0,
+     "werte": "Grau / 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728700801",
+     "sku": "CJ-CJWJWJMR00412-Pink-80cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 13.81,
+     "gramm": 447.0,
+     "werte": "Pink / 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728733569",
+     "sku": "CJ-CJWJWJMR00412-Light brown-340cm",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 68.99,
+     "gramm": 2441.0,
+     "werte": "Hellbraun / 340 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728766337",
+     "sku": "CJ-CJWJWJMR00412-Pink-260cm",
+     "preis": 58.9,
+     "streich": null,
+     "ek": 47.29,
+     "gramm": 1960.0,
+     "werte": "Pink / 260 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728799105",
+     "sku": "CJ-CJWJWJMR00412-gray-80cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 14.12,
+     "gramm": 447.0,
+     "werte": "Grau / 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728831873",
+     "sku": "CJ-CJWJWJMR00412-Light brown-130cm",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 18.97,
+     "gramm": 618.0,
+     "werte": "Hellbraun / 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55889728864641",
+     "sku": "CJ-CJWJWJMR00412-White-200cm",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 36.36,
+     "gramm": 1429.0,
+     "werte": "Weiss / 200 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15521218429313",
+   "handle": "super-schwieriges-katzen-alien-holzpuzzle-937408",
+   "titel": "Super Schwieriges Katzen-Alien Holzpuzzle",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "gadgets",
+    "kat-kinder-baby",
+    "kinder",
+    "mengenrabatt-a",
+    "sort-kinder-baby",
+    "sort-puzzles",
+    "sort-puzzles-3d-holz",
+    "sort-puzzles-holz",
+    "spielzeug",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67866051445127",
+     "sku": "CJJM174951801AZ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 10.97,
+     "gramm": 170.0,
+     "werte": "Süsse Katze Holz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866051477895",
+     "sku": "CJJM174951802BY",
+     "preis": 42.9,
+     "streich": null,
+     "ek": 12.44,
+     "gramm": 170.0,
+     "werte": "Regenbogen Süsse Katze"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866051510663",
+     "sku": "CJJM174951803CX",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 10.97,
+     "gramm": 170.0,
+     "werte": "Miau Miau Puzzle"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866051543431",
+     "sku": "CJJM174951804DW",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 10.97,
+     "gramm": 170.0,
+     "werte": "Katzenkorb"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866051576199",
+     "sku": "CJJM174951805EV",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 10.97,
+     "gramm": 170.0,
+     "werte": "Schelmische Katze"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866051608967",
+     "sku": "CJJM174951806FU",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 10.97,
+     "gramm": 170.0,
+     "werte": "Akrobatische Katze"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16610389885319",
+   "handle": "tischdecke-aus-chenille-mit-geometrischem-must-615700",
+   "titel": "Tischdecke aus Chenille mit geometrischem Muster",
+   "status": "ACTIVE",
+   "tags": [
+    "aufbewahrung",
+    "cj-real",
+    "decke",
+    "dropship",
+    "haushalt",
+    "mengenrabatt-b",
+    "neuheit",
+    "organizer",
+    "sort-tischdecken-schuerzen",
+    "sort-tischdecken-schuerzen-tischdecken-laeufer",
+    "varianten-nachgezogen-1025",
+    "wohnen"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67948120801671",
+     "sku": "CJYD317568701AZ",
+     "preis": 53.9,
+     "streich": null,
+     "ek": 14.87,
+     "gramm": 344.0,
+     "werte": "Rot / 90 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948120834439",
+     "sku": "CJYD317568702BY",
+     "preis": 57.9,
+     "streich": null,
+     "ek": 20.76,
+     "gramm": 504.0,
+     "werte": "Rot / 110 × 110 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948120867207",
+     "sku": "CJYD317568703CX",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.36,
+     "gramm": 686.0,
+     "werte": "Rot / 130 × 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948120899975",
+     "sku": "CJYD317568704DW",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.98,
+     "gramm": 724.0,
+     "werte": "Rot / 110 × 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948120932743",
+     "sku": "CJYD317568705EV",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 33.63,
+     "gramm": 920.0,
+     "werte": "Rot / 150 × 150 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948120965511",
+     "sku": "CJYD317568706FU",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 34.22,
+     "gramm": 956.0,
+     "werte": "Rot / 130 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948120998279",
+     "sku": "CJYD317568707GT",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 41.56,
+     "gramm": 1220.0,
+     "werte": "Rot / 150 × 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121031047",
+     "sku": "CJYD317568708HS",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 43.13,
+     "gramm": 1316.0,
+     "werte": "Rot / 180 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121063815",
+     "sku": "CJYD317568709IR",
+     "preis": 54.9,
+     "streich": null,
+     "ek": 15.1,
+     "gramm": 344.0,
+     "werte": "Kaffeefarbe / 90 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121096583",
+     "sku": "CJYD317568710JQ",
+     "preis": 57.9,
+     "streich": null,
+     "ek": 20.76,
+     "gramm": 504.0,
+     "werte": "Kaffeefarbe / 110 × 110 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121129351",
+     "sku": "CJYD317568711KP",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.36,
+     "gramm": 686.0,
+     "werte": "Kaffeefarbe / 130 × 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121162119",
+     "sku": "CJYD317568712LO",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.98,
+     "gramm": 724.0,
+     "werte": "Kaffeefarbe / 110 × 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121194887",
+     "sku": "CJYD317568713MN",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 33.63,
+     "gramm": 920.0,
+     "werte": "Kaffeefarbe / 150 × 150 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121227655",
+     "sku": "CJYD317568714NM",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 34.22,
+     "gramm": 956.0,
+     "werte": "Kaffeefarbe / 130 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121260423",
+     "sku": "CJYD317568715OL",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 41.56,
+     "gramm": 1220.0,
+     "werte": "Kaffeefarbe / 150 × 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121293191",
+     "sku": "CJYD317568716PK",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 43.13,
+     "gramm": 1316.0,
+     "werte": "Kaffeefarbe / 180 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121325959",
+     "sku": "CJYD317568717QJ",
+     "preis": 54.9,
+     "streich": null,
+     "ek": 15.1,
+     "gramm": 344.0,
+     "werte": "Blau / 90 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121358727",
+     "sku": "CJYD317568718RI",
+     "preis": 57.9,
+     "streich": null,
+     "ek": 20.76,
+     "gramm": 504.0,
+     "werte": "Blau / 110 × 110 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121391495",
+     "sku": "CJYD317568719SH",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.36,
+     "gramm": 686.0,
+     "werte": "Blau / 130 × 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121424263",
+     "sku": "CJYD317568720TG",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.98,
+     "gramm": 724.0,
+     "werte": "Blau / 110 × 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121457031",
+     "sku": "CJYD317568721UF",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 33.63,
+     "gramm": 920.0,
+     "werte": "Blau / 150 × 150 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121489799",
+     "sku": "CJYD317568722VE",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 34.22,
+     "gramm": 956.0,
+     "werte": "Blau / 130 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121522567",
+     "sku": "CJYD317568723WD",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 41.56,
+     "gramm": 1220.0,
+     "werte": "Blau / 150 × 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121555335",
+     "sku": "CJYD317568724XC",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 43.13,
+     "gramm": 1316.0,
+     "werte": "Blau / 180 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121588103",
+     "sku": "CJYD317568725YB",
+     "preis": 54.9,
+     "streich": null,
+     "ek": 15.1,
+     "gramm": 344.0,
+     "werte": "Grau / 90 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121620871",
+     "sku": "CJYD317568726ZA",
+     "preis": 57.9,
+     "streich": null,
+     "ek": 20.76,
+     "gramm": 504.0,
+     "werte": "Grau / 110 × 110 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121653639",
+     "sku": "CJYD317568727AZ",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.36,
+     "gramm": 686.0,
+     "werte": "Grau / 130 × 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121686407",
+     "sku": "CJYD317568728BY",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.98,
+     "gramm": 724.0,
+     "werte": "Grau / 110 × 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121719175",
+     "sku": "CJYD317568729CX",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 33.63,
+     "gramm": 920.0,
+     "werte": "Grau / 150 × 150 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121751943",
+     "sku": "CJYD317568730DW",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 34.22,
+     "gramm": 956.0,
+     "werte": "Grau / 130 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121784711",
+     "sku": "CJYD317568731EV",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 41.56,
+     "gramm": 1220.0,
+     "werte": "Grau / 150 × 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121817479",
+     "sku": "CJYD317568732FU",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 43.13,
+     "gramm": 1316.0,
+     "werte": "Grau / 180 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121850247",
+     "sku": "CJYD317568733GT",
+     "preis": 54.9,
+     "streich": null,
+     "ek": 15.1,
+     "gramm": 344.0,
+     "werte": "Dunkelgrün / 90 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121883015",
+     "sku": "CJYD317568734HS",
+     "preis": 57.9,
+     "streich": null,
+     "ek": 20.76,
+     "gramm": 504.0,
+     "werte": "Dunkelgrün / 110 × 110 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121915783",
+     "sku": "CJYD317568735IR",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.36,
+     "gramm": 686.0,
+     "werte": "Dunkelgrün / 130 × 130 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121948551",
+     "sku": "CJYD317568736JQ",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 26.98,
+     "gramm": 724.0,
+     "werte": "Dunkelgrün / 110 × 160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948121981319",
+     "sku": "CJYD317568737KP",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 33.63,
+     "gramm": 920.0,
+     "werte": "Dunkelgrün / 150 × 150 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948122014087",
+     "sku": "CJYD317568738LO",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 34.22,
+     "gramm": 956.0,
+     "werte": "Dunkelgrün / 130 × 180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948122046855",
+     "sku": "CJYD317568739MN",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 41.56,
+     "gramm": 1220.0,
+     "werte": "Dunkelgrün / 150 × 200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948122079623",
+     "sku": "CJYD317568740NM",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 43.13,
+     "gramm": 1316.0,
+     "werte": "Dunkelgrün / 180 × 180 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16617714123143",
+   "handle": "holz-sanduhr-15-minuten-628400",
+   "titel": "Holz-Sanduhr 15 Minuten",
+   "status": "ACTIVE",
+   "tags": [
+    "basteln",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit",
+    "uhr",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67880067760519",
+     "sku": "CJYD225054501AZ",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 25.56,
+     "gramm": 920.0,
+     "werte": "Quadratisch Drehbar Gross"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880067793287",
+     "sku": "CJYD225054502BY",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 24.74,
+     "gramm": 870.0,
+     "werte": "Doppelblasen Rotation"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880067826055",
+     "sku": "CJYD225054503CX",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.19,
+     "gramm": 1020.0,
+     "werte": "Bow Hourglass"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880067858823",
+     "sku": "CJYD225054504DW",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 13.73,
+     "gramm": 340.0,
+     "werte": "Massivholz Drehbar Klein"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880067891591",
+     "sku": "CJYD225054505EV",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 23.63,
+     "gramm": 820.0,
+     "werte": "Quadratisch Rotation Klein"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880067924359",
+     "sku": "CJYD225054506FU",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 15.07,
+     "gramm": 400.0,
+     "werte": "Alloy Rotating Hourglass"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880067957127",
+     "sku": "CJYD225054507GT",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 14.77,
+     "gramm": 400.0,
+     "werte": "Glitzernd Rotation"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880067989895",
+     "sku": "CJYD225054508HS",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 18.39,
+     "gramm": 580.0,
+     "werte": "Kleine weisse Sande"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880068022663",
+     "sku": "CJYD225054509IR",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 18.39,
+     "gramm": 580.0,
+     "werte": "Kleiner farbiger violetter Sand"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880068055431",
+     "sku": "CJYD225054510JQ",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 25.63,
+     "gramm": 930.0,
+     "werte": "Grosse weisse Sande"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880068088199",
+     "sku": "CJYD225054511KP",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 37.04,
+     "gramm": 1630.0,
+     "werte": "Grosser farbiger violetter Sand"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67880068120967",
+     "sku": "CJYD225054512LO",
+     "preis": 53.9,
+     "streich": null,
+     "ek": 39.97,
+     "gramm": 1630.0,
+     "werte": "Extra Grosse weisse Sande"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412945355137",
+   "handle": "herrenuhr-set-magnate-quarz-armband",
+   "titel": "Herrenuhr-Set «Magnate» – Quarz + Armband",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "herren",
+    "herrenuhr",
+    "kategorie-armband",
+    "neu",
+    "schmuck",
+    "uhr",
+    "Uhren"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/55747981771137",
+     "sku": "CJNS291394101AZ",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 12.46,
+     "gramm": 162.0,
+     "werte": "Schwarz-Roségold"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981803905",
+     "sku": "CJNS291394102BY",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 12.46,
+     "gramm": 162.0,
+     "werte": "Schwarzsilber"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981836673",
+     "sku": "CJNS291394103CX",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 12.46,
+     "gramm": 162.0,
+     "werte": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981869441",
+     "sku": "CJNS291394104DW",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 12.46,
+     "gramm": 162.0,
+     "werte": "Braun-Roségold"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16615661568391",
+   "handle": "wandbild-fur-wohnzimmer-600900",
+   "titel": "Wandbild für Wohnzimmer",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "basteln",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit",
+    "sort-wandbilder",
+    "sort-wandbilder-wanddeko",
+    "sort-wanddeko"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67667363922311",
+     "sku": "CJJT239974602BY",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733352327",
+     "sku": "CJJT239974603CX",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733385095",
+     "sku": "CJJT239974604DW",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 3"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733417863",
+     "sku": "CJJT239974605EV",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 4"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733450631",
+     "sku": "CJJT239974606FU",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733483399",
+     "sku": "CJJT239974607GT",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 6"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733516167",
+     "sku": "CJJT239974608HS",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 7"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733548935",
+     "sku": "CJJT239974609IR",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733581703",
+     "sku": "CJJT239974610JQ",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 9"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733614471",
+     "sku": "CJJT239974611KP",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 10"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733647239",
+     "sku": "CJJT239974612LO",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 11"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733680007",
+     "sku": "CJJT239974613MN",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 12"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733712775",
+     "sku": "CJJT239974614NM",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 13"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733745543",
+     "sku": "CJJT239974615OL",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 14"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733778311",
+     "sku": "CJJT239974616PK",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 15"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733811079",
+     "sku": "CJJT239974617QJ",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 16"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733843847",
+     "sku": "CJJT239974618RI",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 17"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733876615",
+     "sku": "CJJT239974619SH",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 18"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733909383",
+     "sku": "CJJT239974620TG",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 19"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733942151",
+     "sku": "CJJT239974621UF",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 20"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672733974919",
+     "sku": "CJJT239974622VE",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 21"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734007687",
+     "sku": "CJJT239974623WD",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 22"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734040455",
+     "sku": "CJJT239974624XC",
+     "preis": 21.9,
+     "streich": null,
+     "ek": 7.11,
+     "gramm": 80.0,
+     "werte": "20×30 cm / Modell 23"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734269831",
+     "sku": "CJJT239974625YB",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734302599",
+     "sku": "CJJT239974626ZA",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734335367",
+     "sku": "CJJT239974627AZ",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 3"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734368135",
+     "sku": "CJJT239974628BY",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 4"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734400903",
+     "sku": "CJJT239974629CX",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734433671",
+     "sku": "CJJT239974630DW",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 6"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734466439",
+     "sku": "CJJT239974631EV",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 7"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734499207",
+     "sku": "CJJT239974632FU",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734531975",
+     "sku": "CJJT239974633GT",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 9"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734564743",
+     "sku": "CJJT239974634HS",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 10"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734597511",
+     "sku": "CJJT239974635IR",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 11"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734630279",
+     "sku": "CJJT239974636JQ",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 12"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734663047",
+     "sku": "CJJT239974637KP",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 13"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734695815",
+     "sku": "CJJT239974638LO",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 14"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734728583",
+     "sku": "CJJT239974639MN",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 15"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734761351",
+     "sku": "CJJT239974640NM",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 16"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734794119",
+     "sku": "CJJT239974641OL",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 17"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734826887",
+     "sku": "CJJT239974642PK",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 18"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734859655",
+     "sku": "CJJT239974643QJ",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 19"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734892423",
+     "sku": "CJJT239974644RI",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 20"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734925191",
+     "sku": "CJJT239974645SH",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 21"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734957959",
+     "sku": "CJJT239974646TG",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 22"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672734990727",
+     "sku": "CJJT239974647UF",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 23"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735023495",
+     "sku": "CJJT239974699UF",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 24"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735056263",
+     "sku": "CJJT2399746100VE",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 25"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735089031",
+     "sku": "CJJT2399746101WD",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 26"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735121799",
+     "sku": "CJJT2399746102XC",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 27"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735154567",
+     "sku": "CJJT2399746103YB",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 28"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735187335",
+     "sku": "CJJT2399746104ZA",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.99,
+     "gramm": 150.0,
+     "werte": "30×45 cm / Modell 29"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735220103",
+     "sku": "CJJT239974648VE",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735252871",
+     "sku": "CJJT239974649WD",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735285639",
+     "sku": "CJJT239974650XC",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 3"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735318407",
+     "sku": "CJJT239974651YB",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 4"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735351175",
+     "sku": "CJJT239974652ZA",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735383943",
+     "sku": "CJJT239974653AZ",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 6"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735416711",
+     "sku": "CJJT239974654BY",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 7"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735449479",
+     "sku": "CJJT239974655CX",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735482247",
+     "sku": "CJJT239974656DW",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 9"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735515015",
+     "sku": "CJJT239974657EV",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 10"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735547783",
+     "sku": "CJJT239974658FU",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 11"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735580551",
+     "sku": "CJJT239974659GT",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 12"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735613319",
+     "sku": "CJJT239974660HS",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 13"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735646087",
+     "sku": "CJJT239974661IR",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 14"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735678855",
+     "sku": "CJJT239974662JQ",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 15"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735711623",
+     "sku": "CJJT239974663KP",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 16"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735744391",
+     "sku": "CJJT239974664LO",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 17"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735777159",
+     "sku": "CJJT239974665MN",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 18"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735809927",
+     "sku": "CJJT239974666NM",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 19"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735842695",
+     "sku": "CJJT239974667OL",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 20"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735875463",
+     "sku": "CJJT239974668PK",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 21"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735908231",
+     "sku": "CJJT239974669QJ",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 22"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672735940999",
+     "sku": "CJJT239974670RI",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 10.85,
+     "gramm": 170.0,
+     "werte": "40×60 cm / Modell 23"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736170375",
+     "sku": "CJJT239974671SH",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736203143",
+     "sku": "CJJT239974672TG",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736235911",
+     "sku": "CJJT239974673UF",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 3"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736268679",
+     "sku": "CJJT239974674VE",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 4"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736301447",
+     "sku": "CJJT239974675WD",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 5"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736334215",
+     "sku": "CJJT239974676XC",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 6"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736366983",
+     "sku": "CJJT239974677YB",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 7"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736399751",
+     "sku": "CJJT239974678ZA",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736432519",
+     "sku": "CJJT239974679AZ",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 9"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736465287",
+     "sku": "CJJT239974680BY",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 10"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736498055",
+     "sku": "CJJT239974681CX",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 11"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736530823",
+     "sku": "CJJT239974682DW",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 12"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736563591",
+     "sku": "CJJT239974683EV",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 13"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736596359",
+     "sku": "CJJT239974684FU",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 14"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736629127",
+     "sku": "CJJT239974685GT",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 15"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736661895",
+     "sku": "CJJT239974686HS",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 16"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736694663",
+     "sku": "CJJT239974687IR",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 17"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736727431",
+     "sku": "CJJT239974688JQ",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 18"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736760199",
+     "sku": "CJJT239974689KP",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 19"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736792967",
+     "sku": "CJJT239974690LO",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 20"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736825735",
+     "sku": "CJJT239974691MN",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 21"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736858503",
+     "sku": "CJJT239974692NM",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 22"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67672736891271",
+     "sku": "CJJT239974693OL",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 250.0,
+     "werte": "50×75 cm / Modell 23"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15509354185089",
+   "handle": "sport-smartwatch-mit-herz-und-blutsauerstoffme-671104",
+   "titel": "Sport-Smartwatch mit Herz- und Blutsauerstoffmessung",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "sort-smartwatches",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67814780273031",
+     "sku": "CJCS1427670-Green-L",
+     "preis": 26.9,
+     "streich": null,
+     "ek": 13.05,
+     "gramm": 160.0,
+     "werte": "Grün-L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814780305799",
+     "sku": "CJZN142766202BY",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 13.05,
+     "gramm": 160.0,
+     "werte": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814780338567",
+     "sku": "CJZN142766203CX",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 13.05,
+     "gramm": 160.0,
+     "werte": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814780371335",
+     "sku": "CJZN142766204DW",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 13.05,
+     "gramm": 160.0,
+     "werte": "Rot"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814780404103",
+     "sku": "CJZN142766205EV",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 13.05,
+     "gramm": 160.0,
+     "werte": "Gold"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814780436871",
+     "sku": "CJZN142766206FU",
+     "preis": 46.9,
+     "streich": null,
+     "ek": 13.05,
+     "gramm": 160.0,
+     "werte": "Goldnetz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814780469639",
+     "sku": "CJZN142766207GT",
+     "preis": 46.9,
+     "streich": null,
+     "ek": 13.05,
+     "gramm": 160.0,
+     "werte": "Pudernetz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814780502407",
+     "sku": "CJZN142766208HS",
+     "preis": 46.9,
+     "streich": null,
+     "ek": 13.05,
+     "gramm": 160.0,
+     "werte": "Dunkles Mesh"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16612710809991",
+   "handle": "keramische-haustier-schussel-s-4383b6",
+   "titel": "Keramische Haustier-Schüssel S",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "katze",
+    "neuheit",
+    "pet",
+    "sort-haustier",
+    "sort-tier-naepfe",
+    "sort-tier-naepfe-keramik",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67948246696327",
+     "sku": "CJJJCWGY02471-Red-L",
+     "preis": 41.9,
+     "streich": null,
+     "ek": 33.1,
+     "gramm": 1547.0,
+     "werte": "Rot / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948246729095",
+     "sku": "CJJJCWGY02471-Color-S",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 11.48,
+     "gramm": 320.0,
+     "werte": "Wie abgebildet / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948246761863",
+     "sku": "CJJJCWGY02471-Red-M",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 20.9,
+     "gramm": 854.0,
+     "werte": "Rot / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948246794631",
+     "sku": "CJJJCWGY02471-Color-L",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 32.59,
+     "gramm": 1547.0,
+     "werte": "Wie abgebildet / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948246827399",
+     "sku": "CJJJCWGY02471-Red-S",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 11.48,
+     "gramm": 320.0,
+     "werte": "Rot / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948246860167",
+     "sku": "CJJJCWGY02471-Black-L",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 32.59,
+     "gramm": 1547.0,
+     "werte": "Schwarz / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948246892935",
+     "sku": "CJJJCWGY02471-Color-M",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 20.9,
+     "gramm": 854.0,
+     "werte": "Wie abgebildet / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948246925703",
+     "sku": "CJJJCWGY02471-Black-S",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 11.48,
+     "gramm": 320.0,
+     "werte": "Schwarz / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948246958471",
+     "sku": "CJJJCWGY02471-Black-M",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 20.9,
+     "gramm": 854.0,
+     "werte": "Schwarz / M"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15523238019457",
+   "handle": "katzen-brustgeschirr-mit-leine-fc53f6",
+   "titel": "Katzen-Brustgeschirr mit Leine",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-katzen",
+    "katze",
+    "mengenrabatt-a",
+    "pet",
+    "sort-haustier",
+    "sort-katzen",
+    "sort-tier-halsband-leine-sets",
+    "sort-tier-sets-geschirr",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67870994170247",
+     "sku": "CJJJCWGX00390-Yellow-L",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 14.0,
+     "gramm": 80.0,
+     "werte": "Gelb / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994203015",
+     "sku": "CJJJCWGX00390-Pink-M",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 14.0,
+     "gramm": 60.0,
+     "werte": "Rosa / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994235783",
+     "sku": "CJJJCWGX00390-Orange-L",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 14.0,
+     "gramm": 80.0,
+     "werte": "Orange / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994268551",
+     "sku": "CJJJCWGX00390-Yellow-M",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 14.0,
+     "gramm": 60.0,
+     "werte": "Gelb / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994301319",
+     "sku": "CJJJCWGX00390-Pink-L",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 14.0,
+     "gramm": 80.0,
+     "werte": "Rosa / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994334087",
+     "sku": "CJJJCWGX00390-Blue-M",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 14.0,
+     "gramm": 60.0,
+     "werte": "Blau / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994366855",
+     "sku": "CJJJCWGX00390-Blue-S",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 12.7,
+     "gramm": 40.0,
+     "werte": "Blau / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994399623",
+     "sku": "CJJJCWGX00390-Orange-S",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 12.7,
+     "gramm": 40.0,
+     "werte": "Orange / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994432391",
+     "sku": "CJJJCWGX00390-Pink-S",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 12.7,
+     "gramm": 40.0,
+     "werte": "Rosa / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994465159",
+     "sku": "CJJJCWGX00390-Blue-L",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 14.0,
+     "gramm": 80.0,
+     "werte": "Blau / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994497927",
+     "sku": "CJJJCWGX00390-Orange-M",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 14.0,
+     "gramm": 60.0,
+     "werte": "Orange / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870994530695",
+     "sku": "CJJJCWGX00390-Yellow-S",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 12.7,
+     "gramm": 40.0,
+     "werte": "Gelb / S"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15412830896513",
+   "handle": "relaxed-fit-hoodie-cosy-mit-fell-panel-kordelzug",
+   "titel": "Relaxed-Fit Hoodie «Cosy» – mit Fell-Panel & Kordelzug",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kat-damen-pullover",
+    "koll-hoodies",
+    "neu",
+    "sort-damen-hoodies-hoodie",
+    "sort-damen-hoodies-sweatshirts"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/55747640557953",
+     "sku": "CJWY291518101AZ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.29,
+     "gramm": 280.0,
+     "werte": "Grau / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640590721",
+     "sku": "CJWY291518102BY",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.61,
+     "gramm": 300.0,
+     "werte": "Grau / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640623489",
+     "sku": "CJWY291518103CX",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.94,
+     "gramm": 320.0,
+     "werte": "Grau / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640656257",
+     "sku": "CJWY291518104DW",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.26,
+     "gramm": 340.0,
+     "werte": "Grau / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640689025",
+     "sku": "CJWY291518105EV",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.59,
+     "gramm": 360.0,
+     "werte": "Grau / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640721793",
+     "sku": "CJWY291518106FU",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.91,
+     "gramm": 380.0,
+     "werte": "Grau / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640754561",
+     "sku": "CJWY291518107GT",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.24,
+     "gramm": 400.0,
+     "werte": "Grau / 4XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640787329",
+     "sku": "CJWY291518108HS",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 420.0,
+     "werte": "Grau / 5XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640820097",
+     "sku": "CJWY291518109IR",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.29,
+     "gramm": 280.0,
+     "werte": "Schwarz / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640852865",
+     "sku": "CJWY291518110JQ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.61,
+     "gramm": 300.0,
+     "werte": "Schwarz / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640885633",
+     "sku": "CJWY291518111KP",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.94,
+     "gramm": 320.0,
+     "werte": "Schwarz / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640918401",
+     "sku": "CJWY291518112LO",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.26,
+     "gramm": 340.0,
+     "werte": "Schwarz / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640951169",
+     "sku": "CJWY291518113MN",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.59,
+     "gramm": 360.0,
+     "werte": "Schwarz / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747640983937",
+     "sku": "CJWY291518114NM",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.91,
+     "gramm": 380.0,
+     "werte": "Schwarz / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641016705",
+     "sku": "CJWY291518115OL",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.24,
+     "gramm": 400.0,
+     "werte": "Schwarz / 4XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641049473",
+     "sku": "CJWY291518116PK",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 420.0,
+     "werte": "Schwarz / 5XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641082241",
+     "sku": "CJWY291518117QJ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.29,
+     "gramm": 280.0,
+     "werte": "Weinrot / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641115009",
+     "sku": "CJWY291518118RI",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.61,
+     "gramm": 300.0,
+     "werte": "Weinrot / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641147777",
+     "sku": "CJWY291518119SH",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.94,
+     "gramm": 320.0,
+     "werte": "Weinrot / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641180545",
+     "sku": "CJWY291518120TG",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.26,
+     "gramm": 340.0,
+     "werte": "Weinrot / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641213313",
+     "sku": "CJWY291518121UF",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.59,
+     "gramm": 360.0,
+     "werte": "Weinrot / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641246081",
+     "sku": "CJWY291518122VE",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.91,
+     "gramm": 380.0,
+     "werte": "Weinrot / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641278849",
+     "sku": "CJWY291518123WD",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.24,
+     "gramm": 400.0,
+     "werte": "Weinrot / 4XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641311617",
+     "sku": "CJWY291518124XC",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 420.0,
+     "werte": "Weinrot / 5XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641344385",
+     "sku": "CJWY291518125YB",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.29,
+     "gramm": 280.0,
+     "werte": "Blau / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641377153",
+     "sku": "CJWY291518126ZA",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.61,
+     "gramm": 300.0,
+     "werte": "Blau / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641409921",
+     "sku": "CJWY291518127AZ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.94,
+     "gramm": 320.0,
+     "werte": "Blau / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641442689",
+     "sku": "CJWY291518128BY",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.26,
+     "gramm": 340.0,
+     "werte": "Blau / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641475457",
+     "sku": "CJWY291518129CX",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.59,
+     "gramm": 360.0,
+     "werte": "Blau / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641508225",
+     "sku": "CJWY291518130DW",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.91,
+     "gramm": 380.0,
+     "werte": "Blau / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641540993",
+     "sku": "CJWY291518131EV",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.24,
+     "gramm": 400.0,
+     "werte": "Blau / 4XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641573761",
+     "sku": "CJWY291518132FU",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 420.0,
+     "werte": "Blau / 5XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641606529",
+     "sku": "CJWY291518133GT",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.29,
+     "gramm": 280.0,
+     "werte": "Braun / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641639297",
+     "sku": "CJWY291518134HS",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.61,
+     "gramm": 300.0,
+     "werte": "Braun / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641672065",
+     "sku": "CJWY291518135IR",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.94,
+     "gramm": 320.0,
+     "werte": "Braun / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641704833",
+     "sku": "CJWY291518136JQ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.26,
+     "gramm": 340.0,
+     "werte": "Braun / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641737601",
+     "sku": "CJWY291518137KP",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.59,
+     "gramm": 360.0,
+     "werte": "Braun / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641770369",
+     "sku": "CJWY291518138LO",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.91,
+     "gramm": 380.0,
+     "werte": "Braun / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641803137",
+     "sku": "CJWY291518139MN",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.24,
+     "gramm": 400.0,
+     "werte": "Braun / 4XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641835905",
+     "sku": "CJWY291518140NM",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 420.0,
+     "werte": "Braun / 5XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641868673",
+     "sku": "CJWY291518141OL",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.29,
+     "gramm": 280.0,
+     "werte": "Dunkelkaffeebraun / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641901441",
+     "sku": "CJWY291518142PK",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.61,
+     "gramm": 300.0,
+     "werte": "Dunkelkaffeebraun / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641934209",
+     "sku": "CJWY291518143QJ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.94,
+     "gramm": 320.0,
+     "werte": "Dunkelkaffeebraun / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641966977",
+     "sku": "CJWY291518144RI",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.26,
+     "gramm": 340.0,
+     "werte": "Dunkelkaffeebraun / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747641999745",
+     "sku": "CJWY291518145SH",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.59,
+     "gramm": 360.0,
+     "werte": "Dunkelkaffeebraun / XXL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747642032513",
+     "sku": "CJWY291518146TG",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 12.91,
+     "gramm": 380.0,
+     "werte": "Dunkelkaffeebraun / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747642065281",
+     "sku": "CJWY291518147UF",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.24,
+     "gramm": 400.0,
+     "werte": "Dunkelkaffeebraun / 4XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747642098049",
+     "sku": "CJWY291518148VE",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.57,
+     "gramm": 420.0,
+     "werte": "Dunkelkaffeebraun / 5XL"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16654365983111",
+   "handle": "tischlaufer-mit-quasten-und-jacquardmuster-636900",
+   "titel": "Tischläufer mit Quasten und Jacquardmuster",
+   "status": "ACTIVE",
+   "tags": [
+    "aufbewahrung",
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "neuheit",
+    "organizer",
+    "sort-tischdecken-schuerzen",
+    "sort-tischdecken-schuerzen-tischdecken-laeufer",
+    "wohnen"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67748023173511",
+     "sku": "CJCF327797001AZ",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 8.73,
+     "gramm": 185.0,
+     "werte": "33×120 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226269575",
+     "sku": "CJCF327797002BY",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 9.55,
+     "gramm": 215.0,
+     "werte": "33×140 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226302343",
+     "sku": "CJCF327797003CX",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 9.83,
+     "gramm": 220.0,
+     "werte": "33×160 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226335111",
+     "sku": "CJCF327797004DW",
+     "preis": 31.9,
+     "streich": null,
+     "ek": 10.47,
+     "gramm": 240.0,
+     "werte": "33×180 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226367879",
+     "sku": "CJCF327797005EV",
+     "preis": 34.9,
+     "streich": null,
+     "ek": 11.28,
+     "gramm": 270.0,
+     "werte": "33×200 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226400647",
+     "sku": "CJCF327797006FU",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 11.83,
+     "gramm": 285.0,
+     "werte": "33×220 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226433415",
+     "sku": "CJCF327797007GT",
+     "preis": 38.9,
+     "streich": null,
+     "ek": 12.72,
+     "gramm": 320.0,
+     "werte": "33×240 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226466183",
+     "sku": "CJCF327797008HS",
+     "preis": 42.9,
+     "streich": null,
+     "ek": 13.21,
+     "gramm": 330.0,
+     "werte": "33×275 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226498951",
+     "sku": "CJCF327797009IR",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 14.27,
+     "gramm": 370.0,
+     "werte": "33×300 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226531719",
+     "sku": "CJCF327797010JQ",
+     "preis": 53.9,
+     "streich": null,
+     "ek": 15.87,
+     "gramm": 420.0,
+     "werte": "33×350 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67748226564487",
+     "sku": "CJCF327797011KP",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 17.63,
+     "gramm": 480.0,
+     "werte": "33×400 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16613793235335",
+   "handle": "infrarot-thermometer-schussgerat-2a72b9",
+   "titel": "Infrarot-Thermometer Messgerät",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "neuheit",
+    "tech",
+    "trend",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68122735444359",
+     "sku": "CJXFLPJY00334-DN997 purple",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 13.12,
+     "gramm": 180.0,
+     "werte": "Lila"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122735477127",
+     "sku": "CJXFLPJY00334-DN997 purple 2pcs",
+     "preis": 52.9,
+     "streich": null,
+     "ek": 20.19,
+     "gramm": 197.0,
+     "werte": "Lila 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122735509895",
+     "sku": "CJXFLPJY00334-White",
+     "preis": 44.9,
+     "streich": null,
+     "ek": 13.12,
+     "gramm": 180.0,
+     "werte": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122735542663",
+     "sku": "CJXFLPJY00334-DN997 purple 3pcs",
+     "preis": 60.9,
+     "streich": null,
+     "ek": 36.32,
+     "gramm": 770.0,
+     "werte": "Lila 3 Stück"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16644214751623",
+   "handle": "leichtgewichtiger-outdoor-reiserucksack-25-l-620200",
+   "titel": "Leichtgewichtiger Outdoor-Reiserucksack 25 L",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "cj-real",
+    "dropship",
+    "kategorie-tasche",
+    "neuheit",
+    "rucksack",
+    "sort-damen-weitere-taschen",
+    "sort-herren-weitere-taschen",
+    "sort-reise-rucksaecke",
+    "sort-reise-rucksaecke-outdoor",
+    "sort-rucksaecke",
+    "sort-sub-reise",
+    "tasche",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68122334855559",
+     "sku": "CJYD262553702BY",
+     "preis": 75.9,
+     "streich": null,
+     "ek": 61.12,
+     "gramm": 620.0,
+     "werte": "Hirschlederbraun 25L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122334888327",
+     "sku": "CJYD262553703CX",
+     "preis": 75.9,
+     "streich": null,
+     "ek": 61.12,
+     "gramm": 620.0,
+     "werte": "Lavendelviolett 25L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122334921095",
+     "sku": "CJYD262553704DW",
+     "preis": 75.9,
+     "streich": null,
+     "ek": 61.12,
+     "gramm": 620.0,
+     "werte": "Mitternachtsschwarz 25L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122334953863",
+     "sku": "CJYD262553705EV",
+     "preis": 75.9,
+     "streich": null,
+     "ek": 61.12,
+     "gramm": 620.0,
+     "werte": "Mintgrün 25L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122334986631",
+     "sku": "CJYD262553706FU",
+     "preis": 75.9,
+     "streich": null,
+     "ek": 61.12,
+     "gramm": 620.0,
+     "werte": "Mondschattenweiss 25L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122335019399",
+     "sku": "CJYD262553707GT",
+     "preis": 75.9,
+     "streich": null,
+     "ek": 22.2,
+     "gramm": 155.0,
+     "werte": "Mondlichtweiss 5L"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15422970167681",
+   "handle": "strick-cape-aria-solid-poncho-optik",
+   "titel": "Strick-Cape «Aria» · Solid, Poncho-Optik",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "kat-damen-pullover",
+    "markt-de-test",
+    "neu",
+    "oberteil",
+    "sommer-2026",
+    "sort-damen-jacken-cape",
+    "sort-damen-jacken-maentel"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/55778755412353",
+     "sku": "CJMY292646901AZ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755445121",
+     "sku": "CJMY292646902BY",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Grasgrün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755477889",
+     "sku": "CJMY292646903CX",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Helllila"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755510657",
+     "sku": "CJMY292646904DW",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755543425",
+     "sku": "CJMY292646905EV",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Grau"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755576193",
+     "sku": "CJMY292646906FU",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Kaffeebraun"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755608961",
+     "sku": "CJMY292646907GT",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Khaki"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755641729",
+     "sku": "CJMY292646908HS",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Dunkelgrau"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755674497",
+     "sku": "CJMY292646909IR",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Dunkellila"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755707265",
+     "sku": "CJMY292646910JQ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Himmelblau"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755740033",
+     "sku": "CJMY292646911KP",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Aprikose"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778755772801",
+     "sku": "CJMY292646912LO",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.69,
+     "gramm": 240.0,
+     "werte": "Braun"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16638858953095",
+   "handle": "intelligenter-fernbedienungs-dimmer-mit-farbwe-623500",
+   "titel": "Intelligenter Fernbedienungs-Dimmer mit Farbwechsel",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "neuheit",
+    "tech",
+    "trend"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67681619706247",
+     "sku": "CJYD241436001AZ",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 10.12,
+     "gramm": 140.0,
+     "werte": "FUT035S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927169927",
+     "sku": "CJYD241436002BY",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 10.22,
+     "gramm": 140.0,
+     "werte": "FUT037S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927202695",
+     "sku": "CJYD241436003CX",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 9.26,
+     "gramm": 140.0,
+     "werte": "FUT035SV2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927235463",
+     "sku": "CJYD241436004DW",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 9.26,
+     "gramm": 140.0,
+     "werte": "FUT036SV2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927268231",
+     "sku": "CJYD241436005EV",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 9.26,
+     "gramm": 140.0,
+     "werte": "FUT037SV2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927300999",
+     "sku": "CJYD241436006FU",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 9.26,
+     "gramm": 140.0,
+     "werte": "FUT038SV2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927333767",
+     "sku": "CJYD241436007GT",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 9.26,
+     "gramm": 140.0,
+     "werte": "FUT039SV2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927366535",
+     "sku": "CJYD241436008HS",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 8.51,
+     "gramm": 120.0,
+     "werte": "MLR1"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927399303",
+     "sku": "CJYD241436009IR",
+     "preis": 46.9,
+     "streich": null,
+     "ek": 13.89,
+     "gramm": 140.0,
+     "werte": "PR2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738927432071",
+     "sku": "CJYD241436010JQ",
+     "preis": 38.9,
+     "streich": null,
+     "ek": 13.0,
+     "gramm": 170.0,
+     "werte": "S1W Weiss"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15481887064449",
+   "handle": "usb-stick-lippenstift-design-9a6739",
+   "titel": "USB-Stick Lippenstift-Design",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "gb-google",
+    "google-behalten",
+    "kat-usb-sticks",
+    "mengenrabatt-a",
+    "rueckhol-0907",
+    "sort-pc-komponenten",
+    "sort-usb-flash-sticks",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67789785694599",
+     "sku": "CJJSCCYD00062-Pink-4GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 8.11,
+     "gramm": 50.0,
+     "werte": "Rosa / 4GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785727367",
+     "sku": "CJJSCCYD00062-Silver-16GB",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 8.72,
+     "gramm": 50.0,
+     "werte": "Silber / 16GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785760135",
+     "sku": "CJJSCCYD00062-Blue-4GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 8.11,
+     "gramm": 50.0,
+     "werte": "Blau / 4GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785792903",
+     "sku": "CJJSCCYD00062-Blue-2GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 7.79,
+     "gramm": 50.0,
+     "werte": "Blau / 2GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785825671",
+     "sku": "CJJSCCYD00062-Pink-2GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 7.79,
+     "gramm": 50.0,
+     "werte": "Rosa / 2GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785858439",
+     "sku": "CJJSCCYD00062-Silver-2GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 7.79,
+     "gramm": 50.0,
+     "werte": "Silber / 2GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785891207",
+     "sku": "CJJSCCYD00062-Silver-8GB",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 8.41,
+     "gramm": 50.0,
+     "werte": "Silber / 8GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785923975",
+     "sku": "CJJSCCYD00062-Silver-32GB",
+     "preis": 33.9,
+     "streich": null,
+     "ek": 10.83,
+     "gramm": 50.0,
+     "werte": "Silber / 32GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785956743",
+     "sku": "CJJSCCYD00062-Pink-64GB",
+     "preis": 51.9,
+     "streich": null,
+     "ek": 15.42,
+     "gramm": 50.0,
+     "werte": "Rosa / 64GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789785989511",
+     "sku": "CJJSCCYD00062-Pink-16GB",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 8.72,
+     "gramm": 50.0,
+     "werte": "Rosa / 16GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786022279",
+     "sku": "CJJSCCYD00062-Silver-4GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 8.11,
+     "gramm": 50.0,
+     "werte": "Silber / 4GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786055047",
+     "sku": "CJJSCCYD00062-Silver-1GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 7.6,
+     "gramm": 50.0,
+     "werte": "Silber / 1GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786087815",
+     "sku": "CJJSCCYD00062-Blue-32GB",
+     "preis": 33.9,
+     "streich": null,
+     "ek": 10.83,
+     "gramm": 50.0,
+     "werte": "Blau / 32GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786120583",
+     "sku": "CJJSCCYD00062-Blue-1GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 7.6,
+     "gramm": 50.0,
+     "werte": "Blau / 1GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786153351",
+     "sku": "CJJSCCYD00062-Blue-8GB",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 8.41,
+     "gramm": 50.0,
+     "werte": "Blau / 8GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786186119",
+     "sku": "CJJSCCYD00062-Silver-64GB",
+     "preis": 51.9,
+     "streich": null,
+     "ek": 15.42,
+     "gramm": 50.0,
+     "werte": "Silber / 64GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786218887",
+     "sku": "CJJSCCYD00062-Blue-64GB",
+     "preis": 51.9,
+     "streich": null,
+     "ek": 15.42,
+     "gramm": 50.0,
+     "werte": "Blau / 64GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786251655",
+     "sku": "CJJSCCYD00062-Blue-16GB",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 8.72,
+     "gramm": 50.0,
+     "werte": "Blau / 16GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786284423",
+     "sku": "CJJSCCYD00062-Pink-8GB",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 8.41,
+     "gramm": 50.0,
+     "werte": "Rosa / 8GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786317191",
+     "sku": "CJJSCCYD00062-Pink-1GB",
+     "preis": 22.9,
+     "streich": null,
+     "ek": 7.6,
+     "gramm": 50.0,
+     "werte": "Rosa / 1GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67789786349959",
+     "sku": "CJJSCCYD00062-Pink-32GB",
+     "preis": 33.9,
+     "streich": null,
+     "ek": 10.83,
+     "gramm": 50.0,
+     "werte": "Rosa / 32GB"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15500926157185",
+   "handle": "katzen-olgemalde-nach-zahlen-932c2c",
+   "titel": "Malen nach Zahlen – Katze",
+   "status": "ACTIVE",
+   "tags": [
+    "basteln",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "malen-nach-zahlen",
+    "mengenrabatt-a",
+    "sort-malen-nach-zahlen-sets",
+    "sort-mnz-tiere",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67815006634375",
+     "sku": "CJJJYSZS01719-Grey-40x50cm Frame",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 11.89,
+     "gramm": 270.0,
+     "werte": "40 × 50 cm Rahmen"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67815006667143",
+     "sku": "CJJJYSZS01719-Grey-40x50cm no frame",
+     "preis": 41.9,
+     "streich": null,
+     "ek": 21.48,
+     "gramm": 820.0,
+     "werte": "40 × 50 cm ohne Rahmen"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16656658170247",
+   "handle": "magnetische-rennstrecke-mit-auto-68-teile-set-619400",
+   "titel": "Magnetische Rennstrecke mit Auto – 68-Teile-Set",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "gadgets",
+    "kat-kinder-baby",
+    "kinder",
+    "neuheit",
+    "sort-kinder-baby",
+    "sort-spielfahrzeuge",
+    "sort-spielzeugautos-eisenbahn",
+    "spielzeug"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67760442311047",
+     "sku": "CJYD283853801AZ",
+     "preis": 112.9,
+     "streich": null,
+     "ek": 33.59,
+     "gramm": 1321.0,
+     "werte": "7260D Baukasten Rennwagen"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67760455876999",
+     "sku": "CJYD283853802BY",
+     "preis": 168.9,
+     "streich": null,
+     "ek": 52.41,
+     "gramm": 2210.0,
+     "werte": "7260E Baukasten Rennwagen"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67760455909767",
+     "sku": "CJYD283853803CX",
+     "preis": 75.9,
+     "streich": null,
+     "ek": 23.89,
+     "gramm": 900.0,
+     "werte": "Magnetische Rennwagen 66 Stk"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67760455942535",
+     "sku": "CJYD283853804DW",
+     "preis": 102.9,
+     "streich": null,
+     "ek": 32.99,
+     "gramm": 1330.0,
+     "werte": "Magnetischer Rennwagen 86 Stk"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67760455975303",
+     "sku": "CJYD283853805EV",
+     "preis": 160.9,
+     "streich": null,
+     "ek": 52.13,
+     "gramm": 2230.0,
+     "werte": "Magnetischer Rennwagen 154 Stk"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67760456008071",
+     "sku": "CJYD283853806FU",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 19.98,
+     "gramm": 710.0,
+     "werte": "Hochgeschwindigkeitszug 7250D"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67760456040839",
+     "sku": "CJYD283853807GT",
+     "preis": 102.9,
+     "streich": null,
+     "ek": 36.38,
+     "gramm": 1538.0,
+     "werte": "Hochgeschwindigkeitszug 7250E"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67760456073607",
+     "sku": "CJYD283853808HS",
+     "preis": 151.9,
+     "streich": null,
+     "ek": 47.73,
+     "gramm": 2005.0,
+     "werte": "Hochgeschwindigkeitszug 7250F"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15422915445121",
+   "handle": "herren-slip-on-sail-canvas-leichte-sohle",
+   "titel": "Herren-Slip-on «Sail» · Canvas, leichte Sohle",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "dropship",
+    "herren",
+    "herren-mode",
+    "neu",
+    "schuhe",
+    "sort-herren-businessschuhe",
+    "sort-herren-businessschuhe-loafer-slipper",
+    "vegan"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/55778226012545",
+     "sku": "CJNS292170002BY",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 26.8,
+     "gramm": 1050.0,
+     "werte": "Blau / 39"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226045313",
+     "sku": "CJNS292170004DW",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.12,
+     "gramm": 1070.0,
+     "werte": "Blau / 40"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226078081",
+     "sku": "CJNS292170006FU",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.45,
+     "gramm": 1090.0,
+     "werte": "Blau / 41"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226110849",
+     "sku": "CJNS292170008HS",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.78,
+     "gramm": 1110.0,
+     "werte": "Blau / 42"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226143617",
+     "sku": "CJNS292170010JQ",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.1,
+     "gramm": 1130.0,
+     "werte": "Blau / 43"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226176385",
+     "sku": "CJNS292170012LO",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.43,
+     "gramm": 1150.0,
+     "werte": "Blau / 44"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226209153",
+     "sku": "CJNS292170014NM",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.75,
+     "gramm": 1170.0,
+     "werte": "Blau / 45"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226241921",
+     "sku": "CJNS292170016PK",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.08,
+     "gramm": 1190.0,
+     "werte": "Blau / 46"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226274689",
+     "sku": "CJNS292170018RI",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.4,
+     "gramm": 1210.0,
+     "werte": "Blau / 47"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226307457",
+     "sku": "CJNS292170020TG",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 26.8,
+     "gramm": 1050.0,
+     "werte": "Grau / 39"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226340225",
+     "sku": "CJNS292170022VE",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 14.88,
+     "gramm": 319.0,
+     "werte": "Grau / 40"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226372993",
+     "sku": "CJNS292170024XC",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.45,
+     "gramm": 1090.0,
+     "werte": "Grau / 41"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226405761",
+     "sku": "CJNS292170026ZA",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.78,
+     "gramm": 1110.0,
+     "werte": "Grau / 42"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226438529",
+     "sku": "CJNS292170028BY",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.1,
+     "gramm": 1130.0,
+     "werte": "Grau / 43"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226471297",
+     "sku": "CJNS292170030DW",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.43,
+     "gramm": 1150.0,
+     "werte": "Grau / 44"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226504065",
+     "sku": "CJNS292170032FU",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.75,
+     "gramm": 1170.0,
+     "werte": "Grau / 45"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226536833",
+     "sku": "CJNS292170034HS",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.08,
+     "gramm": 1190.0,
+     "werte": "Grau / 46"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226569601",
+     "sku": "CJNS292170036JQ",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.4,
+     "gramm": 1210.0,
+     "werte": "Grau / 47"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226602369",
+     "sku": "CJNS292170038LO",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 26.8,
+     "gramm": 1050.0,
+     "werte": "Khaki / 39"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226635137",
+     "sku": "CJNS292170040NM",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.12,
+     "gramm": 1070.0,
+     "werte": "Khaki / 40"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226667905",
+     "sku": "CJNS292170042PK",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.45,
+     "gramm": 1090.0,
+     "werte": "Khaki / 41"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226700673",
+     "sku": "CJNS292170044RI",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.78,
+     "gramm": 1110.0,
+     "werte": "Khaki / 42"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226733441",
+     "sku": "CJNS292170046TG",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.1,
+     "gramm": 1130.0,
+     "werte": "Khaki / 43"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226766209",
+     "sku": "CJNS292170048VE",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.43,
+     "gramm": 1150.0,
+     "werte": "Khaki / 44"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226798977",
+     "sku": "CJNS292170050XC",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.75,
+     "gramm": 1170.0,
+     "werte": "Khaki / 45"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226831745",
+     "sku": "CJNS292170052ZA",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.08,
+     "gramm": 1190.0,
+     "werte": "Khaki / 46"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226864513",
+     "sku": "CJNS292170054BY",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.4,
+     "gramm": 1210.0,
+     "werte": "Khaki / 47"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226897281",
+     "sku": "CJNS292170057EV",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 26.8,
+     "gramm": 1050.0,
+     "werte": "Schwarz / 39"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226930049",
+     "sku": "CJNS292170059GT",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.12,
+     "gramm": 1070.0,
+     "werte": "Schwarz / 40"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226962817",
+     "sku": "CJNS292170061IR",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.45,
+     "gramm": 1090.0,
+     "werte": "Schwarz / 41"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778226995585",
+     "sku": "CJNS292170063KP",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 27.78,
+     "gramm": 1110.0,
+     "werte": "Schwarz / 42"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227028353",
+     "sku": "CJNS292170065MN",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.1,
+     "gramm": 1130.0,
+     "werte": "Schwarz / 43"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227061121",
+     "sku": "CJNS292170067OL",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.43,
+     "gramm": 1150.0,
+     "werte": "Schwarz / 44"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227093889",
+     "sku": "CJNS292170069QJ",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.75,
+     "gramm": 1170.0,
+     "werte": "Schwarz / 45"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227126657",
+     "sku": "CJNS292170071SH",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.08,
+     "gramm": 1190.0,
+     "werte": "Schwarz / 46"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227159425",
+     "sku": "CJNS292170073UF",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.4,
+     "gramm": 1210.0,
+     "werte": "Schwarz / 47"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227192193",
+     "sku": "CJNS292170083EV",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.1,
+     "gramm": 1130.0,
+     "werte": "Beige / 43"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227224961",
+     "sku": "CJNS292170085GT",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.43,
+     "gramm": 1150.0,
+     "werte": "Beige / 44"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227257729",
+     "sku": "CJNS292170087IR",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 28.75,
+     "gramm": 1170.0,
+     "werte": "Beige / 45"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778227290497",
+     "sku": "CJNS292170089KP",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 29.08,
+     "gramm": 1190.0,
+     "werte": "Beige / 46"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16609844068743",
+   "handle": "konturmesslehre-aus-aluminium-3fb034",
+   "titel": "Konturmesslehre aus Aluminium",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "sort-werkzeug-mess",
+    "werkzeug"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67641713656199",
+     "sku": "CJJZGJSD00784-5inch-With Lock-1pc",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 11.5,
+     "gramm": 315.0,
+     "werte": "5Zoll / 1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743791612295",
+     "sku": "CJJZGJSD00784-10inch-With Lock-1pc",
+     "preis": 52.9,
+     "streich": null,
+     "ek": 15.86,
+     "gramm": 410.0,
+     "werte": "10Zoll / 1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67743791710599",
+     "sku": "CJJZGJSD00784-Ruler-With Lock-Set",
+     "preis": 76.9,
+     "streich": null,
+     "ek": 23.46,
+     "gramm": 710.0,
+     "werte": "Lineal / Set"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16617724543367",
+   "handle": "keramik-doppelnapf-fur-katzen-mit-holzrahmen-605200",
+   "titel": "Keramik-Doppelnapf für Katzen mit Holzrahmen",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-katzen",
+    "katze",
+    "neuheit",
+    "pet",
+    "sort-haustier",
+    "sort-katzen",
+    "sort-tier-naepfe",
+    "sort-tier-naepfe-doppel",
+    "sort-tier-naepfe-keramik"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67676171895175",
+     "sku": "CJYD238266201AZ",
+     "preis": 93.9,
+     "streich": null,
+     "ek": 38.82,
+     "gramm": 1550.0,
+     "werte": "Doppelnapf mit Holzrahmen"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679603491207",
+     "sku": "CJYD238266202BY",
+     "preis": 157.9,
+     "streich": null,
+     "ek": 47.46,
+     "gramm": 1650.0,
+     "werte": "Essmatte mit Holzrahmen"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679603523975",
+     "sku": "CJYD238266203CX",
+     "preis": 94.9,
+     "streich": null,
+     "ek": 38.95,
+     "gramm": 1550.0,
+     "werte": "Sechseckiger Doppelnapf"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679603556743",
+     "sku": "CJYD238266204DW",
+     "preis": 65.9,
+     "streich": null,
+     "ek": 30.94,
+     "gramm": 1250.0,
+     "werte": "Einzelnapf mit Holzrahmen"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67679603589511",
+     "sku": "CJYD238266205EV",
+     "preis": 120.9,
+     "streich": null,
+     "ek": 49.95,
+     "gramm": 2050.0,
+     "werte": "Doppelnapf gross mit Holzgestell"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15522447262081",
+   "handle": "keramik-futternapf-fur-katzen-mit-erhohtem-ran-87cf74",
+   "titel": "Keramik Futternapf für Katzen mit erhöhtem Rand",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-katzen",
+    "katze",
+    "pet",
+    "sort-haustier",
+    "sort-katzen",
+    "sort-tier-erhoehte-naepfe",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67870968775047",
+     "sku": "CJJJCWGY03031-Blue orange-Sing",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.79,
+     "gramm": 320.0,
+     "werte": "Blau / orange / Sing"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870968807815",
+     "sku": "CJJJCWGY03031-Orange white-Double",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 35.18,
+     "gramm": 1438.0,
+     "werte": "Orange / Weiss / Doppelt"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870968840583",
+     "sku": "CJJJCWGY03031-Orange white-Sing",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.79,
+     "gramm": 320.0,
+     "werte": "Orange / Weiss / Sing"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870968873351",
+     "sku": "CJJJCWGY03031-Blue red-Double",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 13.79,
+     "gramm": 320.0,
+     "werte": "Blau / Rot / Doppelt"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870968906119",
+     "sku": "CJJJCWGY03031-Blue white-Sing",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.79,
+     "gramm": 320.0,
+     "werte": "Blau / Weiss / Sing"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870968938887",
+     "sku": "CJJJCWGY03031-Blue red-Sing",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 13.79,
+     "gramm": 320.0,
+     "werte": "Blau / Rot / Sing"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870968971655",
+     "sku": "CJJJCWGY03031-Blue orange-Double",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 21.85,
+     "gramm": 620.0,
+     "werte": "Blau / orange / Doppelt"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870969004423",
+     "sku": "CJJJCWGY03031-Blue white-Double",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 21.85,
+     "gramm": 620.0,
+     "werte": "Blau / Weiss / Doppelt"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15493851382145",
+   "handle": "live-soundkarte-fur-streaming-homerecording-272768",
+   "titel": "Live Soundkarte für Streaming & Homerecording",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "neuheit",
+    "rueckhol-0907",
+    "sort-pc-bauteile",
+    "sort-pc-komponenten",
+    "tech",
+    "trend",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67874462466439",
+     "sku": "CJZN122714801AZ",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 57.54,
+     "gramm": 1050.0,
+     "werte": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874462499207",
+     "sku": "CJZN122714802BY",
+     "preis": 70.9,
+     "streich": null,
+     "ek": 21.32,
+     "gramm": 520.0,
+     "werte": "F009 USB-C Konverter"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15422934909313",
+   "handle": "leinen-set-lino-weste-weite-hose",
+   "titel": "Set «Lino» · Weste + Hose mit geradem Bein",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "cj-real",
+    "damen",
+    "damen-mode",
+    "dropship",
+    "gb-google",
+    "google-behalten",
+    "markt-de-test",
+    "neu",
+    "sommer-2026",
+    "sort-damen-sets",
+    "sort-damen-sets-hose",
+    "sort-westen-gilets",
+    "vegan"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/55778295447937",
+     "sku": "CJLS292534701AZ",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.09,
+     "gramm": 370.0,
+     "werte": "Beige / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295480705",
+     "sku": "CJLS292534702BY",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.41,
+     "gramm": 390.0,
+     "werte": "Beige / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295513473",
+     "sku": "CJLS292534703CX",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.74,
+     "gramm": 410.0,
+     "werte": "Beige / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295546241",
+     "sku": "CJLS292534704DW",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.07,
+     "gramm": 430.0,
+     "werte": "Beige / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295579009",
+     "sku": "CJLS292534705EV",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.39,
+     "gramm": 450.0,
+     "werte": "Beige / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295611777",
+     "sku": "CJLS292534706FU",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.72,
+     "gramm": 470.0,
+     "werte": "Beige / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295644545",
+     "sku": "CJLS292534707GT",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.09,
+     "gramm": 370.0,
+     "werte": "Weiss / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295677313",
+     "sku": "CJLS292534708HS",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.41,
+     "gramm": 390.0,
+     "werte": "Weiss / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295710081",
+     "sku": "CJLS292534709IR",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.74,
+     "gramm": 410.0,
+     "werte": "Weiss / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295742849",
+     "sku": "CJLS292534710JQ",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.07,
+     "gramm": 430.0,
+     "werte": "Weiss / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295775617",
+     "sku": "CJLS292534711KP",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.39,
+     "gramm": 450.0,
+     "werte": "Weiss / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295808385",
+     "sku": "CJLS292534712LO",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.72,
+     "gramm": 470.0,
+     "werte": "Weiss / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295841153",
+     "sku": "CJLS292534713MN",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.09,
+     "gramm": 370.0,
+     "werte": "Schwarz / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295873921",
+     "sku": "CJLS292534714NM",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.41,
+     "gramm": 390.0,
+     "werte": "Schwarz / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295906689",
+     "sku": "CJLS292534715OL",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.74,
+     "gramm": 410.0,
+     "werte": "Schwarz / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295939457",
+     "sku": "CJLS292534716PK",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.07,
+     "gramm": 430.0,
+     "werte": "Schwarz / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778295972225",
+     "sku": "CJLS292534717QJ",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.39,
+     "gramm": 450.0,
+     "werte": "Schwarz / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296004993",
+     "sku": "CJLS292534718RI",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.72,
+     "gramm": 470.0,
+     "werte": "Schwarz / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296037761",
+     "sku": "CJLS292534719SH",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.09,
+     "gramm": 370.0,
+     "werte": "Weinrot / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296070529",
+     "sku": "CJLS292534720TG",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.41,
+     "gramm": 390.0,
+     "werte": "Weinrot / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296103297",
+     "sku": "CJLS292534721UF",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 18.74,
+     "gramm": 410.0,
+     "werte": "Weinrot / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296136065",
+     "sku": "CJLS292534722VE",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.07,
+     "gramm": 430.0,
+     "werte": "Weinrot / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296168833",
+     "sku": "CJLS292534723WD",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.39,
+     "gramm": 450.0,
+     "werte": "Weinrot / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55778296201601",
+     "sku": "CJLS292534724XC",
+     "preis": 59.9,
+     "streich": null,
+     "ek": 19.72,
+     "gramm": 470.0,
+     "werte": "Weinrot / 2XL"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16638910497159",
+   "handle": "malen-nach-zahlen-eigenes-motiv-144640",
+   "titel": "Malen nach Zahlen – Eigenes Motiv",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "basteln",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit",
+    "sort-malen-nach-zahlen-sets"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67681700249991",
+     "sku": "CJZS114816001AZ",
+     "preis": 31.9,
+     "streich": null,
+     "ek": 11.37,
+     "gramm": 270.0,
+     "werte": "40×50 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737470894471",
+     "sku": "CJZS114816002BY",
+     "preis": 58.9,
+     "streich": null,
+     "ek": 17.98,
+     "gramm": 470.0,
+     "werte": "50×65 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737470927239",
+     "sku": "CJZS114816003CX",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 24.05,
+     "gramm": 770.0,
+     "werte": "60×75 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16656451174791",
+   "handle": "weihnachtsornamenten-aufbewahrungsbox-mit-scha-603400",
+   "titel": "Weihnachtsornamenten-Aufbewahrungsbox mit Schalen",
+   "status": "ACTIVE",
+   "tags": [
+    "aufbewahrung",
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "neuheit",
+    "organizer",
+    "sort-saison-christbaumschmuck",
+    "sort-saison-weihnachtsdeko",
+    "wohnen"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67759442985351",
+     "sku": "CJJT328400701AZ",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 19.84,
+     "gramm": 820.0,
+     "werte": "30×30×30 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67761285431687",
+     "sku": "CJJT328400704DW",
+     "preis": 81.9,
+     "streich": null,
+     "ek": 25.03,
+     "gramm": 1020.0,
+     "werte": "61×31×17 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67761285464455",
+     "sku": "CJJT328400705EV",
+     "preis": 119.9,
+     "streich": null,
+     "ek": 40.41,
+     "gramm": 1820.0,
+     "werte": "61×31×31 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16615814431111",
+   "handle": "trockenblumenstrauss-fur-dekoration-614700",
+   "titel": "Trockenblumenstrauss für Dekoration",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dekoration",
+    "dropship",
+    "geschenk",
+    "kat-deko",
+    "neuheit",
+    "party",
+    "partydeko",
+    "sort-kunstblumen-kraenze-girlanden",
+    "wohnen"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67668290011527",
+     "sku": "CJYD296886501AZ",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 10.31,
+     "gramm": 160.0,
+     "werte": "8 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67674017988999",
+     "sku": "CJYD296886502BY",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 11.89,
+     "gramm": 200.0,
+     "werte": "10 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67674018021767",
+     "sku": "CJYD296886503CX",
+     "preis": 48.9,
+     "streich": null,
+     "ek": 15.05,
+     "gramm": 101.0,
+     "werte": "20 Stück"
+    }
+   ]
+  }
+ ]
+}
