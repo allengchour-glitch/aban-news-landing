@@ -3514,3 +3514,11 @@ gid://shopify/Product/15496537014657	ok	Grosse Outdoor-Kameratasche für Spiegel
 gid://shopify/Product/15508415545729	ok	Smartwatch mit integrierten Earphones
 gid://shopify/Product/15516196897153	ok	Wasserdichte Smartwatch mit Herz- & Schlafüberwachung
 gid://shopify/Product/15522274935169	ok	Warm-Kalt-Augenmassagegerät mit Musik
+gid://shopify/Product/15523222651265	ok	Flip X10 Headset Smartwatch 2-in-1
+gid://shopify/Product/15523986407809	ok	Überwachungskamera 360° Aussenbereich HD Nachtsicht
+gid://shopify/Product/16741846319495	ok	LED-Rotlicht-Gesichtsmasken-Gerät für zu Hause
+gid://shopify/Product/16812147474823	ok	Elektrisches Augen- und Kopfmassagegerät mit Wärme
+gid://shopify/Product/15448821498241	ok	Wiederaufladbare LED-Gesichtsmaske
+gid://shopify/Product/15449129550209	nicht-versendbar	WIFI Solar Outdoor Kamera 8K
+gid://shopify/Product/15501746045313	ok	Wasserdichter Canvas-Rucksack für Laptop & Kamera
+gid://shopify/Product/16612790731143	ok	Smartwatch für Sport und Alltag, 1,32-Zoll-Display

@@ -865,3 +865,4 @@
 2026-12-19T04:35:58.863Z	luxe-epic-fantasy.wav	39.18	allgemein	cjreel-1645058377812283392	stimme:nein	anteil		ab:B
 2026-12-19T08:27:19.691Z	luxe-epic-trailer.wav	17.5	gadget	cjreel-CJYD202430501AZ	stimme:nein	anteil		ab:A
 2026-12-19T08:28:55.758Z	luxe-adventure-uplift.wav	22.18	haustier	cjreel-CJJT180249001AZ	stimme:nein	anteil		ab:A
+2026-12-19T08:33:31.142Z	luxe-epic-hero.wav	7.83	allgemein	cjreel-CJJJJTJT10054-Black	stimme:nein	anteil		ab:A

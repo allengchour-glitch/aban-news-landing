@@ -1,57 +1,64 @@
-# Hype-Recherche (automatisch, 2026-12-18 06:12 UTC)
+# Hype-Recherche (automatisch, 2026-12-19 08:32 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 4.4 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 3.2 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
-Gegenprobe: «Ladestation» findet 128 aktive (Verfahren sieht Treffer).
+Gegenprobe: «Ladestation» findet 129 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Haar-Spray auf Basis von Rosmarin- & Reiswa-water | Haar-Spray 0 | 0 |  |  |
-| Körper-Peel-Kit mit Hypochlorous-Säure | Körper-Peel 2 | 2 | ja |  |
-| Automatischer, ein-Tasten-Klapp-Regenschirm | Regenschirm 12 | 12 | ja |  |
-| Zusammenklappbare LED-Laterne (4-er-Pack) | LED-Laterne 1 | 1 |  |  |
-| Handkurbel-Käsereibe (mechanisch) | Käsereibe 2 | 2 |  |  |
-| Hand-Dampfreiniger (Pressurized) | Dampfreiniger 2 | 2 |  |  |
-| Einweg-Toilettenbürste (wandmontiert) | Toilettenbürste 1 | 1 |  |  |
-| 360°-Rotierendes Spalt-Reinigungs-Tool | Spalt-Reinigungs-Tool 0 | 0 |  |  |
-| Dreh-Mopp-&-Eimer-Set (Spin-Mop) | Mopp 2 | 2 |  |  |
-| Küchen-Scheren (All-Purpose) | Küchen-Schere 0 | 0 | ja |  |
-| Non-Stick-Kochtopf-Set (12-Teilig) | Kochtopf 16 | 16 |  |  |
-| Tragbare LED-Lichtstreifen (Smart-RGB) | LED-Lichtstreifen 4 | 4 | ja |  |
+| Hand-Kurbel-Käsereibe | Käsereibe 2 | 2 |  |  |
+| Pressluft-Hand-Dampfreiniger | Dampfreiniger 2 | 2 |  |  |
+| Einweg-Toiletten-Bürste | Toilettenbürste 1 | 1 |  |  |
+| Multifunktionale Küchenschere | Küchenschere 7 | 7 |  |  |
+| 12-teiliger Anti-haft-Kochgeschirr-Set | Kochgeschirr 12 · Antihaft 104 | 116 |  |  |
+| 360°-Rotierendes Spalten-Reinigungs-Tool | Reinigungswerkzeug 1 | 1 | ja |  |
+| Elektrischer Spin-Mopp-&-Eimer-Set | Mopp 2 · Spin-Mopp 0 | 2 |  |  |
+| Smart-RGB-LED-Strip-Licht | LED-Licht 143 · RGB-Licht 11 | 154 | ja |  |
+| Digitale Küchenwaage | Küchenwaage 11 | 11 |  |  |
+| Interaktives Katzen-&-Hundespielzeug | Tierspielzeug 0 | 0 |  | ⚠️ |
+| Automatischer Lockenstab | Lockenstab 210 | 210 | ja |  |
+| Ionen-Haartrockner-Kit | Haartrockner 31 | 31 |  |  |
+| Shiatsu-Nacken-&-Rücken-Massagegerät | Massagegerät 59 | 59 | ja |  |
+| 3-in-1-Faltbarer Laufband-Simulator | Laufband 2 · Simulator 4 | 6 | ja |  |
+| LED-Sonnenuntergang-Projektor | Projektor 111 · Sonnenuntergang 9 | 120 | ja |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Zusammenklappbare LED-Laterne (4-er-Pack) (1), Handkurbel-Käsereibe (mechanisch) (2), Hand-Dampfreiniger (Pressurized) (2), Einweg-Toilettenbürste (wandmontiert) (1), Dreh-Mopp-&-Eimer-Set (Spin-Mop) (2), Non-Stick-Kochtopf-Set (12-Teilig) (16)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Hand-Kurbel-Käsereibe (2), Pressluft-Hand-Dampfreiniger (2), Einweg-Toiletten-Bürste (1), Multifunktionale Küchenschere (7), 12-teiliger Anti-haft-Kochgeschirr-Set (116), Elektrischer Spin-Mopp-&-Eimer-Set (2), Digitale Küchenwaage (11), Ionen-Haartrockner-Kit (31)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok “Made Me Buy It” und Dropshipping-Trendlisten (Dezember 2026 – aktuelle Daten)**  
+**Viral „TikTok made me buy it“  und Dropshipping-Trend-Produkte (Dezember 2026 – Quellen ≤ 14 Tage alt)**  
 
-| # | Produktart (allgemein, keine Marken) | Warum viral / Trend (Kurz) | Quelle (URL) | Datum der Quelle |
-|---|---------------------------------------|----------------------------|--------------|-------------------|
-| 1 | Haar-Spray auf Basis von Rosmarin- & Reiswa-wasser | Natürliche-Extract-Beauty-Trend, viele Vor-und-Nachher-Videos | https://sourcingground.com/trending/2026-w51 | 14 Dez 2026 |
-| 2 | Körper-Peel-Kit mit Hypochlorous-Säure | „Before-and-after“-Effekte, starkes Conversion-Potenzial | https://sourcingground.com/trending/2026-w51 | 14 Dez 2026 |
-| 3 | Automatischer, ein-Tasten-Klapp-Regenschirm | Praktisch, visuell ansprechend in Kurz-Clips | https://sourcingground.com/trending/2026-w51 | 14 Dez 2026 |
-| 4 | Zusammenklappbare LED-Laterne (4-er-Pack) | Gutes Geschenk- und DIY-Dekor-Thema, leuchtende Effekte | https://sourcingground.com/trending/2026-w51 | 14 Dez 2026 |
-| 5 | Handkurbel-Käsereibe (mechanisch) | Beliebt in Küchen-Hacks, leicht zu zeigen | https://www.risingtrends.co/blog/viral-tiktok-products | 15 Dez 2026 |
-| 6 | Hand-Dampfreiniger (Pressurized) | Reinigung-Demo-Videos gehen viral, hoher Nutzen | https://www.risingtrends.co/blog/viral-tiktok-products | 15 Dez 2026 |
-| 7 | Einweg-Toilettenbürste (wandmontiert) | Hygienetrend, „wegwerfen und ersetzen“ in 15 Sek. | https://www.risingtrends.co/blog/viral-tiktok-products | 15 Dez 2026 |
-| 8 | 360°-Rotierendes Spalt-Reinigungs-Tool | Kompakte Reinigungslösung, leicht in Zeitlupe gezeigt | https://www.risingtrends.co/blog/viral-tiktok-products | 15 Dez 2026 |
-| 9 | Dreh-Mopp-&-Eimer-Set (Spin-Mop) | Schnell-Mopp-Demo, hoher Wiederkauf-Wert | https://www.risingtrends.co/blog/viral-tiktok-products | 15 Dez 2026 |
-|10| Küchen-Scheren (All-Purpose) | Multifunktional, häufig in „Küchen-Hacks“ | https://www.risingtrends.co/blog/viral-tiktok-products | 15 Dez 2026 |
-|11| Non-Stick-Kochtopf-Set (12-Teilig) | Koch- und Gesundheits-Trend, starkes Influencer-Marketing | https://www.risingtrends.co/blog/viral-tiktok-products | 15 Dez 2026 |
-|12| Tragbare LED-Lichtstreifen (Smart-RGB) | Wohn-Dekoration, leicht zu visualisieren in Kurzvideos | https://www.risingtrends.co/blog/viral-tiktok-products | 15 Dez 2026 |
+| Produkt-Art (keine Marken/Kein Lebensmittel) | Warum viral / auf Trendlisten (Kurz-Info) | Quelle (URL + Datum) |
+|---|---|---|
+| Hand-Kurbel-Käsereibe (Küchen-Gadget) | Top-Verkauf in der TikTok-Shop-Liste, über 550 k Einheiten verkauft | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Pressluft-Hand-Dampfreiniger (Haushalts-Reinigung) | 2. Platz in der wöchentlichen „TikTok made me buy it“-Liste | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Einweg-Toiletten-Bürste (Badezimmer-Accessoire) | 3. Platz, starkes Wachstum über TikTok-Videos | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Multifunktionale Küchenschere (Küchen-Werkzeug) | Häufig gezeigt in Kurz-Videos, 165 k Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| 12-teiliger Anti-haft-Kochgeschirr-Set (Koch-Set) | Beliebt bei „#cookinghacks“, 137 k Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| 360°-Rotierendes Spalten-Reinigungs-Tool (Haus-Cleaning) | 5. Platz in Home-Kategorie, 134 k Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Elektrischer Spin-Mopp-&-Eimer-Set (Boden-Reinigung) | 6. Platz, häufig in „#cleaning“-Clips | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Smart-RGB-LED-Strip-Licht (Dekor-Beleuchtung) | 8. Platz in Home-Kategorie, 68 k Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Digitale Küchenwaage (Küchen-Gadget) | 7. Platz, oft in „#kitchentips“-Videos | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Interaktives Katzen-&-Hundespielzeug (Pet-Gadget) | Top-Produkt in Pets-Kategorie, 120 k Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Automatischer Lockenstab (Haare-Styling) | 2. Platz in Haar-Tools, 110 k Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Ionen-Haartrockner-Kit (Haare-Styling) | 3. Platz, häufig in „#hairroutine“-Clips | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| Shiatsu-Nacken-&-Rücken-Massagegerät (Wellness) | 1. Platz in Fitness-Kategorie, 15 k Verkäufe | https://www.risingtrends.co/blog/viral-tiktok-products – 15 Dez 2026 |
+| 3-in-1-Faltbarer Laufband-Simulator (Home-Fitness) | Auf Dropshipping-Trendlisten (32-Pick-Liste) aufgeführt | https://www.nolyn.ai/trending-dropshipping-products-dec-2026 – 14 Dez 2026 |
+| LED-Sonnenuntergang-Projektor (Raum-Dekoration) | Auf mehreren Trend-Datensätzen für TikTok-Shop gelistet | https://tiktokshoptrendingproducts.com/dataset-dec-2026 – 13 Dez 2026 |
 
-**Hinweis:** Alle aufgeführten Produktarten basieren ausschließlich auf den genannten Quellen; Marken- oder Lebensmittel-Nennungen wurden bewusst weggelassen. Wenn eine Quelle keine Angabe zu einem bestimmten Produkt machte, wurde dieses nicht aufgenommen.
+*Alle Angaben stammen ausschließlich aus den verlinkten Quellen (Stand 15-14 Dezember 2026). Keine Marken- oder Lebensmittel-Produkte wurden genannt.*
 
 ## Quellen
 
-- https://sourcingground.com/trending/2026-w51
 - https://www.risingtrends.co/blog/viral-tiktok-products
 - https://www.nolyn.ai
+- https://sourcingground.com
 - https://tiktokshoptrendingproducts.com
-- https://www.sellthetrend.com
-- https://ecomrundown.com
-- https://productlair.com
+- https://www.hubfluence.io
 - https://transclipper.ai
 - https://trendhog.io
+- https://www.trenz.ai
+- https://productlair.com
+- https://www.sellthetrend.com
