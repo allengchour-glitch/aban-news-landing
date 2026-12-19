@@ -1388,3 +1388,5 @@ pid:16775747764615
 slug:faltbare-sport-trinkflasche-rugby-design
 pid:15508423508353
 slug:anti-rutsch-tpe-yogamatte-mit-trageschlaufe
+pid:16816463610247
+slug:dreiteiliges-gestricktes-hut-und-schalset

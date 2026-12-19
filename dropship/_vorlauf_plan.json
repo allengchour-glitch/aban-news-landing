@@ -1721,10 +1721,18 @@
   "pin-20261226T1840": {
    "basis_utc": "2026-12-26T18:40:00Z",
    "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "dreiteiliges-gestricktes-hut-und-schalset",
+    "pid:16816463610247"
+   ],
    "letzter_versuch": "2026-12-19T18:43:07Z",
-   "mc_ids": [],
+   "mc_ids": [
+    476186749
+   ],
    "reserviert_um": "2026-12-19T18:43:07Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-26T18:40:00Z",
    "versuche": 1
   },
@@ -4146,6 +4154,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-19T18:43:07Z",
+ "stand": "2026-12-19T18:43:59Z",
  "version": 1
 }
