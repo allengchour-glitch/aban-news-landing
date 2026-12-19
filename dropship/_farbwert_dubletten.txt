@@ -933,3 +933,7 @@
 15450830176641	uebersprungen:Dark gray -> Dunkelgrau kollidiert	Kuschel-Hoodie mit grosser Tasche
 15480167530881	uebersprungen:Black -> Schwarz kollidiert	Leder-Sneaker mit Seitenreissverschluss
 15485613965697	uebersprungen:Black -> Schwarz kollidiert	Herren Outdoor Flip-Flops für Zuhause
+15450036601217	uebersprungen:Black -> Schwarz kollidiert	Retro-High-Top-Schuhe für Herren
+15450830176641	uebersprungen:Dark gray -> Dunkelgrau kollidiert	Kuschel-Hoodie mit grosser Tasche
+15480167530881	uebersprungen:Black -> Schwarz kollidiert	Leder-Sneaker mit Seitenreissverschluss
+15485613965697	uebersprungen:Black -> Schwarz kollidiert	Herren Outdoor Flip-Flops für Zuhause
