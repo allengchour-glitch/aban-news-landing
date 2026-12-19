@@ -1,6 +1,6 @@
-# SEO-Voll-Audit · 18.12.2026 16:22 UTC
+# SEO-Voll-Audit · 19.12.2026 16:26 UTC
 
-Aktive Produkte im Onlineshop: **65554** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
+Aktive Produkte im Onlineshop: **66208** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
 
 | Klasse | Produkte | Beispiele |
 |---|---:|---|
@@ -8,10 +8,10 @@ Aktive Produkte im Onlineshop: **65554** · Prüfungen wie Semrush Site Audit, l
 | meta_doppelt | 0 |  |
 | h1_im_text | 0 |  |
 | meta_leer | 0 |  |
-| titel_lang | 10 | herren-cargo-hose-trail-multi-pocket-outdoor, fitness-tracker-activeband-herzfrequenz-schrit-635800, kubanische-gliederkette-616500, magnetische-3-in-1-ladestation-613200 |
+| titel_lang | 0 |  |
 | meta_lang | 0 |  |
-| text_duenn | 51 | manueller-eisraspler-fur-zuhause-621600, stilvoller-tragbarer-zigarrenaschenbecher-au-618100, retro-zigarettenetui-metall-kartenhalter-616900, shisha-kopf-zubehor-612000 |
-| alt_leer | 1 | outdoor-uberlebens-erste-hilfe-set-623900 |
+| text_duenn | 53 | manueller-eisraspler-fur-zuhause-621600, stilvoller-tragbarer-zigarrenaschenbecher-au-618100, retro-zigarettenetui-metall-kartenhalter-616900, shisha-kopf-zubehor-612000 |
+| alt_leer | 1 | elektrischer-vibrationsmassageball-aus-silikon-8a8c9d |
 
 ## Grösste Titel-Gruppen
 - 4× «sportuhr | luxestyle ch»
