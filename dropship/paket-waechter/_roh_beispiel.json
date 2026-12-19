@@ -1,15 +1,15 @@
 {
- "trackingStatus": "Dispatched",
- "logisticName": "CJPacket YT Ordinary",
+ "trackingStatus": "Processing",
+ "logisticName": "CJPacket Sensitive Z",
  "routes": [
   {
    "acceptAddress": "",
-   "acceptTime": "2026-12-15 04:43:25",
-   "remark": "Shipment information received"
+   "acceptTime": "2026-12-17 21:46:24",
+   "remark": "Parcel electronic information received"
   },
   {
    "acceptAddress": "",
-   "acceptTime": "2026-12-14 20:43:26",
+   "acceptTime": "2026-12-17 13:46:25",
    "remark": "Label created. Warehouse is processing this order. Please wait in patience."
   }
  ]
