@@ -1372,3 +1372,6 @@ slug:fahrrad-fronttasche-3-7-l-wasserdicht-23e217
 pid:1693870317166403584
 pid:16812584337799
 slug:gefutterte-hundejacke-aus-baumwolle-mit-fleece
+pid:1577971046542749696
+pid:16812154093959
+slug:halskette-mit-schildkroten-anhanger-und-strass
