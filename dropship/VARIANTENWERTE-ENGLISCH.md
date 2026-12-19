@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 08:44 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-19 04:26 UTC, Stand 2026-12-19 08:47 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **21'644**
-- Optionen mit englischen Werten (Kandidaten): 818
+- Produkte gesehen: **22'830**
+- Optionen mit englischen Werten (Kandidaten): 839
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'454
+- Werte mit unbekanntem Wort (unverändert): 2'498
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 23
 - übersprungen «kleidungsstueck-im-wert»: 14
@@ -118,5 +118,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`french` 84, `⟨satzbau:adjektiv-vor-nomen⟩` 83, `light` 55, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `⟨satzbau:nomen-nomen⟩` 37, `chain` 36, `cherry` 35, `elegant` 35, `space` 33, `tc` 31, `powder` 29, `bicolor` 28, `end` 26, `gel` 26, `stickers` 26, `four` 25, `happy` 25, `opp` 24, `you` 24, `tea` 23, `eyelashes` 23, `european` 22, `carbon` 22, `code` 21, `of` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `blossom` 19, `lamp` 19, `holder` 19, `basic` 19, `line` 18, `full` 18, `lotus` 18, `sky` 18, `two` 17, `⟨satzbau:praeposition⟩` 17, `waist` 16, `no` 16, `love` 16, `the` 16, `water` 16, `rain` 16, `color` 15, `pin` 15, `diamond` 15, `rabbit` 15, `speed` 15, `hard` 15, `disk` 15, `card` 14, `ink` 14, `milk` 13, `three` 13, `starlight` 13
+`⟨satzbau:adjektiv-vor-nomen⟩` 86, `french` 84, `light` 55, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `⟨satzbau:nomen-nomen⟩` 37, `elegant` 37, `chain` 36, `cherry` 35, `space` 33, `tc` 31, `powder` 29, `bicolor` 28, `four` 26, `end` 26, `gel` 26, `stickers` 26, `happy` 25, `opp` 24, `you` 24, `tea` 23, `carbon` 23, `eyelashes` 23, `european` 22, `basic` 22, `code` 21, `of` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `blossom` 19, `lamp` 19, `holder` 19, `line` 18, `full` 18, `lotus` 18, `sky` 18, `two` 17, `⟨satzbau:praeposition⟩` 17, `waist` 16, `no` 16, `love` 16, `the` 16, `water` 16, `rain` 16, `color` 15, `pin` 15, `sunflower` 15, `⟨satzbau:nomen-vor-farbe⟩` 15, `diamond` 15, `rabbit` 15, `speed` 15, `hard` 15, `disk` 15, `card` 14, `three` 14, `ink` 14
 
