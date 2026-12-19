@@ -222,6 +222,9 @@ Regel `rauchzubehoer_regel.json` (63 Kanarien, py=js 65'773 Proben, Mutationspro
 ## 2026-12-19 ~14:10 UTC · 📬 «2 cj antworten» (Betreiber): Preisdifferenz LX1064 + Ticket-Frist
 CJ-Mail 19.12. 12:51 UTC (Gmail, noreply): «Price Adjustment» für SD2612160843060662000 (= LX1064, Drohne, nach Linienwechsel auf Sensitive Z). API: UNSHIPPED, Betrag 74.02, Tracking ZHPHD261217864772ML vergeben; `cj_zahlung_offen.py`: nichts offen, Guthaben $129.76 → Differenz nur im CJ-Portal sichtbar/bezahlbar (Zahlung nie durch mich). Zweite: CJ-Auto-Hinweis 18.12. 10:40: Ticket SD2612111038290667600 (LX1062, Artikel eingestellt) läuft nach 36 h ab (~20.12. 22:40 UTC) → Ersatz-Zusage nur im Portal (COWORK-BEFEHL Punkt 1). Zoho: keine neuen CJ-Antworten seit 18.12.
 
+## 2026-12-19 ~14:30 UTC · 💳 CJ-Guthaben per Banküberweisung aufgeladen (Betreiber)
+Betreiber hat USD 2'000 per Valiant-Auslandsüberweisung an CJ gesendet (Mitteilung CJ5452995 = userNum laut `setting/get`, Ausführung Mo 21.12.). Ich habe nur beim Ausfüllen geholfen, nichts bezahlt. **Nachprüfen 22.12. 09:30 UTC:** CJ-Guthaben (vorher $129.76) per `cj_zahlung_offen.py`. Preisdifferenz #1064 bleibt im CJ-Portal offen; Ticket #1062 (Ersatzartikel) bis 20.12. ~22:40 UTC.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
