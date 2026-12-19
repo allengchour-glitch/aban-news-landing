@@ -1397,3 +1397,5 @@ name:pilztischlampemitwarmemledlicht
 pid:16745040281991
 slug:pilz-tischlampe-mit-warmem-led-licht
 slug:springseil-mit-doppellager
+pid:16816549036423
+slug:elektrische-beheizbare-hausschuhe-nicht-rutsch

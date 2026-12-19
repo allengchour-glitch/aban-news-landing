@@ -1753,6 +1753,24 @@
    "termin_utc": "2026-12-26T18:40:00Z",
    "versuche": 1
   },
+  "pin-20261226T2050": {
+   "basis_utc": "2026-12-26T20:50:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "elektrische-beheizbare-hausschuhe-nicht-rutsch",
+    "pid:16816549036423"
+   ],
+   "letzter_versuch": "2026-12-19T21:45:47Z",
+   "mc_ids": [
+    476355750
+   ],
+   "reserviert_um": "2026-12-19T21:45:47Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-26T20:50:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -4211,6 +4229,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-19T20:26:30Z",
+ "stand": "2026-12-19T21:47:04Z",
  "version": 1
 }
