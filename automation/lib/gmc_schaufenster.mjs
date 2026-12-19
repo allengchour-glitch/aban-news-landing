@@ -27,6 +27,7 @@
  *            `automation/nachfrage_liebling.py`) oder `google-behalten` (Google brachte Besucher oder ein Anlass läuft; setzt ein eigener Schreiber): ebenfalls
  *            immer, auch mit Ausschlussfeld und ohne Kategorie-Deckel, aber allein über ein solches Tag höchstens NACHFRAGE_MAX_VARIANTEN Varianten; darüber gilt
  *            das Produkt, als trüge es das Tag nicht. Die «nie»-Gründe schlagen auch diese Tags.
+ *   Stufe 0  «Markt-Schutz» (17.12.2026): Tag aus MARKT_SCHUTZ_TAGS (`markt-de-test`): wie «bewährt», ohne Obergrenze; die «nie»-Gründe schlagen es.
  *   Stufe 2  Marge A oder B (Tags `mengenrabatt-a`/`-b`) ohne Ausschlussfeld: immer (GEMESSEN 28.10.: 4 424 Marge-Produkte tragen das Ausschlussfeld und gehen mit)
  *   Stufe 3  der Rest ohne Ausschlussfeld, bis das Budget voll ist; wenige Varianten zuerst (jede Variante
  *            kostet einen Platz), je Google-Kategorie (zwei Ebenen) höchstens KATEGORIE_DECKEL des Budgets
@@ -104,6 +105,14 @@ export const NACHFRAGE_TAGS = ['nachfrage-liebling', 'google-behalten'];
  * `plan` nennt die Zahl als Hinweis.
  */
 export const NACHFRAGE_MAX_VARIANTEN = 8_000;
+/**
+ * Markt-Schutz (17.12.2026): Produkte mit einem dieser Tags gehören zum Sortiment eines eigenen Markts (heute nur `markt-de-test`, 50 Produkte,
+ * Markt «Deutschland (Test)», dropship/DE-SICHTBARKEIT-1712.md). Der Google-Kanal ist für alle Märkte derselbe: wählt das Schaufenster ein solches
+ * Produkt ab, fehlt es in DE UND in CH. Darum Stufe 0 wie «bewährt»: auch mit Ausschlussfeld, ohne Kategorie-Deckel, ohne Obergrenze (die Liste ist klein
+ * und wird von Hand gepflegt). Die «nie»-Gründe (Sperrtag, Negativ-/Prüf-Tag, schwach bewertet, Lizenz, keine Kategorie) schlagen auch dieses Tag.
+ * Nur kleingeschrieben und genau so.
+ */
+export const MARKT_SCHUTZ_TAGS = ['markt-de-test'];
 /** Bestellungen in diesen Zuständen zählen als verkauft (nicht storniert, nicht Test). Vollständig erstattete und nicht bezahlte nicht. */
 const BEZAHLT = new Set(['PAID', 'PARTIALLY_REFUNDED']);
 
@@ -161,6 +170,7 @@ export function stufe(p) {
   if (p.titel && (LIZENZ.test(String(p.titel)) || LIZENZ_PLUS.test(String(p.titel)))) return { stufe: null, grund: 'lizenz-titel' };
   if (hatTag(p, 'fortura') || hatTag(p, 'ch-lager')) return { stufe: 1 };
   if (bewaehrt(p)) return { stufe: 0 };
+  if (MARKT_SCHUTZ_TAGS.some(t => hatTag(p, t))) return { stufe: 0 };
   if (NACHFRAGE_TAGS.some(t => hatTag(p, t))) return { stufe: 0, nachfrage: true };
   if (ausschlussGilt(p.ausschluss)) return { stufe: null, grund: 'ausschluss-shopping-ads' };
   if (hatTag(p, 'mengenrabatt-a') || hatTag(p, 'mengenrabatt-b')) return { stufe: 2 };
