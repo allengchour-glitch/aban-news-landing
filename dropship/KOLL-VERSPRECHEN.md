@@ -1,4 +1,4 @@
-# Kollektionen: Versprechen ohne Beleg — Stand 2026-12-19 08:48 UTC
+# Kollektionen: Versprechen ohne Beleg — Stand 2026-12-19 11:35 UTC
 
 ⚠️ KOLL-VERSPRECHEN: 2 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 2/1 · R5 0/0 · R6 0/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 11/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok
 
