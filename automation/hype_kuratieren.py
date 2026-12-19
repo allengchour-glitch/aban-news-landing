@@ -283,11 +283,11 @@ THEMEN = {
     # «Widerstandsband»: «Gummiband» allein = Haargummi/Schneiderware → nicht aufgenommen; Haar-/Stirn-/Hunde-Treffer raus.
     "Widerstandsband": re.compile(r'^(?!.*(?:Haar|Stirn|Hund|Katze|Schmuck|Pedal|Trainer)).*(?:Widerstandsb[äa]nd|Resistance[- ]?Band|Fitnessb[äa]nd|Gymnastikband|Pilates[- ]?Band|Hip[- ]?Band)', re.I),
     # «Yogamatte»: nur die Matte — Tragetasche/Gurt/Handtuch/Reiniger/Rucksack gehören nicht in die Reihe.
-    "Yogamatte": re.compile(r'^(?!.*(?:Tragetasche|Tragegurt|Gurt\b|Handtuch|Rucksack|Reiniger|Spray|Block\b|Tasche|Roller|Bauchroller)).*(?:Yoga[- ]?matte|Pilates[- ]?matte|Gymnastikmatte)', re.I),
+    "Yogamatte": re.compile(r'^(?!.*(?:Tragetasche|Tragegurt|Gurt\b|Handtuch|Rucksack|Reiniger|Spray|Block\b|Tasche|Roller|Bauchroller|Diatomeen|Bade|Dusch|Fussmatte|Fußmatte)).*(?:Yoga[- ]?matte|Pilates[- ]?matte|Gymnastikmatte)', re.I),
     # «Hundemantel & Hundejacke»: nur ohne Schlepp-/Würge-Risiko (Kordel, Zugband, Halsband, Leine), kein Kostüm, kein Katzen-/Welpen-Spielzeug.
     "Hundemantel & Hundejacke": re.compile(r'^(?!.*(?:Kordel|Zugband|Zugschnur|Schlepp|W[üu]rg|Halsband|Leine\b|Kost[üu]m|Katze|Puppe|Spielzeug)).*(?:Hunde?[- ]?(?:mantel|jacke|weste|regenmantel|winterjacke)|Hunde?[- ]?Winter(?:mantel|jacke))', re.I),
     # «Paar-Schmuck»: nur Partner-/Paar-SCHMUCK; «Partnerlook» (Hoodie, Pullover, Pyjama) und «Paar» allein treffen nicht.
-    "Paar-Schmuck": re.compile(r'Partner[- ]?(?:ring|halskette|kette|armband(?!uhr)|schmuck|anh[äa]nger)\w*|Paar(?:schmuck|[- ]?(?:ring|halskette|kette|armband(?!uhr)))\w*|P[äa]rchen[- ]?(?:ring|halskette|kette|armband(?!uhr)|schmuck)\w*|Couple[- ]?(?:Ring|Necklace|Halskette|Brosche|Armband)', re.I),
+    "Paar-Schmuck": re.compile(r'^(?!.*Magnet).*?(?:Partner[- ]?(?:ring|halskette|kette|armband(?!uhr)|schmuck|anh[äa]nger)\w*|Paar(?:schmuck|[- ]?(?:ring|halskette|kette|armband(?!uhr)))\w*|P[äa]rchen[- ]?(?:ring|halskette|kette|armband(?!uhr)|schmuck)\w*|Couple[- ]?(?:Ring|Necklace|Halskette|Brosche|Armband))', re.I),
 }
 # Warengruppen, die schon einmal aus der Startreihe genommen wurden.
 RAUS_TYP = {"Spielzeug & Spiele", "Partydeko & Ballone", "Kostüme & Verkleidung"}
@@ -815,7 +815,7 @@ def selbsttest_themen():
               # 19.12.2026 (CH-Nachfrage): Köder UND echter Fall je Thema, Mutationsprobe je Schutzbedingung (siehe Nachlauf unten)
               ("Widerstandsband", "Widerstandsbänder 5er Set Fitness", True), ("Widerstandsband", "Resistance Band Set mit Griffen", True),
               ("Widerstandsband", "Haargummi Gummiband 100 Stück", False), ("Widerstandsband", "Stirnband Haarband Sport", False), ("Widerstandsband", "Hundeband Widerstandsbänder", False),
-              ("Yogamatte", "Yogamatte rutschfest 6 mm", True), ("Yogamatte", "Pilatesmatte faltbar", True), ("Yogamatte", "Yogamatte Tragetasche mit Gurt", False),
+              ("Yogamatte", "Yogamatte rutschfest 6 mm", True), ("Yogamatte", "Pilatesmatte faltbar", True), ("Yogamatte", "Yogamatte Tragetasche mit Gurt", False), ("Yogamatte", "Fitness-Yogamatte aus Diatomeenerde", False), ("Yogamatte", "Badematte Yogamatte-Optik", False),
               ("Yogamatte", "Yoga Handtuch Mikrofaser", False), ("Yogamatte", "Yoga-Block Schaumstoff", False), ("Yogamatte", "Yogamatten-Reiniger Spray", False),
               ("Hundemantel & Hundejacke", "Hundemantel Karomuster wasserdicht", True), ("Hundemantel & Hundejacke", "Hundejacke Fleece gefüttert", True),
               ("Hundemantel & Hundejacke", "Hundemantel mit Kordel am Hals", False), ("Hundemantel & Hundejacke", "Hundejacke mit Zugband", False),
@@ -827,7 +827,7 @@ def selbsttest_themen():
               ("Hundemantel & Hundejacke", "Hundemantel warm Schleppband", False), ("Hundemantel & Hundejacke", "Hundemantel warm Würgeband", False), ("Hundemantel & Hundejacke", "Hundemantel warm Zugschnur", False),
               ("Hundemantel & Hundejacke", "Hundemantel warm Halsband", False), ("Hundemantel & Hundejacke", "Hundemantel warm Leine", False), ("Hundemantel & Hundejacke", "Hundemantel warm Puppe", False),
               ("Hundemantel & Hundejacke", "Hundemantel warm Spielzeug", False), ("Hundemantel & Hundejacke", "Hundemantel warm Katze", False),
-              ("Widerstandsband", "Multifunktionales Pedal-Widerstandsband", False), ("Yogamatte", "Bauchroller mit Automatik-Rebound & Yoga-Matte", False), ("Paar-Schmuck", "Paar Armbanduhren Quartz", False), ("Paar-Schmuck", "Partner-Armband Magnet Set", True),
+              ("Widerstandsband", "Multifunktionales Pedal-Widerstandsband", False), ("Yogamatte", "Bauchroller mit Automatik-Rebound & Yoga-Matte", False), ("Paar-Schmuck", "Paar Armbanduhren Quartz", False), ("Paar-Schmuck", "Partner-Armband Magnet Set", False), ("Paar-Schmuck", "Partner-Halskette magnetischer Herz-Anhänger", False),
               ("Paar-Schmuck", "Partner-Halskette Soulmate", True), ("Paar-Schmuck", "Partnerring Chain Edelstahl", True), ("Paar-Schmuck", "Couple Necklace Herz Set", True),
               ("Paar-Schmuck", "Partnerlook Hoodie Paar", False), ("Paar-Schmuck", "Paar Pyjama Set Weihnachten", False), ("Paar-Schmuck", "Damen Halskette mit Anhänger Herz", False),
               ("Gestreifter Pullover", "Haustierpullover mit Kapuze und Streifen", False), ("Gestreifter Pullover", "Gestreifter Strickpullover Damen", True)]
