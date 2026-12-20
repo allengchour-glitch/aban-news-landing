@@ -1,24 +1,27 @@
-# Feinkategorie (automatisch, 2026-12-20 09:15 UTC)
+# Feinkategorie (automatisch, 2026-12-20 10:47 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 42825 |
-| shopify-feiner | 18723 |
-| anderer-zweig | 2226 |
-| rueckfall-grob | 1284 |
-| kein-google | 1101 |
-| ohne-kategorie | 79 |
+| gleich | 42833 |
+| shopify-feiner | 18754 |
+| anderer-zweig | 2253 |
+| rueckfall-grob | 1278 |
+| kein-google | 1099 |
+| ohne-kategorie | 147 |
 | titelprobe-nein | 24 |
 | kreuz | 18 |
-| schon-im-ledger | 18 |
+| schon-im-ledger | 13 |
+| verfeinern | 8 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 8 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 5 → Handbags, Wallets & Cases > Handbags
+- 2 → Toys > Building Toys
+- 1 → Backpacks
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
