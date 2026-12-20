@@ -9,7 +9,7 @@
 <meta name="description" content="Lerne Gitarre und Percussion mit 71 Lektionen, einem 3D-Lehrer und Tabs. Übe Grooves und Soli. Prüfe Tonhöhe und Timing mit deinem Mikrofon.">
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
-<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=4">
+<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=5">
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 </head>
 <body>
@@ -73,6 +73,21 @@
 <div class="intro"><div class="over" id="category"></div><h2 id="title"></h2></div>
 <button id="listen" class="circle" aria-label="Groove abspielen"><svg><use href="#play"/></svg></button>
 </div>
+<section id="unterricht" aria-label="Geführter Unterricht">
+<div class="teacherRow">
+<button id="teach" disabled><svg><use href="#speaker"/></svg><span>Unterricht starten</span></button>
+<button id="selectVoice" class="text">Stimme</button>
+</div>
+<div id="lessonBox" hidden>
+<div class="teacherRow"><strong id="phase" role="status"></strong><span id="chapterPos"></span></div>
+<div id="teachTrack"><div></div></div>
+<p id="sentence"></p>
+<div id="teachBar" hidden></div>
+<div class="teacherRow" id="teachNav">
+<button id="prevPart">‹ Zurück</button><button id="againPart">Wiederholen</button><button id="nextPart">Weiter ›</button>
+</div>
+</div>
+</section>
 <div class="controls">
 <div id="mode"><button data-mode="demo" aria-pressed="true">Mitspielen</button><button data-mode="echo" hidden>Nachspielen</button><button data-mode="test"><svg><use href="#target"/></svg>Takt-Test</button></div>
 <div class="speed"><button id="minus" aria-label="5 BPM langsamer">−</button><button id="tempo" title="Originaltempo wiederherstellen"></button><button id="plus" aria-label="5 BPM schneller">+</button></div>
@@ -147,13 +162,16 @@
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
-<script src="gitarrenstudio-assets/audio.js?v=4"></script>
+<script src="gitarrenstudio-assets/audio.js?v=5"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=3"></script>
 <script src="gitarrenstudio-assets/noten.js?v=3"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=4"></script>
-<script src="gitarrenstudio-assets/studio.js?v=4"></script>
+<script src="gitarrenstudio-assets/lehrerlippen.js?v=1"></script>
+<script src="gitarrenstudio-assets/unterricht.js?v=1"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=5"></script>
+<script src="gitarrenstudio-assets/studio.js?v=5"></script>
+<script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/tipps.js?v=3" defer></script>

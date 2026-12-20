@@ -193,7 +193,7 @@
   function load(id){
     if(!KURS[id])return;
     if(l.slug==='drumming'&&KURS[id].slug!=='drumming')resetSong();
-    stop();Handbild.closeView();nr=id;l=KURS[nr];section=l.level;bar='ab';mode='demo';tabs=!!l.solo;
+    stop();Unterricht.cancel(true);Handbild.closeView();nr=id;l=KURS[nr];section=l.level;bar='ab';mode='demo';tabs=!!l.solo;
     const speed=data.tempo[id];
     bpm=Number.isInteger(speed)&&speed>=30&&speed<=maxTempo()?speed:l.bpm;
     $('soloLive').hidden=!l.solo;
@@ -266,7 +266,7 @@
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
   function stop(){
-    ++serial;Handbild.stop();Sound.stop();action='';clock=null;
+    ++serial;Unterricht.cancel();Handbild.stop();Sound.stop();action='';clock=null;
     cells.forEach(x=>x.classList.remove('on'));controls();
     $('status').textContent='Bereit';
     cue(null);
@@ -480,7 +480,22 @@
     Toncheck.open($('body'),KURS.slice(0,nr).filter(k=>k.solo).length);
   };
   $('notes').onclick=()=>{modal('Noten lesen');Noten.open($('body'))};
+  $('teach').onclick=()=>{
+    if(action==='teach'){stop();return}
+    stop();
+    const parts=Unterricht.plan(l,pattern,clip(),clip(true),$('extra').hidden?'':$('extraText').textContent);
+    action='teach';controls();
+    Unterricht.start({parts,bpm,steps:l.a.length,light,sign,close:perc,
+      fail,end:()=>{stop();$('status').textContent='Unterricht beendet'}});
+  };
+  $('selectVoice').onclick=()=>{
+    modal('Lehrerstimme');Unterricht.voices($('body'));
+  };
   function assets(){
+    voiceAssets();
+    $('teach').disabled=!window.Stundenstimme||!window.Stundenplan||$('voice').disabled;
+  }
+  function voiceAssets(){
     $('view').disabled=!(window.Nah&&window.Links&&window.Rechts);
     if(l.slug){
       const drumming=l.slug==='drumming';

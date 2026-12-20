@@ -79,7 +79,8 @@
   function sample(key, speech = false) {
     const cache = speech ? voices : notes;
     if (cache.has(key)) return cache.get(key);
-    const src = !speech ? window.KLANG?.[key] : key<36 ? window.STIMME?.[key] :
+    const custom=speech&&window.Unterricht?.clip(key);
+    const src = custom ? 'data:audio/mpeg;base64,'+custom.audio : !speech ? window.KLANG?.[key] : key<36 ? window.STIMME?.[key] :
       key<46 ? window.LOB?.[key-36] : key<68 ? window.TIPPS?.[key-46]?.mp3 : key<73 ? window.NOTENSTIMME?.[key-68] :
       key<81 ? window.SOLOSTIMME?.[key-73]?.mp3 : key<133 ? window.PERCSTIMME?.[key-81] :
       key<141 ? window.SNAPSTIMME?.[key-133] : window.DRUMMINGSTIMME?.[key-141];
@@ -180,6 +181,13 @@
   function clickFor(t, event) {
     const {slot, at} = event;
     const count = slot < 0;
+    if(count&&t.numbers){
+      if(!event.tick){
+        const {buffer,rate}=t.numbers[slot+4];
+        event.tick=play('voice',buffer,at,1,{rate});
+      }
+      return;
+    }
     if (!count && slot % (t.steps / 4)) return;
     if (!count && !t.metronome) {
       if (event.tick) release(event.tick, now(), 0.007);
@@ -267,7 +275,20 @@
     node.end=Infinity;
   }
 
-  async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null,
+  // Kurze Zählwörter auf den hörbaren Beginn und das gewählte Tempo ausrichten.
+  function numberClip(buffer,id,beat){
+    const wave=buffer.getChannelData(0), hz=buffer.sampleRate;
+    let a=0,b=wave.length;
+    while(a<b&&Math.abs(wave[a])<.008)a++;
+    while(b>a&&Math.abs(wave[b-1])<.005)b--;
+    if(b<=a)throw Error('Der Einzähler enthält keinen Ton.');
+    const first=Math.max(0,a-Math.ceil(.009*hz)),end=Math.min(wave.length,b+Math.ceil(.02*hz));
+    const cut=ctx.createBuffer(1,end-first,hz);
+    cut.copyToChannel(wave.subarray(first,end),0);
+    return {buffer:cut,id,offset:first/hz,rate:Math.max(1,cut.duration/(beat*.94))};
+  }
+
+  async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null, countIn = false,
                         practice = false, onStep, onDone, onReady}) {
     if (typeof pattern !== 'string' || !/^[KTgSNXFEAD0-6.]+$/.test(pattern) ||
         ![8, 12, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
@@ -279,17 +300,22 @@
     const bank = Object.create(null), keys = new Set(['accent', 'click']);
     if (!practice) for (const key of pattern) if (key !== '.') keys.add(key);
     const t = {pattern, steps, metronome, practice, onStep, onDone, bank, pending: [],
-               next: practice ? -4 : 0, total: rounds * pattern.length};
+               next: practice||countIn ? -4 : 0, total: rounds * pattern.length};
     transport = t;
     try {
       await Promise.all([unlock(), ...Array.from(keys, async key => { bank[key] = await sample(sourceFor(key)); })]);
       if (token !== generation) return false;
       t.beat = 60 / bpm;
       t.interval = t.beat * 4 / steps;
-      t.start = now() + 0.045 + (practice ? 4 * t.beat : 0);
+      if(countIn){
+        const ids=[154,155,156,157];
+        t.numbers=await Promise.all(ids.map(async id=>numberClip(await sample(id,true),id,t.beat)));
+        if (token !== generation) return false;
+      }
+      t.start = now() + 0.045 + (practice||countIn ? 4 * t.beat : 0);
       if(song&&rounds===Infinity&&!practice)loopSong(song,t.start,t.interval*pattern.length);
       pump(t);
-      if (onReady) onReady({start: t.start, interval: t.interval});
+      if (onReady) onReady({start:t.start, interval:t.interval, numbers:t.numbers});
       return token === generation;
     } catch (error) {
       if (token !== generation) return false;
@@ -298,5 +324,5 @@
     }
   }
 
-  window.Sound = Object.freeze({pad, tone, stop, voice, start, now, audible, clicks});
+  window.Sound = Object.freeze({pad, tone, stop, voice, start, now, audible, clicks, clearVoices:()=>voices.clear()});
 })();
