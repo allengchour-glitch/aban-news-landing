@@ -4321,8 +4321,27 @@
    "status": "geplant",
    "termin_utc": "2026-12-27T06:20:00Z",
    "versuche": 2
+  },
+  "youtube-20261227T1505": {
+   "basis_utc": "2026-12-27T15:05:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "handbetriebener-elektroplattier-schaler-173568",
+   "handles": [
+    "handbetriebener-elektroplattier-schaler",
+    "handbetriebener-elektroplattier-schaler-173568",
+    "pid:16815422701959"
+   ],
+   "letzter_versuch": "2026-12-20T15:39:08Z",
+   "mc_ids": [
+    477139734
+   ],
+   "reserviert_um": "2026-12-20T15:39:08Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-27T15:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-20T14:57:21Z",
+ "stand": "2026-12-20T15:39:25Z",
  "version": 1
 }

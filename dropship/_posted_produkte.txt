@@ -1413,3 +1413,6 @@ pid:15483934376321
 slug:doppeldisplay-halter-bcc975
 pid:16818472321415
 slug:wild-schultertasche-crossbody-a850ee
+name:handbetriebenerelektroplattierschäler
+pid:16815422701959
+slug:handbetriebener-elektroplattier-schaler
