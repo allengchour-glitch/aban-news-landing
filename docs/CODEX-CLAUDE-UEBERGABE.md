@@ -1,5 +1,21 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Paketlieferung nach dem Kauf · 20.12.2026
+
+QUELLE Main 6f722e1e7, Übergabe R479 und öffentliche Kopien von
+`/danke-kit` und `/en/danke-kit`. GEMESSEN mit Testbestellungen im
+lokalen Chromium bei 390 und 1440 Pixeln. Vorher enthielten acht von
+acht ZIP-Abrufen die Bestellkennung im Herkunftsverweis. Im geänderten
+Stand waren es null von acht. Der Browser speicherte alle acht Testdateien
+unter ihrem Paketnamen. Zwölf unpassende Antworten blieben gesperrt.
+
+GEMESSEN mit einzeln entfernten Testpaketen erkannte der Selbsttest
+vorher 32 von 32 deutschen und 0 von 20 englischen Lücken. Jetzt erkannte
+er alle 52, ohne interne ZIP-Namen auszugeben. Bei gesetztem Salt prüft
+`build-pages.sh` zusätzlich die fertigen Kopien gegen die geprüften Originale.
+Bei einem Fehler die Zuordnung und die Kopie berichtigen und erneut bauen.
+Echte Zahlung, Kundenlieferung und Ertragswirkung sind offen.
+
 ## Kaufkarten bei gestörtem Abruf · 16.12.2026
 
 QUELLE Main fa127d799, Übergabe R476 und die öffentlichen Seiten

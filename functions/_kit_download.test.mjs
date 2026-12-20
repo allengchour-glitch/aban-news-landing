@@ -203,6 +203,44 @@ for(const extra of unklar){
 const erwartet=lang==='de'?'demo-kit':'en-demo-kit';
 const rueckkehr='?slug='+erwartet+'&'+bestellung+'&quelle=demo';
 const passend={ok:true,slug:erwartet,url:'/downloads/kits/'+'a'.repeat(24)+'.zip'};
+// Die Rückkehradresse mit Bestellkennung gehört auch bei internen Links
+// und beim Laden der Navigation nicht in den Herkunftsverweis.
+assert.match(html.split(/<script\b/i)[0],/<meta name="referrer" content="no-referrer">/);checks++;
+function pruefeDateiname(p,url,name){
+ const a=p.box.innerHTML.match(/<a\b[^>]*>/)?.[0]||'';
+ assert.ok(a.includes('href="'+url+'"'));
+ assert.ok(a.includes('download="'+name+'"'));
+ assert.ok(p.box.innerHTML.includes('<bdi>'+name+'</bdi>'));
+ assert.doesNotMatch(p.box.innerHTML,/cs_test_demo|session_id/);
+ assert.equal(p.calls(),1);assert.equal(p.button.hidden,true);checks++;
+}
+// Alte Links ohne Produktangabe verwenden nur die bestätigte Antwort.
+for(const slug of [undefined,erwartet,'Demo_Kit']){
+ const p=page([{...passend,slug}]);await settle();
+ pruefeDateiname(p,passend.url,slug?'aban-'+slug+'.zip':'aban-kit.zip');
+}
+for(const slug of ['../falsch','falsch" onclick="test','<img>',[erwartet],null]){
+ const p=page([{...passend,slug}]);await settle();
+ assert.equal(p.box.innerHTML,'');assert.equal(p.button.hidden,false);checks++;
+}
+// Alle freigeschalteten Kennungen durch Funktion und Seite führen.
+// Nur der Katalog ist echt. Zahlung und Dateikopf bleiben simuliert.
+const katalog=JSON.parse(readFileSync(new URL(lang==='de'?'../data/shop-products.json':'../data/shop-products-en.json',import.meta.url)));
+const namen=new Set();
+for(const {slug,buy} of katalog){
+ if(!buy)continue;
+ let lauf;
+ const p=page([url=>{
+   lauf=request({query:url.split('?')[1],body:{...paid,metadata:{slug}}});
+   return lauf.then(r=>Response.json(r.data,{status:r.status}));
+ }],'?'+bestellung+'&slug='+slug);
+ const r=await lauf;await settle();
+ assert.equal(r.status,200);assert.equal(r.assetCalls,1);
+ const name='aban-'+slug+'.zip';
+ pruefeDateiname(p,r.data.url,name);
+ assert.ok(!namen.has(name.toLowerCase()));namen.add(name.toLowerCase());
+}
+assert.ok(namen.size>0);checks++;
 // Eingebettete Browser können den Knopfzustand wiederherstellen oder
 // einzelne Funktionen vermissen. Keine lokale Freigabe und keine Dauerschleife.
 for(const fehlt of ['fetch','Promise','URLSearchParams']){

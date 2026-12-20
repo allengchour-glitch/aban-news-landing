@@ -160,6 +160,12 @@ python3 -B tools/buero/projektstatus.py _site/ki-buero.html
 # Begrenzte technische Reparatur mit Gegenprüfung; Fehler stoppen die Veröffentlichung.
 python3 -B tools/buero/auto_reparatur.py _site --anwenden --bericht _site/buero-reparatur.json
 
+# Erst die fertige Ausgabe abgleichen. Ein im Quellordner vorhandenes
+# Paket hilft Käufern nicht, wenn es beim Kopieren in _site fehlt.
+if [ -n "${DOWNLOAD_SALT:-}" ]; then
+  python3 -B tools/shop_selfcheck.py --deploy
+fi
+
 echo "Dateien im Deploy: $(find _site -type f | wc -l)"
 echo "Dateien > 24 MiB (müssen 0 sein):"
-find _site -type f -size +24M -printf '%s  %p\n' | sort -rn | head || true
+find _site -type f -size +24M -printf '%s  %p\n' | sed -E 's|_site/downloads/kits/.*|_site/downloads/kits/[geschützt]|' | sort -rn | head || true

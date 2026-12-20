@@ -10,11 +10,14 @@ Gate (functions/api/kit-download.js) erwarteten Namen `sha256(slug:salt)[:24].zi
 
     python3 tools/shop_selfcheck.py
     DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py   # zusätzlich Hash-Namen prüfen
+    DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py --deploy  # fertige Ausgabe in _site
 
 Exit 0 = ok (ggf. mit Hinweisen), Exit 1 = harter Fehler (Kette gebrochen).
 """
 from __future__ import annotations
 
+import argparse
+import filecmp
 import hashlib
 import json
 import os
@@ -79,14 +82,29 @@ def kaufzielfehler(produkte, datei, belegte_ziele):
     return fehler
 
 
-def main() -> int:
+def paketkennungen(katalog, produkte):
+    # Dieselbe Auswahl wie beim Paketbau. Ein aktives Kaufziel braucht auch
+    # dann ein Paket, wenn die Freigabe im Katalog versehentlich fehlt.
+    return ({k['slug'] for k in katalog if k.get('available', True) is True}
+            | {p['slug'] for p in produkte if p.get('buy')})
+
+
+def main(deploy=False) -> int:
+    ok.clear()
+    warn.clear()
+    fail.clear()
+    site = REPO / '_site' if deploy else REPO
     # 1) Pflicht-Dateien der Verkaufskette
-    for rel in ("data/kit-catalog.json", "shop.html", "danke-kit.html",
-                "functions/api/kit-download.js"):
-        (ok if (REPO / rel).exists() else fail).append(f"Datei {rel}")
+    pflicht = ["shop.html", "danke-kit.html", "functions/api/kit-download.js"]
+    if deploy:
+        pflicht.extend(["en/shop.html", "en/danke-kit.html", "data/shop-products.json",
+                        "data/shop-products-en.json"])
+    for rel in pflicht:
+        (ok if (site / rel).is_file() else fail).append(f"Datei {rel}")
 
     cat_path = REPO / "data" / "kit-catalog.json"
     if not cat_path.exists():
+        fail.append("Deutscher Kit-Katalog fehlt")
         _report()
         return 1
     catalog = json.loads(cat_path.read_text(encoding="utf-8"))
@@ -94,18 +112,22 @@ def main() -> int:
     ok.append(f"Katalog: {len(cat_slugs)} Kits ({', '.join(cat_slugs)})")
 
     # 2) Live-Produkte (vom Stripe-Workflow erzeugt)
-    sp = REPO / "data" / "shop-products.json"
+    sp = site / "data" / "shop-products.json"
     live = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else []
     live_slugs = {p["slug"] for p in live}
     fail.extend(preisfehler(catalog, live))
     belegte_ziele = set()
     fail.extend(kaufzielfehler(live, REPO / 'data/stripe-state.json', belegte_ziele))
     # Englischer Export hat einen eigenen Katalog und darf keine DE-Zuordnung erben.
-    en_cat, en_shop = REPO / 'data/kit-catalog-en.json', REPO / 'data/shop-products-en.json'
+    en_cat, en_shop = REPO / 'data/kit-catalog-en.json', site / 'data/shop-products-en.json'
+    en_catalog, englisch = [], []
     if en_cat.exists() and en_shop.exists():
+        en_catalog = json.loads(en_cat.read_text(encoding='utf-8'))
         englisch = json.loads(en_shop.read_text(encoding='utf-8'))
-        fail.extend(preisfehler(json.loads(en_cat.read_text(encoding='utf-8')), englisch))
+        fail.extend(preisfehler(en_catalog, englisch))
         fail.extend(kaufzielfehler(englisch, REPO / 'data/stripe-state-en.json', belegte_ziele))
+    elif deploy:
+        fail.append("Englischer Kit-Katalog oder Shop-Export fehlt")
     for p in live:
         buy = str(p.get("buy", "")).strip()
         if not buy:
@@ -117,17 +139,36 @@ def main() -> int:
             warn.append(f"Kit '{s}' fehlt im Shop. Vor dem Stripe-Abgleich Betrag, Währung und Lieferzuordnung prüfen.")
 
     # 3) Geschützte ZIPs
-    kits_dir = REPO / "downloads" / "kits"
-    zips = {p.name for p in kits_dir.glob("*.zip")} if kits_dir.exists() else set()
+    kits_dir = site / "downloads" / "kits"
+    zips = {p.name for p in kits_dir.glob("*.zip") if not p.is_symlink() and p.is_file()}
     ok.append(f"Kit-ZIPs in downloads/kits/: {len(zips)}")
 
-    # 4) Mit Salt: Gate-Hash-Namen exakt prüfen
+    # 4) Die internen Dateinamen gewähren Zugriff und gehören nie ins Prüfprotokoll.
     salt = os.environ.get("DOWNLOAD_SALT", "").strip()
     if salt:
-        for s in live_slugs or cat_slugs:
-            name = f"{dl_hash(s, salt)}.zip"
-            (ok if name in zips else fail).append(
-                f"ZIP für '{s}' ({name})" + ("" if name in zips else " FEHLT"))
+        de = paketkennungen(catalog, live)
+        en = paketkennungen(en_catalog, englisch)
+        if de & en:
+            fail.append("Gleiche Paketkennung für zwei Sprachversionen")
+        if deploy and (not live or not englisch):
+            fail.append("Leerer Shop-Export im Deploy")
+        for slug in sorted(de | en):
+            name = f"{dl_hash(slug, salt)}.zip"
+            if name not in zips:
+                fail.append(f"ZIP für '{slug}' fehlt")
+            elif deploy:
+                # Mit der bereits beim Bau geprüften Datei byteweise abgleichen.
+                quelle = REPO / "downloads" / "kits" / name
+                try:
+                    gleich = filecmp.cmp(quelle, kits_dir / name, shallow=False)
+                except OSError:
+                    gleich = False
+                if not gleich:
+                    fail.append(f"ZIP für '{slug}' stimmt nicht mit dem Paketbau überein")
+        if not fail:
+            ok.append(f"ZIP-Zuordnungen geprüft (DE {len(de)}, EN {len(en)})")
+    elif deploy:
+        fail.append("ZIP-Zuordnung im Deploy ohne DOWNLOAD_SALT nicht prüfbar")
     else:
         warn.append("DOWNLOAD_SALT nicht gesetzt → Hash-Namen der ZIPs nicht geprüft "
                     "(lokal optional; im CI/Cloudflare ist das Secret entscheidend)")
@@ -148,4 +189,6 @@ def _report():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--deploy", action="store_true", help="Dateien im fertigen Verzeichnis _site prüfen")
+    sys.exit(main(deploy=parser.parse_args().deploy))
