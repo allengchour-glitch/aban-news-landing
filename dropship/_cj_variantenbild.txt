@@ -11207,3 +11207,4 @@ gid://shopify/Product/15500957483393	zugeordnet	6	Mao Mao Bagger Langarmshirt f√
 gid://shopify/Product/15500983206273	zugeordnet	20	Serpentine Pumps mit spitzer Zehenkappe
 gid://shopify/Product/15500983632257	zugeordnet	20	Sommer-Plattform-Sandalen mit Klettverschluss
 gid://shopify/Product/15500984779137	zugeordnet	18	Atmungsaktive Stoffschuhe f√ºr Herren
+gid://shopify/Product/16800969032071	zugeordnet	70	Cardigan-Jacke aus Polyester
