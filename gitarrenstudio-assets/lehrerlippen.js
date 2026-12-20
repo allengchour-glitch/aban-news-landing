@@ -1,11 +1,11 @@
 /* Vier Lippenkanäle bei 50 Hz. Die Audiozeit bleibt auch nach Sprüngen massgebend. */
 (function () {
   'use strict';
-  const hz = 50, stride = 5; // Vier Mundformen und eine Silbenbetonung
+  const hz = 50, stride = 7; // Vier Mundformen, Betonung, Unterlippe und Zungenspitze
   const neutral = () => ({ jaw:0, wide:0, round:0, closed:0 });
-  let last = null, track = null;
+  let last = null, lastVoice, track = null;
 
-  function prepare(curve) {
+  function prepare(curve,voice) {
     let bytes;
     try { bytes = atob(curve); } catch (_) { return null; }
     const count = bytes.length / 4;
@@ -52,6 +52,22 @@
       // Beim Start und Ende der Ansage darf der Kopf nicht springen.
       out[i*stride+4] = Math.min(1, 1.45*sum/81, .09*i, .09*(count-1-i));
     }
+    // Nur die mitgelieferte Aufnahme hat diese zusätzlichen Lautzeiten.
+    // Bei einem eigenen Sprachpaket kann derselbe Satz anders betont sein.
+    const original=window.Daniel?.[voice]||window.Meisterstimme?.[voice]||window.Livestimme?.[voice];
+    const marks=original?.lip===curve && window.Artikulation?.[voice];
+    if(marks){
+      for(let k=0;k<marks.length;k+=2){
+        const a=marks[k],duration=marks[k+1],b=a+Math.abs(duration)-1;
+        const ch=duration>0?5:6;
+        for(let i=Math.max(1,a-2);i<=Math.min(count-2,b+2);i++){
+          const j=i*stride;
+          if(!out[j]&&!out[j+1]&&!out[j+2])continue;
+          const weight=[1,.62,.16][Math.max(0,a-i,i-b)]*(1-out[j+3]);
+          out[j+ch]=Math.max(out[j+ch],weight);
+        }
+      }
+    }
     return out;
   }
 
@@ -59,12 +75,12 @@
   function slope(a,b) {
     return a*b > 0 ? 2*a*b/(a+b) : 0;
   }
-  function pose(curve,seconds) {
+  function pose(curve,seconds,voice) {
     if (typeof curve !== 'string' || !curve || !Number.isFinite(seconds) || seconds < 0)
       return neutral();
-    if (curve !== last) {
-      track = prepare(curve);
-      last = curve;
+    if (curve !== last || voice!==lastVoice) {
+      track = prepare(curve,voice);
+      last = curve;lastVoice=voice;
     }
     const p = seconds*hz, frame = Math.floor(p), start = frame*stride;
     if (!track || start+stride >= track.length) return neutral();
@@ -76,7 +92,8 @@
       const right = i+2*stride<track.length ? slope(d,track[i+2*stride]-b) : 0;
       return a + d*t*t*(3-2*t) + t*inv*(inv*left-t*right);
     }
-    return {jaw:sample(0),wide:sample(1),round:sample(2),closed:sample(3),accent:sample(4)};
+    return {jaw:sample(0),wide:sample(1),round:sample(2),closed:sample(3),
+      accent:sample(4),fv:sample(5),tongue:sample(6)};
   }
   window.Lehrerlippen = Object.freeze({pose});
 })();
