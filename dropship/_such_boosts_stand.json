@@ -1,13 +1,24 @@
 {
- "gid://shopify/Product/15448902762881": {
+ "gid://shopify/Product/15427281125761": {
   "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
+   "wichteln",
+   "wichtelgeschenk",
+   "wichtelgeschenke",
+   "mitbringsel",
+   "kleines geschenk"
   ],
-  "handle": "chinesische-emaille-blumen-ohrringe-mit-perle-800001"
+  "handle": "tasse-murmeli"
+ },
+ "gid://shopify/Product/15446273917313": {
+  "begriffe": [
+   "pool",
+   "pools",
+   "aufstellpool",
+   "swimmingpool",
+   "poolzubehör",
+   "pool zubehör"
+  ],
+  "handle": "rechteckiger-pool-fur-outdoor-wildnis-608700"
  },
  "gid://shopify/Product/15449116901761": {
   "begriffe": [
@@ -39,6 +50,16 @@
   ],
   "handle": "spray-trinkflasche-fur-sport-freizeit-972288"
  },
+ "gid://shopify/Product/15450836861313": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "3-in-1-wireless-ladestation-fur-apple-android-710200"
+ },
  "gid://shopify/Product/15450848493953": {
   "begriffe": [
    "tshirt männer",
@@ -59,6 +80,27 @@
    "kleines geschenk"
   ],
   "handle": "handgelenk-trinkflasche-fur-sport-outdoor-746880"
+ },
+ "gid://shopify/Product/15454123917697": {
+  "begriffe": [
+   "tshirt männer",
+   "t-shirt männer",
+   "t-shirt herren",
+   "tshirt herren",
+   "herren t-shirt",
+   "männer t-shirt"
+  ],
+  "handle": "herren-sommer-hundet-shirt-grossen-638000"
+ },
+ "gid://shopify/Product/15454161994113": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "buro-heizdecke-mit-bauchstutze-629500"
  },
  "gid://shopify/Product/15454196859265": {
   "begriffe": [
@@ -100,16 +142,6 @@
    "kleines geschenk"
   ],
   "handle": "schokoladen-ohrring-haarstecker-609700"
- },
- "gid://shopify/Product/15466886922625": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "gps-drohne-mit-4k-hd-kamera-und-burstenlosem-m-056128"
  },
  "gid://shopify/Product/15469957448065": {
   "begriffe": [
@@ -159,7 +191,7 @@
   ],
   "handle": "kostum-lowe-fgsspc1617"
  },
- "gid://shopify/Product/15469979894145": {
+ "gid://shopify/Product/15469978648961": {
   "begriffe": [
    "kostüm",
    "kostüme",
@@ -169,7 +201,7 @@
    "fasnacht kostüm",
    "karneval kostüm"
   ],
-  "handle": "kostum-skelett-mit-tutu-fgsspc2355"
+  "handle": "tigerkostum-kinder-fgsspc2106"
  },
  "gid://shopify/Product/15469979992449": {
   "begriffe": [
@@ -285,6 +317,16 @@
   ],
   "handle": "faltbarer-handyhalter-mit-powerbank-gehause-294948"
  },
+ "gid://shopify/Product/15493811634561": {
+  "begriffe": [
+   "staubsauger",
+   "handstaubsauger",
+   "akku staubsauger",
+   "mini staubsauger",
+   "autostaubsauger"
+  ],
+  "handle": "mini-usb-tisch-staubsauger-880704"
+ },
  "gid://shopify/Product/15493847843201": {
   "begriffe": [
    "powerbank",
@@ -384,6 +426,17 @@
   ],
   "handle": "skmei-fashion-damenuhr-843456"
  },
+ "gid://shopify/Product/15503939862913": {
+  "begriffe": [
+   "pool",
+   "pools",
+   "aufstellpool",
+   "swimmingpool",
+   "poolzubehör",
+   "pool zubehör"
+  ],
+  "handle": "reinigungs-und-entwasserungsgerat-fur-pools-932992"
+ },
  "gid://shopify/Product/15506302304641": {
   "begriffe": [
    "staubsauger",
@@ -412,16 +465,6 @@
    "taschenwärmer"
   ],
   "handle": "winter-handwarmer-kissen-mit-cartoon-motiv-c420ff"
- },
- "gid://shopify/Product/15518599348609": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "commuter-laptop-rucksack-14-zoll-654464"
  },
  "gid://shopify/Product/15520388252033": {
   "begriffe": [
@@ -489,15 +532,24 @@
   ],
   "handle": "led-kerzen-weihnachtsdeko-618300"
  },
- "gid://shopify/Product/16615231390087": {
+ "gid://shopify/Product/16604953739655": {
   "begriffe": [
-   "staubsauger",
-   "handstaubsauger",
-   "akku staubsauger",
-   "mini staubsauger",
-   "autostaubsauger"
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
   ],
-  "handle": "handstaubsauger-fur-das-auto-12v-120w-69dc26"
+  "handle": "weihnachts-duftkerze-im-geschenkset-629500"
+ },
+ "gid://shopify/Product/16647277052295": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "grosser-rindsleder-rucksack-fur-herren-909760"
  },
  "gid://shopify/Product/16732099379591": {
   "begriffe": [
@@ -555,15 +607,14 @@
   ],
   "handle": "aufladbarer-5-d-rasierer-b03817"
  },
- "gid://shopify/Product/16808313651591": {
+ "gid://shopify/Product/16810781245831": {
   "begriffe": [
-   "wichteln",
-   "wichtelgeschenk",
-   "wichtelgeschenke",
-   "mitbringsel",
-   "kleines geschenk"
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
   ],
-  "handle": "faltbarer-led-schminkspiegel-mit-einstellbarer-605900"
+  "handle": "durchsichtiger-acryl-formkasten-fur-kerzen-170560"
  },
  "gid://shopify/Product/16813605486983": {
   "begriffe": [
@@ -584,5 +635,14 @@
    "kleines geschenk"
   ],
   "handle": "notizbuch-mit-reliefpragung-im-retro-stil-938176"
+ },
+ "gid://shopify/Product/16816774611335": {
+  "begriffe": [
+   "kerze",
+   "kerzen",
+   "duftkerze",
+   "duftkerzen"
+  ],
+  "handle": "wein-glas-aromatherapiekerze-419392"
  }
 }

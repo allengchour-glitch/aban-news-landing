@@ -5492,3 +5492,4 @@
 16812584829319	Farbe:9+Grösse:9:71+ki	2026-12-19	gefutterte-hundejacke-mit-kapuze-und-d-ring-238b0d
 16812093833607	Variante:25:25+ki	2026-12-19	schlusselanhanger-g17-aus-legierung-und-kunsts-158080
 16815721283975	Modell:10:10	2026-12-20	geschenkbox-mit-salzbeutel-und-aufkleber-597120
+16815011103111	Farbe:5+Grösse:8:40	2026-12-20	atmungsaktive-slip-on-sportschuhe-mit-mittelho-715584

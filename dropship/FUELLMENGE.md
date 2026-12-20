@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-19 12:26 UTC
+# Füllmenge fehlt — Stand 2026-12-20 20:41 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 186 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 1 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 185 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -191,4 +191,3 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Elektrischer Zahnreiniger und Zahnpolierer](https://luxestyle.ch/products/elektrischer-zahnreiniger-und-zahnpolierer-213184) | — | nichts lesbar |  |
 | [Gesichtscreme mit Vitamin E und Avocado](https://luxestyle.ch/products/gesichtscreme-mit-vitamin-e-und-avocado-dae47f) | — | nichts lesbar |  |
 | [Haargel für das Haarstyling](https://luxestyle.ch/products/haargel-fur-das-haarstyling-7fe339) | — | nichts lesbar |  |
-| [Eyebrow Enhancer Serum für vollere Augenbrauen](https://luxestyle.ch/products/eyebrow-enhancer-serum-fur-vollere-augenbrauen-75fa26) | 3 ml | sicher (ml+oz) · geschrieben | 3 0.1 @ 4066996096361.jpg; 3 0.1 @ 7821181137975.jpg |

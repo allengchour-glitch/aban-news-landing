@@ -1,4 +1,4 @@
-# Anlass-Kollektionen: rechtzeitige Ware oben — Stand 2026-12-19T12:59Z
+# Anlass-Kollektionen: rechtzeitige Ware oben — Stand 2026-12-20T20:42Z
 
 Regel: `automation/anlass_lieferzeit_wache.py`, Tabelle `data/anlass_kollektionen.json` (Schweizer Lager 7 WT, Direktversand 12 WT kalibriert, Kassen-Zusage bis 21 WT). Schnell = Profil «CH-Lager». Geändert wird nur die Reihenfolge, dazu das Metafeld für den Hinweis.
 
@@ -48,6 +48,6 @@ Regel: `automation/anlass_lieferzeit_wache.py`, Tabelle `data/anlass_kollektione
 | weihnachten-2026 | 2026-12-24 | auch Schweizer Lager zu spät — nichts umgestellt | MANUAL |
 | weihnachten-2026 | 2026-12-24 | ausverkauft unter den obersten 24: 0 (kaufbar insgesamt 523) | — |
 | weihnachten-2026 | 2026-12-24 | Hinweis auf Tag «geschenkwelt-sets» (ohne profil-ch-lager): «kommt erst nach» (Kipptag 2026-12-09, schnell bis 2026-12-15) · Link — (keine Kollektion oben schnell) | — |
-| blitzversand-schweiz | dauerhaft | kaufbare Ware schon vorn (ausverkauft oben 24: 0) | MANUAL |
+| blitzversand-schweiz | dauerhaft | Ausverkauftes nach hinten: oben 24 vorher 0 → nachher 0 | MANUAL |
 
 Hinweis-Metafeld `luxe.anlass_hinweis`: aktuell · Block im Theme: ja · Zubehör-Zeichen: +0 −0 (Soll 351)
