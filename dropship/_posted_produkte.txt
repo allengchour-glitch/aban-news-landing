@@ -1449,3 +1449,6 @@ pid:16819583713671
 slug:gefutterte-worker-boots-mit-dicker-sohle
 pid:16819583156615
 slug:herren-stiefeletten-mit-dicker-sohle
+name:samtenerrollkragenpulloverfürdamen
+pid:15472066986369
+slug:samtener-rollkragenpullover-fur-damen

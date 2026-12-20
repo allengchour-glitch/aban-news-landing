@@ -4374,20 +4374,21 @@
   "youtube-20261226T0620": {
    "basis_utc": "2026-12-26T06:20:00Z",
    "format": "youtube",
-   "grund": "rc=3:  cjreel-1650408689532145664 (Strafe 20, vorher Platz 1)\n\n⛔ Kein Post — Produkt nicht kaufbar/pruefbar (Produkt existiert nicht mehr): cjreel-1650408689532145664",
-   "handle": "gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584",
+   "grund": "",
+   "handle": "samtener-rollkragenpullover-fur-damen-616700",
    "handles": [
-    "gefutterte-hundejacke-aus-baumwolle-mit-fleece",
-    "gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584",
-    "pid:16812584337799",
-    "pid:1693870317166403584"
+    "pid:15472066986369",
+    "samtener-rollkragenpullover-fur-damen",
+    "samtener-rollkragenpullover-fur-damen-616700"
    ],
-   "letzter_versuch": "2026-12-20T22:26:39Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-20T22:26:39Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T22:46:07Z",
+   "mc_ids": [
+    477617931
+   ],
+   "reserviert_um": "2026-12-20T22:46:07Z",
+   "status": "geplant",
    "termin_utc": "2026-12-26T06:20:00Z",
-   "versuche": 4
+   "versuche": 5
   },
   "youtube-20261226T1505": {
    "basis_utc": "2026-12-26T15:05:00Z",
@@ -4447,6 +4448,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-20T22:31:01Z",
+ "stand": "2026-12-20T22:46:27Z",
  "version": 1
 }

@@ -23666,3 +23666,14 @@ corduroy-kissenhulle-oder-kissen-607100	2504151137311607400	16	7.43	ok	landeseit
 ladestation-mit-3-in-1-anschluss-und-wireless-746267	240F62DC-A5B4-42AF-BC1F-3C25F9762E55	7	9.73	ok	landeseite
 gold-dual-sided-stockpot-12-teiliges-set-614800	2504210213581615000	11	54.73	ok	landeseite
 memory-foam-lendenkissen-fur-autositz-612100	2504121213181612200	16	12.55	ok	landeseite
+intelligentes-lade-und-datenkabel-212845	447C6CB7-973B-4886-9C11-09DD833D63A0	16	5.12	ok	landeseite
+grob-gestrickter-kissenbezug-mit-schachbrettmu-607300	2504120518511607700	16	9.47	ok	landeseite
+babykissen-aus-baumwolle-einfarbig-603800	2504120351021604000	16	20.25	ok	landeseite
+sandalen-mit-holzmaserung-und-rutschfester-soh-630800	2605220133481631300	16	11.61	ok	landeseite
+gemuseschaler-und-julienneschneider-626900	2410160832361627200	16	6.02	ok	landeseite
+doppelseitiger-seidenkissenbezug-19-momme-621400	2504070845451621800	16	5.86	ok	landeseite
+florale-plateau-sandalen-mit-strass-628100	2605210829291628600	16	10.39	ok	landeseite
+bohemian-keilsandalen-mit-strass-613400	2605210707441614000	16	10.55	ok	landeseite
+retro-casual-sandalen-mit-runder-kappe-600100	2605210658581600600	16	12.07	ok	landeseite
+keile-plateau-sandalen-610600	2605200747581611100	16	10.70	ok	landeseite
+sandalen-mit-schnalle-und-mittelhohem-absatz-609200	2605200646401609700	16	12.76	ok	landeseite
