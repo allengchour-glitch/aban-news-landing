@@ -1405,3 +1405,9 @@ slug:dreiteiliges-sport-und-yoga-set
 name:galaxyprojektor
 pid:15483889779073
 slug:galaxy-projektor
+name:katzenstreumatte
+pid:15483933884801
+slug:katzenstreumatte
+slug:cjreel-cjjjjtjt10054-black
+pid:15483934376321
+slug:doppeldisplay-halter-bcc975

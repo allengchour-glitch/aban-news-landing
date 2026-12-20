@@ -2422,6 +2422,25 @@
    "termin_utc": "2026-12-26T19:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20261227T1115": {
+   "basis_utc": "2026-12-27T11:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "doppeldisplay-halter-bcc975",
+   "handles": [
+    "doppeldisplay-halter-bcc975",
+    "pid:15483934376321"
+   ],
+   "letzter_versuch": "2026-12-20T12:15:08Z",
+   "mc_ids": [
+    476929124,
+    476929130
+   ],
+   "reserviert_um": "2026-12-20T12:15:08Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-27T11:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -3634,6 +3653,25 @@
    "termin_utc": "2026-12-27T07:05:00Z",
    "versuche": 3
   },
+  "tiktok-20261227T1205": {
+   "basis_utc": "2026-12-27T12:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "katzenstreumatte-366080",
+   "handles": [
+    "katzenstreumatte",
+    "katzenstreumatte-366080",
+    "pid:15483933884801"
+   ],
+   "letzter_versuch": "2026-12-20T12:14:47Z",
+   "mc_ids": [
+    476928714
+   ],
+   "reserviert_um": "2026-12-20T12:14:47Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-27T12:05:00Z",
+   "versuche": 1
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -4267,6 +4305,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-20T11:04:48Z",
+ "stand": "2026-12-20T12:15:32Z",
  "version": 1
 }
