@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-20T21:10Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-20T22:07Z
 
-Aktive gescannt: 64 · ohne Kategorie: 64 · heute gesetzt: 10 (SCHARF, CAP 1500) · danach offen: 54 · Fehler: 0
+Aktive gescannt: 74 · ohne Kategorie: 74 · heute gesetzt: 19 (SCHARF, CAP 1500) · danach offen: 55 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -9,12 +9,13 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 - Büro & Home Office: 52
 - Trend-Produkt: 2
+- Baby & Kinder: 1
 
 ## Beispiele (heute gesetzt)
 
-- damenmantel-mit-revers-und-bindeband-629200 · Damenmode → Apparel & Accessories > Clothing
-- vogeltranke-aus-kunststoff-in-rot-064256 · Haushalt & Wohnen → Home & Garden > Household Supplies
-- matte-keramikvase-mit-farbglasur-93ed54 · Haushalt & Wohnen → Home & Garden > Decor > Vases
-- block-heel-sandalen-mit-quadratischem-zehenkop-778880 · Damenschuhe → Apparel & Accessories > Shoes
-- baby-madchen-strampler-mit-blumen-embellishmen-507072 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- boys-cartoon-dinosaurier-ziperkardigan-set-777024 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- schwarzer-camouflage-set-fur-jungen-3-8-jahre-17e4dd · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- zweiteiliges-kinder-set-mit-tragerrock-3dd258 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- armelloser-baby-einteiler-aus-baumwolle-697856 · Baby & Kinder → Baby & Toddler
+- baby-pucksack-aus-reiner-baumwolle-ede87f · Baby & Kinder → Baby & Toddler
 

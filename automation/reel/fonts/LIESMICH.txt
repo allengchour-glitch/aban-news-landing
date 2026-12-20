@@ -1,0 +1,7 @@
+Inter Display (ExtraBold, Bold) fuer die Reel-Textebenen (automation/reel/overlay.py, Werbestil 20.12.2026 §4 Punkt 6).
+Quelle: Debian-Paket fonts-inter 4.0+ds-1 (Upstream https://github.com/rsms/inter), Copyright 2016-2023 The Inter Project Authors.
+Lizenz: SIL Open Font License 1.1 (OFL.txt in diesem Ordner). Unveraenderte Dateien, keine Reserved Font Name.
+sha256:
+7f233cb770bedfb0e4d1d5bada87dade7505513b020ca4b1ae2566fa358263b4  InterDisplay-ExtraBold.otf
+4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970  InterDisplay-Bold.otf
+Fehlen die Dateien, nimmt overlay.py /usr/share/fonts/opentype/inter/ und sonst DejaVu (Rueckfall, gemessen ohne Zonen-/Kuerzungsfehler).
