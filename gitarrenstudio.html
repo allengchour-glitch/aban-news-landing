@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101312">
+<meta name="aban-nav" content="off">
+<title>Gitarrenstudio – Gitarre lernen mit Toncheck | Abannews</title>
+<meta name="description" content="Lerne Gitarre mit 36 deutschsprachigen Lektionen, Toncheck, Aufnahme und mitlaufenden Tabs. Übe Kick, Tap und Akkorde in deinem Tempo.">
+<link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
+<meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
+<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=1">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.9a1.4 1.4 0 0 1 2.1-1.2l12 7.1a1.4 1.4 0 0 1 0 2.4l-12 7.1A1.4 1.4 0 0 1 6 19Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5.9 8.5H2v7h3.9L11 20V4Zm4.3 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4"/></symbol>
+<symbol id="neck" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16m-16 6h16M9 3v18m6-18v18"/><circle cx="9" cy="11" r="1.5" fill="currentColor"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M3 13V9a4 4 0 0 1 4-4h13m-4-3 4 3-4 3m5 3v4a4 4 0 0 1-4 4H4m4-3-4 3 4 3"/></symbol>
+<symbol id="metro" viewBox="0 0 24 24"><path d="M10 3h4l6 18H4Zm2 14 8-12M6 16h12"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 7v4"/></symbol>
+</svg>
+<header class="mast"><div class="wrap top">
+<a href="/" class="brand" aria-label="Abannews Startseite"><i></i>aban news</a>
+<h1>Gitarrenstudio</h1>
+<nav aria-label="Werkzeuge">
+<button id="tune" class="live"><svg><use href="#wave"/></svg>Toncheck</button>
+<button id="chords"><svg><use href="#neck"/></svg>Griffe</button>
+<button id="lessons"><svg><use href="#list"/></svg>Kurs</button>
+</nav>
+</div></header>
+<noscript>Die Wiedergabe und der Toncheck brauchen JavaScript.</noscript>
+<main class="wrap layout">
+<div class="left">
+<section class="stage" aria-label="Aktuelle Lektion">
+<div id="photo">
+<img src="gitarrenstudio-assets/studio.png" width="1672" height="941" alt="Akustikgitarre im Holzstudio mit Markierungen für die Schlaghand">
+<button id="voice" aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
+<button class="spot k" data-pad="K" aria-label="Kick am Steg anhören">K</button>
+<button class="spot t" data-pad="T" aria-label="Tap auf dem Schlagbrett anhören">T</button>
+<button class="spot e" data-pad="E" aria-label="Akkord anhören" hidden>Em</button>
+<button class="spot s" data-pad="S" aria-label="Daumen-Slap anhören" hidden>S</button>
+<button class="spot g" data-pad="g" aria-label="Leisen Tap anhören" hidden>g</button>
+<div class="intro"><div class="over" id="category"></div><h2 id="title"></h2></div>
+<button id="listen" class="circle" aria-label="Groove abspielen"><svg><use href="#play"/></svg></button>
+</div>
+<div class="controls">
+<div id="mode"><button data-mode="demo" aria-pressed="true">Mitspielen</button><button data-mode="test"><svg><use href="#target"/></svg>Takt-Test</button></div>
+<div class="speed"><button id="minus" aria-label="5 BPM langsamer">−</button><button id="tempo" title="Originaltempo wiederherstellen"></button><button id="plus" aria-label="5 BPM schneller">+</button></div>
+<div class="togs"><button id="click" title="Metronom" aria-label="Metronom"><svg><use href="#metro"/></svg></button><button id="repeat" title="Wiederholen" aria-label="Wiederholen"><svg><use href="#loop"/></svg></button></div>
+</div>
+<div class="sheet">
+<div class="rail"><div class="bars" aria-label="Takte auswählen"><button data-bar="ab">Beide Takte</button><button data-bar="a">1</button><button data-bar="b">2</button></div><span id="status" role="status"></span></div>
+<div id="score"></div>
+<div id="pads"></div>
+<div id="testHint" hidden></div>
+<div id="result" hidden></div>
+</div>
+</section>
+<section class="guide box">
+<div class="row"><h2>So spielst du mit</h2><button id="tabBtn" class="text">Tabs lesen</button></div>
+<ol id="steps"></ol><p id="hand"></p>
+<details><summary>Sprechertext</summary><p id="transcript"></p></details>
+<div class="end"><button id="done"></button><button id="nextLesson" class="prime">Weiter<svg><use href="#next"/></svg></button></div>
+</section>
+</div>
+<aside class="box" id="sidebar" aria-label="Gitarrenkurs">
+<div class="courseHead">
+<div class="row"><h2>Dein Kurs</h2><button class="dismiss" aria-label="Kurs schliessen"><svg><use href="#close"/></svg></button><span id="progress"></span></div>
+<div class="track"><i id="fill"></i></div>
+</div>
+<div id="chapters"></div>
+<button class="practiceLink" id="ear"><span class="badge"><svg><use href="#wave"/></svg></span><span><strong>Triffst du den Ton?</strong><small>Mit Mikrofon üben und aufnehmen</small></span><svg><use href="#next"/></svg></button>
+<p class="local" id="save"></p>
+</aside>
+</main>
+<footer class="wrap"><a href="/">Abannews</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><button id="info">Quellen &amp; Datenschutz</button></footer>
+<dialog id="library" aria-label="Kursübersicht"></dialog>
+<dialog id="pop" aria-labelledby="modalTitle">
+<div class="row"><h2 id="modalTitle"></h2><button class="dismiss" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>
+<div id="body"></div>
+</dialog>
+<script src="gitarrenstudio-assets/kurs.js?v=1"></script>
+<script src="gitarrenstudio-assets/klang.js?v=1"></script>
+<script src="gitarrenstudio-assets/audio.js?v=1"></script>
+<script src="gitarrenstudio-assets/stimmen.js?v=1"></script>
+<script src="gitarrenstudio-assets/aufnahme.js?v=1"></script>
+<script src="gitarrenstudio-assets/toncheck.js?v=1"></script>
+<script src="gitarrenstudio-assets/studio.js?v=1"></script>
+<script src="gitarrenstudio-assets/lob.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/stimme.js?v=1" defer></script>
+</body>
+</html>
