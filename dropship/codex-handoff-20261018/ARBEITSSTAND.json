@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 485,
-  "updatedAt": "2026-12-20T08:43:50Z",
+  "revision": 486,
+  "updatedAt": "2026-12-20T08:53:26Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93483,5 +93483,42 @@
       "next": "Erst nach Einzelbestätigung frische Gegenprobe, DE-Text bis vor ls-produktdetails und SEO. FR-Veraltung und öffentliche Metafelder prüfen."
     },
     "daily": "R481 und R484 beibehalten, keine weiteren Kennzahlberichte."
+  },
+  "addendum486": {
+    "run": "R486",
+    "at": "2026-12-20T08:53:26Z",
+    "manual": true,
+    "brandId": 6227837,
+    "shopId": "94368563585",
+    "sixChannels": true,
+    "KAUFZIEL_20261220": "Offen. Nach 2026-12-20T08:38:20Z bis 08:52:43Z kein Auftrag in enger Shopify-Abfrage. Kein neuer Mailbeleg bei der Prüfung.",
+    "SEO-KAUFWEG": {
+      "productId": "15479417635201",
+      "url": "https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+      "variants": [
+        "67814858031495",
+        "67814858064263"
+      ],
+      "targets": [
+        1,
+        1
+      ],
+      "change": "Inhaberantwort auf den konkreten Vorschlag R485. DE-Text und beide SEO-Felder korrigiert. Rabattfragment und Tippfehler entfernt, Farbe nach Bild. Geprüfte FR-Texte an aktualisierte DE-Quelle gebunden, Werte 8/8 unverändert und aktuell. Je CHF 59.90, ACTIVE, untracked CONTINUE, rueckhol bleibt.",
+      "checks": "DE/FR je 2 Seiten und 2 mobile Farbwechsel mit Foto, Formular und Preis korrekt. Allgemeine Linkvorschau bleibt. DE kanonisch. FR noindex belassen.",
+      "indexNow": {
+        "at": "2026-12-20T09:52:18+01:00",
+        "previous": "2026-10-06",
+        "url": "https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+        "http": 200,
+        "scope": "DE einmal angenommen. Kein Indexbeleg. Nicht erneut melden."
+      },
+      "automation": "SEO-KAUFWEG.md ergänzt. Ausgefüllte Suchtexte anhand Original prüfen, warte auf reguläre Ausführung. Kein zusätzlicher Abruf."
+    },
+    "MERCHANT-CH": "5797470070, DE zuerst alt, dann 2/2 neue Titel und Texte, Preis, Variantenlink und Bilder korrekt. FREE_LISTINGS und SHOPPING_ADS CH zugelassen. Kein Feed-Eingriff. Vergleich CH 13.–19. gegen 21.–27.12. frühestens 28.12. bei vollständigen Daten. Ads seit 17.12. mit unvollständiger Vorwoche.",
+    "calendar": "19.–28.12. 113 verschiedene UUIDs. 20.12. YouTube 475099051 und TikTok 471833035 PUBLISHED, anderer Ablauf. 98 Termine bis Ende 27.12., keine gleichen Medien-URLs oder Texte je Kanal. Threads 20.–27., IG/FB/Pinterest 27. offen. Neun TikTok-Musikabweichungen. 471834354 UUID -8749837773912915337 am 21.12. 08.05 Zürich, Unshifted, originalVolume 0, rueckhol-0907. Entscheidung zum Entwurf offen.",
+    "master": "luxe_cascade_creolen_20261122 unverändertes Video 69697518698881. Drive ohne sichtbare Dateien, A/B/C und Rechte fehlen.",
+    "LX1059": "Wie #1062 und #1068 UNFULFILLED. Versand unbestätigt.",
+    "eldris": "Laut ELDRIS-LISTE.md vom 17.12. über Zoho gesendet. 50 eindeutige Modell-SKUs geprüft. Portalübernahme bis 24.12. offen. Keine Doppelzustellung.",
+    "daily": "R481 und manuelle Teilprüfungen erhalten. Keine neuen Sammelberichte, Anzeigenänderungen oder eigenen Social-Posts."
   }
 }
