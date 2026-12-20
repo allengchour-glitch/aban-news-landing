@@ -303,3 +303,127 @@ body:has(dialog[open]){overflow:hidden}
  #photo.hand:after{background:linear-gradient(0deg,#0a100e 11%,transparent 22%)}
  #photo.hand #camBtns{bottom:16px}
 }
+
+/* Gitarren- und Percussionkurs behalten ihren eigenen Fortschritt. */
+.paths,#percLevels,#beatTools,.tech>div{display:flex;align-items:center}
+.paths{background:#1b211f;padding:4px;gap:5px;border:1px solid var(--line);border-radius:15px;margin-bottom:12px}
+.paths button{flex:1;color:#bbc5be;font-weight:800;padding:0 9px}
+.paths [aria-pressed=true]{color:var(--green);background:#303c31}
+.paths #percPath[aria-pressed=true]{background:#233e38;color:#7aefdb}
+.paths button svg,#beatTools svg{width:18px;height:18px}
+#percLevels{justify-content:space-between;gap:3px;margin-bottom:12px}
+#percLevels button{flex:auto;border-radius:18px;min-height:34px;color:#b7c4bd;font-size:13px;padding:0 12px;background:var(--box)}
+#percLevels [aria-pressed=true]{background:var(--tap);color:#11231e}
+.percussion #category,.percussion #tipListen,.percussion #nowPlaying{color:#7aefdb}
+.percussion .track i{background:var(--tap)}
+.percussion .group [aria-current=true]{color:var(--tap);background:#223c35}
+.percussion .group [aria-current=true] .id,.percussion .group [aria-current=true] small{color:var(--tap)}
+.percussion .controls{flex-wrap:wrap;gap:10px}
+.percussion #mode{flex:1}
+.percussion #mode button{flex:1;padding:0 8px}
+.percussion .bar .cell span{color:#939e98}
+.percussion #score:not(.dense) .cell:nth-child(2n+1) span,
+.percussion .dense:not(.triplets) .cell:nth-child(4n+1) span,
+.percussion .triplets .cell:nth-child(3n+1) span{font-weight:800;color:var(--text)}
+.percussion .triplets .cell span{font-size:12px}
+#beatTools{gap:10px;margin-top:15px;border-top:1px solid var(--line);padding-top:14px}
+#beatTools button{flex:1;font-weight:800;background:#252d2a;padding:0 8px}
+#beatTools #perLive{color:var(--tap);background:#1d3733}
+.tech{margin:16px 0;border-top:1px solid var(--line);padding-top:15px}
+.tech p{margin-top:9px;color:#c3cdc7}
+.tech b{color:var(--text)}
+.tech>div{justify-content:space-between;gap:5px}
+#echoInfo{background:#202e2a;border-radius:12px;margin:0 0 15px;padding:10px 14px;color:#dae5df;font-size:13px}
+#echoInfo b{color:var(--tap);margin-right:10px}
+#echoInfo[data-phase=answer]{background:#31412b}
+#echoInfo[data-phase=answer] b{color:var(--green)}
+@media(min-width:661px) and (max-width:1090px){
+ .percussion #mode{width:100%;flex-basis:100%;order:3}
+}
+@media(max-width:660px){
+ .paths{margin-bottom:9px}
+ .paths button{min-height:36px;font-size:13px;gap:6px}
+ #percLevels button{font-size:12px;padding:0 7px;min-height:35px}
+ .percussion #mode{flex-basis:100%;order:3}
+ .percussion #mode button{padding:0 4px;gap:4px;font-size:12px}
+ .percussion #mode svg{display:none}
+ #beatTools button{font-size:13px;gap:6px}
+ .percussion #score.dense{gap:14px}
+ .percussion .triplets .cell span{font-size:11px}
+ .percussion .triplets .cell b{font-size:13px!important}
+}
+@media(max-width:380px){
+ .paths button{font-size:12px;padding:0 4px}
+ #percLevels button{padding:0 5px;font-size:11px}
+ .percussion #mode button{font-size:11px;padding:0 3px}
+ #beatTools button{font-size:12px;padding:0 4px}
+}
+
+#slowBeat{font-size:15px;font-variant-numeric:tabular-nums}
+#downloadPerc{display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px 16px;background:#23342d;color:var(--green);font-size:14px;font-weight:800;margin-top:20px}
+#downloadPerc small{display:block;color:#b6c8bd;font-size:12px;font-weight:600;margin-top:3px}
+@media(min-width:1091px) and (max-width:1240px){
+ .percussion #mode{width:100%;flex-basis:100%;order:3}
+}
+@media(max-width:370px){
+ .percussion .togs{gap:4px}
+ .percussion .togs button{width:36px;height:38px}
+ .percussion .speed button{min-width:30px}
+ .percussion .controls{gap:6px}
+ #downloadPerc{font-size:13px;padding:12px}
+ #downloadPerc small{font-size:11px}
+}
+
+/* Der Gitarren-Snap erhält eine eigene Farbe, unabhängig vom Daumen-Slap. */
+#snapLevels{display:flex;align-items:center;gap:4px;margin:0 0 12px}
+#snapLevels button{flex:auto;background:var(--box);border-radius:18px;font-size:13px;min-height:36px;color:var(--grey)}
+#percLevels .special{background:#222e37;color:#9ddffe}
+#snapLevels [aria-pressed=true]{background:var(--tap);color:#102020}
+#snapLevels [data-extra="26"][aria-pressed=true]{background:#ff97c7}
+#snapLevels [data-extra="27"][aria-pressed=true]{background:#80dafe}
+.shortLevel{display:none}
+[data-note=N]{--tone:#ff97c7}
+[data-note=X]{--tone:#80dafe}
+[data-note=F]{--tone:#eedfb1}
+#photo .x{--c:#80dafe;left:39%;top:calc((100% - 64px)*.60)}
+#photo .n{--c:#ff97c7;left:33.5%;top:calc((100% - 64px)*.79)}
+#compare{padding:12px 15px;border-radius:13px;background:#111614;margin-top:13px;font-size:14px}
+#compare>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#examples{gap:6px;padding:5px 0 12px}
+#examples button{flex:1;font-size:13px;min-height:39px;padding:0 11px;background:var(--soft)}
+#examples i{width:10px;height:10px;background:var(--tone);border-radius:100%}
+#compare p{font-size:13px;color:var(--grey);line-height:1.6}
+#examples button.flash{box-shadow:inset 0 0 0 2px var(--tone);color:var(--tone)}
+@media(max-width:660px){
+ #photo .x{top:calc((100% - 56px)*.59)}
+ #photo .n{top:calc((100% - 56px)*.79)}
+ #snapLevels button,#percLevels button{font-size:12px;padding:0 6px}
+}
+@media(max-width:440px){
+ .shortLevel{display:block}.largeLevel{display:none}
+ #snapLevels button,#percLevels button{font-size:11.5px;padding:0 5px}
+ #compare{padding:10px}
+ #examples button{padding:0 8px;gap:6px}
+}
+@media(max-width:355px){
+ #snapLevels button,#percLevels button{font-size:11px;padding:0 4px}
+ #compare{font-size:13px}
+}
+/* Mitspielstück für drei Kicks und die Snare */
+.testing #compare,.testing #drumming{display:none}
+#drumming{margin-top:17px;padding:14px;border-radius:14px;background:#111614;color:var(--grey);font-size:13px;line-height:1.55}
+.drumHead,.songLinks,.songButtons,.mixSettings{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between}
+.drumHead{color:var(--text);font-size:15px}
+.drumHead b{color:var(--gold)}
+.drumHead b+b{color:#ff97c7}
+#drumming button{background:var(--soft);font-size:13px;padding:0 10px}
+.drumHead button+button{margin-left:5px}
+#drumming button[aria-pressed=true],#drumming .prime{background:var(--green);color:var(--ink)}
+#drumming a{font-weight:750;color:var(--tap);padding:6px 0}
+#drumming a:hover{text-decoration:underline}
+#drumming p:not(:empty),.songLinks,.songButtons,.mixSettings{margin-top:10px}
+#songInfo{color:var(--text);overflow-wrap:anywhere}
+.mixSettings label{flex:1;min-width:100px}
+.mixSettings input{display:block;width:100%;padding:7px;margin-top:4px;border-radius:7px;border:1px solid var(--line);font:inherit;font-size:16px;background:var(--soft)}
+@media(max-width:480px){#drumming{padding:11px}.songLinks{gap:0}.songButtons button{flex:auto}#snapLevels button{padding:0 3px}}
+.songLinks svg{width:12px;height:12px;vertical-align:middle}
