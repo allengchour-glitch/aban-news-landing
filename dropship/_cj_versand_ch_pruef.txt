@@ -23518,3 +23518,20 @@ leder-reisetasche-im-retro-stil-609500	2411140555471609700	11	49.37	ok	landeseit
 multifunktionaler-handyhalter-aus-leder-612300	2411140546461612500	16	5.89	ok	landeseite
 shark-business-rucksack-fur-herren-613000	2411140228001613300	16	14.50	ok	landeseite
 diamond-pinsel-set-mit-15-bursten-21c773	22E8EEFC-E223-4031-B60C-8F906434B292	16	7.25	ok	landeseite
+handfeile-fur-bleistifte-abs-scharfer-a581c2	893B20DA-6469-4D52-B1D3-13F10042D6CE	16	5.12	ok	klinge
+multifunktions-gemuseschneider-mit-8-klingen-66c35d	50D8F9C7-5479-489B-BB75-AF06EECA31E6	16	11.99	ok	klinge
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+streifen-bluse-marbella-color-block-kurzarm	-	-	-	unklar keine CJ-SKU	landeseite
+spitzen-bluse-dentelle-v-ausschnitt-loose-fit	-	-	-	unklar keine CJ-SKU	landeseite
+strick-bluse-maglia-hollow-out-loose-langarm	-	-	-	unklar keine CJ-SKU	landeseite
+chiffon-set-solare-bluse-weite-hose	-	-	-	unklar keine CJ-SKU	landeseite
+baseball-cap-classic-rot-baumwolle	-	-	-	unklar keine CJ-SKU	landeseite
+edelstahl-armreif-couleur-verstellbar-gold	-	-	-	unklar keine CJ-SKU	landeseite
+titan-edelstahl-armband-noeud-knoten-anlauffrei-silber	-	-	-	unklar keine CJ-SKU	landeseite
+schmetterling-ohrhanger-papillon-kristall-grun	-	-	-	unklar keine CJ-SKU	landeseite
+ohrhanger-fleur-herz-mit-trockenblumen-gold	-	-	-	unklar keine CJ-SKU	landeseite
+statement-ohrstecker-etincelle-blute-kristall	-	-	-	unklar keine CJ-SKU	landeseite
+ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
+anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
+trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
+mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
