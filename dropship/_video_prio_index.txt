@@ -3,7 +3,6 @@ gid://shopify/Product/15452605841793
 gid://shopify/Product/15454067196289
 gid://shopify/Product/15480462639489
 gid://shopify/Product/15493847843201
-gid://shopify/Product/15493848629633
 gid://shopify/Product/15493863178625
 gid://shopify/Product/15495087456641
 gid://shopify/Product/15495226261889
