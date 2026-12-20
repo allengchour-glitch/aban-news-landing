@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-20 08:16 UTC, Stand 2026-12-20 12:44 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-20 08:16 UTC, Stand 2026-12-20 12:47 UTC — **vollständig**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **61'835**
-- Optionen mit englischen Werten (Kandidaten): 1'792
-- Optionen übersetzt: **0** · Werte übersetzt: **0**
-- Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 5'422
+- Produkte gesehen: **66'651**
+- Optionen mit englischen Werten (Kandidaten): 1'924
+- Optionen übersetzt: **10** · Werte übersetzt: **24**
+- Optionen nur codebereinigt: 3
+- Werte mit unbekanntem Wort (unverändert): 5'713
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 56
-- übersprungen «kollision-nach-uebersetzung»: 27
+- übersprungen «kleidungsstueck-im-wert»: 63
+- übersprungen «kollision-nach-uebersetzung»: 28
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -44,6 +44,10 @@
 - `16765106160007` [Farbe] **Kleid und Anzug in blau-weissem Karomuster für Babys** — rock · Titel nennt Set: Baby Girl Skirt | Noble suit
 - `16765781279111` [Farbe] **Baumwoll-Gazekleid für Neugeborene** — overall: Gauze Bear Beige Free Hat | Gauze Bear Weiss Free Hat | Pink Gauze Bear Hat | Cherry Jumpsuit With Hat | Love Gauze Sling One Piece Hat | Grün Flower Gauze Hat
 - `16775782564231` [Farbe] **Baby-Set: Blumenstrickjacke & Shorts** — jacke, overall · Titel nennt Set: Romper Iron Yellow | Coat Iron Yellow
+- `16798126735751` [Farbe] **Baby Strampler Set aus Baumwolle, 2-teilig** — jacke, overall · Titel nennt Set: Red coat | Baby romper
+- `16798288576903` [Farbe] **Hanfu-Set für Familie · Baumwolle · Sommer** — hose, jacke, kleid · Titel nennt Set: Girl dress | Female dress | Mens jacket trousers | Boy jacket trousers
+- `16798895702407` [Farbe] **Ärmelloses V-Neck Kleid mit langem Cardigan** — jacke, kleid, rock, weste: Khaki Vest Skirt | Black Vest Skirt | Blue Vest Skirt | White Vest Skirt | Khaki coat | Black coat | Blue coat | White coat
+- `16817620451719` [Farbe] **Muslimischer Cardigan in Royalblau** — kleid, pullover: Sapphire blue-Cardigan | Sapphire blue-Dress | Skin Pink-Cardigan | Skin Pink-Dress | Apricot-Cardigan | Apricot-Dress | Purplish red-Cardigan | Purplish red-Dress
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -76,6 +80,7 @@
 - `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Schwarz Color → Schwarz
 - `15509446885761` [Grösse] magic-academy-freizeit-rucksack-2c9b67: 16 inches → 16 Zoll; 16inches → 16 Zoll
 - `16778001973639` [Farbe] stiefelette-aus-kunstleder-mit-reissverschluss-782464: Dark coffee → Dunkelbraun
+- `16801252376967` [Grösse] laptoptasche-aus-pu-leder-11-15-zoll-e968a0: 11 and 12 inch → 11 und 12 Zoll; 13 inch → 13 Zoll; 13inch → 13 Zoll; 15inch → 15 Zoll; 15 inch → 15 Zoll
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -164,5 +169,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 137, `inner` 96, `high` 92, `light` 89, `french` 84, `core` 83, `size` 81, `elegant` 79, `one` 68, `opp` 66, `color` 62, `of` 61, `cherry` 58, `×` 54, `powder` 52, `four` 51, `⟨satzbau:nomen-vor-farbe⟩` 48, `lotus` 48, `carbon` 48, `⟨satzbau:nomen-nomen⟩` 47, `code` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `dark` 42, `bear` 41, `avocado` 40, `chain` 39, `basic` 39, `star` 37, `diamond` 35, `full` 35, `yards` 35, `⟨satzbau:material-vor-farbe⟩` 34, `two` 34, `to` 34, `space` 33, `unlocked` 33, `locked` 33, `three` 32, `li` 32, `tc` 31, `old` 31, `european` 30, `end` 30, `sky` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `water` 28, `royal` 28, `bicolor` 28, `about` 28, `tea` 27, `blossom` 27, `the` 27, `gel` 26, `stickers` 26, `little` 25, `happy` 25, `inside` 24, `⟨satzbau:praeposition⟩` 24, `you` 24
+`⟨satzbau:adjektiv-vor-nomen⟩` 147, `inner` 99, `light` 95, `high` 94, `core` 92, `french` 84, `size` 81, `elegant` 80, `one` 69, `opp` 66, `powder` 65, `color` 64, `of` 63, `cherry` 58, `×` 56, `four` 51, `lotus` 50, `carbon` 49, `⟨satzbau:nomen-vor-farbe⟩` 48, `⟨satzbau:nomen-nomen⟩` 47, `dark` 46, `code` 45, `shell` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `bear` 44, `chain` 40, `avocado` 40, `star` 40, `basic` 39, `three` 36, `full` 36, `to` 36, `diamond` 35, `yards` 35, `⟨satzbau:material-vor-farbe⟩` 34, `two` 34, `space` 34, `unlocked` 33, `locked` 33, `li` 32, `water` 31, `tc` 31, `end` 31, `old` 31, `sky` 31, `european` 30, `royal` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `tea` 28, `the` 28, `bicolor` 28, `about` 28, `blossom` 27, `skin` 26, `gel` 26, `stickers` 26, `little` 25, `happy` 25, `inside` 24, `⟨satzbau:praeposition⟩` 24
 

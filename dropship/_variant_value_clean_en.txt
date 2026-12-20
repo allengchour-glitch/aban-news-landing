@@ -27278,3 +27278,27 @@ gid://shopify/Product/16814485733767	Grösse	gid://shopify/ProductOptionValue/60
 gid://shopify/Product/16814485733767	Grösse	gid://shopify/ProductOptionValue/60232789623175	Medium	Mittel	2026-12-19T10:01Z
 gid://shopify/Product/16814487339399	Grösse	gid://shopify/ProductOptionValue/60232847294855	Small	Klein	2026-12-19T10:01Z
 gid://shopify/Product/16814487339399	Grösse	gid://shopify/ProductOptionValue/60232847327623	large	Gross	2026-12-19T10:01Z
+gid://shopify/Product/16815011725703	Modell	gid://shopify/ProductOptionValue/60239730508167	Set3	Set 3	2026-12-20T12:46Z
+gid://shopify/Product/16815011725703	Modell	gid://shopify/ProductOptionValue/60239730540935	Set4	Set 4	2026-12-20T12:46Z
+gid://shopify/Product/16815256502663	Farbe	gid://shopify/ProductOptionValue/60239724642695	SET1	Set 1	2026-12-20T12:46Z
+gid://shopify/Product/16815256502663	Farbe	gid://shopify/ProductOptionValue/60239724675463	SET2	Set 2	2026-12-20T12:46Z
+gid://shopify/Product/16815256502663	Farbe	gid://shopify/ProductOptionValue/60239724708231	SET3	Set 3	2026-12-20T12:46Z
+gid://shopify/Product/16815256502663	Farbe	gid://shopify/ProductOptionValue/60239724740999	SET4	Set 4	2026-12-20T12:46Z
+gid://shopify/Product/16815256502663	Farbe	gid://shopify/ProductOptionValue/60239724773767	SET5	Set 5	2026-12-20T12:46Z
+gid://shopify/Product/16815256502663	Farbe	gid://shopify/ProductOptionValue/60239724806535	SET6	Set 6	2026-12-20T12:46Z
+gid://shopify/Product/16815756116359	Farbe	gid://shopify/ProductOptionValue/60239718809991	SET1	Set 1	2026-12-20T12:47Z
+gid://shopify/Product/16815756116359	Farbe	gid://shopify/ProductOptionValue/60239718842759	SET2	Set 2	2026-12-20T12:47Z
+gid://shopify/Product/16815758803335	Grösse	gid://shopify/ProductOptionValue/60239712715143	Small	Klein	2026-12-20T12:47Z
+gid://shopify/Product/16815758803335	Grösse	gid://shopify/ProductOptionValue/60239712747911	Medium	Mittel	2026-12-20T12:47Z
+gid://shopify/Product/16815758803335	Grösse	gid://shopify/ProductOptionValue/60239712780679	large	Gross	2026-12-20T12:47Z
+gid://shopify/Product/16815830139271	Farbe	gid://shopify/ProductOptionValue/60239680307591	Golden	Gold	2026-12-20T12:47Z
+gid://shopify/Product/16815846523271	Grösse	gid://shopify/ProductOptionValue/60239706849671	A5 big	A5 gross	2026-12-20T12:47Z
+gid://shopify/Product/16815933882759	Grösse	gid://shopify/ProductOptionValue/60239703835015	Large	Gross	2026-12-20T12:47Z
+gid://shopify/Product/16815933882759	Grösse	gid://shopify/ProductOptionValue/60239703867783	Small	Klein	2026-12-20T12:47Z
+gid://shopify/Product/16816084124039	Menge	gid://shopify/ProductOptionValue/60239739093383	Q3pcs	Q · 3 Stück	2026-12-20T12:47Z
+gid://shopify/Product/16816084124039	Menge	gid://shopify/ProductOptionValue/60239739126151	Q1pcs	Q · 1 Stück	2026-12-20T12:47Z
+gid://shopify/Product/16816084124039	Menge	gid://shopify/ProductOptionValue/60239739158919	Q2pcs	Q · 2 Stück	2026-12-20T12:47Z
+gid://shopify/Product/16816087728519	Grösse	gid://shopify/ProductOptionValue/60239742206343	Small	Klein	2026-12-20T12:47Z
+gid://shopify/Product/16816087728519	Grösse	gid://shopify/ProductOptionValue/60239742239111	Large	Gross	2026-12-20T12:47Z
+gid://shopify/Product/16816417538439	Abmessung	gid://shopify/ProductOptionValue/60239737356679	Single	Einzeln	2026-12-20T12:47Z
+gid://shopify/Product/16816417538439	Abmessung	gid://shopify/ProductOptionValue/60239737389447	Double	Doppelt	2026-12-20T12:47Z

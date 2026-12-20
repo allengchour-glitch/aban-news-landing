@@ -5233,3 +5233,16 @@ gid://shopify/Product/16813844496775	Grösse	1
 gid://shopify/Product/16814018724231	Grösse	2
 gid://shopify/Product/16814485733767	Grösse	2
 gid://shopify/Product/16814487339399	Grösse	2
+gid://shopify/Product/16815011725703	Modell	2
+gid://shopify/Product/16815256502663	Farbe	6
+gid://shopify/Product/16815257846151	Farbe	6
+gid://shopify/Product/16815258075527	Farbe	22
+gid://shopify/Product/16815756116359	Farbe	2
+gid://shopify/Product/16815758803335	Grösse	3
+gid://shopify/Product/16815830139271	Farbe	1
+gid://shopify/Product/16815841247623	Farbe	15
+gid://shopify/Product/16815846523271	Grösse	1
+gid://shopify/Product/16815933882759	Grösse	2
+gid://shopify/Product/16816084124039	Menge	3
+gid://shopify/Product/16816087728519	Grösse	2
+gid://shopify/Product/16816417538439	Abmessung	2
