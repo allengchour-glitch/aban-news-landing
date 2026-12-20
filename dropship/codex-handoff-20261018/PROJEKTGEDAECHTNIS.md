@@ -1,3 +1,7 @@
+# R487 · 20.12.2026 · Viele Besuche, vier Warenkörbe
+
+KAUFZIEL_20261220 offen. ShopifyQL Tages- und Quellenprüfung am 20.12. durchgeführt. Keine Wiederholung heute. 18.–20.12. bis ca. 10.11 Uhr nur vier von 5’483 Sitzungen mit Warenkorb. Der einzige Checkout-Einstieg war die Pumps-Seite. Artikel im Warenkorb unbekannt. 19 neue FR-Werte auf zwei Produkten bestätigt. DE-Entwurf für 15443243762049 in addendum487. Google FR Pumps unbekannt. Frühestens 28.12. vergleichen. [Tagesprotokoll](TAGESPROTOKOLL.md#1016-uhr-zürich--r487--kaufabbruch)
+
 # R486 · 20.12.2026 · Damen-Smartwatch
 
 R485 für 15479417635201 umgesetzt. DE-Text und SEO live, FR 8/8 aktuell. Google CH hat beide Varianten übernommen. IndexNow für [DE](https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200) HTTP 200 am 20.12. um 09.52 Uhr. Keine Doppelmeldung. [SEO-KAUFWEG](SEO-KAUFWEG.md) um gefüllte Suchtexte ergänzt. Vergleich frühestens 28.12. KAUFZIEL_20261220 offen. Versand und TikTok 471834354 bleiben offen. Eldris-Liste laut Zoho-Arbeitsnotiz am 17.12. versandt, Portalübernahme offen. [Belege](TAGESPROTOKOLL.md#0952-uhr-zürich--r486--damen-smartwatch)
