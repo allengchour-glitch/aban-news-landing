@@ -1423,3 +1423,9 @@ pid:15483793047937
 slug:saugglas-buerste-88ba2a
 pid:16818855117191
 slug:fleecegefuttertes-kariertes-langarmhemd-fur-he
+name:türschlossfürkinder
+pid:15483933163905
+slug:turschloss-fur-kinder
+name:schutzhaubefurkinder
+pid:15483934081409
+slug:schutzhaube-fur-kinder-71880d

@@ -1,4 +1,4 @@
-# Feinkategorie (automatisch, 2026-12-20 17:55 UTC)
+# Feinkategorie (automatisch, 2026-12-20 20:03 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
@@ -7,46 +7,18 @@ Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 | gleich | 43001 |
 | shopify-feiner | 18784 |
 | anderer-zweig | 2399 |
-| rueckfall-grob | 1278 |
+| rueckfall-grob | 1368 |
 | kein-google | 1103 |
-| verfeinern | 155 |
 | ohne-kategorie | 95 |
 | kreuz | 78 |
+| schon-im-ledger | 78 |
 | titelprobe-nein | 24 |
-| schon-im-ledger | 13 |
 | keine-zuordnung | 1 |
-| **geschrieben** | 155 (Fehler 0) |
+| verfeinern | 0 |
+| **geschrieben** | 0 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
-- 61 → Handbags, Wallets & Cases > Handbags
-- 32 → Clothing > Dresses
-- 8 → Decor > Throw Pillows
-- 7 → Backpacks
-- 7 → Pet Supplies > Pet Collars & Harnesses
-- 6 → Decor > Slipcovers
-- 4 → Clothing > Shirts & Tops
-- 3 → Office Instruments > Writing & Drawing Instruments > Pens & Pencils
-- 3 → Pet Supplies > Pet Leashes
-- 3 → Kitchen & Dining > Kitchen Tools & Utensils
-- 2 → Toys > Building Toys
-- 2 → Lighting
-- 2 → Decor > Window Treatments > Curtains & Drapes
-- 1 → Decor > Rugs
-- 1 → Electronics Accessories > Computer Components > Input Devices > Keyboards
-- 1 → Electronics Accessories > Cables
-- 1 → Clothing > Skirts
-- 1 → Personal Care > Massage & Relaxation
-- 1 → Clothing > Swimwear
-- 1 → Decor > Chair & Sofa Cushions
-- 1 → Cameras & Optics
-- 1 → Electronics Accessories > Computer Components > Storage Devices > Hard Drive Accessories > Hard Drive Enclosures & Mounts
-- 1 → Communications > Telephony > Mobile Phone Accessories
-- 1 → Electronics Accessories > Computer Components > Input Devices > Memory Card Readers
-- 1 → Clothing > One-Pieces > Jumpsuits & Rompers
-- 1 → Decor > Wallpaper
-- 1 → Toys > Dolls, Playsets & Toy Figures > Stuffed Animals
-- 1 → Kitchen & Dining > Cookware & Bakeware
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
