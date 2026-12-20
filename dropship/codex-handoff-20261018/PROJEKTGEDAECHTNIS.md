@@ -1,3 +1,9 @@
+# R491 · 20.12.2026 · Gadgets und Werbefilm
+
+[FR-Kaufwege und Werbefilm](TAGESPROTOKOLL.md#1208-uhr-zürich--r491--gadgets-und-werbefilm). 14 fehlende Felder live. Beim Luftbefeuchter zuerst die drei kostenlosen CH-Angebote beobachten. Die 22’200 Januar-Suchen im [Projektjournal](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/GEDAECHTNIS-JOURNAL.md#L284) sind ein historischer Kategoriewert. Bei der Kabelbox vor einer Breitenangabe 12 oder 12,5 cm klären. Cascade behält die Einstiegsfrage und die vier Titel. Nach Eingang der Originale mit den Schnittdateien aus R491 weiterarbeiten. Abnahme und Register bleiben offen.
+
+Der Inhaber will Meta und TikTok ebenfalls einschalten. Vor dem TikTok-Neustart Zugriff, aktuellen Stand, Kostenlimit und Endzeit prüfen. Keine automatische Verlängerung. Meta erfordert Authentifizierung, dann Creative und separaten Boost vor jeder weiteren Änderung prüfen. Keine Ads geändert. R489 betrifft separate organische Termine. KAUFZIEL_20261220 offen.
+
 # R490 · 20.12.2026 · Anzeigenstatus
 
 [Schaltprüfung](TAGESPROTOKOLL.md#1151-uhr-zürich--r490--anzeigenstatus) zu «mache ads on». Google liefert aus, Microsoft-Produktanzeigen aktiv, Auslieferung dort offen. Keine Doppelaktivierung. Vor Meta zuerst die Authentifizierung und den separaten Boost klären. TikTok-Stopp gemäss Projektjournal um 11.10 Uhr Zürich bei CHF 30.18 beachten. Keine Änderung an Ads oder Budget. KAUFZIEL_20261220 offen. Die Entscheidungen zu den organischen Beiträgen aus R489 bleiben separat offen.
