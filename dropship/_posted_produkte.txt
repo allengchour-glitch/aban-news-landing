@@ -1429,3 +1429,4 @@ slug:turschloss-fur-kinder
 name:schutzhaubefurkinder
 pid:15483934081409
 slug:schutzhaube-fur-kinder-71880d
+slug:armelloses-tailliertes-mini-kleid-mit-paillett

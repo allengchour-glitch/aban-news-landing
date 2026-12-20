@@ -549,6 +549,16 @@
    "termin_utc": "2026-12-26T20:15:00Z",
    "versuche": 1
   },
+  "karussell-20261227T2015": {
+   "basis_utc": "2026-12-27T20:15:00Z",
+   "format": "karussell",
+   "letzter_versuch": "2026-12-20T20:20:25Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-20T20:20:25Z",
+   "status": "reserviert",
+   "termin_utc": "2026-12-27T20:15:00Z",
+   "versuche": 1
+  },
   "pin-20261019T1240": {
    "basis_utc": "2026-10-19T12:40:00Z",
    "format": "pin",
@@ -4415,6 +4425,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-20T20:05:15Z",
+ "stand": "2026-12-20T20:20:25Z",
  "version": 1
 }
