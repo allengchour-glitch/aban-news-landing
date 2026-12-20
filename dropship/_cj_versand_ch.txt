@@ -3572,3 +3572,8 @@ gid://shopify/Product/16817464738183	ok	Leuchtendes Hundegeschirr mit Akku
 gid://shopify/Product/16817216749959	ok	Brettspiel: Holzmagnetisches 3-in-1 Schach-Set
 gid://shopify/Product/16816769696135	ok	Magnetischer Stift für iPad 2018+
 gid://shopify/Product/16817355686279	ok	Retro-Backpack aus PU mit Öl- und Wachsfinish
+gid://shopify/Product/16817728127367	ok	LED-Solarlampe mit Akku
+gid://shopify/Product/16817737695623	ok	Magnetische Acryl-Plantafel für den Kühlschrank
+gid://shopify/Product/16817769873799	ok	Magnetischer Kartenhalter mit Tischständer
+gid://shopify/Product/16818533958023	ok	Grosse Crossbody-Handtasche aus PU mit Magnetverschluss
+gid://shopify/Product/16818467668359	ok	Weibliches Anti-magnetisches Vintage-Portemonnaie
