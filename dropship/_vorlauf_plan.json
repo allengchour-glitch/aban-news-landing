@@ -3615,6 +3615,25 @@
    "termin_utc": "2026-12-26T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261227T0705": {
+   "basis_utc": "2026-12-27T07:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "galaxy-projektor-821248",
+   "handles": [
+    "galaxy-projektor",
+    "galaxy-projektor-821248",
+    "pid:15483889779073"
+   ],
+   "letzter_versuch": "2026-12-20T08:15:42Z",
+   "mc_ids": [
+    476744038
+   ],
+   "reserviert_um": "2026-12-20T08:15:42Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-27T07:05:00Z",
+   "versuche": 3
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -4248,6 +4267,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-20T06:45:52Z",
+ "stand": "2026-12-20T08:16:00Z",
  "version": 1
 }
