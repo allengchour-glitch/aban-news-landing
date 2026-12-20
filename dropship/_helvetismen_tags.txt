@@ -438,3 +438,7 @@
 2026-12-20	gid://shopify/Product/16816548807047	finken	Heizbare Hausschuhe für Senioren – mit rutschfester Sohle
 2026-12-20	gid://shopify/Product/16816549036423	finken	Elektrische beheizbare Hausschuhe – nicht rutschend
 2026-12-20	gid://shopify/Product/16816549298567	finken	Kuschelige Baumwoll-Hausschuhe mit weicher Sohle
+2026-12-20	gid://shopify/Product/16817638605191	natel	WLAN-Endoskopkamera für Smartphones
+2026-12-20	gid://shopify/Product/16817639129479	natel	Auto-Handyhalterung aus Walnussholz
+2026-12-20	gid://shopify/Product/16817770037639	natel	Kleine Umhängetasche für Smartphones
+2026-12-20	gid://shopify/Product/16817622679943	trottinett	Bremshebel für M365 E-Scooter

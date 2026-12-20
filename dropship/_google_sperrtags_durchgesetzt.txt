@@ -1314,3 +1314,4 @@
 2026-12-19T12:40:44Z	gid://shopify/Product/16815928803719	raucher, smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	stoneware-gilt-keramik-aschenbecher-mit-deckel-007424
 2026-12-19T12:40:45Z	gid://shopify/Product/16767323013511	raucher, smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	aluminium-tabakmuhle-4-teilig-50-mm-820672
 2026-12-19T12:40:46Z	gid://shopify/Product/16815760441735	raucher, smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	vierteilige-krautermuhle-aus-aluminium-b71571
+2026-12-20T20:15:58Z	gid://shopify/Product/16815740191111	google-gesperrt-adult	Google & YouTube	elektrisches-kopfmassagegerat-mit-vibrationsma-043968

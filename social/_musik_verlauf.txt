@@ -888,3 +888,4 @@
 2026-12-20T18:49:59.871Z	luxe-epic-spielerisch.wav	31.04	kueche	cjreel-1444930189166514176	stimme:nein	anteil		ab:B
 2026-12-20T18:51:47.916Z	luxe-epic-warm.wav	49.67	home	cjreel-F51BB761-82C9-4AF8-B57F-DFA3C5B9D1DD	stimme:nein	anteil		ab:B
 2026-12-20T20:10:58.347Z	luxe-epic-tech.wav	7.86	allgemein	cjreel-9E55F577-9748-407D-B6DB-2EF21550264A	stimme:nein	anteil		ab:A
+2026-12-20T20:17:08.921Z	luxe-adventure-uplift.wav	45.8	kueche	cjreel-1742880136447406080	stimme:nein	anteil		ab:B
