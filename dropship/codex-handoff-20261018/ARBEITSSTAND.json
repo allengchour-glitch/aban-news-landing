@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 487,
-  "updatedAt": "2026-12-20T09:17:22Z",
+  "revision": 488,
+  "updatedAt": "2026-12-20T09:38:29Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93610,5 +93610,53 @@
     },
     "MERCHANT-CH": "5797470070 FR Armband und Bague 1 aktualisiert. Richtige Bilder, Preise und Variantenlinks. CH FREE_LISTINGS und SHOPPING_ADS zugelassen. Pumps Schwarz 36 INVALID_ARGUMENT, Status unbekannt.",
     "LX1059": "Wie #1062 und #1068 UNFULFILLED. Keine neue einschlägige Gmail-Nachricht seit 09.42 Uhr Zürich. Keine Änderungen an Ads oder Budget."
+  },
+  "addendum488": {
+    "run": "R488",
+    "at": "2026-12-20T09:38:29Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": "Offen. Nach 08:38:20Z bis 09:37:57Z keine Aufträge. Kein aktueller Treffer.",
+    "daily": "Keine Tagesberichte wiederholt. Gezielte Gegenprobe zu direktem Traffic wegen des Funds im Projektjournal vom 19.12. Keine weiteren Traffic-Abfragen heute.",
+    "traffic": {
+      "windowZurich": "20.12.2026 00–10 Uhr ohne angebrochene Stunde",
+      "source": "Gedächtnis-Journal 19.12. + ShopifyQL heute, tools/botwellen.py f55cf427d6d3425963a8ed952804d9401b720970. 502 Zeilen inkl. laufender Stunde, volle Summen 573 geprüft. Nur direkte mobile CH-Produktseiten, human, utm_source IS NULL.",
+      "sessions": 511,
+      "paths": 402,
+      "handles": 290,
+      "byLocale": {
+        "de": 99,
+        "fr": 201,
+        "it": 211
+      },
+      "cart": 0,
+      "checkout": 0,
+      "completed": 0,
+      "original": {
+        "hours": 9,
+        "sessions": 427
+      },
+      "byHandle": {
+        "hours": 4,
+        "sessions": 154
+      },
+      "limits": "Verdachtsmuster, kein Botnachweis. Nichts abziehen. Acht Helfertests und sieben Fehlerfälle geprüft. SEO-KAUFWEG.md ergänzt, kein Deployment."
+    },
+    "SEO-KAUFWEG": {
+      "productId": "gid://shopify/Product/15443243729281",
+      "variantId": "gid://shopify/ProductVariant/55854861418881",
+      "url": "https://luxestyle.ch/fr/products/zirkonia-ohrringe-facher-grun-gold-optik-025280",
+      "targets": [
+        1,
+        1
+      ],
+      "facts": "CHF 31.90, ACTIVE untracked CONTINUE rueckhol-0907. Alle fünf Bilder silberfarben. Vorher DE-Gold-Optik im französischen Einstieg. Fünf leere FR-Felder ergänzt. Shopify 5/5, FR-Karte, direkter und Kollektionseinstieg, mobil 390 px, Preis, Warenkorb-ID, Bild und Taste bestätigt. Nur Produktbild, kein separates Variantenfoto. FR noindex erhalten. DE unverändert.",
+      "next": "CH-Vergleich 13.–19. gegen 21.–27.12. frühestens am 28.12. mit vollständigen Daten. Vintage DE 15443243762049 Einzelentscheidung für R487 angefragt. Keine Überschreibung. Perla 15443243663745 mit unklarem Lieferumfang, 56052111606145 teilt Bild mit 56052111540609 und 56052111802753 mit 56052111769985. Keine Ketten-, Material- oder Box-Zusage ohne exakten SKU-Beleg."
+    },
+    "MERCHANT-CH": "5797470070 FR Einzelangebot 55854861418881 erst alter DE-Text, dann richtige FR-Angaben inkl. Titel, Beschreibung, Foto und Preis. CH FREE_LISTINGS und SHOPPING_ADS zugelassen.",
+    "calendar": "113 UUIDs, 98 künftige Termine bis Ende 27.12. YouTube und TikTok bestehende Posts heute PUBLISHED. Threads 20.–27. und IG/FB/Pinterest am 27. offen. Kein Eingriff.",
+    "LX1059": "Wie #1062 und #1068 UNFULFILLED. Keine neuen einschlägigen Mails nach 10.11 Uhr Zürich bis zum Check."
   }
 }
