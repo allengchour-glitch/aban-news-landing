@@ -64,3 +64,6 @@ Uhren-Test 1205: CHF 13.60 · 29 Klicks · 2'228 Impr. · 0 Conv. (Tagesbudget C
 
 ## Lauf 20.12.2026 01:50 UTC
 Seit 17.12.: Bessere Produkte 1712 CHF 12.37 / 31 Klicks / 3142 Impr. / 0 Conv.; Schmuck 1712 CHF 0.80 / 2 / 283 / 0; Uhren-Test 1205 (pausiert) CHF 13.60 / 29 / 2271 / 0. Teuerstes Produkt CHF 3.38 (Fitness-Tracker, 8 Klicks). Stopp-Regeln (Kampagne CHF 30, Produkt CHF 8 ohne Warenkorb) nicht erreicht. Suchbegriffe: Uhren-Test zog Ricardo/Fremdmarken (pausiert), die zwei neuen ohne offensichtlichen Müll. Nächste Kontrolle 20.12. 09:51 UTC.
+
+## Lauf 20.12.2026 09:52 UTC
+Seit 17.12.: Bessere Produkte 1712 CHF 14.48 / 36 Klicks / 3396 Impr. / 0 Conv.; Schmuck 1712 CHF 0.80 / 2 / 334 / 0. Teuerstes Produkt CHF 3.63 (Senioren-Smartwatch, 8 Klicks). Keine Bestellung seit #1068 (17.12.), kein Klick-Kauf. Stopp-Regeln (Kampagne CHF 30, Produkt CHF 8) nicht erreicht, nichts geändert. Nächste Kontrolle 20.12. 17:52 UTC.
