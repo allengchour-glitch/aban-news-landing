@@ -1,0 +1,276 @@
+/**
+ * Sound – lokales Web Audio für die Übungsseite, alle Zeiten in Sekunden.
+ * pad(symbol) spielt K T g S E A D, click, accent oder n6 … n1 zusätzlich.
+ * tone('n6', 3) spielt Saite 6 im 3. Bund, für n1 … n6 und Bund 0 … 5.
+ * voice(index, onDone) und start(options) ersetzen die bisherige Wiedergabe.
+ * Im Tipp-/Klickereignis aufrufen. Das Promise meldet den Start
+ * (false bei Abbruch vor dem Start), Dekodierfehler werden abgewiesen.
+ * stop() beendet auch ausstehende Aufrufe. now() nutzt die Uhr des Audiogeräts.
+ * start({pattern, bpm, steps:8|16, rounds:1|…|Infinity, metronome, practice,
+ *        onReady({start, interval}), onStep(index, round), onDone()})
+ * pattern enthält Schritte inkl. "." für Pausen. Index und Runde ab null.
+ * Bei practice zuerst vier Viertel (-4 … -1, Runde 0), dann ohne Vorspiel.
+ * start ist der Zeitpunkt von Schritt 0. clicks(bool) schaltet das Metronom
+ * auch im laufenden Takt. Der Einzähler bleibt immer hörbar.
+ */
+(function () {
+  'use strict';
+  const notes = new Map(), voices = new Map(), playing = new Set();
+  const chords = new Set(['E', 'A', 'D', ...Object.keys(SAITE)]);
+  const sourceFor = key => SAITE[key] ? 'n'+SAITE[key].string : key;
+  const rateFor = key => SAITE[key] ? 2**(SAITE[key].fret/12) : 1;
+  let ctx, bus, transport, generation = 0, lastDamp = 0, serial = 0;
+
+  function now() { return ctx ? ctx.currentTime : 0; }
+
+  // An die Ausgabe im Lautsprecher annähern. Nicht alle Treiber melden eine Laufzeit.
+  function audible() {
+    if(!ctx || ctx.state!=='running') return now();
+    if(typeof ctx.getOutputTimestamp==='function'){
+      const t=ctx.getOutputTimestamp();
+      if(t.contextTime>0 && t.performanceTime>0){
+        const clock=t.contextTime+(performance.now()-t.performanceTime)/1000;
+        if(clock>=now()-.45 && clock<=now()+.025)return Math.min(now(),clock);
+      }
+    }
+    return now()-Math.min(.3,(ctx.baseLatency||0)+(ctx.outputLatency||0));
+  }
+
+  // Erst aus einer echten Nutzergeste heraus erstellen und entsperren.
+  function unlock() {
+    if (!ctx || ctx.state === 'closed') {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) throw new Error('Dieser Browser unterstützt keine Web-Audio-Wiedergabe.');
+      ctx = new Audio({latencyHint: 'interactive'});
+      bus = ctx.createGain();
+      // Linear bis 0,76. Gleichzeitige Treffer oberhalb davon weich begrenzen,
+      // ohne die zusätzliche Verzögerung eines Kompressors.
+      const limiter = ctx.createWaveShaper();
+      bus.gain.value = 0.25;
+      const curve = new Float32Array(4097);
+      for (let i = 0; i < curve.length; i++) {
+        const x = (i - 2048) / 512, a = Math.abs(x);
+        curve[i] = a <= 0.76 ? x : Math.sign(x) * (0.76 + 0.22 * Math.tanh((a - 0.76) / 0.22));
+      }
+      limiter.curve = curve;
+      bus.connect(limiter);
+      limiter.connect(ctx.destination);
+    }
+    return ctx.state === 'running' ? Promise.resolve() : ctx.resume();
+  }
+
+  async function decode(uri, label) {
+    try {
+      if (typeof uri !== 'string' || !/^data:audio\/mpeg;base64,/i.test(uri)) throw Error();
+      const text = atob(uri.slice(uri.indexOf(',') + 1));
+      const bytes = new Uint8Array(text.length);
+      for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
+      // Älteres WebKit nutzt Callbacks. Chromium gibt zusätzlich ein Promise
+      // zurück, dessen Fehler auch bei angegebenem Callback behandelt werden muss.
+      return await new Promise((ok, fail) => {
+        const result = ctx.decodeAudioData(bytes.buffer, ok, fail);
+        if (result && typeof result.then === 'function') result.then(ok, fail);
+      });
+    } catch (_) {
+      throw new Error('Audiodatei „' + label + '“ fehlt oder konnte nicht gelesen werden.');
+    }
+  }
+
+  function sample(key, speech = false) {
+    const cache = speech ? voices : notes;
+    if (cache.has(key)) return cache.get(key);
+    const src = !speech ? window.KLANG?.[key] : key<36 ? window.STIMME?.[key] :
+      key<46 ? window.LOB?.[key-36] : key<68 ? window.TIPPS?.[key-46]?.mp3 : key<73 ? window.NOTENSTIMME?.[key-68] : window.SOLOSTIMME?.[key-73]?.mp3;
+    const task = decode(src, speech ? 'Ansage ' + (key + 1) : key);
+    cache.set(key, task);
+    // Nur zwei der längeren Ansagen im Arbeitsspeicher behalten.
+    if (speech && cache.size > 2) cache.delete(cache.keys().next().value);
+    task.catch(() => { if (cache.get(key) === task) cache.delete(key); });
+    return task;
+  }
+
+  function release(node, at, length = 0.022) {
+    if (at >= node.fade || at >= node.end) return;
+    node.fade = at;
+    node.done = null;
+    const gain = node.level.gain;
+    if (at <= node.at) {
+      // Noch nicht gestartete Noten dürfen bei Abbruch gar nicht erst erklingen.
+      node.level.disconnect();
+      node.src.stop(at);
+    } else {
+      gain.cancelScheduledValues(at);
+      gain.setValueAtTime(node.volume * Math.min(1, (at - node.at) / 0.0005), at);
+      gain.linearRampToValueAtTime(0, at + length);
+      node.src.stop(at + length);
+    }
+  }
+
+  function play(key, buffer, at, volume = 1, {done = null, rate = 1, damp = true} = {}) {
+    const src = ctx.createBufferSource(), level = ctx.createGain();
+    const node = {src, level, at, volume, done, end: at + buffer.duration / rate, fade: Infinity,
+                  chord: chords.has(key), damp: damp && (chords.has(key) || key === 'K' || key === 'S')};
+    src.buffer = buffer;
+    src.playbackRate.value = rate;
+    src.connect(level);
+    level.connect(bus);
+    level.gain.setValueAtTime(0, at);
+    level.gain.linearRampToValueAtTime(volume, at + 0.0005);
+    src.onended = () => {
+      src.disconnect();
+      level.disconnect();
+      playing.delete(node);
+      if (node.done) node.done();
+    };
+    src.start(at);
+    // Ein Pad kann zeitlich vor einem schon vorausgeplanten Schlag liegen.
+    for (const other of playing) {
+      if (node.damp && other.chord && other.at <= at) release(other, at);
+      if (node.chord && other.damp && other.at > at && other.fade > other.at) release(node, other.at);
+    }
+    playing.add(node);
+    return node;
+  }
+
+  function stop() {
+    generation++;
+    if (transport) clearTimeout(transport.timer);
+    transport = null;
+    const at = now();
+    for (const node of playing) release(node, at, 0.014);
+  }
+
+  async function hit(symbol, rate) {
+    const token = generation, order = ++serial;
+    const [, buffer] = await Promise.all([unlock(), sample(sourceFor(symbol))]);
+    if (token !== generation) return false;
+    // Beim ersten Tipp können verschiedene MP3s in anderer Reihenfolge fertig werden.
+    if (chords.has(symbol) && order < lastDamp) return false;
+    if (chords.has(symbol) || symbol === 'K' || symbol === 'S') lastDamp = Math.max(lastDamp, order);
+    play(symbol, buffer, now() + 0.002, 1, {rate, damp: order >= lastDamp});
+    return true;
+  }
+
+  function pad(symbol) { return hit(symbol, rateFor(symbol)); }
+
+  async function tone(symbol, frets) {
+    if (!/^n[1-6]$/.test(symbol) || !Number.isInteger(frets) || frets < 0 || frets > 5) {
+      throw new Error('Bitte Saite n1 bis n6 und Bund 0 bis 5 wählen.');
+    }
+    return hit(symbol, 2 ** (frets / 12));
+  }
+
+  async function voice(index, onDone, onReady) {
+    if (!Number.isInteger(index) || index < 0) throw new Error('Ungültige Nummer der Ansage.');
+    stop();
+    const token = generation;
+    const [, buffer] = await Promise.all([unlock(), sample(index, true)]);
+    if (token !== generation) return false;
+    const at=now()+.035;
+    play('voice', buffer, at, 1, {done: () => {
+      if (generation === token && onDone) onDone();
+    }});
+    if(onReady)onReady(index,at,buffer.duration);
+    return true;
+  }
+
+  function clickFor(t, event) {
+    const {slot, at} = event;
+    const count = slot < 0;
+    if (!count && slot % (t.steps / 4)) return;
+    if (!count && !t.metronome) {
+      if (event.tick) release(event.tick, now(), 0.007);
+      event.tick = null;
+    } else if (!event.tick) {
+      const key = slot === -4 || slot % t.steps === 0 ? 'accent' : 'click';
+      event.tick = play(key, t.bank[key], at, count ? 1.85 : t.practice ? 1.45 : 1);
+    }
+  }
+
+  function clicks(enabled) {
+    const t = transport;
+    if (!t) return;
+    t.metronome = Boolean(enabled);
+    for (const event of t.pending) {
+      if (event.at > now()) clickFor(t, event);
+    }
+  }
+
+  // Noten auf der Audio-Uhr vorausplanen. Die Oberfläche bekommt die Schritte
+  // erst an der jeweiligen Zeitgrenze. Kein Aufsummieren von Timerfehlern.
+  function pump(t) {
+    if (transport !== t) return;
+    const time = now();
+    const {start, interval, beat, pattern, total, pending} = t;
+    const date = slot => start + slot * (slot < 0 ? beat : interval);
+    // Nach längerer Hintergrunddrosselung ohne Schwall veralteter Treffer fortfahren.
+    if (time - date(t.next) > 0.25) {
+      const slot = Math.floor((time - start) / (time < start ? beat : interval));
+      t.next = Math.min(total, Math.max(t.next, slot));
+    }
+    // Kurze Vorführungen und Tests vollständig im Audiothread vorplanen.
+    // So gehen bei langsamen 3D-Bildern keine schnellen Einzelnoten verloren.
+    const horizon=total===Infinity ? time+4 : Infinity;
+    while (t.next < total && date(t.next) <= horizon) {
+      const slot = t.next++, at = date(slot);
+      const event = {slot, at};
+      pending.push(event);
+      if (at < time - 0.045) continue;
+      clickFor(t, event);
+      if (slot >= 0 && !t.practice) {
+        const key = pattern[slot % pattern.length];
+        if (key !== '.') {
+          const weight=SAITE[key] ? (slot%4===0 ? 1.10 : slot%2===0 ? .94 : .84) : 1;
+          play(key, t.bank[key], at, weight, {rate:rateFor(key)});
+        }
+      }
+    }
+    const heard=audible();
+    while (pending.length && pending[0].at <= heard + 0.0005) {
+      const {slot, at} = pending.shift();
+      if ((!pending.length || pending[0].at > heard + 0.0005) && t.onStep) {
+        t.onStep(slot < 0 ? slot : slot % pattern.length, slot < 0 ? 0 : Math.floor(slot / pattern.length));
+        if (transport !== t) return;
+      }
+    }
+    if (heard >= date(total)) {
+      transport = null;
+      if (t.onDone) t.onDone();
+      return;
+    }
+    const wake = pending.length ? pending[0].at : date(t.next);
+    t.timer = setTimeout(() => pump(t), Math.max(2, Math.min(25, (wake - heard) * 1000 - 3)));
+  }
+
+  async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false,
+                        practice = false, onStep, onDone, onReady}) {
+    if (typeof pattern !== 'string' || !/^[KTgSEAD0-6.]+$/.test(pattern) ||
+        ![8, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
+        !(rounds === Infinity || (Number.isSafeInteger(rounds) && rounds > 0))) {
+      throw new Error('Bitte Rhythmus, Tempo, Taktteilung und Wiederholungen prüfen.');
+    }
+    stop();
+    const token = generation;
+    const bank = Object.create(null), keys = new Set(['accent', 'click']);
+    if (!practice) for (const key of pattern) if (key !== '.') keys.add(key);
+    const t = {pattern, steps, metronome, practice, onStep, onDone, bank, pending: [],
+               next: practice ? -4 : 0, total: rounds * pattern.length};
+    transport = t;
+    try {
+      await Promise.all([unlock(), ...Array.from(keys, async key => { bank[key] = await sample(sourceFor(key)); })]);
+      if (token !== generation) return false;
+      t.beat = 60 / bpm;
+      t.interval = t.beat * 4 / steps;
+      t.start = now() + 0.045 + (practice ? 4 * t.beat : 0);
+      pump(t);
+      if (onReady) onReady({start: t.start, interval: t.interval});
+      return token === generation;
+    } catch (error) {
+      if (token !== generation) return false;
+      stop();
+      throw error;
+    }
+  }
+
+  window.Sound = Object.freeze({pad, tone, stop, voice, start, now, audible, clicks});
+})();
