@@ -111,7 +111,9 @@
 
   function pumpe(l) {
     if (lauf !== l) return;
-    const bis = l.ctx.currentTime + .45;
+    // Die kurze Bandprobe vor dem Einzählen vollständig auf die Audiouhr
+    // legen. Ein langsames 3D-Bild kann dann keinen Einsatz verschlucken.
+    const bis = l.vorplanen ? Infinity : l.ctx.currentTime + .45;
     while (l.k < l.ende && l.start + l.k * l.beat < bis) {
       for (const e of viertel(l.k, l)) spiele(e, l);
       l.k++;
@@ -132,7 +134,8 @@
       // Auch noch ausstehende Anschläge im laufenden Viertel einplanen.
       k: Math.max(0, Math.floor((ctx.currentTime - info.start) / beat))};
     lauf = l;
-    l.timer = setInterval(() => pumpe(l), 90);
+    l.vorplanen = info.probe && l.ende <= 24;
+    if (!l.vorplanen) l.timer = setInterval(() => pumpe(l), 90);
     pumpe(l);
   }
 
