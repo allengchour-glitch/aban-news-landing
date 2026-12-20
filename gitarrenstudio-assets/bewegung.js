@@ -68,7 +68,7 @@ window.Handbild=(()=>{
     if(view==='bild'||!scene)return;
     const p=line||still;
     if(!p)return;
-    const elapsed=(speech||line)?Sound.audible()-(speech||line).start:0;
+    const elapsed=(speech||line)?(line?.now||Sound.audible)()-(speech||line).start:0;
     let t=line?elapsed:0;
     if(p.loop&&t>=p.period)t%=p.period;
     // Beim ersten Durchgang gibt es noch keinen Schlag aus der letzten Runde.
@@ -115,7 +115,7 @@ window.Handbild=(()=>{
   }
   function run(pattern,bpm,clock,repeat){
     const {start,interval}=clock;
-    line={start,numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat),
+    line={start,now:clock.now,numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat),
       first:data(pattern,interval,2),period:interval*pattern.length,loop:repeat===Infinity};
     speech=null;
     if(view==='bild'&&!forced&&window.Nah)show('lehrer');
@@ -148,5 +148,18 @@ window.Handbild=(()=>{
       show(close?'rechts':'lehrer');
     }
   }
-  return {reset,run,stop,focus,closeView,prepare,speak};
+  // Im Live-Fenster dieselbe 3D-Szene und nur einen WebGL-Kontext nutzen.
+  function dock(target){
+    const prior={view,forced,current,still};
+    const home=canvas.parentNode, anchor=canvas.nextSibling;
+    target.append(canvas);
+    const camera=name=>{show(name);return !canvas.hidden};
+    return {camera,release(){
+      stop();
+      home.insertBefore(canvas,anchor);
+      current=prior.current;still=prior.still;forced=prior.forced;
+      show(prior.view);
+    }};
+  }
+  return {reset,run,stop,focus,closeView,prepare,speak,dock};
 })();

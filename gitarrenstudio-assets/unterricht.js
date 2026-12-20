@@ -11,7 +11,7 @@ window.Unterricht=(()=>{
     const safe=Object.create(null);
     let bytes=0;
     for(const [id,c] of Object.entries(rows)){
-      if(!/^(0|[1-9][0-9]{0,2})$/.test(id)||Number(id)>161||typeof c?.audio!=='string'||typeof c?.lip!=='string')return null;
+      if(!/^(0|[1-9][0-9]{0,2})$/.test(id)||Number(id)>202||typeof c?.audio!=='string'||typeof c?.lip!=='string')return null;
       if(c.audio.length>1500000||c.lip.length>30000||c.audio.length<200||c.lip.length<12)return null;
       bytes+=c.audio.length+c.lip.length;
       if(bytes>48*1024*1024)return null;
@@ -21,13 +21,19 @@ window.Unterricht=(()=>{
       if(atob(c.lip).length%4)return null;
       safe[id]={audio:c.audio,lip:c.lip};
     }
-    for(let id=141;id<=161;id++)if(!safe[id])return null;
+    const complete=(first,last)=>Array.from({length:last-first+1},(_,j)=>safe[first+j]).every(Boolean);
+    const count=Object.keys(safe).length;
+    const old=count===21&&complete(141,161)||count===162&&complete(0,161);
+    const pro=count===38&&complete(154,157)&&complete(160,193)||count===194&&complete(0,193);
+    const live=count===47&&complete(154,157)&&complete(160,202)||count===203&&complete(0,202);
+    if(!old&&!pro&&!live)return null;
     return safe;
   }
   const bundled=validate(window.StudioStimme);
   clips=bundled;
-  const clip=id=>clips?.[id]||window.Stundenstimme?.[id];
+  const clip=id=>clips?.[id]||window.Stundenstimme?.[id]||window.Meisterstimme?.[id]||window.Livestimme?.[id];
   const description=()=>!clips?'Standardstimme · Piper':
+    clips[162]?(clips[0]?'ElevenLabs · Alle Lektionen':'ElevenLabs · Profi-Studio und Einzähler'):
     clips[0]?'ElevenLabs · Gitarren- und Percussionkurs':'ElevenLabs · 3+1 und Einzähler';
   function refresh(){
     $('selectVoice').textContent=clips?'ElevenLabs':'Stimme';
@@ -35,7 +41,7 @@ window.Unterricht=(()=>{
   }
   function voices(container){
     ++selection;
-    container.innerHTML='<p id="voiceName"></p><p>Mit dem Windows-Starter kannst du die Stunde „Drei Kicks, eine Snare“ und die Einzähler als ElevenLabs-Sprachpaket erzeugen. Alternativ gibt es ein Paket für alle Lektionen.</p>'+
+    container.innerHTML='<p id="voiceName"></p><p>Mit dem Windows-Starter kannst du die Profi-Lektionen, Live-Tipps und Einzähler als ElevenLabs-Sprachpaket erzeugen. Alternativ gibt es ein Paket für alle Lektionen.</p>'+
       '<input type="file" hidden id="voiceFile" accept=".json,application/json"><div class="voiceBtns"><button class="prime" id="chooseVoice">ElevenLabs.json öffnen</button><button id="resetVoice">Standardstimme</button></div>'+
       '<p id="importInfo" role="status"></p><p class="help">Nur die fertige Sprachdatei auswählen. Sie bleibt bis zum Neuladen lokal im Browser. Keine Schlüssel oder Zugangsdaten eingeben.</p>';
     const name=$('voiceName'),status=$('importInfo'),reset=$('resetVoice'),file=$('voiceFile');
@@ -80,6 +86,16 @@ window.Unterricht=(()=>{
   // Lektionen übst du das gewählte Raster zuerst mit und danach ohne Vorlage.
   function plan(l,pattern,voice,tip,tipText){
     if(l.slug==='drumming')return window.Stundenplan;
+    if(l.target){
+      const pair=l.a+l.b;
+      return [
+        {clip:voice,text:l.speech,pattern:pair,play:1,repeat:0},
+        {clip:voice+1,text:l.focus,pattern:l.b,play:1,repeat:2},
+        {clip:tip,text:l.tip,pattern,play:1,repeat:2},
+        {clip:160,text:'Jetzt spielen wir zusammen. Danach spielst du allein weiter.',pattern:pair,play:1,repeat:1},
+        {clip:voice+3,text:l.finish,pattern:pair,play:0,repeat:4}
+      ];
+    }
     const intro={clip:voice,text:l.speech,pattern,play:1,repeat:0};
     const listen=tipText?{clip:tip,text:tipText}:{clip:159,text:'Hör zuerst zu. Achte darauf, wie die Hand nach jedem Schlag zurückfedert.'};
     return [intro,{...listen,pattern,play:1,repeat:0},
@@ -104,7 +120,7 @@ window.Unterricht=(()=>{
         const row=document.createElement('div');
         row.className='bar';row.style.setProperty('--slots',steps);bars.push(row);
       }
-      const k=sequence[i],part=i%(steps/4),count=part?(steps===16?['','e','&','a']:steps===12?['','tri','o']:['','&'])[part]:1+Math.floor(i/steps*4)%4;
+      const k=sequence[i],part=i%(steps/4),count=part?(steps===16?['','e','&','a']:steps===12?(config.pro?['','te','le']:['','tri','o']):['','&'])[part]:1+Math.floor(i/steps*4)%4;
       const cell=document.createElement('div'),number=document.createElement('span'),note=document.createElement('b');
       cell.className='cell';cell.dataset.note=k;
       number.textContent=count;note.textContent=config.sign(k);
@@ -126,6 +142,7 @@ window.Unterricht=(()=>{
     $('prevPart').disabled=index===0;$('nextPart').disabled=index===parts.length-1;
     $('chapterPos').textContent='Teil '+(index+1)+' / '+parts.length;
     $('teachTrack').firstElementChild.style.width=100*(index+1)/parts.length+'%';
+    const label=config.pro?(row.pattern.length>config.steps?'Beide Takte':row.pattern===config.second?'Takt 2':'Takt 1'):'';
     phase.textContent='Erklärung';
     sentence.hidden=false;sentence.textContent=row.text;
     bar.hidden=true;
@@ -146,16 +163,16 @@ window.Unterricht=(()=>{
       const lit=i=>fields.forEach((el,j)=>el.classList.toggle('on',j===i));
       // Der Puls bleibt in den Antworttakten als Orientierung hörbar.
       Sound.start({pattern:sequence,bpm,steps,metronome:true,countIn:true,
-        onReady(t){if(valid())Handbild.run(sequence,bpm,t,1)},
+        onReady(t){if(valid()){Handbild.reset(row.pattern,bpm,steps);Handbild.run(sequence,bpm,t,1)}},
         onStep(i){
           if(!valid())return;
-          if(i<0){phase.textContent='Einzählen · '+(5+i)+' / 4';return}
+          if(i<0){phase.textContent=(label||'Einzählen')+' · '+(5+i)+' / 4';return}
           if(i===0&&row.play)Handbild.prepare(false,config.close,true);
           const turn=Math.floor(i/row.pattern.length),pos=i%row.pattern.length;
           const teacher=turn<row.play;
           if(!pos){
             phase.textContent=teacher?'Hör zu · '+(turn+1)+' / '+row.play:'Jetzt du · '+(turn-row.play+1)+' / '+row.repeat;
-            sentence.textContent=teacher?(row.repeat?'Spiel mit. Gleich übernimmst du allein.':'Achte auf die Bewegung und den Klang.'):'Du spielst allein. Der Klick hilft dir, das Tempo zu halten.';
+            sentence.textContent=(label?label+' · ':'')+(teacher?(row.repeat?'Spiel mit. Gleich übernimmst du allein.':'Achte auf die Bewegung und den Klang.'):'Du spielst allein. Der Klick hilft dir, das Tempo zu halten.');
           }
           lit(pos);
           if(teacher&&row.pattern[pos]!=='.')light(row.pattern[pos]);
