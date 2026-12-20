@@ -28,7 +28,8 @@
     "16638857838983": "Klappbare Gewehr-Visiere (FAB RBS Nylon Folding Machine Sight, Bildbeschriftung) — Titel «dekorative schräge Zielvorrichtung» (Runde 20.10.)",
     "16644770201991": "Chest-Rig mit AK/AR- und 9-mm-Magazintaschen (Bildtext Bild 5), Holster — Titel «Leichte taktische Brusttasche» (Runde 20.10.)",
     "16644640342407": "Chest-Rig (D3CRM VE-87, Magazin im Frontfach, Multicam) — Titel «Taktische Weste aus Cordura» (Runde 20.10.)",
-    "16644312498567": "Plattenträger-Weste mit drei Gewehrmagazin-Taschen vorn (MOLLE) — Titel «Taktische Weste – Oxford-Stoff» (Runde 20.10.)"
+    "16644312498567": "Plattenträger-Weste mit drei Gewehrmagazin-Taschen vorn (MOLLE) — Titel «Taktische Weste – Oxford-Stoff» (Runde 20.10.)",
+    "16813308346759": "Doppel-Magazintasche («FAST dual 9MM 5.56 function package», MOLLE, Bildtext in allen Bildern) — Titel «MOLLE-Tasche aus Nylon» (Runde 20.12.2026) → DRAFT, Tag waffe-pruefen"
   },
   "bild_ok": {
     "16732289663367": "Wasserdichter Roll-Top-Rucksack (Dry-Bag, IPX6, 30 l) beim SUP-Paddeln — alle 10 Bilder ohne Holster, Magazin- oder Waffenbezug (Kontaktbogen 01.12.2026) — Titel «Wasserdichter taktischer Outdoor-Rucksack 30 l», nur «taktisch» im Titel",
@@ -66,10 +67,9 @@
     "16801135919495": "Taktische Helmhalterung für den Dumper — Kontaktbogen-Hauptbild 17.12.2026: Tasche/Rucksack bzw. Helm-Montageplatte (NVG-Halterung), kein Holster-, Magazin- oder Waffenbezug",
     "16804664148359": "Taktische Umhängetasche für Herren & Damen — Kontaktbogen-Hauptbild 17.12.2026: Tasche/Rucksack bzw. Helm-Montageplatte (NVG-Halterung), kein Holster-, Magazin- oder Waffenbezug",
     "16807207207303": "Taktischer Outdoor-Rucksack 36-55 l — Kontaktbogen-Hauptbild 17.12.2026: Tasche/Rucksack bzw. Helm-Montageplatte (NVG-Halterung), kein Holster-, Magazin- oder Waffenbezug",
-    "16812611830151": "Taktische Bauchtasche 5 l — Kontaktbogen-Hauptbild 20.12.2026: Tasche/Rucksack/Brusttasche, kein Holster-, Magazin- oder Waffenbezug",
-    "16812698337671": "Taktischer Rucksack 17 Zoll — Kontaktbogen-Hauptbild 20.12.2026: Tasche/Rucksack/Brusttasche, kein Holster-, Magazin- oder Waffenbezug",
-    "16813060587911": "Tactical Tooling Brusttasche — Kontaktbogen-Hauptbild 20.12.2026: Tasche/Rucksack/Brusttasche, kein Holster-, Magazin- oder Waffenbezug",
-    "16813308346759": "MOLLE-Tasche aus Nylon — Hauptbild 20.12.2026 zeigt Helm-Montageplatte (NVG-Halterung), kein Waffenbezug; ACHTUNG Titel «Tasche» passt nicht zum Bild (Titel/Bild-Abgleich offen)"
+    "16812611830151": "Taktische Bauchtasche 5 l — alle Produktbilder per Shopify-Medien neu geprüft 20.12.2026: Tasche/Rucksack/Brusttasche, kein Holster-, Magazin- oder Waffenbezug",
+    "16812698337671": "Taktischer Rucksack 17 Zoll — alle Produktbilder per Shopify-Medien neu geprüft 20.12.2026: Tasche/Rucksack/Brusttasche, kein Holster-, Magazin- oder Waffenbezug",
+    "16813060587911": "Tactical Tooling Brusttasche — alle Produktbilder per Shopify-Medien neu geprüft 20.12.2026: Tasche/Rucksack/Brusttasche, kein Holster-, Magazin- oder Waffenbezug"
   },
   "bild_pruefen": {
     "_": "Text sieht diese Ware nicht (gemessen 14.10.: auch der CJ-Name ist harmlos). Neue aktive Produkte NACH «ab» mit Wort UND Ding in Titel/CJ-Name (und ohne nicht_hart) kommen in dropship/_waffen_bild_pruefen.json zur Bildprüfung (python3 automation/bild_kontaktbogen_liste.py dropship/_waffen_bild_pruefen.json waffen). Entscheid danach: bild_geprueft (Waffe → Tag) oder bild_ok (keine Waffe). Der Bestand bis «ab» wurde am 14.10. am Bild geprüft (1'735 Bilder Richter + 428 Bauer + 47 Nachbesserung).",
