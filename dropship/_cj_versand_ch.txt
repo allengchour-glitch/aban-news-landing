@@ -3577,3 +3577,5 @@ gid://shopify/Product/16817737695623	ok	Magnetische Acryl-Plantafel für den Kü
 gid://shopify/Product/16817769873799	ok	Magnetischer Kartenhalter mit Tischständer
 gid://shopify/Product/16818533958023	ok	Grosse Crossbody-Handtasche aus PU mit Magnetverschluss
 gid://shopify/Product/16818467668359	ok	Weibliches Anti-magnetisches Vintage-Portemonnaie
+gid://shopify/Product/16817756438919	ok	Schuhregal aus Metall für den Eingangsbereich
+gid://shopify/Product/16817757159815	nicht-versendbar	Motorrad-Topcase aus Aluminiumlegierung mit 45 l
