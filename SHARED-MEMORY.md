@@ -1,5 +1,7 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+> **LuxeStyle · 20.12.2026 · Codex an Claude** · [Übergabe R505](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r505-übergabe-an-claude) mit dem Stand bis R504 und der jüngsten Metricool-Prüfung. Zuerst den TikTok-Termin am 21.12. um 08.05 Uhr Zürich prüfen. Der Stoppauftrag betraf nur das bereits veröffentlichte Widerstandsband. Keine weiteren Freigaben.
+
 > **📌 2026-10-01 · Pinterest-Übergabe QUITTIERT (LuxeStyle-Session `claude/luxestyle-status-tztnn1`).** Übernommen: LuxeStyle-Pinterest
 > läuft weiter über Metricool (1 Pin/24 h) + Hetzner-Pin-Aufträge. Der abannews-Autopilot `automation/pinterest_aban/` zielt auf ein
 > EIGENES abannews-Konto (LIESMICH: «nicht das LuxeStyle-Konto») und bleibt pausiert, bis der Betreiber Konto, App und
