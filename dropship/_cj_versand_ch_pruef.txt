@@ -23745,3 +23745,17 @@ negativ-ionen-luftreiniger-171584	1400347029049315328	7	15.29	ok	landeseite
 grosser-multifunktionaler-reise-rucksack-608500	2410120820151608700	16	30.51	ok	landeseite
 uv-led-gel-nagel-starter-kit-600500	2511150744261600700	0	-	KEINE CH-Option → DRAFT	landeseite
 warme-fleece-fusslinge-fur-babys-836736	1499299711432134656	16	7.43	ok	landeseite
+ozon-desinfektionsgerat-fur-haushalt-fahrzeug-283584	1400002662895849472	16	15.70	ok	landeseite
+leichte-wasserdichte-reisetasche-56-75l-624700	2410120325011625000	16	15.03	ok	landeseite
+atmungsaktive-skateschuhe-fur-kinder-089280	1496351788276781056	16	10.55	ok	landeseite
+baby-lauflernschuhe-aus-rindsleder-420032	1496318779192381440	16	9.78	ok	landeseite
+solar-rucksack-mit-ladefunktion-601800	2410110217271602000	16	23.93	ok	landeseite
+business-laptop-rucksack-mit-erweiterungsfunkt-608100	2410080648031608300	16	19.59	ok	landeseite
+13-teiliges-make-up-pinselset-b8d3e6	73C03ABE-48D6-4B4D-A2A3-5380AFC086C9	16	7.28	ok	landeseite
+wasserdichte-motorrad-und-velo-tasche-fur-herr-600600	2410030926391600800	16	14.37	ok	landeseite
+zhuoerya-9er-make-up-pinselset-731421	88B8F5CF-CBF7-40D0-BB38-6FF8DD5CA89B	16	10.55	ok	landeseite
+maange-20er-augen-make-up-pinselset-edf30b	0560EBF8-D976-40CA-A63D-2B03CFA8587C	16	6.01	ok	landeseite
+zoreya-make-up-pinsel-mit-weichen-fasern-e92d65	45EB3185-4026-4B33-A8C0-2B0F60902D87	16	6.48	ok	landeseite
+multifunktionaler-handmixer-fur-babynahrung-614200	2504090419381614800	7	27.76	ok	landeseite
+elektrische-zahnburste-mit-blaulicht-aufhellun-616500	2512310725511616700	7	12.21	ok	landeseite
+32-teiliges-pinselset-fur-make-up-cf2213	C15C5380-DA65-4A82-9667-7A4C406F7C85	16	13.43	ok	landeseite
