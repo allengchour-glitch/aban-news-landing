@@ -5533,3 +5533,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufwache | Ab 09.38.20 Uhr Zürich eng geprüft. | Bis 12.04.28 Uhr keine neue Bestellung im Prüfzeitraum. |
 
 [LUXESTYLE_R491_20261220_GADGETS]
+
+### 12.19 Uhr Zürich · R492 · Shop von Shopify
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SHOP-APP | [Shop-Profil](https://shop.com/m/58drqct2j3) auf Deutsch und Französisch geprüft. Den USB-Luftbefeuchter zur manuellen Kollektion [Neue Entdeckungen](https://shop.com/m/58drqct2j3/collections/757753840007/neue-entdeckungen) hinzugefügt. | 3 statt 2 Artikel in Shopify und öffentlich in DE und FR. Alle drei Farben in beiden Sprachen mit korrektem Variantenbild, CHF 22.90 und aktivem Warenkorbknopf. Sieben neue FR-Bildtexte bestätigt. Keine Kanaländerung. |
+| SEO-KAUFWEG | Beim [Giessformen-Set](https://luxestyle.ch/fr/products/buchstaben-formen-set-fur-epoxidharz-142106?variant=56225601323393) fünf fehlende französische Felder und sieben Bildbeschreibungen ergänzt. | 12/12 bestätigt. CHF 26.90, separat benötigtes Harz und Zubehör auf beiden Detailseiten überprüft. FR-Profilkarte und Linkvorschau noch deutsch. |
+| Mobile Ansicht | Öffentliche Produktseiten mit echten Fotos und Styles bei 390 px dargestellt. | Titel, Preis und Warenkorb sichtbar. Native App offen. Beim Geschirr zwei FR-Korrekturen angefragt. |
+| Vorlauf | Bestehende Reels von 12.15 Uhr per UUID nachgelesen. | [Instagram](https://www.instagram.com/reel/DhKxlGBCPx2/) und [Facebook](https://facebook.com/reel/1167103722889073) PUBLISHED. Püree-Aussage aus R489 ungeklärt. Keine eigene Veröffentlichung. |
+
+[LUXESTYLE_R492_20261220_SHOP]
