@@ -16,7 +16,9 @@
 (function () {
   'use strict';
   const notes = new Map(), voices = new Map(), playing = new Set();
-  const chords = new Set(['E', 'A', 'D']);
+  const chords = new Set(['E', 'A', 'D', ...Object.keys(SAITE)]);
+  const sourceFor = key => SAITE[key] ? 'n'+SAITE[key].string : key;
+  const rateFor = key => SAITE[key] ? 2**(SAITE[key].fret/12) : 1;
   let ctx, bus, transport, generation = 0, lastDamp = 0, serial = 0;
 
   function now() { return ctx ? ctx.currentTime : 0; }
@@ -78,7 +80,7 @@
     const cache = speech ? voices : notes;
     if (cache.has(key)) return cache.get(key);
     const src = !speech ? window.KLANG?.[key] : key<36 ? window.STIMME?.[key] :
-      key<46 ? window.LOB?.[key-36] : key<68 ? window.TIPPS?.[key-46]?.mp3 : window.NOTENSTIMME?.[key-68];
+      key<46 ? window.LOB?.[key-36] : key<68 ? window.TIPPS?.[key-46]?.mp3 : key<73 ? window.NOTENSTIMME?.[key-68] : window.SOLOSTIMME?.[key-73]?.mp3;
     const task = decode(src, speech ? 'Ansage ' + (key + 1) : key);
     cache.set(key, task);
     // Nur zwei der längeren Ansagen im Arbeitsspeicher behalten.
@@ -140,7 +142,7 @@
 
   async function hit(symbol, rate) {
     const token = generation, order = ++serial;
-    const [, buffer] = await Promise.all([unlock(), sample(symbol)]);
+    const [, buffer] = await Promise.all([unlock(), sample(sourceFor(symbol))]);
     if (token !== generation) return false;
     // Beim ersten Tipp können verschiedene MP3s in anderer Reihenfolge fertig werden.
     if (chords.has(symbol) && order < lastDamp) return false;
@@ -149,7 +151,7 @@
     return true;
   }
 
-  function pad(symbol) { return hit(symbol, 1); }
+  function pad(symbol) { return hit(symbol, rateFor(symbol)); }
 
   async function tone(symbol, frets) {
     if (!/^n[1-6]$/.test(symbol) || !Number.isInteger(frets) || frets < 0 || frets > 5) {
@@ -158,15 +160,17 @@
     return hit(symbol, 2 ** (frets / 12));
   }
 
-  async function voice(index, onDone) {
+  async function voice(index, onDone, onReady) {
     if (!Number.isInteger(index) || index < 0) throw new Error('Ungültige Nummer der Ansage.');
     stop();
     const token = generation;
     const [, buffer] = await Promise.all([unlock(), sample(index, true)]);
     if (token !== generation) return false;
-    play('voice', buffer, now() + 0.005, 1, {done: () => {
+    const at=now()+.035;
+    play('voice', buffer, at, 1, {done: () => {
       if (generation === token && onDone) onDone();
     }});
+    if(onReady)onReady(index,at,buffer.duration);
     return true;
   }
 
@@ -204,7 +208,10 @@
       const slot = Math.floor((time - start) / (time < start ? beat : interval));
       t.next = Math.min(total, Math.max(t.next, slot));
     }
-    while (t.next < total && date(t.next) <= time + 0.125) {
+    // Kurze Vorführungen und Tests vollständig im Audiothread vorplanen.
+    // So gehen bei langsamen 3D-Bildern keine schnellen Einzelnoten verloren.
+    const horizon=total===Infinity ? time+4 : Infinity;
+    while (t.next < total && date(t.next) <= horizon) {
       const slot = t.next++, at = date(slot);
       const event = {slot, at};
       pending.push(event);
@@ -212,13 +219,16 @@
       clickFor(t, event);
       if (slot >= 0 && !t.practice) {
         const key = pattern[slot % pattern.length];
-        if (key !== '.') play(key, t.bank[key], at);
+        if (key !== '.') {
+          const weight=SAITE[key] ? (slot%4===0 ? 1.10 : slot%2===0 ? .94 : .84) : 1;
+          play(key, t.bank[key], at, weight, {rate:rateFor(key)});
+        }
       }
     }
     const heard=audible();
     while (pending.length && pending[0].at <= heard + 0.0005) {
       const {slot, at} = pending.shift();
-      if (heard - at < 0.25 && t.onStep) {
+      if ((!pending.length || pending[0].at > heard + 0.0005) && t.onStep) {
         t.onStep(slot < 0 ? slot : slot % pattern.length, slot < 0 ? 0 : Math.floor(slot / pattern.length));
         if (transport !== t) return;
       }
@@ -234,7 +244,7 @@
 
   async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false,
                         practice = false, onStep, onDone, onReady}) {
-    if (typeof pattern !== 'string' || !/^[KTgSEAD.]+$/.test(pattern) ||
+    if (typeof pattern !== 'string' || !/^[KTgSEAD0-6.]+$/.test(pattern) ||
         ![8, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
         !(rounds === Infinity || (Number.isSafeInteger(rounds) && rounds > 0))) {
       throw new Error('Bitte Rhythmus, Tempo, Taktteilung und Wiederholungen prüfen.');
@@ -247,7 +257,7 @@
                next: practice ? -4 : 0, total: rounds * pattern.length};
     transport = t;
     try {
-      await Promise.all([unlock(), ...Array.from(keys, async key => { bank[key] = await sample(key); })]);
+      await Promise.all([unlock(), ...Array.from(keys, async key => { bank[key] = await sample(sourceFor(key)); })]);
       if (token !== generation) return false;
       t.beat = 60 / bpm;
       t.interval = t.beat * 4 / steps;

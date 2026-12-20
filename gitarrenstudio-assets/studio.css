@@ -264,3 +264,42 @@ body:has(dialog[open]){overflow:hidden}
  .top #chords{display:none}.top nav{gap:6px}.top nav button{padding:0 10px}
  .top h1{padding-left:10px}.top .brand{font-size:19px}
 }
+#nowPlaying{font-size:13px;color:var(--green);font-weight:700;margin:0 0 10px}
+.solo [data-note]{--tone:var(--tap)}
+.solo [data-note="0"],.solo [data-note="1"],.solo [data-note="2"]{--tone:var(--em)}
+.solo .tabview i{color:var(--tone)}
+.solo .tabview .on i{color:var(--green)}
+.solo .pad{padding-right:10px;gap:6px}
+.solo .pad i{border-radius:50%}
+.solo #status{min-height:20px}
+.chapter .level svg{color:var(--green);width:20px}
+@media(max-width:450px){
+ #camBtns{gap:0;left:10px}
+ #camBtns button{padding:0 8px}
+ .solo #status{font-size:11px}
+ .solo .pad{font-size:12px}
+ .solo .rail{gap:6px}
+}
+@media(max-width:370px){
+ #camBtns button{padding:0 6px;font-size:11px}
+ .solo #status{width:100%}
+}
+
+#soloLive{margin-top:14px;white-space:normal;text-align:left}
+.solo .tabview .cell.on .tab{background-color:#aaff7810}
+.solo .tabview i em{border-radius:4px}
+.solo .tabview .cell.on em{color:#111811;background:var(--green)}
+@media(max-width:380px){#soloLive{font-size:12px}}
+@media(min-width:661px){
+ #photo{padding-bottom:64px;background:#0a100e}
+ #photo:after{background:linear-gradient(0deg,#0a100e 12%,rgba(8,12,9,.58) 24%,transparent 42%)}
+ #photo .intro{bottom:16px}
+ #photo .circle{bottom:14px}
+ #photo .k{top:calc((100% - 64px)*.59)}
+ #photo .t{top:calc((100% - 64px)*.79)}
+ #photo .e,#photo .s{top:calc((100% - 64px)*.64)}
+ #photo .g{top:calc((100% - 64px)*.79);left:42%}
+ #photo.hand #nah{height:calc(100% - 64px)}
+ #photo.hand:after{background:linear-gradient(0deg,#0a100e 11%,transparent 22%)}
+ #photo.hand #camBtns{bottom:16px}
+}

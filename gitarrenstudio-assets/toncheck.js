@@ -21,6 +21,12 @@
     ['12 · Bis zum hohen A', '32 20 21 23 10 11 13 15'],
     ['13 · Kleine Schlussmelodie', '10 13 15 13 10 23 21 20 32']
   ];
+  const firstSolo=exercises.length;
+  for(const solo of KURS.filter(l=>l.solo)){
+    const melody=Array.from(solo.a+solo.b).filter(c=>SAITE[c])
+      .map(c=>String(SAITE[c].string)+SAITE[c].fret).join(' ');
+    exercises.push([exercises.length+' · '+solo.title,melody]);
+  }
   const done = new Set();
   try {for(const i of JSON.parse(localStorage.getItem('aban.toncheck.v1')||'[]')) if(Number.isInteger(i)&&i>0&&i<exercises.length)done.add(i);} catch(_) {}
   const note = m => names[m % 12] + (Math.floor(m / 12) - 1);
@@ -36,7 +42,7 @@
     old.close();
   }
 
-  function open(container) {
+  function open(container,soloIndex=-1) {
     close();
     const sound = w.Sound, tuner = w.Tuner, recorder = w.Recorder;
     const self = panel = {close:dispose};
@@ -71,7 +77,7 @@
     const message = 'Nur auf diesem Gerät. Eine Aufnahme startet erst mit „Aufnahme starten“.';
     function label(i) { return (done.has(i) ? '✓ ' : '') + exercises[i][0]; }
     exercises.forEach((_,i) => select.add(new Option(label(i),String(i))));
-    select.value='1';
+    select.value=String(soloIndex>=0&&exercises[firstSolo+soloIndex]?firstSolo+soloIndex:1);
     function tell(text, color='') {
       if (hint.textContent!==text) hint.textContent=text;
       hint.style.color=color;
@@ -122,6 +128,8 @@
       exercise=Number(select.value);
       at=0; finished=false; correct.clear(); advice=43; tip.hidden=!exercise;
       row.textContent='';
+      if(exercise>=firstSolo)msg.textContent='Übe frei im eigenen Tempo. Bei zwei gleichen Noten dämpfe kurz dazwischen. '+message;
+      else msg.textContent=message;
       const seq=exercises[exercise][1].split(' ');
       steps=seq.map((code,i)=>{
         const string=+code[0],fret=+code[1],midi=tuning[string]+fret;
@@ -195,7 +203,10 @@
         previous=null; idle(); return;
       }
       const value=69+12*Math.log2(p.hz/440);
-      if (previous!==null && Math.abs(value-previous)<.50) return;
+      if (previous!==null && Math.abs(value-previous)<.50) {
+        if (steps[at].midi===previous)tell('Bitte kurz dämpfen und neu zupfen');
+        return;
+      }
       previous=null;
       if (!exercise) {
         const index=steps.findIndex(t=>'n'+t.string===p.key);

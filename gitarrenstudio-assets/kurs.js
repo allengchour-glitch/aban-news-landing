@@ -574,5 +574,78 @@ window.KURS = [
     ],
     "finger": "Auf S links dämpfen, danach E-Moll vorbereiten.",
     "level": 3
+  },
+  {
+    "title": "Drei Töne, ein Solo",
+    "tip": "Greif dicht hinter dem Bundstäbchen. Lass den Finger kurz los. Mit wie wenig Druck bleibt der Ton noch klar?",
+    "aim": "Spiele auf Saite 1, der dünnsten. Die obere Linie der Tabs gehört zu dieser Saite.",
+    "speech": "Zupf die dünnste Saite mit dem Mittelfinger. Spiel leer, im ersten Bund und im dritten. Lass den letzten Ton singen.",
+    "bpm": 64,
+    "a": "3.4.5...",
+    "b": "5.4.3...",
+    "steps": [
+      "Spiele auf Saite 1, der dünnsten. Die obere Linie der Tabs gehört zu dieser Saite.",
+      "Spiel E leer, dann F mit dem Zeigefinger im ersten und G mit dem Ringfinger im dritten Bund.",
+      "Halte G zwei Schläge. Antworte im zweiten Takt rückwärts und lass E ausklingen."
+    ],
+    "finger": "Eine 0 in den Tabs bedeutet leer spielen. Tippe eine farbige Note an, um den Griff in Ruhe anzusehen.",
+    "level": 4,
+    "solo": true
+  },
+  {
+    "title": "Über zwei Saiten",
+    "tip": "Denk beim Saitenwechsel schon an den nächsten Finger. Die Bewegung kommt aus dem Grundgelenk.",
+    "aim": "Beginne mit H, C und D auf Saite 2. Spiele leer, im ersten und im dritten Bund.",
+    "speech": "Spiel die zweite Saite mit dem Zeigefinger. Wechsel für die dünnste zum Mittelfinger. Lass die Schulter dabei locker.",
+    "bpm": 74,
+    "a": "012.3.43",
+    "b": "2.101.3.",
+    "steps": [
+      "Beginne mit H, C und D auf Saite 2. Spiele leer, im ersten und im dritten Bund.",
+      "Wechsle für E und F auf die dünnste Saite. Greif F mit dem Zeigefinger und löse ihn für E wieder.",
+      "Übe den Übergang vom D zum leeren E langsam. Zupfe mit möglichst kleinen Bewegungen."
+    ],
+    "finger": "Die rechte Hand bleibt über dem Schallloch. Zeigefinger für Saite 2, Mittelfinger für Saite 1.",
+    "level": 4,
+    "solo": true
+  },
+  {
+    "title": "Hoch bis zum A",
+    "tip": "Beim Wechsel in den fünften Bund fährt der Daumen locker mit. Zieh die Saite dabei nicht seitlich weg.",
+    "aim": "Starte mit E, F und G. Warte nach dem G eine Achtel ab.",
+    "speech": "Spiele bis zum dritten Bund. Dann gleitet die Hand zum Korpus. Der kleine Finger landet im fünften Bund.",
+    "bpm": 84,
+    "a": "345.6.56",
+    "b": "543.213.",
+    "steps": [
+      "Starte mit E, F und G. Warte nach dem G eine Achtel ab.",
+      "Rücke mit der ganzen Hand etwas zum Korpus. Greife A im fünften Bund mit dem kleinen Finger.",
+      "Spiele G und A im Wechsel. Geh dann zurück bis zum C auf Saite 2 und ende auf dem leeren E."
+    ],
+    "finger": "Der Daumen gleitet locker am Hals mit. Bei Spannung in der Hand pausieren und das Tempo senken.",
+    "level": 4,
+    "solo": true
+  },
+  {
+    "title": "Das schnelle Solo",
+    "tip": "Spiel die schnellen Töne erst ganz leise. Wenn alle gleich lang sind, heb nur den ersten jeder Gruppe hervor.",
+    "aim": "Spiele erst C, D, E, G. Jede Vierergruppe dauert einen Schlag. Zähle «eins e und a».",
+    "speech": "Setz auf jede Eins einen Akzent. Üb erst vier schnelle Töne. Dann verbinde die Gruppen zu einem langen Lauf.",
+    "bpm": 104,
+    "a": "1235345356565.3.",
+    "b": "5432343210123...",
+    "steps": [
+      "Spiele erst C, D, E, G. Jede Vierergruppe dauert einen Schlag. Zähle «eins e und a».",
+      "Zieh beim Wechsel zwischen G und A die Finger nur knapp von der Saite weg. Lass die Schulter unten.",
+      "Im zweiten Takt führt die Linie über das leere H zum E. Lass diesen letzten Ton vier Sechzehntel lang klingen."
+    ],
+    "finger": "Fang mit 52 BPM an. Schaffst du beide Takte dreimal locker und gleichmässig, steigere dich um 5 BPM.",
+    "level": 4,
+    "solo": true
   }
 ];
+// Codes 0 bis 6 in den Soli entsprechen H3 bis A4 (klingend). Die Position
+// verbindet Griff, Anschlag, Sample und Tabulatur über denselben Schlüssel.
+window.SAITE = Object.freeze(['h0','h1','h3','p0','p1','p3','p5'].map((pose,i)=>({
+  pose, string:i<3?2:1, fret:Number(pose[1]), name:'HCDEFGA'[i]
+})));

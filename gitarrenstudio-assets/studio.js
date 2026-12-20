@@ -4,11 +4,15 @@
   const $ = id => document.getElementById(id);
   const all = s => [...document.querySelectorAll(s)];
   const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
-  const levels=['Einstieg','Aufbau','Fortgeschritten','Profi'];
+  const levels=['Einstieg','Aufbau','Fortgeschritten','Profi','Solo spielen'];
   const names={K:'Kick',T:'Tap',E:'E-Moll',A:'A-Moll',D:'D-Dur',S:'Slap',g:'Leiser Tap'};
-  const sign=k=>({E:'Em',A:'Am','.':'·'})[k]||k;
+  const sign=k=>SAITE[k]?.name||({E:'Em',A:'Am','.':'·'})[k]||k;
   const pos={E:'022000',A:'x02210',D:'xx0232'};
   const tab={E:'0002  ',A:'01220 ',D:'2320  '};
+  for(const [key,note] of Object.entries(SAITE)){
+    names[key]=note.name+' · Saite '+note.string+' · '+(note.fret?'Bund '+note.fret:'leer');
+    tab[key]=(note.string===1?'':' ')+note.fret+' '.repeat(6-note.string);
+  }
   const finger={E:'Mittelfinger auf A und Ringfinger auf D, beide im zweiten Bund. Spiele hier nur Saite 4 bis 1.',A:'Zeigefinger auf H im ersten Bund. Mittel- und Ringfinger auf D und G im zweiten Bund. Spiele ab der A-Saite.',D:'Zeigefinger auf G und Mittelfinger auf hohe e im zweiten Bund. Ringfinger auf H im dritten Bund. Spiele ab D.'};
   const key='aban.gitarrenstudio.v1';
   let data={nr:0,done:[],tempo:{},best:{},click:true,loop:false},saved=true;
@@ -37,7 +41,7 @@
     $('fill').style.width=(data.done.length/KURS.length*100)+'%';
     $('chapters').innerHTML=levels.map((name,i)=>{
       const ids=KURS.map((v,id)=>v.level===i?id:-1).filter(x=>x!==-1);
-      const stage=Array.from({length:4},(_,j)=>'<i style="--h:'+(6+j*4)+'px" class="'+(j<=i?'yes':'')+'"></i>').join('');
+      const stage=i===4?icon('note'):Array.from({length:4},(_,j)=>'<i style="--h:'+(6+j*4)+'px" class="'+(j<=i?'yes':'')+'"></i>').join('');
       const items=ids.map(id=>{
         const result=Number(data.best[id]);
         const mark=data.done.includes(id)?icon('check'):id===nr?icon('wave'):nr2(id+1);
@@ -48,10 +52,12 @@
     const active=sidebar.querySelector('[aria-current=true]');
     if(active&&active.offsetHeight)active.parentElement.scrollTop=Math.max(0,active.offsetTop-active.parentElement.offsetTop-145);
   }
+  const maxTempo=()=>l.solo?108:140;
+  const clip=()=>l.solo?73+nr-36:nr;
   function controls(){
     const testing=mode==='test';
     $('tempo').innerHTML=bpm+'<small>BPM</small>';
-    $('minus').disabled=bpm<=30;$('plus').disabled=bpm>=140;
+    $('minus').disabled=bpm<=30;$('plus').disabled=bpm>=maxTempo();
     $('repeat').disabled=testing;
     $('repeat').setAttribute('aria-pressed',String(data.loop&&!testing));
     $('click').setAttribute('aria-pressed',String(data.click));
@@ -67,9 +73,10 @@
   function rhythm(){
     const keys=bar==='ab'?['a','b']:[bar];
     pattern=keys.map(k=>l[k]).join('');
-    const noteKeys=['K','T','g','S','E','A','D'].filter(k=>pattern.includes(k));
+    const noteKeys=(l.solo?Object.keys(SAITE):['K','T','g','S','E','A','D']).filter(k=>pattern.includes(k));
     const steps=l.a.length;
     const chord=noteKeys.find(k=>tab[k]);
+    document.querySelector(".stage").classList.toggle("solo",!!l.solo);
     if(!chord)tabs=false;
     $('score').className=[steps===16?'dense':'',tabs?'tabview':''].join(' ');
     $('score').innerHTML=keys.map(k=>'<div class="bar" style="--slots:'+steps+'" aria-label="Takt '+(k==='a'?1:2)+'">'+
@@ -89,12 +96,16 @@
         c.onclick=()=>{
           stop();Handbild.focus(i);tap(sym);
           cells.forEach((cell,j)=>cell.classList.toggle('on',i===j));
-          $('status').textContent=names[sym]+' · Standbild';
+          $('status').textContent=names[sym]+(SAITE[sym]?'':' · Standbild');
         };
         c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}};
       });
     }
-    $('pads').innerHTML=noteKeys.map(c=>'<button class="pad" data-pad="'+c+'" data-note="'+c+'"><i>'+sign(c)+'</i>'+names[c]+'</button>').join('')+
+    $('pads').innerHTML=noteKeys.map(c=>{
+      const n=SAITE[c];
+      const label=n?(n.string===1?'e':'H')+' · '+(n.fret||'leer'):names[c];
+      return '<button class="pad" aria-label="'+names[c]+'" data-pad="'+c+'" data-note="'+c+'"><i>'+sign(c)+'</i>'+label+'</button>';
+    }).join('')+
       (chord?'<button class="notate" aria-pressed="'+tabs+'">'+icon('neck')+(tabs?'Tabs aus':'Tabs ein')+'</button>':'');
     const tip=$('testHint');
     tip.hidden=mode!=='test';
@@ -103,7 +114,7 @@
     $('status').textContent=(steps===8?'Achtel':'Sechzehntel')+' · 4/4';
     all('.spot').forEach(btn=>{
       if(btn.classList.contains('e')){
-        btn.hidden=!chord;
+        btn.hidden=!chord||!!l.solo;
         btn.dataset.pad=chord||'E';
         btn.textContent=sign(chord||'E');
       }else btn.hidden=!noteKeys.includes(btn.dataset.pad);
@@ -112,10 +123,12 @@
   }
   function load(id){
     if(!KURS[id])return;
-    stop();Handbild.closeView();nr=id;l=KURS[nr];section=l.level;bar='ab';mode='demo';tabs=false;
+    stop();Handbild.closeView();nr=id;l=KURS[nr];section=l.level;bar='ab';mode='demo';tabs=!!l.solo;
     const speed=data.tempo[id];
-    bpm=Number.isInteger(speed)&&speed>=30&&speed<=140?speed:l.bpm;
+    bpm=Number.isInteger(speed)&&speed>=30&&speed<=maxTempo()?speed:l.bpm;
+    $('soloLive').hidden=!l.solo;
     $('title').textContent=l.title;
+    $('nowPlaying').textContent=lessonName()+'  ·  '+l.title;
     $('title').classList.toggle('long',l.title.length>17);
     $('category').textContent=lessonName();
     $('steps').innerHTML=l.steps.map(s=>'<li>'+s+'</li>').join('');
@@ -187,7 +200,7 @@
     const total=notes.length;
     const sc=Math.round(100*hits/Math.max(1,total+extras));
     const avg=hits?Math.round(1000*notes.reduce((v,n)=>v+(n.error||0),0)/hits):0;
-    const max=sc===100&&bpm===140;
+    const max=sc===100&&bpm===maxTempo();
     const advice=max?'Du hast das höchste Tempo gemeistert. Übe jetzt ohne Klick.':sc===100?'Das sitzt! Erhöhe das Tempo um 5 BPM.':sc>=80?'Sehr gut. Spiele die Pausen noch einmal bewusst.':hits>1&&avg< -40?'Etwas früh. Warte auf den Klick.':hits>1&&avg>40?'Etwas spät. Hol früher aus.':'Übe einen Takt in Ruhe bei kleinerem Tempo.';
     const fb=sc===100?0:sc>=80?1:hits>1&&avg< -40?2:hits>1&&avg>40?3:4;
     $('result').hidden=false;
@@ -203,10 +216,14 @@
     $('slower').hidden=max;
     if(!max)comment(fb);
   }
+  function speak(index,end){
+    Handbild.prepare(true);
+    return Sound.voice(index,end,Handbild.speak);
+  }
   function comment(i){
     if(!window.LOB)return;
     const id=++serial;action='feedback';controls();
-    Sound.voice(36+i,()=>{if(serial===id){action='';controls()}}).catch(()=>{if(serial===id){action='';controls()}});
+    speak(36+i,()=>{if(serial===id){Handbild.stop();action='';controls()}}).catch(()=>{if(serial===id){action='';controls()}});
   }
   async function start(demo=false){
     stop();
@@ -234,7 +251,8 @@
           if(i<0){$('status').textContent='Einzählen · '+(i+5)+' / 4';return}
           cells.forEach((x,j)=>x.classList.toggle('on',j===i));
           if(pattern[i]!=='.')light(pattern[i]);
-          if(!practice||i===0)$('status').textContent=practice?'Runde '+(r+1)+' / 2':(bar==='b'||i>=l.a.length?'Takt 2':'Takt 1')+' · '+(1+Math.floor((i%l.a.length)*4/l.a.length));
+          if(l.solo&&!practice&&SAITE[pattern[i]])$('status').textContent=names[pattern[i]];
+          else if(!practice||i===0)$('status').textContent=practice?'Runde '+(r+1)+' / 2':(bar==='b'||i>=l.a.length?'Takt 2':'Takt 1')+' · '+(1+Math.floor((i%l.a.length)*4/l.a.length));
         },
         onDone(){
           if(id!==serial)return;
@@ -247,7 +265,7 @@
   }
   function speed(delta){
     const go=action==='beat';
-    stop();bpm=delta?Math.max(30,Math.min(140,bpm+delta)):l.bpm;data.tempo[nr]=bpm;store();controls();
+    stop();bpm=delta?Math.max(30,Math.min(maxTempo(),bpm+delta)):l.bpm;data.tempo[nr]=bpm;store();controls();
     if(go)start();
   }
   $('minus').onclick=()=>speed(-5);$('plus').onclick=()=>speed(5);$('tempo').onclick=()=>speed(0);
@@ -257,7 +275,7 @@
   $('voice').onclick=()=>{
     if(action==='talk'){stop();return}
     stop();const n=serial;action='talk';controls();$('status').textContent='Erklärung läuft';
-    Sound.voice(nr,()=>{if(n===serial)start(true)}).catch(fail);
+    speak(clip(),()=>{if(n===serial)start(true)}).catch(()=>{if(n===serial)fail()});
   };
   all('[data-mode]').forEach(btn=>btn.onclick=()=>{
     stop();mode=btn.dataset.mode;rhythm();
@@ -282,11 +300,16 @@
   pop.querySelector('.dismiss').onclick=()=>pop.close();
   pop.onclose=()=>{if(window.Toncheck)Toncheck.close();if(window.Noten)Noten.close();stop()};
   function ear(){modal('Toncheck');Toncheck.open($('body'))}
+  $('soloLive').onclick=()=>{
+    if(!l.solo)return;
+    modal('Solo mit Toncheck');
+    Toncheck.open($('body'),KURS.slice(0,nr).filter(k=>k.solo).length);
+  };
   $('notes').onclick=()=>{modal('Noten lesen');Noten.open($('body'))};
   function assets(){
     $('view').disabled=!(window.Nah&&window.Links&&window.Rechts);
-    $('voice').disabled=!window.STIMME?.[nr];
-    const extra=window.TIPPS?.[nr-14];
+    $('voice').disabled=l.solo?!window.SOLOSTIMME?.[nr-36]:!window.STIMME?.[nr];
+    const extra=l.solo?window.SOLOSTIMME?.[nr-32]:window.TIPPS?.[nr-14];
     $('extra').hidden=!extra;
     $('extraText').textContent=extra?.text||'';
   }
@@ -294,7 +317,7 @@
     if(action==='tip'){stop();return}
     stop();action='tip';controls();
     const id=serial;
-    Sound.voice(46+nr-14,()=>{if(serial===id)stop()}).catch(fail);
+    speak(l.solo?77+nr-36:46+nr-14,()=>{if(serial===id)stop()}).catch(()=>{if(id===serial)fail()});
   };
   document.addEventListener('DOMContentLoaded',assets);
   $('tune').onclick=$('ear').onclick=ear;
@@ -317,7 +340,7 @@
   };
   $('info').onclick=()=>{
     modal('Quellen & Datenschutz');
-    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck braucht deine Zustimmung zum Mikrofon. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche synthetische Lehrerstimme mit Piper und Sherpa-ONNX, Sprachdatensatz von Thorsten-Voice (CC0). KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
+    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck und das Live-Üben unter Noten brauchen deine Zustimmung zum Mikrofon. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche synthetische Lehrerstimme mit Piper und Sherpa-ONNX, Sprachdatensatz von Thorsten-Voice (CC0). KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   window.addEventListener('pagehide',()=>{if(pop.open)pop.close();stop()});

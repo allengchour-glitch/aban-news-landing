@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#101312">
 <meta name="aban-nav" content="off">
 <title>Gitarrenstudio – Gitarre lernen mit Toncheck | Abannews</title>
-<meta name="description" content="Lerne Gitarre mit 36 deutschsprachigen Lektionen, Toncheck, Aufnahme und mitlaufenden Tabs. Übe Kick, Tap und Akkorde in deinem Tempo.">
+<meta name="description" content="Lerne Gitarre mit 40 deutschen Lektionen, 3D-Lehrer und Tabs. Lies Noten, übe Soli und prüfe live mit dem Mikrofon, ob du den Ton triffst.">
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
-<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=3">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -46,9 +46,9 @@
 <section class="stage" aria-label="Aktuelle Lektion">
 <div id="photo">
 <img src="gitarrenstudio-assets/studio.png" width="1672" height="941" alt="Akustikgitarre im Holzstudio mit Markierungen für die Schlaghand">
-<canvas id="nah" aria-label="Animierte Nahansicht der Gitarrenhände" hidden></canvas>
-<button id="view" disabled><svg><use href="#three"/></svg><span>3D-Hände</span></button>
-<div id="camBtns" hidden><button data-cam="rechts">Schlaghand</button><button data-cam="links">Griffhand</button></div>
+<canvas id="nah" aria-label="Animierter Gitarrenlehrer mit wählbarer Handansicht" hidden></canvas>
+<button id="view" disabled><svg><use href="#three"/></svg><span>3D-Lehrer</span></button>
+<div id="camBtns" hidden><button data-cam="lehrer">Lehrer</button><button data-cam="rechts">Schlaghand</button><button data-cam="links">Griffhand</button></div>
 <button id="voice" disabled aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
 <button class="spot k" data-pad="K" aria-label="Kick am Steg anhören">K</button>
 <button class="spot t" data-pad="T" aria-label="Tap auf dem Schlagbrett anhören">T</button>
@@ -64,9 +64,11 @@
 <div class="togs"><button id="click" title="Metronom" aria-label="Metronom"><svg><use href="#metro"/></svg></button><button id="repeat" title="Wiederholen" aria-label="Wiederholen"><svg><use href="#loop"/></svg></button></div>
 </div>
 <div class="sheet">
+<div id="nowPlaying" hidden></div>
 <div class="rail"><div class="bars" aria-label="Takte auswählen"><button data-bar="ab">Beide Takte</button><button data-bar="a">1</button><button data-bar="b">2</button></div><span id="status" role="status"></span></div>
 <div id="score"></div>
 <div id="pads"></div>
+<button id="soloLive" class="text" hidden><svg><use href="#wave"/></svg>Dieses Solo mit Toncheck üben</button>
 <div id="testHint" hidden></div>
 <div id="result" hidden></div>
 </div>
@@ -95,21 +97,23 @@
 <div class="row"><h2 id="modalTitle"></h2><button class="dismiss" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>
 <div id="body"></div>
 </dialog>
-<script src="gitarrenstudio-assets/kurs.js?v=1"></script>
-<script src="gitarrenstudio-assets/klang.js?v=1"></script>
-<script src="gitarrenstudio-assets/audio.js?v=1"></script>
-<script src="gitarrenstudio-assets/stimmen.js?v=1"></script>
-<script src="gitarrenstudio-assets/aufnahme.js?v=1"></script>
-<script src="gitarrenstudio-assets/toncheck.js?v=1"></script>
-<script src="gitarrenstudio-assets/noten.js?v=1"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=1"></script>
-<script src="gitarrenstudio-assets/studio.js?v=1"></script>
-<script src="gitarrenstudio-assets/lob.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/stimme.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/tipps.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/notenstimme.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/links.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/rechts.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/kurs.js?v=3"></script>
+<script src="gitarrenstudio-assets/klang.js?v=3"></script>
+<script src="gitarrenstudio-assets/audio.js?v=3"></script>
+<script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
+<script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
+<script src="gitarrenstudio-assets/toncheck.js?v=3"></script>
+<script src="gitarrenstudio-assets/noten.js?v=3"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=3"></script>
+<script src="gitarrenstudio-assets/studio.js?v=3"></script>
+<script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/tipps.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/notenstimme.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/links.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/rechts.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=3" defer></script>
 </body>
 </html>
