@@ -5617,3 +5617,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Auslieferung | ZIP mit 25 Dateien geprüft. Im Hörstudio auf 375 px alle 13 Audiodateien geladen und Wechsel zwischen A und B getestet. | Keine Anzeige geschaltet. Vor Einsatz Rechte und finale Zuordnung prüfen. Cascade bleibt ohne Stimme bei Suno A. |
 
 [LUXESTYLE_R499_20261220_STIMME]
+
+### 15.54 Uhr Zürich · R500 · Musik auf Vorrat
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Musik | Zwei akustische Suno-Aufnahmen erstellen und analysieren lassen. Vier weitere Instrumentalstücke lokal komponiert. | Zehn Suno-Credits. Keine Downloads bei Suno. Viermal 18 s als WAV und MP3. |
+| Tonstudio 02 | Dieselbe bestätigte ElevenLabs-Aufnahme mit jeder Komposition auf 6 und 15 s geschnitten. DE-Untertitel und Hörvergleich mit Wechsel an gleicher Stelle geprüft. | Alle 24 Audiodateien auf Länge und Pegel geprüft. Keine zusätzlichen ElevenLabs-Credits. Vor Veröffentlichung Rechte und Bild prüfen. |
+| Automation | §31 für interne Entwürfe mit den vorhandenen Aufnahmen ergänzt und zurückgelesen. | Zeiten 08, 14 und 19 Uhr Zürich unverändert. Cascade unverändert. Keine Schaltung oder Shopänderung. |
+
+[LUXESTYLE_R500_20261220_TONSTUDIO]
