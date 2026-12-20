@@ -5465,3 +5465,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | SEO-KAUFWEG | GPT-6.3-Astra mit Ultra für die unabhängige Prüfung der [Damen-Smartwatch](https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200) eingesetzt. | DE-Entwurf vorbereitet. Individuelle Bestätigung offen. |
 
 [LUXESTYLE_R485_20261220_KAUF]
+
+### 09.52 Uhr Zürich · R486 · Damen-Smartwatch
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG | [Damen-Smartwatch](https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200) auf Deutsch korrigiert. Drei FR-Felder nach Abgleich unverändert bestätigt. | Kein abgebrochener Code mehr. Rosa und Silber je CHF 59.90. Vier öffentliche Seiten und vier mobile Wechsel bestanden. Ein Produktziel erhalten. |
+| MERCHANT-CH | Beide deutschen Angebote nachgelesen und DE-Seite einmal bei IndexNow gemeldet. | Beide Google-Texte aktualisiert, Bild und Preis korrekt. Kostenlose CH-Einträge und Shopping zugelassen. IndexNow HTTP 200, Indexierung offen. |
+| Automation | Fall mit dem SEO-Helfer reproduziert, [Kaufwegprüfung](SEO-KAUFWEG.md) ergänzt. | Bereits ausgefüllte Suchtexte werden mitgeprüft. Anweisung gespeichert, nächster Lauf um 14 Uhr. |
+| Metricool | 113 UUIDs und nächsten TikTok-Konflikt geprüft. | Heute zwei bestehende Veröffentlichungen, 98 künftige Termine bis 27.12. TikTok 471834354 bleibt zur Entscheidung offen. Cascade ohne neue Originale. |
+| Kauf und Versand | Shopify und Posteingang geprüft. [Eldris-Nachweis](https://github.com/allengchour-glitch/aban-news-landing/blob/92afb8b3dff372682c1269f84de45dd17f626b58/dropship/de-test-1712/ELDRIS-LISTE.md) und 50 Modellnummern abgeglichen. | Kein neuer Auftrag bis 09.52 Uhr. Versand #1059, #1062, #1068 offen. Liste laut Notiz am 17.12. gesendet, Portalbestätigung fehlt. |
+
+[LUXESTYLE_R486_20261220_UHR]
