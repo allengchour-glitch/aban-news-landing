@@ -9,7 +9,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const pattern='KKKN', labels=['Kick','Kick','Kick','Snare'];
 let scene,view='lehrer',mode='beat',bpm=64,session=null,raf,token=0,ctx,kit;
 let drums=true,half=false,track=null,offset=0,estimate=null,volume,sourceVersion=0,taps=[];
-let guide;
+let guide,coach;
 const nodes=new Set(), pads=[];
 const local=()=>track&&mode==='file';
 const speed=()=>local()&&half?bpm/2:bpm;
@@ -29,7 +29,7 @@ function activate(idx=-1,bar=-1){
   list('.bar').forEach((n,i)=>n.classList.toggle('active',bar===i));
 }
 function reset(){
-  guide?.leave();
+  coach?.leave();guide?.leave();
   token++;syncId++;syncBeat=null;cancelAnimationFrame(raf);
   for(const n of nodes){try{n.stop();n.disconnect()}catch(_){}}
   nodes.clear();session=null;volume=null;
@@ -202,7 +202,7 @@ function setTempo(v){
 }
 function method(which){
   if(which===mode)return;
-  reset();mode=which;$('lessonStart').hidden=which!=='beat';
+  reset();mode=which;$('coachPanel').hidden=which!=='beat';$('lessonStart').hidden=which!=='beat';
   $('player').hidden=$('general').hidden=which==='suno';
   $('sync').hidden=which!=='suno';
   accompany=false;press('accompany',false);text('accompany','Ton aus');
@@ -729,17 +729,278 @@ guide=(()=>{
   return {active:()=>active,leave,pause,start,command,target,angle(v){override=v;paint()}};
 })();
 
+// Nur der Übungsstand bleibt auf dem Gerät. Keine Aufnahmen oder Einzelzeiten.
+const Lernprofil=(()=>{
+  const key='gitarrenstudio.drumming.profil.v1',start=64,limit=128;
+  const fresh=()=>({rounds:0,streak:0,bpm:start,focus:null,best:0});
+  const tempo=n=>Number.isInteger(n)&&n>=start&&n<=limit&&n%4===0;
+  function validate(s){
+    if(!s||typeof s!=='object'||Array.isArray(s))return null;
+    const {rounds,streak,bpm,focus,best}=s;
+    if(!Number.isSafeInteger(rounds)||rounds<0||![0,1].includes(streak)||streak>rounds||
+       !tempo(bpm)||![null,0,1,2,3].includes(focus)||(focus!==null&&streak)||
+       !(best===0||tempo(best)&&best<=bpm))return null;
+    return {rounds,streak,bpm,focus,best};
+  }
+  function read(){
+    try{return validate(JSON.parse(localStorage.getItem(key)))||fresh()}
+    catch{return fresh()}
+  }
+  function write(state){
+    try{
+      const clean=validate(state);
+      if(!clean)return false;
+      localStorage.setItem(key,JSON.stringify(clean));return true;
+    }catch{return false}
+  }
+  function clear(){
+    try{localStorage.removeItem(key);return true}catch{return false}
+  }
+  function plan(state){
+    const {bpm,focus}=validate(state)||fresh();
+    const pair=['K..N','KK..','.KK.','..KN'][focus]||'KKKN';
+    return {bpm,pattern:pair.repeat(2)+'KKKNKKKN',focus};
+  }
+  function evaluate(state,deltas){
+    const next=validate(state)||fresh();
+    const {pattern,focus}=plan(next);
+    const hits=[],miss=[0,0,0,0],count=[0,0,0,0];
+    let good=0,total=0,early=0,late=0;
+    for(let i=0;i<16;i++){
+      if(pattern[i]==='.')continue;
+      const d=deltas?.[i],k=i%4;
+      total++;count[k]++;
+      if(Number.isFinite(d)){
+        hits.push(d);
+        if(Math.abs(d)<=95){good++;continue}
+        if(d<0)early++;else late++;
+      }
+      miss[k]++;
+    }
+    const heard=hits.length;
+    const result=(reason,weak=null)=>({next,good,total,heard,reason,weak});
+    // Zu wenige Schläge oder ein konstanter Versatz sind kein Leistungsurteil.
+    if(heard<total*.6)return result('quiet');
+    hits.sort((a,b)=>a-b);
+    const median=(hits[(heard-1)>>1]+hits[heard>>1])/2;
+    if(Math.abs(median)>95&&hits.filter(d=>Math.abs(d-median)<=35).length>=heard*.75)
+      return result('latency');
+
+    next.rounds=Math.min(Number.MAX_SAFE_INTEGER,next.rounds+1);
+    const repeat=next.streak;
+    next.streak=0;
+    // Mindestens zwei Fehler auf derselben Zählzeit, eindeutiger Abstand
+    // zu den anderen. In den kurzen Takten sind nicht alle gleich oft dran.
+    const rates=miss.map((n,k)=>n/count[k]);
+    const worst=rates.indexOf(Math.max(...rates));
+    if(miss[worst]>=2&&rates.every((r,k)=>k===worst||rates[worst]-r>=.25)){
+      next.focus=worst;
+      return result('focus',worst);
+    }
+    if(good>=total-2){
+      next.focus=null;
+      if(focus!==null)return result('again');
+      if(!repeat){next.streak=1;return result('steady')}
+      next.best=next.bpm;
+      if(next.bpm===limit)return result('steady');
+      next.bpm+=4;
+      return result('faster');
+    }
+    if(Math.max(early,late)>=.65*(total-good))return result(early>late?'early':'late');
+    return result('again');
+  }
+  return {read,write,clear,plan,evaluate};
+})();
+
+// Daniel spielt vor. Erst nach dem Einzählen werden vier Takte gemessen.
+function createCoach(mic){
+  let state=Lernprofil.read(),message='',saved=true;
+  const dots=[],box=$('coachDots'),button=$('coachStart'),clear=$('coachReset');
+  const pairs=['Eins und Vier','Eins und Zwei','Zwei und Drei','Drei und Vier'];
+  const names=['Eins','Zwei','Drei','Vier'];
+  const intro=()=>'Vier Takte zum Klick. Nimm Kopfhörer. Daniel passt die nächste Runde an dein Timing an.';
+  const advice=()=>state.focus!==null?'Zuerst '+pairs[state.focus]+', danach der ganze Beat.':
+    state.streak?'Noch eine sichere Runde zum Bestätigen.':intro();
+  for(let n=0;n<4;n++){
+    const group=document.createElement('div');box.append(group);
+    for(let j=0;j<4;j++){const dot=document.createElement('i');group.append(dot);dots.push(dot)}
+  }
+  function idle(){
+    text('coachState',state.rounds?'Runde '+(state.rounds+1):'Mein Training');
+    text('coachScore',(state.best?'Bestwert '+state.best+' · ':'')+state.bpm+' BPM');
+    text('coachResult',message||advice());
+    text('coachStart',message||state.rounds?'Nächste Runde mit Mikro':'Training mit Mikro starten');
+    text('coachInfo',saved?'Nur der Übungsstand bleibt auf diesem Gerät.':'Speichern gesperrt. Dein Stand gilt für diesen Tab.');
+    clear.hidden=!state.rounds;
+  }
+  function leave(){
+    const s=session;
+    if(s?.kind!=='coach')return;
+    s.retired=true;
+    if(s.ownMic&&mic.pending())mic.stopMic();
+    document.body.classList.remove('training');
+    pads.forEach((p,k)=>{p.className=k===3?'pink':'gold';p.lastChild.data=labels[k];p.disabled=false});
+    dots.forEach(d=>d.removeAttribute('aria-current'));
+    if(!s.done)box.hidden=true;
+    info();idle();
+  }
+  // Der letzte Schlag eines Takts hat dasselbe Zeitfenster wie die anderen.
+  function position(s,now){
+    if(s.done||!Number.isFinite(s.start))return null;
+    const seconds=now-s.start-s.latency,index=Math.round(seconds/s.beat);
+    if(index<0||index>=16||seconds<-.23)return null;
+    return {index,beat:index%4,slot:s.id+'c'+index,delta:seconds-index*s.beat,rest:s.pattern[index]==='.'};
+  }
+  function mark(s,i,ms){
+    if(s.done||!Number.isInteger(i))return;
+    if(s.pattern[i]==='.'||s.deltas[i]!==null){
+      if(!s.extra.has(i)){s.extra.add(i);dots[i].dataset.v='daneben'}
+      return;
+    }
+    s.deltas[i]=ms;dots[i].dataset.v=Math.abs(ms)<=95?'gut':'daneben';
+  }
+  function feedback(s,r){
+    const prefix=r.good+' von '+r.total+' im Takt. ';
+    switch(r.reason){
+      case 'quiet':return [237,'Zu wenig Schläge erkannt. Prüfe das Mikrofon. Dein Stand bleibt gleich.'];
+      case 'extra':return [199,'Weitere Schläge erkannt. Lass die Pausen frei und nutze Kopfhörer. Wir wiederholen die Runde.'];
+      case 'latency':return [236,'Gleichmässiger Versatz. Teste Kabelkopfhörer. Die Runde zählt nicht.'];
+      case 'steady':return [195,prefix+(state.streak?'Noch einmal so, dann ist das Tempo bestätigt.':'128 BPM bestätigt. Halte den Puls ganz locker.')];
+      case 'faster':return [202,prefix+'Zweimal geschafft. Weiter mit '+state.bpm+' BPM.'];
+      case 'early':return [196,prefix+'Oft etwas früh. Atme aus und warte auf den Klick.'];
+      case 'late':return [197,prefix+'Oft etwas spät. Bereite die Bewegung früher vor.'];
+      case 'focus':{
+        const weak=s.deltas.filter((d,i)=>i%4===r.weak&&d!==null&&Math.abs(d)>95);
+        const how=weak.length>1&&weak.every(d=>d<0)?' war oft zu früh':weak.length>1&&weak.every(d=>d>0)?' war oft zu spät':' ist noch unsicher';
+        return [231+r.weak,prefix+'Die '+names[r.weak]+how+'. Als Nächstes übst du '+pairs[r.weak]+'.'];
+      }
+      default:return s.focus!==null&&state.focus===null?[238,prefix+'Jetzt zurück zum ganzen Beat.']:
+        [201,prefix+'Lass den Fuss mitwippen. Wiederhole das Muster in Ruhe.'];
+    }
+  }
+  function finish(s){
+    s.done=true;
+    if(s.ownMic)mic.stopMic();
+    activate();
+    dots.forEach((d,i)=>{
+      d.removeAttribute('aria-current');
+      if(s.pattern[i]!=='.'&&s.deltas[i]===null)d.dataset.v='fehlt';
+    });
+    const result=Lernprofil.evaluate(state,s.deltas);
+    // Wiederholte Doppelanschläge oder gespielte Pausen entwerten die Messung.
+    if(s.extra.size>=2&&result.reason!=='quiet'){result.reason='extra';result.next=state}
+    state=result.next;
+    if(!['quiet','latency','extra'].includes(result.reason))saved=Lernprofil.write(state);
+    const [id,tip]=feedback(s,result);
+    message=tip;s.response=id;s.feedbackAt=ctx.currentTime+.035;
+    text('phase','Daniel gibt dir einen Tipp');text('coachState','Deine Runde');
+    text('coachScore',s.bpm+' BPM');text('coachResult',message);text('coachStart','Nächste Runde mit Mikro');
+    text('coachInfo',saved?'Grün liegt im Takt. Orange zeigt Abweichungen, Rosa fehlende Schläge.':'Speichern gesperrt. Dein Stand gilt für diesen Tab.');
+    play(s.bank[id],s.feedbackAt,.88);
+    s.until=s.feedbackAt+s.bank[id].duration;
+    s.extra.clear();s.deltas.fill(null);
+  }
+  function showPattern(s,offset){
+    pads.forEach((p,i)=>{
+      const rest=s.pattern[offset+i]==='.';
+      p.className=rest?'quiet':i===3?'pink':'gold';
+      p.lastChild.data=rest?'–':labels[i];
+    });
+  }
+  function paint(s){
+    if(session!==s)return;
+    const stamp=ctx.currentTime-s.latency,dt=stamp-s.voiceAt;
+    const x=(stamp-s.start)/s.beat;
+    if(!s.done&&x>=16)finish(s);
+    if(s.done){
+      if(stamp>=s.until){reset();return}
+      draw(null,s.response,Math.max(0,stamp-s.feedbackAt),'lehrer');
+    }else if(stamp<s.demoAt){
+      text('phase','Daniel erklärt');draw(null,s.prompt,Math.max(0,dt),'lehrer');
+    }else if(x< -4){
+      const j=8+x;activate(clamp(Math.floor(j),0,3));
+      text('phase','Schau zu');text('coachState','Ein Takt von Daniel');
+      draw(j,null,0,s.demoView||'rechts',{pattern:s.pattern.slice(0,4),once:true,bpm:s.bpm,motionTime:dt});
+    }else if(x<0){
+      const n=clamp(Math.floor(4+x),0,3),word=s.words[n];
+      text('coachState','Gleich bist du dran');text('phase','Zähl mit · '+(n+1));activate(n);
+      draw(x,154+n,Math.max(0,word.offset+(stamp-word.at)*word.rate),'lehrer',{pattern:'....',listenDelay:-x*s.beat,bpm:s.bpm,motionTime:dt});
+    }else{
+      const i=Math.floor(x),bar=Math.floor(i/4);
+      if(s.lastIndex!==i){
+        if(i>=8&&s.lastIndex<8)showPattern(s,8);
+        if(s.lastIndex>=0)dots[s.lastIndex].removeAttribute('aria-current');
+        dots[i].setAttribute('aria-current','true');
+        text('coachState','Takt '+(bar+1)+' / 4');
+        text('phase','Du spielst · '+(s.pattern[i]==='.'?'Pause':labels[i%4]));
+        text('coachResult',bar<2&&s.focus!==null?'Nur '+pairs[s.focus]+'. Die Striche sind Pausen.':'Kick · Kick · Kick · Snare');
+        s.lastIndex=i;activate(i%4);
+      }
+      draw(x,null,0,'lehrer',{pattern:s.pattern,once:true,bpm:s.bpm,motionTime:dt,listen:true});
+    }
+    raf=requestAnimationFrame(()=>paint(s));
+  }
+  async function start(){
+    reset();method('beat');
+    if(mic.pending()&&!mic.ready()){text('micMessage','Warte auf die Mikrofonfreigabe und starte dann dein Training.');return}
+    const s=session={kind:'coach',id:token,...Lernprofil.plan(state),ownMic:!mic.ready(),lastIndex:-1,extra:new Set(),deltas:Array(16).fill(null)};
+    document.body.classList.add('training');
+    clear.hidden=box.hidden=true;message='';
+    text('coachStart','Abbrechen');text('coachState','Mein Training');text('coachScore','Runde '+(1+state.rounds));
+    text('coachResult','Setz Kopfhörer auf. Gleich spielt Daniel vor.');
+    text('coachInfo','Nur dein Timing zählt. Die App speichert keinen Ton.');
+    text('tempo',s.bpm+' BPM');text('phase','Mikrofon vorbereiten');
+    pads.forEach(p=>p.disabled=true);showPattern(s,0);
+    $('practice').scrollIntoView({block:'nearest'});
+    try{
+      const [bank]=await Promise.all([sounds(),s.ownMic?mic.enable():null]);
+      if(session!==s)return;
+      if(!mic.ready()){reset();return}
+      const beat=s.beat=60/s.bpm;
+      s.bank=bank;s.prompt=s.focus===null?230:235;
+      s.latency=Math.min(.2,ctx.outputLatency||0);
+      s.voiceAt=ctx.currentTime+.07;
+      s.demoAt=s.voiceAt+bank[s.prompt].duration+.25;
+      s.start=s.demoAt+8*beat;
+      play(bank[s.prompt],s.voiceAt,.88);
+      box.hidden=false;
+      dots.forEach((d,i)=>d.dataset.v=s.pattern[i]==='.'?'pause':'');
+      text('coachResult',s.focus===null?'Nach dem Einzählen spielst du vier Takte.':'Erst zweimal '+pairs[s.focus]+', dann zweimal der ganze Beat.');
+      s.words=[];
+      for(let i=0;i<4;i++){
+        const demo=s.demoAt+i*beat,at=demo+4*beat;
+        if(s.pattern[i]!=='.')play(bank[s.pattern[i]],demo,.58);
+        play(bank[i?'click':'accent'],demo,.23);
+        const {word,offset,rate}=countClip(bank[154+i],beat);
+        s.words.push({at,offset,rate});play(word,at,.76,rate);play(bank[i?'click':'accent'],at,.25);
+      }
+      for(let i=0;i<16;i++)play(bank[i%4?'click':'accent'],s.start+i*beat,.34);
+      paint(s);
+    }catch(_){if(session===s)fail('Training unterbrochen. Prüfe Mikrofon und Ton und starte erneut.')}
+  }
+  button.onclick=()=>session?.kind==='coach'&&!session.done?reset():start();
+  clear.onclick=()=>{
+    if(!confirm('Deinen Drumming-Übungsstand auf diesem Gerät zurücksetzen?'))return;
+    saved=Lernprofil.clear();
+    if(!saved){text('coachInfo','Der Speicher ist gesperrt. Löschen war nicht möglich.');return}
+    state=Lernprofil.read();message='';box.hidden=true;idle();
+  };
+  idle();
+  return {start,leave,position,mark};
+}
+
 // Die Tonanalyse arbeitet auf dem Gerät. Für Sprachbefehle muss separat
 // die Spracherkennung des Browsers eingeschaltet werden.
 (()=>{
   const mic=$('micToggle'),command=$('commands'),meter=$('meter'),nadel=$('needle');
   let requested=false,stream=null,input=null,processor=null,mute=null,generation=0,startedAt=0;
   let lastNote=-10,lastHit=-10,blocked=-1,lastTick=-1,flash=0,tipText='',pausedPractice=false;
+  let pausedCoach=false;
   let lastContext=null,worklet=null;
   const controls=['slower','normal','faster'];
   const trackLabel=['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'];
   const names={40:'6. Saite',45:'5. Saite',50:'4. Saite',55:'3. Saite',59:'2. Saite',64:'1. Saite'};
-  const voiceNames={pause:'Pause',resume:'Weiter',prev:'Zurück',next:'Weiter',repeat:'Nochmal',teacher:'Lehrer',hand:'Schlaghand',stop:'Stopp',restart:'Von vorn',practice:'Mitspielen',drum:'Drumming',click:'Nur Klick',beat:'Mit Beat',pitch:'Toncheck',monitor:'Mithören',quiet:'Mithören aus',help:'Hilfe'};
+  const voiceNames={lesson:'Unterricht',coach:'Training',pause:'Pause',resume:'Weiter',prev:'Zurück',next:'Weiter',repeat:'Nochmal',teacher:'Lehrer',hand:'Schlaghand',stop:'Stopp',restart:'Von vorn',practice:'Mitspielen',drum:'Drumming',click:'Nur Klick',beat:'Mit Beat',pitch:'Toncheck',monitor:'Mithören',quiet:'Mithören aus',help:'Hilfe'};
   function highlight(i,hit){
     clearTimeout(flash);pads.forEach(p=>p.classList.remove('timely','earlyLate'));
     if(i==null)return;
@@ -758,11 +1019,13 @@ guide=(()=>{
     lastTick=-1;blocked=-1;lastNote=lastHit=-10;tipText='';
     $('ear').hidden=true;press('micToggle',false);mic.querySelector('span').textContent='Mithören';
     text('micMessage',message);highlight();
+    if(session?.kind==='coach'&&!session.done&&!session.retired)reset();
   }
   $('narrator').addEventListener('seeking',()=>{blocked=-1;lastHit=-10;highlight()});
   function position(t){
     if(guide.active())return guide.target(t-ctx.currentTime);
     const s=session;
+    if(s?.kind==='coach')return coach.position(s,t);
     if(!s||s.single!=null||s.tip||!Number.isFinite(s.start))return null;
     const period=60/speed(),a=s.tapped?
       (performance.now()/1000-(ctx.currentTime-t))-s.start:
@@ -777,6 +1040,7 @@ guide=(()=>{
     const next=position(now),timed=next!=null&&!next.rest;
     if(result.onset!=null){
       const slot=position(result.onset);
+      if(session?.kind==='coach'&&slot)coach.mark(session,slot.index,Math.round(1000*slot.delta));
       if(slot&&!slot.rest&&slot.slot!==blocked){
         const ms=Math.round(1000*slot.delta),ok=Math.abs(ms)<=95;
         const msg=ok?'Im Takt':ms<0?'Zu früh':'Zu spät';
@@ -869,6 +1133,7 @@ guide=(()=>{
       if(gen===generation)stopMic(err.name==='NotAllowedError'?'Mikrofon gesperrt. Erlaube es in den Website-Einstellungen.':'Mikrofon nicht verfügbar oder belegt. Schalte ggf. die Sprachsteuerung aus.');
     }
   }
+  coach=createCoach({enable,stopMic,ready:()=>!!processor,pending:()=>requested});
   mic.onclick=()=>requested?stopMic():enable();
   let commandHint='';
   const recognition=SprachBefehl.create({
@@ -878,13 +1143,22 @@ guide=(()=>{
       command.querySelector('span').textContent=on?'Stimme an':'Sprachsteuerung';
       $('voiceState').dataset.error=String(state==='error');
       if(!on){$('voiceHelp').hidden=true;commandHint=''}
-      text('voiceState',state==='off'?'':state==='listening'?(commandHint||'Sag „Unterricht“, „Drumming“ oder „Hilfe“.'):msg);
+      text('voiceState',state==='off'?'':state==='listening'?(commandHint||'Sag „Unterricht“, „Drumming“, „Training“ oder „Hilfe“.'):msg);
     },
     onCommand(id){
-      if(id==='off'){stopMic();recognition.stop();return}
+      if(id==='off'){pausedCoach=false;stopMic();recognition.stop();return}
+      if(id==='stop'||id==='coach'||id==='drum'||id==='pitch'||id==='practice'||id==='beat'||id==='click')pausedCoach=false;
       let label=voiceNames[id]||'';
-      if(id==='monitor')enable();
-      else if(id==='quiet')stopMic();
+      if(id==='lesson'){
+        pausedCoach=pausedPractice=false;
+        if(guide.active())guide.command('resume');
+        else{method('beat');guide.start()}
+      }
+      else if(id==='coach'||(id==='resume'&&pausedCoach&&!session&&!guide.active())){
+        pausedCoach=false;pausedPractice=false;coach.start();label='Training';
+      }
+      else if(id==='monitor')enable();
+      else if(id==='quiet'){pausedCoach=false;stopMic()}
       else if(id==='help')$('voiceHelp').hidden=!$('voiceHelp').hidden;
       else if(id==='hand'||id==='teacher')camera(id==='hand'?'rechts':'lehrer');
       else if(id==='stop'){pausedPractice=false;reset()}
@@ -896,6 +1170,13 @@ guide=(()=>{
         if(id==='drum')setTempo(64);
         if(replay)run('loop');
         else setMix();
+      }
+      else if(session?.kind==='coach'&&controls.includes(id)){
+        label='Das Tempo passt sich nach der Runde an';
+      }
+      else if(session?.kind==='coach'&&['pause','repeat','resume','next'].includes(id)){
+        if(id==='pause'){pausedCoach=true;reset();label='Pause · „Weiter“ für einen neuen Versuch'}
+        else if(id!=='resume'||session.done)coach.start();
       }
       else if(id==='practice'){
         if(mode==='suno')method('beat');

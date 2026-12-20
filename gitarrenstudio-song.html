@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Do You Get It ? ? ? · Gitarre zum Mitspielen</title>
-<link rel="stylesheet" href="gitarrenstudio-kurs/stunde.css?v=b090499454">
+<link rel="stylesheet" href="gitarrenstudio-kurs/stunde.css?v=508dd3f1be">
 </head>
 <body>
 <main>
@@ -33,7 +33,7 @@
     <button id="commands" aria-expanded="false" aria-controls="permission"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 9v6m5-10v14m4-17v20m4-16v12m5-9v6"/></svg><span>Sprachsteuerung</span></button>
   </div>
   <div id="permission" hidden>
-    <p>Sag „Pause“, „Weiter“, „Nochmal“, „Mithören“ oder „Drumming“. Nutze am besten Kopfhörer.</p>
+    <p>Sag „Pause“, „Weiter“, „Nochmal“, „Mithören“, „Training“ oder „Drumming“. Nutze am besten Kopfhörer.</p>
     <p>Dein Browser kann dafür Mikrofonton an seinen Sprachdienst senden. Die App speichert keine Gespräche.</p>
     <button id="allowVoice" class="main">Sprachsteuerung aktivieren</button>
   </div>
@@ -43,7 +43,7 @@
     <div id="liveHint">Spiele eine Saite oder tippe den Beat mit. Nutze Kopfhörer.</div>
   </div>
   <div id="voiceState" role="status"></div>
-  <div id="voiceHelp" hidden>Pause · Weiter · Nochmal · Nächstes Kapitel · Zurück · Langsamer · Normal · Schneller · Lehrer · Zeig die Hand · Drumming · Nur Klick · Mit Beat · Mitspielen · Mithören · Mithören aus · Toncheck · Von vorn · Stopp · Mikro aus</div>
+  <div id="voiceHelp" hidden>Pause · Weiter · Nochmal · Nächstes Kapitel · Zurück · Langsamer · Normal · Schneller · Lehrer · Zeig die Hand · Drumming · Training · Nächste Runde · Nur Klick · Mit Beat · Mitspielen · Mithören · Mithören aus · Toncheck · Von vorn · Stopp · Mikro aus</div>
   <div id="micMessage" role="status"></div>
 </div>
 
@@ -71,7 +71,17 @@
   <button id="tip">Sprachtipp</button>
   <button id="drums" aria-pressed="true">Beat an</button>
   </div>
-  <div id="error" role="alert"></div>
+  <section id="coachPanel" aria-label="Mein Training">
+  <div class="between"><b id="coachState">Mein Training</b><span id="coachScore"></span></div>
+  <div id="coachDots" aria-hidden="true" hidden></div>
+  <div id="coachResult" role="status"></div>
+  <div class="coachActions">
+    <button id="coachStart">Training mit Mikro starten</button>
+    <button id="coachReset" hidden>Zurücksetzen</button>
+  </div>
+  <small id="coachInfo">Nur der Übungsstand bleibt auf diesem Gerät.</small>
+</section>
+<div id="error" role="alert"></div>
 </div>
 </div>
 <div class="right">
@@ -143,12 +153,12 @@
 <script defer src="gitarrenstudio-assets/nah.js?v=94481ebb6c"></script>
 <script defer src="gitarrenstudio-assets/artikulation.js?v=38b571b981"></script>
 <script defer src="gitarrenstudio-assets/lehrerlippen.js?v=2d4b943c79"></script>
-<script defer src="gitarrenstudio-kurs/ansagen.js?v=77624fdcce"></script>
+<script defer src="gitarrenstudio-kurs/ansagen.js?v=f19c432595"></script>
 <script defer src="gitarrenstudio-kurs/tempo.js?v=b6afcc8001"></script>
 <script defer src="gitarrenstudio-kurs/akkord.js?v=bb7b44adfa"></script>
 <script defer src="gitarrenstudio-kurs/songhand.js?v=deb07eb3c9"></script>
 <script defer src="gitarrenstudio-kurs/ohr.js?v=3b863d5531"></script>
-<script defer src="gitarrenstudio-kurs/sprachbefehl.js?v=b49e7cf476"></script>
-<script defer src="gitarrenstudio-kurs/stunde.js?v=1197ebfabc"></script>
+<script defer src="gitarrenstudio-kurs/sprachbefehl.js?v=1a8bcd58b9"></script>
+<script defer src="gitarrenstudio-kurs/stunde.js?v=5e7c39f655"></script>
 </body>
 </html>
