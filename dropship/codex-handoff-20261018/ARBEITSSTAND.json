@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 498,
-  "updatedAt": "2026-12-20T14:21:46Z",
+  "revision": 499,
+  "updatedAt": "2026-12-20T14:35:36Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -94709,5 +94709,50 @@
       "readback": "§11 nur Cascade, Suno A. Zeiten 08, 14, 19 Uhr Zürich unverändert."
     },
     "next": "Drei Originale und Belege im privaten Drive prüfen, Musikeinsatz und fertigen Film abnehmen lassen."
+  },
+  "addendum499": {
+    "run": "R499",
+    "at": "2026-12-20T14:35:36Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Separate Hörproben, keine Freigabe zur Ausspielung. R498 unverändert.",
+    "voice": {
+      "name": "Christian Plasa · Social Media / Dynamic and Vibrant",
+      "voiceId": "nsFsExJHz4xV1sOX6Kdn",
+      "model": "eleven_v4",
+      "owner": "stimme passt",
+      "usage": "Vorgemerkt für gewünschte deutsche Sprachproben. Kein Sprecher für Cascade.",
+      "credits": 170,
+      "spots": [
+        "A · Fensterplatz",
+        "B · Schräglicht"
+      ],
+      "durationSeconds": 16,
+      "lufs": -16
+    },
+    "suno": {
+      "tracks": [
+        [
+          "https://suno.com/song/21c4b609-e57e-49c6-bbe7-b8d68c53d1be",
+          88
+        ],
+        [
+          "https://suno.com/song/db81368e-98cc-42b0-97b9-3ca90acba417",
+          98.76
+        ]
+      ],
+      "credits": 10,
+      "remaining": 2480,
+      "downloadCreditsRemaining": 19
+    },
+    "instrumentals": "8 lokale Kompositionen mit synthetischen Instrumenten ohne Fremdsamples.",
+    "files": {
+      "zip": "/workspace/shared/downloads/LuxeStyle-Audio.zip",
+      "sha256": "be7c39cd45862b3fb9d37e9d79a692c9fdef1a00c1696067fc33efd89915e5ff",
+      "player": "/workspace/shared/downloads/LuxeStyle-Hoerstudio.html"
+    },
+    "next": "Bei späterem Einsatz Nutzungsrechte, Produkt, Schnitt und Freigabe prüfen."
   }
 }
